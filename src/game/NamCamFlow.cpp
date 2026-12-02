@@ -67,8 +67,8 @@ static inline void NamCamCopyCapture(NamCamFlow *self) {
     if (self->camera == 1) {
         GX_BeginDraw();
         GXTexModeSync();
-        int width = lbl_80598A60.namCamWidth;
-        int height = lbl_80598A60.namCamHeight;
+        int width = lbl_80598A60.namCamOffsetX;
+        int height = lbl_80598A60.namCamOffsetY;
         void *context = GetDisplayContext(GetDisplayBufferIndex());
         DrawNamCamImage(context,
             self->capture->buffers.p->pixels, 320, 240, 6,
@@ -83,8 +83,8 @@ static inline void NamCamCopyCapture(NamCamFlow *self) {
 
 extern "C" void fn_801F43F8(NamCamImage *self) {
     if (!self->ready) return;
-    float width = lbl_80598A60.namCamWidth;
-    float height = lbl_80598A60.namCamHeight;
+    float width = lbl_80598A60.namCamOffsetX;
+    float height = lbl_80598A60.namCamOffsetY;
     int left = (int)(16.0f - width);
     int right = (int)(16.0f + width);
     int top = (int)(12.0f - height);

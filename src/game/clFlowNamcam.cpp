@@ -78,7 +78,8 @@ void fn_80120A08(int id);
 void fn_80121210(void);
 
 extern PlayerData g_playerData;
-extern u8 lbl_80598A60[];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern u8 g_namCamFlag;
 extern u8 g_confirmFlag;
 extern int g_gameMode;
@@ -459,8 +460,8 @@ void clFlowNamcam::Draw() {
     fn_801A0004(background);
     fn_8011FAB8();
     fn_801A1280();
-    dw = *(int *)(lbl_80598A60 + 0x4c);
-    dh = *(int *)(lbl_80598A60 + 0x48);
+    dw = lbl_80598A60.namCamOffsetX;
+    dh = lbl_80598A60.namCamOffsetY;
     if (skip == 0) {
         FlashFadeOverlay_Draw(namcam, lbl_806D9C10, lbl_806D9C14,
                               lbl_806D9C18, lbl_806D9C1C, dw, dh);
@@ -562,8 +563,8 @@ static inline int ConfirmTick(clFlowNamcam *self) {
 
             GX_BeginDraw();
             GXTexModeSync();
-            cfgX = *(int *)(lbl_80598A60 + 0x4c);
-            cfgY = *(int *)(lbl_80598A60 + 0x48);
+            cfgX = lbl_80598A60.namCamOffsetX;
+            cfgY = lbl_80598A60.namCamOffsetY;
             ctx = GetDisplayContext(GetDisplayBufferIndex());
             DrawNamCamImage(ctx, self->namcam->tex, 0x140, 0xf0, 6,
                             (int)FLOAT_NAMCAM_LEFT - cfgX - 7,

@@ -1854,7 +1854,8 @@ int fn_8013BFCC(int id) {
     return CourseTables_rodata_803600AC[id];
 }
 
-extern signed char lbl_80598A60[];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern unsigned char IsCardValid(void);
 
 #pragma exceptions on
@@ -1877,7 +1878,7 @@ void *fn_8013BFF8(int course, int kind, int lang)
     } else {
         idx = course - 1;
     }
-    if (!lbl_80598A60[0x20]) {
+    if (!lbl_80598A60.region) {
         row = lbl_8035DBA0;
         return row[idx].tex[kind];
     }

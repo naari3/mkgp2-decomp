@@ -17,7 +17,8 @@ extern unsigned char lbl_806D1224;
 extern unsigned char g_cardReceiptTestFlag;
 extern unsigned char lbl_806D122A;
 extern unsigned char lbl_806D122B;
-extern unsigned char lbl_80598A60[];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 
 /* Map the card's failure status to an error code (0 = not determined). */
 static inline void Sci2Card_SetFailCode(void)
@@ -75,13 +76,13 @@ unsigned char Sci2Card_WaitResetComplete(void)
         lbl_806D1210 = 1;
         lbl_806D122B = 0;
         g_cardReceiptTestFlag = 0;
-        lbl_80598A60[0x270] = 0;
-        Backup_PublishShadowCopy_Inline(lbl_80598A60);
+        lbl_80598A60.b270 = 0;
+        Backup_PublishShadowCopy_Inline(&lbl_80598A60);
         return 1;
     }
     g_cardReceiptTestFlag = 1;
-    lbl_80598A60[0x270] = 1;
-    Backup_PublishShadowCopy_Inline(lbl_80598A60);
+    lbl_80598A60.b270 = 1;
+    Backup_PublishShadowCopy_Inline(&lbl_80598A60);
     Sci2Card_SetFailCode();
     return 1;
 }

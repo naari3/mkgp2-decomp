@@ -4,7 +4,8 @@
 #include "game/os_time.h"
 
 /*
- * Backup record: working copy lbl_80598A60 and the published copy
+ * Word view of the backup record (BackupData in game/types/BackupData.h):
+ * working copy lbl_80598A60 and the published copy
  * g_backupShadowCopy (size 0x6A20). The header block is byte-packed (fields at
  * +0x2B/+0x53/+0x57/+0x5B are unaligned); the alignment holes at +0x01,
  * +0x14, +0x32 and +0x61 are never transferred by the publish routines.
@@ -15,7 +16,7 @@ typedef struct BackupBytes4 {
 } BackupBytes4;
 
 #pragma options align=packed
-typedef struct BackupData {
+typedef struct BackupWords {
     unsigned char b00;
     unsigned char pad01[3];
     unsigned int w04;
@@ -50,14 +51,14 @@ typedef struct BackupData {
     struct { unsigned int w[0x26C / 4]; } stats;  /* 0x274 */
     struct { unsigned int w[0x2D00 / 4]; } blk4E0;
     struct { unsigned int w[0x3840 / 4]; } blk31E0;
-} BackupData; /* size 0x6A20 */
+} BackupWords; /* size 0x6A20 */
 #pragma options align=reset
 
 extern unsigned char lbl_806D1120; /* backup available */
 extern int lbl_806D1128;           /* backup busy */
-extern BackupData lbl_80598A60;    /* working copy */
-extern BackupData g_backupShadowCopy;    /* published copy */
-extern void fn_80288210(int, BackupData *);
+extern BackupWords lbl_80598A60;    /* working copy */
+extern BackupWords g_backupShadowCopy;    /* published copy */
+extern void fn_80288210(int, BackupWords *);
 
 /* Field-by-field publish of the working copy (alignment holes skipped). */
 static inline void Backup_CopyToPublished(void) {

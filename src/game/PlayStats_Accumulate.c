@@ -35,7 +35,8 @@ typedef struct PlayStatsRace {
 } PlayStatsRace;
 
 extern PlayStatsRace PlayStats_bss_805AC2E0;
-extern unsigned char lbl_80598A60[];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern PlayerData g_playerData;
 extern unsigned char PlayStats_data_806CF008; /* stats enabled */
 extern int PlayStats_data_806CF00C; /* finish rank */
@@ -68,7 +69,7 @@ void PlayStats_AccumulatePlayTime(unsigned char catchUp) {
     int n;
     int i;
 
-    if ((int)lbl_80598A60[0x20] == 2 || g_playerData.volumeFlag == 0) {
+    if ((int)lbl_80598A60.region == 2 || g_playerData.volumeFlag == 0) {
         PlayStats_data_806CF00C = 1;
         return;
     }

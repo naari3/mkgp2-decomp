@@ -44,8 +44,8 @@ typedef struct BackupData {
     /* 0x044 */ unsigned char itemButton2000; /* ITEM BUTTON */
     /* 0x045 */ unsigned char itemButton400;
     unsigned char pad046[2];
-    /* 0x048 */ int namCamHeight; /* default 12 */
-    /* 0x04C */ int namCamWidth; /* default -16 */
+    /* 0x048 */ int namCamOffsetY; /* NamCam picture offsets, default 12 and -16 */
+    /* 0x04C */ int namCamOffsetX;
     /* 0x050 */ unsigned char freeVs2P;
     /* 0x051 */ unsigned char freeVs3P;
     /* 0x052 */ unsigned char freeVs4P;

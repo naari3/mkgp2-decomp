@@ -63,8 +63,8 @@ int Backup_LoadFromMemoryOrInit(void)
     lbl_80598A60.brakeCalib = 0;
     lbl_80598A60.itemButton2000 = 1;
     lbl_80598A60.itemButton400 = 1;
-    lbl_80598A60.namCamHeight = 0x0C;
-    lbl_80598A60.namCamWidth = -0x10;
+    lbl_80598A60.namCamOffsetY = 0x0C;
+    lbl_80598A60.namCamOffsetX = -0x10;
     lbl_80598A60.freeVs2P = 0;
     lbl_80598A60.freeVs3P = 0;
     lbl_80598A60.freeVs4P = 0;

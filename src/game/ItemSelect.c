@@ -60,7 +60,8 @@ typedef struct SlotEntry {
 } SlotEntry;
 
 extern int lbl_806CF110;
-extern unsigned char lbl_80598A60[0x4A];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 
 /* StrPcb-side helpers (renamed in Ghidra; not yet promoted in symbols.txt) */
 extern void *StrPcb_GetInstance(void);
@@ -111,11 +112,11 @@ void ItemSelect_Reset(unsigned char *self, unsigned char newValue) {
     if (self[0x7c] == 1) {
         *(int *)(self + 0x80) = 0;
         if (self[0x7c] == 1) {
-            if (lbl_80598A60[0x44] == 1) {
+            if (lbl_80598A60.itemButton2000 == 1) {
                 pcb = StrPcb_GetInstance();
                 StrPcb_ClearStatusBits(pcb, 4);
             }
-            if (lbl_80598A60[0x45] == 1) {
+            if (lbl_80598A60.itemButton400 == 1) {
                 pcb = StrPcb_GetInstance();
                 StrPcb_ClearStatusBits(pcb, 8);
             }
@@ -131,11 +132,11 @@ void *ItemSelect_Dtor(unsigned char *self, short freeSelf) {
         *(int *)(self + 0x78) = 0;
         *(int *)(self + 0x80) = 0;
         if (self[0x7c] == 1) {
-            if (lbl_80598A60[0x44] == 1) {
+            if (lbl_80598A60.itemButton2000 == 1) {
                 pcb = StrPcb_GetInstance();
                 StrPcb_ClearStatusBits(pcb, 4);
             }
-            if (lbl_80598A60[0x45] == 1) {
+            if (lbl_80598A60.itemButton400 == 1) {
                 pcb = StrPcb_GetInstance();
                 StrPcb_ClearStatusBits(pcb, 8);
             }
@@ -184,10 +185,10 @@ extern "C" void *ItemSelect_Init(void *selfArg, void *vtable, int mode) {
     self[0x7c] = mode;
     *(int *)(self + 0x80) = 0;
     if (self[0x7c] == 1) {
-        if (lbl_80598A60[0x44] == 1) {
+        if (lbl_80598A60.itemButton2000 == 1) {
             StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
         }
-        if (lbl_80598A60[0x45] == 1) {
+        if (lbl_80598A60.itemButton400 == 1) {
             StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
         }
     }

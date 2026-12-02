@@ -208,7 +208,8 @@ struct VSRaceRow { signed char laps; unsigned char pad[3]; float remaining, bonu
 
 extern "C" {
 
-extern unsigned char lbl_80598A60[];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern VSPeer PCBCheckRecv_bss_805A6154[];
 extern VSCar* g_carObjects[];
 extern VSItems* g_itemSelects[];
@@ -330,7 +331,7 @@ void VSMode_Init(void* self_)
 
     VSPeer* table = PCBCheckRecv_bss_805A6154;
     VSMode_FrameUpdate_bss_806D12FC = 0;
-    lbl_806CF140 = (signed char)lbl_80598A60[0x21] - 1;
+    lbl_806CF140 = (signed char)lbl_80598A60.cabinet - 1;
     VSMode_Init_data_806CF144 = g_localPcbRole - 2;
     int i;
     int peers = 0;

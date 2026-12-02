@@ -10,7 +10,8 @@
 extern const float lbl_806D241C;
 extern const float StrPcb_rodata_802E9848[3];
 extern int StrPcb_BeginEffect_rodata_802E9838[];
-extern u8 lbl_80598A60[];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern unsigned int StrPcb_bss_806D1008;
 
 extern int Clamp_Int(int value, int min, int max);
@@ -67,10 +68,10 @@ void StrPcb_ClearStatusBits(StrPcbCmd *pcb, u8 bits)
 
 void StrPcb_SetStatusBits(StrPcbCmd *pcb, u8 bits, u8 force)
 {
-    if (!force && (bits & 4) && lbl_80598A60[0x44] == 0) {
+    if (!force && (bits & 4) && lbl_80598A60.itemButton2000 == 0) {
         bits &= ~4;
     }
-    if (!force && (bits & 8) && lbl_80598A60[0x45] == 0) {
+    if (!force && (bits & 8) && lbl_80598A60.itemButton400 == 0) {
         bits &= ~8;
     }
     pcb->status24 |= bits;

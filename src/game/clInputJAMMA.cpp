@@ -25,7 +25,8 @@ int fn_8028AC1C(int node, unsigned char counter);
 int fn_80293580(void);
 extern unsigned short g_jvsOperatorBits[16];
 extern volatile unsigned short g_jvsPlayerButtons[16];
-extern unsigned char lbl_80598A60[];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern int g_steeringMaxRange;
 extern int g_steeringCenterRaw;
 extern int g_accelCenterRaw;
@@ -287,7 +288,7 @@ void clInputJAMMA::Read()
         }
     }
 
-    if (lbl_80598A60[0x44] == 1) {
+    if (lbl_80598A60.itemButton2000 == 1) {
         if (mPrev & 0x4000) {
             mRepeatA = 0x12;
         } else if (mRepeatA != 0) {
@@ -300,7 +301,7 @@ void clInputJAMMA::Read()
         bits &= ~0x4000;
     }
 
-    if (lbl_80598A60[0x45] == 1) {
+    if (lbl_80598A60.itemButton400 == 1) {
         if (mPrev & 0x8000) {
             mRepeatB = 0x12;
         } else if (mRepeatB != 0) {

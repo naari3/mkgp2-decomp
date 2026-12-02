@@ -338,16 +338,16 @@
     "@243": "clFlowNamcam",
     "@244": "MileageFlow_Init_data_8049AD34",
     "@245": "lbl_8039B208",
-    "@284": "@etb_80013FE0",
-    "@285": "@eti_80027DA0",
-    "@325": "@etb_80014008",
-    "@326": "@eti_80027DAC",
-    "@415": "@etb_80014010",
-    "@416": "@eti_80027DB8",
-    "@441": "@etb_80014018",
-    "@442": "@eti_80027DC4",
-    "@543": "@etb_80014020",
-    "@544": "@eti_80027DD0"
+    "@285": "@etb_80013FE0",
+    "@286": "@eti_80027DA0",
+    "@326": "@etb_80014008",
+    "@327": "@eti_80027DAC",
+    "@416": "@etb_80014010",
+    "@417": "@eti_80027DB8",
+    "@442": "@etb_80014018",
+    "@443": "@eti_80027DC4",
+    "@544": "@etb_80014020",
+    "@545": "@eti_80027DD0"
   },
   "_comment": "Per-TU mapping of user-emitted extab/extabindex C symbol names to the anonymous local @etb_/@eti_ names dtk dol split writes into symbols.txt. Used by tools/postprocess_extab_user.py via llvm-objcopy --redefine-sym. Each TU's mapping must cover every manually emitted extab/extabindex symbol in source order; unlisted symbols pass through unchanged (and will trip dtk dol diff).",
   "src/game/bitread/fn_8018B31C.c": {
@@ -900,7 +900,9 @@
   },
   "src/game/CardSave_Tick_PollCleaningResult.c": {
     "extab_CardSave_Tick_PollCleaningResult": "@etb_80009490",
-    "extabindex_CardSave_Tick_PollCleaningResult": "@eti_80022004"
+    "extabindex_CardSave_Tick_PollCleaningResult": "@eti_80022004",
+    "@126": "@etb_80009490",
+    "@127": "@eti_80022004"
   },
   "src/game/CardSave_Tick_CaptureAndStart.c": {
     "@63": "@etb_80009498",
@@ -2554,7 +2556,9 @@
   },
   "src/game/Backup_LoadFromMemoryOrInit.c": {
     "extab_Backup_LoadFromMemoryOrInit": "@etb_800082E8",
-    "extabindex_Backup_LoadFromMemoryOrInit": "@eti_8002120C"
+    "extabindex_Backup_LoadFromMemoryOrInit": "@eti_8002120C",
+    "@18": "@etb_800082E8",
+    "@19": "@eti_8002120C"
   },
   "src/game/Backup_PublishShadowCopy.c": {
     "extab_Backup_PublishShadowCopy": "@etb_800082F0",
@@ -2622,16 +2626,16 @@
     "g_gameMode_p3": "g_gameMode",
     "lbl_806D1050_p3": "lbl_806D1050",
     "ProcessSystemTick_p3": "ProcessSystemTick",
-    "@1014": "@etb_8000962C",
-    "@1015": "@eti_80022238",
-    "@1090": "@etb_80009634",
-    "@1091": "@eti_80022244",
-    "@1304": "@etb_8000963C",
-    "@1305": "@eti_80022250",
-    "@1311": "@etb_80009744",
-    "@1312": "@eti_8002225C",
-    "@1315": "@etb_80009760",
-    "@1316": "@eti_80022268",
+    "@1015": "@etb_8000962C",
+    "@1016": "@eti_80022238",
+    "@1091": "@etb_80009634",
+    "@1092": "@eti_80022244",
+    "@1305": "@etb_8000963C",
+    "@1306": "@eti_80022250",
+    "@1312": "@etb_80009744",
+    "@1313": "@eti_8002225C",
+    "@1316": "@etb_80009760",
+    "@1317": "@eti_80022268",
     "__ct__10VSInput_p2Fv": "InputManager_Init",
     "__ct__11VSCamera_p2FfifiPv": "Camera_Create",
     "__ct__8VSCar_p2FiiiiUciiUcfff": "CarObject_Init",
@@ -5868,8 +5872,8 @@
     "__nwa__FUl": "FUN_8003b120",
     "__dla__FPv": "MemoryManager_Free",
     "Update__9CreditHudFv": "fn_80218B80",
-    "@26": "@etb_8001A8DC",
-    "@27": "@eti_8002A1AC"
+    "@27": "@etb_8001A8DC",
+    "@28": "@eti_8002A1AC"
   },
   "src/game/anon_80218D98.cpp": {
     "__nw__FUl": "Alloc",
@@ -10281,8 +10285,8 @@
     "__ct__9CreditHudFi": "fn_80218E24",
     "__dt__9CreditHudFv": "fn_80218D98",
     "Update__9CreditHudFv": "fn_80218B80",
-    "@88": "@etb_80005618",
-    "@89": "@eti_8001F3C4"
+    "@89": "@etb_80005618",
+    "@90": "@eti_8001F3C4"
   },
   "src/game/LakituStart_Init.cpp": {
     "__ct__11LakituStartFPCvifff": "LakituStart_Init",
@@ -14101,14 +14105,14 @@
     "@112": "global:clFlowEntry",
     "@113": "global:lbl_8049A86C",
     "@114": "global:lbl_8039985C",
-    "@123": "@etb_80013124",
-    "@124": "@eti_800279D4",
-    "@196": "@etb_8001312C",
-    "@197": "@eti_800279E0",
-    "@211": "@etb_80013144",
-    "@212": "@eti_800279EC",
-    "@240": "@etb_8001314C",
-    "@241": "@eti_800279F8",
+    "@124": "@etb_80013124",
+    "@125": "@eti_800279D4",
+    "@197": "@etb_8001312C",
+    "@198": "@eti_800279E0",
+    "@212": "@etb_80013144",
+    "@213": "@eti_800279EC",
+    "@241": "@etb_8001314C",
+    "@242": "@eti_800279F8",
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
     "__dt__13clFlowProcessFv": "dtor_801BA14C",
     "__ct__9SpriteObjFiiff": "fn_801A08B8",
@@ -14246,26 +14250,26 @@
     "@273": "lbl_802E9904",
     "@277": "lbl_802E991C",
     "@282": "lbl_802E9934",
-    "@270": "@etb_80005E28",
-    "@271": "@eti_8001FA78",
-    "@274": "@etb_80005E30",
-    "@275": "@eti_8001FA84",
-    "@278": "@etb_80005E38",
-    "@279": "@eti_8001FA90",
-    "@283": "@etb_80005E40",
-    "@284": "@eti_8001FA9C",
-    "@287": "@etb_80005E48",
-    "@288": "@eti_8001FAA8",
-    "@290": "@etb_80005E50",
-    "@291": "@eti_8001FAB4",
-    "@293": "@etb_80005E58",
-    "@294": "@eti_8001FAC0",
-    "@297": "@etb_80005E60",
-    "@298": "@eti_8001FACC",
-    "@360": "@etb_80005E68",
-    "@361": "@eti_8001FAD8",
-    "@363": "@etb_80005E70",
-    "@364": "@eti_8001FAE4"
+    "@271": "@etb_80005E28",
+    "@272": "@eti_8001FA78",
+    "@275": "@etb_80005E30",
+    "@276": "@eti_8001FA84",
+    "@279": "@etb_80005E38",
+    "@280": "@eti_8001FA90",
+    "@284": "@etb_80005E40",
+    "@285": "@eti_8001FA9C",
+    "@288": "@etb_80005E48",
+    "@289": "@eti_8001FAA8",
+    "@291": "@etb_80005E50",
+    "@292": "@eti_8001FAB4",
+    "@294": "@etb_80005E58",
+    "@295": "@eti_8001FAC0",
+    "@298": "@etb_80005E60",
+    "@299": "@eti_8001FACC",
+    "@361": "@etb_80005E68",
+    "@362": "@eti_8001FAD8",
+    "@364": "@etb_80005E70",
+    "@365": "@eti_8001FAE4"
   },
   "src/game/JvsInputStubs.c": {
     "__ct__16clInputInterfaceFv": "JvsInput_SetVtable",
@@ -16872,5 +16876,65 @@
     "@45": "@eti_80029EA0",
     "@54": "@etb_80019CB0",
     "@55": "@eti_80029EAC"
+  },
+  "src/game/CardSlotFlag.cpp": {
+    "@9": "@etb_8001CE1C",
+    "@10": "@eti_8002AF80"
+  },
+  "src/game/CourseTables.c": {
+    "@70": "@etb_8000D3A8",
+    "@71": "@eti_80024D58",
+    "@84": "@etb_8000D3B0",
+    "@85": "@eti_80024D64",
+    "@95": "@etb_8000D3B8",
+    "@96": "@eti_80024D70",
+    "@106": "@etb_8000D3C0",
+    "@107": "@eti_80024D7C",
+    "@117": "@etb_8000D3C8",
+    "@118": "@eti_80024D88"
+  },
+  "src/game/Debug.c": {
+    "@5": "@etb_80005708",
+    "@6": "@eti_8001F40C",
+    "@11": "@etb_80005710",
+    "@12": "@eti_8001F418",
+    "@20": "@etb_80005718",
+    "@21": "@eti_8001F424"
+  },
+  "src/game/DebugTextOutput.c": {
+    "@9": "@etb_800058A0",
+    "@10": "@eti_8001F4FC",
+    "@19": "@etb_800058A8",
+    "@20": "@eti_8001F508"
+  },
+  "src/game/PlayStats_Accumulate.c": {
+    "@601": "@etb_80009280",
+    "@602": "@eti_80021D4C"
+  },
+  "src/game/Sci2Card_WaitResetComplete.c": {
+    "@46": "@etb_80009468",
+    "@47": "@eti_80021FC8"
+  },
+  "src/game/StrPcb_Commands.c": {
+    "@50": "@etb_80005CE8",
+    "@51": "@eti_8001F958",
+    "@67": "@etb_80005CF0",
+    "@68": "@eti_8001F964",
+    "@90": "@etb_80005CF8",
+    "@91": "@eti_8001F970",
+    "@97": "@etb_80005D00",
+    "@98": "@eti_8001F97C",
+    "@135": "@etb_80005D08",
+    "@136": "@eti_8001F988",
+    "@157": "@etb_80005D10",
+    "@158": "@eti_8001F994"
+  },
+  "src/game/clsound/fn_80190D24.c": {
+    "@151": "@etb_8001224C",
+    "@152": "@eti_800270EC"
+  },
+  "src/game/fn_801D680C.c": {
+    "@173": "@etb_80015314",
+    "@174": "@eti_80028100"
   }
 }
