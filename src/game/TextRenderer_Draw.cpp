@@ -42,9 +42,7 @@ extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
     cosine = (float)cos(draw.text->angle);
     extraAdvance = lbl_806DA76C;
 
-    /* fakematch (MWCC): keep the sentinel read separate from the glyph read.
-     * natural: draw.text->glyphs[i] != 0xFFFF */
-    while ((const volatile unsigned short &)draw.text->glyphs[i] != 0xFFFF && i < 256) {
+    while (draw.text->glyphs[i] != 0xFFFF && i < 256) {
         float y = cursorY * draw.text->scaleY;
         float x = cursorX * draw.text->scaleX;
         extraAdvance += draw.text->advance;
