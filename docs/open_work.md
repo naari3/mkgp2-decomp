@@ -833,6 +833,13 @@ Tried without result this round:
     function (declared before the destructor, out of line in a header)
     does not move the thunk either: thunks are emitted at the end, in the
     main file's section.
+  - Hud* thunk (12-02, more): with Destroy in the class body and -sym on,
+    a header function generated after every .cpp function does move the
+    thunk right after Destroy (tested with an unused function in a header
+    included first: extab and .text order then match), but mwld keeps that
+    function (static or global, it sits in the thunk's section), so the
+    DOL grows. The original's last function must have been one the link
+    drops (a weak inline kept in another unit?).
   - PreviewModel (12-02): ~clCSModelInterface must stay inline in the
     class (out of line, KartPreview loses 8 bytes: its derived dtor inlines
     the empty base). With Draw in a header included first it is flushed

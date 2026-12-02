@@ -1,5 +1,7 @@
-
-/* sdata symbols referenced from asm */
+/* FlowDispatcher_Create (0x8002CB80) and ~ScopedTimer (0x8002CCD8).
+ * ~ScopedTimer is defined in game/FlowScopedTimer.h, included before
+ * FlowDispatcher_Create: it is generated first (its extab entry is first)
+ * and under -sym on its .text follows this file's. */
 #include "game/types/size_t.h"
 extern "C" const char lbl_806D2264[4];
 /* === extracted from auto_FlowDispatcher_Creat_text === */
@@ -27,31 +29,6 @@ extern "C" unsigned int lbl_806D2288;
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 extern "C" const char FlowDispatcher_Create_rodata_802E8DBC[];
-
-/* --- forward decls --- */
-extern "C" void __dt__11ScopedTimerFv(void);
-
-class ScopedTimer {
-public:
-    ~ScopedTimer();
-    static void operator delete(void *ptr) { MemoryManager_TimedFree(ptr); }
-
-private:
-    unsigned int m_startTick;
-    int m_slot;
-};
-
-/* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned char extab___dt__11ScopedTimerFv[8] = {
-    0x10, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex___dt__11ScopedTimerFv = {
-    (void *)&__dt__11ScopedTimerFv, 0x000000A4, (void *)extab___dt__11ScopedTimerFv
-};
 
 #include "game/types/FlowEntry.h"
 
@@ -102,6 +79,8 @@ struct FlowDispatcher {
 
 extern "C" FlowDispatcher *FlowDispatcher_Create_bss_806D0F80;
 
+#include "game/FlowScopedTimer.h"
+
 #pragma exceptions on
 extern "C" FlowDispatcher *FlowDispatcher_Create(FlowEntry *table, int start) {
     if (FlowDispatcher_Create_bss_806D0F80 == 0) {
@@ -110,58 +89,3 @@ extern "C" FlowDispatcher *FlowDispatcher_Create(FlowEntry *table, int start) {
     return FlowDispatcher_Create_bss_806D0F80;
 }
 #pragma exceptions reset
-
-#pragma exceptions off
-#ifdef NON_MATCHING
-/* Equivalent C++ for the PC port (docs/nonmatching_c.md): the natural
- * destructor, as MainGameLoop's inlined copies have it. */
-ScopedTimer::~ScopedTimer()
-{
-    unsigned int elapsed = ((OSGetTick() - m_startTick) << 3) /
-        (((*(volatile unsigned int *)0x800000F8) >> 2) / 125000);
-    Profiler_RecordFrame(m_slot, (float)elapsed / 1000000.0f);
-}
-#else
-ScopedTimer::~ScopedTimer()
-{
-    register int slot;
-    register float value;
-    double cookie;
-
-    OSGetTick();
-
-    /*
-     * A direct C++ spelling gets this destructor to a two-instruction schedule
-     * mismatch. Keep the canonical destructor in C++ ownership, but pin the
-     * small timer arithmetic sequence that CW otherwise keeps reshuffling.
-     */
-    asm {
-    opword 0x3CA08000
-    opword 0x3C80431C
-    opword 0x80A500F8
-    opword 0x3C004330
-    opword 0x38C4DE83
-    opword 0x80FE0000
-    opword 0x54A4F0BE
-    stw r0, cookie
-    opword 0x7C062016
-    opword 0x7C671850
-    lfd f2, lbl_806D2288(r2)
-    opword 0x54641838
-    lfs f0, lbl_806D2280(r2)
-    opword 0x807E0004
-    opword 0x54008BFE
-    opword 0x7C040396
-    stw r0, cookie+4
-    lfd f1, cookie
-    fsubs f1, f1, f2
-    fdivs f1, f1, f0
-    mr slot, r3
-    fmr value, f1
-    }
-
-    Profiler_RecordFrame(slot, value);
-}
-#endif
-#pragma exceptions reset
-
