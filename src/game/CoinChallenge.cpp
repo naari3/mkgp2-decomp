@@ -127,7 +127,7 @@ void ChallengeGoalCamera_Update(void *, void *, void *);
 void Fog_UpdateFromCourseScene3D();
 void LakituStart_UpdateCountdown(void *);
 void CourseEnvironment_UpdateAndCullZones_Timed(void *);
-void fn_8013A534();
+void CoinSystem_TimedUpdate();
 int Clamp_Int(int, int, int);
 void SpriteLayer_SetResource(void *, int);
 unsigned char IsCardValid();
@@ -166,7 +166,7 @@ void fn_8016B32C(void *);
 void *SetActiveCamera(int a, void *cam);
 void SetPlayerCarObject(void *car);
 void SpriteHandle_Destroy(SpriteHandle *h);
-void fn_8013A6F8(void);
+void CoinSystem_Shutdown(void);
 void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
@@ -347,7 +347,7 @@ clCGameYI::~clCGameYI() {
     delete env;
     delete icons;
     delete hud;
-    fn_8013A6F8();
+    CoinSystem_Shutdown();
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
@@ -426,7 +426,7 @@ int clCGameYI::Update() {
     LakituStart_UpdateCountdown(lakitu);
     CourseEnvironment_UpdateAndCullZones_Timed(env);
     before = CarObject_GetRenderObj(car)->coins;
-    fn_8013A534();
+    CoinSystem_TimedUpdate();
     if (g_raceEnded != 1) {
         after = CarObject_GetRenderObj(car)->coins;
         SetCoinIcons(icons, Clamp_Int(after, 0, targetCoins));

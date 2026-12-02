@@ -71,8 +71,8 @@ extern unsigned int lbl_806D7BAC;
 extern unsigned int lbl_806D7BB0;
 extern unsigned int lbl_806D7BB4;
 extern unsigned int lbl_806D7BB8;
-extern void fn_80146160(LapItem *p);
-extern void fn_80146188(LapItem *p);
+extern void CSParts_PlayTrack1(LapItem *p);
+extern void CSParts_PlayTrack0(LapItem *p);
 extern void fn_80167310(void *p);
 extern void fn_8016733C(void *p);
 extern void fn_801673A8(void *p);
@@ -336,9 +336,9 @@ void clCSPartsYNWindow::Update()
                 clMnTimeSprTask_SetPos(self->cd, 586.0f, 55.0f);
             }
             if (self->cur == 0) {
-                fn_80146160(((LapItem *)self->gauge));
+                CSParts_PlayTrack1(((LapItem *)self->gauge));
             } else {
-                fn_80146188(((LapItem *)self->gauge));
+                CSParts_PlayTrack0(((LapItem *)self->gauge));
             }
         }
         break;
@@ -375,9 +375,9 @@ void clCSPartsYNWindow::Update()
                     self->f1C = 0.0f;
                 }
                 if (i == 0) {
-                    fn_80146160(((LapItem *)self->gauge));
+                    CSParts_PlayTrack1(((LapItem *)self->gauge));
                 } else {
-                    fn_80146188(((LapItem *)self->gauge));
+                    CSParts_PlayTrack0(((LapItem *)self->gauge));
                 }
             } else {
                 s->scx = 1.0f;

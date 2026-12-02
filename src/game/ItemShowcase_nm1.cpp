@@ -55,11 +55,11 @@ void fn_8014D2AC(ShowShellA *s);
 void PumpPair_SetAlpha(ShowShellB *s, float alpha);
 void PumpPair_Queue(ShowShellB *s);
 void fn_8014CFA0(ShowShellB *s);
-void fn_8013AB74(ShowAnim *a, int layer, int frame);
+void CSAnim_DrawTrack(ShowAnim *a, int layer, int frame);
 void clCSAnim_update(ShowAnim *a, float x, float y, float alpha);
-void fn_8013B300(ShowAnim *a, int frame);
-void fn_8013B4FC(ShowAnim *a, int frame);
-void fn_8013B7A8(ShowAnim *a, ShowAnim *next);
+void CSAnim_ResetTrack(ShowAnim *a, int frame);
+void CSAnim_PlayTrack(ShowAnim *a, int frame);
+void CSAnim_Append(ShowAnim *a, ShowAnim *next);
 }
 
 #include "game/types/ItemShowcase.h"
@@ -161,7 +161,7 @@ ItemShowcase::ItemShowcase(int t) {
     loaded = true;
     PreloadResource(0x96A);
     anim = new ShowAnim(0x96A, 0, 1, sparkleA, 0);
-    fn_8013B7A8(anim, new ShowAnim(0x96A, 0, 1, sparkleB, 0));
-    fn_8013B7A8(anim, new ShowAnim(0x96A, 0, 1, sparkleC, 0));
-    fn_8013B4FC(anim, -1);
+    CSAnim_Append(anim, new ShowAnim(0x96A, 0, 1, sparkleB, 0));
+    CSAnim_Append(anim, new ShowAnim(0x96A, 0, 1, sparkleC, 0));
+    CSAnim_PlayTrack(anim, -1);
 }

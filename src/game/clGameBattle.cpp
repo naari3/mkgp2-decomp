@@ -683,7 +683,7 @@ clGameBattle::~clGameBattle() {
         SetPlayerCarObject(0);
         delete lbl_806D10D0;
         lbl_806D10D0 = 0;
-        fn_8013A6F8();
+        CoinSystem_Shutdown();
         g_raceCamera = 0;
         delete lbl_806D109C;
         lbl_806D109C = 0;
@@ -917,7 +917,7 @@ void fn_8016C5CC(void);
 void TitleTracker_ResetPerRound(void *stats, int display, int lap);
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
-void fn_8013A534(void);
+void CoinSystem_TimedUpdate(void);
 void fn_8016B32C(void *weather);
 }
 
@@ -1453,7 +1453,7 @@ int clGameBattle::Update()
 
     HUD_FrameUpdate(hud);
     clItemBoxManager_Update(SINGLETON_INSTANCE(lbl_806D10D0));
-    fn_8013A534();
+    CoinSystem_TimedUpdate();
     if (g_weatherSystem != 0) {
         fn_8016B32C(g_weatherSystem);
     }

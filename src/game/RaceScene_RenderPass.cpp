@@ -369,7 +369,7 @@ void fn_8016C5CC(void);
 void TitleTracker_ResetPerRound(void *stats, int display, int lap);
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
-void fn_8013A534(void);
+void CoinSystem_TimedUpdate(void);
 void fn_8016B32C(void *weather);
 
 extern void *lbl_806D10AC;
@@ -440,7 +440,7 @@ void CourseEnvironment_Dtor(void *p, int flag);
 void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
-void fn_8013A6F8(void);
+void CoinSystem_Shutdown(void);
 void CourseBgm_Free(void);
 void SceneDrawList_Reset(void);
 void clRom_PurgeAll(void);
@@ -825,7 +825,7 @@ clGameSingle::~clGameSingle()
         SetPlayerCarObject(0);
         delete lbl_806D10D0;
         lbl_806D10D0 = 0;
-        fn_8013A6F8();
+        CoinSystem_Shutdown();
         g_raceCamera = 0;
         CourseBgm_Free();
         SceneDrawList_Reset();
@@ -1069,7 +1069,7 @@ int clGameSingle::Update()
 
     HUD_FrameUpdate(this->hud);
     clItemBoxManager_Update(ItemBoxMgr());
-    fn_8013A534();
+    CoinSystem_TimedUpdate();
     if (g_weatherSystem != 0) {
         fn_8016B32C(g_weatherSystem);
     }

@@ -6812,11 +6812,11 @@
     "@1036": "suikaTrailName",
     "...rodata.0": "SuikaBall_Init_rodata_80357008"
   },
-  "src/game/fn_8013A534.cpp": {
+  "src/game/CoinSystem_TimedUpdate.cpp": {
     "extab_fn_8013A534": "@etb_8000D2D0",
     "extabindex_fn_8013A534": "@eti_80024C8C"
   },
-  "src/game/fn_8013A6F8.cpp": {
+  "src/game/CoinSystem_Shutdown.cpp": {
     "extab_fn_8013A6F8": "@etb_8000D2E8",
     "extabindex_fn_8013A6F8": "@eti_80024C98"
   },

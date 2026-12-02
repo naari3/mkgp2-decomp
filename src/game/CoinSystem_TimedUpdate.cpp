@@ -14,7 +14,7 @@ void Profiler_RecordFrame(int id, float ms);
 extern const float lbl_806D7404;
 extern unsigned int lbl_806D7408;
 extern void __dt__11ScopedTimerFv();
-void fn_8013A534(void);
+void CoinSystem_TimedUpdate(void);
 
 }
 
@@ -38,7 +38,7 @@ private:
 
 
 
-extern "C" void fn_8013A534(void)
+extern "C" void CoinSystem_TimedUpdate(void)
 {
     ScopedTimer t(0x25);
     CoinSystem_UpdateAll();

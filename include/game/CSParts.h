@@ -23,7 +23,7 @@ extern "C" {
 extern int g_cupId;
 extern int g_gameMode;
 extern void PreloadResource(int id);
-extern void fn_8013B7A8(clCSModel *head, clCSModel *next);
+extern void CSAnim_Append(clCSModel *head, clCSModel *next);
 }
 
 struct clCSPartsInerface {
@@ -57,10 +57,10 @@ struct clCSPartsInerface {
  */
 #ifdef CSPARTS_MEMBERS
 extern "C" {
-extern void fn_8013B4FC(clCSModel *m, int n);
-extern void fn_8013B300(clCSModel *m, int n);
+extern void CSAnim_PlayTrack(clCSModel *m, int n);
+extern void CSAnim_ResetTrack(clCSModel *m, int n);
 extern void clCSAnim_update(clCSModel *m, float x, float y, float a);
-extern void fn_8013AB74(clCSModel *m, int obj, int n);
+extern void CSAnim_DrawTrack(clCSModel *m, int obj, int n);
 }
 #endif
 struct clCSParts : clCSPartsInerface {
@@ -77,10 +77,10 @@ struct clCSParts : clCSPartsInerface {
     virtual ~clCSParts();
 #endif
 #ifdef CSPARTS_MEMBERS
-    virtual void m0C() { fn_8013B4FC(model, -1); }
-    virtual void m10() { fn_8013B300(model, -1); }
+    virtual void m0C() { CSAnim_PlayTrack(model, -1); }
+    virtual void m10() { CSAnim_ResetTrack(model, -1); }
     virtual void Update() { clCSAnim_update(model, x, y, alpha); }
-    virtual void Draw() { fn_8013AB74(model, obj, -1); }
+    virtual void Draw() { CSAnim_DrawTrack(model, obj, -1); }
 #else
     virtual void m0C();
     virtual void m10();
@@ -89,7 +89,7 @@ struct clCSParts : clCSPartsInerface {
 #endif
     void Add(clCSModel *m) {
         if (model) {
-            fn_8013B7A8(model, m);
+            CSAnim_Append(model, m);
         } else {
             model = m;
         }

@@ -763,12 +763,12 @@ void HSD_JObjDispAll(void *j, int a, int b, int c);
 void HSD_JObjSetFlagsAll(void *j, int flags);
 void ConfettiField_Draw(void *p);
 void __dt__18clItemBoxResponderFv(void *p, int flag);
-void fn_8013A6F8(void);
+void CoinSystem_Shutdown(void);
 void __dt__12HomingMarkerFv(void *o, int flag);
 extern VObj *lbl_806D10D0;
 void PSMTXTrans(void *m, float x, float y, float z);
 void clItemBoxManager_Update(void *mgr);
-void fn_8013A534(void);
+void CoinSystem_TimedUpdate(void);
 void fn_801737F0(void *o);
 void fn_80173B68(void *o, void *robj);
 void fn_80173BE8(void *o);
@@ -3199,7 +3199,7 @@ inline void clCSPartsExplain::Update() {
         clItemBoxManager_Update(SINGLETON_INSTANCE(lbl_806D10D0));
     }
     if (this->t >= 600.0f) {
-        fn_8013A534();
+        CoinSystem_TimedUpdate();
     }
     {
         VfxVec eye;
@@ -3266,7 +3266,7 @@ inline clCSPartsExplain::~clCSPartsExplain() {
     ObjListSetFull_Destroy((ObjListSetFull *)this->obj4C, 1);
     delete lbl_806D10D0;
     lbl_806D10D0 = 0;
-    fn_8013A6F8();
+    CoinSystem_Shutdown();
     delete lbl_806D10AC;
     lbl_806D10AC = 0;
     SpriteHandle_ResetAll();

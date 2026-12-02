@@ -148,7 +148,7 @@ void fn_8016C5CC(void);
 void TitleTracker_ResetPerRound(void *stats, int display, int lap);
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
-void fn_8013A534(void);
+void CoinSystem_TimedUpdate(void);
 void fn_8016B32C(void *weather);
 }
 

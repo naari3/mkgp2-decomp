@@ -82,7 +82,7 @@ void fn_8016C598();
 void LapBannerScene_TriggerBannerAnim(void *);
 void fn_8016C5CC();
 void clItemBoxManager_Update(void *);
-void fn_8013A534();
+void CoinSystem_TimedUpdate();
 void fn_8016B32C(void *);
 float Saturate_Double(float, float, float);
 }

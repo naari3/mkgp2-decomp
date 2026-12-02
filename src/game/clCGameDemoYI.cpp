@@ -43,8 +43,8 @@ LineBuffer *CObj_GetLineBufferPtr(DemoSceneBase *scene);
 void *CObj_GetViewMatrix_Cached(DemoSceneBase *scene);
 void fn_80137C8C(void *view, LineBuffer *buf);
 void fn_80139810(void);
-void fn_8013A534(void);
-void fn_8013A6F8(void);
+void CoinSystem_TimedUpdate(void);
+void CoinSystem_Shutdown(void);
 void fn_80138D48(void);
 const char *GetCollisionFilename(void);
 void Collision_SetGlobalData(void *data, int arg);
@@ -167,7 +167,7 @@ clCGameDemoYI::~clCGameDemoYI() {
     if (drawHandle >= 0) {
         TransparentDraw_RemoveByOwner(drawHandle);
     }
-    fn_8013A6F8();
+    CoinSystem_Shutdown();
     SetPlayerCarObject(0);
     SetCourseScene3D(0);
     delete scene;
@@ -233,7 +233,7 @@ int clCGameDemoYI::Update() {
     float speed = 0.06981111f * dist;
     RenderObj_ItemStateMachine_Timed(driver, 0, 0.0f, speed);
     TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
-    fn_8013A534();
+    CoinSystem_TimedUpdate();
     Vec eye;
     Vec target;
     CObj_LoadProjMatrix(scene, &eye);

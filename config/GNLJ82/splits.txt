@@ -5369,7 +5369,7 @@ game/CoinSystem_UpdateAll.c:
 	.text       start:0x80139898 end:0x8013A534
 	.data       start:0x8048E4B8 end:0x8048E4E4
 
-game/fn_8013A534.cpp:
+game/CoinSystem_TimedUpdate.cpp:
 	extab       start:0x8000D2D0 end:0x8000D2E8
 	extabindex  start:0x80024C8C end:0x80024C98
 	.text       start:0x8013A534 end:0x8013A5BC
@@ -5377,7 +5377,7 @@ game/fn_8013A534.cpp:
 game/CoinSystem_RemoveCoins.c:
 	.text       start:0x8013A5BC end:0x8013A6F8
 
-game/fn_8013A6F8.cpp:
+game/CoinSystem_Shutdown.cpp:
 	extab       start:0x8000D2E8 end:0x8000D2F0
 	extabindex  start:0x80024C98 end:0x80024CA4
 	.text       start:0x8013A6F8 end:0x8013A778
@@ -5537,12 +5537,12 @@ game/clCSPartsTARanking.cpp:
 	.data       start:0x8048EEE8 end:0x8048EF78
 	.sdata      start:0x806CF750 end:0x806CF788
 
-game/fn_80146160.c:
+game/CSParts_PlayTrack1.c:
 	extab       start:0x8000DE5C end:0x8000DE64
 	extabindex  start:0x80025280 end:0x8002528C
 	.text       start:0x80146160 end:0x80146188
 
-game/fn_80146188.c:
+game/CSParts_PlayTrack0.c:
 	extab       start:0x8000DE64 end:0x8000DE6C
 	extabindex  start:0x8002528C end:0x80025298
 	.text       start:0x80146188 end:0x801461B0

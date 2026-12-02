@@ -50,8 +50,8 @@ typedef struct Coin {
     CoinSpark sparks[5];   /* 0x70 */
 } Coin;
 
-extern Coin *lbl_806D1534;
-extern int lbl_806D1538;
+extern Coin *g_coinRows;
+extern int g_coinRowCount;
 extern int CoinSystem_bss_806D153C;
 extern int CoinSystem_bss_806D1540;
 extern int CoinSystem_bss_806D1544;
@@ -115,7 +115,7 @@ void CoinSystem_UpdateAll(void)
     Mtx m;
     Coin *p;
 
-    if (lbl_806D1538 == 0) {
+    if (g_coinRowCount == 0) {
         return;
     }
 
@@ -124,7 +124,7 @@ void CoinSystem_UpdateAll(void)
         if (kart == 0 || kart->slot < 0 || kart->slot > 3) {
             continue;
         }
-        for (p = lbl_806D1534; p < lbl_806D1534 + lbl_806D1538; p++) {
+        for (p = g_coinRows; p < g_coinRows + g_coinRowCount; p++) {
             if (kart->coins >= 99) {
                 break;
             }
@@ -156,7 +156,7 @@ void CoinSystem_UpdateAll(void)
         CoinSystem_bss_806D153C--;
     }
 
-    for (c = lbl_806D1534; c < lbl_806D1534 + lbl_806D1538; c++) {
+    for (c = g_coinRows; c < g_coinRows + g_coinRowCount; c++) {
         switch (c->state) {
         case 0:
             if (c->timer > 0.0f) {

@@ -4,7 +4,7 @@ C_REGION_BEGIN
  * clCSAnim (csAnim.cpp): keyframed sprite animation node list.
  * .text 0x8013AB74..0x8013BA90
  *
- * fn_8013BA78 (Reset) is inlined into its callers here; the weak
+ * CSAnim_Reset (Reset) is inlined into its callers here; the weak
  * out-of-line copy CW emits is superseded by the strong definition in
  * csAnim_Reset.c, which sits at the address following this TU.
  *
@@ -85,18 +85,18 @@ extern void ResCtrl_Init(void *res);
 
 void clCSAnim_update(CSAnim *n, float x, float y, float alpha);
 
-inline void fn_8013BA78(CSAnim *n) {
+inline void CSAnim_Reset(CSAnim *n) {
     n->flags = 2;
     n->frame = 0;
     n->index = 0;
 }
 
-void fn_8013AB74(CSAnim *n, void *arg, int id) {
+void CSAnim_DrawTrack(CSAnim *n, void *arg, int id) {
     if ((id < 0 || n->id == id) && n->keys && (n->flags & 4)) {
         SpriteHandle_DrawOnce(&n->res, arg);
     }
     if (n->next) {
-        fn_8013AB74(n->next, arg, id);
+        CSAnim_DrawTrack(n->next, arg, id);
     }
 }
 
@@ -188,7 +188,7 @@ extern "C" void clCSAnim_update(CSAnim *n, float x, float y, float alpha) {
                 n->color[3] = c;
                 return;
             } else {
-                fn_8013BA78(n);
+                CSAnim_Reset(n);
                 return;
             }
         next:;
@@ -248,28 +248,28 @@ C_REGION_BEGIN
 
 const int lbl_806D7498 = 1;
 
-void fn_8013B300(CSAnim *n, int id) {
+void CSAnim_ResetTrack(CSAnim *n, int id) {
     if (id < 0 || n->id == id) {
-        fn_8013BA78(n);
+        CSAnim_Reset(n);
     }
     if (n->next) {
-        fn_8013B300(n->next, id);
+        CSAnim_ResetTrack(n->next, id);
     }
 }
 
-void fn_8013B4FC(CSAnim *n, int id) {
+void CSAnim_PlayTrack(CSAnim *n, int id) {
     if ((id < 0 || n->id == id) && n->keys && !(n->flags & 1)) {
-        fn_8013BA78(n);
+        CSAnim_Reset(n);
         n->flags |= lbl_806D7498;
     }
     if (n->next) {
-        fn_8013B4FC(n->next, id);
+        CSAnim_PlayTrack(n->next, id);
     }
 }
 
-void fn_8013B7A8(CSAnim *n, CSAnim *add) {
+void CSAnim_Append(CSAnim *n, CSAnim *add) {
     if (n->next) {
-        fn_8013B7A8(n->next, add);
+        CSAnim_Append(n->next, add);
         return;
     }
     n->next = add;
@@ -293,7 +293,7 @@ CSAnim *clCSModel_ctor(CSAnim *n, int res, int res20, int mode, CSAnimKey *keys,
     n->id = id;
     n->keys = 0;
     ResCtrl_Init(&n->res);
-    fn_8013BA78(n);
+    CSAnim_Reset(n);
     n->next = 0;
     if (keys == 0) {
         return n;

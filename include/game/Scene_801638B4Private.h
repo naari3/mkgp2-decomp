@@ -68,7 +68,7 @@ void SceneFlow_SetFlag1048(unsigned char);
 void CourseEnvironment_Dtor(void *, int);
 void *GetRaceContextPtr();
 void RankingTable_Init(void *);
-void fn_8013A6F8();
+void CoinSystem_Shutdown();
 void CourseBgm_Free();
 void HSD_FObjForceLinearInterp(int);
 void RandSeedDebug_SetEnable(unsigned char);

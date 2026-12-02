@@ -354,7 +354,7 @@ void SetPlayerCarObject(void *car);
 #else /* this namespace declares SetPlayerCarObject with other types: a view of the same object */
 static inline void SetPlayerCarObject(void * a0) { ((void (*)(void *))&::SetPlayerCarObject)(a0); }
 #endif
-void fn_8013A6F8(void);
+void CoinSystem_Shutdown(void);
 void CourseBgm_Free(void);
 void SceneDrawList_Reset(void);
 void SetResourceLoadingFlag(int flag);
@@ -612,7 +612,7 @@ TaMode::~TaMode()
     tadtor::SetPlayerCarObject(0);
     delete lbl_806D10D0;
     lbl_806D10D0 = 0;
-    fn_8013A6F8();
+    CoinSystem_Shutdown();
     tadtor::g_raceCamera = 0;
     CourseBgm_Free();
     SceneDrawList_Reset();
@@ -699,7 +699,7 @@ int TaMode::FrameUpdate()
     CarObject_FrameUpdate(tafu::g_carObjects[0], 0);
     if (!tafu::g_raceEnded && pad->Held(0x400) && GetCoinMilage(&tafu::g_playerData) >= 4000)
         CoinJumpFlasher_Toggle(tafu::g_carObjects[0]);
-    fn_8013A534();
+    CoinSystem_TimedUpdate();
     if (tafu::TaMode_FrameUpdate_bss_806D13A0) {
         coins = 0;
         if (tafu::TaMode_FrameUpdate_bss_806D1394 < tafu::TaMode_FrameUpdate_bss_806D138C) {

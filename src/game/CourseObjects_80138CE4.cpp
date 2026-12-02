@@ -37,13 +37,13 @@ struct CourseObj {
 };
 
 extern "C" {
-extern struct CourseObj *lbl_806D1534;
-extern int lbl_806D1538;
+extern struct CourseObj *g_coinRows;
+extern int g_coinRowCount;
 extern const float lbl_806D73E8;
 extern const float lbl_806D73EC;
-extern void *lbl_806D1528;
-extern void *lbl_806D152C;
-extern void *lbl_806D1530;
+extern void *g_itemCoinModel;
+extern void *g_marioCoinModel;
+extern void *g_coinSparkleModel;
 extern const float lbl_806D7404;
 
 DObj *HSD_JObjGetDObj(JObj *jobj);
@@ -155,7 +155,7 @@ C_REGION_END
 
 extern "C" void CourseObjects_Activate(void)
 {
-    for (CourseObj *o = lbl_806D1534; o < lbl_806D1534 + lbl_806D1538; o++) {
+    for (CourseObj *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
         if (o->state == 0) {
             o->state = 1;
             o->f34 = lbl_806D73E8;
@@ -170,7 +170,7 @@ extern "C" void CourseObjects_Activate(void)
 
 extern "C" void fn_80138D48(void)
 {
-    for (CourseObj *o = lbl_806D1534; o < lbl_806D1534 + lbl_806D1538; o++) {
+    for (CourseObj *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
         if (o->state == 0 || o->state == 1) {
             o->state = 2;
             o->f34 = lbl_806D73EC;
@@ -188,10 +188,10 @@ extern "C" void fn_80138DB8(void)
     CourseObj *o;
     int i;
 
-    if (lbl_806D1538 == 0) {
+    if (g_coinRowCount == 0) {
         return;
     }
-    for (o = lbl_806D1534; o < lbl_806D1534 + lbl_806D1538; o++) {
+    for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
         Vec3f v;
         o->visible = 0;
         if (o->state == 0 || o->state == 4) {
@@ -213,38 +213,38 @@ extern "C" void fn_80138DB8(void)
         }
     }
     {
-        GXChannel ch(LinkedNode_GetField10_OrFallback(lbl_806D1528, 0),
-            HSD_JObjGetDObj(LinkedNode_GetField10_OrFallback(lbl_806D1528, 0)), 0x40000000, 1);
-        for (o = lbl_806D1534; o < lbl_806D1534 + lbl_806D1538; o++) {
+        GXChannel ch(LinkedNode_GetField10_OrFallback(g_itemCoinModel, 0),
+            HSD_JObjGetDObj(LinkedNode_GetField10_OrFallback(g_itemCoinModel, 0)), 0x40000000, 1);
+        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->type == 1) {
-                Object_SetColorAlphaOnly(lbl_806D1528, o->f34, 0);
+                Object_SetColorAlphaOnly(g_itemCoinModel, o->f34, 0);
                 GXChannel_PushTransform(&ch, o->mtx);
             }
         }
     }
     {
-        GXChannel ch(LinkedNode_GetField10_OrFallback(lbl_806D152C, 0),
-            HSD_JObjGetDObj(LinkedNode_GetField10_OrFallback(lbl_806D152C, 0)), 0x40000000, 1);
-        for (o = lbl_806D1534; o < lbl_806D1534 + lbl_806D1538; o++) {
+        GXChannel ch(LinkedNode_GetField10_OrFallback(g_marioCoinModel, 0),
+            HSD_JObjGetDObj(LinkedNode_GetField10_OrFallback(g_marioCoinModel, 0)), 0x40000000, 1);
+        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->type == 2) {
-                Object_SetColorAlphaOnly(lbl_806D152C, o->f34, 0);
+                Object_SetColorAlphaOnly(g_marioCoinModel, o->f34, 0);
                 GXChannel_PushTransform(&ch, o->mtx);
             }
         }
     }
     {
-        JObj *jobj = JObjNext(LinkedNode_GetField10_OrFallback(lbl_806D152C, 0));
-        GXChannel ch(jobj, HSD_JObjGetDObj(JObjNext(LinkedNode_GetField10_OrFallback(lbl_806D152C, 0))), 0x40000000, 1);
-        for (o = lbl_806D1534; o < lbl_806D1534 + lbl_806D1538; o++) {
+        JObj *jobj = JObjNext(LinkedNode_GetField10_OrFallback(g_marioCoinModel, 0));
+        GXChannel ch(jobj, HSD_JObjGetDObj(JObjNext(LinkedNode_GetField10_OrFallback(g_marioCoinModel, 0))), 0x40000000, 1);
+        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->type == 2) {
-                Object_SetColorAlphaOnly(lbl_806D152C, o->f34, 0);
+                Object_SetColorAlphaOnly(g_marioCoinModel, o->f34, 0);
                 GXChannel_PushTransform(&ch, o->mtx);
             }
         }
     }
     {
-        GXChannel ch(Archive_GetRootJObj(lbl_806D1530), HSD_JObjGetDObj(Archive_GetRootJObj(lbl_806D1530)), 0x40000000, 1);
-        for (o = lbl_806D1534; o < lbl_806D1534 + lbl_806D1538; o++) {
+        GXChannel ch(Archive_GetRootJObj(g_coinSparkleModel), HSD_JObjGetDObj(Archive_GetRootJObj(g_coinSparkleModel)), 0x40000000, 1);
+        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible == 1 && o->state == 3) {
                 for (i = 0; i < 5; i++) {
                     CourseObjTrail *t = &o->trail[i];
@@ -266,7 +266,7 @@ extern "C" void fn_80138DB8(void)
                         Mtx44Concat(&m, &m, &sc);
                         Mtx44SetTranslation(&m, pos.x, pos.y, pos.z);
                         Mtx4x4_TransposeTo4x3(&m, mtx);
-                        Object_SetColorAlphaOnly(lbl_806D1530, alpha, 0);
+                        Object_SetColorAlphaOnly(g_coinSparkleModel, alpha, 0);
                         GXChannel_PushTransform(&ch, mtx);
                     }
                 }
