@@ -184,13 +184,11 @@ void CoinContinue::Draw() {
     fn_8023CD54(prompt.p);
     fn_8016039C(detail.p);
 }
-#pragma push
-#pragma opt_propagation off
 CoinContinue::~CoinContinue() {
     SetInput(0);
-    objs.DeleteAll();
+    PtrVec<FadeObj *> &list = objs;
+    list.DeleteAll();
 }
-#pragma pop
 extern "C" clCSSceneAccoladeTA *fn_8021E0C0(void) {
     return new clCSSceneAccoladeTA;
 }

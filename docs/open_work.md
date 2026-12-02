@@ -343,6 +343,22 @@ strings). Tried without result, so start elsewhere or with a new idea:
   null-checked mi read adds code). ItemWnd::ShowItem's opt_lifetimes half
   is the `labelColor = textColor = 0xFFFFFF00` copy (li + mr); split
   declarations, casts and long types do not keep the mr.
+  Landed later (lane 3, 12-02): DrawCredits (shifted x in its own local
+  `tx`), fn_80209AC4 (g_ccClass read once into a local), clWCYukinko::Update
+  (`return tbl[o->idx++]` in the Next* inlines; the @N labels shift, so the
+  renames in extab_user_renames.json move with them), CoinContinue dtor
+  (`PtrVec<FadeObj *> &list = objs; list.DeleteAll();`). Still open:
+  CollisionFile_Load and clPlaneHitManager dtor (opt_strength_reduction):
+  with SR on the offset IV is numbered before the hoisted address;
+  `types[i++].name` keeps lwzx but puts the increment after the load (2
+  words); index types, pointer walks and byte offsets do not help.
+  fn_801D4DC0 (unroll pragmas): a plain 0x45-byte loop gives the target
+  shape with sum/raw swapped (r29/r30); inline helpers do not fix it.
+  clStaffrollTask::v0C: Fade_Update wants lbl_806D8674 as a backend temp
+  (probably float literals TU-wide); named locals do not. clEnemyThink::
+  Collide: the target reloads drv->status for the store; getter/setter
+  inlines and reference params all CSE it. BootDispatcher: propagation
+  changes 340 words; the `mode` constant alone does not.
 - (lane 2, 2026-12-02) Removed in clEnemyRunInterface: the volatile
   coefficient reads and subtract_vector/set_scaled; the real cause was
   `set_vector` writing through `volatile Vec &`. Lesson: look for a volatile
