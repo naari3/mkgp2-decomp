@@ -1535,6 +1535,9 @@ piece of the port's C++ ABI bridge) and from typed members.
     (FaceEffect_Dummy, called with the kart's clFAllDisp) is
     clFAllDisp::Update, the first function of FAllDisp.cpp: a unit's
     __sinit ends its text, so a function after it belongs to the next unit.
+  - CoinReward_lookup: the 93 milestones are `CoinMilestone(threshold,
+    type, param)` entries (inline constructor in CoinMilestone.h), so the
+    table is .bss and the compiler's __sinit stores the 279 constants.
   - Initializers that need a TU merge first (not started):
     RaceDigitPositions is the end of the clRecDisp TU (clRecDisp.cpp,
     RaceDigitListErase/Insert/Init, RaceFloatListInsert are std::list
@@ -1546,7 +1549,7 @@ piece of the port's C++ ABI bridge) and from typed members.
   - Still hand-written `.ctors` entries (candidates for the same
     restoration; most build tables, not single constants): DNBressInit
     (docs/wip/classes/clDNBress_sinit.patch), RaceDigitPositions,
-    Sci2Card_BuildRetryReceiptLine, CoinReward_lookup, resultscene_init, SpriteHandle,
+    Sci2Card_BuildRetryReceiptLine, resultscene_init, SpriteHandle,
     clCSResultChallenge, clGame, clFlowCard, ThinkBoxCreate,
     STLContainer.
   - Probes that did not land:
