@@ -221,9 +221,9 @@ get_title_name_global (it is get_title_name expanded in place, with a
 NameStr-style inline for the title string). Still marked, with the reason
 known: fn_8018B31C, Scene_8015B70C fn_8015B790, amnet_nm3 TracePacket. A
 natural source has to make the table address a separate virtual register from
-the row pointer; an assignment `p = &table[i]` never does. Not tried yet:
-looking for an inlined sibling or accessor around those three the way RankLog
-turned out to have one.
+the row pointer; an assignment `p = &table[i]` never does. amnet_nm3: direct stores match except the memcpy destination (137, last
+paragraph). Scene_8015B70C: inline helpers taking the index or the entry tried,
+no change. No other pair of functions shares line-number strings.
 
 Paused 2026-12-01 22:54Z (naari3: class restoration first; restart after it).
 Also checked since the paragraph above, all still needed: the two other

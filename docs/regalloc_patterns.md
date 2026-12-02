@@ -4315,3 +4315,16 @@ natural pointer-typed source reaches (b) or (c)): bitread fn_8018B31C,
 Scene_8015B70C fn_8015B790 (needs the index load created before the table
 register; every direct or inline form creates it after), amnet_nm3 TracePacket.
 
+amnet_nm3 TracePacket (tried after the above): the direct stores
+`amnet_nm3_bss_806937C0[i].seq = n; ...` with `u32 i = n & 7;` (the form the
+sibling units amnet_reset / amnet_setup_nm already use for ProbeTraceAdd) give
+the target's `add r8, r3, r8` and every store. One instruction pair is left:
+the memcpy destination comes out as `addi r3, rI, 0x10; add r3, rF, r3` instead
+of `addi r3, r8, 0x10`. In the sibling units the same source gives
+`addi r3, rR, 0x10`: there the table is extern (lis/addi in an earlier block);
+in amnet_nm3 it is defined in the unit, so its address is `addi rF, anchor, 0`
+in the same block and the destination is not rewritten to row + 0x10. Seven
+spellings of the destination (`&t[i].data[0]`, `(u8 *)&t[i] + 0x10`, a row
+pointer used only for memcpy ...) all give the same code. fn_8028C644 99.53%,
+fn_8028C1B8 98.30% with that form, so the fakematch stays.
+
