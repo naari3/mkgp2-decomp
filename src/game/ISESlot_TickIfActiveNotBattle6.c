@@ -1,22 +1,18 @@
+#include "game/ItemObjectAccess.h"
 #include "game/types/ISESlot.h"
-
-typedef struct SlotKart {
-    unsigned char pad[0x1F4];
-    int eventType;
-} SlotKart;
+#include "game/types/KartDriver.h"
 
 extern int g_gameMode;
-extern void ItemObject_SetField168(void *item, int value);
 
-int ISESlot_TickIfActiveNotBattle6(ISESlot *slot, int value, SlotKart *kart) {
+int ISESlot_TickIfActiveNotBattle6(ISESlot *slot, KartDriver *target, KartDriver *kart) {
     if (!slot->active) {
         return 0;
     }
-    if (kart != 0 && kart->eventType == 6 && g_gameMode == 2) {
+    if (kart != 0 && kart->slot == 6 && g_gameMode == 2) {
         return 0;
     }
     if (slot->item != 0) {
-        ItemObject_SetField168(slot->item, value);
+        ItemObject_SetField168(slot->item, target);
     }
     return 1;
 }
