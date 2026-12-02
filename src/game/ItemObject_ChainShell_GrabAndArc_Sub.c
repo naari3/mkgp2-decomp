@@ -1,8 +1,10 @@
 /* ItemObject_ChainShell_GrabAndArc_Sub (0x800E55E4): chain shell (Wanwan)
  * held in the character's hand, then thrown. Thrown it homes in and lunges;
- * sub[0] is its phase (0 thrown, 1 lunging, 2 falling, 3 planted with a
+ * sub->phase is its phase (0 thrown, 1 lunging, 2 falling, 3 planted with a
  * smoke ring). Hits steal or knock the target per the ItemCollision result,
  * walls bounce it, and a planted shell ends when its hit entry expires. */
+#include "game/types/ItemObject.h"
+#include "game/types/ChainShellWork.h"
 #include "game/types/Vec.h"
 
 extern int g_ccClass;
@@ -15,23 +17,23 @@ extern void Vec3_Add_DestFirst(Vec *out, const Vec *a, const Vec *b);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(unsigned char *self, int a, float x, float y, float z);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int a, float x, float y, float z);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
-extern void Item_InitLaunchFromKart(unsigned char *self, void *pos, float x, float y);
-extern void ItemTracker_AcquireLock(unsigned char *self);
-extern void ItemTracker_SetTrackPhase(unsigned char *self, int phase);
-extern void ItemTracker_ReleaseLock(unsigned char *self);
-extern void *ItemTracker_GetTargetKart(unsigned char *self);
+extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void ItemTracker_AcquireLock(ItemObject *self);
+extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
+extern void ItemTracker_ReleaseLock(ItemObject *self);
+extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int mode);
-extern void Item_AccelClampVelocity(unsigned char *self, float accel, float maxv);
+extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void fn_801B129C(Vec *pos);
-extern void Item_HomingScanAndSteer(unsigned char *self, float *yaw, int mode);
-extern void Item_DecayVelocityScalar(unsigned char *self, float k);
-extern void ItemHitRegistry_AddEntry(unsigned char *self);
-extern unsigned char ItemHitRegistry_RemoveEntry(unsigned char *self, int entryId, int mode);
+extern void Item_HomingScanAndSteer(ItemObject *self, float *yaw, int mode);
+extern void Item_DecayVelocityScalar(ItemObject *self, float k);
+extern void ItemHitRegistry_AddEntry(ItemObject *self);
+extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int entryId, int mode);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Effect_SmokeRing3_Update(unsigned char *self);
-extern int ItemCollision_Check(unsigned char *self);
+extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(unsigned int itemId);
 extern void fn_801B1D5C(void *a, void *kart, int remapId, int flag);
 extern void fn_801B1660(void *driver, void *target);
@@ -43,20 +45,14 @@ extern void Item_ComputeYawRelativeApproach(Vec *vel, void *kart, Vec *pos, Vec 
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
 extern void GetSpawnPosition(Vec *out, float x, float y, float z);
-extern int Item_CheckWallCollision(unsigned char *self, Vec *outNormal, int mode);
-extern void Item_BounceOffWall(unsigned char *self, Vec *normal, int se, int flag, float k1, float k2);
-extern int Item_AdvanceProjectileSimple(unsigned char *self, float *anchor, float k1, float k2);
-extern int Item_AdvanceFallingDrop(unsigned char *self, int *out, int a, float f);
+extern int Item_CheckWallCollision(ItemObject *self, Vec *outNormal, int mode);
+extern void Item_BounceOffWall(ItemObject *self, Vec *normal, int se, int flag, float k1, float k2);
+extern int Item_AdvanceProjectileSimple(ItemObject *self, float *anchor, float k1, float k2);
+extern int Item_AdvanceFallingDrop(ItemObject *self, int *out, int a, float f);
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, int kind);
 
-#define F(o) (*(float *)(self + (o)))
-#define I(o) (*(int *)(self + (o)))
-#define S8(o) (*(signed char *)(self + (o)))
-#define SF(o) (*(float *)(sub + (o)))
-#define SU32(o) (*(unsigned int *)(sub + (o)))
-#define SP(o) (*(unsigned char **)(sub + (o)))
 
-void ItemObject_ChainShell_GrabAndArc_Sub(unsigned char *self, unsigned char *sub)
+void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
 {
     Vec normal;
     Vec ground;
@@ -70,116 +66,116 @@ void ItemObject_ChainShell_GrabAndArc_Sub(unsigned char *self, unsigned char *su
     int landed;
     int res;
 
-    switch (S8(0xC9)) {
+    switch (self->step) {
     case 0:
-        S8(0xC9)++;
-        S8(0xCA) = 0;
+        self->step++;
+        self->subStep = 0;
     case 1:
-        switch (S8(0xCA)) {
+        switch (self->subStep) {
         case 0:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(self + 0x14, 1);
-            SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 0, 0.0f);
-            SpriteSlot_SetScale(self + 0x14, 1.0f);
-            self[0x28] = 1;
-            F(0x2C) = 0.0f;
-            S8(0xCA)++;
+            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            self->sprite.animated = 1;
+            self->sprite.alpha = 0.0f;
+            self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 0.0f, -0.52359867f, 0.7f);
-            if (FinalLapCoinJump_CheckActiveForObject(SP(0x98))) {
-                self[0x28] = 0;
+            if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
+                self->sprite.animated = 0;
             } else {
-                self[0x28] = 1;
+                self->sprite.animated = 1;
             }
-            switch (*(signed char *)(sub + 0xA0)) {
+            switch (sub->launch) {
             case 1:
-                self[0x28] = 1;
-                sub[0xA0] = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(self + 0x14, 0);
-                Item_InitLaunchFromKart(self, sub + 0x34, 5.0f, 0.0f);
-                S8(0xC9)++;
-                S8(0xCA) = 0;
+                self->sprite.animated = 1;
+                sub->launch = 0;
+                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+                Item_InitLaunchFromKart(self, &sub->u34.anchor, 5.0f, 0.0f);
+                self->step++;
+                self->subStep = 0;
                 break;
             case 2:
-                sub[0xA0] = 0;
-                self[0x28] = 0;
-                S8(0xC8) = 3;
-                S8(0xC9) = 0;
+                sub->launch = 0;
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor((Vec *)(sub + 0x34), KartDriver_GetJointByIdx(SP(0x98), 12));
+                Mtx44_GetTranslation_RowMajor(&sub->u34.anchor, KartDriver_GetJointByIdx(sub->driver, 12));
             }
         }
         break;
     case 2:
-        switch (S8(0xCA)) {
+        switch (self->subStep) {
         case 0:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self[0x8D] = 1;
-            self[0x3C] = 1;
-            SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 1, 0.0f);
-            SpriteSlot_SetScale(self + 0x14, 2.0f);
-            ground = *(Vec *)(self + 0xA0);
-            ItemObject_GetGroundTypeAt(&ground, (float *)(sub + 0x18), 0);
-            SF(0x18) = F(0xA4) - SF(0x18);
-            SU32(0x4) = 300;
-            SU32(0x8) = 0;
-            sub[0] = 0;
-            S8(0xCA)++;
-            S8(0xCB) = 0;
+            self->hitState = 1;
+            self->sprite.castShadow = 1;
+            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+            SpriteSlot_SetScale(&self->sprite, 2.0f);
+            ground = self->position;
+            ItemObject_GetGroundTypeAt(&ground, &sub->u18.height, 0);
+            sub->u18.height = self->position.y - sub->u18.height;
+            sub->timers[0] = 300;
+            sub->timers[1] = 0;
+            sub->phase = 0;
+            self->subStep++;
+            self->mode = 0;
         case 1:
-            switch (S8(0x1D)) {
+            switch (self->sprite.anim) {
             case 1:
-                if ((int)self[0x1E] == 1) {
-                    SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 2, 0.0f);
-                    SpriteSlot_SetScale(self + 0x14, 1.0f);
+                if (self->sprite.state == 1) {
+                    SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
+                    SpriteSlot_SetScale(&self->sprite, 1.0f);
                 }
                 break;
             case 2:
-                if ((int)self[0x1E] == 1) {
-                    SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 3, 0.0f);
-                    SpriteSlot_SetScale(self + 0x14, 1.0f);
-                    sub[0] = 1;
+                if (self->sprite.state == 1) {
+                    SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
+                    SpriteSlot_SetScale(&self->sprite, 1.0f);
+                    sub->phase = 1;
                 }
                 break;
             }
-            Item_HomingScanAndSteer(self, (float *)(self + 0xB0), 0);
-            if (sub[0] == 1) {
+            Item_HomingScanAndSteer(self, &self->rotation.y, 0);
+            if (sub->phase == 1) {
                 Item_AccelClampVelocity(self, (g_ccClass == 0) ? 17.0f : 22.0f, (g_ccClass == 0) ? 1.0f : 2.0f);
-                fn_801B129C((Vec *)(self + 0xA0));
+                fn_801B129C(&self->position);
             }
-            if (SU32(0x4) == 0) {
-                S8(0xCA) = 2;
-                S8(0xCB) = 0;
+            if (sub->timers[0] == 0) {
+                self->subStep = 2;
+                self->mode = 0;
             }
             break;
         case 2:
-            switch (S8(0xCB)) {
+            switch (self->mode) {
             case 0:
-                SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 4, 0.0f);
-                SpriteSlot_SetScale(self + 0x14, 2.0f);
-                sub[0] = 2;
-                S8(0xCB)++;
+                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
+                SpriteSlot_SetScale(&self->sprite, 2.0f);
+                sub->phase = 2;
+                self->mode++;
             case 1:
-                F(0xBC) += -0.1f;
+                self->velocity.y += -0.1f;
                 break;
             }
             break;
         case 3:
-            switch (S8(0xCB)) {
+            switch (self->mode) {
             case 0:
-                SU32(0x4) = 900;
-                sub[0] = 3;
+                sub->timers[0] = 900;
+                sub->phase = 3;
                 ItemHitRegistry_AddEntry(self);
-                SP(0x4C) = DrawEffect_SpawnDirect(Effect_SmokeRing3_Update);
-                if (SP(0x4C) != 0) {
-                    Vec3_Copy((Vec *)(SP(0x4C) + 0x8C), (Vec *)(self + 0xA0));
+                sub->smoke = DrawEffect_SpawnDirect(Effect_SmokeRing3_Update);
+                if (sub->smoke != 0) {
+                    Vec3_Copy((Vec *)(sub->smoke + 0x8C), &self->position);
                 }
-                S8(0xCB)++;
+                self->mode++;
             case 1:
-                if ((int)self[0x1E] == 1) {
-                    SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 5, 0.0f);
-                    SpriteSlot_SetScale(self + 0x14, 1.0f);
+                if (self->sprite.state == 1) {
+                    SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 5, 0.0f);
+                    SpriteSlot_SetScale(&self->sprite, 1.0f);
                 }
                 break;
             }
@@ -190,141 +186,141 @@ void ItemObject_ChainShell_GrabAndArc_Sub(unsigned char *self, unsigned char *su
         res = ItemCollision_Check(self);
         switch (res) {
         case 1:
-            fn_801B1D5C(SP(0x98), ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(I(0x8)), 0);
+            fn_801B1D5C(sub->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
         case 2:
             if (res == 2) {
-                fn_801B1660(SP(0x98), ItemTracker_GetTargetKart(self));
+                fn_801B1660(sub->driver, ItemTracker_GetTargetKart(self));
             }
         case 3:
             if (res == 3) {
-                fn_801B158C(SP(0x98), ItemTracker_GetTargetKart(self));
+                fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            if ((sub[0] == 0 || sub[0] == 1) && res == 3) {
-                SU32(0x7C) = 0;
-                prevVel = *(Vec *)(self + 0xB8);
-                pos3 = *(Vec *)(self + 0xA0);
-                Item_ComputeYawRelativeApproach((Vec *)(self + 0xB8), ItemTracker_GetTargetKart(self), &pos3, &prevVel);
-                F(0xB0) = Vec3_ToYaw((Vec *)(self + 0xB8));
+            if ((sub->phase == 0 || sub->phase == 1) && res == 3) {
+                sub->approach = 0;
+                prevVel = self->velocity;
+                pos3 = self->position;
+                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &pos3, &prevVel);
+                self->rotation.y = Vec3_ToYaw(&self->velocity);
                 ItemTracker_SetTrackPhase(self, 0);
-                SU32(0x8) = 5;
+                sub->timers[1] = 5;
                 break;
             }
-            SP(0x9C) = ItemTracker_GetTargetKart(self);
+            sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self[0x8D] = 0;
-            se1 = *(Vec *)(self + 0xA0);
+            self->hitState = 0;
+            se1 = self->position;
             SoundMgr_PlaySE_Positional(0xCB, &se1, 0);
-            if (SP(0x4C) != 0) {
-                *(signed char *)(SP(0x4C) + 0xC9) = 1;
+            if (sub->smoke != 0) {
+                *(signed char *)(sub->smoke + 0xC9) = 1;
             }
-            SP(0x4C) = 0;
-            if (sub[0] == 0 || sub[0] == 1) {
-                sub[1] = 1;
+            sub->smoke = 0;
+            if (sub->phase == 0 || sub->phase == 1) {
+                sub->rebound = 1;
             } else {
-                sub[1] = 0;
+                sub->rebound = 0;
             }
             if (res == 1) {
-                sub[0] = 1;
+                sub->phase = 1;
             } else {
-                sub[0] = 0;
+                sub->phase = 0;
             }
-            S8(0xC8) = 2;
-            S8(0xC9) = 0;
-            S8(0xCB) = 0;
+            self->state = 2;
+            self->step = 0;
+            self->mode = 0;
             return;
         case 4:
-            fn_801B14B8(SP(0x98), ItemTracker_GetTargetKart(self));
-            SP(0x9C) = ItemTracker_GetTargetKart(self);
+            fn_801B14B8(sub->driver, ItemTracker_GetTargetKart(self));
+            sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self[0x8D] = 0;
-            if (SP(0x4C) != 0) {
-                *(signed char *)(SP(0x4C) + 0xC9) = 1;
+            self->hitState = 0;
+            if (sub->smoke != 0) {
+                *(signed char *)(sub->smoke + 0xC9) = 1;
             }
-            SP(0x4C) = 0;
-            S8(0xC8) = 2;
-            S8(0xC9) = 0;
-            S8(0xCB) = 3;
+            sub->smoke = 0;
+            self->state = 2;
+            self->step = 0;
+            self->mode = 3;
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (SU32(0x8) == 0) {
+        if (sub->timers[1] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if ((int)self[0x8D] == 2) {
+        if ((int)self->hitState == 2) {
             ItemTracker_ReleaseLock(self);
-            self[0x8D] = 0;
-            if (SP(0x4C) != 0) {
-                *(signed char *)(SP(0x4C) + 0xC9) = 1;
+            self->hitState = 0;
+            if (sub->smoke != 0) {
+                *(signed char *)(sub->smoke + 0xC9) = 1;
             }
-            SP(0x4C) = 0;
-            if ((int)self[0x8E] == 1) {
-                se2 = *(Vec *)(self + 0xA0);
+            sub->smoke = 0;
+            if ((int)self->hitSource == 1) {
+                se2 = self->position;
                 SoundMgr_PlaySE_Positional(0xCB, &se2, 0);
-                Vec3_Add_DestFirst((Vec *)(self + 0xB8), (Vec *)(self + 0xB8), (Vec *)(self + 0x90));
-                F(0xBC) = 2.0f;
-                F(0xB8) *= 0.2f;
-                F(0xC0) *= 0.2f;
-                S8(0xC8) = 2;
-                S8(0xC9) = 0;
-                S8(0xCB) = 4;
+                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+                self->velocity.y = 2.0f;
+                self->velocity.x *= 0.2f;
+                self->velocity.z *= 0.2f;
+                self->state = 2;
+                self->step = 0;
+                self->mode = 4;
             } else {
-                S8(0xC8) = 2;
-                S8(0xC9) = 0;
-                S8(0xCB) = 6;
+                self->state = 2;
+                self->step = 0;
+                self->mode = 6;
             }
             return;
         }
-        if (sub[0] != 3 && Item_CheckWallCollision(self, &normal, 0) != 0) {
+        if (sub->phase != 3 && Item_CheckWallCollision(self, &normal, 0) != 0) {
             nc = normal;
             Item_BounceOffWall(self, &nc, 0xCB, 2, 0.2f, 0.0f);
-            if (sub[0] == 0 || sub[0] == 1) {
-                S8(0xCA) = 2;
-                S8(0xCB) = 0;
+            if (sub->phase == 0 || sub->phase == 1) {
+                self->subStep = 2;
+                self->mode = 0;
                 return;
             }
         }
-        if (sub[0] != 3) {
-            if (sub[0] == 0 || sub[0] == 1) {
-                res = Item_AdvanceProjectileSimple(self, (float *)(sub + 0x18), 7.0f, 7.0f);
+        if (sub->phase != 3) {
+            if (sub->phase == 0 || sub->phase == 1) {
+                res = Item_AdvanceProjectileSimple(self, &sub->u18.height, 7.0f, 7.0f);
             } else {
                 res = Item_AdvanceFallingDrop(self, &landed, 0, 0.0f);
                 if (landed != 0) {
-                    vel = *(Vec *)(self + 0xB8);
-                    hitPos = *(Vec *)(self + 0xA0);
+                    vel = self->velocity;
+                    hitPos = self->position;
                     DrawEffect_ItemHitBurst_Spawn(&hitPos, &vel, 2);
-                    F(0xB8) *= 0.8f;
-                    F(0xBC) *= -0.3f;
-                    F(0xC0) *= 0.8f;
-                    if (Vec3_Magnitude_Wrapper((Vec *)(self + 0xB8)) < 1.0f) {
-                        GetSpawnPosition((Vec *)(self + 0xB8), 0.0f, 0.0f, 0.0f);
-                        S8(0xCA) = 3;
-                        S8(0xCB) = 0;
+                    self->velocity.x *= 0.8f;
+                    self->velocity.y *= -0.3f;
+                    self->velocity.z *= 0.8f;
+                    if (Vec3_Magnitude_Wrapper(&self->velocity) < 1.0f) {
+                        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                        self->subStep = 3;
+                        self->mode = 0;
                         return;
                     }
                 }
             }
-            if (res == 0 && sub[0] != 0) {
+            if (res == 0 && sub->phase != 0) {
                 ItemTracker_ReleaseLock(self);
-                self[0x8D] = 0;
-                S8(0xC8) = 2;
-                S8(0xC9) = 0;
-                S8(0xCB) = 9;
+                self->hitState = 0;
+                self->state = 2;
+                self->step = 0;
+                self->mode = 9;
                 return;
             }
         }
-        if (sub[0] == 3) {
-            if (ItemHitRegistry_RemoveEntry(self, SU32(0x4), 0)) {
+        if (sub->phase == 3) {
+            if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0)) {
                 ItemTracker_ReleaseLock(self);
-                self[0x8D] = 0;
-                if (SP(0x4C) != 0) {
-                    *(signed char *)(SP(0x4C) + 0xC9) = 1;
+                self->hitState = 0;
+                if (sub->smoke != 0) {
+                    *(signed char *)(sub->smoke + 0xC9) = 1;
                 }
-                SP(0x4C) = 0;
-                S8(0xC8) = 3;
-                S8(0xC9) = 0;
-                S8(0xCB) = 5;
+                sub->smoke = 0;
+                self->state = 3;
+                self->step = 0;
+                self->mode = 5;
             }
         }
         break;
