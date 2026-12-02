@@ -222,6 +222,11 @@ Tried without result this round:
   (obj, anim, frame, ...) order is 4 lines in the clCSKartModel ctor
   (`lwz r4` before `fmr f4`); `*anims14`, `this->` on either argument, the
   literal `1.0f` / `0.0f`: same 4. The other three calls match either way.
+- JumpDistanceMode_InitTimerDisplay `opt_propagation off`: without it 40
+  lines (the tens digit is computed after the float loads). Defining the
+  0x803C3CF0 table in the unit, `tens` declared at the top or after
+  sprites[4], computed with `digit`, written inline in the store: 38 to 40;
+  `(input % 100) / 10` is 54.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
