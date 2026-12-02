@@ -1,10 +1,6 @@
 /* TCPConn rx-message peek/consume helpers.
  *
- * conn layout used here (offsets in bytes):
- *   +0x08  role                (1 = incoming connection)
- *   +0x24  rxReadPos
- *   +0x28  rxWritePos
- *   +0x40  rxBuf base pointer
+ * role 1 = incoming connection.
  *
  * Each message in the rx buffer is laid out as:
  *   u16 msg_type
@@ -12,15 +8,26 @@
  *   u8  payload[msg_size - 4]
  */
 
-int TCPConn_ConsumeRxMessage(int conn) {
+typedef struct TCPConnRxView {
+    int socket;
+    unsigned char pad04[4];
+    int role;
+    unsigned char pad0C[0x18];
+    int readPosition;
+    int writePosition;
+    unsigned char pad2C[0x14];
+    unsigned char *buffer;
+} TCPConnRxView;
+
+int TCPConn_ConsumeRxMessage(TCPConnRxView *conn) {
     unsigned int avail;
     unsigned short *msgPtr;
 
-    if (*(int *)(conn + 8) != 1) {
+    if (conn->role != 1) {
         return 0;
     }
-    avail = (*(int *)(conn + 0x28) - *(int *)(conn + 0x24)) & 0xffff;
-    msgPtr = (unsigned short *)(*(int *)(conn + 0x40) + *(int *)(conn + 0x24));
+    avail = (conn->writePosition - conn->readPosition) & 0xffff;
+    msgPtr = (unsigned short *)(conn->buffer + conn->readPosition);
     if (avail < 4) {
         msgPtr = (unsigned short *)0;
     } else if (avail < msgPtr[1]) {
@@ -31,14 +38,14 @@ int TCPConn_ConsumeRxMessage(int conn) {
     if (msgPtr == (unsigned short *)0) {
         return 0;
     }
-    *(unsigned int *)(conn + 0x24) += msgPtr[1];
+    conn->readPosition += msgPtr[1];
     return 1;
 }
 
-static inline unsigned short *TCPConn_PeekHeader(int conn)
+static inline unsigned short *TCPConn_PeekHeader(TCPConnRxView *conn)
 {
-    unsigned short avail = *(int *)(conn + 0x28) - *(int *)(conn + 0x24);
-    unsigned short *msgPtr = (unsigned short *)(*(int *)(conn + 0x40) + *(int *)(conn + 0x24));
+    unsigned short avail = conn->writePosition - conn->readPosition;
+    unsigned short *msgPtr = (unsigned short *)(conn->buffer + conn->readPosition);
     if (avail < 4) {
         return (unsigned short *)0;
     }
@@ -51,10 +58,10 @@ static inline unsigned short *TCPConn_PeekHeader(int conn)
     return msgPtr;
 }
 
-unsigned short TCPConn_PeekRxMessage(int conn, unsigned short *out_msgType, void **out_payload) {
+unsigned short TCPConn_PeekRxMessage(TCPConnRxView *conn, unsigned short *out_msgType, void **out_payload) {
     unsigned short *msgPtr;
 
-    if (*(int *)(conn + 8) != 1) {
+    if (conn->role != 1) {
         return 0;
     }
     msgPtr = TCPConn_PeekHeader(conn);
