@@ -1,33 +1,44 @@
 #ifndef GAME_TYPES_ITEMOBJECT_H
 #define GAME_TYPES_ITEMOBJECT_H
 
-struct ItemBehavior;
+#include "game/types/SpriteSlot.h"
+#include "game/types/Vec.h"
 
-/* Merged from 6 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* An item object: one entry of g_itemObjectManager (0x100 entries of 0x1EC
+ * bytes, handed out by ItemObject_AllocFromPool). The tick callback runs it
+ * through the states in `state` / `step`; everything a kind needs beyond the
+ * common header lives in `work`, whose layout each kind defines itself. */
 typedef struct ItemObject ItemObject;
 struct ItemObject {
     /* 0x000 */ signed char inUse;
     /* 0x001 */ unsigned char pad_001[0x3];
-    /* 0x004 */ int owner;
+    /* 0x004 */ void (*tick)(ItemObject *self);
     /* 0x008 */ int kind;
     /* 0x00C */ int released;
-    /* 0x010 */ unsigned char pad_010[0x90];
-    /* 0x0A0 */ float position[3];
-    /* 0x0AC */ unsigned char pad_0AC[0x1C];
-    /* 0x0C8 */ unsigned char homingMode;
-    /* 0x0C9 */ unsigned char pad_0C9[0x23];
-    /* 0x0EC */ unsigned char bytes[4];
-    /* 0x0F0 */ unsigned char pad_0F0[0x78];
-    /* 0x168 */ int field168;
-    /* 0x16C */ unsigned char pad_16C[0x14];
-    /* 0x180 */ int pair180[2];
-    /* 0x188 */ unsigned char pad_188[0x54];
-    /* 0x1DC */ signed char aliased;
-    /* 0x1DD */ unsigned char pad_1DD[0x3];
-    /* 0x1E0 */ int arg;
-    /* 0x1E4 */ unsigned char pad_1E4[0x124];
-    /* 0x308 */ struct ItemBehavior *behavior;
+    /* 0x010 */ int variant;
+    /* 0x014 */ SpriteSlot sprite;
+    /* 0x078 */ void (*draw)(void *arg);  /* replaces SpriteSlot_RegisterDraw */
+    /* 0x07C */ void *drawArg;  /* passed to draw instead of &sprite */
+    /* 0x080 */ unsigned char pad_080[0xC];
+    /* 0x08C */ signed char hitPriority;  /* the lower one is pushed away */
+    /* 0x08D */ unsigned char hitState;  /* 2 = hit this frame */
+    /* 0x08E */ unsigned char hitSource;  /* 1 = another item, 2 = a kart */
+    /* 0x08F */ unsigned char pad_08F[0x1];
+    /* 0x090 */ Vec hitImpulse;
+    /* 0x09C */ ItemObject *hitBy;
+    /* 0x0A0 */ Vec position;
+    /* 0x0AC */ Vec rotation;
+    /* 0x0B8 */ Vec velocity;
+    /* 0x0C4 */ float scale;
+    /* 0x0C8 */ signed char state;
+    /* 0x0C9 */ signed char step;
+    /* 0x0CA */ signed char subStep;
+    /* 0x0CB */ signed char mode;
+    /* 0x0CC */ Vec center;  /* collision / culling sphere */
+    /* 0x0D8 */ float radius;
+    /* 0x0DC */ signed char visible;  /* set by the manager each frame */
+    /* 0x0DD */ unsigned char pad_0DD[0xF];
+    /* 0x0EC */ unsigned char work[0x100];
 };
 
 #endif /* GAME_TYPES_ITEMOBJECT_H */

@@ -20,9 +20,11 @@ struct SpriteSlot {
     /* 0x01C */ float r;
     /* 0x020 */ float g;
     /* 0x024 */ float b;
-    /* 0x028 */ unsigned char pad_028[0x4];
+    /* 0x028 */ signed char castShadow;  /* item objects: draw the ground shadow */
+    /* 0x029 */ unsigned char pad_029[0x3];
     /* 0x02C */ float translate_dx;  /* also: u */
     /* 0x030 */ float translate_dy;  /* also: v */
+    /* 0x034 */ float matrix[12];  /* bound by SpriteSlot_SetMatrixSourceEnabled */
 };
 
 #endif /* GAME_TYPES_SPRITESLOT_H */

@@ -8,23 +8,23 @@ public:
     virtual void Dispatch(int id, int arg);
 };
 
-#include "game/types/ItemObject.h"
+#include "game/types/KartDriver.h"
 
 extern "C" {
 int ItemAlias_DestToSource(int, int);
 unsigned char ItemAliasTable_LookupSlotIndex(unsigned char);
 
-void ItemObject_DispatchVtable1C_IfBoundedItem(ItemObject *item, int id, int arg) {
-    if (item != 0 && id != -1) {
+void ItemObject_DispatchVtable1C_IfBoundedItem(KartDriver *kart, int id, int arg) {
+    if (kart != 0 && id != -1) {
         if (ItemAliasTable_LookupSlotIndex(ItemAlias_DestToSource(id, 0)) < 0x44) {
-            item->behavior->Dispatch(id, arg);
+            kart->itemBehavior->Dispatch(id, arg);
         }
     }
 }
 
-int ItemObject_DispatchVtable18_GetState(ItemObject *item) {
-    if (item != 0) {
-        return item->behavior->GetState();
+int ItemObject_DispatchVtable18_GetState(KartDriver *kart) {
+    if (kart != 0) {
+        return kart->itemBehavior->GetState();
     }
     return -1;
 }
