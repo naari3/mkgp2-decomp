@@ -1,8 +1,9 @@
 #ifndef GAME_TYPES_ISESLOT_H
 #define GAME_TYPES_ISESLOT_H
 
-/* Merged from 3 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+struct ItemObject;
+struct KartDriver;
+struct RaceContextSlot;
 typedef struct ISESlot ISESlot;
 struct ISESlot {
     /* 0x000 */ float timer;
@@ -13,9 +14,15 @@ struct ISESlot {
     /* 0x00C */ int subState;
     /* 0x010 */ int kartIdx;
     /* 0x014 */ int typeId;  /* also: kind */
-    /* 0x018 */ void *item;  /* also: boundItem */
-    /* 0x01C */ int pairParam;
-    /* 0x020 */ int ctxSlot;  /* also: column */
+    /* 0x018 */ struct ItemObject *item;
+    /* 0x01C */ union {
+        struct KartDriver *owner;
+        int pairParam;
+    };
+    /* 0x020 */ union {
+        struct RaceContextSlot *target;
+        int ctxSlot;
+    };
 };
 
 #endif /* GAME_TYPES_ISESLOT_H */
