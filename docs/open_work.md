@@ -249,6 +249,16 @@ strings). Tried without result, so start elsewhere or with a new idea:
   KartItem_GetBoostArmedAndTimer: its plain form changes the reordered
   object). CarBodyDamage's read-only ones also work as `const T *` but the
   unit was claimed.
+  Bit-field / multi-dimensional-array sweep (regalloc_patterns 133/134,
+  lane 3, 2026-12-02): of the marked fakematches only about 13 read raw
+  bytes, shifts or `(char *)` offsets at all, and none of them is a
+  bit-field or a stride table. NameEntry::Draw (clFlowCard) now reads
+  `name.c[(unsigned long)(i + 1)]` instead of a byte-offset cast (still
+  marked: `name.Get(i + 1)` with `Get(unsigned long n) { return c[n]; }`
+  gives the same code but moves the "name_entry.hpp" string ahead of the
+  class names in .rodata; an int index folds the + 1). Item_OrbitAnchorKart
+  `gainOfs`: every plain form (direct, gain/radius locals, a float array from
+  0xC4, `*=`) is 2 words off, the two `fmuls` operands swapped.
 - (lane 2, 2026-12-02) Removed in clEnemyRunInterface: the volatile
   coefficient reads and subtract_vector/set_scaled; the real cause was
   `set_vector` writing through `volatile Vec &`. Lesson: look for a volatile
