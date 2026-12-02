@@ -139,7 +139,7 @@ inline void Select(LapSel *self, int idx) {
             self->slots[self->cur].t = lbl_806D7B5C;
         }
         self->cur = idx;
-        self->f1C = lbl_806D7B58;
+        self->modeTimer = lbl_806D7B58;
         UiSE_SelectChange();
     }
 }
@@ -165,7 +165,7 @@ class LapHudGauge : public HudGauge { public: int f18; LapHudGauge(); };
 class clCSPartsYNWindow : public clCSPartsInerface {
 public:
     int mode;
-    float f1C;
+    float modeTimer;
     int cur;
     XfSlot slots[2];
     int timer;
@@ -235,7 +235,7 @@ public:
     virtual bool IsReady();
     virtual void DrawExtra();
     int mode;
-    float f1C;
+    float modeTimer;
     int cur;
     XfSlot slots[2];
     int timer;
@@ -315,7 +315,7 @@ void clCSPartsYNWindow::Update()
     }
     switch (self->mode) {
     case 0: {
-        float k = 0.06666667f * self->f1C;
+        float k = 0.06666667f * self->modeTimer;
         for (int i = 0; i < 2; i++) {
             self->slots[i].ox = 0.0f;
             self->slots[i].oy = 0.0f;
@@ -326,9 +326,9 @@ void clCSPartsYNWindow::Update()
             self->slots[i].m2 = 1.0f;
             self->slots[i].m3 = 1.0f;
         }
-        if ((self->f1C += 1.0f) >= 15.0f) {
+        if ((self->modeTimer += 1.0f) >= 15.0f) {
             self->mode = 1;
-            self->f1C = 0.0f;
+            self->modeTimer = 0.0f;
             fn_801673D4(self->text);
             fn_8016733C(self->text);
             if (self->cd == 0) {
@@ -349,7 +349,7 @@ void clCSPartsYNWindow::Update()
             s->ox = 0.0f;
             s->oy = 0.0f;
             if (i == self->cur && s->sel == 15.0f) {
-                float t = self->f1C;
+                float t = self->modeTimer;
                 if (t < 15.0f) {
                     float k = 0.06666667f * t;
                     s->scx = 0.06f * k + 1.0f;
@@ -371,8 +371,8 @@ void clCSPartsYNWindow::Update()
                     s->scx = 0.06f * k + 0.94f;
                     s->scy = 0.04f * k + 0.96f;
                 }
-                if ((self->f1C += 1.0f) >= 50.0f) {
-                    self->f1C = 0.0f;
+                if ((self->modeTimer += 1.0f) >= 50.0f) {
+                    self->modeTimer = 0.0f;
                 }
                 if (i == 0) {
                     CSParts_PlayTrack1(((LapItem *)self->gauge));
@@ -390,7 +390,7 @@ void clCSPartsYNWindow::Update()
         }
         if (self->IsReady()) {
             self->mode = 2;
-            self->f1C = 0.0f;
+            self->modeTimer = 0.0f;
         }
         break;
     case 2:
@@ -406,7 +406,7 @@ void clCSPartsYNWindow::Update()
             } else {
                 self->mode = 4;
             }
-            self->f1C = 0.0f;
+            self->modeTimer = 0.0f;
             fn_801673A8(self->text);
             fn_80167310(self->text);
             UiSE_Decide2();
@@ -422,7 +422,7 @@ void clCSPartsYNWindow::Update()
         }
         if (done) {
             self->mode = 4;
-            self->f1C = 0.0f;
+            self->modeTimer = 0.0f;
         }
         break;
     }
@@ -430,16 +430,16 @@ void clCSPartsYNWindow::Update()
         for (int i = 0; i < 2; i++) {
             XfSlot *s = &self->slots[i];
             if (i == self->cur) {
-                float t = self->f1C;
+                float t = self->modeTimer;
                 if (t <= 5.0f) {
                     s->ox = 0.0f;
                     s->oy = 0.0f;
-                    s->scx = 1.0f - 0.2f * (0.2f * self->f1C);
+                    s->scx = 1.0f - 0.2f * (0.2f * self->modeTimer);
                     s->scy = s->scx;
                 } else if (t <= 10.0f) {
                     s->ox = 0.0f;
                     s->oy = 0.0f;
-                    s->scx = 0.8f - 0.05f * (0.2f * (self->f1C - 5.0f));
+                    s->scx = 0.8f - 0.05f * (0.2f * (self->modeTimer - 5.0f));
                     s->scy = s->scx;
                 } else if (t <= 25.0f) {
                     float k = 0.06666667f * (t - 10.0f);
@@ -451,8 +451,8 @@ void clCSPartsYNWindow::Update()
             } else {
                 s->ox = 0.0f;
                 s->oy = 0.0f;
-                if (self->f1C <= 10.0f) {
-                    s->scx = 0.1f * (10.0f - self->f1C);
+                if (self->modeTimer <= 10.0f) {
+                    s->scx = 0.1f * (10.0f - self->modeTimer);
                     s->scy = s->scx;
                 } else {
                     s->scx = 0.0f;
@@ -462,17 +462,17 @@ void clCSPartsYNWindow::Update()
             s->m0 = 1.0f;
             s->m1 = 1.0f;
             s->m2 = 1.0f;
-            if (self->f1C <= 10.0f) {
+            if (self->modeTimer <= 10.0f) {
                 s->m3 = 1.0f;
-            } else if (self->f1C <= 25.0f) {
-                s->m3 = 0.06666667f * (25.0f - self->f1C);
+            } else if (self->modeTimer <= 25.0f) {
+                s->m3 = 0.06666667f * (25.0f - self->modeTimer);
             } else {
                 s->m3 = 0.0f;
             }
         }
-        if ((self->f1C += 1.0f) >= 30.0f) {
+        if ((self->modeTimer += 1.0f) >= 30.0f) {
             self->mode = 5;
-            self->f1C = 0.0f;
+            self->modeTimer = 0.0f;
             self->active = 1;
         }
         break;
@@ -554,11 +554,11 @@ extern "C" void clCSPartsYNWindow_DrawSprite(XfPanel *self, int idx, int a, int 
 
 typedef struct Obj {
     unsigned char pad_0[0x20];
-    int f_20;
+    int cur;
 } Obj;
 
 extern "C" int clCSPartsYNWindow_GetCursor(Obj *obj) {
-    return obj->f_20;
+    return obj->cur;
 }
 
 extern "C" int clCSPartsYNWindow_SetCursor(LapCtrl *self, int idx) {
@@ -571,7 +571,7 @@ extern "C" int clCSPartsYNWindow_SetCursor(LapCtrl *self, int idx) {
                 self->slots[self->cur].t = -1.0f;
             }
             self->cur = idx;
-            self->f1C = 0.0f;
+            self->modeTimer = 0.0f;
             YnSelectSound(self);
         }
         return 1;
@@ -612,7 +612,7 @@ clCSPartsYNWindow::~clCSPartsYNWindow() {
 clCSPartsYNWindow::clCSPartsYNWindow(int n) {
     int i;
     mode = 0;
-    f1C = 0.0f;
+    modeTimer = 0.0f;
     cur = n;
     timer = 1200;
     cd = 0;

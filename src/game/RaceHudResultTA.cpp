@@ -195,16 +195,16 @@ void clCSPartsAppearGhost::PrintClassNames() {
 clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     int i;
     layer = ly;
-    f14 = lbl_806D7D68;
+    timer = lbl_806D7D68;
     f18 = lbl_806D7D68;
     f1C = lbl_806D7D68;
-    f20 = 0;
+    state = 0;
     time = g_totalRaceTime;
     f30 = lbl_806D7E00;
     rank = TaRecord_GetLastInsertedRank();
     f28 = fn_80169DF0();
     f29 = RoundResult_GetInstance()[1];
-    f60 = 0;
+    ghostMsg = 0;
     for (i = 0; i < 6; i++) {
         f70[i] = 0;
     }
@@ -234,7 +234,7 @@ clCSResultTA::~clCSResultTA() {
     if (text != 0) ((VObjC *)text)->vC();
     delete (VObj14 *)gauge;
     fn_8023CFE0(box, 1);
-    if (f60 != 0) delete (VObj14 *)f60;
+    if (ghostMsg != 0) delete (VObj14 *)ghostMsg;
     for (i = 0; i < 9; i++) delete (VObj14 *)digits[i];
 }
 
@@ -248,58 +248,58 @@ void clCSResultTA::Update() {
     float a;
     float t;
     float x;
-    switch (self->f20) {
+    switch (self->state) {
     case 0:
         clCSResultTA_DrawRank(self, 1.0f);
-        if (145.0f == self->f14) {
+        if (145.0f == self->timer) {
             StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
             fn_8023CFD4(self->box);
         }
-        if ((self->f14 += 1.0f) >= 450.0f || (self->f14 > 145.0f && (clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)))) {
+        if ((self->timer += 1.0f) >= 450.0f || (self->timer > 145.0f && (clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)))) {
             fn_8023CFC8(self->box);
-            self->f14 = 0.0f;
+            self->timer = 0.0f;
             self->fC = 1;
-            self->f20 = 5;
+            self->state = 5;
         }
         break;
     case 1:
-        a = 1.0f - self->f14 / 30.0f;
+        a = 1.0f - self->timer / 30.0f;
         clCSResultTA_DrawRank(self, a);
         fn_801678FC(self->layer, 0.0f, 0.0f, 0.0f, 0.5f * (1.0f - a));
-        if ((self->f14 += 1.0f) >= 30.0f) {
-            self->f14 = 0.0f;
+        if ((self->timer += 1.0f) >= 30.0f) {
+            self->timer = 0.0f;
             if (self->f29 == 1) {
-                self->f20 = 2;
+                self->state = 2;
             } else if (self->f28 == 0) {
-                self->f20 = 3;
+                self->state = 3;
             } else {
-                self->f20 = 5;
+                self->state = 5;
             }
         }
         break;
     case 2:
         fn_801678FC(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
-        if (self->f60 == 0) {
+        if (self->ghostMsg == 0) {
             clCSPartsAppearGhost *m = new clCSPartsAppearGhost;
-            self->f60 = m;
+            self->ghostMsg = m;
             if (m != 0) {
-                self->f60->SetKind(self->layer);
+                self->ghostMsg->SetKind(self->layer);
             }
         } else {
-            ((VObj14 *)self->f60)->v14();
-            if (self->f60->active) {
-                delete (VObj14 *)self->f60;
-                self->f60 = 0;
-                self->f14 = 0.0f;
+            ((VObj14 *)self->ghostMsg)->v14();
+            if (self->ghostMsg->active) {
+                delete (VObj14 *)self->ghostMsg;
+                self->ghostMsg = 0;
+                self->timer = 0.0f;
                 if (self->rank >= 0 && self->rank < 10) {
                     if (self->f28 == 0) {
-                        self->f20 = 3;
+                        self->state = 3;
                     } else {
-                        self->f20 = 5;
+                        self->state = 5;
                     }
                 } else {
                     self->fC = 1;
-                    self->f20 = 6;
+                    self->state = 6;
                 }
             }
         }
@@ -307,9 +307,9 @@ void clCSResultTA::Update() {
     case 3: {
         TaEntry *e;
         void *p;
-        self->f14 += 1.0f;
+        self->timer += 1.0f;
         fn_801678FC(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
-        t = self->f14;
+        t = self->timer;
         x = 284.0f;
         if (t < 10.0f) {
             x += 640.0f;
@@ -331,14 +331,14 @@ void clCSResultTA::Update() {
                 e->titleB = rb;
             }
         }
-        self->f20 = 4;
-        self->f14 = 0.0f;
+        self->state = 4;
+        self->timer = 0.0f;
         break;
     }
     case 4:
-        self->f14 += 1.0f;
+        self->timer += 1.0f;
         fn_801678FC(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
-        t = self->f14;
+        t = self->timer;
         if (t < 7.0f) {
             x = 50.0f * (t / 7.0f) + 284.0f;
         } else if (t < 13.0f) {
@@ -351,20 +351,20 @@ void clCSResultTA::Update() {
             x = -356.0f;
         }
         Draw2D_Sprite(self->layer, x, 60.0f, 0x8AE, 0);
-        if (self->f14 > 20.0f) {
-            self->f20 = 5;
-            self->f14 = 0.0f;
+        if (self->timer > 20.0f) {
+            self->state = 5;
+            self->timer = 0.0f;
         }
         break;
     case 5:
-        if (0.0f == self->f14) {
+        if (0.0f == self->timer) {
             ReleaseResource(0x8AE);
         }
         fn_801678FC(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
-        if ((self->f14 += 1.0f) >= 600.0f || clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)) {
+        if ((self->timer += 1.0f) >= 600.0f || clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)) {
             self->fC = 1;
-            self->f14 = 0.0f;
-            self->f20 = 6;
+            self->timer = 0.0f;
+            self->state = 6;
         }
         break;
     }
@@ -374,8 +374,8 @@ void clCSResultTA::Update() {
             ((VObjC *)self->text)->v10();
         }
     }
-    if (self->f60 != 0) {
-        ((VObj14 *)self->f60)->v18();
+    if (self->ghostMsg != 0) {
+        ((VObj14 *)self->ghostMsg)->v18();
     }
     RumbleUpdate();
 }
@@ -387,7 +387,7 @@ void clCSResultTA::Draw() {
             ((VObjC *)text)->v14();
         }
     }
-    if (f60 != 0) {
-        ((VObj14 *)f60)->v1C();
+    if (ghostMsg != 0) {
+        ((VObj14 *)ghostMsg)->v1C();
     }
 }

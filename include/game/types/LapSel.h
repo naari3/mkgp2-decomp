@@ -7,7 +7,7 @@
 typedef struct LapSel {
     char pad0[0x18];
     int mode;
-    float f1C;
+    float modeTimer;
     int cur;
     SelSlot slots[2];
     int timer;

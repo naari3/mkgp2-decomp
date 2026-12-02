@@ -224,11 +224,11 @@ static inline void PanelItem_Tick(PanelItem *p)
     }
     p->Update();
     if (p->sprite) {
-        if (p->tw[0].on == 1) p->sprite->f20 = p->tw[0].Get();
-        if (p->tw[1].on == 1) p->sprite->f14 = p->tw[1].Get();
-        if (p->tw[2].on == 1) p->sprite->f18 = p->tw[2].Get();
-        if (p->tw[3].on == 1) p->sprite->fC = p->tw[3].Get();
-        if (p->tw[4].on == 1) p->sprite->f10 = p->tw[4].Get();
+        if (p->tw[0].on == 1) p->sprite->alpha = p->tw[0].Get();
+        if (p->tw[1].on == 1) p->sprite->scaleX = p->tw[1].Get();
+        if (p->tw[2].on == 1) p->sprite->scaleY = p->tw[2].Get();
+        if (p->tw[3].on == 1) p->sprite->x = p->tw[3].Get();
+        if (p->tw[4].on == 1) p->sprite->y = p->tw[4].Get();
         Sprite_AdvanceAnim(p->sprite, RP_F(lbl_806D7AF4));
     }
 }
@@ -389,8 +389,8 @@ extern "C" void clCSPartsTARanking_Show(RankPanel *self)
 
     self->cursor->sprite->mode = 6;
     float cursorX = Course_GetRecordCursorX(g_cupId, g_longRoundFlag);
-    self->cursor->sprite->fC = cursorX;
-    self->cursor->sprite->f10 = lbl_806D7B20;
+    self->cursor->sprite->x = cursorX;
+    self->cursor->sprite->y = lbl_806D7B20;
     SetRumbleOutput(0, 1);
 }
 
@@ -481,7 +481,7 @@ extern "C++" void clCSPartsTARanking::Update() {
                 } else {
                     a = 1.0f - (float)c->timer * lbl_806D7AF8;
                 }
-                c->sprite->f20 = a;
+                c->sprite->alpha = a;
                 if (c->timer++ == 8 && c->state != 0) {
                     c->on = 0;
                     c->state = 0;

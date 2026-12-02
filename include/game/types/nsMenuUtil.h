@@ -39,7 +39,7 @@ struct SpriteObj {
     char pad0[4];
     int mode;
     char pad8[4];
-    float fC, f10, f14, f18, f1C, f20;
+    float x, y, scaleX, scaleY, f1C, alpha;
 };
 struct Tween {
     unsigned char on;

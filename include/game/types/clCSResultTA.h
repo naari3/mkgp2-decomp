@@ -8,10 +8,10 @@
 class clCSResultTA : public clCTaskInterface {
 public:
     int layer;
-    float f14;
+    float timer;
     float f18;
     float f1C;
-    int f20;
+    int state;
     int rank;
     unsigned char f28;
     unsigned char f29;
@@ -20,7 +20,7 @@ public:
     CountText *text;
     StrGauge *gauge;
     StrDigit *digits[9];
-    clCSPartsAppearGhost *f60;
+    clCSPartsAppearGhost *ghostMsg;
     int f64;
     StrBox *box;
     int f6C;

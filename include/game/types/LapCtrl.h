@@ -6,7 +6,7 @@
 typedef struct LapCtrl {
     char pad0[0x18];
     int mode;
-    float f1C;
+    float modeTimer;
     int cur;
     char pad24[0x24];
     LapSlot slots[2];
