@@ -6308,9 +6308,6 @@ game/mapobject/fn_8017A68C.cpp:
 	.text       start:0x8017A68C end:0x8017AA80
 	.rodata     start:0x80371E98 end:0x80371F28
 
-game/autodata/rodata_80371F28.c:
-	.rodata     start:0x80371F28 end:0x8037621C
-
 game/mapobject/fn_8017AA80.cpp:
 	extab       start:0x800118B0 end:0x800118B8
 	extabindex  start:0x800268DC end:0x800268E8
@@ -6343,6 +6340,7 @@ game/mapobject/fn_8017B1C0.cpp:
 	extab       start:0x800118E0 end:0x800118F8
 	extabindex  start:0x80026924 end:0x80026930
 	.text       start:0x8017B1C0 end:0x8017B688
+	.rodata     start:0x80371F28 end:0x8037621C
 	.data       start:0x804916C8 end:0x80491704
 
 game/autodata/data_80491704.c:
