@@ -854,6 +854,13 @@ Tried without result this round:
     and generates them right after those callers). dont_inline around the
     callers does not stop deferred inlining; `#pragma inline_max_size(N)`
     stops it but also shrinks Update (0x740 instead of 0x9B0) for every N.
+  - CourseMarker (12-02): clMapEffectParts in a header with Unk14 out of
+    line there (the key function) and -sym on gives the target .text with
+    no text_order entry (Unk14, ~, Update, Draw after the .cpp), but the
+    base table then comes after clDKBirdB's in .data (target: before), with
+    or without the dynamic_cast probe, and the base dtor is still generated
+    last (target: first). Inline virtuals of a class are generated at the
+    end in every version 1.2.5n..3.0a5.2.
   - clEzTop: swapping ~clEzTopForText and the clEzTopInterface ctor gives
     the target .text; the target generates ~clEzTopInterface right after
     Destroy (ours after the clEzTop ctor, whose cleanup names it) and the
