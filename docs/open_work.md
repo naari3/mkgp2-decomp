@@ -546,6 +546,17 @@ Tried without result this round:
   `float (*)[4]` view, section 134) is 28 lines, only the vertex cursor and
   the uv cursor swap r4/r5; uv as an index, a `[4][2]` view, a static local
   table, a comma for header, z/y/x temporaries: 28 to 58.
+- clFlowItem: the {row, col, item} triples are now
+  `ItemSelectState::slots[3]` (0bcd568af, mark removed). RefillItem's
+  `(int)g_characterId` stays: the plain read, or RefillItem through
+  GridItem, is 116 lines in fn_802386E0.
+- CardSaveData_Parser Card_VerifyChecksum: the natural single loop
+  `for (i = 0; i < 0x45; ++i) sum += *raw++;` with the two unroll pragmas
+  removed has the target's shape (frontend 16x block, scalar tail) and
+  differs only in raw/sum swapping r29/r30 (86 lines). Declaration and
+  initialization order, `int`/`u8` sum, a `p` copy of raw, `raw[i]`,
+  `&= 0xFF` as its own statement: 82 to 97. With either pragma alone:
+  52/74 and other lengths.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
