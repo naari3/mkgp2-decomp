@@ -815,6 +815,25 @@ Tried without result this round:
     the empty base). With Draw in a header included first it is flushed
     after ~PreviewList; with -inline deferred and every definition reversed
     it comes after the clCSModel ctor. The target generates it first.
+  - Rules checked on a toy TU (12-02, every GC version 1.0..3.0a5.2):
+    under -sym on each other file gets its own .text section, placed after
+    the main file's, in the order the sections are created, and a section
+    is created when the first function of that file is generated (not when
+    the file is included or an inline is parsed). -inline deferred reverses
+    every definition, header ones included. So a unit whose .text groups
+    functions by class while its extab interleaves them (CardTaskManager:
+    Welcome, WaitInput, PrintJob/PrinterChecker, CameraChecker, TexMgr
+    groups, each in extab order) fits one header per group, but the
+    definitions interleave across the groups, so plain includes cannot give
+    it; inline functions flushed after their users may.
+  - carobject (12-02): the target .text has the vector math before the
+    SpeedCurve functions while the SpeedCurve ones are generated first, and
+    fn_8019EA8C after fn_8019EC18; no section layout fits both, so not
+    header definitions alone.
+  - NamCamFlow (12-02): beyond the first four holder destructors (generated
+    before everything, .text after fn_801F43F8), ScaleHolder's comes after
+    fn_801F32BC and ListHolder's and fn_801F4C7C after fn_801F3BD8: pending
+    inlines flushed after their users, so the holder dtors were inline.
   - clEzTop: swapping ~clEzTopForText and the clEzTopInterface ctor gives
     the target .text; the target generates ~clEzTopInterface right after
     Destroy (ours after the clEzTop ctor, whose cleanup names it) and the
