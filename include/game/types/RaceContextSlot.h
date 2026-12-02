@@ -3,11 +3,15 @@
 
 /* Merged from 6 per-TU views by tools/struct_merge.py: members are
  * the ones some TU accesses; the size is the largest any view declared. */
+struct KartDriver;
 typedef struct RaceContextSlot RaceContextSlot;
 struct RaceContextSlot {
     /* 0x000 */ int type;  /* also: kind */
     /* 0x004 */ int id;
-    /* 0x008 */ unsigned int word08;
+    /* 0x008 */ union {
+        int phase;
+        unsigned int word08;
+    };
     /* 0x00C */ unsigned int word0C;
     /* 0x010 */ unsigned char pad_010[0x60];
     /* 0x070 */ void *driver;  /* also: object70 */
@@ -26,7 +30,10 @@ struct RaceContextSlot {
     /* 0x0AC */ int indexAC;
     /* 0x0B0 */ int state;
     /* 0x0B4 */ unsigned int payloadB4;  /* also: driver */
-    /* 0x0B8 */ unsigned int wordB8;
+    /* 0x0B8 */ union {
+        struct KartDriver *targetKart;
+        struct KartDriver *wordB8;
+    };
 };
 
 #endif /* GAME_TYPES_RACECONTEXTSLOT_H */
