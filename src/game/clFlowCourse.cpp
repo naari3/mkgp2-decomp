@@ -460,38 +460,6 @@ static inline int FadeOutAlpha(int timer) {
 }
 /* With -inline deferred CW generates the functions at the end of the TU in
  * reverse source order, so they are defined here from last to first. */
-#pragma push
-#pragma dont_inline on
-extern "C" void fn_801D1684(CourseBanner *self) {
-    if (self->state == 3) return;
-    switch (self->state) {
-    case 0: {
-        unsigned int color = 0xFFFFFF00;
-        unsigned int alpha = FadeAlpha(self->timer);
-        self->main.SetColor((alpha >> 1) & 0x7F);
-        color = ((color) & 0xFFFFFF00 | (unsigned char)(alpha));
-        self->labels[0].SetColor(color);
-        self->labels[1].SetColor(color);
-        if (self->timer >= 5) { self->timer = 0; self->state = 1; }
-        break;
-    }
-    case 2: {
-        unsigned int color = 0xFFFFFF00;
-        unsigned int alpha = FadeOutAlpha(self->timer);
-        self->main.SetColor((alpha >> 1) & 0x7F);
-        color = ((color) & 0xFFFFFF00 | (unsigned char)(alpha));
-        self->labels[0].SetColor(color);
-        self->labels[1].SetColor(color);
-        if (self->timer >= 5) { self->timer = 0; self->state = 3; }
-        break;
-    }
-    case 1: goto tick;
-    }
-tick:
-    self->timer++;
-}
-
-#pragma pop
 extern "C" int fn_801D161C(int i) { return FlowCourseCup(i); }
 
 /* Fakematch: leave duplicate sprite arguments to backend load elimination. */
@@ -645,6 +613,9 @@ static inline void UpdateRemoteIcons(CourseFlow *self, float &pageX) {
     }
 }
 
+}
+#include "game/clFlowCourseBanner.h"
+namespace course_update {
 #pragma push
 #pragma opt_propagation off
 extern "C" int clFlowCourse_Update(CourseFlow *self) {
