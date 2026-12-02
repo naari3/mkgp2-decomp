@@ -23,6 +23,7 @@
 #include "game/types/clSceneInterface.h"
 #include "game/types/clJobRunner.h"
 #include "game/TestMenuPage.h"
+#include "game/ItemClassTable.h"
 #include "game/types/size_t.h"
 void *operator new(size_t);
 void operator delete(void *) throw();
@@ -69,12 +70,6 @@ extern const float DebugOverlay_RaceConfig_rodata_803BE6C0[255] = {
 };
 }
 
-struct RaceItem801F {
-    char reserved0[5];
-    signed char category;
-    char reserved6[6];
-    const char *name;
-};
 struct MenuWidget {
     char pad[0x3c]; float x, y;
     MenuWidget(int);
@@ -123,7 +118,6 @@ const char *DebugOverlay_GetCupLabel(int);
 const char *DebugOverlay_GetLongRoundLabel(int);
 const char *DebugOverlay_GetDaytimeLabel(int);
 const char *GetCharacterName(int);
-RaceItem801F *GetItemDataEntry_Bounded(int);
 void fn_8023E2F8(void *);
 extern const char lbl_806DA600[];
 extern const char lbl_806DA608[];
