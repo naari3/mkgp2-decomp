@@ -628,7 +628,7 @@ extern void fn_801678FC(int mode, float r, float g, float b, float a);
 
 
 extern void ResCtrl_Clear(ResCtrlR *r);
-extern void fn_8011FAFC_r(ResCtrlR *r, int n);
+extern void SpriteHandle_DrawOnce_r(ResCtrlR *r, int n);
 extern const float lbl_806D87CC;
 extern const float lbl_806D87D0;
 extern const float lbl_806D87D4;

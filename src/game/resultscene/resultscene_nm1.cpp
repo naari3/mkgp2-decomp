@@ -405,7 +405,7 @@ void ChoicePanel_Draw(CoinPopupDetail *o) {
         r.c1 = 0x80;
         r.c2 = 0x80;
         r.c3 = 0x80;
-        fn_8011FAFC_r(&r, 4);
+        SpriteHandle_DrawOnce_r(&r, 4);
         fn_801A0004(o->h5c.s);
         if (o->extra) {
             ResCtrl_Clear(&r);
@@ -414,7 +414,7 @@ void ChoicePanel_Draw(CoinPopupDetail *o) {
             r.x = lbl_806D87D4;
             r.y = lbl_806D87E0;
             r.z = lbl_806D87DC;
-            fn_8011FAFC_r(&r, 4);
+            SpriteHandle_DrawOnce_r(&r, 4);
             fn_801A0004(o->h64.s);
             ResCtrl_Clear(&r);
             r.id = 0x1875;
@@ -422,7 +422,7 @@ void ChoicePanel_Draw(CoinPopupDetail *o) {
             r.x = lbl_806D87E4;
             r.y = lbl_806D87E8;
             r.z = lbl_806D87DC;
-            fn_8011FAFC_r(&r, 4);
+            SpriteHandle_DrawOnce_r(&r, 4);
             fn_801A0004(o->h68.s);
             ResCtrl_Clear(&r);
             r.id = 0x1874;
@@ -430,7 +430,7 @@ void ChoicePanel_Draw(CoinPopupDetail *o) {
             r.x = lbl_806D87EC;
             r.y = lbl_806D87E8;
             r.z = lbl_806D87DC;
-            fn_8011FAFC_r(&r, 4);
+            SpriteHandle_DrawOnce_r(&r, 4);
         }
     }
     for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) fn_801A0004(*it);
