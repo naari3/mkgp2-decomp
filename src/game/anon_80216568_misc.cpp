@@ -154,13 +154,8 @@ struct clCpopFail1 : clCTaskInterface {
     void Draw();
 };
 
-void clCpopFail::Finish() {
-    delete this;
-}
+#include "src/game/anon_80216568_misc_failfinish.inc"
 
-void clCpopSuccess::Finish() {
-    delete this;
-}
 
 clCpopFail1::clCpopFail1(int layer_, int id_) : clCTaskInterface(id_), layer(layer_) {
     key1.Reset(new clFloatCntSchedule(11, lbl_806DAF14, lbl_806DAF18));
@@ -414,6 +409,8 @@ extern "C" TextRow *fn_802174A8(TextRow *row) {
     row->sx = row->sy = lbl_806DAED0;
     return row;
 }
+
+#include "src/game/anon_80216568_misc_successfinish.inc"
 
 TextRow::~TextRow() {
     for (TextSprite **it = sprites.begin(); it != sprites.end(); it++) {
