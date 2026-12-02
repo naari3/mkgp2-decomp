@@ -862,6 +862,22 @@ Tried without result this round:
     TexMgr_DrawText_Format. So: one file per task class with inline
     members, flushed from card_task_manager_create (all four _New/Alloc
     come right after it). Needs the nsWakeup task classes restored first.
+    More (12-02, lane 2): the classes are already in nsWakeup.h. Today's
+    natural order (no extab_order entry) is per class in source order:
+    manager, Welcome (New, steps, virtuals), WaitInput, PrintJob/Printer,
+    Camera, TexMgr. Target: the four _New/Alloc in table order right after
+    create; then the PMF state functions Camera, Printer, Welcome (the
+    reverse of their CardStep tables' .data order, 803FE5C0 Welcome <
+    803FE6BC..770 Printer < 803FE77C..7DC Camera); TexMgr; then each class's
+    virtuals (dtor, Ready/Init/Tick/Draw) in reverse class order (Camera,
+    Printer, WaitInput, Welcome+base dtor). That fits: _New and states as
+    inline functions generated when the data that references them is
+    compiled, virtuals inline in the class bodies flushed at the end. The
+    data that drives it (g_cardTaskFactories and the CardStep tables) is
+    split off in game/autodata/data_803FE480.c (.data 803FE480..803FE808,
+    right before this unit's vtables), so the first step is folding that
+    split back into this unit (check that every object in it belongs here;
+    it also references lbl_80313648.. rodata of the next unit).
   - resultscene_nm1 (12-02, n3): fits deferred + -sym on with
     clCSPartsGetTitle::Finish (inline, generated first through the vtable)
     and the CoinPopupDetail functions (fn_8016039C..fn_80161914, its
