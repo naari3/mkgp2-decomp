@@ -2603,6 +2603,19 @@ order and no `extab_order`/`text_order` entry is needed.
   call about adding dead code (asked 2026-12-01); probe sources were
   `STLContainer.cpp` plus the classes, flags `-RTTI on -rostr
   -Cpp_exceptions on -use_lmw_stmw on`.
+  Later the same night: with every member inline (as in MSL) and
+  logic_error's string held in a wrapper with an inline destructor
+  (`MessageHolder { RefCountedCString ptr; ~MessageHolder() {} }`, the
+  ClStrPcb.cpp shape), ~length_error and ~logic_error are byte-identical to
+  ClStrPcb_Dtor / ClStrPcb_Mid_Dtor, and a dead user
+  `new std::length_error(s); delete p;` gives the target `.data` order
+  (both base lists, then tables length, logic, exception) and the target
+  name order (length_error, exception, logic_error). Left: the user's
+  constructor cleanup also emits a weak `~MessageHolder` and puts
+  ~exception right after ~logic_error, which the target does not have
+  there; `delete p` alone or `p->~length_error()` avoid that but give the
+  wrong data order. Draft: `docs/wip/classes/std_exception_STLContainer.cpp`
+  (claim #6709 closed for now).
 
 ### Tried and left: clTestMode (2026-12-01)
 
