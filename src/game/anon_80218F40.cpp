@@ -189,8 +189,8 @@ static inline void RotateMapPoint(float angle, float *px, float *pz, float *rx, 
 static inline void WorldToMap(clCrsDisp *h, float *ppx, float *ppz) {
     float &px = *ppx;
     float &pz = *ppz;
-    const MapInfo *mi = &lbl_803C4C10[CupIndex()][h->variant];
-    float rot = mi->rot;
+    const MapInfo *mi;
+    float rot = (mi = &lbl_803C4C10[CupIndex()][h->variant])->rot;
     float ang = lbl_806DAF54 * rot;
     ang += h->scale;
     float rx;
@@ -223,49 +223,45 @@ static inline void SetMarkerVisible(int sprite, int battleCup, bool sameTeam) {
     SpriteHandle_SetActiveFlag(sprite, visible);
 }
 
-/* fakematch (pragma): the target multiplies `K * rot` with rot evaluated FIRST
- * (lower virtual register). That needs `rot` to stay a named local, and the
- * frontend only keeps it with propagation off (regalloc_patterns 64). */
-#pragma push
-#pragma opt_propagation off
 void clCrsDisp::UpdateMarkers() {
     float px = lbl_806DAF44;
     float pz = lbl_806DAF44;
     PathEntry *e;
+    struct {
+        int localTeam;
+        int cup7;
+        int playerId;
+    } marker;
     int me;
-    int myTeam;
-    int cup7;
-    int pid;
-    int orderOffset;
     int i;
     int slot;
     me = GetDisplayBufferIndex();
+    marker.localTeam = self->team;
     if (g_cupId == 7) {
-        cup7 = 1;
+        marker.cup7 = 1;
     } else {
-        cup7 = 0;
+        marker.cup7 = 0;
     }
-    myTeam = self->team;
-    for (i = 7, orderOffset = 7 * sizeof(int); i >= 0; i--, orderOffset -= sizeof(int)) {
-        if (*(int *)((char *)order + orderOffset) == -1) {
+    for (i = 7; i >= 0; i--) {
+        if (order[i] == -1) {
             continue;
         }
         e = PathManager_GetEntrySubStruct(path, i);
         slot = i + 3;
-        pid = e->kart->playerId;
-        if (pid >= 0 && pid <= 3) {
-            if (pid == me) {
+        marker.playerId = e->kart->playerId;
+        if (marker.playerId >= 0 && marker.playerId <= 3) {
+            if (marker.playerId == me) {
                 slot = 2;
                 int res = 0xBCC;
                 if (g_gameMode == 2) {
-                    res = pid + 0xBCD;
+                    res = marker.playerId + 0xBCD;
                 }
                 SpriteLayer_SetResource(sprites[2], res);
             } else {
-                SpriteLayer_SetResource(sprites[slot], pid + 0xBCD);
+                SpriteLayer_SetResource(sprites[slot], marker.playerId + 0xBCD);
                 others[i] = 1;
             }
-        } else if (pid == 4 && e->kart->hidden == 1) {
+        } else if (marker.playerId == 4 && e->kart->hidden == 1) {
             SpriteHandle_SetActiveFlag(sprites[slot], 0);
             continue;
         } else {
@@ -278,15 +274,14 @@ void clCrsDisp::UpdateMarkers() {
         pz = m[11];
         WorldToMap(this, &px, &pz);
         fn_8011F804(sprites[slot], px, pz);
-        SetMarkerVisible(sprites[slot], cup7, myTeam == e->kart->team);
-        if (pid == me) {
+        SetMarkerVisible(sprites[slot], marker.cup7, marker.localTeam == e->kart->team);
+        if (marker.playerId == me) {
             SpriteHandle_SetCornerAlpha(sprites[1], blink.p->Value());
             fn_8011F804(sprites[1], px, pz);
             SpriteHandle_SetActiveFlag(sprites[1], 1);
         }
     }
 }
-#pragma pop
 
 
 
