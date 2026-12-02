@@ -4726,7 +4726,7 @@ unsigned char pad_5C[0x214];
 void * text;
 void * data;
 unsigned char pad_278[0x4];
-unsigned char (*handler)(void);  /* 0x27C */
+CardRWStepFn handler;  /* 0x27C */
 unsigned char pad_280[0x4];
 int status;  /* 0x284 */
 };
@@ -5016,7 +5016,7 @@ unsigned char pad_5C[0x214];
 void * text;
 void * data;
 unsigned char pad_278[0x4];
-unsigned char (*handler)(void);  /* 0x27C */
+CardRWStepFn handler;  /* 0x27C */
 unsigned char pad_280[0x4];
 int status;  /* 0x284 */
 };
@@ -5982,14 +5982,14 @@ int next;
 int pad_14;
 int cursor;
 char pad_1C[0x10];
-int stepIndex;
+int step;
 char pad_30[8];
 int state;
 char pad_3C[0x234];
 void *text;
 void *data;
 int pad_278;
-CardRWStepFn step;
+CardRWStepFn tick;
 int pad_280;
 int error;
 };
@@ -6010,7 +6010,7 @@ void UI_PageDispatcher_p23(CardRWTestPage *, int, int);
 int CardRW_TestTopMenu_Page(CardRWTestPage *self, int phase, int arg)
 {
 if (phase == 0) {
-self->step = 0;
+self->tick = 0;
 self->error = 1;
 if (arg == -1) self->cursor = 9;
 else self->cursor = arg;
@@ -6049,15 +6049,15 @@ return 1;
 if (!Sci2Card_GetByteFlag1224()) self->state = -2;
 else {
 self->state = 5;
-self->step = (*(CardRWStep (*)[])&CardRW_TestTopMenu_Page_data_803FDB18)[self->state].run;
+self->tick = (*(CardRWStep (*)[])&CardRW_TestTopMenu_Page_data_803FDB18)[self->state].run;
 }
 return 1;
 }
 if (self->state >= 1) {
-if (self->step() == 1) {
+if (self->tick() == 1) {
 ++self->state;
-self->step = (*(CardRWStep (*)[])&CardRW_TestTopMenu_Page_data_803FDB18)[self->state].run;
-if (self->step == 0) self->state = -2;
+self->tick = (*(CardRWStep (*)[])&CardRW_TestTopMenu_Page_data_803FDB18)[self->state].run;
+if (self->tick == 0) self->state = -2;
 }
 return 1;
 }
@@ -6068,7 +6068,7 @@ if (++self->cursor > 9) self->cursor = 0;
 if (input->Pressed(0x1000)) {
 if (self->cursor == 9) self->next = 0;
 else {
-self->stepIndex = 0;
+self->step = 0;
 int selected = self->cursor;
 self->next = selected + 15;
 UI_PageDispatcher_p23(self, 0, selected);
