@@ -8,7 +8,7 @@ index 2024767..6db62b0 100644
  	.text       start:0x8020B234 end:0x8020B4F8
 +	.rodata     start:0x803C2E50 end:0x803C3508
  
- game/anon_8020B4F8.cpp:
+ game/clMnSystem01Battle.cpp:
  	extab       start:0x80019538 end:0x800195C8
 diff --git a/config/GNLJ82/symbols.txt b/config/GNLJ82/symbols.txt
 index 045dc42..8acdc05 100644
