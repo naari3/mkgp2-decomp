@@ -281,6 +281,18 @@ Tried without result this round:
 - fn_80184928 ShiftWindow `(size_t)&head[1]`: `head[1].x` or `head[0].x`
   is 2 lines (MWCC loads through `older` instead of the stack slot);
   `older->x`: 24; struct copies: 62 or 274.
+- clRipple `cur = n | n`: plain `cur = n` (anywhere among the h/sz
+  initialisations, or in the for-init) is 2 lines (`mr r31,r27` placed
+  differently); indexing `n->X[i]` / `handles[i]` / `sizes[i]` is 44.
+- csSceneCoinMilage Layout `(f = ...)` in the cast: the plain two lines,
+  a `(float)` cast, `f = 1 - f` in two steps, a separate declaration: 16.
+- fn_801D8E28 / fn_801D92D0 volatile Y: `icon->y = position.y`, a
+  `const FKPosition &` parameter, the member SetPosition: 46 lines (float
+  register numbering).
+- Pragma sweep (deleting the pragma only): fn_8019C6B4 inline_max_size,
+  carobject unroll limit, fn_8019FA30 opt_loop_invariants,
+  Terrain_WallEdgeTest opt_propagation, clFlowCourse opt_common_subs: all
+  still needed.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
