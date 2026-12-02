@@ -496,7 +496,7 @@ The TU's private data forms separate clusters (foreign or unreferenced data, or 
 ### S9. `game/JointTracks.cpp` at 0x80240618 (`fn_80240618`) (score 1.9)
 - status NonMatching, 11 functions; cut anywhere from `fn_80240618` to `fn_80240618`
 - .rodata: fns #0..#1 use 803E5D38..803E5D68, fns #2..#2 use 803E6058..803E614C (gap 0x2F0)
-- not yet matching: 1: fn_80240378 [reg] 98.42%; in the second part: 0
+- not yet matching: 1: MapAnim_LoadGroup [reg] 98.42%; in the second part: 0
 
 ### S10. `game/ShadowBillboard.c` at 0x8006430C (`PlayCamera_Init`) (score 1.5)
 - status Matching, 11 functions; cut anywhere from `ShadowBillboard_SetTargetSaturation` to `PlayCamera_Init`
@@ -654,7 +654,7 @@ Unowned (auto_) data that only this TU's code uses. Add the range to the TU in s
 | O62 | `game/fn_801E9E74.c` | NonMatching | .rodata | 803BD8A8..803BD8B4 | 1 | Update__20clEnemyThinkBoxVSsvrFv [other] 98.70% |  |
 | O63 | `game/anon_80218F40_nm1_tail.cpp` | NonMatching | .rodata | 803C4C10..803C4E2C | 1 | UpdateMarkers__9clCrsDispFv [reg] 99.95% |  |
 | O64 | `game/EnemyFaceDraw.cpp` | NonMatching | .rodata | 803DA710..803DAB54 | 1 | fn_8022BFA8 [other] 88.04% |  |
-| O65 | `game/JointTracks.cpp` | NonMatching | .rodata | 803E5D38..803EEC28 | 77 | fn_80240378 [reg] 98.42% |  |
+| O65 | `game/JointTracks.cpp` | NonMatching | .rodata | 803E5D38..803EEC28 | 77 | MapAnim_LoadGroup [reg] 98.42% |  |
 | O66 | `game/fn_80243074.cpp` | NonMatching | .rodata | 803EF600..803EF61F | 1 | fn_80243074 [sched] 99.28% |  |
 | O67 | `game/HudFlow20Update.cpp` | NonMatching | .rodata | 803EF74C..803EF75C | 1 | Update__8clNoDispFv [other] 98.92% |  |
 | O68 | `game/Terrain_GetGroundHeight.c` | NonMatching | .sdata2 | 806D2398..806D23A0 | 2 | Terrain_GetGroundHeightWithPenetration [sched] 98.91% |  |

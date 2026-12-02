@@ -11,7 +11,7 @@
 98.85 0x801daf38 TextRenderer_DrawEntry game/TextRenderer_DrawEntry 832
 98.79 0x80222968 fn_80222968 game/anon_8021F088_nm_80221C94_nm1_nm1 1880
 98.78 0x80227b98 __ct__9clDNBressFv game/DNBress_nm3 1036
-98.75 0x80240378 fn_80240378 game/JointTracks 672
+98.75 0x80240378 MapAnim_LoadGroup game/JointTracks 672
 98.71 0x800b3ed4 TripleBladeRing_SetWorldYaw game/TripleBladeRing_SetWorldYaw 448
 98.71 0x801661fc Update__20clCSPartsGetItemTestFv game/Scene_801661FC 2348
 98.67 0x801ad534 VoiceEvent_PushRace game/sprite/VoiceEvent_PushRace 6080

@@ -94,8 +94,8 @@ typedef struct AmBackupDesc {
 
 extern s32 lbl_806CF010;
 
-extern s32 fn_80286B80(s32 a0);
-extern s32 fn_80286BD4(s32 a0, s32 a1);
+extern s32 exi_disconnect(s32 a0);
+extern s32 exi_connect2(s32 a0, s32 a1);
 extern s32 fn_802882BC(s32 a, AmBackup* bk);
 extern u32 fn_80288668(s32 a, AmBackup* bk);
 extern void fn_80288B80(void);
@@ -624,14 +624,14 @@ s32 fn_80294810(s32 mode, s32 netArg, AmOptions* optIn) {
 
 s32 fn_80294DF8(s32 a0) {
     if (--amsys_bss_806D1E54 == 0) {
-        return fn_80286B80(a0);
+        return exi_disconnect(a0);
     }
     return 1;
 }
 
 s32 fn_80294E30(s32 a0, s32 a1) {
     if (amsys_bss_806D1E54++ == 0) {
-        return fn_80286BD4(a0, a1);
+        return exi_connect2(a0, a1);
     }
     return 1;
 }

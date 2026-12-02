@@ -193,7 +193,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | CourseScene_Load | 99.84 | 22 | multi | body | const | r0->r25 r24->r22 r25->r0 r26->r28 r28->r26 | game/CourseEnvironment.cpp [ours] |
 | __ct__11clMRAirShipFv | 99.81 | 6 | multi | loop | address_calc | r3->r0 r4->r3 | game/objview/fn_80187410.cpp |
 | TextRenderer_DrawEntry | 98.85 | 46 | multi | prologue | param | r0->r7 r6->r0 r7->r8 r8->r6 r26->r30 r27->r31 r28->r26 r29->r27 r30->r28 r31->r29 | game/TextRenderer_DrawEntry.c |
-| fn_80240378 | 98.75 | 36 | multi | body | param | r0->r4 r4->r5 r5->r6 r24->r25 r25->r24 r27->r28 r28->r29 r29->r30 r30->r31 r31->r27 | game/JointTracks.cpp |
+| MapAnim_LoadGroup | 98.75 | 36 | multi | body | param | r0->r4 r4->r5 r5->r6 r24->r25 r25->r24 r27->r28 r28->r29 r29->r30 r30->r31 r31->r27 | game/JointTracks.cpp |
 | fn_801F140C | 98.16 | 32 | multi | after_call | const | r0->r27 r28->r29 r29->r28 | game/Menu801F0CC0.cpp |
 | clFlowGpPlease_Init | 99.84 | 21 | swap | body | const | r0->r7 r7->r0 | game/GpPleaseInit.cpp |
 | fn_8023A148 | 99.79 | 16 | swap | body | other | r0->r4 r4->r0 | game/fn_8023A148.cpp |

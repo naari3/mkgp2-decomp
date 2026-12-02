@@ -7141,7 +7141,7 @@
     "Update__6HinokoFv": "fn_80229BEC",
     "__ct__8GateAnimFv": "fn_802407C8",
     "__dt__8GateAnimFv": "fn_802406A4",
-    "Load__8GateAnimFPCciP10clNormal3DPCv": "fn_80240378",
+    "Load__8GateAnimFPCciP10clNormal3DPCv": "MapAnim_LoadGroup",
     "Update__8GateAnimFv": "fn_80240014",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",

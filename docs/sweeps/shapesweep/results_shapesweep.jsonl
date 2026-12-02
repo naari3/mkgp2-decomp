@@ -80,7 +80,7 @@
 {"obj": "game/Sci2Card_BuildItemGetReceiptLine", "fn": "Sci2Card_BuildItemGetReceiptLine", "pct": 98.79939, "size": 1316, "start_tu": null, "start": 224, "best": 14, "moves": ["hoist-front fn_801D5DE8(player) - count", "declswap #7"], "secs": 103, "t": "2026-11-09T06:39:33Z"}
 {"obj": "game/Scene_8015B790", "fn": "Update__18clCSSceneCourceAdjFv", "pct": 98.79371, "size": 1144, "start_tu": null, "start": 29, "best": 29, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:39:49Z"}
 {"obj": "game/anon_8021F088_nm_80221C94_nm1_nm1", "fn": "fn_80222968", "pct": 98.78723, "size": 1880, "start_tu": null, "start": 26, "best": 26, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:40:05Z"}
-{"obj": "game/JointTracks", "fn": "fn_80240378", "pct": 98.75, "size": 672, "start_tu": null, "start": 76, "best": 76, "moves": [], "secs": 21, "t": "2026-11-09T06:40:42Z"}
+{"obj": "game/JointTracks", "fn": "MapAnim_LoadGroup", "pct": 98.75, "size": 672, "start_tu": null, "start": 76, "best": 76, "moves": [], "secs": 21, "t": "2026-11-09T06:40:42Z"}
 {"obj": "game/nokonoko/fn_801893BC", "fn": "fn_801893BC", "pct": 98.63636, "size": 1100, "start_tu": null, "start": 364, "best": 364, "moves": [], "secs": 39, "t": "2026-11-09T06:41:37Z"}
 {"obj": "game/fn_801E9E74", "fn": "Update__20clEnemyThinkBoxVSsvrFv", "pct": 98.61724, "size": 1160, "start_tu": null, "start": 169, "best": 169, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:41:53Z"}
 {"obj": "game/EnemyFace", "fn": "fn_8022ACE4", "pct": 98.61484, "size": 1132, "start_tu": null, "start": 60, "best": 60, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:42:09Z"}

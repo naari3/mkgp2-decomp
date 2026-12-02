@@ -153,7 +153,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | DrawResult__19clCSSceneAccoladeTAFf (game/anon_8021BC44_nm1) | 98.88 | volatile/reg+other/address_calc | keep temp | `lifetime-block-reuse`*, `real-definition-type`, `pragma-opt-off` |
 | Update__18clCSSceneCourceAdjFv (game/Scene_8015B790) | 98.79 | r0/reg+sched/float_const | no edit | `real-definition-type`, `inline-boundary`, `literal-vs-extern` |
 | fn_80222968 (game/anon_8021F088_nm_80221C94_nm1_nm1) | 98.79 | r0/reg+sched/global | no edit | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
-| fn_80240378 (game/JointTracks) | 98.75 | r0/reg_only/param | no edit | `lifetime-block-reuse`, `inline-boundary`, `pragma-opt-off` |
+| MapAnim_LoadGroup (game/JointTracks) | 98.75 | r0/reg_only/param | no edit | `lifetime-block-reuse`, `inline-boundary`, `pragma-opt-off` |
 | VoiceEvent_PushRace (game/sprite/VoiceEvent_PushRace) | 98.71 | volatile/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | Update__20clCSPartsGetItemTestFv (game/Scene_801661FC) | 98.71 | saved/reg+other/param | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | Update__20clEnemyThinkBoxVSsvrFv (game/fn_801E9E74) | 98.70 | r0/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |

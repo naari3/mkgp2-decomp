@@ -21,7 +21,7 @@ static u32 AddCheck(u32 cmd) {
     return (cmd & 0xFFFFFF00) | (v & 0xFF);
 }
 
-BOOL fn_80286B80(s32 chan) {
+BOOL exi_disconnect(s32 chan) {
     if (EXIDetach(chan) != TRUE) {
         OSReport("exi_disconnect > EXIDetach function is error!\n");
         return FALSE;
@@ -30,7 +30,7 @@ BOOL fn_80286B80(s32 chan) {
     return TRUE;
 }
 
-BOOL fn_80286BD4(s32 chan, u32 dev) {
+BOOL exi_connect2(s32 chan, u32 dev) {
     u32 id;
 
     if (!EXIGetID(chan, dev, &id)) {

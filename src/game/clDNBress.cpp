@@ -153,7 +153,7 @@ KartDriver *CarObject_GetRenderObj(void *car);
 const float *KartDriver_GetKartRootMtx(KartDriver *k);
 void fn_80240014(AnimCtrl *a);
 void fn_8023FE74(AnimCtrl *a, int b, int frame);
-void fn_80240378(AnimCtrl *a, const char *file, int b, clNormal3D *m, const char **names);
+void MapAnim_LoadGroup(AnimCtrl *a, const char *file, int b, clNormal3D *m, const char **names);
 void SoundMgr_PlaySE(int id);
 void fn_8016C288(int id, Vec3f *pos);
 void fn_8016C1F8(int id, float vol);
@@ -312,10 +312,10 @@ clDNBress::clDNBress() {
     anim = new AnimCtrl;
     if (type == 0) {
         model = new clNormal3D(lbl_803D01BC, 0);
-        fn_80240378(anim, lbl_803D01BC, 0, model, (const char **)lbl_803D01DC);
+        MapAnim_LoadGroup(anim, lbl_803D01BC, 0, model, (const char **)lbl_803D01DC);
     } else {
         model = new clNormal3D(lbl_803D01CC, 0);
-        fn_80240378(anim, lbl_803D01CC, 0, model, (const char **)lbl_803D01DC);
+        MapAnim_LoadGroup(anim, lbl_803D01CC, 0, model, (const char **)lbl_803D01DC);
     }
     if (model) {
         clNormal3D_SetScale(model, 0, lbl_806DB400, lbl_806DB404, lbl_806DB400, lbl_806DB400);

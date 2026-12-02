@@ -157,7 +157,7 @@ status: note
 
 Seen: delete[], TEXT_WORD, ARGS_ORDER, typed HSD/light descriptors, NAMECODE_STR, wrapped prototypes, EnemyRunType params, out_vector. Noted; new code follows them.
 Codex cycle c27 (18:30-18:58Z): the 13 functions c26 moved closer, with fresh regfix diag + fix tails in the packets (regfix fix itself found nothing natural; fn_80292D18 only via pragma-cse, not used). JIT claims, all released.
-- 100 %: fn_80292D18 (acsocket_nm7.c Matching; named `end = (u32)len + 0x1F; end = off + end;`; the four BSS objects moved verbatim to NonMatching acsocket_nm7_storage.c), fn_8022BFA8 (EnmyFaceEffect, UV bounds snapshotted top/left/right/bottom), fn_80240378 (JointTracks, lifetime: drop first-loop bucket local, compute &self[group] at Append). +45 native fn in all (incl. the rest of the flipped TUs).
+- 100 %: fn_80292D18 (acsocket_nm7.c Matching; named `end = (u32)len + 0x1F; end = off + end;`; the four BSS objects moved verbatim to NonMatching acsocket_nm7_storage.c), fn_8022BFA8 (EnmyFaceEffect, UV bounds snapshotted top/left/right/bottom), MapAnim_LoadGroup (JointTracks, lifetime: drop first-loop bucket local, compute &self[group] at Append). +45 native fn in all (incl. the rest of the flipped TUs).
 - Closer, not 100 %: PhysicsState_WallCollisionCheck 99.25 -> 99.94 (only two stfs pairs swapped), fn_8022ACE4 98.99 -> 99.27, Hinoko::Spawn 99.03 -> 99.19, KartMovement_PhysicsStep 99.49 -> 99.56, KartPhysics_GroundedMovement 98.44 -> 98.46.
 - No gain: CardSaveData_Parser, TaMode_Init, fn_80222968, KartPhysics_ApplyCollisionForce, fn_80283154.
 

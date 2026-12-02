@@ -207,7 +207,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `Update__21clCSPartsContPlayerBTFv` | game/anon_8021B568_nm1 | 98.84 | GC/2.6: 70 | 62 | GC/2.6 + opt_strength_reduction off | onmokoworks |
 | `Item_PropagateHitToAllDrivers` | game/ItemHitPropagation | 94.52 | GC/1.3.2: 72 | 63 | GC/1.3.2 + opt_propagation off | onmokoworks |
 | `KartPhysics_UpdateSmoothing` | game/KartPhysics_UpdateSmoothing | 99.53 | GC/1.3.2: 64 | 64 | GC/1.3.2 | onmokoworks |
-| `fn_80240378` | game/JointTracks | 98.42 | GC/1.3.2: 96 | 64 | GC/1.3.2 + opt_dead_assignments off | onmokoworks |
+| `MapAnim_LoadGroup` | game/JointTracks | 98.42 | GC/1.3.2: 96 | 64 | GC/1.3.2 + opt_dead_assignments off | onmokoworks |
 | `get_title_name` | game/RankLog | 96.50 | GC/1.3.2: 64 | 64 | GC/1.3.2 | onmokoworks |
 | `Item_PropagateHitToDriversInRadius` | game/ItemHitPropagation | 96.11 | GC/1.3.2: 72 | 64 | GC/1.3.2 + opt_common_subs off | onmokoworks |
 | `__ct__9clDNBressFv` | game/DNBress_nm3 | 98.78 | GC/2.6: 64 | 64 | GC/2.6 | onmokoworks |

@@ -89,7 +89,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 98.66 | game/dlistutil/fn_80184928 | `fn_80184928` | 383/383 | 73 | order:expr (1), stack:offset (3) |  |
 | 98.64 | game/KartPhysics_ApplyCollisionForce | `KartPhysics_ApplyCollisionForce` | 224/224 | 21 | load:target-reloads (1), load:ours-reloads (1), order:load (2) | load:target-reloads: target lfsx1 / ours stfsx1 (no identical earlier load found: may be a different value) |
 | 98.61 | game/EnemyFace | `fn_8022ACE4` | 283/283 | 27 | order:copyrun (1), order:load (1) | order:copyrun: 2 loads / 1 stores |
-| 98.51 | game/JointTracks | `fn_80240378` | 168/168 | 43 | register-only |  |
+| 98.51 | game/JointTracks | `MapAnim_LoadGroup` | 168/168 | 43 | register-only |  |
 | 98.49 | game/AI_CalcRivalAvoidance | `AI_CalcRivalAvoidance` | 314/314 | 35 | load:target-reloads (2), load:ours-reloads (2), address:materialise (3), reloc:symbol (1) | load:target-reloads: target lfsx1 / ours - (no identical earlier load found: may be a different value) |
 | 98.45 | game/EnmyFaceEffect | `fn_8022BFA8` | 911/911 | 213 | select:muldiv (1) | select:muldiv: target mr / ours mulli |
 | 98.44 | game/sprite/fn_8019FA30 | `fn_8019FA30` | 266/266 | 58 | address:materialise (1) | address:materialise: target `mr r5,r24` / ours `addi r10,r1,56` |

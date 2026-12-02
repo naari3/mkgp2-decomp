@@ -1445,7 +1445,7 @@ c8_s37: MenuScene_Dispatch split y/scale expressions with a cached integer frame
 ## c10_u1_20261106
 Source: Codex worker c10_u1_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-JointTracks Seek__9clMapAnimFi: extracting the sentinel scan into inline TrackLength fixes first eight channels index/length r5/r7 homes, 99.111115 -> 99.82539. Only final channel keys/cursor r7/r8 swap remains. fn_80240378 remains pure GPR coloring at 98.42262; registration-loop helper extraction and whole-function helper failed to improve. Target JointTask dtor at 80241B3C owns first extab 8001CF04, before first function extab 8001CF0C, so group 802400A4..80241B84 cannot split.
+JointTracks Seek__9clMapAnimFi: extracting the sentinel scan into inline TrackLength fixes first eight channels index/length r5/r7 homes, 99.111115 -> 99.82539. Only final channel keys/cursor r7/r8 swap remains. MapAnim_LoadGroup remains pure GPR coloring at 98.42262; registration-loop helper extraction and whole-function helper failed to improve. Target JointTask dtor at 80241B3C owns first extab 8001CF04, before first function extab 8001CF0C, so group 802400A4..80241B84 cannot split.
 
 ## c12_u12_20261106
 Source: Codex worker c12_u12_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 236 B.
@@ -1505,7 +1505,7 @@ c18_u68 fn_801DABFC: two ordinary bool if/else mask selections split into repeat
 ## c18_u143_20261107
 Source: Codex worker c18_u143_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c18_u143: JointTracks Seek__9clMapAnimFi reaches 100% from 99.82539 by adding TU-local static inline GetTrack(const TrackSet*, int), returning channels[channel], and calling it at all nine SeekTrack sites. This fixes the final channel keys/cursor r7/r8 swap without changing any other function or owned EH/data. Returning last-key pointer from TrackLength regresses to85.92063%. fn_80240378 remains98.42262: shared function-scope bucket invariant; inline TrackMessage(offset)86.54762; native shared pool ownership .rodata803E5D38..803EEE30 with direct static refs98.184525 (base synthesized r31, offset r30, target base r26/offset r31). Pool discarded; no persistent config/range/header/bridge changes. Reversed dtor-first extab group prevents B. Final fallback full DOL SHA-1 OK; native gain0.
+c18_u143: JointTracks Seek__9clMapAnimFi reaches 100% from 99.82539 by adding TU-local static inline GetTrack(const TrackSet*, int), returning channels[channel], and calling it at all nine SeekTrack sites. This fixes the final channel keys/cursor r7/r8 swap without changing any other function or owned EH/data. Returning last-key pointer from TrackLength regresses to85.92063%. MapAnim_LoadGroup remains98.42262: shared function-scope bucket invariant; inline TrackMessage(offset)86.54762; native shared pool ownership .rodata803E5D38..803EEE30 with direct static refs98.184525 (base synthesized r31, offset r30, target base r26/offset r31). Pool discarded; no persistent config/range/header/bridge changes. Reversed dtor-first extab group prevents B. Final fallback full DOL SHA-1 OK; native gain0.
 
 ## c19_u122_20261107
 Source: Codex worker c19_u122_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
