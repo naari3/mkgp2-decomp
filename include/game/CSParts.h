@@ -48,14 +48,26 @@ struct clCSPartsInerface {
 };
 
 /*
- * CSPartsResultRank.c defines the dtor out of line; the other users define
- * CSPARTS_INLINE_DTOR and see it inline in the class.
+ * CSPartsResultRank.c (CSPARTS_MEMBERS) has every member in the class body:
+ * its exception table has the four forwarders first and the dtor after the
+ * badge constructor, as inline members give under -inline deferred, and
+ * -sym on puts them in this header's .text after the unit's own. Users
+ * before it in link order (PodiumPose, ResultFx) must not see them, and the
+ * others define CSPARTS_INLINE_DTOR and see only the dtor inline.
  */
+#ifdef CSPARTS_MEMBERS
+extern "C" {
+extern void fn_8013B4FC(clCSModel *m, int n);
+extern void fn_8013B300(clCSModel *m, int n);
+extern void fn_8013AE20(clCSModel *m, float x, float y, float a);
+extern void fn_8013AB74(clCSModel *m, int obj, int n);
+}
+#endif
 struct clCSParts : clCSPartsInerface {
     clCSModel *model;
 
     clCSParts() { model = 0; }
-#ifdef CSPARTS_INLINE_DTOR
+#if defined(CSPARTS_INLINE_DTOR) || defined(CSPARTS_MEMBERS)
     virtual ~clCSParts() {
         if (model) {
             delete model;
@@ -64,10 +76,17 @@ struct clCSParts : clCSPartsInerface {
 #else
     virtual ~clCSParts();
 #endif
+#ifdef CSPARTS_MEMBERS
+    virtual void m0C() { fn_8013B4FC(model, -1); }
+    virtual void m10() { fn_8013B300(model, -1); }
+    virtual void Update() { fn_8013AE20(model, x, y, alpha); }
+    virtual void Draw() { fn_8013AB74(model, obj, -1); }
+#else
     virtual void m0C();
     virtual void m10();
     virtual void Update();
     virtual void Draw();
+#endif
     void Add(clCSModel *m) {
         if (model) {
             fn_8013B7A8(model, m);

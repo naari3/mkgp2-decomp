@@ -4,20 +4,19 @@ C_REGION_BEGIN
  * 0x8014388C..0x80143F8C: clCSParts (the model-chain result part, its
  * forwarding virtuals and dtor) and clCSPartsResultRank, the rank badge on
  * the result screen. fn_80143DB0 preloads the resources the badge can use.
- * Built with deferred inlining, so functions are emitted in reverse order.
+ * Built with deferred inlining, so functions are emitted in reverse order,
+ * and with -sym on: clCSParts's members are in the class body
+ * (CSPARTS_MEMBERS) and go to CSParts.h's .text after this file's.
  */
 C_REGION_END
 #pragma cplusplus on
 
+#define CSPARTS_MEMBERS
 #include "game/CSParts.h"
 
 extern "C" {
 extern unsigned char *RankSlot_GetByIndex(int i);
 extern int fn_8013BF70(int cup, int mode);
-extern void fn_8013B4FC(clCSModel *m, int n);
-extern void fn_8013B300(clCSModel *m, int n);
-extern void fn_8013AE20(clCSModel *m, float x, float y, float a);
-extern void fn_8013AB74(clCSModel *m, int obj, int n);
 }
 
 /* row layout read off the values (per column: all floats, all small integers, one byte, or
@@ -302,28 +301,6 @@ struct clCSPartsResultRank : clCSParts {
     clCSPartsResultRank();
     virtual ~clCSPartsResultRank();
 };
-
-clCSParts::~clCSParts() {
-    if (model) {
-        delete model;
-    }
-}
-
-void clCSParts::Draw() {
-    fn_8013AB74(model, obj, -1);
-}
-
-void clCSParts::Update() {
-    fn_8013AE20(model, x, y, alpha);
-}
-
-void clCSParts::m10() {
-    fn_8013B300(model, -1);
-}
-
-void clCSParts::m0C() {
-    fn_8013B4FC(model, -1);
-}
 
 extern "C" void fn_80143DB0(void) {
     int n;

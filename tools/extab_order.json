@@ -47,17 +47,6 @@
     "__dt__7ListMidFv",
     "__dt__8ListBaseFv"
   ],
-  "src/game/CSPartsResultRank.c": [
-    "fn_80143E58",
-    "fn_80143E80",
-    "fn_80143EA8",
-    "fn_80143EDC",
-    "fn_8014388C",
-    "fn_8014393C",
-    "dtor_80143F0C",
-    "fn_80143DB0",
-    "dtor_8013EB50"
-  ],
   "src/game/SpriteHandle.cpp": [
     "dtor_80122068",
     "fn_8011EB1C",
