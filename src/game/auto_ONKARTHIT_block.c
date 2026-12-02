@@ -1853,15 +1853,17 @@ static inline unsigned char OnHit_Test(OnHitBusView *bus, unsigned long long mas
 }
 #pragma exceptions off
 extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView *victim) { /* 0x8004A238 size:0x680 */
-    /* fakematch (hand): the three float blocks share one struct so that they
-     * stay in memory (as separate arrays the unread copy slots disappear).
-     * natural: matrix / vector objects of the game's classes, as in
-     * KartItem_PerFrameStep (docs/regalloc_patterns.md section 115). */
-    struct {
-        float d[3];         /* sp+0x8 */
-        float mB[16];       /* sp+0x14 */
-        float mA[16];       /* sp+0x54 */
-    } s;
+    /* The three float blocks are separate locals written through pointer
+     * locals: a local whose address is only held by a pointer keeps its
+     * stores (as plain arrays the unread copy slots disappear) and those
+     * stores do not alias loads through other pointers
+     * (docs/regalloc_patterns.md section 131). */
+    float mA[16];               /* sp+0x54 */
+    float mB[16];               /* sp+0x14 */
+    float d[3];                 /* sp+0x8 */
+    float *pA = mA;
+    float *pB = mB;
+    float *pd = d;
     OnHitEvent ev;              /* sp+0x94 */
     OnHitBusView *bus;          /* r25 */
     unsigned char fresh;        /* r26 */
@@ -1897,12 +1899,12 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView
 
             t = self->movement->transform;
             for (i = 0; i < 16; i++) {
-                s.mA[i] = t[i];
+                pA[i] = t[i];
             }
             {
                 float dot;
-                OnHit_Sub3(s.d, rm->posX, rm->posY, rm->posZ, s.mA);
-                dot = s.d[0] * s.mA[0] + s.d[1] * s.mA[1] + s.d[2] * s.mA[2];
+                OnHit_Sub3(pd, rm->posX, rm->posY, rm->posZ, pA);
+                dot = pd[0] * pA[0] + pd[1] * pA[1] + pd[2] * pA[2];
                 if (dot > 0.0f) {
                     KartReaction_Side(drv);
                 } else {
@@ -1968,14 +1970,14 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView
 
             t2 = self->movement->transform;
             for (j = 0; j < 16; j++) {
-                s.mB[j] = t2[j];
+                pB[j] = t2[j];
             }
             /* fakematch (hand): y is summed before x and z, each sum in its own
              * local. natural: one vector expression, (root + trans) * 0.5f. */
             {
-                float mb12 = s.mB[12];
-                float mb13 = s.mB[13];
-                float mb14 = s.mB[14];
+                float mb12 = pB[12];
+                float mb13 = pB[13];
+                float mb14 = pB[14];
                 float sy = rm->posY + mb13;
                 float sx = rm->posX + mb12;
                 float sz = rm->posZ + mb14;
@@ -3277,10 +3279,6 @@ typedef struct PfsKartView {
  * the 13 unread slots of m in memory.
  * natural: two matrix objects of a class type (the function is C++, see
  * PfsVec below); what their copy looked like in source is not known. */
-typedef struct PfsMtxPair {
-    float c[16];                /* sp+0x60 */
-    float m[16];                /* sp+0xa0 */
-} PfsMtxPair;
 
 C_REGION_END
 #pragma cplusplus on
@@ -3308,7 +3306,8 @@ static inline void PfsVecNormalize(PfsVec *v) {
 }
 #pragma exceptions off
 extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C320 size:0xC44 */
-    PfsMtxPair mtxs;            /* sp+0x60..0xe0 */
+    float mtxPrev[16];          /* sp+0xa0 */
+    float mtxC[16];             /* sp+0x60 */
     Vec3 v_scaled;
     PfsVec v_pos;
     PfsVec v_vb;
@@ -3334,53 +3333,26 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
     {
         PfsMovementView *mv = self->movement;
         unsigned char mode;
-        /* fakematch (hand): 16-float copy through 15 temporaries, a0 reused
-         * for element 15. Each temporary must have a lower virtual register
-         * than the next one (later declared = lower; the second web of a0
-         * gets a new, highest one), and a0 needs two definitions or its load
-         * is forwarded into the store (section 115).
-         * natural: a matrix copy of the class; form unknown. */
-        float a14, a13, a12, a11, a10, a9, a8, a7, a6, a5, a4, a3, a2, a1, a0;
+        /* The previous matrix is its own local, written through a pointer
+         * local: its stores then have an object alias and the sixteen loads
+         * through `mv` do not wait for them (eight loads, then loads and
+         * stores in turn; docs/regalloc_patterns.md section 131). As a member
+         * of a struct whose other half is passed to a function, every store
+         * is a worst-case one and the copy needs fifteen hand-ordered
+         * temporaries. */
         mode = self->physModeD4;
-        a0 = mv->mtx[0];
-        a1 = mv->mtx[1];
-        a2 = mv->mtx[2];
-        a3 = mv->mtx[3];
-        a4 = mv->mtx[4];
-        a5 = mv->mtx[5];
-        a6 = mv->mtx[6];
-        a7 = mv->mtx[7];
-        mtxs.m[0] = a0;
-        a8 = mv->mtx[8];
-        mtxs.m[1] = a1;
-        a9 = mv->mtx[9];
-        mtxs.m[2] = a2;
-        a10 = mv->mtx[10];
-        mtxs.m[3] = a3;
-        a11 = mv->mtx[11];
-        mtxs.m[4] = a4;
-        a12 = mv->mtx[12];
-        mtxs.m[5] = a5;
-        a13 = mv->mtx[13];
-        mtxs.m[6] = a6;
-        a14 = mv->mtx[14];
-        mtxs.m[7] = a7;
-        a0 = mv->mtx[15];
-        mtxs.m[8] = a8;
-        mtxs.m[9] = a9;
-        mtxs.m[10] = a10;
-        mtxs.m[11] = a11;
-        mtxs.m[12] = a12;
-        mtxs.m[13] = a13;
-        mtxs.m[14] = a14;
-        mtxs.m[15] = a0;
+        float *mp = mtxPrev;
+        int ci;
+        for (ci = 0; ci < 16; ci++) {
+            mp[ci] = mv->mtx[ci];
+        }
         if (mode == 1) {
             KartMovement_PhysicsStep(mv, self->spd0, self->spd1, self->spd2, self->gateA8);
         } else {
             fn_8019CC2C(mv);
         }
     }
-    fwdSpeed = mtxs.m[4] * self->movement->mtx[4] + mtxs.m[5] * self->movement->mtx[5] + mtxs.m[6] * self->movement->mtx[6];
+    fwdSpeed = mtxPrev[4] * self->movement->mtx[4] + mtxPrev[5] * self->movement->mtx[5] + mtxPrev[6] * self->movement->mtx[6];
     if (self->slowTimerF8 > 0) {
         self->slowTimerF8--;
     }
@@ -3600,8 +3572,8 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
         self->velSnapZ = pz;
     }
     TornadoEffect_SetField114(self->effectObj, self->movement->field1e8);
-    TornadoEffect_ComposeRenderMatrix(self->effectObj, self->movement->mtx98, mtxs.c);
-    Mtx4x4_TransposeTo4x3(mtxs.c, self->xfrm60);
+    TornadoEffect_ComposeRenderMatrix(self->effectObj, self->movement->mtx98, mtxC);
+    Mtx4x4_TransposeTo4x3(mtxC, self->xfrm60);
     drv = self->ownerDriver;
     KartDriver_SetJointPosY_Slot3a(drv, -fn_8019A850(self->movement, 0));
     drv = self->ownerDriver;
