@@ -9,7 +9,7 @@
  * views of their old units; each old unit sits in its own namespace so that
  * the views and helpers keep their names. The rodata block 0x803BD920
  * (tables addressed off the pooled section base) is still defined by hand in
- * the fn_801ECA14 part.
+ * the PhysicsState_RenewLine part.
  *
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
@@ -1632,7 +1632,7 @@ typedef struct SpinState {
     int hitTimer;
 } SpinState;
 
-void fn_801ECB04(SpinState *self) {
+void PhysicsState_StartSpin(SpinState *self) {
     unsigned char busy;
 
     if (self->enabled) {
@@ -1662,7 +1662,7 @@ float clEnemyRunInterface::CalcSteering(float) {
 /* 0x801ECA14..0x801ECAFC (was fn_801ECA14.c) */
 namespace unit_fn_801ECA14 {
 extern "C" {
-/* fn_801ECA14: renew the enemy-run path line from the current position and
+/* PhysicsState_RenewLine: renew the enemy-run path line from the current position and
  * dump it. The original TU owned the .rodata block 0x803BD920..0x803BDED4
  * (float tables, class names and these format strings); the format strings
  * are addressed off its pooled section base, so the block is defined here
@@ -1728,7 +1728,7 @@ const unsigned int lbl_803BDE24[9] = {
     0x00000000, 0x00000000, 0x00000000,
 };
 
-void fn_801ECA14(clEnemyRunInterface *self) {
+void PhysicsState_RenewLine(clEnemyRunInterface *self) {
     void *path = self->path.p;
     char *point;
     PathFollower_SetWaypointIndex(path, PathFollower_FindNearestWaypoint(path, self->position.x, self->position.y, self->position.z, lbl_806DA468) + 2);
@@ -1856,7 +1856,7 @@ void fn_801EC7F0(clEnemyRunInterface *self, unsigned char flag) {
     }
 }
 void PhysicsState_SetScale(clEnemyRunInterface *self, float v) { self->scale = v; }
-void fn_801EC7B4(clEnemyRunInterface *self, const float *v) {
+void PhysicsState_AddPush(clEnemyRunInterface *self, const float *v) {
     PhysicsCollisionVec *p = &self->collision;
     p->x = p->x + v[0];
     p->y = p->y + v[1];
@@ -1888,7 +1888,7 @@ namespace unit_fn_801EC700 {
 extern "C" {
 extern int PathFollower_GetPath(void *follower);
 
-int fn_801EC700(clEnemyRunInterface *self) {
+int PhysicsState_GetPath(clEnemyRunInterface *self) {
     void *follower = self->path.p;
     if (follower != 0) {
         return PathFollower_GetPath(follower);
@@ -1931,7 +1931,7 @@ typedef struct Holder_801EC698 {
     void *follower;
 } Holder_801EC698;
 
-int fn_801EC698(const Holder_801EC698 *self) {
+int PhysicsState_GetWaypointIndex(const Holder_801EC698 *self) {
     if (self->follower != 0) {
         return PathFollower_GetWaypointIndex(self->follower);
     }

@@ -971,7 +971,7 @@ extern "C" float fn_801DEC44(DriveBehavior *self) {
     return self->parameter20;
 }
 
-extern "C" unsigned char fn_801DEC3C(DriveBehavior *self) {
+extern "C" unsigned char DriveBehavior_ShouldSpin(DriveBehavior *self) {
     return self->flag28;
 }
 

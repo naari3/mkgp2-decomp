@@ -312,7 +312,7 @@ struct KCMatrix {
 };
 extern "C" {
 extern void *g_shadowAreaMgr;
-unsigned char SteerMgr_IsBlocking(void *),SteerMgr_IsDone(void *),fn_801DEC5C(void *),fn_801DEC3C(void *);
+unsigned char SteerMgr_IsBlocking(void *),SteerMgr_IsDone(void *),fn_801DEC5C(void *),DriveBehavior_ShouldSpin(void *);
 float SteerMgr_GetScale(void *),fn_801DEC44(void *),DriveBehavior_GetSpeedScale(void *),DriveBehavior_GetAcceleration(void *);
 int SteerMgr_GetState(void *),SteerMgr_GetPush(void *),PhysicsState_IsColliding(void *);
 void PhysicsState_SetAccel(void *,int),PhysicsState_SetBrake(void *,int);
@@ -322,9 +322,9 @@ void PhysicsState_SetGrounded(void *,int),PhysicsState_SetFlag188(void *,int);
 void *WarpDashMgr_GetInstance(int);
 int WarpZone_FindContaining(void *,float,float,float);
 void WarpZone_CalcExitPosition(void *, int, float *, float *, float *, float *, float, float, float);
-void PhysicsState_AddYaw(void *,float),fn_801ECA14(void *);
+void PhysicsState_AddYaw(void *,float),PhysicsState_RenewLine(void *);
 void RenderObj_ToggleLapSegment(void *,int),KartPhysics_UpdateSmoothing(void *);
-void fn_801EC7B4(void *,int),SteerMgr_SetHold(void *,int),SteerMgr_Update(void *),DriveBehavior_Update(void *),fn_801ECB04(void *);
+void PhysicsState_AddPush(void *,int),SteerMgr_SetHold(void *,int),SteerMgr_Update(void *),DriveBehavior_Update(void *),PhysicsState_StartSpin(void *);
 void ItemEffectBus_SnapshotAndFullReset(void *);
 int PhysicsState_GetCollisionKartIdx(void *);
 KCMatrix *SteerMgr_GetRotMatrix(void *),*DriveBehavior_GetMatrix(void *),*PhysicsState_GetOrientMatrixPtr(void *),*SteerMgr_GetTransMatrix(void *);
@@ -342,7 +342,7 @@ void TornadoEffect_SetMatrixRow0_5c(void *,float,float,float),TornadoEffect_SetM
 unsigned char ShadowAreaMgr_QueryPoint(void *,float,float,float);
 void TornadoEffect_TriggerField140(void *),ItemEffectBus_TickTornadoCooldown(void *);
 unsigned char fn_801DE6E0(void *);
-int fn_801EC700(void *),fn_801EC698(void *);
+int PhysicsState_GetPath(void *),PhysicsState_GetWaypointIndex(void *);
 void OverlayText(int,int,void *,const char *,...);
 }
 extern "C" {
@@ -597,18 +597,18 @@ extern "C" void KartController_Update(clEnemyThink *self) {
         WarpZone_CalcExitPosition(warp, zone, &exit.x, &exit.y, &exit.z, &angle, self->position.x, self->position.y, self->position.z);
         PhysicsState_SetPosition(self->run.p,&exit.x);
         PhysicsState_AddYaw(self->run.p,angle);
-        fn_801ECA14(self->run.p);
+        PhysicsState_RenewLine(self->run.p);
         RenderObj_ToggleLapSegment(self->driver.p,-1);
         PhysicsState_SetFlag188(self->run.p,1);
     }
     KartPhysics_UpdateSmoothing(self->run.p);
     physics=self->run.p;
-    fn_801EC7B4(physics,SteerMgr_GetPush(self->steering.p));
+    PhysicsState_AddPush(physics,SteerMgr_GetPush(self->steering.p));
     void *steering=self->steering.p;
     SteerMgr_SetHold(steering,PhysicsState_IsColliding(self->run.p));
     SteerMgr_Update(self->steering.p);
     DriveBehavior_Update(self->aux.p);
-    if(fn_801DEC3C(self->aux.p)) fn_801ECB04(self->run.p);
+    if(DriveBehavior_ShouldSpin(self->aux.p)) PhysicsState_StartSpin(self->run.p);
     void *bus=self->driver.p->bus;
     ItemEffectBus_SnapshotAndFullReset(bus);
     self->Collide((AICollisionDriver *)PhysicsState_GetCollisionKartIdx(self->run.p));
@@ -694,8 +694,8 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     if(fn_801DE6E0(GetEnemyParam())) {
         void *pathpos=(char *)self->kartId+0x14;
         float s=PhysicsState_GetSpeed(self->run.p)/lbl_806DA3BC/lbl_806DA394;
-        int a=fn_801EC700(self->run.p);
-        int b=fn_801EC698(self->run.p);
+        int a=PhysicsState_GetPath(self->run.p);
+        int b=PhysicsState_GetWaypointIndex(self->run.p);
         OverlayText(1,1,pathpos,"GRID %d: speed %6.2f(km/h) line %d-%d",self->kartId,a,b,s);
     }
 }
