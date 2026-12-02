@@ -685,6 +685,12 @@ Tried without result this round:
     weak copy in StrPcb_Lifetime.cpp first (needs the TUs merged).
   - FlowCardCheck: ~clFlowCCInterface in the class body is generated last;
     the target has it after clFlowCardCheck::Update.
+  - A target that generates an inline virtual first (extab first, .text in
+    a header's section) can be a unit built with `-inline deferred` whose
+    flags lack it: LogoAnim needed `-inline deferred` plus its definitions
+    in reverse address order (e30f8ab5c). GC/1.3.2 also clones header .text
+    under -sym on. Candidates: PreviewModel (~clCSModelInterface first),
+    HeapStats, CreditMgr (~ResCtrl first), StrPcb_Lifetime_nm1.
   - JointTracks: `virtual ~clMapAnimBase() {}` in the class gives the
     target order (it comes right after the dead-stripped static AddAnimated,
     the first user of the vtable), but then the first extab entry is
