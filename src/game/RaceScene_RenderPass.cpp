@@ -276,9 +276,9 @@ void VoiceSystem_SetCheckpointsForTotalLaps(int laps);
 void VoiceQueue_Clear(int flag);
 
 extern int g_currentSceneState;
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 extern Deletable *lbl_806D109C;
-extern Deletable *lbl_806D10D0;
+extern Deletable *g_itemBoxManager;
 extern Vec RaceScene_FrameUpdate_bss_805D2B10;
 extern Vec RaceScene_FrameUpdate_bss_805D2B1C;
 extern unsigned char g_rendererGateFlag;
@@ -371,7 +371,7 @@ void clItemBoxManager_Update(void *mgr);
 void CoinSystem_TimedUpdate(void);
 void fn_8016B32C(void *weather);
 
-extern void *lbl_806D10AC;
+extern void *g_drawManager;
 extern unsigned int lbl_806DC178;
 extern unsigned int lbl_806DC17C;
 extern unsigned int lbl_806DC180;
@@ -454,15 +454,15 @@ extern const float lbl_806D47F4 = 100.0f;
 }
 #endif
 
-static inline void *DrawMan() { return SINGLETON_INSTANCE(lbl_806D10AC); }
+static inline void *DrawMan() { return SINGLETON_INSTANCE(g_drawManager); }
 
-static inline void *ItemBoxMgr() { return SINGLETON_INSTANCE(lbl_806D10D0); }
+static inline void *ItemBoxMgr() { return SINGLETON_INSTANCE(g_itemBoxManager); }
 
 static inline void *Transition() { return SINGLETON_INSTANCE(lbl_806D109C); }
 
 static inline void *TitleStats(void)
 {
-    return SINGLETON_INSTANCE(lbl_806D10A0);
+    return SINGLETON_INSTANCE(g_rankLog);
 }
 
 static inline float QuantizeInput(float v)
@@ -822,8 +822,8 @@ clGameSingle::~clGameSingle()
         this->scene = 0;
         this->environment = 0;
         SetPlayerCarObject(0);
-        delete lbl_806D10D0;
-        lbl_806D10D0 = 0;
+        delete g_itemBoxManager;
+        g_itemBoxManager = 0;
         CoinSystem_Shutdown();
         g_raceCamera = 0;
         CourseBgm_Free();

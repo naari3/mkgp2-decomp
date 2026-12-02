@@ -3,7 +3,7 @@
 void TireSprite_Draw(TireSprite *s);
 
 static inline void *TireDrawManager() {
-    void *p = lbl_806D10AC;
+    void *p = g_drawManager;
     if (p == 0) p = 0;
     return p;
 }

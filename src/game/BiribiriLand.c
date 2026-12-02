@@ -37,7 +37,7 @@ void HSD_StateInvalidate(int mask);
 
 float BiribiriLand_Render_data_806CF5F0 = -20.0f;
 extern void *lbl_806D109C;
-extern void *lbl_806D10AC;
+extern void *g_drawManager;
 extern const float lbl_806D7320;
 extern unsigned int lbl_806DC1B8;
 
@@ -183,7 +183,7 @@ void clCGamePC::Draw()
         return;
     }
     if (((struct BiribiriScene *)self->scene)->IsReady() == 1) {
-        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
+        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         TransparentDraw_SortAndDispatch();
         CObj_DebugVizPathFlush(self->scene);
         SceneFog_Apply();
@@ -194,8 +194,8 @@ void clCGamePC::Draw()
         BiribiriDrawObstacles(self->obstacles);
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(lbl_806D10AC));
-        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(lbl_806D10AC));
+        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
         Subsystem36c_DispatchPass4_Timed(self->environment);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
@@ -594,7 +594,7 @@ extern void fn_80254134(void *, int);
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_raceCamera;
 extern unsigned int g_weatherSystem;
-extern unsigned int lbl_806D10D0;
+extern unsigned int g_itemBoxManager;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 
@@ -680,15 +680,15 @@ clCGamePC::~clCGamePC()
         VfxSlotMgr_Shutdown();
         ClRomTable_PurgeAll();
         RankingTable_Init(GetRaceContextPtr());
-        delete (BiribiriVirtual *)lbl_806D10D0;
-        lbl_806D10D0 = 0;
+        delete (BiribiriVirtual *)g_itemBoxManager;
+        g_itemBoxManager = 0;
         SceneDrawList_Reset();
         delete (BiribiriVirtual *)lbl_806D109C;
         lbl_806D109C = 0;
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
-        delete (BiribiriVirtual *)lbl_806D10AC;
-        lbl_806D10AC = 0;
+        delete (BiribiriVirtual *)g_drawManager;
+        g_drawManager = 0;
     }
 }
 #pragma use_lmw_stmw reset

@@ -724,8 +724,8 @@ extern void HSD_StateInvalidate(int);
 
 /* --- extern decls: sda21-referenced data --- */
 extern void *lbl_806D109C;
-extern void *lbl_806D10AC;
-extern void *lbl_806D10D0;
+extern void *g_drawManager;
+extern void *g_itemBoxManager;
 extern unsigned int lbl_806DC190;
 extern unsigned int lbl_806DC1B0;
 extern unsigned int lbl_806DC1B8;
@@ -744,7 +744,7 @@ C_REGION_END
 void clCGameRB::Draw() {
     if (self->active) {
         if (self->scene->BeginDraw() == 1) {
-            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
+            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(self->scene);
             SceneFog_Apply();
@@ -754,11 +754,11 @@ void clCGameRB::Draw() {
             Subsystem36c_DispatchPass2_Timed(self->environment);
             KartItem_RenderPipelinedWithEffects(self->rival->car, 0);
             ItemObjectManager_Render();
-            clItemBoxManager_Draw(SINGLETON_INSTANCE(lbl_806D10D0));
+            clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
             HudManager_DrawMasked(self->hud, lbl_806DC190);
             DrawEffect_TickAndCull();
-            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(lbl_806D10AC));
-            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(lbl_806D10AC));
+            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
+            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
             Subsystem36c_DispatchPass4_Timed(self->environment);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
@@ -837,7 +837,7 @@ extern unsigned int g_raceEnded;
 extern unsigned int g_raceTimeRemaining;
 extern unsigned int g_weatherSystem;
 extern void *lbl_806D109C;
-extern void *lbl_806D10D0;
+extern void *g_itemBoxManager;
 extern unsigned int lbl_806D1290;
 extern unsigned int lbl_806D7380;
 extern const float lbl_806D7384;
@@ -961,7 +961,7 @@ int clCGameRB::Update()
         }
         self->resultFrames++;
     }
-    clItemBoxManager_Update(SINGLETON_INSTANCE(lbl_806D10D0));
+    clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
     if (g_weatherSystem) {
         fn_8016B32C((void *)g_weatherSystem);
     }
@@ -1694,8 +1694,8 @@ extern unsigned int g_objCollChecker;
 extern unsigned int g_raceCamera;
 extern unsigned int g_weatherSystem;
 extern void *lbl_806D109C;
-extern void *lbl_806D10AC;
-extern void *lbl_806D10D0;
+extern void *g_drawManager;
+extern void *g_itemBoxManager;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -1786,8 +1786,8 @@ clCGameRB::~clCGameRB()
         VfxSlotMgr_Shutdown();
         ClRomTable_PurgeAll();
         RankingTable_Init(GetRaceContextPtr());
-        delete (RRVirtual *)lbl_806D10D0;
-        lbl_806D10D0 = 0;
+        delete (RRVirtual *)g_itemBoxManager;
+        g_itemBoxManager = 0;
         SceneDrawList_Reset();
         delete (RRVirtual *)lbl_806D109C;
         lbl_806D109C = 0;
@@ -1795,8 +1795,8 @@ clCGameRB::~clCGameRB()
         clRom_PurgeAll();
         delete (RRVirtual *)g_courseData;
         g_courseData = 0;
-        delete (RRVirtual *)lbl_806D10AC;
-        lbl_806D10AC = 0;
+        delete (RRVirtual *)g_drawManager;
+        g_drawManager = 0;
     }
 }
 #undef self

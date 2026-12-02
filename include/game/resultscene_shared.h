@@ -845,12 +845,12 @@ void fn_8015DEBC(ResultPartYD *o) ;
 }
 
 extern "C" {
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 extern PlayerData g_playerData;
 extern unsigned char get_title_result(void *t, int *a, int *b, int *c);
 
 static inline void *TitleTracker_Get(void) {
-    return SINGLETON_INSTANCE(lbl_806D10A0);
+    return SINGLETON_INSTANCE(g_rankLog);
 }
 
 int has_title_changed(void) ;

@@ -22,7 +22,7 @@ extern u8 NameCheck_CardName(const u16 *);
 extern void TitleDecode(void *, u8 *, u8 *, u8 *, u16, u8);
 extern void SetKartVariant(int);
 extern const char lbl_8039C718[];
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 extern int g_characterId;
 extern u8 lbl_806D12E4[3];
 extern const char lbl_806DA0C8[8], lbl_806DA0D0[7], lbl_806DA0D8[7];
@@ -113,7 +113,7 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
     bitpack_read_field_by_name(pack, messages + 0x12D0, &titleParam, 0);
     bitpack_read_field_by_name(pack, messages + 0x1608, &titleParam2, 0);
     u8 param = titleParam | ((titleParam2 & 1) << 3);
-    TitleDecode(lbl_806D10A0 == 0 ? 0 : lbl_806D10A0, &self->title, &self->titleParam, &self->titleName, (u16)title,
+    TitleDecode(g_rankLog == 0 ? 0 : g_rankLog, &self->title, &self->titleParam, &self->titleName, (u16)title,
                 param);
     bitpack_read_field_by_name(pack, messages + 0x12EC, &value, 0);
     self->lastGetItem = value;

@@ -88,7 +88,7 @@ struct RankLog;
 
 extern "C" {
 extern ItemMsgWnd *g_flowCardFader;
-extern RankLog *lbl_806D10A0;
+extern RankLog *g_rankLog;
 extern unsigned char lbl_806D17F0;
 extern unsigned char lbl_806D17F1;
 /* fn_80226640 sets this timeout to 1200 at startup. MWCC sees the
@@ -201,7 +201,7 @@ static inline ItemMsgWnd *ItemMsg_Get() {
 }
 
 static inline RankLog *GetRankLog() {
-    return lbl_806D10A0 == 0 ? (RankLog *)0 : lbl_806D10A0;
+    return g_rankLog == 0 ? (RankLog *)0 : g_rankLog;
 }
 
 static inline void SetPcbMode(int mode) {

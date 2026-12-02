@@ -27,7 +27,7 @@ extern const char lbl_806D9FF8[4];
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_characterId;
 extern unsigned char g_lakituStartAnimDone, lbl_806D1290, g_rendererGateFlag;
 extern PlayerData g_playerData;
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 extern const char lbl_806D9F70[], lbl_806D9F78[], lbl_806D9F80[], lbl_806D9F88[];
 extern const char lbl_806D9F90[], lbl_806D9F98[], lbl_806D9FA0[];
 
@@ -393,7 +393,7 @@ static inline void RankingStartFade(nsMenuUtil::clMenuNode *p) {
     p->tracks[0].active = 1;
 }
 static inline void *RankingTitleSource() {
-    return SINGLETON_INSTANCE(lbl_806D10A0);
+    return SINGLETON_INSTANCE(g_rankLog);
 }
 static inline bool RankingIsLongRound() {
     return g_longRoundFlag != 0;

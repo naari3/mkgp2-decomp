@@ -266,7 +266,7 @@ extern void *g_shadowAreaMgr;
 extern float KartMovement_UpdateBoostVisualBlend_bss_806D1080;
 extern float KartMovement_UpdateBoostVisualBlend_bss_806D1084;
 extern void *lbl_806D109C;
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 extern const int lbl_806D26E0[1];
 extern const float lbl_806D26E4;
 extern const float lbl_806D26E8;
@@ -1638,7 +1638,7 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView
                     void *rank;
 
                     fresh = 1;
-                    rank = SINGLETON_INSTANCE(lbl_806D10A0);
+                    rank = SINGLETON_INSTANCE(g_rankLog);
                     if (rank != 0) {
                         RankLog_OnMatchEnd(rank, self->raceScore10, self->ownerDriver, victim);
                     }
@@ -2142,7 +2142,7 @@ int clCarObject::ApplyIncomingItem(void *itemObj, int itemIdArg) { /* 0x8004A918
                 b = 1;
             }
             if (b == 1) {
-                if ((stats = lbl_806D10A0) == 0) {
+                if ((stats = g_rankLog) == 0) {
                     stats = 0;
                 }
                 if (stats != 0 && id < 0x115) {
@@ -2152,7 +2152,7 @@ int clCarObject::ApplyIncomingItem(void *itemObj, int itemIdArg) { /* 0x8004A918
         }
         return 0;
     }
-    if ((stats = lbl_806D10A0) == 0) {
+    if ((stats = g_rankLog) == 0) {
         stats = 0;
     }
     if (stats) {
@@ -2440,7 +2440,7 @@ int KartItem_ApplyImpactReflectAndDampVelocity(KartItemOpsView *self, float *ox,
         *oy = rest->restVelY;
         *oz = rest->restVelZ;
     }
-    if ((stats = lbl_806D10A0) == 0) {
+    if ((stats = g_rankLog) == 0) {
         stats = 0;
     }
     if (stats != 0) {
@@ -2450,7 +2450,7 @@ int KartItem_ApplyImpactReflectAndDampVelocity(KartItemOpsView *self, float *ox,
         return 1;
     }
     if (self->itemSelect104 != 0 && ItemSelect_StartRouletteSpin(self->itemSelect104, self->ownerDriver, 1, 0) >= 0) {
-        if ((stats = lbl_806D10A0) == 0) {
+        if ((stats = g_rankLog) == 0) {
             stats = 0;
         }
         if (stats != 0) {
@@ -3106,7 +3106,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
                 SoundObj_PlaySE_Direct(self->soundCtrl, 0x59);
                 if (self->perfectGateB1 != 0) {
                     if (self->timerB4 >= 5.0f) {
-                        if ((t = lbl_806D10A0) == 0) {
+                        if ((t = g_rankLog) == 0) {
                             t = 0;
                         }
                         if (t != 0) {
@@ -3164,7 +3164,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
                     self->coinCountC8 = self->ownerDriver->coins2cc;
                 }
                 fn_801B1410(self->ownerDriver);
-                if ((t = lbl_806D10A0) == 0) {
+                if ((t = g_rankLog) == 0) {
                     t = 0;
                 }
                 if (t != 0) {
@@ -3221,7 +3221,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
             }
             if (self->perfectGateB1 != 0) {
                 if (self->timerB4 >= 5.0f) {
-                    if ((t = lbl_806D10A0) == 0) {
+                    if ((t = g_rankLog) == 0) {
                         t = 0;
                     }
                     if (t != 0) {
@@ -3830,7 +3830,7 @@ static inline void CmuMainBody(CarObjMainView *self, void *arg) {
             if ((self->renderObj->bus->flags & 0x0000000000800000ULL) == 0) {
                 SoundObj_PlaySE(self->soundCtrl, 1);
                 if (KartMovement_TryJump(self->movement, 1.0f) != 0) {
-                    void *t = SINGLETON_INSTANCE(lbl_806D10A0); /* title stats singleton */
+                    void *t = SINGLETON_INSTANCE(g_rankLog); /* title stats singleton */
                     if (t != 0) {
                         TitleStats_IncTotalRaces(t, self->kartSlot);
                     }
@@ -3878,8 +3878,8 @@ void CarObject_FrameUpdate(CarObjFrameView *self, void *arg) { /* 0x8004DECC siz
     tm.id = 0x28;
     tm.start = OSGetTick();
     CarObject_MainUpdate((struct CarObjMainView *)self, arg);
-    t = lbl_806D10A0;
-    if (t != lbl_806D10A0) {
+    t = g_rankLog;
+    if (t != g_rankLog) {
     } else if (t == 0) {
         t = 0;
     }
@@ -4201,7 +4201,7 @@ clCarObject::clCarObject(int slot, int character, float x, float y, float z, int
     {
         ScopedTimer timer(0x28);
         CarObject_MainUpdate((struct CarObjMainView *)this, 0);
-        void *tracker = lbl_806D10A0 == 0 ? (void *)0 : lbl_806D10A0;
+        void *tracker = g_rankLog == 0 ? (void *)0 : g_rankLog;
         if (tracker) {
             TitleTracker_Empty_PreFinalizeHook((unsigned int)tracker, slot10);
         }
@@ -4553,7 +4553,7 @@ unsigned char KartItem_TryArmBoostOnLanding(KartItemOpsView *self, unsigned char
     if (!KartMovement_TryJump(self->movement, lbl_806D26FC)) {
         return 0;
     }
-    if ((tracker = lbl_806D10A0) == 0) {
+    if ((tracker = g_rankLog) == 0) {
         tracker = 0;
     }
     if (tracker) {
@@ -5462,7 +5462,7 @@ static inline unsigned char KartItem_PlayLandingBoostSE(KartItemOpsView *owner) 
     if (!KartMovement_TryJump(owner->movement, 1.0f)) {
         return 0;
     }
-    stats = SINGLETON_INSTANCE(lbl_806D10A0);
+    stats = SINGLETON_INSTANCE(g_rankLog);
     if (stats) {
         TitleStats_IncTotalRaces(stats, owner->raceScore10);
     }
@@ -5543,7 +5543,7 @@ int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, KartItemOp
         if (KartMovement_TryJump(owner->movement, lbl_806D26FC) != 0) {
             void *stats;
 
-            if ((stats = lbl_806D10A0) == 0) {
+            if ((stats = g_rankLog) == 0) {
                 stats = 0;
             }
             if (stats != 0) {

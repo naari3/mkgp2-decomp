@@ -8,7 +8,7 @@ typedef struct KartShellRibbon {
 } KartShellRibbon;
 
 extern unsigned char lbl_805DF3D0[];
-extern void *lbl_806D10AC;
+extern void *g_drawManager;
 extern void KartShellRibbonDraw(void *);
 extern void Vec3_Subtract_DestFirst(RibbonVec3 *out, const RibbonVec3 *a, const RibbonVec3 *b);
 extern float Vec3_Magnitude_Wrapper(const RibbonVec3 *v);
@@ -19,7 +19,7 @@ extern void clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void
 
 static inline void *DrawMan_Get(void)
 {
-    void *man = lbl_806D10AC;
+    void *man = g_drawManager;
     if (man == 0) {
         man = 0;
     }

@@ -32,7 +32,7 @@ void MemoryManager_Free(void *);
 void DebugPrintf(const char *, ...);
 extern PlayerData g_playerData;
 extern int g_characterId, g_ccClass, g_cupId;
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 void TaRecord_InsertResult(void *, int, int, int, int, float);
 unsigned char PlayerData_AllCupsCleared3rd(void *, int);
 void SetCourseParams(unsigned int, int, int, int);
@@ -272,7 +272,7 @@ public:
         Draw2D_TextF1(text, "\202s\202h\202s\202k\202d \201F %d", 40.0f, 164.0f, title);
         Draw2D_TextF1(text, "\202o\202`\202q\202`\202l \201F %d", 40.0f, 188.0f, variant);
         void *db;
-        if ((db = lbl_806D10A0) == 0) db = 0;
+        if ((db = g_rankLog) == 0) db = 0;
         if (db) {
             char *name = get_title_name(db, title, variant, character, 0);
             Draw2D_TextF1(text, "\217\314\215\206\201u %s \201v", 40.0f, 236.0f, name);
@@ -508,7 +508,7 @@ public:
         if (titleId > 255) {
             titleId = 0;
         }
-        if ((db = lbl_806D10A0) == 0) {
+        if ((db = g_rankLog) == 0) {
             db = 0;
         }
         if (db) {

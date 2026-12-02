@@ -11,23 +11,23 @@ public:
 };
 
 extern "C" {
-extern void *lbl_806D10D0;
+extern void *g_itemBoxManager;
 void clItemBoxManager_UnregisterResponder(void *, clItemBoxResponder *);
 void clItemBoxManager_RegisterResponder(void *, clItemBoxResponder *);
 }
 void operator delete(void *);
 
 clItemBoxResponder::~clItemBoxResponder() {
-    if (SINGLETON_INSTANCE(lbl_806D10D0) != 0) {
-        clItemBoxManager_UnregisterResponder(SINGLETON_INSTANCE(lbl_806D10D0), this);
+    if (SINGLETON_INSTANCE(g_itemBoxManager) != 0) {
+        clItemBoxManager_UnregisterResponder(SINGLETON_INSTANCE(g_itemBoxManager), this);
     }
 }
 
 clItemBoxResponder::clItemBoxResponder(void *owner) {
     this->owner = owner;
     registered = 0;
-    if (SINGLETON_INSTANCE(lbl_806D10D0) == 0) {
+    if (SINGLETON_INSTANCE(g_itemBoxManager) == 0) {
         return;
     }
-    clItemBoxManager_RegisterResponder(SINGLETON_INSTANCE(lbl_806D10D0), this);
+    clItemBoxManager_RegisterResponder(SINGLETON_INSTANCE(g_itemBoxManager), this);
 }

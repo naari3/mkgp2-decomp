@@ -60,7 +60,7 @@ static const float sHeaderFloats[255] = {
 
 extern "C" {
 extern InputState *g_pInputState;
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 extern unsigned char lbl_806D17F0;
 unsigned char CreditMgr_TryConfirmPlay(int);
 unsigned char clCSPartsYNWindow_TickTimer(void *);
@@ -80,7 +80,7 @@ void clCSPartsYNWindow_DrawText(void *, int, const char *, float, float, float, 
 }
 
 static inline InputState *GetInputState() { return SINGLETON_INSTANCE(g_pInputState); }
-static inline void *TitleTracker() { return SINGLETON_INSTANCE(lbl_806D10A0); }
+static inline void *TitleTracker() { return SINGLETON_INSTANCE(g_rankLog); }
 
 #define LABEL(p, slot, text, y) clCSPartsYNWindow_DrawText(p, slot, text, lbl_806D88D4, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
 #define COUNT_LABEL(p, text, y) clCSPartsYNWindow_DrawText(p, 0, text, lbl_806D88D4, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, p->credits)

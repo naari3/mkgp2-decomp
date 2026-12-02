@@ -152,8 +152,8 @@ extern "C" LoaderDelete162 *DemoRace_Destroy(LoaderDelete162 *s, short flag) {
         s->scene = 0;
         s->environment = 0;
         SetPlayerCarObject(0);
-        delete (DeleteObject162 *)lbl_806D10D0;
-        lbl_806D10D0 = 0;
+        delete (DeleteObject162 *)g_itemBoxManager;
+        g_itemBoxManager = 0;
         CoinSystem_Shutdown();
         g_raceCamera = 0;
         ProcessSystemTick(0);
@@ -169,8 +169,8 @@ extern "C" LoaderDelete162 *DemoRace_Destroy(LoaderDelete162 *s, short flag) {
         HSD_RandSeedPtr = (unsigned int *)s->seed;
         RandSeedDebug_SetEnable(s->randDebug);
         ProcessSystemTick(0);
-        delete lbl_806D10AC;
-        lbl_806D10AC = 0;
+        delete g_drawManager;
+        g_drawManager = 0;
         SpriteHandle_ResetAll();
         clRom_PurgeAll();
         ProcessSystemTick(0);

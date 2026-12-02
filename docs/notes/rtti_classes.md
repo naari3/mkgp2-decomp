@@ -163,7 +163,7 @@ written. Went straight through with the rules above:
   the linker drops it, as before.
 - **Solved 2026-12-02** (no order tables): teSingleton from
   `game/types/teSingleton.h` (inline virtual destructor, `ms_instance`
-  renamed to lbl_806D10AC) under `-sym on`, and clDrawManager's constructor
+  renamed to g_drawManager) under `-sym on`, and clDrawManager's constructor
   as an ordinary out-of-line definition between GetOrCreate and the
   DrawBucket constructor. It is generated right before GetOrCreate, its
   cleanup names ~teSingleton (generated next, where the target has it), and
@@ -1524,7 +1524,7 @@ keeps only `clItemBox.cpp`'s channel index. About 1.5 hours.
 - `clItemBox.cpp` is a TU of its own: its `__sinit` sits at its end
   (0x8005F53C), right before `IsSpawnTableTerminator`.
 - `teSingleton<clItemBoxManager>` has its ctor inline (stores `this` into
-  `lbl_806D10D0`) and its dtor as an explicit specialization at the old
+  `g_itemBoxManager`) and its dtor as an explicit specialization at the old
   position (`dtor_8005FF74`, last in `.text`). The manager dtor inlines it
   only when that definition is compiled with `#pragma auto_inline on`: the
   nm1 part has `auto_inline off` from there on, and a function defined under

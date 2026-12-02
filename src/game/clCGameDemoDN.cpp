@@ -175,8 +175,8 @@ clCGameDemoDN::~clCGameDemoDN() {
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
     SceneDrawList_Reset();
-    delete lbl_806D10AC;
-    lbl_806D10AC = 0;
+    delete g_drawManager;
+    g_drawManager = 0;
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
 }

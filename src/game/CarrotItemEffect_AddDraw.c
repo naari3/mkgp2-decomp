@@ -15,7 +15,7 @@ extern void clDrawMan_AddSorted_NoDepthBias(void *mgr, void (*fn)(char *), char 
                                             float x, float y, float z, float bias);
 extern void CarrotItemEffect_Render(char *self);
 
-extern void *lbl_806D10AC;
+extern void *g_drawManager;
 extern const float lbl_806D5034;
 extern Vec3 CarrotItemEffect_AddDraw_rodata_803293DC;
 extern float lbl_805DF3D0[];
@@ -25,7 +25,7 @@ extern float lbl_805DF3D0[];
 void CarrotItemEffect_AddDraw(char *self) {
     Vec3 p = CarrotItemEffect_AddDraw_rodata_803293DC;
     p = Mtx44_TransformVec3(lbl_805DF3D0, p);
-    clDrawMan_AddSorted_NoDepthBias(lbl_806D10AC == 0 ? 0 : lbl_806D10AC,
+    clDrawMan_AddSorted_NoDepthBias(g_drawManager == 0 ? 0 : g_drawManager,
                                     CarrotItemEffect_Render, self, p.x, p.y, p.z,
                                     lbl_806D5034);
 }

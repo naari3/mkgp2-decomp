@@ -8,7 +8,7 @@ diff in the batch HANDOFF appendix (docs/archive/drafts/CarObject_Init_98pct.han
 - ScopedTimer Phase 2d recipe transfers as-is to the sp+0x14/0x18 flavor: volatile-id ctor
   struct + one-expression dtor tail matched byte-exact inside a 0x7BC fn on build 1.
 - void*-t / uint-t null idiom (`t = g; if (t != g) {} else if (t == 0) t = 0;`) works for
-  `unsigned int` globals (g_carObjectList x2, lbl_806D10A0) with casts only at use sites.
+  `unsigned int` globals (g_carObjectList x2, g_rankLog) with casts only at use sites.
 - class-1 style flag (`b = 0; if (c1 && c2 && c3) b = 1; self->f108 = b != 0;`) coalesces with
   the member-store zero/one const webs as predicted (li r5,0 shared / mr r5,r3 from const-1 web).
 

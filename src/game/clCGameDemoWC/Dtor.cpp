@@ -149,7 +149,7 @@ void clCGameDemoWC::Draw()
     unsigned char alpha;
     float frame;
     if (this->scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
+        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         TransparentDraw_SortAndDispatch();
         CObj_DebugVizPathFlush(this->scene);
         SceneFog_Apply();
@@ -158,8 +158,8 @@ void clCGameDemoWC::Draw()
         this->aux->Render();
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(lbl_806D10AC));
-        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(lbl_806D10AC));
+        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
         alpha = 0;
         frame = this->frame;
         if (frame < 30.0f)
@@ -187,8 +187,8 @@ clCGameDemoWC::~clCGameDemoWC()
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
     SceneDrawList_Reset();
-    delete lbl_806D10AC;
-    lbl_806D10AC = 0;
+    delete g_drawManager;
+    g_drawManager = 0;
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
 }

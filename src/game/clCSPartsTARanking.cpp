@@ -66,7 +66,7 @@ extern void Sprite_InitWithAnim();
 extern void __construct_array();
 extern int g_cupId;
 extern int g_longRoundFlag;
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 extern const float lbl_806D7B10;
 extern const float lbl_806D7B14;
 extern const float lbl_806D7B18;
@@ -314,7 +314,7 @@ extern "C" void clCSPartsTARanking_Show(RankPanel *self)
     self->visible = 1;
     title = (const char *)lbl_806D7B0C;
     PanelItem *item = 0;
-    mgr = SINGLETON_INSTANCE(lbl_806D10A0);
+    mgr = SINGLETON_INSTANCE(g_rankLog);
     rank = TaRecord_GetLastInsertedRank();
     y = lbl_806D7B10;
     for (row = 0; row < 10; row++) {

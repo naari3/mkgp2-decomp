@@ -242,7 +242,7 @@ void FlowCoinDisplay_Show(int a);
 extern void NamCamTexture_ctor(void *p);
 extern unsigned int g_cupId;
 extern unsigned int g_currentSceneState;
-extern struct TitleDB *lbl_806D10A0;
+extern struct TitleDB *g_rankLog;
 extern unsigned char lbl_806D12E1;
 extern unsigned int jumptable_8048FDCC[];
 unsigned char Sprite_AdvanceAnim(void *s, float dt);
@@ -330,7 +330,7 @@ void VfxSlotMgr_Shutdown(void);
 void PreviewModel_FreeLists(void);
 unsigned char clStream_IsPlaying(int slot);
 void clStream_stop(int slot);
-extern struct VObj *lbl_806D10AC;
+extern struct VObj *g_drawManager;
 void CObj_DebugVizPathFlush(void *c);
 void CourseEnvironment_RenderObjects_Timed(void *env);
 void DrawEffect_TickAndCull(void);
@@ -578,7 +578,7 @@ void ConfettiField_Draw(void *p);
 void __dt__18clItemBoxResponderFv(void *p, int flag);
 void CoinSystem_Shutdown(void);
 void __dt__12HomingMarkerFv(void *o, int flag);
-extern VObj *lbl_806D10D0;
+extern VObj *g_itemBoxManager;
 void PSMTXTrans(void *m, float x, float y, float z);
 void clItemBoxManager_Update(void *mgr);
 void CoinSystem_TimedUpdate(void);
@@ -2704,7 +2704,7 @@ inline void clCSPartsExplain::Draw() {
         int j;
         LObjList_ApplyForCObj(this->lobjs);
         CObj_DebugVizPathFlush(this->cam);
-        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
+        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         Object_RenderJObjTree(this->obj14, 7);
         for (j = 0; j < 2; j++) {
             if (this->jobjs[j] != 0) {
@@ -2719,10 +2719,10 @@ inline void clCSPartsExplain::Draw() {
         Object_RenderJObjTree(this->obj20, 7);
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(lbl_806D10AC));
-        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(lbl_806D10AC));
+        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
         if (this->t < 300.0f) {
-            clItemBoxManager_Draw(SINGLETON_INSTANCE(lbl_806D10D0));
+            clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
         }
         if (this->t >= 600.0f) {
             CoinRows_DrawTimed();
@@ -2960,7 +2960,7 @@ inline void clCSPartsExplain::Update() {
     }
 
     if (this->t < 300.0f) {
-        clItemBoxManager_Update(SINGLETON_INSTANCE(lbl_806D10D0));
+        clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
     }
     if (this->t >= 600.0f) {
         CoinSystem_TimedUpdate();
@@ -3028,11 +3028,11 @@ inline clCSPartsExplain::~clCSPartsExplain() {
         Object_DtorWithGXSync(this->obj14, 1);
     }
     ObjListSetFull_Destroy((ObjListSetFull *)this->obj4C, 1);
-    delete lbl_806D10D0;
-    lbl_806D10D0 = 0;
+    delete g_itemBoxManager;
+    g_itemBoxManager = 0;
     CoinSystem_Shutdown();
-    delete lbl_806D10AC;
-    lbl_806D10AC = 0;
+    delete g_drawManager;
+    g_drawManager = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
@@ -3063,7 +3063,7 @@ inline void clCSPartsSales::Draw() {
         int j;
         LObjList_ApplyForCObj(this->lobjs);
         CObj_DebugVizPathFlush(this->cam);
-        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
+        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         Object_RenderJObjTree(this->obj14, 7);
         for (j = 0; j < 6; j++) {
             if (this->jobjs[j] != 0) {
@@ -3078,8 +3078,8 @@ inline void clCSPartsSales::Draw() {
         Object_RenderJObjTree(this->obj20, 7);
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(lbl_806D10AC));
-        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(lbl_806D10AC));
+        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
         if (this->obj1A8 != 0) {
             this->obj1A8->Draw();
         }
@@ -3438,8 +3438,8 @@ inline clCSPartsSales::~clCSPartsSales() {
     ObjListSetFull_Destroy((ObjListSetFull *)this->list, 1);
     delete[] (BdText *)this->arr;
     this->arr = 0;
-    delete lbl_806D10AC;
-    lbl_806D10AC = 0;
+    delete g_drawManager;
+    g_drawManager = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
@@ -3688,7 +3688,7 @@ inline void clCSPartsRanking::Update() {
         return;
     }
     course = cup - 1;
-    db = SINGLETON_INSTANCE(lbl_806D10A0);
+    db = SINGLETON_INSTANCE(g_rankLog);
     x0 = 0.0f;
     x1 = x0;
     if (t < 30.0f) {
@@ -3811,8 +3811,8 @@ inline void clCSPartsRanking::Update() {
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline clCSPartsRanking::~clCSPartsRanking() {
-    delete lbl_806D10AC;
-    lbl_806D10AC = 0;
+    delete g_drawManager;
+    g_drawManager = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
 }
@@ -4326,7 +4326,7 @@ void clCSPartsSales2::Draw() {
         SetCourseScene3D(this->objs[this->mode]);
         if (this->objs[this->mode]->Begin()) {
             unsigned char wave;
-            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
+            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
             LObjList_ApplyForCObj(this->lists[this->mode]);
             if (clCSSceneAttract_rodata_80366EF0[this->mode].transparent) {
                 TransparentDraw_SortAndDispatch();
@@ -4378,8 +4378,8 @@ void clCSPartsSales2::Draw() {
             }
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
-            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(lbl_806D10AC));
-            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(lbl_806D10AC));
+            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
+            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
             this->objs[this->mode]->End();
             HSD_LObjDeleteCurrentAll(0);
         }
@@ -4494,8 +4494,8 @@ clCSPartsSales2::~clCSPartsSales2() {
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
     SceneDrawList_Reset();
-    delete lbl_806D10AC;
-    lbl_806D10AC = 0;
+    delete g_drawManager;
+    g_drawManager = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
@@ -5077,7 +5077,7 @@ void clCSSceneAttract::Update() {
             if (STATUS_TABLE[index].kind >= 15) {
                 index = 1;
                 f18 = 0;
-                TitleDB *db = SINGLETON_INSTANCE(lbl_806D10A0);
+                TitleDB *db = SINGLETON_INSTANCE(g_rankLog);
                 if (db != 0) {
                     TitleTracker_OnAttract_Stub(db);
                 }

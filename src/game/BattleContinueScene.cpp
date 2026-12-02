@@ -82,7 +82,7 @@ extern ItemMsgWnd *g_flowCardFader;
 extern unsigned char lbl_806D17F0;
 extern unsigned char lbl_806D17F1;
 extern int lbl_806D11A8;
-extern RankLog *lbl_806D10A0;
+extern RankLog *g_rankLog;
 extern int g_localPcbRole;
 extern const float lbl_806DC038;
 extern const float lbl_806DC03C;
@@ -156,7 +156,7 @@ static inline ItemMsgWnd *ItemMsg_Get() {
 }
 
 static inline RankLog *GetRankLog() {
-    return SINGLETON_INSTANCE(lbl_806D10A0);
+    return SINGLETON_INSTANCE(g_rankLog);
 }
 
 static inline void SetPcbMode(int mode) {

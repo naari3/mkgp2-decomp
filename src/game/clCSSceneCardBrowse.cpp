@@ -243,7 +243,7 @@ void PreviewModel_Queue(void *,int);
 void Draw2D_WTextF1Alpha(int,const void *,float,float,float,...);
 struct RankLog;
 const char *get_title_name_global(RankLog *log);
-extern unsigned int lbl_806D10A0;
+extern unsigned int g_rankLog;
 extern unsigned int lbl_806D8578;
 extern unsigned int lbl_806D857C;
 extern unsigned int lbl_806D8580;
@@ -446,7 +446,7 @@ static inline unsigned int Item_NameSprite(int n)
 #include "game/types/OptionDrawTarget.h"
 #include "game/types/OptionDrawScene.h"
 struct OptionDrawPoint { float x, y; };
-static inline RankLog *GetRankLog() { RankLog **pp = (RankLog **)&lbl_806D10A0; return (*pp == 0 ? 0 : *pp); }
+static inline RankLog *GetRankLog() { RankLog **pp = (RankLog **)&g_rankLog; return (*pp == 0 ? 0 : *pp); }
 
 /* ---- formerly game/Scene_8015AE3C.cpp ---- */
 /*

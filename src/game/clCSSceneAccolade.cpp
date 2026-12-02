@@ -243,7 +243,7 @@ extern void SpritePairOwner_FadeOut();
 extern void SpritePairOwner_FadeIn();
 extern void get_title_result();
 extern void wcscpy();
-extern unsigned int lbl_806D10A0;
+extern unsigned int g_rankLog;
 extern unsigned int lbl_806D7D58;
 extern unsigned int lbl_806D7D5C;
 extern const float lbl_806D7D60;

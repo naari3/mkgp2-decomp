@@ -26,7 +26,7 @@ struct LoaderDraw {
 extern "C" {
 extern void *g_carObjects[4];
 extern void *g_itemSelects[4];
-extern void *lbl_806D10D0;
+extern void *g_itemBoxManager;
 extern void *lbl_806D109C;
 extern int g_totalLaps;
 extern int g_currentLap;
@@ -54,7 +54,7 @@ void HSD_LObjDeleteCurrentAll(int);
 void DebugDraw_ScreenFill(DemoSceneBase *, int, float, int, int, int, int);
 }
 
-static inline void *BoxManager() { return lbl_806D10D0 == 0 ? 0 : lbl_806D10D0; }
+static inline void *BoxManager() { return g_itemBoxManager == 0 ? 0 : g_itemBoxManager; }
 static inline void *Transition() { return lbl_806D109C == 0 ? 0 : lbl_806D109C; }
 
 #endif

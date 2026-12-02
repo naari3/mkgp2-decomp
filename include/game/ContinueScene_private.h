@@ -62,7 +62,7 @@ extern unsigned char lbl_806D17F0;
 extern unsigned char lbl_806D17F1;
 extern unsigned char lbl_806D17F2;
 extern int lbl_806D12C0;
-extern RankLog *lbl_806D10A0;
+extern RankLog *g_rankLog;
 extern int g_gameMode;
 extern int g_cupId;
 extern int g_ccClass;
@@ -119,7 +119,7 @@ static inline ItemMsgWnd *ItemMsg_Get() {
 }
 
 static inline RankLog *GetRankLog() {
-    return lbl_806D10A0 == 0 ? (RankLog *)0 : lbl_806D10A0;
+    return g_rankLog == 0 ? (RankLog *)0 : g_rankLog;
 }
 
 static inline bool IsNoCredit() {

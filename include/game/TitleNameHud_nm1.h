@@ -39,7 +39,7 @@ extern const float lbl_806DC168;
 extern const char lbl_803F1194[];
 extern const GlyphInfo TitleNameHud_nm1_data_804EF1F0[];
 extern PlayerData g_playerData;
-extern RankLog *lbl_806D10A0;
+extern RankLog *g_rankLog;
 extern int g_countdownPhase;
 extern int g_gameMode;
 const char *get_title_name_global(RankLog *log);
@@ -61,7 +61,7 @@ void DebugPrintf(const char *fmt, ...);
 }
 
 static inline RankLog *GetRankLog() {
-    return lbl_806D10A0 == 0 ? (RankLog *)0 : lbl_806D10A0;
+    return g_rankLog == 0 ? (RankLog *)0 : g_rankLog;
 }
 
 #include "game/types/HudPart.h"

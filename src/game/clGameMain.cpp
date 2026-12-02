@@ -29,7 +29,7 @@ extern "C" {
 extern void CardRegister_Session_Tick(void);
 extern void SprSlot_ClearAll(void);
 extern void RankLog_UpdatePerFrame(void *);
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 extern int g_objCollChecker;
 extern void Backup_PublishShadowCopy_Inline(void);
 extern void fn_80190660(void);
@@ -54,7 +54,7 @@ extern void *g_courseData;
 extern void *CourseData_GetDefaultPathKey(void *);
 }
 
-extern Scene *lbl_806D10AC;
+extern Scene *g_drawManager;
 
 /* The built-in light GetCourseDataPtr() returns and HSD_LObjLoadDesc() reads:
  * an HSD_WObjDesc for its position and an HSD_LightDesc (layouts as in
@@ -110,7 +110,7 @@ public:
 
 /* Same singleton accessor as TitleNameHud and ContinueScene. */
 static inline void *GetRankLog() {
-    return SINGLETON_INSTANCE(lbl_806D10A0);
+    return SINGLETON_INSTANCE(g_rankLog);
 }
 
 void clGameMain::Draw() {
@@ -143,10 +143,10 @@ clGameMain::~clGameMain() {
     g_objCollChecker = 0;
     fn_80190660();
     Backup_PublishShadowCopy_Inline();
-    if (lbl_806D10AC != 0) {
-        lbl_806D10AC->Destroy(1);
+    if (g_drawManager != 0) {
+        g_drawManager->Destroy(1);
     }
-    lbl_806D10AC = 0;
+    g_drawManager = 0;
     HSD_FObjForceLinearInterp(0);
     g_playerData.DecrementRemaining();
 }
@@ -172,7 +172,7 @@ extern "C" void *GameMode_DispatchSceneInit(void) {
     case 16:
         return fn_80124DF8();
     }
-    rec = SINGLETON_INSTANCE((GMPlayerRecord *)lbl_806D10A0);
+    rec = SINGLETON_INSTANCE((GMPlayerRecord *)g_rankLog);
     if (rec != 0) {
         RankLog_InitStartRace(rec);
         PlayerData_RefreshDerivedStats(rec);

@@ -48,7 +48,7 @@ int KartItem_ApplyImpactReflectAndDampVelocity(KartItemOpsView *self, float *ox,
         *oy = rest->restVelY;
         *oz = rest->restVelZ;
     }
-    stats = SINGLETON_INSTANCE(lbl_806D10A0);
+    stats = SINGLETON_INSTANCE(g_rankLog);
     if (stats != 0) {
         TitleStats_SetEventFlag_806d1420(stats, self->raceScore10);
     }
@@ -56,7 +56,7 @@ int KartItem_ApplyImpactReflectAndDampVelocity(KartItemOpsView *self, float *ox,
         return 1;
     }
     if (self->itemSelect104 != 0 && ItemSelect_StartRouletteSpin(self->itemSelect104, self->ownerDriver, 1, 0) >= 0) {
-        stats = SINGLETON_INSTANCE(lbl_806D10A0);
+        stats = SINGLETON_INSTANCE(g_rankLog);
         if (stats != 0) {
             TitleStats_IncCurrentRaceScore(stats, self->raceScore10, 0);
         }

@@ -10,7 +10,7 @@
 #include "game/ItemEffectBusPrivate.h"
 
 extern "C" {
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 
 extern RaceContextSlot *GetRaceContextPtr(void);
 extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *slots, int idx);
@@ -115,10 +115,10 @@ static inline int ItemCollision_Classify(KartDriver *kart)
 
 static inline void *RankLog_Get(void)
 {
-    if (lbl_806D10A0 == 0) {
+    if (g_rankLog == 0) {
         return 0;
     }
-    return lbl_806D10A0;
+    return g_rankLog;
 }
 
 static inline int ItemCollision_GetTeam(KartDriver *kart)

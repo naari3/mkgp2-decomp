@@ -33,8 +33,8 @@ extern int g_cupId;
 extern void *g_carObjects[];
 extern void *g_taGhostCar;
 extern void *g_taSound;
-extern void *lbl_806D10AC;
-extern void *lbl_806D10D0;
+extern void *g_drawManager;
+extern void *g_itemBoxManager;
 extern void *lbl_806D109C;
 extern unsigned int lbl_806DC17C;
 extern unsigned int lbl_806DC180;
@@ -88,18 +88,18 @@ void HSD_StateInvalidate(int mask);
 
 static inline void *DrawMan(void)
 {
-    if (lbl_806D10AC == 0) {
+    if (g_drawManager == 0) {
         return 0;
     }
-    return lbl_806D10AC;
+    return g_drawManager;
 }
 
 static inline void *ItemBoxMgr(void)
 {
-    if (lbl_806D10D0 == 0) {
+    if (g_itemBoxManager == 0) {
         return 0;
     }
-    return lbl_806D10D0;
+    return g_itemBoxManager;
 }
 
 static inline void *Transition(void)

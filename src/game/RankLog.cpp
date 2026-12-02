@@ -113,7 +113,7 @@ extern int isJapanese(void);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void *memset(void *p, int c, unsigned long n);
 extern void *Alloc(unsigned long size);
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 
 typedef struct TitleEntry {
     int type;
@@ -544,8 +544,8 @@ public:
     teSingleton();
     virtual ~teSingleton();
 };
-extern "C" void *lbl_806D10A0;
-template <class T> inline teSingleton<T>::teSingleton() { lbl_806D10A0 = this; }
+extern "C" void *g_rankLog;
+template <class T> inline teSingleton<T>::teSingleton() { g_rankLog = this; }
 template <> teSingleton<clRankLog>::~teSingleton();
 
 class clRankLog : public teSingleton<clRankLog> {
@@ -555,7 +555,7 @@ public:
 
 static inline clRankLog *tracker(void)
 {
-    return (clRankLog *)SINGLETON_INSTANCE(lbl_806D10A0);
+    return (clRankLog *)SINGLETON_INSTANCE(g_rankLog);
 }
 
 extern "C" {

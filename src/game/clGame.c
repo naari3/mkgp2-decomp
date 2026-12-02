@@ -4956,12 +4956,12 @@ class clRankLog {
 public:
     virtual ~clRankLog();
 };
-extern "C" clRankLog *lbl_806D10A0;
+extern "C" clRankLog *g_rankLog;
 
 clGame::~clGame()
 {
-    delete lbl_806D10A0;
-    lbl_806D10A0 = 0;
+    delete g_rankLog;
+    g_rankLog = 0;
 }
 #pragma cplusplus off
 C_REGION_BEGIN

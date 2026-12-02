@@ -360,9 +360,9 @@ static inline void ObjUnref(HsdObj *o) {
 
 extern "C" {
 extern void *g_raceCamera;
-extern VObj *lbl_806D10D0;
+extern VObj *g_itemBoxManager;
 extern VObj *lbl_806D109C;
-extern VObj *lbl_806D10AC;
+extern VObj *g_drawManager;
 void SetRumbleOutput(int a, int b);
 void DestroyRumbleController(void);
 void fn_8016C634(VObj *w, int del);
@@ -535,16 +535,16 @@ clCGameDN::~clCGameDN() {
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
     RankingTable_Init(GetRaceContextPtr());
-    delete lbl_806D10D0;
-    lbl_806D10D0 = 0;
+    delete g_itemBoxManager;
+    g_itemBoxManager = 0;
     SceneDrawList_Reset();
     delete lbl_806D109C;
     lbl_806D109C = 0;
     SpriteHandle_ResetAll();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
-    delete lbl_806D10AC;
-    lbl_806D10AC = 0;
+    delete g_drawManager;
+    g_drawManager = 0;
 }
 
 struct KartRender {
@@ -1053,9 +1053,9 @@ struct TransitionEffect;
 struct ItemBoxManager;
 
 extern "C" {
-extern VObj *lbl_806D10AC;
+extern VObj *g_drawManager;
 extern VObj *lbl_806D109C;
-extern VObj *lbl_806D10D0;
+extern VObj *g_itemBoxManager;
 extern const float lbl_806DAD70;
 extern const float lbl_806DADD4;
 extern const float lbl_806DADD8;
@@ -1087,7 +1087,7 @@ void HSD_StateInvalidate(int state);
 }
 
 static inline VObj *GetDrawMan() {
-    return SINGLETON_INSTANCE(lbl_806D10AC);
+    return SINGLETON_INSTANCE(g_drawManager);
 }
 
 static inline VObj *GetTransition() {
@@ -1095,7 +1095,7 @@ static inline VObj *GetTransition() {
 }
 
 static inline VObj *GetItemBoxMan() {
-    return SINGLETON_INSTANCE(lbl_806D10D0);
+    return SINGLETON_INSTANCE(g_itemBoxManager);
 }
 
 extern "C" { void clCSModel_SetScreenPos(LandingMarker *,float,float); void clCSModel_SetRotationY(LandingMarker *,float); void clCSModel_SetAlpha(LandingMarker *,float); }

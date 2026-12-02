@@ -122,7 +122,7 @@ struct BoxList_p5 : ListBase_p5<void *> {
 ~BoxList_p5() {}
 };
 class clItemBoxManager;
-/* One instance, registered by the constructor (lbl_806D10D0). */
+/* One instance, registered by the constructor (g_itemBoxManager). */
 template <class T> class teSingleton {
 public:
 teSingleton();

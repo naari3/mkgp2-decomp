@@ -461,7 +461,7 @@ return line;
 #pragma use_lmw_stmw on
 
 extern const char *Sci2Card_BuildRetryReceiptLine_data_803FFDF0[26];
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 extern const char lbl_806D3580_p1[3], lbl_806D35BC[2], lbl_806D35C0[4];
 extern const char lbl_806D35C4[3], lbl_806D35C8[7], lbl_806D35D0[4];
 extern const char lbl_806D35D4[3], lbl_806D35D8[4], lbl_806D35DC[5];
@@ -481,7 +481,7 @@ extern char *fn_8018B300(void);
 extern void fn_8018B31C(PlayerData *, int, int, int, int, int, int, int, int, int, int, int, float);
 static inline void *Receipt_TitleTracker(void)
 {
-void *tracker = lbl_806D10A0;
+void *tracker = g_rankLog;
 if (tracker == 0) return 0;
 return tracker;
 }

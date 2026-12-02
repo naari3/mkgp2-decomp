@@ -20,7 +20,7 @@ struct ItemDisplay;
 struct RankLog;
 extern "C" {
 extern unsigned char lbl_806D0988[8], lbl_806D0980[8];
-extern RankLog *lbl_806D10A0;
+extern RankLog *g_rankLog;
 extern unsigned char lbl_806D17F0;
 SceneRoleResult *__dynamic_cast(void *, int, void *, void *, int);
 ItemDisplay *ItemDisplay_GetOrCreate();
@@ -38,7 +38,7 @@ void PCBComm_PromoteToClientConfirmed();
 FlowTask *clRsContinueTaskBT_Create(int);
 FlowTask *clRsContinueTask_Create(int);
 }
-static inline RankLog *RoleRankLog() { return SINGLETON_INSTANCE(lbl_806D10A0); }
+static inline RankLog *RoleRankLog() { return SINGLETON_INSTANCE(g_rankLog); }
 
 /* Deferred generation: reverse target address order. */
 clRsContinue00::clRsContinue00() : list(new SceneListImpl), result(0), missing(0)
