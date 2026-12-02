@@ -198,6 +198,12 @@ Tried without result this round:
   0 lines, but it is the same trick in another place, so it was not landed.
   `idx--` in CupIndex2: the ternary, early returns either way round, and
   `if (cup < 9)` first are 3 lines; `cup--` in place is 6.
+- ItemHandheldRender: the `(0, renderScale)` comma was not needed (removed).
+  The `lbl_806D5ACC && ...` dummy test in case 1 stays: without it 14 lines
+  (blend/limit swap f1/f2); `blendValue += AFC; item->blend = blendValue;` is
+  4 lines (`fadds f2` in place of `f0`); `+=` on the field, the limit after
+  the store, a block-local pair: 14 or worse. The .sdata2 pool 0x806D5AB0.. is
+  shared by about ten Item*.c units, so the real TU is larger.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 

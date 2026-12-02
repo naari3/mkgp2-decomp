@@ -1,7 +1,6 @@
 /* Item_RenderHandheldByCharacter, 0x800DA890..0x800DABBC.
  * Complete target/callee assembly reconstruction; Ghidra was unavailable.
  * Views name only observed fields, not complete Item/KartDriver classes.
- * NonMatching: 99.729065% text; the initial scale/blend FP allocation differs.
  * The two jump tables, extab and extabindex match the target exactly.
  */
 #include "game/types/Vec3.h"
@@ -130,12 +129,8 @@ void Item_RenderHandheldByCharacter(ItemHandheldRenderView *item,
     default: height = lbl_806D5AC8; break;
     }
     renderScale = item->scale;
-    /* fakematch (permuter): `(0, renderScale)`. Natural code:
-     *   Matrix4_PreMultiplyTranslation(local, local, offset->x * renderScale,
-     *       offset->y * renderScale + height, offset->z * renderScale);
-     */
     Matrix4_PreMultiplyTranslation(local, local,
-        offset->x * renderScale, offset->y * (0, renderScale) + height,
+        offset->x * renderScale, offset->y * renderScale + height,
         offset->z * renderScale);
     Matrix4_Multiply(work, local, work);
     Matrix4_Identity(local);
