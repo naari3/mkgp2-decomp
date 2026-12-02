@@ -36,8 +36,12 @@ struct AIPosition {
     ~AIPosition() {}
 };
 struct AIDriver {
-    char opaque[0x304];
-    void *bus;
+    char opaque[0x24c];
+    int warpZone;                         /* 0x24C */
+    char pad250[0x2b8 - 0x250];
+    unsigned char itemBoxBlocked;         /* 0x2B8 */
+    char pad2b9[0x304 - 0x2b9];
+    void *bus;                            /* 0x304 */
     void *warp;
     char tail[0x384 - 0x30c];
     AIDriver(int, void *, float *, int, int, int);
@@ -135,40 +139,24 @@ public:
     float matrix[12];                     /* 0x48 */
     void *path;                           /* 0x78 */
     int pathId, kartId, characterId, arg7;
-    float f8c, f90;
-    unsigned char flag94;
-    int f98, f9c, fa0;
-    float fa4;
-    int fa8, fac, fb0, fb4, fb8, fbc, fc0, fc4, fc8, fcc;
-    int fd0, fd4, fd8, fdc, fe0, fe4, fe8, fec, ff0;
+    float f8c, f90;                       /* 0x8C: target speeds */
+    unsigned char flag94;                 /* 0x94: set when an item box hits */
+    int restoreTimer;                     /* 0x98 */
+    int restoreItem;                      /* 0x9C */
+    int cooldown;                         /* 0xA0 */
+    float fa4;                            /* 0xA4: bounds scale */
+    int category;                         /* 0xA8: item effect now shown */
+    int timer52, timer1B, timer23, timer1D, timer1C;   /* 0xAC */
+    int timer1A, timer22, timer55, timer75, speedTimer; /* 0xC0 */
+    int timer26, timer99, timer9A, timer8C, timer9B, timer9D; /* 0xD4 */
+    int restoreCookie;                    /* 0xEC: fn_801DD1B0 result */
+    int ff0;
 };
 
 /* ==== declarations ==================================================== */
 
 
 extern "C" unsigned char PathFollower_IsItemLocked(void *follower);
-typedef struct AIItemDriver {
-    unsigned char reserved[0x304];
-    void *bus;
-} AIItemDriver;
-typedef struct AIItemController {
-    unsigned char reserved00[0x10];
-    AIItemDriver *driver;
-    void *visual;
-    void *audio;
-    void *reserved1C;
-    void *movement;
-    void *holder;
-    void *steering;
-    void *follower;
-    unsigned char reserved30[0x68];
-    int restoreTimer, restoreItem, cooldown;
-    float speed;
-    int category;
-    int timer52, timer1B, timer23, timer1D, timer1C;
-    int timer1A, timer22, timer55, timer75, speedTimer;
-    int timer26, timer99, timer9A, timer8C, timer9B, timer9D;
-} AIItemController;
 extern "C" {
 extern void *fn_801DB8F0(void);
 extern int fn_801DB800(void *, int);
@@ -185,10 +173,10 @@ extern void TornadoEffect_ApplyItemVisual_Primary(void *, int);
 extern void fn_801EC7F0(void *, int);
 extern void fn_801EC7E8(void *, float);
 extern void fn_801DEF94(void *);
-void AI_UpdateItemEffects(AIItemController *self);
+void AI_UpdateItemEffects(class clEnemyThink *self);
 }
 
-static inline void ResetEffects(AIItemController *self, int category) {
+static inline void ResetEffects(clEnemyThink *self, int category) {
     self->timer52 = 0;
     self->timer1B = 0;
     self->timer1D = 0;
@@ -201,10 +189,6 @@ static inline void ResetEffects(AIItemController *self, int category) {
     self->timer23 = 0;
     self->category = category;
 }
-typedef struct AIItemSlotView {
-    unsigned char pad_0[0x24];
-    int f_24;
-} AIItemSlotView;
 
 extern "C" {
 extern unsigned char fn_801E9290(int);
@@ -223,14 +207,6 @@ struct AICollisionStatus {
 struct AICollisionDriver {
     char pad[0x304];
     AICollisionStatus *status;
-};
-struct AICollisionController {
-    char pad[0x10];
-    AICollisionDriver *driver;
-    char pad14[0x14];
-    void *effect;
-    char pad2C[4];
-    float x, y, z;
 };
 extern "C" {
 extern float *KartDriver_GetKartRootMtx(void *);
@@ -282,31 +258,6 @@ static inline void ItemVectorLength(float &value) {
     }
 }
 extern "C" const int KartController_Update_rodata_803BD770[3];
-struct AI_UseItemSlot {
-    virtual void f0();
-    virtual void f1();
-    virtual void useItem(void *item); // vtable[+0x10]
-};
-struct AI_UseItemAgent {
-    char pad[0x24];
-    AI_UseItemSlot *slot;   // +0x24
-    char pad2[4];           // +0x28
-    void *path;             // +0x2C  PathFollower*
-};
-typedef struct AIFlagView {
-    unsigned char pad_0[0x94];
-    unsigned char f_94;
-} AIFlagView;
-typedef struct AIPositionView {
-    unsigned char pad_0[0x30];
-    int f_30;
-} AIPositionView;
-typedef struct AIRenderView {
-    unsigned char pad_0[0x10];
-    int f_10;
-    unsigned char pad_14[0x68];
-    int f_7C;
-} AIRenderView;
 
 extern "C" {
 extern void fn_801EC820(void *phys, float v);
@@ -486,11 +437,11 @@ clEnemyThink::clEnemyThink(void *owner, int id, int character, int arg)
     f8c = 0.0f;
     f90 = 0.0f;
     flag94 = 0;
-    f98 = 0; f9c = 0; fa0 = 0; fc4 = 0; fac = 0; fd0 = 0;
+    restoreTimer = 0; restoreItem = 0; cooldown = 0; timer22 = 0; timer52 = 0; speedTimer = 0;
     fa4 = 1.0f;
-    fb0 = 0; fb8 = 0; fc0 = 0; fbc = 0;
-    fd4 = 0; fd8 = 0; fdc = 0; fe0 = 0; fe4 = 0; fe8 = 0;
-    fa8 = -1; fec = 0; ff0 = 0;
+    timer1B = 0; timer1D = 0; timer1A = 0; timer1C = 0;
+    timer26 = 0; timer99 = 0; timer9A = 0; timer8C = 0; timer9B = 0; timer9D = 0;
+    category = -1; restoreCookie = 0; ff0 = 0;
     GetStartPosition(kartId, &position.x, &position.y, &position.z);
     float m[16];
     int i;
@@ -670,7 +621,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     PhysicsState_SetFlag188(self->run.p,0);
     void *warp=WarpDashMgr_GetInstance(0);
     int zone=WarpZone_FindContaining(warp,self->position.x,self->position.y,self->position.z);
-    if ((zone!=-1 && g_cupId==7) || zone==*(int *)((char *)self->driver.p+0x24c)) {
+    if ((zone!=-1 && g_cupId==7) || zone==self->driver.p->warpZone) {
         AIPosition exit;
         float angle;
         WarpZone_CalcExitPosition(warp,zone,&exit.x,&exit.y,&exit.z,&angle,self->position.x,self->position.y,self->position.z);
@@ -688,7 +639,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     fn_801DF3B0(self->steering.p);
     fn_801DEC74(self->aux.p);
     if(fn_801DEC3C(self->aux.p)) fn_801ECB04(self->run.p);
-    void *bus=*(void **)((char *)self->driver.p+0x304);
+    void *bus=self->driver.p->bus;
     ItemEffectBus_SnapshotAndFullReset(bus);
     self->Collide((AICollisionDriver *)PhysicsState_GetCollisionKartIdx(self->run.p));
     KCMatrix mat;
@@ -768,7 +719,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     TornadoEffect_SetMatrix1c(tornado,&mat);
     TornadoEffect_Tick(self->tornado.p,6);
     if(ShadowAreaMgr_QueryPoint(g_shadowAreaMgr,mat.m[3][0],mat.m[3][1],mat.m[3][2])==1) TornadoEffect_TriggerField140(self->tornado.p);
-    AI_UpdateItemEffects((AIItemController *)self);
+    AI_UpdateItemEffects(self);
     ItemEffectBus_TickTornadoCooldown(bus);
     if(fn_801DE6E0(GetEnemyParam())) {
         void *pathpos=(char *)self->kartId+0x14;
@@ -781,143 +732,143 @@ extern "C" void KartController_Update(clEnemyThink *self) {
 
 /* 0x801E6E4C .. 0x801E6B0C: accessors */
 extern "C" {
-void fn_801E6E4C(char *self, int arg) {
-    if (*(void **)(self + 0x78) != 0) {
-        KartItem_DispatchEffectRenderByState(*(void **)(self + 0x14));
-        KartDriver_RenderTimed(*(void **)(self + 0x10), 1, arg);
-        KartItem_FlushPendingRender_v2(*(void **)(self + 0x14));
-        KartItem_FlushRenderIfReady(*(void **)(self + 0x14));
-        KartDriver_RenderTimed(*(void **)(self + 0x10), 2, arg);
-        KartItem_FlushPendingRender(*(void **)(self + 0x14));
-        TornadoEffect_SubmitRender(*(void **)(self + 0x14));
+void fn_801E6E4C(clEnemyThink *self, int arg) {
+    if (self->path != 0) {
+        KartItem_DispatchEffectRenderByState(self->tornado.p);
+        KartDriver_RenderTimed(self->driver.p, 1, arg);
+        KartItem_FlushPendingRender_v2(self->tornado.p);
+        KartItem_FlushRenderIfReady(self->tornado.p);
+        KartDriver_RenderTimed(self->driver.p, 2, arg);
+        KartItem_FlushPendingRender(self->tornado.p);
+        TornadoEffect_SubmitRender(self->tornado.p);
     }
 }
 
-void fn_801E6E20(char *self) {
-    void *phys = *(void **)(self + 0x20);
+void fn_801E6E20(clEnemyThink *self) {
+    void *phys = self->run.p;
     if (phys != 0) {
         fn_801EC9AC(phys);
     }
 }
 
-int fn_801E6E18(AIRenderView *obj) {
-    return obj->f_7C;
+int fn_801E6E18(clEnemyThink *self) {
+    return self->pathId;
 }
 
-int KartController_GetRenderObj(AIRenderView *obj) {
-    return obj->f_10;
+int KartController_GetRenderObj(clEnemyThink *self) {
+    return (int)self->driver.p;
 }
 
-int fn_801E6DDC(char *self) {
-    void *phys = *(void **)(self + 0x20);
+int fn_801E6DDC(clEnemyThink *self) {
+    void *phys = self->run.p;
     if (phys != 0) {
         return fn_801EC77C(phys);
     }
     return 0;
 }
 
-unsigned char fn_801E6DD4(AIFlagView *obj) {
-    return obj->f_94;
+unsigned char fn_801E6DD4(clEnemyThink *self) {
+    return self->flag94;
 }
 
-unsigned int AI_GetItemType(const char *self) {
-    void *holder = *(void *const *)(self + 0x24);
+unsigned int AI_GetItemType(const clEnemyThink *self) {
+    void *holder = self->item.p;
     return holder ? (unsigned int)ItemHolder_GetItemType(holder) : 0;
 }
 
-unsigned int AI_HasItem(int self) {
-    void *holder = *(void **)(self + 0x24);
+unsigned int AI_HasItem(clEnemyThink *self) {
+    void *holder = self->item.p;
     if (holder) {
         return ItemHolder_HasItem(holder);
     }
     return 0;
 }
 
-void *fn_801E6D64(AIPositionView *obj) {
-    return &obj->f_30;
+void *fn_801E6D64(clEnemyThink *self) {
+    return &self->position;
 }
 
-double AI_GetYaw(int self) {
-    void *ctx = *(void **)(self + 0x20);
+double AI_GetYaw(clEnemyThink *self) {
+    void *ctx = self->run.p;
     if (ctx) {
         return fn_801EC75C(ctx);
     }
     return lbl_806DA388;
 }
 
-float fn_801E6CFC(char *self) {
-    void *phys = *(void **)(self + 0x20);
+float fn_801E6CFC(clEnemyThink *self) {
+    void *phys = self->run.p;
     if (phys != 0) {
         return fn_801EC754(phys);
     }
     return lbl_806DA388;
 }
 
-float fn_801E6CC8(char *self) {
-    void *phys = *(void **)(self + 0x20);
+float fn_801E6CC8(clEnemyThink *self) {
+    void *phys = self->run.p;
     if (phys != 0) {
         return fn_801EC74C(phys);
     }
     return lbl_806DA388;
 }
 
-unsigned int AI_GetLapDifference(const char *self) {
-    void *ctx = *(void *const *)(self + 0x20);
+unsigned int AI_GetLapDifference(const clEnemyThink *self) {
+    void *ctx = self->run.p;
     return ctx ? fn_801EC6CC(ctx) : (unsigned int)-1;
 }
 
-void fn_801E6C68(char *self, int v) {
-    void *phys = *(void **)(self + 0x20);
+void fn_801E6C68(clEnemyThink *self, int v) {
+    void *phys = self->run.p;
     if (phys != 0) {
         fn_801EC810(phys, v);
     }
 }
 
-void KartController_SetTargetSpeed(char *self, float a, float b) {
-    *(float *)(self + 0x8C) = b;
-    *(float *)(self + 0x90) = a;
+void KartController_SetTargetSpeed(clEnemyThink *self, float a, float b) {
+    self->f8c = b;
+    self->f90 = a;
 }
 
-void fn_801E6C54(char *self, unsigned char v) {
-    *(unsigned char *)(self + 0x94) = v;
+void fn_801E6C54(clEnemyThink *self, unsigned char v) {
+    self->flag94 = v;
 }
 
-void fn_801E6C10(char *self, int enable) {
-    *(int *)(self + 0x9C) = enable;
+void fn_801E6C10(clEnemyThink *self, int enable) {
+    self->restoreItem = enable;
     if (enable != 0) {
-        *(int *)(self + 0x98) = 120;
-        *(int *)(self + 0xEC) = fn_801DD1B0(self);
+        self->restoreTimer = 120;
+        self->restoreCookie = fn_801DD1B0(self);
     }
 }
 
-void AI_UseItem(AI_UseItemAgent *self, void *item) {
-    if (self->slot != 0) {
-        if (!PathFollower_IsItemLocked(self->path)) {
-            self->slot->useItem(item);
+void AI_UseItem(clEnemyThink *self, void *item) {
+    if (self->item.p != 0) {
+        if (!PathFollower_IsItemLocked(self->aux.p)) {
+            self->item.p->SetTarget((unsigned int)item);
         }
     }
 }
 
-void fn_801E6B64(char *self, float *pos) {
+void fn_801E6B64(clEnemyThink *self, float *pos) {
     void *phys;
-    *(float *)(self + 0x30) = pos[0];
-    *(float *)(self + 0x34) = pos[1];
-    *(float *)(self + 0x38) = pos[2];
-    phys = *(void **)(self + 0x20);
+    self->position.x = pos[0];
+    self->position.y = pos[1];
+    self->position.z = pos[2];
+    phys = self->run.p;
     if (phys != 0) {
         PhysicsState_SetPosition(phys, pos);
     }
 }
 
-void fn_801E6B38(char *self, float v) {
-    void *phys = *(void **)(self + 0x20);
+void fn_801E6B38(clEnemyThink *self, float v) {
+    void *phys = self->run.p;
     if (phys != 0) {
         fn_801EC828(phys, v);
     }
 }
 
-void fn_801E6B0C(char *self, float v) {
-    void *phys = *(void **)(self + 0x20);
+void fn_801E6B0C(clEnemyThink *self, float v) {
+    void *phys = self->run.p;
     if (phys != 0) {
         fn_801EC820(phys, v);
     }
@@ -927,8 +878,8 @@ void fn_801E6B0C(char *self, float v) {
 
 /* 0x801E68B4: an item hits this kart */
 int clEnemyThink::ApplyIncomingItem(AIIncomingItem *incoming) {
-    AIItemController *self = (AIItemController *)this;
-    void *bus = self->driver->bus;
+    clEnemyThink *self = this;
+    void *bus = self->driver.p->bus;
     int item = incoming->item;
     if (!ItemEffectBus_ArmTornadoAndQuery(bus, item)) return 0;
     if (self->cooldown > 0) return 0;
@@ -962,23 +913,23 @@ int clEnemyThink::ApplyIncomingItem(AIIncomingItem *incoming) {
     switch (fn_801DB848(fn_801DB8F0(), item)) {
     case 1:
         ItemEffectBus_ApplyItemConfirm(bus, item);
-        TornadoEffect_ApplyItemVisual_Compact(self->visual, item, 1);
-        fn_801EC7F0(self->movement, 1);
+        TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, item, 1);
+        fn_801EC7F0(self->run.p, 1);
         return 1;
     case 2:
-        fn_801E9094(self->holder);
+        fn_801E9094(self->item.p);
         break;
     }
-    fn_801DF010(self->steering, item, incoming);
-    fn_801DEAF4(self->follower, item);
-    KartItemAudio_PlaySEByItemId(self->audio, item);
+    fn_801DF010(self->steering.p, item, incoming);
+    fn_801DEAF4(self->aux.p, item);
+    KartItemAudio_PlaySEByItemId(self->audio.p, item);
     return 1;
 }
 
 /* 0x801E66B4: pushed by another kart */
 #pragma opt_common_subs off
 int clEnemyThink::Collide(AICollisionDriver *other) {
-    AICollisionController *self = (AICollisionController *)this;
+    clEnemyThink *self = this;
     AICollisionStatus *status;
     float *m;
     float dx, dy, dz;
@@ -986,137 +937,135 @@ int clEnemyThink::Collide(AICollisionDriver *other) {
     AICollisionDriver *drv;
     if (!other) return 0;
     status = other->status;
-    drv = self->driver;
+    drv = (AICollisionDriver *)self->driver.p;
     if (HasFlag(drv->status->flags, 0x80) == 1) return 0;
     if (HasFlag(status->flags, 0x80) == 1) return 0;
     drv->status->target = other;
     m = KartDriver_GetKartRootMtx(other);
-    dx = m[3] - self->x;
-    dy = m[7] - self->y;
-    dz = m[11] - self->z;
+    dx = m[3] - self->position.x;
+    dy = m[7] - self->position.y;
+    dz = m[11] - self->position.z;
     distance = Length(dx * dx + dy * dy + dz * dz);
     dx /= distance; dy /= distance; dz /= distance;
     dx *= lbl_806DA3B0; dy *= lbl_806DA3B0; dz *= lbl_806DA3B0;
     strength = lbl_806DA38C * (lbl_806DA3B4 - distance);
     dx *= strength; dy *= strength; dz *= strength;
-    self->x += dx; self->y += dy; self->z += dz;
-    if (((status->flags & 0x20000000) != 0)) fn_801DF24C(self->effect, 2);
+    self->position.x += dx; self->position.y += dy; self->position.z += dz;
+    if (((status->flags & 0x20000000) != 0)) fn_801DF24C(self->steering.p, 2);
     return 1;
 }
 #pragma opt_common_subs reset
 
 /* 0x801E6670, 0x801E65B8 */
 int clEnemyThink::CancelItem() {
-    char *self = (char *)this;
-    int result = KartItem_CancelIfNotForced(*(void **)(self + 0x10));
-    fn_801E9094(*(void **)(self + 0x24));
+    int result = KartItem_CancelIfNotForced(driver.p);
+    fn_801E9094(item.p);
     return result;
 }
 
 unsigned int clEnemyThink::GrantItem(int itemId, unsigned char force) {
-    int self = (int)this;
     if (itemId <= 0) {
         return 0;
     }
-    if (force == 0 && ItemHolder_GetItemType(*(void **)(self + 0x24)) != 0) {
+    if (force == 0 && ItemHolder_GetItemType(item.p) != 0) {
         return 0;
     }
-    ItemHolder_SetItem(*(void **)(self + 0x24), itemId, 0);
-    SoundObj_PlaySE(*(void **)(self + 0x18), 9);
-    if (*(int *)(self + 0xC0) > 0) {
-        ItemEffectBus_ApplyItemEventClear(*(void **)(*(int *)(self + 0x10) + 0x304), 0x1A);
-        TornadoEffect_ApplyItemVisual_Primary(*(void **)(self + 0x14), 0x1A);
-        *(int *)(self + 0xA8) = -1;
-        *(int *)(self + 0xC0) = 0;
+    ItemHolder_SetItem(item.p, itemId, 0);
+    SoundObj_PlaySE(audio.p, 9);
+    if (timer1A > 0) {
+        ItemEffectBus_ApplyItemEventClear(driver.p->bus, 0x1A);
+        TornadoEffect_ApplyItemVisual_Primary(tornado.p, 0x1A);
+        category = -1;
+        timer1A = 0;
     }
     return 1;
 }
 
 /* 0x801E6594 */
 extern "C" {
-unsigned char fn_801E6594(void *p0) {
-    return fn_801E9290(((AIItemSlotView *)p0)->f_24);
+unsigned char fn_801E6594(clEnemyThink *self) {
+    return fn_801E9290((int)self->item.p);
 }
 }
 
 /* 0x801E5B50: item effect timers */
-extern "C" void AI_UpdateItemEffects(AIItemController *self) {
+extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
     void *catalog;
     int category;
     void *bus;
-    if (!self->holder) return;
+    if (!self->item.p) return;
     if (self->restoreTimer > 0) {
         --self->restoreTimer;
         if (self->restoreTimer <= 0) {
             self->restoreTimer = 0;
-            if (self->restoreItem != 0) ItemHolder_SetItem(self->holder, self->restoreItem, 1);
+            if (self->restoreItem != 0) ItemHolder_SetItem(self->item.p, self->restoreItem, 1);
             self->restoreItem = 0;
         }
     }
-    bus = self->driver->bus;
+    bus = self->driver.p->bus;
     if (self->cooldown > 0) {
         --self->cooldown;
         ItemEffectBus_OrMask(bus, 0x80000000000000ULL);
     } else ItemEffectBus_ClearMask(bus, 0x80000000000000ULL);
-    ItemHolder_Update(self->holder);
-    bus = self->driver->bus;
+    ItemHolder_Update(self->item.p);
+    bus = self->driver.p->bus;
     catalog = fn_801DB8F0();
-    category = ItemHolder_GetEffectCategory(self->holder);
+    category = ItemHolder_GetEffectCategory(self->item.p);
     if (self->category != category) {
         switch (fn_801DB800(fn_801DB8F0(), category)) {
         case 14:
             ResetEffects(self, category);
             self->timer52 = fn_801DB8A4(catalog, category);
             ItemEffectBus_ApplyItemConfirm(bus, 82);
-            TornadoEffect_ApplyItemVisual_Compact(self->visual, 82, 1);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 82, 1);
             break;
         case 15:
             ResetEffects(self, category);
             self->timer1B = fn_801DB8A4(catalog, category);
             ItemEffectBus_ApplyItemConfirm(bus, 27);
-            TornadoEffect_ApplyItemVisual_Compact(self->visual, 27, 1);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 27, 1);
             break;
         case 16:
             ResetEffects(self, category);
             self->timer23 = fn_801DB8A4(catalog, category);
             ItemEffectBus_ApplyItemConfirm(bus, 35);
-            TornadoEffect_ApplyItemVisual_Compact(self->visual, 35, 1);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 35, 1);
             break;
         case 17:
             ResetEffects(self, category);
             self->timer1D = fn_801DB8A4(catalog, category);
             ItemEffectBus_ApplyItemConfirm(bus, 29);
-            TornadoEffect_ApplyItemVisual_Compact(self->visual, 29, 1);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 29, 1);
             break;
         case 18:
             ResetEffects(self, category);
             self->timer1C = fn_801DB8A4(catalog, category);
             ItemEffectBus_ApplyItemConfirm(bus, 28);
-            TornadoEffect_ApplyItemVisual_Compact(self->visual, 28, 1);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 28, 1);
             break;
         case 19:
             ResetEffects(self, category);
             self->timer1A = fn_801DB8A4(catalog, category);
             ItemEffectBus_ApplyItemConfirm(bus, 26);
-            TornadoEffect_ApplyItemVisual_Compact(self->visual, 26, 1);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 26, 1);
             break;
         case 20:
             ResetEffects(self, category);
             self->timer22 = fn_801DB8A4(catalog, category);
             ItemEffectBus_ApplyItemConfirm(bus, 34);
-            TornadoEffect_ApplyItemVisual_Compact(self->visual, 34, 1);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 34, 1);
             break;
         case 21:
             ResetEffects(self, category);
             self->timer55 = fn_801DB8A4(catalog, category);
             ItemEffectBus_ApplyItemConfirm(bus, 85);
-            TornadoEffect_ApplyItemVisual_Compact(self->visual, 85, 1);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 85, 1);
             break;
         case 22:
             ResetEffects(self, category);
             self->timer55 = fn_801DB8A4(catalog, category);
             ItemEffectBus_ApplyItemConfirm(bus, 117);
-            TornadoEffect_ApplyItemVisual_Compact(self->visual, 117, 1);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 117, 1);
             break;
         case 23:
             ResetEffects(self, category);
@@ -1125,44 +1074,44 @@ extern "C" void AI_UpdateItemEffects(AIItemController *self) {
         case 1:
             ResetEffects(self, -1);
             ItemEffectBus_ApplyItemConfirm(bus, 0x17);
-            TornadoEffect_ApplyItemVisual_Compact(self->visual, 0x17, 1);
-            fn_801EC7F0(self->movement, 1);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 0x17, 1);
+            fn_801EC7F0(self->run.p, 1);
             break;
         case 24:
-            fn_801DEF94(self->steering);
+            fn_801DEF94(self->steering.p);
             self->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, 0x26);
-            TornadoEffect_ApplyItemVisual_Compact(self->visual, 0x26, 1);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 0x26, 1);
             self->timer26 = 30;
             break;
         case 25:
             self->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, 153);
-            TornadoEffect_ApplyItemVisual_Compact(self->visual, 153, 1);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 153, 1);
             self->timer99 = 600;
             break;
         case 26:
             self->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, 154);
-            TornadoEffect_ApplyItemVisual_Compact(self->visual, 154, 1);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 154, 1);
             self->timer9A = 600;
             break;
         case 27:
             self->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, 140);
-            TornadoEffect_ApplyItemVisual_Compact(self->visual, 140, 1);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 140, 1);
             self->timer8C = 300;
             break;
         case 28:
             self->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, 155);
-            TornadoEffect_ApplyItemVisual_Compact(self->visual, 155, 1);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 155, 1);
             self->timer9B = 600;
             break;
         case 29:
             self->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, 157);
-            TornadoEffect_ApplyItemVisual_Compact(self->visual, 157, 1);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 157, 1);
             self->timer9D = 600;
             break;
         }
@@ -1171,7 +1120,7 @@ extern "C" void AI_UpdateItemEffects(AIItemController *self) {
         --self->timer52;
         if (self->timer52 <= 0) {
             ItemEffectBus_ApplyItemEventClear(bus, 82);
-            TornadoEffect_ApplyItemVisual_Primary(self->visual, 82);
+            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 82);
             self->category = -1;
         }
     }
@@ -1179,7 +1128,7 @@ extern "C" void AI_UpdateItemEffects(AIItemController *self) {
         --self->timer1B;
         if (self->timer1B <= 0) {
             ItemEffectBus_ApplyItemEventClear(bus, 27);
-            TornadoEffect_ApplyItemVisual_Primary(self->visual, 27);
+            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 27);
             self->category = -1;
         }
     }
@@ -1187,7 +1136,7 @@ extern "C" void AI_UpdateItemEffects(AIItemController *self) {
         --self->timer23;
         if (self->timer23 <= 0) {
             ItemEffectBus_ApplyItemEventClear(bus, 35);
-            TornadoEffect_ApplyItemVisual_Primary(self->visual, 35);
+            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 35);
             self->category = -1;
         }
     }
@@ -1195,7 +1144,7 @@ extern "C" void AI_UpdateItemEffects(AIItemController *self) {
         --self->timer1D;
         if (self->timer1D <= 0) {
             ItemEffectBus_ApplyItemEventClear(bus, 29);
-            TornadoEffect_ApplyItemVisual_Primary(self->visual, 29);
+            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 29);
             self->category = -1;
         }
     }
@@ -1203,7 +1152,7 @@ extern "C" void AI_UpdateItemEffects(AIItemController *self) {
         --self->timer1C;
         if (self->timer1C <= 0) {
             ItemEffectBus_ApplyItemEventClear(bus, 28);
-            TornadoEffect_ApplyItemVisual_Primary(self->visual, 28);
+            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 28);
             self->category = -1;
         }
     }
@@ -1211,7 +1160,7 @@ extern "C" void AI_UpdateItemEffects(AIItemController *self) {
         --self->timer1A;
         if (self->timer1A <= 0) {
             ItemEffectBus_ApplyItemEventClear(bus, 26);
-            TornadoEffect_ApplyItemVisual_Primary(self->visual, 26);
+            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 26);
             self->category = -1;
         }
     }
@@ -1219,7 +1168,7 @@ extern "C" void AI_UpdateItemEffects(AIItemController *self) {
         --self->timer22;
         if (self->timer22 <= 0) {
             ItemEffectBus_ApplyItemEventClear(bus, 34);
-            TornadoEffect_ApplyItemVisual_Primary(self->visual, 34);
+            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 34);
             self->category = -1;
         }
     }
@@ -1227,7 +1176,7 @@ extern "C" void AI_UpdateItemEffects(AIItemController *self) {
         --self->timer55;
         if (self->timer55 <= 0) {
             ItemEffectBus_ApplyItemEventClear(bus, 85);
-            TornadoEffect_ApplyItemVisual_Primary(self->visual, 85);
+            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 85);
             self->category = -1;
         }
     }
@@ -1235,24 +1184,24 @@ extern "C" void AI_UpdateItemEffects(AIItemController *self) {
         --self->timer75;
         if (self->timer75 <= 0) {
             ItemEffectBus_ApplyItemEventClear(bus, 117);
-            TornadoEffect_ApplyItemVisual_Primary(self->visual, 117);
+            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 117);
             self->category = -1;
         }
     }
     if (self->speedTimer > 0) {
         --self->speedTimer;
-        if (self->speedTimer > 0) self->speed = lbl_806DA398;
+        if (self->speedTimer > 0) self->fa4 = lbl_806DA398;
         else {
-            self->speed = lbl_806DA390;
+            self->fa4 = lbl_806DA390;
             self->category = -1;
         }
-        fn_801EC7E8(self->movement, self->speed);
+        fn_801EC7E8(self->run.p, self->fa4);
     }
     if (self->timer26 > 0) {
         --self->timer26;
         if (self->timer26 <= 0) {
             ItemEffectBus_ApplyItemEventClear(bus, 38);
-            TornadoEffect_ApplyItemVisual_Primary(self->visual, 38);
+            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 38);
             self->category = -1;
         }
     }
@@ -1260,7 +1209,7 @@ extern "C" void AI_UpdateItemEffects(AIItemController *self) {
         --self->timer99;
         if (self->timer99 <= 0) {
             ItemEffectBus_ApplyItemEventClear(bus, 153);
-            TornadoEffect_ApplyItemVisual_Primary(self->visual, 153);
+            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 153);
             self->category = -1;
         }
     }
@@ -1268,7 +1217,7 @@ extern "C" void AI_UpdateItemEffects(AIItemController *self) {
         --self->timer9A;
         if (self->timer9A <= 0) {
             ItemEffectBus_ApplyItemEventClear(bus, 154);
-            TornadoEffect_ApplyItemVisual_Primary(self->visual, 154);
+            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 154);
             self->category = -1;
         }
     }
@@ -1276,7 +1225,7 @@ extern "C" void AI_UpdateItemEffects(AIItemController *self) {
         --self->timer8C;
         if (self->timer8C <= 0) {
             ItemEffectBus_ApplyItemEventClear(bus, 140);
-            TornadoEffect_ApplyItemVisual_Primary(self->visual, 140);
+            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 140);
             self->category = -1;
         }
     }
@@ -1284,7 +1233,7 @@ extern "C" void AI_UpdateItemEffects(AIItemController *self) {
         --self->timer9B;
         if (self->timer9B <= 0) {
             ItemEffectBus_ApplyItemEventClear(bus, 155);
-            TornadoEffect_ApplyItemVisual_Primary(self->visual, 155);
+            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 155);
             self->category = -1;
         }
     }
@@ -1292,7 +1241,7 @@ extern "C" void AI_UpdateItemEffects(AIItemController *self) {
         --self->timer9D;
         if (self->timer9D <= 0) {
             ItemEffectBus_ApplyItemEventClear(bus, 157);
-            TornadoEffect_ApplyItemVisual_Primary(self->visual, 157);
+            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 157);
             self->category = -1;
         }
     }
@@ -1300,34 +1249,33 @@ extern "C" void AI_UpdateItemEffects(AIItemController *self) {
 
 /* 0x801E5A84: the key function; the class data come out here */
 int clEnemyThink::Respond(float *a, float *b, float *c) {
-    char *self = (char *)this;
-    int item;
+    int current;
 
     *a = lbl_806DA388;
     *b = lbl_806DA388;
     *c = lbl_806DA388;
-    if (*(unsigned char *)(*(char **)(self + 0x10) + 0x2B8) == 1) {
+    if (driver.p->itemBoxBlocked == 1) {
         return 0;
     }
-    if (*(void **)(self + 0x24) == 0) {
+    if (item.p == 0) {
         return 0;
     }
-    if (PathFollower_IsItemLocked(*(void **)(self + 0x2C))) {
+    if (PathFollower_IsItemLocked(aux.p)) {
         return 0;
     }
-    item = *(int *)(self + 0xA8);
-    if (item == 0x9B) {
+    current = category;
+    if (current == 0x9B) {
         return 0;
     }
-    if (item == 0x8C) {
+    if (current == 0x8C) {
         return 0;
     }
-    if (item == 0x9A) {
+    if (current == 0x9A) {
         return 0;
     }
-    if (item == 0x9D) {
+    if (current == 0x9D) {
         return 0;
     }
-    *(unsigned char *)(self + 0x94) = 1;
+    flag94 = 1;
     return 1;
 }

@@ -2029,10 +2029,12 @@ both RTTI records, the names, the five `this -= 12` thunks and the weak
   `AIOwn<clEnemyItemInterface>` member destructor is the first user); the
   target has it after the constructor. Every other function, the data and the
   extab come out in target order on their own.
-- Still byte views: the accessors (fn_801E6B0C .. fn_801E6E4C), Respond,
-  GrantItem, CancelItem, Collide and ApplyIncomingItem read the object
-  through `char *` / private structs. Turning them into members with the
-  real fields is the next step (port-neutral, no codegen change expected).
+- The accessors (fn_801E6B0C .. fn_801E6E4C), Respond, GrantItem,
+  CancelItem, Collide, ApplyIncomingItem and AI_UpdateItemEffects use the
+  class members (item timers 0x98..0xEC named after the old
+  AIItemController view; AIDriver has warpZone 0x24C, itemBoxBlocked 0x2B8,
+  bus 0x304). Same code (lane 2, 2026-12-02). Collide still reads the other
+  kart through the AICollisionDriver view (the virtual's parameter type).
 
 ### clEnemyRun: 27 units merged into clEnemyRunInterface.cpp (lane 2, landed 2026-12-01)
 
