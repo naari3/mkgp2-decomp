@@ -5,7 +5,7 @@ extern unsigned char Sci2Card_SendCmdRetry(void *card, int arg);
 extern unsigned char Sci2Card_SendCmdPrint(void *card, int page, void *payload);
 extern unsigned int OSGetTick(void);
 
-extern int lbl_806D1220;
+extern int g_cardCmdStep;
 extern int CardPrintJob_bss_806D1240;
 extern unsigned int g_cardFontTransferStartTick;
 
@@ -24,17 +24,17 @@ unsigned char CardPrintJob_TickFontTransfer(void)
     }
     card = Sci2Card_Singleton_Get();
     payload = CardPrintJob_GetFontPagePayload(CardPrintJob_bss_806D1240);
-    switch (lbl_806D1220) {
+    switch (g_cardCmdStep) {
     case 0:
         Sci2Card_SendCmdRetry(card, 0);
-        lbl_806D1220++;
+        g_cardCmdStep++;
         break;
     case 1:
         if (!Sci2Card_IsIdleOrExhausted(card)) {
             return 0;
         }
         if (Sci2Card_IsStatusOkNonTerm(card) == 1) {
-            lbl_806D1220++;
+            g_cardCmdStep++;
             break;
         }
         Sci2Card_SetFailCode();
@@ -48,7 +48,7 @@ unsigned char CardPrintJob_TickFontTransfer(void)
         }
         g_cardFontTransferStartTick = OSGetTick();
         Sci2Card_SendCmdPrint(card, CardPrintJob_bss_806D1240 + 1, payload);
-        lbl_806D1220++;
+        g_cardCmdStep++;
         break;
     case 3:
         if (Sci2Card_IsIdleOrExhausted(card) == 1) {
@@ -59,7 +59,7 @@ unsigned char CardPrintJob_TickFontTransfer(void)
             if (Sci2Card_IsStatus3Zero(card) == 1) {
                 CardPrintJob_bss_806D1240++;
             }
-            lbl_806D1220 = 2;
+            g_cardCmdStep = 2;
         }
         break;
     }

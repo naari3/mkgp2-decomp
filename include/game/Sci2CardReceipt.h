@@ -26,7 +26,7 @@ unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, unsigned char header, un
 extern int g_cardPrintErrorCode;
 extern int lbl_806CF0DC;
 extern int lbl_806CF0E0;
-extern int lbl_806CF0E4;
+extern int g_cardCmdRetriesLeft;
 extern int lbl_806CF0E8;
 extern int g_cardReceiptMode;
 extern int g_cardUnpackStatus;
@@ -125,7 +125,7 @@ static inline unsigned char Receipt_StartFlow(int mode, unsigned char header, un
     if (!ServiceLatch_CheckTriggered()) {
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
-        lbl_806CF0E4 = 5;
+        g_cardCmdRetriesLeft = 5;
         g_cardPrintErrorCode = 1;
         return 1;
     }
@@ -133,7 +133,7 @@ static inline unsigned char Receipt_StartFlow(int mode, unsigned char header, un
     g_cardPrintErrorCode = 0;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
-    lbl_806CF0E4 = 5;
+    g_cardCmdRetriesLeft = 5;
     g_cardReceiptLine = 0;
     lbl_806D123C = 0;
     Sci2Card_Singleton_Get();

@@ -3,7 +3,7 @@
 extern unsigned char Sci2Card_SendCmdCleaning(void *card);
 extern void Sci2Card_ResetRetryCount(void *card);
 extern void Backup_PublishShadowCopy_Inline(void);
-extern int lbl_806CF0D0;
+extern int g_cardCmdSubStep;
 extern unsigned char lbl_806D1224;
 extern unsigned char lbl_806D1225;
 extern unsigned char g_cardReceiptTestFlag;
@@ -57,7 +57,7 @@ int CardSave_Tick_PollCleaningResult(void)
             g_cardPrintErrorCode = 1;
             g_cardReceiptRetry = 0;
         }
-        lbl_806CF0D0 = 5;
+        g_cardCmdSubStep = 5;
         return 1;
     }
     if (Sci2Card_IsStatus3Zero(card) == 1) {

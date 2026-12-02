@@ -90,7 +90,7 @@ float RenderObj_UseItem_data_806CF0C8[2] = {
     5e+01f, 0.0f
 };
 /* decl: int / unsigned int */
-unsigned int lbl_806CF0D0 = 0x5;
+unsigned int g_cardCmdSubStep = 0x5;
 /* decl: unsigned char / unsigned int */
 unsigned char lbl_806CF0D4 = 0x1;
 /* decl: int / unsigned int */
@@ -98,7 +98,7 @@ unsigned int g_cardRwSubState = 0x1;
 int lbl_806CF0DC = -1;
 int lbl_806CF0E0 = -1;
 /* decl: int / unsigned int */
-int lbl_806CF0E4 = 2;
+int g_cardCmdRetriesLeft = 2;
 /* decl: int / unsigned int */
 int lbl_806CF0E8 = 3;
 int g_cardReceiptMode = 3;

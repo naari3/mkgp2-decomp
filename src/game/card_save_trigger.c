@@ -18,8 +18,8 @@ extern BackupData g_backupData;
 extern unsigned char g_cardCmdBusy, g_cardCmdResult, lbl_806D1225, lbl_806D1248;
 extern unsigned char lbl_806D1228, g_cardEjected, lbl_806CF0D4;
 extern unsigned int g_cardSaveStartTick;
-extern int g_cardPrintErrorCode, lbl_806CF0E4, lbl_806D1220, g_cardRwSubState;
-extern int lbl_806D124C, lbl_806CF0D0, lbl_806CF0E8;
+extern int g_cardPrintErrorCode, g_cardCmdRetriesLeft, g_cardCmdStep, g_cardRwSubState;
+extern int lbl_806D124C, g_cardCmdSubStep, lbl_806CF0E8;
 unsigned int OSGetTick(void);
 unsigned char ServiceLatch_CheckTriggered(void);
 unsigned char card_rw_state_machine(void);
@@ -47,7 +47,7 @@ unsigned char card_save_trigger(unsigned char mode)
     g_cardPrintErrorCode = 0;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
-    lbl_806CF0E4 = 5;
+    g_cardCmdRetriesLeft = 5;
     if (!ServiceLatch_CheckTriggered()) {
         g_cardPrintErrorCode = 1;
         return 1;
@@ -63,12 +63,12 @@ unsigned char card_save_trigger(unsigned char mode)
             g_cardPrintErrorCode = 0;
             g_cardCmdBusy = 1;
             g_cardCmdResult = 0;
-            lbl_806CF0E4 = 5;
+            g_cardCmdRetriesLeft = 5;
             if (!ServiceLatch_CheckTriggered()) {
                 g_cardPrintErrorCode = 1;
             } else {
                 g_cardEjected = 0;
-                lbl_806D1220 = 0;
+                g_cardCmdStep = 0;
                 g_cardRwSubState = 0;
                 card_rw_state_machine();
             }
@@ -79,7 +79,7 @@ unsigned char card_save_trigger(unsigned char mode)
         unsigned char a, b, c;
         g_cardCmdResult = Sci2Card_SendCmdCleaning(card);
         lbl_806D124C = 1;
-        lbl_806CF0D0 = 4;
+        g_cardCmdSubStep = 4;
         lbl_806CF0D4 = 1;
         a = (bool)OneIn(20);
         b = (bool)OneIn(20);

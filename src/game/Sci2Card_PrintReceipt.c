@@ -41,7 +41,7 @@ unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, unsigned char header, un
     if (!ServiceLatch_CheckTriggered()) {
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
-        lbl_806CF0E4 = 5;
+        g_cardCmdRetriesLeft = 5;
         g_cardPrintErrorCode = 1;
         return 1;
     }
@@ -49,7 +49,7 @@ unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, unsigned char header, un
     g_cardPrintErrorCode = 0;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
-    lbl_806CF0E4 = 5;
+    g_cardCmdRetriesLeft = 5;
     g_cardReceiptLine = 0;
     lbl_806D123C = 0;
     Sci2Card_Singleton_Get();
