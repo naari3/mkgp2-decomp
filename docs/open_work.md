@@ -890,6 +890,18 @@ Tried without result this round:
     the non-deferred model. Not landed; the split script was
     items.py/gen.py-style (cut the file into top-level items by brace depth,
     move each step class's items into its header in address order).
+    Later the same day: any `#pragma inline_max_size` (even placed just
+    before the clFlowCard methods, since header functions are compiled when
+    first generated) changes fn_801BB58C and others; without it they match
+    but the steps inline into Draw/Update. A small test shows inline virtuals
+    of a class whose vtable is emitted by a later non-inline function are
+    generated in reverse slot order (Draw, Update, ~: the target's 0, 7,
+    54), and a callee defined after its inline caller is never inlined but
+    still generated depth-first when the caller is. So the likely layout:
+    clFlowCard's methods inline (vtable-driven), the step classes declared
+    before them but their member functions defined after them, in the step
+    headers. ~CardRead (0x98) and the other small direct callees must not
+    inline into Update, which this layout gives without any size pragma.
   - auto_ONKARTHIT_block.c (12-02, n3): fits the -sym on model with six
     files: the KartItem/CarObject main run; the ItemEffect dispatchers and
     ItemEffectDesc_OnApply_* (from CarObject_HandleItemEffect, generated
