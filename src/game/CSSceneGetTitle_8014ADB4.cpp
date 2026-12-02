@@ -1,4 +1,5 @@
 #include "game/types/text_word.h"
+#include "game/types/PlayerData.h"
 /*
  * 0x8014ADB4..0x8014CE74: clCSSceneGetTitle (rank board / prize panel) result-screen
  * controller. Split out of RaceHud_80147470.cpp because this TU owns the pooled
@@ -435,8 +436,8 @@ void *fn_80160238(void);
 void fn_801909A4(int slot);
 void fn_8019FF6C(void *sprite, int flag);
 int fn_801D59A0(void *pd, int cc, int cup);
-void fn_801D5C88(void *pd, int cc);
-unsigned char fn_801D6F30(void *pd, int item, int flag);
+void fn_801D5C88(PlayerData *pd, int cc);
+unsigned char fn_801D6F30(PlayerData *pd, int item, int flag);
 void fn_801DC870(int mode);
 int fn_80209A84(void);
 unsigned char fn_8023F714(void);
@@ -453,7 +454,7 @@ extern unsigned int lbl_806D7EEC;
 extern unsigned int lbl_806D7EF0;
 extern const float lbl_806D7EF4;
 extern unsigned int lbl_806D7EF8;
-extern unsigned int g_playerData[];
+extern PlayerData g_playerData;
 extern void dtor_8007D0D4();
 int fn_80147470(LapCtrl *self, int idx);
 void fn_801474FC(LapCtrl *self, int idx);
@@ -1249,7 +1250,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     cc = g_ccClass;
     cup = g_cupId;
     round = g_roundIndex;
-    fn_801D5C88(g_playerData, cc);
+    fn_801D5C88(&g_playerData, cc);
     sync = 0;
     if (slot->f28) {
         switch (g_gameMode) {
@@ -1259,7 +1260,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
                     item = fn_80209A84();
                     if (item <= 0 || item >= 0x115) {
                         item = 0;
-                    } else if (fn_801D6F30(g_playerData, item, 1)) {
+                    } else if (fn_801D6F30(&g_playerData, item, 1)) {
                         item = 0;
                     }
                     if (item != 0) {
@@ -1268,7 +1269,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
                     lbl_806D17F2 = 1;
                 }
                 done = 0;
-                n = fn_801D59A0(g_playerData, cc, cup);
+                n = fn_801D59A0(&g_playerData, cc, cup);
                 if (n >= (round >= 4 ? 9 : 4)) {
                     done = 1;
                 }

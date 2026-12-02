@@ -41,7 +41,7 @@ void clMnCardRenew::Select() {
             }
         } else {
             fn_801FE348(); fn_801FE3BC(); CardCreditFlow_bss_806D1A90=0;
-            if((int)g_playerData[0x1d9]==2) { PlayerData_ResetForFlow(); this->state=this->mode==1 ? 9 : 11; }
+            if((int)g_playerData.cardState==2) { PlayerData_ResetForFlow(); this->state=this->mode==1 ? 9 : 11; }
             else this->state=11;
             this->subState=0; this->timer=-1; fn_8023CFC8(this->mark);
         }
@@ -56,7 +56,7 @@ void clMnCardRenew::Select() {
         if(this->cursor==0) { this->fader.p->Set(0,15,15); this->state=7; this->subState=0; }
         else {
             fn_801FE348();
-            if((int)g_playerData[0x1d9]==2) { this->state=this->mode==1 ? 9 : 11; this->subState=0; }
+            if((int)g_playerData.cardState==2) { this->state=this->mode==1 ? 9 : 11; this->subState=0; }
             else this->state=11;
         }
         CardCreditFlow_bss_806D1A90=0;
@@ -84,7 +84,7 @@ void clMnCardRenew::Eject() {
         if((unsigned char)(this->text->state==0)==1) {
             this->text->flag21=0; this->subState=1; this->fader.p->Set(0,lbl_806D1A98,(short)lbl_806D1A98);
             if(CardCreditFlow_bss_806D1A90==1) clFlowKart_SetupTextLayout(this->text,3); else clFlowKart_SetupTextLayout(this->text,2);
-            card_eject_init(); fn_801D7610(g_playerData,1);
+            card_eject_init(); fn_801D7610(&g_playerData,1);
         } break;
     case 1:
         if(card_eject_state_machine()) {
@@ -143,10 +143,10 @@ void clMnCardRenew::Update() {
     switch(oldState) {
     case 0:
         if(this->mode==1) {
-            if((unsigned char)g_playerData[0x1a0]==0) { this->slot=3; fn_801D919C(this->text); clFlowKart_SetupTextLayout(this->text,9); }
+            if((unsigned char)g_playerData.b1A0==0) { this->slot=3; fn_801D919C(this->text); clFlowKart_SetupTextLayout(this->text,9); }
             else { this->slot=4; fn_801D919C(this->text); clFlowKart_SetupTextLayout(this->text,12); }
         } else {
-            if((unsigned char)g_playerData[0x1a0]==0) { this->slot=3; fn_801D919C(this->text); clFlowKart_SetupTextLayout(this->text,8); }
+            if((unsigned char)g_playerData.b1A0==0) { this->slot=3; fn_801D919C(this->text); clFlowKart_SetupTextLayout(this->text,8); }
             else { this->slot=4; fn_801D919C(this->text); clFlowKart_SetupTextLayout(this->text,12); }
         }
         ItemDisplay_Start(ItemDisplay_GetOrCreate(),0x1ad6); CreditMgr_SetActiveSlot(this->slot);

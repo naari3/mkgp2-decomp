@@ -12,6 +12,7 @@
    (dtor_801CCA30) is emitted right after the constructor, which needs it for
    its exception cleanup. */
 #include "game/types/size_t.h"
+#include "game/types/PlayerData.h"
 #include "game/types/clFlowProcess.h"
 #include "game/types/InputView.h"
 #include "game/types/SpriteNodeInfo.h"
@@ -62,7 +63,7 @@ struct WeightedEntry { int id, weight; };
 extern "C" {
 extern int g_characterId;
 extern int g_gameMode;
-extern unsigned int g_playerData[0x1DC / 4];
+extern PlayerData g_playerData;
 extern InputView *g_pInputState;
 extern unsigned char lbl_806D1264[4];
 extern const float lbl_806D9DB0, lbl_806D9DB4, lbl_806D9DB8, lbl_806D9DBC, lbl_806D9DC0, lbl_806D9DC4;
@@ -293,7 +294,7 @@ clFlowRoulette::clFlowRoulette() : brightness(lbl_806D9DF8)
     sprite = SpriteHandle_CreateDefault(&local, 5);
     if ((character = g_characterId) < 0 || character >= 13) character = 0;
     {
-        void *pd = g_playerData;
+        PlayerData *pd = &g_playerData;
         for (i = 0; i < 5; ++i)
             unlocked[i] = PlayerData_ResolveUnlockedIdByIndex(pd, fn_8023D844(character, i + 1));
     }

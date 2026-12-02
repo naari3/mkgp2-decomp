@@ -2,6 +2,7 @@
 #define GAME_RESULTSCENE_SHARED_H
 
 #include "game/resultscene_private.h"
+#include "game/types/PlayerData.h"
 #include "game/singleton.h"
 
 typedef struct {
@@ -845,7 +846,7 @@ void fn_8015DEBC(ResultPartYD *o) ;
 
 extern "C" {
 extern void *lbl_806D10A0;
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 extern unsigned char get_title_result(void *t, int *a, int *b, int *c);
 
 static inline void *TitleTracker_Get(void) {
@@ -1021,9 +1022,9 @@ static inline unsigned char RSDetail_Done(CoinPopupDetail *d) {
 static inline void RSSub_SaveTitle(clCSPartsGetTitle *s) {
     void *t = TitleTracker_Get();
     if (s->titleChanged == 1 && t && get_title_result(t, &s->title, &s->rank, &s->character) == 1) {
-        g_playerData[0x19b] = s->title;
-        g_playerData[0x19c] = s->rank;
-        g_playerData[0x1b1] = s->character;
+        g_playerData.b19B = s->title;
+        g_playerData.b19C = s->rank;
+        g_playerData.byte1B1 = s->character;
     }
 }
 

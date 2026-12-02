@@ -1,6 +1,7 @@
 #ifndef GAME_SCENE_80164614_PRIVATE_H
 #define GAME_SCENE_80164614_PRIVATE_H
 #include "game/types/arg_order.h"
+#include "game/types/PlayerData.h"
 #include "game/Scene_80163EF4Private.h"
 struct Env163 { char opaque[0x37c]; Env163(); };
 struct Camera163 { char opaque[0x2c]; Camera163 ARGS_ORDER((int, int, float, float, void *), (int, int, void *, float, float)); };
@@ -34,7 +35,7 @@ extern int g_gameMode, g_ccClass, g_cupId, g_longRoundFlag, g_courseVariantIdx, 
 extern unsigned char lbl_806D1264[3], g_isCommHost;
 extern int lbl_806CF010, lbl_806CF110, g_spawnedKartCount, lbl_806D1050, g_kartStartSlot, g_sceneTransitionTimer;
 extern void *g_objCollChecker;
-extern char g_playerData[];
+extern PlayerData g_playerData;
 extern const float lbl_806D8908, lbl_806D890C, lbl_806D8910;
 extern RaceLimits163 DEMO[6][6];
 extern float g_currentLapTime, g_lapBonusTimeDelta;
@@ -76,7 +77,7 @@ void CoinSystem_Init(int, int);
 int GetKartStartSlot(int);
 void GetStartPosition(int, float *, int, float *);
 float GetCourseStartYaw();
-void KartItem_SetShortArray34a(void *, void *);
+void KartItem_SetShortArray34a(void *, PlayerData *);
 char *CarObject_GetTransformMatrix(void *);
 void SceneFlow_SetFlag1048(unsigned char);
 void *CourseData_GetDefaultPathKey_Safe();

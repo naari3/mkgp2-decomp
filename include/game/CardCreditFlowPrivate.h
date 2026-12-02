@@ -1,6 +1,7 @@
 #ifndef GAME_CARD_CREDIT_FLOW_PRIVATE_H
 #define GAME_CARD_CREDIT_FLOW_PRIVATE_H
 #include "game/FlowScene.h"
+#include "game/types/PlayerData.h"
 #pragma auto_inline off
 struct CardChoice {
     char pad0[0x10]; int state; char tail[0x78];
@@ -23,7 +24,7 @@ struct CardCreditFlow : FlowScene {
 };
 struct CreditDisplay { char pad[8]; int mode; void SetMode(int v) { mode=v; } };
 extern "C" {
-extern char g_playerData[];
+extern PlayerData g_playerData;
 extern unsigned char CardCreditFlow_bss_806D1A90;
 extern int CardCreditFlow_bss_806D1A94; extern const int lbl_806D1A98;
 extern CreditMessage *lbl_806D1A88;
@@ -34,7 +35,7 @@ void fn_8016039C(CardChoice*); void fn_801D9A2C(CardText*); void fn_8024E05C(Cre
 void fn_801D9B70(CardText*,int); void fn_801D919C(CardText*); void clFlowKart_SetupTextLayout(CardText*,int);
 void fn_80161888(CardChoice*); void fn_801618CC(CardChoice*,int,int); void fn_80160588(CardChoice*,int,bool);
 void fn_801FE348(); void fn_801FE3BC(); void fn_801FE390(); void fn_801FE27C(int);
-void PlayerData_ResetForFlow(); void fn_801D7610(void*,int);
+void PlayerData_ResetForFlow(); void fn_801D7610(PlayerData *,int);
 CreditDisplay *fn_801DAEC0();
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
 void fn_80218D90(int); void fn_8024E094(CreditPrompt*); void fn_8024E1DC(CreditPrompt*);

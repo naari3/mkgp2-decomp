@@ -1,6 +1,7 @@
 #ifndef TAMODE_FRAMEUPDATE_PRIVATE_H
 #define TAMODE_FRAMEUPDATE_PRIVATE_H
 #include "game/singleton.h"
+#include "game/types/PlayerData.h"
 struct TaRender {
     unsigned char pad0[0x23c];
     int position;
@@ -59,7 +60,7 @@ extern void *g_carObjects[];
 #else /* this namespace sees g_carObjects with another type: a view of the same object */
 static void * *const g_carObjects = (void * *)::g_carObjects;
 #endif
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 extern unsigned char g_rendererGateFlag;
 extern float g_raceTimeRemaining;
 extern int g_currentLap;
@@ -104,7 +105,7 @@ static inline void CarObject_ApplyInput_Reordered(void * a0, float a1, float a2,
 #define CarObject_ApplyInput CarObject_ApplyInput_Reordered
 #endif
 void CarObject_FrameUpdate(void *car, unsigned int held);
-int GetCoinMilage(unsigned char *playerData);
+int GetCoinMilage(PlayerData *playerData);
 void CoinJumpFlasher_Toggle(void *car);
 int GetDisplayBufferIndex(void);
 void KartItem_UpdateShadowBillboardAndViewport(void *car, void *scene, int flag);
@@ -257,10 +258,10 @@ float *CarObject_GetTransformMatrix(void *);
 static inline float * CarObject_GetTransformMatrix(void * a0) { return ((float * (*)(void *))&::CarObject_GetTransformMatrix)(a0); }
 #endif
 void SceneRender_SetViewportRect(void *, float, float, float, float, float, float);
-int TaRecord_InsertResult(unsigned char *, int, int, int, int, float);
-void fn_801D670C(unsigned char *);
-void fn_801D676C(unsigned char *);
-void fn_801D597C(unsigned char *);
+int TaRecord_InsertResult(PlayerData *, int, int, int, int, float);
+void fn_801D670C(PlayerData *);
+void fn_801D676C(PlayerData *);
+void fn_801D597C(PlayerData *);
 void PlayStats_IncTaBestRecord(void);
 void TitleStats_CaptureRoundContext(void *, int, float);
 void TitleStats_FinalizeRace_PlayCountThenTitle(void *);

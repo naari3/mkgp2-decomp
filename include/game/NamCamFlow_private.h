@@ -1,5 +1,6 @@
 #ifndef GAME_NAMCAMFLOW_PRIVATE_H
 #define GAME_NAMCAMFLOW_PRIVATE_H
+#include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
 #include "game/FlowScene.h"
 #define CLSCENEINTERFACE_WEAK_TABLE
@@ -187,7 +188,7 @@ void SetSyncTarget(int);
 unsigned char Sci2Card_GetByteFlag1224();
 void fn_801F9014(TextManager *, const void *, ...);
 void fn_801F93D0(TextManager *, float, float);
-extern const char g_playerData[];
+extern PlayerData g_playerData;
 extern const char lbl_806DA5AC[1];
 extern const float lbl_806DA570[2], lbl_806DA5B0;
 extern const int lbl_806DA850, lbl_806DA84C;

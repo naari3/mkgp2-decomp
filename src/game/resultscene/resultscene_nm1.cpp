@@ -453,7 +453,7 @@ int has_title_changed(void) {
     void *t = TitleTracker_Get();
     if (!t || !get_title_result(t, &a, &b, &c)) return 0;
     if (a == 0) return 0;
-    if (a == g_playerData[0x19b] && b == g_playerData[0x19c] && c == g_playerData[0x1b1]) return 0;
+    if (a == g_playerData.b19B && b == g_playerData.b19C && c == g_playerData.byte1B1) return 0;
     return 1;
 }
 }
@@ -499,7 +499,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
     scale = lbl_806D8828;
     alpha = lbl_806D87C8;
     detail = 0;
-    if (!g_playerData[0x19b]) hasTitle = 0;
+    if (!g_playerData.b19B) hasTitle = 0;
     void *tracker = TitleTracker_Get();
     if (tracker) get_title_result(tracker, &title, &rank, &character);
     InitRumbleController(1);

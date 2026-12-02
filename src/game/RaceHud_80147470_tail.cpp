@@ -11,6 +11,7 @@ extern unsigned char lbl_806D7E8C[7];
 #pragma cplusplus on
 
 #include "game/types/VObj.h"
+#include "game/types/PlayerData.h"
 
 #include "game/types/VObjC.h"
 
@@ -417,7 +418,7 @@ extern unsigned int lbl_806D7EEC;
 extern unsigned int lbl_806D7EF0;
 extern unsigned int lbl_806D7EF4;
 extern unsigned int lbl_806D7EF8;
-extern unsigned int g_playerData[];
+extern PlayerData g_playerData;
 extern void dtor_8007D0D4();
 int fn_80147470(LapCtrl *self, int idx);
 void fn_801474FC(LapCtrl *self, int idx);

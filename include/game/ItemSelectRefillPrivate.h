@@ -1,6 +1,7 @@
 #ifndef GAME_ITEMSELECTREFILLPRIVATE_H
 #define GAME_ITEMSELECTREFILLPRIVATE_H
 #include "game/ItemSelectState.h"
+#include "game/types/PlayerData.h"
 #include "game/types/RefillSprite.h"
 #include "game/types/RefillGroup.h"
 struct RefillChoice {
@@ -19,7 +20,7 @@ struct RefillLayout {
 };
 extern "C" {
 extern const RefillLayout ItemSelectState_rodata_803DC0C0;
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 extern int g_characterId;
 void fn_8023AA0C(RefillChoice *, int);
 int fn_8023D844(int, int);

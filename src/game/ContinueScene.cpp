@@ -146,12 +146,12 @@ confirmed:
             clear = 0;
             DebugPrintf(ContinueScene_rodata_803F0860, ++lbl_806D12C0, 0x244);
             if (!res->done && cup >= 1 && cup <= 8) {
-                unsigned char all = fn_801D5C88(g_playerData, g_ccClass);
+                unsigned char all = fn_801D5C88(&g_playerData, g_ccClass);
                 int m = 3;
                 if (all == 1) {
                     m = 7;
                 }
-                if (!fn_801D5B8C(g_playerData, g_ccClass, g_cupId, m)) {
+                if (!fn_801D5B8C(&g_playerData, g_ccClass, g_cupId, m)) {
                     clear = 1;
                 }
             }

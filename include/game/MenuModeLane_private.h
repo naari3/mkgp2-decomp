@@ -1,6 +1,7 @@
 #ifndef MENU_MODE_LANE_PRIVATE_H
 #define MENU_MODE_LANE_PRIVATE_H
 #include "game/types/size_t.h"
+#include "game/types/PlayerData.h"
 #include "game/InputJumpMode.h"
 void *operator new(size_t);
 void operator delete(void *) throw();
@@ -52,7 +53,7 @@ extern int lbl_806CF110;
 extern volatile int lbl_806D12C0;
 extern int DebugOverlay_RaceConfig_data_804E53B0[3];
 extern char lbl_806D005C[8], lbl_806D0054[8];
-extern char g_playerData[0x2000];
+extern PlayerData g_playerData;
 extern void *MenuScene_vtable_804E5444[], *MenuModeBase_vtable_804E549C[], *lbl_803FE0C8[], *MenuModeLane_data_804E54D8[];
 extern const float lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
 void fn_8023E808(MenuWidget *, int);

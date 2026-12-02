@@ -10,6 +10,7 @@
  */
 
 #include "game/FlowScene.h"
+#include "game/types/PlayerData.h"
 
 #include "game/types/Vec2.h"
 
@@ -31,7 +32,7 @@ extern const float lbl_806DC164;
 extern const float lbl_806DC168;
 extern const char lbl_803F1194[];
 extern const GlyphInfo TitleNameHud_nm1_data_804EF1F0[];
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 extern RankLog *lbl_806D10A0;
 extern int g_countdownPhase;
 extern int g_gameMode;

@@ -451,7 +451,7 @@ extern "C" LoaderInit163 *fn_80164614(LoaderInit163 *s, int index, int record) {
         g_carObjects[0] = new Car163 ARGS_ORDER((0, GetKartSlotCharId(s->slot), x, z, GetCourseStartYaw(), 0, 0, 0, -1, 0, 1), (0, GetKartSlotCharId(s->slot), 0, 0, 0, -1, 0, 1, x, z, GetCourseStartYaw()));
     char *render = (char *)CarObject_GetRenderObj(g_carObjects[0]);
     *(int *)(render + 0x238) = 1;
-    KartItem_SetShortArray34a(CarObject_GetRenderObj(g_carObjects[0]), g_playerData);
+    KartItem_SetShortArray34a(CarObject_GetRenderObj(g_carObjects[0]), &g_playerData);
     g_playerRenderObj = CarObject_GetRenderObj(g_carObjects[0]);
     SetPlayerCarObject(g_carObjects[0]);
     ProcessSystemTick(0);

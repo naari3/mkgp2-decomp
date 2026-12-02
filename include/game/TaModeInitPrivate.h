@@ -1,6 +1,7 @@
 #ifndef GAME_TA_MODE_INIT_PRIVATE_H
 #define GAME_TA_MODE_INIT_PRIVATE_H
 #include "game/types/arg_order.h"
+#include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
 void *operator new(size_t);
 void operator delete(void *);
@@ -122,7 +123,7 @@ extern void *g_raceRenderTarget;
 extern RaceCamera *g_raceCamera;
 extern CarObject *g_carObjects[4];
 extern ItemSelect *g_itemSelects[4];
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 extern unsigned char g_namCamFlag;
 extern void *g_playerRenderObj;
 extern PathManager *g_pathManager;
@@ -183,7 +184,7 @@ void GetStartPosition(int slot, float *x, int flag, float *y);
 float GetCourseStartYaw(void);
 int GetKartSlotCharId(int slot);
 void *CarObject_GetRenderObj(CarObject *car);
-void KartItem_SetShortArray34a(void *renderObj, unsigned char *playerData);
+void KartItem_SetShortArray34a(void *renderObj, PlayerData *playerData);
 void VoiceSystem_BindKartCarObject(int slot, CarObject *car);
 void KartItem_SetField358(void *renderObj, int displayIdx);
 void SetPlayerCarObject(CarObject *car);

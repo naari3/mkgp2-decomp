@@ -1,6 +1,7 @@
 #ifndef GAME_TYPES_RACEHUD_SUPPORT_H
 #define GAME_TYPES_RACEHUD_SUPPORT_H
 
+#include "game/types/PlayerData.h"
 /* sdata symbols referenced from asm */
 extern unsigned char lbl_806CF810[8];
 extern unsigned char CSSceneGetTitle_8014ADB4_data_806CF818[8];
@@ -419,7 +420,7 @@ extern unsigned int lbl_806D7EEC;
 extern unsigned int lbl_806D7EF0;
 extern unsigned int lbl_806D7EF4;
 extern unsigned int lbl_806D7EF8;
-extern unsigned int g_playerData[];
+extern PlayerData g_playerData;
 extern void dtor_8007D0D4();
 int fn_80147470(LapCtrl *self, int idx);
 void fn_801474FC(LapCtrl *self, int idx);

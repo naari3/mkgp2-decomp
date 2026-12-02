@@ -9,6 +9,7 @@
  */
 
 #include "game/FlowScene.h"
+#include "game/types/PlayerData.h"
 
 struct CoinWindow {
     int state;
@@ -66,7 +67,7 @@ extern int g_gameMode;
 extern int g_cupId;
 extern int g_ccClass;
 extern int g_roundIndex;
-extern char g_playerData[];
+extern PlayerData g_playerData;
 extern const char lbl_806DC020[4];
 extern const char lbl_803F0848[];
 extern const char ContinueScene_rodata_803F0860[];
@@ -108,7 +109,7 @@ void RankLog_OnRoundComplete(RankLog *log);
 RoundResult *fn_8024F588(void);
 void DebugPrintf(const char *fmt, ...);
 int sprintf(char *buf, const char *fmt, ...);
-unsigned char fn_801D5C88(void *data, int cc);
+unsigned char fn_801D5C88(PlayerData *data, int cc);
 unsigned char fn_801D5B8C(void *data, int cc, int cup, int mode);
 }
 
