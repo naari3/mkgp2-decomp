@@ -7706,7 +7706,7 @@ game/fn_801D878C.cpp:
 	extabindex  start:0x80028178 end:0x80028184
 	.text       start:0x801D878C end:0x801D895C
 
-game/fn_801D895C.c:
+game/FKDrawView_SetAlpha.c:
 	.text       start:0x801D895C end:0x801D898C
 
 game/fn_801D898C.c:
@@ -7714,7 +7714,7 @@ game/fn_801D898C.c:
 	extabindex  start:0x80028184 end:0x80028190
 	.text       start:0x801D898C end:0x801D8A98
 
-game/fn_801D8A98.c:
+game/FKDrawView_SetLayer.c:
 	.text       start:0x801D8A98 end:0x801D8AB4
 
 game/fn_801D8AB4.cpp:
@@ -7739,7 +7739,7 @@ game/fn_801D8E28.cpp:
 	extabindex  start:0x800281A8 end:0x800281B4
 	.text       start:0x801D8E28 end:0x801D9180
 
-game/fn_801D9180.c:
+game/FlowPanel_SetLayer.c:
 	.text       start:0x801D9180 end:0x801D919C
 
 game/fn_801D919C.cpp:
@@ -7855,7 +7855,7 @@ game/DrawText.c:
 	extabindex  start:0x800282B0 end:0x800282BC
 	.text       start:0x801DB548 end:0x801DB68C
 
-game/fn_801DB68C.c:
+game/DisplayContext_Dtor.c:
 	extab       start:0x800156DC end:0x800156E4
 	extabindex  start:0x800282BC end:0x800282C8
 	.text       start:0x801DB68C end:0x801DB710
@@ -8136,7 +8136,7 @@ game/clEnemyThink.cpp:
 	.sdata      start:0x806CFF90 end:0x806CFFA8
 	.sbss       start:0x806D1910 end:0x806D1918
 
-game/fn_801E8CB8.cpp:
+game/clEnemyItemDegu.cpp:
 	extab       start:0x80016A80 end:0x80016AB8
 	extabindex  start:0x80028958 end:0x800289AC
 	.text       start:0x801E8CB8 end:0x801E93AC

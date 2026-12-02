@@ -960,7 +960,7 @@ C_REGION_BEGIN
  * Behaviour:
  *   - if (g_BootNoticeArm == 0) return 0;            (PCBCheckRecv_bss_806D11B8)
  *   - if (g_BootNoticeOverlay == 0)                  (lbl_806D1880)
- *         fn_801DB68C(g_BootNoticeOverlay, 1);       (cleanup, value is 0)
+ *         DisplayContext_Dtor(g_BootNoticeOverlay, 1);       (cleanup, value is 0)
  *         g_BootNoticeOverlay = 0;                   (dead store: emitted)
  *   - g_BootNoticeArm = 0;
  *   - SetSyncTarget(2);
@@ -973,7 +973,7 @@ C_REGION_BEGIN
 
 extern unsigned int PCBCheckRecv_bss_806D11B8;   // .sbss size 0x4: notice-arm flag
 extern unsigned int lbl_806D1880;   // .sbss size 0x8: notice overlay alloc slot
-extern void fn_801DB68C(unsigned int p, int q);
+extern void DisplayContext_Dtor(unsigned int p, int q);
 extern void SetSyncTarget(int target);
 
 #pragma exceptions on
@@ -982,7 +982,7 @@ int BootNotice_CheckEnterCondition(void) {
         return 0;
     }
     if (lbl_806D1880 == 0) {
-        fn_801DB68C(lbl_806D1880, 1);
+        DisplayContext_Dtor(lbl_806D1880, 1);
         lbl_806D1880 = 0;
     }
     PCBCheckRecv_bss_806D11B8 = 0;

@@ -140,7 +140,7 @@ void fn_801D9B70(FlowPanel *p, int pressed);
 void fn_801D9F88(FlowPanel *p, short flag);
 void fn_801D919C(FlowPanel *p);
 void fn_801D8E28(FlowPanel *p, float x, float y);
-void fn_801D9180(FlowPanel *p, int v);
+void FlowPanel_SetLayer(FlowPanel *p, int v);
 void clFlowKart_SetupTextLayout(FlowPanel *p, int layout);
 void *fn_801F8E58(void);
 void fn_801F8A34(void *a, TextManager *tm, int mode);

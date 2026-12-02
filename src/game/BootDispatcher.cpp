@@ -107,7 +107,7 @@ int BootNotice_CheckEnterCondition();
 void SetSyncTarget(int);
 void DisplayContext_Flush(void *);
 void fn_8011F994(int);
-void fn_801DB68C(void *,int);
+void DisplayContext_Dtor(void *,int);
 extern void (*g_dvdLoadCallback)();
 
 extern BootState g_bootState;
@@ -241,7 +241,7 @@ public:
     }
     ~BootNotice() {
         if (!lbl_806D1880) {
-            fn_801DB68C(lbl_806D1880,1);
+            DisplayContext_Dtor(lbl_806D1880,1);
             lbl_806D1880=0;
         }
     }

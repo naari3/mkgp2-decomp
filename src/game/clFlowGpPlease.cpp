@@ -39,11 +39,11 @@ int fn_801D8D8C(int);
 int fn_801D8DA0(int);
 void fn_80209C88();
 void fn_80209AC4(int, int);
-void fn_801D896C(void *, float, float);
+void FKDrawView_SetPos(void *, float, float);
 void fn_801D898C(void *, int, int);
-void fn_801D8AA0(void *, int);
-void fn_801D8A98(void *, int);
-void fn_801D895C(void *, float);
+void FKDrawView_SetLayerAndSprite(void *, int);
+void FKDrawView_SetLayer(void *, int);
+void FKDrawView_SetAlpha(void *, float);
 void fn_801D878C(void *);
 void fn_8011FAFC(ResCtrl *, int);
 void fn_8011FAB8(void);
@@ -60,7 +60,7 @@ void RaceSlot_SetItemSlotByte(int, int, unsigned char);
 #include "game/FlowGpPleaseItemInfo.h"
 
 inline void nsFlowGpPlease::clItemInfoNode::Draw() {
-    fn_801D895C(holder.p, tween[0].v);
+    FKDrawView_SetAlpha(holder.p, tween[0].v);
     fn_801D878C(holder.p);
 }
 
@@ -102,8 +102,8 @@ clFlowGpPlease::clFlowGpPlease() {
     for (int i = 0; i < 3; i++) {
         panel = new nsFlowGpPlease::clItemInfoNode(lbl_806D1264[i], 118 + i * 202);
         panel->Fade();
-        fn_801D8AA0(((nsFlowGpPlease::clItemInfoNode *)panel)->holder.p, 5);
-        fn_801D8A98(((nsFlowGpPlease::clItemInfoNode *)panel)->holder.p, 6);
+        FKDrawView_SetLayerAndSprite(((nsFlowGpPlease::clItemInfoNode *)panel)->holder.p, 5);
+        FKDrawView_SetLayer(((nsFlowGpPlease::clItemInfoNode *)panel)->holder.p, 6);
         list.push_back(panel);
     }
     sprite = new CourseSprite(0x195, 1, 0);

@@ -159,8 +159,8 @@ Every TU between the first and last user of a shared private object was one TU. 
   - smallest merge for `fn_801D4DC0 [sched] 96.49%`: 18 TUs `game/card_unpack.cpp` .. `game/PlayerData_Construct.c` (17 Matching)
 
 ### M16. 9 TUs 801D8E28..801DA1C4 (score 35.0)
-- **note: 7 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/fn_801D9180.c, game/fn_801D919C.cpp, game/clFlowKart_SetupTextLayout.cpp, game/fn_801D9A2C.cpp, game/FlowPanelUpdate.cpp, game/fn_801D9F88.c**
-- TUs: `game/fn_801D8E28.cpp` (NonMatching), `game/fn_801D9180.c` (Matching), `game/fn_801D919C.cpp` (Matching), `game/fn_801D92D0.cpp` (NonMatching), `game/clFlowKart_SetupTextLayout.cpp` (Matching), `game/fn_801D9A2C.cpp` (Matching), `game/FlowPanelUpdate.cpp` (Matching), `game/fn_801D9F88.c` (Matching), `game/FlowPanelCtor.cpp` (Matching)
+- **note: 7 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/FlowPanel_SetLayer.c, game/fn_801D919C.cpp, game/clFlowKart_SetupTextLayout.cpp, game/fn_801D9A2C.cpp, game/FlowPanelUpdate.cpp, game/fn_801D9F88.c**
+- TUs: `game/fn_801D8E28.cpp` (NonMatching), `game/FlowPanel_SetLayer.c` (Matching), `game/fn_801D919C.cpp` (Matching), `game/fn_801D92D0.cpp` (NonMatching), `game/clFlowKart_SetupTextLayout.cpp` (Matching), `game/fn_801D9A2C.cpp` (Matching), `game/FlowPanelUpdate.cpp` (Matching), `game/fn_801D9F88.c` (Matching), `game/FlowPanelCtor.cpp` (Matching)
 - evidence: 7 shared objects {".rodata": 1, ".sdata2": 6}, e.g. `lbl_8039FC60`, `lbl_806DA1AC`, `lbl_806DA1B0`, `lbl_806DA1BC`, `lbl_806DA1C0`, `lbl_806DA1C4`
 - not yet matching: 2: fn_801D8E28 [sched] 90.10%, fn_801D92D0 [sched] 90.39%; touching the shared data: 2
   - smallest merge for `fn_801D8E28 [sched] 90.10%`: 7 TUs `game/fn_801D8E28.cpp` .. `game/FlowPanelUpdate.cpp` (5 Matching)

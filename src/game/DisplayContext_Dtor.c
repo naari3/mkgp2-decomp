@@ -5,7 +5,7 @@ extern void OSFreeToHeap(void *heap, void *p);
 extern void MemoryManager_TimedFree(void *);
 
 /* DisplayContext destructor: frees the entry table and the font buffer. */
-DisplayContext *fn_801DB68C(DisplayContext *self, short flag) {
+DisplayContext *DisplayContext_Dtor(DisplayContext *self, short flag) {
     if (self != 0) {
         if (self->entries != 0) {
             OSFreeToHeap(lbl_806CF010, self->entries);

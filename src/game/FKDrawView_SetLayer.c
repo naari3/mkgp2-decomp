@@ -10,11 +10,11 @@ typedef struct FKDrawView {
     int layer;
 } FKDrawView;
 
-void fn_801D8A98(FKDrawView *self, int v) {
+void FKDrawView_SetLayer(FKDrawView *self, int v) {
     self->layer = v;
 }
 
-void fn_801D8AA0(FKDrawView *self, int v) {
+void FKDrawView_SetLayerAndSprite(FKDrawView *self, int v) {
     self->layer = v;
     self->sprite->layer = self->layer;
 }

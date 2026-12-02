@@ -14516,7 +14516,7 @@
     "__ct__11clJobRunnerFv": "GameMode_BaseInit",
     "__dt__11clJobRunnerFv": "dtor_8002CDF4",
     "__ct__14DisplayContextFv": "DisplayContext_Init",
-    "__dt__14DisplayContextFv": "fn_801DB68C",
+    "__dt__14DisplayContextFv": "DisplayContext_Dtor",
     "Update__10clLiveTestFv": "fn_801B739C",
     "Draw__10clLiveTestFv": "fn_801B70EC",
     "__dt__10clLiveTestFv": "fn_801B75A0",
@@ -15664,7 +15664,7 @@
     "__RTTI__17clCSScenePlayDemo": "data_80490DEC_data_806CF988",
     "__RTTI__16clSceneInterface": "data_80490DEC_data_806CF980"
   },
-  "src/game/fn_801E8CB8.cpp": {
+  "src/game/clEnemyItemDegu.cpp": {
     "__dt__15clEnemyItemDeguFv": "fn_801E8F5C",
     "__ct__15clEnemyItemDeguFP8AIDriverP9AITornadoii": "ItemHolder_Init",
     "__vt__15clEnemyItemDegu": "lbl_804E4B44",

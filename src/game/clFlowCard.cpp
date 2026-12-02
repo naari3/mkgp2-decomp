@@ -243,7 +243,7 @@ void fn_80160588(ChoicePanel *p, int dir, bool press);
 void fn_8016039C(ChoicePanel *p);
 void fn_80161888(ChoicePanel *p);
 void fn_801618CC(ChoicePanel *p, int a, int b);
-void fn_801D9180(MsgWindow *w, int a);
+void FlowPanel_SetLayer(MsgWindow *w, int a);
 void clFlowKart_SetupTextLayout(MsgWindow *w, int kind);
 void fn_801D919C(MsgWindow *w);
 void fn_801D9A2C(MsgWindow *w);
@@ -2036,7 +2036,7 @@ CardRead::CardRead(unsigned char m)
     errCode = 0;
     pingFails = 0;
     msg->open = 1;
-    fn_801D9180(msg.p, 5);
+    FlowPanel_SetLayer(msg.p, 5);
     if (ServiceValue_Get() || !ServiceEnable_Get()) {
         msg->shown = 1;
         clFlowKart_SetupTextLayout(msg.p, 6);
@@ -2390,7 +2390,7 @@ CoinWait::CoinWait()
     : panel(new ChoicePanel(1, 0, 4)), state(1), bright(lbl_806D9AB8), coins(CreditMgr_GetCoinCount(0, -1)),
       errTex(lbl_806D9AB4), errCode(0), credit(new CreditView(2)), msg(new MsgWindow()) {
     msg->open = 1;
-    fn_801D9180(msg.p, 5);
+    FlowPanel_SetLayer(msg.p, 5);
     CreditMgr_SetActiveSlot(2);
     fn_801B7CD0(-1);
     fn_801B7CD0(2);

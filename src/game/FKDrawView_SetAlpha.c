@@ -16,7 +16,7 @@ typedef struct Obj801D895C {
     float alpha;              /* 0x15C */
 } Obj801D895C;
 
-void fn_801D895C(Obj801D895C *self, float v) {
+void FKDrawView_SetAlpha(Obj801D895C *self, float v) {
     self->child->alpha = v;
     self->alpha = v;
 }
@@ -26,7 +26,7 @@ static inline void SetChildPos(PanelSprite *child, float x, float y) {
     child->y = y;
 }
 
-void fn_801D896C(Obj801D895C *self, float x, float y) {
+void FKDrawView_SetPos(Obj801D895C *self, float x, float y) {
     self->x = x;
     self->y = y;
     SetChildPos(self->child, self->x, self->y);

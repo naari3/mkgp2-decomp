@@ -7,7 +7,7 @@ extern "C" void *dtor_8002F910(void *self, short flag)
 {
     if (self) {
         if (lbl_806D1880 == 0) {
-            fn_801DB68C(lbl_806D1880, 1);
+            DisplayContext_Dtor(lbl_806D1880, 1);
             lbl_806D1880 = 0;
         }
         if (flag > 0) {

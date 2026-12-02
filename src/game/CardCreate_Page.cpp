@@ -9481,7 +9481,7 @@ extern void Sprite_Destroy(void *sprite, int flag);
 extern void fn_801A0B70(int);
 extern void SpriteSystem_EnsureInit(void);
 extern void fn_80120A08(int resId);
-extern void fn_801DB68C(void *ctx, int flag);
+extern void DisplayContext_Dtor(void *ctx, int flag);
 extern void PcbComm_Shutdown(void);
 extern void FreeMediaBuffers(void);
 extern void InitGlobalTimer(void);
@@ -9581,7 +9581,7 @@ fn_80120A08(0x55C);
 }
 ctx = lbl_806D1880;
 if (ctx == 0) {
-fn_801DB68C(ctx, 1);
+DisplayContext_Dtor(ctx, 1);
 lbl_806D1880 = 0;
 }
 PcbComm_Shutdown();

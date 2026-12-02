@@ -69,7 +69,7 @@ void DebugPrintf(const char *fmt, ...);
 void MemoryHeap_GetStats(void *heap, int *total, int *used, int *count);
 unsigned int OSGetTick(void);
 void MemoryManager_TimedFree(void *p);
-void fn_801DB68C(void *p, int flag);
+void DisplayContext_Dtor(void *p, int flag);
 void fn_802554DC(void);
 BootState *fn_80293BBC(void);
 

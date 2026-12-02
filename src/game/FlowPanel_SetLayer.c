@@ -11,7 +11,7 @@ typedef struct FlowPanel {
     PanelSprite *labelB, *labelA;
 } FlowPanel;
 
-void fn_801D9180(FlowPanel *self, int v) {
+void FlowPanel_SetLayer(FlowPanel *self, int v) {
     PanelSprite *p;
     self->layer = v;
     p = self->labelA;
