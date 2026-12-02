@@ -18,7 +18,7 @@ int data_804EC754_data_804EC754[32] = {
     148, 147, 149, 153, 152, 157, 151, 154
 };
 /* decl: ItemList */
-void *CardSnapshot_ResolveCommonItems_data_804EC7D4[5] = {
+void *g_rewardItemLists[5] = {
     (void *)&data_804EC754_data_804EC754,
     (void *)0x20,
     (void *)&data_804EC754_data_804EC71C,

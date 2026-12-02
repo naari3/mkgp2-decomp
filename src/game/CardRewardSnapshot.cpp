@@ -1,8 +1,8 @@
 #include "game/CardRewardPickersPrivate.h"
 
 static inline bool HasAllItems(PlayerData *pd) {
-    for (unsigned int k = 0; k < sizeof(CardSnapshot_ResolveCommonItems_data_804EC7D4) / sizeof(CardSnapshot_ResolveCommonItems_data_804EC7D4[0]); k++) {
-        const ItemList &l = CardSnapshot_ResolveCommonItems_data_804EC7D4[k];
+    for (unsigned int k = 0; k < sizeof(g_rewardItemLists) / sizeof(g_rewardItemLists[0]); k++) {
+        const ItemList &l = g_rewardItemLists[k];
         int j = l.count;
         while (j-- > 0) {
             if (!PlayerData_HasItem(pd, l.items[j], 1)) {
@@ -56,9 +56,9 @@ int CardSnapshot_ResolveCommonItems(void **cards) {
         return -1;
     }
     int category = g_roundIndex >= 4 ? 1 : 0;
-    int n = CardSnapshot_ResolveCommonItems_data_804EC7D4[category].count;
+    int n = g_rewardItemLists[category].count;
     int *ids = new int[n];
-    Shuffle(ids, CardSnapshot_ResolveCommonItems_data_804EC7D4[category].items, n);
+    Shuffle(ids, g_rewardItemLists[category].items, n);
     int found[4];
     for (int i = 0; i < 4; i++) found[i] = 0;
     for (int i = 0; i < n; i++) {

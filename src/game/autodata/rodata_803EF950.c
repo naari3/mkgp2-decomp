@@ -330,7 +330,7 @@ const char lbl_803EFD20[] = "clYTaskInterface";
 const char lbl_803EFD34[] = "clMnTaskInterface";
 const char lbl_803EFD48[] = "clMnPedalSprTask";
 const char lbl_803EFD5C[] = "clMnHandleTask";
-const PrintErrorCaption CardPrintFlowRender_rodata_803EFD6C[7] = {
+const PrintErrorCaption g_printErrorCaptions[7] = {
     { 55, 156 },
     { 51, 155 },
     { 52, 157 },

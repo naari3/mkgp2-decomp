@@ -25,8 +25,8 @@ struct CardCreditFlow : FlowScene {
 struct CreditDisplay { char pad[8]; int mode; void SetMode(int v) { mode=v; } };
 extern "C" {
 extern PlayerData g_playerData;
-extern unsigned char CardCreditFlow_bss_806D1A90;
-extern int CardCreditFlow_bss_806D1A94; extern const int lbl_806D1A98;
+extern unsigned char g_cardRenewSaving;
+extern int g_cardRenewWriteStep; extern const int lbl_806D1A98;
 extern CreditMessage *g_flowCardFader;
 extern char CardCreditFlow_rodata_803EEF00[];
 extern void *CardCreditFlow_vtable_804EE714[];
