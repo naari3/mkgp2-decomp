@@ -77,7 +77,7 @@ struct KartDriver {
     /* 0x22C */ int a22C;
     /* 0x230 */ unsigned char pad_230[0x8];
     /* 0x238 */ int visible_238;  /* also: enabled, visible, wingEnabled */
-    /* 0x23C */ int airState;  /* also: slot */
+    /* 0x23C */ int airState;  /* also: slot; RaceScene reads it as the final race position */
     /* 0x240 */ int lap;
     /* 0x244 */ unsigned char pad_244[0x4];
     /* 0x248 */ void *raceSlot;  /* also: link, slot */

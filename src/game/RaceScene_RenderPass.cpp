@@ -14,9 +14,12 @@
 #include "game/types/EnvironmentMgr.h"
 
 #include "game/types/RaceCamera.h"
+#include "game/types/KartDriver.h"
 
 struct CarObject {
-    unsigned char data[0x118];
+    unsigned char data[0x104];
+    struct ItemSelect *itemSelect;
+    unsigned char data108[0x118 - 0x108];
     CarObject ARGS_ORDER((int displayIdx, int charId, float x, float y, float yaw, int ccClass, int variant, int human, int team, int local, int ghost), (int displayIdx, int charId, int ccClass, int variant, int human, int team, int local, int ghost, float x, float y, float yaw));
 };
 
@@ -529,7 +532,7 @@ static inline void PreloadItem(int item)
 
 static inline void KartRender_SetItemSelect(void *render, ItemSelect *sel)
 {
-    *(ItemSelect **)((char *)render + 0x364) = sel;
+    ((KartDriver *)render)->itemSelect = sel;
 }
 
 clGameSingle::clGameSingle()
@@ -638,7 +641,7 @@ clGameSingle::clGameSingle()
     }
     g_itemSelects[0] = new ItemSelect(g_playerKartSlot, 1);
     heap = HeapStats_DumpForTag("itemSelect", heap);
-    *(ItemSelect **)((char *)g_carObjects[0] + 0x104) = g_itemSelects[0];
+    g_carObjects[0]->itemSelect = g_itemSelects[0];
     KartRender_SetItemSelect(CarObject_GetRenderObj(g_carObjects[0]), g_itemSelects[0]);
     if (lbl_806CF110 == 1) {
         ItemSelect_AddSlotItem(g_itemSelects[0], lbl_806D1264[0], 1);
@@ -942,14 +945,14 @@ int clGameSingle::Update()
         b.z = cp1[3];
         if (JObj_IsForwardDotBelowThreshold(CarObject_GetRenderObj(g_carObjects[0]), &a, &b) == 1) {
             Jyugemu_ReverseFlag_SetState(this->jyugemuReverse, 1);
-            fn_801B3BC8(*(void **)((char *)CarObject_GetRenderObj(g_carObjects[0]) + 0x248));
+            fn_801B3BC8(((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->raceSlot);
             void *stats = TitleStats();
             if (stats != 0) {
                 TitleStats_AccumDistanceCounter(stats, GetDisplayBufferIndex(), 1);
             }
         } else {
             Jyugemu_ReverseFlag_SetState(this->jyugemuReverse, 0);
-            fn_801B3B7C(*(void **)((char *)CarObject_GetRenderObj(g_carObjects[0]) + 0x248));
+            fn_801B3B7C(((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->raceSlot);
             void *stats = TitleStats();
             if (stats != 0) {
                 TitleStats_AccumDistanceCounter(stats, GetDisplayBufferIndex(), 0);
@@ -1001,7 +1004,7 @@ int clGameSingle::Update()
     fn_80253EC4(this->hud, g_currentLapTime);
     fn_80253F2C(this->hud, g_bestLapTime);
     HUD_SetRacePosition(this->hud, g_finalRacePosition);
-    fn_80253E18(this->hud, *(int *)((char *)CarObject_GetRenderObj(g_carObjects[0]) + 0x2CC));
+    fn_80253E18(this->hud, ((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->coins);
     TransitionEffect_Tick(Transition());
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
         g_finalLapBannerShown = 1;
@@ -1019,7 +1022,7 @@ int clGameSingle::Update()
             KartItem_OnFallOffOrDeath(g_carObjects[0]);
             CoinJumpFlasher_SetArmed(g_carObjects[0], 0);
             ItemSelect_Reset(g_itemSelects[0], 0);
-            g_finalRacePosition = *(int *)((char *)g_playerRenderObj + 0x23C);
+            g_finalRacePosition = ((KartDriver *)g_playerRenderObj)->airState;
             RaceResult_StoreLatest(GetKartSlotCharId(g_playerKartSlot), g_finalRacePosition, g_bestLapTime,
                                    g_totalRaceTime);
             g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(g_playerKartSlot),
