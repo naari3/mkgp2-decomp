@@ -7,9 +7,9 @@
 typedef struct ItemKart {
     void *object;
     unsigned char pad004[0xC - 0x4];
-    void *field00C;
+    void *driver;
     unsigned char pad010[0x174 - 0x10];
-    unsigned char field174;
+    unsigned char showAccessory;
     unsigned char pad175[0x1CC - 0x175];
     float dt; /* 0x1CC */
     unsigned char pad1D0[0x1E0 - 0x1D0];
@@ -22,11 +22,11 @@ typedef struct ItemKart {
     float field294;
     unsigned char field298;
     unsigned char pad299[0x29C - 0x299];
-    void *field29C;
+    void *accessory;
     float timer2A0;
     int hitDir; /* 0x2A4 */
     unsigned char pad2A8[0x2B0 - 0x2A8];
-    unsigned char field2B0;
+    unsigned char refusesItems;
     unsigned char pad2B1[2];
     unsigned char iseActive; /* 0x2B3 */
     int field2B4;
@@ -36,7 +36,7 @@ typedef struct ItemKart {
     int currentISESlot; /* 0x2C8 */
     unsigned char pad2CC[0x2DC - 0x2CC];
     void *iseSlots[20]; /* 0x2DC */
-    void *field32C;
+    void *effectState;
     unsigned char pad330[0x35C - 0x330];
     ItemKartFlag *field35C;
     ItemKartFlag *field360;
@@ -53,25 +53,25 @@ static inline void ClearCurrentItem(ItemKart *kart)
     if (kart->iseActive == 1) {
         ISESlot_Deactivate(kart->iseSlots[kart->currentISESlot]);
     }
-    kart->field2B0 = 0;
+    kart->refusesItems = 0;
     kart->iseActive = 0;
     kart->field2B4 = 0;
     kart->currentISESlot = -1;
     kart->currentItemId = -1;
     kart->flag205 = 0;
-    if (kart->field32C != 0) {
-        ItemEffectState_Init(kart->field32C, -1);
+    if (kart->effectState != 0) {
+        ItemEffectState_Init(kart->effectState, -1);
     }
-    kart->field174 = 0;
-    fn_80173B68(kart->field29C, 0);
-    fn_80173BE8(kart->field29C);
+    kart->showAccessory = 0;
+    fn_80173B68(kart->accessory, 0);
+    fn_80173BE8(kart->accessory);
     if (kart->field35C != 0) {
         kart->field35C->active = 0;
     }
     if (kart->field360 != 0) {
         kart->field360->active = 0;
     }
-    fn_80173BE8(kart->field29C);
+    fn_80173BE8(kart->accessory);
 }
 
 #include "game/types/Vec3f.h"
@@ -93,8 +93,8 @@ int KartItem_TickEffectStage_b(ItemKart *kart)
         float scale = 0.0f;
 
         if (kart->field294 < 0.0f) {
-            if (kart->field32C != 0 && ItemEffectMgr_GetPickedSlot(kart->field32C) != 0) {
-                scale = ItemEffectMgr_GetPickedSlot(kart->field32C)->field8;
+            if (kart->effectState != 0 && ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
+                scale = ItemEffectMgr_GetPickedSlot(kart->effectState)->field8;
             }
         } else {
             scale = kart->field294;
@@ -110,7 +110,7 @@ int KartItem_TickEffectStage_b(ItemKart *kart)
             Vec3f pos;
 
             SoundMgr_PlaySE(0xC0);
-            if (kart->object == 0 || kart->field00C == 0) {
+            if (kart->object == 0 || kart->driver == 0) {
                 mtx = 0;
             } else {
                 mtx = Object_GetJObjLocalMatrix(kart->object);

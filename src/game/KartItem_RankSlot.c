@@ -5,7 +5,7 @@
 typedef struct RankKart {
     unsigned char pad000[0x1F4];
     int field1F4;
-    int field1F8;
+    int chara;
     unsigned char pad1FC[0x23C - 0x1FC];
     int rankSlot; /* 0x23C */
     unsigned char pad240[4];
@@ -30,7 +30,7 @@ int KartItem_GetOrAssignId(RankKart *kart) {
     if (kart->rankSlotValid == 1) {
         return kart->rankSlot;
     }
-    kart->rankSlot = RankSlot_AppendOrUpdate(kart->kartIndex, kart->field1F4, kart->field1F8, kart->time, 0, 0,
+    kart->rankSlot = RankSlot_AppendOrUpdate(kart->kartIndex, kart->field1F4, kart->chara, kart->time, 0, 0,
                                              kart->field358, 1, lbl_806D2540, lbl_806D2540, kart->rankSlot);
     kart->rankSlotValid = 1;
     return kart->rankSlot;
@@ -40,7 +40,7 @@ int KartMovement_CalcFinishPosition(RankKart *kart, unsigned char finished) {
     if (kart->rankSlotValid == 1) {
         return kart->rankSlot;
     }
-    kart->rankSlot = RankSlot_AppendOrUpdate(kart->kartIndex, kart->field1F4, kart->field1F8, kart->time, 0, 0,
+    kart->rankSlot = RankSlot_AppendOrUpdate(kart->kartIndex, kart->field1F4, kart->chara, kart->time, 0, 0,
                                              kart->field358, finished, lbl_806D2540, lbl_806D2540, -1);
     kart->rankSlotValid = 1;
     return kart->rankSlot;
