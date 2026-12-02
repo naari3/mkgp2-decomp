@@ -4,6 +4,7 @@
  * (tools/extab_user_renames.json maps the symbols back). */
 /* ==== pool (tools/data2c.py) ==== */
 struct CardRWTestPage;
+typedef unsigned char (*CardRWStepFn)(void);
 #pragma cplusplus off
 #include "game/types/c_region.h"
 C_REGION_BEGIN
@@ -2050,11 +2051,8 @@ void *BackupMemoryInitialize_Page_data_803FDAE8[12] = {
     (void *)0x0,
     (void *)0x0
 };
-typedef unsigned char (*RenewTick)();
-struct RenewStep { RenewTick tick; unsigned char checkError; unsigned char pad[3]; };
-typedef unsigned char (*ReprintTick)();
-struct ReprintStep { ReprintTick tick; unsigned char checkError; unsigned char pad[3]; };
-typedef unsigned char (*ReprintTick)();
+struct RenewStep { CardRWStepFn tick; unsigned char checkError; unsigned char pad[3]; };
+struct ReprintStep { CardRWStepFn tick; unsigned char checkError; unsigned char pad[3]; };
 struct CardStep {
 unsigned char (*fn)(void);
 unsigned char checkError;
@@ -2063,15 +2061,11 @@ struct CardCheckStep {
 unsigned char (*fn)(void);
 unsigned char checkError;
 };
-typedef unsigned char (*PrintTick)();
-struct PrintStep { PrintTick tick; unsigned char checkError; unsigned char pad[3]; };
-typedef unsigned char (*DispenseTick)();
-struct DispenseStep { DispenseTick tick; unsigned char checkError; unsigned char pad[3]; };
-typedef unsigned char (*ReadWriteTick)();
-struct ReadWriteStep { ReadWriteTick tick; unsigned char checkError; unsigned char pad[3]; };
-typedef unsigned char (*CleaningTick)();
+struct PrintStep { CardRWStepFn tick; unsigned char checkError; unsigned char pad[3]; };
+struct DispenseStep { CardRWStepFn tick; unsigned char checkError; unsigned char pad[3]; };
+struct ReadWriteStep { CardRWStepFn tick; unsigned char checkError; unsigned char pad[3]; };
 struct CleaningStep {
-CleaningTick tick;
+CardRWStepFn tick;
 unsigned char checkError;
 unsigned char pad[3];
 };
@@ -3655,7 +3649,13 @@ int coins;
 unsigned char extra;
 };
 struct CardCreatePage {
-TestPage base;
+unsigned char pad_0[8];
+int blink;
+unsigned char pad_C[4];
+int next;
+unsigned char pad_14[0x25C];
+void *text;
+void *data;
 unsigned char pad_278[8];
 CardCreateState *state;
 };
@@ -3793,12 +3793,12 @@ st->phase = 3;
 st->timer++;
 if (st->phase == 3) {
 MemoryManager_TimedFree(self->state);
-self->base.next = 5;
+self->next = 5;
 CardRW_TestTopMenu_Page((struct CardRWTestPage *)self, 0, 10);
 }
 }
 if (phase == 2) {
-text = self->base.text;
+text = self->text;
 if (text != 0) {
 st = self->state;
 DrawText(text, 0xE, 0x18, 7, lbl_806D2D44, pool + 0x1F50);
@@ -3878,7 +3878,7 @@ unsigned char failed;
 unsigned char pad5C[0x214];
 void *text;
 unsigned char pad274[8];
-RenewTick tick;
+CardRWStepFn tick;
 int pad280;
 int error;
 };
@@ -4275,7 +4275,7 @@ unsigned char failed;
 unsigned char pad5C[0x214];
 void *text;
 unsigned char pad274[8];
-ReprintTick tick;
+CardRWStepFn tick;
 int pad280;
 int error;
 };
@@ -5312,7 +5312,7 @@ unsigned char failed;
 unsigned char pad5C[0x214];
 void *text;
 unsigned char pad274[8];
-PrintTick tick;
+CardRWStepFn tick;
 int pad280;
 int error;
 };
@@ -5479,7 +5479,7 @@ unsigned char failed;
 unsigned char pad5C[0x214];
 void *text;
 unsigned char pad274[8];
-DispenseTick tick;
+CardRWStepFn tick;
 int pad280;
 int error;
 };
@@ -5668,7 +5668,7 @@ CardCheckData cardData;
 void *text;
 void *data;
 int pad278;
-ReadWriteTick tick;
+CardRWStepFn tick;
 int pad280;
 int error;
 };
@@ -5848,7 +5848,7 @@ int step;
 unsigned char pad30[0x240];
 void *text;
 unsigned char pad274[8];
-CleaningTick tick;
+CardRWStepFn tick;
 int pad280;
 int error;
 };
@@ -5970,7 +5970,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-typedef unsigned char (*CardRWStepFn)(void);
 struct CardRWStep {
 CardRWStepFn run;
 const char *name;
