@@ -212,7 +212,7 @@ extern void *lbl_804E5444[], *lbl_804E549C[], *__vt__16clSceneInterface[], *lbl_
 extern const float lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
 void fn_8023E808(MenuWidget *, int);
 void fn_80209FA4(); void fn_801F9888();
-void fn_801F6494(); int fn_801DC868();
+void fn_801F6494(); int GetTableVariant();
 SceneBase *fn_8020CEAC();
 MenuModeBase *fn_80271340(SceneBase *, int, char *, char *, int);
 void fn_801F98CC(); void fn_80209FE8();

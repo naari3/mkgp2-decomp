@@ -25,7 +25,7 @@ void fn_801DC778(void) {
     }
 }
 
-int fn_801DC868(void) {
+int GetTableVariant(void) {
     return g_tableVariant;
 }
 

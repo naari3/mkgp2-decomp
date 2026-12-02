@@ -30,15 +30,15 @@ void SetCoinCount(int n) {
     g_extraCoinsToAdd = n;
 }
 
-int fn_802161CC(void) {
+int GetCoinMilageBeforeRace(void) {
     return g_coinMilageBeforeRace;
 }
 
-int fn_802161D4(void) {
+int GetExtraBattleBonus(void) {
     return extraBattleBonus;
 }
 
-int fn_802161DC(void) {
+int GetBattleBonus(void) {
     return battleBonus;
 }
 
@@ -46,15 +46,15 @@ int GetCoinCount(void) {
     return g_extraCoinsToAdd;
 }
 
-int fn_802161EC(void) {
+int GetPositionBonus(void) {
     return positionBonus;
 }
 
-int fn_802161F4(void) {
+int GetWinBonus(void) {
     return winBonus;
 }
 
-int fn_802161FC(void) {
+int GetBaseCoins(void) {
     return baseCoins;
 }
 

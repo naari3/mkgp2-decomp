@@ -95,7 +95,7 @@ extern const float lbl_806DA688, lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_8
 extern const char lbl_806DA68C[3];
 void fn_8023E808(MenuWidget *, int);
 void fn_80209FA4(); void fn_801F9888();
-void fn_801F6494(); int fn_801DC868();
+void fn_801F6494(); int GetTableVariant();
 clSceneInterface *fn_8020CEAC();
 void *fn_801F98CC(); void fn_80209FE8();
 void fn_80218B5C(MenuDisplay *); void fn_80218B80(MenuDisplay *);
@@ -246,7 +246,7 @@ clEzTop::clEzTop() {
     modeFlag = 1; menuId = 43; mode = g_gameMode; roundIndex = g_roundIndex;
     gate = g_rendererGateFlag; kart = g_kartVariant;
     if (kart < 0) kart = 0;
-    switch (fn_801DC868()) {
+    switch (GetTableVariant()) {
     case 0: selection = 1; break;
     case 1: selection = 0; break;
     case 2: selection = 2; break;

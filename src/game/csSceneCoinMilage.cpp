@@ -328,12 +328,12 @@ void ItemDisplay_Destroy(void);
 void fn_8020F38C(int a);
 void fn_8020F3F0(void);
 int fn_80209338(int chara);
-int fn_802161CC(void);
-int fn_802161D4(void);
-int fn_802161DC(void);
-int fn_802161EC(void);
-int fn_802161F4(void);
-int fn_802161FC(void);
+int GetCoinMilageBeforeRace(void);
+int GetExtraBattleBonus(void);
+int GetBattleBonus(void);
+int GetPositionBonus(void);
+int GetWinBonus(void);
+int GetBaseCoins(void);
 int fn_8021620C(void);
 void fn_8021651C(PlayerData *pd);
 short fn_80216908(int a);
@@ -1114,20 +1114,20 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
         }
         coins[i].vrot = v;
     }
-    int c = fn_802161CC();
+    int c = GetCoinMilageBeforeRace();
     counter = c;
     x3d0 = c;
     milage = GetCoinMilage(&g_playerData);
-    perfectCoins = fn_802161F4();
-    earned = fn_802161FC();
+    perfectCoins = GetWinBonus();
+    earned = GetBaseCoins();
     if (g_gameMode == 1) {
-        bonus1 = fn_802161DC();
-        bonus2 = fn_802161D4();
+        bonus1 = GetBattleBonus();
+        bonus2 = GetExtraBattleBonus();
     } else if (g_gameMode == 0) {
-        bonus1 = fn_802161EC();
+        bonus1 = GetPositionBonus();
         bonus2 = GetCoinCount();
     } else {
-        bonus1 = fn_802161EC();
+        bonus1 = GetPositionBonus();
         bonus2 = -1;
     }
     if (bonus1 >= 0) {
