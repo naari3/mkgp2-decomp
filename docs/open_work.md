@@ -212,6 +212,12 @@ Tried without result this round:
   scale and gain, a `float *gain`: 4 lines. Without the `off && off && off`
   dummy: 3 lines (one instruction short); `>=` with nested if/else: 4;
   `target = target;`: 6.
+- PowItem_TickActive `sub->child = (PowItem *)(long)(j = 0)`: plain
+  `sub->child = 0` with `for (j = 0; ...)` is 5 lines; with `j = 0;` on its
+  own line before or after the store, 3 (an extra `li r0,0`); `j = 0` before
+  the Free call, 5; at the top of the block, 823; one `i` for both loops, 8.
+- QuadFrame_FromCornerPtrs: removed (f55d9fbfe). Binding normalize()'s
+  returned reference, as the forward axis already did, gives the reload.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
