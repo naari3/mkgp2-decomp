@@ -47,7 +47,7 @@ struct SetupName {
 struct PrintMessage { ~PrintMessage(); };
 extern "C" {
 extern PrintMessage *g_flowCardFader;
-extern const int lbl_806D1AB0;
+extern const int g_cardFadeFrames;
 void SetRumbleOutput(int, int);
 }
 static inline void SetInput(unsigned char enabled) {
@@ -126,13 +126,13 @@ int card_rw_get_substate();
 void DebugPrintf(const char *, ...);
 /* read-only for the card flow views (only CardPrintConfig writes it, with its own
    non-const declaration); const lets GC/2.6 hoist its load over member stores. */
-extern const int lbl_806D1AB0;
+extern const int g_cardFadeFrames;
 }
 inline clRsCardT1::clRsCardT1() : clMnTaskInterface(3), list(new SceneListImpl), fader(new FlowFaderI), kart(new PrintKart), phase(0) {
     PreloadResource(0x1ECD);
     PreloadResource(0x72F);
     PreloadResource(0x734);
-    fader.p->Set(0, lbl_806D1AB0, (short)lbl_806D1AB0);
+    fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
     kart.p->visible = 1;
     kart.p->active = 0;
     if (CardSession_IsRwDone() == 1) clFlowKart_SetupTextLayout((PrintKart *)kart.p, 2);
@@ -216,7 +216,7 @@ void clRsCard::Receipt() {
                 FlowSceneList *list = this->list.p;
                 MnTaskManager_Add(list, new SetupDialog(1, 2), 40);
                 if (Sci2Card_GetReceiptTestFlag()) {
-                    this->fader.p->Set(0, lbl_806D1AB0, (short)lbl_806D1AB0);
+                    this->fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
                     this->state = 2;
                 } else this->state = 5;
             } else {
@@ -310,12 +310,12 @@ void clRsCard::Initial() {
     if (!Sci2Card_GetByteFlag1224()) {
         if (ServiceValue_Get()) {
             this->state = 2;
-            int duration = lbl_806D1AB0;
+            int duration = g_cardFadeFrames;
             this->fader.p->Set(0, duration, (short)duration);
             clFlowKart_SetupTextLayout(this->kart.p, 6);
         } else if (Sci2Card_GetReceiptTestFlag()) {
             this->state = 2;
-            int duration = lbl_806D1AB0;
+            int duration = g_cardFadeFrames;
             this->fader.p->Set(0, duration, (short)duration);
             clFlowKart_SetupTextLayout(this->kart.p, 7);
         } else {
@@ -330,7 +330,7 @@ void clRsCard::Initial() {
         if (Sci2Card_GetReceiptTestFlag()) {
             FlowSceneList *list = this->list.p;
             MnTaskManager_Add(list, new SetupDialog(1, 2), 40);
-            this->fader.p->Set(0, lbl_806D1AB0, (short)lbl_806D1AB0);
+            this->fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
             this->state = 2;
         } else {
             FlowSceneList *list = this->list.p;
@@ -355,7 +355,7 @@ clRsCard::~clRsCard() {
 clRsCard::clRsCard() : list(new SceneListImpl), fader(new FlowFaderI),
     state(0), selection(0), name(0), kart(new PrintKart), receipt(0) {
     if (GetInput()) SetInput(1);
-    fader.p->Set(0, lbl_806D1AB0, (short)lbl_806D1AB0);
+    fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
     name = new SetupName(!isJapanese());
     kart.p->visible = 1;
     kart.p->active = 0;
@@ -378,7 +378,7 @@ void clRsCardT1::Update() {
     case 8:
         if (card_rw_get_substate() == 5) {
             FlowPanel_Close(this->kart.p);
-            this->fader.p->Set(0, lbl_806D1AB0, (short)lbl_806D1AB0);
+            this->fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
             this->phase = 9;
         }
         break;
@@ -393,7 +393,7 @@ void clRsCardT1::Update() {
         if (this->kart.p->busy == 0) {
             if (g_playerData.playsLeft <= 0) {
                 clFlowKart_SetupTextLayout(this->kart.p, 8);
-                this->fader.p->Set(0, lbl_806D1AB0, (short)lbl_806D1AB0);
+                this->fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
                 this->phase = 11;
             } else { FlowPanel_Close(this->kart.p); this->phase = 14; }
         }

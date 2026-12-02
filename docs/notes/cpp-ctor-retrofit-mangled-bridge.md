@@ -898,7 +898,7 @@ c15_u64: ItemEffectImpact_TryArmInit target cross product is normalized projecte
 ## c15_u66_20261106
 Source: Codex worker c15_u66_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c15_u66 CardSetupFlowInitial clRsCard_Initial singleton: explicit int duration=lbl_806D1AB0 before state=2 in first service and receipt paths improves fresh93.29949 to95.878174, preserving788B and EH. Target li2/lwz/stw/li0 vs source lwz/li2/li0/stw remains in both blocks; inline BeginFade state helper and explicit short frames snapshot emit identical output. Primary EH raw176/index12 bytes exact, extra four weak dtor EH entries; anonymous @96/@97 bridges still absent. Remains NonMatching; fallback full DOL SHA1OK; zero native gain.
+c15_u66 CardSetupFlowInitial clRsCard_Initial singleton: explicit int duration=g_cardFadeFrames before state=2 in first service and receipt paths improves fresh93.29949 to95.878174, preserving788B and EH. Target li2/lwz/stw/li0 vs source lwz/li2/li0/stw remains in both blocks; inline BeginFade state helper and explicit short frames snapshot emit identical output. Primary EH raw176/index12 bytes exact, extra four weak dtor EH entries; anonymous @96/@97 bridges still absent. Remains NonMatching; fallback full DOL SHA1OK; zero native gain.
 
 ## c16_u3_20261106
 Source: Codex worker c16_u3_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.

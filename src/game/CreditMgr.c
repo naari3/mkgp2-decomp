@@ -27,7 +27,7 @@ typedef struct CoinConfig {
 extern BackupData g_backupData;
 extern int CreditMgr_bss_806D1180; /* active slot */
 extern int CreditMgr_bss_806D1184; /* last queried slot */
-extern unsigned char lbl_806D117C;
+extern unsigned char g_noCreditAtTitle;
 extern unsigned char lbl_806D117D; /* polling disabled */
 
 unsigned int fn_80288CC8(int ch);
@@ -292,7 +292,7 @@ C_REGION_BEGIN
 #pragma defer_codegen on
 
 int CreditMgr_ResetState(void) {
-    lbl_806D117C = 0;
+    g_noCreditAtTitle = 0;
     lbl_806D117D = 0;
     CreditMgr_bss_806D1180 = 0;
     CreditMgr_bss_806D1184 = 0;

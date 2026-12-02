@@ -253,8 +253,8 @@ extern clCSSceneAttract *g_attractScene;
 void InitRumbleController(int on);
 unsigned char PreloadResource(int id);
 void SetLocalPcbRole(int role);
-extern bool lbl_806D117C;
-extern unsigned char lbl_806D12B0;
+extern bool g_noCreditAtTitle;
+extern unsigned char g_playConfirmed;
 extern unsigned char lbl_806D12E2;
 extern int g_backupData[];
 extern void __dt__16clSceneInterfaceFv();
@@ -1118,8 +1118,8 @@ void *clCSPartsSales_Create(int);
 void *clCSPartsPlayDemo_Create(void *);
 void fn_801933D0(int);
 int isJapanese(void);
-extern bool lbl_806D117C;
-extern unsigned char lbl_806D12B0;
+extern bool g_noCreditAtTitle;
+extern unsigned char g_playConfirmed;
 extern const float lbl_806D8064;
 void MemoryManager_TimedFree(void *p);
 extern void __dt__16clSceneInterfaceFv();
@@ -4827,9 +4827,9 @@ clCSSceneAttract::clCSSceneAttract() {
         SetSyncTarget(4);
     }
     SetLocalPcbRole(0);
-    lbl_806D12B0 = 0;
+    g_playConfirmed = 0;
     SetResourceLoadingFlag(0);
-    lbl_806D117C = CreditMgr_GetCreditCount(0) <= 0;
+    g_noCreditAtTitle = CreditMgr_GetCreditCount(0) <= 0;
     CreditMgr_SetActiveSlot(0);
     g_attractScene = this;
     fn_801933D0(1);
@@ -5367,9 +5367,9 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
     }
     SetSyncTarget(4);
     SetLocalPcbRole(0);
-    lbl_806D12B0 = 0;
+    g_playConfirmed = 0;
     SetResourceLoadingFlag(0);
-    lbl_806D117C = CreditMgr_GetCreditCount(0) <= 0;
+    g_noCreditAtTitle = CreditMgr_GetCreditCount(0) <= 0;
     CreditMgr_SetActiveSlot(0);
     fn_801933D0(1);
     switch (mode) {

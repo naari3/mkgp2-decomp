@@ -1960,7 +1960,7 @@ extern "C" int DrawLinkErrorOverlay(void)
 #define PCBCheckRecv_data_806CEFC8 lbl_806CEFC8_p23
 #define PCBCheckRecv_bss_806D1188 lbl_806D1188_p23
 #define lbl_806D1191 lbl_806D1191
-#define lbl_806D1193 lbl_806D1193
+#define g_flowTitleActive g_flowTitleActive
 #define g_ringWriteIdx lbl_806D11A0_p23
 #define lbl_806D11A4 lbl_806D11A4
 #define lbl_806D11A8 lbl_806D11A8
@@ -2034,7 +2034,7 @@ extern "C" {
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern u8 g_pcbCommEnabled, lbl_806D1191, g_pcbSyncReady;
-extern u8 PCBCheckRecv_data_806CEFC8, lbl_806D1193, g_confirmFlag, PCBComm_Init_bss_806D11AC;
+extern u8 PCBCheckRecv_data_806CEFC8, g_flowTitleActive, g_confirmFlag, PCBComm_Init_bss_806D11AC;
 extern u8 g_isCommHost;
 extern int g_gameMode, g_myPcbId, g_ringReadIdx, g_ringWriteIdx;
 extern u32 PCBCheckRecv_bss_806D1188, lbl_806D11A4, lbl_806D11A8;
@@ -2146,7 +2146,7 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 #undef PCBCheckRecv_data_806CEFC8
 #undef PCBCheckRecv_bss_806D1188
 #undef lbl_806D1191
-#undef lbl_806D1193
+#undef g_flowTitleActive
 #undef g_ringWriteIdx
 #undef lbl_806D11A4
 #undef lbl_806D11A8
@@ -2189,7 +2189,7 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 #define PCBCheckRecv_data_806CEFC8 lbl_806CEFC8_p23
 #define PCBCheckRecv_bss_806D1188 lbl_806D1188_p23
 #define lbl_806D1191 lbl_806D1191
-#define lbl_806D1193 lbl_806D1193
+#define g_flowTitleActive g_flowTitleActive
 #define g_ringWriteIdx lbl_806D11A0_p23
 #define lbl_806D11A4 lbl_806D11A4
 #define lbl_806D11A8 lbl_806D11A8
@@ -2329,7 +2329,7 @@ extern "C" int PCBComm_Init(void)
     lbl_806D1191 = 0;
     g_pcbSyncReady = 0;
     PCBCheckRecv_data_806CEFC8 = 1;
-    lbl_806D1193 = 0;
+    g_flowTitleActive = 0;
     g_confirmFlag = 0;
     g_myPcbId = myId;
     g_pcbListener = new LifecycleListener;
@@ -2405,7 +2405,7 @@ extern "C" int PCBComm_Init(void)
 #undef PCBCheckRecv_data_806CEFC8
 #undef PCBCheckRecv_bss_806D1188
 #undef lbl_806D1191
-#undef lbl_806D1193
+#undef g_flowTitleActive
 #undef g_ringWriteIdx
 #undef lbl_806D11A4
 #undef lbl_806D11A8

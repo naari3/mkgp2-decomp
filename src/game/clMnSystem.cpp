@@ -24,7 +24,7 @@ clMnSystem::clMnSystem() : task(0), state(0) {
     cfg = RoundResult_GetInstance(clMnSetting_GetInstance());
     if (cfg->f0E == 0) {
         lbl_806D1A30 = 0;
-        lbl_806D12B0 = 0;
+        g_playConfirmed = 0;
         state = 0;
     } else {
         clMnCardInfo_Reset(clMnSetting_GetInstance());
@@ -32,7 +32,7 @@ clMnSystem::clMnSystem() : task(0), state(0) {
             g_ccClass = 2;
         }
         role = g_localPcbRole;
-        lbl_806D12B0 = 1;
+        g_playConfirmed = 1;
         if (cfg->f0F) {
             state = 1;
         } else {
@@ -193,7 +193,7 @@ void clMnSystem::OnTaskDone(int st) {
             break;
         case 1:
             role = clMnSetting_GetInstance()->role;
-            if (lbl_806D12B0) {
+            if (g_playConfirmed) {
                 if (role > 0) {
                     mode = 2;
                     clMnSetting_GetInstance()->mode = mode;
@@ -205,7 +205,7 @@ void clMnSystem::OnTaskDone(int st) {
             break;
         case 2:
             role = clMnSetting_GetInstance()->role;
-            if (lbl_806D12B0) {
+            if (g_playConfirmed) {
                 state = 3;
             } else {
                 state = 0;

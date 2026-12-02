@@ -16,7 +16,7 @@ extern "C" {
 extern InputState *g_pInputState;
 extern void *lbl_803FDF28[];
 extern void *lbl_803FDF40[];
-extern unsigned char lbl_806D1193;
+extern unsigned char g_flowTitleActive;
 void *Alloc(unsigned long size);
 void MemoryManager_TimedFree(void *p);
 void RaceFlow_ResetState_FullColdInit(void);
@@ -52,9 +52,9 @@ static inline void CreateInputState() {
 }
 
 extern "C" {
-extern unsigned char lbl_806D117C;
-extern unsigned char lbl_806D1193;
-extern unsigned char lbl_806D12B0;
+extern unsigned char g_noCreditAtTitle;
+extern unsigned char g_flowTitleActive;
+extern unsigned char g_playConfirmed;
 extern unsigned char lbl_806D17F0;
 extern unsigned char lbl_806D17F1;
 extern unsigned char lbl_806D17F2;
@@ -82,19 +82,19 @@ public:
 };
 
 clFlowTitle::clFlowTitle() {
-    lbl_806D1193 = 1;
+    g_flowTitleActive = 1;
     SetSyncTarget(2);
     child = (SceneChild *)clAttract_Create();
     next = -1;
     timer = 0xF;
     SetLocalPcbRole(0);
-    lbl_806D12B0 = 0;
+    g_playConfirmed = 0;
     PlayerData_ResetForFlow();
     SetCardVolumeFlagByte(0);
     lbl_806D17F0 = 0;
     lbl_806D17F1 = 0;
     lbl_806D17F2 = 0;
-    lbl_806D117C = CreditMgr_GetCreditCount(0) <= 0;
+    g_noCreditAtTitle = CreditMgr_GetCreditCount(0) <= 0;
     if (input_state()) {
         StrPcb_ResetCommands_Zero(StrPcb_GetInstance(), 1);
         StrPcb_ResetCommands_NeutralDefault(StrPcb_GetInstance());
@@ -115,7 +115,7 @@ clFlowTitle::~clFlowTitle() {
     StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
     StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
     SpriteHandle_ResetAll();
-    lbl_806D1193 = 0;
+    g_flowTitleActive = 0;
 }
 
 extern "C" int clFlowTitle_PollEntry(void *self);

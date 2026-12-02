@@ -4856,8 +4856,8 @@ extern int g_currentSceneState, g_gameMode, g_humanPlayerCount, g_kartVariant;
 extern int g_localPcbRole, g_timerModeEnabled, lbl_806CF110, lbl_806CF12C;
 extern unsigned char g_isCommHost, g_lakituStartAnimDone;
 extern signed char g_isPcbHost;
-extern unsigned char lbl_806D117C, RaceContext_InitDefaults_bss_806D1259, lbl_806D1290;
-extern unsigned char lbl_806D12B0, lbl_806D12E1, lbl_806D12E2;
+extern unsigned char g_noCreditAtTitle, RaceContext_InitDefaults_bss_806D1259, lbl_806D1290;
+extern unsigned char g_playConfirmed, lbl_806D12E1, lbl_806D12E2;
 extern unsigned char g_roundItemChoices[3], lbl_806D12E4[3];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
@@ -4920,7 +4920,7 @@ clGame::clGame() {
     g_currentSceneState = 2;
     g_isPcbHost = 0;
     g_localPcbRole = 0;
-    lbl_806D12B0 = 0;
+    g_playConfirmed = 0;
     g_kartVariant = -1;
     g_humanPlayerCount = -1;
     g_consecutiveWinsTier = 0;
@@ -4931,7 +4931,7 @@ clGame::clGame() {
     TitleTracker_GetOrCreateSingleton();
     noCredit = CreditMgr_GetCreditCount(0) <= 0;
     lbl_806D12E1 = 0;
-    lbl_806D117C = noCredit;
+    g_noCreditAtTitle = noCredit;
     lbl_806D12E2 = 0;
     lbl_806D12E4[0] = 0;
     lbl_806D12E4[1] = 0;
@@ -5006,7 +5006,7 @@ extern const float lbl_806D4798; /* 1000.0 */
 extern unsigned char g_cardUse;
 extern unsigned char lbl_806D12AE;
 extern unsigned char lbl_806D12AF;
-extern unsigned char lbl_806D12B0;
+extern unsigned char g_playConfirmed;
 extern int lbl_806D12C0;
 extern int SetCourseParams_bss_806D12D8;
 extern unsigned char lbl_806D12E4[3];
@@ -5077,7 +5077,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_isPcbHost = 0;
     g_localPcbRole = 0;
     g_consecutiveWinsTier = 0;
-    lbl_806D12B0 = 0;
+    g_playConfirmed = 0;
     SetDefaultCourseParameters();
 
     g_ccClass = 0;
