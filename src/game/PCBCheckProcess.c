@@ -10,7 +10,8 @@ typedef union PcbLinkFlags {
     struct { BITFIELDS3(unsigned short upper:6, unsigned short id:3, unsigned short lower:7) } half;
 } PcbLinkFlags;
 typedef struct PcbLinkSlot {
-    unsigned char header[0x2C];
+    struct { BITFIELDS3(unsigned char unused7:1, unsigned char team:3, unsigned char unusedLow:4) } hdr;
+    unsigned char header[0x2B];
     unsigned char samples[64][0x28];
     PcbConnection* primary;
     PcbConnection* secondary;
@@ -158,7 +159,7 @@ int PCBCheck_ProcessLinks(void)
             } else slot->timeout = 0;
         }
         if (recover == 1) {
-            if (g_localPcbRole != 0 && ((slot->header[0] >> 4) & 7) == g_localPcbRole) {
+            if (g_localPcbRole != 0 && slot->hdr.team == g_localPcbRole) {
                 PCBCheck_ResetAll(base);
                 PCBCheck_StateSet(g_pcbListener);
                 lbl_806D1191 = 1;
