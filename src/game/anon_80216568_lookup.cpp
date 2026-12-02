@@ -59,10 +59,7 @@ extern const CoinRodata CalcEarnedCoins_rodata_803C3F50;
 
 #include "game/types/RankSlot.h"
 
-typedef struct PlayerData {
-    char pad00[0x48];
-    unsigned char cleared[8][2][2];
-} PlayerData;
+#include "game/types/PlayerData.h"
 
 extern "C" {
 
