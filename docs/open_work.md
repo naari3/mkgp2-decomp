@@ -1278,6 +1278,12 @@ Tried without result this round:
   repeated load. Side effect to expect: the unit's `@N` names shift
   (tools/extab_user_renames.json), main.dol fails with identical sections
   until they are renumbered.
+  clCSScenePlayDemo fn_80164614 volatile character read (LANDED, marker
+  removed): the sequence is a local (`int sequence = VSMode_Seed...(0,
+  demoEntries[index].character, 5); RaceSlot_InitSlot(sequence, 0,
+  demoEntries[index].character, 1, 0);`). Nested, the right-to-left
+  argument order puts the slot argument's load before the inner call.
+  Rule `nested-call-arg-order-needs-result-local`.
   fn_80105CC4 `kind++; kind--`: only the order of `extsb r29` (kind) and
   `clrlwi r28` (sub) in the loop preheader differs without it. A
   `signed char` parameter is wrong (the target subtracts 3 from the raw
