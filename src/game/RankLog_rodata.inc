@@ -2042,20 +2042,4 @@ const int CheckTitle_OriginalKartCoinMilage_rodata_80326A64[13][2] = {
     { 870, 920 }
 };
 /* Read this table at runtime while keeping its original section. */
-#ifdef __MWERKS__
-__declspec(section ".rodata")
-#endif
-Int4 TitleCheck_BattleWinsMilestone_rodata_80326ACC[1] = {
-    { { 20, 15, 10, 5 } }
-};
-const int RankLog_rodata_80326ADC[10] = {
-    96, 103, 95, 97, 99, 101, 100, 98,
-    102, 104
-};
-const int TitleCheck_NewClearedRecord_Race_rodata_80326B04[8] = {
-    7, 1, 8, 2, 3, 4, 5, 6
-};
-const Vec RankLog_UpdatePerFrame_rodata_80326B24[1] = {
-    { 0.0f, 0.0f, 0.0f }
-};
 #pragma pop

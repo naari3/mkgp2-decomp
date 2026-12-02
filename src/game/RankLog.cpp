@@ -830,13 +830,11 @@ unsigned char CheckTitle_OriginalKartCoinMilage(void)
 
 unsigned char TitleCheck_BattleWinsMilestone(void)
 {
-    /* fakematch (scheduling): a non-const source keeps the first load after
-     * stack allocation. natural: initialize the four milestones locally. */
-    Int4 tbl = TitleCheck_BattleWinsMilestone_rodata_80326ACC[0];
+    int tbl[4] = {20, 15, 10, 5};
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (g_roundCount == tbl.v[i]) {
+        if (g_roundCount == tbl[i]) {
             SetTitle(i + 0x40, 0);
             return 1;
         }
@@ -1097,8 +1095,9 @@ unsigned char TitleCheck_AllRecordsCleared(void)
 
 unsigned char fn_800A7D20(void)
 {
+    static const int tierTitles[10] = {96, 103, 95, 97, 99, 101, 100, 98, 102, 104};
     if (g_consecutiveWinsTier > 0) {
-        SetTitle(RankLog_rodata_80326ADC[g_consecutiveWinsTier - 1], 0);
+        SetTitle(tierTitles[g_consecutiveWinsTier - 1], 0);
         return 1;
     }
     return 0;
@@ -1182,6 +1181,7 @@ unsigned char TitleCheck_CupCleared(void)
 
 unsigned char TitleCheck_NewClearedRecord_Race(void)
 {
+    static const int courses[8] = {7, 1, 8, 2, 3, 4, 5, 6};
     PlayerData *pd = &g_playerData;
     int base = pd->b19A == 0 ? 0 : 6;
     int j;
@@ -1244,10 +1244,10 @@ unsigned char TitleCheck_NewClearedRecord_Race(void)
             for (j = 0; j < 8; j++) {
                 cur = 0;
                 prev = 0;
-                if (fn_801D5B8C(pd, i, TitleCheck_NewClearedRecord_Race_rodata_80326B04[j], 3) == 1) {
+                if (fn_801D5B8C(pd, i, courses[j], 3) == 1) {
                     cur = 1;
                 }
-                if (fn_801D5B8C(&RankLog_bss_805D2F40, i, TitleCheck_NewClearedRecord_Race_rodata_80326B04[j], 3) == 1) {
+                if (fn_801D5B8C(&RankLog_bss_805D2F40, i, courses[j], 3) == 1) {
                     prev = 1;
                 }
                 if (cur != prev && cur >= 1) {
@@ -1264,10 +1264,10 @@ unsigned char TitleCheck_NewClearedRecord_Race(void)
             for (j = 0; j < 8; j++) {
                 cur = 0;
                 prev = 0;
-                if (fn_801D5B8C(pd, i, TitleCheck_NewClearedRecord_Race_rodata_80326B04[j], 7) == 1) {
+                if (fn_801D5B8C(pd, i, courses[j], 7) == 1) {
                     cur = 1;
                 }
-                if (fn_801D5B8C(&RankLog_bss_805D2F40, i, TitleCheck_NewClearedRecord_Race_rodata_80326B04[j], 7) == 1) {
+                if (fn_801D5B8C(&RankLog_bss_805D2F40, i, courses[j], 7) == 1) {
                     prev = 1;
                 }
                 if (cur != prev && cur >= 1) {
@@ -1280,10 +1280,10 @@ unsigned char TitleCheck_NewClearedRecord_Race(void)
     for (j = 0; j < 8; j++) {
         cur = 0;
         prev = 0;
-        if (fn_801D59F8(pd, TitleCheck_NewClearedRecord_Race_rodata_80326B04[j], 0) == 1) {
+        if (fn_801D59F8(pd, courses[j], 0) == 1) {
             cur = 1;
         }
-        if (fn_801D59F8(&RankLog_bss_805D2F40, TitleCheck_NewClearedRecord_Race_rodata_80326B04[j], 0) == 1) {
+        if (fn_801D59F8(&RankLog_bss_805D2F40, courses[j], 0) == 1) {
             prev = 1;
         }
         if (cur != prev && cur >= 1) {
@@ -1294,10 +1294,10 @@ unsigned char TitleCheck_NewClearedRecord_Race(void)
     for (j = 0; j < 8; j++) {
         cur = 0;
         prev = 0;
-        if (fn_801D59F8(pd, TitleCheck_NewClearedRecord_Race_rodata_80326B04[j], 1) == 1) {
+        if (fn_801D59F8(pd, courses[j], 1) == 1) {
             cur = 1;
         }
-        if (fn_801D59F8(&RankLog_bss_805D2F40, TitleCheck_NewClearedRecord_Race_rodata_80326B04[j], 1) == 1) {
+        if (fn_801D59F8(&RankLog_bss_805D2F40, courses[j], 1) == 1) {
             prev = 1;
         }
         if (cur != prev && cur >= 1) {
@@ -2089,7 +2089,7 @@ void RankLog_UpdatePerFrame(void)
     air = CarObject_GetRenderObj(car)->airState;
     section = CarObject_GetRenderObj(car)->coins;
     float *m = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car));
-    Vec pos = RankLog_UpdatePerFrame_rodata_80326B24[0];
+    Vec pos = {0.0f, 0.0f, 0.0f};
     pos.x = m[3];
     pos.y = m[7];
     pos.z = m[11];
