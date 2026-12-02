@@ -373,6 +373,12 @@ Tried without result this round:
 - clDNStartDino SetEmberPosition volatile reference: the three one-line
   sums through a `const Vec3f &`, or the current order without the
   velocity locals: both differ.
+- ClSound_InitSoundSystem: removed (9f267dc62); the DVD read written as in
+  CollisionFile_Load matches. clMrrDisp2's sibling (`value`/`offset` named
+  locals): `x += 46.0f`, `x = x + 46.0f`, folding into `261 * ratio + 46`:
+  all differ (also in .sdata2 order).
+- #align4 sweep: clMrrDisp2, clCSSceneTest and the EffectSteeringCtor block
+  were not needed (removed, c2f10c37c); the other 14 are.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
