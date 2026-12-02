@@ -213,7 +213,6 @@ inline void CoinPopupDetail::SetRect(float x0, float y0, float x1, float y1) {
 }
 
 
-template <> VHolder<Panel>::~VHolder() throw();
 
 struct clRsContinueTaskBT : clMnCardT0Interface {
     float timeLeft;
@@ -242,8 +241,6 @@ struct clRsContinueTaskBT : clMnCardT0Interface {
 };
 
 /* Deferred generation: definitions in reverse target order. */
-/* fakematch: explicit specialization places the existing holder dtor at the TU tail. */
-template <> VHolder<Panel>::~VHolder() throw() { delete p; }
 
 clRsContinueTaskBT::clRsContinueTaskBT(int id)
     : clMnCardT0Interface(id), field2C(0), coins(CreditMgr_GetCoinCount(0, -1)), noCredit(0), started(0),
