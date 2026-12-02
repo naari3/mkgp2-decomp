@@ -11933,8 +11933,10 @@
   },
   "src/game/auto_800A8F4C_block.c": {
     "__dt__12WarpZoneListFv": "dtor_800AA69C",
-    "__ct__14WarpDashMgrObjFiUcUcUc": "WarpDashMgr_Init",
-    "__ct__11WarpZoneObjFP8WarpNode": "WarpZone_CalcEdgeVectors",
+    "__ct__11WarpDashMgrFiUcUcUc": "WarpDashMgr_Init",
+    "__ct__8WarpZoneFP8WarpNode": "WarpZone_CalcEdgeVectors",
+    "__dt__8WarpZoneFv": "dtor_800A9CC8",
+    "__dt__11WarpZoneSetFv": "dtor_800A9D2C",
     "__ct__11WarpEdgeVecFv": "fn_8007C5DC",
     "__dt__11WarpEdgeVecFv": "dtor_80036E40"
   },
