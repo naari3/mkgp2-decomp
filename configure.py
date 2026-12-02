@@ -2012,7 +2012,7 @@ config.libs = [
             Object(Matching, "game/fn_801D8AB4.cpp", extab_padding=b"", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "game/fn_801F9CA8.cpp", extab_padding=b"", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "game/fn_801CDDC4.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,noauto"]),
-            MslObject(Matching, "game/clFlowGpPlease.cpp", extab_padding=b"", mw_version="GC/2.6", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,noauto", *cflags_msl_cpp]),
+            MslObject(Matching, "game/clFlowGpPlease.cpp", extab_padding=b"", mw_version="GC/2.6", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,noauto", "-sym on", *cflags_msl_cpp]),
             Object(Matching, "game/fn_801D898C.c"),
             MslObject(Matching, "game/clEnemyHitPosture.cpp", extab_padding=b"\x02\x55" * 40, extra_cflags=["-use_lmw_stmw on", "-rostr", "-RTTI on", "-inline deferred", *cflags_msl_cpp], mw_version="GC/2.6"),
             MslObject(Matching, "game/clFlowCard.cpp", extab_padding=b"\xC7\x02" * 6, extra_cflags=["-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,noauto", *cflags_msl_cpp], mw_version="GC/2.6"),

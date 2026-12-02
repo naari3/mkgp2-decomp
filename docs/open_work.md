@@ -751,6 +751,12 @@ Tried without result this round:
     extab from `#pragma exceptions on` (manual entries removed); the only
     reason for the order entry left is the asm Tornado_FlightTick, whose
     hand-written entry is merged after the compiler's.
+  - clTimeupDisp (12-02): with -sym on, Add/KillAll defined in
+    clCTaskManager.h and clTimeupTime in its own header with an inline
+    destructor, extab and .text match with no text_order entry, but the
+    class data order changes (the key function moves from ~clTimeupTime to
+    Finish, one function earlier). It needs ~clTimeupTime out of line (the
+    key function) yet in a header section after clCTaskManager.h's.
   - clGame (12-02): KartDriverArray_StaticCtor is a real __sinit (a global
     `struct KartDriverArray { char data[0x5E00]; KartDriverArray();
     ~KartDriverArray(); }` with -sym on; renames __sinit_clGame_c,

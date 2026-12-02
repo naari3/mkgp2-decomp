@@ -183,20 +183,6 @@
     "fn_80224E20",
     "fn_80224EBC"
   ],
-  "src/game/clFlowGpPlease.cpp": [
-    "fn_801CCAAC",
-    "fn_801CCD14",
-    "fn_801CCDA4",
-    "fn_801CCF2C",
-    "clFlowGpPlease_Init",
-    "fn_801CDA40",
-    "fn_801CDA7C",
-    "fn_801CDA8C",
-    "fn_801CDB00",
-    "dtor_801CDBB8",
-    "dtor_801CDC68",
-    "fn_801CDCE0"
-  ],
   "src/game/CGameCoin_8012BF5C.cpp": [
     "fn_8012BF5C",
     "CGameCoin_Draw",

@@ -1418,6 +1418,14 @@ GC/2.6 (checked by switching their `mw_version`), so one compiler is fine.
   `GpNodeList::iterator it = list.begin(); TickNodes(it, list.end());`.
   The constructor needs `#pragma use_lmw_stmw on`, clFilterNode::Draw packs
   the colour through an inline function with `unsigned char` parameters.
+- text_order removed (2026-12-02): with `-sym on` the inline functions land
+  naturally once the classes live in three headers whose sections are
+  created in the target's order: `game/FlowGpPleaseNodes.h` (GpTween ctor,
+  clFilterNode dtor and Draw; created when the GpTween ctor is generated
+  for the constructor), `game/FlowGpPleasePayload.h` (~GpPayloadHolder),
+  then `<list>` (the list dtor), then `game/FlowGpPleaseItemInfo.h`
+  (~clItemInfoNode). clItemInfoNode::Draw is an `inline` defined in the
+  .cpp so it stays in the main file's section, right after Init.
   The extab came out right with no declaration.
 
 ### clInputJAMMA (GC/1.3.2, 2026-12-01, lane 2)
