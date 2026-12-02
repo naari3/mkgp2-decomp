@@ -1,10 +1,10 @@
-#include "game/Scene_8015BF18_private.h"
+#include "game/clCSSceneEnding_private.h"
 #include "game/resultscene_private.h"
 extern "C" {
 extern PlayerData g_playerData;
 extern int g_characterId; /* g_ccClass: PlayerDataProgressPrivate.h */
 extern const float lbl_806D866C,lbl_806D8670,lbl_806D8674,lbl_806D8678,lbl_806D867C,lbl_806D8680;
-extern int Scene_8015BF18_rodata_80368C84[];
+extern int EndingIntroSpriteIds[];
 unsigned char IsCardValid(); unsigned char PlayerData_AllCupsCleared3rd(PlayerData *,int);
 void SoundMgr_Play(int); void SpriteHandle_ResetAll(); void clCSPartsPlatform_Spawn(void *,int,int);
 void GXDrawDone();
@@ -28,7 +28,7 @@ inline ResultIntro::ResultIntro(int i) {
     env=new ResultEnvironment;
     model=new ResultInnerModel(0);
     clCSPartsPlatform_Spawn(model,0,g_characterId);
-    sprite=new ResultPopupSprite(Scene_8015BF18_rodata_80368C84[i],1,0);
+    sprite=new ResultPopupSprite(EndingIntroSpriteIds[i],1,0);
     inner.mode=2; inner.SetSize(lbl_806D867C,lbl_806D8680);
     inner.Show(lbl_806D866C,lbl_806D8670,lbl_806D8674); inner.SetColor(0);
     fade.mode=2; fade.SetSize(lbl_806D867C,lbl_806D8680);

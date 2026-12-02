@@ -6177,7 +6177,7 @@
     "extabindex_fn_8014DD80": "@eti_8002558C",
     "__ct__16SceneCacheNormalFPCci": "clNormal3D_Construct",
     "__ct__15SceneCacheModelFPCci": "SceneModel_Init",
-    "insert__14SceneCacheListFRC14SceneCacheIterRC15SceneCacheEntry": "fn_80157A68",
+    "insert__14SceneCacheListFRC14SceneCacheIterRC15SceneCacheEntry": "ObjList_Insert",
     "extab_fn_8014E04C": "@etb_8000E8CC",
     "extabindex_fn_8014E04C": "@eti_800255B0",
     "__ct__10RaceCameraFfifiPv": "Camera_Create",
@@ -6186,9 +6186,9 @@
     "__ct__16RaceInputManagerFv": "InputManager_Init",
     "__ct__18clItemBoxResponderFPf": "clItemBoxResponder_Ctor",
     "__ct__7DemoCamFPv": "fn_80173DB4",
-    "__ct__10SceneListAFv": "fn_80157B20",
+    "__ct__10SceneListAFv": "ObjList_Init",
     "__dt__10SceneListAFv": "dtor_801578C8",
-    "__ct__8SprListCFv": "fn_80157D18",
+    "__ct__8SprListCFv": "CacheList_Init",
     "__dt__8SprListCFv": "dtor_80157850",
     "__ct__9LayerListFv": "fn_80157820",
     "__dt__9LayerListFv": "LayerList_dtor",
@@ -6343,7 +6343,7 @@
     "@758": "@etb_8000E1E0",
     "@759": "@eti_800253D0"
   },
-  "src/game/SceneList_80157940.cpp": {
+  "src/game/SceneLists.cpp": {
     "extab_fn_80157940": "@etb_8000F0DC",
     "extabindex_fn_80157940": "@eti_800258B0",
     "extab_fn_801579F0": "@etb_8000F0E4",
@@ -9519,7 +9519,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/Scene_8015BF18.cpp": {
+  "src/game/clCSSceneEnding_Update.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__vt__10ResultPart": "__vt__Q215clCSSceneEnding15clTaskInterface",

@@ -368,8 +368,8 @@ extern void fn_80140874();
 void *SceneCache_AcquireNormal(void *spr, int phase);
 void *SceneCache_AcquireModel(void *spr, int phase);
 void *SceneCache_AcquireACamera(void *spr, int phase);
-extern void fn_80157B20();
-extern void fn_80157D18();
+extern void ObjList_Init();
+extern void CacheList_Init();
 extern unsigned char Backup_IsCardRwAvailable(void);
 int Backup_GetRegion(void);
 extern void __ct__11clLensFlareFPCcP8HSD_JObjff();
@@ -715,8 +715,8 @@ extern unsigned int lbl_806D8244;
 extern void fn_801F6790(void *p);
 void ConfettiField_dtor(void *p, int flag);
 extern void __destroy_arr(void *, void *, unsigned long, unsigned long);
-void fn_80157940(struct LIter *ret, void *list, struct LIter *b, struct LIter *e);
-void fn_80157B38(struct LIter *ret, void *list, struct LIter *b, struct LIter *e);
+void ObjList_EraseRange(struct LIter *ret, void *list, struct LIter *b, struct LIter *e);
+void CacheList_EraseRange(struct LIter *ret, void *list, struct LIter *b, struct LIter *e);
 void ItemEffectBus_ApplyItemEventClear(void *bus, int item);
 void ItemEffectBus_ApplyItemEventSet(void *bus, int item, int a);
 void TornadoEffect_ApplyItemVisual_Primary(void *e, int item);
@@ -746,7 +746,7 @@ extern unsigned int lbl_806D828C;
 extern unsigned int lbl_806D8290;
 float LookupCos(float a);
 float LookupSin(float a);
-void fn_80157C60(void *ret, void *list, void *pos, const void *val);
+void CacheList_Insert(void *ret, void *list, void *pos, const void *val);
 void fn_80157DE0(void *ret, void *list, void *pos, const void *val);
 void SpriteTex_SetRect(void *d, void *name, int a, int b);
 void SpriteParams_SetPos(void *d, int a, int b);
@@ -976,14 +976,14 @@ public:
 };
 
 struct SetSubList;
-extern "C" SetLIter fn_80157D30(SetSubList *l, SetLIter b, SetLIter e);
+extern "C" SetLIter SetSubList_EraseRange(SetSubList *l, SetLIter b, SetLIter e);
 
 struct SetSubList {
     unsigned int size;
     SetLLink anchor;
     SetLNode *begin() { return anchor.next; }
     SetLNode *end() { return (SetLNode *)&anchor; }
-    void clear() { fn_80157D30(this, begin(), end()); }
+    void clear() { SetSubList_EraseRange(this, begin(), end()); }
 };
 
 extern "C" void GX_EndDraw(int a);
@@ -1363,8 +1363,8 @@ extern void __construct_array();
 extern void clItemBoxResponder_Ctor();
 extern void clNormal3D_Construct();
 void clNormal3D_SetScale(void *o, float x, int a, float y, float z, float w);
-extern void fn_80157B20();
-extern void fn_80157D18();
+extern void ObjList_Init();
+extern void CacheList_Init();
 extern void fn_80173DB4();
 extern void fn_801F7D50();
 extern unsigned int g_kartStartSlot;
@@ -1545,7 +1545,7 @@ static inline void SprCache_Insert(SprList *l, SprCacheVal *v) {
     SprIter ret;
     SprIter pos;
     pos.n = &l->end;
-    fn_80157C60(&ret, l, &pos, v);
+    CacheList_Insert(&ret, l, &pos, v);
 }
 
 static inline void *SprCache_Get(SprList *cache, unsigned int key) {
@@ -2488,8 +2488,8 @@ struct ObjListSetFull {
     SetSubList sub[2];
 };
 
-extern "C" void fn_801579F0(LIter *ret, void *list, LIter *pos);
-extern "C" void fn_80157BE8(void *ret, void *list, void *pos);
+extern "C" void ObjList_Erase(LIter *ret, void *list, LIter *pos);
+extern "C" void CacheList_Erase(void *ret, void *list, void *pos);
 extern "C" void fn_801F7CD8(void *obj, int flag);
 
 static inline void ModelsDtor1(ListHead *l) {
@@ -2500,7 +2500,7 @@ static inline void ModelsDtor1(ListHead *l) {
         LNode **a = &l->f4;
         e.n = (LNode *)a;
         b.n = a[1];
-        fn_80157B38(&r, l, &b, &e);
+        CacheList_EraseRange(&r, l, &b, &e);
     }
 }
 static inline void ModelsDtor2(ListHead *l) { if (l != 0) ModelsDtor1(l); }
@@ -2512,7 +2512,7 @@ static inline void ObjsDtor1(ListHead *l) {
         LIter e;
         e.n = (LNode *)&l->f4;
         b.n = l->head;
-        fn_80157940(&r, l, &b, &e);
+        ObjList_EraseRange(&r, l, &b, &e);
     }
 }
 static inline void ObjsDtor2(ListHead *l) { if (l != 0) ObjsDtor1(l); }
@@ -2602,7 +2602,7 @@ static inline void SprScene_Sweep(clCSPartsSales *self, SprNodeBase *&e) {
                     fn_801F7CD8(((SprNode *)n2)->res, 1);
                 }
                 pos.n = n2;
-                fn_80157BE8(&ret, &spr->cache, &pos);
+                CacheList_Erase(&ret, &spr->cache, &pos);
                 n2 = ret.n;
                 continue;
             }
@@ -2764,7 +2764,7 @@ extern "C" ListHead *dtor_801578C8(ListHead *self, short flag) {
                 LIter r;
                 e.n = (LNode *)&self->f4;
                 b.n = self->head;
-                fn_80157940(&r, self, &b, &e);
+                ObjList_EraseRange(&r, self, &b, &e);
             }
         }
         if (flag > 0) {
@@ -2784,7 +2784,7 @@ extern "C" ListHead *dtor_80157850(ListHead *self, short flag) {
                 LIter r;
                 e.n = (LNode *)&self->f4;
                 b.n = self->head;
-                fn_80157B38(&r, self, &b, &e);
+                CacheList_EraseRange(&r, self, &b, &e);
             }
         }
         if (flag > 0) {
@@ -3225,7 +3225,7 @@ inline void clCSPartsExplain::Update() {
                         fn_801F7CD8(((SprNode *)n2)->res, 1);
                     }
                     pos.n = n2;
-                    fn_80157BE8(&ret, &spr->cache, &pos);
+                    CacheList_Erase(&ret, &spr->cache, &pos);
                     n2 = ret.n;
                     continue;
                 }
@@ -3605,7 +3605,7 @@ extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag)
                 LIter p;
                 LIter r;
                 p.n = o->models.head;
-                fn_80157BE8(&r, &o->models, &p);
+                CacheList_Erase(&r, &o->models, &p);
             }
         }
         while ((unsigned int)o->objs.count != 0) {
@@ -3634,7 +3634,7 @@ extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag)
                 LIter p;
                 LIter r;
                 p.n = o->objs.head;
-                fn_801579F0(&r, &o->objs, &p);
+                ObjList_Erase(&r, &o->objs, &p);
             }
         }
         __destroy_arr(o->sub, (void *)LayerList_dtor, 0xc, 2);
@@ -5598,7 +5598,7 @@ extern "C" List *LayerList_dtor(List *self, short flag)
                 ListIter e, f, r;
                 e.n = &self->head;
                 f.n = self->head.next;
-                ((void (*)(ListIter *, List *, ListIter *, ListIter *))fn_80157D30)(&r, self, &f, &e);
+                ((void (*)(ListIter *, List *, ListIter *, ListIter *))SetSubList_EraseRange)(&r, self, &f, &e);
             }
         }
         if (flag > 0) {

@@ -145,8 +145,8 @@ generated wrappers themselves.
 ### Still open
 
 - Seven calls pass an explicit result pointer to a definition that returns a
-  small class by value (`fn_80157940`, `fn_80157B38`, `fn_80157C60`,
-  `fn_80157D30`, `fn_80157DE0` from `Scene_8014E0C4.cpp`; `fn_80247C3C` from
+  small class by value (`ObjList_EraseRange`, `CacheList_EraseRange`, `CacheList_Insert`,
+  `SetSubList_EraseRange`, `fn_80157DE0` from `Scene_8014E0C4.cpp`; `fn_80247C3C` from
   `RaceDigitLap.cpp`). The classes have user-written copy operations, so
   Itanium-style ABIs pass and return them by address like MWCC does; the only
   difference is 32-bit x86, where a struct-returning callee pops the result
@@ -438,7 +438,7 @@ everything the callee takes. What it still prints:
 
 - `ItemEffectDamp_TryArm`: its one caller casts to the five-parameter type;
   the virtual `Reset()` inside is declared without parameters.
-- `fn_80157C60`, `fn_80157DE0`, `fn_80247C3C`: the fourth argument in the C
+- `CacheList_Insert`, `fn_80157DE0`, `fn_80247C3C`: the fourth argument in the C
   prototypes is the hidden pointer for the returned struct, not a forwarded
   argument.
 
@@ -456,7 +456,7 @@ values written as numbers of that type (MWCC output unchanged):
 - twelve float-and-count records in autodata/rodata_80355078.c
   (`lbl_803551C8`.., `NokoNokoChallenge_GetCoinDivisor_rodata_80355630`..):
   `Rodata80355078_FloatInt`; two five-word records there: `Rodata80355078_Row5`.
-- `Scene_8015BF18_rodata_80368C84`: `const int[6]`.
+- `EndingIntroSpriteIds`: `const int[6]`.
 
 `python3 tools/port_abi/data_width.py --content` finds them: definitions with a
 1- or 2-byte element whose `extern` declarations or pointer casts elsewhere
@@ -507,7 +507,7 @@ applied to a function name, and prototypes (also `name_pN`), with the
 definition, parameter by parameter. State on 2026-11-10: 369 places, 43
 functions.
 
-- One cast: Scene_8014E0C4.cpp calls `fn_80157D30` (returns `ListPos`, takes
+- One cast: Scene_8014E0C4.cpp calls `SetSubList_EraseRange` (returns `ListPos`, takes
   two `ListPos` by value) as `(ListIter *ret, List *, ListIter *, ListIter *)`.
 - 316 prototypes of 38 functions pass a `Vec3`-like struct by value where the
   definition takes a pointer (`Mtx44_TransformVec3`, `ItemObject_GetGroundTypeAt`,

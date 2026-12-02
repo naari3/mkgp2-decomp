@@ -1,5 +1,5 @@
-#ifndef SCENE_8015BF18_PRIVATE_H
-#define SCENE_8015BF18_PRIVATE_H
+#ifndef CLCSSCENEENDING_PRIVATE_H
+#define CLCSSCENEENDING_PRIVATE_H
 #include "game/FlowScene.h"
 #include "game/PlayerDataProgressPrivate.h"
 struct ResultPart {

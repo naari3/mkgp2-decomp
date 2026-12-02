@@ -111,7 +111,7 @@ extern const char lbl_80368C40[];
 extern const char lbl_80368C50[];
 extern const char lbl_80368C60[];
 extern const char lbl_80368C74[];
-extern const int Scene_8015BF18_rodata_80368C84[6];
+extern const int EndingIntroSpriteIds[6];
 extern const char lbl_80368C9C[];
 extern const char lbl_80368CAC[];
 extern const char lbl_80368CC0[];

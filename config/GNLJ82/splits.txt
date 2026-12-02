@@ -5616,7 +5616,7 @@ game/clCSSceneAttract.cpp:
 	.data       start:0x8048F178 end:0x80490030
 	.sdata      start:0x806CF828 end:0x806CF8B8
 
-game/SceneList_80157940.cpp:
+game/SceneLists.cpp:
 	extab       start:0x8000F0DC end:0x8000F114
 	extabindex  start:0x800258B0 end:0x80025904
 	.text       start:0x80157940 end:0x80157DE0
@@ -5655,7 +5655,7 @@ game/clCSSceneEnding_Draw.cpp:
 	extabindex  start:0x800259F4 end:0x80025A00
 	.text       start:0x8015BED4 end:0x8015BF18
 
-game/Scene_8015BF18.cpp:
+game/clCSSceneEnding_Update.cpp:
 	extab       start:0x8000F2F8 end:0x8000F45C
 	extabindex  start:0x80025A00 end:0x80025A0C
 	.text       start:0x8015BF18 end:0x8015C41C

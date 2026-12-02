@@ -9,8 +9,8 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +++ b/src/game/Scene_8014E0C4.cpp
 @@ -718,13 +718,13 @@
  extern void __destroy_arr(void *, void *, unsigned long, unsigned long);
- void fn_80157940(struct LIter *ret, void *list, struct LIter *b, struct LIter *e);
- void fn_80157B38(struct LIter *ret, void *list, struct LIter *b, struct LIter *e);
+ void ObjList_EraseRange(struct LIter *ret, void *list, struct LIter *b, struct LIter *e);
+ void CacheList_EraseRange(struct LIter *ret, void *list, struct LIter *b, struct LIter *e);
 -extern void ItemEffectBus_ApplyItemEventClear();
 -extern void ItemEffectBus_ApplyItemEventSet();
 -extern void TornadoEffect_ApplyItemVisual_Primary();
@@ -991,7 +991,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    addi r3, r1, 0x10
 -    addi r4, r28, 0xc
 -    addi r5, r1, 0x14
--    bl fn_80157BE8
+-    bl CacheList_Erase
 -    lwz r31, 0x10(r1)
 -    b fn_80154304_L_80154F28
 -    fn_80154304_L_80154F24:
@@ -1326,7 +1326,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +                        fn_801F7CD8(((SprNode *)n2)->res, 1);
 +                    }
 +                    pos.n = n2;
-+                    fn_80157BE8(&ret, &spr->cache, &pos);
++                    CacheList_Erase(&ret, &spr->cache, &pos);
 +                    n2 = ret.n;
 +                    continue;
 +                }

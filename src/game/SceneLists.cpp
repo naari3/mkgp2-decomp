@@ -1,5 +1,6 @@
 /*
- * 0x80157940..0x8015A6E4: list helpers and the scene updates that use them.
+ * 0x80157940..0x80157DE0: std::list helpers (erase range, erase, insert, init)
+ * for the object, cache and set lists of the attract / card browse scenes.
  */
 #include "game/types/size_t.h"
 #pragma cplusplus on
@@ -205,15 +206,15 @@ extern unsigned int lbl_806D8564;
 extern unsigned int lbl_806D8568;
 extern unsigned int lbl_806D856C;
 extern unsigned int lbl_806D8570;
-ListPos fn_80157940(List *l, ListPos first, ListPos last);
-void fn_801579F0(ListIter *ret, List *l, ListIter *it);
-ListPos fn_80157A68(List *l, const ListPos &pos, const ListValue &value);
-void fn_80157B20(List *l);
-ListPos fn_80157B38(List *l, ListPos first, ListPos last);
-void fn_80157BE8(ListIter *ret, List *l, ListIter *it);
-ListPos fn_80157C60(List *l, const ListPos &pos, const ListValue &value);
-void fn_80157D18(List *l);
-ListPos fn_80157D30(List *l, ListPos first, ListPos last);
+ListPos ObjList_EraseRange(List *l, ListPos first, ListPos last);
+void ObjList_Erase(ListIter *ret, List *l, ListIter *it);
+ListPos ObjList_Insert(List *l, const ListPos &pos, const ListValue &value);
+void ObjList_Init(List *l);
+ListPos CacheList_EraseRange(List *l, ListPos first, ListPos last);
+void CacheList_Erase(ListIter *ret, List *l, ListIter *it);
+ListPos CacheList_Insert(List *l, const ListPos &pos, const ListValue &value);
+void CacheList_Init(List *l);
+ListPos SetSubList_EraseRange(List *l, ListPos first, ListPos last);
 void fn_80157DE0(void);
 void fn_80157EA8(List *l);
 DataBuf *dtor_80157EC0(DataBuf *self, short flag);
@@ -254,7 +255,7 @@ static inline InputState *input_state(void)
 
 
 
-extern "C" ListPos fn_80157940(List *l, ListPos first, ListPos last)
+extern "C" ListPos ObjList_EraseRange(List *l, ListPos first, ListPos last)
 {
     if (first.n == last.n) {
         return last;
@@ -269,7 +270,7 @@ extern "C" ListPos fn_80157940(List *l, ListPos first, ListPos last)
     return last;
 }
 
-extern "C" void fn_801579F0(ListIter *ret, List *l, ListIter *it)
+extern "C" void ObjList_Erase(ListIter *ret, List *l, ListIter *it)
 {
     ListNode *p = it->n;
     ListNode *next = p->next;
@@ -284,14 +285,14 @@ extern "C" void fn_801579F0(ListIter *ret, List *l, ListIter *it)
     ret->n = r;
 }
 
-extern "C" ListPos fn_80157A68(List *l, const ListPos &pos, const ListValue &value)
+extern "C" ListPos ObjList_Insert(List *l, const ListPos &pos, const ListValue &value)
 {
     ListNodeGuard guard(&l->head.prev, (ListValueNode *)Alloc(sizeof(ListValueNode)));
     new (&guard.node->value) ListValue(value);
     return InsertNode(l, pos.n, guard.Release());
 }
 
-extern "C" void fn_80157B20(List *l)
+extern "C" void ObjList_Init(List *l)
 {
     ListNode *h = &l->head;
     l->size = 0;
@@ -299,7 +300,7 @@ extern "C" void fn_80157B20(List *l)
     h->prev = h;
 }
 
-extern "C" ListPos fn_80157B38(List *l, ListPos first, ListPos last)
+extern "C" ListPos CacheList_EraseRange(List *l, ListPos first, ListPos last)
 {
     if (first.n == last.n) {
         return last;
@@ -314,7 +315,7 @@ extern "C" ListPos fn_80157B38(List *l, ListPos first, ListPos last)
     return last;
 }
 
-extern "C" void fn_80157BE8(ListIter *ret, List *l, ListIter *it)
+extern "C" void CacheList_Erase(ListIter *ret, List *l, ListIter *it)
 {
     ListNode *p = it->n;
     ListNode *next = p->next;
@@ -329,14 +330,14 @@ extern "C" void fn_80157BE8(ListIter *ret, List *l, ListIter *it)
     ret->n = r;
 }
 
-extern "C" ListPos fn_80157C60(List *l, const ListPos &pos, const ListValue &value)
+extern "C" ListPos CacheList_Insert(List *l, const ListPos &pos, const ListValue &value)
 {
     ListNodeGuard guard(&l->head.prev, (ListValueNode *)Alloc(sizeof(ListValueNode)));
     new (&guard.node->value) ListValue(value);
     return InsertNode(l, pos.n, guard.Release());
 }
 
-extern "C" void fn_80157D18(List *l)
+extern "C" void CacheList_Init(List *l)
 {
     ListNode *h = &l->head;
     l->size = 0;
@@ -344,7 +345,7 @@ extern "C" void fn_80157D18(List *l)
     h->prev = h;
 }
 
-extern "C" ListPos fn_80157D30(List *l, ListPos first, ListPos last)
+extern "C" ListPos SetSubList_EraseRange(List *l, ListPos first, ListPos last)
 {
     if (first.n == last.n) {
         return last;
