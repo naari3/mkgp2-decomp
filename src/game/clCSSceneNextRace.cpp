@@ -86,7 +86,7 @@ static inline void *TitleTracker() { return SINGLETON_INSTANCE(lbl_806D10A0); }
 #define COUNT_LABEL(p, text, y) clCSPartsYNWindow_DrawText(p, 0, text, lbl_806D88D4, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, p->credits)
 #define TEXTURE(p, slot, text, x) clCSPartsYNWindow_DrawText(p, slot, text, x, lbl_806D8890, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
 
-/* Yes/no window (fn_8014640C.c, table 0x8048EFD4). Poll and SetLabels are
+/* Yes/no window (clCSPartsYNWindow.c, table 0x8048EFD4). Poll and SetLabels are
  * its last two slots, overridden by the credit panel. */
 struct clCSPartsYNWindow : clCSPartsInerface {
     clCSPartsYNWindow(int mode);

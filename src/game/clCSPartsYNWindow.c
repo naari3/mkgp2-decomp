@@ -1,5 +1,5 @@
 /*
- * 0x80146410..0x80147468: lap select controller.
+ * 0x80146410..0x80147468: clCSPartsYNWindow, the yes/no (continue) window.
  */
 #pragma cplusplus on
 #include "libc/stdarg.h"
@@ -8,7 +8,6 @@
 #include "game/types/VObjC.h"
 #include "game/types/Countdown.h"
 #include "game/types/SelSlot.h"
-#include "game/types/LapSel.h"
 #include "game/types/TripleObj.h"
 
 struct XfSlot {
@@ -27,16 +26,10 @@ struct XfSlot {
         m3 = 1.0f;
     }
 };
-struct XfPanel {
-    int ctx;
-    char pad4[0x20];
-    XfSlot slots[2];
-};
 
 /* TOP-END */
 
 class LapItem;
-class LapPanel;
 extern "C" {
 void **GetInputManager(void);
 class InputPlayer *InputMgr_GetPlayer(void **mgr, int idx);
@@ -101,17 +94,13 @@ extern unsigned int lbl_806D7C00;
 extern unsigned int lbl_806D7C04;
 extern unsigned int lbl_806D7C08;
 extern const float lbl_80362620[2][2];
-extern const float LapSelect_80146410_rodata_80362630[2][4];
+extern const float clCSPartsYNWindow_rodata_80362630[2][4];
 extern const float lbl_8048EFB8[2][2];
 void Draw2D_TextF1ScaledRGBA(int ctx, const char *fmt, ...);
 int vsprintf(char *buf, const char *fmt, va_list ap);
-int fn_80146410(LapSel *self);
-void fn_80146574(LapSel *self);
-class LapPanel;
-void Draw__17clCSPartsYNWindowFv(LapPanel *self);
-void Update__17clCSPartsYNWindowFv(LapPanel *self);
-void clCSPartsYNWindow_DrawText(XfPanel *self, int idx, const char *fmt, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, ...);
-void clCSPartsYNWindow_DrawSprite(XfPanel *self, int idx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3);
+class clCSPartsYNWindow;
+void clCSPartsYNWindow_DrawText(clCSPartsYNWindow *self, int idx, const char *fmt, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, ...);
+void clCSPartsYNWindow_DrawSprite(clCSPartsYNWindow *self, int idx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3);
 
 }
 
@@ -125,24 +114,6 @@ inline bool Countdown_Tick(Countdown *c) {
     }
     return c->state <= 0;
 }
-inline bool TickTimer(LapSel *self) {
-    if (self->timer > 0) {
-        self->timer--;
-        UiSE_CountdownTick(self->timer);
-        return 1;
-    }
-    return 0;
-}
-inline void Select(LapSel *self, int idx) {
-    if (self->mode == 1 && self->cur != idx) {
-        if (self->slots[self->cur].t >= lbl_806D7B58) {
-            self->slots[self->cur].t = lbl_806D7B5C;
-        }
-        self->cur = idx;
-        self->modeTimer = lbl_806D7B58;
-        UiSE_SelectChange();
-    }
-}
 
 
 
@@ -150,7 +121,6 @@ inline void Select(LapSel *self, int idx) {
 
 #include "game/CSParts.h"
 #include "game/types/VObj14.h"
-#include "game/types/LapCtrl.h"
 extern "C" void YnSelectSound(void *);
 extern "C" void fn_801676AC(void *, int);
 struct LapHudText { int f0, f4, f8; LapHudText(int); };
@@ -180,11 +150,29 @@ public:
     virtual bool IsReady();
     virtual void DrawExtra();
 };
+inline bool TickTimer(clCSPartsYNWindow *self) {
+    if (self->timer > 0) {
+        self->timer--;
+        UiSE_CountdownTick(self->timer);
+        return 1;
+    }
+    return 0;
+}
+inline void Select(clCSPartsYNWindow *self, int idx) {
+    if (self->mode == 1 && self->cur != idx) {
+        if (self->slots[self->cur].t >= lbl_806D7B58) {
+            self->slots[self->cur].t = lbl_806D7B5C;
+        }
+        self->cur = idx;
+        self->modeTimer = lbl_806D7B58;
+        UiSE_SelectChange();
+    }
+}
 void clCSPartsYNWindow::DrawExtra() {}
 
 bool clCSPartsYNWindow::IsReady()
 {
-    LapSel *self = (LapSel *)this;
+    clCSPartsYNWindow *self = this;
     if (!TickTimer(self)) {
         return 1;
     }
@@ -202,8 +190,8 @@ bool clCSPartsYNWindow::IsReady()
 
 void clCSPartsYNWindow::m1C()
 {
-    LapSel *self = (LapSel *)this;
-    fn_801674AC(self->p7c);
+    clCSPartsYNWindow *self = this;
+    fn_801674AC(self->text);
     if (self->cd) {
         if (Countdown_Tick(self->cd)) {
             ((VObjC *)self->cd)->v14();
@@ -223,25 +211,6 @@ public:
     virtual void v10();
     virtual void Update();
     virtual void Draw();
-};
-class LapPanel : public LapHead {
-public:
-    virtual void v8();
-    virtual void vC();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual bool IsReady();
-    virtual void DrawExtra();
-    int mode;
-    float modeTimer;
-    int cur;
-    XfSlot slots[2];
-    int timer;
-    Countdown *cd;
-    void *p7c;
-    LapItem *item;
 };
 
 inline bool Countdown_Done(Countdown *c) {
@@ -507,15 +476,15 @@ void clCSPartsYNWindow::Update()
         s->scx *= k;
         s->scy *= k;
         if (i == self->cur) {
-            s->m0 *= LapSelect_80146410_rodata_80362630[0][0];
-            s->m1 *= LapSelect_80146410_rodata_80362630[0][1];
-            s->m2 *= LapSelect_80146410_rodata_80362630[0][2];
-            s->m3 *= LapSelect_80146410_rodata_80362630[0][3];
+            s->m0 *= clCSPartsYNWindow_rodata_80362630[0][0];
+            s->m1 *= clCSPartsYNWindow_rodata_80362630[0][1];
+            s->m2 *= clCSPartsYNWindow_rodata_80362630[0][2];
+            s->m3 *= clCSPartsYNWindow_rodata_80362630[0][3];
         } else {
-            s->m0 *= LapSelect_80146410_rodata_80362630[1][0];
-            s->m1 *= LapSelect_80146410_rodata_80362630[1][1];
-            s->m2 *= LapSelect_80146410_rodata_80362630[1][2];
-            s->m3 *= LapSelect_80146410_rodata_80362630[1][3];
+            s->m0 *= clCSPartsYNWindow_rodata_80362630[1][0];
+            s->m1 *= clCSPartsYNWindow_rodata_80362630[1][1];
+            s->m2 *= clCSPartsYNWindow_rodata_80362630[1][2];
+            s->m3 *= clCSPartsYNWindow_rodata_80362630[1][3];
         }
         if (s->t >= 0.0f) {
             s->t += 1.0f;
@@ -530,7 +499,7 @@ void clCSPartsYNWindow::Update()
     }
 }
 
-extern "C" void clCSPartsYNWindow_DrawText(XfPanel *self, int idx, const char *fmt, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, ...)
+extern "C" void clCSPartsYNWindow_DrawText(clCSPartsYNWindow *self, int idx, const char *fmt, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, ...)
 {
     if (idx < 0 || idx >= 2) {
         return;
@@ -540,28 +509,23 @@ extern "C" void clCSPartsYNWindow_DrawText(XfPanel *self, int idx, const char *f
     va_start(ap, c3);
     vsprintf(buf, fmt, ap);
     va_end(ap);
-    Draw2D_TextF1ScaledRGBA(self->ctx, buf, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].m0, c1 * self->slots[idx].m1, c2 * self->slots[idx].m2, c3 * self->slots[idx].m3);
+    Draw2D_TextF1ScaledRGBA(self->obj, buf, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].m0, c1 * self->slots[idx].m1, c2 * self->slots[idx].m2, c3 * self->slots[idx].m3);
 }
 
-extern "C" void clCSPartsYNWindow_DrawSprite(XfPanel *self, int idx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3)
+extern "C" void clCSPartsYNWindow_DrawSprite(clCSPartsYNWindow *self, int idx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3)
 {
     if (idx < 0 || idx >= 2) {
         return;
     }
-    Draw2D_SpriteScaledRGBA(self->ctx, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].m0, c1 * self->slots[idx].m1, c2 * self->slots[idx].m2, c3 * self->slots[idx].m3, a, b);
+    Draw2D_SpriteScaledRGBA(self->obj, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].m0, c1 * self->slots[idx].m1, c2 * self->slots[idx].m2, c3 * self->slots[idx].m3, a, b);
 }
 
 
-typedef struct Obj {
-    unsigned char pad_0[0x20];
-    int cur;
-} Obj;
-
-extern "C" int clCSPartsYNWindow_GetCursor(Obj *obj) {
-    return obj->cur;
+extern "C" int clCSPartsYNWindow_GetCursor(clCSPartsYNWindow *self) {
+    return self->cur;
 }
 
-extern "C" int clCSPartsYNWindow_SetCursor(LapCtrl *self, int idx) {
+extern "C" int clCSPartsYNWindow_SetCursor(clCSPartsYNWindow *self, int idx) {
     if (idx < 0 || idx >= 2) {
         return 0;
     }
@@ -579,7 +543,7 @@ extern "C" int clCSPartsYNWindow_SetCursor(LapCtrl *self, int idx) {
     return 0;
 }
 
-extern "C" void clCSPartsYNWindow_StartSlotAnim(LapCtrl *self, int idx) {
+extern "C" void clCSPartsYNWindow_StartSlotAnim(clCSPartsYNWindow *self, int idx) {
     if (idx < 0 || idx >= 2) {
         return;
     }
@@ -588,20 +552,20 @@ extern "C" void clCSPartsYNWindow_StartSlotAnim(LapCtrl *self, int idx) {
     }
 }
 
-extern "C" int clCSPartsYNWindow_TickTimer(char *self) {
-    if (*(int *)(self + 0x74) > 0) {
-        *(int *)(self + 0x74) = *(int *)(self + 0x74) - 1;
-        UiSE_CountdownTick(*(int *)(self + 0x74));
+extern "C" int clCSPartsYNWindow_TickTimer(clCSPartsYNWindow *self) {
+    if (self->timer > 0) {
+        self->timer = self->timer - 1;
+        UiSE_CountdownTick(self->timer);
         return 1;
     }
     return 0;
 }
 
-extern "C" void clCSPartsYNWindow_SetTimer(char *self, int v) {
+extern "C" void clCSPartsYNWindow_SetTimer(clCSPartsYNWindow *self, int v) {
     if (v < 0) {
         return;
     }
-    *(int *)(self + 0x74) = v;
+    self->timer = v;
 }
 
 clCSPartsYNWindow::~clCSPartsYNWindow() {
