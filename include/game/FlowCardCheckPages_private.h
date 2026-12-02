@@ -28,17 +28,7 @@ struct TextMgr {
     ~TextMgr() {}
 };
 
-struct PlayerData {
-    char pad00[0xE];
-    unsigned short stamps;
-    unsigned short stamps2;
-    char pad12[0xA8-0x12];
-    unsigned char unlocked[61];
-    char padE5[0x198-0xE5];
-    signed char cardCount;
-    char pad199[4];
-    unsigned char datePage, dateMode;
-};
+#include "game/types/PlayerData.h"
 
 struct InputPlayer {
     virtual void v0();

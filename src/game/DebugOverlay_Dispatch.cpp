@@ -137,7 +137,7 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
     case 12: DebugOverlay_KartPhysicsForLocalPlayer(); break;
     case 13:
         OverlayText(1, 2, 2, lbl_806D2260);
-        OverlayText(1, 2, 3, text + 0x540, g_playerData.cardVersion);
+        OverlayText(1, 2, 3, text + 0x540, g_playerData.playsLeft);
         break;
     }
 }

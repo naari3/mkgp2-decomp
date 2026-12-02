@@ -37,10 +37,7 @@ extern int g_consecutiveWinsTier;
 extern unsigned char g_namCamFlag;
 }
 
-struct PlayerData {
-    char pad0[0x19D];
-    unsigned char b19D;
-};
+#include "game/types/PlayerData.h"
 extern "C" PlayerData g_playerData;
 
 struct ResCtrl {

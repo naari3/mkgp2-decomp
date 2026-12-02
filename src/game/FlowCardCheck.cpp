@@ -320,7 +320,7 @@ static inline void SetSpecialCharaCards(Sprite **group, int res) {
 static inline void ResolveCharaCardResource(int &res, PlayerData *pd, int id, int j) {
     res = 0x1422;
     int unlocked = fn_8023D844(id, j + 1);
-    if (pd->unlocked[unlocked] == 1) res = (short)Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(pd, unlocked), 0);
+    if (pd->unlockFlags[unlocked] == 1) res = (short)Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(pd, unlocked), 0);
 }
 
 static inline void SetCharaGroupForPlayer(Sprite ***groups, int slot, const int &which, int index, PlayerData *pd) {
@@ -335,7 +335,7 @@ static inline void SetCharaGroupForPlayer(Sprite ***groups, int slot, const int 
         }
     } else {
         int res = 0x1422;
-        if (pd->unlocked[fn_8023D844(0, 0)] == 1) res = 0x140A;
+        if (pd->unlockFlags[fn_8023D844(0, 0)] == 1) res = 0x140A;
         SetSpecialCharaCards(group, res);
     }
     SetCharaGroupFrame(group, which, index);
@@ -359,7 +359,7 @@ static inline void SetPageCharaGroup(clFlowCCCharaItem *page, int index) {
         }
     } else {
         int res = 0x1422;
-        if (pd->unlocked[fn_8023D844(0, 0)] == 1) res = 0x140A;
+        if (pd->unlockFlags[fn_8023D844(0, 0)] == 1) res = 0x140A;
         SetSpecialCharaCards(group, res);
     }
     SetCharaGroupFrame(group, page->which, index);
@@ -389,8 +389,8 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
     grp[0] = 0; grp[1] = 0; grp[2] = 0;
     grp[3] = 0; grp[4] = 0; grp[5] = 0;
     PlayerData *pd = &g_playerData;
-    datePage = pd->datePage;
-    dateMode = pd->dateMode;
+    datePage = pd->b19D;
+    dateMode = pd->b19E;
     SpriteGroup_CreateOrInit(&grp[0], kDateGrp0, 0, kDateGrpPos[0].x, kDateGrpPos[0].y);
     SpriteGroup_CreateOrInit(&grp[1], kDateGrp1, 0, kDateGrpPos[1].x, kDateGrpPos[1].y);
     if (datePage == 1) {
@@ -417,7 +417,7 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
     TexMgr_SetTexture(text[0], lbl_806DB87C);
     TexMgr_SetTexture(text[1], GetTextureByIdAndLang(0x76, -1));
     fn_801F9014(text[2], pd);
-    TexMgr_SetTexture(text[3], GetTextureByIdAndLang(0x77, -1), pd->cardCount);
+    TexMgr_SetTexture(text[3], GetTextureByIdAndLang(0x77, -1), pd->playsLeft);
     TexMgr_SetTexture(text[4], GetTextureByIdAndLang(0x78, -1), GetCoinMilage(pd));
     TexMgr_SetTexture(text[5], get_title_name_global(SINGLETON_INSTANCE(lbl_806D10A0)));
     TexMgr_SetTexture(text[6], GetTextureByIdAndLang(0x79, -1));
@@ -440,8 +440,8 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
 
 clFlowCCDate::~clFlowCCDate() {
     PlayerData *pd = &g_playerData;
-    pd->datePage = datePage;
-    pd->dateMode = dateMode;
+    pd->b19D = datePage;
+    pd->b19E = dateMode;
     for (int i = 0; i < 12; i++) {
         if (i < 6) fn_801F9518(text[i]);
         else fn_801F95A0(text[i]);
@@ -582,7 +582,7 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
         for (int col = 0; col < 12; col++) {
             int i = row * 12 + col;
             int res = 0x1422;
-            if (pd->unlocked[kCards[row][col]] == 1) res = Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(pd, kCards[row][col]), 0);
+            if (pd->unlockFlags[kCards[row][col]] == 1) res = Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(pd, kCards[row][col]), 0);
             fn_80121E10(&cards[i]);
             cards[i].resId = res;
             float y;
@@ -611,7 +611,7 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
     TexMgr_SetTexture(text[2], GetTextureByIdAndLang(0x79, -1));
     int count = 0;
     for (int row = 0; row < 5; row++) {
-        for (int col = 0; col < 12; col++) if (pd->unlocked[kCards[row][col]] == 1) ++count;
+        for (int col = 0; col < 12; col++) if (pd->unlockFlags[kCards[row][col]] == 1) ++count;
     }
     TexMgr_SetTexture(text[3], GetTextureByIdAndLang(0x7F, -1), count, 60);
     TexMgr_SetTexture(text[4], lbl_806DB82C);
@@ -730,7 +730,7 @@ void clFlowCCItem::Select(int delta) {
             if (cursorColumn > 11) { cursorColumn = 0; ++cursorRow; }
             if (cursorRow < 0) cursorRow = 4;
             if (cursorRow > 4) cursorRow = 0;
-        } while (pd->unlocked[kCards[cursorRow][cursorColumn]] != 1);
+        } while (pd->unlockFlags[kCards[cursorRow][cursorColumn]] != 1);
         int item = PlayerData_ResolveUnlockedIdByIndex(pd, kCards[cursorRow][cursorColumn]);
         int res = (short)Item_GetDescriptorField0(item, 0);
         SpriteAnimParamBlock_SetAnimParamCached(grp[4], resId, res);
@@ -816,10 +816,10 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
     TexMgr_SetTexture(text[2], GetTextureByIdAndLang(0x79, -1));
     for (int group = 0; group < 13; group++) {
         if (group != 1 && group != 9) {
-            for (int j = 0; j < 5; j++) if (pd->unlocked[fn_8023D844(group, j + 1)] == 1) ++unlockedCount;
+            for (int j = 0; j < 5; j++) if (pd->unlockFlags[fn_8023D844(group, j + 1)] == 1) ++unlockedCount;
         }
     }
-    if (pd->unlocked[fn_8023D844(0, 0)] == 1) ++unlockedCount;
+    if (pd->unlockFlags[fn_8023D844(0, 0)] == 1) ++unlockedCount;
     TexMgr_SetTexture(text[3], GetTextureByIdAndLang(0x7F, -1), unlockedCount, 56);
     TexMgr_SetTexture(text[4], lbl_806DB82C);
     TexMgr_SetTexture(text[5], lbl_806DB82C);
@@ -936,9 +936,9 @@ void clFlowCCCharaItem::Select(int delta) {
             if (cursorGroup < 0) cursorGroup = 5;
             int id = kCharaGroups[which][cursorGroup];
             if (id == -1) {
-                if (cursorSlot == 0 && pd->unlocked[60] == 1) { special = 1; break; }
+                if (cursorSlot == 0 && pd->unlockFlags[60] == 1) { special = 1; break; }
             } else {
-                if (!(id == -1 && cursorSlot >= 1) && pd->unlocked[fn_8023D844(id, cursorSlot + 1)] == 1) break;
+                if (!(id == -1 && cursorSlot >= 1) && pd->unlockFlags[fn_8023D844(id, cursorSlot + 1)] == 1) break;
             }
         }
         if (oldGroup == cursorGroup && oldSlot == cursorSlot) return;
@@ -1195,11 +1195,11 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x159C, 0x1ED1);
     SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x159B, 0x1ECF);
     short d;
-    d = pd->stamps < 100 ? 0x1ECD : pd->stamps / 100 % 10 + 0x159B;
+    d = pd->wins < 100 ? 0x1ECD : pd->wins / 100 % 10 + 0x159B;
     SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x1ED3, d);
-    d = pd->stamps < 10 ? 0x1ECD : pd->stamps / 10 % 10 + 0x159B;
+    d = pd->wins < 10 ? 0x1ECD : pd->wins / 10 % 10 + 0x159B;
     SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x1ED1, d);
-    SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x1ECF, pd->stamps % 10 + 0x159B);
+    SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x1ECF, pd->wins % 10 + 0x159B);
     SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x15B0, 0x1ECD);
     SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x15A8, 0x1ECD);
     SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x15A7, 0x1ECD);
@@ -1217,9 +1217,9 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     TexMgr_SetTexture(text[0], lbl_806DB7F8);
     TexMgr_SetTexture(text[1], GetTextureByIdAndLang(0x82, -1));
     TexMgr_SetTexture(text[2], GetTextureByIdAndLang(0x83, -1));
-    TexMgr_SetTexture(text[3], GetTextureByIdAndLang(0x84, -1), pd->stamps + pd->stamps2);
+    TexMgr_SetTexture(text[3], GetTextureByIdAndLang(0x84, -1), pd->wins + pd->losses);
     TexMgr_SetTexture(text[4], GetTextureByIdAndLang(0x85, -1));
-    TexMgr_SetTexture(text[5], GetTextureByIdAndLang(0x86, -1), pd->stamps);
+    TexMgr_SetTexture(text[5], GetTextureByIdAndLang(0x86, -1), pd->wins);
     TexMgr_SetTexture(text[6], GetTextureByIdAndLang(0x79, -1));
     text[0]->scale = -6.0f;
     text[6]->scale = -1.0f;
@@ -1331,7 +1331,7 @@ void clFlowCCBattle::Draw() {
         x = 34.0f;
         for (int col = 0; col < 20; col++) {
             int idx = row * 20 + col;
-            if (g_playerData.stamps <= idx) {
+            if (g_playerData.wins <= idx) {
                 return;
             }
             Sprite *s = *grp[2];

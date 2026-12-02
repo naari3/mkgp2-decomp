@@ -1048,7 +1048,7 @@ static inline void CardSM_SaveWrittenPlayer(CardBackupSnapshot *backup, PlayerDa
 {
     player->b1A0 = 0;
     player->b199 = 0;
-    player->cardVersion = 50;
+    player->playsLeft = 50;
     backup->captured = 1;
     backup->player = *player;
     card_backup();
@@ -2140,14 +2140,14 @@ if (count_p19 < 10) tens_p19 = lbl_806D35D4_p19;
 else tens_p19 = lbl_803FFDF0_p19[(count_p19 / 10) % 10];
 if (count_p19 <= 0) ones_p19 = lbl_806D35D4_p19;
 else ones_p19 = lbl_803FFDF0_p19[count_p19 % 10];
-if (g_playerData.cardVersion >= 49 && extra_p19 == 1) {
+if (g_playerData.playsLeft >= 49 && extra_p19 == 1) {
 if (isJapanese_p19() == 0) {
 sprintf_p19(lbl_805AC5A4_p19, receiptEnglish_p19[2], hundreds_p19, tens_p19, ones_p19);
 } else {
 sprintf_p19(lbl_805AC5A4_p19, receiptJapanese_p19[2], hundreds_p19, tens_p19, ones_p19);
 }
 }
-else if (g_playerData.cardVersion >= 49 && count_p19 == 14) {
+else if (g_playerData.playsLeft >= 49 && count_p19 == 14) {
 if (isJapanese_p19() == 0) {
 sprintf_p19(lbl_805AC5A4_p19, receiptEnglish_p19[1], hundreds_p19, tens_p19, ones_p19);
 } else {

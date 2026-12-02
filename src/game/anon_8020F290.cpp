@@ -3,10 +3,7 @@
  * eject) and the service trigger checks.
  */
 
-struct PlayerData {
-    char pad000[0x1D9];
-    signed char cardState;
-};
+#include "game/types/PlayerData.h"
 
 extern "C" {
 extern unsigned char lbl_806D1A38;

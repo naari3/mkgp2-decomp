@@ -18,10 +18,7 @@ struct FlowMgrInfo {
     int mode;
 };
 
-struct PlayerData {
-    char pad000[0x1B8];
-    unsigned char chara;
-};
+#include "game/types/PlayerData.h"
 
 #include "game/types/SyncSlot.h"
 

@@ -25,7 +25,7 @@ struct PlayerData {
     /* 0x0A8 */ unsigned char unlockFlags[0x79];
     /* 0x121 */ unsigned char extraFlags[0x69];
     /* 0x18C */ int selected[3];
-    /* 0x198 */ signed char cardVersion; /* 50 once the card has been written */
+    /* 0x198 */ signed char playsLeft; /* a written card starts with 50; shown on the card check page */
     /* 0x199 */ unsigned char b199;
     /* 0x19A */ unsigned char b19A;
     /* 0x19B */ unsigned char b19B;

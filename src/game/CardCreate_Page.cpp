@@ -3904,7 +3904,7 @@ self->step = 0;
 self->failed = 0;
 }
 if (self->step == 4) {
-RenewCount *count = (RenewCount *)&g_playerData.cardVersion;
+RenewCount *count = (RenewCount *)&g_playerData.playsLeft;
 count->remaining = 50;
 count->used = 0;
 }

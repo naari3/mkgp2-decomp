@@ -20,12 +20,7 @@ struct FlowMgrInfo {
     unsigned char ccSelected;
 };
 
-struct PlayerData {
-    char pad000[0x19D];
-    unsigned char hasCard;
-    char pad19E[0x1B8 - 0x19E];
-    unsigned char chara;
-};
+#include "game/types/PlayerData.h"
 
 #include "game/types/SyncSlot.h"
 
