@@ -61,7 +61,7 @@ Units where every function is at 100 % but the unit is still `NonMatching`
 | --- | --- | --- |
 | game/fn_801DEF94 | 98 | weak-function order (`docs/notes/msl_cpp.md`, "Open") and extab |
 
-## B. Game functions that are still inline asm (22 functions in 12 units)
+## B. Game functions that are still inline asm (2 functions in 2 units, 2026-12-02)
 
 The report counts these as matched, because the asm assembles to the right
 bytes. Each has an equivalent C side under `NON_MATCHING` for the PC port
@@ -73,12 +73,11 @@ the target, `python3 tools/nonmatching_check.py` on 2026-12-01.
 | --- | --- | --- |
 | game/TornadoItem | `Tornado_FlightTick` 99.96 (one float register pair at the `SpriteSlot_SetScaleXYZ` call, docs/gave_up.md) | none |
 | game/TornadoEffect | `TornadoEffect_ComposeRenderMatrix` 93.75 | none |
-| game/auto_ONKARTHIT_block | `CarObject_MainUpdate` 87.60 (C++ NON_MATCHING side, notes in docs/gave_up.md and regalloc_patterns.md sections 118 and 124), and six two-instruction this-adjusting thunks / getters at 0 (`fn_8005249C`, `KartItem_TryDropCoinsAndPlaySE_AdjThunk`, `fn_800524AC`, `fn_800524B4`, `KartItem_PlayHitSE_DifferentVictim_AdjThunk`, `KartItem_ApplyEffectToVictim_AdjThunk`) | none |
 
-Independent of each other, one unit per agent. `game/auto_ONKARTHIT_block`
-is nine functions in one unit, the largest piece of the project, with
-`CarObject_MainUpdate` in it; give it one agent and plenty of time. Drafts
-and hand-off notes: `docs/gave_up.md` section "Still inline asm", `docs/wip/`,
+Independent of each other, one unit per agent.
+(`game/auto_ONKARTHIT_block` has no inline asm left since 2026-12-02:
+`CarObject_MainUpdate` is C++, regalloc_patterns.md section 129, and its six
+thunks are compiler-generated.) Drafts and hand-off notes: `docs/gave_up.md` section "Still inline asm", `docs/wip/`,
 `docs/archive/drafts/`.
 
 ## C. Source restoration (matched already; the form is not the original's)
