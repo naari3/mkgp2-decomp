@@ -8357,76 +8357,31 @@ game/clTPLLoad.cpp:
 	.sdata2     start:0x806DA700 end:0x806DA708
 
 game/autodata/sdata2_806DA708.c:
-	.sdata2     start:0x806DA708 end:0x806DAAC8
+	.sdata2     start:0x806DA708 end:0x806DA710
 
-game/autodata/sdata_806D00A0.c:
-	.sdata      start:0x806D00A0 end:0x806D0108
-
-game/autodata/data_804E5518.c:
-	.data       start:0x804E5518 end:0x804E83C0
-
-game/dtor_801F6BD0.c:
-	extab       start:0x80017538 end:0x80017540
-	extabindex  start:0x80028F1C end:0x80028F28
-	.text       start:0x801F6BD0 end:0x801F6C2C
-
-game/fn_801F6C2C.cpp:
-	extab       start:0x80017540 end:0x80017548
-	extabindex  start:0x80028F28 end:0x80028F34
-	.text       start:0x801F6C2C end:0x801F6D58
-
-game/fn_801F6D58.cpp:
-	extab       start:0x80017548 end:0x80017550
-	extabindex  start:0x80028F34 end:0x80028F40
-	.text       start:0x801F6D58 end:0x801F6E84
-
-game/fn_801F6E84.c:
-	.text       start:0x801F6E84 end:0x801F6EEC
-
-game/fn_801F6EEC.c:
-	extab       start:0x80017550 end:0x80017558
-	extabindex  start:0x80028F40 end:0x80028F4C
-	.text       start:0x801F6EEC end:0x801F6F7C
-
-game/fn_801F6F7C.c:
-	extab       start:0x80017558 end:0x80017560
-	extabindex  start:0x80028F4C end:0x80028F58
-	.text       start:0x801F6F7C end:0x801F7040
-
-game/fn_801F7040.c:
-	extab       start:0x80017560 end:0x80017568
-	extabindex  start:0x80028F58 end:0x80028F64
-	.text       start:0x801F7040 end:0x801F70F0
-
-game/fn_801F70F0.c:
-	extab       start:0x80017568 end:0x80017570
-	extabindex  start:0x80028F64 end:0x80028F70
-	.text       start:0x801F70F0 end:0x801F7198
-
-game/fn_801F7198.cpp:
-	extab       start:0x80017570 end:0x80017578
-	extabindex  start:0x80028F70 end:0x80028F7C
-	.text       start:0x801F7198 end:0x801F7344
-
-game/fn_801F7344.cpp:
-	extab       start:0x80017578 end:0x80017580
-	extabindex  start:0x80028F7C end:0x80028F88
-	.text       start:0x801F7344 end:0x801F7604
-
-game/fn_801F7604.cpp:
-	extab       start:0x80017580 end:0x80017680
-	extabindex  start:0x80028F88 end:0x80029060
-	.text       start:0x801F7604 end:0x801F89F0
-	.rodata     start:0x803BEDC0 end:0x803BF020
-
-game/autodata/rodata_803BF020.c:
-	.rodata     start:0x803BF020 end:0x803BF440
-
-game/fn_801F89F0.c:
-	extab       start:0x80017680 end:0x80017688
-	extabindex  start:0x80029060 end:0x8002906C
-	.text       start:0x801F89F0 end:0x801F8A34
+game/G2DLoad.cpp:
+	extab       start:0x80017538 end:0x80017688
+	extabindex  start:0x80028F1C end:0x8002906C
+	.text       start:0x801F6BD0 end:0x801F8A34
 	.ctors      start:0x802E8934 end:0x802E8938
+	.rodata     start:0x803BEDC0 end:0x803BF0A0
+	.data       start:0x804E5518 end:0x804E5590
+	.bss        start:0x806796F0 end:0x80679748
+	.sdata      start:0x806D00A0 end:0x806D00C0
+	.sbss       start:0x806D1968 end:0x806D1978
+	.sdata2     start:0x806DA710 end:0x806DA738
+
+game/autodata/sdata2_806DA738.c:
+	.sdata2     start:0x806DA738 end:0x806DAAC8
+
+game/autodata/sdata_806D00C0.c:
+	.sdata      start:0x806D00C0 end:0x806D0108
+
+game/autodata/data_804E5590.c:
+	.data       start:0x804E5590 end:0x804E83C0
+
+game/autodata/rodata_803BF0A0.c:
+	.rodata     start:0x803BF0A0 end:0x803BF440
 
 game/fn_801F8A34.cpp:
 	extab       start:0x80017688 end:0x800176A0
