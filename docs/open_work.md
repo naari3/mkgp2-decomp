@@ -1255,6 +1255,19 @@ Tried without result this round:
   body in an inline taking the burst pointer the copy merges; the float
   locals then need the reverse declaration order (they are temps there).
   Rule `iv-base-pointer-must-be-inline-temp`.
+  bitpack_init byte-offset walk: `self->schema[i]` gives the same
+  instructions with other registers (bits r8, i r9, the induction variable
+  in r4 where the target has r9, r10, r8). The target's variable is live
+  across the four parameter stores, so it cannot take r4; a compiler-made
+  induction variable is initialised in the loop preheader, after them.
+  Moving `bits = 0; i = 0;` round the stores (7 placements, also `for (i =
+  0; ...)`) changes nothing. Needs a variable the SOURCE initialises early.
+  clDNStartDino SetEmberPosition volatile reference: with plain
+  `ember->vel.x` the instructions are right and the colours differ (sx,
+  sy, sz f2, f3, f4 and the velocity in f1; target f3, f2, f1 and f4): the
+  velocity loads are expression temporaries coloured before `sz`. All 864
+  declaration orders of half / s / p / v (every order inside s and v) were
+  compiled out of tree: best 18 lines, the order of v never matters.
   fn_80105CC4 `kind++; kind--`: only the order of `extsb r29` (kind) and
   `clrlwi r28` (sub) in the loop preheader differs without it. A
   `signed char` parameter is wrong (the target subtracts 3 from the raw
