@@ -585,11 +585,36 @@ Tried without result this round:
   this half: fn_8019ADF4 ApplyHorizontalForce with a `Vec3 *` or
   `const Vec3 *` normal and no volatile: 38 to 230 lines; fn_801D92D0
   ShowPanelIcon as FKShowIcon, with a `const FKPosition &`, or a pointer: 8+.
-- The remaining tools/extab_order.json entries mostly list the weak
-  destructors' extab records first and their extabindex records last (for
-  example HeapStats.c, StrPcb_Lifetime_nm1.cpp, FlowDispatcher_ScopedTimer.c);
-  generation order gives both tables the same order, so these look like the
-  original linker's doing rather than source order.
+- tools/extab_order.json, the rule (2026-12-02): extabindex is always
+  address order (reorder_extab derives it). extab is generation order; it
+  differs from .text because the original was built with `-sym on`, which
+  puts the functions of every other file (headers, included files) into
+  that file's own .text after the .cpp's. Natural fix per unit: add
+  "-sym on" to its extra_cflags, move the functions to the file they came
+  from, delete the entry (docs/thread_tips.md, last bullet). Landed:
+  clFloatCntSchedule, KartChoiceFinish, clCSPartsPedal, anon_801FE3BC,
+  anon_801FC1E0_nm1, CardCreditFlow, clCSResultGP, RaceHudResultTA,
+  fn_801F0CBC, RacePopups. Generation order facts: inline virtuals named
+  by a vtable at parse time come first (`Destroy() { delete this; }` in the
+  class body); an inline function first referenced while generating an
+  export comes right after that export; a non-inline function defined in a
+  header is generated where the header is parsed (non-deferred) or in
+  reverse definition order (deferred). Open:
+  - HudFlow, HudResultFlow, HudAlternate: Destroy in the class body gives
+    the extab order, but the destructor thunk (generated after every
+    function, in the file that is current then) lands in the .cpp's .text;
+    the target has it after Destroy in the header's.
+  - clDrawManager (and the other teSingleton units): with the template in
+    a header (`static T *ms_instance`, inline dtor) the dtor comes right
+    after DrawManager_GetOrCreate; the target has it one export earlier.
+  - anon_80216568_misc: TextRow::~TextRow is generated before the in-class
+    clCpopSuccess::Finish in the target; making it inline drops it.
+  - StrPcb_Lifetime_nm1: ~StrPcbBuffer inline in the shared header puts a
+    weak copy in StrPcb_Lifetime.cpp first (needs the TUs merged).
+  - FlowCardCheck: ~clFlowCCInterface in the class body is generated last;
+    the target has it after clFlowCardCheck::Update.
+  - .c units with hand-written .extab_user entries (FlowDispatcher, HeapStats,
+    RivalRun, ...) keep their declarations.
 - clItemBoxResponder_SpawnDebris pointer walk: `particles[i]` is 81 lines;
   a `BoxParticle *pp` stepped in the body or in the for header: 27 (one
   instruction longer).
