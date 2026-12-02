@@ -1864,7 +1864,7 @@ config.libs = [
             Object(Matching, "game/fn_801DC5C0.c"),
             Object(Matching, "game/fn_801DC630.c"),
             Object(Matching, "game/fn_801DC664.c"),
-            Object(Matching, "game/fn_801DC69C.c"),
+            Object(Matching, "game/AIItemSlot_GetItemUse.c"),
             Object(Matching, "game/fn_801DC740.c"),
             Object(Matching, "game/fn_801DC9AC.c"),
             Object(Matching, "game/fn_801DCC6C.c"),

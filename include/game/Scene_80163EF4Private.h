@@ -56,7 +56,7 @@ void RankingMgr_UpdatePositions(void *);
 Checkpoint163 *Path_LookupCheckpointOffset(void *, int, int);
 unsigned char JObj_IsForwardDotBelowThreshold(void *, Vec *, Vec *);
 void Jyugemu_ReverseFlag_SetState(void *, int);
-void fn_80208E30(void *);
+void CollisionMgr_Update(void *);
 void KartItem_UpdateShadowBillboardAndViewport(void *, DemoSceneBase *, int);
 void Fog_UpdateFromCourseScene3D();
 void PathManager_UpdateAll(void *);

@@ -14,7 +14,7 @@ typedef struct clEnemyParam {
 extern int clEnemyParam_FillItemListIds_data_806CFF1C;
 extern EnemyItemListEntry clEnemyParam_FillItemListIds_data_804E40A8[];
 extern clEnemyParam *g_clEnemyParam;
-extern int fn_801EB708(void);
+extern int PseudoRandom_NextIndex(void);
 
 static inline unsigned char KartCond_Matches(KartCond c, int kart) {
     if (c.mode != -1 && c.mode != g_gameMode) {
@@ -48,7 +48,7 @@ static inline int EnemyItemList_Pick(int kart) {
                     count++;
                 }
             }
-            return e->itemIds[fn_801EB708() % count];
+            return e->itemIds[PseudoRandom_NextIndex() % count];
         }
     }
     return 0;

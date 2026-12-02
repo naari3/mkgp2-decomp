@@ -7977,7 +7977,7 @@ game/fn_801DC664.c:
 	extabindex  start:0x800283AC end:0x800283B8
 	.text       start:0x801DC664 end:0x801DC69C
 
-game/fn_801DC69C.c:
+game/AIItemSlot_GetItemUse.c:
 	.text       start:0x801DC69C end:0x801DC740
 
 game/fn_801DC740.c:

@@ -639,7 +639,7 @@ clGameBattle::~clGameBattle() {
         }
         ProcessSystemTick((int)"OK Prize free!");
         AI_SystemDtor(self->ai, 1);
-        fn_80208FE4(self->system, 1);
+        CollisionMgr_dtor(self->system, 1);
         ProcessSystemTick((int)"coll free!");
         for (int i=0; i<4; ++i) {
             if (g_itemSelects[i]) ItemSelect_Dtor(g_itemSelects[i], 1);
@@ -830,17 +830,17 @@ void fn_8016C598(void);
 int RaceSlot_GetDriverId(int slot);
 CommCpuSlot *RingBuffer_GetRankSlot(int n);
 void fn_801DC740(int slot, void *pos);
-void fn_801DC714(int slot, int v);
-void fn_801DC6E4(int slot, int v);
-void fn_801DC6B4(int slot, int v);
-float *fn_801DC72C(int slot);
-short fn_801DC6FC(int slot);
-signed char fn_801DC6CC(int slot);
-signed char fn_801DC69C(int slot);
+void AIItemSlot_SetGrantedItem(int slot, int v);
+void AIItemSlot_SetItemTarget(int slot, int v);
+void AIItemSlot_SetItemUse(int slot, int v);
+float *AIItemSlot_GetEntry(int slot);
+short AIItemSlot_GetGrantedItem(int slot);
+signed char AIItemSlot_GetItemTarget(int slot);
+signed char AIItemSlot_GetItemUse(int slot);
 void *GetRaceContextPtr(void);
 void ItemObjectManager_PerFrameUpdate(void *ctx);
 void RankingMgr_UpdatePositions(void *ai);
-void fn_80208E30(void *coll);
+void CollisionMgr_Update(void *coll);
 long long OSGetTime(void);
 float CalcSoundDirection(void *render, void *path, float *steer, int pathSlot);
 unsigned char IsRaceStarted(void);
@@ -1132,15 +1132,15 @@ int clGameBattle::Update()
                 fn_801DC740(i, rank);
                 e->speed = rank->speed;
                 e->accel = rank->accel;
-                fn_801DC714(i, rank->grantedItem);
-                fn_801DC6E4(i, rank->itemTarget);
-                fn_801DC6B4(i, rank->itemUse);
+                AIItemSlot_SetGrantedItem(i, rank->grantedItem);
+                AIItemSlot_SetItemTarget(i, rank->itemTarget);
+                AIItemSlot_SetItemUse(i, rank->itemUse);
             }
         }
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     RankingMgr_UpdatePositions(ai);
-    fn_80208E30(collision);
+    CollisionMgr_Update(collision);
     if (g_isCommHost == 1) {
         /* host: publish the CPU karts */
         int n = 0;
@@ -1148,15 +1148,15 @@ int clGameBattle::Update()
             if (RaceSlot_GetDriverId(i) == 6) {
                 CommCpuSlot *rank = RingBuffer_GetRankSlot(n++);
                 Entry_806792D8 *e = &lbl_806792D8[i];
-                float *pos = fn_801DC72C(i);
+                float *pos = AIItemSlot_GetEntry(i);
                 rank->pos[0] = pos[0];
                 rank->pos[1] = pos[1];
                 rank->pos[2] = pos[2];
                 rank->speed = e->speed;
                 rank->accel = e->accel;
-                rank->grantedItem = fn_801DC6FC(i);
-                rank->itemTarget = fn_801DC6CC(i);
-                rank->itemUse = fn_801DC69C(i);
+                rank->grantedItem = AIItemSlot_GetGrantedItem(i);
+                rank->itemTarget = AIItemSlot_GetItemTarget(i);
+                rank->itemUse = AIItemSlot_GetItemUse(i);
             }
         }
     }

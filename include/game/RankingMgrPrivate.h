@@ -20,6 +20,6 @@ void *GetPlayerCarBySlot(int);
 
 void fn_801DC774();
 int AI_GetCollidedObject(void *);
-void fn_80208FA0(void *, int, int);
+void CollisionMgr_Add(void *, int, int);
 }
 #endif

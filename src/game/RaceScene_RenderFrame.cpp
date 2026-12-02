@@ -64,7 +64,7 @@ void LapBannerScene_RenderIfActive(void *p);
 void CourseEnvironment_RenderObjects_Timed(void *p);
 void Subsystem36c_DispatchPass2_Timed(void *p);
 void Subsystem36c_DispatchPass4_Timed(void *p);
-void fn_801EB91C(void *p, int flag);
+void AISystem_RenderAll(void *p, int flag);
 void fn_80208E2C(void *p);
 void NoopRenderHook_Pending_80064d28(void);
 void ItemObjectManager_Render(void);
@@ -133,7 +133,7 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
             CourseEnvironment_RenderObjects_Timed(self->environment);
             Subsystem36c_DispatchPass2_Timed(self->environment);
             ItemObjectManager_Render();
-            fn_801EB91C(self->hud2C, 1);
+            AISystem_RenderAll(self->hud2C, 1);
             fn_80208E2C(self->hud30);
             NoopRenderHook_Pending_80064d28();
             DrawEffect_TickAndCull();

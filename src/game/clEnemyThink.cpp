@@ -953,7 +953,7 @@ unsigned int clEnemyThink::GrantItem(int itemId, unsigned char force) {
 
 /* 0x801E6594 */
 extern "C" {
-unsigned char fn_801E6594(clEnemyThink *self) {
+unsigned char AI_IsItemIdle(clEnemyThink *self) {
     return IsIdle__15clEnemyItemDeguFv((int)self->item.p);
 }
 }

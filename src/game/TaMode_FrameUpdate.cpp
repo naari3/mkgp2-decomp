@@ -332,7 +332,7 @@ static inline void SetActiveCamera(void * a0, int a1) { ((void (*)(void *, int))
 void ItemShowcase_dtor(void *p, int flag);
 void ProcessSystemTick(const char *msg);
 void AI_SystemDtor(void *p, int flag);
-void fn_80208FE4(void *p, int flag);
+void CollisionMgr_dtor(void *p, int flag);
 void ItemSelect_Dtor(void *p, int flag);
 void Tachometer_Destroy(void);
 void HitMessageOverlay_Destroy(void);

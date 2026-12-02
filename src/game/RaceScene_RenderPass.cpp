@@ -310,7 +310,7 @@ void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 void fn_801B3BC8(void *p);
 void fn_801B3B7C(void *p);
 void TitleStats_AccumDistanceCounter(void *stats, int display, int reverse);
-void fn_80208E30(void *coll);
+void CollisionMgr_Update(void *coll);
 void KartItem_UpdateShadowBillboardAndViewport(void *car, void *scene, int flag);
 void Fog_UpdateFromCourseScene3D(void);
 void PathManager_UpdateAll(void *path);
@@ -403,7 +403,7 @@ void LapBannerScene_RenderIfActive(void *p);
 void CourseEnvironment_RenderObjects_Timed(void *p);
 void Subsystem36c_DispatchPass2_Timed(void *p);
 void Subsystem36c_DispatchPass4_Timed(void *p);
-void fn_801EB91C(void *p, int flag);
+void AISystem_RenderAll(void *p, int flag);
 void fn_80208E2C(void *p);
 void NoopRenderHook_Pending_80064d28(void);
 void ItemObjectManager_Render(void);
@@ -426,7 +426,7 @@ extern Deletable *g_courseData;
 void VoiceSystem_Shutdown(void);
 void fn_8016C634(void *p, int flag);
 void AI_SystemDtor(void *p, int flag);
-void fn_80208FE4(void *p, int flag);
+void CollisionMgr_dtor(void *p, int flag);
 void ItemSelect_Dtor(void *p, int flag);
 void Tachometer_Destroy(void);
 void HitMessageOverlay_Destroy(void);
@@ -783,7 +783,7 @@ clGameSingle::~clGameSingle()
         }
         ProcessSystemTick("OK Prize free!");
         AI_SystemDtor(this->ai, 1);
-        fn_80208FE4(this->coll, 1);
+        CollisionMgr_dtor(this->coll, 1);
         ProcessSystemTick("coll free!");
         ItemSelect_Dtor(g_itemSelects[0], 1);
         Tachometer_Destroy();
@@ -953,7 +953,7 @@ int clGameSingle::Update()
         }
     }
 
-    fn_80208E30(this->coll);
+    CollisionMgr_Update(this->coll);
     if (!g_rendererActivated) {
         g_rendererActivated = 1;
     }
@@ -1102,7 +1102,7 @@ void clGameSingle::Draw()
         LapBannerScene_RenderIfActive(this->lapBanner);
         CourseEnvironment_RenderObjects_Timed(this->environment);
         Subsystem36c_DispatchPass2_Timed(this->environment);
-        fn_801EB91C(this->ai, 1);
+        AISystem_RenderAll(this->ai, 1);
         fn_80208E2C(this->coll);
         NoopRenderHook_Pending_80064d28();
         ItemObjectManager_Render();

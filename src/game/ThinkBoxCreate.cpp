@@ -492,7 +492,7 @@ unsigned char IsRaceStarted();
 void *GetPlayerCarBySlot(int);
 void fn_801DC774();
 int AI_GetCollidedObject(void *);
-void fn_80208FA0(void *, int, int);
+void CollisionMgr_Add(void *, int, int);
 }
 extern "C"{
 static inline void *FindLast() {
@@ -521,7 +521,7 @@ return first;
 }
 static inline void Notify(void *ctrl) {
 void *coll = lbl_806D1928;
-if (coll) fn_80208FA0(coll, AI_GetCollidedObject(ctrl), 0);
+if (coll) CollisionMgr_Add(coll, AI_GetCollidedObject(ctrl), 0);
 }
 static inline void UpdateKart(RankingManager *self, int i) {
 void *ctrl = Read_U32[i];
@@ -552,7 +552,7 @@ UpdateAll(self);
 #pragma use_lmw_stmw reset
 #pragma exceptions reset
 
-/* ==== game/fn_801EB91C.c (0x801eb91c) ==== */
+/* ==== game/AISystem_RenderAll.c (0x801eb91c) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
@@ -561,7 +561,7 @@ extern void fn_801DC510(void *pf, int arg);
 extern void AI_Render(void *kart, int arg);
 extern void *Read_U32[8];
 extern int g_gameMode;
-void fn_801EB91C(void *self, int arg) {
+void AISystem_RenderAll(void *self, int arg) {
 int i;
 if (g_gameMode != 1) {
 for (i = 0; i < 8; i++) {
@@ -576,7 +576,7 @@ fn_801DC510(PathFollower_EnsureGlobalAlloc_p13(), 0);
 #pragma use_lmw_stmw reset
 #pragma exceptions reset
 
-/* ==== game/fn_801EB708.c (0x801eb708) ==== */
+/* ==== game/PseudoRandom_NextIndex.c (0x801eb708) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus off
@@ -596,7 +596,7 @@ return SyncSlot_GetRecv()->seed / 255.0f;
 }
 return tbl[g_pseudoRandomCounter++ % 16];
 }
-int fn_801EB708(void)
+int PseudoRandom_NextIndex(void)
 {
 int tbl[16] = {13, 7, 8, 9, 10, 12, 2, 1, 3, 14, 11, 4, 6, 0, 15, 5};
 if (g_gameMode == 2) {
@@ -923,8 +923,8 @@ float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
 unsigned char IsRaceStarted(void);
 void KartController_SetTargetSpeed(void *kart, float a, float b);
 void KartController_TimedUpdate(void *kart);
-int fn_801DC6FC(int kart);
-int fn_801DC72C(int kart);
+int AIItemSlot_GetGrantedItem(int kart);
+int AIItemSlot_GetEntry(int kart);
 void AI_SetMatrixYaw(void *kart, float v);
 void AI_SetYaw(void *kart, float v);
 void AI_SetPosition(void *kart, int v);
@@ -1653,8 +1653,8 @@ float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
 unsigned char IsRaceStarted(void);
 void KartController_SetTargetSpeed(void *kart, float a, float b);
 void KartController_TimedUpdate(void *kart);
-int fn_801DC6FC(int kart);
-int fn_801DC72C(int kart);
+int AIItemSlot_GetGrantedItem(int kart);
+int AIItemSlot_GetEntry(int kart);
 void AI_SetMatrixYaw(void *kart, float v);
 void AI_SetYaw(void *kart, float v);
 void AI_SetPosition(void *kart, int v);
@@ -1679,13 +1679,13 @@ items = AI_GetItemList(GetEnemyParam(), mode, cup, round, kart);
 return items;
 }
 extern "C"{
-void fn_801DC6B4(int, int);
+void AIItemSlot_SetItemUse(int, int);
 void fn_801DC740(int, int);
-void fn_801DC714(int, int);
+void AIItemSlot_SetGrantedItem(int, int);
 int AI_GetPosition(void *);
 float fn_801E6CFC(void *);
 float AI_GetMatrixYaw(void *);
-unsigned char fn_801E6594(void *);
+unsigned char AI_IsItemIdle(void *);
 void *KartController_GetRenderObj_p5(void *);
 unsigned char KartMovement_CanReceiveItem(void *, int);
 }
@@ -1696,7 +1696,7 @@ return items[index];
 void clEnemyThinkBoxVSsvr::UpdateKart(int kart) {
 void *ctrl = Read_U32[kart];
 if (!ctrl) return;
-fn_801DC6B4(kart, -1);
+AIItemSlot_SetItemUse(kart, -1);
 if (!IsRaceStarted()) {
 float speed = StartSpeed(kart);
 KartController_SetTargetSpeed(ctrl, speed, speed);
@@ -1710,7 +1710,7 @@ KartController_TimedUpdate(ctrl);
 int item = -1;
 if (fn_801E6DD4(ctrl)) {
 fn_801E6C54(ctrl, 0);
-if (fn_801E6594(ctrl)) {
+if (AI_IsItemIdle(ctrl)) {
 if (KartMovement_CanReceiveItem(KartController_GetRenderObj_p5(ctrl), 1)) {
 int *items = ItemList(0);
 int *p = items;
@@ -1721,7 +1721,7 @@ AI_SetItemRestore(ctrl, item);
 }
 }
 }
-fn_801DC714(kart, item);
+AIItemSlot_SetGrantedItem(kart, item);
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
@@ -1864,8 +1864,8 @@ extern float AI_GetYaw(void *);
 extern int AI_GetItemType(void *);
 extern unsigned char AI_CheckTargetInRange(int, Vec3, Vec3, float);
 extern unsigned char AI_RollItemUseProbability(int);
-extern void fn_801DC6B4(int, int);
-extern void fn_801DC6E4(int, int);
+extern void AIItemSlot_SetItemUse(int, int);
+extern void AIItemSlot_SetItemTarget(int, int);
 extern int GetCourseSectionType(int);
 extern void AI_UseItem(void *, void *);
 static inline void Decrement(int timer, int &result) {
@@ -1905,18 +1905,18 @@ else { ctrl->hitTimer = 120; return; }
 }
 }
 if (use) {
-fn_801DC6B4(kart, 1);
+AIItemSlot_SetItemUse(kart, 1);
 switch (GetCourseSectionType(AI_GetItemType(ctrl))) {
 case 1: case 2: case 3: case 4:
 AI_UseItem(ctrl, KartController_GetRenderObj(ctrl));
-fn_801DC6E4(kart, ((PairItemRender *)KartController_GetRenderObj(ctrl))->kartId);
+AIItemSlot_SetItemTarget(kart, ((PairItemRender *)KartController_GetRenderObj(ctrl))->kartId);
 return;
 case 5: case 6: case 7: break;
 case 9: break;
 default: break;
 }
 AI_UseItem(ctrl, target);
-fn_801DC6E4(kart, ((PairItemRender *)target)->kartId);
+AIItemSlot_SetItemTarget(kart, ((PairItemRender *)target)->kartId);
 }
 }
 }
@@ -2019,8 +2019,8 @@ float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
 unsigned char IsRaceStarted(void);
 void KartController_SetTargetSpeed(void *kart, float a, float b);
 void KartController_TimedUpdate(void *kart);
-int fn_801DC6FC(int kart);
-int fn_801DC72C(int kart);
+int AIItemSlot_GetGrantedItem(int kart);
+int AIItemSlot_GetEntry(int kart);
 void AI_SetMatrixYaw(void *kart, float v);
 void AI_SetYaw(void *kart, float v);
 void AI_SetPosition(void *kart, int v);
@@ -2039,11 +2039,11 @@ KartController_SetTargetSpeed(ctrl, speed, speed);
 } else {
 self_p1->Think(kart);
 }
-AI_SetPosition(ctrl, fn_801DC72C(kart));
+AI_SetPosition(ctrl, AIItemSlot_GetEntry(kart));
 AI_SetYaw(ctrl, lbl_806792D8[kart].speed);
 AI_SetMatrixYaw(ctrl, lbl_806792D8[kart].accel);
 KartController_TimedUpdate(ctrl);
-target = fn_801DC6FC(kart);
+target = AIItemSlot_GetGrantedItem(kart);
 if (target != -1) {
 AI_SetItemRestore(ctrl, target);
 }
@@ -2074,8 +2074,8 @@ extern float AI_CalcDistanceSpeedBonus(int, int, int);
 extern float AI_CalcLapSpeedBonus(int, int, int, int);
 
 
-extern int fn_801DC69C(int);
-extern int fn_801DC6CC(int);
+extern int AIItemSlot_GetItemUse(int);
+extern int AIItemSlot_GetItemTarget(int);
 extern void *GetKartSlotKartVariant(int);
 extern void AI_UseItem(void *, void *);
 static inline void VSSetSpeed(void *ctrl, float max, float min) {
@@ -2122,8 +2122,8 @@ rank = KartController_GetRenderObj(ctrl)->rank;
 lap = KartController_GetRenderObj(ctrl)->lap;
 bonus = AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, AI_GetLapDifference(ctrl), rank);
 max += bonus; min += bonus;
-if (fn_801DC69C(kart) != -1) {
-AI_UseItem(Read_U32[kart], GetKartSlotKartVariant(fn_801DC6CC(kart)));
+if (AIItemSlot_GetItemUse(kart) != -1) {
+AI_UseItem(Read_U32[kart], GetKartSlotKartVariant(AIItemSlot_GetItemTarget(kart)));
 }
 bonus = record->speedBonus;
 max += bonus; min += bonus;

@@ -13,8 +13,8 @@ RaceSlot *RaceContextSlot_GetIfAlive(void *, int);
 extern int g_gameMode;
 extern unsigned char g_isCommHost;
 extern int lbl_806D1918;
-void fn_801DC6E4(void *, int);
-int fn_801DC6CC(void *);
+void AIItemSlot_SetItemTarget(void *, int);
+int AIItemSlot_GetItemTarget(void *);
 int GetAnimState(void *);
 unsigned char RenderObj_UseItem(void *, int, int);
 void *KartDriver_GetJObjRootIfReady(void *);
@@ -135,13 +135,13 @@ void clEnemyItemDegu::Update()
     link = k->raceSlot;
     if (g_gameMode == 2) {
         if (g_isCommHost == 1) {
-            fn_801DC6E4(link, -1);
+            AIItemSlot_SetItemTarget(link, -1);
             if (CanUse() && GetAnimState(k) == 0 && targetId >= 0 && RenderObj_UseItem(k, 0, 0)) {
                 state = 2;
-                fn_801DC6E4(link, targetId);
+                AIItemSlot_SetItemTarget(link, targetId);
             }
         } else {
-            targetId = fn_801DC6CC(link);
+            targetId = AIItemSlot_GetItemTarget(link);
             if (targetId != -1 && RenderObj_UseItem(k, 1, 0)) {
                 state = 2;
             }

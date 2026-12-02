@@ -349,7 +349,7 @@ extern const float lbl_806DA4FC;
 extern float lbl_806D1930, lbl_806D193C;
 float PseudoRandom_Next();
 float LateralOffset_GetMagnitude(void *);
-int fn_801EB708();
+int PseudoRandom_NextIndex();
 void fn_801DB994(void *, int);
 int RaceSlot_GetDriverId(int);
 int RivalAvoidance_CalcPattern(void *, int, float);
@@ -472,7 +472,7 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
         float random=PseudoRandom_Next();
         float magnitude = LateralOffset_GetMagnitude(lateral);
         self->lateralWander = magnitude * random;
-        self->wanderTimer=fn_801EB708()%120+160;
+        self->wanderTimer=PseudoRandom_NextIndex()%120+160;
     }
     if (self->avoidanceTimer>0) --self->avoidanceTimer;
     switch (self->avoidanceMode) {

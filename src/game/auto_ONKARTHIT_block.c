@@ -426,10 +426,10 @@ extern unsigned int __vt__11clCarObject[];
  * [ 78] 0x80052288 size:0x48    global Bitset_SetBit
  * [ 79] 0x800522D0 size:0x1C4   global Bitset_Init
  * [ 80] 0x80052494 size:0x8     global Bitset_MaxSize
- * [ 81] 0x8005249C size:0x8     global fn_8005249C (81..86: clCarObject's this -= 12 thunks, generated)
+ * [ 81] 0x8005249C size:0x8     global clCarObject_dtor (81..86: clCarObject's this -= 12 thunks, generated)
  * [ 82] 0x800524A4 size:0x8     global KartItem_TryDropCoinsAndPlaySE_AdjThunk
- * [ 83] 0x800524AC size:0x8     global fn_800524AC
- * [ 84] 0x800524B4 size:0x8     global fn_800524B4
+ * [ 83] 0x800524AC size:0x8     global clCarObject_CancelItem
+ * [ 84] 0x800524B4 size:0x8     global clCarObject_Collide
  * [ 85] 0x800524BC size:0x8     global KartItem_PlayHitSE_DifferentVictim_AdjThunk
  * [ 86] 0x800524C4 size:0x8     global KartItem_ApplyEffectToVictim_AdjThunk
  * [ 87] 0x800524CC size:0x3C    global dtor_800524CC

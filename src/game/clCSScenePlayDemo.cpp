@@ -119,7 +119,7 @@ extern "C" LoaderDelete162 *DemoRace_Destroy(LoaderDelete162 *s, short flag) {
         ProcessSystemTick(0);
         SetActiveCamera(0, 0);
         AI_SystemDtor(s->ai, 1);
-        fn_80208FE4(s->system, 1);
+        CollisionMgr_dtor(s->system, 1);
         ItemSelect_Dtor(g_itemSelects[0], 1);
         SetCourseScene3D(0);
         delete s->scene;
@@ -194,7 +194,7 @@ extern "C" void DemoRace_Draw(LoaderDraw *s) {
             LapBannerScene_RenderIfActive(s->banner);
             CourseEnvironment_RenderObjects_Timed(s->environment);
             Subsystem36c_DispatchPass2_Timed(s->environment);
-            fn_801EB91C(s->ai, 1);
+            AISystem_RenderAll(s->ai, 1);
             fn_80208E2C(s->system);
             NoopRenderHook_Pending_80064d28();
             ItemObjectManager_Render();
@@ -276,7 +276,7 @@ extern "C" int DemoRace_Tick(LoaderTick163 *s) {
             Jyugemu_ReverseFlag_SetState(s->reverseFlag, 1);
         else Jyugemu_ReverseFlag_SetState(s->reverseFlag, 0);
     }
-    fn_80208E30(s->system);
+    CollisionMgr_Update(s->system);
     if (!s->ready) s->ready = 1;
     KartItem_UpdateShadowBillboardAndViewport(g_carObjects[0], s->scene, 0);
     Fog_UpdateFromCourseScene3D();

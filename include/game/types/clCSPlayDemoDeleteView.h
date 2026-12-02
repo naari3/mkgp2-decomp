@@ -53,7 +53,7 @@ void DebugPrintf(const char *, ...);
 void MemoryManager_Free(void *);
 void MemoryManager_TimedFree(void *);
 void AI_SystemDtor(void *, int);
-void fn_80208FE4(void *, int);
+void CollisionMgr_dtor(void *, int);
 void ItemSelect_Dtor(void *, int);
 void LakituStart_Dtor(void *, int);
 void Jyugemu_Flag_Dtor(void *, int);

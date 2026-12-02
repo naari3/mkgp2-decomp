@@ -1685,7 +1685,7 @@ extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
 extern void fn_80124C84(void *, int);
 extern void fn_8016C634(void *, int);
-extern void fn_80208FE4(void *, int);
+extern void CollisionMgr_dtor(void *, int);
 extern void fn_80254134(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
@@ -1768,7 +1768,7 @@ clCGameRB::~clCGameRB()
         }
         SetActiveCamera(0, 0);
         g_objCollChecker = 0;
-        fn_80208FE4(self->collision, 1);
+        CollisionMgr_dtor(self->collision, 1);
         delete (RRVirtual *)self->scene;
         LakituStart_Dtor(self->lakitu, 1);
         fn_80124C84(self->goalCamera, 1);
