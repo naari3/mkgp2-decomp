@@ -43,7 +43,7 @@ void *GetInputManager(); CardInput *InputMgr_GetPlayer(void *,int);
 CardMode *PcbLink_GetInstance(); void MsgPopup_Close();
 void TweenI_Set(void *,int,int,int);
 void clMnTimeSprTask_SetTimer(void *,int); void clMnLabel_Select(int);
-void fn_802043B8(void *,int); void clMnPedalSprTask_Close(void *); void clMnHandleTask_Close(void *); int MsgPopup_GetCurrent();
+void clMnTaskManager_Kill(void *,int); void clMnPedalSprTask_Close(void *); void clMnHandleTask_Close(void *); int MsgPopup_GetCurrent();
 char *clMnSetting_GetInstance(); int Sci2Card_GetUnpackStatusCode(); unsigned char Sci2Card_GetReceiptTestFlag();
 void MsgPopup_Open(int); void *clMnCardT01_Create(int); unsigned char ServiceValue_Get();
 void *clMnTimeSprTask_Create(int,int); void *clMnPedalSprTask_Create(int,int,int); void *clMnHandleTask_Create(int,int); void *clMnCardT00_Create(int);
@@ -199,7 +199,7 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
         break;
     }
     case 8: {
-        fn_802043B8(self->seq.p, 8);
+        clMnTaskManager_Kill(self->seq.p, 8);
         void *p = MnTaskManager_Find(self->seq.p, 9);
         if (p) clMnPedalSprTask_Close(__dynamic_cast(p, 0, &lbl_806D00D8, &lbl_806D00C8, 0));
         p = MnTaskManager_Find(self->seq.p, 10);

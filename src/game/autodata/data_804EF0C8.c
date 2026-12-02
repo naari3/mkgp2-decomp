@@ -6,14 +6,14 @@
 #include "game/autodata.h"
 
 extern void __dt__9clRubStarFv();
-extern void fn_80250F34();
-extern void fn_80250F38();
+extern void clStartNum_Draw();
+extern void clStartNum_Update();
 extern void __dt__10clStartNumFv();
-extern void fn_80251590();
-extern void fn_80251594();
+extern void clStartGo_Draw();
+extern void clStartGo_Update();
 extern void __dt__9clStartGoFv();
-extern void fn_80251C60();
-extern void fn_80251C98();
+extern void clStartNum_Finish();
+extern void clStartGo_Finish();
 extern void SetDelay__9clTimDispFi();
 extern void Draw__9clTimDispFv();
 extern void Update__9clTimDispFv();

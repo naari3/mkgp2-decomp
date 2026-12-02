@@ -226,7 +226,7 @@ void Tween::Set(float f, float t, short d) {
     rate = (lbl_806DABD8 * (t - f)) / d;
 }
 
-extern "C" float fn_8020A6CC(const FlowFaderF *self) {
+extern "C" float Tween_GetValue(const FlowFaderF *self) {
     int t = self->b;
     int n = self->a;
     float value;

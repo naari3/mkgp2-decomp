@@ -335,7 +335,7 @@ void SetRumbleMode(int a, int b, int c);
 unsigned char Sprite_AdvanceAnim(void *s, float step);
 void clStream_setVolume(int slot, int vol);
 unsigned char IsDone__16clCSPartsConquerFv(void *p);
-unsigned char fn_8014219C(void *p);
+unsigned char clCSPartsPlatform_IsDone(void *p);
 void SetRumbleOutput(int a, int b);
 unsigned char clStream_IsPlaying(int slot);
 unsigned char fn_80192010(int id);
@@ -424,7 +424,7 @@ struct GtSync *SyncSlot_GetRecv(void);
 struct GtItemPose *fn_8013BE98(int id);
 void clCSModel_SetRotation(void *m, float x, float y, float z);
 void PreviewModel_InitLists(void);
-void fn_801426A0(void *self, int idx, int kart);
+void clCSPartsPlatform_Spawn(void *self, int idx, int kart);
 void *clCSSceneGetTitle_Create(void);
 void clStream_stop(int slot);
 void SpriteAnim_SetFlag(void *sprite, int flag);
@@ -1200,7 +1200,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     for (i = 0; i < 6; i++) {
         HudRankSlot *s = RankSlot_GetByIndex(i);
         if (s != 0) {
-            fn_801426A0(f8, i, s->kart);
+            clCSPartsPlatform_Spawn(f8, i, s->kart);
         }
     }
     ProcessSystemTick(0);
@@ -1539,7 +1539,7 @@ void clCSSceneAccolade::Update() {
     case 2:
         self->fC->v14();
         self->fC->v18();
-        if (fn_8014219C(self->f8) == 1) {
+        if (clCSPartsPlatform_IsDone(self->f8) == 1) {
             self->state = 3;
             self->t = lbl_806D7E30;
         }

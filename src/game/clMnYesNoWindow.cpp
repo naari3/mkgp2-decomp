@@ -109,7 +109,7 @@ static inline void SpawnSpark(FlowSceneList *l, int id, int layer, float x, floa
 extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void ResCtrl_Clear(ResCtrl *ctrl);
-float fn_8020A6CC(FlowFader *fader);
+float Tween_GetValue(FlowFader *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
@@ -143,7 +143,7 @@ extern const float lbl_803C26AC[3];
 extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void ResCtrl_Clear(ResCtrl *ctrl);
-float fn_8020A6CC(FlowFader *fader);
+float Tween_GetValue(FlowFader *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
@@ -203,7 +203,7 @@ static inline void DrawButtonSprites(clMnSelNo *button) {
     ResCtrl c;
     int lay = button->layer;
     unsigned int col = button->Color();
-    float f = fn_8020A6CC(button->fade.p);
+    float f = Tween_GetValue(button->fade.p);
     ResCtrl_Clear(&c);
     c.resId = 0x72F;
     PlaceButtonSprite(button, c, col, lbl_806DAB00[0], lbl_806DAB08[0]);
@@ -235,7 +235,7 @@ static inline float TextRow(float row, float origin) {
 extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void ResCtrl_Clear(ResCtrl *ctrl);
-float fn_8020A6CC(FlowFader *fader);
+float Tween_GetValue(FlowFader *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
@@ -263,7 +263,7 @@ extern const float lbl_803C26AC[3];
  */
 
 extern "C" {
-float fn_8020A6CC(FlowFader *fader);
+float Tween_GetValue(FlowFader *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
@@ -310,7 +310,7 @@ static inline void DrawBackground(clMnSelYes *button) {
     ResCtrl c;
     int lay = button->layer;
     unsigned int col = button->Color();
-    float f = -fn_8020A6CC(button->fade.p);
+    float f = -Tween_GetValue(button->fade.p);
     ResCtrl_Clear(&c);
     c.resId = 0x72F;
     c.SetColor(col);
@@ -337,7 +337,7 @@ static inline void DrawBackground(clMnSelYes *button) {
  */
 
 extern "C" {
-float fn_8020A6CC(FlowFader *fader);
+float Tween_GetValue(FlowFader *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
@@ -378,7 +378,7 @@ extern const float lbl_803C2694[3];
  */
 
 extern "C" {
-float fn_8020A6CC(FlowFader *fader);
+float Tween_GetValue(FlowFader *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
@@ -422,7 +422,7 @@ extern const float lbl_803C2694[3];
  */
 
 extern "C" {
-float fn_8020A6CC(FlowFader *fader);
+float Tween_GetValue(FlowFader *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
@@ -465,7 +465,7 @@ extern const float lbl_803C2694[3];
  */
 
 extern "C" {
-float fn_8020A6CC(FlowFader *fader);
+float Tween_GetValue(FlowFader *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
@@ -655,20 +655,20 @@ clMnYesNoInterface::~clMnYesNoInterface() {}
 
 void clMnYesNoInterface::Animate() {
     bool sel = selected;
-    slideX = fn_8020A6CC(offX.p);
-    slideY = fn_8020A6CC(offY.p);
+    slideX = Tween_GetValue(offX.p);
+    slideY = Tween_GetValue(offY.p);
     FlowFaderF *ap = appear.p;
-    float p = fn_8020A6CC(pulse.p);
-    float a = fn_8020A6CC(ap);
+    float p = Tween_GetValue(pulse.p);
+    float a = Tween_GetValue(ap);
     a *= p;
     scale = lbl_806DAB18 * a;
-    scaleX = scale * fn_8020A6CC(zoomX.p);
-    scaleY = scale * fn_8020A6CC(zoomY.p);
+    scaleX = scale * Tween_GetValue(zoomX.p);
+    scaleY = scale * Tween_GetValue(zoomY.p);
     alpha = TweenI_GetValue(alphaF.p);
     fade.p->Step();
     pulse.p->Step();
     if (pulse.p->Done()) {
-        float v = fn_8020A6CC(pulse.p);
+        float v = Tween_GetValue(pulse.p);
         if (lbl_806DAB24 == v) {
             if (sel) {
                 Tween_Set(fade.p, 5, lbl_806DAB30, lbl_806DAB2C);
@@ -691,7 +691,7 @@ void clMnYesNoInterface::Animate() {
     zoomY.p->Step();
     if (sel) {
         if (zoomX.p->Done()) {
-            float v = fn_8020A6CC(zoomX.p);
+            float v = Tween_GetValue(zoomX.p);
             if (lbl_806DAB24 == v) {
                 Tween_Set(zoomX.p, 5, lbl_806DAB24, lbl_806DAB28);
                 Tween_Set(zoomY.p, 5, lbl_806DAB28, lbl_806DAB24);
@@ -715,7 +715,7 @@ void clMnYesNoInterface::Animate() {
     offY.p->Step();
     alphaF.p->Step();
     if (appear.p->Done()) {
-        float v = fn_8020A6CC(appear.p);
+        float v = Tween_GetValue(appear.p);
         switch (state) {
         case 0:
             if (lbl_806DAB98 == v) {
@@ -758,7 +758,7 @@ void clMnSelYes::Finish() {
 void clMnSelYes::DrawLabel() {
     ResCtrl c;
     int lay = layer;
-    float f = -fn_8020A6CC(fade.p);
+    float f = -Tween_GetValue(fade.p);
     float oy = lbl_806DAB10;
     unsigned int col = Color();
     if (kind == 1) {
@@ -768,8 +768,8 @@ void clMnSelYes::DrawLabel() {
         ResCtrl_Clear(&c);
         c.resId = 0x730;
         c.SetColor((col & ~0xFF) | TweenI_GetValue(fader70.p));
-        float sy = scaleY * fn_8020A6CC(fader78.p);
-        float sx = scaleX * fn_8020A6CC(fader74.p);
+        float sy = scaleY * Tween_GetValue(fader78.p);
+        float sx = scaleX * Tween_GetValue(fader74.p);
         c.SetScaleXY(sx, sy);
         float px = scaleX * (lbl_803C2688[0] + f) + (x + slideX);
         float py = scaleY * (lbl_803C2694[0] + oy) + (y + slideY);
@@ -811,7 +811,7 @@ void clMnSelYes::DrawCredits() {
     const char *pool = (const char *)lbl_803C25A8;
     int lay = layer;
     float oy;
-    float f = -fn_8020A6CC(fade.p);
+    float f = -Tween_GetValue(fade.p);
     oy = lbl_806DAB10;
     unsigned int col = Color();
     if (kind == 1) {
@@ -898,7 +898,7 @@ void clMnSelYes::Update() {
         fader74.p->Step();
         fader78.p->Step();
         if (fader74.p->Done()) {
-            float v = fn_8020A6CC(fader74.p);
+            float v = Tween_GetValue(fader74.p);
             if (lbl_806DAB38 == v) {
                 Tween_Set(fader74.p, 5, lbl_806DAB38, lbl_806DAB3C);
                 Tween_Set(fader78.p, 5, lbl_806DAB3C, lbl_806DAB38);
@@ -941,7 +941,7 @@ void clMnSelNo::Finish() {
 void clMnSelNo::DrawLabel() {
     ResCtrl c;
     int lay = layer;
-    float f = fn_8020A6CC(fade.p);
+    float f = Tween_GetValue(fade.p);
     float oy = lbl_806DAB10;
     float tx;
     unsigned int col = Color();
@@ -997,9 +997,9 @@ void clMnCdAllowDraw::Finish() {
 
 void clMnCdAllowDraw::Update() {
     ResCtrl c;
-    float off = fn_8020A6CC(offset.p);
-    float s = fn_8020A6CC(scale.p);
-    unsigned int col = (unsigned int)(lbl_806DAB58 * fn_8020A6CC(alpha.p)) | ~0xFF;
+    float off = Tween_GetValue(offset.p);
+    float s = Tween_GetValue(scale.p);
+    unsigned int col = (unsigned int)(lbl_806DAB58 * Tween_GetValue(alpha.p)) | ~0xFF;
     float px;
     if (flag) {
         px = x + off;
@@ -1017,7 +1017,7 @@ void clMnCdAllowDraw::Update() {
     scale.p->Step();
     alpha.p->Step();
     if (alpha.p->Done()) {
-        if (lbl_806DAB20 == fn_8020A6CC(alpha.p)) {
+        if (lbl_806DAB20 == Tween_GetValue(alpha.p)) {
             Tween_Set(alpha.p, 0xA, lbl_806DAB20, lbl_806DAB5C);
             return;
         }

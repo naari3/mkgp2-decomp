@@ -36,8 +36,8 @@ int TweenI_GetValue(FlowFader *);
 static inline void DrawEffect(ItemSelectChildSprite *self, int active) {
     ItemSelectChildEffect *effect = self->effect;
     float sx = effect->scale;
-    float sy = effect->scale * fn_8020A6CC(effect->fade.p);
-    float shift = effect->scale * (lbl_806DBDA8 - fn_8020A6CC(effect->fade.p));
+    float sy = effect->scale * Tween_GetValue(effect->fade.p);
+    float shift = effect->scale * (lbl_806DBDA8 - Tween_GetValue(effect->fade.p));
     for (int i = 0; i < 2; ++i) {
         SpriteHandle_SetPos(effect->handles[i],
             effect->scale * childEffectPositions[i][0] + effect->x,
@@ -48,21 +48,21 @@ static inline void DrawEffect(ItemSelectChildSprite *self, int active) {
         SpriteHandle_RecomputeCull(effect->handles[i]);
     }
     effect->fade.p->Step();
-    if (lbl_806DBDA8 == fn_8020A6CC(effect->fade.p)) effect->active = 0;
+    if (lbl_806DBDA8 == Tween_GetValue(effect->fade.p)) effect->active = 0;
     else effect->active = 1;
 }
 static inline void DrawOverlay(ItemSelectChildSprite *self, int active) {
     ItemSelectChildOverlay *overlay;
     int pulse;
     overlay = self->overlay;
-    float scale = overlay->scale * fn_8020A6CC(overlay->fade.p);
+    float scale = overlay->scale * Tween_GetValue(overlay->fade.p);
     SpriteHandle_SetPos(overlay->handles[0], overlay->x, overlay->y);
     SpriteHandle_SetScale(overlay->handles[0], scale, scale);
     SpriteHandle_SetCornerAlpha(overlay->handles[0], (unsigned char)TweenI_GetValue(overlay->alpha.p));
     SpriteHandle_SetActiveFlag(overlay->handles[0], active);
     SpriteHandle_RecomputeCull(overlay->handles[0]);
     pulse = 0;
-    if (lbl_806DBDA8 == fn_8020A6CC(overlay->fade.p)) pulse = active;
+    if (lbl_806DBDA8 == Tween_GetValue(overlay->fade.p)) pulse = active;
     SpriteHandle_SetPos(overlay->handles[1], overlay->x, overlay->y);
     SpriteHandle_SetScale(overlay->handles[1], scale, scale);
     SpriteHandle_SetCornerAlpha(overlay->handles[1], (unsigned char)TweenI_GetValue(overlay->pulse.p));
@@ -95,7 +95,7 @@ extern "C" void fn_8023DCEC(ItemSelectChildSprite *self, int active) {
     y = self->baseY - self->y;
     scale = self->scale;
     x = self->x;
-    scale += fn_8020A6CC(self->fade);
+    scale += Tween_GetValue(self->fade);
     SetItemPos(self->item, y + (childOffsets[3] + childOrigins[self->variant][1]),
         x + (childOffsets[2] + childOrigins[self->variant][0]));
     SetItemScale(self->item, scale);

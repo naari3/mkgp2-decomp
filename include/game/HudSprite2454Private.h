@@ -26,7 +26,7 @@ extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *, int);
 void ResCtrl_Clear(ResCtrl *);
 void ReleaseResource(int);
-float fn_8020A6CC(HudTween *);
+float Tween_GetValue(HudTween *);
 int TweenI_GetValue(HudByteTween *);
 #include "game/types/tween_set_order.h"
 void Tween_Set(HudTween *, int, float, float);

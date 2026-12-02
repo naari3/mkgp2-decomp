@@ -41,7 +41,7 @@ void clMnLabelManager_Free(void);
 void clMnLabelManager_Load(int arg);
 int clMnLabel_Add(int cur);
 FlowTask *clMnBackTask_Create(int arg);
-void fn_802043B8(FlowSceneList *list, int id);
+void clMnTaskManager_Kill(FlowSceneList *list, int id);
 int TweenI_GetValue(FlowFaderI *t);
 void TweenI_Set(FlowFaderI *t, int from, int to, short dur);
 FlowMgrInfo *clMnSetting_GetInstance(void);

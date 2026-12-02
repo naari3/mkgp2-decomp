@@ -246,7 +246,7 @@ static inline float ScaleFromOffset(float offset, float range, float factor, flo
 extern "C" void fn_80243464(clMrrDisp2 *self) {
     float value;
     float offset;
-    float fade = fn_8020A6CC(self->fade.p);
+    float fade = Tween_GetValue(self->fade.p);
     void *player = GetPlayerCarObject();
     if (player) {
         RivalPosition position;

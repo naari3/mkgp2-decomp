@@ -2,7 +2,7 @@
 
 extern void *GetPlayerCarObject(void *item);
 extern KartDriver *CarObject_GetRenderObj(void *car);
-extern void fn_80250AE8(void *target, int param, void *item);
+extern void clRubStar_OnItem(void *target, int param, void *item);
 extern void Show__9clRubDispFi(void *ise, int param);
 
 typedef struct KartItemBroadcast {
@@ -22,7 +22,7 @@ void KartItem_BroadcastParamToCarAndISE(KartItemBroadcast *item, int param)
     if (car != 0) {
         target = CarObject_GetRenderObj(car)->helper380;
         if (target != 0) {
-            fn_80250AE8(target, param, item);
+            clRubStar_OnItem(target, param, item);
         }
     }
     if (item->hasIse && item->ise != 0) {

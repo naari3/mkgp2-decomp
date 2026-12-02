@@ -2728,7 +2728,7 @@ order and no `extab_order`/`text_order` entry is needed.
 - Tween keeps its dummy-key view: the target has no record for it in this
   TU. FadeKey became the real clFloatCntSchedule later the same day (see
   "clFloatCntSchedule / clCntScheduleInterface in clFloatCntSchedule.cpp"). `Tween::Value`/`TweenI::Value` stay the extern "C"
-  `fn_8020A6CC`/`TweenI_GetValue` forms that matched before.
+  `Tween_GetValue`/`TweenI_GetValue` forms that matched before.
 
 ### clFloatCntSchedule / clCntScheduleInterface in clFloatCntSchedule.cpp (GC/2.6, 2026-12-01, lane 3)
 

@@ -60,7 +60,7 @@ void SpriteLayer_SetResource(int sprite, int id);
 void ResCtrl_Clear(ResCtrl *ctrl);
 #include "game/types/tween_set_order.h"
 void Tween_Set(FlowFader *fader, int frames, float from, float to);
-float fn_8020A6CC(FlowFader *fader);
+float Tween_GetValue(FlowFader *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void fn_801F9014(TextManager *tm, const unsigned short *text, ...);
@@ -156,7 +156,7 @@ void clRubStar::Refresh() {
             hidden = 1;
             kart = 0;
             f = fader.p;
-            Tween_Set(f, 10, fn_8020A6CC(f), lbl_806DC0E8);
+            Tween_Set(f, 10, Tween_GetValue(f), lbl_806DC0E8);
             DebugPrintf(base + 0x524);
         }
     } else if (hold != 1 && kart != k) {
@@ -207,7 +207,7 @@ void clRubStar::Update() {
     unsigned char vis = 1;
     Refresh();
     fader.p->Step();
-    if (fn_8020A6CC(fader.p) <= lbl_806DC0E8 && fader.p->Done()) {
+    if (Tween_GetValue(fader.p) <= lbl_806DC0E8 && fader.p->Done()) {
         active = 0;
         hidden = 1;
     }
@@ -218,7 +218,7 @@ void clRubStar::Update() {
         timer--;
     }
     {
-        int alpha = lbl_806DC0F0 * fn_8020A6CC(fader.p);
+        int alpha = lbl_806DC0F0 * Tween_GetValue(fader.p);
         int i;
         for (i = 0; i < 2; i++) {
             sprites[i]->SetAlpha(alpha);

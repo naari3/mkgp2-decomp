@@ -171,7 +171,7 @@ void clMnBackTask::Update() {
     }
     {
         CcNormal3D *m = self->model1.p;
-        SetModelAlpha(m, fn_8020A6CC(self->fade.p));
+        SetModelAlpha(m, Tween_GetValue(self->fade.p));
     }
     clNormal3D_Exec(self->model0.p);
     clNormal3D_Exec(self->model1.p);
@@ -200,7 +200,7 @@ clMnHandleFont::~clMnHandleFont() {
 void clMnHandleFont::Draw() {
     clMnHandleFont *self = this;
     ResCtrl ctrl;
-    float s = self->mul * fn_8020A6CC(self->scale.p);
+    float s = self->mul * Tween_GetValue(self->scale.p);
     int col = TweenI_GetValue(self->fade.p) | ~0xFF;
     ResCtrl_Clear(&ctrl);
     ctrl.resId = 0x8A2;
@@ -283,7 +283,7 @@ void clMnHandleTask::Update() {
         res = e->resId;
     }
     ResCtrl ctrl;
-    float s = fn_8020A6CC(self->scale.p);
+    float s = Tween_GetValue(self->scale.p);
     ctrl.resId = res;
     ctrl.Show(self->x, self->y, lbl_806DA878);
     ctrl.SetScale(s);
@@ -324,7 +324,7 @@ void clMnPedalFontRight::Draw() {
     clMnPedalFontRight *self = this;
     int type = self->type;
     ResCtrl ctrl;
-    float s = self->mul * fn_8020A6CC(self->scale.p);
+    float s = self->mul * Tween_GetValue(self->scale.p);
     float offX;
     float offY;
     int col = TweenI_GetValue(self->fade.p) | ~0xFF;
@@ -431,7 +431,7 @@ void clMnPedalFontLeft::Draw() {
         visible = 1;
     }
     ResCtrl ctrl;
-    float s = self->mul * fn_8020A6CC(self->scale.p);
+    float s = self->mul * Tween_GetValue(self->scale.p);
     float offX;
     float offY;
     int col = TweenI_GetValue(self->fade.p) | ~0xFF;
@@ -600,7 +600,7 @@ void clMnPedalSprTask::Update() {
     }
     {
         ResCtrl ctrl;
-        float s = fn_8020A6CC(self->scale.p);
+        float s = Tween_GetValue(self->scale.p);
         int col;
         ResCtrl_Clear(&ctrl);
         ctrl.resId = res;
@@ -675,7 +675,7 @@ void clMnTimeNumSpr::Finish() {
 void clMnTimeNumSpr::Update() {
     clMnTimeNumSpr *self = this;
     ResCtrl ctrl;
-    float s = fn_8020A6CC(self->scale.p);
+    float s = Tween_GetValue(self->scale.p);
     int col = (TweenI_GetValue(self->fade.p) & 0xFF) | ~0xFF;
     int d;
     d = fn_8020A900(self->seconds, 1);
@@ -703,7 +703,7 @@ void clMnTimeNumSpr::Update() {
     self->scale.p->Step();
     self->fade.p->Step();
     if (self->scale.p->Done()) {
-        if (lbl_806DA87C == fn_8020A6CC(self->scale.p)) {
+        if (lbl_806DA87C == Tween_GetValue(self->scale.p)) {
             Tween_Set(self->scale.p, 0x1E, lbl_806DA87C, lbl_806DA878);
         } else {
             self->finishState = 1;
@@ -730,7 +730,7 @@ void clMnTimeLightsSpr::Finish() {
 void clMnTimeLightsSpr::Update() {
     clMnTimeLightsSpr *self = this;
     ResCtrl c[2];
-    float s = fn_8020A6CC(self->scale.p);
+    float s = Tween_GetValue(self->scale.p);
     int col = TweenI_GetValue(self->fade.p) | ~0xFF;
     c[0].resId = lbl_803C01C4[self->index];
     c[1].resId = lbl_803C01C4[self->index];

@@ -7,7 +7,7 @@ extern const float lbl_806DBF58[2];
 extern const float lbl_806DBF60,lbl_806DBF64,lbl_806DBF68,lbl_806DBF6C,lbl_806DBF70,lbl_806DBF74,lbl_806DBF78;
 #include "game/types/tween_set_order.h"
 void Tween_Set(FlowFaderF *,int,float,float);
-float fn_8020A6CC(FlowFaderF *);
+float Tween_GetValue(FlowFaderF *);
 int TweenI_GetValue(FlowFaderI *);
 void TweenI_Set(FlowFaderI *,int,int,int);
 void ReleaseResource(int);
@@ -81,7 +81,7 @@ void clRnkDisp::Update() {
     switch(state) {
     case -1: if(g_countdownPhase<4) state=0; return;
     case 0:
-        offset=fn_8020A6CC(fade.p);
+        offset=Tween_GetValue(fade.p);
         fade.p->Step();
         if(fade.p->Done()) { offset=lbl_806DBF60; state=1; }
         break;
@@ -89,7 +89,7 @@ void clRnkDisp::Update() {
         if(g_countdownPhase<=2) { Tween_Set(scale.p,4,lbl_806DBF64,lbl_806DBF68); state=2; }
         break;
     case 2:
-        if(scale.p->Done() && lbl_806DBF64==fn_8020A6CC(scale.p)) state=3;
+        if(scale.p->Done() && lbl_806DBF64==Tween_GetValue(scale.p)) state=3;
         break;
     case 7:
         if(--countdown==0) { state=3; TweenI_Set(alpha.p,0,255,2); }
@@ -132,8 +132,8 @@ void clRnkDisp::Update() {
         float x=lbl_806DBF58[0]-offset;
         float y=lbl_806DBF58[1];
         active=1;
-        float rotationValue=fn_8020A6CC(rotation.p);
-        float scaleValue=fn_8020A6CC(scale.p);
+        float rotationValue=Tween_GetValue(rotation.p);
+        float scaleValue=Tween_GetValue(scale.p);
         for(int i=0;i<2;i++) {
             SpriteLayer_SetResource(sprites[i],resource);
             SpriteHandle_SetPos(sprites[i],x,y);
@@ -144,7 +144,7 @@ void clRnkDisp::Update() {
     for(int i=0;i<2;i++) { SpriteHandle_SetActiveFlag(sprites[i],active); SpriteHandle_RecomputeCull(sprites[i]); }
     scale.p->Step(); rotation.p->Step();
     if(scale.p->Done()) {
-        float value=fn_8020A6CC(scale.p);
+        float value=Tween_GetValue(scale.p);
         if(lbl_806DBF68==value) Tween_Set(scale.p,4,lbl_806DBF68,lbl_806DBF64);
         else if(lbl_806DBF64==value) Tween_Set(scale.p,1,lbl_806DBF64,lbl_806DBF64);
     }

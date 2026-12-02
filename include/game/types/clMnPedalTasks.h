@@ -51,7 +51,7 @@ void PreloadResource(int id);
 #include "game/types/tween_set_order.h"
 void Tween_Set(FlowFader *fader, int frames, float from, float to);
 void TweenI_Set(FlowFader *fader, int a, int b, int c);
-float fn_8020A6CC(FlowFader *fader);
+float Tween_GetValue(FlowFader *fader);
 int TweenI_GetValue(FlowFader *fader);
 extern float lbl_803C014C[15][2];
 extern float lbl_803C0228[2][2];

@@ -41,7 +41,7 @@ void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 #include "game/types/tween_set_order.h"
 void Tween_Set(FlowFader *fader, int frames, float from, float to);
 void TweenI_Set(FlowFader *fader, int a, int b, int c);
-float fn_8020A6CC(FlowFader *fader);
+float Tween_GetValue(FlowFader *fader);
 int TweenI_GetValue(FlowFader *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
@@ -1592,7 +1592,7 @@ void clMnPopup::Finish() {
 
 void clMnPopup::UpdateBadge() {
     ResCtrl unused;
-    float s = fn_8020A6CC(scale.p);
+    float s = Tween_GetValue(scale.p);
     int b = badge;
     if (msgId != 0x18) {
         if (b != 0) {
@@ -1637,7 +1637,7 @@ void clMnPopup::Update() {
         break;
     case 2:
         if (scaleX.p->Done()) {
-            if (lbl_806DAA98 == fn_8020A6CC(scaleX.p)) {
+            if (lbl_806DAA98 == Tween_GetValue(scaleX.p)) {
                 Tween_Set(scaleX.p, 5, lbl_806DAA98, lbl_806DAA9C);
                 Tween_Set(scaleY.p, 5, lbl_806DAAA0, lbl_806DAAA4);
                 Tween_Set(scale.p, 5, lbl_806DAAA8, lbl_806DAAAC);
@@ -1650,7 +1650,7 @@ void clMnPopup::Update() {
         break;
     case 4:
         if (scaleX.p->Done()) {
-            if (lbl_806DAA98 == fn_8020A6CC(scaleX.p)) {
+            if (lbl_806DAA98 == Tween_GetValue(scaleX.p)) {
                 Tween_Set(scaleX.p, 0xA, lbl_806DAA98, lbl_806DAAB0);
                 Tween_Set(scaleY.p, 0xA, lbl_806DAAA0, lbl_806DAAB4);
                 Tween_Set(scale.p, 0xA, lbl_806DAAA8, lbl_806DAAB8);
@@ -1671,9 +1671,9 @@ void clMnPopup::Update() {
         break;
     }
     float s;
-    float sx = fn_8020A6CC(scaleX.p);
-    float sy = fn_8020A6CC(scaleY.p);
-    s = fn_8020A6CC(scale.p);
+    float sx = Tween_GetValue(scaleX.p);
+    float sy = Tween_GetValue(scaleY.p);
+    s = Tween_GetValue(scale.p);
     ResCtrl unused;
     ctrls[0].SetColor(TweenI_GetValue(fade.p));
     float off = lbl_806DAABC * s;

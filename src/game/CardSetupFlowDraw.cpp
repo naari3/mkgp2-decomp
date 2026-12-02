@@ -96,7 +96,7 @@ void *__dynamic_cast(void *, int, const void *, const void *, int);
 void clMnTimeSprTask_SetTimer(void *, int);
 void clMnHandleTask_Close(void *);
 void clMnPedalSprTask_Close(void *);
-void fn_802043B8(FlowSceneList *, int);
+void clMnTaskManager_Kill(FlowSceneList *, int);
 void PlayStats_AccumulatePlayTime(int);
 void *ItemDisplay_GetOrCreate();
 void ItemDisplay_Start(void *, int);
@@ -182,7 +182,7 @@ void clRsCard::Update() {
             if (task) clMnHandleTask_Close(__dynamic_cast(task, 0, lbl_806D0910, lbl_806D08F8, 0));
             task = MnTaskManager_Find(this->list.p, 5);
             if (task) clMnPedalSprTask_Close(__dynamic_cast(task, 0, lbl_806D0908, lbl_806D08F8, 0));
-            fn_802043B8(this->list.p, 4);
+            clMnTaskManager_Kill(this->list.p, 4);
             this->state = 14;
             fn_8020AAD4(ItemDisplay_GetOrCreate());
             break;
@@ -244,7 +244,7 @@ void clRsCard::Result() {
     } else {
         task = MnTaskManager_Find(this->list.p, 6);
         if (task) clMnHandleTask_Close(__dynamic_cast(task, 0, lbl_806D0910, lbl_806D08F8, 0));
-        fn_802043B8(this->list.p, 4);
+        clMnTaskManager_Kill(this->list.p, 4);
         task = MnTaskManager_Find(this->list.p, 5);
         if (task) clMnPedalSprTask_Close(__dynamic_cast(task, 0, lbl_806D0908, lbl_806D08F8, 0));
         if (this->selection == 0) {
@@ -285,10 +285,10 @@ void clRsCard::Select() {
     } else {
         task = MnTaskManager_Find(this->list.p, 6);
         if (task) clMnHandleTask_Close(__dynamic_cast(task, 0, lbl_806D0910, lbl_806D08F8, 0));
-        fn_802043B8(this->list.p, 4);
+        clMnTaskManager_Kill(this->list.p, 4);
         task = MnTaskManager_Find(this->list.p, 5);
         if (task) clMnPedalSprTask_Close(__dynamic_cast(task, 0, lbl_806D0908, lbl_806D08F8, 0));
-        fn_802043B8(this->list.p, 1);
+        clMnTaskManager_Kill(this->list.p, 1);
         PlayStats_AccumulatePlayTime(1);
         if (this->selection == 0) {
             this->state = 4;

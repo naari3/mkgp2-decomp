@@ -38,7 +38,7 @@ void SpriteHandle_SetRGB(int sprite, unsigned char r, unsigned char g, unsigned 
 #include "game/types/tween_set_order.h"
 void Tween_Set(FlowFader *fader, int frames, float from, float to);
 void TweenI_Set(FlowFader *fader, int a, int b, int c);
-float fn_8020A6CC(FlowFader *fader);
+float Tween_GetValue(FlowFader *fader);
 int TweenI_GetValue(FlowFader *fader);
 int fn_8020A900(int value, int digit);
 void PreloadResource(int id);
@@ -94,7 +94,7 @@ struct GaugeMark {
             }
             side = g_gameMode == 1 ? 1 : 0;
             px = x + SpeedHud_rodata_803F10C0[side][6].x;
-            s = fn_8020A6CC(scale.p);
+            s = Tween_GetValue(scale.p);
             SpriteHandle_SetPos(sprite, px, SpeedHud_rodata_803F10C0[side][6].y);
             SpriteHandle_SetScale(sprite, s, s);
             SpriteHandle_SetActiveFlag(sprite, 1);
@@ -255,12 +255,12 @@ void clTimDisp::Update() {
             side = 1;
         }
         if (side == 0) {
-            off = fn_8020A6CC(slide.p);
+            off = Tween_GetValue(slide.p);
         } else {
-            off = -fn_8020A6CC(slide.p);
+            off = -Tween_GetValue(slide.p);
         }
-        ds = fn_8020A6CC(digitScale.p);
-        is = fn_8020A6CC(iconScale.p);
+        ds = Tween_GetValue(digitScale.p);
+        is = Tween_GetValue(iconScale.p);
         {
             int res = 0xB29;
             if (low) {

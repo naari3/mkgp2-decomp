@@ -25,7 +25,7 @@ void SetSyncTarget(int);
 void PlayerData_RefreshAllCupsComplete(void *);
 void HSD_StateInvalidate(unsigned int);
 void FlashFx_FadeOut(ContinueSettings *);
-void fn_802043B8(FlowSceneList *, int);
+void clMnTaskManager_Kill(FlowSceneList *, int);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
 }
 inline clRsContinue::clRsContinue()
@@ -70,7 +70,7 @@ void clRsContinue::Update() {
         if (route == 10) {
             FlashFx_FadeOut(g_flashFx);
             if (lbl_806DBFC8 == g_flashFx->value && fader.p->Value() == 255) {
-                fn_802043B8(list.p, 0);
+                clMnTaskManager_Kill(list.p, 0);
                 done = 1;
             }
         } else Start(route);

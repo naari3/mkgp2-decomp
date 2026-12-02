@@ -41,7 +41,7 @@ struct ItemSelectChildSprite {
 };
 extern "C" {
 extern const float lbl_806DBDA8, lbl_806DBDB0, lbl_806DBDB4;
-float fn_8020A6CC(FlowFader *);
+float Tween_GetValue(FlowFader *);
 #include "game/types/tween_set_order.h"
 void Tween_Set(FlowFader *, int, float, float);
 void TweenI_Set(FlowFader *, int, int, int);

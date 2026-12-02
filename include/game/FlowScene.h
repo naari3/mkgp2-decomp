@@ -177,7 +177,7 @@ struct FlowFaderF : FlowFader {
     FlowFaderF() : x(lbl_806DA880), y(lbl_806DA880), z(lbl_806DA880) {}
 #endif
     virtual void _key2();
-    float Value();                       /* fn_8020A6CC */
+    float Value();                       /* Tween_GetValue */
     void Set(float from, float to, short dur); /* Tween_Set */
 };
 

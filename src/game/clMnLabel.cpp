@@ -78,8 +78,8 @@ void clMnLabel::Update() {
     }
     if (self->prev != self->cur) {
         int res = lbl_803C0300[self->prev];
-        float px = lbl_806DA8D0 + fn_8020A6CC(self->slideOut.p);
-        float s = fn_8020A6CC(self->scale.p);
+        float px = lbl_806DA8D0 + Tween_GetValue(self->slideOut.p);
+        float s = Tween_GetValue(self->scale.p);
         ResCtrl_Clear(&ctrl);
         ctrl.resId = res;
         ctrl.Show(px, lbl_806DA8D4, 1.0f);
@@ -93,7 +93,7 @@ void clMnLabel::Update() {
         res = lbl_803C0300[self->cur];
         ResCtrl_Clear(&ctrl);
         ctrl.resId = res;
-        ctrl.Show(lbl_806DA8D0 + fn_8020A6CC(self->slideIn.p), lbl_806DA8D4, 1.0f);
+        ctrl.Show(lbl_806DA8D0 + Tween_GetValue(self->slideIn.p), lbl_806DA8D4, 1.0f);
         ctrl.SetColor(col);
         SpriteHandle_DrawOnce(&ctrl, self->layer);
     } else {
@@ -108,7 +108,7 @@ void clMnLabel::Update() {
     self->slideIn.p->Step();
     self->scale.p->Step();
     if (self->slideOut.p->Done()) {
-        float v = fn_8020A6CC(self->slideOut.p);
+        float v = Tween_GetValue(self->slideOut.p);
         if (lbl_806DA8D8 == v) {
             Tween_Set(self->slideOut.p, 6, lbl_806DA8D8, lbl_806DA8DC);
             Tween_Set(self->scale.p, 6, lbl_806DA8E0, 1.0f);
@@ -124,7 +124,7 @@ void clMnLabel::Update() {
         }
     }
     if (self->slideIn.p->Done()) {
-        float v = fn_8020A6CC(self->slideIn.p);
+        float v = Tween_GetValue(self->slideIn.p);
         if (lbl_806DA8F0 == v) {
             Tween_Set(self->slideIn.p, 0xF, lbl_806DA8F0, lbl_806DA8F4);
         } else if (lbl_806DA8F4 == v) {

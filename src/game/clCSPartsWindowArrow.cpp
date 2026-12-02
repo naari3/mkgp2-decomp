@@ -15,7 +15,7 @@
 
 extern "C" {
 void MemoryManager_TimedFree(void *p);
-void fn_8013B87C(void *p, int flag);
+void clCSModel_dtor(void *p, int flag);
 extern void *__vt__17clCSPartsInerface[];
 extern void *__vt__9clCSParts[];
 extern void *__vt__20clCSPartsWindowArrow[];

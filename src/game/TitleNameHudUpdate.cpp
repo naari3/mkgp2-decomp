@@ -4,10 +4,10 @@
 static inline void UpdateSprites(clTitleDisp2 *hud) {
     if (hud->title >= 0) {
         float off, x, y, s;
-        off = fn_8020A6CC(hud->slide.p);
+        off = Tween_GetValue(hud->slide.p);
         y = lbl_806DC140.y;
         x = lbl_806DC140.x - off;
-        s = fn_8020A6CC(hud->scale.p);
+        s = Tween_GetValue(hud->scale.p);
         SpriteHandle_SetScale(hud->sprites[0], s, s);
         SpriteHandle_SetPos(hud->sprites[0], x, y);
         SpriteHandle_SetActiveFlag(hud->sprites[0], 1);
@@ -138,7 +138,7 @@ void clTitleDisp2::Update() {
         break;
     case 2:
         if (scale.p->Done()) {
-            if (lbl_806DC158 == fn_8020A6CC(scale.p)) {
+            if (lbl_806DC158 == Tween_GetValue(scale.p)) {
                 state = 3;
             }
         }
@@ -171,7 +171,7 @@ void clTitleDisp2::Update() {
     }
     scale.p->Step();
     if (scale.p->Done()) {
-        float v = fn_8020A6CC(scale.p);
+        float v = Tween_GetValue(scale.p);
         if (lbl_806DC15C == v) {
             Tween_Set(scale.p, 4, lbl_806DC15C, lbl_806DC158);
         } else if (lbl_806DC158 == v) {

@@ -8,7 +8,7 @@ C_REGION_BEGIN
  * out-of-line copy CW emits is superseded by the strong definition in
  * csAnim_Reset.c, which sits at the address following this TU.
  *
- * fn_8013B87C is the CSAnim destructor: deleting `next` inlines the dtor
+ * clCSModel_dtor is the CSAnim destructor: deleting `next` inlines the dtor
  * recursively up to the inline depth limit, and only the innermost level
  * calls the ResCtrl member dtor out of line (weak copy dtor_80082960).
  *
@@ -289,7 +289,7 @@ CSAnim::~CSAnim() {
 #pragma cplusplus off
 C_REGION_BEGIN
 
-CSAnim *fn_8013B9A0(CSAnim *n, int res, int res20, int mode, CSAnimKey *keys, int id) {
+CSAnim *clCSModel_ctor(CSAnim *n, int res, int res20, int mode, CSAnimKey *keys, int id) {
     n->id = id;
     n->keys = 0;
     ResCtrl_Init(&n->res);

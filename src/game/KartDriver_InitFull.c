@@ -4333,7 +4333,7 @@ void Vec3_Normalize(Vec3f *, Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 void fn_80245704(void *);
 void Update__9clRubDispFv(void *);
-void fn_80250984(void *);
+void clRubStar_Update(void *);
 extern unsigned char g_finalLapCoinJumpEnabled;
 extern const char lbl_806D2548_p27[8], lbl_806D2550_p27[5], KartDriver_InitFull_rodata_802EADBC_p27[];
 extern float lbl_806CF018;
@@ -4664,7 +4664,7 @@ overlay->y = (float)((int)(lbl_806D2638 * (float)__fabs(dot)) + 180);
 fn_80245704(obj->overlay);
 }
 if (obj->field374 != -1) Update__9clRubDispFv(obj->field378);
-if (obj->field380) fn_80250984(obj->field380);
+if (obj->field380) clRubStar_Update(obj->field380);
 return 1;
 }
 #pragma cplusplus reset

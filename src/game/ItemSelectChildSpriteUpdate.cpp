@@ -20,7 +20,7 @@ extern "C" void fn_8023E324(ItemSelectChildSprite *self, int active) {
         }
         break;
     case 0:
-        self->y = fn_8020A6CC(self->slide.p);
+        self->y = Tween_GetValue(self->slide.p);
         self->slide.p->Step();
         if (self->slide.p->Done()) {
             self->state = 1;
@@ -34,7 +34,7 @@ extern "C" void fn_8023E324(ItemSelectChildSprite *self, int active) {
         }
         break;
     case 2:
-        self->scale = fn_8020A6CC(self->slide.p);
+        self->scale = Tween_GetValue(self->slide.p);
         self->slide.p->Step();
         if (self->slide.p->Done()) {
             self->state = 3;
@@ -43,7 +43,7 @@ extern "C" void fn_8023E324(ItemSelectChildSprite *self, int active) {
         }
         break;
     case 3:
-        self->scale = fn_8020A6CC(self->slide.p);
+        self->scale = Tween_GetValue(self->slide.p);
         self->slide.p->Step();
         if (self->slide.p->Done()) {
             self->state = 4;
@@ -57,7 +57,7 @@ extern "C" void fn_8023E324(ItemSelectChildSprite *self, int active) {
         }
         break;
     case 5:
-        self->y = fn_8020A6CC(self->slide.p);
+        self->y = Tween_GetValue(self->slide.p);
         self->slide.p->Step();
         if (self->slide.p->Done()) {
             self->state = 6;

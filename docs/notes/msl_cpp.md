@@ -48,7 +48,7 @@ fn_801E4AF4, fn_801E5454).
 
 Matched with the real headers after long hand sweeps had failed:
 
-- `it = list.erase(it)` loops (fn_80204218, Draw__14clCTaskManagerFv, about 300 hand-written
+- `it = list.erase(it)` loops (clMnTaskManager_Draw, Draw__14clCTaskManagerFv, about 300 hand-written
   forms tried): the list<void const*> iterator is converted back to the
   list<T*> iterator, which is where the extra stack copies come from.
 - `std::vector<KeyGroup> groups(5)` + `for (int i = 0; i < groups.size(); i++)
@@ -155,7 +155,7 @@ external ownership changes. Without it the linked DOL grows by 32 bytes.
 ## Where else to look
 
 Any near miss around an error string from MSL, or with hand-written
-`Ring` / `Vector` / `SharedPtr` / `length_error` helpers: fn_80204218
+`Ring` / `Vector` / `SharedPtr` / `length_error` helpers: clMnTaskManager_Draw
 (iterator temps), fn_801BF644 / NameEntry_Update (`vector::at`), WarpZoneVector,
 the list code in clItemBoxManager.  Compile the real header with the element
 size of the target and compare (see the mangled-name mapping above).

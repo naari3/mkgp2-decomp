@@ -1063,7 +1063,7 @@ c17_u8: MWRTTI __dynamic_cast NULL target and equal-type cases must share a shor
 ## c17_u5_20261107
 Source: Codex worker c17_u5_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c17_u5: fn_8020A6CC 104B float Value draft improves 78.65385 -> 92.88461 with direct extern-C const Tween *__restrict parameter and int duration cache. Restrict moves elapsed load before stwu; int duration removes extra extsh. Inline restricted whole-body helper regresses74.23077; double return type is invariant78.65385. Remaining elapsed/duration GPR and float-return coalescing residuals leave source100B vs target104B. Keep singleton NonMatching. Add owned @61/@62 EH bridges; full fallback DOL SHA-1 exact, no native gain.
+c17_u5: Tween_GetValue 104B float Value draft improves 78.65385 -> 92.88461 with direct extern-C const Tween *__restrict parameter and int duration cache. Restrict moves elapsed load before stwu; int duration removes extra extsh. Inline restricted whole-body helper regresses74.23077; double return type is invariant78.65385. Remaining elapsed/duration GPR and float-return coalescing residuals leave source100B vs target104B. Keep singleton NonMatching. Add owned @61/@62 EH bridges; full fallback DOL SHA-1 exact, no native gain.
 
 ## c17_u7_20261107
 Source: Codex worker c17_u7_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 240 B.
@@ -1733,7 +1733,7 @@ c19_u311: ModelBank_GetInstance fresh83.987656->100%/324B. Actual independently 
 ## c19_u319_20261107
 Source: Codex worker c19_u319_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c19_u319: fn_8020A6CC improves92.88461->94.03846 by int t=self->b plus if((short)t<=0). This exactly reproduces target elapsed r4/duration r5 and extsh. r0,r4; prior short t destructive extension kept elapsed in r0. Scalar interpolation-only inline helper is text-invariant94.03846. Literal coefficient0.125f is FP-invariant and shifts anonymous constants into preexisting @61/@62 EH bridges (93.84615); retain external constant. Remaining f2/f3/f1 scratch homes and final fmadds f0;fmr f1,f0 differ from direct-f1 source, source100 vs104B. No native gain; honest singleton NonMatching, all fallback-linked DOL SHA1 exact.
+c19_u319: Tween_GetValue improves92.88461->94.03846 by int t=self->b plus if((short)t<=0). This exactly reproduces target elapsed r4/duration r5 and extsh. r0,r4; prior short t destructive extension kept elapsed in r0. Scalar interpolation-only inline helper is text-invariant94.03846. Literal coefficient0.125f is FP-invariant and shifts anonymous constants into preexisting @61/@62 EH bridges (93.84615); retain external constant. Remaining f2/f3/f1 scratch homes and final fmadds f0;fmr f1,f0 differ from direct-f1 source, source100 vs104B. No native gain; honest singleton NonMatching, all fallback-linked DOL SHA1 exact.
 
 ## c20_u5_20261108
 Source: Codex worker c20_u5_20261108 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -2008,7 +2008,7 @@ c21_u182: Fresh baseline98.41791%/264B has optimization pragmas; removing them i
 ## c21_u193_20261108
 Source: Codex worker c21_u193_20261108 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c21_u193 fn_8020A6CC: double result local (arithmetic stays float, API stays float) gives95.0%/104B, EH/index100, vs baseline94.03846%/100B. Common frsp f1,f0 replaces target fmr, early result homes f0 vs target f1; FP conversion/rate/coefficient cycle remains. This is a fuzzy extent improvement, not proof of original double result type. Output-reference inline90.19231%/100B changes FP webs but no copy. Unsuffixed0.125 gives91.53846%/104B, lfd/fmadd/frsp plus existing bridge collision, rejected. Retain highest genuine double-result draft NonMatching; no pool residual or valid B subset; coordinator fallback DOL SHA1 exact, zero native gain.
+c21_u193 Tween_GetValue: double result local (arithmetic stays float, API stays float) gives95.0%/104B, EH/index100, vs baseline94.03846%/100B. Common frsp f1,f0 replaces target fmr, early result homes f0 vs target f1; FP conversion/rate/coefficient cycle remains. This is a fuzzy extent improvement, not proof of original double result type. Output-reference inline90.19231%/100B changes FP webs but no copy. Unsuffixed0.125 gives91.53846%/104B, lfd/fmadd/frsp plus existing bridge collision, rejected. Retain highest genuine double-result draft NonMatching; no pool residual or valid B subset; coordinator fallback DOL SHA1 exact, zero native gain.
 
 ## c21_u192_20261108
 Source: Codex worker c21_u192_20261108 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -2148,7 +2148,7 @@ c23_u157 acLib fn_80255154 improves 93.79204->94.37168 (912->908 B), extab100/in
 ## c23_u174_20261109
 Source: Codex worker c23_u174_20261109 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 5 fn / 3488 B.
 
-c23_u174 fn_8020A6CC 95 -> 100%/104B: restore float output and name the intermediate float step = rate*t; then step = from + coefficient*step; value = step. This changes FP allocation and preserves the target fmadds f0;fmr f1,f0, all 26 instructions exact. Remove copied unused scaffolding and reuse canonical FlowFaderF x/y/z to avoid bias @61 colliding with prior add-only EH bridges; bias becomes @31, add own @32/@33 -> etb19420/eti29B1C. Matching flag, text/EH/index100, source main.elf input at8020A6CC size104, coordinator full DOL SHA1 exact. Inline coefficient helper split the FMA; double API/result coalesced the final copy, both rejected. No new ranges/shared headers/build logic.
+c23_u174 Tween_GetValue 95 -> 100%/104B: restore float output and name the intermediate float step = rate*t; then step = from + coefficient*step; value = step. This changes FP allocation and preserves the target fmadds f0;fmr f1,f0, all 26 instructions exact. Remove copied unused scaffolding and reuse canonical FlowFaderF x/y/z to avoid bias @61 colliding with prior add-only EH bridges; bias becomes @31, add own @32/@33 -> etb19420/eti29B1C. Matching flag, text/EH/index100, source main.elf input at8020A6CC size104, coordinator full DOL SHA1 exact. Inline coefficient helper split the FMA; double API/result coalesced the final copy, both rejected. No new ranges/shared headers/build logic.
 
 ## c25_u3_20261110
 Source: Codex worker c25_u3_20261110 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.

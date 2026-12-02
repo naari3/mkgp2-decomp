@@ -13,7 +13,7 @@ void clMnSystem01Single::Update() {
     list.p->Update();
     if (task == 0) {
         if (state == -1 && TweenI_GetValue(fade.p) == 0xFF) {
-            fn_802043B8(list.p, 0);
+            clMnTaskManager_Kill(list.p, 0);
             done = true;
         } else {
             Factory();

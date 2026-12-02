@@ -12,7 +12,7 @@ void SpriteLayer_SetResource(int, int);
 void SpriteHandle_Destroy(int);
 #include "game/types/tween_set_order.h"
 void Tween_Set(FlowFaderF *,int,float,float);
-float fn_8020A6CC(FlowFaderF *);
+float Tween_GetValue(FlowFaderF *);
 void SpriteHandle_SetPos(int,float,float);
 void SpriteHandle_SetScale(int,float,float);
 }
@@ -113,8 +113,8 @@ void clLapDisp::Update() {
     }
     if(state!=4) {
         int position=this->position;
-        float offset=fn_8020A6CC(fade.p);
-        float scale=fn_8020A6CC(this->scale.p);
+        float offset=Tween_GetValue(fade.p);
+        float scale=Tween_GetValue(this->scale.p);
         for(int i=0;i<3;i++) {
             SpriteHandle_SetPos(sprites[i],LapDispUpdate_rodata_803E5CE8[position][0]+LapDispUpdate_rodata_803E5D00[i][0]-offset,LapDispUpdate_rodata_803E5CE8[position][1]+LapDispUpdate_rodata_803E5D00[i][1]);
             SpriteHandle_SetScale(sprites[i],scale,scale);

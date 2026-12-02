@@ -183,7 +183,7 @@ void clRubMark::Update() {
     }
     {
         float py, px, t;
-        t = fn_8020A6CC(scale.p);
+        t = Tween_GetValue(scale.p);
         px = lbl_806DC09C * t + x;
         py = lbl_806DC0A0 * t + y;
         unsigned char alpha[2] = {0, 0};
@@ -252,7 +252,7 @@ void clRubBack::Update() {
     if (active) {
         float px = x;
         float py = y;
-        float s = fn_8020A6CC(scale.p);
+        float s = Tween_GetValue(scale.p);
         SpriteHandle_SetPos(sprite, px, py);
         SpriteHandle_SetScale(sprite, s, s);
         SpriteHandle_SetCornerAlpha(sprite, TweenI_GetValue(fade.p));

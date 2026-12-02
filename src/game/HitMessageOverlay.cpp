@@ -135,7 +135,7 @@ extern unsigned char FaceEffect_IsEmblemId__Fi(int line);
 extern unsigned char FaceEffect_GetSlotRes(int *outVoice, int *outLine, int *outExtra, int set, int character);
 #include "game/types/tween_set_order.h"
 void Tween_Set(clFloatCounter *t, int frames, float from, float to);
-float fn_8020A6CC(clFloatCounter *t);
+float Tween_GetValue(clFloatCounter *t);
 void ResCtrl_Clear(ResCtrl *c);
 void SpriteHandle_DrawOnce(ResCtrl *c, int layer);
 extern void PreloadResource(int id);
@@ -241,7 +241,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
     c.tail[0] = 1;
     c.tail[1] = 4;
     c.tail[2] = 1;
-    c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - fn_8020A6CC(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
+    c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - Tween_GetValue(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
     c.SetScaleXY(lbl_806D4EB4, lbl_806D4EB8);
     c.rot = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
     SpriteHandle_DrawOnce(&c, 4);
@@ -249,7 +249,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
     if (HitMessageOverlay_data_806CF278 != -1) {
         ResCtrl_Clear(&c);
         c.resId = HitMessageOverlay_data_806CF278;
-        c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - fn_8020A6CC(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
+        c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - Tween_GetValue(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
         c.SetScaleXY(lbl_806D4EC0, lbl_806D4EC4);
         c.rot = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
         SpriteHandle_DrawOnce(&c, 4);
@@ -258,7 +258,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
     if (HitMessageOverlay_bss_806D1494 != -1) {
         ResCtrl_Clear(&c);
         c.resId = HitMessageOverlay_bss_806D1494;
-        c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - fn_8020A6CC(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
+        c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - Tween_GetValue(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
         c.scaleY = c.scaleX = lbl_806D4EC8;
         c.rot = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
         SpriteHandle_DrawOnce(&c, 4);
@@ -271,18 +271,18 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
         if (HitMessageOverlay_bss_806D1498 == 1) {
             off = lbl_806D4ECC;
         }
-        c.Show(lbl_806D4EB0, off + (lbl_806D4EA8 + (lbl_806D4EAC - fn_8020A6CC(HitMessageOverlay_bss_806D148C))), lbl_806D4E94);
+        c.Show(lbl_806D4EB0, off + (lbl_806D4EA8 + (lbl_806D4EAC - Tween_GetValue(HitMessageOverlay_bss_806D148C))), lbl_806D4E94);
         c.SetScale(HitMessageOverlay_FrameUpdate_rodata_80328BC4[HitMessageOverlay_bss_806D1498]);
         c.rot = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
         SpriteHandle_DrawOnce(&c, 4);
     }
 
     {
-        float blink = fn_8020A6CC(HitMessageOverlay_bss_806D1490);
+        float blink = Tween_GetValue(HitMessageOverlay_bss_806D1490);
         unsigned int col = (unsigned int)(lbl_806D4ED0 * blink) | 0xFFFFFF00;
         ResCtrl_Clear(&c);
         c.resId = 0xC6C;
-        c.Show(lbl_806D4EB0, lbl_806D4ED4 + (lbl_806D4EAC - fn_8020A6CC(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
+        c.Show(lbl_806D4EB0, lbl_806D4ED4 + (lbl_806D4EAC - Tween_GetValue(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
         c.SetScale(lbl_806D4EDC * blink + lbl_806D4ED8);
         c.SetColor(col);
         SpriteHandle_DrawOnce(&c, 4);
