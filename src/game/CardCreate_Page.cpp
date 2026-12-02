@@ -4320,45 +4320,6 @@ unsigned char Sci2Card_IsStatus2Five(void *);
 unsigned char Sci2Card_IsStatus2A(void *);
 unsigned char Sci2Card_IsStatus3Five(void *);
 }
-static inline int Reprint_CheckError_p16()
-{
-int error = 1;
-void *card = Sci2Card_Singleton_Get();
-if (Sci2Card_IsRetryExhausted(card) == 1) error = 101;
-else if (Sci2Card_IsStatus2Two(card) == 1) error = 102;
-else if (Sci2Card_IsStatus2Three(card) == 1) error = 104;
-else if (Sci2Card_IsStatus2Five(card) == 1) error = 105;
-else if (Sci2Card_IsStatus2A(card) == 1) error = 106;
-else if (Sci2Card_IsStatus3Five(card) == 1) error = 2;
-return error;
-}
-static inline void Reprint_DrawItems_p16(TestPage *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 30) {
-if (self->text != 0)
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
-static inline unsigned char Reprint_HasFatalError_p16(TestPage *self)
-{
-int error = self->error;
-if (error == 1) return 0;
-if (self->text == 0) return 0;
-if (error == 101) return 1;
-if (error == 102) return 1;
-if (error == 104) return 1;
-if (error == 100) return 1;
-if (error == 105) return 1;
-if (error == 106) return 1;
-if (error == 2) return 1;
-if (error == 6) return 1;
-if (error == 7) return 1;
-if (error == 255) return 1;
-return 0;
-}
 struct RepairWords3 {
 unsigned int w[3];
 };
@@ -4448,7 +4409,7 @@ self->tick = CardRW_DataRepair_Page_data_803FDD38[self->step].tick;
 self->error = 1;
 self->failed = 0;
 g_playerData_p16 = Repair_GetBackup(self)->player;
-self->error = Reprint_CheckError_p16();
+self->error = Reprint_CheckError();
 if (self->error != 1) {
 self->failed = 1;
 self->step = 6;
@@ -4485,11 +4446,11 @@ self->failed = 0;
 ++self->step;
 self->tick = CardRW_DataRepair_Page_data_803FDD38[self->step].tick;
 }
-if (self->failed && Reprint_HasFatalError_p16(self)) self->blink = 31;
+if (self->failed && Reprint_HasFatalError(self)) self->blink = 31;
 } else {
 unsigned char leave = 1;
 if (CardRW_ErrorDisplay(self, 0, 1, 0) && !input->Pressed(0x1000)) leave = 0;
-if (!Reprint_HasFatalError_p16(self) || leave) {
+if (!Reprint_HasFatalError(self) || leave) {
 self->next = 5;
 CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 6);
 }
@@ -4497,7 +4458,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 6);
 }
 }
 if (phase == 2) {
-Reprint_DrawItems_p16(self, (*(MenuItem (*)[])&CardRW_DataRepair_Page_data_803FCC60), self->sub + 4);
+Reprint_DrawItems(self, (*(MenuItem (*)[])&CardRW_DataRepair_Page_data_803FCC60), self->sub + 4);
 if (self->text != 0) {
 unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
