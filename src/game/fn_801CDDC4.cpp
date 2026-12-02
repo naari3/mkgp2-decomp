@@ -1,4 +1,5 @@
 #include "game/types/clFlowTaPlease.h"
+#include "game/types/PlayerData.h"
 #include "game/GpPleaseUpdate_private.h"
 extern "C" {
 void fn_801A0004(void *);
@@ -323,9 +324,9 @@ void RaceSlot_InitSlot(int, int, int, int, int);
 void fn_801B7CD0(int);
 extern int g_characterId;
 extern unsigned char g_lakituStartAnimDone, lbl_806D1290, g_rendererGateFlag;
-extern unsigned char g_playerData[0x2000];
+extern PlayerData g_playerData;
 extern const float lbl_806D9E88, lbl_806D9EA8, lbl_806D9EB0, lbl_806D9EB4;
-static inline PlayerCharacterView *GetPlayerCharacter() { return (PlayerCharacterView *)g_playerData; }
+static inline PlayerCharacterView *GetPlayerCharacter() { return (PlayerCharacterView *)&g_playerData; }
 static inline void InitPlayerSlot(int seed, int character) {
     RaceSlot_InitSlot(seed, GetDisplayBufferIndex(), character, 1, 0);
 }

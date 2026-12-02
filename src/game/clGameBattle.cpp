@@ -15,6 +15,7 @@
  * The parts keep their own declarations, renamed with `_pN`
  * (tools/extab_user_renames.json maps them back). */
 #include "game/types/text_word.h"
+#include "game/types/PlayerData.h"
 #include "game/types/arg_order.h"
 #include "game/types/reg_args.h"
 #include "game/types/bitfields.h"
@@ -751,7 +752,7 @@ extern int lbl_806D1350;
 extern int VSMode_FrameUpdate_bss_806D1310;
 extern int lbl_806D1314;
 extern unsigned char g_raceEnded;
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 extern VsCarObject *g_carObjects[];
 extern ItemSelectView *g_itemSelects[];
 extern unsigned char lbl_806D1191;
@@ -805,7 +806,7 @@ void PlayStats_IncVsPeerCount(void);
 void VoiceQueue_Clear(int a);
 void *GetInputManager(void);
 VsInputPlayer *InputMgr_GetPlayer(void *mgr, int index);
-int GetCoinMilage(unsigned char *playerData);
+int GetCoinMilage(PlayerData *playerData);
 void *GetPlayerCarObject(void);
 void CoinJumpFlasher_Toggle(void *car);
 CommKartSlot *RingBuffer_GetKartSlot(int kart);
@@ -993,7 +994,7 @@ int clGameBattle::Update()
     }
 
     pad = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (!g_raceEnded && pad->Held(0x400) && GetCoinMilage(g_playerData) >= 4000) {
+    if (!g_raceEnded && pad->Held(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
         CoinJumpFlasher_Toggle(GetPlayerCarObject());
     }
 

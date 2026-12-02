@@ -1,6 +1,7 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
 #include "game/types/arg_order.h"
+#include "game/types/PlayerData.h"
 /* RaceScene_Init (0x800A1D80): constructor of the race scene. Builds the
  * course, camera, player kart, path manager, Lakitu, HUD and the per-race
  * managers, logging the heap use after each step, then preloads the
@@ -177,7 +178,7 @@ extern HsdRefObj *g_raceRenderTarget;
 extern RaceCamera *g_raceCamera;
 extern CarObject *g_carObjects[4];
 extern ItemSelect *g_itemSelects[4];
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 extern unsigned char g_namCamFlag;
 extern void *g_playerRenderObj;
 extern PathManager *g_pathManager;
@@ -308,7 +309,7 @@ static inline void CarObject_ApplyInput_Reordered(void * a0, float a1, float a2,
 #endif
 void CarObject_FrameUpdate(void *car, unsigned int held);
 void ItemBox_ProcessPickup(void *sel, void *car, int a, unsigned int held, int b, float steer);
-int GetCoinMilage(unsigned char *playerData);
+int GetCoinMilage(PlayerData *playerData);
 void CoinJumpFlasher_Toggle(void *car);
 void RankingMgr_UpdatePositions(void *ai);
 float *Path_LookupCheckpointOffset(void *path, int a, int b);
@@ -361,8 +362,8 @@ void ItemSelect_Reset(void *sel, int flag);
 void RaceResult_StoreLatest(int charId, int pos, float best, float total);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
-void fn_801D680C(unsigned char *playerData, int cup, int round, int win);
-void fn_801D67F4(unsigned char *playerData);
+void fn_801D680C(PlayerData *playerData, int cup, int round, int win);
+void fn_801D67F4(PlayerData *playerData);
 void fn_80253D00(void *hud);
 void Object_SetByte10_Return1(void *scene, int v);
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
@@ -590,7 +591,7 @@ clGameSingle::clGameSingle()
         char *render = (char *)CarObject_GetRenderObj(g_carObjects[0]);
         *(int *)(render + 0x238) = 1;
     }
-    KartItem_SetShortArray34a(CarObject_GetRenderObj(g_carObjects[0]), g_playerData);
+    KartItem_SetShortArray34a(CarObject_GetRenderObj(g_carObjects[0]), (unsigned char *)&g_playerData);
     VoiceSystem_BindKartCarObject(g_playerKartSlot, g_carObjects[0]);
     if (g_namCamFlag) {
         KartItem_SetField358(CarObject_GetRenderObj(g_carObjects[0]), GetDisplayBufferIndex());
@@ -929,7 +930,7 @@ int clGameSingle::Update()
     CarObject_ApplyInput(g_carObjects[0], accel, steer, brake, started);
     CarObject_FrameUpdate(g_carObjects[0], held);
     ItemBox_ProcessPickup(g_itemSelects[0], g_carObjects[0], 0, held, 1, steer);
-    if (!g_raceEnded && pad->Held(0x400) && GetCoinMilage(g_playerData) >= 4000) {
+    if (!g_raceEnded && pad->Held(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
         CoinJumpFlasher_Toggle(g_carObjects[0]);
     }
     RankingMgr_UpdatePositions(this->ai);
@@ -1029,10 +1030,10 @@ int clGameSingle::Update()
                                                            g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
             SetRaceResultLatestPtr(REG_ARGS1((void *)g_raceResultCode)); /* r3 still holds the rank just stored */
             if (g_finalRacePosition == 0) {
-                fn_801D680C(g_playerData, g_cupId - 1, g_roundIndex, 1);
+                fn_801D680C(&g_playerData, g_cupId - 1, g_roundIndex, 1);
             } else {
-                fn_801D680C(g_playerData, g_cupId - 1, g_roundIndex, 0);
-                fn_801D67F4(g_playerData);
+                fn_801D680C(&g_playerData, g_cupId - 1, g_roundIndex, 0);
+                fn_801D67F4(&g_playerData);
             }
             fn_80253D00(this->hud);
             Object_SetByte10_Return1(this->scene, 1);

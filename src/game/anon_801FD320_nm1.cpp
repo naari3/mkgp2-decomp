@@ -3,6 +3,7 @@
  */
 
 #include "game/types/clMnCardClasses.h"
+#include "game/types/PlayerData.h"
 
 #include "game/types/FlowController.h"
 
@@ -16,12 +17,12 @@ extern const float lbl_806DA830;
 extern const float lbl_806DA834;
 extern const float lbl_806DA838;
 extern const float lbl_806DA83C;
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
 void *fn_801F8E58(void);
 void fn_801F8A34(void *a, TextManager *tm, int mode);
 void card_eject_init(void);
-void fn_801D7610(unsigned char *data, int mode);
+void fn_801D7610(PlayerData *data, int mode);
 }
 
 

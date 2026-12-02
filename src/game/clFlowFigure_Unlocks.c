@@ -1,3 +1,4 @@
+#include "game/types/PlayerData.h"
 /* Figure flow round availability, 801C64DC. */
 typedef struct {
     int v, cup; char pad08[0x1c-8]; void* message;
@@ -6,10 +7,10 @@ typedef struct {
     char padd4[0x100-0xd4]; short *label, *value;
     char pad108[0x118-0x108]; unsigned char second;
 } FigureUnlocks;
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 extern short clFlowFigure_Unlocks_rodata_8039B218[];
 extern void SetCourseParams(int,int,int,int);
-extern unsigned char RoundIsUnlocked(void*,int);
+extern unsigned char RoundIsUnlocked(PlayerData *,int);
 /* Cup labels and their page/completion variants form blocks of eight IDs. */
 typedef enum {
     FIGURE_LABEL_CUP_FIRST = 0x1EA2,
@@ -37,13 +38,13 @@ void fn_801C64DC(FigureUnlocks* self) {
     first=1;
     offset=self->second == 1 ? 4 : 0;
     for(i=0;i<4;i++) {
-        if(RoundIsUnlocked(g_playerData,i+offset)) {
+        if(RoundIsUnlocked(&g_playerData,i+offset)) {
             self->rounds[i]=1; self->unlocked++;
         } else if(first) { self->rounds[i]=0; first=0; }
         else self->rounds[i]=-1;
     }
     if(self->message) {
-        if(RoundIsUnlocked(g_playerData,self->second == 0 ? 3 : 7) == 1) {
+        if(RoundIsUnlocked(&g_playerData,self->second == 0 ? 3 : 7) == 1) {
             *self->label=0x175c;
             *self->value=FigureLabel(self)+8;
         } else {

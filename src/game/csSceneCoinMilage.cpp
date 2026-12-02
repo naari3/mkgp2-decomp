@@ -7,6 +7,7 @@
  * FadeTrack's constructor is the .text of its own header, hence last.
  */
 #include <vector>
+#include "game/types/PlayerData.h"
 #include <memory>
 /*
  * 0x8021F088..0x80224ECC: csSceneCoinMilage.cpp, clCSSceneCoinMilage
@@ -181,7 +182,7 @@ extern InputState *g_pInputState;
 extern int g_gameMode;
 extern int g_cupId;
 extern int g_characterId;
-extern char g_playerData[];
+extern PlayerData g_playerData;
 extern void *lbl_806D1A60;
 extern const float lbl_806DB190;
 extern const float lbl_806DB194;
@@ -334,7 +335,7 @@ int fn_802161EC(void);
 int fn_802161F4(void);
 int fn_802161FC(void);
 int fn_8021620C(void);
-void fn_8021651C(void *pd);
+void fn_8021651C(PlayerData *pd);
 short fn_80216908(int a);
 const char *fn_8021691C(int id);
 int fn_80216960(int id);
@@ -365,8 +366,8 @@ void AddCoinsFromExtraStage(void);
 void CalcEarnedCoins(void);
 int GetEarnedCoins(void);
 int GetCoinCount(void);
-int GetCoinMilage(void *pd);
-void AddCoinMilage(void *pd, int coins);
+int GetCoinMilage(PlayerData *pd);
+void AddCoinMilage(PlayerData *pd, int coins);
 }
 
 KartPose *fn_8013BE98(int id);
@@ -1083,8 +1084,8 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     } else if (g_gameMode != 1) {
         CalcEarnedCoins();
     }
-    fn_8021651C(g_playerData);
-    AddCoinMilage(g_playerData, GetEarnedCoins());
+    fn_8021651C(&g_playerData);
+    AddCoinMilage(&g_playerData, GetEarnedCoins());
     SetInput(1);
     ItemDisplay_GetOrCreate();
     {
@@ -1116,7 +1117,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     int c = fn_802161CC();
     counter = c;
     x3d0 = c;
-    milage = GetCoinMilage(g_playerData);
+    milage = GetCoinMilage(&g_playerData);
     perfectCoins = fn_802161F4();
     earned = fn_802161FC();
     if (g_gameMode == 1) {

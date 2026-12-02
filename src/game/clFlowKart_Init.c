@@ -1,4 +1,5 @@
 #include "game/types/arg_order.h"
+#include "game/types/PlayerData.h"
 /* clFlowKart owns its methods, lookup tables and compiler-generated RTTI.
  * Deferred generation requires definitions in reverse target-address order.
  * Mangled symbols retain the existing link names through extab_user_renames.
@@ -138,7 +139,7 @@ public:
 extern "C" {
 extern unsigned int g_characterId;
 extern FKInput* g_pInputState;
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 extern int g_gameMode;
 extern signed char lbl_806D184C, lbl_806D184D;
 extern const float lbl_806DA130, lbl_806DA134, lbl_806DA138, lbl_806DA13C, lbl_806DA144, lbl_806DA14C, lbl_806DA154, lbl_806DA15C, lbl_806DA174, lbl_806DA178, lbl_806DA17C, lbl_806DA180, lbl_806DA184, lbl_806DA188, lbl_806DA18C, lbl_806DA120, lbl_806DA124, lbl_806DA128, lbl_806DA12C, lbl_806DA140, lbl_806DA148, lbl_806DA150, lbl_806DA158, lbl_806DA160, lbl_806DA164, lbl_806DA168, lbl_806DA16C, lbl_806DA170;
@@ -158,7 +159,7 @@ const char* GetTextureByIdAndLang(unsigned int, int);
 void TexMgr_SetTexture(FKTex*, const char*, ...);
 void fn_801F93EC(FKTex*, float, float);
 int isJapanese();
-int GetCoinMilage(const void*);
+int GetCoinMilage(PlayerData *);
 unsigned char InitRumbleController(unsigned char);
 void* GetInputManager();
 void InputMgr_GetPlayer(void*, int);
@@ -263,7 +264,7 @@ clFlowKart::clFlowKart() {
     resource.y = lbl_806DA154;
     resource.z = lbl_806DA15C;
     character = g_characterId;
-    if (GetCoinMilage(g_playerData) < g_kartEnhancedUnlockThreshold[character]) {
+    if (GetCoinMilage(&g_playerData) < g_kartEnhancedUnlockThreshold[character]) {
         resource.parameters[0] = -256;
         resource.parameters[1] = -256;
         resource.parameters[2] = -256;
@@ -440,7 +441,7 @@ void clFlowKart::Draw() {
 
 int clFlowKart::HandleConfirm() {
     char *input;
-    unsigned char *pd;
+    PlayerData *pd;
     unsigned char flag;
 
     if (result != -1) {
@@ -455,19 +456,19 @@ int clFlowKart::HandleConfirm() {
             SetKartVariant(0);
         } else {
             int chara = g_characterId;
-            if (GetCoinMilage(g_playerData) >= g_kartEnhancedUnlockThreshold[chara]) {
+            if (GetCoinMilage(&g_playerData) >= g_kartEnhancedUnlockThreshold[chara]) {
                 SetKartVariant(3);
             } else {
                 SetKartVariant(2);
             }
         }
-        pd = g_playerData;
+        pd = &g_playerData;
         flag = 0;
         if (g_gameMode != 2) {
-            if (pd[0x19F] == 0) {
+            if (pd->b19F == 0) {
                 flag = 1;
             }
-            if (pd[0x19D] == 1) {
+            if (pd->b19D == 1) {
                 flag = 1;
             }
         } else {
@@ -496,8 +497,8 @@ void clFlowKart::UpdateDisplay(int kart) {
     int level = 0;
     FKParams params;
     if (selection >= 1) {
-        if (GetCoinMilage(g_playerData) >= lbl_8039E904[kart]) level = 1;
-        if (GetCoinMilage(g_playerData) >= g_kartEnhancedUnlockThreshold[kart]) level = 2;
+        if (GetCoinMilage(&g_playerData) >= lbl_8039E904[kart]) level = 1;
+        if (GetCoinMilage(&g_playerData) >= g_kartEnhancedUnlockThreshold[kart]) level = 2;
         if (!IsCardValid()) level = 1;
     }
     Sprite_Destroy(sprites[3], 1);

@@ -1,5 +1,6 @@
 /* clMnCardT00 card read/print/cleaning task; RTTI and vtable emitted by C++. */
 #include "game/types/size_t.h"
+#include "game/types/PlayerData.h"
 #include "game/types/InputPlayer.h"
 #include "game/types/PcbMode.h"
 void *operator new(size_t);
@@ -60,7 +61,7 @@ void fn_801FE27C(int);
 extern const int lbl_806DA860;
 extern const char lbl_803BFCB8[];
 extern const int lbl_803BFF54[];
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
 PcbMode *fn_801DAEC0(void);
@@ -78,7 +79,7 @@ void PlayerData_ResetForFlow(void);
 void fn_80203F5C(int id);
 void fn_8020A7CC(Fader *f, int a, int b, int c);
 void card_eject_init(void);
-void fn_801D7610(void *data, int arg);
+void fn_801D7610(PlayerData *data, int arg);
 unsigned char card_eject_state_machine(void);
 unsigned char fn_80207C64(void);
 int fn_801FE858(InputPlayer *input);
@@ -241,7 +242,7 @@ void clMnCardT00::PrintCard() {
         FaderTick(this->fader);
         if (input->Pressed(lbl_806DA860) || FaderDone(this->fader)) {
             card_eject_init();
-            fn_801D7610(g_playerData, 1);
+            fn_801D7610(&g_playerData, 1);
             fn_80203F5C(1);
             this->result = 3;
         }

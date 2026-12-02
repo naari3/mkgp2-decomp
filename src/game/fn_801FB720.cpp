@@ -1,4 +1,5 @@
 #include "game/types/clMnCardT01.h"
+#include "game/types/PlayerData.h"
 extern "C" void fn_8020A7CC(void *, int, int, int);
 
 #include "game/singleton.h"
@@ -53,7 +54,7 @@ extern "C" {
 extern const int lbl_803BFF54[];
 extern const float lbl_806DA81C, lbl_806DA800;
 
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 int CreditMgr_GetCoinCount(int, int); int CreditMgr_GetPlayState(int);
 int CreditMgr_GetCreditCount(int);
 void fn_8024E1DC(void *); void fn_801618CC(void *, int, int);
@@ -194,7 +195,7 @@ purchase:
     self->state = 6; self->subState = 1;
     card_save_trigger(0);
     if (*(int *)self->window.p) fn_801D919C(self->window.p);
-    if (fn_801D5F40(g_playerData) == 1) clFlowKart_SetupTextLayout(self->window.p, 1);
+    if (fn_801D5F40(&g_playerData) == 1) clFlowKart_SetupTextLayout(self->window.p, 1);
     else clFlowKart_SetupTextLayout(self->window.p, 0);
 }
 

@@ -1,4 +1,5 @@
 #include "game/types/bitfields.h"
+#include "game/types/PlayerData.h"
 /* clFlowRound: the round (race 1-4) select flow of a cup.
  * A real polymorphic class with RTTI: the ctor stores the vtable between the
  * clFlowProcess base ctor and the ResCtrl member ctors, and -inline deferred
@@ -133,8 +134,8 @@ void InitRumbleController(int);
 void InitializeFrameSelection(void *self);
 void PreloadResource(int id);
 void ResCtrl_Init(ResCtrl *ctrl);
-unsigned char RoundCupIsCompleted(void *data, int cc, int cup, int mirror);
-unsigned char RoundIsUnlocked(void *data, int round);
+unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mirror);
+unsigned char RoundIsUnlocked(PlayerData *data, int round);
 void SetScreenBrightness(float);
 void SetSyncTarget(int);
 void SetupBgSprites(int);
@@ -168,7 +169,7 @@ extern const float lbl_806D9DA0;
 extern const float lbl_806D9DA4;
 extern const float lbl_806D9DA8;
 extern const float lbl_806D9DAC;
-extern char g_playerData[];
+extern PlayerData g_playerData;
 short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 void fn_8011FAFC(void *obj, int layer);
 void fn_801A0004(void *spr);
@@ -1140,7 +1141,7 @@ clFlowRound::clFlowRound() {
         self->slots[i].xC = 0;
         self->slots[i].x10 = 0;
         self->slots[i + 1].spr = 0;
-        if (RoundIsUnlocked(g_playerData, i + base)) {
+        if (RoundIsUnlocked(&g_playerData, i + base)) {
             self->slots[i].state = 0;
             self->unlocked++;
         } else if ((unsigned char)first) {
@@ -1169,16 +1170,16 @@ clFlowRound::clFlowRound() {
     self->alpha158 = lbl_806D9D38;
     self->slots[0].spr = new Sprite(0x1C0, 1, lbl_806D9D98, lbl_806D9D9C, 1.0f, 1.0f, 0.0f, 0.0f);
     for (i = 3; i >= 0; i--) {
-        if (RoundIsUnlocked(g_playerData, base + i) == 1) {
+        if (RoundIsUnlocked(&g_playerData, base + i) == 1) {
             self->round = i == 3 ? 3 : i + 1;
             break;
         }
     }
     level = 0;
-    if (RoundIsUnlocked(g_playerData, self->mode == 1 ? 7 : 3) == 1) {
+    if (RoundIsUnlocked(&g_playerData, self->mode == 1 ? 7 : 3) == 1) {
         level = 1;
     }
-    if (RoundCupIsCompleted(g_playerData, g_ccClass, g_cupId, self->mode == 1 ? 1 : 0)) {
+    if (RoundCupIsCompleted(&g_playerData, g_ccClass, g_cupId, self->mode == 1 ? 1 : 0)) {
         level = 2;
     }
     self->layer94.resId = clFlowRound_Init_rodata_8039B308[g_cupId - 1][level];
@@ -1190,7 +1191,7 @@ clFlowRound::clFlowRound() {
     self->layer94.colors[1] = -1;
     self->layer94.colors[2] = -1;
     self->layer94.colors[3] = -1;
-    if (RoundIsUnlocked(g_playerData, self->mode == 1 ? 7 : 3) == 1) {
+    if (RoundIsUnlocked(&g_playerData, self->mode == 1 ? 7 : 3) == 1) {
         self->sprEC = new Sprite(0x85, 1, lbl_806D9DA0, lbl_806D9DA4, 1.0f, 1.0f, 0.0f, 0.0f);
     }
     self->sprF0 = new Sprite(0x1DD, 0, lbl_806D9DA8, lbl_806D9D78, lbl_806D9D28, lbl_806D9D28, lbl_806D9D38, lbl_806D9D28);
