@@ -19,7 +19,7 @@ struct Menu {
     int cursor;
 };
 
-extern "C" void fn_801804CC(Menu *m, const char *name) {
+extern "C" void DbgMenu_AddItem(Menu *m, const char *name) {
     Item *it = new Item;
     unsigned long i;
     if (it == 0) {

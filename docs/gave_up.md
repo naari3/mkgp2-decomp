@@ -220,7 +220,7 @@ own_data batches (same thread): batch 1+2 tried the 39 largest candidates that w
 | TornadoItem.c | `const` tables compile into .data (C TU with inline-asm fragments) |
 | Profiler_DrawBar.c | .rodata ends at 0x802E9C4A: gap_ symbol out of section bounds |
 | ItemEffectBus, RaceHud_80147470, CardTaskChecks, CardRW_TestTopMenu_Page, AI_GetItemList, RaceScene_Init, Scene_80164614, Scene_8014E0C4, NetDiag_PacketRatioPage | TU already has that section; the new run is adjacent or split: extend the range by hand, objects in address order |
-| ItemHitRegistry, fn_801F9628, CollisionFile_Load, FlowDispatcher_ScopedTimer, clFlowItemSelect_Init, anon_8020F44C, fn_801807E0, CardCreditFlow, PushPrompt | typed / struct declarations in the TU (data2c emits words): hand-type the objects |
+| ItemHitRegistry, fn_801F9628, CollisionFile_Load, FlowDispatcher_ScopedTimer, clFlowItemSelect_Init, anon_8020F44C, DbgMenu_Draw, CardCreditFlow, PushPrompt | typed / struct declarations in the TU (data2c emits words): hand-type the objects |
 | 63 smaller candidates (8.7 KB in all, `own_data.py list`) | not tried |
 
 ## shapesweep passes 2026-11-09 (inline-structure search thread)

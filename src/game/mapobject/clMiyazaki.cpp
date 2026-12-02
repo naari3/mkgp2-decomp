@@ -36,10 +36,10 @@ extern const char lbl_806D923C[4];
 extern void *lbl_803FDF28[], *lbl_803FDF40[];
 extern int lbl_806D15F8, lbl_806D1600, lbl_806D166C, lbl_806D1670;
 extern VObject *lbl_806D15FC;
-void fn_80180170();
-Menu *fn_801816AC(const char *);
+void DbgConsole_Init();
+Menu *DbgMenu_Push(const char *);
 void fn_801805AC(Menu *, void *);
-void fn_801804CC(Menu *, const char *);
+void DbgMenu_AddItem(Menu *, const char *);
 void fn_8017F538();
 ConsoleDisplay *PcbLink_GetInstance();
 }
@@ -68,17 +68,17 @@ clMiyazaki::clMiyazaki(const char *s) {
         create_view::lbl_806D15F8=0;
         create_view::lbl_806D15FC=0;
         create_view::lbl_806D1600=0;
-        create_view::fn_80180170();
+        create_view::DbgConsole_Init();
         create_view::lbl_806D166C=0;
         create_view::lbl_806D1670=5;
-        Menu *menu=create_view::fn_801816AC(s+0xb68);
+        Menu *menu=create_view::DbgMenu_Push(s+0xb68);
         create_view::fn_801805AC(menu,(void *)create_view::fn_8017F538);
-        create_view::fn_801804CC(menu,s+0xb74);
-        create_view::fn_801804CC(menu,s+0xb84);
-        create_view::fn_801804CC(menu,s+0xb94);
-        create_view::fn_801804CC(menu,s+0x7d0);
-        create_view::fn_801804CC(menu,s+0xba8);
-        create_view::fn_801804CC(menu,create_view::lbl_806D923C);
+        create_view::DbgMenu_AddItem(menu,s+0xb74);
+        create_view::DbgMenu_AddItem(menu,s+0xb84);
+        create_view::DbgMenu_AddItem(menu,s+0xb94);
+        create_view::DbgMenu_AddItem(menu,s+0x7d0);
+        create_view::DbgMenu_AddItem(menu,s+0xba8);
+        create_view::DbgMenu_AddItem(menu,create_view::lbl_806D923C);
         if (GetInput()==0) new ConsoleInputData;
         if (GetInput()!=0) {
             InputState *in=GetInput();
@@ -93,8 +93,8 @@ namespace view11 {
 extern "C++" {
 extern char __vt__10clMiyazaki[];
 void PcbLink_Destroy(void);
-void fn_8018137C(void);
-void fn_8018013C(void);
+void DbgMenu_CloseAll(void);
+void DbgConsole_Free(void);
 
 void MemoryManager_TimedFree(void *p);
 }
@@ -120,8 +120,8 @@ clMiyazaki::~clMiyazaki() {
         view11::lbl_806D15FC->Release();
         view11::lbl_806D15FC = 0;
     }
-    view11::fn_8018137C();
-    view11::fn_8018013C();
+    view11::DbgMenu_CloseAll();
+    view11::DbgConsole_Free();
     delete (view11::VDel *)g_pInputState;
     g_pInputState = 0;
 }
@@ -129,7 +129,7 @@ clMiyazaki::~clMiyazaki() {
 namespace view10 {
 
 extern "C++" {
-void fn_80180100();
+void DbgConsole_Clear();
 void CGameCoin_ProcessInput(InputState *);
 void *GetInputManager();
 ConsoleInput *InputMgr_GetPlayer(void *, int);
@@ -142,14 +142,14 @@ void clMnLabelManager_Update();
 void *PcbLink_GetInstance();
 void StatusOutput_Update(void *);
 void clCSSceneAttract_DebugPrint();
-void fn_80181144();
+void DbgMenu_Update();
 }
 
 }
 int clMiyazaki::Update() {
  using namespace view10;
 
-    view10::fn_80180100();
+    view10::DbgConsole_Clear();
     if (GetInput() != 0) view10::CGameCoin_ProcessInput(GetInput());
     if (view10::lbl_806D15FC != 0) {
         unsigned char close = 0;
@@ -170,7 +170,7 @@ int clMiyazaki::Update() {
         }
         view10::clCSSceneAttract_DebugPrint();
     } else {
-        view10::fn_80181144();
+        view10::DbgMenu_Update();
     }
     if (view10::lbl_806D15F8 != 0) {
         switch (view10::lbl_806D15F8) {
@@ -193,8 +193,8 @@ extern "C++" {
 extern Obj *lbl_806D15FC;
 void clMnLabelManager_Draw(void);
 void SpriteHandle_DrawAllLayersThunk2(void);
-void fn_80180B34(void);
-void fn_8018005C(void);
+void DbgMenu_DrawAll(void);
+void DbgConsole_Flush(void);
 void HSD_StateInvalidate(int);
 }
 
@@ -208,9 +208,9 @@ void clMiyazaki::Draw() {
         view9::lbl_806D15FC->Draw();
     }
     view9::SpriteHandle_DrawAllLayersThunk2();
-    view9::fn_80180B34();
+    view9::DbgMenu_DrawAll();
     if (view9::lbl_806D15FC == 0) {
-        view9::fn_8018005C();
+        view9::DbgConsole_Flush();
     }
     HSD_StateInvalidate(0x7F);
 }
@@ -229,9 +229,9 @@ extern int g_characterId;
 extern PlayerData g_playerData;
 int sprintf(char *, const char *, ...);
 char *strstr(const char *,const char *);
-Menu *fn_80180670(const char *,unsigned char);
-Menu *fn_801816AC(const char *);
-void fn_801804CC(Menu *,const char *);
+Menu *DbgMenu_OpenPopup(const char *,unsigned char);
+Menu *DbgMenu_Push(const char *);
+void DbgMenu_AddItem(Menu *,const char *);
 void Clear__4MenuFv(Menu *);
 void fn_801805AC(Menu *,void *);
 void fn_8017EB58();
@@ -246,39 +246,39 @@ void PlayerData_Reset(void *,int);
  * locals: as caller locals (one shared `menu`) the allocator numbered them
  * below the loop temps and swapped r29/r30/r31 (regfix diag, 11-09). */
 static inline void CreateNumberMenu(const char *name) {
-    Menu *m=fn_801816AC(name);
+    Menu *m=DbgMenu_Push(name);
     fn_801805AC(m,(void *)fn_8017EB58);
     char text[16];
     for (int i=0;i<21;i++) {
         sprintf(text,lbl_806D91CC,i);
-        fn_801804CC(m,text);
+        DbgMenu_AddItem(m,text);
     }
 }
 static inline void CreateBankMenu(const char *name) {
-    Menu *m=fn_80180670(name,1);
+    Menu *m=DbgMenu_OpenPopup(name,1);
     if (m!=0) {
-        for (int i=0;i<9;i++) fn_801804CC(m,lbl_80491768[i]);
+        for (int i=0;i<9;i++) DbgMenu_AddItem(m,lbl_80491768[i]);
     }
 }
 static inline void AddSoundKinds(Menu *m,const char *s) {
-    fn_801804CC(m,lbl_806D91E0);
-    fn_801804CC(m,lbl_806D91E8);
-    fn_801804CC(m,lbl_806D91F0);
-    fn_801804CC(m,lbl_806D91F8);
-    fn_801804CC(m,lbl_806D9200);
-    fn_801804CC(m,lbl_806D9208);
-    fn_801804CC(m,lbl_806D9210);
-    fn_801804CC(m,lbl_806D9218);
-    fn_801804CC(m,lbl_806D9220);
-    fn_801804CC(m,s+0xb50);
-    fn_801804CC(m,lbl_806D9228);
+    DbgMenu_AddItem(m,lbl_806D91E0);
+    DbgMenu_AddItem(m,lbl_806D91E8);
+    DbgMenu_AddItem(m,lbl_806D91F0);
+    DbgMenu_AddItem(m,lbl_806D91F8);
+    DbgMenu_AddItem(m,lbl_806D9200);
+    DbgMenu_AddItem(m,lbl_806D9208);
+    DbgMenu_AddItem(m,lbl_806D9210);
+    DbgMenu_AddItem(m,lbl_806D9218);
+    DbgMenu_AddItem(m,lbl_806D9220);
+    DbgMenu_AddItem(m,s+0xb50);
+    DbgMenu_AddItem(m,lbl_806D9228);
 }
 static inline void CreateSoundKindMenu(const char *s) {
-    Menu *m=fn_80180670(s+0xb40,1);
+    Menu *m=DbgMenu_OpenPopup(s+0xb40,1);
     if (m!=0) AddSoundKinds(m,s);
 }
 static inline bool ListStreamFiles(Menu *&m,const char *s) {
-    m=fn_801816AC(s+0x7d0);
+    m=DbgMenu_Push(s+0x7d0);
     if (m==0) return false;
     fn_801805AC(m,(void *)fn_8017D660);
     Clear__4MenuFv(m);
@@ -298,7 +298,7 @@ static inline bool ListStreamFiles(Menu *&m,const char *s) {
                     if (entry.name[0]!=(signed char)(filter+21)) continue;
                 }
             }
-            if (strstr(entry.name,lbl_806D9180)!=0) fn_801804CC(m,entry.name);
+            if (strstr(entry.name,lbl_806D9180)!=0) DbgMenu_AddItem(m,entry.name);
         }
     }
     DVDCloseDir(&dir);
@@ -326,10 +326,10 @@ extern "C++" int fn_8017F538(unsigned int msg,void *,int cursor,int,unsigned int
                 break;
             }
             case 3: {
-                Menu *m=fn_80180670(s+0xb5c,1);
+                Menu *m=DbgMenu_OpenPopup(s+0xb5c,1);
                 if (m!=0) {
-                    fn_801804CC(m,lbl_806D9230);
-                    fn_801804CC(m,lbl_806D9238);
+                    DbgMenu_AddItem(m,lbl_806D9230);
+                    DbgMenu_AddItem(m,lbl_806D9238);
                 }
                 break;
             }
@@ -353,13 +353,13 @@ extern "C++" int fn_8017F538(unsigned int msg,void *,int cursor,int,unsigned int
                 lbl_806D1608=sub;
                 lbl_806D1604=0;
                 sprintf(title,s+0xb30,lbl_80491768[sub]);
-                menu=fn_801816AC(title);
+                menu=DbgMenu_Push(title);
                 fn_801805AC(menu,(void *)fn_8017F1E8);
                 if (menu!=0) {
                     const unsigned int *range=(const unsigned int *)(s+0x4c8);
                     for (id=range[lbl_806D1608*2];id<=range[lbl_806D1608*2+1];id++) {
                         sprintf(title,lbl_806D91D8,id);
-                        fn_801804CC(menu,title);
+                        DbgMenu_AddItem(menu,title);
                         lbl_806D1604++;
                     }
                 }
@@ -387,20 +387,20 @@ extern "C++" int fn_8017F538(unsigned int msg,void *,int cursor,int,unsigned int
             break;
         case 4: {
             g_characterId=sub;
-            Menu *m=fn_801816AC(lbl_806D9154);
+            Menu *m=DbgMenu_Push(lbl_806D9154);
             fn_801805AC(m,(void *)fn_8017CE1C);
-            fn_801804CC(m,s+0x738);
-            fn_801804CC(m,s+0x744);
-            fn_801804CC(m,lbl_806D915C);
-            fn_801804CC(m,lbl_806D9164);
-            fn_801804CC(m,s+0x750);
-            fn_801804CC(m,s+0x75c);
-            fn_801804CC(m,s+0x768);
-            fn_801804CC(m,s+0x774);
-            fn_801804CC(m,lbl_806D916C);
-            fn_801804CC(m,lbl_806D9174);
-            fn_801804CC(m,s+0x780);
-            fn_801804CC(m,s+0x78c);
+            DbgMenu_AddItem(m,s+0x738);
+            DbgMenu_AddItem(m,s+0x744);
+            DbgMenu_AddItem(m,lbl_806D915C);
+            DbgMenu_AddItem(m,lbl_806D9164);
+            DbgMenu_AddItem(m,s+0x750);
+            DbgMenu_AddItem(m,s+0x75c);
+            DbgMenu_AddItem(m,s+0x768);
+            DbgMenu_AddItem(m,s+0x774);
+            DbgMenu_AddItem(m,lbl_806D916C);
+            DbgMenu_AddItem(m,lbl_806D9174);
+            DbgMenu_AddItem(m,s+0x780);
+            DbgMenu_AddItem(m,s+0x78c);
             PlayerData_Reset(&g_playerData,1);
             break;
         }
@@ -424,15 +424,15 @@ extern unsigned char lbl_806CFB78, lbl_806D160C;
 extern unsigned short lbl_806CFB7A;
 extern int lbl_806D1610, lbl_806D1608;
 extern int lbl_806D166C, lbl_806D1670;
-extern Menu *lbl_806D165C;
+extern Menu *g_dbgMenuTop;
 void fn_80192348(unsigned int);
 void SoundMgr_Play(unsigned int);
 void fn_8019190C(unsigned int, unsigned char);
 void fn_801915F4(unsigned int, unsigned short);
 unsigned char fn_801915DC(int);
-void fn_801814C8();
+void DbgMenu_Pop();
 void fn_801920D4();
-void fn_8017FF10(int, int, const char *, ...);
+void DbgConsole_Printf(int, int, const char *, ...);
 }
 // Console parameter tables and menu labels share the original section base.
 // Integer sound ID tables and float curves are data, with no layout fillers.
@@ -499,31 +499,31 @@ static inline int MenuBottom(Menu *m) {
     return 12;
 }
 static inline void SoundMenuDraw() {
-    fn_8017FF10(lbl_806D166C+15,lbl_806D1670+2,"+--------------------+");
-    fn_8017FF10(lbl_806D166C+15,lbl_806D1670+3,"|                    |");
-    fn_8017FF10(lbl_806D166C+15,lbl_806D1670+4,"|                    |");
-    fn_8017FF10(lbl_806D166C+15,lbl_806D1670+5,"+--------------------+");
-    fn_8017FF10(lbl_806D166C+16,lbl_806D1670+3," Volume:%d",lbl_806CFB78);
-    fn_8017FF10(lbl_806D166C+16,lbl_806D1670+4," Pitch :%d",lbl_806CFB7A);
+    DbgConsole_Printf(lbl_806D166C+15,lbl_806D1670+2,"+--------------------+");
+    DbgConsole_Printf(lbl_806D166C+15,lbl_806D1670+3,"|                    |");
+    DbgConsole_Printf(lbl_806D166C+15,lbl_806D1670+4,"|                    |");
+    DbgConsole_Printf(lbl_806D166C+15,lbl_806D1670+5,"+--------------------+");
+    DbgConsole_Printf(lbl_806D166C+16,lbl_806D1670+3," Volume:%d",lbl_806CFB78);
+    DbgConsole_Printf(lbl_806D166C+16,lbl_806D1670+4," Pitch :%d",lbl_806CFB7A);
     {
         int line=lbl_806D160C;
         int y=lbl_806D1670;
         int x=lbl_806D166C;
-        fn_8017FF10(x+16,line+(y+3),lbl_806D91D4);
+        DbgConsole_Printf(x+16,line+(y+3),lbl_806D91D4);
     }
     {
-        Menu *m=lbl_806D165C;
+        Menu *m=g_dbgMenuTop;
         int x=lbl_806D166C;
         int y=lbl_806D1670;
         int bottom=MenuBottom(m);
-        fn_8017FF10(x,y+bottom,"Accel  : Play");
+        DbgConsole_Printf(x,y+bottom,"Accel  : Play");
     }
     {
-        Menu *m=lbl_806D165C;
+        Menu *m=g_dbgMenuTop;
         int x=lbl_806D166C;
         int y=lbl_806D1670;
         int bottom=MenuBottom(m);
-        fn_8017FF10(x,y+bottom+1,"Handle : Change Parameter");
+        DbgConsole_Printf(x,y+bottom+1,"Handle : Change Parameter");
     }
 }
 
@@ -532,9 +532,9 @@ static inline void SoundMenuDraw() {
 extern "C++" {
 extern const char *lbl_8049178C[21];
 int sprintf(char *, const char *, ...);
-Menu *fn_801816AC(const char *);
+Menu *DbgMenu_Push(const char *);
 void fn_801805AC(Menu *, void *);
-void fn_801804CC(Menu *, const char *);
+void DbgMenu_AddItem(Menu *, const char *);
 }
 
 /* ---- fn_8017F1E8: FX player menu (was miyazakiconsole/fn_8017F1E8.cpp) ---- */
@@ -557,7 +557,7 @@ extern "C++" int fn_8017F1E8(int msg, void *, int arg, int, unsigned int sub) {
             if (++lbl_806D160C > 1) lbl_806D160C=0;
             break;
         case 11:
-            fn_801814C8();
+            DbgMenu_Pop();
             break;
         case 5:
             switch(lbl_806D160C) {
@@ -613,10 +613,10 @@ extern "C++" void fn_8017EFFC(unsigned int kind) {
     case 11: sprintf(title, "Voice player : WALUIGI"); break;
     case 12: sprintf(title, "Voice player : MAMETCH"); break;
     }
-    Menu *menu = fn_801816AC(title);
+    Menu *menu = DbgMenu_Push(title);
     fn_801805AC(menu, (void *)fn_8017EC90);
-    for (unsigned int i=0; i<21; i++) fn_801804CC(menu, lbl_8049178C[i]);
-    if (lbl_806D1610==4) fn_801804CC(menu, "LAUGHING");
+    for (unsigned int i=0; i<21; i++) DbgMenu_AddItem(menu, lbl_8049178C[i]);
+    if (lbl_806D1610==4) DbgMenu_AddItem(menu, "LAUGHING");
     lbl_806CFB78 = (fn_801915DC(consoleData_57C[lbl_806D1610]) >> 1) & 0x7f;
     lbl_806CFB7A = 0x2000;
     lbl_806D160C = 0;
@@ -642,7 +642,7 @@ extern "C++" int fn_8017EC90(int msg, void *, int arg, int, unsigned int sub) {
             if (++lbl_806D160C > 1) lbl_806D160C=0;
             break;
         case 11:
-            fn_801814C8();
+            DbgMenu_Pop();
             break;
         case 5:
             switch(lbl_806D160C) {
@@ -692,7 +692,7 @@ typedef struct Node {
 
 extern unsigned int lbl_806CFB74;
 extern unsigned char lbl_806CFB78;
-extern Node *lbl_806D165C;
+extern Node *g_dbgMenuTop;
 extern void *lbl_806D166C;
 extern char *lbl_806D1670;
 extern const char lbl_80376B88[];
@@ -700,8 +700,8 @@ extern void clStream_stop(int);
 extern void clStream_StopAll(void);
 extern void ClSound_PlayBgmStream(int slot, int id);
 extern void clStream_setVolume(int slot, int vol);
-extern void fn_801814C8(void);
-extern void fn_8017FF10(void *, char *, const char *, ...);
+extern void DbgMenu_Pop(void);
+extern void DbgConsole_Printf(void *, char *, const char *, ...);
 
 int fn_8017EB58(int msg, int a1, int arg, int a3, int sub) {
     int ofs;
@@ -723,7 +723,7 @@ int fn_8017EB58(int msg, int a1, int arg, int a3, int sub) {
         case 10:
             break;
         case 11:
-            fn_801814C8();
+            DbgMenu_Pop();
             break;
         }
         return 0;
@@ -732,7 +732,7 @@ int fn_8017EB58(int msg, int a1, int arg, int a3, int sub) {
     case 3:
         return 0;
     case 4:
-        node = lbl_806D165C;
+        node = g_dbgMenuTop;
         dst = lbl_806D166C;
         buf = lbl_806D1670;
         if (node == 0) {
@@ -742,7 +742,7 @@ int fn_8017EB58(int msg, int a1, int arg, int a3, int sub) {
         } else {
             ofs = 12;
         }
-        fn_8017FF10(dst, buf + ofs, lbl_80376B88, ofs);
+        DbgConsole_Printf(dst, buf + ofs, lbl_80376B88, ofs);
         return 0;
     case 2:
         clStream_StopAll();
@@ -1118,22 +1118,22 @@ extern "C++" {
 char *strstr(const char *, const char *);
 extern const char lbl_806D917C[3], lbl_806D9180[5];
 extern const char *lbl_804917E0[37];
-extern void *lbl_806D165C;
+extern void *g_dbgMenuTop;
 extern int lbl_806CFB7C;
 void *Archive_GetCurrent(void *);
 const char *HSD_ArchiveGetPublicName(void *, int);
 void HSD_JObjClearFlagsAll(HSD_JObj *, unsigned int);
 void HSD_JObjSetFlagsAll(HSD_JObj *, unsigned int);
-void *fn_80180670(const char *, int);
-void *fn_801816AC(const char *);
-void fn_801804CC(void *, const char *);
+void *DbgMenu_OpenPopup(const char *, int);
+void *DbgMenu_Push(const char *);
+void DbgMenu_AddItem(void *, const char *);
 void Clear__4MenuFv(void *);
 void fn_801805AC(void *, int (*)(int,int,unsigned int,int,unsigned int));
-void fn_801814C8();
+void DbgMenu_Pop();
 void fn_8017E824(const char *);
 void fn_8017DF00();
 void OverlayText(int,int,int,const char *,...);
-void fn_8017FF10(int,int,const char *,...);
+void DbgConsole_Printf(int,int,const char *,...);
 void TransparentDraw_SortAndDispatch();
 void CObj_DebugVizPathFlush(MapDebugCamera *);
 void clNormal3D_Exec(clNormal3D *);
@@ -1151,9 +1151,9 @@ void fn_80181D28(Vec3f *,int,int,int,int,int);
 extern "C++" int fn_8017D660(int,int,unsigned int,int,unsigned int);
 
 static inline void MapDebugListFiles(const char *base) {
-                void *menu = lbl_806D165C;
+                void *menu = g_dbgMenuTop;
                 if (menu == 0) {
-                    menu = fn_801816AC(base + 0x7D0);
+                    menu = DbgMenu_Push(base + 0x7D0);
                     if (menu == 0) return;
                     fn_801805AC(menu, fn_8017D660);
                 }
@@ -1174,7 +1174,7 @@ static inline void MapDebugListFiles(const char *base) {
                     if (entry.name[0] != digit) continue;
                 }
             }
-                        if (strstr(entry.name, lbl_806D9180)) fn_801804CC(menu, entry.name);
+                        if (strstr(entry.name, lbl_806D9180)) DbgMenu_AddItem(menu, entry.name);
                     }
                 }
                 DVDCloseDir(&dir);
@@ -1239,29 +1239,29 @@ extern "C++" int fn_8017D660(int event, int unused, unsigned int item, int unuse
                 if (MapDebugFindFile(filename, item)) fn_8017E824(filename);
             }
             break;
-        case 11: fn_801814C8(); break;
+        case 11: DbgMenu_Pop(); break;
         case 3:
             if (lbl_806D1620 && lbl_806D1620->archive) {
                 void *archive = Archive_GetCurrent(lbl_806D1620->archive);
-                void *menu = fn_80180670(base + 0x798, 0);
+                void *menu = DbgMenu_OpenPopup(base + 0x798, 0);
                 if (menu) {
                     lbl_806D162C = 1;
                     for (int i = 0; ; i++) {
-                        if (i == 0) fn_801804CC(menu, base + 0x7A8);
+                        if (i == 0) DbgMenu_AddItem(menu, base + 0x7A8);
                         else {
                             const char *name = HSD_ArchiveGetPublicName(archive, i - 1);
                             if (name == 0) break;
-                            if (strcmp(name, base + 0x7B4) != 0) fn_801804CC(menu, name);
+                            if (strcmp(name, base + 0x7B4) != 0) DbgMenu_AddItem(menu, name);
                         }
                     }
                 }
             }
             break;
         case 4: {
-            void *menu = fn_80180670(base + 0x7C0, 0);
+            void *menu = DbgMenu_OpenPopup(base + 0x7C0, 0);
             if (menu) {
                 lbl_806D162C = 2;
-                for (int i = 0; i < 37; i++) fn_801804CC(menu, lbl_804917E0[i]);
+                for (int i = 0; i < 37; i++) DbgMenu_AddItem(menu, lbl_804917E0[i]);
             }
             break;
         }
@@ -1306,19 +1306,19 @@ extern "C++" int fn_8017D660(int event, int unused, unsigned int item, int unuse
         OverlayText(1,0,25,base + 0x7DC);
         switch (lbl_806D1628) {
         case 0:
-            fn_8017FF10(0,26,base + 0x7F4);
-            fn_8017FF10(0,27,base + 0x814);
-            fn_8017FF10(0,28,base + 0x838);
-            fn_8017FF10(0,29,base + 0x850);
+            DbgConsole_Printf(0,26,base + 0x7F4);
+            DbgConsole_Printf(0,27,base + 0x814);
+            DbgConsole_Printf(0,28,base + 0x838);
+            DbgConsole_Printf(0,29,base + 0x850);
             break;
         case 1:
-            fn_8017FF10(0,0,base + 0x86C,lbl_80677D00.x,lbl_80677D00.z);
-            fn_8017FF10(0,26,base + 0x87C);
-            fn_8017FF10(0,27,base + 0x8A0);
-            fn_8017FF10(0,28,base + 0x8B0);
+            DbgConsole_Printf(0,0,base + 0x86C,lbl_80677D00.x,lbl_80677D00.z);
+            DbgConsole_Printf(0,26,base + 0x87C);
+            DbgConsole_Printf(0,27,base + 0x8A0);
+            DbgConsole_Printf(0,28,base + 0x8B0);
             break;
         case 2:
-            fn_8017FF10(0,0,base + 0x86C,lbl_80677D00.x,lbl_80677D00.z);
+            DbgConsole_Printf(0,0,base + 0x86C,lbl_80677D00.x,lbl_80677D00.z);
             break;
         }
         if (lbl_806D1618 && lbl_806D1620 && lbl_806D1618->Begin() == 1) {
@@ -1384,9 +1384,9 @@ VObject *clCSScenePlayDemo_Create(int,int);
 VObject *clCSSceneTest_Create(int,int);
 void clMnLabelManager_Load(int);
 void clMnLabel_Add(int);
-void *fn_80180670(const char *,int);
-void fn_801804CC(void *,const char *);
-void fn_801814C8();
+void *DbgMenu_OpenPopup(const char *,int);
+void DbgMenu_AddItem(void *,const char *);
+void DbgMenu_Pop();
 void OperationClock_Commit();
 void RaceFlow_ResetState_FullColdInit();
 void SetReverseRoundFlag(int);
@@ -1469,14 +1469,14 @@ static inline void SetScene(VObject *scene) {
 }
 
 static inline void SelectCharacterMenu(const char *base) {
-    void *menu = fn_80180670(base + 0x6C8, 1);
+    void *menu = DbgMenu_OpenPopup(base + 0x6C8, 1);
     if (menu) {
-        fn_801804CC(menu, lbl_806D9124);
-        fn_801804CC(menu, lbl_806D912C);
-        fn_801804CC(menu, lbl_806D9134);
-        fn_801804CC(menu, lbl_806D913C);
-        fn_801804CC(menu, lbl_806D9144);
-        fn_801804CC(menu, lbl_806D914C);
+        DbgMenu_AddItem(menu, lbl_806D9124);
+        DbgMenu_AddItem(menu, lbl_806D912C);
+        DbgMenu_AddItem(menu, lbl_806D9134);
+        DbgMenu_AddItem(menu, lbl_806D913C);
+        DbgMenu_AddItem(menu, lbl_806D9144);
+        DbgMenu_AddItem(menu, lbl_806D914C);
         lbl_806D1644 = 1;
     }
 }
@@ -1489,10 +1489,10 @@ static inline int SelectSubmenu(int item, int selection, const char *base) {
         switch (lbl_806D1644) {
         case 0: {
             lbl_806D1648 = selection;
-            void *menu = fn_80180670(base + 0x688, 1);
+            void *menu = DbgMenu_OpenPopup(base + 0x688, 1);
             if (menu) {
-                fn_801804CC(menu, lbl_806D90DC);
-                fn_801804CC(menu, lbl_806D90E4);
+                DbgMenu_AddItem(menu, lbl_806D90DC);
+                DbgMenu_AddItem(menu, lbl_806D90E4);
                 lbl_806D1644 = 1;
             }
             break;
@@ -1511,32 +1511,32 @@ static inline int SelectSubmenu(int item, int selection, const char *base) {
         switch (lbl_806D1644) {
         case 0: {
             g_cupId = selection + 1;
-            void *menu = fn_80180670(base + 0x5D8, 1);
+            void *menu = DbgMenu_OpenPopup(base + 0x5D8, 1);
             if (menu) {
-                fn_801804CC(menu, lbl_806D90EC);
-                fn_801804CC(menu, lbl_806D90F4);
+                DbgMenu_AddItem(menu, lbl_806D90EC);
+                DbgMenu_AddItem(menu, lbl_806D90F4);
                 lbl_806D1644 = 1;
             }
             break;
         }
         case 1: {
             g_longRoundFlag = selection;
-            void *menu = fn_80180670(base + 0x694, 1);
+            void *menu = DbgMenu_OpenPopup(base + 0x694, 1);
             if (menu) {
-                fn_801804CC(menu, lbl_806D90FC);
-                fn_801804CC(menu, lbl_806D9104);
-                fn_801804CC(menu, lbl_806D910C);
-                fn_801804CC(menu, base + 0x6A4);
+                DbgMenu_AddItem(menu, lbl_806D90FC);
+                DbgMenu_AddItem(menu, lbl_806D9104);
+                DbgMenu_AddItem(menu, lbl_806D910C);
+                DbgMenu_AddItem(menu, base + 0x6A4);
                 lbl_806D1644 = 2;
             }
             break;
         }
         case 2: {
             g_courseVariantIdx = selection;
-            void *menu = fn_80180670(base + 0x6B0, 1);
+            void *menu = DbgMenu_OpenPopup(base + 0x6B0, 1);
             if (menu) {
-                fn_801804CC(menu, base + 0x6BC);
-                fn_801804CC(menu, lbl_806D9114);
+                DbgMenu_AddItem(menu, base + 0x6BC);
+                DbgMenu_AddItem(menu, lbl_806D9114);
                 lbl_806D1644 = 3;
             }
             break;
@@ -1550,15 +1550,15 @@ static inline int SelectSubmenu(int item, int selection, const char *base) {
             lbl_806D1648 = selection;
             switch (selection) {
             case 2: {
-                void *menu = fn_80180670(base + 0x6C8, 1);
+                void *menu = DbgMenu_OpenPopup(base + 0x6C8, 1);
                 if (menu) {
-                    fn_801804CC(menu, lbl_806D911C);
-                    fn_801804CC(menu, base + 0x6D8);
-                    fn_801804CC(menu, base + 0x6E8);
-                    fn_801804CC(menu, base + 0x6F8);
-                    fn_801804CC(menu, base + 0x708);
-                    fn_801804CC(menu, base + 0x718);
-                    fn_801804CC(menu, base + 0x728);
+                    DbgMenu_AddItem(menu, lbl_806D911C);
+                    DbgMenu_AddItem(menu, base + 0x6D8);
+                    DbgMenu_AddItem(menu, base + 0x6E8);
+                    DbgMenu_AddItem(menu, base + 0x6F8);
+                    DbgMenu_AddItem(menu, base + 0x708);
+                    DbgMenu_AddItem(menu, base + 0x718);
+                    DbgMenu_AddItem(menu, base + 0x728);
                     lbl_806D1644 = 1;
                 }
                 break;
@@ -1604,27 +1604,27 @@ extern "C++" int fn_8017CE1C(int event, int unused, int item, int unused2, int s
                 SetScene(clCSSceneCardBrowse_Create()); return 0;
             case 2: SetScene(clCSSceneAttract_Create()); return 0;
             case 3: {
-                void *menu = fn_80180670(base + 0x5C8, 1);
+                void *menu = DbgMenu_OpenPopup(base + 0x5C8, 1);
                 if (menu) {
-                    fn_801804CC(menu, lbl_806D9084);
-                    fn_801804CC(menu, lbl_806D908C);
-                    fn_801804CC(menu, lbl_806D9094);
-                    fn_801804CC(menu, lbl_806D909C);
-                    fn_801804CC(menu, lbl_806D90A4);
-                    fn_801804CC(menu, lbl_806D90AC);
+                    DbgMenu_AddItem(menu, lbl_806D9084);
+                    DbgMenu_AddItem(menu, lbl_806D908C);
+                    DbgMenu_AddItem(menu, lbl_806D9094);
+                    DbgMenu_AddItem(menu, lbl_806D909C);
+                    DbgMenu_AddItem(menu, lbl_806D90A4);
+                    DbgMenu_AddItem(menu, lbl_806D90AC);
                     lbl_806D1644 = 0;
                 }
                 return 0;
             }
             case 4: {
-                void *menu = fn_80180670(base + 0x5D8, 1);
+                void *menu = DbgMenu_OpenPopup(base + 0x5D8, 1);
                 if (menu) {
-                    fn_801804CC(menu, lbl_806D9084);
-                    fn_801804CC(menu, lbl_806D908C);
-                    fn_801804CC(menu, lbl_806D9094);
-                    fn_801804CC(menu, lbl_806D909C);
-                    fn_801804CC(menu, lbl_806D90A4);
-                    fn_801804CC(menu, lbl_806D90AC);
+                    DbgMenu_AddItem(menu, lbl_806D9084);
+                    DbgMenu_AddItem(menu, lbl_806D908C);
+                    DbgMenu_AddItem(menu, lbl_806D9094);
+                    DbgMenu_AddItem(menu, lbl_806D909C);
+                    DbgMenu_AddItem(menu, lbl_806D90A4);
+                    DbgMenu_AddItem(menu, lbl_806D90AC);
                     lbl_806D1644 = 0;
                 }
                 return 0;
@@ -1638,33 +1638,33 @@ extern "C++" int fn_8017CE1C(int event, int unused, int item, int unused2, int s
                 return 0;
             case 9:
             case 10: {
-                void *menu = fn_80180670(base + 0x5E4, 1);
+                void *menu = DbgMenu_OpenPopup(base + 0x5E4, 1);
                 if (menu) {
-                    fn_801804CC(menu, lbl_806D90B4);
-                    fn_801804CC(menu, lbl_806D90B8);
-                    fn_801804CC(menu, lbl_806D90BC);
-                    fn_801804CC(menu, lbl_806D90C0);
-                    fn_801804CC(menu, lbl_806D90C4);
-                    fn_801804CC(menu, lbl_806D90C8);
+                    DbgMenu_AddItem(menu, lbl_806D90B4);
+                    DbgMenu_AddItem(menu, lbl_806D90B8);
+                    DbgMenu_AddItem(menu, lbl_806D90BC);
+                    DbgMenu_AddItem(menu, lbl_806D90C0);
+                    DbgMenu_AddItem(menu, lbl_806D90C4);
+                    DbgMenu_AddItem(menu, lbl_806D90C8);
                     lbl_806D1644 = 0;
                 }
                 return 0;
             }
             case 11: {
-                void *menu = fn_80180670(base + 0x5F4, 1);
+                void *menu = DbgMenu_OpenPopup(base + 0x5F4, 1);
                 if (menu) {
-                    fn_801804CC(menu, base + 0x604);
-                    fn_801804CC(menu, base + 0x610);
-                    fn_801804CC(menu, base + 0x61C);
-                    fn_801804CC(menu, base + 0x630);
-                    fn_801804CC(menu, base + 0x63C);
-                    fn_801804CC(menu, base + 0x648);
-                    fn_801804CC(menu, lbl_806D90CC);
-                    fn_801804CC(menu, base + 0x654);
-                    fn_801804CC(menu, base + 0x664);
-                    fn_801804CC(menu, base + 0x670);
-                    fn_801804CC(menu, base + 0x67C);
-                    fn_801804CC(menu, lbl_806D90D4);
+                    DbgMenu_AddItem(menu, base + 0x604);
+                    DbgMenu_AddItem(menu, base + 0x610);
+                    DbgMenu_AddItem(menu, base + 0x61C);
+                    DbgMenu_AddItem(menu, base + 0x630);
+                    DbgMenu_AddItem(menu, base + 0x63C);
+                    DbgMenu_AddItem(menu, base + 0x648);
+                    DbgMenu_AddItem(menu, lbl_806D90CC);
+                    DbgMenu_AddItem(menu, base + 0x654);
+                    DbgMenu_AddItem(menu, base + 0x664);
+                    DbgMenu_AddItem(menu, base + 0x670);
+                    DbgMenu_AddItem(menu, base + 0x67C);
+                    DbgMenu_AddItem(menu, lbl_806D90D4);
                     lbl_806D1644 = 0;
                 }
                 return 0;
@@ -1672,7 +1672,7 @@ extern "C++" int fn_8017CE1C(int event, int unused, int item, int unused2, int s
             }
             return 0;
         }
-        case 11: fn_801814C8(); break;
+        case 11: DbgMenu_Pop(); break;
         }
         return 0;
     case 1: return SelectSubmenu(item, selection, base);

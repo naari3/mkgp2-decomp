@@ -74,7 +74,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | hit | cast-keeps-copy-of-cse-temp | `GabyouItem_Tick_HeldAndHoming_2Eto31` | f8ddff04 | 979/979 | 2 | copy:direction (1) | copy:direction: target `mr r27,r3`, ours the reverse |
 | hit | codex:declaration-order | `GameTestTopMenu_Page` | ac5be6a6 | 162/163 | 1 | copy:ours-extra (1) |  |
 | hit | codex:declaration-order | `card_unpack_v1` | e5223334 | 153/152 | 7 | address:materialise (1) | address:materialise: target has lix1 |
-| hit | codex:declaration-order | `fn_801807E0` | 10f7f8cf | 213/215 | 3 | address:materialise (2) | address:materialise: ours has lix1 |
+| hit | codex:declaration-order | `DbgMenu_Draw` | 10f7f8cf | 213/215 | 3 | address:materialise (2) | address:materialise: ours has lix1 |
 | hit | codex:declaration-order | `Draw__Q29nsG2DLoad8clSpriteFv` | 8258c4ef | 177/177 | 2 | order:load (1) |  |
 | hit | codex:declaration-order | `__ct__12clMnBackTaskFi` | 4a39829f | 169/169 | 0 | order:load (1) | order:load: registers are identical too: only the schedule differs; global `g_ccClass` involved |
 | hit | codex:declaration-order | `StateLines__19clCSSceneCoinMilageFv` | 854e9a5e | 651/651 | 40 | select:indexed (2), address:materialise (2) | select:indexed: target uses lfsx |

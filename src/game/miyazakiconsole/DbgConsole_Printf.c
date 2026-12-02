@@ -16,9 +16,9 @@ typedef __va_list va_list;
 #include <stdarg.h>
 #endif
 
-extern char *lbl_806D1650;
-extern unsigned int lbl_806CFB98;
-extern unsigned int lbl_806CFB9C;
+extern char *g_dbgConsoleBuf;
+extern unsigned int g_dbgConsoleCols;
+extern unsigned int g_dbgConsoleRows;
 extern char lbl_80677D18[0x100];
 extern const char lbl_80376E10[];
 extern const char lbl_80376E24[];
@@ -30,18 +30,18 @@ static inline void Console_PutRow(char *row, int x, const char *s, int n) {
     const char *p = s;
     for (i = 0; i < n; i++) {
         int c = i + x;
-        if (c >= 0 && (unsigned int)c < lbl_806CFB98) row[c] = *p;
+        if (c >= 0 && (unsigned int)c < g_dbgConsoleCols) row[c] = *p;
         p++;
     }
 }
 
-void fn_8017FF10(int x, int y, const char *fmt, ...) {
+void DbgConsole_Printf(int x, int y, const char *fmt, ...) {
     va_list ap;
     int n;
-    if (lbl_806D1650 == 0) return;
-    if (y < 0 || (unsigned int)y >= lbl_806CFB9C) return;
+    if (g_dbgConsoleBuf == 0) return;
+    if (y < 0 || (unsigned int)y >= g_dbgConsoleRows) return;
     va_start(ap, fmt);
     n = vsprintf(lbl_80677D18, fmt, ap);
     if (n >= 0x100) OSPanic(lbl_80376E10, 0x4c, lbl_80376E24);
-    Console_PutRow(lbl_806D1650 + y * lbl_806CFB98, x, lbl_80677D18, n);
+    Console_PutRow(g_dbgConsoleBuf + y * g_dbgConsoleCols, x, lbl_80677D18, n);
 }

@@ -20,8 +20,8 @@ extern char data_80491704_data_80491874[];
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
-unsigned int lbl_806CFB98 = 0x32;
-unsigned int lbl_806CFB9C = 0x1E;
+unsigned int g_dbgConsoleCols = 0x32;
+unsigned int g_dbgConsoleRows = 0x1E;
 unsigned char lbl_806CFBA0 = 0x1;
 unsigned char lbl_806CFBA1 = 0x1;
 

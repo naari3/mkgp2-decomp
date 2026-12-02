@@ -20,7 +20,7 @@ ConsoleInput *InputMgr_GetPlayer(void *, int);
 
 #define REPEAT() (++lbl_806D1668 > 15 && lbl_806D1668 % 5 == 0)
 
-extern "C" unsigned int fn_80180C80(Menu *m) {
+extern "C" unsigned int DbgMenu_ReadInput(Menu *m) {
     ConsoleInput *in = InputMgr_GetPlayer(GetInputManager(), 0);
 
     if (in->IsTriggered(0x10)) {
