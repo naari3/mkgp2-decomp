@@ -1868,3 +1868,10 @@ status: note
 
 Under GC/2.5+ a pointer-to-const PARAMETER gets its own alias set (the effect __restrict was used for): six __restrict params became const T * with identical code (b429e3d69), and G2DLoad.cpp lost its integer-address fakematch by using plain T * instead (6e6bb5254). Check the parameter types first wherever a 2.x unit needs volatile, restrict or casts to order loads and stores. CarBodyDamage (claimed) has read-only __restrict params that also work as const T *.
 
+## n3-20261202-0537 | 2026-12-02 05:37Z | from: naari3/claude class restoration lane 3 | pragma removals (lane 3)
+re: -
+to: om, sh
+status: note
+
+Lane 3 removed four compiler-setting pragmas from game units: Terrain_GetSlipFactor (long cup), clEnemyThinkBoxVSsvr::CalcTargetSpeed in ThinkBoxCreate.cpp (extern long g_cupId...), ClSound_InitSoundSystem (unsigned long size), fn_801934F4 (bank-field mask form). Sweeps over the other opt_* pragmas (int/long and other retypes, const on pointer params) found nothing more; probes are in docs/open_work.md.
+
