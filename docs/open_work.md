@@ -313,6 +313,21 @@ strings). Tried without result, so start elsewhere or with a new idea:
   form folds; TripleBladeRing_SetWorldYaw (opt_common_subs) is an FPR swap
   of the sdata2 constants, compound ops / compare order / non-const
   externs do not fix it.
+  fn_801934F4: the pragma went with the bank-field form
+  `id & ~0x78000000, (id & 0x78000000) >> 27` (9bf72f631).
+  JumpTimer ctor: `int tens = input / 10; tens %= 10;` keeps the tens digit
+  before the reset call (40 -> 10 differing words); left is the quotient
+  register (r5 temp vs r29): a separate quotient local, reuse of digit/id,
+  declaration order and retypes do not fix it.
+  Sci2Card_Tick: both pragmas only keep `&loopCount` (command.available)
+  from being hoisted out of Receive's while loop; pointer params, a
+  pointer RecvByte and CheckFrame() instead of the open-coded check do not.
+  clRecDisp ctor (optimization_level 3): one lfs/li swap in the last
+  SetDigitPanelPosition; SetPos, struct assignment, field stores and a
+  FlowFaderF local do not change it. fn_801C0568 (clFlowCard): dir types and
+  order do not move the dir load. fn_801C9288 (clFlowRound): else / ternary
+  / `-offset` forms of the negated offset all CSE the constant.
+  FrameUpdate: plain member copies of FrameBackup are far off (141+ words).
 - (lane 2, 2026-12-02) Removed in clEnemyRunInterface: the volatile
   coefficient reads and subtract_vector/set_scaled; the real cause was
   `set_vector` writing through `volatile Vec &`. Lesson: look for a volatile
