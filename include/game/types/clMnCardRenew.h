@@ -55,7 +55,7 @@ void clTimerDisp_SetTime(CreditMessage*,float);
 unsigned char Sci2Card_GetReceiptTestFlag(); void card_save_trigger(int); unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSave(int); int card_rw_get_substate(); int CardRW_GetSubState();
 void card_eject_init(); unsigned char card_eject_state_machine(); int CardErr_CheckEject(int);
 void *ItemDisplay_GetOrCreate(); void ItemDisplay_Start(void*,int); void DebugPrintf(const char*,...);
-void fn_80241C1C(clMnCardRenew*); void fn_80241C88(clMnCardRenew*); void fn_802422B8(clMnCardRenew*); void fn_80242530(clMnCardRenew*); void fn_8024270C(clMnCardRenew*); void fn_80242790(clMnCardRenew*); void fn_80242814(clMnCardRenew*);
+void Draw__13clMnCardRenewFv(clMnCardRenew*); void Update__13clMnCardRenewFv(clMnCardRenew*); void Create__13clMnCardRenewFv(clMnCardRenew*); void Eject__13clMnCardRenewFv(clMnCardRenew*); void SelectYes__13clMnCardRenewFv(clMnCardRenew*); void SelectNo__13clMnCardRenewFv(clMnCardRenew*); void Select__13clMnCardRenewFv(clMnCardRenew*);
 }
 static inline bool CreditUnavailable(clMnCardRenew *s) {
  if(CreditMgr_GetPlayState(0)==3) return 1;

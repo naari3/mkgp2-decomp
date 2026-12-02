@@ -6,7 +6,7 @@
 #include "game/autodata.h"
 #include "game/types/hsd_desc.h"
 
-extern void dtor_8013DCBC();
+extern void __dt__18clCSModelInterfaceFv();
 extern void __dt__17clCSPartsInerfaceFv();
 extern void Draw__13clCSKartModelFv();
 extern void __dt__13clCSKartModelFv();

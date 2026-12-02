@@ -40,14 +40,14 @@ CreditDisplay *PcbLink_GetInstance();
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
 void CreditHud_SetActiveSlot(int); void CoinCounter_Draw(CreditPrompt*); void CoinCounter_Show(CreditPrompt*);
 void CoinCounter_dtor(CreditPrompt*,int); void FlowPanel_Destroy(CardText*,int); void ChoicePanel_dtor(CardChoice*,int); void SpritePairOwner_dtor(CreditMark*,int);
-void dtor_801FD32C(FlowScene*,int); void MemoryManager_TimedFree(void*);
+void __dt__19clMnCardT0InterfaceFv(FlowScene*,int); void MemoryManager_TimedFree(void*);
 void SpritePairOwner_FadeOut(CreditMark*); void SpritePairOwner_FadeIn(CreditMark*); void SpritePairOwner_Tick(CreditMark*);
 void SpritePairOwner_SetFrontPos(CreditMark*,float,float); void SpritePairOwner_SetFrontHandlePos(CreditMark*,float,float); void SpritePairOwner_SetBackPos(CreditMark*,float,float); void SpritePairOwner_SetBackHandlePos(CreditMark*,float,float); void SpritePairOwner_Reset(CreditMark*);
 void clTimerDisp_SetTime(CreditMessage*,float);
 unsigned char Sci2Card_GetReceiptTestFlag(); void card_save_trigger(int); unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSave(int); int card_rw_get_substate(); int CardRW_GetSubState();
 void card_eject_init(); unsigned char card_eject_state_machine(); int CardErr_CheckEject(int);
 void *ItemDisplay_GetOrCreate(); void ItemDisplay_Start(void*,int); void DebugPrintf(const char*,...);
-void fn_80241C1C(CardCreditFlow*); void fn_80241C88(CardCreditFlow*); void fn_802422B8(CardCreditFlow*); void fn_80242530(CardCreditFlow*); void fn_8024270C(CardCreditFlow*); void fn_80242790(CardCreditFlow*); void fn_80242814(CardCreditFlow*);
+void Draw__13clMnCardRenewFv(CardCreditFlow*); void Update__13clMnCardRenewFv(CardCreditFlow*); void Create__13clMnCardRenewFv(CardCreditFlow*); void Eject__13clMnCardRenewFv(CardCreditFlow*); void SelectYes__13clMnCardRenewFv(CardCreditFlow*); void SelectNo__13clMnCardRenewFv(CardCreditFlow*); void Select__13clMnCardRenewFv(CardCreditFlow*);
 }
 static inline bool CreditUnavailable(CardCreditFlow *s) {
  if(CreditMgr_GetPlayState(0)==3) return 1;
