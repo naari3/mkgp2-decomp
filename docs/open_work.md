@@ -633,6 +633,14 @@ Tried without result this round:
   combinations of the six int locals in clNormal3D_Exec (and
   `Normal3D::count` as long) stay at 54; all 255 combinations of the eight
   in SoundMgr_Play's helpers stay at 80.
+- The same lever landed three marks (d2ae0bde9, fbcb1eef8): the no-op
+  `(int)g_characterId` / `(int)g_ccClass` casts are `extern long` globals,
+  fn_801B4548's int/unsigned union is a `long` member. Tried without result:
+  NokoNokoChallenge `g_cupId` as long/unsigned/short with CupIndex2 natural or
+  not and long parameters (only `volatile` matches); Scene_801636B4
+  `DemoEntry163::character` as long/unsigned; clNameDisp `index` in six
+  integer types; Card_VerifyChecksum's six locals (63 combinations);
+  fn_8014D344 and EnemyFace loop indices.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
