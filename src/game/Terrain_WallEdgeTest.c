@@ -14,37 +14,19 @@ extern const float lbl_806D2388;
 extern const double lbl_806D23A0;
 extern const double lbl_806D23A8;
 
-typedef union TerrainSegmentImage {
-    TerrainSegment segment;
-    unsigned int words[4];
-} TerrainSegmentImage;
-
-/* The four zero words are shared with the original read-only data object. */
-static TerrainSegmentImage emptyWallSegment = { { 0.0f, 0.0f, 0.0f, 0.0f } };
+/* The zero segment every test starts from (the original read-only data object).
+ * Not const: a const source lets the first word load run ahead of the index load. */
+static TerrainSegment emptyWallSegment = { 0.0f, 0.0f, 0.0f, 0.0f };
 
 extern unsigned char Math_SegmentIntersection2D(void *self, float ax, float az, float bx, float bz, float cx,
                                                 float cz, float dx, float dz, float *out);
 extern unsigned char Terrain_WallSegmentTest(TerrainStepper *stepper, void *walls, TerrainSegment *seg);
 
 #pragma exceptions on
-/* fakematch (regalloc): the four word temporaries and separate next index
- * reproduce the registers and dependencies of the aggregate copy.
- * natural: TerrainSegment seg = { 0.0f, 0.0f, 0.0f, 0.0f }; */
-#pragma opt_propagation off
 unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
 {
-    unsigned int endZWord;
-    unsigned int startZWord;
-    unsigned int startXWord;
-    unsigned int endXWord;
-    int index;
     int other;
-    int off;
-    TerrainSample *from;
-    TerrainSegmentImage segmentImage;
-    TerrainSample *to;
-    const unsigned int *words;
-    int nextIndex;
+    TerrainSegment seg;
     int e;
     unsigned int edges;
     TerrainTriangle *tri;
@@ -53,25 +35,12 @@ unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
     TerrainSample *sample;
     unsigned char hit;
 
-    index = stepper->index;
-    nextIndex = index + 1;
-    other = nextIndex & 1;
-    off = other * sizeof(TerrainSample);
-    from = (TerrainSample *)((unsigned char *)&stepper->samples + off);
-    words = emptyWallSegment.words;
-    startXWord = words[0];
-    startZWord = words[1];
-    segmentImage.words[0] = startXWord;
-    segmentImage.words[1] = startZWord;
-    endXWord = words[2];
-    endZWord = words[3];
-    segmentImage.words[2] = endXWord;
-    segmentImage.words[3] = endZWord;
-    to = &stepper->samples[index];
-    segmentImage.segment.ax = from->x;
-    segmentImage.segment.az = from->z;
-    segmentImage.segment.bx = to->x;
-    segmentImage.segment.bz = to->z;
+    other = (stepper->index + 1) & 1;
+    seg = emptyWallSegment;
+    seg.ax = stepper->samples[other].x;
+    seg.az = stepper->samples[other].z;
+    seg.bx = stepper->samples[stepper->index].x;
+    seg.bz = stepper->samples[stepper->index].z;
     for (k = 0; k < 2; k++) {
         sample = &stepper->samples[(1 + k + stepper->index) & 1];
         tri = sample->triangle;
@@ -87,8 +56,8 @@ unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
                         int next = (e + 1) % 3;
                         const TerrainVertex *current = (const TerrainVertex *)(vertexCursor + offsetof(TerrainTriangle, verts));
 
-                        if (Math_SegmentIntersection2D(stepper, segmentImage.segment.ax, segmentImage.segment.az,
-                                                       segmentImage.segment.bx, segmentImage.segment.bz,
+                        if (Math_SegmentIntersection2D(stepper, seg.ax, seg.az,
+                                                       seg.bx, seg.bz,
                                                        current->x, current->z, tri->verts[next].x, tri->verts[next].z,
                                                        &stepper->x) == 1) {
                             float len;
@@ -126,11 +95,10 @@ tested:
         if (hit == 1) {
             return 1;
         }
-        if (Terrain_WallSegmentTest(stepper, sample->walls, &segmentImage.segment) == 1) {
+        if (Terrain_WallSegmentTest(stepper, sample->walls, &seg) == 1) {
             return 1;
         }
     }
     return 0;
 }
-#pragma opt_propagation reset
 #pragma exceptions reset

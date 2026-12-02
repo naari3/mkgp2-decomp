@@ -4169,3 +4169,27 @@ Two marked fakematches in `game/auto_ONKARTHIT_block.c` were one fact seen from 
 **Scalars too (KartItem_PerFrameStep, two mode snapshots).** Two `volatile unsigned int` locals that had to sit in stack slots across a call (`stw 0x14 / stw 0x10`, reloaded after the call) come out the same as plain locals written and read through pointer locals (`unsigned int a; unsigned int *pa = &a; *pa = ...; if (*pa == 4)`): 100% without `volatile`. A reload straight after the store, with no call in between, is NOT reproduced this way (the sqrtf result slot in KartItem_Tick is forwarded, one `lfs` short); that one needs the `volatile float y` of the SDK's sqrtf.
 
 **Tried here without result.** CarObject_HandleItemEffect expands one cancel routine three times with three colourings. One body for all three sites gives 99.41% at best; calling it through one, two or three wrapper levels (all 64 combinations of depth per site) changes nothing beyond the first wrapper, so nesting depth is not what tells the three sites apart.
+
+## 132. An aggregate copy that needed four word temporaries and `opt_propagation off`: leave the index unnamed and the source non-const (Terrain_WallEdgeTest, GC/1.3.2, one fakematch and one pragma removed)
+
+Target: `lwz r6, index; lwzu r4, zeroSeg@l(r3); addi r5, r6, 1; clrlwi r7, r5, 31; ...` with the four word loads and stores of a 16-byte struct copy spread through the index arithmetic. The landed form copied the words through four named `unsigned int` temporaries of a union, named `index`, `nextIndex`, `other`, `off`, `from`, `to`, and switched propagation off.
+
+Natural form, 100% with no pragma:
+
+```c
+other = (stepper->index + 1) & 1;
+seg = emptyWallSegment;                       /* static TerrainSegment, not const */
+seg.ax = stepper->samples[other].x;
+seg.az = stepper->samples[other].z;
+seg.bx = stepper->samples[stepper->index].x;
+seg.bz = stepper->samples[stepper->index].z;
+```
+
+What decided it (36 combinations swept, same score under GC 1.3 to 2.7):
+
+- **`stepper->index` unnamed.** As a named local, `index` has the lowest virtual register of the group and is coloured last (r7); as a common-subexpression temporary it sits above the named `other` and gets r6, with `other` in r7.
+- **No `from` / `to` pointers.** A named `from` is live across the copy's third word and takes the register the first word should get; with the element addresses left inside the member expressions the copy words get r4, r0, r5, r3.
+- **The copy after the parity statement**, as a struct assignment. `TerrainSegment seg = {0,0,0,0};` at the top of the function copies before the index is read and addresses the source with `lis r4; addi r6` (87%).
+- **Source not const.** With `static const` the first word load runs ahead of the index load (the copy is scheduled as a constant load).
+
+**Sign to look for:** a struct copy written as word temporaries through a union; a function that needs `opt_propagation off` only to keep hand-made temporaries apart. Try the plain struct assignment first, then un-name the locals around it one at a time.
