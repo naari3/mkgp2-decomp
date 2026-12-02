@@ -209,7 +209,7 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
         f70[i] = 0;
     }
     for (i = 0; i < 9; i++) {
-        char *res = Time_GetDigit(8 - i, time) + 0x998;
+        char *res = Time_GetClockDigit(8 - i, time) + 0x998;
         digits[i] = new StrDigit(res);
         digits[i]->SetKind(ly);
         digits[i]->Start();

@@ -56,7 +56,7 @@ extern "C" void CardBrowse_DrawTimeAttackData(OptionMenu *self, int layer, float
             dy = lbl_806D842C + by;
             px -= lbl_806D8424;
             for (j = 0; j < 8; j++) {
-                Draw2D_SpriteAlpha(layer, Time_GetDigit(7 - j, self->time[i]) + 0x1ecd, 0, lbl_806D8428 * (float)j + px, dy,
+                Draw2D_SpriteAlpha(layer, Time_GetClockDigit(7 - j, self->time[i]) + 0x1ecd, 0, lbl_806D8428 * (float)j + px, dy,
                             alpha);
             }
         } else {

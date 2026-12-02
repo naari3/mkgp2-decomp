@@ -660,7 +660,7 @@ extern unsigned int lbl_806D8188;
 struct TaEntry *TaRecord_GetEntry_Indexed(int a, int b, int course, int c, int d);
 float TaRecord_GetTime_Indexed(int a, int b, int course, int c, int d);
 int fn_8013BFCC(int chr);
-int Time_GetDigit(int n, float t);
+int Time_GetClockDigit(int n, float t);
 void Draw2D_WTextF1(void *dst, const unsigned short *fmt, float x, float y, ...);
 void Draw2D_TextF1Scaled(void *dst, const char *fmt, float x, float y, float sx, float sy, ...);
 void Draw2D_TextF1(void *dst, const char *fmt, float x, float y, ...);
@@ -6279,7 +6279,7 @@ extern "C" void Update__16clCSPartsRankingFv(TaPanel *self) {
     Draw2D_WTextF1(0, e->name, 68.0f + x1, 180.0f);
     Draw2D_Sprite(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 177.0f);
     for (i = 0; i < 8; i++) {
-        Draw2D_Sprite(0, Time_GetDigit(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 180.0f);
+        Draw2D_Sprite(0, Time_GetClockDigit(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 180.0f);
     }
     if (db != 0) {
         name = get_title_name(db, e->title, e->variant, e->chr, 0);
@@ -6295,7 +6295,7 @@ extern "C" void Update__16clCSPartsRankingFv(TaPanel *self) {
     Draw2D_WTextF1(0, e->name, 68.0f + x1, 236.0f);
     Draw2D_Sprite(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 233.0f);
     for (i = 0; i < 8; i++) {
-        Draw2D_Sprite(0, Time_GetDigit(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 236.0f);
+        Draw2D_Sprite(0, Time_GetClockDigit(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 236.0f);
     }
     TaDrawTitle(db, e, 422.0f + x1, 240.0f);
 
@@ -6304,7 +6304,7 @@ extern "C" void Update__16clCSPartsRankingFv(TaPanel *self) {
     Draw2D_WTextF1(0, e->name, 68.0f + x1, 360.0f);
     Draw2D_Sprite(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 357.0f);
     for (i = 0; i < 8; i++) {
-        Draw2D_Sprite(0, Time_GetDigit(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 360.0f);
+        Draw2D_Sprite(0, Time_GetClockDigit(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 360.0f);
     }
     TaDrawTitle(db, e, 422.0f + x1, 364.0f);
 
@@ -6313,7 +6313,7 @@ extern "C" void Update__16clCSPartsRankingFv(TaPanel *self) {
     Draw2D_WTextF1(0, e->name, 68.0f + x1, 416.0f);
     Draw2D_Sprite(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 412.0f);
     for (i = 0; i < 8; i++) {
-        Draw2D_Sprite(0, Time_GetDigit(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 416.0f);
+        Draw2D_Sprite(0, Time_GetClockDigit(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 416.0f);
     }
     TaDrawTitle(db, e, 422.0f + x1, 420.0f);
 

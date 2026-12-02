@@ -4,7 +4,7 @@ extern const float lbl_806D89F8;
 extern const float lbl_806D89FC;
 extern const float lbl_806D8A00;
 
-int Time_GetDigit(unsigned int digit, float t) {
+int Time_GetClockDigit(unsigned int digit, float t) {
     switch (digit) {
     case 0: return (int)(lbl_806D89F0 * t) % 10;
     case 1: return (int)(lbl_806D89F4 * t) % 10;

@@ -379,7 +379,7 @@ void ChoicePanel_Update(CoinPopupDetail *p, int dir, bool b);
 void ChoicePanel_Draw(CoinPopupDetail *p);
 void ChoicePanel_Choose(CoinPopupDetail *p, int a, int b);
 void ChoicePanel_Close(CoinPopupDetail *p);
-int Time_GetDigit(int digit, float time);
+int Time_GetClockDigit(int digit, float time);
 void Draw2D_TimeRGBA(int a, int b, float x, float y, float s, float sx, float sy, float alpha, float time);
 void Draw2D_TextF1RGBA(int a, void *tex, float x, float y, float s, float sx, float sy, float alpha, ...);
 void Draw2D_SpriteScaledAlpha(int a, float x, float y, float z, float s, float alpha, int res, int c);

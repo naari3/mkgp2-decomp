@@ -272,7 +272,7 @@ extern unsigned int __vt__12clCSResultTA[];
 int TaRecord_GetLastInsertedRank(void);
 extern void __ct__20clCSPartsResultStageFv();
 extern void __ct__22clCSPartsResultTimeNumFi();
-char *Time_GetDigit(int n, float t);
+char *Time_GetClockDigit(int n, float t);
 unsigned char fn_80169DF0(void);
 void fn_8023CCF8(struct StrBox *p, float x, float y);
 void fn_8023CD3C(struct StrBox *p, float x, float y);

@@ -43,7 +43,7 @@ TimeAttackResult::TimeAttackResult()
     }
     int res;
     for (int i = 0; i < 9; i++) {
-        res = Time_GetDigit(8 - i, time) + 0x1531;
+        res = Time_GetClockDigit(8 - i, time) + 0x1531;
         digits[i] = new clCSPartsResultTimeNum(res);
         digits[i]->obj = 1;
         digits[i]->m0C();

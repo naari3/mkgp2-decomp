@@ -55,7 +55,7 @@ const char *Item_GetLocalizedAsset(int,int);
 short *fn_801A0310(AnimSprite *,int);
 void Sprite_SetAnimParam(AnimSprite *,short,short);
 float TaRecord_GetTime_Current(int);
-int Time_GetDigit(int,float);
+int Time_GetClockDigit(int,float);
 void fn_801A0550(AnimSprite *);
 void fn_8023CD3C(C8Prompt *,float,float);
 void fn_8023CCF8(C8Prompt *,float,float);

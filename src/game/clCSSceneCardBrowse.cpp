@@ -120,7 +120,7 @@ extern struct InputState *g_pInputState;
 extern const float lbl_806D83C4;
 extern const float lbl_806D83C8;
 const char *GetTextureByIdAndLang(int id, int lang);
-int Time_GetDigit(int digit, float v);
+int Time_GetClockDigit(int digit, float v);
 void Draw2D_TextF1Alpha(int layer, const void *s, float x, float y, float a, ...);
 void Draw2D_TextF0Alpha(int layer, const void *s, float x, float y, float a, ...);
 void Draw2D_SpriteScaledAlpha(int layer, float x, float y, float sx, float sy, float a, int id, int f);
@@ -1090,7 +1090,7 @@ extern "C" void CardBrowse_DrawTimeAttackData(OptionMenu *self, int layer, float
             dy = 48.0f + by;
             px -= 32.0f;
             for (j = 0; j < 8; j++) {
-                Draw2D_SpriteAlpha(layer, Time_GetDigit(7 - j, self->time[i]) + 0x1ecd, 0, 10.0f * (float)j + px, dy,
+                Draw2D_SpriteAlpha(layer, Time_GetClockDigit(7 - j, self->time[i]) + 0x1ecd, 0, 10.0f * (float)j + px, dy,
                             alpha);
             }
         } else {

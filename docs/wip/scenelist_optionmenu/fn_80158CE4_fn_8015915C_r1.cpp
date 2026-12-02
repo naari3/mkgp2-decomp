@@ -36,7 +36,7 @@ extern "C" void fn_80158CE4(OptionMenu *self, int layer, float x, float y, float
             float digitY = lbl_806D842C + slotY;
             px -= lbl_806D8424;
             for (int j = 0; j < 8; j++) {
-                Draw2D_SpriteAlpha(layer, Time_GetDigit(7 - j, self->time[i]) + 0x1ECD, 0, lbl_806D8428 * j + px, digitY,
+                Draw2D_SpriteAlpha(layer, Time_GetClockDigit(7 - j, self->time[i]) + 0x1ECD, 0, lbl_806D8428 * j + px, digitY,
                             alpha);
             }
         } else {

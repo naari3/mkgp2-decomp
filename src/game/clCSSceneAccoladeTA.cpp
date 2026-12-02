@@ -44,7 +44,7 @@ static inline int TA_isReverse() { return g_reverseRoundFlag == 1 ? 1 : 0; }
  * the inline temps. */
 static inline void TA_makeDigits(clCSSceneAccoladeTA *self, int &res) {
     for (int i = 0; i < 9; i++) {
-        res = Time_GetDigit(8 - i, self->time) + 0x1531;
+        res = Time_GetClockDigit(8 - i, self->time) + 0x1531;
         self->digits[i] = new clCSPartsResultTimeNum(res);
         self->digits[i]->obj = 1;
         self->digits[i]->m0C();

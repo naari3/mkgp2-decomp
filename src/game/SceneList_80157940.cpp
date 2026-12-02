@@ -102,7 +102,7 @@ extern struct InputState *g_pInputState;
 extern const float lbl_806D83C4;
 extern const float lbl_806D83C8;
 extern void GetTextureByIdAndLang();
-extern void Time_GetDigit();
+extern void Time_GetClockDigit();
 extern void Draw2D_TextF1Alpha();
 extern void Draw2D_TextF0Alpha();
 extern void Draw2D_SpriteScaledAlpha();
