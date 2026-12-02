@@ -288,7 +288,7 @@ Remaining in range (not done, why), as of PR #247:
 
 ## Group 8 Triforce AM/net (0x8028250C..0x80294E6C) DONE 2026-10-25 (PRs #282, #300)
 - Triforce AM TUs (amsock/amsrv/acsocket/amuart/amsys...) use GC/1.3.2 `-inline noauto` + `-use_lmw_stmw on`.
-- Leftover NonMatching (all register allocation): amnet 10 fns, amsrv fn_80291134/fn_8029121C, acsocket 12 (target keeps Buf in a reg, `addi r26,r5,0`), amuart fn_8029345C, amsys fn_80294810 (r3/r4 swap) + fn_80293DD4 (switch state machine with fallthrough).
+- Leftover NonMatching (all register allocation): amnet 10 fns, amsrv fn_80291134/fn_8029121C, acsocket 12 (target keeps Buf in a reg, `addi r26,r5,0`), amuart fn_8029345C, amsys AmSys_Init (r3/r4 swap) + fn_80293DD4 (switch state machine with fallthrough).
 - MWCC idioms found: branchless index clamp only matches as a macro `&a[(s) & -((u32)(s) <= 63)]` (inline fn shifts regs); `beq; b` on a single compare = one-case `switch`; struct assignment gives lwz/stw pairs without memcpy; bitfields give rlwimi; `x = FALSE; x = (cond);` pattern; `~flags & N` gives `not` + beq; take `p = &arr[0]` local instead of repeated global struct access; expression grouping `off + (len + 0x1F)` avoids CSE.
 - perm.py prints BEST but restores the original file: apply the order by hand.
 - (G2) `(float)sin(x)` inside a float expression gave swapped FPR operands (fmadds/fmuls order) in every form I tried; an inline wrapper `static inline float sinf(float x) { return sin(x); }` fixed it. For `(1 + sin) * 0.5` the target wanted `/ 2.0f` (CW turns it into a *0.5 with a different operand order). Fixed Dispatch16To1d and Dispatch24To29.

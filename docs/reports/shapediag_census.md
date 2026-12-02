@@ -114,7 +114,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 96.99 | game/sprite/fn_801A0004 | `SpriteAnim_Draw` | 146/146 | 62 | register-only |  |
 | 96.96 | game/kartmove/KartMovement_CollisionUpdate | `KartMovement_CollisionUpdate` | 960/962 | 206 | load:target-reloads (2), load:ours-reloads (3), address:materialise (4), order:copyrun (1), order:store (4), order:load (1), operand-order (3), imm (8), stack:offset (59), length:other (4) | load:target-reloads: 2 reload(s); `lfs f2,64(r1)` was already loaded 4 insns earlier (2 stores, 0 calls in between; stack slot); stack float loaded twice: se... |
 | 96.60 | triforce/acsocket_nm5 | `acAccept` | 111/110 | 0 | address:materialise (1), order:store (1) | address:materialise: target has addix1 |
-| 96.55 | triforce/amnet_nm3 | `fn_8028CB64` | 71/71 | 8 | order:store (1) |  |
+| 96.55 | triforce/amnet_nm3 | `Net_WaitIrq` | 71/71 | 8 | order:store (1) |  |
 | 96.49 | game/CardSaveData_Parser | `Card_VerifyChecksum` | 141/141 | 39 | order:store (1) |  |
 | 96.49 | game/fn_801D4DC0 | `fn_801D4DC0` | 141/141 | 39 | order:store (1) |  |
 | 96.29 | game/anon_801D286C | `fn_801D286C` | 424/426 | 141 | loop:shape (1), select:bool (1), select:muldiv (1), address:materialise (1), imm (5), length:other (2) | loop:shape: target bnex1 lix2 / ours - |

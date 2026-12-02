@@ -113,7 +113,7 @@ s32 fn_8028C1B8(u8 channel) {
 }
 
 
-s32 fn_8028C5E4(u8 kind) {
+s32 Net_HandleIrq(u8 kind) {
     OSSemaphore* sem = &amnet_nm3_bss_80699140.sem;
     s32 ret;
 
@@ -206,7 +206,7 @@ s32 fn_8028C644(u8 kind) {
     return ret;
 }
 
-s32 fn_8028CB64(u8* out) {
+s32 Net_WaitIrq(u8* out) {
     u16 status;
     u8 kind;
     OSSemaphore* sem = &amnet_nm3_bss_80699140.irqSem;

@@ -21,7 +21,7 @@
 
 | fn | TU | % | base lines | best lines | objdiff % | lever | variant |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `fn_8028CB64` | triforce/amnet_nm3 | 96.55 | 18 | 9 | 96.55 -> 93.92 | dead-def-split | dead sem |
+| `Net_WaitIrq` | triforce/amnet_nm3 | 96.55 | 18 | 9 | 96.55 -> 93.92 | dead-def-split | dead sem |
 | `acBind` | triforce/acsocket_nm5 | 97.65 | 13 | 11 | 97.65 -> 96.12 | inline-to-named-locals | [ClearBindBuffer] GetSocketBuffer@52 locals front |
 | `AI_CalcLapSpeedBonus` | game/AI_CalcLapSpeedBonus | 99.88 | 14 | 12 | 99.88 -> 99.89 | single-expr | single expr: ccOffset -> (g_ccClass * 128) |
 | `Update__18clCSSceneCourceAdjFv` | game/Scene_8015B790 | 98.79 | 29 | 12 | 98.78 -> 98.48 | mul-fuse | fp_contract on |

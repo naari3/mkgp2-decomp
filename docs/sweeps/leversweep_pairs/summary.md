@@ -23,7 +23,7 @@
 | fn | TU | % | base lines | best lines | objdiff % | lever | variant |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `Draw__16clRBShootingStarFv` | game/objview/fn_8018E538 | 99.42 | 24 | 4 | 99.42 -> 96.42 | block-local-counter | i: later loops block-local |
-| `fn_8028CB64` | triforce/amnet_nm3 | 96.55 | 18 | 9 | 96.55 -> 93.92 | dead-def-split | dead sem |
+| `Net_WaitIrq` | triforce/amnet_nm3 | 96.55 | 18 | 9 | 96.55 -> 93.92 | dead-def-split | dead sem |
 | `acBind` | triforce/acsocket_nm5 | 97.65 | 13 | 11 | 97.65 -> 96.12 | inline-to-named-locals | [ClearBindBuffer] GetSocketBuffer@52 locals front |
 | `AI_CalcLapSpeedBonus` | game/AI_CalcLapSpeedBonus | 99.88 | 14 | 12 | 99.88 -> 99.89 | single-expr | single expr: ccOffset -> (g_ccClass * 128) |
 | `fn_801B4548` | game/sprite/fn_801A1798 | 99.93 | 36 | 29 | 99.92 -> 99.86 | inline-to-named-locals | FindNearestVoiceKart801B_p47@1997 subst front order best_p47,distance_p47_,e_p47,nearest_p47_,i_p47_ |

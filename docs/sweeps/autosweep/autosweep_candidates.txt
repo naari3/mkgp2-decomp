@@ -54,7 +54,7 @@
 52 17 src/sysdolphin/baselib/mobj_info_nm.c sysdolphin/baselib/mobj_info_nm MObjInfoInit -
 53 18 src/game/EnmyFaceEffect_nm1.cpp game/EnmyFaceEffect_nm1 UpdBanana__17clEFacePolyEffectFv -
 54 18 src/game/Menu801F0CC0.cpp game/Menu801F0CC0 fn_801F1AC8 2.0
-55 18 src/triforce/amnet_nm3.c triforce/amnet_nm3 fn_8028CB64 -
+55 18 src/triforce/amnet_nm3.c triforce/amnet_nm3 Net_WaitIrq -
 56 19 src/game/objview/fn_8018CFC4.cpp game/objview/fn_8018CFC4 __ct__9clPCFruitFv -
 57 20 src/game/FlowCardCheck_nm1.cpp game/FlowCardCheck_nm1 __ct__12clFlowCCDateFv -
 58 20 src/triforce/jvsio.c triforce/jvsio JvsReq_End -

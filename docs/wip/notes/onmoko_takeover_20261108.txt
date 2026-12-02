@@ -55,7 +55,7 @@ mid (09:22Z) LANDED: BaseReq_GetBoardInfo (triforce/jvsio, onmoko #2832) via PUT
 mid (09:23Z) working: JvsReq_End (triforce/jvsio)
 mid (09:23Z) JvsReq_End: only addi order of &cmd.len/&tx.len left (6 lines), left for R6 sweep (>=95); now DoublyLinkedList_PushBefore
 mid (09:23Z) PushBefore: n/p reg swap + stw r1 EH placement, decl order no effect; now AcSock_WriteTxChunk (acsocket_nm6)
-mid (09:24Z) AcSock_WriteTxChunk same reassoc wall as nm7; working fn_8028CB64 (triforce/amnet_nm3)
+mid (09:24Z) AcSock_WriteTxChunk same reassoc wall as nm7; working Net_WaitIrq (triforce/amnet_nm3)
 R1 (09:24Z) no gain: UpdateKart__20clEnemyThinkBoxVSsvrFi/AI_PerKartUpdate (ItemList regs), fn_801A7D0C (8 lines best via local entry ptr; target keeps separate addi +64), Setup__Q29nsG2DLoad6clTileFv (needs TU to own lbl_803BEDC0 pool)
 R1 (09:25Z) __ct__11clMRAirShipFv CyclicPoint mulli reg (16 lines) no gain. R1 stops takeover; total landed 2 (CollisionFile_Load, AI_CalcGPTargetSpeed)
 R1 (09:26Z) PhysicsState_KartCollisionCheck: immune-flag 'bne;b;li 1' shape, 14 variants no gain

@@ -60,7 +60,7 @@ extern "C" int fn_802554DC(void) {
                 }
             }
         done:
-            fn_8029425C();
+            AmSys_SaveCoinBackup();
         }
         if (fn_80293BCC()) {
             acLibUpdateMedia();
@@ -89,7 +89,7 @@ extern "C" int fn_80255640(int a, int b, int c) {
     }
     memset(&acLib_tail_bss_80679E28, 0, 0xC);
     acLib_tail_bss_80679E28.busy = a;
-    ret = fn_80294810(a, b, c);
+    ret = AmSys_Init(a, b, c);
     if (ret != 0) {
         return ret;
     }

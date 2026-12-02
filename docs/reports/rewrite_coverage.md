@@ -202,7 +202,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | JvsRx_DecodeReplies (triforce/jvsio) | 96.75 | volatile/reg+other/load | - | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
 | KartController_Update (game/KartController_Update) | 96.74 | mixed/reg+other/param | - | `ref-local-across-loop`*, `real-definition-type`, `pragma-opt-off` |
 | PCBComm_Init (game/PCBCommLifecycle) | 96.55 | r0/reg+other/address_calc | - | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
-| fn_8028CB64 (triforce/amnet_nm3) | 96.55 | saved/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
+| Net_WaitIrq (triforce/amnet_nm3) | 96.55 | saved/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | get_title_name (game/RankLog) | 96.50 | r0/reg+other/other | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | fn_801D4DC0 (game/fn_801D4DC0) | 96.49 | saved/reg+sched/other | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | fn_801D286C (game/anon_801D286C) | 96.29 | r0/reg+other/param | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |

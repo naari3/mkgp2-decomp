@@ -25,7 +25,7 @@ the scheduler's reason. How to act on a reason (docs/mwcc_internals.md):
 | `fn_801C0568` | game/fn_801BAA88 | 99.86 | 2 | not ready, order, critical |
 | `fn_801D7610` | game/fn_801D7610 | 99.94 | 2 | - |
 | `fn_80243074` | game/fn_80243074 | 99.28 | 2 | order |
-| `fn_8028CB64` | triforce/amnet_nm3 | 96.55 | 2 | - |
+| `Net_WaitIrq` | triforce/amnet_nm3 | 96.55 | 2 | - |
 | `JvsReq_End` | triforce/jvsio | 99.88 | 2 | - |
 | `CardData_InitDefaults` | game/CardData_InitDefaults | 99.92 | 3 | - |
 | `__ct__9MorphNodeFP8HSD_JObjP8HSD_JObj` | game/objview/fn_8018F8A8 | 99.05 | 3 | rank x2 |
@@ -211,7 +211,7 @@ the same code as our real build for this function.
 | `fn_801C0568` | same | post-RA:not-ready:latency, post-RA:order, post-RA:critical |  |
 | `fn_801D7610` | same | - | resched: MATCH if last block B18 re-scheduled post-RA (epilogue) |
 | `fn_80243074` | same | pre-RA:order |  |
-| `fn_8028CB64` | same | post-RA:not-ready:latency |  |
+| `Net_WaitIrq` | same | post-RA:not-ready:latency |  |
 | `JvsReq_End` | differs | pre-RA:dependence:RAW |  |
 | `CardData_InitDefaults` | same | - | resched: MATCH if last block B18 re-scheduled post-RA (epilogue) |
 | `__ct__9MorphNodeFP8HSD_JObjP8HSD_JObj` | same | pre-RA:rank x2 |  |
