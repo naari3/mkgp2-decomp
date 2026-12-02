@@ -7979,7 +7979,7 @@ void OSResetStopwatch(OSStopwatch* sw);
 void OSDumpStopwatch(OSStopwatch* sw);
 OSTick OSGetTick(void);
 OSTime OSGetTime(void);
-void OSTicksToCalendarTime_p27(OSTime ticks_p27, OSCalendarTime* td);
+void OSTicksToCalendarTime(OSTime ticks, OSCalendarTime* td);
 OSTime OSCalendarTimeToTicks(OSCalendarTime* td);
 BOOL OSEnableInterrupts(void);
 BOOL OSDisableInterrupts(void);
