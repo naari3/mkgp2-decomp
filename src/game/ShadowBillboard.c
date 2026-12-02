@@ -7,6 +7,9 @@ C_REGION_BEGIN
  * bridged to the C symbols via tools/extab_user_renames.json.
  * The TU owns .rodata 0x802EE320..0x802EE510 (camera table, lerp weights,
  * zero vectors, "playcamera.cpp"), addressed as one pooled base.
+ * Built with -sym on: Mtx34_Orthonormalize comes from a header, so it is
+ * generated first (first extab entry) while its text goes to the header's
+ * .text after this file's.
  */
 
 #include "game/ShadowBillboardPrivate.h"
@@ -185,6 +188,7 @@ void ShadowBillboard_Tick(struct ShadowBillboard *sb, struct LineCam *lineCam, v
 void ShadowBillboard_StepSimple(struct ShadowBillboard *sb, void *lineCam, void *worldObj);
 void Camera_RotateByYaw(PlayCamera *cam, float yaw);
 void Mtx34_Orthonormalize(float (*m)[4]);
+#include "game/types/Mtx34Orthonormalize.h"
 
 /* --- function bodies --- */
 static inline void Vec3f_Set(Vec3f *v, float x, float y, float z) {
@@ -971,67 +975,6 @@ clPlayCamera::clPlayCamera(void *owner_, int viewIndex_, void *scene_, void *src
     }
 }
 
-struct OrthoVec {
-    float x, y, z;
-    OrthoVec(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    ~OrthoVec() {}
-    OrthoVec &operator=(const OrthoVec &o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-    float Dot(const OrthoVec &o) const {
-        float xx = x * o.x;
-        float yy = y * o.y;
-        float zz = z * o.z;
-        return zz + (xx + yy);
-    }
-    void Cross(const OrthoVec &a, const OrthoVec &b) {
-        float cx = a.y * b.z - a.z * b.y;
-        float cy = a.z * b.x - a.x * b.z;
-        float cz = a.x * b.y - a.y * b.x;
-        x = cx;
-        y = cy;
-        z = cz;
-    }
-    void Normalize() {
-        float len = MathInline_sqrtf(Dot(*this));
-        if (len <= 0.0f) {
-            z = 0.0f;
-            y = 0.0f;
-            x = 0.0f;
-        } else {
-            float s = 1.0f / len;
-            x *= s;
-            y *= s;
-            z *= s;
-        }
-    }
-};
-
-extern "C" void Mtx34_Orthonormalize(float (*m)[4]) {
-    OrthoVec x(m[0][0], m[0][1], m[0][2]);
-    OrthoVec y(m[1][0], m[1][1], m[1][2]);
-    OrthoVec z(m[2][0], m[2][1], m[2][2]);
-
-    y = x;
-    y.Cross(z, y);
-    x = z;
-    x.Cross(y, x);
-    x.Normalize();
-    y.Normalize();
-    z.Normalize();
-    m[0][0] = x.x;
-    m[0][1] = x.y;
-    m[0][2] = x.z;
-    m[1][0] = y.x;
-    m[1][1] = y.y;
-    m[1][2] = y.z;
-    m[2][0] = z.x;
-    m[2][1] = z.y;
-    m[2][2] = z.z;
-}
 
 #pragma cplusplus reset
 C_REGION_BEGIN

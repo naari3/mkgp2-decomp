@@ -1181,7 +1181,7 @@ config.libs = [
             Object(Matching, "game/FinalLapCoinJump_SetEnable.c"),
             Object(Matching, "game/ShadowBillboard_Lerp.c", mw_version="GC/2.6"),
             Object(Matching, "game/ShadowBillboard_Setters.c", mw_version="GC/2.6"),
-            Object(Matching, "game/ShadowBillboard.c", mw_version="GC/2.6", extab_padding=b""),
+            Object(Matching, "game/ShadowBillboard.c", mw_version="GC/2.6", extab_padding=b"", extra_cflags=["-sym on"]),
             Object(Matching, "game/FinalLapCoinJump_CheckActiveForObject.c"),
             Object(Matching, "game/Jyugemu_ReverseFlag.c"),
             Object(Matching, "game/Jyugemu_Flag_SetKartDriver.c"),
