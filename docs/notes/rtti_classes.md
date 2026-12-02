@@ -161,6 +161,15 @@ written. Went straight through with the rules above:
   the `__destroy_new_array` call the old C file spelled by hand.
 - The weak `ScopedTimer` destructor lands in the middle of the object and
   the linker drops it, as before.
+- **Solved 2026-12-02** (no order tables): teSingleton from
+  `game/types/teSingleton.h` (inline virtual destructor, `ms_instance`
+  renamed to lbl_806D10AC) under `-sym on`, and clDrawManager's constructor
+  as an ordinary out-of-line definition between GetOrCreate and the
+  DrawBucket constructor. It is generated right before GetOrCreate, its
+  cleanup names ~teSingleton (generated next, where the target has it), and
+  it is inlined into GetOrCreate and dead-stripped. Its extab entry is
+  dropped at link but takes the first two padding slots, so extab_padding
+  repeats `C6 02` four times.
 
 ### Fifth: clTPLLoad / clTPLexp (parked, then landed 2026-12-01)
 

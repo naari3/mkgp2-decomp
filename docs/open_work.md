@@ -758,24 +758,14 @@ Tried without result this round:
     with Process first the class names come out clAction, MueScale,
     SpeedScale (target MueScale, clAction, SpeedScale); with the destructor
     first the names are right but MueScale::Reset is generated first.
-  - clDrawManager (and the other teSingleton units): with the template in
-    a header (`static T *ms_instance`, inline dtor) the dtor comes right
-    after DrawManager_GetOrCreate; the target has it one export earlier.
-    Same in RankLog and TransitionEffect: the target generates the base
-    dtor (and in TransitionEffect every member holder dtor, in destruction
-    order) right after ~T, ours right after the export whose inlined
-    constructor stores the base vtable. ~T references the base vtable in
-    both. In clDrawManager the in-class ~DrawNode/~DrawBucket (delete[] in
-    ~clDrawManager) do come right after ~clDrawManager.
-    Also tried (12-02): the explicit specialization defined between
-    GetOrCreate and the DrawBucket ctor gives the target extab order, but
-    then it is a strong function in the main .text (the target has it in
-    the header section at the end), so the DOL shifts; `template<class T>
-    inline` out of class (instantiated last), the clDrawManager ctor as an
-    out-of-class inline after GetOrCreate, and an in-class ~clDrawManager
-    (generated last) all miss. ~ScopedTimer's kept copy is in an earlier
-    TU (0x8002CCD8); the target has its extab entry last, ours after
-    Buckets_Dispatch whatever the definition position.
+  - teSingleton units (RankLog, TransitionEffect): the target generates the
+    base dtor right after ~T, ours after the export whose inlined
+    constructor's cleanup names it. clDrawManager was solved (12-02) with
+    an ordinary out-of-line constructor placed so that it is generated right
+    before the place (inlined into GetOrCreate, dead-stripped at link; its
+    cleanup flushes the inline base dtor): docs/notes/rtti_classes.md. The
+    same trick should work where the inline is generated too late, provided
+    the unit inlines non-inline functions (`auto`); RankLog is `noauto`.
   - anon_801FEBD8: with the plain VHolder template every holder dtor is in
     place except VHolder<CcScene>/<CcLObjList>, which the target generates
     after ~clMnHandleFont (before clMnBackTask::Draw); ours after the

@@ -10864,6 +10864,7 @@
     "__dt__10DrawBucketFv": "clDrawMan_Buckets_Free",
     "__dt__13clDrawManagerFv": "clDrawMan_Dtor",
     "__dt__28teSingleton<13clDrawManager>Fv": "dtor_8007AD78",
+    "ms_instance__28teSingleton<13clDrawManager>": "lbl_806D10AC",
     "__vt__13clDrawManager": "lbl_803FE05C",
     "__vt__28teSingleton<13clDrawManager>": "clDrawMan_vtable_803FE068",
     "__RTTI__13clDrawManager": "lbl_806CEF80",

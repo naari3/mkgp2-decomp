@@ -80,18 +80,7 @@ struct DrawBucket {
 
 class clDrawManager;
 typedef clDrawManager DrawManager;
-extern "C" DrawManager *lbl_806D10AC;
-
-/* The singleton base of the original (RTTI name "teSingleton<clDrawManager>"). */
-template <class T> struct teSingleton {
-    teSingleton() { lbl_806D10AC = (T *)this; }
-    virtual ~teSingleton();
-};
-/* fakematch (deferred codegen order): the natural code is the inline
- * `virtual ~teSingleton() {}` in the template; as a specialization it is an
- * ordinary function, which deferred mode emits last, where the original has
- * it (docs/notes/rtti_classes.md). */
-template <> teSingleton<clDrawManager>::~teSingleton() {}
+#include "game/types/teSingleton.h"
 
 class clDrawManager : public teSingleton<clDrawManager> {
 public:
@@ -99,20 +88,7 @@ public:
     DrawNode *nodes;
     int bucketCount, nodeCapacity, nodeCount;
     float maxClipZ, minClipZ, depthStep, inverseStep;
-    clDrawManager() {
-        buckets = 0;
-        nodes = 0;
-        DebugPrintf("clDrawManager constructor\n");
-        bucketCount = 100;
-        buckets = new DrawBucket[bucketCount];
-        nodeCapacity = 512;
-        nodes = new DrawNode[nodeCapacity];
-        maxClipZ = lbl_806D2F20;
-        minClipZ = lbl_806D2F24;
-        depthStep = lbl_806D2F28;
-        inverseStep = lbl_806D2F2C / depthStep;
-        Reset();
-    }
+    clDrawManager();
     virtual ~clDrawManager();
     void Reset() {
         int i = bucketCount;
@@ -216,7 +192,7 @@ extern "C" void clDrawMan_SetMaxClipZ(DrawManager *self, float z)
 
 static inline DrawManager *CurrentDrawManager()
 {
-    DrawManager *manager = lbl_806D10AC;
+    DrawManager *manager = teSingleton<clDrawManager>::ms_instance;
     if (!manager) manager = 0;
     return manager;
 }
@@ -242,6 +218,25 @@ extern "C" DrawManager *DrawManager_GetOrCreate()
 {
     if (!CurrentDrawManager()) new DrawManager;
     return CurrentDrawManager();
+}
+
+/* An ordinary out-of-line constructor: deferred mode inlines it into
+ * DrawManager_GetOrCreate and mwld strips this copy, but it is generated
+ * here (right before GetOrCreate), and its cleanup names the inline
+ * ~teSingleton, which is therefore generated next, as in the target. */
+clDrawManager::clDrawManager() {
+    buckets = 0;
+    nodes = 0;
+    DebugPrintf("clDrawManager constructor\n");
+    bucketCount = 100;
+    buckets = new DrawBucket[bucketCount];
+    nodeCapacity = 512;
+    nodes = new DrawNode[nodeCapacity];
+    maxClipZ = lbl_806D2F20;
+    minClipZ = lbl_806D2F24;
+    depthStep = lbl_806D2F28;
+    inverseStep = lbl_806D2F2C / depthStep;
+    Reset();
 }
 #pragma use_lmw_stmw off
 
