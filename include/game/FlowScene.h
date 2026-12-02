@@ -7,7 +7,7 @@
  *
  *   FlowRoot (__vt__9clCGameKP __vt__16clYTaskInterface, inline dtor)
  *     FlowTask (ctor __ct__17clMnTaskInterfaceFi, dtor __dt__17clMnTaskInterfaceFv, __vt__9clCGameKP __vt__17clMnTaskInterface)
- *       FlowScene (ctor __ct__19clMnCardT0InterfaceFi, dtor __dt__19clMnCardT0InterfaceFv, __vt__9clCGameKP FlowScene_vtable_804EC098)
+ *       FlowScene (ctor __ct__19clMnCardT0InterfaceFi, dtor __dt__19clMnCardT0InterfaceFv, __vt__9clCGameKP __vt__19clMnCardT0Interface)
  *
  * Every class carries an undefined `_key` virtual so CW never emits the
  * vtables here; the vptr stores resolve to the real lbl_* tables through

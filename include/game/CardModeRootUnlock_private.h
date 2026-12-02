@@ -39,7 +39,7 @@ struct MenuModeBase : SceneBase {
     ~MenuModeBase() {}
 };
 
-/* Holds the scene list at +4 (__vt__9clCGameKP FlowSceneHost_vtable_804EC190). */
+/* Holds the scene list at +4 (__vt__9clCGameKP __vt__14clCardErrCheck). */
 struct FlowSceneHost {
     virtual ~FlowSceneHost();
     VHolder<FlowSceneList> list;
