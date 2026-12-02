@@ -232,7 +232,7 @@ void Object_SetJObjRotationY(void *o, float r);
 extern const float lbl_806D704C;
 float LUT_Sin12Bit(float x);
 unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float *out, int a, int b, float c);
-float fn_80186960(float x);
+float LUT_CosineDeg(float x);
 extern const float lbl_806D70AC;
 extern const float lbl_806D70B4;
 extern const float lbl_806D70B8;
@@ -764,7 +764,7 @@ static inline bool Trail_Spawn(Trail *t, float a, float b)
     t->age = 0;
     t->pos.x = 5.0f * LUT_Sin12Bit(360.0f * a);
     t->pos.y = 10.0f * b;
-    t->pos.z = 5.0f * fn_80186960(360.0f * a);
+    t->pos.z = 5.0f * LUT_CosineDeg(360.0f * a);
     return true;
 }
 

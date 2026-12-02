@@ -464,7 +464,7 @@ void clCGameDemoKP::Draw()
         float frame = time;
         if (frame < 30.0f) alpha = (255.0f - 255.0f * DemoClamp(frame / 30.0f, 0.0f, 1.0f));
         if (frame > 350.0f) alpha = (255.0f - 255.0f * DemoClamp((380.0f - frame) / 30.0f, 0.0f, 1.0f));
-        if ((unsigned char)alpha) fn_80181790(scene, 0, 1.0f, 0, 0, alpha, 0);
+        if ((unsigned char)alpha) DebugDraw_ScreenFill(scene, 0, 1.0f, 0, 0, alpha, 0);
         scene->Render();
         HSD_StateInvalidate(0x7f);
     }

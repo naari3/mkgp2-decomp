@@ -39,7 +39,7 @@ ResetState *Net_GetResetState(void);
 int sprintf(char *buf, const char *fmt, ...);
 void OSReport(const char *fmt, ...);
 void *memset(void *dst, int c, unsigned long n);
-void fn_80286A74(void *info, int hot);
+void DVDCmd67Sync(void *info, int hot);
 void AmSys_Shutdown(void);
 void fn_80286774(void);
 void GXAbortFrame(void);

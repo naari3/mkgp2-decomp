@@ -1143,9 +1143,9 @@ void Object_DtorWithGXSync(clNormal3D *,int);
 void TransparentDraw_RemoveByOwner(int);
 void SceneDrawList_Reset();
 void SetCourseScene3D(int);
-void fn_80181998(Vec3f *,Vec3f *,Vec3f *,Vec3f *,int,int,int,int,int);
-void fn_80181B7C(Vec3f *,Vec3f *,int,int,int,int,int);
-void fn_80181D28(Vec3f *,int,int,int,int,int);
+void DebugDraw_Quad(Vec3f *,Vec3f *,Vec3f *,Vec3f *,int,int,int,int,int);
+void DebugDraw_Line(Vec3f *,Vec3f *,int,int,int,int,int);
+void DebugDraw_Point(Vec3f *,int,int,int,int,int);
 }
 
 extern "C++" int fn_8017D660(int,int,unsigned int,int,unsigned int);
@@ -1217,13 +1217,13 @@ static inline void MapDebugDrawPath() {
                 clPathNode *node = lbl_806D163C;
                 while (node) {
                     if (node == lbl_806D1640) {
-                        fn_80181998(&node->points[0],&node->points[1],&node->points[2],&node->points[3],255,255,255,63,1);
-                        fn_80181B7C(&node->points[0],&node->points[1],255,255,255,127,1);
-                        fn_80181B7C(&node->points[1],&node->points[2],255,255,255,127,1);
-                        fn_80181B7C(&node->points[2],&node->points[3],255,255,255,127,1);
-                        fn_80181B7C(&node->points[3],&node->points[0],255,255,255,127,1);
-                        fn_80181D28(&node->points[node->index],255,0,0,255,1);
-                    } else fn_80181998(&node->points[0],&node->points[1],&node->points[2],&node->points[3],255,255,255,63,1);
+                        DebugDraw_Quad(&node->points[0],&node->points[1],&node->points[2],&node->points[3],255,255,255,63,1);
+                        DebugDraw_Line(&node->points[0],&node->points[1],255,255,255,127,1);
+                        DebugDraw_Line(&node->points[1],&node->points[2],255,255,255,127,1);
+                        DebugDraw_Line(&node->points[2],&node->points[3],255,255,255,127,1);
+                        DebugDraw_Line(&node->points[3],&node->points[0],255,255,255,127,1);
+                        DebugDraw_Point(&node->points[node->index],255,0,0,255,1);
+                    } else DebugDraw_Quad(&node->points[0],&node->points[1],&node->points[2],&node->points[3],255,255,255,63,1);
                     node = node->next;
                 }
 }

@@ -166,7 +166,7 @@ void clCGameDemoWC::Draw()
             alpha = 255.0f - 255.0f * Clamp(frame / 30.0f, 0.0f, 1.0f);
         if (frame > 240.0f)
             alpha = 255.0f - 255.0f * Clamp((270.0f - frame) / 30.0f, 0.0f, 1.0f);
-        if (alpha) fn_80181790(this->scene, 0, 1.0f, 0, 0, alpha, 0);
+        if (alpha) DebugDraw_ScreenFill(this->scene, 0, 1.0f, 0, 0, alpha, 0);
         this->scene->Render();
         HSD_StateInvalidate(0x7f);
     }

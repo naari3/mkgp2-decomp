@@ -6372,22 +6372,22 @@ game/miyazakiconsole/DbgMenu_Push.cpp:
 	extabindex  start:0x80026B10 end:0x80026B1C
 	.text       start:0x801816AC end:0x80181790
 
-game/debugdraw/fn_80181790.c:
+game/debugdraw/DebugDraw_ScreenFill.c:
 	extab       start:0x80011B08 end:0x80011B10
 	extabindex  start:0x80026B1C end:0x80026B28
 	.text       start:0x80181790 end:0x80181998
 
-game/debugdraw/fn_80181998.c:
+game/debugdraw/DebugDraw_Quad.c:
 	extab       start:0x80011B10 end:0x80011B18
 	extabindex  start:0x80026B28 end:0x80026B34
 	.text       start:0x80181998 end:0x80181B7C
 
-game/debugdraw/fn_80181B7C.c:
+game/debugdraw/DebugDraw_Line.c:
 	extab       start:0x80011B18 end:0x80011B20
 	extabindex  start:0x80026B34 end:0x80026B40
 	.text       start:0x80181B7C end:0x80181D28
 
-game/debugdraw/fn_80181D28.c:
+game/debugdraw/DebugDraw_Point.c:
 	extab       start:0x80011B20 end:0x80011B28
 	extabindex  start:0x80026B40 end:0x80026B4C
 	.text       start:0x80181D28 end:0x80181EA4
@@ -6528,7 +6528,7 @@ game/LookupSin.c:
 	extabindex  start:0x80026CC0 end:0x80026CCC
 	.text       start:0x80186928 end:0x80186960
 
-game/miyazakishare/fn_80186960.c:
+game/miyazakishare/LUT_CosineDeg.c:
 	extab       start:0x80011C28 end:0x80011C30
 	extabindex  start:0x80026CCC end:0x80026CD8
 	.text       start:0x80186960 end:0x80186998

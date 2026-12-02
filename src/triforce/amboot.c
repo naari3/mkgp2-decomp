@@ -3,7 +3,7 @@
 #include <dolphin/dvd.h>
 #include <string.h>
 
-extern s32 fn_80286A74(DVDCommandBlock* block, u32 arg);
+extern s32 DVDCmd67Sync(DVDCommandBlock* block, u32 arg);
 extern void fn_80286774(void);
 
 static const GXRenderModeObj Mode0 = {
@@ -65,9 +65,9 @@ s32 fn_80287EE4(u32 mode, void* save) {
 
     memset(&block, 0, sizeof(block));
     if (mode == 1) {
-        fn_80286A74(&block, 1);
+        DVDCmd67Sync(&block, 1);
     } else {
-        fn_80286A74(&block, 0);
+        DVDCmd67Sync(&block, 0);
     }
     fn_80286774();
     GXAbortFrame();

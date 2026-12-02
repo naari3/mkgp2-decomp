@@ -77,10 +77,10 @@ typedef struct NetDispatch {
     const NetHandler* fns;
 } NetDispatch;
 
-extern BOOL fn_80286934(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVDCBCallback callback,
+extern BOOL DVDCmd66AsyncPrio(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVDCBCallback callback,
                         s32 prio);
-extern s32 fn_802869A0(DVDCommandBlock* block);
-extern s32 fn_80286A74(DVDCommandBlock* block, u32 arg);
+extern s32 DVDCmd65Sync(DVDCommandBlock* block);
+extern s32 DVDCmd67Sync(DVDCommandBlock* block, u32 arg);
 extern BOOL fn_8028772C(s32 chan, u32 dev, u16* data);
 extern BOOL fn_802878B4(s32 chan, u32 dev, u16 data);
 extern BOOL fn_802879FC(s32 chan, u32 dev, u16 data);
@@ -155,11 +155,11 @@ static inline void DevWrite(void* buf, u32 addr, u32 len) {
     DVDCommandBlock block;
     if (addr < 0x80000000) {
         memset(&block, 0, sizeof(block));
-        fn_80286A74(&block, amnet_nm3_bss_80699140.prio);
+        DVDCmd67Sync(&block, amnet_nm3_bss_80699140.prio);
     }
     DCFlushRange(buf, len);
     memset(&block, 0, sizeof(block));
-    fn_80286934(&block, buf, len, addr, NULL, 2);
+    DVDCmd66AsyncPrio(&block, buf, len, addr, NULL, 2);
     while (DVDGetCommandBlockStatus(&block) != 0) {
     }
 }
@@ -168,7 +168,7 @@ static inline void DevRead(u32 addr, void* buf, u32 len) {
     DVDCommandBlock block;
     if (addr < 0x80000000) {
         memset(&block, 0, sizeof(block));
-        fn_80286A74(&block, amnet_nm3_bss_80699140.prio);
+        DVDCmd67Sync(&block, amnet_nm3_bss_80699140.prio);
     }
     DCInvalidateRange(buf, len);
     memset(&block, 0, sizeof(block));

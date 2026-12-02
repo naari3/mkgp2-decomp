@@ -94,7 +94,7 @@ typedef struct TexWrap {
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
-float lbl_80491988[4096] = {
+float g_sinLut[4096] = {
     0.0f, 0.001534f, 0.003068f, 0.004602f, 0.006136f, 0.00767f, 0.009204f, 0.010738f,
     0.012272f, 0.013805f, 0.015339f, 0.016873f, 0.018407f, 0.01994f, 0.021474f, 0.023008f,
     0.024541f, 0.026075f, 0.027608f, 0.029142f, 0.030675f, 0.032208f, 0.033741f, 0.035274f,

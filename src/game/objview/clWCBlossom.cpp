@@ -84,7 +84,7 @@ float PSVECSquareMag(const Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 void PSMTXMultVec(const Mtx, const Vec3f *, Vec3f *);
 float LUT_Sin12Bit(float);
-float fn_80186960(float);
+float LUT_CosineDeg(float);
 float Saturate_Double(float, float, float);
 }
 
@@ -156,7 +156,7 @@ void clWCBlossom::Update() {
             PSVECAdd(&p->position, &p->velocity, &p->position);
             PSVECAdd(&p->rotation, &p->spin, &p->rotation);
             p->position.x = p->sway * LUT_Sin12Bit(p->phase) + p->position.x;
-            p->position.z = p->sway * fn_80186960(p->phase) + p->position.z;
+            p->position.z = p->sway * LUT_CosineDeg(p->phase) + p->position.z;
             p->phase = p->phase + p->phaseStep;
             p->age = p->age + p->ageStep;
             if (p->age < lbl_806D95A8) {

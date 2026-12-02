@@ -39,7 +39,7 @@ void Object_RenderJObjEx(clNormal3D *, HSD_JObj *, int);
 void *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(void *);
 unsigned char Contains__10ZoneVolumeFP5Vec3f(Zone16A *, Vec3f *);
-float fn_80186960(float);
+float LUT_CosineDeg(float);
 void *GetCourseScene3D();
 void CObj_LoadProjMatrix(void *, Vec3f *);
 float *CObj_GetViewMatrix_Cached(void *);

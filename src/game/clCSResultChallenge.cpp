@@ -179,7 +179,7 @@ void fn_8013CA04(void *m);
 void fn_8013CA70(void *m);
 void __ct__13clCSKartModelFiUc(void *m, int kart, int flag);
 void fn_801680A0(int layer, const unsigned short *s, float x, float y, ...);
-float fn_80186960(float a);
+float LUT_CosineDeg(float a);
 int FaceEffect_GetNameRes(int a, int b, int c);
 extern const float lbl_806D6DE4;
 extern const float lbl_806D6DE8;

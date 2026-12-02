@@ -1,6 +1,6 @@
 #include "game/types/Vec3f.h"
 
-extern const float lbl_80491988[];
+extern const float g_sinLut[];
 extern void Vec3_Subtract(const Vec3f *a, const Vec3f *b, Vec3f *out);
 extern void PSVECScale(const Vec3f *src, Vec3f *dst, float scale);
 extern void PSVECAdd(const Vec3f *a, const Vec3f *b, Vec3f *out);
@@ -14,7 +14,7 @@ void Curve_SinArcPoint(const Vec3f *a, const Vec3f *b, const Vec3f *c, Vec3f *ou
     PSVECAdd(a, &mid, &mid);
     Vec3_Subtract(b, &mid, &side);
     PSVECScale(&dir, &dir, t);
-    PSVECScale(&side, &side, lbl_80491988[(int)(11.377778f * (57.29578f * (3.1415927f * t))) & 0xFFF]);
+    PSVECScale(&side, &side, g_sinLut[(int)(11.377778f * (57.29578f * (3.1415927f * t))) & 0xFFF]);
     PSVECAdd(a, &dir, out);
     PSVECAdd(out, &side, out);
 }

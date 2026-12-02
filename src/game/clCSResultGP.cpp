@@ -142,7 +142,7 @@ void clCSResultGP::Update() {
                     if (this->e[i].t <= 8.0f) {
                         s = 1.5f * LUT_Sin12Bit(11.25f * this->e[i].t);
                     } else {
-                        s = 0.5f * fn_80186960(45.0f * (this->e[i].t - 8.0f)) + 1.0f;
+                        s = 0.5f * LUT_CosineDeg(45.0f * (this->e[i].t - 8.0f)) + 1.0f;
                     }
                     Draw2D_SpriteScaled(this->layer + 1, -20.0f + x, 380.0f, s, s, i + 0x96B, 0);
                     if (this->e[i].t >= 10.0f) {

@@ -47,7 +47,7 @@ unsigned char fn_80182ED0(VtxHandle *h, int attr);
 void fn_801831F8(VtxHandle *h, int attr, void *indices, int count);
 void *HSD_MObjGetTObj(void *mobj);
 void TObjTranslate(void *tobj, float u, float v);
-float fn_80186960(float a);
+float LUT_CosineDeg(float a);
 float LUT_Sin12Bit(float a);
 void DCFlushRange(void *p, unsigned int n);
 void Object_RenderJObjTree(clNormal3D *model, int mask);
@@ -114,7 +114,7 @@ struct WaveTex {
         for (i = 0; i < count; i++) {
             dst = &output[i];
             src = &input[indices[i]];
-            GXDATA_SET_F32(&dst->u, ampU * fn_80186960(GXDATA_F32(&src->u) * fu + phaseV) + GXDATA_F32(&src->u));
+            GXDATA_SET_F32(&dst->u, ampU * LUT_CosineDeg(GXDATA_F32(&src->u) * fu + phaseV) + GXDATA_F32(&src->u));
             GXDATA_SET_F32(&dst->v, ampV * LUT_Sin12Bit(GXDATA_F32(&src->v) * fv + phaseV) + GXDATA_F32(&src->v));
         }
     }

@@ -2,9 +2,9 @@
 #define GAME_SCENE_80163C68_PRIVATE_H
 
 // This caller passes the full integer alpha, before the callee narrows it.
-#define fn_80181790 fn_80181790_ByteAlphaDeclaration
+#define DebugDraw_ScreenFill fn_80181790_ByteAlphaDeclaration
 #include "game/DemoKartScene.h"
-#undef fn_80181790
+#undef DebugDraw_ScreenFill
 
 struct LoaderDraw {
     char pad0[0x14];
@@ -51,7 +51,7 @@ void clItemBoxManager_Draw(void *);
 void TransitionEffect_RenderPass(void *, int);
 void ItemSelect_DrawUIHelperIfActive(void *);
 void HSD_LObjDeleteCurrentAll(int);
-void fn_80181790(DemoSceneBase *, int, float, int, int, int, int);
+void DebugDraw_ScreenFill(DemoSceneBase *, int, float, int, int, int, int);
 }
 
 static inline void *BoxManager() { return lbl_806D10D0 == 0 ? 0 : lbl_806D10D0; }

@@ -318,7 +318,7 @@ extern const float lbl_806D7298;
 extern const float lbl_806D72A0;
 float LUT_Sin12Bit(float x);
 unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float *height, void *a, void *b, float r);
-float fn_80186960(float x);
+float LUT_CosineDeg(float x);
 extern const float lbl_806D72EC;
 extern const float lbl_806D72F0;
 extern const float lbl_806D72F4;
@@ -865,7 +865,7 @@ static inline bool Trail_Spawn(Trail *t, float c, float s)
     t->age = 0;
     t->pos.x = 5.0f * LUT_Sin12Bit(360.0f * c);
     t->pos.y = 10.0f * s;
-    t->pos.z = 5.0f * fn_80186960(360.0f * c);
+    t->pos.z = 5.0f * LUT_CosineDeg(360.0f * c);
     return true;
 }
 

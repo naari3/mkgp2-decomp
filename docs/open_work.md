@@ -1344,7 +1344,7 @@ Tried without result this round:
     TripleBladeRing_SetWorldYaw, Vec3_Scale,
     VfxEffect_UpdateChildPosScaleAlpha_Helper, VfxSlot_SetRotationZ,
     VfxSlot_SetScaleUniform, WarpZone_CalcExitPosition,
-    Waypoint_FindBestAhead, fn_80181790, fn_802090F0. Every other caller
+    Waypoint_FindBestAhead, DebugDraw_ScreenFill, fn_802090F0. Every other caller
     was indifferent. Several now read (float, ..., object pointer): the
     floats are evaluated before the object. My guess (not checked against
     MWCC's source): these are member functions and MWCC evaluates `this`

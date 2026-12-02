@@ -59,7 +59,7 @@ clPCGrass::~clPCGrass() {
 }
 extern "C" char lbl_806D93D0[7], lbl_806D93D8[5];
 extern "C" float LUT_Sin12Bit(float);
-extern "C" float fn_80186960(float);
+extern "C" float LUT_CosineDeg(float);
 extern "C" float fn_8018D638(float);
 extern "C" HSD_JObj *Archive_GetRootJObj(void *);
 extern "C" void __assert(char *, int, char *);
@@ -91,7 +91,7 @@ void clPCGrass::Update() {
     a=angle;
     if (a >= 60.0f) angle = a - 60.0f;
     odd = 0.3f * fn_8018D638(LUT_Sin12Bit(3.0f * angle)) + 1.0f;
-    even = 0.3f * fn_8018D638(fn_80186960(3.0f * angle)) + 1.0f;
+    even = 0.3f * fn_8018D638(LUT_CosineDeg(3.0f * angle)) + 1.0f;
     for (i=0; i<count; i++) {
         if (models[i]) {
             n=0;

@@ -189,7 +189,7 @@ void Draw2D_WTextF0(int layer, const unsigned short *s, float x, float y, ...);
 void Draw2D_SpriteRGBA(int layer, float x, float y, float r, float g, float b, float a, int id, int flag);
 void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float sy, int id, int flag);
 void Draw2D_Sprite(int layer, float x, float y, int id, int flag);
-float fn_80186960(float a);
+float LUT_CosineDeg(float a);
 int FaceEffect_GetNameRes(int a, int b, int c);
 extern const float lbl_806D6DE4;
 extern const float lbl_806D6DE8;

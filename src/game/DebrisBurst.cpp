@@ -70,7 +70,7 @@ void HSD_JObjClearFlags(HSD_JObj *, int);
 void Vec3_Subtract(Vec3f *, const Vec3f *, Vec3f *);
 float PSVECSquareMag(Vec3f *);
 float LUT_Sin12Bit(float);
-float fn_80186960(float);
+float LUT_CosineDeg(float);
 }
 
 static const DebrisSpawn sDebrisSpawn[4] = {
@@ -183,7 +183,7 @@ int fn_8016DC90(DebrisBurst *self, Vec3f *at, float radius) {
                     float speed = 5.0f * DebrisBurst_Rand(self);
                     self->groups[g].items[i].vel.x = speed * LUT_Sin12Bit(angle);
                     self->groups[g].items[i].vel.y = speed * LUT_Sin12Bit(90.0f * DebrisBurst_Rand(self));
-                    self->groups[g].items[i].vel.z = speed * fn_80186960(angle);
+                    self->groups[g].items[i].vel.z = speed * LUT_CosineDeg(angle);
                 }
                 self->groups[g].active = 1;
                 return g;

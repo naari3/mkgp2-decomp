@@ -43,7 +43,7 @@ void Object_RenderJObjEx(clNormal3D *, HSD_JObj *, int);
 void *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(void *);
 unsigned char Contains__10ZoneVolumeFP5Vec3f(Zone16A *, Vec3f *);
-float fn_80186960(float);
+float LUT_CosineDeg(float);
 void *GetCourseScene3D();
 void CObj_LoadProjMatrix(void *, Vec3f *);
 float *CObj_GetViewMatrix_Cached(void *);
@@ -173,7 +173,7 @@ void clDKOstrich::Update() {
         case 1:
             m->frame += 1.0f;
             if (m->frame > 25.0f) {
-                float t = 1.0f - fn_80186960(90.0f * ((m->frame - 25.0f) / 155.0f));
+                float t = 1.0f - LUT_CosineDeg(90.0f * ((m->frame - 25.0f) / 155.0f));
                 m->pos.x = t * (d->end.x - d->start.x) + d->start.x;
                 m->pos.y = t * (d->end.y - d->start.y) + d->start.y;
                 m->pos.z = t * (d->end.z - d->start.z) + d->start.z;

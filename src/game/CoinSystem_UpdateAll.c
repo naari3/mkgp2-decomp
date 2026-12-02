@@ -66,7 +66,7 @@ extern float *KartDriver_GetKartRootMtx(CoinKart *kart);
 extern Vec *KartMovement_GetVelocityPtr(CoinKart *kart);
 extern float KartMovement_GetVelocityMagnitude(CoinKart *kart);
 extern float LUT_Sin12Bit(float deg);
-extern float fn_80186960(float deg);
+extern float LUT_CosineDeg(float deg);
 extern CoinStats *RoundResult_GetInstance(void);
 extern void fn_801B377C(void);
 extern unsigned char SoundMgr_IsActive(int se);
@@ -246,7 +246,7 @@ void CoinSystem_UpdateAll(void)
                         c->sparks[i].life = 0.0f;
                         c->sparks[i].x = 5.0f * LUT_Sin12Bit(360.0f * lbl_80495994[CoinSystem_bss_806D1540]);
                         c->sparks[i].y = 10.0f * lbl_80495A94[CoinSystem_bss_806D1544];
-                        c->sparks[i].z = 5.0f * fn_80186960(360.0f * lbl_80495994[CoinSystem_bss_806D1540]);
+                        c->sparks[i].z = 5.0f * LUT_CosineDeg(360.0f * lbl_80495994[CoinSystem_bss_806D1540]);
                         if (++CoinSystem_bss_806D1540 >= 64) {
                             CoinSystem_bss_806D1540 = 0;
                         }

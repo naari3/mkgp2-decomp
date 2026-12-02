@@ -342,7 +342,7 @@ extern void Object_SetJObjRotationY(void *, float);
 extern void Object_SetJObjScaleXYZ(void *, float, float, float);
 extern unsigned int lbl_806D7130;
 extern unsigned int lbl_806D713C;
-extern float fn_80186960(float);
+extern float LUT_CosineDeg(float);
 extern unsigned int lbl_806D7230;
 extern int Clamp_Int(int, int, int);
 extern void StrPcb_ResetCommands_Zero(struct CoinStrPcb *, int);
@@ -2524,7 +2524,7 @@ static inline unsigned char CoinTrail_Spawn(CoinTrail *tr, float angle, float he
     angle = 360.0f * angle;
     tr->pos[0] = 5.0f * LUT_Sin12Bit(angle);
     tr->pos[1] = 10.0f * height;
-    tr->pos[2] = 5.0f * fn_80186960(angle);
+    tr->pos[2] = 5.0f * LUT_CosineDeg(angle);
     return 1;
 }
 

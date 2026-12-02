@@ -4,9 +4,7 @@
 
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
-extern GXColor lbl_806DCF48;
-#include "game/types/Vec3f.h"
-
+extern GXColor lbl_806DCF54;
 extern const float lbl_806D9260;
 extern const float lbl_806D9264;
 extern const float lbl_806D9268;
@@ -30,29 +28,26 @@ extern void GXSetCurrentMtx(int id);
 extern void GXLoadPosMtxImm(float m[3][4], int id);
 extern void GXBegin(int prim, int fmt, int n);
 extern void HSD_StateInvalidate(int mask);
-extern void *HSD_CObjGetCurrent(void);
-extern float (*HSD_CObjGetViewingMtxPtr(void *cobj))[4];
 
-static inline void GXPosition3f32(float x, float y, float z) {
-    GXFIFO.f32 = x;
-    GXFIFO.f32 = y;
-    GXFIFO.f32 = z;
-}
-
-
-void fn_80181D28(Vec3f *p0, unsigned char r, unsigned char g, unsigned char b,
-                  unsigned char a, unsigned char zalways) {
+void DebugDraw_ScreenFill(void *scene, unsigned char r, float depth, unsigned char g, unsigned char b, unsigned char a, unsigned char additive) {
+    float mtx[3][4];
+    float fov;
+    float aspect;
     GXColor color;
-    void *cobj;
+    float w;
+    float h;
 
-    if (p0 == 0) {
+    if (scene == 0) {
         return;
     }
-    color = lbl_806DCF48;
+    color = lbl_806DCF54;
     color.r = r;
     color.g = g;
     color.b = b;
     color.a = a;
+    Scene3D_GetCameraPos(scene, &fov, &aspect);
+    h = depth * (float)tan(lbl_806D9260 * (lbl_806D9264 * fov));
+    w = h * aspect;
     GXClearVtxDesc();
     GXSetVtxDesc(9, 1);
     GXSetVtxAttrFmt(0, 9, 1, 4, 0);
@@ -63,19 +58,32 @@ void fn_80181D28(Vec3f *p0, unsigned char r, unsigned char g, unsigned char b,
     GXSetNumTevStages(1);
     GXSetTevOrder(0, 0xff, 0xff, 4);
     GXSetTevOp(0, 4);
-    if (zalways) {
-        GXSetZMode(1, 7, 1);
+    GXSetZMode(0, 7, 0);
+    if (additive) {
+        GXSetBlendMode(1, 4, 1, 0);
     } else {
-        GXSetZMode(1, 3, 1);
+        GXSetBlendMode(1, 4, 5, 0);
     }
-    GXSetBlendMode(1, 4, 5, 0);
-    cobj = HSD_CObjGetCurrent();
-    if (cobj == 0) {
-        return;
-    }
+    PSMTXScale(mtx, lbl_806D9268, lbl_806D9268, lbl_806D9268);
     GXSetCurrentMtx(0);
-    GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), 0);
-    GXBegin(0xb8, 0, 1);
-    GXPosition3f32(p0->x, p0->y, p0->z);
+    GXLoadPosMtxImm(mtx, 0);
+    GXBegin(0x80, 0, 4);
+    {
+        float nd = -depth;
+        float nw = -w;
+        float nh = -h;
+        GXFIFO.f32 = nw;
+        GXFIFO.f32 = h;
+        GXFIFO.f32 = nd;
+        GXFIFO.f32 = w;
+        GXFIFO.f32 = h;
+        GXFIFO.f32 = nd;
+        GXFIFO.f32 = w;
+        GXFIFO.f32 = nh;
+        GXFIFO.f32 = nd;
+        GXFIFO.f32 = nw;
+        GXFIFO.f32 = nh;
+        GXFIFO.f32 = nd;
+    }
     HSD_StateInvalidate(0x7e);
 }

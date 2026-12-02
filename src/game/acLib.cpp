@@ -28,9 +28,9 @@ extern "C" int acLibUpdateMedia(void) {
         OSReport(msg);
         memset(info, 0, sizeof(info));
         if (rs->kind == 3) {
-            fn_80286A74(info, 1);
+            DVDCmd67Sync(info, 1);
         } else {
-            fn_80286A74(info, 0);
+            DVDCmd67Sync(info, 0);
         }
         AmSys_Shutdown();
         fn_80286774();

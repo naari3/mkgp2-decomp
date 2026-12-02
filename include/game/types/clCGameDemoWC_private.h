@@ -199,7 +199,7 @@ void CObj_DebugVizPathFlush(clCamera *scene);
 void CObj_LoadProjMatrix(clCamera *scene, Vec *out);
 void CObj_ApplyScissor(clCamera *scene, Vec *out);
 void SceneFog_Apply(void);
-void fn_80181790(clCamera *scene, int a, float f, int b, int c, unsigned char alpha, int d);
+void DebugDraw_ScreenFill(clCamera *scene, int a, float f, int b, int c, unsigned char alpha, int d);
 void KartDriver_RenderTimed(DemoDriver *driver, int a, int b);
 void KartDriver_Dtor(DemoDriver *driver, int del);
 void RenderObj_ItemStateMachine_Timed(DemoDriver *driver, int a, float b, float c);

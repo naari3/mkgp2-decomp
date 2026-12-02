@@ -40,7 +40,7 @@ static inline void GXPosition3f32(float x, float y, float z) {
 }
 
 
-void fn_80181998(Vec3f *p0, Vec3f *p1, Vec3f *p2, Vec3f *p3, unsigned char r, unsigned char g,
+void DebugDraw_Quad(Vec3f *p0, Vec3f *p1, Vec3f *p2, Vec3f *p3, unsigned char r, unsigned char g,
                  unsigned char b, unsigned char a, unsigned char zalways) {
     GXColor color;
     void *cobj;

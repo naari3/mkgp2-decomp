@@ -7,7 +7,7 @@ typedef BOOL (*IssueCommand)(s32 prio, DVDCommandBlock* block);
 extern void* __DVDGetIssueCommandAddr(void);
 extern OSThreadQueue __DVDThreadQueue;
 
-BOOL fn_80286934(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVDCBCallback callback,
+BOOL DVDCmd66AsyncPrio(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVDCBCallback callback,
                  s32 prio) {
     block->command = 0x66;
     block->addr = addr;
@@ -26,7 +26,7 @@ static inline BOOL Cmd65Async(DVDCommandBlock* block, DVDCBCallback callback) {
 
 static void cbForCmd65Sync(s32 result, DVDCommandBlock* block);
 
-s32 fn_802869A0(DVDCommandBlock* block) {
+s32 DVDCmd65Sync(DVDCommandBlock* block) {
     BOOL result;
     s32 state;
     BOOL enabled;
@@ -70,7 +70,7 @@ static inline BOOL Cmd67Async(DVDCommandBlock* block, u32 arg, DVDCBCallback cal
 
 static void cbForCmd67Sync(s32 result, DVDCommandBlock* block);
 
-s32 fn_80286A74(DVDCommandBlock* block, u32 arg) {
+s32 DVDCmd67Sync(DVDCommandBlock* block, u32 arg) {
     BOOL result;
     s32 state;
     BOOL enabled;

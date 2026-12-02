@@ -66,7 +66,7 @@ a callee that takes floats.
 ### int and float parameters in another order
 
 About 90 prototypes list the same parameters as the definition but with the
-floats moved (`fn_80181790`: caller `(ptr, int, float, int, int, int, int)`,
+floats moved (`DebugDraw_ScreenFill`: caller `(ptr, int, float, int, int, int, int)`,
 definition `(ptr, int, int, int, int, float, int)`). PowerPC numbers integer
 and float argument registers separately, so only the order inside each class
 matters and the declared order is free; it is sometimes a matching lever

@@ -21,7 +21,7 @@ u8 fn_8028F008(void) {
     u8 id;
 
     memset(&block, 0, sizeof(block));
-    v = fn_802869A0(&block);
+    v = DVDCmd65Sync(&block);
     id = BSWAP32(v);
     for (p = lbl_806DC930; *p != 0;) {
         if (*p++ == id) {
