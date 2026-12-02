@@ -61,7 +61,7 @@ Units where every function is at 100 % but the unit is still `NonMatching`
 | --- | --- | --- |
 | game/fn_801DEF94 | 98 | weak-function order (`docs/notes/msl_cpp.md`, "Open") and extab |
 
-## B. Game functions that are still inline asm (2 functions in 2 units, 2026-12-02)
+## B. Game functions that are still inline asm (1 function in 1 unit, 2026-12-02)
 
 The report counts these as matched, because the asm assembles to the right
 bytes. Each has an equivalent C side under `NON_MATCHING` for the PC port
@@ -72,9 +72,11 @@ the target, `python3 tools/nonmatching_check.py` on 2026-12-01.
 | Unit | Functions (% of the C side) | Claim (2026-12-01) |
 | --- | --- | --- |
 | game/TornadoItem | `Tornado_FlightTick` 99.96 (one float register pair at the `SpriteSlot_SetScaleXYZ` call, docs/gave_up.md) | none |
-| game/TornadoEffect | `TornadoEffect_ComposeRenderMatrix` 93.75 | none |
 
 Independent of each other, one unit per agent.
+(`game/TornadoEffect` has no inline asm left since 2026-12-02: the unit is
+GC/2.6, regalloc_patterns.md section 130. `Tornado_FlightTick` does not change
+with GC 2.0/2.5/2.6/2.7.)
 (`game/auto_ONKARTHIT_block` has no inline asm left since 2026-12-02:
 `CarObject_MainUpdate` is C++, regalloc_patterns.md section 129, and its six
 thunks are compiler-generated.) Drafts and hand-off notes: `docs/gave_up.md` section "Still inline asm", `docs/wip/`,
