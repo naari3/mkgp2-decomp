@@ -6406,7 +6406,7 @@ static const AILapRule kAILapBonusRules_NonRaceCommon[5] = {
     { -1, -1, -1, 1, 0, 30, 1, {0, 0, 0}, 30.0f },
     { -100, -100, -100, -100, -100, -100, -100, {0, 0, 0}, 0.0f },
 };
-static const AILapRule *const kAILapBonusRuleTable_RaceCourse[24] = {
+static const AILapRule *const kAILapBonusRuleTable_RaceCourse[3][8] = {
     AI_CalcLapSpeedBonus_rodata_803A3008, AI_CalcLapSpeedBonus_rodata_803A63FC, AI_CalcLapSpeedBonus_rodata_803A996C, AI_CalcLapSpeedBonus_rodata_803AC554,
     AI_CalcLapSpeedBonus_rodata_803ADF6C, AI_CalcLapSpeedBonus_rodata_803B01F4, AI_CalcLapSpeedBonus_rodata_803B1E8C, AI_CalcLapSpeedBonus_rodata_803B3D68,
     AI_CalcLapSpeedBonus_rodata_803A4368, AI_CalcLapSpeedBonus_rodata_803A77AC, AI_CalcLapSpeedBonus_rodata_803AA984, AI_CalcLapSpeedBonus_rodata_803ACEDC,
@@ -6414,7 +6414,7 @@ static const AILapRule *const kAILapBonusRuleTable_RaceCourse[24] = {
     AI_CalcLapSpeedBonus_rodata_803A5330, AI_CalcLapSpeedBonus_rodata_803A87C4, AI_CalcLapSpeedBonus_rodata_803AB6CC, AI_CalcLapSpeedBonus_rodata_803AD684,
     AI_CalcLapSpeedBonus_rodata_803AF63C, AI_CalcLapSpeedBonus_rodata_803B1504, AI_CalcLapSpeedBonus_rodata_803B3304, AI_CalcLapSpeedBonus_rodata_803B5A64,
 };
-static const AILapRule *const kAILapBonusRuleTable_RaceFallback[192] = {
+static const AILapRule *const kAILapBonusRuleTable_RaceFallback[3][8][8] = {
     AI_CalcLapSpeedBonus_rodata_803A3030, AI_CalcLapSpeedBonus_rodata_803A32D8, AI_CalcLapSpeedBonus_rodata_803A34E0, AI_CalcLapSpeedBonus_rodata_803A37B0,
     AI_CalcLapSpeedBonus_rodata_803A39E0, AI_CalcLapSpeedBonus_rodata_803A3CB0, AI_CalcLapSpeedBonus_rodata_803A3EA4, AI_CalcLapSpeedBonus_rodata_803A4174,
     AI_CalcLapSpeedBonus_rodata_803A6424, AI_CalcLapSpeedBonus_rodata_803A66F4, AI_CalcLapSpeedBonus_rodata_803A68FC, AI_CalcLapSpeedBonus_rodata_803A6BE0,
@@ -6464,7 +6464,7 @@ static const AILapRule *const kAILapBonusRuleTable_RaceFallback[192] = {
     AI_CalcLapSpeedBonus_rodata_803B5A8C, AI_CalcLapSpeedBonus_rodata_803B5C58, AI_CalcLapSpeedBonus_rodata_803B5E24, AI_CalcLapSpeedBonus_rodata_803B5FDC,
     AI_CalcLapSpeedBonus_rodata_803B61A8, AI_CalcLapSpeedBonus_rodata_803B6374, AI_CalcLapSpeedBonus_rodata_803B6540, AI_CalcLapSpeedBonus_rodata_803B670C,
 };
-static const AILapRule *const kAILapBonusRuleTable_NonRace[96] = {
+static const AILapRule *const kAILapBonusRuleTable_NonRace[3][8][4] = {
     AI_CalcLapSpeedBonus_rodata_803B68D8, AI_CalcLapSpeedBonus_rodata_803B69DC, AI_CalcLapSpeedBonus_rodata_803B7918, AI_CalcLapSpeedBonus_rodata_803B7A1C,
     AI_CalcLapSpeedBonus_rodata_803B6B44, AI_CalcLapSpeedBonus_rodata_803B6CE8, AI_CalcLapSpeedBonus_rodata_803B7B84, AI_CalcLapSpeedBonus_rodata_803B7D28,
     AI_CalcLapSpeedBonus_rodata_803B6E50, AI_CalcLapSpeedBonus_rodata_803B6F68, AI_CalcLapSpeedBonus_rodata_803B7E90, AI_CalcLapSpeedBonus_rodata_803B7FA8,

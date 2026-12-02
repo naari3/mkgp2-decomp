@@ -4213,3 +4213,24 @@ unsigned short label : 4;     unsigned short pad_007 : 5;      /* bytes 6..7, lh
 **Sign to look for:** the same byte loaded twice for two masks; a 16-bit load at an even offset next to byte loads of the same offset; `(x >> n) & m` of raw bytes that needs `volatile`, integer-address or signedness casts to keep the loads apart. Other users of the PCB slot header (`PCB_HDR_SCENE`, `(slot[0] >> 4) & 7`, `(slot[3] >> 7) & 1`) are candidates for the same treatment.
 
 **Bookkeeping.** Using two more distinct types in the unit moved every `@N` by two; `extab_renumber.py --write` again put extab names on two data keys (`@811`, `@812`), fixed by hand from `objdump -t`.
+
+## 134. Pointer-table lookups written as byte offsets, nested helper inlines and `opt_dead_assignments off`: the tables are multi-dimensional arrays (AI_CalcLapSpeedBonus, GC/1.3.2, two fakematches and one pragma removed)
+
+The three rule-pointer tables were flat arrays read as `*(T *)((char *)table + variant * 32 + (cup - 1) * 4)`, `... + variant * 256 + (cup - 1) * 32 + round * 4` and a three-inline construction for `cc * 128 + (cup - 1) * 16 + section * 4`, plus a pragma.
+
+The strides give the shapes: `RaceCourse[3][8]`, `RaceFallback[3][8][8]`, `NonRace[3][8][4]` (24, 192 and 96 pointers; the flat initialiser lists stay as they are, brace elision). With the real shapes the natural subscripts match with no pragma:
+
+```c
+int course = cup - 1;                              /* a block local at each use */
+kAILapBonusRuleTable_RaceCourse[variant][course]
+kAILapBonusRuleTable_RaceFallback[variant][course][round]
+kAILapBonusRuleTable_NonRace[g_ccClass][course][round >= 4 ? round - 4 : round]
+```
+
+- `cup - 1` **inside** the subscript is folded into the load displacement (`lwz r11, -0x20(r7)`, 99.16%); as a named value it is subtracted first, as in the target (`subi r9, r9, 1; slwi r9, r9, 5`).
+- One `course` for the whole function, or one shared by both race lookups, is worse (93.9% / 97.9%): each lookup needs its own block local.
+- The section wrap is the conditional expression inside the subscript; a `section` local with `if (section >= 4) section -= 4;` gives 95%.
+
+**Sign to look for:** a table read through `(char *)table + a * K1 + b * K2` with K1 a multiple of K2; helper inlines that only exist to order the terms of an address sum. Divide the strides, declare the dimensions, then try named and unnamed index terms.
+
+Sweep hygiene: a sweep script must fail on a compile error. Two "100%" results in this session were a stale report after `int course = ...;` in the middle of a C block did not compile.
