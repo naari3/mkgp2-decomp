@@ -609,12 +609,24 @@ Tried without result this round:
   from, delete the entry (docs/thread_tips.md, last bullet). Landed:
   clFloatCntSchedule, KartChoiceFinish, clCSPartsPedal, anon_801FE3BC,
   anon_801FC1E0_nm1, CardCreditFlow, clCSResultGP, RaceHudResultTA,
-  fn_801F0CBC, RacePopups. Generation order facts: inline virtuals named
+  fn_801F0CBC, RacePopups, DbgMenu, FlowCardCheck, clRecDisp, ItemBanner,
+  RankPanel_80144430, clFlowBtPlease, cLNormal3DWrap. Generation order facts: inline virtuals named
   by a vtable at parse time come first (`Destroy() { delete this; }` in the
   class body); an inline function first referenced while generating an
   export comes right after that export; a non-inline function defined in a
   header is generated where the header is parsed (non-deferred) or in
-  reverse definition order (deferred). Open:
+  reverse definition order (deferred). More facts (2026-12-02):
+  a class with no key function (all virtuals inline, implicit dtor) gets
+  its vtable where its constructor first uses it, and the inline virtuals
+  are generated right after that constructor in slot order (clFlowBtPlease
+  clPlayerPlate); an implicit destructor goes to the .text of the file that
+  is current when it is generated (the file of the last function generated
+  before it), not the .cpp's; template class members (VHolder,
+  clNodeManager, vector/auto_ptr stand-ins) need no specialization or
+  explicit instantiation, the plain in-class inline template under -sym on
+  gives the original place; mwld fails with "internal linker error
+  ELF_gen.c 819" when the first extab entry belongs to a dead-stripped
+  function. Open:
   - HudFlow, HudResultFlow, HudAlternate: Destroy in the class body gives
     the extab order, but the destructor thunk (generated after every
     function, in the file that is current then) lands in the .cpp's .text;
@@ -622,6 +634,24 @@ Tried without result this round:
   - clDrawManager (and the other teSingleton units): with the template in
     a header (`static T *ms_instance`, inline dtor) the dtor comes right
     after DrawManager_GetOrCreate; the target has it one export earlier.
+    Same in RankLog and TransitionEffect: the target generates the base
+    dtor (and in TransitionEffect every member holder dtor, in destruction
+    order) right after ~T, ours right after the export whose inlined
+    constructor stores the base vtable. ~T references the base vtable in
+    both. In clDrawManager the in-class ~DrawNode/~DrawBucket (delete[] in
+    ~clDrawManager) do come right after ~clDrawManager.
+  - anon_801FEBD8: with the plain VHolder template every holder dtor is in
+    place except VHolder<CcScene>/<CcLObjList>, which the target generates
+    after ~clMnHandleFont (before clMnBackTask::Draw); ours after the
+    clMnBackTask ctor, the only out-of-line user.
+  - RaceHud_80147470_tail: Delete in a header (non-deferred) is right; the
+    target generates ~PtrHolder last although the challenge ctor's cleanup
+    names it, so it is not an inline generated on first use.
+  - WarpZoneVector_Insert: the std::vector helpers (uninitialized_fill_n,
+    copy_backward, operator=) come right after Insert in extab; in .text
+    they are in three groups after the .cpp, which fits three headers in
+    include order (uninitialized_fill_n, copy_backward, the element's
+    operator=). Needs them written as the MSL templates.
   - anon_80216568_misc: TextRow::~TextRow is generated before the in-class
     clCpopSuccess::Finish in the target; making it inline drops it.
   - StrPcb_Lifetime_nm1: ~StrPcbBuffer inline in the shared header puts a
