@@ -874,9 +874,13 @@ return item_p2;
 #pragma exceptions off
 #pragma use_lmw_stmw off
 #pragma cplusplus off
-typedef struct KartMovement_p3 KartMovement_p3;
+/* the kart (KartDriver); only the current item id is read here */
+typedef struct KartMovement_p3 {
+char _pad_000_p3[0x2C0];
+long currentItemId_p3;
+} KartMovement_p3;
 int KartMovement_GetCurrentItemId(KartMovement_p3 *km_p3) {
-return *(int *)((char *)km_p3 + 0x2c0);
+return km_p3->currentItemId_p3;
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
@@ -4233,7 +4237,12 @@ char _pad_0c_p27[0x04];
 struct HSD_JObj_p27* child_p27;
 unsigned int flags_p27;
 HSD_DObj_p27* dobj_p27;
-char _pad_1c_p27[0x60];
+float rotateX_p27;
+char _pad_20_p27[0x1C];
+float translateY_p27;
+char _pad_40_p27[0x4];
+float mtx_p27[3][4];
+char _pad_74_p27[0x8];
 HSD_AObj_p27* aobj_p27;
 HSD_RObj_p27* robj_p27;
 char _pad_84_p27[0x4];
@@ -4417,11 +4426,11 @@ return dirty_p27;
 static inline float (*JointMatrix_p27(HSD_JObj_p27 *joint_p27))[4] {
 if (!joint_p27) __assert(lbl_806D2548_p27, 0x47C, lbl_806D2550_p27);
 if (joint_p27 && MatrixDirty_p27(joint_p27)) HSD_JObjSetupMatrixSub_p27(joint_p27);
-return (float (*)[4])((char *)joint_p27 + 0x44);
+return joint_p27->mtx_p27;
 }
 static inline void SetJointY_p27(HSD_JObj_p27 *joint_p27, float value_p27) {
 if (!joint_p27) __assert(lbl_806D2548_p27, 0x3C6, lbl_806D2550_p27);
-*(float *)((char *)joint_p27 + 0x3C) = value_p27;
+joint_p27->translateY_p27 = value_p27;
 if (!(joint_p27->flags_p27 & 0x02000000) && joint_p27 && !MatrixDirty_p27(joint_p27))
 HSD_JObjSetMtxDirtySub_p27(joint_p27);
 }
@@ -4678,7 +4687,7 @@ steering_p27 = (float)bounce_p27;
 HSD_JObj_p27 *joint_p27 = obj_p27->bounceJoint_p27;
 if (!joint_p27) __assert(lbl_806D2548_p27, 0x2A4, lbl_806D2550_p27);
 if (joint_p27->flags_p27 & 0x20000) __assert(lbl_806D2548_p27, 0x2A5, KartDriver_InitFull_rodata_802EADBC_p27);
-*(float *)((char *)joint_p27 + 0x1C) = (float)(lbl_806D2620_p27 * steering_p27);
+joint_p27->rotateX_p27 = (float)(lbl_806D2620_p27 * steering_p27);
 if (!(joint_p27->flags_p27 & 0x02000000) && joint_p27 && !MatrixDirty_p27(joint_p27)) HSD_JObjSetMtxDirtySub_p27(joint_p27);
 }
 if (obj_p27->field168_p27) obj_p27->field170_p27 += lbl_806D25B8_p27;
