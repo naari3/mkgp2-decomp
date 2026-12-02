@@ -2212,11 +2212,12 @@ C_REGION_BEGIN
  * the page handlers see it: every page gets the same object and keeps its
  * own state in the fields after 0x20. Merged from the per-page views. */
 typedef struct TestPage {
-    unsigned char pad00[0x8];
+    void *vtbl; /* 0x00 */
+    int isJapanese; /* 0x04 */
     int blink; /* 0x08 */
     int ticks; /* 0x0C */
     int next; /* 0x10 */
-    unsigned char pad14[0x4];
+    int pageCursor; /* 0x14 */
     int cursor; /* 0x18 */
     int sub; /* 0x1C */
     int timer; /* 0x20 */
@@ -2788,20 +2789,6 @@ typedef struct NetStats {
     unsigned char pad2E0[0x9C];
     int link[8][8]; /* 0x37C */
 } NetStats;
-typedef struct ServiceMenuRec {
-void *vtbl;
-int isJapanese;
-int blink;
-int ticks;
-int next;
-int pageCursor;
-int cursor;
-char pad_0x1C[0x34 - 0x1C];
-int variant;
-char pad_0x38[0x270 - 0x38];
-void *text;
-NetStats *data;
-} ServiceMenuRec;
 extern "C"{
 
 
@@ -2811,7 +2798,7 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 int NetDiag_QualityPage(TestPage *, int, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
-static inline void DrawMenu(ServiceMenuRec *self, MenuItem *items)
+static inline void DrawMenu(TestPage *self, MenuItem *items)
 {
 int selected = self->cursor + 11;
 int i;
@@ -2824,7 +2811,7 @@ DrawText(self->text, items[i].x * 14, items[i].y * 24, 7, lbl_806D2D44, items[i]
 }
 }
 }
-int NetDiag_CounterPage(ServiceMenuRec *self, int mode)
+int NetDiag_CounterPage(TestPage *self, int mode)
 {
 NetStats *s;
 if (mode == 0) {
@@ -2848,7 +2835,7 @@ self->next = 0;
 }
 }
 if (mode == 2) {
-s = self->data;
+s = ((NetStats *)self->data);
 if (self->variant == 0) {
 DrawMenu(self, (*(MenuItem (*)[])&NetDiag_CounterPage_data_803FD71C));
 } else {
@@ -9487,27 +9474,13 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-typedef struct ServiceMenuRec_p33 {
-void *vtbl;
-int isJapanese;
-int blink;
-int ticks;
-int next;
-int pageCursor;
-int cursor;
-char pad_0x1C[0x34 - 0x1C];
-int variant;
-char pad_0x38[0x270 - 0x38];
-void *text;
-void *data;
-} ServiceMenuRec_p33;
 extern "C"{
 
 
 extern const float lbl_806D2D44;
 void Game_Shutdown(void);
 void UI_PageDispatcher_p33(void *self, int mode);
-static inline void DrawStandardItems(ServiceMenuRec_p33 *self, MenuItem *items)
+static inline void DrawStandardItems(TestPage *self, MenuItem *items)
 {
 int i;
 int selected = self->pageCursor + 2;
@@ -9525,7 +9498,7 @@ DrawText(self->text, items[i].x * 14, items[i].y * 24,
 }
 }
 }
-int GameTestTopMenu_Page(ServiceMenuRec_p33 *self, int mode)
+int GameTestTopMenu_Page(TestPage *self, int mode)
 {
 InputPlayer *player;
 int selected;
