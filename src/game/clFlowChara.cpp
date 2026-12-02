@@ -395,7 +395,7 @@ public:
     virtual void Draw();
 };
 extern "C" {
-extern signed char lbl_806D184C, lbl_806D184D;
+extern signed char g_flowHintFade, g_flowHintVariant;
 extern const float FLOAT_ARROW_RIGHT_OFFSET, FLOAT_ARROW_SCALE;
 extern const float FLOAT_BRIGHTNESS_DARK, FLOAT_FULL_ALPHA, FLOAT_SPRITE_INIT_TIME;
 extern const float lbl_806D9B7C, lbl_806D9B80, lbl_806D9BA8;
@@ -746,7 +746,7 @@ int clFlowChara::Update()
         if (self->frame == 22) {
             self->header = new CharaSprite(0x16A, 1, 0);
             self->header->SetPos(lbl_806D9BA8, lbl_806D9BBC);
-            lbl_806D184C = 1; lbl_806D184D = 0;
+            g_flowHintFade = 1; g_flowHintVariant = 0;
         }
         unsigned char done = 1;
         for (int i = 0; i < 13; ++i) {
@@ -809,7 +809,7 @@ int clFlowChara::Update()
             FrameSet_SetSprite((FrameSet*)self, self->selection, 0x1F, -1, FLOAT_FULL_ALPHA);
             const float* range = displayScale;
             clNormal3D_SetScale(self->normals[self->selection], range[2], 0, FLOAT_FULL_ALPHA, range[2], range[3]);
-            lbl_806D184C = -1;
+            g_flowHintFade = -1;
             Sprite_Destroy(self->leftArrow, 1); Sprite_Destroy(self->rightArrow, 1);
             self->leftArrow = 0; self->rightArrow = 0; self->pending = 1;
         }

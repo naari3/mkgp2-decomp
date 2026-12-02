@@ -13,7 +13,7 @@ extern "C" {
 extern AnimIds lbl_8039AA08, lbl_8039AA14;
 extern const float lbl_806D9AF0, lbl_806D9AF4, lbl_806D9AF8;
 extern int g_ccClass, g_gameMode;
-extern signed char lbl_806D184C;
+extern signed char g_flowHintFade;
 void *GetInputManager();
 void *InputMgr_GetPlayer(void *, int);
 void SetRumbleMode(int, int, int);
@@ -64,7 +64,7 @@ int clFlowClass_TickConfirm(ClassExit *self) {
         self->handle18 = 0;
         self->handle1C = 0;
         self->timeLeft = lbl_806D9AF8;
-        lbl_806D184C = -1;
+        g_flowHintFade = -1;
         PlayDecideSE();
     }
     FlowTimer_Set(self->timeLeft);

@@ -243,7 +243,7 @@ using course_data::clFlowCourse_data_8049B1E0;
 extern "C" {
 extern short clFlowCourse_data_8049B388[][2];
 extern int g_gameMode, g_roundIndex, g_localPcbRole, lbl_806CF12C;
-extern signed char lbl_806D184C, lbl_806D184D;
+extern signed char g_flowHintFade, g_flowHintVariant;
 extern PlayerData g_playerData;
 void RumbleUpdate();
 #ifdef __MWERKS__
@@ -644,7 +644,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
         }
         if (self->timer == 60) {
             FlowTimer_Set(self->timeLeft);
-            lbl_806D184C = 1; lbl_806D184D = 0;
+            g_flowHintFade = 1; g_flowHintVariant = 0;
             UpdateArrows(self, courseArrows);
             CourseRows_SetState(self, 0, 2);
             for (int i = 1; i < 8; i++) CourseRows_SetState(self, i, 6);
@@ -714,7 +714,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
                 g_roundIndex = self->selection % 2 + (self->reverse ? 4 : zero);
                 if (g_gameMode == 1) self->nextFlow = 0x26; else self->decided = 1;
                 self->timeLeft = (CourseNegativeOne);
-                PlayDecideSE(); lbl_806D184C = -1;
+                PlayDecideSE(); g_flowHintFade = -1;
                 self->prevArrowShown = 0; self->nextArrowShown = 0;
             }
             FlowTimer_Set(self->timeLeft);

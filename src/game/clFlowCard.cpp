@@ -535,7 +535,7 @@ struct CardBuy {
 
 extern "C" {
 extern const char lbl_806D9AB4[4];
-extern signed char lbl_806D184C;
+extern signed char g_flowHintFade;
 int CreditMgr_GetCoinCount(int a, int b);
 int CreditMgr_GetCreditCount(int slot);
 void CreditMgr_SetActiveSlot(int slot);
@@ -3223,7 +3223,7 @@ extern "C" void CardBuy_Update(CardBuy *self) {
         }
         break;
     case 8:
-        lbl_806D184C = -1;
+        g_flowHintFade = -1;
         return;
     }
     FlowPanel_Update(self->msg.p, GetInput()->held == 1);

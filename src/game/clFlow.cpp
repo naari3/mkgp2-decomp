@@ -257,17 +257,17 @@ struct Menuranking_displayScene : MenuChildView { char state[0x3c - 4]; Menurank
 extern "C"{
 extern "C" { extern Sprite *lbl_80679280[3]; extern Sprite *lbl_8067928C[4]; extern short *lbl_8067929C[5]; }
 extern void *__vt__6clFlow[];
-extern unsigned char lbl_806D17F0, lbl_806D17F1, lbl_806D17F2, g_flowActive, lbl_806D17F4;
+extern unsigned char lbl_806D17F0, lbl_806D17F1, lbl_806D17F2, g_flowActive, g_flowBgmStarted;
 extern int g_flowBannerState, g_flowGuideMsgId, g_flowGuideState, g_flowCaptionTimer;
 extern Sprite *g_flowBgSprite, *g_flowBannerSprite, *g_flowGuideSprite, *g_flowCaptionSprite;
-extern unsigned char g_flowCaptionAlt, lbl_806D184F, lbl_806D1850;
-extern signed char lbl_806D1858;
+extern unsigned char g_flowCaptionAlt, g_screenFadeIn, g_screenFadeOut;
+extern signed char g_screenFadeLevel;
 extern signed char g_flowCaptionState;
-extern Sprite *lbl_806D1820;
-extern float lbl_806D1854, lbl_806D1848;
-extern signed char lbl_806D184D;
-extern signed char lbl_806D184C;
-extern Sprite *lbl_806D1840, *lbl_806D1844;
+extern Sprite *g_flowCoinSprite;
+extern float g_screenFadeY, g_flowHintAlpha;
+extern signed char g_flowHintVariant;
+extern signed char g_flowHintFade;
+extern Sprite *g_flowHintSpriteA, *g_flowHintSpriteB;
 extern const float lbl_806D9890, lbl_806D98B8, lbl_806D98E0, lbl_806D9948, lbl_806D994C, lbl_806D9950;
 extern const float lbl_806D9954, lbl_806D9958, lbl_806D995C, lbl_806D991C;
 void fn_8002CFB8(int,int,int,int);
@@ -316,11 +316,11 @@ PcbSlot_ResetScratchAreas(); CommBroadcast_ClearTable(); SyncSlot_Reset();
 PreloadResource(0x186E); PreloadResource(0x186F); PreloadResource(0x1870); PreloadResource(0x1871);
 PreloadResource(0x1872); PreloadResource(0x1873); PreloadResource(0x1874); PreloadResource(0x1875);
 ProcessSystemTick(0);
-finished=0; g_flowActive=1; lbl_806D17F4=0; g_flowBannerState=-1;
+finished=0; g_flowActive=1; g_flowBgmStarted=0; g_flowBannerState=-1;
 g_flowBgSprite=0; g_flowBannerSprite=0; g_flowGuideSprite=0; g_flowGuideMsgId=0;
 g_flowGuideState=0; g_flowCaptionSprite=0; g_flowCaptionTimer=0;
-g_flowCaptionState=0; g_flowCaptionAlt=0; lbl_806D1820=0;
-lbl_806D184F=0; lbl_806D1850=0; lbl_806D1854=lbl_806D9890; lbl_806D1858=0;
+g_flowCaptionState=0; g_flowCaptionAlt=0; g_flowCoinSprite=0;
+g_screenFadeIn=0; g_screenFadeOut=0; g_screenFadeY=lbl_806D9890; g_screenFadeLevel=0;
 FlowTimer_Set(lbl_806D98B8);
 lbl_80679280[0]=new Sprite(0xA2,1,0);
 lbl_80679280[1]=new Sprite(0xA1,1,0);
@@ -337,9 +337,9 @@ lbl_8067928C[3]=new Sprite(0xA3,1,0);
 for (i = 0; i < 3; i++) lbl_80679280[i]->SetPos(lbl_806D9948, lbl_806D994C);
 for (i = 0; i < 4; i++) lbl_8067928C[i]->SetPos(lbl_806D9948, lbl_806D9950);
 }
-lbl_806D1840=new Sprite(0x74,1,lbl_806D9954,lbl_806D9958);
-lbl_806D1844=new Sprite(0x4A,1,lbl_806D995C,lbl_806D991C);
-lbl_806D1848=lbl_806D9890; lbl_806D184C=0; lbl_806D184D=9;
+g_flowHintSpriteA=new Sprite(0x74,1,lbl_806D9954,lbl_806D9958);
+g_flowHintSpriteB=new Sprite(0x4A,1,lbl_806D995C,lbl_806D991C);
+g_flowHintAlpha=lbl_806D9890; g_flowHintFade=0; g_flowHintVariant=9;
 ProcessSystemTick(0);
 if (lbl_806D17F0) {
 if (lbl_806D17F1) {
@@ -376,16 +376,16 @@ C_REGION_END
 #pragma cplusplus on
 extern "C"{
 extern void *__vt__6clFlow[];
-extern unsigned char lbl_806D17F4;
+extern unsigned char g_flowBgmStarted;
 extern unsigned char g_flowActive;
 extern int g_flowBannerState;
-extern Sprite *lbl_806D1820;
+extern Sprite *g_flowCoinSprite;
 extern Sprite *g_flowBgSprite;
 extern Sprite *g_flowBannerSprite;
 extern Sprite *g_flowGuideSprite;
 extern Sprite *g_flowCaptionSprite;
-extern Sprite *lbl_806D1840;
-extern Sprite *lbl_806D1844;
+extern Sprite *g_flowHintSpriteA;
+extern Sprite *g_flowHintSpriteB;
 extern Sprite *lbl_80679280[3];
 extern Sprite *lbl_8067928C[4];
 extern "C" InputState *g_pInputState;
@@ -407,30 +407,30 @@ ReleaseResource(0x1872);
 ReleaseResource(0x1873);
 ReleaseResource(0x1874);
 ReleaseResource(0x1875);
-if (lbl_806D17F4) {
+if (g_flowBgmStarted) {
 if (clStream_IsPlaying(1)) {
 clStream_stop(1);
 }
 clStream_StopAll();
-lbl_806D17F4 = 0;
+g_flowBgmStarted = 0;
 }
 FlowCoinDisplay_Show(-1);
-delete lbl_806D1820;
+delete g_flowCoinSprite;
 delete g_flowBgSprite;
 delete g_flowBannerSprite;
 delete g_flowGuideSprite;
 delete g_flowCaptionSprite;
-lbl_806D1820 = 0;
+g_flowCoinSprite = 0;
 g_flowBannerState = -1;
 g_flowBgSprite = 0;
 g_flowBannerSprite = 0;
 g_flowGuideSprite = 0;
 g_flowCaptionSprite = 0;
 g_flowActive = 0;
-delete lbl_806D1840;
-delete lbl_806D1844;
-lbl_806D1840 = 0;
-lbl_806D1844 = 0;
+delete g_flowHintSpriteA;
+delete g_flowHintSpriteB;
+g_flowHintSpriteA = 0;
+g_flowHintSpriteB = 0;
 for (int i = 0; i < 3; i++) {
 delete lbl_80679280[i];
 lbl_80679280[i] = 0;
@@ -460,13 +460,13 @@ C_REGION_END
 #include "game/SpritePairOwner.h"
 extern "C"{
 extern Sprite *g_flowBgSprite, *g_flowBannerSprite, *g_flowGuideSprite, *g_flowCaptionSprite;
-extern Sprite *lbl_806D1820, *lbl_806D1840, *lbl_806D1844;
+extern Sprite *g_flowCoinSprite, *g_flowHintSpriteA, *g_flowHintSpriteB;
 extern Sprite *lbl_80679280[3], *lbl_8067928C[4];
-extern unsigned char lbl_806D184F, lbl_806D1850;
+extern unsigned char g_screenFadeIn, g_screenFadeOut;
 extern signed char lbl_806D181C, lbl_806D181D;
-extern signed char lbl_806D184D;
-extern signed char lbl_806D1858;
-extern float lbl_806D1854, lbl_806D1848;
+extern signed char g_flowHintVariant;
+extern signed char g_screenFadeLevel;
+extern float g_screenFadeY, g_flowHintAlpha;
 void SprSlot_Create(int, int, int, int, int);
 void SprSlot_SetScale(float, float);
 void SprSlot_SetPos(float, float);
@@ -483,12 +483,12 @@ void Sprite_SetAnimParam_p15(Sprite *, int, short);
 void fn_801A0550(struct Sprite *); void Sprite_Destroy(struct Sprite *, int);
 int FlowTimer_UpdateDigits();
 int CreditMgr_GetCoinsPerCredit(int);
-extern int g_flowBannerState, g_flowGuideMsgId, g_flowGuideState, g_flowCaptionTimer, g_flowCaptionKind, lbl_806D1824;
-extern signed char lbl_806D184C;
+extern int g_flowBannerState, g_flowGuideMsgId, g_flowGuideState, g_flowCaptionTimer, g_flowCaptionKind, g_flowCoinPlayer;
+extern signed char g_flowHintFade;
 extern signed char g_flowCaptionState;
 extern unsigned char g_flowCaptionAlt;
 extern short g_flowCaptionParam;
-extern short *lbl_806D1828, *lbl_806D182C, *lbl_806D1830, *lbl_806D1834;
+extern short *g_flowCoinTensDigit, *g_flowCoinUnitsDigit, *g_flowCostTensDigit, *g_flowCostUnitsDigit;
 extern const float lbl_806D9890, lbl_806D98E0, lbl_806D98E8, lbl_806D98EC, lbl_806D98F8, lbl_806D98FC;
 extern const float lbl_806D9924, lbl_806D9928, lbl_806D992C, lbl_806D9930, lbl_806D9934;
 extern const double lbl_806D9938, lbl_806D9940;
@@ -648,54 +648,54 @@ g_flowCaptionState = 0;
 }
 }
 FlowTimer_UpdateDigits();
-if (lbl_806D1820) {
-int coins = CreditMgr_GetCoinCount(0, lbl_806D1824);
-int cost = CreditMgr_GetCoinsPerCredit(lbl_806D1824);
+if (g_flowCoinSprite) {
+int coins = CreditMgr_GetCoinCount(0, g_flowCoinPlayer);
+int cost = CreditMgr_GetCoinsPerCredit(g_flowCoinPlayer);
 int coinTens = coins / 10;
 int coinUnits = coins % 10;
 int costTens = cost / 10;
 int costUnits = cost % 10;
 if (cost != -1) {
 if (coinTens != 0) {
-*lbl_806D1828 = 0x1D63 + coinTens;
-*lbl_806D182C = 0x1D63 + coinUnits;
+*g_flowCoinTensDigit = 0x1D63 + coinTens;
+*g_flowCoinUnitsDigit = 0x1D63 + coinUnits;
 } else {
-*lbl_806D1828 = -1;
-*lbl_806D182C = 0x1D63 + coinUnits;
+*g_flowCoinTensDigit = -1;
+*g_flowCoinUnitsDigit = 0x1D63 + coinUnits;
 }
 if (costTens != 0) {
-*lbl_806D1830 = 0x1D63 + costTens;
-*lbl_806D1834 = 0x1D63 + costUnits;
+*g_flowCostTensDigit = 0x1D63 + costTens;
+*g_flowCostUnitsDigit = 0x1D63 + costUnits;
 } else {
-*lbl_806D1830 = 0x1D63 + costUnits;
-*lbl_806D1834 = -1;
+*g_flowCostTensDigit = 0x1D63 + costUnits;
+*g_flowCostUnitsDigit = -1;
 }
 }
 }
-if (lbl_806D184C > 0) {
-lbl_806D1848 += 0.125;
-if (lbl_806D1848 >= 1.0f) {
-lbl_806D1848 = 1.0f;
-lbl_806D184C = 0;
+if (g_flowHintFade > 0) {
+g_flowHintAlpha += 0.125;
+if (g_flowHintAlpha >= 1.0f) {
+g_flowHintAlpha = 1.0f;
+g_flowHintFade = 0;
 }
 }
-if (lbl_806D184C < 0) {
-lbl_806D1848 -= 0.08333333333333333;
-if (lbl_806D1848 <= 0.0f) {
-lbl_806D1848 = 0.0f;
-lbl_806D184C = 0;
+if (g_flowHintFade < 0) {
+g_flowHintAlpha -= 0.08333333333333333;
+if (g_flowHintAlpha <= 0.0f) {
+g_flowHintAlpha = 0.0f;
+g_flowHintFade = 0;
 }
 }
-if (lbl_806D1848 > lbl_806D9890) {
-if (lbl_806D1840) Sprite_AdvanceAnim(lbl_806D1840, lbl_806D9924);
-if (lbl_806D1844) Sprite_AdvanceAnim(lbl_806D1844, lbl_806D9924);
+if (g_flowHintAlpha > lbl_806D9890) {
+if (g_flowHintSpriteA) Sprite_AdvanceAnim(g_flowHintSpriteA, lbl_806D9924);
+if (g_flowHintSpriteB) Sprite_AdvanceAnim(g_flowHintSpriteB, lbl_806D9924);
 }
-if (lbl_806D184F) {
-if (lbl_806D1858 < 5) ++lbl_806D1858;
+if (g_screenFadeIn) {
+if (g_screenFadeLevel < 5) ++g_screenFadeLevel;
 }
-if (lbl_806D1850) {
-if (lbl_806D1858 > 0) --lbl_806D1858;
-if (lbl_806D1858 == 0) lbl_806D1850 = 0;
+if (g_screenFadeOut) {
+if (g_screenFadeLevel > 0) --g_screenFadeLevel;
+if (g_screenFadeLevel == 0) g_screenFadeOut = 0;
 }
 return -2;
 }
@@ -714,13 +714,13 @@ C_REGION_END
 #include "game/SpritePairOwner.h"
 extern "C"{
 extern Sprite *g_flowBgSprite, *g_flowBannerSprite, *g_flowGuideSprite, *g_flowCaptionSprite;
-extern Sprite *lbl_806D1820, *lbl_806D1840, *lbl_806D1844;
+extern Sprite *g_flowCoinSprite, *g_flowHintSpriteA, *g_flowHintSpriteB;
 extern Sprite *lbl_80679280[3], *lbl_8067928C[4];
-extern unsigned char lbl_806D184F, lbl_806D1850;
+extern unsigned char g_screenFadeIn, g_screenFadeOut;
 extern signed char lbl_806D181C, lbl_806D181D;
-extern signed char lbl_806D184D;
-extern signed char lbl_806D1858;
-extern float lbl_806D1854, lbl_806D1848;
+extern signed char g_flowHintVariant;
+extern signed char g_screenFadeLevel;
+extern float g_screenFadeY, g_flowHintAlpha;
 void SprSlot_Create(int, int, int, int, int);
 void SprSlot_SetScale(float, float);
 void SprSlot_SetPos(float, float);
@@ -735,34 +735,34 @@ if (g_flowBannerSprite) SpriteAnim_Draw(g_flowBannerSprite);
 if (g_flowGuideSprite) SpriteAnim_Draw(g_flowGuideSprite);
 if (g_flowCaptionSprite) SpriteAnim_Draw(g_flowCaptionSprite);
 if (child) child->Draw();
-if (lbl_806D184F || lbl_806D1850) {
+if (g_screenFadeIn || g_screenFadeOut) {
 SprSlot_Create(2, 6, 0, 0, 0);
 SprSlot_SetScale(640.0f, 480.0f);
 SprSlot_SetPos(320.0f, 240.0f);
-SprSlot_SetColor(255.0f, 255.0f, 255.0f, (float)(255 - lbl_806D1858 * 25));
+SprSlot_SetColor(255.0f, 255.0f, 255.0f, (float)(255 - g_screenFadeLevel * 25));
 SprSlot_Commit();
 SprSlot_Create(0x1B12, 6, 0, 0, 0);
-SprSlot_SetPos(320.0f, 374.0f + lbl_806D1854);
+SprSlot_SetPos(320.0f, 374.0f + g_screenFadeY);
 SprSlot_Commit();
 SprSlot_Create(0x1B13, 6, 0, 0, 0);
-SprSlot_SetPos(320.0f, 366.0f + lbl_806D1854);
+SprSlot_SetPos(320.0f, 366.0f + g_screenFadeY);
 SprSlot_Commit();
 }
 if (lbl_806D181D != -1 && lbl_8067928C[lbl_806D181D]) SpriteAnim_Draw(lbl_8067928C[lbl_806D181D]);
 if (lbl_806D181C != -1 && lbl_80679280[lbl_806D181C]) SpriteAnim_Draw(lbl_80679280[lbl_806D181C]);
-if (lbl_806D1820) SpriteAnim_Draw(lbl_806D1820);
-if (lbl_806D1848 > lbl_806D9890) {
-if (lbl_806D1840) { lbl_806D1840->alpha = lbl_806D1848; SpriteAnim_Draw(lbl_806D1840); }
-if (lbl_806D1844) { lbl_806D1844->alpha = lbl_806D1848; SpriteAnim_Draw(lbl_806D1844); }
-if (lbl_806D184D == 0) SprSlot_Create(0x1875, 5, 0, 0, 0);
+if (g_flowCoinSprite) SpriteAnim_Draw(g_flowCoinSprite);
+if (g_flowHintAlpha > lbl_806D9890) {
+if (g_flowHintSpriteA) { g_flowHintSpriteA->alpha = g_flowHintAlpha; SpriteAnim_Draw(g_flowHintSpriteA); }
+if (g_flowHintSpriteB) { g_flowHintSpriteB->alpha = g_flowHintAlpha; SpriteAnim_Draw(g_flowHintSpriteB); }
+if (g_flowHintVariant == 0) SprSlot_Create(0x1875, 5, 0, 0, 0);
 else SprSlot_Create(0x1875, 5, 0, 0, 0);
 SprSlot_SetPos(244.0f, 450.0f);
-SprSlot_SetColor(1.0f, 1.0f, 1.0f, lbl_806D1848);
+SprSlot_SetColor(1.0f, 1.0f, 1.0f, g_flowHintAlpha);
 SprSlot_Commit();
-if (lbl_806D184D == 0) SprSlot_Create(0x1874, 5, 0, 0, 0);
+if (g_flowHintVariant == 0) SprSlot_Create(0x1874, 5, 0, 0, 0);
 else SprSlot_Create(0x1874, 5, 0, 0, 0);
 SprSlot_SetPos(400.0f, 450.0f);
-SprSlot_SetColor(1.0f, 1.0f, 1.0f, lbl_806D1848);
+SprSlot_SetColor(1.0f, 1.0f, 1.0f, g_flowHintAlpha);
 SprSlot_Commit();
 }
 SpriteHandle_DrawAllLayersThunk1();
@@ -1188,7 +1188,7 @@ return 1;
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
-extern unsigned char lbl_806D17F4;
+extern unsigned char g_flowBgmStarted;
 extern void clStream_StopAll(void);
 extern void ClSound_PlayBgmStream(int stream, int flag);
 extern unsigned char fn_801932F8(void);
@@ -1197,13 +1197,13 @@ extern void clStream_setVolume(int stream, unsigned char vol);
 #pragma exceptions on
 
 int InitBGM(void) {
-if (lbl_806D17F4 != 0) {
+if (g_flowBgmStarted != 0) {
 return 0;
 }
 clStream_StopAll();
 ClSound_PlayBgmStream(1, 0);
 clStream_setVolume(1, fn_801932F8());
-lbl_806D17F4 = 1;
+g_flowBgmStarted = 1;
 return 1;
 }
 
@@ -1339,9 +1339,9 @@ C_REGION_END
 #include "game/SpritePairOwner.h"
 
 extern "C" {
-extern Sprite *lbl_806D1820;
-extern int lbl_806D1824;
-extern short *lbl_806D1828, *lbl_806D182C, *lbl_806D1830, *lbl_806D1834;
+extern Sprite *g_flowCoinSprite;
+extern int g_flowCoinPlayer;
+extern short *g_flowCoinTensDigit, *g_flowCoinUnitsDigit, *g_flowCostTensDigit, *g_flowCostUnitsDigit;
 extern const float lbl_806D9888, lbl_806D988C;
 int CreditMgr_GetCoinCount(int, int);
 int CreditMgr_GetCoinsPerCredit(int);
@@ -1356,49 +1356,49 @@ static inline void SetPosition(Sprite *sprite, float x, float y) {
 }
 
 extern "C" void FlowCoinDisplay_Show(int player) {
-    if (player != -1 && lbl_806D1820 != 0) return;
-    if (player == -1 && lbl_806D1820 == 0) return;
+    if (player != -1 && g_flowCoinSprite != 0) return;
+    if (player == -1 && g_flowCoinSprite == 0) return;
     if (player != -1) {
         int coins = CreditMgr_GetCoinCount(0, player);
         int cost = CreditMgr_GetCoinsPerCredit(player);
-        lbl_806D1824 = player;
+        g_flowCoinPlayer = player;
         int coinsTens = coins / 10;
         int coinsUnits = coins % 10;
         int costTens = cost / 10;
         int costUnits = cost % 10;
-        lbl_806D1820 = new Sprite(0x17E, 1, 0);
-        lbl_806D1828 = SpriteAnim_FindParam(lbl_806D1820, 0x1D63);
-        lbl_806D182C = SpriteAnim_FindParam(lbl_806D1820, 0x1D64);
-        lbl_806D1830 = SpriteAnim_FindParam(lbl_806D1820, 0x1D65);
-        lbl_806D1834 = SpriteAnim_FindParam(lbl_806D1820, 0x1D66);
-        SetPosition(lbl_806D1820, lbl_806D9888, lbl_806D988C);
-        SpriteAnim_SetFlag(lbl_806D1820, 1);
-        lbl_806D1820->layer = 7;
+        g_flowCoinSprite = new Sprite(0x17E, 1, 0);
+        g_flowCoinTensDigit = SpriteAnim_FindParam(g_flowCoinSprite, 0x1D63);
+        g_flowCoinUnitsDigit = SpriteAnim_FindParam(g_flowCoinSprite, 0x1D64);
+        g_flowCostTensDigit = SpriteAnim_FindParam(g_flowCoinSprite, 0x1D65);
+        g_flowCostUnitsDigit = SpriteAnim_FindParam(g_flowCoinSprite, 0x1D66);
+        SetPosition(g_flowCoinSprite, lbl_806D9888, lbl_806D988C);
+        SpriteAnim_SetFlag(g_flowCoinSprite, 1);
+        g_flowCoinSprite->layer = 7;
         if (cost != -1) {
             if (coinsTens != 0) {
-                *lbl_806D1828 = coinsTens + 0x1D63;
-                *lbl_806D182C = coinsUnits + 0x1D63;
+                *g_flowCoinTensDigit = coinsTens + 0x1D63;
+                *g_flowCoinUnitsDigit = coinsUnits + 0x1D63;
             } else {
-                *lbl_806D1828 = -1;
-                *lbl_806D182C = coinsUnits + 0x1D63;
+                *g_flowCoinTensDigit = -1;
+                *g_flowCoinUnitsDigit = coinsUnits + 0x1D63;
             }
             if (costTens != 0) {
-                *lbl_806D1830 = costTens + 0x1D63;
-                *lbl_806D1834 = costUnits + 0x1D63;
+                *g_flowCostTensDigit = costTens + 0x1D63;
+                *g_flowCostUnitsDigit = costUnits + 0x1D63;
             } else {
-                *lbl_806D1830 = costUnits + 0x1D63;
-                *lbl_806D1834 = -1;
+                *g_flowCostTensDigit = costUnits + 0x1D63;
+                *g_flowCostUnitsDigit = -1;
             }
         } else {
-            Sprite_SetAnimParam(lbl_806D1820, 0x1D62, 0x1D6D);
-            *lbl_806D1828 = -1;
-            *lbl_806D182C = -1;
-            *lbl_806D1830 = -1;
-            *lbl_806D1834 = -1;
+            Sprite_SetAnimParam(g_flowCoinSprite, 0x1D62, 0x1D6D);
+            *g_flowCoinTensDigit = -1;
+            *g_flowCoinUnitsDigit = -1;
+            *g_flowCostTensDigit = -1;
+            *g_flowCostUnitsDigit = -1;
         }
     } else {
-        Sprite_Destroy(lbl_806D1820, 1);
-        lbl_806D1820 = 0;
+        Sprite_Destroy(g_flowCoinSprite, 1);
+        g_flowCoinSprite = 0;
     }
 }
 #pragma use_lmw_stmw reset
@@ -1511,29 +1511,29 @@ void PlayCourseNameVoice(unsigned int course) {
 
 #pragma exceptions off
 #pragma cplusplus off
-extern unsigned char lbl_806D184F;
-extern unsigned char lbl_806D1850;
-extern float lbl_806D1854;
-extern signed char lbl_806D1858;
+extern unsigned char g_screenFadeIn;
+extern unsigned char g_screenFadeOut;
+extern float g_screenFadeY;
+extern signed char g_screenFadeLevel;
 
 void StartScreenFade(float duration) {
-    if (lbl_806D184F == 0) {
-        lbl_806D184F = 1;
-        lbl_806D1850 = 0;
-        lbl_806D1854 = duration;
+    if (g_screenFadeIn == 0) {
+        g_screenFadeIn = 1;
+        g_screenFadeOut = 0;
+        g_screenFadeY = duration;
     }
 }
 
 void EndScreenFade(unsigned char reset) {
     if (reset) {
-        lbl_806D184F = 0;
-        lbl_806D1850 = 0;
-        lbl_806D1858 = 0;
+        g_screenFadeIn = 0;
+        g_screenFadeOut = 0;
+        g_screenFadeLevel = 0;
         return;
     }
-    if (lbl_806D184F == 1) {
-        lbl_806D184F = 0;
-        lbl_806D1850 = 1;
+    if (g_screenFadeIn == 1) {
+        g_screenFadeIn = 0;
+        g_screenFadeOut = 1;
     }
 }
 

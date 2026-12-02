@@ -137,7 +137,7 @@ extern unsigned int g_characterId;
 extern InputState* g_pInputState;
 extern PlayerData g_playerData;
 extern int g_gameMode;
-extern signed char lbl_806D184C, lbl_806D184D;
+extern signed char g_flowHintFade, g_flowHintVariant;
 extern const float lbl_806DA130, lbl_806DA134, lbl_806DA138, lbl_806DA13C, lbl_806DA144, lbl_806DA14C, lbl_806DA154, lbl_806DA15C, lbl_806DA174, lbl_806DA178, lbl_806DA17C, lbl_806DA180, lbl_806DA184, lbl_806DA188, lbl_806DA18C, lbl_806DA120, lbl_806DA124, lbl_806DA128, lbl_806DA12C, lbl_806DA140, lbl_806DA148, lbl_806DA150, lbl_806DA158, lbl_806DA160, lbl_806DA164, lbl_806DA168, lbl_806DA16C, lbl_806DA170;
 void SetSyncTarget(int);
 unsigned char PreloadResource(int);
@@ -316,8 +316,8 @@ int clFlowKart::Update() {
         }
         if (frame > 30) {
             SetRumbleOutput(0, 1);
-            lbl_806D184C = 1;
-            lbl_806D184D = 0;
+            g_flowHintFade = 1;
+            g_flowHintVariant = 0;
             pending = 1;
         }
         break;
@@ -338,7 +338,7 @@ int clFlowKart::Update() {
             pending = 1;
             KartMovement_ResetOnGoal(drivers[selection]);
             FlowGuide_Close();
-            lbl_806D184C = -1;
+            g_flowHintFade = -1;
             Sprite_Destroy(sprites[1], 1);
             Sprite_Destroy(sprites[2], 1);
             sprites[1] = 0;

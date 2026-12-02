@@ -267,8 +267,8 @@ extern void FigureSlot_Tick(clFlowCup *self, int idx);
 extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 
 extern unsigned int g_ccClass;
-extern signed char lbl_806D184C;
-extern unsigned char lbl_806D184D;
+extern signed char g_flowHintFade;
+extern unsigned char g_flowHintVariant;
 extern const double lbl_806D9C68;
 extern const float lbl_806D9C70;
 extern const float lbl_806D9C74;
@@ -670,8 +670,8 @@ int clFlowCup::Update() {
             CupTile_StateChange(self, self->round, 4);
             UpdateSides(self);
             FlowTimer_Set(self->timeLeft);
-            lbl_806D184C = 1;
-            lbl_806D184D = 0;
+            g_flowHintFade = 1;
+            g_flowHintVariant = 0;
             self->advance = 1;
             SetRumbleOutput(0, 1);
         }
@@ -788,7 +788,7 @@ int clFlowCup::Update() {
             self->sprite108 = 0;
             self->sprite10C = 0;
             self->advance = 1;
-            lbl_806D184C = -1;
+            g_flowHintFade = -1;
             FlowCaption_Open(0x15, self->mode, 0);
         }
         break;

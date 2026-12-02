@@ -664,8 +664,8 @@ void PlaySelectChangeSE(void);
 void FlowCaption_Exit(void);
 void FlowGuide_Close(void);
 CourseParams *CupCourse_GetRoundEntry(int round);
-extern signed char lbl_806D184C;
-extern signed char lbl_806D184D;
+extern signed char g_flowHintFade;
+extern signed char g_flowHintVariant;
 extern const double lbl_806D9D08;
 extern const float lbl_806D9D18;
 extern const float lbl_806D9D1C;
@@ -795,8 +795,8 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
         if (self->x24 == 30) {
             RoundTiles_SetState((::clFlowRound *)self, self->round, 4);
             FlowTimer_Set(self->x90);
-            lbl_806D184C = 1;
-            lbl_806D184D = 0;
+            g_flowHintFade = 1;
+            g_flowHintVariant = 0;
             PlaceArrows(self);
             self->x8C = 1;
             self->x20 = 1;
@@ -888,7 +888,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
             }
             Sprite_Destroy(self->spr28, 1);
             FlowGuide_Close();
-            lbl_806D184C = -1;
+            g_flowHintFade = -1;
             self->spr28 = 0;
             self->x24 = 0;
             self->x8C = 0;

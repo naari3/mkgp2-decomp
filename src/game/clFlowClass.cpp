@@ -48,7 +48,7 @@ extern "C" const ClassAnims lbl_8039AA14[1] = {
 extern "C" {
 extern int g_gameMode, g_currentSceneState, g_ccClass;
 extern InputState *g_pInputState;
-extern signed char lbl_806D184C,lbl_806D184D;
+extern signed char g_flowHintFade,g_flowHintVariant;
 extern const float lbl_806D9AF4,lbl_806D9AF8,lbl_806D9AFC;
 extern const float lbl_806D9B08,lbl_806D9B0C,lbl_806D9B10,lbl_806D9B14,lbl_806D9B18,lbl_806D9B1C,lbl_806D9B20;
 extern const float lbl_806D9B24,lbl_806D9B28,lbl_806D9B2C,lbl_806D9B30,lbl_806D9B34,lbl_806D9B38,lbl_806D9B3C;
@@ -246,7 +246,7 @@ int clFlowClass::Update() {
             Sprite_SetupAnim(self->extra,0x46,1,0); SpriteAnim_SetFlag(self->extra,1); --self->count;
         }
         if (self->count==0 && self->elapsed > lbl_806D9B30) {
-            lbl_806D184C=1; lbl_806D184D=0;
+            g_flowHintFade=1; g_flowHintVariant=0;
             FlowTimer_Set(self->timeLeft);
             self->left = new ClassSprite(0x9C, lbl_806D9B34, lbl_806D9B38, (unsigned char)1);
             self->right = new ClassSprite(0x9C, lbl_806D9B3C, lbl_806D9B38, (unsigned char)1);
