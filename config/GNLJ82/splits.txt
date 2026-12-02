@@ -9665,47 +9665,13 @@ game/fn_80245780.cpp:
 	.data       start:0x804EE7B8 end:0x804EE7C8
 	.sdata      start:0x806D0838 end:0x806D0840
 
-game/autodata/sdata_806D0840.c:
-	.sdata      start:0x806D0840 end:0x806D0860
-
-game/autodata/rodata_803EF668.c:
+game/clNameDisp.cpp:
+	extab       start:0x8001D458 end:0x8001D5C0
+	extabindex  start:0x8002B214 end:0x8002B274
+	.text       start:0x80245834 end:0x80246460
 	.rodata     start:0x803EF668 end:0x803EF7C0
-
-game/HudSelectionStep.c:
-	.text       start:0x80245834 end:0x80245850
-
-game/HudSelectionUpdate.cpp:
-	extab       start:0x8001D458 end:0x8001D510
-	extabindex  start:0x8002B214 end:0x8002B244
-	.text       start:0x80245850 end:0x80245E50
-	.data       start:0x804EE7C8 end:0x804EE870
-
-game/FlowAdvance10.c:
-	.text       start:0x80245E50 end:0x80245E6C
-
-game/HudFlow20Update.cpp:
-	extab       start:0x8001D510 end:0x8001D518
-	extabindex  start:0x8002B244 end:0x8002B250
-	.text       start:0x80245E6C end:0x80246150
-	.data       start:0x804EE870 end:0x804EE88C
-
-game/autodata/data_804EE88C.c:
-	.data       start:0x804EE88C end:0x804EE8F0
-
-game/HudFlow20Factory.cpp:
-	extab       start:0x8001D518 end:0x8001D530
-	extabindex  start:0x8002B250 end:0x8002B25C
-	.text       start:0x80246150 end:0x8024619C
-
-game/HudFlow20Dtor.cpp:
-	extab       start:0x8001D530 end:0x8001D56C
-	extabindex  start:0x8002B25C end:0x8002B268
-	.text       start:0x8024619C end:0x8024629C
-
-game/AdvanceCardCtor.cpp:
-	extab       start:0x8001D56C end:0x8001D5C0
-	extabindex  start:0x8002B268 end:0x8002B274
-	.text       start:0x8024629C end:0x80246460
+	.data       start:0x804EE7C8 end:0x804EE8F0
+	.sdata      start:0x806D0840 end:0x806D0860
 
 game/clRecDisp.cpp:
 	extab       start:0x8001D5C0 end:0x8001DA34

@@ -2164,6 +2164,47 @@ address); `PrintJob` got its third virtual `Draw`. The TU now owns extab
   tables that merely started on 8 here.
 - Not clang-checkable as before (the TU includes `<memory>`/MSL vector).
 
+### clNameDisp + clNoDisp: 7 units merged into clNameDisp.cpp (lane 2, landed 2026-12-02)
+
+- One TU 0x80245834..0x80246460 (was HudSelectionStep.c,
+  HudSelectionUpdate.cpp, FlowAdvance10.c, HudFlow20Update.cpp,
+  HudFlow20Factory.cpp, HudFlow20Dtor.cpp, AdvanceCardCtor.cpp and the
+  autodata data_804EE88C.c / sdata_806D0840.c / rodata_803EF668.c). It owns
+  extab 8001D458..D5C0, .rodata 803EF668..7C0 (SJIS character names, the two
+  position tables, the four class names), .data 804EE7C8..8F0, .sdata
+  806D0840..860. Both classes derive from `clCDispInterface`
+  (`include/game/types/clCDispInterface.h`), each with an out-of-line
+  dtor/Update/Draw/Start, a ctor and an `extern "C"` factory.
+- GC/2.6 `-Cpp_exceptions on -use_lmw_stmw on -RTTI on -rostr -inline
+  deferred,auto`, source written highest address first (as clRecDisp). The
+  order matters for more than the text: the clNameDisp ctor addresses its
+  table and both label tables through ONE section base (`...data.0`, r31,
+  table at +0x74). With the source in address order the table is written
+  after the ctor is generated, the ctor names it by symbol, loses the CSE
+  and comes out 4 bytes short with one saved register less.
+- The 0x3C block at 804EE88C: 12 zero bytes are this unit's weak
+  clCDispInterface table, which mwld drops and zero-fills IN PLACE (it is in
+  the middle of the section; confirmed by the build, as with clEzTop). The
+  0x30 table at 804EE898 {record 806D0850 "clCounterInterface", 0, ten zero
+  slots} comes from an ASSUMED dead-stripped user (matching_rules §0):
+  `class clCounterInterface` with an inline ctor and ten pure virtuals, a
+  `clCounter` keyed elsewhere (so no table of its own here), and
+  `static void *ProbeCounter() { return new clCounter; }` placed last in
+  the source (generated right after clNameDisp's functions). That gives the
+  table, record and name in exactly the target places with no reorder. The
+  table is renamed `lbl_804EE898` (unique, so the link keeps it next to
+  HitMessageOverlay's 3-word `__vt__18clCounterInterface`); the dead
+  function's only other reference, `__vt__9clCounter`, is renamed onto
+  `lbl_804EE8D4` so the link resolves before the function is stripped.
+  Other positions of the probe put the table BEFORE the clCDispInterface
+  one. Which real function used the counter is unknown.
+- The clNoDisp Update permuter fakematch (`(unsigned)index & 0x7FFFFFFF`)
+  is kept as it was.
+- The clNameDisp dtor frees the text with `if (text)
+  MemoryManager_TimedFree(text)`; `delete text` calls TextManager's dtor.
+- Removed the view headers HudSelectionPrivate.h, HudFlow24CtorPrivate.h,
+  HudFlow20Private.h, HudFlow24Private.h (no other users).
+
 ### clFlowBtPlease: 6 units merged into clFlowBtPlease.cpp (lane 2, landed 2026-12-01)
 
 `game/clFlowBtPlease.cpp` replaces `fn_801D1800.cpp`, `fn_801D1890.cpp`,
@@ -2752,7 +2793,8 @@ autodata `data_803F56D0.c` is gone.
   wrong data order. Draft: `docs/wip/classes/std_exception_STLContainer.cpp`
   (claim #6709 closed for now).
 
-- **clNoDisp (+ clNameDisp)**: all seven units (HudSelectionStep.c ..
+- **clNoDisp (+ clNameDisp)** (landed 2026-12-02, see its section; the
+  middle weak table IS zero-filled in place by our mwld): all seven units (HudSelectionStep.c ..
   AdvanceCardCtor.cpp) compile byte-identically under GC/1.3.2 and GC/2.6,
   so the merged TU has no compiler conflict. Reading of `lbl_804EE88C`
   (0x3C, after the two jump tables): the 12 zero bytes are a dropped weak
@@ -2849,7 +2891,7 @@ Looked at and not done:
 
 | Class | Units | Why not yet |
 | --- | --- | --- |
-| clNoDisp + clNameDisp | `HudSelectionStep.c`, `HudSelectionUpdate.cpp` (clNameDisp = `HudFlow24`), `FlowAdvance10.c`, `HudFlow20*`, `AdvanceCardCtor.cpp` | One TU 0x80245834..0x80246460: both base lists point at the same `__RTTI__16clCDispInterface` (806D0840) and the names 803EF77C..7B0 are one pool. Text is clNameDisp Start/Draw/Update/factory/dtor/ctor, then the same six for clNoDisp. `.data`: clNameDisp table before both jump tables, clNoDisp table after them. The 0x3C object `lbl_804EE88C` is 12 zero bytes plus a 0x30 table at 804EE898 = {`__RTTI__18clCounterInterface`, 0, ten zero slots}: a probe shows MWCC emits exactly that (weak, pure slots as 0) for an abstract class with ten pure virtuals and an inline ctor that a TU uses. Still open: what the 12 zero bytes are, and which class here builds a clCounterInterface (nothing references 804EE898). Lane 3 tried 2026-12-01 and moved on. |
+| clNoDisp + clNameDisp | `HudSelectionStep.c` .. `AdvanceCardCtor.cpp` | **Landed 2026-12-02 by lane 2**, see "clNameDisp + clNoDisp: 7 units merged into clNameDisp.cpp". |
 | clCGame (mini-game base) | `MiniGameBase.cpp` | **Landed 2026-12-01 by lane 3**, see "clCGame in MiniGameBase.cpp". No merge was needed. |
 | clSceneInterface (weak table 803FE0C8 + weak dtor dtor_8007D0D4) | `CourseAuxClass_VtableDtor.c`, then `GXChannel_*.c`, `dtor_8007D9C4.c` (0x8007D0D4..0x8007DC08; `.rodata` 80311C50.. starts with the name, `.sdata` 806CEF98 the record) | This is the copy mwld kept for the whole game (every clSceneInterface user renames to it). The TU is C (GXChannel/HSD render code) and no code in it stores the table; a probe shows MWCC does not emit a keyless class's table unless an inline ctor is used, so what made this TU emit it is unknown. Same open question as clNoDisp's unreferenced clCounterInterface table. (n3 lane 3, 2026-12-01) |
 | std::exception / logic_error / length_error | `ClStrPcb.cpp` (default compiler), `STLContainer.cpp` (GC/2.0) | Lane 3, 2026-12-01: one TU 0x80038824..0x80038F54 (one `.ctors` entry 802E88EC; StrPcb_* up to 0x80038824 is the TU before, with its own `.ctors` 802E88E8). It owns the tables 803F56D0..5720, records 806CED60..78 and names 802E9898..98DC. Text: ~length_error, ~logic_error, the `__sinit` (global MSL tree), the tree code, ~exception, exception::what, logic_error::what, ~_RefCountedPtrArray, its ctor; the extab order is the weak exception/refcount functions first, then sinit and tree code, so it is a deferred-style TU. The tree is a hand view of an MSL `__tree` (recursive dispose expanded three levels with `__restrict`), so this needs the original MSL tree header, not just the classes. Not tried further. |
