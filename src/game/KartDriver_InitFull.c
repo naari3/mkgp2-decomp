@@ -289,36 +289,36 @@ int itemId_p0;
 } UseStats_p0;
 typedef struct UseKart_p0 {
 unsigned char pad000_p0[0x178];
-int field178_p0;
+int equipTimer_p0;
 unsigned char pad17C_p0[0x1F0 - 0x17C];
 int currentState_p0;
 unsigned char pad1F4_p0[0x205 - 0x1F4];
 unsigned char flag205_p0;
 unsigned char pad206_p0[0x248 - 0x206];
-void *field248_p0;
+void *playerIndex_p0;
 unsigned char pad24C_p0[0x290 - 0x24C];
-int field290_p0;
+int counter290_p0;
 unsigned char pad294_p0[0x2A4 - 0x294];
 int hitDir_p0;
 unsigned char pad2A8_p0[0x2B0 - 0x2A8];
-unsigned char field2B0_p0;
+unsigned char refusesItems_p0;
 unsigned char field2B1_p0;
 unsigned char pad2B2_p0[0x2C0 - 0x2B2];
 int currentItemId_p0;
-signed char field2C4_p0;
+signed char itemKind_p0;
 unsigned char pad2C5_p0[3];
 int currentISESlot_p0;
 unsigned char pad2CC_p0[0x2DC - 0x2CC];
 void *iseSlots_p0[10];
 unsigned char pad304_p0[0x310 - 0x304];
-float field310_p0;
-unsigned char field314_p0;
+float starTime_p0;
+unsigned char starLocked_p0;
 unsigned char pad315_p0[0x344 - 0x315];
-UseStats_p0 *field344_p0;
+UseStats_p0 *itemStats_p0;
 unsigned char field348_p0;
 unsigned char pad349_p0[0x36C - 0x349];
-float field36C_p0;
-int field370_p0;
+float spinAngle_p0;
+int spinFrame_p0;
 } UseKart_p0;
 extern const float lbl_806D2540_p0;
 extern const float lbl_806D2570_p0;
@@ -386,7 +386,7 @@ return 0;
 }
 }
 data_p0 = GetItemData_p0(kart_p0->currentItemId_p0);
-stats_p0 = kart_p0->field344_p0;
+stats_p0 = kart_p0->itemStats_p0;
 stats_p0->used_p0 = 1;
 switch ((signed char)GetItemData_p0(stats_p0->itemId_p0)->kind_p0) {
 case 1:
@@ -413,15 +413,15 @@ if (throwBack_p0 == 1 && data_p0->throwable_p0 == 0) {
 throwBack_p0 = 0;
 }
 if (throwBack_p0 == 1) {
-kart_p0->field2C4_p0 = -1;
+kart_p0->itemKind_p0 = -1;
 } else if (kart_p0->currentItemId_p0 == 0x6C) {
-kart_p0->field2C4_p0 = 6;
+kart_p0->itemKind_p0 = 6;
 } else if (kart_p0->currentItemId_p0 == 0x6D) {
-kart_p0->field2C4_p0 = 6;
+kart_p0->itemKind_p0 = 6;
 } else if (kart_p0->currentItemId_p0 == 0x6E) {
-kart_p0->field2C4_p0 = 6;
+kart_p0->itemKind_p0 = 6;
 } else {
-kart_p0->field2C4_p0 = data_p0->effect_p0;
+kart_p0->itemKind_p0 = data_p0->effect_p0;
 }
 if (kart_p0->currentItemId_p0 == 0xB) {
 SetAnimState_p0(kart_p0, 0x2D, data_p0, 0, lbl_806D2570_p0, lbl_806D25B8_p0, lbl_806D25B8_p0, lbl_806D25BC_p0);
@@ -467,58 +467,58 @@ SetAnimState_p0(kart_p0, 0x27, data_p0, 0, RenderObj_UseItem_data_806CF0BC_p0, R
 SetAnimState_p0(kart_p0, 0x17, data_p0, 0, lbl_806CF08C_p0, lbl_806CF090_p0, lbl_806CF094_p0, lbl_806CF098_p0);
 }
 if (kart_p0->currentItemId_p0 == 0x2C) {
-if (kart_p0->field314_p0 == 1) {
-kart_p0->field314_p0 = 0;
-kart_p0->field310_p0 = lbl_806D25CC_p0;
+if (kart_p0->starLocked_p0 == 1) {
+kart_p0->starLocked_p0 = 0;
+kart_p0->starTime_p0 = lbl_806D25CC_p0;
 }
-kart_p0->field290_p0 = 0x2716;
+kart_p0->counter290_p0 = 0x2716;
 } else {
 kart_p0->hitDir_p0 = 0;
 }
 if (kart_p0->currentItemId_p0 == 0x1) {
-kart_p0->field290_p0 = 20;
+kart_p0->counter290_p0 = 20;
 } else if (kart_p0->currentItemId_p0 == 0x2) {
-kart_p0->field290_p0 = 20;
+kart_p0->counter290_p0 = 20;
 } else if (kart_p0->currentItemId_p0 == 0x3) {
-kart_p0->field290_p0 = 20;
+kart_p0->counter290_p0 = 20;
 } else if (kart_p0->currentItemId_p0 == 0x4) {
-kart_p0->field290_p0 = 20;
+kart_p0->counter290_p0 = 20;
 } else if (kart_p0->currentItemId_p0 == 0x5) {
-kart_p0->field290_p0 = 20;
+kart_p0->counter290_p0 = 20;
 } else if (kart_p0->currentItemId_p0 == 0x6) {
-kart_p0->field290_p0 = 20;
+kart_p0->counter290_p0 = 20;
 } else if (kart_p0->currentItemId_p0 == 0x7) {
-kart_p0->field290_p0 = 20;
+kart_p0->counter290_p0 = 20;
 } else if (kart_p0->currentItemId_p0 == 0x9) {
-kart_p0->field290_p0 = 20;
+kart_p0->counter290_p0 = 20;
 } else if (kart_p0->currentItemId_p0 == 0xB) {
-kart_p0->field290_p0 = 20;
+kart_p0->counter290_p0 = 20;
 } else if (kart_p0->currentItemId_p0 == 0x7A) {
-kart_p0->field290_p0 = 20;
+kart_p0->counter290_p0 = 20;
 } else if (kart_p0->currentItemId_p0 == 0x8) {
-kart_p0->field290_p0 = 20;
+kart_p0->counter290_p0 = 20;
 } else if (kart_p0->currentItemId_p0 == 0xA) {
-kart_p0->field290_p0 = 20;
+kart_p0->counter290_p0 = 20;
 } else if (kart_p0->currentItemId_p0 == 0x2A) {
-kart_p0->field290_p0 = 2;
+kart_p0->counter290_p0 = 2;
 } else if (kart_p0->currentItemId_p0 == 0x12) {
-kart_p0->field290_p0 = 3;
+kart_p0->counter290_p0 = 3;
 } else if (kart_p0->currentItemId_p0 == 0x8F) {
-kart_p0->field290_p0 = 10;
+kart_p0->counter290_p0 = 10;
 } else if (kart_p0->currentItemId_p0 == 0x89) {
-kart_p0->field290_p0 = 10;
+kart_p0->counter290_p0 = 10;
 }
-kart_p0->field36C_p0 = lbl_806D2540_p0;
+kart_p0->spinAngle_p0 = lbl_806D2540_p0;
 if (kart_p0->currentItemId_p0 == 0x6F) {
-kart_p0->field370_p0 = 0;
+kart_p0->spinFrame_p0 = 0;
 } else {
-kart_p0->field370_p0 = -1;
+kart_p0->spinFrame_p0 = -1;
 }
 if (kart_p0->currentItemId_p0 == 8) {
 ISESlot_StopEffect_p0(kart_p0->iseSlots_p0[kart_p0->currentISESlot_p0], 1, 1);
 }
 if (ItemKind_p0(data_p0) == 9) {
-kart_p0->field178_p0 = 0x2C;
+kart_p0->equipTimer_p0 = 0x2C;
 }
 if (ItemKind_p0(data_p0) == 5) {
 kart_p0->field348_p0 = 1;
@@ -539,8 +539,8 @@ kart_p0->field2B1_p0 = 1;
 } else {
 kart_p0->field2B1_p0 = 0;
 }
-kart_p0->field2B0_p0 = 1;
-fn_801B4548_p0(kart_p0->field248_p0, kart_p0->currentItemId_p0);
+kart_p0->refusesItems_p0 = 1;
+fn_801B4548_p0(kart_p0->playerIndex_p0, kart_p0->currentItemId_p0);
 return 1;
 }
 
@@ -572,7 +572,7 @@ int itemId_p1;
 } EquipState_p1;
 typedef struct EquipKart_p1 {
 unsigned char pad000_p1[0x174];
-unsigned char field174_p1;
+unsigned char showAccessory_p1;
 unsigned char pad175_p1[0x1F0 - 0x175];
 int currentState_p1;
 int field1F4_p1;
@@ -580,39 +580,39 @@ int characterId_p1;
 unsigned char pad1FC_p1[0x205 - 0x1FC];
 unsigned char flag205_p1;
 unsigned char pad206_p1[0x218 - 0x206];
-int field218_p1;
+int contextSlot_p1;
 unsigned char pad21C_p1[0x29C - 0x21C];
-void *field29C_p1;
+void *accessory_p1;
 unsigned char pad2A0_p1[4];
 int hitDir_p1;
-unsigned char field2A8_p1;
+unsigned char face_p1;
 unsigned char pad2A9_p1[0x2B0 - 0x2A9];
-unsigned char field2B0_p1;
+unsigned char refusesItems_p1;
 unsigned char field2B1_p1;
 unsigned char pad2B2_p1;
 unsigned char iseActive_p1;
-int field2B4_p1;
+int effectPhase_p1;
 unsigned char pad2B8_p1[4];
 float field2BC_p1;
 int currentItemId_p1;
 unsigned char pad2C4_p1;
-unsigned char field2C5_p1;
+unsigned char finished_p1;
 unsigned char pad2C6_p1[2];
 int currentISESlot_p1;
 unsigned char pad2CC_p1[0x2DC - 0x2CC];
 void *iseSlots_p1[10];
 unsigned char pad304_p1[0x314 - 0x304];
-unsigned char field314_p1;
+unsigned char starLocked_p1;
 unsigned char pad315_p1[0x32C - 0x315];
-void *field32C_p1;
+void *effectState_p1;
 unsigned char pad330_p1[0x344 - 0x330];
-EquipState_p1 *field344_p1;
+EquipState_p1 *itemStats_p1;
 unsigned char field348_p1;
 unsigned char pad349_p1[0x35C - 0x349];
-EquipFlag_p1 *field35C_p1;
-EquipFlag_p1 *field360_p1;
+EquipFlag_p1 *helper35C_p1;
+EquipFlag_p1 *helper360_p1;
 unsigned char pad364_p1[0x370 - 0x364];
-int field370_p1;
+int spinFrame_p1;
 } EquipKart_p1;
 extern const float lbl_806D256C_p1;
 extern const float lbl_806D2570_p1;
@@ -653,10 +653,10 @@ return 0;
 if (kart_p1->currentItemId_p1 == item_p1) {
 return 0;
 }
-if (kart_p1->field2C5_p1 == 1) {
+if (kart_p1->finished_p1 == 1) {
 return 0;
 }
-state_p1 = kart_p1->field344_p1;
+state_p1 = kart_p1->itemStats_p1;
 state_p1->pending_p1 = 1;
 state_p1->itemId_p1 = item_p1;
 slot_p1 = kart_p1->currentISESlot_p1;
@@ -664,25 +664,25 @@ if (slot_p1 != -1) {
 if (kart_p1->iseActive_p1 == 1) {
 ISESlot_Deactivate_p1(kart_p1->iseSlots_p1[slot_p1]);
 }
-kart_p1->field2B0_p1 = 0;
+kart_p1->refusesItems_p1 = 0;
 kart_p1->iseActive_p1 = 0;
-kart_p1->field2B4_p1 = 0;
+kart_p1->effectPhase_p1 = 0;
 kart_p1->currentISESlot_p1 = -1;
 kart_p1->currentItemId_p1 = -1;
 kart_p1->flag205_p1 = 0;
-if (kart_p1->field32C_p1 != 0) {
-ItemEffectState_Init_p1(kart_p1->field32C_p1, -1);
+if (kart_p1->effectState_p1 != 0) {
+ItemEffectState_Init_p1(kart_p1->effectState_p1, -1);
 }
-kart_p1->field174_p1 = 0;
-fn_80173B68_p1(kart_p1->field29C_p1, 0);
-fn_80173BE8_p1(kart_p1->field29C_p1);
-if (kart_p1->field35C_p1 != 0) {
-kart_p1->field35C_p1->active_p1 = 0;
+kart_p1->showAccessory_p1 = 0;
+fn_80173B68_p1(kart_p1->accessory_p1, 0);
+fn_80173BE8_p1(kart_p1->accessory_p1);
+if (kart_p1->helper35C_p1 != 0) {
+kart_p1->helper35C_p1->active_p1 = 0;
 }
-if (kart_p1->field360_p1 != 0) {
-kart_p1->field360_p1->active_p1 = 0;
+if (kart_p1->helper360_p1 != 0) {
+kart_p1->helper360_p1->active_p1 = 0;
 }
-fn_80173BE8_p1(kart_p1->field29C_p1);
+fn_80173BE8_p1(kart_p1->accessory_p1);
 }
 for (slot_p1 = 0; slot_p1 < 10; slot_p1++) {
 if (!ISESlot_IsActive_p1(kart_p1->iseSlots_p1[slot_p1])) {
@@ -702,38 +702,38 @@ effect_p1 = 6;
 } else if (item_p1 == 0x6E) {
 effect_p1 = 6;
 }
-kart_p1->field314_p1 = 1;
-kart_p1->field2B0_p1 = 0;
+kart_p1->starLocked_p1 = 1;
+kart_p1->refusesItems_p1 = 0;
 kart_p1->iseActive_p1 = 1;
 kart_p1->field2B1_p1 = 0;
-kart_p1->field2B4_p1 = 0;
+kart_p1->effectPhase_p1 = 0;
 kart_p1->currentISESlot_p1 = slot_p1;
 kart_p1->currentItemId_p1 = item_p1;
-if (kart_p1->field32C_p1 != 0) {
-ItemEffectState_Init_p1(kart_p1->field32C_p1, (signed char)effect_p1);
+if (kart_p1->effectState_p1 != 0) {
+ItemEffectState_Init_p1(kart_p1->effectState_p1, (signed char)effect_p1);
 }
 kart_p1->field2BC_p1 = lbl_806D256C_p1;
 kart_p1->field348_p1 = 0;
-ISESlot_Init_p1(kart_p1->iseSlots_p1[slot_p1], kart_p1, kart_p1->field1F4_p1, kart_p1->field218_p1, item_p1);
+ISESlot_Init_p1(kart_p1->iseSlots_p1[slot_p1], kart_p1, kart_p1->field1F4_p1, kart_p1->contextSlot_p1, item_p1);
 SetAnimState_p1(kart_p1, 1, 0, 1, lbl_806CF07C_p1, lbl_806CF080_p1, lbl_806CF084_p1, lbl_806CF088_p1);
 if (kart_p1->characterId_p1 == 2 && kart_p1->currentItemId_p1 == 0x51) {
 kart_p1->hitDir_p1 = 3;
-kart_p1->field2A8_p1 = 0;
+kart_p1->face_p1 = 0;
 } else if (kart_p1->characterId_p1 == 2 && kart_p1->currentItemId_p1 == 0x75) {
 kart_p1->hitDir_p1 = 4;
-kart_p1->field2A8_p1 = 2;
+kart_p1->face_p1 = 2;
 } else if (kart_p1->characterId_p1 == 6 && kart_p1->currentItemId_p1 == 0x34) {
 kart_p1->hitDir_p1 = 3;
-kart_p1->field2A8_p1 = 1;
+kart_p1->face_p1 = 1;
 } else if (kart_p1->characterId_p1 == 7 && kart_p1->currentItemId_p1 == 0x7A) {
 kart_p1->hitDir_p1 = 3;
-kart_p1->field2A8_p1 = 0;
+kart_p1->face_p1 = 0;
 } else if (GetItemData_p1(kart_p1->currentItemId_p1)->throwType_p1 == 0) {
 kart_p1->hitDir_p1 = 1;
-kart_p1->field2A8_p1 = 1;
+kart_p1->face_p1 = 1;
 } else {
 kart_p1->hitDir_p1 = 2;
-kart_p1->field2A8_p1 = 0;
+kart_p1->face_p1 = 0;
 }
 if (GetItemKind_p1(kart_p1->currentItemId_p1) == 9) {
 if (kart_p1->currentItemId_p1 == 0x6C) {
@@ -745,24 +745,24 @@ JObj_SetExpressionByIndex_p1(kart_p1, 2);
 } else if (kart_p1->currentItemId_p1 == 0x6F) {
 JObj_SetExpressionByIndex_p1(kart_p1, 3);
 }
-kart_p1->field174_p1 = 1;
+kart_p1->showAccessory_p1 = 1;
 }
-kart_p1->field370_p1 = -1;
-if (kart_p1->field35C_p1 != 0) {
+kart_p1->spinFrame_p1 = -1;
+if (kart_p1->helper35C_p1 != 0) {
 if (GetItemKind_p1(kart_p1->currentItemId_p1) == 6) {
-kart_p1->field35C_p1->active_p1 = 1;
+kart_p1->helper35C_p1->active_p1 = 1;
 }
 if (GetItemKind_p1(kart_p1->currentItemId_p1) == 7) {
-kart_p1->field35C_p1->active_p1 = 1;
+kart_p1->helper35C_p1->active_p1 = 1;
 }
 if (kart_p1->currentItemId_p1 == 0x6F) {
-kart_p1->field35C_p1->active_p1 = 1;
+kart_p1->helper35C_p1->active_p1 = 1;
 }
 }
-if (kart_p1->field360_p1 != 0) {
+if (kart_p1->helper360_p1 != 0) {
 if ((GetItemKind_p1(kart_p1->currentItemId_p1) == 5 || GetItemKind_p1(kart_p1->currentItemId_p1) == 9) &&
 kart_p1->currentItemId_p1 != 0x6F && (signed char)effect_p1 == -1) {
-kart_p1->field360_p1->active_p1 = 1;
+kart_p1->helper360_p1->active_p1 = 1;
 }
 }
 kart_p1->field348_p1 = 0;
@@ -784,30 +784,30 @@ unsigned char active_p2;
 } CancelFlag_p2;
 typedef struct CancelKart_p2 {
 unsigned char pad000_p2[0x174];
-unsigned char field174_p2;
+unsigned char showAccessory_p2;
 unsigned char pad175_p2[3];
-int field178_p2;
+int equipTimer_p2;
 unsigned char pad17C_p2[0x205 - 0x17C];
 unsigned char flag205_p2;
 unsigned char pad206_p2[0x29C - 0x206];
-void *field29C_p2;
+void *accessory_p2;
 unsigned char pad2A0_p2[4];
 int hitDir_p2;
 unsigned char pad2A8_p2[0x2B0 - 0x2A8];
-unsigned char field2B0_p2;
+unsigned char refusesItems_p2;
 unsigned char pad2B1_p2[2];
 unsigned char iseActive_p2;
-int field2B4_p2;
+int effectPhase_p2;
 unsigned char pad2B8_p2[0x2C0 - 0x2B8];
 int currentItemId_p2;
 unsigned char pad2C4_p2[4];
 int currentISESlot_p2;
 unsigned char pad2CC_p2[0x2DC - 0x2CC];
 void *iseSlots_p2[20];
-void *field32C_p2;
+void *effectState_p2;
 unsigned char pad330_p2[0x35C - 0x330];
-CancelFlag_p2 *field35C_p2;
-CancelFlag_p2 *field360_p2;
+CancelFlag_p2 *helper35C_p2;
+CancelFlag_p2 *helper360_p2;
 } CancelKart_p2;
 extern const float lbl_806D256C_p2;
 extern const float lbl_806D2570_p2;
@@ -824,25 +824,25 @@ if (slot_p2 != -1) {
 if (kart_p2->iseActive_p2 == 1) {
 ISESlot_Deactivate_p2(kart_p2->iseSlots_p2[slot_p2]);
 }
-kart_p2->field2B0_p2 = 0;
+kart_p2->refusesItems_p2 = 0;
 kart_p2->iseActive_p2 = 0;
-kart_p2->field2B4_p2 = 0;
+kart_p2->effectPhase_p2 = 0;
 kart_p2->currentISESlot_p2 = -1;
 kart_p2->currentItemId_p2 = -1;
 kart_p2->flag205_p2 = 0;
-if (kart_p2->field32C_p2 != 0) {
-ItemEffectState_Init_p2(kart_p2->field32C_p2, -1);
+if (kart_p2->effectState_p2 != 0) {
+ItemEffectState_Init_p2(kart_p2->effectState_p2, -1);
 }
-kart_p2->field174_p2 = 0;
-fn_80173B68_p2(kart_p2->field29C_p2, 0);
-fn_80173BE8_p2(kart_p2->field29C_p2);
-if (kart_p2->field35C_p2 != 0) {
-kart_p2->field35C_p2->active_p2 = 0;
+kart_p2->showAccessory_p2 = 0;
+fn_80173B68_p2(kart_p2->accessory_p2, 0);
+fn_80173BE8_p2(kart_p2->accessory_p2);
+if (kart_p2->helper35C_p2 != 0) {
+kart_p2->helper35C_p2->active_p2 = 0;
 }
-if (kart_p2->field360_p2 != 0) {
-kart_p2->field360_p2->active_p2 = 0;
+if (kart_p2->helper360_p2 != 0) {
+kart_p2->helper360_p2->active_p2 = 0;
 }
-fn_80173BE8_p2(kart_p2->field29C_p2);
+fn_80173BE8_p2(kart_p2->accessory_p2);
 }
 SetAnimState_p2(kart_p2, -1, 0, 1, lbl_806D2570_p2, lbl_806D2570_p2, lbl_806D25B8_p2, lbl_806D256C_p2);
 kart_p2->hitDir_p2 = 0;
@@ -855,7 +855,7 @@ int item_p2;
 if (kart_p2->currentISESlot_p2 == -1) {
 return -1;
 }
-if (kart_p2->field178_p2 > 0) {
+if (kart_p2->equipTimer_p2 > 0) {
 return -1;
 }
 item_p2 = kart_p2->currentItemId_p2;
@@ -916,13 +916,13 @@ void *joint158_p4;
 void *joint15C_p4;
 void *joint160_p4;
 unsigned char pad164_p4[0x174 - 0x164];
-unsigned char field174_p4;
+unsigned char showAccessory_p4;
 unsigned char pad175_p4[0x1B8 - 0x175];
 int wallHitTimer_p4;
 unsigned char pad1BC_p4[0x1CC - 0x1BC];
-float field1CC_p4;
+float dt_p4;
 unsigned char pad1D0_p4[0x1E0 - 0x1D0];
-float field1E0_p4;
+float stunTime_p4;
 unsigned char pad1E4_p4[0x1F0 - 0x1E4];
 int currentState_p4;
 unsigned char pad1F4_p4[4];
@@ -931,27 +931,27 @@ unsigned char pad1FC_p4[0x204 - 0x1FC];
 unsigned char flag204_p4;
 unsigned char flag205_p4;
 unsigned char pad206_p4[0x29C - 0x206];
-void *field29C_p4;
+void *accessory_p4;
 unsigned char pad2A0_p4[4];
 int hitDir_p4;
-unsigned char field2A8_p4;
+unsigned char face_p4;
 unsigned char pad2A9_p4[0x2B0 - 0x2A9];
-unsigned char field2B0_p4;
+unsigned char refusesItems_p4;
 unsigned char pad2B1_p4[2];
 unsigned char iseActive_p4;
-int field2B4_p4;
+int effectPhase_p4;
 unsigned char pad2B8_p4[0x2C0 - 0x2B8];
 int currentItemId_p4;
 unsigned char pad2C4_p4;
-unsigned char field2C5_p4;
+unsigned char finished_p4;
 unsigned char pad2C6_p4[2];
 int currentISESlot_p4;
 unsigned char pad2CC_p4[0x2DC - 0x2CC];
 void *iseSlots_p4[20];
-void *field32C_p4;
+void *effectState_p4;
 unsigned char pad330_p4[0x35C - 0x330];
-ResetFlag_p4 *field35C_p4;
-ResetFlag_p4 *field360_p4;
+ResetFlag_p4 *helper35C_p4;
+ResetFlag_p4 *helper360_p4;
 } ResetKart_p4;
 extern const float lbl_806D2540_p4;
 extern const float lbl_806D2570_p4;
@@ -984,30 +984,30 @@ void KartMovement_ResetOnTimeout(ResetKart_p4 *kart_p4) {
 if (kart_p4->iseActive_p4 == 1) {
 ISESlot_Deactivate_p4(kart_p4->iseSlots_p4[kart_p4->currentISESlot_p4]);
 }
-kart_p4->field2B0_p4 = 0;
+kart_p4->refusesItems_p4 = 0;
 kart_p4->iseActive_p4 = 0;
-kart_p4->field2B4_p4 = 0;
+kart_p4->effectPhase_p4 = 0;
 kart_p4->currentISESlot_p4 = -1;
 kart_p4->currentItemId_p4 = -1;
 kart_p4->flag205_p4 = 0;
-if (kart_p4->field32C_p4 != 0) {
-ItemEffectState_Init_p4(kart_p4->field32C_p4, -1);
+if (kart_p4->effectState_p4 != 0) {
+ItemEffectState_Init_p4(kart_p4->effectState_p4, -1);
 }
-kart_p4->field174_p4 = 0;
-fn_80173B68_p4(kart_p4->field29C_p4, 0);
-fn_80173BE8_p4(kart_p4->field29C_p4);
-if (kart_p4->field35C_p4 != 0) {
-kart_p4->field35C_p4->active_p4 = 0;
+kart_p4->showAccessory_p4 = 0;
+fn_80173B68_p4(kart_p4->accessory_p4, 0);
+fn_80173BE8_p4(kart_p4->accessory_p4);
+if (kart_p4->helper35C_p4 != 0) {
+kart_p4->helper35C_p4->active_p4 = 0;
 }
-if (kart_p4->field360_p4 != 0) {
-kart_p4->field360_p4->active_p4 = 0;
+if (kart_p4->helper360_p4 != 0) {
+kart_p4->helper360_p4->active_p4 = 0;
 }
-fn_80173BE8_p4(kart_p4->field29C_p4);
+fn_80173BE8_p4(kart_p4->accessory_p4);
 kart_p4->currentState_p4 = 0x2B;
-kart_p4->field1E0_p4 = lbl_806D2540_p4;
-kart_p4->field1CC_p4 = lbl_806D2570_p4;
-kart_p4->field2C5_p4 = 1;
-kart_p4->field2A8_p4 = GetCharacterDataEntry_p4(kart_p4->characterId_p4)->timeoutAnim_p4;
+kart_p4->stunTime_p4 = lbl_806D2540_p4;
+kart_p4->dt_p4 = lbl_806D2570_p4;
+kart_p4->finished_p4 = 1;
+kart_p4->face_p4 = GetCharacterDataEntry_p4(kart_p4->characterId_p4)->timeoutAnim_p4;
 if (kart_p4->joint158_p4 != 0) {
 JObj_Hide_p4(kart_p4->character_p4, kart_p4->joint158_p4, 0x10);
 }
@@ -1022,31 +1022,31 @@ void KartMovement_ResetOnGoal(ResetKart_p4 *kart_p4) {
 if (kart_p4->iseActive_p4 == 1) {
 ISESlot_Deactivate_p4(kart_p4->iseSlots_p4[kart_p4->currentISESlot_p4]);
 }
-kart_p4->field2B0_p4 = 0;
+kart_p4->refusesItems_p4 = 0;
 kart_p4->iseActive_p4 = 0;
-kart_p4->field2B4_p4 = 0;
+kart_p4->effectPhase_p4 = 0;
 kart_p4->currentISESlot_p4 = -1;
 kart_p4->currentItemId_p4 = -1;
 kart_p4->flag205_p4 = 0;
-if (kart_p4->field32C_p4 != 0) {
-ItemEffectState_Init_p4(kart_p4->field32C_p4, -1);
+if (kart_p4->effectState_p4 != 0) {
+ItemEffectState_Init_p4(kart_p4->effectState_p4, -1);
 }
-kart_p4->field174_p4 = 0;
-fn_80173B68_p4(kart_p4->field29C_p4, 0);
-fn_80173BE8_p4(kart_p4->field29C_p4);
-if (kart_p4->field35C_p4 != 0) {
-kart_p4->field35C_p4->active_p4 = 0;
+kart_p4->showAccessory_p4 = 0;
+fn_80173B68_p4(kart_p4->accessory_p4, 0);
+fn_80173BE8_p4(kart_p4->accessory_p4);
+if (kart_p4->helper35C_p4 != 0) {
+kart_p4->helper35C_p4->active_p4 = 0;
 }
-if (kart_p4->field360_p4 != 0) {
-kart_p4->field360_p4->active_p4 = 0;
+if (kart_p4->helper360_p4 != 0) {
+kart_p4->helper360_p4->active_p4 = 0;
 }
-fn_80173BE8_p4(kart_p4->field29C_p4);
+fn_80173BE8_p4(kart_p4->accessory_p4);
 kart_p4->currentState_p4 = 0x2A;
 kart_p4->flag204_p4 = 0;
-kart_p4->field1E0_p4 = lbl_806D2540_p4;
-kart_p4->field1CC_p4 = lbl_806D2570_p4;
-kart_p4->field2C5_p4 = 1;
-kart_p4->field2A8_p4 = GetCharacterDataEntry_p4(kart_p4->characterId_p4)->goalAnim_p4;
+kart_p4->stunTime_p4 = lbl_806D2540_p4;
+kart_p4->dt_p4 = lbl_806D2570_p4;
+kart_p4->finished_p4 = 1;
+kart_p4->face_p4 = GetCharacterDataEntry_p4(kart_p4->characterId_p4)->goalAnim_p4;
 if (kart_p4->joint158_p4 != 0) {
 JObj_Show_p4(kart_p4->character_p4, kart_p4->joint158_p4, 0x10);
 }
@@ -1086,7 +1086,7 @@ SetAnimState_p4(kart_p4, 0x24, 0, 1, KartMovement_Reset_data_806CF05C_p4, KartMo
 } else {
 SetAnimState_p4(kart_p4, 0x22, 0, 1, KartMovement_Reset_data_806CF05C_p4, KartMovement_Reset_data_806CF060_p4, KartMovement_Reset_data_806CF064_p4, lbl_806D2574_p4 + KartMovement_Reset_data_806CF068_p4);
 }
-kart_p4->field1E0_p4 = lbl_806D2574_p4;
+kart_p4->stunTime_p4 = lbl_806D2574_p4;
 kart_p4->wallHitTimer_p4 = 0x3C;
 return 1;
 }
@@ -1109,7 +1109,7 @@ SetAnimState_p4(kart_p4, 0x24, 0, 1, KartMovement_Reset_data_806CF05C_p4, KartMo
 } else {
 SetAnimState_p4(kart_p4, 0x22, 0, 1, KartMovement_Reset_data_806CF05C_p4, KartMovement_Reset_data_806CF060_p4, KartMovement_Reset_data_806CF064_p4, KartMovement_Reset_data_806CF068_p4);
 }
-kart_p4->field1E0_p4 = lbl_806D2540_p4;
+kart_p4->stunTime_p4 = lbl_806D2540_p4;
 kart_p4->wallHitTimer_p4 = 0x3C;
 return 1;
 }
@@ -3979,7 +3979,7 @@ int actionMode_p25;
 float position_p25[3];
 float bonkPosition_p25[3];
 float timer48_p25;
-int field4C_p25;
+int pad4C_p25;
 int tornadoCooldown_p25;
 } ItemEffectBus_p25;
 struct Accessory_p25;
@@ -4340,7 +4340,7 @@ char pad330_p27[0x8];
 Vec3f_p27 velocity_p27;
 RenderVisibility_p27 * visibility_p27;
 char pad348_p27[0x14];
-void * field35c_p27;
+void * helper35C_p27;
 RenderOverlay_p27 * overlay_p27;
 char pad364_p27[0x4];
 unsigned char freezeAnim_p27;
@@ -4714,7 +4714,7 @@ Object_DriveAnimMatrix_p27(obj_p27->effect_p27);
 }
 AnimState_UpdateEquipped_p27(obj_p27);
 if (obj_p27->countdown_p27 != 0) --obj_p27->countdown_p27;
-if (obj_p27->field35c_p27) fn_80231D50_p27(obj_p27->field35c_p27);
+if (obj_p27->helper35C_p27) fn_80231D50_p27(obj_p27->helper35C_p27);
 if (obj_p27->overlay_p27) {
 if (obj_p27->overlay_p27->active_p27 == 1) {
 float (*matrix_p27)[4];

@@ -283,8 +283,8 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
         if (k->v2a4.y < lbl_806D96D0) k->v2a4.y = lbl_806D96D0;
         k->v194.y = lbl_806D96D0;
     } else {
-        if (wheelsOff != 4) k->field2bc = 0;
-        if (k->field2bc == 1 && k->v298.y >= k->orientation.m[3][1]) k->field2bc = 0;
+        if (wheelsOff != 4) k->jumping = 0;
+        if (k->jumping == 1 && k->v298.y >= k->orientation.m[3][1]) k->jumping = 0;
     }
     if (wheelsOff != 0 && k->v2a4.y <= lbl_806D96D0) {
         k->v194.y += lbl_806D978C;

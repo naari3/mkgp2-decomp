@@ -261,9 +261,9 @@ p_p17 = q_p17;
 struct FlowRoot_p17 {
 virtual void _key_p17();
 int id_p17;
-int field08_p17;
-int field0C_p17;
-FlowRoot_p17(int id__p17) : id_p17(id__p17), field08_p17(0), field0C_p17(0) {}
+int wait_p17;
+int finishState_p17;
+FlowRoot_p17(int id__p17) : id_p17(id__p17), wait_p17(0), finishState_p17(0) {}
 ~FlowRoot_p17() {}
 };
 struct FlowTask_p17 : FlowRoot_p17 {
@@ -273,10 +273,10 @@ virtual void Finish_p17();
 virtual void Update_p17();
 virtual void Draw_p17();
 bool CanUpdate_p17() {
-if (field08_p17 > 0) {
+if (wait_p17 > 0) {
 return 0;
 }
-return field0C_p17 <= 0;
+return finishState_p17 <= 0;
 }
 };
 struct TextManager_p17 {
@@ -388,9 +388,9 @@ virtual void _key3_p17();
 };
 struct ResCtrl_p17 {
 int resId_p17;
-int field4_p17, mode_p17, fieldc_p17;
+int pad_4_p17, mode_p17, textMode_p17;
 unsigned char flag_p17, pad11_p17[3];
-float x_p17, y_p17, z_p17, width_p17, height_p17, field28_p17, scaleX_p17, scaleY_p17;
+float x_p17, y_p17, z_p17, width_p17, height_p17, rotation_p17, scaleX_p17, scaleY_p17;
 unsigned int colors_p17[4];
 bool flipX_p17;
 bool flipY_p17;
@@ -692,9 +692,9 @@ p_p15 = q_p15;
 struct FlowRoot_p15 {
 virtual void _key_p15();
 int id_p15;
-int field08_p15;
-int field0C_p15;
-FlowRoot_p15(int id__p15) : id_p15(id__p15), field08_p15(0), field0C_p15(0) {}
+int wait_p15;
+int finishState_p15;
+FlowRoot_p15(int id__p15) : id_p15(id__p15), wait_p15(0), finishState_p15(0) {}
 ~FlowRoot_p15() {}
 };
 struct FlowTask_p15 : FlowRoot_p15 {
@@ -704,10 +704,10 @@ virtual void Finish_p15();
 virtual void Update_p15();
 virtual void Draw_p15();
 bool CanUpdate_p15() {
-if (field08_p15 > 0) {
+if (wait_p15 > 0) {
 return 0;
 }
-return field0C_p15 <= 0;
+return finishState_p15 <= 0;
 }
 };
 struct TextManager_p15 {
@@ -819,9 +819,9 @@ virtual void _key3_p15();
 };
 struct ResCtrl_p15 {
 int resId_p15;
-int field4_p15, mode_p15, fieldc_p15;
+int pad_4_p15, mode_p15, textMode_p15;
 unsigned char flag_p15, pad11_p15[3];
-float x_p15, y_p15, z_p15, width_p15, height_p15, field28_p15, scaleX_p15, scaleY_p15;
+float x_p15, y_p15, z_p15, width_p15, height_p15, rotation_p15, scaleX_p15, scaleY_p15;
 unsigned int colors_p15[4];
 bool flipX_p15;
 bool flipY_p15;
@@ -860,7 +860,7 @@ z_p15 = pz_p15;
 }
 };
 struct Sprite_p15 {
-int field0_p15, layer_p15, field8_p15;
+int pad_0_p15, layer_p15, pad_8_p15;
 float x_p15, y_p15;
 float sx_p15, sy_p15;
 char pad1C_p15[0x20 - 0x1C];
@@ -1205,9 +1205,9 @@ p_p14 = q_p14;
 struct FlowRoot_p14 {
 virtual void _key_p14();
 int id_p14;
-int field08_p14;
-int field0C_p14;
-FlowRoot_p14(int id__p14) : id_p14(id__p14), field08_p14(0), field0C_p14(0) {}
+int wait_p14;
+int finishState_p14;
+FlowRoot_p14(int id__p14) : id_p14(id__p14), wait_p14(0), finishState_p14(0) {}
 ~FlowRoot_p14() {}
 };
 struct FlowTask_p14 : FlowRoot_p14 {
@@ -1217,10 +1217,10 @@ virtual void Finish_p14();
 virtual void Update_p14();
 virtual void Draw_p14();
 bool CanUpdate_p14() {
-if (field08_p14 > 0) {
+if (wait_p14 > 0) {
 return 0;
 }
-return field0C_p14 <= 0;
+return finishState_p14 <= 0;
 }
 };
 struct TextManager_p14 {
@@ -1332,9 +1332,9 @@ virtual void _key3_p14();
 };
 struct ResCtrl_p14 {
 int resId_p14;
-int field4_p14, mode_p14, fieldc_p14;
+int pad_4_p14, mode_p14, textMode_p14;
 unsigned char flag_p14, pad11_p14[3];
-float x_p14, y_p14, z_p14, width_p14, height_p14, field28_p14, scaleX_p14, scaleY_p14;
+float x_p14, y_p14, z_p14, width_p14, height_p14, rotation_p14, scaleX_p14, scaleY_p14;
 unsigned int colors_p14[4];
 bool flipX_p14;
 bool flipY_p14;
@@ -1373,7 +1373,7 @@ z_p14 = pz_p14;
 }
 };
 struct Sprite_p14 {
-int field0_p14, layer_p14, field8_p14;
+int pad_0_p14, layer_p14, pad_8_p14;
 float x_p14, y_p14;
 char pad14_p14[0x20 - 0x14];
 float alpha_p14;

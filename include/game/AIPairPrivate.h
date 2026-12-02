@@ -9,8 +9,8 @@ typedef struct AIPairRecord {
     int nearestKart;
     void *nearestDriver;
     float distanceSquared;
-    int pad_1C;
-    float pad_20;
+    int catchupTimer;
+    float catchupDistanceSq;
     int avoidState;
     int avoidTimer;
     int playerDistance;

@@ -71,7 +71,7 @@ inline MovementState::MovementState(float a, float b) : scale(a), value(b) {
 }
 
 inline MovementSettings::MovementSettings(int a, int b, bool special) {
-    field22 = special;
+    clamp = special;
     speedTable = a;
     field28 = b;
     field0c = 0.0f;
@@ -80,7 +80,7 @@ inline MovementSettings::MovementSettings(int a, int b, bool special) {
     speedClass = 0;
     field18 = 0.0f;
     field1c = 1.0f;
-    field20 = 1;
+    capped = 1;
     reverse = 0;
 }
 
@@ -128,13 +128,13 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
     flags[3] = 1; wheelValues[3] = lbl_804963F8[7];
     v298.Set(0.0f, 0.0f, 0.0f);
     v2a4.Set(0.0f, 0.0f, 0.0f);
-    field2bc = 0; airborne = 0;
+    jumping = 0; airborne = 0;
     field2c0 = 1; flagsL = 1; flagsR = 1;
     field2d4 = 35.0f; field2d8 = 1.0f; field2dc = 0;
     coinBonus = 0.0f; spdScale = 1.0f; mueScale = 1.0f;
     field2fc = 0; field2fd = 0; field2fe = 0;
     field2e4 = 0.0f; field2e8 = 0.0f; field2ec = 0.0f;
-    field2f8 = 1.0f; field300 = 1.0f;
+    field2f8 = 1.0f; scale = 1.0f;
     v310.Set(0.0f, 0.0f, 0.0f);
     GroundHeight ground;
     if (Terrain_GetGroundHeightWithPenetration(&pos, &ground.value, 0, 0, 10.0f) == 1) {

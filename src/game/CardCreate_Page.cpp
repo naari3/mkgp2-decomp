@@ -2873,7 +2873,7 @@ int blinkTimer_p4;
 int clockTimer_p4;
 int pageId_p4;
 int cursor_p4;
-int field_0x18_p4;
+int subCursor_p4;
 char pad_0x1C_p4[0x34 - 0x1C];
 int cabinetType_p4;
 char pad_0x38_p4[0x270 - 0x38];
@@ -2891,7 +2891,7 @@ void NetDiag_QualityPage_p4(void *self_p4, int mode_p4, int arg_p4);
 void DrawText_p4(void *ctx_p4, int x_p4, int y_p4, int color_p4, float scale_p4, const char *fmt_p4, ...);
 static inline void DrawMenu_p4(ServiceMenuRec_p4 *self_p4, MenuItem_p4 *items_p4)
 {
-int selected_p4 = self_p4->field_0x18_p4 + 11;
+int selected_p4 = self_p4->subCursor_p4 + 11;
 int i_p4;
 for (i_p4 = 0; items_p4[i_p4].text_p4 != 0; i_p4++) {
 if (i_p4 == selected_p4 && self_p4->blinkTimer_p4 > 30) {
@@ -2906,18 +2906,18 @@ int NetDiag_CounterPage(ServiceMenuRec_p4 *self_p4, int mode_p4)
 {
 NetStats_p4 *s_p4;
 if (mode_p4 == 0) {
-self_p4->field_0x18_p4 = 0;
+self_p4->subCursor_p4 = 0;
 }
 if (mode_p4 == 1) {
 InputPlayer_p4 *player_p4 = InputMgr_GetPlayer_p4(GetInputManager_p4(), 0);
 if (player_p4->isTriggered_p4(0x800)) {
 self_p4->blinkTimer_p4 = 0x1F;
-if (++self_p4->field_0x18_p4 > 1) {
-self_p4->field_0x18_p4 = 0;
+if (++self_p4->subCursor_p4 > 1) {
+self_p4->subCursor_p4 = 0;
 }
 }
 if (player_p4->isTriggered_p4(0x1000)) {
-if (self_p4->field_0x18_p4 == 0) {
+if (self_p4->subCursor_p4 == 0) {
 self_p4->pageId_p4 = 0x1F;
 NetDiag_QualityPage_p4(self_p4, 0, -1);
 } else {
@@ -4286,7 +4286,7 @@ unsigned char pad5C_p13[0x214];
 void *text_p13;
 unsigned char pad274_p13[8];
 RenewTick_p13 tick_p13;
-int field280_p13;
+int pad280_p13;
 int error_p13;
 };
 struct RenewCount_p13 {
@@ -4536,7 +4536,7 @@ int error_p14;
 unsigned char pad34_p14[0x23C];
 void *text_p14;
 unsigned char pad274_p14[8];
-int field27C_p14;
+int tick_p14;
 };
 extern "C"{
 
@@ -4574,7 +4574,7 @@ if (phase_p14 == 0) {
 self_p14->selection_p14 = 1;
 self_p14->step_p14 = 0;
 self_p14->error_p14 = 0;
-self_p14->field27C_p14 = 0;
+self_p14->tick_p14 = 0;
 }
 if (phase_p14 == 1) {
 if (self_p14->step_p14 == 0) {
@@ -4741,7 +4741,7 @@ unsigned char pad5C_p15[0x214];
 void *text_p15;
 unsigned char pad274_p15[8];
 ReprintTick_p15 tick_p15;
-int field280_p15;
+int pad280_p15;
 int error_p15;
 };
 extern "C"{
@@ -4969,7 +4969,7 @@ unsigned char pad5C_p16[0x214];
 void *text_p16;
 unsigned char pad274_p16[8];
 ReprintTick_p16 tick_p16;
-int field280_p16;
+int pad280_p16;
 int error_p16;
 };
 extern "C"{
@@ -5884,7 +5884,7 @@ unsigned char pad5C_p19[0x214];
 void *text_p19;
 unsigned char pad274_p19[8];
 PrintTick_p19 tick_p19;
-int field280_p19;
+int pad280_p19;
 int error_p19;
 };
 extern "C"{
@@ -6080,7 +6080,7 @@ unsigned char pad5C_p20[0x214];
 void *text_p20;
 unsigned char pad274_p20[8];
 DispenseTick_p20 tick_p20;
-int field280_p20;
+int pad280_p20;
 int error_p20;
 };
 extern "C"{
@@ -6292,9 +6292,9 @@ unsigned char pad5C_p21[4];
 CardCheckData_p21 cardData_p21;
 void *text_p21;
 void *data_p21;
-int field278_p21;
+int pad278_p21;
 ReadWriteTick_p21 tick_p21;
-int field280_p21;
+int pad280_p21;
 int error_p21;
 };
 extern "C"{
@@ -6503,7 +6503,7 @@ unsigned char pad30_p22[0x240];
 void *text_p22;
 unsigned char pad274_p22[8];
 CleaningTick_p22 tick_p22;
-int field280_p22;
+int pad280_p22;
 int error_p22;
 };
 extern "C"{
@@ -6674,18 +6674,18 @@ char pad_00_p23[8];
 int blink_p23;
 int timer_p23;
 int next_p23;
-int field_14_p23;
+int pad_14_p23;
 int cursor_p23;
 char pad_1C_p23[0x10];
-int field_2C_p23;
+int stepIndex_p23;
 char pad_30_p23[8];
 int state_p23;
 char pad_3C_p23[0x234];
 void *text_p23;
 void *data_p23;
-int field_278_p23;
+int pad_278_p23;
 CardRWStepFn_p23 step_p23;
-int field_280_p23;
+int pad_280_p23;
 int error_p23;
 };
 extern "C"{
@@ -6763,7 +6763,7 @@ if (++self_p23->cursor_p23 > 9) self_p23->cursor_p23 = 0;
 if (input_p23->Pressed_p23(0x1000)) {
 if (self_p23->cursor_p23 == 9) self_p23->next_p23 = 0;
 else {
-self_p23->field_2C_p23 = 0;
+self_p23->stepIndex_p23 = 0;
 int selected_p23 = self_p23->cursor_p23;
 self_p23->next_p23 = selected_p23 + 15;
 UI_PageDispatcher_p23(self_p23, 0, selected_p23);
@@ -7496,24 +7496,6 @@ char* reg_save_area_p27;
 } __va_list[1];
 typedef __va_list va_list_p27;
 void* __va_arg(va_list_p27 v_list_p27, unsigned char type_p27);
-typedef struct
-{
-int unk0_p27;
-BITFIELDS4_PAD(unsigned short :3, unsigned short unk4b0_p27:7, unsigned short unk4b7_p27:3, unsigned short unk4b10_p27:2, unsigned short unk4b12_p27:1)
-unsigned char filler6_p27[0x14-0x6];
-int unk14_p27;
-int unk18_p27;
-int unk1C_p27;
-int unk20_p27;
-int unk24_p27;
-int unk28_p27;
-unsigned char filler2C_p27[0x30-0x2C];
-int unk30_p27;
-unsigned char filler34_p27[0x3C-0x34];
-int (*unk3C_p27)();
-unsigned char filler40_p27[4];
-int unk44_p27;
-} FILE_p27;
 int puts_p27(const char *s_p27);
 int printf_p27(const char *, ...);
 int sprintf_p27(char *s_p27, const char *format_p27, ...);
@@ -10968,7 +10950,7 @@ int blinkTimer_p33;
 int clockTimer_p33;
 int pageId_p33;
 int cursor_p33;
-int field_0x18_p33;
+int subCursor_p33;
 char pad_0x1C_p33[0x34 - 0x1C];
 int cabinetType_p33;
 char pad_0x38_p33[0x270 - 0x38];
@@ -11028,7 +11010,7 @@ Game_Shutdown_p33();
 return 0;
 }
 self_p33->pageId_p33 = self_p33->cursor_p33 + 1;
-self_p33->field_0x18_p33 = 0;
+self_p33->subCursor_p33 = 0;
 UI_PageDispatcher_p33(self_p33, 0);
 }
 }
@@ -11103,10 +11085,10 @@ int blinkTimer_p34;
 int clockTimer_p34;
 int pageId_p34;
 int pageState_p34;
-int field_0x18_p34;
+int subCursor_p34;
 int field_0x1C_p34;
 char pad_0x20_p34[0x34 - 0x20];
-int field_0x34_p34;
+int cabinetType_p34;
 int field_0x38_p34;
 char pad_0x3C_p34[0x50 - 0x3C];
 unsigned char openedByExtra_p34;
@@ -11184,10 +11166,10 @@ lbl_806D1880_p34 = new DisplayContext_p34;
 this->displayCtx_p34 = lbl_806D1880_p34;
 this->blinkTimer_p34 = 0;
 this->clockTimer_p34 = 0;
-this->field_0x18_p34 = 0;
+this->subCursor_p34 = 0;
 this->field_0x1C_p34 = 0;
 this->cfg_p34 = lbl_80598A60_p34;
-this->field_0x34_p34 = lbl_80598A60_p34[0x20];
+this->cabinetType_p34 = lbl_80598A60_p34[0x20];
 this->field_0x38_p34 = -2;
 this->field_0x5C_p34 = 0;
 this->field_0x288_p34 = 1;
