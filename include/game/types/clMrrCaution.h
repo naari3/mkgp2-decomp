@@ -4,10 +4,10 @@
 extern "C" const float lbl_806DBE64, lbl_806DBE90;
 struct clMrrCaution {
     virtual ~clMrrCaution();
-    int field04, layer;
+    int kart, layer;
     float x, y, scale;
     VHolder<FlowFaderI> fade;
-    clMrrCaution(int a, int b) : field04(a), layer(b), x(0.0f), y(0.0f), scale(1.0f), fade(new FlowFaderI) {
+    clMrrCaution(int a, int b) : kart(a), layer(b), x(0.0f), y(0.0f), scale(1.0f), fade(new FlowFaderI) {
         fade.p->Set(0, 255, 5);
     }
     void SetPosition(float px,float py) { x=px; y=py; }

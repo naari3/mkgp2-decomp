@@ -84,7 +84,7 @@ extern "C" void fn_8011FAFC(ResCtrl *, int);
 #include "game/types/clMrrCaution.h"
 struct PulseOwner {
     void *vt;
-    int field04, layer;
+    int kart, layer;
     unsigned char visible, pad[0x23];
     clMrrCaution *pulse;
 };
@@ -103,7 +103,7 @@ extern "C" void fn_80244128(ItemPanel *owner, float x, float y, float scale) {
     PulseOwner *self = (PulseOwner *)owner;
     unsigned char visible = self->visible;
     if (scale <= 1.0f && scale >= lbl_806DBEBC) {
-        if (!self->pulse) self->pulse = new clMrrCaution(self->field04,self->layer);
+        if (!self->pulse) self->pulse = new clMrrCaution(self->kart,self->layer);
     } else {
         if (self->pulse) { delete (VObject *)self->pulse; self->pulse = 0; }
     }
