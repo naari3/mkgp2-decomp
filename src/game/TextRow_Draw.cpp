@@ -62,16 +62,10 @@ static inline unsigned int PackColor(int r, int g, int b, int a) {
 
 #include "game/types/TextRow.h"
 
-extern "C" void fn_80217298(TextRow *row, const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing) {
-    row->dirty = 1;
-    TextSprite *t = new TextSprite;
-    SetText(t, text);
-    t->color = PackColor(r, g, b, row->alpha);
-    SetPos(t, row->x, row->y);
-    TexMgr_SetScale(t, row->sx, row->sy);
-    t->visible = row->visible;
-    SetAlign(t, row->align);
-    t->spacing = spacing;
-    row->sprites.push_back(t);
+extern "C" void TextRow_Draw(TextRow *row) {
+    void *list = TextRenderer_GetInstance();
+    for (TextSprite **it = row->sprites.begin(); it != row->sprites.end(); it++) {
+        TextRenderer_Draw(list, *it, row->layer);
+    }
 }
 

@@ -62,7 +62,7 @@ static inline unsigned int PackColor(unsigned char r, unsigned char g, unsigned 
 
 #include "game/types/TextRow.h"
 
-extern "C" void fn_802170F0(TextRow *row, unsigned char alpha) {
+extern "C" void TextRow_SetAlpha(TextRow *row, unsigned char alpha) {
     TextSprite *sprite;
     row->alpha = alpha;
     for (TextSprite **it = row->sprites.begin(); it != row->sprites.end(); it++) {

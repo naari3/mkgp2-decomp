@@ -472,7 +472,7 @@ clCSKartModel::~clCSKartModel() {
 
 }
 
-extern "C" void fn_8013CA70(KartPreview *p) {
+extern "C" void clCSKartModel_PlayWinAnim(KartPreview *p) {
     p->anim_state = 2;
     p->frame = 0.0f;
     p->end_frame = GetCharacterDataEntry(p->chara)->anim1C;
@@ -487,7 +487,7 @@ extern "C" void fn_8013CA70(KartPreview *p) {
     }
 }
 
-extern "C" void fn_8013CA04(KartPreview *p) {
+extern "C" void clCSKartModel_PlayPlacedAnim(KartPreview *p) {
     p->anim_state = 3;
     p->frame = 0.0f;
     p->end_frame = GetCharacterDataEntry(p->chara)->anim24;
@@ -496,7 +496,7 @@ extern "C" void fn_8013CA04(KartPreview *p) {
     HSD_JObjSetFlags(p->jobj44, 0x10);
 }
 
-extern "C" void fn_8013C91C(KartPreview *p) {
+extern "C" void clCSKartModel_Animate(KartPreview *p) {
     void *anim;
     float frame;
     if (p->driver) {
@@ -550,12 +550,12 @@ void clCSKartModel::Draw() {
     PreviewLight_Deactivate(PreviewLight_Get());
 }
 
-extern "C" void fn_8013C7B0(KartPreview *p, float x, float y) {
+extern "C" void clCSKartModel_SetViewOffset(KartPreview *p, float x, float y) {
     p->view_x = x;
     p->view_y = y;
 }
 
-extern "C" void fn_8013C6EC(KartPreview *p, float x, float y, float z) {
+extern "C" void clCSKartModel_SetScale(KartPreview *p, float x, float y, float z) {
     if (p->kart == 0 || p->driver == 0) {
         return;
     }
@@ -568,7 +568,7 @@ extern "C" void fn_8013C6EC(KartPreview *p, float x, float y, float z) {
     }
 }
 
-extern "C" void fn_8013C674(KartPreview *p, float r) {
+extern "C" void clCSKartModel_SetRotationX(KartPreview *p, float r) {
     if (p->kart == 0 || p->driver == 0) {
         return;
     }
@@ -578,7 +578,7 @@ extern "C" void fn_8013C674(KartPreview *p, float r) {
     Object_SetJObjRotationX(p->obj10, r);
 }
 
-extern "C" void fn_8013C5FC(KartPreview *p, float r) {
+extern "C" void clCSKartModel_SetRotationY(KartPreview *p, float r) {
     if (p->kart == 0 || p->driver == 0) {
         return;
     }
@@ -588,7 +588,7 @@ extern "C" void fn_8013C5FC(KartPreview *p, float r) {
     Object_SetJObjRotationY(p->obj10, r);
 }
 
-extern "C" void fn_8013C534(KartPreview *p, float r, float g, float b, float a) {
+extern "C" void clCSKartModel_SetColor(KartPreview *p, float r, float g, float b, float a) {
     if (p->kart == 0 || p->driver == 0) {
         return;
     }
@@ -600,7 +600,7 @@ extern "C" void fn_8013C534(KartPreview *p, float r, float g, float b, float a) 
     }
 }
 
-extern "C" void fn_8013C4A4(KartPreview *p, float a) {
+extern "C" void clCSKartModel_SetAlpha(KartPreview *p, float a) {
     if (p->kart == 0 || p->driver == 0) {
         return;
     }

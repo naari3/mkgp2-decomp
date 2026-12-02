@@ -743,7 +743,7 @@ c13_u3: Update__14clFlowTaPleaseFv improves 97.9235 to 98.68852. Inline EnterRac
 ## c13_u10_20261106
 Source: Codex worker c13_u10_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 348 B.
 
-c13_u10: TextRow layout fn_8021713C reaches 100% with inline Advance(TextSprite*,float): named delta = gap - width; return delta + spacing. This restores target width f1/spacing f0 and fadds operand order. Safe split at 8021713C isolates leaf alpha fn_802170F0 (97.63158%, sprite/alpha/color GPR homes r5/r4/r7 vs target r7/r6/r5). Single SetAlpha and nested SetColor helper probes invariant; original alpha source retained. Original two-function object emitted reversed strong function order; standalone Matching layout owns EH8001A53C/index8002A0B0. Full source-linked SHA-1 and ELF8021713C/348 verified.
+c13_u10: TextRow layout TextRow_Layout reaches 100% with inline Advance(TextSprite*,float): named delta = gap - width; return delta + spacing. This restores target width f1/spacing f0 and fadds operand order. Safe split at 8021713C isolates leaf alpha TextRow_SetAlpha (97.63158%, sprite/alpha/color GPR homes r5/r4/r7 vs target r7/r6/r5). Single SetAlpha and nested SetColor helper probes invariant; original alpha source retained. Original two-function object emitted reversed strong function order; standalone Matching layout owns EH8001A53C/index8002A0B0. Full source-linked SHA-1 and ELF8021713C/348 verified.
 
 ## c13_u13_20261106
 Source: Codex worker c13_u13_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1318,7 +1318,7 @@ c18_u80: CardErr_CheckRead 97.336845 ->100% by replacing hand-built if/goto disp
 ## c18_u70_20261107
 Source: Codex worker c18_u70_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 76 B.
 
-c18_u70 fn_802170F0: c13 alpha leaf 97.63158 ->100%/76B. PackColor four unsigned-char parameters instead of int first reaches98.42105 (sprite r7 fixed). Stage sprite/alpha/packed-color once per iteration to fix alpha r6/color r5; block-local sprite swaps iterator/sprite r7/r8 (97.89474). Move only sprite declaration to function scope to obtain iterator r8/sprite r7, all19 instructions exact. Existing one-function text split needs only Matching flag. No EH/data, bridges, pragmas or padding. Full source-linked DOL SHA1 exact; linked fn802170F0/76 bytes equal target.
+c18_u70 TextRow_SetAlpha: c13 alpha leaf 97.63158 ->100%/76B. PackColor four unsigned-char parameters instead of int first reaches98.42105 (sprite r7 fixed). Stage sprite/alpha/packed-color once per iteration to fix alpha r6/color r5; block-local sprite swaps iterator/sprite r7/r8 (97.89474). Move only sprite declaration to function scope to obtain iterator r8/sprite r7, all19 instructions exact. Existing one-function text split needs only Matching flag. No EH/data, bridges, pragmas or padding. Full source-linked DOL SHA1 exact; linked fn802170F0/76 bytes equal target.
 
 ## c18_u132_20261107
 Source: Codex worker c18_u132_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 2900 B.

@@ -415,10 +415,10 @@ void TexMgr_SetPos(void *t, float x, float y);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Start(ItemDisplay *d, int id);
 void ItemDisplay_Hide(ItemDisplay *d);
-void fn_802170F0(TextRow *row, int alpha);
-void fn_8021713C(TextRow *row);
-void fn_80217298(TextRow *row, const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing);
-void fn_80217390(TextRow *row);
+void TextRow_SetAlpha(TextRow *row, int alpha);
+void TextRow_Layout(TextRow *row);
+void TextRow_AddText(TextRow *row, const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing);
+void TextRow_Draw(TextRow *row);
 void FlashFx_Hide(void *fx);
 void FlashFx_Show(void *fx);
 void clTimerDisp_SetTime(ItemMsgWnd *w, float t);
@@ -550,8 +550,8 @@ struct RecordBanner {
         if (state == 0 || state == 2) {
             SpriteAnim_Draw(flash.p);
         }
-        fn_80217390(&rows[0]);
-        fn_80217390(&rows[1]);
+        TextRow_Draw(&rows[0]);
+        TextRow_Draw(&rows[1]);
     }
 };
 

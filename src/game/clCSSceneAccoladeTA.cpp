@@ -271,18 +271,18 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
     rows[0].SetPos(lbl_806DB128, lbl_806DB12C);
     rows[1].SetPos(lbl_806DB128, lbl_806DB130);
     if (isJapanese() == 1) {
-        fn_80217298(&rows[0], "Staff ghost car", 0xE0, 0x20, 0x20, lbl_806DB134);
-        fn_80217298(&rows[1], "is available !", 0xFF, 0xFF, 0xFF, lbl_806DB134);
+        TextRow_AddText(&rows[0], "Staff ghost car", 0xE0, 0x20, 0x20, lbl_806DB134);
+        TextRow_AddText(&rows[1], "is available !", 0xFF, 0xFF, 0xFF, lbl_806DB134);
     } else {
-        fn_80217298(&rows[0], "スタッフゴースト", 0xE0, 0x20, 0x20, lbl_806DB134);
-        fn_80217298(&rows[0], lbl_806DB138, 0xFF, 0xFF, 0xFF, lbl_806DB134);
-        fn_80217298(&rows[1], "するようになりました！", 0xFF, 0xFF, 0xFF, lbl_806DB134);
+        TextRow_AddText(&rows[0], "スタッフゴースト", 0xE0, 0x20, 0x20, lbl_806DB134);
+        TextRow_AddText(&rows[0], lbl_806DB138, 0xFF, 0xFF, 0xFF, lbl_806DB134);
+        TextRow_AddText(&rows[1], "するようになりました！", 0xFF, 0xFF, 0xFF, lbl_806DB134);
     }
     for (int i = 0; i < 2; i++) {
         rows[i].SetVisible(1);
         rows[i].SetLayer(6);
-        fn_802170F0(&rows[i], 0);
-        fn_8021713C(&rows[i]);
+        TextRow_SetAlpha(&rows[i], 0);
+        TextRow_Layout(&rows[i]);
     }
     flash.p->SetPos(lbl_806DB09C, lbl_806DB140);
     flash.p->layer = 5;
@@ -336,8 +336,8 @@ void RecordBanner::Update() {
     case 1:
         if (timer <= 10) {
             int a = lbl_806DB0A8 * (timer / lbl_806DB0F0);
-            fn_802170F0(&rows[0], a);
-            fn_802170F0(&rows[1], a);
+            TextRow_SetAlpha(&rows[0], a);
+            TextRow_SetAlpha(&rows[1], a);
         }
         if (in->held == 1 || timer >= 240) {
             state++;
@@ -354,8 +354,8 @@ void RecordBanner::Update() {
     case 2: {
         if (timer <= 10) {
             int a = lbl_806DB0A8 * (lbl_806DB07C - timer / lbl_806DB0F0);
-            fn_802170F0(&rows[0], a);
-            fn_802170F0(&rows[1], a);
+            TextRow_SetAlpha(&rows[0], a);
+            TextRow_SetAlpha(&rows[1], a);
         }
         int a = lbl_806DB0B8 * (lbl_806DB07C - timer / lbl_806DB0EC);
         if (a < 0) {

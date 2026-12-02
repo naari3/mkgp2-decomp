@@ -8843,20 +8843,20 @@ game/CoinReward_lookup.cpp:
 	.ctors      start:0x802E893C end:0x802E8940
 	.data       start:0x804EDB40 end:0x804EDB90
 
-game/CoinReward_row_nm.cpp:
+game/TextRow_SetAlpha.cpp:
 	.text       start:0x802170F0 end:0x8021713C
 
-game/CoinReward_row_layout.cpp:
+game/TextRow_Layout.cpp:
 	extab       start:0x8001A53C end:0x8001A544
 	extabindex  start:0x8002A0B0 end:0x8002A0BC
 	.text       start:0x8021713C end:0x80217298
 
-game/CoinReward_row_add.cpp:
+game/TextRow_AddText.cpp:
 	extab       start:0x8001A544 end:0x8001A55C
 	extabindex  start:0x8002A0BC end:0x8002A0C8
 	.text       start:0x80217298 end:0x80217390
 
-game/CoinReward_row_draw.cpp:
+game/TextRow_Draw.cpp:
 	extab       start:0x8001A55C end:0x8001A564
 	extabindex  start:0x8002A0C8 end:0x8002A0D4
 	.text       start:0x80217390 end:0x80217404

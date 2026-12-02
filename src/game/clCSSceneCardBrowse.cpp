@@ -233,12 +233,12 @@ void CardBrowse_DrawGrandPrixData(OptionMenu *self, int layer, float x, float y,
 void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, float y, float alpha);
 
 const char *Chara_GetName(int,int);
-void fn_8013C4A4(void *,float);
-void fn_8013C5FC(void *,float);
-void fn_8013C674(void *,float);
-void fn_8013C6EC(void *,float,float,float);
-void fn_8013C7B0(void *,float,float);
-void fn_8013C91C(void *);
+void clCSKartModel_SetAlpha(void *,float);
+void clCSKartModel_SetRotationY(void *,float);
+void clCSKartModel_SetRotationX(void *,float);
+void clCSKartModel_SetScale(void *,float,float,float);
+void clCSKartModel_SetViewOffset(void *,float,float);
+void clCSKartModel_Animate(void *);
 void PreviewModel_Queue(void *,int);
 void Draw2D_WTextF1Alpha(int,const void *,float,float,float,...);
 struct RankLog;
@@ -632,12 +632,12 @@ extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, 
     Draw2D_TextF0Alpha(layer, texture, 30.0f+x, tp.y=156.0f+y, alpha);
     texture = Chara_GetName(self->texture,-1);
     Draw2D_TextF1Alpha(layer, texture, 34.0f+x, nameY=184.0f+y, alpha);
-    fn_8013C7B0(self->preview,140.0f+x,370.0f+y);
-    fn_8013C5FC(self->preview,-0.13962634f);
-    fn_8013C674(self->preview,0.17453292f);
-    fn_8013C6EC(self->preview,0.018f,0.018f,0.018f);
-    fn_8013C4A4(self->preview,alpha);
-    fn_8013C91C(self->preview);
+    clCSKartModel_SetViewOffset(self->preview,140.0f+x,370.0f+y);
+    clCSKartModel_SetRotationY(self->preview,-0.13962634f);
+    clCSKartModel_SetRotationX(self->preview,0.17453292f);
+    clCSKartModel_SetScale(self->preview,0.018f,0.018f,0.018f);
+    clCSKartModel_SetAlpha(self->preview,alpha);
+    clCSKartModel_Animate(self->preview);
     PreviewModel_Queue(self->preview,layer);
     texture=GetTextureByIdAndLang(0x44,-1);
     imageX=268.0f+x;

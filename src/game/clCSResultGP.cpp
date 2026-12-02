@@ -75,12 +75,12 @@ void clCSResultGP::Update() {
                 this->e[i].count = 1;
                 this->e[i].obj = (VObj *)new HudModel(slot->kart, 1);
                 if (slot->active) {
-                    fn_8013C6EC(this->e[i].obj, 0.014f, 0.014f, 0.014f);
-                    fn_8013C534(this->e[i].obj, 1.0f, 1.0f, 1.0f, 1.0f);
+                    clCSKartModel_SetScale(this->e[i].obj, 0.014f, 0.014f, 0.014f);
+                    clCSKartModel_SetColor(this->e[i].obj, 1.0f, 1.0f, 1.0f, 1.0f);
                     this->highlight = i;
                 } else {
-                    fn_8013C6EC(this->e[i].obj, 0.007f, 0.007f, 0.007f);
-                    fn_8013C534(this->e[i].obj, 1.0f, 1.0f, 1.0f, 1.0f);
+                    clCSKartModel_SetScale(this->e[i].obj, 0.007f, 0.007f, 0.007f);
+                    clCSKartModel_SetColor(this->e[i].obj, 1.0f, 1.0f, 1.0f, 1.0f);
                 }
             }
         }
@@ -149,9 +149,9 @@ void clCSResultGP::Update() {
                         this->e[i].count++;
                         this->e[i].t = lbl_806D7CE8;
                         if (i == 0) {
-                            fn_8013CA70(this->e[i].obj);
+                            clCSKartModel_PlayWinAnim(this->e[i].obj);
                         } else {
-                            fn_8013CA04(this->e[i].obj);
+                            clCSKartModel_PlayPlacedAnim(this->e[i].obj);
                         }
                     }
                     break;
@@ -180,10 +180,10 @@ void clCSResultGP::Update() {
                     break;
                 }
                 }
-                fn_8013C7B0(this->e[i].obj, x, y);
-                fn_8013C5FC(this->e[i].obj, sx);
-                fn_8013C674(this->e[i].obj, sy);
-                fn_8013C91C(this->e[i].obj);
+                clCSKartModel_SetViewOffset(this->e[i].obj, x, y);
+                clCSKartModel_SetRotationY(this->e[i].obj, sx);
+                clCSKartModel_SetRotationX(this->e[i].obj, sy);
+                clCSKartModel_Animate(this->e[i].obj);
             }
         }
     }

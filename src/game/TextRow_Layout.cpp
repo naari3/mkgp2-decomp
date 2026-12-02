@@ -67,7 +67,7 @@ static inline float Advance(TextSprite *t, float gap) {
     return delta + t->spacing;
 }
 
-extern "C" void fn_8021713C(TextRow *row) {
+extern "C" void TextRow_Layout(TextRow *row) {
     float gap;
     float width = lbl_806DAEC0;
     float x = row->x;

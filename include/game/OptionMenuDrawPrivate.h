@@ -18,12 +18,12 @@ void Draw2D_TextF1ScaledAlpha(int,const char *,float,float,float,float,float,...
 void Draw2D_TextF0RGBA(int,const char *,float,float,float,float,float,float,...);
 void Draw2D_SpriteAlpha(int, float, float, float, int, int);
 void Draw2D_SpriteScaledAlpha(int, float, float, float, float, float, int, int);
-void fn_8013C7B0(void *,float,float);
-void fn_8013C5FC(void *,float);
-void fn_8013C674(void *,float);
-void fn_8013C6EC(void *,float,float,float);
-void fn_8013C4A4(void *,float);
-void fn_8013C91C(void *);
+void clCSKartModel_SetViewOffset(void *,float,float);
+void clCSKartModel_SetRotationY(void *,float);
+void clCSKartModel_SetRotationX(void *,float);
+void clCSKartModel_SetScale(void *,float,float,float);
+void clCSKartModel_SetAlpha(void *,float);
+void clCSKartModel_Animate(void *);
 void PreviewModel_Queue(void *,int);
 extern const float lbl_806D8394;
 extern const float lbl_806D8398;
