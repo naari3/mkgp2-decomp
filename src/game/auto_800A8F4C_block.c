@@ -80,10 +80,10 @@ typedef struct WarpZone {
 } WarpZone;
 
 typedef struct WarpDashMgr {
-    int unk0;            /* 0x00 */
+    int pad_0;            /* 0x00 */
     int zoneCount;       /* 0x04 */
     WarpZone *zones;     /* 0x08 */
-    int unkC;            /* 0x0C */
+    int pad_C;            /* 0x0C */
     int obbCount;        /* 0x10 */
     WarpZone *obbs;      /* 0x14 */
     unsigned char enabled; /* 0x18 */
@@ -253,7 +253,7 @@ extern "C" int WarpZone_FindContaining(WarpDashMgr *mgr, float x, float y, float
 #pragma cplusplus on
 /* C++ view of WarpDashMgr for new/delete (layout matches struct WarpDashMgr). */
 struct WarpZoneList {
-    int unk0;
+    int pad_0;
     int count;
     WarpZone *zones;
     ~WarpZoneList();

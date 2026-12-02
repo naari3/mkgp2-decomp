@@ -533,9 +533,9 @@ void fn_8014C53C(void);
  * units that have not been converted. */
 struct HRes {
     int resId;
-    int field4;
+    int pad_4;
     int mode;
-    int fieldC;
+    int pad_C;
     unsigned char flag;
     char pad11[3];
     float x;
@@ -543,7 +543,7 @@ struct HRes {
     float z;
     float width;
     float height;
-    float field28;
+    float pad_28;
     float scaleX;
     float scaleY;
     unsigned int colors[4];
@@ -992,9 +992,9 @@ extern "C" void fn_80147CE8(HudResSet *set) {
 
 struct ResCtrl {
     int resId;
-    int field4;
+    int pad_4;
     int mode;
-    int fieldc;
+    int pad_c;
     unsigned char flag;
     char pad11[3];
     float x;
@@ -1002,7 +1002,7 @@ struct ResCtrl {
     float z;
     float width;
     float height;
-    float field28;
+    float pad_28;
     float scaleX;
     float scaleY;
     unsigned int colors[4];

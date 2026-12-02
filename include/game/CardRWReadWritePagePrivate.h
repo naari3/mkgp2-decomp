@@ -18,7 +18,7 @@ struct ReadWritePage {
     CardCheckData cardData;
     void *text;
     void *data;
-    int field278;
+    int pad_278;
     ReadWriteTick tick;
     int field280;
     int error;

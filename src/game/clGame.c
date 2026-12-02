@@ -6077,12 +6077,12 @@ typedef struct CourseDir {
     void *modelTimer[4];        /* 0x20 */
     void *objectTable[4];       /* 0x30 */
     void *bgm[4];               /* 0x40 */
-    void *unk50[4];             /* 0x50 */
+    void *pad_50[4];             /* 0x50 */
     void *collision[4];         /* 0x60 */
 } CourseDir;
 
 typedef struct CourseData {
-    void *unk0;                 /* 0x000 */
+    void *pad_0;                 /* 0x000 */
     void *jointNames[4];        /* 0x004 */
     void *collisionBin[4];      /* 0x014 */
     CourseDir dir[2];           /* 0x024 */

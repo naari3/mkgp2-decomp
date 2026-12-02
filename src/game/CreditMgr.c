@@ -74,9 +74,9 @@ struct ResCtrl {
     ResCtrl();
     ~ResCtrl() {}
     int resId;
-    int field4;
+    int pad_4;
     int mode;
-    int fieldc;
+    int pad_c;
     unsigned char flag;
     unsigned char pad11[3];
     float x;

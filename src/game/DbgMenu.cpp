@@ -75,7 +75,7 @@ typedef struct PaletteSet {
 } PaletteSet;
 
 typedef struct PaletteEntry {
-    int unk0;
+    int pad_0;
     void *ci;
 } PaletteEntry;
 
@@ -146,9 +146,9 @@ typedef struct ResCtrl {
     ResCtrl();
     ~ResCtrl() {}
     int id;
-    int unk4;
+    int pad_4;
     int mode;
-    int unkC;
+    int pad_C;
     unsigned char flag10;
     unsigned char pad11[3];
     float x;

@@ -22,7 +22,7 @@ extern unsigned int g_itemIdToIndexTable[0x148];
 
 struct ItemDescriptor {
     unsigned int nameMsgId;
-    unsigned int field_4;
+    unsigned int pad_4;
     unsigned int field_8;
     unsigned int field_C;
 };

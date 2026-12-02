@@ -345,9 +345,9 @@ void fn_8019FF6C(Sprite *s, int a);
 }
 struct ResCtrl {
     int resId;
-    int field4;
+    int pad_4;
     int mode;
-    int fieldc;
+    int pad_c;
     unsigned char flag;
     char pad11[3];
     float x, y, z, width, height, field28, scaleX, scaleY;

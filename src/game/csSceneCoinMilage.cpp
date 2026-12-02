@@ -29,7 +29,7 @@ void operator delete(void *p) throw();
 /* Layout copies only real fields; opt in without changing older TUs. */
 struct ResCtrl {
     int resId;
-    int field4, mode, fieldc;
+    int field4, mode, pad_c;
     unsigned char flag;
     float x, y, z, width, height, field28, scaleX, scaleY;
     unsigned int colors[4];

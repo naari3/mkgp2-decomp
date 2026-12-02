@@ -9,7 +9,7 @@ C_REGION_BEGIN
  * ItemSelect_Init):
  *
  *   struct SlotEntry {   // 8 bytes
- *       int field_0;     // +0x0  (unread in helpers; written by AddSlotItem
+ *       int pad_0;     // +0x0  (unread in helpers; written by AddSlotItem
  *                        //         via next entry's "slot8")
  *       int itemId;      // +0x4  (compared / written)
  *   };
@@ -55,7 +55,7 @@ C_REGION_BEGIN
  */
 
 typedef struct SlotEntry {
-    int field_0;
+    int pad_0;
     int itemId;
 } SlotEntry;
 

@@ -10,7 +10,7 @@ struct LObjScene {
     LObjEntry** lights;
 };
 struct LObjDesc {
-    void* unk00;
+    void* pad_00;
     void* next;
 };
 #include "game/types/LObjList.h"

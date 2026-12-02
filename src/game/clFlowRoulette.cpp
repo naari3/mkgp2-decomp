@@ -31,7 +31,7 @@ struct SpriteAnimHandle {
     ~SpriteAnimHandle();
 };
 struct ResCtrl {
-    int resource, field4, field8, fieldC;
+    int resource, field4, field8, pad_C;
     unsigned char enabled, pad11[3];
     float x, y, z;
     unsigned char tail[0x38];

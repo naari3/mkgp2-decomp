@@ -11,18 +11,18 @@ struct CardRWTestPage {
     int blink;
     int timer;
     int next;
-    int field_14;
+    int pad_14;
     int cursor;
     char pad_1C[0x10];
-    int field_2C;
+    int pad_2C;
     char pad_30[8];
     int state;
     char pad_3C[0x234];
     void *text;
     void *data;
-    int field_278;
+    int pad_278;
     CardRWStepFn step;
-    int field_280;
+    int pad_280;
     int error;
 };
 #endif

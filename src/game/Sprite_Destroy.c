@@ -46,9 +46,9 @@
 
 /* The 0x30-byte sprite (game/types/Sprite.h) as this helper sees it. */
 typedef struct SpriteView {
-    int field00;
+    int pad_00;
     int style;
-    int field08;
+    int pad_08;
     float x, y;          /* 0x0C */
     float sx, sy;        /* 0x14 */
     char pad1C[0x24 - 0x1C];

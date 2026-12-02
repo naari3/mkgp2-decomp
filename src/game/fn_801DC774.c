@@ -1,6 +1,6 @@
 typedef struct PathSlot {
     float v[4];
-    int unk10;
+    int pad_10;
     int ids[3];
 } PathSlot;
 

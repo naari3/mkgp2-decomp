@@ -68,7 +68,7 @@ extern void dtor_800869D0();
 
 struct ResCtrl {
     int resId;
-    int field4, mode, fieldc;
+    int field4, mode, pad_c;
     unsigned char flag, pad11[3];
     float x, y, z, width, height, field28, scaleX, scaleY;
     unsigned int colors[4];

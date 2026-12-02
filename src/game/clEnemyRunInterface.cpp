@@ -1627,7 +1627,7 @@ typedef struct SpinState {
     unsigned char spinning;
     char pad_A6[6];
     float spinTime;
-    float unkB0;
+    float pad_B0;
     float vel[3];
     int hitTimer;
 } SpinState;
@@ -1906,7 +1906,7 @@ extern "C" {
 extern int fn_801DBA34(void *p);
 
 typedef struct Holder_801EC6CC {
-    int unk0;
+    int pad_0_;
     void *follower;
 } Holder_801EC6CC;
 
@@ -1927,7 +1927,7 @@ extern "C" {
 extern int fn_801DBA34(void *p);
 
 typedef struct Holder_801EC698 {
-    int unk0;
+    int pad_0_;
     void *follower;
 } Holder_801EC698;
 

@@ -15,7 +15,7 @@ struct SpriteObj {
 #include "game/singleton.h"
 
 struct clFlowFigure : clFlowProcess {
-    unsigned char unk4;
+    unsigned char pad_4;
     signed char peerCount;
     unsigned char phase;
     char pad_7;

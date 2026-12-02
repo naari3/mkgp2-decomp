@@ -18,7 +18,7 @@ struct ItemPickEntry {
 struct ItemEffectMgr;
 PMF_TYPE(ItemEffectMgrPoll, ItemEffectMgr, void, (int variant, ItemPickEntry *entry));
 struct ItemEffectMgr {
-    int field0;
+    int pad_0;
     int picked;
     void *owner;
     ItemEffectMgrPoll poll;

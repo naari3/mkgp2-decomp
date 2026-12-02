@@ -22,6 +22,6 @@ typedef struct PlayerDataReset {
     unsigned char variant, kartVariant, cupRank[3][8];
     unsigned char align1D2[2];
     int field1D4;
-    unsigned char field1D8, field1D9, field1DA, field1DB;
+    unsigned char field1D8, field1D9, field1DA, pad_1DB;
 } PlayerDataReset;
 #endif

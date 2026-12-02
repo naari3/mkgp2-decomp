@@ -14,7 +14,7 @@ struct HardwareInitPage {
     unsigned char pad34[0x23C];
     void *text;
     unsigned char pad274[8];
-    int field27C;
+    int pad_27C;
 };
 extern "C" {
 extern MenuItem CardRW_HardwareInit_Page_data_803FCD2C[];

@@ -12,7 +12,7 @@
 struct AnimObj {
     int x0;
     int layer;
-    int field8;
+    int pad_8;
     float x, y;
 };
 

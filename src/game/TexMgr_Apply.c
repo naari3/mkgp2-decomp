@@ -9,10 +9,10 @@
 extern void PreloadResource(void *res);
 
 typedef struct TexEntry {
-    void *unk0;
+    void *pad_0;
     void *resB;
     void *resA;
-    void *unkC;
+    void *pad_C;
 } TexEntry;
 
 typedef struct TexMgr {

@@ -16,7 +16,7 @@ struct clFlashViewer : clJobRunner {
     virtual ~clFlashViewer();
     int animation;
     int repeat;
-    int fieldC;
+    int pad_C;
     BrowserSprite *sprite;
 
     clFlashViewer() {

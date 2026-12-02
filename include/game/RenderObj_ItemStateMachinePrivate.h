@@ -63,8 +63,8 @@ struct RenderItemState {
     signed char face; /* +0x2A8 */
     signed char lastFace; /* +0x2A9 */
     char pad2aa[0x7];
-    unsigned char field2b1; /* +0x2B1 */
-    unsigned char field2b2; /* +0x2B2 */
+    unsigned char pad_2b1; /* +0x2B1 */
+    unsigned char pad_2b2; /* +0x2B2 */
     char pad2b3[0xD];
     int item; /* +0x2C0 */
     char pad2c4[0xC];
@@ -87,14 +87,14 @@ struct RenderItemState {
     Vec3f velocity; /* +0x338 */
     RenderVisibility * visibility; /* +0x344 */
     char pad348[0x14];
-    void * field35c; /* +0x35C */
+    void * pad_35c; /* +0x35C */
     RenderOverlay * overlay; /* +0x360 */
     char pad364[0x4];
     unsigned char freezeAnim; /* +0x368 */
     char pad369[0xB];
-    int field374; /* +0x374 */
+    int pad_374; /* +0x374 */
     void * field378; /* +0x378 */
     float idleFrameStep; /* +0x37C */
-    void * field380; /* +0x380 */
+    void * pad_380; /* +0x380 */
 };
 #endif

@@ -3,7 +3,7 @@ void *operator new(size_t size);
 void operator delete(void *p) throw();
 
 struct Sprite {
-    int field0;
+    int pad_0;
     int layer;
     char pad08[0x28];
     Sprite(int anim, int loop, int flags);

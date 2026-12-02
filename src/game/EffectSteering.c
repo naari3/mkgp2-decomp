@@ -93,7 +93,7 @@ struct clActionDelay : clAction {
     virtual void Step();
     ESCtor *owner;
     ESRing ring;
-    int field1C;
+    int pad_1C;
     clActionDelay(ESCtor*p,int n):owner(p),ring(n){}
 };
 
@@ -271,9 +271,9 @@ typedef struct EffectActionResetState {
     void *vtable;
     EffectSteeringResetState *owner;
     unsigned char pad8[8];
-    int field10;
-    int field14;
-    int field18;
+    int pad_10;
+    int pad_14;
+    int pad_18;
 } EffectActionResetState;
 
 struct EffectInputDelay {
@@ -573,8 +573,8 @@ typedef struct ActionSplitResetState {
     void *vtable;
     EffectSteeringResetState *owner;
     unsigned char pad8[4];
-    int fieldC;
-    int field10;
+    int pad_C;
+    int pad_10;
 } ActionSplitResetState;
 
 

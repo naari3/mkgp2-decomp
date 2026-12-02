@@ -64,9 +64,9 @@ struct EnemyRunState {
     int fieldC0,fieldC4,fieldC8;
     PhysicsCollisionVec push,collision;
     EnemyRunMatrix world;
-    int field124,field128;
+    int field124,pad_128;
     PhysicsCollisionVec vector12C;
-    unsigned char field138;
+    unsigned char pad_138;
     char reserved139[3];
     float scale,field140,field144;
     int field148,field14C,field150;

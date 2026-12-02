@@ -69,7 +69,7 @@ typedef struct ItemKart {
     unsigned char pad1D0[0x1DC - 0x1D0];
     float field1DC;
     float stunTime; /* 0x1E0 */
-    float field1E4;
+    float pad_1E4;
     unsigned char pad1E8[0x1F0 - 0x1E8];
     int field1F0;
     unsigned char pad1F4[0x204 - 0x1F4];
@@ -79,8 +79,8 @@ typedef struct ItemKart {
     int field218;
     unsigned char pad21C[0x290 - 0x21C];
     int counter290;
-    float field294;
-    unsigned char field298;
+    float pad_294;
+    unsigned char pad_298;
     unsigned char pad299[0x29C - 0x299];
     void *field29C;
     float timer2A0;

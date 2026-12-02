@@ -114,9 +114,9 @@ extern const f32 lbl_806D9C64;
 }
 
 struct Sprite {
-    int field_0x00; /* 0x00 */
-    int field_0x04; /* 0x04 */
-    int field_0x08; /* 0x08 */
+    int pad_00; /* 0x00 */
+    int pad_04; /* 0x04 */
+    int pad_08; /* 0x08 */
     f32 posX;       /* 0x0C */
     f32 posY;       /* 0x10 */
     f32 scaleX;     /* 0x14 */

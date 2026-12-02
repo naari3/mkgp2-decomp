@@ -8,8 +8,8 @@ extern int g_roundIndex;
 typedef struct KartChanceEntry {
     KartCond cond;
     float chance;
-    int unkC;
-    int unk10;
+    int pad_C;
+    int pad_10;
 } KartChanceEntry;
 
 extern int lbl_806CFEF8;

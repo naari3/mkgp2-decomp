@@ -1,6 +1,6 @@
 /* Per-course enemy tuning lookups (table indexed by cup, cc class and round). */
 typedef struct CourseTuning {
-    int unk0;
+    int pad_0;
     float f4;
     float f8;
     float fC;

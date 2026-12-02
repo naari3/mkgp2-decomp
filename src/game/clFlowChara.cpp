@@ -225,7 +225,7 @@ struct InputState {
     char _pad0[4];
     unsigned char field_0x04;
     char _pad5[0x14 - 0x5];
-    int field_0x14;
+    int pad_14;
     int field_0x18;
     int field_0x1c;
 };
