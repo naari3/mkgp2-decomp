@@ -241,29 +241,6 @@
     "Tornado_FlightTick",
     "TornadoItem_HoldTick"
   ],
-  "src/game/clCSResultGP.cpp": [
-    "fn_80149D58",
-    "fn_801493B0",
-    "fn_80149420",
-    "fn_801494A4",
-    "fn_80149A88",
-    "fn_80149B8C",
-    "fn_80149CD8",
-    "dtor_801419C8",
-    "fn_80141A24"
-  ],
-  "src/game/RaceHudResultTA.cpp": [
-    "fn_8014AD7C",
-    "fn_80149D90",
-    "fn_80149E44",
-    "fn_8014A890",
-    "fn_8014A8FC",
-    "fn_8014AA38",
-    "fn_8014AC48",
-    "dtor_801419C8",
-    "fn_80141A24",
-    "PrintClassNames__20clCSPartsAppearGhostFv"
-  ],
   "src/game/EffectSpeedAction_SpeedScale_Dtor.cpp": ["EffectSpeedAction_SpeedScale_Dtor", "EffectSpeedAction_MueScale_Dtor", "EffectSpeed_Init", "dtor_800656B8", "EffectSpeedAction_MueScale_Reset", "dtor_80065748", "EffectSpeedAction_SpeedScale_Reset", "dtor_8006528C", "MediaBoard_SendAndCheck", "EffectSpeed_TickTimer", "InterpolationStep", "EffectSpeed_ApplySpeedScale", "ActionMueScale_Process", "ActionSpeedScale_Process"],
   "src/game/RaceHud_80147470_tail.cpp": [
     "fn_801491DC",

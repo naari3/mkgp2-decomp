@@ -38,23 +38,7 @@ struct clCSResultGPEntry {
     VObj *obj;
 };
 
-class clCSResultGP : public clCTaskInterface {
-public:
-    int layer;
-    float t;
-    unsigned char on;
-    RecordCounter *f1C;
-    int f20;
-    VObj14 *f24;
-    int f28;
-    clCSResultGPEntry e[6];
-    int highlight;
-    clCSResultGP(int layer, int id);
-    virtual ~clCSResultGP();
-    virtual void Delete();
-    virtual void Update();
-    virtual void Draw();
-};
+#include "game/types/clCSResultGP.h"
 
 
 extern const float RaceHud_80147470_rodata_80362858[6] = {80.0f,176.0f,272.0f,368.0f,464.0f,560.0f};
@@ -255,9 +239,5 @@ extern "C" void fn_80149CD8(void) {
     }
     fn_8014196C();
     fn_80143DB0();
-}
-
-void clCSResultGP::Delete() {
-    delete this;
 }
 

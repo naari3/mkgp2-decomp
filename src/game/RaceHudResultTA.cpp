@@ -79,32 +79,7 @@ struct StrBox {
     StrBox(int a, int b, int c, int d, int e);
 };
 
-class clCSResultTA : public clCTaskInterface {
-public:
-    int layer;
-    float f14;
-    float f18;
-    float f1C;
-    int f20;
-    int rank;
-    unsigned char f28;
-    unsigned char f29;
-    float time;
-    float f30;
-    CountText *text;
-    StrGauge *gauge;
-    StrDigit *digits[9];
-    clCSPartsAppearGhost *f60;
-    int f64;
-    StrBox *box;
-    int f6C;
-    short f70[6];
-    clCSResultTA(int layer, int id);
-    virtual void Draw();
-    virtual ~clCSResultTA();
-    virtual void Delete();
-    virtual void Update();
-};
+#include "game/types/clCSResultTA.h"
 
 struct clCSPartsAppearGhost : clCSPartsMsgWindow {
     clCSPartsAppearGhost() : clCSPartsMsgWindow() {}
@@ -195,10 +170,6 @@ inline void clCSResultTA_DrawRank(clCSResultTA *self, float a) {
 
 
 
-
-void clCSResultTA::Delete() {
-    delete this;
-}
 
 void clCSPartsAppearGhost::m20() {
     Put(0x580, 0, 134.0f, lbl_806D7D68, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60);

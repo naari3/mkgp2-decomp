@@ -1,0 +1,35 @@
+#ifndef GAME_TYPES_CLCSRESULTTA_H
+#define GAME_TYPES_CLCSRESULTTA_H
+
+#include "game/types/RaceHud_support.h"
+#include "game/types/clResultTask.h"
+#include "game/types/clCSPartsMsgWindow.h"
+
+class clCSResultTA : public clCTaskInterface {
+public:
+    int layer;
+    float f14;
+    float f18;
+    float f1C;
+    int f20;
+    int rank;
+    unsigned char f28;
+    unsigned char f29;
+    float time;
+    float f30;
+    CountText *text;
+    StrGauge *gauge;
+    StrDigit *digits[9];
+    clCSPartsAppearGhost *f60;
+    int f64;
+    StrBox *box;
+    int f6C;
+    short f70[6];
+    clCSResultTA(int layer, int id);
+    virtual void Draw();
+    virtual ~clCSResultTA();
+    virtual void Delete() { delete this; }
+    virtual void Update();
+};
+
+#endif
