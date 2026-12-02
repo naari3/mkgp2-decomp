@@ -3553,8 +3553,11 @@ game/DrawEffect_KartDustRing_Update.c:
 	.text       start:0x800CAE78 end:0x800CC130
 	.data       start:0x8041A4D0 end:0x8041A4F4
 
-game/autodata/data_8041A4F8.c:
-	.data       start:0x8041A4F8 end:0x8041C990
+game/ItemModelTables.c:
+	.data       start:0x8041A4F8 end:0x8041C7E0
+
+game/autodata/data_8041C7E0.c:
+	.data       start:0x8041C7E0 end:0x8041C990
 
 game/DrawEffect_TrailDot_Spawn.c:
 	extab       start:0x8000AB78 end:0x8000AB80
