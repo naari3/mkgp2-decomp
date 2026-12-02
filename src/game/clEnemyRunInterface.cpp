@@ -77,11 +77,11 @@ public:
     float speed,smoothYaw,targetYaw,smoothPitch,targetPitch,yaw,roll,matrixYaw;
     unsigned char enabled;
     char reserved89[3];
-    float field8C,field90,field94,field98;
+    float angularVelocity,field90,field94,field98;
     unsigned char field9C,avoiding;
     char reserved9E[2];
     int cooldown;
-    unsigned char fieldA4,fieldA5;
+    unsigned char grounded,fieldA5;
     char reservedA6[2];
     PhysicsCollisionVec vectorA8,vectorB4;
     int fieldC0,fieldC4,fieldC8;
@@ -164,7 +164,7 @@ clEnemyRunInterface::clEnemyRunInterface(int owner,int driver,int kart,int pathI
     field9C=0;
     fieldA5=0;
     fieldC0=0;
-    fieldA4=1;
+    grounded=1;
     collision.set(0.0f,0.0f,0.0f);
     push.set(0.0f,0.0f,0.0f);
     vector12C.set(0.0f,0.0f,0.0f);
@@ -182,7 +182,7 @@ clEnemyRunInterface::clEnemyRunInterface(int owner,int driver,int kart,int pathI
     previous.x=position.x;
     previous.y=position.y;
     previous.z=position.z;
-    field8C=0.0f;
+    angularVelocity=0.0f;
     speed=0.0f;
     matrixYaw=lbl_806DA470*GetCourseStartYaw();
     yaw=matrixYaw;
@@ -1833,7 +1833,7 @@ void PhysicsState_SetSpeedImmediate(clEnemyRunInterface *self, float a, float b)
 }
 void PhysicsState_SetField90(clEnemyRunInterface *self, float v) { self->field90 = v; }
 void PhysicsState_SetField94(clEnemyRunInterface *self, float v) { self->field94 = v; }
-void PhysicsState_SetGrounded(clEnemyRunInterface *self, unsigned char v) { self->fieldA4 = v; }
+void PhysicsState_SetGrounded(clEnemyRunInterface *self, unsigned char v) { self->grounded = v; }
 void PhysicsState_SetPosition(clEnemyRunInterface *self, float *pos) {
     PhysicsCollisionVec *p = &self->position;
     p->x = pos[0];
@@ -1878,7 +1878,7 @@ float fn_801EC75C(clEnemyRunInterface *self) { return self->yaw; }
 float fn_801EC754(clEnemyRunInterface *self) { return self->yaw; }
 float fn_801EC74C(clEnemyRunInterface *self) { return self->matrixYaw; }
 void *PhysicsState_GetOrientMatrixPtr(clEnemyRunInterface *self) { return &self->world; }
-float PhysicsState_GetAngularVelocity(clEnemyRunInterface *self) { return self->field8C; }
+float PhysicsState_GetAngularVelocity(clEnemyRunInterface *self) { return self->angularVelocity; }
 float PhysicsState_GetSpeed(clEnemyRunInterface *self) { return self->speed; }
 }
 }
