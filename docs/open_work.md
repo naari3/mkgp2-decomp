@@ -385,6 +385,12 @@ Tried without result this round:
   the five natural staging-header forms, main.dol differs.
 - amcoin_nm2 `*(u8 *)&tmp.coinSetting`: `[tmp.coinSetting]`, `+`, `src[3]`,
   `(int)` / `(u32)` casts: all differ.
+- PCBCheck_ProcessLinks dead `base = 0`: no pragma with or without the
+  dead store, `base` initialised at its declaration, indexing the global
+  directly: all differ.
+- Scene_8015B70C integer table address: `&table[lbl_806D1594]`, through an
+  `index` local, `table + idx`, through a `models` pointer: all differ (the
+  table is defined in the unit already).
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
