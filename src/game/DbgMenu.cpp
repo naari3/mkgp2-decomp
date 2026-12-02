@@ -961,15 +961,12 @@ static inline void Particle_SetState(int h, char state)
     }
 }
 
-/* fakematch: the local copies fix register/load order. Natural code: walk state/e params directly. */
-static inline void Particle_UpdatePool(char *state_, Particle *e_)
+static inline void Particle_UpdatePool(void)
 {
-    Particle *e;
-    char *state;
     int i;
-    state = state_;
-    e = e_;
-    for (i = 0; i < 500; i++, state++, e++) {
+    for (i = 0; i < 500; i++) {
+        char *state = &DbgMenu_bss_80638068[i];
+        Particle *e = &DbgScene_bss_80618C68[i];
         if (*state) {
             e->done = AnimState_Step(e->anim);
             if (e->handle == 0 && e->id != -1) {
@@ -1816,7 +1813,7 @@ unsigned char clHidaka_test04::Update()
     h = Particle_Spawn(DbgMenu_data_8041C8A0);
     Particle_SetPos(h, Rand_RangeFloat(0.0f, 640.0f), Rand_RangeFloat(0.0f, 480.0f));
     Particle_SetState(h, 2);
-    Particle_UpdatePool(DbgMenu_bss_80638068, DbgScene_bss_80618C68);
+    Particle_UpdatePool();
     return 0;
 }
 
