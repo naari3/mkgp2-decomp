@@ -6,9 +6,7 @@
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern float AngleStepTowards_Shortest(float, float, float);
-extern float BuildOrientationFromYaw(float);
 extern void DrawEffect_ItemHitBurst_Spawn();
-extern unsigned char FinalLapCoinJump_CheckActiveForObject();
 extern void GabyouItem_BuildLocalTransformFromHandJoint(void *, int, float, float, float);
 extern short ItemAlias_HitRemapLookup();
 extern int ItemCollision_Check();
@@ -27,7 +25,6 @@ extern void Item_ComputeYawRelativeApproach();
 extern void Item_DecayVelocityScalar(void *, float);
 extern void Item_HomingScanAndSteer();
 extern void Item_InitLaunchFromKart(void *, void *, float, float);
-extern float *KartDriver_GetJointByIdx();
 extern void SoundMgr_PlaySE_Positional();
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, int, float);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();

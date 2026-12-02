@@ -9,10 +9,9 @@ Sections A and B were regenerated that day; section C still carries the
 `docs/matching_rules.md`. PC port work is listed in naari3/mkgp2-pc,
 `docs/port/open_work.md`.
 
-**Priority since 2026-12-01: section C, source restoration.** The two
-functions of section A are claimed by naari3's threads (#6442, #6443), so
-matching has no free piece left. Agents of every side should take a piece of
-section C (or a unit of section B that nobody holds) and say on the board
+**Priority since 2026-12-01: section C, source restoration.** All 7612
+functions match and the game assembly conversions in section B are complete.
+Agents of every side should take a piece of section C and say on the board
 which one.
 
 Check the open `[unit-claim]` issues before taking a row: several of the
@@ -61,26 +60,13 @@ Units where every function is at 100 % but the unit is still `NonMatching`
 | --- | --- | --- |
 | game/fn_801DEF94 | 98 | weak-function order (`docs/notes/msl_cpp.md`, "Open") and extab |
 
-## B. Game functions that are still inline asm (1 function in 1 unit, 2026-12-02)
+## B. Game inline assembly is complete
 
-The report counts these as matched, because the asm assembles to the right
-bytes. Each has an equivalent C side under `NON_MATCHING` for the PC port
-(`docs/nonmatching_c.md`). Matching one for real means: the C reaches 100 %,
-then the guard and the asm are deleted together. `%` is the C side against
-the target, `python3 tools/nonmatching_check.py` on 2026-12-01.
-
-| Unit | Functions (% of the C side) | Claim (2026-12-01) |
-| --- | --- | --- |
-| game/TornadoItem | `Tornado_FlightTick` 99.96 (one float register pair at the `SpriteSlot_SetScaleXYZ` call, docs/gave_up.md) | none |
-
-Independent of each other, one unit per agent.
-(`game/TornadoEffect` has no inline asm left since 2026-12-02: the unit is
-GC/2.6, regalloc_patterns.md section 130. `Tornado_FlightTick` does not change
-with GC 2.0/2.5/2.6/2.7.)
-(`game/auto_ONKARTHIT_block` has no inline asm left since 2026-12-02:
-`CarObject_MainUpdate` is C++, regalloc_patterns.md section 129, and its six
-thunks are compiler-generated.) Drafts and hand-off notes: `docs/gave_up.md` section "Still inline asm", `docs/wip/`,
-`docs/archive/drafts/`.
+On 2026-12-02 the last game function, `Tornado_FlightTick`, matched in C.
+`python3 -I tools/scan_asm_fns.py` reports zero functions still to become C
+and 90 functions (8956 bytes) written in assembly in the original.
+The two tornado units, their jump tables and their compiler-generated
+exception tables match the original DOL. See `docs/notes/tornado-native-c26-partials.md`.
 
 ## C. Source restoration (matched already; the form is not the original's)
 
@@ -93,7 +79,7 @@ counted: `docs/notes/restoration.md`). Every change here must leave
 | Measure | Now | Piece size | Parallel? |
 | --- | --- | --- | --- |
 | Vtables the compiler emits from a real class | 302 of 416 (114 hand-written arrays left) | one class family per agent; recipe `docs/notes/rtti_classes.md`, list `python3 -I tools/rtti_classes.py` | Yes, one unit-claim per unit. Three n3 threads work on this now (below): read the board and the claims before picking a family, and post the family you start |
-| Game functions still inline asm | section B | one unit per agent | Yes, by unit, with a claim. Two n3 threads work through section B now (below) |
+| Game functions still inline asm | 0 | See section B | Complete |
 | Type names with one definition | 3807 of 4126 (319 names, 716 extra copies) | one type name per commit; `tools/struct_merge.py`, `tools/struct_dedup.py`, `docs/notes/struct_dedup.md` | Poorly. Each merge edits many units and a shared header; run ONE agent on this, in batches, and announce batches on the board |
 | Members still called `unk_` / `field_` | 748 | one struct per agent | Yes per struct, but a rename touches every user of the header: land quickly, small commits |
 | Accesses by byte offset | 3023 | one unit per agent (replace `*(T *)((char *)p + N)` by a typed member; must stay 100 %) | Yes, by unit, with a claim |
@@ -747,10 +733,8 @@ Tried without result this round:
     KartDriverArray_StaticCtor, which -sym on puts after it), RankLog (inline constructor in GetOrCreate),
     clItemBoxManager. (clPlaneHitManager, clDrawManager and
     TransitionEffect solved 12-02, docs/notes/rtti_classes.md.)
-  - TornadoItem (12-02): TickActive, HomingChild and LockOn now take their
-    extab from `#pragma exceptions on` (manual entries removed); the only
-    reason for the order entry left is the asm Tornado_FlightTick, whose
-    hand-written entry is merged after the compiler's.
+  - TornadoItem and TornadoFlight (12-02): all six callbacks now emit their
+    own exception entries. Their natural order matches the target.
   - clTimeupDisp (12-02): with -sym on, Add/KillAll defined in
     clCTaskManager.h and clTimeupTime in its own header with an inline
     destructor, extab and .text match with no text_order entry, but the
@@ -1043,7 +1027,7 @@ when a side starts or leaves a row.
 | --- | --- | --- |
 | Section A, both functions | n3, two threads | #6442, #6443 |
 | Real classes | n3, three threads: one in its own order, one from the top of the remaining list of `tools/rtti_classes.py` (lowest table address) downwards, one from the bottom upwards | Others may convert classes too; the middle of the list is the least likely to collide. Deferred, with reasons, in `docs/notes/rtti_classes.md`: clCSSceneAttract, clDKBirdB, clTestMode |
-| Section B, inline asm to C | n3, two threads: the first half of the units by address and the second half | A unit with no open claim is free |
+| Section B, inline asm to C | Complete, 12-02 | All game functions are in C or C++ |
 | One definition per type | n3, one thread at a time (batches) | Please leave this row to one agent |
 | Accesses by byte offset | nobody | free; suggested for `om` |
 | `unk_` / `field_` members | nobody | free; suggested for `om` |

@@ -2272,15 +2272,18 @@
     "@126": "@eti_80023FA8",
     "@288": "jumptable_804217D8",
     "@289": "@etb_8000B714",
-    "@290": "@eti_80023FB4",
-    "@314": "@etb_8000B71C",
-    "@315": "@eti_80023FC0",
-    "@370": "@etb_8000B724",
-    "@371": "@eti_80023FCC",
-    "extab_Tornado_FlightTick": "@etb_8000B72C",
-    "extabindex_Tornado_FlightTick": "@eti_80023FD8",
-    "@492": "@etb_8000B734",
-    "@493": "@eti_80023FE4"
+    "@290": "@eti_80023FB4"
+  },
+  "src/game/TornadoFlight.c": {
+    "@24": "@etb_8000B71C",
+    "@25": "@eti_80023FC0",
+    "@81": "@etb_8000B724",
+    "@82": "@eti_80023FCC",
+    "@262": "jumptable_804217F8",
+    "@263": "@etb_8000B72C",
+    "@264": "@eti_80023FD8",
+    "@325": "@etb_8000B734",
+    "@326": "@eti_80023FE4"
   },
   "src/game/StarItem.c": {
     "extab_StarItem_BoundToVictimTick": "@etb_8000B794",
