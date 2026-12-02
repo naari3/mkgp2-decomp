@@ -22,26 +22,19 @@ struct SpawnVec {
     SpawnVec(float a, float b, float c) : x(a), y(b), z(c) {}
     ~SpawnVec() {}
 };
-DebrisResponder::DebrisResponder(DebrisVec position, DebrisVec direction)
+static inline void DebrisBurst_Start(DebrisBurst *b, const SpawnVec &pos, const DebrisVec &direction)
 {
     unsigned int i;
-    debris = new DebrisBurst;
-    SpawnVec pos(position.x, position.y, position.z);
-    unsigned char *cursor = reinterpret_cast<unsigned char *>(debris);
-    float dx, dy, dz, y, x, bx, by, bz;
+    float bz, by, bx, x, y, dz, dy, dx;
     dz = direction.z;
     dy = direction.y;
     dx = direction.x;
-    reinterpret_cast<DebrisBurst *>(cursor)->active = 1;
+    b->active = 1;
     bz = 1.5f * dz;
     by = 1.5f * dy;
     bx = 1.5f * dx;
-    /* fakematch (hand): GC/2.6 advances the address of the burst itself.
-     * particles[i] initializes a second base register four bytes later.
-     * Keep the cursor within the storage of the complete burst. */
-    for (i = 0; i < 15; ++i, cursor += sizeof(BoxParticle)) {
-        BoxParticle &p = *reinterpret_cast<BoxParticle *>(
-            cursor + offsetof(DebrisBurst, particles));
+    for (i = 0; i < 15; ++i) {
+        BoxParticle &p = b->particles[i];
         p.x = pos.x;
         p.y = pos.y;
         p.z = pos.z;
@@ -60,4 +53,10 @@ DebrisResponder::DebrisResponder(DebrisVec position, DebrisVec direction)
         p.spin = lbl_806D29E0 * HSD_Randf();
         p.age = lbl_806D29E4;
     }
+}
+DebrisResponder::DebrisResponder(DebrisVec position, DebrisVec direction)
+{
+    debris = new DebrisBurst;
+    SpawnVec pos(position.x, position.y, position.z);
+    DebrisBurst_Start(debris, pos, direction);
 }

@@ -1248,6 +1248,13 @@ Tried without result this round:
   address expressions are shared with `samples[index].x = x` in Advance
   (rule `unrolled-init-loop-shares-field-bases`). Worth checking wherever
   a marker says an address is "held across a call".
+  clItemBoxResponder_SpawnDebris byte cursor (LANDED, marker removed):
+  `DebrisBurst *b = debris; ... b->particles[i]` already gives the target's
+  single walking pointer; what was left was `mr rIV, rB` because the
+  coalescer refuses a copy from a named local (mwtrace `named`). With the
+  body in an inline taking the burst pointer the copy merges; the float
+  locals then need the reverse declaration order (they are temps there).
+  Rule `iv-base-pointer-must-be-inline-temp`.
   fn_80105CC4 `kind++; kind--`: only the order of `extsb r29` (kind) and
   `clrlwi r28` (sub) in the loop preheader differs without it. A
   `signed char` parameter is wrong (the target subtracts 3 from the raw
