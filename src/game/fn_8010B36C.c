@@ -1,10 +1,11 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_8010ACF0(ItemObject *self, unsigned char *ctx);
-extern void fn_8010A384(ItemObject *self, unsigned char *ctx);
-extern void fn_8010AA54(ItemObject *self, unsigned char *ctx);
+extern void fn_8010ACF0(ItemObject *self, ItemWorkCommon *sub);
+extern void fn_8010A384(ItemObject *self, ItemWorkCommon *sub);
+extern void fn_8010AA54(ItemObject *self, ItemWorkCommon *sub);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_AdvanceTetherToJoint13(ItemObject *self, void *a, float b, float c, float d);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
@@ -28,7 +29,7 @@ static inline void ItemObject_TickTimer(unsigned int *t)
 
 void fn_8010B36C(ItemObject *self)
 {
-    unsigned char *sub = self->work;
+    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Vec pos;
     Vec rot;
 
@@ -55,13 +56,13 @@ void fn_8010B36C(ItemObject *self)
             case 0:
                 GetSpawnPosition(&self->velocity, lbl_806D6788, lbl_806D6788, lbl_806D6788);
                 self->sprite.castShadow = 0;
-                *(float *)(sub + 0x14) = lbl_806D6788;
-                *(float *)(sub + 0x18) = self->scale;
+                sub->u14.tether = lbl_806D6788;
+                sub->u18.tetherScale = self->scale;
                 self->step++;
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, sub + 0x14, *(float *)(sub + 0x18), lbl_806D6794, lbl_806D6794)) {
+            if (Item_AdvanceTetherToJoint13(self, &sub->u14.tether, sub->u18.tetherScale, lbl_806D6794, lbl_806D6794)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -75,14 +76,14 @@ void fn_8010B36C(ItemObject *self)
             case 0:
                 GetSpawnPosition(&self->velocity, lbl_806D6788, lbl_806D6788, lbl_806D6788);
                 self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(sub + 0x34, &self->position, &self->hitBy->position);
-                *(unsigned int *)(sub + 0x4) = 30;
+                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+                sub->timers[0] = 30;
                 self->step++;
             case 1:
                 break;
             }
             Item_DecayVelocityScalar(self, lbl_806D678C);
-            if (Item_OrbitAnchorKart(self, sub + 0x34, *(unsigned int *)(sub + 0x4), lbl_806D6790, lbl_806D6790)) {
+            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], lbl_806D6790, lbl_806D6790)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -108,8 +109,8 @@ void fn_8010B36C(ItemObject *self)
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
-    ItemObject_TickTimer((unsigned int *)(sub + 0x4));
-    ItemObject_TickTimer((unsigned int *)(sub + 0x8));
-    ItemObject_TickTimer((unsigned int *)(sub + 0xC));
-    ItemObject_TickTimer((unsigned int *)(sub + 0x10));
+    ItemObject_TickTimer(&sub->timers[0]);
+    ItemObject_TickTimer(&sub->timers[1]);
+    ItemObject_TickTimer(&sub->timers[2]);
+    ItemObject_TickTimer(&sub->timers[3]);
 }

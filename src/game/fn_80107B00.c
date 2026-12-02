@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void ItemTracker_AcquireLock(ItemObject *self);
@@ -25,6 +26,7 @@ static inline void ItemObject_TickTimer(unsigned int *t)
 
 void fn_80107B00(ItemObject *self)
 {
+    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     unsigned char *e;
     Vec pos;
     int hit;
@@ -32,7 +34,7 @@ void fn_80107B00(ItemObject *self)
     switch (self->state) {
     case 0:
         self->scale = lbl_806D66E0;
-        *(unsigned int *)(self->work + 0x4) = 10;
+        w->timers[0] = 10;
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
         e = DrawEffect_SpawnDirect(Effect_DustBurst4_Update);
@@ -59,15 +61,15 @@ void fn_80107B00(ItemObject *self)
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (*(unsigned int *)(self->work + 0x4) == 0) {
+        if (w->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
             SpriteSlot_Container_Free(self);
             return;
         }
         break;
     }
-    ItemObject_TickTimer((unsigned int *)(self->work + 0x4));
-    ItemObject_TickTimer((unsigned int *)(self->work + 0x8));
-    ItemObject_TickTimer((unsigned int *)(self->work + 0xC));
-    ItemObject_TickTimer((unsigned int *)(self->work + 0x10));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }

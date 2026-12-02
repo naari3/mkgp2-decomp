@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void ItemTracker_AcquireLock(ItemObject *self);
@@ -37,10 +38,11 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
-#define EFFECT (*(unsigned char **)(self->work + 0x4C))
+#define EFFECT (w->fx)
 
 void fn_80107C74(ItemObject *self)
 {
+    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     Vec t;
     Vec d;
     Vec se;
@@ -51,7 +53,7 @@ void fn_80107C74(ItemObject *self)
     switch (self->state) {
     case 0:
         self->sprite.cls = 0x9B;
-        self->work[0x90] = 1;
+        w->active = 1;
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;
         self->sprite.castShadow = 1;
@@ -65,29 +67,29 @@ void fn_80107C74(ItemObject *self)
             *(int *)(EFFECT + 0x10) = self->kind;
             Vec3_Copy(EFFECT + 0x8C, &self->position);
         }
-        *(unsigned int *)(self->work + 0x4) = 900;
+        w->timers[0] = 900;
         ItemHitRegistry_AddEntry(self);
         Vec3_Scale(&self->velocity, &self->velocity, 0.2f);
-        if (self->kind == 0x67 && *(void **)(self->work + 0x98)) {
-            *(float *)(self->work + 0x14) = 0.0f;
-            Mtx44_GetTranslation_RowMajor(self->work + 0x34, KartDriver_GetKartRootMtx(*(void **)(self->work + 0x98)));
+        if (self->kind == 0x67 && w->driver) {
+            w->u14.f = 0.0f;
+            Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetKartRootMtx(w->driver));
         }
         se = self->position;
         SoundMgr_PlaySE_Positional(0xBC, &se, 0);
         self->state = 1;
         self->step = 0;
     case 1:
-        if (self->kind == 0x67 && *(void **)(self->work + 0x98)) {
-            *(float *)(self->work + 0x14) += 0.02f;
-            if (1.0f < *(float *)(self->work + 0x14)) {
-                *(float *)(self->work + 0x14) = 1.0f;
+        if (self->kind == 0x67 && w->driver) {
+            w->u14.f += 0.02f;
+            if (1.0f < w->u14.f) {
+                w->u14.f = 1.0f;
             }
-            if (*(float *)(self->work + 0x14) < 1.0f) {
-                Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(*(void **)(self->work + 0x98)));
-                Vec3_Subtract_DestFirst(&d, &t, self->work + 0x34);
-                Vec3_Scale(&d, &d, 1.0f - (float)sin(1.570796f * *(float *)(self->work + 0x14)));
+            if (w->u14.f < 1.0f) {
+                Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(w->driver));
+                Vec3_Subtract_DestFirst(&d, &t, &w->anchor);
+                Vec3_Scale(&d, &d, 1.0f - (float)sin(1.570796f * w->u14.f));
                 Vec3_Add_DestFirst(&self->position, &self->position, &d);
-                Vec3_Copy(self->work + 0x34, &t);
+                Vec3_Copy(&w->anchor, &t);
             }
         }
         Vec3_Scale(&self->velocity, &self->velocity, 0.8f);
@@ -102,21 +104,21 @@ void fn_80107C74(ItemObject *self)
         hit = ItemCollision_Check(self);
         switch (hit) {
         case 1:
-            fn_801B1D5C(*(void **)(self->work + 0x98), ItemTracker_GetTargetKart(self),
+            fn_801B1D5C(w->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
         case 2:
             if (hit == 2) {
-                fn_801B1660(*(void **)(self->work + 0x98), ItemTracker_GetTargetKart(self));
+                fn_801B1660(w->driver, ItemTracker_GetTargetKart(self));
             }
         case 3:
             if (hit == 3) {
-                fn_801B158C(*(void **)(self->work + 0x98), ItemTracker_GetTargetKart(self));
+                fn_801B158C(w->driver, ItemTracker_GetTargetKart(self));
             }
         case 4:
             if (hit == 1) {
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
-            *(void **)(self->work + 0x9C) = ItemTracker_GetTargetKart(self);
+            w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
@@ -151,7 +153,7 @@ void fn_80107C74(ItemObject *self)
             self->mode = 6;
             return;
         }
-        if (ItemHitRegistry_RemoveEntry(self, *(int *)(self->work + 0x4), 0)) {
+        if (ItemHitRegistry_RemoveEntry(self, (int)w->timers[0], 0)) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             EFFECT[0xC9] = 1;
@@ -168,12 +170,12 @@ void fn_80107C74(ItemObject *self)
             case 4:
             case 5:
                 Vec3_Copy(EFFECT + 0xA4, &self->velocity);
-                *(void **)(EFFECT + 0x11C) = *(void **)(self->work + 0x9C);
+                *(void **)(EFFECT + 0x11C) = w->target;
                 EFFECT[0xC9] = 1;
                 EFFECT = 0;
                 break;
             case 3:
-                *(void **)(EFFECT + 0x11C) = *(void **)(self->work + 0x9C);
+                *(void **)(EFFECT + 0x11C) = w->target;
                 EFFECT[0xC9] = 2;
                 EFFECT = 0;
                 self->sprite.alpha = 0.0f;
@@ -204,8 +206,8 @@ void fn_80107C74(ItemObject *self)
     if (EFFECT) {
         Vec3_Copy(EFFECT + 0x8C, &self->position);
     }
-    ItemObject_TickTimer((unsigned int *)(self->work + 0x4));
-    ItemObject_TickTimer((unsigned int *)(self->work + 0x8));
-    ItemObject_TickTimer((unsigned int *)(self->work + 0xC));
-    ItemObject_TickTimer((unsigned int *)(self->work + 0x10));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }

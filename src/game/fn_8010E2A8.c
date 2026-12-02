@@ -1,9 +1,10 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_8010DCAC(ItemObject *self, unsigned char *sub);
-extern void fn_8010DA90(ItemObject *self, unsigned char *sub);
+extern void fn_8010DCAC(ItemObject *self, ItemWorkCommon *sub);
+extern void fn_8010DA90(ItemObject *self, ItemWorkCommon *sub);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_AdvanceTetherToJoint13(ItemObject *self, void *a, float b, float c, float d);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
@@ -23,7 +24,7 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
-static inline void Item_TickFallFade(ItemObject *self, unsigned char *sub)
+static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec g1;
     Vec g2;
@@ -32,11 +33,11 @@ static inline void Item_TickFallFade(ItemObject *self, unsigned char *sub)
     switch (self->step) {
     case 0:
         g1 = self->position;
-        ItemObject_GetGroundTypeAt(&g1, (float *)(sub + 0x18), 0);
+        ItemObject_GetGroundTypeAt(&g1, &sub->u18.tetherScale, 0);
         if (self->mode != 5) {
-            *(unsigned int *)(sub + 0x4) = 10;
+            sub->timers[0] = 10;
         } else {
-            *(unsigned int *)(sub + 0x4) = 0;
+            sub->timers[0] = 0;
         }
         if (self->mode == 5) {
             self->velocity.y = 0.0f;
@@ -45,7 +46,7 @@ static inline void Item_TickFallFade(ItemObject *self, unsigned char *sub)
     case 1:
         break;
     }
-    if (*(unsigned int *)(sub + 0x4) == 0) {
+    if (sub->timers[0] == 0) {
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
@@ -59,15 +60,15 @@ static inline void Item_TickFallFade(ItemObject *self, unsigned char *sub)
     }
     g2 = self->position;
     if (ItemObject_GetGroundTypeAt(&g2, &gy, 0)) {
-        self->position.y = self->position.y + (gy - *(float *)(sub + 0x18));
-        *(float *)(sub + 0x18) = gy;
+        self->position.y = self->position.y + (gy - sub->u18.tetherScale);
+        sub->u18.tetherScale = gy;
     }
     Item_DecayVelocityScalar(self, 0.6f);
 }
 
 void fn_8010E2A8(ItemObject *self)
 {
-    unsigned char *sub = self->work;
+    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Vec pos;
     Vec rot;
 
@@ -91,13 +92,13 @@ void fn_8010E2A8(ItemObject *self)
             case 0:
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->sprite.castShadow = 0;
-                *(float *)(sub + 0x14) = 0.0f;
-                *(float *)(sub + 0x18) = self->scale;
+                sub->u14.tether = 0.0f;
+                sub->u18.tetherScale = self->scale;
                 self->step++;
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, sub + 0x14, *(float *)(sub + 0x18), 0.087266445f, 0.087266445f)) {
+            if (Item_AdvanceTetherToJoint13(self, &sub->u14.tether, sub->u18.tetherScale, 0.087266445f, 0.087266445f)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -111,14 +112,14 @@ void fn_8010E2A8(ItemObject *self)
             case 0:
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(sub + 0x34, &self->position, &self->hitBy->position);
-                *(unsigned int *)(sub + 0x4) = 30;
+                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+                sub->timers[0] = 30;
                 self->step++;
             case 1:
                 break;
             }
             Item_DecayVelocityScalar(self, 0.6f);
-            if (Item_OrbitAnchorKart(self, sub + 0x34, *(unsigned int *)(sub + 0x4), 0.26179934f, 0.26179934f)) {
+            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -144,8 +145,8 @@ void fn_8010E2A8(ItemObject *self)
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
-    ItemObject_TickTimer((unsigned int *)(sub + 0x4));
-    ItemObject_TickTimer((unsigned int *)(sub + 0x8));
-    ItemObject_TickTimer((unsigned int *)(sub + 0xC));
-    ItemObject_TickTimer((unsigned int *)(sub + 0x10));
+    ItemObject_TickTimer(&sub->timers[0]);
+    ItemObject_TickTimer(&sub->timers[1]);
+    ItemObject_TickTimer(&sub->timers[2]);
+    ItemObject_TickTimer(&sub->timers[3]);
 }

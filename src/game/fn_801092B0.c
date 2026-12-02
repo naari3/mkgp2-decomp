@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
@@ -22,7 +23,7 @@ extern const float lbl_806D6748;
 extern const float lbl_806D6750;
 extern const float lbl_806D674C;
 
-void fn_801092B0(ItemObject *self, unsigned char *ctx)
+void fn_801092B0(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec t;
     Vec dir;
@@ -30,14 +31,14 @@ void fn_801092B0(ItemObject *self, unsigned char *ctx)
 
     switch (self->step) {
     case 0:
-        Item_PrepareHitRebound(self, ctx + 0x40, ctx + 0x34, ctx + 0x8);
+        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[1]);
         self->step++;
     case 1:
-        dir = *(Vec *)(ctx + 0x34);
-        Vec3_AddNormalizedXZ(self, ctx + 0x40, &dir);
-        if (*(unsigned int *)(ctx + 0x8) == 0) {
-            if (ctx[1]) {
-                ItemHit_Dispatch(self, 0, 0, *(void **)(ctx + 0x9C));
+        dir = sub->anchor;
+        Vec3_AddNormalizedXZ(self, &sub->vel, &dir);
+        if (sub->timers[1] == 0) {
+            if (sub->directHit) {
+                ItemHit_Dispatch(self, 0, 0, sub->target);
             }
             pos = self->position;
             SoundMgr_PlaySE_Positional(0xCB, &pos, 0);
@@ -48,17 +49,17 @@ void fn_801092B0(ItemObject *self, unsigned char *ctx)
     case 2:
         switch (self->subStep) {
         case 0:
-            *(float *)(ctx + 0x38) = lbl_806D6754;
-            *(float *)(ctx + 0x34) *= lbl_806D6758;
-            *(float *)(ctx + 0x3C) *= lbl_806D6758;
-            *(unsigned int *)(ctx + 0x8) = 10;
+            sub->anchor.y = lbl_806D6754;
+            sub->anchor.x *= lbl_806D6758;
+            sub->anchor.z *= lbl_806D6758;
+            sub->timers[1] = 10;
             self->subStep++;
         case 1:
             break;
         }
-        *(float *)(ctx + 0x38) += lbl_806D675C;
-        Vec3_Add_DestFirst(ctx + 0x40, ctx + 0x40, ctx + 0x34);
-        if (*(unsigned int *)(ctx + 0x8) == 0) {
+        sub->anchor.y += lbl_806D675C;
+        Vec3_Add_DestFirst(&sub->vel, &sub->vel, &sub->anchor);
+        if (sub->timers[1] == 0) {
             self->sprite.alpha = self->sprite.alpha - lbl_806D6760;
             if (self->sprite.alpha < lbl_806D6748) {
                 self->sprite.animated = 0;
@@ -69,11 +70,11 @@ void fn_801092B0(ItemObject *self, unsigned char *ctx)
         }
         break;
     }
-    Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(*(void **)(ctx + 0x9C)));
-    Vec3_Add_DestFirst(&self->position, &t, ctx + 0x40);
+    Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
+    Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
     self->rotation.y = BuildOrientationFromYaw(lbl_806D6750 + self->rotation.y);
     Item_DecayVelocityScalar(self, lbl_806D674C);
-    if (FinalLapCoinJump_CheckActiveForObject(*(void **)(ctx + 0x9C))) {
+    if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;

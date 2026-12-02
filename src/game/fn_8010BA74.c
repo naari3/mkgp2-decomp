@@ -1,8 +1,9 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_8010B664(ItemObject *self, unsigned char *ctx);
+extern void fn_8010B664(ItemObject *self, ItemWorkCommon *sub);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void Item_PrepareHitRebound(ItemObject *self, void *pos, void *vel, void *timer);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *target);
@@ -31,7 +32,7 @@ static inline void ItemObject_TickTimer(unsigned int *t)
 
 void fn_8010BA74(ItemObject *self)
 {
-    unsigned char *sub = self->work;
+    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     float m[3][4];
     Vec pos;
     Vec rot;
@@ -57,29 +58,29 @@ void fn_8010BA74(ItemObject *self)
             switch (self->step) {
             case 0:
                 Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
-                Item_PrepareHitRebound(self, sub + 0x40, sub + 0x34, sub + 0x4);
+                Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
                 self->step++;
             case 1:
                 break;
             }
-            if (*(unsigned int *)(sub + 0x4) == 0) {
-                if (sub[0] != 0) {
-                    ItemHit_Dispatch(self, 0, &self->position, *(void **)(sub + 0x9C));
+            if (sub->timers[0] == 0) {
+                if (sub->u00.directHit != 0) {
+                    ItemHit_Dispatch(self, 0, &self->position, sub->target);
                 }
                 o = ItemObject_SpawnWithAlias(0x64, 0xFF);
                 if (o) {
                     Vec3_Copy(o + 0xA0, &self->position);
-                    *(int *)(o + 0x180) = *(int *)(sub + 0x94);
-                    *(int *)(o + 0x184) = *(int *)(sub + 0x98);
+                    *(int *)(o + 0x180) = (int)sub->owner;
+                    *(int *)(o + 0x184) = (int)sub->driver;
                 }
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
             } else {
-                hitVel = *(Vec *)(sub + 0x34);
-                Vec3_AddNormalizedXZ(self, sub + 0x40, &hitVel);
-                Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(*(void **)(sub + 0x9C)));
-                Vec3_Add_DestFirst(&self->position, &kartPos, sub + 0x40);
+                hitVel = sub->anchor;
+                Vec3_AddNormalizedXZ(self, &sub->vel, &hitVel);
+                Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
+                Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
             }
             break;
         case 3:
@@ -87,13 +88,13 @@ void fn_8010BA74(ItemObject *self)
             case 0:
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->sprite.castShadow = 0;
-                *(float *)(sub + 0x14) = 0.0f;
-                *(float *)(sub + 0x18) = self->scale;
+                sub->u14.tether = 0.0f;
+                sub->u18.tetherScale = self->scale;
                 self->step++;
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, sub + 0x14, *(float *)(sub + 0x18), 0.087266445f, 0.087266445f)) {
+            if (Item_AdvanceTetherToJoint13(self, &sub->u14.tether, sub->u18.tetherScale, 0.087266445f, 0.087266445f)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -103,8 +104,8 @@ void fn_8010BA74(ItemObject *self)
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
             if (o) {
                 Vec3_Copy(o + 0xA0, &self->position);
-                *(int *)(o + 0x180) = *(int *)(sub + 0x94);
-                *(int *)(o + 0x184) = *(int *)(sub + 0x98);
+                *(int *)(o + 0x180) = (int)sub->owner;
+                *(int *)(o + 0x184) = (int)sub->driver;
             }
             self->sprite.animated = 0;
             self->state = 3;
@@ -114,8 +115,8 @@ void fn_8010BA74(ItemObject *self)
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
             if (o) {
                 Vec3_Copy(o + 0xA0, &self->position);
-                *(int *)(o + 0x180) = *(int *)(sub + 0x94);
-                *(int *)(o + 0x184) = *(int *)(sub + 0x98);
+                *(int *)(o + 0x180) = (int)sub->owner;
+                *(int *)(o + 0x184) = (int)sub->driver;
             }
             self->sprite.animated = 0;
             self->state = 3;
@@ -124,12 +125,12 @@ void fn_8010BA74(ItemObject *self)
         case 9:
             switch (self->step) {
             case 0:
-                *(unsigned int *)(sub + 0x4) = 10;
+                sub->timers[0] = 10;
                 self->step++;
             case 1:
                 break;
             }
-            if (*(unsigned int *)(sub + 0x4) == 0) {
+            if (sub->timers[0] == 0) {
                 self->sprite.alpha = self->sprite.alpha - 0.05f;
                 if (self->sprite.alpha < 0.0f) {
                     self->sprite.animated = 0;
@@ -141,8 +142,8 @@ void fn_8010BA74(ItemObject *self)
         }
         break;
     case 3:
-        DrawEffect_Free(*(void **)(sub + 0x4C));
-        *(void **)(sub + 0x4C) = 0;
+        DrawEffect_Free(sub->fx);
+        sub->fx = 0;
         SpriteSlot_Container_Free(self);
         return;
     }
@@ -152,9 +153,9 @@ void fn_8010BA74(ItemObject *self)
     SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
     SpriteSlot_TickAnim(&self->sprite);
     JointByName_GetLocalMatrix4x3(m, &self->sprite, lbl_80331680);
-    VfxEffect_UpdateChildSpinMatrix_Helper(*(void **)(sub + 0x4C), m);
-    ItemObject_TickTimer((unsigned int *)(sub + 0x4));
-    ItemObject_TickTimer((unsigned int *)(sub + 0x8));
-    ItemObject_TickTimer((unsigned int *)(sub + 0xC));
-    ItemObject_TickTimer((unsigned int *)(sub + 0x10));
+    VfxEffect_UpdateChildSpinMatrix_Helper(sub->fx, m);
+    ItemObject_TickTimer(&sub->timers[0]);
+    ItemObject_TickTimer(&sub->timers[1]);
+    ItemObject_TickTimer(&sub->timers[2]);
+    ItemObject_TickTimer(&sub->timers[3]);
 }

@@ -1,4 +1,6 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
+#include "game/ItemEffectBusPrivate.h"
 #include "game/types/Vec.h"
 
 extern void GetSpawnPosition(void *out, float x, float y, float z);
@@ -23,7 +25,7 @@ extern float lbl_806D6C4C;
 extern float lbl_806D6C28;
 extern float lbl_806D6C50;
 
-void fn_80119F80(ItemObject *self, unsigned char *ctx)
+void fn_80119F80(ItemObject *self, ItemWorkCommon *sub)
 {
     float m[16];
     Vec v;
@@ -32,25 +34,25 @@ void fn_80119F80(ItemObject *self, unsigned char *ctx)
     switch (self->step) {
     case 0:
         GetSpawnPosition(&self->velocity, lbl_806D6C38, lbl_806D6C38, lbl_806D6C38);
-        *(float *)(ctx + 0x14) = lbl_806D6C38;
-        *(unsigned int *)(ctx + 0x4) = 600;
-        *(unsigned int *)(ctx + 0x8) = 3;
-        *(unsigned int *)(ctx + 0xC) = 60;
+        sub->u14.f = lbl_806D6C38;
+        sub->timers[0] = 600;
+        sub->timers[1] = 3;
+        sub->timers[2] = 60;
         self->step++;
     case 1:
         break;
     }
-    if (*(unsigned int *)(ctx + 0x8) == 0) {
-        if (*(unsigned long long *)(*(unsigned char **)(*(unsigned char **)(ctx + 0x9C) + 0x304) + 0x10) & 0x10000ULL) {
-            *(unsigned int *)(ctx + 0x4) = 0;
+    if (sub->timers[1] == 0) {
+        if (sub->target->itemBus->mask & 0x10000ULL) {
+            sub->timers[0] = 0;
         }
     }
-    if (*(unsigned int *)(ctx + 0xC) == 0) {
-        if (!(*(unsigned long long *)(*(unsigned char **)(*(unsigned char **)(ctx + 0x9C) + 0x304) + 0x10) & 0x20000000000000ULL)) {
-            *(unsigned int *)(ctx + 0x4) = 0;
+    if (sub->timers[2] == 0) {
+        if (!(sub->target->itemBus->mask & 0x20000000000000ULL)) {
+            sub->timers[0] = 0;
         }
     }
-    if (*(unsigned int *)(ctx + 0x4) == 0) {
+    if (sub->timers[0] == 0) {
         self->sprite.alpha = self->sprite.alpha - lbl_806D6C34;
         if (self->sprite.alpha < lbl_806D6C38) {
             self->sprite.animated = 0;
@@ -59,12 +61,12 @@ void fn_80119F80(ItemObject *self, unsigned char *ctx)
             return;
         }
     }
-    *(float *)(ctx + 0x14) = BuildOrientationFromYaw(lbl_806D6C48 + *(float *)(ctx + 0x14));
-    v.x = lbl_806D6C4C * (float)cos(*(float *)(ctx + 0x14));
-    t = sin(lbl_806D6C28 * *(float *)(ctx + 0x14));
+    sub->u14.f = BuildOrientationFromYaw(lbl_806D6C48 + sub->u14.f);
+    v.x = lbl_806D6C4C * (float)cos(sub->u14.f);
+    t = sin(lbl_806D6C28 * sub->u14.f);
     v.y = lbl_806D6C50 * t + lbl_806D6C50;
-    v.z = lbl_806D6C4C * (float)sin(*(float *)(ctx + 0x14));
-    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(*(void **)(ctx + 0x9C)));
+    v.z = lbl_806D6C4C * (float)sin(sub->u14.f);
+    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
     Mtx44_TransformVec3(&self->position, m, v);
     Item_DecayVelocityScalar(self, lbl_806D6C28);
 }

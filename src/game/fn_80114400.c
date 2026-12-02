@@ -1,8 +1,9 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_80113F30(ItemObject *self, unsigned char *sub);
+extern void fn_80113F30(ItemObject *self, ItemWorkCommon *sub);
 extern unsigned char *DrawEffect_SpawnDirect(void *fn);
 extern void Effect_DustScatter_Update(void);
 extern void Effect_HitFlash_Update(void);
@@ -31,7 +32,7 @@ static inline void ItemObject_TickTimer(unsigned int *t)
 
 void fn_80114400(ItemObject *self)
 {
-    unsigned char *sub = self->work;
+    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Vec pos;
     Vec rot;
     Vec gpos;
@@ -60,7 +61,7 @@ void fn_80114400(ItemObject *self)
                     GetSpawnPosition(e + 0xA4, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
                     Vec2_RotateX(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
                     Vec2_RotateY(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-                    *(int *)(e + 0x11C) = *(int *)(sub + 0x9C);
+                    *(int *)(e + 0x11C) = (int)sub->target;
                 }
             }
             self->sprite.animated = 0;
@@ -77,7 +78,7 @@ void fn_80114400(ItemObject *self)
                     GetSpawnPosition(e + 0xA4, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
                     Vec2_RotateX(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
                     Vec2_RotateY(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-                    *(int *)(e + 0x11C) = *(int *)(sub + 0x9C);
+                    *(int *)(e + 0x11C) = (int)sub->target;
                 }
             }
             self->sprite.animated = 0;
@@ -98,15 +99,15 @@ void fn_80114400(ItemObject *self)
                 }
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(sub + 0x34, &self->position, &self->hitBy->position);
-                *(unsigned int *)(sub + 0x4) = 30;
+                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+                sub->timers[0] = 30;
                 self->step++;
             }
             case 1:
                 break;
             }
             Item_DecayVelocityScalar(self, 3.0f);
-            if (Item_OrbitAnchorKart(self, sub + 0x34, *(unsigned int *)(sub + 0x4), 0.5235987f, 0.26179934f)) {
+            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.5235987f, 0.26179934f)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -139,12 +140,12 @@ void fn_80114400(ItemObject *self)
             switch (self->step) {
             case 0:
                 gpos = self->position;
-                ItemObject_GetGroundTypeAt(&gpos, (float *)(sub + 0x14), 0);
-                *(float *)(sub + 0x14) = self->position.y - *(float *)(sub + 0x14);
+                ItemObject_GetGroundTypeAt(&gpos, &sub->u14.groundY, 0);
+                sub->u14.groundY = self->position.y - sub->u14.groundY;
                 self->step++;
             case 1:
                 Item_DecayVelocityScalar(self, 3.0f);
-                Item_AdvanceProjectileSimple(self, sub + 0x14, 15.0f, 1.0f);
+                Item_AdvanceProjectileSimple(self, &sub->u14.groundY, 15.0f, 1.0f);
                 self->sprite.alpha = self->sprite.alpha - 0.1f;
                 if (self->sprite.alpha < 0.0f) {
                     self->sprite.animated = 0;
@@ -164,8 +165,8 @@ void fn_80114400(ItemObject *self)
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
-    ItemObject_TickTimer((unsigned int *)(sub + 0x4));
-    ItemObject_TickTimer((unsigned int *)(sub + 0x8));
-    ItemObject_TickTimer((unsigned int *)(sub + 0xC));
-    ItemObject_TickTimer((unsigned int *)(sub + 0x10));
+    ItemObject_TickTimer(&sub->timers[0]);
+    ItemObject_TickTimer(&sub->timers[1]);
+    ItemObject_TickTimer(&sub->timers[2]);
+    ItemObject_TickTimer(&sub->timers[3]);
 }

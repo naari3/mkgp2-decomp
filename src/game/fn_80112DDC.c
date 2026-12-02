@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 typedef struct SparkOffsets {
@@ -49,7 +50,7 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 extern void Vec3_Add_DestFirst(Vec *dst, void *a, void *b);
-extern void fn_80112BE4(ItemObject *self, unsigned char *ctx);
+extern void fn_80112BE4(ItemObject *self, ItemWorkCommon *sub);
 extern unsigned int lbl_806CF3E8;
 extern float lbl_806CF3EC;
 extern float lbl_806CF3F0;
@@ -57,25 +58,25 @@ extern const float lbl_806D69A8;
 extern const float lbl_806D69BC;
 extern SparkOffsets lbl_80421DA0;
 
-static inline void HeldTick(ItemObject *self, unsigned char *ctx, SparkOffsets *offsets)
+static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets *offsets)
 {
     Item_RenderHandheldByCharacter(self, offsets->hand, offsets->handRot, 1, lbl_806CF3EC);
-    switch ((signed char)ctx[0xA0]) {
+    switch (sub->launch) {
     case 1:
-        ctx[0xA0] = 0;
+        sub->launch = 0;
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
         self->sprite.alpha = lbl_806D69BC;
-        if (*(void **)(ctx + 0x98)) {
+        if (sub->driver) {
             float m[16];
-            Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(*(void **)(ctx + 0x98)));
+            Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
             Mtx44_Inverse_GaussJordan(m, m);
-            Mtx44_TransformVec3(ctx + 0x34, m, self->position);
+            Mtx44_TransformVec3(&sub->anchor, m, self->position);
         }
         self->state = 2;
         self->step = 0;
         break;
     case 2:
-        ctx[0xA0] = 0;
+        sub->launch = 0;
         self->state = 3;
         self->step = 0;
         break;
@@ -85,47 +86,47 @@ static inline void HeldTick(ItemObject *self, unsigned char *ctx, SparkOffsets *
 void fn_80112DDC(ItemObject *self)
 {
     SparkOffsets *offsets = &lbl_80421DA0;
-    unsigned char *ctx = self->work;
+    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
     case 0:
         SpriteSlot_InitNonLoop(&self->sprite, lbl_806CF3E8);
         self->sprite.alpha = lbl_806D69A8;
-        *(unsigned char **)(ctx + 0x4C) = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
+        sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->state = 1;
         self->step = 0;
     case 1:
-        HeldTick(self, ctx, offsets);
+        HeldTick(self, sub, offsets);
         break;
     case 2:
-        fn_80112BE4(self, ctx);
+        fn_80112BE4(self, sub);
         break;
     case 3:
-        if (*(unsigned char **)(ctx + 0x4C)) {
-            (*(unsigned char **)(ctx + 0x4C))[0xC9] = 1;
+        if (sub->fx) {
+            (sub->fx)[0xC9] = 1;
         }
-        *(unsigned char **)(ctx + 0x4C) = 0;
+        sub->fx = 0;
         SpriteSlot_Container_Free(self);
         return;
     }
-    if (FinalLapCoinJump_CheckActiveForObject(*(void **)(ctx + 0x98))) {
+    if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
     }
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    if (*(unsigned char **)(ctx + 0x4C)) {
+    if (sub->fx) {
         Vec pos;
         Vec3_Add_DestFirst(&pos, &self->position, &offsets->spark);
         if (self->sprite.animated) {
-            Effect_SparkSpray_PlaceChildren(*(unsigned char **)(ctx + 0x4C), pos, self->scale * lbl_806CF3F0, self->sprite.alpha);
+            Effect_SparkSpray_PlaceChildren(sub->fx, pos, self->scale * lbl_806CF3F0, self->sprite.alpha);
         } else {
-            Effect_SparkSpray_PlaceChildren(*(unsigned char **)(ctx + 0x4C), pos, self->scale * lbl_806CF3F0, lbl_806D69A8);
+            Effect_SparkSpray_PlaceChildren(sub->fx, pos, self->scale * lbl_806CF3F0, lbl_806D69A8);
         }
     }
-    if (*(unsigned int *)(ctx + 0x4)) (*(unsigned int *)(ctx + 0x4))--;
-    if (*(unsigned int *)(ctx + 0x8)) (*(unsigned int *)(ctx + 0x8))--;
-    if (*(unsigned int *)(ctx + 0xC)) (*(unsigned int *)(ctx + 0xC))--;
-    if (*(unsigned int *)(ctx + 0x10)) (*(unsigned int *)(ctx + 0x10))--;
+    if (sub->timers[0]) (sub->timers[0])--;
+    if (sub->timers[1]) (sub->timers[1])--;
+    if (sub->timers[2]) (sub->timers[2])--;
+    if (sub->timers[3]) (sub->timers[3])--;
 }

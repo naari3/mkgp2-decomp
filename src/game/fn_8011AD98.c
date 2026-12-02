@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void GetSpawnPosition(void *out, float x, float y, float z);
@@ -56,14 +57,14 @@ static inline void PlaySE(ItemObject *self)
     SoundMgr_PlaySE_Positional(0x87, &sePos, 0);
 }
 
-static inline void ApplyKartTransform(ItemObject *self, unsigned char *sub)
+static inline void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub)
 {
     float m2[4][4];
-    Mtx_TransposeToMtx44(m2, KartDriver_GetKartRootMtx(*(void **)(sub + 0x9C)));
-    Mtx44_TransformVec3(&self->position, m2, *(Vec *)(sub + 0x34));
+    Mtx_TransposeToMtx44(m2, KartDriver_GetKartRootMtx(sub->target));
+    Mtx44_TransformVec3(&self->position, m2, sub->anchor);
 }
 
-void fn_8011AD98(ItemObject *self, unsigned char *sub)
+void fn_8011AD98(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec tgt = lbl_80332508;
     float m[4][4];
@@ -78,44 +79,44 @@ void fn_8011AD98(ItemObject *self, unsigned char *sub)
     switch (self->step) {
     case 0:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        *(float *)(sub + 0x14) = 0.0f;
-        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(*(void **)(sub + 0x9C)));
+        sub->u14.f = 0.0f;
+        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
         Mtx44_Inverse_GaussJordan(m, m);
-        Mtx44_TransformVec3(sub + 0x34, m, self->position);
+        Mtx44_TransformVec3(&sub->anchor, m, self->position);
         self->step++;
     case 1:
-        *(float *)(sub + 0x14) += 0.1f;
-        l1 = Item_sqrtf(*(float *)(sub + 0x34) * *(float *)(sub + 0x34) + *(float *)(sub + 0x3C) * *(float *)(sub + 0x3C));
+        sub->u14.f += 0.1f;
+        l1 = Item_sqrtf(sub->anchor.x * sub->anchor.x + sub->anchor.z * sub->anchor.z);
         l2 = Item_sqrtf(tgt.x * tgt.x + tgt.z * tgt.z);
-        s = l2 * *(float *)(sub + 0x14) + l1 * (1.0f - *(float *)(sub + 0x14));
-        *(float *)(sub + 0x34) = s * (*(float *)(sub + 0x34) / l1);
-        *(float *)(sub + 0x3C) = s * (*(float *)(sub + 0x3C) / l1);
-        yaw = Vec3_ToYaw(sub + 0x34);
+        s = l2 * sub->u14.f + l1 * (1.0f - sub->u14.f);
+        sub->anchor.x = s * (sub->anchor.x / l1);
+        sub->anchor.z = s * (sub->anchor.z / l1);
+        yaw = Vec3_ToYaw(&sub->anchor);
         yaw2 = Vec3_ToYaw(&tgt);
-        Vec2_RotateY(sub + 0x34, sub + 0x34,
-                     (yaw2 * *(float *)(sub + 0x14) + yaw * (1.0f - *(float *)(sub + 0x14))) - yaw);
-        *(float *)(sub + 0x38) = tgt.y * *(float *)(sub + 0x14) + *(float *)(sub + 0x38) * (1.0f - *(float *)(sub + 0x14));
-        if (1.0f < *(float *)(sub + 0x14)) {
-            *(float *)(sub + 0x14) = 1.0f;
-            Vec3_Copy(sub + 0x34, &tgt);
-            *(unsigned int *)(sub + 0x4) = 20;
+        Vec2_RotateY(&sub->anchor, &sub->anchor,
+                     (yaw2 * sub->u14.f + yaw * (1.0f - sub->u14.f)) - yaw);
+        sub->anchor.y = tgt.y * sub->u14.f + sub->anchor.y * (1.0f - sub->u14.f);
+        if (1.0f < sub->u14.f) {
+            sub->u14.f = 1.0f;
+            Vec3_Copy(&sub->anchor, &tgt);
+            sub->timers[0] = 20;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 9, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 5.0f);
             self->step++;
         }
         break;
     case 2:
-        if (*(unsigned int *)(sub + 0x4) == 0) {
-            *(unsigned int *)(sub + 0x4) = 5;
+        if (sub->timers[0] == 0) {
+            sub->timers[0] = 5;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
             self->step++;
         }
         break;
     case 3:
-        *(float *)(sub + 0x3C) = *(float *)(sub + 0x3C) - 2.0f;
-        *(float *)(sub + 0x38) = *(float *)(sub + 0x38) - 1.0f;
-        if (*(unsigned int *)(sub + 0x4) == 0) {
-            ItemHit_Dispatch(self, 0, &self->position, *(void **)(sub + 0x9C));
+        sub->anchor.z = sub->anchor.z - 2.0f;
+        sub->anchor.y = sub->anchor.y - 1.0f;
+        if (sub->timers[0] == 0) {
+            ItemHit_Dispatch(self, 0, &self->position, sub->target);
             for (i = 0; i < 6; i++) {
                 e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
                 if (e) {
@@ -126,7 +127,7 @@ void fn_8011AD98(ItemObject *self, unsigned char *sub)
                     e[0x190] = 1;
                     e[0x191] = 2;
                     e[0x192] = 1;
-                    *(int *)(e + 0x11C) = *(int *)(sub + 0x9C);
+                    *(int *)(e + 0x11C) = (int)sub->target;
                     GetSpawnPosition(e + 0x120, 1.0f, 1.0f, 1.0f);
                     e[0x193] = 1;
                 }
@@ -139,7 +140,7 @@ void fn_8011AD98(ItemObject *self, unsigned char *sub)
         }
         break;
     }
-    if (FinalLapCoinJump_CheckActiveForObject(*(void **)(sub + 0x9C))) {
+    if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;

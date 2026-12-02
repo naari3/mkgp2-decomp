@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
@@ -36,6 +37,7 @@ extern float lbl_806CF43C;
 
 void fn_801172D8(ItemObject *self)
 {
+    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     float m[16];
     Vec pos;
 
@@ -44,34 +46,34 @@ void fn_801172D8(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, (unsigned char)lbl_806CF428);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->sprite.alpha = lbl_806D6B30;
-        *(unsigned char **)(self->work + 0x4C) = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
+        w->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
         self->state = 1;
     case 1:
         break;
     }
     GabyouItem_BuildLocalTransformFromHandJoint(self, 1, lbl_806CF42C, lbl_806CF430, lbl_806CF434);
-    if (FinalLapCoinJump_CheckActiveForObject(*(void **)(self->work + 0x98))) {
+    if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
     }
-    if (*(unsigned char **)(self->work + 0x4C)) {
+    if (w->fx) {
         GetSpawnPosition(&pos, lbl_806D6B30, lbl_806CF438, lbl_806D6B30);
         Mtx_TransposeToMtx44(m, self->sprite.matrix);
         Mtx44_TransformVec3(&pos, m, pos);
         if (self->sprite.animated) {
-            Effect_BuildYawPitchScaleMtx_48(*(unsigned char **)(self->work + 0x4C), pos,
+            Effect_BuildYawPitchScaleMtx_48(w->fx, pos,
                 self->scale * lbl_806CF43C, self->sprite.alpha);
         } else {
-            Effect_BuildYawPitchScaleMtx_48(*(unsigned char **)(self->work + 0x4C), pos,
+            Effect_BuildYawPitchScaleMtx_48(w->fx, pos,
                 self->scale * lbl_806CF43C, lbl_806D6B30);
         }
     }
-    if (*(signed char *)(self->work + 0xA0)) {
-        if (*(unsigned char **)(self->work + 0x4C)) {
-            (*(unsigned char **)(self->work + 0x4C))[0xC9] = 1;
+    if (w->launch) {
+        if (w->fx) {
+            (w->fx)[0xC9] = 1;
         }
-        *(unsigned char **)(self->work + 0x4C) = 0;
+        w->fx = 0;
         SpriteSlot_Container_Free(self);
     }
 }

@@ -82,7 +82,9 @@ struct KartDriver {
     /* 0x244 */ unsigned char pad_244[0x4];
     /* 0x248 */ void *raceSlot;  /* also: link, slot */
     /* 0x24C */ int a24C;
-    /* 0x250 */ unsigned char pad_250[0x4C];
+    /* 0x250 */ unsigned char pad_250[0x40];
+    /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1 */
+    /* 0x294 */ unsigned char pad_294[0x8];
     /* 0x29C */ struct Accessory *driver_29C;  /* also: accessory, driver */
     /* 0x2A0 */ unsigned char pad_2A0[0x11];
     /* 0x2B1 */ unsigned char noItems;

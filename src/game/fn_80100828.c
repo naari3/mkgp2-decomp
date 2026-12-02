@@ -1,10 +1,11 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(void *slot, float scale);
-extern void fn_80100284(ItemObject *self, unsigned char *w);
+extern void fn_80100284(ItemObject *self, ItemWorkCommon *w);
 extern unsigned char *ItemObject_SpawnWithAlias(int kind, int alias);
 extern void Vec3_Copy(void *dst, void *src);
 extern void Vec3_Scale(void *dst, void *src, float s);
@@ -26,9 +27,8 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 
-#define WU(o) (*(unsigned int *)(w + (o)))
 
-static inline void Item80100828_SpawnAndFade(ItemObject *self, unsigned char *w)
+static inline void Item80100828_SpawnAndFade(ItemObject *self, ItemWorkCommon *w)
 {
     unsigned char *p;
 
@@ -36,12 +36,12 @@ static inline void Item80100828_SpawnAndFade(ItemObject *self, unsigned char *w)
     case 0:
         p = ItemObject_SpawnWithAlias(0x66, 0xFF);
         if (p != 0) {
-            p[0x1DC] = w[0xF0];
-            *(unsigned int *)(p + 0x1E0) = WU(0xF4);
+            p[0x1DC] = w->aliased;
+            *(unsigned int *)(p + 0x1E0) = (unsigned int)w->aliasKind;
             Vec3_Copy(p + 0xA0, &self->position);
             Vec3_Copy(p + 0xB8, &self->velocity);
-            *(unsigned int *)(p + 0x180) = WU(0x94);
-            *(unsigned int *)(p + 0x184) = WU(0x98);
+            *(unsigned int *)(p + 0x180) = (unsigned int)w->owner;
+            *(unsigned int *)(p + 0x184) = (unsigned int)w->driver;
         }
         self->step++;
     case 1:
@@ -65,7 +65,7 @@ static inline void Timer_Tick(unsigned int *t)
 
 void fn_80100828(ItemObject *self)
 {
-    unsigned char *w = self->work;
+    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
     case 0:
@@ -89,13 +89,13 @@ void fn_80100828(ItemObject *self)
             case 0:
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->sprite.castShadow = 0;
-                *(float *)(w + 0x14) = 0.0f;
-                *(float *)(w + 0x18) = self->scale;
+                w->u14.tether = 0.0f;
+                w->u18.tetherScale = self->scale;
                 self->step++;
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, (float *)(w + 0x14), *(float *)(w + 0x18), 0.087266445f, 0.087266445f)) {
+            if (Item_AdvanceTetherToJoint13(self, &w->u14.tether, w->u18.tetherScale, 0.087266445f, 0.087266445f)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -109,14 +109,14 @@ void fn_80100828(ItemObject *self)
             case 0:
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(w + 0x34, &self->position, &self->hitBy->position);
-                WU(0x4) = 30;
+                Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
+                w->timers[0] = 30;
                 self->step++;
             case 1:
                 break;
             }
             Item_DecayVelocityScalar(self, 2.0f);
-            if (Item_OrbitAnchorKart(self, w + 0x34, WU(0x4), 0.26179934f, 0.26179934f)) {
+            if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -131,7 +131,7 @@ void fn_80100828(ItemObject *self)
         case 9:
             switch (self->step) {
             case 0:
-                WU(0x4) = 10;
+                w->timers[0] = 10;
                 self->step++;
             case 1:
                 break;
@@ -139,7 +139,7 @@ void fn_80100828(ItemObject *self)
             self->velocity.y += -0.1f;
             self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
             Item_DecayVelocityScalar(self, 2.0f);
-            if (WU(0x4) == 0) {
+            if (w->timers[0] == 0) {
                 self->sprite.alpha -= 0.05f;
                 if (self->sprite.alpha < 0.0f) {
                     self->sprite.animated = 0;
@@ -160,8 +160,8 @@ void fn_80100828(ItemObject *self)
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    Timer_Tick((unsigned int *)(w + 0x4));
-    Timer_Tick((unsigned int *)(w + 0x8));
-    Timer_Tick((unsigned int *)(w + 0xC));
-    Timer_Tick((unsigned int *)(w + 0x10));
+    Timer_Tick(&w->timers[0]);
+    Timer_Tick(&w->timers[1]);
+    Timer_Tick(&w->timers[2]);
+    Timer_Tick(&w->timers[3]);
 }

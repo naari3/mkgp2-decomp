@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
@@ -12,7 +13,7 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void fn_80108B04(void);
 extern unsigned char *ItemObject_AllocFromPool(void (*fn)(void));
 extern void Vec3_Copy(void *dst, void *src);
-extern void SpriteSlot_Container_Free(ItemObject *self);
+extern void SpriteSlot_Container_Free(void *self);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 extern char lbl_80331628[];
 extern const float lbl_806D6718;
@@ -28,6 +29,7 @@ static inline void ItemObject_TickTimer(unsigned int *t)
 
 void fn_80109044(ItemObject *self)
 {
+    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     Vec pos;
     Vec rot;
     int i;
@@ -42,40 +44,40 @@ void fn_80109044(ItemObject *self)
         self->sprite.alpha = lbl_806D6718;
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, lbl_806D6718);
         SpriteSlot_SetScale(&self->sprite, lbl_806D6718);
-        *(unsigned char **)(self->work + 0x5C) = ItemObject_AllocGabyou();
-        if (*(unsigned char **)(self->work + 0x5C)) {
-            *(int *)(*(unsigned char **)(self->work + 0x5C) + 0x10) = 1;
+        w->child = ItemObject_AllocGabyou();
+        if (w->child) {
+            *(int *)(w->child + 0x10) = 1;
         }
         self->state = 1;
         self->step = 0;
     case 1:
-        Item_RenderFlyingFromKart(self, *(void **)(self->work + 0x5C), 1, lbl_806D6740, lbl_806D6718, lbl_806D672C);
-        if (*(unsigned char **)(self->work + 0x5C)) {
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, *(float *)(*(unsigned char **)(self->work + 0x5C) + 0x20));
+        Item_RenderFlyingFromKart(self, w->child, 1, lbl_806D6740, lbl_806D6718, lbl_806D672C);
+        if (w->child) {
+            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, *(float *)(w->child + 0x20));
         }
-        if (FinalLapCoinJump_CheckActiveForObject(*(void **)(self->work + 0x98))) {
+        if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
             self->sprite.animated = 0;
         } else {
             self->sprite.animated = 1;
         }
-        if (*(signed char *)(self->work + 0xA0)) {
+        if (w->launch) {
             self->sprite.animated = 1;
-            if (*(char *)(self->work + 0xA0) == 1) {
+            if (w->launch == 1) {
                 for (i = 0; i < 5; i++) {
                     o = ItemObject_AllocFromPool(fn_80108B04);
                     if (o) {
                         *(int *)(o + 0x10) = (signed char)i;
-                        o[0x1DC] = self->work[0xF0];
-                        *(int *)(o + 0x1E0) = *(int *)(self->work + 0xF4);
-                        *(int *)(o + 0x180) = *(int *)(self->work + 0x94);
-                        *(int *)(o + 0x184) = *(int *)(self->work + 0x98);
-                        Vec3_Copy(o + 0x190, self->work + 0xA4);
+                        o[0x1DC] = w->aliased;
+                        *(int *)(o + 0x1E0) = w->aliasKind;
+                        *(int *)(o + 0x180) = (int)w->owner;
+                        *(int *)(o + 0x184) = (int)w->driver;
+                        Vec3_Copy(o + 0x190, &w->dir);
                     }
                 }
             }
-            SpriteSlot_Container_Free(*(void **)(self->work + 0x5C));
-            *(void **)(self->work + 0x5C) = 0;
-            self->work[0xA0] = 0;
+            SpriteSlot_Container_Free(w->child);
+            w->child = 0;
+            w->launch = 0;
             self->sprite.animated = 0;
             SpriteSlot_Container_Free(self);
             return;
@@ -85,8 +87,8 @@ void fn_80109044(ItemObject *self)
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
-    ItemObject_TickTimer((unsigned int *)(self->work + 0x4));
-    ItemObject_TickTimer((unsigned int *)(self->work + 0x8));
-    ItemObject_TickTimer((unsigned int *)(self->work + 0xC));
-    ItemObject_TickTimer((unsigned int *)(self->work + 0x10));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }

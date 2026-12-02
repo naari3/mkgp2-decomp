@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void Effect_Explosion_Compound_Update(void);
@@ -24,6 +25,7 @@ static inline void ItemObject_TickTimer(unsigned int *t)
 
 void fn_8010829C(ItemObject *self)
 {
+    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     Vec pos;
 
     switch (self->state) {
@@ -35,22 +37,22 @@ void fn_8010829C(ItemObject *self)
             self->scale = lbl_806D670C;
         }
         if (self->kind == 0x63) {
-            *(unsigned int *)(self->work + 0x4) = 1;
+            w->timers[0] = 1;
         } else {
-            *(unsigned int *)(self->work + 0x4) = 0;
+            w->timers[0] = 0;
         }
-        *(unsigned char **)(self->work + 0x4C) = DrawEffect_SpawnDirect(Effect_Explosion_Compound_Update);
-        if (*(unsigned char **)(self->work + 0x4C)) {
-            Vec3_Copy(*(unsigned char **)(self->work + 0x4C) + 0x8C, &self->position);
+        w->fx = DrawEffect_SpawnDirect(Effect_Explosion_Compound_Update);
+        if (w->fx) {
+            Vec3_Copy(w->fx + 0x8C, &self->position);
             if (self->kind == 0x63) {
-                *(float *)(*(unsigned char **)(self->work + 0x4C) + 0xB0) = lbl_806D66E4;
+                *(float *)(w->fx + 0xB0) = lbl_806D66E4;
             } else {
-                *(float *)(*(unsigned char **)(self->work + 0x4C) + 0xB0) = lbl_806D6710;
+                *(float *)(w->fx + 0xB0) = lbl_806D6710;
             }
             if (self->kind == 0x63) {
-                (*(unsigned char **)(self->work + 0x4C))[0x190] = 0;
+                (w->fx)[0x190] = 0;
             } else {
-                (*(unsigned char **)(self->work + 0x4C))[0x190] = 1;
+                (w->fx)[0x190] = 1;
             }
         }
         pos = self->position;
@@ -58,21 +60,21 @@ void fn_8010829C(ItemObject *self)
         self->state = 1;
         self->step = 0;
     case 1:
-        if (self->kind == 0x63 && *(unsigned int *)(self->work + 0x4) != 0) {
+        if (self->kind == 0x63 && w->timers[0] != 0) {
             Item_PropagateHitToDriversInRadius(self, 0);
         }
-        if (*(unsigned int *)(self->work + 0x4) == 0) {
-            if (*(unsigned char **)(self->work + 0x4C)) {
-                (*(unsigned char **)(self->work + 0x4C))[0xC9] = 1;
+        if (w->timers[0] == 0) {
+            if (w->fx) {
+                (w->fx)[0xC9] = 1;
             }
-            *(unsigned char **)(self->work + 0x4C) = 0;
+            w->fx = 0;
             SpriteSlot_Container_Free(self);
             return;
         }
         break;
     }
-    ItemObject_TickTimer((unsigned int *)(self->work + 0x4));
-    ItemObject_TickTimer((unsigned int *)(self->work + 0x8));
-    ItemObject_TickTimer((unsigned int *)(self->work + 0xC));
-    ItemObject_TickTimer((unsigned int *)(self->work + 0x10));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }

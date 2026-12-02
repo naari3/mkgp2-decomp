@@ -1,4 +1,6 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
+#include "game/ItemEffectBusPrivate.h"
 #include "game/types/Vec.h"
 typedef struct F3 { float v[3]; } F3;
 
@@ -52,6 +54,7 @@ static inline void ApplyTransform(ItemObject *self)
 
 void fn_8011CC34(ItemObject *self)
 {
+    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     Vec v;
     F3 tbl;
     Vec sePos;
@@ -64,75 +67,75 @@ void fn_8011CC34(ItemObject *self)
         self->sprite.castShadow = 1;
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        *(float *)(self->work + 0x14) = 0.0f;
+        w->u14.f = 0.0f;
         tbl = lbl_80332518;
-        *(float *)(self->work + 0x18) = tbl.v[self->variant];
-        *(unsigned int *)(self->work + 0x4) = 600;
-        *(unsigned int *)(self->work + 0x8) = 0;
-        *(unsigned int *)(self->work + 0xC) = 0;
-        *(unsigned int *)(self->work + 0x10) = 60;
-        *(int *)(self->work + 0x24) = -1;
+        w->u18.f = tbl.v[self->variant];
+        w->timers[0] = 600;
+        w->timers[1] = 0;
+        w->timers[2] = 0;
+        w->timers[3] = 60;
+        w->seCh = -1;
         self->state++;
     case 1:
         break;
     }
-    if (FinalLapCoinJump_CheckActiveForObject(*(void **)(self->work + 0x98))) {
+    if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
     }
     if (self->variant == 0) {
-        if (*(int *)(self->work + 0x24) < 0) {
-            *(int *)(self->work + 0x24) = SoundMgr_CountActiveSEInstances(0xCC);
-            if (*(int *)(self->work + 0x24) >= 0) {
+        if (w->seCh < 0) {
+            w->seCh = SoundMgr_CountActiveSEInstances(0xCC);
+            if (w->seCh >= 0) {
                 sePos = self->position;
-                SoundMgr_PlaySE_Positional(0xCC, &sePos, *(int *)(self->work + 0x24));
+                SoundMgr_PlaySE_Positional(0xCC, &sePos, w->seCh);
             }
         } else {
             sePos2 = self->position;
-            SoundMgr_PlaySE_WithChannel(0xCC, &sePos2, *(int *)(self->work + 0x24));
+            SoundMgr_PlaySE_WithChannel(0xCC, &sePos2, w->seCh);
         }
     }
-    if (ItemCollision_Check(self) == 1 && *(void **)(self->work + 0x98) != ItemTracker_GetTargetKart(self)) {
+    if (ItemCollision_Check(self) == 1 && w->driver != ItemTracker_GetTargetKart(self)) {
         ItemHit_Dispatch(self, 0, 0, 0);
         ItemTracker_SetTrackPhase(self, 0);
-        *(unsigned int *)(self->work + 0x8) = 5;
+        w->timers[1] = 5;
     }
-    if (*(unsigned int *)(self->work + 0x8) == 0) {
+    if (w->timers[1] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if (*(unsigned int *)(self->work + 0x10) == 0) {
-        if ((*(unsigned long long *)(*(unsigned char **)(*(unsigned char **)(self->work + 0x98) + 0x304) + 0x10) & 0x1000000000000ULL) == 0) {
-            *(unsigned int *)(self->work + 0x4) = 0;
+    if (w->timers[3] == 0) {
+        if ((w->driver->itemBus->mask & 0x1000000000000ULL) == 0) {
+            w->timers[0] = 0;
         }
     }
-    if (*(unsigned int *)(self->work + 0x4) == 0) {
+    if (w->timers[0] == 0) {
         self->sprite.alpha = self->sprite.alpha - 0.1f;
         if (self->sprite.alpha < 0.0f) {
-            if (*(int *)(self->work + 0x24) >= 0) {
-                SoundMgr_StopSE_OrSpecial(0xCC, *(int *)(self->work + 0x24));
-                *(int *)(self->work + 0x24) = -1;
+            if (w->seCh >= 0) {
+                SoundMgr_StopSE_OrSpecial(0xCC, w->seCh);
+                w->seCh = -1;
             }
             ItemTracker_ReleaseLock(self);
             SpriteSlot_Container_Free(self);
             return;
         }
     }
-    *(float *)(self->work + 0x14) += 0.05f;
-    if (1.0f < *(float *)(self->work + 0x14)) {
-        *(float *)(self->work + 0x14) = 1.0f;
+    w->u14.f += 0.05f;
+    if (1.0f < w->u14.f) {
+        w->u14.f = 1.0f;
     }
-    *(float *)(self->work + 0x18) = BuildOrientationFromYaw(-0.087266445f + *(float *)(self->work + 0x18));
-    GetSpawnPosition(&self->position, 0.0f, 5.0f, 1e+01f * *(float *)(self->work + 0x14));
-    Vec2_RotateY(&self->position, &self->position, *(float *)(self->work + 0x18));
-    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(*(void **)(self->work + 0x98)));
+    w->u18.f = BuildOrientationFromYaw(-0.087266445f + w->u18.f);
+    GetSpawnPosition(&self->position, 0.0f, 5.0f, 1e+01f * w->u14.f);
+    Vec2_RotateY(&self->position, &self->position, w->u18.f);
+    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(w->driver));
     v = self->position;
     Mtx44_TransformVec3(&self->position, m, v);
     self->rotation.y = BuildOrientationFromYaw(-0.17453289f + self->rotation.y);
-    self->scale = 0.8f * *(float *)(self->work + 0x14);
+    self->scale = 0.8f * w->u14.f;
     ApplyTransform(self);
-    ItemObject_TickTimer((unsigned int *)(self->work + 0x4));
-    ItemObject_TickTimer((unsigned int *)(self->work + 0x8));
-    ItemObject_TickTimer((unsigned int *)(self->work + 0xC));
-    ItemObject_TickTimer((unsigned int *)(self->work + 0x10));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }

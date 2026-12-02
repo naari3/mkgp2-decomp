@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
@@ -35,7 +36,7 @@ extern int Item_AdvanceProjectileSimple(ItemObject *self, void *y, float a, floa
 
 extern int g_ccClass;
 
-void fn_8010DCAC(ItemObject *self, unsigned char *sub)
+void fn_8010DCAC(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec n;
     Vec g;
@@ -58,28 +59,28 @@ void fn_8010DCAC(ItemObject *self, unsigned char *sub)
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 3.0f, 2.356194f, 0.5f);
-            if (FinalLapCoinJump_CheckActiveForObject(*(void **)(sub + 0x98))) {
+            if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                 self->sprite.animated = 0;
             } else {
                 self->sprite.animated = 1;
             }
-            switch (*(signed char *)(sub + 0xA0)) {
+            switch (sub->launch) {
             case 1:
                 self->sprite.animated = 1;
-                sub[0xA0] = 0;
+                sub->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(self, sub + 0x34, 5.0f, 0.0f);
+                Item_InitLaunchFromKart(self, &sub->anchor, 5.0f, 0.0f);
                 self->step++;
                 self->subStep = 0;
                 break;
             case 2:
-                sub[0xA0] = 0;
+                sub->launch = 0;
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(sub + 0x34, KartDriver_GetJointByIdx(*(void **)(sub + 0x98), 0xC));
+                Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));
                 break;
             }
             break;
@@ -93,10 +94,10 @@ void fn_8010DCAC(ItemObject *self, unsigned char *sub)
             self->hitState = 1;
             self->sprite.castShadow = 1;
             g = self->position;
-            ItemObject_GetGroundTypeAt(&g, (float *)(sub + 0x14), 0);
-            *(float *)(sub + 0x14) = self->position.y - *(float *)(sub + 0x14);
-            *(unsigned int *)(sub + 0x4) = 300;
-            *(unsigned int *)(sub + 0x8) = 0;
+            ItemObject_GetGroundTypeAt(&g, &sub->u14.groundY, 0);
+            sub->u14.groundY = self->position.y - sub->u14.groundY;
+            sub->timers[0] = 300;
+            sub->timers[1] = 0;
             self->subStep++;
         case 1:
             break;
@@ -109,23 +110,23 @@ void fn_8010DCAC(ItemObject *self, unsigned char *sub)
         hit = ItemCollision_Check(self);
         switch (hit) {
         case 1:
-            fn_801B1D5C(*(void **)(sub + 0x98), ItemTracker_GetTargetKart(self),
+            fn_801B1D5C(sub->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
         case 2:
             if (hit == 2) {
-                fn_801B1660(*(void **)(sub + 0x98), ItemTracker_GetTargetKart(self));
+                fn_801B1660(sub->driver, ItemTracker_GetTargetKart(self));
             }
         case 4:
             if (hit == 4) {
-                fn_801B14B8(*(void **)(sub + 0x98), ItemTracker_GetTargetKart(self));
+                fn_801B14B8(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            *(void **)(sub + 0x9C) = ItemTracker_GetTargetKart(self);
+            sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             if (hit == 1) {
-                sub[0] = 1;
+                sub->u00.directHit = 1;
             } else {
-                sub[0] = 0;
+                sub->u00.directHit = 0;
             }
             if (hit != 4) {
                 self->state = 2;
@@ -138,20 +139,20 @@ void fn_8010DCAC(ItemObject *self, unsigned char *sub)
             }
             return;
         case 3:
-            fn_801B158C(*(void **)(sub + 0x98), ItemTracker_GetTargetKart(self));
-            *(int *)(sub + 0x7C) = 0;
+            fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
+            sub->approach = 0;
             apVel = self->velocity;
             apPos = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
-            *(unsigned int *)(sub + 0x8) = 5;
+            sub->timers[1] = 5;
             break;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (*(unsigned int *)(sub + 0x8) == 0) {
+        if (sub->timers[1] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((signed char)self->hitState == 2) {
@@ -186,7 +187,7 @@ void fn_8010DCAC(ItemObject *self, unsigned char *sub)
             self->mode = 7;
             return;
         }
-        if (!Item_AdvanceProjectileSimple(self, sub + 0x14, 7.0f, 1.0f)) {
+        if (!Item_AdvanceProjectileSimple(self, &sub->u14.groundY, 7.0f, 1.0f)) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             self->state = 2;
@@ -194,7 +195,7 @@ void fn_8010DCAC(ItemObject *self, unsigned char *sub)
             self->mode = 9;
             return;
         }
-        if (*(unsigned int *)(sub + 0x4) == 0) {
+        if (sub->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             self->state = 2;

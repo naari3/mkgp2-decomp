@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/types/ItemBendParam.h"
 
@@ -40,7 +41,7 @@ extern void SpriteSlot_Container_Free(ItemObject *self);
 
 extern ItemBendParam lbl_80421B30[7];
 
-void fn_80108484(ItemObject *self, unsigned char *sub)
+void fn_80108484(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec n;
     Vec local;
@@ -67,12 +68,12 @@ void fn_80108484(ItemObject *self, unsigned char *sub)
     case 0:
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;
-        self->scale = 0.8f * KartFxParam_GetConst1p5(*(void **)(sub + 0x98));
-        Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(*(void **)(sub + 0x98), 0xC));
+        self->scale = 0.8f * KartFxParam_GetConst1p5(sub->driver);
+        Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(sub->driver, 0xC));
         local = self->position;
-        KartDriver_TransformWorldToLocalY0(&self->position, &local, *(void **)(sub + 0x98));
+        KartDriver_TransformWorldToLocalY0(&self->position, &local, sub->driver);
         bend = self->position;
-        Item_BendVelocityByGroundProbe(&self->velocity, &bend, Vec3_ToYaw(sub + 0xA4), 5.0f,
+        Item_BendVelocityByGroundProbe(&self->velocity, &bend, Vec3_ToYaw(&sub->dir), 5.0f,
                                        lbl_80421B30[self->variant].a);
         Vec2_RotateY(&self->velocity, &self->velocity, lbl_80421B30[self->variant].b);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
@@ -80,9 +81,9 @@ void fn_80108484(ItemObject *self, unsigned char *sub)
         ItemTracker_SetTrackPhase(self, 1);
         self->hitState = 1;
         self->sprite.castShadow = 1;
-        *(int *)(sub + 0x4) = 900;
+        sub->timers[0] = 900;
         ItemHitRegistry_AddEntry(self);
-        *(int *)(sub + 0x8) = 0;
+        sub->timers[1] = 0;
         self->subStep++;
     case 1:
         self->velocity.y += -0.1f;
@@ -96,40 +97,40 @@ void fn_80108484(ItemObject *self, unsigned char *sub)
     hit = ItemCollision_Check(self);
     switch (hit) {
     case 1:
-        fn_801B1D5C(*(void **)(sub + 0x98), ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+        fn_801B1D5C(sub->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
     case 2:
         if (hit == 2) {
-            fn_801B1660(*(void **)(sub + 0x98), ItemTracker_GetTargetKart(self));
+            fn_801B1660(sub->driver, ItemTracker_GetTargetKart(self));
         }
     case 3:
         if (hit == 3) {
-            fn_801B158C(*(void **)(sub + 0x98), ItemTracker_GetTargetKart(self));
+            fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
         }
         if (self->subStep == 1 && hit == 3) {
-            *(int *)(sub + 0x7C) = 0;
+            sub->approach = 0;
             apVel = self->velocity;
             apPos = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);
             ItemTracker_SetTrackPhase(self, 0);
-            *(int *)(sub + 0x8) = 5;
+            sub->timers[1] = 5;
             break;
         }
         if (hit == 1) {
             ItemHit_Dispatch(self, 0, 0, 0);
         }
-        *(void **)(sub + 0x9C) = ItemTracker_GetTargetKart(self);
+        sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         bias = self->position;
-        Item_ComputeBiasedTargetPos(&self->position, &bias, *(void **)(sub + 0x9C));
+        Item_ComputeBiasedTargetPos(&self->position, &bias, sub->target);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->state = 2;
         self->step = 0;
         self->mode = 0;
         return;
     case 4:
-        fn_801B14B8(*(void **)(sub + 0x98), ItemTracker_GetTargetKart(self));
-        *(void **)(sub + 0x9C) = ItemTracker_GetTargetKart(self);
+        fn_801B14B8(sub->driver, ItemTracker_GetTargetKart(self));
+        sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         self->state = 2;
@@ -141,7 +142,7 @@ void fn_80108484(ItemObject *self, unsigned char *sub)
         break;
     }
 
-    if (*(unsigned int *)(sub + 0x8) == 0) {
+    if (sub->timers[1] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
     if ((signed char)self->hitState == 2) {
@@ -193,7 +194,7 @@ void fn_80108484(ItemObject *self, unsigned char *sub)
             return;
         }
     }
-    if (ItemHitRegistry_RemoveEntry(self, *(int *)(sub + 0x4), 0)) {
+    if (ItemHitRegistry_RemoveEntry(self, (int)sub->timers[0], 0)) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         if (self->variant == 0) {

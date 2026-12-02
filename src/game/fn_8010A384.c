@@ -1,4 +1,6 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
+#include "game/ItemEffectBusPrivate.h"
 #include "game/types/Vec.h"
 typedef float Mtx44[4][4];
 
@@ -42,7 +44,7 @@ static inline unsigned char Kart_IsFlag200(void *kart)
     return result;
 }
 
-void fn_8010A384(ItemObject *self, unsigned char *sub)
+void fn_8010A384(ItemObject *self, ItemWorkCommon *sub)
 {
     Mtx44 m;
     Vec t;
@@ -56,7 +58,7 @@ void fn_8010A384(ItemObject *self, unsigned char *sub)
 
     switch (self->step) {
     case 0:
-        *(unsigned int *)(sub + 0x8) = 10;
+        sub->timers[1] = 10;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         self->step++;
@@ -64,50 +66,50 @@ void fn_8010A384(ItemObject *self, unsigned char *sub)
     case 1:
         switch (self->subStep) {
         case 0:
-            *(float *)(sub + 0x14) = 0.0f;
-            *(unsigned char **)(sub + 0x4C) = DrawEffect_SpawnDirect(Effect_SeC2_PositionalUpdate);
-            *(float *)(sub + 0x18) = 0.0f;
-            Vec3_Copy(sub + 0x34, &self->position);
-            Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(*(void **)(sub + 0x9C)));
+            sub->u14.f = 0.0f;
+            sub->fx = DrawEffect_SpawnDirect(Effect_SeC2_PositionalUpdate);
+            sub->u18.f = 0.0f;
+            Vec3_Copy(&sub->anchor, &self->position);
+            Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
             t.y += 25.0f;
-            Vec3_Copy(sub + 0x34, &t);
+            Vec3_Copy(&sub->anchor, &t);
             self->subStep++;
         case 1:
-            *(float *)(sub + 0x14) += 0.05f;
-            if (1.0f < *(float *)(sub + 0x14)) {
-                *(float *)(sub + 0x14) = 1.0f;
+            sub->u14.f += 0.05f;
+            if (1.0f < sub->u14.f) {
+                sub->u14.f = 1.0f;
             }
-            if (1.0f == *(float *)(sub + 0x14) && Kart_IsFlag200(*(void **)(sub + 0x9C)) == 1) {
+            if (1.0f == sub->u14.f && Kart_IsFlag200(sub->target) == 1) {
                 self->subStep++;
             }
-            if (!(KART_FLAGS(*(void **)(sub + 0x9C)) & 0x400000000ULL)) {
+            if (!(KART_FLAGS(sub->target) & 0x400000000ULL)) {
                 self->subStep = 3;
             }
             break;
         case 2:
-            *(float *)(sub + 0x18) += 0.016666668f;
-            if (1.0f < *(float *)(sub + 0x18)) {
-                *(float *)(sub + 0x18) = 1.0f;
+            sub->u18.f += 0.016666668f;
+            if (1.0f < sub->u18.f) {
+                sub->u18.f = 1.0f;
             }
-            if (!(KART_FLAGS(*(void **)(sub + 0x9C)) & 0x20000000000ULL)) {
-                *(float *)(sub + 0x14) = 0.0f;
+            if (!(KART_FLAGS(sub->target) & 0x20000000000ULL)) {
+                sub->u14.f = 0.0f;
                 self->subStep++;
             }
             break;
         case 3:
-            *(float *)(sub + 0x14) += 0.05f;
-            if (1.0f < *(float *)(sub + 0x14)) {
-                *(float *)(sub + 0x14) = 1.0f;
+            sub->u14.f += 0.05f;
+            if (1.0f < sub->u14.f) {
+                sub->u14.f = 1.0f;
             }
-            *(float *)(sub + 0x18) = *(float *)(sub + 0x18) - 0.016666668f;
-            if (*(float *)(sub + 0x18) < 0.0f) {
-                *(float *)(sub + 0x18) = 0.0f;
+            sub->u18.f = sub->u18.f - 0.016666668f;
+            if (sub->u18.f < 0.0f) {
+                sub->u18.f = 0.0f;
                 self->sprite.alpha = self->sprite.alpha - 0.05f;
                 if (self->sprite.alpha < 0.0f) {
-                    if (*(unsigned char **)(sub + 0x4C)) {
-                        (*(unsigned char **)(sub + 0x4C))[0xC9] = 1;
+                    if (sub->fx) {
+                        (sub->fx)[0xC9] = 1;
                     }
-                    *(unsigned char **)(sub + 0x4C) = 0;
+                    sub->fx = 0;
                     self->sprite.animated = 0;
                     self->state = 3;
                     self->step = 0;
@@ -116,46 +118,46 @@ void fn_8010A384(ItemObject *self, unsigned char *sub)
             }
             break;
         }
-        if (!Kart_IsFlag200(*(void **)(sub + 0x9C))) {
-            Mtx44_GetTranslation_RowMajor(&t2, KartDriver_GetKartRootMtx(*(void **)(sub + 0x9C)));
+        if (!Kart_IsFlag200(sub->target)) {
+            Mtx44_GetTranslation_RowMajor(&t2, KartDriver_GetKartRootMtx(sub->target));
             t2.y += 25.0f;
-            Vec3_Copy(sub + 0x34, &t2);
+            Vec3_Copy(&sub->anchor, &t2);
         }
-        if (1.0f != *(float *)(sub + 0x14) || !(KART_FLAGS(*(void **)(sub + 0x9C)) & 0x20000000000ULL)) {
+        if (1.0f != sub->u14.f || !(KART_FLAGS(sub->target) & 0x20000000000ULL)) {
             a = self->position;
-            b = *(Vec *)(sub + 0x34);
-            Vec3_Lerp(&self->position, &b, &a, *(float *)(sub + 0x14));
+            b = sub->anchor;
+            Vec3_Lerp(&self->position, &b, &a, sub->u14.f);
         }
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 1.570796f, 0.17453289f);
-        w = *(float *)(sub + 0x14);
+        w = sub->u14.f;
         self->rotation.y =
             self->rotation.y * (1.0f - w) + w * Vec3_HorizontalYawTo(&self->position, lbl_805DF3D0 + 0x80);
-        Item_DecayVelocityScalar(self, KartFxParam_GetConst1p5(*(void **)(sub + 0x9C)));
-        if (*(unsigned char **)(sub + 0x9C) && *(unsigned int *)(sub + 0x8) == 0) {
-            unsigned char *fl = *(unsigned char **)(*(unsigned char **)(sub + 0x9C) + 0x304);
-            if (!(*(unsigned long long *)(fl + 0x10) & 0x400000000ULL)) {
-                *(unsigned int *)(sub + 0x4) = 0;
+        Item_DecayVelocityScalar(self, KartFxParam_GetConst1p5(sub->target));
+        if (sub->target && sub->timers[1] == 0) {
+            ItemEffectBus *fl = sub->target->itemBus;
+            if (!(fl->mask & 0x400000000ULL)) {
+                sub->timers[0] = 0;
             }
-            if (*(unsigned long long *)(fl + 0x10) & 0x10000ULL) {
-                if (*(unsigned char **)(sub + 0x4C)) {
-                    (*(unsigned char **)(sub + 0x4C))[0xC9] = 1;
+            if (fl->mask & 0x10000ULL) {
+                if (sub->fx) {
+                    (sub->fx)[0xC9] = 1;
                 }
-                *(unsigned char **)(sub + 0x4C) = 0;
-                Mtx44_GetTranslation_RowMajor(&t3, KartDriver_GetKartRootMtx(*(void **)(sub + 0x9C)));
-                Vec3_Subtract_DestFirst(sub + 0x34, &self->position, &t3);
-                GetSpawnPosition(sub + 0x40, 0.0f, 1.0f, 1.0f);
-                Vec2_RotateY(sub + 0x40, sub + 0x40, BuildOrientationFromYaw(3.141592f + self->rotation.y));
+                sub->fx = 0;
+                Mtx44_GetTranslation_RowMajor(&t3, KartDriver_GetKartRootMtx(sub->target));
+                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &t3);
+                GetSpawnPosition(&sub->vel, 0.0f, 1.0f, 1.0f);
+                Vec2_RotateY(&sub->vel, &sub->vel, BuildOrientationFromYaw(3.141592f + self->rotation.y));
                 self->step = 2;
                 self->subStep = 0;
                 return;
             }
         }
-        if (FinalLapCoinJump_CheckActiveForObject(*(void **)(sub + 0x9C))) {
+        if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
             self->sprite.animated = 0;
         } else {
             self->sprite.animated = 1;
         }
-        if (*(unsigned char **)(sub + 0x4C)) {
+        if (sub->fx) {
             Matrix4_Identity(m);
             Matrix4_PreMultiplyRotX(m, m, -1.570796f);
             Matrix4_PreMultiplyTranslation(m, m, 0.0f, 0.0f, 1.0f);
@@ -166,9 +168,9 @@ void fn_8010A384(ItemObject *self, unsigned char *sub)
             p = self->position;
             Mtx44_Translate(m, m, &p);
             if (self->sprite.animated != 0) {
-                Effect_BindRes5Aor5B_AnimSpeed(*(void **)(sub + 0x4C), m, *(float *)(sub + 0x18));
+                Effect_BindRes5Aor5B_AnimSpeed(sub->fx, m, sub->u18.f);
             } else {
-                Effect_BindRes5Aor5B_AnimSpeed(*(void **)(sub + 0x4C), m, 0.0f);
+                Effect_BindRes5Aor5B_AnimSpeed(sub->fx, m, 0.0f);
             }
         }
         break;
@@ -181,10 +183,10 @@ void fn_8010A384(ItemObject *self, unsigned char *sub)
             self->step = 0;
             break;
         }
-        *(float *)(sub + 0x44) += -0.1f;
-        Vec3_Add_DestFirst(sub + 0x34, sub + 0x34, sub + 0x40);
-        Mtx44_GetTranslation_RowMajor(&t4, KartDriver_GetKartRootMtx(*(void **)(sub + 0x9C)));
-        Vec3_Add_DestFirst(&self->position, &t4, sub + 0x34);
+        sub->vel.y += -0.1f;
+        Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
+        Mtx44_GetTranslation_RowMajor(&t4, KartDriver_GetKartRootMtx(sub->target));
+        Vec3_Add_DestFirst(&self->position, &t4, &sub->anchor);
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
         break;
     }

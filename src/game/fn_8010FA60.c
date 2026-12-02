@@ -19,10 +19,11 @@ const lbl_80331BD8_Pool lbl_80331BD8 = {
 };
 #pragma force_active reset
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_8010F40C(ItemObject *self, unsigned char *sub);
+extern void fn_8010F40C(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *kart);
 extern void Effect_FourSpark_Res65_68_Update(void *e);
@@ -56,14 +57,14 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
-static inline void Item_GrowScale(ItemObject *self, unsigned char *sub, float *k)
+static inline void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *k)
 {
-    *(float *)(sub + 0x14) += 0.3f;
-    if (5.0f < *(float *)(sub + 0x14)) {
-        *(float *)(sub + 0x14) = 5.0f;
+    sub->u14.f += 0.3f;
+    if (5.0f < sub->u14.f) {
+        sub->u14.f = 5.0f;
     }
     *k = 0.9f * *k + 0.1f;
-    self->scale = *k * *(float *)(sub + 0x14);
+    self->scale = *k * sub->u14.f;
 }
 
 static inline void Item_CheckOpenAnim(ItemObject *self)
@@ -74,28 +75,28 @@ static inline void Item_CheckOpenAnim(ItemObject *self)
     }
 }
 
-static inline void Item_TickFallFade(ItemObject *self, unsigned char *sub, Vec *g1, Vec *g2)
+static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub, Vec *g1, Vec *g2)
 {
     float gy;
 
     switch (self->step) {
     case 0:
         *g1 = self->position;
-        ItemObject_GetGroundTypeAt(g1, (float *)(sub + 0x18), 0);
+        ItemObject_GetGroundTypeAt(g1, &sub->u18.f, 0);
         if (self->mode != 5) {
-            *(unsigned int *)(sub + 0x4) = 10;
+            sub->timers[0] = 10;
         } else {
-            *(unsigned int *)(sub + 0x4) = 0;
+            sub->timers[0] = 0;
         }
         if (self->mode == 5) {
             self->velocity.y = 0.0f;
         }
-        *(float *)(sub + 0x1C) = self->scale / *(float *)(sub + 0x14);
+        sub->u1C.scaleRatio = self->scale / sub->u14.f;
         self->step++;
     case 1:
         break;
     }
-    if (*(unsigned int *)(sub + 0x4) == 0) {
+    if (sub->timers[0] == 0) {
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
@@ -107,20 +108,20 @@ static inline void Item_TickFallFade(ItemObject *self, unsigned char *sub, Vec *
     if (self->mode != 5) {
         self->velocity.y += -0.1f;
     }
-    if (sub[0] != 0) {
+    if (sub->u00.directHit != 0) {
         *g2 = self->position;
         if (ItemObject_GetGroundTypeAt(g2, &gy, 0)) {
-            self->position.y = self->position.y + (gy - *(float *)(sub + 0x18));
-            *(float *)(sub + 0x18) = gy;
+            self->position.y = self->position.y + (gy - sub->u18.f);
+            sub->u18.f = gy;
         }
     }
-    Item_GrowScale(self, sub, (float *)(sub + 0x1C));
+    Item_GrowScale(self, sub, &sub->u1C.scaleRatio);
 }
 
 void fn_8010FA60(ItemObject *self)
 {
     const char *str = (const char *)&lbl_80331BD8;
-    unsigned char *sub = self->work;
+    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Vec pos;
     Vec rot;
     Vec c;
@@ -136,7 +137,7 @@ void fn_8010FA60(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x71);
         self->hitPriority = 2;
         self->hitState = 0;
-        *(float *)(sub + 0x14) = 1.0f;
+        sub->u14.f = 1.0f;
         self->state = 1;
         self->step = 0;
     case 1:
@@ -147,15 +148,15 @@ void fn_8010FA60(ItemObject *self)
         case 0:
             switch (self->step) {
             case 0:
-                Item_PrepareHitRebound(self, sub + 0x40, sub + 0x34, sub + 0x4);
-                *(float *)(sub + 0x18) = self->scale / *(float *)(sub + 0x14);
+                Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
+                sub->u18.f = self->scale / sub->u14.f;
                 self->step++;
             case 1:
                 break;
             }
-            if (*(unsigned int *)(sub + 0x4) == 0) {
-                if (sub[0] != 0) {
-                    ItemHit_Dispatch(self, 0, &self->position, *(void **)(sub + 0x9C));
+            if (sub->timers[0] == 0) {
+                if (sub->u00.directHit != 0) {
+                    ItemHit_Dispatch(self, 0, &self->position, sub->target);
                 }
                 {
     unsigned char *e;
@@ -165,7 +166,7 @@ void fn_8010FA60(ItemObject *self)
     if (e != 0) {
         JointByName_GetWorldPosition(e + 0x8C, &self->sprite, str + 0x3FC);
         *(float *)(e + 0xB0) = self->scale;
-        *(void **)(e + 0x11C) = *(void **)(sub + 0x9C);
+        *(void **)(e + 0x11C) = sub->target;
     }
     snd = self->position;
     SoundMgr_PlaySE_Positional(0xBB, &snd, 0);
@@ -176,24 +177,24 @@ void fn_8010FA60(ItemObject *self)
                 break;
             }
             Item_CheckOpenAnim(self);
-            c = *(Vec *)(sub + 0x34);
-            Vec3_AddNormalizedXZ(self, sub + 0x40, &c);
-            Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(*(void **)(sub + 0x9C)));
-            Vec3_Add_DestFirst(&self->position, &t, sub + 0x40);
-            Item_GrowScale(self, sub, (float *)(sub + 0x18));
+            c = sub->anchor;
+            Vec3_AddNormalizedXZ(self, &sub->vel, &c);
+            Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
+            Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
+            Item_GrowScale(self, sub, &sub->u18.f);
             break;
         case 3:
             switch (self->step) {
             case 0:
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->sprite.castShadow = 0;
-                *(float *)(sub + 0x18) = 0.0f;
-                *(float *)(sub + 0x1C) = self->scale;
+                sub->u18.f = 0.0f;
+                sub->u1C.scaleRatio = self->scale;
                 self->step++;
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, sub + 0x18, *(float *)(sub + 0x1C), 0.087266445f, 0.087266445f)) {
+            if (Item_AdvanceTetherToJoint13(self, &sub->u18.f, sub->u1C.scaleRatio, 0.087266445f, 0.087266445f)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -210,7 +211,7 @@ void fn_8010FA60(ItemObject *self)
     if (e != 0) {
         JointByName_GetWorldPosition(e + 0x8C, &self->sprite, str + 0x3FC);
         *(float *)(e + 0xB0) = self->scale;
-        *(void **)(e + 0x11C) = *(void **)(sub + 0x9C);
+        *(void **)(e + 0x11C) = sub->target;
     }
     snd = self->position;
     SoundMgr_PlaySE_Positional(0xBB, &snd, 0);
@@ -224,20 +225,20 @@ void fn_8010FA60(ItemObject *self)
             case 0:
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(sub + 0x34, &self->position, &self->hitBy->position);
-                *(unsigned int *)(sub + 0x4) = 30;
-                *(float *)(sub + 0x18) = self->scale / *(float *)(sub + 0x14);
+                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+                sub->timers[0] = 30;
+                sub->u18.f = self->scale / sub->u14.f;
                 self->step++;
             case 1:
                 break;
             }
-            if (Item_OrbitAnchorKart(self, sub + 0x34, *(unsigned int *)(sub + 0x4), 0.26179934f, 0.26179934f)) {
+            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
                 break;
             }
-            Item_GrowScale(self, sub, (float *)(sub + 0x18));
+            Item_GrowScale(self, sub, &sub->u18.f);
             Item_CheckOpenAnim(self);
             break;
         case 7:
@@ -249,7 +250,7 @@ void fn_8010FA60(ItemObject *self)
     if (e != 0) {
         JointByName_GetWorldPosition(e + 0x8C, &self->sprite, str + 0x3FC);
         *(float *)(e + 0xB0) = self->scale;
-        *(void **)(e + 0x11C) = *(void **)(sub + 0x9C);
+        *(void **)(e + 0x11C) = sub->target;
     }
     snd = self->position;
     SoundMgr_PlaySE_Positional(0xBB, &snd, 0);
@@ -275,12 +276,12 @@ void fn_8010FA60(ItemObject *self)
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
-    s = 1.0f / *(float *)(sub + 0x14);
+    s = 1.0f / sub->u14.f;
     SpriteSlot_SetJointScaleByName(&self->sprite, str + 0x410, s, s, s);
     SpriteSlot_SetJointScaleByName(&self->sprite, str + 0x42C, s, s, s);
     SpriteSlot_SetJointScaleByName(&self->sprite, str + 0x448, s, s, s);
-    ItemObject_TickTimer((unsigned int *)(sub + 0x4));
-    ItemObject_TickTimer((unsigned int *)(sub + 0x8));
-    ItemObject_TickTimer((unsigned int *)(sub + 0xC));
-    ItemObject_TickTimer((unsigned int *)(sub + 0x10));
+    ItemObject_TickTimer(&sub->timers[0]);
+    ItemObject_TickTimer(&sub->timers[1]);
+    ItemObject_TickTimer(&sub->timers[2]);
+    ItemObject_TickTimer(&sub->timers[3]);
 }

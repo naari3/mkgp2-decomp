@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
@@ -34,6 +35,7 @@ static inline void ItemObject_TickTimer(unsigned int *t)
 
 void fn_80112738(ItemObject *self)
 {
+    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     Vec pos;
 
     switch (self->state) {
@@ -41,16 +43,16 @@ void fn_80112738(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x75);
         self->sprite.animated = 0;
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        self->work[0x0] = 0;
+        w->u00.directHit = 0;
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 0);
         self->state = 1;
     case 1:
-        if (self->work[0x0]) {
+        if (w->u00.directHit) {
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, lbl_806D6998);
             SpriteSlot_SetScale(&self->sprite, lbl_806D699C);
             self->sprite.animated = 1;
-            self->work[0x0] = 0;
+            w->u00.directHit = 0;
         }
         if (self->sprite.animated) {
             if (lbl_806D69A0 == self->sprite.frame) {
@@ -61,10 +63,10 @@ void fn_80112738(ItemObject *self)
                 self->sprite.animated = 0;
             }
         }
-        if (ItemCollision_Check(self) == 1 && *(void **)(self->work + 0x98) != ItemTracker_GetTargetKart(self)) {
+        if (ItemCollision_Check(self) == 1 && w->driver != ItemTracker_GetTargetKart(self)) {
             ItemHit_Dispatch(self, 0, 0, 0);
             ItemObject_DispatchVtable18_GetState(ItemTracker_GetTargetKart(self));
-            *(int *)(*(unsigned char **)(self->work + 0x98) + 0x290) = 1;
+            w->driver->itemResult = 1;
         }
         if (self->sprite.animated) {
             ItemTracker_SetTrackPhase(self, 1);
@@ -72,11 +74,11 @@ void fn_80112738(ItemObject *self)
             ItemTracker_SetTrackPhase(self, 0);
         }
         if (self->sprite.animated) {
-            Mtx_Copy(self->sprite.matrix, KartDriver_GetJointByIdx(*(void **)(self->work + 0x98), 0xF));
+            Mtx_Copy(self->sprite.matrix, KartDriver_GetJointByIdx(w->driver, 0xF));
             Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
             self->scale = lbl_806D699C;
         }
-        if (*(signed char *)(self->work + 0xA0)) {
+        if (w->launch) {
             ItemTracker_ReleaseLock(self);
             ItemObject_DecrementCategoryBudget(self);
             SpriteSlot_Container_Free(self);
@@ -84,8 +86,8 @@ void fn_80112738(ItemObject *self)
         }
         break;
     }
-    ItemObject_TickTimer((unsigned int *)(self->work + 0x4));
-    ItemObject_TickTimer((unsigned int *)(self->work + 0x8));
-    ItemObject_TickTimer((unsigned int *)(self->work + 0xC));
-    ItemObject_TickTimer((unsigned int *)(self->work + 0x10));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }

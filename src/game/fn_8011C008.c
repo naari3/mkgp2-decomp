@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
@@ -27,7 +28,7 @@ extern const float lbl_806D6CFC;
 extern const float lbl_806D6D04;
 extern const float lbl_806D6D08;
 
-void fn_8011C008(ItemObject *self, unsigned char *ctx)
+void fn_8011C008(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec t;
     Vec dir;
@@ -39,18 +40,18 @@ void fn_8011C008(ItemObject *self, unsigned char *ctx)
     switch (self->step) {
     case 0:
         Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
-        Item_PrepareHitRebound(self, ctx + 0x40, ctx + 0x34, ctx + 0x4);
+        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
         self->step++;
     case 1:
         break;
     }
-    dir = *(Vec *)(ctx + 0x34);
-    Vec3_AddNormalizedXZ(self, ctx + 0x40, &dir);
-    Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(*(void **)(ctx + 0x9C)));
-    Vec3_Add_DestFirst(&self->position, &t, ctx + 0x40);
-    if (*(unsigned int *)(ctx + 0x4) == 0) {
-        if (ctx[0]) {
-            ItemHit_Dispatch(self, 0, &self->position, *(void **)(ctx + 0x9C));
+    dir = sub->anchor;
+    Vec3_AddNormalizedXZ(self, &sub->vel, &dir);
+    Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
+    Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
+    if (sub->timers[0] == 0) {
+        if (sub->u00.directHit) {
+            ItemHit_Dispatch(self, 0, &self->position, sub->target);
         }
         for (i = 0; i < 3; i++) {
             e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
@@ -62,7 +63,7 @@ void fn_8011C008(ItemObject *self, unsigned char *ctx)
                 Vec2_RotateY(e + 0xA4, e + 0xA4, lbl_806D6CFC * Rand_RangeFloat(lbl_806D6D04, lbl_806D6D08));
                 e[0x190] = 1;
                 e[0x191] = 3;
-                *(void **)(e + 0x11C) = *(void **)(ctx + 0x9C);
+                *(void **)(e + 0x11C) = sub->target;
                 e[0x192] = 0;
                 GetSpawnPosition(e + 0x120, 0.5f, 1.0f, 1.0f);
                 e[0x193] = 1;

@@ -1,8 +1,9 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_80108484(ItemObject *self, unsigned char *ctx);
+extern void fn_80108484(ItemObject *self, ItemWorkCommon *sub);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -30,7 +31,7 @@ static inline void ItemObject_TickTimer(unsigned int *t)
 
 void fn_80108B04(ItemObject *self)
 {
-    unsigned char *sub = self->work;
+    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Vec pos;
     Vec rot;
     Vec se0;
@@ -42,7 +43,7 @@ void fn_80108B04(ItemObject *self)
     case 0:
         self->kind = 0x69;
         SpriteSlot_InitNonLoop(&self->sprite, lbl_806CF3E0[self->variant]);
-        sub[0x90] = 1;
+        sub->active = 1;
         self->hitPriority = 2;
         self->hitState = 0;
         self->state = 1;
@@ -58,7 +59,7 @@ void fn_80108B04(ItemObject *self)
             e = DrawEffect_SpawnDirect(Effect_KartAttach_Res59_Update);
             if (e) {
                 Vec3_Copy(e + 0x8C, &self->position);
-                *(int *)(e + 0x11C) = *(int *)(sub + 0x9C);
+                *(int *)(e + 0x11C) = (int)sub->target;
                 if (self->mode == 0) {
                     *(int *)(e + 0x10) = 1;
                 }
@@ -72,13 +73,13 @@ void fn_80108B04(ItemObject *self)
             case 0:
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->sprite.castShadow = 0;
-                *(float *)(sub + 0x14) = 0.0f;
-                *(float *)(sub + 0x18) = self->scale;
+                sub->u14.tether = 0.0f;
+                sub->u18.tetherScale = self->scale;
                 self->step++;
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, sub + 0x14, *(float *)(sub + 0x18), 0.0f, 0.0f)) {
+            if (Item_AdvanceTetherToJoint13(self, &sub->u14.tether, sub->u18.tetherScale, 0.0f, 0.0f)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -90,7 +91,7 @@ void fn_80108B04(ItemObject *self)
             e = DrawEffect_SpawnDirect(Effect_KartAttach_Res59_Update);
             if (e) {
                 Vec3_Copy(e + 0x8C, &self->position);
-                *(int *)(e + 0x11C) = *(int *)(sub + 0x9C);
+                *(int *)(e + 0x11C) = (int)sub->target;
                 if (self->mode == 0) {
                     *(int *)(e + 0x10) = 1;
                 }
@@ -104,14 +105,14 @@ void fn_80108B04(ItemObject *self)
             case 0:
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(sub + 0x34, &self->position, &self->hitBy->position);
-                *(unsigned int *)(sub + 0x4) = 30;
+                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+                sub->timers[0] = 30;
                 self->step++;
             case 1:
                 break;
             }
             Item_DecayVelocityScalar(self, 2.0f);
-            if (Item_OrbitAnchorKart(self, sub + 0x34, *(unsigned int *)(sub + 0x4), 0.0f, 0.0f)) {
+            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.0f, 0.0f)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -121,15 +122,15 @@ void fn_80108B04(ItemObject *self)
             switch (self->step) {
             case 0:
                 if (cb != 5) {
-                    *(unsigned int *)(sub + 0x4) = 10;
+                    sub->timers[0] = 10;
                 } else {
-                    *(unsigned int *)(sub + 0x4) = 0;
+                    sub->timers[0] = 0;
                 }
                 self->step++;
             case 1:
                 break;
             }
-            if (*(unsigned int *)(sub + 0x4) == 0) {
+            if (sub->timers[0] == 0) {
                 self->sprite.alpha = self->sprite.alpha - 0.05f;
                 if (self->sprite.alpha < 0.0f) {
                     self->sprite.animated = 0;
@@ -147,15 +148,15 @@ void fn_80108B04(ItemObject *self)
             switch (self->step) {
             case 0:
                 if (cb != 5) {
-                    *(unsigned int *)(sub + 0x4) = 10;
+                    sub->timers[0] = 10;
                 } else {
-                    *(unsigned int *)(sub + 0x4) = 0;
+                    sub->timers[0] = 0;
                 }
                 self->step++;
             case 1:
                 break;
             }
-            if (*(unsigned int *)(sub + 0x4) == 0) {
+            if (sub->timers[0] == 0) {
                 self->sprite.alpha = self->sprite.alpha - 0.05f;
                 if (self->sprite.alpha < 0.0f) {
                     self->sprite.animated = 0;
@@ -182,8 +183,8 @@ void fn_80108B04(ItemObject *self)
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
-    ItemObject_TickTimer((unsigned int *)(sub + 0x4));
-    ItemObject_TickTimer((unsigned int *)(sub + 0x8));
-    ItemObject_TickTimer((unsigned int *)(sub + 0xC));
-    ItemObject_TickTimer((unsigned int *)(sub + 0x10));
+    ItemObject_TickTimer(&sub->timers[0]);
+    ItemObject_TickTimer(&sub->timers[1]);
+    ItemObject_TickTimer(&sub->timers[2]);
+    ItemObject_TickTimer(&sub->timers[3]);
 }

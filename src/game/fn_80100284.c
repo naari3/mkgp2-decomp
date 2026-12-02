@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
@@ -7,7 +8,7 @@ extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void Item_RenderFlyingFromKart(ItemObject *self, void *gabyou, int flag, float a, float b, float c);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void SpriteSlot_Container_Free(ItemObject *self);
+extern void SpriteSlot_Container_Free(void *self);
 extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
@@ -29,7 +30,7 @@ extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern int Item_AdvanceFallingDrop(ItemObject *self, int *landed, int flag, float k);
 
-void fn_80100284(ItemObject *self, unsigned char *sub)
+void fn_80100284(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec apPos;
     Vec apVel;
@@ -45,38 +46,38 @@ void fn_80100284(ItemObject *self, unsigned char *sub)
         switch (self->subStep) {
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-            *(void **)(sub + 0x5C) = ItemObject_AllocGabyou();
+            sub->child = ItemObject_AllocGabyou();
             SpriteSlot_SetScale(&self->sprite, 0.0f);
             self->sprite.animated = 1;
             self->sprite.alpha = 0.0f;
             self->subStep++;
         case 1:
-            Item_RenderFlyingFromKart(self, *(void **)(sub + 0x5C), 1, -0.8f, 2.356194f, 1.2f);
-            g = *(void **)(sub + 0x5C);
+            Item_RenderFlyingFromKart(self, sub->child, 1, -0.8f, 2.356194f, 1.2f);
+            g = sub->child;
             if (g != 0) {
                 SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, (unsigned char)self->sprite.anim, *(float *)((unsigned char *)g + 0x20));
             }
-            if (FinalLapCoinJump_CheckActiveForObject(*(void **)(sub + 0x98))) {
+            if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                 self->sprite.animated = 0;
             } else {
                 self->sprite.animated = 1;
             }
-            switch (*(signed char *)(sub + 0xA0)) {
+            switch (sub->launch) {
             case 1:
                 self->sprite.animated = 1;
-                sub[0xA0] = 0;
+                sub->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                SpriteSlot_Container_Free(*(void **)(sub + 0x5C));
-                *(void **)(sub + 0x5C) = 0;
+                SpriteSlot_Container_Free(sub->child);
+                sub->child = 0;
                 Item_InitLaunchFromKart(self, 0, 1.0f, 0.0f);
                 SpriteSlot_SetScale(&self->sprite, 1.0f);
                 self->step++;
                 self->subStep = 0;
                 break;
             case 2:
-                sub[0xA0] = 0;
-                SpriteSlot_Container_Free(*(void **)(sub + 0x5C));
-                *(void **)(sub + 0x5C) = 0;
+                sub->launch = 0;
+                SpriteSlot_Container_Free(sub->child);
+                sub->child = 0;
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -92,8 +93,8 @@ void fn_80100284(ItemObject *self, unsigned char *sub)
             ItemTracker_SetTrackPhase(self, 1);
             self->hitState = 1;
             self->sprite.castShadow = 1;
-            *(unsigned int *)(sub + 0x4) = 10;
-            *(unsigned int *)(sub + 0x8) = 0;
+            sub->timers[0] = 10;
+            sub->timers[1] = 0;
             self->subStep++;
         case 1:
             break;
@@ -105,11 +106,11 @@ void fn_80100284(ItemObject *self, unsigned char *sub)
         hit = ItemCollision_Check(self);
         switch (hit) {
         case 1:
-            fn_801B1D5C(*(void **)(sub + 0x98), ItemTracker_GetTargetKart(self),
+            fn_801B1D5C(sub->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
         case 2:
             if (hit == 2) {
-                fn_801B1660(*(void **)(sub + 0x98), ItemTracker_GetTargetKart(self));
+                fn_801B1660(sub->driver, ItemTracker_GetTargetKart(self));
             }
             if (hit == 1) {
                 ItemHit_Dispatch(self, 0, &self->position, 0);
@@ -121,18 +122,18 @@ void fn_80100284(ItemObject *self, unsigned char *sub)
             self->mode = 0;
             return;
         case 3:
-            fn_801B158C(*(void **)(sub + 0x98), ItemTracker_GetTargetKart(self));
-            *(int *)(sub + 0x7C) = 0;
+            fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
+            sub->approach = 0;
             apVel = self->velocity;
             apPos = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
-            *(unsigned int *)(sub + 0x8) = 5;
+            sub->timers[1] = 5;
             break;
         case 4:
-            fn_801B14B8(*(void **)(sub + 0x98), ItemTracker_GetTargetKart(self));
-            *(void **)(sub + 0x9C) = ItemTracker_GetTargetKart(self);
+            fn_801B14B8(sub->driver, ItemTracker_GetTargetKart(self));
+            sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             self->state = 2;
@@ -143,7 +144,7 @@ void fn_80100284(ItemObject *self, unsigned char *sub)
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (*(unsigned int *)(sub + 0x8) == 0) {
+        if (sub->timers[1] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((signed char)self->hitState == 2) {
@@ -187,7 +188,7 @@ void fn_80100284(ItemObject *self, unsigned char *sub)
             self->mode = 9;
             return;
         }
-        if (*(unsigned int *)(sub + 0x4) == 0) {
+        if (sub->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             self->state = 2;

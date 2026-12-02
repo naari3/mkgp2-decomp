@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
@@ -23,7 +24,7 @@ extern const float lbl_806D6958;
 extern const float lbl_806D695C;
 extern const float lbl_806D6950;
 
-void fn_80111124(ItemObject *self, unsigned char *ctx)
+void fn_80111124(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec t;
     Vec dir;
@@ -35,8 +36,8 @@ void fn_80111124(ItemObject *self, unsigned char *ctx)
     case 0:
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, lbl_806D6948);
         SpriteSlot_SetScale(&self->sprite, lbl_806D694C);
-        if (*(void **)(ctx + 0x9C)) {
-            Item_PrepareHitRebound(self, ctx + 0x40, ctx + 0x34, ctx + 0x4);
+        if (sub->target) {
+            Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
             self->step = 1;
             self->subStep = 0;
         } else {
@@ -45,15 +46,15 @@ void fn_80111124(ItemObject *self, unsigned char *ctx)
         }
         break;
     case 1:
-        dir = *(Vec *)(ctx + 0x34);
-        Vec3_AddNormalizedXZ(self, ctx + 0x40, &dir);
-        Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(*(void **)(ctx + 0x9C)));
-        Vec3_Add_DestFirst(&self->position, &t, ctx + 0x40);
-        if (*(unsigned int *)(ctx + 0x4) == 0) {
-            if (ctx[0]) {
-                ItemHit_Dispatch(self, 0, 0, *(void **)(ctx + 0x9C));
+        dir = sub->anchor;
+        Vec3_AddNormalizedXZ(self, &sub->vel, &dir);
+        Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
+        Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
+        if (sub->timers[0] == 0) {
+            if (sub->u00.directHit) {
+                ItemHit_Dispatch(self, 0, 0, sub->target);
             }
-            Vec3_Copy(&self->velocity, ctx + 0x34);
+            Vec3_Copy(&self->velocity, &sub->anchor);
             self->step = 2;
             self->subStep = 0;
         }
@@ -65,17 +66,17 @@ void fn_80111124(ItemObject *self, unsigned char *ctx)
                 e = DrawEffect_SpawnDirect(EffectVfx88_DustHelix_Tick);
                 if (e) {
                     Vec3_Copy(e + 0x8C, &self->position);
-                    *(void **)(e + 0x11C) = *(void **)(ctx + 0x9C);
+                    *(void **)(e + 0x11C) = sub->target;
                 }
             }
             pos = self->position;
             SoundMgr_PlaySE_Positional(0xAE, &pos, 0);
-            *(unsigned int *)(ctx + 0x4) = 60;
+            sub->timers[0] = 60;
             self->subStep++;
         case 1:
             break;
         }
-        if (*(unsigned int *)(ctx + 0x4) == 0) {
+        if (sub->timers[0] == 0) {
             self->sprite.alpha = self->sprite.alpha - lbl_806D6958;
             if (self->sprite.alpha < lbl_806D6948) {
                 self->sprite.animated = 0;

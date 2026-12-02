@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern void *KartDriver_GetKartRootMtx(void *kart);
@@ -39,7 +40,7 @@ static inline void SetForward(void *p, float z)
     GetSpawnPosition(p, 0.0f, 0.0f, z);
 }
 
-void fn_8011562C(ItemObject *self, unsigned char *ctx)
+void fn_8011562C(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec root;
     Vec hand;
@@ -49,19 +50,19 @@ void fn_8011562C(ItemObject *self, unsigned char *ctx)
     unsigned char *e;
     float r;
 
-    Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(*(void **)(ctx + 0x9C)));
+    Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(sub->target));
     switch (self->step) {
     case 0:
-        Item_PrepareHitRebound(self, ctx + 0x40, ctx + 0x34, ctx + 0x4);
+        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
         self->step++;
     case 1:
-        if (*(unsigned int *)(ctx + 0x4) == 0) {
-            if (ctx[0]) {
-                ItemHit_Dispatch(self, 0, &self->position, *(void **)(ctx + 0x9C));
+        if (sub->timers[0] == 0) {
+            if (sub->u00.directHit) {
+                ItemHit_Dispatch(self, 0, &self->position, sub->target);
                 e = ItemObject_AllocFromPool(CarrotItemEffect_Update);
-                *(void **)(e + 0x188) = *(void **)(ctx + 0x9C);
+                *(void **)(e + 0x188) = sub->target;
             }
-            Mtx44_GetTranslation_RowMajor(&hand, KartDriver_GetJointByIdx(*(void **)(ctx + 0x9C), 0xF));
+            Mtx44_GetTranslation_RowMajor(&hand, KartDriver_GetJointByIdx(sub->target, 0xF));
             for (i = 0; i < 5; i++) {
                 e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
                 if (e) {
@@ -71,7 +72,7 @@ void fn_8011562C(ItemObject *self, unsigned char *ctx)
                     Vec2_RotateY(e + 0xA4, e + 0xA4, lbl_806D6A90 * Rand_RangeFloat(lbl_806D6A98, lbl_806D6A9C));
                     e[0x190] = 0;
                     e[0x191] = 1;
-                    *(void **)(e + 0x11C) = *(void **)(ctx + 0x9C);
+                    *(void **)(e + 0x11C) = sub->target;
                     e[0x192] = 1;
                     GetSpawnPosition(e + 0x120, lbl_806D6AA0, lbl_806D6AA0, lbl_806D6AA0);
                     e[0x193] = 1;
@@ -92,8 +93,8 @@ void fn_8011562C(ItemObject *self, unsigned char *ctx)
         }
         break;
     }
-    dir = *(Vec *)(ctx + 0x34);
-    Vec3_AddNormalizedXZ(self, ctx + 0x40, &dir);
-    Vec3_Add_DestFirst(&self->position, &root, ctx + 0x40);
+    dir = sub->anchor;
+    Vec3_AddNormalizedXZ(self, &sub->vel, &dir);
+    Vec3_Add_DestFirst(&self->position, &root, &sub->vel);
     Item_DecayVelocityScalar(self, lbl_806D6A6C);
 }

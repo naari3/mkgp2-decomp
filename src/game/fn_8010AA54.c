@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
@@ -16,7 +17,7 @@ extern const float lbl_806D67BC;
 extern const float lbl_806D67AC;
 extern const float lbl_806D678C;
 
-void fn_8010AA54(ItemObject *self, unsigned char *ctx)
+void fn_8010AA54(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec kpos;
     Vec root;
@@ -27,26 +28,26 @@ void fn_8010AA54(ItemObject *self, unsigned char *ctx)
     switch (self->step) {
     case 0:
         pos0 = self->position;
-        ItemObject_GetGroundTypeAt(&pos0, (float *)(ctx + 0x14), 0);
+        ItemObject_GetGroundTypeAt(&pos0, &sub->u14.groundY, 0);
         if (self->mode != 5) {
-            *(unsigned int *)(ctx + 0x4) = 10;
+            sub->timers[0] = 10;
         } else {
-            *(unsigned int *)(ctx + 0x4) = 0;
+            sub->timers[0] = 0;
         }
         if (self->mode == 5) {
             self->velocity.y = lbl_806D6788;
         }
-        if (*(void **)(ctx + 0x9C)) {
-            Mtx44_GetTranslation_RowMajor(&kpos, KartDriver_GetKartRootMtx(*(void **)(ctx + 0x9C)));
-            Vec3_Subtract_DestFirst(ctx + 0x34, &self->position, &kpos);
-            Vec3_Copy(ctx + 0x40, &self->velocity);
+        if (sub->target) {
+            Mtx44_GetTranslation_RowMajor(&kpos, KartDriver_GetKartRootMtx(sub->target));
+            Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kpos);
+            Vec3_Copy(&sub->vel, &self->velocity);
             GetSpawnPosition(&self->velocity, lbl_806D6788, lbl_806D6788, lbl_806D6788);
         }
         self->step++;
     case 1:
         break;
     }
-    if (*(unsigned int *)(ctx + 0x4) == 0) {
+    if (sub->timers[0] == 0) {
         self->sprite.alpha = self->sprite.alpha - lbl_806D679C;
         if (self->sprite.alpha < lbl_806D6788) {
             self->sprite.animated = 0;
@@ -55,20 +56,20 @@ void fn_8010AA54(ItemObject *self, unsigned char *ctx)
             return;
         }
     }
-    if (*(void **)(ctx + 0x9C) == 0) {
+    if (sub->target == 0) {
         if (self->mode != 5) {
             self->velocity.y += lbl_806D67BC;
         }
         pos = self->position;
         if (ItemObject_GetGroundTypeAt(&pos, &groundY, 0)) {
-            self->position.y = self->position.y + (groundY - *(float *)(ctx + 0x14));
-            *(float *)(ctx + 0x14) = groundY;
+            self->position.y = self->position.y + (groundY - sub->u14.groundY);
+            sub->u14.groundY = groundY;
         }
     } else {
-        *(float *)(ctx + 0x44) += lbl_806D67BC;
-        Vec3_Add_DestFirst(ctx + 0x34, ctx + 0x34, ctx + 0x40);
-        Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(*(void **)(ctx + 0x9C)));
-        Vec3_Add_DestFirst(&self->position, &root, ctx + 0x34);
+        sub->vel.y += lbl_806D67BC;
+        Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
+        Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(sub->target));
+        Vec3_Add_DestFirst(&self->position, &root, &sub->anchor);
     }
     switch (self->mode) {
     case 1:

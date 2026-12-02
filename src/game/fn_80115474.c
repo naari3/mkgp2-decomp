@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
@@ -12,7 +13,7 @@ extern const float lbl_806D6A7C;
 extern const float lbl_806D6A80;
 extern const float lbl_806D6A6C;
 
-void fn_80115474(ItemObject *self, unsigned char *ctx)
+void fn_80115474(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec pos;
     float groundY;
@@ -28,7 +29,7 @@ void fn_80115474(ItemObject *self, unsigned char *ctx)
             if (self->position.y - lbl_806D6A78 * self->scale < groundY) {
                 self->position.y = groundY + lbl_806D6A78 * self->scale;
                 GetSpawnPosition(&self->velocity, lbl_806D6A68, lbl_806D6A68, lbl_806D6A68);
-                *(unsigned int *)(ctx + 0x4) = 10;
+                sub->timers[0] = 10;
                 self->step++;
             }
         } else {
@@ -37,7 +38,7 @@ void fn_80115474(ItemObject *self, unsigned char *ctx)
         break;
     case 2:
         self->rotation.y = BuildOrientationFromYaw(lbl_806D6A7C + self->rotation.y);
-        if (*(unsigned int *)(ctx + 0x4) == 0) {
+        if (sub->timers[0] == 0) {
             self->sprite.alpha = self->sprite.alpha - lbl_806D6A80;
             if (self->sprite.alpha < lbl_806D6A68) {
                 self->sprite.animated = 0;

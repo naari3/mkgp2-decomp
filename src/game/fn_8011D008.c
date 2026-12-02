@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
@@ -11,6 +12,7 @@ extern float lbl_806D6D4C;
 
 void fn_8011D008(ItemObject *self)
 {
+    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     int i;
     unsigned char *o;
 
@@ -23,19 +25,19 @@ void fn_8011D008(ItemObject *self)
     case 1:
         break;
     }
-    if (FinalLapCoinJump_CheckActiveForObject(*(void **)(self->work + 0x98))) {
+    if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
     }
-    if (*(signed char *)(self->work + 0xA0)) {
-        if (*(signed char *)(self->work + 0xA0) == 1) {
+    if (w->launch) {
+        if (w->launch == 1) {
             for (i = 0; i < 3; i++) {
                 o = ItemObject_SpawnWithAlias(0x8D, 0xFF);
                 if (o) {
                     *(int *)(o + 0x10) = i;
-                    *(int *)(o + 0x180) = *(int *)(self->work + 0x94);
-                    *(int *)(o + 0x184) = *(int *)(self->work + 0x98);
+                    *(int *)(o + 0x180) = (int)w->owner;
+                    *(int *)(o + 0x184) = (int)w->driver;
                 }
             }
         }
