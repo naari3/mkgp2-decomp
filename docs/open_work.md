@@ -350,6 +350,11 @@ Tried without result this round:
   carobject unroll limit, fn_8019FA30 opt_loop_invariants,
   Terrain_WallEdgeTest opt_propagation, clFlowCourse opt_common_subs: all
   still needed.
+- tools/extab_order.json sweep (2026-12-02): 130 of the 200 entries were
+  not needed (each unit rebuilt without its entry, main.dol OK); 70 remain.
+  clEnemyHitPosture is among the removed ones. tools/data_order.json: every
+  entry is still needed. To repeat the sweep, rebuild the unit with its
+  entry restored after each test, or the next test reads a stale object.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 

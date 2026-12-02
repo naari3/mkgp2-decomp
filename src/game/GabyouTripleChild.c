@@ -175,7 +175,7 @@ static inline void Mtx44_TransformVec3_ByValue(Vec3 *out, const Mtx44 m, Vec3 in
 
 /* Manual exception metadata for Update (compiled with exceptions off).
  * postprocess_extab_user.py renames .extab_user/.extabindex_user sections
- * and symbols after compilation. Emit order (extab_order.json):
+ * and symbols after compilation. Emit order (the natural one, no extab_order entry):
  * TickHitResolve (CW auto) -> TickActive (CW auto) -> Update (manual). */
 void GabyouTripleChild_TickActive(GabyouTripleChild *self, GabyouTripleChildSub *sub);
 void GabyouTripleChild_Update(GabyouTripleChild *self);
