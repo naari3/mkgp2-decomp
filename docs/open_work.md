@@ -1284,6 +1284,12 @@ Tried without result this round:
   demoEntries[index].character, 1, 0);`). Nested, the right-to-left
   argument order puts the slot argument's load before the inner call.
   Rule `nested-call-arg-order-needs-result-local`.
+  NokoNokoChallenge_CalcResultText, both markers (LANDED, removed): the
+  cup test is `CupIndexAt(&g_cupId)`, an inline that takes the cup's
+  address untyped. That one change gives the reload of g_cupId after the
+  test (no `volatile` on the extern) and the index in a second register
+  with both arms kept (no `idx = cup; idx--`). A `const int *` parameter
+  does not (9 lines); rule `reload-is-inline-with-converted-pointer`.
   fn_80105CC4 `kind++; kind--`: only the order of `extsb r29` (kind) and
   `clrlwi r28` (sub) in the loop preheader differs without it. A
   `signed char` parameter is wrong (the target subtracts 3 from the raw

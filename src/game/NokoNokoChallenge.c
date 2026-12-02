@@ -6,10 +6,7 @@
 #include "game/types/PlayerData.h"
 
 extern int g_characterId;
-/* fakematch (permuter): natural code is `extern int g_cupId;`. The target
- * reloads g_cupId for the call after testing the cup index; only volatile
- * stops mwcc from reusing the first load. */
-extern volatile int g_cupId;
+extern int g_cupId;
 extern int g_roundIndex;
 extern int g_ccClass;
 extern PlayerData g_playerData;
@@ -62,15 +59,16 @@ static inline int CupIndex(int cup) {
     }
     return cup;
 }
-static inline int CupIndex2(int cup) {
-    int idx;
-    if (cup >= 9) {
-        idx = cup - 9;
+/* The same index, taken from where the cup is stored. The pointer comes in
+ * untyped: the conversion keeps this read apart from the caller's own reads
+ * of the cup (the target loads g_cupId again right after the test) and the
+ * index is computed in a second register, both arms kept. */
+static inline int CupIndexAt(const void *cup) {
+    int idx = *(const int *)cup;
+    if (idx >= 9) {
+        idx -= 9;
     } else {
-        /* fakematch (permuter): natural code is `idx = cup - 1;`, which mwcc
-         * if-converts (hoists above the branch); the target keeps both arms. */
-        idx = cup;
-        idx--;
+        idx -= 1;
     }
     return idx;
 }
@@ -84,7 +82,7 @@ int NokoNokoChallenge_CalcResultText(void *self, unsigned char goal, int text) {
     int result = 0;
     int afterFinal = g_roundIndex > 3;
     if (goal) {
-        if (CupIndex2(g_cupId) >= 0) {
+        if (CupIndexAt(&g_cupId) >= 0) {
             if (RoundCupIsCompleted(&g_playerData, g_ccClass, g_cupId, afterFinal) == 1) {
                 result = 1;
             }
