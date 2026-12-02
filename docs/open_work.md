@@ -233,6 +233,12 @@ Tried without result this round:
 - CardData_InitDefaults `if (i == sizeof(data->name)) return;`: without it
   2 lines (LR load after the r30/r31 restores); explicit `return;`, the
   one-line loop: 2; name loop moved last: 18; returning `data`: 113.
+- FlowCardCheck `DeleteCardPage` under `defer_codegen off`: the plain loop
+  (or a static inline helper) emits ~clFlowCCInterface right after the scene
+  destructor. A strong (non-inline) ~clFlowCCInterface gives the target text
+  order but makes the vtable global and moves it in .data.
+- BattleContinueScene: the VHolder<Panel> explicit specialization was not
+  needed (removed, 151505398).
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
