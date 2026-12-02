@@ -59,12 +59,8 @@ extern char lbl_80330380[];
 void StarItem_BoundToVictimTick(Item *, StarWork *);
 
 /* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
-
 
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-
 
 /* --- asm function bodies (.text order = fn address order) --- */
 typedef struct StarDriverFlags {
@@ -363,12 +359,8 @@ extern unsigned int EffectVfx82_FieldItemDropPuff_Tick[];
 void StarItem_FlightAndLockOnTick(Item *, StarWork *);
 
 /* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
-
 
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-
 
 /* --- asm function bodies (.text order = fn address order) --- */
 typedef struct StarFlightConstants {

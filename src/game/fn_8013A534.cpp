@@ -16,10 +16,6 @@ extern unsigned int lbl_806D7408;
 extern void __dt__11ScopedTimerFv();
 void fn_8013A534(void);
 
-#pragma section R ".extab_user"
-
-#pragma section R ".extabindex_user"
-
 }
 
 class ScopedTimer {

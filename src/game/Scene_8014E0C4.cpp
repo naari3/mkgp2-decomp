@@ -1153,134 +1153,6 @@ void *fn_80157820(void *l);
 ListHead *dtor_80157850(ListHead *self, short flag);
 ListHead *dtor_801578C8(ListHead *self, short flag);
 
-#pragma section R ".extab_user"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#pragma section R ".extabindex_user"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 
@@ -1544,14 +1416,6 @@ extern void fn_801F7D50();
 extern unsigned int g_kartStartSlot;
 extern const float lbl_806D8068;
 void *fn_8014D848(void);
-
-#pragma section R ".extab_user"
-
-
-
-#pragma section R ".extabindex_user"
-
-
 
 }
 
@@ -1989,10 +1853,6 @@ struct SceneCacheList {
 extern "C" {
 void MemoryManager_TimedFree(void *p);
 List *fn_8014E04C(List *self, short flag);
-
-#pragma section R ".extab_user"
-
-#pragma section R ".extabindex_user"
 
 }
 

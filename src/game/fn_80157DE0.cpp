@@ -210,20 +210,6 @@ void fn_8015915C(void);
 void fn_801596D4(void);
 void fn_80159BD0(void);
 
-#pragma section R ".extab_user"
-
-
-
-
-
-
-#pragma section R ".extabindex_user"
-
-
-
-
-
-
 }
 
 static inline InputView *input_state(void)

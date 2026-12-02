@@ -17,10 +17,6 @@ extern void *lbl_806D1534;
 extern int lbl_806D1538;
 void fn_8013A6F8(void);
 
-#pragma section R ".extab_user"
-
-#pragma section R ".extabindex_user"
-
 }
 
 
