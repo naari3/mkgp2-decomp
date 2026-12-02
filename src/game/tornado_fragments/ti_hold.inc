@@ -2,7 +2,6 @@
 extern void DbgScene_CopyMatrix3x4Transpose();
 
 extern void GabyouItem_BuildLocalTransformFromHandJoint(void *, int, float, float, float);
-extern char *ItemObject_AllocFromPool();
 extern void ItemObject_DecrementCategoryBudget();
 extern void Item_InitLaunchFromKart(void *, void *, float, float);
 
@@ -38,110 +37,107 @@ typedef const char *TornadoNamePool;
 
 #pragma exceptions on
 #pragma use_lmw_stmw on
-void TornadoItem_HoldTick(char *self)
+void TornadoItem_HoldTick(ItemObject *self)
 {
     float handMtx[16];
     float m[16];
     TornadoNamePool names = TORNADO_NAME_BASE;
-    char *slot;
-    char *sub = self + 0xec;
+    TornadoFlightWork *sub = TORNADO_WORK(self);
     int i;
-    char *shot;
+    ItemObject *shot;
 
-    switch (TI_S8(self, 0xc8)) {
+    switch (self->state) {
     case 0:
-        slot = sub;
-        for (i = 0; i < 3; i++, slot += sizeof(char *)) {
-            TI_PTR(slot, 0x5c) = ItemObject_AllocFromPool(fn_800D748C);
-            if (TI_PTR(slot, 0x5c) != 0) {
-                SpriteSlot_InitNonLoop(TI_PTR(slot, 0x5c) + 0x14, 0x4f);
-                TI_U8(TI_PTR(slot, 0x5c), 0x14) = 4;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(TI_PTR(slot, 0x5c) + 0x14, 1);
+        for (i = 0; i < 3; i++) {
+            sub->children[i] = ItemObject_AllocFromPool(fn_800D748C);
+            if (sub->children[i] != 0) {
+                SpriteSlot_InitNonLoop(&sub->children[i]->sprite, 0x4f);
+                sub->children[i]->sprite.flags = 4;
+                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&sub->children[i]->sprite, 1);
                 switch (i) {
                 case 0:
-                    SpriteSlot_SetJointVisibilityByName(TI_PTR(slot, 0x5c) + 0x14, TORNADO_JOINT_NAME(names, 0), 0x10, 0);
-                    SpriteSlot_SetJointVisibilityByName(TI_PTR(slot, 0x5c) + 0x14, TORNADO_JOINT_NAME(names, 1), 0x10, 1);
-                    SpriteSlot_SetJointVisibilityByName(TI_PTR(slot, 0x5c) + 0x14, TORNADO_JOINT_NAME(names, 2), 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, TORNADO_JOINT_NAME(names, 0), 0x10, 0);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, TORNADO_JOINT_NAME(names, 1), 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, TORNADO_JOINT_NAME(names, 2), 0x10, 1);
                     break;
                 case 1:
                     /* the target really addresses slot 0 here and slot 1 in case 2 */
-                    SpriteSlot_SetJointVisibilityByName(TI_PTR(sub, 0x5c) + 0x14, TORNADO_JOINT_NAME(names, 0), 0x10, 1);
-                    SpriteSlot_SetJointVisibilityByName(TI_PTR(sub, 0x5c) + 0x14, TORNADO_JOINT_NAME(names, 1), 0x10, 0);
-                    SpriteSlot_SetJointVisibilityByName(TI_PTR(sub, 0x5c) + 0x14, TORNADO_JOINT_NAME(names, 2), 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[0]->sprite, TORNADO_JOINT_NAME(names, 0), 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[0]->sprite, TORNADO_JOINT_NAME(names, 1), 0x10, 0);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[0]->sprite, TORNADO_JOINT_NAME(names, 2), 0x10, 1);
                     break;
                 case 2:
-                    SpriteSlot_SetJointVisibilityByName(TI_PTR(sub, 0x5c + sizeof(char *)) + 0x14, TORNADO_JOINT_NAME(names, 0), 0x10, 1);
-                    SpriteSlot_SetJointVisibilityByName(TI_PTR(sub, 0x5c + sizeof(char *)) + 0x14, TORNADO_JOINT_NAME(names, 1), 0x10, 1);
-                    SpriteSlot_SetJointVisibilityByName(TI_PTR(sub, 0x5c + sizeof(char *)) + 0x14, TORNADO_JOINT_NAME(names, 2), 0x10, 0);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[1]->sprite, TORNADO_JOINT_NAME(names, 0), 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[1]->sprite, TORNADO_JOINT_NAME(names, 1), 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[1]->sprite, TORNADO_JOINT_NAME(names, 2), 0x10, 0);
                     break;
                 }
-                TI_F32(TI_PTR(slot, 0x5c), 0x100) = lbl_806D6264;
+                TORNADO_WORK(sub->children[i])->motion.angle = lbl_806D6264;
             }
         }
-        TI_F32(self, 0x2c) = lbl_806D6264;
-        TI_U8(self, 0xc8) = 1;
+        self->sprite.alpha = lbl_806D6264;
+        self->state = 1;
         break;
     case 1:
         break;
     }
 
     if (FinalLapCoinJump_CheckActiveForObject(TI_PTR(sub, 0x98)) != 0) {
-        TI_U8(self, 0x28) = 0;
+        self->sprite.animated = 0;
     } else {
-        TI_U8(self, 0x28) = 1;
+        self->sprite.animated = 1;
     }
 
     if (TI_S8(sub, 0xa0) != 0) {
         if (TI_S8(sub, 0xa0) == 1) {
             shot = ItemObject_AllocFromPool(Tornado_FlightTick);
             if (shot != 0) {
-                TI_U8(shot, 0x1dc) = TI_U8(sub, 0xf0);
-                TI_U32(shot, 0x1e0) = TI_U32(sub, 0xf4);
-                Mtx44_GetTranslation_RowMajor((float *)(shot + 0xa0), KartDriver_GetJointByIdx(TI_PTR(sub, 0x98), 12));
-                Vec3_Copy((float *)(shot + 0x190), (float *)(sub + 0xa4));
-                TI_U32(shot, 0x180) = TI_U32(sub, 0x94);
-                TI_PTR(shot, 0x184) = TI_PTR(sub, 0x98);
-                Item_InitLaunchFromKart(shot, sub + 0x34, lbl_806D6260, lbl_806D6264);
+                TI_U8(shot->work, 0xf0) = TI_U8(sub, 0xf0);
+                TI_U32(shot->work, 0xf4) = TI_U32(sub, 0xf4);
+                Mtx44_GetTranslation_RowMajor(&shot->position.x, KartDriver_GetJointByIdx(TI_PTR(sub, 0x98), 12));
+                Vec3_Copy((float *)((char *)shot->work + 0xa4), (float *)((char *)sub + 0xa4));
+                TI_U32(shot->work, 0x94) = TI_U32(sub, 0x94);
+                TI_PTR(shot->work, 0x98) = TI_PTR(sub, 0x98);
+                Item_InitLaunchFromKart(shot, &sub->anchor, lbl_806D6260, lbl_806D6264);
             }
         }
-        for (i = 0; i < 3; i++, sub += sizeof(char *)) {
-            SpriteSlot_Container_Free(TI_PTR(sub, 0x5c));
-            TI_PTR(sub, 0x5c) = 0;
+        for (i = 0; i < 3; i++) {
+            SpriteSlot_Container_Free(sub->children[i]);
+            sub->children[i] = 0;
         }
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
         return;
     }
 
-    Mtx44_GetTranslation_RowMajor((float *)(sub + 0x34), KartDriver_GetJointByIdx(TI_PTR(sub, 0x98), 12));
+    Mtx44_GetTranslation_RowMajor(&sub->anchor.x, KartDriver_GetJointByIdx(TI_PTR(sub, 0x98), 12));
     GabyouItem_BuildLocalTransformFromHandJoint(self, 1, lbl_806D6264, lbl_806D6264, lbl_806D62AC);
-    Mtx_TransposeToMtx44(handMtx, self + 0x48);
+    Mtx_TransposeToMtx44(handMtx, self->sprite.matrix);
     i = 0;
-    slot = sub;
-    for (; i < 3; i++, slot += sizeof(char *)) {
-        if (TI_PTR(slot, 0x5c) == 0) {
+    for (; i < 3; i++) {
+        if (sub->children[i] == 0) {
             continue;
         }
         switch (i) {
         case 0:
-            TI_F32(TI_PTR(slot, 0x5c), 0x100) = BuildOrientationFromYaw(lbl_806D62B0 + TI_F32(TI_PTR(slot, 0x5c), 0x100));
+            TORNADO_WORK(sub->children[i])->motion.angle = BuildOrientationFromYaw(lbl_806D62B0 + TORNADO_WORK(sub->children[i])->motion.angle);
             break;
         case 1:
-            TI_F32(TI_PTR(slot, 0x5c), 0x100) = BuildOrientationFromYaw(lbl_806D62B4 + TI_F32(TI_PTR(slot, 0x5c), 0x100));
+            TORNADO_WORK(sub->children[i])->motion.angle = BuildOrientationFromYaw(lbl_806D62B4 + TORNADO_WORK(sub->children[i])->motion.angle);
             break;
         case 2:
-            TI_F32(TI_PTR(slot, 0x5c), 0x100) = BuildOrientationFromYaw(lbl_806D62B8 + TI_F32(TI_PTR(slot, 0x5c), 0x100));
+            TORNADO_WORK(sub->children[i])->motion.angle = BuildOrientationFromYaw(lbl_806D62B8 + TORNADO_WORK(sub->children[i])->motion.angle);
             break;
         }
         Matrix4_Identity(m);
-        Matrix4_PreMultiplyRotY(m, m, TI_F32(TI_PTR(slot, 0x5c), 0x100));
+        Matrix4_PreMultiplyRotY(m, m, TORNADO_WORK(sub->children[i])->motion.angle);
         Matrix4_Multiply(m, m, handMtx);
-        DbgScene_CopyMatrix3x4Transpose(TI_PTR(slot, 0x5c) + 0x48, m);
-        Mtx44_GetTranslation_ColMajor(TI_PTR(slot, 0x5c) + 0xa0, m);
-        TI_F32(TI_PTR(slot, 0x5c), 0xc4) = TI_F32(self, 0xc4);
-        TI_F32(TI_PTR(slot, 0x5c), 0x2c) = TI_F32(self, 0x2c);
-        TI_U8(TI_PTR(slot, 0x5c), 0x28) = TI_U8(self, 0x28);
-        SpriteSlot_TickAnim(TI_PTR(slot, 0x5c) + 0x14);
+        DbgScene_CopyMatrix3x4Transpose(sub->children[i]->sprite.matrix, m);
+        Mtx44_GetTranslation_ColMajor(&sub->children[i]->position, m);
+        sub->children[i]->scale = self->scale;
+        sub->children[i]->sprite.alpha = self->sprite.alpha;
+        sub->children[i]->sprite.animated = self->sprite.animated;
+        SpriteSlot_TickAnim(&sub->children[i]->sprite);
     }
 }
 #pragma use_lmw_stmw reset
