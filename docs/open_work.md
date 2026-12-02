@@ -902,6 +902,15 @@ Tried without result this round:
     before them but their member functions defined after them, in the step
     headers. ~CardRead (0x98) and the other small direct callees must not
     inline into Update, which this layout gives without any size pragma.
+    Follow-up mocks: with a non-inline ctor defined last the extab order is
+    ct, ~, Update, Draw (wrong); with non-inline Draw, Update, ~, ctor
+    defined in that order under `-inline noauto` the order is right
+    (Draw, Update, ~, and the ctor last in .text). `#pragma dont_inline on`
+    gives depth-first generation close to the target but un-inlines helpers
+    the original inlines (every function drops to 30-90 %), so it is not the
+    answer. `-inline deferred` generates in reverse definition order. Left
+    for a later attempt: steps as inline header functions that are too big
+    to inline under the default size, without any pragma.
   - auto_ONKARTHIT_block.c (12-02, n3): fits the -sym on model with six
     files: the KartItem/CarObject main run; the ItemEffect dispatchers and
     ItemEffectDesc_OnApply_* (from CarObject_HandleItemEffect, generated
