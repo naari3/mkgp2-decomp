@@ -399,7 +399,6 @@ void clCSPartsYNWindow_StartSlotAnim(LapCtrl *self, int idx);
 int clCSPartsYNWindow_TickTimer(char *self);
 void clCSPartsYNWindow_SetTimer(char *self, int v);
 HudPanel *__dt__17clCSPartsYNWindowFv(HudPanel *self, short flag);
-void clCSResultChallenge_InitCenterOffsets(void);
 void clCSResultChallenge_Load(void);
 void clCSResultChallenge_TickHud(StepHolder *self);
 extern "C" void ChallengeResultHud_Update(HudResSet *set);
