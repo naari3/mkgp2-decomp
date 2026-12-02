@@ -87,6 +87,6 @@ extern "C" int fn_80255154(int board, int id) {
             ReadCoinPulse(service, acLib_nm1_bss_80679E54, channel, pressed);
         }
     }
-    fn_802895E4(id, b, a, pressed);
+    AmCoin_UpdateChute(id, b, a, pressed);
     return 0;
 }

@@ -16,7 +16,7 @@ R1 (08:50Z) Update__10clRBBubbleFv: loop offset reg r26 vs r30 in inlined Update
 mid (08:58Z) LANDED 57a92b8: DoublyLinkedList_EraseRange (game/clItemBoxManager_nm1, onmoko #2963) via GC/2.0
 [R2] NamCamFlow (#2814): GC/2.6 + natural colour no change, not landed
 mid (09:03Z) working: fn_80204218 SceneListImpl::Draw (anon_80203EA0_nm2)
-2026-11-08T08:52:50Z autopipe4 triforce/amcoin_nm1 fn_802895E4 97.6->98.4 (not matched) 20ba94c
+2026-11-08T08:52:50Z autopipe4 triforce/amcoin_nm1 AmCoin_UpdateChute 97.6->98.4 (not matched) 20ba94c
 asm-A (08:53Z) partial (not landed): Sci2Card_Tick 25->11 diff lines via case-1 local p copy; patch wip/asm-a/sci2card_tick_11line.patch. Left: ENQ data->p copy (mr r30,r3) and checksum loop count copy. Tried/no gain: PCBCheck_ProcessLinks (cperm), Terrain_FindTriangleAtPosition (opt_loop_invariants off fixes struct but regs worse), SpecialFaceMesh_Dtor, CardData_InitDefaults (pragmasweep)
 mid (08:57Z) fn_80204218 no gain (stack temp 0x10 chain; tried RemoveTask ref/value/result/next variants, optlevel)
 mid (08:59Z) working: acBind (triforce/acsocket_nm5)

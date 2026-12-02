@@ -114,7 +114,7 @@
 {"t": "2026-11-09T06:12:19.969032Z", "who": "shapesweep", "op": "add", "id": "N7b7bcd", "text": "Update__11clEzNamCam2Fv | game/NamCamFlow | 99.69 | autopipe"}
 {"t": "2026-11-09T06:12:19.969786Z", "who": "shapesweep", "op": "take", "id": "N7b7bcd"}
 {"t": "2026-11-09T06:13:46.295535Z", "who": "shapesweep", "op": "park", "id": "N7b7bcd", "note": "shapesweep: 42 -> 42 lines ()"}
-{"t": "2026-11-09T06:13:46.524778Z", "who": "shapesweep", "op": "add", "id": "N4c0cd1", "text": "fn_802895E4 | triforce/amcoin_nm1 | 99.65 | autopipe"}
+{"t": "2026-11-09T06:13:46.524778Z", "who": "shapesweep", "op": "add", "id": "N4c0cd1", "text": "AmCoin_UpdateChute | triforce/amcoin_nm1 | 99.65 | autopipe"}
 {"t": "2026-11-09T06:13:46.526133Z", "who": "shapesweep", "op": "take", "id": "N4c0cd1"}
 {"t": "2026-11-09T06:15:00.373946Z", "who": "shapesweep", "op": "park", "id": "N4c0cd1", "note": "shapesweep: 42 -> 42 lines ()"}
 {"t": "2026-11-09T06:15:00.526585Z", "who": "shapesweep", "op": "add", "id": "N968a3e", "text": "FlashFadeOverlay_Draw | game/FlashFadeOverlay_Draw | 99.65 | autopipe"}

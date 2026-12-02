@@ -16,7 +16,7 @@ Move counts are from /tmp/regfix/FN.log.jsonl (diagnosed variants only, 12-24 pe
 | Update__11clEzNamCam2Fv | 42 -> 42 | 0,5,20,1 | hoist-front | |
 | fn_80203C24 | 14 -> 14 | 0,2,1,0 | - | graph edit unknown |
 | fn_8023DCEC | 110 -> 110 | 0,1,20,1 | hoist-back | |
-| fn_8028A3EC | 22 -> 22 | 0,5,20,0 | hoist-front | |
+| AmCoin_ApplyConfigBytes | 22 -> 22 | 0,5,20,0 | hoist-front | |
 | result_screen_update | 20 -> 20 | 0,2,1,0 | - | graph edit unknown |
 
 No `inline[...]` or `boolnorm` move reached the diagnosed set of any fn.

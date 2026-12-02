@@ -111,7 +111,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_801F1EE0 (game/fn_801F27B4) | 99.54 | saved/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | AI_SystemDtor (game/AI_SystemDtor) | 99.53 | volatile/reg+other/const | no edit | `real-definition-type`, `literal-vs-extern`, `loop-index-shape` |
 | AI_CalcVSTargetSpeed (game/AI_CalcVSTargetSpeed) | 99.51 | saved/reg_only/address_calc | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_8028A3EC (triforce/amcoin_nm2) | 99.49 | r0/reg_only/load | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `temp-to-local`* |
+| AmCoin_ApplyConfigBytes (triforce/amcoin_nm2) | 99.49 | r0/reg_only/load | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `temp-to-local`* |
 | fn_801F2400 (game/fn_801F27B4) | 99.48 | saved/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | ItemGridState_Init (game/ItemGridState_Init) | 99.47 | saved/reg_only/param | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | SpecialFaceMesh_Dtor (game/SpecialFaceMesh_Dtor) | 99.46 | saved/reg_only/global | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |

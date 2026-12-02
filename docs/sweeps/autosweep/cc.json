@@ -4260,14 +4260,14 @@
   "obj": "triforce/amcoin_nm1",
   "fns": [
    [
-    "fn_802895E4",
+    "AmCoin_UpdateChute",
     96.772575
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_802895E4": 344
+   "AmCoin_UpdateChute": 344
   },
   "hits": [],
   "improved": []
@@ -4278,14 +4278,14 @@
   "obj": "triforce/amcoin_nm2",
   "fns": [
    [
-    "fn_8028A3EC",
+    "AmCoin_ApplyConfigBytes",
     99.485985
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_8028A3EC": 11
+   "AmCoin_ApplyConfigBytes": 11
   },
   "hits": [],
   "improved": []

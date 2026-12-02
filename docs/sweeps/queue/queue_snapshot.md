@@ -44,7 +44,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked R4: R4 09:40: confirmed: target keeps 0.0f (t init) in f0 through LoadSegment, copies use f1/r4; ours uses f0 for first 2 copies then rematerializes 0.0. zero local / init-list / cc 1.2.5n-2.7 sweep: no change] Q024 __ct__8clModelMFP10clNormal3DP8ModelDef | game/mapobject/fn_8017BCF8 | 99.28 | Register allocation / scheduling only (asm-A: target keeps 0.0f in f0 across LoadSegment copies; pragmasweep k2 none)
 - [done migrated: already 100% in report (R5 check 05:35)] Q025 fn_8016C94C (PointList ctor) | game/mapeffect/PointListConstruct | 99.84 | Register allocation / scheduling only
 - [done auto: ae58acb] Q026 fn_801BDEB4 | game/fn_801BAA88 | 99.71 | Register allocation / scheduling only
-- [parked migrated: r0/r3 swap, see gave_up.md] Q027 fn_8028A3EC | triforce/amcoin_nm2 | 99.49 | Register allocation / scheduling only
+- [parked migrated: r0/r3 swap, see gave_up.md] Q027 AmCoin_ApplyConfigBytes | triforce/amcoin_nm2 | 99.49 | Register allocation / scheduling only
 - [done migrated: already 100% on main e33ad59] Q028 AmJvs_DecCoinNoLock | triforce/amjvs_nm2 | 99.6 | Register allocation / scheduling only
 - [parked R6: R6: 17 lines left (GC/1.2.5n): target reuses ret's li r31,0 as the u64 hi-zero in the 64-bit mul and ends with mullw r0 + mr r4,r0 before __shr2u; ours has a separate li 0. ~20 variants (ret forms, u64 temps, RandRange forms, ret-as-min, hi-or tricks), pragmasweep --set all 48->46. Sibling fn_802867B8 also off by an adde schedule.] Q029 fn_80286864 | triforce/random_nm1 | 84.8 | Register allocation / scheduling only
 - [done migrated: already 100% in report (R5 check 05:35)] Q030 clItemBoxManager_InitStateTable | game/clItemBoxManager_StepTable | 91.8 | Register allocation / scheduling only
@@ -303,7 +303,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [ ] N1b69c8 Terrain_GetGroundHeight | game/Terrain_GetGroundHeight | 97.69 | unqueued near miss (R6 report sweep 11-08)
 - [ ] Nb1f4ec Update__7YIStateFv | game/mapeffect/mapeffect_nm1 | 97.69 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N1d2c58 DoublyLinkedList_RemoveByKey | game/clItemBoxManager_nm1 | 97.65 | unqueued near miss (R6 report sweep 11-08)
-- [parked autopipe4: autopipe4 11-08: 98.41 after &Coin.sem inline (20ba94c). Rest = GPR numbering cascade (Coin base r24 vs r25, inline AddCoinStats invariants). declsweep 800 (with/without hoist), inline AddCoinStats/GetCoinMul decl perms, scoping d/bits, st->Coin: no gain.] N7b679f fn_802895E4 | triforce/amcoin_nm1 | 97.61 | unqueued near miss (R6 report sweep 11-08)
+- [parked autopipe4: autopipe4 11-08: 98.41 after &Coin.sem inline (20ba94c). Rest = GPR numbering cascade (Coin base r24 vs r25, inline AddCoinStats invariants). declsweep 800 (with/without hoist), inline AddCoinStats/GetCoinMul decl perms, scoping d/bits, st->Coin: no gain.] N7b679f AmCoin_UpdateChute | triforce/amcoin_nm1 | 97.61 | unqueued near miss (R6 report sweep 11-08)
 - [ ] Nf54222 PCBCheck_RecvLinkData | game/PCBCheckRecv | 97.57 | unqueued near miss (R6 report sweep 11-08)
 - [parked shapesweep3: shapesweep: 132 -> 132 lines ()] Ncf08dd SpriteAnim_DrawFrames | game/sprite/fn_8019FA30 | 97.44 | unqueued near miss (R6 report sweep 11-08)
 - [ ] Ncefd14 AI_UpdatePerFrameState | game/AI_UpdatePerFrameState | 97.43 | unqueued near miss (R6 report sweep 11-08)
@@ -489,7 +489,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked autopipe99: autopipe: pragma/decl best 30 (base 30, GC/1.3.2 -), perm best None] Ne22bca fn_8028C644 | triforce/amnet_nm3 | 99.70 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 31 (base 31, GC/1.3.2 -), perm best None] N20ef3a Update__11clEzNamCam2Fv | game/NamCamFlow | 99.69 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 33 (base 33, GC/1.3.2 -), perm best None] N6d10c4 fn_801AC208 | game/sprite/fn_801AC208 | 99.68 | autopipe
-- [parked autopipe99: autopipe: pragma/decl best 35 (base 35, GC/1.3.2 -), perm best None] N8171f9 fn_802895E4 | triforce/amcoin_nm1 | 99.65 | autopipe
+- [parked autopipe99: autopipe: pragma/decl best 35 (base 35, GC/1.3.2 -), perm best None] N8171f9 AmCoin_UpdateChute | triforce/amcoin_nm1 | 99.65 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 50 (base 50, GC/1.3.2 -), perm best None] Nb1a73f TaMode_FrameUpdate | game/TaMode_FrameUpdate | 99.63 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 61 (base 61, GC/2.6 -), perm best None] N4bb162 fn_8015DEBC | game/resultscene/resultscene | 99.62 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 16 (base 42, GC/1.3.2 optimization_level 3), perm best None] N79307d Draw__Q29nsG2DLoad10clLightSprFv | game/dtor_801F8214 | 99.61 | autopipe
@@ -498,7 +498,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked autopipe99: autopipe: pragma/decl best 46 (base 46, GC/2.6 -), perm best None] Na584b9 fn_801F1EE0 | game/fn_801F27B4 | 99.54 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 86 (base 86, GC/1.3.2 -), perm best None] Ndd5ba0 AI_SystemDtor | game/AI_SystemDtor | 99.53 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 66 (base 66, GC/1.3.2 -), perm best None] Na682a4 AI_CalcVSTargetSpeed | game/AI_CalcVSTargetSpeed | 99.51 | autopipe
-- [parked autopipe99: autopipe: pragma/decl best 51 (base 51, GC/1.3.2 -), perm best None] Nf3b2da fn_8028A3EC | triforce/amcoin_nm2 | 99.49 | autopipe
+- [parked autopipe99: autopipe: pragma/decl best 51 (base 51, GC/1.3.2 -), perm best None] Nf3b2da AmCoin_ApplyConfigBytes | triforce/amcoin_nm2 | 99.49 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 52 (base 52, GC/2.6 -), perm best None] Nc44549 fn_801F2400 | game/fn_801F27B4 | 99.48 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 53 (base 53, GC/1.3.2 -), perm best None] N80c3eb ItemGridState_Init | game/ItemGridState_Init | 99.47 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 54 (base 54, GC/1.3.2 -), perm best None] Nab82a9 SpecialFaceMesh_Dtor | game/SpecialFaceMesh_Dtor | 99.46 | autopipe
@@ -585,7 +585,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked shapesweep: shapesweep: 32 -> 32 lines ()] N0a7537 fn_8028C644 | triforce/amnet_nm3 | 99.70 | autopipe
 - [parked shapesweep: shapesweep: 42 -> 42 lines ()] N7b7bcd Update__11clEzNamCam2Fv | game/NamCamFlow | 99.69 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 38 (base 38, GC/1.3.2 -), perm best None] N238385 fn_801F43F8 | game/NamCamFlow | 99.75 | autopipe
-- [parked shapesweep: shapesweep: 42 -> 42 lines ()] N4c0cd1 fn_802895E4 | triforce/amcoin_nm1 | 99.65 | autopipe
+- [parked shapesweep: shapesweep: 42 -> 42 lines ()] N4c0cd1 AmCoin_UpdateChute | triforce/amcoin_nm1 | 99.65 | autopipe
 - [parked shapesweep: shapesweep: 24 -> 24 lines ()] N968a3e FlashFadeOverlay_Draw | game/FlashFadeOverlay_Draw | 99.65 | autopipe
 - [parked shapesweep: shapesweep: 16 -> 16 lines ()] Nc2774c clFlowCourse_Dtor | game/clFlowCourse | 99.62 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 53 (base 53, GC/1.3.2 -), perm best None] Nc2cf1e ItemObject_Tick_Kind29_LightAttachment | game/ItemObject_Tick_Kind29_LightAttachment | 99.73 | autopipe
@@ -658,7 +658,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked shapesweep3: shapesweep: 47 -> 47 lines ()] Nc07e76 HSD_TExpSetReg | sysdolphin/baselib/texp_nm1 | 98.37 | autopipe
 - [parked shapesweep: shapesweep: 126 -> 111 lines (id y > 0)] Nc6a5a2 Update__14clFlowCCBattleFv | game/FlowCardCheck_nm2 | 98.26 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 66 (base 66, GC/1.3.2 -), perm best None] N4ad637 AI_CalcVSTargetSpeed | game/AI_CalcVSTargetSpeed | 99.51 | autopipe
-- [parked autopipe99: autopipe: pragma/decl best 51 (base 51, GC/1.3.2 -), perm best None] N1a5bac fn_8028A3EC | triforce/amcoin_nm2 | 99.49 | autopipe
+- [parked autopipe99: autopipe: pragma/decl best 51 (base 51, GC/1.3.2 -), perm best None] N1a5bac AmCoin_ApplyConfigBytes | triforce/amcoin_nm2 | 99.49 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 52 (base 52, GC/2.6 -), perm best None] Nfe8c66 fn_801F2400 | game/fn_801F27B4 | 99.48 | autopipe
 - [parked shapesweep3: shapesweep: 118 -> 90 lines (hoist-back zz + (xx + yy))] Nb4032c PhysicsState_WallCollisionCheck | game/PhysicsState_WallCollisionCheck | 98.11 | autopipe
 - [parked shapesweep: shapesweep: 76 -> 76 lines ()] Ndca529 JvsTx_OnTransferDone | triforce/jvsio | 98.01 | autopipe

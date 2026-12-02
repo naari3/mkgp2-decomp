@@ -30,12 +30,12 @@ extern int g_creditQueriedSlot; /* last queried slot */
 extern unsigned char g_noCreditAtTitle;
 extern unsigned char lbl_806D117D; /* polling disabled */
 
-unsigned int fn_80288CC8(int ch);
-int fn_80288F6C(int ch, int kind);
-unsigned int fn_80289040(int ch, int alt);
-void fn_80289A90(CoinCounters *out);
-void fn_80289B04(CoinStatus *out);
-void fn_80289B7C(CoinConfig *out);
+unsigned int AmCoin_GetCreditString(int ch);
+int AmCoin_StartGame(int ch, int kind);
+unsigned int AmCoin_CanStart(int ch, int alt);
+void AmCoin_GetStats(CoinCounters *out);
+void AmCoin_GetSlots(CoinStatus *out);
+void AmCoin_GetConfig(CoinConfig *out);
 void PlayStats_IncCoinInserted(void);
 void PlayStats_IncCreditAdded(void);
 void PlayStats_PublishCoinCreditShadow(void);
@@ -115,12 +115,12 @@ static inline int BannerPlayState(int alt) {
     int state = 2;
     unsigned int s;
 
-    if (fn_80288CC8(0) != 0) {
+    if (AmCoin_GetCreditString(0) != 0) {
         int k = 0;
         if (alt == 1) {
             k = 1;
         }
-        s = fn_80289040(0, k);
+        s = AmCoin_CanStart(0, k);
         if (s == 0) {
             state = 0;
         }
@@ -143,12 +143,12 @@ static inline int BannerCoinCount(void) {
     unsigned int ok;
     int n;
 
-    ok = fn_80288CC8(0);
-    fn_80289B04(&st);
+    ok = AmCoin_GetCreditString(0);
+    AmCoin_GetSlots(&st);
     if (ok == 0) {
         return 99;
     }
-    fn_80289B7C(&cfg);
+    AmCoin_GetConfig(&cfg);
     if (cfg.mode > 1) {
         n = st.credits;
     } else {
@@ -311,11 +311,11 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
     if (lbl_806D117D == 1) {
         return;
     }
-    if (fn_80288CC8(0) == 0) {
+    if (AmCoin_GetCreditString(0) == 0) {
         sound = 0;
     }
     cfg = &g_backupData;
-    fn_80289A90(&cnt);
+    AmCoin_GetStats(&cnt);
     while (cfg->coinsSeen != cnt.totalCoins) {
         PlayStats_IncCoinInserted();
         event = 1;
@@ -354,12 +354,12 @@ int CreditMgr_GetPlayState(int alt) {
     int state = 2;
     unsigned int s;
 
-    if (fn_80288CC8(0) != 0) {
+    if (AmCoin_GetCreditString(0) != 0) {
         int k = 0;
         if (alt == 1) {
             k = 1;
         }
-        s = fn_80289040(0, k);
+        s = AmCoin_CanStart(0, k);
         if (s == 0) {
             state = 0;
         }
@@ -376,11 +376,11 @@ int CreditMgr_GetPlayState(int alt) {
 }
 
 int CreditMgr_AcceptorIsAbsent(void) {
-    return fn_80288CC8(0) == 0;
+    return AmCoin_GetCreditString(0) == 0;
 }
 
 int CreditMgr_PollAcceptor(void) {
-    return fn_80288CC8(0);
+    return AmCoin_GetCreditString(0);
 }
 
 int CreditMgr_SetActiveSlot(int slot) {
@@ -400,8 +400,8 @@ int CreditMgr_GetCreditCount(int slot) {
     int count;
     int r;
 
-    ok = fn_80288CC8(0);
-    fn_80289B04(&st);
+    ok = AmCoin_GetCreditString(0);
+    AmCoin_GetSlots(&st);
     if (ok == 0) {
         return -1;
     }
@@ -414,7 +414,7 @@ int CreditMgr_GetCreditCount(int slot) {
     if (slot == 4 && g_backupData.freeVs4P == 1) {
         return 0;
     }
-    fn_80289B7C(&cfg);
+    AmCoin_GetConfig(&cfg);
     if (slot == -1) {
         slot = g_creditActiveSlot;
     }
@@ -449,8 +449,8 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
     unsigned int ok;
     int n;
 
-    ok = fn_80288CC8(0);
-    fn_80289B04(&st);
+    ok = AmCoin_GetCreditString(0);
+    AmCoin_GetSlots(&st);
     if (ok == 0) {
         return -1;
     }
@@ -463,7 +463,7 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
     if (slot == 4 && g_backupData.freeVs4P == 1) {
         return 0;
     }
-    fn_80289B7C(&cfg);
+    AmCoin_GetConfig(&cfg);
     if (slot == -1) {
         slot = g_creditActiveSlot;
     }
@@ -485,12 +485,12 @@ int CreditMgr_GetCoinCount(unsigned char noClamp) {
     unsigned int ok;
     int n;
 
-    ok = fn_80288CC8(0);
-    fn_80289B04(&st);
+    ok = AmCoin_GetCreditString(0);
+    AmCoin_GetSlots(&st);
     if (ok == 0) {
         return 99;
     }
-    fn_80289B7C(&cfg);
+    AmCoin_GetConfig(&cfg);
     if (cfg.mode > 1) {
         n = st.credits;
     } else {
@@ -533,7 +533,7 @@ int CreditMgr_TryConfirmPlay(int mode) {
         return 1;
     }
 
-    if (fn_80288F6C(0, kind) == 0) {
+    if (AmCoin_StartGame(0, kind) == 0) {
         return 0;
     }
     if (mode == 0) {

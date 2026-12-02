@@ -49,11 +49,11 @@ void VIWaitForRetrace(void);
 void OSResetSystem(int reset, unsigned int code, int menu);
 int AmJvs_GetCoins(unsigned char board, int *a, unsigned char *b);
 int AmJvs_GetSwitches(unsigned char board, unsigned char **data, unsigned char *players, unsigned char *bits);
-void fn_802895E4(int id, unsigned char b, int a, unsigned int pressed);
+void AmCoin_UpdateChute(int id, unsigned char b, int a, unsigned int pressed);
 int AmSys_IsReady(void);
 void AmJvs_Update(void);
 unsigned char AmJvs_GetNodeCount(void);
-MediaRequest *fn_80288EAC(void);
+MediaRequest *AmCoin_PopEvent(void);
 int AmJvs_DecCoin(unsigned char port, unsigned char arg, unsigned short len);
 void fn_8029425C(void);
 int fn_80293BCC(void);
@@ -73,7 +73,7 @@ extern int acLib_tail_bss_806D1AD4;
 extern void *acLib_tail_data_806D0A90;
 int fn_80294810(int a, int b, int c);
 int AmJvs_InitStep(void);
-void fn_80289C68(int a, int b);
+void AmCoin_SetChuteModes(int a, int b);
 }
 
 #endif

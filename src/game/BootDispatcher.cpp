@@ -20,7 +20,7 @@ void fn_80287FDC(void *);
 int fn_80255640(int, int, BootError *);
 unsigned int AmJvs_GetBaseStatus();
 void *fn_80287EC4(int);
-void fn_80289D4C(int);
+void AmCoin_SetCreditMax(int);
 BootState *AmSys_GetInfo();
 int fn_80293BCC();
 void fn_802554DC();
@@ -387,7 +387,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     if (fn_80255640(serviceArg, mode, &error) == 0) {
         component=fn_80287EC4((~AmJvs_GetBaseStatus()>>5)&1);
         BootState *state=AmSys_GetInfo();
-        fn_80289D4C(255);
+        AmCoin_SetCreditMax(255);
         g_bootState=*state;
     }
     SceneFlow_InitCleanupList();

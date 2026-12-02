@@ -24,7 +24,7 @@ Q023|fn_8017EFFC | game/miyazakiconsole/fn_8017EFFC | 97.79 | Register allocatio
 Q024|__ct__8clModelMFP10clNormal3DP8ModelDef | game/mapobject/fn_8017BCF8 | 99.28 | Register allocation / scheduling only (asm-A: target keeps 0.0f in f0 across LoadSegment copies; pragmasweep k2 none)
 Q025|fn_8016C94C (PointList ctor) | game/mapeffect/PointListConstruct | 99.84 | Register allocation / scheduling only
 Q026|fn_801BDEB4 | game/fn_801BAA88 | 99.71 | Register allocation / scheduling only
-Q027|fn_8028A3EC | triforce/amcoin_nm2 | 99.49 | Register allocation / scheduling only
+Q027|AmCoin_ApplyConfigBytes | triforce/amcoin_nm2 | 99.49 | Register allocation / scheduling only
 Q028|AmJvs_DecCoinNoLock | triforce/amjvs_nm2 | 99.6 | Register allocation / scheduling only
 Q029|fn_80286864 | triforce/random_nm1 | 84.8 | Register allocation / scheduling only
 Q030|clItemBoxManager_InitStateTable | game/clItemBoxManager_StepTable | 91.8 | Register allocation / scheduling only

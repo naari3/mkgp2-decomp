@@ -100,13 +100,13 @@ extern s32 BackupWriteSlot0(s32 a, AmBackup* bk);
 extern u32 fn_80288668(s32 a, AmBackup* bk);
 extern void fn_80288B80(void);
 extern s32 BackupInit(const AmBackupDesc* desc);
-extern void fn_80289A90(void* p);
-extern void fn_80289B04(void* p);
-extern void fn_80289B7C(void* p);
-extern s32 fn_80289BEC(s32 kind);
-extern void fn_80289E20(void);
-extern void fn_8028A16C(void* a, void* b, void* c);
-extern void fn_8028A3EC(void* p, u32 cfg);
+extern void AmCoin_GetStats(void* p);
+extern void AmCoin_GetSlots(void* p);
+extern void AmCoin_GetConfig(void* p);
+extern s32 AmCoin_TakeDirty(s32 kind);
+extern void AmCoin_Clear(void);
+extern void AmCoin_Init(void* a, void* b, void* c);
+extern void AmCoin_ApplyConfigBytes(void* p, u32 cfg);
 extern void AmJvs_SetBaseOutput(void* p);
 extern void AmJvs_Shutdown(void);
 extern s32 AmJvs_Init(void);
@@ -356,12 +356,12 @@ s32 fn_8029425C(void) {
     AmBackup* bk = &amsys_bss_806A44A8;
     s32 r;
 
-    if (fn_80289BEC(1)) {
-        fn_80289B04(bk->slot);
+    if (AmCoin_TakeDirty(1)) {
+        AmCoin_GetSlots(bk->slot);
         amsys_bss_806A469C.dirty = 1;
     }
-    if (fn_80289BEC(2)) {
-        fn_80289A90(bk->jvsCfg);
+    if (AmCoin_TakeDirty(2)) {
+        AmCoin_GetStats(bk->jvsCfg);
         amsys_bss_806A469C.dirty = 1;
     }
     if (amsys_bss_806A469C.dirty != 0) {
@@ -475,7 +475,7 @@ s32 fn_802946A4(u8 id) {
 s32 AmSys_Shutdown(void) {
     AmJvs_Shutdown();
     fn_8028F0E8();
-    fn_80289E20();
+    AmCoin_Clear();
     fn_80288B80();
     memset(&amsys_bss_806A469C, 0, sizeof(AmSys));
     return 0;
@@ -548,7 +548,7 @@ s32 fn_80294810(s32 mode, s32 netArg, AmOptions* optIn) {
         bk->coinCfg[2] = opt.numCoin;
     }
     if (opt.coinCfg != 0) {
-        fn_8028A3EC(bk->coinCfg, opt.coinCfg);
+        AmCoin_ApplyConfigBytes(bk->coinCfg, opt.coinCfg);
     }
     if (opt.clearCoin != 0) {
         memset(bk->slot, 0, sizeof(bk->slot));
@@ -573,17 +573,17 @@ s32 fn_80294810(s32 mode, s32 netArg, AmOptions* optIn) {
             }
         }
     }
-    fn_8028A16C(bk->coinCfg, bk->slot, bk->jvsCfg);
-    if (fn_80289BEC(0)) {
-        fn_80289B7C(bk->coinCfg);
+    AmCoin_Init(bk->coinCfg, bk->slot, bk->jvsCfg);
+    if (AmCoin_TakeDirty(0)) {
+        AmCoin_GetConfig(bk->coinCfg);
         amsys_bss_806A469C.dirty = 1;
     }
-    if (fn_80289BEC(1)) {
-        fn_80289B04(bk->slot);
+    if (AmCoin_TakeDirty(1)) {
+        AmCoin_GetSlots(bk->slot);
         amsys_bss_806A469C.dirty = 1;
     }
-    if (fn_80289BEC(2)) {
-        fn_80289A90(bk->jvsCfg);
+    if (AmCoin_TakeDirty(2)) {
+        AmCoin_GetStats(bk->jvsCfg);
         amsys_bss_806A469C.dirty = 1;
     }
     if (!fn_80293C04(&bk->netCfg)) {
