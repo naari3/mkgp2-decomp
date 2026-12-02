@@ -146,6 +146,10 @@ strings). Tried without result, so start elsewhere or with a new idea:
   differs. clFlowBtPlease plate byte: plain `slot[4] & 15` breaks
   ranking_display (50 words) - probably wants a bitfield struct for the
   PCB slot.
+  clNameDisp (clNoDisp::Update) sign-bit mask: in the GC/2.6 TU the plain
+  `P[index]` (also `P[(unsigned)index]`) is one instruction off (target
+  `lis; addi r3; lwz r30`, ours `lis; lwz r30; addi`); locals, references,
+  split Value() calls are worse.
 
 Restarted 2026-12-02 (n3 lane 1; lane 2 takes the TUs it restored, see the
 board). Removed: extlib.cpp text/extab order (3bb8e232e), CourseTables.c
