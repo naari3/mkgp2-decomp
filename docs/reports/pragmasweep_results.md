@@ -59,7 +59,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `fn_8017A68C` | game/mapobject/fn_8017A68C | 98.40 | GC/1.3.2: 6 | 6 | GC/1.3.2 | onmokoworks |
 | `fn_801F7604` | game/fn_801F7604 | 99.93 | GC/2.6: 8 | 8 | GC/2.6 | onmokoworks |
 | `UpdateKart__20clEnemyThinkBoxVSsvrFi` | game/fn_801E9CBC | 99.73 | GC/1.3.2: 8 | 8 | GC/1.3.2 | onmokoworks |
-| `fn_8018F8A8` | game/objview/fn_8018F8A8 | 98.91 | GC/1.3.2: 8 | 8 | GC/1.3.2 | onmokoworks |
+| `__ct__9MorphNodeFP8HSD_JObjP8HSD_JObj` | game/objview/fn_8018F8A8 | 98.91 | GC/1.3.2: 8 | 8 | GC/1.3.2 | onmokoworks |
 | `fn_8024AD8C` | game/CardSetupFlowInitial | 95.88 | GC/1.3.2: 8 | 8 | GC/1.3.2 | onmokoworks |
 | `fn_80282CDC` | triforce/jvsio | 90.69 | GC/1.2.5n: 8 | 8 | GC/1.2.5n | onmokoworks |
 | `__ct__11clDKOstrichFv` | game/mapeffect/Jungle16ACtor | 99.79 | GC/1.3.2: 8 | 8 | GC/1.3.2 | onmokoworks |
@@ -156,7 +156,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `fn_8028C644` | triforce/amnet_nm3 | 99.70 | GC/1.3.2: 32 | 32 | GC/1.3.2 | onmokoworks |
 | `Terrain_WallEdgeTest` | game/Terrain_WallEdgeTest | 98.09 | GC/1.3.2: 32 | 32 | GC/1.3.2 | onmokoworks |
 | `fn_8019EB9C` | game/kartmove/carobject | 85.29 | GC/2.6: 52 | 32 | GC/2.6 + opt_common_subs off, opt_propagation off | onmokoworks |
-| `fn_8017BCF8` | game/mapobject/fn_8017BCF8 | 99.28 | GC/1.3.2: 32 | 32 | GC/1.3.2 | onmokoworks |
+| `__ct__8clModelMFP10clNormal3DP8ModelDef` | game/mapobject/fn_8017BCF8 | 99.28 | GC/1.3.2: 32 | 32 | GC/1.3.2 | onmokoworks |
 | `fn_8017DF00` | game/mapobject/fn_8017DF00 | 99.85 | GC/1.3.2: 34 | 34 | GC/1.3.2 | onmokoworks |
 | `fn_8023A148` | game/fn_8023A148 | 99.79 | GC/1.3.2: 34 | 34 | GC/1.3.2 | onmokoworks |
 | `fn_801F19C8` | game/Menu801F0CC0 | 95.31 | GC/1.3.2: 34 | 34 | GC/1.3.2 | onmokoworks |
@@ -168,7 +168,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `Draw__Q29nsG2DLoad8clSpriteFv` | game/fn_801F7F50 | 99.12 | GC/2.6: 42 | 38 | GC/2.6 + opt_common_subs off | onmokoworks |
 | `fn_801F1AC8` | game/Menu801F0CC0 | 97.34 | GC/1.3.2: 38 | 38 | GC/1.3.2 | onmokoworks |
 | `fn_80286864` | triforce/random_nm1 | 84.81 | GC/1.2.5n: 38 | 38 | GC/1.2.5n | naari3 |
-| `fn_80229998` | game/DNStartDino | 90.44 | GC/2.6: 41 | 38 | GC/2.6 + peephole off | onmokoworks |
+| `Spawn__6HinokoFv` | game/DNStartDino | 90.44 | GC/2.6: 41 | 38 | GC/2.6 + peephole off | onmokoworks |
 | `fn_801681E8` | game/misc3d/fn_801681E8 | 97.88 | GC/1.3.2: 39 | 39 | GC/1.3.2 | onmokoworks |
 | `fn_80168B90` | game/misc3d/fn_80168B90 | 97.71 | GC/1.3.2: 39 | 39 | GC/1.3.2 | onmokoworks |
 | `JvsTx_OnTransferDone` | triforce/jvsio | 96.52 | GC/1.2.5n: 102 | 39 | GC/1.2.5n + peephole off + decl order | onmokoworks |
@@ -309,8 +309,8 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `fn_801D286C` | game/anon_801D286C | 90.74 | GC/1.3.2: 413 | 411 | GC/1.3.2 + opt_propagation off | onmokoworks |
 | `RaceFlow_ResetState_FullColdInit` | game/RaceFlow_ResetState_FullColdInit | 89.97 | GC/1.3.2: 598 | 497 | GC/1.2.5n + opt_lifetimes off | onmokoworks |
 | `Sci2Card_BuildRetryReceiptLine` | game/Sci2Card_BuildRetryReceiptLine | 87.84 | GC/1.3.2: 498 | 498 | GC/1.3.2 | onmokoworks |
-| `fn_80271340` | Runtime.PPCEABI.H/MWRTTI | 99.77 | - | - | definition not found | onmokoworks |
-| `fn_80179F60` | game/mapeffect/mapeffect_nm1 | 97.69 | - | - | definition not found | onmokoworks |
+| `__dynamic_cast` | Runtime.PPCEABI.H/MWRTTI | 99.77 | - | - | definition not found | onmokoworks |
+| `Update__7YIStateFv` | game/mapeffect/mapeffect_nm1 | 97.69 | - | - | definition not found | onmokoworks |
 | `DoublyLinkedList_RemoveByKey` | game/clItemBoxManager_nm1 | 97.65 | - | - | definition not found | onmokoworks |
 | `DoublyLinkedList_EraseRange` | game/clItemBoxManager_nm1 | 95.23 | - | - | definition not found | onmokoworks |
 | `DoublyLinkedList_PushBefore` | game/clItemBoxManager_nm1 | 93.67 | - | - | definition not found | onmokoworks |

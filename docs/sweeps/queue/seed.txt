@@ -21,7 +21,7 @@ Q020|fn_801F6588 | game/OverlayViewSetup | 99.46 | Register allocation / schedul
 Q021|Poll__19clCSPartsYNWindowNRFv | game/Scene_80162D90 | 99.82 | Register allocation / scheduling only (asm-A: TitleTracker local t gets r31, target r30; decl/inline variants no gain)
 Q022|fn_8017CE1C | game/mapobject/fn_8017CE1C | 99.98 | Register allocation / scheduling only
 Q023|fn_8017EFFC | game/miyazakiconsole/fn_8017EFFC | 97.79 | Register allocation / scheduling only
-Q024|fn_8017BCF8 | game/mapobject/fn_8017BCF8 | 99.28 | Register allocation / scheduling only (asm-A: target keeps 0.0f in f0 across LoadSegment copies; pragmasweep k2 none)
+Q024|__ct__8clModelMFP10clNormal3DP8ModelDef | game/mapobject/fn_8017BCF8 | 99.28 | Register allocation / scheduling only (asm-A: target keeps 0.0f in f0 across LoadSegment copies; pragmasweep k2 none)
 Q025|fn_8016C94C (PointList ctor) | game/mapeffect/PointListConstruct | 99.84 | Register allocation / scheduling only
 Q026|fn_801BDEB4 | game/fn_801BAA88 | 99.71 | Register allocation / scheduling only
 Q027|fn_8028A3EC | triforce/amcoin_nm2 | 99.49 | Register allocation / scheduling only
@@ -98,7 +98,7 @@ Q097|__ct__11clDKOstrichFv | game/mapeffect/Jungle16ACtor | 99.79 | onmokoworks 
 Q098|TransitionEffect_DrawCarRouletteOverlay | game/TransitionEffect | 99.78 | onmokoworks Codex near misses (>= 99%)
 Q099|Update__8clRippleFv | game/objview/fn_8018F1E0 | 99.77 | onmokoworks Codex near misses (>= 99%)
 Q100|fn_80190D24 | game/clsound/fn_80190D24 | 99.77 | onmokoworks Codex near misses (>= 99%)
-Q101|fn_80271340 | Runtime.PPCEABI.H/MWRTTI | 99.77 | onmokoworks Codex near misses (>= 99%)
+Q101|__dynamic_cast | Runtime.PPCEABI.H/MWRTTI | 99.77 | onmokoworks Codex near misses (>= 99%)
 Q102|TransitionEffect_RenderPass | game/TransitionEffect | 99.77 | onmokoworks Codex near misses (>= 99%)
 Q103|clItemBoxManager_Update_Inner | game/clItemBoxManager_nm1 | 99.74 | onmokoworks Codex near misses (>= 99%)
 Q104|Update__11clWCYukinkoFv | game/objview/fn_801980C8 | 99.73 | onmokoworks Codex near misses (>= 99%)

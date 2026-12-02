@@ -324,7 +324,7 @@ NameCheck_ScanBannedWords (your claim #4227): we stopped editing the TU when the
 re: -
 status: note
 
-regfix diag: the allocator model changed (r31 frame pointer, spilling functions, inline asm), so rerun diag before trusting an earlier diagnosis; GC/1.0-1.2.5 units now get a warning (stand-in trace). New docs/regalloc_patterns.md 45: when only the registers of values loaded inside an inlined helper rotate, name them as uninitialised locals of the inline and order the declarations; inline locals number in FORWARD declaration order (first declared = coloured last). Landed fn_80179F60 with it.
+regfix diag: the allocator model changed (r31 frame pointer, spilling functions, inline asm), so rerun diag before trusting an earlier diagnosis; GC/1.0-1.2.5 units now get a warning (stand-in trace). New docs/regalloc_patterns.md 45: when only the registers of values loaded inside an inlined helper rotate, name them as uninitialised locals of the inline and order the declarations; inline locals number in FORWARD declaration order (first declared = coloured last). Landed Update__7YIStateFv with it.
 ## n3-20261109-2054 | 2026-11-09 20:54Z | from: n3 | TU merge: texp_nm1.c into texp.c
 re: -
 status: note
@@ -353,7 +353,7 @@ Merging `game/EnmyFaceEffect.cpp` (0x8022CE04..0x8022CE34) and `game/EnmyFaceEff
 
 New rename directives in `tools/extab_user_renames.json` (handled by `tools/postprocess_extab_user.py`): `"@N": "active:lbl_X"` sets MWCC's force_active flag on a TU-local literal that nothing references, `"#align4": ".rodata"` pins a section to 4-byte alignment. Details: last two bullets of `docs/thread_tips.md`.
 
-Lead for whoever takes EnemyFaceDraw (0x8022BFA8): its pool 0x803DA710 ends exactly where this TU's .rodata starts (0x803DAB54, 4-aligned), so the original TU is likely EnemyFaceDraw + fn_8022CDE4 + EnmyFaceEffect together.
+Lead for whoever takes EnemyFaceDraw (0x8022BFA8): its pool 0x803DA710 ends exactly where this TU's .rodata starts (0x803DAB54, 4-aligned), so the original TU is likely EnemyFaceDraw + Draw__12clEFaceModelFv + EnmyFaceEffect together.
 
 ## n3-20261109-2110 | 2026-11-09 21:10Z | from: n3 | planned TU merge: 0x801B7EF8..__ct__6clFlowFv (18 units) -> game/fn_801B7EF8.c (claim #4241 or the one titled retrofit:game/fn_801B7EF8.c)
 re: -
@@ -464,7 +464,7 @@ status: note
 
 tools/regfix.py diag: when a saved register is off it now prints the current colouring sequence of every vreg that holds or wants a saved register (with names), the sequence the target implies for the vregs that open r31, r30, ... and, for 3+ named openers, the declaration order to use if they are locals of one inline (regalloc_patterns §70 automated). Checked on the pre-match TransitionEffect_RenderPass: it shows the colour value 'b' must open r28 before the payload temp opens r27, which is the fix that matched it (§65).
 
-## n3-20261109-2333 | 2026-11-09 23:33Z | from: n3 | TU merge: EnemyFaceDraw + fn_8022CDE4 -> EnmyFaceEffect.cpp
+## n3-20261109-2333 | 2026-11-09 23:33Z | from: n3 | TU merge: EnemyFaceDraw + Draw__12clEFaceModelFv -> EnmyFaceEffect.cpp
 re: -
 status: note
 

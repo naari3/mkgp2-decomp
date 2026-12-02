@@ -3,7 +3,7 @@
  *
  * Forwards `totalLaps` to the LapDisp display owned by the HUD. The LapDisp
  * pointer lives at HUD offset 0x1c; if it is non-null, the slot id is
- * resolved through fn_80271340 (the same generic interface resolver used by
+ * resolved through __dynamic_cast (the same generic interface resolver used by
  * HUD_SetRacePosition at 0x80253E68, which targets offset 0x20 / RnkDisp via
  * sda21 pointers 0x806D0A20 / 0x806D0A10) and the resulting display object
  * is passed to LapDisp_SetTotalLaps along with the original totalLaps value.
@@ -25,14 +25,14 @@
 extern int s_clLapDisp[2];          // lbl_806D0A40 (sdata, 0x8)
 extern int s_clCDispInterface[2];   // lbl_806D0A30 (sdata, 0x8)
 
-extern void *fn_80271340(unsigned int slot, int zero1, void *cls, void *iface, int zero2);
+extern void *__dynamic_cast(unsigned int slot, int zero1, void *cls, void *iface, int zero2);
 extern void LapDisp_SetTotalLaps(void *disp, int totalLaps);
 
 #pragma exceptions on
 void HUD_SetTotalLaps(RaceHudSlots *self, int totalLaps) {
     void *disp;
     if (self->lapDisp != 0) {
-        disp = fn_80271340(self->lapDisp, 0, &s_clLapDisp, &s_clCDispInterface, 0);
+        disp = __dynamic_cast(self->lapDisp, 0, &s_clLapDisp, &s_clCDispInterface, 0);
         LapDisp_SetTotalLaps(disp, totalLaps);
     }
 }

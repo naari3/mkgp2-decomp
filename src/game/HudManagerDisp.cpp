@@ -8,12 +8,12 @@
 extern "C" {
 extern char HudManagerDisp_data_806D0A58[8];
 extern char s_clCDispInterface[8];
-void *fn_80271340(void *p, int offset, void *from, void *to, int rethrow);
+void *__dynamic_cast(void *p, int offset, void *from, void *to, int rethrow);
 void SetValue__10clCoinDispFi(void *disp, int value);
 }
 
 extern "C" void fn_80253E18(HudManager *self, int value) {
     if (self->parts[8]) {
-        SetValue__10clCoinDispFi(fn_80271340(self->parts[8], 0, HudManagerDisp_data_806D0A58, s_clCDispInterface, 0), value);
+        SetValue__10clCoinDispFi(__dynamic_cast(self->parts[8], 0, HudManagerDisp_data_806D0A58, s_clCDispInterface, 0), value);
     }
 }

@@ -22,7 +22,7 @@ extern "C" {
 extern unsigned char lbl_806D0988[8], lbl_806D0980[8];
 extern RankLog *lbl_806D10A0;
 extern unsigned char lbl_806D17F0;
-SceneRoleResult *fn_80271340(void *, int, void *, void *, int);
+SceneRoleResult *__dynamic_cast(void *, int, void *, void *, int);
 ItemDisplay *ItemDisplay_GetOrCreate();
 void fn_8020AAD4(ItemDisplay *);
 void TitleStats_ResetRaceStagingState(RankLog *);
@@ -72,7 +72,7 @@ void clRsContinue00::Update() {
     if (!done) {
         FlowTask *task = MnTaskManager_Find(list.p, 0);
         if (task) {
-            result = fn_80271340(task, 0, lbl_806D0988, lbl_806D0980, 0)->value;
+            result = __dynamic_cast(task, 0, lbl_806D0988, lbl_806D0980, 0)->value;
         } else {
             fn_8020AAD4(ItemDisplay_GetOrCreate());
             missing = 1;

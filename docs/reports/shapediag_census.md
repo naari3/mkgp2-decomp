@@ -78,7 +78,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 99.08 | game/CardSaveData_Parser | `CardSaveData_Parser` | 466/466 | 39 | order:const (2) |  |
 | 99.07 | game/NamCamFlow | `fn_801F32BC` | 261/261 | 43 | order:loopstep (1) |  |
 | 99.07 | sysdolphin/baselib/lobj_nm1 | `HSD_LObjSetupInit` | 754/756 | 53 | address:pool (1), address:materialise (2), reloc:symbol (3) | address:pool: target has 0 `lis` here, ours 1: the target reaches the data from a base it already holds |
-| 99.05 | game/objview/fn_8018F8A8 | `fn_8018F8A8` | 211/211 | 0 | order:other (1) | order:other: registers are identical too: the scheduler alone differs (post-RA re-scheduling, 69: `python3 tools/mwsched.py resched UNIT FN`) |
+| 99.05 | game/objview/fn_8018F8A8 | `__ct__9MorphNodeFP8HSD_JObjP8HSD_JObj` | 211/211 | 0 | order:other (1) | order:other: registers are identical too: the scheduler alone differs (post-RA re-scheduling, 69: `python3 tools/mwsched.py resched UNIT FN`) |
 | 99.01 | thp/THPDec | `fn_80299D58` | 395/395 | 65 | imm (5) | imm: target `vaddeuqm v10,v1,v13,v27` / ours `vaddeuqm v10,v1,v13,v31` |
 | 98.97 | triforce/amsrv_nm1 | `fn_80291134` | 58/58 | 8 | register-only |  |
 | 98.92 | game/HudFlow20Update | `Update__8clNoDispFv` | 185/185 | 0 | order:args (1) | order:args: before `bl fn_8020A6CC` |
@@ -125,7 +125,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 96.05 | game/kartmove/fn_8019ADF4 | `fn_8019ADF4` | 163/163 | 13 | order:load (2), stack:offset (4) | order:load: global `lbl_806D9710` involved |
 | 96.04 | game/SetCourseParams | `RaceFlow_ResetState_FullColdInit` | 351/351 | 26 | order:store (2) | order:store: target stores first, ours loads first |
 | 95.65 | game/SpriteGroupCreate | `SpriteGroup_CreateOrInit` | 92/92 | 0 | order:store (1) | order:store: target loads BEFORE the store (no alias assumed in the target) |
-| 95.49 | game/DNStartDino | `fn_80229998` | 149/146 | 20 | loop:shape (2), copy:ours-extra (1), order:blocks (1), order:loopstep (1) | loop:shape: target bx1 / ours - |
+| 95.49 | game/DNStartDino | `Spawn__6HinokoFv` | 149/146 | 20 | loop:shape (2), copy:ours-extra (1), order:blocks (1), order:loopstep (1) | loop:shape: target bx1 / ours - |
 | 95.44 | game/SetCourseParams | `SetCourseParams` | 248/248 | 17 | order:store (1) | order:store: target stores first, ours loads first |
 | 95.35 | game/FlowCardCheck_nm2 | `Select__17clFlowCCCharaItemFi` | 423/424 | 151 | loop:shape (1), address:pool (2), select:muldiv (1), address:materialise (1), order:expr (1), imm (1) | loop:shape: target bgex1 / ours bx1 bltx1 lix1 |
 | 95.23 | triforce/random_nm1 | `fn_802867B8` | 43/43 | 1 | order:store (1) |  |

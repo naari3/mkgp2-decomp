@@ -54,7 +54,7 @@ TimeAttackResult::TimeAttackResult()
     record = new clCSPartsResultRecord;
     record->obj = 1;
     record->m0C();
-    title = (TitlePart *)fn_80271340(fn_80160238(), 0, lbl_806D04B0, lbl_806D04A8, 0);
+    title = (TitlePart *)__dynamic_cast(fn_80160238(), 0, lbl_806D04B0, lbl_806D04A8, 0);
     showBanner = fn_8024F588()->flag;
     fn_8023CEB4(prompt.p);
     fn_8023CD3C(prompt.p, lbl_806DB08C, lbl_806DB090);

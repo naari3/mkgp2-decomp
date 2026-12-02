@@ -525,9 +525,9 @@
 /* 00000694 000006D4  48 00 00 01 */	bl Alloc
 /* 00000698 000006D8  7C 7D 1B 79 */	mr. r29, r3
 /* 0000069C 000006DC  41 82 00 5C */	beq .L_000006F8
-/* 000006A0 000006E0  3C 80 00 00 */	lis r4, fn_8013DD08@ha
+/* 000006A0 000006E0  3C 80 00 00 */	lis r4, __ct__11PreviewListFv@ha
 /* 000006A4 000006E4  3C A0 00 00 */	lis r5, dtor_8013D8C8@ha
-/* 000006A8 000006E8  38 84 00 00 */	addi r4, r4, fn_8013DD08@l
+/* 000006A8 000006E8  38 84 00 00 */	addi r4, r4, __ct__11PreviewListFv@l
 /* 000006AC 000006EC  38 C0 00 0C */	li r6, 0xc
 /* 000006B0 000006F0  38 A5 00 00 */	addi r5, r5, dtor_8013D8C8@l
 /* 000006B4 000006F4  38 E0 00 08 */	li r7, 0x8
@@ -596,7 +596,7 @@
 .endfn Draw__18clCSModelInterfaceFv
 
 # .text:0x778 | size: 0x30
-.fn fn_8013DD08, weak
+.fn __ct__11PreviewListFv, weak
 /* 00000778 000007B8  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 0000077C 000007BC  7C 08 02 A6 */	mflr r0
 /* 00000780 000007C0  90 01 00 14 */	stw r0, 0x14(r1)
@@ -609,7 +609,7 @@
 /* 0000079C 000007DC  7C 08 03 A6 */	mtlr r0
 /* 000007A0 000007E0  38 21 00 10 */	addi r1, r1, 0x10
 /* 000007A4 000007E4  4E 80 00 20 */	blr
-.endfn fn_8013DD08
+.endfn __ct__11PreviewListFv
 
 # .text:0x7A8 | size: 0x74
 # ListMid::~ListMid()
@@ -1206,7 +1206,7 @@
 
 # extabindex:0xCC | size: 0xC
 .obj "@320", local
-	.4byte fn_8013DD08
+	.4byte __ct__11PreviewListFv
 	.4byte 0x00000030
 	.4byte "@319"
 .endobj "@320"

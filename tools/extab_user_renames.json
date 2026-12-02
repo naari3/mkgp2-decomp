@@ -389,14 +389,6 @@
     "extab_MJObj_SetColorRGBA_Float": "@etb_80005ED0",
     "extabindex_MJObj_SetColorRGBA_Float": "@eti_8001FB5C"
   },
-  "src/game/MJObj_InitMember.c": {
-    "@etb_80005F08": "@etb_80005F08",
-    "@eti_8001FBB0": "@eti_8001FBB0"
-  },
-  "src/game/MJObj_SetColor.c": {
-    "@etb_80005F10": "@etb_80005F10",
-    "@eti_8001FBBC": "@eti_8001FBBC"
-  },
   "src/game/clItemBox_StepFn_Bobbing.c": {
     "Bobbing__9clItemBoxFv": "clItemBox_StepFn_Bobbing",
     "extab_clItemBox_StepFn_Bobbing": "@etb_80007B9C",
@@ -513,8 +505,7 @@
     "extabindex_LookupCos": "@eti_80026CB4"
   },
   "src/game/LUT_Cosine.c": {
-    "@12": "@etb_800080A0",
-    "@eti_80020F6C": "@eti_80020F6C"
+    "@12": "@etb_800080A0"
   },
   "src/game/ItemSelect.c": {
     "__ct__15ItemSelectChildFi": "fn_8023EA80",
@@ -851,10 +842,6 @@
     "@386": "@etb_8000CE84",
     "@387": "@eti_80024B9C"
   },
-  "src/game/CardSave_Tick.c": {
-    "@etb_80009488": "@etb_80009488",
-    "@eti_80021FF8": "@eti_80021FF8"
-  },
   "src/game/CardSave_Tick_PollCleaningResult.c": {
     "extab_CardSave_Tick_PollCleaningResult": "@etb_80009490",
     "extabindex_CardSave_Tick_PollCleaningResult": "@eti_80022004",
@@ -987,20 +974,15 @@
     "__dt__10FlareStateFv": "dtor_8018F088"
   },
   "src/game/Scene_801734B0.cpp": {
-    "__dt__12EffectHandleFv": "fn_80173550",
     "__dt__9EffectObjFv": "fn_801F7CD8",
     "__dt__10EffectSlotFv": "dtor_80122120",
     "__ct__12EffectHandleFv": "fn_8017363C",
     "__ct__9EffectObjFPCc": "fn_801F7D50",
     "__ct__10EffectSlotFv": "fn_801F7E98",
-    "__dt__12HomingMarkerFv": "fn_80173CC4",
     "__ct__12HomingMarkerFP6Driver": "fn_80173DB4"
   },
   "src/game/ShadowCaster.cpp": {
-    "__dt__5ProxyFv": "fn_80174CF4",
-    "__dt__6CasterFv": "fn_80174C30",
     "__ct__6CasterFP4JObjUc": "fn_80174C8C",
-    "__ct__9ShadowSetFv": "fn_8018A2E8",
     "__dt__9ShadowSetFv": "dtor_8018A0A8",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
@@ -1039,29 +1021,15 @@
     "__ct__13P_fn_80229768FP4JObj": "__ct__15clDNStartCameraFP8HSD_JObj",
     "__ct__13P_fn_8022A890FP4JObj": "__ct__13clDNStartDinoFP8HSD_JObj",
     "__ct__21P_MapWaterEffect_InitFv": "MapWaterEffect_Init",
-    "Find__9PartsListFUi": "fn_80176924",
-    "Find__9PartsNodeFUi": "fn_80176958",
-    "Add__9PartsListFiiP16clMapEffectParts": "fn_80175750",
     "__ct__10ZoneVolumeFPC8ZoneDesci": "fn_80123BB4",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nwa__FUl": "FUN_8003b120",
-    "Append__9PartsNodeFiiP16clMapEffectParts": "fn_801757EC",
-    "__ct__9PartsNodeFiiP16clMapEffectParts": "fn_801759BC",
-    "__dt__9PartsListFv": "fn_80177A8C",
-    "__dt__9PartsNodeFv": "fn_80177AEC",
-    "Update__9PartsListFv": "fn_80177DA4",
-    "Update__9PartsNodeFv": "fn_80177DD0",
-    "Draw__9PartsListFi": "fn_80178044",
-    "Draw__9PartsNodeFi": "fn_80178074",
-    "SetHidden__9PartsListFiUc": "fn_801789E0",
-    "SetHidden__9PartsNodeFiUc": "fn_80178A0C",
     "__dt__Q223@unnamed@mapeffect_cpp@12clReverbCtrlFv": "fn_8017967C",
     "Update__Q223@unnamed@mapeffect_cpp@12clReverbCtrlFv": "fn_80179710",
     "Draw__Q223@unnamed@mapeffect_cpp@12clReverbCtrlFv": "fn_8017976C",
     "__dt__Q223@unnamed@mapeffect_cpp@9clMoveTexFv": "fn_8017990C",
     "Update__Q223@unnamed@mapeffect_cpp@9clMoveTexFv": "fn_80179998",
-    "Update__7YIStateFv": "fn_80179F60",
     "__RTTI__11clMapEffect": "global:mapeffect_data_806CFAD0",
     "__RTTI__16clMapEffectParts": "clMapEffectParts_RTTI_806CFB10",
     "__RTTI__Q223@unnamed@mapeffect_cpp@12clReverbCtrl": "mapeffect_data_806CFB18",
@@ -1069,8 +1037,6 @@
     "__vt__Q223@unnamed@mapeffect_cpp@12clReverbCtrl": "mapeffect_data_804915E8",
     "__vt__Q223@unnamed@mapeffect_cpp@9clMoveTex": "mapeffect_data_8049162C",
     "__dt__10ZoneVolumeFv": "fn_80123B48",
-    "Contains__10ZoneVolumeFP5Vec3f": "fn_80123480",
-    "Draw__10ZoneVolumeFv": "fn_8012347C",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
     "__dt__Q216MapEffectPrivate12clReverbCtrlFv": "fn_8017967C",
     "Update__Q216MapEffectPrivate12clReverbCtrlFv": "fn_80179710",
@@ -1184,7 +1150,6 @@
     "@1835": "lbl_804915BC"
   },
   "src/game/mapobject/fn_8017AD54.cpp": {
-    "__dt__12clModelGroupFv": "fn_8017AD54",
     "__dt__7clModelFv": "dtor_8017B07C",
     "__vt__7clModel": "clModel_vtable_80491758",
     "__dt__6ObjectFv": "Object_DtorWithGXSync",
@@ -1192,30 +1157,12 @@
   },
   "src/game/mapobject/fn_8017B1C0.cpp": {
     "__ct__10clModelMgrFPv": "fn_8017B1C0",
-    "__ct__12clModelGroupFPC10ModelEntry": "fn_8017B75C",
-    "Append__12clModelGroupFP12clModelGroup": "fn_8017B688",
     "__nw__FUl": "Alloc"
-  },
-  "src/game/mapobject/fn_8017B688.cpp": {
-    "Append__12clModelGroupFP12clModelGroup": "fn_8017B688"
-  },
-  "src/game/mapobject/fn_8017BF90.cpp": {
-    "Update__8clModelMFv": "fn_8017BF90"
-  },
-  "src/game/mapobject/fn_8017C1F4.cpp": {
-    "Draw__8clModelMFv": "fn_8017C1F4"
-  },
-  "src/game/mapobject/fn_8017C58C.cpp": {
-    "Draw__9clModelPRFv": "fn_8017C58C"
-  },
-  "src/game/mapobject/fn_8017CBB0.cpp": {
-    "Draw__8clModelPFv": "fn_8017CBB0"
   },
   "src/game/miyazakiconsole/fn_801804CC.cpp": {
     "__nw__FUl": "Alloc"
   },
   "src/game/miyazakiconsole/fn_801805B4.cpp": {
-    "__dt__4MenuFv": "fn_801805B4",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/miyazakiconsole/fn_80180670.cpp": {
@@ -1223,20 +1170,15 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/miyazakiconsole/fn_801801CC.cpp": {
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__4MenuFv": "fn_801805B4",
-    "Clear__4MenuFv": "fn_80180458",
-    "__dt__8MenuItemFv": "fn_8018041C"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/miyazakiconsole/fn_80181144.cpp": {
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__4MenuFv": "fn_801805B4"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/miyazakiconsole/fn_8018137C.cpp": {
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__4MenuFv": "fn_801805B4"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/objtable/fn_80190660.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree"
@@ -1371,7 +1313,6 @@
     "@327": "@eti_80026330"
   },
   "src/game/objview/clSea.cpp": {
-    "__ct__7WaveTexFP8HSD_JObj": "fn_80190064",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
     "__RTTI__16clMapEffectParts": "data_80491988_data_806CFC90",
     "@104": "data_80491988_data_80495EF8",
@@ -1533,17 +1474,14 @@
     "__dt__3VecFv": "dtor_80036E40"
   },
   "src/game/bbox/fn_80189808.cpp": {
-    "__ct__4BBoxFP4Vec3P4Vec3P4BBoxi": "fn_8018A278",
     "__nw__FUl": "Alloc"
   },
   "src/game/miyazakiconsole/fn_801816AC.cpp": {
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__4MenuFv": "fn_801805B4"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/miyazakiconsole/fn_801814C8.cpp": {
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__4MenuFv": "fn_801805B4"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/mobjclass/fn_80182204.cpp": {
     "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
@@ -2375,10 +2313,6 @@
     "extab_VfxEffect_UpdateTwoChildSpinAndSound_Helper": "@etb_8000AA00",
     "extabindex_VfxEffect_UpdateTwoChildSpinAndSound_Helper": "@eti_8002306C"
   },
-  "src/game/VfxEffect_UpdateChildPosScaleAlpha_Helper.c": {
-    "@etb_8000AA40": "@etb_8000AA40",
-    "@eti_800230CC": "@eti_800230CC"
-  },
   "src/game/VfxEffect_UpdateChildVisScale_Helper.c": {
     "extab_VfxEffect_UpdateChildVisScale_Helper": "@etb_8000AA50",
     "extabindex_VfxEffect_UpdateChildVisScale_Helper": "@eti_800230E4"
@@ -2931,10 +2865,6 @@
     "extab_card_backup": "@etb_80008300",
     "extabindex_card_backup": "@eti_80021230"
   },
-  "src/game/card_send_track_data.c": {
-    "@etb_800083F0": "@etb_800083F0",
-    "@eti_80021368": "@eti_80021368"
-  },
   "src/game/InputCmdLifetime.cpp": {
     "__dt__16InputCmdLifetimeFv": "InputCmd_Dtor",
     "__ct__16InputCmdLifetimeFi": "InputCmd_Init",
@@ -3439,7 +3369,6 @@
   "src/game/PreviewModel.c": {
     "__dt__12PreviewModelFv": "__dt__9clCSModelFv",
     "__dt__11PreviewListFv": "dtor_8013D8C8",
-    "__ct__11PreviewListFv": "fn_8013DD08",
     "__dt__8Normal3DFv": "Object_DtorWithGXSync",
     "__ct__8ListBaseFv": "DoublyLinkedList_Init",
     "erase__8ListBaseFQ28ListBase8iteratorQ28ListBase8iterator": "DoublyLinkedList_EraseRange",
@@ -3527,9 +3456,6 @@
     "__RTTI__11clJobRunner": "data_8048E178_data_806CF488",
     "__ct__16clAreaDataSimpleFPC7ZoneSrc": "fn_80123674",
     "__ct__15clAreaDataExactFPC7ZoneSrc": "fn_801238EC",
-    "Contains__10clAreaDataFP4Vec3": "fn_801234F0",
-    "Contains__15clAreaDataExactFP4Vec3": "fn_80123C78",
-    "Contains__16clAreaDataSimpleFP4Vec3": "fn_80123E1C",
     "@371": "global:lbl_803558B8",
     "@373": "global:lbl_803558C8",
     "@374": "global:lbl_803558D4",
@@ -3746,7 +3672,6 @@
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__dynamic_cast": "fn_80271340",
     "__ct__11TextManagerFv": "fn_80149214",
     "__dt__11TextManagerFv": "dtor_800869D0",
     "__ct__8FlowTaskFi": "__ct__17clMnTaskInterfaceFi",
@@ -3947,7 +3872,6 @@
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__dynamic_cast": "fn_80271340",
     "__ct__8FlowTaskFi": "__ct__17clMnTaskInterfaceFi",
     "__dt__8FlowTaskFv": "__dt__17clMnTaskInterfaceFv",
     "__ct__9FlowSceneFi": "fn_801FD41C",
@@ -3998,7 +3922,6 @@
     "__dt__24VHolder<13FlowSceneList>Fv": "dtor_801F4B10",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__dynamic_cast": "fn_80271340",
     "__ct__8FlowTaskFi": "__ct__17clMnTaskInterfaceFi",
     "__dt__8FlowTaskFv": "__dt__17clMnTaskInterfaceFv",
     "__ct__9FlowSceneFi": "fn_801FD41C",
@@ -4155,7 +4078,6 @@
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__dynamic_cast": "fn_80271340",
     "__ct__8FlowTaskFi": "__ct__17clMnTaskInterfaceFi",
     "__dt__8FlowTaskFv": "__dt__17clMnTaskInterfaceFv",
     "__ct__9FlowSceneFi": "fn_801FD41C",
@@ -4319,13 +4241,9 @@
     "@317": "@eti_80029C18"
   },
   "src/game/ZoneVisibility.cpp": {
-    "__dt__14ZoneVisibilityFv": "fn_80174090",
-    "__dt__4ZoneFv": "fn_80174130",
     "__ct__14ZoneVisibilityFP4JObj": "fn_801742FC",
-    "Append__4ZoneFP4Zone": "fn_801745C4",
     "__ct__10ZoneVolumeFPC8ZoneDesci": "fn_80123BB4",
     "__dt__10ZoneVolumeFv": "fn_80123B48",
-    "Contains__10ZoneVolumeFP5Vec3f": "fn_80123480",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nwa__FUl": "FUN_8003b120",
@@ -4478,7 +4396,6 @@
     "__dt__21clNormal3DNodeManagerFv": "cLNormal3DWrap_Mgr_Dtor",
     "__ct__21clNormal3DNodeManagerFv": "cLNormal3DWrap_Mgr_Ctor",
     "__dt__19cLNormal3DWrap_SlotFv": "cLNormal3DWrap_Slot_Dtor",
-    "__ct__19cLNormal3DWrap_SlotFv": "fn_80089418",
     "__ct__11ModelHandleFPCcP10clNormal3D": "ModelHandle_Init",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -4840,11 +4757,7 @@
   "src/Runtime.PPCEABI.H/MWRTTI.cpp": {
     "@126": "@etb_8001F2A8",
     "@127": "@eti_8002BB5C",
-    "@stringBase0": "global:lbl_803F1C78",
-    "__dynamic_cast": "fn_80271340",
-    "what__Q23std8bad_castCFv": "fn_80271600"
-  },
-  "src/Runtime.PPCEABI.H/Gecko_ExceptionPPC.cpp": {
+    "@stringBase0": "global:lbl_803F1C78"
   },
   "src/game/CSPartsResultRank.c": {
     "m0C__9clCSPartsFv": "fn_80143E58",
@@ -5016,7 +4929,6 @@
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__dynamic_cast": "fn_80271340",
     "__ct__11TextManagerFv": "fn_80149214",
     "__dt__11TextManagerFv": "dtor_800869D0",
     "__ct__8FlowTaskFi": "__ct__17clMnTaskInterfaceFi",
@@ -5581,7 +5493,6 @@
     "__ct__10TextSpriteFv": "TexMgr_Init",
     "__ct__7TextRowFv": "TextRow_ctor",
     "__dt__7TextRowFv": "dtor_80217404",
-    "__dynamic_cast": "fn_80271340",
     "SetAnimParam__6SpriteFis": "Sprite_SetAnimParam",
     "__dt__21KeyVecBase<8KeyGroup>Fv": "dtor_801C1B78",
     "__dt__17Own<10CoinPrompt>Fv": "dtor_801CCA30",
@@ -6519,8 +6430,6 @@
     "@1395": "optionText67C"
   },
   "src/game/clDNBress.cpp": {
-    "UpdFire1__9clDNBressFP8Particle": "fn_802271A4",
-    "UpdFire2__9clDNBressFP8Particle": "fn_80227490",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
     "__RTTI__16clMapEffectParts": "DNBress_nm3_data_806D058C",
     "@269": "sdata_806D0540_data_804EDFC8",
@@ -6726,7 +6635,6 @@
     "__dt__13clCGameDKCoinFv": "fn_8012A52C",
     "__RTTI__15clCGameCoinBase": "lbl_806CF560",
     "__RTTI__13clCGameDKCoin": "data_8048E200_data_806CF568",
-    "__dynamic_cast": "fn_80271340",
     "CheckType__9clCGameDKFP11clJobRunner": "PrintTypeNames__9clCGameDKFv",
     "@5": "lbl_80356658",
     "@7": "NokoNoko_801287F8_rodata_80356664",
@@ -6974,7 +6882,6 @@
     "__ct__14DemoDriverBaseFiiPA4_fiii": "KartDriver_New_Full",
     "__ct__11DemoTornadoFUcP10DemoDriveriUcfff": "TornadoEffect_Ctor",
     "__ct__7DemoVfxFv": "fn_8016F010",
-    "__dt__7DemoVfxFv": "fn_8016EFA8",
     "__RTTI__11clJobRunner": "lbl_806CF4C4",
     "__RTTI__11clCGameDemo": "data_8048E200_data_806CF4CC",
     "@204": "sdata_806CF1C0_data_8048E238",
@@ -7014,12 +6921,9 @@
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "Spawn__6HinokoFv": "fn_80229998",
-    "Update__6HinokoFv": "fn_80229BEC",
     "__ct__8GateAnimFv": "fn_802407C8",
     "__dt__8GateAnimFv": "fn_802406A4",
     "Load__8GateAnimFPCciP10clNormal3DPCv": "MapAnim_LoadGroup",
-    "Update__8GateAnimFv": "fn_80240014",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__ct__9GXChannelFPvPvii": "GXChannel_Init",
@@ -7071,19 +6975,15 @@
     "EnemyFace_Request": "fn_8022B39C",
     "EnemyFace_Preload": "fn_8022B9B0",
     "EnemyFace_Create": "fn_8022B9FC",
-    "Trigger__12clEFaceModelFi": "fn_8022BF2C",
     "__ct__5Vec3cFv": "fn_8007C5DC",
     "__dt__5Vec3cFv": "dtor_80036E40",
     "__ct__8FaceIconFP10KartRenderi": "fn_8023023C",
-    "Reset__8FaceIconFv": "fn_802300C8",
     "Place__8FaceIconFP5Vec3c": "fn_802301B4",
     "Update__8FaceIconFv": "fn_802300CC",
     "__ct__8FaceRingFP10KartRenderi": "fn_8023057C",
-    "Reset__8FaceRingFv": "fn_80230400",
     "Place__8FaceRingFP5Vec3c": "fn_80230518",
     "Update__8FaceRingFv": "fn_80230404",
     "__ct__12clEFaceModelFP10KartRenderiii": "fn_8022D050",
-    "Draw__12clEFaceModelFv": "fn_8022CDE4",
     "Update__12clEFaceModelFv": "fn_8022CE04",
     "Reset__12FaceModelSubFi": "fn_8022FCA8"
   },
@@ -7107,8 +7007,8 @@
     "sPalSlots": "lbl_80679D70",
     "sLoaded": "EnmyFaceEffect_bss_806D1A80",
     "fn_8023D1B4__FP10KartRender": "fn_8023D1B4",
-    "fn_80231B74__Fi": "fn_80231B74",
-    "fn_80231A50__Fi": "fn_80231A50"
+    "FaceEffect_IsEmblemId__Fi__Fi": "FaceEffect_IsEmblemId__Fi",
+    "FaceEffect_EmblemIndex__Fi__Fi": "FaceEffect_EmblemIndex__Fi"
   },
   "src/game/EName3D.cpp": {
     "__nw__FUl": "Alloc",
@@ -7166,8 +7066,6 @@
     "FaceEffect_GetSlotRes__FPiPiPiii": "FaceEffect_GetSlotRes",
     "FaceEffect_GetRes__FPiPiPiiiUc": "FaceEffect_GetRes",
     "FaceEffect_GetEmblemId__Fi": "FaceEffect_GetEmblemId",
-    "FaceEffect_EmblemIndex__Fi": "fn_80231A50",
-    "FaceEffect_IsEmblemId__Fi": "fn_80231B74",
     "FaceEffect_GetEmblemRes__Fi": "FaceEffect_GetEmblemRes",
     "FaceEffect_GetNameRes__FiiUc": "FaceEffect_GetNameRes",
     "FaceEffect_ShiftRankKeys__Fv": "FaceEffect_ShiftRankKeys",
@@ -7388,7 +7286,6 @@
     "@32": "@etb_8001E1D4",
     "@33": "@eti_8002B508"
   },
-  "src/game/CardPrintConfig.cpp": {},
   "src/game/CardSetupFlowDraw.cpp": {
     "__vt__10clRsCardT1": "lbl_804EEE98",
     "Update__10clRsCardT1Fv": "clRsCardT1_Update",
@@ -7873,14 +7770,11 @@
     "@86": "@eti_8002906C"
   },
   "src/game/mapobject/fn_8017BCF8.cpp": {
-    "__ct__8clModelMFP10clNormal3DP8ModelDef": "fn_8017BCF8",
     "__vt__7clModel": "clModel_vtable_80491758",
     "__vt__8clModelM": "clModelM_vtable_80491710"
   },
   "src/game/mapobject/fn_8017B75C.cpp": {
-    "__ct__12clModelGroupFPC10ModelEntry": "fn_8017B75C",
     "__ct__10clNormal3DFPCvi": "clNormal3D_Construct",
-    "__ct__8clModelMFP10clNormal3DP8ModelDef": "fn_8017BCF8",
     "__dt__7clModelFv": "dtor_8017B07C",
     "__vt__7clModel": "clModel_vtable_80491758",
     "__vt__8clModelP": "clModelP_vtable_80491748",
@@ -8217,8 +8111,6 @@
     "Min<i>__FRCiRCi": "fn_80228D48",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "Tick__9FlashPartFv": "fn_80228C38",
-    "Start__9FlashPartFP10FlashPoint": "fn_80228C9C",
     "__ct__12FlashPartObjFv": "fn_80228D20",
     "Min<i>__FRCiRCi_i": "fn_80228D48",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
@@ -8492,8 +8384,6 @@
   "src/game/clDNStartCamera.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "Tick__9FlashPartFv": "fn_80228C38",
-    "Start__9FlashPartFP10FlashPoint": "fn_80228C9C",
     "Init__9FlashPartFv": "fn_80228D20",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -8649,7 +8539,6 @@
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__dynamic_cast": "fn_80271340",
     "__dt__10FlowFaderFFv": "TweenInterp_Dtor",
     "__dt__10FlowFaderIFv": "__dt__12clIntCounterFv",
     "__dt__21VHolder<10FlowFaderF>Fv": "dtor_801F4A80",
@@ -8728,7 +8617,6 @@
     "__RTTI__17clMnTaskInterface": "data_804EC3E0_data_806D0290",
     "__RTTI__16clYTaskInterface": "data_804EC3E0_data_806D0288",
     "__RTTI__8MsgPopup": "MsgPopup_RTTI_806D0268",
-    "__dynamic_cast": "fn_80271340",
     "__ct__8MsgPopupFiii": "__ct__9clMnPopupFiii",
     "__vt__12MsgPopupCoin": "__vt__13clMnPopupCoin",
     "__vt__8FlowTask": "__vt__17clMnTaskInterface",
@@ -8811,19 +8699,15 @@
     "EnemyFace_Request": "fn_8022B39C",
     "EnemyFace_Preload": "fn_8022B9B0",
     "EnemyFace_Create": "fn_8022B9FC",
-    "Trigger__12clEFaceModelFi": "fn_8022BF2C",
     "__ct__5Vec3cFv": "fn_8007C5DC",
     "__dt__5Vec3cFv": "dtor_80036E40",
     "__ct__8FaceIconFP10KartRenderi": "fn_8023023C",
-    "Reset__8FaceIconFv": "fn_802300C8",
     "Place__8FaceIconFP5Vec3c": "fn_802301B4",
     "Update__8FaceIconFv": "fn_802300CC",
     "__ct__8FaceRingFP10KartRenderi": "fn_8023057C",
-    "Reset__8FaceRingFv": "fn_80230400",
     "Place__8FaceRingFP5Vec3c": "fn_80230518",
     "Update__8FaceRingFv": "fn_80230404",
     "__ct__12clEFaceModelFP10KartRenderiii": "fn_8022D050",
-    "Draw__12clEFaceModelFv": "fn_8022CDE4",
     "Update__12clEFaceModelFv": "fn_8022CE04",
     "Reset__12FaceModelSubFi": "fn_8022FCA8",
     "@56": "@etb_8001BE74",
@@ -8846,19 +8730,15 @@
     "EnemyFace_Request": "fn_8022B39C",
     "EnemyFace_Preload": "fn_8022B9B0",
     "EnemyFace_Create": "fn_8022B9FC",
-    "Trigger__12clEFaceModelFi": "fn_8022BF2C",
     "__ct__5Vec3cFv": "fn_8007C5DC",
     "__dt__5Vec3cFv": "dtor_80036E40",
     "__ct__8FaceIconFP10KartRenderi": "fn_8023023C",
-    "Reset__8FaceIconFv": "fn_802300C8",
     "Place__8FaceIconFP5Vec3c": "fn_802301B4",
     "Update__8FaceIconFv": "fn_802300CC",
     "__ct__8FaceRingFP10KartRenderi": "fn_8023057C",
-    "Reset__8FaceRingFv": "fn_80230400",
     "Place__8FaceRingFP5Vec3c": "fn_80230518",
     "Update__8FaceRingFv": "fn_80230404",
     "__ct__12clEFaceModelFP10KartRenderiii": "fn_8022D050",
-    "Draw__12clEFaceModelFv": "fn_8022CDE4",
     "Update__12clEFaceModelFv": "fn_8022CE04",
     "Reset__12FaceModelSubFi": "fn_8022FCA8"
   },
@@ -8879,19 +8759,15 @@
     "EnemyFace_Request": "fn_8022B39C",
     "EnemyFace_Preload": "fn_8022B9B0",
     "EnemyFace_Create": "fn_8022B9FC",
-    "Trigger__12clEFaceModelFi": "fn_8022BF2C",
     "__ct__5Vec3cFv": "fn_8007C5DC",
     "__dt__5Vec3cFv": "dtor_80036E40",
     "__ct__8FaceIconFP10KartRenderi": "fn_8023023C",
-    "Reset__8FaceIconFv": "fn_802300C8",
     "Place__8FaceIconFP5Vec3c": "fn_802301B4",
     "Update__8FaceIconFv": "fn_802300CC",
     "__ct__8FaceRingFP10KartRenderi": "fn_8023057C",
-    "Reset__8FaceRingFv": "fn_80230400",
     "Place__8FaceRingFP5Vec3c": "fn_80230518",
     "Update__8FaceRingFv": "fn_80230404",
     "__ct__12clEFaceModelFP10KartRenderiii": "fn_8022D050",
-    "Draw__12clEFaceModelFv": "fn_8022CDE4",
     "Update__12clEFaceModelFv": "fn_8022CE04",
     "Reset__12FaceModelSubFi": "fn_8022FCA8",
     "__dt__10FaceHolderFv": "dtor_8020EB04",
@@ -8931,19 +8807,15 @@
     "EnemyFace_Request": "fn_8022B39C",
     "EnemyFace_Preload": "fn_8022B9B0",
     "EnemyFace_Create": "fn_8022B9FC",
-    "Trigger__12clEFaceModelFi": "fn_8022BF2C",
     "__ct__5Vec3cFv": "fn_8007C5DC",
     "__dt__5Vec3cFv": "dtor_80036E40",
     "__ct__8FaceIconFP10KartRenderi": "fn_8023023C",
-    "Reset__8FaceIconFv": "fn_802300C8",
     "Place__8FaceIconFP5Vec3c": "fn_802301B4",
     "Update__8FaceIconFv": "fn_802300CC",
     "__ct__8FaceRingFP10KartRenderi": "fn_8023057C",
-    "Reset__8FaceRingFv": "fn_80230400",
     "Place__8FaceRingFP5Vec3c": "fn_80230518",
     "Update__8FaceRingFv": "fn_80230404",
     "__ct__12clEFaceModelFP10KartRenderiii": "fn_8022D050",
-    "Draw__12clEFaceModelFv": "fn_8022CDE4",
     "Update__12clEFaceModelFv": "fn_8022CE04",
     "Reset__12FaceModelSubFi": "fn_8022FCA8",
     "@24": "extern:lbl_803DA700",
@@ -8967,19 +8839,15 @@
     "EnemyFace_Request": "fn_8022B39C",
     "EnemyFace_Preload": "fn_8022B9B0",
     "EnemyFace_Create": "fn_8022B9FC",
-    "Trigger__12clEFaceModelFi": "fn_8022BF2C",
     "__ct__5Vec3cFv": "fn_8007C5DC",
     "__dt__5Vec3cFv": "dtor_80036E40",
     "__ct__8FaceIconFP10KartRenderi": "fn_8023023C",
-    "Reset__8FaceIconFv": "fn_802300C8",
     "Place__8FaceIconFP5Vec3c": "fn_802301B4",
     "Update__8FaceIconFv": "fn_802300CC",
     "__ct__8FaceRingFP10KartRenderi": "fn_8023057C",
-    "Reset__8FaceRingFv": "fn_80230400",
     "Place__8FaceRingFP5Vec3c": "fn_80230518",
     "Update__8FaceRingFv": "fn_80230404",
     "__ct__12clEFaceModelFP10KartRenderiii": "fn_8022D050",
-    "Draw__12clEFaceModelFv": "fn_8022CDE4",
     "Update__12clEFaceModelFv": "fn_8022CE04",
     "Reset__12FaceModelSubFi": "fn_8022FCA8",
     "@48": "@etb_8001BFC0",
@@ -9454,9 +9322,7 @@
     "__nwa__FUl": "FUN_8003b120",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dla__FPv": "MemoryManager_Free",
-    "__ct__8DrawNodeFv": "fn_80079C48",
     "__dt__8DrawNodeFv": "clDrawMan_NodePool_Free",
-    "__ct__10DrawBucketFv": "fn_80079C68",
     "__dt__10DrawBucketFv": "clDrawMan_Buckets_Free",
     "__dt__13clDrawManagerFv": "clDrawMan_Dtor",
     "__dt__28teSingleton<13clDrawManager>Fv": "dtor_8007AD78",
@@ -9703,7 +9569,6 @@
     "KillAll__35clYTaskManager<17clMnTaskInterface>Fv": "MnTaskManager_KillAll",
     "Find__35clYTaskManager<17clMnTaskInterface>Fi": "MnTaskManager_Find",
     "Add__35clYTaskManager<17clMnTaskInterface>FP17clMnTaskInterfacei": "MnTaskManager_Add",
-    "__dynamic_cast": "fn_80271340",
     "__RTTI__16clYTaskInterface": "lbl_806D0018",
     "__RTTI__17clMnTaskInterface": "lbl_806D0020",
     "__RTTI__16clSceneInterface": "lbl_806D0030",
@@ -9795,7 +9660,6 @@
     "__dt__10NamCamTextFv": "dtor_800869D0"
   },
   "src/game/clEzTop.cpp": {
-    "__dynamic_cast": "fn_80271340",
     "Draw__14clEzTopForTextFv": "DebugOverlay_RaceConfig",
     "__ct__11clJobRunnerFv": "GameMode_BaseInit",
     "__ct__11MenuDisplayFi": "fn_80218E24",
@@ -10605,8 +10469,7 @@
     "__RTTI__Q23std9exception": "lbl_806D0B68",
     "__RTTI__Q23std8bad_cast": "lbl_806D0B70",
     "@18": "@etb_8001F2B0",
-    "@19": "@eti_8002BB68",
-    "what__Q23std8bad_castCFv": "fn_80271600"
+    "@19": "@eti_8002BB68"
   },
   "src/game/CardRewardSnapshot.cpp": {
     "__nwa__FUl": "FUN_8003b120",
@@ -10750,8 +10613,6 @@
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
-    "Append__9MorphNodeFP9MorphNode": "fn_8018F7D4",
-    "__ct__9MorphNodeFP8HSD_JObjP8HSD_JObj": "fn_8018F8A8",
     "@190": "lbl_803784C4",
     "@191": "data_80491988_data_80495ED0",
     "@192": "lbl_803784D0",
@@ -10818,12 +10679,7 @@
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
-    "__dt__5GroupFv": "fn_801957AC",
-    "__dt__4ItemFv": "fn_80195A7C",
     "__ct__7clWaterFv": "MapWaterEffect_Init",
-    "Append__5GroupFP5Group": "fn_80195CD4",
-    "__ct__5GroupFPC16WaterModelParams": "fn_80195DA8",
-    "Append__4ItemFP4Item": "fn_80195F54",
     "__RTTI__16clMapEffectParts": "lbl_806CFCB0",
     "sKartTable": "MapWaterEffect_Init_rodata_8037D220",
     "sPuddleJoints": "lbl_8037D61C",
@@ -11053,7 +10909,6 @@
     "__ct__11PreviewPartFPvUc": "__ct__9clCSModelFPvUc",
     "__RTTI__16clSceneInterface": "extern:lbl_806CF810",
     "__RTTI__17clCSSceneGetTitle": "extern:clCSSceneAccolade_data_806CF818",
-    "__dynamic_cast": "fn_80271340",
     "...rodata.0": "clCSSceneAccolade_rodata_80362D90",
     "@77": "global:lbl_80363C90",
     "@79": "global:lbl_80363CA4",
@@ -12635,7 +12490,6 @@
     "@410": "@eti_80029198",
     "@415": "@etb_8001790C",
     "@416": "@eti_800291A4",
-    "__dynamic_cast": "fn_80271340",
     "#align4": ".rodata"
   },
   "src/game/clLiveTest.cpp": {
@@ -13276,7 +13130,6 @@
     "@830": "@eti_800253D0",
     "@108": "lbl_803627F8",
     "@109": "lbl_8036280C",
-    "__dynamic_cast": "fn_80271340",
     "__ct__4HResFv": "ResCtrl_Init",
     "__dt__4HResFv": "dtor_80082960",
     "__ct__5HTextFv": "fn_80149214",
@@ -13374,11 +13227,7 @@
     "__ct__14RecCounterCardFii": "__ct__13clCpopSuccessFii",
     "__ct__14RecCounterFreeFii": "__ct__10clCpopFailFii",
     "__dt__9PtrHolderFv": "dtor_80149320",
-    "__dt__12HudResHolderFv": "dtor_80149244",
-    "0xC0A00000": "0xC0A00000",
-    "sRecordModelPos": "sRecordModelPos",
-    "0x23EF23F1": "0x23EF23F1",
-    "sRecordDigitTex": "sRecordDigitTex"
+    "__dt__12HudResHolderFv": "dtor_80149244"
   },
   "src/game/clAdjustment.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -13748,7 +13597,7 @@
     "fn_801816AC__5view1FPCc": "fn_801816AC",
     "fn_8017D660__5view1FiiUiiUi": "fn_8017D660",
     "fn_801805AC__5view1FPvPFiiUiiUi_i": "fn_801805AC",
-    "fn_80180458__5view1FPv": "fn_80180458",
+    "Clear__4MenuFv__5view1FPv": "Clear__4MenuFv",
     "fn_8017DF00__5view1Fv": "fn_8017DF00",
     "OverlayText__5view1FiiiPCce": "OverlayText",
     "fn_8017FF10__5view1FiiPCce": "fn_8017FF10",
@@ -13886,7 +13735,7 @@
     "fn_8017F1E8__5view8Fv": "fn_8017F1E8",
     "fn_8017EFFC__5view8FUi": "fn_8017EFFC",
     "fn_8017D660__5view8Fv": "fn_8017D660",
-    "fn_80180458__5view8FP4Menu": "fn_80180458",
+    "Clear__4MenuFv__5view8FP4Menu": "Clear__4MenuFv",
     "strstr__5view8FPCcPCc": "strstr",
     "DMAChannelManager_Init__5view8Fv": "DMAChannelManager_Init",
     "fn_8017CE1C__5view8Fv": "fn_8017CE1C",

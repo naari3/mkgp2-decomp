@@ -76,8 +76,8 @@ struct KartRender {
 };
 
 int fn_8023D1B4(KartRender *kart);
-unsigned char fn_80231B74(int id);
-int fn_80231A50(int id);
+unsigned char FaceEffect_IsEmblemId__Fi(int id);
+int FaceEffect_EmblemIndex__Fi(int id);
 
 struct clNormal3D {
     char _opaque[0x5C];
@@ -1023,9 +1023,9 @@ clEFacePoly::clEFacePoly(KartRender *o, int a, int b, int c) {
     PreloadResource(0xC32);
     PreloadResource(resId);
     PreloadResource(resId2);
-    hasPal = fn_80231B74(resId);
+    hasPal = FaceEffect_IsEmblemId__Fi(resId);
     if (hasPal) {
-        palIdx = fn_80231A50(resId);
+        palIdx = FaceEffect_EmblemIndex__Fi(resId);
     }
 }
 
@@ -1175,7 +1175,7 @@ static inline void DrawFaceQuadPlain(FaceDrawVec *p, float *uv, FaceDrawVec *off
 }
 
 extern "C" void fn_8022BFA8(FaceDrawModel *self);
-extern "C" void fn_8022CDE4(FaceDrawModel *self) {
+extern "C" void Draw__12clEFaceModelFv(FaceDrawModel *self) {
     fn_8022BFA8(self);
 }
 

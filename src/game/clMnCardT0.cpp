@@ -6,7 +6,7 @@ extern "C" {
 extern int lbl_806D19B8, lbl_806D0108, lbl_806D00C8;
 void SetSyncTarget(int); void *TextRenderer_GetInstance();
 void clMnYesNoManager_Load(int); void clMnPopupManager_Load(int); void PreloadResource(int);
-char *fn_80271340(void *, int, void *, void *, int);
+char *__dynamic_cast(void *, int, void *, void *, int);
 void clMnPopupManager_Free(); void clMnYesNoManager_Free(); void fn_801F8E54();
 void SpriteHandle_DrawAllLayersThunk2(); void clMnPopupManager_Draw(); void clMnYesNoManager_Draw();
 void HSD_StateInvalidate(int); void clMnPopupManager_Update(); void clMnYesNoManager_Update();
@@ -93,7 +93,7 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
     }
     p = MnTaskManager_Find(self->seq.p, 8);
     if (p != 0) {
-        clMnTimeSprTask_SetTimer(fn_80271340(p, 0, &lbl_806D00D0, &lbl_806D00C8, 0), lbl_803BFF40[0] + 1);
+        clMnTimeSprTask_SetTimer(__dynamic_cast(p, 0, &lbl_806D00D0, &lbl_806D00C8, 0), lbl_803BFF40[0] + 1);
     }
     {
         StepSeq *seq = (StepSeq *)self->seq.p;
@@ -121,11 +121,11 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
 void clMnCardT0::Advance() { clMnCardT0 *self = this;
 
     void *p = MnTaskManager_Find(self->seq.p, 2);
-    if (p) self->result = *(int *)(fn_80271340(p, 0, &lbl_806D00F0, &lbl_806D00C8, 0) + 0x24);
+    if (p) self->result = *(int *)(__dynamic_cast(p, 0, &lbl_806D00F0, &lbl_806D00C8, 0) + 0x24);
     int n = 0;
-    if (p) n = *(int *)(fn_80271340(p, 0, &lbl_806D00F0, &lbl_806D00C8, 0) + 0x20);
+    if (p) n = *(int *)(__dynamic_cast(p, 0, &lbl_806D00F0, &lbl_806D00C8, 0) + 0x20);
     void *o = MnTaskManager_Find(self->seq.p, 8);
-    if (o) clMnTimeSprTask_SetTimer(fn_80271340(o, 0, &lbl_806D00D0, &lbl_806D00C8, 0), n);
+    if (o) clMnTimeSprTask_SetTimer(__dynamic_cast(o, 0, &lbl_806D00D0, &lbl_806D00C8, 0), n);
     if (!p) {
         p = (void *)*(int *)(clMnSetting_GetInstance() + 0x16C);
         if (self->result == 0) {
@@ -179,31 +179,31 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
     case 3: Advance(); break;
     case 4: {
         p4 = MnTaskManager_Find(self->seq.p, 3);
-        if (p4) self->result = *(int *)(fn_80271340(p4, 0, &lbl_806D00F8, &lbl_806D00C8, 0) + 0x24);
+        if (p4) self->result = *(int *)(__dynamic_cast(p4, 0, &lbl_806D00F8, &lbl_806D00C8, 0) + 0x24);
         n4 = 0;
-        if (p4) n4 = *(int *)(fn_80271340(p4, 0, &lbl_806D00F8, &lbl_806D00C8, 0) + 0x20);
+        if (p4) n4 = *(int *)(__dynamic_cast(p4, 0, &lbl_806D00F8, &lbl_806D00C8, 0) + 0x20);
         void *q = MnTaskManager_Find(self->seq.p, 8);
-        if (q) clMnTimeSprTask_SetTimer(fn_80271340(q, 0, &lbl_806D00D0, &lbl_806D00C8, 0), n4);
+        if (q) clMnTimeSprTask_SetTimer(__dynamic_cast(q, 0, &lbl_806D00D0, &lbl_806D00C8, 0), n4);
         if (!p4) self->state = 8;
         break;
     }
     case 5: {
         int n;
         void *p = MnTaskManager_Find(self->seq.p, 4);
-        if (p) self->result = *(int *)(fn_80271340(p, 0, &lbl_806D0100, &lbl_806D00C8, 0) + 0x24);
+        if (p) self->result = *(int *)(__dynamic_cast(p, 0, &lbl_806D0100, &lbl_806D00C8, 0) + 0x24);
         n = 0;
-        if (p) n = *(int *)(fn_80271340(p, 0, &lbl_806D0100, &lbl_806D00C8, 0) + 0x20);
+        if (p) n = *(int *)(__dynamic_cast(p, 0, &lbl_806D0100, &lbl_806D00C8, 0) + 0x20);
         void *q = MnTaskManager_Find(self->seq.p, 8);
-        if (q) clMnTimeSprTask_SetTimer(fn_80271340(q, 0, &lbl_806D00D0, &lbl_806D00C8, 0), n);
+        if (q) clMnTimeSprTask_SetTimer(__dynamic_cast(q, 0, &lbl_806D00D0, &lbl_806D00C8, 0), n);
         if (!p) self->state = 8;
         break;
     }
     case 8: {
         fn_802043B8(self->seq.p, 8);
         void *p = MnTaskManager_Find(self->seq.p, 9);
-        if (p) clMnPedalSprTask_Close(fn_80271340(p, 0, &lbl_806D00D8, &lbl_806D00C8, 0));
+        if (p) clMnPedalSprTask_Close(__dynamic_cast(p, 0, &lbl_806D00D8, &lbl_806D00C8, 0));
         p = MnTaskManager_Find(self->seq.p, 10);
-        if (p) clMnHandleTask_Close(fn_80271340(p, 0, &lbl_806D00E0, &lbl_806D00C8, 0));
+        if (p) clMnHandleTask_Close(__dynamic_cast(p, 0, &lbl_806D00E0, &lbl_806D00C8, 0));
         MsgPopup_Close(); self->state = 9;
         break;
     }

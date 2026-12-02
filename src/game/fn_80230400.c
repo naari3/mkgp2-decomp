@@ -1,2 +1,2 @@
-void fn_80230400(void) {
+void Reset__8FaceRingFv(void) {
 }

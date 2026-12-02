@@ -36,7 +36,7 @@
 {"t": "2026-11-08T07:35:36.202508Z", "who": "autopipe", "op": "add", "id": "N054c6a", "text": "KartFx_Slot5C_TripleStreakTick | game/KartFxBoost | 99.82 | autopipe"}
 {"t": "2026-11-08T07:35:36.203666Z", "who": "autopipe", "op": "take", "id": "N054c6a"}
 {"t": "2026-11-08T07:41:57.365786Z", "who": "autopipe", "op": "park", "id": "N054c6a", "note": "autopipe: pragma/decl best 18 (base 18, GC/1.3.2 -), perm best 17"}
-{"t": "2026-11-08T07:44:08.535978Z", "who": "autopipe", "op": "add", "id": "Na65ee8", "text": "fn_80271340 | Runtime.PPCEABI.H/MWRTTI | 99.77 | autopipe"}
+{"t": "2026-11-08T07:44:08.535978Z", "who": "autopipe", "op": "add", "id": "Na65ee8", "text": "__dynamic_cast | Runtime.PPCEABI.H/MWRTTI | 99.77 | autopipe"}
 {"t": "2026-11-08T07:44:08.536653Z", "who": "autopipe", "op": "take", "id": "Na65ee8"}
 {"t": "2026-11-08T07:50:45.601218Z", "who": "autopipe", "op": "park", "id": "Na65ee8", "note": "autopipe: pragma/decl best 29 (base 29, GC/2.6 -), perm best 7"}
 {"t": "2026-11-08T07:50:50.264686Z", "who": "autopipe", "op": "add", "id": "N16c165", "text": "ItemObject_Tick_Kind29_LightAttachment | game/ItemObject_Tick_Kind29_LightAttachment | 99.73 | autopipe"}

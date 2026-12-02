@@ -785,7 +785,7 @@ void HSD_JObjSetFlagsAll(void *j, int flags);
 void ConfettiField_Draw(void *p);
 void __dt__18clItemBoxResponderFv(void *p, int flag);
 void fn_8013A6F8(void);
-void fn_80173CC4(void *o, int flag);
+void __dt__12HomingMarkerFv(void *o, int flag);
 extern VObj *lbl_806D10D0;
 void PSMTXTrans(void *m, float x, float y, float z);
 void clItemBoxManager_Update(void *mgr);
@@ -3288,7 +3288,7 @@ inline void clCSPartsExplain::Update() {
 inline clCSPartsExplain::~clCSPartsExplain() {
     int i;
     SetCourseScene3D(0);
-    fn_80173CC4(this->obj48, 1);
+    __dt__12HomingMarkerFv(this->obj48, 1);
     for (i = 0; i < 2; i++) {
         delete this->objs[i];
     }

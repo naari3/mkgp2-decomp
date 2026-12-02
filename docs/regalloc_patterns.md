@@ -946,7 +946,7 @@ Other levers the same function needed, all register-only symptoms:
   `*(signed char *)&g_var`; an inline getter or a cast of an `unsigned char` read gets CSE'd differently.
 - **Duplicated `li rX,1` for a result flag**: the if/else chain is an inline with `return 1` / `return 0`.
 
-## 45. Locals of an inlined function are numbered in FORWARD declaration order (fn_80179F60, 11-09)
+## 45. Locals of an inlined function are numbered in FORWARD declaration order (Update__7YIStateFv, 11-09)
 
 Symptom: instructions identical, only the registers of values loaded inside an
 inlined helper rotate (here four `lfs` in `InQuad`: q[1] f6 / q[3] f9 / pos.z
@@ -971,7 +971,7 @@ static unsigned char InQuad(const float *q, const Vec3f *p) {
     ...
 ```
 
-fn_80179F60 99.15 -> 100 (15 FPR vregs, three inlined copies at once).
+Update__7YIStateFv 99.15 -> 100 (15 FPR vregs, three inlined copies at once).
 
 ## Still open (same shape, no fix found yet)
 
@@ -2037,7 +2037,7 @@ Landing note: when the last asm function with a manual `.extab_user` /
 in tools/extab_user_renames.json; otherwise the compiler-generated entries are
 duplicated and main.dol fails.
 
-## 75. Repeated inline copies use a "busy-avoiding" register where nothing is busy: the copies are one unrolled loop (fn_8017BCF8, clModelM ctor, 11-10)
+## 75. Repeated inline copies use a "busy-avoiding" register where nothing is busy: the copies are one unrolled loop (__ct__8clModelMFP10clNormal3DP8ModelDef, clModelM ctor, 11-10)
 
 Three inlined `pN = Point(index + N)` struct copies. The target uses r4 / f1
 for the temporaries in all three; ours r3 / f0 in the first two and r4 / f1
@@ -2047,7 +2047,7 @@ nothing interferes means the temporaries of all copies are ONE variable
 whose interference is the union over the copies, i.e. the source is a
 constant-trip loop that the compiler unrolled:
 `for (int k = 0; k < 3; k++) (&p0)[k] = Point(index + k);`.
-The other user of the same inline (Update, fn_8017BF90) has no interference
+The other user of the same inline (Update, Update__8clModelMFv) has no interference
 in any copy and stays matched. Check: the first copy has no `addi`
 (`index + 0`), the others reload the member and add 1, 2.
 

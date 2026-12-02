@@ -86,7 +86,7 @@ extern void DbgScene_CopyMatrix3x4Transpose(float dst[3][4], float src[4][4]);
 extern void Object_BindMatrixSource(void *obj, float m[3][4], int flag);
 extern void Object_DriveAnimMatrix(void *obj);
 extern void Object_RenderJObjTree(void *obj, int flags);
-extern unsigned char fn_80231B74(int id);
+extern unsigned char FaceEffect_IsEmblemId__Fi(int id);
 extern unsigned char fn_8011D890(int id, float uv[2][2], int flags);
 #ifdef __MWERKS__
 extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec v);
@@ -189,7 +189,7 @@ void CarrotItemEffect_Render(CarrotEffect *self)
         *(CarrotPts *)pts = rd->pts;
         *(CarrotUvIdx *)uvIdx = rd->uvIdx;
         if (sub->ids[1] != -1) {
-            if (!fn_80231B74(sub->ids[0])) {
+            if (!FaceEffect_IsEmblemId__Fi(sub->ids[0])) {
                 pts[0].y += lbl_806D50D8;
                 pts[1].y += lbl_806D50D8;
                 pts[2].y += lbl_806D50D8;

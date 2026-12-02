@@ -4,7 +4,7 @@
 
 extern int lbl_806D1694;
 
-BBox *fn_8018A2E8(BBox *box) {
+BBox *__ct__9ShadowSetFv(BBox *box) {
     lbl_806D1694++;
     box->min.x = 0.0f;
     box->min.y = 0.0f;

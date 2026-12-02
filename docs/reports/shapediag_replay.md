@@ -220,7 +220,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register-only (right) | inline-boundary | `HSD_MtxInverseConcat` | f75c74b5 | 268/268 | 2 | reg_only |  |
 | register-only (right) | inline-boundary | `fn_80243464` | 4359ac94 | 210/210 | 8 | reg_only |  |
 | register-only (right) | inline-local-to-outer-ref | `CourseData_LoadPathTable` | 96412fde | 166/166 | 10 | repro |  |
-| register-only (right) | inline-locals-forward-decl | `fn_80179F60` | dc7e0799 | 371/371 | 39 | reg_only |  |
+| register-only (right) | inline-locals-forward-decl | `Update__7YIStateFv` | dc7e0799 | 371/371 | 39 | reg_only |  |
 | register-only (right) | inline-matched-sibling | `AssocTree_FreeAll` | eb9631d | 242/242 | 47 | reg_only |  |
 | register-only (right) | inline-matched-sibling | `DoublyLinkedList_RemoveByKey` | b27f188 | 51/51 | 17 | reg_only |  |
 | register-only (right) | inline-matched-sibling | `Update__16clRsContinueTaskFv` | d857cd3 | 228/228 | 6 | repro |  |
@@ -284,5 +284,5 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | not reproducible | loop-in-inline-param | `Update__12clCSResultTAFv` | 7bda81b | 659/659 | 0 | same |  |
 | not reproducible | merge-pool-owner | `fn_801F7604` | 9207fff2 | 284/284 | 0 | same |  |
 | not reproducible | new-expression-vs-alloc-ctor | `clFlowRound_Update` | 3f6d3c78 | 964/964 | 0 | same |  |
-| not reproducible | repeated-copies-are-unrolled-loop | `fn_8017BCF8` | 12361380 | / |  | no_source | the fix commit changes no source file that existed before (asm -> C in a new file, or data/splits only) |
+| not reproducible | repeated-copies-are-unrolled-loop | `__ct__8clModelMFP10clNormal3DP8ModelDef` | 12361380 | / |  | no_source | the fix commit changes no source file that existed before (asm -> C in a new file, or data/splits only) |
 | not reproducible | shared-local-into-inline | `fn_8017F538` | 4dc831b | / |  | no_fn | function not in today's report.json (renamed since) |

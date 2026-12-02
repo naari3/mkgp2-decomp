@@ -771,7 +771,7 @@ void fn_8014017C(void *p);
 void __dt__18clItemBoxResponderFv(void *p, int flag);
 extern unsigned int __vt__13clCSPartsKart[];
 void fn_8013A6F8(void);
-void fn_80173CC4(void *o, int flag);
+void __dt__12HomingMarkerFv(void *o, int flag);
 extern VObj *lbl_806D10D0;
 extern unsigned int __vt__16clCSPartsExplain[];
 extern void PSMTXTrans();
@@ -6844,7 +6844,7 @@ extern "C" CoursePanel *__dt__16clCSPartsExplainFv(CoursePanel *self, short flag
         int i;
         self->vt = __vt__16clCSPartsExplain;
         SetCourseScene3D(0);
-        fn_80173CC4(self->obj48, 1);
+        __dt__12HomingMarkerFv(self->obj48, 1);
         for (i = 0; i < 2; i++) {
             delete self->objs[i];
         }

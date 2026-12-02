@@ -151,7 +151,7 @@ KartDriver *GetKartSlotKartVariant(int slot);
 void *GetPlayerCarObject(void);
 KartDriver *CarObject_GetRenderObj(void *car);
 const float *KartDriver_GetKartRootMtx(KartDriver *k);
-void fn_80240014(AnimCtrl *a);
+void Update__8GateAnimFv(AnimCtrl *a);
 void fn_8023FE74(AnimCtrl *a, int b, int frame);
 void MapAnim_LoadGroup(AnimCtrl *a, const char *file, int b, clNormal3D *m, const char **names);
 void SoundMgr_PlaySE(int id);
@@ -381,7 +381,7 @@ clDNBress::~clDNBress() {
 }
 
 void clDNBress::Breathe() {
-    fn_80240014(anim);
+    Update__8GateAnimFv(anim);
     hidden = 1;
     KartDriver *k;
     if ((k = g_playerRenderObj) != 0) {
@@ -653,7 +653,7 @@ void clDNBress::Update() {
         break;
     }
     case 1:
-        fn_80240014(anim);
+        Update__8GateAnimFv(anim);
         Tick();
         if (timer == 0) {
             timer = 0;
@@ -684,7 +684,7 @@ void clDNBress::Update() {
         Breathe();
         break;
     case 3:
-        fn_80240014(anim);
+        Update__8GateAnimFv(anim);
         Tick();
         if (timer == 0) {
             x4c = 2;

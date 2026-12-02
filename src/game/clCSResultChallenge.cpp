@@ -298,7 +298,7 @@ void fn_80169334(void *obj, float x, float y, float sx, float sy, float a, int i
 extern void SpriteAnim_Draw();
 extern void FaceEffect_GetSlotRes();
 extern void FaceEffect_GetRes();
-extern void fn_80231B74();
+extern void FaceEffect_IsEmblemId__Fi();
 extern const float lbl_806D7E28;
 extern const float lbl_806D7E2C;
 extern const float lbl_806D7E30;
@@ -407,7 +407,7 @@ extern void PlayerData_HasItem();
 extern void fn_801DC870();
 extern void fn_80209A84();
 extern void fn_8023F714();
-extern void fn_80271340();
+extern void __dynamic_cast();
 extern void has_title_changed();
 extern unsigned int g_ccClass;
 extern unsigned int g_roundIndex;

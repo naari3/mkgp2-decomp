@@ -60,13 +60,13 @@
 {"obj": "game/PhysicsState_KartCollisionCheck", "fn": "PhysicsState_KartCollisionCheck", "pct": 99.38663, "size": 1376, "start_tu": null, "start": 6, "best": 6, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:28:35Z"}
 {"obj": "game/CoinJumpFx", "fn": "CoinJumpFx_UpdateParticleGrid", "pct": 99.30711, "size": 1068, "start_tu": null, "start": 72, "best": 72, "moves": [], "secs": 36, "t": "2026-11-09T06:29:26Z"}
 {"obj": "game/fn_80243074", "fn": "fn_80243074", "pct": 99.27778, "size": 1008, "start_tu": null, "start": 66, "best": 62, "moves": ["wrap-loc a->x - position->x"], "secs": 40, "t": "2026-11-09T06:30:23Z"}
-{"obj": "game/mapobject/fn_8017BCF8", "fn": "fn_8017BCF8", "pct": 99.27711, "size": 664, "start_tu": null, "start": 32, "best": 32, "moves": [], "secs": 13, "t": "2026-11-09T06:30:52Z"}
+{"obj": "game/mapobject/fn_8017BCF8", "fn": "__ct__8clModelMFP10clNormal3DP8ModelDef", "pct": 99.27711, "size": 664, "start_tu": null, "start": 32, "best": 32, "moves": [], "secs": 13, "t": "2026-11-09T06:30:52Z"}
 {"obj": "game/fn_801E5454", "fn": "fn_801E5454", "pct": 99.22222, "size": 720, "start_tu": null, "start": 48, "best": 48, "moves": [], "secs": 27, "t": "2026-11-09T06:31:35Z"}
 {"obj": "game/DNBress_nm3", "fn": "__ct__9clDNBressFv", "pct": 99.16988, "size": 1036, "start_tu": null, "start": 8, "best": 8, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:31:51Z"}
 {"obj": "game/clNormal3D_Exec", "fn": "clNormal3D_Exec", "pct": 99.132324, "size": 1844, "start_tu": null, "start": 124, "best": 124, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:32:06Z"}
 {"obj": "game/Scene_80170B5C", "fn": "__ct__8clKPTrapFv", "pct": 99.08444, "size": 900, "start_tu": null, "start": 2, "best": 2, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:32:22Z"}
 {"obj": "game/NamCamFlow", "fn": "fn_801F32BC", "pct": 99.0728, "size": 1044, "start_tu": null, "start": 102, "best": 102, "moves": [], "secs": 47, "t": "2026-11-09T06:33:25Z"}
-{"obj": "game/objview/fn_8018F8A8", "fn": "fn_8018F8A8", "pct": 99.05213, "size": 844, "start_tu": null, "start": 2, "best": 2, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:33:41Z"}
+{"obj": "game/objview/fn_8018F8A8", "fn": "__ct__9MorphNodeFP8HSD_JObjP8HSD_JObj", "pct": 99.05213, "size": 844, "start_tu": null, "start": 2, "best": 2, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:33:41Z"}
 {"obj": "game/EffectVfx29_30_Item4SubFlame_Tick", "fn": "EffectVfx29_30_Item4SubFlame_Tick", "pct": 99.05093, "size": 864, "start_tu": null, "start": 29, "best": 29, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:33:57Z"}
 {"obj": "game/AssocTree_FreeAll", "fn": "AssocTree_FreeAll", "pct": 99.02892, "size": 968, "start_tu": null, "start": 430, "best": 430, "moves": [], "secs": 13, "t": "2026-11-09T06:34:25Z"}
 {"obj": "game/objview/fn_8018E6FC", "fn": "Update__16clRBShootingStarFv", "pct": 99.01786, "size": 1568, "start_tu": null, "start": 184, "best": 184, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:34:41Z"}
@@ -99,7 +99,7 @@
 {"obj": "game/mobjclass/fn_801826F8", "fn": "fn_801826F8", "pct": 98.013245, "size": 604, "start_tu": null, "start": 190, "best": 115, "moves": ["sym-id root && src x7"], "secs": 49, "t": "2026-11-09T06:52:32Z"}
 {"obj": "triforce/jvsio", "fn": "JvsTx_OnTransferDone", "pct": 98.00781, "size": 512, "start_tu": null, "start": 76, "best": 76, "moves": [], "secs": 16, "t": "2026-11-09T06:53:04Z"}
 {"obj": "game/kartmove/fn_8019A9BC", "fn": "fn_8019A9BC", "pct": 98.0, "size": 1080, "start_tu": null, "start": 110, "best": 110, "moves": [], "secs": 36, "t": "2026-11-09T06:53:57Z"}
-{"obj": "game/mapeffect/mapeffect_nm1", "fn": "fn_80179F60", "pct": 97.98922, "size": 1484, "start_tu": null, "error": "definition not found", "secs": 0, "t": "2026-11-09T06:54:13Z"}
+{"obj": "game/mapeffect/mapeffect_nm1", "fn": "Update__7YIStateFv", "pct": 97.98922, "size": 1484, "start_tu": null, "error": "definition not found", "secs": 0, "t": "2026-11-09T06:54:13Z"}
 {"obj": "game/CardSetupFlowInitial", "fn": "fn_8024AD8C", "pct": 97.96954, "size": 788, "start_tu": null, "start": 4, "best": 4, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:54:28Z"}
 {"obj": "game/CardSaveData_Parser", "fn": "CardSaveData_Parser", "pct": 97.96137, "size": 1864, "start_tu": null, "start": 100, "best": 100, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:54:44Z"}
 {"obj": "triforce/acsocket_nm2", "fn": "acModifyMyIPaddr", "pct": 97.88461, "size": 312, "start_tu": null, "start": 5, "best": 5, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:55:00Z"}

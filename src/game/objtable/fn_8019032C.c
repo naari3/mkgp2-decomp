@@ -3,7 +3,7 @@ typedef struct Table {
     int count;
 } Table;
 
-extern unsigned char fn_80123480(void *item, void *key);
+extern unsigned char Contains__10ZoneVolumeFP5Vec3f(void *item, void *key);
 
 int fn_8019032C(Table *t, void *key) {
     int i;
@@ -11,7 +11,7 @@ int fn_8019032C(Table *t, void *key) {
         return -1;
     }
     for (i = 0; i < t->count; i++) {
-        if (t->items[i] != 0 && fn_80123480(t->items[i], key)) {
+        if (t->items[i] != 0 && Contains__10ZoneVolumeFP5Vec3f(t->items[i], key)) {
             return i;
         }
     }

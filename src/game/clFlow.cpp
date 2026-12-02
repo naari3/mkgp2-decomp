@@ -214,7 +214,7 @@ void fn_8023E808(MenuWidget *, int);
 void fn_80209FA4(); void fn_801F9888();
 void fn_801F6494(); int GetTableVariant();
 SceneBase *clMnSystem_Create();
-MenuModeBase *fn_80271340(SceneBase *, int, char *, char *, int);
+MenuModeBase *__dynamic_cast(SceneBase *, int, char *, char *, int);
 void fn_801F98CC(); void fn_80209FE8();
 void CreditHud_Draw(MenuDisplay *); void CreditHud_Update(MenuDisplay *);
 void CreditHud_dtor(MenuDisplay *, int);

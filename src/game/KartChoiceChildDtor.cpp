@@ -25,7 +25,7 @@ clFaceRank::clFaceRank(ChoiceRender *render_, int layer_)
     if (g_gameMode == 2) special = 1;
     if (FaceEffect_GetRes(&alias, &resource, &texture, render_->variant, render_->character, special) == 1) {
         if (!special) texture = 0xc24;
-        value = fn_80231B74(resource);
+        value = FaceEffect_IsEmblemId__Fi(resource);
     } else {
         resource = FaceEffect_GetNameRes(6, render_->character, 0);
         texture = FaceEffect_GetEmblemRes(render_->variant);

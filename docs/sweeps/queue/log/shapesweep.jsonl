@@ -186,7 +186,7 @@
 {"t": "2026-11-09T06:29:27.332705Z", "who": "shapesweep", "op": "add", "id": "N925edd", "text": "fn_80243074 | game/fn_80243074 | 99.28 | autopipe"}
 {"t": "2026-11-09T06:29:27.333710Z", "who": "shapesweep", "op": "take", "id": "N925edd"}
 {"t": "2026-11-09T06:30:23.431068Z", "who": "shapesweep", "op": "park", "id": "N925edd", "note": "shapesweep: 66 -> 62 lines (wrap-loc a->x - position->x)"}
-{"t": "2026-11-09T06:30:23.699017Z", "who": "shapesweep", "op": "add", "id": "Nc27019", "text": "fn_8017BCF8 | game/mapobject/fn_8017BCF8 | 99.28 | autopipe"}
+{"t": "2026-11-09T06:30:23.699017Z", "who": "shapesweep", "op": "add", "id": "Nc27019", "text": "__ct__8clModelMFP10clNormal3DP8ModelDef | game/mapobject/fn_8017BCF8 | 99.28 | autopipe"}
 {"t": "2026-11-09T06:30:23.699832Z", "who": "shapesweep", "op": "take", "id": "Nc27019"}
 {"t": "2026-11-09T06:30:52.438893Z", "who": "shapesweep", "op": "park", "id": "Nc27019", "note": "shapesweep: 32 -> 32 lines ()"}
 {"t": "2026-11-09T06:30:52.606138Z", "who": "shapesweep", "op": "add", "id": "Ne31c5b", "text": "fn_801E5454 | game/fn_801E5454 | 99.22 | autopipe"}
@@ -204,7 +204,7 @@
 {"t": "2026-11-09T06:32:22.693554Z", "who": "shapesweep", "op": "add", "id": "Neca051", "text": "fn_801F32BC | game/NamCamFlow | 99.07 | autopipe"}
 {"t": "2026-11-09T06:32:22.694562Z", "who": "shapesweep", "op": "take", "id": "Neca051"}
 {"t": "2026-11-09T06:33:25.839003Z", "who": "shapesweep", "op": "park", "id": "Neca051", "note": "shapesweep: 102 -> 102 lines ()"}
-{"t": "2026-11-09T06:33:26.015432Z", "who": "shapesweep", "op": "add", "id": "Na3e6a8", "text": "fn_8018F8A8 | game/objview/fn_8018F8A8 | 99.05 | autopipe"}
+{"t": "2026-11-09T06:33:26.015432Z", "who": "shapesweep", "op": "add", "id": "Na3e6a8", "text": "__ct__9MorphNodeFP8HSD_JObjP8HSD_JObj | game/objview/fn_8018F8A8 | 99.05 | autopipe"}
 {"t": "2026-11-09T06:33:26.016236Z", "who": "shapesweep", "op": "take", "id": "Na3e6a8"}
 {"t": "2026-11-09T06:33:41.582973Z", "who": "shapesweep", "op": "release", "id": "Na3e6a8", "note": ""}
 {"t": "2026-11-09T06:33:41.719395Z", "who": "shapesweep", "op": "add", "id": "N8699e6", "text": "EffectVfx29_30_Item4SubFlame_Tick | game/EffectVfx29_30_Item4SubFlame_Tick | 99.05 | autopipe"}

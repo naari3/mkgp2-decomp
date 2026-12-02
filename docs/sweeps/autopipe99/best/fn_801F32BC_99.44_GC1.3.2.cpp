@@ -67,14 +67,14 @@ extern "C" void fn_801F32BC(NamCamFlow *self) {
             NamCamAddCountdown(self->list, id, number);
             FlowTask *task = fn_801F4DC0(self->list, id);
             if (task) {
-                NamCamCountdown *counter = (NamCamCountdown *)fn_80271340(task, 0, __RTTI__15clEzNamCamCount, lbl_806D0020, 0);
+                NamCamCountdown *counter = (NamCamCountdown *)__dynamic_cast(task, 0, __RTTI__15clEzNamCamCount, lbl_806D0020, 0);
                 counter->x = lbl_806DA5CC;
                 counter->y = lbl_806DA5D0;
             }
             NamCamAddCountdown(self->list, id + 1, number);
             task = fn_801F4DC0(self->list, id + 1);
             if (task) {
-                NamCamCountdown *counter = (NamCamCountdown *)fn_80271340(task, 0, __RTTI__15clEzNamCamCount, lbl_806D0020, 0);
+                NamCamCountdown *counter = (NamCamCountdown *)__dynamic_cast(task, 0, __RTTI__15clEzNamCamCount, lbl_806D0020, 0);
                 counter->x = lbl_806DA5D4;
                 counter->y = lbl_806DA5D0;
             }

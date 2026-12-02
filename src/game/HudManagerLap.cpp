@@ -7,13 +7,13 @@
 extern "C" {
 extern char HudManagerLap_data_806D0A48[8];
 extern char s_clCDispInterface[8];
-void *fn_80271340(void *p, int offset, void *from, void *to, int rethrow);
+void *__dynamic_cast(void *p, int offset, void *from, void *to, int rethrow);
 void SetLapTime__9clRecDispFif(void *part, int lap, float v);
 }
 
 void HudManager::SetLapScale(float v) {
     lapScale = v;
     if (parts[5]) {
-        SetLapTime__9clRecDispFif(fn_80271340(parts[5], 0, HudManagerLap_data_806D0A48, s_clCDispInterface, 0), lap - 1, v);
+        SetLapTime__9clRecDispFif(__dynamic_cast(parts[5], 0, HudManagerLap_data_806D0A48, s_clCDispInterface, 0), lap - 1, v);
     }
 }

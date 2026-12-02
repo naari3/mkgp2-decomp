@@ -1248,7 +1248,7 @@ a dummy key), `fn_8021ED0C.c` and `fn_8021ED1C.cpp` are one unit again,
   (0x804EDD50, the static initializer's target), clCSSceneGetTitle's base
   list, the scene's base list and table, then Update's jump table. GetTitle
   has no table here: its __RTTI__12clGameSingle comes from `dynamic_cast<clCSSceneGetTitle
-  *>` in the constructor (it was `fn_80271340(..., lbl_806D04B0, ...)`), and
+  *>` in the constructor (it was `__dynamic_cast(..., lbl_806D04B0, ...)`), and
   a dynamic_cast __RTTI__12clGameSingle is made while parsing, so it is first even in
   deferred mode. The table before the jump table says deferred.
 - **What is made when, in deferred mode (toy files, GC/2.6):** file-scope
@@ -1814,7 +1814,7 @@ with the "clJobRunner" name), `.data` 0x804E53B0..0x804E54EC, `.sdata`
 RTTI tool misses this class because its 8-byte name sits in `.sdata2`).
 `MenuMode` was clEzTop : clJobRunner, `MenuModeBase` clEzTopInterface :
 clSceneInterface (keyless, pure Destroy/Update/Draw), `MenuScene`
-clEzTopForText. The `fn_80271340(..., __RTTI__16clEzTopInterface, lbl_806D0054, 0)` in
+clEzTopForText. The `__dynamic_cast(..., __RTTI__16clEzTopInterface, lbl_806D0054, 0)` in
 clEzTop's constructor is `dynamic_cast<clEzTopInterface *>`.
 
 - The data says deferred: the dynamic_cast typeinfos (and their names) at
@@ -2460,7 +2460,7 @@ autodata files gone). Flags `-RTTI on -rostr -inline deferred,auto`.
   unit; this unit's ~clMnTaskManager is __dt__15clMnTaskManagerFv). The counters are
   declared under their real names (clCounterInterface / clIntCounter /
   clFloatCounter) so their names land in the pool.
-- `fn_80271340(task, 0, __RTTI__15clEzNamCamCount, lbl_806D0020, 0)` is
+- `__dynamic_cast(task, 0, __RTTI__15clEzNamCamCount, lbl_806D0020, 0)` is
   `dynamic_cast<clEzNamCamCount *>(clMnTaskInterface *)`.
 - The pool has a dead class: "clEzNamCamDebug", eight floats and four
   "PHOTO SCALE/POS X/POS Y/FRAME SCALE" strings that nothing references.

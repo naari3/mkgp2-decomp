@@ -42,7 +42,7 @@ mid (09:14Z) working: RankLog_OnMatchEnd (game/RankLog)
 mid (09:17Z) LANDED: RankLog_OnMatchEnd (game/RankLog, onmoko #2898) via __restrict a/b + g_matchCount++ first
 mid (09:18Z) working: fn_802554DC (game/acLib)
 mid (09:18Z) fn_802554DC no gain (struct copy stwu vs addi base); working fn_802854B0 (triforce/jvsio)
-R1 (09:19Z) no gain (permuter 7min each + hand variants): ClSound_DrawDebugEvents, fn_8018F8A8, fn_801C64DC, Update__20clEnemyThinkBoxVScliFv, fn_801AC208, RankingMgr_UpdatePositions
+R1 (09:19Z) no gain (permuter 7min each + hand variants): ClSound_DrawDebugEvents, __ct__9MorphNodeFP8HSD_JObjP8HSD_JObj, fn_801C64DC, Update__20clEnemyThinkBoxVScliFv, fn_801AC208, RankingMgr_UpdatePositions
 mid (09:19Z) __dt__7clEzTopFv no gain (li rN vs lwz arg scheduling; compilers 1.3..2.7 no help)
 mid (09:19Z) fn_801F1664: rodata anchor/pool diff (needs TU merge, skip)
 mid (09:19Z) working: fn_80282CDC (triforce/jvsio)

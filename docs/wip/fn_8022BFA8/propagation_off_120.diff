@@ -75,7 +75,7 @@ index a2bf22c4..68571d2a 100644
 +    for (int i=0;i<2;++i) { DrawFaceQuadCached(vertexBase,uvBase,offset,color); uvBase+=8; vertexBase+=4; }
 +}
  extern "C" void fn_8022BFA8(FaceDrawModel *self);
- extern "C" void fn_8022CDE4(FaceDrawModel *self) {
+ extern "C" void Draw__12clEFaceModelFv(FaceDrawModel *self) {
      fn_8022BFA8(self);
 @@ -1266,60 +1327,27 @@ extern "C" void fn_8022BFA8(FaceDrawModel *self) {
      }

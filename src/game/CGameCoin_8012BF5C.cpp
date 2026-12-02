@@ -250,7 +250,7 @@ extern int KoopaFireball_Update_bss_806D1510;
 extern unsigned int lbl_806D7254;
 extern unsigned int lbl_806D7258;
 extern unsigned int lbl_806D725C;
-extern unsigned char fn_80123480(void *, struct CoinVec *);
+extern unsigned char Contains__10ZoneVolumeFP5Vec3f(void *, struct CoinVec *);
 extern void fn_80172844(void *);
 extern unsigned int lbl_806D7260;
 extern unsigned int lbl_806D7264;
@@ -278,8 +278,8 @@ extern void fn_8012B394(void *, int);
 extern void DestroyRumbleController(void);
 extern void fn_8016C634(void *, int);
 extern void fn_8016DFAC(void *, int);
-extern void fn_8016EFA8(void *, int);
-extern void fn_80173550(void *, int);
+extern void __dt__7DemoVfxFv(void *, int);
+extern void __dt__12EffectHandleFv(void *, int);
 extern void fn_80254134(void *, int);
 extern void *g_raceCamera;
 extern CoinVObj *lbl_806D10D0;
@@ -1997,10 +1997,10 @@ static inline void Shell_UpdateRolling(CoinShell *self) {
     self->mtx[1][3] = pos.y;
     self->mtx[2][3] = pos.z;
     if (!self->landed) {
-        if (fn_80123480(self->ground, &pos) == 1) {
+        if (Contains__10ZoneVolumeFP5Vec3f(self->ground, &pos) == 1) {
             self->landed = 1;
         }
-    } else if (pos.y < -110.0f || !fn_80123480(self->ground, &pos)) {
+    } else if (pos.y < -110.0f || !Contains__10ZoneVolumeFP5Vec3f(self->ground, &pos)) {
         self->state = 5;
         self->t = 0.0f;
     }
@@ -2082,7 +2082,7 @@ static inline void CoinHsdObj_Unref(CoinHsdObj *o) {
 
 static inline void CoinShellSet_Delete(CoinShellSet *set) {
     if (set != 0) {
-        fn_80173550(set->model, 1);
+        __dt__12EffectHandleFv(set->model, 1);
         Object_DtorWithGXSync(set->jobj, 1);
         fn_80123B48(set->shells, 1);
         MemoryManager_TimedFree(set);
@@ -2625,7 +2625,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     CoinShellSet_Delete(self->shellSet);
     BossKoopa_Delete(self->koopa);
     fn_8016DFAC(self->m70, 1);
-    fn_8016EFA8(self->m74, 1);
+    __dt__7DemoVfxFv(self->m74, 1);
     DefeatDemo_Delete(self->defeatDemo);
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();

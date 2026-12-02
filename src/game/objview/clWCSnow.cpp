@@ -28,7 +28,7 @@ struct clWCSnow : clMapEffectParts {
 extern "C" {
 void CObj_LoadProjMatrix(void *, Vec3f *);
 void CObj_ApplyScissor(void *, Vec3f *);
-unsigned char fn_80123480(void *, Vec3f *);
+unsigned char Contains__10ZoneVolumeFP5Vec3f(void *, Vec3f *);
 void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
@@ -170,7 +170,7 @@ void clWCSnow::Update() {
         Vec3f eye;
         Vec3f delta;
         Vec3f direction;
-        o->enabled = fn_80123480(o->table, &o->position);
+        o->enabled = Contains__10ZoneVolumeFP5Vec3f(o->table, &o->position);
         oldPosition.x = o->position.x;
         oldPosition.y = o->position.y;
         oldPosition.z = o->position.z;

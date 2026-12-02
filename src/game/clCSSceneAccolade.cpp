@@ -322,7 +322,7 @@ void fn_80169334(void *obj, float x, float y, float sx, float sy, float a, int i
 extern void SpriteAnim_Draw(void *spr);
 extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int chr, int kart);
 extern unsigned char FaceEffect_GetRes(int *a, int *b, int *c, int chr, int kart, int special);
-extern unsigned char fn_80231B74(int id);
+extern unsigned char FaceEffect_IsEmblemId__Fi(int id);
 extern const float lbl_806D7E28;
 extern const float lbl_806D7E2C;
 extern const float lbl_806D7E30;
@@ -434,7 +434,7 @@ unsigned char PlayerData_HasItem(PlayerData *pd, int item, int flag);
 void fn_801DC870(int mode);
 int fn_80209A84(void);
 unsigned char fn_8023F714(void);
-void *fn_80271340(void *a, int b, void *c, void *d, int e);
+void *__dynamic_cast(void *a, int b, void *c, void *d, int e);
 unsigned char has_title_changed(void);
 /* s32 (long) in the original: the conversion into the int local loads it
  * straight into its callee-saved register. */
@@ -1794,7 +1794,7 @@ void clCSSceneAccolade::Draw()
 
                 SPR(0, portrait, 0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, lbl_806D6DE4, lbl_806D6DE8, self->f60);
                 dy = lbl_806D7E30;
-                if (!fn_80231B74(voice)) {
+                if (!FaceEffect_IsEmblemId__Fi(voice)) {
                     dy = *(float *)&lbl_806D7E34;
                 }
                 yy = sRankPortraitPos[kart][i].y;

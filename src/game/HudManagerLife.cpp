@@ -12,7 +12,7 @@ extern const float lbl_806DC1D4;
 extern const float lbl_806DC1D8;
 extern char HudManagerLife_data_806D0A38[8];
 extern char s_clCDispInterface[8];
-void *fn_80271340(void *p, int offset, void *from, void *to, int rethrow);
+void *__dynamic_cast(void *p, int offset, void *from, void *to, int rethrow);
 void SetValue__9clTimDispFf(void *gauge, float v);
 void TaskListBase_KillAll(FlowSceneList *list);
 void SpriteHandle_ResetAll(void);
@@ -20,7 +20,7 @@ void SpriteHandle_ResetAll(void);
 
 void HudManager::SetSpeed(float v) {
     if (parts[6]) {
-        SetValue__9clTimDispFf(fn_80271340(parts[6], 0, HudManagerLife_data_806D0A38, s_clCDispInterface, 0), v);
+        SetValue__9clTimDispFf(__dynamic_cast(parts[6], 0, HudManagerLife_data_806D0A38, s_clCDispInterface, 0), v);
     }
     timeLeft = v;
     if (timeLeft <= lbl_806DC1C8 && timeLeft > lbl_806DC1CC && warnSecond < 0) {

@@ -131,7 +131,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | TripleBladeRing_SetWorldYaw (game/TripleBladeRing_SetWorldYaw) | 99.33 | fpr/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | CoinJumpFx_UpdateParticleGrid (game/CoinJumpFx) | 99.31 | saved/reg_only/const | create_after temp | `lifetime-block-reuse`*, `ref-local-across-loop`*, `inline-boundary` |
 | fn_80243074 (game/fn_80243074) | 99.28 | mixed/reg+other/param | create_after local | `lifetime-block-reuse`*, `decl-order`*, `real-definition-type` |
-| fn_8017BCF8 (game/mapobject/fn_8017BCF8) | 99.28 | mixed/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `temp-to-local` |
+| __ct__8clModelMFP10clNormal3DP8ModelDef (game/mapobject/fn_8017BCF8) | 99.28 | mixed/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `temp-to-local` |
 | fn_8028D8CC (triforce/amnet_setup_nm) | 99.25 | volatile/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | fn_801E5454 (game/fn_801E5454) | 99.22 | r0/reg_only/param | no edit | `lifetime-block-reuse`, `inline-boundary`, `pragma-opt-off` |
 | __ct__9clDNBressFv (game/DNBress_nm3) | 99.17 | volatile/reg+other/global | no edit | `cxx-copy-to-c-inline`*, `real-definition-type`, `pragma-opt-off` |
@@ -140,7 +140,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | __ct__8clKPTrapFv (game/Scene_80170B5C) | 99.08 | r0/reg+other/const | no edit | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
 | fn_801F32BC (game/NamCamFlow) | 99.07 | saved/reg+other/param | no edit | `real-definition-type`, `rlwimi-colour-gc2x`*, `pragma-opt-off` |
 | Update__16clRBShootingStarFv (game/objview/fn_8018E6FC) | 99.07 | volatile/reg+sched/const | swap temp | `real-definition-type`, `inline-boundary`, `literal-vs-extern` |
-| fn_8018F8A8 (game/objview/fn_8018F8A8) | 99.05 | -/no_reg/param | no edit | `compiler-version` |
+| __ct__9MorphNodeFP8HSD_JObjP8HSD_JObj (game/objview/fn_8018F8A8) | 99.05 | -/no_reg/param | no edit | `compiler-version` |
 | AssocTree_FreeAll (game/AssocTree_FreeAll) | 99.03 | saved/reg_only/param | create_before local | `lifetime-block-reuse`*, `decl-order`*, `inline-boundary` |
 | __ct__16clCSOrgKartModelFiiUcUc (game/anon_8021A7C8_nm1) | 99.01 | saved+volatile/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_80299D58 (thp/THPDec) | 99.01 | mixed/reg+other/float_const | create_before ? | `lifetime-block-reuse`*, `real-definition-type`, `literal-vs-extern` |
@@ -179,7 +179,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_8019A9BC (game/kartmove/fn_8019A9BC) | 98.11 | fpr/reg_only/float_arith | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | fn_801826F8 (game/mobjclass/fn_801826F8) | 98.01 | saved/reg_only/other | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | JvsTx_OnTransferDone (triforce/jvsio) | 98.01 | volatile/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
-| fn_80179F60 (game/mapeffect/mapeffect_nm1) | 97.99 | mixed/reg+other/address_calc | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
+| Update__7YIStateFv (game/mapeffect/mapeffect_nm1) | 97.99 | mixed/reg+other/address_calc | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | CardSaveData_Parser (game/CardSaveData_Parser) | 97.98 | saved+volatile/reg+other/const | no edit | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
 | fn_8024AD8C (game/CardSetupFlowInitial) | 97.97 | -/no_reg/const | no edit | `literal-vs-extern`, `compiler-version`, `counter-init-by-caller` |
 | fn_8023D2B8 (game/ItemAliasSpriteDraw) | 97.93 | saved/reg_only/param | - | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
@@ -249,7 +249,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_801B7EF8 (game/fn_801B7EF8) | 91.87 | saved+volatile/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_8018B31C (game/bitread/fn_8018B31C) | 91.72 | r0/reg+other/param | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | fn_801C9288 (game/fn_801C9288) | 91.35 | r0/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
-| fn_80229998 (game/DNStartDino) | 91.34 | mixed/reg+other/global | - | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
+| Spawn__6HinokoFv (game/DNStartDino) | 91.34 | mixed/reg+other/global | - | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
 | VoiceSystem_Init (game/VoiceSystem_Init) | 90.41 | r0/reg+other/address_calc | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_801D92D0 (game/fn_801D92D0) | 90.39 | r0/reg+other/const | - | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
 | fn_801D8E28 (game/fn_801D8E28) | 90.10 | r0/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |

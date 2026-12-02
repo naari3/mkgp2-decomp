@@ -131,7 +131,7 @@ extern const float lbl_806D4EE0; /* 0.2 */
 extern int SoundMgr_PlaySE(int se);
 extern int FaceEffect_GetNameRes(int set, int character, int alt);
 extern int FaceEffect_GetEmblemRes(int set);
-extern unsigned char fn_80231B74(int line);
+extern unsigned char FaceEffect_IsEmblemId__Fi(int line);
 extern unsigned char FaceEffect_GetSlotRes(int *outVoice, int *outLine, int *outExtra, int set, int character);
 #include "game/types/tween_set_order.h"
 void Tween_Set(clFloatCounter *t, int frames, float from, float to);
@@ -320,7 +320,7 @@ extern "C" int HitMessageOverlay_Show(HitKart *src, HitKart *dst, unsigned char 
             line = FaceEffect_GetNameRes(set, src->character, 1);
             HitMessageOverlay_data_806CF278 = voices.lines[set];
             HitMessageOverlay_bss_806D1494 = FaceEffect_GetEmblemRes(set);
-            HitMessageOverlay_bss_806D1498 = (fn_80231B74(line) == 1 ? 1 : 0) + 1;
+            HitMessageOverlay_bss_806D1498 = (FaceEffect_IsEmblemId__Fi(line) == 1 ? 1 : 0) + 1;
         } else {
             line = FaceEffect_GetNameRes(6, src->character, 1);
             HitMessageOverlay_data_806CF278 = -1;
@@ -335,7 +335,7 @@ extern "C" int HitMessageOverlay_Show(HitKart *src, HitKart *dst, unsigned char 
                 HitMessageOverlay_bss_806D1494 = FaceEffect_GetEmblemRes(src->lineSet);
                 HitMessageOverlay_bss_806D1498 = 0;
             } else {
-                HitMessageOverlay_bss_806D1498 = (fn_80231B74(line) == 1 ? 1 : 0) + 1;
+                HitMessageOverlay_bss_806D1498 = (FaceEffect_IsEmblemId__Fi(line) == 1 ? 1 : 0) + 1;
             }
         } else {
             line = FaceEffect_GetNameRes(6, src->character, 1);

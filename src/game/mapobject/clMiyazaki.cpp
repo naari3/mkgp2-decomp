@@ -232,7 +232,7 @@ char *strstr(const char *,const char *);
 Menu *fn_80180670(const char *,unsigned char);
 Menu *fn_801816AC(const char *);
 void fn_801804CC(Menu *,const char *);
-void fn_80180458(Menu *);
+void Clear__4MenuFv(Menu *);
 void fn_801805AC(Menu *,void *);
 void fn_8017EB58();
 void fn_8017F1E8();
@@ -281,7 +281,7 @@ static inline bool ListStreamFiles(Menu *&m,const char *s) {
     m=fn_801816AC(s+0x7d0);
     if (m==0) return false;
     fn_801805AC(m,(void *)fn_8017D660);
-    fn_80180458(m);
+    Clear__4MenuFv(m);
     DVDDir dir;
     DVDDirEntry entry;
     if (DVDOpenDir(lbl_806D917C,&dir)!=1) return true;
@@ -1127,7 +1127,7 @@ void HSD_JObjSetFlagsAll(HSD_JObj *, unsigned int);
 void *fn_80180670(const char *, int);
 void *fn_801816AC(const char *);
 void fn_801804CC(void *, const char *);
-void fn_80180458(void *);
+void Clear__4MenuFv(void *);
 void fn_801805AC(void *, int (*)(int,int,unsigned int,int,unsigned int));
 void fn_801814C8();
 void fn_8017E824(const char *);
@@ -1157,7 +1157,7 @@ static inline void MapDebugListFiles(const char *base) {
                     if (menu == 0) return;
                     fn_801805AC(menu, fn_8017D660);
                 }
-                fn_80180458(menu);
+                Clear__4MenuFv(menu);
                 DVDDir dir;
                 DVDDirEntry entry;
                 if (DVDOpenDir(lbl_806D917C, &dir) != 1) return;

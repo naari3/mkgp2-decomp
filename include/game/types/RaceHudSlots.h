@@ -2,7 +2,7 @@
 #define GAME_TYPES_RACEHUDSLOTS_H
 
 /* The display slots of the race HUD (RaceHud, 0x80 bytes) that the C
- * setters hand to fn_80271340 to look up a display. Unsigned: the setters
+ * setters hand to __dynamic_cast to look up a display. Unsigned: the setters
  * test them with cmplwi. */
 typedef struct RaceHudSlots {
     char pad_00[0x1C];

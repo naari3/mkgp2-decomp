@@ -112,7 +112,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | fn_80184928 | 98.41 | 89 | multi | body | other | r1->r30 r4->r3 r5->r4 r7->r5 r8->r6 r19->r20 r20->r21 r21->r19 r24->r29 r26->r28 r27->r31 r28->r24 r29->r25 r30->r26 r31->r27 | game/dlistutil/fn_80184928.c |
 | KartPhysics_ApplyCollisionForce | 98.33 | 38 | multi | body | load | f1->f0 f2->f1 f3->f5 f5->f3 f6->f4 r1->r31 r31->r1 | game/KartPhysics_ApplyCollisionForce.cpp |
 | fn_801A6538 | 98.25 | 220 remat | multi | after_call | load | r1->r4 r3->r31 r4->r11 r5->r3 r6->r5 r7->r6 r8->r7 r9->r8 r10->r9 r11->r12 r24->r25 r25->r24 r26->r27 r27->r26 | game/sprite/fn_801A6538.c |
-| fn_80179F60 | 97.69 | 67 | multi | after_call | address_calc | f0->f1 f1->f0 f6->f9 f9->f10 f10->f12 f12->f6 r3->r31 | game/mapeffect/mapeffect_nm1.cpp |
+| Update__7YIStateFv | 97.69 | 67 | multi | after_call | address_calc | f0->f1 f1->f0 f6->f9 f9->f10 f10->f12 f12->f6 r3->r31 | game/mapeffect/mapeffect_nm1.cpp |
 | PhysicsState_WallCollisionCheck | 97.69 | 66 | multi | body | &local | f0->f2 f1->f9 f2->f1 f3->f0 f4->f3 f5->f4 f10->f12 f12->f10 f30->f31 f31->f30 r22->r7 r30->r31 r31->r30 | game/PhysicsState_WallCollisionCheck.cpp |
 | AI_CalcRivalAvoidance | 97.59 | 50 remat | multi | prologue | other | f0->f1 f1->f3 f2->f0 f3->f2 f28->f29 f29->f28 f30->f31 f31->f30 r27->r29 r29->r30 | game/AI_CalcRivalAvoidance.cpp |
 | fn_801C1964 | 97.4 | 5 | multi | loop | load | r1->r3 r31->r5 | game/fn_801BAA88.cpp |
@@ -134,7 +134,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | AI_UpdatePerFrameState | 97.97 | 132 remat | multi | body | global | r3->r4 r4->r5 r24->r25 r25->r24 r26->r30 r30->r26 | game/AI_UpdatePerFrameState.cpp |
 | CardSaveData_Parser | 97.76 | 67 | multi | after_call | const | r3->r4 r4->r3 r23->r29 r24->r30 r26->r27 r30->r23 | game/CardSaveData_Parser.c |
 | fn_802386E0 | 97.68 | 69 | multi | body | global | r3->r4 r4->r3 r6->r5 r24->r25 r25->r24 r27->r30 r28->r29 r29->r28 r30->r27 | game/ItemSelectRefill.cpp |
-| fn_80271340 | 99.77 | 9 | swap | loop | load | r12->r31 r31->r12 | Runtime.PPCEABI.H/MWRTTI.cpp |
+| __dynamic_cast | 99.77 | 9 | swap | loop | load | r12->r31 r31->r12 | Runtime.PPCEABI.H/MWRTTI.cpp |
 
 ### volatile / reg_only (12)
 
@@ -179,7 +179,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | Update__9clMnPopupFv | 99.75 | 4 remat | none | body | const |  | game/anon_8020314C_nm1.cpp |
 | EffectItemChainIndicator_Tick | 99.7 | 2 | none | body | address_calc |  | game/EffectItemChainIndicator_Tick.c |
 | fn_8015CD74 | 99.58 | 2 | none | loop | load |  | game/resultscene/resultscene.cpp |
-| fn_8018F8A8 | 99.05 | 2 | none | body | param |  | game/objview/fn_8018F8A8.c |
+| __ct__9MorphNodeFP8HSD_JObjP8HSD_JObj | 99.05 | 2 | none | body | param |  | game/objview/fn_8018F8A8.c |
 | Update__8clNoDispFv | 98.92 | 2 | none | body | load |  | game/HudFlow20Update.cpp |
 | fn_8024AD8C | 97.97 | 4 | none | body | const |  | game/CardSetupFlowInitial.cpp |
 | IsItemSelectAllowed | 97.51 | 6 | none | body | const |  | game/ItemSelectAllowed.c |
@@ -280,7 +280,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | function | % | lines | shape | where | value | mapping (target->ours) | TU |
 |---|---|---|---|---|---|---|---|
 | Update__11clEzNamCam2Fv | 99.64 | 23 | multi | after_call | call_result | f0->f1 f1->f0 r27->r28 r28->r30 | game/NamCamFlow.cpp |
-| fn_8017BCF8 | 99.28 | 16 | multi | body | load | f1->f0 r4->r3 | game/mapobject/fn_8017BCF8.cpp |
+| __ct__8clModelMFP10clNormal3DP8ModelDef | 99.28 | 16 | multi | body | load | f1->f0 r4->r3 | game/mapobject/fn_8017BCF8.cpp |
 
 ### volatile / reg+sched (1)
 

@@ -537,7 +537,7 @@ extern "C" clMnPedalSprTask *clMnPedalSprTask_Create(int type, int layer, int id
 
 /* Reuse the original RTTI records through the CW cast runtime. */
 extern "C" {
-void *fn_80271340(void *, int, void *, void *, int);
+void *__dynamic_cast(void *, int, void *, void *, int);
 extern unsigned char FlowTask_RTTI_806D01E8[8];
 extern unsigned char CountdownDot_RTTI_806D01F0[8];
 extern unsigned char CountdownDigit_RTTI_806D01F8[8];

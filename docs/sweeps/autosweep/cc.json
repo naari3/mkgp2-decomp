@@ -1009,14 +1009,14 @@
   "obj": "game/mapobject/fn_8017BCF8",
   "fns": [
    [
-    "fn_8017BCF8",
+    "__ct__8clModelMFP10clNormal3DP8ModelDef",
     99.27711
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_8017BCF8": 16
+   "__ct__8clModelMFP10clNormal3DP8ModelDef": 16
   },
   "hits": [],
   "improved": []
@@ -3572,14 +3572,14 @@
   "obj": "game/DNStartDino",
   "fns": [
    [
-    "fn_80229998",
+    "Spawn__6HinokoFv",
     90.43624
    ]
   ],
   "claimed": false,
   "version": "2.6",
   "base": {
-   "fn_80229998": 143
+   "Spawn__6HinokoFv": 143
   },
   "hits": [],
   "improved": []
@@ -4046,14 +4046,14 @@
   "obj": "Runtime.PPCEABI.H/MWRTTI",
   "fns": [
    [
-    "fn_80271340",
+    "__dynamic_cast",
     99.77124
    ]
   ],
   "claimed": false,
   "version": "2.6",
   "base": {
-   "fn_80271340": 7
+   "__dynamic_cast": 7
   },
   "hits": [],
   "improved": []

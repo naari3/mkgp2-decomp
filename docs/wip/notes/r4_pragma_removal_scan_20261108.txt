@@ -13,7 +13,7 @@ game/anon_8020314C_nm2.cpp 62 '#pragma opt_common_subs off' new100 [] lost100 []
 game/anon_80203EA0_nm2.cpp 33 '#pragma opt_propagation off' new100 [] lost100 [] gained [('fn_80204218', 96.58209, 98.41791)] lost 0
 game/anon_80209330_nm2.cpp 39 '#pragma opt_common_subs off' new100 [] lost100 ['fn_80209AC4'] gained [] lost 1
 game/anon_8021BC44_nm1.cpp 610 '#pragma opt_propagation off' new100 [] lost100 ['fn_8021E0FC'] gained [] lost 1
-game/DNStartDino.cpp 1245 '#pragma auto_inline off' new100 [] lost100 [] gained [('fn_80229998', 90.020134, 93.557045)] lost 0
+game/DNStartDino.cpp 1245 '#pragma auto_inline off' new100 [] lost100 [] gained [('Spawn__6HinokoFv', 90.020134, 93.557045)] lost 0
 game/EnemyFace.cpp 60 '#pragma opt_lifetimes off' new100 [] lost100 [] gained [] lost 1
 game/EnmyFaceEffect_nm1.cpp 314 '#pragma opt_lifetimes off' new100 [] lost100 ['__dt__11clEFacePolyFv', 'fn_8022D050', 'UpdSlide__17clEFacePolyEffectFv', 'UpdWobble__17clEFacePolyEffectFv', 'UpdStar__17clEFacePolyEffectFv', 'UpdSquash__17clEFacePolyEffectFv', 'UpdSpin__17clEFacePolyEffectFv', 'UpdBounce__17clEFacePolyEffectFv', 'UpdDrop__17clEFacePolyEffectFv', 'Update__17clEFacePolyEffectFv', 'fn_8022FCA8', '__sinit_EnmyFaceEffect_cpp'] gained [] lost 13
 game/FlowCardCheck_nm1.cpp 1427 '#pragma opt_lifetimes off' new100 [] lost100 [] gained [] lost 1

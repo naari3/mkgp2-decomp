@@ -14,8 +14,8 @@ Source: Codex worker cx_a3_objview_20261104 (gpt-6.1-sol/medium) + coordinator a
 - Update__8clWCSnowFv (2468B) and __ct__11clWCYukinkoFv (760B, part ctor with EH actions): not attempted (time), still in auto blobs.
 
 ## anon_8018F100 objview/zprobe singletons (cxb_b3, 2026-11-04)
-- fn_80190064 (712B) native exact: carry the attribute value from the loop condition into the body (removes a redundant reload); shared reset helper for attribute setup.
-- Honest NonMatching (3 approaches each unless noted): Update__8clRippleFv 98.50% (literal FP constants beat extern constants; residual self/sid register identity), __ct__8clRippleFv 94.76% (2 approaches; real derived C++ part ctor with `new`, EH exact; base-vptr/address scheduling differs), fn_8018F8A8 98.91%, Update__5clSeaFv 97.19% (declaration order / destination-first expression best), fn_801903D0 98.98% (native `new` table entries; extra address-register copy). Per-TU bridges for the two C++ TUs are in tools/extab_user_renames.json.
+- __ct__7WaveTexFP8HSD_JObj (712B) native exact: carry the attribute value from the loop condition into the body (removes a redundant reload); shared reset helper for attribute setup.
+- Honest NonMatching (3 approaches each unless noted): Update__8clRippleFv 98.50% (literal FP constants beat extern constants; residual self/sid register identity), __ct__8clRippleFv 94.76% (2 approaches; real derived C++ part ctor with `new`, EH exact; base-vptr/address scheduling differs), __ct__9MorphNodeFP8HSD_JObjP8HSD_JObj 98.91%, Update__5clSeaFv 97.19% (declaration order / destination-first expression best), fn_801903D0 98.98% (native `new` table entries; extra address-register copy). Per-TU bridges for the two C++ TUs are in tools/extab_user_renames.json.
 
 ## cxc_u6_objview186_20261105
 Source: Codex worker cxc_u6_objview186_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.

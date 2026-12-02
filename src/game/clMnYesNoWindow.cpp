@@ -46,7 +46,7 @@ static inline clMnSelNo *CastYesNoButtonR(clMnTaskInterface *task) {
 
 /* Use the original RTTI records through the CW cast runtime. */
 extern "C" {
-void *fn_80271340(void *, int, void *, void *, int);
+void *__dynamic_cast(void *, int, void *, void *, int);
 extern unsigned char FlowTask_RTTI_806D02A0[8];
 extern unsigned char YesNoButtonL_RTTI_806D02C0[8];
 extern unsigned char YesNoButtonR_RTTI_806D02C8[8];
@@ -70,7 +70,7 @@ extern unsigned char YesNoCursor_RTTI_806D02B8[8];
 
 /* Use the original RTTI records through the CW cast runtime. */
 extern "C" {
-void *fn_80271340(void *, int, void *, void *, int);
+void *__dynamic_cast(void *, int, void *, void *, int);
 extern unsigned char FlowTask_RTTI_806D02A0[8];
 extern unsigned char YesNoCursor_RTTI_806D02B8[8];
 extern unsigned char YesNoButton_RTTI_806D02B0[8];
@@ -503,7 +503,7 @@ extern const float lbl_803C2694[3];
 
 /* Reuse the original RTTI records through the CW cast runtime. */
 extern "C" {
-void *fn_80271340(void *, int, void *, void *, int);
+void *__dynamic_cast(void *, int, void *, void *, int);
 extern unsigned char FlowTask_RTTI_806D02A0[8];
 extern unsigned char YesNoTask_RTTI_806D02A8[8];
 extern unsigned char YesNoButtonL_RTTI_806D02C0[8];

@@ -73,7 +73,7 @@ unsigned char Sci2Card_GetByteFlag1224();
 void *GetPlayerCarObject();
 ChoiceRender *CarObject_GetRenderObj(void *);
 unsigned char FaceEffect_GetRes(int *, int *, int *, int, int, unsigned char);
-unsigned char fn_80231B74(int);
+unsigned char FaceEffect_IsEmblemId__Fi(int);
 int FaceEffect_GetEmblemRes(int);
 int FaceEffect_GetNameRes(int, int, int);
 int fn_8023D1B4(ChoiceRender *);

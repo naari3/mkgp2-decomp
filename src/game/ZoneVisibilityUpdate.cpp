@@ -13,7 +13,7 @@ struct Zone {
 extern "C" {
 void *GetCourseScene3D();
 void CObj_LoadProjMatrix(void *, Vec3f *);
-unsigned char fn_80123480(ZoneVolume *, Vec3f *);
+unsigned char Contains__10ZoneVolumeFP5Vec3f(ZoneVolume *, Vec3f *);
 void HSD_JObjClearFlagsAll(HSD_JObj *, unsigned int);
 void HSD_JObjSetFlagsAll(HSD_JObj *, unsigned int);
 
@@ -28,7 +28,7 @@ void fn_80173FA4(ZoneVisibility *self) {
     self->cur = -1;
     for (zone = self->zones; zone; zone = zone->next) {
         unsigned char contains;
-        if (zone->vol) contains = fn_80123480(zone->vol, &pos);
+        if (zone->vol) contains = Contains__10ZoneVolumeFP5Vec3f(zone->vol, &pos);
         else contains = 0;
         if (contains) {
             mask = zone->GetMask();

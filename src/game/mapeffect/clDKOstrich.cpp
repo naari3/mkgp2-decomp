@@ -42,7 +42,7 @@ unsigned char fn_80137718(Vec3f *pos, Vec3f *view, float radius);
 void Object_RenderJObjEx(clNormal3D *, HSD_JObj *, int);
 void *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(void *);
-unsigned char fn_80123480(Zone16A *, Vec3f *);
+unsigned char Contains__10ZoneVolumeFP5Vec3f(Zone16A *, Vec3f *);
 float fn_80186960(float);
 void *GetCourseScene3D();
 void CObj_LoadProjMatrix(void *, Vec3f *);
@@ -160,7 +160,7 @@ void clDKOstrich::Update() {
             p.x = KartDriver_GetKartRootMtx(kart)[3];
             p.y = KartDriver_GetKartRootMtx(kart)[7];
             p.z = KartDriver_GetKartRootMtx(kart)[11];
-            if (fn_80123480(zone, &p)) hit = 1;
+            if (Contains__10ZoneVolumeFP5Vec3f(zone, &p)) hit = 1;
         }
     }
     for (i=0; i<2; ++i) {

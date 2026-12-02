@@ -41,7 +41,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked autopipe2: autopipe: pragma/decl best 18 (base 18, GC/1.3.2 -), perm best 6] Q021 Poll__19clCSPartsYNWindowNRFv | game/Scene_80162D90 | 99.82 | Register allocation / scheduling only (asm-A: TitleTracker local t gets r31, target r30; decl/inline variants no gain)
 - [parked asm-A: mode local r31 vs target r30 (base kept live); decl/inline variants + 15-min cperm: no gain] Q022 fn_8017CE1C | game/mapobject/fn_8017CE1C | 99.98 | Register allocation / scheduling only
 - [parked autopipe: autopipe: pragma/decl best 75 (base 75, GC/1.3.2 -), perm best 10] Q023 fn_8017EFFC | game/miyazakiconsole/fn_8017EFFC | 97.79 | Register allocation / scheduling only
-- [parked R4: R4 09:40: confirmed: target keeps 0.0f (t init) in f0 through LoadSegment, copies use f1/r4; ours uses f0 for first 2 copies then rematerializes 0.0. zero local / init-list / cc 1.2.5n-2.7 sweep: no change] Q024 fn_8017BCF8 | game/mapobject/fn_8017BCF8 | 99.28 | Register allocation / scheduling only (asm-A: target keeps 0.0f in f0 across LoadSegment copies; pragmasweep k2 none)
+- [parked R4: R4 09:40: confirmed: target keeps 0.0f (t init) in f0 through LoadSegment, copies use f1/r4; ours uses f0 for first 2 copies then rematerializes 0.0. zero local / init-list / cc 1.2.5n-2.7 sweep: no change] Q024 __ct__8clModelMFP10clNormal3DP8ModelDef | game/mapobject/fn_8017BCF8 | 99.28 | Register allocation / scheduling only (asm-A: target keeps 0.0f in f0 across LoadSegment copies; pragmasweep k2 none)
 - [done migrated: already 100% in report (R5 check 05:35)] Q025 fn_8016C94C (PointList ctor) | game/mapeffect/PointListConstruct | 99.84 | Register allocation / scheduling only
 - [done auto: ae58acb] Q026 fn_801BDEB4 | game/fn_801BAA88 | 99.71 | Register allocation / scheduling only
 - [parked migrated: r0/r3 swap, see gave_up.md] Q027 fn_8028A3EC | triforce/amcoin_nm2 | 99.49 | Register allocation / scheduling only
@@ -118,7 +118,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked autopipe: autopipe: pragma/decl best 18 (base 18, GC/1.3.2 -), perm best 16] Q098 TransitionEffect_DrawCarRouletteOverlay | game/TransitionEffect | 99.78 | onmokoworks Codex near misses (>= 99%)
 - [parked R2: MorphBlend a/dst ptr regs r4/r5 swapped; decl perms, inline param perms, index forms fail] Q099 Update__8clRippleFv | game/objview/fn_8018F1E0 | 99.77 | onmokoworks Codex near misses (>= 99%)
 - [done R4: already Matching on main (onmokoworks)] Q100 fn_80190D24 | game/clsound/fn_80190D24 | 99.77 | onmokoworks Codex near misses (>= 99%)
-- [parked migrated: midrange 05:55: __dynamic_cast; `offset` local r31 vs target r12 swapped with the inlined strcmp char; 9 decl/loop forms + psweep k2 (all ccs) no gain] Q101 fn_80271340 | Runtime.PPCEABI.H/MWRTTI | 99.77 | onmokoworks Codex near misses (>= 99%)
+- [parked migrated: midrange 05:55: __dynamic_cast; `offset` local r31 vs target r12 swapped with the inlined strcmp char; 9 decl/loop forms + psweep k2 (all ccs) no gain] Q101 __dynamic_cast | Runtime.PPCEABI.H/MWRTTI | 99.77 | onmokoworks Codex near misses (>= 99%)
 - [parked R4: R4 11-08: RenderPass payload regs/stack regions are from the hoisted Mtx block; DrawCarRouletteOverlay f5/f6 swap survived 5 more ScreenTablePosition forms. No gain.] Q102 TransitionEffect_RenderPass | game/TransitionEffect | 99.77 | onmokoworks Codex near misses (>= 99%)
 - [done migrated: already 100% in report (R5 check 05:35)] Q103 clItemBoxManager_Update_Inner | game/clItemBoxManager_nm1 | 99.74 | onmokoworks Codex near misses (>= 99%)
 - [done migrated: already 100% in report (R5 check 05:35)] Q104 Update__11clWCYukinkoFv | game/objview/fn_801980C8 | 99.73 | onmokoworks Codex near misses (>= 99%)
@@ -260,7 +260,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked autopipe4: autopipe: pragma/decl best 25 (base 25, GC/1.3.2 -), perm best 18] N950f1c ClSound_InitSoundSystem | game/clsound/ClSound_InitSoundSystem | 99.53 | unqueued near miss (R6 report sweep 11-08)
 - [parked R6: R6: 4 real lines (rest are ctor/dtor symbol names): target 'immune' shares li r5,0 with the zero high mask of the u64 test and branches bne/b/li; ours separate li. A helper inline returning u8 gives the sharing but not the bne/b shape (15). ~15 condition forms tried.] N324658 PhysicsState_KartCollisionCheck | game/PhysicsState_KartCollisionCheck | 99.36 | unqueued near miss (R6 report sweep 11-08)
 - [parked R2: 99.70 after declsweep+cperm (landed); left out/face vs &v[1]/&v[2] temp numbering; pragmasweep all = no gain] N8a448e fn_80185630 | game/dlistutil/fn_80185630 | 98.95 | unqueued near miss (R6 report sweep 11-08)
-- [parked R6: R6 87bd041: loop increments i,h,cur,sz fixed; left: mr r31,r27 (cur=n) is scheduled first in ours, after the two addi in the target (all init placements tried).] Na59f4e fn_8018F8A8 | game/objview/fn_8018F8A8 | 98.91 | unqueued near miss (R6 report sweep 11-08)
+- [parked R6: R6 87bd041: loop increments i,h,cur,sz fixed; left: mr r31,r27 (cur=n) is scheduled first in ours, after the two addi in the target (all init placements tried).] Na59f4e __ct__9MorphNodeFP8HSD_JObjP8HSD_JObj | game/objview/fn_8018F8A8 | 98.91 | unqueued near miss (R6 report sweep 11-08)
 - [parked R4: R4 11-08: 99.07 (c620f30). Left: target li r30/li r31 for i and matrixOffset (ours mr copy of the shared 0), and q/point r7/r9 swap. Pragmas, loop/decl forms, 15 min cperm (43k iters): no gain.] N73b855 Update__16clRBShootingStarFv | game/objview/fn_8018E6FC | 98.89 | unqueued near miss (R6 report sweep 11-08)
 - [parked mid: onmokoworks claimed #2935 mid-work. Hint: opt_propagation off + NormalSpeed decl order -> 99.51 (diff in docs/wip/AI_CalcVSTargetSpeed_9951.diff)] N2e6a4f AI_CalcVSTargetSpeed | game/AI_CalcVSTargetSpeed | 98.85 | unqueued near miss (R6 report sweep 11-08)
 - [done R5: bc31b3a] Ned0944 TextRenderer_DrawEntry | game/TextRenderer_DrawEntry | 98.85 | unqueued near miss (R6 report sweep 11-08)
@@ -301,7 +301,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [ ] N364142 fn_801685A4 | game/misc3d/fn_801685A4 | 97.71 | unqueued near miss (R6 report sweep 11-08)
 - [parked autopipe99: autopipe: pragma/decl best 190 (base 190, GC/1.3.2 -), perm best None] Nc9b01d EffectVfx29_30_Item4SubFlame_Tick | game/EffectVfx29_30_Item4SubFlame_Tick | 97.69 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N1b69c8 Terrain_GetGroundHeight | game/Terrain_GetGroundHeight | 97.69 | unqueued near miss (R6 report sweep 11-08)
-- [ ] Nb1f4ec fn_80179F60 | game/mapeffect/mapeffect_nm1 | 97.69 | unqueued near miss (R6 report sweep 11-08)
+- [ ] Nb1f4ec Update__7YIStateFv | game/mapeffect/mapeffect_nm1 | 97.69 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N1d2c58 DoublyLinkedList_RemoveByKey | game/clItemBoxManager_nm1 | 97.65 | unqueued near miss (R6 report sweep 11-08)
 - [parked autopipe4: autopipe4 11-08: 98.41 after &Coin.sem inline (20ba94c). Rest = GPR numbering cascade (Coin base r24 vs r25, inline AddCoinStats invariants). declsweep 800 (with/without hoist), inline AddCoinStats/GetCoinMul decl perms, scoping d/bits, st->Coin: no gain.] N7b679f fn_802895E4 | triforce/amcoin_nm1 | 97.61 | unqueued near miss (R6 report sweep 11-08)
 - [ ] Nf54222 PCBCheck_RecvLinkData | game/PCBCheckRecv | 97.57 | unqueued near miss (R6 report sweep 11-08)
@@ -359,7 +359,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [ ] Nf83532 PCBComm_ComputeSyncState | game/PCBCommCompute | 92.15 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N3e70ed fn_801B7EF8 | game/fn_801B7EF8 | 91.87 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N76b772 fn_801E435C | game/fn_801DEF94 | 91.68 | unqueued near miss (R6 report sweep 11-08)
-- [ ] N00bf8d fn_80229998 | game/DNStartDino | 91.34 | unqueued near miss (R6 report sweep 11-08)
+- [ ] N00bf8d Spawn__6HinokoFv | game/DNStartDino | 91.34 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N264a62 fn_8018B31C | game/bitread/fn_8018B31C | 91.26 | unqueued near miss (R6 report sweep 11-08)
 - [parked shapesweep: shapesweep: 224 -> 14 lines (hoist-front fn_801D5DE8(player) - count | declswap #7)] Ndf399e Sci2Card_BuildItemGetReceiptLine | game/Sci2Card_BuildItemGetReceiptLine | 91.11 | unqueued near miss (R6 report sweep 11-08)
 - [parked autopipe4: autopipe4 11-08: 97.40 (4a65614: size + 0xC + align - 1, buffer after words). Left: BackupReadBytes arg scheduling (target extrwi mode before lbl@l/e->addr; mode/len locals, buffer var worse) + Checksum vs hdr->sum cmplw operand order (shared inline in ambackup_private.h; swapping != sides no effect).] N913e46 BackupReadRecord | triforce/ambackup_nm2 | 90.98 | unqueued near miss (R6 report sweep 11-08)
@@ -420,7 +420,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked autopipe2: autopipe: pragma/decl best 11 (base 11, GC/1.3.2 -), perm best 7] Ndaa7d7 fn_8017F538 | game/miyazakiconsole/fn_8017F538 | 99.89 | autopipe
 - [parked autopipe: autopipe: pragma/decl best 18 (base 18, GC/1.3.2 -), perm best 17] N054c6a KartFx_Slot5C_TripleStreakTick | game/KartFxBoost | 99.82 | autopipe
 - [parked A: asm-A: see item text; patch in wip/asm-a] N54bc43 clMiyoshiCardCreate_Tick | game/clMiyoshiCardCreate | asm (C 99.97%) | asm-A 11-08: wip/asm-a/miyoshi_tick_data_1insn.patch gives the TU its .data 0x803F9E18..0x803F9F2C (label/kart/card tables, __RTTI__12clGameSingle, __vt__9clCGameKP as __vt__11MiyoshiMode, then Tick's own switch table): .data 100%, extab 100%. With #pragma peephole off: 1 insn left (2nd virtual call lwz r12,0(r3) vs target 0(r31)); peephole on: the -4/-2 tail gets if-converted (li r3,-2 hoisted). Return forms, inline helpers, manual __vt__9clCGameKP call, cperm 10 min: none
-- [parked autopipe: autopipe: pragma/decl best 29 (base 29, GC/2.6 -), perm best 7] Na65ee8 fn_80271340 | Runtime.PPCEABI.H/MWRTTI | 99.77 | autopipe
+- [parked autopipe: autopipe: pragma/decl best 29 (base 29, GC/2.6 -), perm best 7] Na65ee8 __dynamic_cast | Runtime.PPCEABI.H/MWRTTI | 99.77 | autopipe
 - [parked autopipe4: autopipe: pragma/decl best 86 (base 86, GC/1.3.2 -), perm best 19] Nbfe192 PhysicsState_KartCollisionCheck | game/PhysicsState_KartCollisionCheck | 99.39 | autopipe
 - [parked autopipe2: autopipe: pragma/decl best 35 (base 35, GC/1.3.2 -), perm best 12] Nd4bb6c FlashFadeOverlay_Draw | game/FlashFadeOverlay_Draw | 99.65 | autopipe
 - [parked autopipe: autopipe: pragma/decl best 53 (base 53, GC/1.3.2 -), perm best 16] N16c165 ItemObject_Tick_Kind29_LightAttachment | game/ItemObject_Tick_Kind29_LightAttachment | 99.73 | autopipe
@@ -510,12 +510,12 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked autopipe99: autopipe: pragma/decl best 67 (base 67, GC/1.3.2 -), perm best None] N07cd01 TripleBladeRing_SetWorldYaw | game/TripleBladeRing_SetWorldYaw | 99.33 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 137 (base 137, GC/1.3.2 -), perm best None] N912be4 CoinJumpFx_UpdateParticleGrid | game/CoinJumpFx | 99.31 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 94 (base 94, GC/1.3.2 -), perm best None] N339e7b fn_80243074 | game/fn_80243074 | 99.28 | autopipe
-- [parked autopipe99: autopipe: pragma/decl best 87 (base 87, GC/1.3.2 -), perm best None] Ncae229 fn_8017BCF8 | game/mapobject/fn_8017BCF8 | 99.28 | autopipe
+- [parked autopipe99: autopipe: pragma/decl best 87 (base 87, GC/1.3.2 -), perm best None] Ncae229 __ct__8clModelMFP10clNormal3DP8ModelDef | game/mapobject/fn_8017BCF8 | 99.28 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 83 (base 83, GC/2.7 -), perm best None] N4e2576 fn_801E5454 | game/fn_801E5454 | 99.22 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 87 (base 87, GC/2.6 -), perm best None] N6bc231 __ct__9clDNBressFv | game/DNBress_nm3 | 99.17 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 96 (base 96, GC/1.3.2 -), perm best None] N5aa89d __ct__8clKPTrapFv | game/Scene_80170B5C | 99.08 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 64 (base 93, GC/1.3.2 opt_propagation off), perm best None] N98c2f3 fn_801F32BC | game/NamCamFlow | 99.07 | autopipe
-- [parked autopipe99: autopipe: pragma/decl best 95 (base 95, GC/1.3.2 -), perm best None] N219151 fn_8018F8A8 | game/objview/fn_8018F8A8 | 99.05 | autopipe
+- [parked autopipe99: autopipe: pragma/decl best 95 (base 95, GC/1.3.2 -), perm best None] N219151 __ct__9MorphNodeFP8HSD_JObjP8HSD_JObj | game/objview/fn_8018F8A8 | 99.05 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 97 (base 97, GC/1.3.2 -), perm best None] N21ca93 AssocTree_FreeAll | game/AssocTree_FreeAll | 99.03 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 149 (base None, GC/1.2.5n -), perm best None] Neef91b fn_80299D58 | thp/THPDec | 99.01 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 15 (base 25, GC/2.6 opt_propagation off), perm best None] Nbd334d UpdateMarkers__9clCrsDispFv | game/anon_80218F40_nm1_tail | 99.85 | autopipe
@@ -617,13 +617,13 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked shapesweep: shapesweep: 72 -> 72 lines ()] N0a367d CoinJumpFx_UpdateParticleGrid | game/CoinJumpFx | 99.31 | autopipe
 - [parked shapesweep: shapesweep: 66 -> 62 lines (wrap-loc a->x - position->x)] N925edd fn_80243074 | game/fn_80243074 | 99.28 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 31 (base 31, GC/1.3.2 -), perm best None] N7c9d2e Update__11clEzNamCam2Fv | game/NamCamFlow | 99.69 | autopipe
-- [parked shapesweep: shapesweep: 32 -> 32 lines ()] Nc27019 fn_8017BCF8 | game/mapobject/fn_8017BCF8 | 99.28 | autopipe
+- [parked shapesweep: shapesweep: 32 -> 32 lines ()] Nc27019 __ct__8clModelMFP10clNormal3DP8ModelDef | game/mapobject/fn_8017BCF8 | 99.28 | autopipe
 - [parked shapesweep: shapesweep: 48 -> 48 lines ()] Ne31c5b fn_801E5454 | game/fn_801E5454 | 99.22 | autopipe
 - [parked shapesweep3: shapesweep: 8 -> 8 lines ()] N7e32e1 __ct__9clDNBressFv | game/DNBress_nm3 | 99.17 | autopipe
 - [parked shapesweep3: shapesweep: 124 -> 124 lines ()] N4c87e6 clNormal3D_Exec | game/clNormal3D_Exec | 99.13 | autopipe
 - [parked shapesweep3: shapesweep: 2 -> 2 lines ()] N6817c7 __ct__8clKPTrapFv | game/Scene_80170B5C | 99.08 | autopipe
 - [parked shapesweep: shapesweep: 102 -> 102 lines ()] Neca051 fn_801F32BC | game/NamCamFlow | 99.07 | autopipe
-- [parked shapesweep3: shapesweep: 2 -> 2 lines ()] Na3e6a8 fn_8018F8A8 | game/objview/fn_8018F8A8 | 99.05 | autopipe
+- [parked shapesweep3: shapesweep: 2 -> 2 lines ()] Na3e6a8 __ct__9MorphNodeFP8HSD_JObjP8HSD_JObj | game/objview/fn_8018F8A8 | 99.05 | autopipe
 - [parked shapesweep3: shapesweep: 130 -> 130 lines ()] N8699e6 EffectVfx29_30_Item4SubFlame_Tick | game/EffectVfx29_30_Item4SubFlame_Tick | 99.05 | autopipe
 - [parked shapesweep: shapesweep: 430 -> 430 lines ()] N816f38 AssocTree_FreeAll | game/AssocTree_FreeAll | 99.03 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 33 (base 33, GC/1.3.2 -), perm best None] N350014 fn_801AC208 | game/sprite/fn_801AC208 | 99.68 | autopipe
@@ -679,7 +679,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked shapesweep3: shapesweep: 6 -> 6 lines ()] Nbd501c PhysicsState_KartCollisionCheck | game/PhysicsState_KartCollisionCheck | 99.39 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 137 (base 137, GC/1.3.2 -), perm best None] N6671d9 CoinJumpFx_UpdateParticleGrid | game/CoinJumpFx | 99.31 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 94 (base 94, GC/1.3.2 -), perm best None] N25a7bd fn_80243074 | game/fn_80243074 | 99.28 | autopipe
-- [parked autopipe99: autopipe: pragma/decl best 87 (base 87, GC/1.3.2 -), perm best None] N8e713e fn_8017BCF8 | game/mapobject/fn_8017BCF8 | 99.28 | autopipe
+- [parked autopipe99: autopipe: pragma/decl best 87 (base 87, GC/1.3.2 -), perm best None] N8e713e __ct__8clModelMFP10clNormal3DP8ModelDef | game/mapobject/fn_8017BCF8 | 99.28 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 83 (base 83, GC/2.7 -), perm best None] N3bb10f fn_801E5454 | game/fn_801E5454 | 99.22 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 87 (base 87, GC/2.6 -), perm best None] Na93d79 __ct__9clDNBressFv | game/DNBress_nm3 | 99.17 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 96 (base 96, GC/1.3.2 -), perm best None] Nb72300 __ct__8clKPTrapFv | game/Scene_80170B5C | 99.08 | autopipe

@@ -61,7 +61,7 @@ int GetDisplayBufferIndex();
 unsigned char FaceEffect_GetRes(int *, int *, int *, int, int, unsigned char);
 unsigned char FaceEffect_GetSlotRes(int *, int *, int *, int, int);
 int FaceEffect_GetNameRes(int, int, int);
-unsigned char fn_80231B74(int);
+unsigned char FaceEffect_IsEmblemId__Fi(int);
 extern const float lbl_806DBE94;
 }
 inline clMrrFace::clMrrFace(RivalRender *render_, int layer_) :
@@ -79,6 +79,6 @@ inline clMrrFace::clMrrFace(RivalRender *render_, int layer_) :
             resource = FaceEffect_GetNameRes(6, render_->character, 0);
         }
     }
-    flip = fn_80231B74(resource);
+    flip = FaceEffect_IsEmblemId__Fi(resource);
 }
 #endif

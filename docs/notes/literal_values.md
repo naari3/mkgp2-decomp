@@ -28,7 +28,7 @@ after writing literals in a unit that does not own its `.sdata2`.
 | game/FlowTimer_UpdateDigits.c | Draw__6clFlowFv | sprites 0x1B12/0x1B13 x 0.0 | 320.0 |
 | game/clKPTrap.cpp | __ct__8clKPTrapFv | scale 1.0 | 2.0 |
 | include/game/FlowKartPosition_private.h | FKPositionIcon::SetPosition (FlowPanel_SetPos) | z 0.0 | 1.0 |
-| game/DNBress_nm2.cpp, DNBress_update2.cpp | fn_802271A4, fn_80227490 | speed floor 0.0 | 0.1 |
+| game/DNBress_nm2.cpp, DNBress_update2.cpp | UpdFire1__9clDNBressFP8Particle, UpdFire2__9clDNBressFP8Particle | speed floor 0.0 | 0.1 |
 | game/DrawEffect_Cb_MutekiStar_VfxA.c, VfxB.c | | yaw step 0.008726646 | 0.034906577 |
 
 Plus literals one or two units in the last place off in 39 files

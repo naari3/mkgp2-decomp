@@ -161,7 +161,7 @@ void clDKRain::Update() {
         p.x = 30.0f * view[2] + p.x;
         p.y = 30.0f * view[6] + p.y;
         p.z = 30.0f * view[10] + p.z;
-        hit = fn_80123480((Zone16A *)zone, &p);
+        hit = Contains__10ZoneVolumeFP5Vec3f((Zone16A *)zone, &p);
         if (hit) {
             if (!fn_8016C360(0x3A)) {
                 SoundMgr_PlaySE(0x3A);

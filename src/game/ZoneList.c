@@ -30,7 +30,7 @@ void *operator new(size_t size);
 
 void operator delete(void *p);
 
-extern "C" void fn_8012347C(void) {
+extern "C" void Draw__10ZoneVolumeFv(void) {
 }
 
 struct ZoneSrc {
@@ -88,7 +88,7 @@ struct ZoneList {
     ~ZoneList();
 };
 
-extern "C" int fn_80123480(ZoneList *l, Vec3 *pos) {
+extern "C" int Contains__10ZoneVolumeFP5Vec3f(ZoneList *l, Vec3 *pos) {
     clAreaData *z;
     for (z = l->head; z; z = z->next) {
         if (z->Contains(pos)) {

@@ -5,7 +5,7 @@
 99.53 0x8019397c ClSound_InitSoundSystem game/clsound/ClSound_InitSoundSystem 1932
 99.36 0x801ecb88 PhysicsState_KartCollisionCheck game/PhysicsState_KartCollisionCheck 1376
 98.95 0x80185630 fn_80185630 game/dlistutil/fn_80185630 2488
-98.91 0x8018f8a8 fn_8018F8A8 game/objview/fn_8018F8A8 844
+98.91 0x8018f8a8 __ct__9MorphNodeFP8HSD_JObjP8HSD_JObj game/objview/fn_8018F8A8 844
 98.89 0x8018e6fc Update__16clRBShootingStarFv game/objview/fn_8018E6FC 1568
 98.85 0x801e93ac AI_CalcVSTargetSpeed game/AI_CalcVSTargetSpeed 488
 98.85 0x801daf38 TextRenderer_DrawEntry game/TextRenderer_DrawEntry 832
@@ -46,7 +46,7 @@
 97.71 0x801685a4 fn_801685A4 game/misc3d/fn_801685A4 500
 97.69 0x800bf174 EffectVfx29_30_Item4SubFlame_Tick game/EffectVfx29_30_Item4SubFlame_Tick 864
 97.69 0x80035700 Terrain_GetGroundHeight game/Terrain_GetGroundHeight 996
-97.69 0x80179f60 fn_80179F60 game/mapeffect/mapeffect_nm1 1484
+97.69 0x80179f60 Update__7YIStateFv game/mapeffect/mapeffect_nm1 1484
 97.65 0x8005fd38 DoublyLinkedList_RemoveByKey game/clItemBoxManager_nm1 204
 97.61 0x802895e4 fn_802895E4 triforce/amcoin_nm1 1196
 97.57 0x80083348 PCBCheck_RecvLinkData game/PCBCheckRecv 1016
@@ -105,7 +105,7 @@
 92.15 0x8008398c PCBComm_ComputeSyncState game/PCBCommCompute 2212
 91.87 0x801b7ef8 fn_801B7EF8 game/fn_801B7EF8 604
 91.68 0x801e435c fn_801E435C game/fn_801DEF94 424
-91.34 0x80229998 fn_80229998 game/DNStartDino 596
+91.34 0x80229998 Spawn__6HinokoFv game/DNStartDino 596
 91.26 0x8018b31c fn_8018B31C game/bitread/fn_8018B31C 6472
 91.11 0x800992c0 Sci2Card_BuildItemGetReceiptLine game/Sci2Card_BuildItemGetReceiptLine 1316
 90.98 0x80288710 BackupReadRecord triforce/ambackup_nm2 668

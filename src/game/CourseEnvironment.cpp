@@ -303,8 +303,8 @@ unsigned char fn_8023FF90(void *, int);
 void JObj_Show(void *, HSD_JObj *, int);
 void JObj_Hide(void *, HSD_JObj *, int);
 void fn_80138578();
-void fn_80174C30(void *, int);
-void fn_80174090(void *, int);
+void __dt__6CasterFv(void *, int);
+void __dt__14ZoneVisibilityFv(void *, int);
 void fn_8017ACF4(void *, int);
 void fn_8017A614(void *, int);
 void fn_802406A4(void *, int);
@@ -746,12 +746,12 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
     if (self) {
         fn_80138578();
         for (int i = 0; i < 8; ++i) {
-            if (self->renderers[i]) fn_80174C30(self->renderers[i], 1);
+            if (self->renderers[i]) __dt__6CasterFv(self->renderers[i], 1);
             self->renderers[i] = 0;
         }
-        if (self->secondaryRenderer) fn_80174C30(self->secondaryRenderer, 1);
+        if (self->secondaryRenderer) __dt__6CasterFv(self->secondaryRenderer, 1);
         self->secondaryRenderer = 0;
-        if (self->animationManager) fn_80174090(self->animationManager, 1);
+        if (self->animationManager) __dt__14ZoneVisibilityFv(self->animationManager, 1);
         self->animationManager = 0;
         if (self->effects) fn_8017ACF4(self->effects, 1);
         self->effects = 0;

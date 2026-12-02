@@ -171,7 +171,7 @@ void fn_8016EC80(ScreenParticleLayer *self) {
     }
 }
 
-ScreenParticleLayer *fn_8016EFA8(ScreenParticleLayer *self, short flag) {
+ScreenParticleLayer *__dt__7DemoVfxFv(ScreenParticleLayer *self, short flag) {
     if (self) {
         if (self->model) {
             Object_DtorWithGXSync(self->model, 1);

@@ -22,7 +22,7 @@ game/clFlowCourse clFlowCourse_Dtor
 game/GpPleaseInit clFlowGpPlease_Init 
 game/Normal3DScale clNormal3D_SetScale 
 game/resultscene/resultscene fn_8015DEBC 
-game/mapobject/fn_8017BCF8 fn_8017BCF8 
+game/mapobject/fn_8017BCF8 __ct__8clModelMFP10clNormal3DP8ModelDef 
 game/mapobject/fn_8017DF00 fn_8017DF00 
 game/mobjclass/fn_801826F8 fn_801826F8 
 game/dlistutil/fn_80184928 fn_80184928 

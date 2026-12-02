@@ -439,7 +439,7 @@ void fn_80169334(void *obj, int id, int flag, float x, float y, float sx, float 
 extern void SpriteAnim_Draw(void *spr);
 extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int chr, int kart);
 extern unsigned char FaceEffect_GetRes(int *a, int *b, int *c, int chr, int kart, int special);
-extern unsigned char fn_80231B74(int id);
+extern unsigned char FaceEffect_IsEmblemId__Fi(int id);
 extern const float lbl_806D7E28;
 extern const float lbl_806D7E2C;
 extern const float lbl_806D7E30;
@@ -548,7 +548,7 @@ unsigned char fn_801D6F30(void *pd, int item, int a);
 void fn_801DC870(int a);
 int fn_80209A84(void);
 unsigned char fn_8023F714(void);
-void *fn_80271340(void *a, int b, void *c, void *d, int e);
+void *__dynamic_cast(void *a, int b, void *c, void *d, int e);
 unsigned char has_title_changed(void);
 extern int g_ccClass;
 extern int g_roundIndex;
@@ -1145,7 +1145,7 @@ extern "C" asm void Draw__17clCSSceneAccoladeFv(void) { /* 0x8014ADB4 size:0x364
     bl fn_80169334
     lfs f31, lbl_806D7E30(r2)
     lwz r3, 0xc(r1)
-    bl fn_80231B74
+    bl FaceEffect_IsEmblemId__Fi
     clrlwi. r0, r3, 24
     bne fn_8014ADB4_L_8014AF04
     lfs f31, lbl_806D7E34(r2)
@@ -1821,7 +1821,7 @@ clCSSceneGetTitle::clCSSceneGetTitle() {
     f48 = -1;
     f4C = 0;
     f50 = 0;
-    f54 = fn_80271340(fn_80160238(), 0, CSSceneGetTitle_8014ADB4_data_806CF818, lbl_806CF810, 0);
+    f54 = __dynamic_cast(fn_80160238(), 0, CSSceneGetTitle_8014ADB4_data_806CF818, lbl_806CF810, 0);
     f58 = 0;
     f5C = lbl_806D7E30;
     f60 = lbl_806D7E30;

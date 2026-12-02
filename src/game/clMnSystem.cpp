@@ -7,7 +7,7 @@
 extern "C" {
 extern const unsigned int CardMenuRoot_RTTI_806D0310[2];
 extern const unsigned int SceneBase_RTTI_806D0308[2];
-void *fn_80271340(void *object, int offset, const void *toType, const void *fromType, int isReference);
+void *__dynamic_cast(void *object, int offset, const void *toType, const void *fromType, int isReference);
 }
 
 static inline int SelectCardMode(CardConfig *cfg) {
@@ -159,7 +159,7 @@ void clMnSystem::StartTask(int st) {
 void clMnSystem::OnTaskDone(int st) {
     if (task != 0) {
         if (st == 3) {
-            clMnSystem01 *menu = static_cast<clMnSystem01 *>(fn_80271340(task, 0, CardMenuRoot_RTTI_806D0310, SceneBase_RTTI_806D0308, 0));
+            clMnSystem01 *menu = static_cast<clMnSystem01 *>(__dynamic_cast(task, 0, CardMenuRoot_RTTI_806D0310, SceneBase_RTTI_806D0308, 0));
             mode = clMnSetting_GetInstance()->mode;
             chara = clMnSetting_GetInstance()->chara;
             cup = menu->cup;

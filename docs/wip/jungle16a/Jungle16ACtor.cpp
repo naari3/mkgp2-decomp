@@ -113,7 +113,7 @@ extern "C" void Update__11clDKOstrichFv(Jungle16A *self) {
             p.x = KartDriver_GetKartRootMtx(kart)[3];
             p.y = KartDriver_GetKartRootMtx(kart)[7];
             p.z = KartDriver_GetKartRootMtx(kart)[11];
-            if (fn_80123480(self->zone, &p)) hit = 1;
+            if (Contains__10ZoneVolumeFP5Vec3f(self->zone, &p)) hit = 1;
         }
     }
     for (i=0; i<2; ++i) {

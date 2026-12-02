@@ -28,7 +28,7 @@ the scheduler's reason. How to act on a reason (docs/mwcc_internals.md):
 | `fn_8028CB64` | triforce/amnet_nm3 | 96.55 | 2 | - |
 | `fn_802854B0` | triforce/jvsio | 99.88 | 2 | - |
 | `CardData_InitDefaults` | game/CardData_InitDefaults | 99.92 | 3 | - |
-| `fn_8018F8A8` | game/objview/fn_8018F8A8 | 99.05 | 3 | rank x2 |
+| `__ct__9MorphNodeFP8HSD_JObjP8HSD_JObj` | game/objview/fn_8018F8A8 | 99.05 | 3 | rank x2 |
 | `VoiceEvent_PushRace` | game/sprite/VoiceEvent_PushRace | 98.71 | 3 | order, unit was busy |
 | `Card_VerifyChecksum` | game/Card_VerifyChecksum | 96.21 | 4 | - |
 | `fn_8022ACE4` | game/EnemyFace | 98.61 | 4 | debugger failed |
@@ -98,7 +98,7 @@ ours: lfs     f5,68(r1)  before  lfs     f7,72(r1)   (lines 60, 60)
    -> cycle 0: both ready, #2 wins on order: #2 {'critical': False, 'uncovering': 1, 'height': 20, 'rank': 3} vs #4 {'critical': False, 'uncovering': 1, 'height': 20, 'rank': 3}
 ```
 
-### fn_8018F8A8 (game/objview/fn_8018F8A8)
+### __ct__9MorphNodeFP8HSD_JObjP8HSD_JObj (game/objview/fn_8018F8A8)
 ```
 ours: mr      r31,r27  before  addi    r30,r1,8   (lines 24, 24)
    -> cycle 0: both ready, #2 wins on rank: #2 {'critical': True, 'uncovering': 0, 'height': 1, 'rank': 0} vs #0 {'critical': True, 'uncovering': 0, 'height': 1, 'rank': 2}
@@ -214,7 +214,7 @@ the same code as our real build for this function.
 | `fn_8028CB64` | same | post-RA:not-ready:latency |  |
 | `fn_802854B0` | differs | pre-RA:dependence:RAW |  |
 | `CardData_InitDefaults` | same | - | resched: MATCH if last block B18 re-scheduled post-RA (epilogue) |
-| `fn_8018F8A8` | same | pre-RA:rank x2 |  |
+| `__ct__9MorphNodeFP8HSD_JObjP8HSD_JObj` | same | pre-RA:rank x2 |  |
 | `VoiceEvent_PushRace` | same | pre-RA:order, pre-RA:unit-busy |  |
 | `Card_VerifyChecksum` | same | - | register/prologue diff (save of r29), not a pure reorder |
 | `fn_8022ACE4` | differs | - |  |
