@@ -355,6 +355,18 @@ Tried without result this round:
   clEnemyHitPosture is among the removed ones. tools/data_order.json: every
   entry is still needed. To repeat the sweep, rebuild the unit with its
   entry restored after each test, or the next test reads a stale object.
+- Explicit-specialization sweep: anon_8020F44C's PtrVec destructors were
+  not needed (removed, c82dda7f7), like BattleContinueScene's VHolder. The
+  teSingleton ones (clPlaneHitManager, TransitionEffect, clLineManager,
+  clDrawManager, ShadowAreaMgr) and clFlowCard's __vector_imp are needed.
+- Pragma sweep over every fakematch mark: only clFlowCard's two were stale
+  (lane 2 removed them, ae6ff2833).
+- volatile sweep: dropping only the `volatile` keeps the object the same in
+  KartMovement_PhysicsStep, KartMovement_CollisionUpdate, Scene_8015B70C,
+  clPlaneHitManager and auto_ONKARTHIT only while the pointer cast stays
+  (`*(const float *)&x`); the plain member read differs.
+- anon_80224ECC one-trip loop around DeleteSprite: DeleteSprite, the if
+  block, `delete spr; spr = 0;`: the extab and text differ.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
