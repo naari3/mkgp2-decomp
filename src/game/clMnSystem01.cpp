@@ -23,7 +23,7 @@ struct FlowMgrInfo {
 
 extern "C" {
 extern int g_localPcbRole;
-FlowMgrInfo *fn_801FE404(void);
+FlowMgrInfo *clMnSetting_GetInstance(void);
 void clMnLabelManager_Draw(void);
 void fn_8011FAB8(void);
 void fn_801F9AAC(void);
@@ -40,12 +40,12 @@ clMnSystem01::clMnSystem01() : task(0) {
     fn_801F9DA4();
     if (g_localPcbRole > 1 || PcbSyncTable_MyFlagIsSet() > 1) {
         mode = 2;
-        fn_801FE404()->mode = mode;
+        clMnSetting_GetInstance()->mode = mode;
     } else {
         mode = 0;
-        fn_801FE404()->mode = mode;
+        clMnSetting_GetInstance()->mode = mode;
     }
-    if (fn_801FE404()->mode == 2) {
+    if (clMnSetting_GetInstance()->mode == 2) {
         task = fn_8020B994();
     } else {
         task = fn_8020C254();
@@ -71,15 +71,15 @@ void clMnSystem01::Update() {
             task->Update();
         } else {
             int i;
-            mode = fn_801FE404()->mode;
-            chara = fn_801FE404()->chara;
-            cup = fn_801FE404()->cup;
-            longRound = fn_801FE404()->longRound;
-            variant = fn_801FE404()->variant;
-            reverse = fn_801FE404()->reverse;
-            roundIndex = fn_801FE404()->roundIndex;
+            mode = clMnSetting_GetInstance()->mode;
+            chara = clMnSetting_GetInstance()->chara;
+            cup = clMnSetting_GetInstance()->cup;
+            longRound = clMnSetting_GetInstance()->longRound;
+            variant = clMnSetting_GetInstance()->variant;
+            reverse = clMnSetting_GetInstance()->reverse;
+            roundIndex = clMnSetting_GetInstance()->roundIndex;
             for (i = 0; i < 3; i++) {
-                items[i] = fn_801FE404()->items[i];
+                items[i] = clMnSetting_GetInstance()->items[i];
             }
             delete task;
             task = 0;

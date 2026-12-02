@@ -21,14 +21,14 @@ clMnSystem::clMnSystem() : task(0), state(0) {
     fn_801DAEC0();
     DispFlags *d = fn_801DAEC0();
     d->f00 = 1;
-    cfg = fn_8024F588(fn_801FE404());
+    cfg = fn_8024F588(clMnSetting_GetInstance());
     if (cfg->f0E == 0) {
         lbl_806D1A30 = 0;
         lbl_806D12B0 = 0;
         state = 0;
     } else {
-        fn_801FE584(fn_801FE404());
-        if (fn_801FE404()->mode == 0) {
+        fn_801FE584(clMnSetting_GetInstance());
+        if (clMnSetting_GetInstance()->mode == 0) {
             g_ccClass = 2;
         }
         role = g_localPcbRole;
@@ -129,8 +129,8 @@ void clMnSystem::StartTask(int st) {
             }
             OperationClock_Commit();
             RaceFlow_ResetState_FullColdInit();
-            fn_801FE584(fn_801FE404());
-            task = fn_8014F6A4();
+            fn_801FE584(clMnSetting_GetInstance());
+            task = clCSSceneAttract_Create();
             break;
         case 1:
             DemoFlow_ResetTwoFlags();
@@ -160,8 +160,8 @@ void clMnSystem::OnTaskDone(int st) {
     if (task != 0) {
         if (st == 3) {
             clMnSystem01 *menu = static_cast<clMnSystem01 *>(fn_80271340(task, 0, CardMenuRoot_RTTI_806D0310, SceneBase_RTTI_806D0308, 0));
-            mode = fn_801FE404()->mode;
-            chara = fn_801FE404()->chara;
+            mode = clMnSetting_GetInstance()->mode;
+            chara = clMnSetting_GetInstance()->chara;
             cup = menu->cup;
             longRound = menu->longRound;
             variant = menu->variant;
@@ -177,11 +177,11 @@ void clMnSystem::OnTaskDone(int st) {
             if (GetInput() == 0) {
                 CreateInputState();
             }
-            if (fn_801FE404()->f194) {
+            if (clMnSetting_GetInstance()->f194) {
                 role = 0;
                 SetLocalPcbRole(0);
                 {
-                    FlowMgrInfo *st = fn_801FE404();
+                    FlowMgrInfo *st = clMnSetting_GetInstance();
                     st->role = 0;
                 }
                 StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
@@ -192,11 +192,11 @@ void clMnSystem::OnTaskDone(int st) {
             }
             break;
         case 1:
-            role = fn_801FE404()->role;
+            role = clMnSetting_GetInstance()->role;
             if (lbl_806D12B0) {
                 if (role > 0) {
                     mode = 2;
-                    fn_801FE404()->mode = mode;
+                    clMnSetting_GetInstance()->mode = mode;
                 }
                 state = 3;
             } else {
@@ -204,7 +204,7 @@ void clMnSystem::OnTaskDone(int st) {
             }
             break;
         case 2:
-            role = fn_801FE404()->role;
+            role = clMnSetting_GetInstance()->role;
             if (lbl_806D12B0) {
                 state = 3;
             } else {
@@ -214,7 +214,7 @@ void clMnSystem::OnTaskDone(int st) {
         case 3: {
             int i;
             for (i = 0; i < 3; i++) {
-                items[i] = fn_801FE404()->items[i];
+                items[i] = clMnSetting_GetInstance()->items[i];
             }
             state = 4;
             break;

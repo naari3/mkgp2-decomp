@@ -39,7 +39,7 @@ extern int g_cupId;
 extern int g_gameMode;
 extern int lbl_806D134C;
 extern int lbl_806D1350;
-extern void fn_8024F530(void);
+extern void RoundResult_Destroy(void);
 extern void fn_8024F588(void);
 extern void *fn_80124DF8(void);
 extern void RankLog_InitStartRace(GMPlayerRecord *rec);
@@ -159,7 +159,7 @@ clGameMain::~clGameMain() {
 extern "C" void *GameMode_DispatchSceneInit(void) {
     GMPlayerRecord *rec;
 
-    fn_8024F530();
+    RoundResult_Destroy();
     fn_8024F588();
     switch (g_cupId) {
     case 9:

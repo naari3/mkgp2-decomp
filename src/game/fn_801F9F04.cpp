@@ -44,7 +44,7 @@ CardMode *fn_801DAEC0(); void MsgPopup_Close();
 void fn_8020A7CC(void *,int,int,int);
 void clMnTimeSprTask_SetTimer(void *,int); void clMnLabel_Select(int);
 void fn_802043B8(void *,int); void clMnPedalSprTask_Close(void *); void clMnHandleTask_Close(void *); int MsgPopup_GetCurrent();
-char *fn_801FE404(); int Sci2Card_GetUnpackStatusCode(); unsigned char Sci2Card_GetReceiptTestFlag();
+char *clMnSetting_GetInstance(); int Sci2Card_GetUnpackStatusCode(); unsigned char Sci2Card_GetReceiptTestFlag();
 void MsgPopup_Open(int); void *fn_801FC1E0(int); unsigned char ServiceValue_Get();
 void *clMnTimeSprTask_Create(int,int); void *clMnPedalSprTask_Create(int,int,int); void *clMnHandleTask_Create(int,int); void *fn_801FB634(int);
 void ReleaseResource(int);
@@ -86,7 +86,7 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
         self->state = 1;
         return;
     }
-    mode = *(int *)(fn_801FE404() + 0x16C);
+    mode = *(int *)(clMnSetting_GetInstance() + 0x16C);
     {
         StepSeq *seq = (StepSeq *)self->seq.p;
         seq->Add(clMnTimeSprTask_Create(0, 8), 0);
@@ -127,7 +127,7 @@ void clMnCardT0::Advance() { clMnCardT0 *self = this;
     void *o = fn_801F4DC0(self->seq.p, 8);
     if (o) clMnTimeSprTask_SetTimer(fn_80271340(o, 0, &lbl_806D00D0, &lbl_806D00C8, 0), n);
     if (!p) {
-        p = (void *)*(int *)(fn_801FE404() + 0x16C);
+        p = (void *)*(int *)(clMnSetting_GetInstance() + 0x16C);
         if (self->result == 0) {
             if (Sci2Card_GetUnpackStatusCode() == 5) {
                 if ((int)p == 2) self->state = 8;

@@ -19,7 +19,7 @@ struct HudMode : GameModeBase {
         fn_801F98CC(); fn_8020F220();
         PlayerData_SetVariant(&g_playerData,g_characterId);
         SetKartVariantOnPlayer(&g_playerData,g_kartVariant);
-        fn_8024F43C(fn_8024F588());
+        RoundResult_UpdateShowResult(fn_8024F588());
         lbl_806D17F0=0; lbl_806D17F2=0; lbl_806D17F1=0;
         if(g_gameMode==0) mode=0; else if(g_gameMode==1) mode=1; else mode=2;
         int selected=mode;

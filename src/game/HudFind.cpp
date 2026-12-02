@@ -19,7 +19,7 @@ inline It End(FlowSceneList *list) { return It(list->entries.End()); }
 inline It Begin(FlowSceneList *list) { return It(list->entries.first); }
 }
 
-extern "C" bool fn_80254360(FlowSceneList *list, unsigned int id) {
+extern "C" bool FlowSceneList_Contains(FlowSceneList *list, unsigned int id) {
     for (It it = Begin(list); it != End(list); ++it) {
         if (id == (unsigned int)it.node->task->id) {
             return 1;
@@ -28,7 +28,7 @@ extern "C" bool fn_80254360(FlowSceneList *list, unsigned int id) {
     return 0;
 }
 
-extern "C" FlowTask *fn_80254330(FlowSceneList *list, unsigned int id) {
+extern "C" FlowTask *FlowSceneList_Find(FlowSceneList *list, unsigned int id) {
     for (It it = Begin(list); it != End(list); ++it) {
         if (id == (unsigned int)it.node->task->id) {
             return it.node->task;

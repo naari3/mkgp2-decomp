@@ -563,7 +563,7 @@ How it matches:
   but the page destructors never call it.
 - **Rodata.** The `.inc` objects from 0x80367518 on are the string pool:
   they are `#define`d literals now, and the RTTI names come from the
-  compiler. fn_8014F5E0's debug overlay uses its literals instead of the
+  compiler. clCSSceneAttract_DebugPrint's debug overlay uses its literals instead of the
   section base plus offsets.
 - `tools/extab_order.json` gains the extab entries of the dropped weak
   functions at its end.

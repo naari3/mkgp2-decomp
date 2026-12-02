@@ -2,7 +2,7 @@
  * Round result record @ 0x8024F43C..0x8024F618.
  *
  * A single RoundResult lives in the static buffer lbl_80679E00 (placement
- * through a class operator new); lbl_806D1AC8 points at it while alive.
+ * through a class operator new); g_roundResult points at it while alive.
  */
 
 #include "game/types/size_t.h"
@@ -60,7 +60,7 @@ struct RoundResult {
     static void operator delete(void *) { memset(lbl_80679E00, 0, 0x24); }
 };
 
-extern "C" RoundResult *lbl_806D1AC8;
+extern "C" RoundResult *g_roundResult;
 
 static inline bool ShouldShowResult() {
     PlayerData *pd = &g_playerData;
@@ -86,14 +86,14 @@ static inline bool ShouldShowResult() {
     return 0;
 }
 
-extern "C" void fn_8024F43C(RoundResult *r) {
+extern "C" void RoundResult_UpdateShowResult(RoundResult *r) {
     r->showResult = ShouldShowResult();
 }
 
-extern "C" void fn_8024F530(void) {
-    if (lbl_806D1AC8) {
-        delete lbl_806D1AC8;
-        lbl_806D1AC8 = 0;
+extern "C" void RoundResult_Destroy(void) {
+    if (g_roundResult) {
+        delete g_roundResult;
+        g_roundResult = 0;
     }
 }
 

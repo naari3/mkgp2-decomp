@@ -113,7 +113,7 @@ struct clCSSceneCourceAdj : clSceneInterface {
         lbl_806D15A8 = lbl_806D15A4 = 0.0f;
     }
 };
-extern "C" clCSSceneCourceAdj *fn_8015BE44() { return new clCSSceneCourceAdj; }
+extern "C" clCSSceneCourceAdj *clCSSceneCourceAdj_Create() { return new clCSSceneCourceAdj; }
 void clCSSceneCourceAdj::Destroy() { delete this; }
 extern "C" {
 

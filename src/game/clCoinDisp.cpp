@@ -127,11 +127,11 @@ clCoinDisp::~clCoinDisp() {
     }
 }
 
-extern "C" clCoinDisp *fn_80215DE4(int layer) {
+extern "C" clCoinDisp *clCoinDisp_Create(int layer) {
     return new clCoinDisp(layer);
 }
 
-extern "C" void fn_80215DB0(void) {
+extern "C" void clCoinDisp_Load(void) {
     PreloadResource(0xB74);
     PreloadResource(0xB73);
     PreloadResource(0xBD4);

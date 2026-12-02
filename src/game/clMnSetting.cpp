@@ -17,8 +17,8 @@ extern char *g_pInputState;
 }
 #include "game/types/clMnSetting.h"
 
-extern "C" clMnSetting *lbl_806D19D8;
-extern "C" int fn_801FE858(void) {
+extern "C" clMnSetting *g_mnSetting;
+extern "C" int MenuInput_GetDir(void) {
     char *p;
     p = SINGLETON_INSTANCE(g_pInputState);
     return *(int *)(p + 0x14);
@@ -74,16 +74,16 @@ void clMnCardInfo::IncCardCheckCount() {
 void clMnCardInfo::Reset() {}
 void clMnCardInfo::CopyName(void *dst) { wcsncpy(dst, x158, 5); }
 clMnSetting::~clMnSetting() { fn_80209FA4(); fn_801F9888(); DebugPrintf("clMnSetting _dt\n"); }
-extern "C" clMnSetting *fn_801FE404(void) {
-    if (lbl_806D19D8 == 0) {
-        lbl_806D19D8 = new clMnSetting;
+extern "C" clMnSetting *clMnSetting_GetInstance(void) {
+    if (g_mnSetting == 0) {
+        g_mnSetting = new clMnSetting;
     }
-    return lbl_806D19D8;
+    return g_mnSetting;
 }
 
-extern "C" void fn_801FE3BC(void) {
-    if (lbl_806D19D8) {
-        delete lbl_806D19D8;
-        lbl_806D19D8 = 0;
+extern "C" void clMnSetting_Destroy(void) {
+    if (g_mnSetting) {
+        delete g_mnSetting;
+        g_mnSetting = 0;
     }
 }

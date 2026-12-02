@@ -3,7 +3,7 @@
 #include "game/types/clResultType02.h"
 extern "C" {
 extern unsigned char lbl_806D17F1, lbl_806D17F2;
-HudChild *fn_8024C0F4();
+HudChild *clRsContinueBT_Create();
 }
 void clResultType02::Destroy() { delete this; }
 clResultType02::clResultType02() {
@@ -13,7 +13,7 @@ clResultType02::clResultType02() {
 clResultType02::~clResultType02() {}
 void clResultType02::Enter(unsigned int state) {
     if (!this->child) {
-        fn_8024F43C(fn_8024F588());
+        RoundResult_UpdateShowResult(fn_8024F588());
         switch (state) {
         case 0:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
@@ -25,10 +25,10 @@ void clResultType02::Enter(unsigned int state) {
         case 4:
             fn_8021A0DC(lbl_806D1A60);
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
-            this->child=fn_8024C0F4(); break;
+            this->child=clRsContinueBT_Create(); break;
         case 6:
             if (clStream_IsPlaying(1)) clStream_stop(1);
-            fn_8024F530(); this->child=(HudChild *)new HudSmall; break;
+            RoundResult_Destroy(); this->child=(HudChild *)new HudSmall; break;
         default: this->child=0; break;
         }
     }

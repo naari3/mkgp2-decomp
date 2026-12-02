@@ -71,7 +71,7 @@ void CardRegister_KickoffArm(void);
 int MsgPopup_GetCurrent(void);
 int CardErr_CheckRead(int code);
 int CardErr_CheckEject(int code);
-CardInfo *fn_801FE404(void);
+CardInfo *clMnSetting_GetInstance(void);
 void fn_801FE588(CardInfo *info);
 void fn_801FE584(CardInfo *info);
 void DebugPrintf(const char *fmt, ...);
@@ -82,7 +82,7 @@ void card_eject_init(void);
 void PlayerData_Reset(PlayerData *data, int arg);
 unsigned char card_eject_state_machine(void);
 unsigned char YesNo_GetPromptActive(void);
-int fn_801FE858(InputPlayer *input);
+int MenuInput_GetDir(InputPlayer *input);
 void YesNo_SetPromptActive(int arg);
 void fn_801FE390(void);
 }
@@ -112,7 +112,7 @@ void clMnCardT00::CleanCard() {
     int retry;
 
     if (MsgPopup_GetCurrent() == -1) {
-        this->active += fn_801FE858(input);
+        this->active += MenuInput_GetDir(input);
     }
     if (this->active < 0) {
         this->active = 0;
@@ -196,8 +196,8 @@ void clMnCardT00::PrintCard() {
         sel = -1;
         switch (CardErr_CheckRead(Sci2Card_GetPrintErrorCode())) {
         case 0:
-            fn_801FE588(fn_801FE404());
-            fn_801FE584(fn_801FE404());
+            fn_801FE588(clMnSetting_GetInstance());
+            fn_801FE584(clMnSetting_GetInstance());
             this->result = 6;
             DebugPrintf("card read ok *************\n");
             break;
@@ -227,13 +227,13 @@ void clMnCardT00::PrintCard() {
         if (sel == -1) {
             break;
         }
-        fn_801FE588(fn_801FE404());
+        fn_801FE588(clMnSetting_GetInstance());
         voice = voices[sel * 2];
-        if (fn_801FE404()->printCount >= 3) {
+        if (clMnSetting_GetInstance()->printCount >= 3) {
             voice = voices[sel * 2 + 1];
         }
         PlayerData_ResetForFlow();
-        fn_801FE584(fn_801FE404());
+        fn_801FE584(clMnSetting_GetInstance());
         MsgPopup_Open(voice);
         fn_8020A7CC(this->fader, 0, 0x78, 0x78);
         this->result = 2;
@@ -274,7 +274,7 @@ void clMnCardT00::PrintCard() {
         if (input->Pressed(lbl_806DA860) || FaderDone(this->fader)) {
             MsgPopup_Close();
             Sci2Card_ResetRetryAndStatus();
-            if (fn_801FE404()->printCount < 3 && this->timeout > 1) {
+            if (clMnSetting_GetInstance()->printCount < 3 && this->timeout > 1) {
                 this->result = 5;
             } else {
                 this->result = 6;

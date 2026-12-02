@@ -4,7 +4,7 @@
 #include "game/types/clResultType01.h"
 extern "C" {
 HudChild *fn_8021E0C0();
-HudChild *fn_8024C564();
+HudChild *clRsContinueTA_Create();
 void CalcEarnedCoins();
 }
 void clResultType01::Destroy() { delete this; }
@@ -18,7 +18,7 @@ clResultType01::clResultType01() {
 clResultType01::~clResultType01() {}
 void clResultType01::Enter(unsigned int state) {
     if (!this->child) {
-        fn_8024F43C(fn_8024F588());
+        RoundResult_UpdateShowResult(fn_8024F588());
         switch (state) {
         case 0:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
@@ -34,10 +34,10 @@ void clResultType01::Enter(unsigned int state) {
         case 4:
             fn_80219FF4(lbl_806D1A60);
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
-            this->child=fn_8024C564(); break;
+            this->child=clRsContinueTA_Create(); break;
         case 6:
             if (clStream_IsPlaying(1)) clStream_stop(1);
-            fn_8024F530(); this->child=(HudChild *)new HudSmall; break;
+            RoundResult_Destroy(); this->child=(HudChild *)new HudSmall; break;
         default: this->child=0; break;
         }
     }

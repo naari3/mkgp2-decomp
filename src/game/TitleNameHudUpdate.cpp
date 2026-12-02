@@ -106,13 +106,13 @@ clTitleDisp2::~clTitleDisp2() {
     }
 }
 
-extern "C" clTitleDisp2 *fn_80252D90(int layer) {
+extern "C" clTitleDisp2 *clTitleDisp2_Create(int layer) {
     return new clTitleDisp2(layer);
 }
 
 
-extern "C" void fn_80252D6C() { PreloadResource(3015); }
-extern "C" void fn_80252D48() { ReleaseResource(3015); }
+extern "C" void clTitleDisp2_Load() { PreloadResource(3015); }
+extern "C" void clTitleDisp2_Unload() { ReleaseResource(3015); }
 
 void clTitleDisp2::Update() {
     if (title < 0) {

@@ -14,14 +14,14 @@ void clCSResultChallenge_Load(void);
 void fn_80149CD8(void);
 void Preload__12clTimeupDispFv(void);
 void fn_80215708(void);
-void fn_80215DB0(void);
+void clCoinDisp_Load(void);
 void fn_80217E9C(void);
 void fn_8021819C(void);
 void fn_8022B9B0(void);
 void fn_80243958(void);
 void clStartNum_Load(void);
 void clStartGo_Load(void);
-void fn_80252D6C(void);
+void clTitleDisp2_Load(void);
 extern int g_cupId;
 extern int g_gameMode;
 extern const float lbl_806DC1DC;
@@ -78,9 +78,9 @@ HUDInitView::HUDInitView(int value) : owner(new HUDList)
         fn_80215708();
         Preload__12clTimeupDispFv();
         fn_8022B9B0();
-        fn_80252D6C();
+        clTitleDisp2_Load();
         fn_80243958();
-        fn_80215DB0();
+        clCoinDisp_Load();
     }
     if (g_gameMode == 2) {
         fn_80149CD8();

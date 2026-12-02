@@ -51,7 +51,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
             }
             break;
         case 2:
-            pd->variant = fn_801FE404()->chara;
+            pd->variant = clMnSetting_GetInstance()->chara;
             if (Sci2Card_GetUnpackStatusCode() == 1) {
                 state = 3;
             } else if (g_playerData.camera == 0) {
@@ -62,7 +62,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
             }
             break;
         case 3:
-            fn_801FE554(fn_801FE404(), pd);
+            fn_801FE554(clMnSetting_GetInstance(), pd);
             state = 5;
             card_force_backup_now();
             break;
@@ -160,8 +160,8 @@ clMnSystem01Single::clMnSystem01Single() : list(new SceneListImpl), fade(new Flo
         int chara;
         id = state;
         if (task == 0) {
-            mode = fn_801FE404()->mode;
-            chara = fn_801FE404()->chara;
+            mode = clMnSetting_GetInstance()->mode;
+            chara = clMnSetting_GetInstance()->chara;
             switch (id) {
             case 0:
             case 2:

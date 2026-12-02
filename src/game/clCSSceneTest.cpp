@@ -23,8 +23,8 @@ void operator delete(void *) throw();
 
 extern "C" {
 void fn_80121210(void);
-void fn_80252D6C(void);
-void fn_80252D48(void);
+void clTitleDisp2_Load(void);
+void clTitleDisp2_Unload(void);
 void PreviewModel_InitLists(void);
 void PreviewModel_FreeLists(void);
 void *FUN_8003b120(unsigned long);
@@ -177,7 +177,7 @@ struct TitlePreview {
     virtual void Update();
     virtual void Draw();
 };
-extern "C" TitlePreview *fn_80252D90(void *);
+extern "C" TitlePreview *clTitleDisp2_Create(void *);
 
 /* Sprite/sound id viewer (scene 3). */
 class clCSPartsSpriteTest : public clCTaskInterface {
@@ -231,10 +231,10 @@ public:
     clCSPartsTitleTest() {
         text = 0; cursor = 0; repeat = 0; character = 0; title = 0; variant = 0; preview = 0;
         fn_80121210();
-        fn_80252D6C();
+        clTitleDisp2_Load();
     }
     virtual void Finish() { delete this; }
-    virtual ~clCSPartsTitleTest() { fn_80252D48(); fn_80121210(); }
+    virtual ~clCSPartsTitleTest() { clTitleDisp2_Unload(); fn_80121210(); }
     virtual void Update() {
         if (InputMgr_GetPlayer(GetInputManager(), 0)->StickRight() > 0.7f) {
             if (repeat < 0) repeat = 0;
@@ -294,7 +294,7 @@ public:
             g_playerData.variant = character;
             g_playerData.title = title;
             g_playerData.titleParam = variant;
-            preview = fn_80252D90(text);
+            preview = clTitleDisp2_Create(text);
             if (!preview) return;
         }
         preview->Update();

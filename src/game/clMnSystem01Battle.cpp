@@ -63,7 +63,7 @@ void clMnSystem01Battle::OnTaskDone(int st) {
             }
             break;
         case 2:
-            pd->variant = fn_801FE404()->chara;
+            pd->variant = clMnSetting_GetInstance()->chara;
             if (Sci2Card_GetUnpackStatusCode() == 1) {
                 state = 3;
             } else {
@@ -71,7 +71,7 @@ void clMnSystem01Battle::OnTaskDone(int st) {
             }
             break;
         case 3:
-            fn_801FE554(fn_801FE404(), pd);
+            fn_801FE554(clMnSetting_GetInstance(), pd);
             state = 4;
             break;
         case 4:

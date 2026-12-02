@@ -40,7 +40,7 @@ void clMnCardRenew::Select() {
                 if(this->first) { this->first=0; this->timer=1201; }
             }
         } else {
-            fn_801FE348(); fn_801FE3BC(); CardCreditFlow_bss_806D1A90=0;
+            fn_801FE348(); clMnSetting_Destroy(); CardCreditFlow_bss_806D1A90=0;
             if((int)g_playerData.cardState==2) { PlayerData_ResetForFlow(); this->state=this->mode==1 ? 9 : 11; }
             else this->state=11;
             this->subState=0; this->timer=-1; fn_8023CFC8(this->mark);
@@ -52,7 +52,7 @@ void clMnCardRenew::Select() {
     fn_801FE27C(this->timer);
     if(oldCursor!=this->cursor) fn_801FE390();
     if(this->timer<=0 && this->state==5) {
-        PlayerData_ResetForFlow(); fn_801FE3BC();
+        PlayerData_ResetForFlow(); clMnSetting_Destroy();
         if(this->cursor==0) { this->fader.p->Set(0,15,15); this->state=7; this->subState=0; }
         else {
             fn_801FE348();
@@ -168,7 +168,7 @@ void clMnCardRenew::Update() {
             this->fader.p->Step();
             if(this->delay!=0) --this->delay;
             else if(this->fader.p->Done() || pressed) {
-                fn_801D919C(this->text); PlayerData_ResetForFlow(); fn_801FE3BC();
+                fn_801D919C(this->text); PlayerData_ResetForFlow(); clMnSetting_Destroy();
                 CardCreditFlow_bss_806D1A90=0; this->state=9; this->subState=0;
             }
         } break;

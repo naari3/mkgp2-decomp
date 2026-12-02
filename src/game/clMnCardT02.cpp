@@ -38,15 +38,15 @@ void card_eject_init();
 unsigned char card_eject_state_machine();
 void PlayerData_Reset(void *, int);
 unsigned char YesNo_GetPromptActive();
-int fn_801FE858(CardInput *);
+int MenuInput_GetDir(CardInput *);
 void YesNo_SetChoice(int);
 int CreditMgr_GetPlayState(int);
 int CreditMgr_GetCreditCount(int);
 unsigned char CreditMgr_TryConfirmPlay(int);
 void fn_801FE348();
 void fn_801FE390();
-void fn_801FE3BC();
-void fn_801FE404();
+void clMnSetting_Destroy();
+void clMnSetting_GetInstance();
 void fn_801FE27C(int);
 void PlayerData_ResetForFlow();
 void YesNo_SetPromptActive(int);
@@ -86,7 +86,7 @@ void clMnCardT02::Select() {
     CardInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
     unsigned char promptActive = YesNo_GetPromptActive();
     int previous = this->cursor;
-    this->cursor += fn_801FE858(input);
+    this->cursor += MenuInput_GetDir(input);
     int selected = this->cursor;
     if (selected < 0) this->cursor = 0;
     if (selected > 1) this->cursor = 1;
@@ -117,8 +117,8 @@ void clMnCardT02::Select() {
         } else {
             fn_801FE348();
             PlayerData_ResetForFlow();
-            fn_801FE3BC();
-            fn_801FE404();
+            clMnSetting_Destroy();
+            clMnSetting_GetInstance();
             lbl_806D19C0 = 0;
             this->state = 8;
             this->subState = 0;
@@ -129,8 +129,8 @@ void clMnCardT02::Select() {
     if (previous != this->cursor) fn_801FE390();
     if (this->timer <= 0) {
         PlayerData_ResetForFlow();
-        fn_801FE3BC();
-        fn_801FE404();
+        clMnSetting_Destroy();
+        clMnSetting_GetInstance();
         if (this->cursor == 0) {
             fn_8020A7CC(this->fader.p, 0, 15, 15);
             this->state = 7;
@@ -305,8 +305,8 @@ void clMnCardT02::Update() {
         else if (this->fader.p->b >= this->fader.p->a || input->Pressed(lbl_806DA860)) {
             MsgPopup_Close();
             PlayerData_ResetForFlow();
-            fn_801FE3BC();
-            fn_801FE404();
+            clMnSetting_Destroy();
+            clMnSetting_GetInstance();
             lbl_806D19C0 = 0;
             this->state = 8;
             this->subState = 0;

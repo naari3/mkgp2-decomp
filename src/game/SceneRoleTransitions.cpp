@@ -100,7 +100,7 @@ void clRsContinue::Draw() {
 
 clRsContinueGP::~clRsContinueGP() {}
 
-extern "C" clRsContinueGP *fn_8024CA18() { return new clRsContinueGP; }
+extern "C" clRsContinueGP *clRsContinueGP_Create() { return new clRsContinueGP; }
 
 void clRsContinueGP::Destroy() { delete this; }
 
@@ -150,7 +150,7 @@ void clRsContinueGP::Finish(int route) {
 
 clRsContinueTA::~clRsContinueTA() {}
 
-extern "C" clRsContinueTA *fn_8024C564() { return new clRsContinueTA; }
+extern "C" clRsContinueTA *clRsContinueTA_Create() { return new clRsContinueTA; }
 
 void clRsContinueTA::Destroy() { delete this; }
 
@@ -194,7 +194,7 @@ void clRsContinueTA::Finish(int route) {
 
 clRsContinueBT::~clRsContinueBT() {}
 
-extern "C" clRsContinueBT *fn_8024C0F4() { return new clRsContinueBT; }
+extern "C" clRsContinueBT *clRsContinueBT_Create() { return new clRsContinueBT; }
 
 void clRsContinueBT::Destroy() { delete this; }
 

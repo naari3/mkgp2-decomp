@@ -15,7 +15,7 @@ clResultType00::~clResultType00() {}
 void clResultType00::Enter(unsigned int state) {
     clResultType00 *self=this;
     if (!self->child) {
-        fn_8024F43C(fn_8024F588());
+        RoundResult_UpdateShowResult(fn_8024F588());
         switch (state) {
         case 0:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
@@ -31,11 +31,11 @@ void clResultType00::Enter(unsigned int state) {
             self->child=fn_802253B0(); break;
         case 4:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
-            fn_80219FF4(lbl_806D1A60); self->child=fn_8024CA18(); break;
+            fn_80219FF4(lbl_806D1A60); self->child=clRsContinueGP_Create(); break;
         case 5: self->child=fn_8015CB5C(fn_8024F588()->index); break;
         case 6:
             if (clStream_IsPlaying(1)) clStream_stop(1);
-            fn_8024F530(); self->child=(HudChild *)new HudSmall; break;
+            RoundResult_Destroy(); self->child=(HudChild *)new HudSmall; break;
         default: self->child=0; break;
         }
     }

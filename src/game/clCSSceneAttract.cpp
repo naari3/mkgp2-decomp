@@ -1141,8 +1141,8 @@ struct RaceScene {
 };
 
 void *clCSPartsSales_Create(int a);
-void fn_8014F5E0(void);
-void *fn_8014F6A4(void);
+void clCSSceneAttract_DebugPrint(void);
+void *clCSSceneAttract_Create(void);
 extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode);
 void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 struct ObjListSetFull;
@@ -2742,8 +2742,8 @@ extern "C" void *SceneCache_AcquireModel(void *p0, int p1);
 extern "C" void *SceneCache_AcquireACamera(void *p0, int p1);
 extern "C" List *fn_8014E04C(List *self, short flag);
 extern "C" void *clCSPartsSales_Create(int a);
-extern "C" void fn_8014F5E0(void);
-extern "C" void *fn_8014F6A4(void);
+extern "C" void clCSSceneAttract_DebugPrint(void);
+extern "C" void *clCSSceneAttract_Create(void);
 extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode);
 extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg);
 extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
@@ -2760,8 +2760,8 @@ extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag)
 extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg);
 extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode);
-extern "C" void *fn_8014F6A4(void);
-extern "C" void fn_8014F5E0(void);
+extern "C" void *clCSSceneAttract_Create(void);
+extern "C" void clCSSceneAttract_DebugPrint(void);
 extern "C" void *clCSPartsSales_Create(int a);
 extern "C" List *fn_8014E04C(List *self, short flag);
 extern "C" void *SceneCache_AcquireACamera(void *p0, int p1);
@@ -2782,8 +2782,8 @@ inline void clCSSceneAttract::clTaskInterface::Release() {}
 extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg);
 extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode);
-extern "C" void *fn_8014F6A4(void);
-extern "C" void fn_8014F5E0(void);
+extern "C" void *clCSSceneAttract_Create(void);
+extern "C" void clCSSceneAttract_DebugPrint(void);
 extern "C" void *clCSPartsSales_Create(int a);
 extern "C" List *fn_8014E04C(List *self, short flag);
 extern "C" void *SceneCache_AcquireACamera(void *p0, int p1);
@@ -5201,12 +5201,12 @@ unsigned char clCSPartsNamcam2::IsDone() {
 }
 #pragma use_lmw_stmw off
 #pragma auto_inline on
-extern "C" void *fn_8014F6A4(void) {
+extern "C" void *clCSSceneAttract_Create(void) {
     return new clCSSceneAttract;
 }
 #pragma use_lmw_stmw off
 #pragma auto_inline on
-extern "C" void fn_8014F5E0(void) {
+extern "C" void clCSSceneAttract_DebugPrint(void) {
     if (clCSSceneAttract_bss_806D1580 != 0) {
         OverlayText(1, 1, 2, lbl_80367628, clCSSceneAttract_bss_806D1580->f14);
         OverlayText(1, 1, 3, lbl_80367638, clCSSceneAttract_bss_806D1580->fC);

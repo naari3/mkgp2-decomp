@@ -43,7 +43,7 @@ FlowTask *clMnBackTask_Create(int arg);
 void fn_802043B8(FlowSceneList *list, int id);
 int fn_8020A788(FlowFaderI *t);
 void fn_8020A7CC(FlowFaderI *t, int from, int to, short dur);
-FlowMgrInfo *fn_801FE404(void);
+FlowMgrInfo *clMnSetting_GetInstance(void);
 void fn_801FE554(FlowMgrInfo *mgr, PlayerData *pd);
 SceneBase *fn_801FA024(void);
 SceneBase *clEzNamCam2_Create(int chara, int arg);
@@ -93,8 +93,8 @@ struct BattleMenu : SceneBase {
         int mode;
         int id = state;
         if (task == 0) {
-            mode = fn_801FE404()->mode;
-            chara = fn_801FE404()->chara;
+            mode = clMnSetting_GetInstance()->mode;
+            chara = clMnSetting_GetInstance()->chara;
             DebugPrintf(lbl_803C3544, id, mode, chara);
             switch (id) {
             case 0:

@@ -24,7 +24,7 @@ struct OverlayC {
 
 extern "C" {
 extern int g_gameMode;
-unsigned char fn_80254360(FlowSceneList *list, int id);
+unsigned char FlowSceneList_Contains(FlowSceneList *list, int id);
 void fn_8020EDB4(FlowSceneList *list, void *task, int mode);
 void *fn_8020E3D0(int layer, int id);
 void clStartNum_Unload(void);
@@ -34,18 +34,18 @@ void Unload__12clTimeupDispFv(void);
 }
 
 extern "C" void fn_80253BE4(HudManager *self) {
-    if (!fn_80254360(self->list.p, 0x13)) {
+    if (!FlowSceneList_Contains(self->list.p, 0x13)) {
         FlowSceneList *list = self->list.p;
         fn_8020EDB4(list, fn_8020E3D0(4, 0x13), 0);
     }
 }
 
 extern "C" bool fn_80253C40(const HudManager *self) {
-    return !fn_80254360(self->list.p, 0x10);
+    return !FlowSceneList_Contains(self->list.p, 0x10);
 }
 
 extern "C" void fn_80253C74(HudManager *self, int a, int unused, int b) {
-    if (!fn_80254360(self->list.p, 0x10)) {
+    if (!FlowSceneList_Contains(self->list.p, 0x10)) {
         FlowSceneList *list = self->list.p;
         fn_8020EDB4(list, new OverlayA(5, a, b, 0x10), 0);
         self->style = 2;
@@ -54,7 +54,7 @@ extern "C" void fn_80253C74(HudManager *self, int a, int unused, int b) {
 }
 
 extern "C" void fn_80253D00(HudManager *self) {
-    if (!fn_80254360(self->list.p, 0x10)) {
+    if (!FlowSceneList_Contains(self->list.p, 0x10)) {
         if (g_gameMode != 2) {
             clStartNum_Unload();
             clStartGo_Unload();
