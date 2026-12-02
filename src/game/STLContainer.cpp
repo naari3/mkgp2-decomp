@@ -64,6 +64,23 @@ void RefCountedStringUser(const char *s)
     delete p;
 }
 
+RefCountedCString::~RefCountedCString()
+{
+    if (count && --*count == 0) {
+        MemoryManager_Free(value);
+        operator delete(count);
+    }
+}
+RefCountedCString::RefCountedCString(void *p) : value(p), count(0)
+{
+    try {
+        if (value) count = new unsigned int(1);
+    } catch (...) {
+        MemoryManager_Free(value);
+        throw;
+    }
+}
+
 extern "C" void STLContainer_HeaderInit(STLTree *, const STLPolicy *, const STLCompare *);
 inline STLTree::STLTree()
 {
@@ -137,19 +154,3 @@ void STLTree::dispose(STLNode *node)
 }
 extern "C" void *STLContainer_GetAllocatorSlot(STLTree *tree) { return &tree->root; }
 extern "C" void *Stub_NoOp_38dd0(STLTree *tree) { return tree; }
-RefCountedCString::~RefCountedCString()
-{
-    if (count && --*count == 0) {
-        MemoryManager_Free(value);
-        operator delete(count);
-    }
-}
-RefCountedCString::RefCountedCString(void *p) : value(p), count(0)
-{
-    try {
-        if (value) count = new unsigned int(1);
-    } catch (...) {
-        MemoryManager_Free(value);
-        throw;
-    }
-}
