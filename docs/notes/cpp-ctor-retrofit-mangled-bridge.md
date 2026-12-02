@@ -273,7 +273,7 @@ c3 unlock: FadeLogo safe cuts are E3D0/E4C4 and F02C/F080/F18C/F220; DTK accepts
 ## c3_u18_carobject_20261105
 Source: Codex worker c3_u18_carobject_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 24 fn / 6588 B.
 
-TitleSelect fn_800AC9AC at 800AC9AC is semantically counter > 180 ? -1 : -2 after increment; the old counter < 180 ternary looked like a mere five-row register residual (97.5%). SelectBase + inline derived constructors with real new expressions preserve exact text and naturally generate DELETEPOINTER and DESTROYBASE. Explicit original vtable stores avoid emitting extra RTTI. EH order stage factory, character factory, character dtor/tick/draw, stage dtor/debug, title dtor/debug gives text/extab/extabindex all 100%.
+TitleSelect Update__7clTitleFv at 800AC9AC is semantically counter > 180 ? -1 : -2 after increment; the old counter < 180 ternary looked like a mere five-row register residual (97.5%). SelectBase + inline derived constructors with real new expressions preserve exact text and naturally generate DELETEPOINTER and DESTROYBASE. Explicit original vtable stores avoid emitting extra RTTI. EH order stage factory, character factory, character dtor/tick/draw, stage dtor/debug, title dtor/debug gives text/extab/extabindex all 100%.
 
 ## c3_u8_resultscene_20261105
 Source: Codex worker c3_u8_resultscene_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
