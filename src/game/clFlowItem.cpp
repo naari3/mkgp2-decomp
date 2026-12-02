@@ -245,17 +245,10 @@ static inline int RecordRefill(ItemSelectState *self, void *playerData,
                               const RefillChoice *choice, int &row, int &item) {
     int column = choice->column;
     row = choice->row;
-    char *base = reinterpret_cast<char *>(self);
-    const size_t recordSize = 3 * sizeof(int);
-    *reinterpret_cast<int *>(base + offsetof(ItemSelectState, row0)
-        + self->field14c * recordSize) = column;
-    *reinterpret_cast<int *>(base + offsetof(ItemSelectState, col0)
-        + self->field14c * recordSize) = row;
-    *reinterpret_cast<int *>(base + offsetof(ItemSelectState, selectedItemId0)
-        + self->field14c * recordSize) = RefillItem(column, row);
-    int unlocked = PlayerData_ResolveUnlockedIdByIndex(playerData,
-        *reinterpret_cast<int *>(base + offsetof(ItemSelectState, selectedItemId0)
-            + self->field14c * recordSize));
+    self->slots[self->field14c].row = column;
+    self->slots[self->field14c].col = row;
+    self->slots[self->field14c].item = RefillItem(column, row);
+    int unlocked = PlayerData_ResolveUnlockedIdByIndex(playerData, self->slots[self->field14c].item);
     item = Item_GetDescriptorField0(unlocked, 0);
     return column;
 }
@@ -295,11 +288,6 @@ static inline void ApplyFade(ItemSelectState *self, float fade) {
     color = (color & ~0xffU) | (alpha & 0xff);
     *(unsigned int *)(self->auxBuffer->data + 0x20) = color;
 }
-/* fakematch (permuter-style, manual): the target reloads selectedItemId0 for the
-   first Resolve call, which a read through a pointer to the {row,col,id} slots gives.
-   Natural code was probably:
-     g_playerData.selected[0]=selectedItemId0; ... selected[2]=selectedItemId2; */
-static inline void setSel(PlayerData *p,const int *a){p->selected[0]=a[0];p->selected[1]=a[3];p->selected[2]=a[6];}
 static inline int characterId() {
  int id=g_characterId; if(id<0) id=0; if(id>=13) id=0; return id;
 }
@@ -875,7 +863,7 @@ ItemSelectState::ItemSelectState() {
  for(int i=0;i<9;i++)groups[i]=0;
  for(int i=0;i<66;i++)itemSprites[i]=-1;
  for(int i=0;i<5;i++)sprites[i]=-1;
- selectedItemId0=-1;selectedItemId1=-1;selectedItemId2=-1;
+ slots[0].item=-1;slots[1].item=-1;slots[2].item=-1;
  PreloadResource(0x17bb);PreloadResource(0x1d23);PreloadResource(0x17ed);PreloadResource(0x1e3d);
  ResCtrl res;
  res.resId=0x17bb;res.flag=1;res.x=lbl_806DB88C;res.y=lbl_806DB890;res.z=lbl_806DB8CC;
@@ -923,12 +911,18 @@ ItemSelectState::ItemSelectState() {
  iconArray=new IconPack;}
 }
 
+/* The slots are read through the pointer, so the first item is loaded again
+ * for the first ResolveUnlockedIdByIndex call, as in the target. */
+static inline void StoreSelection(PlayerData *p, const ItemSelectState::Slot *s) {
+    for (int i = 0; i < 3; i++) p->selected[i] = s[i].item;
+}
+
 ItemSelectState::~ItemSelectState() {
     PlayerData *player=(PlayerData *)g_playerData;
-    setSel((PlayerData *)g_playerData,&selectedItemId0);
-    lbl_806D1264[0]=PlayerData_ResolveUnlockedIdByIndex(g_playerData,selectedItemId0);
-    lbl_806D1264[1]=PlayerData_ResolveUnlockedIdByIndex(g_playerData,selectedItemId1);
-    lbl_806D1264[2]=PlayerData_ResolveUnlockedIdByIndex(g_playerData,selectedItemId2);
+    StoreSelection(player, slots);
+    lbl_806D1264[0]=PlayerData_ResolveUnlockedIdByIndex(g_playerData,slots[0].item);
+    lbl_806D1264[1]=PlayerData_ResolveUnlockedIdByIndex(g_playerData,slots[1].item);
+    lbl_806D1264[2]=PlayerData_ResolveUnlockedIdByIndex(g_playerData,slots[2].item);
     if(iconArray) {delete iconArray;iconArray=0;}
     if(auxBuffer) {delete auxBuffer;auxBuffer=0;}
     for(int i=0;i<9;i++) if(groups[i]) {SpriteAnimHandle_Destroy(groups[i],1);groups[i]=0;}
@@ -1322,9 +1316,9 @@ int clFlowItem::Update() {
                 this->subState = 4;
                 this->frameCounter = 0;
                 SpriteHandle_SetActiveFlag(this->hudSpr[3], 1);
-                this->itemSelection->selectedItemId0 = this->itemGrid->itemIndices[0];
-                this->itemSelection->selectedItemId1 = this->itemGrid->itemIndices[1];
-                this->itemSelection->selectedItemId2 = this->itemGrid->itemIndices[2];
+                this->itemSelection->slots[0].item = this->itemGrid->itemIndices[0];
+                this->itemSelection->slots[1].item = this->itemGrid->itemIndices[1];
+                this->itemSelection->slots[2].item = this->itemGrid->itemIndices[2];
             }
             if (this->itemGrid) {
                 delete this->itemGrid;
