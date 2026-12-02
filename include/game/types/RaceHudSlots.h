@@ -8,6 +8,8 @@ typedef struct RaceHudSlots {
     char pad_00[0x1C];
     unsigned int lapDisp;   /* 0x1C: LapDisp, HUD_SetTotalLaps */
     unsigned int rankDisp;  /* 0x20: RnkDisp, HUD_SetRacePosition */
+    char pad_24[0x6C - 0x24];
+    int currentLap;         /* 0x6C: HUD_SetCurrentLap */
 } RaceHudSlots;
 
 #endif /* GAME_TYPES_RACEHUDSLOTS_H */

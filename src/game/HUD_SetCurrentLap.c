@@ -13,16 +13,18 @@
  * auto-generates them -- same pattern as LapDisp_SetTotalLaps.
  */
 
+#include "game/types/RaceHudSlots.h"
+
 extern int fn_80271340(int obj, int offset, void *srcType, void *dstType, short throw_on_fail);
 extern void LapDisp_SetCurrentLap(int lapDisp, int currentLap);
 extern void *s_clLapDisp;
 extern void *s_clCDispInterface;
 
 #pragma exceptions on
-void HUD_SetCurrentLap(int hud, int currentLap) {
+void HUD_SetCurrentLap(RaceHudSlots *hud, int currentLap) {
     unsigned int disp;
-    *(int *)(hud + 0x6c) = currentLap;
-    disp = *(unsigned int *)(hud + 0x1c);
+    hud->currentLap = currentLap;
+    disp = hud->lapDisp;
     if (disp != 0) {
         disp = fn_80271340((int)disp, 0, &s_clLapDisp, &s_clCDispInterface, 0);
         LapDisp_SetCurrentLap((int)disp, currentLap);
