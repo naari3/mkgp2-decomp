@@ -103,42 +103,19 @@ extern "C" int ShadowAreaMgr_Destroy(void)
     return 1;
 }
 
-/* fakematch (register allocation): Separate point and normal cursors reproduce the unrolled plane loop.
- * natural: subtract the edge point from p and test the dot product with the edge normal. */
-static inline const unsigned char *ShadowEntryBase(const ShadowAreaMgr *mgr, int index)
-{
-    return reinterpret_cast<const unsigned char *>(mgr)
-           + index * static_cast<int>(sizeof(ShadowAreaEntry));
-}
-
-static inline const Vec3f &ShadowEdgePoint(const unsigned char *base)
-{
-    return *reinterpret_cast<const Vec3f *>(base + offsetof(ShadowAreaMgr, entries)
-                                            + offsetof(ShadowAreaEntry, edges));
-}
-
-static inline u8 ShadowAreaEntry_Contains(const ShadowAreaMgr *mgr, int index,
-                                          const ShadowAreaEntry *entry, const Vec3f &p)
+static inline u8 ShadowAreaEntry_Contains(const ShadowAreaEntry *entry, const Vec3f &p)
 {
     if (!entry->valid) {
         return FALSE;
     }
-
-    const unsigned char *normals = reinterpret_cast<const unsigned char *>(entry);
-    const unsigned char *points = ShadowEntryBase(mgr, index);
-    const Vec3f *normal;
     for (int i = 0; i < 6; i++) {
         Vec3f d;
-        normal = reinterpret_cast<const Vec3f *>(normals + offsetof(ShadowAreaEntry, edges)
-                                                 + offsetof(ShadowAreaEdge, normal));
-        d.x = p.x - ShadowEdgePoint(points).x;
-        d.y = p.y - ShadowEdgePoint(points).y;
-        d.z = p.z - ShadowEdgePoint(points).z;
-        if (d.Dot(*normal) < 0.0f) {
+        d.x = p.x - entry->edges[i].point.x;
+        d.y = p.y - entry->edges[i].point.y;
+        d.z = p.z - entry->edges[i].point.z;
+        if (d.Dot(entry->edges[i].normal) < 0.0f) {
             return FALSE;
         }
-        points += sizeof(ShadowAreaEdge);
-        normals += sizeof(ShadowAreaEdge);
     }
     return TRUE;
 }
@@ -149,8 +126,7 @@ extern "C" int ShadowAreaMgr_QueryPoint(const ShadowAreaMgr *self, float x, floa
     int i = self->count;
     while (i > 0) {
         i--;
-        if (ShadowAreaEntry_Contains(self, i, reinterpret_cast<const ShadowAreaEntry *>(
-                ShadowEntryBase(self, i) + offsetof(ShadowAreaMgr, entries)), p) == TRUE) {
+        if (ShadowAreaEntry_Contains(&self->entries[i], p) == TRUE) {
             return 1;
         }
     }
