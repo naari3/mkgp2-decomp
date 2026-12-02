@@ -10038,7 +10038,6 @@
   "src/game/HudFlow.cpp": {
     "__RTTI__17clResultInterface": "data_804EEAE0_data_806D0890",
     "__RTTI__16clSceneInterface": "lbl_806D0888",
-    "__ct__8HudSmallFv": "__ct__10clGameOverFv",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@89": "lbl_803EF860",
@@ -10375,7 +10374,6 @@
     "@129": "@eti_8002B3AC",
     "@134": "@etb_8001DB48",
     "@135": "@eti_8002B3B8",
-    "__ct__8HudSmallFv": "__ct__10clGameOverFv",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -10383,7 +10381,6 @@
     "__ct__7HudRootFv": "__ct__17clResultInterfaceFv",
     "__dt__7HudRootFv": "__dt__17clResultInterfaceFv",
     "__ct__12HudAlternateFv": "__ct__14clResultType02Fv",
-    "__ct__8HudSmallFv": "__ct__10clGameOverFv",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__16clSceneInterface": "lbl_806D08B8",

@@ -35,7 +35,7 @@ void clResultType00::Enter(unsigned int state) {
         case 5: self->child=clCSSceneEnding_Create(RoundResult_GetInstance()->index); break;
         case 6:
             if (clStream_IsPlaying(1)) clStream_stop(1);
-            RoundResult_Destroy(); self->child=(HudChild *)new HudSmall; break;
+            RoundResult_Destroy(); self->child=(HudChild *)new clGameOver; break;
         default: self->child=0; break;
         }
     }

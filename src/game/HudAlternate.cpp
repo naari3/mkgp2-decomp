@@ -28,7 +28,7 @@ void clResultType02::Enter(unsigned int state) {
             this->child=clRsContinueBT_Create(); break;
         case 6:
             if (clStream_IsPlaying(1)) clStream_stop(1);
-            RoundResult_Destroy(); this->child=(HudChild *)new HudSmall; break;
+            RoundResult_Destroy(); this->child=(HudChild *)new clGameOver; break;
         default: this->child=0; break;
         }
     }

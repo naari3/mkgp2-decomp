@@ -13,7 +13,7 @@ struct HudEnterView {
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void Enter(int);
 };
 struct HudConfig { unsigned char mode; char pad1[11]; unsigned char flag; char padD[3]; int index; };
-struct HudSmall { char opaque[0x18]; HudSmall(); };
+#include "game/types/clGameOver.h"
 extern "C" {
 extern void *__vt__14clResultType00[];
 extern int g_cupId, g_roundIndex;
