@@ -4933,6 +4933,15 @@ float TaMode_GetDemoCameraBookend_data_8040DE94[204] = {
  * each part keeps its own local views of the pool behind #define/#undef
  * renames (tools/extab_user_renames.json maps X_pN back to X). */
 
+#include "game/types/RankEntry.h"
+#include "game/types/RankSlot.h"
+
+/* The result RaceResult_StoreLatest keeps, next to the best-five tables. */
+typedef struct LatestResult {
+    RankEntry entry;
+    int pad10;
+} LatestResult;
+
 /* .bss pool, in address order. Defined in C++ mode: C orders pooled .bss by
  * first use, C++ by definition. */
 typedef struct RaceKartSlot {
@@ -4951,13 +4960,13 @@ extern "C" {
 RaceKartSlot SetCourseParams_bss_805AC600[8];
 unsigned char KartDriverArray_StaticCtor_bss_805AC6C0[0xC];     /* global-object registration node */
 unsigned char SetCourseParams_bss_805AC6CC[0x5E00];  /* driver array */
-unsigned char SetCourseParams_bss_805B24CC[0xA0];    /* rank rows [2][5], 0x10 each */
-unsigned char RaceResult_StoreLatest_bss_805B256C[0x14];    /* latest result */
+RankEntry SetCourseParams_bss_805B24CC[2][5];          /* best five per round length */
+volatile LatestResult RaceResult_StoreLatest_bss_805B256C;
 unsigned char SetCourseParams_bss_805B2580[0x20000]; /* four 0x8000 banks */
 unsigned char g_playerData[0x1DC];
 unsigned char SetCourseParams_bss_805D275C[0x1DC];
 unsigned char RaceSlot_ResetAll_bss_805D2938[0x10];    /* per-slot counters (written 8 wide) */
-unsigned char SetCourseParams_bss_805D2948[0x160];   /* 8 rank slots, 0x2C each */
+RankSlot SetCourseParams_bss_805D2948[8];
 }
 #pragma cplusplus off
 C_REGION_BEGIN
@@ -5007,7 +5016,6 @@ __declspec(section ".ctors") static void (*const s_KartDriverArray_StaticCtor_ct
 #undef SetCourseParams_bss_805AC6CC
 #pragma cplusplus off
 /* ==== RaceContext_EnsureSingleton.c ==== */
-#pragma use_lmw_stmw off
 #include "game/singleton.h"
 /* Lazily created race context singleton. */
 C_REGION_END
@@ -5221,7 +5229,6 @@ C_REGION_BEGIN
 #define PCBComm_Process PCBComm_Process_p10
 #define SpriteHandlePool_GC SpriteHandlePool_GC_p10
 #define Timer_Decrement Timer_Decrement_p10
-#pragma use_lmw_stmw off
 /*
  * ProcessSystemTick @ 0x8009D5F8 (size 0x40).
  *
@@ -5260,95 +5267,10 @@ void ProcessSystemTick(void) {
 #pragma cplusplus off
 
 /* ==== RaceFlow_ResetState_FullColdInit.c ==== */
-#define KartSlot KartSlot_p9
-#define RaceEntries_Reset RaceEntries_Reset_p9
-#define RaceEntry RaceEntry_p9
-#define RaceEntry_Init RaceEntry_Init_p9
-#define RankRow RankRow_p9
-#define fn_8018CC64 fn_8018CC64_p9
-#define fn_801D7610 fn_801D7610_p9
-#define g_ccClass g_ccClass_p9
-#define g_consecutiveWinsTier g_consecutiveWinsTier_p9
-#define g_courseVariantIdx g_courseVariantIdx_p9
-#define g_cupId g_cupId_p9
-#define g_currentSceneState g_currentSceneState_p9
-#define g_finalLapCoinJumpEnabled g_finalLapCoinJumpEnabled_p9
-#define g_isCommHost g_isCommHost_p9
-#define g_isPcbHost g_isPcbHost_p9
-#define g_localPcbRole g_localPcbRole_p9
-#define g_longRoundFlag g_longRoundFlag_p9
-#define g_namCamFlag g_namCamFlag_p9
-#define g_nonFirstFinishFlag g_nonFirstFinishFlag_p9
-#define g_raceStarted g_raceStarted_p9
-#define g_reverseRoundFlag g_reverseRoundFlag_p9
-#define SetCourseParams_data_806CF10C lbl_806CF10C_p9
-#define SetCourseParams_bss_806D1258 lbl_806D1258_p9
-#define SetCourseParams_bss_806D1280 lbl_806D1280_p9
-#define lbl_806D12AD lbl_806D12AD_p9
-#define lbl_806D12AE lbl_806D12AE_p9
-#define lbl_806D12AF lbl_806D12AF_p9
-#define lbl_806D12B0 lbl_806D12B0_p9
-#define lbl_806D12C0 lbl_806D12C0_p9
-#define SetCourseParams_bss_806D12D8 lbl_806D12D8_p9
-#define lbl_806D12E4 lbl_806D12E4_p9
-#define lbl_806D4790 lbl_806D4790_p9
-#define lbl_806D4798 lbl_806D4798_p9
-#define memset memset_p9
-#define SetCourseParams_bss_805AC600 ((KartSlot *)SetCourseParams_bss_805AC600)
-#define SetCourseParams_bss_805D2948 ((RaceEntry *)SetCourseParams_bss_805D2948)
-#define RaceSlot_ResetAll_bss_805D2938 ((int *)RaceSlot_ResetAll_bss_805D2938)
-#define SetCourseParams_bss_805B24CC ((RankRow *)SetCourseParams_bss_805B24CC)
-#define RaceResult_StoreLatest_bss_805B256C (*(volatile RankRow *)RaceResult_StoreLatest_bss_805B256C)
-#define g_playerData ((unsigned char *)g_playerData)
-#pragma use_lmw_stmw off
 /* RaceFlow_ResetState_FullColdInit (0x8009D07C): cold reset of the race
- * flow state. Clears player data, eight race entries, kart slots and flow
- * flags; on the first call it also resets the ranking table.
- *
- * These objects share the .bss pool defined in SetCourseParams.c. Keep a
- * byte-addressed view because the eight score stores at pool+0x26338
- * extend into the first race entry at pool+0x26348. A four-element score
- * member indexed eight times would exceed that member's bounds.
- *
- */
-
-typedef struct KartSlot {
-    int character;      /* 0x00 */
-    int variant;        /* 0x04 */
-    int active;         /* 0x08 */
-    int pad0C;
-    int score;          /* 0x10 */
-    unsigned char colorA;  /* 0x14 */
-    unsigned char colorB;  /* 0x15 */
-    unsigned char colorC;  /* 0x16 */
-    unsigned char pad17;
-} KartSlot;
-
-typedef struct RankRow {
-    int id;
-    int group;
-    float time;
-    float best;
-} RankRow;
-
-typedef struct RaceEntry {
-    unsigned char used;    /* 0x00 */
-    unsigned char pad01;
-    short count;           /* 0x02 */
-    unsigned char pad04[0xC];
-    int kart;              /* 0x10 */
-    int driver;            /* 0x14 */
-    unsigned char flagA;   /* 0x18 */
-    unsigned char flagB;   /* 0x19 */
-    unsigned char pad1A[2];
-    int lap;               /* 0x1C */
-    float time;            /* 0x20 */
-    float lapTime;         /* 0x24 */
-    unsigned char alive;   /* 0x28 */
-    unsigned char pad29[3];
-} RaceEntry;
-
-/* The score view extends into the race-entry storage. */
+ * flow state. Clears player data, the eight rank slots and the flow flags,
+ * then applies the default course (SetDefaultCourseParameters), which on the
+ * first call also resets the ranking table. */
 
 extern const float lbl_806D4790; /* 0.0 */
 extern const float lbl_806D4798; /* 1000.0 */
@@ -5365,7 +5287,7 @@ extern volatile int SetCourseParams_bss_806D1280;
 extern int SetCourseParams_data_806CF10C;
 extern unsigned char g_namCamFlag;
 extern unsigned char g_isCommHost;
-extern unsigned char g_isPcbHost;
+extern signed char g_isPcbHost;
 extern unsigned char g_raceStarted;
 extern unsigned char g_nonFirstFinishFlag;
 extern unsigned char g_finalLapCoinJumpEnabled;
@@ -5382,300 +5304,15 @@ extern void *memset(void *, int, unsigned long);
 extern void fn_801D7610(void *playerData, int enabled);
 extern void fn_8018CC64(void);
 
-static inline void RaceEntry_Init(RaceEntry *e, float zero, int enabled)
-{
-    e->used = 0;
-    e->count = 0;
-    e->kart = -1;
-    e->driver = -1;
-    e->flagA = 0;
-    e->flagB = 0;
-    e->lap = 0;
-    e->time = zero;
-    e->lapTime = zero;
-    e->alive = enabled;
-}
-
-static inline void RaceEntries_Reset(RaceEntry *e, float zero, int enabled)
-{
-    int i;
-
-    for (i = 0; i < 8; i++) {
-        RaceEntry_Init(&e[i], zero, enabled);
-    }
-    SetCourseParams_bss_806D12D8 = 0;
-}
-
-#pragma push
-/* fakematch (permuter): preserve the registers and ordered loads used by the lap reset.
- * natural: initialize each lap to zero and 1000.0f and reset the rank entries. */
-#pragma opt_dead_assignments off
-void RaceFlow_ResetState_FullColdInit(void)
-{
-    int i;
-
-    memset(g_playerData, 0, 0x1DC);
-    fn_801D7610(g_playerData, 1);
-    RaceEntries_Reset(SetCourseParams_bss_805D2948, lbl_806D4790, 1);
-    fn_8018CC64();
-
-    lbl_806D12AD = 0;
-    lbl_806D12AE = 0;
-    lbl_806D12AF = 0;
-    g_namCamFlag = 0;
-    lbl_806D12C0 = 0;
-    g_isCommHost = 0;
-    g_currentSceneState = 2;
-    g_isPcbHost = 0;
-    g_localPcbRole = 0;
-    g_consecutiveWinsTier = 0;
-    lbl_806D12B0 = 0;
-    g_cupId = 1;
-    g_longRoundFlag = 0;
-    g_courseVariantIdx = 0;
-    g_reverseRoundFlag = 0;
-
-    for (i = 0; i < 8; i++) {
-        SetCourseParams_bss_805AC600[i].character = -1;
-        SetCourseParams_bss_805AC600[i].variant = -1;
-        SetCourseParams_bss_805AC600[i].active = 1;
-        SetCourseParams_bss_805AC600[i].colorA = 0x24;
-        SetCourseParams_bss_805AC600[i].colorB = 0x25;
-        SetCourseParams_bss_805AC600[i].colorC = 0x26;
-        SetCourseParams_bss_805AC600[i].score = 0;
-        RaceSlot_ResetAll_bss_805D2938[i] = 0;
-    }
-
-    if (g_cupId >= 0 && g_longRoundFlag >= 0) {
-        g_raceStarted = 0;
-    }
-
-    SetCourseParams_data_806CF10C = 0;
-    if (!SetCourseParams_bss_806D1258) {
-        RaceEntry *rank = SetCourseParams_bss_805D2948;
-        volatile RankRow *row = SetCourseParams_bss_805B24CC;
-        float limit, zero;
-        int enabled = 1;
-
-        row[0].id = 0;
-        zero = *(volatile const float *)&lbl_806D4790;
-        row[0].group = 0;
-        limit = *(volatile const float *)&lbl_806D4798;
-        row[0].time = zero;
-        row[0].best = limit;
-        for (i = 1; i < 5; ++i) {
-            row[i].id = 0;
-            row[i].group = 0;
-            row[i].time = zero;
-            row[i].best = limit;
-        }
-        for (i = 5; i < 10; i++) {
-            row[i].id = 0;
-            row[i].group = enabled;
-            row[i].time = zero;
-            row[i].best = limit;
-        }
-        RaceResult_StoreLatest_bss_805B256C.id = 0;
-        RaceResult_StoreLatest_bss_805B256C.group = 0;
-        RaceResult_StoreLatest_bss_805B256C.time = zero;
-        RaceResult_StoreLatest_bss_805B256C.best = limit;
-        SetCourseParams_bss_806D1280 = 4;
-        SetCourseParams_bss_806D1258 = enabled;
-        RaceEntries_Reset(rank, zero, enabled);
-    }
-
-    g_ccClass = 0;
-    g_nonFirstFinishFlag = 0;
-    g_finalLapCoinJumpEnabled = 0;
-    lbl_806D12E4[0] = 0;
-    lbl_806D12E4[1] = 0;
-    lbl_806D12E4[2] = 0;
-}
-
-#pragma pop
-
-#undef KartSlot
-#undef RaceEntries_Reset
-#undef RaceEntry
-#undef RaceEntry_Init
-#undef RankRow
-#undef fn_8018CC64
-#undef fn_801D7610
-#undef g_ccClass
-#undef g_consecutiveWinsTier
-#undef g_courseVariantIdx
-#undef g_cupId
-#undef g_currentSceneState
-#undef g_finalLapCoinJumpEnabled
-#undef g_isCommHost
-#undef g_isPcbHost
-#undef g_localPcbRole
-#undef g_longRoundFlag
-#undef g_namCamFlag
-#undef g_nonFirstFinishFlag
-#undef g_raceStarted
-#undef g_reverseRoundFlag
-#undef SetCourseParams_data_806CF10C
-#undef SetCourseParams_bss_806D1258
-#undef SetCourseParams_bss_806D1280
-#undef lbl_806D12AD
-#undef lbl_806D12AE
-#undef lbl_806D12AF
-#undef lbl_806D12B0
-#undef lbl_806D12C0
-#undef SetCourseParams_bss_806D12D8
-#undef lbl_806D12E4
-#undef lbl_806D4790
-#undef lbl_806D4798
-#undef memset
-#undef g_playerData
-#undef SetCourseParams_bss_805AC600
-#undef SetCourseParams_bss_805B24CC
-#undef RaceResult_StoreLatest_bss_805B256C
-#undef RaceSlot_ResetAll_bss_805D2938
-#undef SetCourseParams_bss_805D2948
-#pragma cplusplus off
-
-/* ==== PlayerData_ResetForFlow.c ==== */
-#define fn_801D7610 fn_801D7610_p8
-#define memset memset_p8
-#define g_playerData ((unsigned char *)g_playerData)
-#pragma use_lmw_stmw off
-extern void *memset(void *, int, unsigned long);
-extern void fn_801D7610(void *playerData, int flag);
-
-void PlayerData_ResetForFlow(void)
-{
-    memset(g_playerData, 0, 0x1DC);
-    fn_801D7610(g_playerData, 1);
-}
-
-#undef fn_801D7610
-#undef memset
-#undef g_playerData
-#pragma cplusplus off
-
-/* ==== PlayerData_GetUnlockedItemIdByIndex_U8.c ==== */
-#define PlayerData_ResolveUnlockedIdByIndex PlayerData_ResolveUnlockedIdByIndex_p7
-#define g_playerData ((unsigned char *)g_playerData)
-#pragma use_lmw_stmw off
-extern int PlayerData_ResolveUnlockedIdByIndex(void *playerData, int index);
-
-unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index)
-{
-    return PlayerData_ResolveUnlockedIdByIndex(g_playerData, index);
-}
-
-#undef PlayerData_ResolveUnlockedIdByIndex
-#undef g_playerData
-#pragma cplusplus off
-
-/* ==== PlayerData_ApplyItemUnlockById.c ==== */
-#define fn_801D5F74 fn_801D5F74_p6
-#define g_playerData ((unsigned char *)g_playerData)
-#pragma use_lmw_stmw off
-extern void fn_801D5F74(void *playerData, int id, int value);
-
-void PlayerData_ApplyItemUnlockById(int id)
-{
-    fn_801D5F74(g_playerData, id, 1);
-}
-
-#undef fn_801D5F74
-#undef g_playerData
-#pragma cplusplus off
-
-/* ==== SetCourseParams.c ==== */
-C_REGION_END
-#pragma cplusplus on
-#define KartSlot KartSlot_p5
-#define LapEntry LapEntry_p5
-#define LapExtra LapExtra_p5
-#define RankSlot RankSlot_p5
-#define ResetRankSlot ResetRankSlot_p5
-#define g_courseVariantIdx g_courseVariantIdx_p5
-#define g_cupId g_cupId_p5
-#define g_longRoundFlag g_longRoundFlag_p5
-#define g_raceStarted g_raceStarted_p5
-#define g_reverseRoundFlag g_reverseRoundFlag_p5
-#define SetCourseParams_data_806CF10C lbl_806CF10C_p5
-#define SetCourseParams_bss_806D1258 lbl_806D1258_p5
-#define SetCourseParams_bss_806D1280 lbl_806D1280_p5
-#define SetCourseParams_bss_806D12D8 lbl_806D12D8_p5
-#define lbl_806D4790 lbl_806D4790_p5
-#define lbl_806D4798 lbl_806D4798_p5
-#define SetCourseParams_bss_805AC600 ((KartSlot *)SetCourseParams_bss_805AC600)
-#define KartDriverArray_StaticCtor_bss_805AC6C0 ((unsigned char *)KartDriverArray_StaticCtor_bss_805AC6C0)
-#define SetCourseParams_bss_805AC6CC ((unsigned char *)SetCourseParams_bss_805AC6CC)
-#define SetCourseParams_bss_805B24CC ((LapEntry *)SetCourseParams_bss_805B24CC)
-#define RaceResult_StoreLatest_bss_805B256C (*(volatile struct LapExtra *)RaceResult_StoreLatest_bss_805B256C)
-#define SetCourseParams_bss_805B2580 ((unsigned char *)SetCourseParams_bss_805B2580)
-#define g_playerData ((unsigned char *)g_playerData)
-#define SetCourseParams_bss_805D275C ((unsigned char *)SetCourseParams_bss_805D275C)
-#define RaceSlot_ResetAll_bss_805D2938 ((int *)RaceSlot_ResetAll_bss_805D2938)
-#define SetCourseParams_bss_805D2948 ((RankSlot *)SetCourseParams_bss_805D2948)
-#pragma use_lmw_stmw off
-/* SetCourseParams (0x8009CBFC): select cup/round/variant and reset the
- * per-race kart, lap and rank slots.
- *
- * The target addresses these .bss objects pooled off one base. Compiled as
- * C++ (-lang=c++, extern "C" names) MWCC lays uninitialized globals out in
- * definition order, which matches; as C it uses first-use order.
- */
-
-extern "C" {
-typedef RaceKartSlot KartSlot;
-
-typedef struct LapEntry {
-    int a;
-    int b;
-    float c;
-    float d;
-} LapEntry;
-
-struct LapExtra {
-    LapEntry e;
-    int f10;
-};
-
-typedef struct RankSlot {
-    unsigned char active;
-    unsigned char pad1;
-    unsigned short count;
-    unsigned char pad4[0xC];
-    int target;
-    int source;
-    unsigned char flag18;
-    unsigned char flag19;
-    unsigned char pad1A[2];
-    int timer;
-    float value20;
-    float value24;
-    unsigned char enabled;
-    unsigned char pad29[3];
-} RankSlot;
-
-extern int g_cupId;
-extern int g_longRoundFlag;
-extern int g_courseVariantIdx;
-extern int g_reverseRoundFlag;
-extern unsigned char g_raceStarted;
-extern volatile unsigned char SetCourseParams_bss_806D1258;
-extern int SetCourseParams_data_806CF10C;
-extern volatile int SetCourseParams_bss_806D1280;
-extern int SetCourseParams_bss_806D12D8;
-extern volatile const float lbl_806D4790;
-extern volatile const float lbl_806D4798;
-
 static inline void ResetRankSlot(RankSlot *slot, float zero, int enabled)
 {
     slot->active = 0;
-    slot->count = 0;
-    slot->target = -1;
-    slot->source = -1;
+    slot->name[0] = 0;
+    slot->driverId = -1;
+    slot->charId = -1;
     slot->flag18 = 0;
     slot->flag19 = 0;
-    slot->timer = 0;
+    slot->icon = 0;
     slot->value20 = zero;
     slot->value24 = zero;
     slot->enabled = enabled;
@@ -5690,6 +5327,114 @@ static inline void ResetCourseRanks(RankSlot *rank, float zero, int enabled)
     }
     SetCourseParams_bss_806D12D8 = 0;
 }
+
+#pragma push
+/* fakematch (permuter): preserve the registers and ordered loads used by the lap reset.
+ * natural: initialize each lap to zero and 1000.0f and reset the rank entries. */
+#pragma opt_dead_assignments off
+void RaceFlow_ResetState_FullColdInit(void)
+{
+    memset(g_playerData, 0, 0x1DC);
+    fn_801D7610(g_playerData, 1);
+    ResetCourseRanks(SetCourseParams_bss_805D2948, lbl_806D4790, 1);
+    fn_8018CC64();
+
+    lbl_806D12AD = 0;
+    lbl_806D12AE = 0;
+    lbl_806D12AF = 0;
+    g_namCamFlag = 0;
+    lbl_806D12C0 = 0;
+    g_isCommHost = 0;
+    g_currentSceneState = 2;
+    g_isPcbHost = 0;
+    g_localPcbRole = 0;
+    g_consecutiveWinsTier = 0;
+    lbl_806D12B0 = 0;
+    SetDefaultCourseParameters();
+
+    g_ccClass = 0;
+    g_nonFirstFinishFlag = 0;
+    g_finalLapCoinJumpEnabled = 0;
+    lbl_806D12E4[0] = 0;
+    lbl_806D12E4[1] = 0;
+    lbl_806D12E4[2] = 0;
+}
+
+#pragma pop
+
+#pragma cplusplus off
+
+/* ==== PlayerData_ResetForFlow.c ==== */
+#define fn_801D7610 fn_801D7610_p8
+#define memset memset_p8
+extern void *memset(void *, int, unsigned long);
+extern void fn_801D7610(void *playerData, int flag);
+
+void PlayerData_ResetForFlow(void)
+{
+    memset(g_playerData, 0, 0x1DC);
+    fn_801D7610(g_playerData, 1);
+}
+
+#undef fn_801D7610
+#undef memset
+#pragma cplusplus off
+
+/* ==== PlayerData_GetUnlockedItemIdByIndex_U8.c ==== */
+#define PlayerData_ResolveUnlockedIdByIndex PlayerData_ResolveUnlockedIdByIndex_p7
+extern int PlayerData_ResolveUnlockedIdByIndex(void *playerData, int index);
+
+unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index)
+{
+    return PlayerData_ResolveUnlockedIdByIndex(g_playerData, index);
+}
+
+#undef PlayerData_ResolveUnlockedIdByIndex
+#pragma cplusplus off
+
+/* ==== PlayerData_ApplyItemUnlockById.c ==== */
+#define fn_801D5F74 fn_801D5F74_p6
+extern void fn_801D5F74(void *playerData, int id, int value);
+
+void PlayerData_ApplyItemUnlockById(int id)
+{
+    fn_801D5F74(g_playerData, id, 1);
+}
+
+#undef fn_801D5F74
+#pragma cplusplus off
+
+/* ==== SetCourseParams.c ==== */
+C_REGION_END
+#pragma cplusplus on
+#define SetCourseParams_bss_805AC600 ((KartSlot *)SetCourseParams_bss_805AC600)
+#define KartDriverArray_StaticCtor_bss_805AC6C0 ((unsigned char *)KartDriverArray_StaticCtor_bss_805AC6C0)
+#define SetCourseParams_bss_805AC6CC ((unsigned char *)SetCourseParams_bss_805AC6CC)
+#define SetCourseParams_bss_805B2580 ((unsigned char *)SetCourseParams_bss_805B2580)
+#define SetCourseParams_bss_805D275C ((unsigned char *)SetCourseParams_bss_805D275C)
+#define RaceSlot_ResetAll_bss_805D2938 ((int *)RaceSlot_ResetAll_bss_805D2938)
+/* SetCourseParams (0x8009CBFC): select cup/round/variant and reset the
+ * per-race kart, lap and rank slots.
+ *
+ * The target addresses these .bss objects pooled off one base. Compiled as
+ * C++ (-lang=c++, extern "C" names) MWCC lays uninitialized globals out in
+ * definition order, which matches; as C it uses first-use order.
+ */
+
+extern "C" {
+typedef RaceKartSlot KartSlot;
+
+extern int g_cupId;
+extern int g_longRoundFlag;
+extern int g_courseVariantIdx;
+extern int g_reverseRoundFlag;
+extern unsigned char g_raceStarted;
+extern volatile unsigned char SetCourseParams_bss_806D1258;
+extern int SetCourseParams_data_806CF10C;
+extern volatile int SetCourseParams_bss_806D1280;
+extern int SetCourseParams_bss_806D12D8;
+extern const float lbl_806D4790;
+extern const float lbl_806D4798;
 
 #pragma push
 /* fakematch (permuter): preserve the registers and ordered loads used by the lap reset.
@@ -5743,32 +5488,32 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
     SetCourseParams_data_806CF10C = 0;
     if (!SetCourseParams_bss_806D1258) {
         RankSlot *rank = SetCourseParams_bss_805D2948;
-        volatile LapEntry *lap = SetCourseParams_bss_805B24CC;
+        volatile RankEntry *lap = (RankEntry *)SetCourseParams_bss_805B24CC;
         float limit, zero;
         int enabled = 1;
 
         lap[0].a = 0;
-        zero = lbl_806D4790;
+        zero = *(volatile const float *)&lbl_806D4790;
         lap[0].b = 0;
-        limit = lbl_806D4798;
-        lap[0].c = zero;
-        lap[0].d = limit;
+        limit = *(volatile const float *)&lbl_806D4798;
+        lap[0].score = zero;
+        lap[0].time = limit;
         for (i = 1; i < 5; ++i) {
             lap[i].a = 0;
             lap[i].b = 0;
-            lap[i].c = zero;
-            lap[i].d = limit;
+            lap[i].score = zero;
+            lap[i].time = limit;
         }
         for (i = 5; i < 10; i++) {
             lap[i].a = 0;
             lap[i].b = enabled;
-            lap[i].c = zero;
-            lap[i].d = limit;
+            lap[i].score = zero;
+            lap[i].time = limit;
         }
-        RaceResult_StoreLatest_bss_805B256C.e.a = 0;
-        RaceResult_StoreLatest_bss_805B256C.e.b = 0;
-        RaceResult_StoreLatest_bss_805B256C.e.c = zero;
-        RaceResult_StoreLatest_bss_805B256C.e.d = limit;
+        RaceResult_StoreLatest_bss_805B256C.entry.a = 0;
+        RaceResult_StoreLatest_bss_805B256C.entry.b = 0;
+        RaceResult_StoreLatest_bss_805B256C.entry.score = zero;
+        RaceResult_StoreLatest_bss_805B256C.entry.time = limit;
         SetCourseParams_bss_806D1280 = 4;
         SetCourseParams_bss_806D1258 = enabled;
         ResetCourseRanks(rank, zero, enabled);
@@ -5777,12 +5522,12 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
 }
 
 
-static inline void ResetDefaultLap(volatile LapEntry *lap, int enabled, float zero, float limit)
+static inline void ResetDefaultLap(volatile RankEntry *lap, int enabled, float zero, float limit)
 {
     lap->a = 0;
     lap->b = enabled;
-    lap->c = zero;
-    lap->d = limit;
+    lap->score = zero;
+    lap->time = limit;
 }
 
 /* The constructor inlines the default course reset. Its lap loads and rank
@@ -5794,24 +5539,24 @@ static inline void SetDefaultCourseParameters(void)
     ResetCourseKarts(1, 0, 0, 0, i);
     SetCourseParams_data_806CF10C = 0;
     if (!SetCourseParams_bss_806D1258) {
-        volatile LapEntry *lap = SetCourseParams_bss_805B24CC;
+        volatile RankEntry *lap = (RankEntry *)SetCourseParams_bss_805B24CC;
         RankSlot *rank = SetCourseParams_bss_805D2948;
         float zero, limit;
         int enabled = 1;
 
         lap[0].a = 0;
-        zero = lbl_806D4790;
+        zero = *(volatile const float *)&lbl_806D4790;
         lap[0].b = 0;
-        limit = lbl_806D4798;
-        lap[0].c = zero;
-        lap[0].d = limit;
+        limit = *(volatile const float *)&lbl_806D4798;
+        lap[0].score = zero;
+        lap[0].time = limit;
         for (i = 1; i < 5; ++i) {
             ResetDefaultLap(&lap[i], 0, zero, limit);
         }
         for (i = 5; i < 10; i++) {
             ResetDefaultLap(&lap[i], enabled, zero, limit);
         }
-        ResetDefaultLap(&RaceResult_StoreLatest_bss_805B256C.e, 0, zero, limit);
+        ResetDefaultLap(&RaceResult_StoreLatest_bss_805B256C.entry, 0, zero, limit);
         SetCourseParams_bss_806D1280 = 4;
         SetCourseParams_bss_806D1258 = enabled;
         ResetCourseRanks(rank, zero, 1);
@@ -5819,34 +5564,14 @@ static inline void SetDefaultCourseParameters(void)
 }
 
 }
-#undef KartSlot
-#undef LapEntry
-#undef LapExtra
-#undef RankSlot
 #pragma pop
 
-#undef ResetRankSlot
-#undef g_courseVariantIdx
-#undef g_cupId
-#undef g_longRoundFlag
-#undef g_raceStarted
-#undef g_reverseRoundFlag
-#undef SetCourseParams_data_806CF10C
-#undef SetCourseParams_bss_806D1258
-#undef SetCourseParams_bss_806D1280
-#undef SetCourseParams_bss_806D12D8
-#undef lbl_806D4790
-#undef lbl_806D4798
-#undef g_playerData
 #undef SetCourseParams_bss_805AC600
 #undef KartDriverArray_StaticCtor_bss_805AC6C0
 #undef SetCourseParams_bss_805AC6CC
-#undef SetCourseParams_bss_805B24CC
-#undef RaceResult_StoreLatest_bss_805B256C
 #undef SetCourseParams_bss_805B2580
 #undef SetCourseParams_bss_805D275C
 #undef RaceSlot_ResetAll_bss_805D2938
-#undef SetCourseParams_bss_805D2948
 #pragma cplusplus off
 C_REGION_BEGIN
 
@@ -5856,7 +5581,6 @@ C_REGION_BEGIN
 #define CourseDir CourseDir_p4
 #define DisplayState DisplayState_p4
 #define GetStartPositionPtr GetStartPositionPtr_p4
-#define RankEntry RankEntry_p4
 #define Vec3f Vec3f_p4
 #define g_ccClass g_ccClass_p4
 #define g_characterDataTable g_characterDataTable_p4
@@ -5882,11 +5606,8 @@ C_REGION_BEGIN
 #define lbl_806D46DC lbl_806D46DC_p4
 #define lbl_806D4790 lbl_806D4790_p4
 #define SetCourseParams_bss_805B2580 ((unsigned char *)SetCourseParams_bss_805B2580)
-#define RaceResult_StoreLatest_bss_805B256C (*(RankEntry *)RaceResult_StoreLatest_bss_805B256C)
-#define SetCourseParams_bss_805B24CC ((RankEntry (*)[5])SetCourseParams_bss_805B24CC)
 #define SetCourseParams_bss_805AC6CC ((unsigned char *)SetCourseParams_bss_805AC6CC)
 #define RaceSlot_ResetAll_bss_805D2938 ((int *)RaceSlot_ResetAll_bss_805D2938)
-#pragma use_lmw_stmw off
 /* --- owned .data 0x8040E1C4..0x8040E450 (tools/own_data.py) --- */
 extern char lbl_806D46CC[];
 extern char lbl_806D46D4[];
@@ -6619,10 +6340,10 @@ RankEntry *RaceResult_GetRankEntry(int i)
 
 void RaceResult_StoreLatest(int a, int b, float score, float time)
 {
-    RaceResult_StoreLatest_bss_805B256C.a = a;
-    RaceResult_StoreLatest_bss_805B256C.b = b;
-    RaceResult_StoreLatest_bss_805B256C.score = score;
-    RaceResult_StoreLatest_bss_805B256C.time = time;
+    RaceResult_StoreLatest_bss_805B256C.entry.a = a;
+    RaceResult_StoreLatest_bss_805B256C.entry.b = b;
+    RaceResult_StoreLatest_bss_805B256C.entry.score = score;
+    RaceResult_StoreLatest_bss_805B256C.entry.time = time;
 }
 
 void SetRaceResultLatestPtr(void *p)
@@ -6648,7 +6369,6 @@ void *GetDisplayContext(int i)
 #undef CourseDir
 #undef DisplayState
 #undef GetStartPositionPtr
-#undef RankEntry
 #undef Vec3f
 #undef g_ccClass
 #undef g_characterDataTable
@@ -6674,8 +6394,6 @@ void *GetDisplayContext(int i)
 #undef lbl_806D46DC
 #undef lbl_806D4790
 #undef SetCourseParams_bss_805AC6CC
-#undef SetCourseParams_bss_805B24CC
-#undef RaceResult_StoreLatest_bss_805B256C
 #undef SetCourseParams_bss_805B2580
 #undef RaceSlot_ResetAll_bss_805D2938
 #pragma cplusplus off
@@ -6685,7 +6403,6 @@ void *GetDisplayContext(int i)
 #define KartSlot_Set KartSlot_Set_p3
 #define rand rand_p3
 #define SetCourseParams_bss_805AC600 ((KartSlot *)SetCourseParams_bss_805AC600)
-#pragma use_lmw_stmw off
 /* VSMode_SeedRandomItemSequence (0x8009BDC0): fill `count` consecutive kart
  * slots starting at `slot` with CPU drivers (driverId 6) whose characters are
  * drawn at random without repetition from the 13 selectable characters;
@@ -6745,31 +6462,11 @@ int VSMode_SeedRandomItemSequence(int slot, int exclude, int count)
 #pragma cplusplus off
 
 /* ==== RankSlot_AppendOrUpdate.c ==== */
-#define RankSlot RankSlot_p2
 #define RankSlotTime RankSlotTime_p2
 #define SetCourseParams_bss_806D12D8 lbl_806D12D8_p2
-#define SetCourseParams_bss_805D2948 ((RankSlot *)SetCourseParams_bss_805D2948)
-#pragma use_lmw_stmw off
 typedef struct RankSlotTime {
     unsigned short v[5];
 } RankSlotTime;
-
-typedef struct RankSlot {
-    unsigned char kart;
-    unsigned char pad01;
-    unsigned short time[6];
-    unsigned char pad0e[2];
-    int driverId;
-    int charId;
-    unsigned char field18;
-    unsigned char field19;
-    unsigned char pad1a[2];
-    int field1c;
-    float field20;
-    float field24;
-    unsigned char finished;
-    unsigned char pad29[3];
-} RankSlot;
 
 extern int SetCourseParams_bss_806D12D8;
 
@@ -6788,36 +6485,33 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, RankSlotTime *ti
     }
     p = &SetCourseParams_bss_805D2948[slot];
     SetCourseParams_bss_806D12D8 = slot + 1;
-    p->kart = kart;
+    p->active = kart;
     p->driverId = a1;
     p->charId = a2;
-    p->field18 = b18;
-    p->field19 = b19;
-    p->field1c = a1c;
-    p->field20 = f20;
-    p->field24 = f24;
-    p->finished = b28;
+    p->flag18 = b18;
+    p->flag19 = b19;
+    p->icon = a1c;
+    p->value20 = f20;
+    p->value24 = f24;
+    p->enabled = b28;
     if (time == 0) {
-        p->time[0] = 0;
+        p->name[0] = 0;
     } else {
-        p->time[0] = time->v[0];
-        p->time[1] = time->v[1];
-        p->time[2] = time->v[2];
-        p->time[3] = time->v[3];
-        p->time[4] = time->v[4];
-        p->time[5] = 0;
+        p->name[0] = time->v[0];
+        p->name[1] = time->v[1];
+        p->name[2] = time->v[2];
+        p->name[3] = time->v[3];
+        p->name[4] = time->v[4];
+        p->name[5] = 0;
     }
     return slot;
 }
 
-#undef RankSlot
 #undef RankSlotTime
 #undef SetCourseParams_bss_806D12D8
-#undef SetCourseParams_bss_805D2948
 #pragma cplusplus off
 
 /* ==== RaceSys_8009BAC4.c ==== */
-#define RankSlot RankSlot_p1
 #define g_courseVariantIdx g_courseVariantIdx_p1
 #define g_cupId g_cupId_p1
 #define g_currentSceneState g_currentSceneState_p1
@@ -6832,26 +6526,7 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, RankSlotTime *ti
 #define SetCourseParams_bss_806D12D8 lbl_806D12D8_p1
 #define lbl_806D4790 lbl_806D4790_p1
 #define lbl_806D4794 lbl_806D4794_p1
-#define SetCourseParams_bss_805D2948 ((RankSlot *)SetCourseParams_bss_805D2948)
-#pragma use_lmw_stmw off
 /* Race/session accessors and setters (0x8009BAC4..0x8009BD04). */
-
-typedef struct RankSlot {
-    unsigned char active;
-    unsigned char pad1;
-    unsigned short count;
-    unsigned char pad4[0xC];
-    int target;
-    int source;
-    unsigned char flag18;
-    unsigned char flag19;
-    unsigned char pad1A[2];
-    int timer;
-    float value20;
-    float value24;
-    unsigned char enabled;
-    unsigned char pad29[3];
-} RankSlot;
 
 extern int g_cupId;
 extern int g_longRoundFlag;
@@ -6891,12 +6566,12 @@ void ItemUse_ResetAllKartUseSlots(void)
     for (i = 0; i < 8; i++) {
         RankSlot *s = &SetCourseParams_bss_805D2948[i];
         s->active = 0;
-        s->count = 0;
-        s->target = -1;
-        s->source = -1;
+        s->name[0] = 0;
+        s->driverId = -1;
+        s->charId = -1;
         s->flag18 = 0;
         s->flag19 = 0;
-        s->timer = 0;
+        s->icon = 0;
         s->value20 = lbl_806D4790;
         s->value24 = lbl_806D4790;
         s->enabled = 1;
@@ -6953,7 +6628,6 @@ int Input_IsItemButtonPressed(int buttons)
     return 0;
 }
 
-#undef RankSlot
 #undef g_courseVariantIdx
 #undef g_cupId
 #undef g_currentSceneState
@@ -6968,12 +6642,10 @@ int Input_IsItemButtonPressed(int buttons)
 #undef SetCourseParams_bss_806D12D8
 #undef lbl_806D4790
 #undef lbl_806D4794
-#undef SetCourseParams_bss_805D2948
 #pragma cplusplus off
 
 
 /* ==== RaceScene_GetPerspFovyForCup ==== */
-#pragma use_lmw_stmw off
 float RaceScene_GetPerspFovyForCup(void)
 {
     if (g_cupId < 0) {
@@ -10232,7 +9904,7 @@ extern int strncmp(const void *, const void *, unsigned int);
 extern void *strstr(const void *, const void *);
 extern void *strcpy(void *, const void *);
 extern void *strcat(void *, const void *);
-extern void *memset(void *, int, unsigned int);
+extern void *memset(void *, int, unsigned long);
 #include "game/types/namecode_str.h"
 extern void DebugPrintf(const char *, ...);
 /* The bracket pairs and the separators the banned-word scan looks for. */

@@ -1,19 +1,22 @@
 #ifndef GAME_TYPES_RANKSLOT_H
 #define GAME_TYPES_RANKSLOT_H
 
-/* Merged from 3 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* One of the eight per-race result slots (clGame.c, SetCourseParams_bss_805D2948):
+ * RankSlot_AppendOrUpdate fills one, SetCourseParams and the cold reset clear
+ * all eight. The HUD reads the same slots as HudRankSlot. */
 typedef struct RankSlot RankSlot;
 struct RankSlot {
     /* 0x000 */ unsigned char active;
     /* 0x001 */ unsigned char pad_001[0x1];
-    /* 0x002 */ unsigned short count;
-    /* 0x004 */ unsigned char pad_004[0xC];
-    /* 0x010 */ int target;
-    /* 0x014 */ int source;
-    /* 0x018 */ unsigned char pad_018[0x4];
-    /* 0x01C */ int timer;
-    /* 0x020 */ unsigned char pad_020[0x8];
+    /* 0x002 */ unsigned short name[7];  /* up to 5 characters, 0-terminated */
+    /* 0x010 */ int driverId;
+    /* 0x014 */ int charId;
+    /* 0x018 */ unsigned char flag18;
+    /* 0x019 */ unsigned char flag19;
+    /* 0x01A */ unsigned char pad_01A[0x2];
+    /* 0x01C */ int icon;
+    /* 0x020 */ float value20;
+    /* 0x024 */ float value24;
     /* 0x028 */ unsigned char enabled;
     /* 0x029 */ unsigned char pad_029[0x3];
 };
