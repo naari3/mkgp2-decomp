@@ -19,10 +19,24 @@ typedef struct clItemBoxStep {
 } clItemBoxStep;
 #endif
 
+#ifdef __cplusplus
+struct ItemBoxVec : Vec3f {
+    ItemBoxVec(float x, float y, float z)
+    {
+        this->x = x;
+        this->y = y;
+        this->z = z;
+    }
+    ~ItemBoxVec() {}
+};
+#else
+typedef Vec3f ItemBoxVec;
+#endif
+
 struct clItemBox {
     float baseHeight;
     DebrisBurst *debris;
-    Vec3f position;
+    ItemBoxVec position;
     float rotation;
     clItemBoxStep step;
     int state;
@@ -30,6 +44,12 @@ struct clItemBox {
     float timer;
     float scale;
 #ifdef __cplusplus
+    clItemBox(float x, float z);
+    clItemBox(float x, float y, float z);
+    ~clItemBox();
+    int Tick();
+    void Draw();
+    void TransitionToDebris(float hx, float hy, float hz);
     int PopOut();
     int Bobbing();
     int Debris();

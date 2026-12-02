@@ -16967,14 +16967,21 @@
     "@849": "@eti_8002B2E0"
   },
   "src/game/clItemBox.cpp": {
-    "__ct__10ItemBoxXYZFfff": "clItemBox_Ctor_XYZ",
+    "@49": "clItemBox_data_803F9C60",
+    "@59": "clItemBox_Ctor_XYZ_data_803F9C6C",
+    "@112": "clItemBox_StepTable_PopOut",
+    "@113": "clItemBox_StepTable_Bobbing",
+    "@114": "clItemBox_StepTable_Debris",
+    "@115": "clItemBox_StepTable_Idle",
+    "__ct__9clItemBoxFfff": "clItemBox_Ctor_XYZ",
     "__dt__10ItemBoxVecFv": "dtor_80036E40",
     "__ct__11BoxParticleFv": "fn_8005E788",
     "__dt__11BoxParticleFv": "clItemBoxResponder_DebrisParticle_Dtor",
-    "__ct__13GroundItemBoxFff": "clItemBox_Ctor_GroundSnap",
-    "__dt__14GroundPositionFv": "dtor_80036E40",
-    "__ct__14GroundParticleFv": "fn_8005E788",
-    "__dt__14GroundParticleFv": "clItemBoxResponder_DebrisParticle_Dtor",
+    "__ct__9clItemBoxFff": "clItemBox_Ctor_GroundSnap",
+    "__dt__9clItemBoxFv": "clItemBox_Dtor",
+    "Tick__9clItemBoxFv": "clItemBox_Tick",
+    "Draw__9clItemBoxFv": "clItemBox_Draw",
+    "TransitionToDebris__9clItemBoxFfff": "clItemBox_TransitionToDebris",
     "__ct__8Normal3DFPvi": "clNormal3D_Construct",
     "__ct__9GXChannelFPvPvii": "GXChannel_Init",
     "PopOut__9clItemBoxFv": "clItemBox_StepFn_PopOut",
@@ -16982,7 +16989,7 @@
     "Debris__9clItemBoxFv": "fn_8005E7E4",
     "Idle__9clItemBoxFv": "fn_8005E794",
     "__sinit_clItemBox_cpp": "clItemBoxManager_InitStateTable",
-    "@162": "global:@etb_80007BBC"
+    "@160": "global:@etb_80007BBC"
   },
   "src/game/clItemBoxManager.cpp": {
     "__ct__10ItemBoxXYZFfff": "clItemBox_Ctor_XYZ",
