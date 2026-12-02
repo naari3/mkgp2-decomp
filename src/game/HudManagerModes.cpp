@@ -25,8 +25,8 @@ struct OverlayC {
 extern "C" {
 extern int g_gameMode;
 unsigned char FlowSceneList_Contains(FlowSceneList *list, int id);
-void fn_8020EDB4(FlowSceneList *list, void *task, int mode);
-void *fn_8020E3D0(int layer, int id);
+void TaskList_Add(FlowSceneList *list, void *task, int mode);
+void *clTimeupDisp_Create(int layer, int id);
 void clStartNum_Unload(void);
 void clStartGo_Unload(void);
 void fn_802156C4(void);
@@ -36,7 +36,7 @@ void Unload__12clTimeupDispFv(void);
 extern "C" void fn_80253BE4(HudManager *self) {
     if (!FlowSceneList_Contains(self->list.p, 0x13)) {
         FlowSceneList *list = self->list.p;
-        fn_8020EDB4(list, fn_8020E3D0(4, 0x13), 0);
+        TaskList_Add(list, clTimeupDisp_Create(4, 0x13), 0);
     }
 }
 
@@ -47,7 +47,7 @@ extern "C" bool fn_80253C40(const HudManager *self) {
 extern "C" void fn_80253C74(HudManager *self, int a, int unused, int b) {
     if (!FlowSceneList_Contains(self->list.p, 0x10)) {
         FlowSceneList *list = self->list.p;
-        fn_8020EDB4(list, new OverlayA(5, a, b, 0x10), 0);
+        TaskList_Add(list, new OverlayA(5, a, b, 0x10), 0);
         self->style = 2;
         self->HideAll();
     }
@@ -63,11 +63,11 @@ extern "C" void fn_80253D00(HudManager *self) {
         }
         if (g_gameMode == 1) {
             FlowSceneList *list = self->list.p;
-            fn_8020EDB4(list, new OverlayB(5, 0x10), 0);
+            TaskList_Add(list, new OverlayB(5, 0x10), 0);
             self->style = 1;
         } else {
             FlowSceneList *list = self->list.p;
-            fn_8020EDB4(list, new OverlayC(5, 0x10), 0);
+            TaskList_Add(list, new OverlayC(5, 0x10), 0);
             self->style = 0;
         }
         self->HideAll();

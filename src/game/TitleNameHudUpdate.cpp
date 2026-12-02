@@ -28,7 +28,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
     : layer(layer_), count(0), state(-1), title(-1), field78(0), field7C(-1),
       slide(new FlowFaderF(lbl_806DC160)), scale(new FlowFaderF(lbl_806DC160)) {
     int i;
-    fn_8020A734(scale.p, 1, lbl_806DC158, lbl_806DC158);
+    Tween_Set(scale.p, 1, lbl_806DC158, lbl_806DC158);
     title = g_playerData.title;
     field78 = g_playerData.titleParam;
     field7C = g_playerData.titleName;
@@ -37,7 +37,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
         return;
     }
     strncpy(name, get_title_name_global(GetRankLog()), 0x200);
-    fn_8020A734(slide.p, 7, lbl_806DC164, lbl_806DC160);
+    Tween_Set(slide.p, 7, lbl_806DC164, lbl_806DC160);
     for (i = 0; i < 24; i++) {
         sprites[i] = 0;
     }
@@ -132,7 +132,7 @@ void clTitleDisp2::Update() {
         break;
     case 1:
         if (g_countdownPhase <= 2) {
-            fn_8020A734(scale.p, 4, lbl_806DC158, lbl_806DC15C);
+            Tween_Set(scale.p, 4, lbl_806DC158, lbl_806DC15C);
             state = 2;
         }
         break;
@@ -162,7 +162,7 @@ void clTitleDisp2::Update() {
         if (id <= 0) {
             id = 0;
             state = 4;
-            fn_8020A734(slide.p, 7, lbl_806DC160, lbl_806DC164);
+            Tween_Set(slide.p, 7, lbl_806DC160, lbl_806DC164);
         }
     }
     UpdateSprites(this);
@@ -173,9 +173,9 @@ void clTitleDisp2::Update() {
     if (scale.p->Done()) {
         float v = fn_8020A6CC(scale.p);
         if (lbl_806DC15C == v) {
-            fn_8020A734(scale.p, 4, lbl_806DC15C, lbl_806DC158);
+            Tween_Set(scale.p, 4, lbl_806DC15C, lbl_806DC158);
         } else if (lbl_806DC158 == v) {
-            fn_8020A734(scale.p, 1, lbl_806DC158, lbl_806DC158);
+            Tween_Set(scale.p, 1, lbl_806DC158, lbl_806DC158);
         }
     }
 }

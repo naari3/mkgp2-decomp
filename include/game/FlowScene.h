@@ -142,9 +142,9 @@ struct SceneListImpl : FlowSceneList {
 };
 
 extern "C" {
-FlowTask *fn_801F4DC0(FlowSceneList *list, int id);
-void fn_801F4DF0(FlowSceneList *list, FlowTask *task, int mode);
-void fn_801F4D3C(FlowSceneList *list);
+FlowTask *MnTaskManager_Find(FlowSceneList *list, int id);
+void MnTaskManager_Add(FlowSceneList *list, FlowTask *task, int mode);
+void MnTaskManager_KillAll(FlowSceneList *list);
 }
 
 /* Fade helper owned by FlowScene+0x14 (dtor dtor_801F2724). */
@@ -178,7 +178,7 @@ struct FlowFaderF : FlowFader {
 #endif
     virtual void _key2();
     float Value();                       /* fn_8020A6CC */
-    void Set(float from, float to, short dur); /* fn_8020A734 */
+    void Set(float from, float to, short dur); /* Tween_Set */
 };
 
 struct FlowFaderI : FlowFader {
@@ -191,8 +191,8 @@ struct FlowFaderI : FlowFader {
     FlowFaderI() : x(0), y(0), z(0) {}
 #endif
     virtual void _key2();
-    int Value();                         /* fn_8020A788 */
-    void Set(int from, int to, short dur); /* fn_8020A7CC */
+    int Value();                         /* TweenI_GetValue */
+    void Set(int from, int to, short dur); /* TweenI_Set */
 };
 
 struct FlowScene : FlowTask {

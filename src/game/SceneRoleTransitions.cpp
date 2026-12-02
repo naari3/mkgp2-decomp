@@ -57,7 +57,7 @@ inline clRsContinueGP::clRsContinueGP() {
 
 /* Deferred generation: reverse target order. */
 clRsContinue::~clRsContinue() {
-    fn_801F4D3C(list.p);
+    MnTaskManager_KillAll(list.p);
     fn_8020AAD4(ItemDisplay_GetOrCreate());
     ReleaseResource(0x72F);
     ReleaseResource(0x734);

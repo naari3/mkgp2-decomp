@@ -2454,7 +2454,7 @@ autodata files gone). Flags `-RTTI on -rostr -inline deferred,auto`.
   clMnTaskInterface` (the "3, 2, 1" digits, old NamCamCountdown; `Finish` is
   the inline `delete this`, Finish__15clEzNamCamCountFv), `clYTaskManager<clMnTaskInterface>`
   (new shared header `game/types/clYTaskManager.h`: ~ inline, Update/Draw
-  pure, KillAll/Find/Add = fn_801F4D3C/4DC0/4DF0 defined out of the class in
+  pure, KillAll/Find/Add = MnTaskManager_KillAll/4DC0/4DF0 defined out of the class in
   this unit) and `clMnTaskManager` (declared here only: Update/Draw declared
   before the destructor so the key function is Update, keyed in the popup
   unit; this unit's ~clMnTaskManager is __dt__15clMnTaskManagerFv). The counters are
@@ -2728,7 +2728,7 @@ order and no `extab_order`/`text_order` entry is needed.
 - Tween keeps its dummy-key view: the target has no record for it in this
   TU. FadeKey became the real clFloatCntSchedule later the same day (see
   "clFloatCntSchedule / clCntScheduleInterface in clFloatCntSchedule.cpp"). `Tween::Value`/`TweenI::Value` stay the extern "C"
-  `fn_8020A6CC`/`fn_8020A788` forms that matched before.
+  `fn_8020A6CC`/`TweenI_GetValue` forms that matched before.
 
 ### clFloatCntSchedule / clCntScheduleInterface in clFloatCntSchedule.cpp (GC/2.6, 2026-12-01, lane 3)
 

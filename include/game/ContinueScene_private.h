@@ -101,7 +101,7 @@ void fn_80232284(ItemMsgWnd *wnd, float t);
 void ChoicePanel_Choose(CoinPopupDetail *p, int a, int b);
 void fn_80161F28(CoinPopupDetail *p, int flag);
 void ChoicePanel_Close(CoinPopupDetail *p);
-void fn_8020A7CC(FlowFaderI *f, int a, int b, int c);
+void TweenI_Set(FlowFaderI *f, int a, int b, int c);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
 void fn_8020AAD4(ItemDisplay *d);
 void fn_801FE27C(int t);

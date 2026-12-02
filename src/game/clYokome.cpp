@@ -35,7 +35,7 @@ extern "C" InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 #include "game/types/JobTask.h"
 
 extern "C" {
-JobTask *fn_8020CEAC(void);
+JobTask *clMnSystem_Create(void);
 JobTask *fn_80254F74(void);
 }
 
@@ -90,7 +90,7 @@ static inline JobTask *CreateJob(int type) {
     case 12:
     case 13:
     case 14:
-        return fn_8020CEAC();
+        return clMnSystem_Create();
     case 15:
         return new JobTask15;
     default:
@@ -200,7 +200,7 @@ void TweenI::Set(int f, int t, short d) {
     rate = ((t - f) << 16) / d;
 }
 
-extern "C" int fn_8020A788(TweenI *self) {
+extern "C" int TweenI_GetValue(TweenI *self) {
     short n = self->a;
     short t = self->b;
     int result;

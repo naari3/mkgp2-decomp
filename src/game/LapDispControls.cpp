@@ -11,7 +11,7 @@ void SpriteHandle_RecomputeCull(int);
 void SpriteLayer_SetResource(int, int);
 void SpriteHandle_Destroy(int);
 #include "game/types/tween_set_order.h"
-void fn_8020A734(FlowFaderF *,int,float,float);
+void Tween_Set(FlowFaderF *,int,float,float);
 float fn_8020A6CC(FlowFaderF *);
 void SpriteHandle_SetPos(int,float,float);
 void SpriteHandle_SetScale(int,float,float);
@@ -83,11 +83,11 @@ void clLapDisp::Update() {
         if(fade.p->Done()) state=1;
         break;
     case 1:
-        if(g_countdownPhase<=2) { state=2; fn_8020A734(scale.p,4,lbl_806DBDC8,lbl_806DBDCC); }
+        if(g_countdownPhase<=2) { state=2; Tween_Set(scale.p,4,lbl_806DBDC8,lbl_806DBDCC); }
         break;
     case 2:
         scale.p->Step();
-        if(scale.p->Done()) { state=3; fn_8020A734(scale.p,4,lbl_806DBDCC,lbl_806DBDC8); }
+        if(scale.p->Done()) { state=3; Tween_Set(scale.p,4,lbl_806DBDCC,lbl_806DBDC8); }
         break;
     case 3:
         scale.p->Step();
@@ -108,7 +108,7 @@ void clLapDisp::Update() {
         id--;
         if(id<=0) {
             id=0; state=5;
-            fn_8020A734(fade.p,7,lbl_806DBDD0,lbl_806DBDD4);
+            Tween_Set(fade.p,7,lbl_806DBDD0,lbl_806DBDD4);
         }
     }
     if(state!=4) {

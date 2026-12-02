@@ -49,10 +49,10 @@ extern int lbl_803C01C4[15];
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void PreloadResource(int id);
 #include "game/types/tween_set_order.h"
-void fn_8020A734(FlowFader *fader, int frames, float from, float to);
-void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
+void Tween_Set(FlowFader *fader, int frames, float from, float to);
+void TweenI_Set(FlowFader *fader, int a, int b, int c);
 float fn_8020A6CC(FlowFader *fader);
-int fn_8020A788(FlowFader *fader);
+int TweenI_GetValue(FlowFader *fader);
 extern float lbl_803C014C[15][2];
 extern float lbl_803C0228[2][2];
 void ResCtrl_Clear(ResCtrl *ctrl);
@@ -83,8 +83,8 @@ struct clMnPedalFontRight {
         PreloadResource(0x88D);
         PreloadResource(0x88E);
         PreloadResource(0x88F);
-        fn_8020A734(scale.p, 0xA, lbl_806DA894, lbl_806DA898);
-        fn_8020A7CC(fade.p, 0xCC, 0xCC, 0xA);
+        Tween_Set(scale.p, 0xA, lbl_806DA894, lbl_806DA898);
+        TweenI_Set(fade.p, 0xCC, 0xCC, 0xA);
     }
     void SetPos(float px, float py) {
         x = px;
@@ -116,8 +116,8 @@ struct clMnPedalFontLeft {
         PreloadResource(0x88C);
         PreloadResource(0x890);
         PreloadResource(0x8A7);
-        fn_8020A734(scale.p, 0x46, lbl_806DA894, lbl_806DA894);
-        fn_8020A7CC(fade.p, 0xCC, 0xCC, 0x46);
+        Tween_Set(scale.p, 0x46, lbl_806DA894, lbl_806DA894);
+        TweenI_Set(fade.p, 0xCC, 0xCC, 0x46);
     }
     void SetPos(float px, float py) {
         x = px;

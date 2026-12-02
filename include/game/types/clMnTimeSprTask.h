@@ -24,8 +24,8 @@ struct clMnTimeLightsSpr : clMnTaskInterface {
             index = idx;
         }
         PreloadResource(lbl_803C01C4[index]);
-        fn_8020A734(scale.p, 1, lbl_806DA878, lbl_806DA878);
-        fn_8020A7CC(fade.p, 0, 0, 1);
+        Tween_Set(scale.p, 1, lbl_806DA878, lbl_806DA878);
+        TweenI_Set(fade.p, 0, 0, 1);
     }
     ~clMnTimeLightsSpr();
     virtual void Finish();
@@ -56,8 +56,8 @@ struct clMnTimeNumSpr : clMnTaskInterface {
         for (i = 0, res = lbl_803C0200; i < 10; i++, res++) {
             PreloadResource(*res);
         }
-        fn_8020A734(scale.p, 0x1E, lbl_806DA878, lbl_806DA87C);
-        fn_8020A7CC(fade.p, 0xFF, 0, 0x3C);
+        Tween_Set(scale.p, 0x1E, lbl_806DA878, lbl_806DA87C);
+        TweenI_Set(fade.p, 0xFF, 0, 0x3C);
     }
     ~clMnTimeNumSpr();
     virtual void Finish();

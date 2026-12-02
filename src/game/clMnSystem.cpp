@@ -70,7 +70,7 @@ clMnSystem::~clMnSystem() {
     g_pInputState = 0;
 }
 
-extern "C" clMnSystem *fn_8020CEAC(void) {
+extern "C" clMnSystem *clMnSystem_Create(void) {
     return new clMnSystem;
 }
 
@@ -145,7 +145,7 @@ void clMnSystem::StartTask(int st) {
                 in->held = 0;
                 in->edge = 0;
             }
-            task = fn_8020C7F4();
+            task = clMnSystem01_Create();
             break;
         case 4:
             break;

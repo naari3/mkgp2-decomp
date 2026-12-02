@@ -27,7 +27,7 @@ public:
     clFloatCounter(float v) : x(v), y(v), z(v) {}
     virtual ~clFloatCounter() {}
     float Value();                       /* fn_8020A6CC */
-    void Set(float from, float to, short dur); /* fn_8020A734 */
+    void Set(float from, float to, short dur); /* Tween_Set */
 };
 class clIntCounter : public clCounterInterface {
 public:
@@ -36,7 +36,7 @@ public:
     int z;
     clIntCounter() : x(0), y(0), z(0) {}
     virtual ~clIntCounter() {}
-    int Value();                         /* fn_8020A788 */
-    void Set(int from, int to, short dur); /* fn_8020A7CC */
+    int Value();                         /* TweenI_GetValue */
+    void Set(int from, int to, short dur); /* TweenI_Set */
 };
 #endif

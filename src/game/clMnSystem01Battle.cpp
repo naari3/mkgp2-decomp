@@ -3,7 +3,7 @@
 #include "game/types/clMnSystem01Battle.h"
 
 static inline void AddInitialTask(FlowSceneList *l) {
-    fn_801F4DF0(l, clMnBackTask_Create(0), 2);
+    MnTaskManager_Add(l, clMnBackTask_Create(0), 2);
 }
 
 clMnSystem01Battle::clMnSystem01Battle() : list(new SceneListImpl), fade(new FlowFaderI), task(0), state(0) {
@@ -17,7 +17,7 @@ clMnSystem01Battle::clMnSystem01Battle() : list(new SceneListImpl), fade(new Flo
     } else {
         state = 2;
     }
-    fn_8020A7CC(fade.p, 0xFF, 0, 0xF);
+    TweenI_Set(fade.p, 0xFF, 0, 0xF);
     if (SyncSlot_GetHostSend() != 0) {
         SyncSlot_GetHostSend()->kind = 1;
     }
@@ -27,11 +27,11 @@ clMnSystem01Battle::clMnSystem01Battle() : list(new SceneListImpl), fade(new Flo
 }
 
 clMnSystem01Battle::~clMnSystem01Battle() {
-    fn_801F4D3C(list.p);
+    MnTaskManager_KillAll(list.p);
     clMnLabelManager_Free();
 }
 
-extern "C" clMnSystem01Battle *fn_8020B994(void) {
+extern "C" clMnSystem01Battle *clMnSystem01Battle_Create(void) {
     return new clMnSystem01Battle;
 }
 
@@ -76,11 +76,11 @@ void clMnSystem01Battle::OnTaskDone(int st) {
             break;
         case 4:
         case 5:
-            fn_8020A7CC(fade.p, 0, 0xFF, 0xF);
+            TweenI_Set(fade.p, 0, 0xFF, 0xF);
             state = 7;
             break;
         case 7:
-            fn_8020A7CC(fade.p, 0xFF, 0, 0xF);
+            TweenI_Set(fade.p, 0xFF, 0, 0xF);
             state = 0xB;
             break;
         case 11:
@@ -88,7 +88,7 @@ void clMnSystem01Battle::OnTaskDone(int st) {
             break;
         case 12:
             state = -1;
-            fn_8020A7CC(fade.p, 0, 0xFF, 0xF);
+            TweenI_Set(fade.p, 0, 0xFF, 0xF);
             break;
         }
         if (task != 0) {
@@ -109,7 +109,7 @@ void clMnSystem01Battle::Update() {
     clMnLabelManager_Update();
     list.p->Update();
     if (task == 0) {
-        if (state == -1 && fn_8020A788(fade.p) == 0xFF) {
+        if (state == -1 && TweenI_GetValue(fade.p) == 0xFF) {
             fn_802043B8(list.p, 0);
             done = true;
         } else {
@@ -124,7 +124,7 @@ void clMnSystem01Battle::Update() {
         }
     }
     ResCtrl ctrl;
-    unsigned char a = fn_8020A788(fade.p);
+    unsigned char a = TweenI_GetValue(fade.p);
     ctrl.mode = 2;
     ctrl.SetSize(640.0f, 480.0f);
     ctrl.Show(320.0f, 240.0f, 1.0f);

@@ -103,7 +103,7 @@ auto_ONKARTHIT_block.c の dtor 11 連隊 + KartItem/CarObject 大物はこの�
 ## cxc_u12_f9aac_20261105
 Source: Codex worker cxc_u12_f9aac_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 3 fn / 2084 B.
 
-fn_801FA024 factory: canonical SceneListImpl + VHolder<FlowSceneList> and FlowFaderI generate exact 496-byte primary text and exact 180-byte primary EH. Compiler spells VHolder<FlowFaderI> destructor with length 21, despite old reference maps containing length 20. Bridge length 21 to dtor_801F2724. Extra weak destructor EH must be judged on owned ranges and full-link discard.
+clMnCard_Create factory: canonical SceneListImpl + VHolder<FlowSceneList> and FlowFaderI generate exact 496-byte primary text and exact 180-byte primary EH. Compiler spells VHolder<FlowFaderI> destructor with length 21, despite old reference maps containing length 20. Bridge length 21 to dtor_801F2724. Extra weak destructor EH must be judged on owned ranges and full-link discard.
 
 ## c2_i2_8020007c_20261105
 Source: Codex worker c2_i2_8020007c_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 7 fn / 752 B.
@@ -353,7 +353,7 @@ c5_s11: MsgPopup_Open popup open needs explicit else return 0 when both cur and 
 ## c5_s12_anon8020aad4_20261105
 Source: Codex worker c5_s12_anon8020aad4_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 668 B.
 
-c5_s12: BattleMenu ctor 8020BACC cached list r28->r30 resolves by extracting fn_801F4DF0(l,clMnBackTask_Create(0),2) into static inline AddInitialTask(FlowSceneList *l). Exact 668-byte text, 52-byte data and owned 96-byte EH/12-byte index after bridging @106 jump table, @107/@108 EH names; append weak copies in extab_order and add DATA_ALIGN4_WEAK_TUS. Coordinator full build SHA-1 OK; main.elf fn at 8020BACC size668 with source input true. Same helper fixes GrandPrix list but leaves cup r29 vs r30 (99.77401%). AAD4 switch/if forms fail to retain target branch-over-branch. ItemShowcase aggregate-reference or aggregate-part representation leaves same extra base move.
+c5_s12: BattleMenu ctor 8020BACC cached list r28->r30 resolves by extracting MnTaskManager_Add(l,clMnBackTask_Create(0),2) into static inline AddInitialTask(FlowSceneList *l). Exact 668-byte text, 52-byte data and owned 96-byte EH/12-byte index after bridging @106 jump table, @107/@108 EH names; append weak copies in extab_order and add DATA_ALIGN4_WEAK_TUS. Coordinator full build SHA-1 OK; main.elf fn at 8020BACC size668 with source input true. Same helper fixes GrandPrix list but leaves cup r29 vs r30 (99.77401%). AAD4 switch/if forms fail to retain target branch-over-branch. ItemShowcase aggregate-reference or aggregate-part representation leaves same extra base move.
 
 ## c5_s13_anon8020c974_20261105
 Source: Codex worker c5_s13_anon8020c974_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 728 B.
@@ -1053,7 +1053,7 @@ c16_u127 TitleNameHud ctor: redundant final k/n counter pair is unnecessary; a f
 ## c17_u3_20261107
 Source: Codex worker c17_u3_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c17_u3: fn_8020A788 accumulator spelling (int value=rate*t; value >>=16; value +=from; return value) improves 92.05882 to93.82353 under unchanged GC/2.6 flags. All target instructions through srawi match; target final add r0,r3,r0 + mr r3,r0 remains versus source add r3,r3,r0. Static inline fixed-multiply helper is baseline-identical; separate origin accumulator reverts to baseline. Keep NM; one-function TU offers no rescue split.
+c17_u3: TweenI_GetValue accumulator spelling (int value=rate*t; value >>=16; value +=from; return value) improves 92.05882 to93.82353 under unchanged GC/2.6 flags. All target instructions through srawi match; target final add r0,r3,r0 + mr r3,r0 remains versus source add r3,r3,r0. Static inline fixed-multiply helper is baseline-identical; separate origin accumulator reverts to baseline. Keep NM; one-function TU offers no rescue split.
 
 ## c17_u8_20261107
 Source: Codex worker c17_u8_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 104 B.

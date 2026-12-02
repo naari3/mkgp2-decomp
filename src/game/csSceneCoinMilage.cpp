@@ -856,7 +856,7 @@ static inline void SetItemSprites(ItemWnd *w, float alpha) {
     w->spr[2]->alpha = alpha;
 }
 
-extern "C" clCSSceneCoinMilage *fn_80223500(void);
+extern "C" clCSSceneCoinMilage *clCSSceneCoinMilage_Create(void);
 void clGetCoinSum::Draw() {
         SpriteAnim_Draw(spr.get());
         if (isJapanese() == 0) {
@@ -1184,7 +1184,7 @@ clCSSceneCoinMilage::~clCSSceneCoinMilage() {
     fn_801699D8(0, 0);
     fn_80169C44();
 }
-extern "C" clCSSceneCoinMilage *fn_80223500(void) {
+extern "C" clCSSceneCoinMilage *clCSSceneCoinMilage_Create(void) {
     return new clCSSceneCoinMilage;
 }
 void clCSSceneCoinMilage::Destroy() {

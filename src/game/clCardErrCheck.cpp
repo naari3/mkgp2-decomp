@@ -29,11 +29,11 @@ int Sci2Card_GetPrintErrorCode(void);
 }
 
 extern "C" bool fn_801FD924(FlowController *self) {
-    return fn_801F4DC0(self->owner, 100) != 0;
+    return MnTaskManager_Find(self->owner, 100) != 0;
 }
 
 clCardErrCheck::~clCardErrCheck() {
-    fn_801F4D3C(list.p);
+    MnTaskManager_KillAll(list.p);
 }
 
 clCardErrCheck::clCardErrCheck() : list(new SceneListImpl) {

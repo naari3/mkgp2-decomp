@@ -45,8 +45,8 @@ struct clRubBack {
     clRubBack()
         : active(0), x(lbl_806DC090), y(lbl_806DC094), frame(0), loop(0), loops(6),
           scale(new FlowFaderF(lbl_806DC088)), fade(new FlowFaderI) {
-        fn_8020A734(scale.p, 0xD, lbl_806DC088, lbl_806DC08C);
-        fn_8020A7CC(fade.p, 0, 0xFF, 0xD);
+        Tween_Set(scale.p, 0xD, lbl_806DC088, lbl_806DC08C);
+        TweenI_Set(fade.p, 0, 0xFF, 0xD);
         {
             ResCtrl rc;
             rc.resId = isJapanese() == 0 ? 0x155C : 0xD7C;
@@ -88,9 +88,9 @@ clRubMark::clRubMark()
     : active(0), x(lbl_806DC090), y(lbl_806DC094), item(0), kind(-1), frame(0), loop(0),
       scale(new FlowFaderF(lbl_806DC088)), fade0(new FlowFaderI), fade1(new FlowFaderI) {
     int i;
-    fn_8020A734(scale.p, 0xD, lbl_806DC0A4, lbl_806DC098);
-    fn_8020A7CC(fade0.p, 0, 0xFF, 0xD);
-    fn_8020A7CC(fade1.p, 0, 0, 9);
+    Tween_Set(scale.p, 0xD, lbl_806DC0A4, lbl_806DC098);
+    TweenI_Set(fade0.p, 0, 0xFF, 0xD);
+    TweenI_Set(fade1.p, 0, 0, 9);
     {
         ResCtrl rc;
         ResCtrl_Clear(&rc);
@@ -129,9 +129,9 @@ void clRubMark::Show(int id) {
         item = src;
         frame = 0;
         loop = 0;
-        fn_8020A734(scale.p, 0xD, lbl_806DC0A4, lbl_806DC098);
-        fn_8020A7CC(fade0.p, 0, 0xFF, 0xD);
-        fn_8020A7CC(fade1.p, 0, 0, 9);
+        Tween_Set(scale.p, 0xD, lbl_806DC0A4, lbl_806DC098);
+        TweenI_Set(fade0.p, 0, 0xFF, 0xD);
+        TweenI_Set(fade1.p, 0, 0, 9);
         kind = -1;
         switch (item) {
         case 0x2E:
@@ -187,8 +187,8 @@ void clRubMark::Update() {
         px = lbl_806DC09C * t + x;
         py = lbl_806DC0A0 * t + y;
         unsigned char alpha[2] = {0, 0};
-        alpha[0] = fn_8020A788(fade0.p);
-        alpha[1] = fn_8020A788(fade1.p);
+        alpha[0] = TweenI_GetValue(fade0.p);
+        alpha[1] = TweenI_GetValue(fade1.p);
         for (i = 0; i <= 1; i++) {
             SpriteHandle_SetPos(sprites[i], px, py);
             SpriteHandle_SetScale(sprites[i], t, t);
@@ -212,9 +212,9 @@ void clRubMark::Update() {
     if (loop == 0) {
         if (fade1.p->Done()) {
             if (frame == 9) {
-                fn_8020A7CC(fade1.p, 0, 0xFF, 4);
+                TweenI_Set(fade1.p, 0, 0xFF, 4);
             } else if (frame == 0xD) {
-                fn_8020A7CC(fade1.p, 0xFF, 0, 4);
+                TweenI_Set(fade1.p, 0xFF, 0, 4);
             }
         }
         frame++;
@@ -225,9 +225,9 @@ void clRubMark::Update() {
     } else {
         if (fade1.p->Done()) {
             if (frame == 3) {
-                fn_8020A7CC(fade1.p, 0, 0xFF, 5);
+                TweenI_Set(fade1.p, 0, 0xFF, 5);
             } else if (frame == 8) {
-                fn_8020A7CC(fade1.p, 0xFF, 0, 4);
+                TweenI_Set(fade1.p, 0xFF, 0, 4);
             }
         }
         frame++;
@@ -255,14 +255,14 @@ void clRubBack::Update() {
         float s = fn_8020A6CC(scale.p);
         SpriteHandle_SetPos(sprite, px, py);
         SpriteHandle_SetScale(sprite, s, s);
-        SpriteHandle_SetCornerAlpha(sprite, fn_8020A788(fade.p));
+        SpriteHandle_SetCornerAlpha(sprite, TweenI_GetValue(fade.p));
         scale.p->Step();
         fade.p->Step();
         if (loop == 0) {
             if (frame == 0xD) {
-                fn_8020A734(scale.p, 7, lbl_806DC08C, lbl_806DC098);
+                Tween_Set(scale.p, 7, lbl_806DC08C, lbl_806DC098);
             } else if (frame == 0x14) {
-                fn_8020A7CC(fade.p, 0xFF, 0, 4);
+                TweenI_Set(fade.p, 0xFF, 0, 4);
             }
             frame++;
             if (frame >= 0x18) {
@@ -271,11 +271,11 @@ void clRubBack::Update() {
             }
         } else {
             if (frame == 0) {
-                fn_8020A734(scale.p, 7, lbl_806DC098, lbl_806DC08C);
-                fn_8020A7CC(fade.p, 0, 0xFF, 7);
+                Tween_Set(scale.p, 7, lbl_806DC098, lbl_806DC08C);
+                TweenI_Set(fade.p, 0, 0xFF, 7);
             } else if (frame == 7) {
-                fn_8020A734(scale.p, 7, lbl_806DC08C, lbl_806DC098);
-                fn_8020A7CC(fade.p, 0xFF, 0, 4);
+                Tween_Set(scale.p, 7, lbl_806DC08C, lbl_806DC098);
+                TweenI_Set(fade.p, 0xFF, 0, 4);
             }
             frame++;
             if (frame >= 0x14) {
@@ -320,8 +320,8 @@ void clRubDisp::Show(int id) {
             f->frame = 0;
             f->loop = 0;
             f->loops = 6;
-            fn_8020A734(f->scale.p, 0xD, lbl_806DC088, lbl_806DC08C);
-            fn_8020A7CC(f->fade.p, 0, 0xFF, 0xD);
+            Tween_Set(f->scale.p, 0xD, lbl_806DC088, lbl_806DC08C);
+            TweenI_Set(f->fade.p, 0, 0xFF, 0xD);
         }
         SpriteHandle_SetActiveFlag(f->sprite, f->active);
     }

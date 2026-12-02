@@ -125,7 +125,7 @@ void fn_80161F28(CoinPopupDetail *p, int flag);
 void ChoicePanel_Draw(CoinPopupDetail *p);
 void ChoicePanel_Update(CoinPopupDetail *p, int dir, int b);
 void **fn_80146000(void *list, int index);
-void fn_8020A7CC(FlowFaderI *f, int a, int b, int c);
+void TweenI_Set(FlowFaderI *f, int a, int b, int c);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
 void fn_8020AAD4(ItemDisplay *d);
 void fn_801FE27C(int t);
@@ -253,7 +253,7 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
     autoQuit = 1;
     detail = new CoinPopupDetail(0, 0, 8);
     detail->SetRect(lbl_806DC06C, lbl_806DC070, lbl_806DC074, lbl_806DC070);
-    fn_8020A7CC(fader.p, 0, 0x1E, 0x1E);
+    TweenI_Set(fader.p, 0, 0x1E, 0x1E);
     state = 1;
     CreditMgr_SetActiveSlot(1);
     waiter = new SyncWaiter;
@@ -334,7 +334,7 @@ void clRsContinueTaskBT::Select() {
     fn_801FE27C((int)timeLeft);
     fn_80232284(ItemMsg_Get(), timeLeft);
     if (timeLeft > lbl_806DC05C && noCred && noCredit != noCred && !started && cursor > 0) {
-        fn_8020A7CC(fader.p, 0, 0xF, 0xF);
+        TweenI_Set(fader.p, 0, 0xF, 0xF);
         started = 1;
         state = 4;
     }

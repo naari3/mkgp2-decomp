@@ -12,7 +12,7 @@ void clMnSystem01Single::Update() {
     clMnLabelManager_Update();
     list.p->Update();
     if (task == 0) {
-        if (state == -1 && fn_8020A788(fade.p) == 0xFF) {
+        if (state == -1 && TweenI_GetValue(fade.p) == 0xFF) {
             fn_802043B8(list.p, 0);
             done = true;
         } else {
@@ -27,7 +27,7 @@ void clMnSystem01Single::Update() {
         }
     }
     ResCtrl ctrl;
-    unsigned char a = fn_8020A788(fade.p);
+    unsigned char a = TweenI_GetValue(fade.p);
     ctrl.mode = 2;
     ctrl.SetSize(640.0f, 480.0f);
     ctrl.Show(320.0f, 240.0f, 1.0f);
@@ -57,7 +57,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
             } else if (g_playerData.camera == 0) {
                 state = 0;
             } else {
-                fn_8020A7CC(fade.p, 0, 0xFF, 0xF);
+                TweenI_Set(fade.p, 0, 0xFF, 0xF);
                 state = 7;
             }
             break;
@@ -71,7 +71,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
                 if (g_playerData.camera == 0) {
                     state = 0;
                 } else {
-                    fn_8020A7CC(fade.p, 0, 0xFF, 0xF);
+                    TweenI_Set(fade.p, 0, 0xFF, 0xF);
                     state = 7;
                 }
             } else {
@@ -82,12 +82,12 @@ void clMnSystem01Single::OnTaskDone(int st) {
             if (pd->camera == 0) {
                 state = 0;
             } else {
-                fn_8020A7CC(fade.p, 0, 0xFF, 0xF);
+                TweenI_Set(fade.p, 0, 0xFF, 0xF);
                 state = 7;
             }
             break;
         case 7:
-            fn_8020A7CC(fade.p, 0xFF, 0, 0xF);
+            TweenI_Set(fade.p, 0xFF, 0, 0xF);
             state = 0;
             break;
         case 6:
@@ -98,7 +98,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
             break;
         case 12:
             state = -1;
-            fn_8020A7CC(fade.p, 0, 0xFF, 0xF);
+            TweenI_Set(fade.p, 0, 0xFF, 0xF);
             break;
         }
         if (task != 0) {
@@ -112,18 +112,18 @@ void clMnSystem01Single::Destroy() {
     delete this;
 }
 
-extern "C" clMnSystem01Single *fn_8020C254(void) {
+extern "C" clMnSystem01Single *clMnSystem01Single_Create(void) {
     return new clMnSystem01Single;
 }
 
 clMnSystem01Single::~clMnSystem01Single() {
-    fn_801F4D3C(list.p);
+    MnTaskManager_KillAll(list.p);
     clMnLabelManager_Free();
 }
 
 
 static inline void AddInitialTask(FlowSceneList *l) {
-    fn_801F4DF0(l, clMnBackTask_Create(0), 2);
+    MnTaskManager_Add(l, clMnBackTask_Create(0), 2);
 }
 
 clMnSystem01Single::clMnSystem01Single() : list(new SceneListImpl), fade(new FlowFaderI), task(0), state(0) {
@@ -148,7 +148,7 @@ clMnSystem01Single::clMnSystem01Single() : list(new SceneListImpl), fade(new Flo
         }
         break;
     }
-    fn_8020A7CC(fade.p, 0xFF, 0, 0xF);
+    TweenI_Set(fade.p, 0xFF, 0, 0xF);
     ClSound_PlayBgmStream(1, 0);
     clStream_setVolume(1, fn_801932F8());
     AddInitialTask(list.p);
@@ -171,15 +171,15 @@ clMnSystem01Single::clMnSystem01Single() : list(new SceneListImpl), fade(new Flo
             case 12:
                 break;
             case 1:
-                task = fn_801FA024();
+                task = clMnCard_Create();
                 break;
             case 5:
                 clMnLabel_Select(0xF);
                 task = fn_8015B6D0();
                 break;
             case 7:
-                if (fn_8020A788(fade.p) == 0xFF) {
-                    fn_8020A7CC(fade.p, 0, 0, 1);
+                if (TweenI_GetValue(fade.p) == 0xFF) {
+                    TweenI_Set(fade.p, 0, 0, 1);
                     task = clEzNamCam2_Create(chara, 0);
                 }
                 break;

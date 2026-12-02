@@ -7,7 +7,7 @@
  * Update/Draw pair (RTTI name "clYTaskManager<clMnTaskInterface>", record
  * 0x806D0040). The clMnTaskInterface instance's table (0x804E533C), its
  * destructor (fn_801F4C7C) and the three list operations below
- * (fn_801F4D3C, fn_801F4DC0, fn_801F4DF0) are generated in
+ * (MnTaskManager_KillAll, MnTaskManager_Find, MnTaskManager_Add) are generated in
  * game/NamCamFlow.cpp, the first unit that uses them; other units only
  * declare them (the members are defined at the end of this header, for the
  * unit that defines CLYTASKMANAGER_MEMBERS).
@@ -42,9 +42,9 @@ public:
     }
     virtual void Update() = 0;
     virtual void Draw() = 0;
-    void KillAll();                /* fn_801F4D3C */
-    T *Find(int id);               /* fn_801F4DC0 */
-    int Add(T *task, int mode);    /* fn_801F4DF0 */
+    void KillAll();                /* MnTaskManager_KillAll */
+    T *Find(int id);               /* MnTaskManager_Find */
+    int Add(T *task, int mode);    /* MnTaskManager_Add */
     clYTaskList entries;
 };
 

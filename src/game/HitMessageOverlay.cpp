@@ -134,7 +134,7 @@ extern int FaceEffect_GetEmblemRes(int set);
 extern unsigned char fn_80231B74(int line);
 extern unsigned char FaceEffect_GetSlotRes(int *outVoice, int *outLine, int *outExtra, int set, int character);
 #include "game/types/tween_set_order.h"
-void fn_8020A734(clFloatCounter *t, int frames, float from, float to);
+void Tween_Set(clFloatCounter *t, int frames, float from, float to);
 float fn_8020A6CC(clFloatCounter *t);
 void ResCtrl_Clear(ResCtrl *c);
 void SpriteHandle_DrawOnce(ResCtrl *c, int layer);
@@ -209,7 +209,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
     HitMessageOverlay_bss_806D147C++;
     Tween_Tick(HitMessageOverlay_bss_806D148C);
     if (HitMessageOverlay_bss_806D147C == 0xA6) {
-        fn_8020A734(HitMessageOverlay_bss_806D148C, 0x10, lbl_806D4E90, lbl_806D4E98);
+        Tween_Set(HitMessageOverlay_bss_806D148C, 0x10, lbl_806D4E90, lbl_806D4E98);
     }
     if (HitMessageOverlay_bss_806D147C == 0xB6) {
         HitMessageOverlay_data_806CF274 = -1;
@@ -227,9 +227,9 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
     Tween_Tick(HitMessageOverlay_bss_806D1490);
     HitMessageOverlay_bss_806D1480 = (HitMessageOverlay_bss_806D1480 + 1) % 20;
     if (HitMessageOverlay_bss_806D1480 == 0) {
-        fn_8020A734(HitMessageOverlay_bss_806D1490, 10, lbl_806D4E90, lbl_806D4E94);
+        Tween_Set(HitMessageOverlay_bss_806D1490, 10, lbl_806D4E90, lbl_806D4E94);
     } else if (HitMessageOverlay_bss_806D1480 == 10) {
-        fn_8020A734(HitMessageOverlay_bss_806D1490, 10, lbl_806D4E94, lbl_806D4E90);
+        Tween_Set(HitMessageOverlay_bss_806D1490, 10, lbl_806D4E94, lbl_806D4E90);
     }
 
     if (HitMessageOverlay_data_806CF274 == -1) {
@@ -349,8 +349,8 @@ extern "C" int HitMessageOverlay_Show(HitKart *src, HitKart *dst, unsigned char 
     HitMessageOverlay_bss_806D1480 = 0;
     HitMessageOverlay_bss_806D1484 = lbl_806D4E90;
     HitMessageOverlay_bss_806D1488 = lbl_806D4E94;
-    fn_8020A734(HitMessageOverlay_bss_806D148C, 0x10, lbl_806D4E98, lbl_806D4E90);
-    fn_8020A734(HitMessageOverlay_bss_806D1490, 0xA, lbl_806D4E90, lbl_806D4E94);
+    Tween_Set(HitMessageOverlay_bss_806D148C, 0x10, lbl_806D4E98, lbl_806D4E90);
+    Tween_Set(HitMessageOverlay_bss_806D1490, 0xA, lbl_806D4E90, lbl_806D4E94);
     return 1;
 }
 

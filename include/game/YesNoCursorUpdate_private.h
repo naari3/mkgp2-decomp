@@ -9,8 +9,8 @@ extern const float lbl_806DAB18;
 extern const float lbl_806DAB20;
 extern const float lbl_806DAB54;
 #include "game/types/tween_set_order.h"
-void fn_8020A734(FlowFader *fader, int frames, float from, float to);
-int fn_8020A788(FlowFader *fader);
+void Tween_Set(FlowFader *fader, int frames, float from, float to);
+int TweenI_GetValue(FlowFader *fader);
 }
 
 #include "game/types/YesNoSpark.h"

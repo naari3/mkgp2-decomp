@@ -90,7 +90,7 @@ extern unsigned char YesNoButton_RTTI_806D02B0[8];
 
 
 static inline void SpawnSpark(FlowSceneList *l, int id, int layer, float x, float y, unsigned char flag) {
-    fn_801F4DF0(l, new clMnCdAllowDraw(id, layer, x, y, flag), 0);
+    MnTaskManager_Add(l, new clMnCdAllowDraw(id, layer, x, y, flag), 0);
 }
 
 
@@ -567,12 +567,12 @@ void clMnYesNoManager_Load(int layer);
 static inline void CloseButton(clMnYesNoInterface *b) {
     if (b && b->state <= 1) {
         if (b->selected) {
-            fn_8020A734(b->appear.p, 5, lbl_806DAB20, lbl_806DAB18);
-            fn_8020A734(b->offX.p, 0xA, lbl_806DAB10, lbl_806DAB10);
-            fn_8020A734(b->offY.p, 0xA, lbl_806DAB10, lbl_806DAB10);
-            fn_8020A7CC(b->alphaF.p, 0xFF, 0xFF, 0xA);
+            Tween_Set(b->appear.p, 5, lbl_806DAB20, lbl_806DAB18);
+            Tween_Set(b->offX.p, 0xA, lbl_806DAB10, lbl_806DAB10);
+            Tween_Set(b->offY.p, 0xA, lbl_806DAB10, lbl_806DAB10);
+            TweenI_Set(b->alphaF.p, 0xFF, 0xFF, 0xA);
         } else {
-            fn_8020A734(b->appear.p, 0xA, lbl_806DAB20, lbl_806DAB10);
+            Tween_Set(b->appear.p, 0xA, lbl_806DAB20, lbl_806DAB10);
         }
         b->state = 2;
     }
@@ -637,18 +637,18 @@ clMnYesNoInterface::clMnYesNoInterface(int kind_, bool flag, int layer_, int id)
     scaleX = scale;
     scaleY = scale;
     alpha = 0xFF;
-    fn_8020A734(fade.p, 1, lbl_806DAB10, lbl_806DAB10);
-    fn_8020A734(appear.p, 0xF, lbl_806DAB10, lbl_806DAB98);
-    fn_8020A734(offX.p, 1, lbl_806DAB10, lbl_806DAB10);
-    fn_8020A734(offY.p, 1, lbl_806DAB10, lbl_806DAB10);
-    fn_8020A7CC(alphaF.p, 0xFF, 0xFF, 1);
+    Tween_Set(fade.p, 1, lbl_806DAB10, lbl_806DAB10);
+    Tween_Set(appear.p, 0xF, lbl_806DAB10, lbl_806DAB98);
+    Tween_Set(offX.p, 1, lbl_806DAB10, lbl_806DAB10);
+    Tween_Set(offY.p, 1, lbl_806DAB10, lbl_806DAB10);
+    TweenI_Set(alphaF.p, 0xFF, 0xFF, 1);
     if (selected) {
-        fn_8020A734(pulse.p, 1, lbl_806DAB20, lbl_806DAB20);
+        Tween_Set(pulse.p, 1, lbl_806DAB20, lbl_806DAB20);
     } else {
-        fn_8020A734(pulse.p, 1, lbl_806DAB18, lbl_806DAB18);
+        Tween_Set(pulse.p, 1, lbl_806DAB18, lbl_806DAB18);
     }
-    fn_8020A734(zoomX.p, 1, lbl_806DAB20, lbl_806DAB20);
-    fn_8020A734(zoomY.p, 1, lbl_806DAB20, lbl_806DAB20);
+    Tween_Set(zoomX.p, 1, lbl_806DAB20, lbl_806DAB20);
+    Tween_Set(zoomY.p, 1, lbl_806DAB20, lbl_806DAB20);
 }
 
 clMnYesNoInterface::~clMnYesNoInterface() {}
@@ -664,26 +664,26 @@ void clMnYesNoInterface::Animate() {
     scale = lbl_806DAB18 * a;
     scaleX = scale * fn_8020A6CC(zoomX.p);
     scaleY = scale * fn_8020A6CC(zoomY.p);
-    alpha = fn_8020A788(alphaF.p);
+    alpha = TweenI_GetValue(alphaF.p);
     fade.p->Step();
     pulse.p->Step();
     if (pulse.p->Done()) {
         float v = fn_8020A6CC(pulse.p);
         if (lbl_806DAB24 == v) {
             if (sel) {
-                fn_8020A734(fade.p, 5, lbl_806DAB30, lbl_806DAB2C);
-                fn_8020A734(pulse.p, 5, lbl_806DAB24, lbl_806DAB20);
+                Tween_Set(fade.p, 5, lbl_806DAB30, lbl_806DAB2C);
+                Tween_Set(pulse.p, 5, lbl_806DAB24, lbl_806DAB20);
             } else {
-                fn_8020A734(fade.p, 5, lbl_806DAB30, lbl_806DAB14);
-                fn_8020A734(pulse.p, 5, lbl_806DAB24, lbl_806DAB1C);
+                Tween_Set(fade.p, 5, lbl_806DAB30, lbl_806DAB14);
+                Tween_Set(pulse.p, 5, lbl_806DAB24, lbl_806DAB1C);
             }
         } else if (lbl_806DAB1C == v) {
             if (sel) {
-                fn_8020A734(fade.p, 5, lbl_806DAB14, lbl_806DAB30);
-                fn_8020A734(pulse.p, 5, lbl_806DAB1C, lbl_806DAB24);
+                Tween_Set(fade.p, 5, lbl_806DAB14, lbl_806DAB30);
+                Tween_Set(pulse.p, 5, lbl_806DAB1C, lbl_806DAB24);
             } else {
-                fn_8020A734(fade.p, 5, lbl_806DAB14, lbl_806DAB10);
-                fn_8020A734(pulse.p, 5, lbl_806DAB1C, lbl_806DAB18);
+                Tween_Set(fade.p, 5, lbl_806DAB14, lbl_806DAB10);
+                Tween_Set(pulse.p, 5, lbl_806DAB1C, lbl_806DAB18);
             }
         }
     }
@@ -693,20 +693,20 @@ void clMnYesNoInterface::Animate() {
         if (zoomX.p->Done()) {
             float v = fn_8020A6CC(zoomX.p);
             if (lbl_806DAB24 == v) {
-                fn_8020A734(zoomX.p, 5, lbl_806DAB24, lbl_806DAB28);
-                fn_8020A734(zoomY.p, 5, lbl_806DAB28, lbl_806DAB24);
+                Tween_Set(zoomX.p, 5, lbl_806DAB24, lbl_806DAB28);
+                Tween_Set(zoomY.p, 5, lbl_806DAB28, lbl_806DAB24);
             } else if (lbl_806DAB28 == v) {
-                fn_8020A734(zoomX.p, 0xF, lbl_806DAB28, lbl_806DAB90);
-                fn_8020A734(zoomY.p, 0xF, lbl_806DAB24, lbl_806DAB94);
+                Tween_Set(zoomX.p, 0xF, lbl_806DAB28, lbl_806DAB90);
+                Tween_Set(zoomY.p, 0xF, lbl_806DAB24, lbl_806DAB94);
             } else if (lbl_806DAB90 == v) {
-                fn_8020A734(zoomX.p, 5, lbl_806DAB90, lbl_806DAB94);
-                fn_8020A734(zoomY.p, 5, lbl_806DAB94, lbl_806DAB90);
+                Tween_Set(zoomX.p, 5, lbl_806DAB90, lbl_806DAB94);
+                Tween_Set(zoomY.p, 5, lbl_806DAB94, lbl_806DAB90);
             } else if (lbl_806DAB94 == v) {
-                fn_8020A734(zoomX.p, 0xA, lbl_806DAB94, lbl_806DAB20);
-                fn_8020A734(zoomY.p, 0xA, lbl_806DAB90, lbl_806DAB20);
+                Tween_Set(zoomX.p, 0xA, lbl_806DAB94, lbl_806DAB20);
+                Tween_Set(zoomY.p, 0xA, lbl_806DAB90, lbl_806DAB20);
             } else {
-                fn_8020A734(zoomX.p, 0xF, lbl_806DAB20, lbl_806DAB24);
-                fn_8020A734(zoomY.p, 0xF, lbl_806DAB20, lbl_806DAB28);
+                Tween_Set(zoomX.p, 0xF, lbl_806DAB20, lbl_806DAB24);
+                Tween_Set(zoomY.p, 0xF, lbl_806DAB20, lbl_806DAB28);
             }
         }
     }
@@ -719,22 +719,22 @@ void clMnYesNoInterface::Animate() {
         switch (state) {
         case 0:
             if (lbl_806DAB98 == v) {
-                fn_8020A734(appear.p, 5, lbl_806DAB98, lbl_806DAB20);
+                Tween_Set(appear.p, 5, lbl_806DAB98, lbl_806DAB20);
                 return;
             }
-            fn_8020A734(appear.p, 1, lbl_806DAB20, lbl_806DAB20);
+            Tween_Set(appear.p, 1, lbl_806DAB20, lbl_806DAB20);
             state = 1;
             return;
         case 2:
             if (lbl_806DAB18 == v) {
-                fn_8020A734(appear.p, 5, lbl_806DAB18, lbl_806DAB9C);
+                Tween_Set(appear.p, 5, lbl_806DAB18, lbl_806DAB9C);
                 return;
             }
             if (lbl_806DAB9C == v) {
-                fn_8020A734(appear.p, 0xF, lbl_806DAB9C, lbl_806DAB34);
-                fn_8020A734(offX.p, 0xF, lbl_806DAB10, lbl_806DABA0 - x);
-                fn_8020A734(offY.p, 0xF, lbl_806DAB10, lbl_806DAB4C - y);
-                fn_8020A7CC(alphaF.p, 0xFF, 0, 0xF);
+                Tween_Set(appear.p, 0xF, lbl_806DAB9C, lbl_806DAB34);
+                Tween_Set(offX.p, 0xF, lbl_806DAB10, lbl_806DABA0 - x);
+                Tween_Set(offY.p, 0xF, lbl_806DAB10, lbl_806DAB4C - y);
+                TweenI_Set(alphaF.p, 0xFF, 0, 0xF);
                 return;
             }
             state = 3;
@@ -767,7 +767,7 @@ void clMnSelYes::DrawLabel() {
     if (promptActive && state <= 1) {
         ResCtrl_Clear(&c);
         c.resId = 0x730;
-        c.SetColor((col & ~0xFF) | fn_8020A788(fader70.p));
+        c.SetColor((col & ~0xFF) | TweenI_GetValue(fader70.p));
         float sy = scaleY * fn_8020A6CC(fader78.p);
         float sx = scaleX * fn_8020A6CC(fader74.p);
         c.SetScaleXY(sx, sy);
@@ -900,30 +900,30 @@ void clMnSelYes::Update() {
         if (fader74.p->Done()) {
             float v = fn_8020A6CC(fader74.p);
             if (lbl_806DAB38 == v) {
-                fn_8020A734(fader74.p, 5, lbl_806DAB38, lbl_806DAB3C);
-                fn_8020A734(fader78.p, 5, lbl_806DAB3C, lbl_806DAB38);
+                Tween_Set(fader74.p, 5, lbl_806DAB38, lbl_806DAB3C);
+                Tween_Set(fader78.p, 5, lbl_806DAB3C, lbl_806DAB38);
                 return;
             }
             if (lbl_806DAB3C == v) {
-                fn_8020A734(fader74.p, 0xF, lbl_806DAB3C, lbl_806DAB78);
-                fn_8020A734(fader78.p, 0xF, lbl_806DAB38, lbl_806DAB7C);
+                Tween_Set(fader74.p, 0xF, lbl_806DAB3C, lbl_806DAB78);
+                Tween_Set(fader78.p, 0xF, lbl_806DAB38, lbl_806DAB7C);
                 return;
             }
             if (lbl_806DAB78 == v) {
-                fn_8020A7CC(fader70.p, 0xFF, 0, 0xF);
-                fn_8020A734(fader74.p, 5, lbl_806DAB78, lbl_806DAB7C);
-                fn_8020A734(fader78.p, 5, lbl_806DAB7C, lbl_806DAB78);
+                TweenI_Set(fader70.p, 0xFF, 0, 0xF);
+                Tween_Set(fader74.p, 5, lbl_806DAB78, lbl_806DAB7C);
+                Tween_Set(fader78.p, 5, lbl_806DAB7C, lbl_806DAB78);
                 return;
             }
             if (lbl_806DAB7C == v) {
-                fn_8020A7CC(fader70.p, 0xFF, 0, 0xF);
-                fn_8020A734(fader74.p, 0xA, lbl_806DAB7C, lbl_806DAB80);
-                fn_8020A734(fader78.p, 0xA, lbl_806DAB78, lbl_806DAB80);
+                TweenI_Set(fader70.p, 0xFF, 0, 0xF);
+                Tween_Set(fader74.p, 0xA, lbl_806DAB7C, lbl_806DAB80);
+                Tween_Set(fader78.p, 0xA, lbl_806DAB78, lbl_806DAB80);
                 return;
             }
-            fn_8020A7CC(fader70.p, 0, 0xFF, 0x14);
-            fn_8020A734(fader74.p, 0xF, lbl_806DAB34, lbl_806DAB38);
-            fn_8020A734(fader78.p, 0xF, lbl_806DAB34, lbl_806DAB3C);
+            TweenI_Set(fader70.p, 0, 0xFF, 0x14);
+            Tween_Set(fader74.p, 0xF, lbl_806DAB34, lbl_806DAB38);
+            Tween_Set(fader78.p, 0xF, lbl_806DAB34, lbl_806DAB3C);
         }
     }
 }
@@ -1018,7 +1018,7 @@ void clMnCdAllowDraw::Update() {
     alpha.p->Step();
     if (alpha.p->Done()) {
         if (lbl_806DAB20 == fn_8020A6CC(alpha.p)) {
-            fn_8020A734(alpha.p, 0xA, lbl_806DAB20, lbl_806DAB5C);
+            Tween_Set(alpha.p, 0xA, lbl_806DAB20, lbl_806DAB5C);
             return;
         }
         finishState = 1;
@@ -1028,7 +1028,7 @@ void clMnCdAllowDraw::Update() {
 void clMnCdAllowDraw::Draw() {}
 
 clMnCdAllow::~clMnCdAllow() {
-    fn_801F4D3C(list.p);
+    MnTaskManager_KillAll(list.p);
     ReleaseResource(0x8A3);
 }
 
@@ -1037,7 +1037,7 @@ void clMnCdAllow::Finish() {
 }
 
 void clMnCdAllow::Update() {
-    int t = fn_8020A788(timer.p);
+    int t = TweenI_GetValue(timer.p);
     if (t % 15 == 0) {
         int id = (t / 15) * 2;
         FlowSceneList *l;
@@ -1050,7 +1050,7 @@ void clMnCdAllow::Update() {
         f = visible;
         py = y;
         px = x;
-        fn_801F4DF0(l, new clMnCdAllowDraw(id, lay, px, py, f), 0);
+        MnTaskManager_Add(l, new clMnCdAllowDraw(id, lay, px, py, f), 0);
     }
     list.p->Update();
     timer.p->Step();
@@ -1067,14 +1067,14 @@ clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, in
     : clMnTaskInterface(id), list(new SceneListImpl), layer(layer_), kind(kind_), choice(defYes ? 0 : 1), promptActive(0) {
     {
         FlowSceneList *l = list.p;
-        fn_801F4DF0(l, new clMnSelYes(kind_, layer_), 0);
+        MnTaskManager_Add(l, new clMnSelYes(kind_, layer_), 0);
     }
     {
         FlowSceneList *l = list.p;
-        fn_801F4DF0(l, new clMnSelNo(kind_, layer_), 0);
+        MnTaskManager_Add(l, new clMnSelNo(kind_, layer_), 0);
     }
     {
-        clMnYesNoInterface *b = CastYesNoButton(fn_801F4DC0(list.p, 0));
+        clMnYesNoInterface *b = CastYesNoButton(MnTaskManager_Find(list.p, 0));
         if (b) {
             if (kind_ == 0xD) {
                 b->x = lbl_806DAB44;
@@ -1087,7 +1087,7 @@ clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, in
         }
     }
     {
-        clMnYesNoInterface *b = CastYesNoButton(fn_801F4DC0(list.p, 1));
+        clMnYesNoInterface *b = CastYesNoButton(MnTaskManager_Find(list.p, 1));
         if (b) {
             if (kind_ == 0xD) {
                 b->x = lbl_806DAB50;
@@ -1101,9 +1101,9 @@ clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, in
     }
     {
         FlowSceneList *l = list.p;
-        fn_801F4DF0(l, new clMnCdAllow(layer_), 0x14);
+        MnTaskManager_Add(l, new clMnCdAllow(layer_), 0x14);
     }
-    clMnTaskInterface *c = fn_801F4DC0(list.p, 0xA);
+    clMnTaskInterface *c = MnTaskManager_Find(list.p, 0xA);
     if (c) {
         bool v = choice == 0;
         CastYesNoCursor(c)->visible = v;
@@ -1121,16 +1121,16 @@ void clMnYesNoWindow::Finish() {
 }
 
 void clMnYesNoWindow::Update() {
-    clMnTaskInterface *t0 = fn_801F4DC0(list.p, 0);
+    clMnTaskInterface *t0 = MnTaskManager_Find(list.p, 0);
     clMnSelYes *l = CastYesNoButtonL(t0);
-    clMnTaskInterface *t1 = fn_801F4DC0(list.p, 1);
+    clMnTaskInterface *t1 = MnTaskManager_Find(list.p, 1);
     clMnSelNo *r = CastYesNoButtonR(t1);
     int sel = choice;
     if (l && r) {
         YESNO_SET_SELECTED(l, sel == 0);
         YESNO_SET_SELECTED(r, sel != 0);
     }
-    clMnTaskInterface *c = fn_801F4DC0(list.p, 0xA);
+    clMnTaskInterface *c = MnTaskManager_Find(list.p, 0xA);
     if (c) {
         clMnCdAllow *cur = CastYesNoCursor(c);
         cur->visible = sel == 0;

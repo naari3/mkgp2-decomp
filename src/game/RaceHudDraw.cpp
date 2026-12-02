@@ -48,7 +48,7 @@ void clResultInterface::Draw() {
         fn_8020AC34(ItemDisplay_GetOrCreate());
         ItemMsgWnd *msg=lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88=new ItemMsgWnd);
         fn_802321F8(msg);
-        fn_801FD800(&static_cast<ResultListOwner &>(*this));
+        clMnCardT0Interface_DrawOwner(&static_cast<ResultListOwner &>(*this));
         for(int i=0;i<=7;++i) { SpriteHandle_DrawSingleLayer(i); PreviewModel_RenderLayer(i); }
     }
 }

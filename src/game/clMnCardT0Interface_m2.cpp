@@ -18,7 +18,7 @@ extern const float lbl_806DA834;
 extern const float lbl_806DA838;
 extern const float lbl_806DA83C;
 extern PlayerData g_playerData;
-void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
+void TweenI_Set(FlowFader *fader, int a, int b, int c);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int mode);
 void card_eject_init(void);
@@ -27,12 +27,12 @@ void PlayerData_Reset(PlayerData *data, int mode);
 
 #include "game/types/CardEjectTask.h"
 
-extern "C" void fn_801FD800(FlowController *self) {
+extern "C" void clMnCardT0Interface_DrawOwner(FlowController *self) {
     self->owner->Draw();
 }
 
 static inline bool IsSceneActive(FlowController *self) {
-    return fn_801F4DC0(self->owner, 100) != 0;
+    return MnTaskManager_Find(self->owner, 100) != 0;
 }
 
 extern "C" void fn_801FD830(FlowController *self) {
@@ -42,10 +42,10 @@ extern "C" void fn_801FD830(FlowController *self) {
             card_eject_init();
             PlayerData_Reset(&g_playerData, 1);
             FlowSceneList *owner = self->owner;
-            fn_801F4DF0(owner, new CardEjectTask(100), 0);
+            MnTaskManager_Add(owner, new CardEjectTask(100), 0);
         } else if (g_cardErrorAction == 6 || g_cardErrorAction == 5) {
             FlowSceneList *owner = self->owner;
-            fn_801F4DF0(owner, new CardEjectTask(100), 0);
+            MnTaskManager_Add(owner, new CardEjectTask(100), 0);
         }
     }
     self->owner->Update();

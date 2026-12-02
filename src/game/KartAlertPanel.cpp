@@ -59,7 +59,7 @@ void SpriteHandle_SetCornerAlpha(int sprite, int alpha);
 void SpriteLayer_SetResource(int sprite, int id);
 void ResCtrl_Clear(ResCtrl *ctrl);
 #include "game/types/tween_set_order.h"
-void fn_8020A734(FlowFader *fader, int frames, float from, float to);
+void Tween_Set(FlowFader *fader, int frames, float from, float to);
 float fn_8020A6CC(FlowFader *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
@@ -156,7 +156,7 @@ void clRubStar::Refresh() {
             hidden = 1;
             kart = 0;
             f = fader.p;
-            fn_8020A734(f, 10, fn_8020A6CC(f), lbl_806DC0E8);
+            Tween_Set(f, 10, fn_8020A6CC(f), lbl_806DC0E8);
             DebugPrintf(base + 0x524);
         }
     } else if (hold != 1 && kart != k) {
@@ -198,7 +198,7 @@ void clRubStar::Refresh() {
         } else {
             TexMgr_SetTexture(text->tm(), tex);
         }
-        fn_8020A734(fader.p, 10, lbl_806DC0E8, lbl_806DC0EC);
+        Tween_Set(fader.p, 10, lbl_806DC0E8, lbl_806DC0EC);
         DebugPrintf(base + 0x534);
     }
 }
@@ -244,7 +244,7 @@ void clRubStar::OnItem(int id, Kart *k) {
                         timer = 0x9A;
                     }
                     hold = 1;
-                    fn_8020A734(fader.p, 10, lbl_806DC0E8, lbl_806DC0E8);
+                    Tween_Set(fader.p, 10, lbl_806DC0E8, lbl_806DC0E8);
                     DebugPrintf(KartAlertPanel_rodata_803F1034);
                 }
                 return;

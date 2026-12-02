@@ -45,7 +45,7 @@ int Sci2Card_GetPrintErrorCode();
 int CardErr_CheckCleaning(int, int);
 void YesNo_SetChoice(int);
 void fn_801FE348();
-void fn_801F4D3C(void *);
+void MnTaskManager_KillAll(void *);
 void MsgPopup_Finish();
 void YesNo_Finish();
 void card_send_ping_cmd_init();
@@ -77,7 +77,7 @@ void fn_801FE584(CardInfo *info);
 void DebugPrintf(const char *fmt, ...);
 void PlayerData_ResetForFlow(void);
 void MsgPopup_Open(int id);
-void fn_8020A7CC(Fader *f, int a, int b, int c);
+void TweenI_Set(Fader *f, int a, int b, int c);
 void card_eject_init(void);
 void PlayerData_Reset(PlayerData *data, int arg);
 unsigned char card_eject_state_machine(void);
@@ -100,7 +100,7 @@ static inline void CardFadeTick(Fader *f) {
 
 clMnCardT00::~clMnCardT00() {}
 
-extern "C" clMnCardT00 *fn_801FB634(int arg) { return new clMnCardT00(arg); }
+extern "C" clMnCardT00 *clMnCardT00_Create(int arg) { return new clMnCardT00(arg); }
 
 void clMnCardT00::Finish() { delete this; }
 
@@ -149,7 +149,7 @@ void clMnCardT00::CleanCard() {
             break;
         case 6:
         case 7:
-            fn_801F4D3C(this->seq);
+            MnTaskManager_KillAll(this->seq);
             MsgPopup_Finish();
             YesNo_Finish();
             this->state = -1;
@@ -215,7 +215,7 @@ void clMnCardT00::PrintCard() {
             break;
         case 6:
         case 7:
-            fn_801F4D3C(this->seq);
+            MnTaskManager_KillAll(this->seq);
             MsgPopup_Finish();
             YesNo_Finish();
             this->state = -1;
@@ -235,7 +235,7 @@ void clMnCardT00::PrintCard() {
         PlayerData_ResetForFlow();
         fn_801FE584(clMnSetting_GetInstance());
         MsgPopup_Open(voice);
-        fn_8020A7CC(this->fader, 0, 0x78, 0x78);
+        TweenI_Set(this->fader, 0, 0x78, 0x78);
         this->result = 2;
         break;
     case 2:
@@ -253,12 +253,12 @@ void clMnCardT00::PrintCard() {
         }
         switch (CardErr_CheckEject(Sci2Card_GetPrintErrorCode())) {
         case 0:
-            fn_8020A7CC(this->fader, 0, 0x78, 0x78);
+            TweenI_Set(this->fader, 0, 0x78, 0x78);
             this->result = 4;
             break;
         case 6:
         case 7:
-            fn_801F4D3C(this->seq);
+            MnTaskManager_KillAll(this->seq);
             MsgPopup_Finish();
             YesNo_Finish();
             this->state = -1;
@@ -317,7 +317,7 @@ void clMnCardT00::Update() {
         YesNo_Open(0, 1);
         if (lbl_806D14A0) YesNo_ShowButtonText(0);
         card_send_cleaning_cmd_init();
-        fn_8020A7CC(this->fader, 0, 30, 30);
+        TweenI_Set(this->fader, 0, 30, 30);
         this->state = 1;
         break;
     case 1:
@@ -333,7 +333,7 @@ void clMnCardT00::Update() {
                 fn_801FE348(); this->state = 7;
                 break;
             case 6: case 7:
-                fn_801F4D3C(this->seq); MsgPopup_Finish(); YesNo_Finish(); this->state = -1;
+                MnTaskManager_KillAll(this->seq); MsgPopup_Finish(); YesNo_Finish(); this->state = -1;
                 break;
             case 9:
                 card_send_ping_cmd_init(); this->state = 4;
@@ -358,7 +358,7 @@ void clMnCardT00::Update() {
                 }
                 break;
             case 6: case 7:
-                fn_801F4D3C(this->seq); MsgPopup_Finish(); YesNo_Finish(); this->state = -1;
+                MnTaskManager_KillAll(this->seq); MsgPopup_Finish(); YesNo_Finish(); this->state = -1;
                 break;
             }
         }

@@ -23,7 +23,7 @@ extern const int lbl_803BFF54[];
 extern const float lbl_806DA81C, lbl_806DA800;
 extern RefillSingleton *lbl_806D1A88;
 extern PlayerData g_playerData;
-void fn_8020A7CC(void *, int, int, int);
+void TweenI_Set(void *, int, int, int);
 }
 static inline RefillSingleton *BuyRefill() {
     return lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88 = new RefillSingleton);

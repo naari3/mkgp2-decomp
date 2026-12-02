@@ -1,6 +1,6 @@
 #include "game/types/clMnCardT01.h"
 #include "game/types/PlayerData.h"
-extern "C" void fn_8020A7CC(void *, int, int, int);
+extern "C" void TweenI_Set(void *, int, int, int);
 
 #include "game/singleton.h"
 struct PanelText { TextManager *p; };
@@ -131,7 +131,7 @@ clMnCardT01::~clMnCardT01() {
 }
 
 
-extern "C" clMnCardT01 *fn_801FC1E0(int arg) {
+extern "C" clMnCardT01 *clMnCardT01_Create(int arg) {
     return new clMnCardT01(arg);
 }
 
@@ -156,7 +156,7 @@ void clMnCardT01::Select() {
     self->coins = coins;
     creditOnly = IsCreditOnly();
     if (creditOnly && self->creditOnly != creditOnly && !self->creditOnlyShown && self->cursor > 0) {
-        fn_8020A7CC(self->fader.p, 0, 15, 15);
+        TweenI_Set(self->fader.p, 0, 15, 15);
         self->creditOnlyShown = 1; self->state = 3; self->kind = 2;
     }
     if (input->held == 1) {
@@ -182,7 +182,7 @@ void clMnCardT01::Select() {
     if (old != self->cursor) fn_801FE390();
     if (self->timer <= 0) {
         if (self->cursor == 0) {
-            fn_8020A7CC(self->fader.p, 0, 15, 15);
+            TweenI_Set(self->fader.p, 0, 15, 15);
             self->state = 4; self->kind = 7; ChoicePanel_Close(self->detail);
         } else { fn_801FE348(); self->state = 7; ChoicePanel_Close(self->detail); }
     }
@@ -222,7 +222,7 @@ void clMnCardT01::Update() {
     case 0:
         self->detail = new CardChoicePanel(0, 0, 4);
         PanelPosition(self->detail, lbl_806DA7F0, lbl_806DA7F4, lbl_806DA7F8, lbl_806DA7F4);
-        fn_8020A7CC(self->fader.p, 0, 30, 30); self->state = 1;
+        TweenI_Set(self->fader.p, 0, 30, 30); self->state = 1;
         break;
     case 1: {
         FlowFaderI *f = (FlowFaderI *)self->fader.p;
@@ -251,7 +251,7 @@ void clMnCardT01::Update() {
                 switch (CardErr_CheckSaveAlt(Sci2Card_GetPrintErrorCode())) {
                 case 0:
                     self->subState = 2;
-                    fn_8020A7CC(self->fader.p, 0, lbl_806DA848, (short)lbl_806DA848);
+                    TweenI_Set(self->fader.p, 0, lbl_806DA848, (short)lbl_806DA848);
                     CreditMgr_TryConfirmPlay(2);
                     break;
                 case 6: case 7: FlowPanel_Close(self->window.p); self->state = -1; break;

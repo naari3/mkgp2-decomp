@@ -30,7 +30,7 @@ void clResultType01::Enter(unsigned int state) {
         case 2:
             fn_8021A0DC(lbl_806D1A60);
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
-            this->child=fn_80223500(); break;
+            this->child=clCSSceneCoinMilage_Create(); break;
         case 4:
             fn_80219FF4(lbl_806D1A60);
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }

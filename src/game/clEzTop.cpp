@@ -96,7 +96,7 @@ extern const char lbl_806DA68C[3];
 void fn_8023E808(MenuWidget *, int);
 void fn_80209FA4(); void fn_801F9888();
 void fn_801F6494(); int GetTableVariant();
-clSceneInterface *fn_8020CEAC();
+clSceneInterface *clMnSystem_Create();
 void *fn_801F98CC(); void fn_80209FE8();
 void CreditHud_Draw(MenuDisplay *); void fn_80218B80(MenuDisplay *);
 void fn_80218D98(MenuDisplay *, int);
@@ -253,7 +253,7 @@ clEzTop::clEzTop() {
     default: selection = 1; break;
     }
     display = new MenuDisplay(0);
-    if (lbl_806D0051) scene = dynamic_cast<clEzTopInterface *>(fn_8020CEAC());
+    if (lbl_806D0051) scene = dynamic_cast<clEzTopInterface *>(clMnSystem_Create());
     else scene = dynamic_cast<clEzTopInterface *>((clSceneInterface *)new clEzTopForText);
     if (scene) {
         scene->timer = timer; scene->cup = cup; scene->course = course;

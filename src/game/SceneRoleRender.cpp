@@ -55,22 +55,22 @@ clRsContinue00::clRsContinue00() : list(new SceneListImpl), result(0), missing(0
         PcbRole_PromoteToClientConfirmed(REG_ARGS1(0)); /* the callee only returns its argument, and the result is dropped */
         PCBComm_PromoteToClientConfirmed();
         FlowSceneList *target = list.p;
-        fn_801F4DF0(target, fn_8024EDC4(0), 0x28);
+        MnTaskManager_Add(target, fn_8024EDC4(0), 0x28);
     } else {
         FlowSceneList *target = list.p;
-        fn_801F4DF0(target, fn_8024DD04(0), 0x28);
+        MnTaskManager_Add(target, fn_8024DD04(0), 0x28);
     }
 }
 
 clRsContinue00::~clRsContinue00() {
-    fn_801F4D3C(list.p);
+    MnTaskManager_KillAll(list.p);
     fn_8020AAD4(ItemDisplay_GetOrCreate());
 }
 extern "C" clRsContinue00 *fn_8024D140() { return new clRsContinue00; }
 void clRsContinue00::Destroy() { delete this; }
 void clRsContinue00::Update() {
     if (!done) {
-        FlowTask *task = fn_801F4DC0(list.p, 0);
+        FlowTask *task = MnTaskManager_Find(list.p, 0);
         if (task) {
             result = fn_80271340(task, 0, lbl_806D0988, lbl_806D0980, 0)->value;
         } else {

@@ -7,7 +7,7 @@ void PreloadResource(int);
 }
 inline ItemSelectChildEffect::ItemSelectChildEffect()
     : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new FlowFaderF(0.0f)) {
-    fn_8020A734(fade.p, 1, 1.0f, 1.0f);
+    Tween_Set(fade.p, 1, 1.0f, 1.0f);
     ResCtrl rc;
     ResCtrl_Clear(&rc);
     rc.resId = 0xb4f;
@@ -21,9 +21,9 @@ inline ItemSelectChildOverlay::ItemSelectChildOverlay()
     : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new FlowFaderF(0.0f)),
       alpha(new FlowFaderI), pulse(new FlowFaderI) {
     PreloadResource(0x13b7);
-    fn_8020A734(fade.p, 1, 0.0f, 0.0f);
-    fn_8020A7CC(alpha.p, 0, 0, 1);
-    fn_8020A7CC(pulse.p, 0, 255, 5);
+    Tween_Set(fade.p, 1, 0.0f, 0.0f);
+    TweenI_Set(alpha.p, 0, 0, 1);
+    TweenI_Set(pulse.p, 0, 255, 5);
     ResCtrl rc;
     ResCtrl_Clear(&rc);
     rc.resId = 0x13b7;
@@ -47,7 +47,7 @@ ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
     PreloadResource(0xb4f);
     PreloadResource(0xb50);
     for (int i=0; i<3; ++i) PreloadResource(Item_GetDescriptorField0(lbl_806D1264[i], 0));
-    fn_8020A734(slide.p, 7, 220.0f, 0.0f);
+    Tween_Set(slide.p, 7, 220.0f, 0.0f);
     mode = mode_;
     countdown = 0;
     fade = new FlowFaderF(0.0f);

@@ -413,7 +413,7 @@ void clMrrDisp2::Update() {
     case -1:
         if (g_countdownPhase < 4) {
             state = 0;
-            fn_8020A734(fade.p, 7, lbl_806DBE60, lbl_806DBE64);
+            Tween_Set(fade.p, 7, lbl_806DBE60, lbl_806DBE64);
         }
         break;
     case 0:
@@ -434,7 +434,7 @@ void clMrrDisp2::Update() {
         --id;
         if (id == 0) {
             state = 2;
-            fn_8020A734(fade.p, 7, lbl_806DBE64, lbl_806DBE60);
+            Tween_Set(fade.p, 7, lbl_806DBE64, lbl_806DBE60);
         }
     }
     fn_80243464(this);

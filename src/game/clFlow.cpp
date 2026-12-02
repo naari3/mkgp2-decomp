@@ -213,7 +213,7 @@ extern const float lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
 void fn_8023E808(MenuWidget *, int);
 void fn_80209FA4(); void fn_801F9888();
 void fn_801F6494(); int GetTableVariant();
-SceneBase *fn_8020CEAC();
+SceneBase *clMnSystem_Create();
 MenuModeBase *fn_80271340(SceneBase *, int, char *, char *, int);
 void fn_801F98CC(); void fn_80209FE8();
 void CreditHud_Draw(MenuDisplay *); void fn_80218B80(MenuDisplay *);

@@ -37,9 +37,9 @@ extern const float lbl_806DAB54;
 extern const YesNoPos lbl_806DAAF8;
 
 #include "game/types/tween_set_order.h"
-void fn_8020A734(FlowFader *fader, int frames, float from, float to);
-void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
-int fn_8020A788(FlowFader *fader);
+void Tween_Set(FlowFader *fader, int frames, float from, float to);
+void TweenI_Set(FlowFader *fader, int a, int b, int c);
+int TweenI_GetValue(FlowFader *fader);
 void PreloadResource(int id);
 void ReleaseResource(int id);
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
@@ -101,15 +101,15 @@ struct clMnYesNoInterface : clMnTaskInterface {
     void SetSelected(bool sel) {
         if (selected != sel) {
             if (sel) {
-                fn_8020A734(fade.p, 5, lbl_806DAB10, lbl_806DAB14);
-                fn_8020A734(pulse.p, 5, lbl_806DAB18, lbl_806DAB1C);
-                fn_8020A734(zoomX.p, 0xF, lbl_806DAB20, lbl_806DAB24);
-                fn_8020A734(zoomY.p, 0xF, lbl_806DAB20, lbl_806DAB28);
+                Tween_Set(fade.p, 5, lbl_806DAB10, lbl_806DAB14);
+                Tween_Set(pulse.p, 5, lbl_806DAB18, lbl_806DAB1C);
+                Tween_Set(zoomX.p, 0xF, lbl_806DAB20, lbl_806DAB24);
+                Tween_Set(zoomY.p, 0xF, lbl_806DAB20, lbl_806DAB28);
             } else {
-                fn_8020A734(fade.p, 5, lbl_806DAB2C, lbl_806DAB30);
-                fn_8020A734(pulse.p, 5, lbl_806DAB20, lbl_806DAB24);
-                fn_8020A734(zoomX.p, 1, lbl_806DAB20, lbl_806DAB20);
-                fn_8020A734(zoomY.p, 1, lbl_806DAB20, lbl_806DAB20);
+                Tween_Set(fade.p, 5, lbl_806DAB2C, lbl_806DAB30);
+                Tween_Set(pulse.p, 5, lbl_806DAB20, lbl_806DAB24);
+                Tween_Set(zoomX.p, 1, lbl_806DAB20, lbl_806DAB20);
+                Tween_Set(zoomY.p, 1, lbl_806DAB20, lbl_806DAB20);
             }
         }
         selected = sel;
@@ -130,15 +130,15 @@ struct clMnYesNoInterface : clMnTaskInterface {
     do {                                                                                \
         if ((b)->selected != (bool)(cond)) {                                            \
             if (cond) {                                                                 \
-                fn_8020A734((b)->fade.p, 5, lbl_806DAB10, lbl_806DAB14);                \
-                fn_8020A734((b)->pulse.p, 5, lbl_806DAB18, lbl_806DAB1C);                \
-                fn_8020A734((b)->zoomX.p, 0xF, lbl_806DAB20, lbl_806DAB24);            \
-                fn_8020A734((b)->zoomY.p, 0xF, lbl_806DAB20, lbl_806DAB28);            \
+                Tween_Set((b)->fade.p, 5, lbl_806DAB10, lbl_806DAB14);                \
+                Tween_Set((b)->pulse.p, 5, lbl_806DAB18, lbl_806DAB1C);                \
+                Tween_Set((b)->zoomX.p, 0xF, lbl_806DAB20, lbl_806DAB24);            \
+                Tween_Set((b)->zoomY.p, 0xF, lbl_806DAB20, lbl_806DAB28);            \
             } else {                                                                    \
-                fn_8020A734((b)->fade.p, 5, lbl_806DAB2C, lbl_806DAB30);                \
-                fn_8020A734((b)->pulse.p, 5, lbl_806DAB20, lbl_806DAB24);                \
-                fn_8020A734((b)->zoomX.p, 1, lbl_806DAB20, lbl_806DAB20);              \
-                fn_8020A734((b)->zoomY.p, 1, lbl_806DAB20, lbl_806DAB20);              \
+                Tween_Set((b)->fade.p, 5, lbl_806DAB2C, lbl_806DAB30);                \
+                Tween_Set((b)->pulse.p, 5, lbl_806DAB20, lbl_806DAB24);                \
+                Tween_Set((b)->zoomX.p, 1, lbl_806DAB20, lbl_806DAB20);              \
+                Tween_Set((b)->zoomY.p, 1, lbl_806DAB20, lbl_806DAB20);              \
             }                                                                           \
         }                                                                               \
         (b)->selected = (cond);                                                         \
@@ -156,9 +156,9 @@ struct clMnSelYes : clMnYesNoInterface {
         fader70(new FlowFaderI), fader74(new FlowFaderF(lbl_806DAB10)), fader78(new FlowFaderF(lbl_806DAB10)) {
         PreloadResource(0x729);
         PreloadResource(0x730);
-        fn_8020A7CC(fader70.p, 0, 0, 1);
-        fn_8020A734(fader74.p, 1, lbl_806DAB40, lbl_806DAB40);
-        fn_8020A734(fader78.p, 1, lbl_806DAB40, lbl_806DAB40);
+        TweenI_Set(fader70.p, 0, 0, 1);
+        Tween_Set(fader74.p, 1, lbl_806DAB40, lbl_806DAB40);
+        Tween_Set(fader78.p, 1, lbl_806DAB40, lbl_806DAB40);
         texts = new TextManager[2];
         texts[0].visible = 1;
         TexMgr_SetTexture(&texts[0], text0);
@@ -203,9 +203,9 @@ struct clMnCdAllowDraw : clMnTaskInterface {
     clMnCdAllowDraw(int id, int layer_, float x_, float y_, unsigned char flag_)
         : clMnTaskInterface(id), offset(new FlowFaderF(lbl_806DAB10)), scale(new FlowFaderF(lbl_806DAB10)), alpha(new FlowFaderF(lbl_806DAB10)),
           layer(layer_), x(x_), y(y_), flag(flag_) {
-        fn_8020A734(offset.p, 0x14, lbl_806DAB10, lbl_806DAB54);
-        fn_8020A734(scale.p, 0xA, lbl_806DAB18, lbl_806DAB20);
-        fn_8020A734(alpha.p, 0xA, lbl_806DAB10, lbl_806DAB20);
+        Tween_Set(offset.p, 0x14, lbl_806DAB10, lbl_806DAB54);
+        Tween_Set(scale.p, 0xA, lbl_806DAB18, lbl_806DAB20);
+        Tween_Set(alpha.p, 0xA, lbl_806DAB10, lbl_806DAB20);
     }
     ~clMnCdAllowDraw();
     virtual void Finish();
@@ -224,7 +224,7 @@ struct clMnCdAllow : clMnTaskInterface {
         : clMnTaskInterface(0xA), list(new SceneListImpl), timer(new FlowFaderI), layer(layer_),
           x(lbl_806DAAF8.x), y(lbl_806DAAF8.y), visible(1) {
         PreloadResource(0x8A3);
-        fn_8020A7CC(timer.p, 0, 0x3C, 0x3C);
+        TweenI_Set(timer.p, 0, 0x3C, 0x3C);
     }
     ~clMnCdAllow();
     virtual void Finish();

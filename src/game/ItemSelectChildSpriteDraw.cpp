@@ -31,7 +31,7 @@ extern const char childFloatCounterName[] = "clFloatCounter";
 #pragma force_active reset
 extern "C" {
 void fn_8023D2B8(ItemAliasSprite *);
-int fn_8020A788(FlowFader *);
+int TweenI_GetValue(FlowFader *);
 }
 static inline void DrawEffect(ItemSelectChildSprite *self, int active) {
     ItemSelectChildEffect *effect = self->effect;
@@ -58,22 +58,22 @@ static inline void DrawOverlay(ItemSelectChildSprite *self, int active) {
     float scale = overlay->scale * fn_8020A6CC(overlay->fade.p);
     SpriteHandle_SetPos(overlay->handles[0], overlay->x, overlay->y);
     SpriteHandle_SetScale(overlay->handles[0], scale, scale);
-    SpriteHandle_SetCornerAlpha(overlay->handles[0], (unsigned char)fn_8020A788(overlay->alpha.p));
+    SpriteHandle_SetCornerAlpha(overlay->handles[0], (unsigned char)TweenI_GetValue(overlay->alpha.p));
     SpriteHandle_SetActiveFlag(overlay->handles[0], active);
     SpriteHandle_RecomputeCull(overlay->handles[0]);
     pulse = 0;
     if (lbl_806DBDA8 == fn_8020A6CC(overlay->fade.p)) pulse = active;
     SpriteHandle_SetPos(overlay->handles[1], overlay->x, overlay->y);
     SpriteHandle_SetScale(overlay->handles[1], scale, scale);
-    SpriteHandle_SetCornerAlpha(overlay->handles[1], (unsigned char)fn_8020A788(overlay->pulse.p));
+    SpriteHandle_SetCornerAlpha(overlay->handles[1], (unsigned char)TweenI_GetValue(overlay->pulse.p));
     SpriteHandle_SetActiveFlag(overlay->handles[1], pulse);
     SpriteHandle_RecomputeCull(overlay->handles[1]);
     overlay->fade.p->Step();
     overlay->alpha.p->Step();
     overlay->pulse.p->Step();
     if (overlay->pulse.p->Done()) {
-        if (fn_8020A788(overlay->pulse.p) == 255) fn_8020A7CC(overlay->pulse.p, 255, 0, 5);
-        else fn_8020A7CC(overlay->pulse.p, 0, 255, 5);
+        if (TweenI_GetValue(overlay->pulse.p) == 255) TweenI_Set(overlay->pulse.p, 255, 0, 5);
+        else TweenI_Set(overlay->pulse.p, 0, 255, 5);
     }
 }
 static inline void SetItemPos(ItemAliasSprite *item, float y, float x) {

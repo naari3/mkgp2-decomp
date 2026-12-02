@@ -82,7 +82,7 @@ void clRsContinueTask::Select() {
     fn_80232284(ItemMsg_Get(), (float)timer / lbl_806DC024);
     fn_801FE27C(timer);
     if (noCred && noCredit != noCred && !started && cursor > 0) {
-        fn_8020A7CC(fader.p, 0, 0xF, 0xF);
+        TweenI_Set(fader.p, 0, 0xF, 0xF);
         started = 1;
         state = 3;
     }
@@ -118,7 +118,7 @@ void clRsContinueTask::Select() {
     if (timer <= 0) {
         lbl_806D17F0 = 0;
         if (cursor == 0) {
-            fn_8020A7CC(fader.p, 0, 0xF, 0xF);
+            TweenI_Set(fader.p, 0, 0xF, 0xF);
             state = 4;
         } else {
             state = 7;
@@ -200,7 +200,7 @@ clRsContinueTask::clRsContinueTask(int id)
     state = 0;
     timer = lbl_806D1AB8 + 1;
     detail = new CoinPopupDetail(0, 0, 7);
-    fn_8020A7CC(fader.p, 0, 0x1E, 0x1E);
+    TweenI_Set(fader.p, 0, 0x1E, 0x1E);
     state = 1;
     CreditMgr_SetActiveSlot(1);
     counter = new CoinCounter(1);

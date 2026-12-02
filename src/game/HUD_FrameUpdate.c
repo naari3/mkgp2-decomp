@@ -22,7 +22,7 @@ extern unsigned char g_raceEnded;
 void SoundMgr_PlaySE(int se);
 unsigned char fn_8016C360(int se);
 void fn_8016C394(int se);
-void fn_8020EDB4(FlowSceneList *list, void *task, int mode);
+void TaskList_Add(FlowSceneList *list, void *task, int mode);
 void *clStartGo_Create(int layer, int id);
 void *clStartNum_Create(int kind, int layer, int id);
 void *fn_80215784(int kind, int layer, int id);
@@ -45,10 +45,10 @@ extern "C" void HUD_FrameUpdate(HudManager *self)
         int id = self->phase + 50;
         if (g_countdownPhase == 0) {
             list = self->list.p;
-            fn_8020EDB4(list, clStartGo_Create(4, id), 0);
+            TaskList_Add(list, clStartGo_Create(4, id), 0);
         } else {
             list = self->list.p;
-            fn_8020EDB4(list, clStartNum_Create(self->phase, 4, id), 0);
+            TaskList_Add(list, clStartNum_Create(self->phase, 4, id), 0);
         }
         self->phase--;
     }
@@ -58,7 +58,7 @@ extern "C" void HUD_FrameUpdate(HudManager *self)
         if (self->timeLeft <= next && next > 1.0f) {
             if (!g_raceEnded) {
                 list = self->list.p;
-                fn_8020EDB4(list, fn_80215784(self->warnSecond, 4, self->warnSecond + 60), 0);
+                TaskList_Add(list, fn_80215784(self->warnSecond, 4, self->warnSecond + 60), 0);
                 self->warnSecond--;
             }
             if (fn_8016C360(3) == 1) {

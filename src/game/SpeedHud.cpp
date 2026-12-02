@@ -36,10 +36,10 @@ void SpriteHandle_SetPos(int sprite, float x, float y);
 void SpriteHandle_SetScale(int sprite, float sx, float sy);
 void SpriteHandle_SetRGB(int sprite, unsigned char r, unsigned char g, unsigned char b);
 #include "game/types/tween_set_order.h"
-void fn_8020A734(FlowFader *fader, int frames, float from, float to);
-void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
+void Tween_Set(FlowFader *fader, int frames, float from, float to);
+void TweenI_Set(FlowFader *fader, int a, int b, int c);
 float fn_8020A6CC(FlowFader *fader);
-int fn_8020A788(FlowFader *fader);
+int TweenI_GetValue(FlowFader *fader);
 int fn_8020A900(int value, int digit);
 void PreloadResource(int id);
 }
@@ -64,8 +64,8 @@ struct GaugeMark {
     ~GaugeMark() { SpriteHandle_Destroy(sprite); }
     void Start(int d) {
         active = 1;
-        fn_8020A734(scale.p, 0x1E, lbl_806DC138, lbl_806DC120);
-        fn_8020A7CC(fade.p, -0x100, 0x100, 0x1E);
+        Tween_Set(scale.p, 0x1E, lbl_806DC138, lbl_806DC120);
+        TweenI_Set(fade.p, -0x100, 0x100, 0x1E);
         if (d >= 0 && d <= 5) {
             SpriteLayer_SetResource(sprite, d + 0xB35);
         }
@@ -82,14 +82,14 @@ struct GaugeMark {
             scale.p->Step();
             fade.p->Step();
             if (scale.p->Done()) {
-                fn_8020A734(scale.p, 1, lbl_806DC120, lbl_806DC120);
+                Tween_Set(scale.p, 1, lbl_806DC120, lbl_806DC120);
             }
             if (fade.p->Done()) {
-                fn_8020A7CC(fade.p, 0xFF, 0xFF, 1);
+                TweenI_Set(fade.p, 0xFF, 0xFF, 1);
             }
-            SpriteHandle_SetCornerAlpha(sprite, fn_8020A788(fade.p) < 0 ? 0 : (unsigned char)fn_8020A788(fade.p));
+            SpriteHandle_SetCornerAlpha(sprite, TweenI_GetValue(fade.p) < 0 ? 0 : (unsigned char)TweenI_GetValue(fade.p));
             {
-                unsigned char c = 0x100 - ((fn_8020A788(fade.p) + 0x100) >> 1);
+                unsigned char c = 0x100 - ((TweenI_GetValue(fade.p) + 0x100) >> 1);
                 SpriteHandle_SetRGB(sprite, c, c, c);
             }
             side = g_gameMode == 1 ? 1 : 0;
@@ -132,9 +132,9 @@ clTimDisp::clTimDisp(int layer_)
     PreloadResource(0xB34);
     PreloadResource(0xB2A);
     PreloadResource(0xB35);
-    fn_8020A734(slide.p, 7, lbl_806DC12C, lbl_806DC128);
-    fn_8020A734(digitScale.p, 4, lbl_806DC118, lbl_806DC11C);
-    fn_8020A734(iconScale.p, 4, lbl_806DC120, lbl_806DC124);
+    Tween_Set(slide.p, 7, lbl_806DC12C, lbl_806DC128);
+    Tween_Set(digitScale.p, 4, lbl_806DC118, lbl_806DC11C);
+    Tween_Set(iconScale.p, 4, lbl_806DC120, lbl_806DC124);
     {
         ResCtrl rc;
         rc.resId = 0xB29;
@@ -189,8 +189,8 @@ void clTimDisp::Update() {
     case 1:
         if (g_countdownPhase <= 2) {
             state = 2;
-            fn_8020A734(digitScale.p, 4, lbl_806DC118, lbl_806DC11C);
-            fn_8020A734(iconScale.p, 4, lbl_806DC120, lbl_806DC124);
+            Tween_Set(digitScale.p, 4, lbl_806DC118, lbl_806DC11C);
+            Tween_Set(iconScale.p, 4, lbl_806DC120, lbl_806DC124);
         }
         break;
     case 2:
@@ -198,8 +198,8 @@ void clTimDisp::Update() {
         iconScale.p->Step();
         if (digitScale.p->Done()) {
             state = 3;
-            fn_8020A734(digitScale.p, 4, lbl_806DC11C, lbl_806DC118);
-            fn_8020A734(iconScale.p, 4, lbl_806DC124, lbl_806DC120);
+            Tween_Set(digitScale.p, 4, lbl_806DC11C, lbl_806DC118);
+            Tween_Set(iconScale.p, 4, lbl_806DC124, lbl_806DC120);
         }
         break;
     case 3:
@@ -232,7 +232,7 @@ void clTimDisp::Update() {
         if (id <= 0) {
             id = 0;
             state = 5;
-            fn_8020A734(slide.p, 7, lbl_806DC128, lbl_806DC12C);
+            Tween_Set(slide.p, 7, lbl_806DC128, lbl_806DC12C);
         }
     }
     {

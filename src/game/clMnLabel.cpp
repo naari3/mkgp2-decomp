@@ -110,27 +110,27 @@ void clMnLabel::Update() {
     if (self->slideOut.p->Done()) {
         float v = fn_8020A6CC(self->slideOut.p);
         if (lbl_806DA8D8 == v) {
-            fn_8020A734(self->slideOut.p, 6, lbl_806DA8D8, lbl_806DA8DC);
-            fn_8020A734(self->scale.p, 6, lbl_806DA8E0, 1.0f);
+            Tween_Set(self->slideOut.p, 6, lbl_806DA8D8, lbl_806DA8DC);
+            Tween_Set(self->scale.p, 6, lbl_806DA8E0, 1.0f);
         } else if (lbl_806DA8DC == v) {
-            fn_8020A734(self->slideOut.p, 4, lbl_806DA8DC, lbl_806DA8E4);
-            fn_8020A734(self->scale.p, 1, 1.0f, 1.0f);
+            Tween_Set(self->slideOut.p, 4, lbl_806DA8DC, lbl_806DA8E4);
+            Tween_Set(self->scale.p, 1, 1.0f, 1.0f);
         } else if (lbl_806DA8E4 == v) {
-            fn_8020A734(self->slideOut.p, 3, lbl_806DA8E4, lbl_806DA8E8);
+            Tween_Set(self->slideOut.p, 3, lbl_806DA8E4, lbl_806DA8E8);
         } else if (lbl_806DA8E8 == v) {
-            fn_8020A734(self->slideOut.p, 0xA, lbl_806DA8E8, lbl_806DA8EC);
+            Tween_Set(self->slideOut.p, 0xA, lbl_806DA8E8, lbl_806DA8EC);
         } else if (lbl_806DA8EC == v) {
-            fn_8020A734(self->slideOut.p, 1, lbl_806DA8CC, lbl_806DA8CC);
+            Tween_Set(self->slideOut.p, 1, lbl_806DA8CC, lbl_806DA8CC);
         }
     }
     if (self->slideIn.p->Done()) {
         float v = fn_8020A6CC(self->slideIn.p);
         if (lbl_806DA8F0 == v) {
-            fn_8020A734(self->slideIn.p, 0xF, lbl_806DA8F0, lbl_806DA8F4);
+            Tween_Set(self->slideIn.p, 0xF, lbl_806DA8F0, lbl_806DA8F4);
         } else if (lbl_806DA8F4 == v) {
-            fn_8020A734(self->slideIn.p, 5, lbl_806DA8F8, lbl_806DA8FC);
+            Tween_Set(self->slideIn.p, 5, lbl_806DA8F8, lbl_806DA8FC);
         } else if (lbl_806DA8FC == v) {
-            fn_8020A734(self->slideIn.p, 1, lbl_806DA8CC, lbl_806DA8CC);
+            Tween_Set(self->slideIn.p, 1, lbl_806DA8CC, lbl_806DA8CC);
             self->prev = self->cur;
         }
     }
@@ -145,7 +145,7 @@ clMnLabel::~clMnLabel() {
     if (g_ccClass != 0) {
         ReleaseResource(0x8C5);
     }
-    fn_801F4D3C(list.p);
+    MnTaskManager_KillAll(list.p);
     delete[] bg;
 }
 
@@ -157,12 +157,12 @@ clMnLabel::clMnLabel(int cur_, int layer_, int id)
         PreloadResource(0x8C5);
     }
     bg = new FlowFaderF[2];
-    fn_8020A734(bg, 0x1E0, lbl_806DA904, lbl_806DA908);
-    fn_8020A734(bg + 1, 0x1E0, lbl_806DA90C, lbl_806DA904);
-    fn_8020A734(fade.p, 0x3C, lbl_806DA8C8, lbl_806DA900);
-    fn_8020A734(slideOut.p, 1, lbl_806DA8CC, lbl_806DA8CC);
-    fn_8020A734(slideIn.p, 1, lbl_806DA8CC, lbl_806DA8CC);
-    fn_8020A734(scale.p, 1, lbl_806DA8C8, lbl_806DA8C8);
+    Tween_Set(bg, 0x1E0, lbl_806DA904, lbl_806DA908);
+    Tween_Set(bg + 1, 0x1E0, lbl_806DA90C, lbl_806DA904);
+    Tween_Set(fade.p, 0x3C, lbl_806DA8C8, lbl_806DA900);
+    Tween_Set(slideOut.p, 1, lbl_806DA8CC, lbl_806DA8CC);
+    Tween_Set(slideIn.p, 1, lbl_806DA8CC, lbl_806DA8CC);
+    Tween_Set(scale.p, 1, lbl_806DA8C8, lbl_806DA8C8);
 }
 
 extern "C" void clMnLabelManager_Draw(void) {
@@ -181,7 +181,7 @@ extern "C" int clMnLabel_Select(int sel) {
     if (lbl_806D19E0 == 0) {
         return 0;
     }
-    FlowTask *t = fn_801F4DC0(lbl_806D19E0, 0);
+    FlowTask *t = MnTaskManager_Find(lbl_806D19E0, 0);
     if (t) {
         clMnLabel *c = CastMnLabel(t);
         int next = 0;
@@ -192,9 +192,9 @@ extern "C" int clMnLabel_Select(int sel) {
         c->prev = old;
         c->cur = next;
         if (c->prev != c->cur) {
-            fn_8020A734(c->slideOut.p, 7, lbl_806DA8CC, lbl_806DA8D8);
-            fn_8020A734(c->slideIn.p, 0xA, lbl_806DA8F0, lbl_806DA8F0);
-            fn_8020A734(c->scale.p, 7, lbl_806DA8C8, lbl_806DA8E0);
+            Tween_Set(c->slideOut.p, 7, lbl_806DA8CC, lbl_806DA8D8);
+            Tween_Set(c->slideIn.p, 0xA, lbl_806DA8F0, lbl_806DA8F0);
+            Tween_Set(c->scale.p, 7, lbl_806DA8C8, lbl_806DA8E0);
         }
         return 1;
     }
@@ -206,6 +206,6 @@ extern "C" int clMnLabel_Add(int cur) {
         return 0;
     }
     int layer = lbl_806D19E4;
-    fn_801F4DF0(lbl_806D19E0, (FlowTask *)new clMnLabel(cur, layer, 0), 2);
+    MnTaskManager_Add(lbl_806D19E0, (FlowTask *)new clMnLabel(cur, layer, 0), 2);
     return 1;
 }

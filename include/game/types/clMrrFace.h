@@ -48,7 +48,7 @@ extern const float lbl_806DBE9C, lbl_806DBEA0, lbl_806DBEA4;
 extern int g_countdownPhase, g_gameMode, g_roundIndex, g_cupId;
 extern const float lbl_806DBE60, lbl_806DBE64;
 #include "game/types/tween_set_order.h"
-void fn_8020A734(FlowFader *, int, float, float);
+void Tween_Set(FlowFader *, int, float, float);
 float fn_8020A6CC(FlowFader *);
 void ReleaseResource(int);
 int fn_8023DBEC(int);

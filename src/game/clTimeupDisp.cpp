@@ -124,7 +124,7 @@ void clTimeupTime::Draw() {
 clTimeupDisp::~clTimeupDisp() {
 }
 
-extern "C" clTimeupDisp *fn_8020E3D0(int layer, int id) {
+extern "C" clTimeupDisp *clTimeupDisp_Create(int layer, int id) {
     return new clTimeupDisp(layer, id);
 }
 

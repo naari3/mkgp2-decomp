@@ -107,9 +107,9 @@ struct SceneListImpl : FlowSceneList {
 };
 
 extern "C" {
-clMnTaskInterface *fn_801F4DC0(FlowSceneList *list, int id);
-void fn_801F4DF0(FlowSceneList *list, clMnTaskInterface *task, int mode);
-void fn_801F4D3C(FlowSceneList *list);
+clMnTaskInterface *MnTaskManager_Find(FlowSceneList *list, int id);
+void MnTaskManager_Add(FlowSceneList *list, clMnTaskInterface *task, int mode);
+void MnTaskManager_KillAll(FlowSceneList *list);
 }
 
 

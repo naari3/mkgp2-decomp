@@ -87,7 +87,7 @@ void DemoFlow_ResetTwoFlags(void);
 void OperationClock_Commit(void);
 void RaceFlow_ResetState_FullColdInit(void);
 SceneBase *clCSSceneAttract_Create(void);
-CardMenuRoot *fn_8020C7F4(void);
+CardMenuRoot *clMnSystem01_Create(void);
 void CGameCoin_ProcessInput(InputState *in);
 void SetReverseRoundFlag(int flag);
 void clRom_DumpListOverlay(void);

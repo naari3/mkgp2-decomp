@@ -25,7 +25,7 @@ void clResultType00::Enter(unsigned int state) {
             fn_8021A0DC(lbl_806D1A60); self->child=fn_80160238(); break;
         case 2:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
-            fn_8021A0DC(lbl_806D1A60); self->child=fn_80223500(); break;
+            fn_8021A0DC(lbl_806D1A60); self->child=clCSSceneCoinMilage_Create(); break;
         case 3:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
             self->child=fn_802253B0(); break;

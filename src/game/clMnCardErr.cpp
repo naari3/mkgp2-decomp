@@ -18,7 +18,7 @@ extern const float lbl_806DA834;
 extern const float lbl_806DA838;
 extern const float lbl_806DA83C;
 extern PlayerData g_playerData;
-void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
+void TweenI_Set(FlowFader *fader, int a, int b, int c);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int mode);
 void card_eject_init(void);

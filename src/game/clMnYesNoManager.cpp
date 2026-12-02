@@ -59,11 +59,11 @@ void clMnYesNoManager_Load(int layer);
 
 
 void YesNo_ShowButtonText(bool show) {
-    clMnTaskInterface *t = fn_801F4DC0(lbl_806D19F8, 0);
+    clMnTaskInterface *t = MnTaskManager_Find(lbl_806D19F8, 0);
     if (t) {
         clMnYesNoWindow *task = CastYesNoTask(t);
-        clMnSelYes *l = CastYesNoButtonL(fn_801F4DC0(task->list.p, 0));
-        clMnSelNo *r = CastYesNoButtonR(fn_801F4DC0(task->list.p, 1));
+        clMnSelYes *l = CastYesNoButtonL(MnTaskManager_Find(task->list.p, 0));
+        clMnSelNo *r = CastYesNoButtonR(MnTaskManager_Find(task->list.p, 1));
         l->showText = show;
         r->showText = show;
     }
@@ -82,11 +82,11 @@ void clMnYesNoManager_Update(void) {
 }
 
 int YesNo_IsOpen(void) {
-    return fn_801F4DC0(lbl_806D19F8, 0) != 0;
+    return MnTaskManager_Find(lbl_806D19F8, 0) != 0;
 }
 
 int YesNo_Finish(void) {
-    clMnTaskInterface *t = fn_801F4DC0(lbl_806D19F8, 0);
+    clMnTaskInterface *t = MnTaskManager_Find(lbl_806D19F8, 0);
     if (t) {
         t->finishState = 1;
         return 1;
@@ -97,23 +97,23 @@ int YesNo_Finish(void) {
 static inline void CloseButton(clMnYesNoInterface *b) {
     if (b && b->state <= 1) {
         if (b->selected) {
-            fn_8020A734(b->appear.p, 5, lbl_806DAB20, lbl_806DAB18);
-            fn_8020A734(b->offX.p, 0xA, lbl_806DAB10, lbl_806DAB10);
-            fn_8020A734(b->offY.p, 0xA, lbl_806DAB10, lbl_806DAB10);
-            fn_8020A7CC(b->alphaF.p, 0xFF, 0xFF, 0xA);
+            Tween_Set(b->appear.p, 5, lbl_806DAB20, lbl_806DAB18);
+            Tween_Set(b->offX.p, 0xA, lbl_806DAB10, lbl_806DAB10);
+            Tween_Set(b->offY.p, 0xA, lbl_806DAB10, lbl_806DAB10);
+            TweenI_Set(b->alphaF.p, 0xFF, 0xFF, 0xA);
         } else {
-            fn_8020A734(b->appear.p, 0xA, lbl_806DAB20, lbl_806DAB10);
+            Tween_Set(b->appear.p, 0xA, lbl_806DAB20, lbl_806DAB10);
         }
         b->state = 2;
     }
 }
 
 int YesNo_Close(void) {
-    clMnTaskInterface *t = fn_801F4DC0(lbl_806D19F8, 0);
+    clMnTaskInterface *t = MnTaskManager_Find(lbl_806D19F8, 0);
     if (t) {
         clMnYesNoWindow *task = CastYesNoTask(t);
-        clMnSelYes *l = CastYesNoButtonL(fn_801F4DC0(task->list.p, 0));
-        clMnSelNo *r = CastYesNoButtonR(fn_801F4DC0(task->list.p, 1));
+        clMnSelYes *l = CastYesNoButtonL(MnTaskManager_Find(task->list.p, 0));
+        clMnSelNo *r = CastYesNoButtonR(MnTaskManager_Find(task->list.p, 1));
         CloseButton(l);
         CloseButton(r);
         ((SceneListImpl *)task->list.p)->Kill(0xA);
@@ -126,7 +126,7 @@ int YesNo_Open(int kind, unsigned char defYes) {
     if (lbl_806D19F8 == 0) {
         return 0;
     }
-    fn_801F4DF0(lbl_806D19F8, clMnYesNoWindow_Create(kind, defYes, lbl_806D19FC, 0), 0);
+    MnTaskManager_Add(lbl_806D19F8, clMnYesNoWindow_Create(kind, defYes, lbl_806D19FC, 0), 0);
     return 1;
 }
 
@@ -134,21 +134,21 @@ int YesNo_SetPromptActive(unsigned char v) {
     if (lbl_806D19F8 == 0) {
         return 0;
     }
-    clMnTaskInterface *t = fn_801F4DC0(lbl_806D19F8, 0);
+    clMnTaskInterface *t = MnTaskManager_Find(lbl_806D19F8, 0);
     if (t) {
         clMnYesNoWindow *task = CastYesNoTask(t);
         task->promptActive = v;
-        clMnSelYes *l = CastYesNoButtonL(fn_801F4DC0(task->list.p, 0));
+        clMnSelYes *l = CastYesNoButtonL(MnTaskManager_Find(task->list.p, 0));
         if (l) {
             if (l->promptActive != v) {
                 if (v) {
-                    fn_8020A7CC(l->fader70.p, 0, 0xFF, 0x14);
-                    fn_8020A734(l->fader74.p, 0xF, lbl_806DAB34, lbl_806DAB38);
-                    fn_8020A734(l->fader78.p, 0xF, lbl_806DAB34, lbl_806DAB3C);
+                    TweenI_Set(l->fader70.p, 0, 0xFF, 0x14);
+                    Tween_Set(l->fader74.p, 0xF, lbl_806DAB34, lbl_806DAB38);
+                    Tween_Set(l->fader78.p, 0xF, lbl_806DAB34, lbl_806DAB3C);
                 } else {
-                    fn_8020A7CC(l->fader70.p, 0, 0, 1);
-                    fn_8020A734(l->fader74.p, 1, lbl_806DAB40, lbl_806DAB40);
-                    fn_8020A734(l->fader78.p, 1, lbl_806DAB40, lbl_806DAB40);
+                    TweenI_Set(l->fader70.p, 0, 0, 1);
+                    Tween_Set(l->fader74.p, 1, lbl_806DAB40, lbl_806DAB40);
+                    Tween_Set(l->fader78.p, 1, lbl_806DAB40, lbl_806DAB40);
                 }
             }
             l->promptActive = v;
@@ -162,7 +162,7 @@ unsigned char YesNo_GetPromptActive(void) {
     if (lbl_806D19F8 == 0) {
         return 0;
     }
-    clMnTaskInterface *t = fn_801F4DC0(lbl_806D19F8, 0);
+    clMnTaskInterface *t = MnTaskManager_Find(lbl_806D19F8, 0);
     if (t) {
         return CastYesNoTask(t)->promptActive;
     }
@@ -173,7 +173,7 @@ int YesNo_SetChoice(int choice) {
     if (lbl_806D19F8 == 0) {
         return 0;
     }
-    clMnTaskInterface *t = fn_801F4DC0(lbl_806D19F8, 0);
+    clMnTaskInterface *t = MnTaskManager_Find(lbl_806D19F8, 0);
     if (t) {
         CastYesNoTask(t)->choice = choice;
         return 1;

@@ -31,8 +31,8 @@ void ModelBank_GetInstance(void);
 void fn_801F9CA8(void);
 void fn_801F9DA4(void);
 unsigned char PcbSyncTable_MyFlagIsSet(void);
-clSceneInterface *fn_8020B994(void);
-clSceneInterface *fn_8020C254(void);
+clSceneInterface *clMnSystem01Battle_Create(void);
+clSceneInterface *clMnSystem01Single_Create(void);
 }
 
 clMnSystem01::clMnSystem01() : task(0) {
@@ -46,9 +46,9 @@ clMnSystem01::clMnSystem01() : task(0) {
         clMnSetting_GetInstance()->mode = mode;
     }
     if (clMnSetting_GetInstance()->mode == 2) {
-        task = fn_8020B994();
+        task = clMnSystem01Battle_Create();
     } else {
-        task = fn_8020C254();
+        task = clMnSystem01Single_Create();
     }
 }
 
@@ -57,7 +57,7 @@ clMnSystem01::~clMnSystem01() {
     ModelBank_Destroy();
 }
 
-extern "C" clMnSystem01 *fn_8020C7F4(void) {
+extern "C" clMnSystem01 *clMnSystem01_Create(void) {
     return new clMnSystem01;
 }
 

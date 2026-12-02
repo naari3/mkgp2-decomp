@@ -41,11 +41,11 @@ void clMnLabelManager_Load(int arg);
 int clMnLabel_Add(int cur);
 FlowTask *clMnBackTask_Create(int arg);
 void fn_802043B8(FlowSceneList *list, int id);
-int fn_8020A788(FlowFaderI *t);
-void fn_8020A7CC(FlowFaderI *t, int from, int to, short dur);
+int TweenI_GetValue(FlowFaderI *t);
+void TweenI_Set(FlowFaderI *t, int from, int to, short dur);
 FlowMgrInfo *clMnSetting_GetInstance(void);
 void fn_801FE554(FlowMgrInfo *mgr, PlayerData *pd);
-SceneBase *fn_801FA024(void);
+SceneBase *clMnCard_Create(void);
 SceneBase *clEzNamCam2_Create(int chara, int arg);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
@@ -106,11 +106,11 @@ struct BattleMenu : SceneBase {
             case 12:
                 break;
             case 1:
-                task = fn_801FA024();
+                task = clMnCard_Create();
                 break;
             case 7:
-                if (fn_8020A788(fade.p) == 0xFF) {
-                    fn_8020A7CC(fade.p, 0, 0, 1);
+                if (TweenI_GetValue(fade.p) == 0xFF) {
+                    TweenI_Set(fade.p, 0, 0, 1);
                     task = clEzNamCam2_Create(chara, 1);
                 }
                 break;
