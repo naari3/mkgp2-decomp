@@ -192,7 +192,7 @@ void clMnBackTask::Draw() {
     }
 }
 
-#include "src/game/anon_801FEBD8_holders.inc"
+#include "src/game/clMnBackTask_holders.inc"
 
 clMnHandleFont::~clMnHandleFont() {
 }

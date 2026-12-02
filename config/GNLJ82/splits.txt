@@ -5626,7 +5626,7 @@ game/fn_80157DE0.cpp:
 	extabindex  start:0x80025904 end:0x80025910
 	.text       start:0x80157DE0 end:0x80157EA8
 
-game/SceneList_80157EA8.cpp:
+game/clCSSceneCardBrowse.cpp:
 	extab       start:0x8000F150 end:0x8000F26C
 	extabindex  start:0x80025910 end:0x800259A0
 	.text       start:0x80157EA8 end:0x8015B6D0
@@ -8392,7 +8392,7 @@ game/fn_801FB720.cpp:
 	.data       start:0x804EBF58 end:0x804EBFEC
 	.sdata      start:0x806D0140 end:0x806D0160
 
-game/anon_801FC1E0_nm1.cpp:
+game/clMnCardT02.cpp:
 	extab       start:0x80017AEC end:0x80017B40
 	extabindex  start:0x80029270 end:0x800292D0
 	.text       start:0x801FC614 end:0x801FD320
@@ -8400,7 +8400,7 @@ game/anon_801FC1E0_nm1.cpp:
 	.data       start:0x804EBFF0 end:0x804EC074
 	.sdata      start:0x806D0160 end:0x806D0180
 
-game/anon_801FD320.cpp:
+game/clMnCardT0Interface.cpp:
 	extab       start:0x80017B40 end:0x80017BE8
 	extabindex  start:0x800292D0 end:0x800292E8
 	.text       start:0x801FD320 end:0x801FD500
@@ -8409,7 +8409,7 @@ game/anon_801FD320.cpp:
 	.data       start:0x804EC078 end:0x804EC0B0
 	.sdata      start:0x806D0180 end:0x806D0198
 
-game/anon_801FD320_nm1.cpp:
+game/clMnCardErr.cpp:
 	extab       start:0x80017BE8 end:0x80017C2C
 	extabindex  start:0x800292E8 end:0x80029318
 	.text       start:0x801FD500 end:0x801FD800
@@ -8420,12 +8420,12 @@ game/anon_801FD320_nm1.cpp:
 game/autodata/rodata_803BFEF8.c:
 	.rodata     start:0x803BFEF8 end:0x803BFF2C
 
-game/anon_801FD320_m2.cpp:
+game/clMnCardT0Interface_m2.cpp:
 	extab       start:0x80017C2C end:0x80017C5C
 	extabindex  start:0x80029318 end:0x80029330
 	.text       start:0x801FD800 end:0x801FD924
 
-game/anon_801FD924.cpp:
+game/clCardErrCheck.cpp:
 	extab       start:0x80017C5C end:0x80017CD4
 	extabindex  start:0x80029330 end:0x8002939C
 	.text       start:0x801FD924 end:0x801FE150
@@ -8456,7 +8456,7 @@ game/UISeHelpers.c:
 	extabindex  start:0x800293C0 end:0x80029438
 	.text       start:0x801FE1D0 end:0x801FE3BC
 
-game/anon_801FE3BC.cpp:
+game/clMnSetting.cpp:
 	extab       start:0x80017D3C end:0x80017D98
 	extabindex  start:0x80029438 end:0x8002948C
 	.text       start:0x801FE3BC end:0x801FE8B8
@@ -8475,7 +8475,7 @@ game/clFloatCntSchedule.cpp:
 game/autodata/rodata_803C0020.c:
 	.rodata     start:0x803C0020 end:0x803C0238
 
-game/anon_801FEBD8.cpp:
+game/clMnBackTask.cpp:
 	extab       start:0x80017E48 end:0x800187E4
 	extabindex  start:0x800294D4 end:0x800296D8
 	.text       start:0x801FEBD8 end:0x80202148
@@ -8511,7 +8511,7 @@ game/clMnTaskInterface.cpp:
 	.data       start:0x804EC418 end:0x804EC440
 	.sdata      start:0x806D0288 end:0x806D0298
 
-game/anon_80204474.cpp:
+game/clMnYesNoWindow.cpp:
 	extab       start:0x80018C0C end:0x800192CC
 	extabindex  start:0x80029858 end:0x80029984
 	.text       start:0x80204474 end:0x80207760
@@ -8525,7 +8525,7 @@ game/autodata/sdata_806D02D8.c:
 game/autodata/rodata_803C2808.c:
 	.rodata     start:0x803C2808 end:0x803C2820
 
-game/anon_80207324.cpp:
+game/clMnYesNoManager.cpp:
 	extab       start:0x800192CC end:0x8001933C
 	extabindex  start:0x80029984 end:0x80029A14
 	.text       start:0x80207760 end:0x80207E3C
@@ -8802,7 +8802,7 @@ game/clRaceCountNum.cpp:
 	.data       start:0x804EDAB0 end:0x804EDAE8
 	.sdata      start:0x806D0410 end:0x806D0428
 
-game/anon_8021550C.cpp:
+game/clCoinDisp.cpp:
 	extab       start:0x8001A3DC end:0x8001A514
 	extabindex  start:0x8002A02C end:0x8002A074
 	.text       start:0x802159E8 end:0x802161C4
@@ -8973,7 +8973,7 @@ game/clCSSceneGetRace.cpp:
 	.data       start:0x804EDF08 end:0x804EDF30
 	.sdata      start:0x806D0508 end:0x806D0520
 
-game/anon_802253EC.cpp:
+game/clCSSceneNextRaceBT.cpp:
 	extab       start:0x8001B840 end:0x8001B87C
 	extabindex  start:0x8002A608 end:0x8002A62C
 	.text       start:0x802253EC end:0x80225C2C
@@ -8981,12 +8981,12 @@ game/anon_802253EC.cpp:
 	.data       start:0x804EDF30 end:0x804EDF54
 	.sdata      start:0x806D0520 end:0x806D0530
 
-game/anon_802253EC_nm1.cpp:
+game/clCSSceneNextRaceBT_nm1.cpp:
 	extab       start:0x8001B87C end:0x8001B964
 	extabindex  start:0x8002A62C end:0x8002A638
 	.text       start:0x80225C2C end:0x80225F34
 
-game/anon_802253EC_tail.cpp:
+game/clCSSceneNextRaceBT_tail.cpp:
 	extab       start:0x8001B964 end:0x8001BA2C
 	extabindex  start:0x8002A638 end:0x8002A680
 	.text       start:0x80225F34 end:0x80226640

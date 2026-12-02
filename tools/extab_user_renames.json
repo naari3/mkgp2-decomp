@@ -3612,7 +3612,7 @@
     "@400": "@etb_8000BE3C",
     "@401": "@eti_80024830"
   },
-  "src/game/anon_801FD320.cpp": {
+  "src/game/clMnCardT0Interface.cpp": {
     "__ct__19clMnCardT0InterfaceFi": "fn_801FD41C",
     "__dt__19clMnCardT0InterfaceFv": "dtor_801FD32C",
     "__vt__19clMnCardT0Interface": "FlowScene_vtable_804EC098",
@@ -3658,7 +3658,7 @@
     "@85": "@etb_80017B88",
     "@86": "@eti_800292DC"
   },
-  "src/game/anon_801FD924.cpp": {
+  "src/game/clCardErrCheck.cpp": {
     "#align4": ".rodata",
     "__dt__14clCardErrCheckFv": "dtor_801FD958",
     "__vt__14clCardErrCheck": "FlowSceneHost_vtable_804EC190",
@@ -3713,7 +3713,7 @@
     "@220": "@etb_80017CCC",
     "@221": "@eti_80029390"
   },
-  "src/game/anon_801FE3BC.cpp": {
+  "src/game/clMnSetting.cpp": {
     "@93": "@etb_80017D3C",
     "@102": "@etb_80017D44",
     "@202": "@etb_80017D70",
@@ -3771,7 +3771,7 @@
     "Init__15CardFlowMgrBaseFv": "fn_801FE5C8",
     "__dt__15CardFlowMgrBaseFv": "dtor_801FE870"
   },
-  "src/game/anon_801FEBD8.cpp": {
+  "src/game/clMnBackTask.cpp": {
     "__dt__12CountdownDotFv": "__dt__17clMnTimeLightsSprFv",
     "__dt__14CountdownDigitFv": "__dt__14clMnTimeNumSprFv",
     "__RTTI__17clMnTimeLightsSpr": "global:CountdownDot_RTTI_806D01F0",
@@ -4029,7 +4029,7 @@
     "@80": "FlowTask_data_804EC338",
     "@77": "ClassSelTask_data_804EC344"
   },
-  "src/game/anon_80204474.cpp": {
+  "src/game/clMnYesNoWindow.cpp": {
     "__ct__9YesNoTaskFiUcii": "__ct__15clMnYesNoWindowFiUcii",
     "__vt__11YesNoCursor": "YesNoCursor_vtable_804EC4D8",
     "Draw__9YesNoTaskFv": "fn_80204474",
@@ -4204,7 +4204,7 @@
     "@1595": "@etb_80019210",
     "@1596": "@eti_80029978"
   },
-  "src/game/anon_80207324.cpp": {
+  "src/game/clMnYesNoManager.cpp": {
     "__RTTI__9YesNoTask": "YesNoTask_RTTI_806D02A8",
     "__RTTI__12YesNoButtonL": "YesNoButtonL_RTTI_806D02C0",
     "__RTTI__12YesNoButtonR": "YesNoButtonR_RTTI_806D02C8",
@@ -5404,7 +5404,7 @@
     "__vt__9FlowScene": "FlowScene_vtable_804EC098",
     "__RTTI__8FlowTask": "FlowTask_RTTI_806D01E8"
   },
-  "src/game/anon_8021550C.cpp": {
+  "src/game/clCoinDisp.cpp": {
     "__dt__20VHolder<10FlowFaderI>Fv": "dtor_801F2724",
     "__dt__20VHolder<10FlowFaderF>Fv": "dtor_801F4A80",
     "__dt__24VHolder<13FlowSceneList>Fv": "dtor_801F4B10",
@@ -5870,7 +5870,7 @@
     "what__Q23std11logic_errorCFv": "fn_80038E28",
     "what__Q23std9exceptionCFv": "fn_80038E1C"
   },
-  "src/game/anon_802253EC.cpp": {
+  "src/game/clCSSceneNextRaceBT.cpp": {
     "__dt__20VHolder<10FlowFaderI>Fv": "dtor_801F2724",
     "__dt__20VHolder<10FlowFaderF>Fv": "dtor_801F4A80",
     "__dt__24VHolder<13FlowSceneList>Fv": "dtor_801F4B10",
@@ -6558,7 +6558,7 @@
     "__ct__4LBufFRC4LBuf": "fn_801F7DAC",
     "__dt__6LGuardFv": "dtor_80157EC0"
   },
-  "src/game/SceneList_80157EA8.cpp": {
+  "src/game/clCSSceneCardBrowse.cpp": {
     "extab_dtor_80157EC0": "@etb_8000F150",
     "extabindex_dtor_80157EC0": "@eti_80025910",
     "extab_fn_80157F1C": "@etb_8000F158",
@@ -8418,7 +8418,7 @@
     "__dt__9FlowSceneFv": "dtor_801FD32C",
     "__dt__16CoinPromptHolderFv": "dtor_801CCA30"
   },
-  "src/game/anon_802253EC_nm1.cpp": {
+  "src/game/clCSSceneNextRaceBT_nm1.cpp": {
     "__dt__20VHolder<10FlowFaderI>Fv": "dtor_801F2724",
     "__dt__20VHolder<10FlowFaderF>Fv": "dtor_801F4A80",
     "__dt__24VHolder<13FlowSceneList>Fv": "dtor_801F4B10",
@@ -8458,7 +8458,7 @@
     "__ct__6SpriteFiii": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy"
   },
-  "src/game/anon_802253EC_tail.cpp": {
+  "src/game/clCSSceneNextRaceBT_tail.cpp": {
     "__dt__20VHolder<10FlowFaderI>Fv": "dtor_801F2724",
     "__dt__20VHolder<10FlowFaderF>Fv": "dtor_801F4A80",
     "__dt__24VHolder<13FlowSceneList>Fv": "dtor_801F4B10",
@@ -8526,7 +8526,7 @@
     "__ct__8ShowAnimFiiiPCvi": "fn_8013B9A0",
     "__dt__8ShowAnimFv": "fn_8013B87C"
   },
-  "src/game/anon_801FD320_nm1.cpp": {
+  "src/game/clMnCardErr.cpp": {
     "__vt__13CardEjectTask": "CardEjectTask_vtable_804EC0D0",
     "__ct__13CardEjectTaskFi": "fn_801FD5FC",
     "__dt__20VHolder<10FlowFaderI>Fv": "dtor_801F2724",
@@ -8585,7 +8585,7 @@
     "@88": "@etb_80017C00",
     "@89": "@eti_8002930C"
   },
-  "src/game/anon_801FD320_m2.cpp": {
+  "src/game/clMnCardT0Interface_m2.cpp": {
     "__vt__13CardEjectTask": "CardEjectTask_vtable_804EC0D0",
     "__ct__13CardEjectTaskFi": "fn_801FD5FC",
     "__dt__20VHolder<10FlowFaderI>Fv": "dtor_801F2724",
@@ -10845,7 +10845,7 @@
     "@715": "@etb_800086D0",
     "@716": "@eti_80021560"
   },
-  "src/game/anon_801FC1E0_nm1.cpp": {
+  "src/game/clMnCardT02.cpp": {
     "__ct__13CoinFlowSceneFi": "fn_801FC364",
     "__dt__13CoinFlowSceneFv": "fn_801FC22C",
     "__vt__13CoinFlowScene": "CoinFlowScene_vtable_804EBFAC",
