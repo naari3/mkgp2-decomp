@@ -2487,7 +2487,7 @@
     "__ct__15NonLoopNormal3DFPvi": "clNormal3D_Construct"
   },
   "src/game/SpriteSlot_InitLoop.c": {
-    "__ct__12LoopNormal3DFPvi": "clNormal3D_Construct"
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct"
   },
   "src/game/VSModeIntro.cpp": {
     "__dt__18clGameRuleSelectorFv": "VSModeIntro_Dtor",
