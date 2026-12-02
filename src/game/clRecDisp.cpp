@@ -3,7 +3,6 @@
  * ~DigitListBase (0x80247B8C); the list template code and the static
  * initializer after it stay in their own units for now. Deferred inlining:
  * functions are defined in reverse address order. */
-#define RACE_DIGITS_OUTLINE
 #include "game/RaceDigitsMatchPrivate.h"
 #include "game/RaceDigitGapPrivate.h"
 #include "game/RaceDigitListPrivate.h"
@@ -66,11 +65,6 @@ const DigitPosition RaceDigitUpdate_rodata_803EF7C0[2][4] = {
 const DigitMap RaceDigits_rodata_803EF800 = { { 0, 1, -1, 2, 3, -1, -1, 4, 5, 6 } };
 int RaceDigits_data_806D0860[1] = { 0 };
 }
-
-DigitListBase::~DigitListBase() { Erase(DigitIter(End()->next),DigitIter(End())); }
-DigitList::~DigitList() {}
-DigitOwner::DigitOwner() : p(0) {}
-DigitOwner::~DigitOwner() throw() { delete p; }
 
 DigitPanel::DigitPanel(int layer_) : layer(layer_),state(-1),variant(0),
     slide(new FlowFaderF(0.0f)),reveal(new FlowFaderI) {

@@ -43,14 +43,9 @@ struct DigitPanel {
 };
 struct DigitOwner {
     DigitPanel *p;
-#ifdef RACE_DIGITS_OUTLINE
-    DigitOwner();
-    DigitOwner(DigitPanel *q) : p(q) {}
-    ~DigitOwner() throw();
-#else
     DigitOwner() : p(0) {}
+    DigitOwner(DigitPanel *q) : p(q) {}
     ~DigitOwner() throw() { delete p; }
-#endif
     void Reset(DigitPanel *q) throw() { if(p!=q) { delete p; p=q; } }
 };
 struct DigitNode { DigitNode *prev,*next; int value; };
@@ -61,11 +56,7 @@ struct DigitListBase {
     DigitListBase();
     DigitNode *End() { return (DigitNode *)&last; }
     DigitIter Erase(const DigitIter &, const DigitIter &);
-#ifdef RACE_DIGITS_OUTLINE
-    ~DigitListBase();
-#else
-    ~DigitListBase() { Erase(DigitIter(first),DigitIter((DigitNode *)&last)); }
-#endif
+    ~DigitListBase() { Erase(DigitIter(End()->next),DigitIter(End())); }
 };
 struct DigitListMid : DigitListBase {
     DigitListMid() { Init(5,RaceDigits_data_806D0860); }
@@ -73,7 +64,7 @@ struct DigitListMid : DigitListBase {
     void Init(int,const int *);
 };
 struct DigitList : DigitListMid {
-    ~DigitList();
+    ~DigitList() {}
 };
 struct DigitHudBase {
     virtual void Key();
