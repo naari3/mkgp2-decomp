@@ -8234,9 +8234,9 @@ signed char player_p47;
 signed char f34_p47;
 signed char hits_p47;
 unsigned char pad36_p47[2];
-/* fakematch (typed-load CSE): natural code is a plain `int id`; the union keeps the
-   signed compares and the unsigned argument loads from being CSEd (target reloads id). */
-union { int s; unsigned int u; } idu_p47;
+/* s32 (long): the int argument conversion keeps the reads for the voice
+   lookups apart from the compares (the target reloads id). */
+long id_p47;
 int character_p47;
 void *item_p47;
 unsigned char pad44_p47[0xC];
@@ -8246,7 +8246,6 @@ unsigned char pad55_p47[0xB];
 RaceVoiceRival_p47 *rival_p47;
 unsigned char f64_p47, pad65_p47[3];
 } RaceVoiceEntry_p47;
-#define id_p47 idu_p47.s
 extern RaceVoiceEntry_p47 g_raceEntryArray_p47[8];
 extern int g_gameMode_p47;
 typedef struct RaceVoiceData_p47 {
@@ -8274,7 +8273,6 @@ extern unsigned int g_voiceTickCounter_p47;
 extern unsigned char fn_801A1BD0_p47(float *line_p47, RaceVoiceEntry_p47 *entry_p47);
 extern unsigned char KartItem_GetByte_f4_p47(void *item_p47);
 extern unsigned char KartItem_GetBoostArmedAndTimer_p47(void *item_p47, float *timer_p47);
-#undef id_p47
 static inline short RaceVoice_Character_p47(RaceVoiceData_p47 *data_p47, int character_p47, int id_p47) {
 short *normal_p47 = lbl_80496C54;
 short *special_p47 = lbl_80496CF4;
@@ -8287,7 +8285,6 @@ else voice_p47 = normal_p47[character_p47];
 }
 return voice_p47;
 }
-#define id_p47 idu_p47.s
 static inline unsigned char RaceVoice_Queued_p47(short priority_p47) {
 int i_p47;
 for (i_p47 = g_voiceQueueTail_p47; i_p47 < g_voiceQueueHead_p47; i_p47++) {
@@ -8577,7 +8574,7 @@ return;
 }
 if (!RaceVoice_CanQueue_p47(21)) return 1;
 if (g_raceEntryArray_p47[kart_p47].id_p47 == 6 && item_p47 == 0x24) {
-VoiceQueue_Push_p47(RaceVoice_Character_p47((RaceVoiceData_p47 *)data_p47, (&g_raceEntryArray_p47[kart_p47])->character_p47, (&g_raceEntryArray_p47[kart_p47])->idu_p47.u) , 21, 0, 1);
+VoiceQueue_Push_p47(RaceVoice_Character_p47((RaceVoiceData_p47 *)data_p47, (&g_raceEntryArray_p47[kart_p47])->character_p47, (&g_raceEntryArray_p47[kart_p47])->id_p47) , 21, 0, 1);
 variant_p47 = g_voiceTickCounter_p47 % 3;
 if (variant_p47 == 0) VoiceQueue_Push_p47(0x201, 21, 0, 0);
 else if (variant_p47 == 1) VoiceQueue_Push_p47(0x202, 21, 0, 0);
@@ -8585,7 +8582,7 @@ else VoiceQueue_Push_p47(0x203, 21, 0, 0);
 return 1;
 }
 if (!RaceVoice_Queued_p47(22) && g_raceEntryArray_p47[kart_p47].id_p47 == 6 && g_raceEntryArray_p47[kart_p47].rank_p47 == 3) {
-VoiceQueue_Push_p47(RaceVoice_Character_p47((RaceVoiceData_p47 *)data_p47, (&g_raceEntryArray_p47[kart_p47])->character_p47, (&g_raceEntryArray_p47[kart_p47])->idu_p47.u) , 22, 0, 1);
+VoiceQueue_Push_p47(RaceVoice_Character_p47((RaceVoiceData_p47 *)data_p47, (&g_raceEntryArray_p47[kart_p47])->character_p47, (&g_raceEntryArray_p47[kart_p47])->id_p47) , 22, 0, 1);
 variant_p47 = g_voiceTickCounter_p47 % 3;
 if (variant_p47 == 0) {
 VoiceQueue_Push_p47(ItemVoiceAttack801B_p47(lbl_80497DC4, item_p47), 22, 0, 0);
@@ -8596,34 +8593,34 @@ return 1;
 }
 if (item_p47 == 0x7A && g_voiceTickCounter_p47 % 10 < 3) {
 VoiceQueue_Push_p47(0x1CD, 23, 0, 1);
-VoiceQueue_Push_p47(RaceVoice_Character_p47((RaceVoiceData_p47 *)data_p47, (&g_raceEntryArray_p47[kart_p47])->character_p47, (&g_raceEntryArray_p47[kart_p47])->idu_p47.u) , 23, 0, 0);
+VoiceQueue_Push_p47(RaceVoice_Character_p47((RaceVoiceData_p47 *)data_p47, (&g_raceEntryArray_p47[kart_p47])->character_p47, (&g_raceEntryArray_p47[kart_p47])->id_p47) , 23, 0, 0);
 VoiceQueue_Push_p47(0x207, 23, 0, 0);
 return 1;
 }
 if (g_raceEntryArray_p47[kart_p47].id_p47 == 6 && item_p47 == 0x12) {
-VoiceQueue_Push_p47(RaceVoice_Character_p47((RaceVoiceData_p47 *)data_p47, (&g_raceEntryArray_p47[kart_p47])->character_p47, (&g_raceEntryArray_p47[kart_p47])->idu_p47.u) , 24, 0, 1);
+VoiceQueue_Push_p47(RaceVoice_Character_p47((RaceVoiceData_p47 *)data_p47, (&g_raceEntryArray_p47[kart_p47])->character_p47, (&g_raceEntryArray_p47[kart_p47])->id_p47) , 24, 0, 1);
 VoiceQueue_Push_p47(0x208, 24, 0, 0);
 return 1;
 }
 if (g_raceEntryArray_p47[kart_p47].id_p47 == 6 && item_p47 == 0xB) {
-VoiceQueue_Push_p47(RaceVoice_Character_p47((RaceVoiceData_p47 *)data_p47, (&g_raceEntryArray_p47[kart_p47])->character_p47, (&g_raceEntryArray_p47[kart_p47])->idu_p47.u) , 25, 0, 1);
+VoiceQueue_Push_p47(RaceVoice_Character_p47((RaceVoiceData_p47 *)data_p47, (&g_raceEntryArray_p47[kart_p47])->character_p47, (&g_raceEntryArray_p47[kart_p47])->id_p47) , 25, 0, 1);
 VoiceQueue_Push_p47(0x209, 25, 0, 0);
 return 1;
 }
 if (g_raceEntryArray_p47[kart_p47].id_p47 == 6 && item_p47 == 0x1D) {
-VoiceQueue_Push_p47(RaceVoice_Character_p47((RaceVoiceData_p47 *)data_p47, (&g_raceEntryArray_p47[kart_p47])->character_p47, (&g_raceEntryArray_p47[kart_p47])->idu_p47.u) , 26, 0, 1);
+VoiceQueue_Push_p47(RaceVoice_Character_p47((RaceVoiceData_p47 *)data_p47, (&g_raceEntryArray_p47[kart_p47])->character_p47, (&g_raceEntryArray_p47[kart_p47])->id_p47) , 26, 0, 1);
 VoiceQueue_Push_p47(0x20A, 26, 0, 0);
 return 1;
 }
 if (item_p47 == 0x19 && g_voiceTickCounter_p47 % 10 < 3) {
 VoiceQueue_Push_p47(0x1CD, 27, 0, 1);
-VoiceQueue_Push_p47(RaceVoice_Character_p47((RaceVoiceData_p47 *)data_p47, (&g_raceEntryArray_p47[kart_p47])->character_p47, (&g_raceEntryArray_p47[kart_p47])->idu_p47.u) , 27, 0, 0);
+VoiceQueue_Push_p47(RaceVoice_Character_p47((RaceVoiceData_p47 *)data_p47, (&g_raceEntryArray_p47[kart_p47])->character_p47, (&g_raceEntryArray_p47[kart_p47])->id_p47) , 27, 0, 0);
 VoiceQueue_Push_p47(0x20B, 27, 0, 0);
 return 1;
 }
 if (item_p47 == 0x1C && g_voiceTickCounter_p47 % 10 < 3) {
 VoiceQueue_Push_p47(0x1CD, 28, 0, 1);
-VoiceQueue_Push_p47(RaceVoice_Character_p47((RaceVoiceData_p47 *)data_p47, (&g_raceEntryArray_p47[kart_p47])->character_p47, (&g_raceEntryArray_p47[kart_p47])->idu_p47.u) , 28, 0, 0);
+VoiceQueue_Push_p47(RaceVoice_Character_p47((RaceVoiceData_p47 *)data_p47, (&g_raceEntryArray_p47[kart_p47])->character_p47, (&g_raceEntryArray_p47[kart_p47])->id_p47) , 28, 0, 0);
 VoiceQueue_Push_p47(0x20C, 28, 0, 0);
 return 1;
 }
@@ -8632,7 +8629,6 @@ return 1;
 #pragma use_lmw_stmw reset
 #pragma exceptions reset
 
-#undef id_p47
 /* ==== game/fn_801B5B60.c (0x801b5b60) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
