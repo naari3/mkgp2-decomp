@@ -746,9 +746,9 @@ Tried without result this round:
     ~ScopedTimer, ~Vec3f) end up last by themselves, so they need no order
     entry. Still open: clGame (the base text must precede
     KartDriverArray_StaticCtor, which -sym on puts after it; probably a real
-    __sinit), clPlaneHitManager (~FacePtrVec and the base destructor come
-    after BuildPlaneAndEdges in the target), clDrawManager, TransitionEffect
-    and RankLog (inline constructor in GetOrCreate), clItemBoxManager.
+    __sinit), RankLog (inline constructor in GetOrCreate),
+    clItemBoxManager. (clPlaneHitManager, clDrawManager and
+    TransitionEffect solved 12-02, docs/notes/rtti_classes.md.)
   - EffectSpeedAction_SpeedScale_Dtor (12-02): the target order (holder
     destructors interleaved with the two Reset methods after the
     constructor) comes out exactly with the holder destructors inline in

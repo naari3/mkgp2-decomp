@@ -1875,7 +1875,7 @@ config.libs = [
             Object(Matching, "game/fn_801D3480.cpp", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"], extab_padding=b""),
             Object(Matching, "game/fn_801D4118.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/PlayerData_ResolveUnlockedIdByIndex.c"),
-            Object(Matching, "game/clPlaneHitManager.cpp", mw_version="GC/2.6", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
+            Object(Matching, "game/clPlaneHitManager.cpp", mw_version="GC/2.6", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on"]),
             Object(Matching, "game/fn_801D6558.c", mw_version="GC/2.6", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "game/fn_801D6DF0.c"),
             Object(Matching, "game/fn_801D670C.c", mw_version="GC/2.6"),

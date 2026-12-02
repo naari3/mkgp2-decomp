@@ -12220,6 +12220,7 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clPlaneHitManager.cpp": {
+    "ms_instance__32teSingleton<17clPlaneHitManager>": "lbl_806D1138",
     "__ct__17SpecialFaceNativeFPC17SpecialFaceSource": "SpecialFace_Init",
     "__ct__14SpecialFaceVecFv": "fn_8007C5DC",
     "__dt__14SpecialFaceVecFv": "dtor_80036E40",

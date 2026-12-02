@@ -994,6 +994,16 @@ pieces of `data_803FE078.c` and `sdata_806CEF88.c`. One GC/2.6 unit with
   entries, and mwld drops them; `tools/extab_order.json` lists them last.
 - The literals ("vector::insert length error", the thrown type string,
   "vector::reserve length error") replace the old extern string labels.
+- **Solved 2026-12-02** (no order tables, `-sym on`): SpecialFaceNative's
+  constructor (`SpecialFace_Init`) and `SpecialFace_BuildPlaneAndEdges` are
+  `inline` definitions in the .cpp, FacePtrVec with `~FacePtrVec() {}` in
+  class and the Reserve/InsertFill helpers are in `game/FacePtrVec.h`, the
+  base is `game/types/teSingleton.h`. The constructor (dont_inline, so it
+  calls them) leaves Init, ~FacePtrVec and ~teSingleton pending; they are
+  flushed in reverse order of reference (Init, which flushes
+  BuildPlaneAndEdges, then ~FacePtrVec, then ~teSingleton), the target
+  order. In .text ~FacePtrVec and the helpers share the header's section
+  and ~teSingleton has its own, last.
 
 ### clDKOstrich (2026-12-01)
 
