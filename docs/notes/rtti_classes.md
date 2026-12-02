@@ -2425,8 +2425,12 @@ How the layout came out (all from the compiler, no table payload):
   compiler names.
 
 Fakematches / tooling:
-- tools/text_order.json moves the weak FadeTrack constructor (fn_80224EBC)
-  to the end; our compiler emits it after the clGetCoinSum constructor.
+- (Removed 2026-12-02) tools/text_order.json used to move the weak
+  FadeTrack constructor (fn_80224EBC) to the end. Now FadeTrack lives in
+  `game/CoinMilageFadeTrack.h` and the unit has `-sym on`: the header's
+  .text section is created after the main file's, so the constructor lands
+  last naturally. (Defining the inline after its last user without -sym on
+  did not move it.)
 - MWCC gives the extab entry of clCSSceneCoinMilage::Draw 8-byte alignment
   in .comment, so mwld padded 4 bytes before it. New renames option
   `"#align4": "extab:syms"` (tools/postprocess_extab_user.py passes `syms`

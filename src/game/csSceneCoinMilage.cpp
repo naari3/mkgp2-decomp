@@ -2,8 +2,9 @@
  * csSceneCoinMilage.cpp (0x8021F088..0x80224ECC): clCSSceneCoinMilage, the
  * coin mileage scene after a race, and the menu nodes it draws.
  *
- * GC/2.6, -inline deferred,noauto: the definitions are in reverse address
- * order. Class tables, base lists and RTTI come from the compiler.
+ * GC/2.6, -inline deferred,noauto -sym on: the definitions are in reverse
+ * address order. Class tables, base lists and RTTI come from the compiler;
+ * FadeTrack's constructor is the .text of its own header, hence last.
  */
 #include <vector>
 #include <memory>
@@ -463,32 +464,7 @@ static inline unsigned int PackColor(int r, int g, int b, int a) {
     return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
 }
 
-struct FadeTrack {
-    unsigned char active;
-    float from;
-    float to;
-    float speed;
-    float t;
-    float value;
-    FadeTrack() : speed(lbl_806DB190), t(lbl_806DB190) {}
-    void Set(float f, float e, float s) {
-        from = f;
-        to = e;
-        speed = s;
-        t = lbl_806DB190;
-        value = f;
-        active = 1;
-    }
-    void Step() {
-        if (active == 1) {
-            value = from * (lbl_806DB194 - t) + to * t;
-            t += speed;
-            if (t > lbl_806DB194) {
-                t = lbl_806DB194;
-            }
-        }
-    }
-};
+#include "game/CoinMilageFadeTrack.h"
 
 /* nsMenuUtil::clMenuNode */
 namespace nsMenuUtil {
