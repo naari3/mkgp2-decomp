@@ -86,7 +86,7 @@ def select(blocks, first, last):
 
 
 def object_line(cfg, name):
-    m = re.search(r'^([ \t]*)Object\((\w+), "%s"(.*)\),?[ \t]*$' % re.escape(name), cfg, re.M)
+    m = re.search(r'^([ \t]*)Object\((\w+), "%s"(.*?)\),?[ \t]*(?:#.*)?$' % re.escape(name), cfg, re.M)
     if not m:
         sys.exit(f'{name}: no Object() in configure.py')
     return m, re.findall(r'"(-[^"]*)"', m.group(3))

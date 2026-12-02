@@ -387,6 +387,23 @@ strings). Tried without result, so start elsewhere or with a new idea:
   for labelColor becomes `li r5,-256`); without opt_propagation 23. Both
   colours written as mask-inserts from 0xFFFFFF00 (one or two locals,
   either order, `~0xFF`): 59.
+- Item TU (lead, 12-02): the 28 units from Vec3_AddNormalizedXZ
+  (0x800D8F6C) to KartCharacterParam (end 0x800DCA70) share one .sdata2
+  pool (0x806D5AB8..0x806D5B5C, now in autodata/sdata2_806D5658.c): every
+  lbl in it is used only by these units, and their first uses run in
+  address order, except 1.0/1.1/1.2 (KartCharacterParam's
+  GetBoostFxSizeFactor) and 15.0/0.0/0.5 at the front, as if
+  KartCharacterParam's functions came from a header parsed first and were
+  emitted last (-sym on). With literals in place of the externs (checked
+  per function, relocations ignored): ItemHandheldRender's dummy
+  `lbl_806D5ACC && ...` test is not needed (`item->blend += 0.1f; if (1.0f
+  < item->blend) item->blend = 1.0f;` gives the target), and
+  Item_OrbitAnchorKart's `gainOfs` variable is not needed (0.5 kept as a
+  named constant, the rest literals). Its empty-branch dummy still is.
+  ItemCharacterRender is GC/2.6 only (3 lines off on 1.3.2, also with
+  literals) and must match on 1.3.2 before a merge.
+  `tools/merge_tus.py plan --first 0x800D8F6C --last 0x800DC784` lists them
+  (Object lines with a trailing `#g2` comment are now accepted).
   Landed later (lane 3, 12-02): DrawCredits (shifted x in its own local
   `tx`), fn_80209AC4 (g_ccClass read once into a local), clWCYukinko::Update
   (`return tbl[o->idx++]` in the Next* inlines; the @N labels shift, so the
