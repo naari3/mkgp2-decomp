@@ -426,7 +426,7 @@ void Delete__19clCSResultChallengeFv(VObj *p);
 void *fn_80149214(void *t);
 struct HudResHolder *dtor_80149244(struct HudResHolder *self, short flag) throw();
 struct PtrHolder *dtor_80149320(struct PtrHolder *self, short flag) throw();
-void fn_801493B0(CountList *self);
+void clCSResultGP_DrawModels(CountList *self);
 void Draw__12clCSResultGPFv(CdHolder *self);
 void Update__12clCSResultGPFv(struct CountListFull *self);
 struct CountListFull *__dt__12clCSResultGPFv(struct CountListFull *self, short flag);

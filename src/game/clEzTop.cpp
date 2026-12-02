@@ -173,7 +173,7 @@ unsigned char lbl_806D0051 = 1;
 int DebugOverlay_RaceConfig_data_804E53B0[3] = {114, 115, 115};
 }
 
-extern "C" clEzTop *fn_801F63A4() {
+extern "C" clEzTop *clEzTop_Create() {
     if (MenuModeLane_data_806D0050 == 1) { lbl_806D0051 = 0; MenuModeLane_data_806D0050 = 0; }
     return new clEzTop;
 }

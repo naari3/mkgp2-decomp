@@ -22,7 +22,7 @@ extern void clLiveTest_Create();
 extern void clFlow_Create();
 extern void clFlashViewer_Create();
 extern void clSpriteViewer_Create();
-extern void fn_801F63A4();
+extern void clEzTop_Create();
 extern void clYokome_Create();
 extern void clResult_Create();
 extern char lbl_806D4EE8[];

@@ -22,7 +22,7 @@ extern void clLiveTest_Create();
 extern void clFlow_Create();
 extern void clFlashViewer_Create();
 extern void clSpriteViewer_Create();
-extern void fn_801F63A4();
+extern void clEzTop_Create();
 extern void clYokome_Create();
 extern void clResult_Create();
 extern char lbl_806D4EE8[];
@@ -60,7 +60,7 @@ void * const main_rodata_80328C94[63] = {
     (void *)GameMode_StageSelect_Ctor,
     (void *)&lbl_80328C08,
     (void *)0x10000,
-    (void *)fn_801F63A4,
+    (void *)clEzTop_Create,
     (void *)&lbl_806D4EF0,
     (void *)0x1000000,
     (void *)clFlow_Create,

@@ -42,7 +42,7 @@ struct clCSResultGPEntry {
 
 
 extern const float clCSResultChallenge_rodata_80362858[6] = {80.0f,176.0f,272.0f,368.0f,464.0f,560.0f};
-extern "C" void fn_801493B0(CountList *self) {
+extern "C" void clCSResultGP_DrawModels(CountList *self) {
     if (self->on) {
         int i;
         for (i = 0; i < 6; i++) {

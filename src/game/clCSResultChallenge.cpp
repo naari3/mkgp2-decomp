@@ -407,7 +407,7 @@ void ChallengeResultHud_AnimExtra(struct HudResSet *o);
 void Draw__19clCSResultChallengeFv(StepHolder *self);
 void Update__19clCSResultChallengeFv(StepHolder *self);
 struct RecordPanel *__dt__19clCSResultChallengeFv(struct RecordPanel *self, short flag);
-void fn_801493B0(CountList *self);
+void clCSResultGP_DrawModels(CountList *self);
 void Draw__12clCSResultGPFv(CdHolder *self);
 void Update__12clCSResultGPFv(struct CountListFull *self);
 struct CountListFull *__dt__12clCSResultGPFv(struct CountListFull *self, short flag);
