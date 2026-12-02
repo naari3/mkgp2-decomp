@@ -26,10 +26,11 @@ const ItemObject_Tick_Kind2c_Horn_rodata_8032E648_Pool ItemObject_Tick_Kind2c_Ho
  * hand. It fades in and out with the hold state, hits drivers in range and
  * spawns a blast trail when triggered, and scales its two bell joints along
  * keyframe curves while the second animation plays. */
+#include "game/types/ItemObject.h"
+#include "game/types/HornWork.h"
 #include "game/types/Vec.h"
 #include "game/types/FloatTriple.h"
 typedef struct { float v[6]; } FloatSix;
-#include "game/types/ItemObjectCopy.h"
 
 #include "game/types/ScaleKey.h"
 
@@ -40,11 +41,11 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f)
 extern void SpriteSlot_SetScale(void *slot, float s);
 extern void SpriteSlot_SetJointScaleByName(void *slot, const unsigned char *name, float x, float y, float z);
 extern void SpriteSlot_Container_Free(void *self);
-extern void ItemObject_DecrementCategoryBudget(unsigned char *self);
+extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #ifndef __MWERKS__ /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
 #endif
-extern void Item_RenderCharacterScaledFromJoint12(unsigned char *self, FloatTriple *a, FloatTriple *b, int c, float d);
+extern void Item_RenderCharacterScaledFromJoint12(ItemObject *self, FloatTriple *a, FloatTriple *b, int c, float d);
 extern void *memset(void *dst, int c, unsigned long n);
 extern void Vec3_Copy(Vec *dst, const Vec *src);
 extern void Item_PropagateHitToDriversInRadius(void *item, void *driver);
@@ -67,13 +68,11 @@ static inline void ScaleKey_Eval(ScaleKey *k, float x, float *out)
     }
 }
 
-#define F(o) (*(float *)(self + (o)))
-#define S8(o) (*(signed char *)(self + (o)))
-#define P(o) (*(unsigned char **)(self + (o)))
 
-void ItemObject_Tick_Kind2c_Horn(unsigned char *self)
+void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
 {
-    ItemObjectCopy hit;
+    HornWork *w = (HornWork *)self->work;
+    ItemObject hit;
     FloatSix scale;
     Vec pos;
     FloatTriple a;
@@ -87,29 +86,29 @@ void ItemObject_Tick_Kind2c_Horn(unsigned char *self)
     int i;
     int n;
 
-    switch (S8(0xC8)) {
+    switch (self->state) {
     case 0:
-        SpriteSlot_InitNonLoop(self + 0x14, 0x2C);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(self + 0x14, 1);
-        SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 0, 0.0f);
-        SpriteSlot_SetScale(self + 0x14, 1.0f);
-        F(0x2C) = 0.0f;
-        S8(0xC8) = 1;
-        S8(0xC9) = 0;
+        SpriteSlot_InitNonLoop(&self->sprite, 0x2C);
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        self->sprite.alpha = 0.0f;
+        self->state = 1;
+        self->step = 0;
     case 1:
         break;
     }
 
-    switch (S8(0x18C)) {
+    switch (w->launch) {
     case 0:
-        F(0x2C) += 0.1f;
-        if (1.0f < F(0x2C)) {
-            F(0x2C) = 1.0f;
+        self->sprite.alpha += 0.1f;
+        if (1.0f < self->sprite.alpha) {
+            self->sprite.alpha = 1.0f;
         }
         break;
     case 1:
-        F(0x2C) -= 0.02f;
-        if (F(0x2C) < 0.0f) {
+        self->sprite.alpha -= 0.02f;
+        if (self->sprite.alpha < 0.0f) {
             ItemObject_DecrementCategoryBudget(self);
             SpriteSlot_Container_Free(self);
             return;
@@ -124,34 +123,34 @@ void ItemObject_Tick_Kind2c_Horn(unsigned char *self)
     b = *(const FloatTriple *)(base + 0x408);
     a = *(const FloatTriple *)(base + 0x3FC);
     Item_RenderCharacterScaledFromJoint12(self, &a, &b, 0, 1.3f);
-    if (self[0xEC] != 0) {
-        Vec3_Copy(&pos, (Vec *)(self + 0xA0));
-        SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 1, 0.0f);
-        SpriteSlot_SetScale(self + 0x14, 1.0f);
-        memset(&hit, 0, sizeof(ItemObjectCopy));
-        *(int *)(hit.b + 0x8) = 0x2C;
-        hit.b[0x1C] = 0x9B;
-        *(void **)(hit.b + 0x184) = P(0x184);
-        Vec3_Copy((Vec *)(hit.b + 0xA0), &pos);
-        *(float *)(hit.b + 0xC4) = 200.0f;
-        Item_PropagateHitToDriversInRadius(&hit, P(0x184));
+    if (w->blast != 0) {
+        Vec3_Copy(&pos, &self->position);
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        memset(&hit, 0, sizeof(ItemObject));
+        hit.kind = 0x2C;
+        hit.sprite.cls = 0x9B;
+        ((HornWork *)hit.work)->driver = w->driver;
+        Vec3_Copy(&hit.position, &pos);
+        hit.scale = 200.0f;
+        Item_PropagateHitToDriversInRadius(&hit, w->driver);
         e = DrawEffect_SpawnDirect(Effect_KartTrailRes3A_Update);
         if (e != 0) {
             Vec3_Copy((Vec *)(e + 0x8C), &pos);
-            *(void **)(e + 0x11C) = P(0x184);
+            *(void **)(e + 0x11C) = w->driver;
             Effect_KartTrailRes3A_Update(e);
         }
-        sePos = *(Vec *)(self + 0xA0);
+        sePos = self->position;
         SoundMgr_PlaySE_Positional(0x8D, &sePos, 0);
-        self[0xEC] = 0;
+        w->blast = 0;
     }
-    if ((int)self[0x1D] == 1 && (int)self[0x1E] == 1) {
-        SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 0, 0.0f);
-        SpriteSlot_SetScale(self + 0x14, 1.0f);
+    if (self->sprite.anim == 1 && self->sprite.state == 1) {
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 1.0f);
     }
-    if ((int)self[0x1D] == 1) {
+    if (self->sprite.anim == 1) {
         scale = *(const FloatSix *)(base + 0x414);
-        x = F(0x20);
+        x = self->sprite.frame;
         for (n = 0; n < 2; n++) {
             k = ItemObject_Tick_Kind2c_Horn_data_80421030[n];
             out = &scale.v[n * 3];
@@ -160,12 +159,12 @@ void ItemObject_Tick_Kind2c_Horn(unsigned char *self)
 
             }
         }
-        SpriteSlot_SetJointScaleByName(self + 0x14, base + 0x42C, scale.v[0], scale.v[1], scale.v[2]);
-        SpriteSlot_SetJointScaleByName(self + 0x14, base + 0x43C, scale.v[3], scale.v[4], scale.v[5]);
+        SpriteSlot_SetJointScaleByName(&self->sprite, base + 0x42C, scale.v[0], scale.v[1], scale.v[2]);
+        SpriteSlot_SetJointScaleByName(&self->sprite, base + 0x43C, scale.v[3], scale.v[4], scale.v[5]);
     }
-    if (FinalLapCoinJump_CheckActiveForObject(P(0x184))) {
-        self[0x28] = 0;
+    if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
+        self->sprite.animated = 0;
     } else {
-        self[0x28] = 1;
+        self->sprite.animated = 1;
     }
 }
