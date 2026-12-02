@@ -5522,9 +5522,6 @@ game/csAnim.c:
 game/autodata/sdata2_806D74A0.c:
 	.sdata2     start:0x806D74A0 end:0x806D7900
 
-game/autodata/rodata_8035C6B8.c:
-	.rodata     start:0x8035C6B8 end:0x803600E0
-
 game/csAnim_Reset.c:
 	.text       start:0x8013BA78 end:0x8013BA90
 
@@ -5541,6 +5538,7 @@ game/CourseTables.c:
 	extab       start:0x8000D3A8 end:0x8000D3D0
 	extabindex  start:0x80024D58 end:0x80024D94
 	.text       start:0x8013BE98 end:0x8013C2D4
+	.rodata     start:0x8035C6B8 end:0x803600E0
 
 game/GetTextureByIdAndLang.c:
 	extab       start:0x8000D3D0 end:0x8000D3D8
