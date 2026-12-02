@@ -3,7 +3,7 @@
  * refresh its world position (optionally from a named joint) and collision
  * radius, then test every live pair once for item/item or item/kart hits. */
 
-#include "game/types/ItemClassEntry.h"
+#include "game/ItemModelTables.h"
 #include "game/types/ItemObjectManager.h"
 
 extern void ItemHitRegistry_PruneStale(void);
@@ -12,8 +12,6 @@ extern void ItemObject_CheckPairCollision(ItemObject *a, ItemObject *b);
 extern int JointByName_GetWorldPosition(Vec *out, void *sprite, const char *joint);
 extern void SpriteSlot_TickAnim(SpriteSlot *sprite);
 extern void Vec3_Copy(Vec *dst, const Vec *src);
-
-extern ItemClassEntry g_itemDescriptorTable[];
 
 #pragma use_lmw_stmw on
 void ItemObjectManager_TickActiveItems(ItemObjectManager *m)
@@ -41,7 +39,7 @@ void ItemObjectManager_TickActiveItems(ItemObjectManager *m)
     for (i = 0; i < 256; i++) {
         a = &m->slots[i];
         if (a->inUse) {
-            ItemClassEntry *desc = &g_itemDescriptorTable[a->sprite.cls];
+            const ItemModelRow *desc = &g_itemDescriptorTable[a->sprite.cls];
             if (desc->hasJoint) {
                 if (JointByName_GetWorldPosition(&a->center, &a->sprite, desc->joint) == 0) {
                     Vec3_Copy(&a->center, &a->position);
