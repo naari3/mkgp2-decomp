@@ -1,16 +1,17 @@
-#include "game/types/Vec3.h"
+#include "game/types/ItemObject.h"
+#include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(unsigned char *self, int a, float x, float y, float z);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int a, float x, float y, float z);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
-extern void Item_InitLaunchFromKart(unsigned char *self, void *pos, float x, float y);
-extern void fn_8011D118(unsigned char *self, unsigned char *ctx);
-extern void Item_DecayVelocityScalar(unsigned char *self, float k);
-extern int Item_AdvanceFallingDrop(unsigned char *self, int *out, int a, float f);
-extern void ItemObject_DecrementCategoryBudget(unsigned char *self);
-extern void SpriteSlot_Container_Free(void *self);
+extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void fn_8011D118(ItemObject *self, unsigned char *ctx);
+extern void Item_DecayVelocityScalar(ItemObject *self, float k);
+extern int Item_AdvanceFallingDrop(ItemObject *self, int *out, int a, float f);
+extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
+extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 extern const float lbl_806D6D54;
@@ -26,53 +27,53 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
-void fn_8011D564(unsigned char *self)
+void fn_8011D564(ItemObject *self)
 {
-    unsigned char *sub = self + 0xEC;
-    Vec3 pos;
-    Vec3 rot;
+    unsigned char *sub = self->work;
+    Vec pos;
+    Vec rot;
     int landed;
 
-    switch ((signed char)self[0xC8]) {
+    switch (self->state) {
     case 0:
         sub[0x90] = 1;
-        SpriteSlot_InitNonLoop(self + 0x14, 0x87);
-        self[0x8C] = 0;
-        self[0x8D] = 0;
-        self[0xC8] = 1;
-        self[0xC9] = 0;
-        self[0xCA] = 0;
+        SpriteSlot_InitNonLoop(&self->sprite, 0x87);
+        self->hitPriority = 0;
+        self->hitState = 0;
+        self->state = 1;
+        self->step = 0;
+        self->subStep = 0;
     case 1:
-        switch ((signed char)self[0xC9]) {
+        switch (self->step) {
         case 0:
-            switch ((signed char)self[0xCA]) {
+            switch (self->subStep) {
             case 0:
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(self + 0x14, 1);
-                SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 0, lbl_806D6D54);
-                self[0x28] = 1;
-                *(float *)(self + 0x2C) = lbl_806D6D54;
-                self[0xCA]++;
+                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, lbl_806D6D54);
+                self->sprite.animated = 1;
+                self->sprite.alpha = lbl_806D6D54;
+                self->subStep++;
             case 1:
                 GabyouItem_BuildLocalTransformFromHandJoint(self, 1, lbl_806D6D54, lbl_806D6D7C, lbl_806D6D80);
                 if (FinalLapCoinJump_CheckActiveForObject(*(void **)(sub + 0x98))) {
-                    self[0x28] = 0;
+                    self->sprite.animated = 0;
                 } else {
-                    self[0x28] = 1;
+                    self->sprite.animated = 1;
                 }
                 switch (*(signed char *)(sub + 0xA0)) {
                 case 1:
-                    self[0x28] = 1;
+                    self->sprite.animated = 1;
                     sub[0xA0] = 0;
-                    SpriteSlot_SetMatrixSourceEnabled_WithReseed(self + 0x14, 0);
+                    SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
                     Item_InitLaunchFromKart(self, 0, lbl_806D6D80, lbl_806D6D54);
-                    self[0xC9]++;
-                    self[0xCA] = 0;
+                    self->step++;
+                    self->subStep = 0;
                     break;
                 case 2:
                     sub[0xA0] = 0;
-                    self[0x28] = 0;
-                    self[0xC8] = 3;
-                    self[0xC9] = 0;
+                    self->sprite.animated = 0;
+                    self->state = 3;
+                    self->step = 0;
                     break;
                 }
                 break;
@@ -84,19 +85,19 @@ void fn_8011D564(unsigned char *self)
         }
         break;
     case 2:
-        switch ((signed char)self[0xC9]) {
+        switch (self->step) {
         case 0:
-            self[0xC9]++;
+            self->step++;
         case 1:
             Item_DecayVelocityScalar(self, lbl_806D6D50);
             if (Item_AdvanceFallingDrop(self, &landed, 0, lbl_806D6D54) && landed) {
-                *(float *)(self + 0xBC) = lbl_806D6D54;
+                self->velocity.y = lbl_806D6D54;
             }
-            *(float *)(self + 0x2C) = *(float *)(self + 0x2C) - lbl_806D6D58;
-            if (*(float *)(self + 0x2C) < lbl_806D6D54) {
-                self[0x28] = 0;
-                self[0xC8] = 3;
-                self[0xC9] = 0;
+            self->sprite.alpha = self->sprite.alpha - lbl_806D6D58;
+            if (self->sprite.alpha < lbl_806D6D54) {
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
             }
             break;
         }
@@ -106,10 +107,10 @@ void fn_8011D564(unsigned char *self)
         SpriteSlot_Container_Free(self);
         return;
     }
-    Vec3_Add_DestFirst(self + 0xA0, self + 0xA0, self + 0xB8);
-    rot = *(Vec3 *)(self + 0xAC);
-    pos = *(Vec3 *)(self + 0xA0);
-    SpriteSlot_SetTransform(self + 0x14, (float *)&pos, (float *)&rot, *(float *)(self + 0xC4));
+    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    rot = self->rotation;
+    pos = self->position;
+    SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
     ItemObject_TickTimer((unsigned int *)(sub + 0x4));
     ItemObject_TickTimer((unsigned int *)(sub + 0x8));
     ItemObject_TickTimer((unsigned int *)(sub + 0xC));

@@ -1,25 +1,26 @@
-#include "game/types/Vec3.h"
+#include "game/types/ItemObject.h"
+#include "game/types/Vec.h"
 #include "game/types/Mtx44.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void KartShellRibbon_Update(void *e);
 extern unsigned char *DrawEffect_SpawnDirect(void (*cb)(void *));
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(unsigned char *self, int flag, float a, float b, float c);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int flag, float a, float b, float c);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void Item_InitLaunchFromKart(unsigned char *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
-extern void fn_8011A184(unsigned char *self, unsigned char *sub);
-extern void fn_80119F80(unsigned char *self, unsigned char *sub);
-extern void Item_DecayVelocityScalar(unsigned char *self, float k);
+extern void fn_8011A184(ItemObject *self, unsigned char *sub);
+extern void fn_80119F80(ItemObject *self, unsigned char *sub);
+extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
-extern int Item_OrbitAnchorKart(unsigned char *self, void *off, unsigned int t, float a, float b);
-extern char ItemObject_GetGroundTypeAt(Vec3 *pos, float *y, void *n);
-extern int Item_AdvanceProjectileSimple(unsigned char *self, void *y, float a, float b);
-extern void ItemObject_DecrementCategoryBudget(unsigned char *self);
-extern void SpriteSlot_Container_Free(void *self);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
+extern int Item_AdvanceProjectileSimple(ItemObject *self, void *y, float a, float b);
+extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
+extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern float Vec3_PitchTo(void *a, void *b);
 extern float Vec3_HorizontalYawTo(void *from, void *to);
@@ -28,7 +29,7 @@ extern void Mtx44_Scale_Uniform(Mtx44 *dst, Mtx44 *src, float s);
 extern void Matrix4_PreMultiplyRotZ(Mtx44 *dst, Mtx44 *src, float a);
 extern void Matrix4_PreMultiplyRotX(Mtx44 *dst, Mtx44 *src, float a);
 extern void Matrix4_PreMultiplyRotY(Mtx44 *dst, Mtx44 *src, float a);
-extern void Mtx44_Translate(Mtx44 *dst, Mtx44 *src, Vec3 *v);
+extern void Mtx44_Translate(Mtx44 *dst, Mtx44 *src, Vec *v);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, Mtx44 *src);
 extern void Vec3_Copy(void *dst, void *src);
 extern void Mtx_Copy(void *dst, void *src);
@@ -42,80 +43,80 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
-static inline void Item_TickSpinFall(unsigned char *self, unsigned char *sub)
+static inline void Item_TickSpinFall(ItemObject *self, unsigned char *sub)
 {
-    switch ((signed char)self[0xC9]) {
+    switch (self->step) {
     case 0:
-        *(float *)(self + 0xB4) = 0.785398f;
+        self->rotation.z = 0.785398f;
         *(unsigned int *)(sub + 0x4) = 10;
-        self[0xC9]++;
+        self->step++;
     case 1:
-        *(float *)(self + 0xBC) += -0.1f;
+        self->velocity.y += -0.1f;
         Item_DecayVelocityScalar(self, 2.0f);
         if (*(unsigned int *)(sub + 0x4) == 0) {
-            *(float *)(self + 0x2C) = *(float *)(self + 0x2C) - 0.1f;
-            if (*(float *)(self + 0x2C) < 0.0f) {
-                self[0x28] = 0;
-                self[0xC8] = 3;
-                self[0xC9] = 0;
+            self->sprite.alpha = self->sprite.alpha - 0.1f;
+            if (self->sprite.alpha < 0.0f) {
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
             }
         }
         break;
     }
 }
 
-void fn_8011A684(unsigned char *self)
+void fn_8011A684(ItemObject *self)
 {
-    unsigned char *sub = self + 0xEC;
+    unsigned char *sub = self->work;
     Mtx44 m;
-    Vec3 tp;
-    Vec3 g;
+    Vec tp;
+    Vec g;
     unsigned char *cam;
     float pitch;
     float yaw;
 
-    switch ((signed char)self[0xC8]) {
+    switch (self->state) {
     case 0:
-        SpriteSlot_InitNonLoop(self + 0x14, 0x8D);
+        SpriteSlot_InitNonLoop(&self->sprite, 0x8D);
         *(unsigned char **)(sub + 0x4C) = DrawEffect_SpawnDirect(KartShellRibbon_Update);
         if (*(unsigned char **)(sub + 0x4C) != 0) {
             *(void **)(*(unsigned char **)(sub + 0x4C) + 0x11C) = *(void **)(sub + 0x98);
         }
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(self + 0x14, 1);
-        self[0x8C] = 3;
-        self[0x8D] = 0;
-        self[0xC8] = 1;
-        self[0xC9] = 0;
-        self[0xCA] = 0;
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->hitPriority = 3;
+        self->hitState = 0;
+        self->state = 1;
+        self->step = 0;
+        self->subStep = 0;
     case 1:
-        switch ((signed char)self[0xC9]) {
+        switch (self->step) {
         case 0:
-            switch ((signed char)self[0xCA]) {
+            switch (self->subStep) {
             case 0:
-                self[0x28] = 1;
-                *(float *)(self + 0x2C) = 0.0f;
-                self[0xCA]++;
+                self->sprite.animated = 1;
+                self->sprite.alpha = 0.0f;
+                self->subStep++;
             case 1:
                 GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 0.0f, 0.0f, 1.5f);
                 if (FinalLapCoinJump_CheckActiveForObject(*(void **)(sub + 0x98))) {
-                    self[0x28] = 0;
+                    self->sprite.animated = 0;
                 } else {
-                    self[0x28] = 1;
+                    self->sprite.animated = 1;
                 }
                 switch (*(signed char *)(sub + 0xA0)) {
                 case 1:
-                    self[0x28] = 1;
-                    *(float *)(self + 0x2C) = 0.0f;
+                    self->sprite.animated = 1;
+                    self->sprite.alpha = 0.0f;
                     sub[0xA0] = 0;
                     Item_InitLaunchFromKart(self, sub + 0x34, 5.0f, 0.0f);
-                    self[0xC9]++;
-                    self[0xCA] = 0;
+                    self->step++;
+                    self->subStep = 0;
                     break;
                 case 2:
                     sub[0xA0] = 0;
-                    self[0x28] = 0;
-                    self[0xC8] = 3;
-                    self[0xC9] = 0;
+                    self->sprite.animated = 0;
+                    self->state = 3;
+                    self->step = 0;
                     break;
                 default:
                     Mtx44_GetTranslation_RowMajor(sub + 0x34, KartDriver_GetJointByIdx(*(void **)(sub + 0x98), 0xC));
@@ -130,7 +131,7 @@ void fn_8011A684(unsigned char *self)
         }
         break;
     case 2:
-        switch ((signed char)self[0xCB]) {
+        switch (self->mode) {
         case 0:
             fn_80119F80(self, sub);
             break;
@@ -141,41 +142,41 @@ void fn_8011A684(unsigned char *self)
             Item_TickSpinFall(self, sub);
             break;
         case 6:
-            switch ((signed char)self[0xC9]) {
+            switch (self->step) {
             case 0:
-                GetSpawnPosition(self + 0xB8, 0.0f, 0.0f, 0.0f);
-                self[0x3C] = 0;
-                Vec3_Subtract_DestFirst(sub + 0x34, self + 0xA0, *(unsigned char **)(self + 0x9C) + 0xA0);
+                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                self->sprite.castShadow = 0;
+                Vec3_Subtract_DestFirst(sub + 0x34, &self->position, &self->hitBy->position);
                 *(unsigned int *)(sub + 0x4) = 30;
-                self[0xC9]++;
+                self->step++;
             case 1:
                 break;
             }
             Item_DecayVelocityScalar(self, 2.0f);
             if (Item_OrbitAnchorKart(self, sub + 0x34, *(unsigned int *)(sub + 0x4), 0.26179934f, 0.26179934f)) {
-                self[0x28] = 0;
-                self[0xC8] = 3;
-                self[0xC9] = 0;
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
             }
             break;
         case 7:
             Item_TickSpinFall(self, sub);
             break;
         case 5:
-            switch ((signed char)self[0xC9]) {
+            switch (self->step) {
             case 0:
-                g = *(Vec3 *)(self + 0xA0);
+                g = self->position;
                 ItemObject_GetGroundTypeAt(&g, (float *)(sub + 0x14), 0);
-                *(float *)(sub + 0x14) = *(float *)(self + 0xA4) - *(float *)(sub + 0x14);
-                self[0xC9]++;
+                *(float *)(sub + 0x14) = self->position.y - *(float *)(sub + 0x14);
+                self->step++;
             case 1:
                 Item_DecayVelocityScalar(self, 2.0f);
                 Item_AdvanceProjectileSimple(self, sub + 0x14, 7.0f, 1.0f);
-                *(float *)(self + 0x2C) = *(float *)(self + 0x2C) - 0.1f;
-                if (*(float *)(self + 0x2C) < 0.0f) {
-                    self[0x28] = 0;
-                    self[0xC8] = 3;
-                    self[0xC9] = 0;
+                self->sprite.alpha = self->sprite.alpha - 0.1f;
+                if (self->sprite.alpha < 0.0f) {
+                    self->sprite.animated = 0;
+                    self->state = 3;
+                    self->step = 0;
                 }
                 break;
             }
@@ -190,23 +191,23 @@ void fn_8011A684(unsigned char *self)
         SpriteSlot_Container_Free(self);
         return;
     }
-    Vec3_Add_DestFirst(self + 0xA0, self + 0xA0, self + 0xB8);
+    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     cam = lbl_805DF3D0 + 0x80;
-    pitch = Vec3_PitchTo(self + 0xA0, cam);
-    yaw = Vec3_HorizontalYawTo(self + 0xA0, cam);
+    pitch = Vec3_PitchTo(&self->position, cam);
+    yaw = Vec3_HorizontalYawTo(&self->position, cam);
     Matrix4_Identity(&m);
-    Mtx44_Scale_Uniform(&m, &m, *(float *)(self + 0xC4));
-    Matrix4_PreMultiplyRotZ(&m, &m, *(float *)(self + 0xB4));
+    Mtx44_Scale_Uniform(&m, &m, self->scale);
+    Matrix4_PreMultiplyRotZ(&m, &m, self->rotation.z);
     Matrix4_PreMultiplyRotX(&m, &m, pitch);
     Matrix4_PreMultiplyRotY(&m, &m, yaw);
-    tp = *(Vec3 *)(self + 0xA0);
+    tp = self->position;
     Mtx44_Translate(&m, &m, &tp);
-    DbgScene_CopyMatrix3x4Transpose(self + 0x48, &m);
+    DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, &m);
     if (*(unsigned char **)(sub + 0x4C) != 0) {
-        Vec3_Copy(*(unsigned char **)(sub + 0x4C) + 0x8C, self + 0xA0);
-        Mtx_Copy(*(unsigned char **)(sub + 0x4C) + 0x48, self + 0x48);
-        if (*(signed char *)(self + 0x28) != 0) {
-            *(float *)(*(unsigned char **)(sub + 0x4C) + 0x2C) = *(float *)(self + 0x2C);
+        Vec3_Copy(*(unsigned char **)(sub + 0x4C) + 0x8C, &self->position);
+        Mtx_Copy(*(unsigned char **)(sub + 0x4C) + 0x48, self->sprite.matrix);
+        if (self->sprite.animated != 0) {
+            *(float *)(*(unsigned char **)(sub + 0x4C) + 0x2C) = self->sprite.alpha;
         } else {
             *(float *)(*(unsigned char **)(sub + 0x4C) + 0x2C) = 0.0f;
         }

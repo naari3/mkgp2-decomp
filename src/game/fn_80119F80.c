@@ -1,4 +1,5 @@
-#include "game/types/Vec3.h"
+#include "game/types/ItemObject.h"
+#include "game/types/Vec.h"
 
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern float BuildOrientationFromYaw(float a);
@@ -7,14 +8,14 @@ extern double sin(double);
 extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx_TransposeToMtx44(float *dst, void *src);
 #ifdef __MWERKS__
-extern void Mtx44_TransformVec3(void *out, float *m, Vec3 v);
+extern void Mtx44_TransformVec3(void *out, float *m, Vec v);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_TransformVec3(void *, float *, Vec3 *);
-static inline void Mtx44_TransformVec3_ByValue(void *out, float *m, Vec3 v) { Mtx44_TransformVec3(out, m, &v); }
+extern void Mtx44_TransformVec3(void *, float *, Vec *);
+static inline void Mtx44_TransformVec3_ByValue(void *out, float *m, Vec v) { Mtx44_TransformVec3(out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
-extern void Item_DecayVelocityScalar(unsigned char *self, float k);
+extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern const float lbl_806D6C38;
 extern const float lbl_806D6C34;
 extern float lbl_806D6C48;
@@ -22,20 +23,20 @@ extern float lbl_806D6C4C;
 extern float lbl_806D6C28;
 extern float lbl_806D6C50;
 
-void fn_80119F80(unsigned char *self, unsigned char *ctx)
+void fn_80119F80(ItemObject *self, unsigned char *ctx)
 {
     float m[16];
-    Vec3 v;
+    Vec v;
     float t;
 
-    switch ((signed char)self[0xC9]) {
+    switch (self->step) {
     case 0:
-        GetSpawnPosition(self + 0xB8, lbl_806D6C38, lbl_806D6C38, lbl_806D6C38);
+        GetSpawnPosition(&self->velocity, lbl_806D6C38, lbl_806D6C38, lbl_806D6C38);
         *(float *)(ctx + 0x14) = lbl_806D6C38;
         *(unsigned int *)(ctx + 0x4) = 600;
         *(unsigned int *)(ctx + 0x8) = 3;
         *(unsigned int *)(ctx + 0xC) = 60;
-        self[0xC9]++;
+        self->step++;
     case 1:
         break;
     }
@@ -50,11 +51,11 @@ void fn_80119F80(unsigned char *self, unsigned char *ctx)
         }
     }
     if (*(unsigned int *)(ctx + 0x4) == 0) {
-        *(float *)(self + 0x2C) = *(float *)(self + 0x2C) - lbl_806D6C34;
-        if (*(float *)(self + 0x2C) < lbl_806D6C38) {
-            self[0x28] = 0;
-            self[0xC8] = 3;
-            self[0xC9] = 0;
+        self->sprite.alpha = self->sprite.alpha - lbl_806D6C34;
+        if (self->sprite.alpha < lbl_806D6C38) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
             return;
         }
     }
@@ -64,6 +65,6 @@ void fn_80119F80(unsigned char *self, unsigned char *ctx)
     v.y = lbl_806D6C50 * t + lbl_806D6C50;
     v.z = lbl_806D6C4C * (float)sin(*(float *)(ctx + 0x14));
     Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(*(void **)(ctx + 0x9C)));
-    Mtx44_TransformVec3(self + 0xA0, m, v);
+    Mtx44_TransformVec3(&self->position, m, v);
     Item_DecayVelocityScalar(self, lbl_806D6C28);
 }

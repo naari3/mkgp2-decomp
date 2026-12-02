@@ -1,9 +1,10 @@
-#include "game/types/Vec3.h"
+#include "game/types/ItemObject.h"
+#include "game/types/Vec.h"
 
-extern signed char ItemObject_GetGroundTypeAt(Vec3 *pos, float *outY, int a);
+extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern float BuildOrientationFromYaw(float a);
-extern void Item_DecayVelocityScalar(unsigned char *self, float k);
+extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern const float lbl_806D6A74;
 extern const float lbl_806D6A78;
 extern const float lbl_806D6A68;
@@ -11,48 +12,48 @@ extern const float lbl_806D6A7C;
 extern const float lbl_806D6A80;
 extern const float lbl_806D6A6C;
 
-void fn_80115474(unsigned char *self, unsigned char *ctx)
+void fn_80115474(ItemObject *self, unsigned char *ctx)
 {
-    Vec3 pos;
+    Vec pos;
     float groundY;
     float h;
 
-    switch ((signed char)self[0xC9]) {
+    switch (self->step) {
     case 0:
-        self[0xC9]++;
+        self->step++;
     case 1:
-        *(float *)(self + 0xBC) += lbl_806D6A74;
-        pos = *(Vec3 *)(self + 0xA0);
+        self->velocity.y += lbl_806D6A74;
+        pos = self->position;
         if (ItemObject_GetGroundTypeAt(&pos, &groundY, 0)) {
-            if (*(float *)(self + 0xA4) - lbl_806D6A78 * *(float *)(self + 0xC4) < groundY) {
-                *(float *)(self + 0xA4) = groundY + lbl_806D6A78 * *(float *)(self + 0xC4);
-                GetSpawnPosition(self + 0xB8, lbl_806D6A68, lbl_806D6A68, lbl_806D6A68);
+            if (self->position.y - lbl_806D6A78 * self->scale < groundY) {
+                self->position.y = groundY + lbl_806D6A78 * self->scale;
+                GetSpawnPosition(&self->velocity, lbl_806D6A68, lbl_806D6A68, lbl_806D6A68);
                 *(unsigned int *)(ctx + 0x4) = 10;
-                self[0xC9]++;
+                self->step++;
             }
         } else {
-            self[0xC9] = 3;
+            self->step = 3;
         }
         break;
     case 2:
-        *(float *)(self + 0xB0) = BuildOrientationFromYaw(lbl_806D6A7C + *(float *)(self + 0xB0));
+        self->rotation.y = BuildOrientationFromYaw(lbl_806D6A7C + self->rotation.y);
         if (*(unsigned int *)(ctx + 0x4) == 0) {
-            *(float *)(self + 0x2C) = *(float *)(self + 0x2C) - lbl_806D6A80;
-            if (*(float *)(self + 0x2C) < lbl_806D6A68) {
-                self[0x28] = 0;
-                self[0xC8] = 3;
-                self[0xC9] = 0;
+            self->sprite.alpha = self->sprite.alpha - lbl_806D6A80;
+            if (self->sprite.alpha < lbl_806D6A68) {
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
                 return;
             }
         }
         break;
     case 3:
-        *(float *)(self + 0xBC) += lbl_806D6A74;
-        *(float *)(self + 0x2C) = *(float *)(self + 0x2C) - lbl_806D6A80;
-        if (*(float *)(self + 0x2C) < lbl_806D6A68) {
-            self[0x28] = 0;
-            self[0xC8] = 3;
-            self[0xC9] = 0;
+        self->velocity.y += lbl_806D6A74;
+        self->sprite.alpha = self->sprite.alpha - lbl_806D6A80;
+        if (self->sprite.alpha < lbl_806D6A68) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
             return;
         }
         break;

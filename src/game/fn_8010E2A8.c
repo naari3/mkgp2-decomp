@@ -1,16 +1,17 @@
-#include "game/types/Vec3.h"
+#include "game/types/ItemObject.h"
+#include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_8010DCAC(unsigned char *self, unsigned char *sub);
-extern void fn_8010DA90(unsigned char *self, unsigned char *sub);
+extern void fn_8010DCAC(ItemObject *self, unsigned char *sub);
+extern void fn_8010DA90(ItemObject *self, unsigned char *sub);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern int Item_AdvanceTetherToJoint13(unsigned char *self, void *a, float b, float c, float d);
-extern char ItemObject_GetGroundTypeAt(Vec3 *pos, float *y, void *n);
-extern void Item_DecayVelocityScalar(unsigned char *self, float k);
+extern int Item_AdvanceTetherToJoint13(ItemObject *self, void *a, float b, float c, float d);
+extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
+extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
-extern int Item_OrbitAnchorKart(unsigned char *self, void *off, unsigned int t, float a, float b);
-extern void ItemObject_DecrementCategoryBudget(unsigned char *self);
-extern void SpriteSlot_Container_Free(void *self);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
+extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
@@ -22,105 +23,105 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
-static inline void Item_TickFallFade(unsigned char *self, unsigned char *sub)
+static inline void Item_TickFallFade(ItemObject *self, unsigned char *sub)
 {
-    Vec3 g1;
-    Vec3 g2;
+    Vec g1;
+    Vec g2;
     float gy;
 
-    switch ((signed char)self[0xC9]) {
+    switch (self->step) {
     case 0:
-        g1 = *(Vec3 *)(self + 0xA0);
+        g1 = self->position;
         ItemObject_GetGroundTypeAt(&g1, (float *)(sub + 0x18), 0);
-        if (*(char *)(self + 0xCB) != 5) {
+        if (self->mode != 5) {
             *(unsigned int *)(sub + 0x4) = 10;
         } else {
             *(unsigned int *)(sub + 0x4) = 0;
         }
-        if (*(char *)(self + 0xCB) == 5) {
-            *(float *)(self + 0xBC) = 0.0f;
+        if (self->mode == 5) {
+            self->velocity.y = 0.0f;
         }
-        self[0xC9]++;
+        self->step++;
     case 1:
         break;
     }
     if (*(unsigned int *)(sub + 0x4) == 0) {
-        *(float *)(self + 0x2C) = *(float *)(self + 0x2C) - 0.05f;
-        if (*(float *)(self + 0x2C) < 0.0f) {
-            self[0x28] = 0;
-            self[0xC8] = 3;
-            self[0xC9] = 0;
+        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
             return;
         }
     }
-    if (*(char *)(self + 0xCB) != 5) {
-        *(float *)(self + 0xBC) += -0.1f;
+    if (self->mode != 5) {
+        self->velocity.y += -0.1f;
     }
-    g2 = *(Vec3 *)(self + 0xA0);
+    g2 = self->position;
     if (ItemObject_GetGroundTypeAt(&g2, &gy, 0)) {
-        *(float *)(self + 0xA4) = *(float *)(self + 0xA4) + (gy - *(float *)(sub + 0x18));
+        self->position.y = self->position.y + (gy - *(float *)(sub + 0x18));
         *(float *)(sub + 0x18) = gy;
     }
     Item_DecayVelocityScalar(self, 0.6f);
 }
 
-void fn_8010E2A8(unsigned char *self)
+void fn_8010E2A8(ItemObject *self)
 {
-    unsigned char *sub = self + 0xEC;
-    Vec3 pos;
-    Vec3 rot;
+    unsigned char *sub = self->work;
+    Vec pos;
+    Vec rot;
 
-    switch ((signed char)self[0xC8]) {
+    switch (self->state) {
     case 0:
-        SpriteSlot_InitNonLoop(self + 0x14, 0x6F);
-        self[0x8C] = 2;
-        self[0x8D] = 0;
-        self[0xC8] = 1;
-        self[0xC9] = 0;
+        SpriteSlot_InitNonLoop(&self->sprite, 0x6F);
+        self->hitPriority = 2;
+        self->hitState = 0;
+        self->state = 1;
+        self->step = 0;
     case 1:
         fn_8010DCAC(self, sub);
         break;
     case 2:
-        switch ((signed char)self[0xCB]) {
+        switch (self->mode) {
         case 0:
             fn_8010DA90(self, sub);
             break;
         case 3:
-            switch ((signed char)self[0xC9]) {
+            switch (self->step) {
             case 0:
-                GetSpawnPosition(self + 0xB8, 0.0f, 0.0f, 0.0f);
-                self[0x3C] = 0;
+                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                self->sprite.castShadow = 0;
                 *(float *)(sub + 0x14) = 0.0f;
-                *(float *)(sub + 0x18) = *(float *)(self + 0xC4);
-                self[0xC9]++;
+                *(float *)(sub + 0x18) = self->scale;
+                self->step++;
             case 1:
                 break;
             }
             if (Item_AdvanceTetherToJoint13(self, sub + 0x14, *(float *)(sub + 0x18), 0.087266445f, 0.087266445f)) {
-                self[0x28] = 0;
-                self[0xC8] = 3;
-                self[0xC9] = 0;
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
             }
             break;
         case 4:
             Item_TickFallFade(self, sub);
             break;
         case 6:
-            switch ((signed char)self[0xC9]) {
+            switch (self->step) {
             case 0:
-                GetSpawnPosition(self + 0xB8, 0.0f, 0.0f, 0.0f);
-                self[0x3C] = 0;
-                Vec3_Subtract_DestFirst(sub + 0x34, self + 0xA0, *(unsigned char **)(self + 0x9C) + 0xA0);
+                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                self->sprite.castShadow = 0;
+                Vec3_Subtract_DestFirst(sub + 0x34, &self->position, &self->hitBy->position);
                 *(unsigned int *)(sub + 0x4) = 30;
-                self[0xC9]++;
+                self->step++;
             case 1:
                 break;
             }
             Item_DecayVelocityScalar(self, 0.6f);
             if (Item_OrbitAnchorKart(self, sub + 0x34, *(unsigned int *)(sub + 0x4), 0.26179934f, 0.26179934f)) {
-                self[0x28] = 0;
-                self[0xC8] = 3;
-                self[0xC9] = 0;
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
             }
             break;
         case 7:
@@ -139,10 +140,10 @@ void fn_8010E2A8(unsigned char *self)
         SpriteSlot_Container_Free(self);
         return;
     }
-    Vec3_Add_DestFirst(self + 0xA0, self + 0xA0, self + 0xB8);
-    rot = *(Vec3 *)(self + 0xAC);
-    pos = *(Vec3 *)(self + 0xA0);
-    SpriteSlot_SetTransform(self + 0x14, (float *)&pos, (float *)&rot, *(float *)(self + 0xC4));
+    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    rot = self->rotation;
+    pos = self->position;
+    SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
     ItemObject_TickTimer((unsigned int *)(sub + 0x4));
     ItemObject_TickTimer((unsigned int *)(sub + 0x8));
     ItemObject_TickTimer((unsigned int *)(sub + 0xC));
