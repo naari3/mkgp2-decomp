@@ -33,7 +33,7 @@ s32 fn_8028BAD0(void) {
         JvsTx_Begin();
         fn_80282E04();
         fn_80285638(0);
-        fn_80285418();
+        JvsReq_Reset();
         fn_802854B0();
         JvsTx_Finish();
         JvsTx_Send();
@@ -70,7 +70,7 @@ s32 fn_8028BAD0(void) {
         if (InitNode < 16 && (res[0x17] & 1) && *count == InitNode - 1) {
             JvsTx_Begin();
             fn_80285638(0);
-            fn_80285384(InitNode);
+            JvsReq_SetAddress(InitNode);
             fn_802854B0();
             JvsTx_Finish();
             JvsTx_Send();
@@ -101,7 +101,7 @@ s32 fn_8028BAD0(void) {
         if (InitNode <= *count && InitNode < 16) {
             JvsTx_Begin();
             fn_80285638(InitNode);
-            fn_80285308();
+            JvsReq_IoIdent();
             fn_802854B0();
             JvsTx_Finish();
             JvsTx_Send();
@@ -116,10 +116,10 @@ s32 fn_8028BAD0(void) {
     case 7:
         JvsTx_Begin();
         fn_80285638(InitNode);
-        fn_8028528C();
-        fn_80285210();
-        fn_80285194();
-        fn_80285118();
+        JvsReq_CmdRevision();
+        JvsReq_JvsRevision();
+        JvsReq_CommVersion();
+        JvsReq_FeatureCheck();
         fn_802854B0();
         JvsTx_Finish();
         JvsTx_Send();
@@ -129,7 +129,7 @@ s32 fn_8028BAD0(void) {
     case 8:
         JvsTx_Begin();
         fn_80285638(InitNode);
-        fn_80285048(lbl_803F2768);
+        JvsReq_MainBoardId(lbl_803F2768);
         fn_802854B0();
         JvsTx_Finish();
         JvsTx_Send();
@@ -142,10 +142,10 @@ s32 fn_8028BAD0(void) {
         if (n->players != 0) {
             bits |= 1;
         }
-        if (n->analogCh != 0) {
+        if (n->coinSlots != 0) {
             bits |= 2;
         }
-        if (n->coinSlots != 0) {
+        if (n->analogCh != 0) {
             bits |= 4;
         }
         if (n->rotary != 0) {
@@ -160,7 +160,7 @@ s32 fn_8028BAD0(void) {
         if (n->miscSw != 0) {
             bits |= 0x40;
         }
-        if (n->unkD9 != 0) {
+        if (n->hopperCh != 0) {
             bits |= 0x4000;
         }
         Mgr.node[InitNode].flags = bits;

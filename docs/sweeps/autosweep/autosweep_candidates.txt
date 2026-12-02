@@ -69,7 +69,7 @@
 67 26 src/game/fn_801D670C.c game/fn_801D670C fn_801D670C -
 68 26 src/triforce/jvsio.c triforce/jvsio fn_80282CDC -
 69 29 src/game/Menu801F0CC0.cpp game/Menu801F0CC0 fn_801F21C8 2.0
-70 29 src/triforce/amjvs_nm3.c triforce/amjvs_nm3 fn_8028AC1C -
+70 29 src/triforce/amjvs_nm3.c triforce/amjvs_nm3 AmJvs_GetCoin -
 71 30 src/game/CollisionFile_Load.c game/CollisionFile_Load CollisionFile_Load 1.3
 72 30 src/game/Menu801F0CC0.cpp game/Menu801F0CC0 fn_801F1664 2.0
 73 30 src/game/mapeffect/Cave16ACtor.cpp game/mapeffect/Cave16ACtor __ct__8clDKRainFv -

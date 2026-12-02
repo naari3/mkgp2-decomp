@@ -13,7 +13,7 @@ s32 fn_8028A808(s32 node, u8* slots, u8* bits) {
         ret = 1;
     } else {
         if (slots != NULL) {
-            *slots = nodes[node].coinSlots;
+            *slots = nodes[node].analogCh;
         }
         if (bits != NULL) {
             *bits = nodes[node].analogBits;

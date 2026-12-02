@@ -27,7 +27,7 @@ c19_u154: fn_8028B48C promoted 96.809814% to 100%, 1304 B. Reorder function loca
 ## c19_u258_20261107
 Source: Codex worker c19_u258_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 208 B.
 
-c19_u258: nm3 baseline AC1C is already100% after upstream u32-channel fix, contrary to stale assignment93.71. Mechanism B moves exact208B reader verbatim into Matching triforce/amjvs_analog_read.c; full source-linked DOL SHA1 OK. AAC0 retains96.14942% /352B vs348: signed count95.574715 (wrong cmpwi), postdecrement-test invariant96.14942, inline CopyAnalog95.804596 (extra pointer move). All rejected. Residual unsigned ble vsbeq, extra count mr, count/src/dst register rotation. No EH/shared pool.
+c19_u258: nm3 baseline AC1C is already100% after upstream u32-channel fix, contrary to stale assignment93.71. Mechanism B moves exact208B reader verbatim into Matching triforce/AmJvs_GetCoin.c; full source-linked DOL SHA1 OK. AAC0 retains96.14942% /352B vs348: signed count95.574715 (wrong cmpwi), postdecrement-test invariant96.14942, inline CopyAnalog95.804596 (extra pointer move). All rejected. Residual unsigned ble vsbeq, extra count mr, count/src/dst register rotation. No EH/shared pool.
 
 ## c21_u169_20261108
 Source: Codex worker c21_u169_20261108 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.

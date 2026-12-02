@@ -13,7 +13,7 @@ s32 fn_8028ACEC(s32 node, u8* chans) {
         ret = 1;
     } else {
         if (chans != NULL) {
-            *chans = nodes[node].analogCh;
+            *chans = nodes[node].coinSlots;
         }
         ret = 0;
     }

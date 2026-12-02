@@ -10,7 +10,7 @@ s32 fn_8028A934(s32 node, u8 idx, s16 v) {
     if (node < 1 || node > *count) {
         return 1;
     }
-    if (nodes[node].analogCh == 0 || (u8)idx < 1 || (u8)idx > (u32)(nodes[node].analogCh + nodes[node].extAnalog)) {
+    if (nodes[node].coinSlots == 0 || (u8)idx < 1 || (u8)idx > (u32)(nodes[node].coinSlots + nodes[node].cardSlots)) {
         return 1;
     }
     m = &Mgr.node[node];

@@ -24,40 +24,40 @@ typedef struct JvsReq {
 } JvsReq;
 
 typedef struct JvsNode {
-    /* 0x00 */ u8 unk0;
+    /* 0x00 */ u8 ident;      /* 0x10 I/O identification string (to 0x65) */
     /* 0x01 */ u8 pad1[0x65 - 0x1];
-    /* 0x65 */ u8 unk65[0x41];
-    /* 0xA6 */ u8 unkA6;
-    /* 0xA7 */ u8 unkA7;
-    /* 0xA8 */ u8 unkA8;
-    /* 0xAC */ void* unkAC;
-    /* 0xB0 */ void* unkB0;
-    /* 0xB4 */ void* unkB4;
-    /* 0xB8 */ void* unkB8;
-    u8 unkBC;
+    /* 0x65 */ u8 features[0x41]; /* 0x14 feature check reply, 4 bytes per function */
+    /* 0xA6 */ u8 cmdRev;
+    /* 0xA7 */ u8 jvsRev;
+    /* 0xA8 */ u8 commVer;
+    /* 0xAC */ void* sw;
+    /* 0xB0 */ void* coin;
+    /* 0xB4 */ void* analog;
+    /* 0xB8 */ void* rotary;
+    u8 keycode;
     u8 padBD[3];
-    void* unkC0;
-    void* unkC4;
+    void* screenPosData;
+    void* miscSwData;
     u8 padC8[4];
-    /* 0xCC */ u8 unkCC;
-    /* 0xCD */ u8 unkCD;
-    /* 0xCE */ u8 unkCE;
-    /* 0xCF */ u8 unkCF;
-    /* 0xD0 */ u8 unkD0;
-    /* 0xD1 */ u8 unkD1;
-    /* 0xD2 */ u8 unkD2;
-    /* 0xD3 */ u8 unkD3;
-    /* 0xD4 */ u8 unkD4;
-    /* 0xD5 */ u8 unkD5;
-    /* 0xD6 */ u16 unkD6;
-    /* 0xD8 */ u8 unkD8;
-    /* 0xD9 */ u8 unkD9;
-    /* 0xDA */ u8 unkDA;
-    /* 0xDB */ u8 unkDB;
-    /* 0xDC */ u8 unkDC;
-    /* 0xDD */ u8 unkDD;
-    /* 0xDE */ u8 unkDE;
-    /* 0xDF */ u8 unkDF;
+    /* 0xCC */ u8 players;
+    /* 0xCD */ u8 swBits;
+    /* 0xCE */ u8 coinSlots;
+    /* 0xCF */ u8 analogCh;
+    /* 0xD0 */ u8 analogBits;
+    /* 0xD1 */ u8 rotaryCh;
+    /* 0xD2 */ u8 keycodeIn;
+    /* 0xD3 */ u8 screenPosXBits;
+    /* 0xD4 */ u8 screenPosYBits;
+    /* 0xD5 */ u8 screenPos;
+    /* 0xD6 */ u16 miscSw;
+    /* 0xD8 */ u8 cardSlots;
+    /* 0xD9 */ u8 hopperCh;
+    /* 0xDA */ u8 gpOut;
+    /* 0xDB */ u8 analogOut;
+    /* 0xDC */ u8 charOutWidth;
+    /* 0xDD */ u8 charOutHeight;
+    /* 0xDE */ u8 charOutType;
+    /* 0xDF */ u8 hasBackup;
 } JvsNode;
 
 typedef struct JvsEvent {
