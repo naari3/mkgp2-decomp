@@ -133,11 +133,11 @@ extern TitleCheckFn RankLog_GpTitleChecks[32];
 extern TitleCheckFn RankLog_TaTitleChecks[16];
 extern TitleCheckFn RankLog_BtTitleChecks[40];
 
-#include "game/types/DisplayState.h"
 
 #include "game/types/OSCalendarTime.h"
 
-extern DisplayState lbl_80598A60;
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 /* Per cup, CC class and round length: score and two floating limits. */
 typedef struct TitleTarget {
     signed char score;
@@ -619,7 +619,7 @@ void DetermineTitle(unsigned char mode)
     TitleCheckFn pre = 0;
     int i;
 
-    if (lbl_80598A60.mode == 2 || (lbl_80598A60.mode == 1 && lbl_80598A60.flag24 == 0)) {
+    if (lbl_80598A60.region == 2 || (lbl_80598A60.region == 1 && lbl_80598A60.cardRw == 0)) {
         g_stagingTitleId = 0;
         g_titleParam = 0;
         g_nameId = 0;

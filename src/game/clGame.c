@@ -4755,12 +4755,6 @@ typedef struct LatestResult {
 
 /* .bss pool, in address order. Defined in C++ mode: C orders pooled .bss by
  * first use, C++ by definition. */
-/* lbl_80598A60, the display/boot state: only the buffer index is read here. */
-typedef struct DisplayState {
-    unsigned char pad[0x21];
-    signed char bufferIndex;
-} DisplayState;
-
 typedef struct RaceKartSlot {
     int driverId;               /* 0x00 */
     int charId;                 /* 0x04 */
@@ -4869,7 +4863,8 @@ extern signed char g_isPcbHost;
 extern unsigned char lbl_806D117C, RaceContext_InitDefaults_bss_806D1259, lbl_806D1290;
 extern unsigned char lbl_806D12B0, lbl_806D12E1, lbl_806D12E2;
 extern unsigned char lbl_806D1264[3], lbl_806D12E4[3];
-extern DisplayState lbl_80598A60;
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 }
 
 
@@ -4884,7 +4879,7 @@ clGame::clGame() {
     ItemTable_PopulateAliasedSlots();
     if (RaceContext_InitDefaults_bss_806D1259 != 1) {
         for (int bank = 0; bank <= 3; ++bank) {
-            signed char fill = (signed char)(lbl_80598A60.bufferIndex - 1);
+            signed char fill = (signed char)(lbl_80598A60.cabinet - 1);
             memset(SetCourseParams_bss_805B2580 + bank * 0x8000, fill, 0x8000);
         }
         RaceContext_InitDefaults_bss_806D1259 = 1;
@@ -5497,7 +5492,7 @@ extern void *SetCourseParams_bss_806D1278;
 extern void *volatile SetCourseParams_bss_806D1280;
 extern const float lbl_806D4790;
 
-extern DisplayState lbl_80598A60;
+extern BackupData lbl_80598A60;
 
 
 extern void *DebugOverlay_GetLongRoundLabel_data_806CF100[2];
@@ -6014,7 +6009,7 @@ void SetRaceResultLatestPtr(void *p)
 
 int GetDisplayBufferIndex(void)
 {
-    return lbl_80598A60.bufferIndex - 1;
+    return lbl_80598A60.cabinet - 1;
 }
 
 void *GetDisplayContext(int i)

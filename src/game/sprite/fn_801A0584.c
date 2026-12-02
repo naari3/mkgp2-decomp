@@ -4,12 +4,8 @@
 
 #include "game/types/Remap.h"
 
-typedef struct GameCfg {
-    unsigned char pad[0x20];
-    signed char region;
-} GameCfg;
-
-extern GameCfg lbl_80598A60;
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern Remap lbl_806CFD00[1];
 extern const char *lbl_80496428[];
 extern const float lbl_806D97D8;

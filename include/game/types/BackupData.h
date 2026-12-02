@@ -1,9 +1,68 @@
 #ifndef GAME_TYPES_BACKUPDATA_H
 #define GAME_TYPES_BACKUPDATA_H
 
+#include "game/types/PlayerData.h"
+#include "game/types/HiScoreName.h"
+
+/* The backup record lbl_80598A60 (working copy; g_backupShadowCopy is the
+ * published copy, 0x6A20 bytes). 0x20..0x64 are the test mode settings:
+ * the names follow the GAME OPTIONS page (CardCreate_Page.cpp,
+ * GameSetting_Page) and the boot code that applies them. The publish
+ * routines copy it through the word view in game/BackupShadowCopy.h. */
 typedef struct BackupData {
-    unsigned char pad000[0x274];
-    unsigned char stats[0x26c];
+    /* 0x000 */ unsigned char version;
+    unsigned char pad001[3];
+    /* 0x004 */ int id;
+    /* 0x008 */ int w08;
+    /* 0x00C */ unsigned int coinsSeen;
+    /* 0x010 */ unsigned int creditsSeen;
+    unsigned char pad014[4];
+    /* 0x018 */ long long time; /* OSGetTime() at the last publish */
+    /* 0x020 */ signed char region; /* 0..2; 2 skips play time and card cups */
+    /* 0x021 */ signed char cabinet; /* PCB ID 1..4 (GetDisplayBufferIndex is cabinet - 1) */
+    /* 0x022 */ signed char steeringPower; /* STEERING POWER 0..2 (StrPcb_SetIntensityMode) */
+    /* 0x023 */ unsigned char cardRwAvailable; /* PCB flag bit 4: the CARD R/W option can be set */
+    /* 0x024 */ unsigned char cardRw; /* CARD R/W on */
+    /* 0x025 */ unsigned char camera; /* CAMERA on (VBlankValue) */
+    /* 0x026 */ unsigned char b26;
+    /* 0x027 */ unsigned char coin; /* COIN */
+    /* 0x028 */ unsigned char b28;
+    /* 0x029 */ unsigned char vsBonus; /* VS BONUS (PCB flag bit 0) */
+    /* 0x02A */ unsigned char debugDisplay; /* *DEBUG DISPLAY; also skips the boot notice */
+    /* 0x02B */ unsigned char b2B;
+    /* 0x02C */ unsigned char volume; /* 0..15, default 12 */
+    /* 0x02D */ unsigned char effectsVolume; /* 0..15, default 8 */
+    /* 0x02E */ unsigned char soundMode;
+    /* 0x02F */ unsigned char b2F;
+    /* 0x030 */ unsigned char soundOption; /* default 0x3F; VoiceSystem_Init doubles it */
+    /* 0x031 */ unsigned char streamVolume; /* low 7 bits, doubled */
+    unsigned char pad032[2];
+    /* 0x034 */ int steerCalib;
+    /* 0x038 */ int posCalib;
+    /* 0x03C */ int brakeCalib;
+    /* 0x040 */ int accelCalib;
+    /* 0x044 */ unsigned char itemButton2000; /* ITEM BUTTON */
+    /* 0x045 */ unsigned char itemButton400;
+    unsigned char pad046[2];
+    /* 0x048 */ int namCamHeight; /* default 12 */
+    /* 0x04C */ int namCamWidth; /* default -16 */
+    /* 0x050 */ unsigned char freeVs2P;
+    /* 0x051 */ unsigned char freeVs3P;
+    /* 0x052 */ unsigned char freeVs4P;
+    /* 0x053 */ struct { signed char hour, minute; } schedule[7]; /* per weekday (ServiceMode_UpdateScheduleGate) */
+    unsigned char pad061[3];
+    /* 0x064 */ unsigned char captured; /* the player record below is a capture */
+    unsigned char pad065[3];
+    /* 0x068 */ int savedAt[10]; /* OSCalendarTime of the capture (card.c) */
+    /* 0x090 */ PlayerData player;
+    /* 0x26C */ int receiptCount; /* nsWakeup's printer check reads it as its cleaning count */
+    /* 0x270 */ unsigned char b270;
+    unsigned char pad271[3];
+    /* 0x274 */ unsigned char stats[0x26C]; /* PlayStats block (PlayStats_CopyStatsBlock) */
+    /* 0x4E0 */ HiScoreName names[2][9][2][2][10];
+    /* 0x31E0 */ float times[2][9][2][2][50];
 } BackupData;
+
+typedef char BackupData_size_check[sizeof(BackupData) == 0x6A20 ? 1 : -1];
 
 #endif /* GAME_TYPES_BACKUPDATA_H */
