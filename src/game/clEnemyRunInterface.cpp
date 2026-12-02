@@ -1013,7 +1013,7 @@ extern "C" void fn_801EE36C(PhysicsGroundState *self)
 /* 0x801EDFEC..0x801EE36C (was KartPhysics_ApplyCollisionForce.cpp) */
 namespace unit_KartPhysics_ApplyCollisionForce {
 
-static inline void set_vector(volatile Vec &dest, float x, float y, float z) {
+static inline void set_vector(Vec &dest, float x, float y, float z) {
     dest.x = x;
     dest.y = y;
     dest.z = z;
@@ -1021,7 +1021,6 @@ static inline void set_vector(volatile Vec &dest, float x, float y, float z) {
 
 extern "C" {
 void PSVECScale(const Vec *src, Vec *dst, float scale);
-extern const float lbl_806DA4B4, lbl_806DA4B8;
 extern float lbl_806D1940;
 extern float lbl_806D1944;
 }
@@ -1133,11 +1132,8 @@ extern "C" void KartPhysics_ApplyCollisionForce(CollisionForceState *self) {
     offset.set(dx, dy, dz);
 
     if (0.0f < angleDelta) {
-        /* fakematch: fetch both coefficients before filling the SDK vector.
-         * natural: scale the offset by (1.1f + angleDelta) squared times 0.009f. */
-        turn = static_cast<const volatile float &>(lbl_806DA4B4);
-        gain = static_cast<const volatile float &>(lbl_806DA4B8);
-        turn += angleDelta;
+        turn = 1.1f + angleDelta;
+        gain = 0.009f;
         turn *= turn;
         set_vector(callVec, dx, dy, dz);
         PSVECScale(&callVec, &callVec, turn * gain);
