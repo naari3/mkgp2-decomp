@@ -3,14 +3,20 @@
 struct STLNode { STLNode *left, *right; unsigned int state; unsigned char value[4]; };
 struct STLPolicy { unsigned char tag; STLPolicy() {} };
 struct STLCompare { STLCompare() {} };
-struct STLTree {
+/* A template (MSL's tree): its members are instantiated at the end of the
+ * TU, after the static initializer, which is where the original has them. */
+template <class T> struct STLTreeT {
     unsigned int count;
     STLNode *root;
     unsigned char policy;
     void *header;
     unsigned int end;
-    STLTree();
-    ~STLTree();
+    STLTreeT();
+    ~STLTreeT();
+    void init(const STLPolicy *, const STLCompare *);
     void dispose(STLNode *);
+    void *alloc();
+    void *self();
 };
+typedef STLTreeT<int> STLTree;
 #endif

@@ -1621,6 +1621,20 @@ piece of the port's C++ ABI bridge) and from typed members.
     GC/1.3..2.7 put `__sinit` in the section of the last generated function
     (checked with a test file), which is that section when the source-first
     function is the first user of the last of them.
+  - **Template members are generated AFTER the static initializer** (test
+    file, GC/1.3.2, 2.0, 2.6, with and without deferred inlining: normal
+    functions, `__sinit`, then the instantiated members). That is the
+    layout "initializer in the middle, class members behind it":
+    STLContainer.cpp's tree is a template now (`STLTreeT<T>`: init, the
+    destructor, dispose, alloc, self are its members), its global is a
+    plain definition and the hand-written STLContainer_GlobalInit_854 is
+    gone; the extab order came out right by itself. It also explains why
+    the two no-op accessors are CALLED inside dispose: they are members
+    instantiated after it, so there is nothing to inline yet (as free
+    functions defined earlier they are inlined away, 0x388 against 0x3C8).
+    clFlowCard is the same picture (initializer, then KeyBoard,
+    KeyboardGroups, Own<T> destructors): those classes are templates or
+    members of one. Not tried yet.
   - Still hand-written `.ctors` entries (candidates for the same
     restoration; most build tables, not single constants): RaceDigitPositions,
     resultscene_init, SpriteHandle (needs its two list classes first),
