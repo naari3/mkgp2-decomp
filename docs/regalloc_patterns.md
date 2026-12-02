@@ -4076,3 +4076,22 @@ How to recognise: `mr rS,r3` followed by `d(r3)` accesses in the first block
 while the draft uses `d(rS)`, and a neighbouring temporary one or two
 registers higher than in the draft. Compare the draft under
 `#pragma scheduling 603` first; it is one compile.
+
+## 128. Two register pairs swapped in a memberwise copy, and words 4/8 of a snapshot read through a fresh base: the first 12 bytes are a STRUCT (card_read_state_machine, asm -> C++ 100 %, fakematch for the block cut)
+
+Section 122 left this function at 92.83 % with the right instruction count. Three things were wrong, and one fact explains all of them.
+
+Target, first copy (`SetCourseParams_bss_805D275C = g_playerData`): `lis r3, g; lis r4, dst; addi r15, r3, g@l` (ours: r4/r3), later for the part from 0x18C `addi r26, r3, dst@l; lwz r25, 0x18c(r30)` (ours: r25/r26). Target, both snapshots: `lis r3, g; lwzu r29, g@l(r3); lwz r28, 4(r3); lwz r27, 8(r3)` while every other member is read through the base kept since the first copy.
+
+**What it is**: words 0/4/8 and words 0x18C/0x190/0x194 are 12-byte structs (`struct { unsigned int a, b, c; }`) inside the player data. A struct member of 8 bytes or more is copied by the implicit `operator=` as ONE block-move statement (InstrSelection.c `gen_ASS`, last branch + `move_block`), a scalar member as load-then-store:
+- block move: the destination address is made first, then the source address, then the words. Scalar: source first. That is the whole register difference: the temporaries are numbered in creation order, and volatile registers are handed out from the highest number down, saved ones the other way round;
+- the source of a block move at offset 0 is the bare object address, which IRO never shares (section 122), so each snapshot makes its own `&g_playerData` and reads 0, 4 and 8 through it (`lwzu`). At 0x18C the source is `&g + 0x18C`, an ordinary shared address, so there the snapshots look like the scalar members;
+- arrays of 12 bytes (`unsigned int w[3]`), one-word structs and a struct of three scalars written out as members do NOT do this (IRO expands them to word assignments with the shared `&g + 4` addresses). A struct member does.
+
+**How it was found**: the snapshot was first written by hand (`d->word004 = *(const unsigned int *)((const char *)&g + 4)`), which showed that "words 4 and 8 through a fresh base" alone gives 99.17 %. The two remaining swaps had the same direction (destination numbered before source) in two different blocks, and the only statement kind that evaluates the destination first is the block move.
+
+**The price** (and the fakematch): a 12-byte block move is 10 raw pcodes where three scalars were 20, so the 100-pcode cut of section 122 moves: the first raw block ends after 13 scalars instead of 12, the second holds 14 scalars = 98 raw pcodes, and the 16 record words stay in it instead of starting a block. No member type was found that makes up the missing 3 (every natural form is cheaper than a scalar, 7; an empty class member in a padding byte has the right cost but copies that byte). Landed form: the first copy is written base class by base class, and the record words go through `const unsigned int *rs = g.rec;` in two 8-word halves. A pointer with two uses is not folded by IRO, so `rs = &g + 0x68` is a statement of its own: 3 raw pcodes (`lis`, `addi`, `addi`) that push the block to 101, and the code generator cuts exactly before the record words. Later passes fold `rs` back, the final code has no trace of it. The snapshots use the plain implicit `operator=`.
+
+Also needed on the way: a derived-to-base POINTER cast emits a null check (`cmplwi; beq`) and splits the block, a REFERENCE cast (`(Base &)*d = src`) does not; and each byte array needs its own base class when the copy is written in pieces, otherwise its source address becomes `shared base + offset` instead of a fresh `&g + 0x121`.
+
+**Sign to look for**: a memberwise copy that matches except for which of two registers holds the destination base; `lwzu` on the source object at the start of a copy; a group of three (or two) words that behaves differently from the scalars around it. Check the raw block sizes after every change of member types: a temporary `mwtrace_pcode("init")` dump before `globallyoptimizepcode` on the native build (section 126, Tools), then count the `PCODE init` lines per block.
