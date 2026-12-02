@@ -183,34 +183,6 @@
       "dtor_8003871C"
     ]
   },
-  "src/game/EffectSpeedAction.cpp": {
-    "extab": [
-      "dtor_800656B8",
-      "EffectSpeedAction_MueScale_Reset",
-      "dtor_80065748",
-      "EffectSpeedAction_SpeedScale_Reset",
-      "dtor_8006528C",
-      "MediaBoard_SendAndCheck",
-      "EffectSpeed_TickTimer",
-      "InterpolationStep",
-      "EffectSpeed_ApplySpeedScale",
-      "ActionMueScale_Process",
-      "ActionSpeedScale_Process"
-    ],
-    "extabindex": [
-      "EffectSpeedAction_MueScale_Reset",
-      "EffectSpeedAction_SpeedScale_Reset",
-      "dtor_8006528C",
-      "MediaBoard_SendAndCheck",
-      "EffectSpeed_TickTimer",
-      "InterpolationStep",
-      "EffectSpeed_ApplySpeedScale",
-      "ActionMueScale_Process",
-      "ActionSpeedScale_Process",
-      "dtor_800656B8",
-      "dtor_80065748"
-    ]
-  },
   "src/game/clFlowCard.cpp": {
     "extab": [
       "fn_801BA9A0",
@@ -396,12 +368,6 @@
     "clFlowRound_Dtor",
     "clFlowRound_Init",
     "dtor_80082960"
-  ],
-  "src/game/clFlowCup.c": [
-    "clFlowCup_Draw",
-    "clFlowCup_Update",
-    "clFlowCup_Dtor",
-    "clFlowCup_Init"
   ],
   "src/game/CourseMarker.cpp": {
     "extab": [
@@ -608,48 +574,6 @@
     "CardPrinterChecker_DrawResponseStatusBytes",
     "TexMgr_DrawText_Format_Variant4"
   ],
-  "src/game/EffectSteering_Actions.cpp": {
-    "extab": [
-      "dtor_8005D564",
-      "dtor_8005D5F4",
-      "dtor_8005D684",
-      "dtor_8005D714",
-      "dtor_8005D7A4",
-      "dtor_8005D834",
-      "dtor_8005D8C4",
-      "dtor_8005CCBC",
-      "ActionDelay_Step",
-      "ActionScale_Reset",
-      "ActionInputViscosity_Reset",
-      "ActionInputViscosity_Step",
-      "ActionShake_Step",
-      "ActionSplit_Step",
-      "ActionViscosity_Reset",
-      "ActionViscosity_Step",
-      "ActionVibrate_Step",
-      "ActionLock_Step"
-    ],
-    "extabindex": [
-      "dtor_8005CCBC",
-      "ActionDelay_Step",
-      "ActionScale_Reset",
-      "ActionInputViscosity_Reset",
-      "ActionInputViscosity_Step",
-      "ActionShake_Step",
-      "ActionSplit_Step",
-      "ActionViscosity_Reset",
-      "ActionViscosity_Step",
-      "ActionVibrate_Step",
-      "ActionLock_Step",
-      "dtor_8005D564",
-      "dtor_8005D5F4",
-      "dtor_8005D684",
-      "dtor_8005D714",
-      "dtor_8005D7A4",
-      "dtor_8005D834",
-      "dtor_8005D8C4"
-    ]
-  },
   "src/game/clLineManager.cpp": {
     "extab": [
       "PrintLines__13clLineManagerFv",
@@ -666,12 +590,6 @@
       "dtor_800ABF10"
     ]
   },
-  "src/game/ItemObjectManager_Controls.c": [
-    "ItemObjectManager_Render",
-    "ItemObjectManager_Reset",
-    "ItemObjectManager_Update",
-    "__dt__11ScopedTimerFv"
-  ],
   "src/game/auto_ONKARTHIT_block.c": {
     "extab": [
       "CarObject_HandleItemEffect",
@@ -910,74 +828,6 @@
       "dtor_80082960"
     ]
   },
-  "src/game/PowItem.c": [
-    "PowItem_TickHitResolve",
-    "PowItem_TickActive",
-    "PowItem_Update"
-  ],
-  "src/game/GabyouTripleChild.c": {
-    "extab": [
-      "GabyouTripleChild_TickHitResolve",
-      "GabyouTripleChild_TickActive",
-      "GabyouTripleChild_Update"
-    ],
-    "extabindex": [
-      "GabyouTripleChild_TickHitResolve",
-      "GabyouTripleChild_TickActive",
-      "GabyouTripleChild_Update"
-    ]
-  },
-  "src/game/clMiyoshiCardCreate.c": [
-    "clMiyoshiCardCreate_Draw",
-    "clMiyoshiCardCreate_Tick",
-    "clMiyoshiCardCreate_Dtor",
-    "clMiyoshiCardCreate_Ctor"
-  ],
-  "src/game/ShellItem.c": [
-    "ShellItem_TickReboundOrCarry",
-    "ShellItem_TickHitResolve",
-    "ShellItem_TickActive",
-    "ShellItem_Update"
-  ],
-  "src/game/VfxSpritePopup.cpp": [
-    "VfxSpritePopup_TickType0",
-    "VfxSpritePopup_TickType1",
-    "dtor_80082960"
-  ],
-  "src/game/VfxSlotMgr.cpp": [
-    "VfxSlotMgr_Update",
-    "__dt__11ScopedTimerFv"
-  ],
-  "src/game/csAnim.c": [
-    "fn_8013AB74",
-    "fn_8013AE20",
-    "fn_8013B300",
-    "fn_8013B4FC",
-    "fn_8013B7A8",
-    "fn_8013B87C",
-    "fn_8013B9A0",
-    "dtor_80082960"
-  ],
-  "src/game/CourseTables.c": [
-    "fn_8013BFF8",
-    "fn_8013C100",
-    "fn_8013C198",
-    "fn_8013C204",
-    "fn_8013C26C"
-  ],
-  "src/game/KartPreview.c": [
-    "fn_8013C4A4",
-    "fn_8013C534",
-    "fn_8013C5FC",
-    "fn_8013C674",
-    "fn_8013C6EC",
-    "fn_8013C7BC",
-    "fn_8013C91C",
-    "fn_8013CA04",
-    "fn_8013CA70",
-    "fn_8013CB10",
-    "fn_8013CC24"
-  ],
   "src/game/PreviewModel.c": [
     "dtor_8013DCBC",
     "fn_8013D4B0",
@@ -1002,33 +852,6 @@
     "__dt__7ListMidFv",
     "__dt__8ListBaseFv"
   ],
-  "src/game/SpriteEffects.c": [
-    "fn_8013DD38",
-    "fn_8013DD94",
-    "dtor_8013EB50",
-    "fn_8013E194",
-    "fn_8013E744",
-    "fn_8013EBA0",
-    "fn_8013EBFC",
-    "fn_8013EC58",
-    "__dt__10EffectBaseFv"
-  ],
-  "src/game/ZoneList.c": [
-    "MiniGame_GetTimerValue",
-    "fn_801232E0",
-    "fn_80123480",
-    "fn_801234F8",
-    "fn_801235A0",
-    "fn_80123674",
-    "dtor_80123870",
-    "fn_801238EC",
-    "fn_80123B48",
-    "fn_80123BB4",
-    "fn_80123BEC",
-    "fn_80123C78",
-    "fn_80123D90",
-    "fn_80123E1C"
-  ],
   "src/game/LogoAnim.c": [
     "fn_80141990",
     "fn_80141454",
@@ -1036,47 +859,6 @@
     "dtor_801419C8",
     "fn_80141A24",
     "fn_8014196C"
-  ],
-  "src/game/PushPrompt.c": [
-    "fn_80141A70",
-    "fn_80141A94",
-    "fn_80141B08",
-    "fn_80141E70",
-    "fn_80142010",
-    "fn_8014205C",
-    "fn_801420DC",
-    "dtor_8013EB50"
-  ],
-  "src/game/ResultFx.c": [
-    "fn_8013ECB0",
-    "fn_8013EDB8",
-    "fn_8013F428",
-    "fn_8013F940",
-    "fn_8013FE4C",
-    "fn_8013FF6C",
-    "fn_8014017C",
-    "fn_80140344",
-    "fn_80140810",
-    "fn_80140874",
-    "fn_8014095C",
-    "fn_801409B0",
-    "fn_80140A38",
-    "fn_80140EF0",
-    "fn_80140FEC",
-    "dtor_800869D0",
-    "dtor_80082960",
-    "dtor_8013EB50"
-  ],
-  "src/game/PodiumPose.c": [
-    "fn_801421B0",
-    "fn_801422B0",
-    "fn_801426A0",
-    "fn_80142830",
-    "fn_80142964",
-    "fn_80142B0C",
-    "fn_80143048",
-    "fn_80143450",
-    "dtor_8013EB50"
   ],
   "src/game/CSPartsResultRank.c": [
     "fn_80143E58",
@@ -1088,77 +870,6 @@
     "dtor_80143F0C",
     "fn_80143DB0",
     "dtor_8013EB50"
-  ],
-  "src/game/CSPartsResultStage.c": [
-    "fn_80143F8C",
-    "fn_8014403C",
-    "dtor_80143F0C",
-    "dtor_8013EB50"
-  ],
-  "src/game/CSPartsResultTimeNum.c": [
-    "fn_80144258",
-    "fn_80144308",
-    "dtor_80143F0C",
-    "dtor_8013EB50"
-  ],
-  "src/game/ResourceSlot.c": [
-    "fn_8011DC20",
-    "ResourceSlot_Load",
-    "TEXGetGXTexObjFromPalette",
-    "TEXGetGXTexObjFromPaletteCI"
-  ],
-  "src/game/SpriteHandlePool.c": [
-    "fn_8011DF98",
-    "fn_8011E31C",
-    "fn_8011E9C0",
-    "__dt__11ScopedTimerFv",
-    "dtor_80122068"
-  ],
-  "src/game/ChallengeDemoShell.cpp": [
-    "fn_80124F2C",
-    "fn_801250E8",
-    "fn_80125558",
-    "fn_80125690",
-    "clCGameDemo_Dtor"
-  ],
-  "src/game/ChallengeDemoObj.cpp": [
-    "fn_80126CC4",
-    "fn_80126E6C",
-    "fn_801271A0",
-    "fn_801272D8",
-    "clCGameDemo_Dtor"
-  ],
-  "src/game/TornadoEffect.c": [
-    "TornadoEffect_InitDetails",
-    "TornadoEffect_Ctor",
-    "TornadoEffect_RenderCallback",
-    "TornadoEffect_SubmitRender",
-    "TornadoEffect_Tick",
-    "TornadoEffect_TriggerFlagD2WithTimer",
-    "TornadoEffect_SetColorPairC8CC",
-    "TornadoEffect_SetFlagC0",
-    "TornadoEffect_SetScalePairB0BC",
-    "TireEffect_ResetSpin",
-    "fn_80057960",
-    "TornadoEffect_ComposeRenderMatrix",
-    "TornadoEffect_ApplyItemVisual_Primary",
-    "TornadoEffect_ApplyItemVisual_Secondary",
-    "TornadoEffect_ApplyItemVisual_Compact",
-    "dtor_80036E40"
-  ],
-  "src/game/ChallengeDemoTornado.cpp": [
-    "fn_80127584",
-    "fn_8012772C",
-    "fn_80127AB8",
-    "fn_80127BF0",
-    "clCGameDemo_Dtor"
-  ],
-  "src/game/ChallengeDemoUra.cpp": [
-    "fn_80127ECC",
-    "fn_80128074",
-    "fn_801283C0",
-    "fn_801284F8",
-    "clCGameDemo_Dtor"
   ],
   "src/game/SpriteHandle.cpp": [
     "dtor_80122068",
@@ -1357,57 +1068,6 @@
       "clACamera_Dtor_WC"
     ]
   },
-  "src/game/RaceHud_80147470.cpp": [
-    "fn_80147470",
-    "fn_80147530",
-    "dtor_80147584",
-    "fn_80147638",
-    "fn_801491DC",
-    "fn_801477BC",
-    "fn_801478B0",
-    "fn_80147900",
-    "fn_80147AF4",
-    "fn_80147CE8",
-    "fn_80147EE8",
-    "fn_8014816C",
-    "fn_80148648",
-    "fn_80148810",
-    "dtor_80149244",
-    "fn_80148A44",
-    "dtor_8014917C",
-    "fn_80149214",
-    "dtor_80149320",
-    "dtor_800869D0",
-    "dtor_80082960"
-  ],
-  "src/game/SceneList_80157940.cpp": [
-    "fn_80157940",
-    "fn_801579F0",
-    "fn_80157A68",
-    "fn_80157B38",
-    "fn_80157BE8",
-    "fn_80157C60",
-    "fn_80157D30"
-  ],
-  "src/game/fn_80157DE0.cpp": [
-    "fn_80157DE0"
-  ],
-  "src/game/SceneList_80157EA8.cpp": [
-    "dtor_80157EC0",
-    "fn_80157F1C",
-    "fn_80157FB4",
-    "fn_801589BC",
-    "fn_80158CE4",
-    "fn_8015915C",
-    "fn_801596D4",
-    "fn_80159BD0",
-    "fn_8015A6E4",
-    "fn_8015AE3C",
-    "fn_8015AFCC",
-    "fn_8015B698",
-    "dtor_8007D0D4",
-    "PrintPartsInterfaceName__19clCSSceneCardBrowseFv"
-  ],
   "src/game/RankPanel_80144430.cpp": [
     "fn_80144430",
     "fn_80144500",
@@ -1430,28 +1090,6 @@
     "__dt__6ExcStrFv",
     "dtor_80038DD4"
   ],
-  "src/game/RankPanelBase_801461B0.cpp": [
-    "fn_801461B0",
-    "fn_80146260",
-    "dtor_8013EB50",
-    "dtor_80143F0C"
-  ],
-  "src/game/LapSelect_80146410.cpp": [
-    "fn_80146410",
-    "fn_80146574",
-    "fn_8014660C",
-    "fn_80146960",
-    "fn_80147200",
-    "fn_801473DC"
-  ],
-  "src/game/CourseObjects_801375D8.cpp": [
-    "fn_80137C8C",
-    "fn_80137E50",
-    "fn_80138578",
-    "fn_801385CC",
-    "fn_8013879C",
-    "fn_80138A50"
-  ],
   "src/game/NokoNoko_801287F8.cpp": [
     "TimeTrial_Render",
     "fn_8012A070",
@@ -1464,12 +1102,6 @@
     "PrintTypeNames__9clCGameDKFv",
     "dtor_8012A5AC",
     "CheckType__15clCGameCoinBaseFP11clJobRunner"
-  ],
-  "src/game/fn_8012A71C.cpp": [
-    "fn_8012A71C"
-  ],
-  "src/game/fn_8012B48C.cpp": [
-    "fn_8012B48C"
   ],
   "src/game/CGameCoin_8012BF5C.cpp": [
     "CoinParticle_Draw",
@@ -1504,59 +1136,6 @@
     "PrintTypeNames__9clCGameMRFv",
     "dtor_8012A5AC"
   ],
-  "src/game/fn_8013A534.cpp": [
-    "fn_8013A534",
-    "__dt__11ScopedTimerFv"
-  ],
-  "src/game/fn_8013A6F8.cpp": [
-    "fn_8013A6F8"
-  ],
-  "src/game/fn_8010C110.c": [
-    "fn_8010C110"
-  ],
-  "src/game/fn_80112DDC.c": [
-    "fn_80112DDC"
-  ],
-  "src/game/fn_80114990.c": [
-    "fn_80114990"
-  ],
-  "src/game/fn_80116640.c": [
-    "fn_80116640"
-  ],
-  "src/game/fn_80116DD0.c": [
-    "fn_80116DD0"
-  ],
-  "src/game/fn_80117494.c": [
-    "fn_80117494"
-  ],
-  "src/game/fn_80117E08.c": [
-    "fn_80117E08"
-  ],
-  "src/game/fn_801193F4.c": [
-    "fn_801193F4",
-    "fn_80119AB4",
-    "fn_80119D44"
-  ],
-  "src/game/SuikaBallObj_UpdatePhysics.c": [
-    "SuikaBallObj_UpdatePhysics"
-  ],
-  "src/game/clCGameDemoKP.cpp": [
-    "fn_80125948",
-    "fn_80125B04",
-    "fn_80126728",
-    "fn_80126878",
-    "clCGameDemo_Dtor"
-  ],
-  "src/game/KartChoiceDtor.cpp": [
-    "fn_8023BBB8",
-    "dtor_801F4A80"
-  ],
-  "src/game/KartChoiceCtor.cpp": [
-    "fn_8023BD00",
-    "TweenInterp_Dtor",
-    "dtor_801F4A80",
-    "dtor_8021617C"
-  ],
   "src/game/KartChoiceFinish.cpp": {
     "extab": [
       "fn_8023C878",
@@ -1577,18 +1156,6 @@
       "dtor_8007D0D4"
     ]
   },
-  "src/game/SpeedHud.cpp": [
-    "fn_80251CEC",
-    "fn_802524C8",
-    "fn_80252514",
-    "fn_802526DC",
-    "dtor_801F2724",
-    "__dt__10FlowFaderIFv",
-    "dtor_80082960",
-    "dtor_801F4A80",
-    "__dt__10FlowFaderFFv",
-    "dtor_8021617C"
-  ],
   "src/game/RacePopups.cpp": {
     "extab": [
       "fn_80251C60",
@@ -1631,47 +1198,6 @@
       "__dt__9PopupRootFv"
     ]
   },
-  "src/game/ItemViewer.cpp": [
-    "fn_80254398",
-    "fn_80254604",
-    "fn_802549CC",
-    "fn_80254EA4",
-    "fn_80254F3C",
-    "fn_80254F74",
-    "dtor_8007D0D4",
-    "dtor_800869D0",
-    "dtor_80082960"
-  ],
-  "src/game/BattleContinueScene.cpp": {
-    "extab": [
-      "fn_8024E344",
-      "fn_8024E3F0",
-      "fn_8024E8A0",
-      "fn_8024E930",
-      "fn_8024E9B0",
-      "fn_8024ED8C",
-      "fn_8024EDC4",
-      "fn_8024EE10",
-      "fn_8024EF70",
-      "dtor_8024F35C",
-      "dtor_80082960",
-      "dtor_801CCA30"
-    ],
-    "extabindex": [
-      "fn_8024E344",
-      "fn_8024E3F0",
-      "fn_8024E8A0",
-      "fn_8024E930",
-      "fn_8024E9B0",
-      "fn_8024ED8C",
-      "fn_8024EDC4",
-      "fn_8024EE10",
-      "fn_8024EF70",
-      "dtor_8024F35C",
-      "dtor_80082960",
-      "dtor_801CCA30"
-    ]
-  },
   "src/game/ItemBanner.cpp": {
     "extab": [
       "fn_8024F618",
@@ -1712,21 +1238,6 @@
       "__dt__10FlowFaderFFv"
     ]
   },
-  "src/game/anon_80202148.cpp": [
-    "fn_80202180",
-    "fn_802021B0",
-    "fn_8020258C",
-    "fn_802025C4",
-    "fn_80202780",
-    "fn_802029EC",
-    "fn_80202A24",
-    "fn_80202A5C",
-    "fn_80202B48",
-    "TweenInterp_Dtor",
-    "dtor_80082960",
-    "dtor_801F4A80",
-    "dtor_801F4B10"
-  ],
   "src/game/anon_801FEBD8.cpp": {
     "extab": [
       "fn_801FEBD8",
@@ -1833,36 +1344,6 @@
       "dtor_80080444"
     ]
   },
-  "src/game/anon_80207324.cpp": {
-    "extab": [
-      "fn_80207760",
-      "fn_80207810",
-      "fn_80207848",
-      "fn_80207880",
-      "fn_802078B4",
-      "fn_802078F8",
-      "fn_80207AD8",
-      "fn_80207B28",
-      "fn_80207C64",
-      "fn_80207CC4",
-      "fn_80207D38",
-      "fn_80207DA8"
-    ],
-    "extabindex": [
-      "fn_80207760",
-      "fn_80207810",
-      "fn_80207848",
-      "fn_80207880",
-      "fn_802078B4",
-      "fn_802078F8",
-      "fn_80207AD8",
-      "fn_80207B28",
-      "fn_80207C64",
-      "fn_80207CC4",
-      "fn_80207D38",
-      "fn_80207DA8"
-    ]
-  },
   "src/game/anon_80216568_misc.cpp": {
     "extab": [
       "dtor_80217404",
@@ -1923,113 +1404,6 @@
       "dtor_801FEB48"
     ]
   },
-  "src/game/anon_8020B4F8.cpp": [
-    "fn_8020B4F8",
-    "fn_8020B554",
-    "fn_8020B79C",
-    "fn_8020B95C",
-    "fn_8020B994",
-    "fn_8020B9D0",
-    "dtor_80082960",
-    "__dt__10FlowFaderIFv",
-    "fn_8020BACC",
-    "dtor_801F2724",
-    "dtor_801F4B10",
-    "dtor_8007D0D4"
-  ],
-  "src/game/anon_8020BD68.cpp": [
-    "fn_8020BD68",
-    "fn_8020BDC4",
-    "fn_8020BFF0",
-    "fn_8020C21C",
-    "fn_8020C254",
-    "fn_8020C290",
-    "fn_8020C38C",
-    "dtor_801F2724",
-    "dtor_801F4B10",
-    "dtor_8007D0D4",
-    "dtor_80082960",
-    "__dt__10FlowFaderIFv"
-  ],
-  "src/game/FaceEffect.cpp": [
-    "fn_802306B8",
-    "fn_80230ED8",
-    "fn_802310B4",
-    "fn_802313B0",
-    "fn_8023147C",
-    "fn_802315F8",
-    "fn_80231644",
-    "fn_802317E0",
-    "fn_80231BD4",
-    "fn_80231CC0",
-    "dtor_80082960"
-  ],
-  "src/game/KartAlertPanel.cpp": [
-    "fn_802506F8",
-    "fn_80250984",
-    "fn_80250AE8",
-    "fn_80250C18",
-    "fn_80250D1C",
-    "dtor_80082960",
-    "dtor_801F4A80",
-    "__dt__10FlowFaderFFv"
-  ],
-  "src/game/anon_8020F44C.cpp": [
-    "fn_8020F44C",
-    "fn_8020F658",
-    "fn_8020F9C4",
-    "fn_8020FBC4",
-    "dtor_8020FFB0",
-    "dtor_80210014",
-    "__dt__25PtrVecBase<P10DemoNormal>Fv",
-    "__dt__25PtrVecData<P10DemoNormal>Fv",
-    "__dt__21PtrVecBase<P7DemoObj>Fv",
-    "__dt__21PtrVecData<P7DemoObj>Fv",
-    "clCGameDemo_Dtor"
-  ],
-  "src/game/ContinueScene.cpp": [
-    "fn_8024D764",
-    "fn_8024D7F4",
-    "fn_8024D874",
-    "fn_8024DCCC",
-    "fn_8024DD04",
-    "fn_8024DD50",
-    "fn_8024DE38",
-    "fn_8024E05C",
-    "dtor_801CCA30"
-  ],
-  "src/game/anon_801FD924.cpp": [
-    "fn_801FD924",
-    "dtor_801FD958",
-    "fn_801FDA04",
-    "fn_801FDA78",
-    "fn_801FDB90",
-    "fn_801FDCA8",
-    "fn_801FDDA4",
-    "fn_801FDF20",
-    "fn_801FE030",
-    "dtor_801F4B10"
-  ],
-  "src/game/clDNStartDino.cpp": [
-    "__ct__6HinokoFv",
-    "fn_80229998",
-    "fn_80229BEC",
-    "fn_80229E0C",
-    "fn_8022A160",
-    "fn_8022A758",
-    "fn_8022A890",
-    "dtor_8016A270"
-  ],
-  "src/game/anon_8020C650.cpp": [
-    "fn_8020C650",
-    "fn_8020C69C",
-    "fn_8020C7BC",
-    "fn_8020C7F4",
-    "fn_8020C830",
-    "fn_8020C8B4",
-    "dtor_8007D0D4",
-    "dtor_801F63F8"
-  ],
   "src/game/clCSSceneAccoladeTA.cpp": {
     "extab": [
       "fn_8021BC44",
@@ -2086,99 +1460,6 @@
       "AccoladeTA_PoolTail__Fv"
     ]
   },
-  "src/game/anon_8021ED88.cpp": [
-    "fn_8021ED88",
-    "fn_8021EDB4",
-    "fn_8021EEB8",
-    "fn_8021EF7C",
-    "fn_8021EFB4",
-    "dtor_8007D0D4"
-  ],
-  "src/game/anon_80205DCC_m1.cpp": [
-    "fn_8020688C",
-    "fn_802068C4",
-    "fn_801F26C8",
-    "TweenInterp_Dtor"
-  ],
-  "src/game/anon_801FD320.cpp": [
-    "dtor_801FD32C",
-    "fn_801FD41C",
-    "fn_801F26C8",
-    "dtor_801F2724",
-    "dtor_801F4B10"
-  ],
-  "src/game/anon_802052E0.cpp": [
-    "fn_802052E4",
-    "fn_80205498",
-    "fn_802054D0",
-    "dtor_80082960",
-    "__dt__10FlowFaderFFv"
-  ],
-  "src/game/anon_802052E0_tail.cpp": [
-    "fn_80205B34",
-    "fn_80205B6C",
-    "__dt__10FlowFaderIFv",
-    "__dt__10FlowFaderFFv"
-  ],
-  "src/game/anon_80208E30.cpp": [
-    "fn_80208E30",
-    "fn_80208FA0",
-    "fn_80208FE4",
-    "fn_80209044",
-    "fn_802090A8"
-  ],
-  "src/game/anon_80208E30_exact2.cpp": [
-    "dtor_80209180",
-    "fn_802091BC",
-    "__dt__10PtrVecBaseFv"
-  ],
-  "src/game/anon_80224ECC.cpp": [
-    "fn_80224ECC",
-    "fn_80224F0C",
-    "fn_80225124",
-    "fn_802251DC",
-    "fn_80225378",
-    "fn_802253B0",
-    "dtor_80082960",
-    "dtor_8007D0D4"
-  ],
-  "src/game/clCSPartsContPlayerBT.cpp": [
-    "fn_8021B638",
-    "fn_8021B68C",
-    "fn_8021B92C",
-    "fn_8021BA20",
-    "dtor_8013EB50"
-  ],
-  "src/game/EnemyFace_exact1.cpp": [
-    "fn_8022B1C8"
-  ],
-  "src/game/EnemyFace_exact2.cpp": [
-    "fn_8022B414",
-    "fn_8022B53C",
-    "fn_8022B728",
-    "fn_8022B9B0",
-    "fn_8022B9FC",
-    "fn_8022BA58",
-    "fn_8022BBC8",
-    "dtor_80036E40",
-    "dtor_8020EB04",
-    "dtor_8021617C"
-  ],
-  "src/game/anon_80218F40_exact2.cpp": [
-    "fn_80219900"
-  ],
-  "src/game/anon_80218F40_exact3.cpp": [
-    "fn_80219B24",
-    "dtor_80082960",
-    "dtor_801F4A80",
-    "TweenInterp_Dtor",
-    "dtor_801F2724",
-    "fn_801F26C8",
-    "dtor_8021617C"
-  ],
-  "src/game/EnemyFace_exact5.cpp": [
-    "fn_8022BF2C"
-  ],
   "src/game/GameMode_TitleSelect.cpp": {
     "extab": [
       "GameMode_Title_Ctor",
@@ -2205,22 +1486,6 @@
       "GameMode_CharacterSelect_Draw"
     ]
   },
-  "src/game/anon_80205DCC_nm1.cpp": [
-    "fn_80206BC8",
-    "dtor_802070EC",
-    "fn_801F26C8",
-    "TweenInterp_Dtor"
-  ],
-  "src/game/HeartCompoundItem.c": [
-    "HeartCompoundItem_TickReleasePhase",
-    "HeartCompoundItem_TickCarryPhase",
-    "HeartCompoundItem_Update"
-  ],
-  "src/game/TwinSpriteOverlay.c": [
-    "TwinSpriteOverlay_Render",
-    "TwinSpriteOverlay_AddDraw",
-    "TwinSpriteOverlay_Update"
-  ],
   "src/game/STLContainer.cpp": {
     "extab": [
       "ClStrPcb_Dtor",
@@ -2343,11 +1608,6 @@
       "dtor_8007D0D4"
     ]
   },
-  "src/game/ParticleBurst.c": [
-    "ParticleBurst_Draw",
-    "ParticleBurst_DrawCb",
-    "ParticleBurst_Update"
-  ],
   "src/game/CardCreditFlow.cpp": {
     "extab": [
       "fn_80242DA8",
@@ -2514,36 +1774,6 @@
       "fn_802488C4"
     ]
   },
-  "src/game/auto_800A8F4C_block.c": {
-    "extab": [
-      "dtor_800A9CC8",
-      "dtor_800A9D2C",
-      "WarpZone_FindContainingOBB",
-      "WarpZone_CalcExitPosition",
-      "WarpZone_FindContaining",
-      "WarpDashMgr_Cleanup",
-      "WarpDashMgr_GetOrCreate",
-      "Free_IfOwnedShort",
-      "DashZone_ProcessAutoRun",
-      "WarpAutoRun_GetParam",
-      "WarpZone_CheckEntry",
-      "WarpZone_CalcEdgeVectors"
-    ],
-    "extabindex": [
-      "WarpZone_FindContainingOBB",
-      "WarpZone_CalcExitPosition",
-      "WarpZone_FindContaining",
-      "WarpDashMgr_Cleanup",
-      "WarpDashMgr_GetOrCreate",
-      "Free_IfOwnedShort",
-      "DashZone_ProcessAutoRun",
-      "WarpAutoRun_GetParam",
-      "WarpZone_CheckEntry",
-      "WarpZone_CalcEdgeVectors",
-      "dtor_800A9CC8",
-      "dtor_800A9D2C"
-    ]
-  },
   "src/game/HudResultFlow.cpp": {
     "extab": [
       "fn_80248CAC",
@@ -2576,40 +1806,6 @@
       "fn_80249014"
     ]
   },
-  "src/game/ResultFx.c#trophy": [
-    "fn_8013EC58",
-    "fn_8013ECB0",
-    "fn_8013EDB8",
-    "fn_8013F428",
-    "fn_8013F940",
-    "fn_8013FE4C",
-    "fn_8013FF6C",
-    "dtor_800869D0",
-    "dtor_80082960",
-    "dtor_8013EB50"
-  ],
-  "src/game/ResultFxScene.c": [
-    "fn_8014095C",
-    "fn_801409B0",
-    "fn_80140A38",
-    "fn_80140EF0",
-    "fn_80140FEC",
-    "dtor_80082960",
-    "dtor_800869D0",
-    "dtor_8013EB50"
-  ],
-  "src/game/ISESlot_Lifecycle.c": [
-    "ISESlot_Init",
-    "ISESlot_Dtor",
-    "CoinJumpFlasher_Toggle"
-  ],
-  "src/game/BiribiriLand.c": [
-    "BiribiriLand_Render",
-    "BiribiriLand_Update",
-    "BiribiriLand_UpdateObstacles",
-    "BiribiriLand_Destroy",
-    "BiribiriLand_Init"
-  ],
   "src/game/EffectSteering.c": {
     "extab": [
       "EffectSteering_InitForDelay",
@@ -2812,7 +2008,6 @@
       "dtor_80082960"
     ]
   },
-
   "src/game/clFlowBtPlease.cpp": {
     "extab": [
       "fn_801D1800",
