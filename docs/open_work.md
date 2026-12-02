@@ -354,7 +354,8 @@ Tried without result this round:
   not needed (each unit rebuilt without its entry, main.dol OK); 70 remain.
   clEnemyHitPosture is among the removed ones. tools/data_order.json: every
   entry is still needed. To repeat the sweep, rebuild the unit with its
-  entry restored after each test, or the next test reads a stale object.
+  entry restored after each test, or the next test reads a stale object
+  (tools/order_sweep.py does this).
 - Explicit-specialization sweep: anon_8020F44C's PtrVec destructors were
   not needed (removed, c82dda7f7), like BattleContinueScene's VHolder. The
   teSingleton ones (clPlaneHitManager, TransitionEffect, clLineManager,
