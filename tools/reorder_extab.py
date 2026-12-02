@@ -26,10 +26,12 @@ tools/extab_order.json:
   }
 
 Names are the FUNCTIONS the entries describe (resolved via the extabindex
-fn relocations). A plain list declares one order used for both sections;
-the object form declares extab and extabindex orders separately (they are
-independent in the target: extabindex is address-sorted while extab keeps
-original link-order artefacts, e.g. auto_800A8F4C_block). Objects without
+fn relocations). A plain list declares the extab order; extabindex is then
+sorted by function address. That is a rule, not a guess: in all 70 declared
+target units extabindex is in address order (the runtime binary-searches
+it), while extab keeps the original emission order (2026-12-02; until then
+every unit declared both lists). The object form {"extab": [...],
+"extabindex": [...]} still declares the two separately. Objects without
 a declaration are never touched, regardless of section layout.
 
 Called from tools/postprocess_extab_user.py after the rename/redefine step
@@ -178,6 +180,7 @@ def main() -> int:
     for isec in sorted(eidx_ids):
         for ioff in range(0, len(elf.secs[isec]["data"]), 12):
             fn_name = None
+            fn_at = None
             esec = eoff = None
             for tsec, r in idx_relas:
                 if tsec != isec:
@@ -193,8 +196,10 @@ def main() -> int:
                                 and (x["info"] & 0xF) in (0, 2) and x["name"]]
                         if cand:
                             fn_name = cand[0]["name"]
+                        fn_at = (s["shndx"], fn_off)
                     else:
                         fn_name = s["name"]
+                        fn_at = (s["shndx"], s["value"] + r["addend"])
                 elif r["off"] == ioff + 8:
                     s = syms[r["info"] >> 8]
                     if (s["info"] & 0xF) == 3:
@@ -204,7 +209,7 @@ def main() -> int:
             if fn_name is None or esec is None:
                 return 0  # can't resolve safely -> leave object alone
             entries.append({"isec": isec, "ioff": ioff, "fn": fn_name,
-                            "esec": esec, "eoff": eoff})
+                            "esec": esec, "eoff": eoff, "at": fn_at})
 
     # match a declared order by function-name set.
     # extab entries can be SHARED by multiple functions (observed in
@@ -238,13 +243,24 @@ def main() -> int:
         if isinstance(decl, dict):
             en, inames = decl.get("extab"), decl.get("extabindex")
         else:
-            en = inames = decl
-        if not en or not inames or len(inames) != len(entries):
+            en, inames = decl, None
+        if not en:
             continue
-        io = resolve(inames, True)
-        eo = resolve(en, False) if io is not None else None
-        if eo is None:
-            continue
+        if inames is None:
+            # extabindex is sorted by function address, as in every target
+            # unit (the runtime binary-searches it); only extab keeps the
+            # original emission order.
+            eo = resolve(en, False)
+            if eo is None:
+                continue
+            io = sorted(entries, key=lambda e: e["at"])
+        else:
+            if len(inames) != len(entries):
+                continue
+            io = resolve(inames, True)
+            eo = resolve(en, False) if io is not None else None
+            if eo is None:
+                continue
         keys = [(e["esec"], e["eoff"]) for e in eo]
         if len(keys) != len(uniq_keys) or set(keys) != uniq_keys:
             continue
