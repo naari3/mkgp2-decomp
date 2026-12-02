@@ -11,7 +11,7 @@ clMnCardRenew::clMnCardRenew(int mode_,int id) : clMnCardT0Interface(id) {
 
 clMnCardRenew::~clMnCardRenew() {
     CreditMgr_SetActiveSlot(0); fn_80218D90(0); fn_8024E244(prompt,1);
-    if(text) fn_801D9F88(text,1);
+    if(text) FlowPanel_Destroy(text,1);
     if(choice) fn_80161F28(choice,1);
     if(mark) fn_8023CFE0(mark,1);
 }
@@ -89,8 +89,8 @@ void clMnCardRenew::Eject() {
     case 1:
         if(card_eject_state_machine()) {
             switch(CardErr_CheckEject(Sci2Card_GetPrintErrorCode())) {
-            case 0: this->fader.p->Set(0,lbl_806D1A98,(short)lbl_806D1A98); this->subState=2; fn_801D919C(this->text); break;
-            case 6: case 7: fn_801D919C(this->text); ChoicePanel_Close(this->choice); this->state=-1; break;
+            case 0: this->fader.p->Set(0,lbl_806D1A98,(short)lbl_806D1A98); this->subState=2; FlowPanel_Close(this->text); break;
+            case 6: case 7: FlowPanel_Close(this->text); ChoicePanel_Close(this->choice); this->state=-1; break;
             }
         } break;
     case 2: this->fader.p->Step(); if(in->held==1 || this->fader.p->Done()) this->subState=3; break;
@@ -104,27 +104,27 @@ void clMnCardRenew::Create() {
     switch(this->subState) {
     case 4:
         if(this->text->state==0) {
-            card_save_trigger(1); fn_801D919C(this->text); clFlowKart_SetupTextLayout(this->text,10);
+            card_save_trigger(1); FlowPanel_Close(this->text); clFlowKart_SetupTextLayout(this->text,10);
             this->text->flag21=0; this->subState=5; CardCreditFlow_bss_806D1A90=1; CardCreditFlow_bss_806D1A94=0;
         } break;
     case 5:
         if(CardSave_Tick()) {
             switch(CardErr_CheckSave(Sci2Card_GetPrintErrorCode())) {
             case 0: { this->subState=6; this->fader.p->Set(0,lbl_806D1A98,(short)lbl_806D1A98); CreditMgr_TryConfirmPlay(this->slot); break; }
-            case 6: case 7: fn_801D919C(this->text); if(this->choice) ChoicePanel_Close(this->choice); this->state=-1; break;
+            case 6: case 7: FlowPanel_Close(this->text); if(this->choice) ChoicePanel_Close(this->choice); this->state=-1; break;
             }
         } else if(card_rw_get_substate()==2 && this->mode==1) {
             if((unsigned char)(this->text->state==0)==1) clFlowKart_SetupTextLayout(this->text,3);
         } else if(card_rw_get_substate()==3) {
-            if(this->text->layout!=2) { fn_801D919C(this->text); clFlowKart_SetupTextLayout(this->text,2); }
+            if(this->text->layout!=2) { FlowPanel_Close(this->text); clFlowKart_SetupTextLayout(this->text,2); }
         } else if(CardCreditFlow_bss_806D1A94==0) {
-            if(CardRW_GetSubState()==1) { fn_801D919C(this->text); clFlowKart_SetupTextLayout(this->text,2); CardCreditFlow_bss_806D1A94=1; }
+            if(CardRW_GetSubState()==1) { FlowPanel_Close(this->text); clFlowKart_SetupTextLayout(this->text,2); CardCreditFlow_bss_806D1A94=1; }
         } else if(CardCreditFlow_bss_806D1A94==1) {
-            if(CardRW_GetSubState()==2) { fn_801D919C(this->text); CardCreditFlow_bss_806D1A94=2; }
+            if(CardRW_GetSubState()==2) { FlowPanel_Close(this->text); CardCreditFlow_bss_806D1A94=2; }
         } break;
     case 6:
         this->fader.p->Step();
-        if(in->held==1 || this->fader.p->Done()) { fn_801D919C(this->text); this->subState=7; } break;
+        if(in->held==1 || this->fader.p->Done()) { FlowPanel_Close(this->text); this->subState=7; } break;
     case 7:
         if(this->text->state==0) { this->state=11; this->subState=8; } break;
     }
@@ -137,38 +137,38 @@ void clMnCardRenew::Update() {
     int oldState=this->state;
     if(oldState!=1 && oldState!=9) {
         if(pressed) this->inputDelay=10;
-        if(this->inputDelay>0) { --this->inputDelay; fn_801DAEC0()->SetMode(4); }
-        else fn_801DAEC0()->SetMode(1);
+        if(this->inputDelay>0) { --this->inputDelay; PcbLink_GetInstance()->SetMode(4); }
+        else PcbLink_GetInstance()->SetMode(1);
     }
     switch(oldState) {
     case 0:
         if(this->mode==1) {
-            if((unsigned char)g_playerData.b1A0==0) { this->slot=3; fn_801D919C(this->text); clFlowKart_SetupTextLayout(this->text,9); }
-            else { this->slot=4; fn_801D919C(this->text); clFlowKart_SetupTextLayout(this->text,12); }
+            if((unsigned char)g_playerData.b1A0==0) { this->slot=3; FlowPanel_Close(this->text); clFlowKart_SetupTextLayout(this->text,9); }
+            else { this->slot=4; FlowPanel_Close(this->text); clFlowKart_SetupTextLayout(this->text,12); }
         } else {
-            if((unsigned char)g_playerData.b1A0==0) { this->slot=3; fn_801D919C(this->text); clFlowKart_SetupTextLayout(this->text,8); }
-            else { this->slot=4; fn_801D919C(this->text); clFlowKart_SetupTextLayout(this->text,12); }
+            if((unsigned char)g_playerData.b1A0==0) { this->slot=3; FlowPanel_Close(this->text); clFlowKart_SetupTextLayout(this->text,8); }
+            else { this->slot=4; FlowPanel_Close(this->text); clFlowKart_SetupTextLayout(this->text,12); }
         }
         ItemDisplay_Start(ItemDisplay_GetOrCreate(),0x1ad6); CreditMgr_SetActiveSlot(this->slot);
         this->fader.p->Set(0,lbl_806D1A98,(short)lbl_806D1A98); this->state=1; break;
     case 1:
         if(this->text->state==0) {
-            if(pressed) fn_801DAEC0()->SetMode(0); else fn_801DAEC0()->SetMode(1);
+            if(pressed) PcbLink_GetInstance()->SetMode(0); else PcbLink_GetInstance()->SetMode(1);
             this->fader.p->Step();
             if(this->fader.p->Done() || pressed) {
                 if(Sci2Card_GetReceiptTestFlag()) {
-                    fn_801D919C(this->text); clFlowKart_SetupTextLayout(this->text,7);
+                    FlowPanel_Close(this->text); clFlowKart_SetupTextLayout(this->text,7);
                     this->fader.p->Set(0,lbl_806D1A98,(short)lbl_806D1A98); this->delay=180; this->state=2;
-                } else { fn_801D919C(this->text); this->state=3; }
+                } else { FlowPanel_Close(this->text); this->state=3; }
             }
         } break;
     case 2:
         if(this->text->state==0) {
-            if(pressed) fn_801DAEC0()->SetMode(0); else fn_801DAEC0()->SetMode(1);
+            if(pressed) PcbLink_GetInstance()->SetMode(0); else PcbLink_GetInstance()->SetMode(1);
             this->fader.p->Step();
             if(this->delay!=0) --this->delay;
             else if(this->fader.p->Done() || pressed) {
-                fn_801D919C(this->text); PlayerData_ResetForFlow(); clMnSetting_Destroy();
+                FlowPanel_Close(this->text); PlayerData_ResetForFlow(); clMnSetting_Destroy();
                 CardCreditFlow_bss_806D1A90=0; this->state=9; this->subState=0;
             }
         } break;
@@ -195,7 +195,7 @@ void clMnCardRenew::Update() {
     case 6: SelectNo(); break;
     case 7: SelectYes(); break;
     case 8: if(this->prompt->done==1) this->state=5; break;
-    case 9: DebugPrintf(strings+0x584,strings+0x564); fn_801DAEC0()->SetMode(0); Eject(); break;
+    case 9: DebugPrintf(strings+0x584,strings+0x564); PcbLink_GetInstance()->SetMode(0); Eject(); break;
     case 10: DebugPrintf(strings+0x594,strings+0x564); Create(); break;
     case 11:
         DebugPrintf(strings+0x5a4,strings+0x564);
@@ -222,7 +222,7 @@ void clMnCardRenew::Update() {
 void clMnCardRenew::Draw() {
     this->list.p->Draw();
     if(this->choice) ChoicePanel_Draw(this->choice);
-    if(this->text) fn_801D9A2C(this->text);
+    if(this->text) FlowPanel_Draw(this->text);
     fn_8024E05C(this->prompt);
     fn_8023CD54(this->mark);
 }

@@ -9,7 +9,7 @@ void *fn_801F8E58(void);
 void fn_801F8A34(void *mgr, void *text, int layer);
 }
 
-extern "C" void fn_801D9A2C(FlowPanel *self) {
+extern "C" void FlowPanel_Draw(FlowPanel *self) {
     int i;
 
     if (self->showBg == 1) {

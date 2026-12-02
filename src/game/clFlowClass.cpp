@@ -66,7 +66,7 @@ void SetRumbleMode(int,int,int);
 void FlowGuide_SetText(int);
 void FlowModeBanner_SetAnim(int);
 void PlaySelectChangeSE();
-int fn_801C1F88(clFlowClass*);
+int clFlowClass_TickConfirm(clFlowClass*);
 void FlowGuide_Close();
 unsigned char FlowGuide_IsActive();
 void SetSyncTarget(int);
@@ -320,7 +320,7 @@ int clFlowClass::Update() {
         for (int i=0;i<3;++i) if (self->sprites[i]) Sprite_AdvanceAnim(self->sprites[i],lbl_806D9B2C);
         if (self->indicator) Sprite_AdvanceAnim(self->indicator,lbl_806D9B2C);
         if (self->extra) Sprite_AdvanceAnim(self->extra,lbl_806D9B2C);
-        if (fn_801C1F88(self) != -1) {
+        if (clFlowClass_TickConfirm(self) != -1) {
             Sprite_Destroy(self->left,1); Sprite_Destroy(self->right,1);
             self->left=0; self->right=0; self->advance=1;
         }

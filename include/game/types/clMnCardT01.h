@@ -43,7 +43,7 @@ void fn_8024E244(CoinCounter *p, int flag);
 void fn_80218D90(int mode);
 
 void fn_8023CFE0(CoinPrompt *p, int flag);
-void fn_801D9F88(CoinWindow *p, int flag);
+void FlowPanel_Destroy(CoinWindow *p, int flag);
 void fn_8023CEB4(CoinPrompt *p);
 void fn_8023CD3C(CoinPrompt *p, float a, float b);
 void fn_8023CCF8(CoinPrompt *p, float a, float b);
@@ -56,7 +56,7 @@ void fn_8023CFD4(CoinPrompt *p);
 struct CoinWindowHolder {
     CoinWindow *p;
     CoinWindowHolder(CoinWindow *q) : p(q) {}
-    ~CoinWindowHolder() throw() { fn_801D9F88(p, 1); }
+    ~CoinWindowHolder() throw() { FlowPanel_Destroy(p, 1); }
 };
 
 #include "game/types/CoinPromptHolder.h"

@@ -16,8 +16,8 @@ struct RumbleDisplay {
 };
 extern "C" {
 extern RumbleUpdateState *lbl_806D15B0;
-RumbleDisplay *fn_801DAEC0();
-void fn_801DABFC(RumbleDisplay *);
+RumbleDisplay *PcbLink_GetInstance();
+void StatusOutput_Update(RumbleDisplay *);
 void *StrPcb_GetInstance();
 void StrPcb_SetStatusBits(void *, unsigned char, int);
 void StrPcb_ClearStatusBits(void *, unsigned char);
@@ -25,9 +25,9 @@ void MemoryManager_TimedFree(void *);
 }
 static inline void RumbleApply(RumbleUpdateState *r) {
     if (r->useJvs) {
-        fn_801DAEC0()->SetFirst(r->out[0]);
-        fn_801DAEC0()->SetSecond(r->out[1]);
-        fn_801DABFC(fn_801DAEC0());
+        PcbLink_GetInstance()->SetFirst(r->out[0]);
+        PcbLink_GetInstance()->SetSecond(r->out[1]);
+        StatusOutput_Update(PcbLink_GetInstance());
     } else {
         unsigned char on = 0, off = 0;
         if (r->out[0]) on |= 4;

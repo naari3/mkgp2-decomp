@@ -1,7 +1,7 @@
 #include "game/types/clRsContinueTask.h"
 struct ContinueMode { int pad[2]; int mode; };
 extern "C" {
-ContinueMode *fn_801DAEC0();
+ContinueMode *PcbLink_GetInstance();
 void fn_8023CFD4(CoinPrompt *);
 void fn_8023CFC8(CoinPrompt *);
 void fn_8023CDA8(CoinPrompt *);
@@ -16,15 +16,15 @@ static inline void CounterDraw(CoinCounter *c, const char *base) {
         idx = lbl_80598A60.coin ? 1 : 0;
         if (isJapanese() == 0) {
             sprintf(buf, lbl_806D0970[idx], credits);
-            fn_801D8DF8(c->window, buf, 1);
-            fn_801D8DF8(c->window, base + 0x984, 2);
+            FlowPanel_SetText(c->window, buf, 1);
+            FlowPanel_SetText(c->window, base + 0x984, 2);
         } else {
             sprintf(buf, base + 0x998, credits);
-            fn_801D8DF8(c->window, base + 0x768, 1);
-            fn_801D8DF8(c->window, buf, 2);
+            FlowPanel_SetText(c->window, base + 0x768, 1);
+            FlowPanel_SetText(c->window, buf, 2);
         }
         if (credits <= 0 || c->window->state == 0) {
-            fn_801D919C(c->window);
+            FlowPanel_Close(c->window);
             c->done = 1;
         }
     }
@@ -34,10 +34,10 @@ void clRsContinueTask::Update() {
     const char *strings = lbl_803EFEA0;
     InputState *in = GetInput();
     if (in->held == 1) {
-        ContinueMode *mode = fn_801DAEC0();
+        ContinueMode *mode = PcbLink_GetInstance();
         mode->mode = 4;
     } else {
-        ContinueMode *mode = fn_801DAEC0();
+        ContinueMode *mode = PcbLink_GetInstance();
         mode->mode = 1;
     }
     switch (this->state) {

@@ -24,11 +24,11 @@ struct PcbLink {
     }
 };
 
-extern "C" PcbLink *lbl_806D1878;
+extern "C" PcbLink *g_pcbLink;
 
-extern "C" PcbLink *fn_801DAEC0(void) {
-    if (lbl_806D1878 == 0) {
-        lbl_806D1878 = new PcbLink;
+extern "C" PcbLink *PcbLink_GetInstance(void) {
+    if (g_pcbLink == 0) {
+        g_pcbLink = new PcbLink;
     }
-    return lbl_806D1878;
+    return g_pcbLink;
 }

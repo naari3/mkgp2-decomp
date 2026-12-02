@@ -24,7 +24,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     SetLayer__21clCSPartsContPlayerBTFi(waiter, 1);
     panel = new FlowPanel;
     clFlowKart_SetupTextLayout(panel, 0xE);
-    fn_801D8E28(panel, lbl_806DB374, lbl_806DB384);
+    FlowPanel_SetPos(panel, lbl_806DB374, lbl_806DB384);
     panel->x21 = 0;
     FlowPanel_SetLayer(panel, 1);
     ResCtrl rc;

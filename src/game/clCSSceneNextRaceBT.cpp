@@ -2,7 +2,7 @@
 
 void clCSSceneNextRaceBT::Draw() {
     waiter->Draw();
-    fn_801D9A2C(panel);
+    FlowPanel_Draw(panel);
     fn_801F8A34(fn_801F8E58(), text->tm(), 1);
     prompt->Draw();
     list->Draw();
@@ -67,7 +67,7 @@ void clCSSceneNextRaceBT::Update() {
             t0 = OSGetTime();
             time = lbl_806DB35C;
             state = 3;
-            fn_801D919C(panel);
+            FlowPanel_Close(panel);
             if (g_localPcbRole != 0) {
                 lbl_806D17F1 = 1;
             } else {
@@ -95,7 +95,7 @@ void clCSSceneNextRaceBT::Update() {
                 state = 3;
                 time = lbl_806DB35C;
                 t0 = 0;
-                fn_801D919C(panel);
+                FlowPanel_Close(panel);
             } else {
                 SetInput(1);
                 state = 1;
@@ -178,7 +178,7 @@ clCSSceneNextRaceBT::~clCSSceneNextRaceBT() {
         text = 0;
     }
     if (panel) {
-        fn_801D9F88(panel, 1);
+        FlowPanel_Destroy(panel, 1);
         panel = 0;
     }
     if (box) {

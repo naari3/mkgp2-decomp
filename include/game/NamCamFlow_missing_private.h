@@ -35,7 +35,7 @@ extern "C" {
 #include "game/types/BackupData.h"
 extern BackupData lbl_80598A60;
 struct NamCamSyncState { char pad[8]; int state; };
-NamCamSyncState *fn_801DAEC0();
+NamCamSyncState *PcbLink_GetInstance();
 unsigned char IsSyncReached();
 void GX_BeginDraw();
 void GX_EndDraw(int);

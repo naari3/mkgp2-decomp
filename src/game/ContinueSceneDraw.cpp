@@ -7,5 +7,5 @@ void clRsContinueTask::Draw() {
     list.p->Draw();
     fn_8023CD54(prompt.p);
     if (detail) ChoicePanel_Draw(detail);
-    if (counter) fn_801D9A2C(counter->window);
+    if (counter) FlowPanel_Draw(counter->window);
 }

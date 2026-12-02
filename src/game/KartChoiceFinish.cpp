@@ -23,7 +23,7 @@ void *GetInputManager();
 FinishInput *InputMgr_GetPlayer(void *, int);
 void fn_8011FAB8();
 unsigned char fn_8019FE78(Sprite *);
-FinishStatus *fn_801DAEC0();
+FinishStatus *PcbLink_GetInstance();
 void SetKartVariant(int);
 void fn_8020F220();
 void RankLog_Reset(void *);
@@ -47,8 +47,8 @@ clGameOver::clGameOver() : state(0), sprite(0), handle(-1), timer(0) {
     ProcessSystemTick(0);
     PlayStats_EndPlaySession();
     ProcessSystemTick(0);
-    fn_801DAEC0()->SetActive(1);
-    fn_801DAEC0()->SetMode(0);
+    PcbLink_GetInstance()->SetActive(1);
+    PcbLink_GetInstance()->SetMode(0);
     if (GetInput()) {
         InputState *input = GetInput();
         input->enabled = 0;
@@ -98,7 +98,7 @@ clGameOver::~clGameOver() {
     clRom_PurgeAll();
     fn_801A0B70(0);
     StrPcb_WaitForState1(StrPcb_GetInstance());
-    fn_801DAEC0()->SetActive(0);
+    PcbLink_GetInstance()->SetActive(0);
 }
 
 void clGameOver::Update() {
@@ -121,7 +121,7 @@ void clGameOver::Update() {
             timer = 0;
             state = 2;
             SpriteHandle_SetActiveFlag(handle, 1);
-            fn_801DAEC0()->SetActive(0);
+            PcbLink_GetInstance()->SetActive(0);
         }
         break;
     case 2:

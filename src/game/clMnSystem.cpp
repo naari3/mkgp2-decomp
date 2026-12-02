@@ -18,8 +18,8 @@ static inline int SelectCardMode(CardConfig *cfg) {
 
 clMnSystem::clMnSystem() : task(0), state(0) {
     CardConfig *cfg;
-    fn_801DAEC0();
-    DispFlags *d = fn_801DAEC0();
+    PcbLink_GetInstance();
+    DispFlags *d = PcbLink_GetInstance();
     d->f00 = 1;
     cfg = fn_8024F588(clMnSetting_GetInstance());
     if (cfg->f0E == 0) {
@@ -65,7 +65,7 @@ clMnSystem::~clMnSystem() {
         clStream_stop(1);
     }
     SpriteHandle_ResetAll();
-    fn_801DAE54();
+    PcbLink_Destroy();
     delete (VObject *)g_pInputState;
     g_pInputState = 0;
 }
@@ -105,7 +105,7 @@ void clMnSystem::Update() {
         state = 5;
     }
     UpdateScenes();
-    fn_801DABFC(fn_801DAEC0());
+    StatusOutput_Update(PcbLink_GetInstance());
 }
 
 void clMnSystem::Draw() {

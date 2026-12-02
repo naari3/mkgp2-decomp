@@ -8,17 +8,17 @@ clResultInterface::clResultInterface() : state(-1),child(0) {
         InputState *in=GetInput();
         in->enabled=1; in->held=0; in->edge=0;
     }
-    fn_801DAEC0();
-    fn_801DAEC0()->SetActive(1);
-    fn_801DAEC0()->SetOther(1);
+    PcbLink_GetInstance();
+    PcbLink_GetInstance()->SetActive(1);
+    PcbLink_GetInstance()->SetOther(1);
     fn_8021A354();
     ItemDisplay_GetOrCreate();
     lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88=new ItemMsgWnd);
 }
 clResultInterface::~clResultInterface() {
     if(lbl_806D1A88) { fn_80232550(lbl_806D1A88,1); lbl_806D1A88=0; }
-    fn_8011F86C(); fn_801DAEC0()->SetOther(0);
-    fn_801DAE54(); fn_8021A2B4(); ItemDisplay_Destroy();
+    fn_8011F86C(); PcbLink_GetInstance()->SetOther(0);
+    PcbLink_Destroy(); fn_8021A2B4(); ItemDisplay_Destroy();
 }
 void clResultInterface::Update() {
     if(GetInput()) { InputState *in=g_pInputState; CGameCoin_ProcessInput(SINGLETON_INSTANCE(in)); }
@@ -38,7 +38,7 @@ void clResultInterface::Update() {
             this->state=7;
         }
         fn_801FD830(&static_cast<ResultListOwner &>(*this));
-        fn_801DABFC(fn_801DAEC0());
+        StatusOutput_Update(PcbLink_GetInstance());
     }
 }
 void clResultInterface::Draw() {

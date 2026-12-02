@@ -64,7 +64,7 @@ extern const int lbl_803BFF54[];
 extern PlayerData g_playerData;
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
-PcbMode *fn_801DAEC0(void);
+PcbMode *PcbLink_GetInstance(void);
 unsigned char card_read_tick(void);
 void MsgPopup_Close(void);
 void CardRegister_KickoffArm(void);
@@ -174,10 +174,10 @@ void clMnCardT00::PrintCard() {
     int sel;
 
     if (state != 0 && state != 1) {
-        PcbMode *m = fn_801DAEC0();
+        PcbMode *m = PcbLink_GetInstance();
         m->light = 0;
     } else {
-        PcbMode *m = fn_801DAEC0();
+        PcbMode *m = PcbLink_GetInstance();
         m->light = 4;
     }
 
@@ -308,8 +308,8 @@ void clMnCardT00::Update() {
         if (input->Pressed(lbl_806DA860)) this->flash = 10;
         if (this->flash > 0) {
             this->flash--;
-            PcbMode *m = fn_801DAEC0(); m->light = 4;
-        } else { PcbMode *m = fn_801DAEC0(); m->light = 1; }
+            PcbMode *m = PcbLink_GetInstance(); m->light = 4;
+        } else { PcbMode *m = PcbLink_GetInstance(); m->light = 1; }
     }
     switch (state) {
     case -1: break;
@@ -378,8 +378,8 @@ void clMnCardT00::Update() {
         }
         break;
     case 7:
-        if (MsgPopup_GetCurrent() == -1) { PcbMode *m = fn_801DAEC0(); m->light = 4; }
-        else { PcbMode *m = fn_801DAEC0(); m->light = 0; }
+        if (MsgPopup_GetCurrent() == -1) { PcbMode *m = PcbLink_GetInstance(); m->light = 4; }
+        else { PcbMode *m = PcbLink_GetInstance(); m->light = 0; }
         this->reading = 1; card_send_read_cmd_init(); this->state = 8; this->result = 0;
         break;
     case 8: PrintCard(); break;

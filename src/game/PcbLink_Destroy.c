@@ -1,4 +1,4 @@
-extern void *lbl_806D1878;
+extern void *g_pcbLink;
 extern char lbl_8039FCF0[];
 extern void MemoryManager_TimedFree(void *);
 extern void *StrPcb_GetInstance(void);
@@ -15,9 +15,9 @@ static inline void DeletePcbLink(void *p) {
     }
 }
 
-void fn_801DAE54(void) {
-    if (lbl_806D1878 != 0) {
-        DeletePcbLink(lbl_806D1878);
-        lbl_806D1878 = 0;
+void PcbLink_Destroy(void) {
+    if (g_pcbLink != 0) {
+        DeletePcbLink(g_pcbLink);
+        g_pcbLink = 0;
     }
 }

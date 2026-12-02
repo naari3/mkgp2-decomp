@@ -24,7 +24,7 @@ static inline void FKDrawWhiteText(FKDrawView *self,FKDrawPart *part) {
     t.color=__rlwimi(0xFFFFFF00U,a,0,24,31);
     fn_801F8A34(fn_801F8E58(),&t,self->layer);
 }
-extern "C" void fn_801D878C(FKDrawView *self) {
+extern "C" void KartInfoPanel_Draw(FKDrawView *self) {
     fn_801A0004(self->sprite);
     if ((unsigned char)(lbl_8039E9F8[self->index].primary >= 0) == 1)
         FKDrawText(self,&self->primary,0xE0,0x20,0x20);

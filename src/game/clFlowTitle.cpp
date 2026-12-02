@@ -118,13 +118,13 @@ clFlowTitle::~clFlowTitle() {
     lbl_806D1193 = 0;
 }
 
-extern "C" int fn_801B76C8(void *self);
+extern "C" int clFlowTitle_PollEntry(void *self);
 
 int clFlowTitle::Update() {
     if (child != 0) {
         child->v8();
     }
-    return fn_801B76C8(this);
+    return clFlowTitle_PollEntry(this);
 }
 
 void clFlowTitle::Draw() {

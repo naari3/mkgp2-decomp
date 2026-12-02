@@ -2981,7 +2981,7 @@
     "__ct__11ChoicePanelFiii": "fn_80161914",
     "__dt__11ChoicePanelFv": "fn_80161F28",
     "__ct__9MsgWindowFv": "fn_801DA06C",
-    "__dt__9MsgWindowFv": "fn_801D9F88",
+    "__dt__9MsgWindowFv": "FlowPanel_Destroy",
     "__ct__10CreditViewFi": "fn_8024E2A4",
     "__dt__10CreditViewFv": "fn_8024E244",
     "__ct__5FaderFv": "fn_802325FC",
@@ -3240,19 +3240,19 @@
   "src/game/fn_801F9CA8.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/fn_801D8AB4.cpp": {
-    "__ct__13KartInfoPanelFi": "fn_801D8AB4",
+  "src/game/KartInfoPanel.cpp": {
+    "__ct__13KartInfoPanelFi": "KartInfoPanel_Construct",
     "__dt__9SpritePtrFv": "dtor_8015E8AC",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__6SpriteFiii": "Sprite_InitWithAnim"
   },
-  "src/game/fn_801D919C.cpp": {
+  "src/game/FlowPanel_Close.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__6SpriteFiii": "Sprite_InitWithAnim"
   },
-  "src/game/fn_801D9A2C.cpp": {
+  "src/game/FlowPanel_Draw.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960"
   },
@@ -7372,7 +7372,7 @@
     "__dt__8FlowTaskFv": "__dt__17clMnTaskInterfaceFv",
     "__dt__13CardPrintFlowFv": "fn_8024BCDC",
     "__vt__13CardPrintFlow": "lbl_804EEE98",
-    "__dt__9PrintKartFv": "fn_801D9F88",
+    "__dt__9PrintKartFv": "FlowPanel_Destroy",
     "__dt__10FlowFaderIFv": "__dt__12clIntCounterFv",
     "__vt__10FlowFaderI": "__vt__12clIntCounter",
     "@69": "@etb_8001E204",
@@ -7420,7 +7420,7 @@
     "__RTTI__8clRsCard": "data_804EEE60_data_806D0938",
     "__RTTI__16clSceneInterface": "data_804EEE60_data_806D0930",
     "__ct__9PrintKartFv": "fn_801DA06C",
-    "__dt__9PrintKartFv": "fn_801D9F88",
+    "__dt__9PrintKartFv": "FlowPanel_Destroy",
     "__dt__15PrintKartHolderFv": "dtor_801C1DBC",
     "Draw__8clRsCardFv": "fn_80249E0C",
     "Update__8clRsCardFv": "fn_80249E78",
@@ -10193,7 +10193,7 @@
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__13GpTextPayloadFi": "fn_801D8AB4",
+    "__ct__13GpTextPayloadFi": "KartInfoPanel_Construct",
     "__ct__12CourseSpriteFiii": "Sprite_InitWithAnim",
     "@563": "sdata_806CFE08_data_8049B160",
     "@1011": "sdata_806CFE08_data_8049B180",
@@ -10253,11 +10253,11 @@
     "@236": "@etb_80015734",
     "@237": "@eti_80028340"
   },
-  "src/game/fn_801D878C.cpp": {
+  "src/game/KartInfoPanel_Draw.cpp": {
     "__ct__11TextManagerFv": "TexMgr_Init",
     "__dt__11TextManagerFv": "dtor_800869D0"
   },
-  "src/game/fn_801D92D0.cpp": {
+  "src/game/FlowPanel_Open.cpp": {
     "__ct__13FKPanelSpriteFiii": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
@@ -11896,7 +11896,7 @@
     "Sprite_SetAnimParam_p15": "Sprite_SetAnimParam",
     "lbl_80679280_p17": "lbl_80679280",
     "lbl_8067928C_p17": "lbl_8067928C",
-    "fn_801DAEC0_p17": "fn_801DAEC0",
+    "PcbLink_GetInstance_p17": "PcbLink_GetInstance",
     "__ct__17MenuKartScene_p15Fv": "clFlowKart_Init",
     "__ct__28MenuUnknown8020E0E0Scene_p15Fv": "__ct__13clFlowEntryBTFv",
     "__ct__19CourseClassTask_p17Fv": "clFlowClass_Init",
@@ -13910,12 +13910,12 @@
     "InputMgr_GetPlayer__6view10FPvi": "InputMgr_GetPlayer",
     "clMnLabelManager_Free__6view10Fv": "clMnLabelManager_Free",
     "clMnLabelManager_Update__6view10Fv": "clMnLabelManager_Update",
-    "fn_801DAEC0__6view10Fv": "fn_801DAEC0",
-    "fn_801DABFC__6view10FPv": "fn_801DABFC",
+    "PcbLink_GetInstance__6view10Fv": "PcbLink_GetInstance",
+    "StatusOutput_Update__6view10FPv": "StatusOutput_Update",
     "clCSSceneAttract_DebugPrint__6view10Fv": "clCSSceneAttract_DebugPrint",
     "fn_80181144__6view10Fv": "fn_80181144",
     "lbl_806D15FC__6view11": "lbl_806D15FC",
-    "fn_801DAE54__6view11Fv": "fn_801DAE54",
+    "PcbLink_Destroy__6view11Fv": "PcbLink_Destroy",
     "fn_8018137C__6view11Fv": "fn_8018137C",
     "fn_8018013C__6view11Fv": "fn_8018013C",
     "lbl_80376220__11create_view": "lbl_80376220",
@@ -13932,7 +13932,7 @@
     "fn_8017F538__11create_viewFv": "fn_8017F538",
     "fn_801805AC__11create_viewFP4MenuPv": "fn_801805AC",
     "fn_801804CC__11create_viewFP4MenuPCc": "fn_801804CC",
-    "fn_801DAEC0__11create_viewFv": "fn_801DAEC0",
+    "PcbLink_GetInstance__11create_viewFv": "PcbLink_GetInstance",
     "__ct__Q25view57Scene3DFPCc": "Scene3D_Init",
     "__ct__Q25view510clNormal3DFPCci": "clNormal3D_Construct",
     "__dt__Q25view510clNormal3DFv": "Object_DtorWithGXSync",

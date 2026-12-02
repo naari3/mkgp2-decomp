@@ -45,7 +45,7 @@ void Sprite_SetAnimTime(void *, float); void Sprite_AdvanceAnim(void *, float);
 void *GetInputManager(); EntryPad *InputMgr_GetPlayer(void *, int);
 void fn_80161F28(EntryCard *, int); void ChoicePanel_Choose(EntryCard *, int, int);
 void ChoicePanel_Close(EntryCard *); void SetRumbleMode(int, int, int);
-void ChoicePanel_Update(EntryCard *, int, int); int fn_801BA1A4(clFlowEntry *);
+void ChoicePanel_Update(EntryCard *, int, int); int clFlowEntry_Poll(clFlowEntry *);
 void SetSyncTarget(int); unsigned char PCBComm_ConfirmHostLobby(); void SetTimerModeEnabled(int);
 extern InputState *g_pInputState;
 #include "game/types/BackupData.h"
@@ -159,7 +159,7 @@ int clFlowEntry::Update() {
                 this->cardDone = 0;
             }
         }
-        if (!this->done && this->next == -1) fn_801BA1A4(this);
+        if (!this->done && this->next == -1) clFlowEntry_Poll(this);
     } else {
         if (this->card) {
             if (this->card->stage == 6) return this->next;

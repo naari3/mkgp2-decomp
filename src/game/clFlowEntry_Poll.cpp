@@ -51,7 +51,7 @@ void SetRumbleMode(int a, int b, int c);
 void SetPcbScratchFlag_806d11a4(void);
 }
 
-extern "C" int fn_801BA1A4(EntryScene *self) {
+extern "C" int clFlowEntry_Poll(EntryScene *self) {
     InputPlayer *pad;
     int peers;
 

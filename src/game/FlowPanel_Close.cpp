@@ -26,7 +26,7 @@ void fn_801FE1D0(void);
 extern const char lbl_806DA1AC[4];
 }
 
-extern "C" void fn_801D919C(FlowPanel *self) {
+extern "C" void FlowPanel_Close(FlowPanel *self) {
     int i;
 
     if (self->state == 0 || self->state == 3) {

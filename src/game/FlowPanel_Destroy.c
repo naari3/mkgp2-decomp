@@ -15,7 +15,7 @@ typedef struct Obj801D9F88 {
     void *bufB[3];
 } Obj801D9F88;
 
-void *fn_801D9F88(Obj801D9F88 *self, short flag) {
+void *FlowPanel_Destroy(Obj801D9F88 *self, short flag) {
     int i;
 
     if (self != 0) {

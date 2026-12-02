@@ -44,7 +44,7 @@ void fn_801D898C(void *, int, int);
 void FKDrawView_SetLayerAndSprite(void *, int);
 void FKDrawView_SetLayer(void *, int);
 void FKDrawView_SetAlpha(void *, float);
-void fn_801D878C(void *);
+void KartInfoPanel_Draw(void *);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
 void fn_8011FAB8(void);
 int VSMode_SeedRandomItemSequence(int, int, int);
@@ -61,7 +61,7 @@ void RaceSlot_SetItemSlotByte(int, int, unsigned char);
 
 inline void nsFlowGpPlease::clItemInfoNode::Draw() {
     FKDrawView_SetAlpha(holder.p, tween[0].v);
-    fn_801D878C(holder.p);
+    KartInfoPanel_Draw(holder.p);
 }
 
 typedef std::list<nsMenuUtil::clMenuNode *> GpNodeList;

@@ -18,7 +18,7 @@ Menu *fn_801816AC(const char *);
 void fn_801805AC(Menu *, void *);
 void fn_801804CC(Menu *, const char *);
 void fn_8017F538();
-ConsoleDisplay *fn_801DAEC0();
+ConsoleDisplay *PcbLink_GetInstance();
 }
 struct ConsoleInputData {
     void *vt;
@@ -59,7 +59,7 @@ struct MiyazakiMode : DemoRoot {
             in->held=0;
             in->edge=0;
         }
-        fn_801DAEC0()->Enable();
+        PcbLink_GetInstance()->Enable();
     }
 };
 

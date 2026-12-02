@@ -397,7 +397,7 @@ void clEzNamCam2::Update() {
     NamCamSyncState *sync;
     switch (self->state) {
     case 0:
-        sync = fn_801DAEC0();
+        sync = PcbLink_GetInstance();
         sync->state = 1;
         self->fade->Step();
         if (self->fade->Done()) self->state = 1;
@@ -406,7 +406,7 @@ void clEzNamCam2::Update() {
         NamCam_TickCountdown(self);
         break;
     case 2:
-        sync = fn_801DAEC0();
+        sync = PcbLink_GetInstance();
         sync->state = 4;
         self->fade->Step();
         if (self->fade->Done()) {
@@ -416,7 +416,7 @@ void clEzNamCam2::Update() {
         }
         break;
     case 3:
-        sync = fn_801DAEC0();
+        sync = PcbLink_GetInstance();
         sync->state = 0;
         if (self->timer > 0) --self->timer;
         if (input->Pressed(0x2500) || self->timer <= 0) {

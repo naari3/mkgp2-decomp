@@ -10,15 +10,15 @@ void CoinCounter::Draw() {
         idx = lbl_80598A60.coin ? 1 : 0;
         if (isJapanese() == 0) {
             sprintf(buf, lbl_806D0970[idx], credits);
-            fn_801D8DF8(window, buf, 1);
-            fn_801D8DF8(window, base + 0x984, 2);
+            FlowPanel_SetText(window, buf, 1);
+            FlowPanel_SetText(window, base + 0x984, 2);
         } else {
             sprintf(buf, base + 0x998, credits);
-            fn_801D8DF8(window, base + 0x768, 1);
-            fn_801D8DF8(window, buf, 2);
+            FlowPanel_SetText(window, base + 0x768, 1);
+            FlowPanel_SetText(window, buf, 2);
         }
         if (credits <= 0 || window->state == 0) {
-            fn_801D919C(window);
+            FlowPanel_Close(window);
             done = 1;
         }
     }

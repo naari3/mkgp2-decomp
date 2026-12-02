@@ -23,14 +23,14 @@ void clRsCardT1::CheckErrors() {
     case 0:
     case 1:
         if (this->kart.p->layout != 5) {
-            fn_801D919C(this->kart.p);
+            FlowPanel_Close(this->kart.p);
             clFlowKart_SetupTextLayout(this->kart.p, 5);
         }
         break;
     case 2:
     case 3:
         if (this->kart.p->layout != 2) {
-            fn_801D919C(this->kart.p);
+            FlowPanel_Close(this->kart.p);
             clFlowKart_SetupTextLayout(this->kart.p, 2);
         }
         break;

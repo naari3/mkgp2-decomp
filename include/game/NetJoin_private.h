@@ -125,7 +125,7 @@ extern const float lbl_806DB3B0;
 extern const float lbl_806DB3B4;
 extern const float lbl_806DB3B8;
 extern const float lbl_806DB3C8;
-PcbMode *fn_801DAEC0(void);
+PcbMode *PcbLink_GetInstance(void);
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
 float PcbSyncTable_LookupValueByState(int state);
@@ -135,11 +135,11 @@ void PlayStats_IncSinglePlayJoin(void);
 int CountFlagged__21clCSPartsContPlayerBTFv(SyncWaiter *w);
 void Close__21clCSPartsContPlayerBTFv(SyncWaiter *w);
 void SetLayer__21clCSPartsContPlayerBTFi(SyncWaiter *w, int a);
-void fn_801D9A2C(FlowPanel *p);
+void FlowPanel_Draw(FlowPanel *p);
 void fn_801D9B70(FlowPanel *p, int pressed);
-void fn_801D9F88(FlowPanel *p, short flag);
-void fn_801D919C(FlowPanel *p);
-void fn_801D8E28(FlowPanel *p, float x, float y);
+void FlowPanel_Destroy(FlowPanel *p, short flag);
+void FlowPanel_Close(FlowPanel *p);
+void FlowPanel_SetPos(FlowPanel *p, float x, float y);
 void FlowPanel_SetLayer(FlowPanel *p, int v);
 void clFlowKart_SetupTextLayout(FlowPanel *p, int layout);
 void *fn_801F8E58(void);
@@ -209,12 +209,12 @@ static inline RankLog *GetRankLog() {
 }
 
 static inline void SetPcbMode(int mode) {
-    PcbMode *m = fn_801DAEC0();
+    PcbMode *m = PcbLink_GetInstance();
     m->mode = mode;
 }
 
 static inline void SetPcbSub(int sub) {
-    PcbMode *m = fn_801DAEC0();
+    PcbMode *m = PcbLink_GetInstance();
     m->sub = sub;
 }
 

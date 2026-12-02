@@ -137,7 +137,7 @@ void fn_8024E244(CoinCounter *p, int flag);
 void fn_8024E094(CoinCounter *p);
 void fn_8024E05C(CoinCounter *p);
 void fn_8024E1DC(CoinCounter *p);
-PcbMode *fn_801DAEC0(void);
+PcbMode *PcbLink_GetInstance(void);
 void fn_801D1684(Panel *p);
 void SpriteHandle_DrawOnce(ResCtrl *r, int mode);
 void SetLocalPcbRole(int role);
@@ -160,7 +160,7 @@ static inline RankLog *GetRankLog() {
 }
 
 static inline void SetPcbMode(int mode) {
-    PcbMode *m = fn_801DAEC0();
+    PcbMode *m = PcbLink_GetInstance();
     m->mode = mode;
 }
 

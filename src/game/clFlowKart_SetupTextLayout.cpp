@@ -581,14 +581,14 @@ extern KartEntry *clFlowKart_SetupTextLayout_data_806CFED0[2];
 extern Vec2 lbl_8039FC60[];
 extern const float lbl_806DA1C8;
 int isJapanese(void);
-unsigned char fn_801D92D0(FlowKartView *self, KartEntry *e);
+unsigned char FlowPanel_Open(FlowKartView *self, KartEntry *e);
 void fn_801F93EC(TextManager *tm, float x, float y);
 void fn_801F93D0(TextManager *tm, float x, float y);
 }
 
 extern "C" void clFlowKart_SetupTextLayout(FlowKartView *self, int kind)
 {
-    if (fn_801D92D0(self, &clFlowKart_SetupTextLayout_data_806CFED0[isJapanese()][kind]) == 1) {
+    if (FlowPanel_Open(self, &clFlowKart_SetupTextLayout_data_806CFED0[isJapanese()][kind]) == 1) {
         self->kind = kind;
     } else {
         self->otherKind = kind;

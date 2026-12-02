@@ -1,7 +1,7 @@
 #include "game/FlowScene.h"
 #include "game/types/clRsCardT1.h"
 extern "C" {
-void fn_801D919C(PrintKart *);
+void FlowPanel_Close(PrintKart *);
 void clFlowKart_SetupTextLayout(PrintKart *, int);
 void fn_801D9B70(PrintKart *, int);
 unsigned char fn_8020F278();

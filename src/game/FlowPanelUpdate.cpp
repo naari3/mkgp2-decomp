@@ -9,7 +9,7 @@ void Sprite_SetupAnim(PanelSprite *, int, int, int);
 void Sprite_SetAnimTime(PanelSprite *, float);
 unsigned char Sprite_AdvanceAnim(PanelSprite *, float);
 void fn_801FE1D0();
-void fn_801D92D0(FlowPanel *, int *);
+void FlowPanel_Open(FlowPanel *, int *);
 }
 static inline void ClosePanel(FlowPanel *self) {
     if (self->state != 0 && self->state != 3) {
@@ -77,7 +77,7 @@ extern "C" void fn_801D9B70(FlowPanel *self, unsigned char pressed) {
             self->timer = 0;
             fn_801A0500(self->labelA);
             if (self->queued == 1) {
-                fn_801D92D0(self, &self->field24);
+                FlowPanel_Open(self, &self->field24);
                 self->layout = self->nextLayout;
                 self->nextLayout = -1;
                 self->queued = 0;

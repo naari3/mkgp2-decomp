@@ -16,7 +16,7 @@ inline CoinCounter::CoinCounter(int s) : slot(s), timer(0), done(1), window(0) {
 
 inline CoinCounter::~CoinCounter() {
     if (window) {
-        fn_801D9F88(window, 1);
+        FlowPanel_Destroy(window, 1);
     }
 }
 
@@ -31,7 +31,7 @@ inline void CoinCounter::Show() {
     param.e = lbl_806DC020;
     param.f = 0;
     param.g = 0;
-    fn_801D92D0(window, &param);
+    FlowPanel_Open(window, &param);
 }
 
 void clRsContinueTask::Confirm() {
@@ -213,7 +213,7 @@ clRsContinueTask::clRsContinueTask(int id)
 }
 
 void CoinCounter::Update() {
-    fn_801D9A2C(window);
+    FlowPanel_Draw(window);
     if (done == 1) {
         return;
     }

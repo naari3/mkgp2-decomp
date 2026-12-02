@@ -233,7 +233,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   static const, cursor through memory, nested inlines) all fold the `+ 0`;
   `__offsetof` / `__builtin_offsetof` do not exist in GC/1.3.2. acAccept has
   the same shape with `+ 0` and `+ 4`, so it is one mechanism for both.
-- FKPosition "Y word before X" (fn_801D8E28, fn_801D92D0): only the two text
+- FKPosition "Y word before X" (FlowPanel_SetPos, FlowPanel_Open): only the two text
   calls copy Y first, the third (FKOffset) copies X first; constructor,
   member-order and operator+ variants of the text position all copy X first.
 - Scene_801636B4 demo table reloads: a non-const cast, a function-local
@@ -677,7 +677,7 @@ Tried without result this round:
   differently); indexing `n->X[i]` / `handles[i]` / `sizes[i]` is 44.
 - csSceneCoinMilage Layout `(f = ...)` in the cast: the plain two lines,
   a `(float)` cast, `f = 1 - f` in two steps, a separate declaration: 16.
-- fn_801D8E28 / fn_801D92D0 volatile Y: `icon->y = position.y`, a
+- FlowPanel_SetPos / FlowPanel_Open volatile Y: `icon->y = position.y`, a
   `const FKPosition &` parameter, the member SetPosition: 46 lines (float
   register numbering).
 - Pragma sweep (deleting the pragma only): fn_8019C6B4 inline_max_size,
@@ -728,7 +728,7 @@ Tried without result this round:
   table is defined in the unit already).
 - Lane 3's non-const pointer finding (6e6bb5254) tried on the 2.x units of
   this half: fn_8019ADF4 ApplyHorizontalForce with a `Vec3 *` or
-  `const Vec3 *` normal and no volatile: 38 to 230 lines; fn_801D92D0
+  `const Vec3 *` normal and no volatile: 38 to 230 lines; FlowPanel_Open
   ShowPanelIcon as FKShowIcon, with a `const FKPosition &`, or a pointer: 8+.
 - tools/extab_order.json, the rule (2026-12-02): extabindex is always
   address order (reorder_extab derives it). extab is generation order; it
@@ -1226,7 +1226,7 @@ Tried without result this round:
   not have to appear anywhere else; clFlowRoulette's `(&sprite)[i]` loop is
   the same thing and can become an array the same way.
 - Sixth round (n3 thread B, 12-02), not landed:
-  fn_801D8E28 / fn_801D92D0 `FKTextPosition` (Y word copied before X). What
+  FlowPanel_SetPos / FlowPanel_Open `FKTextPosition` (Y word copied before X). What
   the target shows: the temporary (0x58) and the by-value copy (0xb0) are
   both 8-byte objects (StackFrame.c `assign_locals_to_memory` places locals
   by size class, so 4-byte objects would sit in another region), the copy is

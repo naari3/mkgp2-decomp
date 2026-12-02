@@ -22,7 +22,7 @@ struct Menuranking_displayScene : MenuChildView { char state[0x3c - 4]; Menurank
 
 extern "C" {
 void CGameCoin_ProcessInput(InputState *);
-void fn_801A1280(); void fn_8020F290(); void fn_801DAEC0(); void fn_801DABFC();
+void fn_801A1280(); void fn_8020F290(); void PcbLink_GetInstance(); void StatusOutput_Update();
 void GXDrawDone(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void Sprite_SetupAnim(Sprite *, int, int, int);
 void Sprite_SetAnimParam(Sprite *, int, short);

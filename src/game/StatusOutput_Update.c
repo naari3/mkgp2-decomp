@@ -11,7 +11,7 @@ extern "C" const unsigned char lbl_806DA260, lbl_806DA261;
 extern "C" void *StrPcb_GetInstance(void);
 extern "C" void StrPcb_SetStatusBits(void *, int, int);
 extern "C" void StrPcb_ClearStatusBits(void *, int);
-extern "C" void fn_801DABFC(StatusOutput *self) {
+extern "C" void StatusOutput_Update(StatusOutput *self) {
     unsigned int on, off;
     int frame;
     if (self->enabled) {

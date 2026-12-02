@@ -8,13 +8,13 @@ struct BuyMode { int pad[2]; int light; };
 extern "C" {
 extern const float lbl_806DA7F0, lbl_806DA7F4, lbl_806DA7F8, lbl_806DA7FC;
 extern const int lbl_806DA848;
-BuyMode *fn_801DAEC0();
+BuyMode *PcbLink_GetInstance();
 PanelText *fn_80146000(void *, int);
 
 void ChoicePanel_Choose(void *, int, int); void ChoicePanel_Close(void *);
 unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSaveAlt(int);
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
-void fn_801D919C(void *); int MsgPopup_GetCurrent();
+void FlowPanel_Close(void *); int MsgPopup_GetCurrent();
 void fn_8023CFC8(void *); void fn_80232284(ItemMsgWnd *, float);
 void *fn_801F8E58(); void fn_801F8A34(void *, void *, int);
 void ChoicePanel_Update(void *, int, int); void fn_8024E094(void *);
@@ -41,7 +41,7 @@ static inline void StepSaveFade(clMnCardT01 *self, InputState *input) {
     FlowFaderI *f = (FlowFaderI *)self->fader.p;
     BuyFadeTick(f);
     if (input->held == 1 || ((FlowFaderI *)self->fader.p)->Done()) {
-        fn_801D919C(self->window.p);
+        FlowPanel_Close(self->window.p);
         self->subState = 3;
     }
 }
@@ -62,7 +62,7 @@ void ChoicePanel_Close(void *); void fn_80232284(ItemMsgWnd *, float);
 void fn_801FE27C(int); void fn_801FE390(); void fn_801FE348();
 void *ItemDisplay_GetOrCreate(); void fn_8020AAD4(void *);
 void fn_8023CFC8(void *); void card_save_trigger(int);
-void fn_801D919C(void *); unsigned char PlayerData_HasExtraItem(void *);
+void FlowPanel_Close(void *); unsigned char PlayerData_HasExtraItem(void *);
 void clFlowKart_SetupTextLayout(void *, int);
 }
 static inline unsigned char IsCreditOnly() {
@@ -125,7 +125,7 @@ clMnCardT01::~clMnCardT01() {
     CreditMgr_SetActiveSlot(0);
     fn_80218D90(0);
     {
-        BuyMode *mgr = fn_801DAEC0();
+        BuyMode *mgr = PcbLink_GetInstance();
         mgr->light = 0;
     }
 }
@@ -194,7 +194,7 @@ purchase:
     fn_8023CFC8(self->prompt.p); ChoicePanel_Close(self->detail); fn_801FE348();
     self->state = 6; self->subState = 1;
     card_save_trigger(0);
-    if (*(int *)self->window.p) fn_801D919C(self->window.p);
+    if (*(int *)self->window.p) FlowPanel_Close(self->window.p);
     if (PlayerData_HasExtraItem(&g_playerData) == 1) clFlowKart_SetupTextLayout(self->window.p, 1);
     else clFlowKart_SetupTextLayout(self->window.p, 0);
 }
@@ -215,8 +215,8 @@ void clMnCardT01::Update() {
     InputState *input = SINGLETON_INSTANCE(g_pInputState);
     if (input->held == 1) self->lightTimer = 10;
     if (self->lightTimer > 0) {
-        self->lightTimer--; BuyMode *m = fn_801DAEC0(); m->light = 4;
-    } else { BuyMode *m = fn_801DAEC0(); m->light = 1; }
+        self->lightTimer--; BuyMode *m = PcbLink_GetInstance(); m->light = 4;
+    } else { BuyMode *m = PcbLink_GetInstance(); m->light = 1; }
     switch (self->state) {
     case -1: break;
     case 0:
@@ -254,7 +254,7 @@ void clMnCardT01::Update() {
                     fn_8020A7CC(self->fader.p, 0, lbl_806DA848, (short)lbl_806DA848);
                     CreditMgr_TryConfirmPlay(2);
                     break;
-                case 6: case 7: fn_801D919C(self->window.p); self->state = -1; break;
+                case 6: case 7: FlowPanel_Close(self->window.p); self->state = -1; break;
                 }
             }
             break;
@@ -263,7 +263,7 @@ void clMnCardT01::Update() {
             break;
         }
         case 3:
-            if (MsgPopup_GetCurrent() == -1) { fn_801D919C(self->window.p); self->state = 7; }
+            if (MsgPopup_GetCurrent() == -1) { FlowPanel_Close(self->window.p); self->state = 7; }
             break;
         }
         break;
@@ -291,11 +291,11 @@ void clMnCardT01::Update() {
     fn_8023CDA8(self->prompt.p);
 }
 
-extern "C" { void ChoicePanel_Draw(void *); void fn_8024E05C(void *); void fn_801D9A2C(void *); void fn_8023CD54(void *); }
+extern "C" { void ChoicePanel_Draw(void *); void fn_8024E05C(void *); void FlowPanel_Draw(void *); void fn_8023CD54(void *); }
 void clMnCardT01::Draw() {
     if (detail) ChoicePanel_Draw(detail);
     if (counter) fn_8024E05C(counter);
-    fn_801D9A2C(window.p);
+    FlowPanel_Draw(window.p);
     fn_8023CD54(prompt.p);
 }
 

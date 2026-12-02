@@ -40,7 +40,7 @@ extern "C" {
 extern const int lbl_806DA860;
 extern int lbl_803BFF40[], lbl_806D00D0, lbl_806D00D8, lbl_806D00E0, lbl_806D00F0, lbl_806D00F8, lbl_806D0100;
 void *GetInputManager(); CardInput *InputMgr_GetPlayer(void *,int);
-CardMode *fn_801DAEC0(); void MsgPopup_Close();
+CardMode *PcbLink_GetInstance(); void MsgPopup_Close();
 void fn_8020A7CC(void *,int,int,int);
 void clMnTimeSprTask_SetTimer(void *,int); void clMnLabel_Select(int);
 void fn_802043B8(void *,int); void clMnPedalSprTask_Close(void *); void clMnHandleTask_Close(void *); int MsgPopup_GetCurrent();
@@ -160,8 +160,8 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
     switch (self->state) {
     case 0: Start(); break;
     case 1:
-        if (input->Pressed(lbl_806DA860)) { CardMode *m = fn_801DAEC0(); m->light = 0; }
-        else { CardMode *m = fn_801DAEC0(); m->light = 1; }
+        if (input->Pressed(lbl_806DA860)) { CardMode *m = PcbLink_GetInstance(); m->light = 0; }
+        else { CardMode *m = PcbLink_GetInstance(); m->light = 1; }
         self->fade.p->Step();
         if (input->Pressed(lbl_806DA860) || self->fade.p->b >= self->fade.p->a) {
             MsgPopup_Close(); self->state = 8;

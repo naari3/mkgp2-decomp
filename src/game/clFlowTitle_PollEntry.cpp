@@ -31,7 +31,7 @@ struct EntryWait {
     int next;
 };
 
-extern "C" int fn_801B76C8(EntryWait *self) {
+extern "C" int clFlowTitle_PollEntry(EntryWait *self) {
     unsigned char ready;
     InputPlayer *player;
     unsigned char confirmed;

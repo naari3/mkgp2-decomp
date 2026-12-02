@@ -22,7 +22,7 @@ void SpriteHandle_Destroy(int);
 void Sprite_Destroy(void *, int);
 void PlayDecideSE();
 void FlowTimer_Set(float);
-int fn_801C1F88(ClassExit *self) {
+int clFlowClass_TickConfirm(ClassExit *self) {
     AnimIds selected = lbl_8039AA08;
     AnimIds normal = lbl_8039AA14;
     if (self->next != -1) return self->next;

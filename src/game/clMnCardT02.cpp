@@ -10,7 +10,7 @@ extern "C" {
 extern const int lbl_806DA860;
 void *GetInputManager();
 CardInput *InputMgr_GetPlayer(void *, int);
-CardMode *fn_801DAEC0();
+CardMode *PcbLink_GetInstance();
 void MsgPopup_Close();
 void fn_8020A7CC(FlowFaderI *, int, int, int);
 int MsgPopup_GetCurrent();
@@ -253,9 +253,9 @@ void clMnCardT02::Update() {
         if (input->Pressed(lbl_806DA860)) this->lightTimer = 10;
         if (this->lightTimer > 0) {
             --this->lightTimer;
-            { CardMode *mode = fn_801DAEC0(); mode->light = 4; }
+            { CardMode *mode = PcbLink_GetInstance(); mode->light = 4; }
         } else {
-            { CardMode *mode = fn_801DAEC0(); mode->light = 1; }
+            { CardMode *mode = PcbLink_GetInstance(); mode->light = 1; }
         }
     }
     switch (state) {
@@ -282,8 +282,8 @@ void clMnCardT02::Update() {
         this->state = 1;
         break;
     case 1:
-        if (input->Pressed(lbl_806DA860)) { CardMode *mode = fn_801DAEC0(); mode->light = 0; }
-        else { CardMode *mode = fn_801DAEC0(); mode->light = 1; }
+        if (input->Pressed(lbl_806DA860)) { CardMode *mode = PcbLink_GetInstance(); mode->light = 0; }
+        else { CardMode *mode = PcbLink_GetInstance(); mode->light = 1; }
         this->fader.p->Step();
         if (this->fader.p->b >= this->fader.p->a || input->Pressed(lbl_806DA860)) {
             if (Sci2Card_GetReceiptTestFlag()) {
@@ -298,8 +298,8 @@ void clMnCardT02::Update() {
         }
         break;
     case 2:
-        if (input->Pressed(lbl_806DA860)) { CardMode *mode = fn_801DAEC0(); mode->light = 0; }
-        else { CardMode *mode = fn_801DAEC0(); mode->light = 1; }
+        if (input->Pressed(lbl_806DA860)) { CardMode *mode = PcbLink_GetInstance(); mode->light = 0; }
+        else { CardMode *mode = PcbLink_GetInstance(); mode->light = 1; }
         this->fader.p->Step();
         if (this->waitTimer != 0) --this->waitTimer;
         else if (this->fader.p->b >= this->fader.p->a || input->Pressed(lbl_806DA860)) {
@@ -357,7 +357,7 @@ void clMnCardT02::Update() {
         }
         break;
     case 8:
-        { CardMode *mode = fn_801DAEC0(); mode->light = 0; }
+        { CardMode *mode = PcbLink_GetInstance(); mode->light = 0; }
         Eject();
         break;
     case 9:

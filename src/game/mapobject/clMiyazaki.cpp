@@ -41,7 +41,7 @@ Menu *fn_801816AC(const char *);
 void fn_801805AC(Menu *, void *);
 void fn_801804CC(Menu *, const char *);
 void fn_8017F538();
-ConsoleDisplay *fn_801DAEC0();
+ConsoleDisplay *PcbLink_GetInstance();
 }
 struct ConsoleInputData {
     void *vt;
@@ -86,13 +86,13 @@ clMiyazaki::clMiyazaki(const char *s) {
             in->held=0;
             in->edge=0;
         }
-        create_view::fn_801DAEC0()->Enable();
+        create_view::PcbLink_GetInstance()->Enable();
     }
 
 namespace view11 {
 extern "C++" {
 extern char __vt__10clMiyazaki[];
-void fn_801DAE54(void);
+void PcbLink_Destroy(void);
 void fn_8018137C(void);
 void fn_8018013C(void);
 
@@ -115,7 +115,7 @@ extern VRel *lbl_806D15FC;
 }
 clMiyazaki::~clMiyazaki() {
     using namespace view11;
-    view11::fn_801DAE54();
+    view11::PcbLink_Destroy();
     if (view11::lbl_806D15FC != 0) {
         view11::lbl_806D15FC->Release();
         view11::lbl_806D15FC = 0;
@@ -139,8 +139,8 @@ extern int lbl_806D15F8;
 extern unsigned char lbl_806CFBA1;
 void clMnLabelManager_Free();
 void clMnLabelManager_Update();
-void *fn_801DAEC0();
-void fn_801DABFC(void *);
+void *PcbLink_GetInstance();
+void StatusOutput_Update(void *);
 void clCSSceneAttract_DebugPrint();
 void fn_80181144();
 }
@@ -166,7 +166,7 @@ int clMiyazaki::Update() {
         } else {
             view10::clMnLabelManager_Update();
             view10::lbl_806D15FC->Update();
-            view10::fn_801DABFC(view10::fn_801DAEC0());
+            view10::StatusOutput_Update(view10::PcbLink_GetInstance());
         }
         view10::clCSSceneAttract_DebugPrint();
     } else {

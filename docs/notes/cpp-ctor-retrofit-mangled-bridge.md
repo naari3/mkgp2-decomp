@@ -493,7 +493,7 @@ c8_s39: clFlowClass_Update native reconstruction reached 99.81191% with exact 88
 ## c8_s38_20261105
 Source: Codex worker c8_s38_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 1492 B.
 
-c8_s38: clFlowEntry_Update 801BA380 matches native 804B text + 24B DELETEPOINTER EH + 12B index. For inline boolean equality predicates, explicit int finished=(unsigned char)card->Done() and int held=(unsigned char)(input->held==1) produce target cntlzw/extrwi materialization; direct if(Done()) folds to cmpwi, whereas Done()==1 adds a comparison. Preserve the nested else-return structure for its branch-over-branch. fn_801C1F88 688B and all EH/index match using mutable extern aggregate animation tables and one captured input pointer for clearing fields. Full DOL SHA-1 and actual ELF addresses verified.
+c8_s38: clFlowEntry_Update 801BA380 matches native 804B text + 24B DELETEPOINTER EH + 12B index. For inline boolean equality predicates, explicit int finished=(unsigned char)card->Done() and int held=(unsigned char)(input->held==1) produce target cntlzw/extrwi materialization; direct if(Done()) folds to cmpwi, whereas Done()==1 adds a comparison. Preserve the nested else-return structure for its branch-over-branch. clFlowClass_TickConfirm 688B and all EH/index match using mutable extern aggregate animation tables and one captured input pointer for clearing fields. Full DOL SHA-1 and actual ELF addresses verified.
 
 ## c8_s42_20261105
 Source: Codex worker c8_s42_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 3 fn / 2180 B.
@@ -903,7 +903,7 @@ c15_u66 CardSetupFlowInitial fn_8024AD8C singleton: explicit int duration=lbl_80
 ## c16_u3_20261106
 Source: Codex worker c16_u3_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c16_u3 fn_801D8E28: direct native baseline89.443924 ->90.09813 by computing y before x in TU-local offset helper for first two text placements of each mode branch. Same856B and owned EH100; icon FP homes unchanged. Scalar staging returns baseline, canonical vector operator+ regresses39.182243, local position constructor/setter89.2757. Residual streaming aggregate copies via r0 and volatile FP coloring; singleton remains NonMatching. Full fallback-linked DOL SHA1OK, zero native gain.
+c16_u3 FlowPanel_SetPos: direct native baseline89.443924 ->90.09813 by computing y before x in TU-local offset helper for first two text placements of each mode branch. Same856B and owned EH100; icon FP homes unchanged. Scalar staging returns baseline, canonical vector operator+ regresses39.182243, local position constructor/setter89.2757. Residual streaming aggregate copies via r0 and volatile FP coloring; singleton remains NonMatching. Full fallback-linked DOL SHA1OK, zero native gain.
 
 ## c16_u9_20261106
 Source: Codex worker c16_u9_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1328,7 +1328,7 @@ c18_u132 RaceScene_Init 800A1D80: 99.97931 ->100% by correcting TU-local ItemSel
 ## c18_u91_20261107
 Source: Codex worker c18_u91_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 464 B.
 
-c18_u91: fn_801D878C c13 retry unlocks96.85345->100%. Secondary white-alpha packing uses accepted presentation-family __rlwimi(0xFFFFFF00U,(int)(lbl_806DA190*self->alpha),0,24,31), matching FlowPanelUpdate/c18_u41 precedent. Explicit loop-local white block restores464B but swaps TextManager stack slots and changes loop GPR/FPR homes (99.034485). TU-local FKDrawWhiteText with original y/x/text/local order restores every instruction and both EH cleanup slots/PC ranges. Full source-linked DOL SHA1 exact; ELF symbol801D878C/464 and text464/extab40/index12 byte-exact. Object EH90.909096/index66.66667 due discarded weak dtor copies. No new bridges/order/splits/data/shared headers; native gain1fn464B.
+c18_u91: KartInfoPanel_Draw c13 retry unlocks96.85345->100%. Secondary white-alpha packing uses accepted presentation-family __rlwimi(0xFFFFFF00U,(int)(lbl_806DA190*self->alpha),0,24,31), matching FlowPanelUpdate/c18_u41 precedent. Explicit loop-local white block restores464B but swaps TextManager stack slots and changes loop GPR/FPR homes (99.034485). TU-local FKDrawWhiteText with original y/x/text/local order restores every instruction and both EH cleanup slots/PC ranges. Full source-linked DOL SHA1 exact; ELF symbol801D878C/464 and text464/extab40/index12 byte-exact. Object EH90.909096/index66.66667 due discarded weak dtor copies. No new bridges/order/splits/data/shared headers; native gain1fn464B.
 
 ## c18_u133_20261107
 Source: Codex worker c18_u133_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 4 fn / 556 B.

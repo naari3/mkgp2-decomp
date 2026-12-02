@@ -10,7 +10,7 @@ static inline void SetPanelIconPosition(FKPositionIcon *icon, FKPosition positio
     icon->z = 1.0f;
 }
 
-extern "C" void fn_801D8E28(FKPositionPanel *self, float x, float y) {
+extern "C" void FlowPanel_SetPos(FKPositionPanel *self, float x, float y) {
     if (self->labelA) self->labelA->SetPosition(x,y);
     if (self->mode == 1) {
         FKPlaceText(self->texts[0],FKTextOffset(x,y,lbl_8039FC60[1]));

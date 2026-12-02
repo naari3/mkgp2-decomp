@@ -20,9 +20,9 @@ struct FlowPanel {
 };
 
 extern "C" {
-void fn_801D9A2C(FlowPanel *self);
+void FlowPanel_Draw(FlowPanel *self);
 void fn_801D9B70(FlowPanel *self, int pressed);
-void fn_801D9F88(FlowPanel *self, short flag);
+void FlowPanel_Destroy(FlowPanel *self, short flag);
 void clFlowKart_SetupTextLayout(FlowPanel *self, int layout);
 void SetLocalPcbRole(int role);
 extern InputState *g_pInputState;
@@ -77,7 +77,7 @@ void clCSSceneChangeSingle::Destroy() {
 
 clCSSceneChangeSingle::~clCSSceneChangeSingle() {
     if (panel) {
-        fn_801D9F88(panel, 1);
+        FlowPanel_Destroy(panel, 1);
         panel = 0;
     }
     if (GetInput()) {
@@ -118,6 +118,6 @@ void clCSSceneChangeSingle::Update() {
 
 void clCSSceneChangeSingle::Draw() {
     if (panel) {
-        fn_801D9A2C(panel);
+        FlowPanel_Draw(panel);
     }
 }

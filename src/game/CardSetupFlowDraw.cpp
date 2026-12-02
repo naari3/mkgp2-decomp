@@ -3,11 +3,11 @@
 struct SetupReceipt;
 
 #include "game/types/clRsCardT1.h"
-extern "C" void fn_801D9F88(PrintKart *, short);
+extern "C" void FlowPanel_Destroy(PrintKart *, short);
 struct PrintKartHolder {
     PrintKart *p;
     PrintKartHolder(PrintKart *q) : p(q) {}
-    ~PrintKartHolder() throw() { fn_801D9F88(p, 1); }
+    ~PrintKartHolder() throw() { FlowPanel_Destroy(p, 1); }
 };
 struct PrintSprite { ~PrintSprite(); };
 template <class T> struct PrintOwn {
@@ -103,7 +103,7 @@ void ItemDisplay_Start(void *, int);
 void fn_8020AAD4(void *);
 void fn_801BDB60(SetupName *);
 void fn_801BE170(SetupName *);
-void fn_801D9A2C(PrintKart *);
+void FlowPanel_Draw(PrintKart *);
 void HSD_StateInvalidate(int);
 void fn_8020F3F0();
 void fn_8020F38C(int);
@@ -112,7 +112,7 @@ void card_force_backup_now();
 void PreloadResource(int);
 }
 extern "C" {
-void fn_801D919C(PrintKart *);
+void FlowPanel_Close(PrintKart *);
 void clFlowKart_SetupTextLayout(PrintKart *, int);
 void fn_801D9B70(PrintKart *, int);
 unsigned char fn_8020F278();
@@ -148,7 +148,7 @@ void clRsCard::Draw() {
     if (!this->done) {
         if (this->state == 4) fn_801BDB60(this->name);
         this->list.p->Draw();
-        fn_801D9A2C(this->kart.p);
+        FlowPanel_Draw(this->kart.p);
         HSD_StateInvalidate(-1);
     }
 }
@@ -166,7 +166,7 @@ void clRsCard::Update() {
         case 2:
             this->fader.p->Step();
             if (this->fader.p->Done() || input->held == 1) {
-                fn_801D919C(this->kart.p);
+                FlowPanel_Close(this->kart.p);
                 this->state = 13;
             }
             break;
@@ -362,7 +362,7 @@ clRsCard::clRsCard() : list(new SceneListImpl), fader(new FlowFaderI),
 }
 
 void clRsCardT1::Draw() {
-    fn_801D9A2C(this->kart.p);
+    FlowPanel_Draw(this->kart.p);
 }
 
 extern "C" { extern const char lbl_803EFDE8[], lbl_803EFE0C[]; }
@@ -377,7 +377,7 @@ void clRsCardT1::Update() {
     case 7: CheckErrors(); break;
     case 8:
         if (card_rw_get_substate() == 5) {
-            fn_801D919C(this->kart.p);
+            FlowPanel_Close(this->kart.p);
             this->fader.p->Set(0, lbl_806D1AB0, (short)lbl_806D1AB0);
             this->phase = 9;
         }
@@ -385,7 +385,7 @@ void clRsCardT1::Update() {
     case 9:
         this->fader.p->Step();
         if (this->fader.p->Done()) {
-            fn_801D919C(this->kart.p);
+            FlowPanel_Close(this->kart.p);
             this->phase = 10;
         }
         break;
@@ -395,13 +395,13 @@ void clRsCardT1::Update() {
                 clFlowKart_SetupTextLayout(this->kart.p, 8);
                 this->fader.p->Set(0, lbl_806D1AB0, (short)lbl_806D1AB0);
                 this->phase = 11;
-            } else { fn_801D919C(this->kart.p); this->phase = 14; }
+            } else { FlowPanel_Close(this->kart.p); this->phase = 14; }
         }
         break;
     case 11:
         this->fader.p->Step();
         if (this->fader.p->Done() || input->held == 1) {
-            fn_801D919C(this->kart.p);
+            FlowPanel_Close(this->kart.p);
             this->phase = 14;
         }
         break;

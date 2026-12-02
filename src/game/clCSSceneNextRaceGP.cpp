@@ -30,12 +30,12 @@ extern const float lbl_806DB3D0;
 extern const float lbl_806DB3D4;
 extern const float lbl_806DB3D8;
 void fn_801D9B70(FlowPanel *self, int pressed);
-void fn_801D9F88(FlowPanel *self, short flag);
+void FlowPanel_Destroy(FlowPanel *self, short flag);
 void clFlowKart_SetupTextLayout(FlowPanel *self, int layout);
 void RankLog_OnRoundComplete(RankLog *log);
 void TitleStats_ResetRaceStagingState(RankLog *log);
 void PlayStats_IncSinglePlayJoin(void);
-void fn_801D9A2C(FlowPanel *panel);
+void FlowPanel_Draw(FlowPanel *panel);
 }
 
 static inline InputState *GetInput() {
@@ -60,7 +60,7 @@ struct clCSSceneNextRaceGP : clSceneInterface {
 };
 
 void clCSSceneNextRaceGP::Draw() {
-    fn_801D9A2C(panel);
+    FlowPanel_Draw(panel);
 }
 
 void clCSSceneNextRaceGP::Update() {
@@ -99,7 +99,7 @@ void clCSSceneNextRaceGP::Update() {
 
 clCSSceneNextRaceGP::~clCSSceneNextRaceGP() {
     if (panel) {
-        fn_801D9F88(panel, 1);
+        FlowPanel_Destroy(panel, 1);
         panel = 0;
     }
 }

@@ -7,7 +7,7 @@ static inline void ShowPanelIcon(ResCtrl *icon, FKPosition position) {
     icon->Show(position.x, y, lbl_806DA1C0);
 }
 
-extern "C" unsigned char fn_801D92D0(FKSetupPanel *self, const FKPanelEntry *entry) {
+extern "C" unsigned char FlowPanel_Open(FKSetupPanel *self, const FKPanelEntry *entry) {
     int i;
     if (self->state != 0) {
         memcpy(&self->pending,entry,0x1C);

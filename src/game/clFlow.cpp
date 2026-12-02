@@ -257,7 +257,7 @@ extern Sprite *lbl_806D1840, *lbl_806D1844;
 extern const float lbl_806D9890, lbl_806D98B8, lbl_806D98E0, lbl_806D9948, lbl_806D994C, lbl_806D9950;
 extern const float lbl_806D9954, lbl_806D9958, lbl_806D995C, lbl_806D991C;
 void fn_8002CFB8(int,int,int,int);
-void fn_801DAE54(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
+void PcbLink_Destroy(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void ProcessSystemTick(int); void PcbSlot_ResetScratchAreas(); void CommBroadcast_ClearTable(); void SyncSlot_Reset();
 void PreloadResource(int); int FlowTimer_Set(float);
 short *fn_801A0310(Sprite *, short);
@@ -265,7 +265,7 @@ void *StrPcb_GetInstance(); void StrPcb_ForceRun_Neutral(void *); void StrPcb_Re
 int CountPeersWithRole(int); void SetLocalPcbRole(int); void SetTimerModeEnabled(int);
 unsigned char PlayerData_IsCurrentCupStageCleared(void *);
 void FlowCoinDisplay_Show(int);
-char *fn_801DAEC0_p17();
+char *PcbLink_GetInstance_p17();
 }
 extern "C"void Sprite_CreateWithParams(Sprite *, int, int, float, float, float, float, float, float);
 inline Sprite::Sprite(int a, int b, float x, float y) {
@@ -297,7 +297,7 @@ clFlow::clFlow() {
 fn_8002CFB8(0,0,0,0);
 delete (VObject *)g_pInputState;
 g_pInputState=0;
-fn_801DAE54(); SpriteHandle_ResetAll(); clRom_PurgeAll(); ProcessSystemTick(0);
+PcbLink_Destroy(); SpriteHandle_ResetAll(); clRom_PurgeAll(); ProcessSystemTick(0);
 PcbSlot_ResetScratchAreas(); CommBroadcast_ClearTable(); SyncSlot_Reset();
 PreloadResource(0x186E); PreloadResource(0x186F); PreloadResource(0x1870); PreloadResource(0x1871);
 PreloadResource(0x1872); PreloadResource(0x1873); PreloadResource(0x1874); PreloadResource(0x1875);
@@ -350,8 +350,8 @@ CourseEnsureInput(); child=new CourseFrameTask;
 } else child=new CourseEntryTask;
 lbl_806D17F0=0; lbl_806D17F1=0; lbl_806D17F2=0;
 FlowCoinDisplay_Show(0);
-CourseSetFlag(fn_801DAEC0_p17());
-CourseSetFlag(fn_801DAEC0_p17()+0x12);
+CourseSetFlag(PcbLink_GetInstance_p17());
+CourseSetFlag(PcbLink_GetInstance_p17()+0x12);
 }
 #pragma cplusplus reset
 C_REGION_BEGIN
@@ -385,7 +385,7 @@ unsigned char clStream_IsPlaying(int arg);
 void clStream_stop(int arg);
 void clStream_StopAll(void);
 void FlowCoinDisplay_Show(int arg);
-void fn_801DAE54(void);
+void PcbLink_Destroy(void);
 void SpriteHandle_ResetAll(void);
 void clRom_PurgeAll(void);
 }
@@ -432,7 +432,7 @@ lbl_8067928C[j] = 0;
 }
 delete (VObject *)g_pInputState;
 g_pInputState = 0;
-fn_801DAE54();
+PcbLink_Destroy();
 SpriteHandle_ResetAll();
 clRom_PurgeAll();
 }
@@ -496,7 +496,7 @@ struct MenuTaPleaseScene : MenuChildView { char state[0x3c - 4]; MenuTaPleaseSce
 struct Menuranking_displayScene : MenuChildView { char state[0x3c - 4]; Menuranking_displayScene(); };
 extern "C"{
 void CGameCoin_ProcessInput(InputState *);
-void fn_801A1280(); void fn_8020F290(); void *fn_801DAEC0(); void fn_801DABFC(void *);
+void fn_801A1280(); void fn_8020F290(); void *PcbLink_GetInstance(); void StatusOutput_Update(void *);
 void GXDrawDone(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 void Sprite_SetAnimParam_p15(Sprite *, int, short);
@@ -522,7 +522,7 @@ if (self->finished) return 4;
 if (GetInput()) CGameCoin_ProcessInput(GetInput());
 fn_801A1280();
 fn_8020F290();
-fn_801DABFC(fn_801DAEC0());
+StatusOutput_Update(PcbLink_GetInstance());
 int next = -1;
 if (self->child) next = self->child->Update();
 if (next != -1) {
