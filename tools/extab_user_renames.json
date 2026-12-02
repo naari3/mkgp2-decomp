@@ -3602,6 +3602,7 @@
     "__dt__12PopupResCtrlFv": "dtor_80082960"
   },
   "src/game/DebrisArray.cpp": {
+    "__dt__15DebrisResponderFv": "clItemBoxResponder_DebrisArray_Dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__15DebrisResponderF9DebrisVec9DebrisVec": "clItemBoxResponder_SpawnDebris"
