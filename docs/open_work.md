@@ -211,6 +211,18 @@ the row pointer; an assignment `p = &table[i]` never does. amnet_nm3: direct sto
 paragraph). Scene_8015B70C: inline helpers taking the index or the entry tried,
 no change. No other pair of functions shares line-number strings.
 
+Third round (lane 2, 2026-12-02): look at the shared macro or inline first.
+Removed: amnet BSWAP32/BSWAP16 hand expansions (the header macros now mask
+each byte before shifting, which every amnet unit matches with), acsocket
+CheckTransmitRange (CheckRange takes an `int` length), clFlowRound
+`y - -dy` (an entry pointer, as fn_801C9288 already does). Tried without
+result: bitpack_init (natural loop: only the hidden offset register
+differs), PowItem `(long)(j = 0)`, CardData_InitDefaults trailing test,
+fn_80105CC4 kind++/--, fn_80184928 ShiftWindow, anon_801FC1E0_nm1 const
+view, amcoin_nm2 cast, AI_CalcLapSpeedBonus cast, amsrv_nm1 pragma with
+masked macros, CarBodyDamage CrossCopy via a C7Vec base (changes
+ItemEffectImpact_TryArmInit), ALIGN32 variants for amnet_setup_nm.
+
 Paused 2026-12-01 22:54Z (naari3: class restoration first; restart after it).
 Also checked since the paragraph above, all still needed: the two other
 `data_order.json` units section by section (CarBodyDamage, fn_801F0CBC) and
