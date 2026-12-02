@@ -1604,10 +1604,16 @@ piece of the port's C++ ABI bridge) and from typed members.
     (5) 16 bytes at 0x805AC5F0 are read by nothing: a force_active filler.
     card_save_trigger.c, CardSave_Tick_CaptureAndStart.c and the
     CardPrintJob units use the same globals: probably the same TU.
+  - clGame.c: KartDriverArray_StaticCtor is `__sinit_clGame_c`: the 128
+    race context slots are one global `RaceContextArray` object
+    (constructor 0x800A4D34, destructor 0x800A4CD4, both in another unit).
+    When a hand-written initializer is renamed, check tools/extab_order.json
+    for its old name: a stale name there silently leaves the unit's extab
+    in the compiler's order.
   - Still hand-written `.ctors` entries (candidates for the same
     restoration; most build tables, not single constants): RaceDigitPositions,
     resultscene_init, SpriteHandle (needs its two list classes first),
-    clGame, clFlowCard, ThinkBoxCreate,
+    clFlowCard, ThinkBoxCreate,
     STLContainer.
   - Probes that did not land:
     - clFlowCard `bool press = (unsigned char)(in->held == 1)` (two

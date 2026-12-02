@@ -4769,8 +4769,17 @@ C_REGION_END
 #pragma cplusplus on
 extern "C" {
 RaceKartSlot SetCourseParams_bss_805AC600[8];
-void *KartDriverArray_StaticCtor_bss_805AC6C0[3];  /* next, destructor, object */
-RaceContextSlot SetCourseParams_bss_805AC6CC[128];
+}
+/* The 128 race context slots are one global object with a constructor and a
+ * destructor (0x800A4D34 / 0x800A4CD4, another unit): the unit's static
+ * initializer constructs it and registers it for destruction. */
+struct RaceContextArray {
+    RaceContextSlot slots[128];
+    RaceContextArray();
+    ~RaceContextArray();
+};
+extern "C" {
+RaceContextArray SetCourseParams_bss_805AC6CC;
 RankEntry SetCourseParams_bss_805B24CC[2][5];          /* best five per round length */
 volatile LatestResult RaceResult_StoreLatest_bss_805B256C;
 unsigned char SetCourseParams_bss_805B2580[0x20000]; /* four 0x8000 banks */
@@ -4803,19 +4812,7 @@ public:
 static inline void SetDefaultCourseParameters(void);
 #pragma cplusplus off
 C_REGION_BEGIN
-/* ==== KartDriverArray_StaticCtor.c ==== */
 #pragma use_lmw_stmw off
-extern RaceContextSlot *RaceContextArray_Init(RaceContextSlot *slots);
-extern RaceContextSlot *RaceContextArray_Dtor(RaceContextSlot *slots, short freeFlag);
-extern void *__register_global_object(void *object, void *dtor, void *regmem);
-
-void KartDriverArray_StaticCtor(void)
-{
-    __register_global_object(RaceContextArray_Init(SetCourseParams_bss_805AC6CC), (void *)RaceContextArray_Dtor, KartDriverArray_StaticCtor_bss_805AC6C0);
-}
-
-
-__declspec(section ".ctors") static void (*const s_KartDriverArray_StaticCtor_ctor)(void) = KartDriverArray_StaticCtor;
 #pragma cplusplus off
 /* ==== RaceContext_EnsureSingleton.c ==== */
 #include "game/singleton.h"
@@ -5943,7 +5940,7 @@ void SetPlayerCarObject(void *p)
 
 RaceContextSlot *GetRaceContextPtr(void)
 {
-    return SetCourseParams_bss_805AC6CC;
+    return SetCourseParams_bss_805AC6CC.slots;
 }
 
 int RaceResult_InsertSortedRank(int a, int b, float score, float time)
