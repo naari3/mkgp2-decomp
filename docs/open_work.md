@@ -299,6 +299,20 @@ strings). Tried without result, so start elsewhere or with a new idea:
   .text under all five compilers, so each needs a source-level cause. The
   auto_ONKARTHIT_block inline_max_size/always_inline pair keeps .text but
   changes main.dol (data or order).
+  Type sweep (lane 3, same day): with each remaining opt_* pragma commented
+  out, every local/extern declared int was retyped long (and in a second
+  pass long->int, signed<->unsigned, u32/s32, short variants), one at a
+  time. Hits, all landed: Terrain_GetSlipFactor (`long cup`, 46d25b11d),
+  clEnemyThinkBoxVSsvr::CalcTargetSpeed (`extern long g_cupId...`,
+  98d3fbd54), ClSound_InitSoundSystem (`unsigned long size`, bb9947269).
+  No other single retype works. IsItemSelectAllowed: `long round` takes
+  it from 81 to 15 differing words (lbl_806D1264 base and cup swap
+  r29/r30); stores via an inline, decl order, cup types, the defaults as a
+  const struct copy and `extern long` globals do not fix it.
+  fn_8018D64C keeps a runtime `0 == 0` compare that every inline/argument
+  form folds; TripleBladeRing_SetWorldYaw (opt_common_subs) is an FPR swap
+  of the sdata2 constants, compound ops / compare order / non-const
+  externs do not fix it.
 - (lane 2, 2026-12-02) Removed in clEnemyRunInterface: the volatile
   coefficient reads and subtract_vector/set_scaled; the real cause was
   `set_vector` writing through `volatile Vec &`. Lesson: look for a volatile
