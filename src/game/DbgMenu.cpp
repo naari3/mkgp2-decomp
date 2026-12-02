@@ -15,25 +15,11 @@ public:
     virtual unsigned char IsPressed(int mask);
 };
 
-/* Update is declared non-inline so MWCC selects it as the key. Its inline
- * definition below makes CClass_MemberDef switch to a lazy weak vtable.
- * Draw and the destructor remain ordinary functions at the end of .text. */
-class clHidaka_base {
-public:
-    virtual unsigned char Update();
-    virtual void Draw();
-    virtual ~clHidaka_base();
-    clHidaka_base() {}
-};
-/* Existing dispatch view: scene factories return this common ABI interface.
- * Keep its virtual declarations external; referring to the inline base Update
- * here makes MWCC export that body at the call rather than at its vtable. */
-class DbgScene {
-public:
-    virtual unsigned char Update();
-    virtual void Draw();
-    virtual ~DbgScene();
-};
+#include "game/types/clHidaka_base.h"
+
+/* The debug scenes derive from clHidaka_base (all inline, in its own header:
+ * with -sym on its members go to that file's .text after this one's). */
+typedef clHidaka_base DbgScene;
 
 class DbgModel {
 public:
@@ -1080,13 +1066,6 @@ static inline void QuadVtx(float x, float y, float u, float v)
     GXFIFO.f32 = v;
 }
 
-/* Keep only this key function inline: an inline destructor would be exported
- * after the first scene factory that names it in an exception action. */
-inline unsigned char clHidaka_base::Update() { return 0; }
-
-void clHidaka_base::Draw() {}
-
-clHidaka_base::~clHidaka_base() {}
 
 extern "C" {
 int DbgMenu_HandleInput_data_806CF330 = 14;
