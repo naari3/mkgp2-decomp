@@ -7,6 +7,10 @@
  * twice, billboarded towards the camera at two fixed screen offsets.
  */
 
+#include "game/ItemEffectBusPrivate.h"
+#include "game/types/AnimState.h"
+#include "game/types/DrawEffect.h"
+#include "game/types/KartDriver.h"
 #include "game/types/Vec3.h"
 
 typedef struct TwinOffsets {
@@ -45,15 +49,15 @@ extern void Mtx44_TransformVec3(Vec3 *, const float *, Vec3 *);
 static inline Vec3 Mtx44_TransformVec3_ByValue(const float *m, Vec3 v) { Vec3 port_ret; Mtx44_TransformVec3(&port_ret, m, &v); return port_ret; }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
-extern void clDrawMan_AddSorted_NoDepthBias(void *mgr, void (*fn)(char *), char *obj,
+extern int clDrawMan_AddSorted_NoDepthBias(void *mgr, void (*fn)(void *), void *obj,
                                             float x, float y, float z, float bias);
 extern void *AnimStatePool_Alloc(void *desc);
 extern void AnimStatePool_Free(void *anim);
-extern unsigned char AnimState_Step(void *anim);
+extern int AnimState_Step(AnimState *anim);
 extern void DrawEffect_Free(void *eff);
-extern char *DrawEffect_SpawnDirect(void (*fn)(char *));
+extern DrawEffect *DrawEffect_SpawnDirect(void *callback);
 extern void VfxSlot_BindResource(void *slot, int id);
-extern void fn_800AF4F8(char *self);
+extern void fn_800AF4F8(void);
 
 extern void *g_courseScene3D;
 extern void *lbl_806D10AC;
@@ -74,7 +78,8 @@ extern unsigned char TwinSpriteOverlay_Update_data_8041A14C[];
 
 #pragma exceptions on
 
-void TwinSpriteOverlay_Render(char *self) {
+void TwinSpriteOverlay_Render(void *arg) {
+    DrawEffect *self = arg;
     TwinYaws yaws;
     TwinOffsets offsets;
     Mtx44 m;
@@ -95,14 +100,14 @@ void TwinSpriteOverlay_Render(char *self) {
     float yaw;
     int i;
 
-    if (*(char **)(self + 0xE0) != 0 && *(void **)(self + 0xD0) != 0) {
+    if (self->children[1] != 0 && self->animations[1] != 0) {
         offsets = TwinSpriteOverlay_Render_rodata_80329498;
         yaws = lbl_806D5018;
-        wrap = *(void **)(*(char **)(self + 0xE0) + 0x18);
-        sx = AnimState_GetTotalScaleX(*(void **)(self + 0xD0));
-        sy = AnimState_GetTotalScaleY(*(void **)(self + 0xD0));
-        w = AnimState_GetTotalWeight(*(void **)(self + 0xD0));
-        w *= *(float *)(self + 0x150);
+        wrap = self->children[1]->slot.slot;
+        sx = AnimState_GetTotalScaleX(self->animations[1]);
+        sy = AnimState_GetTotalScaleY(self->animations[1]);
+        w = AnimState_GetTotalWeight(self->animations[1]);
+        w *= self->param[0];
         scaleX = sx * lbl_806D5098;
         scaleY = sy * lbl_806D5098;
         cLNormal3DWrap_Slot_SetRotationQuat(wrap, lbl_806D5028, lbl_806D5028, lbl_806D5028, w);
@@ -131,7 +136,7 @@ void TwinSpriteOverlay_Render(char *self) {
     }
 }
 
-void TwinSpriteOverlay_AddDraw(char *self) {
+void TwinSpriteOverlay_AddDraw(VfxSlot *self) {
     Vec3 p = TwinSpriteOverlay_AddDraw_rodata_8032948C;
     p = Mtx44_TransformVec3(lbl_805DF3D0, p);
     clDrawMan_AddSorted_NoDepthBias(lbl_806D10AC == 0 ? 0 : lbl_806D10AC,
@@ -139,79 +144,75 @@ void TwinSpriteOverlay_AddDraw(char *self) {
                                     lbl_806D5034);
 }
 
-void TwinSpriteOverlay_Update(char *self) {
-    void *anim;
-    unsigned char doneA;
-    unsigned char doneB;
+void TwinSpriteOverlay_Update(DrawEffect *self) {
+    AnimState *anim;
+    int doneA;
+    int doneB;
 
-    switch (*(signed char *)(self + 0xB4)) {
+    switch (self->state) {
     case 0:
-        *(signed char *)(self + 0x14) = 1;
-        *(char **)(self + 0xDC) = DrawEffect_SpawnDirect(fn_800AF4F8);
-        *(char **)(self + 0xE0) = DrawEffect_SpawnDirect(fn_800AF4F8);
-        VfxSlot_BindResource(*(char **)(self + 0xE0) + 0x14, 0x94);
-        *(signed char *)(*(char **)(self + 0xDC) + 0x28) = 0;
-        *(signed char *)(*(char **)(self + 0xE0) + 0x28) = 0;
-        *(void **)(self + 0xCC) = AnimStatePool_Alloc(TwinSpriteOverlay_Update_data_8041A0E0);
-        *(void **)(self + 0xD0) = AnimStatePool_Alloc(TwinSpriteOverlay_Update_data_8041A14C);
-        *(void (**)(char *))(self + 0x78) = TwinSpriteOverlay_AddDraw;
-        *(char **)(self + 0x7C) = self;
-        *(signed char *)(self + 0x190) = 0;
-        *(float *)(self + 0x150) = lbl_806D5028;
-        *(unsigned int *)(self + 0x180) = 3;
-        *(unsigned int *)(self + 0x184) = 60;
-        (*(signed char *)(self + 0xB4))++;
+        self->slot.active = 1;
+        self->children[0] = DrawEffect_SpawnDirect(fn_800AF4F8);
+        self->children[1] = DrawEffect_SpawnDirect(fn_800AF4F8);
+        VfxSlot_BindResource(&self->children[1]->slot, 0x94);
+        self->children[0]->slot.visible = 0;
+        self->children[1]->slot.visible = 0;
+        self->animations[0] = AnimStatePool_Alloc(TwinSpriteOverlay_Update_data_8041A0E0);
+        self->animations[1] = AnimStatePool_Alloc(TwinSpriteOverlay_Update_data_8041A14C);
+        self->slot.draw = TwinSpriteOverlay_AddDraw;
+        self->slot.drawArg = self;
+        self->flags[0] = 0;
+        self->param[0] = lbl_806D5028;
+        self->timers[0] = 3;
+        self->timers[1] = 60;
+        self->state++;
     case 1:
         break;
     }
 
-    if (*(unsigned int *)(self + 0x180) == 0 &&
-        (*(unsigned long long *)(*(char **)(*(char **)(self + 0x11C) + 0x304) + 0x10) &
-         0x10000ULL) != 0) {
-        *(signed char *)(self + 0x190) = 1;
+    if (self->timers[0] == 0 && (self->driver->itemBus->mask & 0x10000ULL) != 0) {
+        self->flags[0] = 1;
     }
-    if (*(unsigned int *)(self + 0x184) == 0 &&
-        (*(unsigned long long *)(*(char **)(*(char **)(self + 0x11C) + 0x304) + 0x10) &
-         0x80000000000ULL) == 0) {
-        *(signed char *)(self + 0x190) = 1;
+    if (self->timers[1] == 0 && (self->driver->itemBus->mask & 0x80000000000ULL) == 0) {
+        self->flags[0] = 1;
     }
-    if (*(signed char *)(self + 0x190)) {
-        *(float *)(self + 0x150) -= lbl_806D5044;
+    if (self->flags[0]) {
+        self->param[0] -= lbl_806D5044;
     }
 
-    anim = *(void **)(self + 0xCC);
-    if (anim != 0 && *(void **)(self + 0xD0) != 0) {
+    anim = self->animations[0];
+    if (anim != 0 && self->animations[1] != 0) {
         doneA = AnimState_Step(anim);
-        doneB = AnimState_Step(*(void **)(self + 0xD0));
-        if (doneA || doneB) {
-            *(signed char *)(self + 0xC9) = 1;
+        doneB = AnimState_Step(self->animations[1]);
+        if ((unsigned char)doneA || (unsigned char)doneB) {
+            self->finished = 1;
         }
     } else {
-        *(signed char *)(self + 0xC9) = 1;
+        self->finished = 1;
     }
 
-    if (*(signed char *)(self + 0xC9) || *(float *)(self + 0x150) < lbl_806D5034) {
-        if (*(void **)(self + 0xCC) != 0) {
-            AnimStatePool_Free(*(void **)(self + 0xCC));
+    if (self->finished || self->param[0] < lbl_806D5034) {
+        if (self->animations[0] != 0) {
+            AnimStatePool_Free(self->animations[0]);
         }
-        if (*(void **)(self + 0xD0) != 0) {
-            AnimStatePool_Free(*(void **)(self + 0xD0));
+        if (self->animations[1] != 0) {
+            AnimStatePool_Free(self->animations[1]);
         }
-        DrawEffect_Free(*(void **)(self + 0xDC));
-        DrawEffect_Free(*(void **)(self + 0xE0));
+        DrawEffect_Free(self->children[0]);
+        DrawEffect_Free(self->children[1]);
         DrawEffect_Free(self);
     } else {
-        if (*(unsigned int *)(self + 0x180) != 0) {
-            (*(unsigned int *)(self + 0x180))--;
+        if (self->timers[0] != 0) {
+            self->timers[0]--;
         }
-        if (*(unsigned int *)(self + 0x184) != 0) {
-            (*(unsigned int *)(self + 0x184))--;
+        if (self->timers[1] != 0) {
+            self->timers[1]--;
         }
-        if (*(unsigned int *)(self + 0x188) != 0) {
-            (*(unsigned int *)(self + 0x188))--;
+        if (self->timers[2] != 0) {
+            self->timers[2]--;
         }
-        if (*(unsigned int *)(self + 0x18C) != 0) {
-            (*(unsigned int *)(self + 0x18C))--;
+        if (self->timers[3] != 0) {
+            self->timers[3]--;
         }
     }
 }

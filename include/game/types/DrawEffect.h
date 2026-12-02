@@ -5,6 +5,7 @@
 #include "game/types/VfxSlot.h"
 
 struct KartDriver;
+struct AnimState;
 
 /* An effect: one entry of the DrawEffect pool (0x200 entries of 0x1CC
  * bytes at g_drawEffectSlots, DrawEffectPool.h). The callback runs once a
@@ -29,10 +30,16 @@ struct DrawEffect {
     /* 0x0B6 */ unsigned char pad_0B6[0x13];
     /* 0x0C9 */ signed char finished;  /* set by the owner to end the effect */
     /* 0x0CA */ unsigned char pad_0CA[0x2];
-    /* 0x0CC */ unsigned char *target;  /* object the effect follows */
-    /* 0x0D0 */ unsigned char pad_0D0[0xC];
-    /* 0x0DC */ unsigned char *child;   /* effect this one spawned */
-    /* 0x0E0 */ unsigned char pad_0E0[0x3C];
+    /* 0x0CC */ union {
+        unsigned char *target;  /* object the effect follows */
+        struct AnimState *animations[2];
+    };
+    /* 0x0D4 */ unsigned char pad_0D4[0x8];
+    /* 0x0DC */ union {
+        unsigned char *child;   /* first effect this one spawned */
+        DrawEffect *children[2];
+    };
+    /* 0x0E4 */ unsigned char pad_0E4[0x38];
     /* 0x11C */ struct KartDriver *driver;  /* kart the effect belongs to */
     /* 0x120 */ Vec offset;   /* from the kart or the origin; also a velocity */
     /* 0x12C */ Vec origin;
