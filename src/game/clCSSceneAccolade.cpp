@@ -425,7 +425,7 @@ struct GtItemPose *fn_8013BE98(int id);
 void clCSModel_SetRotation(void *m, float x, float y, float z);
 void PreviewModel_InitLists(void);
 void fn_801426A0(void *self, int idx, int kart);
-void *fn_80160238(void);
+void *clCSSceneGetTitle_Create(void);
 void clStream_stop(int slot);
 void SpriteAnim_SetFlag(void *sprite, int flag);
 int PlayerData_GetCupRank(void *pd, int cc, int cup);
@@ -754,7 +754,7 @@ struct clCSSceneGetTitle : public clSceneInterface {
     virtual ~clCSSceneGetTitle();
 };
 static inline clCSSceneGetTitle *GetTitleScene() {
-    return dynamic_cast<clCSSceneGetTitle *>((clSceneInterface *)fn_80160238());
+    return dynamic_cast<clCSSceneGetTitle *>((clSceneInterface *)clCSSceneGetTitle_Create());
 }
 extern "C" const unsigned int lbl_80363CB8[4] = {
     TEXT_WORD(' ', 'g', 'o', 't'), TEXT_WORD(' ', 'a', ' ', 'p'), TEXT_WORD('r', 'i', 'z', 'e'), TEXT_WORD(' ', '!', 0, 0),

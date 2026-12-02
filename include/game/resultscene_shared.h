@@ -597,9 +597,9 @@ int ChoicePanel_Choose(Obj80161888 *o, int v, bool unused);
 
 void ChoicePanel_Close(Obj80161888 *o);
 
-clSceneInterface *fn_80160238(void) ;
+clSceneInterface *clCSSceneGetTitle_Create(void) ;
 
-clSceneInterface *fn_8015CB5C(int cup) ;
+clSceneInterface *clCSSceneEnding_Create(int cup) ;
 
 typedef struct {
     char pad0[0x10];

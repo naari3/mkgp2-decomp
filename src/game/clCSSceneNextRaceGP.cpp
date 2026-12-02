@@ -124,6 +124,6 @@ inline clCSSceneNextRaceGP::clCSSceneNextRaceGP() {
     PlayStats_IncSinglePlayJoin();
 }
 
-extern "C" clCSSceneNextRaceGP *fn_80226860(void) {
+extern "C" clCSSceneNextRaceGP *clCSSceneNextRaceGP_Create(void) {
     return new clCSSceneNextRaceGP;
 }

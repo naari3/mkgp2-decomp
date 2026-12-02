@@ -261,7 +261,7 @@ void fn_801F9888(void);
 void InitRumbleController(int on);
 }
 
-extern "C" clCSSceneNextRace *fn_80162C3C() { return new clCSSceneNextRace; }
+extern "C" clCSSceneNextRace *clCSSceneNextRace_Create() { return new clCSSceneNextRace; }
 inline clCSSceneNextRace::clCSSceneNextRace() {
     void *p;
     panel = 0;

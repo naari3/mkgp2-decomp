@@ -22,17 +22,17 @@ void clResultType00::Enter(unsigned int state) {
             self->child=clCSSceneAccolade_Create(); break;
         case 1:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
-            FlashFx_Show(lbl_806D1A60); self->child=fn_80160238(); break;
+            FlashFx_Show(lbl_806D1A60); self->child=clCSSceneGetTitle_Create(); break;
         case 2:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
             FlashFx_Show(lbl_806D1A60); self->child=clCSSceneCoinMilage_Create(); break;
         case 3:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
-            self->child=fn_802253B0(); break;
+            self->child=clCSSceneGetRace_Create(); break;
         case 4:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
             FlashFx_Restart(lbl_806D1A60); self->child=clRsContinueGP_Create(); break;
-        case 5: self->child=fn_8015CB5C(RoundResult_GetInstance()->index); break;
+        case 5: self->child=clCSSceneEnding_Create(RoundResult_GetInstance()->index); break;
         case 6:
             if (clStream_IsPlaying(1)) clStream_stop(1);
             RoundResult_Destroy(); self->child=(HudChild *)new HudSmall; break;

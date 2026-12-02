@@ -12,7 +12,7 @@ void fn_8021A2B4(); void PreviewLight_Release(); void fn_801F8E54(); void fn_801
 void PlayStats_TickActiveSessionSeconds();
 void __dt__11clJobRunnerFv(void *,int);
 }
-extern "C" clResult *fn_80248248() { return new clResult; }
+extern "C" clResult *clResult_Create() { return new clResult; }
 clResult::~clResult() {
     fn_801F9888(); fn_80209FA4(); PreviewModel_FreeLists(); clMnSetting_Destroy();
         clMnLabelManager_Free(); clMnPopupManager_Free(); clMnYesNoManager_Free(); ItemDisplay_Destroy();

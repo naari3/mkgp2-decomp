@@ -575,7 +575,7 @@ public:
     virtual void Draw();
 };
 
-extern "C" clCSSceneTest *fn_80165C04(unsigned int id, unsigned int value) {
+extern "C" clCSSceneTest *clCSSceneTest_Create(unsigned int id, unsigned int value) {
     return new clCSSceneTest(id, value);
 }
 

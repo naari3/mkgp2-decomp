@@ -4,7 +4,7 @@ void clCSSceneNextRaceBT::Destroy() {
     delete this;
 }
 
-extern "C" clCSSceneNextRaceBT *fn_80225F6C(void) {
+extern "C" clCSSceneNextRaceBT *clCSSceneNextRaceBT_Create(void) {
     return new clCSSceneNextRaceBT;
 }
 

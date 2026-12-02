@@ -1376,12 +1376,12 @@ int RankSlot_AppendOrUpdate(unsigned char,int,int,void *,unsigned char,unsigned 
 VObject *clCSSceneAccolade_Create();
 VObject *fn_8015B6D0();
 VObject *clCSSceneAttract_Create();
-VObject *fn_80160238();
-VObject *fn_80162C3C();
+VObject *clCSSceneGetTitle_Create();
+VObject *clCSSceneNextRace_Create();
 VObject *clCSSceneCourceAdj_Create();
-VObject *fn_8015CB5C(int);
+VObject *clCSSceneEnding_Create(int);
 VObject *clCSScenePlayDemo_Create(int,int);
-VObject *fn_80165C04(int,int);
+VObject *clCSSceneTest_Create(int,int);
 void clMnLabelManager_Load(int);
 void clMnLabel_Add(int);
 void *fn_80180670(const char *,int);
@@ -1484,7 +1484,7 @@ static inline void SelectCharacterMenu(const char *base) {
 static inline int SelectSubmenu(int item, int selection, const char *base) {
     int mode;
     switch (item) {
-    case 3: SetScene(fn_8015CB5C(selection)); return 0;
+    case 3: SetScene(clCSSceneEnding_Create(selection)); return 0;
     case 4:
         switch (lbl_806D1644) {
         case 0: {
@@ -1567,13 +1567,13 @@ static inline int SelectSubmenu(int item, int selection, const char *base) {
                 SelectCharacterMenu(base);
                 break;
             }
-            default: SetScene(fn_80165C04(selection, selection)); break;
+            default: SetScene(clCSSceneTest_Create(selection, selection)); break;
             }
             break;
         case 1:
             switch (lbl_806D1648) {
             case 2:
-            case 7: SetScene(fn_80165C04(lbl_806D1648, selection)); break;
+            case 7: SetScene(clCSSceneTest_Create(lbl_806D1648, selection)); break;
             }
             break;
         }
@@ -1629,8 +1629,8 @@ extern "C++" int fn_8017CE1C(int event, int unused, int item, int unused2, int s
                 }
                 return 0;
             }
-            case 5: SetScene(fn_80160238()); return 0;
-            case 6: SetScene(fn_80162C3C()); return 0;
+            case 5: SetScene(clCSSceneGetTitle_Create()); return 0;
+            case 6: SetScene(clCSSceneNextRace_Create()); return 0;
             case 7: SetScene(clCSSceneCourceAdj_Create()); return 0;
             case 8:
                 clMnLabelManager_Load(0); clMnLabel_Add(0);

@@ -61,7 +61,7 @@ clRnkDisp::clRnkDisp(int layer_)
 clRnkDisp::~clRnkDisp() {
     for (int i = 0; i < 2; ++i) SpriteHandle_Destroy(sprites[i]);
 }
-extern "C" clRnkDisp *fn_802499F4(int layer) {
+extern "C" clRnkDisp *clRnkDisp_Create(int layer) {
     return new clRnkDisp(layer);
 }
 void clRnkDisp::SetPosition(int newPosition) {

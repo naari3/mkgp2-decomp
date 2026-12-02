@@ -459,7 +459,7 @@ int has_title_changed(void) {
 }
 
 extern "C" {
-clSceneInterface *fn_80160238(void) {
+clSceneInterface *clCSSceneGetTitle_Create(void) {
     return new clCSSceneGetTitle;
 }
 }

@@ -1377,7 +1377,7 @@ unsigned char VBlankValue_Get(void);
 void clRom_PurgeAll(void);
 void SpriteHandle_ResetAll(void);
 void *clCSPartsSales_Create(int);
-void *fn_80163614(void *);
+void *clCSPartsPlayDemo_Create(void *);
 void fn_801933D0(int);
 int isJapanese(void);
 extern bool lbl_806D117C;
@@ -5441,7 +5441,7 @@ void clCSSceneAttract::Update() {
             scene = new clCSPartsNamcam;
             break;
         case 8:
-            scene = (clTaskInterface *)fn_80163614((void *)f20);
+            scene = (clTaskInterface *)clCSPartsPlayDemo_Create((void *)f20);
             if (++f20 >= 4) {
                 f20 = 0;
             }
@@ -5844,7 +5844,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
         scene = new clCSPartsNamcam2;
         break;
     case 5:
-        scene = (clTaskInterface *)fn_80163614(arg);
+        scene = (clTaskInterface *)clCSPartsPlayDemo_Create(arg);
         break;
     case 6:
         scene = (clTaskInterface *)clCSPartsExplain_Create();

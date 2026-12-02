@@ -59,7 +59,7 @@ struct clRaceCountNum : clCTaskInterface {
 clRaceCountNum::~clRaceCountNum() {
 }
 
-extern "C" clRaceCountNum *fn_80215784(int kind, int layer, int id) {
+extern "C" clRaceCountNum *clRaceCountNum_Create(int kind, int layer, int id) {
     return new clRaceCountNum(kind, layer, id);
 }
 

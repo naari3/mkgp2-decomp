@@ -1253,7 +1253,7 @@
   "src/game/kartmove/KartMovement_SetRotation.cpp": {
     "__dt__3VecFv": "dtor_80036E40"
   },
-  "src/game/misc3d/fn_80162C3C.cpp": {
+  "src/game/misc3d/clCSSceneNextRace_Create.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__vt__9SceneBase": "__vt__16clSceneInterface",
@@ -13566,18 +13566,18 @@
     "clCSSceneAttract_Create__5view0Fv": "clCSSceneAttract_Create",
     "fn_80180670__5view0FPCci": "fn_80180670",
     "fn_801804CC__5view0FPvPCc": "fn_801804CC",
-    "fn_80160238__5view0Fv": "fn_80160238",
-    "fn_80162C3C__5view0Fv": "fn_80162C3C",
+    "clCSSceneGetTitle_Create__5view0Fv": "clCSSceneGetTitle_Create",
+    "clCSSceneNextRace_Create__5view0Fv": "clCSSceneNextRace_Create",
     "clCSSceneCourceAdj_Create__5view0Fv": "clCSSceneCourceAdj_Create",
     "clMnLabelManager_Load__5view0Fi": "clMnLabelManager_Load",
     "clMnLabel_Add__5view0Fi": "clMnLabel_Add",
     "fn_801814C8__5view0Fv": "fn_801814C8",
-    "fn_8015CB5C__5view0Fi": "fn_8015CB5C",
+    "clCSSceneEnding_Create__5view0Fi": "clCSSceneEnding_Create",
     "OperationClock_Commit__5view0Fv": "OperationClock_Commit",
     "RaceFlow_ResetState_FullColdInit__5view0Fv": "RaceFlow_ResetState_FullColdInit",
     "clCSScenePlayDemo_Create__5view0Fii": "clCSScenePlayDemo_Create",
     "SetReverseRoundFlag__5view0Fi": "SetReverseRoundFlag",
-    "fn_80165C04__5view0Fii": "fn_80165C04",
+    "clCSSceneTest_Create__5view0Fii": "clCSSceneTest_Create",
     "fn_8017CE1C__5view0Fiiiii": "fn_8017CE1C",
     "lbl_806D917C__5view1": "lbl_806D917C",
     "lbl_806D9180__5view1": "lbl_806D9180",

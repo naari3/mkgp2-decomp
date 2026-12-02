@@ -29,7 +29,7 @@ int fn_801932F8();
 void clStream_setVolume(int,int);
 void FlashFx_FadeOut(void *); void FlashFx_Show(void *); void FlashFx_Hide(void *); void FlashFx_Restart(void *);
 void *ItemDisplay_GetOrCreate(); void ItemDisplay_Stop(void *);
-HudChild *clCSSceneAccolade_Create(); HudChild *fn_80160238(); HudChild *clCSSceneCoinMilage_Create(); HudChild *fn_802253B0(); HudChild *clRsContinueGP_Create(); HudChild *fn_8015CB5C(int);
+HudChild *clCSSceneAccolade_Create(); HudChild *clCSSceneGetTitle_Create(); HudChild *clCSSceneCoinMilage_Create(); HudChild *clCSSceneGetRace_Create(); HudChild *clRsContinueGP_Create(); HudChild *clCSSceneEnding_Create(int);
 void fn_801DC870(int); unsigned char has_title_changed();
 void MemoryManager_TimedFree(void *);
 void __dt__17clResultInterfaceFv(HudRoot *, int);

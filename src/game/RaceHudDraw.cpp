@@ -11,7 +11,7 @@ clResultInterface::clResultInterface() : state(-1),child(0) {
     PcbLink_GetInstance();
     PcbLink_GetInstance()->SetActive(1);
     PcbLink_GetInstance()->SetOther(1);
-    fn_8021A354();
+    FlashFx_GetInstance();
     ItemDisplay_GetOrCreate();
     lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88=new ItemMsgWnd);
 }

@@ -5,7 +5,7 @@ extern "C" void DemoRace_Draw(void *);
 extern "C" unsigned char DemoRace_Tick(void *);
 extern "C" void DemoRace_Destroy(void *, int);
 
-extern "C" clCSPartsPlayDemo *fn_80163614(void *desc) {
+extern "C" clCSPartsPlayDemo *clCSPartsPlayDemo_Create(void *desc) {
     return new clCSPartsPlayDemo(desc);
 }
 void clCSPartsPlayDemo::Destroy() { delete this; }

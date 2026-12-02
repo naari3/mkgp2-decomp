@@ -11,17 +11,17 @@
 extern "C" {
 extern int g_gameMode;
 HudPart *fn_8022B9FC(int mode, int layer);
-HudPart *fn_8023FB4C(int mode, int layer);
-HudPart *fn_802499F4(int layer);
-HudPart *fn_80246B78(int mode, int layer);
-HudPart *fn_802524C8(int layer);
+HudPart *clLapDisp_Create(int mode, int layer);
+HudPart *clRnkDisp_Create(int layer);
+HudPart *clRecDisp_Create(int mode, int layer);
+HudPart *clTimDisp_Create(int layer);
 HudPart *clCoinDisp_Create(int layer);
 HudPart *clTitleDisp2_Create(int layer);
-HudPart *fn_80219900(int mode, int layer);
-HudPart *fn_8023BB6C(int layer);
-HudPart *fn_80243A24(int layer);
-HudPart *fn_80245AC4(int layer);
-HudPart *fn_80246150(int layer);
+HudPart *clCrsDisp_Create(int mode, int layer);
+HudPart *clFRnkDisp_Create(int layer);
+HudPart *clMrrDisp2_Create(int layer);
+HudPart *clNameDisp_Create(int layer);
+HudPart *clNoDisp_Create(int layer);
 unsigned char ServiceEnable_Get(void);
 unsigned char ServiceValue_Get(void);
 unsigned char Sci2Card_GetByteFlag1224(void);
@@ -44,30 +44,30 @@ HudPart *HudManager::CreatePart(int idx, unsigned char force) {
         }
         return 0;
     case 6:
-        return fn_802524C8(1);
+        return clTimDisp_Create(1);
     case 3:
-        return fn_8023FB4C(gm, 1);
+        return clLapDisp_Create(gm, 1);
     case 5:
-        return fn_80246B78(gm, 1);
+        return clRecDisp_Create(gm, 1);
     case 1:
         return 0;
     case 2:
         return 0;
     case 10:
-        return fn_80219900(gm, 1);
+        return clCrsDisp_Create(gm, 1);
     case 11:
         if (force) {
-            return fn_8023BB6C(1);
+            return clFRnkDisp_Create(1);
         }
-        return fn_8023BB6C(1);
+        return clFRnkDisp_Create(1);
     case 4:
         if (force) {
-            return fn_802499F4(1);
+            return clRnkDisp_Create(1);
         }
         if (gm == 1) {
             return 0;
         }
-        return fn_802499F4(1);
+        return clRnkDisp_Create(1);
     case 7:
         return 0;
     case 8:
@@ -82,16 +82,16 @@ HudPart *HudManager::CreatePart(int idx, unsigned char force) {
         return 0;
     case 12:
         if (force) {
-            return fn_80243A24(1);
+            return clMrrDisp2_Create(1);
         }
         if (gm == 1) {
             return 0;
         }
-        return fn_80243A24(1);
+        return clMrrDisp2_Create(1);
     case 21:
-        return fn_80245AC4(4);
+        return clNameDisp_Create(4);
     case 22:
-        return fn_80246150(4);
+        return clNoDisp_Create(4);
     }
     return 0;
 }

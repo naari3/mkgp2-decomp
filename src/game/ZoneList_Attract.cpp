@@ -50,7 +50,7 @@ clAttract::~clAttract() {
     }
 }
 
-extern "C" clAttract *fn_80124064(void) {
+extern "C" clAttract *clAttract_Create(void) {
     return new clAttract;
 }
 

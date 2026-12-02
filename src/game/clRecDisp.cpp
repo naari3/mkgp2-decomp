@@ -208,7 +208,7 @@ clRecDisp::~clRecDisp() {
     list.Erase(begin, end);
 }
 
-extern "C" clRecDisp *fn_80246B78(int mode, int layer) { return new clRecDisp(mode, layer); }
+extern "C" clRecDisp *clRecDisp_Create(int mode, int layer) { return new clRecDisp(mode, layer); }
 
 static inline float PositionX(const DigitPosition &src) { return src.x; }
 static inline float PositionY(const DigitPosition &src) { return src.y; }

@@ -25,7 +25,7 @@ void fn_8016C394(int se);
 void TaskList_Add(FlowSceneList *list, void *task, int mode);
 void *clStartGo_Create(int layer, int id);
 void *clStartNum_Create(int kind, int layer, int id);
-void *fn_80215784(int kind, int layer, int id);
+void *clRaceCountNum_Create(int kind, int layer, int id);
 }
 
 #pragma exceptions on
@@ -58,7 +58,7 @@ extern "C" void HUD_FrameUpdate(HudManager *self)
         if (self->timeLeft <= next && next > 1.0f) {
             if (!g_raceEnded) {
                 list = self->list.p;
-                TaskList_Add(list, fn_80215784(self->warnSecond, 4, self->warnSecond + 60), 0);
+                TaskList_Add(list, clRaceCountNum_Create(self->warnSecond, 4, self->warnSecond + 60), 0);
                 self->warnSecond--;
             }
             if (fn_8016C360(3) == 1) {

@@ -116,7 +116,7 @@ static inline float WrapUnit(float v) {
     return v;
 }
 
-extern "C" clItemViewer *fn_80254F74(void) {
+extern "C" clItemViewer *clItemViewer_Create(void) {
     return new clItemViewer;
 }
 

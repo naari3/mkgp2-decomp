@@ -177,7 +177,7 @@ clMrrDisp2::~clMrrDisp2() {
     }
 }
 
-extern "C" clMrrDisp2 *fn_80243A24(int layer) { return new clMrrDisp2(layer); }
+extern "C" clMrrDisp2 *clMrrDisp2_Create(int layer) { return new clMrrDisp2(layer); }
 
 extern "C" void fn_80243958(void) {
     int round, cup, mode;

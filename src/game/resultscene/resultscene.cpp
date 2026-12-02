@@ -529,7 +529,7 @@ clStaffrollTask::~clStaffrollTask() {
 }
 
 extern "C" {
-clSceneInterface *fn_8015CB5C(int cup) {
+clSceneInterface *clCSSceneEnding_Create(int cup) {
     return new clCSSceneEnding(cup);
 }
 }

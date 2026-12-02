@@ -111,7 +111,7 @@ void clCSSceneGetRace::Destroy() {
 }
 
 
-extern "C" clCSSceneGetRace *fn_802253B0(void) {
+extern "C" clCSSceneGetRace *clCSSceneGetRace_Create(void) {
     return new clCSSceneGetRace;
 }
 

@@ -31,7 +31,7 @@ clFRnkDisp::~clFRnkDisp() {
     if (child) { delete (VObject *)child; child = 0; }
 }
 
-extern "C" clFRnkDisp *fn_8023BB6C(int layer) {
+extern "C" clFRnkDisp *clFRnkDisp_Create(int layer) {
     return new clFRnkDisp(layer);
 }
 

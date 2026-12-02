@@ -3,7 +3,7 @@
 #include "game/HudFlowPrivate.h"
 #include "game/types/clResultType01.h"
 extern "C" {
-HudChild *fn_8021E0C0();
+HudChild *clCSSceneAccoladeTA_Create();
 HudChild *clRsContinueTA_Create();
 void CalcEarnedCoins();
 }
@@ -22,11 +22,11 @@ void clResultType01::Enter(unsigned int state) {
         switch (state) {
         case 0:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
-            this->child=fn_8021E0C0(); break;
+            this->child=clCSSceneAccoladeTA_Create(); break;
         case 1:
             FlashFx_Show(lbl_806D1A60);
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
-            this->child=fn_80160238(); break;
+            this->child=clCSSceneGetTitle_Create(); break;
         case 2:
             FlashFx_Show(lbl_806D1A60);
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }

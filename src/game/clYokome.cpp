@@ -36,7 +36,7 @@ extern "C" InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 
 extern "C" {
 JobTask *clMnSystem_Create(void);
-JobTask *fn_80254F74(void);
+JobTask *clItemViewer_Create(void);
 }
 
 #include "game/types/JobTask15.h"
@@ -75,7 +75,7 @@ public:
 static inline JobTask *CreateJob(int type) {
     switch (type) {
     case 6:
-        return fn_80254F74();
+        return clItemViewer_Create();
     case 0:
     case 1:
     case 2:
@@ -267,7 +267,7 @@ void clFloatCntScheduler::Update() {
     }
 }
 
-extern "C" clJobRunner *fn_8020A3FC(void) {
+extern "C" clJobRunner *clYokome_Create(void) {
     return new clYokome;
 }
 

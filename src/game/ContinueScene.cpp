@@ -181,7 +181,7 @@ void clRsContinueTask::Finish() {
 }
 
 #pragma dont_inline on
-extern "C" clRsContinueTask *fn_8024DD04(int id) {
+extern "C" clRsContinueTask *clRsContinueTask_Create(int id) {
     return new clRsContinueTask(id);
 }
 #pragma dont_inline reset

@@ -374,7 +374,7 @@ void SpriteHandle_SetCornerAlpha(int sprite, unsigned char alpha);
 void SpriteHandle_RecomputeCull(int sprite);
 void fn_80144C1C(clCSPartsResultRecord *p);
 void **PtrVec_At(void *vec, int index);
-clSceneInterface *fn_80160238(void);
+clSceneInterface *clCSSceneGetTitle_Create(void);
 void ChoicePanel_Update(CoinPopupDetail *p, int dir, bool b);
 void ChoicePanel_Draw(CoinPopupDetail *p);
 void ChoicePanel_Choose(CoinPopupDetail *p, int a, int b);

@@ -42,7 +42,7 @@ struct clSeqEnding : clJobRunner {
         scene = 0;
         if (input_state() == 0) CreateInputState();
         g_characterId = 0;
-        scene = fn_8015CB5C(0);
+        scene = clCSSceneEnding_Create(0);
     }
 };
 

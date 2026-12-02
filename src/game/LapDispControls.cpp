@@ -56,7 +56,7 @@ clLapDisp::clLapDisp(int mode_, int layer_)
 clLapDisp::~clLapDisp() {
     for (int i = 0; i < 3; ++i) SpriteHandle_Destroy(sprites[i]);
 }
-extern "C" clLapDisp *fn_8023FB4C(int mode, int layer) { return new clLapDisp(mode, layer); }
+extern "C" clLapDisp *clLapDisp_Create(int mode, int layer) { return new clLapDisp(mode, layer); }
 void clLapDisp::SetCurrentLap(int currentLap) {
     int clamped = currentLap;
     if (currentLap > this->totalLaps) clamped = this->totalLaps;

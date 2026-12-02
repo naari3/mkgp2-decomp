@@ -134,7 +134,7 @@ clCrsDisp::~clCrsDisp() {
 
 
 
-extern "C" clCrsDisp *fn_80219900(int unused, int layer) {
+extern "C" clCrsDisp *clCrsDisp_Create(int unused, int layer) {
     return new clCrsDisp(unused, layer);
 }
 

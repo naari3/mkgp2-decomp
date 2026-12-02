@@ -189,7 +189,7 @@ CoinContinue::~CoinContinue() {
     PtrVec<FadeObj *> &list = objs;
     list.DeleteAll();
 }
-extern "C" clCSSceneAccoladeTA *fn_8021E0C0(void) {
+extern "C" clCSSceneAccoladeTA *clCSSceneAccoladeTA_Create(void) {
     return new clCSSceneAccoladeTA;
 }
 void clCSSceneAccoladeTA::Destroy() {
@@ -763,7 +763,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     record = new clCSPartsResultRecord;
     record->obj = 1;
     record->m0C();
-    title = dynamic_cast<clCSSceneGetTitle *>(fn_80160238());
+    title = dynamic_cast<clCSSceneGetTitle *>(clCSSceneGetTitle_Create());
     showBanner = RoundResult_GetInstance()->flag;
     fn_8023CEB4(prompt.p);
     fn_8023CD3C(prompt.p, lbl_806DB08C, lbl_806DB090);

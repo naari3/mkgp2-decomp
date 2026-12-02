@@ -66,7 +66,7 @@ void SetSyncTarget(int target);
 void *StrPcb_GetInstance(void);
 void StrPcb_ResetCommands_NeutralDefault(void *pcb);
 void StrPcb_ResetCommands_Zero(void *pcb, int arg);
-int fn_80124064(void);
+int clAttract_Create(void);
 }
 
 class clFlowTitle : public clFlowProcess {
@@ -84,7 +84,7 @@ public:
 clFlowTitle::clFlowTitle() {
     lbl_806D1193 = 1;
     SetSyncTarget(2);
-    child = (SceneChild *)fn_80124064();
+    child = (SceneChild *)clAttract_Create();
     next = -1;
     timer = 0xF;
     SetLocalPcbRole(0);

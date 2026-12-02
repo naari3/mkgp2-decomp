@@ -346,7 +346,7 @@ void clRsCard::Initial() {
 
 
 void clRsCard::Destroy() { delete this; }
-extern "C" clRsCard *fn_8024B0D8() { return new clRsCard; }
+extern "C" clRsCard *clRsCard_Create() { return new clRsCard; }
 clRsCard::~clRsCard() {
     if (GetInput()) SetInput(0);
     delete name;

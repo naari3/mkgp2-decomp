@@ -398,7 +398,7 @@ extern void __ct__18clCSPartsChallengeFv();
 extern void __ct__16clCSPartsConquerFv();
 extern void fn_801426A0();
 extern void __ct__17clCSPartsPlatformFUc();
-extern void fn_80160238();
+extern void clCSSceneGetTitle_Create();
 extern void clStream_stop();
 extern void SpriteAnim_SetFlag();
 extern void PlayerData_GetCupRank();

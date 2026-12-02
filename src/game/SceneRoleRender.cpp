@@ -35,8 +35,8 @@ extern int g_gameMode;
 void SetSyncTarget(int);
 void PcbRole_PromoteToClientConfirmed(REG_ARGS1(int arg));
 void PCBComm_PromoteToClientConfirmed();
-FlowTask *fn_8024EDC4(int);
-FlowTask *fn_8024DD04(int);
+FlowTask *clRsContinueTaskBT_Create(int);
+FlowTask *clRsContinueTask_Create(int);
 }
 static inline RankLog *RoleRankLog() { return SINGLETON_INSTANCE(lbl_806D10A0); }
 
@@ -55,10 +55,10 @@ clRsContinue00::clRsContinue00() : list(new SceneListImpl), result(0), missing(0
         PcbRole_PromoteToClientConfirmed(REG_ARGS1(0)); /* the callee only returns its argument, and the result is dropped */
         PCBComm_PromoteToClientConfirmed();
         FlowSceneList *target = list.p;
-        MnTaskManager_Add(target, fn_8024EDC4(0), 0x28);
+        MnTaskManager_Add(target, clRsContinueTaskBT_Create(0), 0x28);
     } else {
         FlowSceneList *target = list.p;
-        MnTaskManager_Add(target, fn_8024DD04(0), 0x28);
+        MnTaskManager_Add(target, clRsContinueTask_Create(0), 0x28);
     }
 }
 
@@ -66,7 +66,7 @@ clRsContinue00::~clRsContinue00() {
     MnTaskManager_KillAll(list.p);
     fn_8020AAD4(ItemDisplay_GetOrCreate());
 }
-extern "C" clRsContinue00 *fn_8024D140() { return new clRsContinue00; }
+extern "C" clRsContinue00 *clRsContinue00_Create() { return new clRsContinue00; }
 void clRsContinue00::Destroy() { delete this; }
 void clRsContinue00::Update() {
     if (!done) {

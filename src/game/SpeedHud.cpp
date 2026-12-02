@@ -155,7 +155,7 @@ clTimDisp::~clTimDisp() {
 }
 
 #pragma dont_inline on
-extern "C" clTimDisp *fn_802524C8(int layer) {
+extern "C" clTimDisp *clTimDisp_Create(int layer) {
     return new clTimDisp(layer);
 }
 #pragma dont_inline reset

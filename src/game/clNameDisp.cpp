@@ -198,7 +198,7 @@ clNoDisp::~clNoDisp() {
     SpriteHandle_Destroy(sprite);
 }
 
-extern "C" clNoDisp *fn_80246150(int layer) { return new clNoDisp(layer); }
+extern "C" clNoDisp *clNoDisp_Create(int layer) { return new clNoDisp(layer); }
 
 void clNoDisp::Update() {
     switch (state) {
@@ -303,7 +303,7 @@ clNameDisp::~clNameDisp() {
     context = 0;
 }
 
-extern "C" clNameDisp *fn_80245AC4(int layer) { return new clNameDisp(layer); }
+extern "C" clNameDisp *clNameDisp_Create(int layer) { return new clNameDisp(layer); }
 
 void clNameDisp::Update() {
     switch (state) {

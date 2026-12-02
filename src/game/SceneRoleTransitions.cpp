@@ -15,11 +15,11 @@ void fn_8020AAD4(void *);
 void ReleaseResource(int);
 unsigned char ServiceEnable_Get();
 unsigned char ServiceValue_Get();
-clSceneInterface *fn_80225F6C();
-clSceneInterface *fn_8024D140();
-clSceneInterface *fn_8021EFB4();
-clSceneInterface *fn_8024B0D8();
-clSceneInterface *fn_80226860();
+clSceneInterface *clCSSceneNextRaceBT_Create();
+clSceneInterface *clRsContinue00_Create();
+clSceneInterface *clCSSceneChangeSingle_Create();
+clSceneInterface *clRsCard_Create();
+clSceneInterface *clCSSceneNextRaceGP_Create();
 void SetLocalPcbRole(int);
 void SetSyncTarget(int);
 void PlayerData_RefreshAllCupsComplete(void *);
@@ -107,11 +107,11 @@ void clRsContinueGP::Destroy() { delete this; }
 void clRsContinueGP::Start(int route) {
     if (!child) {
         switch (route) {
-        case 4: child = fn_80226860(); break;
+        case 4: child = clCSSceneNextRaceGP_Create(); break;
         case 5:
             fader.p->Set(255, 0, 15);
-            child = fn_8024D140(); break;
-        case 7: child = fn_8024B0D8(); break;
+            child = clRsContinue00_Create(); break;
+        case 7: child = clRsCard_Create(); break;
         default: child = 0; break;
         }
     }
@@ -157,8 +157,8 @@ void clRsContinueTA::Destroy() { delete this; }
 void clRsContinueTA::Start(int route) {
     if (!child) {
         switch (route) {
-        case 5: child = fn_8024D140(); break;
-        case 7: child = fn_8024B0D8(); break;
+        case 5: child = clRsContinue00_Create(); break;
+        case 7: child = clRsCard_Create(); break;
         case 6:
         default: child = 0; break;
         }
@@ -201,13 +201,13 @@ void clRsContinueBT::Destroy() { delete this; }
 void clRsContinueBT::Start(int route) {
     if (!child) {
         switch (route) {
-        case 4: child = fn_80225F6C(); break;
-        case 5: child = fn_8024D140(); break;
-        case 6: child = fn_8021EFB4(); break;
+        case 4: child = clCSSceneNextRaceBT_Create(); break;
+        case 5: child = clRsContinue00_Create(); break;
+        case 6: child = clCSSceneChangeSingle_Create(); break;
         case 7:
             SetLocalPcbRole(0);
             SetSyncTarget(0x33);
-            child = fn_8024B0D8();
+            child = clRsCard_Create();
             break;
         default: child = 0; break;
         }

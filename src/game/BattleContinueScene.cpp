@@ -284,7 +284,7 @@ clRsContinueTaskBT::~clRsContinueTaskBT() {
 
 
 #pragma dont_inline on
-extern "C" clRsContinueTaskBT *fn_8024EDC4(int id) {
+extern "C" clRsContinueTaskBT *clRsContinueTaskBT_Create(int id) {
     return new clRsContinueTaskBT(id);
 }
 #pragma dont_inline reset
