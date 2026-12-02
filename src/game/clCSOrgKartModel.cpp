@@ -43,17 +43,17 @@ void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, unsigned int flags);
 void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
 void *fn_8013BC98(void);
-void *fn_8013C3B8(void);
+void *PreviewLight_Get(void);
 void fn_8013BB1C(void *cam, float a, float b);
 unsigned char fn_8013BC38(void *cam);
-void fn_8013C34C(void *l);
+void PreviewLight_Apply(void *l);
 void fn_8013BBFC(void *cam);
 void fn_8013BB9C(void *cam);
-void fn_8013C334(void *l);
+void PreviewLight_Deactivate(void *l);
 void fn_8013BCA0(void);
-void fn_8013C3C0(void);
+void PreviewLight_Release(void);
 void fn_8013BD7C(void);
-void fn_8013C428(void);
+void PreviewLight_Acquire(void);
 void Object_RenderJObjTree(clNormal3D *n, int mask);
 void Object_SetAnimBinding(clNormal3D *n, void *anim, int a);
 void Object_DriveAnimMatrix(clNormal3D *n);
@@ -210,7 +210,7 @@ static const char *tireFiles[13] = {pool_803C4E7C, pool_803C4E94, pool_803C4EAC,
 #pragma optimize_for_size on
 clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char withDriver, unsigned char flag) {
     fn_8013BD7C();
-    fn_8013C428();
+    PreviewLight_Acquire();
     camA = lbl_806DAFE8;
     camB = lbl_806DAFE8;
     character = character_;
@@ -343,7 +343,7 @@ clCSOrgKartModel::~clCSOrgKartModel() {
         delete pony;
     }
     fn_8013BCA0();
-    fn_8013C3C0();
+    PreviewLight_Release();
 }
 
 void clCSOrgKartModel::Update() {
@@ -374,7 +374,7 @@ void clCSOrgKartModel::Update() {
 }
 
 void clCSOrgKartModel::Draw() {
-    if (fn_8013BC98() != 0 && fn_8013C3B8() != 0) {
+    if (fn_8013BC98() != 0 && PreviewLight_Get() != 0) {
         if (kartAnim != 0) {
             Object_RenderJObjTree(kart, 7);
             Object_RenderJObjTree(tires, 7);
@@ -385,7 +385,7 @@ void clCSOrgKartModel::Draw() {
         } else {
             fn_8013BB1C(fn_8013BC98(), camA, camB);
             if (fn_8013BC38(fn_8013BC98())) {
-                fn_8013C34C(fn_8013C3B8());
+                PreviewLight_Apply(PreviewLight_Get());
                 fn_8013BBFC(fn_8013BC98());
                 Object_RenderJObjTree(kart, 7);
                 Object_RenderJObjTree(tires, 7);
@@ -394,7 +394,7 @@ void clCSOrgKartModel::Draw() {
                 }
                 DrawPony();
                 fn_8013BB9C(fn_8013BC98());
-                fn_8013C334(fn_8013C3B8());
+                PreviewLight_Deactivate(PreviewLight_Get());
             }
         }
     }

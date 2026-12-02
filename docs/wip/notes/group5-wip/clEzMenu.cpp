@@ -43,10 +43,10 @@ void StrPcb_RunAndWaitIdle(void *pcb);
 void StrPcb_ResetCommands_Neutral(void *pcb, int mode);
 int fn_8020A788(FlowFaderI *t);
 void fn_8020A7CC(FlowFaderI *t, int from, int to, short dur);
-void fn_801F6E98(EffectSlot *s, unsigned int color);
-void fn_801F6ED0(EffectSlot *s, float sx, float sy);
+void SpriteParams_SetColor(EffectSlot *s, unsigned int color);
+void SpriteParams_SetScale(EffectSlot *s, float sx, float sy);
 void fn_801F6C2C(EffectSlot *s, const Rect *r, int flipX, int flipY);
-void fn_801F6D58(EffectSlot *s, const Rect *r, int flipX, int flipY);
+void SpriteTex_SetRect(EffectSlot *s, const Rect *r, int flipX, int flipY);
 void fn_801F6F7C(EffectSlot *s, const Rect *r, float speed);
 void fn_801F7040(EffectSlot *s, const Rect *r, float speed);
 void fn_801F7B74(EffectObj *o, EffectSlot *s, float z);
@@ -153,7 +153,7 @@ struct clEzMenu : clSceneInterface {
 
     void SetColors(int from, int to, unsigned int color) {
         for (int i = from; i < to; i++) {
-            fn_801F6E98(&slots[i], color);
+            SpriteParams_SetColor(&slots[i], color);
         }
     }
     void DrawSlots(int from, int to) {
@@ -235,9 +235,9 @@ void clEzMenu::UpdLevel() {
     } else if (v > 0.6666f && v <= 1.0f) {
         level = 5;
     }
-    fn_801F6D58(&slots[32], &sTbl2B0[level], 0, 0);
+    SpriteTex_SetRect(&slots[32], &sTbl2B0[level], 0, 0);
     fn_801F7040(&slots[33], &sTbl240[level], 1.0f);
-    fn_801F6D58(&slots[34], &sTbl320[level], 0, 0);
+    SpriteTex_SetRect(&slots[34], &sTbl320[level], 0, 0);
     if (pad->Pressed(2) == 1) {
         fn_8020A7CC(fade.p, 0, 0xFF, 22);
         SetColors(6, 12, 0xFFFFFF00);
@@ -303,16 +303,16 @@ void clEzMenu::UpdYesNo() {
         yesNo = 1;
     }
     if (yesNo == 0) {
-        fn_801F6ED0(&slots[20], 1.0f, 1.0f);
-        fn_801F6ED0(&slots[21], 0.6f, 0.6f);
-        fn_801F6D58(&slots[23], &sTbl1F0[0], 0, 0);
-        fn_801F6D58(&slots[24], &sTbl210[0], 0, 0);
+        SpriteParams_SetScale(&slots[20], 1.0f, 1.0f);
+        SpriteParams_SetScale(&slots[21], 0.6f, 0.6f);
+        SpriteTex_SetRect(&slots[23], &sTbl1F0[0], 0, 0);
+        SpriteTex_SetRect(&slots[24], &sTbl210[0], 0, 0);
         fn_801F6C2C(&slots[25], (Rect *)&sTbl128[0x24], 1, 0);
     } else {
-        fn_801F6ED0(&slots[20], 0.6f, 0.6f);
-        fn_801F6ED0(&slots[21], 1.0f, 1.0f);
-        fn_801F6D58(&slots[23], &sTbl1F0[1], 0, 0);
-        fn_801F6D58(&slots[24], &sTbl210[1], 0, 0);
+        SpriteParams_SetScale(&slots[20], 0.6f, 0.6f);
+        SpriteParams_SetScale(&slots[21], 1.0f, 1.0f);
+        SpriteTex_SetRect(&slots[23], &sTbl1F0[1], 0, 0);
+        SpriteTex_SetRect(&slots[24], &sTbl210[1], 0, 0);
         fn_801F6C2C(&slots[25], (Rect *)&sTbl128[0x24], 0, 0);
     }
     if (pad->Pressed(2) == 1) {
@@ -379,16 +379,16 @@ void clEzMenu::UpdSel() {
         fn_8020A7CC(fade.p, 0, 0xFF, 22);
         SetColors(19, 26, 0xFFFFFF00);
         if (yesNo == 0) {
-            fn_801F6ED0(&slots[20], 1.0f, 1.0f);
-            fn_801F6ED0(&slots[21], 0.6f, 0.6f);
-            fn_801F6D58(&slots[23], &sTbl1F0[0], 0, 0);
-            fn_801F6D58(&slots[24], &sTbl210[0], 0, 0);
+            SpriteParams_SetScale(&slots[20], 1.0f, 1.0f);
+            SpriteParams_SetScale(&slots[21], 0.6f, 0.6f);
+            SpriteTex_SetRect(&slots[23], &sTbl1F0[0], 0, 0);
+            SpriteTex_SetRect(&slots[24], &sTbl210[0], 0, 0);
             fn_801F6C2C(&slots[25], (Rect *)&sTbl128[0x24], 1, 0);
         } else {
-            fn_801F6ED0(&slots[20], 0.6f, 0.6f);
-            fn_801F6ED0(&slots[21], 1.0f, 1.0f);
-            fn_801F6D58(&slots[23], &sTbl1F0[1], 0, 0);
-            fn_801F6D58(&slots[24], &sTbl210[1], 0, 0);
+            SpriteParams_SetScale(&slots[20], 0.6f, 0.6f);
+            SpriteParams_SetScale(&slots[21], 1.0f, 1.0f);
+            SpriteTex_SetRect(&slots[23], &sTbl1F0[1], 0, 0);
+            SpriteTex_SetRect(&slots[24], &sTbl210[1], 0, 0);
             fn_801F6C2C(&slots[25], (Rect *)&sTbl128[0x24], 0, 0);
         }
         state = 6;

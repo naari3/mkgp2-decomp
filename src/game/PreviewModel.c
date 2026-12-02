@@ -38,11 +38,11 @@ extern void fn_8013BBFC(void *cam);
 extern void fn_8013BB9C(void *cam);
 extern int fn_8013BD7C(void);
 extern void fn_8013BCA0(void);
-extern void *fn_8013C3B8(void);
-extern void fn_8013C34C(void *rt);
-extern void fn_8013C334(void *rt);
-extern int fn_8013C428(void);
-extern void fn_8013C3C0(void);
+extern void *PreviewLight_Get(void);
+extern void PreviewLight_Apply(void *rt);
+extern void PreviewLight_Deactivate(void *rt);
+extern int PreviewLight_Acquire(void);
+extern void PreviewLight_Release(void);
 }
 
 void *operator new(size_t size);
@@ -220,7 +220,7 @@ extern "C++" PreviewList::~PreviewList() {}
 
 extern "C++" clCSModel::clCSModel(void *resource, unsigned char flag) {
     fn_8013BD7C();
-    fn_8013C428();
+    PreviewLight_Acquire();
     model = 0;
     x = lbl_806D76E0;
     y = lbl_806D76E0;
@@ -238,7 +238,7 @@ clCSModel::~clCSModel() {
         delete model;
     }
     fn_8013BCA0();
-    fn_8013C3C0();
+    PreviewLight_Release();
 }
 
 extern "C" int clCSModel_SetScreenScale(clCSModel *p, float sx, float sy) {
@@ -261,14 +261,14 @@ extern "C" int clCSModel_Exec(clCSModel *p) {
 
 void clCSModel::Draw() {
     clCSModel *p = this;
-    if (p->model && fn_8013BC98() && fn_8013C3B8()) {
+    if (p->model && fn_8013BC98() && PreviewLight_Get()) {
         fn_8013BB1C(fn_8013BC98(), p->x, p->y);
         if (fn_8013BC38(fn_8013BC98())) {
-            fn_8013C34C(fn_8013C3B8());
+            PreviewLight_Apply(PreviewLight_Get());
             fn_8013BBFC(fn_8013BC98());
             Object_RenderJObjTree(p->model, 7);
             fn_8013BB9C(fn_8013BC98());
-            fn_8013C334(fn_8013C3B8());
+            PreviewLight_Deactivate(PreviewLight_Get());
         }
     }
 }

@@ -82,11 +82,11 @@ extern void HSD_JObjClearFlags(HSD_JObj *jobj, int flags);
 extern void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 extern void Object_DtorWithGXSync(void *obj, int flag);
 
-extern void fn_8013C334(RenderTargetHolder *h);
-extern int fn_8013C34C(RenderTargetHolder *h);
-extern RenderTargetHolder *fn_8013C3B8(void);
-extern void fn_8013C3C0(void);
-extern int fn_8013C428(void);
+extern void PreviewLight_Deactivate(RenderTargetHolder *h);
+extern int PreviewLight_Apply(RenderTargetHolder *h);
+extern RenderTargetHolder *PreviewLight_Get(void);
+extern void PreviewLight_Release(void);
+extern int PreviewLight_Acquire(void);
 
 }
 
@@ -312,7 +312,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     int i;
 
     fn_8013BD7C();
-    fn_8013C428();
+    PreviewLight_Acquire();
     view_x = lbl_806D76E0;
     view_y = lbl_806D76E0;
     chara = ch;
@@ -477,7 +477,7 @@ clCSKartModel::~clCSKartModel() {
             Object_DtorWithGXSync(p->obj24, 1);
         }
         fn_8013BCA0();
-        fn_8013C3C0();
+        PreviewLight_Release();
 
     }
 
@@ -540,14 +540,14 @@ void clCSKartModel::Draw() {
     if (fn_8013BC98() == 0) {
         return;
     }
-    if (fn_8013C3B8() == 0) {
+    if (PreviewLight_Get() == 0) {
         return;
     }
     fn_8013BB1C(fn_8013BC98(), p->view_x, p->view_y);
     if (!fn_8013BC38(fn_8013BC98())) {
         return;
     }
-    fn_8013C34C(fn_8013C3B8());
+    PreviewLight_Apply(PreviewLight_Get());
     fn_8013BBFC(fn_8013BC98());
     Object_RenderJObjTree(p->kart, 7);
     Object_RenderJObjTree(p->obj8, 7);
@@ -558,7 +558,7 @@ void clCSKartModel::Draw() {
         Object_RenderJObjTree(p->obj24, 7);
     }
     fn_8013BB9C(fn_8013BC98());
-    fn_8013C334(fn_8013C3B8());
+    PreviewLight_Deactivate(PreviewLight_Get());
 }
 
 extern "C" void fn_8013C7B0(KartPreview *p, float x, float y) {

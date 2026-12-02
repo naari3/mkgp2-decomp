@@ -17,7 +17,7 @@
  * The functions that are not virtual keep their old names and views of the
  * sprite description (SpriteTex801F and friends).
  *
- * Compiler: GC/2.6. The rect/position helpers (fn_801F6C2C, fn_801F6D58,
+ * Compiler: GC/2.6. The rect/position helpers (fn_801F6C2C, SpriteTex_SetRect,
  * fn_801F6F7C, fn_801F7040) take a NON-const pointer: under 2.5+ a
  * pointer-to-const parameter gets its own alias set and its loads would be
  * hoisted above the stack stores before them. */
@@ -838,14 +838,14 @@ typedef struct SpriteParams {
     int y;
 } SpriteParams;
 
-void fn_801F6ED0(SpriteParams *s, float sx, float sy) {
+void SpriteParams_SetScale(SpriteParams *s, float sx, float sy) {
     double ax = __fabs(sx);
     double ay = __fabs(sy);
     s->scaleX = ax;
     s->scaleY = ay;
 }
 
-void fn_801F6EAC(SpriteParams *s, unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
+void SpriteParams_SetRGBA(SpriteParams *s, unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
     unsigned int color = (r << 24) | (g << 16) | (b << 8) | a;
     s->color[0] = color;
     s->color[1] = color;
@@ -853,21 +853,21 @@ void fn_801F6EAC(SpriteParams *s, unsigned char r, unsigned char g, unsigned cha
     s->color[3] = color;
 }
 
-void fn_801F6E98(SpriteParams *s, unsigned int color) {
+void SpriteParams_SetColor(SpriteParams *s, unsigned int color) {
     s->color[0] = color;
     s->color[1] = color;
     s->color[2] = color;
     s->color[3] = color;
 }
 
-void fn_801F6E84(SpriteParams *s, int x, int y) {
+void SpriteParams_SetPos(SpriteParams *s, int x, int y) {
     s->hasPos = 1;
     s->x = x;
     s->y = y;
 }
 
 /* Set a pixel-space texture rectangle, optionally reversing either axis (0x801F6D58). */
-void fn_801F6D58(SpriteTex801F *s, TextureRect801F *rect, unsigned char flipX, unsigned char flipY) {
+void SpriteTex_SetRect(SpriteTex801F *s, TextureRect801F *rect, unsigned char flipX, unsigned char flipY) {
     float invW = 1.0f / s->h18;
     float invH = 1.0f / s->h1A;
     float x, y, h;

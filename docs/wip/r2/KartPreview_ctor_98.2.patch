@@ -205,7 +205,7 @@ index 9d90b15..1b8c2f3 100644
 -    addi r30, r8, KartPreview_rodata_803600E0@l
 -    stw r0, 0x0(r28)
 -    bl fn_8013BD7C
--    bl fn_8013C428
+-    bl PreviewLight_Acquire
 -    lfs f1, lbl_806D76E0(r2)
 -    li r0, 0x0
 -    lfs f0, lbl_806D76E8(r2)
@@ -783,7 +783,7 @@ index 9d90b15..1b8c2f3 100644
 +    p->vtbl = __vt__18clCSModelInterface;
 +    p->vtbl = __vt__13clCSKartModel;
 +    fn_8013BD7C();
-+    fn_8013C428();
++    PreviewLight_Acquire();
 +    p->view_x = lbl_806D76E0;
 +    p->view_y = lbl_806D76E0;
 +    p->chara = chara;

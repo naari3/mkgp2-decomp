@@ -8,7 +8,7 @@ extern void *lbl_806D1A88;
 void fn_801F9888(); void fn_80209FA4(); void PreviewModel_FreeLists();
 void clMnSetting_Destroy(); void clMnLabelManager_Free(); void clMnPopupManager_Free(); void clMnYesNoManager_Free();
 void ItemDisplay_Destroy(); void fn_80232550(void *,int);
-void fn_8021A2B4(); void fn_8013C3C0(); void fn_801F8E54(); void fn_8018B248();
+void fn_8021A2B4(); void PreviewLight_Release(); void fn_801F8E54(); void fn_8018B248();
 void PlayStats_TickActiveSessionSeconds();
 void __dt__11clJobRunnerFv(void *,int);
 }
@@ -17,7 +17,7 @@ clResult::~clResult() {
     fn_801F9888(); fn_80209FA4(); PreviewModel_FreeLists(); clMnSetting_Destroy();
         clMnLabelManager_Free(); clMnPopupManager_Free(); clMnYesNoManager_Free(); ItemDisplay_Destroy();
         if(lbl_806D1A88) { fn_80232550(lbl_806D1A88,1); lbl_806D1A88=0; }
-        fn_8021A2B4(); RoundResult_Destroy(); fn_8013C3C0(); fn_801F8E54();
+        fn_8021A2B4(); RoundResult_Destroy(); PreviewLight_Release(); fn_801F8E54();
         if(g_pInputState) g_pInputState->Destroy(1);
         g_pInputState=0;
         fn_8018B248(); fn_80218D98((MenuDisplay *)display,1);

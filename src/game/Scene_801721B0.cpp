@@ -25,10 +25,10 @@ void GX_EndDraw(int);
 void GX_BeginDraw(void);
 float fn_80173F5C(float, float, float);
 void fn_801F70F0(EffectSlot *, float, float, float);
-void fn_801F6ED0(EffectSlot *, float, float);
+void SpriteParams_SetScale(EffectSlot *, float, float);
 void fn_801F6EEC(EffectSlot *, float);
-void fn_801F6EAC(EffectSlot *, int, int, int, int);
-void fn_801F6E84(EffectSlot *, int, int);
+void SpriteParams_SetRGBA(EffectSlot *, int, int, int, int);
+void SpriteParams_SetPos(EffectSlot *, int, int);
 void fn_801F7B74(EffectObj *, EffectSlot *, float);
 }
 
@@ -40,14 +40,14 @@ static inline void DrawLayerAt(SharedEffect *fx, RefSub *sub, int k, EffectSlot 
 
         if (fx->objs[o]) {
             fn_801F70F0(slot, x, y, 1.0f);
-            fn_801F6ED0(slot, sub->sx / Scene_80172844_rodata_8036E8D4[k].params[2], sub->sy / Scene_80172844_rodata_8036E8D4[k].params[3]);
+            SpriteParams_SetScale(slot, sub->sx / Scene_80172844_rodata_8036E8D4[k].params[2], sub->sy / Scene_80172844_rodata_8036E8D4[k].params[3]);
             fn_801F6EEC(slot, rot);
-            fn_801F6EAC(slot, (int)fn_80173F5C(255.0f * sub->color[0], 0.0f, 255.0f),
+            SpriteParams_SetRGBA(slot, (int)fn_80173F5C(255.0f * sub->color[0], 0.0f, 255.0f),
                         (int)fn_80173F5C(255.0f * sub->color[1], 0.0f, 255.0f),
                         (int)fn_80173F5C(255.0f * sub->color[2], 0.0f, 255.0f),
                         (int)fn_80173F5C(255.0f * sub->color[3], 0.0f, 255.0f));
             slot->mode = mode;
-            fn_801F6E84(slot, 4, blend);
+            SpriteParams_SetPos(slot, 4, blend);
             fn_801F7B74(fx->objs[o], slot, -1.0f);
         }
     }
@@ -63,14 +63,14 @@ static inline void DrawLayer(SharedEffect *fx, RefSub *sub, int k, int si, float
             EffectSlot *slot = &fx->slots[si];
 
             fn_801F70F0(slot, x, y, 1.0f);
-            fn_801F6ED0(slot, sub->sx / Scene_80172844_rodata_8036E8D4[k].params[2], sub->sy / Scene_80172844_rodata_8036E8D4[k].params[3]);
+            SpriteParams_SetScale(slot, sub->sx / Scene_80172844_rodata_8036E8D4[k].params[2], sub->sy / Scene_80172844_rodata_8036E8D4[k].params[3]);
             fn_801F6EEC(slot, rot);
-            fn_801F6EAC(slot, (int)fn_80173F5C(255.0f * sub->color[0], 0.0f, 255.0f),
+            SpriteParams_SetRGBA(slot, (int)fn_80173F5C(255.0f * sub->color[0], 0.0f, 255.0f),
                         (int)fn_80173F5C(255.0f * sub->color[1], 0.0f, 255.0f),
                         (int)fn_80173F5C(255.0f * sub->color[2], 0.0f, 255.0f),
                         (int)fn_80173F5C(255.0f * sub->color[3], 0.0f, 255.0f));
             fx->slots[si].mode = mode;
-            fn_801F6E84(slot, 4, blend);
+            SpriteParams_SetPos(slot, 4, blend);
             fn_801F7B74(fx->objs[o], slot, -1.0f);
         }
     }

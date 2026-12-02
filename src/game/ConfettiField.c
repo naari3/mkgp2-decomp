@@ -18,16 +18,16 @@ extern const float lbl_806D788C, lbl_806D7890, lbl_806D7894, lbl_806D7898;
 extern float lbl_80495994[];
 extern float lbl_80495A94[];
 extern void *fn_8013BC98(void);
-extern void *fn_8013C3B8(void);
+extern void *PreviewLight_Get(void);
 extern unsigned char fn_8013BC38(void *rt);
-extern void fn_8013C34C(void *rt);
+extern void PreviewLight_Apply(void *rt);
 extern void fn_8013BBFC(void *rt);
-extern void fn_8013C334(void *rt);
+extern void PreviewLight_Deactivate(void *rt);
 extern void fn_8013BB9C(void *rt);
 extern void fn_8013BCA0(void);
-extern void fn_8013C3C0(void);
+extern void PreviewLight_Release(void);
 extern int fn_8013BD7C(void);
-extern int fn_8013C428(void);
+extern int PreviewLight_Acquire(void);
 extern float fn_8013BA90(void *rt);
 extern float fn_8013BAE8(void *rt);
 extern void HSD_StateSetCullMode(int mode);
@@ -129,13 +129,13 @@ void ConfettiField::Draw() {
     if (fn_8013BC98() == 0) {
         return;
     }
-    if (fn_8013C3B8() == 0) {
+    if (PreviewLight_Get() == 0) {
         return;
     }
     if (!fn_8013BC38(fn_8013BC98())) {
         return;
     }
-    fn_8013C34C(fn_8013C3B8());
+    PreviewLight_Apply(PreviewLight_Get());
     fn_8013BBFC(fn_8013BC98());
     HSD_StateSetCullMode(0);
     HSD_StateInitDirect(0, 0x40000002);
@@ -157,7 +157,7 @@ void ConfettiField::Draw() {
             GXColor4u8(c.c.r, c.c.g, c.c.b, c.c.a);
         }
     }
-    fn_8013C334(fn_8013C3B8());
+    PreviewLight_Deactivate(PreviewLight_Get());
     fn_8013BB9C(fn_8013BC98());
 }
 
@@ -182,7 +182,7 @@ void ConfettiField::Update() {
     if (fn_8013BC98() == 0) {
         return;
     }
-    if (fn_8013C3B8() == 0) {
+    if (PreviewLight_Get() == 0) {
         return;
     }
     rt = fn_8013BC98();
@@ -246,14 +246,14 @@ ConfettiField::~ConfettiField() {
         MemoryManager_Free(pieces);
     }
     fn_8013BCA0();
-    fn_8013C3C0();
+    PreviewLight_Release();
 }
 
 ConfettiField::ConfettiField() {
     int i;
 
     fn_8013BD7C();
-    fn_8013C428();
+    PreviewLight_Acquire();
     size = lbl_806D788C;
     count = 10;
     f10 = lbl_806D7890;

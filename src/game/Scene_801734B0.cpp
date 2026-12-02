@@ -49,7 +49,7 @@ extern const SlotDesc Scene_80172844_rodata_8036E8D4[4];
 extern const char *Scene_801734B0_data_806CFAC8[2];
 void fn_801F7344(EffectObj *, EffectSlot *);
 void fn_801F7198(EffectObj *, EffectSlot *, int);
-void fn_801F6D58(EffectSlot *, const SlotDesc *, int, int);
+void SpriteTex_SetRect(EffectSlot *, const SlotDesc *, int, int);
 }
 
 struct SharedEffect {
@@ -68,7 +68,7 @@ struct SharedEffect {
             if (objs[obj]) {
                 fn_801F7344(objs[obj], &slots[i]);
                 fn_801F7198(objs[obj], &slots[i], 0);
-                fn_801F6D58(&slots[i], &Scene_80172844_rodata_8036E8D4[i], 0, 0);
+                SpriteTex_SetRect(&slots[i], &Scene_80172844_rodata_8036E8D4[i], 0, 0);
             }
         }
     }

@@ -129,12 +129,12 @@ static inline unsigned int WithAlpha(unsigned int color, unsigned char alpha) {
 /* Loops in a static inline: only an inlined loop gets the target's
  * `mr rOff, rI` strength-reduction init (see DrawTitle). */
 static inline void SetColorRange(clEzMenu *self, int from, int to, unsigned int c) {
-    for (int i = from; i < to; i++) fn_801F6E98(&self->sprites[i], c);
+    for (int i = from; i < to; i++) SpriteParams_SetColor(&self->sprites[i], c);
 }
 static inline void SetAlphaRange(clEzMenu *self, int from, int to, unsigned char alpha) {
     int i;
     unsigned int c = 0xFFFFFF00 | alpha;
-    for (i = from; i < to; ++i) fn_801F6E98(&self->sprites[i], c);
+    for (i = from; i < to; ++i) SpriteParams_SetColor(&self->sprites[i], c);
 }
 
 static inline void SetAlpha2(clEzMenu *self, int from, int to, int nextFrom, int nextTo, unsigned char alpha) {
@@ -144,10 +144,10 @@ static inline void SetAlpha2(clEzMenu *self, int from, int to, int nextFrom, int
     c = 0xFFFFFF00 | alpha;
     i = from;
     offset = from * sizeof(MenuSprite801F);
-    for (; i < to; ++i, offset += sizeof(MenuSprite801F)) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), c);
+    for (; i < to; ++i, offset += sizeof(MenuSprite801F)) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), c);
     i = nextFrom;
     offset = nextFrom * sizeof(MenuSprite801F);
-    for (; i < nextTo; ++i, offset += sizeof(MenuSprite801F)) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), c);
+    for (; i < nextTo; ++i, offset += sizeof(MenuSprite801F)) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), c);
 }
 
 static inline void DrawRange(clEzMenu *self, int from, int to, float z) {
@@ -162,16 +162,16 @@ static inline void SetColor2(clEzMenu *self, int a, int b, int x, int y, unsigne
 // Shared option artwork; inlined by both input handlers.
 static inline void SetOption(clEzMenu *self) {
     if (self->option == 0) {
-        fn_801F6ED0(&self->sprites[20], lbl_806DA568, lbl_806DA568);
-        fn_801F6ED0(&self->sprites[21], lbl_806DA56C, lbl_806DA56C);
-        fn_801F6D58(&self->sprites[23], &menuOptionTabA[0], 0, 0);
-        fn_801F6D58(&self->sprites[24], &menuOptionTabB[0], 0, 0);
+        SpriteParams_SetScale(&self->sprites[20], lbl_806DA568, lbl_806DA568);
+        SpriteParams_SetScale(&self->sprites[21], lbl_806DA56C, lbl_806DA56C);
+        SpriteTex_SetRect(&self->sprites[23], &menuOptionTabA[0], 0, 0);
+        SpriteTex_SetRect(&self->sprites[24], &menuOptionTabB[0], 0, 0);
         fn_801F6C2C(&self->sprites[25], (MenuRect801F *)menuOptionArt + 9, 1, 0);
     } else {
-        fn_801F6ED0(&self->sprites[20], lbl_806DA56C, lbl_806DA56C);
-        fn_801F6ED0(&self->sprites[21], lbl_806DA568, lbl_806DA568);
-        fn_801F6D58(&self->sprites[23], &menuOptionTabA[1], 0, 0);
-        fn_801F6D58(&self->sprites[24], &menuOptionTabB[1], 0, 0);
+        SpriteParams_SetScale(&self->sprites[20], lbl_806DA56C, lbl_806DA56C);
+        SpriteParams_SetScale(&self->sprites[21], lbl_806DA568, lbl_806DA568);
+        SpriteTex_SetRect(&self->sprites[23], &menuOptionTabA[1], 0, 0);
+        SpriteTex_SetRect(&self->sprites[24], &menuOptionTabB[1], 0, 0);
         fn_801F6C2C(&self->sprites[25], (MenuRect801F *)menuOptionArt + 9, 0, 0);
     }
 }
@@ -190,12 +190,12 @@ void clEzMenu::TickLevelFadeOut() {
     clEzMenu *self = this;
     unsigned int v = fn_8020A788(self->fade.p);
     unsigned int c = MenuRGBA(v, v, v, 255);
-    for (int i = 26; i < 32; ++i) fn_801F6E98(&self->sprites[i], c);
-    for (int i = 32; i < 35; ++i) fn_801F6E98(&self->sprites[i], c);
+    for (int i = 26; i < 32; ++i) SpriteParams_SetColor(&self->sprites[i], c);
+    for (int i = 32; i < 35; ++i) SpriteParams_SetColor(&self->sprites[i], c);
     self->fade.p->Step();
     if (self->fade.p->Done()) {
-        for (int i = 26; i < 32; ++i) fn_801F6E98(&self->sprites[i], 255);
-        for (int i = 32; i < 35; ++i) fn_801F6E98(&self->sprites[i], 255);
+        for (int i = 26; i < 32; ++i) SpriteParams_SetColor(&self->sprites[i], 255);
+        for (int i = 32; i < 35; ++i) SpriteParams_SetColor(&self->sprites[i], 255);
         self->state = 13;
     }
 }
@@ -221,9 +221,9 @@ void clEzMenu::TickLevel() {
     else if (v > lbl_806DA55C && v <= lbl_806DA560) self->level = 3;
     else if (v > lbl_806DA560 && v <= lbl_806DA564) self->level = 4;
     else if (v > lbl_806DA564 && v <= lbl_806DA568) self->level = 5;
-    fn_801F6D58(&self->sprites[32], &menuLevelLabel[self->level], 0, 0);
+    SpriteTex_SetRect(&self->sprites[32], &menuLevelLabel[self->level], 0, 0);
     fn_801F7040(&self->sprites[33], &menuLevelGauge[self->level], lbl_806DA568);
-    fn_801F6D58(&self->sprites[34], &menuLevelIcon[self->level], 0, 0);
+    SpriteTex_SetRect(&self->sprites[34], &menuLevelIcon[self->level], 0, 0);
     if (input->Pressed(2) == 1) {
         fn_8020A7CC(self->fade.p, 0, 255, 22);
         SetColorRange(self, 6, 12, 0xFFFFFF00);
@@ -257,31 +257,31 @@ void clEzMenu::TickLevelToOption() {
     c = 0xFFFFFF00 | v;
     i = 6;
     offset = 0x378;
-    for (; i < 12; ++i, offset += 0x94) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), c);
+    for (; i < 12; ++i, offset += 0x94) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), c);
     i = 19;
     offset = 0xafc;
-    for (; i < 26; ++i, offset += 0x94) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), c);
+    for (; i < 26; ++i, offset += 0x94) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), c);
     c2 = 0xFFFFFF00 | (unsigned char)(255 - v);
     i = 26;
     offset = 0xf08;
-    for (; i < 32; ++i, offset += 0x94) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), c2);
+    for (; i < 32; ++i, offset += 0x94) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), c2);
     i = 32;
     offset = 0x1280;
-    for (; i < 35; ++i, offset += 0x94) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), c2);
+    for (; i < 35; ++i, offset += 0x94) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), c2);
     self->fade.p->Step();
     if (self->fade.p->Done()) {
         i = 6;
         offset = 0x378;
-        for (; i < 12; ++i, offset += 0x94) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), 0xFFFFFFFF);
+        for (; i < 12; ++i, offset += 0x94) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), 0xFFFFFFFF);
         i = 19;
         offset = 0xafc;
-        for (; i < 26; ++i, offset += 0x94) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), 0xFFFFFFFF);
+        for (; i < 26; ++i, offset += 0x94) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), 0xFFFFFFFF);
         i = 26;
         offset = 0xf08;
-        for (; i < 32; ++i, offset += 0x94) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), 0xFFFFFF00);
+        for (; i < 32; ++i, offset += 0x94) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), 0xFFFFFF00);
         i = 32;
         offset = 0x1280;
-        for (; i < 35; ++i, offset += 0x94) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), 0xFFFFFF00);
+        for (; i < 35; ++i, offset += 0x94) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), 0xFFFFFF00);
         self->state = 8;
     }
 }
@@ -297,31 +297,31 @@ void clEzMenu::TickOptionToLevel() {
     c = 0xFFFFFF00 | (unsigned char)(255 - v);
     i = 6;
     offset = 0x378;
-    for (; i < 12; ++i, offset += 0x94) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), c);
+    for (; i < 12; ++i, offset += 0x94) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), c);
     i = 19;
     offset = 0xafc;
-    for (; i < 26; ++i, offset += 0x94) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), c);
+    for (; i < 26; ++i, offset += 0x94) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), c);
     c2 = 0xFFFFFF00 | v;
     i = 26;
     offset = 0xf08;
-    for (; i < 32; ++i, offset += 0x94) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), c2);
+    for (; i < 32; ++i, offset += 0x94) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), c2);
     i = 32;
     offset = 0x1280;
-    for (; i < 35; ++i, offset += 0x94) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), c2);
+    for (; i < 35; ++i, offset += 0x94) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), c2);
     self->fade.p->Step();
     if (self->fade.p->Done()) {
         i = 6;
         offset = 0x378;
-        for (; i < 12; ++i, offset += 0x94) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), 0xFFFFFF00);
+        for (; i < 12; ++i, offset += 0x94) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), 0xFFFFFF00);
         i = 19;
         offset = 0xafc;
-        for (; i < 26; ++i, offset += 0x94) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), 0xFFFFFF00);
+        for (; i < 26; ++i, offset += 0x94) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), 0xFFFFFF00);
         i = 26;
         offset = 0xf08;
-        for (; i < 32; ++i, offset += 0x94) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), 0xFFFFFFFF);
+        for (; i < 32; ++i, offset += 0x94) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), 0xFFFFFFFF);
         i = 32;
         offset = 0x1280;
-        for (; i < 35; ++i, offset += 0x94) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), 0xFFFFFFFF);
+        for (; i < 35; ++i, offset += 0x94) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), 0xFFFFFFFF);
         self->state = 11;
     }
 }
@@ -428,12 +428,12 @@ void clEzMenu::TickSelectFadeIn() {
     c = (v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255;
     i = 6;
     offset = 0x378;
-    for (; i < 19; ++i, offset += 0x94) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), c);
+    for (; i < 19; ++i, offset += 0x94) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), c);
     self->fade.p->Step();
     if (self->fade.p->Done()) {
         i = 6;
         offset = 0x378;
-        for (; i < 19; ++i, offset += 0x94) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), 0xFFFFFFFF);
+        for (; i < 19; ++i, offset += 0x94) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), 0xFFFFFFFF);
         StrPcb_RunAndWaitIdle(StrPcb_GetInstance());
         StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
         self->state = 5;
@@ -513,7 +513,7 @@ void clEzMenu::TickTitleFadeIn() {
     c = (v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255;
     i = 0;
     offset = 0x0;
-    for (; i < 6; ++i, offset += 0x94) fn_801F6E98((MenuSprite801F *)((char *)self->sprites + offset), c);
+    for (; i < 6; ++i, offset += 0x94) SpriteParams_SetColor((MenuSprite801F *)((char *)self->sprites + offset), c);
     self->fade.p->Step();
     if (self->fade.p->Done()) {
         SetColorRange(self, 0, 6, 0xFFFFFFFF);

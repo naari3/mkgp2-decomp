@@ -1730,10 +1730,10 @@ float LookupCos(float a);
 float LookupSin(float a);
 void fn_80157C60(void *ret, void *list, void *pos, const void *val);
 void fn_80157DE0(void *ret, void *list, void *pos, const void *val);
-void fn_801F6D58(void *d, void *name, int a, int b);
-void fn_801F6E84(void *d, int a, int b);
-void fn_801F6EAC(void *d, int r, int g, int b, int a);
-void fn_801F6ED0(void *d, float sx, float sy);
+void SpriteTex_SetRect(void *d, void *name, int a, int b);
+void SpriteParams_SetPos(void *d, int a, int b);
+void SpriteParams_SetRGBA(void *d, int r, int g, int b, int a);
+void SpriteParams_SetScale(void *d, float sx, float sy);
 void fn_801F6EEC(void *d, float rot);
 void fn_801F70F0(void *d, float x, float y, float z);
 void fn_801F7198(void *res, void *d, int a);
@@ -7771,13 +7771,13 @@ void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, flo
     SprInst inst(res);
     fn_801F7344(res, &inst.d);
     fn_801F7198(inst.res, &inst.d, 0);
-    fn_801F6D58(&inst.d, (void *)e->name, 0, 0);
+    SpriteTex_SetRect(&inst.d, (void *)e->name, 0, 0);
     fn_801F70F0(&inst.d, x, y, 1.0f);
-    fn_801F6ED0(&inst.d, sx, sy);
+    SpriteParams_SetScale(&inst.d, sx, sy);
     fn_801F6EEC(&inst.d, rot);
-    fn_801F6EAC(&inst.d, (int)(255.0f * r), (int)(255.0f * g), (int)(255.0f * b), (int)(255.0f * a));
+    SpriteParams_SetRGBA(&inst.d, (int)(255.0f * r), (int)(255.0f * g), (int)(255.0f * b), (int)(255.0f * a));
     if (flags & 1) {
-        fn_801F6E84(&inst.d, 4, 1);
+        SpriteParams_SetPos(&inst.d, 4, 1);
     }
     if (flags & 2) {
         inst.d.f2C = 1;
