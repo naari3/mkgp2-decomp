@@ -793,6 +793,14 @@ Tried without result this round:
     operator=). Needs them written as the MSL templates.
   - anon_80216568_misc: TextRow::~TextRow is generated before the in-class
     clCpopSuccess::Finish in the target; making it inline drops it.
+    12-02: clCpopSuccess/clCpopFail in a header with `Finish() { delete
+    this; }` in class and -sym on give the whole target extab and .text
+    except that Success::Finish is generated first, before ~TextRow (target:
+    right after it). Moving clCpopSuccess's key function (Draw declared
+    first) changes nothing, data included: the class's inline virtuals are
+    queued before the first generated function. FlowDispatcher_ScopedTimer
+    and MemoryManager_TimedFree (12-02): the ~ScopedTimer opword shims are
+    gone (one-expression form matches).
   - StrPcb_Lifetime_nm1: ~StrPcbBuffer inline in the shared header puts a
     weak copy in StrPcb_Lifetime.cpp first (needs the TUs merged).
   - FlowCardCheck: ~clFlowCCInterface in the class body is generated last;
