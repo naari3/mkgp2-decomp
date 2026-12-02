@@ -6,8 +6,8 @@
 static SpriteResourceId sBannerSprite = { 0x68 };
 
 void clCSSceneGetRace::Draw() {
-    if (spr) {
-        fn_801A0004(spr);
+    if (spr[0]) {
+        fn_801A0004(spr[0]);
     }
     obj->Draw();
 }
@@ -29,7 +29,7 @@ void clCSSceneGetRace::Update() {
         }
         break;
     case 1:
-        spr->alpha = timer / lbl_806DB328;
+        spr[0]->alpha = timer / lbl_806DB328;
         if (timer >= 20) {
             state = 2;
             timer = 0;
@@ -42,7 +42,7 @@ void clCSSceneGetRace::Update() {
         }
         break;
     case 3:
-        spr->alpha = lbl_806DB32C - timer / lbl_806DB328;
+        spr[0]->alpha = lbl_806DB32C - timer / lbl_806DB328;
         if (timer >= 20) {
             state = 4;
             timer = 0;
@@ -56,8 +56,8 @@ void clCSSceneGetRace::Update() {
         break;
     }
     timer++;
-    if (spr) {
-        Sprite_AdvanceAnim(spr, lbl_806DB334);
+    if (spr[0]) {
+        Sprite_AdvanceAnim(spr[0], lbl_806DB334);
     }
     obj->Update();
     SpriteHandle_RecomputeCull(fade);
@@ -70,10 +70,8 @@ clCSSceneGetRace::~clCSSceneGetRace() {
         delete obj;
         obj = 0;
     }
-    /* fakematch (permuter): a one-trip loop hoists the 0 store into r31 ahead
-     * of the null test, as in the target. Natural code: DeleteSprite(spr); */
     for (int i = 0; i < 1; i++) {
-        DeleteSprite(spr);
+        DeleteSprite(spr[i]);
     }
 }
 
@@ -82,7 +80,7 @@ clCSSceneGetRace::clCSSceneGetRace() {
     xc = 0;
     timer = 0;
     state = 0;
-    spr = 0;
+    spr[0] = 0;
     obj = new SceneObj(-1, -1, -1, -1, 5);
     bool show = false;
     if (g_gameMode == 0 && fn_8024F588()->flag == 1 && g_roundIndex != 3 && g_roundIndex != 7) {
@@ -98,8 +96,8 @@ clCSSceneGetRace::clCSSceneGetRace() {
         state = 4;
         done = 1;
     }
-    fn_8023F5B4(&spr, &sBannerSprite, 1, lbl_806DB340, lbl_806DB344);
-    spr->alpha = lbl_806DB330;
+    fn_8023F5B4(&spr[0], &sBannerSprite, 1, lbl_806DB340, lbl_806DB344);
+    spr[0]->alpha = lbl_806DB330;
     ResCtrl rc;
     rc.mode = 2;
     rc.SetSize(lbl_806DB348, lbl_806DB34C);

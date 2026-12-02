@@ -103,7 +103,7 @@ struct clCSSceneGetRace : clSceneInterface {
     int xc;
     int timer;
     int state;
-    Sprite *spr;
+    Sprite *spr[1];
     int fade;
     clCSSceneGetRace();
     ~clCSSceneGetRace();
