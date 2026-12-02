@@ -115,7 +115,7 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
     v188.Set(0.0f, 0.0f, 0.0f);
     v194.Set(0.0f, 0.0f, 0.0f);
     field1cc = 0.0f; field1d0 = yaw;
-    field1d8 = 0.0f; field1dc = 0.0f; field1e0 = 0.0f; field1e4 = 0.0f; field1e8 = 0.0f;
+    field1d8 = 0.0f; damping = 0.0f; currentSpeed = 0.0f; field1e4 = 0.0f; field1e8 = 0.0f;
     v1ec.Set(0.0f, 0.0f, 0.0f);
     v1f8.Set(0.0f, 0.0f, 0.0f);
     MatrixIdentity(&matrix204);

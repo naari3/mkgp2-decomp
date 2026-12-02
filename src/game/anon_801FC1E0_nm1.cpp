@@ -72,8 +72,8 @@ clMnCardT02::clMnCardT02(int arg, int base) : clMnCardT0Interface(base) {
     coins = CreditMgr_GetCoinCount(0, -1);
     field38 = 1;
     slot = 3;
-    field40 = 0;
-    field41 = 0;
+    unavailableShown = 0;
+    creditUnavailable = 0;
     field44 = 0;
     state = 0;
     subState = 0;
@@ -98,9 +98,9 @@ void clMnCardT02::Select() {
     if (this->coins != coins) this->timer = 1201;
     this->coins = coins;
     unsigned char unavailable = CardCreditUnavailable(this);
-    if (unavailable && this->field41 != unavailable && !this->field40 && this->cursor > 0) {
+    if (unavailable && this->creditUnavailable != unavailable && !this->unavailableShown && this->cursor > 0) {
         fn_8020A7CC(this->fader.p, 0, 15, 15);
-        this->field40 = 1;
+        this->unavailableShown = 1;
         this->state = 6;
         this->kind = 5;
     }
@@ -146,7 +146,7 @@ void clMnCardT02::Select() {
         }
         lbl_806D19C0 = 0;
     }
-    this->field41 = unavailable;
+    this->creditUnavailable = unavailable;
 }
 
 void clMnCardT02::Eject() {
@@ -334,7 +334,7 @@ void clMnCardT02::Update() {
             int coins = CreditMgr_GetCoinCount(0, -1);
             if (this->coins != coins) this->timer = 1201;
             this->coins = coins;
-            this->field41 = CardCreditUnavailable(this);
+            this->creditUnavailable = CardCreditUnavailable(this);
             this->state = 5;
         }
         break;

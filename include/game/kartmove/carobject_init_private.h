@@ -39,7 +39,7 @@ struct CarMovementInit {
     MovementState state;
     float field1c0, pad1c4, yaw;
     float field1cc, field1d0, pad1d4;
-    float field1d8, field1dc, field1e0, field1e4, field1e8;
+    float field1d8, damping, currentSpeed, field1e4, field1e8;
     MovementVector v1ec, v1f8;
     Matrix44 matrix204;
     unsigned char field244, field245, field246, pad247;

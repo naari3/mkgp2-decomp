@@ -225,12 +225,12 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
             k->field1d8 += Param(k, 0x30);
             if (k->field1d8 > targetResponse) k->field1d8 = targetResponse;
         }
-        if (k->field1dc > targetDamping) {
-            k->field1dc -= Param(k, 0x38);
-            if (k->field1dc < targetDamping) k->field1dc = targetDamping;
+        if (k->damping > targetDamping) {
+            k->damping -= Param(k, 0x38);
+            if (k->damping < targetDamping) k->damping = targetDamping;
         } else {
-            k->field1dc += Param(k, 0x38);
-            if (k->field1dc > targetDamping) k->field1dc = targetDamping;
+            k->damping += Param(k, 0x38);
+            if (k->damping > targetDamping) k->damping = targetDamping;
         }
         Scale(k->v164, k->field1d8);
         Add(k->v17c, k->v164);
@@ -256,7 +256,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
             Add(k->v17c, velocity);
         }
     }
-    brake = Saturate_Double(k->field2f4 * LUT_Cosine(lbl_806D974C*(k->field1e0/lbl_806D9770)+lbl_806D976C)+lbl_806D96D4, lbl_806D9768, lbl_806D96D4);
+    brake = Saturate_Double(k->field2f4 * LUT_Cosine(lbl_806D974C*(k->currentSpeed/lbl_806D9770)+lbl_806D976C)+lbl_806D96D4, lbl_806D9768, lbl_806D96D4);
     if (k->field2fc == 1 || k->field2fd == 1) brake *= lbl_806D9774*Param(k, 0x18);
     else {
         Saturate_Double(lbl_806D9768+k->field1d8, lbl_806D96D0, lbl_806D96D4);
@@ -354,7 +354,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
         SpeedCurve_UpdateSpeedCap(&k->field08, (float)(lbl_806D97A0*(speed*factor)));
     }
     }
-    k->field1e0 = KartMovement_CalcSpeedWithCoinBonus(k, 0);
+    k->currentSpeed = KartMovement_CalcSpeedWithCoinBonus(k, 0);
     {
         InitVec forward(k->orientation.m[2][0], k->orientation.m[2][1], k->orientation.m[2][2]);
         float sign = Dot(k->v17c, forward) > lbl_806D96D0 ? lbl_806D96D4 : lbl_806D9794;

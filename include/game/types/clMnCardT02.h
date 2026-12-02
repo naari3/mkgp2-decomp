@@ -13,7 +13,7 @@ struct clMnCardT02 : clMnCardT0Interface {
     unsigned char field38;
     char pad39[3];
     int slot;
-    unsigned char field40, field41;
+    unsigned char unavailableShown, creditUnavailable;
     char pad42[2];
     int field44;
     clMnCardT02(int arg, int base);
