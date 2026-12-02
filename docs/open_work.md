@@ -188,6 +188,12 @@ Tried without result this round:
 - anon_801FC1E0_nm1 `const int lbl_806D19C8[2]`: with the plain `int`
   view the load stays after the `subState = N` store (6 lines). `subState`
   as an enum, the table as a defined or `static` object in the unit: same 6.
+- NokoNokoChallenge `volatile g_cupId`: plain `int` reuses the first load
+  (9 lines). `unsigned int`, a `const int *` or no-argument inline helper,
+  a `(unsigned int)` argument: same 9. `CupIndex2(*(int *)&g_cupId)` gives
+  0 lines, but it is the same trick in another place, so it was not landed.
+  `idx--` in CupIndex2: the ternary, early returns either way round, and
+  `if (cup < 9)` first are 3 lines; `cup--` in place is 6.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
