@@ -865,6 +865,31 @@ Tried without result this round:
     the __sinit alone), JointTracks, HudFlow, anon_801FEBD8. Does not fit:
     carobject, clFlowCard (only fn_801BCD38 is out of place), Scene_8014E0C4
     (dtor_801577D4 before fn_80157820's run), resultscene, clItemBoxManager.
+  - clFlowCard (12-02, lane 2): the target extab order is a depth-first
+    walk from the four clFlowCard methods: Draw (0) is followed by the step
+    Draws it calls, in reverse call order (CardEntry 1, CardBuy 2,
+    NameEntry::Draw 3 with DrawKeys 4, CoinWait 5, CardRead 6), Update (7) by
+    NameEntry::Update and its callees, the NameEntry ctor with ~KeyBoard /
+    ~KeyboardGroups from its cleanup, ~CoinWait, the CoinWait, CardEntry and
+    CardBuy steps, the ctors, ~CardRead and the CardRead steps; then
+    ~clFlowCard (54), the ctor (55) with CardRead's ctor and ~Own<SpritePair>,
+    ~clStringNode and clStringNode::Draw (58, 59), fn_801BB474/58C (60, 61)
+    and the vector<KeyGroup> template functions. The .text runs are one per
+    step class, so each step class was its own header under -sym on (the
+    target's string pool even holds "name_entry.hpp"), with the step functions
+    inline and generated out of line on first use. Tested with GC/2.6:
+    `-inline deferred` inlines every small step regardless of
+    inline_max_size, so the original was not deferred. With `-inline noauto
+    -sym on` the steps moved into include/game/clFlowCard/*.hpp (callers
+    before callees, `extern "C" inline`) and `#pragma inline_max_size(48)`,
+    the extab order comes out as above except fn_801BD32C and fn_801C0D94
+    (inlined; they must be defined after all their callers) and the Own<>
+    specializations (non-inline, so generated first; they must be inline).
+    But about 30 functions then differ (regalloc in fn_801BB58C, NameEntry
+    Update/Commit, the ctors), so the deferred-built code needs rework under
+    the non-deferred model. Not landed; the split script was
+    items.py/gen.py-style (cut the file into top-level items by brace depth,
+    move each step class's items into its header in address order).
   - auto_ONKARTHIT_block.c (12-02, n3): fits the -sym on model with six
     files: the KartItem/CarObject main run; the ItemEffect dispatchers and
     ItemEffectDesc_OnApply_* (from CarObject_HandleItemEffect, generated
