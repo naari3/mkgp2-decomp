@@ -171,6 +171,17 @@ strings). Tried without result, so start elsewhere or with a new idea:
   72-132 words off. The weak ~clEnemyItemInterface text_order entry: moving
   the destructor above the constructor in the source sends the destructor
   to the end of .text, not the weak function after the constructor.
+- RivalRun.c (lane 2, 2026-12-02): RivalTactics lane test: `SetLane(f, 1)`,
+  `SetLane(self->follower, 1)` and reading `lane` before/after `f` all CSE
+  the lane load (-4); plain `self->follower->lane` tests are 27 words off.
+  RivalInit timers: plain copies + `courseInfo->speed > lbl_806D738C` put the
+  speed load after the stores (the target loads it before the hold store,
+  so the source read it there, or through something the scheduler knows
+  does not alias `this`), 5 words.
+- Volatile / pun sweep (lane 2, 2026-12-02, scratch scripts): every
+  `volatile` and `*(T *)&x` / `(T &)x` within 30 lines of a marker in the top
+  28 files of the restoration list was tried without it, one at a time.
+  Kept: see commit 2e32b2a78. Nothing else builds OK without its trick.
 
 Restarted 2026-12-02 (n3 lane 1; lane 2 takes the TUs it restored, see the
 board). Removed: extlib.cpp text/extab order (3bb8e232e), CourseTables.c
