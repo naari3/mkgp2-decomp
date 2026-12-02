@@ -13,7 +13,7 @@ struct MenuOwnerView {
     MenuChildView *child;
 };
 extern "C" {
-extern Sprite *lbl_806D17F8, *lbl_806D17FC, *lbl_806D1800, *g_flowCaptionSprite;
+extern Sprite *g_flowBgSprite, *g_flowBannerSprite, *g_flowGuideSprite, *g_flowCaptionSprite;
 extern Sprite *lbl_806D1820, *lbl_806D1840, *lbl_806D1844;
 extern Sprite *lbl_80679280[3], *lbl_8067928C[4];
 extern unsigned char lbl_806D184F, lbl_806D1850;

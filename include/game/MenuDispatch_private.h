@@ -29,7 +29,7 @@ void Sprite_SetAnimParam(Sprite *, int, short);
 void fn_801A0550(Sprite *); void Sprite_Destroy(Sprite *, int);
 int FlowTimer_UpdateDigits();
 int CreditMgr_GetCoinsPerCredit(int);
-extern int lbl_806CFD60, lbl_806D1804, lbl_806D1808, g_flowCaptionTimer, g_flowCaptionKind, lbl_806D1824;
+extern int g_flowBannerState, g_flowGuideMsgId, g_flowGuideState, g_flowCaptionTimer, g_flowCaptionKind, lbl_806D1824;
 extern signed char g_flowCaptionState, lbl_806D184C;
 extern unsigned char g_flowCaptionAlt;
 extern short g_flowCaptionParam;

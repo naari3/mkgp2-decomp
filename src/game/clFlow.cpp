@@ -30,7 +30,7 @@ C_REGION_BEGIN
 
 #pragma cplusplus off
 /* .sdata: reset to -1 when the flow ends (clFlow::~clFlow). */
-int lbl_806CFD60 = -1;
+int g_flowBannerState = -1;
 #include "game/types/CupCourseEntry.h"
 #include "game/types/CourseSelectEntry.h"
 CupCourseEntry GetCourseSelectEntry_data_8049A248[9][8] = {
@@ -257,9 +257,9 @@ struct Menuranking_displayScene : MenuChildView { char state[0x3c - 4]; Menurank
 extern "C"{
 extern "C" { extern Sprite *lbl_80679280[3]; extern Sprite *lbl_8067928C[4]; extern short *lbl_8067929C[5]; }
 extern void *__vt__6clFlow[];
-extern unsigned char lbl_806D17F0, lbl_806D17F1, lbl_806D17F2, lbl_806D17F3, lbl_806D17F4;
-extern int lbl_806CFD60, lbl_806D1804, lbl_806D1808, g_flowCaptionTimer;
-extern Sprite *lbl_806D17F8, *lbl_806D17FC, *lbl_806D1800, *g_flowCaptionSprite;
+extern unsigned char lbl_806D17F0, lbl_806D17F1, lbl_806D17F2, g_flowActive, lbl_806D17F4;
+extern int g_flowBannerState, g_flowGuideMsgId, g_flowGuideState, g_flowCaptionTimer;
+extern Sprite *g_flowBgSprite, *g_flowBannerSprite, *g_flowGuideSprite, *g_flowCaptionSprite;
 extern unsigned char g_flowCaptionAlt, lbl_806D184F, lbl_806D1850;
 extern signed char lbl_806D1858;
 extern signed char g_flowCaptionState;
@@ -316,9 +316,9 @@ PcbSlot_ResetScratchAreas(); CommBroadcast_ClearTable(); SyncSlot_Reset();
 PreloadResource(0x186E); PreloadResource(0x186F); PreloadResource(0x1870); PreloadResource(0x1871);
 PreloadResource(0x1872); PreloadResource(0x1873); PreloadResource(0x1874); PreloadResource(0x1875);
 ProcessSystemTick(0);
-finished=0; lbl_806D17F3=1; lbl_806D17F4=0; lbl_806CFD60=-1;
-lbl_806D17F8=0; lbl_806D17FC=0; lbl_806D1800=0; lbl_806D1804=0;
-lbl_806D1808=0; g_flowCaptionSprite=0; g_flowCaptionTimer=0;
+finished=0; g_flowActive=1; lbl_806D17F4=0; g_flowBannerState=-1;
+g_flowBgSprite=0; g_flowBannerSprite=0; g_flowGuideSprite=0; g_flowGuideMsgId=0;
+g_flowGuideState=0; g_flowCaptionSprite=0; g_flowCaptionTimer=0;
 g_flowCaptionState=0; g_flowCaptionAlt=0; lbl_806D1820=0;
 lbl_806D184F=0; lbl_806D1850=0; lbl_806D1854=lbl_806D9890; lbl_806D1858=0;
 FlowTimer_Set(lbl_806D98B8);
@@ -377,12 +377,12 @@ C_REGION_END
 extern "C"{
 extern void *__vt__6clFlow[];
 extern unsigned char lbl_806D17F4;
-extern unsigned char lbl_806D17F3;
-extern int lbl_806CFD60;
+extern unsigned char g_flowActive;
+extern int g_flowBannerState;
 extern Sprite *lbl_806D1820;
-extern Sprite *lbl_806D17F8;
-extern Sprite *lbl_806D17FC;
-extern Sprite *lbl_806D1800;
+extern Sprite *g_flowBgSprite;
+extern Sprite *g_flowBannerSprite;
+extern Sprite *g_flowGuideSprite;
 extern Sprite *g_flowCaptionSprite;
 extern Sprite *lbl_806D1840;
 extern Sprite *lbl_806D1844;
@@ -416,17 +416,17 @@ lbl_806D17F4 = 0;
 }
 FlowCoinDisplay_Show(-1);
 delete lbl_806D1820;
-delete lbl_806D17F8;
-delete lbl_806D17FC;
-delete lbl_806D1800;
+delete g_flowBgSprite;
+delete g_flowBannerSprite;
+delete g_flowGuideSprite;
 delete g_flowCaptionSprite;
 lbl_806D1820 = 0;
-lbl_806CFD60 = -1;
-lbl_806D17F8 = 0;
-lbl_806D17FC = 0;
-lbl_806D1800 = 0;
+g_flowBannerState = -1;
+g_flowBgSprite = 0;
+g_flowBannerSprite = 0;
+g_flowGuideSprite = 0;
 g_flowCaptionSprite = 0;
-lbl_806D17F3 = 0;
+g_flowActive = 0;
 delete lbl_806D1840;
 delete lbl_806D1844;
 lbl_806D1840 = 0;
@@ -459,7 +459,7 @@ C_REGION_END
 #include "game/FlowScene.h"
 #include "game/SpritePairOwner.h"
 extern "C"{
-extern Sprite *lbl_806D17F8, *lbl_806D17FC, *lbl_806D1800, *g_flowCaptionSprite;
+extern Sprite *g_flowBgSprite, *g_flowBannerSprite, *g_flowGuideSprite, *g_flowCaptionSprite;
 extern Sprite *lbl_806D1820, *lbl_806D1840, *lbl_806D1844;
 extern Sprite *lbl_80679280[3], *lbl_8067928C[4];
 extern unsigned char lbl_806D184F, lbl_806D1850;
@@ -483,7 +483,7 @@ void Sprite_SetAnimParam_p15(Sprite *, int, short);
 void fn_801A0550(struct Sprite *); void Sprite_Destroy(struct Sprite *, int);
 int FlowTimer_UpdateDigits();
 int CreditMgr_GetCoinsPerCredit(int);
-extern int lbl_806CFD60, lbl_806D1804, lbl_806D1808, g_flowCaptionTimer, g_flowCaptionKind, lbl_806D1824;
+extern int g_flowBannerState, g_flowGuideMsgId, g_flowGuideState, g_flowCaptionTimer, g_flowCaptionKind, lbl_806D1824;
 extern signed char lbl_806D184C;
 extern signed char g_flowCaptionState;
 extern unsigned char g_flowCaptionAlt;
@@ -572,34 +572,34 @@ case 42: finished = 1; break;
 case 0: case 1: default: break;
 }
 }
-if (lbl_806CFD60 != -1) {
-if (lbl_806D17F8) Sprite_AdvanceAnim(lbl_806D17F8, lbl_806D9924);
-if (lbl_806D17FC) {
-if (lbl_806CFD60 == 0) {
-if (!Sprite_AdvanceAnim(lbl_806D17FC, lbl_806D9924)) {
-Sprite_SetupAnim(lbl_806D17FC, 0x4C, 1, 0);
-SpriteAnim_SetFlag(lbl_806D17FC, 1);
-++lbl_806CFD60;
+if (g_flowBannerState != -1) {
+if (g_flowBgSprite) Sprite_AdvanceAnim(g_flowBgSprite, lbl_806D9924);
+if (g_flowBannerSprite) {
+if (g_flowBannerState == 0) {
+if (!Sprite_AdvanceAnim(g_flowBannerSprite, lbl_806D9924)) {
+Sprite_SetupAnim(g_flowBannerSprite, 0x4C, 1, 0);
+SpriteAnim_SetFlag(g_flowBannerSprite, 1);
+++g_flowBannerState;
 }
-} else if (lbl_806CFD60 == 1) Sprite_AdvanceAnim(lbl_806D17FC, lbl_806D9924);
+} else if (g_flowBannerState == 1) Sprite_AdvanceAnim(g_flowBannerSprite, lbl_806D9924);
 }
 }
-if (lbl_806D1800) {
-unsigned char active = Sprite_AdvanceAnim(lbl_806D1800, lbl_806D9924);
-if (lbl_806D1808 == 0 && !active) {
-Sprite_SetupAnim(lbl_806D1800, 0x1DD, 0, 0);
-Sprite_SetAnimParam_p15(lbl_806D1800, 0x1AD4, (short)lbl_806D1804);
-fn_801A0550(lbl_806D1800);
-Sprite *sprite = lbl_806D1800;
+if (g_flowGuideSprite) {
+unsigned char active = Sprite_AdvanceAnim(g_flowGuideSprite, lbl_806D9924);
+if (g_flowGuideState == 0 && !active) {
+Sprite_SetupAnim(g_flowGuideSprite, 0x1DD, 0, 0);
+Sprite_SetAnimParam_p15(g_flowGuideSprite, 0x1AD4, (short)g_flowGuideMsgId);
+fn_801A0550(g_flowGuideSprite);
+Sprite *sprite = g_flowGuideSprite;
 sprite->x = lbl_806D98F8;
 sprite->y = lbl_806D98FC;
-SpriteAnim_SetFlag(lbl_806D1800, 1);
-++lbl_806D1808;
+SpriteAnim_SetFlag(g_flowGuideSprite, 1);
+++g_flowGuideState;
 }
-if (lbl_806D1808 == 2 && !active) {
-Sprite_Destroy(lbl_806D1800, 1);
-lbl_806D1800 = 0;
-lbl_806D1808 = 0;
+if (g_flowGuideState == 2 && !active) {
+Sprite_Destroy(g_flowGuideSprite, 1);
+g_flowGuideSprite = 0;
+g_flowGuideState = 0;
 }
 }
 if (g_flowCaptionSprite) {
@@ -713,7 +713,7 @@ C_REGION_END
 #include "game/FlowScene.h"
 #include "game/SpritePairOwner.h"
 extern "C"{
-extern Sprite *lbl_806D17F8, *lbl_806D17FC, *lbl_806D1800, *g_flowCaptionSprite;
+extern Sprite *g_flowBgSprite, *g_flowBannerSprite, *g_flowGuideSprite, *g_flowCaptionSprite;
 extern Sprite *lbl_806D1820, *lbl_806D1840, *lbl_806D1844;
 extern Sprite *lbl_80679280[3], *lbl_8067928C[4];
 extern unsigned char lbl_806D184F, lbl_806D1850;
@@ -730,9 +730,9 @@ void SpriteHandle_DrawAllLayersThunk1();
 }
 extern "C"const float lbl_806D9890;
 void clFlow::Draw() {
-if (lbl_806D17F8) SpriteAnim_Draw(lbl_806D17F8);
-if (lbl_806D17FC) SpriteAnim_Draw(lbl_806D17FC);
-if (lbl_806D1800) SpriteAnim_Draw(lbl_806D1800);
+if (g_flowBgSprite) SpriteAnim_Draw(g_flowBgSprite);
+if (g_flowBannerSprite) SpriteAnim_Draw(g_flowBannerSprite);
+if (g_flowGuideSprite) SpriteAnim_Draw(g_flowGuideSprite);
 if (g_flowCaptionSprite) SpriteAnim_Draw(g_flowCaptionSprite);
 if (child) child->Draw();
 if (lbl_806D184F || lbl_806D1850) {
@@ -780,39 +780,39 @@ C_REGION_END
 #pragma cplusplus on
 extern "C"{
 extern int g_gameMode;
-extern int lbl_806CFD60;
-extern Sprite *lbl_806D17F8;
-extern Sprite *lbl_806D17FC;
+extern int g_flowBannerState;
+extern Sprite *g_flowBgSprite;
+extern Sprite *g_flowBannerSprite;
 void Sprite_Destroy(struct Sprite *, int);
 }
 extern "C"int SetupBgSprites(unsigned char enable) {
-if (lbl_806CFD60 >= 0 && enable == 1) {
+if (g_flowBannerState >= 0 && enable == 1) {
 return 0;
 }
-if (lbl_806CFD60 == -1 && enable == 0) {
+if (g_flowBannerState == -1 && enable == 0) {
 return 0;
 }
 if (enable) {
-lbl_806CFD60 = 0;
+g_flowBannerState = 0;
 switch (g_gameMode) {
 case 1:
-lbl_806D17F8 = new Sprite(0x199, 1, 0);
+g_flowBgSprite = new Sprite(0x199, 1, 0);
 break;
 case 2:
-lbl_806D17F8 = new Sprite(0x198, 1, 0);
+g_flowBgSprite = new Sprite(0x198, 1, 0);
 break;
 case 0:
 default:
-lbl_806D17F8 = new Sprite(0x197, 1, 0);
+g_flowBgSprite = new Sprite(0x197, 1, 0);
 break;
 }
-lbl_806D17FC = new Sprite(0x4B, 1, 0);
+g_flowBannerSprite = new Sprite(0x4B, 1, 0);
 } else {
-Sprite_Destroy(lbl_806D17F8, 1);
-Sprite_Destroy(lbl_806D17FC, 1);
-lbl_806CFD60 = -1;
-lbl_806D17F8 = 0;
-lbl_806D17FC = 0;
+Sprite_Destroy(g_flowBgSprite, 1);
+Sprite_Destroy(g_flowBannerSprite, 1);
+g_flowBannerState = -1;
+g_flowBgSprite = 0;
+g_flowBannerSprite = 0;
 }
 return 1;
 }
@@ -826,12 +826,12 @@ C_REGION_BEGIN
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
-extern struct Sprite *lbl_806D17F8;
-extern struct Sprite *lbl_806D17FC;
+extern struct Sprite *g_flowBgSprite;
+extern struct Sprite *g_flowBannerSprite;
 extern int g_gameMode;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 int FlowModeBanner_SetAnim(unsigned char flag) {
-void *sprite = lbl_806D17FC;
+void *sprite = g_flowBannerSprite;
 if (sprite == 0) {
 return 0;
 }
@@ -840,14 +840,14 @@ Sprite_SetupAnim(sprite, 0x1E2, 1, 0);
 } else {
 switch (g_gameMode) {
 case 1:
-Sprite_SetupAnim(lbl_806D17F8, 0x199, 1, 0);
+Sprite_SetupAnim(g_flowBgSprite, 0x199, 1, 0);
 break;
 case 2:
-Sprite_SetupAnim(lbl_806D17F8, 0x198, 1, 0);
+Sprite_SetupAnim(g_flowBgSprite, 0x198, 1, 0);
 break;
 case 0:
 default:
-Sprite_SetupAnim(lbl_806D17F8, 0x197, 1, 0);
+Sprite_SetupAnim(g_flowBgSprite, 0x197, 1, 0);
 break;
 }
 }
@@ -864,10 +864,10 @@ return 1;
 C_REGION_END
 #pragma cplusplus on
 extern "C"{
-extern Sprite *lbl_806D1800;
-extern int lbl_806D1804;
-extern int lbl_806D1808;
-extern unsigned char lbl_806D17F3;
+extern Sprite *g_flowGuideSprite;
+extern int g_flowGuideMsgId;
+extern int g_flowGuideState;
+extern unsigned char g_flowActive;
 extern const float lbl_806D98F8;
 extern const float lbl_806D98FC;
 void Sprite_SetAnimParam_p11(void *sprite, int id, short value);
@@ -879,16 +879,16 @@ sprite->x = x;
 sprite->y = y;
 }
 extern "C"int FlowGuide_Open(int value) {
-if (!lbl_806D17F3) {
+if (!g_flowActive) {
 return 0;
 }
-Sprite_Destroy(lbl_806D1800, 1);
-lbl_806D1804 = value;
-lbl_806D1800 = new Sprite(0xC8, 0, 0);
-Sprite_SetAnimParam_p11(lbl_806D1800, 0x1AD4, value);
-fn_801A0550(lbl_806D1800);
-SpriteObj_SetPos(lbl_806D1800, lbl_806D98F8, lbl_806D98FC);
-lbl_806D1808 = 0;
+Sprite_Destroy(g_flowGuideSprite, 1);
+g_flowGuideMsgId = value;
+g_flowGuideSprite = new Sprite(0xC8, 0, 0);
+Sprite_SetAnimParam_p11(g_flowGuideSprite, 0x1AD4, value);
+fn_801A0550(g_flowGuideSprite);
+SpriteObj_SetPos(g_flowGuideSprite, lbl_806D98F8, lbl_806D98FC);
+g_flowGuideState = 0;
 return 1;
 }
 #pragma cplusplus reset
@@ -901,10 +901,10 @@ C_REGION_BEGIN
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
-extern struct Sprite *lbl_806D1800;
-extern int lbl_806D1804;
-extern int lbl_806D1808;
-extern unsigned char lbl_806D17F3;
+extern struct Sprite *g_flowGuideSprite;
+extern int g_flowGuideMsgId;
+extern int g_flowGuideState;
+extern unsigned char g_flowActive;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 extern void Sprite_SetAnimParam_p10(void *sprite, int id, int value);
 void fn_801A0550(struct Sprite *);
@@ -919,19 +919,19 @@ sprite->y = y;
 }
 extern void Sprite_InitWithAnim(void *sprite, int anim, int loop, int arg);
 int FlowGuide_SetText(int value) {
-struct Sprite *sprite = lbl_806D1800;
+struct Sprite *sprite = g_flowGuideSprite;
 if (sprite == 0) {
 return 0;
 }
-if (lbl_806D1808 != 1) {
+if (g_flowGuideState != 1) {
 return 0;
 }
-lbl_806D1804 = value;
+g_flowGuideMsgId = value;
 Sprite_SetupAnim(sprite, 0x1DD, 0, 0);
-Sprite_SetAnimParam_p10(lbl_806D1800, 0x1AD4, (short)value);
-fn_801A0550(lbl_806D1800);
-SpriteObj_SetPos_p10(lbl_806D1800, lbl_806D98F8, lbl_806D98FC);
-SpriteAnim_SetFlag(lbl_806D1800, 1);
+Sprite_SetAnimParam_p10(g_flowGuideSprite, 0x1AD4, (short)value);
+fn_801A0550(g_flowGuideSprite);
+SpriteObj_SetPos_p10(g_flowGuideSprite, lbl_806D98F8, lbl_806D98FC);
+SpriteAnim_SetFlag(g_flowGuideSprite, 1);
 return 1;
 }
 #pragma cplusplus reset
@@ -943,10 +943,10 @@ return 1;
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
-extern struct Sprite *lbl_806D1800;
-extern int lbl_806D1804;
-extern int lbl_806D1808;
-extern unsigned char lbl_806D17F3;
+extern struct Sprite *g_flowGuideSprite;
+extern int g_flowGuideMsgId;
+extern int g_flowGuideState;
+extern unsigned char g_flowActive;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 extern void Sprite_SetAnimParam_p9(void *sprite, int id, int value);
 void fn_801A0550(struct Sprite *);
@@ -961,19 +961,19 @@ sprite->y = y;
 }
 extern void Sprite_InitWithAnim(void *sprite, int anim, int loop, int arg);
 int FlowGuide_Close(void) {
-struct Sprite *sprite = lbl_806D1800;
+struct Sprite *sprite = g_flowGuideSprite;
 if (sprite == 0) {
 return 0;
 }
-if (lbl_806D1808 != 1) {
+if (g_flowGuideState != 1) {
 return 0;
 }
 Sprite_SetupAnim(sprite, 0xC7, 0, 0);
-Sprite_SetAnimParam_p9(lbl_806D1800, 0x1AD4, (short)lbl_806D1804);
-fn_801A0550(lbl_806D1800);
-SpriteObj_SetPos_p9(lbl_806D1800, lbl_806D98F8, lbl_806D98FC);
-SpriteAnim_SetFlag(lbl_806D1800, 0);
-lbl_806D1808 = 2;
+Sprite_SetAnimParam_p9(g_flowGuideSprite, 0x1AD4, (short)g_flowGuideMsgId);
+fn_801A0550(g_flowGuideSprite);
+SpriteObj_SetPos_p9(g_flowGuideSprite, lbl_806D98F8, lbl_806D98FC);
+SpriteAnim_SetFlag(g_flowGuideSprite, 0);
+g_flowGuideState = 2;
 return 1;
 }
 #pragma cplusplus reset
@@ -985,13 +985,13 @@ return 1;
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
-extern struct Sprite *lbl_806D1800;
-extern int lbl_806D1808;
+extern struct Sprite *g_flowGuideSprite;
+extern int g_flowGuideState;
 int FlowGuide_IsActive(void) {
-if (lbl_806D1800 != 0) {
+if (g_flowGuideSprite != 0) {
 return 1;
 }
-return lbl_806D1808 != 0;
+return g_flowGuideState != 0;
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
