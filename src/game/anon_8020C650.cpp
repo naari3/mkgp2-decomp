@@ -12,13 +12,13 @@ struct FlowMgrInfo {
     int chara;
     int pad168;
     int mode;
-    int f170;
-    int f174;
-    int f178;
-    int f17C;
-    int f180;
+    int roundIndex;
+    int cup;
+    int longRound;
+    int reverse;
+    int variant;
     int pad184;
-    int f188[3];
+    int items[3];
 };
 
 extern "C" {
@@ -73,13 +73,13 @@ void clMnSystem01::Update() {
             int i;
             mode = fn_801FE404()->mode;
             chara = fn_801FE404()->chara;
-            f08 = fn_801FE404()->f174;
-            f0C = fn_801FE404()->f178;
-            f10 = fn_801FE404()->f180;
-            f14 = fn_801FE404()->f17C;
-            f48 = fn_801FE404()->f170;
+            cup = fn_801FE404()->cup;
+            longRound = fn_801FE404()->longRound;
+            variant = fn_801FE404()->variant;
+            reverse = fn_801FE404()->reverse;
+            roundIndex = fn_801FE404()->roundIndex;
             for (i = 0; i < 3; i++) {
-                f30[i] = fn_801FE404()->f188[i];
+                items[i] = fn_801FE404()->items[i];
             }
             delete task;
             task = 0;

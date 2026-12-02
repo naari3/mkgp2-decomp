@@ -4,15 +4,15 @@
 typedef struct FlowMgrInfo {
     char pad000[0x164];
     int chara;
-    int f168;
+    int role;
     int mode;
-    int f170;
-    int f174;
-    int f178;
-    int f17C;
-    int f180;
+    int roundIndex;
+    int cup;
+    int longRound;
+    int reverse;
+    int variant;
     int pad184;
-    int f188[3];
+    int items[3];
     unsigned char f194;
 } FlowMgrInfo;
 

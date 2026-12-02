@@ -14,12 +14,12 @@ struct clSceneInterface {
 };
 struct clEzTopInterface : clSceneInterface {
     virtual void Destroy();
-    int f08, f0C, f10, f14;
+    int cup, longRound, variant, reverse;
     char pad18[0x28 - 0x18];
-    int f28;
+    int role;
     int pad2C;
-    int f30[3];
-    int chara, pad40, mode, f48;
+    int items[3];
+    int chara, pad40, mode, roundIndex;
     char pad4C[0x5C - 0x4C];
     clEzTopInterface();
     ~clEzTopInterface() {}

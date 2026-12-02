@@ -31,7 +31,7 @@ clMnSystem::clMnSystem() : task(0), state(0) {
         if (fn_801FE404()->mode == 0) {
             g_ccClass = 2;
         }
-        f28 = g_localPcbRole;
+        role = g_localPcbRole;
         lbl_806D12B0 = 1;
         if (cfg->f0F) {
             state = 1;
@@ -51,14 +51,14 @@ clMnSystem::clMnSystem() : task(0), state(0) {
 }
 
 clMnSystem::~clMnSystem() {
-    g_cupId = f08;
-    g_longRoundFlag = f0C;
-    SetReverseRoundFlag(f14);
-    g_courseVariantIdx = f10;
-    g_roundIndex = f48;
-    lbl_806D1264[0] = f30[0];
-    lbl_806D1264[1] = f30[1];
-    lbl_806D1264[2] = f30[2];
+    g_cupId = cup;
+    g_longRoundFlag = longRound;
+    SetReverseRoundFlag(reverse);
+    g_courseVariantIdx = variant;
+    g_roundIndex = roundIndex;
+    lbl_806D1264[0] = items[0];
+    lbl_806D1264[1] = items[1];
+    lbl_806D1264[2] = items[2];
     fn_8011F86C();
     clRom_DumpListOverlay();
     if (fn_8019083C(1)) {
@@ -124,7 +124,7 @@ void clMnSystem::StartTask(int st) {
         case 0:
             DemoFlow_ResetTwoFlags();
             if (g_localPcbRole != 0) {
-                f28 = 0;
+                role = 0;
                 SetLocalPcbRole(0);
             }
             OperationClock_Commit();
@@ -162,11 +162,11 @@ void clMnSystem::OnTaskDone(int st) {
             clMnSystem01 *menu = static_cast<clMnSystem01 *>(fn_80271340(task, 0, CardMenuRoot_RTTI_806D0310, SceneBase_RTTI_806D0308, 0));
             mode = fn_801FE404()->mode;
             chara = fn_801FE404()->chara;
-            f08 = menu->f08;
-            f0C = menu->f0C;
-            f10 = menu->f10;
-            f14 = menu->f14;
-            f48 = menu->f48;
+            cup = menu->cup;
+            longRound = menu->longRound;
+            variant = menu->variant;
+            reverse = menu->reverse;
+            roundIndex = menu->roundIndex;
         }
         task->Destroy();
         task = 0;
@@ -178,11 +178,11 @@ void clMnSystem::OnTaskDone(int st) {
                 CreateInputState();
             }
             if (fn_801FE404()->f194) {
-                f28 = 0;
+                role = 0;
                 SetLocalPcbRole(0);
                 {
                     FlowMgrInfo *st = fn_801FE404();
-                    st->f168 = 0;
+                    st->role = 0;
                 }
                 StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
                 StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
@@ -192,9 +192,9 @@ void clMnSystem::OnTaskDone(int st) {
             }
             break;
         case 1:
-            f28 = fn_801FE404()->f168;
+            role = fn_801FE404()->role;
             if (lbl_806D12B0) {
-                if (f28 > 0) {
+                if (role > 0) {
                     mode = 2;
                     fn_801FE404()->mode = mode;
                 }
@@ -204,7 +204,7 @@ void clMnSystem::OnTaskDone(int st) {
             }
             break;
         case 2:
-            f28 = fn_801FE404()->f168;
+            role = fn_801FE404()->role;
             if (lbl_806D12B0) {
                 state = 3;
             } else {
@@ -214,7 +214,7 @@ void clMnSystem::OnTaskDone(int st) {
         case 3: {
             int i;
             for (i = 0; i < 3; i++) {
-                f30[i] = fn_801FE404()->f188[i];
+                items[i] = fn_801FE404()->items[i];
             }
             state = 4;
             break;
