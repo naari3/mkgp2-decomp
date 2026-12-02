@@ -2965,10 +2965,12 @@ void NameEntry::Draw() {
     DrawKeys();
     for (int i = 0; i < 5; i++) {
         ResCtrl rc;
-        /* fakematch (hand): the target adds the member offset after the index
-         * (`slwi; addi 0x28; lhzx`), i.e. (this + index) + offsetof(name).
-         * natural: unsigned int ch = name.Get(i); */
-        unsigned int ch = *(unsigned short *)((char *)this + (i + 1) * 2 + 0x28);
+        /* fakematch (hand): the unsigned long index keeps `(i + 1) * 2 + 0x28`
+         * apart from the base (`slwi; addi; lhzx`); an int index folds the + 1
+         * into the displacement. natural: unsigned int ch = name.Get(i + 1);
+         * with Get(unsigned long n) { return c[n]; } (same code, but using the
+         * inline moves "name_entry.hpp" ahead of the class names in .rodata). */
+        unsigned int ch = name.c[(unsigned long)(i + 1)];
         if (ch == 0x8140) {
             rc.resId = 0x2AF7;
         } else if (ch != 0x8162) {
