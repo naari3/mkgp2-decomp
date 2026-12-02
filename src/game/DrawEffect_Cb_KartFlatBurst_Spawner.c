@@ -25,7 +25,7 @@ void DrawEffect_Cb_KartFlatBurst_Spawner(DrawEffect *self)
                 e->pos.x = Rand_RangeFloat(lbl_806D56D4, lbl_806D56AC);
                 e->pos.y = Rand_RangeFloat(lbl_806D56CC, lbl_806D56D8);
                 e->pos.z = Rand_RangeFloat(lbl_806D56DC, lbl_806D56CC);
-                Vec3_Scale(&e->pos, &e->pos, lbl_806D56C8);
+                Vec3_Scale(lbl_806D56C8, &e->pos, &e->pos);
                 Vec2_RotateY(&e->pos, &e->pos, self->rot.y);
                 Vec3_Add_DestFirst(&e->pos, &self->pos, &e->pos);
             }

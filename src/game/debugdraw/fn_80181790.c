@@ -29,8 +29,7 @@ extern void GXLoadPosMtxImm(float m[3][4], int id);
 extern void GXBegin(int prim, int fmt, int n);
 extern void HSD_StateInvalidate(int mask);
 
-void fn_80181790(void *scene, unsigned char r, unsigned char g, unsigned char b, unsigned char a,
-                 float depth, unsigned char additive) {
+void fn_80181790(void *scene, unsigned char r, float depth, unsigned char g, unsigned char b, unsigned char a, unsigned char additive) {
     float mtx[3][4];
     float fov;
     float aspect;

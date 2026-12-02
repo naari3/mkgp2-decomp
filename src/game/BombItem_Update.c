@@ -5,7 +5,7 @@ extern float BuildOrientationFromYaw(float);
 extern void GetSpawnPosition(Vec *, float, float, float);
 extern void ItemObject_DecrementCategoryBudget(BombItem *);
 extern BombItem *ItemObject_SpawnWithAlias(int, int);
-extern int Item_AdvanceTetherToJoint13(BombItem *, float *, float, float, float);
+extern int Item_AdvanceTetherToJoint13(float, float, float, BombItem *, float *);
 extern void Item_DecayVelocityScalar(BombItem *, float);
 extern int Item_OrbitAnchorKart(BombItem *, Vec *, unsigned int, float, float);
 #ifdef __MWERKS__
@@ -101,7 +101,7 @@ void BombItem_Update(BombItem *item)
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(item, &work->tether, work->tetherScale, 0.08726644515991211f, 0.08726644515991211f)) {
+            if (Item_AdvanceTetherToJoint13(work->tetherScale, 0.08726644515991211f, 0.08726644515991211f, item, &work->tether)) {
                 item->visible = 0;
                 item->state = 3;
                 item->phase = 0;

@@ -6,7 +6,7 @@
 extern void Vec3_Copy(Vec *dst, const Vec *src);
 extern void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 extern float Vec3_Magnitude_Wrapper(const Vec *v);
-extern void Vec3_Scale(Vec *dst, const Vec *src, float scale);
+extern void Vec3_Scale(float scale, Vec *dst, const Vec *src);
 extern void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 
 extern float Vec3_DistanceSqrt(const Vec *a, const Vec *b);
@@ -51,7 +51,7 @@ void ItemObject_CheckPairCollision(ItemObject *a, ItemObject *b)
                 obj[i]->hitState = 2;
                 obj[i]->hitSource = 1;
                 Vec3_Subtract_DestFirst(&d, &pos[i], &pos[1 - i]);
-                Vec3_Scale(&d, &d, rad[1 - i] * (1.0f / Vec3_Magnitude_Wrapper(&d)));
+                Vec3_Scale(rad[1 - i] * (1.0f / Vec3_Magnitude_Wrapper(&d)), &d, &d);
                 Vec3_Add_DestFirst(&obj[i]->hitImpulse, &d, &obj[1 - i]->velocity);
             }
         }

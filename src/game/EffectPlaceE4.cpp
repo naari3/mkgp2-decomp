@@ -30,7 +30,7 @@ extern void VfxSlot_SetPositionFromVec(void *, PlaceE4Vec *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, PlaceE4Vec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetScaleUniform(void *, float);
+void VfxSlot_SetScaleUniform(float, void *);
 #ifdef __MWERKS__
 void Effect_SparkSpray_PlaceChildren(PlaceE4Effect *, PlaceE4Vec, float, float);
 #else
@@ -51,7 +51,7 @@ void Effect_TwoChildPlace_AndForward_E4(PlaceE4Effect *effect, const PlaceE4Vec 
                 group->children[i]->scale = effect->scale;
                 group->children[i]->alpha = effect->alpha;
                 VfxSlot_SetPositionFromVec(group->children[i]->slot, group->children[i]->position);
-                VfxSlot_SetScaleUniform(group->children[i]->slot, group->children[i]->scale);
+                VfxSlot_SetScaleUniform(group->children[i]->scale, group->children[i]->slot);
                 group->children[i]->visible = 1;
             }
         }

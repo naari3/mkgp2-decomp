@@ -95,7 +95,7 @@ static inline void AnimateAllDrive(Normal3D *self) {
         HSD_AObjInvokeCallBacks();
     }
 }
-extern "C" int Object_DriveAnimAndSkin(Normal3D *self, Normal3D *source, float frame, float speed)
+extern "C" int Object_DriveAnimAndSkin(Normal3D *self, float frame, float speed, Normal3D *source)
 {
     if (!self->root) return 0;
     PrepareRotations(self);

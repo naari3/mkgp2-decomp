@@ -49,7 +49,7 @@ extern void VfxSlot_SetPositionFromVec(void *, HitVec *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, HitVec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetRotationZ(void *, float);
+void VfxSlot_SetRotationZ(float, void *);
 void VfxSlot_SetScaleVec3(void *, float, float, float);
 unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 
@@ -118,7 +118,7 @@ void Effect_HitFlash_Update(HitEffect *effect) {
     }
     effect->scale = effect->initialScale * effect->fade;
     VfxSlot_SetPositionFromVec(effect->slot, effect->position);
-    VfxSlot_SetRotationZ(effect->slot, effect->yaw);
+    VfxSlot_SetRotationZ(effect->yaw, effect->slot);
     {
         float one, anisotropy, scale;
         anisotropy = effect->anisotropy;

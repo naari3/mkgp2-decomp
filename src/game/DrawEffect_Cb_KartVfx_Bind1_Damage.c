@@ -43,11 +43,11 @@ void DrawEffect_Cb_KartVfx_Bind1_Damage(DrawEffect *self)
     tmp = off;
     Mtx44_TransformVec3(&world, m, &tmp);
     Vec3_Subtract_DestFirst(&off, &world, (Vec *)(lbl_805DF3D0 + 0x80));
-    Vec3_Scale(&off, &off, self->scale * (lbl_806D5234 * (lbl_806D51C4 / Vec3_Magnitude_Wrapper(&off))));
+    Vec3_Scale(self->scale * (lbl_806D5234 * (lbl_806D51C4 / Vec3_Magnitude_Wrapper(&off))), &off, &off);
     Vec3_Add_DestFirst(&self->pos, &world, &off);
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimer(&self->timers[0]);
     DrawEffect_TickTimer(&self->timers[1]);
     DrawEffect_TickTimer(&self->timers[2]);

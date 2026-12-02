@@ -5,7 +5,7 @@
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void Object_SetColorAlphaOnly(void *obj, int idx, float a);
+extern void Object_SetColorAlphaOnly(void *obj, float a, int idx);
 extern void Object_SetJObjPositionXYZ(void *obj, float x, float y, float z);
 
 /* --- extern decls: sda21-referenced data --- */
@@ -97,9 +97,9 @@ void TornadoEffect_ApplyItemVisual_Secondary(TornadoEffect *e, int item, int fla
         case 0x4F:
             Object_SetJObjPositionXYZ(TE_PTR(e, 0xA8), e->modelMatrix[12], e->modelMatrix[13], e->modelMatrix[14]);
             if (e->tireEffectsEnabled == 1) {
-                Object_SetColorAlphaOnly(TE_PTR(e, 0xA8), 0, lbl_806D28D4);
+                Object_SetColorAlphaOnly(TE_PTR(e, 0xA8), lbl_806D28D4, 0);
             } else {
-                Object_SetColorAlphaOnly(TE_PTR(e, 0xA8), 0, lbl_806D28D8);
+                Object_SetColorAlphaOnly(TE_PTR(e, 0xA8), lbl_806D28D8, 0);
             }
             e->renderFrames = 0x3C;
             break;

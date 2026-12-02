@@ -1,5 +1,4 @@
-int Math_Segment2DIntersect(float *outT, float *outPos, float ax, float ay, float bx, float by,
-                            float cx, float cy, float dx, float dy) {
+int Math_Segment2DIntersect(float ax, float ay, float bx, float by, float cx, float cy, float dx, float dy, float *outT, float *outPos) {
     float abx = bx - ax;
     float aby = by - ay;
     float cdx = dx - cx;

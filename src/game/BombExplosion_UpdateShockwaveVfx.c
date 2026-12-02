@@ -38,7 +38,7 @@ static inline unsigned char ItemObject_RaycastWallStub_ByValue(Vec from, Vec to,
 #define ItemObject_RaycastWallStub ItemObject_RaycastWallStub_ByValue
 #endif
 extern void Vec3_Subtract_DestFirst(void *dst, const void *a, const void *b);
-extern void Vec3_Scale(Vec *out, const Vec *in, float s);
+extern void Vec3_Scale(float s, Vec *out, const Vec *in);
 extern void Vec3_ScaleXZ(Vec *out, const Vec *in, float s);
 extern void Vec3_Add_DestFirst(void *dst, const void *a, const void *b);
 extern float Vec3_ToYaw(const Vec *v);
@@ -48,9 +48,9 @@ extern float FAbs_FloatAsDouble(float x);
 extern double atan2(double y, double x);
 extern void Matrix4_Identity(float m[4][4]);
 extern void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float x, float y, float z);
-extern void Matrix4_PreMultiplyRotX(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyRotY(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyRotZ(float dst[4][4], float src[4][4], float a);
+extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
 #else
@@ -153,7 +153,7 @@ void BombExplosion_UpdateShockwaveVfx(ItemObject *self, void *mtx)
     blocked = ItemObject_RaycastWallStub(ctr, self->position, &hit, &nrm);
     if (blocked) {
         Vec3_Subtract_DestFirst(&d, &self->position, &ctr);
-        Vec3_Scale(&d, &d, (1.0f / dist) * Vec3_HorizontalDistance(&ctr, &hit));
+        Vec3_Scale((1.0f / dist) * Vec3_HorizontalDistance(&ctr, &hit), &d, &d);
         Vec3_Add_DestFirst(&hit, &ctr, &d);
         GetSpawnPosition(&d, 0.0f, 0.0f, -1.0f);
         Vec2_RotateY(&d, &d, Vec3_ToYaw(&nrm));
@@ -184,8 +184,8 @@ void BombExplosion_UpdateShockwaveVfx(ItemObject *self, void *mtx)
             e->rot.z = atan2(rel.y, rel.x);
             Matrix4_Identity(m2);
             Mtx44_Scale_PerAxis(m2, m2, e->scale * sx, e->scale, e->scale);
-            Matrix4_PreMultiplyRotZ(m2, m2, e->rot.z);
-            Matrix4_PreMultiplyRotY(m2, m2, e->rot.y);
+            Matrix4_PreMultiplyRotZ(e->rot.z, m2, m2);
+            Matrix4_PreMultiplyRotY(e->rot.y, m2, m2);
             Mtx44_Translate(m2, m2, e->pos);
             DbgScene_CopyMatrix3x4Transpose(e->slot.mtx, m2);
             VfxSlot_TickAnim(&e->slot, 1);
@@ -225,11 +225,11 @@ void BombExplosion_UpdateShockwaveVfx(ItemObject *self, void *mtx)
                     sy = 4.0f;
                 }
                 Matrix4_Identity(m3);
-                Matrix4_PreMultiplyRotX(m3, m3, -1.570796f);
+                Matrix4_PreMultiplyRotX(-1.570796f, m3, m3);
                 Mtx44_Scale_PerAxis(m3, m3, e->scale, e->scale, e->scale * sy);
-                Matrix4_PreMultiplyRotZ(m3, m3, e->rot.z);
-                Matrix4_PreMultiplyRotX(m3, m3, e->rot.x);
-                Matrix4_PreMultiplyRotY(m3, m3, e->rot.y);
+                Matrix4_PreMultiplyRotZ(e->rot.z, m3, m3);
+                Matrix4_PreMultiplyRotX(e->rot.x, m3, m3);
+                Matrix4_PreMultiplyRotY(e->rot.y, m3, m3);
                 Mtx44_Translate(m3, m3, e->pos);
                 DbgScene_CopyMatrix3x4Transpose(e->slot.mtx, m3);
                 e->slot.visible = 1;
@@ -277,11 +277,11 @@ void BombExplosion_UpdateShockwaveVfx(ItemObject *self, void *mtx)
                         sy = 4.0f;
                     }
                     Matrix4_Identity(m4);
-                    Matrix4_PreMultiplyRotX(m4, m4, -1.570796f);
+                    Matrix4_PreMultiplyRotX(-1.570796f, m4, m4);
                     Mtx44_Scale_PerAxis(m4, m4, e->scale, e->scale, e->scale * sy);
-                    Matrix4_PreMultiplyRotZ(m4, m4, e->rot.z);
-                    Matrix4_PreMultiplyRotX(m4, m4, e->rot.x);
-                    Matrix4_PreMultiplyRotY(m4, m4, e->rot.y);
+                    Matrix4_PreMultiplyRotZ(e->rot.z, m4, m4);
+                    Matrix4_PreMultiplyRotX(e->rot.x, m4, m4);
+                    Matrix4_PreMultiplyRotY(e->rot.y, m4, m4);
                     Mtx44_Translate(m4, m4, e->pos);
                     DbgScene_CopyMatrix3x4Transpose(e->slot.mtx, m4);
                     e->slot.visible = 1;

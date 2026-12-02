@@ -260,7 +260,7 @@ extern "C" int DemoRace_Tick(LoaderTick163 *s) {
         brake = 0.0f;
         buttons = 0;
     }
-    CarObject_ApplyInput(g_carObjects[0], IsRaceStarted(), steer, pedal, brake);
+    CarObject_ApplyInput(g_carObjects[0], steer, pedal, brake, IsRaceStarted());
     CarObject_FrameUpdate(g_carObjects[0], 0);
     ItemBox_ProcessPickup(g_itemSelects[0], g_carObjects[0], 0, buttons, 0, brake);
     RankingMgr_UpdatePositions(s->ai);

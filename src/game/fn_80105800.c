@@ -14,7 +14,7 @@ extern void fn_80105180(ItemObject *self, StickyItemWork *w);
 extern void fn_801046C4(ItemObject *self, StickyItemWork *w);
 extern void fn_80104ED4(ItemObject *self, StickyItemWork *w);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern int Item_AdvanceTetherToJoint13(ItemObject *self, float *tether, float scale, float a, float b);
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
@@ -99,7 +99,7 @@ void fn_80105800(ItemObject *self)
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, &w->u14.tether, w->u18.tetherScale, 0.087266445f, 0.087266445f)) {
+            if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.087266445f, 0.087266445f, self, &w->u14.tether)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;

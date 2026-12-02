@@ -37,7 +37,7 @@ void GabyouItem_FallRecoveryTick(GabyouTickView *, GabyouTickContext *);
 void GetSpawnPosition(Vec3 *, float, float, float);
 void Vec3_Subtract_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
 void Vec3_Add_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
-int Item_AdvanceTetherToJoint13(GabyouTickView *, float *, float, float, float);
+int Item_AdvanceTetherToJoint13(float, float, float, GabyouTickView *, float *);
 int Item_OrbitAnchorKart(GabyouTickView *, Vec3 *, unsigned int, float, float);
 void Item_DecayVelocityScalar(GabyouTickView *, float);
 float AngleStepTowards_Shortest(float, float, float);
@@ -90,7 +90,7 @@ void GabyouItem_Tick(GabyouTickView *item) {
                 break;
             case 1: break;
             }
-            if (Item_AdvanceTetherToJoint13(item, &context->tetherAngle, context->tetherStep, lbl_806D6308, lbl_806D6308))
+            if (Item_AdvanceTetherToJoint13(context->tetherStep, lbl_806D6308, lbl_806D6308, item, &context->tetherAngle))
                 MarkFinished(item);
             break;
         case 4: GabyouItem_FallRecoveryTick(item, context); break;

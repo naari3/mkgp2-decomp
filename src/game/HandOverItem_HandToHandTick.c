@@ -5,7 +5,7 @@
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int anim, float frame);
 extern void SpriteSlot_SetScale(void *slot, float s);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(void *self, int flag, float a, float b, float c);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, void *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
@@ -86,7 +86,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
             self->sprite.alpha = 0.0f;
             self->subStep++;
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 1.0f, -0.26179934f, 1.5f);
+            GabyouItem_BuildLocalTransformFromHandJoint(1.0f, -0.26179934f, 1.5f, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                 self->sprite.animated = 0;
             } else {

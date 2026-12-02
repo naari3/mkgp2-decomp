@@ -15,7 +15,7 @@ extern const float lbl_806DAD8C;
 extern void *CarObject_GetKartMovementPtr(void *car);
 extern void *CarObject_GetRenderObj(void *car);
 extern float *KartDriver_GetKartRootMtx(void *obj);
-extern void KartMovement_PhysicsStep(void *km, int flag, float a, float b, float c);
+extern void KartMovement_PhysicsStep(void *km, float a, float b, float c, int flag);
 extern unsigned char Terrain_RaycastWall(Vec *from, Vec *to, Vec *hitPos, Vec *hitNormal);
 extern void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
 extern void Vec3_Normalize(Vec *src, Vec *dst);
@@ -45,7 +45,7 @@ void JumpDistanceMode_PredictLanding(JumpDistanceMode *self) {
                 self->sim->steer2d4 = lbl_806DAD78;
             }
         }
-        KartMovement_PhysicsStep(self->sim, 1, 0.0f, 0.0f, 0.0f);
+        KartMovement_PhysicsStep(self->sim, 0.0f, 0.0f, 0.0f, 1);
         if (self->sim->gate244 == 1) {
             grounded = 1;
         }

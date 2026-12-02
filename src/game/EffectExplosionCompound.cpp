@@ -34,7 +34,7 @@ void GetSpawnPosition(CompoundVec *, float, float, float);
 float Rand_RangeFloat(float, float);
 float BuildOrientationFromYaw(float);
 void Vec2_RotateY(CompoundVec *, const CompoundVec *, float);
-void Vec3_Scale(CompoundVec *, const CompoundVec *, float);
+void Vec3_Scale(float, CompoundVec *, const CompoundVec *);
 void Vec3_Add_DestFirst(CompoundVec *, const CompoundVec *, const CompoundVec *);
 void Effect_Explosion_Compound_Update(CompoundEffect *effect) {
     CompoundEffect *child;
@@ -86,9 +86,9 @@ void Effect_Explosion_Compound_Update(CompoundEffect *effect) {
                     GetSpawnPosition(&piece->velocity, lbl_806D555C, lbl_806D555C, lbl_806D5584);
                     Vec2_RotateY(&piece->velocity, &piece->velocity,
                         BuildOrientationFromYaw(angle + lbl_806D5574 * Rand_RangeFloat(lbl_806D55C8, lbl_806D558C)));
-                    Vec3_Scale(&offset, &piece->velocity, effect->scale * Rand_RangeFloat(lbl_806D55CC, lbl_806D55D0));
+                    Vec3_Scale(effect->scale * Rand_RangeFloat(lbl_806D55CC, lbl_806D55D0), &offset, &piece->velocity);
                     Vec3_Add_DestFirst(&piece->position, &effect->position, &offset);
-                    Vec3_Scale(&piece->velocity, &piece->velocity, effect->scale * Rand_RangeFloat(lbl_806D5570, lbl_806D5584));
+                    Vec3_Scale(effect->scale * Rand_RangeFloat(lbl_806D5570, lbl_806D5584), &piece->velocity, &piece->velocity);
                     if (!effect->mode) piece->pieceCount = 4;
                     else piece->pieceCount = 2;
                     piece->flag193 = 1;

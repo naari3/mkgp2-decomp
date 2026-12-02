@@ -4,9 +4,9 @@
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int flag, float a, float b, float c);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void fn_8011C20C(ItemObject *self, ItemWorkCommon *sub);
@@ -26,7 +26,7 @@ extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
-extern int Item_AdvanceProjectileSimple(ItemObject *self, void *y, float a, float b);
+extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
@@ -80,7 +80,7 @@ static inline void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub)
         self->step++;
     case 1:
         Item_DecayVelocityScalar(self, 2.0f);
-        Item_AdvanceProjectileSimple(self, &sub->u14.groundY, 7.0f, 1.0f);
+        Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
         self->sprite.alpha = self->sprite.alpha - 0.1f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
@@ -115,7 +115,7 @@ void fn_8011C5DC(ItemObject *self)
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
                 self->subStep++;
             case 1:
-                GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 2.0f, 2.9670591f, 1.2f);
+                GabyouItem_BuildLocalTransformFromHandJoint(2.0f, 2.9670591f, 1.2f, self, 1);
                 if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                     self->sprite.animated = 0;
                 } else {
@@ -127,7 +127,7 @@ void fn_8011C5DC(ItemObject *self)
                     SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
                     self->sprite.alpha = 0.0f;
                     sub->launch = 0;
-                    Item_InitLaunchFromKart(self, &sub->anchor, 5.0f, 0.0f);
+                    Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
                     self->step++;
                     self->subStep = 0;
                     break;

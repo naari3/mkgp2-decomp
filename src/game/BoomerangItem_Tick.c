@@ -60,15 +60,15 @@ extern void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork 
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern int Item_AdvanceTetherToJoint13(ItemObject *self, float *tether, float scale, float a, float b);
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void SpriteSlot_Container_Free(void *self);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void Matrix4_Identity(float m[4][4]);
-extern void Mtx44_Scale_Uniform(float dst[4][4], float src[4][4], float s);
-extern void Matrix4_PreMultiplyRotX(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyRotY(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyRotZ(float dst[4][4], float src[4][4], float a);
+extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
 #else
@@ -210,7 +210,7 @@ void BoomerangItem_Tick(ItemObject *self)
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, &w->tether, w->tetherScale, 0.0f, 0.0f)) {
+            if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.0f, 0.0f, self, &w->tether)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -258,10 +258,10 @@ void BoomerangItem_Tick(ItemObject *self)
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     if (w->thrown != 0) {
         Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(m, m, self->scale);
-        Matrix4_PreMultiplyRotZ(m, m, self->rotation.z);
-        Matrix4_PreMultiplyRotX(m, m, self->rotation.x);
-        Matrix4_PreMultiplyRotY(m, m, self->rotation.y);
+        Mtx44_Scale_Uniform(self->scale, m, m);
+        Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
+        Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
+        Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate(m, m, self->position);
         DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
     }

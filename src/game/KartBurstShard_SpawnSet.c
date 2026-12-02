@@ -32,7 +32,7 @@ void KartBurstShard_SpawnSet(DrawEffect *self)
     angles = KartBurstShard_SpawnSet_rodata_80329474;
     Mtx_TransposeToMtx44(m, self->slot.mtx);
     Mtx44_GetTranslation_ColMajor(&pos, m);
-    Matrix4_PreMultiplyTranslation(m, m, -pos.x, -pos.y, -pos.z);
+    Matrix4_PreMultiplyTranslation(-pos.x, -pos.y, -pos.z, m, m);
 
     child = (DrawEffect *)DrawEffect_SpawnDirect(KartFadeInEffect_Update);
     Vec3_Copy(&child->pos, &pos);

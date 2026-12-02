@@ -18,7 +18,7 @@ extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
-extern void Item_AdvanceProjectileSimple(ItemObject *self, void *y, float a, float b);
+extern void Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
@@ -145,7 +145,7 @@ void fn_80114400(ItemObject *self)
                 self->step++;
             case 1:
                 Item_DecayVelocityScalar(self, 3.0f);
-                Item_AdvanceProjectileSimple(self, &sub->u14.groundY, 15.0f, 1.0f);
+                Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY);
                 self->sprite.alpha = self->sprite.alpha - 0.1f;
                 if (self->sprite.alpha < 0.0f) {
                     self->sprite.animated = 0;

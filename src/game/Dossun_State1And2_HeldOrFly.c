@@ -11,9 +11,9 @@
 #include "game/types/DossunWork.h"
 
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int a, float x, float y, float z);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 #ifdef __MWERKS__
 extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, int mode);
 #else
@@ -29,11 +29,11 @@ extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 #ifdef __MWERKS__
-extern void Item_BounceOffWall(ItemObject *self, Vec n, int se, int flag, float k1, float k2);
+extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec n, int se, int flag);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(ItemObject *, Vec *, int, int, float, float);
-static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(self, &n, se, flag, k1, k2); }
+extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
+static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
 extern void ItemTracker_AcquireLock(ItemObject *self);
@@ -125,7 +125,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
             self->subStep++;
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(self, 1, -1.0f, 2.8797927f, 1.0f);
+            GabyouItem_BuildLocalTransformFromHandJoint(-1.0f, 2.8797927f, 1.0f, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
                 self->sprite.animated = 0;
             } else {
@@ -136,7 +136,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
                 self->sprite.animated = 1;
                 w->launch = 0;
                 w->buildMtx = 1;
-                Item_InitLaunchFromKart(self, 0, 1.0f, 0.0f);
+                Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
                 self->step++;
                 self->subStep = 0;
                 break;
@@ -187,7 +187,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
             break;
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
-            Item_BounceOffWall(self, n, 0xAA, 3, 0.2f, 0.0f);
+            Item_BounceOffWall(0.2f, 0.0f, self, n, 0xAA, 3);
         }
         Vec3_Add_DestFirst(&p, &self->position, &self->velocity);
         if (ItemObject_GetGroundTypeAt(p, &gy, 0)) {

@@ -61,14 +61,7 @@ void clNormal3D_Exec(clNormal3D *n);
 void clNormal3D_SetScale(clNormal3D *n, float t, void *anim, float a, float b, float c);
 void clNormal3D_SetFlags(clNormal3D *n, unsigned int flags, int a);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *n);
-#ifdef __MWERKS__
 void ObjectTree_BlendOrCopy_Timed(clNormal3D *n, HSD_JObj *src, HSD_JObj *dst, float t, int a);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void ObjectTree_BlendOrCopy_Timed(clNormal3D *, HSD_JObj *, HSD_JObj *, int, float);
-static inline void ObjectTree_BlendOrCopy_Timed_Reordered(clNormal3D *n, HSD_JObj *src, HSD_JObj *dst, float t, int a) { ObjectTree_BlendOrCopy_Timed(n, src, dst, a, t); }
-#define ObjectTree_BlendOrCopy_Timed ObjectTree_BlendOrCopy_Timed_Reordered
-#endif
 HSD_JObj *ResolveJointByName(clNormal3D *n, const char *name);
 const char **GetKartModelNameEntry(int character, int variant);
 CharData *GetCharacterDataEntry(int character);

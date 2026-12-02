@@ -33,15 +33,15 @@ extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Matrix4_Identity(float m[4][4]);
 extern void Matrix4_Multiply(float a[4][4], float b[4][4], float dst[4][4]);
-extern void Matrix4_PreMultiplyRotX(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyRotY(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyTranslation(float dst[4][4], float src[4][4], float x, float y, float z);
+extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, float dst[4][4], float src[4][4]);
 extern float Mtx44_GetPitchOfPosZ_Padded(void *m);
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *m);
 extern float Mtx44_GetYawOfPosZ_Padded(void *m);
 extern void Mtx44_Lerp(float dst[4][4], float a[4][4], float b[4][4], float t);
-extern void Mtx44_Scale_Uniform(float dst[4][4], float src[4][4], float s);
+extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 #ifdef __MWERKS__
 extern void Mtx44_TransformVec3(void *out, float m[4][4], Vec v);
 #else
@@ -85,7 +85,7 @@ static inline void PlaceAtJoint(unsigned char *fx, ItemObject *self, char *name)
     JointByName_GetWorldPosition(&jp, &self->sprite, name);
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
     Mtx44_GetTranslation_ColMajor(&tr, m);
-    Matrix4_PreMultiplyTranslation(m, m, -tr.x + jp.x, -tr.y + jp.y, -tr.z + jp.z);
+    Matrix4_PreMultiplyTranslation(-tr.x + jp.x, -tr.y + jp.y, -tr.z + jp.z, m, m);
     DbgScene_CopyMatrix3x4Transpose(fx + 0x48, m);
 }
 
@@ -192,7 +192,7 @@ void fn_80114990(ItemObject *self, LauncherItemWork *sub)
 
     Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(sub->driver, 15));
     Matrix4_Identity(m);
-    Matrix4_PreMultiplyRotY(m, m, 1.570796f);
+    Matrix4_PreMultiplyRotY(1.570796f, m, m);
     Mtx44_Translate(m, m, lbl_80421F20[KartCharacterParam_GetIdentityIndex(sub->driver)]);
     Matrix4_Multiply(m, m, joint);
     if (self->subStep == 1) {
@@ -217,12 +217,12 @@ void fn_80114990(ItemObject *self, LauncherItemWork *sub)
     self->rotation.x = Mtx44_GetPitchOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
     self->rotation.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
     Matrix4_Identity(r);
-    Matrix4_PreMultiplyTranslation(r, r, 0.0f, -1.0f, 0.0f);
-    Matrix4_PreMultiplyRotY(r, r, 1.570796f);
-    Matrix4_PreMultiplyRotY(r, r, sub->swing);
-    Mtx44_Scale_Uniform(r, r, self->scale);
-    Matrix4_PreMultiplyRotX(r, r, self->rotation.x);
-    Matrix4_PreMultiplyRotY(r, r, self->rotation.y);
+    Matrix4_PreMultiplyTranslation(0.0f, -1.0f, 0.0f, r, r);
+    Matrix4_PreMultiplyRotY(1.570796f, r, r);
+    Matrix4_PreMultiplyRotY(sub->swing, r, r);
+    Mtx44_Scale_Uniform(self->scale, r, r);
+    Matrix4_PreMultiplyRotX(self->rotation.x, r, r);
+    Matrix4_PreMultiplyRotY(self->rotation.y, r, r);
     Mtx44_Translate(r, r, self->position);
     DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, r);
 

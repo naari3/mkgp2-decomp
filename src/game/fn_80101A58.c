@@ -58,10 +58,10 @@ static inline void DrawEffect_ItemHitOriented_Spawn_ByValue(Vec pos, Vec vel, in
 #define DrawEffect_ItemHitOriented_Spawn DrawEffect_ItemHitOriented_Spawn_ByValue
 #endif
 extern void Matrix4_Identity(float m[4][4]);
-extern void Mtx44_Scale_Uniform(float dst[4][4], float src[4][4], float s);
-extern void Matrix4_PreMultiplyRotZ(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyRotX(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyRotY(float dst[4][4], float src[4][4], float a);
+extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec v);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 extern void SpriteSlot_TickAnim(void *slot);

@@ -209,7 +209,7 @@ extern const float lbl_806D2A08;
 extern const float lbl_806D2A0C;
 extern void clItemBoxResponder_DrawDebris(DebrisBurst *self);
 extern unsigned char fn_80137718(const Vec3f *pos, Vec3f *out, float radius);
-extern void Object_SetColorAlphaOnly(void *object, int joint, float alpha);
+extern void Object_SetColorAlphaOnly(void *object, float alpha, int joint);
 extern void Object_SetJObjPositionXYZ(void *object, float x, float y, float z);
 extern void Object_SetJObjRotationY(void *object, float y);
 extern void *Object_GetJObjLocalMatrix(void *object);
@@ -218,7 +218,7 @@ extern void GXChannel_PushTransform(GXChannel *ch, void *mtx);
 
 static inline void clItemBox_DrawModel(clItemBox *self)
 {
-    Object_SetColorAlphaOnly(clItemBox_bss_806D10BC, 0, self->scale);
+    Object_SetColorAlphaOnly(clItemBox_bss_806D10BC, self->scale, 0);
     Object_SetJObjPositionXYZ(clItemBox_bss_806D10BC, self->position.x, lbl_806D2A0C + self->position.y, self->position.z);
     Object_SetJObjRotationY(clItemBox_bss_806D10BC, lbl_806D29F0 * (lbl_806D29E0 * self->rotation));
     if (clItemBox_data_806CEEA0 == 0) {

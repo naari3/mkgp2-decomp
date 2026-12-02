@@ -62,8 +62,8 @@ extern void VfxSlot_SetPositionFromVec(void *, LandVec3 *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, LandVec3 a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetRotationZ(void *, float);
-void VfxSlot_SetScaleUniform(void *, float);
+void VfxSlot_SetRotationZ(float, void *);
+void VfxSlot_SetScaleUniform(float, void *);
 unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 void DrawEffect_Free(LandEffect *);
 LandEffect *DrawEffect_SpawnDirect(void (*)(LandEffect *));
@@ -105,8 +105,8 @@ void KartFx_JumpLandPuffPieceTick(LandEffect *effect) {
     else effect->growth -= lbl_806D5284;
     effect->scale = effect->growth * effect->stretch;
     VfxSlot_SetPositionFromVec(effect->slot, effect->position);
-    VfxSlot_SetRotationZ(effect->slot, effect->rotation);
-    VfxSlot_SetScaleUniform(effect->slot, effect->scale);
+    VfxSlot_SetRotationZ(effect->rotation, effect->slot);
+    VfxSlot_SetScaleUniform(effect->scale, effect->slot);
     if (effect->delay) --effect->delay;
     if (effect->timer1) --effect->timer1;
     if (effect->timer2) --effect->timer2;

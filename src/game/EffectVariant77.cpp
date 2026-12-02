@@ -25,7 +25,7 @@ void VfxSlot_BindResource(void *, int);
 void VfxSlot_SetUVScroll(void *, float, float);
 void Vec3_Subtract_DestFirst(Variant77Vec *, const Variant77Vec *, const Variant77Vec *);
 float Vec3_Magnitude_Wrapper(const Variant77Vec *);
-void Vec3_Scale(Variant77Vec *, const Variant77Vec *, float);
+void Vec3_Scale(float, Variant77Vec *, const Variant77Vec *);
 void Vec3_Add_DestFirst(Variant77Vec *, const Variant77Vec *, const Variant77Vec *);
 void DrawEffect_Free(Variant77Effect *);
 #ifdef __MWERKS__
@@ -36,7 +36,7 @@ extern void VfxSlot_SetPositionFromVec(void *, Variant77Vec *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, Variant77Vec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetScaleUniform(void *, float);
+void VfxSlot_SetScaleUniform(float, void *);
 void Effect_Res77or78_Variant_Update(Variant77Effect *effect) {
     Variant77Vec direction;
     switch (effect->state) {
@@ -49,8 +49,7 @@ void Effect_Res77or78_Variant_Update(Variant77Effect *effect) {
         effect->alpha = 1.0f;
         if (effect->variant != 0) {
             Vec3_Subtract_DestFirst(&direction, &lbl_805DF3D0.position, &effect->position);
-            Vec3_Scale(&direction, &direction,
-                lbl_806D55B4 * (1.0f / Vec3_Magnitude_Wrapper(&direction)));
+            Vec3_Scale(lbl_806D55B4 * (1.0f / Vec3_Magnitude_Wrapper(&direction)), &direction, &direction);
             Vec3_Add_DestFirst(&effect->position, &effect->position, &direction);
         }
         ++effect->state;
@@ -73,6 +72,6 @@ void Effect_Res77or78_Variant_Update(Variant77Effect *effect) {
     }
     effect->scale = lbl_806D556C * (effect->baseScale * effect->growth);
     VfxSlot_SetPositionFromVec(effect->slot, effect->position);
-    VfxSlot_SetScaleUniform(effect->slot, effect->scale);
+    VfxSlot_SetScaleUniform(effect->scale, effect->slot);
 }
 }

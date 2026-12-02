@@ -192,7 +192,7 @@ extern "C" {
 extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 extern unsigned char fn_801379F0(Vec3f *pos, float radius);
 extern void PSMTXScale(Mtx m, float x, float y, float z);
-extern void Object_SetColorAlphaOnly(void *model, int idx, float alpha);
+extern void Object_SetColorAlphaOnly(void *model, float alpha, int idx);
 extern void GXChannel_PushTransform(GXChannel *ch, Mtx m);
 extern const float lbl_806D9560;
 extern const float lbl_806D9564;
@@ -218,7 +218,7 @@ void clWCBlossom::Draw() {
             m[0][3] = e->pos.x;
             m[1][3] = e->pos.y;
             m[2][3] = e->pos.z;
-            Object_SetColorAlphaOnly(o->model, 0, e->alpha);
+            Object_SetColorAlphaOnly(o->model, e->alpha, 0);
             GXChannel_PushTransform(&ch, m);
         }
     }

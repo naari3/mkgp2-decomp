@@ -227,7 +227,7 @@ extern void dtor_8012A5AC();
 struct LNode *LinkedNode_GetField10_OrFallback(void *o, int idx);
 void Object_RenderJObjEx(void *o, void *node, int mask);
 void Object_RenderJObjTree(void *o, int mask);
-void Object_SetColorAlphaOnly(void *o, int idx, float a);
+void Object_SetColorAlphaOnly(void *o, float a, int idx);
 void Object_SetJObjPositionVec(void *o, struct Vec3 *v);
 void Object_SetJObjRotationY(void *o, float r);
 extern const float lbl_806D704C;
@@ -414,14 +414,7 @@ void *GetInputManager();
 NkInput *InputMgr_GetPlayer(void *, int);
 unsigned char IsRaceStarted();
 unsigned char NokoNokoChallenge_HandleBrakeInput(void *, int);
-#ifdef __MWERKS__
 void CarObject_ApplyInput(void *, float, float, float, unsigned char);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void CarObject_ApplyInput(void *, unsigned char, float, float, float);
-static inline void CarObject_ApplyInput_Reordered(void * a0, float a1, float a2, float a3, unsigned char a4) { CarObject_ApplyInput(a0, a4, a1, a2, a3); }
-#define CarObject_ApplyInput CarObject_ApplyInput_Reordered
-#endif
 void CarObject_FrameUpdate(void *, int);
 void KartItem_UpdateShadowBillboardAndViewport(void *, void *, int);
 void KartMovement_SetSpeedScale(void *, float);
@@ -844,7 +837,7 @@ void clCGameDKCoin::Draw()
         if (((ShotSet *)this)->shots[i].active) {
             Object_SetJObjPositionVec(model, &((ShotSet *)this)->shots[i].pos);
             Object_SetJObjRotationY(model, lbl_806D704C * ((ShotSet *)this)->shots[i].rot);
-            Object_SetColorAlphaOnly(model, 0, ((ShotSet *)this)->shots[i].alpha);
+            Object_SetColorAlphaOnly(model, ((ShotSet *)this)->shots[i].alpha, 0);
             Object_RenderJObjEx(model, LinkedNode_GetField10_OrFallback(model, 0), 7);
             LNode *n = LinkedNode_GetField10_OrFallback(model, 0);
             Object_RenderJObjEx(model, n == 0 ? 0 : n->f8, 7);
@@ -853,7 +846,7 @@ void clCGameDKCoin::Draw()
                 float sc = lbl_806D7054 - f;
                 Object_SetJObjPositionVec(trailModel, &((ShotSet *)this)->shots[i].trail[j].pos);
                 Object_SetJObjScaleXYZ(trailModel, sc, sc, sc);
-                Object_SetColorAlphaOnly(trailModel, 0, (lbl_806D7058 - f) * ((ShotSet *)this)->shots[i].alpha);
+                Object_SetColorAlphaOnly(trailModel, (lbl_806D7058 - f) * ((ShotSet *)this)->shots[i].alpha, 0);
                 Object_RenderJObjTree(trailModel, 7);
             }
         }

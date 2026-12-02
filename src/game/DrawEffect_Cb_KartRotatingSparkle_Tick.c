@@ -56,6 +56,6 @@ void DrawEffect_Cb_KartRotatingSparkle_Tick(DrawEffect *self)
         Vec rot = self->rot;
         VfxSlot_SetRotationXYZFromVec(&self->slot, &rot);
     }
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimer((unsigned int *)(&self->timers[0]));
 }

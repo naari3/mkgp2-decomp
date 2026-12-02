@@ -30,14 +30,7 @@ extern void Item_DecayVelocityScalar(void *item, float scalar);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
-#ifdef __MWERKS__
 extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, void *self, float *state);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern int Item_AdvanceTetherToJoint13(void *, float *, float, float, float);
-static inline int Item_AdvanceTetherToJoint13_Reordered(float anchor, float k2, float k3, void *self, float *state) { return Item_AdvanceTetherToJoint13(self, state, anchor, k2, k3); }
-#define Item_AdvanceTetherToJoint13 Item_AdvanceTetherToJoint13_Reordered
-#endif
 #ifdef __MWERKS__
 extern int Item_OrbitAnchorKart(float k1, float k2, void *self, float *offset, int timer);
 #else
@@ -49,38 +42,10 @@ static inline int Item_OrbitAnchorKart_Reordered(float k1, float k2, void *self,
 extern void ItemObject_DecrementCategoryBudget(void *self);
 extern void SpriteSlot_Container_Free(void *self);
 extern void Matrix4_Identity(float *mtx);
-#ifdef __MWERKS__
 extern void Mtx44_Scale_Uniform(float scale, float *mtx, float *dst);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Mtx44_Scale_Uniform(float *, float *, float);
-static inline void Mtx44_Scale_Uniform_Reordered(float scale, float *mtx, float *dst) { Mtx44_Scale_Uniform(mtx, dst, scale); }
-#define Mtx44_Scale_Uniform Mtx44_Scale_Uniform_Reordered
-#endif
-#ifdef __MWERKS__
 extern void Matrix4_PreMultiplyRotZ(float angle, float *mtx, float *dst);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Matrix4_PreMultiplyRotZ(float *, float *, float);
-static inline void Matrix4_PreMultiplyRotZ_Reordered(float angle, float *mtx, float *dst) { Matrix4_PreMultiplyRotZ(mtx, dst, angle); }
-#define Matrix4_PreMultiplyRotZ Matrix4_PreMultiplyRotZ_Reordered
-#endif
-#ifdef __MWERKS__
 extern void Matrix4_PreMultiplyRotX(float angle, float *mtx, float *dst);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Matrix4_PreMultiplyRotX(float *, float *, float);
-static inline void Matrix4_PreMultiplyRotX_Reordered(float angle, float *mtx, float *dst) { Matrix4_PreMultiplyRotX(mtx, dst, angle); }
-#define Matrix4_PreMultiplyRotX Matrix4_PreMultiplyRotX_Reordered
-#endif
-#ifdef __MWERKS__
 extern void Matrix4_PreMultiplyRotY(float angle, float *mtx, float *dst);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Matrix4_PreMultiplyRotY(float *, float *, float);
-static inline void Matrix4_PreMultiplyRotY_Reordered(float angle, float *mtx, float *dst) { Matrix4_PreMultiplyRotY(mtx, dst, angle); }
-#define Matrix4_PreMultiplyRotY Matrix4_PreMultiplyRotY_Reordered
-#endif
 extern void Mtx44_Translate(float *mtx, float *dst, float *pos);
 extern void DbgScene_CopyMatrix3x4Transpose(float *dst, float *src);
 
@@ -90,7 +55,7 @@ extern void DrawEffect_Free(void *effect);
 extern void DrawEffect_ItemHitOriented_Spawn(Vec3 *pos, Vec3 *vel, int mode);
 extern HitEffect *DrawEffect_SpawnDirect(void *factory);
 extern float FAbs_FloatAsDouble(float x);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(void *self, int mode, float a, float b, float c);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, void *self, int mode);
 extern short ItemAlias_HitRemapLookup(unsigned int itemId);
 extern int ItemCollision_Check(void *self);
 extern void ItemHitRegistry_AddEntry(void *self, int phase);
@@ -100,11 +65,11 @@ extern void ItemTracker_AcquireLock(void *self);
 extern char *ItemTracker_GetTargetKart(void *self);
 extern void ItemTracker_ReleaseLock(void *self);
 extern void ItemTracker_SetTrackPhase(void *self, int phase);
-extern void Item_BounceOffWall(void *self, Vec3 *normal, int a, int b, float f1, float f2);
+extern void Item_BounceOffWall(float f1, float f2, void *self, Vec3 *normal, int a, int b);
 extern int Item_CheckWallCollision(void *self, Vec3 *outNormal, int mode);
 extern void Item_ComputeYawRelativeApproach(float *vel, void *kart, Vec3 *pos, Vec3 *prevVel);
 extern void Item_HomingScanAndSteer(void *self, float *yaw, int mode);
-extern void Item_InitLaunchFromKart(void *self, int mode, float a, float b);
+extern void Item_InitLaunchFromKart(float a, float b, void *self, int mode);
 extern float Item_ProbeForwardGroundPitch(Vec3 *pos, float yaw, float a, float b);
 extern float Rand_RangeFloat(float lo, float hi);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -114,7 +79,7 @@ extern void SoundMgr_PlaySE_Positional(int id, Vec3 *pos, int flag);
 extern void Vec2_RotateX(float *dst, float *src, float angle);
 extern void Vec2_RotateY(float *dst, float *src, float angle);
 extern float Vec3_Magnitude_Wrapper(float *v);
-extern void Vec3_Scale(float *dst, float *src, float s);
+extern void Vec3_Scale(float s, float *dst, float *src);
 extern void Vec3_ScaleXZ(float *dst, float *src, float s);
 extern float Vec3_ToYaw(float *v);
 extern void fn_801B14B8(void *a, void *kart);
@@ -331,7 +296,7 @@ void PowItem_TickActive(Item *self, PowWork *sub)
             self->step++;
             /* fall through */
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(self, 1, lbl_806D61AC, lbl_806D61B0, lbl_806D61B4);
+            GabyouItem_BuildLocalTransformFromHandJoint(lbl_806D61AC, lbl_806D61B0, lbl_806D61B4, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(sub->driver) != 0) {
                 self->visible = 0;
             } else {
@@ -342,7 +307,7 @@ void PowItem_TickActive(Item *self, PowWork *sub)
                 self->visible = 1;
                 sub->command = 0;
                 sub->matrixEnabled = 1;
-                Item_InitLaunchFromKart(self, 0, lbl_806D617C, lbl_806D6178);
+                Item_InitLaunchFromKart(lbl_806D617C, lbl_806D6178, self, 0);
                 self->subphase++;
                 self->step = 0;
                 break;
@@ -532,7 +497,7 @@ void PowItem_TickActive(Item *self, PowWork *sub)
         }
         if (self->step != 4 && Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
             bounce = wallNormal;
-            Item_BounceOffWall(self, &bounce, 0x8e, 2, lbl_806D61C0, lbl_806D6178);
+            Item_BounceOffWall(lbl_806D61C0, lbl_806D6178, self, &bounce, 0x8e, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity.x);
         }
         Vec3_Add_DestFirst((float *)&sum, &self->pos.x, &self->velocity.x);
@@ -597,7 +562,7 @@ void PowItem_TickActive(Item *self, PowWork *sub)
             }
             excess = Vec3_Magnitude_Wrapper(&self->velocity.x) - lbl_806D61CC;
             if (lbl_806D6178 < excess) {
-                Vec3_Scale(&self->velocity.x, &self->velocity.x, excess * (lbl_806D617C / Vec3_Magnitude_Wrapper(&self->velocity.x)));
+                Vec3_Scale(excess * (lbl_806D617C / Vec3_Magnitude_Wrapper(&self->velocity.x)), &self->velocity.x, &self->velocity.x);
             } else {
                 GetSpawnPosition(lbl_806D6178, lbl_806D6178, lbl_806D6178, &self->velocity.x);
                 self->step = 4;
@@ -680,8 +645,7 @@ void PowItem_Update(PowItem *pow)
             case 1:
                 break;
             }
-            code = Item_AdvanceTetherToJoint13(sub->tetherScale, lbl_806D61A0, lbl_806D61A0,
-                                               self, &sub->groundY);
+            code = Item_AdvanceTetherToJoint13(sub->tetherScale, lbl_806D61A0, lbl_806D61A0, self, &sub->groundY);
             if (code != 0) {
                 self->visible = 0;
                 self->phase = 3;

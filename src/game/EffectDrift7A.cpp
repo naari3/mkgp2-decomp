@@ -41,9 +41,9 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(DriftVec a0, float a1, 
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
 void Matrix4_Identity(DriftMtx *);
-void Mtx44_Scale_Uniform(DriftMtx *, const DriftMtx *, float);
-void Matrix4_PreMultiplyRotZ(DriftMtx *, const DriftMtx *, float);
-void Matrix4_PreMultiplyRotX(DriftMtx *, const DriftMtx *, float);
+void Mtx44_Scale_Uniform(float, DriftMtx *, const DriftMtx *);
+void Matrix4_PreMultiplyRotZ(float, DriftMtx *, const DriftMtx *);
+void Matrix4_PreMultiplyRotX(float, DriftMtx *, const DriftMtx *);
 #ifdef __MWERKS__
 void Mtx44_Translate(DriftMtx *, const DriftMtx *, DriftVec);
 #else
@@ -67,9 +67,9 @@ void Effect_DriftExplosion_Res7A_JointChain_Update(DriftEffect *effect) {
         effect->position.y += lbl_806D55AC;
         effect->scale = lbl_806D556C * effect->scale;
         Matrix4_Identity(&matrix);
-        Mtx44_Scale_Uniform(&matrix, &matrix, effect->scale);
-        Matrix4_PreMultiplyRotZ(&matrix, &matrix, effect->rotation.z);
-        Matrix4_PreMultiplyRotX(&matrix, &matrix, effect->rotation.x);
+        Mtx44_Scale_Uniform(effect->scale, &matrix, &matrix);
+        Matrix4_PreMultiplyRotZ(effect->rotation.z, &matrix, &matrix);
+        Matrix4_PreMultiplyRotX(effect->rotation.x, &matrix, &matrix);
         Mtx44_Translate(&matrix, &matrix, effect->position);
         DbgScene_CopyMatrix3x4Transpose(effect->matrix, &matrix);
         effect->growth = lbl_806D555C;

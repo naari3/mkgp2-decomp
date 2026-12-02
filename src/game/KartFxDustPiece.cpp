@@ -47,7 +47,7 @@ void VfxSlot_BindResourceEx(void *, int, int);
 void Vec3_Copy(DustVec3 *, const DustVec3 *);
 float Rand_RangeFloat(float, float);
 int Rand_RangeInt(int, int);
-void VfxSlot_SetRotationZ(void *, float);
+void VfxSlot_SetRotationZ(float, void *);
 void GetSpawnPosition(DustVec3 *, float, float, float);
 void DrawEffect_Free(DustEffect *);
 void Vec3_Add_DestFirst(DustVec3 *, const DustVec3 *, const DustVec3 *);
@@ -68,7 +68,7 @@ static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, DustVec3 a1) { V
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
 void VfxSlot_SetScaleVec3(void *, float, float, float);
-void VfxSlot_SetScaleUniform(void *, float);
+void VfxSlot_SetScaleUniform(float, void *);
 
 static inline bool Expired(DustEffect *effect, float decay)
 {
@@ -90,7 +90,7 @@ void KartFx_DustStreamerPieceTick(DustEffect *effect)
         effect->slot[0] = 1;
         Vec3_Copy(&effect->position, &positions.entries[effect->index]);
         if (effect->index != 0)
-            VfxSlot_SetRotationZ(effect->slot, lbl_806D521C * Rand_RangeFloat(lbl_806D5220, lbl_806D5224));
+            VfxSlot_SetRotationZ(lbl_806D521C * Rand_RangeFloat(lbl_806D5220, lbl_806D5224), effect->slot);
         effect->scale = 1.0f;
         if (effect->index == 0) effect->scale *= lbl_806D5228;
         else effect->scale *= Rand_RangeFloat(lbl_806D51EC, 1.0f);
@@ -168,7 +168,7 @@ void KartFx_DustStreamerPieceTick(DustEffect *effect)
     scale = effect->scale * effect->growth;
     if (effect->index == 0)
         VfxSlot_SetScaleVec3(effect->slot, scale, scale * effect->stretch, scale);
-    else VfxSlot_SetScaleUniform(effect->slot, scale);
+    else VfxSlot_SetScaleUniform(scale, effect->slot);
     if (effect->kart->visible == 0) effect->visible = 0;
     else effect->visible = 1;
     if (effect->delay != 0) --effect->delay;

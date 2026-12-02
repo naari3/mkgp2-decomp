@@ -48,9 +48,9 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Drift79Vec a0, float a1
 #endif
 void DrawEffect_Free(Drift79Effect *);
 void Matrix4_Identity(Drift79Matrix *);
-void Mtx44_Scale_Uniform(Drift79Matrix *, const Drift79Matrix *, float);
-void Matrix4_PreMultiplyRotZ(Drift79Matrix *, const Drift79Matrix *, float);
-void Matrix4_PreMultiplyRotX(Drift79Matrix *, const Drift79Matrix *, float);
+void Mtx44_Scale_Uniform(float, Drift79Matrix *, const Drift79Matrix *);
+void Matrix4_PreMultiplyRotZ(float, Drift79Matrix *, const Drift79Matrix *);
+void Matrix4_PreMultiplyRotX(float, Drift79Matrix *, const Drift79Matrix *);
 #ifdef __MWERKS__
 void Mtx44_Translate(Drift79Matrix *, const Drift79Matrix *, Drift79Vec);
 #else
@@ -87,9 +87,9 @@ void Effect_DriftExplosion_Res79_Update(Drift79Effect *effect) {
     effect->growth += lbl_806D55B4;
     effect->scale = lbl_806D556C * (effect->initialScale * effect->growth);
     Matrix4_Identity(&matrix);
-    Mtx44_Scale_Uniform(&matrix, &matrix, effect->scale);
-    Matrix4_PreMultiplyRotZ(&matrix, &matrix, effect->rotation.z);
-    Matrix4_PreMultiplyRotX(&matrix, &matrix, effect->rotation.x);
+    Mtx44_Scale_Uniform(effect->scale, &matrix, &matrix);
+    Matrix4_PreMultiplyRotZ(effect->rotation.z, &matrix, &matrix);
+    Matrix4_PreMultiplyRotX(effect->rotation.x, &matrix, &matrix);
     Mtx44_Translate(&matrix, &matrix, effect->position);
     DbgScene_CopyMatrix3x4Transpose(effect->matrix, &matrix);
     if (effect->timers[0]) --effect->timers[0];

@@ -165,14 +165,7 @@ extern const unsigned int lbl_806DC1B8;
 extern const Vec3 SuikaBall_Render_rodata_803579F4[4][2];
 extern void CObj_ApplyScissor(void *cobj, Vec3 *v);
 extern void CObj_LoadProjMatrix(void *cobj, Vec3 *v);
-#ifdef __MWERKS__
 extern void CarObject_ApplyInput(void *car, float steer, float accel, float brake, unsigned char started);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void CarObject_ApplyInput(void *, unsigned char, float, float, float);
-static inline void CarObject_ApplyInput_Reordered(void * a0, float a1, float a2, float a3, unsigned char a4) { CarObject_ApplyInput(a0, a4, a1, a2, a3); }
-#define CarObject_ApplyInput CarObject_ApplyInput_Reordered
-#endif
 extern float CarObject_CalcSpeedRatio(void *car);
 extern void CarObject_FrameUpdate(void *car, int flag);
 extern void *CarObject_GetRenderObj(void *car);
@@ -318,7 +311,7 @@ extern void *__vt__15clCGameCoinBase[];
 extern void *__vt__13clCGameMRCoin[];
 struct LNode *LinkedNode_GetField10_OrFallback(void *o, int idx);
 void Object_RenderJObjTree(void *o, int mask);
-void Object_SetColorAlphaOnly(void *o, int idx, float a);
+void Object_SetColorAlphaOnly(void *o, float a, int idx);
 void Object_SetJObjPositionVec(void *o, struct Vec3 *v);
 void Object_SetJObjRotationY(void *o, float r);
 void Object_SetJObjScaleXYZ(void *o, float x, float y, float z);
@@ -953,7 +946,7 @@ void clCGameMRCoin::Draw()
         if (((ShotSet *)((ShotOwner *)this))->shots[i].active) {
             Object_SetJObjPositionVec(((ShotOwner *)this)->model, &((ShotSet *)((ShotOwner *)this))->shots[i].pos);
             Object_SetJObjRotationY(((ShotOwner *)this)->model, lbl_806D7298 * ((ShotSet *)((ShotOwner *)this))->shots[i].rot);
-            Object_SetColorAlphaOnly(((ShotOwner *)this)->model, 0, ((ShotSet *)((ShotOwner *)this))->shots[i].alpha);
+            Object_SetColorAlphaOnly(((ShotOwner *)this)->model, ((ShotSet *)((ShotOwner *)this))->shots[i].alpha, 0);
             Object_RenderJObjEx(((ShotOwner *)this)->model, LinkedNode_GetField10_OrFallback(((ShotOwner *)this)->model, 0), 7);
             LNode *n = LinkedNode_GetField10_OrFallback(((ShotOwner *)this)->model, 0);
             Object_RenderJObjEx(((ShotOwner *)this)->model, n == 0 ? 0 : n->f8, 7);
@@ -962,7 +955,7 @@ void clCGameMRCoin::Draw()
                 float sc = lbl_806D72A0 - f;
                 Object_SetJObjPositionVec(((ShotOwner *)this)->trailModel, &((ShotSet *)((ShotOwner *)this))->shots[i].trail[j].pos);
                 Object_SetJObjScaleXYZ(((ShotOwner *)this)->trailModel, sc, sc, sc);
-                Object_SetColorAlphaOnly(((ShotOwner *)this)->trailModel, 0, (lbl_806D72A4 - f) * ((ShotSet *)((ShotOwner *)this))->shots[i].alpha);
+                Object_SetColorAlphaOnly(((ShotOwner *)this)->trailModel, (lbl_806D72A4 - f) * ((ShotSet *)((ShotOwner *)this))->shots[i].alpha, 0);
                 Object_RenderJObjTree(((ShotOwner *)this)->trailModel, 7);
             }
         }

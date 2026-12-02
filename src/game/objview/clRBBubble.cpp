@@ -69,7 +69,7 @@ void PSMTXCopy(const Mtx src, Mtx dst);
 unsigned char fn_801379F0(Vec3 *pos, float radius);
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
-void Object_SetColorAlphaOnly(clNormal3D *model, int idx, float alpha);
+void Object_SetColorAlphaOnly(clNormal3D *model, float alpha, int idx);
 void GXChannel_PushTransform(GXChannel *ch, Mtx m);
 void *GetCourseScene3D(void);
 void CObj_LoadProjMatrix(void *, Vec3 *);
@@ -286,7 +286,7 @@ void clRBBubble::Draw() {
                 m[0][3] = p->offset * inv[0][0] + p->pos.x;
                 m[1][3] = p->pos.y;
                 m[2][3] = p->offset * inv[2][0] + p->pos.z;
-                Object_SetColorAlphaOnly(o->models[i], 0, p->alpha);
+                Object_SetColorAlphaOnly(o->models[i], p->alpha, 0);
                 GXChannel_PushTransform(&ch, m);
             }
         }

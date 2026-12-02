@@ -11,8 +11,8 @@ extern const float lbl_806D536C; /* 0.12 */
 
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 extern void Matrix4_Identity(float m[4][4]);
-extern void Mtx44_Scale_Uniform(float dst[4][4], float src[4][4], float s);
-extern void Matrix4_PreMultiplyTranslation(float dst[4][4], float src[4][4], float x, float y, float z);
+extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, float dst[4][4], float src[4][4]);
 extern void Matrix4_Multiply(float a[4][4], float b[4][4], float out[4][4]);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
@@ -44,8 +44,8 @@ void EffectVfx86_BoostRingCenter_Tick(DrawEffect *self)
     self->scale = self->param[0] * self->param[1];
     Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
     Matrix4_Identity(local);
-    Mtx44_Scale_Uniform(local, local, self->scale);
-    Matrix4_PreMultiplyTranslation(local, local, lbl_806D51C0, lbl_806D51BC, lbl_806D51C0);
+    Mtx44_Scale_Uniform(self->scale, local, local);
+    Matrix4_PreMultiplyTranslation(lbl_806D51C0, lbl_806D51BC, lbl_806D51C0, local, local);
     Matrix4_Multiply(root, local, root);
     DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, root);
     Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);

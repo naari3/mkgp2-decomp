@@ -41,7 +41,7 @@ void DrawEffect_SparkDescend_Update(DrawEffect *self)
     self->scale = self->param[0] * self->param[1];
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimer(&self->timers[0]);
     DrawEffect_TickTimer(&self->timers[1]);
     DrawEffect_TickTimer(&self->timers[2]);

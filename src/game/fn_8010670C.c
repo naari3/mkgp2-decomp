@@ -22,7 +22,7 @@ extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern int Item_AdvanceTetherToJoint13(ItemObject *self, float *tether, float scale, float a, float b);
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
 #ifdef __MWERKS__
@@ -33,7 +33,7 @@ extern char ItemObject_GetGroundTypeAt(Vec *, float *, void *);
 static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, void *n) { return ItemObject_GetGroundTypeAt(&pos, y, n); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
-extern int Item_AdvanceFallingDrop(ItemObject *self, int *landed, float *gy, float k);
+extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, float *gy);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(void *self);
 extern float BuildOrientationFromYaw(float yaw);
@@ -50,7 +50,7 @@ extern void SpriteSlot_SetRotationQuat(void *slot, float x, float y, float z);
 extern void SpriteSlot_SetScaleUniform(void *slot, float s);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 extern void Matrix4_Identity(float m[4][4]);
-extern void Mtx44_Scale_Uniform(float dst[4][4], float src[4][4], float s);
+extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 extern void Matrix4_Multiply(float dst[4][4], float a[4][4], float b[4][4]);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 extern void Vec3_Copy(void *dst, void *src);
@@ -109,7 +109,7 @@ static inline void Item8010670C_GroundFade(ItemObject *self, ThrownItemWork *w)
         }
     }
     self->position.y -= self->velocity.y;
-    if (Item_AdvanceFallingDrop(self, &landed, &gy, 0.6f)) {
+    if (Item_AdvanceFallingDrop(self, 0.6f, &landed, &gy)) {
         self->position.y += self->velocity.y;
         self->position.y += gy - w->u18.groundY;
         w->u18.groundY = gy;
@@ -194,7 +194,7 @@ void fn_8010670C(ItemObject *self)
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, &w->u18.groundY, w->tetherScale, 0.087266445f, 0.087266445f)) {
+            if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->u18.groundY)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -252,7 +252,7 @@ void fn_8010670C(ItemObject *self)
     } else {
         Mtx_TransposeToMtx44(mA, self->sprite.matrix);
         Matrix4_Identity(mB);
-        Mtx44_Scale_Uniform(mB, mB, s);
+        Mtx44_Scale_Uniform(s, mB, mB);
         Matrix4_Multiply(mA, mB, mA);
         DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, mA);
     }

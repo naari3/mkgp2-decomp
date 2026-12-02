@@ -8,7 +8,7 @@ C_REGION_BEGIN
  * comes in f1..f3, passed straight through from TornadoEffect_Ctor. */
 
 extern void *DrawEffect_SetU32CC(void *eff, int v);
-extern void Object_SetColorAlphaOnly(void *obj, int idx, float a);
+extern void Object_SetColorAlphaOnly(void *obj, float a, int idx);
 extern void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
 extern const float lbl_806D28D4;
 extern const float lbl_806D28D8;
@@ -95,9 +95,9 @@ extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, int arg, float x,
     self->secondaryItem = -1;
     TE_PTR(self, 0xA8) = new clNormal3D((const char *)lbl_802EDC60, 1);
     if (self->tireEffectsEnabled == 1) {
-        Object_SetColorAlphaOnly(TE_PTR(self, 0xA8), 0, lbl_806D28D4);
+        Object_SetColorAlphaOnly(TE_PTR(self, 0xA8), lbl_806D28D4, 0);
     } else {
-        Object_SetColorAlphaOnly(TE_PTR(self, 0xA8), 0, lbl_806D28D8);
+        Object_SetColorAlphaOnly(TE_PTR(self, 0xA8), lbl_806D28D8, 0);
     }
     Object_SetJObjScaleXYZ(TE_PTR(self, 0xA8), lbl_806D28CC, lbl_806D28DC, lbl_806D28CC);
 }

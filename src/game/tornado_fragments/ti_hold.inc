@@ -1,13 +1,13 @@
 /* The three funnel sprites orbit the hand joint until the item is launched. */
 extern void DbgScene_CopyMatrix3x4Transpose();
 
-extern void GabyouItem_BuildLocalTransformFromHandJoint(void *, int, float, float, float);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, void *, int);
 extern void ItemObject_DecrementCategoryBudget();
-extern void Item_InitLaunchFromKart(void *, void *, float, float);
+extern void Item_InitLaunchFromKart(float, float, void *, void *);
 
 extern void Matrix4_Identity();
 extern void Matrix4_Multiply();
-extern void Matrix4_PreMultiplyRotY(void *, void *, float);
+extern void Matrix4_PreMultiplyRotY(float, void *, void *);
 extern void Mtx44_GetTranslation_ColMajor();
 extern void Mtx_TransposeToMtx44();
 extern void SpriteSlot_InitNonLoop();
@@ -85,7 +85,7 @@ void TornadoItem_HoldTick(ItemObject *self)
                 Vec3_Copy(&shot->common.dir.x, &sub->common.dir.x);
                 shot->common.owner = sub->common.owner;
                 shot->common.driver = sub->common.driver;
-                Item_InitLaunchFromKart(shot, &sub->common.anchor, lbl_806D6260, lbl_806D6264);
+                Item_InitLaunchFromKart(lbl_806D6260, lbl_806D6264, shot, &sub->common.anchor);
             }
         }
         for (i = 0; i < 3; i++) {
@@ -98,7 +98,7 @@ void TornadoItem_HoldTick(ItemObject *self)
     }
 
     Mtx44_GetTranslation_RowMajor(&sub->common.anchor.x, KartDriver_GetJointByIdx(sub->common.driver, 12));
-    GabyouItem_BuildLocalTransformFromHandJoint(self, 1, lbl_806D6264, lbl_806D6264, lbl_806D62AC);
+    GabyouItem_BuildLocalTransformFromHandJoint(lbl_806D6264, lbl_806D6264, lbl_806D62AC, self, 1);
     Mtx_TransposeToMtx44(handMtx, self->sprite.matrix);
     i = 0;
     for (; i < 3; i++) {
@@ -117,7 +117,7 @@ void TornadoItem_HoldTick(ItemObject *self)
             break;
         }
         Matrix4_Identity(m);
-        Matrix4_PreMultiplyRotY(m, m, TORNADO_WORK(sub->children[i])->common.u14.angle);
+        Matrix4_PreMultiplyRotY(TORNADO_WORK(sub->children[i])->common.u14.angle, m, m);
         Matrix4_Multiply(m, m, handMtx);
         DbgScene_CopyMatrix3x4Transpose(sub->children[i]->sprite.matrix, m);
         Mtx44_GetTranslation_ColMajor(&sub->children[i]->position, m);

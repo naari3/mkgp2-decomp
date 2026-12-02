@@ -101,7 +101,7 @@ static inline float WarpAutoRun_cosf(float x) {
 
 /* --- forward decls --- */
 int WarpZone_FindContainingOBB(WarpDashMgr *mgr, float x, float y, float z);
-void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float x, float y, float z, float *ox, float *oy, float *oz, float *speed);
+void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float *ox, float *oy, float *oz, float *speed, float x, float y, float z);
 int WarpZone_FindContaining(WarpDashMgr *mgr, float x, float y, float z);
 void WarpDashMgr_Cleanup(void);
 WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id);
@@ -178,7 +178,7 @@ extern "C" int WarpZone_FindContainingOBB(WarpDashMgr *mgr, float x, float y, fl
 #pragma cplusplus off
 
 #pragma cplusplus on
-extern "C" void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float x, float y, float z, float *ox, float *oy, float *oz, float *speed) {
+extern "C" void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float *ox, float *oy, float *oz, float *speed, float x, float y, float z) {
     if (mgr->enabled) {
         if (zone == -1) {
             DebugPrintf(lbl_80328474);

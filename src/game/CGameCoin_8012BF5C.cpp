@@ -39,7 +39,7 @@ extern void Object_DriveAnimMatrix(void *);
 extern void Object_RenderJObjIfWithinRange(void *);
 extern void Object_RenderJObjTree(void *, int);
 extern void Object_SetAnimBinding(void *, void *, int);
-extern void Object_SetColorAlphaOnly(void *, int, float);
+extern void Object_SetColorAlphaOnly(void *, float, int);
 extern void PSMTXConcat(float (*)[4], float (*)[4], float (*)[4]);
 extern void PSMTXRotRad(float (*)[4], char, float);
 extern void PSMTXScale(float (*)[4], float, float, float);
@@ -86,14 +86,7 @@ extern void HSD_JObjSetMtxDirtySub(struct CoinJObj *);
 extern void HSD_JObjSetupMatrixSub(struct CoinJObj *);
 extern void HUD_FrameUpdate(void *);
 extern unsigned char InputCmd_GetDetectedFlag(void *);
-#ifdef __MWERKS__
 extern void InputCmd_PushSample(void *, int, float, float, float);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void InputCmd_PushSample(void *, float, float, float, int);
-static inline void InputCmd_PushSample_Reordered(void *a0, int a1, float a2, float a3, float a4) { InputCmd_PushSample(a0, a2, a3, a4, a1); }
-#define InputCmd_PushSample InputCmd_PushSample_Reordered
-#endif
 extern void InputCmd_TickAndDetectAndClear(void *);
 extern struct CoinInputPlayer *InputMgr_GetPlayer(void *, int);
 extern unsigned char Input_IsItemButtonPressed(unsigned int);
@@ -576,7 +569,7 @@ static inline void CoinShellSet_Draw(CoinShellSet *self) {
     }
     Object_SetAnimBinding(self->jobj, self->anim, 0);
     Object_DriveAnimMatrix(self->jobj);
-    Object_SetColorAlphaOnly(self->jobj, 0, self->alpha);
+    Object_SetColorAlphaOnly(self->jobj, self->alpha, 0);
     Object_RenderJObjTree(self->jobj, 7);
     fn_8017218C(self->model);
 }
@@ -607,7 +600,7 @@ static inline void KoopaFireball_Draw(KoopaFireball *self) {
         m[0][3] = self->flames[i].pos.x;
         m[1][3] = self->flames[i].pos.y;
         m[2][3] = self->flames[i].pos.z;
-        Object_SetColorAlphaOnly(self->model, 0, alpha);
+        Object_SetColorAlphaOnly(self->model, alpha, 0);
         GXChannel_PushTransform(&channel, m);
         scale = self->flames[i].scale * CGameCoin_8012BF5C_data_806CF594;
         alpha = self->flames[i].alpha * CGameCoin_8012BF5C_data_806CF598;
@@ -619,7 +612,7 @@ static inline void KoopaFireball_Draw(KoopaFireball *self) {
         m[0][3] = self->flames[i].pos.x;
         m[1][3] = self->flames[i].pos.y;
         m[2][3] = self->flames[i].pos.z;
-        Object_SetColorAlphaOnly(self->model, 0, alpha);
+        Object_SetColorAlphaOnly(self->model, alpha, 0);
         GXChannel_PushTransform(&channel, m);
     }
 }
@@ -2506,7 +2499,7 @@ void clCGameKPCoin::Draw() { /* 0x80130B5C size:0x1D0 */
             Object_SetJObjPositionVec(self->jobj, self->particles[i].pos);
             Object_SetJObjRotationY(self->jobj, 0.017453289f * self->particles[i].rotY);
             Object_SetJObjScaleXYZ(self->jobj, 1.2f, 1.2f, 1.2f);
-            Object_SetColorAlphaOnly(self->jobj, 0, self->particles[i].alpha);
+            Object_SetColorAlphaOnly(self->jobj, self->particles[i].alpha, 0);
             Object_RenderJObjEx(self->jobj, LinkedNode_GetField10_OrFallback(self->jobj, 0), 7);
             node = LinkedNode_GetField10_OrFallback(self->jobj, 0);
             Object_RenderJObjEx(self->jobj, node == 0 ? 0 : ((CoinJObj *)node)->next, 7);
@@ -2515,7 +2508,7 @@ void clCGameKPCoin::Draw() { /* 0x80130B5C size:0x1D0 */
                 scale = 2.0f - t;
                 Object_SetJObjPositionVec(self->trailJobj, self->particles[i].trail[j].pos);
                 Object_SetJObjScaleXYZ(self->trailJobj, scale, scale, scale);
-                Object_SetColorAlphaOnly(self->trailJobj, 0, (1.0f - t) * self->particles[i].alpha);
+                Object_SetColorAlphaOnly(self->trailJobj, (1.0f - t) * self->particles[i].alpha, 0);
                 Object_RenderJObjTree(self->trailJobj, 7);
             }
         }

@@ -28,8 +28,7 @@ void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self)
                 VfxSlot_BindResourceEx(&work->kids[i]->slot, 0x8B, 0);
                 work->kids[i]->slot.alpha = alpha[i];
                 work->kids[i]->scale = scale[i];
-                VfxSlot_SetScaleUniform(&work->kids[i]->slot,
-                                        work->kids[i]->scale);
+                VfxSlot_SetScaleUniform(work->kids[i]->scale, &work->kids[i]->slot);
             }
         }
         self->state++;
@@ -42,7 +41,7 @@ void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self)
             Vec d;
             Vec p;
             Vec3_Subtract_DestFirst(&d, &self->pos, (Vec *)(lbl_805DF3D0 + 0x80));
-            Vec3_Scale(&d, &d, dist[i] * (1.0f / Vec3_Magnitude_Wrapper(&d)));
+            Vec3_Scale(dist[i] * (1.0f / Vec3_Magnitude_Wrapper(&d)), &d, &d);
             Vec3_Add_DestFirst(&work->kids[i]->pos, &self->pos, &d);
             p = work->kids[i]->pos;
             VfxSlot_SetPositionFromVec(&work->kids[i]->slot, &p);

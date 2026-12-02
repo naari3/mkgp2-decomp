@@ -86,7 +86,7 @@ void DrawEffect_Cb_WheelSpark_Bind4D(DrawEffect *self)
     }
     self->scale = self->param[0] * self->param[1];
     SetPosV(&self->slot, self->pos);
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimer(&self->timers[0]);
     DrawEffect_TickTimer(&self->timers[1]);
     DrawEffect_TickTimer(&self->timers[2]);

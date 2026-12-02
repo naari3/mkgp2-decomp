@@ -48,7 +48,7 @@ void *HSD_JObjGetDObj(void *);
 void PSMTXMultVec(float *, Vec3f *, Vec3f *);
 void PSMTXScale(Mtx, float, float, float);
 void PSMTXConcat(Mtx, float *, Mtx);
-void Object_SetColorAlphaOnly(void *, int, float);
+void Object_SetColorAlphaOnly(void *, float, int);
 float LookupSin(float);
 float LookupCos(float);
 void Object_DtorWithGXSync(void *, int);
@@ -116,7 +116,7 @@ void fn_8016EACC(ScreenParticleLayer *self) {
                 m[0][3] = pos.x;
                 m[1][3] = pos.y;
                 m[2][3] = pos.z;
-                Object_SetColorAlphaOnly(self->model, 0, self->parts[i].alpha);
+                Object_SetColorAlphaOnly(self->model, self->parts[i].alpha, 0);
                 ch.PushTransform(m);
             }
         }

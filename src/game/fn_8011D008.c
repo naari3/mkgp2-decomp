@@ -5,7 +5,7 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern unsigned char *ItemObject_SpawnWithAlias(int kind, int alias);
 extern void SpriteSlot_Container_Free(ItemObject *self);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int a, float x, float y, float z);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern float lbl_806D6D28;
 extern float lbl_806D6D3C;
 extern float lbl_806D6D4C;
@@ -43,6 +43,6 @@ void fn_8011D008(ItemObject *self)
         }
         SpriteSlot_Container_Free(self);
     } else {
-        GabyouItem_BuildLocalTransformFromHandJoint(self, 1, lbl_806D6D3C, lbl_806D6D28, lbl_806D6D4C);
+        GabyouItem_BuildLocalTransformFromHandJoint(lbl_806D6D3C, lbl_806D6D28, lbl_806D6D4C, self, 1);
     }
 }

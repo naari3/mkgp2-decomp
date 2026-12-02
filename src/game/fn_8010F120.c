@@ -6,7 +6,7 @@ extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void fn_8010EC6C(ItemObject *self, ItemWorkCommon *sub);
 extern void fn_8010EA84(ItemObject *self, ItemWorkCommon *sub);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern int Item_AdvanceTetherToJoint13(ItemObject *self, void *a, float b, float c, float d);
+extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
@@ -56,7 +56,7 @@ void fn_8010F120(ItemObject *self)
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, &sub->u14.tether, sub->u18.tetherScale, lbl_806D68C0, lbl_806D68C0)) {
+            if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, lbl_806D68C0, lbl_806D68C0, self, &sub->u14.tether)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;

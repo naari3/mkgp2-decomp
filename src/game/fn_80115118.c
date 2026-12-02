@@ -1,10 +1,10 @@
 #include "game/types/ItemObject.h"
 #include "game/types/LauncherItemWork.h"
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int a, float x, float y, float z);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void Matrix4_Identity(float *m);
-extern void Matrix4_PreMultiplyRotY(float *m, float *src, float a);
+extern void Matrix4_PreMultiplyRotY(float a, float *m, float *src);
 extern void Mtx_TransposeToMtx44(float *dst, void *src);
 extern void Matrix4_Multiply(float *a, float *b, float *dst);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float *src);
@@ -30,7 +30,7 @@ void fn_80115118(ItemObject *self, LauncherItemWork *sub)
         self->sprite.alpha = lbl_806D6A20;
         self->subStep++;
     case 1:
-        GabyouItem_BuildLocalTransformFromHandJoint(self, 1, lbl_806CF404, lbl_806CF408, lbl_806CF40C);
+        GabyouItem_BuildLocalTransformFromHandJoint(lbl_806CF404, lbl_806CF408, lbl_806CF40C, self, 1);
         switch (sub->launch) {
         case 1:
             sub->launch = 0;
@@ -53,7 +53,7 @@ void fn_80115118(ItemObject *self, LauncherItemWork *sub)
         self->sprite.animated = 1;
     }
     Matrix4_Identity(m0);
-    Matrix4_PreMultiplyRotY(m0, m0, lbl_806D6A60);
+    Matrix4_PreMultiplyRotY(lbl_806D6A60, m0, m0);
     Mtx_TransposeToMtx44(m1, self->sprite.matrix);
     Matrix4_Multiply(m1, m0, m1);
     DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m1);

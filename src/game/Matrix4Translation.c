@@ -46,8 +46,7 @@ static inline void Matrix4_SetTranslation(Matrix4 matrix, float x, float y, floa
     matrix[3][2] = z;
 }
 
-void Matrix4_PreMultiplyTranslation(Matrix4 destination, const Matrix4 source,
-                                    float x, float y, float z)
+void Matrix4_PreMultiplyTranslation(float x, float y, float z, Matrix4 destination, const Matrix4 source)
 {
     Matrix4 translation;
     Matrix4 product;

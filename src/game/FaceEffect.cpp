@@ -139,7 +139,7 @@ extern "C" {
 void Object_JObjUpdate_870(clNormal3D *o, int flags);
 void Object_SetJObjScaleXYZ(clNormal3D *o, float x, float y, float z);
 void Object_SetAnimBinding(clNormal3D *o, Mtx m, int flag);
-void Object_SetColorAlphaOnly(clNormal3D *o, int idx, float a);
+void Object_SetColorAlphaOnly(clNormal3D *o, float a, int idx);
 void Object_DriveAnimMatrix(clNormal3D *o);
 void Object_RenderJObjTree(clNormal3D *o, int mask);
 }
@@ -803,7 +803,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             s[0][0] = 0.05f;
             PSMTXConcat(s, m, m);
             Object_SetAnimBinding(model, m, 0);
-            Object_SetColorAlphaOnly(model, 0, penAlpha);
+            Object_SetColorAlphaOnly(model, penAlpha, 0);
             Object_DriveAnimMatrix(model);
             Object_RenderJObjTree(model, 7);
         }

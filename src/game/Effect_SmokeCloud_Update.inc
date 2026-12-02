@@ -6,7 +6,7 @@ extern SmokePuff *DrawEffect_SpawnDirect(void *init);
 extern void GetSpawnPosition(void *out, float a, float b, float c);
 extern float Rand_RangeFloat(float lo, float hi);
 extern void VfxSlot_BindResourceEx(void *slot, int id, int arg);
-extern void VfxSlot_SetRotationZ(void *slot, float rot);
+extern void VfxSlot_SetRotationZ(float rot, void *slot);
 extern void DrawEffect_NoopUpdate();
 
 extern const float lbl_806D53E8;
@@ -61,9 +61,9 @@ void Effect_SmokeCloud_Update(SmokePuff *e)
                     VfxSlot_BindResourceEx(p->vfx, 0x6D, 0);
                     Vec3_Copy(&p->pos, &e->pos);
                     p->rot.z = lbl_806D53EC * Rand_RangeFloat(lbl_806D53F0, lbl_806D53F4);
-                    VfxSlot_SetRotationZ(p->vfx, p->rot.z);
+                    VfxSlot_SetRotationZ(p->rot.z, p->vfx);
                     p->scale = Rand_RangeFloat(lbl_806D5428, lbl_806D53E8);
-                    Vec3_Scale(&p->vel, &e->vel, lbl_806D5470);
+                    Vec3_Scale(lbl_806D5470, &p->vel, &e->vel);
                     p->vel.x = lbl_806D5474 * Rand_RangeFloat(lbl_806D5434, lbl_806D5424) + p->vel.x;
                     p->vel.y = lbl_806D5474 * Rand_RangeFloat(lbl_806D5434, lbl_806D5424) + p->vel.y;
                     p->vel.z = lbl_806D5474 * Rand_RangeFloat(lbl_806D5434, lbl_806D5424) + p->vel.z;

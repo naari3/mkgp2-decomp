@@ -4,7 +4,7 @@
 
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
@@ -19,7 +19,7 @@ extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
 extern void GetSpawnPosition(float *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
-extern int Item_AdvanceFallingDrop(ItemObject *self, int *out, int a, float f);
+extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, int a);
 
 void fn_8010EC6C(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -42,7 +42,7 @@ void fn_8010EC6C(ItemObject *self, ItemWorkCommon *sub)
             case 1:
                 sub->launch = 0;
                 Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(sub->driver, 12));
-                Item_InitLaunchFromKart(self, &sub->anchor, 1e+01f, 0.0f);
+                Item_InitLaunchFromKart(1e+01f, 0.0f, self, &sub->anchor);
                 self->step++;
                 self->subStep = 0;
                 break;
@@ -144,7 +144,7 @@ void fn_8010EC6C(ItemObject *self, ItemWorkCommon *sub)
             self->mode = 7;
             return;
         }
-        if (Item_AdvanceFallingDrop(self, &landed, 0, 0.0f)) {
+        if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0)) {
             if (landed) {
                 GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
                 ItemTracker_ReleaseLock(self);

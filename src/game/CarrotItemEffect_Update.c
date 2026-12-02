@@ -38,7 +38,7 @@ extern void SpriteSlot_Container_Free(CarrotItemEffect *self);
 extern void *KartDriver_GetJointByIdx(KartDriver *driver, int idx);
 extern void Mtx_TransposeToMtx44(float dst[4][4], void *src);
 extern void Matrix4_Identity(float m[4][4]);
-extern void Mtx44_Scale_Uniform(float dst[4][4], float src[4][4], float s);
+extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 extern int KartCharacterParam_GetIdentityIndex(KartDriver *driver);
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
@@ -98,7 +98,7 @@ void CarrotItemEffect_Update(CarrotItemEffect *self)
     if (self->visible) {
         Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(self->driver, 15));
         Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(m, m, 2.0f);
+        Mtx44_Scale_Uniform(2.0f, m, m);
         Mtx44_Translate(m, m, CarrotItemEffect_Update_data_8041A000[KartCharacterParam_GetIdentityIndex(self->driver)]);
         Matrix4_Multiply(m, m, joint);
         DbgScene_CopyMatrix3x4Transpose(self->mtx, m);

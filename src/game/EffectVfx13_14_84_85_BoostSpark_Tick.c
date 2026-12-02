@@ -98,14 +98,14 @@ void EffectVfx13_14_84_85_BoostSpark_Tick(DrawEffect *self)
         self->offset.y = Rand_RangeFloat(-2.0f, 2.0f);
         self->offset.z = Rand_RangeFloat(-2.0f, 2.0f);
         self->timers[0] = 0;
-        Vec3_Scale(&self->vel, &self->vel, 0.2f);
+        Vec3_Scale(0.2f, &self->vel, &self->vel);
         self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         self->param[2] = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
         self->state++;
     }
     case 1:
         if (self->timers[0] == 0) {
-            Vec3_Scale(&self->vel, &self->vel, 5.0f);
+            Vec3_Scale(5.0f, &self->vel, &self->vel);
             self->timers[0] = 5;
             self->state++;
         }
@@ -132,8 +132,8 @@ void EffectVfx13_14_84_85_BoostSpark_Tick(DrawEffect *self)
     self->scale = self->param[0] * self->param[1];
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetRotationZ(&self->slot, self->rot.z);
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetRotationZ(self->rot.z, &self->slot);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimer(&self->timers[0]);
     DrawEffect_TickTimer(&self->timers[1]);
     DrawEffect_TickTimer(&self->timers[2]);

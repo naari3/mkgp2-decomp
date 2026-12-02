@@ -14,13 +14,13 @@ extern void SpriteSlot_InitNonLoop(void *slot, int id);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int on);
 extern void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w);
 extern void Dossun_State2_Drop(ItemObject *self, DossunWork *w);
-extern int Item_AdvanceTetherToJoint13(ItemObject *self, float *tether, float scale, float a, float b);
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
-extern void Mtx44_Scale_Uniform(float dst[4][4], float src[4][4], float s);
-extern void Matrix4_PreMultiplyRotX(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyRotY(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyRotZ(float dst[4][4], float src[4][4], float a);
+extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *t);
 
 void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
@@ -65,7 +65,7 @@ void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, &w->groundY, w->tetherScale, lbl_806D5ED4, lbl_806D5ED4) != 0) {
+            if (Item_AdvanceTetherToJoint13(w->tetherScale, lbl_806D5ED4, lbl_806D5ED4, self, &w->groundY) != 0) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -83,10 +83,10 @@ void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
     if (w->buildMtx) {
         float m[4][4];
         Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(m, m, self->scale);
-        Matrix4_PreMultiplyRotZ(m, m, self->rotation.z);
-        Matrix4_PreMultiplyRotX(m, m, self->rotation.x);
-        Matrix4_PreMultiplyRotY(m, m, self->rotation.y);
+        Mtx44_Scale_Uniform(self->scale, m, m);
+        Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
+        Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
+        Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         {
             Vec pos = *&self->position;
             Mtx44_Translate(m, m, &pos);

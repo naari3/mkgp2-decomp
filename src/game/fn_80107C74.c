@@ -11,7 +11,7 @@ extern void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(void);
 extern void Vec3_Copy(void *dst, void *src);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int flag);
-extern void Vec3_Scale(void *dst, void *src, float k);
+extern void Vec3_Scale(float k, void *dst, void *src);
 extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -69,7 +69,7 @@ void fn_80107C74(ItemObject *self)
         }
         w->timers[0] = 900;
         ItemHitRegistry_AddEntry(self);
-        Vec3_Scale(&self->velocity, &self->velocity, 0.2f);
+        Vec3_Scale(0.2f, &self->velocity, &self->velocity);
         if (self->kind == 0x67 && w->driver) {
             w->u14.f = 0.0f;
             Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetKartRootMtx(w->driver));
@@ -87,12 +87,12 @@ void fn_80107C74(ItemObject *self)
             if (w->u14.f < 1.0f) {
                 Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(w->driver));
                 Vec3_Subtract_DestFirst(&d, &t, &w->anchor);
-                Vec3_Scale(&d, &d, 1.0f - (float)sin(1.570796f * w->u14.f));
+                Vec3_Scale(1.0f - (float)sin(1.570796f * w->u14.f), &d, &d);
                 Vec3_Add_DestFirst(&self->position, &self->position, &d);
                 Vec3_Copy(&w->anchor, &t);
             }
         }
-        Vec3_Scale(&self->velocity, &self->velocity, 0.8f);
+        Vec3_Scale(0.8f, &self->velocity, &self->velocity);
         g = self->position;
         if (ItemObject_GetGroundTypeAt(&g, &gy, 0)) {
             if (self->position.y - gy < 10.0f) {
@@ -122,7 +122,7 @@ void fn_80107C74(ItemObject *self)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-            Vec3_Scale(&self->velocity, &self->velocity, 0.2f);
+            Vec3_Scale(0.2f, &self->velocity, &self->velocity);
             if (hit != 4) {
                 self->state = 2;
                 self->step = 0;
@@ -142,7 +142,7 @@ void fn_80107C74(ItemObject *self)
             self->hitState = 0;
             if ((signed char)self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-                Vec3_Scale(&self->velocity, &self->velocity, 0.2f);
+                Vec3_Scale(0.2f, &self->velocity, &self->velocity);
                 self->state = 2;
                 self->step = 0;
                 self->mode = 4;

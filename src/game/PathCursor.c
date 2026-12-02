@@ -120,8 +120,7 @@ static inline float PathCursor_ProjectAlongSegment(PathCursor *path, int step, f
 }
 
 #pragma exceptions on
-int Waypoint_FindBestAhead(PathCursor *path, float x, float y, float z,
-                           int start, int from, int to, float *outDist)
+int Waypoint_FindBestAhead(PathCursor *path, int start, int from, int to, float x, float y, float z, float *outDist)
 {
     int best;
     int saved;

@@ -7,9 +7,9 @@ extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void KartShellRibbon_Update(void *e);
 extern unsigned char *DrawEffect_SpawnDirect(void (*cb)(void *));
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int flag, float a, float b, float c);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void fn_8011A184(ItemObject *self, ItemWorkCommon *sub);
@@ -19,17 +19,17 @@ extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
-extern int Item_AdvanceProjectileSimple(ItemObject *self, void *y, float a, float b);
+extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern float Vec3_PitchTo(void *a, void *b);
 extern float Vec3_HorizontalYawTo(void *from, void *to);
 extern void Matrix4_Identity(Mtx44 *m);
-extern void Mtx44_Scale_Uniform(Mtx44 *dst, Mtx44 *src, float s);
-extern void Matrix4_PreMultiplyRotZ(Mtx44 *dst, Mtx44 *src, float a);
-extern void Matrix4_PreMultiplyRotX(Mtx44 *dst, Mtx44 *src, float a);
-extern void Matrix4_PreMultiplyRotY(Mtx44 *dst, Mtx44 *src, float a);
+extern void Mtx44_Scale_Uniform(float s, Mtx44 *dst, Mtx44 *src);
+extern void Matrix4_PreMultiplyRotZ(float a, Mtx44 *dst, Mtx44 *src);
+extern void Matrix4_PreMultiplyRotX(float a, Mtx44 *dst, Mtx44 *src);
+extern void Matrix4_PreMultiplyRotY(float a, Mtx44 *dst, Mtx44 *src);
 extern void Mtx44_Translate(Mtx44 *dst, Mtx44 *src, Vec *v);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, Mtx44 *src);
 extern void Vec3_Copy(void *dst, void *src);
@@ -98,7 +98,7 @@ void fn_8011A684(ItemObject *self)
                 self->sprite.alpha = 0.0f;
                 self->subStep++;
             case 1:
-                GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 0.0f, 0.0f, 1.5f);
+                GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.5f, self, 1);
                 if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                     self->sprite.animated = 0;
                 } else {
@@ -109,7 +109,7 @@ void fn_8011A684(ItemObject *self)
                     self->sprite.animated = 1;
                     self->sprite.alpha = 0.0f;
                     sub->launch = 0;
-                    Item_InitLaunchFromKart(self, &sub->anchor, 5.0f, 0.0f);
+                    Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
                     self->step++;
                     self->subStep = 0;
                     break;
@@ -172,7 +172,7 @@ void fn_8011A684(ItemObject *self)
                 self->step++;
             case 1:
                 Item_DecayVelocityScalar(self, 2.0f);
-                Item_AdvanceProjectileSimple(self, &sub->u14.groundY, 7.0f, 1.0f);
+                Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
                 self->sprite.alpha = self->sprite.alpha - 0.1f;
                 if (self->sprite.alpha < 0.0f) {
                     self->sprite.animated = 0;
@@ -197,10 +197,10 @@ void fn_8011A684(ItemObject *self)
     pitch = Vec3_PitchTo(&self->position, cam);
     yaw = Vec3_HorizontalYawTo(&self->position, cam);
     Matrix4_Identity(&m);
-    Mtx44_Scale_Uniform(&m, &m, self->scale);
-    Matrix4_PreMultiplyRotZ(&m, &m, self->rotation.z);
-    Matrix4_PreMultiplyRotX(&m, &m, pitch);
-    Matrix4_PreMultiplyRotY(&m, &m, yaw);
+    Mtx44_Scale_Uniform(self->scale, &m, &m);
+    Matrix4_PreMultiplyRotZ(self->rotation.z, &m, &m);
+    Matrix4_PreMultiplyRotX(pitch, &m, &m);
+    Matrix4_PreMultiplyRotY(yaw, &m, &m);
     tp = self->position;
     Mtx44_Translate(&m, &m, &tp);
     DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, &m);

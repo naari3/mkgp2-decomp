@@ -24,8 +24,8 @@ void VfxLaugh_Tick(DrawEffect *self, const Vec *pos, signed char visible, float 
             self->slot.alpha = alpha;
             p = self->pos;
             VfxSlot_SetPositionFromVec(&self->slot, &p);
-            VfxSlot_SetRotationZ(&self->slot, self->rot.z);
-            VfxSlot_SetScaleUniform(&self->slot, self->scale);
+            VfxSlot_SetRotationZ(self->rot.z, &self->slot);
+            VfxSlot_SetScaleUniform(self->scale, &self->slot);
             self->slot.visible = shown[k];
         } else {
             self->flags[0] = 0;

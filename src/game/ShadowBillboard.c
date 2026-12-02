@@ -77,7 +77,7 @@ extern void *lbl_806D109C; /* camera effect singleton */
 
 void *GetCourseScene3D(void);
 void CObj_LoadProjMatrix(void *scene, Vec3f *out);
-void CameraEffect_Apply(void *effect, int kind, float value);
+void CameraEffect_Apply(void *effect, float value, int kind);
 void MemoryManager_TimedFree(void *p);
 
 /* --- extern decls: branch callees (bl/b targets) --- */
@@ -756,7 +756,7 @@ int ShadowBillboard_TriggerSpinFlash(ShadowBillboard *sb) {
     sb->spinFlash = 1;
     sb->spinB0 = lbl_806D2B78;
     if (sb->active == 1) {
-        CameraEffect_Apply(lbl_806D109C == 0 ? 0 : lbl_806D109C, 2, lbl_806D2C0C);
+        CameraEffect_Apply(lbl_806D109C == 0 ? 0 : lbl_806D109C, lbl_806D2C0C, 2);
     }
     return 1;
 }

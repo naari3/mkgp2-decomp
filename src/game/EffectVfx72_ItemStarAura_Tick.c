@@ -93,7 +93,7 @@ void EffectVfx72_ItemStarAura_Tick(DrawEffect *self)
             Vec2_RotateX(&self->vel, &self->vel, 0.017453289f * pitch);
         }
         if (self->flags[0]) {
-            Vec3_Scale(&self->vel, &self->vel, 1.5f);
+            Vec3_Scale(1.5f, &self->vel, &self->vel);
         }
         local = self->vel;
         Mtx44_TransformVec3(&self->vel, root, &local);
@@ -132,8 +132,8 @@ void EffectVfx72_ItemStarAura_Tick(DrawEffect *self)
     self->scale = self->param[0] * self->param[1];
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetRotationZ(&self->slot, self->rot.z);
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetRotationZ(self->rot.z, &self->slot);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimer(&self->timers[0]);
     DrawEffect_TickTimer(&self->timers[1]);
     DrawEffect_TickTimer(&self->timers[2]);

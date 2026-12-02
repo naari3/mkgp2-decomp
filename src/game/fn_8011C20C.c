@@ -19,7 +19,7 @@ extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos
 extern float Vec3_ToYaw(float *v);
 extern void GetSpawnPosition(float *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
-extern int Item_AdvanceProjectileSimple(ItemObject *self, float *anchor, float k1, float k2);
+extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, float *anchor);
 extern int g_ccClass;
 
 void fn_8011C20C(ItemObject *self, ItemWorkCommon *sub)
@@ -115,7 +115,7 @@ void fn_8011C20C(ItemObject *self, ItemWorkCommon *sub)
         self->mode = 7;
         return;
     }
-    if (Item_AdvanceProjectileSimple(self, &sub->u14.groundY, 7.0f, 1.0f) == 0) {
+    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         self->sprite.animated = 0;

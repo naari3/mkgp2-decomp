@@ -35,7 +35,7 @@ extern void VfxSlot_SetPositionFromVec(void *, AttachVec *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, AttachVec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-extern void VfxSlot_SetScaleUniform(void *, float);
+extern void VfxSlot_SetScaleUniform(float, void *);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 void Effect_KartAttach_Res59_Update(AttachEffect *effect) {
     AttachVec position;
@@ -64,7 +64,7 @@ void Effect_KartAttach_Res59_Update(AttachEffect *effect) {
         }
         if (effect->kart) Vec3_Add_DestFirst(&effect->position, &position, &effect->offset);
         VfxSlot_SetPositionFromVec(effect->slot, effect->position);
-        VfxSlot_SetScaleUniform(effect->slot, effect->scale);
+        VfxSlot_SetScaleUniform(effect->scale, effect->slot);
         break;
     }
     if (effect->timer0) --effect->timer0;

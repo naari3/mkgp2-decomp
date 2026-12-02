@@ -47,7 +47,7 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
         case 0:
             GetSpawnPosition(&self->origin, Rand_RangeFloat(-1.0f, 1.0f), Rand_RangeFloat(-1.0f, 1.0f),
                              Rand_RangeFloat(-1.0f, 1.0f));
-            Vec3_Scale(&self->origin, &self->origin, 16.0f);
+            Vec3_Scale(16.0f, &self->origin, &self->origin);
             self->param[0] = 0.0f;
             self->param[1] = 8.0f * Rand_RangeFloat(0.7f, 1.3f);
             self->param[2] = 0.3f;
@@ -105,7 +105,7 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
             DrawEffect_Free(self);
             return;
         }
-        Vec3_Scale(&self->vel, &self->vel, 0.9f);
+        Vec3_Scale(0.9f, &self->vel, &self->vel);
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
         self->param[2] = 3.0f * self->param[3] + self->param[2];
         self->scale = self->param[1] * self->param[2];
@@ -131,7 +131,7 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
         }
         KartDriver_GetJoint13_WorldPos(&joint, self->driver);
         Vec3_Subtract_DestFirst(&self->vel, &joint, &self->pos);
-        Vec3_Scale(&self->vel, &self->vel, self->param[1]);
+        Vec3_Scale(self->param[1], &self->vel, &self->vel);
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
         self->rot.z = BuildOrientationFromYaw(self->rot.z + self->param[3]);
         self->scale = self->param[2] * (1.0f - self->param[1]);
@@ -175,8 +175,8 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
     }
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetRotationZ(&self->slot, self->rot.z);
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetRotationZ(self->rot.z, &self->slot);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimer(&self->timers[0]);
     DrawEffect_TickTimer(&self->timers[1]);
     DrawEffect_TickTimer(&self->timers[2]);

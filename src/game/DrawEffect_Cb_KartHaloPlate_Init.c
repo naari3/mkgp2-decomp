@@ -14,7 +14,7 @@ typedef struct KartHaloPlate {
 
 extern void VfxSlot_BindResourceEx(void *slot, int res, int flags);
 extern void VfxSlot_SetPositionFromVec(void *slot, const HaloVec3 *pos);
-extern void VfxSlot_SetScaleUniform(void *slot, float scale);
+extern void VfxSlot_SetScaleUniform(float scale, void *slot);
 
 void DrawEffect_Cb_KartHaloPlate_Init(KartHaloPlate *self)
 {
@@ -36,7 +36,7 @@ void DrawEffect_Cb_KartHaloPlate_Init(KartHaloPlate *self)
         }
         pos = self->pos;
         VfxSlot_SetPositionFromVec(self->slot, &pos);
-        VfxSlot_SetScaleUniform(self->slot, self->scale);
+        VfxSlot_SetScaleUniform(self->scale, self->slot);
         self->state++;
         break;
     case 1:

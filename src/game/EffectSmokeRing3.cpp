@@ -29,7 +29,7 @@ void DrawEffect_NoopUpdate(SmokeEffect*);
 SmokeEffect* DrawEffect_SpawnDirect(void (*)(SmokeEffect*));
 void DrawEffect_Free(SmokeEffect*);
 void VfxSlot_BindResourceEx(void*, int, int);
-void VfxSlot_SetScaleUniform(void*, float);
+void VfxSlot_SetScaleUniform(float, void*);
 #ifdef __MWERKS__
 void VfxSlot_SetPositionFromVec(void*, SmokeVec);
 #else
@@ -56,7 +56,7 @@ void Effect_SmokeRing3_Update(SmokeEffect* effect) {
             if (group->child[i]) {
                 VfxSlot_BindResourceEx(group->child[i]->slot, 0x11, 0);
                 group->child[i]->scale = lbl_806D5478;
-                VfxSlot_SetScaleUniform(group->child[i]->slot, group->child[i]->scale);
+                VfxSlot_SetScaleUniform(group->child[i]->scale, group->child[i]->slot);
             }
         }
         group->phase = 0.0f;

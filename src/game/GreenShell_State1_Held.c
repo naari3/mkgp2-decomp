@@ -33,7 +33,7 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void SpriteSlot_Container_Free(void *self);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
@@ -82,11 +82,11 @@ static inline void SoundMgr_PlaySE_WithChannel_ByValue(int se, Vec pos, int ch) 
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 #ifdef __MWERKS__
-extern void Item_BounceOffWall(ItemObject *self, Vec n, int se, int flag, float k1, float k2);
+extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec n, int se, int flag);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(ItemObject *, Vec *, int, int, float, float);
-static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(self, &n, se, flag, k1, k2); }
+extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
+static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
 extern int Item_AdvanceProjectileGravity(ItemObject *self, float *groundY, float a, float b, float c);
@@ -148,7 +148,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
                 SpriteSlot_Container_Free(w->gabyou);
                 w->gabyou = 0;
                 Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
-                Item_InitLaunchFromKart(self, &w->launchPos, 5.0f, 0.0f);
+                Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->launchPos);
                 self->step++;
                 self->subStep = 0;
                 break;
@@ -294,11 +294,11 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
                 w->bounces--;
             }
             if (w->bounces != 0) {
-                Item_BounceOffWall(self, n, 0xCB, 2, 0.8f, 0.0f);
+                Item_BounceOffWall(0.8f, 0.0f, self, n, 0xCB, 2);
             } else {
                 ItemTracker_ReleaseLock(self);
                 self->hitState = 0;
-                Item_BounceOffWall(self, n, 0, 0, 0.8f, 0.0f);
+                Item_BounceOffWall(0.8f, 0.0f, self, n, 0, 0);
                 GreenShell_StopRollSE(w);
                 self->state = 2;
                 self->step = 0;

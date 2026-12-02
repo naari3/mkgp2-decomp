@@ -29,7 +29,7 @@ extern void fn_801B158C(void *kart, void *target);
 extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *normal, Vec *pos);
-extern int Item_AdvanceFallingDrop(ItemObject *self, int *landed, float *groundY, float f);
+extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *landed, float *groundY);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern double sin(double);
@@ -126,7 +126,7 @@ extern "C" void fn_80117E08(ItemObject *self, BobItemWork *w)
         self->position.x = pos.x;
         self->position.z = pos.z;
     }
-    Item_AdvanceFallingDrop(self, 0, &groundY, 0.0f);
+    Item_AdvanceFallingDrop(self, 0.0f, 0, &groundY);
     self->position.y -= Bob(w);
     if (self->position.y + self->velocity.y < 8.0f + groundY) {
         self->position.y = 8.0f + groundY;

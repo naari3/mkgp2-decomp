@@ -46,7 +46,7 @@ extern void HSD_LObjRemoveAll(void *rt);
 extern void *HSD_LObjLoadDesc(void *desc);
 extern void *Alloc(unsigned int size);
 extern void MemoryManager_TimedFree(void *p);
-extern void Object_SetColorAlphaOnly(void *obj, int, float a);
+extern void Object_SetColorAlphaOnly(void *obj, float a, int);
 extern void Object_SetColorRGBA(void *obj, int, float r, float g, float b, float a);
 extern void Object_SetJObjRotationY(void *obj, float r);
 extern void Object_SetJObjRotationX(void *obj, float r);
@@ -64,7 +64,7 @@ extern void Object_SetAnimBinding(void *obj, void *anim, int);
 extern void Object_DriveAnimMatrix(void *obj);
 extern void clNormal3D_SetScale(void *obj, float frame, void *anim, float a, float b, float c);
 extern void *Archive_GetRootJObj(void *obj);
-extern void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, int, float t);
+extern void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, float t, int);
 extern void clNormal3D_Exec(void *obj);
 extern CharacterData *GetCharacterDataEntry(int chara);
 extern void HSD_JObjClearFlags(HSD_JObj *jobj, int flags);
@@ -431,7 +431,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
             anims14[i] = new KPNormal3D(((KPCharData *)cd)->anims[KartPreview_rodata_803600E0[i]], 0);
         }
         clNormal3D_SetScale(obj10, lbl_806D76EC, anims14[0], lbl_806D76E0, lbl_806D76E0, lbl_806D76E0);
-        ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(obj10), Archive_GetRootJObj(driver), 0, lbl_806D76E0);
+        ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(obj10), Archive_GetRootJObj(driver), lbl_806D76E0, 0);
         if (flag) {
             clNormal3D_SetFlags(kart, 0x40000000, 0);
             clNormal3D_SetFlags(driver, 0x40000000, 0);
@@ -508,7 +508,7 @@ extern "C" void fn_8013C91C(KartPreview *p) {
             anim = p->anims14[1];
         }
         clNormal3D_SetScale(p->obj10, p->frame, anim, lbl_806D76E0, lbl_806D76E0, lbl_806D76E0);
-        ObjectTree_BlendOrCopy_Timed(p->driver, Archive_GetRootJObj(p->obj10), Archive_GetRootJObj(p->driver), 0, lbl_806D76E0);
+        ObjectTree_BlendOrCopy_Timed(p->driver, Archive_GetRootJObj(p->obj10), Archive_GetRootJObj(p->driver), lbl_806D76E0, 0);
         Object_DriveAnimMatrix(p->driver);
         if (p->obj24) {
             clNormal3D_Exec(p->obj24);
@@ -604,11 +604,11 @@ extern "C" void fn_8013C4A4(KartPreview *p, float a) {
     if (p->kart == 0 || p->driver == 0) {
         return;
     }
-    Object_SetColorAlphaOnly(p->kart, 0, a);
-    Object_SetColorAlphaOnly(p->obj8, 0, a);
-    Object_SetColorAlphaOnly(p->driver, 0, a);
+    Object_SetColorAlphaOnly(p->kart, a, 0);
+    Object_SetColorAlphaOnly(p->obj8, a, 0);
+    Object_SetColorAlphaOnly(p->driver, a, 0);
     if (p->obj24) {
-        Object_SetColorAlphaOnly(p->obj24, 0, a);
+        Object_SetColorAlphaOnly(p->obj24, a, 0);
     }
 }
 

@@ -25,7 +25,7 @@ extern void BananaTriple_Tick_HeldAndHoming_32to36(Item *, BananaState *);
 extern void BananaTriple_StuckOnDriverTick_32to36(Item *, BananaState *);
 extern void BananaTriple_OnImpactTick_32to36(Item *, BananaState *);
 extern void GetSpawnPosition(Vec3 *, float, float, float);
-extern int Item_AdvanceTetherToJoint13(Item *, float *, float, float, float);
+extern int Item_AdvanceTetherToJoint13(float, float, float, Item *, float *);
 extern void Vec3_Subtract_DestFirst(Vec3 *, Vec3 *, Vec3 *);
 extern void Vec3_Add_DestFirst(Vec3 *, Vec3 *, Vec3 *);
 extern void Item_DecayVelocityScalar(Item *, float);
@@ -33,10 +33,10 @@ extern int Item_OrbitAnchorKart(Item *, Vec3 *, unsigned int, float, float);
 extern void ItemObject_DecrementCategoryBudget(Item *);
 extern void SpriteSlot_Container_Free(Item *);
 extern void Matrix4_Identity(float [4][4]);
-extern void Mtx44_Scale_Uniform(float [4][4], float [4][4], float);
-extern void Matrix4_PreMultiplyRotX(float [4][4], float [4][4], float);
-extern void Matrix4_PreMultiplyRotY(float [4][4], float [4][4], float);
-extern void Matrix4_PreMultiplyRotZ(float [4][4], float [4][4], float);
+extern void Mtx44_Scale_Uniform(float, float [4][4], float [4][4]);
+extern void Matrix4_PreMultiplyRotX(float, float [4][4], float [4][4]);
+extern void Matrix4_PreMultiplyRotY(float, float [4][4], float [4][4]);
+extern void Matrix4_PreMultiplyRotZ(float, float [4][4], float [4][4]);
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float [4][4], float [4][4], Vec3);
 #else

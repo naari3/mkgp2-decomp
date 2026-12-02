@@ -27,35 +27,14 @@ extern void cLNormal3DWrap_Slot_SetRotationQuat(void *slot, float x, float y, fl
 extern void cLNormal3DWrap_Slot_SetMatrixSource(void *slot, float *mtx3x4);
 extern void cLNormal3DWrap_Slot_Render(void *slot);
 extern void Matrix4_Identity(float *m);
-#ifdef __MWERKS__
 extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, float *dst, float *src);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Matrix4_PreMultiplyTranslation(float *, float *, float, float, float);
-static inline void Matrix4_PreMultiplyTranslation_Reordered(float x, float y, float z, float *dst, float *src) { Matrix4_PreMultiplyTranslation(dst, src, x, y, z); }
-#define Matrix4_PreMultiplyTranslation Matrix4_PreMultiplyTranslation_Reordered
-#endif
-#ifdef __MWERKS__
 extern void Matrix4_PreMultiplyRotZ(float angle, float *dst, float *src);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Matrix4_PreMultiplyRotZ(float *, float *, float);
-static inline void Matrix4_PreMultiplyRotZ_Reordered(float angle, float *dst, float *src) { Matrix4_PreMultiplyRotZ(dst, src, angle); }
-#define Matrix4_PreMultiplyRotZ Matrix4_PreMultiplyRotZ_Reordered
-#endif
-#ifdef __MWERKS__
 extern void Mtx44_Scale_Uniform(float scale, float *dst, float *src);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Mtx44_Scale_Uniform(float *, float *, float);
-static inline void Mtx44_Scale_Uniform_Reordered(float scale, float *dst, float *src) { Mtx44_Scale_Uniform(dst, src, scale); }
-#define Mtx44_Scale_Uniform Mtx44_Scale_Uniform_Reordered
-#endif
 extern void Matrix4_Multiply(float *dst, float *a, float *b);
 extern void DbgScene_CopyMatrix3x4Transpose(float *dst, float *src);
 extern void Vec3_Subtract_DestFirst(TBRVec3 *dst, TBRVec3 *a, TBRVec3 *b);
 extern float Vec3_Magnitude_Wrapper(TBRVec3 *v);
-extern void Vec3_Scale(TBRVec3 *dst, const TBRVec3 *src, float scale);
+extern void Vec3_Scale(float scale, TBRVec3 *dst, const TBRVec3 *src);
 extern void Vec3_Add_DestFirst(TBRVec3 *dst, TBRVec3 *a, TBRVec3 *b);
 extern void clDrawMan_AddSorted_DepthRange(void *mgr, void (*fn)(TripleBladeRing *), TripleBladeRing *self,
                                            float x, float y, float z, float depth);
@@ -126,7 +105,7 @@ void TripleBladeRing_DrawCb(TripleBladeRing *self)
 
     Vec3_Subtract_DestFirst(&tmp, (TBRVec3 *)(lbl_805DF3D0 + 0x80), &self->pos);
     mag = Vec3_Magnitude_Wrapper(&tmp);
-    Vec3_Scale(&tmp, &tmp, lbl_806D5028 / mag);
+    Vec3_Scale(lbl_806D5028 / mag, &tmp, &tmp);
     Vec3_Add_DestFirst(&pos, &self->pos, &tmp);
     if ((mgr = lbl_806D10AC) == 0) {
         mgr = 0;

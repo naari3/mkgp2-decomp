@@ -1333,26 +1333,39 @@ Tried without result this round:
     shims and the `alt::` float-first copy in clCSSceneCardBrowse are gone.
     Done with `python3 -I tools/arg_order.py NAME pffii --write` per
     function, then one build.
-  - OPEN, same method (about 100 `*_Reordered` shims left, `grep -rn
-    "_Reordered" src include`): each is a callee whose definition and
-    callers disagree on the int/float interleaving. The registers are the
-    same for every interleaving, so the definition matches with any of
-    them; the callers decide. Method: `tools/arg_order.py NAME ORDER
-    --write` (rewrites every declaration, definition and call and deletes
-    the shims), build, and look for the one order where all callers match.
-    A caller that already carries a namespace-local or float-first copy of
+  - LANDED: 31 more callees in one build (316 files), each given the order
+    its shimmed callers were declared with: CameraEffect_Apply,
+    CarObject_ApplyDriftBoost, CarObject_ApplyInput,
+    CollisionObject_SetPosAndBounds,
+    GabyouItem_BuildLocalTransformFromHandJoint, InputCmd_PushSample, the
+    Item_* movers, KartMovement_PhysicsStep, Math_Segment2DIntersect,
+    Matrix4_PreMultiply*, Mtx44_Scale_Uniform, ObjectTree_BlendOrCopy_Timed,
+    Object_DriveAnimAndSkin, Object_SetColorAlphaOnly,
+    TripleBladeRing_SetWorldYaw, Vec3_Scale,
+    VfxEffect_UpdateChildPosScaleAlpha_Helper, VfxSlot_SetRotationZ,
+    VfxSlot_SetScaleUniform, WarpZone_CalcExitPosition,
+    Waypoint_FindBestAhead, fn_80181790, fn_802090F0. Every other caller
+    was indifferent. Several now read (float, ..., object pointer): the
+    floats are evaluated before the object. My guess (not checked against
+    MWCC's source): these are member functions and MWCC evaluates `this`
+    after the arguments, so the class restoration of those callees should
+    turn the calls back into `obj->Method(floats)`.
+  - OPEN, the three shim callees that did not unify:
+    - GetSpawnPosition: four item units (EggItem, ShellItem, TaruItem,
+      GabyouTripleChild/PowItem) need (x, y, z, out); with that order
+      clEnemyRunInterface KartPhysics_GroundedMovement loses the `mr r4, r3`
+      copy of the path pointer (its loads then go through r3), so it needs
+      the pointer first. Not tried: (x, out, y, z) style middles, or two
+      different functions behind one symbol (an inline wrapper in the item
+      base class).
+    - JObjTree_TranslateAndMul: the DEFINITION is 94.7 % with (i, i, f, f);
+      it needs (i, f, f, i) while two callers need (i, i, f, f).
+    - Item_OrbitAnchorKart: two shim orders (ffiii in two units, iiffi in
+      one), untested.
+    Method: `tools/arg_order.py NAME ORDER --write` (rewrites every
+    declaration, definition and call and deletes the shims), then build. A
+    caller that already carries a namespace-local or float-first copy of
     the prototype shows the order to try first.
-  - LANDED: clMnCardT02's fade length (lbl_806D19C8) is a constant with a
-    dynamic initializer, defined in the new unit clMnCardFadeLength.cpp; the
-    hand-written `fn_801FD320` and its `__declspec(section ".ctors")` entry
-    are gone and the reader's `const` declaration is the real one. A value
-    that readers load across stores, with one writer that is a .ctors
-    function, is `const T x = <another unit's constant>;`. Other hand-made
-    .ctors entries (`grep -rn 'section ".ctors"' src`) are candidates for
-    the same restoration. Facts found on the way: with `-inline deferred`
-    the functions come out in reverse source order but the static
-    initializer is still the last function of .text; an in-class virtual
-    emitted for the vtable sits in a section of its own after it.
   - KartMovement_CollisionUpdate normal copy (loads z, y, x; stores y, x, z;
     z in f2). A setter inline `Set(v, x, y, z) { v.y = y; v.x = x; v.z = z; }`
     matches only when z alone is passed through a getter inline (z becomes a

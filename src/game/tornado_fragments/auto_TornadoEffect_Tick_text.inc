@@ -8,7 +8,7 @@ extern void DrawEffect_SetFloat110(void *fx, float v);
 extern void KartDriver_SetUniformScale_4Wheels(void *kart, float s);
 extern void KartItem_BroadcastParamToCarAndISE(void *kart, int param);
 extern float Object_GetJObjRotationY(void *obj);
-extern void Object_SetColorAlphaOnly(void *obj, int idx, float a);
+extern void Object_SetColorAlphaOnly(void *obj, float a, int idx);
 extern void Object_SetJObjRotationY(void *obj, float ry);
 
 extern const float lbl_806D28C8;
@@ -84,9 +84,8 @@ void TornadoEffect_Tick(TornadoEffect *e)
     if (e->renderFrames > 0) {
         e->renderFrames--;
         Object_SetJObjRotationY(TE_PTR(e, 0xA8), Object_GetJObjRotationY(TE_PTR(e, 0xA8)) - lbl_806D28DC);
-        Object_SetColorAlphaOnly(TE_PTR(e, 0xA8), 0,
-                                 Saturate_Double(lbl_806D28E8 * ((float)e->renderFrames / lbl_806D28EC), lbl_806D28C8,
-                                                 e->tireEffectsEnabled == 1 ? lbl_806D28D4 : lbl_806D28D8));
+        Object_SetColorAlphaOnly(TE_PTR(e, 0xA8), Saturate_Double(lbl_806D28E8 * ((float)e->renderFrames / lbl_806D28EC), lbl_806D28C8,
+                                                 e->tireEffectsEnabled == 1 ? lbl_806D28D4 : lbl_806D28D8), 0);
     }
 
     old = e->wheelScale;

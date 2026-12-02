@@ -56,15 +56,8 @@ void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void JObj_Hide(void *obj, void *part, int flag);
 void JObj_Show(void *obj, void *part, int flag);
 float LUT_Sin12Bit(float deg);
-void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, void *c, float t);
-#ifdef __MWERKS__
+void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, float t, void *c);
 void Object_DriveAnimAndSkin(void *obj, float frame, float rate, void *anim);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Object_DriveAnimAndSkin(void *, void *, float, float);
-static inline void Object_DriveAnimAndSkin_Reordered(void *obj, float frame, float rate, void *anim) { Object_DriveAnimAndSkin(obj, anim, frame, rate); }
-#define Object_DriveAnimAndSkin Object_DriveAnimAndSkin_Reordered
-#endif
 void Object_DriveAnimMatrix(void *obj);
 float Object_GetField8(void *obj);
 void Object_SetAnimBinding(void *obj, float (*mtx)[4], int flag);
@@ -160,7 +153,7 @@ extern "C" int fn_8012A71C(ChallengeDriver *s, float target)
     action = s->action;
     if (action == 0x2a || action == 0x2b) {
         Object_DriveAnimAndSkin(s->base, s->frame, 0.0f, s->anim[action]);
-        ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), 0, 0.0f);
+        ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), 0.0f, 0);
         if (s->action == 0x2a) {
             end = GetCharacterDataEntry(s->charId)->anim1C;
         } else {
@@ -172,7 +165,7 @@ extern "C" int fn_8012A71C(ChallengeDriver *s, float target)
     } else if (action == 1) {
         Object_DriveAnimAndSkin(s->base, leanFrame, 0.0f, s->anim[s->dir]);
         Object_DriveAnimAndSkin(s->over, -1.0f, 0.0f, s->anim[0]);
-        ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), s->outBlend);
+        ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), s->outBlend, Archive_GetRootJObj(s->driver));
         if ((s->outBlend += s->outBlendStep) >= 1.0f) {
             s->action = 0;
         }
@@ -182,17 +175,17 @@ extern "C" int fn_8012A71C(ChallengeDriver *s, float target)
             s->frame += s->speed;
             if (s->inBlend < 1.0f) {
                 Object_DriveAnimAndSkin(s->over, -1.0f, 0.0f, s->anim[s->overAnim]);
-                ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), s->inBlend);
+                ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), s->inBlend, Archive_GetRootJObj(s->driver));
                 s->inBlend += s->inBlendStep;
             } else {
                 clNormal3D_Exec(s->anim[s->action]);
                 Object_DriveAnimAndSkin(s->over, s->frame, 0.0f, s->anim[s->action]);
-                ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->driver), 0, 0.0f);
+                ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->driver), 0.0f, 0);
             }
         } else {
             Object_DriveAnimAndSkin(s->base, leanFrame, 0.0f, s->anim[s->leanSet + s->dir]);
             Object_DriveAnimAndSkin(s->over, -1.0f, 0.0f, s->anim[s->action]);
-            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), s->outBlend);
+            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), s->outBlend, Archive_GetRootJObj(s->driver));
             s->outBlend += s->outBlendStep;
             if (s->outBlend >= 1.0f) {
                 s->action = 0;
@@ -206,12 +199,12 @@ extern "C" int fn_8012A71C(ChallengeDriver *s, float target)
         Object_DriveAnimAndSkin(s->base, s->frame, 0.0f, s->anim[s->dir + 5]);
         if (s->leanBlend < 1.0f) {
             Object_DriveAnimAndSkin(s->over, -1.0f, 0.0f, s->anim[s->dir]);
-            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), s->leanBlend);
+            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), s->leanBlend, Archive_GetRootJObj(s->driver));
             if ((s->leanBlend += 0.1f) >= 1.0f) {
                 s->leanBlend = 1.0f;
             }
         } else {
-            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), 0, 0.0f);
+            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), 0.0f, 0);
         }
     } else if (0.9f < s->lean) {
         s->leanSet = 10;
@@ -221,12 +214,12 @@ extern "C" int fn_8012A71C(ChallengeDriver *s, float target)
         Object_DriveAnimAndSkin(s->base, s->frame, 0.0f, s->anim[s->dir + 10]);
         if (s->leanBlend < 1.0f) {
             Object_DriveAnimAndSkin(s->over, -1.0f, 0.0f, s->anim[s->dir]);
-            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), s->leanBlend);
+            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), s->leanBlend, Archive_GetRootJObj(s->driver));
             if ((s->leanBlend += 0.1f) >= 1.0f) {
                 s->leanBlend = 1.0f;
             }
         } else {
-            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), 0, 0.0f);
+            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), 0.0f, 0);
         }
     } else if (s->lean < -0.9f) {
         s->leanSet = 15;
@@ -236,24 +229,24 @@ extern "C" int fn_8012A71C(ChallengeDriver *s, float target)
         Object_DriveAnimAndSkin(s->base, s->frame, 0.0f, s->anim[s->dir + 15]);
         if (s->leanBlend < 1.0f) {
             Object_DriveAnimAndSkin(s->over, -1.0f, 0.0f, s->anim[s->dir]);
-            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), s->leanBlend);
+            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), s->leanBlend, Archive_GetRootJObj(s->driver));
             if ((s->leanBlend += 0.1f) >= 1.0f) {
                 s->leanBlend = 1.0f;
             }
         } else {
-            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), 0, 0.0f);
+            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), 0.0f, 0);
         }
     } else {
         Object_DriveAnimAndSkin(s->base, leanFrame, 0.0f, s->anim[s->dir]);
         if (s->leanBlend > 0.0f) {
             Object_DriveAnimAndSkin(s->over, -1.0f, 0.0f, s->anim[s->leanSet + s->dir]);
-            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), 1.0f - s->leanBlend);
+            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), 1.0f - s->leanBlend, Archive_GetRootJObj(s->driver));
             if ((s->leanBlend -= 0.1f) <= 0.0f) {
                 s->leanBlend = 0.0f;
                 s->leanSet = 0;
             }
         } else {
-            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), 0, 0.0f);
+            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), 0.0f, 0);
         }
     }
 

@@ -4946,9 +4946,9 @@ void *GetRaceContextPtr(void);
 int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int);
 int RaceSlot_SetDriverPtr(int,KartDriver*);
 int Object_BindMatrixSource(Normal3D*,void*,void*);
-int Object_DriveAnimAndSkin(Normal3D*,float,float,Normal3D*);
+int Object_DriveAnimAndSkin(Normal3D*, float, float, Normal3D*);
 void *Archive_GetRootJObj(Normal3D*);
-void ObjectTree_BlendOrCopy_Timed(Normal3D*,void*,void*,void*,float);
+void ObjectTree_BlendOrCopy_Timed(Normal3D*, void*, void*, float, void*);
 void *ResolveJointByName(Normal3D*,const char*);
 void JObj_Hide(Normal3D*,void*,unsigned int);
 void JObj_Show(Normal3D*,void*,unsigned int);
@@ -4963,7 +4963,7 @@ int clNormal3D_SetScale(Normal3D*,float,Normal3D*,float,float,float);
 #define specialEntries ((CharacterEntry *)lbl_803F5B9C)
 static inline Normal3D *LoadNormal(const char **resource) { return new Normal3D((void *)*resource,0); }
 static inline void BlendRoots(KartDriver *self, void *to) {
-    ObjectTree_BlendOrCopy_Timed(self->driver,Archive_GetRootJObj(self->animation),to,0,lbl_806D2540);
+    ObjectTree_BlendOrCopy_Timed(self->driver, Archive_GetRootJObj(self->animation), to, lbl_806D2540, 0);
 }
 extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void *matrix,int slot,int a8,int mode) {
     fn_801B5BF4(slot,id,characterId,self);
@@ -4994,7 +4994,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     self->contextSlot=RaceContextSlot_AllocDriver(GetRaceContextPtr(),id,characterId,matrix,self,slot);
     Object_BindMatrixSource(self->model,matrix,0);
     Object_BindMatrixSource(self->driver,matrix,0);
-    Object_DriveAnimAndSkin(self->driver,lbl_806D2540,lbl_806D2570,0);
+    Object_DriveAnimAndSkin(self->driver, lbl_806D2540, lbl_806D2570, 0);
     for (int i=0;i<49;++i) {
         if (g_cupId!=11) {
             if (character->motion[i]) self->parts[i]=new Normal3D((void *)character->motion[i],0);
@@ -5008,7 +5008,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
             else self->parts[i]=0;
         }
     }
-    Object_DriveAnimAndSkin(self->animation,lbl_806D2574,lbl_806D2540,self->parts[0]);
+    Object_DriveAnimAndSkin(self->animation, lbl_806D2574, lbl_806D2540, self->parts[0]);
     BlendRoots(self,Archive_GetRootJObj(self->driver));
     HeapStats_DumpForTag((const char *)lbl_806D2644,heap);
     self->wheel[0]=(struct HSD_JObj *)ResolveJointByName(self->model,mario_cart_tire_fl_joint[characterId]);

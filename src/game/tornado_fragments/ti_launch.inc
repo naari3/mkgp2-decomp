@@ -1,6 +1,6 @@
 extern void ItemObject_DecrementCategoryBudget();
 extern signed char ItemObject_GetGroundTypeAt(void *, void *, int);
-extern int Item_AdvanceTetherToJoint13(void *, void *, float, float, float);
+extern int Item_AdvanceTetherToJoint13(float, float, float, void *, void *);
 extern void Item_DecayVelocityScalar(void *, float);
 extern void SpriteSlot_InitNonLoop();
 extern void SpriteSlot_SetTransform(void *, void *, void *, float);
@@ -96,7 +96,7 @@ void TornadoLaunch_Tick(ItemObject *self)
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, &work->u14.tether, work->u18.tetherScale, lbl_806D61F4, lbl_806D61F4) != 0) {
+            if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, lbl_806D61F4, lbl_806D61F4, self, &work->u14.tether) != 0) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;

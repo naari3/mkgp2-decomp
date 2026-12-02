@@ -32,7 +32,7 @@ extern void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 extern void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 extern float Vec3_Magnitude_Wrapper(const Vec *v);
 extern float Vec3_HorizontalMagnitude(const Vec *v);
-extern void Vec3_Scale(Vec *dst, const Vec *src, float s);
+extern void Vec3_Scale(float s, Vec *dst, const Vec *src);
 extern void Vec3_ScaleXZ(Vec *dst, const Vec *src, float s);
 extern DrawEffect *DrawEffect_SpawnByType(unsigned char type);
 }
@@ -154,10 +154,10 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
         Vec3_Subtract_DestFirst(&d, &kp, &jp);
         m = Vec3_Magnitude_Wrapper(&d);
         if (m < r) {
-            Vec3_Scale(&d, &d, (1.0f / m) * r);
+            Vec3_Scale((1.0f / m) * r, &d, &d);
             Vec3_Add_DestFirst(&out, &jp, &d);
         } else {
-            Vec3_Scale(&d, &d, (1.0f / m) * r);
+            Vec3_Scale((1.0f / m) * r, &d, &d);
             Vec3_Add_DestFirst(&out, &jp, &d);
         }
     } else {
@@ -218,7 +218,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
         Mtx44_GetTranslation_RowMajor(&kp2, KartDriver_GetJointByIdx(target, 0xD));
         Vec3_Subtract_DestFirst(&d2, &lbl_805DF3D0.eye, &kp2);
         m = Vec3_Magnitude_Wrapper(&d2);
-        Vec3_Scale(&d2, &d2, scale * (1.0f / m));
+        Vec3_Scale(scale * (1.0f / m), &d2, &d2);
         Vec3_Add_DestFirst(&out, &kp2, &d2);
     }
     if (Kart_IsFinalLapCoinJump(target)) {

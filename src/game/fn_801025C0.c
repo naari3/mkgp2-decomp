@@ -7,7 +7,7 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float sc
 extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void Item_RenderCharacterScaledFromJoint12(ItemObject *self, Vec a, Vec b, int flag, float s);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
@@ -47,14 +47,14 @@ extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 #ifdef __MWERKS__
-extern void Item_BounceOffWall(ItemObject *self, Vec n, int se, int flag, float k1, float k2);
+extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec n, int se, int flag);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(ItemObject *, Vec *, int, int, float, float);
-static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(self, &n, se, flag, k1, k2); }
+extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
+static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
-extern int Item_AdvanceProjectileSimple(ItemObject *self, void *y, float a, float b);
+extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 
 extern int g_ccClass;
 extern unsigned char lbl_803307E8[];
@@ -94,7 +94,7 @@ void fn_801025C0(ItemObject *self, SealMissileWork *w)
                 self->sprite.animated = 1;
                 w->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(self, &w->anchor, 5.0f, 0.0f);
+                Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->anchor);
                 self->step++;
                 self->subStep = 0;
                 break;
@@ -222,9 +222,9 @@ void fn_801025C0(ItemObject *self, SealMissileWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             if (self->kind == 0x59) {
-                Item_BounceOffWall(self, n, 0xAA, 2, 0.2f, 2.0f);
+                Item_BounceOffWall(0.2f, 2.0f, self, n, 0xAA, 2);
             } else {
-                Item_BounceOffWall(self, n, 0x95, 2, 0.2f, 2.0f);
+                Item_BounceOffWall(0.2f, 2.0f, self, n, 0x95, 2);
             }
             self->rotation.y = 3.141592f + Vec3_ToYaw(&self->velocity);
             self->state = 2;
@@ -232,7 +232,7 @@ void fn_801025C0(ItemObject *self, SealMissileWork *w)
             self->mode = 7;
             return;
         }
-        if (!Item_AdvanceProjectileSimple(self, &w->u14.height, 7.0f, 7.0f) && self->subStep == 2) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u14.height) && self->subStep == 2) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             self->state = 2;

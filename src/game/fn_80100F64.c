@@ -62,10 +62,10 @@ static inline void DrawEffect_ItemHitOriented_Spawn_ByValue(Vec pos, Vec vel, in
 #define DrawEffect_ItemHitOriented_Spawn DrawEffect_ItemHitOriented_Spawn_ByValue
 #endif
 extern void Matrix4_Identity(float m[4][4]);
-extern void Mtx44_Scale_Uniform(float dst[4][4], float src[4][4], float s);
-extern void Matrix4_PreMultiplyRotZ(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyRotX(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyRotY(float dst[4][4], float src[4][4], float a);
+extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec v);
 #else
@@ -268,10 +268,10 @@ void fn_80100F64(ItemObject *self, SealMissileWork *w)
             break;
         }
         Matrix4_Identity(m2);
-        Mtx44_Scale_Uniform(m2, m2, self->scale);
-        Matrix4_PreMultiplyRotZ(m2, m2, self->rotation.z);
-        Matrix4_PreMultiplyRotX(m2, m2, self->rotation.x);
-        Matrix4_PreMultiplyRotY(m2, m2, self->rotation.y);
+        Mtx44_Scale_Uniform(self->scale, m2, m2);
+        Matrix4_PreMultiplyRotZ(self->rotation.z, m2, m2);
+        Matrix4_PreMultiplyRotX(self->rotation.x, m2, m2);
+        Matrix4_PreMultiplyRotY(self->rotation.y, m2, m2);
         Mtx44_Translate(m2, m2, self->position);
         DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m2);
         SpriteSlot_TickAnim(&self->sprite);

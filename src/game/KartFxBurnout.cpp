@@ -38,8 +38,8 @@ extern void VfxSlot_SetPositionFromVec(void *, BurnVec *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, BurnVec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetRotationZ(void *,float);
-void VfxSlot_SetScaleUniform(void *,float);
+void VfxSlot_SetRotationZ(float, void *);
+void VfxSlot_SetScaleUniform(float, void *);
 float BuildOrientationFromYaw(float);
 double sin(double);
 float FAbs_FloatAsDouble(float);
@@ -59,7 +59,7 @@ static inline void Mtx44_TransformVec3_ByValue(BurnVec *a0, const BurnMtx *a1, B
 #endif
 void GetSpawnPosition(BurnVec *,float,float,float);
 float KartCharacterParam_GetFxSizeFactor(BurnKart *);
-void Vec3_Scale(BurnVec *,const BurnVec *,float);
+void Vec3_Scale(float, BurnVec *, const BurnVec *);
 void Vec3_Subtract_DestFirst(BurnVec *,const BurnVec *,const BurnVec *);
 void Vec3_Add_DestFirst(BurnVec *,const BurnVec *,const BurnVec *);
 float Vec3_Magnitude_Wrapper(const BurnVec *);
@@ -68,10 +68,10 @@ float Vec3_HorizontalYawTo(const BurnVec *,const BurnVec *);
 unsigned char *PcbSlot_GetByIndex(int);
 unsigned char FinalLapCoinJump_CheckActiveForObject(BurnKart *);
 void Matrix4_Identity(BurnMtx *);
-void Mtx44_Scale_Uniform(BurnMtx *,const BurnMtx *,float);
-void Matrix4_PreMultiplyRotX(BurnMtx *,const BurnMtx *,float);
-void Matrix4_PreMultiplyRotY(BurnMtx *,const BurnMtx *,float);
-void Matrix4_PreMultiplyRotZ(BurnMtx *,const BurnMtx *,float);
+void Mtx44_Scale_Uniform(float, BurnMtx *, const BurnMtx *);
+void Matrix4_PreMultiplyRotX(float, BurnMtx *, const BurnMtx *);
+void Matrix4_PreMultiplyRotY(float, BurnMtx *, const BurnMtx *);
+void Matrix4_PreMultiplyRotZ(float, BurnMtx *, const BurnMtx *);
 #ifdef __MWERKS__
 void Mtx44_Translate(BurnMtx *,const BurnMtx *,BurnVec);
 #else
@@ -256,7 +256,7 @@ void KartFx_BurnoutChargeTick(BurnEffect *e) {
     }
     Mtx_TransposeToMtx44(&root,KartDriver_GetKartRootMtx(e->kart));
     GetSpawnPosition(&offset,0.0f,7.0f,0.0f);
-    Vec3_Scale(&offset,&offset,KartCharacterParam_GetFxSizeFactor(e->kart));
+    Vec3_Scale(KartCharacterParam_GetFxSizeFactor(e->kart), &offset, &offset);
     Mtx44_TransformVec3(&world,&root,offset);
     camera=&lbl_805DF3D0.position;
     Vec3_Subtract_DestFirst(&offset,&world,camera);
@@ -264,7 +264,7 @@ void KartFx_BurnoutChargeTick(BurnEffect *e) {
     distance=1.0f/distance;
     distance=-8.0f*distance;
     distance=e->scale*distance;
-    Vec3_Scale(&offset,&offset,distance);
+    Vec3_Scale(distance, &offset, &offset);
     Vec3_Add_DestFirst(&e->position,&world,&offset);
     int character=BurnCharacter(e->kart);
     float factor=character<0 ? 1.0f : KartFx_BurnoutChargeTick_rodata_8032A30C[character];
@@ -279,8 +279,8 @@ void KartFx_BurnoutChargeTick(BurnEffect *e) {
         VfxSlot_SetUVScroll(e->slot,f,0.0f);
     }
     VfxSlot_SetPositionFromVec(e->slot,e->position);
-    VfxSlot_SetRotationZ(e->slot,e->rotation.z);
-    VfxSlot_SetScaleUniform(e->slot,e->scale);
+    VfxSlot_SetRotationZ(e->rotation.z, e->slot);
+    VfxSlot_SetScaleUniform(e->scale, e->slot);
     if(FinalLapCoinJump_CheckActiveForObject(e->kart)) e->slot[0]|=2;
     else e->slot[0]&=~2;
     cursor=(BurnChildCursor *)((unsigned char *)e+0xD0);
@@ -293,18 +293,18 @@ void KartFx_BurnoutChargeTick(BurnEffect *e) {
             if(i==4) cursor->child->scale*=0.9f;
             if(i!=4) {
                 VfxSlot_SetPositionFromVec(cursor->child->slot,cursor->child->position);
-                VfxSlot_SetRotationZ(cursor->child->slot,cursor->child->rotation.z);
-                VfxSlot_SetScaleUniform(cursor->child->slot,cursor->child->scale);
+                VfxSlot_SetRotationZ(cursor->child->rotation.z, cursor->child->slot);
+                VfxSlot_SetScaleUniform(cursor->child->scale, cursor->child->slot);
             } else {
                 float pitch=Mtx44_GetPitchOfPosZ_Padded(KartDriver_GetKartRootMtx(e->kart));
                 float yaw=Vec3_HorizontalYawTo(camera,&cursor->child->position);
                 float roll=Mtx44_GetPitchOfNegX(KartDriver_GetKartRootMtx(e->kart));
                 Matrix4_Identity(&matrix);
-                Mtx44_Scale_Uniform(&matrix,&matrix,e->child3->scale);
-                Matrix4_PreMultiplyRotY(&matrix,&matrix,cursor->child->rotation.y);
-                Matrix4_PreMultiplyRotX(&matrix,&matrix,pitch);
-                Matrix4_PreMultiplyRotZ(&matrix,&matrix,roll);
-                Matrix4_PreMultiplyRotY(&matrix,&matrix,yaw);
+                Mtx44_Scale_Uniform(e->child3->scale, &matrix, &matrix);
+                Matrix4_PreMultiplyRotY(cursor->child->rotation.y, &matrix, &matrix);
+                Matrix4_PreMultiplyRotX(pitch, &matrix, &matrix);
+                Matrix4_PreMultiplyRotZ(roll, &matrix, &matrix);
+                Matrix4_PreMultiplyRotY(yaw, &matrix, &matrix);
                 Mtx44_Translate(&matrix,&matrix,e->child3->position);
                 DbgScene_CopyMatrix3x4Transpose(e->child3->matrix,&matrix);
             }

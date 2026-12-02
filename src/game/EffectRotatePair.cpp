@@ -36,8 +36,8 @@ extern void VfxSlot_SetPositionFromVec(void *, RotateVec *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, RotateVec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetRotationZ(void *, float);
-void VfxSlot_SetScaleUniform(void *, float);
+void VfxSlot_SetRotationZ(float, void *);
+void VfxSlot_SetScaleUniform(float, void *);
 void Effect_TwoChildRotate_FromPhase150(RotateEffect *effect, RotateVec *position, float scale, float alpha) {
     if (effect) {
         RotateGroup *group = &effect->group;
@@ -59,8 +59,8 @@ void Effect_TwoChildRotate_FromPhase150(RotateEffect *effect, RotateVec *positio
                 group->children[i]->alpha = group->alpha * alpha;
                 group->children[i]->visible = 1;
                 VfxSlot_SetPositionFromVec(group->children[i]->slot, group->children[i]->position);
-                VfxSlot_SetRotationZ(group->children[i]->slot, group->children[i]->rotationZ);
-                VfxSlot_SetScaleUniform(group->children[i]->slot, group->children[i]->scale);
+                VfxSlot_SetRotationZ(group->children[i]->rotationZ, group->children[i]->slot);
+                VfxSlot_SetScaleUniform(group->children[i]->scale, group->children[i]->slot);
             }
         }
     }

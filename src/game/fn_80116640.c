@@ -18,11 +18,11 @@ extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 #ifdef __MWERKS__
-extern void Item_BounceOffWall(ItemObject *self, Vec n, int se, int flag, float k1, float k2);
+extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec n, int se, int flag);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(ItemObject *, Vec *, int, int, float, float);
-static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(self, &n, se, flag, k1, k2); }
+extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
+static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
@@ -104,7 +104,7 @@ void fn_80116640(ItemObject *self, BounceItemWork *w)
         ItemTracker_SetTrackPhase(self, 1);
     }
     if (Item_CheckWallCollision(self, &n, 0)) {
-        Item_BounceOffWall(self, n, 0xCB, 2, 0.05f, 2.0f);
+        Item_BounceOffWall(0.05f, 2.0f, self, n, 0xCB, 2);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
     }
     if (ItemObject_GetGroundTypeAt(self->position, &y, 0)) {

@@ -41,8 +41,7 @@ static inline void Matrix4_Multiply(const Matrix4 left, const Matrix4 right,
     }
 }
 
-void Matrix4_PreMultiplyRotZ(Matrix4 destination, const Matrix4 source,
-                             float angle)
+void Matrix4_PreMultiplyRotZ(float angle, Matrix4 destination, const Matrix4 source)
 {
     Matrix4 rotation;
     Matrix4 product;

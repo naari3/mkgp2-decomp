@@ -80,7 +80,7 @@ void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void fn_80182954(HSD_JObj *jobj, int on);
 void Object_DtorWithGXSync(clNormal3D *m, int flag);
-void Object_SetColorAlphaOnly(clNormal3D *m, int idx, float alpha);
+void Object_SetColorAlphaOnly(clNormal3D *m, float alpha, int idx);
 void Object_RenderJObjTree(clNormal3D *m, int flags);
 void Object_SetJObjPositionX(clNormal3D *m, float v);
 void Object_SetJObjPositionY(clNormal3D *m, float v);

@@ -340,7 +340,7 @@ void clDNFlash::Draw() {
             m[0][3] = parts[i].owner->pos.x;
             m[1][3] = parts[i].owner->pos.y;
             m[2][3] = parts[i].owner->pos.z;
-            Object_SetColorAlphaOnly(fx, 0, parts[i].alpha);
+            Object_SetColorAlphaOnly(fx, parts[i].alpha, 0);
             ch.PushTransform(m);
         }
     }

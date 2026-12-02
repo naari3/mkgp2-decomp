@@ -39,7 +39,7 @@ extern void VfxSlot_SetPositionFromVec(void *, JointVec *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, JointVec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetScaleUniform(void *, float);
+void VfxSlot_SetScaleUniform(float, void *);
 }
 static inline float stageFraction(float start, float end, float age) {
  return (age - start) * (lbl_806D5584 / (end - start));
@@ -66,7 +66,7 @@ static inline void updateChild(float *row, Joint12Group *group, Joint12Effect *e
    group->children[i]->alpha = lbl_806D555C;
   }
   VfxSlot_SetPositionFromVec(group->children[i]->slot, group->children[i]->position);
-  VfxSlot_SetScaleUniform(group->children[i]->slot, group->children[i]->scale);
+  VfxSlot_SetScaleUniform(group->children[i]->scale, group->children[i]->slot);
  }
 }
 extern "C" void Effect_KartJoint12_3Stage_Update(Joint12Effect *effect) {

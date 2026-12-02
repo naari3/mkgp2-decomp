@@ -88,7 +88,7 @@ void *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void fn_80182954(HSD_JObj *jobj, int on);
-void Object_SetColorAlphaOnly(clNormal3D *m, int idx, float alpha);
+void Object_SetColorAlphaOnly(clNormal3D *m, float alpha, int idx);
 void Object_RenderJObjTree(clNormal3D *m, int flags);
 void Object_SetJObjPositionX(clNormal3D *m, float v);
 void Object_SetJObjPositionY(clNormal3D *m, float v);
@@ -2178,7 +2178,7 @@ static inline void DrawHinoko(Hinoko *h) {
                     em[0][3] = h->embers[i].pos.x;
                     em[1][3] = h->embers[i].pos.y;
                     em[2][3] = h->embers[i].pos.z;
-                    Object_SetColorAlphaOnly(h->model, 0, h->embers[i].alpha);
+                    Object_SetColorAlphaOnly(h->model, h->embers[i].alpha, 0);
                     ch.PushTransform(em);
                 }
             }
@@ -2444,7 +2444,7 @@ void clDNStartDino::Draw() {
                 m[0][3] = puffs[i].pos.x;
                 m[1][3] = puffs[i].pos.y;
                 m[2][3] = puffs[i].pos.z;
-                Object_SetColorAlphaOnly(fire, 0, puffs[i].alpha);
+                Object_SetColorAlphaOnly(fire, puffs[i].alpha, 0);
                 ch.PushTransform(m);
             }
         }

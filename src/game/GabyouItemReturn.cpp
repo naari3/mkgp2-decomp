@@ -38,7 +38,7 @@ static inline void Mtx44_TransformVec3_ByValue(GabyouReturnVec *a0, const Gabyou
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
 float Vec3_Magnitude_Wrapper(const GabyouReturnVec *);
-void Vec3_Scale(GabyouReturnVec *, const GabyouReturnVec *, float);
+void Vec3_Scale(float, GabyouReturnVec *, const GabyouReturnVec *);
 void GetSpawnPosition(GabyouReturnVec *, float, float, float);
 int KartCharacterParam_GetIdentityIndex(void *);
 float KartFxParam_GetConst1p5(void *);
@@ -73,7 +73,7 @@ void GabyouItem_ReturnToHandTick(GabyouReturnItem *item, GabyouReturnContext *co
         if (context->localPosition.y < 0.0f)
             context->localPosition.y = 0.0f;
         float reciprocal = lbl_806D62C4 / Vec3_Magnitude_Wrapper(&context->localPosition);
-        Vec3_Scale(&context->localPosition, &context->localPosition, lbl_806D630C * reciprocal);
+        Vec3_Scale(lbl_806D630C * reciprocal, &context->localPosition, &context->localPosition);
         GetSpawnPosition(&item->velocity, lbl_806D62C0, lbl_806D62C0, lbl_806D62C0);
         context->timer = 30;
         item->flag3C = 0;
@@ -83,9 +83,8 @@ void GabyouItem_ReturnToHandTick(GabyouReturnItem *item, GabyouReturnContext *co
     case 1: break;
     }
     radius = GabyouItem_ReturnToHandTick_rodata_8032FF10;
-    Vec3_Scale(&context->localPosition, &context->localPosition,
-        (lbl_806D62C4 / Vec3_Magnitude_Wrapper(&context->localPosition)) *
-        radius.value[KartCharacterParam_GetIdentityIndex(context->kart)]);
+    Vec3_Scale((lbl_806D62C4 / Vec3_Magnitude_Wrapper(&context->localPosition)) *
+        radius.value[KartCharacterParam_GetIdentityIndex(context->kart)], &context->localPosition, &context->localPosition);
     if (context->timer == 0) {
         item->lifetime -= lbl_806D62F0;
         if (item->lifetime < lbl_806D62C0) {

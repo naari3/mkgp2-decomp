@@ -27,8 +27,8 @@ extern float Vec3_ToYaw(float *v);
 extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag);
 extern void Vec3_Add_DestFirst(float *dst, float *a, float *b);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
-extern void Item_BounceOffWall(ItemObject *self, float *normal, int se, int flag, float k1, float k2);
-extern int Item_AdvanceProjectileSimple(ItemObject *self, float *anchor, float k1, float k2);
+extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, float *normal, int se, int flag);
+extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, float *anchor);
 extern int ItemAlias_HitRemapLookup(int itemId);
 extern float BuildOrientationFromYaw(float yaw);
 extern double sin(double);
@@ -136,7 +136,7 @@ void fn_8011B244(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         wallVec = wallResult;
-        Item_BounceOffWall(self, (float *)&wallVec, 0, 0, 0.2f, 2.0f);
+        Item_BounceOffWall(0.2f, 2.0f, self, (float *)&wallVec, 0, 0);
         sePos7 = self->position;
         SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos7, 0);
         self->state = 2;
@@ -145,7 +145,7 @@ void fn_8011B244(ItemObject *self, ItemWorkCommon *sub)
         return;
     }
     self->position.y = self->position.y - 1.5f * (float)sin(sub->u18.f);
-    if (Item_AdvanceProjectileSimple(self, &sub->u14.groundY, 7.0f, 1.0f) == 0) {
+    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         self->sprite.animated = 0;

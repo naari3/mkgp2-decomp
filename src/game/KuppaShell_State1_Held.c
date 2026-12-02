@@ -11,9 +11,9 @@
 
 extern int g_ccClass;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int a, float x, float y, float z);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
@@ -53,14 +53,14 @@ static inline void SoundMgr_PlaySE_WithChannel_ByValue(int se, Vec pos, int ch) 
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 #ifdef __MWERKS__
-extern void Item_BounceOffWall(ItemObject *self, Vec n, int se, int flag, float k1, float k2);
+extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec n, int se, int flag);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(ItemObject *, Vec *, int, int, float, float);
-static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(self, &n, se, flag, k1, k2); }
+extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
+static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
-extern int Item_AdvanceFallingDrop(ItemObject *self, int *out, void *groundY, float f);
+extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, void *groundY);
 #ifdef __MWERKS__
 extern void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, int mode);
 #else
@@ -110,7 +110,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             self->sprite.alpha = 0.0f;
             self->subStep++;
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 1.5f, 0.17453289f, 1.4f);
+            GabyouItem_BuildLocalTransformFromHandJoint(1.5f, 0.17453289f, 1.4f, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
                 self->sprite.animated = 0;
             } else {
@@ -121,7 +121,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
                 self->sprite.animated = 1;
                 w->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(self, &w->launchPos, 5.0f, -0.17453289f);
+                Item_InitLaunchFromKart(5.0f, -0.17453289f, self, &w->launchPos);
                 self->step++;
                 self->subStep = 0;
                 break;
@@ -210,7 +210,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
                 w->bounces--;
             }
             if (w->bounces != 0) {
-                Item_BounceOffWall(self, n, 0xCB, 3, 0.5f, 0.0f);
+                Item_BounceOffWall(0.5f, 0.0f, self, n, 0xCB, 3);
             } else {
                 ItemTracker_ReleaseLock(self);
                 self->hitState = 0;
@@ -222,7 +222,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
                 return;
             }
         }
-        if (Item_AdvanceFallingDrop(self, &landed, &gy, 2.5f)) {
+        if (Item_AdvanceFallingDrop(self, 2.5f, &landed, &gy)) {
             if (landed != 0) {
                 if (w->timers[1] == 0) {
                     DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 3);

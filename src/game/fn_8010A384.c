@@ -20,11 +20,11 @@ extern float BuildOrientationFromYaw(float yaw);
 extern void Vec2_RotateY(void *dst, void *src, float a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Matrix4_Identity(Mtx44 m);
-extern void Matrix4_PreMultiplyRotX(Mtx44 dst, Mtx44 src, float a);
-extern void Matrix4_PreMultiplyRotY(Mtx44 dst, Mtx44 src, float a);
-extern void Matrix4_PreMultiplyRotZ(Mtx44 dst, Mtx44 src, float a);
-extern void Matrix4_PreMultiplyTranslation(Mtx44 dst, Mtx44 src, float x, float y, float z);
-extern void Mtx44_Scale_Uniform(Mtx44 dst, Mtx44 src, float s);
+extern void Matrix4_PreMultiplyRotX(float a, Mtx44 dst, Mtx44 src);
+extern void Matrix4_PreMultiplyRotY(float a, Mtx44 dst, Mtx44 src);
+extern void Matrix4_PreMultiplyRotZ(float a, Mtx44 dst, Mtx44 src);
+extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, Mtx44 dst, Mtx44 src);
+extern void Mtx44_Scale_Uniform(float s, Mtx44 dst, Mtx44 src);
 extern void Mtx44_Translate(Mtx44 dst, Mtx44 src, Vec *v);
 extern void Effect_BindRes5Aor5B_AnimSpeed(void *e, Mtx44 m, float speed);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
@@ -159,12 +159,12 @@ void fn_8010A384(ItemObject *self, ItemWorkCommon *sub)
         }
         if (sub->fx) {
             Matrix4_Identity(m);
-            Matrix4_PreMultiplyRotX(m, m, -1.570796f);
-            Matrix4_PreMultiplyTranslation(m, m, 0.0f, 0.0f, 1.0f);
-            Mtx44_Scale_Uniform(m, m, 1.8f * self->scale);
-            Matrix4_PreMultiplyRotZ(m, m, self->rotation.z);
-            Matrix4_PreMultiplyRotX(m, m, self->rotation.x);
-            Matrix4_PreMultiplyRotY(m, m, self->rotation.y);
+            Matrix4_PreMultiplyRotX(-1.570796f, m, m);
+            Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 1.0f, m, m);
+            Mtx44_Scale_Uniform(1.8f * self->scale, m, m);
+            Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
+            Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
+            Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
             p = self->position;
             Mtx44_Translate(m, m, &p);
             if (self->sprite.animated != 0) {

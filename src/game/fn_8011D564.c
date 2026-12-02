@@ -5,12 +5,12 @@
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int a, float x, float y, float z);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void fn_8011D118(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int Item_AdvanceFallingDrop(ItemObject *self, int *out, int a, float f);
+extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, int a);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
@@ -55,7 +55,7 @@ void fn_8011D564(ItemObject *self)
                 self->sprite.alpha = lbl_806D6D54;
                 self->subStep++;
             case 1:
-                GabyouItem_BuildLocalTransformFromHandJoint(self, 1, lbl_806D6D54, lbl_806D6D7C, lbl_806D6D80);
+                GabyouItem_BuildLocalTransformFromHandJoint(lbl_806D6D54, lbl_806D6D7C, lbl_806D6D80, self, 1);
                 if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                     self->sprite.animated = 0;
                 } else {
@@ -66,7 +66,7 @@ void fn_8011D564(ItemObject *self)
                     self->sprite.animated = 1;
                     sub->launch = 0;
                     SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                    Item_InitLaunchFromKart(self, 0, lbl_806D6D80, lbl_806D6D54);
+                    Item_InitLaunchFromKart(lbl_806D6D80, lbl_806D6D54, self, 0);
                     self->step++;
                     self->subStep = 0;
                     break;
@@ -91,7 +91,7 @@ void fn_8011D564(ItemObject *self)
             self->step++;
         case 1:
             Item_DecayVelocityScalar(self, lbl_806D6D50);
-            if (Item_AdvanceFallingDrop(self, &landed, 0, lbl_806D6D54) && landed) {
+            if (Item_AdvanceFallingDrop(self, lbl_806D6D54, &landed, 0) && landed) {
                 self->velocity.y = lbl_806D6D54;
             }
             self->sprite.alpha = self->sprite.alpha - lbl_806D6D58;

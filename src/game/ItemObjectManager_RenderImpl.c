@@ -20,9 +20,9 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
 extern void Matrix4_Identity(float (*m)[4]);
-extern void Matrix4_PreMultiplyRotX(float (*dst)[4], float (*src)[4], float a);
-extern void Matrix4_PreMultiplyRotZ(float (*dst)[4], float (*src)[4], float a);
-extern void Mtx44_Scale_Uniform(float (*dst)[4], float (*src)[4], float s);
+extern void Matrix4_PreMultiplyRotX(float a, float (*dst)[4], float (*src)[4]);
+extern void Matrix4_PreMultiplyRotZ(float a, float (*dst)[4], float (*src)[4]);
+extern void Mtx44_Scale_Uniform(float s, float (*dst)[4], float (*src)[4]);
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float (*dst)[4], float (*src)[4], Vec v);
 #else
@@ -66,10 +66,10 @@ static inline void DrawShadow(ItemObjectManager *mgr, ItemObject *slot, float sc
     slot->center.y += 1.0f;
     Object_BindMatrixSource(mgr->shadowObj, mtx, 0);
     Matrix4_Identity(m);
-    Matrix4_PreMultiplyRotX(m, m, lbl_806D5AB0);
-    Mtx44_Scale_Uniform(m, m, scale);
-    Matrix4_PreMultiplyRotZ(m, m, lat);
-    Matrix4_PreMultiplyRotX(m, m, fwd);
+    Matrix4_PreMultiplyRotX(lbl_806D5AB0, m, m);
+    Mtx44_Scale_Uniform(scale, m, m);
+    Matrix4_PreMultiplyRotZ(lat, m, m);
+    Matrix4_PreMultiplyRotX(fwd, m, m);
     Mtx44_Translate(m, m, slot->center);
     DbgScene_CopyMatrix3x4Transpose(mtx, m);
     Object_DriveAnimMatrix(mgr->shadowObj);

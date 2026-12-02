@@ -1,4 +1,4 @@
-void Mtx44_Scale_Uniform(float dst[4][4], float src[4][4], float s)
+void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4])
 {
     dst[0][0] = s * src[0][0];
     dst[1][0] = s * src[1][0];

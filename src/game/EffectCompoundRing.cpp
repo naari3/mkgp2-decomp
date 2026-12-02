@@ -48,12 +48,12 @@ void Vec3_Copy(RingVec*, const RingVec*);
 float BuildOrientationFromYaw(float);
 double sin(double);
 void GetSpawnPosition(RingVec*, float, float, float);
-void Vec3_Scale(RingVec*, const RingVec*, float);
+void Vec3_Scale(float, RingVec*, const RingVec*);
 void Vec2_RotateX(RingVec*, const RingVec*, float);
 void Vec2_RotateY(RingVec*, const RingVec*, float);
 void Vec3_Add_DestFirst(RingVec*, const RingVec*, const RingVec*);
 void VfxSlot_SetPositionFromVec(void*, const RingVec*);
-void VfxSlot_SetScaleUniform(void*, float);
+void VfxSlot_SetScaleUniform(float, void*);
 
 void Effect_CompoundRing_PlaceChildren(RingEffect* effect, const void* source,
                                      float angle, float scale, float opacity)
@@ -94,7 +94,7 @@ void Effect_CompoundRing_PlaceChildren(RingEffect* effect, const void* source,
             }
             child = ring->child[i];
             GetSpawnPosition(&temp, lbl_806D5400, lbl_806D5400, lbl_806D5404);
-            Vec3_Scale(&temp, &temp, effect->scale);
+            Vec3_Scale(effect->scale, &temp, &temp);
             Vec2_RotateX(&temp, &temp, tilt);
             Vec2_RotateY(&temp, &temp, orientation);
             temp.value[1] += lbl_806D548C * effect->scale;
@@ -106,7 +106,7 @@ void Effect_CompoundRing_PlaceChildren(RingEffect* effect, const void* source,
             ring->child[i]->opacity = effect->opacity;
             slotPosition = ring->child[i]->position;
             VfxSlot_SetPositionFromVec(ring->child[i]->slot, &slotPosition);
-            VfxSlot_SetScaleUniform(ring->child[i]->slot, ring->child[i]->scale);
+            VfxSlot_SetScaleUniform(ring->child[i]->scale, ring->child[i]->slot);
             ring->child[i]->visible = 1;
         }
     }

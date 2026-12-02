@@ -33,8 +33,8 @@ extern void VfxSlot_SetPositionFromVec(void *, Vec3 *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, Vec3 a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetScaleUniform(void *, float);
-void VfxSlot_SetRotationZ(void *, float);
+void VfxSlot_SetScaleUniform(float, void *);
+void VfxSlot_SetRotationZ(float, void *);
 #ifdef __MWERKS__
 Vec3 Mtx44_TransformVec3(const float *, Vec3);
 #else

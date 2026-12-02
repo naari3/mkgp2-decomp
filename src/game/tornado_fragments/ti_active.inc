@@ -1,6 +1,6 @@
 extern float AngleStepTowards_Shortest(float, float, float);
 extern void DrawEffect_ItemHitBurst_Spawn();
-extern void GabyouItem_BuildLocalTransformFromHandJoint(void *, int, float, float, float);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, void *, int);
 extern short ItemAlias_HitRemapLookup();
 extern int ItemCollision_Check();
 extern void ItemHit_Dispatch();
@@ -10,14 +10,14 @@ extern KartDriver *ItemTracker_GetTargetKart(ItemObject *self);
 extern void ItemTracker_ReleaseLock();
 extern void ItemTracker_SetTrackPhase();
 extern void Item_AccelClampVelocity(void *, float, float);
-extern int Item_AdvanceFallingDrop(void *, void *, void *, float);
+extern int Item_AdvanceFallingDrop(void *, float, void *, void *);
 extern void Item_BendVelocityByGroundProbe(void *, void *, float, float, float);
-extern void Item_BounceOffWall(void *, void *, int, int, float, float);
+extern void Item_BounceOffWall(float, float, void *, void *, int, int);
 extern int Item_CheckWallCollision();
 extern void Item_ComputeYawRelativeApproach();
 extern void Item_DecayVelocityScalar(void *, float);
 extern void Item_HomingScanAndSteer();
-extern void Item_InitLaunchFromKart(void *, void *, float, float);
+extern void Item_InitLaunchFromKart(float, float, void *, void *);
 extern void SoundMgr_PlaySE_Positional();
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, int, float);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();
@@ -114,7 +114,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
             self->subStep++;
             /* fall through */
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(self, 1, lbl_806D620C, lbl_806D6210, lbl_806D6214);
+            GabyouItem_BuildLocalTransformFromHandJoint(lbl_806D620C, lbl_806D6210, lbl_806D6214, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(work->driver) != 0) {
                 self->sprite.animated = 0;
             } else {
@@ -125,7 +125,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
                 self->sprite.animated = 1;
                 work->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(self, &work->anchor, lbl_806D6218, lbl_806D61F0);
+                Item_InitLaunchFromKart(lbl_806D6218, lbl_806D61F0, self, &work->anchor);
                 self->step++;
                 self->subStep = 0;
                 break;
@@ -313,7 +313,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
         }
         if (Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
             bounce = wallNormal;
-            Item_BounceOffWall(self, &bounce, 0, 3, lbl_806D621C, lbl_806D61F0);
+            Item_BounceOffWall(lbl_806D621C, lbl_806D61F0, self, &bounce, 0, 3);
             if (self->subStep == 1) {
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
                 work->u14.angle = self->rotation.y;
@@ -329,7 +329,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
             self->mode = 7;
             return;
         }
-        if (Item_AdvanceFallingDrop(self, &landed, 0, lbl_806D6250) != 0) {
+        if (Item_AdvanceFallingDrop(self, lbl_806D6250, &landed, 0) != 0) {
             if (landed != 0) {
                 sePos3 = self->position;
                 SoundMgr_PlaySE_Positional(0xad, &sePos3, 0);

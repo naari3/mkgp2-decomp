@@ -50,7 +50,7 @@ DObj *HSD_JObjGetDObj(JObj *jobj);
 JObj *Archive_GetRootJObj(void *model);
 JObj *LinkedNode_GetField10_OrFallback(void *model, int idx);
 void Mtx4x4_TransposeTo4x3(const void *src, void *dst);
-void Object_SetColorAlphaOnly(void *model, int idx, float alpha);
+void Object_SetColorAlphaOnly(void *model, float alpha, int idx);
 void PSVECAdd(const Vec3f *a, const Vec3f *b, Vec3f *ab);
 double cos(double);
 double sin(double);
@@ -217,7 +217,7 @@ extern "C" void fn_80138DB8(void)
             HSD_JObjGetDObj(LinkedNode_GetField10_OrFallback(lbl_806D1528, 0)), 0x40000000, 1);
         for (o = lbl_806D1534; o < lbl_806D1534 + lbl_806D1538; o++) {
             if (o->visible && o->type == 1) {
-                Object_SetColorAlphaOnly(lbl_806D1528, 0, o->f34);
+                Object_SetColorAlphaOnly(lbl_806D1528, o->f34, 0);
                 GXChannel_PushTransform(&ch, o->mtx);
             }
         }
@@ -227,7 +227,7 @@ extern "C" void fn_80138DB8(void)
             HSD_JObjGetDObj(LinkedNode_GetField10_OrFallback(lbl_806D152C, 0)), 0x40000000, 1);
         for (o = lbl_806D1534; o < lbl_806D1534 + lbl_806D1538; o++) {
             if (o->visible && o->type == 2) {
-                Object_SetColorAlphaOnly(lbl_806D152C, 0, o->f34);
+                Object_SetColorAlphaOnly(lbl_806D152C, o->f34, 0);
                 GXChannel_PushTransform(&ch, o->mtx);
             }
         }
@@ -237,7 +237,7 @@ extern "C" void fn_80138DB8(void)
         GXChannel ch(jobj, HSD_JObjGetDObj(JObjNext(LinkedNode_GetField10_OrFallback(lbl_806D152C, 0))), 0x40000000, 1);
         for (o = lbl_806D1534; o < lbl_806D1534 + lbl_806D1538; o++) {
             if (o->visible && o->type == 2) {
-                Object_SetColorAlphaOnly(lbl_806D152C, 0, o->f34);
+                Object_SetColorAlphaOnly(lbl_806D152C, o->f34, 0);
                 GXChannel_PushTransform(&ch, o->mtx);
             }
         }
@@ -266,7 +266,7 @@ extern "C" void fn_80138DB8(void)
                         Mtx44Concat(&m, &m, &sc);
                         Mtx44SetTranslation(&m, pos.x, pos.y, pos.z);
                         Mtx4x4_TransposeTo4x3(&m, mtx);
-                        Object_SetColorAlphaOnly(lbl_806D1530, 0, alpha);
+                        Object_SetColorAlphaOnly(lbl_806D1530, alpha, 0);
                         GXChannel_PushTransform(&ch, mtx);
                     }
                 }

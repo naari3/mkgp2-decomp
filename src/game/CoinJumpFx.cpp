@@ -17,7 +17,7 @@ void Vec3_Copy(CoinJumpVec *,const CoinJumpVec *);
 void Vec3_Subtract_DestFirst(CoinJumpVec *,const CoinJumpVec *,const CoinJumpVec *);
 void Vec3_Add_DestFirst(CoinJumpVec *,const CoinJumpVec *,const CoinJumpVec *);
 float Vec3_Magnitude_Wrapper(const CoinJumpVec *);
-void Vec3_Scale(CoinJumpVec *,const CoinJumpVec *,float);
+void Vec3_Scale(float, CoinJumpVec *, const CoinJumpVec *);
 float BuildOrientationFromYaw(float);
 #ifdef __MWERKS__
 void VfxSlot_SetPositionFromVec(void *,CoinJumpVec);
@@ -27,8 +27,8 @@ extern void VfxSlot_SetPositionFromVec(void *, CoinJumpVec *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, CoinJumpVec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetRotationZ(void *,float);
-void VfxSlot_SetScaleUniform(void *,float);
+void VfxSlot_SetRotationZ(float, void *);
+void VfxSlot_SetScaleUniform(float, void *);
 void VfxSlot_SetUVScroll(void *,float,float);
 void VfxSlot_BindResourceEx(void *,int,int);
 CoinJumpEffect *DrawEffect_SpawnDirect(void (*)(CoinJumpEffect *));
@@ -63,7 +63,7 @@ void CoinJumpFx_UpdateParticleGrid(CoinJumpEffect *effect,const CoinJumpVec *pos
                         CoinJumpVec delta;
                         Vec3_Subtract_DestFirst(&delta,&lbl_805DF3D0.position,&child->position);
                         float inv=1.0f/Vec3_Magnitude_Wrapper(&delta);
-                        Vec3_Scale(&delta,&delta,scale*(5.0f*inv));
+                        Vec3_Scale(scale*(5.0f*inv), &delta, &delta);
                         Vec3_Add_DestFirst(&child->position,&child->position,&delta);
                         if(0.0f<=group->phase[index] && group->phase[index]<=30.0f)
                             child->scale*=(-0.0033333341125398874f)*group->phase[index]+1.0f;
@@ -72,8 +72,8 @@ void CoinJumpFx_UpdateParticleGrid(CoinJumpEffect *effect,const CoinJumpVec *pos
                             child->alpha*=0.06666667014360428f*group->phase[index];
                     }
                     VfxSlot_SetPositionFromVec(child->slot,child->position);
-                    VfxSlot_SetRotationZ(child->slot,child->rotation);
-                    VfxSlot_SetScaleUniform(child->slot,child->scale);
+                    VfxSlot_SetRotationZ(child->rotation, child->slot);
+                    VfxSlot_SetScaleUniform(child->scale, child->slot);
                     child->visible=1;
                 }
             }
@@ -89,12 +89,12 @@ void CoinJumpFx_UpdateParticleGrid(CoinJumpEffect *effect,const CoinJumpVec *pos
                 CoinJumpVec delta;
                 Vec3_Subtract_DestFirst(&delta,&lbl_805DF3D0.position,&child->position);
                 float inv=1.0f/Vec3_Magnitude_Wrapper(&delta);
-                Vec3_Scale(&delta,&delta,scale*(6.0f*inv));
+                Vec3_Scale(scale*(6.0f*inv), &delta, &delta);
                 Vec3_Add_DestFirst(&child->position,&child->position,&delta);
                 child->rotation=BuildOrientationFromYaw(0.017453288659453392f*(-group->phase[4]));
                 VfxSlot_SetPositionFromVec(child->slot,child->position);
-                VfxSlot_SetRotationZ(child->slot,child->rotation);
-                VfxSlot_SetScaleUniform(child->slot,child->scale);
+                VfxSlot_SetRotationZ(child->rotation, child->slot);
+                VfxSlot_SetScaleUniform(child->scale, child->slot);
                 child->visible=1;
             }
         }

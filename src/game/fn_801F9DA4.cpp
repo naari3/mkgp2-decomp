@@ -9,7 +9,7 @@ extern const float lbl_806DA7D8;
 unsigned char ServiceEnable_Get();
 unsigned char ServiceValue_Get();
 const void *fn_8023D8F8(int);
-void Object_SetColorAlphaOnly(clNormal3D *, int, float);
+void Object_SetColorAlphaOnly(clNormal3D *, float, int);
 void JObj_Hide(clNormal3D *, HSD_JObj *, int);
 }
 struct CourseObjSet {
@@ -26,7 +26,7 @@ struct CourseObjSet {
                 const void *desc = fn_8023D8F8(e->id);
                 if (desc) *o = new clNormal3D(desc, 1);
                 else *o = 0;
-                if (*o) Object_SetColorAlphaOnly(*o, 0, lbl_806DA7D8);
+                if (*o) Object_SetColorAlphaOnly(*o, lbl_806DA7D8, 0);
             }
             extra[i] = new clNormal3D(pool->extra, 1);
             JObj_Hide(extra[i], ResolveJointByName(extra[i], pool->joint), 0x10);

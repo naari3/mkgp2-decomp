@@ -7,7 +7,7 @@ extern void SpriteSlot_InitNonLoop(void *, int);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
 extern void Item_RenderHandheldByCharacter(Item *, const Vec3 *, const Vec3 *, int, float);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
-extern void Item_InitLaunchFromKart(Item *, Vec3 *, float, float);
+extern void Item_InitLaunchFromKart(float, float, Item *, Vec3 *);
 extern void *KartDriver_GetJointByIdx(void *, int);
 extern void Mtx44_GetTranslation_RowMajor(Vec3 *, void *);
 extern void fn_80198F84(Item *, State *);
@@ -24,7 +24,7 @@ extern char ItemObject_GetGroundTypeAt(Vec3 *, float *, void *);
 static inline char ItemObject_GetGroundTypeAt_ByValue(Vec3 a0, float *a1, void *a2) { return ItemObject_GetGroundTypeAt(&a0, a1, a2); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
-extern int Item_AdvanceProjectileSimple(Item *, float *, float, float);
+extern int Item_AdvanceProjectileSimple(float, float, Item *, float *);
 extern void ItemObject_DecrementCategoryBudget(Item *);
 extern void SpriteSlot_Container_Free(Item *);
 extern void Vec3_Add_DestFirst(Vec3 *, Vec3 *, Vec3 *);
@@ -88,7 +88,7 @@ void fn_801992B0(Item *self) {
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(self->sprite, 0);
                 self->scale = lbl_806D9698;
                 state->action = 0;
-                Item_InitLaunchFromKart(self, &state->delta, lbl_806D96BC, lbl_806D96A0);
+                Item_InitLaunchFromKart(lbl_806D96BC, lbl_806D96A0, self, &state->delta);
                 self->subphase++;
                 self->step = 0;
                 break;
@@ -149,7 +149,7 @@ void fn_801992B0(Item *self) {
                 self->subphase++;
             case 1:
                 Item_DecayVelocityScalar(self, lbl_806D9690);
-                Item_AdvanceProjectileSimple(self, &state->height, lbl_806D9694, lbl_806D9698);
+                Item_AdvanceProjectileSimple(lbl_806D9694, lbl_806D9698, self, &state->height);
                 {
                     self->scale -= lbl_806D969C;
                     if (self->scale < lbl_806D96A0) {

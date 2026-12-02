@@ -43,8 +43,8 @@ extern void VfxSlot_SetPositionFromVec(void *, SpinVec *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, SpinVec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetRotationZ(void *, float);
-void VfxSlot_SetScaleUniform(void *, float);
+void VfxSlot_SetRotationZ(float, void *);
+void VfxSlot_SetScaleUniform(float, void *);
 void Effect_SpinBurst_Update(SpinEffect *effect) {
     switch (effect->state) {
     case 0:
@@ -82,8 +82,8 @@ void Effect_SpinBurst_Update(SpinEffect *effect) {
     if (FinalLapCoinJump_CheckActiveForObject(effect->kart)) effect->visible = 0;
     else effect->visible = 1;
     VfxSlot_SetPositionFromVec(effect->slot, effect->position);
-    VfxSlot_SetRotationZ(effect->slot, effect->rotation.z);
-    VfxSlot_SetScaleUniform(effect->slot, effect->scale);
+    VfxSlot_SetRotationZ(effect->rotation.z, effect->slot);
+    VfxSlot_SetScaleUniform(effect->scale, effect->slot);
     if (effect->timers[0]) --effect->timers[0];
     if (effect->timers[1]) --effect->timers[1];
     if (effect->timers[2]) --effect->timers[2];

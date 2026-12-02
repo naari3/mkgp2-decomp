@@ -24,7 +24,7 @@ void DrawEffect_KartImpactRing_SpawnFromVfx(DrawEffect *self, void *mtx)
         pos = self->pos;
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
         VfxSlot_SetRotationXYZ(&self->slot, BuildOrientationFromYaw(3.141592f + self->rot.x), self->rot.y, 0.0f);
-        VfxSlot_SetScaleUniform(&self->slot, self->scale);
+        VfxSlot_SetScaleUniform(self->scale, &self->slot);
         self->slot.visible = 1;
         e = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_Cb_KartImpactRing_Tick);
         if (e != 0) {

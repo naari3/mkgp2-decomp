@@ -1,5 +1,5 @@
-extern int Item_AdvanceFallingDrop(void *, void *, void *, float);
-extern int Item_AdvanceTetherToJoint13(void *, void *, float, float, float);
+extern int Item_AdvanceFallingDrop(void *, float, void *, void *);
+extern int Item_AdvanceTetherToJoint13(float, float, float, void *, void *);
 extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_Positional();
 extern void SoundMgr_PlaySE_WithChannel();
@@ -10,7 +10,7 @@ extern void SpriteSlot_SetPositionFromVec();
 extern void SpriteSlot_SetRotationQuatFromVec();
 extern void SpriteSlot_SetScaleXYZ(void *slot, float x, float y, float z);
 extern void SpriteSlot_SetTranslateDxDy(void *slot, float dx, float dy);
-extern void Vec3_Scale(void *dst, void *src, float k);
+extern void Vec3_Scale(float k, void *dst, void *src);
 extern double sin(double);
 
 extern void fn_800D748C(void);
@@ -32,8 +32,8 @@ static inline void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub
             self->step = self->step + 1;
             break;
         }
-        Vec3_Scale(&self->velocity, &self->velocity, 0.9f);
-        if (Item_AdvanceFallingDrop(self, 0, 0, 0.0f) != 0) {
+        Vec3_Scale(0.9f, &self->velocity, &self->velocity);
+        if (Item_AdvanceFallingDrop(self, 0.0f, 0, 0) != 0) {
             self->velocity.y += -0.6f;
         } else {
             self->velocity.y = 0.0f;
@@ -108,7 +108,7 @@ void Tornado_FlightTick(ItemObject *self)
                 self->step = self->step + 1;
                 /* fall through */
             case 1:
-                if (Item_AdvanceTetherToJoint13(self, &sub->common.u14.tether, sub->scaleStep, 0.0f, 0.0f) != 0) {
+                if (Item_AdvanceTetherToJoint13(sub->scaleStep, 0.0f, 0.0f, self, &sub->common.u14.tether) != 0) {
                     self->sprite.alpha = 0.0f;
                     sub->common.timers[0] = 0x78;
                     self->step = self->step + 1;

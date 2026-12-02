@@ -81,7 +81,7 @@ void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *self)
         self->children[0]->flags[0] = on;
         Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetJointByIdx(self->driver, 0xF));
         Vec3_Subtract_DestFirst(&d, &lbl_805DF3D0.eye, &pos);
-        Vec3_Scale(&d, &d, lbl_806D5200 * (lbl_806D51C4 / Vec3_Magnitude_Wrapper(&d)));
+        Vec3_Scale(lbl_806D5200 * (lbl_806D51C4 / Vec3_Magnitude_Wrapper(&d)), &d, &d);
         Vec3_Add_DestFirst(&pos, &pos, &d);
         size = KartCharacterParam_GetFxSizeFactor(self->driver);
         if (self->slot.visible) {

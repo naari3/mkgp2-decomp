@@ -288,7 +288,7 @@ static inline void ScreenRouletteTableQuad(float ox, float oy)
 
 
 
-extern "C" int CameraEffect_Apply(TransitionEffectView *self, int mode, float duration)
+extern "C" int CameraEffect_Apply(TransitionEffectView *self, float duration, int mode)
 {
     switch (mode) {
     case 0: break;

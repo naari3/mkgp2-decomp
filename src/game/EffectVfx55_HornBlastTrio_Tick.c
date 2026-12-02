@@ -100,7 +100,7 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
             ext->children[i]->slot.visible = self->slot.visible;
             pos = ext->children[i]->pos;
             VfxSlot_SetPositionFromVec(&ext->children[i]->slot, &pos);
-            VfxSlot_SetScaleUniform(&ext->children[i]->slot, ext->children[i]->scale);
+            VfxSlot_SetScaleUniform(ext->children[i]->scale, &ext->children[i]->slot);
         }
     }
 }

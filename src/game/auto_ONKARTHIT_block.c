@@ -32,7 +32,7 @@ extern unsigned char lbl_806D27DC[8];
 extern void *Alloc(unsigned long);
 extern void AudioChannel_DtorWithSeStop();
 extern float *CObj_GetViewMatrix_Cached(void *scene);
-extern void CameraEffect_Apply(void *cam, int kind, float v);
+extern void CameraEffect_Apply(void *cam, float v, int kind);
 extern void Camera_RotateByYaw(void *cam, float yaw);
 extern void CarObject_Dtor();
 extern void CoinSystem_RemoveCoins(void *, int);
@@ -67,14 +67,7 @@ extern int GetKartStartSlot(int);
 extern void InputCmd_Dtor();
 extern unsigned char InputCmd_GetDetectedFlag(void *cmd);
 extern void InputCmd_Init();
-#ifdef __MWERKS__
 extern void InputCmd_PushSample(void *, int, float, float, float);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void InputCmd_PushSample(void *, float, float, float, int);
-static inline void InputCmd_PushSample_Reordered(void * a0, int a1, float a2, float a3, float a4) { InputCmd_PushSample(a0, a2, a3, a4, a1); }
-#define InputCmd_PushSample InputCmd_PushSample_Reordered
-#endif
 extern void InputCmd_SetCooldown(void *, int);
 extern void InputCmd_TickAndDetectAndClear(void *);
 extern void InputMgr_GetPlayer(void *, int);
@@ -142,14 +135,7 @@ extern float KartMovement_CalcMaxSpeed(void *mov, int flag);
 extern float KartMovement_CalcSpeedWithCoinBonus(void *mv, int flag);
 extern int KartMovement_GetCurrentItemId(void *driver);
 extern void KartMovement_Init();
-#ifdef __MWERKS__
 extern void KartMovement_PhysicsStep(void *, float, float, float, int);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void KartMovement_PhysicsStep(void *, int, float, float, float);
-static inline void KartMovement_PhysicsStep_Reordered(void * a0, float a1, float a2, float a3, int a4) { KartMovement_PhysicsStep(a0, a4, a1, a2, a3); }
-#define KartMovement_PhysicsStep KartMovement_PhysicsStep_Reordered
-#endif
 extern void KartMovement_RotateByYaw(void *mv, float yaw);
 extern void KartMovement_SetPosition(void *mv, void *pos, int flag);
 extern void KartMovement_SetTravelProgress(void *mov, float v);
@@ -235,7 +221,7 @@ extern int WarpAutoRun_GetParam(void *ctx, float *vx, float *vy, float *vz, floa
 extern void WarpAutoRun_Init();
 extern void WarpAutoRun_OnEnter(void *ctx, float x, float y, float z, float yaw, float vx, float vy, float vz);
 extern void *WarpDashMgr_GetInstance(unsigned char id);
-extern void WarpZone_CalcExitPosition(void *mgr, int zone, float x, float y, float z, float *ox, float *oy, float *oz, float *yaw);
+extern void WarpZone_CalcExitPosition(void *mgr, int zone, float *ox, float *oy, float *oz, float *yaw, float x, float y, float z);
 extern unsigned char WarpZone_CheckEntry(void *ctx, float x, float y, float z);
 extern int WarpZone_FindContaining(void *mgr, float x, float y, float z);
 extern void WarpZone_VtableTrim();
@@ -253,14 +239,7 @@ extern void KartMovement_SyncPrevMatrices(void *);
 extern void fn_801B1410(void *);
 extern void fn_801B1458(void *, void *);
 extern void fn_801B5B60(int);
-#ifdef __MWERKS__
 extern void fn_802090F0(void *obj, void *center, void *half, float f1, float f2, float f3);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_802090F0(void *, float, float, float, void *, void *);
-static inline void fn_802090F0_Reordered(void * a0, void * a1, void * a2, float a3, float a4, float a5) { fn_802090F0(a0, a3, a4, a5, a1, a2); }
-#define fn_802090F0 fn_802090F0_Reordered
-#endif
 extern void fn_802091BC(void *, int, int);
 extern void __throw();
 extern char *strcpy(char *, const char *);
@@ -1185,7 +1164,7 @@ struct CarObjMainView;
 void CarObject_MainUpdate(struct CarObjMainView *self, void *arg);
 void CarObject_FrameUpdate(CarObjFrameView *self, void *arg);
 void CarObject_ApplyInput_AI(CarObjInputAIView *self, unsigned char active, float in1, float in2, float in3, float in4);
-void CarObject_ApplyInput(CarObjInputAIView *self, unsigned char active, float in1, float in2, float in3);
+void CarObject_ApplyInput(CarObjInputAIView *self, float in1, float in2, float in3, unsigned char active);
 C_REGION_END
 #pragma cplusplus on
 struct KartItemObj;
@@ -1211,7 +1190,7 @@ void KartItem_SetStrPcbCmd2fFromFloat(KartItemOpsView *self, float value);
 void KartItem_SetStrPcbCmd2eFromFloat(KartItemOpsView *self, float value);
 void KartItem_SetStrPcbCmd2dFromFloat(KartItemOpsView *self, float value);
 int KartItem_CancelActiveEffect(KartItemOpsView *self);
-unsigned char CarObject_ApplyDriftBoost(KartItemOpsView *self, float amount, int id);
+unsigned char CarObject_ApplyDriftBoost(KartItemOpsView *self, int id, float amount);
 void KartMovement_SetMueScale(KartItemOpsView *self, float v);
 void KartMovement_SetSpeedScale(KartItemOpsView *self, float v);
 void KartItem_GetCarVelocityVec3(KartItemOpsView *self, Vec3 *out);
@@ -3421,7 +3400,7 @@ extern "C" void CarObject_ProcessWarpAndDash(CarObjWarpView *self) { /* 0x8004D1
                             self->movement->accel1c8, self->movement->velX, self->movement->velY,
                             self->movement->velZ);
         if (self->strPcbGate20 == 1) {
-            CameraEffect_Apply(SINGLETON_INSTANCE(lbl_806D109C), 6, 1.2f);
+            CameraEffect_Apply(SINGLETON_INSTANCE(lbl_806D109C), 1.2f, 6);
         }
         if (self->inWarpF4 == 0 && self->strPcbGate20 == 1) {
             SoundObj_PlaySE(self->soundCtrl, 0x12);
@@ -3463,8 +3442,7 @@ extern "C" void CarObject_ProcessWarpAndDash(CarObjWarpView *self) { /* 0x8004D1
     if (zone != -1) {
         Vec3c pos;
         float yaw;
-        WarpZone_CalcExitPosition(mgr, zone, mv->transform[12], mv->transform[13], mv->transform[14],
-                                  &pos.x, &pos.y, &pos.z, &yaw);
+        WarpZone_CalcExitPosition(mgr, zone, &pos.x, &pos.y, &pos.z, &yaw, mv->transform[12], mv->transform[13], mv->transform[14]);
         KartMovement_SetPosition(self->movement, &pos, 1);
         KartMovement_RotateByYaw(self->movement, yaw);
         Camera_RotateByYaw(self->camera, yaw);
@@ -3963,7 +3941,7 @@ void CarObject_ApplyInput_AI(CarObjInputAIView *self, unsigned char active, floa
 #pragma exceptions reset
 
 #pragma exceptions on
-void CarObject_ApplyInput(CarObjInputAIView *self, unsigned char active, float in1, float in2, float in3) { /* 0x8004E154 size:0x15C */
+void CarObject_ApplyInput(CarObjInputAIView *self, float in1, float in2, float in3, unsigned char active) { /* 0x8004E154 size:0x15C */
     self->inputE8 = in1;
     self->spd0 = in1;
     self->spd1 = in2;
@@ -4510,7 +4488,7 @@ int KartItem_CancelActiveEffect(KartItemOpsView *self) { /* 0x8004F340 size:0x11
 #pragma exceptions reset
 
 #pragma exceptions on
-unsigned char CarObject_ApplyDriftBoost(KartItemOpsView *self, float amount, int id) { /* 0x8004F450 size:0xA4 */
+unsigned char CarObject_ApplyDriftBoost(KartItemOpsView *self, int id, float amount) { /* 0x8004F450 size:0xA4 */
     if (ItemStateGuard_IsActive(self->stateBlock->guard) == 1) {
         return 0;
     }
@@ -4899,7 +4877,7 @@ int CarObject_HandleItemEffect(ItemSecondaryLane *self, int itemId) { /* 0x8004F
     self->blend = lbl_806D26EC;
     switch (itemId) {
     case 0x17:
-        ok = CarObject_ApplyDriftBoost(self->owner, lbl_806D26F0, 5);
+        ok = CarObject_ApplyDriftBoost(self->owner, 5, lbl_806D26F0);
         break;
     case 0x24: case 0x15: case 0x1F: case 0x1E: case 0x20: case 0x16: case 0x10: case 0x0E: case 0x28:
         self->blend = *(float *)&lbl_806D26F8;
@@ -4915,7 +4893,7 @@ int CarObject_HandleItemEffect(ItemSecondaryLane *self, int itemId) { /* 0x8004F
         break;
     case 0x141:
         HIE_CancelC(self->owner);
-        ok = CarObject_ApplyDriftBoost(self->owner, lbl_806D26F0, 6);
+        ok = CarObject_ApplyDriftBoost(self->owner, 6, lbl_806D26F0);
         break;
     case 0x1B:
         self->blend = lbl_806D2704;
@@ -4924,7 +4902,7 @@ int CarObject_HandleItemEffect(ItemSecondaryLane *self, int itemId) { /* 0x8004F
         self->blend = lbl_806D2704;
         break;
     case 0x142:
-        ok = CarObject_ApplyDriftBoost(self->owner, lbl_806D26F0, 6);
+        ok = CarObject_ApplyDriftBoost(self->owner, 6, lbl_806D26F0);
         break;
     case 0x21:
         self->blend = *(float *)&lbl_806D270C;
@@ -5268,7 +5246,7 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, KartItemOpsView *owner, unsigned
                     if ((cam = (void *)lbl_806D109C) == 0) {
                         cam = 0;
                     }
-                    CameraEffect_Apply(cam, 1, f44);
+                    CameraEffect_Apply(cam, f44, 1);
                     break;
                 }
                 case 2: {
@@ -5276,7 +5254,7 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, KartItemOpsView *owner, unsigned
                     if ((cam = (void *)lbl_806D109C) == 0) {
                         cam = 0;
                     }
-                    CameraEffect_Apply(cam, 3, f44);
+                    CameraEffect_Apply(cam, f44, 3);
                     break;
                 }
                 }
@@ -5445,7 +5423,7 @@ void KartItem_TickActiveEffectsTwoLane(ItemEffectTable *self) { /* 0x8005094C si
                                         if ((cam = (void *)lbl_806D109C) == 0) {
                                             cam = 0;
                                         }
-                                        CameraEffect_Apply(cam, 1, f44);
+                                        CameraEffect_Apply(cam, f44, 1);
                                         break;
                                     }
                                     case 2: {
@@ -5453,7 +5431,7 @@ void KartItem_TickActiveEffectsTwoLane(ItemEffectTable *self) { /* 0x8005094C si
                                         if ((cam = (void *)lbl_806D109C) == 0) {
                                             cam = 0;
                                         }
-                                        CameraEffect_Apply(cam, 3, f44);
+                                        CameraEffect_Apply(cam, f44, 3);
                                         break;
                                     }
                                     }
@@ -5557,7 +5535,7 @@ void KartItem_TickStatusEffectsByFlag(ItemEffectTable *self) { /* 0x80050CF0 siz
     }
     if (ItemBus_TestFlags(bus, 0x1000000000000000ULL) == 1) {
         if (self->laneKindC == 1) {
-            CameraEffect_Apply(SINGLETON_INSTANCE(lbl_806D109C), 1, 1.0f);
+            CameraEffect_Apply(SINGLETON_INSTANCE(lbl_806D109C), 1.0f, 1);
         }
     }
 }

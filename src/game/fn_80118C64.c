@@ -8,9 +8,9 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float sc
 extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int flag, float a, float b, float c);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void Item_InitLaunchFromKart(ItemObject *self, int flag, float a, float b);
+extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, int flag);
 extern void fn_80118858(ItemObject *self, BobItemWork *sub);
 extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx_TransposeToMtx44(Mtx44 dst, void *src);
@@ -77,7 +77,7 @@ void fn_80118C64(ItemObject *self)
                 self->sprite.alpha = 0.0f;
                 self->subStep++;
             case 1:
-                GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 8.0f, 0.0f, 0.5f);
+                GabyouItem_BuildLocalTransformFromHandJoint(8.0f, 0.0f, 0.5f, self, 1);
                 if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                     self->sprite.animated = 0;
                 } else {
@@ -88,7 +88,7 @@ void fn_80118C64(ItemObject *self)
                     self->sprite.animated = 1;
                     sub->launch = 0;
                     SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                    Item_InitLaunchFromKart(self, 0, 1.0f, 0.0f);
+                    Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
                     self->step++;
                     self->subStep = 0;
                     break;

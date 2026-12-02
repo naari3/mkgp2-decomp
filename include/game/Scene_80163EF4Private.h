@@ -49,7 +49,7 @@ void *CarObject_GetRenderObj(void *);
 float CalcSoundDirection(void *, void *, float *, int);
 int KartMovement_GetCurrentItemId(void *);
 int IsRaceStarted();
-void CarObject_ApplyInput(void *, int, float, float, float);
+void CarObject_ApplyInput(void *, float, float, float, int);
 void CarObject_FrameUpdate(void *, int);
 void ItemBox_ProcessPickup(void *, void *, int, int, int, float);
 void RankingMgr_UpdatePositions(void *);

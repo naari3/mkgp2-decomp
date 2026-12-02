@@ -48,7 +48,7 @@ float BuildOrientationFromYaw(float);
 const float *KartDriver_GetKartRootMtx(HornKart *);
 void Mtx_TransposeToMtx44(float *, const float *);
 void Matrix4_Identity(float *);
-void Matrix4_PreMultiplyRotY(float *, const float *, float);
+void Matrix4_PreMultiplyRotY(float, float *, const float *);
 void Matrix4_Multiply(float *, const float *, const float *);
 void DbgScene_CopyMatrix3x4Transpose(float *, const float *);
 void Mtx44_GetTranslation_RowMajor(HornVec3 *, const float *);
@@ -103,7 +103,7 @@ void KartFx_HornBlastTick(HornEffect *effect) {
     }
     Mtx_TransposeToMtx44(base, KartDriver_GetKartRootMtx(effect->kart));
     Matrix4_Identity(rotation);
-    Matrix4_PreMultiplyRotY(rotation, rotation, effect->yaw);
+    Matrix4_PreMultiplyRotY(effect->yaw, rotation, rotation);
     Matrix4_Multiply(base, rotation, base);
     DbgScene_CopyMatrix3x4Transpose(effect->matrix, base);
     Mtx44_GetTranslation_RowMajor(&effect->position, effect->matrix);

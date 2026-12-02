@@ -53,14 +53,7 @@ extern void ItemHit_Dispatch(ItemObject *self, int a, float *pos, void *target);
 extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag);
 extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
 extern void Item_RenderFlyingFromKart(ItemObject *self, void *gabyou, int flag, float k1, float k2, float k3);
-#ifdef __MWERKS__
 extern void Item_InitLaunchFromKart(float k1, float k2, void *self, float *vel);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Item_InitLaunchFromKart(void *, float *, float, float);
-static inline void Item_InitLaunchFromKart_Reordered(float k1, float k2, void *self, float *vel) { Item_InitLaunchFromKart(self, vel, k1, k2); }
-#define Item_InitLaunchFromKart Item_InitLaunchFromKart_Reordered
-#endif
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
@@ -71,30 +64,9 @@ extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
 extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
-#ifdef __MWERKS__
 extern void Item_BounceOffWall(float k1, float k2, void *self, float *normal, int se, int flag);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(void *, float *, int, int, float, float);
-static inline void Item_BounceOffWall_Reordered(float k1, float k2, void *self, float *normal, int se, int flag) { Item_BounceOffWall(self, normal, se, flag, k1, k2); }
-#define Item_BounceOffWall Item_BounceOffWall_Reordered
-#endif
-#ifdef __MWERKS__
 extern int Item_AdvanceProjectileSimple(float k1, float k2, void *self, float *anchor);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern int Item_AdvanceProjectileSimple(void *, float *, float, float);
-static inline int Item_AdvanceProjectileSimple_Reordered(float k1, float k2, void *self, float *anchor) { return Item_AdvanceProjectileSimple(self, anchor, k1, k2); }
-#define Item_AdvanceProjectileSimple Item_AdvanceProjectileSimple_Reordered
-#endif
-#ifdef __MWERKS__
 extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, void *self, float *state);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern int Item_AdvanceTetherToJoint13(void *, float *, float, float, float);
-static inline int Item_AdvanceTetherToJoint13_Reordered(float anchor, float k2, float k3, void *self, float *state) { return Item_AdvanceTetherToJoint13(self, state, anchor, k2, k3); }
-#define Item_AdvanceTetherToJoint13 Item_AdvanceTetherToJoint13_Reordered
-#endif
 #ifdef __MWERKS__
 extern int Item_OrbitAnchorKart(float k1, float k2, void *self, float *offset, int timer);
 #else
@@ -521,8 +493,7 @@ void ShellItem_Update(ItemObject *self)
             case 1:
                 break;
             }
-            code = Item_AdvanceTetherToJoint13(sub->u18.f, lbl_806D6134, lbl_806D6134,
-                                               self, &sub->u14.groundY);
+            code = Item_AdvanceTetherToJoint13(sub->u18.f, lbl_806D6134, lbl_806D6134, self, &sub->u14.groundY);
             if (code != 0) {
                 self->sprite.animated = 0;
                 self->state = 3;

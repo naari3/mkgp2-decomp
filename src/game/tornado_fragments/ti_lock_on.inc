@@ -8,7 +8,7 @@ extern KartDriver *ItemTracker_GetTargetKart(ItemObject *self);
 extern void ItemTracker_ReleaseLock();
 extern void ItemTracker_SetTrackPhase();
 extern void Item_AccelClampVelocity(void *, float, float);
-extern int Item_AdvanceFallingDrop(void *, void *, void *, float);
+extern int Item_AdvanceFallingDrop(void *, float, void *, void *);
 extern int Item_CheckWallCollision();
 extern void Item_ComputeYawRelativeApproach();
 extern void Item_DecayVelocityScalar(void *, float);
@@ -126,7 +126,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
             self->mode = 7;
             return;
         }
-        if (Item_AdvanceFallingDrop(self, &landed, &groundY, lbl_806D6264) != 0) {
+        if (Item_AdvanceFallingDrop(self, lbl_806D6264, &landed, &groundY) != 0) {
             if (landed != 0 || self->subStep == 2) {
                 self->position.y = groundY;
                 self->velocity.y = lbl_806D6264;

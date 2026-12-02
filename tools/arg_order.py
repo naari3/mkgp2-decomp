@@ -40,7 +40,7 @@ def split_args(s, i):
 
 def cls(param):
     p = param.strip()
-    if '*' in p or '&' in p: return 'i'
+    if '*' in p or '&' in p or '[' in p: return 'i'
     return 'f' if re.search(r'\b(float|double|f32|f64)\b', p) else 'i'
 
 def is_decl(args):
@@ -73,16 +73,21 @@ def main():
     for f in files:
         s = texts[f]; sig = sigs.get(f)
         if sig is None:
-            # no declaration of its own: use the order of a header it includes
-            incs = re.findall(r'#include "([^"]+)"', s)
-            cand = {sigs[h] for h in sigs if any(h.endswith(i) for i in incs)}
-            if len(cand) != 1:
-                if not re.search(r'(?<![\w.>])' + re.escape(name) + r'\s*\([^)]', s): continue
+            # no declaration of its own: use the nearest one in the headers it includes
+            if not re.search(r'(?<![\w.>])' + re.escape(name) + r'\s*\([^)]', s): continue
+            seen = set(); queue = re.findall(r'#include "([^"]+)"', s); sig = None
+            while queue and sig is None:
+                h = queue.pop(0)
+                if h in seen: continue
+                seen.add(h)
+                for cand in ('include/' + h, 'src/' + h, f.rsplit('/', 1)[0] + '/' + h):
+                    if cand in sigs: sig = sigs[cand]; break
+                    try: queue += re.findall(r'#include "([^"]+)"', open(cand).read())
+                    except OSError: pass
+            if sig is None:
                 # declared by whoever includes this file: assume the commonest order
                 sig = max(by_sig, key=lambda g: len(by_sig[g]))
-                print('  ?? no declaration of its own in', f, '- assuming', sig)
-            else:
-                sig = cand.pop()
+                print('  ?? no declaration reachable from', f, '- assuming', sig)
         P = perm_for(sig, order)
         if P is None: print('  ?? class counts differ in', f, sig); continue
         out = []; p = 0; n = 0

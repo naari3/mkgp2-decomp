@@ -32,9 +32,9 @@ extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float a, float b, float c) { return Item_ProbeLateralGroundPitch(&pos, a, b, c); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
-extern void Mtx44_Scale_Uniform(float dst[4][4], float src[4][4], float s);
-extern void Matrix4_PreMultiplyRotZ(float dst[4][4], float src[4][4], float angle);
-extern void Matrix4_PreMultiplyRotX(float dst[4][4], float src[4][4], float angle);
+extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotZ(float angle, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4]);
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec v);
 #else
@@ -121,9 +121,9 @@ void EffectVfx4E_TextSplash_Tick(DrawEffect *self)
 
     if (dirty) {
         Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(m, m, self->scale);
-        Matrix4_PreMultiplyRotZ(m, m, self->rot.z);
-        Matrix4_PreMultiplyRotX(m, m, self->rot.x);
+        Mtx44_Scale_Uniform(self->scale, m, m);
+        Matrix4_PreMultiplyRotZ(self->rot.z, m, m);
+        Matrix4_PreMultiplyRotX(self->rot.x, m, m);
         Mtx44_Translate(m, m, self->pos);
         DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, m);
     }

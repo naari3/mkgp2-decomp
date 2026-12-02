@@ -3,9 +3,9 @@
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int flag, float a, float b, float c);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
@@ -44,7 +44,7 @@ extern float Vec3_ToYaw(void *v);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
-extern int Item_AdvanceProjectileSimple(ItemObject *self, void *y, float a, float b);
+extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 
 extern int g_ccClass;
 
@@ -67,9 +67,9 @@ void fn_80103144(ItemObject *self, ThrownItemWork *w)
             self->subStep++;
         case 1:
             if (self->kind != 0x5B) {
-                GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 3.0f, -0.785398f, 1.2f);
+                GabyouItem_BuildLocalTransformFromHandJoint(3.0f, -0.785398f, 1.2f, self, 1);
             } else {
-                GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 3.0f, -0.26179934f, 1.2f);
+                GabyouItem_BuildLocalTransformFromHandJoint(3.0f, -0.26179934f, 1.2f, self, 1);
             }
             if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
                 self->sprite.animated = 0;
@@ -81,7 +81,7 @@ void fn_80103144(ItemObject *self, ThrownItemWork *w)
                 self->sprite.animated = 1;
                 w->launch = 0;
                 w->applyTransform = 1;
-                Item_InitLaunchFromKart(self, &w->anchor, 5.0f, 0.0f);
+                Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->anchor);
                 self->step++;
                 self->subStep = 0;
                 break;
@@ -196,7 +196,7 @@ void fn_80103144(ItemObject *self, ThrownItemWork *w)
             self->mode = 7;
             return;
         }
-        if (!Item_AdvanceProjectileSimple(self, &w->u18.groundY, 7.0f, 7.0f) && self->subStep == 2) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u18.groundY) && self->subStep == 2) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             self->state = 2;

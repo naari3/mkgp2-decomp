@@ -17,9 +17,9 @@ extern void Vec3_Add_DestFirst(Vec *out, const Vec *a, const Vec *b);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int a, float x, float y, float z);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
@@ -46,9 +46,9 @@ extern void Item_ComputeYawRelativeApproach(Vec *vel, void *kart, Vec *pos, Vec 
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
 extern void GetSpawnPosition(Vec *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *outNormal, int mode);
-extern void Item_BounceOffWall(ItemObject *self, Vec *normal, int se, int flag, float k1, float k2);
-extern int Item_AdvanceProjectileSimple(ItemObject *self, float *anchor, float k1, float k2);
-extern int Item_AdvanceFallingDrop(ItemObject *self, int *out, int a, float f);
+extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *normal, int se, int flag);
+extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, float *anchor);
+extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, int a);
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, int kind);
 
 
@@ -80,7 +80,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             self->sprite.alpha = 0.0f;
             self->subStep++;
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 0.0f, -0.52359867f, 0.7f);
+            GabyouItem_BuildLocalTransformFromHandJoint(0.0f, -0.52359867f, 0.7f, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                 self->sprite.animated = 0;
             } else {
@@ -91,7 +91,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(self, &sub->u34.anchor, 5.0f, 0.0f);
+                Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->u34.anchor);
                 self->step++;
                 self->subStep = 0;
                 break;
@@ -274,7 +274,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
         }
         if (sub->phase != 3 && Item_CheckWallCollision(self, &normal, 0) != 0) {
             nc = normal;
-            Item_BounceOffWall(self, &nc, 0xCB, 2, 0.2f, 0.0f);
+            Item_BounceOffWall(0.2f, 0.0f, self, &nc, 0xCB, 2);
             if (sub->phase == 0 || sub->phase == 1) {
                 self->subStep = 2;
                 self->mode = 0;
@@ -283,9 +283,9 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
         }
         if (sub->phase != 3) {
             if (sub->phase == 0 || sub->phase == 1) {
-                res = Item_AdvanceProjectileSimple(self, &sub->u18.height, 7.0f, 7.0f);
+                res = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u18.height);
             } else {
-                res = Item_AdvanceFallingDrop(self, &landed, 0, 0.0f);
+                res = Item_AdvanceFallingDrop(self, 0.0f, &landed, 0);
                 if (landed != 0) {
                     vel = self->velocity;
                     hitPos = self->position;

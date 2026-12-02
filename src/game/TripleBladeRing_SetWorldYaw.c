@@ -28,7 +28,7 @@ extern const float lbl_806D5138;
 extern const float lbl_806D513C;
 
 #pragma opt_common_subs off
-void TripleBladeRing_SetWorldYaw(TripleBladeRing *self, float yaw, void *worldMtx)
+void TripleBladeRing_SetWorldYaw(TripleBladeRing *self, void *worldMtx, float yaw)
 {
     float stag[3];
     int i;

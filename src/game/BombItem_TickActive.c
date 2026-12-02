@@ -23,7 +23,7 @@ static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec 
 #define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
 #endif
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
@@ -50,14 +50,14 @@ static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *targ
 extern float Vec3_ToYaw(const void *v);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 #ifdef __MWERKS__
-extern void Item_BounceOffWall(ItemObject *self, Vec n, int a, int b, float x, float y);
+extern void Item_BounceOffWall(float x, float y, ItemObject *self, Vec n, int a, int b);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(ItemObject *, Vec *, int, int, float, float);
-static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int a, int b, float x, float y) { Item_BounceOffWall(self, &n, a, b, x, y); }
+extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
+static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int a, int b, float x, float y) { Item_BounceOffWall(x, y, self, &n, a, b); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
-extern int Item_AdvanceFallingDrop(ItemObject *self, int *landed, int *hit, float f);
+extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *landed, int *hit);
 #ifdef __MWERKS__
 extern void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, int kind);
 #else
@@ -103,7 +103,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
                 self->sprite.animated = 1;
                 w->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(self, 0, 1.0f, 0.0f);
+                Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
                 self->step++;
                 self->subStep = 0;
                 break;
@@ -199,10 +199,10 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
         }
         if (self->subStep == 1) {
             if (Item_CheckWallCollision(self, &n, 0)) {
-                Item_BounceOffWall(self, n, 0xCB, 2, 0.2f, 0.0f);
+                Item_BounceOffWall(0.2f, 0.0f, self, n, 0xCB, 2);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
-            if (Item_AdvanceFallingDrop(self, &landed, &bounced, 0.0f)) {
+            if (Item_AdvanceFallingDrop(self, 0.0f, &landed, &bounced)) {
                 if (landed != 0) {
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
                     GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);

@@ -50,8 +50,8 @@ void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self,
                     Vec pos = (*child)->pos;
                     VfxSlot_SetPositionFromVec(&(*child)->slot, &pos);
                 }
-                VfxSlot_SetRotationZ(&(*child)->slot, (*child)->rot.z);
-                VfxSlot_SetScaleUniform(&(*child)->slot, (*child)->scale);
+                VfxSlot_SetRotationZ((*child)->rot.z, &(*child)->slot);
+                VfxSlot_SetScaleUniform((*child)->scale, &(*child)->slot);
                 (*child)->slot.visible = 1;
             }
         }

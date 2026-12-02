@@ -13,7 +13,7 @@ typedef struct ObjGroup {
     void *effect;
 } ObjGroup;
 
-void Object_SetColorAlphaOnly(void *obj, int mode, float a);
+void Object_SetColorAlphaOnly(void *obj, float a, int mode);
 void Object_SetColorRGBA(void *obj, int mode, float r, float g, float b, float a);
 void Object_SetJObjRotationX(void *obj, float v);
 void Object_SetJObjRotationY(void *obj, float v);
@@ -23,12 +23,12 @@ void Object_SetJObjPositionXYZ(void *obj, float x, float y, float z);
 
 void ObjGroup_SetAlpha(ObjGroup *g, float a) {
     if (g->main != 0) {
-        Object_SetColorAlphaOnly(g->main, 0, a);
-        Object_SetColorAlphaOnly(g->shadow, 0, a);
+        Object_SetColorAlphaOnly(g->main, a, 0);
+        Object_SetColorAlphaOnly(g->shadow, a, 0);
         if (g->extra != 0) {
-            Object_SetColorAlphaOnly(g->extra, 0, a);
+            Object_SetColorAlphaOnly(g->extra, a, 0);
             if (g->effect != 0) {
-                Object_SetColorAlphaOnly(g->effect, 0, a);
+                Object_SetColorAlphaOnly(g->effect, a, 0);
             }
         }
     }

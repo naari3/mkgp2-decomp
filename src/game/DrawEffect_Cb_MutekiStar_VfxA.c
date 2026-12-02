@@ -50,7 +50,7 @@ void DrawEffect_Cb_MutekiStar_VfxA(DrawEffect *self)
         Vec3_Subtract_DestFirst(&diff, &self->origin, &trans);
         len = Vec3_Magnitude_Wrapper(&diff);
         if (self->param[2] < len) {
-            Vec3_Scale(&diff, &diff, 1.0f / len * self->param[2]);
+            Vec3_Scale(1.0f / len * self->param[2], &diff, &diff);
             Vec3_Add_DestFirst(&follow, &trans, &diff);
         } else {
             Vec3_Copy(&follow, &self->origin);
@@ -76,8 +76,8 @@ void DrawEffect_Cb_MutekiStar_VfxA(DrawEffect *self)
     }
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetRotationZ(&self->slot, self->rot.z);
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetRotationZ(self->rot.z, &self->slot);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimer(&self->timers[0]);
     DrawEffect_TickTimer(&self->timers[1]);
     DrawEffect_TickTimer(&self->timers[2]);

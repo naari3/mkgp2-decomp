@@ -78,7 +78,7 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self)
         Vec pos = self->pos;
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
     }
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimer(&self->timers[0]);
     DrawEffect_TickTimer(&self->timers[1]);
     DrawEffect_TickTimer(&self->timers[2]);
@@ -158,7 +158,7 @@ void DrawEffect_SmokeRingTimed_Update(DrawEffect *self)
             Vec pos = self->pos;
             VfxSlot_SetPositionFromVec(&self->slot, &pos);
         }
-        VfxSlot_SetScaleUniform(&self->slot, self->scale);
+        VfxSlot_SetScaleUniform(self->scale, &self->slot);
         break;
     }
     DrawEffect_TickTimer(&self->timers[0]);
@@ -249,7 +249,7 @@ void DrawEffect_KartSparkTier_Update(DrawEffect *self)
         Vec pos = self->pos;
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
     }
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimer(&self->timers[0]);
     DrawEffect_TickTimer(&self->timers[1]);
     DrawEffect_TickTimer(&self->timers[2]);
@@ -301,7 +301,7 @@ void DrawEffect_HitFlash_Update(DrawEffect *self)
     }
     self->slot.alpha = 1.0f - self->param[0];
     self->scale = lbl_806D5700 * (self->param[0] * self->param[1]);
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
 }
 
 
@@ -386,8 +386,8 @@ void DrawEffect_ItemHitFx_Spawn(const Vec *at, int owner)
 
 
 extern void Matrix4_Identity(float m[4][4]);
-extern void Matrix4_PreMultiplyRotX(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyRotZ(float dst[4][4], float src[4][4], float a);
+extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
 extern void Effect_ExplosionPiece_Update(unsigned char *e);
 extern float Rand_RangeFloat(float lo, float hi);
 
@@ -412,8 +412,8 @@ void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind)
     pitch = Item_ProbeForwardGroundPitch(p, 0.0f, 10.0f, 0.0f);
     roll = Item_ProbeLateralGroundPitch(p, 0.0f, 10.0f, 0.0f);
     Matrix4_Identity(m);
-    Matrix4_PreMultiplyRotX(m, m, pitch);
-    Matrix4_PreMultiplyRotZ(m, m, roll);
+    Matrix4_PreMultiplyRotX(pitch, m, m);
+    Matrix4_PreMultiplyRotZ(roll, m, m);
     Vec3_Magnitude_Wrapper(vel);
     type = ground;
     switch (type) {
@@ -468,7 +468,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind)
         if (e != 0) {
             Vec3_Copy(&e->pos, &p);
             Vec3_Copy(&e->vel, vel);
-            Vec3_Scale(&e->vel, &e->vel, 0.9f);
+            Vec3_Scale(0.9f, &e->vel, &e->vel);
             Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f));
             e->vel.y += 1.5f;
             e->flags[0] = kind;
@@ -542,8 +542,8 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
     pitch = Item_ProbeForwardGroundPitch(p, 0.0f, lbl_806D5710, 0.0f);
     roll = Item_ProbeLateralGroundPitch(p, 0.0f, lbl_806D5710, 0.0f);
     Matrix4_Identity(m);
-    Matrix4_PreMultiplyRotX(m, m, pitch);
-    Matrix4_PreMultiplyRotZ(m, m, roll);
+    Matrix4_PreMultiplyRotX(pitch, m, m);
+    Matrix4_PreMultiplyRotZ(roll, m, m);
     speed = FAbs_FloatAsDouble(vel->y);
     if (speed < lbl_806D5734) {
         speed = lbl_806D5734;

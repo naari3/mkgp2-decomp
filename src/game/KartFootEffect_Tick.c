@@ -57,31 +57,10 @@ extern void Vec3_Subtract_DestFirst(Vec *,const Vec *,const Vec *);
 extern void Vec3_Add_DestFirst(Vec *,const Vec *,const Vec *);
 extern float Vec3_DistanceSqrt(const Vec *,const Vec *);
 extern float Vec3_Magnitude_Wrapper(const Vec *);
-#ifdef __MWERKS__
-extern void Vec3_Scale(float,Vec *,const Vec *);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Vec3_Scale(Vec *, const Vec *, float);
-static inline void Vec3_Scale_Reordered(float a0, Vec *a1, const Vec *a2) { Vec3_Scale(a1, a2, a0); }
-#define Vec3_Scale Vec3_Scale_Reordered
-#endif
+extern void Vec3_Scale(float, Vec *, const Vec *);
 extern void VfxSlot_SetPositionFromVec(void *,const Vec *);
-#ifdef __MWERKS__
-extern void VfxSlot_SetRotationZ(float,void *);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void VfxSlot_SetRotationZ(void *, float);
-static inline void VfxSlot_SetRotationZ_Reordered(float a0, void *a1) { VfxSlot_SetRotationZ(a1, a0); }
-#define VfxSlot_SetRotationZ VfxSlot_SetRotationZ_Reordered
-#endif
-#ifdef __MWERKS__
-extern void VfxSlot_SetScaleUniform(float,void *);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void VfxSlot_SetScaleUniform(void *, float);
-static inline void VfxSlot_SetScaleUniform_Reordered(float a0, void *a1) { VfxSlot_SetScaleUniform(a1, a0); }
-#define VfxSlot_SetScaleUniform VfxSlot_SetScaleUniform_Reordered
-#endif
+extern void VfxSlot_SetRotationZ(float, void *);
+extern void VfxSlot_SetScaleUniform(float, void *);
 extern void DrawEffect_Free(void *);
 #define BANK (self->flags[0])
 #define ROLE (self->flags[1])
@@ -129,11 +108,11 @@ void KartFootEffect_Tick(DrawEffect *self) {
     phase=Vec3_DistanceSqrt(&self->pos,camera);
     if(lbl_806D5190<phase) self->scale*=lbl_806D5194*(phase-lbl_806D5190)+lbl_806D5178;
     pos=self->pos;VfxSlot_SetPositionFromVec(&self->slot,&pos);
-    VfxSlot_SetRotationZ(self->rot.z,&self->slot);VfxSlot_SetScaleUniform(self->scale,&self->slot);
+    VfxSlot_SetRotationZ(self->rot.z, &self->slot);VfxSlot_SetScaleUniform(self->scale, &self->slot);
     if((unsigned char)self->slot.resource==0x22) {
         Vec3_Subtract_DestFirst(&delta,&self->pos,camera);
         {float inv=lbl_806D5178/Vec3_Magnitude_Wrapper(&delta);
-        Vec3_Scale(lbl_806D5198*inv,&delta,&delta);
+        Vec3_Scale(lbl_806D5198*inv, &delta, &delta);
         Vec3_Add_DestFirst(&delta,&self->pos,&delta);
         }attractor=delta;VfxSlot_SetPositionFromVec(&self->slot,&attractor);
     }

@@ -103,7 +103,7 @@ extern void Mtx44_GetTranslation_RowMajor(Vec3 *out, const void *mtx);
 extern void Vec3_Subtract_DestFirst(Vec3 *dst, const Vec3 *a, const Vec3 *b);
 extern void Vec3_Add_DestFirst(Vec3 *dst, const Vec3 *a, const Vec3 *b);
 extern void Vec3_Copy(Vec3 *dst, const Vec3 *src);
-extern void Vec3_Scale(Vec3 *dst, const Vec3 *src, float scale);
+extern void Vec3_Scale(float scale, Vec3 *dst, const Vec3 *src);
 extern float Vec3_ToYaw(const Vec3 *v);
 extern void GetSpawnPosition(Vec3 *v, float x, float y, float z);
 extern void Item_DecayVelocityScalar(void *item, float scalar);
@@ -128,7 +128,7 @@ extern void fn_801B1D5C(void *a, void *kart, int remapId, int flag);
 extern void Item_ComputeYawRelativeApproach(Vec3 *vel, void *kart, Vec3 *pos, Vec3 *prevVel);
 extern void ItemHit_Dispatch(void *self, int a, Vec3 *pos, int b);
 extern int Item_CheckWallCollision(void *self, Vec3 *outNormal, int mode);
-extern void Item_BounceOffWall(void *self, Vec3 *normal, int a, int b, float f1, float f2);
+extern void Item_BounceOffWall(float f1, float f2, void *self, Vec3 *normal, int a, int b);
 extern float Item_ProbeForwardGroundPitch(Vec3 *pos, float yaw, float a, float b);
 extern float Item_ProbeLateralGroundPitch(Vec3 *pos, float yaw, float a, float b);
 extern float AngleStepForward_OrSnap(float current, float target, float step);
@@ -147,7 +147,7 @@ extern void *DrawEffect_SpawnDirect(void *factory);
 extern void DrawEffect_Free(void *effect);
 extern void EffectVfx7F_PulseFan_Tick(void);
 extern void ItemObject_DecrementCategoryBudget(void *self);
-extern int Item_AdvanceTetherToJoint13(void *self, float *time, float scale, float a, float b);
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, void *self, float *time);
 #ifdef __MWERKS__
 extern int Item_OrbitAnchorKart(void *self, Vec3 *anchor, float a, float b, int timer);
 #else
@@ -157,10 +157,10 @@ static inline int Item_OrbitAnchorKart_Reordered(void *self, Vec3 *anchor, float
 #define Item_OrbitAnchorKart Item_OrbitAnchorKart_Reordered
 #endif
 extern void Matrix4_Identity(Mtx44 m);
-extern void Mtx44_Scale_Uniform(Mtx44 dst, const Mtx44 src, float scale);
-extern void Matrix4_PreMultiplyRotZ(Mtx44 dst, const Mtx44 src, float angle);
-extern void Matrix4_PreMultiplyRotX(Mtx44 dst, const Mtx44 src, float angle);
-extern void Matrix4_PreMultiplyRotY(Mtx44 dst, const Mtx44 src, float angle);
+extern void Mtx44_Scale_Uniform(float scale, Mtx44 dst, const Mtx44 src);
+extern void Matrix4_PreMultiplyRotZ(float angle, Mtx44 dst, const Mtx44 src);
+extern void Matrix4_PreMultiplyRotX(float angle, Mtx44 dst, const Mtx44 src);
+extern void Matrix4_PreMultiplyRotY(float angle, Mtx44 dst, const Mtx44 src);
 extern void Mtx44_Translate(Mtx44 dst, const Mtx44 src, const Vec3 *offset);
 extern void DbgScene_CopyMatrix3x4Transpose(float *dst, const Mtx44 src);
 extern void Mtx_TransposeToMtx44(Mtx44 dst, const float *src);
@@ -379,7 +379,7 @@ void GabyouTripleChild_TickActive(GabyouTripleChild *self, GabyouTripleChildSub 
     if (self->state_ca != 3) {
         if (Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
             bounce = wallNormal;
-            Item_BounceOffWall(self, &bounce, 0, 1, lbl_806D60F0, lbl_806D60D0);
+            Item_BounceOffWall(lbl_806D60F0, lbl_806D60D0, self, &bounce, 0, 1);
             self->rotY_b0 = Vec3_ToYaw(&self->vel_b8);
         }
     }
@@ -392,7 +392,7 @@ void GabyouTripleChild_TickActive(GabyouTripleChild *self, GabyouTripleChildSub 
         if (sum.y < groundY) {
             self->pos.y = groundY;
             self->vel_b8.y = lbl_806D60D0;
-            Vec3_Scale(&self->vel_b8, &self->vel_b8, lbl_806D60F8);
+            Vec3_Scale(lbl_806D60F8, &self->vel_b8, &self->vel_b8);
             self->state_ca = self->state_ca + 1;
         }
         break;
@@ -500,8 +500,7 @@ void GabyouTripleChild_Update(GabyouTripleChild *self)
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, &sub->f_14, sub->f_18, lbl_806D60DC,
-                                            lbl_806D60DC) != 0) {
+            if (Item_AdvanceTetherToJoint13(sub->f_18, lbl_806D60DC, lbl_806D60DC, self, &sub->f_14) != 0) {
                 self->visible_28 = 0;
                 self->state_c8 = 3;
                 self->state_c9 = 0;
@@ -551,10 +550,10 @@ void GabyouTripleChild_Update(GabyouTripleChild *self)
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel_b8);
     if (sub->flag_00 != 0) {
         Matrix4_Identity(m44);
-        Mtx44_Scale_Uniform(m44, m44, self->scale_c4);
-        Matrix4_PreMultiplyRotZ(m44, m44, self->rotZ_b4);
-        Matrix4_PreMultiplyRotX(m44, m44, self->rotX_ac);
-        Matrix4_PreMultiplyRotY(m44, m44, self->rotY_b0);
+        Mtx44_Scale_Uniform(self->scale_c4, m44, m44);
+        Matrix4_PreMultiplyRotZ(self->rotZ_b4, m44, m44);
+        Matrix4_PreMultiplyRotX(self->rotX_ac, m44, m44);
+        Matrix4_PreMultiplyRotY(self->rotY_b0, m44, m44);
         pos = self->pos;
         Mtx44_Translate(m44, m44, &pos);
         DbgScene_CopyMatrix3x4Transpose(self->mtx_48, m44);

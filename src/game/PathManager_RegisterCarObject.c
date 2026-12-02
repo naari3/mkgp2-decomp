@@ -13,8 +13,7 @@ typedef struct PathMgr {
 extern const float lbl_806D24E8;
 int PathManager_HasPathLoaded(PathMgr *mgr);
 int Path_GetTotalCount(PathMgr *mgr);
-int Waypoint_FindBestAhead(PathMgr *path, float x, float y, float z,
-                           int start, int from, int to, float *outDist);
+int Waypoint_FindBestAhead(PathMgr *path, int start, int from, int to, float x, float y, float z, float *outDist);
 void KartItem_SetField2ac(void *kart, int slot);
 
 #pragma exceptions on
@@ -41,7 +40,7 @@ int PathManager_RegisterCarObject(PathMgr *self, float *px, float *py, float *pz
     }
     e = &self->entries[slot];
     self->field4D0 = 0;
-    e->node = Waypoint_FindBestAhead(self, *px, *py, *pz, 0, 0, 3, &e->distance);
+    e->node = Waypoint_FindBestAhead(self, 0, 0, 3, *px, *py, *pz, &e->distance);
     e->field8 = 0;
     e->px = px;
     e->py = py;

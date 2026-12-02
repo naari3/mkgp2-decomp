@@ -23,8 +23,8 @@ int Rand_RangeInt(int, int);
 void GetSpawnPosition(Spark72Vec *, float, float, float);
 void Vec2_RotateX(Spark72Vec *, const Spark72Vec *, float);
 void Vec2_RotateY(Spark72Vec *, const Spark72Vec *, float);
-void Vec3_Scale(Spark72Vec *, const Spark72Vec *, float);
-void VfxSlot_SetScaleUniform(void *, float);
+void Vec3_Scale(float, Spark72Vec *, const Spark72Vec *);
+void VfxSlot_SetScaleUniform(float, void *);
 void Vec3_Add_DestFirst(Spark72Vec *, const Spark72Vec *, const Spark72Vec *);
 #ifdef __MWERKS__
 void VfxSlot_SetPositionFromVec(void *, Spark72Vec);
@@ -46,9 +46,9 @@ void Effect_Spark_Res72_Update(Spark72Effect *effect) {
             lbl_806D5574 * Rand_RangeFloat(lbl_806D555C, lbl_806D5590));
         Vec2_RotateY(&effect->velocity, &effect->velocity,
             lbl_806D5574 * Rand_RangeFloat(lbl_806D5594, lbl_806D5598));
-        Vec3_Scale(&effect->velocity, &effect->velocity, effect->scale);
+        Vec3_Scale(effect->scale, &effect->velocity, &effect->velocity);
         effect->scale *= Rand_RangeFloat(lbl_806D556C, lbl_806D559C);
-        VfxSlot_SetScaleUniform(effect->slot, effect->scale);
+        VfxSlot_SetScaleUniform(effect->scale, effect->slot);
         effect->timers[0] = (signed char)Rand_RangeInt(30, 60);
         effect->alpha = lbl_806D5584;
         ++effect->state;

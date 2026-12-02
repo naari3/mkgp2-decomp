@@ -34,14 +34,7 @@ extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-#ifdef __MWERKS__
 extern int Item_AdvanceFallingDrop(ItemObject *self, float gravity, int *landed, float *groundY);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern int Item_AdvanceFallingDrop(void *, int *, float *, float);
-static inline int Item_AdvanceFallingDrop_Reordered(void *self, float gravity, int *landed, float *groundY) { return Item_AdvanceFallingDrop(self, landed, groundY, gravity); }
-#define Item_AdvanceFallingDrop Item_AdvanceFallingDrop_Reordered
-#endif
 extern void Item_BounceOffWall(float k1, float k2, void *self, Vec normal, int se, int flag);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 #ifdef __MWERKS__
@@ -53,14 +46,7 @@ static inline void Item_ComputeYawRelativeApproach_ByValue(float *vel, void *tar
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif
 extern void Item_DecayVelocityScalar(ItemObject *item, float scalar);
-#ifdef __MWERKS__
 extern void Item_InitLaunchFromKart(float k1, float k2, void *self, float *vel);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Item_InitLaunchFromKart(void *, float *, float, float);
-static inline void Item_InitLaunchFromKart_Reordered(float k1, float k2, void *self, float *vel) { Item_InitLaunchFromKart(self, vel, k1, k2); }
-#define Item_InitLaunchFromKart Item_InitLaunchFromKart_Reordered
-#endif
 #ifdef __MWERKS__
 extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
 #else

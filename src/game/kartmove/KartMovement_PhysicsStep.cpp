@@ -111,8 +111,7 @@ static inline void ApplyDisplacement(MovementInit *k, Vec3 &displacement, float 
     Add(k->pos, displacement);
 }
 
-extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
-                                         float steering, float throttle, float brake) {
+extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float throttle, float brake, unsigned char active) {
     float force;
     float yawTurn;
     float turn;

@@ -44,15 +44,8 @@ extern KartDriver *ItemTracker_GetTargetKart(ItemObject *self);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-#ifdef __MWERKS__
 extern int Item_AdvanceFallingDrop(ItemObject *self, float gravity, int *landed, float *groundY);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern int Item_AdvanceFallingDrop(ItemObject *, int *, float *, float);
-static inline int Item_AdvanceFallingDrop_Reordered(ItemObject *self, float gravity, int *landed, float *groundY) { return Item_AdvanceFallingDrop(self, landed, groundY, gravity); }
-#define Item_AdvanceFallingDrop Item_AdvanceFallingDrop_Reordered
-#endif
-extern int Item_AdvanceProjectileSimple(ItemObject *self, void *groundY, float a, float b);
+extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *groundY);
 #ifdef __MWERKS__
 extern void Item_BendVelocityByGroundProbe(void *vel, Vec pos, float yaw, float speed, float pitch);
 #else
@@ -62,11 +55,11 @@ static inline void Item_BendVelocityByGroundProbe_ByValue(void *vel, Vec pos, fl
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
 #endif
 #ifdef __MWERKS__
-extern void Item_BounceOffWall(ItemObject *self, Vec n, int se, int flag, float k1, float k2);
+extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec n, int se, int flag);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(ItemObject *, Vec *, int, int, float, float);
-static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(self, &n, se, flag, k1, k2); }
+extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
+static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
@@ -80,7 +73,7 @@ static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *targ
 #endif
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 #ifdef __MWERKS__
 extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float a, float b);
 #else
@@ -214,7 +207,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
                 self->sprite.animated = 1;
                 w->launch = 0;
                 w->applyTransform = 1;
-                Item_InitLaunchFromKart(self, 0, lbl_806D5DAC, lbl_806D5D90);
+                Item_InitLaunchFromKart(lbl_806D5DAC, lbl_806D5D90, self, 0);
                 self->step++;
                 self->subStep = 0;
                 break;
@@ -363,9 +356,9 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
         }
         if (self->subStep != 3 && Item_CheckWallCollision(self, &n, 0)) {
             if (self->kind != 0x34) {
-                Item_BounceOffWall(self, n, 0, 2, lbl_806D5DC8, lbl_806D5D90);
+                Item_BounceOffWall(lbl_806D5DC8, lbl_806D5D90, self, n, 0, 2);
             } else {
-                Item_BounceOffWall(self, n, 0, 3, lbl_806D5DC8, lbl_806D5D90);
+                Item_BounceOffWall(lbl_806D5DC8, lbl_806D5D90, self, n, 0, 3);
             }
             BananaTriple_SetIdleAnim(self);
             if (self->subStep == 1) {
@@ -373,7 +366,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             }
         }
         if (self->subStep == 0 || self->subStep == 1) {
-            result = Item_AdvanceProjectileSimple(self, &w->u18.groundY, lbl_806D5DCC, lbl_806D5DCC);
+            result = Item_AdvanceProjectileSimple(lbl_806D5DCC, lbl_806D5DCC, self, &w->u18.groundY);
             if (self->kind == 0x35 || self->kind == 0x36) {
                 self->rotation.x = BuildOrientationFromYaw(lbl_806D5DD0 + Vec3_ToPitch(&self->velocity));
             } else {

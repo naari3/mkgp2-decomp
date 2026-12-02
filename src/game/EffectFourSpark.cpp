@@ -34,8 +34,8 @@ extern void VfxSlot_SetPositionFromVec(void *, FourSparkVec *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, FourSparkVec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetRotationZ(void *,float);
-void VfxSlot_SetScaleUniform(void *,float);
+void VfxSlot_SetRotationZ(float, void *);
+void VfxSlot_SetScaleUniform(float, void *);
 void Effect_FourSpark_Res65_68_Update(FourSparkEffect *effect) {
     int i;
     FourSparkGroup *group=&effect->group;
@@ -80,8 +80,8 @@ void Effect_FourSpark_Res65_68_Update(FourSparkEffect *effect) {
                     group->children[i]->rotation=3.141592f*t;
                     group->children[i]->scale=t*effect->scale;
                     VfxSlot_SetPositionFromVec(group->children[i]->slot,group->children[i]->position);
-                    VfxSlot_SetRotationZ(group->children[i]->slot,group->children[i]->rotation);
-                    VfxSlot_SetScaleUniform(group->children[i]->slot,group->children[i]->scale);
+                    VfxSlot_SetRotationZ(group->children[i]->rotation, group->children[i]->slot);
+                    VfxSlot_SetScaleUniform(group->children[i]->scale, group->children[i]->slot);
                     group->children[i]->visible=effect->visible;
                 } else group->children[i]->visible=0;
                 break;
@@ -96,8 +96,8 @@ void Effect_FourSpark_Res65_68_Update(FourSparkEffect *effect) {
                     if(t<threshold) group->children[i]->scale *= t/threshold;
                     else group->children[i]->scale *= 1.0f-(t-threshold)/0.7f;
                     VfxSlot_SetPositionFromVec(group->children[i]->slot,group->children[i]->position);
-                    VfxSlot_SetRotationZ(group->children[i]->slot,group->children[i]->rotation);
-                    VfxSlot_SetScaleUniform(group->children[i]->slot,group->children[i]->scale);
+                    VfxSlot_SetRotationZ(group->children[i]->rotation, group->children[i]->slot);
+                    VfxSlot_SetScaleUniform(group->children[i]->scale, group->children[i]->slot);
                     group->children[i]->visible=effect->visible;
                 } else group->children[i]->visible=0;
                 break;
@@ -109,8 +109,8 @@ void Effect_FourSpark_Res65_68_Update(FourSparkEffect *effect) {
                     group->children[i]->rotation=1.570796f*t;
                     group->children[i]->scale=1.5f*effect->scale;
                     VfxSlot_SetPositionFromVec(group->children[i]->slot,group->children[i]->position);
-                    VfxSlot_SetRotationZ(group->children[i]->slot,group->children[i]->rotation);
-                    VfxSlot_SetScaleUniform(group->children[i]->slot,group->children[i]->scale);
+                    VfxSlot_SetRotationZ(group->children[i]->rotation, group->children[i]->slot);
+                    VfxSlot_SetScaleUniform(group->children[i]->scale, group->children[i]->slot);
                     group->children[i]->visible=effect->visible;
                 } else group->children[i]->visible=0;
                 break;
@@ -123,8 +123,8 @@ void Effect_FourSpark_Res65_68_Update(FourSparkEffect *effect) {
                     group->children[i]->scale=(0.6f*(1.0f+2.0f*t))*effect->scale;
                     group->children[i]->alpha=1.0f-0.5f*t;
                     VfxSlot_SetPositionFromVec(group->children[i]->slot,group->children[i]->position);
-                    VfxSlot_SetRotationZ(group->children[i]->slot,group->children[i]->rotation);
-                    VfxSlot_SetScaleUniform(group->children[i]->slot,group->children[i]->scale);
+                    VfxSlot_SetRotationZ(group->children[i]->rotation, group->children[i]->slot);
+                    VfxSlot_SetScaleUniform(group->children[i]->scale, group->children[i]->slot);
                     group->children[i]->visible=effect->visible;
                 } else group->children[i]->visible=0;
                 break;

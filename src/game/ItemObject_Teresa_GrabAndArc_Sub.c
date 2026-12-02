@@ -16,9 +16,9 @@ extern float Vec3_ToYaw(const Vec *v);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int a, float x, float y, float z);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
@@ -38,7 +38,7 @@ extern void fn_801B14B8(void *driver, void *target);
 extern void Item_ComputeYawRelativeApproach(Vec *vel, void *kart, Vec *pos, Vec *prevVel);
 extern void GetSpawnPosition(Vec *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *outNormal, int mode);
-extern int Item_AdvanceProjectileSimple(ItemObject *self, float *anchor, float k1, float k2);
+extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, float *anchor);
 
 
 void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
@@ -73,7 +73,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             self->sprite.alpha = 0.0f;
             self->subStep++;
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(self, 1, -0.5f, -0.26179934f, 0.7f);
+            GabyouItem_BuildLocalTransformFromHandJoint(-0.5f, -0.26179934f, 0.7f, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                 self->sprite.flags |= 2;
             } else {
@@ -84,7 +84,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
                 sub->launch = 0;
                 self->sprite.flags &= ~2;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(self, &sub->anchor, 5.0f, 0.0f);
+                Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
                 self->step++;
                 self->subStep = 0;
                 break;
@@ -200,7 +200,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             self->mode = 7;
             return;
         }
-        if (Item_AdvanceProjectileSimple(self, &sub->u14.groundY, 7.0f, 7.0f) == 0 && self->subStep == 2) {
+        if (Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.groundY) == 0 && self->subStep == 2) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             self->state = 2;

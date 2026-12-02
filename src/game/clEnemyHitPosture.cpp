@@ -28,7 +28,7 @@ double cos(double);
 
 void Vec3_Copy(Vec3f *dst, const Vec3f *src);
 void Vec3_Normalize_SafeXZY(Vec3f *dst, const Vec3f *src);
-void Vec3_Scale(Vec3f *dst, const Vec3f *src, float s);
+void Vec3_Scale(float s, Vec3f *dst, const Vec3f *src);
 
 void *fn_801DB8F0(void);
 void fn_801DB8BC(void);
@@ -813,7 +813,7 @@ void fn_801DF010(SteerMgr *self, int item, char *other) {
         Vec3_Copy(&v, (Vec3f *)(other + 0xb8));
         Vec3f tmp = v;
         Vec3_Normalize_SafeXZY(&v, &tmp);
-        Vec3_Scale(&v, &v, 6.0f);
+        Vec3_Scale(6.0f, &v, &v);
         self->push[0] = -v.x;
         self->push[1] = -v.y;
         self->push[2] = -v.z;
