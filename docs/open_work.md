@@ -886,6 +886,16 @@ Tried without result this round:
     class (mangled names, renames to the current labels), the transitions
     plain PMF assignments, the factory table defined in the unit; the
     autodata split then disappears.
+    The code also reads those constants through the 803FE480 base
+    (CardCallback(table, 0x320) lands inside the Camera group at 803FE794),
+    which is the section-anchor access the compiler uses for its own data:
+    another sign the tables are the unit's PMF constants and local static
+    PMF arrays (the 12-word groups are 4-entry arrays). Plan: (1) members +
+    `step = &clX::State` forms and the arrays as local statics, json
+    renames for the mangled names and the @N constants; (2) the factory
+    table and the two CardTextLine tables defined in the unit, data split
+    removed from splits.txt/configure.py; (3) then try the inline layout
+    above for the extab order.
   - resultscene_nm1 (12-02, n3): fits deferred + -sym on with
     clCSPartsGetTitle::Finish (inline, generated first through the vtable)
     and the CoinPopupDetail functions (fn_8016039C..fn_80161914, its
