@@ -865,6 +865,13 @@ Tried without result this round:
     points to -inline deferred with the main functions written in reverse,
     not to plain -sym on. Also 11 manual extab entries keep the extab_order
     entry regardless. Not landed.
+  - Scene_8014E0C4 (12-02, lane 2): without its text_order entry the
+    deferred build puts the C++ member block 0x80152930..0x801576EC (names
+    bridged by extab_user_renames) after fn_801578C8, every pair swapped
+    (0x80152968 before 0x80152930 and so on), and 0x801577C4..0x8015781C
+    and dtor_801577D4 early; -sym on alone changes nothing. Needs the
+    clCSSceneAttract task classes laid out as classes (vtable-first
+    generation) before the order can come out by itself. Not landed.
   - SpriteHandle (12-02, n3): now -sym on with the list/timer helpers in
     src/game/SpriteHandle_lists.inc (included at four generation slots;
     one file, one section) and the __sinit in SpriteHandle_sinit.inc;
