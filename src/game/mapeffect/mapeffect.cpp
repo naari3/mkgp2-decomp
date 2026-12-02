@@ -6,9 +6,11 @@
  * inline, so the constructors and the virtual methods are emitted as weak
  * copies after the factory, in the order the compiler first needs them; the
  * vtables, typeinfo and RTTI names fall out in the same order.
- * YIState::Update is a member template so it is instantiated last, as in the
- * target. It is the only function that does not match yet: the quad tests
- * get a different float register assignment (TU kept NonMatching for that).
+ * Built with `-sym on` like the original: the inline functions that come
+ * from headers (YIState::Update in YIState.h, the course classes' weak
+ * members) go to their header's .text after this file's, while the exception
+ * table keeps generation order. PartsNode's constructor and Append are
+ * defined here, so they stay in this file's .text.
  * Mangled names are bridged in tools/extab_user_renames.json.
  */
 
@@ -553,6 +555,26 @@ inline clMapEffectWCC::clMapEffectWCC(JObj *root, int arg) {
         parts->Add(4, 2, new P_fn_801967F0());
         parts->Add(0, 0, new clMoveTex(root, mapeffect_rodata_80370E58));
     }
+}
+
+inline PartsNode::PartsNode(int kind, int prio, clMapEffectParts *parts) {
+    this->kind = kind;
+    this->prio = prio;
+    this->parts = parts;
+    done = 0;
+    next = 0;
+}
+
+inline int PartsNode::Append(int kind, int prio, clMapEffectParts *parts) {
+    if (parts) {
+        if (next) {
+            next->Append(kind, prio, parts);
+        } else {
+            next = new PartsNode(kind, prio, parts);
+        }
+        return 1;
+    }
+    return 0;
 }
 
 inline int PartsList::Add(int kind, int prio, clMapEffectParts *parts) {
@@ -1436,29 +1458,6 @@ inline void clMapEffectDKC::Update() {
 }
 
 
-static inline float QuadCross(float edgeX, float posZ, float edgeZ, float posX) {
-    return edgeX * posZ - edgeZ * posX;
-}
-
-static inline unsigned char InQuad(const float *q, const Vec3f *p) {
-    float z0, x3, z3, x2, z2, pz, px, x1, z1, x0;
-    x0 = q[0]; px = p->x; z0 = q[1]; z1 = q[3]; x1 = q[2]; pz = p->z;
-    if ((QuadCross(x1 - x0, pz - z0, z1 - z0, px - x0) <= 0.0f) == 0) {
-        return 0;
-    }
-    z2 = q[5]; x2 = q[4];
-    if ((QuadCross(x2 - x1, pz - z1, z2 - z1, px - x1) <= 0.0f) == 0) {
-        return 0;
-    }
-    z3 = q[7]; x3 = q[6];
-    if ((QuadCross(x3 - x2, pz - z2, z3 - z2, px - x2) <= 0.0f) == 0) {
-        return 0;
-    }
-    if ((QuadCross(x0 - x3, pz - z3, z0 - z3, px - x3) <= 0.0f) == 0) {
-        return 0;
-    }
-    return 1;
-}
 
 
 extern "C" clMapEffect *fn_801752C0(JObj *root, int arg) {
@@ -1503,85 +1502,7 @@ extern "C" clMapEffect *fn_801752C0(JObj *root, int arg) {
 inline void clMapEffectDKC::Draw(int mask) {
 }
 
-extern "C" const float lbl_806D8E90;
 
-template <int N>
-inline void YIState::UpdateT() {
-    Vec3f pos;
 
-    if (!IsRaceStarted()) {
-        if (!a) {
-            SoundMgr_PlaySE(0x3E);
-            a = 1;
-            x04 = 1.0f;
-        }
-    } else if (a == 1) {
-        x04 -= 0.003000000026077032f;
-        fn_8016C1F8(0x3E, x04);
-        if (x04 <= 0.0f) {
-            a = 0;
-            fn_8016C394(0x3E);
-        }
-    }
-    CObj_LoadProjMatrix(GetCourseScene3D(), &pos);
-    if (!g_longRoundFlag) {
-        if (InQuad((const float *)lbl_80370C78, &pos) == 1) {
-            if (++x20 >= 0x78) {
-                x20 = 0;
-            }
-            if (x20 == 0x1A) {
-                SoundMgr_PlaySE(0x3B);
-            }
-        }
-    } else {
-        if (InQuad((const float *)lbl_80370CB8, &pos) == 1) {
-            if (!c) {
-                SoundMgr_PlaySE(0x40);
-                c = 1;
-            } else if (x14 < 1.0f) {
-                x14 += lbl_806D8E90;
-                if (x14 >= 1.0f) {
-                    x14 = 1.0f;
-                }
-                fn_8016C1F8(0x40, x14);
-            }
-        } else if (c == 1) {
-            x14 -= 0.003000000026077032f;
-            fn_8016C1F8(0x40, x14);
-            if (x14 <= 0.0f) {
-                c = 0;
-                fn_8016C394(0x40);
-            }
-        }
-        if (InQuad((const float *)lbl_80370C98, &pos) == 1) {
-            x24++;
-            if (x24 >= 0x168) {
-                fn_8016C394(0x3F);
-                d = 0;
-                x24 = 0;
-            }
-            if (x24 > 0x96) {
-                if (!d) {
-                    SoundMgr_PlaySE(0x3F);
-                    d = 1;
-                    x1c = 1.0f;
-                } else if (x1c < 1.0f) {
-                    x1c += lbl_806D8E90;
-                    if (x1c >= 1.0f) {
-                        x1c = 1.0f;
-                    }
-                    fn_8016C1F8(0x3F, x1c);
-                }
-            }
-        } else if (d == 1) {
-            x1c -= 0.003000000026077032f;
-            fn_8016C1F8(0x3F, x1c);
-            if (x1c <= 0.0f) {
-                d = 0;
-                fn_8016C394(0x3F);
-            }
-        }
-    }
-}
 
 #pragma exceptions reset

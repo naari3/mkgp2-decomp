@@ -10,26 +10,8 @@ struct PartsNode {
     unsigned char done;
     PartsNode *next;
 
-    PartsNode(int kind, int prio, clMapEffectParts *parts) {
-        this->kind = kind;
-        this->prio = prio;
-        this->parts = parts;
-        done = 0;
-        next = 0;
-    }
-
-    int Append(int kind, int prio, clMapEffectParts *parts) {
-        if (parts) {
-            if (next) {
-                next->Append(kind, prio, parts);
-            } else {
-                next = new PartsNode(kind, prio, parts);
-            }
-            return 1;
-        }
-        return 0;
-    }
-
+    PartsNode(int kind, int prio, clMapEffectParts *parts);
+    int Append(int kind, int prio, clMapEffectParts *parts);
     ~PartsNode();
     clMapEffectParts *Find(unsigned int kind);
     void Update();
