@@ -301,7 +301,7 @@ extern "C" {
 #include "game/types/size_t.h"
 extern float BuildOrientationFromYaw(float yaw);
 extern void *CarObject_GetRenderObj(void *car);
-extern void CarObject_ResetPhysics(void *car, int arg);
+extern void CarObject_SetReverse(void *car, int arg);
 extern void CarObject_SetPosition(void *car, void *pos);
 extern void CourseObjectManager_Init();
 extern void DMAChannelManager_Init();
@@ -500,7 +500,7 @@ clCGameWC::clCGameWC() {
     x34 = 0.0f;
     x38 = 0.0f;
     x3C = 0.0f;
-    CarObject_ResetPhysics(car, 1);
+    CarObject_SetReverse(car, 1);
     dirLine = new RCDirLine;
     edges = new RCQuadEdges;
     if (*(void **)&g_weatherSystem == 0) {

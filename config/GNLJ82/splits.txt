@@ -975,7 +975,7 @@ game/ISESlot_Lifecycle.c:
 	extabindex  start:0x80020180 end:0x800201A4
 	.text       start:0x80049D78 end:0x80049F3C
 
-game/CarObject_ResetPhysics.c:
+game/CarObject_SetReverse.c:
 	extab       start:0x800068D0 end:0x800068D8
 	extabindex  start:0x800201A4 end:0x800201B0
 	.text       start:0x80049F3C end:0x80049F60
@@ -7123,7 +7123,7 @@ game/kartmove/DebugOverlay_KartPhysics.c:
 game/autodata/rodata_8037DDC8.c:
 	.rodata     start:0x8037DDC8 end:0x803810A4
 
-game/kartmove/fn_801999D0.c:
+game/kartmove/KartMovement_SetReverse.c:
 	.text       start:0x801999D0 end:0x801999E0
 
 game/kartmove/KartMovement_CalcMaxSpeed.c:
@@ -7199,7 +7199,7 @@ game/kartmove/KartMovement_ApplyYaw.cpp:
 	extabindex  start:0x8002744C end:0x80027458
 	.text       start:0x8019C6B4 end:0x8019CC2C
 
-game/kartmove/fn_8019CC2C.c:
+game/kartmove/KartMovement_SyncPrevMatrices.c:
 	.text       start:0x8019CC2C end:0x8019CD30
 
 game/kartmove/KartMovement_PhysicsStep.cpp:

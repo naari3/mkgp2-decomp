@@ -5,7 +5,7 @@ typedef struct Obj {
     float prev2[4][4];
 } Obj;
 
-void fn_8019CC2C(Obj *o) {
+void KartMovement_SyncPrevMatrices(Obj *o) {
     int i;
     int j;
     for (i = 0; i < 4; i++) {

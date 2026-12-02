@@ -19,7 +19,7 @@ unsigned char IsRaceStarted();
 void *GetPlayerCarBySlot(int);
 
 void fn_801DC774();
-int fn_801E6DDC(void *);
+int AI_GetCollidedObject(void *);
 void fn_80208FA0(void *, int, int);
 }
 #endif

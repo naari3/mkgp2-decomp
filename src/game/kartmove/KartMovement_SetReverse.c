@@ -5,7 +5,7 @@ typedef struct Obj {
     unsigned char b30;
 } Obj;
 
-void fn_801999D0(Obj *o, unsigned char v) {
+void KartMovement_SetReverse(Obj *o, unsigned char v) {
     o->b30 = v;
     o->b21 = o->b30;
 }

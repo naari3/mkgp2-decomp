@@ -249,7 +249,7 @@ extern void KartMovement_SetRotation(void *, float *); /* ForwardToCarMovement_8
 extern float KartMovement_GetWheelDrop(void *movement, int wheel);
 extern unsigned char KartMovement_TryJump(void *mv, float f);
 extern void fn_8019A9BC(void *, float, float, float);
-extern void fn_8019CC2C(void *);
+extern void KartMovement_SyncPrevMatrices(void *);
 extern void fn_801B1410(void *);
 extern void fn_801B1458(void *, void *);
 extern void fn_801B5B60(int);
@@ -3085,7 +3085,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
         if (mode == 1) {
             KartMovement_PhysicsStep(mv, self->spd0, self->spd1, self->spd2, self->gateA8);
         } else {
-            fn_8019CC2C(mv);
+            KartMovement_SyncPrevMatrices(mv);
         }
     }
     fwdSpeed = mtxPrev[4] * self->movement->mtx[4] + mtxPrev[5] * self->movement->mtx[5] + mtxPrev[6] * self->movement->mtx[6];

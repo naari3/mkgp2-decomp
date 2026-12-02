@@ -1840,14 +1840,14 @@ void PhysicsState_SetPosition(clEnemyRunInterface *self, float *pos) {
     p->y = pos[1];
     p->z = pos[2];
 }
-void fn_801EC830(clEnemyRunInterface *self, float v) {
+void PhysicsState_AddYaw(clEnemyRunInterface *self, float v) {
     self->yaw += v;
     self->matrixYaw += v;
 }
-void fn_801EC828(clEnemyRunInterface *self, float v) { self->yaw = v; }
-void fn_801EC820(clEnemyRunInterface *self, float v) { self->matrixYaw = v; }
+void PhysicsState_SetYaw(clEnemyRunInterface *self, float v) { self->yaw = v; }
+void PhysicsState_SetMatrixYaw(clEnemyRunInterface *self, float v) { self->matrixYaw = v; }
 void PhysicsState_SetCollidedObject(clEnemyRunInterface *self, void *obj) { self->collidedObject = obj; }
-void fn_801EC810(clEnemyRunInterface *self, unsigned char v) { self->avoidanceEnabled = v; }
+void PhysicsState_SetAvoidance(clEnemyRunInterface *self, unsigned char v) { self->avoidanceEnabled = v; }
 void fn_801EC7F0(clEnemyRunInterface *self, unsigned char flag) {
     if (flag) {
         self->fieldC4 = 2;
@@ -1855,7 +1855,7 @@ void fn_801EC7F0(clEnemyRunInterface *self, unsigned char flag) {
         self->fieldC4 = 0;
     }
 }
-void fn_801EC7E8(clEnemyRunInterface *self, float v) { self->scale = v; }
+void PhysicsState_SetScale(clEnemyRunInterface *self, float v) { self->scale = v; }
 void fn_801EC7B4(clEnemyRunInterface *self, const float *v) {
     PhysicsCollisionVec *p = &self->collision;
     p->x = p->x + v[0];
@@ -1863,20 +1863,20 @@ void fn_801EC7B4(clEnemyRunInterface *self, const float *v) {
     p->z = p->z + v[2];
 }
 void PhysicsState_SetFlag188(clEnemyRunInterface *self, unsigned char v) { self->warped = v; }
-int fn_801EC784(clEnemyRunInterface *self) {
+int PhysicsState_IsColliding(clEnemyRunInterface *self) {
     int result = 0;
     if (self->fieldA5 != 0 || self->collisionTimer > 0) {
         result = 1;
     }
     return result;
 }
-int fn_801EC77C(clEnemyRunInterface *self) { return (int)self->collidedObject; }
+int PhysicsState_GetCollidedObject(clEnemyRunInterface *self) { return (int)self->collidedObject; }
 int PhysicsState_GetCollisionKartIdx(clEnemyRunInterface *self) { return (int)self->collidedKart; }
 void *PhysicsState_GetPositionPtr(clEnemyRunInterface *self) { return &self->position; }
 float PhysicsState_GetHeading(clEnemyRunInterface *self) { return self->matrixYaw; }
-float fn_801EC75C(clEnemyRunInterface *self) { return self->yaw; }
+float PhysicsState_GetYaw(clEnemyRunInterface *self) { return self->yaw; }
 float fn_801EC754(clEnemyRunInterface *self) { return self->yaw; }
-float fn_801EC74C(clEnemyRunInterface *self) { return self->matrixYaw; }
+float PhysicsState_GetMatrixYaw(clEnemyRunInterface *self) { return self->matrixYaw; }
 void *PhysicsState_GetOrientMatrixPtr(clEnemyRunInterface *self) { return &self->world; }
 float PhysicsState_GetAngularVelocity(clEnemyRunInterface *self) { return self->angularVelocity; }
 float PhysicsState_GetSpeed(clEnemyRunInterface *self) { return self->speed; }

@@ -164,7 +164,7 @@ extern void ItemEffectBus_ApplyItemEventClear(void *, int);
 extern void TornadoEffect_ApplyItemVisual_Compact(void *, int, int);
 extern void TornadoEffect_ApplyItemVisual_Primary(void *, int);
 extern void fn_801EC7F0(void *, int);
-extern void fn_801EC7E8(void *, float);
+extern void PhysicsState_SetScale(void *, float);
 extern void fn_801DEF94(void *);
 void AI_UpdateItemEffects(class clEnemyThink *self);
 }
@@ -253,17 +253,17 @@ static inline void ItemVectorLength(float &value) {
 extern "C" const int KartController_Update_rodata_803BD770[3];
 
 extern "C" {
-extern void fn_801EC820(void *phys, float v);
-extern void fn_801EC828(void *phys, float v);
+extern void PhysicsState_SetMatrixYaw(void *phys, float v);
+extern void PhysicsState_SetYaw(void *phys, float v);
 extern void PhysicsState_SetPosition(void *phys, float *pos);
 extern int fn_801DD1B0(void *self);
-extern void fn_801EC810(void *phys, int v);
+extern void PhysicsState_SetAvoidance(void *phys, int v);
 extern unsigned int fn_801EC6CC(void *ctx);
-extern float fn_801EC74C(void *phys);
+extern float PhysicsState_GetMatrixYaw(void *phys);
 extern float fn_801EC754(void *phys);
-extern double fn_801EC75C(void *ctx);
+extern double PhysicsState_GetYaw(void *ctx);
 extern unsigned int ItemHolder_HasItem(void *holder);
-extern int fn_801EC77C(void *phys);
+extern int PhysicsState_GetCollidedObject(void *phys);
 extern void fn_801EC9AC(void *phys);
 extern void KartItem_DispatchEffectRenderByState(void *item);
 extern void KartDriver_RenderTimed(void *driver, int pass, int arg);
@@ -314,7 +314,7 @@ extern "C" {
 extern void *g_shadowAreaMgr;
 unsigned char fn_801DF358(void *),fn_801DF318(void *),fn_801DEC5C(void *),fn_801DEC3C(void *);
 float fn_801DF310(void *),fn_801DEC44(void *),fn_801DEC54(void *),fn_801DEC4C(void *);
-int fn_801DF398(void *),fn_801DF308(void *),fn_801EC784(void *);
+int fn_801DF398(void *),fn_801DF308(void *),PhysicsState_IsColliding(void *);
 void PhysicsState_SetAccel(void *,int),PhysicsState_SetBrake(void *,int);
 void PhysicsState_SetSpeedImmediate(void *,float,float),PhysicsState_AccelInterpolate(void *,float,float);
 void PhysicsState_SetField90(void *,float),PhysicsState_SetField94(void *,float);
@@ -329,7 +329,7 @@ extern void WarpZone_CalcExitPosition(void *, int, float, float, float, float *,
 static inline void WarpZone_CalcExitPosition_Reordered(void *a0, int a1, float *a2, float *a3, float *a4, float *a5, float a6, float a7, float a8) { WarpZone_CalcExitPosition(a0, a1, a6, a7, a8, a2, a3, a4, a5); }
 #define WarpZone_CalcExitPosition WarpZone_CalcExitPosition_Reordered
 #endif
-void fn_801EC830(void *,float),fn_801ECA14(void *);
+void PhysicsState_AddYaw(void *,float),fn_801ECA14(void *);
 void RenderObj_ToggleLapSegment(void *,int),KartPhysics_UpdateSmoothing(void *);
 void fn_801EC7B4(void *,int),fn_801DF008(void *,int),fn_801DF3B0(void *),fn_801DEC74(void *),fn_801ECB04(void *);
 void ItemEffectBus_SnapshotAndFullReset(void *);
@@ -610,7 +610,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
         float angle;
         WarpZone_CalcExitPosition(warp,zone,&exit.x,&exit.y,&exit.z,&angle,self->position.x,self->position.y,self->position.z);
         PhysicsState_SetPosition(self->run.p,&exit.x);
-        fn_801EC830(self->run.p,angle);
+        PhysicsState_AddYaw(self->run.p,angle);
         fn_801ECA14(self->run.p);
         RenderObj_ToggleLapSegment(self->driver.p,-1);
         PhysicsState_SetFlag188(self->run.p,1);
@@ -619,7 +619,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     physics=self->run.p;
     fn_801EC7B4(physics,fn_801DF308(self->steering.p));
     void *steering=self->steering.p;
-    fn_801DF008(steering,fn_801EC784(self->run.p));
+    fn_801DF008(steering,PhysicsState_IsColliding(self->run.p));
     fn_801DF3B0(self->steering.p);
     fn_801DEC74(self->aux.p);
     if(fn_801DEC3C(self->aux.p)) fn_801ECB04(self->run.p);
@@ -716,7 +716,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
 
 /* 0x801E6E4C .. 0x801E6B0C: accessors */
 extern "C" {
-void fn_801E6E4C(clEnemyThink *self, int arg) {
+void AI_Render(clEnemyThink *self, int arg) {
     if (self->path != 0) {
         KartItem_DispatchEffectRenderByState(self->tornado.p);
         KartDriver_RenderTimed(self->driver.p, 1, arg);
@@ -735,7 +735,7 @@ void fn_801E6E20(clEnemyThink *self) {
     }
 }
 
-int fn_801E6E18(clEnemyThink *self) {
+int AI_GetPathId(clEnemyThink *self) {
     return self->pathId;
 }
 
@@ -743,10 +743,10 @@ int KartController_GetRenderObj(clEnemyThink *self) {
     return (int)self->driver.p;
 }
 
-int fn_801E6DDC(clEnemyThink *self) {
+int AI_GetCollidedObject(clEnemyThink *self) {
     void *phys = self->run.p;
     if (phys != 0) {
-        return fn_801EC77C(phys);
+        return PhysicsState_GetCollidedObject(phys);
     }
     return 0;
 }
@@ -768,14 +768,14 @@ unsigned int AI_HasItem(clEnemyThink *self) {
     return 0;
 }
 
-void *fn_801E6D64(clEnemyThink *self) {
+void *AI_GetPosition(clEnemyThink *self) {
     return &self->position;
 }
 
 double AI_GetYaw(clEnemyThink *self) {
     void *ctx = self->run.p;
     if (ctx) {
-        return fn_801EC75C(ctx);
+        return PhysicsState_GetYaw(ctx);
     }
     return lbl_806DA388;
 }
@@ -788,10 +788,10 @@ float fn_801E6CFC(clEnemyThink *self) {
     return lbl_806DA388;
 }
 
-float fn_801E6CC8(clEnemyThink *self) {
+float AI_GetMatrixYaw(clEnemyThink *self) {
     void *phys = self->run.p;
     if (phys != 0) {
-        return fn_801EC74C(phys);
+        return PhysicsState_GetMatrixYaw(phys);
     }
     return lbl_806DA388;
 }
@@ -801,10 +801,10 @@ unsigned int AI_GetLapDifference(const clEnemyThink *self) {
     return ctx ? fn_801EC6CC(ctx) : (unsigned int)-1;
 }
 
-void fn_801E6C68(clEnemyThink *self, int v) {
+void AI_SetAvoidance(clEnemyThink *self, int v) {
     void *phys = self->run.p;
     if (phys != 0) {
-        fn_801EC810(phys, v);
+        PhysicsState_SetAvoidance(phys, v);
     }
 }
 
@@ -817,7 +817,7 @@ void fn_801E6C54(clEnemyThink *self, unsigned char v) {
     self->flag94 = v;
 }
 
-void fn_801E6C10(clEnemyThink *self, int enable) {
+void AI_SetItemRestore(clEnemyThink *self, int enable) {
     self->restoreItem = enable;
     if (enable != 0) {
         self->restoreTimer = 120;
@@ -833,7 +833,7 @@ void AI_UseItem(clEnemyThink *self, void *item) {
     }
 }
 
-void fn_801E6B64(clEnemyThink *self, float *pos) {
+void AI_SetPosition(clEnemyThink *self, float *pos) {
     void *phys;
     self->position.x = pos[0];
     self->position.y = pos[1];
@@ -844,17 +844,17 @@ void fn_801E6B64(clEnemyThink *self, float *pos) {
     }
 }
 
-void fn_801E6B38(clEnemyThink *self, float v) {
+void AI_SetYaw(clEnemyThink *self, float v) {
     void *phys = self->run.p;
     if (phys != 0) {
-        fn_801EC828(phys, v);
+        PhysicsState_SetYaw(phys, v);
     }
 }
 
-void fn_801E6B0C(clEnemyThink *self, float v) {
+void AI_SetMatrixYaw(clEnemyThink *self, float v) {
     void *phys = self->run.p;
     if (phys != 0) {
-        fn_801EC820(phys, v);
+        PhysicsState_SetMatrixYaw(phys, v);
     }
 }
 
@@ -1179,7 +1179,7 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
             self->fa4 = lbl_806DA390;
             self->category = -1;
         }
-        fn_801EC7E8(self->run.p, self->fa4);
+        PhysicsState_SetScale(self->run.p, self->fa4);
     }
     if (self->timer26 > 0) {
         --self->timer26;
