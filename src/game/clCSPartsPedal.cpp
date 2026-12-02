@@ -9,13 +9,12 @@
  * order of the key functions (each class's destructor); Pedal's is defined
  * last, so its table is in front.
  *
- * FAKEMATCH: in the original the base's members and the two derived
- * destructors at the end of the code look like inline functions generated
- * last (their exception-table entries are in generation order, see
- * tools/extab_order.json), and clCSSceneTest.cpp needs clCSPartsInerface
- * to be keyless (all members in the class body). Written that way here the
- * compiler puts Start/M2/Draw in front of the code, so this file defines
- * them out of line at the top instead.
+ * Built with -sym on like the original. The classes live in
+ * game/types/clCSPartsPedal.h with clCSPartsInerface keyless (all members in
+ * the class body, as clCSSceneTest.cpp needs) and the Handle/PageChange
+ * destructors inline; those are generated into the header's own .text
+ * section, after this file's functions, while their exception-table entries
+ * stay in generation order.
  */
 #include "game/types/size_t.h"
 
@@ -41,84 +40,7 @@ static inline void fn_8016918C_Reordered(void *obj, int id, int flag, float x, f
 void *operator new(size_t size);
 void operator delete(void *p);
 
-class clCSPartsInerface {
-public:
-    void *obj;
-    unsigned char finished;
-    float x, y;
-    float alpha;
-    clCSPartsInerface() {
-        obj = 0;
-        finished = 0;
-        x = 0.0f;
-        y = 0.0f;
-        alpha = 1.0f;
-    }
-    virtual ~clCSPartsInerface();
-    virtual void Start();
-    virtual void M2();
-    virtual void Update();
-    virtual void Animate();
-    virtual void Draw();
-protected:
-    void DrawSprite(int id, float a) {
-        fn_80169468(obj, id, 0, x, y, 1.0f, 1.0f, 1.0f, a);
-    }
-};
-
-class clCSPartsPedal : public clCSPartsInerface {
-public:
-    clCSPartsPedal();
-    virtual ~clCSPartsPedal();
-    virtual void Update();
-    virtual void Animate();
-private:
-    unsigned int flags;
-    float timer;
-    char pad20[0x44 - 0x20];
-};
-
-class clCSPartsHandle : public clCSPartsInerface {
-public:
-    clCSPartsHandle(int mode);
-    virtual ~clCSPartsHandle();
-    virtual void Update();
-    virtual void Animate();
-private:
-    unsigned int flags;
-    float timer;
-    char pad20[0x84 - 0x20];
-};
-
-class clCSPartsPageChange : public clCSPartsInerface {
-public:
-    clCSPartsPageChange();
-    virtual ~clCSPartsPageChange();
-    virtual void Update();
-    virtual void Animate();
-private:
-    unsigned int flags;
-    float timer;
-    char pad20[0x48 - 0x20];
-};
-
-clCSPartsPageChange::~clCSPartsPageChange() {}
-
-clCSPartsHandle::~clCSPartsHandle() {}
-
-void clCSPartsInerface::Animate() {}
-
-void clCSPartsInerface::Update() {}
-
-#pragma auto_inline on
-clCSPartsInerface::~clCSPartsInerface() {}
-#pragma auto_inline reset
-
-void clCSPartsInerface::Draw() {}
-
-void clCSPartsInerface::M2() {}
-
-void clCSPartsInerface::Start() {}
+#include "game/types/clCSPartsPedal.h"
 
 clCSPartsPageChange::clCSPartsPageChange() {
     flags = 2;
