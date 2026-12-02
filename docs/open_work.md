@@ -810,6 +810,11 @@ Tried without result this round:
     included last) with -sym on gives the extab order and puts its .text
     after the file's, but the @8@ destructor thunk stays in the main
     section, before Destroy (target: after it).
+  - PreviewModel (12-02): ~clCSModelInterface must stay inline in the
+    class (out of line, KartPreview loses 8 bytes: its derived dtor inlines
+    the empty base). With Draw in a header included first it is flushed
+    after ~PreviewList; with -inline deferred and every definition reversed
+    it comes after the clCSModel ctor. The target generates it first.
   - clEzTop: swapping ~clEzTopForText and the clEzTopInterface ctor gives
     the target .text; the target generates ~clEzTopInterface right after
     Destroy (ours after the clEzTop ctor, whose cleanup names it) and the

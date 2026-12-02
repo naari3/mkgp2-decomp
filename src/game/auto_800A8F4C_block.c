@@ -134,19 +134,6 @@ int Field4NotMinusOne(WarpAutoRun *self);
 void *dtor_800A9CC8(void *self, short flag);
 void *dtor_800A9D2C(void *self, short flag);
 
-/* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-/* dtor_800A9CC8, WarpZone_CalcExitPosition, WarpDashMgr_Cleanup WarpDashMgr_GetOrCreate and WarpZone_CheckEntry promoted; CW auto-emits their extab/extabindex. */
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned char extab_dtor_800A9D2C[8] = {
-    0x10, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_dtor_800A9D2C = {
-    (void *)&dtor_800A9D2C, 0x00000058, (void *)extab_dtor_800A9D2C
-};
-
 /* --- asm function bodies (.text order = fn address order) --- */
 C_REGION_END
 #pragma cplusplus on
@@ -191,6 +178,11 @@ static inline bool WarpZone_Contains(const WarpZone &zone, const WarpVec &p) {
     return true;
 }
 
+#pragma cplusplus off
+C_REGION_BEGIN
+#include "game/WarpDtors.h"
+C_REGION_END
+#pragma cplusplus on
 extern "C" int WarpZone_FindContainingOBB(WarpDashMgr *mgr, float x, float y, float z) {
     if (!mgr->enabled) {
         return -1;
@@ -516,31 +508,3 @@ WarpZoneObj::WarpZoneObj(WarpNode *n) : node(n) {
     dir.z = node->exitAim.z - node->exitPos.z;
     WarpZone_Normalize(&dir);
 }
-#pragma cplusplus off
-C_REGION_BEGIN
-
-void *dtor_800A9CC8(void *self, short flag) {
-    if (self != 0) {
-        __destroy_arr((char *)self + 4, &dtor_80036E40, 0xc, 0x4);
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-
-#pragma exceptions off
-void *dtor_800A9D2C(void *self, short flag) {
-    if (self) {
-        if (self) {
-            dtor_800AA69C(self, 0);
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-#pragma exceptions reset
-C_REGION_END
-

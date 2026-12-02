@@ -122,7 +122,6 @@
   "src/game/HudFlow.cpp": ["fn_802488C4", "fn_802483B4", "fn_8024858C", "fn_80248778", "fn_802487E0"],
   "src/game/HudResultFlow.cpp": ["fn_80248CAC", "fn_80248904", "fn_80248A08", "fn_80248BA8", "fn_80248C10"],
   "src/game/HudAlternate.cpp": ["fn_80249014", "fn_80248CEC", "fn_80248DE8", "fn_80248F48", "fn_80248FB0"],
-  "src/game/auto_800A8F4C_block.c#warpvec": ["dtor_800A9CC8", "dtor_800A9D2C", "WarpZone_FindContainingOBB", "WarpZone_CalcExitPosition", "WarpZone_FindContaining", "WarpDashMgr_Cleanup", "WarpDashMgr_GetOrCreate", "Free_IfOwnedShort", "DashZone_ProcessAutoRun", "WarpAutoRun_GetParam", "WarpZone_CheckEntry", "WarpZone_CalcEdgeVectors", "__dt__7WarpVecFv"],
   "src/game/TransitionEffect.cpp": [
     "TransitionEffect_Dtor",
     "dtor_80080330",
