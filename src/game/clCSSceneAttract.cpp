@@ -207,11 +207,6 @@ struct LNode;
 
 
 
-struct StateObj {
-    void *vt;
-    int state;
-    int state8;
-};
 
 
 extern "C" {
@@ -2851,8 +2846,7 @@ inline void clCSPartsExplain::Draw() {
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline unsigned char clCSPartsExplain::IsDone() {
-    StateObj *o = (StateObj *)this;
-    return o->state == 9;
+    return state == 9;
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
@@ -3211,8 +3205,7 @@ inline void clCSPartsSales::Draw() {
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline unsigned char clCSPartsSales::IsDone() {
-    StateObj *o = (StateObj *)this;
-    return o->state8 == 9;
+    return state == 9;
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
@@ -5009,8 +5002,7 @@ clCSPartsNamcam2::~clCSPartsNamcam2() {
 #pragma use_lmw_stmw off
 #pragma auto_inline on
 unsigned char clCSPartsNamcam2::IsDone() {
-    StateObj *o = (StateObj *)this;
-    return o->state == 9;
+    return state == 9;
 }
 #pragma use_lmw_stmw off
 #pragma auto_inline on
