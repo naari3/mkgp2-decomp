@@ -521,6 +521,12 @@ Tried without result this round:
   [6][12][2] shape: `lbl_80377C20[schedule]` in every spelling (cast index,
   `*(t + s)`, a row pointer) is 10 lines, the section base and the row
   offset swap registers (`add r6,r3,r4`).
+- RankLog TitleCheck_BattleWinsMilestone non-const Int4 copy: the natural
+  `int tbl[4] = {20, 15, 10, 5};` gives the function at 0 lines, but its
+  anonymous initializer (@260) lands after RankLog_UpdatePerFrame's table
+  instead of at 0x80326ACC. The tables around it in RankLog_rodata.inc are
+  probably function-local in the original too (emitted in function order);
+  moving them all into their functions is the way to try this.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
