@@ -4317,46 +4317,6 @@ unsigned char Sci2Card_IsStatus2Five(void *);
 unsigned char Sci2Card_IsStatus2A(void *);
 unsigned char Sci2Card_IsStatus3Five(void *);
 }
-struct RepairWords3 {
-unsigned int w[3];
-};
-struct RepairWords16 {
-unsigned int w[16];
-};
-
-#pragma options align=packed
-
-struct RepairPackedWords {
-unsigned int w[6];
-};
-
-#pragma options align=reset
-
-struct RepairPlayerData {
-RepairWords3 head;
-unsigned char byte00C, byte00D;
-unsigned short half00E, half010;
-unsigned int word014;
-unsigned char byte018, byte019, byte01A;
-unsigned int word01C, word020, word024;
-RepairWords16 words028;
-RepairWords16 words068;
-unsigned char bytes0A8[0x79];
-unsigned char bytes121[0x69];
-RepairWords3 words18C;
-unsigned char byte198, byte199, byte19A, byte19B, byte19C;
-unsigned char byte19D, byte19E, byte19F, byte1A0;
-unsigned int word1A4;
-unsigned char byte1A8;
-unsigned int word1AC;
-unsigned char byte1B0, byte1B1;
-unsigned int word1B4;
-unsigned char byte1B8, byte1B9;
-RepairPackedWords words1BA;
-unsigned int word1D4;
-unsigned char byte1D8, byte1D9, byte1DA;
-};
-typedef char CheckRepairPlayerSize[sizeof(RepairPlayerData) == 0x1DC ? 1 : -1];
 struct RepairBackup {
 unsigned char pad000[0x64];
 unsigned char captured;
@@ -4367,12 +4327,12 @@ int day;
 int month;
 int year;
 unsigned char pad080[0x10];
-RepairPlayerData player;
+PlayerData player;
 };
 extern "C"{
 
 
-extern RepairPlayerData g_playerData_p16;
+extern PlayerData g_playerData;
 extern char lbl_806D2DBC[8];
 }
 static inline RepairBackup *Repair_GetBackup(TestPage *self)
@@ -4405,7 +4365,7 @@ self->blink = 0;
 self->tick = CardRW_DataRepair_Page_data_803FDD38[self->step].tick;
 self->error = 1;
 self->failed = 0;
-g_playerData_p16 = Repair_GetBackup(self)->player;
+g_playerData = Repair_GetBackup(self)->player;
 self->error = Reprint_CheckError();
 if (self->error != 1) {
 self->failed = 1;
