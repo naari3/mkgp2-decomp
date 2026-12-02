@@ -69,19 +69,9 @@ static VsVec s_vsProj;
 static VsVec s_vsScissor;
 
 /* ==== BtMode_Init ==== */
-#define DebugPrintf DebugPrintf_p3
-#define ItemUse_ResetAllKartUseSlots ItemUse_ResetAllKartUseSlots_p3
 #define ProcessSystemTick ProcessSystemTick_p3
-#define RaceScene_ClearPlayerSlotPointers RaceScene_ClearPlayerSlotPointers_p3
-#define RaceSlot_ResetAll RaceSlot_ResetAll_p3
-#define SetSyncTarget SetSyncTarget_p3
-#define VoiceSystem_Init VoiceSystem_Init_p3
-#define g_finalLapCoinJumpEnabled g_finalLapCoinJumpEnabled_p3
 #define g_gameMode g_gameMode_p3
-#define g_spawnedKartCount g_spawnedKartCount_p3
-#define BtMode_Init_data_806CF14C lbl_806CF14C_p3
 #define lbl_806D1050 lbl_806D1050_p3
-#define BtMode_Init_bss_806D130C lbl_806D130C_p3
 extern "C" {
 void DebugPrintf(const char *fmt, ...);
 void ItemUse_ResetAllKartUseSlots();
@@ -118,89 +108,21 @@ clGameBattle::clGameBattle()
     BtMode_Init_data_806CF14C = -1;
     BtMode_Init_bss_806D130C = 0;
 }
-#undef DebugPrintf
-#undef ItemUse_ResetAllKartUseSlots
 #undef ProcessSystemTick
-#undef RaceScene_ClearPlayerSlotPointers
-#undef RaceSlot_ResetAll
-#undef SetSyncTarget
-#undef VoiceSystem_Init
-#undef g_finalLapCoinJumpEnabled
 #undef g_gameMode
-#undef g_spawnedKartCount
-#undef BtMode_Init_data_806CF14C
 #undef lbl_806D1050
-#undef BtMode_Init_bss_806D130C
 
 /* ==== VSMode_Init ==== */
-#define AI_GetItemList AI_GetItemList_p2
-#define AI_SystemInit AI_SystemInit_p2
-#define Alloc Alloc_p2
-#define CObj_UpdatePerspParam CObj_UpdatePerspParam_p2
-#define Camera_Create Camera_Create_p2
 #define CarObject_GetRenderObj CarObject_GetRenderObj_p2
 #define CarObject_GetTransformMatrix CarObject_GetTransformMatrix_p2
-#define CarObject_Init CarObject_Init_p2
-#define CoinSystem_Init CoinSystem_Init_p2
-#define CommBroadcast_SetKartRankNibble CommBroadcast_SetKartRankNibble_p2
-#define CourseBgm_Load CourseBgm_Load_p2
-#define CourseData_GetDefaultPathKey_Safe CourseData_GetDefaultPathKey_Safe_p2
-#define CourseData_GetOrCreate CourseData_GetOrCreate_p2
-#define CourseObjectManager_Init CourseObjectManager_Init_p2
-#define DMAChannelManager_Init DMAChannelManager_Init_p2
-#define DebugPrintf DebugPrintf_p2
-#define FinalLapBanner_Init FinalLapBanner_Init_p2
-#define GetCourseBgmEntry GetCourseBgmEntry_p2
-#define GetCourseDataPtr GetCourseDataPtr_p2
-#define GetCourseStartYaw GetCourseStartYaw_p2
-#define GetEnemyParam GetEnemyParam_p2
-#define GetKartModelNameEntry GetKartModelNameEntry_p2
-#define GetKartSlotCharId GetKartSlotCharId_p2
-#define GetRaceContextPtr GetRaceContextPtr_p2
-#define GetStartPosition GetStartPosition_p2
-#define HSD_LObjLoadDesc HSD_LObjLoadDesc_p2
 #define HSD_RandSeedPtr HSD_RandSeedPtr_p2
-#define HUD_Init HUD_Init_p2
-#define HUD_RegisterOverlay HUD_RegisterOverlay_p2
-#define HUD_SetTotalLaps HUD_SetTotalLaps_p2
-#define HitMessageOverlay_Init HitMessageOverlay_Init_p2
-#define InputManager_Init InputManager_Init_p2
-#define IsTimerModeEnabled IsTimerModeEnabled_p2
-#define ItemObjectManager_Init ItemObjectManager_Init_p2
-#define ItemSelect_AddSlotItem ItemSelect_AddSlotItem_p2
-#define ItemSelect_GetSlotItemId ItemSelect_GetSlotItemId_p2
-#define ItemSelect_Init ItemSelect_Init_p2
-#define Jyugemu_Flag_Ctor Jyugemu_Flag_Ctor_p2
-#define Jyugemu_ReverseFlag_Ctor Jyugemu_ReverseFlag_Ctor_p2
-#define KartItem_SetField358 KartItem_SetField358_p2
-#define KartItem_SetShortArray34a KartItem_SetShortArray34a_p2
-#define LakituStart_Init LakituStart_Init_p2
 #define LakituStart_SetCountdownHoldFrames LakituStart_SetCountdownHoldFrames_p2
-#define MemoryManager_TimedFree MemoryManager_TimedFree_p2
 #define OSGetTime OSGetTime_p2
-#define PathManager_Init PathManager_Init_p2
-#define PathManager_RegisterCarObject PathManager_RegisterCarObject_p2
-#define PreloadEffectResources PreloadEffectResources_p2
-#define PreloadItemResources PreloadItemResources_p2
-#define PreloadResource PreloadResource_p2
 #define ProcessSystemTick ProcessSystemTick_p2
-#define RaceScene_GetPerspFovyForCup RaceScene_GetPerspFovyForCup_p2
-#define RaceSlot_InitSlot RaceSlot_InitSlot_p2
-#define RankingTable_Init RankingTable_Init_p2
-#define Scene3D_GetCameraPos Scene3D_GetCameraPos_p2
-#define Scene3D_Init Scene3D_Init_p2
-#define Scene3D_SetupProjection Scene3D_SetupProjection_p2
 #define SetActiveCamera SetActiveCamera_p2
 #define SetCourseScene3D SetCourseScene3D_p2
 #define SetPlayerCarObject SetPlayerCarObject_p2
 #define SetResourceLoadingFlag SetResourceLoadingFlag_p2
-#define SoundChannels_ClearAll SoundChannels_ClearAll_p2
-#define SoundDriver_GetOrCreate SoundDriver_GetOrCreate_p2
-#define SyncSlot_GetHostSend SyncSlot_GetHostSend_p2
-#define SyncSlot_GetRecv SyncSlot_GetRecv_p2
-#define Tachometer_Init Tachometer_Init_p2
-#define TitleTracker_OnRaceStart_Stub TitleTracker_OnRaceStart_Stub_p2
-#define TransitionEffect_GetOrCreate TransitionEffect_GetOrCreate_p2
 #define VSAI VSAI_p2
 #define VSCamera VSCamera_p2
 #define VSCar VSCar_p2
@@ -212,85 +134,19 @@ clGameBattle::clGameBattle()
 #define VSInput VSInput_p2
 #define VSItems VSItems_p2
 #define VSLakitu VSLakitu_p2
-#define VSOwner VSOwner_p2
 #define VSPath VSPath_p2
-#define VSPeer VSPeer_p2
-#define VSRaceRow VSRaceRow_p2
 #define VSReverse VSReverse_p2
 #define VSScene VSScene_p2
 #define VSWeather VSWeather_p2
-#define VS_MODE VS_MODE_p2
-#define VoiceSystem_BindKartCarObject VoiceSystem_BindKartCarObject_p2
-#define VoiceSystem_SetCheckpointsForTotalLaps VoiceSystem_SetCheckpointsForTotalLaps_p2
-#define WeatherSystem_Init WeatherSystem_Init_p2
-#define clEnemyParam_FillItemListIds clEnemyParam_FillItemListIds_p2
-#define fn_802090A8 fn_802090A8_p2
-#define fn_8020B234 fn_8020B234_p2
-#define fn_8023DBEC fn_8023DBEC_p2
-#define fn_80253EB8 fn_80253EB8_p2
-#define g_bestLapTime g_bestLapTime_p2
 #define g_carObjects g_carObjects_p2
-#define g_ccClass g_ccClass_p2
-#define g_cupId g_cupId_p2
-#define g_currentLap g_currentLap_p2
-#define g_currentLapTime g_currentLapTime_p2
-#define g_finalLapBannerShown g_finalLapBannerShown_p2
-#define g_finalRacePosition g_finalRacePosition_p2
-#define g_gameMode g_gameMode_p2
-#define g_humanPlayerCount g_humanPlayerCount_p2
-#define g_isCommHost g_isCommHost_p2
 #define g_itemSelects g_itemSelects_p2
-#define g_kartStartSlot g_kartStartSlot_p2
-#define g_lakituStartAnimDone g_lakituStartAnimDone_p2
-#define g_lapBonusTimeDelta g_lapBonusTimeDelta_p2
-#define g_lapChangePending g_lapChangePending_p2
-#define g_localPcbRole g_localPcbRole_p2
-#define g_longRoundFlag g_longRoundFlag_p2
-#define g_namCamFlag g_namCamFlag_p2
-#define g_objCollChecker g_objCollChecker_p2
 #define g_playerRenderObj g_playerRenderObj_p2
 #define g_raceCamera g_raceCamera_p2
-#define g_raceEnded g_raceEnded_p2
-#define g_raceFrameCounterLo2digits g_raceFrameCounterLo2digits_p2
-#define g_raceHud g_raceHud_p2
-#define g_raceRankingPathObject g_raceRankingPathObject_p2
-#define g_raceResultCode g_raceResultCode_p2
-#define g_raceTimeRemaining g_raceTimeRemaining_p2
-#define g_reverseRoundFlag g_reverseRoundFlag_p2
-#define g_roundIndex g_roundIndex_p2
-#define g_sceneTransitionTimer g_sceneTransitionTimer_p2
-#define g_totalLaps g_totalLaps_p2
-#define g_totalRaceTime g_totalRaceTime_p2
 #define g_weatherSystem g_weatherSystem_p2
-#define jumptable_8040E748 jumptable_8040E748_p2
-#define lbl_80598A60 lbl_80598A60_p2
-#define PCBCheckRecv_bss_805A6154 lbl_805A6154_p2
-#define RaceScene_PlayerSlots_bss_805D2B00 lbl_805D2B00_p2
-#define lbl_806CF110 lbl_806CF110_p2
-#define lbl_806CF140 lbl_806CF140_p2
-#define VSMode_Init_data_806CF144 lbl_806CF144_p2
-#define VSMode_FrameUpdate_data_806CF148 lbl_806CF148_p2
-#define lbl_806D1050 lbl_806D1050_p2
-#define lbl_806D10A0 lbl_806D10A0_p2
-#define lbl_806D1264 lbl_806D1264_p2
-#define lbl_806D129C lbl_806D129C_p2
-#define lbl_806D12E8 lbl_806D12E8_p2
-#define VSMode_FrameUpdate_bss_806D12EC lbl_806D12EC_p2
 #define VSMode_FrameUpdate_bss_806D12F0 lbl_806D12F0_p2
 #define VSMode_FrameUpdate_bss_806D12F4 lbl_806D12F4_p2
 #define VSMode_FrameUpdate_bss_806D12F8 lbl_806D12F8_p2
-#define VSMode_FrameUpdate_bss_806D12FC lbl_806D12FC_p2
-#define VSMode_FrameUpdate_bss_806D1300 lbl_806D1300_p2
-#define VSMode_Init_bss_806D1304 lbl_806D1304_p2
-#define VSMode_Init_bss_806D1308 lbl_806D1308_p2
-#define VSMode_FrameUpdate_bss_806D1318 lbl_806D1318_p2
-#define VSMode_FrameUpdate_bss_806D1319 lbl_806D1319_p2
 #define VSMode_FrameUpdate_bss_806D131C lbl_806D131C_p2
-#define lbl_806D47A4 lbl_806D47A4_p2
-#define lbl_806D47A8 lbl_806D47A8_p2
-#define lbl_806D47AC lbl_806D47AC_p2
-#define lbl_806D47C0 lbl_806D47C0_p2
-#define lbl_806D47D0 lbl_806D47D0_p2
 /* VSMode_Init in C++. Layouts describe only the bytes this caller touches. */
 void* operator new(size_t);
 void operator delete(void*);
@@ -708,74 +564,16 @@ void VSMode_Init(void* self_)
 }
 #pragma use_lmw_stmw reset
 }
-#undef AI_GetItemList
-#undef AI_SystemInit
-#undef Alloc
-#undef CObj_UpdatePerspParam
-#undef Camera_Create
 #undef CarObject_GetRenderObj
 #undef CarObject_GetTransformMatrix
-#undef CarObject_Init
-#undef CoinSystem_Init
-#undef CommBroadcast_SetKartRankNibble
-#undef CourseBgm_Load
-#undef CourseData_GetDefaultPathKey_Safe
-#undef CourseData_GetOrCreate
-#undef CourseObjectManager_Init
-#undef DMAChannelManager_Init
-#undef DebugPrintf
-#undef FinalLapBanner_Init
-#undef GetCourseBgmEntry
-#undef GetCourseDataPtr
-#undef GetCourseStartYaw
-#undef GetEnemyParam
-#undef GetKartModelNameEntry
-#undef GetKartSlotCharId
-#undef GetRaceContextPtr
-#undef GetStartPosition
-#undef HSD_LObjLoadDesc
 #undef HSD_RandSeedPtr
-#undef HUD_Init
-#undef HUD_RegisterOverlay
-#undef HUD_SetTotalLaps
-#undef HitMessageOverlay_Init
-#undef InputManager_Init
-#undef IsTimerModeEnabled
-#undef ItemObjectManager_Init
-#undef ItemSelect_AddSlotItem
-#undef ItemSelect_GetSlotItemId
-#undef ItemSelect_Init
-#undef Jyugemu_Flag_Ctor
-#undef Jyugemu_ReverseFlag_Ctor
-#undef KartItem_SetField358
-#undef KartItem_SetShortArray34a
-#undef LakituStart_Init
 #undef LakituStart_SetCountdownHoldFrames
-#undef MemoryManager_TimedFree
 #undef OSGetTime
-#undef PathManager_Init
-#undef PathManager_RegisterCarObject
-#undef PreloadEffectResources
-#undef PreloadItemResources
-#undef PreloadResource
 #undef ProcessSystemTick
-#undef RaceScene_GetPerspFovyForCup
-#undef RaceSlot_InitSlot
-#undef RankingTable_Init
-#undef Scene3D_GetCameraPos
-#undef Scene3D_Init
-#undef Scene3D_SetupProjection
 #undef SetActiveCamera
 #undef SetCourseScene3D
 #undef SetPlayerCarObject
 #undef SetResourceLoadingFlag
-#undef SoundChannels_ClearAll
-#undef SoundDriver_GetOrCreate
-#undef SyncSlot_GetHostSend
-#undef SyncSlot_GetRecv
-#undef Tachometer_Init
-#undef TitleTracker_OnRaceStart_Stub
-#undef TransitionEffect_GetOrCreate
 #undef VSAI
 #undef VSCamera
 #undef VSCar
@@ -787,120 +585,23 @@ void VSMode_Init(void* self_)
 #undef VSInput
 #undef VSItems
 #undef VSLakitu
-#undef VSOwner
 #undef VSPath
-#undef VSPeer
-#undef VSRaceRow
 #undef VSReverse
 #undef VSScene
 #undef VSWeather
-#undef VS_MODE
-#undef VoiceSystem_BindKartCarObject
-#undef VoiceSystem_SetCheckpointsForTotalLaps
-#undef WeatherSystem_Init
-#undef clEnemyParam_FillItemListIds
 #undef delete
-#undef fn_802090A8
-#undef fn_8020B234
-#undef fn_8023DBEC
-#undef fn_80253EB8
-#undef g_bestLapTime
 #undef g_carObjects
-#undef g_ccClass
-#undef g_cupId
-#undef g_currentLap
-#undef g_currentLapTime
-#undef g_finalLapBannerShown
-#undef g_finalRacePosition
-#undef g_gameMode
-#undef g_humanPlayerCount
-#undef g_isCommHost
 #undef g_itemSelects
-#undef g_kartStartSlot
-#undef g_lakituStartAnimDone
-#undef g_lapBonusTimeDelta
-#undef g_lapChangePending
-#undef g_localPcbRole
-#undef g_longRoundFlag
-#undef g_namCamFlag
-#undef g_objCollChecker
 #undef g_playerRenderObj
 #undef g_raceCamera
-#undef g_raceEnded
-#undef g_raceFrameCounterLo2digits
-#undef g_raceHud
-#undef g_raceRankingPathObject
-#undef g_raceResultCode
-#undef g_raceTimeRemaining
-#undef g_reverseRoundFlag
-#undef g_roundIndex
-#undef g_sceneTransitionTimer
-#undef g_totalLaps
-#undef g_totalRaceTime
 #undef g_weatherSystem
-#undef jumptable_8040E748
-#undef lbl_80598A60
-#undef PCBCheckRecv_bss_805A6154
-#undef RaceScene_PlayerSlots_bss_805D2B00
-#undef lbl_806CF110
-#undef lbl_806CF140
-#undef VSMode_Init_data_806CF144
-#undef VSMode_FrameUpdate_data_806CF148
-#undef lbl_806D1050
-#undef lbl_806D10A0
-#undef lbl_806D1264
-#undef lbl_806D129C
-#undef lbl_806D12E8
-#undef VSMode_FrameUpdate_bss_806D12EC
 #undef VSMode_FrameUpdate_bss_806D12F0
 #undef VSMode_FrameUpdate_bss_806D12F4
 #undef VSMode_FrameUpdate_bss_806D12F8
-#undef VSMode_FrameUpdate_bss_806D12FC
-#undef VSMode_FrameUpdate_bss_806D1300
-#undef VSMode_Init_bss_806D1304
-#undef VSMode_Init_bss_806D1308
-#undef VSMode_FrameUpdate_bss_806D1318
-#undef VSMode_FrameUpdate_bss_806D1319
 #undef VSMode_FrameUpdate_bss_806D131C
-#undef lbl_806D47A4
-#undef lbl_806D47A8
-#undef lbl_806D47AC
-#undef lbl_806D47C0
-#undef lbl_806D47D0
 #undef new
 
 /* ==== BtMode_Dtor ==== */
-#define AI_SystemDtor AI_SystemDtor_p1
-#define ClRomTable_PurgeAll ClRomTable_PurgeAll_p1
-#define CourseBgm_Free CourseBgm_Free_p1
-#define CourseEnvironment_Dtor CourseEnvironment_Dtor_p1
-#define HitMessageOverlay_Destroy HitMessageOverlay_Destroy_p1
-#define ItemObjectManager_Reset ItemObjectManager_Reset_p1
-#define Jyugemu_Flag_Dtor Jyugemu_Flag_Dtor_p1
-#define Jyugemu_ReverseFlag_Dtor Jyugemu_ReverseFlag_Dtor_p1
-#define LakituStart_Dtor LakituStart_Dtor_p1
-#define LapBannerScene_Dtor LapBannerScene_Dtor_p1
-#define PathParticipantArray_Dtor PathParticipantArray_Dtor_p1
-#define Release Release_p1
-#define SceneDrawList_Reset SceneDrawList_Reset_p1
-#define SetActiveCamera SetActiveCamera_p1
-#define SetCourseScene3D SetCourseScene3D_p1
-#define SetPlayerCarObject SetPlayerCarObject_p1
-#define SetResourceLoadingFlag SetResourceLoadingFlag_p1
-#define Tachometer_Destroy Tachometer_Destroy_p1
-#define VfxSlotMgr_Shutdown VfxSlotMgr_Shutdown_p1
-#define clRom_PurgeAll clRom_PurgeAll_p1
-#define fn_8013A6F8 fn_8013A6F8_p1
-#define fn_8016C634 fn_8016C634_p1
-#define fn_801B6B94 fn_801B6B94_p1
-#define fn_80208FE4 fn_80208FE4_p1
-#define fn_8020AF08 fn_8020AF08_p1
-#define fn_80254134 fn_80254134_p1
-#define g_currentSceneState g_currentSceneState_p1
-#define g_weatherSystem g_weatherSystem_p1
-#define lbl_806D129C lbl_806D129C_p1
-#define VSMode_FrameUpdate_bss_806D12F4 lbl_806D12F4_p1
-#define VSMode_FrameUpdate_bss_806D12F8 lbl_806D12F8_p1
 #include "game/BtMode_DtorPrivate.h"
 extern "C" {
 extern void *g_weatherSystem;
@@ -996,216 +697,17 @@ clGameBattle::~clGameBattle() {
     }
 }
 #pragma use_lmw_stmw reset
-#undef AI_SystemDtor
-#undef ClRomTable_PurgeAll
-#undef CourseBgm_Free
-#undef CourseEnvironment_Dtor
-#undef HitMessageOverlay_Destroy
-#undef ItemObjectManager_Reset
-#undef Jyugemu_Flag_Dtor
-#undef Jyugemu_ReverseFlag_Dtor
-#undef LakituStart_Dtor
-#undef LapBannerScene_Dtor
-#undef PathParticipantArray_Dtor
-#undef Release
-#undef SceneDrawList_Reset
-#undef SetActiveCamera
-#undef SetCourseScene3D
-#undef SetPlayerCarObject
-#undef SetResourceLoadingFlag
-#undef Tachometer_Destroy
-#undef VfxSlotMgr_Shutdown
-#undef clRom_PurgeAll
-#undef fn_8013A6F8
-#undef fn_8016C634
-#undef fn_801B6B94
-#undef fn_80208FE4
-#undef fn_8020AF08
-#undef fn_80254134
-#undef g_currentSceneState
-#undef g_weatherSystem
-#undef lbl_806D129C
-#undef VSMode_FrameUpdate_bss_806D12F4
-#undef VSMode_FrameUpdate_bss_806D12F8
 /* ==== VSMode_FrameUpdate ==== */
 #define CObj_ApplyScissor CObj_ApplyScissor_p0
 #define CObj_LoadProjMatrix CObj_LoadProjMatrix_p0
-#define CalcSoundDirection CalcSoundDirection_p0
-#define CarObject_ApplyInput_AI CarObject_ApplyInput_AI_p0
-#define CarObject_CalcSpeedRatio CarObject_CalcSpeedRatio_p0
-#define CarObject_FrameUpdate CarObject_FrameUpdate_p0
-#define CarObject_GetRenderObj CarObject_GetRenderObj_p0
-#define CarObject_GetTransformMatrix CarObject_GetTransformMatrix_p0
-#define CarObject_SetPosition CarObject_SetPosition_p0
-#define CoinEvent_PlayResultSE CoinEvent_PlayResultSE_p0
-#define CoinJumpFlasher_SetArmed CoinJumpFlasher_SetArmed_p0
-#define CoinJumpFlasher_Toggle CoinJumpFlasher_Toggle_p0
-#define CommBroadcast_ClearTable CommBroadcast_ClearTable_p0
-#define CommBroadcast_ScanForMySyncMatch CommBroadcast_ScanForMySyncMatch_p0
-#define CountPeersWithRole CountPeersWithRole_p0
-#define CourseEnvironment_UpdateAndCullZones_Timed CourseEnvironment_UpdateAndCullZones_Timed_p0
-#define DebugPrintf DebugPrintf_p0
-#define Fog_UpdateFromCourseScene3D Fog_UpdateFromCourseScene3D_p0
-#define Frame_UpdatePerFrameState Frame_UpdatePerFrameState_p0
-#define GetCoinMilage GetCoinMilage_p0
-#define GetDisplayBufferIndex GetDisplayBufferIndex_p0
-#define GetInputManager GetInputManager_p0
-#define GetKartSlotCharId GetKartSlotCharId_p0
-#define GetPlayerCarObject GetPlayerCarObject_p0
-#define GetRaceContextPtr GetRaceContextPtr_p0
 #define HSD_RandSeedPtr HSD_RandSeedPtr_p0
-#define HUD_FrameUpdate HUD_FrameUpdate_p0
-#define HUD_SetCurrentLap HUD_SetCurrentLap_p0
-#define HUD_SetRacePosition HUD_SetRacePosition_p0
-#define HitMessageOverlay_FrameUpdate HitMessageOverlay_FrameUpdate_p0
 #define InputMgr_GetPlayer InputMgr_GetPlayer_p0
-#define IsRaceStarted IsRaceStarted_p0
-#define IsSyncReached IsSyncReached_p0
-#define ItemBox_ProcessPickup ItemBox_ProcessPickup_p0
-#define ItemObjectManager_PerFrameUpdate ItemObjectManager_PerFrameUpdate_p0
-#define ItemObjectManager_Update ItemObjectManager_Update_p0
-#define ItemSelect_Reset ItemSelect_Reset_p0
-#define ItemSelect_StartRouletteSpin ItemSelect_StartRouletteSpin_p0
-#define JObj_IsForwardDotBelowThreshold JObj_IsForwardDotBelowThreshold_p0
-#define Jyugemu_Flag_SetKartDriver Jyugemu_Flag_SetKartDriver_p0
-#define Jyugemu_Flag_Tick Jyugemu_Flag_Tick_p0
-#define Jyugemu_ReverseFlag_SetState Jyugemu_ReverseFlag_SetState_p0
-#define Jyugemu_ReverseFlag_Tick Jyugemu_ReverseFlag_Tick_p0
-#define KartItem_GetCurrentSpeedWithBonus KartItem_GetCurrentSpeedWithBonus_p0
-#define KartItem_OnFallOffOrDeath KartItem_OnFallOffOrDeath_p0
-#define KartItem_SetCarObjectField1c8Float KartItem_SetCarObjectField1c8Float_p0
-#define KartItem_UpdateShadowBillboardAndViewport KartItem_UpdateShadowBillboardAndViewport_p0
-#define LakituStart_Dtor LakituStart_Dtor_p0
-#define LakituStart_SetCountdownHoldFrames LakituStart_SetCountdownHoldFrames_p0
-#define LakituStart_UpdateCountdown LakituStart_UpdateCountdown_p0
-#define LapBannerScene_TriggerBannerAnim LapBannerScene_TriggerBannerAnim_p0
-#define LapBannerScene_UpdateAndDriveAnim LapBannerScene_UpdateAndDriveAnim_p0
-#define Live_IsConnectReady Live_IsConnectReady_p0
-#define OSGetTime OSGetTime_p0
-#define Object_SetByte10_Return1 Object_SetByte10_Return1_p0
-#define PCBComm_Process PCBComm_Process_p0
-#define PathManager_RefreshFinishPositions PathManager_RefreshFinishPositions_p0
-#define PathManager_UpdateAll PathManager_UpdateAll_p0
-#define Path_LookupCheckpointOffset Path_LookupCheckpointOffset_p0
-#define PcbSlot_ResetScratchAreas PcbSlot_ResetScratchAreas_p0
-#define PlayStats_IncVsPeerCount PlayStats_IncVsPeerCount_p0
-#define PlayStats_IncVsPlay PlayStats_IncVsPlay_p0
-#define RaceResult_InsertSortedRank RaceResult_InsertSortedRank_p0
-#define RaceResult_StoreLatest RaceResult_StoreLatest_p0
-#define RaceSlot_GetDriverId RaceSlot_GetDriverId_p0
-#define Race_CompareKartProgress Race_CompareKartProgress_p0
-#define Race_PerFrameTickAndAudio Race_PerFrameTickAndAudio_p0
-#define Rand_SetSeedDebug Rand_SetSeedDebug_p0
-#define RankLog_SetRaceResult RankLog_SetRaceResult_p0
-#define RankingMgr_UpdatePositions RankingMgr_UpdatePositions_p0
-#define ReplayRandCursor_Reset ReplayRandCursor_Reset_p0
-#define RingBuffer_GetEntryHead RingBuffer_GetEntryHead_p0
-#define RingBuffer_GetKartSlot RingBuffer_GetKartSlot_p0
-#define RingBuffer_GetRankSlot RingBuffer_GetRankSlot_p0
-#define SetRaceResultLatestPtr SetRaceResultLatestPtr_p0
-#define SetSyncTarget SetSyncTarget_p0
-#define SyncSlot_ApplyCourseChoice SyncSlot_ApplyCourseChoice_p0
-#define SyncSlot_GetHostSend SyncSlot_GetHostSend_p0
-#define SyncSlot_GetRecv SyncSlot_GetRecv_p0
-#define Tachometer_RenderDigits Tachometer_RenderDigits_p0
-#define Timer_Decrement Timer_Decrement_p0
-#define TitleStats_AccumDistanceCounter TitleStats_AccumDistanceCounter_p0
-#define TitleTracker_ResetPerRound TitleTracker_ResetPerRound_p0
-#define TransitionEffect_Tick TransitionEffect_Tick_p0
-#define VIWaitForRetrace VIWaitForRetrace_p0
 #define VfxSlotMgr_Update VfxSlotMgr_Update_p0
-#define VoiceQueue_Clear VoiceQueue_Clear_p0
-#define __cvt_sll_flt __cvt_sll_flt_p0
-#define __div2i __div2i_p0
-#define clItemBoxManager_Update clItemBoxManager_Update_p0
-#define fn_8013A534 fn_8013A534_p0
-#define fn_8016B32C fn_8016B32C_p0
-#define fn_8016C554 fn_8016C554_p0
-#define fn_8016C598 fn_8016C598_p0
-#define fn_8016C5CC fn_8016C5CC_p0
-#define fn_8016C600 fn_8016C600_p0
-#define fn_801B12A0 fn_801B12A0_p0
-#define fn_801B3B7C fn_801B3B7C_p0
-#define fn_801B3BC8 fn_801B3BC8_p0
-#define fn_801B5C98 fn_801B5C98_p0
-#define fn_801DC69C fn_801DC69C_p0
-#define fn_801DC6B4 fn_801DC6B4_p0
-#define fn_801DC6CC fn_801DC6CC_p0
-#define fn_801DC6E4 fn_801DC6E4_p0
-#define fn_801DC6FC fn_801DC6FC_p0
-#define fn_801DC714 fn_801DC714_p0
-#define fn_801DC72C fn_801DC72C_p0
-#define fn_801DC740 fn_801DC740_p0
-#define fn_80208E30 fn_80208E30_p0
-#define fn_8020AF08 fn_8020AF08_p0
-#define fn_8020B07C fn_8020B07C_p0
-#define fn_80253BE4 fn_80253BE4_p0
-#define fn_80253D00 fn_80253D00_p0
-#define fn_80253DF0 fn_80253DF0_p0
-#define fn_80253E18 fn_80253E18_p0
-#define fn_80253EBC fn_80253EBC_p0
-#define fn_80253EC0 fn_80253EC0_p0
-#define fn_80253EC4 fn_80253EC4_p0
-#define fn_80253F2C fn_80253F2C_p0
-#define fn_80253FD8 fn_80253FD8_p0
-#define g_bestLapTime g_bestLapTime_p0
 #define g_carObjects g_carObjects_p0
-#define g_ccClass g_ccClass_p0
-#define g_currentLap g_currentLap_p0
-#define g_currentLapTime g_currentLapTime_p0
-#define g_currentSceneState g_currentSceneState_p0
-#define g_finalLapBannerShown g_finalLapBannerShown_p0
-#define g_finalLapCoinJumpEnabled g_finalLapCoinJumpEnabled_p0
-#define g_finalRacePosition g_finalRacePosition_p0
-#define g_isCommHost g_isCommHost_p0
 #define g_itemSelects g_itemSelects_p0
-#define g_lakituStartAnimDone g_lakituStartAnimDone_p0
-#define g_lapChangePending g_lapChangePending_p0
-#define g_playerData g_playerData_p0
 #define g_playerRenderObj g_playerRenderObj_p0
-#define g_raceEnded g_raceEnded_p0
-#define g_raceResultCode g_raceResultCode_p0
-#define g_raceTimeRemaining g_raceTimeRemaining_p0
-#define g_rendererGateFlag g_rendererGateFlag_p0
-#define g_sceneTransitionTimer g_sceneTransitionTimer_p0
-#define g_totalLaps g_totalLaps_p0
-#define g_totalRaceTime g_totalRaceTime_p0
-#define g_weatherSystem g_weatherSystem_p0
-#define RaceScene_PlayerSlots_bss_805D2B00 lbl_805D2B00_p0
-#define lbl_806792D8 lbl_806792D8_p0
-#define lbl_806CF140 lbl_806CF140_p0
-#define VSMode_FrameUpdate_data_806CF148 lbl_806CF148_p0
-#define lbl_806CF270 lbl_806CF270_p0
-#define lbl_806D0051 lbl_806D0051_p0
 #define lbl_806D109C lbl_806D109C_p0
-#define lbl_806D10A0 lbl_806D10A0_p0
 #define lbl_806D10D0 lbl_806D10D0_p0
-#define lbl_806D1191 lbl_806D1191_p0
-#define lbl_806D12E8 lbl_806D12E8_p0
-#define VSMode_FrameUpdate_bss_806D12EC lbl_806D12EC_p0
-#define VSMode_FrameUpdate_bss_806D12F0 lbl_806D12F0_p0
-#define VSMode_FrameUpdate_bss_806D12F4 lbl_806D12F4_p0
-#define VSMode_FrameUpdate_bss_806D12FC lbl_806D12FC_p0
-#define VSMode_FrameUpdate_bss_806D1300 lbl_806D1300_p0
-#define VSMode_FrameUpdate_bss_806D1310 lbl_806D1310_p0
-#define lbl_806D1314 lbl_806D1314_p0
-#define VSMode_FrameUpdate_bss_806D1318 lbl_806D1318_p0
-#define VSMode_FrameUpdate_bss_806D1319 lbl_806D1319_p0
-#define VSMode_FrameUpdate_bss_806D131C lbl_806D131C_p0
-#define lbl_806D134C lbl_806D134C_p0
-#define lbl_806D1350 lbl_806D1350_p0
-#define lbl_806D47A0 lbl_806D47A0_p0
-#define lbl_806D47A4 lbl_806D47A4_p0
-#define lbl_806D47A8 lbl_806D47A8_p0
-#define lbl_806D47AC lbl_806D47AC_p0
-#define lbl_806D47B0 lbl_806D47B0_p0
-#define lbl_806D47B4 lbl_806D47B4_p0
-#define lbl_806D47B8 lbl_806D47B8_p0
-#define lbl_806D47BC lbl_806D47BC_p0
-#define lbl_806D47C0 lbl_806D47C0_p0
-#define lbl_806D47C8 lbl_806D47C8_p0
-#define memset memset_p0
-#define race_result_handler race_result_handler_p0
 
 /* sdata symbols referenced from asm */
 extern unsigned char VSMode_FrameUpdate_bss_806D12F0[4];
@@ -1971,180 +1473,12 @@ int clGameBattle::Update()
 #pragma use_lmw_stmw reset
 #undef CObj_ApplyScissor
 #undef CObj_LoadProjMatrix
-#undef CalcSoundDirection
-#undef CarObject_ApplyInput_AI
-#undef CarObject_CalcSpeedRatio
-#undef CarObject_FrameUpdate
-#undef CarObject_GetRenderObj
-#undef CarObject_GetTransformMatrix
-#undef CarObject_SetPosition
-#undef CoinEvent_PlayResultSE
-#undef CoinJumpFlasher_SetArmed
-#undef CoinJumpFlasher_Toggle
-#undef CommBroadcast_ClearTable
-#undef CommBroadcast_ScanForMySyncMatch
-#undef CountPeersWithRole
-#undef CourseEnvironment_UpdateAndCullZones_Timed
-#undef DebugPrintf
-#undef Fog_UpdateFromCourseScene3D
-#undef Frame_UpdatePerFrameState
-#undef GetCoinMilage
-#undef GetDisplayBufferIndex
-#undef GetInputManager
-#undef GetKartSlotCharId
-#undef GetPlayerCarObject
-#undef GetRaceContextPtr
 #undef HSD_RandSeedPtr
-#undef HUD_FrameUpdate
-#undef HUD_SetCurrentLap
-#undef HUD_SetRacePosition
-#undef HitMessageOverlay_FrameUpdate
 #undef InputMgr_GetPlayer
-#undef IsRaceStarted
-#undef IsSyncReached
-#undef ItemBox_ProcessPickup
-#undef ItemObjectManager_PerFrameUpdate
-#undef ItemObjectManager_Update
-#undef ItemSelect_Reset
-#undef ItemSelect_StartRouletteSpin
-#undef JObj_IsForwardDotBelowThreshold
-#undef Jyugemu_Flag_SetKartDriver
-#undef Jyugemu_Flag_Tick
-#undef Jyugemu_ReverseFlag_SetState
-#undef Jyugemu_ReverseFlag_Tick
-#undef KartItem_GetCurrentSpeedWithBonus
-#undef KartItem_OnFallOffOrDeath
-#undef KartItem_SetCarObjectField1c8Float
-#undef KartItem_UpdateShadowBillboardAndViewport
-#undef LakituStart_Dtor
-#undef LakituStart_SetCountdownHoldFrames
-#undef LakituStart_UpdateCountdown
-#undef LapBannerScene_TriggerBannerAnim
-#undef LapBannerScene_UpdateAndDriveAnim
-#undef Live_IsConnectReady
-#undef OSGetTime
-#undef Object_SetByte10_Return1
-#undef PCBComm_Process
-#undef PathManager_RefreshFinishPositions
-#undef PathManager_UpdateAll
-#undef Path_LookupCheckpointOffset
-#undef PcbSlot_ResetScratchAreas
-#undef PlayStats_IncVsPeerCount
-#undef PlayStats_IncVsPlay
-#undef RaceResult_InsertSortedRank
-#undef RaceResult_StoreLatest
-#undef RaceSlot_GetDriverId
-#undef Race_CompareKartProgress
-#undef Race_PerFrameTickAndAudio
-#undef Rand_SetSeedDebug
-#undef RankLog_SetRaceResult
-#undef RankingMgr_UpdatePositions
-#undef ReplayRandCursor_Reset
-#undef RingBuffer_GetEntryHead
-#undef RingBuffer_GetKartSlot
-#undef RingBuffer_GetRankSlot
-#undef SetRaceResultLatestPtr
-#undef SetSyncTarget
-#undef SyncSlot_ApplyCourseChoice
-#undef SyncSlot_GetHostSend
-#undef SyncSlot_GetRecv
-#undef Tachometer_RenderDigits
-#undef Timer_Decrement
-#undef TitleStats_AccumDistanceCounter
-#undef TitleTracker_ResetPerRound
-#undef TransitionEffect_Tick
-#undef VIWaitForRetrace
 #undef VfxSlotMgr_Update
-#undef VoiceQueue_Clear
-#undef __cvt_sll_flt
-#undef __div2i
-#undef clItemBoxManager_Update
-#undef fn_8013A534
-#undef fn_8016B32C
-#undef fn_8016C554
-#undef fn_8016C598
-#undef fn_8016C5CC
-#undef fn_8016C600
-#undef fn_801B12A0
-#undef fn_801B3B7C
-#undef fn_801B3BC8
-#undef fn_801B5C98
-#undef fn_801DC69C
-#undef fn_801DC6B4
-#undef fn_801DC6CC
-#undef fn_801DC6E4
-#undef fn_801DC6FC
-#undef fn_801DC714
-#undef fn_801DC72C
-#undef fn_801DC740
-#undef fn_80208E30
-#undef fn_8020AF08
-#undef fn_8020B07C
-#undef fn_80253BE4
-#undef fn_80253D00
-#undef fn_80253DF0
-#undef fn_80253E18
-#undef fn_80253EBC
-#undef fn_80253EC0
-#undef fn_80253EC4
-#undef fn_80253F2C
-#undef fn_80253FD8
-#undef g_bestLapTime
 #undef g_carObjects
-#undef g_ccClass
-#undef g_currentLap
-#undef g_currentLapTime
-#undef g_currentSceneState
-#undef g_finalLapBannerShown
-#undef g_finalLapCoinJumpEnabled
-#undef g_finalRacePosition
-#undef g_isCommHost
 #undef g_itemSelects
-#undef g_lakituStartAnimDone
-#undef g_lapChangePending
-#undef g_playerData
 #undef g_playerRenderObj
-#undef g_raceEnded
-#undef g_raceResultCode
-#undef g_raceTimeRemaining
-#undef g_rendererGateFlag
-#undef g_sceneTransitionTimer
-#undef g_totalLaps
-#undef g_totalRaceTime
-#undef g_weatherSystem
-#undef RaceScene_PlayerSlots_bss_805D2B00
-#undef lbl_806792D8
-#undef lbl_806CF140
-#undef VSMode_FrameUpdate_data_806CF148
-#undef lbl_806CF270
-#undef lbl_806D0051
 #undef lbl_806D109C
-#undef lbl_806D10A0
 #undef lbl_806D10D0
-#undef lbl_806D1191
-#undef lbl_806D12E8
-#undef VSMode_FrameUpdate_bss_806D12EC
-#undef VSMode_FrameUpdate_bss_806D12F0
-#undef VSMode_FrameUpdate_bss_806D12F4
-#undef VSMode_FrameUpdate_bss_806D12FC
-#undef VSMode_FrameUpdate_bss_806D1300
-#undef VSMode_FrameUpdate_bss_806D1310
-#undef lbl_806D1314
-#undef VSMode_FrameUpdate_bss_806D1318
-#undef VSMode_FrameUpdate_bss_806D1319
-#undef VSMode_FrameUpdate_bss_806D131C
-#undef lbl_806D134C
-#undef lbl_806D1350
-#undef lbl_806D47A0
-#undef lbl_806D47A4
-#undef lbl_806D47A8
-#undef lbl_806D47AC
-#undef lbl_806D47B0
-#undef lbl_806D47B4
-#undef lbl_806D47B8
-#undef lbl_806D47BC
-#undef lbl_806D47C0
-#undef lbl_806D47C8
-#undef memset
-#undef race_result_handler
 
