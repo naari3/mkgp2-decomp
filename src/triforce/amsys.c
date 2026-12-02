@@ -108,7 +108,7 @@ extern void fn_80289E20(void);
 extern void fn_8028A16C(void* a, void* b, void* c);
 extern void fn_8028A3EC(void* p, u32 cfg);
 extern void AmJvs_SetBaseOutput(void* p);
-extern void fn_8028BFB0(void);
+extern void AmJvs_Shutdown(void);
 extern s32 AmJvs_Init(void);
 extern void fn_8028C158(u8 ch);
 extern void fn_8028C5E4(u8 ch);
@@ -473,7 +473,7 @@ s32 fn_802946A4(u8 id) {
 }
 
 s32 AmSys_Shutdown(void) {
-    fn_8028BFB0();
+    AmJvs_Shutdown();
     fn_8028F0E8();
     fn_80289E20();
     fn_80288B80();

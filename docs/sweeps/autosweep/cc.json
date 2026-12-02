@@ -4094,7 +4094,7 @@
     89.6138
    ],
    [
-    "fn_802854B0",
+    "JvsReq_End",
     95.918365
    ]
   ],
@@ -4104,7 +4104,7 @@
    "BaseReq_GetBoardInfo": 26,
    "JvsTx_OnTransferDone": 419,
    "JvsRx_DecodeReplies": 1126,
-   "fn_802854B0": 20
+   "JvsReq_End": 20
   },
   "hits": [],
   "improved": []

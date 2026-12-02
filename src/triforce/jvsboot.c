@@ -5,7 +5,7 @@ void JvsTx_Begin(void);
 void JvsReq_Begin(u8 node);
 BOOL JvsReq_MainBoardId(u8* str);
 BOOL JvsReq_Raw(u8 len, u8* data, u8 rlen);
-BOOL fn_802854B0(void);
+BOOL JvsReq_End(void);
 BOOL JvsTx_Finish(void);
 void JvsTx_Send(void);
 
@@ -17,7 +17,7 @@ void fn_802E5380(void) {
         u8 cmd[6] = { 0x70, 0x18, 0x50, 0x4C, 0x14, 0xFE };
         JvsReq_Raw(6, cmd, 2);
     }
-    fn_802854B0();
+    JvsReq_End();
     JvsTx_Finish();
     JvsTx_Send();
     VIWaitForRetrace();

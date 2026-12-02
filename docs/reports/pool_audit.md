@@ -102,7 +102,7 @@ reg = only register numbers differ, sched = order only, other = mixed; (n) = dif
 | OWN-SELF | `OverlayView_Setup` | game/OverlayViewSetup.cpp | 99.46 | .bss | `OverlayViewSetup_bss_80679698` | 80679698..806796F0 | 3 | game/OverlayViewSetup.cpp |  |  | other (28) |  |
 | OWN-SELF | `JvsTx_OnTransferDone` | triforce/jvsio.c | 98.01 | .bss | `jvsio_bss_8067E2A0` | 8067E2A0..806834F0 | 2 | triforce/jvsio.c | triforce/jvsio_access.c |  | other (80) |  |
 | OWN-SELF | `JvsRx_DecodeReplies` | triforce/jvsio.c | 97.93 | .bss | `jvsio_bss_8067E2A0` | 8067E2A0..806834F0 | 2 | triforce/jvsio.c | triforce/jvsio_access.c |  | other (378) |  |
-| OWN-SELF | `fn_802854B0` | triforce/jvsio.c | 99.88 | .bss | `jvsio_bss_8067E2A0` | 8067E2A0..806834F0 | 2 | triforce/jvsio.c | triforce/jvsio_access.c |  | other (8) |  |
+| OWN-SELF | `JvsReq_End` | triforce/jvsio.c | 99.88 | .bss | `jvsio_bss_8067E2A0` | 8067E2A0..806834F0 | 2 | triforce/jvsio.c | triforce/jvsio_access.c |  | other (8) |  |
 | OWN-SELF | `fn_8028C1B8` | triforce/amnet_nm3.c | 98.37 | .bss | `amnet_nm3_bss_806937C0` | 806937C0..80699218 | 4 | triforce/amnet_nm3.c | triforce/amnet_reset.c, triforce/amnet_setup_nm.c |  | other (152) |  |
 | OWN-SELF | `fn_8028C644` | triforce/amnet_nm3.c | 99.70 | .bss | `amnet_nm3_bss_806937C0` | 806937C0..80699218 | 4 | triforce/amnet_nm3.c | triforce/amnet_reset.c, triforce/amnet_setup_nm.c |  | other (36) |  |
 | OWN-SELF+MIXED | `fn_80299D58` | thp/THPDec.c | 99.01 | .bss | `__THPIDCTWorkspace` | 806A4940..806A4A40 | 2 | thp/THPDec.c |  |  | other (148) |  |

@@ -1,6 +1,6 @@
 #include <triforce/amjvs_internal.h>
 
-s32 fn_8028BFB0(void) {
+s32 AmJvs_Shutdown(void) {
     AmUart_CloseAll();
     return 0;
 }
@@ -43,7 +43,7 @@ s32 AmJvs_Init(void) {
             Delay();
         } while (res[0] != 0);
         JvsTx_Begin();
-        fn_80283E9C();
+        BaseReq_SetDefaultOutputs();
         fn_80282C68(1);
         JvsTx_Finish();
         JvsTx_Send();

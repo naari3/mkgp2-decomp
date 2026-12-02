@@ -6,7 +6,7 @@
 {"obj": "game/Normal3DScale", "fn": "clNormal3D_SetScale", "kind": "reg_only", "window": ["addi", "cmpw", "lwz", "mr"], "base": 10, "fired": {}, "best": null, "pct": 99.90991, "secs": 0.2}
 {"obj": "game/clFlowCourse", "fn": "clFlowCourse_Update", "kind": "reg+other", "window": ["add", "addi", "clrlwi", "fnmsubs", "fsubs", "lfd", "lfs", "li", "lis", "lwz", "mulli", "srwi", "stw", "subf", "xor"], "base": 52, "fired": {}, "best": null, "pct": 99.892944, "secs": 0.4}
 {"obj": "triforce/amnet_nm3", "fn": "fn_8028C644", "kind": "reg_only", "window": ["clrlwi", "cmplwi", "cmpw", "lwz", "lwzx", "slwi"], "base": 14, "fired": {}, "best": null, "pct": 99.87805, "secs": 0.2}
-{"obj": "triforce/jvsio", "fn": "fn_802854B0", "kind": "reg+other", "window": ["addi"], "base": 4, "fired": {}, "best": null, "pct": 99.87755, "secs": 0.3}
+{"obj": "triforce/jvsio", "fn": "JvsReq_End", "kind": "reg+other", "window": ["addi"], "base": 4, "fired": {}, "best": null, "pct": 99.87755, "secs": 0.3}
 {"obj": "game/AI_CalcLapSpeedBonus", "fn": "AI_CalcLapSpeedBonus", "kind": "reg_only", "window": ["add", "mr", "slwi", "subi"], "base": 14, "fired": {"sum3-regroup": 12}, "best": null, "per_lever": {"sum3-regroup": {"label": "sum 0 as `(courseBase + section * 4) + courseOffset`", "score": 14}}, "variants": 12, "compile_fail": 0, "pct": 99.87544, "secs": 0.5}
 {"obj": "game/NameCheck_CardName", "fn": "NameCheck_ScanBannedWords", "kind": "reg_only", "window": ["addi", "addis", "mr", "subi"], "base": 92, "fired": {}, "best": null, "pct": 99.87459, "secs": 0.6}
 {"obj": "game/fn_801BAA88", "fn": "fn_801C0568", "kind": "reg+other", "window": ["lwz"], "base": 4, "fired": {}, "best": null, "pct": 99.85526, "secs": 0.8}

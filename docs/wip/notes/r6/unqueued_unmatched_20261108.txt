@@ -73,7 +73,7 @@
 96.03 0x801b5e18 Race_PerFrameTickAndAudio game/RacePerFrame 3452
 96.02 0x801f19c8 fn_801F19C8 game/Menu801F0CC0 256
 95.97 0x80035268 Terrain_GetGroundHeightWithPenetration game/Terrain_GetGroundHeight 1176
-95.92 0x802854b0 fn_802854B0 triforce/jvsio 392
+95.92 0x802854b0 JvsReq_End triforce/jvsio 392
 95.77 0x8019f5bc fn_8019F5BC game/sprite/fn_8019F5BC 1140
 95.73 0x801eed14 KartPhysics_GroundedMovement game/KartPhysics_GroundedMovement 4752
 95.72 0x8023c8b0 IsItemSelectAllowed game/ItemSelectAllowed 964

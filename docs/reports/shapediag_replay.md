@@ -46,7 +46,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | unrated | codex:other | `fn_8022B278` | c928fb29 | 73/73 | 33 | reg_only |  |
 | unrated | codex:other | `fn_8023B1A8` | 9200c6fe | 92/93 | 3 | copy:ours-extra (1) |  |
 | unrated | codex:other | `fn_8023D710` | 3a3f1b0b | 38/38 | 5 | reg_only |  |
-| unrated | codex:other | `fn_8028BAD0` | 4e83eb39 | 312/312 | 26 | reg_only |  |
+| unrated | codex:other | `AmJvs_InitStep` | 4e83eb39 | 312/312 | 26 | reg_only |  |
 | unrated | codex:other | `upvec2roll` | 59485ee9 | 124/125 | 0 | loop:shape (1) | loop:shape: target bnex1 / ours bx1 beqx1 |
 | unrated | try-scope-inside-if | `fn_801C1964` | 11f056f3 | 81/81 | 0 | order:blocks (1) | order:blocks: the run contains branches |
 | register lever, other classes shown | codex:declaration-order | `Update__9clRecDispFv` | a33ca3a2 | 321/321 | 55 | imm (1) | imm: target `lwz r27,4(r27)` / ours `lwz r28,60(r31)` |

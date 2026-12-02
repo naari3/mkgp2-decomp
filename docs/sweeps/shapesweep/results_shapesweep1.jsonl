@@ -15,7 +15,7 @@
 {"obj": "game/FlowCardCheck_nm2", "fn": "Update__17clFlowCCCharaItemFv", "pct": 99.90683, "size": 644, "start": 6, "best": 6, "moves": [], "secs": 22, "t": "2026-11-09T05:20:20Z"}
 {"obj": "game/dtor_801F8214", "fn": "Draw__Q29nsG2DLoad6clTileFv", "pct": 99.89781, "size": 548, "start": 12, "best": 12, "moves": [], "secs": 14, "t": "2026-11-09T05:20:34Z"}
 {"obj": "game/RankLog", "fn": "TitleCheck_NewClearedRecord_Race", "pct": 99.87805, "size": 1148, "start": 28, "best": 28, "moves": [], "secs": 10, "t": "2026-11-09T05:20:45Z"}
-{"obj": "triforce/jvsio", "fn": "fn_802854B0", "pct": 99.87755, "size": 392, "start": 4, "best": 4, "moves": [], "secs": 8, "t": "2026-11-09T05:20:53Z"}
+{"obj": "triforce/jvsio", "fn": "JvsReq_End", "pct": 99.87755, "size": 392, "start": 4, "best": 4, "moves": [], "secs": 8, "t": "2026-11-09T05:20:53Z"}
 {"obj": "game/ContinueSceneTick", "fn": "Update__16clRsContinueTaskFv", "pct": 99.86842, "size": 912, "start": 12, "best": 12, "moves": [], "secs": 11, "t": "2026-11-09T05:21:05Z"}
 {"obj": "game/fn_801BAA88", "fn": "fn_801C0568", "pct": 99.85526, "size": 608, "start": 4, "best": 4, "moves": [], "secs": 12, "t": "2026-11-09T05:21:18Z"}
 {"obj": "game/anon_80218F40_nm1_tail", "fn": "UpdateMarkers__9clCrsDispFv", "pct": 99.84772, "size": 788, "start": 10, "best": 2, "moves": ["hoist-front IsBattleCup()", "id self->team"], "secs": 32, "t": "2026-11-09T05:21:50Z"}

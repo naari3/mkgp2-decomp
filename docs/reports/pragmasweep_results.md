@@ -43,7 +43,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `fn_801FCBCC` | game/anon_801FC1E0_nm1 | 96.50 | GC/2.6: 4 | 4 | GC/2.6 | onmokoworks |
 | `fn_801FCD9C` | game/anon_801FC1E0_nm1 | 96.34 | GC/2.6: 4 | 4 | GC/2.6 | onmokoworks |
 | `Setup__Q29nsG2DLoad8clSpriteFv` | game/fn_801F8250 | 96.33 | GC/1.3.2: 4 | 4 | GC/1.3.2 |  |
-| `fn_802854B0` | triforce/jvsio | 95.92 | GC/1.2.5n: 4 | 4 | GC/1.2.5n | onmokoworks |
+| `JvsReq_End` | triforce/jvsio | 95.92 | GC/1.2.5n: 4 | 4 | GC/1.2.5n | onmokoworks |
 | `SpriteGroup_CreateOrInit` | game/SpriteGroupCreate | 95.65 | GC/1.3.2: 4 | 4 | GC/1.3.2 | naari3 |
 | `__ct__9clRecDispFii` | game/RaceDigits | 99.96 | GC/2.6: 4 | 4 | GC/2.6 | onmokoworks |
 | `Draw__10clFAllDispFv` | game/FAllDisp | 99.92 | GC/2.6: 4 | 4 | GC/2.6 | onmokoworks |

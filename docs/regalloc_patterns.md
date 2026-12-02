@@ -1166,7 +1166,7 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `KartFx_FlashOrbitTick` | game/KartFxFlash.cpp | 99.86 | Resolved: phase f4 vs target f5 and multiplier 2.0 f3 vs target f4 at 800BA828/838/83C/840/848. Root cause was omitted third floating-point call argument,... | H3: Correct VfxSlot_SetScaleVec3 to three float arguments and pass effect->scale as Z: 100.0, all 700B text plus EH8/index12 exact. Supported by other callers and cLNormal3DWrap_Slot_SetScaleVec3 definition. | c80e7e87 |
 | `HSD_TExpSchedule` | sysdolphin/baselib/texpdag_unlock.c | 99.84 | None. | Correct alpha selection from child c_dst to a_dst; restore canonical diagnostic filename and genuine data symbol boundaries: 100%. | edb11fbf |
 | `DrawEffect_Cb_KartWheel_DualSpawn` | game/DrawEffect_Cb_KartWheel_DualSpawn.c | 99.83 | Resolved eight child-cursor/phase-cursor r30/r31 operand differences. Originally target child r31/phase r30 versus source child r30/phase r31; now every... | H4 private WheelPairState with children[2], driver, angle/speed and timers[4]; replace raw CP cursor with d->children[i]: 100% text/extab/extabindex; retained and promoted. | 273e3b46 |
-| `fn_8028BAD0` | triforce/amjvs_nm7.c | 99.55 | Initially pure GPR coloring: NEXT_STATE zero r4/r5 vs target r0 and increment result r0 vs target r3/r4; case9 mulli/base/zero r0/r4/r5 vs target r4/r5/r0.... | H3: move Mgr.state++ before InitTimer=0 in NEXT_STATE and move case9 flags store before InitTimer=0: 100.0% all owned sections. | 4e83eb39 |
+| `AmJvs_InitStep` | triforce/amjvs_nm7.c | 99.55 | Initially pure GPR coloring: NEXT_STATE zero r4/r5 vs target r0 and increment result r0 vs target r3/r4; case9 mulli/base/zero r0/r4/r5 vs target r4/r5/r0.... | H3: move Mgr.state++ before InitTimer=0 in NEXT_STATE and move case9 flags store before InitTimer=0: 100.0% all owned sections. | 4e83eb39 |
 | `Effect_FourSpark_Res65_68_Update` | game/EffectFourSpark.cpp | 99.52 | Resolved: 25 FP identity rows in resource65/67 phase arithmetic, resource65 threshold, and resource67 growth envelope. Control flow, GPRs and stack were... | Direct (phase-start)/duration initializers and direct (0.6f*(1.0f+2.0f*t))*scale envelope avoid assigning intermediates to named persistent webs: 99.65565 -> 100.0, all sections exact. | 52ee4f4c |
 | `Update__11clMRAirShipFv` | game/objview/fn_80187084.c | 99.36 | Resolved: 15 argument-mismatch instructions in three wrapped point lookups. Target wrapped index r3/count r0; original draft index r0/count r3 or r4. No... | H3: pass Path186 pointer, count and index independently, defer path->points load inside CyclicPoint until after wrapping; target index r3/count r0 and load order restored; 100.0%. Retained. | fd33dad6 |
 | `fn_802055F4` | game/anon_802052E0_nm1.cpp | 98.96 | none | Use scale-first ButtonX for second sprite only, retaining offset-first first sprite and both Y products: 100%; exact 424-byte text and owned EH. | 484e8743 |
@@ -3102,7 +3102,7 @@ by value to the queue writer puts it in r7 while the queued write index
 uses r8. All 826 instructions match. The second jump table assigns
 command 0x24 to the byte at 0xBC and 0x25 to the pointer at 0xC0.
 
-In `fn_802854B0`, pass the used transmit length to the capacity helper
+In `JvsReq_End`, pass the used transmit length to the capacity helper
 and read the command length inside it. Transposing these two roles
 swaps the field-address calculations at offsets 0x0C and 0x14 in the
 emitted function. Both addresses belong to fields of the existing

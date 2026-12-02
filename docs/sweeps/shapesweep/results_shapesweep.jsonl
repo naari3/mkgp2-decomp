@@ -13,7 +13,7 @@
 {"obj": "game/FlowCardCheck_nm2", "fn": "Update__17clFlowCCCharaItemFv", "pct": 99.90683, "size": 644, "start_tu": null, "start": 6, "best": 6, "moves": [], "secs": 52, "t": "2026-11-09T05:50:52Z"}
 {"obj": "game/dtor_801F8214", "fn": "Draw__Q29nsG2DLoad6clTileFv", "pct": 99.89781, "size": 548, "start_tu": null, "start": 12, "best": 12, "moves": [], "secs": 22, "t": "2026-11-09T05:51:30Z"}
 {"obj": "game/RankLog", "fn": "TitleCheck_NewClearedRecord_Race", "pct": 99.87805, "size": 1148, "start_tu": null, "start": 28, "best": 28, "moves": [], "secs": 51, "t": "2026-11-09T05:52:38Z"}
-{"obj": "triforce/jvsio", "fn": "fn_802854B0", "pct": 99.87755, "size": 392, "start_tu": null, "start": 4, "best": 4, "moves": [], "secs": 22, "t": "2026-11-09T05:53:16Z"}
+{"obj": "triforce/jvsio", "fn": "JvsReq_End", "pct": 99.87755, "size": 392, "start_tu": null, "start": 4, "best": 4, "moves": [], "secs": 22, "t": "2026-11-09T05:53:16Z"}
 {"obj": "game/ContinueSceneTick", "fn": "Update__16clRsContinueTaskFv", "pct": 99.86842, "size": 912, "start_tu": null, "start": 12, "best": 12, "moves": [], "secs": 38, "t": "2026-11-09T05:54:10Z"}
 {"obj": "game/fn_801BAA88", "fn": "fn_801C0568", "pct": 99.85526, "size": 608, "start_tu": null, "start": 4, "best": 4, "moves": [], "secs": 56, "t": "2026-11-09T05:55:21Z"}
 {"obj": "game/anon_80218F40_nm1_tail", "fn": "UpdateMarkers__9clCrsDispFv", "pct": 99.84772, "size": 788, "start_tu": "/mnt/project-files/setup/autopipe99/best/fn_80219538_99.95_GC2.6.cpp", "start": 2, "best": 2, "moves": [], "secs": 35, "t": "2026-11-09T05:56:13Z"}

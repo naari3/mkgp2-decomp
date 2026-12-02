@@ -561,7 +561,7 @@ static inline BOOL jvsPut60(u8 a, u8 b) {
     return FALSE;
 }
 
-BOOL fn_80283E9C(void) {
+BOOL BaseReq_SetDefaultOutputs(void) {
     BOOL ok = TRUE;
     ok &= jvsPut60(0, 0x1a);
     ok &= jvsPut60(1, 0xe);
@@ -850,7 +850,7 @@ static inline BOOL jvsTxHasSpace(u16 length) {
     return tx.len < 0x7F - length;
 }
 
-BOOL fn_802854B0(void) {
+BOOL JvsReq_End(void) {
     int i;
     int len;
     int start;
@@ -898,7 +898,7 @@ void JvsReq_Begin(u8 node) {
     cmd.curReq->n = 0;
 }
 
-void fn_802856A4(u32 v) {
+void JvsCmd_Init(u32 v) {
     int i;
     int j;
     cmd.qwr = 0;

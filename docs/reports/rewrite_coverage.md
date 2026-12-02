@@ -63,7 +63,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_801ED798 (game/fn_801ED798) | 99.91 | fpr/reg_only/load | create_before ? | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
 | Draw__Q29nsG2DLoad6clTileFv (game/dtor_801F8214_nm1) | 99.90 | fpr/reg+other/float_arith | - | `real-definition-type`, `expr-operand-order`, `pragma-opt-off` |
 | TitleCheck_NewClearedRecord_Race (game/RankLog) | 99.88 | saved/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
-| fn_802854B0 (triforce/jvsio) | 99.88 | volatile/reg+other/address_calc | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
+| JvsReq_End (triforce/jvsio) | 99.88 | volatile/reg+other/address_calc | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | Update__16clRsContinueTaskFv (game/ContinueSceneTick) | 99.87 | saved/reg_only/call_result | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
 | fn_801C0568 (game/fn_801BAA88) | 99.86 | saved+volatile/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | UpdateMarkers__9clCrsDispFv (game/anon_80218F40_nm1_tail) | 99.85 | mixed/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `temp-to-local` |

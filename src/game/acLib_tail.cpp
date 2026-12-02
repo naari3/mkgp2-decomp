@@ -23,7 +23,7 @@ C_REGION_END
 
 extern "C" int fn_802554DC(void) {
     if (AmSys_IsReady()) {
-        fn_8028B9A4();
+        AmJvs_Update();
         if (acLib_tail_bss_80679E28.busy == 0) {
             int boards = AmJvs_GetNodeCount();
             if (boards) {
@@ -93,7 +93,7 @@ extern "C" int fn_80255640(int a, int b, int c) {
     if (ret != 0) {
         return ret;
     }
-    while (fn_8028BAD0() == 5) {
+    while (AmJvs_InitStep() == 5) {
         volatile int wait = 0x196E28;
         while (wait-- != 0) {
         }

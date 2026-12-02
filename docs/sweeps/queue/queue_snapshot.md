@@ -328,7 +328,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [ ] N30458b Race_PerFrameTickAndAudio | game/RacePerFrame | 96.03 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N2e1337 fn_801F19C8 | game/Menu801F0CC0 | 96.02 | unqueued near miss (R6 report sweep 11-08)
 - [parked shapesweep3: shapesweep: 4 -> 4 lines ()] N99f091 Terrain_GetGroundHeightWithPenetration | game/Terrain_GetGroundHeight | 95.97 | unqueued near miss (R6 report sweep 11-08)
-- [parked R6: R6: 4 lines: entry schedule of the &cmd.len/&tx.len address CSEs (target lhz;addi tx;lhz;addi cmd). Condition operand orders and temps worse; pragmasweep none.] N6c9729 fn_802854B0 | triforce/jvsio | 95.92 | unqueued near miss (R6 report sweep 11-08)
+- [parked R6: R6: 4 lines: entry schedule of the &cmd.len/&tx.len address CSEs (target lhz;addi tx;lhz;addi cmd). Condition operand orders and temps worse; pragmasweep none.] N6c9729 JvsReq_End | triforce/jvsio | 95.92 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N2eefd8 fn_8019F5BC | game/sprite/fn_8019F5BC | 95.77 | unqueued near miss (R6 report sweep 11-08)
 - [ ] Ndcffba KartPhysics_GroundedMovement | game/KartPhysics_GroundedMovement | 95.73 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N214e14 IsItemSelectAllowed | game/ItemSelectAllowed | 95.72 | unqueued near miss (R6 report sweep 11-08)
@@ -469,7 +469,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked autopipe99: autopipe: pragma/decl best 8 (base 8, GC/1.3.2 -), perm best None] N0d6c5f fn_8017F538 | game/miyazakiconsole/fn_8017F538 | 99.92 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 8 (base 8, GC/1.3.2 -), perm best None] N350d93 CardData_InitDefaults | game/CardData_InitDefaults | 99.92 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 12 (base 12, GC/1.3.2 -), perm best None] N1c0d9a TitleCheck_NewClearedRecord_Race | game/RankLog | 99.88 | autopipe
-- [parked autopipe99: autopipe: pragma/decl best 22 (base 22, GC/1.2.5n -), perm best None] N5542b9 fn_802854B0 | triforce/jvsio | 99.88 | autopipe
+- [parked autopipe99: autopipe: pragma/decl best 22 (base 22, GC/1.2.5n -), perm best None] N5542b9 JvsReq_End | triforce/jvsio | 99.88 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 13 (base 13, GC/1.3.2 -), perm best None] N02a0fd Update__16clRsContinueTaskFv | game/ContinueSceneTick | 99.87 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 15 (base 25, GC/2.6 opt_propagation off), perm best None] N0cc754 UpdateMarkers__9clCrsDispFv | game/anon_80218F40_nm1_tail | 99.85 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 15 (base 15, GC/1.3.2 -), perm best None] Na13349 fn_8017DF00 | game/mapobject/fn_8017DF00 | 99.85 | autopipe
@@ -546,13 +546,13 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked shapesweep: shapesweep: 2 -> 2 lines ()] N4c3081 CardData_InitDefaults | game/CardData_InitDefaults | 99.92 | autopipe
 - [parked shapesweep: shapesweep: 12 -> 12 lines ()] N4fecbb fn_801EE36C | game/fn_801EE36C | 99.91 | autopipe
 - [parked shapesweep: shapesweep: 12 -> 12 lines ()] Nfcf38e SwitchTest_Page | game/SwitchTest_Page | 99.91 | autopipe
-- [parked autopipe99: autopipe: pragma/decl best 22 (base 22, GC/1.2.5n -), perm best None] Na76fec fn_802854B0 | triforce/jvsio | 99.88 | autopipe
+- [parked autopipe99: autopipe: pragma/decl best 22 (base 22, GC/1.2.5n -), perm best None] Na76fec JvsReq_End | triforce/jvsio | 99.88 | autopipe
 - [parked shapesweep: shapesweep: 6 -> 6 lines ()] Ndf56b2 Update__17clFlowCCCharaItemFv | game/FlowCardCheck_nm2 | 99.91 | autopipe
 - [parked shapesweep: shapesweep: 12 -> 12 lines ()] N15e8c4 Draw__Q29nsG2DLoad6clTileFv | game/dtor_801F8214 | 99.90 | autopipe
 - [parked shapesweep: shapesweep: 28 -> 28 lines ()] Nb15e40 TitleCheck_NewClearedRecord_Race | game/RankLog | 99.88 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 13 (base 13, GC/1.3.2 -), perm best None] N27e379 Update__16clRsContinueTaskFv | game/ContinueSceneTick | 99.87 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 15 (base 15, GC/1.3.2 -), perm best None] N9be018 fn_8017DF00 | game/mapobject/fn_8017DF00 | 99.85 | autopipe
-- [parked shapesweep: shapesweep: 4 -> 4 lines ()] Nf368b0 fn_802854B0 | triforce/jvsio | 99.88 | autopipe
+- [parked shapesweep: shapesweep: 4 -> 4 lines ()] Nf368b0 JvsReq_End | triforce/jvsio | 99.88 | autopipe
 - [parked shapesweep: shapesweep: 12 -> 12 lines ()] N56e126 Update__16clRsContinueTaskFv | game/ContinueSceneTick | 99.87 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 15 (base 15, GC/1.3.2 -), perm best None] N6e77c0 Update__20clEnemyThinkBoxVScliFv | game/fn_801E96BC | 99.85 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 23 (base 23, GC/1.3.2 -), perm best None] Nd0a99a __ct__11clEzNamCam2Fii | game/NamCamFlow | 99.84 | autopipe

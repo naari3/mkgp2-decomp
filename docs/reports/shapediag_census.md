@@ -48,7 +48,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 99.93 | game/resultscene/resultscene_nm1 | `result_screen_update` | 620/620 | 9 | register-only |  |
 | 99.92 | game/CardData_InitDefaults | `CardData_InitDefaults` | 218/218 | 0 | order:epilogue (1) |  |
 | 99.89 | game/clFlowCourse | `clFlowCourse_Update` | 1588/1588 | 24 | register-only |  |
-| 99.88 | triforce/jvsio | `fn_802854B0` | 98/98 | 0 | order:load (1) | order:load: registers are identical too: only the schedule differs |
+| 99.88 | triforce/jvsio | `JvsReq_End` | 98/98 | 0 | order:load (1) | order:load: registers are identical too: only the schedule differs |
 | 99.87 | game/NameCheck_CardName | `NameCheck_ScanBannedWords` | 1834/1834 | 46 | register-only |  |
 | 99.85 | game/fn_80243074 | `fn_80243074` | 252/252 | 5 | order:load (1) |  |
 | 99.84 | game/NamCamFlow | `__ct__11clEzNamCam2Fii` | 277/277 | 0 | order:args (2) | order:args: before `bl fn_801F93EC` |

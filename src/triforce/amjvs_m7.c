@@ -1,6 +1,6 @@
 #include <triforce/amjvs_internal.h>
 
-s32 fn_8028B9A4(void) {
+s32 AmJvs_Update(void) {
     u8* count = Jvs_GetNodeCountPtr();
     OSSemaphore* sem;
     JvsMgr* mgr;

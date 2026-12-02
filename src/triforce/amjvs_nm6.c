@@ -114,7 +114,7 @@ s32 AmJvs_QueueNodeRequests(s32 node) {
             ok = (ok != 0) && (JvsReq_Raw(m->arg[i], m->data[i], HandlerRlen(i)) != 0);
         }
     }
-    fn_802854B0();
+    JvsReq_End();
     m->flags &= 0xFFFF;
     m->rawMask = 0;
     memset(m->arg, 0, sizeof(m->arg));

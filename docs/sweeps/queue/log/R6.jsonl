@@ -88,7 +88,7 @@
 {"t": "2026-11-08T05:48:04.257628Z", "who": "R6", "op": "add", "id": "N30458b", "text": "Race_PerFrameTickAndAudio | game/RacePerFrame | 96.03 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:04.317330Z", "who": "R6", "op": "add", "id": "N2e1337", "text": "fn_801F19C8 | game/Menu801F0CC0 | 96.02 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:04.380415Z", "who": "R6", "op": "add", "id": "N99f091", "text": "Terrain_GetGroundHeightWithPenetration | game/Terrain_GetGroundHeight | 95.97 | unqueued near miss (R6 report sweep 11-08)"}
-{"t": "2026-11-08T05:48:04.435785Z", "who": "R6", "op": "add", "id": "N6c9729", "text": "fn_802854B0 | triforce/jvsio | 95.92 | unqueued near miss (R6 report sweep 11-08)"}
+{"t": "2026-11-08T05:48:04.435785Z", "who": "R6", "op": "add", "id": "N6c9729", "text": "JvsReq_End | triforce/jvsio | 95.92 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:04.491294Z", "who": "R6", "op": "add", "id": "N2eefd8", "text": "fn_8019F5BC | game/sprite/fn_8019F5BC | 95.77 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:04.550363Z", "who": "R6", "op": "add", "id": "Ndcffba", "text": "KartPhysics_GroundedMovement | game/KartPhysics_GroundedMovement | 95.73 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:04.606725Z", "who": "R6", "op": "add", "id": "N214e14", "text": "IsItemSelectAllowed | game/ItemSelectAllowed | 95.72 | unqueued near miss (R6 report sweep 11-08)"}

@@ -57,7 +57,7 @@
 55 18 src/triforce/amnet_nm3.c triforce/amnet_nm3 fn_8028CB64 -
 56 19 src/game/objview/fn_8018CFC4.cpp game/objview/fn_8018CFC4 __ct__9clPCFruitFv -
 57 20 src/game/FlowCardCheck_nm1.cpp game/FlowCardCheck_nm1 __ct__12clFlowCCDateFv -
-58 20 src/triforce/jvsio.c triforce/jvsio fn_802854B0 -
+58 20 src/triforce/jvsio.c triforce/jvsio JvsReq_End -
 59 21 src/game/FlowCardCheck_nm1.cpp game/FlowCardCheck_nm1 Update__17clFlowCCCharaItemFv -
 60 22 src/game/anon_80202BCC_nm2.cpp game/anon_80202BCC_nm2 fn_80202E78 -
 61 22 src/game/fn_801D676C.c game/fn_801D676C fn_801D676C -

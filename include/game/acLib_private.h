@@ -51,7 +51,7 @@ int AmJvs_GetCoins(unsigned char board, int *a, unsigned char *b);
 int AmJvs_GetSwitches(unsigned char board, unsigned char **data, unsigned char *players, unsigned char *bits);
 void fn_802895E4(int id, unsigned char b, int a, unsigned int pressed);
 int AmSys_IsReady(void);
-void fn_8028B9A4(void);
+void AmJvs_Update(void);
 unsigned char AmJvs_GetNodeCount(void);
 MediaRequest *fn_80288EAC(void);
 int AmJvs_DecCoin(unsigned char port, unsigned char arg, unsigned short len);
@@ -72,7 +72,7 @@ extern int acLib_tail_bss_806D1AD0;
 extern int acLib_tail_bss_806D1AD4;
 extern void *acLib_tail_data_806D0A90;
 int fn_80294810(int a, int b, int c);
-int fn_8028BAD0(void);
+int AmJvs_InitStep(void);
 void fn_80289C68(int a, int b);
 }
 
