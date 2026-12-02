@@ -1503,11 +1503,30 @@ piece of the port's C++ ABI bridge) and from typed members.
     loses the extab order. What is missing is a function generated last in
     that header (or a later one) that the link drops, e.g. a weak copy kept
     in an earlier unit. The same question decides clMnCardT02.
+  - Also compiler-generated now, as units of their own:
+    StrPcb_RegisterAtExitCleanup (two global objects of a class with an
+    out-of-line destructor), Cleanup_DtorMinimal (an empty global object
+    with an inline destructor; force_active because nothing refers to it),
+    DbgScene_InitAnimSlotArray (`Particle g[500]` with a constructor).
+    A unit needs `extab_padding=b""` in configure.py for the rename step
+    (tools/postprocess_extab_user.py) to run on it, and the object must be
+    deleted once after adding its section to extab_user_renames.json (the
+    json is not a build dependency).
+    DbgScene_InitAnimSlotArray is DbgMenu.cpp's own initializer. Folded in
+    (Particle::Particle, the array defined in DbgMenu.cpp) everything
+    matches except the place: the target has [DbgMenu text][clHidaka_base
+    members, header section][__sinit], we get __sinit before the header
+    section. In-class, out-of-class inline, and inline definitions included
+    at the end of the .cpp all leave it there. Non-inline definitions in
+    the header put __sinit after them but make the class's table strong
+    and last in .data (the target has it first). Same wall as
+    CardCreditFlow; a dropped weak copy generated last in a later header
+    section would explain both (DbgMenu drops one: ~ResCtrl,
+    dtor_80082960, generated mid-unit today).
   - Still hand-written `.ctors` entries (candidates for the same
     restoration; most build tables, not single constants): DNBressInit
     (docs/wip/classes/clDNBress_sinit.patch), RaceDigitPositions,
-    DbgScene_InitAnimSlotArray, Cleanup_DtorMinimal,
-    StrPcb_RegisterAtExitCleanup, Sci2Card_BuildRetryReceiptLine,
+    Sci2Card_BuildRetryReceiptLine,
     sprite/fn_801A1714, CoinReward_lookup, resultscene_init, SpriteHandle,
     clCSResultChallenge, FaceEffect, clGame, clFlowCard, ThinkBoxCreate,
     STLContainer.

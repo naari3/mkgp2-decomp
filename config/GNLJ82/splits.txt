@@ -136,11 +136,13 @@ game/DebugTextOutput.c:
 game/Profiler.c:
 	.text       start:0x8002FF08 end:0x8002FF48
 
-game/Cleanup_DtorMinimal.c:
+game/Cleanup_DtorMinimal.cpp:
 	extab       start:0x800058B0 end:0x800058C0
 	extabindex  start:0x8001F514 end:0x8001F52C
 	.text       start:0x8002FF48 end:0x8002FFB8
 	.ctors      start:0x802E88E4 end:0x802E88E8
+	.bss        start:0x805940E0 end:0x805940EC
+	.sbss       start:0x806D0FB0 end:0x806D0FB8
 
 game/CObjLineBuffer.c:
 	.text       start:0x8002FFB8 end:0x80030010
@@ -469,11 +471,13 @@ game/StrPcb_Lifetime_nm1.cpp:
 game/Clamp.c:
 	.text       start:0x80038778 end:0x800387D8
 
-game/StrPcb_RegisterAtExitCleanup.c:
+game/StrPcb_RegisterAtExitCleanup.cpp:
 	extab       start:0x80005D74 end:0x80005D7C
 	extabindex  start:0x8001F9D0 end:0x8001F9DC
 	.text       start:0x800387D8 end:0x80038824
 	.ctors      start:0x802E88E8 end:0x802E88EC
+	.bss        start:0x80598530 end:0x80598548
+	.sbss       start:0x806D1008 end:0x806D1010
 
 game/STLContainer.cpp:
 	extab       start:0x80005D7C end:0x80005DE0
@@ -3668,11 +3672,12 @@ game/ItemClassTable.c:
 game/autodata/rodata_8032D098.c:
 	.rodata     start:0x8032D098 end:0x8032E648
 
-game/DbgScene_InitAnimSlotArray.c:
+game/DbgScene_InitAnimSlotArray.cpp:
 	extab       start:0x8000B0BC end:0x8000B0C4
 	extabindex  start:0x800236A8 end:0x800236B4
 	.text       start:0x800D2BEC end:0x800D2C28
 	.ctors      start:0x802E8900 end:0x802E8904
+	.bss        start:0x80618C68 end:0x80638068
 
 game/DbgScene_CopyMatrix3x4Transpose.c:
 	.text       start:0x800D2C28 end:0x800D2C8C

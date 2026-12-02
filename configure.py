@@ -964,7 +964,7 @@ config.libs = [
             Object(Matching, "game/DrawEffect_Cb_UVScroll_Tick.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/DrawEffect_Cb_KartHaloPlate_Init.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/DrawEffect_TrailDot_Spawn.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/DbgScene_InitAnimSlotArray.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
+            Object(Matching, "game/DbgScene_InitAnimSlotArray.cpp", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),  #g2
             Object(Matching, "game/DbgScene_CopyMatrix3x4Transpose.c"),  #g2
             Object(Matching, "game/Mtx_TransposeToMtx44.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Vec3_HorizontalYawTo.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
@@ -1199,7 +1199,7 @@ config.libs = [
             Object(Matching, "game/Game_Shutdown.c", extra_cflags=["-Cpp_exceptions on", "-lang=c++"]),
             Object(Matching, "game/BootDispatcher.cpp", mw_version="GC/2.6", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/Profiler.c"),
-            Object(Matching, "game/Cleanup_DtorMinimal.c"),
+            Object(Matching, "game/Cleanup_DtorMinimal.cpp", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
             Object(Matching, "game/Profiler_RecordFrame.c"),
             Object(Matching, "game/MetricsTable.c", extab_padding=b""),
             Object(Matching, "game/LObjList.cpp", extra_cflags=["-Cpp_exceptions on"]),
@@ -1237,7 +1237,7 @@ config.libs = [
             Object(Matching, "game/StrPcb_Lifetime.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"]),
             Object(Matching, "game/StrPcb_Lifetime_get.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"]),
             Object(Matching, "game/StrPcb_Lifetime_nm1.cpp", mw_version="GC/1.3", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred", "-sym on"]),
-            Object(Matching, "game/StrPcb_RegisterAtExitCleanup.c", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/StrPcb_RegisterAtExitCleanup.cpp", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
             Object(Matching, "game/PcbConn_MarkDisabled.c"),
             Object(Matching, "game/PcbConn_RecycleIfOver.c"),
             Object(Matching, "game/Clamp.c"),
