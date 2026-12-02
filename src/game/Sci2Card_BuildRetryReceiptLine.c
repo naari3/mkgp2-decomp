@@ -1,5 +1,9 @@
 #include "game/types/text_word.h"
 #include "game/types/c_region.h"
+/* PlayerData is a C++ struct: its copies are member by member. */
+#pragma cplusplus on
+#include "game/types/PlayerData.h"
+#pragma cplusplus reset
 C_REGION_BEGIN
 /* 23 TUs merged by tools/merge_tus.py, .text 0x80094d80..0x80099994.
  * Each section is the preprocessed original TU with its names suffixed _pN
@@ -158,7 +162,7 @@ extern unsigned char lbl_806D1229;
 extern unsigned char lbl_806D122A;
 extern unsigned char lbl_806D122B;
 extern int lbl_806D123C;
-extern signed char g_playerData[];
+extern PlayerData g_playerData;
 static inline void Sci2Card_SetFailCode(void)
 {
 void *card = Sci2Card_Singleton_Get();
@@ -739,7 +743,7 @@ extern unsigned char lbl_806D1229;
 extern unsigned char lbl_806D122A;
 extern unsigned char lbl_806D122B;
 extern int lbl_806D123C;
-extern signed char g_playerData[];
+extern PlayerData g_playerData;
 static inline void Sci2Card_SetFailCode_p2(void)
 {
 void *card = Sci2Card_Singleton_Get();
@@ -860,7 +864,7 @@ if (!ServiceLatch_CheckTriggered()) {
 lbl_806D1210 = 1;
 return 1;
 }
-card_pack(g_playerData, Sci2Card_BuildRetryReceiptLine_bss_805AC55C, 1);
+card_pack(&g_playerData, Sci2Card_BuildRetryReceiptLine_bss_805AC55C, 1);
 g_cardCmdResult = card_send_track_data(Sci2Card_Singleton_Get(), Sci2Card_BuildRetryReceiptLine_bss_805AC55C, 0x45, 0);
 return 1;
 }
@@ -929,78 +933,7 @@ C_REGION_END
 #pragma use_lmw_stmw on
 #pragma inline_max_size(10000)
 extern "C" {
-#pragma pack(push, 1)
-/* PlayerData::cupRank occupies six words at 0x1BA. */
-struct CardPackedWords {
-    unsigned int word1BA, word1BE, word1C2, word1C6, word1CA, word1CE;
-};
-#pragma pack(pop)
-
-/* fakematch (hand): the snapshot assignment uses the player statistics in
- * three ranges. The const pointer (`T *const`) for the first 0x40 bytes lets MWCC
- * schedule the inventory updates with the copy without spilling offset 0x68.
- * The natural operation is copying the player snapshot. */
-struct CardStatsPrefix {
-    unsigned int word000, word004, word008;
-    unsigned char byte00C;
-    unsigned char byte00D;
-    unsigned short half00E;
-    unsigned short half010;
-    unsigned int word014;
-    unsigned char byte018;
-    unsigned char byte019;
-    unsigned char byte01A;
-    unsigned int word01C, word020, word024, word028, word02C;
-    unsigned int word030, word034, word038, word03C;
-};
-struct CardStatsProgress {
-    unsigned int word040, word044, word048, word04C, word050;
-    unsigned int word054, word058, word05C, word060, word064;
-};
-struct CardStatsRecords {
-    unsigned int word068, word06C, word070, word074, word078;
-    unsigned int word07C, word080, word084, word088, word08C;
-    unsigned int word090, word094, word098, word09C, word0A0;
-    unsigned int word0A4;
-};
-struct CardPlayerStats {
-    CardStatsPrefix prefix;
-    CardStatsProgress progress;
-    CardStatsRecords records;
-};
-struct CardUnlockFlags { unsigned char data[0x79]; };
-struct CardBytes121 { unsigned char data[0x69]; };
-struct CardPlayerInventory {
-    unsigned int unlockIdx;
-    unsigned int word190, word194;
-    unsigned char byte198, byte199, byte19A, byte19B, byte19C;
-    unsigned char byte19D, byte19E, byte19F, byte1A0;
-    unsigned int word1A4;
-    unsigned char byte1A8;
-    unsigned int word1AC;
-    unsigned char byte1B0, byte1B1;
-    unsigned int word1B4;
-    unsigned char byte1B8, byte1B9;
-    struct CardPackedWords words1BA;
-    unsigned int word1D4;
-    unsigned char byte1D8, byte1D9, byte1DA;
-};
-struct CardPlayerSnapshot {
-    CardPlayerStats stats;
-    CardUnlockFlags unlockFlags;
-    CardBytes121 bytes121;
-    CardPlayerInventory inventory;
-
-    CardPlayerSnapshot &operator=(const CardPlayerSnapshot &other) {
-        stats.prefix = other.stats.prefix;
-        stats.progress = other.stats.progress;
-        stats.records = other.stats.records;
-        unlockFlags = other.unlockFlags;
-        bytes121 = other.bytes121;
-        inventory = other.inventory;
-        return *this;
-    }
-};
+typedef PlayerData CardPlayerSnapshot;
 struct CardBackupSnapshot {
     unsigned char prefix000[0x64];
     unsigned char captured;
@@ -1008,9 +941,6 @@ struct CardBackupSnapshot {
     struct CardPlayerSnapshot player;
     int receiptCount;
 };
-typedef char CheckSnapshotSize[sizeof(struct CardPlayerSnapshot) == 0x1DC ? 1 : -1];
-typedef char CheckPackedSize[sizeof(struct CardPackedWords) == 0x18 ? 1 : -1];
-extern struct CardPlayerSnapshot g_playerData_p14;
 extern struct CardBackupSnapshot lbl_80598A60;
 extern void card_backup(void);
 
@@ -1098,7 +1028,7 @@ static inline void CardSM_WriteStart(void)
         lbl_806D1210 = 1;
         return;
     }
-    card_pack(g_playerData, Sci2Card_BuildRetryReceiptLine_bss_805AC55C, 1);
+    card_pack(&g_playerData, Sci2Card_BuildRetryReceiptLine_bss_805AC55C, 1);
     g_cardCmdResult = card_send_track_data(Sci2Card_Singleton_Get(), Sci2Card_BuildRetryReceiptLine_bss_805AC55C, 0x45, 0);
 }
 
@@ -1131,21 +1061,13 @@ static inline unsigned char CardSM_WritePoll(void)
     return 0;
 }
 
-static inline void CardSM_SaveWrittenPlayer(CardBackupSnapshot *backup, CardPlayerSnapshot *player)
+static inline void CardSM_SaveWrittenPlayer(CardBackupSnapshot *backup, PlayerData *player)
 {
-    player->inventory.byte1A0 = 0;
-    player->inventory.byte199 = 0;
-    player->inventory.byte198 = 50;
+    player->b1A0 = 0;
+    player->b199 = 0;
+    player->b198 = 50;
     backup->captured = 1;
-    CardPlayerSnapshot *dest = &backup->player;
-    const CardStatsPrefix *const statsPrefix = &player->stats.prefix;
-
-    dest->stats.prefix = *statsPrefix;
-    dest->stats.progress = player->stats.progress;
-    dest->stats.records = player->stats.records;
-    dest->unlockFlags = player->unlockFlags;
-    dest->bytes121 = player->bytes121;
-    dest->inventory = player->inventory;
+    backup->player = *player;
     card_backup();
 }
 
@@ -1198,7 +1120,7 @@ unsigned char card_rw_state_machine_short(void)
             CardBackupSnapshot *backup = &lbl_80598A60;
             CardSM_CountReceipt(backup);
             if (lbl_806D1225 == 1) {
-                CardSM_SaveWrittenPlayer(backup, &g_playerData_p14);
+                CardSM_SaveWrittenPlayer(backup, &g_playerData);
             }
         }
 
@@ -1253,7 +1175,7 @@ unsigned char card_rw_state_machine(void)
             CardBackupSnapshot *backup = &lbl_80598A60;
             CardSM_CountReceipt(backup);
             if (lbl_806D1225 == 1) {
-                CardSM_SaveWrittenPlayer(backup, &g_playerData_p14);
+                CardSM_SaveWrittenPlayer(backup, &g_playerData);
             }
         }
 
@@ -1410,7 +1332,7 @@ extern unsigned int lbl_805D275C_p6[];
 #pragma inline_max_size(10000)
 extern "C" {
 extern unsigned char lbl_806D1224;
-extern struct CardPlayerSnapshot SetCourseParams_bss_805D275C;
+extern PlayerData SetCourseParams_bss_805D275C;
 extern void Sci2Card_GetResponsePayload(void *card, void *payload);
 extern unsigned char fn_801D4FF4(void *player, const void *raw, unsigned char publish);
 extern void PlayerData_ResetForFlow(void);
@@ -1426,6 +1348,12 @@ extern int lbl_806D1214;
  * - the cast on the snapshot destination keeps it in a pointer temporary.
  * The base classes only exist so that the first copy can be written in
  * pieces (see the fakematch note in the function). */
+#pragma pack(push, 1)
+/* PlayerData::cupRank occupies six words at 0x1BA. */
+struct CardPackedWords {
+    unsigned int word1BA, word1BE, word1C2, word1C6, word1CA, word1CE;
+};
+#pragma pack(pop)
 #pragma pack(push, 4)
 struct CardReadT3 { unsigned int a, b, c; };
 struct CardReadHead { CardReadT3 t; };
@@ -2051,16 +1979,9 @@ C_REGION_END
 extern "C"{
 void card_force_backup_now(void)
 {
-    CardPlayerSnapshot *dst = &lbl_80598A60.player;
-    const CardPlayerStats *const stats = &g_playerData_p14.stats;
-
+    PlayerData *dst = &lbl_80598A60.player;
     lbl_80598A60.captured = 1;
-    dst->stats.prefix = stats->prefix;
-    dst->stats.progress = stats->progress;
-    dst->stats.records = stats->records;
-    dst->unlockFlags = g_playerData_p14.unlockFlags;
-    dst->bytes121 = g_playerData_p14.bytes121;
-    dst->inventory = g_playerData_p14.inventory;
+    *dst = g_playerData;
     card_backup();
 }
 }
