@@ -790,6 +790,12 @@ Tried without result this round:
     order of reference, each flushing its own the same way. So an
     `inline` definition in the main file can explain a main-.text function
     that is generated earlier than its source position says.
+    Exception (12-02, clGame): an inline whose definition comes after the
+    function that names it is not flushed; it is generated at the very end
+    of the unit (and the __sinit/thunks then follow it), but it can no
+    longer be inlined into anything defined before it. clGame and
+    RaceHud_80147470_tail both need "inlined into the destructor, yet
+    generated last"; neither is reproduced yet.
   - RankLog (12-02): teSingleton.h + -sym on generates ~teSingleton after
     GetOrCreate (target: after ~clRankLog) and moves
     DateTitle_GetMonthSeasonIndex; the unit is `noauto`, so the dead
