@@ -189,9 +189,9 @@ extern const char lbl_80312EF4[] = "exec cleaning\n";
 extern const char lbl_80312F04[] = "cleaning error\n";
 extern const char lbl_80312F14[] = "error exec mode %d\n";
 }
-struct CardTaskEntry { clInterface *task; int desc; };
+#include "game/types/CardTaskEntry.h"
 #include "game/types/CardTaskManager.h"
-struct CardTaskDesc { clInterface *(*create)(); const char *text; };
+#include "game/types/CardTaskFactory.h"
 extern "C" { void fn_8011F994(int); extern const char lbl_806D32CC[5],lbl_806D32DC[3],lbl_806D32E0[6]; extern const float lbl_806D32D4,lbl_806D32D8,lbl_806D32E8,lbl_806D32F0; extern float lbl_806D32F4; }
 /* One header per nsWakeup task class: states inline in the class body (the
  * compiler's pointer-to-member constants for them are this unit's .data from
@@ -205,7 +205,7 @@ extern "C" { void fn_8011F994(int); extern const char lbl_806D32CC[5],lbl_806D32
 #include "game/nsWakeup/clCameraChecker.h"
 extern "C" {
 extern char lbl_806D32AC[], lbl_806D32B4[], lbl_806D32BC[], lbl_806D32C4[];
-CardTaskDesc g_cardTaskFactories[4] = {
+CardTaskFactory g_cardTaskFactories[4] = {
     { CardTaskWelcome_New, lbl_806D32AC },
     { CardTaskWaitInput_New, lbl_806D32B4 },
     { CardTaskPrintJob_New, lbl_806D32BC },
@@ -215,7 +215,7 @@ CardTaskDesc g_cardTaskFactories[4] = {
 static inline void AddTask(CardTaskManager *self, clInterface *task, int kind)
 {
     self->entries[self->count].task = task;
-    self->entries[self->count].desc = kind;
+    self->entries[self->count].kind = kind;
     self->count++;
 }
 static inline void Initialize(CardTaskManager *self)
@@ -313,7 +313,7 @@ extern "C" void CardTaskManager_RenderOverlay(CardTaskManager *m) {
     for (int i = 0; i < m->count; i++) {
         CardTaskEntry *e = &m->entries[i];
         clInterface *t = e->task;
-        const char *desc = g_cardTaskFactories[e->desc].text;
+        const char *desc = g_cardTaskFactories[e->kind].text;
         const char *name = lbl_8031285C[t->state];
         if (i > m->current) {
             name = lbl_806D32E0;
