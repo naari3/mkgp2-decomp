@@ -618,7 +618,7 @@
     "extabindex_ItemObjectManager_Init": "@eti_800239FC",
     "@20": "@etb_8000B334",
     "@21": "@eti_800239FC",
-    "__ct__10clNormal3DFPvi": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },

@@ -6,7 +6,8 @@ C_REGION_BEGIN
 #include "game/types/size_t.h"
 C_REGION_END
 #pragma cplusplus on
-#include "game/ObjViewA70C_private.h"
+#include "game/ItemModelTables.h"
+#include "game/types/clNormal3D.h"
 #include "game/types/ItemObjectManager.h"
 
 void *operator new(size_t);
@@ -15,7 +16,6 @@ extern "C" {
 void *memset(void *, int, size_t);
 void AnimStatePool_ZeroInit(void);
 void ItemHitRegistry_Reset(void);
-extern void *lbl_8041BC00[];
 ItemObjectManager g_itemObjectManager;
 
 /* Each slot is reset independently before the shared model is created. */
@@ -30,7 +30,7 @@ static inline void ResetSlots(ItemObject *slot) {
 
 void ItemObjectManager_Init(void) {
     ResetSlots(g_itemObjectManager.slots);
-    g_itemObjectManager.shadowObj = new clNormal3D(lbl_8041BC00[0xAB4 / 4], 1);
+    g_itemObjectManager.shadowObj = new clNormal3D(lbl_8041BC00[0x89].archive, 1);
     AnimStatePool_ZeroInit();
     g_itemObjectManager.frame = 0;
     ItemHitRegistry_Reset();
