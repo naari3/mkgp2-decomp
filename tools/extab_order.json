@@ -47,14 +47,6 @@
     "__dt__7ListMidFv",
     "__dt__8ListBaseFv"
   ],
-  "src/game/LogoAnim.c": [
-    "fn_80141990",
-    "fn_80141454",
-    "fn_801418B8",
-    "dtor_801419C8",
-    "fn_80141A24",
-    "fn_8014196C"
-  ],
   "src/game/CSPartsResultRank.c": [
     "fn_80143E58",
     "fn_80143E80",

@@ -4,8 +4,13 @@ C_REGION_BEGIN
  * A small sprite animation object (resource 0x139F): two layers of the
  * same sprite are scaled and faded in, held, and scaled back out from a
  * frame timer: clCSPartsGoal : clCTaskInterface : clYTaskInterface. The unit
- * emits all three vtables, records and names, and the two inline base
- * destructors at its end.
+ * emits all three vtables, records and names.
+ *
+ * Built with `-inline deferred` and `-sym on` like the original, so the
+ * definitions below are in reverse address order, and the inline members
+ * from clCSPartsGoal.h (Delete, generated first, and the two base
+ * destructors, generated after the constructor) go to that header's .text
+ * after this file's.
  *
  * The update keeps its seven scale/alpha temps at function scope, declared
  * in the order below: MWCC numbers locals in reverse declaration order and
@@ -53,46 +58,19 @@ extern void PreloadResource(int resId);
 extern void MemoryManager_TimedFree(void *p);
 }
 
-#include "game/types/size_t.h"
-void operator delete(void *);
-extern "C" void MemoryManager_TimedFree(void *p);
+#include "game/types/clCSPartsGoal.h"
 
-/* The task interfaces are keyless here: inline destructor, pure task slots.
- * Their vtables and destructors are emitted (weak) at the end of this unit,
- * the first user in link order. */
-class clYTaskInterface {
-public:
-    virtual ~clYTaskInterface() {}
-    virtual void Delete() = 0;
-    virtual void Update() = 0;
-    virtual void Draw() = 0;
-    int id;
-    int f8;
-    int fC;
-    clYTaskInterface(int i) : id(i), f8(0), fC(0) {}
-};
-
-class clCTaskInterface : public clYTaskInterface {
-public:
-    clCTaskInterface(int i) : clYTaskInterface(i) {}
-    virtual ~clCTaskInterface() {}
-    virtual void Delete() = 0;
-    virtual void Update() = 0;
-    virtual void Draw() = 0;
-    static void operator delete(void *p) { MemoryManager_TimedFree(p); }
-};
-struct clCSPartsGoal : clCTaskInterface {
-    void *obj;
-    int done;
-    float t;
-    virtual void Delete();
-    virtual ~clCSPartsGoal();
-    virtual void Update();
-    virtual void Draw();
-    clCSPartsGoal(void *o, int a);
-};
-extern "C++" void clCSPartsGoal::Draw() {
+extern "C" void fn_8014196C(void) {
+    PreloadResource(0x139F);
 }
+
+extern "C++" clCSPartsGoal::clCSPartsGoal(void *o, int a) : clCTaskInterface(a) {
+    obj = o;
+    done = 0;
+    t = 0.0f;
+}
+
+extern "C++" clCSPartsGoal::~clCSPartsGoal() {}
 
 extern "C++" void clCSPartsGoal::Update() {
     clCSPartsGoal *self = this;
@@ -157,20 +135,5 @@ extern "C++" void clCSPartsGoal::Update() {
     }
 }
 
-
-
-extern "C++" clCSPartsGoal::~clCSPartsGoal() {}
-
-extern "C++" clCSPartsGoal::clCSPartsGoal(void *o, int a) : clCTaskInterface(a) {
-    obj = o;
-    done = 0;
-    t = 0.0f;
-}
-
-extern "C" void fn_8014196C(void) {
-    PreloadResource(0x139F);
-}
-
-extern "C++" void clCSPartsGoal::Delete() {
-    delete this;
+extern "C++" void clCSPartsGoal::Draw() {
 }
