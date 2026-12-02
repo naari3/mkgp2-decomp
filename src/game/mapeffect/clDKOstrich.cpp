@@ -124,10 +124,6 @@ static const OstrichDesc sDescs[2] = {
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 
-/* opt_common_subs off: found by tools/pragmasweep.py (keeps the desc
- * pointer increment after the stores). */
-#pragma push
-#pragma opt_common_subs off
 clDKOstrich::clDKOstrich() {
     DebugPrintf(" CreateMapEffect : clDKOstrich\n");
     model = new clNormal3D(sModel, 0);
@@ -144,7 +140,6 @@ clDKOstrich::clDKOstrich() {
         birds[i].frame = 0.0f;
     }
 }
-#pragma pop
 
 clDKOstrich::~clDKOstrich() {
     delete model;

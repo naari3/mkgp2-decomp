@@ -942,11 +942,8 @@ inline ObjPair::ObjPair() {
 }
 
 #pragma use_lmw_stmw on
-/* opt_dead_assignments off: found by tools/pragmasweep.py */
-#pragma opt_dead_assignments off
 
 #pragma use_lmw_stmw reset
-#pragma opt_dead_assignments reset
 
 /* ---- 0x8014CE74..0x8014D540: result-screen 3D part holders (was
  * game/CSPartsHolders.c, merged so fn_8014D038 reaches sPumpPair* /
@@ -1194,7 +1191,6 @@ void clCSSceneAccolade::Destroy() {
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
-#pragma opt_dead_assignments off
 clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     /* local declaration order is load-bearing (register coloring) */
     int cup;
@@ -1375,7 +1371,6 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     }
 }
 #pragma use_lmw_stmw reset
-#pragma opt_dead_assignments reset
 #pragma use_lmw_stmw on
 clCSSceneAccolade::~clCSSceneAccolade() {
     clCSSceneAccolade *self = this;

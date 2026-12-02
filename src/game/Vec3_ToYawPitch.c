@@ -1,4 +1,4 @@
-/* Same compiler setup as Vec3_ToPitch.c: GC/2.7 plus __restrict. */
+/* Same compiler setup as Vec3_ToPitch.c: GC/2.7 (no qualifier needed here). */
 extern const float lbl_806D592C;
 extern const double lbl_806D5940;
 extern const double lbl_806D5948;
@@ -18,7 +18,7 @@ static inline float Vec3_sqrtf(float x) {
 }
 
 #pragma exceptions on
-void Vec3_ToYawPitch(float *__restrict v, float *__restrict outPitch, float *__restrict outYaw) {
+void Vec3_ToYawPitch(float *v, float *outPitch, float *outYaw) {
     float horizontal = Vec3_sqrtf(v[0] * v[0] + v[2] * v[2]);
     float up = -v[1];
 

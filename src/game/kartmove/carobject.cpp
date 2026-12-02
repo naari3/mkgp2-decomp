@@ -238,7 +238,7 @@ extern "C" {
 float SpeedCurve_LookupFromProgress(SpeedCurve *s, float t);
 float SpeedCurve_LookupFromSpeed(SpeedCurve *s, float t);
 
-void fn_8019EB9C(const Matrix44 *__restrict a, Vec3 *out, const Vec3 *__restrict v) {
+void fn_8019EB9C(const Matrix44 *a, Vec3 *out, const Vec3 *v) {
     float vx = v->x;
     float vy = v->y;
     float vz = v->z;
