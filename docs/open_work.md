@@ -182,6 +182,15 @@ strings). Tried without result, so start elsewhere or with a new idea:
   `volatile` and `*(T *)&x` / `(T &)x` within 30 lines of a marker in the top
   28 files of the restoration list was tried without it, one at a time.
   Kept: see commit 2e32b2a78. Nothing else builds OK without its trick.
+- clFlowRound.c fn_801C9288 (lane 2, 2026-12-02): without
+  `opt_common_subs off` the four cases share one load of lbl_806D9D38
+  hoisted above the switch (`fmr f31,f0`), 74 words; `-offset`,
+  `0.0f - k`, `k * -1.0f`, a non-const extern all fail. The constant lives
+  in the shared autodata unit sdata2_806D9560.c; owning the unit's literal
+  pool might be the real fix (not tried).
+- Item_OrbitAnchorKart.c (lane 2, 2026-12-02): the target's empty branch is
+  `bge else; b end`. An empty block, `;`, `if (off) {}`, `len = len;` and an
+  inverted `>=` test drop the `b` (-4); `target = target;` is 8 words off.
 
 Restarted 2026-12-02 (n3 lane 1; lane 2 takes the TUs it restored, see the
 board). Removed: extlib.cpp text/extab order (3bb8e232e), CourseTables.c
