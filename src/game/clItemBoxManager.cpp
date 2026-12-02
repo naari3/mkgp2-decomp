@@ -154,7 +154,6 @@ return n_p5;
 extern "C" void clItemBoxManager_Update_Inner(clItemBoxManager *self_p5);
 extern "C" void clItemBoxManager_Draw_Inner(clItemBoxManager *self_p5);
 
-#pragma auto_inline off
 
 struct Vec3_p5 {
 float x_p5, y_p5, z_p5;
@@ -221,7 +220,6 @@ boxes_p5.push_back_p5(clItemBox_FactoryCreate(entry));
 fn_8016CBAC_p5(table_p5);
 }
 }
-#pragma auto_inline on
 template <> teSingleton<clItemBoxManager>::~teSingleton() {}
 #pragma auto_inline off
 template <> ListImpl<void *>::ListImpl()

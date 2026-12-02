@@ -6,7 +6,6 @@
 #include "game/FlowScene.h"
 #include "game/os_time.h"
 
-#pragma auto_inline off
 
 struct Sprite {
     char pad[0x30];

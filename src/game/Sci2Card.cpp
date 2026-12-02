@@ -330,7 +330,6 @@ extern "C" void Sci2Card_Shutdown(void)
     }
 }
 
-#pragma dont_inline on
 extern "C" Sci2Card *Sci2Card_Singleton_GetOrCreate(void)
 {
     if (s_card == 0) {
@@ -338,7 +337,6 @@ extern "C" Sci2Card *Sci2Card_Singleton_GetOrCreate(void)
     }
     return s_card;
 }
-#pragma dont_inline reset
 
 extern "C" Sci2Card *Sci2Card_Singleton_Get(void)
 {

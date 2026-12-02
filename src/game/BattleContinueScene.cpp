@@ -283,11 +283,9 @@ clRsContinueTaskBT::~clRsContinueTaskBT() {
 }
 
 
-#pragma dont_inline on
 extern "C" clRsContinueTaskBT *clRsContinueTaskBT_Create(int id) {
     return new clRsContinueTaskBT(id);
 }
-#pragma dont_inline reset
 
 
 void clRsContinueTaskBT::Finish() {

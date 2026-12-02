@@ -4948,13 +4948,11 @@ int CarObject_HandleItemEffect(ItemSecondaryLane *self, int itemId) { /* 0x8004F
 }
 #pragma exceptions reset
 
-#pragma auto_inline off
 #pragma exceptions on
 int ItemEffect_SelectAndDispatch_Wrap(ItemEffectTable *self, int itemId, void *itemObj, int arg4) { /* 0x80050010 size:0x20 */
     return ItemEffect_SelectAndDispatch(self, itemId, itemObj, arg4);
 }
 #pragma exceptions reset
-#pragma auto_inline reset
 
 /* Matched (GC/2.6, compiler-emitted extab): the remap scan is an inline
  * returning the pick (keeps the sel<0 branch pair), the ignore-list scan is

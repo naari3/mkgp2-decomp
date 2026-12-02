@@ -180,11 +180,9 @@ void clRsContinueTask::Finish() {
     delete this;
 }
 
-#pragma dont_inline on
 extern "C" clRsContinueTask *clRsContinueTask_Create(int id) {
     return new clRsContinueTask(id);
 }
-#pragma dont_inline reset
 
 clRsContinueTask::~clRsContinueTask() {
     CreditMgr_SetActiveSlot(0);

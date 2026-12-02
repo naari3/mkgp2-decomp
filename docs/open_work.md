@@ -1735,6 +1735,13 @@ piece of the port's C++ ABI bridge) and from typed members.
     (218 lines in 9 files, 150 of them in clCSSceneAttract.cpp). It forgets
     the state at push/pop/reset, quoted includes and conditionals; compare
     main.dol after every run. Run it again after further unit merges.
+  - `#pragma dont_inline on` / `auto_inline off` in src/game tested one by
+    one (remove, rebuild the object, compare its code): 13 of 34 were no
+    longer needed and are gone (clFlowFigureBT, SpeedHud, clPlaneHitManager
+    x2, auto_ONKARTHIT_block, clItemBoxManager, Sci2Card, RacePopups,
+    clDNFlash, WarpZoneVector_Insert, BattleContinueScene, ContinueScene,
+    BBox_Clear). The 21 that remain change code when removed; for those,
+    regalloc_patterns.md section 139 says what to try in the callee.
 
 ### Who is on what (2026-12-01 15:12Z)
 

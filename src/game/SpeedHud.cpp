@@ -154,11 +154,9 @@ clTimDisp::~clTimDisp() {
     delete mark;
 }
 
-#pragma dont_inline on
 extern "C" clTimDisp *clTimDisp_Create(int layer) {
     return new clTimDisp(layer);
 }
-#pragma dont_inline reset
 
 void clTimDisp::SetValue(float v) {
     if (v > lbl_806DC13C) {
