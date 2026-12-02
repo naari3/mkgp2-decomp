@@ -406,16 +406,16 @@ void clCSPartsYNWindow_StartSlotAnim(LapCtrl *self, int idx);
 int clCSPartsYNWindow_TickTimer(char *self);
 void clCSPartsYNWindow_SetTimer(char *self, int v);
 HudPanel *__dt__17clCSPartsYNWindowFv(HudPanel *self, short flag);
-void fn_80147778(void);
+void clCSResultChallenge_InitCenterOffsets(void);
 void clCSResultChallenge_Load(void);
-void fn_801478B0(StepHolder *self);
+void clCSResultChallenge_TickHud(StepHolder *self);
 #ifdef NON_MATCHING
-extern "C" void fn_80147900(HudResSet *set);
+extern "C" void ChallengeResultHud_Update(HudResSet *set);
 #else
-void fn_80147900(struct HudResSet *o);
+void ChallengeResultHud_Update(struct HudResSet *o);
 #endif
-void fn_80147AF4(struct HudResSet *o);
-void fn_80147CE8(struct HudResSet *o);
+void ChallengeResultHud_AnimResult(struct HudResSet *o);
+void ChallengeResultHud_AnimExtra(struct HudResSet *o);
 void Draw__19clCSResultChallengeFv(StepHolder *self);
 void Update__19clCSResultChallengeFv(StepHolder *self);
 struct RecordPanel *__dt__19clCSResultChallengeFv(struct RecordPanel *self, short flag);

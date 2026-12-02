@@ -401,12 +401,12 @@ void clCSPartsYNWindow_StartSlotAnim(LapCtrl *self, int idx);
 int clCSPartsYNWindow_TickTimer(char *self);
 void clCSPartsYNWindow_SetTimer(char *self, int v);
 HudPanel *__dt__17clCSPartsYNWindowFv(HudPanel *self, short flag);
-void fn_80147778(void);
+void clCSResultChallenge_InitCenterOffsets(void);
 void clCSResultChallenge_Load(void);
-void fn_801478B0(StepHolder *self);
-extern "C" void fn_80147900(HudResSet *set);
-void fn_80147AF4(struct HudResSet *o);
-void fn_80147CE8(struct HudResSet *o);
+void clCSResultChallenge_TickHud(StepHolder *self);
+extern "C" void ChallengeResultHud_Update(HudResSet *set);
+void ChallengeResultHud_AnimResult(struct HudResSet *o);
+void ChallengeResultHud_AnimExtra(struct HudResSet *o);
 void Draw__19clCSResultChallengeFv(StepHolder *self);
 void Update__19clCSResultChallengeFv(StepHolder *self);
 struct RecordPanel *__dt__19clCSResultChallengeFv(struct RecordPanel *self, short flag);
@@ -641,7 +641,7 @@ public:
 
 #include "src/game/clCSResultChallenge_text.inc"
 
-extern "C" void fn_80147778(void) {
+extern "C" void clCSResultChallenge_InitCenterOffsets(void) {
     lbl_8048EFB8[0] = 320.0f - lbl_80362620[0];
     lbl_8048EFB8[1] = 262.0f - lbl_80362620[1];
     lbl_8048EFB8[2] = 320.0f - lbl_80362620[2];
@@ -699,8 +699,8 @@ extern "C" void clCSResultChallenge_Load(void) {
 }
 
 #pragma auto_inline off
-extern "C" void fn_801478B0(StepHolder *self) {
-    fn_80147900(self->step);
+extern "C" void clCSResultChallenge_TickHud(StepHolder *self) {
+    ChallengeResultHud_Update(self->step);
     if (self->step->state == 5) {
         self->t = lbl_806D7C2C;
         self->state = 4;
@@ -760,7 +760,7 @@ static inline void HudTail_SetScale(HudResSetView *o, float sx, float sy) {
     }
 }
 
-extern "C" void fn_80147900(HudResSet *set) {
+extern "C" void ChallengeResultHud_Update(HudResSet *set) {
     HudResSetView *o = (HudResSetView *)set;
 
     switch (o->state) {
@@ -792,10 +792,10 @@ extern "C" void fn_80147900(HudResSet *set) {
         }
         break;
     case 2:
-        fn_80147CE8(set);
+        ChallengeResultHud_AnimExtra(set);
         break;
     case 3:
-        fn_80147AF4(set);
+        ChallengeResultHud_AnimResult(set);
         break;
     case 4: {
         HudInput *in = InputMgr_GetPlayer(GetInputManager(), 0);
@@ -812,7 +812,7 @@ extern "C" void fn_80147900(HudResSet *set) {
     o->timer++;
 }
 
-extern "C" void fn_80147AF4(HudResSet *set) {
+extern "C" void ChallengeResultHud_AnimResult(HudResSet *set) {
     HudResSetView *o = (HudResSetView *)set;
 
     if (1 == o->timer) {
@@ -857,7 +857,7 @@ extern "C" void fn_80147AF4(HudResSet *set) {
     }
 }
 
-extern "C" void fn_80147CE8(HudResSet *set) {
+extern "C" void ChallengeResultHud_AnimExtra(HudResSet *set) {
     HudResSetView *o = (HudResSetView *)set;
 
     if (o->timer < 20) {
@@ -1050,7 +1050,7 @@ void clCSResultChallenge::Update() {
         break;
     }
     case 2:
-        fn_801478B0((StepHolder *)this);
+        clCSResultChallenge_TickHud((StepHolder *)this);
         break;
     case 4:
         if (this->t >= 180.0f) {
@@ -1255,5 +1255,5 @@ clCSResultChallenge::~clCSResultChallenge() {
 
 #pragma defer_codegen off
 
-__declspec(section ".ctors") static void *const fn_80147778_ctor_ref = (void *)fn_80147778;
+__declspec(section ".ctors") static void *const fn_80147778_ctor_ref = (void *)clCSResultChallenge_InitCenterOffsets;
 
