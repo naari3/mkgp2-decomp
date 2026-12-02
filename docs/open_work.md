@@ -204,6 +204,10 @@ strings). Tried without result, so start elsewhere or with a new idea:
   +0x30; an inline `PoseSet(&pos, x, y, z)` per vector or one inline taking
   all six floats is 13-14 words off. The target loads all six floats
   before the first store.
+- ShadowAreaMgr.cpp ShadowAreaEntry_Contains (lane 2, 2026-12-02):
+  `d.Sub(p, entry->edges[i].point)` with `entry->edges[i].normal`, per
+  component, an edge-pointer cursor and a reference to the edge are 0x8-0x10
+  shorter than the target (0x150).
 
 Restarted 2026-12-02 (n3 lane 1; lane 2 takes the TUs it restored, see the
 board). Removed: extlib.cpp text/extab order (3bb8e232e), CourseTables.c
