@@ -1,81 +1,83 @@
-#include "game/types/Vec3.h"
+#include "game/types/ItemObject.h"
+#include "game/types/BounceItemWork.h"
+#include "game/types/Vec.h"
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern signed char ItemObject_GetGroundTypeAt(Vec3 *pos, float *outY, int a);
+extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern void Item_DecayVelocityScalar(unsigned char *self, float k);
+extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern void Matrix4_Identity(float *m);
 extern void Mtx44_Scale_PerAxis(float *m, float *src, float x, float y, float z);
 extern void Matrix4_PreMultiplyRotX(float *m, float *src, float a);
 extern void Matrix4_PreMultiplyRotY(float *m, float *src, float a);
-extern void Mtx44_Translate(float *m, float *src, Vec3 *v);
+extern void Mtx44_Translate(float *m, float *src, Vec *v);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float *src);
 
-void fn_80116120(unsigned char *self, unsigned char *ctx)
+void fn_80116120(ItemObject *self, BounceItemWork *sub)
 {
     float m[16];
-    Vec3 pos;
-    Vec3 tpos;
+    Vec pos;
+    Vec tpos;
     float groundY;
 
-    switch ((signed char)self[0xC9]) {
+    switch (self->step) {
     case 0:
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(self + 0x14, 1);
-        *(float *)(ctx + 0x14) = 0.0f;
-        self[0xC9]++;
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        sub->u14.groundY = 0.0f;
+        self->step++;
     case 1:
-        *(float *)(self + 0xBC) += -0.10000000149011612f;
-        *(float *)(self + 0xAC) += 0.034906577318906784f;
-        if (1.570796012878418f < *(float *)(self + 0xAC)) {
-            *(float *)(self + 0xAC) = 1.570796012878418f;
+        self->velocity.y += -0.10000000149011612f;
+        self->rotation.x += 0.034906577318906784f;
+        if (1.570796012878418f < self->rotation.x) {
+            self->rotation.x = 1.570796012878418f;
         }
-        pos = *(Vec3 *)(self + 0xA0);
+        pos = self->position;
         if (ItemObject_GetGroundTypeAt(&pos, &groundY, 0)) {
-            if (*(float *)(self + 0xA4) < groundY) {
-                *(float *)(self + 0xAC) = 1.570796012878418f;
-                *(float *)(self + 0xA4) = 1.0f + groundY;
-                GetSpawnPosition(self + 0xB8, 0.0f, 0.0f, 0.0f);
-                self[0xC9]++;
+            if (self->position.y < groundY) {
+                self->rotation.x = 1.570796012878418f;
+                self->position.y = 1.0f + groundY;
+                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                self->step++;
             }
         } else {
-            self[0xC9] = 3;
+            self->step = 3;
         }
         break;
     case 2:
-        *(float *)(ctx + 0x14) += 0.30000001192092896f;
-        if (0.9900000095367432f < *(float *)(ctx + 0x14)) {
-            *(float *)(ctx + 0x14) = 0.9900000095367432f;
+        sub->u14.groundY += 0.30000001192092896f;
+        if (0.9900000095367432f < sub->u14.groundY) {
+            sub->u14.groundY = 0.9900000095367432f;
         }
-        *(float *)(self + 0x2C) = *(float *)(self + 0x2C) - 0.05000000074505806f;
-        if (*(float *)(self + 0x2C) < 0.0f) {
-            self[0x28] = 0;
-            self[0xC8] = 3;
-            self[0xC9] = 0;
+        self->sprite.alpha = self->sprite.alpha - 0.05000000074505806f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
             return;
         }
         break;
     case 3:
-        *(float *)(self + 0xBC) += -0.10000000149011612f;
-        *(float *)(self + 0xAC) += 0.034906577318906784f;
-        if (1.570796012878418f < *(float *)(self + 0xAC)) {
-            *(float *)(self + 0xAC) = 1.570796012878418f;
+        self->velocity.y += -0.10000000149011612f;
+        self->rotation.x += 0.034906577318906784f;
+        if (1.570796012878418f < self->rotation.x) {
+            self->rotation.x = 1.570796012878418f;
         }
-        *(float *)(self + 0x2C) = *(float *)(self + 0x2C) - 0.10000000149011612f;
-        if (*(float *)(self + 0x2C) < 0.0f) {
-            self[0x28] = 0;
-            self[0xC8] = 3;
-            self[0xC9] = 0;
+        self->sprite.alpha = self->sprite.alpha - 0.10000000149011612f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
             return;
         }
         break;
     }
     Item_DecayVelocityScalar(self, 2.0f);
     Matrix4_Identity(m);
-    Mtx44_Scale_PerAxis(m, m, *(float *)(self + 0xC4), *(float *)(self + 0xC4), *(float *)(self + 0xC4));
-    Matrix4_PreMultiplyRotX(m, m, *(float *)(self + 0xAC));
-    Mtx44_Scale_PerAxis(m, m, 1.0f + *(float *)(ctx + 0x14), 1.0f - *(float *)(ctx + 0x14), 1.0f + *(float *)(ctx + 0x14));
-    Matrix4_PreMultiplyRotY(m, m, *(float *)(self + 0xB0));
-    tpos = *(Vec3 *)(self + 0xA0);
+    Mtx44_Scale_PerAxis(m, m, self->scale, self->scale, self->scale);
+    Matrix4_PreMultiplyRotX(m, m, self->rotation.x);
+    Mtx44_Scale_PerAxis(m, m, 1.0f + sub->u14.groundY, 1.0f - sub->u14.groundY, 1.0f + sub->u14.groundY);
+    Matrix4_PreMultiplyRotY(m, m, self->rotation.y);
+    tpos = self->position;
     Mtx44_Translate(m, m, &tpos);
-    DbgScene_CopyMatrix3x4Transpose(self + 0x48, m);
+    DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
 }

@@ -17,34 +17,14 @@ AnimEntry lbl_80422064[7] = {
     { 13, { 0, 0, 0 }, 0 }
 };
 #pragma force_active reset
+#include "game/types/ItemObject.h"
+#include "game/types/BounceItemWork.h"
 /* fn_80116DD0 (0x80116DD0): item held in the driver's hand: spawn its
  * scaling anim state, follow the hand joint while held, and either launch
  * it (phase 1) or drop it (phase 2). */
 
 typedef float Mtx44[4][4];
 
-typedef struct HeldItemCtx {
-    unsigned char pad00[0x34];
-    unsigned char launchPos[0x38]; /* 0x34 */
-    void *anim;                    /* 0x6C */
-    unsigned char pad70[0x28];
-    void *driver;                  /* 0x98 */
-    unsigned char pad9C[0x4];
-    signed char phase;             /* 0xA0 */
-} HeldItemCtx;
-
-typedef struct HeldItem {
-    unsigned char pad00[0x14];
-    unsigned char sprite[0x14];    /* 0x14 */
-    signed char visible;           /* 0x28 */
-    unsigned char pad29[0x3];
-    float alpha;                   /* 0x2C */
-    unsigned char pad30[0x18];
-    unsigned char mtx[0x80];       /* 0x48 */
-    signed char mode;              /* 0xC8 */
-    unsigned char launches;        /* 0xC9 */
-    signed char state;             /* 0xCA */
-} HeldItem;
 
 extern void *AnimStatePool_Alloc(void *pool);
 extern void AnimStatePool_Free(void *anim);
@@ -55,8 +35,8 @@ extern void AnimState_SetGlobalScale(void *anim, float scale);
 extern void AnimState_Step(void *anim);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, Mtx44 src);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(HeldItem *item, int flag, float a, float b, float c);
-extern void Item_InitLaunchFromKart(HeldItem *item, void *pos, float speed, float b);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int flag, float a, float b, float c);
+extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float speed, float b);
 extern void *KartDriver_GetJointByIdx(void *driver, int idx);
 extern void Matrix4_Identity(Mtx44 m);
 extern void Matrix4_Multiply(Mtx44 a, Mtx44 b, Mtx44 out);
@@ -66,65 +46,65 @@ extern void Mtx_TransposeToMtx44(Mtx44 dst, void *src);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *sprite, int anim, float frame);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *sprite, int enable);
 
-void fn_80116DD0(HeldItem *item, HeldItemCtx *ctx)
+void fn_80116DD0(ItemObject *self, BounceItemWork *w)
 {
     Mtx44 scale;
     Mtx44 m;
 
-    switch (item->state) {
+    switch (self->subStep) {
     case 0:
-        SpriteSlot_SetAnimFrameAndApplyScale(item->sprite, 0, 0.0f);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(item->sprite, 1);
-        ctx->anim = AnimStatePool_Alloc(lbl_80422064);
-        AnimState_SetGlobalScale(ctx->anim, 1.5f);
-        item->visible = 1;
-        item->alpha = 0.0f;
-        item->state++;
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        w->anim = AnimStatePool_Alloc(lbl_80422064);
+        AnimState_SetGlobalScale(w->anim, 1.5f);
+        self->sprite.animated = 1;
+        self->sprite.alpha = 0.0f;
+        self->subStep++;
     case 1:
-        GabyouItem_BuildLocalTransformFromHandJoint(item, 1, 0.0f, 2.7925262f, 1.5f);
-        if (ctx->anim) {
+        GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 0.0f, 2.7925262f, 1.5f);
+        if (w->anim) {
             void *anim;
             float y;
             float z;
-            AnimState_Step(anim = ctx->anim);
+            AnimState_Step(anim = w->anim);
             Matrix4_Identity(scale);
             z = AnimState_GetTotalScaleZ(anim);
             y = AnimState_GetTotalScaleY(anim);
             Mtx44_Scale_PerAxis(scale, scale, AnimState_GetTotalScaleX(anim), y, z);
-            Mtx_TransposeToMtx44(m, item->mtx);
+            Mtx_TransposeToMtx44(m, self->sprite.matrix);
             Matrix4_Multiply(m, scale, m);
-            DbgScene_CopyMatrix3x4Transpose(item->mtx, m);
+            DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
         }
-        if (FinalLapCoinJump_CheckActiveForObject(ctx->driver)) {
-            item->visible = 0;
+        if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
+            self->sprite.animated = 0;
         } else {
-            item->visible = 1;
+            self->sprite.animated = 1;
         }
-        switch (ctx->phase) {
+        switch (w->launch) {
         case 1:
-            item->visible = 1;
-            ctx->phase = 0;
-            if (ctx->anim) {
-                AnimStatePool_Free(ctx->anim);
+            self->sprite.animated = 1;
+            w->launch = 0;
+            if (w->anim) {
+                AnimStatePool_Free(w->anim);
             }
-            ctx->anim = 0;
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(item->sprite, 0);
-            Item_InitLaunchFromKart(item, ctx->launchPos, 5.0f, 0.0f);
-            item->launches++;
-            item->state = 0;
+            w->anim = 0;
+            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+            Item_InitLaunchFromKart(self, &w->anchor, 5.0f, 0.0f);
+            self->step++;
+            self->subStep = 0;
             return;
         case 2:
-            ctx->phase = 0;
-            if (ctx->anim) {
-                AnimStatePool_Free(ctx->anim);
+            w->launch = 0;
+            if (w->anim) {
+                AnimStatePool_Free(w->anim);
             }
-            ctx->anim = 0;
-            item->visible = 0;
-            item->mode = 3;
-            item->launches = 0;
+            w->anim = 0;
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
             return;
         }
         break;
     }
-    Mtx44_GetTranslation_RowMajor(ctx->launchPos, KartDriver_GetJointByIdx(ctx->driver, 12));
+    Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, 12));
 }
