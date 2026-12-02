@@ -7958,7 +7958,7 @@ game/PathData_GetByContext.c:
 	extabindex  start:0x8002837C end:0x80028388
 	.text       start:0x801DC514 end:0x801DC5C0
 
-game/fn_801DC5C0.c:
+game/PathFollower_ReleaseGlobalAlloc.c:
 	extab       start:0x80015910 end:0x80015918
 	extabindex  start:0x80028388 end:0x80028394
 	.text       start:0x801DC5C0 end:0x801DC5F8
@@ -8095,7 +8095,7 @@ game/AI_GetItemList.c:
 game/autodata/data_804E21B0.c:
 	.data       start:0x804E21B0 end:0x804E4828
 
-game/fn_801DE6E8.c:
+game/clEnemyParam_Release.c:
 	extab       start:0x800159C8 end:0x800159D0
 	extabindex  start:0x80028484 end:0x80028490
 	.text       start:0x801DE6E8 end:0x801DE73C

@@ -10,7 +10,7 @@ static inline void DeleteSingleton(void *p) {
     }
 }
 
-void fn_801DE6E8(void) {
+void clEnemyParam_Release(void) {
     if (g_clEnemyParam != 0) {
         DeleteSingleton(g_clEnemyParam);
     }

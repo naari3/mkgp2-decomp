@@ -22,7 +22,7 @@ extern const float lbl_806DA3E0, lbl_806DA3E4;
 extern void *GetEnemyParam(void);
 extern float GetBaseSpeedMax(void *, int, int);
 extern float GetBaseSpeedMin(void *, int, int);
-extern float *fn_801DE7B8(void);
+extern float *EnemyParam_GetKartSpeedScales(void);
 extern void KartController_SetTargetSpeed(void *, float, float);
 extern AISpeedRender *KartController_GetRenderObj(void *);
 extern AISpeedRender *CarObject_GetRenderObj(void *);
@@ -38,7 +38,7 @@ static inline void SetInitialSpeed(int kart) {
     int round = g_roundIndex;
     float max = GetBaseSpeedMax(GetEnemyParam(), cup, round);
     float min = GetBaseSpeedMin(GetEnemyParam(), cup, round);
-    float scale = fn_801DE7B8()[kart];
+    float scale = EnemyParam_GetKartSpeedScales()[kart];
     SetSpeed(ctrl, max * scale, min * scale);
 }
 static inline float LapBonus(void *ctrl, int kart) {

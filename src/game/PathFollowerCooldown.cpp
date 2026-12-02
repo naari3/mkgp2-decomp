@@ -6,9 +6,9 @@
  * not fold. Nothing reads the second.
  */
 extern "C" {
-int fn_801DE7D4(void);
+int PathFollower_GetCooldownSeconds(void);
 int fn_801DE7CC(void);
 }
 
-extern const int lbl_806D1898 = fn_801DE7D4() * 60;
+extern const int g_pathFollowerCooldown = PathFollower_GetCooldownSeconds() * 60;
 extern const int lbl_806D189C = fn_801DE7CC() * 60;

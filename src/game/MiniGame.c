@@ -27,7 +27,7 @@ extern const int MiniGame_GetTimerValue_rodata_80355078[][3][2];
 extern const int MiniGame_GetTimerValue_rodata_803554E0[][3][2];
 extern unsigned char IsCardValid(void);
 void HSD_FObjForceLinearInterp(int);
-void fn_801DE6E8();
+void clEnemyParam_Release();
 void SetCourseScene3D(void *);
 struct CoinTable;
 
@@ -405,7 +405,7 @@ void *MiniGame_CreateByCourseid(void) {
 
 clCGame::~clCGame() {
     HSD_FObjForceLinearInterp(0);
-    fn_801DE6E8();
+    clEnemyParam_Release();
     SetCourseScene3D(0);
 }
 

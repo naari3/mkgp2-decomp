@@ -7,7 +7,7 @@ struct FollowerInput {
 };
 extern "C" {
 extern int g_gameMode, g_totalLaps;
-extern const int lbl_806D1898;
+extern const int g_pathFollowerCooldown;
 extern FollowerInput lbl_806793D8[];
 int PathRule_FindNext(int, int);
 int PathRule_GetKind(int);
@@ -39,7 +39,7 @@ extern "C" void PathFollower_Update(PathFollower *self)
         self->path = self->requested;
         ResetFollower(self);
         self->requested = -1;
-        self->cooldown = lbl_806D1898;
+        self->cooldown = g_pathFollowerCooldown;
     }
     FollowerInput *input = &lbl_806793D8[self->index];
     switch (self->mode) {
@@ -82,7 +82,7 @@ extern "C" void PathFollower_Update(PathFollower *self)
                 self->mode = 0;
                 self->path = PathRule_GetPath(candidate);
                 ResetFollower(self);
-                self->cooldown = lbl_806D1898;
+                self->cooldown = g_pathFollowerCooldown;
                 return;
             }
             break;
@@ -91,7 +91,7 @@ extern "C" void PathFollower_Update(PathFollower *self)
                 self->mode = 1;
                 self->path = PathRule_GetPath(candidate);
                 ResetFollower(self);
-                self->cooldown = lbl_806D1898;
+                self->cooldown = g_pathFollowerCooldown;
                 return;
             }
             break;
@@ -100,7 +100,7 @@ extern "C" void PathFollower_Update(PathFollower *self)
                 self->mode = 2;
                 self->path = PathRule_GetPath(candidate);
                 ResetFollower(self);
-                self->cooldown = lbl_806D1898;
+                self->cooldown = g_pathFollowerCooldown;
                 return;
             }
             break;
@@ -109,7 +109,7 @@ extern "C" void PathFollower_Update(PathFollower *self)
                 self->mode = 3;
                 self->path = PathRule_GetPath(candidate);
                 ResetFollower(self);
-                self->cooldown = lbl_806D1898;
+                self->cooldown = g_pathFollowerCooldown;
                 return;
             }
             break;
@@ -118,7 +118,7 @@ extern "C" void PathFollower_Update(PathFollower *self)
                 self->mode = 4;
                 self->path = PathRule_GetPath(candidate);
                 ResetFollower(self);
-                self->cooldown = lbl_806D1898;
+                self->cooldown = g_pathFollowerCooldown;
                 return;
             }
             break;
