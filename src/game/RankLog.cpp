@@ -94,34 +94,7 @@ extern int RankLog_data_806CF20C;
 extern int g_maxCoins;
 extern const float lbl_806D4DD4;
 
-#pragma pack(push, 1)
-typedef struct PackedWords {
-    unsigned int w1BA, w1BE, w1C2, w1C6, w1CA, w1CE;
-} PackedWords;
-#pragma pack(pop)
-
-typedef struct PlayerData {
-    unsigned int word000, word004, word008;
-    unsigned char byte00C, byte00D;
-    unsigned short wins;
-    unsigned short losses;
-    unsigned int word014;
-    unsigned char byte018, byte019, byte01A;
-    unsigned int w01C, w020, w024, w028, w02C, w030, w034, w038, w03C, w040, w044, w048, w04C, w050, w054, w058, w05C, w060, w064, w068, w06C, w070, w074, w078, w07C, w080, w084, w088, w08C, w090, w094, w098, w09C, w0A0, w0A4;
-    unsigned char bytes0A8[0x79];
-    unsigned char bytes121[0x69];
-    unsigned int word18C, word190, word194;
-    unsigned char b198, b199, b19A, b19B, b19C, b19D, b19E, b19F, b1A0;
-    unsigned int word1A4;
-    unsigned char byte1A8;
-    unsigned int word1AC;
-    unsigned char byte1B0, byte1B1;
-    unsigned int word1B4;
-    unsigned char byte1B8, byte1B9;
-    PackedWords words1BA;
-    unsigned int word1D4;
-    unsigned char byte1D8, byte1D9, byte1DA;
-} PlayerData;
+#include "game/types/PlayerData.h"
 
 #include "game/types/RankEntry.h"
 
@@ -366,7 +339,6 @@ static inline unsigned char IsLocalSlot(int slot)
 
 
 
-extern void __copy(void *, const void *, unsigned long);
 
 
 
@@ -820,99 +792,7 @@ void RankLog_InitStartRace(void *self)
     g_scoreThreshold = -1;
     RankLog_InitStartRace_bss_806D144A = 0;
     g_hitCount = 0;
-    {
-        PlayerData *const dst = &RankLog_bss_805D2F40;
-        const PlayerData *const src = &g_playerData;
-        /* Copy the header independently of the remaining snapshot fields. */
-        dst->word000 = src->word000;
-        dst->word004 = src->word004;
-        dst->word008 = src->word008;
-        dst->byte00C = src->byte00C;
-        dst->byte00D = src->byte00D;
-        dst->wins = src->wins;
-    }
-    {
-        /* End these pointer lifetimes at the first byte-array copy. */
-        PlayerData *const dst = &RankLog_bss_805D2F40;
-        const PlayerData *const src = &g_playerData;
-        dst->losses = src->losses;
-        dst->word014 = src->word014;
-        dst->byte018 = src->byte018;
-        dst->byte019 = src->byte019;
-        dst->byte01A = src->byte01A;
-        dst->w01C = src->w01C;
-        dst->w020 = src->w020;
-        dst->w024 = src->w024;
-        dst->w028 = src->w028;
-        dst->w02C = src->w02C;
-        dst->w030 = src->w030;
-        dst->w034 = src->w034;
-        dst->w038 = src->w038;
-        dst->w03C = src->w03C;
-        dst->w040 = src->w040;
-        dst->w044 = src->w044;
-        dst->w048 = src->w048;
-        dst->w04C = src->w04C;
-        dst->w050 = src->w050;
-        dst->w054 = src->w054;
-        dst->w058 = src->w058;
-        dst->w05C = src->w05C;
-        dst->w060 = src->w060;
-        dst->w064 = src->w064;
-        dst->w068 = src->w068;
-        dst->w06C = src->w06C;
-        dst->w070 = src->w070;
-        dst->w074 = src->w074;
-        dst->w078 = src->w078;
-        dst->w07C = src->w07C;
-        dst->w080 = src->w080;
-        dst->w084 = src->w084;
-        dst->w088 = src->w088;
-        dst->w08C = src->w08C;
-        dst->w090 = src->w090;
-        dst->w094 = src->w094;
-        dst->w098 = src->w098;
-        dst->w09C = src->w09C;
-        dst->w0A0 = src->w0A0;
-        dst->w0A4 = src->w0A4;
-        __copy(dst->bytes0A8, src->bytes0A8, sizeof(src->bytes0A8));
-    }
-    __copy(RankLog_bss_805D2F40.bytes121, g_playerData.bytes121, sizeof(g_playerData.bytes121));
-    {
-        /* The tail has its own non-aliasing copy region after both arrays. */
-        const PlayerData *const src = &g_playerData;
-        PlayerData *const dst = &RankLog_bss_805D2F40;
-        dst->word18C = src->word18C;
-        dst->word190 = src->word190;
-        dst->word194 = src->word194;
-        dst->b198 = src->b198;
-        dst->b199 = src->b199;
-        dst->b19A = src->b19A;
-        dst->b19B = src->b19B;
-        dst->b19C = src->b19C;
-        dst->b19D = src->b19D;
-        dst->b19E = src->b19E;
-        dst->b19F = src->b19F;
-        dst->b1A0 = src->b1A0;
-        dst->word1A4 = src->word1A4;
-        dst->byte1A8 = src->byte1A8;
-        dst->word1AC = src->word1AC;
-        dst->byte1B0 = src->byte1B0;
-        dst->byte1B1 = src->byte1B1;
-        dst->word1B4 = src->word1B4;
-        dst->byte1B8 = src->byte1B8;
-        dst->byte1B9 = src->byte1B9;
-        dst->words1BA.w1BA = src->words1BA.w1BA;
-        dst->words1BA.w1BE = src->words1BA.w1BE;
-        dst->words1BA.w1C2 = src->words1BA.w1C2;
-        dst->words1BA.w1C6 = src->words1BA.w1C6;
-        dst->words1BA.w1CA = src->words1BA.w1CA;
-        dst->words1BA.w1CE = src->words1BA.w1CE;
-        dst->word1D4 = src->word1D4;
-        dst->byte1D8 = src->byte1D8;
-        dst->byte1D9 = src->byte1D9;
-        dst->byte1DA = src->byte1DA;
-    }
+    RankLog_bss_805D2F40 = g_playerData;
 }
 
 void RankLog_Reset(void *self)

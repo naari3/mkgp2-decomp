@@ -232,8 +232,8 @@ void clRsCard::Receipt() {
 
 
 #pragma inline_max_size(1000)
-#include "CardSetupFlowResultPlayerView.h"
-extern "C" { extern ResultPlayerSnapshot g_playerData, SetCourseParams_bss_805D275C; extern char CardSetupFlowResult_data_806D0928[8]; }
+#include "game/types/PlayerData.h"
+extern "C" { extern PlayerData g_playerData, SetCourseParams_bss_805D275C; extern char CardSetupFlowResult_data_806D0928[8]; }
 void clRsCard::Result() {
     FlowTask *task = fn_801F4DC0(this->list.p, 2);
     if (task) {
@@ -251,10 +251,10 @@ void clRsCard::Result() {
             FlowSceneList *list = this->list.p;
             fn_801F4DF0(list, (FlowTask *)new clRsCardT1, 0);
             this->state = 6;
-        } else if ((int)g_playerData.byte1D9 == 2) {
+        } else if ((int)g_playerData.cardState == 2) {
             this->state = 13;
         } else {
-            ResultPlayerSnapshot *player = &g_playerData;
+            PlayerData *player = &g_playerData;
             *player = SetCourseParams_bss_805D275C;
             FlowSceneList *list = this->list.p;
             fn_801F4DF0(list, (FlowTask *)new clRsCardT1, 0);
@@ -325,7 +325,7 @@ void clRsCard::Initial() {
             ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1AD5);
             this->state = 3;
         }
-    } else if ((int)g_playerData.byte1D9 != 2) this->state = 12;
+    } else if ((int)g_playerData.cardState != 2) this->state = 12;
     else if (Sci2Card_GetUnpackStatusCode() == 5) {
         if (Sci2Card_GetReceiptTestFlag()) {
             FlowSceneList *list = this->list.p;
@@ -391,7 +391,7 @@ void clRsCardT1::Update() {
         break;
     case 10:
         if (this->kart.p->busy == 0) {
-            if ((signed char)g_playerData.byte198 <= 0) {
+            if (g_playerData.playsLeft <= 0) {
                 clFlowKart_SetupTextLayout(this->kart.p, 8);
                 this->fader.p->Set(0, lbl_806D1AB0, (short)lbl_806D1AB0);
                 this->phase = 11;
