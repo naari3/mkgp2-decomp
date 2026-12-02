@@ -15,6 +15,7 @@
  * FAKEMATCH: tools/text_order.json moves the four C7Owner destructors
  * behind the Tick functions, tools/data_order.json lays out the class data
  * in the target order (both docs/matching_rules.md §0). */
+#include "game/types/KartDriver.h"
 #include "game/C7ItemOwnersPrivate.h"
 #include "game/MathInline.h"
 #include "game/ItemEffectArmPrivate.h"
@@ -1142,7 +1143,7 @@ int ItemStateSlotC_TryArm(ItemStateSlotC *slot, void *position, void *velocity, 
 /* 0x80053168..0x80053290 (was ItemState_InitKeyframeBufferAndArm.c) */
 extern "C" {
 extern void KartItem_SetCarObjectField2d4Float(void *car, float value);
-extern void *CarObject_GetRenderObj(void *car);
+extern struct KartDriver *CarObject_GetRenderObj(void *car);
 extern void ItemEffectBus_ClearMask(void *bus, unsigned long long mask);
 extern const float lbl_806D27F8;
 extern const float lbl_806D27FC;
@@ -1205,7 +1206,7 @@ void nsCarBodyDamage::clTractorBeamDamage::Init()
     self->timer = 0;
     KartItem_SetCarObjectField2d4Float(self->owner->car, lbl_806D2800);
     self->owner->car[0xD4] = 1;
-    ItemEffectBus_ClearMask(*(void **)((char *)CarObject_GetRenderObj(self->owner->car) + 0x304), 0x20000000000ULL);
+    ItemEffectBus_ClearMask(CarObject_GetRenderObj(self->owner->car)->itemBus, 0x20000000000ULL);
     self->armed = 0;
 }
 
@@ -1237,7 +1238,7 @@ extern "C" int ItemEffect_BossGrab(BossGrabSlot *__restrict slot, const ArmMtx *
     state->position.x=x; state->position.y=y; state->position.z=z;
     state->owner->car->held = 0;
     state->flags = flags;
-    ItemEffectBus_OrMask(*(void **)((char *)CarObject_GetRenderObj(state->owner->car) + 0x304), 0x20000000000ULL);
+    ItemEffectBus_OrMask(CarObject_GetRenderObj(state->owner->car)->itemBus, 0x20000000000ULL);
     return 1;
 }
 
