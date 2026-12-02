@@ -36,26 +36,26 @@ void JumpDistanceMode_PredictLanding(JumpDistanceMode *self) {
     float camZ;
     float camY;
 
-    memcpy(self->sim, CarObject_GetKartMovementPtr(self->car), 0x324);
+    memcpy(self->sim, CarObject_GetKartMovementPtr(self->car), sizeof(JumpSimKart));
     grounded = 0;
     for (i = 0; i < 0xFFFF; i++) {
         if (self->launchTimer < lbl_806DAD70) {
             self->launchTimer += lbl_806DAD74;
             if (self->launchTimer >= lbl_806DAD70) {
-                *(float *)(self->sim + 0x2D4) = lbl_806DAD78;
+                self->sim->steer2d4 = lbl_806DAD78;
             }
         }
         KartMovement_PhysicsStep(self->sim, 1, 0.0f, 0.0f, 0.0f);
-        if (*(unsigned char *)(self->sim + 0x244) == 1) {
+        if (self->sim->gate244 == 1) {
             grounded = 1;
         }
-        if (*(unsigned char *)(self->sim + 0x2BD) == 0) {
+        if (self->sim->airborne == 0) {
             break;
         }
     }
-    land.x = *(float *)(self->sim + 0x40);
-    land.y = *(float *)(self->sim + 0x44);
-    land.z = *(float *)(self->sim + 0x48);
+    land.x = self->sim->pos[0];
+    land.y = self->sim->pos[1];
+    land.z = self->sim->pos[2];
     m = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car));
     root.x = m[3];
     root.y = m[7];
