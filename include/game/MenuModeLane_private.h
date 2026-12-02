@@ -1,6 +1,7 @@
 #ifndef MENU_MODE_LANE_PRIVATE_H
 #define MENU_MODE_LANE_PRIVATE_H
 #include "game/types/size_t.h"
+#include "game/InputJumpMode.h"
 void *operator new(size_t);
 void operator delete(void *) throw();
 #include "game/types/SceneBase.h"
@@ -8,7 +9,7 @@ struct MenuModeBase : SceneBase {
     virtual void _key();
     int cup, course, variant, round, startAnim, timer, itemCount, randomItem;
     int role, modeFlag, items[3], character, kart, mode, roundIndex, cc, gate;
-    void *input;
+    int jumpMode;
     int selection;
     MenuModeBase();
     ~MenuModeBase();
@@ -56,7 +57,6 @@ extern void *MenuScene_vtable_804E5444[], *MenuModeBase_vtable_804E549C[], *lbl_
 extern const float lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
 void fn_8023E808(MenuWidget *, int);
 void fn_80209FA4(); void fn_801F9888();
-void InputCmd_SetGlobalConfig(void *); void *InputCmd_GetGlobalConfig();
 void fn_801F6494(); int fn_801DC868();
 SceneBase *fn_8020CEAC();
 MenuModeBase *fn_80271340(SceneBase *, int, char *, char *, int);
