@@ -75,21 +75,6 @@ struct clRubMark {
     void Show(int item);
 };
 
-/* These holders own the two out-of-line destructors at the end of this TU.
- * Deferred inlining keeps their delete bodies inline at cleanup sites while
- * emitting these ordinary definitions after the primary methods. */
-template <> struct VHolder<clRubBack> {
-    clRubBack *p;
-    VHolder(clRubBack *q) : p(q) {}
-    ~VHolder() throw();
-};
-
-template <> struct VHolder<clRubMark> {
-    clRubMark *p;
-    VHolder(clRubMark *q) : p(q) {}
-    ~VHolder() throw();
-};
-
 struct clRubDisp {
     virtual ~clRubDisp();
     VHolder<clRubMark> icon;
@@ -98,16 +83,6 @@ struct clRubDisp {
     void Update();
     void Show(int item);
 };
-
-/* GC/2.6 -inline deferred emits out-of-line definitions in reverse order.
- * Keep these two definitions first so clRubBack then clRubMark are last. */
-VHolder<clRubMark>::~VHolder() throw() {
-    delete p;
-}
-
-VHolder<clRubBack>::~VHolder() throw() {
-    delete p;
-}
 
 clRubMark::clRubMark()
     : active(0), x(lbl_806DC090), y(lbl_806DC094), item(0), kind(-1), frame(0), loop(0),
