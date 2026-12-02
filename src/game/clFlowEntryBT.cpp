@@ -10,7 +10,7 @@
 
 struct Sprite {
     char pad[0x30];
-    Sprite(int anim, int loop, float x, float y);
+    Sprite(int anim, float x, float y, int loop);
     Sprite(int anim, int loop, float x, float y, float sx, float sy, float a, float b);
 };
 
@@ -287,7 +287,7 @@ clFlowEntryBT::clFlowEntryBT() {
     dialog = 0;
     sync = PcbSyncTable_GetMyValue();
     peerCount = CountPeersInBattleWithRole(g_localPcbRole);
-    icon = new Sprite(0x1E5, 1, lbl_806DACCC, lbl_806DACCC);
+    icon = new Sprite(0x1E5, lbl_806DACCC, lbl_806DACCC, 1);
     fade = new Sprite(0x5B, 0, lbl_806DACB4, lbl_806DACB8, lbl_806DACBC, lbl_806DACBC, lbl_806DACCC, lbl_806DACBC);
     state = -1;
     cleaning = 1;

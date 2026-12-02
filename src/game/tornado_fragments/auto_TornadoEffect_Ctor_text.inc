@@ -9,7 +9,7 @@ extern const float lbl_806D28E0;
 C_REGION_END
 #pragma cplusplus on
 #pragma exceptions on
-TornadoEffect::TornadoEffect(unsigned char a, int b, int c, unsigned char d, float x, float y, float z)
+TornadoEffect::TornadoEffect(unsigned char a, int b, float x, float y, int c, unsigned char d, float z)
 {
     mode = a;
     characterId = c;

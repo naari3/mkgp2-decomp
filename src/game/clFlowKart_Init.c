@@ -1,4 +1,3 @@
-#include "game/types/arg_order.h"
 #include "game/types/PlayerData.h"
 /* clFlowKart owns its methods, lookup tables and compiler-generated RTTI.
  * Deferred generation requires definitions in reverse target-address order.
@@ -95,7 +94,7 @@ static const FKVec s_position = { 10.0f, -5.5f, 3.0f };
 #include "game/types/InputState.h"
 struct FKSprite {
     unsigned char data[0x30];
-    FKSprite ARGS_ORDER((int id, float x, float y, int flag), (int id, int flag, float x, float y));
+    FKSprite (int id, float x, float y, int flag);
     FKSprite(int, int, float, float, float, float, float, float);
 };
 struct FKResource {
@@ -501,9 +500,9 @@ void clFlowKart::UpdateDisplay(int kart) {
     Sprite_Destroy(sprites[3], 1);
     Sprite_Destroy(sprites[4], 1);
     Sprite_Destroy(sprites[5], 1);
-    sprites[3] = new FKSprite ARGS_ORDER((0x16B, lbl_806DA120, lbl_806DA124, 1), (0x16B, 1, lbl_806DA120, lbl_806DA124));
-    sprites[4] = new FKSprite ARGS_ORDER((0x16B, lbl_806DA120, lbl_806DA128, 1), (0x16B, 1, lbl_806DA120, lbl_806DA128));
-    sprites[5] = new FKSprite ARGS_ORDER((0x16B, lbl_806DA120, lbl_806DA12C, 1), (0x16B, 1, lbl_806DA120, lbl_806DA12C));
+    sprites[3] = new FKSprite (0x16B, lbl_806DA120, lbl_806DA124, 1);
+    sprites[4] = new FKSprite (0x16B, lbl_806DA120, lbl_806DA128, 1);
+    sprites[5] = new FKSprite (0x16B, lbl_806DA120, lbl_806DA12C, 1);
     {
     int arr[5] = {0x16B4, 0x16B3, 0x16B2, 0x16B1, 0x16B0};
     for (int a = 0; a < 5 - clFlowKart_UpdateDisplay_data_8049BB30[level][kart][0]; a++) Sprite_SetAnimParam(sprites[3], arr[a], -1);

@@ -59,7 +59,7 @@ clCGameDemoWC::clCGameDemoWC()
     clNormal3D_SetScale(normal, lbl_806D4F94, 0, lbl_806D4F98, lbl_806D4F94, lbl_806D4F94);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
-    tornado = new DemoTornado(0, driver, g_characterId, 0, lbl_806D4F94, lbl_806D4F94, lbl_806D4F94);
+    tornado = new DemoTornado(0, driver, lbl_806D4F94, lbl_806D4F94, g_characterId, 0, lbl_806D4F94);
     joint = ResolveJointByName(normal, clCGameDemoWC_Ctor_data_806CF2CC);
     event = 0;
     aux = new DemoWCAux;

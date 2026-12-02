@@ -15,7 +15,6 @@
  * clCSPartsExplain and clCSPartsSales2 had to use their real members.
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
-#include "game/types/arg_order.h"
 #include "game/types/bitfields.h"
 #include "game/types/size_t.h"
 #include "game/singleton.h"
@@ -1498,7 +1497,7 @@ public:
 class TornadoFx {
 public:
     char data[0x154];
-    TornadoFx(int a, void *kart, int id, int b, float x, float y, float z);
+    TornadoFx(int a, void *kart, float x, float y, int id, int b, float z);
 };
 
 struct SprNodeBase {
@@ -1601,7 +1600,7 @@ public:
         pos[2] = lbl_806D8064;
         robj = new KartDrv;
         KartDriver_InitFull(robj, 0, id, mtx, slot, 0, 0);
-        effect = new TornadoFx(0, robj, id, 1, lbl_806D8064, lbl_806D8064, lbl_806D8064);
+        effect = new TornadoFx(0, robj, lbl_806D8064, lbl_806D8064, id, 1, lbl_806D8064);
     }
 };
 
@@ -2360,7 +2359,7 @@ public:
 class RaceCamera {
 public:
     char data[0x2C];
-    RaceCamera ARGS_ORDER((float a, int w, float b, int h, void *lights), (int w, int h, void *lights, float a, float b));
+    RaceCamera (float a, float b, int w, int h, void *lights);
 };
 
 class RaceDriver {
@@ -2372,7 +2371,7 @@ public:
 class RaceTornado {
 public:
     char data[0x154];
-    RaceTornado(int a, RaceDriver *drv, int character, int b, float x, float y, float z);
+    RaceTornado(int a, RaceDriver *drv, float x, float y, int character, int b, float z);
 };
 
 class clCSPartsSales2 : public SceneBase {
@@ -4237,7 +4236,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     g_courseVariantIdx = 0;
     env = new RaceInputManager;
     lights = (HsdObj *)HSD_LObjLoadDesc(GetCourseDataPtr());
-    camera = (VObj *)new RaceCamera ARGS_ORDER((lbl_806D80C0, 0x200, lbl_806D8184, 0x200, lights), (0x200, 0x200, lights, lbl_806D80C0, lbl_806D8184));
+    camera = (VObj *)new RaceCamera (lbl_806D80C0, lbl_806D8184, 0x200, 0x200, lights);
     SetActiveCamera(0, (int)camera);
     g_raceCamera = camera;
     for (i = 0; i < 11; i++) {
@@ -4252,7 +4251,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
             if (drivers[i] != 0) {
                 KartDriver_Init(drivers[i], 0, clCSSceneAttract_rodata_80367200[i].character, mtx[i], i, 0, 0);
             }
-            effects[i] = new RaceTornado(0, drivers[i], clCSSceneAttract_rodata_80367200[i].character, 1, lbl_806D8064, lbl_806D8064, lbl_806D8064);
+            effects[i] = new RaceTornado(0, drivers[i], lbl_806D8064, lbl_806D8064, clCSSceneAttract_rodata_80367200[i].character, 1, lbl_806D8064);
             TireEffect_ResetSpin(effects[i], lbl_806D8064, lbl_806D8068);
             if (i == 0) {
                 g_playerRenderObj = (unsigned int)drivers[i];
@@ -4788,7 +4787,7 @@ extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg) {
                 if (self->drivers[i] != 0) {
                     KartDriver_Init(self->drivers[i], 0, k[i].character, self->mtx[i], i, 0, 2);
                 }
-                self->effects[i] = new TornadoFx(0, self->drivers[i], k[i].character, 1, 0.0f, 0.0f, 0.0f);
+                self->effects[i] = new TornadoFx(0, self->drivers[i], 0.0f, 0.0f, k[i].character, 1, 0.0f);
                 TireEffect_ResetSpin(self->effects[i], 0.0f, 1.0f);
                 if (i == 0) {
                     g_playerRenderObj = (unsigned int)self->drivers[i];
@@ -5542,7 +5541,7 @@ clCSPartsSales::clCSPartsSales(int a)
         PSMTXIdentity(mtx[i]);
         drivers[i] = new KartDrv;
         KartDriver_Init(drivers[i], 0, lbl_80364B10[i], mtx[i], i, 0, 0);
-        effects[i] = new TornadoFx(0, drivers[i], lbl_80364B10[i], 1, lbl_806D8064, lbl_806D8064, lbl_806D8064);
+        effects[i] = new TornadoFx(0, drivers[i], lbl_806D8064, lbl_806D8064, lbl_80364B10[i], 1, lbl_806D8064);
         jobjs[i] = 0;
         TornadoEffect_SetFlagC0(effects[i]);
         hidden[i] = 1;

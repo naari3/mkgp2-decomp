@@ -1,6 +1,5 @@
 #include "game/singleton.h"
 extern "C" { unsigned char fn_8016C360(int); void fn_8016C394(int); }
-#include "game/types/arg_order.h"
 /* JumpDistanceMode_Init (0x80213210): constructor of the jump-distance
  * minigame mode. Builds the player kart, camera, HUD, goal lines and
  * landing-grid objects. */
@@ -149,14 +148,14 @@ void SetRumbleOutput(int a, int b);
 #include "game/types/KartDriver.h"
 
 struct InputManager { char data[0x37C]; InputManager(); ~InputManager(); };
-struct Camera { virtual ~Camera(); char data[0x28]; Camera ARGS_ORDER((float,float,int,int,int),(int,int,int,float,float)); };
-struct CarObject { virtual void v0(); virtual ~CarObject(); char pad004[0xD4-4]; unsigned char stepping; char tail[0x118-0xD5]; CarObject(int,int,int,int,int,int,int,int,float,float,float); };
+struct Camera { virtual ~Camera(); char data[0x28]; Camera (float, float, int, int, int); };
+struct CarObject { virtual void v0(); virtual ~CarObject(); char pad004[0xD4-4]; unsigned char stepping; char tail[0x118-0xD5]; CarObject(int, int, float, float, float, int, int, int, int, int, int); };
 static inline int GetCC() { return g_ccClass; }
 static inline int GetChara() { return g_characterId; }
-struct CtorCar { char data[0x118]; CtorCar(int,int,int,int,int,int,int,int,float,float,float); };
+struct CtorCar { char data[0x118]; CtorCar(int, int, float, float, float, int, int, int, int, int, int); };
 struct PlayerCar : CtorCar {
     PlayerCar(Vec *pos, int chara, int cc)
-        : CtorCar(GetDisplayBufferIndex(), chara, cc, 0, 1, 7, 0, 0, pos->x, pos->z, GetCourseStartYaw()) {}
+        : CtorCar(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 1, 7, 0, 0) {}
 };
 struct ItemSlot { char data[0x44]; ItemSlot(int arg); ~ItemSlot(); };
 struct LakituStart { char data[0x58]; LakituStart(const void *,int,float,float,float); ~LakituStart(); };
@@ -425,7 +424,7 @@ clCGameDN::clCGameDN() {
     CourseObjectManager_Init();
     env = new InputManager;
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
-    camera = new Camera ARGS_ORDER((lbl_806DAE08, lbl_806DAD88, 0x100, 0x100, (int)lights), (0x100, 0x100, (int)lights, lbl_806DAE08, lbl_806DAD88));
+    camera = new Camera (lbl_806DAE08, lbl_806DAD88, 0x100, 0x100, (int)lights);
     SetActiveCamera(0, camera);
     g_raceCamera = camera;
     ProcessSystemTick(0);

@@ -134,7 +134,7 @@ struct DemoDriver : DemoDriverBase {
 
 struct DemoTornado {
     unsigned char opaque[0x154];
-    DemoTornado(unsigned char a, DemoDriver *driver, int character, unsigned char b, float x, float y, float z);
+    DemoTornado(unsigned char a, DemoDriver *driver, float x, float y, int character, unsigned char b, float z);
 };
 
 struct DemoRoot {

@@ -1,4 +1,3 @@
-#include "game/types/arg_order.h"
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /* Exact asm_fn implementation for the remaining RivalRun unit members. */
@@ -1877,16 +1876,16 @@ void operator delete(void *p);
 
 typedef struct RIVec { float x, y, z; } RIVec;
 struct RIInputManager { char data[0x37C]; RIInputManager(); };
-struct RICamera { char data[0x2C]; RICamera ARGS_ORDER((float a, float b, int w, int h, int target), (int w, int h, int target, float a, float b)); };
+struct RICamera { char data[0x2C]; RICamera (float a, float b, int w, int h, int target); };
 struct RICarObject {
     char data[0x118];
-    RICarObject(int disp, int chara, int cc, int a, int b, int c, int d, int e, float x, float z, float yaw);
+    RICarObject(int disp, int chara, float x, float z, float yaw, int cc, int a, int b, int c, int d, int e);
 };
 static inline int RIGetCC() { return (int)g_ccClass; }
 static inline int RIGetChara() { return (int)g_characterId; }
 struct RIPlayerCar : RICarObject {
     RIPlayerCar(RIVec *pos, int chara, int cc)
-        : RICarObject(GetDisplayBufferIndex(), chara, cc, 0, 1, -1, 0, 0, pos->x, pos->z, GetCourseStartYaw()) {}
+        : RICarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 1, -1, 0, 0) {}
 };
 struct RIRenderObj { char pad0[0x238]; int x238; };
 struct RIPathManager {
@@ -1927,7 +1926,7 @@ struct RIRival {
 };
 struct RIRivalCar : RICarObject {
     RIRivalCar(RIVec *pos, int cc, int lod)
-        : RICarObject(6, 0, cc, 0, 0, lod, 0, 0, pos->x, pos->z, GetCourseStartYaw()) {}
+        : RICarObject(6, 0, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 0, lod, 0, 0) {}
 };
 struct RILakituStart { char data[0x58]; RILakituStart(const void *data, int arg, float x, float y, float z); };
 struct RIScene3D { char data[0x3084]; RIScene3D(int name); };
@@ -1973,7 +1972,7 @@ clCGameRB::clCGameRB() {
     input = new RIInputManager;
     CourseData_GetOrCreate(6, 0, 0);
     renderTarget = HSD_LObjLoadDesc(GetCourseDataPtr());
-    camera = new RICamera ARGS_ORDER((1000.0f, 0.1f, 0x100, 0x100, renderTarget), (0x100, 0x100, renderTarget, 1000.0f, 0.1f));
+    camera = new RICamera (1000.0f, 0.1f, 0x100, 0x100, renderTarget);
     SetActiveCamera(0, camera);
     *(RICamera **)&g_raceCamera = camera;
     ProcessSystemTick(0);

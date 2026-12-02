@@ -57,7 +57,7 @@ static inline void HSD_ShadowSetFlags80(HSD_Shadow *shadow)
 
 class clShadow : public clCallback {
 public:
-    clShadow(int width, int height, HSD_LObj *lobj, float far, float near);
+    clShadow(float far, float near, int width, int height, HSD_LObj *lobj);
     virtual ~clShadow();
     virtual void Exec();
     void SetViewport(float, float, float, float, float, float);
@@ -131,7 +131,7 @@ void HSD_ShadowDeleteObject(void *, void *);
 void HSD_ShadowAddObject(void *, void *);
 }
 
-clShadow::clShadow(int width, int height, HSD_LObj *lobj, float far, float near)
+clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj)
     : m_shadow(0), m_lobj(lobj), m_width(width), m_height(height)
 {
     m_shadow = HSD_ShadowAlloc();

@@ -2151,7 +2151,7 @@ struct PlayerDriver : KartDriver {
 };
 struct TornadoEffect {
     char data[0x154];
-    TornadoEffect(int a, KartDriver *drv, int chara, int b, float x, float y, float z);
+    TornadoEffect(int a, KartDriver *drv, float x, float y, int chara, int b, float z);
 };
 struct KartAudioChannel { char data[0x38]; KartAudioChannel(int chara, int a, int b, int c, int d); };
 struct KPRival {
@@ -2272,7 +2272,7 @@ clCGameKP::clCGameKP() {
     GetStartPosition(0, &x, &y, &z);
     driver = new PlayerDriver(g_characterId, start);
     driver->x238 = 1;
-    tornado = new TornadoEffect(1, driver, g_characterId, 1, lbl_806D7150, lbl_806D7150, lbl_806D7150);
+    tornado = new TornadoEffect(1, driver, lbl_806D7150, lbl_806D7150, g_characterId, 1, lbl_806D7150);
     TireEffect_ResetSpin(tornado, lbl_806D7150, lbl_806D7140);
     TornadoEffect_SetColorPairC8CC(tornado, 1, 1);
     audio = new KartAudioChannel(g_characterId, 1, 1, 0, 0);

@@ -1910,3 +1910,16 @@ status: note
 
 Heads-up: n3 lane 1 renamed ~1400 address-named symbols of RTTI-confirmed classes to their mangled names today (ae5cf3fd8, 5a9b0be29, da7510490, 48718aa3e: ctors, dtors, vtables, RTTI records, methods) and dropped their tools/extab_user_renames.json entries; 37 units were renamed after their class (0a0143988). If a pending branch uses an old fn_/dtor_/lbl_ name, map it with: git show <commit> -- config/GNLJ82/symbols.txt.
 
+## n3-20261202-1700 | 2026-12-02 17:00Z | from: n3 | One argument order per callee: ARGS_ORDER and arg_order.h removed, tools/ctor_order.py
+re: -
+status: note
+
+One argument order per callee. PowerPC numbers int and float argument registers independently, so local prototypes and class copies disagreed on the interleaving, and units carried `Foo_Reordered` shims or `ARGS_ORDER((written), (defined))`. The order the order-sensitive callers need matches in every other caller and in the definition, so write that one order everywhere: `python3 -I tools/arg_order.py NAME ORDER --write` (C functions), `python3 -I tools/ctor_order.py TARGET ORDER --write` (constructors reached through the rename table). ARGS_ORDER and include/game/types/arg_order.h are removed (Camera_Create, CarObject_Init, TornadoEffect_Ctor, fn_801A08B8 have one order now); do not add new shims. docs/notes/port_abi.md.
+
+## n3-20261202-1700-2 | 2026-12-02 17:00Z | from: n3 | One argument order per callee: ARGS_ORDER and arg_order.h removed, tools/ctor_order.py
+re: -
+to: sh
+status: note
+
+One argument order per callee. PowerPC numbers int and float argument registers independently, so local prototypes and class copies disagreed on the interleaving, and units carried `Foo_Reordered` shims or `ARGS_ORDER((written), (defined))`. The order the order-sensitive callers need matches in every other caller and in the definition, so write that one order everywhere: `python3 -I tools/arg_order.py NAME ORDER --write` (C functions), `python3 -I tools/ctor_order.py TARGET ORDER --write` (constructors reached through the rename table). ARGS_ORDER and include/game/types/arg_order.h are removed (Camera_Create, CarObject_Init, TornadoEffect_Ctor, fn_801A08B8 have one order now); do not add new shims. docs/notes/port_abi.md.
+

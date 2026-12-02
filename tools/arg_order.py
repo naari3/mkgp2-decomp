@@ -104,4 +104,5 @@ def main():
             if write: open(f, 'w').write(new)
     print('rewrote' if write else 'would rewrite', total, 'declarations and calls')
 
-main()
+if __name__ == '__main__':
+    main()

@@ -283,7 +283,6 @@ static inline int RC_PastGoal(RCVec3 *p, RCGoal *goal)
  */
 }
 extern "C" {
-#include "game/types/arg_order.h"
 /* === extracted from auto_ReverseChallenge_Ini_text === */
 /* Copy into the TU between forward decls and function bodies; */
 /* keep emit order = target section layout (do not sort). */
@@ -361,15 +360,14 @@ void operator delete(void *p);
 
 typedef struct RCVec { float x, y, z; } RCVec;
 struct RCInputManager { char data[0x37C]; RCInputManager(); };
-struct RCCamera { char data[0x2C]; RCCamera ARGS_ORDER((float a, float b, int w, int h, int target), (int w, int h, int target, float a, float b)); };
+struct RCCamera { char data[0x2C]; RCCamera (float a, float b, int w, int h, int target); };
 struct RCCarObject {
     char data[0x118];
-    RCCarObject(int disp, int chara, int a, int b, int c, int d, int e, int f, float x, float z, float yaw);
+    RCCarObject(int disp, int chara, float x, float z, float yaw, int a, int b, int c, int d, int e, int f);
 };
 struct RCPlayerCar : RCCarObject {
     RCPlayerCar(RCVec *pos, int chara)
-        : RCCarObject(GetDisplayBufferIndex(), chara, 0, 0, 1, 0, 0, 0, pos->x, pos->z,
-                      BuildOrientationFromYaw(GetCourseStartYaw() + 3.141592f)) {}
+        : RCCarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, BuildOrientationFromYaw(GetCourseStartYaw() + 3.141592f), 0, 0, 1, 0, 0, 0) {}
 };
 struct RCRenderObj { char pad0[0x238]; int x238; };
 struct RCLakituStart { char data[0x58]; RCLakituStart(const void *data, int arg, float x, float y, float z); };
@@ -450,7 +448,7 @@ clCGameWC::clCGameWC() {
     CourseObjectManager_Init();
     environment = new RCInputManager;
     renderTarget = HSD_LObjLoadDesc(GetCourseDataPtr());
-    camera = new RCCamera ARGS_ORDER((1000.0f, 0.1f, 0x100, 0x100, renderTarget), (0x100, 0x100, renderTarget, 1000.0f, 0.1f));
+    camera = new RCCamera (1000.0f, 0.1f, 0x100, 0x100, renderTarget);
     SetActiveCamera(0, camera);
     *(RCCamera **)&g_raceCamera = camera;
     ProcessSystemTick(0);

@@ -232,7 +232,7 @@ int clFlowClass::Update() {
         }
         if (g_gameMode != 2 && !self->indicatorStarted && self->elapsed > lbl_806D9B20) {
             self->indicatorStarted=1;
-            self->indicator = new ClassSprite(0x14,(unsigned char)1,lbl_806D9B24,lbl_806D9B28);
+            self->indicator = new ClassSprite(0x14, lbl_806D9B24, lbl_806D9B28, (unsigned char)1);
         }
         for (int i=0;i<3;++i) {
             ClassAnims anims = *(const ClassAnims*)(data+0x3FC);
@@ -248,8 +248,8 @@ int clFlowClass::Update() {
         if (self->count==0 && self->elapsed > lbl_806D9B30) {
             lbl_806D184C=1; lbl_806D184D=0;
             FlowTimer_Set(self->timeLeft);
-            self->left = new ClassSprite(0x9C,(unsigned char)1,lbl_806D9B34,lbl_806D9B38);
-            self->right = new ClassSprite(0x9C,(unsigned char)1,lbl_806D9B3C,lbl_806D9B38);
+            self->left = new ClassSprite(0x9C, lbl_806D9B34, lbl_806D9B38, (unsigned char)1);
+            self->right = new ClassSprite(0x9C, lbl_806D9B3C, lbl_806D9B38, (unsigned char)1);
             SetRumbleOutput(0,1); if (g_gameMode != 2) SetRumbleOutput(1,1);
             self->advance=1;
         }

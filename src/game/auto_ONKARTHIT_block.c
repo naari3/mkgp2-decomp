@@ -1,4 +1,3 @@
-#include "game/types/arg_order.h"
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 
@@ -1776,7 +1775,7 @@ struct Owned80052AD4 {
 };
 struct Owned80052B50 {
     char opaque[0x154];
-    Owned80052B50 ARGS_ORDER((int, struct Owned80052C48 *, float, float, int, int, float), (int, struct Owned80052C48 *, int, int, float, float, float));
+    Owned80052B50 (int, struct Owned80052C48 *, float, float, int, int, float);
     ~Owned80052B50();
 };
 struct Owned80052BCC {
@@ -2048,8 +2047,7 @@ public:
     unsigned char autoRunMode(int pathId) const {
         return pathId == -1 && slot10 == 4 && (int)g_gameMode == 1;
     }
-    clCarObject(int slot, int character, int a18, int a1c, unsigned char isPlayer, int pathId,
-                int camArg, unsigned char flag21, float x, float y, float z);
+    clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, int camArg, unsigned char flag21);
     /* ApplyIncomingItem is the key function (first declared, defined here
      * as a member, so the __vt__9clCGameKP, the RTTI and the `this -= 12` thunks are
      * generated in this unit). The declaration order also gives the order of
@@ -4147,8 +4145,7 @@ C_REGION_END
 #pragma cplusplus on
 #pragma exceptions on
 #define gCarList (*(clCollPlayer **)&g_carObjectList)
-clCarObject::clCarObject(int slot, int character, int a18, int a1c, unsigned char isPlayer, int pathId,
-                     int camArg, unsigned char flag, float x, float y, float z)
+clCarObject::clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, int camArg, unsigned char flag)
     : clItemBoxResponder(&position), clHitReaction(),
       slot10(slot), character14(character), arg18(a18), arg1c(a1c), isPlayer20(isPlayer), flag21(flag),
       audio(new ((const char *)lbl_806D27DC, 0x180) Owned80052D40(character14, isPlayer, isPlayer,
@@ -4158,7 +4155,7 @@ clCarObject::clCarObject(int slot, int character, int a18, int a1c, unsigned cha
       driver(new ((const char *)lbl_806D27DC, 0x182) Owned80052C48(slot10, character14, matrix,
             ((int (*)(int))GetKartStartSlot)(slot10), 0, a1c)),
       input(new ((const char *)lbl_806D27DC, 0x183) Owned80052BCC(0x3c)),
-      tornado(new ((const char *)lbl_806D27DC, 0x184) Owned80052B50 ARGS_ORDER((1, driver.get(), x, 0.0f, character14, isPlayer20, y), (1, driver.get(), character14, isPlayer20, x, 0.0f, y))),
+      tornado(new ((const char *)lbl_806D27DC, 0x184) Owned80052B50 (1, driver.get(), x, 0.0f, character14, isPlayer20, y)),
       camera(new ((const char *)lbl_806D27DC, 0x185) Owned80052AD4(character14, a1c,
             ((int (*)(int))GetKartStartSlot)(slot10), movement.get(), isPlayer, camArg, 0, z)),
       fade(new ((const char *)lbl_806D27DC, 0x186) Owned80052A58(movement.p, tornado.p, camera.getV(), isPlayer)),

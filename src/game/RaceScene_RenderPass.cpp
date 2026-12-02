@@ -1,6 +1,5 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its __vt__9clCGameKP, base list and RTTI; deferred generation reverses method order. */
-#include "game/types/arg_order.h"
 #include "game/types/PlayerData.h"
 /* RaceScene_Init (0x800A1D80): constructor of the race scene. Builds the
  * course, camera, player kart, path manager, Lakitu, HUD and the per-race
@@ -21,7 +20,7 @@ struct CarObject {
     unsigned char data[0x104];
     struct ItemSelect *itemSelect;
     unsigned char data108[0x118 - 0x108];
-    CarObject ARGS_ORDER((int displayIdx, int charId, float x, float y, float yaw, int ccClass, int variant, int human, int team, int local, int ghost), (int displayIdx, int charId, int ccClass, int variant, int human, int team, int local, int ghost, float x, float y, float yaw));
+    CarObject (int displayIdx, int charId, float x, float y, float yaw, int ccClass, int variant, int human, int team, int local, int ghost);
 };
 
 #include "game/types/PathManager.h"
@@ -566,7 +565,7 @@ clGameSingle::clGameSingle()
     heap = HeapStats_DumpForTag("map manager", heap);
     g_raceRenderTarget = HSD_LObjLoadDesc(GetCourseDataPtr());
     heap = HeapStats_DumpForTag(lbl_806D4804, heap);
-    camera = new RaceCamera ARGS_ORDER((lbl_806D47E0, 0x200, lbl_806D47DC, 0x200, g_raceRenderTarget), (0x200, 0x200, g_raceRenderTarget, lbl_806D47E0, lbl_806D47DC));
+    camera = new RaceCamera (lbl_806D47E0, lbl_806D47DC, 0x200, 0x200, g_raceRenderTarget);
     SetActiveCamera(0, camera);
     g_raceCamera = camera;
     heap = HeapStats_DumpForTag("clGame::shadow()", heap);
@@ -579,7 +578,7 @@ clGameSingle::clGameSingle()
     g_playerKartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     g_kartStartSlot = g_playerKartSlot;
     GetStartPosition(g_playerKartSlot, &startX, 0, &startY);
-    g_carObjects[0] = new CarObject ARGS_ORDER((GetDisplayBufferIndex(), GetKartSlotCharId(g_playerKartSlot), startX, startY, GetCourseStartYaw(), CcClass_Get(), KartVariant_Get(), 1, -1, 1, 0), (GetDisplayBufferIndex(), GetKartSlotCharId(g_playerKartSlot), CcClass_Get(), KartVariant_Get(), 1, -1, 1, 0, startX, startY, GetCourseStartYaw()));
+    g_carObjects[0] = new CarObject (GetDisplayBufferIndex(), GetKartSlotCharId(g_playerKartSlot), startX, startY, GetCourseStartYaw(), CcClass_Get(), KartVariant_Get(), 1, -1, 1, 0);
     {
         char *render = (char *)CarObject_GetRenderObj(g_carObjects[0]);
         *(int *)(render + 0x238) = 1;

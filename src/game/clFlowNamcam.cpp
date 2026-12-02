@@ -127,7 +127,7 @@ struct Sprite {
     f32 alpha;      /* 0x20 */
     char tail[12];
     Sprite(int id, int flag, int anim);
-    Sprite(int id, int flag, f32 x, f32 y);
+    Sprite(int id, f32 x, f32 y, int flag);
     ~Sprite();
     void SetScale(f32 scale) { scaleX = scale; scaleY = scale; }
     void SetPos(f32 x, f32 y) { posX = x; posY = y; }
@@ -288,12 +288,12 @@ clFlowNamcam::clFlowNamcam() {
         labels[i]->SetPos(lbl_806D9C20,lbl_806D9C60);
         SpriteAnim_SetFlag(labels[i],1);
     }
-    background=new Sprite(0x1ad,0,lbl_806D9C20,lbl_806D9C38);
-    title=new Sprite(0x5e,1,FLOAT_TITLE_BASE_X,FLOAT_TITLE_POS_Y);
-    frameA=new Sprite(0x5f,1,lbl_806D9C20,lbl_806D9C38);
-    frameB=new Sprite(0x63,1,lbl_806D9C20,lbl_806D9C38);
-    slots[0]=new Sprite(0x60,0,lbl_806D9C20,lbl_806D9C64);
-    slots[1]=new Sprite(0x61,0,lbl_806D9C20,lbl_806D9C64);
+    background=new Sprite(0x1ad, lbl_806D9C20, lbl_806D9C38, 0);
+    title=new Sprite(0x5e, FLOAT_TITLE_BASE_X, FLOAT_TITLE_POS_Y, 1);
+    frameA=new Sprite(0x5f, lbl_806D9C20, lbl_806D9C38, 1);
+    frameB=new Sprite(0x63, lbl_806D9C20, lbl_806D9C38, 1);
+    slots[0]=new Sprite(0x60, lbl_806D9C20, lbl_806D9C64, 0);
+    slots[1]=new Sprite(0x61, lbl_806D9C20, lbl_806D9C64, 0);
     complete=0; captured=0; slot=0; selection=0; counter=0; cursorL=0; cursorR=0; syncWait=0;
     namcam=new NamCam;
     next=-1;
@@ -308,7 +308,7 @@ clFlowNamcam::clFlowNamcam() {
         skip=1; prompt=0; ticks=0xd2;
     } else {
         skip=0;
-        prompt=new Sprite(0xcd,0,FLOAT_ANIM_RESET,FLOAT_ANIM_RESET);
+        prompt=new Sprite(0xcd, FLOAT_ANIM_RESET, FLOAT_ANIM_RESET, 0);
         ticks=0; PlaySoundDSP(0x272); InitRumbleController(1); SetRumbleOutput(0,1);
     }
     EndScreenFade(0);

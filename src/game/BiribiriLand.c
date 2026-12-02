@@ -1,4 +1,3 @@
-#include "game/types/arg_order.h"
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 #include "game/types/size_t.h"
@@ -737,14 +736,14 @@ extern char __vt__7clCGame[];
 
 #pragma exceptions on
 struct BLInputManager { char data[0x37C]; BLInputManager(); };
-struct BLCamera { char data[0x2C]; BLCamera ARGS_ORDER((float a, float b, int w, int h, int target), (int w, int h, int target, float a, float b)); };
+struct BLCamera { char data[0x2C]; BLCamera (float a, float b, int w, int h, int target); };
 struct BLCarObject {
     char data[0x118];
-    BLCarObject(int disp, int chara, int cc, int a, int b, int c, int d, int e, float x, float z, float yaw);
+    BLCarObject(int disp, int chara, float x, float z, float yaw, int cc, int a, int b, int c, int d, int e);
 };
 struct BLPlayerCar : BLCarObject {
     BLPlayerCar(Vec *pos, int chara)
-        : BLCarObject(GetDisplayBufferIndex(), chara, 0, 0, 1, 3, 0, 0, pos->x, pos->z, GetCourseStartYaw()) {}
+        : BLCarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), 0, 0, 1, 3, 0, 0) {}
 };
 struct BLRenderObj { char pad0[0x238]; int x238; };
 struct BLLakituStart { char data[0x58]; BLLakituStart(const void *data, int arg, float x, float y, float z); };
@@ -844,7 +843,7 @@ clCGamePC::clCGamePC() {
     CourseObjectManager_Init();
     environment = new BLInputManager;
     lights = (BiribiriLight *)HSD_LObjLoadDesc(GetCourseDataPtr());
-    camera = new BLCamera ARGS_ORDER((1000.0f, 0.1f, 0x100, 0x100, (int)lights), (0x100, 0x100, (int)lights, 1000.0f, 0.1f));
+    camera = new BLCamera (1000.0f, 0.1f, 0x100, 0x100, (int)lights);
     SetActiveCamera(0, camera);
     *(void **)&g_raceCamera = camera;
     ProcessSystemTick(0);

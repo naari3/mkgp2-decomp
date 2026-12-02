@@ -88,7 +88,7 @@ struct TornadoEffect {
     int wheelScaleChange;
     int primaryItem;
     int secondaryItem;
-    TornadoEffect(unsigned char a, int b, int c, unsigned char d, float x, float y, float z);
+    TornadoEffect(unsigned char a, int b, float x, float y, int c, unsigned char d, float z);
 };
 
 #pragma cplusplus off

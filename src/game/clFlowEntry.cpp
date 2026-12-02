@@ -20,7 +20,7 @@ struct EntryCard {
 #include "game/singleton.h"
 struct SpriteObj {
     char pad0[0x30];
-    SpriteObj(int, int, float, float);
+    SpriteObj(int, float, float, int);
     SpriteObj(int, int, float, float, float, float, float, float);
 };
 class clFlowEntry : public clFlowProcess {
@@ -70,7 +70,7 @@ clFlowEntry::clFlowEntry() {
     card = 0;
     timeLeft = PcbSyncTable_GetMyValue();
     peers = CountPeersWithRole(1);
-    sprite = new SpriteObj(0x1E5, 1, lbl_806D9960, lbl_806D9960);
+    sprite = new SpriteObj(0x1E5, lbl_806D9960, lbl_806D9960, 1);
     fade = new SpriteObj(0x5B, 0, lbl_806D9970, lbl_806D9974, lbl_806D9964, lbl_806D9964, lbl_806D9960, lbl_806D9964);
     next = -1;
     clean = 1;

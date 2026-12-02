@@ -82,7 +82,7 @@ clCGameDemoPC::clCGameDemoPC() {
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
-    tornado = new DemoTornado(0, driver, g_characterId, 1, 0.0f, 0.0f, 0.0f);
+    tornado = new DemoTornado(0, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
     TireEffect_ResetSpin(tornado, 0.0f, 1.0f);
     TornadoEffect_SetColorPairC8CC(tornado, 1, 1);
     joint = ResolveJointByName(normal, ChallengeDemoTornado_data_806CF504);

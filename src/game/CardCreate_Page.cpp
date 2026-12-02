@@ -9509,7 +9509,7 @@ DisplayContext();
 };
 struct Sprite {
 char _opaque[0x30];
-Sprite(int id, int flag, float a, float b);
+Sprite(int id, float a, float b, int flag);
 };
 struct InputState {
 virtual void vShutdown(int mode);
@@ -9631,7 +9631,7 @@ StrPcb_ResetCommands_NeutralDefault(StrPcb_GetInstance());
 }
 SpriteSystem_EnsureInit();
 SpriteSystem_Begin();
-spr = new Sprite(0x1AE, 1, lbl_806D2E24, lbl_806D2E9C);
+spr = new Sprite(0x1AE, lbl_806D2E24, lbl_806D2E9C, 1);
 CardCreate_Page_bss_806D1100 = spr;
 }
 

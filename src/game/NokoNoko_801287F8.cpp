@@ -1,4 +1,3 @@
-#include "game/types/arg_order.h"
 
 #include "game/types/size_t.h"
 #include "game/singleton.h"
@@ -633,7 +632,7 @@ static inline void ObjUnref(HsdObj *o)
 static inline int GetChara() { return g_characterId; }
 struct PlayerCar : CarObject {
     PlayerCar(const float *x, const float *z, int chara)
-        : CarObject(GetDisplayBufferIndex(), chara, 0, 0, 1, 1, 0, 0, *x, *z, GetCourseStartYaw()) {}
+        : CarObject(GetDisplayBufferIndex(), chara, *x, *z, GetCourseStartYaw(), 0, 0, 1, 1, 0, 0) {}
 };
 #include "game/types/LakituStart.h"
 #include "game/types/Scene3D.h"
@@ -868,7 +867,7 @@ clCGameDK::clCGameDK() {
     CourseObjectManager_Init();
     input = new InputManager;
     renderTarget = HSD_LObjLoadDesc(GetCourseDataPtr());
-    camera = new Camera ARGS_ORDER((lbl_806D70BC, lbl_806D706C, 0x100, 0x100, renderTarget), (0x100, 0x100, renderTarget, lbl_806D70BC, lbl_806D706C));
+    camera = new Camera (lbl_806D70BC, lbl_806D706C, 0x100, 0x100, renderTarget);
     SetActiveCamera(0, camera);
     g_raceCamera = camera;
     ProcessSystemTick(0);

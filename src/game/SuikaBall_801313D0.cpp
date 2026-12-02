@@ -1,4 +1,3 @@
-#include "game/types/arg_order.h"
 
 /* sdata symbols referenced from asm */
 extern unsigned char lbl_806D7280[7];
@@ -743,7 +742,7 @@ static inline void FreeBufs(SuikaBall *self)
 static inline int GetChara() { return g_characterId; }
 struct PlayerCar : CarObject {
     PlayerCar(const float *x, const float *z, int chara)
-        : CarObject(GetDisplayBufferIndex(), chara, 0, 0, 1, 0, 0, 0, *x, *z, GetCourseStartYaw()) {}
+        : CarObject(GetDisplayBufferIndex(), chara, *x, *z, GetCourseStartYaw(), 0, 0, 1, 0, 0, 0) {}
 };
 #include "game/types/LakituStart.h"
 #include "game/types/Scene3D.h"
@@ -976,7 +975,7 @@ clCGameMR::clCGameMR() {
     CourseObjectManager_Init();
     environment = new InputManager;
     m24 = (HsdRefObj *)HSD_LObjLoadDesc(GetCourseDataPtr());
-    m20 = (Deletable *)new Camera ARGS_ORDER((lbl_806D72F8, lbl_806D72B4, 0x100, 0x100, (int)m24), (0x100, 0x100, (int)m24, lbl_806D72F8, lbl_806D72B4));
+    m20 = (Deletable *)new Camera (lbl_806D72F8, lbl_806D72B4, 0x100, 0x100, (int)m24);
     SetActiveCamera(0, m20);
     g_raceCamera = m20;
     ProcessSystemTick(0);

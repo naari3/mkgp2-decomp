@@ -5,7 +5,7 @@ void *operator new(size_t);
 void operator delete(void *);
 struct DisplaySprite {
     char storage[0x30];
-    DisplaySprite(int, unsigned char, float, float);
+    DisplaySprite(int, float, float, unsigned char);
 };
 struct DisplayTexture { char pad[0x22C]; float width; };
 struct CharaDisplay {

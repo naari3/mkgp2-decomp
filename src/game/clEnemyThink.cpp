@@ -49,7 +49,7 @@ struct AIDriver {
 };
 struct AITornado {
     char opaque[0x154];
-    AITornado(int, AIDriver *, void *, int, float, float, float);
+    AITornado(int, AIDriver *, float, float, void *, int, float);
     ~AITornado();
 };
 struct AIAudio {
@@ -392,7 +392,7 @@ clEnemyThink::clEnemyThink(void *owner, int id, int character, int arg)
     driver.p = 0; tornado.p = 0; audio.p = 0; extra.p = 0;
     run.p = 0; item.p = 0; steering.p = 0; aux.p = 0;
     driver.reset(new AIDriver(6, owner, matrix, id, 0, 0));
-    tornado.reset(new AITornado(0, driver.p, owner, 0, 0.0f, 0.0f, 0.0f));
+    tornado.reset(new AITornado(0, driver.p, 0.0f, 0.0f, owner, 0, 0.0f));
     audio.reset(new AIAudio(owner, 0, 1, id, matrix));
     extra.reset(new AIExtra(1, id));
     run.reset(0);
