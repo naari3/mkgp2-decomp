@@ -121,10 +121,10 @@ extern void Net_SetBase(u32 idx, u32 val);
 extern u8 fn_8028D870(void);
 extern s32 fn_8028D8CC(u8 id, void* arg);
 extern void fn_8028EAA8(u8 id);
-extern u8 fn_8028EF74(u8 id);
-extern u8 fn_8028F008(void);
-extern void fn_8028F0E8(void);
-extern s32 fn_8028F160(s32 a);
+extern u8 Net_AddDevice(u8 id);
+extern u8 Net_DetectMediaBoard(void);
+extern void Net_Shutdown(void);
+extern s32 Net_Init(s32 a);
 extern s32 fn_802908D0(char* out);
 extern s32 fn_802909FC(char* out);
 extern s32 fn_80290B28(u16* a, u16* b);
@@ -236,7 +236,7 @@ s32 fn_80293DD4(void) {
     case 4:
         break;
     case 1:
-        amsys_bss_806A469C.mbId = fn_8028F008();
+        amsys_bss_806A469C.mbId = Net_DetectMediaBoard();
         if (amsys_bss_806A469C.mbId == 0) {
             s->state = 0;
             break;
@@ -295,7 +295,7 @@ s32 fn_80293DD4(void) {
             info->mbSerial[i] = '-';
         }
         amsys_bss_806A469C.ip = ip;
-        amsys_bss_806A469C.netId = fn_8028EF74(amsys_bss_806A469C.mbId);
+        amsys_bss_806A469C.netId = Net_AddDevice(amsys_bss_806A469C.mbId);
         if (amsys_bss_806A469C.netId == 0) {
             s->state = 4;
             break;
@@ -474,7 +474,7 @@ s32 AmSys_LoadFirmware(u8 id) {
 
 s32 AmSys_Shutdown(void) {
     AmJvs_Shutdown();
-    fn_8028F0E8();
+    Net_Shutdown();
     AmCoin_Clear();
     fn_80288B80();
     memset(&amsys_bss_806A469C, 0, sizeof(AmSys));
@@ -593,7 +593,7 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
         BackupWriteSlot0(0, bk);
         amsys_bss_806A469C.dirty = 0;
     }
-    if (fn_8028F160(netArg) != 0) {
+    if (Net_Init(netArg) != 0) {
         return 3;
     }
     Net_SetCallback(0, bk->jvsCfg);

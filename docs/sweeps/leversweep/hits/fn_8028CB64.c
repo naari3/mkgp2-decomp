@@ -217,7 +217,7 @@ s32 Net_WaitIrq(u8* out) {
     do {
         OSWaitSemaphore(sem);
         kind = 0;
-        fn_8028772C(0, 2, &status);
+        AmExi_ReadIrqStatus(0, 2, &status);
         if (status & 0x10) {
             kind = 3;
         } else if (status & 4) {
@@ -243,7 +243,7 @@ s32 Net_WaitIrq(u8* out) {
 }
 #pragma pop
 
-void fn_8028CC80(void) {
+void Net_OnExiIrq(void) {
     OSSignalSemaphore(&amnet_nm3_bss_80699140.irqSem);
 }
 

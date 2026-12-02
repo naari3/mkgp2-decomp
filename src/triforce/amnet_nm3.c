@@ -222,7 +222,7 @@ s32 Net_WaitIrq(u8* out) {
     do {
         OSWaitSemaphore(sem);
         kind = 0;
-        fn_8028772C(0, 2, &status);
+        AmExi_ReadIrqStatus(0, 2, &status);
         /* fakematch (hand): a signed status test keeps one extra virtual register
          * live through allocation. The final mask needs no sign extension. */
         if ((s16)status & 0x10) {
@@ -247,7 +247,7 @@ s32 Net_WaitIrq(u8* out) {
     return 1;
 }
 
-void fn_8028CC80(void) {
+void Net_OnExiIrq(void) {
     OSSignalSemaphore(&amnet_nm3_bss_80699140.irqSem);
 }
 

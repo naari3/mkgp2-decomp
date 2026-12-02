@@ -81,11 +81,11 @@ extern BOOL DVDCmd66AsyncPrio(DVDCommandBlock* block, void* addr, s32 length, s3
                         s32 prio);
 extern s32 DVDCmd65Sync(DVDCommandBlock* block);
 extern s32 DVDCmd67Sync(DVDCommandBlock* block, u32 arg);
-extern BOOL fn_8028772C(s32 chan, u32 dev, u16* data);
-extern BOOL fn_802878B4(s32 chan, u32 dev, u16 data);
-extern BOOL fn_802879FC(s32 chan, u32 dev, u16 data);
-extern BOOL fn_80287B44(s32 chan, u32 dev, u16* data);
-extern BOOL fn_80287CCC(s32 chan, u32 dev, u16 data);
+extern BOOL AmExi_ReadIrqStatus(s32 chan, u32 dev, u16* data);
+extern BOOL AmExi_AckIrq(s32 chan, u32 dev, u16 data);
+extern BOOL AmExi_WriteIrqMask(s32 chan, u32 dev, u16 data);
+extern BOOL AmExi_ReadIrqMask(s32 chan, u32 dev, u16* data);
+extern BOOL AmExi_WriteControl(s32 chan, u32 dev, u16 data);
 extern void AmExi_SetExiCallback(s32 chan, EXICallback callback);
 extern void fn_80290F70(u32* cfg);
 extern void fn_80291010(u32* cfg);
@@ -104,7 +104,7 @@ extern void AcSock_Init(u32* cfg);
 extern BOOL AmSys_ExiRelease(s32);
 extern BOOL AmSys_ExiAcquire(s32, s32);
 
-void fn_8028CC80(void);
+void Net_OnExiIrq(void);
 void fn_8028F25C(void);
 void fn_8028F298(void);
 void fn_8028F31C(void);
