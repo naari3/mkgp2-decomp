@@ -367,6 +367,12 @@ Tried without result this round:
   (`*(const float *)&x`); the plain member read differs.
 - anon_80224ECC one-trip loop around DeleteSprite: DeleteSprite, the if
   block, `delete spr; spr = 0;`: the extab and text differ.
+- clNameDisp sign-bit mask: `[index]`, `[(unsigned)index]`, a `pos`
+  pointer, calling scale.p->Value() twice without the `y` local: all differ
+  (the table is already defined in the unit).
+- clDNStartDino SetEmberPosition volatile reference: the three one-line
+  sums through a `const Vec3f &`, or the current order without the
+  velocity locals: both differ.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
