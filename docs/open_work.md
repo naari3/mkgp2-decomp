@@ -1610,6 +1610,17 @@ piece of the port's C++ ABI bridge) and from typed members.
     When a hand-written initializer is renamed, check tools/extab_order.json
     for its old name: a stale name there silently leaves the unit's extab
     in the compiler's order.
+  - RaceDigitPositions cannot own the digit tables as a unit of its own
+    (tried: self-referential initializers `{ 11.0f + t[0][0][0], 0.0f }`
+    in RaceDigitPositions.cpp with .data 0x804EE8F0..0x804EEA80): the
+    tables come BEFORE clRecDisp's other data and the initializer AFTER its
+    text, so dtk reports a cyclic link order. They are one TU. The way in:
+    the four units between (RaceDigitListErase/Insert/Init,
+    RaceFloatListInsert) are std::list members; with <list> in clRecDisp.cpp
+    under -sym on they get the header's section behind the main text, and
+    GC/1.3..2.7 put `__sinit` in the section of the last generated function
+    (checked with a test file), which is that section when the source-first
+    function is the first user of the last of them.
   - Still hand-written `.ctors` entries (candidates for the same
     restoration; most build tables, not single constants): RaceDigitPositions,
     resultscene_init, SpriteHandle (needs its two list classes first),
