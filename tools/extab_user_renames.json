@@ -3404,8 +3404,7 @@
     "@408": "@etb_80007ACC",
     "@409": "@eti_80020B94",
     "@410": "lbl_802EDDE4",
-    "@232": "lbl_806D29A0",
-    "#align4": ".rodata"
+    "@232": "lbl_806D29A0"
   },
   "src/game/EffectSteering_Actions.cpp": {
     "__dt__6ESBaseFv": "dtor_8005CCBC",
@@ -13108,7 +13107,6 @@
     "__ct__10AnimSpriteFiii": "Sprite_InitWithAnim"
   },
   "src/game/clMrrDisp2.cpp": {
-    "#align4": ".rodata",
     "@352": "sdata_806D0728_data_804EE760",
     "@351": "lbl_803EF5E0",
     "@353": "lbl_803EF5EC",
@@ -20468,7 +20466,6 @@
     "@2060": "@eti_80022598"
   },
   "src/game/clCSSceneTest.cpp": {
-    "#align4": ".data",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__10ParamModelFPvi": "fn_8013D800",
