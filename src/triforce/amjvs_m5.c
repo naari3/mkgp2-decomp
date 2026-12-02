@@ -1,6 +1,6 @@
 #include <triforce/amjvs_internal.h>
 
-s32 fn_8028AF48(s32 node, u8* players, u8* bits) {
+s32 AmJvs_GetSwitchInfo(s32 node, u8* players, u8* bits) {
     OSSemaphore* sem = &Mgr.sem;
     u8* count;
     JvsNode* nodes;
@@ -24,7 +24,7 @@ s32 fn_8028AF48(s32 node, u8* players, u8* bits) {
     return ret;
 }
 
-s32 fn_8028AFF4(JvsOutCfg* out) {
+s32 AmJvs_SetBaseOutput(JvsOutCfg* out) {
     s32 ret;
     OSSemaphore* sem = &Mgr.sem;
 
@@ -40,15 +40,15 @@ s32 fn_8028AFF4(JvsOutCfg* out) {
     return ret;
 }
 
-u8 fn_8028B090(void) {
-    return *fn_80285788();
+u8 AmJvs_GetBaseStatus(void) {
+    return *Jvs_GetBaseStatusPtr();
 }
 
-u8 fn_8028B0B4(void) {
+u8 AmJvs_GetNodeCount(void) {
     return *Jvs_GetNodeCountPtr();
 }
 
-s32 fn_8028B0D8(s32 node, JvsStats* out) {
+s32 AmJvs_GetErrorStats(s32 node, JvsStats* out) {
     OSSemaphore* sem;
 
     if (node < 0 || node > 16 || out == NULL) {

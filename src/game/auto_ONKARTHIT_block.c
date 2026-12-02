@@ -261,12 +261,12 @@ extern unsigned char g_lakituDropStarted;
 extern void *g_objCollChecker;
 extern unsigned int g_playerCarObject;
 extern unsigned int g_raceCamera;
-extern unsigned int lbl_806D0051;
+extern unsigned int g_ezTopUseMenuSystem;
 extern void *g_shadowAreaMgr;
 extern float KartMovement_UpdateBoostVisualBlend_bss_806D1080;
 extern float KartMovement_UpdateBoostVisualBlend_bss_806D1084;
 extern void *lbl_806D109C;
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 extern const int lbl_806D26E0[1];
 extern const float lbl_806D26E4;
 extern const float lbl_806D26E8;
@@ -1435,8 +1435,6 @@ struct StlEraseIter {
     StlEraseIter(const StlEraseIter &o) : node(o.node) {}
 };
 extern "C" StlEraseIter StlList_EraseRange(StlList *l, StlEraseIter first, StlEraseIter last);
-#pragma cplusplus off
-#pragma cplusplus on
 /* list<T>::insert node/value/iterator types (0x80052684) */
 struct StlInsValue {
     void *obj;
@@ -1638,7 +1636,7 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView
                     void *rank;
 
                     fresh = 1;
-                    rank = SINGLETON_INSTANCE(lbl_806D10A0);
+                    rank = SINGLETON_INSTANCE(g_rankLog);
                     if (rank != 0) {
                         RankLog_OnMatchEnd(rank, self->raceScore10, self->ownerDriver, victim);
                     }
@@ -1733,12 +1731,9 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView
     return ok;
 }
 #pragma exceptions reset
-#pragma cplusplus off
 C_REGION_BEGIN
 
 C_REGION_END
-#pragma cplusplus on
-#pragma exceptions on
 /* ---- clCarObject and its parts ---- */
 class clCarObject;
 class clHitReaction;
@@ -2072,12 +2067,9 @@ inline CarBlend4c::CarBlend4c(clCarObject *o) {
     f10 = lbl_806D26FC; f14 = 0; f1c = 0; f20 = lbl_806D26EC; f24 = lbl_806D26EC; f28 = -1; f2c = -1; f30 = 0; f34 = 0; f38 = 0;
     f3c = lbl_806D26FC; f40 = -1; f44 = -1; f48 = 0; f4c = 0; f50 = 0; f54 = lbl_806D26FC;
 }
-#pragma exceptions reset
-#pragma cplusplus off
 C_REGION_BEGIN
 
 C_REGION_END
-#pragma cplusplus on
 #define self ((KartItemHitSEView *)this)
 void clCarObject::PlayHitSE(void *victim, int channel) { /* 0x8004A8B8 size:0x60 KartItem_PlayHitSE_DifferentVictim */
     if (IsAudioMutedItem(self->soundCtrl, channel) && victim != self->ownerDriver) {
@@ -2142,7 +2134,7 @@ int clCarObject::ApplyIncomingItem(void *itemObj, int itemIdArg) { /* 0x8004A918
                 b = 1;
             }
             if (b == 1) {
-                if ((stats = lbl_806D10A0) == 0) {
+                if ((stats = g_rankLog) == 0) {
                     stats = 0;
                 }
                 if (stats != 0 && id < 0x115) {
@@ -2152,7 +2144,7 @@ int clCarObject::ApplyIncomingItem(void *itemObj, int itemIdArg) { /* 0x8004A918
         }
         return 0;
     }
-    if ((stats = lbl_806D10A0) == 0) {
+    if ((stats = g_rankLog) == 0) {
         stats = 0;
     }
     if (stats) {
@@ -2380,11 +2372,9 @@ int CarObject_HandleObstacleHit(KartItemOpsView *self, ObstacleHitEvent *evt) { 
     }
 }
 
-#pragma exceptions on
 void KartItem_PlaySE_0x09(KartItemHitSEView *self) { /* 0x8004B118 size:0x28 */
     SoundObj_PlaySE(self->soundCtrl, 0x9);
 }
-#pragma exceptions reset
 
 /* The lane pointer has to be a later temp than the inlined result flag (lane r5,
  * flag r6): it comes from a getter inside a wrapper inline. Passing
@@ -2404,7 +2394,6 @@ static inline unsigned char KartItem_IsReflectItem(KartItemOpsView *self) {
     return KartItem_IsReflectLane(KartItem_GetSecondary(self));
 }
 
-#pragma exceptions on
 int KartItem_ApplyImpactReflectAndDampVelocity(KartItemOpsView *self, float *ox, float *oy, float *oz) { /* 0x8004B140 size:0x254 */
     KartMovementSpeedView *mv;
     void *stats;
@@ -2440,7 +2429,7 @@ int KartItem_ApplyImpactReflectAndDampVelocity(KartItemOpsView *self, float *ox,
         *oy = rest->restVelY;
         *oz = rest->restVelZ;
     }
-    if ((stats = lbl_806D10A0) == 0) {
+    if ((stats = g_rankLog) == 0) {
         stats = 0;
     }
     if (stats != 0) {
@@ -2450,7 +2439,7 @@ int KartItem_ApplyImpactReflectAndDampVelocity(KartItemOpsView *self, float *ox,
         return 1;
     }
     if (self->itemSelect104 != 0 && ItemSelect_StartRouletteSpin(self->itemSelect104, self->ownerDriver, 1, 0) >= 0) {
-        if ((stats = lbl_806D10A0) == 0) {
+        if ((stats = g_rankLog) == 0) {
             stats = 0;
         }
         if (stats != 0) {
@@ -2460,9 +2449,7 @@ int KartItem_ApplyImpactReflectAndDampVelocity(KartItemOpsView *self, float *ox,
     fn_801B5B60(GetKartStartSlot(self->raceScore10));
     return 1;
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 unsigned char KartItem_TryDropCoinsAndPlaySE(KartItemDropView *self, int count, unsigned char force) { /* 0x8004B394 size:0x9C */
     if (count <= 0) {
         return 0;
@@ -2480,9 +2467,7 @@ unsigned char KartItem_TryDropCoinsAndPlaySE(KartItemDropView *self, int count, 
     SoundObj_PlaySE(self->soundCtrl, 0x9);
     return 1;
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 int KartItem_TryCancelIfDropAllowed(KartItemDropView *self) { /* 0x8004B430 size:0x6C */
     int ret = KartItem_CancelIfNotForced(self->ownerDriver);
     if (ret != -1 && self->itemSelect) {
@@ -2492,7 +2477,6 @@ int KartItem_TryCancelIfDropAllowed(KartItemDropView *self) { /* 0x8004B430 size
     }
     return ret;
 }
-#pragma exceptions reset
 
 /* 0.5 / 3.0 are literals on purpose: with the extern doubles the sum is coloured before
  * the two constants (f2 instead of f4), regalloc_patterns 83. */
@@ -2607,7 +2591,6 @@ void KartItem_ApplyImpactImpulseAndRumble(KartItemOpsView *self, int mode, float
 }
 #pragma exceptions reset
 
-#pragma exceptions on
 void KartItem_RenderPipelinedWithEffects(KartItemRenderView *self) { /* 0x8004B9BC size:0xF0 */
     if (self->renderGateFF == 0 || self->renderGate20 == 0 ||
         ShadowBillboard_IsRenderReady(self->billboard) == 1) {
@@ -2630,7 +2613,6 @@ void KartItem_RenderPipelinedWithEffects(KartItemRenderView *self) { /* 0x8004B9
     }
     TornadoEffect_SubmitRender(self->effectObj);
 }
-#pragma exceptions reset
 
 /* fakematch (hand): `e` is a local of KartItem_Tick that this inline writes through a
  * pointer. The index has to be a local of an inline (a front-end temporary, so that the
@@ -3106,7 +3088,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
                 SoundObj_PlaySE_Direct(self->soundCtrl, 0x59);
                 if (self->perfectGateB1 != 0) {
                     if (self->timerB4 >= 5.0f) {
-                        if ((t = lbl_806D10A0) == 0) {
+                        if ((t = g_rankLog) == 0) {
                             t = 0;
                         }
                         if (t != 0) {
@@ -3164,7 +3146,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
                     self->coinCountC8 = self->ownerDriver->coins2cc;
                 }
                 fn_801B1410(self->ownerDriver);
-                if ((t = lbl_806D10A0) == 0) {
+                if ((t = g_rankLog) == 0) {
                     t = 0;
                 }
                 if (t != 0) {
@@ -3221,7 +3203,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
             }
             if (self->perfectGateB1 != 0) {
                 if (self->timerB4 >= 5.0f) {
-                    if ((t = lbl_806D10A0) == 0) {
+                    if ((t = g_rankLog) == 0) {
                         t = 0;
                     }
                     if (t != 0) {
@@ -3307,10 +3289,8 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
     KartEffectFadeTransit_Tick(self->boostObj);
 }
 #pragma exceptions reset
-#pragma cplusplus off
 C_REGION_BEGIN
 
-#pragma exceptions on
 void CarObject_UpdateCoinSpeedBonus(KartItemOpsView *self) { /* 0x8004CF64 size:0x244 */
     ItemBusFlagsView *bus;
     float outA;
@@ -3376,10 +3356,8 @@ void CarObject_UpdateCoinSpeedBonus(KartItemOpsView *self) { /* 0x8004CF64 size:
         }
     }
 }
-#pragma exceptions reset
 
 C_REGION_END
-#pragma cplusplus on
 
 static inline void CarObject_SetWarpVelocity(KartMovementSpeedView *m, const Vec3c &v) {
     m->velX = v.x;
@@ -3830,7 +3808,7 @@ static inline void CmuMainBody(CarObjMainView *self, void *arg) {
             if ((self->renderObj->bus->flags & 0x0000000000800000ULL) == 0) {
                 SoundObj_PlaySE(self->soundCtrl, 1);
                 if (KartMovement_TryJump(self->movement, 1.0f) != 0) {
-                    void *t = SINGLETON_INSTANCE(lbl_806D10A0); /* title stats singleton */
+                    void *t = SINGLETON_INSTANCE(g_rankLog); /* title stats singleton */
                     if (t != 0) {
                         TitleStats_IncTotalRaces(t, self->kartSlot);
                     }
@@ -3878,8 +3856,8 @@ void CarObject_FrameUpdate(CarObjFrameView *self, void *arg) { /* 0x8004DECC siz
     tm.id = 0x28;
     tm.start = OSGetTick();
     CarObject_MainUpdate((struct CarObjMainView *)self, arg);
-    t = lbl_806D10A0;
-    if (t != lbl_806D10A0) {
+    t = g_rankLog;
+    if (t != g_rankLog) {
     } else if (t == 0) {
         t = 0;
     }
@@ -3902,7 +3880,6 @@ void CarObject_FrameUpdate(CarObjFrameView *self, void *arg) { /* 0x8004DECC siz
 }
 #pragma exceptions reset
 
-#pragma exceptions on
 void CarObject_ApplyInput_AI(CarObjInputAIView *self, unsigned char active, float in1, float in2, float in3, float in4) { /* 0x8004DFE0 size:0x174 */
     self->inputE8 = in1;
     self->spd0 = in1;
@@ -3936,9 +3913,7 @@ void CarObject_ApplyInput_AI(CarObjInputAIView *self, unsigned char active, floa
     }
     self->inputE8 = in2;
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 void CarObject_ApplyInput(CarObjInputAIView *self, float in1, float in2, float in3, unsigned char active) { /* 0x8004E154 size:0x15C */
     self->inputE8 = in1;
     self->spd0 = in1;
@@ -3971,7 +3946,6 @@ void CarObject_ApplyInput(CarObjInputAIView *self, float in1, float in2, float i
         self->gateA8 = active;
     }
 }
-#pragma exceptions reset
 
 /* KartItem_Dtor: native C++ (exceptions on). Owned pointees whose deleting
  * dtors are renamed in tools/extab_user_renames.json (__dt__13OwnedXXXXFv).
@@ -3980,7 +3954,6 @@ void CarObject_ApplyInput(CarObjInputAIView *self, float in1, float in2, float i
  * following asm CarObject_Init, which breaks the link order. */
 C_REGION_END
 #pragma cplusplus on
-#pragma exceptions on
 struct KartItemSubHolder {
     void *sub; /* 0x0: KartItemSubObject */
     ~KartItemSubHolder() throw() {
@@ -4133,8 +4106,6 @@ extern "C" void *KartItem_Dtor(KartItemObj *self, short flag) { /* 0x8004E2B0 si
     return self;
 }
 #undef gCarList
-#pragma exceptions reset
-#pragma cplusplus off
 C_REGION_BEGIN
 
 /* CarObject_Init: native C++ constructor (exceptions on). Members are
@@ -4142,8 +4113,6 @@ C_REGION_BEGIN
  * extab destroys the built members/bases when a later ctor throws.
  * Mangled names are bridged in tools/extab_user_renames.json. */
 C_REGION_END
-#pragma cplusplus on
-#pragma exceptions on
 #define gCarList (*(clCollPlayer **)&g_carObjectList)
 clCarObject::clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, int camArg, unsigned char flag)
     : clItemBoxResponder(&position), clHitReaction(),
@@ -4176,7 +4145,7 @@ clCarObject::clCarObject(int slot, int character, float x, float y, float z, int
       f10c(lbl_806D275C), f110(lbl_806D26EC), f114(lbl_806D26EC)
 {
     if (isPlayer20 == 1 && flag21 == 0) {
-        if (*(unsigned char *)&lbl_806D0051 == 0) {
+        if (*(unsigned char *)&g_ezTopUseMenuSystem == 0) {
             StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
             StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
         }
@@ -4201,7 +4170,7 @@ clCarObject::clCarObject(int slot, int character, float x, float y, float z, int
     {
         ScopedTimer timer(0x28);
         CarObject_MainUpdate((struct CarObjMainView *)this, 0);
-        void *tracker = lbl_806D10A0 == 0 ? (void *)0 : lbl_806D10A0;
+        void *tracker = g_rankLog == 0 ? (void *)0 : g_rankLog;
         if (tracker) {
             TitleTracker_Empty_PreFinalizeHook((unsigned int)tracker, slot10);
         }
@@ -4218,8 +4187,6 @@ clCarObject::clCarObject(int slot, int character, float x, float y, float z, int
     g_playerCarObject = (unsigned int)this;
 }
 #undef gCarList
-#pragma exceptions reset
-#pragma cplusplus off
 C_REGION_BEGIN
 
 static inline float KartItem_CalcKeySpeedFromTable(KartMovementSpeedView *mv) {
@@ -4243,7 +4210,6 @@ static inline float KartItem_CalcKeySpeedFromTable(KartMovementSpeedView *mv) {
     return keySpeed;
 }
 
-#pragma exceptions on
 void KartItem_UpdateShadowBillboardAndViewport(KartItemOpsView *self, int arg2, int arg3) { /* 0x8004EDD4 size:0x204 */
     KartMovementSpeedView *mv;
     ItemBusFlagsView *bus;
@@ -4277,18 +4243,14 @@ void KartItem_UpdateShadowBillboardAndViewport(KartItemOpsView *self, int arg2, 
             self->movement->transform[8], self->movement->transform[9], self->movement->transform[10]);
     }
 }
-#pragma exceptions reset
 
 /* Built with GC/2.6 (configure.py): with a const-qualified self its scheduler
  * hoists the field load above the LR save, as in the target. 1.3.2 never
  * does, and the rest of this TU compiles identically under both. */
-#pragma exceptions on
 unsigned int KartItem_AdvanceAnim3c(const KartItemOpsView *self) { /* 0x8004EFD8 size:0x24 */
     return KartEffectFadeTransit_GetActiveValue(self->boostObj);
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 float CarObject_CalcSpeedRatio(KartItemOpsView *self) { /* 0x8004EFFC size:0x44 */
     KartMovementSpeedView *mv = self->movement;
     float ratio;
@@ -4301,7 +4263,6 @@ float CarObject_CalcSpeedRatio(KartItemOpsView *self) { /* 0x8004EFFC size:0x44 
     }
     return ratio;
 }
-#pragma exceptions reset
 
 static inline float KartItem_CalcMaxSpeedWithBonus_inl(KartItemOpsView *self) {
     SpeedTableEntry *e;
@@ -4329,68 +4290,47 @@ static inline float KartItem_CalcMaxSpeedWithBonus_inl(KartItemOpsView *self) {
     return max;
 }
 
-#pragma exceptions off
 float KartItem_GetMaxSpeedWithBonus(KartItemOpsView *self) { /* 0x8004F040 size:0xB8 */
     return KartItem_CalcMaxSpeedWithBonus_inl(self);
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 float KartItem_GetCurrentSpeedWithBonus(const KartItemOpsView *self) { /* 0x8004F0F8 size:0x28 */
     return KartMovement_CalcSpeedWithCoinBonus(self->movement, 0);
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 float *CarObject_GetTransformMatrix(CarObjGetterView *self) { /* 0x8004F120 size:0xC */
     return self->movement->transform;
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 KartMovementSpeedView *CarObject_GetKartMovementPtr(CarObjGetterView *self) { /* 0x8004F12C size:0x8 */
     return self->movement;
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 void *KartItem_GetCarObjectSoundCh(CarObjGetterView *self) { /* 0x8004F134 size:0x8 */
     return self->soundCh;
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 void *CarObject_GetRenderObj(CarObjGetterView *self) { /* 0x8004F13C size:0x8 */
     return self->renderObj;
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 unsigned char KartItem_GetByte_f4(CarObjGetterView *self) { /* 0x8004F144 size:0x8 */
     return self->byteF4;
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 unsigned char KartItem_GetBoostArmedAndTimer(CarObjGetterView *__restrict self, float *__restrict outTimer) { /* 0x8004F14C size:0x10 */
     *outTimer = self->boostTimer;
     return self->boostArmed;
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 unsigned char CarObject_IsAirborne(CarObjGetterView *self) { /* 0x8004F15C size:0xC */
     return self->movement->airborne2bd;
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 unsigned char KartItem_GetCarObjectState_2bc(CarObjGetterView *self) { /* 0x8004F168 size:0xC */
     return self->movement->state2bc;
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 void KartItem_ResetStrPcbToIdle(KartItemOpsView *self) { /* 0x8004F174 size:0x58 */
     if (self->strPcbGate20) {
         StrPcb_SetCmdByte2d(StrPcb_GetInstance(), 0x28);
@@ -4399,9 +4339,7 @@ void KartItem_ResetStrPcbToIdle(KartItemOpsView *self) { /* 0x8004F174 size:0x58
         StrPcb_SetCmdByte2f(StrPcb_GetInstance(), 0);
     }
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 void KartItem_SetStrPcbIntensityFromSpeed(KartItemOpsView *self, float speed) { /* 0x8004F1CC size:0x6C */
     if (self->strPcbGate20) {
         float s = Saturate_Double(speed, lbl_806D26E4, lbl_806D26FC);
@@ -4411,33 +4349,25 @@ void KartItem_SetStrPcbIntensityFromSpeed(KartItemOpsView *self, float speed) { 
         StrPcb_SetCounterField14(pcb, (int)(scaled * lbl_806D2700));
     }
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 void KartItem_SetStrPcbCmd2fFromFloat(KartItemOpsView *self, float value) { /* 0x8004F238 size:0x58 */
     if (self->strPcbGate20) {
         StrPcb_SetCmdByte2f(StrPcb_GetInstance(), (int)(lbl_806D27E8 * value));
     }
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 void KartItem_SetStrPcbCmd2eFromFloat(KartItemOpsView *self, float value) { /* 0x8004F290 size:0x58 */
     if (self->strPcbGate20) {
         StrPcb_SetCmdByte2e(StrPcb_GetInstance(), (int)(lbl_806D27E8 * value));
     }
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 void KartItem_SetStrPcbCmd2dFromFloat(KartItemOpsView *self, float value) { /* 0x8004F2E8 size:0x58 */
     if (self->strPcbGate20) {
         StrPcb_SetCmdByte2d(StrPcb_GetInstance(), (int)(lbl_806D27E8 * value));
     }
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 int KartItem_CancelActiveEffect(KartItemOpsView *self) { /* 0x8004F340 size:0x110 */
     unsigned int i;
     KartItemOpsView *owner;
@@ -4482,9 +4412,7 @@ int KartItem_CancelActiveEffect(KartItemOpsView *self) { /* 0x8004F340 size:0x11
     SoundObj_PlaySE_Direct(self->soundCtrl, 0x64);
     return 1;
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 unsigned char CarObject_ApplyDriftBoost(KartItemOpsView *self, int id, float amount) { /* 0x8004F450 size:0xA4 */
     if (ItemStateGuard_IsActive(self->stateBlock->guard) == 1) {
         return 0;
@@ -4496,23 +4424,17 @@ unsigned char CarObject_ApplyDriftBoost(KartItemOpsView *self, int id, float amo
     self->driftTimer10C = lbl_806D26F4;
     return 1;
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 void KartMovement_SetMueScale(KartItemOpsView *self, float v) { /* 0x8004F4F4 size:0xC */
     self->movement->mueScale2f8 = v;
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 void KartMovement_SetSpeedScale(KartItemOpsView *self, float v) { /* 0x8004F500 size:0xC */
     self->movement->speedScale2d8 = v;
 }
-#pragma exceptions reset
 
 /* Volatile z read pins the target z,y,x load order; volatile spill retains
  * the original dead stack stores. */
-#pragma exceptions on
 void KartItem_GetCarVelocityVec3(KartItemOpsView *self, Vec3 *out) { /* 0x8004F50C size:0x34 */
     volatile Vec3 spill;
     KartMovementSpeedView *mv = self->movement;
@@ -4530,30 +4452,24 @@ void KartItem_GetCarVelocityVec3(KartItemOpsView *self, Vec3 *out) { /* 0x8004F5
     spill.z = z;
     out->z = z;
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 void KartItem_SetCarVelocityVec3(KartItemOpsView *self, Vec3 *v) { /* 0x8004F540 size:0x20 */
     KartMovementSpeedView *mv = self->movement;
     mv->velX = v->x;
     mv->velY = v->y;
     mv->velZ = v->z;
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 void KartItem_StopCarObjectSE(KartItemOpsView *self, float y) { /* 0x8004F560 size:0x24 */
     TornadoEffect_SetColorY(self->effectObj, y);
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 unsigned char KartItem_TryArmBoostOnLanding(KartItemOpsView *self, unsigned char spin) { /* 0x8004F584 size:0xA4 */
     void *tracker;
     if (!KartMovement_TryJump(self->movement, lbl_806D26FC)) {
         return 0;
     }
-    if ((tracker = lbl_806D10A0) == 0) {
+    if ((tracker = g_rankLog) == 0) {
         tracker = 0;
     }
     if (tracker) {
@@ -4567,39 +4483,27 @@ unsigned char KartItem_TryArmBoostOnLanding(KartItemOpsView *self, unsigned char
     }
     return 1;
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 void KartItem_SetCarObjectField2d4Float(KartItemOpsView *self, float v) { /* 0x8004F628 size:0xC */
     self->movement->steer2d4 = v;
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 void KartItem_SetCarObjectField1c8Float(KartItemOpsView *self, float v) { /* 0x8004F634 size:0xC */
     self->movement->accel1c8 = v;
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 void CarObject_SetPosition(KartItemOpsView *self, void *pos) { /* 0x8004F640 size:0x28 */
     KartMovement_SetPosition(self->movement, pos, 0);
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 void CarObject_SetMatrix(const KartItemOpsView *self, float *mtx) { /* 0x8004F668 size:0x24 */
     KartMovement_SetMatrix(self->movement, mtx);
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 void CarObject_SetRotation(const KartItemOpsView *self, float *m) { /* 0x8004F68C size:0x24 */
     KartMovement_SetRotation(self->movement, m);
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 void KartItem_OnFallOffOrDeath(KartItemOpsView *self) { /* 0x8004F6B0 size:0x1A8 */
     unsigned int i;
     KartItemOpsView *owner;
@@ -4659,7 +4563,6 @@ void KartItem_OnFallOffOrDeath(KartItemOpsView *self) { /* 0x8004F6B0 size:0x1A8
         StrPcb_SetCmdByte2f(StrPcb_GetInstance(), 0);
     }
 }
-#pragma exceptions reset
 
 /* CarObject_HandleItemEffect inlines the cancel routine (same statements as
  * KartItem_CancelActiveEffect) three times through a one-line wrapper.
@@ -4833,7 +4736,6 @@ static inline void HIE_Clear(ItemSecondaryLane *self) {
     }
 }
 
-#pragma exceptions on
 int CarObject_HandleItemEffect(ItemSecondaryLane *self, int itemId) { /* 0x8004F858 size:0x7B8 */
     unsigned char found;
     unsigned int i;
@@ -4946,22 +4848,16 @@ int CarObject_HandleItemEffect(ItemSecondaryLane *self, int itemId) { /* 0x8004F
     ItemEffectBus_ApplyItemConfirm(self->owner->ownerDriver->itemBus, self->itemId);
     return 2;
 }
-#pragma exceptions reset
 
-#pragma auto_inline off
-#pragma exceptions on
 int ItemEffect_SelectAndDispatch_Wrap(ItemEffectTable *self, int itemId, void *itemObj, int arg4) { /* 0x80050010 size:0x20 */
     return ItemEffect_SelectAndDispatch(self, itemId, itemObj, arg4);
 }
-#pragma exceptions reset
-#pragma auto_inline reset
 
 /* Matched (GC/2.6, compiler-emitted extab): the remap scan is an inline
  * returning the pick (keeps the sel<0 branch pair), the ignore-list scan is
  * `while (p--, n-- > 0)` over a 1-entry table, and the owner message send
  * is a real virtual call (slot 0x34) so the __vt__9clCGameKP temp is r12/r12. */
 C_REGION_END
-#pragma cplusplus on
 struct ItemMsgTarget {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
     virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
@@ -5021,7 +4917,6 @@ extern "C" int ItemEffect_SelectAndDispatch(ItemEffectTable *self, int itemId, v
 #pragma cplusplus off
 C_REGION_BEGIN
 
-#pragma exceptions on
 int ItemEffect_GenericHandler(ItemEffectTable *self, int itemId, void *itemObj, int arg4) { /* 0x800501B0 size:0x140 */
     unsigned int n;
     ItemEffectDesc *desc;
@@ -5051,10 +4946,8 @@ int ItemEffect_GenericHandler(ItemEffectTable *self, int itemId, void *itemObj, 
     }
     return 1;
 }
-#pragma exceptions reset
 
 /* GC/2.6 (TU setting) hoists the desc->laneIdx load into the prologue. */
-#pragma exceptions on
 int ItemEffect_OnHit(ItemEffectTable *self, const ItemEffectDesc *desc, int itemId, void *itemObj, int arg4) { /* 0x800502F0 size:0x120 */
     KartItemOpsView *owner;
     void *effectState;
@@ -5088,10 +4981,8 @@ int ItemEffect_OnHit(ItemEffectTable *self, const ItemEffectDesc *desc, int item
     self->run18 = itemId;
     return 0;
 }
-#pragma exceptions reset
 
 
-#pragma exceptions on
 void ItemEffect_Dispatch(ItemEffectLane *lane_, KartItemOpsView *owner, unsigned char kind, void *effectState, void *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int arg4, float intensity) { /* 0x80050410 size:0x53C */
     ItemEffectLaneRun *lane = (ItemEffectLaneRun *)lane_;
 
@@ -5289,9 +5180,7 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, KartItemOpsView *owner, unsigned
         }
     }
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 void KartItem_TickActiveEffectsTwoLane(ItemEffectTable *self) { /* 0x8005094C size:0x3A4 */
     KartItemOpsView *own2;
     KartItemOpsView *own;
@@ -5454,7 +5343,6 @@ void KartItem_TickActiveEffectsTwoLane(ItemEffectTable *self) { /* 0x8005094C si
         self->run18 = -1;
     }
 }
-#pragma exceptions reset
 
 static inline unsigned char KartItem_PlayLandingBoostSE(KartItemOpsView *owner) {
     void *stats;
@@ -5462,7 +5350,7 @@ static inline unsigned char KartItem_PlayLandingBoostSE(KartItemOpsView *owner) 
     if (!KartMovement_TryJump(owner->movement, 1.0f)) {
         return 0;
     }
-    stats = SINGLETON_INSTANCE(lbl_806D10A0);
+    stats = SINGLETON_INSTANCE(g_rankLog);
     if (stats) {
         TitleStats_IncTotalRaces(stats, owner->raceScore10);
     }
@@ -5537,13 +5425,12 @@ void KartItem_TickStatusEffectsByFlag(ItemEffectTable *self) { /* 0x80050CF0 siz
     }
 }
 
-#pragma exceptions on
 int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, KartItemOpsView *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051100 size:0x84 */
     if (isPrimary == 1) {
         if (KartMovement_TryJump(owner->movement, lbl_806D26FC) != 0) {
             void *stats;
 
-            if ((stats = lbl_806D10A0) == 0) {
+            if ((stats = g_rankLog) == 0) {
                 stats = 0;
             }
             if (stats != 0) {
@@ -5554,9 +5441,7 @@ int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, KartItemOp
     }
     return desc->itemId;
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, KartItemOpsView *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051184 size:0xD8 */
     if (isPrimary == 0) {
         return desc->itemId;
@@ -5581,9 +5466,7 @@ int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, Kart
     }
     return desc->itemId;
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, KartItemOpsView *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x8005125C size:0x88 */
     if (isPrimary == 0) {
         return desc->itemId;
@@ -5597,13 +5480,10 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, KartItemOps
     }
     /* target falls off without a return value on this path (r3 garbage) */
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 int ItemEffect_TryStartByCategory_Wrap(ItemStateBlock *self, int itemId, void *arg) { /* 0x800512E4 size:0x20 */
     return ItemEffect_TryStartByCategory(self, itemId, arg);
 }
-#pragma exceptions reset
 
 /* The category tables are file-local .rodata (see the definitions near the
  * top), so the table walk is addressed off the section anchor
@@ -5810,11 +5690,9 @@ void ItemEffect_Explosion(ItemStateBlock *self, int idx, const void *arg) { /* 0
     ShadowBillboard_SetVec3At0x70(bb, &p);
     *(IdFlagPair *)&self->activeId = *(const IdFlagPair *)&ItemEffect_Explosion_rodata_802ED8C4[idx].valA;
 }
-#pragma exceptions reset
 
 /* ItemEffect_Trap / ItemEffect_Projectile: matched 2026-11-10, see regalloc_patterns §83
  * (literal 1/60, multiplier through Proj_scale, id/flag pair copied as a struct). */
-#pragma exceptions off
 static inline void Proj_scale(float *v, float k) { v[0] = v[0] * k; v[1] = v[1] * k; v[2] = v[2] * k; }
 void ItemEffect_Trap(ItemStateBlock *self, int idx, void *arg) { /* 0x80051834 size:0x23C */
     float scale = lbl_806D26FC;
@@ -5934,7 +5812,6 @@ void ItemEffect_Projectile(ItemStateBlock *self, int idx, void *arg) { /* 0x8005
 }
 #pragma exceptions reset
 
-#pragma exceptions off
 int ItemTable_FindEntryByIdStride16(ItemCatEntry16 *tbl, int count, int itemId) { /* 0x80051CB8 size:0x38 */
     int i;
     for (i = 0; i < count; i++) {
@@ -5945,9 +5822,7 @@ int ItemTable_FindEntryByIdStride16(ItemCatEntry16 *tbl, int count, int itemId) 
     }
     return -1;
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 int ItemTable_FindEntryByIdStride12_v1(ItemCatEntry12 *tbl, int count, int itemId) { /* 0x80051CF0 size:0x38 */
     int i;
     for (i = 0; i < count; i++) {
@@ -5958,9 +5833,7 @@ int ItemTable_FindEntryByIdStride12_v1(ItemCatEntry12 *tbl, int count, int itemI
     }
     return -1;
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 int ItemTable_FindEntryByIdStride12_v2(ItemCatEntry12 *tbl, int count, int itemId) { /* 0x80051D28 size:0x38 */
     int i;
     for (i = 0; i < count; i++) {
@@ -5971,9 +5844,7 @@ int ItemTable_FindEntryByIdStride12_v2(ItemCatEntry12 *tbl, int count, int itemI
     }
     return -1;
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 int ItemTable_FindEntryByIdStride24(ItemCatEntry24 *tbl, int count, int itemId) { /* 0x80051D60 size:0x38 */
     int i;
     for (i = 0; i < count; i++) {
@@ -5984,9 +5855,7 @@ int ItemTable_FindEntryByIdStride24(ItemCatEntry24 *tbl, int count, int itemId) 
     }
     return -1;
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 int ItemTable_FindEntryByIdStride20(ItemCatEntry20 *tbl, int count, int itemId) { /* 0x80051D98 size:0x38 */
     int i;
     for (i = 0; i < count; i++) {
@@ -5997,13 +5866,10 @@ int ItemTable_FindEntryByIdStride20(ItemCatEntry20 *tbl, int count, int itemId) 
     }
     return -1;
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 void CarObject_GetField304Vec3(Vec3 *out, CarObjAux304View *car) { /* 0x80051DD0 size:0x1C */
     *out = car->vec304;
 }
-#pragma exceptions reset
 
 /* Matched 2026-11-10 (regalloc_patterns 90). Levers: the four start vectors are separate
  * .rodata objects addressed from the pooled base (an out-of-bounds view of lbl_802EBA18
@@ -6138,18 +6004,13 @@ void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
     }
 }
 #pragma exceptions reset
-#pragma cplusplus off
 
-#pragma cplusplus on
 /* The __vt__9clCGameKP, the base list and the RTTI of clCollPlayer and the weak
  * teSingleton<clCollPlayer> table and destructor are generated here. */
 clCollPlayer::~clCollPlayer() {} /* 0x80052158 CarObjectManager_Dtor */
-#pragma cplusplus off
 C_REGION_BEGIN
 
-#pragma exceptions off
 /* Bitset deleting dtor: free word buffer, then free self when flag > 0 */
-#pragma exceptions on
 Bitset *dtor_80052200(Bitset *self, short flag) { /* 0x80052200 size:0x5C */
     if (self) {
         if (self->data) {
@@ -6161,16 +6022,11 @@ Bitset *dtor_80052200(Bitset *self, short flag) { /* 0x80052200 size:0x5C */
     }
     return self;
 }
-#pragma exceptions reset
-#pragma exceptions reset
 
-#pragma exceptions off
 unsigned char Bitset_TestBit(Bitset *self, unsigned long idx) { /* 0x8005225C size:0x2C */
     return ((1 << (idx & 0x1f)) & self->data[idx >> 5]) != 0;
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 void Bitset_SetBit(Bitset *self, unsigned long idx, unsigned char val) { /* 0x80052288 size:0x48 */
     unsigned long w = idx >> 5;
     unsigned long mask = 1 << (idx & 0x1f);
@@ -6180,13 +6036,10 @@ void Bitset_SetBit(Bitset *self, unsigned long idx, unsigned char val) { /* 0x80
         self->data[w] &= ~mask;
     }
 }
-#pragma exceptions reset
 
 /* The exception hierarchy and string member generate Bitset_Init's cleanup
  * actions. Read-only exception names replace the corresponding raw pool data. */
-#pragma readonly_strings on
 C_REGION_END
-#pragma cplusplus on
 namespace std {
 struct exception {
     exception() {}
@@ -6229,9 +6082,7 @@ extern "C" void Bitset_Init(Bitset *self, unsigned long n, const unsigned char *
         for (unsigned long i = 0; i < words; i++) self->data[i] = fill;
     }
 }
-#pragma cplusplus off
 C_REGION_BEGIN
-#pragma readonly_strings reset
 static const char lbl_802EDADC[18] = "std::length_error";
 static const char lbl_802EDAF0[15] = "std::exception";
 static const char lbl_802EDB00[17] = "std::logic_error";
@@ -6239,11 +6090,9 @@ static const char lbl_802EDB14[10] = "exception";
 
 
 
-#pragma exceptions off
 unsigned long Bitset_MaxSize(void) { /* 0x80052494 size:0x8 */
     return 0xFFFFFFFF;
 }
-#pragma exceptions reset
 
 /* The `this -= 12` thunks of clCarObject's clHitReaction slots
  * (0x8005249C..0x800524CC) are generated by the compiler at the end of the
@@ -6256,8 +6105,6 @@ unsigned long Bitset_MaxSize(void) { /* 0x80052494 size:0x8 */
  * target .text order (dtor_800524CC, remove, StlList_EraseRange); here it also
  * gets no auto extab, so the manual entry above stays. */
 C_REGION_END
-#pragma cplusplus on
-#pragma exceptions off
 static inline StlEraseIter StlList_EraseInl(StlList *l, StlEraseIter first, StlEraseIter last) {
     if (first.node == last.node) {
         return last;
@@ -6275,7 +6122,6 @@ static inline StlEraseIter StlList_EraseInl(StlList *l, StlEraseIter first, StlE
 }
 /* std::list::remove(value): erase every run of nodes whose obj equals key.val.
  * The key is passed by value, as its caller in KartItem_Dtor passes it. */
-#pragma exceptions on
 extern "C" void StlList_RemoveByValueField(StlList *l, StlListValRef key) { /* 0x80052508 size:0xCC */
     StlEraseIter last((StlListNode *)&l->head);
     StlEraseIter first(last.node->next);
@@ -6297,11 +6143,7 @@ extern "C" void StlList_RemoveByValueField(StlList *l, StlListValRef key) { /* 0
         first.node = first.node->next;
     }
 }
-#pragma exceptions reset
-#pragma exceptions reset
-#pragma cplusplus off
 C_REGION_BEGIN
-#pragma exceptions on
 void *dtor_800524CC(void *self, short flag) { /* 0x800524CC size:0x3C */
     if (self) {
         if (flag > 0) {
@@ -6310,16 +6152,12 @@ void *dtor_800524CC(void *self, short flag) { /* 0x800524CC size:0x3C */
     }
     return self;
 }
-#pragma exceptions reset
 
 
 C_REGION_END
-#pragma cplusplus on
-#pragma exceptions off
 /* std::list::erase(first, last): unlink the whole range, then free node by node.
  * The iterators are by-value class params (hidden pointers), which lets the
  * first->node load schedule into the prologue as in the target. */
-#pragma exceptions on
 extern "C" StlEraseIter StlList_EraseRange(StlList *l, StlEraseIter first, StlEraseIter last) { /* 0x800525D4 size:0xB0 */
     if (first.node == last.node) {
         return last;
@@ -6335,9 +6173,6 @@ extern "C" StlEraseIter StlList_EraseRange(StlList *l, StlEraseIter first, StlEr
     }
     return last;
 }
-#pragma exceptions reset
-#pragma exceptions reset
-#pragma cplusplus off
 C_REGION_BEGIN
 
 /* skipped (0 probes): -Cpp_exceptions on EH scaffolding class - FP prologue
@@ -6347,7 +6182,6 @@ C_REGION_BEGIN
  * excluded by the 14.1 mix rule (manual-extab asm fns precede). Same class as
  * dtor_8005278C/800528B0 (exceptions-on-eh-scaffolding-unpromotable). */
 C_REGION_END
-#pragma cplusplus on
 inline void *operator new(size_t, void *p) { return p; }
 inline void operator delete(void *, void *) {}
 
@@ -6402,17 +6236,12 @@ void StlList_InitEmpty(StlList *l) { /* 0x8005272C size:0x18 */
  */
 C_REGION_END
 #pragma cplusplus on
-#pragma exceptions on
 Holder8005278C::~Holder8005278C() throw() {
     delete p;
 }
-#pragma exceptions reset
-#pragma cplusplus off
 C_REGION_BEGIN
 
-#pragma exceptions off
 /* owned-pointer holder deleting dtor: free the payload at +0x0 unconditionally */
-#pragma exceptions on
 void *dtor_80052808(void *self, short flag) { /* 0x80052808 size:0x54 */
     if (self) {
         MemoryManager_TimedFree(*(void **)self);
@@ -6422,12 +6251,8 @@ void *dtor_80052808(void *self, short flag) { /* 0x80052808 size:0x54 */
     }
     return self;
 }
-#pragma exceptions reset
-#pragma exceptions reset
 
-#pragma exceptions off
 /* same shape as dtor_80052808 (sibling owned-pointer holder dtor) */
-#pragma exceptions on
 void *dtor_8005285C(void *self, short flag) { /* 0x8005285C size:0x54 */
     if (self) {
         MemoryManager_TimedFree(*(void **)self);
@@ -6437,31 +6262,19 @@ void *dtor_8005285C(void *self, short flag) { /* 0x8005285C size:0x54 */
     }
     return self;
 }
-#pragma exceptions reset
-#pragma exceptions reset
 
 C_REGION_END
-#pragma cplusplus on
-#pragma exceptions on
 Holder800528B0::~Holder800528B0() throw() {
     delete p;
 }
-#pragma exceptions reset
-#pragma cplusplus off
 C_REGION_BEGIN
 
 /* dtor_8005292C: EffectSteering owned-pointer holder deleting dtor. */
 C_REGION_END
-#pragma cplusplus on
-#pragma exceptions on
 Holder8005292C::~Holder8005292C() throw() {
     delete p;
 }
-#pragma exceptions reset
-#pragma cplusplus off
 
-#pragma cplusplus on
-#pragma exceptions on
 struct SubHolder800529A8 {
     void *sub; /* 0x0: KartItemSubObject */
     ~SubHolder800529A8() throw() {
@@ -6479,70 +6292,40 @@ struct Holder800529A8 {
 CarSubHolder::~CarSubHolder() throw() {
     delete (Owned800529A8 *)p;
 }
-#pragma exceptions reset
-#pragma cplusplus off
 
-#pragma cplusplus on
-#pragma exceptions on
 Holder80052A58::~Holder80052A58() throw() {
     delete p;
 }
-#pragma exceptions reset
-#pragma cplusplus off
 C_REGION_BEGIN
 
 /* dtor_80052AD4: PlayCamera owned-pointer holder deleting dtor. */
 C_REGION_END
-#pragma cplusplus on
-#pragma exceptions on
 Holder80052AD4::~Holder80052AD4() throw() {
     delete p;
 }
-#pragma exceptions reset
-#pragma cplusplus off
 
-#pragma cplusplus on
-#pragma exceptions on
 Holder80052B50::~Holder80052B50() throw() {
     delete p;
 }
-#pragma exceptions reset
-#pragma cplusplus off
 
-#pragma cplusplus on
-#pragma exceptions on
 Holder80052BCC::~Holder80052BCC() throw() {
     delete p;
 }
-#pragma exceptions reset
-#pragma cplusplus off
 C_REGION_BEGIN
 
 /* dtor_80052C48: KartDriver owned-pointer holder deleting dtor. */
 C_REGION_END
-#pragma cplusplus on
-#pragma exceptions on
 Holder80052C48::~Holder80052C48() throw() {
     delete p;
 }
-#pragma exceptions reset
-#pragma cplusplus off
 
-#pragma cplusplus on
-#pragma exceptions on
 Holder80052CC4::~Holder80052CC4() throw() {
     delete p;
 }
-#pragma exceptions reset
-#pragma cplusplus off
 
-#pragma cplusplus on
-#pragma exceptions on
 Holder80052D40::~Holder80052D40() throw() {
     delete p;
 }
-#pragma exceptions reset
-#pragma cplusplus off
 C_REGION_BEGIN
 
 void KartMovement_UpdateBoostVisualBlend(KartDriverBusView *drv, KartMovementSpeedView *mv, float *outA, float *outB, int *counter) { /* 0x80052DBC size:0x164 */

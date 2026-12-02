@@ -45,7 +45,6 @@ extern char lbl_806D2EA8[];
 /* layout as declared in src/game/TransitionEffect.cpp */
 #include "game/types/TransitionTextureVertex.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 TransitionTextureVertex TransitionEffect_RenderPass_data_803FE0F0[16] = {

@@ -116,4 +116,3 @@ void AcError_LogIfError(int sock, int result)
     }
 }
 
-#pragma exceptions reset

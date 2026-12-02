@@ -2,7 +2,6 @@
  * Each section is the preprocessed original TU with its names suffixed _pN
  * (tools/extab_user_renames.json maps the symbols back). */
 /* ==== pool (tools/data2c.py) ==== */
-#pragma cplusplus off
 /* The unit's .rodata (0x802E9F80..0x802EAF00), still as objects cut by value
  * (tools/data2c.py). The functions reach them through the unit's .rodata
  * anchor. */
@@ -169,9 +168,7 @@ static const char sPeachPonytailModel[16] = "peach_pony.dat";
  * section keeps its size */
 static const char lbl_802EAEE0[32] = "chara_koopa_fire_null_joint";
 #pragma force_active reset
-#pragma cplusplus reset
 
-#pragma cplusplus off
 extern const char lbl_802EA37C[];
 extern const char lbl_802EA390[];
 extern const char lbl_802EA3A4[];
@@ -433,12 +430,8 @@ static void *lbl_803F5B9C[22] = {
     0
 };
 #pragma force_active reset
-#pragma cplusplus reset
 
 /* ==== game/RenderObj_UseItem.c (0x8003f77c) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 #include "game/ItemClassTable.h"
 typedef struct UseStats {
 unsigned char pad00[4];
@@ -513,7 +506,6 @@ void fn_801B4548(void *p, int item);
 void SetAnimState(UseKart *self, int anim_id, ItemClassRow *data, int trigger_flag,
 float f1, float f2, float f3, float f4);
 
-#pragma exceptions on
 
 int RenderObj_UseItem(UseKart *kart, unsigned char force, unsigned char throwBack) {
 ItemClassRow *data;
@@ -697,15 +689,8 @@ fn_801B4548(kart->playerIndex, kart->currentItemId);
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartMovement_EquipItem.c (0x8003ffd0) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct EquipFlag {
 unsigned char pad0[4];
 unsigned char active;
@@ -778,7 +763,6 @@ static inline int GetItemKind(int id) {
 return ItemClass_LookupBounded(id)->category;
 }
 
-#pragma exceptions on
 
 int KartMovement_EquipItem(EquipKart *kart, int item) {
 EquipState *state;
@@ -906,15 +890,8 @@ kart->field348 = 0;
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartItem_CancelIfNotForced.c (0x800404c4) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct CancelFlag {
 unsigned char pad0[4];
 unsigned char active;
@@ -982,7 +959,6 @@ SetAnimState_p2(kart, -1, 0, 1, lbl_806D2570, lbl_806D2570, lbl_806D25B8, lbl_80
 kart->hitDir = 0;
 }
 
-#pragma exceptions on
 
 int KartItem_CancelIfNotForced(CancelKart *kart) {
 int item;
@@ -999,15 +975,8 @@ CancelCurrentItem(kart);
 return item;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartMovement_GetCurrentItemId.c (0x80040600) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 /* the kart (KartDriver); only the current item id is read here */
 typedef struct KartMovement {
 char _pad_000[0x2C0];
@@ -1016,14 +985,8 @@ long currentItemId;
 int KartMovement_GetCurrentItemId(KartMovement *km) {
 return km->currentItemId;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartMovement_Reset.c (0x80040608) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct CharacterEntry_p4 CharacterEntry_p4;
 struct CharacterEntry_p4 {
 unsigned char pad_000[0x4];
@@ -1110,7 +1073,6 @@ void JObj_Show_p4(void *character, void *joint, unsigned int flags);
 void SetAnimState_p4(ResetKart *self, int anim_id, int unk_zero, int trigger_flag,
 float f1, float f2, float f3, float f4);
 
-#pragma exceptions on
 
 void KartMovement_ResetOnTimeout(ResetKart *kart) {
 if (kart->iseActive == 1) {
@@ -1261,15 +1223,8 @@ SetAnimState_p4(kart, 0x19, 0, 1, lbl_806CF04C, lbl_806CF050, lbl_806CF054, lbl_
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartReaction.c (0x80040c24) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef unsigned char u8;
 typedef int s32;
 struct Accessory_p5;
@@ -1394,7 +1349,6 @@ extern float KartReaction_Front_data_806CF040;
 extern float KartReaction_Front_data_806CF044;
 extern float KartReaction_Front_data_806CF048;
 
-#pragma exceptions on
 
 int KartReaction_Front(KartDriver_p5 *self) {
 if (self->flag204 == 0) {
@@ -1433,15 +1387,8 @@ SetAnimState_p5(self, 0x14, 0, 1, lbl_806CF01C, lbl_806CF020, lbl_806CF024, lbl_
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_GetJointPosition.c (0x80040d84) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 struct Accessory_p6;
 struct DriverTail_p6;
 struct EffectState_p6;
@@ -1571,14 +1518,8 @@ out[0] = mtx[0][3];
 out[1] = mtx[1][3];
 out[2] = mtx[2][3];
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_GetJointMatrix4x3.c (0x80040dfc) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct KartDriver_p7 KartDriver_p7;
 extern float (*KartDriver_GetJointByIdx_p7(KartDriver_p7 *self, int idx))[4];
 extern void PSMTX44Identity(float m[4][4]);
@@ -1599,14 +1540,8 @@ out[3][0] = m[0][3];
 out[3][1] = m[1][3];
 out[3][2] = m[2][3];
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_GetJointByIdx.c (0x80040e9c) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct HSD_AObj HSD_AObj;
 typedef struct HSD_DObj HSD_DObj;
 typedef struct HSD_RObj HSD_RObj;
@@ -1668,7 +1603,6 @@ static inline float (*JointMatrix_p8(HSD_JObj_p8 *jobj))[4]
 return jobj == 0 ? 0 : HSD_JObjGetMtxPtr(jobj);
 }
 
-#pragma exceptions on
 
 float (*KartDriver_GetJointByIdx_p8(KartDriverJoints *driver, int idx))[4]
 {
@@ -1726,15 +1660,8 @@ return JointMatrix_p8(driver->joints[12]);
 return 0;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_GetKartRootMtx.c (0x80041748) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 struct Accessory_p9;
 struct DriverTail_p9;
 struct EffectState_p9;
@@ -1850,14 +1777,8 @@ return 0;
 }
 return Object_GetJObjLocalMatrix_p9(self->model);
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_SetJointPosY_Slot3d.c (0x8004178c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct Quat {
 float x;
 float y;
@@ -2035,14 +1956,8 @@ HSD_JObjSetTranslateY(jobj, y);
 }
 return 1;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_SetJointPosY_Slot3c.c (0x80041858) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 struct Vec3;
 struct Accessory_p11;
 struct DriverTail_p11;
@@ -2187,14 +2102,8 @@ HSD_JObjSetTranslateY_p11(jobj, y);
 }
 return 1;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_SetJointPosY_Slot3b.c (0x80041924) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 struct Vec3;
 struct Accessory_p12;
 struct DriverTail_p12;
@@ -2339,14 +2248,8 @@ HSD_JObjSetTranslateY_p12(jobj, y);
 }
 return 1;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_SetJointPosY_Slot3a.c (0x800419f0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 struct Vec3;
 struct Accessory_p13;
 struct DriverTail_p13;
@@ -2491,14 +2394,8 @@ HSD_JObjSetTranslateY_p13(jobj, y);
 }
 return 1;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_SetEulerY_4Joints_LastMirrored.c (0x80041abc) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 struct Vec3;
 struct Accessory_p14;
 struct DriverTail_p14;
@@ -2636,7 +2533,6 @@ HSD_JObjSetMtxDirtySub(jobj);
 }
 }
 
-#pragma exceptions on
 
 int KartDriver_SetEulerY_4Joints_LastMirrored(KartDriver_p14 *self, float y)
 {
@@ -2658,15 +2554,8 @@ HSD_JObjSetRotationY(self->joint16C, -y);
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_SetUniformScale_4Wheels.c (0x80041d80) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 struct Vec3;
 struct Accessory_p15;
 struct DriverTail_p15;
@@ -2820,14 +2709,8 @@ HSD_JObjSetScaleUniform(self->wheel[3], s);
 }
 return 1;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_TriggerSlotC3Action.c (0x80041fe0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 struct Accessory_p16;
 struct DriverTail_p16;
 struct EffectState_p16;
@@ -2946,14 +2829,8 @@ KartTireFX_AddYaw(self->tireFX, value);
 }
 return 1;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_TickAction_79234.c (0x80042030) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 struct Accessory_p17;
 struct DriverTail_p17;
 struct EffectState_p17;
@@ -3072,14 +2949,8 @@ KartTireFX_AddPitch(self->tireFX, value);
 }
 return 1;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_TickAction_79244.c (0x80042080) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 struct Accessory_p18;
 struct DriverTail_p18;
 struct EffectState_p18;
@@ -3198,14 +3069,8 @@ KartTireFX_AddSpinBoth(self->tireFX, value);
 }
 return 1;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_TickAction_79260.c (0x800420d0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 struct Accessory_p19;
 struct DriverTail_p19;
 struct EffectState_p19;
@@ -3324,14 +3189,8 @@ KartTireFX_SetYaw(self->tireFX, value);
 }
 return 1;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_TickAction_79268_AndSetSlot5aEulerZ.c (0x80042120) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 struct Vec3;
 struct Accessory_p20;
 struct DriverTail_p20;
@@ -3484,14 +3343,8 @@ HSD_JObjSetRotationZ(jobj, self->baseRotZ + pitch);
 }
 return 1;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_TickAction_78778.c (0x80042238) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 struct Accessory_p21;
 struct DriverTail_p21;
 struct EffectState_p21;
@@ -3610,14 +3463,8 @@ KartTireFX_SetRollPair_Joints88_90(self->tireFX, value);
 }
 return 1;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_TickAction_78a3c.c (0x80042288) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 struct Accessory_p22;
 struct DriverTail_p22;
 struct EffectState_p22;
@@ -3736,14 +3583,8 @@ KartTireFX_SetRollPair_Joints84_8c(self->tireFX, value);
 }
 return 1;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_TickAction_78d00.c (0x800422d8) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 struct Accessory_p23;
 struct DriverTail_p23;
 struct EffectState_p23;
@@ -3862,14 +3703,8 @@ KartTireFX_SetVisibleAll4Wheels_p23(self->tireFX, value);
 }
 return 1;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_GetJObjRootIfReady.c (0x80042328) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct KartDriverJObjView {
 void *root;
 char pad4[8];
@@ -3883,14 +3718,8 @@ return 0;
 }
 return root;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_Render.c (0x80042350) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct Vec {
 float x;
 float y;
@@ -4040,7 +3869,6 @@ static inline unsigned char KartDriver_IsHidden(KartDriver_p25 *self)
 return (self->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
 }
 
-#pragma exceptions on
 
 int KartDriver_Render(KartDriver_p25 *self, int mode)
 {
@@ -4112,15 +3940,8 @@ fn_80245700(self->helper360);
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_RenderTimed.c (0x80042610) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 #pragma cplusplus on
 
 extern "C"{
@@ -4152,15 +3973,8 @@ ScopedTimer timer(23);
 KartDriver_Render_p26(driver, mode, context);
 }
 
-#pragma cplusplus off
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/RenderObj_ItemStateMachine.cpp (0x800426c8) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus on
 typedef struct HSD_JObj_p27 {
 char _pad_00[0x08];
 struct HSD_JObj_p27* next;
@@ -4667,15 +4481,8 @@ if (obj->field374 != -1) Update__9clRubDispFv(obj->field378);
 if (obj->field380) clRubStar_Update(obj->field380);
 return 1;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/RenderObj_ItemStateMachine_Timed.c (0x80044498) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 extern "C"{
 unsigned int OSGetTick(void);
@@ -4689,19 +4496,10 @@ ScopedTimer timer(22);
 return RenderObj_ItemStateMachine_p28(obj, arg, a, b);
 }
 
-#pragma cplusplus off
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_Init.c (0x80044578) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma exceptions on
 
 
 #pragma use_lmw_stmw on
@@ -4894,28 +4692,16 @@ self->a378=0; self->a380=0; self->a374=-1;
 return 1;
 }
 
-#pragma use_lmw_stmw reset
 
 
-#pragma exceptions reset
 
 
-#pragma cplusplus reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_InitFull.c (0x80044d50) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 extern unsigned char lbl_806D2644[6];
 extern unsigned char lbl_806D263C[7];
 
 
-#pragma cplusplus on
-#pragma exceptions on
-#pragma use_lmw_stmw on
 /* Observed views only; external constructors own opaque allocation storage. */
 struct KartDriver;
 typedef struct KartDriver Driver; /* EffectBus.h and DriverTail.h name it Driver */
@@ -5113,7 +4899,3 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     return 1;
 }
 
-#pragma cplusplus reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset

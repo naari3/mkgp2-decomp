@@ -32,12 +32,12 @@ void MemoryManager_Free(void *);
 void DebugPrintf(const char *, ...);
 extern PlayerData g_playerData;
 extern int g_characterId, g_ccClass, g_cupId;
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 void TaRecord_InsertResult(void *, int, int, int, int, float);
 unsigned char PlayerData_AllCupsCleared3rd(void *, int);
 void SetCourseParams(unsigned int, int, int, int);
 void SpriteHandle_DrawSingleLayer(int on);
-void fn_801493B0(void *d);
+void clCSResultGP_DrawModels(void *d);
 void PreviewModel_RenderAll(void);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void HSD_StateInvalidate(int state);
@@ -64,15 +64,15 @@ void Draw2D_TextF1ScaledRGBA(void *, const char *, float, float, float, float, .
 void Draw2D_TextF0RGBA(void *, const char *, float, float, float, float, float, float, ...);
 extern const float lbl_806D8918;
 }
-struct ParamModel;
+struct clCSModel;
 extern "C" {
-void clCSModel_SetScreenScale(ParamModel *, float, float);
-void clCSModel_SetScreenPos(ParamModel *, float, float);
-void clCSModel_SetPos(ParamModel *, float, float, float);
-void clCSModel_SetRotation(ParamModel *, float, float, float);
-void clCSModel_SetScale(ParamModel *, float, float, float);
-void clCSModel_SetAlpha(ParamModel *, float);
-void PreviewModel_Queue(ParamModel *, int);
+void clCSModel_SetScreenScale(clCSModel *, float, float);
+void clCSModel_SetScreenPos(clCSModel *, float, float);
+void clCSModel_SetPos(clCSModel *, float, float, float);
+void clCSModel_SetRotation(clCSModel *, float, float, float);
+void clCSModel_SetScale(clCSModel *, float, float, float);
+void clCSModel_SetAlpha(clCSModel *, float);
+void PreviewModel_Queue(clCSModel *, int);
 }
 
 /* The shared 255-float table that starts many units' .rodata; nothing reads
@@ -147,10 +147,10 @@ struct clCSPartsYNWindow : clCSPartsInerface { char bytes[0x84 - 0x18]; clCSPart
 struct clCSPartsMsgWindow : clCSPartsInerface { char bytes[0x48 - 0x18]; clCSPartsMsgWindow(); };
 struct clCSPartsTARanking : clCSPartsInerface { char bytes[0xd0 - 0x18]; clCSPartsTARanking(int, int, int); };
 
-struct ParamModel {
-    virtual ~ParamModel();
+struct clCSModel {
+    virtual ~clCSModel();
     char pad04[0x1c];
-    ParamModel(void *, int);
+    clCSModel(void *, int);
 };
 struct ParamValues { float v[7]; };
 struct ParamPair {
@@ -272,7 +272,7 @@ public:
         Draw2D_TextF1(text, "\202s\202h\202s\202k\202d \201F %d", 40.0f, 164.0f, title);
         Draw2D_TextF1(text, "\202o\202`\202q\202`\202l \201F %d", 40.0f, 188.0f, variant);
         void *db;
-        if ((db = lbl_806D10A0) == 0) db = 0;
+        if ((db = g_rankLog) == 0) db = 0;
         if (db) {
             char *name = get_title_name(db, title, variant, character, 0);
             Draw2D_TextF1(text, "\217\314\215\206\201u %s \201v", 40.0f, 236.0f, name);
@@ -306,7 +306,7 @@ public:
     unsigned char quit;
     void *text;
     int item;
-    ParamModel *model;
+    clCSModel *model;
     int repeat;
     int cursor;
     int editRepeat;
@@ -404,7 +404,7 @@ public:
         if (p->v[5] < 0.0f) p->v[5] += 360.0f;
         if (p->v[5] >= 360.0f) p->v[5] -= 360.0f;
         if (!model) {
-            model = new ParamModel(ItemRes_LookupByKey_Thunk(item), 1);
+            model = new clCSModel(ItemRes_LookupByKey_Thunk(item), 1);
             clCSModel_SetScreenScale(model, 0.0f, 1.0f);
         }
         if (model) {
@@ -508,7 +508,7 @@ public:
         if (titleId > 255) {
             titleId = 0;
         }
-        if ((db = lbl_806D10A0) == 0) {
+        if ((db = g_rankLog) == 0) {
             db = 0;
         }
         if (db) {
@@ -660,7 +660,7 @@ void clCSSceneTest::Draw() {
         if (panel->Tick()) {
             panel->Draw();
             SpriteHandle_DrawSingleLayer(0);
-            fn_801493B0(panel);
+            clCSResultGP_DrawModels(panel);
             SpriteHandle_DrawSingleLayer(1);
         }
         break;

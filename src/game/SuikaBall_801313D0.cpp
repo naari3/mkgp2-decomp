@@ -5,7 +5,6 @@ extern unsigned char lbl_806D7288[5];
 /*
  * 0x801313D0..0x801341E4: Suika ball minigame.
  */
-#pragma cplusplus on
 
 #include "game/types/Vec3.h"
 #include "game/types/LNode.h"
@@ -155,7 +154,7 @@ extern void SceneFog_Apply(void);
 extern void HudManager_DrawMasked(void *hud, unsigned int flags);
 extern void HudManager_DrawAll(void *hud);
 extern Deletable *lbl_806D109C;
-extern Deletable *lbl_806D10AC;
+extern Deletable *g_drawManager;
 extern unsigned int lbl_806D7290;
 extern unsigned int lbl_806D7294;
 extern const unsigned int lbl_806DC190;
@@ -263,7 +262,7 @@ void fn_80124C84(void *p, int flag);
 void fn_8016C634(void *p, int flag);
 void fn_80254134(void *p, int flag);
 extern void *g_raceCamera;
-extern Deletable *lbl_806D10D0;
+extern Deletable *g_itemBoxManager;
 extern char __vt__9clCGameMR[];
 extern const float lbl_806D72FC;
 extern const float lbl_806D72F8;
@@ -1106,15 +1105,15 @@ clCGameMR::~clCGameMR()
         VfxSlotMgr_Shutdown();
         ClRomTable_PurgeAll();
         RankingTable_Init(GetRaceContextPtr());
-        delete lbl_806D10D0;
-        lbl_806D10D0 = 0;
+        delete g_itemBoxManager;
+        g_itemBoxManager = 0;
         SceneDrawList_Reset();
         delete lbl_806D109C;
         lbl_806D109C = 0;
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
-        delete lbl_806D10AC;
-        lbl_806D10AC = 0;
+        delete g_drawManager;
+        g_drawManager = 0;
 
 }
 
@@ -1294,7 +1293,7 @@ void clCGameMR::Draw()
         return;
     }
     if (self->m18->Begin() == 1) {
-        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
+        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         TransparentDraw_SortAndDispatch();
         CObj_DebugVizPathFlush(self->m18);
         SceneFog_Apply();
@@ -1328,8 +1327,8 @@ void clCGameMR::Draw()
             DrawCardWalls();
         }
         self->m60->End();
-        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(lbl_806D10AC));
-        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(lbl_806D10AC));
+        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
         Subsystem36c_DispatchPass4_Timed(self->environment);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);

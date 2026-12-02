@@ -134,18 +134,18 @@ struct TextManager {
 };
 
 /* 0x20-byte 3D model (ctor __ct__9clCSModelFPvUc). */
-struct Model {
-    virtual ~Model();
+struct clCSModel {
+    virtual ~clCSModel();
     virtual void Draw();
     char pad04[0x1C];
-    Model(const void *res, int flag);
+    clCSModel(const void *res, int flag);
 };
 
 /* 0x64-byte item model group (ctor __ct__16clCSOrgKartModelFiiUcUc). */
-struct ItemModel {
-    virtual ~ItemModel();
+struct clCSOrgKartModel {
+    virtual ~clCSOrgKartModel();
     char pad04[0x60];
-    ItemModel(int id, int a, int b, int c);
+    clCSOrgKartModel(int id, int a, int b, int c);
 };
 
 struct KartPose {
@@ -293,13 +293,13 @@ void SpriteHandle_DrawOnce(ResCtrl *r, int layer);
 void ResCtrl_Clear(ResCtrl *r);
 void ItemClass_GetColor(int id);
 const char *Chara_GetName(int id, int lang);
-void clCSModel_SetAlpha(Model *m, float a);
-void clCSModel_SetRotation(Model *m, float x, float y, float z);
-void clCSModel_SetScale(Model *m, float x, float y, float z);
-void clCSModel_SetPos(Model *m, float x, float y, float z);
-void clCSModel_SetScreenPos(Model *m, float x, float y);
-void clCSModel_SetScreenScale(Model *m, float a, float b);
-void PreviewModel_Queue(Model *m, int layer);
+void clCSModel_SetAlpha(clCSModel *m, float a);
+void clCSModel_SetRotation(clCSModel *m, float x, float y, float z);
+void clCSModel_SetScale(clCSModel *m, float x, float y, float z);
+void clCSModel_SetPos(clCSModel *m, float x, float y, float z);
+void clCSModel_SetScreenPos(clCSModel *m, float x, float y);
+void clCSModel_SetScreenScale(clCSModel *m, float a, float b);
+void PreviewModel_Queue(clCSModel *m, int layer);
 void PreviewModel_InitLists(void);
 void SetRumbleOutput(int a, int b);
 void DestroyRumbleController(void);
@@ -343,11 +343,11 @@ int CoinMilestone_GetTicket(int id);
 int CoinMilestone_FindIndex(int coins);
 MilageItem *CoinMilestone_Get(int index);
 void FlashFx_Hide(void *fx);
-void ObjGroup_SetAlpha(ItemModel *m, float a);
-void ObjGroup_SetColor(ItemModel *m, float r, float g, float b, float a);
-void ObjGroup_SetRotation(ItemModel *m, float x, float y, float z);
-void ObjGroup_SetScale(ItemModel *m, float x, float y, float z);
-void fn_8021A7BC(ItemModel *m, float x, float y);
+void ObjGroup_SetAlpha(clCSOrgKartModel *m, float a);
+void ObjGroup_SetColor(clCSOrgKartModel *m, float r, float g, float b, float a);
+void ObjGroup_SetRotation(clCSOrgKartModel *m, float x, float y, float z);
+void ObjGroup_SetScale(clCSOrgKartModel *m, float x, float y, float z);
+void fn_8021A7BC(clCSOrgKartModel *m, float x, float y);
 int fn_8023D710(int id);
 const char *Item_GetLocalizedVariantText(int id, int idx);
 const char *Item_GetLocalizedName(int id);
@@ -565,7 +565,7 @@ typedef nsMenuUtil::clFilterNode FilterNode;
 struct clGetCoinLine : FadeObj {
     int value;
     int add;
-    Model *model;
+    clCSModel *model;
     float rot;
     std::auto_ptr<Sprite> spr;
     ResCtrl digits[3];
@@ -576,7 +576,7 @@ struct clGetCoinLine : FadeObj {
     unsigned char flash;
     unsigned char pad4E5[3]; /* tail padding, named so a derived class cannot use it */
     void Update();
-    clGetCoinLine(const char *label, int n, float y, Model *m);
+    clGetCoinLine(const char *label, int n, float y, clCSModel *m);
     ~clGetCoinLine() {}
     void Layout(float y);
     void Draw();
@@ -657,8 +657,8 @@ struct ItemWnd {
     int sub;
     MilageItem *entry;
     int itemId;
-    Model *kart;
-    ItemModel *item;
+    clCSModel *kart;
+    clCSOrgKartModel *item;
     Sprite *spr[3];
     TextManager texts[7];
     ResCtrl label;
@@ -784,7 +784,7 @@ typedef clSceneInterface SceneBase;
 struct clCSSceneCoinMilage : SceneBase {
     Coin coins[30];
     int numCoins;
-    Model *model;
+    clCSModel *model;
     int x3d0;
     int milage;
     int earned;
@@ -1072,7 +1072,7 @@ NextWnd::NextWnd() : value(0), state(0), timer(0) {
     label.SetColor(0xFFFFFF00);
 }
 clCSSceneCoinMilage::clCSSceneCoinMilage()
-    : numCoins(0), model(new Model("mario_coin.dat", 1)), x3d0(0), perfectCoins(0), hasPerfect(0), hasBonus1(0),
+    : numCoins(0), model(new clCSModel("mario_coin.dat", 1)), x3d0(0), perfectCoins(0), hasPerfect(0), hasBonus1(0),
       hasBonus2(0), counter(0), itemIndex(-1), state(0), sub(0), timer(0), wait(0), sum(0), wnd(0), next(0) {
     if (!IsCardValid()) {
         state = 8;
@@ -1583,7 +1583,7 @@ void ItemWnd::ShowOther() {
     }
     }
     if (item != 0) {
-        PreviewModel_Queue((Model *)item, 5);
+        PreviewModel_Queue((clCSModel *)item, 5);
     }
 }
 void ItemWnd::ShowKart() {
@@ -1998,7 +1998,7 @@ void clGetCoinLine::Layout(float y) {
         }
     }
 }
-clGetCoinLine::clGetCoinLine(const char *label, int n, float y, Model *m)
+clGetCoinLine::clGetCoinLine(const char *label, int n, float y, clCSModel *m)
     : value(n), add(0), model(m), rot(lbl_806DB190), spr(new Sprite(0x13E, 1, 0)) {
     timer = 0;
     flashTimer = 0;
@@ -2243,7 +2243,7 @@ void ItemWnd::Setup(int n, MilageItem *e) {
                 delete kart;
                 kart = 0;
             }
-            kart = new Model(ItemRes_LookupByKey_Thunk(itemId), 1);
+            kart = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);
             clCSModel_SetScreenScale(kart, lbl_806DB190, lbl_806DB194);
             clCSModel_SetScreenPos(kart, lbl_806DB1CC, lbl_806DB1D0);
             clCSModel_SetPos(kart, lbl_806DB1D4 * pose->pos[0], lbl_806DB1D4 * pose->pos[1], lbl_806DB1D4 * pose->pos[2]);
@@ -2266,7 +2266,7 @@ void ItemWnd::Setup(int n, MilageItem *e) {
                 delete item;
                 item = 0;
             }
-            item = new ItemModel(k, 2, 0, 1);
+            item = new clCSOrgKartModel(k, 2, 0, 1);
             fn_8021A7BC(item, kItemPoses[k].x, kItemPoses[k].y);
             ObjGroup_SetRotation(item, lbl_806DB1D8 * kItemPoses[k].rot[0], lbl_806DB1D8 * kItemPoses[k].rot[1],
                         lbl_806DB1D8 * kItemPoses[k].rot[2]);

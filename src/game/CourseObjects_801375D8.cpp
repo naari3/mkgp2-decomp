@@ -3,7 +3,6 @@
  * Activation and the per-frame update live in CourseObjects_80138CE4.cpp.
  */
 #include "game/types/size_t.h"
-#pragma cplusplus on
 
 #include "game/types/Vec3f.h"
 struct OccluderShape {

@@ -28,7 +28,7 @@ struct CoinCounter {
 
 #include "game/types/Sprite.h"
 
-struct CoinPopupDetail {
+struct ChoicePanel {
     int pad00;
     char list04[0xC];
     int state;
@@ -40,7 +40,7 @@ struct CoinPopupDetail {
     Sprite *center;
     char pad64[8];
     float offs[8];
-    CoinPopupDetail(int a, int b, int c);
+    ChoicePanel(int a, int b, int c);
     void SetRect(float x0, float y0, float x1, float y1);
     unsigned char Closed() { return state == 6; }
 };
@@ -78,11 +78,11 @@ struct ItemDisplay;
 struct RankLog;
 
 extern "C" {
-extern ItemMsgWnd *lbl_806D1A88;
-extern unsigned char lbl_806D17F0;
+extern ItemMsgWnd *g_flowCardFader;
+extern unsigned char g_continueChosen;
 extern unsigned char lbl_806D17F1;
 extern int lbl_806D11A8;
-extern RankLog *lbl_806D10A0;
+extern RankLog *g_rankLog;
 extern int g_localPcbRole;
 extern const float lbl_806DC038;
 extern const float lbl_806DC03C;
@@ -119,11 +119,11 @@ void SpritePairOwner_FadeIn(CoinPrompt *p);
 void SpritePairOwner_FadeOut(CoinPrompt *p);
 void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
 void fn_802321D4(ItemMsgWnd *wnd);
-void ChoicePanel_Choose(CoinPopupDetail *p, int a, int b);
-void ChoicePanel_Close(CoinPopupDetail *p);
-void ChoicePanel_dtor(CoinPopupDetail *p, int flag);
-void ChoicePanel_Draw(CoinPopupDetail *p);
-void ChoicePanel_Update(CoinPopupDetail *p, int dir, int b);
+void ChoicePanel_Choose(ChoicePanel *p, int a, int b);
+void ChoicePanel_Close(ChoicePanel *p);
+void ChoicePanel_dtor(ChoicePanel *p, int flag);
+void ChoicePanel_Draw(ChoicePanel *p);
+void ChoicePanel_Update(ChoicePanel *p, int dir, int b);
 void **PtrVec_At(void *list, int index);
 void TweenI_Set(FlowFaderI *f, int a, int b, int c);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
@@ -152,11 +152,11 @@ InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 }
 
 static inline ItemMsgWnd *ItemMsg_Get() {
-    return lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88 = new ItemMsgWnd);
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new ItemMsgWnd);
 }
 
 static inline RankLog *GetRankLog() {
-    return SINGLETON_INSTANCE(lbl_806D10A0);
+    return SINGLETON_INSTANCE(g_rankLog);
 }
 
 static inline void SetPcbMode(int mode) {
@@ -198,7 +198,7 @@ static inline void SetXY(Sprite *s, float x, float y) {
     s->y = y;
 }
 
-inline void CoinPopupDetail::SetRect(float x0, float y0, float x1, float y1) {
+inline void ChoicePanel::SetRect(float x0, float y0, float x1, float y1) {
     rect[0] = x0;
     rect[1] = y0;
     rect[2] = x1;
@@ -227,7 +227,7 @@ struct clRsContinueTaskBT : clMnCardT0Interface {
     unsigned char confirmed;
     SyncWaiter *waiter;
     CoinCounter *counter;
-    CoinPopupDetail *detail;
+    ChoicePanel *detail;
     CoinPromptHolder prompt;
     VHolder<Panel> panel;
     clRsContinueTaskBT(int id);
@@ -251,7 +251,7 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
     state = 0;
     timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
     autoQuit = 1;
-    detail = new CoinPopupDetail(0, 0, 8);
+    detail = new ChoicePanel(0, 0, 8);
     detail->SetRect(lbl_806DC06C, lbl_806DC070, lbl_806DC074, lbl_806DC070);
     TweenI_Set(fader.p, 0, 0x1E, 0x1E);
     state = 1;
@@ -283,11 +283,9 @@ clRsContinueTaskBT::~clRsContinueTaskBT() {
 }
 
 
-#pragma dont_inline on
 extern "C" clRsContinueTaskBT *clRsContinueTaskBT_Create(int id) {
     return new clRsContinueTaskBT(id);
 }
-#pragma dont_inline reset
 
 
 void clRsContinueTaskBT::Finish() {
@@ -347,7 +345,7 @@ void clRsContinueTaskBT::Select() {
                     }
                 }
             } else if (!noCred) {
-                lbl_806D17F0 = 0;
+                g_continueChosen = 0;
                 CoinCounter_Show(counter);
                 state = 6;
                 if (!active) {
@@ -355,7 +353,7 @@ void clRsContinueTaskBT::Select() {
                 }
             }
         } else {
-            lbl_806D17F0 = 0;
+            g_continueChosen = 0;
             SetLocalPcbRole(0);
             SetSyncTarget(0x34);
             state = 9;
@@ -370,7 +368,7 @@ void clRsContinueTaskBT::Select() {
     }
     if (autoQuit && timeLeft <= lbl_806DC064) {
         cursor = 1;
-        lbl_806D17F0 = 0;
+        g_continueChosen = 0;
         SetLocalPcbRole(0);
         SetSyncTarget(0x34);
         ChoicePanel_Choose(detail, 1, 0);
@@ -471,7 +469,7 @@ void clRsContinueTaskBT::Update() {
                         p->kind = 2;
                         p->timer = 0;
                     }
-                    lbl_806D17F0 = 1;
+                    g_continueChosen = 1;
                     UiSE_Decide2();
                     lbl_806D17F1 = g_localPcbRole != 0;
                     state = 8;

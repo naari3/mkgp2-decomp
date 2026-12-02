@@ -4,7 +4,7 @@
 
 #include "game/types/SpriteSlot.h"
 
-extern void *lbl_806D10AC;
+extern void *g_drawManager;
 extern const float lbl_806D5960;
 extern void SpriteSlot_Render(void *object);
 extern void Object_SetColorRGBA(void *object, int joint, float r, float g, float b, float a);
@@ -17,7 +17,7 @@ extern void clDrawMan_AddSorted_NoDepthBias(void *man, void (*draw)(void *), voi
 
 static inline void *DrawMan_Get(void)
 {
-    void *man = lbl_806D10AC;
+    void *man = g_drawManager;
     if (man == 0) {
         man = 0;
     }

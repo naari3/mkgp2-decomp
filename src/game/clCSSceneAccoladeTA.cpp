@@ -90,9 +90,9 @@ void AccoladeTA_PoolTail() {
 }
 
 CoinContinue::CoinContinue()
-    : state(0), timer(lbl_806DB0FC), detail(new CoinPopupDetail(0, 1, 0xB)), prompt(new CoinPrompt(0x74, 0x4A, 0x1874, 0x1875, 5)) {
+    : state(0), timer(lbl_806DB0FC), detail(new ChoicePanel(0, 1, 0xB)), prompt(new CoinPrompt(0x74, 0x4A, 0x1874, 0x1875, 5)) {
     SetInput(1);
-    CoinPopupDetail *popup = detail.p;
+    ChoicePanel *popup = detail.p;
     popup->SetRect(lbl_806DB100, lbl_806DB104, lbl_806DB108, lbl_806DB104);
     ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1AE8);
     SpritePairOwner_SetFrontPos(prompt.p, lbl_806DB110, lbl_806DB090);

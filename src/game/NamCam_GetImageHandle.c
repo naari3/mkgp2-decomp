@@ -53,8 +53,8 @@ extern int acSelect(int n, NamCamFdSet *rd, NamCamFdSet *wr, NamCamFdSet *ex, Na
 extern int acSend(int sock, unsigned int a, unsigned int b, int flags);
 extern int acSetTimeOuts(int sock, int a, int b, int c);
 extern int acSocket(int domain, int type, int proto);
-extern unsigned int fn_802929BC(NamCamRequest *req, unsigned int offset, unsigned int len);
-extern void fn_80292BFC(int a, char *dst, int len);
+extern unsigned int AcSock_WriteTxBuf(NamCamRequest *req, unsigned int offset, unsigned int len);
+extern void AcSock_ReadRxBuf(int a, char *dst, int len);
 extern void *memset(void *dst, int c, unsigned int n);
 
 extern NamCamWork *g_namCam;
@@ -145,7 +145,7 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
             if (!(fds.bits[(unsigned int)NAMCAM_CONN->sock / 32] & NAMCAM_FD_BIT(NAMCAM_CONN->sock))) {
                 return 0;
             }
-            len = fn_802929BC(&request, NAMCAM_CONN->sent, 0x1A - NAMCAM_CONN->sent);
+            len = AcSock_WriteTxBuf(&request, NAMCAM_CONN->sent, 0x1A - NAMCAM_CONN->sent);
             if (len != 0x1A - NAMCAM_CONN->sent) {
                 DebugPrintf(lbl_806D26C0, NAMCAM_CONN->sent, len);
                 for (;;) {
@@ -208,7 +208,7 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
             }
             n = acReadResponse(NAMCAM_CONN->sock);
             if (n > 0) {
-                fn_80292BFC(0, g_namCam->buffer + NAMCAM_CONN->received, n);
+                AcSock_ReadRxBuf(0, g_namCam->buffer + NAMCAM_CONN->received, n);
             }
             if (n < 0) {
                 DebugPrintf(strings + 0x47c, n);
@@ -253,4 +253,3 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
     }
     return 0;
 }
-#pragma exceptions reset

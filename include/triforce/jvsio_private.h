@@ -72,8 +72,8 @@ typedef struct JvsCmd {
     /* 0x0080 */ u16 len;
     /* 0x0084 */ s32 cur[16];
     /* 0x00C4 */ s32 next[16];
-    /* 0x0104 */ u32 unk104;
-    /* 0x0108 */ u8 unk108;
+    /* 0x0104 */ u32 vendorCmdHandler; /* u8 (*)(node, cmdIndex): called for unknown reply commands; nonzero marks the node status 7 */
+    /* 0x0108 */ u8 pendingAddress;
     /* 0x0109 */ u8 nodeCount;
     /* 0x010A */ u8 qrd;
     /* 0x010B */ u8 qwr;
@@ -94,17 +94,17 @@ typedef struct JvsTx {
     /* 0x114 */ u8 result;
     /* 0x115 */ u8 unk115;
     /* 0x116 */ u8 unk116;
-    /* 0x117 */ u8 unk117[3];
-    /* 0x11A */ u8 unk11A[0x10];
+    /* 0x117 */ u8 siStatus[3];
+    /* 0x11A */ u8 serial[0x10]; /* reply 0x11: baseboard serial */
     /* 0x12A */ u8 unk12A;
     /* 0x12B */ u8 unk12B;
     /* 0x12C */ u16 analog[4];
-    /* 0x134 */ u8 unk134;
-    /* 0x135 */ u8 unk135;
-    /* 0x136 */ u8 unk136;
-    /* 0x137 */ u8 unk137;
+    /* 0x134 */ u8 jvsVerHi;
+    /* 0x135 */ u8 jvsVerLo;
+    /* 0x136 */ u8 jvsCmdVerHi;
+    /* 0x137 */ u8 jvsCmdVerLo;
     /* 0x138 */ u32 unk138;
-    /* 0x13C */ u8 unk13C[0x10];
+    /* 0x13C */ u8 boardInfo[0x10]; /* reply 0x1F: [0] commVer, [2..3] boardId (see AmSys init) */
     /* 0x14C */ u16 packetCount;
     /* 0x150 */ u8* packet[64];
     /* 0x250 */ JvsRing ring[2];

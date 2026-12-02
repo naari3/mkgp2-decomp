@@ -1,6 +1,6 @@
 #include "triforce/acsocket_private.h"
 
-void fn_80291C7C(AcSock* k, void* rd, u32* rdOff, void* wr, u32* wrOff, void* ex, u32* exOff,
+void AcSock_PackSelectSets(AcSock* k, void* rd, u32* rdOff, void* wr, u32* wrOff, void* ex, u32* exOff,
                  void* tv, u32* tvOff) {
     s32 n = 0;
 

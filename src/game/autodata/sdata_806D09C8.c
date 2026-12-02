@@ -120,7 +120,6 @@ extern char lbl_804EF018[];
 extern char sdata_806D0728_data_804EF024[];
 extern char sdata_806D0728_data_804EF038[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 int lbl_806D09C8[2] = {

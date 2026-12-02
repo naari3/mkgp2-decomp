@@ -113,7 +113,7 @@ extern int isJapanese(void);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void *memset(void *p, int c, unsigned long n);
 extern void *Alloc(unsigned long size);
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 
 typedef struct TitleEntry {
     int type;
@@ -137,7 +137,7 @@ extern TitleCheckFn RankLog_BtTitleChecks[40];
 #include "game/types/OSCalendarTime.h"
 
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 /* Per cup, CC class and round length: score and two floating limits. */
 typedef struct TitleTarget {
     signed char score;
@@ -544,8 +544,8 @@ public:
     teSingleton();
     virtual ~teSingleton();
 };
-extern "C" void *lbl_806D10A0;
-template <class T> inline teSingleton<T>::teSingleton() { lbl_806D10A0 = this; }
+extern "C" void *g_rankLog;
+template <class T> inline teSingleton<T>::teSingleton() { g_rankLog = this; }
 template <> teSingleton<clRankLog>::~teSingleton();
 
 class clRankLog : public teSingleton<clRankLog> {
@@ -555,7 +555,7 @@ public:
 
 static inline clRankLog *tracker(void)
 {
-    return (clRankLog *)SINGLETON_INSTANCE(lbl_806D10A0);
+    return (clRankLog *)SINGLETON_INSTANCE(g_rankLog);
 }
 
 extern "C" {
@@ -619,7 +619,7 @@ void DetermineTitle(unsigned char mode)
     TitleCheckFn pre = 0;
     int i;
 
-    if (lbl_80598A60.region == 2 || (lbl_80598A60.region == 1 && lbl_80598A60.cardRw == 0)) {
+    if (g_backupData.region == 2 || (g_backupData.region == 1 && g_backupData.cardRw == 0)) {
         g_stagingTitleId = 0;
         g_titleParam = 0;
         g_nameId = 0;
@@ -1127,31 +1127,31 @@ NameEntry RankLog_data_80411B18[38] = {
 /* The title checks DetermineTitle runs, per game mode. */
 TitleCheckFn RankLog_GpTitleChecks[32] = {
     TitleCheck_FirstPlayEver, CheckTitle_OriginalKartCoinMilage, TitleCheck_BattleWinsMilestone, TitleCheck_UndefeatedStreak15,
-    fn_800A8438, fn_800A840C, fn_800A83A4, fn_800A8378,
-    fn_800A834C, fn_800A8320, fn_800A82F4, fn_800A82C8,
-    fn_800A8298, fn_800A826C, fn_800A8234, fn_800A8208,
-    TitleCheck_HeavyLossWithWin, fn_800A80A0, fn_800A805C, fn_800A7FC8,
-    fn_800A7F9C, TitleCheck_ScoreOverQuarterTarget, TitleCheck_TechGrade0, TitleCheck_TechGrade1,
-    TitleCheck_TechGradeMax_NoLoss, TitleCheck_AllRecordsCleared, fn_800A7D20, fn_800A7CF4,
+    fn_800A8438, TitleCheck_ThreePerfects, TitleCheck_HazardPasses, TitleCheck_AllCoursesCleared,
+    TitleCheck_SecondPlay, TitleCheck_FiftyRaces, TitleCheck_PrevScoreZero, TitleCheck_SixSpecificDefeats,
+    TitleCheck_NoMatchesNoDefeats, TitleCheck_Distance900, TitleCheck_TenGpWinsNoLoss, TitleCheck_SixGhostDefeats,
+    TitleCheck_HeavyLossWithWin, TitleCheck_Coins180, TitleCheck_WinAfterNonWin, TitleCheck_ScoreUpLowRank,
+    TitleCheck_SevenHits, TitleCheck_ScoreOverQuarterTarget, TitleCheck_TechGrade0, TitleCheck_TechGrade1,
+    TitleCheck_TechGradeMax_NoLoss, TitleCheck_AllRecordsCleared, TitleCheck_ConsecutiveWinsTier, TitleCheck_RankingPosition,
     TitleCheck_FirstPlayToday_TA, TitleCheck_MidpointMilestone, TitleCheck_CupCleared, TitleCheck_AlwaysFalse
 };
 TitleCheckFn RankLog_TaTitleChecks[16] = {
     TitleCheck_FirstPlayEver, TitleCheck_NewClearedCountStep, CheckTitle_OriginalKartCoinMilage, TitleCheck_BattleWinsMilestone,
-    fn_800A83A4, fn_800A8378, fn_800A834C, fn_800A8320,
-    fn_800A826C, TitleCheck_TechGrade0, TitleCheck_TechGrade1, TitleCheck_TechGradeMax_NoLoss,
-    TitleCheck_AllRecordsCleared, fn_800A7D20, TitleCheck_FirstPlayToday_TA, TitleCheck_AlwaysFalse
+    TitleCheck_HazardPasses, TitleCheck_AllCoursesCleared, TitleCheck_SecondPlay, TitleCheck_FiftyRaces,
+    TitleCheck_Distance900, TitleCheck_TechGrade0, TitleCheck_TechGrade1, TitleCheck_TechGradeMax_NoLoss,
+    TitleCheck_AllRecordsCleared, TitleCheck_ConsecutiveWinsTier, TitleCheck_FirstPlayToday_TA, TitleCheck_AlwaysFalse
 };
 TitleCheckFn RankLog_BtTitleChecks[40] = {
-    TitleCheck_FirstPlayEver, fn_800A89D8, fn_800A8974, fn_800A88FC,
-    TitleCheck_ConsecutiveWins, fn_800A8854, fn_800A87E0, CheckTitle_OriginalKartCoinMilage,
-    TitleCheck_BattleWinsMilestone, TitleCheck_UndefeatedStreak15, fn_800A8438, fn_800A840C,
-    fn_800A83A4, fn_800A8378, fn_800A834C, fn_800A8320,
-    fn_800A82F4, fn_800A82C8, fn_800A8298, fn_800A826C,
-    fn_800A8234, fn_800A8208, TitleCheck_HeavyLossWithWin, fn_800A80A0,
-    fn_800A805C, CheckTitle_EnhancedKartTA, fn_800A7FC8, fn_800A7F9C,
+    TitleCheck_FirstPlayEver, TitleCheck_ThreeWinsNoLoss, TitleCheck_NewLossWithTitle2E, TitleCheck_WinsMilestone,
+    TitleCheck_ConsecutiveWins, TitleCheck_WinAfterTwoNonWins, TitleCheck_TotalPlaysMilestone, CheckTitle_OriginalKartCoinMilage,
+    TitleCheck_BattleWinsMilestone, TitleCheck_UndefeatedStreak15, fn_800A8438, TitleCheck_ThreePerfects,
+    TitleCheck_HazardPasses, TitleCheck_AllCoursesCleared, TitleCheck_SecondPlay, TitleCheck_FiftyRaces,
+    TitleCheck_PrevScoreZero, TitleCheck_SixSpecificDefeats, TitleCheck_NoMatchesNoDefeats, TitleCheck_Distance900,
+    TitleCheck_TenGpWinsNoLoss, TitleCheck_SixGhostDefeats, TitleCheck_HeavyLossWithWin, TitleCheck_Coins180,
+    TitleCheck_WinAfterNonWin, CheckTitle_EnhancedKartTA, TitleCheck_ScoreUpLowRank, TitleCheck_SevenHits,
     TitleCheck_ScoreOverQuarterTarget, TitleCheck_TechGrade0, TitleCheck_TechGrade1, TitleCheck_TechGradeMax_NoLoss,
-    TitleCheck_AllRecordsCleared, fn_800A7D20, fn_800A7CF4, TitleCheck_FirstPlayToday_TA,
-    fn_800A7C0C, TitleCheck_MidpointMilestone, TitleCheck_CupCleared, TitleCheck_AlwaysFalse
+    TitleCheck_AllRecordsCleared, TitleCheck_ConsecutiveWinsTier, TitleCheck_RankingPosition, TitleCheck_FirstPlayToday_TA,
+    TitleCheck_FirstResult, TitleCheck_MidpointMilestone, TitleCheck_CupCleared, TitleCheck_AlwaysFalse
 };
 }
 

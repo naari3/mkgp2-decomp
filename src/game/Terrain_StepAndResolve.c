@@ -43,7 +43,6 @@ static inline int Terrain_OtherIndex(int index)
     return (index + 1) & 1;
 }
 
-#pragma exceptions on
 unsigned char Terrain_StepAndResolve(TerrainStepper *stepper)
 {
     int prev = (stepper->index + 1) & 1;
@@ -90,4 +89,3 @@ unsigned char Terrain_StepAndResolve(TerrainStepper *stepper)
     return hit;
 }
 
-#pragma exceptions reset

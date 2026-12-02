@@ -3,7 +3,6 @@ C_REGION_BEGIN
 /* Observed forwarding constructor; no allocation and no cleanup action. */
 C_REGION_END
 #pragma cplusplus on
-#pragma exceptions on
 
 struct KartFullDisplay {
     unsigned char opaque[0x380];
@@ -28,7 +27,5 @@ KartFullDriver::KartFullDriver(int slot, int character, float* matrix,
                         raceSlot, displayMode, modelMode);
 }
 
-#pragma exceptions reset
-#pragma cplusplus off
 
 

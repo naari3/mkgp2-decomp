@@ -36,7 +36,6 @@ struct JyugemuFlag {
     JyugemuFlag(int mode);
 };
 
-#pragma exceptions on
 
 JyugemuFlag::JyugemuFlag(int mode_) {
     clNormal3D *n;
@@ -56,4 +55,3 @@ JyugemuFlag::JyugemuFlag(int mode_) {
     this->counter = 0;
 }
 
-#pragma exceptions reset

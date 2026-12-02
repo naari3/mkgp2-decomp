@@ -4140,4 +4140,3 @@ float LUT_Sine(float angle) {
     }
     return LUT_Sine_rodata_802EE580[(unsigned short)idx];
 }
-#pragma exceptions reset

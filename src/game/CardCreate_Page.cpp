@@ -258,418 +258,158 @@ static int lbl_803FBFD8[16] = {
     (int)0x63,
 };
 
-void *GameTestTopMenu_Page_data_803FC018[48] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030EA38,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030EA5C,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030EA80,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030EAA4,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030EAC8,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030EAEC,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030EB10,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030EB34,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030EB58,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030EB7C,
-    (void *)0x3,
-    (void *)0xC,
-    (void *)&lbl_8030EBA0,
-    (void *)0x3,
-    (void *)0xD,
-    (void *)&lbl_8030EBC4,
-    (void *)0x3,
-    (void *)0xF,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem {
+    int x;
+    int y;
+    const char *text;
 };
-void *GameTestTopMenu_Page_data_803FC0D8[39] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030EA38,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030EA5C,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030EA80,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030EAA4,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030EAC8,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030EAEC,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030EB7C,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030EBA0,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030EBC4,
-    (void *)0x3,
-    (void *)0xC,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+
+struct MenuItem g_gameTestItems[16] = {
+    {3, 1, lbl_8030EA38},
+    {3, 2, lbl_8030EA5C},
+    {3, 4, lbl_8030EA80},
+    {3, 5, lbl_8030EAA4},
+    {3, 6, lbl_8030EAC8},
+    {3, 7, lbl_8030EAEC},
+    {3, 8, lbl_8030EB10},
+    {3, 9, lbl_8030EB34},
+    {3, 10, lbl_8030EB58},
+    {3, 11, lbl_8030EB7C},
+    {3, 12, lbl_8030EBA0},
+    {3, 13, lbl_8030EBC4},
+    {3, 15, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *GameSetting_Page_data_803FC174[87] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030EC54,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030EC78,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030EC9C,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030ECC0,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030ECE4,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030ED08,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030ED2C,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030ED50,
-    (void *)0x3,
-    (void *)0xC,
-    (void *)&lbl_8030ECE4,
-    (void *)0x3,
-    (void *)0xD,
-    (void *)&lbl_8030ED74,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030EC54,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030EC78,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030EC9C,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030ECC0,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030ECE4,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030ED08,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030ED2C,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030ED50,
-    (void *)0x3,
-    (void *)0xC,
-    (void *)&lbl_8030ECE4,
-    (void *)0x3,
-    (void *)0xD,
-    (void *)&lbl_8030ED74,
-    (void *)0x2,
-    (void *)0xF,
-    (void *)&lbl_8030ED98,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_gameTestItemsV2[13] = {
+    {3, 1, lbl_8030EA38},
+    {3, 2, lbl_8030EA5C},
+    {3, 4, lbl_8030EA80},
+    {3, 5, lbl_8030EAA4},
+    {3, 6, lbl_8030EAC8},
+    {3, 7, lbl_8030EAEC},
+    {3, 8, lbl_8030EB7C},
+    {3, 9, lbl_8030EBA0},
+    {3, 10, lbl_8030EBC4},
+    {3, 12, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *GameSetting_Page_VariantB_data_803FC2D0[93] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030EC54,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030EC78,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030EC9C,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030ECC0,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030ECE4,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030ECE4,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030ED08,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030ED2C,
-    (void *)0x3,
-    (void *)0xC,
-    (void *)&lbl_8030EDBC,
-    (void *)0x3,
-    (void *)0xD,
-    (void *)&lbl_8030ECE4,
-    (void *)0x3,
-    (void *)0xE,
-    (void *)&lbl_8030ED74,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030EC54,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030EC78,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030EC9C,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030ECC0,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030ECE4,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030ECE4,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030ED08,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030ED2C,
-    (void *)0x3,
-    (void *)0xC,
-    (void *)&lbl_8030EDBC,
-    (void *)0x3,
-    (void *)0xD,
-    (void *)&lbl_8030ECE4,
-    (void *)0x3,
-    (void *)0xE,
-    (void *)&lbl_8030ED74,
-    (void *)0x2,
-    (void *)0xF,
-    (void *)&lbl_8030ED98,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_gameSettingItems[29] = {
+    {3, 1, lbl_8030EC54},
+    {3, 2, lbl_8030EC78},
+    {3, 4, lbl_8030EC9C},
+    {3, 6, lbl_8030ECC0},
+    {3, 8, lbl_8030ECE4},
+    {3, 9, lbl_8030ED08},
+    {3, 10, lbl_8030ED2C},
+    {3, 11, lbl_8030ED50},
+    {3, 12, lbl_8030ECE4},
+    {3, 13, lbl_8030ED74},
+    {3, 16, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
+    {3, 1, lbl_8030EC54},
+    {3, 2, lbl_8030EC78},
+    {3, 4, lbl_8030EC9C},
+    {3, 6, lbl_8030ECC0},
+    {3, 8, lbl_8030ECE4},
+    {3, 9, lbl_8030ED08},
+    {3, 10, lbl_8030ED2C},
+    {3, 11, lbl_8030ED50},
+    {3, 12, lbl_8030ECE4},
+    {3, 13, lbl_8030ED74},
+    {2, 15, lbl_8030ED98},
+    {3, 16, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *GameSetting_Page_VariantA_data_803FC444[81] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030EC54,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030EC78,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030EC9C,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030ECC0,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030ED08,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030ED2C,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030EDBC,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030ECE4,
-    (void *)0x3,
-    (void *)0xC,
-    (void *)&lbl_8030ED74,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030EC54,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030EC78,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030EC9C,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030ECC0,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030ED08,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030ED2C,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030EDBC,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030ECE4,
-    (void *)0x3,
-    (void *)0xC,
-    (void *)&lbl_8030ED74,
-    (void *)0x2,
-    (void *)0xF,
-    (void *)&lbl_8030ED98,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_gameSettingItemsB[31] = {
+    {3, 1, lbl_8030EC54},
+    {3, 2, lbl_8030EC78},
+    {3, 4, lbl_8030EC9C},
+    {3, 6, lbl_8030ECC0},
+    {3, 8, lbl_8030ECE4},
+    {3, 9, lbl_8030ECE4},
+    {3, 10, lbl_8030ED08},
+    {3, 11, lbl_8030ED2C},
+    {3, 12, lbl_8030EDBC},
+    {3, 13, lbl_8030ECE4},
+    {3, 14, lbl_8030ED74},
+    {3, 16, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
+    {3, 1, lbl_8030EC54},
+    {3, 2, lbl_8030EC78},
+    {3, 4, lbl_8030EC9C},
+    {3, 6, lbl_8030ECC0},
+    {3, 8, lbl_8030ECE4},
+    {3, 9, lbl_8030ECE4},
+    {3, 10, lbl_8030ED08},
+    {3, 11, lbl_8030ED2C},
+    {3, 12, lbl_8030EDBC},
+    {3, 13, lbl_8030ECE4},
+    {3, 14, lbl_8030ED74},
+    {2, 15, lbl_8030ED98},
+    {3, 16, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *MonitorTest_Page_data_803FC588[27] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030EDE0,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030EE04,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030EE28,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030EE4C,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030ECE4,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_gameSettingItemsA[27] = {
+    {3, 1, lbl_8030EC54},
+    {3, 2, lbl_8030EC78},
+    {3, 4, lbl_8030EC9C},
+    {3, 6, lbl_8030ECC0},
+    {3, 8, lbl_8030ED08},
+    {3, 9, lbl_8030ED2C},
+    {3, 10, lbl_8030EDBC},
+    {3, 11, lbl_8030ECE4},
+    {3, 12, lbl_8030ED74},
+    {3, 16, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
+    {3, 1, lbl_8030EC54},
+    {3, 2, lbl_8030EC78},
+    {3, 4, lbl_8030EC9C},
+    {3, 6, lbl_8030ECC0},
+    {3, 8, lbl_8030ED08},
+    {3, 9, lbl_8030ED2C},
+    {3, 10, lbl_8030EDBC},
+    {3, 11, lbl_8030ECE4},
+    {3, 12, lbl_8030ED74},
+    {2, 15, lbl_8030ED98},
+    {3, 16, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *HandleInitialize_Page_data_803FC5F4[24] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030EDE0,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030EE70,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030EE94,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030EEB8,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030EEDC,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030EF00,
-    (void *)0x2,
-    (void *)0xB,
-    (void *)&lbl_8030EF24,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_monitorTestItems[9] = {
+    {3, 1, lbl_8030EDE0},
+    {3, 4, lbl_8030EE04},
+    {3, 5, lbl_8030EE28},
+    {3, 6, lbl_8030EE4C},
+    {3, 7, lbl_8030ECE4},
+    {3, 9, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
+};
+struct MenuItem g_handleInitItems[8] = {
+    {3, 1, lbl_8030EDE0},
+    {3, 2, lbl_8030EE70},
+    {3, 4, lbl_8030EE94},
+    {3, 5, lbl_8030EEB8},
+    {3, 6, lbl_8030EEDC},
+    {3, 10, lbl_8030EF00},
+    {2, 11, lbl_8030EF24},
+    {0, 0, 0},
 };
 void *SwitchTest_Page_data_803FC654[45] = {
     (void *)0x3,
@@ -718,1341 +458,485 @@ void *SwitchTest_Page_data_803FC654[45] = {
     (void *)0x0,
     (void *)0x0
 };
-void *LampTestIndiv_Page_data_803FC708[24] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030EDE0,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030F0DC,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030ED74,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030F04C,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_lampTestIndivItems[8] = {
+    {3, 1, lbl_8030EDE0},
+    {3, 2, lbl_8030F0DC},
+    {3, 5, lbl_8030ED74},
+    {3, 6, lbl_8030F04C},
+    {3, 8, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *CameraTest_Page_data_803FC768[18] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030F100,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030F114,
-    (void *)0x3,
-    (void *)0xC,
-    (void *)&lbl_8030F128,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_cameraTestItems[6] = {
+    {3, 1, lbl_8030F100},
+    {3, 2, lbl_8030F114},
+    {3, 12, lbl_8030F128},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *LampTest_Page_data_803FC7B0[27] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030F150,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F174,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030F198,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030F1BC,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030F1E0,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_lampTestItems[9] = {
+    {3, 1, lbl_8030F150},
+    {3, 3, lbl_8030F174},
+    {3, 4, lbl_8030F198},
+    {3, 5, lbl_8030F1BC},
+    {3, 6, lbl_8030F1E0},
+    {3, 8, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *SpeakerTest_Page_data_803FC81C[39] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030F204,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030EC78,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030F228,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030F24C,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030ECE4,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030ECE4,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030ECE4,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030ECE4,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030ECE4,
-    (void *)0x3,
-    (void *)0xF,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_speakerTestItems[13] = {
+    {3, 1, lbl_8030F204},
+    {3, 2, lbl_8030EC78},
+    {3, 4, lbl_8030F228},
+    {3, 5, lbl_8030F24C},
+    {3, 6, lbl_8030ECE4},
+    {3, 7, lbl_8030ECE4},
+    {3, 8, lbl_8030ECE4},
+    {3, 9, lbl_8030ECE4},
+    {3, 11, lbl_8030ECE4},
+    {3, 15, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *CardRW_TestTopMenu_Page_data_803FC8B8[90] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030F270,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F294,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030F2B8,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030F2DC,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030F300,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030F324,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030F348,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030F36C,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030F390,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030F3B4,
-    (void *)0x3,
-    (void *)0xD,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030F270,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F294,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030F2B8,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030F2DC,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030F300,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030F324,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030F348,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030F36C,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030F390,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030F3B4,
-    (void *)0x3,
-    (void *)0xC,
-    (void *)&lbl_8030F3D8,
-    (void *)0x3,
-    (void *)0xD,
-    (void *)&lbl_8030F3FC,
-    (void *)0x3,
-    (void *)0xF,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_cardRwTopItems[30] = {
+    {3, 1, lbl_8030F270},
+    {3, 3, lbl_8030F294},
+    {3, 4, lbl_8030F2B8},
+    {3, 5, lbl_8030F2DC},
+    {3, 6, lbl_8030F300},
+    {3, 7, lbl_8030F324},
+    {3, 8, lbl_8030F348},
+    {3, 9, lbl_8030F36C},
+    {3, 10, lbl_8030F390},
+    {3, 11, lbl_8030F3B4},
+    {3, 13, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
+    {3, 1, lbl_8030F270},
+    {3, 3, lbl_8030F294},
+    {3, 4, lbl_8030F2B8},
+    {3, 5, lbl_8030F2DC},
+    {3, 6, lbl_8030F300},
+    {3, 7, lbl_8030F324},
+    {3, 8, lbl_8030F348},
+    {3, 9, lbl_8030F36C},
+    {3, 10, lbl_8030F390},
+    {3, 11, lbl_8030F3B4},
+    {3, 12, lbl_8030F3D8},
+    {3, 13, lbl_8030F3FC},
+    {3, 15, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *CardRW_CleaningTest_Page_data_803FCA20[24] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030F270,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030F420,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F444,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030F468,
-    (void *)0x3,
-    (void *)0xF,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_cleaningTestItems[8] = {
+    {3, 1, lbl_8030F270},
+    {3, 2, lbl_8030F420},
+    {3, 3, lbl_8030F444},
+    {3, 5, lbl_8030F468},
+    {3, 15, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *CardRW_ReadWriteTest_Page_data_803FCA80[24] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030F270,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030F48C,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F444,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030F4B0,
-    (void *)0x3,
-    (void *)0xF,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_readWriteTestItems[8] = {
+    {3, 1, lbl_8030F270},
+    {3, 2, lbl_8030F48C},
+    {3, 3, lbl_8030F444},
+    {3, 5, lbl_8030F4B0},
+    {3, 15, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *CardRW_DispenseTest_Page_data_803FCAE0[24] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030F270,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030F4D4,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F444,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030F4B0,
-    (void *)0x3,
-    (void *)0xF,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_dispenseTestItems[8] = {
+    {3, 1, lbl_8030F270},
+    {3, 2, lbl_8030F4D4},
+    {3, 3, lbl_8030F444},
+    {3, 5, lbl_8030F4B0},
+    {3, 15, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *CardRW_PrintTest_Page_data_803FCB40[24] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030F270,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030F4F8,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F444,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030F51C,
-    (void *)0x3,
-    (void *)0xF,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_printTestItems[8] = {
+    {3, 1, lbl_8030F270},
+    {3, 2, lbl_8030F4F8},
+    {3, 3, lbl_8030F444},
+    {3, 5, lbl_8030F51C},
+    {3, 15, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *CardDataCheck_UI_data_803FCBA0[24] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030F270,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030F540,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F444,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030F564,
-    (void *)0x3,
-    (void *)0xF,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_cardDataCheckItems[8] = {
+    {3, 1, lbl_8030F270},
+    {3, 2, lbl_8030F540},
+    {3, 3, lbl_8030F444},
+    {3, 5, lbl_8030F564},
+    {3, 15, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *CardDataTransfer_UI_data_803FCC00[24] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030F270,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030F588,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F444,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030F5AC,
-    (void *)0x3,
-    (void *)0xF,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_cardDataTransferItems[8] = {
+    {3, 1, lbl_8030F270},
+    {3, 2, lbl_8030F588},
+    {3, 3, lbl_8030F444},
+    {3, 7, lbl_8030F5AC},
+    {3, 15, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *CardRW_DataRepair_Page_data_803FCC60[27] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030F270,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030F5D0,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F444,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030F5F4,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030F618,
-    (void *)0x3,
-    (void *)0xF,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_dataRepairItems[9] = {
+    {3, 1, lbl_8030F270},
+    {3, 2, lbl_8030F5D0},
+    {3, 3, lbl_8030F444},
+    {3, 4, lbl_8030F5F4},
+    {3, 5, lbl_8030F618},
+    {3, 15, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *CardRW_Reprint_Page_data_803FCCCC[24] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030F270,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030F63C,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F444,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030F618,
-    (void *)0x3,
-    (void *)0xF,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_reprintItems[8] = {
+    {3, 1, lbl_8030F270},
+    {3, 2, lbl_8030F63C},
+    {3, 3, lbl_8030F444},
+    {3, 5, lbl_8030F618},
+    {3, 15, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *CardRW_HardwareInit_Page_data_803FCD2C[24] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030F270,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030F660,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F444,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030F684,
-    (void *)0x3,
-    (void *)0xF,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_cardRwInitItems[8] = {
+    {3, 1, lbl_8030F270},
+    {3, 2, lbl_8030F660},
+    {3, 3, lbl_8030F444},
+    {3, 5, lbl_8030F684},
+    {3, 15, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *CardRW_Renew_Page_data_803FCD8C[24] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030F270,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030F6A8,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F444,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030F6CC,
-    (void *)0x3,
-    (void *)0xF,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_renewItems[8] = {
+    {3, 1, lbl_8030F270},
+    {3, 2, lbl_8030F6A8},
+    {3, 3, lbl_8030F444},
+    {3, 7, lbl_8030F6CC},
+    {3, 15, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *CabinetSetting_Page_data_803FCDEC[24] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030F6F0,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030EC78,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030F714,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030F738,
-    (void *)0x3,
-    (void *)0xF,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_cabinetSettingItems[8] = {
+    {3, 1, lbl_8030F6F0},
+    {3, 2, lbl_8030EC78},
+    {3, 4, lbl_8030F714},
+    {3, 5, lbl_8030F738},
+    {3, 15, lbl_8030EBE8},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *ClockSetting_Page_data_803FCE4C[15] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030F75C,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F780,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_clockSettingItems[5] = {
+    {3, 1, lbl_8030F75C},
+    {3, 3, lbl_8030F780},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *OperationTime_Page_data_803FCE88[39] = {
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_8030F7A4,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030F7C8,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F7EC,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030F810,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030F834,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030F858,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030F87C,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030F8A0,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030F8C4,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x13,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_operationTimeItems[13] = {
+    {3, 0, lbl_8030F7A4},
+    {3, 2, lbl_8030F7C8},
+    {3, 3, lbl_8030F7EC},
+    {3, 4, lbl_8030F810},
+    {3, 5, lbl_8030F834},
+    {3, 6, lbl_8030F858},
+    {3, 7, lbl_8030F87C},
+    {3, 8, lbl_8030F8A0},
+    {3, 16, lbl_8030F8C4},
+    {3, 17, lbl_8030EBE8},
+    {3, 18, lbl_8030EC0C},
+    {3, 19, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *NetDiag_PacketRatioPage_data_803FCF24[60] = {
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_8030F8E8,
-    (void *)0x3,
-    (void *)0x2,
-    (void *)&lbl_8030F90C,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F930,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030F954,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030F978,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030F99C,
-    (void *)0x2,
-    (void *)0x7,
-    (void *)&lbl_8030F9C0,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030F9E4,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030FA08,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030FA2C,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030FA50,
-    (void *)0x3,
-    (void *)0xC,
-    (void *)&lbl_8030FA74,
-    (void *)0x3,
-    (void *)0xD,
-    (void *)&lbl_8030FA98,
-    (void *)0x3,
-    (void *)0xE,
-    (void *)&lbl_8030FABC,
-    (void *)0x3,
-    (void *)0xF,
-    (void *)&lbl_8030FAE0,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030F8C4,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x13,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_packetRatioItems[20] = {
+    {3, 0, lbl_8030F8E8},
+    {3, 2, lbl_8030F90C},
+    {3, 3, lbl_8030F930},
+    {3, 4, lbl_8030F954},
+    {3, 5, lbl_8030F978},
+    {3, 6, lbl_8030F99C},
+    {2, 7, lbl_8030F9C0},
+    {3, 8, lbl_8030F9E4},
+    {3, 9, lbl_8030FA08},
+    {3, 10, lbl_8030FA2C},
+    {3, 11, lbl_8030FA50},
+    {3, 12, lbl_8030FA74},
+    {3, 13, lbl_8030FA98},
+    {3, 14, lbl_8030FABC},
+    {3, 15, lbl_8030FAE0},
+    {3, 16, lbl_8030F8C4},
+    {3, 17, lbl_8030EBE8},
+    {3, 18, lbl_8030EC0C},
+    {3, 19, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *NetDiag_PacketRatioPage_data_803FD014[45] = {
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_8030F8E8,
-    (void *)0x2,
-    (void *)0x2,
-    (void *)&lbl_8030F9C0,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F9E4,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030FA08,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030FA2C,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030FA50,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030FA74,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030FA98,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030FABC,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030FAE0,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030F8C4,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x13,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_packetRatioItemsV2[15] = {
+    {3, 0, lbl_8030F8E8},
+    {2, 2, lbl_8030F9C0},
+    {3, 3, lbl_8030F9E4},
+    {3, 4, lbl_8030FA08},
+    {3, 5, lbl_8030FA2C},
+    {3, 6, lbl_8030FA50},
+    {3, 7, lbl_8030FA74},
+    {3, 8, lbl_8030FA98},
+    {3, 9, lbl_8030FABC},
+    {3, 10, lbl_8030FAE0},
+    {3, 16, lbl_8030F8C4},
+    {3, 17, lbl_8030EBE8},
+    {3, 18, lbl_8030EC0C},
+    {3, 19, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *Stats_Display_UI_data_803FD0C8[45] = {
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_8030FB04,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030FB28,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F858,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030F930,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030FB4C,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030FB70,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030FB94,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030FBB8,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030FBDC,
-    (void *)0x3,
-    (void *)0xC,
-    (void *)&lbl_8030FC00,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030F8C4,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x13,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_statsItems[15] = {
+    {3, 0, lbl_8030FB04},
+    {3, 1, lbl_8030FB28},
+    {3, 3, lbl_8030F858},
+    {3, 4, lbl_8030F930},
+    {3, 6, lbl_8030FB4C},
+    {3, 7, lbl_8030FB70},
+    {3, 8, lbl_8030FB94},
+    {3, 10, lbl_8030FBB8},
+    {3, 11, lbl_8030FBDC},
+    {3, 12, lbl_8030FC00},
+    {3, 16, lbl_8030F8C4},
+    {3, 17, lbl_8030EBE8},
+    {3, 18, lbl_8030EC0C},
+    {3, 19, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *Stats_Display_UI_data_803FD17C[360] = {
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_8030FB04,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030FB28,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F858,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030FB4C,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030FB70,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030FB94,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030FBB8,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030FBDC,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030FC00,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030F8C4,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x13,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_8030FC24,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030FC48,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F858,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030FC6C,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030FC90,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030FCB4,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030FCD8,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030FCFC,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030FD20,
-    (void *)0x3,
-    (void *)0xC,
-    (void *)&lbl_8030FD44,
-    (void *)0x3,
-    (void *)0xD,
-    (void *)&lbl_8030FD68,
-    (void *)0x3,
-    (void *)0xE,
-    (void *)&lbl_8030FD8C,
-    (void *)0x3,
-    (void *)0xF,
-    (void *)&lbl_8030FDB0,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030F8C4,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x13,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_8030FC24,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030FC48,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F858,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030FC6C,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030FC90,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030FCB4,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030FCD8,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030FCFC,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030FD20,
-    (void *)0x3,
-    (void *)0xC,
-    (void *)&lbl_8030FD44,
-    (void *)0x3,
-    (void *)0xD,
-    (void *)&lbl_8030FD68,
-    (void *)0x3,
-    (void *)0xE,
-    (void *)&lbl_8030FDD4,
-    (void *)0x3,
-    (void *)0xF,
-    (void *)&lbl_8030FDB0,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030F8C4,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x13,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_8030FC24,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030FC48,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F858,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030FC90,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030FCB4,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030FCD8,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030FCFC,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030FD20,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030FD44,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030FD68,
-    (void *)0x3,
-    (void *)0xC,
-    (void *)&lbl_8030FDD4,
-    (void *)0x3,
-    (void *)0xD,
-    (void *)&lbl_8030FDB0,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030F8C4,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x13,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_8030FDF8,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030FE1C,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F858,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030F930,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030FC90,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030FCB4,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030FCD8,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030FCFC,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030FD20,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030FD44,
-    (void *)0x3,
-    (void *)0xC,
-    (void *)&lbl_8030FD68,
-    (void *)0x3,
-    (void *)0xD,
-    (void *)&lbl_8030FD8C,
-    (void *)0x3,
-    (void *)0xE,
-    (void *)&lbl_8030FDB0,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030F8C4,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x13,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_8030FDF8,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030FE1C,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F858,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030F930,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030FC90,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030FCB4,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030FCD8,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030FCFC,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030FD20,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030FD44,
-    (void *)0x3,
-    (void *)0xC,
-    (void *)&lbl_8030FD68,
-    (void *)0x3,
-    (void *)0xD,
-    (void *)&lbl_8030FDD4,
-    (void *)0x3,
-    (void *)0xE,
-    (void *)&lbl_8030FDB0,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030F8C4,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x13,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_8030FDF8,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030FE1C,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030F858,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030FC90,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030FCB4,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030FCD8,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030FCFC,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030FD20,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030FD44,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030FD68,
-    (void *)0x3,
-    (void *)0xC,
-    (void *)&lbl_8030FDD4,
-    (void *)0x3,
-    (void *)0xD,
-    (void *)&lbl_8030FDB0,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030F8C4,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x13,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_statsItemsV2[120] = {
+    {3, 0, lbl_8030FB04},
+    {3, 1, lbl_8030FB28},
+    {3, 3, lbl_8030F858},
+    {3, 5, lbl_8030FB4C},
+    {3, 6, lbl_8030FB70},
+    {3, 7, lbl_8030FB94},
+    {3, 9, lbl_8030FBB8},
+    {3, 10, lbl_8030FBDC},
+    {3, 11, lbl_8030FC00},
+    {3, 16, lbl_8030F8C4},
+    {3, 17, lbl_8030EBE8},
+    {3, 18, lbl_8030EC0C},
+    {3, 19, lbl_8030EC30},
+    {0, 0, 0},
+    {3, 0, lbl_8030FC24},
+    {3, 1, lbl_8030FC48},
+    {3, 3, lbl_8030F858},
+    {3, 4, lbl_8030FC6C},
+    {3, 7, lbl_8030FC90},
+    {3, 8, lbl_8030FCB4},
+    {3, 9, lbl_8030FCD8},
+    {3, 10, lbl_8030FCFC},
+    {3, 11, lbl_8030FD20},
+    {3, 12, lbl_8030FD44},
+    {3, 13, lbl_8030FD68},
+    {3, 14, lbl_8030FD8C},
+    {3, 15, lbl_8030FDB0},
+    {3, 16, lbl_8030F8C4},
+    {3, 17, lbl_8030EBE8},
+    {3, 18, lbl_8030EC0C},
+    {3, 19, lbl_8030EC30},
+    {0, 0, 0},
+    {3, 0, lbl_8030FC24},
+    {3, 1, lbl_8030FC48},
+    {3, 3, lbl_8030F858},
+    {3, 4, lbl_8030FC6C},
+    {3, 7, lbl_8030FC90},
+    {3, 8, lbl_8030FCB4},
+    {3, 9, lbl_8030FCD8},
+    {3, 10, lbl_8030FCFC},
+    {3, 11, lbl_8030FD20},
+    {3, 12, lbl_8030FD44},
+    {3, 13, lbl_8030FD68},
+    {3, 14, lbl_8030FDD4},
+    {3, 15, lbl_8030FDB0},
+    {3, 16, lbl_8030F8C4},
+    {3, 17, lbl_8030EBE8},
+    {3, 18, lbl_8030EC0C},
+    {3, 19, lbl_8030EC30},
+    {0, 0, 0},
+    {3, 0, lbl_8030FC24},
+    {3, 1, lbl_8030FC48},
+    {3, 3, lbl_8030F858},
+    {3, 5, lbl_8030FC90},
+    {3, 6, lbl_8030FCB4},
+    {3, 7, lbl_8030FCD8},
+    {3, 8, lbl_8030FCFC},
+    {3, 9, lbl_8030FD20},
+    {3, 10, lbl_8030FD44},
+    {3, 11, lbl_8030FD68},
+    {3, 12, lbl_8030FDD4},
+    {3, 13, lbl_8030FDB0},
+    {3, 16, lbl_8030F8C4},
+    {3, 17, lbl_8030EBE8},
+    {3, 18, lbl_8030EC0C},
+    {3, 19, lbl_8030EC30},
+    {0, 0, 0},
+    {3, 0, lbl_8030FDF8},
+    {3, 1, lbl_8030FE1C},
+    {3, 3, lbl_8030F858},
+    {3, 4, lbl_8030F930},
+    {3, 6, lbl_8030FC90},
+    {3, 7, lbl_8030FCB4},
+    {3, 8, lbl_8030FCD8},
+    {3, 9, lbl_8030FCFC},
+    {3, 10, lbl_8030FD20},
+    {3, 11, lbl_8030FD44},
+    {3, 12, lbl_8030FD68},
+    {3, 13, lbl_8030FD8C},
+    {3, 14, lbl_8030FDB0},
+    {3, 16, lbl_8030F8C4},
+    {3, 17, lbl_8030EBE8},
+    {3, 18, lbl_8030EC0C},
+    {3, 19, lbl_8030EC30},
+    {0, 0, 0},
+    {3, 0, lbl_8030FDF8},
+    {3, 1, lbl_8030FE1C},
+    {3, 3, lbl_8030F858},
+    {3, 4, lbl_8030F930},
+    {3, 6, lbl_8030FC90},
+    {3, 7, lbl_8030FCB4},
+    {3, 8, lbl_8030FCD8},
+    {3, 9, lbl_8030FCFC},
+    {3, 10, lbl_8030FD20},
+    {3, 11, lbl_8030FD44},
+    {3, 12, lbl_8030FD68},
+    {3, 13, lbl_8030FDD4},
+    {3, 14, lbl_8030FDB0},
+    {3, 16, lbl_8030F8C4},
+    {3, 17, lbl_8030EBE8},
+    {3, 18, lbl_8030EC0C},
+    {3, 19, lbl_8030EC30},
+    {0, 0, 0},
+    {3, 0, lbl_8030FDF8},
+    {3, 1, lbl_8030FE1C},
+    {3, 3, lbl_8030F858},
+    {3, 5, lbl_8030FC90},
+    {3, 6, lbl_8030FCB4},
+    {3, 7, lbl_8030FCD8},
+    {3, 8, lbl_8030FCFC},
+    {3, 9, lbl_8030FD20},
+    {3, 10, lbl_8030FD44},
+    {3, 11, lbl_8030FD68},
+    {3, 12, lbl_8030FDD4},
+    {3, 13, lbl_8030FDB0},
+    {3, 16, lbl_8030F8C4},
+    {3, 17, lbl_8030EBE8},
+    {3, 18, lbl_8030EC0C},
+    {3, 19, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *NetDiag_CounterPage_data_803FD71C[48] = {
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_8030FE40,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030FE1C,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030FE64,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030FCB4,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030FCD8,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030FCFC,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030FD20,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030FD44,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030FD68,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030FD8C,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030FDB0,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030F8C4,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x13,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_netCounterItems[16] = {
+    {3, 0, lbl_8030FE40},
+    {3, 1, lbl_8030FE1C},
+    {3, 3, lbl_8030FE64},
+    {3, 4, lbl_8030FCB4},
+    {3, 5, lbl_8030FCD8},
+    {3, 6, lbl_8030FCFC},
+    {3, 7, lbl_8030FD20},
+    {3, 8, lbl_8030FD44},
+    {3, 9, lbl_8030FD68},
+    {3, 10, lbl_8030FD8C},
+    {3, 11, lbl_8030FDB0},
+    {3, 16, lbl_8030F8C4},
+    {3, 17, lbl_8030EBE8},
+    {3, 18, lbl_8030EC0C},
+    {3, 19, lbl_8030EC30},
+    {0, 0, 0},
 };
-void *NetDiag_CounterPage_data_803FD7DC[174] = {
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_8030FE40,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030FE1C,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_8030FE64,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8030FCB4,
-    (void *)0x3,
-    (void *)0x5,
-    (void *)&lbl_8030FCD8,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_8030FCFC,
-    (void *)0x3,
-    (void *)0x7,
-    (void *)&lbl_8030FD20,
-    (void *)0x3,
-    (void *)0x8,
-    (void *)&lbl_8030FD44,
-    (void *)0x3,
-    (void *)0x9,
-    (void *)&lbl_8030FD68,
-    (void *)0x3,
-    (void *)0xA,
-    (void *)&lbl_8030FDD4,
-    (void *)0x3,
-    (void *)0xB,
-    (void *)&lbl_8030FDB0,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030F8C4,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x13,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_8030FE8C,
-    (void *)0x1,
-    (void *)0x2,
-    (void *)&lbl_8030FEB0,
-    (void *)0x2,
-    (void *)0x4,
-    (void *)&lbl_8030FED4,
-    (void *)0x4,
-    (void *)0x5,
-    (void *)&lbl_8030FEF8,
-    (void *)0x4,
-    (void *)0x6,
-    (void *)&lbl_8030FF1C,
-    (void *)0x4,
-    (void *)0x7,
-    (void *)&lbl_8030FF40,
-    (void *)0x4,
-    (void *)0x8,
-    (void *)&lbl_806D2CF4,
-    (void *)0x2,
-    (void *)0x9,
-    (void *)&lbl_8030FF64,
-    (void *)0x4,
-    (void *)0xA,
-    (void *)&lbl_8030FEF8,
-    (void *)0x4,
-    (void *)0xB,
-    (void *)&lbl_8030FF1C,
-    (void *)0x4,
-    (void *)0xC,
-    (void *)&lbl_8030FF40,
-    (void *)0x4,
-    (void *)0xD,
-    (void *)&lbl_806D2CF4,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030F8C4,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x13,
-    (void *)&lbl_8030F094,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_8030FE8C,
-    (void *)0x1,
-    (void *)0x2,
-    (void *)&lbl_8030FEB0,
-    (void *)0x2,
-    (void *)0x4,
-    (void *)&lbl_8030FED4,
-    (void *)0x4,
-    (void *)0x5,
-    (void *)&lbl_8030FF88,
-    (void *)0x4,
-    (void *)0x6,
-    (void *)&lbl_8030FFAC,
-    (void *)0x4,
-    (void *)0x7,
-    (void *)&lbl_8030FFD0,
-    (void *)0x4,
-    (void *)0x8,
-    (void *)&lbl_806D2CF4,
-    (void *)0x2,
-    (void *)0x9,
-    (void *)&lbl_8030FF64,
-    (void *)0x4,
-    (void *)0xA,
-    (void *)&lbl_8030FF88,
-    (void *)0x4,
-    (void *)0xB,
-    (void *)&lbl_8030FFAC,
-    (void *)0x4,
-    (void *)0xC,
-    (void *)&lbl_8030FFD0,
-    (void *)0x4,
-    (void *)0xD,
-    (void *)&lbl_806D2CF4,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030F8C4,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x13,
-    (void *)&lbl_8030F094,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_8030FE8C,
-    (void *)0x1,
-    (void *)0x2,
-    (void *)&lbl_8030FEB0,
-    (void *)0x4,
-    (void *)0x4,
-    (void *)&lbl_8030FF88,
-    (void *)0x4,
-    (void *)0x5,
-    (void *)&lbl_8030FFAC,
-    (void *)0x4,
-    (void *)0x6,
-    (void *)&lbl_8030FFD0,
-    (void *)0x4,
-    (void *)0x7,
-    (void *)&lbl_806D2CF4,
-    (void *)0x3,
-    (void *)0x10,
-    (void *)&lbl_8030F8C4,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x13,
-    (void *)&lbl_8030F094,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_netCounterItemsV1[58] = {
+    {3, 0, lbl_8030FE40},
+    {3, 1, lbl_8030FE1C},
+    {3, 3, lbl_8030FE64},
+    {3, 4, lbl_8030FCB4},
+    {3, 5, lbl_8030FCD8},
+    {3, 6, lbl_8030FCFC},
+    {3, 7, lbl_8030FD20},
+    {3, 8, lbl_8030FD44},
+    {3, 9, lbl_8030FD68},
+    {3, 10, lbl_8030FDD4},
+    {3, 11, lbl_8030FDB0},
+    {3, 16, lbl_8030F8C4},
+    {3, 17, lbl_8030EBE8},
+    {3, 18, lbl_8030EC0C},
+    {3, 19, lbl_8030EC30},
+    {0, 0, 0},
+    {3, 0, lbl_8030FE8C},
+    {1, 2, lbl_8030FEB0},
+    {2, 4, lbl_8030FED4},
+    {4, 5, lbl_8030FEF8},
+    {4, 6, lbl_8030FF1C},
+    {4, 7, lbl_8030FF40},
+    {4, 8, lbl_806D2CF4},
+    {2, 9, lbl_8030FF64},
+    {4, 10, lbl_8030FEF8},
+    {4, 11, lbl_8030FF1C},
+    {4, 12, lbl_8030FF40},
+    {4, 13, lbl_806D2CF4},
+    {3, 16, lbl_8030F8C4},
+    {3, 17, lbl_8030EBE8},
+    {3, 19, lbl_8030F094},
+    {0, 0, 0},
+    {3, 0, lbl_8030FE8C},
+    {1, 2, lbl_8030FEB0},
+    {2, 4, lbl_8030FED4},
+    {4, 5, lbl_8030FF88},
+    {4, 6, lbl_8030FFAC},
+    {4, 7, lbl_8030FFD0},
+    {4, 8, lbl_806D2CF4},
+    {2, 9, lbl_8030FF64},
+    {4, 10, lbl_8030FF88},
+    {4, 11, lbl_8030FFAC},
+    {4, 12, lbl_8030FFD0},
+    {4, 13, lbl_806D2CF4},
+    {3, 16, lbl_8030F8C4},
+    {3, 17, lbl_8030EBE8},
+    {3, 19, lbl_8030F094},
+    {0, 0, 0},
+    {3, 0, lbl_8030FE8C},
+    {1, 2, lbl_8030FEB0},
+    {4, 4, lbl_8030FF88},
+    {4, 5, lbl_8030FFAC},
+    {4, 6, lbl_8030FFD0},
+    {4, 7, lbl_806D2CF4},
+    {3, 16, lbl_8030F8C4},
+    {3, 17, lbl_8030EBE8},
+    {3, 19, lbl_8030F094},
+    {0, 0, 0},
 };
-void *SystemInfo_UI_data_803FDA94[21] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&lbl_8030FFF4,
-    (void *)0x3,
-    (void *)0x3,
-    (void *)&lbl_80310018,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)&lbl_8031003C,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)&lbl_80310060,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EBE8,
-    (void *)0x3,
-    (void *)0x13,
-    (void *)&lbl_8030F094,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_systemInfoItems[7] = {
+    {3, 1, lbl_8030FFF4},
+    {3, 3, lbl_80310018},
+    {3, 4, lbl_8031003C},
+    {3, 6, lbl_80310060},
+    {3, 17, lbl_8030EBE8},
+    {3, 19, lbl_8030F094},
+    {0, 0, 0},
 };
-void *BackupMemoryInitialize_Page_data_803FDAE8[12] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)&CardCreate_Page_rodata_80310084,
-    (void *)0x3,
-    (void *)0x11,
-    (void *)&lbl_8030EC0C,
-    (void *)0x3,
-    (void *)0x12,
-    (void *)&lbl_8030EC30,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_backupInitItems[4] = {
+    {3, 1, CardCreate_Page_rodata_80310084},
+    {3, 17, lbl_8030EC0C},
+    {3, 18, lbl_8030EC30},
+    {0, 0, 0},
 };
 struct RenewStep { CardRWStepFn tick; unsigned char checkError; unsigned char pad[3]; };
 struct ReprintStep { CardRWStepFn tick; unsigned char checkError; unsigned char pad[3]; };
@@ -2078,7 +962,7 @@ typedef struct CardRWTopStep {
     unsigned char checkError;
     unsigned char pad[3];
 } CardRWTopStep;
-CardRWTopStep CardRW_TestTopMenu_Page_data_803FDB18[8] = {
+CardRWTopStep g_cardRwTopSteps[8] = {
     { 0, 0, { 0, 0, 0 } },
     { (void *)&CardSavedata_LoadShadow_TriggerUnused, 0, { 0, 0, 0 } },
     { (void *)&CardSession_PollFsmStatus, 1, { 0, 0, 0 } },
@@ -2088,7 +972,7 @@ CardRWTopStep CardRW_TestTopMenu_Page_data_803FDB18[8] = {
     { (void *)&card_eject_state_machine, 0, { 0, 0, 0 } },
     { 0, 0, { 0, 0, 0 } }
 };
-struct CleaningStep CardRW_CleaningTest_Page_data_803FDB58[8] = {
+struct CleaningStep g_cleaningTestSteps[8] = {
     { 0, 0 },
     { (unsigned char (*)())&card_send_cleaning_cmd_init, 0 },
     { (unsigned char (*)())&card_cleaning_state_machine, 1 },
@@ -2098,7 +982,7 @@ struct CleaningStep CardRW_CleaningTest_Page_data_803FDB58[8] = {
     { (unsigned char (*)())&card_eject_state_machine, 1 },
     { 0, 0 }
 };
-struct ReadWriteStep CardRW_ReadWriteTest_Page_data_803FDB98[10] = {
+struct ReadWriteStep g_readWriteTestSteps[10] = {
     { 0, 0 },
     { (unsigned char (*)())&Sci2Card_BeginCleaning, 0 },
     { (unsigned char (*)())&Sci2Card_WaitResetComplete, 1 },
@@ -2110,7 +994,7 @@ struct ReadWriteStep CardRW_ReadWriteTest_Page_data_803FDB98[10] = {
     { (unsigned char (*)())&card_eject_state_machine, 1 },
     { 0, 0 }
 };
-struct DispenseStep CardRW_DispenseTest_Page_data_803FDBE8[6] = {
+struct DispenseStep g_dispenseTestSteps[6] = {
     { 0, 0 },
     { (unsigned char (*)())&Sci2Card_BeginCleaning, 0 },
     { (unsigned char (*)())&Sci2Card_WaitResetComplete, 1 },
@@ -2118,7 +1002,7 @@ struct DispenseStep CardRW_DispenseTest_Page_data_803FDBE8[6] = {
     { (unsigned char (*)())&card_eject_state_machine, 1 },
     { 0, 0 }
 };
-struct PrintStep CardRW_PrintTest_Page_data_803FDC18[8] = {
+struct PrintStep g_printTestSteps[8] = {
     { 0, 0 },
     { (unsigned char (*)())&Sci2Card_BeginCleaning, 0 },
     { (unsigned char (*)())&Sci2Card_WaitResetComplete, 1 },
@@ -2128,7 +1012,7 @@ struct PrintStep CardRW_PrintTest_Page_data_803FDC18[8] = {
     { (unsigned char (*)())&card_eject_state_machine, 1 },
     { 0, 0 }
 };
-struct CardCheckStep CardDataCheck_UI_data_803FDC58[8] = {
+struct CardCheckStep g_cardCheckSteps[8] = {
     { 0, 0 },
     { (unsigned char (*)())&card_send_cleaning_cmd_init, 0 },
     { (unsigned char (*)())&card_cleaning_state_machine, 0 },
@@ -2138,7 +1022,7 @@ struct CardCheckStep CardDataCheck_UI_data_803FDC58[8] = {
     { (unsigned char (*)())&card_eject_state_machine, 0 },
     { 0, 0 }
 };
-struct CardStep CardDataTransfer_UI_data_803FDC98[20] = {
+struct CardStep g_cardTransferSteps[20] = {
     { 0, 0 },
     { (unsigned char (*)())&card_send_cleaning_cmd_init, 0 },
     { (unsigned char (*)())&card_cleaning_state_machine, 0 },
@@ -2160,7 +1044,7 @@ struct CardStep CardDataTransfer_UI_data_803FDC98[20] = {
     { (unsigned char (*)())&card_eject_state_machine, 0 },
     { 0, 0 }
 };
-struct ReprintStep CardRW_DataRepair_Page_data_803FDD38[10] = {
+struct ReprintStep g_dataRepairSteps[10] = {
     { 0, 0 },
     { (unsigned char (*)())&card_send_cleaning_cmd_init, 0 },
     { (unsigned char (*)())&card_cleaning_state_machine, 0 },
@@ -2172,7 +1056,7 @@ struct ReprintStep CardRW_DataRepair_Page_data_803FDD38[10] = {
     { (unsigned char (*)())&card_eject_state_machine, 0 },
     { 0, 0 }
 };
-struct ReprintStep CardRW_Reprint_Page_data_803FDD88[10] = {
+struct ReprintStep g_reprintSteps[10] = {
     { 0, 0 },
     { (unsigned char (*)())&card_send_cleaning_cmd_init, 0 },
     { (unsigned char (*)())&card_cleaning_state_machine, 0 },
@@ -2184,7 +1068,7 @@ struct ReprintStep CardRW_Reprint_Page_data_803FDD88[10] = {
     { (unsigned char (*)())&card_eject_state_machine, 0 },
     { 0, 0 }
 };
-struct RenewStep CardRW_Renew_Page_data_803FDDD8[16] = {
+struct RenewStep g_renewSteps[16] = {
     { 0, 0 },
     { (unsigned char (*)())&card_send_cleaning_cmd_init, 0 },
     { (unsigned char (*)())&card_cleaning_state_machine, 0 },
@@ -2203,12 +1087,8 @@ struct RenewStep CardRW_Renew_Page_data_803FDDD8[16] = {
     { 0, 0 }
 };
 C_REGION_END
-#pragma cplusplus reset
 
 /* ==== game/UI_PageDispatcher.c (0x800668fc) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 C_REGION_BEGIN
 /* The clTestMode object (0x28C, see the class at the end of this file) as
  * the page handlers see it: every page gets the same object and keeps its
@@ -2281,7 +1161,6 @@ int Stats_PacketStats_UI(TestPage *, int, int);
 int SwitchTest_Page(TestPage *, int, int);
 int SystemInfo_UI(TestPage *, int, int);
 
-#pragma exceptions on
 
 int UI_PageDispatcher(TestPage *self, int phase)
 {
@@ -2394,15 +1273,9 @@ return 1;
 return 0;
 }
 
-#pragma exceptions reset
 C_REGION_END
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/SystemInfo_UI.cpp (0x80066b74) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 #pragma cplusplus on
 struct InputPlayer {
 virtual void v0();
@@ -2413,11 +1286,6 @@ virtual float StickRight();
 virtual float StickLeft();
 virtual unsigned char Pressed(int mask);
 virtual unsigned char Held(int mask);
-};
-struct MenuItem {
-int x;
-int y;
-const char *text;
 };
 extern "C"{
 extern char lbl_8030E598[];
@@ -2466,7 +1334,6 @@ OSTime OSGetTime(void);
 void OSTicksToCalendarTime(OSTime ticks, OSCalendarTime *td);
 }
 
-#pragma exceptions on
 
 extern "C"int SystemInfo_UI(TestPage *self, int phase, int arg)
 {
@@ -2481,7 +1348,7 @@ self->next = 0;
 }
 }
 if (phase == 2) {
-TestPage_DrawItems(self, (*(MenuItem (*)[])&SystemInfo_UI_data_803FDA94), 4);
+TestPage_DrawItems(self, g_systemInfoItems, 4);
 if (self->text != 0) {
 days = *(DayNames *)(pool + 0x1B2C);
 variants = *(VariantNames *)(pool + 0x1B48);
@@ -2505,15 +1372,8 @@ DrawText(self->text, 0xB6, 0x90, 7, 1.0f, lbl_806D2D64, variants.name[self->vari
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/BackupMemoryInitialize_Page.cpp (0x80066e10) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -2529,7 +1389,6 @@ void Backup_ClearAll(void);
 void Backup_PublishShadowCopy_Inline(void);
 }
 
-#pragma exceptions on
 
 extern "C"int BackupMemoryInitialize_Page(TestPage *self, int phase, int arg)
 {
@@ -2586,7 +1445,7 @@ self->sub = 0;
 }
 }
 if (phase == 2) {
-TestPage_DrawItems(self, (*(MenuItem (*)[])&BackupMemoryInitialize_Page_data_803FDAE8), -1);
+TestPage_DrawItems(self, g_backupInitItems, -1);
 if (self->text != 0) {
 if (self->cursor == 0) {
 if (self->sub == 0) {
@@ -2669,16 +1528,8 @@ DrawText(self->text, 0x2A, 0xF0, 7, 1.0f, lbl_806D2D68);
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/NetDiag_QualityPage.c (0x80067494) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -2767,15 +1618,8 @@ DrawText(self->text, 98, 168, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * a12)
 return 1;
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/NetDiag_CounterPage.c (0x80067f74) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
 #pragma use_lmw_stmw on
@@ -2839,9 +1683,9 @@ self->next = 0;
 if (mode == 2) {
 s = ((NetStats *)self->data);
 if (self->variant == 0) {
-DrawMenu(self, (*(MenuItem (*)[])&NetDiag_CounterPage_data_803FD71C));
+DrawMenu(self, g_netCounterItems);
 } else {
-DrawMenu(self, (*(MenuItem (*)[])&NetDiag_CounterPage_data_803FD7DC));
+DrawMenu(self, g_netCounterItemsV1);
 }
 DrawText(self->text, 126, 96, 7, lbl_806D2D44, lbl_80310484,
 s->link[6][0], s->link[6][2], s->link[6][4], s->link[6][6]);
@@ -2863,14 +1707,8 @@ s->link[5][0], s->link[5][2], s->link[5][4], s->link[5][6]);
 return 1;
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/Stats_PacketStats_UI.cpp (0x8006830c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -2884,7 +1722,6 @@ extern const float lbl_806D2D44, lbl_806D2D70, lbl_806D2D74;
 int NetDiag_CounterPage(TestPage *, int, int);
 }
 
-#pragma exceptions on
 
 extern "C"int Stats_PacketStats_UI(TestPage *self, int phase, int unused)
 {
@@ -2971,19 +1808,10 @@ DrawText(self->text, 126, (row + 7)*24, 7, lbl_806D2D44, lbl_8031049C, lbl_806D2
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/NetDiag_PacketPage.c (0x80068d00) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma use_lmw_stmw on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -3087,14 +1915,8 @@ DrawText(self->text, 126, (row + 7) * 24, 7, lbl_806D2D44, lbl_8031049C, lbl_806
 return 1;
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/Stats_Display_UI.cpp (0x80069720) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -3110,7 +1932,6 @@ extern const char lbl_806D2D88[5];
 int NetDiag_PacketPage(TestPage *, int, int);
 }
 
-#pragma exceptions on
 
 extern "C"int Stats_Display_UI(TestPage *self, int phase, int arg)
 {
@@ -3147,11 +1968,11 @@ if (total == 0) {
 ratio = 0.0f;
 }
 if (self->variant != 2) {
-TestPage_DrawItems(self, (*(MenuItem (*)[])&Stats_Display_UI_data_803FD0C8), self->cursor + 10);
+TestPage_DrawItems(self, g_statsItems, self->cursor + 10);
 DrawText(self->text, 0x1A4, 0x60, 7, 1.0f, lbl_80310478, 100.0f * ratio);
 row = 6;
 } else {
-TestPage_DrawItems(self, (*(MenuItem (*)[])&Stats_Display_UI_data_803FD17C), self->cursor + 9);
+TestPage_DrawItems(self, g_statsItemsV2, self->cursor + 9);
 row = 5;
 }
 DrawText(self->text, 0x1A4, 0x48, 7, 1.0f, lbl_806D2D80, total);
@@ -3165,19 +1986,10 @@ DrawText(self->text, 0x1C0, (row + 6) * 24, 7, 1.0f, lbl_806D2D88, ((NetStats *)
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/NetDiag_PacketRatioPage.c (0x80069ab0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma exceptions on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -3224,7 +2036,7 @@ if (total == 0) {
 r0 = r1 = r8 = r9 = r5 = r6 = r7 = r2 = r3 = r4 = lbl_806D2D70;
 }
 if (self->variant != 2) {
-TestPage_DrawItems(self, (*(MenuItem (*)[])&NetDiag_PacketRatioPage_data_803FCF24), self->cursor + 15);
+TestPage_DrawItems(self, g_packetRatioItems, self->cursor + 15);
 DrawText(self->text, 420, 48, 7, lbl_806D2D44, lbl_806D2D80, ((unsigned int *)self->data)[0x28C/4]);
 DrawText(self->text, 420, 72, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * r0);
 DrawText(self->text, 420, 96, 7, lbl_806D2D44, lbl_806D2D80, ((unsigned int *)self->data)[0x294/4]);
@@ -3232,7 +2044,7 @@ DrawText(self->text, 420, 120, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * r1)
 DrawText(self->text, 420, 144, 7, lbl_806D2D44, lbl_806D2D80, ((unsigned int *)self->data)[0x29C/4]);
 row = 8;
 } else {
-TestPage_DrawItems(self, (*(MenuItem (*)[])&NetDiag_PacketRatioPage_data_803FD014), self->cursor + 10);
+TestPage_DrawItems(self, g_packetRatioItemsV2, self->cursor + 10);
 row = 3;
 }
 DrawText(self->text, 420, row * 24, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * r2);
@@ -3248,15 +2060,8 @@ return 1;
 }
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/OperationTime_Page.cpp (0x8006a160) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -3282,7 +2087,6 @@ static inline void OperationTime_DrawHMS(TestPage *self, int y, unsigned int sec
 DrawText(self->text, 0x1A4, y, 7, 1.0f, OperationTime_Page_rodata_803104C4, secs / 3600, (secs / 60) % 60, secs % 60);
 }
 
-#pragma exceptions on
 
 extern "C"int OperationTime_Page(TestPage *self, int phase, int arg)
 {
@@ -3314,7 +2118,7 @@ self->next = 0;
 }
 }
 if (phase == 2) {
-TestPage_DrawItems(self, (*(MenuItem (*)[])&OperationTime_Page_data_803FCE88), self->cursor + 8);
+TestPage_DrawItems(self, g_operationTimeItems, self->cursor + 8);
 if (self->text != 0) {
 life = OperationClock_GetLifetimeSeconds();
 st = (OperationStats *)self->data;
@@ -3339,15 +2143,8 @@ DrawText(self->text, 0x1A4, 0xC0, 7, 1.0f, lbl_806D2D80, ((OperationStats *)self
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ClockSetting_Page.cpp (0x8006a500) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -3380,7 +2177,6 @@ static inline ClockEntry *ClockSetting_Entry(TestPage *self)
 return &((ClockSettings *)self->data)->day[self->cursor];
 }
 
-#pragma exceptions on
 
 extern "C"int ClockSetting_Page(TestPage *self, int phase, int arg)
 {
@@ -3432,7 +2228,7 @@ self->sub = (self->sub + 1) % 3;
 }
 if (phase == 2) {
 days = *(DayNames *)(pool + 0x1B10);
-TestPage_DrawItems(self, (*(MenuItem (*)[])&ClockSetting_Page_data_803FCE4C), -1);
+TestPage_DrawItems(self, g_clockSettingItems, -1);
 if (self->text != 0) {
 for (i = 0; i < 7; i++) {
 if (i != self->cursor || self->sub != 0 || self->blink <= 0x1E) {
@@ -3485,15 +2281,8 @@ days.name[t.wday], t.hour, t.min, t.sec);
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CabinetSetting_Page.cpp (0x8006aa84) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -3513,7 +2302,6 @@ extern const char lbl_806D2DAC[3];
 void Backup_PublishShadowCopy_Inline(void);
 }
 
-#pragma exceptions on
 
 extern "C"int CabinetSetting_Page(TestPage *self, int phase, int arg)
 {
@@ -3554,7 +2342,7 @@ self->next = 0;
 }
 }
 if (phase == 2) {
-TestPage_DrawItems(self, (*(MenuItem (*)[])&CabinetSetting_Page_data_803FCDEC), self->cursor + 2);
+TestPage_DrawItems(self, g_cabinetSettingItems, self->cursor + 2);
 if (self->text != 0) {
 DrawText(self->text, 0x16C, 0x30, 2, 1.0f, lbl_806D2DA4);
 if (((CabinetSettings *)self->data)->flagA != 0) {
@@ -3572,15 +2360,8 @@ DrawText(self->text, 0x1DC, 0x78, 2, 1.0f, lbl_806D2D94);
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardCreate_Page.cpp (0x8006ad0c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -3621,7 +2402,6 @@ unsigned char card_rw_state_machine(void);
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 }
 
-#pragma exceptions on
 
 extern "C"int CardCreate_Page(TestPage *self, int phase, int arg)
 {
@@ -3765,20 +2545,11 @@ DrawText(text, 0xE, y, 7, lbl_806D2D44, lbl_806D2DB0);
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/CardRW_Renew_Page.c (0x8006b32c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma use_lmw_stmw on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -3868,7 +2639,7 @@ if (self->sub == 0) {
 self->sub = 100;
 self->step = 1;
 self->blink = 0;
-self->tick = CardRW_Renew_Page_data_803FDDD8[self->step].tick;
+self->tick = g_renewSteps[self->step].tick;
 self->error = 1;
 self->failed = 0;
 self->error = Renew_CheckError();
@@ -3885,7 +2656,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 9);
 } else {
 if (self->tick != 0) {
 if (self->tick() == 1) {
-if (!self->failed && CardRW_Renew_Page_data_803FDDD8[self->step].checkError) {
+if (!self->failed && g_renewSteps[self->step].checkError) {
 self->error = Sci2Card_GetPrintErrorCode();
 if (CardRW_ErrorDisplay(self, 0, 1, 1)) {
 self->step = 12;
@@ -3902,7 +2673,7 @@ count->remaining = 50;
 count->used = 0;
 }
 ++self->step;
-self->tick = CardRW_Renew_Page_data_803FDDD8[self->step].tick;
+self->tick = g_renewSteps[self->step].tick;
 }
 if (self->failed && Renew_HasFatalError(self)) self->blink = 31;
 } else {
@@ -3916,7 +2687,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 9);
 }
 }
 if (phase == 2) {
-Renew_DrawItems(self, (*(MenuItem (*)[])&CardRW_Renew_Page_data_803FCD8C), self->sub + 3);
+Renew_DrawItems(self, g_renewItems, self->sub + 3);
 if (self->text != 0) {
 unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
@@ -3956,19 +2727,10 @@ break;
 return 1;
 }
 
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardRW_HardwareInit_Page.c (0x8006bb04) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma use_lmw_stmw on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -4067,7 +2829,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 8);
 }
 }
 if (phase == 2) {
-HardwareInit_DrawItems(self, (*(MenuItem (*)[])&CardRW_HardwareInit_Page_data_803FCD2C), self->sub + 3);
+HardwareInit_DrawItems(self, g_cardRwInitItems, self->sub + 3);
 if (self->text != 0) {
 unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
@@ -4104,19 +2866,10 @@ DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x1b80);
 return 1;
 }
 
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardRW_Reprint_Page.c (0x8006c0f4) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma use_lmw_stmw on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -4201,7 +2954,7 @@ if (self->sub == 0) {
 self->sub = 100;
 self->step = 1;
 self->blink = 0;
-self->tick = CardRW_Reprint_Page_data_803FDD88[self->step].tick;
+self->tick = g_reprintSteps[self->step].tick;
 self->error = 1;
 self->failed = 0;
 self->error = Reprint_CheckError();
@@ -4218,7 +2971,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 7);
 } else {
 if (self->tick != 0) {
 if (self->tick() == 1) {
-if (!self->failed && CardRW_Reprint_Page_data_803FDD88[self->step].checkError) {
+if (!self->failed && g_reprintSteps[self->step].checkError) {
 self->error = Sci2Card_GetPrintErrorCode();
 if (CardRW_ErrorDisplay(self, 0, 1, 1)) {
 self->step = 6;
@@ -4230,7 +2983,7 @@ self->step = 0;
 self->failed = 0;
 }
 ++self->step;
-self->tick = CardRW_Reprint_Page_data_803FDD88[self->step].tick;
+self->tick = g_reprintSteps[self->step].tick;
 }
 if (self->failed && Reprint_HasFatalError(self)) self->blink = 31;
 } else {
@@ -4244,7 +2997,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 7);
 }
 }
 if (phase == 2) {
-Reprint_DrawItems(self, (*(MenuItem (*)[])&CardRW_Reprint_Page_data_803FCCCC), self->sub + 3);
+Reprint_DrawItems(self, g_reprintItems, self->sub + 3);
 if (self->text != 0) {
 unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
@@ -4274,19 +3027,10 @@ break;
 return 1;
 }
 
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardRW_DataRepair_Page.c (0x8006c810) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma use_lmw_stmw on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -4355,7 +3099,7 @@ if (Repair_GetBackup(self)->captured == 1) {
 self->sub = 100;
 self->step = 1;
 self->blink = 0;
-self->tick = CardRW_DataRepair_Page_data_803FDD38[self->step].tick;
+self->tick = g_dataRepairSteps[self->step].tick;
 self->error = 1;
 self->failed = 0;
 g_playerData = Repair_GetBackup(self)->player;
@@ -4364,7 +3108,7 @@ if (self->error != 1) {
 self->failed = 1;
 self->step = 6;
 self->blink = 31;
-self->tick = CardRW_DataRepair_Page_data_803FDD38[self->step].tick;
+self->tick = g_dataRepairSteps[self->step].tick;
 }
 } else {
 self->step = 100;
@@ -4382,7 +3126,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 6);
 } else {
 if (self->tick != 0) {
 if (self->tick() == 1) {
-if (!self->failed && CardRW_DataRepair_Page_data_803FDD38[self->step].checkError) {
+if (!self->failed && g_dataRepairSteps[self->step].checkError) {
 self->error = Sci2Card_GetPrintErrorCode();
 if (CardRW_ErrorDisplay(self, 0, 1, 0)) {
 self->step = 6;
@@ -4394,7 +3138,7 @@ self->step = 0;
 self->failed = 0;
 }
 ++self->step;
-self->tick = CardRW_DataRepair_Page_data_803FDD38[self->step].tick;
+self->tick = g_dataRepairSteps[self->step].tick;
 }
 if (self->failed && Reprint_HasFatalError(self)) self->blink = 31;
 } else {
@@ -4408,7 +3152,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 6);
 }
 }
 if (phase == 2) {
-Reprint_DrawItems(self, (*(MenuItem (*)[])&CardRW_DataRepair_Page_data_803FCC60), self->sub + 4);
+Reprint_DrawItems(self, g_dataRepairItems, self->sub + 4);
 if (self->text != 0) {
 unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
@@ -4454,15 +3198,8 @@ break;
 return 1;
 }
 
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardDataTransfer_UI.cpp (0x8006d308) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -4534,7 +3271,7 @@ void *card;
 self->sub = 0x64;
 self->step = st;
 self->blink = 0;
-self->tick = CardDataTransfer_UI_data_803FDC98[self->step ].fn;
+self->tick = g_cardTransferSteps[self->step ].fn;
 self->error = st;
 self->failed = 0;
 card = Sci2Card_Singleton_Get();
@@ -4555,7 +3292,7 @@ return st;
 }
 static inline void CardDataTransfer_DrawItems(TestPage *self, int sel)
 {
-MenuItem *it = (*(MenuItem (*)[])&CardDataTransfer_UI_data_803FCC00);
+MenuItem *it = g_cardDataTransferItems;
 int i;
 for (i = 0; it[i].text != 0; i++) {
 if (i != sel || self->blink <= 0x1E) {
@@ -4566,7 +3303,6 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 }
 
-#pragma exceptions on
 
 extern "C"int CardDataTransfer_UI(TestPage *self, int phase, int arg)
 {
@@ -4606,7 +3342,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 5);
 }
 } else if (self->tick != 0) {
 if (self->tick () == 1) {
-if (self->failed == 0 && CardDataTransfer_UI_data_803FDC98[self->step ].checkError) {
+if (self->failed == 0 && g_cardTransferSteps[self->step ].checkError) {
 self->error = Sci2Card_GetPrintErrorCode();
 if (CardRW_ErrorDisplay(self, 0, 1, 1)) {
 self->step = 0x10;
@@ -4630,7 +3366,7 @@ if (self->step == 8) {
 g_playerData.update = 0;
 }
 self->step ++;
-self->tick = CardDataTransfer_UI_data_803FDC98[self->step ].fn;
+self->tick = g_cardTransferSteps[self->step ].fn;
 }
 if (self->failed && CardDataTransfer_IsError(self)) {
 self->blink = 0x1F;
@@ -4711,15 +3447,8 @@ break;
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardDataCheck_UI.cpp (0x8006db90) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -4809,7 +3538,7 @@ static inline void CardDataCheck_DrawItems(TestPage *self)
 int i;
 int sel = self->sub + 3;
 MenuItem *it;
-for (it = (*(MenuItem (*)[])&CardDataCheck_UI_data_803FCBA0), i = 0; it->text != 0; ++it, ++i) {
+for (it = g_cardDataCheckItems, i = 0; it->text != 0; ++it, ++i) {
 if (i != sel || self->blink <= 0x1E) {
 if (self->text != 0) {
 DrawText(self->text, it->x * 14, it->y * 24, 7, 1.0f, it->text);
@@ -4818,7 +3547,6 @@ DrawText(self->text, it->x * 14, it->y * 24, 7, 1.0f, it->text);
 }
 }
 
-#pragma exceptions on
 
 extern "C"int CardDataCheck_UI(TestPage *self, int phase, int arg)
 {
@@ -4853,7 +3581,7 @@ void *card;
 self->sub = 0x64;
 self->step = 1;
 self->blink = 0;
-self->tick = CardDataCheck_UI_data_803FDC58[self->step ].fn;
+self->tick = g_cardCheckSteps[self->step ].fn;
 self->error = 1;
 PlayerData_Reset(&g_playerData, 1);
 st = 1;
@@ -4884,14 +3612,14 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 4);
 }
 } else if (self->tick != 0) {
 if (self->tick () == 1) {
-if (CardDataCheck_UI_data_803FDC58[self->step ].checkError) {
+if (g_cardCheckSteps[self->step ].checkError) {
 self->error = Sci2Card_GetPrintErrorCode();
 }
 if (self->step == 2 && !Sci2Card_GetByteFlag1224()) {
 self->step = 0;
 }
 self->step ++;
-self->tick = CardDataCheck_UI_data_803FDC58[self->step ].fn;
+self->tick = g_cardCheckSteps[self->step ].fn;
 }
 } else {
 unsigned char done = 1;
@@ -4956,19 +3684,10 @@ break;
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardRW_PrintTest_Page.c (0x8006e308) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma use_lmw_stmw on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -5034,7 +3753,7 @@ if (self->sub == 0) {
 self->sub = 100;
 self->step = 1;
 self->blink = 0;
-self->tick = CardRW_PrintTest_Page_data_803FDC18[self->step].tick;
+self->tick = g_printTestSteps[self->step].tick;
 self->error = 1;
 self->error = Print_CheckError();
 if (self->error != 1) {
@@ -5049,12 +3768,12 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 3);
 }
 } else {
 if (self->tick() == 1) {
-if (CardRW_PrintTest_Page_data_803FDC18[self->step].checkError)
+if (g_printTestSteps[self->step].checkError)
 self->error = Sci2Card_GetPrintErrorCode();
 if (self->error != 1) self->step = 0;
 else {
 ++self->step;
-self->tick = CardRW_PrintTest_Page_data_803FDC18[self->step].tick;
+self->tick = g_printTestSteps[self->step].tick;
 if (self->tick == 0) {
 self->next = 5;
 CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 3);
@@ -5064,7 +3783,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 3);
 }
 }
 if (phase == 2) {
-Print_DrawItems(self, (*(MenuItem (*)[])&CardRW_PrintTest_Page_data_803FCB40), self->sub + 3);
+Print_DrawItems(self, g_printTestItems, self->sub + 3);
 if (self->text != 0) {
 unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
@@ -5094,19 +3813,10 @@ break;
 return 1;
 }
 
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardRW_DispenseTest_Page.c (0x8006e7d0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma use_lmw_stmw on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -5172,7 +3882,7 @@ if (self->sub == 0) {
 self->sub = 100;
 self->step = 1;
 self->blink = 0;
-self->tick = CardRW_DispenseTest_Page_data_803FDBE8[self->step].tick;
+self->tick = g_dispenseTestSteps[self->step].tick;
 self->error = 1;
 self->error = Dispense_CheckError();
 if (self->error != 1) {
@@ -5187,12 +3897,12 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 2);
 }
 } else {
 if (self->tick() == 1) {
-if (CardRW_DispenseTest_Page_data_803FDBE8[self->step].checkError)
+if (g_dispenseTestSteps[self->step].checkError)
 self->error = Sci2Card_GetPrintErrorCode();
 if (self->error != 1) self->step = 0;
 else {
 ++self->step;
-self->tick = CardRW_DispenseTest_Page_data_803FDBE8[self->step].tick;
+self->tick = g_dispenseTestSteps[self->step].tick;
 if (self->tick == 0) {
 self->next = 5;
 CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 2);
@@ -5202,7 +3912,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 2);
 }
 }
 if (phase == 2) {
-Dispense_DrawItems(self, (*(MenuItem (*)[])&CardRW_DispenseTest_Page_data_803FCAE0), self->sub + 3);
+Dispense_DrawItems(self, g_dispenseTestItems, self->sub + 3);
 if (self->text != 0) {
 unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
@@ -5226,19 +3936,10 @@ break;
 return 1;
 }
 
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardRW_ReadWriteTest_Page.c (0x8006ec24) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma use_lmw_stmw on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -5332,7 +4033,7 @@ if (self->selection == 0) {
 self->selection = 100;
 self->step = 1;
 self->blink = 0;
-self->tick = CardRW_ReadWriteTest_Page_data_803FDB98[self->step].tick;
+self->tick = g_readWriteTestSteps[self->step].tick;
 self->error = 1;
 self->error = ReadWrite_CheckError();
 if (self->error != 1) {
@@ -5347,12 +4048,12 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 1);
 }
 } else {
 if (self->tick() == 1) {
-if (CardRW_ReadWriteTest_Page_data_803FDB98[self->step].checkError)
+if (g_readWriteTestSteps[self->step].checkError)
 self->error = Sci2Card_GetPrintErrorCode();
 if (self->error != 1) self->step = 0;
 else {
 ++self->step;
-self->tick = CardRW_ReadWriteTest_Page_data_803FDB98[self->step].tick;
+self->tick = g_readWriteTestSteps[self->step].tick;
 if (self->tick == 0) {
 CardCheckData *backup = (CardCheckData *)((char *)self->data + 0x64);
 CardCheckData *page = &self->cardData;
@@ -5370,7 +4071,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 1);
 }
 }
 if (phase == 2) {
-ReadWrite_DrawItems(self, (*(MenuItem (*)[])&CardRW_ReadWriteTest_Page_data_803FCA80), self->selection + 3);
+ReadWrite_DrawItems(self, g_readWriteTestItems, self->selection + 3);
 if (self->text != 0) {
 unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
@@ -5399,19 +4100,10 @@ break;
 return 1;
 }
 
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardRW_CleaningTest_Page.c (0x8006f200) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma use_lmw_stmw on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -5461,7 +4153,7 @@ if (self->sub == 0) {
 self->sub = 100;
 self->step = 1;
 self->blink = 0;
-self->tick = CardRW_CleaningTest_Page_data_803FDB58[self->step].tick;
+self->tick = g_cleaningTestSteps[self->step].tick;
 self->error = 1;
 } else {
 self->next = 5;
@@ -5470,7 +4162,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 0);
 }
 } else {
 if (self->tick() == 1) {
-if (CardRW_CleaningTest_Page_data_803FDB58[self->step].checkError)
+if (g_cleaningTestSteps[self->step].checkError)
 self->error = Sci2Card_GetPrintErrorCode();
 if (self->step == 2 && self->error == 6) {
 self->step = 0;
@@ -5479,7 +4171,7 @@ self->error = 1;
 if (self->error != 1) self->step = 0;
 else {
 ++self->step;
-self->tick = CardRW_CleaningTest_Page_data_803FDB58[self->step].tick;
+self->tick = g_cleaningTestSteps[self->step].tick;
 if (self->tick == 0) {
 Backup_PublishShadowCopy();
 Backup_PublishShadowCopy_Inline();
@@ -5491,7 +4183,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 0);
 }
 }
 if (phase == 2) {
-Cleaning_DrawItems(self, (*(MenuItem (*)[])&CardRW_CleaningTest_Page_data_803FCA20), self->sub + 3);
+Cleaning_DrawItems(self, g_cleaningTestItems, self->sub + 3);
 if (self->text != 0) {
 unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
@@ -5520,16 +4212,8 @@ break;
 return 1;
 }
 
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardRW_TestTopMenu_Page.c (0x8006f608) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -5542,7 +4226,7 @@ CardRWStepFn run;
 const char *name;
 };
 extern "C"{
-extern int CardRW_TestTopMenu_Page_bss_806D1108;
+extern int g_printFontSent;
 extern const float lbl_806D2D44;
 extern const char CardRW_TestTopMenu_Page_rodata_80310118[], CardRW_TestTopMenu_Page_rodata_80310A0C[];
 
@@ -5562,7 +4246,7 @@ self->tick = 0;
 self->error = 1;
 if (arg == -1) self->cursor = 9;
 else self->cursor = arg;
-if (CardRW_TestTopMenu_Page_bss_806D1108 == 0) CardPrintJob_KickFontTransfer();
+if (g_printFontSent == 0) CardPrintJob_KickFontTransfer();
 }
 if (phase == 1) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
@@ -5570,7 +4254,7 @@ if (self->error != 1) {
 if (input->Pressed(0x1000)) self->next = 0;
 return 1;
 }
-if (CardRW_TestTopMenu_Page_bss_806D1108 == 0) {
+if (g_printFontSent == 0) {
 if (!CardPrintJob_TickFontTransfer()) return 1;
 self->error = Sci2Card_GetPrintErrorCode();
 if (self->error != 1) self->state = -2;
@@ -5579,7 +4263,7 @@ if (!Sci2Card_BeginSpace()) self->state = -1;
 else self->state = 0;
 }
 if (self->error != 101) {
-CardRW_TestTopMenu_Page_bss_806D1108 = 1;
+g_printFontSent = 1;
 self->error = 1;
 }
 return 1;
@@ -5597,14 +4281,14 @@ return 1;
 if (!Sci2Card_GetByteFlag1224()) self->state = -2;
 else {
 self->state = 5;
-self->tick = (*(CardRWStep (*)[])&CardRW_TestTopMenu_Page_data_803FDB18)[self->state].run;
+self->tick = (*(CardRWStep (*)[])&g_cardRwTopSteps)[self->state].run;
 }
 return 1;
 }
 if (self->state >= 1) {
 if (self->tick() == 1) {
 ++self->state;
-self->tick = (*(CardRWStep (*)[])&CardRW_TestTopMenu_Page_data_803FDB18)[self->state].run;
+self->tick = (*(CardRWStep (*)[])&g_cardRwTopSteps)[self->state].run;
 if (self->tick == 0) self->state = -2;
 }
 return 1;
@@ -5631,24 +4315,18 @@ CardRW_ErrorDisplay(self, 1, 1, 0);
 self->blink = blink;
 if (self->blink <= 30)
 DrawText(self->text, 84, 264, 7, lbl_806D2D44, CardRW_TestTopMenu_Page_rodata_80310118);
-} else if (CardRW_TestTopMenu_Page_bss_806D1108 == 0) {
+} else if (g_printFontSent == 0) {
 if (self->blink <= 30)
 DrawText(self->text, 154, 216, 7, lbl_806D2D44, CardRW_TestTopMenu_Page_rodata_80310A0C);
 } else {
-TestPage_DrawItems((TestPage *)self, (*(MenuItem (*)[])&CardRW_TestTopMenu_Page_data_803FC8B8), self->cursor + 1);
+TestPage_DrawItems((TestPage *)self, g_cardRwTopItems, self->cursor + 1);
 }
 }
 return 1;
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/SpeakerTest_Page.cpp (0x8006fa1c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -5678,7 +4356,6 @@ void SoundMgr_Play(int id);
 void ClSound_PlayBgmStream(int id, int arg);
 }
 
-#pragma exceptions on
 
 extern "C"int SpeakerTest_Page(TestPage *self, int phase, int arg)
 {
@@ -5769,7 +4446,7 @@ fn_801933D0(0);
 }
 }
 if (phase == 2) {
-TestPage_DrawItems(self, (*(MenuItem (*)[])&SpeakerTest_Page_data_803FC81C), self->cursor + 2);
+TestPage_DrawItems(self, g_speakerTestItems, self->cursor + 2);
 if (self->text != 0) {
 DrawText(self->text, 0x16C, 0x30, 2, 1.0f, lbl_806D2DA4);
 DrawText(self->text, 0x2A, 0x60, 7, 1.0f, lbl_806D2DC4);
@@ -5830,15 +4507,8 @@ DrawText(self->text, 0xB6, 0x138, 7, 1.0f, pool + 0x24B4);
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/LampTest_Page.cpp (0x80070238) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -5860,7 +4530,6 @@ void SpriteHandle_ResetAll(void);
 void SpriteHandlePool_GC(void);
 }
 
-#pragma exceptions on
 
 extern "C"int LampTest_Page(TestPage *self, int phase, int arg)
 {
@@ -5900,7 +4569,7 @@ if (self->lampTester != 0) {
 }
 if (phase == 2) {
 if (self->sub == -1) {
-TestPage_DrawItems(self, (*(MenuItem (*)[])&LampTest_Page_data_803FC7B0), self->cursor + 1);
+TestPage_DrawItems(self, g_lampTestItems, self->cursor + 1);
 } else if (self->lampTester != 0) {
 ((class clAdjustment *)self->lampTester)->Draw();
 }
@@ -5909,15 +4578,8 @@ SpriteHandlePool_GC();
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CameraTest_Page.cpp (0x8007044c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus on
 /* The camera test's adjustment record: horizontal -12..12 (drawn negated)
  * and vertical -16..16. */
 struct CameraAdjust {
@@ -5937,7 +4599,7 @@ extern const char *const lbl_806D2D08;
 extern const char *const lbl_806D2D0C;
 extern const char lbl_806D2D64[3];
 extern const char lbl_806D2D68[5];
-extern void *CardCreate_Page_bss_806D1100;
+extern void *g_testModeSprite;
 void *Alloc(unsigned long size);
 void MemoryManager_Free(void *p);
 void MemoryManager_TimedFree(void *p);
@@ -5998,18 +4660,17 @@ void *buf;
 };
 extern "C"void FlashFadeOverlay_Draw_p26(CameraImage *img, float x0, float y0, float x1, float y1, float dx, float dy);
 extern "C"{
-extern CameraImage *CameraTest_Page_bss_806D1104;
+extern CameraImage *g_cameraTestImage;
 }
 static inline void DestroyImage(void)
 {
-CameraImage *p = CameraTest_Page_bss_806D1104;
+CameraImage *p = g_cameraTestImage;
 if (p != 0) {
 delete p;
-CameraTest_Page_bss_806D1104 = 0;
+g_cameraTestImage = 0;
 }
 }
 
-#pragma exceptions on
 
 extern "C"int CameraTest_Page(TestPage *self, int phase, int arg)
 {
@@ -6026,10 +4687,10 @@ if (phase == 1) {
 if (!StrPcb_IsInErrorState(StrPcb_GetInstance())) {
 return 1;
 }
-img = CameraTest_Page_bss_806D1104;
+img = g_cameraTestImage;
 if (img == 0) {
 img = new CameraImage;
-CameraTest_Page_bss_806D1104 = img;
+g_cameraTestImage = img;
 img->Start();
 } else if (self->sub == 0) {
 if (GetVBlankFlag() && img->active) {
@@ -6115,7 +4776,7 @@ modes[0] = lbl_806D2D08;
 modes[1] = lbl_806D2D0C;
 unsigned char colX;
 unsigned char colY;
-TestPage_DrawItems(self, (*(MenuItem (*)[])&CameraTest_Page_data_803FC768), -1);
+TestPage_DrawItems(self, g_cameraTestItems, -1);
 DrawText(self->text, 0x118, 0x108, 7, 1.0f, lbl_806D2D64, modes[self->sub]);
 colX = 2;
 colY = 2;
@@ -6180,12 +4841,12 @@ DrawText(self->text, 0x2A, 0x168, 7, 1.0f, pool + 0x2640);
 DrawText(self->text, 0x2A, 0x168, colY, 1.0f, pool + 0x2514, ((CameraAdjust *)self->data)->adjustY );
 DrawText(self->text, 0x2A, 0x180, 7, 1.0f, lbl_806D2D68);
 }
-if (CameraTest_Page_bss_806D1104 != 0) {
-FlashFadeOverlay_Draw_p26(CameraTest_Page_bss_806D1104, 98.0f, 2.0f, 542.0f, 286.0f,
+if (g_cameraTestImage != 0) {
+FlashFadeOverlay_Draw_p26(g_cameraTestImage, 98.0f, 2.0f, 542.0f, 286.0f,
 (float)((CameraAdjust *)self->data)->adjustY , (float)((CameraAdjust *)self->data)->adjustX );
 SprSlot_ClearAll();
-Sprite_AdvanceAnim(CardCreate_Page_bss_806D1100, 0.0165f);
-SpriteAnim_Draw(CardCreate_Page_bss_806D1100);
+Sprite_AdvanceAnim(g_testModeSprite, 0.0165f);
+SpriteAnim_Draw(g_testModeSprite);
 SpriteHandle_DrawAllLayersThunk1();
 SpriteHandlePool_GC();
 }
@@ -6194,15 +4855,9 @@ SpriteHandlePool_GC();
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/FlashFadeOverlay_Draw.c (0x80070ea8) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
 #pragma cplusplus off
 C_REGION_BEGIN
 typedef signed char s8;
@@ -8344,10 +6999,9 @@ extern double cos(double), sin(double);
 struct FlashOverlay { unsigned char unused, enabled; unsigned short pad; void *texture; };
 struct FlashVectors { unsigned char prefix[0x80]; Vec eye, up, target; };
 extern struct FlashVectors lbl_8030E598_p27;
-extern signed char FlashFadeOverlay_Draw_bss_806D0F8C;
-extern float FlashFadeOverlay_Draw_bss_806D0F88;
+extern signed char g_flashUpAngleInit;
+extern float g_flashUpAngle;
 
-#pragma exceptions on
 
 void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float x1, float y1, float u, float v)
 {
@@ -8366,13 +7020,13 @@ GXSetProjection(projection, (GXProjectionType)1);
 GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
 GXSetScissor(0, 0, 640, 480);
 eye = vectors->eye;
-if (!FlashFadeOverlay_Draw_bss_806D0F8C) {
-FlashFadeOverlay_Draw_bss_806D0F88 = 90.0f;
-FlashFadeOverlay_Draw_bss_806D0F8C = 1;
+if (!g_flashUpAngleInit) {
+g_flashUpAngle = 90.0f;
+g_flashUpAngleInit = 1;
 }
 up = vectors->up;
-up.x = (float)cos((float)(0.017453292519943295 * FlashFadeOverlay_Draw_bss_806D0F88));
-up.y = -(float)sin((float)(0.017453292519943295 * FlashFadeOverlay_Draw_bss_806D0F88));
+up.x = (float)cos((float)(0.017453292519943295 * g_flashUpAngle));
+up.y = -(float)sin((float)(0.017453292519943295 * g_flashUpAngle));
 target = vectors->target;
 C_MTXLookAt(view, &eye, &up, &target);
 GXLoadPosMtxImm(view, 0);
@@ -8413,15 +7067,9 @@ HSD_StateInvalidate(0x7F);
 }
 }
 
-#pragma exceptions reset
 C_REGION_END
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/LampTestIndiv_Page.cpp (0x800712d8) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
@@ -8439,7 +7087,6 @@ void StrPcb_ClearStatusBits(void *pcb, int bits);
 int MonitorTest_Page(TestPage *, int, int);
 }
 
-#pragma exceptions on
 
 extern "C"int LampTestIndiv_Page(TestPage *self, int phase, int arg)
 {
@@ -8487,7 +7134,7 @@ MonitorTest_Page((TestPage *)self, 0, 2);
 }
 }
 if (phase == 2) {
-TestPage_DrawItems(self, (*(MenuItem (*)[])&LampTestIndiv_Page_data_803FC708), self->cursor + 2);
+TestPage_DrawItems(self, g_lampTestIndivItems, self->cursor + 2);
 if (self->text != 0) {
 if ((((unsigned char *)(self))[0x51]) == 1) {
 DrawText(self->text, 0x15E, 0x78, 4, 1.0f, lbl_806D2DAC);
@@ -8504,15 +7151,8 @@ DrawText(self->text, 0x15E, 0x90, 7, 1.0f, lbl_806D2D94);
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/SwitchTest_Page.cpp (0x800715ac) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 extern "C" {
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -8550,7 +7190,6 @@ static inline void SwitchTest_DrawItems(TestPage *self, MenuItem *it, int sel)
     }
 }
 
-#pragma exceptions on
 
 /* fakematch (permuter): propagation off and the accelerator reading kept in
  * `phase`. natural: a separate local with propagation on; that reorders the
@@ -8652,15 +7291,8 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
 
 #pragma pop
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/HandleInitialize_Page.cpp (0x80071ae0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -8684,7 +7316,6 @@ void Backup_PublishShadowCopy_Inline(void);
 int SwitchTest_Page(TestPage *, int, int);
 }
 
-#pragma exceptions on
 
 extern "C"int HandleInitialize_Page(TestPage *self, int phase, int arg)
 {
@@ -8735,7 +7366,7 @@ DrawText(self->text, 0x7E, 0xD8, 7, 1.0f, pool + 0x2668);
 }
 return 1;
 }
-TestPage_DrawItems((TestPage *)self, (*(MenuItem (*)[])&HandleInitialize_Page_data_803FC5F4), -1);
+TestPage_DrawItems((TestPage *)self, g_handleInitItems, -1);
 if (self->text != 0) {
 int ds = g_jvsOperatorBits[4] - self->steer;
 int da = g_jvsOperatorBits[5] - self->accel;
@@ -8759,15 +7390,8 @@ DrawText(self->text, 0x2A, 0x150, 4, 1.0f, pool + 0x26BC);
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/MonitorTest_Page.cpp (0x80071e1c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -8789,7 +7413,6 @@ return 1;
 return 0;
 }
 
-#pragma exceptions on
 
 extern "C"int MonitorTest_Page(TestPage *self, int phase, int arg)
 {
@@ -8823,7 +7446,7 @@ UI_PageDispatcher(self, 0);
 }
 }
 if (phase == 2) {
-TestPage_DrawItems(self, (*(MenuItem (*)[])&MonitorTest_Page_data_803FC588), self->cursor + 1);
+TestPage_DrawItems(self, g_monitorTestItems, self->cursor + 1);
 if (!MonitorTest_IsSettled()) {
 DrawText(self->text, 0x2A, 0xA8, 3, 1.0f, lbl_80310C74, lbl_806D1114 / 60);
 } else if (self->cursor != 3) {
@@ -8835,16 +7458,8 @@ DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, MonitorTest_Page_rodata_80310C90);
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/GameSetting.c (0x80072074) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -8902,10 +7517,8 @@ static inline unsigned int GameSetting_Flag(unsigned int value)
 return ((0U - value) | value) >> 31;
 }
 
-#pragma exceptions on
 
 
-#pragma use_lmw_stmw on
 
 int GameSetting_Page_VariantA(TestPage *self, int phase, int arg)
 {
@@ -8968,7 +7581,7 @@ self->next = 0;
 }
 if (phase == 2) {
 joined = PcbSync_CountJoinedPcbs();
-TestPage_DrawItems(self, (*(struct MenuItem (*)[])&GameSetting_Page_VariantA_data_803FC444), self->cursor + 3);
+TestPage_DrawItems(self, g_gameSettingItemsA, self->cursor + 3);
 if (self->text != 0) {
 DrawText(self->text, 0x16c, 0x30, 2, 1.0f, lbl_806D2DA4);
 if (joined <= 1) {
@@ -9028,16 +7641,12 @@ DrawText(self->text, 0x15e, 0x120, 4, 1.0f, lbl_806D2E50);
 return 1;
 }
 
-#pragma use_lmw_stmw reset
 
 
-#pragma exceptions reset
 
 
-#pragma exceptions on
 
 
-#pragma use_lmw_stmw on
 
 int GameSetting_Page_VariantB(TestPage *self, int phase, int arg)
 {
@@ -9115,7 +7724,7 @@ self->next = 0;
 }
 if (phase == 2) {
 joined = PcbSync_CountJoinedPcbs();
-TestPage_DrawItems(self, (*(struct MenuItem (*)[])&GameSetting_Page_VariantB_data_803FC2D0), self->cursor + 3);
+TestPage_DrawItems(self, g_gameSettingItemsB, self->cursor + 3);
 if (self->text != 0) {
 DrawText(self->text, 0x16c, 0x30, 2, 1.0f, lbl_806D2DA4);
 if (joined <= 1) {
@@ -9207,16 +7816,12 @@ DrawText(self->text, 0x15e, 0x150, 4, 1.0f, lbl_806D2E50);
 return 1;
 }
 
-#pragma use_lmw_stmw reset
 
 
-#pragma exceptions reset
 
 
-#pragma exceptions on
 
 
-#pragma use_lmw_stmw on
 
 int GameSetting_Page(TestPage *self, int phase, int arg)
 {
@@ -9287,7 +7892,7 @@ self->next = 0;
 }
 if (phase == 2) {
 joined = PcbSync_CountJoinedPcbs();
-TestPage_DrawItems(self, (*(struct MenuItem (*)[])&GameSetting_Page_data_803FC174), self->cursor + 3);
+TestPage_DrawItems(self, g_gameSettingItems, self->cursor + 3);
 if (self->text != 0) {
 DrawText(self->text, 0x16c, 0x30, 2, 1.0f, lbl_806D2DA4);
 if (joined <= 1) {
@@ -9363,18 +7968,11 @@ DrawText(self->text, 0x15e, 0x138, 4, 1.0f, lbl_806D2E50);
 return 1;
 }
 
-#pragma use_lmw_stmw reset
 
 
-#pragma exceptions reset
 C_REGION_END
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/GameTestTopMenu_Page.cpp (0x80073878) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
@@ -9445,22 +8043,16 @@ selected = self->pageCursor;
 if (selected > 4) {
 selected -= 3;
 }
-TestPage_DrawItems((TestPage *)self, (*(MenuItem (*)[])&GameTestTopMenu_Page_data_803FC0D8), selected + 2);
+TestPage_DrawItems((TestPage *)self, g_gameTestItemsV2, selected + 2);
 } else {
-DrawStandardItems(self, (*(MenuItem (*)[])&GameTestTopMenu_Page_data_803FC018));
+DrawStandardItems(self, g_gameTestItems);
 }
 }
 return 1;
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ServiceMenu_Page.c (0x80073b00) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus on
 #include "game/types/clJobRunner.h"
 extern "C"{
 int UI_PageDispatcher(TestPage *, int);
@@ -9479,15 +8071,15 @@ extern void fn_801920D4(void);
 extern void clStream_StopAll(void);
 extern void fn_8002CFB8(int, int, int, int);
 extern int isJapanese(void);
-extern unsigned int fn_8028B090(void);
+extern unsigned int AmJvs_GetBaseStatus(void);
 extern void PreloadResource(int resId);
 extern void Backup_PublishShadowCopy_Inline(void);
 extern void *StrPcb_GetInstance(void);
 extern void StrPcb_ResetCommands_NeutralDefault(void *self);
 extern void SpriteSystem_Begin(void);
 
-extern char lbl_80598A60[0x2A];
-extern void *CardCreate_Page_bss_806D1100;
+extern char g_backupData[0x2A];
+extern void *g_testModeSprite;
 extern unsigned char lbl_806D117D;
 extern float lbl_806D2E24;
 extern float lbl_806D2E9C;
@@ -9534,7 +8126,6 @@ extern DisplayContext *lbl_806D1880;
 extern InputState *g_pInputState;
 }
 
-#pragma exceptions on
 
 /* clTestMode: the service menu (TEST button), RTTI "clTestMode : clJobRunner".
  * The compiler emits its base list and table after the unit's jump tables;
@@ -9560,8 +8151,8 @@ return -2;
 }
 clTestMode::~clTestMode() {
 void *ctx;
-Sprite_Destroy(CardCreate_Page_bss_806D1100, 1);
-CardCreate_Page_bss_806D1100 = 0;
+Sprite_Destroy(g_testModeSprite, 1);
+g_testModeSprite = 0;
 SpriteSystem_End(0);
 SpriteSystem_EnsureInit();
 OperationClock_Commit();
@@ -9593,12 +8184,12 @@ this->blinkTimer = 0;
 this->clockTimer = 0;
 this->subCursor = 0;
 this->field_0x1C = 0;
-this->cfg = lbl_80598A60;
-this->cabinetType = lbl_80598A60[0x20];
+this->cfg = g_backupData;
+this->cabinetType = g_backupData[0x20];
 this->field_0x38 = -2;
 this->field_0x5C = 0;
 this->field_0x288 = 1;
-if ((~fn_8028B090() & 1) != 0) {
+if ((~AmJvs_GetBaseStatus() & 1) != 0) {
 this->field_0x5C = 1;
 }
 if (pageId_ == -1) {
@@ -9621,11 +8212,7 @@ StrPcb_ResetCommands_NeutralDefault(StrPcb_GetInstance());
 SpriteSystem_EnsureInit();
 SpriteSystem_Begin();
 spr = new Sprite(0x1AE, lbl_806D2E24, lbl_806D2E9C, 1);
-CardCreate_Page_bss_806D1100 = spr;
+g_testModeSprite = spr;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 

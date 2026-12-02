@@ -12,10 +12,10 @@ extern void Sci2Card_GetResponseStatus(void *card, unsigned char *a, unsigned ch
 extern void Backup_PublishShadowCopy(void *backup);
 extern void Backup_PublishShadowCopy_Inline();
 
-extern int lbl_806D1210;
-extern unsigned char lbl_806D122A;
-extern unsigned char lbl_806D122B;
-extern int lbl_80598A60[];
+extern int g_cardPrintErrorCode;
+extern unsigned char g_cardCmdBusy;
+extern unsigned char g_cardReceiptRetry;
+extern int g_backupData[];
 
 /* Map the card's failure status to an error code (0 = not determined). */
 static inline void Sci2Card_SetFailCode(void)
@@ -25,34 +25,34 @@ static inline void Sci2Card_SetFailCode(void)
     unsigned char status2;
     unsigned char status3;
 
-    lbl_806D1210 = 0;
+    g_cardPrintErrorCode = 0;
     if (Sci2Card_IsStatus3Five(card) == 1) {
-        lbl_806D1210 = 2;
+        g_cardPrintErrorCode = 2;
     }
     if (Sci2Card_IsRetryExhausted(card) == 1) {
-        lbl_806D1210 = 101;
+        g_cardPrintErrorCode = 101;
     }
     if (Sci2Card_IsStatus2Two(card) == 1) {
-        lbl_806D1210 = 102;
+        g_cardPrintErrorCode = 102;
     }
     if (Sci2Card_IsStatus2One(card) == 1) {
-        lbl_806D1210 = 103;
+        g_cardPrintErrorCode = 103;
     }
     if (Sci2Card_IsStatus2Three(card) == 1) {
-        lbl_806D1210 = 104;
+        g_cardPrintErrorCode = 104;
     }
     if (Sci2Card_IsStatus2Five(card) == 1) {
-        lbl_806D1210 = 105;
+        g_cardPrintErrorCode = 105;
     }
     if (Sci2Card_IsStatus2A(card) == 1) {
-        lbl_806D1210 = 106;
+        g_cardPrintErrorCode = 106;
     }
-    if (lbl_806D1210 == 0) {
+    if (g_cardPrintErrorCode == 0) {
         Sci2Card_GetResponseStatus(card, &status1, &status2, &status3);
         if (status3 == 50) {
-            lbl_806D1210 = 100;
+            g_cardPrintErrorCode = 100;
         } else {
-            lbl_806D1210 = 1;
+            g_cardPrintErrorCode = 1;
         }
     }
 }
@@ -67,13 +67,13 @@ unsigned char Sci2Card_WaitCleaningComplete(void)
         return 0;
     }
     if (Sci2Card_IsStatusOkNonTerm(card) == 1) {
-        lbl_806D1210 = 1;
-        lbl_80598A60[0x26C / 4] = 0;
-        Backup_PublishShadowCopy(lbl_80598A60);
+        g_cardPrintErrorCode = 1;
+        g_backupData[0x26C / 4] = 0;
+        Backup_PublishShadowCopy(g_backupData);
         Backup_PublishShadowCopy_Inline();
-        lbl_806D122A = 0;
-        lbl_806D1210 = 1;
-        lbl_806D122B = 0;
+        g_cardCmdBusy = 0;
+        g_cardPrintErrorCode = 1;
+        g_cardReceiptRetry = 0;
         return 1;
     }
     Sci2Card_SetFailCode();

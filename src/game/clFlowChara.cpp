@@ -622,9 +622,7 @@ clFlowChara::clFlowChara() {
     SetupBgSprites(1);
     InitRumbleController(1);
 }
-#pragma use_lmw_stmw reset
 
-#pragma exceptions on
 #define self ((DtorView *)this)
 clFlowChara::~clFlowChara() {
     int i;
@@ -676,9 +674,7 @@ clFlowChara::~clFlowChara() {
     SpriteSystem_ReleaseResources();
 }
 #undef self
-#pragma exceptions reset
 
-#pragma use_lmw_stmw on
 #define self this
 int clFlowChara::Update()
 {
@@ -903,7 +899,6 @@ int clFlowChara::Update()
     return -1;
 }
 #undef self
-#pragma use_lmw_stmw reset
 
 void clFlowChara::Draw() {
     CharaDrawView* self = (CharaDrawView*)this;
@@ -940,7 +935,6 @@ void clFlowChara::Draw() {
     }
 }
 
-#pragma exceptions on
 extern "C" int clFlowChara_HandleConfirm(ConfirmView *self) {
     char *input;
     PlayerData *pd;
@@ -990,9 +984,7 @@ extern "C" int clFlowChara_HandleConfirm(ConfirmView *self) {
     FlowTimer_Set(self->timer);
     return self->next;
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 extern "C" void FrameSet_SetSprite(FrameSet *self, int slot, int anim, int index, float scale) {
     if (index >= 0) {
         FrameParam_ARRAY_8049aad0[slot].index = index;
@@ -1009,9 +1001,7 @@ extern "C" void FrameSet_SetSprite(FrameSet *self, int slot, int anim, int index
                                 FrameParam_ARRAY_8049aad0[slot].y);
     self->sprites[slot]->SetScale(scale);
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 extern "C" int GetFrameIdxFromVisualIdx(void *self, int visualIdx) {
     int frame = 0;
     if (visualIdx == 0) {
@@ -1043,9 +1033,7 @@ extern "C" int GetFrameIdxFromVisualIdx(void *self, int visualIdx) {
     }
     return frame;
 }
-#pragma exceptions reset
 
-#pragma use_lmw_stmw on
 extern "C" void CharaSelect_SetupCharacterDisplay(CharaDisplay *self, int character) {
     signed char *stat2;
     const int *cursor;
@@ -1089,4 +1077,3 @@ extern "C" void CharaSelect_SetupCharacterDisplay(CharaDisplay *self, int charac
     float width = isJapanese() == 0 ? lbl_806D9B78 : lbl_806D9B7C;
     self->texture->width = width;
 }
-#pragma use_lmw_stmw reset

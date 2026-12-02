@@ -34,4 +34,3 @@ SpritePairOwner::SpritePairOwner(int back, int front, int backHandle, int frontH
         resources[0]=frontHandle;
     }
 }
-#pragma use_lmw_stmw reset

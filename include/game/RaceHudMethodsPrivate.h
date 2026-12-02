@@ -19,7 +19,7 @@ void SpriteHandle_DrawSingleLayer(int); void PreviewModel_RenderLayer(int);
 void CGameCoin_ProcessInput(InputState *);
 void StatusOutput_Update(void *); void clTimerDisp_dtor(ItemMsgWnd *,int);
 void fn_8011F86C(); void PcbLink_Destroy(); void FlashFx_Destroy();
-void ItemDisplay_Destroy(); void dtor_801FD958(void *,int);
+void ItemDisplay_Destroy(); void __dt__14clCardErrCheckFv(void *,int);
 void MemoryManager_TimedFree(void *);
 }
 #endif

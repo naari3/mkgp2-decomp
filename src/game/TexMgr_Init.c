@@ -39,4 +39,3 @@ void TexMgr_Init(void *self) {
     ip[0x8A] = 0;
     fp[0x8B] = lbl_806DA76C;
 }
-#pragma exceptions reset

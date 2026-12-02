@@ -17,4 +17,3 @@ void Object_JObjUpdate_870(ObjectJObjView *object, unsigned int flags) {
         HSD_JObjSetFlagsAll(object->jobj, flags);
     }
 }
-#pragma exceptions reset

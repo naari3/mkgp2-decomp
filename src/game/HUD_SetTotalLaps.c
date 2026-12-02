@@ -28,7 +28,6 @@ extern int s_clCDispInterface[2];   // lbl_806D0A30 (sdata, 0x8)
 extern void *__dynamic_cast(unsigned int slot, int zero1, void *cls, void *iface, int zero2);
 extern void LapDisp_SetTotalLaps(void *disp, int totalLaps);
 
-#pragma exceptions on
 void HUD_SetTotalLaps(RaceHudSlots *self, int totalLaps) {
     void *disp;
     if (self->lapDisp != 0) {
@@ -36,4 +35,3 @@ void HUD_SetTotalLaps(RaceHudSlots *self, int totalLaps) {
         LapDisp_SetTotalLaps(disp, totalLaps);
     }
 }
-#pragma exceptions reset

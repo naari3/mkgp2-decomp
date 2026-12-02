@@ -48,7 +48,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 99.93 | game/resultscene/resultscene_nm1 | `result_screen_update` | 620/620 | 9 | register-only |  |
 | 99.92 | game/CardData_InitDefaults | `CardData_InitDefaults` | 218/218 | 0 | order:epilogue (1) |  |
 | 99.89 | game/clFlowCourse | `clFlowCourse_Update` | 1588/1588 | 24 | register-only |  |
-| 99.88 | triforce/jvsio | `fn_802854B0` | 98/98 | 0 | order:load (1) | order:load: registers are identical too: only the schedule differs |
+| 99.88 | triforce/jvsio | `JvsReq_End` | 98/98 | 0 | order:load (1) | order:load: registers are identical too: only the schedule differs |
 | 99.87 | game/NameCheck_CardName | `NameCheck_ScanBannedWords` | 1834/1834 | 46 | register-only |  |
 | 99.85 | game/fn_80243074 | `fn_80243074` | 252/252 | 5 | order:load (1) |  |
 | 99.84 | game/NamCamFlow | `__ct__11clEzNamCam2Fii` | 277/277 | 0 | order:args (2) | order:args: before `bl fn_801F93EC` |
@@ -114,11 +114,11 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 96.99 | game/sprite/fn_801A0004 | `SpriteAnim_Draw` | 146/146 | 62 | register-only |  |
 | 96.96 | game/kartmove/KartMovement_CollisionUpdate | `KartMovement_CollisionUpdate` | 960/962 | 206 | load:target-reloads (2), load:ours-reloads (3), address:materialise (4), order:copyrun (1), order:store (4), order:load (1), operand-order (3), imm (8), stack:offset (59), length:other (4) | load:target-reloads: 2 reload(s); `lfs f2,64(r1)` was already loaded 4 insns earlier (2 stores, 0 calls in between; stack slot); stack float loaded twice: se... |
 | 96.60 | triforce/acsocket_nm5 | `acAccept` | 111/110 | 0 | address:materialise (1), order:store (1) | address:materialise: target has addix1 |
-| 96.55 | triforce/amnet_nm3 | `fn_8028CB64` | 71/71 | 8 | order:store (1) |  |
+| 96.55 | triforce/amnet_nm3 | `Net_WaitIrq` | 71/71 | 8 | order:store (1) |  |
 | 96.49 | game/CardSaveData_Parser | `Card_VerifyChecksum` | 141/141 | 39 | order:store (1) |  |
 | 96.49 | game/fn_801D4DC0 | `fn_801D4DC0` | 141/141 | 39 | order:store (1) |  |
 | 96.29 | game/anon_801D286C | `fn_801D286C` | 424/426 | 141 | loop:shape (1), select:bool (1), select:muldiv (1), address:materialise (1), imm (5), length:other (2) | loop:shape: target bnex1 lix2 / ours - |
-| 96.27 | triforce/acsocket_nm7 | `fn_80292D18` | 67/66 | 4 | copy:target-extra (1), order:expr (1) |  |
+| 96.27 | triforce/acsocket_nm7 | `AcSock_ReadRxChunk` | 67/66 | 4 | copy:target-extra (1), order:expr (1) |  |
 | 96.16 | game/SpecialFaceMesh_Raycast | `SpecialFace_RaycastSegment` | 285/284 | 104 | load:target-reloads (1), order:store (1), order:load (3), imm (1) | load:target-reloads: 1 reload(s); `lfs f9,32(r5)` was already loaded 19 insns earlier (0 stores, 0 calls in between; memory) |
 | 96.10 | game/ranking_display | `ranking_display` | 624/622 | 46 | select:bool (1), select:indexed (2), extend (3), load:target-reloads (1), copy:target-extra (1), address:materialise (1), select:other (1), length:other (6) | select:bool: ours computes the flag with arithmetic (neg), the other side branches |
 | 96.08 | game/HomingMarkerUpdate | `fn_80172948` | 730/730 | 84 | load:target-reloads (3), load:ours-reloads (1), order:store (5), imm (1), select:other (1), length:other (3) | load:target-reloads: target lfsx1 / ours - (no identical earlier load found: may be a different value) |
@@ -128,15 +128,15 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 95.49 | game/DNStartDino | `Spawn__6HinokoFv` | 149/146 | 20 | loop:shape (2), copy:ours-extra (1), order:blocks (1), order:loopstep (1) | loop:shape: target bx1 / ours - |
 | 95.44 | game/SetCourseParams | `SetCourseParams` | 248/248 | 17 | order:store (1) | order:store: target stores first, ours loads first |
 | 95.35 | game/FlowCardCheck_nm2 | `Select__17clFlowCCCharaItemFi` | 423/424 | 151 | loop:shape (1), address:pool (2), select:muldiv (1), address:materialise (1), order:expr (1), imm (1) | loop:shape: target bgex1 / ours bx1 bltx1 lix1 |
-| 95.23 | triforce/random_nm1 | `fn_802867B8` | 43/43 | 1 | order:store (1) |  |
+| 95.23 | triforce/random_nm1 | `AmRand_Range` | 43/43 | 1 | order:store (1) |  |
 | 94.68 | game/JvsInputPoll | `JvsInput_PollAndUpdate` | 173/173 | 40 | extend (2), load:ours-reloads (1), address:materialise (1), order:store (1), length:other (2) | extend: target - / ours not rlwinm |
 | 94.65 | game/anon_802253EC_nm1 | `__ct__19clCSSceneNextRaceBTFv` | 194/194 | 15 | address:pool (1), load:target-reloads (1), load:ours-reloads (1), select:other (1), length:other (2) | address:pool: target has 1 `lis` here, ours 0: ours reuses a base, the target builds the address again |
 | 94.41 | game/bitread/fn_8018B31C | `fn_8018B31C` | 1618/1618 | 671 | select:indexed (4), select:muldiv (2), order:const (1), order:load (1), order:expr (3), length:other (6) | select:indexed: ours uses lbzx |
 | 94.25 | game/SpecialFaceMesh_Raycast | `SpecialFaceMesh_Raycast` | 99/96 | 24 | load:target-reloads (1), order:load (1), imm (1), length:other (4) | load:target-reloads: target lfsx2 / ours - (no identical earlier load found: may be a different value) |
 | 93.97 | game/QuadFrame_FromCornerPtrs | `QuadFrame_FromCornerPtrs` | 274/271 | 86 | select:fused (1), load:target-reloads (2), load:ours-reloads (2), order:store (2), order:load (2), stack:offset (3), length:other (5) | select:fused: ours fuses, the target does not |
 | 93.82 | game/anon_80209FA4_nm3 | `fn_8020A788` | 17/16 | 1 | copy:target-extra (1) |  |
-| 93.42 | triforce/acsocket_nm6 | `fn_80292AD8` | 73/72 | 6 | copy:target-extra (1), order:blocks (1), order:expr (1) | order:blocks: the run contains branches |
-| 92.98 | triforce/random_nm1 | `fn_80286864` | 52/52 | 13 | select:muldiv (2), address:materialise (1) | select:muldiv: target - / ours mullw |
+| 93.42 | triforce/acsocket_nm6 | `AcSock_WriteTxChunk` | 73/72 | 6 | copy:target-extra (1), order:blocks (1), order:expr (1) | order:blocks: the run contains branches |
+| 92.98 | triforce/random_nm1 | `AmRand_Chance` | 52/52 | 13 | select:muldiv (2), address:materialise (1) | select:muldiv: target - / ours mullw |
 | 90.39 | game/fn_801D92D0 | `fn_801D92D0` | 368/368 | 16 | order:store (6), order:load (4) | order:store: target loads BEFORE the store (no alias assumed in the target) |
 | 90.10 | game/fn_801D8E28 | `fn_801D8E28` | 214/214 | 43 | order:store (4) | order:store: target loads BEFORE the store (no alias assumed in the target) |
 | 89.29 | game/PCBCommBroadcast | `PCBComm_BuildBroadcastSlot` | 263/264 | 38 | address:sda (1), extend (8), load:target-reloads (1), load:ours-reloads (1), address:materialise (1), order:load (1), reloc:symbol (1), imm (2), length:other (6) | address:sda: target none / ours R_PPC_EMB_SDA21 |

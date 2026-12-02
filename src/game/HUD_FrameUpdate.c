@@ -28,7 +28,6 @@ void *clStartNum_Create(int kind, int layer, int id);
 void *clRaceCountNum_Create(int kind, int layer, int id);
 }
 
-#pragma exceptions on
 extern "C" void HUD_FrameUpdate(HudManager *self)
 {
     FlowSceneList *list;
@@ -70,4 +69,3 @@ extern "C" void HUD_FrameUpdate(HudManager *self)
 
     self->list.p->Update();
 }
-#pragma exceptions reset

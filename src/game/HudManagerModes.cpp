@@ -7,9 +7,9 @@
 
 #include "game/HudManager.h"
 
-struct OverlayA {
+struct clCSResultChallenge {
     char body[0xA0];
-    OverlayA(int layer, int a, int b, int id);
+    clCSResultChallenge(int layer, int a, int b, int id);
 };
 
 struct clCSResultTA {
@@ -47,7 +47,7 @@ extern "C" bool HudManager_ResultOverlayDone(const HudManager *self) {
 extern "C" void HudManager_ShowChallengeResult(HudManager *self, int a, int unused, int b) {
     if (!FlowSceneList_Contains(self->list.p, 0x10)) {
         FlowSceneList *list = self->list.p;
-        TaskList_Add(list, new OverlayA(5, a, b, 0x10), 0);
+        TaskList_Add(list, new clCSResultChallenge(5, a, b, 0x10), 0);
         self->style = 2;
         self->HideAll();
     }

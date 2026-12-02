@@ -385,7 +385,6 @@ extern int g_reverseRoundFlag;
 JObj *ResolveJointByName(JObj *, const char *);
 }
 
-#pragma exceptions on
 
 ZoneVisibility::~ZoneVisibility() {
     if (zones) {
@@ -520,4 +519,3 @@ ZoneVisibility::ZoneVisibility(JObj *root) {
     }
 }
 
-#pragma exceptions reset

@@ -670,7 +670,7 @@ roughly in the order worth trying:
      reads (fn_801FCBCC/fn_801FCD9C; mark the const as fakematch if the
      global is written elsewhere).
    - Byte stores of a shifted word that put `clrlwi`/`extrwi` in a different
-     slot: write the mask, `PUT((v >> 8) & 0xFF)` (jvsio fn_80282CDC).
+     slot: write the mask, `PUT((v >> 8) & 0xFF)` (jvsio BaseReq_GetBoardInfo).
 
 9. Stack slot order (GC/2.6, ItemEffect_Projectile draft, 2026-11-08): local
    aggregates get frame slots in ASCENDING SIZE order, and declaration order

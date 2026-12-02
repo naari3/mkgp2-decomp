@@ -11,5 +11,5 @@ SpecialFaceMesh_Dtor base 5 best 5 ['opt_common_subs off']
 fn_801F2400 base 5 best 5 ['opt_common_subs off']
 fn_8020A788 base 6 best 6 ['opt_common_subs off']
 __dynamic_cast ERR cannot find definition of __dynamic_cast (['__dynamic_cast('])
-fn_8028A934 base 6 best 6 ['opt_common_subs off']
+AmJvs_DecCoinNoLock base 6 best 6 ['opt_common_subs off']
 ItemSelectState_Dtor base 0 best 0 ['opt_dead_assignments off'] MATCH

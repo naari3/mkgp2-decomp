@@ -10,7 +10,7 @@ u32 amjvs_nm7_bss_806D1E38;
 
 static const char lbl_803F2768[] = "namco ltd.;GC-AM BASE PCB;Ver1.00;JPN,TRIFORCE";
 
-s32 fn_8028BAD0(void) {
+s32 AmJvs_InitStep(void) {
     u8* res = Jvs_GetTxResultPtr();
     u8* count = Jvs_GetNodeCountPtr();
     JvsNode* nodes = Jvs_GetNodes();
@@ -25,16 +25,16 @@ s32 fn_8028BAD0(void) {
     OSWaitSemaphore(sem);
     switch (Mgr.state) {
     case 0:
-        fn_802856A4(fn_8028B3D0);
+        JvsCmd_Init(AmJvs_DispatchVendorReply);
         NEXT_STATE();
         break;
     case 1:
         InitTimer++;
         JvsTx_Begin();
-        fn_80282E04();
-        fn_80285638(0);
+        BaseReq_GetStatus();
+        JvsReq_Begin(0);
         JvsReq_Reset();
-        fn_802854B0();
+        JvsReq_End();
         JvsTx_Finish();
         JvsTx_Send();
         if (InitTimer >= 2) {
@@ -44,7 +44,7 @@ s32 fn_8028BAD0(void) {
     case 2:
         InitTimer++;
         JvsTx_Begin();
-        fn_80282E04();
+        BaseReq_GetStatus();
         JvsTx_Finish();
         JvsTx_Send();
         if (InitTimer >= 60) {
@@ -55,7 +55,7 @@ s32 fn_8028BAD0(void) {
         InitTimer++;
         if (!(res[0x17] & 1)) {
             JvsTx_Begin();
-            fn_80282E04();
+            BaseReq_GetStatus();
             JvsTx_Finish();
             JvsTx_Send();
             break;
@@ -69,9 +69,9 @@ s32 fn_8028BAD0(void) {
         }
         if (InitNode < 16 && (res[0x17] & 1) && *count == InitNode - 1) {
             JvsTx_Begin();
-            fn_80285638(0);
+            JvsReq_Begin(0);
             JvsReq_SetAddress(InitNode);
-            fn_802854B0();
+            JvsReq_End();
             JvsTx_Finish();
             JvsTx_Send();
             InitTimer = 0;
@@ -85,7 +85,7 @@ s32 fn_8028BAD0(void) {
     case 5:
         InitTimer++;
         JvsTx_Begin();
-        fn_80282E04();
+        BaseReq_GetStatus();
         JvsTx_Finish();
         JvsTx_Send();
         if (InitTimer >= 3) {
@@ -100,9 +100,9 @@ s32 fn_8028BAD0(void) {
         }
         if (InitNode <= *count && InitNode < 16) {
             JvsTx_Begin();
-            fn_80285638(InitNode);
+            JvsReq_Begin(InitNode);
             JvsReq_IoIdent();
-            fn_802854B0();
+            JvsReq_End();
             JvsTx_Finish();
             JvsTx_Send();
             InitTimer = 0;
@@ -115,12 +115,12 @@ s32 fn_8028BAD0(void) {
         break;
     case 7:
         JvsTx_Begin();
-        fn_80285638(InitNode);
+        JvsReq_Begin(InitNode);
         JvsReq_CmdRevision();
         JvsReq_JvsRevision();
         JvsReq_CommVersion();
         JvsReq_FeatureCheck();
-        fn_802854B0();
+        JvsReq_End();
         JvsTx_Finish();
         JvsTx_Send();
         InitTimer = 0;
@@ -128,9 +128,9 @@ s32 fn_8028BAD0(void) {
         break;
     case 8:
         JvsTx_Begin();
-        fn_80285638(InitNode);
+        JvsReq_Begin(InitNode);
         JvsReq_MainBoardId(lbl_803F2768);
-        fn_802854B0();
+        JvsReq_End();
         JvsTx_Finish();
         JvsTx_Send();
         InitTimer = 0;
@@ -171,13 +171,13 @@ s32 fn_8028BAD0(void) {
     case 10:
         InitTimer++;
         JvsTx_Begin();
-        fn_80282E04();
+        BaseReq_GetStatus();
         JvsTx_Finish();
         JvsTx_Send();
         if (InitTimer >= 2) {
             NEXT_STATE();
             OSSignalSemaphore(sem);
-            fn_8028B180(TRUE);
+            AmJvs_UpdateErrorStats(TRUE);
             OSWaitSemaphore(sem);
             Mgr.ready = TRUE;
         }

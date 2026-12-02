@@ -153,7 +153,7 @@ void TexMgr_SetTextureW(TextMgr *text, const void *data, ...);
 void TexMgr_SetScale(TextMgr *text, float sx, float sy);
 int GetCoinMilage(void *pd);
 const char *get_title_name_global(void *mgr);
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 extern const char lbl_806DB824[1];
 extern const char lbl_806DB82C[1];
 extern const char lbl_806DB850[4];

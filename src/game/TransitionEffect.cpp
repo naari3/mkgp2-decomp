@@ -265,18 +265,6 @@ static inline void ScreenFlashSetup(const Vec *camera)
     ScreenCamera(view3, camera, 9, 1.5707963705062866);
 }
 
-static inline void ScreenRouletteTableQuad(float ox, float oy)
-{
-    GXBegin(GX_QUADS, GX_VTXFMT0, 16);
-    TransitionTextureVertex *v = TransitionEffect_DrawCarRouletteOverlay_data_803FE230;
-    
-    for (int i = 0; i < 16; ++i) {
-        ScreenPosition((v[0].x - 3.2e+02f) + ox, (v[0].y - 2.4e+02f) + oy);
-        *(volatile unsigned int *)0xCC008000 = v[0].color;
-        ScreenPosition(0.0015625f * v[0].u, 0.0020833334f * v[0].v);
-        ++v;
-    }
-}
 
 
 
@@ -401,8 +389,6 @@ extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRoulette *self
     RestoreScreenChannel();
 }
 
-/* fakematch: with automatic inlining on, RenderPass would swallow this. */
-#pragma dont_inline on
 extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRoulette *self)
 {
     const Vec *camera = TransitionEffect_rodata_80311CA0;
@@ -426,10 +412,16 @@ extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRoulette *self
     GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
     GXSetNumChans(1);
     ScreenVertexFormat(true);
-    ScreenRouletteTableQuad(0.0f, 0.0f);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 16);
+    float ox = 0.0f, oy = 0.0f;
+    for (int i = 0; i < 16; ++i) {
+        TransitionTextureVertex *v = &TransitionEffect_DrawCarRouletteOverlay_data_803FE230[i];
+        ScreenPosition((v->x - 3.2e+02f) + ox, (v->y - 2.4e+02f) + oy);
+        *(volatile unsigned int *)0xCC008000 = v->color;
+        ScreenPosition(0.0015625f * v->u, 0.0020833334f * v->v);
+    }
     RestoreScreenChannel();
 }
-#pragma dont_inline reset
 
 extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass)
 {

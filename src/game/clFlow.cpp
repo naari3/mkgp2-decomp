@@ -17,23 +17,20 @@ C_REGION_BEGIN
 /* defined in C++ mode: a C++ TU lays .bss out in definition order, a C TU in first-use order */
 #include "game/types/size_t.h"
 C_REGION_END
-#pragma cplusplus on
 #include "game/types/Sprite.h"
 extern "C" {
 Sprite *g_flowTimerDigitSprites[3];
 Sprite *g_flowTimerRingSprites[4];
 short *g_flowTimerDigitParams[5];
 }
-#pragma cplusplus reset
 C_REGION_BEGIN
 
 
-#pragma cplusplus off
 /* .sdata: reset to -1 when the flow ends (clFlow::~clFlow). */
 int g_flowBannerState = -1;
 #include "game/types/CupCourseEntry.h"
 #include "game/types/CourseSelectEntry.h"
-CupCourseEntry GetCourseSelectEntry_data_8049A248[9][8] = {
+CupCourseEntry g_cupCourseEntries[9][8] = {
     { { 0, 0, 0 }, { 1, 0, 0 }, { 0, 0, 0 }, { 1, 0, 0 }, { 0, 0, 1 }, { 1, 0, 1 }, { 0, 0, 0 }, { 1, 0, 0 } },
     { { 0, 0, 0 }, { 1, 0, 0 }, { 0, 1, 0 }, { 1, 2, 0 }, { 0, 0, 1 }, { 1, 1, 1 }, { 0, 2, 0 }, { 1, 2, 0 } },
     { { 0, 0, 0 }, { 1, 0, 0 }, { 0, 0, 0 }, { 1, 0, 0 }, { 0, 0, 1 }, { 1, 0, 1 }, { 0, 0, 0 }, { 1, 0, 0 } },
@@ -45,7 +42,7 @@ CupCourseEntry GetCourseSelectEntry_data_8049A248[9][8] = {
     { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } },
 };
 
-CourseSelectEntry GetCourseSelectEntry_data_8049A5A8[16] = {
+CourseSelectEntry g_courseSelectEntries[16] = {
     { 7, 0, 0, 0x1B4F, 0x1B4F, 0x1729 },
     { 7, 1, 0, 0x1B4F, 0x1B4F, 0x1729 },
     { 1, 0, 0, 0x1B4F, 0x1B4F, 0x172A },
@@ -63,10 +60,8 @@ CourseSelectEntry GetCourseSelectEntry_data_8049A5A8[16] = {
     { 6, 0, 0, 0x1B4F, 0x1B4F, 0x1730 },
     { 6, 1, 0, 0x1B4F, 0x1B4F, 0x1730 }
 };
-#pragma cplusplus reset
 
 
-#pragma cplusplus on
 #include "game/types/clJobRunner.h"
 #define CLFLOWPROCESS_PURE
 #include "game/types/clFlowProcess.h"
@@ -82,25 +77,21 @@ public:
     unsigned char finished;
     MenuChildView *child;
 };
-#pragma cplusplus reset
 
 
-#pragma cplusplus on
 clFlowProcess::clFlowProcess() {}
 clFlowProcess::~clFlowProcess() {}
 extern "C" clFlow *clFlow_Create(void) {
     return new clFlow;
 }
-#pragma cplusplus reset
 
-#pragma exceptions off
 #pragma cplusplus off
 #include "game/types/CourseSelectEntry.h"
 
 #include "game/types/CupCourseEntry.h"
 
-extern CourseSelectEntry GetCourseSelectEntry_data_8049A5A8[];
-extern CupCourseEntry GetCourseSelectEntry_data_8049A248[][8];
+extern CourseSelectEntry g_courseSelectEntries[];
+extern CupCourseEntry g_cupCourseEntries[][8];
 extern int g_roundIndex;
 extern int g_cupId;
 
@@ -129,7 +120,7 @@ CupCourseEntry *CupCourse_GetRoundEntry(int round) {
     } else {
         cup = 0;
     }
-    return &GetCourseSelectEntry_data_8049A248[cup][round];
+    return &g_cupCourseEntries[cup][round];
 }
 
 CourseSelectEntry *GetCourseSelectEntry(int idx) {
@@ -139,18 +130,15 @@ CourseSelectEntry *GetCourseSelectEntry(int idx) {
     if (idx > 15) {
         idx = 15;
     }
-    return &GetCourseSelectEntry_data_8049A5A8[idx];
+    return &g_courseSelectEntries[idx];
 }
 
 
 #pragma cplusplus reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B9928.cpp (0x801b9928) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw on
 C_REGION_END
-#pragma cplusplus on
 void *operator new(size_t);
 void operator delete(void *) throw();
 struct SceneBase {
@@ -202,9 +190,9 @@ extern "C"{
 extern int g_cupId, g_localPcbRole, g_characterId, g_gameMode, g_roundIndex;
 extern int g_ccClass, g_kartVariant, g_humanPlayerCount;
 extern unsigned char g_rendererGateFlag, g_lakituStartAnimDone, g_namCamFlag;
-extern unsigned char lbl_806D0050, lbl_806D0051, lbl_806D1290;
-extern unsigned char lbl_806D1264[3];
-extern int lbl_806CF110;
+extern unsigned char lbl_806D0050, g_ezTopUseMenuSystem, lbl_806D1290;
+extern unsigned char g_roundItemChoices[3];
+extern int g_itemChoiceMode;
 extern volatile int lbl_806D12C0;
 extern int lbl_804E53B0[3];
 extern char __RTTI__16clEzTopInterface[8], lbl_806D0054[8];
@@ -257,7 +245,7 @@ struct Menuranking_displayScene : MenuChildView { char state[0x3c - 4]; Menurank
 extern "C"{
 extern "C" { extern Sprite *g_flowTimerDigitSprites[3]; extern Sprite *g_flowTimerRingSprites[4]; extern short *g_flowTimerDigitParams[5]; }
 extern void *__vt__6clFlow[];
-extern unsigned char lbl_806D17F0, lbl_806D17F1, lbl_806D17F2, g_flowActive, g_flowBgmStarted;
+extern unsigned char g_continueChosen, lbl_806D17F1, lbl_806D17F2, g_flowActive, g_flowBgmStarted;
 extern int g_flowBannerState, g_flowGuideMsgId, g_flowGuideState, g_flowCaptionTimer;
 extern Sprite *g_flowBgSprite, *g_flowBannerSprite, *g_flowGuideSprite, *g_flowCaptionSprite;
 extern unsigned char g_flowCaptionAlt, g_screenFadeIn, g_screenFadeOut;
@@ -341,7 +329,7 @@ g_flowHintSpriteA=new Sprite(0x74,1,lbl_806D9954,lbl_806D9958);
 g_flowHintSpriteB=new Sprite(0x4A,1,lbl_806D995C,lbl_806D991C);
 g_flowHintAlpha=lbl_806D9890; g_flowHintFade=0; g_flowHintVariant=9;
 ProcessSystemTick(0);
-if (lbl_806D17F0) {
+if (g_continueChosen) {
 if (lbl_806D17F1) {
 CourseEnsureInput();
 if (CountPeersWithRole(-1)==1) { SetLocalPcbRole(0); g_gameMode=0; SetTimerModeEnabled(0); }
@@ -357,23 +345,17 @@ else child=new MenuRoundScene;
 CourseEnsureInput(); child=new MenuFrameSelectionScene;
 }
 } else child=new MenuEntryScene;
-lbl_806D17F0=0; lbl_806D17F1=0; lbl_806D17F2=0;
+g_continueChosen=0; lbl_806D17F1=0; lbl_806D17F2=0;
 FlowCoinDisplay_Show(0);
 CourseSetFlag(PcbLink_GetInstance_p17());
 CourseSetFlag(PcbLink_GetInstance_p17()+0x12);
 }
-#pragma cplusplus reset
 C_REGION_BEGIN
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 C_REGION_END
 
 
 /* ==== game/fn_801B9740.cpp (0x801b9740) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
 C_REGION_END
-#pragma cplusplus on
 extern "C"{
 extern void *__vt__6clFlow[];
 extern unsigned char g_flowBgmStarted;
@@ -445,17 +427,11 @@ PcbLink_Destroy();
 SpriteHandle_ResetAll();
 clRom_PurgeAll();
 }
-#pragma cplusplus reset
 C_REGION_BEGIN
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/MenuScene_Dispatch.cpp (0x801b8ec0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 C_REGION_END
-#pragma cplusplus on
 #include "game/FlowScene.h"
 #include "game/SpritePairOwner.h"
 extern "C"{
@@ -699,17 +675,11 @@ if (g_screenFadeLevel == 0) g_screenFadeOut = 0;
 }
 return -2;
 }
-#pragma cplusplus reset
 C_REGION_BEGIN
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/fn_801B8BD8.cpp (0x801b8bd8) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 C_REGION_END
-#pragma cplusplus on
 #include "game/FlowScene.h"
 #include "game/SpritePairOwner.h"
 extern "C"{
@@ -767,17 +737,11 @@ SprSlot_Commit();
 }
 SpriteHandle_DrawAllLayersThunk1();
 }
-#pragma cplusplus reset
 C_REGION_BEGIN
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/SetupBgSprites.cpp (0x801b8a80) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 C_REGION_END
-#pragma cplusplus on
 extern "C"{
 extern int g_gameMode;
 extern int g_flowBannerState;
@@ -816,15 +780,10 @@ g_flowBannerSprite = 0;
 }
 return 1;
 }
-#pragma cplusplus reset
 C_REGION_BEGIN
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/FlowModeBanner_SetAnim.c (0x801b89c8) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 #pragma cplusplus off
 extern struct Sprite *g_flowBgSprite;
 extern struct Sprite *g_flowBannerSprite;
@@ -854,15 +813,10 @@ break;
 return 1;
 }
 #pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/FlowGuide_Open.cpp (0x801b8918) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 C_REGION_END
-#pragma cplusplus on
 extern "C"{
 extern Sprite *g_flowGuideSprite;
 extern int g_flowGuideMsgId;
@@ -891,15 +845,10 @@ SpriteObj_SetPos(g_flowGuideSprite, lbl_806D98F8, lbl_806D98FC);
 g_flowGuideState = 0;
 return 1;
 }
-#pragma cplusplus reset
 C_REGION_BEGIN
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/FlowGuide_SetText.c (0x801b8874) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 #pragma cplusplus off
 extern struct Sprite *g_flowGuideSprite;
 extern int g_flowGuideMsgId;
@@ -935,13 +884,9 @@ SpriteAnim_SetFlag(g_flowGuideSprite, 1);
 return 1;
 }
 #pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/FlowGuide_Close.c (0x801b87d8) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 #pragma cplusplus off
 extern struct Sprite *g_flowGuideSprite;
 extern int g_flowGuideMsgId;
@@ -977,13 +922,9 @@ g_flowGuideState = 2;
 return 1;
 }
 #pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/FlowGuide_IsActive.c (0x801b87b0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 #pragma cplusplus off
 extern struct Sprite *g_flowGuideSprite;
 extern int g_flowGuideState;
@@ -994,15 +935,10 @@ return 1;
 return g_flowGuideState != 0;
 }
 #pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/FlowCaption_Open.cpp (0x801b85dc) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 C_REGION_END
-#pragma cplusplus on
 extern "C"{
 extern Sprite *g_flowCaptionSprite;
 extern int g_flowCaptionTimer;
@@ -1052,15 +988,10 @@ g_flowCaptionSprite->SetPos(320.0f, 191.0f);
 g_flowCaptionState = 0;
 return 1;
 }
-#pragma cplusplus reset
 C_REGION_BEGIN
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/FlowCaption_Decide.c (0x801b8540) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 #pragma cplusplus off
 extern struct Sprite *g_flowCaptionSprite;
 extern int g_flowCaptionTimer;
@@ -1086,15 +1017,9 @@ fn_801A0550(g_flowCaptionSprite);
 }
 return 1;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/FlowCaption_SetValue.c (0x801b84b4) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 extern struct Sprite *g_flowCaptionSprite;
 extern signed char g_flowCaptionState;
 extern unsigned char g_flowCaptionAlt;
@@ -1116,15 +1041,9 @@ fn_801A0550(g_flowCaptionSprite);
 SpriteAnim_SetFlag(g_flowCaptionSprite, 1);
 return 1;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/FlowCaption_Exit.c (0x801b8434) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 extern struct Sprite *g_flowCaptionSprite;
 extern signed char g_flowCaptionState;
 extern unsigned char g_flowCaptionAlt;
@@ -1148,15 +1067,9 @@ Sprite_SetupAnim(sprite, 0x37, 1, 0);
 g_flowCaptionState = 4;
 return 1;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/FlowCaption_Close.c (0x801b8398) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 extern struct Sprite *g_flowCaptionSprite;
 extern signed char g_flowCaptionState;
 extern unsigned char g_flowCaptionAlt;
@@ -1179,22 +1092,15 @@ Sprite_SetupAnim(sprite, 0x13, 1, 0);
 g_flowCaptionState = 4;
 return 1;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/InitBGM.c (0x801b833c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 extern unsigned char g_flowBgmStarted;
 extern void clStream_StopAll(void);
 extern void ClSound_PlayBgmStream(int stream, int flag);
 extern unsigned char fn_801932F8(void);
 extern void clStream_setVolume(int stream, unsigned char vol);
 
-#pragma exceptions on
 
 int InitBGM(void) {
 if (g_flowBgmStarted != 0) {
@@ -1207,23 +1113,15 @@ g_flowBgmStarted = 1;
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/FlowTimer_Set.c (0x801b8154) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 extern const float lbl_806D9890, lbl_806D98B0, lbl_806D98B4, lbl_806D98B8, lbl_806D98BC, lbl_806D98C0, lbl_806D98C4, lbl_806D98C8, lbl_806D98CC, lbl_806D98D0, lbl_806D98D4, lbl_806D98D8, lbl_806D98DC, lbl_806D98E0, lbl_806D98E4;
 extern const float lbl_806D9898;
 extern signed char g_flowTimerBeepsLeft, g_flowTimerDigitStyle, g_flowTimerRingStyle, g_flowTimerSecond;
 extern float g_flowTimerShown, g_flowTimerValue;
 extern void SoundMgr_Play(int);
 
-#pragma exceptions on
 
 int FlowTimer_Set(float value) {
 unsigned char crossed;
@@ -1266,16 +1164,9 @@ g_flowTimerValue = value;
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/FlowTimer_UpdateDigits.c (0x801b7ef8) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct CountdownSprites {
 void *digits[3];
 void *transitions[4];
@@ -1288,7 +1179,6 @@ extern float g_flowTimerShown, g_flowTimerValue;
 extern double modf(double, double *);
 extern void Sprite_SetAnimTime(void *, float);
 
-#pragma exceptions on
 
 int FlowTimer_UpdateDigits(void) {
 double integral;
@@ -1327,15 +1217,11 @@ g_flowTimerShown = g_flowTimerValue;
 return 1;
 }
 
-#pragma exceptions reset
 #pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 C_REGION_END
 
-#pragma use_lmw_stmw on
 #include "game/SpritePairOwner.h"
 
 extern "C" {
@@ -1401,7 +1287,6 @@ extern "C" void FlowCoinDisplay_Show(int player) {
         g_flowCoinSprite = 0;
     }
 }
-#pragma use_lmw_stmw reset
 
 #pragma cplusplus off
 extern void SoundMgr_Play(int);
@@ -1410,47 +1295,35 @@ void PlaySelectChangeSE(void) {
     SoundMgr_Play(5);
 }
 
-#pragma cplusplus reset
 
-#pragma cplusplus off
 extern void SoundMgr_Play(int);
 
-#pragma exceptions on
 void PlayCursorMoveSE(void) {
     SoundMgr_Play(6);
 }
-#pragma exceptions reset
 
-#pragma cplusplus reset
 
-#pragma cplusplus off
 extern void SoundMgr_Play(int);
 
 void PlayDecideSE(void) {
     SoundMgr_Play(8);
 }
 
-#pragma cplusplus reset
 
-#pragma cplusplus off
 extern void SoundMgr_Play(int);
 
 void PlayKeyPressSE(void) {
     SoundMgr_Play(9);
 }
 
-#pragma cplusplus reset
 
-#pragma cplusplus off
 extern void SoundMgr_Play(int);
 
 void PlayNameDecideSE(void) {
     SoundMgr_Play(8);
 }
 
-#pragma cplusplus reset
 
-#pragma cplusplus off
 /* Plays the course-name voice for a course index. */
 void SoundMgr_Play(int id);
 int isJapanese(void);
@@ -1507,10 +1380,7 @@ void PlayCourseNameVoice(unsigned int course) {
     SoundMgr_Play(id);
 }
 
-#pragma cplusplus reset
 
-#pragma exceptions off
-#pragma cplusplus off
 extern unsigned char g_screenFadeIn;
 extern unsigned char g_screenFadeOut;
 extern float g_screenFadeY;
@@ -1538,5 +1408,3 @@ void EndScreenFade(unsigned char reset) {
 }
 
 
-#pragma cplusplus reset
-#pragma exceptions reset

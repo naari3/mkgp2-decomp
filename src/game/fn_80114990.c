@@ -104,7 +104,6 @@ static inline void ScaleJointsByAnim(ItemObject *self, void *a, void *b)
                                    AnimState_GetTotalScaleY(b), AnimState_GetTotalScaleZ(b));
 }
 
-#pragma exceptions on
 void fn_80114990(ItemObject *self, LauncherItemWork *sub)
 {
     float joint[4][4];
@@ -261,4 +260,3 @@ void fn_80114990(ItemObject *self, LauncherItemWork *sub)
         sub->fire = 0;
     }
 }
-#pragma exceptions reset

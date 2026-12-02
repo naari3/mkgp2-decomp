@@ -73,8 +73,8 @@ struct ChallengeGoalCamera { unsigned char opaque[8]; ChallengeGoalCamera(); ~Ch
 struct HUD { unsigned char opaque[0x80]; HUD(int); ~HUD(); };
 
 extern "C" {
-extern VObj *lbl_806D10AC;
-extern VObj *lbl_806D10D0;
+extern VObj *g_drawManager;
+extern VObj *g_itemBoxManager;
 extern VObj *lbl_806D109C;
 extern const unsigned int lbl_806DC1B0;
 extern const unsigned int lbl_806DC190;
@@ -351,15 +351,15 @@ clCGameYI::~clCGameYI() {
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
     RankingTable_Init(GetRaceContextPtr());
-    delete lbl_806D10D0;
-    lbl_806D10D0 = 0;
+    delete g_itemBoxManager;
+    g_itemBoxManager = 0;
     SceneDrawList_Reset();
     delete lbl_806D109C;
     lbl_806D109C = 0;
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
-    delete lbl_806D10AC;
-    lbl_806D10AC = 0;
+    delete g_drawManager;
+    g_drawManager = 0;
 }
 
 static inline void *getTransition() {
@@ -491,8 +491,8 @@ int clCGameYI::Update() {
 void clCGameYI::Draw() {
     if (active) {
         if (scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(PresentOrNull(lbl_806D10AC));
-            clDrawMan_SetMaxClipZ(PresentOrNull(lbl_806D10AC), 2000.0f);
+            clDrawMan_Buckets_Reset(PresentOrNull(g_drawManager));
+            clDrawMan_SetMaxClipZ(PresentOrNull(g_drawManager), 2000.0f);
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(scene);
             SceneFog_Apply();
@@ -500,12 +500,12 @@ void clCGameYI::Draw() {
             Object_RenderJObjIfWithinRange(lakitu);
             CourseEnvironment_RenderObjects_Timed(env);
             CoinRows_DrawTimed();
-            clItemBoxManager_Draw(PresentOrNull(lbl_806D10D0));
+            clItemBoxManager_Draw(PresentOrNull(g_itemBoxManager));
             Subsystem36c_DispatchPass2_Timed(env);
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
-            clDrawMan_EndFrame_NoOp(PresentOrNull(lbl_806D10AC));
-            clDrawMan_Buckets_Dispatch(PresentOrNull(lbl_806D10AC));
+            clDrawMan_EndFrame_NoOp(PresentOrNull(g_drawManager));
+            clDrawMan_Buckets_Dispatch(PresentOrNull(g_drawManager));
             Subsystem36c_DispatchPass4_Timed(env);
             TransitionEffect_RenderPass(PresentOrNull(lbl_806D109C), 2);
             TransitionEffect_RenderPass(PresentOrNull(lbl_806D109C), 4);

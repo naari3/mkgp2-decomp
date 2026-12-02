@@ -2,7 +2,7 @@
 
 const char lbl_806DC940[] = " \t\n.";
 
-s32 fn_802928DC(void) {
+s32 AcSock_CloseAll(void) {
     s32 i;
     s32 n = 0;
 
@@ -14,7 +14,7 @@ s32 fn_802928DC(void) {
     return n;
 }
 
-u32 fn_80292934(const char* str) {
+u32 AcSock_InetAddr(const char* str) {
     u8 ip[4];
     char buf[0x20];
     char* tok;
@@ -34,7 +34,7 @@ u32 fn_80292934(const char* str) {
     return *(u32*)ip;
 }
 
-s32 fn_802929BC(u8* src, u32 off, s32 len) {
+s32 AcSock_WriteTxBuf(u8* src, u32 off, s32 len) {
     s32 tx;
     s32 rx;
     s32 total = 0;
@@ -51,7 +51,7 @@ s32 fn_802929BC(u8* src, u32 off, s32 len) {
         } else if (((u32)src & 0x1F || off & 0x1F) && ((off + len + 1) & ~1) - (off & ~1) > 0x4000) {
             n = 0x4000 - (off & 1);
         }
-        r = fn_80292AD8(src, off, n, tx, rx);
+        r = AcSock_WriteTxChunk(src, off, n, tx, rx);
         if (r == -1) {
             break;
         }

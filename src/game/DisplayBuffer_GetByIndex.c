@@ -17,4 +17,3 @@ int *DisplayBuffer_GetByIndex(int idx) {
     }
     return &DisplayBuffersReset_bss_806795B8[idx * 3];
 }
-#pragma exceptions reset

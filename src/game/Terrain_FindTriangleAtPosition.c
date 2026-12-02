@@ -51,7 +51,6 @@ static inline int Terrain_OutsideEdges(TerrainTri *tri, float x, float z)
     return outside;
 }
 
-#pragma exceptions on
 unsigned char Terrain_FindTriangleAtPosition(TerrainStepper *stepper, float x, float y, float z)
 {
     int col = (x + g_collisionData->offsetX) / g_collisionData->cellWidth;
@@ -94,4 +93,3 @@ unsigned char Terrain_FindTriangleAtPosition(TerrainStepper *stepper, float x, f
     stepper->samples[stepper->index].triangle = 0;
     return 0;
 }
-#pragma exceptions reset

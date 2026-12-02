@@ -66,7 +66,7 @@ extern void Sprite_InitWithAnim();
 extern void __construct_array();
 extern int g_cupId;
 extern int g_longRoundFlag;
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 extern const float lbl_806D7B10;
 extern const float lbl_806D7B14;
 extern const float lbl_806D7B18;
@@ -125,7 +125,7 @@ struct Sprite {
 extern "C" {
 extern const float lbl_806D7B40;
 extern const float lbl_806D7B44;
-extern const short RankPanel_80144430_rodata_80361D80[];
+extern const short g_taRankingColumnNodes[];
 void SpriteAnim_Sample(Sprite *s, int id, struct SpriteNodeInfo *out);
 int isJapanese(void);
 }
@@ -153,7 +153,7 @@ struct clCSPartsTARanking : clCSPartsInerface {
     void LoadColumns(Sprite *s) {
         for (int i = 0; i < 0x26; i++) {
             SpriteNodeInfo info;
-            SpriteAnim_Sample(s, RankPanel_80144430_rodata_80361D80[i], &info);
+            SpriteAnim_Sample(s, g_taRankingColumnNodes[i], &info);
             xs[i] = info.x;
         }
     }
@@ -165,7 +165,7 @@ extern const short RankPanel_80144430_rodata_80361D60[8][2] = {
     {0x1AB6, 0x1AB7}, {0x1ABA, 0x1ABB}, {0x1AC4, 0x1AC5}, {0x1AC6, 0x1AC7},
     {0x1AC8, 0x1AC9}, {0x1ACA, 0x1ACB}, {0x1AB4, 0x1AB5}, {0x1AB8, 0x1AB9},
 };
-extern const short RankPanel_80144430_rodata_80361D80[0x26] = {
+extern const short g_taRankingColumnNodes[0x26] = {
     0x1CDE, 0x1D23, 0x2467, 0x2469, 0x246B, 0x246D, 0x246F,
     0x1F4D, 0x1F4F, 0x1F51, 0x1F53, 0x1F55, 0x1F57, 0x1F59, 0x1F5B, 0x1F5D, 0x1F5F, 0x1F61,
     0x1F4D, 0x1F4F, 0x1F51, 0x1F53, 0x1F55, 0x1F57, 0x1F59, 0x1F5B, 0x1F5D, 0x1F5F, 0x1F61,
@@ -314,7 +314,7 @@ extern "C" void clCSPartsTARanking_Show(RankPanel *self)
     self->visible = 1;
     title = (const char *)lbl_806D7B0C;
     PanelItem *item = 0;
-    mgr = SINGLETON_INSTANCE(lbl_806D10A0);
+    mgr = SINGLETON_INSTANCE(g_rankLog);
     rank = TaRecord_GetLastInsertedRank();
     y = lbl_806D7B10;
     for (row = 0; row < 10; row++) {

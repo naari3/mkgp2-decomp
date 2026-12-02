@@ -3,7 +3,6 @@ C_REGION_BEGIN
 /* Observed list-owner layout only; no virtual base or exception specification. */
 C_REGION_END
 #pragma cplusplus on
-#pragma exceptions on
 
 struct clRom {
     unsigned char unknown00[8];
@@ -35,4 +34,3 @@ clRom::~clRom() {
     else next->previous = previous;
 }
 
-#pragma cplusplus off

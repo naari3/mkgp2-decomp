@@ -8,7 +8,6 @@
 #include "game/types/Quat.h"
 #include "game/types/TerrainSegment.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 const Quat JObj_SetRotationQuat_rodata_802E9780[1] = {

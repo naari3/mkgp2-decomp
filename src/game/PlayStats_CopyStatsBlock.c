@@ -31,7 +31,7 @@ typedef struct BackupStatsShadow {
     PlayStatsBlock stats;
 } BackupStatsShadow;
 
-extern BackupStatsShadow lbl_80598A60;
+extern BackupStatsShadow g_backupData;
 extern PlayStatsBlock PlayStats_bss_805AC2E0;
 
 void Backup_PublishShadowCopy_Inline(void);

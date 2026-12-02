@@ -31,8 +31,8 @@ extern const float lbl_806DA900;
 extern const float lbl_806DA904;
 extern const float lbl_806DA908;
 extern const float lbl_806DA90C;
-extern FlowSceneList *lbl_806D19E0;
-extern int lbl_806D19E4;
+extern FlowSceneList *g_labelTasks;
+extern int g_labelLayer;
 extern int g_ccClass;
 void ReleaseResource(int id);
 }
@@ -166,22 +166,22 @@ clMnLabel::clMnLabel(int cur_, int layer_, int id)
 }
 
 extern "C" void clMnLabelManager_Draw(void) {
-    if (lbl_806D19E0) {
-        lbl_806D19E0->Draw();
+    if (g_labelTasks) {
+        g_labelTasks->Draw();
     }
 }
 
 extern "C" void clMnLabelManager_Update(void) {
-    if (lbl_806D19E0) {
-        lbl_806D19E0->Update();
+    if (g_labelTasks) {
+        g_labelTasks->Update();
     }
 }
 
 extern "C" int clMnLabel_Select(int sel) {
-    if (lbl_806D19E0 == 0) {
+    if (g_labelTasks == 0) {
         return 0;
     }
-    FlowTask *t = MnTaskManager_Find(lbl_806D19E0, 0);
+    FlowTask *t = MnTaskManager_Find(g_labelTasks, 0);
     if (t) {
         clMnLabel *c = CastMnLabel(t);
         int next = 0;
@@ -202,10 +202,10 @@ extern "C" int clMnLabel_Select(int sel) {
 }
 
 extern "C" int clMnLabel_Add(int cur) {
-    if (lbl_806D19E0 == 0) {
+    if (g_labelTasks == 0) {
         return 0;
     }
-    int layer = lbl_806D19E4;
-    MnTaskManager_Add(lbl_806D19E0, (FlowTask *)new clMnLabel(cur, layer, 0), 2);
+    int layer = g_labelLayer;
+    MnTaskManager_Add(g_labelTasks, (FlowTask *)new clMnLabel(cur, layer, 0), 2);
     return 1;
 }

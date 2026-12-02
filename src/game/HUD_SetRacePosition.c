@@ -22,7 +22,6 @@ extern char HUD_SetRacePosition_data_806D0A50[8];
 extern void *__dynamic_cast(unsigned int slot, int a2, void *vtable1, void *vtable2, int a5);
 extern void RnkDisp_SetPosition(void *disp, int newPosition);
 
-#pragma exceptions on
 void HUD_SetRacePosition(RaceHudSlots *hud, int newPosition) {
     void *disp;
     if (hud->rankDisp != 0) {
@@ -31,4 +30,3 @@ void HUD_SetRacePosition(RaceHudSlots *hud, int newPosition) {
         RnkDisp_SetPosition(disp, newPosition);
     }
 }
-#pragma exceptions reset

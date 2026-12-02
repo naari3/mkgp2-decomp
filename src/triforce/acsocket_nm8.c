@@ -34,6 +34,6 @@ static inline s32 InitSockets(u32* cfg) {
  * the `li 1` / `li 63` constants while the loop body is <= 25 instructions,
  * i.e. before the unroll. */
 #pragma opt_unroll_instr_count 16
-s32 fn_80293070(u32* cfg) {
+s32 AcSock_Init(u32* cfg) {
     return InitSockets(cfg);
 }

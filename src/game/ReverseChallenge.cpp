@@ -36,8 +36,8 @@ extern void fn_80254134(void *, int);
 extern unsigned int g_raceCamera;
 extern unsigned int g_weatherSystem;
 extern unsigned int lbl_806D109C;
-extern unsigned int lbl_806D10AC;
-extern unsigned int lbl_806D10D0;
+extern unsigned int g_drawManager;
+extern unsigned int g_itemBoxManager;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -674,7 +674,7 @@ void clCGameWC::Draw()
 {
     if (x40) {
         if (((RevScene *)scene)->IsRenderReady() == 1) {
-            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(*(void **)&lbl_806D10AC));
+            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(*(void **)&g_drawManager));
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(((RevScene *)scene));
             SceneFog_Apply();
@@ -686,8 +686,8 @@ void clCGameWC::Draw()
             BananaField_Render(banana);
             HudManager_DrawMasked(hud, lbl_806DC190);
             DrawEffect_TickAndCull();
-            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(*(void **)&lbl_806D10AC));
-            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(*(void **)&lbl_806D10AC));
+            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(*(void **)&g_drawManager));
+            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(*(void **)&g_drawManager));
             Subsystem36c_DispatchPass4_Timed(environment);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&lbl_806D109C), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&lbl_806D109C), 4);
@@ -725,13 +725,13 @@ clCGameWC::~clCGameWC()
         VfxSlotMgr_Shutdown();
         ClRomTable_PurgeAll();
         RankingTable_Init(GetRaceContextPtr());
-        delete (RCVirtual *)lbl_806D10D0;
-        lbl_806D10D0 = 0;
+        delete (RCVirtual *)g_itemBoxManager;
+        g_itemBoxManager = 0;
         SceneDrawList_Reset();
         delete (RCVirtual *)lbl_806D109C;
         lbl_806D109C = 0;
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
-        delete (RCVirtual *)lbl_806D10AC;
-        lbl_806D10AC = 0;
+        delete (RCVirtual *)g_drawManager;
+        g_drawManager = 0;
 }

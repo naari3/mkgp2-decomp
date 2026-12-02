@@ -19,7 +19,6 @@ extern char __RTTI__10clGameMain[];
 extern char data_8040E780_data_806CF188[];
 extern char __RTTI__12clGameSingle[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 /* The built-in light GetCourseDataPtr() returns and HSD_LObjLoadDesc() reads:

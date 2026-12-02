@@ -171,5 +171,3 @@ void fn_8018B31C(const unsigned short *name, int item, int ccClass,
     }
 }
 
-#pragma use_lmw_stmw reset
-#pragma exceptions reset

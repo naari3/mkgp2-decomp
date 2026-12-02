@@ -14,7 +14,6 @@ typedef struct SoundVolumePan_Update_rodata_802EDD30_Pool {
     int i_024;
 } SoundVolumePan_Update_rodata_802EDD30_Pool;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 /* decl: Vec3 */

@@ -8,12 +8,12 @@ static inline unsigned char IsBusy(PickupState *self, void *car) {
     return 0;
 }
 static inline void ClearLights(void) {
-    if (lbl_80598A60.itemButton2000 == 1) StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
-    if (lbl_80598A60.itemButton400 == 1) StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
+    if (g_backupData.itemButton2000 == 1) StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
+    if (g_backupData.itemButton400 == 1) StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
 }
 static inline void SetLights(void) {
-    if (lbl_80598A60.itemButton2000 == 1) StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
-    if (lbl_80598A60.itemButton400 == 1) StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
+    if (g_backupData.itemButton2000 == 1) StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
+    if (g_backupData.itemButton400 == 1) StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
 }
 static inline void GiveItem(PickupState *self, void *car, int item) {
     if (IsBusy(self, car) == 1) return;
@@ -60,7 +60,7 @@ void ItemBox_ProcessPickup(PickupState *self, void *car, int unused, void *input
     if (self->timer > 0) {
         if (g_gameMode != 2 || g_isCommHost != 0) {
             if (self->timer > 1 && self->spinning && Input_IsItemButtonPressed(input)) {
-                self->lastSlot = (self->timer / 3) % (lbl_806CF110 == 1 ? 3 : 5);
+                self->lastSlot = (self->timer / 3) % (g_itemChoiceMode == 1 ? 3 : 5);
                 self->result = self->lastSlot;
                 self->timer = 1;
                 self->spinning = 0;
@@ -118,7 +118,7 @@ void ItemBox_ProcessPickup(PickupState *self, void *car, int unused, void *input
             }
             self->spinning = 0;
         } else {
-            int slot = (self->timer / 3) % (lbl_806CF110 == 1 ? 3 : 5);
+            int slot = (self->timer / 3) % (g_itemChoiceMode == 1 ? 3 : 5);
             if (self->hud) {
                 int item = self->slots[slot].itemId;
                 switch (item) {

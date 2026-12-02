@@ -227,4 +227,3 @@ void OnchiSpeaker_State1_Held(Item *item, State *state)
         break;
     }
 }
-#pragma exceptions reset

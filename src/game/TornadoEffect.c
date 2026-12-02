@@ -122,5 +122,3 @@ struct TornadoEffect {
 #pragma cplusplus on
 #pragma exceptions off
 inline TEVec3::~TEVec3() {}
-#pragma exceptions reset
-#pragma cplusplus off

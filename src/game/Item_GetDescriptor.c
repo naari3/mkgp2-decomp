@@ -29,7 +29,6 @@ struct ItemDescriptor {
 
 extern struct ItemDescriptor lbl_803DC530[];
 
-#pragma exceptions on
 
 unsigned int Item_GetDescriptorFieldC(unsigned int itemDestId) {
     unsigned int descriptorIndex;
@@ -59,4 +58,3 @@ unsigned int Item_GetDescriptorField8(unsigned int itemDestId) {
     return lbl_803DC530[descriptorIndex].tier;
 }
 
-#pragma exceptions reset

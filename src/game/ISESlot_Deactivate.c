@@ -2,7 +2,6 @@
 #include "game/ItemObjectAccess.h"
 #include "game/types/ISESlot.h"
 
-#pragma exceptions on
 int ISESlot_Deactivate(ISESlot *slot) {
     if (slot->active == 0) {
         return 0;
@@ -14,4 +13,3 @@ int ISESlot_Deactivate(ISESlot *slot) {
     slot->active = 0;
     return 1;
 }
-#pragma exceptions reset

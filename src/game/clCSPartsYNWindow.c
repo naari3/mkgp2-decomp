@@ -144,7 +144,7 @@ public:
     virtual void Start();
     void SetKind(int v) { if (v >= 0 && v < 8) kind = v; }
 };
-class LapHudGauge : public HudGauge { public: int f18; LapHudGauge(); };
+class clCSPartsWindowArrow : public HudGauge { public: int f18; clCSPartsWindowArrow(); };
 class clCSPartsYNWindow : public clCSPartsInerface {
 public:
     int mode;
@@ -154,7 +154,7 @@ public:
     int timer;
     Countdown *cd;
     LapHudText *text;
-    LapHudGauge *gauge;
+    clCSPartsWindowArrow *gauge;
     clCSPartsYNWindow(int n);
     virtual ~clCSPartsYNWindow();
     virtual void Update();
@@ -594,7 +594,7 @@ clCSPartsYNWindow::clCSPartsYNWindow(int n) {
     timer = 1200;
     cd = 0;
     text = new LapHudText(0);
-    gauge = new LapHudGauge;
+    gauge = new clCSPartsWindowArrow;
     gauge->SetKind(obj);
     for (i = 0; i < 2; i++) {
         slots[i].ox = 0.0f;

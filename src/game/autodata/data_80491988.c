@@ -91,7 +91,6 @@ typedef struct TexWrap {
     unsigned char pad6[10];
 } TexWrap;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 float g_sinLut[4096] = {

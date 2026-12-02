@@ -1,6 +1,6 @@
 #include <triforce/amnet_priv.h>
 
-u8 fn_8028EF74(u8 id) {
+u8 Net_AddDevice(u8 id) {
     switch (id) {
     default:
     case 0x21:
@@ -14,7 +14,7 @@ u8 fn_8028EF74(u8 id) {
     }
 }
 
-u8 fn_8028F008(void) {
+u8 Net_DetectMediaBoard(void) {
     DVDCommandBlock block;
     const u8* p;
     u32 v;
@@ -35,12 +35,12 @@ u8 fn_8028F008(void) {
     return 0;
 }
 
-s32 fn_8028F0E8(void) {
+s32 Net_Shutdown(void) {
     u16 v;
 
-    fn_80287B44(0, 2, &v);
+    AmExi_ReadIrqMask(0, 2, &v);
     v |= 0x37F;
-    fn_802879FC(0, 2, v);
+    AmExi_WriteIrqMask(0, 2, v);
     if (!AmSys_ExiRelease(0)) {
         return 1;
     }
@@ -48,7 +48,7 @@ s32 fn_8028F0E8(void) {
     return 0;
 }
 
-s32 fn_8028F160(u32 param) {
+s32 Net_Init(u32 param) {
     u16 v;
 
     memset(&amnet_nm3_bss_80699140, 0, sizeof(NetState));
@@ -63,16 +63,16 @@ s32 fn_8028F160(u32 param) {
     if (amnet_nm3_data_804F5800[4] != NULL) {
         amnet_nm3_data_804F5800[4]();
     }
-    AmExi_SetExiCallback(2, (EXICallback)fn_8028CC80);
-    fn_80287B44(0, 2, &v);
+    AmExi_SetExiCallback(2, (EXICallback)Net_OnExiIrq);
+    AmExi_ReadIrqMask(0, 2, &v);
     v &= ~0x7E;
-    fn_802879FC(0, 2, v);
+    AmExi_WriteIrqMask(0, 2, v);
     return 0;
 }
 
 void fn_8028F25C(void) {
-    fn_80287CCC(0, 2, 0x201);
-    fn_802878B4(0, 2, 0x14);
+    AmExi_WriteControl(0, 2, 0x201);
+    AmExi_AckIrq(0, 2, 0x14);
 }
 
 void fn_8028F298(void) {
@@ -85,7 +85,7 @@ void fn_8028F298(void) {
 }
 
 void fn_8028F31C(void) {
-    fn_802878B4(0, 2, 0x10);
+    AmExi_AckIrq(0, 2, 0x10);
 }
 
 void fn_8028F348(void) {
@@ -93,13 +93,13 @@ void fn_8028F348(void) {
 }
 
 void fn_8028F3D8(void) {
-    fn_802878B4(0, 2, 4);
+    AmExi_AckIrq(0, 2, 4);
 }
 
 void fn_8028F404(void) {
-    fn_80287CCC(0, 2, 0);
+    AmExi_WriteControl(0, 2, 0);
 }
 
 void fn_8028F430(void) {
-    fn_80287CCC(0, 2, 0x201);
+    AmExi_WriteControl(0, 2, 0x201);
 }

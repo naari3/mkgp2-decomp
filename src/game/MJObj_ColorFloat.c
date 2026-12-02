@@ -23,5 +23,3 @@ void MJObj_SetColorRGBA_Float(MJObj *self, float r, float g, float b, float a)
         MJObj_SetColorRGBA(self, ir, ig, ib, ia);
     }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset

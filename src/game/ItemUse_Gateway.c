@@ -25,7 +25,7 @@ typedef struct KartItemUser {
     void *slot;
 } KartItemUser;
 
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 extern unsigned char Field4NotMinusOne(void *);
 extern unsigned char ItemStateGuard_IsActive(void *);
 extern unsigned char KartMovement_CanReceiveItem(void *, int);
@@ -46,7 +46,7 @@ static inline unsigned char has_flag(ItemFlags *flags, unsigned long long mask) 
 }
 
 static inline void *rank_log(void) {
-    void *log = lbl_806D10A0;
+    void *log = g_rankLog;
 
     if (log == 0) {
         return 0;

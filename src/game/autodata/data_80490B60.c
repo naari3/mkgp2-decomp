@@ -28,7 +28,6 @@ extern char __RTTI__17clCSPartsPlayDemo[];
 /* layout as declared in src/game/Scene_80164614.cpp */
 #include "game/types/RaceLimits163.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 RaceLimits163 DEMO[48] = {

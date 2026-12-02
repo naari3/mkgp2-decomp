@@ -14,7 +14,7 @@ typedef struct VfxSlot {
     Vec fixedPos;               /* 0x6C */
 } VfxSlot;
 
-extern void *lbl_806D10AC;
+extern void *g_drawManager;
 extern const float lbl_806D4FF8;
 extern void VfxSlot_Render(void *self);
 extern void Vec3_Copy(Vec *dst, const Vec *src);
@@ -26,7 +26,7 @@ extern void clDrawMan_AddSorted_NoDepthBias(void *man, void (*draw)(void *), voi
 
 static inline void *DrawMan_Get(void)
 {
-    void *man = lbl_806D10AC;
+    void *man = g_drawManager;
     if (man == 0) {
         man = 0;
     }

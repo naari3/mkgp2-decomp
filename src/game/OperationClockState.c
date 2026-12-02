@@ -62,7 +62,6 @@ int OperationClockState_StartTick(OperationClockState *st) {
     return 1;
 }
 
-#pragma exceptions reset
 
 void OperationClockState_Reset(OperationClockState *st) {
     st->state = 1;

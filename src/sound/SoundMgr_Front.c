@@ -25,7 +25,6 @@ extern int ClSound_Stop(int);
 extern int fn_80192688(int MORE_REG_ARGS1(int));
 extern int ClSound_Calc3DParams(int MORE_REG_ARGS4(const void *, unsigned char *, unsigned char *, unsigned char *));
 
-#pragma exceptions on
 
 /* The callers of these four pass the full argument list of the function
  * behind them; the extra arguments stay in their registers on the way through. */
@@ -147,4 +146,3 @@ int fn_8016C3C8(int a0 MORE_REG_ARGS1(int v)) {
     return fn_80192688(a0 MORE_REG_ARGS1(v));
 }
 
-#pragma exceptions reset

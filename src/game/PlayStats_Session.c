@@ -20,7 +20,7 @@ typedef struct BackupShadow {
 } BackupShadow;
 
 extern PlayStatsTimes PlayStats_bss_805AC2E0;
-extern BackupShadow lbl_80598A60;
+extern BackupShadow g_backupData;
 extern void *PlayStats_bss_806D11E0; /* daily clock */
 extern unsigned char PlayStats_bss_806D11E4; /* session active */
 extern unsigned char PlayStats_bss_806D11E5;
@@ -99,16 +99,15 @@ int PlayStats_BeginPlaySession(void)
 
 void PlayStats_PublishCoinCreditShadow(void)
 {
-    lbl_80598A60.coinsInserted = PlayStats_bss_805AC2E0.coinsInserted;
-    lbl_80598A60.creditsAdded = PlayStats_bss_805AC2E0.creditsAdded;
+    g_backupData.coinsInserted = PlayStats_bss_805AC2E0.coinsInserted;
+    g_backupData.creditsAdded = PlayStats_bss_805AC2E0.creditsAdded;
     Backup_PublishShadowCopy_Inline();
 }
 
 int PlayStats_PublishStatsBlockShadow(void)
 {
-    PlayStats_CopyStatsBlock((char *)&lbl_80598A60 + 0x274, &PlayStats_bss_805AC2E0);
+    PlayStats_CopyStatsBlock((char *)&g_backupData + 0x274, &PlayStats_bss_805AC2E0);
     Backup_PublishShadowCopy_Inline();
     return 1;
 }
 
-#pragma exceptions reset

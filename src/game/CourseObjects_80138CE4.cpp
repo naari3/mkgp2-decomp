@@ -6,7 +6,6 @@
  * on), and MWCC pools every 0.0f literal of one TU into a single constant, so
  * this was an original TU boundary.
  */
-#pragma cplusplus on
 
 #include "game/types/Vec3f.h"
 struct DObj;

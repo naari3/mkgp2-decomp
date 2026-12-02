@@ -1,7 +1,7 @@
 #include "game/types/SoundEvent.h"
 #include "game/types/ActiveStream.h"
 extern unsigned char ClSound_Initialized;
-extern SoundEvent ClSound_InitSoundSystem_bss_80677F40[37];
+extern SoundEvent g_soundQueue[37];
 extern ActiveStream ClSound_ActiveStreams[4];
 extern void fn_80190D24(void);
 extern unsigned char ClStream_IsActive(unsigned int);
@@ -13,19 +13,19 @@ static inline void UpdateSoundEvents(void) {
 
     i = 0;
     while (i < 37) {
-        if (ClSound_InitSoundSystem_bss_80677F40[i].id == 0xffffffff) break;
-        if (ClSound_InitSoundSystem_bss_80677F40[i].state == 1) {
-            if (ClSound_InitSoundSystem_bss_80677F40[i].countdown != 0) ClSound_InitSoundSystem_bss_80677F40[i].countdown--;
-            else ClSound_InitSoundSystem_bss_80677F40[i].state = 2;
+        if (g_soundQueue[i].id == 0xffffffff) break;
+        if (g_soundQueue[i].state == 1) {
+            if (g_soundQueue[i].countdown != 0) g_soundQueue[i].countdown--;
+            else g_soundQueue[i].state = 2;
         }
-        if (ClSound_InitSoundSystem_bss_80677F40[i].state == 3) {
-            if (ClSound_InitSoundSystem_bss_80677F40[i].countdown != 0) ClSound_InitSoundSystem_bss_80677F40[i].countdown--;
+        if (g_soundQueue[i].state == 3) {
+            if (g_soundQueue[i].countdown != 0) g_soundQueue[i].countdown--;
             else {
                 for (j = i; j < 36; j++) {
-                    next = &ClSound_InitSoundSystem_bss_80677F40[j + 1];
-                    ClSound_InitSoundSystem_bss_80677F40[j].id = next->id;
-                    ClSound_InitSoundSystem_bss_80677F40[j].state = next->state;
-                    ClSound_InitSoundSystem_bss_80677F40[j].countdown = next->countdown;
+                    next = &g_soundQueue[j + 1];
+                    g_soundQueue[j].id = next->id;
+                    g_soundQueue[j].state = next->state;
+                    g_soundQueue[j].countdown = next->countdown;
                 }
                 continue;
             }

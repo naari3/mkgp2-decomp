@@ -122,7 +122,6 @@ int ItemUseStats_GetCountCat5_6_8(ItemUseStats *stats)
     return stats->cat5_6_8;
 }
 
-#pragma exceptions on
 void ItemCategoryBudget_Decrement(ItemUseStats *stats, int itemId)
 {
     ItemUseStats_DecrementCategory(stats, ItemClass_LookupBounded(itemId)->category);
@@ -133,4 +132,3 @@ void ItemUseStats_RegisterUse(ItemUseStats *stats)
     stats->flag14 = 1;
     ItemUseStats_IncrementCategory(stats, ItemClass_LookupBounded(stats->itemId)->category);
 }
-#pragma exceptions reset

@@ -71,7 +71,6 @@ static inline HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj)
     return dobj ? dobj->next : 0;
 }
 
-#pragma exceptions on
 int GXChannel_PushTransform(GXChannel *self, Mtx mtx)
 {
     HSD_JObj *jobj;
@@ -126,7 +125,6 @@ int GXChannel_PushTransform(GXChannel *self, Mtx mtx)
         }
     }
 }
-#pragma exceptions reset
 
 /* ==== was GXChannel_PushChannelColors.c ==== */
 #pragma cplusplus off
@@ -311,10 +309,8 @@ void GXChannel_PushChannelColors(TECnst *clist)
         GXPixModeSync();
     }
 }
-#pragma use_lmw_stmw reset
 
 extern void HSD_ClearVtxDesc(void);
-#pragma cplusplus reset
 /* ==== was GXChannel_Unbind.c ==== */
 /* Unbind a GX channel: let the bound object restore its state, then clear
  * the current HSD MObj/DObj, vertex descriptors and render state. */
@@ -364,7 +360,6 @@ int GXChannel_Unbind(GXChannelUnbindView *self)
  */
 #include "game/GXChannelPrivate.h"
 
-#pragma exceptions on
 int GXChannel_Bind(GXChannel *self)
 {
     HSD_VtxDescList *desc;
@@ -424,7 +419,6 @@ int GXChannel_Bind(GXChannel *self)
     self->bound = 1;
     return 1;
 }
-#pragma exceptions reset
 
 /* ==== was dtor_8007D9C4.c ==== */
 typedef struct RenderTarget RenderTarget;
@@ -541,7 +535,6 @@ static inline int GXChannel_BindInline(GXChannel *self)
     return 1;
 }
 
-#pragma exceptions on
 GXChannel *GXChannel_Init(GXChannel *self, HSD_JObj *jobj, HSD_DObj *dobj, void *arg, u8 bind)
 {
     self->jobj = jobj;
@@ -554,6 +547,5 @@ GXChannel *GXChannel_Init(GXChannel *self, HSD_JObj *jobj, HSD_DObj *dobj, void 
     }
     return self;
 }
-#pragma exceptions reset
 
 }

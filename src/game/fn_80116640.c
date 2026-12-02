@@ -39,7 +39,6 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float sc
 extern float Vec3_ToYaw(void *v);
 
 
-#pragma exceptions on
 void fn_80116640(ItemObject *self, BounceItemWork *w)
 {
     Vec n;
@@ -123,4 +122,3 @@ void fn_80116640(ItemObject *self, BounceItemWork *w)
         self->mode = 9;
     }
 }
-#pragma exceptions reset

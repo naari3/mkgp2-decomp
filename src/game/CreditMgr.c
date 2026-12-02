@@ -24,18 +24,18 @@ typedef struct CoinConfig {
 } CoinConfig;
 
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
-extern int CreditMgr_bss_806D1180; /* active slot */
-extern int CreditMgr_bss_806D1184; /* last queried slot */
-extern unsigned char lbl_806D117C;
+extern BackupData g_backupData;
+extern int g_creditActiveSlot; /* active slot */
+extern int g_creditQueriedSlot; /* last queried slot */
+extern unsigned char g_noCreditAtTitle;
 extern unsigned char lbl_806D117D; /* polling disabled */
 
-unsigned int fn_80288CC8(int ch);
-int fn_80288F6C(int ch, int kind);
-unsigned int fn_80289040(int ch, int alt);
-void fn_80289A90(CoinCounters *out);
-void fn_80289B04(CoinStatus *out);
-void fn_80289B7C(CoinConfig *out);
+unsigned int AmCoin_GetCreditString(int ch);
+int AmCoin_StartGame(int ch, int kind);
+unsigned int AmCoin_CanStart(int ch, int alt);
+void AmCoin_GetStats(CoinCounters *out);
+void AmCoin_GetSlots(CoinStatus *out);
+void AmCoin_GetConfig(CoinConfig *out);
 void PlayStats_IncCoinInserted(void);
 void PlayStats_IncCreditAdded(void);
 void PlayStats_PublishCoinCreditShadow(void);
@@ -115,12 +115,12 @@ static inline int BannerPlayState(int alt) {
     int state = 2;
     unsigned int s;
 
-    if (fn_80288CC8(0) != 0) {
+    if (AmCoin_GetCreditString(0) != 0) {
         int k = 0;
         if (alt == 1) {
             k = 1;
         }
-        s = fn_80289040(0, k);
+        s = AmCoin_CanStart(0, k);
         if (s == 0) {
             state = 0;
         }
@@ -143,12 +143,12 @@ static inline int BannerCoinCount(void) {
     unsigned int ok;
     int n;
 
-    ok = fn_80288CC8(0);
-    fn_80289B04(&st);
+    ok = AmCoin_GetCreditString(0);
+    AmCoin_GetSlots(&st);
     if (ok == 0) {
         return 99;
     }
-    fn_80289B7C(&cfg);
+    AmCoin_GetConfig(&cfg);
     if (cfg.mode > 1) {
         n = st.credits;
     } else {
@@ -202,7 +202,7 @@ extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int
         int credits = CreditMgr_GetCreditCount(slot);
         int tens = credits / 10 + 0x1B54;
         int ones = credits % 10 + 0x1B54;
-        if (lbl_80598A60.coin == 0) {
+        if (g_backupData.coin == 0) {
             if (BannerCoinCount() == 0) {
                 if (sBlinkOn) {
                     DrawBannerSprite(frame + 0x1B54, 226.0f, 345.0f, color);
@@ -292,10 +292,10 @@ C_REGION_BEGIN
 #pragma defer_codegen on
 
 int CreditMgr_ResetState(void) {
-    lbl_806D117C = 0;
+    g_noCreditAtTitle = 0;
     lbl_806D117D = 0;
-    CreditMgr_bss_806D1180 = 0;
-    CreditMgr_bss_806D1184 = 0;
+    g_creditActiveSlot = 0;
+    g_creditQueriedSlot = 0;
     CreditMgr_PollInsertAndPlay(1);
     return 1;
 }
@@ -311,11 +311,11 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
     if (lbl_806D117D == 1) {
         return;
     }
-    if (fn_80288CC8(0) == 0) {
+    if (AmCoin_GetCreditString(0) == 0) {
         sound = 0;
     }
-    cfg = &lbl_80598A60;
-    fn_80289A90(&cnt);
+    cfg = &g_backupData;
+    AmCoin_GetStats(&cnt);
     while (cfg->coinsSeen != cnt.totalCoins) {
         PlayStats_IncCoinInserted();
         event = 1;
@@ -331,7 +331,7 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
     }
     if (event == 1) {
         coins = CreditMgr_GetCoinCount(1);
-        per = CreditMgr_GetCoinsPerCredit(CreditMgr_bss_806D1184);
+        per = CreditMgr_GetCoinsPerCredit(g_creditQueriedSlot);
         if (per == -1) {
             event = 2;
         } else if (coins % per == 0) {
@@ -354,12 +354,12 @@ int CreditMgr_GetPlayState(int alt) {
     int state = 2;
     unsigned int s;
 
-    if (fn_80288CC8(0) != 0) {
+    if (AmCoin_GetCreditString(0) != 0) {
         int k = 0;
         if (alt == 1) {
             k = 1;
         }
-        s = fn_80289040(0, k);
+        s = AmCoin_CanStart(0, k);
         if (s == 0) {
             state = 0;
         }
@@ -376,19 +376,19 @@ int CreditMgr_GetPlayState(int alt) {
 }
 
 int CreditMgr_AcceptorIsAbsent(void) {
-    return fn_80288CC8(0) == 0;
+    return AmCoin_GetCreditString(0) == 0;
 }
 
 int CreditMgr_PollAcceptor(void) {
-    return fn_80288CC8(0);
+    return AmCoin_GetCreditString(0);
 }
 
 int CreditMgr_SetActiveSlot(int slot) {
-    if (slot == CreditMgr_bss_806D1180) {
+    if (slot == g_creditActiveSlot) {
         return 0;
     }
-    CreditMgr_bss_806D1180 = slot;
-    CreditMgr_bss_806D1184 = slot;
+    g_creditActiveSlot = slot;
+    g_creditQueriedSlot = slot;
     return 1;
 }
 
@@ -400,25 +400,25 @@ int CreditMgr_GetCreditCount(int slot) {
     int count;
     int r;
 
-    ok = fn_80288CC8(0);
-    fn_80289B04(&st);
+    ok = AmCoin_GetCreditString(0);
+    AmCoin_GetSlots(&st);
     if (ok == 0) {
         return -1;
     }
-    if (slot == 2 && lbl_80598A60.freeVs2P == 1) {
+    if (slot == 2 && g_backupData.freeVs2P == 1) {
         return 0;
     }
-    if (slot == 3 && lbl_80598A60.freeVs3P == 1) {
+    if (slot == 3 && g_backupData.freeVs3P == 1) {
         return 0;
     }
-    if (slot == 4 && lbl_80598A60.freeVs4P == 1) {
+    if (slot == 4 && g_backupData.freeVs4P == 1) {
         return 0;
     }
-    fn_80289B7C(&cfg);
+    AmCoin_GetConfig(&cfg);
     if (slot == -1) {
-        slot = CreditMgr_bss_806D1180;
+        slot = g_creditActiveSlot;
     }
-    CreditMgr_bss_806D1184 = slot;
+    g_creditQueriedSlot = slot;
     if ((unsigned int)st.credits >= cfg.perSlot[slot]) {
         return 0;
     }
@@ -449,25 +449,25 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
     unsigned int ok;
     int n;
 
-    ok = fn_80288CC8(0);
-    fn_80289B04(&st);
+    ok = AmCoin_GetCreditString(0);
+    AmCoin_GetSlots(&st);
     if (ok == 0) {
         return -1;
     }
-    if (slot == 2 && lbl_80598A60.freeVs2P == 1) {
+    if (slot == 2 && g_backupData.freeVs2P == 1) {
         return 0;
     }
-    if (slot == 3 && lbl_80598A60.freeVs3P == 1) {
+    if (slot == 3 && g_backupData.freeVs3P == 1) {
         return 0;
     }
-    if (slot == 4 && lbl_80598A60.freeVs4P == 1) {
+    if (slot == 4 && g_backupData.freeVs4P == 1) {
         return 0;
     }
-    fn_80289B7C(&cfg);
+    AmCoin_GetConfig(&cfg);
     if (slot == -1) {
-        slot = CreditMgr_bss_806D1180;
+        slot = g_creditActiveSlot;
     }
-    CreditMgr_bss_806D1184 = slot;
+    g_creditQueriedSlot = slot;
     if (cfg.mode > 1) {
         n = cfg.perSlot[slot];
     } else {
@@ -485,12 +485,12 @@ int CreditMgr_GetCoinCount(unsigned char noClamp) {
     unsigned int ok;
     int n;
 
-    ok = fn_80288CC8(0);
-    fn_80289B04(&st);
+    ok = AmCoin_GetCreditString(0);
+    AmCoin_GetSlots(&st);
     if (ok == 0) {
         return 99;
     }
-    fn_80289B7C(&cfg);
+    AmCoin_GetConfig(&cfg);
     if (cfg.mode > 1) {
         n = st.credits;
     } else {
@@ -517,23 +517,23 @@ int CreditMgr_TryConfirmPlay(int mode) {
         kind = 4;
     }
 
-    if (mode == 2 && lbl_80598A60.freeVs2P == 1) {
+    if (mode == 2 && g_backupData.freeVs2P == 1) {
         PlayStats_IncVs2PJoin();
         PlayStats_IncVs2PlusJoin();
         return 1;
     }
-    if (mode == 3 && lbl_80598A60.freeVs3P == 1) {
+    if (mode == 3 && g_backupData.freeVs3P == 1) {
         PlayStats_IncVs2PlusJoin();
         PlayStats_IncVs3PlusJoin();
         return 1;
     }
-    if (mode == 4 && lbl_80598A60.freeVs4P == 1) {
+    if (mode == 4 && g_backupData.freeVs4P == 1) {
         PlayStats_IncVs4PJoin();
         PlayStats_IncVs3PlusJoin();
         return 1;
     }
 
-    if (fn_80288F6C(0, kind) == 0) {
+    if (AmCoin_StartGame(0, kind) == 0) {
         return 0;
     }
     if (mode == 0) {

@@ -6,7 +6,7 @@
 void *operator new(size_t);
 void operator delete(void *);
 extern "C" {
-extern void *lbl_806D10AC;
+extern void *g_drawManager;
 extern const float lbl_806D5034;
 void DebrisArray_DrawForward(DebrisArray*);
 void clDrawMan_AddSorted_DepthRange(void*,void (*)(DebrisArray*),DebrisArray*,float,float,float,float);
@@ -15,7 +15,7 @@ void clItemBoxResponder_DebrisArray_Dtor(DebrisResponder*,int);
 void DrawEffect_Free(DebrisArray*);
 static inline void *GetDrawManager() {
  void *p;
- if ((p = lbl_806D10AC) == 0) p = 0;
+ if ((p = g_drawManager) == 0) p = 0;
  return p;
 }
 void DebrisArray_DrawCb(DebrisArray *self) {

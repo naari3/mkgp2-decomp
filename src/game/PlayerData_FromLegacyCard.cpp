@@ -8,11 +8,11 @@ int Items_ResolveOwnedAlias(LegacyCardData *, int);
 unsigned char Items_PlayerOwnsAnyAlias(LegacyCardData *, int, unsigned char);
 int ItemAlias_DestToSource(int, unsigned char *);
 void PlayerData_GrantItem(PlayerData *, int, int);
-extern RankLog *lbl_806D10A0;
+extern RankLog *g_rankLog;
 unsigned char get_title_result(RankLog *, int *, int *, int *);
 }
 static inline RankLog *GetSnapshotRankLog() {
-    return SINGLETON_INSTANCE(lbl_806D10A0);
+    return SINGLETON_INSTANCE(g_rankLog);
 }
 extern "C" int PlayerData_FromLegacyCard(PlayerData *self, LegacyCardData *card) {
     if (card == 0) return 0;

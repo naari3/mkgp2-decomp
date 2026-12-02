@@ -69,7 +69,6 @@ extern char lbl_806D7A60[];
 extern char lbl_806D7A68[];
 extern char lbl_806D7A70[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 char *PodiumPose_data_8048ED58[6] = {

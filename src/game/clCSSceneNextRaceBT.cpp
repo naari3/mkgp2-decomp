@@ -120,7 +120,7 @@ void clCSSceneNextRaceBT::Update() {
         break;
     case 3:
         if (panel->state == 0 && (float)OSTicksToMilliseconds(OSGetTime() - t0) / lbl_806DB364 >= lbl_806DB36C) {
-            lbl_806D17F0 = 1;
+            g_continueChosen = 1;
             UiSE_Decide2();
             if (joined == 1) {
                 SetSyncTarget(0xD);

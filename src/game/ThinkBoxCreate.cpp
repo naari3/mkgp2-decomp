@@ -941,8 +941,8 @@ static inline float StartSpeed(int kart) {
 return lbl_806DA3E0 * (lbl_806DA3E4 * TuningFactor(kart));
 }
 extern "C"{
-unsigned char fn_801E6DD4(void *);
-void fn_801E6C54(void *, int);
+unsigned char AI_HasItemBoxHit(void *);
+void AI_SetItemBoxHit(void *, int);
 extern int g_gameMode;
 int *AI_GetItemList(void *, int, int, int, int);
 int ReplayRandCursor_Advance(void *, int, int);
@@ -969,8 +969,8 @@ KartController_SetTargetSpeed(ctrl, speed, speed);
 self_p10->Think(kart);
 }
 KartController_TimedUpdate(ctrl);
-if (fn_801E6DD4(ctrl)) {
-fn_801E6C54(ctrl, 0);
+if (AI_HasItemBoxHit(ctrl)) {
+AI_SetItemBoxHit(ctrl, 0);
 int *items = ItemList_p10(kart);
 int *p = items;
 int count = 0;
@@ -1661,8 +1661,8 @@ void AI_SetPosition(void *kart, int v);
 void AI_SetItemRestore(void *kart, int v);
 }
 extern "C"{
-unsigned char fn_801E6DD4(void *);
-void fn_801E6C54(void *, int);
+unsigned char AI_HasItemBoxHit(void *);
+void AI_SetItemBoxHit(void *, int);
 extern int g_gameMode;
 int *AI_GetItemList(void *, int, int, int, int);
 int ReplayRandCursor_Advance(void *, int, int);
@@ -1708,8 +1708,8 @@ lbl_806792D8[kart].speed = fn_801E6CFC(ctrl);
 lbl_806792D8[kart].accel = AI_GetMatrixYaw(ctrl);
 KartController_TimedUpdate(ctrl);
 int item = -1;
-if (fn_801E6DD4(ctrl)) {
-fn_801E6C54(ctrl, 0);
+if (AI_HasItemBoxHit(ctrl)) {
+AI_SetItemBoxHit(ctrl, 0);
 if (AI_IsItemIdle(ctrl)) {
 if (KartMovement_CanReceiveItem(KartController_GetRenderObj_p5(ctrl), 1)) {
 int *items = ItemList(0);

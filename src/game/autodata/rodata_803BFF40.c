@@ -6,7 +6,6 @@
 #include "game/autodata.h"
 #include "game/types/CountdownResStep.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 /* 8-aligned in the original: probably the first object of a TU */

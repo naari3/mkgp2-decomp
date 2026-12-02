@@ -22,7 +22,7 @@ typedef struct PcbLinkSlot {
 } PcbLinkSlot;
 extern PcbLinkSlot PCBCheckRecv_bss_805A6154[];
 extern PcbConnection* PCBCheck_ProcessLinks_bss_805A6134[];
-extern unsigned char g_pcbCommEnabled, lbl_806D1191, g_pcbSyncReady, lbl_806D1193;
+extern unsigned char g_pcbCommEnabled, lbl_806D1191, g_pcbSyncReady, g_flowTitleActive;
 extern int g_localPcbRole, g_myPcbId;
 extern void* g_pcbListener;
 extern unsigned char TCPConn_Poll(PcbConnection*, unsigned char);
@@ -167,7 +167,7 @@ int PCBCheck_ProcessLinks(void)
                 return 1;
             } else {
                 PCBCheck_ResetLinks(i);
-                if (lbl_806D1193 != 0 && i >= 0 && i < 4) {
+                if (g_flowTitleActive != 0 && i >= 0 && i < 4) {
                     PCBCheck_InitSlot(slot, i);
                 }
             }
@@ -178,4 +178,3 @@ int PCBCheck_ProcessLinks(void)
     else g_pcbSyncReady = 0;
     return 1;
 }
-#pragma pop

@@ -35,7 +35,6 @@ typedef struct BananaPositionData_Init_data_80496100_Row {
     int i_04;
 } BananaPositionData_Init_data_80496100_Row;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 Vec3 lbl_804963C0[1] = {

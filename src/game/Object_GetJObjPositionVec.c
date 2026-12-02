@@ -64,7 +64,6 @@ void *Object_GetJObjLocalMatrix(ObjectJObjView *object) {
     }
     return jobj->mtx;
 }
-#pragma exceptions reset
 
 int Object_SetField14_IfValid(ObjectJObjView *object, float end_frame) {
     if (object->jobj == 0) {

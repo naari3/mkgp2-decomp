@@ -28,4 +28,3 @@ void VfxSlot_BindResource(VfxSlot *self, int resource)
     }
     self->draw = VfxSlot_RegisterDraw;
 }
-#pragma exceptions reset

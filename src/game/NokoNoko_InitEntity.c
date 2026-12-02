@@ -21,7 +21,6 @@ extern float Vec3_Dot(Vec *a, Vec *b);
 extern double atan2(double y, double x);
 extern unsigned char Terrain_GetGroundHeight(Vec *pos, float *height, int a, int b);
 
-#pragma exceptions on
 NokoNoko *NokoNoko_InitEntity(NokoNoko *self, Vec *pos) {
     Vec d;
     Vec rel;
@@ -87,4 +86,3 @@ NokoNoko *NokoNoko_InitEntity(NokoNoko *self, Vec *pos) {
     }
     return self;
 }
-#pragma exceptions reset

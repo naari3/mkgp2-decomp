@@ -158,7 +158,6 @@ typedef struct lbl_806DBB3C_Pool {
     char s_000[8];
 } lbl_806DBB3C_Pool;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 const float lbl_806DB6E0[2] = {

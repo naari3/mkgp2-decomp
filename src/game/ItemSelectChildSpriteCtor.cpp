@@ -1,6 +1,6 @@
 #include "game/ItemSelectChildSprite.h"
 extern "C" {
-extern unsigned char lbl_806D1264[3];
+extern unsigned char g_roundItemChoices[3];
 extern int g_gameMode, g_cupId;
 int Item_GetDescriptorField0(int, void *);
 void PreloadResource(int);
@@ -46,7 +46,7 @@ ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
     PreloadResource(0xb4e);
     PreloadResource(0xb4f);
     PreloadResource(0xb50);
-    for (int i=0; i<3; ++i) PreloadResource(Item_GetDescriptorField0(lbl_806D1264[i], 0));
+    for (int i=0; i<3; ++i) PreloadResource(Item_GetDescriptorField0(g_roundItemChoices[i], 0));
     Tween_Set(slide.p, 7, 220.0f, 0.0f);
     mode = mode_;
     countdown = 0;

@@ -71,4 +71,3 @@ int FUN_8007dfe4(const char *path, void *buf, long len, long offset, void *arg)
     return 1;
 }
 
-#pragma exceptions reset

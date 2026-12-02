@@ -68,7 +68,6 @@ WarpZoneVectorStorage::~WarpZoneVectorStorage() {
     WarpZoneVector_Clear(this);
     if (data) MemoryManager_TimedFree(data);
 }
-#pragma auto_inline off
 extern "C" void WarpZoneVector_Reserve(WarpZoneVectorStorage *s, unsigned long n) {
     if (n > s->capacity) {
         if (n > 0x03333333) throw std::length_error(WarpZoneVector_Reserve_rodata_803284F8);

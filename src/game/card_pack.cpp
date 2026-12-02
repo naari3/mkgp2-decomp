@@ -20,7 +20,7 @@ extern unsigned short wchar_to_card_char(const unsigned short *);
 extern void calc_title_params(void *, u16 *, u8 *, u8, u8, u8);
 extern const char lbl_8039C718[];
 extern u8 lbl_8049B6A0[];
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 extern int g_ccClass;
 extern const signed char lbl_806DA110[1];
 extern const char lbl_806DA0C0[8], lbl_806DA0C8[8], lbl_806DA0D0[7], lbl_806DA0D8[7];
@@ -89,7 +89,7 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
     bitpack_write_field(&pack, self->kartVariant & 1, messages + 0x12C0, 0);
     title = 0;
     title2 = 0;
-    calc_title_params(lbl_806D10A0 == 0 ? 0 : lbl_806D10A0, &title, &title2, self->title, self->titleParam,
+    calc_title_params(g_rankLog == 0 ? 0 : g_rankLog, &title, &title2, self->title, self->titleParam,
                       self->titleName);
     bitpack_write_field(&pack, title & 0x3FF, lbl_806DA0E8, 0);
     bitpack_write_field(&pack, title2 & 7, messages + 0x12D0, 0);

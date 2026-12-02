@@ -12,7 +12,7 @@ extern void clRsCard_Destroy();
 extern void clRsCard_dtor();
 extern void clRsCardT1_Draw();
 extern void clRsCardT1_Update();
-extern void fn_8024BCDC();
+extern void __dt__10clRsCardT1Fv();
 extern void clRsCardT1_Finish();
 extern void Finish__14clRsContinueBTFi();
 extern void Start__14clRsContinueBTFi();
@@ -47,7 +47,6 @@ extern char lbl_806D0980[];
 extern char lbl_806D0990[];
 extern char __RTTI__14clRsContinue00[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 void *lbl_804EEF78[3] = {

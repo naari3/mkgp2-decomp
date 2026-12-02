@@ -2,7 +2,6 @@
  * 0x80157940..0x8015A6E4: list helpers and the scene updates that use them.
  */
 #include "game/types/size_t.h"
-#pragma cplusplus on
 
 #include "game/types/ListNode.h"
 

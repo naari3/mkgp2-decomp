@@ -85,4 +85,3 @@ void BananaTriple_StuckOnDriverTick_32to36(Item *item, BananaDriverState *state)
     if (FinalLapCoinJump_CheckActiveForObject(state->driver)) item->visible = 0;
     else item->visible = 1;
 }
-#pragma exceptions reset

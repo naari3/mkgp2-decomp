@@ -204,4 +204,3 @@ void *LapBannerScene_Dtor(LapBannerScene *self, short flag) {
     }
     return self;
 }
-#pragma exceptions reset

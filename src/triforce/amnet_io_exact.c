@@ -2,7 +2,7 @@
 
 /* ---- amnet_io.c ---- */
 
-s32 fn_8028D3E4(u8 ch) {
+s32 NetChan_Reply(u8 ch) {
     s32 ret = 0;
     if (amnet_nm3_bss_80699140.sendHook != NULL) {
         amnet_nm3_bss_80699140.sendHook(ch);

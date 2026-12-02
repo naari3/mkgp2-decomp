@@ -25,9 +25,9 @@ struct CardCreditFlow : FlowScene {
 struct CreditDisplay { char pad[8]; int mode; void SetMode(int v) { mode=v; } };
 extern "C" {
 extern PlayerData g_playerData;
-extern unsigned char CardCreditFlow_bss_806D1A90;
-extern int CardCreditFlow_bss_806D1A94; extern const int lbl_806D1A98;
-extern CreditMessage *lbl_806D1A88;
+extern unsigned char g_cardRenewSaving;
+extern int g_cardRenewWriteStep; extern const int lbl_806D1A98;
+extern CreditMessage *g_flowCardFader;
 extern char CardCreditFlow_rodata_803EEF00[];
 extern void *CardCreditFlow_vtable_804EE714[];
 extern const float lbl_806DBE34,lbl_806DBE38,lbl_806DBE3C,lbl_806DBE48,lbl_806DBE4C,lbl_806DBE50,lbl_806DBE54,lbl_806DBE58;
@@ -40,14 +40,14 @@ CreditDisplay *PcbLink_GetInstance();
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
 void CreditHud_SetActiveSlot(int); void CoinCounter_Draw(CreditPrompt*); void CoinCounter_Show(CreditPrompt*);
 void CoinCounter_dtor(CreditPrompt*,int); void FlowPanel_Destroy(CardText*,int); void ChoicePanel_dtor(CardChoice*,int); void SpritePairOwner_dtor(CreditMark*,int);
-void dtor_801FD32C(FlowScene*,int); void MemoryManager_TimedFree(void*);
+void __dt__19clMnCardT0InterfaceFv(FlowScene*,int); void MemoryManager_TimedFree(void*);
 void SpritePairOwner_FadeOut(CreditMark*); void SpritePairOwner_FadeIn(CreditMark*); void SpritePairOwner_Tick(CreditMark*);
 void SpritePairOwner_SetFrontPos(CreditMark*,float,float); void SpritePairOwner_SetFrontHandlePos(CreditMark*,float,float); void SpritePairOwner_SetBackPos(CreditMark*,float,float); void SpritePairOwner_SetBackHandlePos(CreditMark*,float,float); void SpritePairOwner_Reset(CreditMark*);
 void clTimerDisp_SetTime(CreditMessage*,float);
 unsigned char Sci2Card_GetReceiptTestFlag(); void card_save_trigger(int); unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSave(int); int card_rw_get_substate(); int CardRW_GetSubState();
 void card_eject_init(); unsigned char card_eject_state_machine(); int CardErr_CheckEject(int);
 void *ItemDisplay_GetOrCreate(); void ItemDisplay_Start(void*,int); void DebugPrintf(const char*,...);
-void fn_80241C1C(CardCreditFlow*); void fn_80241C88(CardCreditFlow*); void fn_802422B8(CardCreditFlow*); void fn_80242530(CardCreditFlow*); void fn_8024270C(CardCreditFlow*); void fn_80242790(CardCreditFlow*); void fn_80242814(CardCreditFlow*);
+void Draw__13clMnCardRenewFv(CardCreditFlow*); void Update__13clMnCardRenewFv(CardCreditFlow*); void Create__13clMnCardRenewFv(CardCreditFlow*); void Eject__13clMnCardRenewFv(CardCreditFlow*); void SelectYes__13clMnCardRenewFv(CardCreditFlow*); void SelectNo__13clMnCardRenewFv(CardCreditFlow*); void Select__13clMnCardRenewFv(CardCreditFlow*);
 }
 static inline bool CreditUnavailable(CardCreditFlow *s) {
  if(CreditMgr_GetPlayState(0)==3) return 1;

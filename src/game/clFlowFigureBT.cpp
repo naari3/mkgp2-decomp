@@ -6,7 +6,6 @@
 #include "game/FlowScene.h"
 #include "game/os_time.h"
 
-#pragma auto_inline off
 
 struct Sprite {
     char pad[0x30];
@@ -36,7 +35,7 @@ struct clFlowProcess {
 };
 
 extern "C" {
-extern unsigned char lbl_806D117C;
+extern unsigned char g_noCreditAtTitle;
 extern int lbl_806D11A8;
 extern int g_gameMode;
 extern const int lbl_804ECA18[5];
@@ -130,7 +129,7 @@ int clFlowFigureBT::Step() {
     } else if (GetInput()->held == 1) {
         go = 1;
     }
-    if (!lbl_806D117C) {
+    if (!g_noCreditAtTitle) {
         if (coins != CreditMgr_GetCoinCount(0, -1)) {
             go = 1;
         }

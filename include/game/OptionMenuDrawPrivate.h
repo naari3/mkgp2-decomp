@@ -7,7 +7,7 @@
 struct RankLog;
 extern "C" {
 int isJapanese();
-extern RankLog *lbl_806D10A0;
+extern RankLog *g_rankLog;
 const char *get_title_name_global(RankLog *log);
 const char *GetTextureByIdAndLang(int,int);
 const char *Chara_GetName(int,int);

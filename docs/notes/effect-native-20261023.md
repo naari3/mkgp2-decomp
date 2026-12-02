@@ -195,7 +195,7 @@ c15_u50: Effect_TwoChildRotate_FromPhase150 800CCC84/452B now native exact. Nume
 ## c17_u54_20261107
 Source: Codex worker c17_u54_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 156 B.
 
-c17_u54_20261107: RenderHook 800C26EC/156B now native exact. Prior 94.35897 branch residual has two independent causes. Owner-approved SINGLETON_INSTANCE(lbl_806D10AC) fixes manager getter polarity (97.17949, source152B). switch(effect->flags & 2) with case0 render body produces the target mask beq-over-b and restores156B; text/extab8/index12 all100. Existing TU promoted Matching; unchanged flags/splits/data ownership. Coordinator build service exit0, whole DOL SHA1 ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65; actual source input and all three linked ELF ranges independently verified exact. Two hypotheses; native gain1fn156B.
+c17_u54_20261107: RenderHook 800C26EC/156B now native exact. Prior 94.35897 branch residual has two independent causes. Owner-approved SINGLETON_INSTANCE(g_drawManager) fixes manager getter polarity (97.17949, source152B). switch(effect->flags & 2) with case0 render body produces the target mask beq-over-b and restores156B; text/extab8/index12 all100. Existing TU promoted Matching; unchanged flags/splits/data ownership. Coordinator build service exit0, whole DOL SHA1 ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65; actual source input and all three linked ELF ranges independently verified exact. Two hypotheses; native gain1fn156B.
 
 ## c17_u122_20261107
 Source: Codex worker c17_u122_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.

@@ -26,7 +26,6 @@ typedef struct ItemObject_Tick_DispatchcTo15_data_80420BC8_Row {
     float f_0C;
 } ItemObject_Tick_DispatchcTo15_data_80420BC8_Row;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 /* decl: unsigned char */

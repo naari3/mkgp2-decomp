@@ -14,7 +14,7 @@ struct JvsOperatorInput {
     unsigned short brake; /* 0x0C */
 };
 
-/* backup shadow block @ lbl_80598A60, calibration slice */
+/* backup shadow block @ g_backupData, calibration slice */
 
 #include "game/types/InputPlayer.h"
 
@@ -32,7 +32,7 @@ void JvsInput_SetBrakeCalibration(int value);
 void Backup_PublishShadowCopy_Inline(void);
 
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern JvsOperatorInput g_jvsOperatorBits;
 }
 
@@ -152,10 +152,10 @@ clCab::~clCab()
     JvsInput_SetAccelCalibration(accelMin);
     JvsInput_SetBrakeCalibration(brakeMin);
     StrPcb_SetPositionTarget(StrPcb_GetInstance(), (short)posData);
-    lbl_80598A60.steerCalib = steer;
-    lbl_80598A60.posCalib = posData;
-    lbl_80598A60.accelCalib = accelMin;
-    lbl_80598A60.brakeCalib = brakeMin;
+    g_backupData.steerCalib = steer;
+    g_backupData.posCalib = posData;
+    g_backupData.accelCalib = accelMin;
+    g_backupData.brakeCalib = brakeMin;
     Backup_PublishShadowCopy_Inline();
 }
 

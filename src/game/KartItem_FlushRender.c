@@ -577,7 +577,6 @@ extern void KartItem_RenderCb_Mode7_Post(void);
 
 void KartItem_DispatchEffectRenderByState(KartItemRender *item);
 
-#pragma exceptions on
 void KartItem_FlushPendingRender(KartItemRender *item)
 {
     int state = item->state128;
@@ -662,4 +661,3 @@ void KartItem_DispatchEffectRenderByState(KartItemRender *item)
         break;
     }
 }
-#pragma exceptions reset

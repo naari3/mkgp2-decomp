@@ -53,7 +53,6 @@ static inline void UpdateRankFeedback(UpdateManager *self, UpdateEntry *own)
     }
 }
 
-#pragma exceptions on
 int PathManager_UpdateAll(UpdateManager *self)
 {
     int node;
@@ -300,4 +299,3 @@ int PathManager_UpdateAll(UpdateManager *self)
     UpdateRankFeedback(self, own);
     return count;
 }
-#pragma exceptions reset

@@ -21,8 +21,8 @@ extern "C" void SetLocalPcbRole(int);
 extern "C" void SetSyncTarget(int);
 extern "C" void SetTimerModeEnabled(int);
 extern int g_gameMode;
-extern unsigned char lbl_806D117C;
-extern signed char lbl_806D12B0;
+extern unsigned char g_noCreditAtTitle;
+extern signed char g_playConfirmed;
 extern const float lbl_806D9878;
 
 struct EntryWait {
@@ -45,7 +45,7 @@ extern "C" int clFlowTitle_PollEntry(EntryWait *self) {
     }
     player = InputMgr_GetPlayer(GetInputManager(), 0);
     confirmed = 0;
-    if (lbl_806D117C == 1) {
+    if (g_noCreditAtTitle == 1) {
         if (player->IsHeld(0x2100) && CreditMgr_TryConfirmPlay(0)) {
             confirmed = 1;
         }
@@ -53,7 +53,7 @@ extern "C" int clFlowTitle_PollEntry(EntryWait *self) {
         confirmed = 1;
     }
     if (confirmed) {
-        lbl_806D12B0 = 1;
+        g_playConfirmed = 1;
         if (player->IsPressed(0x400) || PcbSync_CountJoinedPcbsAdvancedKarts() == 1) {
             g_gameMode = 0;
             SetTimerModeEnabled(0);

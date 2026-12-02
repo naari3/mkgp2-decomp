@@ -36,7 +36,6 @@ extern char sdata_806D0358_data_804ECBE8[];
 extern char sdata_806D0358_data_804ECBF4[];
 extern char lbl_806DAD68[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 char *lbl_806D0398 = (char *)&lbl_803C36A8;

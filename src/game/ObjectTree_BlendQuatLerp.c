@@ -62,4 +62,3 @@ void ObjectTree_BlendQuatLerp(void *object, HSD_JObj *src, HSD_JObj *dst,
     }
     C_QUATLerp(&q0, &q1, &blend->rotation, weight);
 }
-#pragma exceptions reset

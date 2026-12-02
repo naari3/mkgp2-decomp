@@ -84,12 +84,12 @@ struct CardBackupSnapshot {
 typedef char CheckSnapshotSize[sizeof(struct CardPlayerSnapshot) == 0x1DC ? 1 : -1];
 typedef char CheckPackedSize[sizeof(struct CardPackedWords) == 0x18 ? 1 : -1];
 extern struct CardPlayerSnapshot g_playerData;
-extern struct CardBackupSnapshot lbl_80598A60;
+extern struct CardBackupSnapshot g_backupData;
 
-extern unsigned char lbl_806D1228, lbl_806D122A, g_cardCmdResult, lbl_806D1227;
+extern unsigned char g_abortReceiptPending, g_cardCmdBusy, g_cardCmdResult, g_cardEjected;
 extern unsigned int g_cardSaveStartTick;
-extern int lbl_806D1210, lbl_806CF0E4, lbl_806D1220, g_cardRwSubState;
-extern int lbl_806D124C, lbl_806CF0D0;
+extern int g_cardPrintErrorCode, g_cardCmdRetriesLeft, g_cardCmdStep, g_cardRwSubState;
+extern int lbl_806D124C, g_cardCmdSubStep;
 unsigned int OSGetTick(void);
 unsigned char ServiceLatch_CheckTriggered(void);
 unsigned char card_rw_state_machine(void);
@@ -100,25 +100,25 @@ unsigned char Sci2Card_SendCmdCleaning(void *);
 unsigned char CardSave_Tick_CaptureAndStart(void)
 {
     if (!ServiceLatch_CheckTriggered()) {
-        lbl_806D1210 = 1;
+        g_cardPrintErrorCode = 1;
         return 1;
     }
     if (card_rw_state_machine() == 1) {
         unsigned char result = 0;
-        switch (lbl_806D1210) {
+        switch (g_cardPrintErrorCode) {
         case 0:
         case 7:
-            if (lbl_806D1228 != 1) {
+            if (g_abortReceiptPending != 1) {
                 g_cardSaveStartTick = OSGetTick();
-                lbl_806D1210 = 0;
-                lbl_806D122A = 1;
+                g_cardPrintErrorCode = 0;
+                g_cardCmdBusy = 1;
                 g_cardCmdResult = 0;
-                lbl_806CF0E4 = 5;
+                g_cardCmdRetriesLeft = 5;
                 if (!ServiceLatch_CheckTriggered()) {
-                    lbl_806D1210 = 1;
+                    g_cardPrintErrorCode = 1;
                 } else {
-                    lbl_806D1227 = 0;
-                    lbl_806D1220 = 0;
+                    g_cardEjected = 0;
+                    g_cardCmdStep = 0;
                     g_cardRwSubState = 0;
                     card_rw_state_machine();
                 }
@@ -132,8 +132,8 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
                  * register of its own (`addi r31, r28, 0x90`), and the records go through four
                  * half pointers so that the code generator starts its third block exactly at
                  * the first record word (docs/regalloc_patterns.md 126).
-                 * natural: lbl_80598A60.captured = 1; lbl_80598A60.player = g_playerData; */
-                CardBackupSnapshot *bk = &lbl_80598A60;
+                 * natural: g_backupData.captured = 1; g_backupData.player = g_playerData; */
+                CardBackupSnapshot *bk = &g_backupData;
                 CardPlayerSnapshot *dst;
                 g_playerData.inventory.byte199 = 0;
                 g_playerData.inventory.byte198 = 50;
@@ -155,12 +155,12 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
             }
             card_backup();
             lbl_806D124C = 1;
-            lbl_806D1210 = 0;
-            lbl_806D122A = 1;
+            g_cardPrintErrorCode = 0;
+            g_cardCmdBusy = 1;
             g_cardCmdResult = 0;
-            lbl_806CF0E4 = 5;
+            g_cardCmdRetriesLeft = 5;
             g_cardCmdResult = Sci2Card_SendCmdCleaning(Sci2Card_Singleton_Get());
-            lbl_806CF0D0 = 4;
+            g_cardCmdSubStep = 4;
             break;
         case 2:
         case 5:
@@ -175,5 +175,3 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
     return 0;
 }
 }
-#pragma exceptions reset
-#pragma cplusplus reset

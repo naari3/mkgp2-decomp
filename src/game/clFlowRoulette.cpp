@@ -65,7 +65,7 @@ extern int g_characterId;
 extern int g_gameMode;
 extern PlayerData g_playerData;
 extern InputState *g_pInputState;
-extern unsigned char lbl_806D1264[4];
+extern unsigned char g_roundItemChoices[4];
 extern const float lbl_806D9DB0, lbl_806D9DB4, lbl_806D9DB8, lbl_806D9DBC, lbl_806D9DC0, lbl_806D9DC4;
 extern const float lbl_806D9DD0, lbl_806D9DD4, lbl_806D9DD8, lbl_806D9DDC, lbl_806D9DE0, lbl_806D9DE4;
 extern const float lbl_806D9DE8, lbl_806D9DEC, lbl_806D9DF0, lbl_806D9DF4, lbl_806D9DF8;
@@ -133,25 +133,25 @@ void SpriteHandle_ResetAll();
 
 /* Weighted item tables of the three reels (id < 0: the character's own
    unlocked items, resolved through unlocked[]). */
-WeightedEntry data_8049AFD0_data_8049AFD0[10] = {
+WeightedEntry g_itemReel0Weights[10] = {
     {43, 15}, {45, 14}, {93, 0}, {92, 14}, {91, 14},
     {57, 14}, {113, 12}, {114, 0}, {115, 12}, {58, 5},
 };
-WeightedEntry data_8049AFD0_data_8049B020[16] = {
+WeightedEntry g_itemReel1Weights[16] = {
     {60, 9}, {148, 9}, {147, 9}, {149, 9}, {152, 9}, {85, 9}, {108, 9}, {61, 9},
     {78, 8}, {62, 8}, {-4, 2}, {-6, 2}, {46, 2}, {48, 2}, {49, 2}, {47, 2},
 };
-WeightedEntry data_8049AFD0_data_8049B0A0[18] = {
+WeightedEntry g_itemReel2Weights[18] = {
     {50, 5}, {70, 5}, {105, 5}, {74, 5}, {64, 9}, {80, 9}, {151, 9}, {150, 9},
     {-3, 2}, {8, 8}, {-2, 2}, {28, 5}, {25, 5}, {29, 5}, {36, 2}, {153, 5},
     {44, 5}, {157, 5},
 };
-WeightedEntry *clFlowItemSelect_Init_data_8049B130[3] = {
-    data_8049AFD0_data_8049AFD0,
-    data_8049AFD0_data_8049B020,
-    data_8049AFD0_data_8049B0A0,
+WeightedEntry *g_itemSelectWeights[3] = {
+    g_itemReel0Weights,
+    g_itemReel1Weights,
+    g_itemReel2Weights,
 };
-const int clFlowItemSelect_Init_rodata_8039B3C8[3] = {10, 16, 18};
+const int g_itemReelSizes[3] = {10, 16, 18};
 /* Sprite-group descriptors (.sdata 0x806CFE08..0x806CFE1C). */
 int clFlowItemSelect_Init_data_806CFE08 = 415;
 int clFlowItemSelect_Init_data_806CFE0C = 415;
@@ -304,13 +304,13 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
     resource.resource = 0x17A3;
     Rand_SetSeedDebug((unsigned char)OSGetTick());
     for (i = 0; i < 3; ++i) {
-        random[i] = new RandomState(clFlowItemSelect_Init_data_8049B130[i], clFlowItemSelect_Init_rodata_8039B3C8[i], unlocked);
+        random[i] = new RandomState(g_itemSelectWeights[i], g_itemReelSizes[i], unlocked);
         int sum = 0;
         int roll = Rand15() % 100 + 1;
-        for (int j = 0; j < clFlowItemSelect_Init_rodata_8039B3C8[i]; ++j) {
-            sum += clFlowItemSelect_Init_data_8049B130[i][j].weight;
+        for (int j = 0; j < g_itemReelSizes[i]; ++j) {
+            sum += g_itemSelectWeights[i][j].weight;
             if (roll <= sum) {
-                selected[i] = clFlowItemSelect_Init_data_8049B130[i][j].id;
+                selected[i] = g_itemSelectWeights[i][j].id;
                 switch (selected[i]) {
                 case -2: selected[i] = unlocked[1]; break;
                 case -3: selected[i] = unlocked[2]; break;
@@ -333,8 +333,8 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
         for (int j = 0; j < 4; ++j) TexMgr_Apply(textures[i][j]);
     }
     for (i = 0; i < 3; ++i) {
-        for (j = 0; j < clFlowItemSelect_Init_rodata_8039B3C8[i]; ++j) {
-            int id = clFlowItemSelect_Init_data_8049B130[i][j].id;
+        for (j = 0; j < g_itemReelSizes[i]; ++j) {
+            int id = g_itemSelectWeights[i][j].id;
             PreloadResource(Item_GetDescriptorField0(id, 0));
             PreloadResource(Item_GetDescriptorFieldC(id) + 0x1E1D);
             PreloadResource(Item_GetDescriptorField8(id) + 0x17A3);
@@ -365,9 +365,9 @@ clFlowRoulette::~clFlowRoulette()
         input->held = 0;
         input->edge = 0;
     }
-    lbl_806D1264[0] = selected[0];
-    lbl_806D1264[1] = selected[1];
-    lbl_806D1264[2] = selected[2];
+    g_roundItemChoices[0] = selected[0];
+    g_roundItemChoices[1] = selected[1];
+    g_roundItemChoices[2] = selected[2];
     for (int i = 0; i < 5; ++i) {
         if (groups[i]) {
             delete groups[i];

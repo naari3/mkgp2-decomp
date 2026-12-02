@@ -8,4 +8,3 @@ int Rand_RangeInt(int min, int max) {
     }
     return value;
 }
-#pragma exceptions reset

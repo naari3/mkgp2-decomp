@@ -184,7 +184,6 @@ void StarItem_BoundToVictimTick(Item *item, StarWork *work)
     if (FinalLapCoinJump_CheckActiveForObject(work->target)) item->visible = 0;
     else item->visible = 1;
 }
-#pragma exceptions reset
 
 /* === extracted from auto_StarItem_FallRecover_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -219,7 +218,6 @@ extern const float lbl_806D6458;
 /* --- forward decls --- */
 void StarItem_FallRecoveryTick(Item *, StarWork *);
 
-#pragma exceptions on
 void StarItem_FallRecoveryTick(Item *item, StarWork *work)
 {
     Vec3 initialRoot, followingRoot, initialPosition, groundPosition;
@@ -274,7 +272,6 @@ void StarItem_FallRecoveryTick(Item *item, StarWork *work)
     if (FinalLapCoinJump_CheckActiveForObject(work->target)) item->visible = 0;
     else item->visible = 1;
 }
-#pragma exceptions reset
 
 /* === extracted from auto_StarItem_FlightAndLo_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -371,7 +368,6 @@ typedef struct StarFlightConstants {
 } StarFlightConstants;
 extern StarFlightConstants StarItem_FlightAndLockOnTick_rodata_8032FF60;
 
-#pragma exceptions on
 void StarItem_FlightAndLockOnTick(Item *item, StarWork *work)
 {
     Vec3 joint, wallNormal, wallPoint, correction, renderPos, renderRot, groundPos, hitPos, approachPos, approachVelocity, burstPos;
@@ -546,7 +542,6 @@ void StarItem_FlightAndLockOnTick(Item *item, StarWork *work)
         break;
     }
 }
-#pragma exceptions reset
 
 /* === extracted from auto_StarItem_Tick_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -624,7 +619,6 @@ static inline void StarItem_SpinDownTick(Item *item, StarWork *work)
     Item_DecayVelocityScalar(item, lbl_806D6430);
 }
 
-#pragma exceptions on
 void StarItem_Tick(Item *item)
 {
     StarWork *work = (StarWork *)((unsigned char *)item + 0xEC);
@@ -722,5 +716,4 @@ void StarItem_Tick(Item *item)
         work->timer4--;
     }
 }
-#pragma exceptions reset
 

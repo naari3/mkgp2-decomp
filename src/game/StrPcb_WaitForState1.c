@@ -16,7 +16,6 @@ static inline u8 HasErr(StrPcbCmd *pcb)
     }
     return pcb->stickyError5C;
 }
-#pragma exceptions on
 int StrPcb_WaitForState1(StrPcbCmd *pcb)
 {
     int timeout;
@@ -46,4 +45,3 @@ int StrPcb_WaitForState1(StrPcbCmd *pcb)
     }
     return 1;
 }
-#pragma exceptions reset

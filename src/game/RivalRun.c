@@ -73,7 +73,6 @@ struct clCGameRB : clCGame {
     static clCGameRB *CheckType(clJobRunner *);
 };
 
-#pragma cplusplus reset
 C_REGION_BEGIN
 
 typedef struct RRLight {
@@ -684,7 +683,6 @@ float RivalRun_RivalAIUpdate_data_806CF61C = 100.0f;
 float RivalRun_RivalAIUpdate_data_806CF620 = 1.0f;
 #pragma force_active reset
 C_REGION_END
-#pragma cplusplus on
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): an uncalled
  * type check puts the RTTI names "clCGameRB",
  * "clCGame" (.sdata2) and "clJobRunner" here in the pool, ahead of the
@@ -724,8 +722,8 @@ extern void HSD_StateInvalidate(int);
 
 /* --- extern decls: sda21-referenced data --- */
 extern void *lbl_806D109C;
-extern void *lbl_806D10AC;
-extern void *lbl_806D10D0;
+extern void *g_drawManager;
+extern void *g_itemBoxManager;
 extern unsigned int lbl_806DC190;
 extern unsigned int lbl_806DC1B0;
 extern unsigned int lbl_806DC1B8;
@@ -744,7 +742,7 @@ C_REGION_END
 void clCGameRB::Draw() {
     if (self->active) {
         if (self->scene->BeginDraw() == 1) {
-            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
+            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(self->scene);
             SceneFog_Apply();
@@ -754,11 +752,11 @@ void clCGameRB::Draw() {
             Subsystem36c_DispatchPass2_Timed(self->environment);
             KartItem_RenderPipelinedWithEffects(self->rival->car, 0);
             ItemObjectManager_Render();
-            clItemBoxManager_Draw(SINGLETON_INSTANCE(lbl_806D10D0));
+            clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
             HudManager_DrawMasked(self->hud, lbl_806DC190);
             DrawEffect_TickAndCull();
-            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(lbl_806D10AC));
-            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(lbl_806D10AC));
+            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
+            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
             Subsystem36c_DispatchPass4_Timed(self->environment);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
@@ -774,7 +772,6 @@ void clCGameRB::Draw() {
 }
 #undef self
 
-#pragma exceptions reset
 #pragma cplusplus reset
 C_REGION_BEGIN
 
@@ -837,7 +834,7 @@ extern unsigned int g_raceEnded;
 extern unsigned int g_raceTimeRemaining;
 extern unsigned int g_weatherSystem;
 extern void *lbl_806D109C;
-extern void *lbl_806D10D0;
+extern void *g_itemBoxManager;
 extern unsigned int lbl_806D1290;
 extern unsigned int lbl_806D7380;
 extern const float lbl_806D7384;
@@ -868,7 +865,6 @@ struct RRInput {
     virtual float brake();
 };
 
-#pragma exceptions on
 /* Draw, Update and the dtor read the members through the RivalRunState view. */
 #define self ((RivalRunState *)this)
 int clCGameRB::Update()
@@ -961,14 +957,13 @@ int clCGameRB::Update()
         }
         self->resultFrames++;
     }
-    clItemBoxManager_Update(SINGLETON_INSTANCE(lbl_806D10D0));
+    clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
     if (g_weatherSystem) {
         fn_8016B32C((void *)g_weatherSystem);
     }
     return -2;
 }
 #undef self
-#pragma exceptions reset
 #pragma cplusplus reset
 C_REGION_BEGIN
 
@@ -1016,7 +1011,6 @@ extern const float lbl_806D739C;
  * [  0] 0x80135B7C size:0x380   global RivalRun_RivalAIUpdate
  */
 
-#pragma exceptions on
 
 void RivalRun_RivalAIUpdate(RRRivalAI *self) {
     float steer;
@@ -1112,7 +1106,6 @@ void RivalRun_RivalAIUpdate(RRRivalAI *self) {
     }
 }
 
-#pragma exceptions reset
 
 
 /* === extracted from auto_RivalRun_UpdatePathF_text === */
@@ -1293,7 +1286,6 @@ static inline void RR_Follow(RRPathFollower *pf, RRVec3 *pts, int last, const RR
     }
 }
 
-#pragma exceptions on
 void RivalRun_UpdatePathFollower(RRPathFollower *pf, const RRVec3 *pos) {
     RRVec3 *pts = RR_Routes(pf->lane)[pf->route].pts;
     int count = RR_Routes(pf->lane)[pf->route].count;
@@ -1305,7 +1297,6 @@ void RivalRun_UpdatePathFollower(RRPathFollower *pf, const RRVec3 *pos) {
     }
     RR_Follow(pf, pts, count - 1, pos, &rel);
 }
-#pragma exceptions reset
 
 /* === extracted from auto_RivalRun_RivalTactic_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -1405,7 +1396,6 @@ static inline float RivalRun_RandF(void) {
     return ((float *)lbl_80495994)[RR_MILLISECONDS() % 64];
 }
 
-#pragma exceptions on
 void RivalRun_RivalTactics(RRRivalAI *self) {
     RRVec3 other;
     RRVec3 me;
@@ -1567,7 +1557,6 @@ void RivalRun_RivalTactics(RRRivalAI *self) {
         self->itemCooldown = ((RRRivalInfo *)self->info)->itemCooldown + (int)(lbl_806D73C4 * RivalRun_RandF());
     }
 }
-#pragma exceptions reset
 
 /* === extracted from auto_RivalRun_CalcPathDis_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -1598,7 +1587,6 @@ float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to);
 
 
 /* --- asm function bodies (.text order = fn address order) --- */
-#pragma exceptions on
 float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to) {
     RRVec3 *pts = RR_Routes(pf->lane)[pf->route].pts;
     int count = RR_Routes(pf->lane)[pf->route].count;
@@ -1660,7 +1648,6 @@ float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to) {
     dist -= Vec3_Dot(&rel, &dir);
     return dist;
 }
-#pragma exceptions reset
 
 /* === extracted from auto_RivalRun_Destroy_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -1694,8 +1681,8 @@ extern unsigned int g_objCollChecker;
 extern unsigned int g_raceCamera;
 extern unsigned int g_weatherSystem;
 extern void *lbl_806D109C;
-extern void *lbl_806D10AC;
-extern void *lbl_806D10D0;
+extern void *g_drawManager;
+extern void *g_itemBoxManager;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -1756,7 +1743,6 @@ static inline void RRDestroyRival(RRRival *rival)
     }
 }
 
-#pragma exceptions on
 /* Draw, Update and the dtor read the members through the RivalRunState view. */
 #define self ((RivalRunState *)this)
 clCGameRB::~clCGameRB()
@@ -1786,8 +1772,8 @@ clCGameRB::~clCGameRB()
         VfxSlotMgr_Shutdown();
         ClRomTable_PurgeAll();
         RankingTable_Init(GetRaceContextPtr());
-        delete (RRVirtual *)lbl_806D10D0;
-        lbl_806D10D0 = 0;
+        delete (RRVirtual *)g_itemBoxManager;
+        g_itemBoxManager = 0;
         SceneDrawList_Reset();
         delete (RRVirtual *)lbl_806D109C;
         lbl_806D109C = 0;
@@ -1795,12 +1781,11 @@ clCGameRB::~clCGameRB()
         clRom_PurgeAll();
         delete (RRVirtual *)g_courseData;
         g_courseData = 0;
-        delete (RRVirtual *)lbl_806D10AC;
-        lbl_806D10AC = 0;
+        delete (RRVirtual *)g_drawManager;
+        g_drawManager = 0;
     }
 }
 #undef self
-#pragma exceptions reset
 #pragma cplusplus reset
 C_REGION_BEGIN
 
@@ -1937,7 +1922,6 @@ struct RIWeatherSystem { char data[0x1B4]; RIWeatherSystem(int arg); };
 
 
 
-#pragma exceptions on
 clCGameRB::clCGameRB() {
     RIVec pos;
     float camA, camB;
@@ -2025,7 +2009,6 @@ clCGameRB::clCGameRB() {
     }
     SetResourceLoadingFlag(1);
 }
-#pragma exceptions reset
 #pragma cplusplus reset
 C_REGION_BEGIN
 
@@ -2033,7 +2016,6 @@ extern int PathManager_RegisterCarObject(void *path, float *x, float *y, float *
                                          void *car, void *render, int arg);
 C_REGION_END
 #pragma cplusplus on
-#pragma exceptions on
 
 RIRival::RIRival(RIPathManager *p, int startSlot, void *course) {
     int i;
@@ -2090,5 +2072,3 @@ RIRival::RIRival(RIPathManager *p, int startSlot, void *course) {
         }
     }
 }
-#pragma exceptions reset
-#pragma cplusplus reset

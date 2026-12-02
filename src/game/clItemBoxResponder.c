@@ -19,4 +19,3 @@ extern "C" void clItemBoxResponder_CmdGetWorldPos(clItemBoxResponder *self, floa
     self->GetWorldPos(x, y, z);
 }
 
-#pragma cplusplus reset

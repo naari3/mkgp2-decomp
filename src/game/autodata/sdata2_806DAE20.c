@@ -16,7 +16,6 @@ extern char lbl_803C5DA8[];
 extern char lbl_803C9BD0[];
 extern char lbl_803D3AB0[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 const float lbl_806DAE20 = 2e+03f;

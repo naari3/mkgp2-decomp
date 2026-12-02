@@ -152,8 +152,8 @@ extern "C" LoaderDelete162 *DemoRace_Destroy(LoaderDelete162 *s, short flag) {
         s->scene = 0;
         s->environment = 0;
         SetPlayerCarObject(0);
-        delete (DeleteObject162 *)lbl_806D10D0;
-        lbl_806D10D0 = 0;
+        delete (DeleteObject162 *)g_itemBoxManager;
+        g_itemBoxManager = 0;
         CoinSystem_Shutdown();
         g_raceCamera = 0;
         ProcessSystemTick(0);
@@ -169,8 +169,8 @@ extern "C" LoaderDelete162 *DemoRace_Destroy(LoaderDelete162 *s, short flag) {
         HSD_RandSeedPtr = (unsigned int *)s->seed;
         RandSeedDebug_SetEnable(s->randDebug);
         ProcessSystemTick(0);
-        delete lbl_806D10AC;
-        lbl_806D10AC = 0;
+        delete g_drawManager;
+        g_drawManager = 0;
         SpriteHandle_ResetAll();
         clRom_PurgeAll();
         ProcessSystemTick(0);
@@ -286,10 +286,10 @@ extern "C" int DemoRace_Tick(LoaderTick163 *s) {
     Jyugemu_ReverseFlag_Tick(s->reverseFlag);
     LapBannerScene_UpdateAndDriveAnim(s->banner);
     CourseEnvironment_UpdateAndCullZones_Timed(s->environment);
-    CObj_LoadProjMatrix(s->scene, &Scene_80163EF4_bss_80677CE8);
-    CObj_ApplyScissor(s->scene, &Scene_80163EF4_bss_80677CF4);
+    CObj_LoadProjMatrix(s->scene, &g_playDemoProjMtx);
+    CObj_ApplyScissor(s->scene, &g_playDemoScissor);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(Scene_80163EF4_bss_80677CE8, Scene_80163EF4_bss_80677CF4);
+    VfxSlotMgr_Update(g_playDemoProjMtx, g_playDemoScissor);
     if (g_rendererGateFlag == 1 && (unsigned char)IsRaceStarted() == 1 && !g_raceEnded) {
         float zero = 0.0f;
         float raceTime = g_raceTimeRemaining;
@@ -368,9 +368,9 @@ extern "C" LoaderInit163 *DemoRace_Init(LoaderInit163 *s, int index, int record)
     SetReverseRoundFlag(demoEntries[index].reverse);
     g_courseVariantIdx = demoEntries[index].variant;
     g_roundIndex = 0;
-    lbl_806D1264[0] = 0x3d;
-    lbl_806D1264[1] = 0x2b;
-    lbl_806D1264[2] = 0x32;
+    g_roundItemChoices[0] = 0x3d;
+    g_roundItemChoices[1] = 0x2b;
+    g_roundItemChoices[2] = 0x32;
     s->recording = record;
     ProcessSystemTick(0);
     DebugPrintf(demoSizeFormat, 43200);
@@ -406,7 +406,7 @@ extern "C" LoaderInit163 *DemoRace_Init(LoaderInit163 *s, int index, int record)
     RaceSlot_InitSlot(sequence, 0, demoEntries[index].character, 1, 0);
     g_characterId = demoEntries[index].character;
     HSD_FObjForceLinearInterp(1);
-    lbl_806CF110 = 1;
+    g_itemChoiceMode = 1;
     SetLocalPcbRole(0);
     g_isCommHost = 0;
     g_spawnedKartCount = 6;
@@ -484,10 +484,10 @@ extern "C" LoaderInit163 *DemoRace_Init(LoaderInit163 *s, int index, int record)
     g_itemSelects[0] = select;
     ((CarObjectView *)g_carObjects[0])->itemSelect = select;
     ((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->itemSelect = g_itemSelects[0];
-    if (lbl_806CF110 == 1) {
-        ItemSelect_AddSlotItem(g_itemSelects[0], lbl_806D1264[0], 1);
-        ItemSelect_AddSlotItem(g_itemSelects[0], lbl_806D1264[1], 1);
-        ItemSelect_AddSlotItem(g_itemSelects[0], lbl_806D1264[2], 1);
+    if (g_itemChoiceMode == 1) {
+        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[0], 1);
+        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[1], 1);
+        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[2], 1);
     } else {
         ItemSelect_AddSlotItem(g_itemSelects[0], 0x3d, 1);
         ItemSelect_AddSlotItem(g_itemSelects[0], 0x2b, 1);
@@ -522,7 +522,7 @@ extern "C" LoaderInit163 *DemoRace_Init(LoaderInit163 *s, int index, int record)
     PreloadEffectResources(9);
     PreloadEffectResources(10);
     ProcessSystemTick(0);
-    for (int i = 0; i < (lbl_806CF110 == 1 ? 3 : 5); i++) {
+    for (int i = 0; i < (g_itemChoiceMode == 1 ? 3 : 5); i++) {
         unsigned char id = ItemSelect_GetSlotItemId(g_itemSelects[0], i);
         if (id) PreloadItemResources(id);
     }

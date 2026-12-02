@@ -53,7 +53,7 @@
 -        int count;
 +    inline int RecvByteCount(unsigned char *c, int &count)
 +    {
-         if (fn_80293290(1, &count) == 0) {
+         if (AmUart_GetRxCount(1, &count) == 0) {
              if (count <= 0) {
                  return 5;
 @@ -141,6 +150,12 @@

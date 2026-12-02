@@ -6,14 +6,14 @@ void SpritePairOwner_FadeIn(CoinPrompt *);
 void SpritePairOwner_FadeOut(CoinPrompt *);
 void SpritePairOwner_Tick(CoinPrompt *);
 void fn_802321D4(ItemMsgWnd *);
-void ChoicePanel_Update(CoinPopupDetail *, int, int);
+void ChoicePanel_Update(ChoicePanel *, int, int);
 static inline void CounterDraw(CoinCounter *c, const char *base) {
     char buf[0x80];
     int idx;
     int credits = CreditMgr_GetCreditCount(c->slot);
     FlowPanel_Update(c->window, GetInput()->held == 1);
     if (c->done != 1) {
-        idx = lbl_80598A60.coin ? 1 : 0;
+        idx = g_backupData.coin ? 1 : 0;
         if (isJapanese() == 0) {
             sprintf(buf, lbl_806D0970[idx], credits);
             FlowPanel_SetText(c->window, buf, 1);

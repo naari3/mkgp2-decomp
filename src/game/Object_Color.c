@@ -39,4 +39,3 @@ void Object_SetColorAlphaOnly(ColorObject *obj, float a, void *model) {
     }
 }
 
-#pragma exceptions reset

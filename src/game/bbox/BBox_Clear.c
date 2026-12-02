@@ -58,7 +58,6 @@ static inline void DeleteOuter(BBox *box) {
         MemoryManager_TimedFree(box);
     }
 }
-#pragma auto_inline off
 void BBox_Clear(BBox *box) {
     if (box->next) {
         DeleteOuter(box->next);
@@ -71,4 +70,3 @@ void BBox_Clear(BBox *box) {
     ClearEntries(box);
     ClearBounds(box);
 }
-#pragma auto_inline reset

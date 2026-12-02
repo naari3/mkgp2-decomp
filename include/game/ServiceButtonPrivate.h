@@ -58,7 +58,7 @@ void ClSound_Shutdown(); void InputMgr_Shutdown(); void StrPcb_Shutdown();
 void MemoryManager_TimedFree(void *); void MemoryManager_Free(void *);
 void PlayStats_ShutdownStub(); void Backup_Shutdown(); void AcLib_Shutdown();
 void *OSGetArenaHi(); void *memset(void *,int,unsigned long);
-void fn_80287EE4(int,void *);
+void AmBoot_Reboot(int,void *);
 }
 void *operator new(size_t);
 void operator delete(void *);

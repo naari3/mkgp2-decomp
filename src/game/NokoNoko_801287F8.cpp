@@ -7,7 +7,6 @@ extern unsigned char lbl_806D708C[5];
 /*
  * 0x801287F8..0x8012A5AC: Noko Noko challenge and time trial scene.
  */
-#pragma cplusplus on
 
 typedef struct { float x, y, z; } Vec;
 void *operator new(size_t size);
@@ -178,8 +177,8 @@ void SceneFog_Apply(void);
 void HudManager_DrawMasked(void *hud, unsigned int mask);
 void HudManager_DrawAll(void *hud);
 extern VObj *lbl_806D109C;
-extern VObj *lbl_806D10AC;
-extern VObj *lbl_806D10D0;
+extern VObj *g_drawManager;
+extern VObj *g_itemBoxManager;
 extern const float lbl_806D7048;
 extern unsigned int lbl_806DC190;
 extern unsigned int lbl_806DC1B0;
@@ -333,8 +332,6 @@ static const char NkCourseHeaderName[] = "item_center_joint";
 
 
 
-#pragma exceptions on
-#pragma readonly_strings on
 /* NokoNokoChallenge_Update (0x801289B8): per-frame update of the Noko Noko
  * challenge. Same frame shape as MiniGame_CoinChallenge_Update; adds the
  * DK-coin shots fired at hit shells (CGameCoin.hpp inline), the defeated
@@ -591,7 +588,6 @@ static inline int NkShouldHoldBrake(float accel, float brake) {
 static const char s_lakituFile[20] = "jyugemu_start.dat";
 static const char s_coinFile[16] = "mario_coin.dat";
 static const char s_kiraFile[16] = "k_kira13.dat";
-#pragma exceptions reset
 
 static inline int RefDec(HsdObj *o)
 {
@@ -622,7 +618,6 @@ static inline void ObjUnref(HsdObj *o)
  * The TU owns .rodata 0x803561E8..0x80356708, so the icon table and the
  * model file names are addressed off one pool base (r30). Mangled names
  * are mapped in tools/extab_user_renames.json. */
-#pragma exceptions on
 
 #include "game/types/KartDriver.h"
 
@@ -961,15 +956,15 @@ clCGameDK::~clCGameDK()
         VfxSlotMgr_Shutdown();
         ClRomTable_PurgeAll();
         RankingTable_Init(GetRaceContextPtr());
-        delete lbl_806D10D0;
-        lbl_806D10D0 = 0;
+        delete g_itemBoxManager;
+        g_itemBoxManager = 0;
         SceneDrawList_Reset();
         delete lbl_806D109C;
         lbl_806D109C = 0;
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
-        delete lbl_806D10AC;
-        lbl_806D10AC = 0;
+        delete g_drawManager;
+        g_drawManager = 0;
 }
 
 int clCGameDK::Update()
@@ -1152,8 +1147,8 @@ void clCGameDK::Draw()
         return;
     }
     if (self->scene->IsReady() == 1) {
-        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
-        clDrawMan_SetMaxClipZ(SINGLETON_INSTANCE(lbl_806D10AC), lbl_806D7048);
+        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_SetMaxClipZ(SINGLETON_INSTANCE(g_drawManager), lbl_806D7048);
         TransparentDraw_SortAndDispatch();
         CObj_DebugVizPathFlush(self->scene);
         SceneFog_Apply();
@@ -1162,13 +1157,13 @@ void clCGameDK::Draw()
         CourseEnvironment_RenderObjects_Timed(self->env);
         NokoNoko_Render();
         self->x44->Draw();
-        clItemBoxManager_Draw(SINGLETON_INSTANCE(lbl_806D10D0));
+        clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
         Subsystem36c_DispatchPass2_Timed(self->env);
         ItemObjectManager_Render();
         self->x30->Draw();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(lbl_806D10AC));
-        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(lbl_806D10AC));
+        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
         Subsystem36c_DispatchPass4_Timed(self->env);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);

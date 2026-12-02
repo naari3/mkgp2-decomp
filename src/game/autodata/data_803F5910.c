@@ -12,7 +12,6 @@ extern char lbl_802E9F00[];
 extern char lbl_802E9F1C[];
 extern char lbl_802E9F38[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 char *LakituStart_UpdateCountdown_data_803F5910[6] = {

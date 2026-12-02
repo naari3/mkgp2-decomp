@@ -737,7 +737,7 @@ int AI_GetCollidedObject(clEnemyThink *self) {
     return 0;
 }
 
-unsigned char fn_801E6DD4(clEnemyThink *self) {
+unsigned char AI_HasItemBoxHit(clEnemyThink *self) {
     return self->flag94;
 }
 
@@ -799,7 +799,7 @@ void KartController_SetTargetSpeed(clEnemyThink *self, float a, float b) {
     self->f90 = a;
 }
 
-void fn_801E6C54(clEnemyThink *self, unsigned char v) {
+void AI_SetItemBoxHit(clEnemyThink *self, unsigned char v) {
     self->flag94 = v;
 }
 

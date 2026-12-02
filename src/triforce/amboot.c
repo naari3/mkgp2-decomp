@@ -4,7 +4,7 @@
 #include <string.h>
 
 extern s32 DVDCmd67Sync(DVDCommandBlock* block, u32 arg);
-extern void fn_80286774(void);
+extern void DIKey_Restore(void);
 
 static const GXRenderModeObj Mode0 = {
     24, 640, 480, 480, 40, 0, 640, 480, VI_XFBMODE_DF, GX_FALSE, GX_FALSE,
@@ -59,7 +59,7 @@ static inline s32 SetSaveRegion(void* save, u32 size) {
     return 0;
 }
 
-s32 fn_80287EE4(u32 mode, void* save) {
+s32 AmBoot_Reboot(u32 mode, void* save) {
     DVDCommandBlock block;
     s32 ret;
 
@@ -69,7 +69,7 @@ s32 fn_80287EE4(u32 mode, void* save) {
     } else {
         DVDCmd67Sync(&block, 0);
     }
-    fn_80286774();
+    DIKey_Restore();
     GXAbortFrame();
     VISetBlack(TRUE);
     VIFlush();
@@ -82,7 +82,7 @@ s32 fn_80287EE4(u32 mode, void* save) {
     return 1;
 }
 
-s32 fn_80287FDC(void* buf) {
+s32 AmBoot_GetSavedRegion(void* buf) {
     void* start;
     void* end;
 

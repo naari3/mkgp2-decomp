@@ -65,13 +65,13 @@ struct FlowPanel {
     FlowPanel();
 };
 
-struct CoinPopupDetail {
+struct ChoicePanel {
     char pad00[0x10];
     int state;
     int pad14;
     int mode;
     char pad1C[0x8C - 0x1C];
-    CoinPopupDetail(int a, int b, int c);
+    ChoicePanel(int a, int b, int c);
     int Mode() { return state < 2 ? 2 : mode; }
     unsigned char Closed() { return state == 6; }
 };
@@ -87,9 +87,9 @@ struct PcbMode {
 struct RankLog;
 
 extern "C" {
-extern ItemMsgWnd *lbl_806D1A88;
-extern RankLog *lbl_806D10A0;
-extern unsigned char lbl_806D17F0;
+extern ItemMsgWnd *g_flowCardFader;
+extern RankLog *g_rankLog;
+extern unsigned char g_continueChosen;
 extern unsigned char lbl_806D17F1;
 /* fn_80226640 sets this timeout to 1200 at startup. MWCC sees the
  * original const object here; the host declaration follows the C initializer. */
@@ -152,9 +152,9 @@ void UiSE_CountdownTick(int t);
 void UiSE_Decide2(void);
 void TitleStats_ResetRaceStagingState(RankLog *log);
 void RankLog_OnRoundComplete(RankLog *log);
-void ChoicePanel_dtor(CoinPopupDetail *p, int flag);
-void ChoicePanel_Draw(CoinPopupDetail *p);
-void ChoicePanel_Update(CoinPopupDetail *p, int dir, bool b);
+void ChoicePanel_dtor(ChoicePanel *p, int flag);
+void ChoicePanel_Draw(ChoicePanel *p);
+void ChoicePanel_Update(ChoicePanel *p, int dir, bool b);
 void SpriteAnim_Draw(Sprite *spr);
 unsigned char SpriteAnim_IsPlaying(Sprite *spr);
 void Sprite_SetupAnim(Sprite *spr, int anim, int loop, int arg);
@@ -197,11 +197,11 @@ inline void SpriteBox::SetAlpha(int a) {
 }
 
 static inline ItemMsgWnd *ItemMsg_Get() {
-    return lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88 = new ItemMsgWnd);
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new ItemMsgWnd);
 }
 
 static inline RankLog *GetRankLog() {
-    return lbl_806D10A0 == 0 ? (RankLog *)0 : lbl_806D10A0;
+    return g_rankLog == 0 ? (RankLog *)0 : g_rankLog;
 }
 
 static inline void SetPcbMode(int mode) {
@@ -225,7 +225,7 @@ struct NetJoinPopup {
     int state;
     int timer;
     bool ok;
-    CoinPopupDetail *popup;
+    ChoicePanel *popup;
     Sprite *spr;
     SpriteBox *boxes[3];
     NetJoinPopup();

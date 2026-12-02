@@ -22,7 +22,7 @@ struct RankLog;
 
 extern "C" {
 extern InputState *g_pInputState;
-extern RankLog *lbl_806D10A0;
+extern RankLog *g_rankLog;
 extern int lbl_806D12C0;
 extern int lbl_806D1ACC;
 extern int g_ccClass;
@@ -43,7 +43,7 @@ static inline InputState *GetInput() {
 }
 
 static inline RankLog *GetRankLog() {
-    return SINGLETON_INSTANCE(lbl_806D10A0);
+    return SINGLETON_INSTANCE(g_rankLog);
 }
 
 #include "game/types/clSceneInterface.h"

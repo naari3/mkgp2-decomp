@@ -501,7 +501,6 @@ extern char lbl_8038108C[];
 /* layout as declared in src/game/kartmove/KartMovement_UpdateSuspension.c */
 #include "game/types/SuspParam.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 SuspParam lbl_804963F8[2] = {

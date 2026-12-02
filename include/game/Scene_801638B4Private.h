@@ -49,7 +49,7 @@ extern const float lbl_806D88F0;
 extern const char lbl_80369C94[], lbl_80369CCC[];
 extern DeleteCar162 *g_carObjects[4];
 extern void *g_itemSelects[4];
-extern DeleteObject162 *lbl_806D10D0;
+extern DeleteObject162 *g_itemBoxManager;
 extern DeleteObject162 *lbl_806D109C;
 extern DeleteObject162 *g_courseData[2];
 extern unsigned int HSD_RandSeedPtr;

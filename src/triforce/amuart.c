@@ -8,10 +8,10 @@
 extern u8 JvsRing_GetByte(u8 ch);
 extern u16 JvsRing_Count(u8 ch);
 extern void JvsRing_Init(u8 ch, u8* buf, u16 size);
-extern BOOL fn_80282818(u8 ch, u8* data, u8 len);
-extern BOOL fn_802828B0(u8 ch, u8 v);
-extern BOOL fn_80282928(u8 a, u8 b, u8 c, u8 d, u8 e, u8 f);
-extern BOOL fn_80282A24(u8 a, u8 b, u8 c);
+extern BOOL BaseReq_UartWrite(u8 ch, u8* data, u8 len);
+extern BOOL BaseReq_UartStatus(u8 ch, u8 v);
+extern BOOL BaseReq_UartConfig1(u8 a, u8 b, u8 c, u8 d, u8 e, u8 f);
+extern BOOL BaseReq_UartConfig0(u8 a, u8 b, u8 c);
 extern JvsPort* Jvs_GetRings(void);
 extern u8* Jvs_GetTxResultPtr(void);
 
@@ -67,7 +67,7 @@ static inline s32 UartRead(s32 ch, u8* dst, s32* len) {
     return 0;
 }
 
-u8 fn_8029321C(s32 ch) {
+u8 AmUart_GetByte(s32 ch) {
     u8 ret;
     OSSemaphore* sem = &amuart_bss_806A1D60.sem;
 
@@ -81,7 +81,7 @@ u8 fn_8029321C(s32 ch) {
     return ret;
 }
 
-s32 fn_80293290(s32 ch, s32* out) {
+s32 AmUart_GetRxCount(s32 ch, s32* out) {
     s32 ret;
     OSSemaphore* sem = &amuart_bss_806A1D60.sem;
     u16 n;
@@ -103,7 +103,7 @@ s32 fn_80293290(s32 ch, s32* out) {
     return ret;
 }
 
-s32 fn_80293338(s32 ch, u8 b) {
+s32 AmUart_PutByte(s32 ch, u8 b) {
     OSSemaphore* sem = &amuart_bss_806A1D60.sem;
     s32 ret;
     s32 n;
@@ -155,20 +155,20 @@ s32 fn_8029345C(s32 ch, u8* data, u32 len) {
             }
             OSSignalSemaphore(sem);
         }
-        if (!fn_802828B0(ch, ret == 1)) {
+        if (!BaseReq_UartStatus(ch, ret == 1)) {
             ret = 1;
         }
         if (ret != 0) {
             return ret;
         }
     }
-    if (!fn_80282818(ch, data, len)) {
+    if (!BaseReq_UartWrite(ch, data, len)) {
         ret = 1;
     }
     return ret;
 }
 
-s32 fn_80293580(void) {
+s32 AmUart_Update(void) {
     UartChan* c;
     OSSemaphore* sem = &amuart_bss_806A1D60.sem;
     s32 err = 0;
@@ -182,10 +182,10 @@ s32 fn_80293580(void) {
         if (c->cfgPending != 0) {
             c->cfgPending = 0;
             if (ch == 0) {
-                if (!fn_80282A24(((u8*)&c->cfg)[0], ((u8*)&c->cfg)[1], ((u8*)&c->cfg)[2])) {
+                if (!BaseReq_UartConfig0(((u8*)&c->cfg)[0], ((u8*)&c->cfg)[1], ((u8*)&c->cfg)[2])) {
                     err |= 1;
                 }
-            } else if (!fn_80282928(((u8*)&c->cfg)[0], ((u8*)&c->cfg)[1], ((u8*)&c->cfg)[2],
+            } else if (!BaseReq_UartConfig1(((u8*)&c->cfg)[0], ((u8*)&c->cfg)[1], ((u8*)&c->cfg)[2],
                                     ((u8*)&c->cfg)[3], ((u8*)&c->cfg)[4], ((u8*)&c->cfg)[5])) {
                 err |= 2;
             }
@@ -209,7 +209,7 @@ s32 fn_80293580(void) {
     return err;
 }
 
-s32 fn_802937C8(s32 ch, u16 max) {
+s32 AmUart_SetMaxRead(s32 ch, u16 max) {
     UartChan* c;
 
     if (ch < 0 || ch > 1 || max > 0x7F) {
@@ -220,7 +220,7 @@ s32 fn_802937C8(s32 ch, u16 max) {
     return 0;
 }
 
-s32 fn_80293808(void) {
+s32 AmUart_Close1(void) {
     UartChan* c = &amuart_bss_806A1D60.chan[1];
     OSSemaphore* sem = &amuart_bss_806A1D60.sem;
 
@@ -231,7 +231,7 @@ s32 fn_80293808(void) {
     return 0;
 }
 
-s32 fn_80293860(u8* txBuf, u16 txSize, u8* rxBuf, u16 rxSize, UartCfg* cfg) {
+s32 AmUart_Open1(u8* txBuf, u16 txSize, u8* rxBuf, u16 rxSize, UartCfg* cfg) {
     OSSemaphore* sem;
     UartChan* c = &amuart_bss_806A1D60.chan[1];
     u8* info;
@@ -264,7 +264,7 @@ s32 fn_80293860(u8* txBuf, u16 txSize, u8* rxBuf, u16 rxSize, UartCfg* cfg) {
     return 0;
 }
 
-s32 fn_80293998(void) {
+s32 AmUart_Close0(void) {
     OSSemaphore* sem = &amuart_bss_806A1D60.sem;
 
     OSWaitSemaphore(sem);
@@ -274,7 +274,7 @@ s32 fn_80293998(void) {
     return 0;
 }
 
-s32 fn_802939F0(u8* txBuf, u16 txSize, u8* rxBuf, u16 rxSize, u8* cfg) {
+s32 AmUart_Open0(u8* txBuf, u16 txSize, u8* rxBuf, u16 rxSize, u8* cfg) {
     OSSemaphore* sem;
     UartChan* c = &amuart_bss_806A1D60.chan[0];
     u8* info;
@@ -302,7 +302,7 @@ s32 fn_802939F0(u8* txBuf, u16 txSize, u8* rxBuf, u16 rxSize, u8* cfg) {
     return 0;
 }
 
-s32 fn_80293AF0(void) {
+s32 AmUart_CloseAll(void) {
     OSSemaphore* sem = &amuart_bss_806A1D60.sem;
     UartChan* c;
 
@@ -318,7 +318,7 @@ s32 fn_80293AF0(void) {
     return 0;
 }
 
-s32 fn_80293B74(void) {
+s32 AmUart_Init(void) {
     memset(&amuart_bss_806A1D60, 0, sizeof(UartState));
     OSInitSemaphore(&amuart_bss_806A1D60.sem, 1);
     return 0;

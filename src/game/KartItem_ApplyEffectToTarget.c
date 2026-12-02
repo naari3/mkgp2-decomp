@@ -25,12 +25,12 @@ void ItemEffectBus_OrMask(EffectBus *bus, unsigned long long mask);
 void ItemHit_CommonKnockdown(unsigned char *owner, void *arg);
 signed char ItemClass_GetFlagByte1(int kind);
 void RankLog_OnOpponentDefeated(void *log, int team, int flag);
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 }
 
 static inline void *RankLog_Get(void)
 {
-    void *log = lbl_806D10A0;
+    void *log = g_rankLog;
     if (log == 0) {
         log = 0;
     }
@@ -82,4 +82,3 @@ extern "C" void KartItem_ApplyEffectToTarget(unsigned char *item, unsigned char 
     }
     }
 }
-#pragma cplusplus off

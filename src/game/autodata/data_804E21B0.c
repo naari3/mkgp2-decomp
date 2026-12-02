@@ -57,7 +57,6 @@ extern char __RTTI__14clEnemyHitJump[];
 /* layout as declared in src/game/clEnemyParam_FillItemListIds.c */
 #include "game/types/EnemyItemListEntry.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 LateralOffsetEntry g_lateralOffsetTable[1] = {

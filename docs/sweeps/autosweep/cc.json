@@ -1005,7 +1005,7 @@
  },
  {
   "unit": "main/game/mapobject/fn_8017BCF8",
-  "src": "src/game/mapobject/fn_8017BCF8.cpp",
+  "src": "src/game/mapobject/clModelM_Ctor.cpp",
   "obj": "game/mapobject/fn_8017BCF8",
   "fns": [
    [
@@ -4023,19 +4023,19 @@
   "obj": "triforce/random_nm1",
   "fns": [
    [
-    "fn_802867B8",
+    "AmRand_Range",
     88.48837
    ],
    [
-    "fn_80286864",
+    "AmRand_Chance",
     84.80769
    ]
   ],
   "claimed": false,
   "version": "1.2.5n",
   "base": {
-   "fn_802867B8": 41,
-   "fn_80286864": 84
+   "AmRand_Range": 41,
+   "AmRand_Chance": 84
   },
   "hits": [],
   "improved": []
@@ -4082,7 +4082,7 @@
   "obj": "triforce/jvsio",
   "fns": [
    [
-    "fn_80282CDC",
+    "BaseReq_GetBoardInfo",
     90.68627
    ],
    [
@@ -4094,17 +4094,17 @@
     89.6138
    ],
    [
-    "fn_802854B0",
+    "JvsReq_End",
     95.918365
    ]
   ],
   "claimed": false,
   "version": "1.2.5n",
   "base": {
-   "fn_80282CDC": 26,
+   "BaseReq_GetBoardInfo": 26,
    "JvsTx_OnTransferDone": 419,
    "JvsRx_DecodeReplies": 1126,
-   "fn_802854B0": 20
+   "JvsReq_End": 20
   },
   "hits": [],
   "improved": []
@@ -4260,14 +4260,14 @@
   "obj": "triforce/amcoin_nm1",
   "fns": [
    [
-    "fn_802895E4",
+    "AmCoin_UpdateChute",
     96.772575
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_802895E4": 344
+   "AmCoin_UpdateChute": 344
   },
   "hits": [],
   "improved": []
@@ -4278,14 +4278,14 @@
   "obj": "triforce/amcoin_nm2",
   "fns": [
    [
-    "fn_8028A3EC",
+    "AmCoin_ApplyConfigBytes",
     99.485985
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_8028A3EC": 11
+   "AmCoin_ApplyConfigBytes": 11
   },
   "hits": [],
   "improved": []
@@ -4296,14 +4296,14 @@
   "obj": "triforce/amjvs_nm2",
   "fns": [
    [
-    "fn_8028A934",
+    "AmJvs_DecCoinNoLock",
     99.55224
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_8028A934": 6
+   "AmJvs_DecCoinNoLock": 6
   },
   "hits": [],
   "improved": []
@@ -4314,7 +4314,7 @@
   "obj": "triforce/amjvs_nm3",
   "fns": [
    [
-    "fn_8028AAC0",
+    "AmJvs_GetCoinsNoLock",
     96.14942
    ],
    [
@@ -4325,7 +4325,7 @@
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_8028AAC0": 48,
+   "AmJvs_GetCoinsNoLock": 48,
    "AmJvs_GetCoin": 29
   },
   "hits": [],
@@ -4345,7 +4345,7 @@
     99.69512
    ],
    [
-    "fn_8028CB64",
+    "Net_WaitIrq",
     96.54929
    ],
    [
@@ -4358,7 +4358,7 @@
   "base": {
    "fn_8028C1B8": 134,
    "fn_8028C644": 16,
-   "fn_8028CB64": 18,
+   "Net_WaitIrq": 18,
    "NetChan_Alloc": 55
   },
   "hits": [],
@@ -4434,14 +4434,14 @@
   "obj": "triforce/acsocket_nm6",
   "fns": [
    [
-    "fn_80292AD8",
+    "AcSock_WriteTxChunk",
     89.38356
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_80292AD8": 48
+   "AcSock_WriteTxChunk": 48
   },
   "hits": [],
   "improved": []
@@ -4452,7 +4452,7 @@
   "obj": "triforce/acsocket_nm7",
   "fns": [
    [
-    "fn_80292D18",
+    "AcSock_ReadRxChunk",
     96.268654
    ],
    [
@@ -4460,16 +4460,16 @@
     98.82653
    ],
    [
-    "fn_80293070",
+    "AcSock_Init",
     74.09346
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_80292D18": 16,
+   "AcSock_ReadRxChunk": 16,
    "acReadResponse": 336,
-   "fn_80293070": 487
+   "AcSock_Init": 487
   },
   "hits": [],
   "improved": []

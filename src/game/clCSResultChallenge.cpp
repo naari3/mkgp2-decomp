@@ -176,7 +176,6 @@ void clCSKartModel_Animate(void *m);
 void clCSKartModel_PlayPlacedAnim(void *m);
 void clCSKartModel_PlayWinAnim(void *m);
 void __ct__13clCSKartModelFiUc(void *m, int kart, int flag);
-void fn_801680A0(int layer, const unsigned short *s, float x, float y, ...);
 float LUT_CosineDeg(float a);
 int FaceEffect_GetNameRes(int a, int b, int c);
 extern const float lbl_806D6DE4;
@@ -232,7 +231,7 @@ void SpritePairOwner_FadeOut(void *box);
 void SpritePairOwner_FadeIn(void *box);
 unsigned char get_title_result(void *p, int *a, int *b, int flag);
 void wcscpy(void *dst, const short *src);
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 extern const float lbl_806D7D60;
 extern const float lbl_806D7D68;
 extern unsigned int lbl_806D7DF8;
@@ -267,8 +266,6 @@ extern void HSD_StateInvalidate();
 extern void SpriteHandle_DrawAllLayersThunk2();
 extern void PreviewModel_RenderLayer();
 extern void Stop__16clCSPartsConquerFv();
-extern void fn_80167F24();
-void fn_80169334(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
 extern void SpriteAnim_Draw();
 extern void FaceEffect_GetSlotRes();
 extern void FaceEffect_GetRes();
@@ -302,9 +299,6 @@ int Item_GetDescriptorField0(int item, int a);
 int Item_GetDescriptorField8(int item);
 float *ItemClass_GetColor(int a);
 extern void Chara_GetName();
-extern void fn_801685A4();
-void fn_80168798(void *obj, const char *s, float x, float y, float a, ...);
-void fn_801695E0(void *obj, int id, int flag, float x, float y, float a);
 extern void TexMgr_SetScale();
 const char *Item_GetLocalizedName(int item);
 extern const float lbl_806D7E58;
@@ -322,12 +316,10 @@ extern unsigned int lbl_806D7E84;
 extern unsigned int lbl_806D7E88;
 extern unsigned int lbl_806D7E94;
 extern unsigned int lbl_806D7E98;
-extern unsigned int clCSSceneAccolade_data_8048F0FC[];
+extern unsigned int g_accoladeWinnerText[];
 int Item_GetDescriptorFieldC(int item);
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
-void fn_80168B90(void *obj, const char *s, float x, float y, float r, float g, float b, float a, ...);
-void fn_80168D84(void *obj, const char *s, float x, float y, float a, ...);
 const char *Item_GetLocalizedVariantText(int item, int line);
 extern unsigned int lbl_806D7E9C;
 extern unsigned int lbl_806D7EA0;
@@ -385,7 +377,7 @@ extern void __dynamic_cast();
 extern void has_title_changed();
 extern unsigned int g_ccClass;
 extern unsigned int g_roundIndex;
-extern unsigned int lbl_806D17F0;
+extern unsigned int g_continueChosen;
 extern unsigned int lbl_806D17F2;
 extern unsigned int lbl_806D7EE8;
 extern unsigned int lbl_806D7EEC;
@@ -407,7 +399,7 @@ void ChallengeResultHud_AnimExtra(struct HudResSet *o);
 void Draw__19clCSResultChallengeFv(StepHolder *self);
 void Update__19clCSResultChallengeFv(StepHolder *self);
 struct RecordPanel *__dt__19clCSResultChallengeFv(struct RecordPanel *self, short flag);
-void fn_801493B0(CountList *self);
+void clCSResultGP_DrawModels(CountList *self);
 void Draw__12clCSResultGPFv(CdHolder *self);
 void Update__12clCSResultGPFv(struct CountListFull *self);
 struct CountListFull *__dt__12clCSResultGPFv(struct CountListFull *self, short flag);
@@ -579,10 +571,10 @@ struct ObjPair {
 
 
 
-class RecSprite : public VObj {
+class clCSModel : public VObj {
 public:
     char pad4[0x1C];
-    RecSprite(const char *file, int flag);
+    clCSModel(const char *file, int flag);
 };
 
 struct RecFx {
@@ -654,7 +646,7 @@ struct TexIdPair {
 /* .rodata 0x80362778..0x80362858 (record HUD). */
 extern const float clCSResultChallenge_rodata_80362778[3] = {0.0f, 0.0f, 0.0f};
 static const float sRecordModelPos[3] = {0.0f, 0.0f, -5.0f};
-extern const TexIdPair clCSResultChallenge_rodata_80362790[8] = {
+extern const TexIdPair g_challengeCupTexIds[8] = {
     {0, 0}, {0x8D, 0x92}, {0x8E, 0x93}, {0x8E, 0x93},
     {0x8F, 0x94}, {0, 0}, {0x8B, 0x90}, {0x8C, 0x91},
 };
@@ -681,9 +673,9 @@ extern "C" void clCSResultChallenge_Load(void) {
     TexMgr_Apply(&tm);
     int idx = g_cupId - 8;
     if (idx != 9 && idx != 6) {
-        TexMgr_SetTexture(&tm, GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].a, -1));
+        TexMgr_SetTexture(&tm, GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].a, -1));
         TexMgr_Apply(&tm);
-        TexMgr_SetTexture(&tm, GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].b, -1));
+        TexMgr_SetTexture(&tm, GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
         TexMgr_Apply(&tm);
     }
 }
@@ -1165,8 +1157,8 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
         int len1, len2, n, m, total;
         float x0, x;
         flagC = 1;
-        len1 = strlen(GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].a, -1));
-        len2 = strlen(GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].b, -1));
+        len1 = strlen(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].a, -1));
+        len2 = strlen(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
         n = 1;
         if (param / 10 > 0) n = 2;
         if (param / 100 > 0) n = 3;
@@ -1190,8 +1182,8 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
             x += (float)m * w / (float)n;
         }
         TexMgr_SetPos(&texts[2], x, lbl_806D7CD0);
-        TexMgr_SetTexture((TextManager *)&texts[1], GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].a, -1));
-        TexMgr_SetTexture((TextManager *)&texts[2], GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].b, -1));
+        TexMgr_SetTexture((TextManager *)&texts[1], GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].a, -1));
+        TexMgr_SetTexture((TextManager *)&texts[2], GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
     }
     if (isJapanese() == 1) {
         texts[0].y = lbl_806D7CD4;
@@ -1208,7 +1200,7 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
 #pragma use_lmw_stmw on
 clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int id)
     : clCTaskInterface(id), active(act), layer(ly), state(0), t(lbl_806D7C2C), mode(md),
-      m24(new RecSprite(sRecordCoinModel, 0)), m28(new RecSprite(sRecordKiraModel, 1)),
+      m24(new clCSModel(sRecordCoinModel, 0)), m28(new clCSModel(sRecordKiraModel, 1)),
       f90(new RecFx), counter(0), step(new HudResSet(Clamp_Int(GetCoinCount(), 0, 15), md, ly)) {
     int i;
     glow = 0;

@@ -10,15 +10,15 @@ enum { PLAYER_STRIDE = 4, ANALOG_BASE = 4, COUNTER_BASE = 12 };
 
 extern volatile unsigned short g_jvsPlayerButtons[16];
 extern unsigned short g_jvsOperatorBits[16];
-extern int fn_8028B090(void);
-extern int fn_8028B0B4(void);
-extern int fn_8028AF48(int node, unsigned char *players, unsigned char *width);
-extern int fn_8028A808(int node, unsigned char *channels, unsigned char *width);
-extern int fn_8028ACEC(int node, unsigned char *counters);
-extern int fn_8028AE64(int node, unsigned char player, unsigned char byte);
+extern int AmJvs_GetBaseStatus(void);
+extern int AmJvs_GetNodeCount(void);
+extern int AmJvs_GetSwitchInfo(int node, unsigned char *players, unsigned char *width);
+extern int AmJvs_GetAnalogInfo(int node, unsigned char *channels, unsigned char *width);
+extern int AmJvs_GetCoinSlotCount(int node, unsigned char *counters);
+extern int AmJvs_GetSwitchByte(int node, unsigned char player, unsigned char byte);
 extern int AmJvs_GetAnalog(int node, unsigned char channel);
 extern int AmJvs_GetCoin(int node, unsigned char counter);
-extern int fn_80293580(void);
+extern int AmUart_Update(void);
 
 int JvsInput_PollAndUpdate(void)
 {
@@ -28,7 +28,7 @@ int JvsInput_PollAndUpdate(void)
     unsigned char playerIndex, analogIndex, counterIndex;
     unsigned char playerCount, buttonWidth, analogCount, counterCount;
 
-    operatorBits = (unsigned short)fn_8028B090();
+    operatorBits = (unsigned short)AmJvs_GetBaseStatus();
     operatorBits = (unsigned char)~operatorBits << 8;
     playerIndex = 0;
     analogIndex = 0;
@@ -39,21 +39,21 @@ int JvsInput_PollAndUpdate(void)
     g_jvsPlayerButtons[PLAYER_STRIDE + PREVIOUS] = g_jvsPlayerButtons[PLAYER_STRIDE + CURRENT];
     g_jvsPlayerButtons[2 * PLAYER_STRIDE + PREVIOUS] = g_jvsPlayerButtons[2 * PLAYER_STRIDE + CURRENT];
     g_jvsPlayerButtons[3 * PLAYER_STRIDE + PREVIOUS] = g_jvsPlayerButtons[3 * PLAYER_STRIDE + CURRENT];
-    node = fn_8028B0B4();
+    node = AmJvs_GetNodeCount();
     for (;;) {
         int i, j;
-        fn_8028AF48(node, &playerCount, &buttonWidth);
+        AmJvs_GetSwitchInfo(node, &playerCount, &buttonWidth);
         if (playerCount > 4) playerCount = 4;
-        fn_8028A808(node, &analogCount, 0);
+        AmJvs_GetAnalogInfo(node, &analogCount, 0);
         if (analogCount > 8) analogCount = 8;
-        fn_8028ACEC(node, &counterCount);
+        AmJvs_GetCoinSlotCount(node, &counterCount);
         if (counterCount > 4) counterCount = 4;
-        operatorBits |= fn_8028AE64(node, 0xFF, 0);
+        operatorBits |= AmJvs_GetSwitchByte(node, 0xFF, 0);
         for (i = 0; i < playerCount; ++i) {
             if (playerIndex < 4) {
                 volatile unsigned short *btn = &g_jvsPlayerButtons[(unsigned char)playerIndex++ * PLAYER_STRIDE];
-                *btn = fn_8028AE64(node, (unsigned char)i, 0);
-                *btn |= fn_8028AE64(node, (unsigned char)i, 1) << 8;
+                *btn = AmJvs_GetSwitchByte(node, (unsigned char)i, 0);
+                *btn |= AmJvs_GetSwitchByte(node, (unsigned char)i, 1) << 8;
             }
         }
         for (j = 0; j < analogCount; ++j) {
@@ -66,7 +66,7 @@ int JvsInput_PollAndUpdate(void)
                 g_jvsOperatorBits[COUNTER_BASE + counterIndex++] = AmJvs_GetCoin(node, (unsigned char)j);
             }
         }
-        if (node <= fn_8028B0B4() - 2) break;
+        if (node <= AmJvs_GetNodeCount() - 2) break;
         --node;
     }
     {
@@ -83,6 +83,6 @@ int JvsInput_PollAndUpdate(void)
         g_jvsPlayerButtons[3 * PLAYER_STRIDE + PRESSED] = g_jvsPlayerButtons[3 * PLAYER_STRIDE + CURRENT] & ~g_jvsPlayerButtons[3 * PLAYER_STRIDE + PREVIOUS];
         g_jvsPlayerButtons[3 * PLAYER_STRIDE + RELEASED] = g_jvsPlayerButtons[3 * PLAYER_STRIDE + PREVIOUS] & ~g_jvsPlayerButtons[3 * PLAYER_STRIDE + CURRENT];
     }
-    fn_80293580();
+    AmUart_Update();
     return 1;
 }

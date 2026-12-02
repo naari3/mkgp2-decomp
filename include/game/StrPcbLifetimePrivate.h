@@ -11,10 +11,10 @@ void *memset(void *dst, int c, unsigned long n);
 int Clamp_Int(int value, int min, int max);
 void Frame_PostDrawOverlay(void);
 void Frame_UpdatePerFrameState(void);
-void fn_802939F0(u8 *tx, int txSize, u8 *rx, int rxSize, void *owner);
-void fn_80293998(void);
-int fn_80293290(int chan, int *count);
-void fn_8029321C(int chan);
+void AmUart_Open0(u8 *tx, int txSize, u8 *rx, int rxSize, void *owner);
+void AmUart_Close0(void);
+int AmUart_GetRxCount(int chan, int *count);
+void AmUart_GetByte(int chan);
 
 extern const float StrPcb_rodata_802E9848[3];
 extern const float lbl_806D23E0;

@@ -867,7 +867,6 @@ typedef struct lbl_8035DB5C_Pool {
     char s_000[36];
 } lbl_8035DB5C_Pool;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 /* decl: CourseTexTables */
@@ -1790,7 +1789,6 @@ const int CourseTables_rodata_803600AC[13] = {
 };
 
 #pragma force_active reset
-#pragma explicit_zero_data reset
 
 
 extern void *lbl_806CF640;
@@ -1855,10 +1853,9 @@ int Chara_GetIconId(int id) {
 }
 
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern unsigned char IsCardValid(void);
 
-#pragma exceptions on
 void *Course_GetTexture(int course, int kind, int lang)
 {
     int idx;
@@ -1878,7 +1875,7 @@ void *Course_GetTexture(int course, int kind, int lang)
     } else {
         idx = course - 1;
     }
-    if (!lbl_80598A60.region) {
+    if (!g_backupData.region) {
         row = lbl_8035DBA0;
         return row[idx].tex[kind];
     }
@@ -1889,7 +1886,6 @@ void *Course_GetTexture(int course, int kind, int lang)
     row = lbl_8035E020;
     return row[idx].tex[kind];
 }
-#pragma exceptions reset
 
 
 void *Course_GetName(int id, int kind, int lang) {

@@ -163,7 +163,7 @@ written. Went straight through with the rules above:
   the linker drops it, as before.
 - **Solved 2026-12-02** (no order tables): teSingleton from
   `game/types/teSingleton.h` (inline virtual destructor, `ms_instance`
-  renamed to lbl_806D10AC) under `-sym on`, and clDrawManager's constructor
+  renamed to g_drawManager) under `-sym on`, and clDrawManager's constructor
   as an ordinary out-of-line definition between GetOrCreate and the
   DrawBucket constructor. It is generated right before GetOrCreate, its
   cleanup names ~teSingleton (generated next, where the target has it), and
@@ -587,7 +587,7 @@ tables in data-only units. What the data said, and what reproduced it:
   reverse address order. `noauto` because with `auto` three functions
   inline more than the target does. The old `#pragma defer_codegen on` at
   the end of the file was the visible trace of this.
-- The two buffer destructors are inlined into `~CoinPopupDetail` and still
+- The two buffer destructors are inlined into `~ChoicePanel` and still
   emitted after it, so they are ordinary definitions in front of it with
   `#pragma auto_inline on` around the two of them only (marked in the
   source). Declared inline they would be emitted after the constructor,
@@ -1524,7 +1524,7 @@ keeps only `clItemBox.cpp`'s channel index. About 1.5 hours.
 - `clItemBox.cpp` is a TU of its own: its `__sinit` sits at its end
   (0x8005F53C), right before `IsSpawnTableTerminator`.
 - `teSingleton<clItemBoxManager>` has its ctor inline (stores `this` into
-  `lbl_806D10D0`) and its dtor as an explicit specialization at the old
+  `g_itemBoxManager`) and its dtor as an explicit specialization at the old
   position (`dtor_8005FF74`, last in `.text`). The manager dtor inlines it
   only when that definition is compiled with `#pragma auto_inline on`: the
   nm1 part has `auto_inline off` from there on, and a function defined under
@@ -2166,7 +2166,7 @@ names; the hand-written FlowMsgPopup.h / MsgPopupCoin.h views are gone.
 
 - **TU bounds.** .data 804EC370..804EC418 (bases, coin table, Update's jump
   table, popup table, manager bases + table), .sdata 806D0250..806D0288
-  (lbl_806D0250 = the popup queue state, then the records clYTaskInterface,
+  (g_popupState = the popup queue state, then the records clYTaskInterface,
   clMnTaskInterface, clMnPopup, clMnPopupCoin, the template, clMnTaskManager),
   .rodata 803C0390..803C257C (message tables, then the names and the two
   clMnPopupManager::free/load debug strings). The RTTI records repeat at
@@ -2204,7 +2204,7 @@ address); `PrintJob` got its third virtual `Draw`. The TU now owns extab
 
 - The explicit pool data (keyboard tables, Shift-JIS strings) is defined in
   the TU in address order; it comes out first, as in the target. The two
-  string-pointer tables and `KeyTable lbl_8049A8F8[4] = { 0 }` (an
+  string-pointer tables and `KeyTable g_kanaMarkTables[4] = { 0 }` (an
   initialized aggregate stays in `.data`; the sinit fills it) are defined
   too. The CardBuy debug strings are literals again: the compiler addresses
   them from the section base (`lbl_80399870 + 0xACC`) by itself.

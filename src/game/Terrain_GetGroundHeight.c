@@ -186,4 +186,3 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(float *pos, floa
     return found;
 }
 
-#pragma cplusplus off

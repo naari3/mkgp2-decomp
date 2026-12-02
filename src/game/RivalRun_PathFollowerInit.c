@@ -20,4 +20,3 @@ RRPathFollower *RivalRun_PathFollowerInit(RRPathFollower *self MORE_REG_ARGS1(co
     RivalRun_UpdatePathFollower(self MORE_REG_ARGS1(pos));
     return self;
 }
-#pragma exceptions reset

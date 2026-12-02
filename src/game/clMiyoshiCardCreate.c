@@ -273,6 +273,5 @@ void clMiyoshi::Draw() {
     Miyoshi_DrawMenu(lbl_806D1880);
 }
 
-#pragma cplusplus off
 
 

@@ -294,7 +294,6 @@ float DNBress_nm3_data_804EDF80[2][3] = {
 };
 }
 #pragma force_active reset
-#pragma explicit_zero_data reset
 
 clDNBress::clDNBress() {
     type = 0;

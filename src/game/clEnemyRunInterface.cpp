@@ -454,7 +454,6 @@ static inline void groundedTravel(GroundedMovementState *self) {
     self->position.z+=speed*LUT_Sine(self->yaw);
 }
 
-#pragma use_lmw_stmw on
 #pragma push
 #pragma opt_common_subs off
 extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
@@ -778,7 +777,6 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
 }
 #pragma pop
 
-#pragma use_lmw_stmw reset
 
 #undef Vec3_Lerp
 #undef lbl_806DA42C
@@ -1092,7 +1090,6 @@ static inline void apply_push(CollisionForceState *self, Vec &push) {
     subtract_vector(self->position, push);
 }
 
-#pragma exceptions on
 extern "C" void KartPhysics_ApplyCollisionForce(CollisionForceState *self) {
     float gain;
     float turn;
@@ -1164,7 +1161,6 @@ extern "C" void KartPhysics_ApplyCollisionForce(CollisionForceState *self) {
     self->push.z *= scale;
 }
 
-#pragma exceptions reset
 
 
 }

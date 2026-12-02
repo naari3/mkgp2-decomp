@@ -113,7 +113,6 @@ float Tween_GetValue(FlowFader *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
-void fn_80270C78(void *arr, void *dtor);
 extern const float lbl_806DAB58;
 extern const float lbl_806DAB5C;
 extern const float lbl_806DAB60;
@@ -147,7 +146,6 @@ float Tween_GetValue(FlowFader *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
-void fn_80270C78(void *arr, void *dtor);
 extern const float lbl_806DAB58;
 extern const float lbl_806DAB5C;
 extern const float lbl_806DAB60;
@@ -239,7 +237,6 @@ float Tween_GetValue(FlowFader *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
-void fn_80270C78(void *arr, void *dtor);
 extern const float lbl_806DAB58;
 extern const float lbl_806DAB5C;
 extern const float lbl_806DAB60;
@@ -269,7 +266,7 @@ void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
-extern unsigned char lbl_80598A60[];
+extern unsigned char g_backupData[];
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
 extern const float lbl_806DAB38;
@@ -343,7 +340,7 @@ void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
-extern unsigned char lbl_80598A60[];
+extern unsigned char g_backupData[];
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
 extern const float lbl_806DAB38;
@@ -384,7 +381,7 @@ void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
-extern unsigned char lbl_80598A60[];
+extern unsigned char g_backupData[];
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
 extern const float lbl_806DAB38;
@@ -428,7 +425,7 @@ void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
-extern unsigned char lbl_80598A60[];
+extern unsigned char g_backupData[];
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
 extern const float lbl_806DAB38;
@@ -471,7 +468,7 @@ void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
-extern unsigned char lbl_80598A60[];
+extern unsigned char g_backupData[];
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
 extern const float lbl_806DAB38;
@@ -535,8 +532,8 @@ extern const float lbl_806DAB98;
 extern const float lbl_806DABA4;
 extern const char lbl_803C2764[];
 extern const char lbl_803C2780[];
-extern FlowSceneList *lbl_806D19F8;
-extern int lbl_806D19FC;
+extern FlowSceneList *g_yesNoTasks;
+extern int g_yesNoLayer;
 
 void YesNo_ShowButtonText(bool show);
 void clMnYesNoManager_Draw(void);
@@ -854,7 +851,7 @@ void clMnSelYes::DrawCredits() {
     if (show) {
         if (!noCredits) {
             if (!isJapanese()) {
-                if (lbl_80598A60[0x27] == 0) {
+                if (g_backupData[0x27] == 0) {
                     if (CreditMgr_GetCoinCount(0, -1) == 0) {
                         TexMgr_SetTexture(&texts[0], pool + 0x148, credits);
                     } else {

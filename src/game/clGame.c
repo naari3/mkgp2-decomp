@@ -4697,7 +4697,6 @@ float lbl_8040DE74[2][4] = {
     {65535.0f, 65535.0f, 65535.0f, 65535.0f},
 };
 #pragma push
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 /* element type read off the values (all floats), not from code */
@@ -4731,7 +4730,6 @@ float TaMode_GetDemoCameraBookend_data_8040DE94[204] = {
 };
 
 #pragma force_active reset
-#pragma pop
 /* Race context unit, .text 0x8009BAC4..0x8009DD64: race/rank/kart-slot
  * accessors, course table getters, SetCourseParams, the player-data
  * wrappers, the cold reset, the RaceContext class (ctor / dtor / singleton)
@@ -4789,11 +4787,9 @@ unsigned char SetCourseParams_bss_805D275C[0x1DC];
 unsigned char RaceSlot_ResetAll_bss_805D2938[0x10];    /* per-slot counters (written 8 wide) */
 RankSlot SetCourseParams_bss_805D2948[8];
 }
-#pragma cplusplus off
 C_REGION_BEGIN
 
 C_REGION_END
-#pragma cplusplus on
 /* clGame: the race context singleton. */
 template <class T> class teSingleton {
 public:
@@ -4810,15 +4806,11 @@ public:
     virtual ~clGame();
 };
 static inline void SetDefaultCourseParameters(void);
-#pragma cplusplus off
 C_REGION_BEGIN
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 /* ==== RaceContext_EnsureSingleton.c ==== */
 #include "game/singleton.h"
 /* Lazily created race context singleton. */
 C_REGION_END
-#pragma cplusplus on
 
 /* Generated here, after RaceContext_EnsureSingleton, in the original (the
  * compiler alone would put it after the constructor); see
@@ -4836,12 +4828,10 @@ extern "C" clGame *RaceContext_EnsureSingleton(void)
     return (clGame *)SINGLETON_INSTANCE(lbl_806D12DC);
 }
 
-#pragma cplusplus off
 C_REGION_BEGIN
 
 /* ==== RaceContext_InitDefaults.c ==== */
 C_REGION_END
-#pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
 
@@ -4854,14 +4844,14 @@ void PlayerData_Reset(void *, int);
 void *memset(void *, int, unsigned long);
 extern int g_ccClass, g_consecutiveWinsTier;
 extern int g_currentSceneState, g_gameMode, g_humanPlayerCount, g_kartVariant;
-extern int g_localPcbRole, g_timerModeEnabled, lbl_806CF110, lbl_806CF12C;
+extern int g_localPcbRole, g_timerModeEnabled, g_itemChoiceMode, lbl_806CF12C;
 extern unsigned char g_isCommHost, g_lakituStartAnimDone;
 extern signed char g_isPcbHost;
-extern unsigned char lbl_806D117C, RaceContext_InitDefaults_bss_806D1259, lbl_806D1290;
-extern unsigned char lbl_806D12B0, lbl_806D12E1, lbl_806D12E2;
-extern unsigned char lbl_806D1264[3], lbl_806D12E4[3];
+extern unsigned char g_noCreditAtTitle, RaceContext_InitDefaults_bss_806D1259, lbl_806D1290;
+extern unsigned char g_playConfirmed, lbl_806D12E1, lbl_806D12E2;
+extern unsigned char g_roundItemChoices[3], lbl_806D12E4[3];
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 }
 
 
@@ -4876,7 +4866,7 @@ clGame::clGame() {
     ItemTable_PopulateAliasedSlots();
     if (RaceContext_InitDefaults_bss_806D1259 != 1) {
         for (int bank = 0; bank <= 3; ++bank) {
-            signed char fill = (signed char)(lbl_80598A60.cabinet - 1);
+            signed char fill = (signed char)(g_backupData.cabinet - 1);
             memset(SetCourseParams_bss_805B2580 + bank * 0x8000, fill, 0x8000);
         }
         RaceContext_InitDefaults_bss_806D1259 = 1;
@@ -4910,18 +4900,18 @@ clGame::clGame() {
     RACE_SLOTS[7].items[0] = 0x2B;
     RACE_SLOTS[7].items[1] = 0x2D;
     RACE_SLOTS[7].items[2] = 0x32;
-    lbl_806D1264[0] = 0x2B;
-    lbl_806D1264[1] = 0x2D;
-    lbl_806D1264[2] = 0x32;
+    g_roundItemChoices[0] = 0x2B;
+    g_roundItemChoices[1] = 0x2D;
+    g_roundItemChoices[2] = 0x32;
     g_lakituStartAnimDone = 0;
     lbl_806D1290 = 0;
-    lbl_806CF110 = 1;
+    g_itemChoiceMode = 1;
     g_gameMode = 0;
     g_isCommHost = 0;
     g_currentSceneState = 2;
     g_isPcbHost = 0;
     g_localPcbRole = 0;
-    lbl_806D12B0 = 0;
+    g_playConfirmed = 0;
     g_kartVariant = -1;
     g_humanPlayerCount = -1;
     g_consecutiveWinsTier = 0;
@@ -4932,7 +4922,7 @@ clGame::clGame() {
     TitleTracker_GetOrCreateSingleton();
     noCredit = CreditMgr_GetCreditCount(0) <= 0;
     lbl_806D12E1 = 0;
-    lbl_806D117C = noCredit;
+    g_noCreditAtTitle = noCredit;
     lbl_806D12E2 = 0;
     lbl_806D12E4[0] = 0;
     lbl_806D12E4[1] = 0;
@@ -4942,26 +4932,22 @@ clGame::clGame() {
 
 #undef RACE_SLOTS
 #pragma pop
-#pragma cplusplus off
 C_REGION_BEGIN
-#pragma cplusplus off
 
 /* ==== RaceContext_Dtor.c ==== */
 C_REGION_END
-#pragma cplusplus on
-#pragma use_lmw_stmw off
 /* The title tracker singleton (clRankLog, game/RankLog.cpp); only its
  * virtual destructor is used here. */
 class clRankLog {
 public:
     virtual ~clRankLog();
 };
-extern "C" clRankLog *lbl_806D10A0;
+extern "C" clRankLog *g_rankLog;
 
 clGame::~clGame()
 {
-    delete lbl_806D10A0;
-    lbl_806D10A0 = 0;
+    delete g_rankLog;
+    g_rankLog = 0;
 }
 #pragma cplusplus off
 C_REGION_BEGIN
@@ -4995,7 +4981,6 @@ void ProcessSystemTick(void) {
     Frame_UpdatePerFrameState();
 }
 
-#pragma cplusplus off
 
 /* ==== RaceFlow_ResetState_FullColdInit.c ==== */
 /* RaceFlow_ResetState_FullColdInit (0x8009D07C): cold reset of the race
@@ -5006,10 +4991,10 @@ void ProcessSystemTick(void) {
 extern const float lbl_806D4790; /* 0.0 */
 extern const float lbl_806D4798; /* 1000.0 */
 
-extern unsigned char lbl_806D12AD;
+extern unsigned char g_cardUse;
 extern unsigned char lbl_806D12AE;
 extern unsigned char lbl_806D12AF;
-extern unsigned char lbl_806D12B0;
+extern unsigned char g_playConfirmed;
 extern int lbl_806D12C0;
 extern int SetCourseParams_bss_806D12D8;
 extern unsigned char lbl_806D12E4[3];
@@ -5070,7 +5055,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     ResetCourseRanks(SetCourseParams_bss_805D2948, lbl_806D4790, 1);
     fn_8018CC64();
 
-    lbl_806D12AD = 0;
+    g_cardUse = 0;
     lbl_806D12AE = 0;
     lbl_806D12AF = 0;
     g_namCamFlag = 0;
@@ -5080,7 +5065,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_isPcbHost = 0;
     g_localPcbRole = 0;
     g_consecutiveWinsTier = 0;
-    lbl_806D12B0 = 0;
+    g_playConfirmed = 0;
     SetDefaultCourseParameters();
 
     g_ccClass = 0;
@@ -5093,7 +5078,6 @@ void RaceFlow_ResetState_FullColdInit(void)
 
 #pragma pop
 
-#pragma cplusplus off
 
 /* ==== PlayerData_ResetForFlow.c ==== */
 extern void *memset(void *, int, unsigned long);
@@ -5105,7 +5089,6 @@ void PlayerData_ResetForFlow(void)
     PlayerData_Reset(&g_playerData, 1);
 }
 
-#pragma cplusplus off
 
 /* ==== PlayerData_GetUnlockedItemIdByIndex_U8.c ==== */
 extern int PlayerData_ResolveUnlockedIdByIndex(void *playerData, int index);
@@ -5115,7 +5098,6 @@ unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index)
     return PlayerData_ResolveUnlockedIdByIndex(&g_playerData, index);
 }
 
-#pragma cplusplus off
 
 /* ==== PlayerData_ApplyItemUnlockById.c ==== */
 extern void PlayerData_GrantItem(void *playerData, int id, int value);
@@ -5125,7 +5107,6 @@ void PlayerData_ApplyItemUnlockById(int id)
     PlayerData_GrantItem(&g_playerData, id, 1);
 }
 
-#pragma cplusplus off
 
 /* ==== SetCourseParams.c ==== */
 C_REGION_END
@@ -5489,7 +5470,7 @@ extern void *SetCourseParams_bss_806D1278;
 extern void *volatile SetCourseParams_bss_806D1280;
 extern const float lbl_806D4790;
 
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 
 
 extern void *DebugOverlay_GetLongRoundLabel_data_806CF100[2];
@@ -6006,7 +5987,7 @@ void SetRaceResultLatestPtr(void *p)
 
 int GetDisplayBufferIndex(void)
 {
-    return lbl_80598A60.cabinet - 1;
+    return g_backupData.cabinet - 1;
 }
 
 void *GetDisplayContext(int i)
@@ -6018,7 +5999,6 @@ void *GetDisplayContext(int i)
 }
 
 #undef RaceSlot_ResetAll_bss_805D2938
-#pragma cplusplus off
 
 /* ==== VSMode_SeedRandomItemSequence.c ==== */
 /* VSMode_SeedRandomItemSequence (0x8009BDC0): fill `count` consecutive kart
@@ -6062,8 +6042,6 @@ int VSMode_SeedRandomItemSequence(int slot, int exclude, int count)
     return slot;
 }
 
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 
 /* ==== RankSlot_AppendOrUpdate.c ==== */
 typedef struct RankSlotTime {
@@ -6109,7 +6087,6 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, RankSlotTime *ti
     return slot;
 }
 
-#pragma cplusplus off
 
 /* ==== RaceSys_8009BAC4.c ==== */
 /* Race/session accessors and setters (0x8009BAC4..0x8009BD04). */
@@ -6120,7 +6097,7 @@ extern int g_courseVariantIdx;
 extern int g_currentSceneState;
 extern int g_gameMode;
 extern int g_raceFrameCounterLo2digits;
-extern unsigned char lbl_806D12AD;
+extern unsigned char g_cardUse;
 extern int g_kartVariant;
 extern int g_localPcbRole;
 extern signed char g_isPcbHost;
@@ -6192,7 +6169,7 @@ void SetKartVariant(int v)
 
 void SetCardVolumeFlagByte(unsigned char v)
 {
-    lbl_806D12AD = v;
+    g_cardUse = v;
 }
 
 int BattleRoulette_TickAndGetCounter(void)
@@ -6214,7 +6191,6 @@ int Input_IsItemButtonPressed(int buttons)
     return 0;
 }
 
-#pragma cplusplus off
 
 
 /* ==== RaceScene_GetPerspFovyForCup ==== */
@@ -6255,7 +6231,7 @@ extern int g_courseVariantIdx;
 extern int g_currentSceneState;
 extern int g_gameMode;
 extern int g_raceFrameCounterLo2digits;
-extern unsigned char lbl_806D12AD;
+extern unsigned char g_cardUse;
 extern int g_kartVariant;
 extern int g_localPcbRole;
 extern signed char g_isPcbHost;
@@ -9656,7 +9632,6 @@ static inline int extract_two(const NameCode *buf, NameCode *out, int position,
     } \
 }
 
-#pragma use_lmw_stmw on
 NameBool NameCheck_ScanBannedWords(NameCode *name)
 {
     NameCode buf[6];
@@ -9862,7 +9837,6 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     CHECK_PARTS(0);
     return 0;
 }
-#pragma use_lmw_stmw reset
 unsigned char NameCheck_CardName(const unsigned short *name)
 {
     unsigned short buf[6];

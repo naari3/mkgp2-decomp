@@ -41,4 +41,3 @@ int KartItem_IsAtStartSlot(KartItem *kart) {
     fn_801737CC(kart->driver);
     return 1;
 }
-#pragma exceptions reset

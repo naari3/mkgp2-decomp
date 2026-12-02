@@ -410,7 +410,6 @@ clCGame::~clCGame() {
 }
 
 extern "C" {
-#pragma exceptions on
 const float *MiniGame_GetCourseData(void) {
     int course = course_index();
     int half = round_half();
@@ -425,7 +424,6 @@ const float *MiniGame_GetCourseData(void) {
         return lbl_8048DAA8[course][cc][half];
     }
 }
-#pragma exceptions reset
 
 struct CoinTable *NokoNokoChallenge_GetCoinDivisor(void) {
     int course = course_index();

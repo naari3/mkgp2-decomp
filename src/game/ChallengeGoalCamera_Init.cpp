@@ -1,6 +1,5 @@
 /* ChallengeGoalCamera_Init (0x80124CF4): creates the challenge goal
  * camera scene and starts its camera animation. */
-#pragma cplusplus on
 #include "game/DemoKartScene.h"
 
 extern "C" {

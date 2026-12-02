@@ -11,7 +11,6 @@
 
 extern char lbl_806CFE88[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 void *lbl_8049B550[30] = {

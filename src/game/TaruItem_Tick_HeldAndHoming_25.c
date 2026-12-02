@@ -312,4 +312,3 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
         return;
     }
 }
-#pragma exceptions reset

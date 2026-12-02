@@ -146,4 +146,3 @@ unsigned char Sci2Card_SendCmdRegister(Sci2Card *card, const char *name, unsigne
     }
     return ok;
 }
-#pragma exceptions reset

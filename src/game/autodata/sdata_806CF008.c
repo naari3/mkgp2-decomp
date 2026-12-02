@@ -32,7 +32,6 @@ extern char lbl_806D46BC[];
 extern char lbl_806D46C4[];
 extern char lbl_806D4748[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 unsigned char PlayStats_data_806CF008 = 0x1;
@@ -90,17 +89,17 @@ float RenderObj_UseItem_data_806CF0C8[2] = {
     5e+01f, 0.0f
 };
 /* decl: int / unsigned int */
-unsigned int lbl_806CF0D0 = 0x5;
+unsigned int g_cardCmdSubStep = 0x5;
 /* decl: unsigned char / unsigned int */
 unsigned char lbl_806CF0D4 = 0x1;
 /* decl: int / unsigned int */
 unsigned int g_cardRwSubState = 0x1;
-int lbl_806CF0DC = -1;
-int lbl_806CF0E0 = -1;
+int g_registerReceiptStep = -1;
+int g_abortReceiptStep = -1;
 /* decl: int / unsigned int */
-int lbl_806CF0E4 = 2;
+int g_cardCmdRetriesLeft = 2;
 /* decl: int / unsigned int */
-int lbl_806CF0E8 = 3;
+int g_receiptErrorSource = 3;
 int g_cardReceiptMode = 3;
 char *Sci2Card_BuildRetryReceiptLine_data_806CF0F0[2] = {
     (char *)&lbl_806D3584,
@@ -119,7 +118,7 @@ int g_cupId = 1;
 /* decl: int / unsigned int */
 int SetCourseParams_data_806CF10C = -1;
 /* decl: int / unsigned int */
-int lbl_806CF110 = 1;
+int g_itemChoiceMode = 1;
 /* decl: int / unsigned int */
 int g_currentSceneState = 2;
 /* decl: int / unsigned int */

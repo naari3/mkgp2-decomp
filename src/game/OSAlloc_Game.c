@@ -135,7 +135,6 @@ long OSCheckHeap(int heap)
     ASSERTREPORT(0x3EA, 0x368, total == hd->size);
     return free;
 }
-#pragma exceptions reset
 
 void OSDestroyHeap(int heap)
 {

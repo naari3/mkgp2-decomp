@@ -29,7 +29,7 @@ void NetJoinPopup::Update() {
             boxes[0]->SetActive(1);
             boxes[1]->SetActive(1);
             spr->alpha = lbl_806DB35C;
-            popup = new CoinPopupDetail(0, 1, 9);
+            popup = new ChoicePanel(0, 1, 9);
             state = 1;
             timer = 0;
         }

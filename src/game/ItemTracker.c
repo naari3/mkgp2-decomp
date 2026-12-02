@@ -8,7 +8,6 @@ extern int RaceContextSlot_Free(RaceContextSlot *slots, int index);
 extern int RaceContextSlot_AllocItem(RaceContextSlot *slots, int id, ItemObject *item,
                                     int ownerIndex, KartDriver *ownerKart);
 
-#pragma exceptions on
 
 KartDriver *ItemTracker_GetTargetKart(ItemObject *self) {
     int slot;
@@ -99,4 +98,3 @@ void ItemTracker_AcquireLock(ItemObject *self) {
     self->common.contactState = 1;
 }
 
-#pragma exceptions reset

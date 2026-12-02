@@ -18,7 +18,7 @@ extern PlayerData g_playerData;
 extern int g_roundIndex;
 extern int lbl_806D02E4;
 extern const int lbl_804EC5E8[];
-extern const ItemList CardSnapshot_ResolveCommonItems_data_804EC7D4[2];
+extern const ItemList g_rewardItemLists[2];
 unsigned char PlayerData_HasItem(PlayerData *pd, int item, int mode);
 void PlayerData_Reset(PlayerData *pd, int a);
 unsigned char PlayerData_LoadFromCard(PlayerData *pd, void *src, int a);

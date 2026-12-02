@@ -6,19 +6,19 @@
  * poll the printer and emit receipt lines until the job is finished. */
 void Sci2Card_PollAndAdvanceState(void)
 {
-    if (ServiceLatch_CheckTriggered() && lbl_806D1228 != 0) {
-        if (++lbl_806CF0E0 == 1) {
+    if (ServiceLatch_CheckTriggered() && g_abortReceiptPending != 0) {
+        if (++g_abortReceiptStep == 1) {
             Receipt_StartFlow(1, 0, 0);
-        } else if (lbl_806CF0E0 > 1) {
+        } else if (g_abortReceiptStep > 1) {
             if (Receipt_PollState() == 1) {
-                if (lbl_806D1210 == 1) {
-                    lbl_806CF0E8 = 2;
+                if (g_cardPrintErrorCode == 1) {
+                    g_receiptErrorSource = 2;
                 }
-                lbl_806CF0E0 = -1;
-                lbl_806D1228 = 0;
-                if (lbl_806D1214 != 5 && g_playerData.cardState == 2) {
-                    lbl_806CF0DC = 0;
-                    lbl_806D1229 = 1;
+                g_abortReceiptStep = -1;
+                g_abortReceiptPending = 0;
+                if (g_cardUnpackStatus != 5 && g_playerData.cardState == 2) {
+                    g_registerReceiptStep = 0;
+                    g_registerReceiptPending = 1;
                 }
             }
         }

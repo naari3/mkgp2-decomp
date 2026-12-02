@@ -225,7 +225,6 @@ int fn_8017351C(Handle *self) {
 
 }
 
-#pragma exceptions on
 
 EffectHandle::~EffectHandle() {
     if (ref) {
@@ -245,7 +244,6 @@ EffectHandle::EffectHandle() {
     f[6] = 0.0f;
 }
 
-#pragma exceptions reset
 
 extern "C" {
 
@@ -366,7 +364,6 @@ int fn_80173C34(HomingMarker *self) {
 
 }
 
-#pragma exceptions on
 
 HomingMarker::~HomingMarker() {
     delete ref;
@@ -389,4 +386,3 @@ HomingMarker::HomingMarker(Driver *driver) {
     blend = 0.0f;
 }
 
-#pragma exceptions reset

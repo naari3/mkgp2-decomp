@@ -1,6 +1,6 @@
 #include "game/types/BackupData.h"
- extern BackupData lbl_80598A60;
+ extern BackupData g_backupData;
 
 int Backup_GetRegion(void) {
-    return lbl_80598A60.region;
+    return g_backupData.region;
 }

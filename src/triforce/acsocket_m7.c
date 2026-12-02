@@ -1,6 +1,6 @@
 #include "triforce/acsocket_private.h"
 
-s32 fn_80292BFC(u32 off, u8* dst, s32 len) {
+s32 AcSock_ReadRxBuf(u32 off, u8* dst, s32 len) {
     s32 tx;
     s32 rx;
     s32 total = 0;
@@ -17,7 +17,7 @@ s32 fn_80292BFC(u32 off, u8* dst, s32 len) {
         } else if (((u32)dst & 0x1F || off & 0x1F) && ((off + len + 1) & ~1) - (off & ~1) > 0x4000) {
             n = 0x4000 - (off & 1);
         }
-        r = fn_80292D18(off, dst, n, tx, rx);
+        r = AcSock_ReadRxChunk(off, dst, n, tx, rx);
         if (r == -1) {
             break;
         }

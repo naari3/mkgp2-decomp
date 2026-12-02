@@ -13,9 +13,9 @@ static inline void UpdateErrorStats(BOOL filter) {
     for (i = 0; i < 16; i++) {
         m->node[i].err.count = 0;
     }
-    if (fn_80283E3C() != 0) {
-        for (n = fn_80283E3C(); n > 0; n--) {
-            ev = fn_80283E54();
+    if (Jvs_GetEventCount() != 0) {
+        for (n = Jvs_GetEventCount(); n > 0; n--) {
+            ev = Jvs_PopEvent();
             if (!filter || !((ev.node == 0 && ev.cmd == 0xF0 && (ev.err & 8)) ||
                              (ev.node == 0 && ev.cmd == 0xF1 && (ev.err & 8)) || (ev.cmd == 0x15 && (ev.err & 0x40))))
             {
@@ -37,6 +37,6 @@ static inline void UpdateErrorStats(BOOL filter) {
     OSSignalSemaphore(sem);
 }
 
-void fn_8028B180(BOOL filter) {
+void AmJvs_UpdateErrorStats(BOOL filter) {
     UpdateErrorStats(filter);
 }

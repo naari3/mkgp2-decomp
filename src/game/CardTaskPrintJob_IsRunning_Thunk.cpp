@@ -9,4 +9,3 @@ struct CardTaskPrintJob {
 extern "C" int CardTaskPrintJob_IsRunning_Thunk(CardTaskPrintJob *self) {
     return PMF_CALL(self, self->is_running)();
 }
-#pragma exceptions reset

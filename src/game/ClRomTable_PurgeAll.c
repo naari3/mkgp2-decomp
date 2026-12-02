@@ -57,5 +57,3 @@ extern "C" int ClRomTable_PurgeAll(void)
     ClRomTable_PurgeEntries(count, i);
     return count;
 }
-#pragma exceptions reset
-#pragma cplusplus reset

@@ -28,4 +28,3 @@ int SoundMgr_PlaySE(int sound_id) {
     }
     return SoundMgr_Play(sound_id);
 }
-#pragma exceptions reset

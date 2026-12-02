@@ -24,7 +24,6 @@ extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *slots, int i
 extern int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target,
                                                Vec *out, float magnitude);
 
-#pragma exceptions on
 int ISESlot_FrameUpdate(ISESlot *self) {
     Vec tmp;
     Vec vec;
@@ -78,4 +77,3 @@ int ISESlot_SetByte18c(ISESlot *self, char val) {
     }
     return 1;
 }
-#pragma exceptions reset

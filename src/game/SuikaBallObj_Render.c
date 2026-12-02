@@ -19,4 +19,3 @@ int SuikaBallObj_Render(void **param_1) {
     }
     return (int)jobj;
 }
-#pragma exceptions reset

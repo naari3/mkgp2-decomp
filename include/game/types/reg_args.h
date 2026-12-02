@@ -11,7 +11,7 @@
  * other calling convention needs it.
  *
  *   DisplayContext_Init(REG_ARGS1(buf));
- *   fn_80288574(0, &lbl_80598A60 MORE_REG_ARGS1(&cfg));
+ *   fn_80288574(0, &g_backupData MORE_REG_ARGS1(&cfg));
  *   void DisplayContext_Init(REG_ARGS1(void *self));        (prototype)
  *
  * REG_ARGSn(...) is the whole argument list, MORE_REG_ARGSn(...) follows the

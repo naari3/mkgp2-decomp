@@ -2,7 +2,7 @@
 {"obj": "game/PCBCheckProcess", "fn": "PCBCheck_ProcessLinks", "pct": 99.95786, "size": 1424, "start": 4, "best": 4, "moves": [], "secs": 0, "t": "2026-11-09T05:18:54Z"}
 {"obj": "game/LakituStart_UpdateCountdown", "fn": "LakituStart_UpdateCountdown", "pct": 99.947914, "size": 1920, "start": 10, "best": 10, "moves": [], "secs": 8, "t": "2026-11-09T05:19:02Z"}
 {"obj": "game/ItemSelectChoiceUpdate", "fn": "fn_8023AC14", "pct": 99.94398, "size": 1428, "start": 10, "best": 10, "moves": [], "secs": 6, "t": "2026-11-09T05:19:09Z"}
-{"obj": "triforce/amjvs_nm3", "fn": "fn_8028AAC0", "pct": 99.94253, "size": 348, "start": 2, "best": 2, "moves": [], "secs": 0, "t": "2026-11-09T05:19:09Z"}
+{"obj": "triforce/amjvs_nm3", "fn": "AmJvs_GetCoinsNoLock", "pct": 99.94253, "size": 348, "start": 2, "best": 2, "moves": [], "secs": 0, "t": "2026-11-09T05:19:09Z"}
 {"obj": "game/anon_80203EA0_nm2", "fn": "fn_80204218", "pct": 99.9403, "size": 268, "start": 8, "best": 8, "moves": [], "secs": 1, "t": "2026-11-09T05:19:11Z"}
 {"obj": "game/anon_8020E3D0_nm1", "fn": "Draw__14clCTaskManagerFv", "pct": 99.9403, "size": 268, "start": 8, "best": 8, "moves": [], "secs": 0, "t": "2026-11-09T05:19:11Z"}
 {"obj": "game/fn_801D7610", "fn": "fn_801D7610", "pct": 99.938774, "size": 784, "start": 2, "best": 2, "moves": [], "secs": 1, "t": "2026-11-09T05:19:13Z"}
@@ -15,7 +15,7 @@
 {"obj": "game/FlowCardCheck_nm2", "fn": "Update__17clFlowCCCharaItemFv", "pct": 99.90683, "size": 644, "start": 6, "best": 6, "moves": [], "secs": 22, "t": "2026-11-09T05:20:20Z"}
 {"obj": "game/dtor_801F8214", "fn": "Draw__Q29nsG2DLoad6clTileFv", "pct": 99.89781, "size": 548, "start": 12, "best": 12, "moves": [], "secs": 14, "t": "2026-11-09T05:20:34Z"}
 {"obj": "game/RankLog", "fn": "TitleCheck_NewClearedRecord_Race", "pct": 99.87805, "size": 1148, "start": 28, "best": 28, "moves": [], "secs": 10, "t": "2026-11-09T05:20:45Z"}
-{"obj": "triforce/jvsio", "fn": "fn_802854B0", "pct": 99.87755, "size": 392, "start": 4, "best": 4, "moves": [], "secs": 8, "t": "2026-11-09T05:20:53Z"}
+{"obj": "triforce/jvsio", "fn": "JvsReq_End", "pct": 99.87755, "size": 392, "start": 4, "best": 4, "moves": [], "secs": 8, "t": "2026-11-09T05:20:53Z"}
 {"obj": "game/ContinueSceneTick", "fn": "Update__16clRsContinueTaskFv", "pct": 99.86842, "size": 912, "start": 12, "best": 12, "moves": [], "secs": 11, "t": "2026-11-09T05:21:05Z"}
 {"obj": "game/fn_801BAA88", "fn": "fn_801C0568", "pct": 99.85526, "size": 608, "start": 4, "best": 4, "moves": [], "secs": 12, "t": "2026-11-09T05:21:18Z"}
 {"obj": "game/anon_80218F40_nm1_tail", "fn": "UpdateMarkers__9clCrsDispFv", "pct": 99.84772, "size": 788, "start": 10, "best": 2, "moves": ["hoist-front IsBattleCup()", "id self->team"], "secs": 32, "t": "2026-11-09T05:21:50Z"}
@@ -41,7 +41,7 @@
 {"obj": "game/CourseData_LoadPathTable", "fn": "CourseData_LoadPathTable", "pct": 99.69879, "size": 664, "start": 24, "best": 24, "moves": [], "secs": 0, "t": "2026-11-09T05:23:45Z"}
 {"obj": "triforce/amnet_nm3", "fn": "fn_8028C644", "pct": 99.69512, "size": 1312, "start": 32, "best": 32, "moves": [], "secs": 6, "t": "2026-11-09T05:23:52Z"}
 {"obj": "game/NamCamFlow", "fn": "Update__11clEzNamCam2Fv", "pct": 99.69086, "size": 1488, "start": 42, "best": 42, "moves": [], "secs": 7, "t": "2026-11-09T05:23:59Z"}
-{"obj": "triforce/amcoin_nm1", "fn": "fn_802895E4", "pct": 99.64883, "size": 1196, "start": 42, "best": 42, "moves": [], "secs": 7, "t": "2026-11-09T05:24:07Z"}
+{"obj": "triforce/amcoin_nm1", "fn": "AmCoin_UpdateChute", "pct": 99.64883, "size": 1196, "start": 42, "best": 42, "moves": [], "secs": 7, "t": "2026-11-09T05:24:07Z"}
 {"obj": "game/FlashFadeOverlay_Draw", "fn": "FlashFadeOverlay_Draw", "pct": 99.64552, "size": 1072, "start": 24, "best": 24, "moves": [], "secs": 7, "t": "2026-11-09T05:24:15Z"}
 {"obj": "game/clFlowCourse", "fn": "clFlowCourse_Dtor", "pct": 99.62209, "size": 688, "start": 16, "best": 16, "moves": [], "secs": 2, "t": "2026-11-09T05:24:18Z"}
 {"obj": "game/dtor_801F8214", "fn": "Draw__Q29nsG2DLoad10clLightSprFv", "pct": 99.60784, "size": 612, "start": 22, "best": 22, "moves": [], "secs": 11, "t": "2026-11-09T05:24:30Z"}
@@ -52,7 +52,7 @@
 {"obj": "game/fn_801F27B4", "fn": "fn_801F1EE0", "pct": 99.53846, "size": 260, "start": 10, "best": 10, "moves": [], "secs": 4, "t": "2026-11-09T05:24:54Z"}
 {"obj": "game/AI_SystemDtor", "fn": "AI_SystemDtor", "pct": 99.52941, "size": 408, "start": 8, "best": 8, "moves": [], "secs": 0, "t": "2026-11-09T05:24:54Z"}
 {"obj": "game/AI_CalcVSTargetSpeed", "fn": "AI_CalcVSTargetSpeed", "pct": 99.508194, "size": 488, "start": 24, "best": 24, "moves": [], "secs": 0, "t": "2026-11-09T05:24:54Z"}
-{"obj": "triforce/amcoin_nm2", "fn": "fn_8028A3EC", "pct": 99.485985, "size": 428, "start": 22, "best": 22, "moves": [], "secs": 6, "t": "2026-11-09T05:25:01Z"}
+{"obj": "triforce/amcoin_nm2", "fn": "AmCoin_ApplyConfigBytes", "pct": 99.485985, "size": 428, "start": 22, "best": 22, "moves": [], "secs": 6, "t": "2026-11-09T05:25:01Z"}
 {"obj": "game/fn_801F27B4", "fn": "fn_801F2400", "pct": 99.48276, "size": 232, "start": 10, "best": 10, "moves": [], "secs": 4, "t": "2026-11-09T05:25:05Z"}
 {"obj": "game/ItemGridState_Init", "fn": "ItemGridState_Init", "pct": 99.47369, "size": 608, "start": 22, "best": 22, "moves": [], "secs": 10, "t": "2026-11-09T05:25:15Z"}
 {"obj": "game/SpecialFaceMesh_Dtor", "fn": "SpecialFaceMesh_Dtor", "pct": 99.46429, "size": 224, "start": 10, "best": 10, "moves": [], "secs": 0, "t": "2026-11-09T05:25:15Z"}

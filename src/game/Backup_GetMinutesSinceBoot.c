@@ -12,8 +12,7 @@ unsigned char Backup_GetMinutesSinceBoot(unsigned int threshold)
 {
     OSCalendarTime boot;
     OSCalendarTime now;
-    OSTicksToCalendarTime(lbl_80598A60.time, &boot);
+    OSTicksToCalendarTime(g_backupData.time, &boot);
     OSTicksToCalendarTime(OSGetTime(), &now);
     return (CalendarSeconds(&now) - CalendarSeconds(&boot)) / 3600 >= threshold;
 }
-#pragma use_lmw_stmw reset

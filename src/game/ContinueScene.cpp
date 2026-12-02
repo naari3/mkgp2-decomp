@@ -93,7 +93,7 @@ void clRsContinueTask::Select() {
                     goto confirmed;
                 }
             } else if (!noCred) {
-                lbl_806D17F0 = 0;
+                g_continueChosen = 0;
                 state = 5;
                 counter->Show();
                 if (!active) {
@@ -105,7 +105,7 @@ void clRsContinueTask::Select() {
                 }
             }
         } else {
-            lbl_806D17F0 = 0;
+            g_continueChosen = 0;
             state = 7;
             {
                 RankLog *log = GetRankLog();
@@ -116,7 +116,7 @@ void clRsContinueTask::Select() {
         }
     }
     if (timer <= 0) {
-        lbl_806D17F0 = 0;
+        g_continueChosen = 0;
         if (cursor == 0) {
             TweenI_Set(fader.p, 0, 0xF, 0xF);
             state = 4;
@@ -136,7 +136,7 @@ void clRsContinueTask::Select() {
 
 confirmed:
     ChoicePanel_Close(detail);
-    lbl_806D17F0 = 1;
+    g_continueChosen = 1;
     {
         RoundResult *res = RoundResult_GetInstance();
         if (g_gameMode == 0) {
@@ -180,11 +180,9 @@ void clRsContinueTask::Finish() {
     delete this;
 }
 
-#pragma dont_inline on
 extern "C" clRsContinueTask *clRsContinueTask_Create(int id) {
     return new clRsContinueTask(id);
 }
-#pragma dont_inline reset
 
 clRsContinueTask::~clRsContinueTask() {
     CreditMgr_SetActiveSlot(0);
@@ -199,7 +197,7 @@ clRsContinueTask::clRsContinueTask(int id)
       counter(0), detail(0), prompt(new CoinPrompt(0x74, 0x4A, 0x1874, 0x1875, 3)) {
     state = 0;
     timer = lbl_806D1AB8 + 1;
-    detail = new CoinPopupDetail(0, 0, 7);
+    detail = new ChoicePanel(0, 0, 7);
     TweenI_Set(fader.p, 0, 0x1E, 0x1E);
     state = 1;
     CreditMgr_SetActiveSlot(1);

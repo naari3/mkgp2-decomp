@@ -9,7 +9,7 @@ extern MediaBuffer g_mediaBuffers[6];
 extern MediaRange lbl_805AC2C0[4];
 
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern int g_globalTimer;
 extern void *FUN_8003b120(int size);
 
@@ -24,7 +24,7 @@ void InitGlobalTimer(void) {
         g_mediaBuffers[i].data = FUN_8003b120(0xA000);
     }
     addr = 0xE000;
-    skip = lbl_80598A60.cabinet - 1;
+    skip = g_backupData.cabinet - 1;
     for (j = 0; j < 4; j++) {
         if (j == skip) {
             lbl_805AC2C0[j].start = 0;

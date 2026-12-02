@@ -45,7 +45,6 @@ void KartAudioChannel_Init(KartAudioChannel *self, void *owner, unsigned char fl
     self->handle30 = -1;
 }
 
-#pragma exceptions on
 void KartAudioChannel_ResetSEsAndSetFlag(KartAudioChannel *self, unsigned char flag)
 {
     SoundMgr_Stop(((self->channel & 0xf) << 27) | 0x52);
@@ -53,4 +52,3 @@ void KartAudioChannel_ResetSEsAndSetFlag(KartAudioChannel *self, unsigned char f
     SoundMgr_Stop(((self->channel & 0xf) << 27) | 0x50);
     self->flag4 = flag;
 }
-#pragma exceptions reset

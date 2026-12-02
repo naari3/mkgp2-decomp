@@ -69,8 +69,8 @@ const int ItemSelectState_rodata_803DC0C0[15][3] = {
     {0, 96, 255},
     {0, 96, 255},
 };
-const int ItemGridState_Init_rodata_803DC174[3] = {6, 1, 0};
-extern const int ItemSelectState_rodata_803DC180[6][10] = {
+const int g_itemGridFallbackIds[3] = {6, 1, 0};
+extern const int g_itemGridIds[6][10] = {
     {6, 2, 1, 0, 11, 8, 10, 9, 13, 12},
     {7, 3, 4, 5, 22, 23, 44, 27, 43, 59},
     {42, 15, 30, 14, 41, 45, 19, 25, 29, 20},
@@ -88,9 +88,9 @@ extern PlayerData g_playerData;
 /* s32 (long) in the original: the conversion into the int local gives
  * RefillItem a fresh read that keeps the selection stores in order. */
 extern long g_characterId;
-extern unsigned char lbl_806D1264[3];
+extern unsigned char g_roundItemChoices[3];
 extern InputState *g_pInputState;
-extern RefillSingleton *lbl_806D1A88;
+extern RefillSingleton *g_flowCardFader;
 void RefillChoice_MoveCursor(RefillChoice *, int);
 void RefillChoice_Update(RefillChoice *);
 int ItemUnlock_Get(int, int);
@@ -196,7 +196,7 @@ static inline int RefillItem(int column, int row) {
     if (character < 0) character = 0;
     if (character >= 13) character = 0;
     if (column >= 10) return ItemUnlock_Get(character, row);
-    const int (*items)[10] = ItemSelectState_rodata_803DC180;
+    const int (*items)[10] = g_itemGridIds;
     return items[row][column];
 }
 static inline RefillChoice *GetRefillChoice(ItemSelectState *self) {
@@ -215,7 +215,7 @@ static inline void SelectChoice(RefillChoice *choice, int slot, const int *resou
     choice->timer = 0;
     SpriteAnimParamBlock_Reload(choice->groups[1], slot + 0x4e);
     int resource = (short)Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(playerData,
-        GridItem(ItemSelectState_rodata_803DC180, choice->column, choice->row)), 0);
+        GridItem(g_itemGridIds, choice->column, choice->row)), 0);
     SpriteAnimParamBlock_SetAnimParamCached(choice->groups[1], resources[slot], resource);
     SpriteAnimParamBlock_SetAnimParamCached(choice->groups[1], 0x13b9, resource);
     choice->slots[slot][0] = choice->column;
@@ -273,7 +273,7 @@ static inline float SlideX(int offset, float x) {
     return slide + x;
 }
 static inline RefillSingleton *GetRefillSingleton() {
-    return lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88 = new RefillSingleton);
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new RefillSingleton);
 }
 static inline void ApplyFade(ItemSelectState *self, float fade) {
     int alpha = 255.0f * fade;
@@ -342,7 +342,7 @@ static inline void InitializeGridItem(ItemGridState *self, PlayerData *player, i
         id=ItemUnlock_Get(character,ItemUnlock_FindColumn(player->selected[i]));
         if(player->unlockFlags[id]==0) {
             int j;
-            const int *p=ItemGridState_Init_rodata_803DC174;
+            const int *p=g_itemGridFallbackIds;
             for(j=0;j<3;++p,++j) {
                 int candidate;
                 candidate=*p;
@@ -350,7 +350,7 @@ static inline void InitializeGridItem(ItemGridState *self, PlayerData *player, i
                 for (int k=0;k<3;++k) {
                     if (candidate==ids[k]) { found=1; break; }
                 }
-                if (!found) {id=ItemGridState_Init_rodata_803DC174[j];break;}
+                if (!found) {id=g_itemGridFallbackIds[j];break;}
             }
         }
     } else id=player->selected[i];
@@ -365,7 +365,7 @@ static inline int ChoiceItem(RefillChoice *self) {
     if (character < 0) character = 0;
     if (character >= 13) character = 0;
     if (column >= 10) return ItemUnlock_Get(character, row);
-    return ItemSelectState_rodata_803DC180[row][column];
+    return g_itemGridIds[row][column];
 }
 static inline unsigned char ChoiceOccupied(RefillChoice *self) {
     unsigned char occupied = 0;
@@ -405,7 +405,7 @@ static inline int ChoiceItemRC(int row, int column) {
     if (character < 0) character = 0;
     if (character >= 13) character = 0;
     if (column >= 10) return ItemUnlock_Get(character, row);
-    return ItemSelectState_rodata_803DC180[row][column];
+    return g_itemGridIds[row][column];
 }
 
 /* ------------------------------------------------------------------ */
@@ -457,9 +457,9 @@ public:
 }; /* size 0x34 */
 
 static inline void ItemMsg_Destroy(void) {
-    if (lbl_806D1A88 != 0) {
-        clTimerDisp_dtor(lbl_806D1A88, 1);
-        lbl_806D1A88 = 0;
+    if (g_flowCardFader != 0) {
+        clTimerDisp_dtor(g_flowCardFader, 1);
+        g_flowCardFader = 0;
     }
 }
 
@@ -876,7 +876,7 @@ ItemSelectState::ItemSelectState() {
  TexMgr_SetPos(auxBuffer,lbl_806DB92C,lbl_806DB930);TexMgr_ApplyAlign(auxBuffer);
  *(unsigned int *)(auxBuffer->data+0x20)=0xffffff00;
  unsigned int *table; float *ys; PlayerData *player; int row; int col;
- table=(unsigned int *)ItemSelectState_rodata_803DC180;
+ table=(unsigned int *)g_itemGridIds;
  ys=(float *)choiceY;
  player=&g_playerData;
  for(row=0;row<6;row++,table+=10,ys++) {
@@ -917,9 +917,9 @@ static inline void StoreSelection(PlayerData *p, const ItemSelectState::Slot *s)
 ItemSelectState::~ItemSelectState() {
     PlayerData *player=&g_playerData;
     StoreSelection(player, slots);
-    lbl_806D1264[0]=PlayerData_ResolveUnlockedIdByIndex(&g_playerData,slots[0].item);
-    lbl_806D1264[1]=PlayerData_ResolveUnlockedIdByIndex(&g_playerData,slots[1].item);
-    lbl_806D1264[2]=PlayerData_ResolveUnlockedIdByIndex(&g_playerData,slots[2].item);
+    g_roundItemChoices[0]=PlayerData_ResolveUnlockedIdByIndex(&g_playerData,slots[0].item);
+    g_roundItemChoices[1]=PlayerData_ResolveUnlockedIdByIndex(&g_playerData,slots[1].item);
+    g_roundItemChoices[2]=PlayerData_ResolveUnlockedIdByIndex(&g_playerData,slots[2].item);
     if(iconArray) {delete iconArray;iconArray=0;}
     if(auxBuffer) {delete auxBuffer;auxBuffer=0;}
     for(int i=0;i<9;i++) if(groups[i]) {SpriteAnimHandle_Destroy(groups[i],1);groups[i]=0;}
@@ -928,7 +928,7 @@ ItemSelectState::~ItemSelectState() {
         int character=characterId();
         int index;
         if(i%11>=10) index=ItemUnlock_Get(character,i/11);
-        else index=ItemSelectState_rodata_803DC180[i/11][i%11];
+        else index=g_itemGridIds[i/11][i%11];
         ReleaseResource(Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(player,index),0));
     }
     for(int i=0;i<5;i++) SpriteHandle_Destroy(sprites[i]);
@@ -1004,7 +1004,7 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
                 SlotsView *view = (SlotsView *)self;
                 view->slots[self->slotIndex][0] = i;
                 view->slots[self->slotIndex][1] = row;
-                view->slots[self->slotIndex][2] = GridItem(ItemSelectState_rodata_803DC180, i, row);
+                view->slots[self->slotIndex][2] = GridItem(g_itemGridIds, i, row);
                 SelectChoice((RefillChoice *)self->iconArray, self->slotIndex, choiceResources);
                 int item = Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(playerData,
                     view->slots[self->slotIndex][2]), 0);

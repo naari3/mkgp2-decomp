@@ -185,8 +185,8 @@ extern unsigned char g_lakituDropOrderIssued;
 extern unsigned char g_lakituStartAnimDone;
 extern ObjCollChecker *g_objCollChecker;
 extern int g_sceneTransitionTimer;
-extern int lbl_806CF110;
-extern unsigned char lbl_806D1264[3];
+extern int g_itemChoiceMode;
+extern unsigned char g_roundItemChoices[3];
 extern unsigned char g_raceEnded;
 extern int g_raceEndExitTimer;
 extern unsigned char g_rendererActivated;
@@ -276,15 +276,15 @@ void VoiceSystem_SetCheckpointsForTotalLaps(int laps);
 void VoiceQueue_Clear(int flag);
 
 extern int g_currentSceneState;
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 extern Deletable *lbl_806D109C;
-extern Deletable *lbl_806D10D0;
+extern Deletable *g_itemBoxManager;
 extern Vec RaceScene_FrameUpdate_bss_805D2B10;
 extern Vec RaceScene_FrameUpdate_bss_805D2B1C;
 extern unsigned char g_rendererGateFlag;
 extern unsigned char g_nonFirstFinishFlag;
 extern unsigned char lbl_806CF270;
-extern unsigned char lbl_806D0051;
+extern unsigned char g_ezTopUseMenuSystem;
 
 void Race_PerFrameTickAndAudio(void);
 unsigned char Live_IsConnectReady(void);
@@ -371,7 +371,7 @@ void clItemBoxManager_Update(void *mgr);
 void CoinSystem_TimedUpdate(void);
 void fn_8016B32C(void *weather);
 
-extern void *lbl_806D10AC;
+extern void *g_drawManager;
 extern unsigned int lbl_806DC178;
 extern unsigned int lbl_806DC17C;
 extern unsigned int lbl_806DC180;
@@ -454,15 +454,15 @@ extern const float lbl_806D47F4 = 100.0f;
 }
 #endif
 
-static inline void *DrawMan() { return SINGLETON_INSTANCE(lbl_806D10AC); }
+static inline void *DrawMan() { return SINGLETON_INSTANCE(g_drawManager); }
 
-static inline void *ItemBoxMgr() { return SINGLETON_INSTANCE(lbl_806D10D0); }
+static inline void *ItemBoxMgr() { return SINGLETON_INSTANCE(g_itemBoxManager); }
 
 static inline void *Transition() { return SINGLETON_INSTANCE(lbl_806D109C); }
 
 static inline void *TitleStats(void)
 {
-    return SINGLETON_INSTANCE(lbl_806D10A0);
+    return SINGLETON_INSTANCE(g_rankLog);
 }
 
 static inline float QuantizeInput(float v)
@@ -636,12 +636,12 @@ clGameSingle::clGameSingle()
     heap = HeapStats_DumpForTag("itemSelect", heap);
     g_carObjects[0]->itemSelect = g_itemSelects[0];
     KartRender_SetItemSelect(CarObject_GetRenderObj(g_carObjects[0]), g_itemSelects[0]);
-    if (lbl_806CF110 == 1) {
-        ItemSelect_AddSlotItem(g_itemSelects[0], lbl_806D1264[0], 1);
-        ItemSelect_AddSlotItem(g_itemSelects[0], lbl_806D1264[1], 1);
-        ItemSelect_AddSlotItem(g_itemSelects[0], lbl_806D1264[2], 1);
+    if (g_itemChoiceMode == 1) {
+        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[0], 1);
+        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[1], 1);
+        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[2], 1);
     } else {
-        ItemSelect_AddSlotItem(g_itemSelects[0], lbl_806D1264[0], 1);
+        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[0], 1);
         ItemSelect_AddSlotItem(g_itemSelects[0], 0x3D, 1);
         ItemSelect_AddSlotItem(g_itemSelects[0], 0x2B, 1);
         ItemSelect_AddSlotItem(g_itemSelects[0], 0x17, 1);
@@ -703,7 +703,7 @@ clGameSingle::clGameSingle()
     ProcessSystemTick("OK effect_LoadData(EF_KART);");
     PreloadEffectResources(10);
     ProcessSystemTick("OK effect_LoadData(EF_ITEM);");
-    for (i = 0; i < (lbl_806CF110 == 1 ? 3 : 5); i++) {
+    for (i = 0; i < (g_itemChoiceMode == 1 ? 3 : 5); i++) {
         unsigned char item = ItemSelect_GetSlotItemId(g_itemSelects[0], i);
         if (item != 0) {
             PreloadItemResources(item);
@@ -822,8 +822,8 @@ clGameSingle::~clGameSingle()
         this->scene = 0;
         this->environment = 0;
         SetPlayerCarObject(0);
-        delete lbl_806D10D0;
-        lbl_806D10D0 = 0;
+        delete g_itemBoxManager;
+        g_itemBoxManager = 0;
         CoinSystem_Shutdown();
         g_raceCamera = 0;
         CourseBgm_Free();
@@ -1072,7 +1072,7 @@ int clGameSingle::Update()
     if (g_weatherSystem != 0) {
         fn_8016B32C(g_weatherSystem);
     }
-    if (!lbl_806D0051 && pad->Pressed(0x400) == 1) {
+    if (!g_ezTopUseMenuSystem && pad->Pressed(0x400) == 1) {
         return 2;
     }
     return -2;

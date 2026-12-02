@@ -10,7 +10,7 @@ extern int g_cupId;
 extern int g_roundIndex;
 extern int g_ccClass;
 extern PlayerData g_playerData;
-extern void *lbl_806D10A0[2];
+extern void *g_rankLog[2];
 
 extern unsigned char IsCardValid(void);
 extern void SoundMgr_PlaySE(int);
@@ -29,7 +29,6 @@ extern unsigned char *RoundResult_GetInstance(void);
 const int NokoNokoChallenge_SaveResult_rodata_80355840[13][2] = { 234, 219, 255, 249, 268, 270, 297, 293, 318, 303, 340, 338, 361, 345, 382, 367, 403, 397, 424, 420, 445, 441, 467, 452, 488, 473 };
 #pragma force_active reset
 
-#pragma exceptions on
 void NokoNokoChallenge_SaveResult(void *param_1, int param_2, unsigned int param_3) {
     int characterId = g_characterId;
     if (IsCardValid() == 1) {
@@ -78,7 +77,7 @@ static inline void CheckCard(int round, int cc, int cup) {
     }
 }
 int NokoNokoChallenge_CalcResultText(void *self, unsigned char goal, int text) {
-    void *hook = SINGLETON_INSTANCE(lbl_806D10A0[0]);
+    void *hook = SINGLETON_INSTANCE(g_rankLog[0]);
     int result = 0;
     int afterFinal = g_roundIndex > 3;
     if (goal) {
@@ -102,4 +101,3 @@ int NokoNokoChallenge_CalcResultText(void *self, unsigned char goal, int text) {
     RoundResult_GetInstance()[0x20] = goal;
     return result;
 }
-#pragma exceptions reset

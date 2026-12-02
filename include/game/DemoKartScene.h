@@ -165,7 +165,7 @@ struct InputPlayer {
 };
 
 extern "C" {
-extern DrawMan *lbl_806D10AC;
+extern DrawMan *g_drawManager;
 extern int g_characterId;
 extern unsigned char g_lakituStartAnimDone;
 extern void *g_raceCamera;
@@ -235,7 +235,7 @@ void clRom_PurgeAll(void);
 }
 
 static inline DrawMan *GetDrawMan() {
-    return lbl_806D10AC == 0 ? (DrawMan *)0 : lbl_806D10AC;
+    return g_drawManager == 0 ? (DrawMan *)0 : g_drawManager;
 }
 
 static inline float DemoClamp(float v, float lo, float hi) {

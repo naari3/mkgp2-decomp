@@ -10,7 +10,7 @@ s32 fn_80291314(u8 ch) {
     rsp->result = BSWAP32(base[0]);
     rsp->arg[0] = BSWAP32(base[idx + 2]);
     REPLY(rsp, req);
-    fn_8028D3E4(ch);
+    NetChan_Reply(ch);
     return 1;
 }
 
@@ -21,11 +21,11 @@ s32 fn_802913CC(u8 ch) {
 
     base[7] = BSWAP32(req->result);
     REPLY(rsp, req);
-    fn_8028D3E4(ch);
+    NetChan_Reply(ch);
     return 1;
 }
 
-s32 fn_8029145C(u8 ch) {
+s32 AmSrv_WriteMem32(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
     u32* base = Net_GetResetState();
@@ -38,11 +38,11 @@ s32 fn_8029145C(u8 ch) {
         rsp->result = BSWAP32(base[0]);
     }
     REPLY(rsp, req);
-    fn_8028D3E4(ch);
+    NetChan_Reply(ch);
     return 1;
 }
 
-s32 fn_80291524(u8 ch) {
+s32 AmSrv_ReadMem32(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
     u32* base = Net_GetResetState();
@@ -56,11 +56,11 @@ s32 fn_80291524(u8 ch) {
         rsp->arg[0] = BSWAP32(*(u32*)addr);
     }
     REPLY(rsp, req);
-    fn_8028D3E4(ch);
+    NetChan_Reply(ch);
     return 1;
 }
 
-s32 fn_802915F4(u8 ch) {
+s32 AmSrv_SetMemBase(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
     u32* base = Net_GetResetState();
@@ -68,7 +68,7 @@ s32 fn_802915F4(u8 ch) {
     base[1] = BSWAP32(req->result);
     rsp->result = BSWAP32(base[0]);
     REPLY(rsp, req);
-    fn_8028D3E4(ch);
+    NetChan_Reply(ch);
     return 1;
 }
 
@@ -90,13 +90,13 @@ s32 fn_802916E4(u8 ch) {
     return 1;
 }
 
-s32 fn_80291738(u8 ch) {
+s32 AmSrv_Ack(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
 
     rsp->id = req->id;
     rsp->sub = req->sub;
     rsp->flags = 0x80;
-    fn_8028D3E4(ch);
+    NetChan_Reply(ch);
     return 1;
 }

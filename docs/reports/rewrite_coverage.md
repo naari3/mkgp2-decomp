@@ -48,7 +48,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | LakituStart_UpdateCountdown (game/LakituStart_UpdateCountdown) | 99.96 | fpr/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | PCBCheck_ProcessLinks (game/PCBCheckProcess) | 99.96 | saved/reg_only/global | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | fn_8023AC14 (game/ItemSelectChoiceUpdate) | 99.94 | saved/reg_only/other | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_8028AAC0 (triforce/amjvs_nm3) | 99.94 | -/no_reg/- | no edit | `compiler-version` |
+| AmJvs_GetCoinsNoLock (triforce/amjvs_nm3) | 99.94 | -/no_reg/- | no edit | `compiler-version` |
 | fn_80204218 (game/anon_80203EA0_nm2) | 99.94 | -/no_reg/- | no edit | `compiler-version` |
 | Draw__14clCTaskManagerFv (game/anon_8020E3D0_nm1) | 99.94 | -/no_reg/- | no edit | `compiler-version` |
 | fn_801D7610 (game/fn_801D7610) | 99.94 | r0/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
@@ -63,7 +63,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_801ED798 (game/fn_801ED798) | 99.91 | fpr/reg_only/load | create_before ? | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
 | Draw__Q29nsG2DLoad6clTileFv (game/dtor_801F8214_nm1) | 99.90 | fpr/reg+other/float_arith | - | `real-definition-type`, `expr-operand-order`, `pragma-opt-off` |
 | TitleCheck_NewClearedRecord_Race (game/RankLog) | 99.88 | saved/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
-| fn_802854B0 (triforce/jvsio) | 99.88 | volatile/reg+other/address_calc | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
+| JvsReq_End (triforce/jvsio) | 99.88 | volatile/reg+other/address_calc | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | Update__16clRsContinueTaskFv (game/ContinueSceneTick) | 99.87 | saved/reg_only/call_result | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
 | fn_801C0568 (game/fn_801BAA88) | 99.86 | saved+volatile/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | UpdateMarkers__9clCrsDispFv (game/anon_80218F40_nm1_tail) | 99.85 | mixed/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `temp-to-local` |
@@ -111,7 +111,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_801F1EE0 (game/fn_801F27B4) | 99.54 | saved/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | AI_SystemDtor (game/AI_SystemDtor) | 99.53 | volatile/reg+other/const | no edit | `real-definition-type`, `literal-vs-extern`, `loop-index-shape` |
 | AI_CalcVSTargetSpeed (game/AI_CalcVSTargetSpeed) | 99.51 | saved/reg_only/address_calc | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_8028A3EC (triforce/amcoin_nm2) | 99.49 | r0/reg_only/load | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `temp-to-local`* |
+| AmCoin_ApplyConfigBytes (triforce/amcoin_nm2) | 99.49 | r0/reg_only/load | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `temp-to-local`* |
 | fn_801F2400 (game/fn_801F27B4) | 99.48 | saved/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | ItemGridState_Init (game/ItemGridState_Init) | 99.47 | saved/reg_only/param | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | SpecialFaceMesh_Dtor (game/SpecialFaceMesh_Dtor) | 99.46 | saved/reg_only/global | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
@@ -202,12 +202,12 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | JvsRx_DecodeReplies (triforce/jvsio) | 96.75 | volatile/reg+other/load | - | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
 | KartController_Update (game/KartController_Update) | 96.74 | mixed/reg+other/param | - | `ref-local-across-loop`*, `real-definition-type`, `pragma-opt-off` |
 | PCBComm_Init (game/PCBCommLifecycle) | 96.55 | r0/reg+other/address_calc | - | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
-| fn_8028CB64 (triforce/amnet_nm3) | 96.55 | saved/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
+| Net_WaitIrq (triforce/amnet_nm3) | 96.55 | saved/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | get_title_name (game/RankLog) | 96.50 | r0/reg+other/other | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | fn_801D4DC0 (game/fn_801D4DC0) | 96.49 | saved/reg+sched/other | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | fn_801D286C (game/anon_801D286C) | 96.29 | r0/reg+other/param | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | Race_PerFrameTickAndAudio (game/RacePerFrame) | 96.28 | r0/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
-| fn_80292D18 (triforce/acsocket_nm7) | 96.27 | saved+volatile/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
+| AcSock_ReadRxChunk (triforce/acsocket_nm7) | 96.27 | saved+volatile/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | fn_8021C070 (game/anon_8021BC44_nm1) | 96.27 | r0/reg+other/float_const | - | `real-definition-type`, `literal-vs-extern`, `expr-operand-order` |
 | get_title_name_global (game/RankLog) | 96.21 | r0/reg+other/other | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | Card_VerifyChecksum (game/Card_VerifyChecksum) | 96.21 | saved/reg+other/other | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
@@ -221,7 +221,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | TaMode_Init (game/TaMode_Init) | 95.63 | r0/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | SetCourseParams (game/SetCourseParams) | 95.44 | r0/reg+other/address_calc | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | KartMovement_CollisionUpdate (game/kartmove/KartMovement_CollisionUpdate) | 95.42 | mixed/reg+other/other | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
-| fn_802867B8 (triforce/random_nm1) | 95.23 | r0/reg+sched/other | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
+| AmRand_Range (triforce/random_nm1) | 95.23 | r0/reg+sched/other | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | fn_802386E0 (game/ItemSelectRefill) | 95.05 | saved+volatile/reg+other/global | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_8020A6CC (game/anon_80209FA4_nm2) | 95.00 | fpr/reg+other/load | - | `real-definition-type`, `expr-operand-order`, `pragma-opt-off` |
 | PCBComm_ComputeSyncState (game/PCBCommCompute) | 94.76 | saved+volatile/reg+other/const | - | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
@@ -237,8 +237,8 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_80255154 (game/acLib_nm1) | 93.79 | volatile/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | DbgScene_PreloadResourceTree (game/DbgMenu) | 93.55 | saved+volatile/reg+other/other | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | CardCreate_Page (game/CardCreate_Page) | 93.44 | volatile/reg+other/address_calc | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
-| fn_80292AD8 (triforce/acsocket_nm6) | 93.42 | saved+volatile/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
-| fn_80286864 (triforce/random_nm1) | 92.98 | r0/reg+sched/address_calc | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
+| AcSock_WriteTxChunk (triforce/acsocket_nm6) | 93.42 | saved+volatile/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
+| AmRand_Chance (triforce/random_nm1) | 92.98 | r0/reg+sched/address_calc | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | ExplosionTumble_Init (game/ExplosionTumble_Init) | 92.82 | mixed/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | __dt__7clEzTopFv (game/MenuModeLane) | 92.73 | volatile/reg+sched/const | - | `real-definition-type`, `inline-boundary`, `literal-vs-extern` |
 | PCBComm_Process (game/PCBCommLifecycle) | 92.70 | saved/reg+other/param | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |

@@ -84,4 +84,3 @@ extern "C" void DrawEffect_TickAndCull(void)
     ScopedTimer timer(26);
     TickDrawEffectPool();
 }
-#pragma cplusplus off

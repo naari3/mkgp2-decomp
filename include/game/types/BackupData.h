@@ -9,7 +9,7 @@ typedef struct BackupScheduleSlot {
     signed char hour, minute;
 } BackupScheduleSlot;
 
-/* The backup record lbl_80598A60 (working copy; g_backupShadowCopy is the
+/* The backup record g_backupData (working copy; g_backupShadowCopy is the
  * published copy, 0x6A20 bytes). 0x20..0x64 are the test mode settings:
  * the names follow the GAME OPTIONS page (CardCreate_Page.cpp,
  * GameSetting_Page) and the boot code that applies them. The publish

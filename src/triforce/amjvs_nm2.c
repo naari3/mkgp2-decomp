@@ -1,6 +1,6 @@
 #include <triforce/amjvs_internal.h>
 
-s32 fn_8028A934(s32 node, u8 idx, s16 v) {
+s32 AmJvs_DecCoinNoLock(s32 node, u8 idx, s16 v) {
     u8* count = Jvs_GetNodeCountPtr();
     JvsNode* nodes = Jvs_GetNodes();
     JvsMgrNode* m;

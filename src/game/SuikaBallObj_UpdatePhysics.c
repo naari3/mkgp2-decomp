@@ -129,4 +129,3 @@ collision_done:
  }
  ball->velocity.y-=ball->gravity; ball->spin*=0.98f;
 }
-#pragma use_lmw_stmw reset

@@ -11,8 +11,8 @@
 extern unsigned char lbl_806D1120; /* backup available */
 extern int lbl_806D1128;           /* backup busy */
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
-extern void fn_80289A90(CoinCounters *out);
+extern BackupData g_backupData;
+extern void AmCoin_GetStats(CoinCounters *out);
 
 int Backup_LoadFromMemoryOrInit(void)
 {
@@ -25,73 +25,73 @@ int Backup_LoadFromMemoryOrInit(void)
         return 0;
     }
 
-    lbl_80598A60.region = 0;
-    lbl_80598A60.cabinet = 1;
-    lbl_80598A60.steeringPower = 2;
-    lbl_80598A60.camera = 1;
-    lbl_80598A60.debugDisplay = 0;
-    lbl_80598A60.b28 = 0;
-    lbl_80598A60.vsBonus = 0;
-    if (lbl_80598A60.region == 0) {
-        lbl_80598A60.cardRw = 1;
-        lbl_80598A60.cardRwAvailable = 1;
-        lbl_80598A60.coin = 1;
-        lbl_80598A60.b26 = 1;
-    } else if (lbl_80598A60.region == 1) {
-        lbl_80598A60.cardRw = 1;
-        lbl_80598A60.cardRwAvailable = 1;
-        lbl_80598A60.coin = 0;
-        lbl_80598A60.b26 = 1;
+    g_backupData.region = 0;
+    g_backupData.cabinet = 1;
+    g_backupData.steeringPower = 2;
+    g_backupData.camera = 1;
+    g_backupData.debugDisplay = 0;
+    g_backupData.b28 = 0;
+    g_backupData.vsBonus = 0;
+    if (g_backupData.region == 0) {
+        g_backupData.cardRw = 1;
+        g_backupData.cardRwAvailable = 1;
+        g_backupData.coin = 1;
+        g_backupData.b26 = 1;
+    } else if (g_backupData.region == 1) {
+        g_backupData.cardRw = 1;
+        g_backupData.cardRwAvailable = 1;
+        g_backupData.coin = 0;
+        g_backupData.b26 = 1;
     } else {
-        lbl_80598A60.cardRw = 0;
-        lbl_80598A60.cardRwAvailable = 0;
-        lbl_80598A60.coin = 0;
-        lbl_80598A60.b28 = 1;
-        lbl_80598A60.b26 = 0;
+        g_backupData.cardRw = 0;
+        g_backupData.cardRwAvailable = 0;
+        g_backupData.coin = 0;
+        g_backupData.b28 = 1;
+        g_backupData.b26 = 0;
     }
 
-    lbl_80598A60.b2B = 0x60;
-    lbl_80598A60.volume = 0x0C;
-    lbl_80598A60.effectsVolume = 0x08;
-    lbl_80598A60.soundMode = 0x78;
-    lbl_80598A60.b2F = 0x55;
-    lbl_80598A60.soundOption = 0x3F;
-    lbl_80598A60.streamVolume = 0x3F;
-    lbl_80598A60.steerCalib = 0x7FFF;
-    lbl_80598A60.posCalib = 0x1FF;
-    lbl_80598A60.accelCalib = 0;
-    lbl_80598A60.brakeCalib = 0;
-    lbl_80598A60.itemButton2000 = 1;
-    lbl_80598A60.itemButton400 = 1;
-    lbl_80598A60.namCamOffsetY = 0x0C;
-    lbl_80598A60.namCamOffsetX = -0x10;
-    lbl_80598A60.freeVs2P = 0;
-    lbl_80598A60.freeVs3P = 0;
-    lbl_80598A60.freeVs4P = 0;
-    lbl_80598A60.schedule[0].hour = 0;
-    lbl_80598A60.schedule[0].minute = 0;
-    lbl_80598A60.schedule[1].hour = 0;
-    lbl_80598A60.schedule[1].minute = 0;
-    lbl_80598A60.schedule[2].hour = 0;
-    lbl_80598A60.schedule[2].minute = 0;
-    lbl_80598A60.schedule[3].hour = 0;
-    lbl_80598A60.schedule[3].minute = 0;
-    lbl_80598A60.schedule[4].hour = 0;
-    lbl_80598A60.schedule[4].minute = 0;
-    lbl_80598A60.schedule[5].hour = 0;
-    lbl_80598A60.schedule[5].minute = 0;
-    lbl_80598A60.schedule[6].hour = 0;
-    lbl_80598A60.schedule[6].minute = 0;
-    lbl_80598A60.captured = 0;
-    lbl_80598A60.printCount = 0;
-    lbl_80598A60.b270 = 0;
+    g_backupData.b2B = 0x60;
+    g_backupData.volume = 0x0C;
+    g_backupData.effectsVolume = 0x08;
+    g_backupData.soundMode = 0x78;
+    g_backupData.b2F = 0x55;
+    g_backupData.soundOption = 0x3F;
+    g_backupData.streamVolume = 0x3F;
+    g_backupData.steerCalib = 0x7FFF;
+    g_backupData.posCalib = 0x1FF;
+    g_backupData.accelCalib = 0;
+    g_backupData.brakeCalib = 0;
+    g_backupData.itemButton2000 = 1;
+    g_backupData.itemButton400 = 1;
+    g_backupData.namCamOffsetY = 0x0C;
+    g_backupData.namCamOffsetX = -0x10;
+    g_backupData.freeVs2P = 0;
+    g_backupData.freeVs3P = 0;
+    g_backupData.freeVs4P = 0;
+    g_backupData.schedule[0].hour = 0;
+    g_backupData.schedule[0].minute = 0;
+    g_backupData.schedule[1].hour = 0;
+    g_backupData.schedule[1].minute = 0;
+    g_backupData.schedule[2].hour = 0;
+    g_backupData.schedule[2].minute = 0;
+    g_backupData.schedule[3].hour = 0;
+    g_backupData.schedule[3].minute = 0;
+    g_backupData.schedule[4].hour = 0;
+    g_backupData.schedule[4].minute = 0;
+    g_backupData.schedule[5].hour = 0;
+    g_backupData.schedule[5].minute = 0;
+    g_backupData.schedule[6].hour = 0;
+    g_backupData.schedule[6].minute = 0;
+    g_backupData.captured = 0;
+    g_backupData.printCount = 0;
+    g_backupData.b270 = 0;
 
-    fn_80289A90(&coins);
-    lbl_80598A60.coinsSeen = coins.totalCoins;
-    lbl_80598A60.creditsSeen = coins.serviceCredits;
-    lbl_80598A60.version = 0x0F;
-    lbl_80598A60.w08 = 0;
-    lbl_80598A60.id = -1;
-    lbl_80598A60.time = OSGetTime();
+    AmCoin_GetStats(&coins);
+    g_backupData.coinsSeen = coins.totalCoins;
+    g_backupData.creditsSeen = coins.serviceCredits;
+    g_backupData.version = 0x0F;
+    g_backupData.w08 = 0;
+    g_backupData.id = -1;
+    g_backupData.time = OSGetTime();
     return 1;
 }

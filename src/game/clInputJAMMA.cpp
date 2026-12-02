@@ -14,19 +14,19 @@ extern "C" {
 void DebugPrintf(const char *fmt, ...);
 void *memset(void *dest, int value, unsigned long size);
 void MemoryManager_TimedFree(void *);
-int fn_8028B090(void);
-int fn_8028B0B4(void);
-int fn_8028AF48(int node, unsigned char *players, unsigned char *width);
-int fn_8028A808(int node, unsigned char *channels, unsigned char *width);
-int fn_8028ACEC(int node, unsigned char *counters);
-int fn_8028AE64(int node, unsigned char player, unsigned char byte);
+int AmJvs_GetBaseStatus(void);
+int AmJvs_GetNodeCount(void);
+int AmJvs_GetSwitchInfo(int node, unsigned char *players, unsigned char *width);
+int AmJvs_GetAnalogInfo(int node, unsigned char *channels, unsigned char *width);
+int AmJvs_GetCoinSlotCount(int node, unsigned char *counters);
+int AmJvs_GetSwitchByte(int node, unsigned char player, unsigned char byte);
 int AmJvs_GetAnalog(int node, unsigned char channel);
 int AmJvs_GetCoin(int node, unsigned char counter);
-int fn_80293580(void);
+int AmUart_Update(void);
 extern unsigned short g_jvsOperatorBits[16];
 extern volatile unsigned short g_jvsPlayerButtons[16];
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern int g_steeringMaxRange;
 extern int g_steeringCenterRaw;
 extern int g_accelCenterRaw;
@@ -113,7 +113,7 @@ int clInputJAMMA::Poll()
     unsigned char playerIndex, analogIndex, counterIndex;
     unsigned char playerCount, buttonWidth, analogCount, counterCount;
 
-    operatorBits = fn_8028B090();
+    operatorBits = AmJvs_GetBaseStatus();
     playerIndex = 0;
     analogIndex = 0;
     counterIndex = 0;
@@ -128,21 +128,21 @@ int clInputJAMMA::Poll()
     operatorEdges = g_jvsOperatorBits;
     operatorEdges[PREVIOUS] = operatorEdges[CURRENT];
     operatorBits = (unsigned short)(invertedOperatorBits << 8);
-    node = fn_8028B0B4();
+    node = AmJvs_GetNodeCount();
     for (;;) {
         int i;
-        fn_8028AF48(node, &playerCount, &buttonWidth);
+        AmJvs_GetSwitchInfo(node, &playerCount, &buttonWidth);
         if (playerCount > 4) playerCount = 4;
-        fn_8028A808(node, &analogCount, 0);
+        AmJvs_GetAnalogInfo(node, &analogCount, 0);
         if (analogCount > 8) analogCount = 8;
-        fn_8028ACEC(node, &counterCount);
+        AmJvs_GetCoinSlotCount(node, &counterCount);
         if (counterCount > 4) counterCount = 4;
-        operatorBits |= fn_8028AE64(node, 0xFF, 0);
+        operatorBits |= AmJvs_GetSwitchByte(node, 0xFF, 0);
         for (i = 0; i < playerCount; ++i) {
             if (playerIndex < 4) {
                 volatile unsigned short *p = &g_jvsPlayerButtons[(unsigned char)playerIndex++ * 4];
-                *p = fn_8028AE64(node, (unsigned char)i, 0);
-                *p |= (unsigned int)fn_8028AE64(node, (unsigned char)i, 1) << 8;
+                *p = AmJvs_GetSwitchByte(node, (unsigned char)i, 0);
+                *p |= (unsigned int)AmJvs_GetSwitchByte(node, (unsigned char)i, 1) << 8;
             }
         }
         for (i = 0; i < analogCount; ++i) {
@@ -155,7 +155,7 @@ int clInputJAMMA::Poll()
                 g_jvsOperatorBits[COUNTER_BASE + counterIndex++] = AmJvs_GetCoin(node, (unsigned char)i);
             }
         }
-        if (node <= fn_8028B0B4() - 2) break;
+        if (node <= AmJvs_GetNodeCount() - 2) break;
         --node;
     }
     {
@@ -171,10 +171,9 @@ int clInputJAMMA::Poll()
         g_jvsOperatorBits[PRESSED] = operatorBits & ~previous;
         g_jvsOperatorBits[RELEASED] = previous & ~operatorBits;
     }
-    fn_80293580();
+    AmUart_Update();
     return 1;
 }
-#pragma pop
 
 /* Default analog calibration values. */
 void clInputJAMMA::Initialize()
@@ -288,7 +287,7 @@ void clInputJAMMA::Read()
         }
     }
 
-    if (lbl_80598A60.itemButton2000 == 1) {
+    if (g_backupData.itemButton2000 == 1) {
         if (mPrev & 0x4000) {
             mRepeatA = 0x12;
         } else if (mRepeatA != 0) {
@@ -301,7 +300,7 @@ void clInputJAMMA::Read()
         bits &= ~0x4000;
     }
 
-    if (lbl_80598A60.itemButton400 == 1) {
+    if (g_backupData.itemButton400 == 1) {
         if (mPrev & 0x8000) {
             mRepeatB = 0x12;
         } else if (mRepeatB != 0) {

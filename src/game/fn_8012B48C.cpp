@@ -1,7 +1,6 @@
 /*
  * 0x8012B48C..0x8012B924: challenge scene init.
  */
-#pragma cplusplus on
 
 struct JObj {
     unsigned char pad0[0x14];

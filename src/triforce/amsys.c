@@ -100,19 +100,19 @@ extern s32 BackupWriteSlot0(s32 a, AmBackup* bk);
 extern u32 fn_80288668(s32 a, AmBackup* bk);
 extern void fn_80288B80(void);
 extern s32 BackupInit(const AmBackupDesc* desc);
-extern void fn_80289A90(void* p);
-extern void fn_80289B04(void* p);
-extern void fn_80289B7C(void* p);
-extern s32 fn_80289BEC(s32 kind);
-extern void fn_80289E20(void);
-extern void fn_8028A16C(void* a, void* b, void* c);
-extern void fn_8028A3EC(void* p, u32 cfg);
-extern void fn_8028AFF4(void* p);
-extern void fn_8028BFB0(void);
-extern s32 fn_8028BFD4(void);
-extern void fn_8028C158(u8 ch);
-extern void fn_8028C5E4(u8 ch);
-extern s32 fn_8028CB64(u8* ch);
+extern void AmCoin_GetStats(void* p);
+extern void AmCoin_GetSlots(void* p);
+extern void AmCoin_GetConfig(void* p);
+extern s32 AmCoin_TakeDirty(s32 kind);
+extern void AmCoin_Clear(void);
+extern void AmCoin_Init(void* a, void* b, void* c);
+extern void AmCoin_ApplyConfigBytes(void* p, u32 cfg);
+extern void AmJvs_SetBaseOutput(void* p);
+extern void AmJvs_Shutdown(void);
+extern s32 AmJvs_Init(void);
+extern void Net_SendChannel(u8 ch);
+extern void Net_HandleIrq(u8 ch);
+extern s32 Net_WaitIrq(u8* ch);
 extern s32 NetChan_Free(u8 id);
 extern void Net_SetCallback(u32 idx, void* cb);
 extern void Net_SetSendHook(s32 (*cb)(u8));
@@ -121,10 +121,10 @@ extern void Net_SetBase(u32 idx, u32 val);
 extern u8 fn_8028D870(void);
 extern s32 fn_8028D8CC(u8 id, void* arg);
 extern void fn_8028EAA8(u8 id);
-extern u8 fn_8028EF74(u8 id);
-extern u8 fn_8028F008(void);
-extern void fn_8028F0E8(void);
-extern s32 fn_8028F160(s32 a);
+extern u8 Net_AddDevice(u8 id);
+extern u8 Net_DetectMediaBoard(void);
+extern void Net_Shutdown(void);
+extern s32 Net_Init(s32 a);
 extern s32 fn_802908D0(char* out);
 extern s32 fn_802909FC(char* out);
 extern s32 fn_80290B28(u16* a, u16* b);
@@ -133,8 +133,8 @@ extern s32 fn_80290DB0(u8 id, u32* out);
 extern u8 fn_80290E44(s32 mask, u32 a0);
 extern u8* Jvs_GetTxResultPtr(void);
 
-extern AmThread amsys_bss_806A1DB8;
-extern AmThread amsys_bss_806A3130;
+extern AmThread g_amSendThread;
+extern AmThread g_amIrqThread;
 extern AmBackup amsys_bss_806A44A8;
 extern AmSys amsys_bss_806A469C;
 
@@ -172,7 +172,7 @@ u32 AmSys_IsReady(void) {
     return amsys_bss_806A469C.ready;
 }
 
-BOOL fn_80293C04(AmNetCfg* cfg) {
+BOOL AmSys_ValidateNetCfg(AmNetCfg* cfg) {
     BOOL ok = TRUE;
     u32 max;
 
@@ -220,7 +220,7 @@ BOOL fn_80293C04(AmNetCfg* cfg) {
     return ok;
 }
 
-s32 fn_802946A4(u8 id);
+s32 AmSys_LoadFirmware(u8 id);
 
 s32 fn_80293DD4(void) {
     AmSys* s = &amsys_bss_806A469C;
@@ -236,13 +236,13 @@ s32 fn_80293DD4(void) {
     case 4:
         break;
     case 1:
-        amsys_bss_806A469C.mbId = fn_8028F008();
+        amsys_bss_806A469C.mbId = Net_DetectMediaBoard();
         if (amsys_bss_806A469C.mbId == 0) {
             s->state = 0;
             break;
         }
         s->state = 2;
-        fn_802946A4(amsys_bss_806A469C.mbId);
+        AmSys_LoadFirmware(amsys_bss_806A469C.mbId);
     case 2:
         firm = &amsys_bss_806A469C.firm;
         if (fn_8028D8CC(amsys_bss_806A469C.mbId, &firm->size) != 0) {
@@ -295,7 +295,7 @@ s32 fn_80293DD4(void) {
             info->mbSerial[i] = '-';
         }
         amsys_bss_806A469C.ip = ip;
-        amsys_bss_806A469C.netId = fn_8028EF74(amsys_bss_806A469C.mbId);
+        amsys_bss_806A469C.netId = Net_AddDevice(amsys_bss_806A469C.mbId);
         if (amsys_bss_806A469C.netId == 0) {
             s->state = 4;
             break;
@@ -351,17 +351,17 @@ s32 fn_80293DD4(void) {
     return 0;
 }
 
-s32 fn_8029425C(void) {
+s32 AmSys_SaveCoinBackup(void) {
     s32 ret = 0;
     AmBackup* bk = &amsys_bss_806A44A8;
     s32 r;
 
-    if (fn_80289BEC(1)) {
-        fn_80289B04(bk->slot);
+    if (AmCoin_TakeDirty(1)) {
+        AmCoin_GetSlots(bk->slot);
         amsys_bss_806A469C.dirty = 1;
     }
-    if (fn_80289BEC(2)) {
-        fn_80289A90(bk->jvsCfg);
+    if (AmCoin_TakeDirty(2)) {
+        AmCoin_GetStats(bk->jvsCfg);
         amsys_bss_806A469C.dirty = 1;
     }
     if (amsys_bss_806A469C.dirty != 0) {
@@ -378,31 +378,31 @@ s32 fn_8029425C(void) {
     return ret;
 }
 
-s32 fn_80294340(OSMessageQueue* queue) {
+s32 AmSys_SendThread(OSMessageQueue* queue) {
     void* msg;
 
     while (OSReceiveMessage(queue, &msg, 1)) {
-        fn_8028C158((u8)(u32)msg);
+        Net_SendChannel((u8)(u32)msg);
     }
     return 0;
 }
 
-s32 fn_80294394(void) {
+s32 AmSys_IrqThread(void) {
     u8 ch;
 
-    while (fn_8028CB64(&ch)) {
-        fn_8028C5E4(ch);
+    while (Net_WaitIrq(&ch)) {
+        Net_HandleIrq(ch);
     }
     return 0;
 }
 
-s32 fn_802943D0(u8 ch) {
-    OSSendMessage(&amsys_bss_806A1DB8.queue, (void*)(u32)ch, 1);
+s32 AmSys_QueueSend(u8 ch) {
+    OSSendMessage(&g_amSendThread.queue, (void*)(u32)ch, 1);
     return 0;
 }
 
 s32 fn_8029440C(u8 ch) {
-    OSSendMessage(&amsys_bss_806A3130.queue, (void*)(u32)ch, 1);
+    OSSendMessage(&g_amIrqThread.queue, (void*)(u32)ch, 1);
     return 0;
 }
 
@@ -417,27 +417,27 @@ static inline void FillStack(AmThread* t) {
     }
 }
 
-void fn_80294448(void) {
-    OSMessageQueue* txq;
-    OSMessageQueue* rxq;
+void AmSys_StartNetThreads(void) {
+    OSMessageQueue* irqQueue;
+    OSMessageQueue* sendQueue;
 
-    memset(&amsys_bss_806A3130, 0, sizeof(AmThread));
-    FillStack(&amsys_bss_806A3130);
-    memset(&amsys_bss_806A1DB8, 0, sizeof(AmThread));
-    FillStack(&amsys_bss_806A1DB8);
-    txq = &amsys_bss_806A3130.queue;
-    OSInitMessageQueue(txq, amsys_bss_806A3130.msgs, 0x10);
-    rxq = &amsys_bss_806A1DB8.queue;
-    OSInitMessageQueue(rxq, amsys_bss_806A1DB8.msgs, 0x10);
-    OSCreateThread(&amsys_bss_806A3130.thread, (void* (*)(void*))fn_80294394, txq, txq, 0x1000, 8, 1);
-    OSResumeThread(&amsys_bss_806A3130.thread);
-    OSCreateThread(&amsys_bss_806A1DB8.thread, (void* (*)(void*))fn_80294340, rxq, rxq, 0x1000, 8, 1);
-    OSResumeThread(&amsys_bss_806A1DB8.thread);
+    memset(&g_amIrqThread, 0, sizeof(AmThread));
+    FillStack(&g_amIrqThread);
+    memset(&g_amSendThread, 0, sizeof(AmThread));
+    FillStack(&g_amSendThread);
+    irqQueue = &g_amIrqThread.queue;
+    OSInitMessageQueue(irqQueue, g_amIrqThread.msgs, 0x10);
+    sendQueue = &g_amSendThread.queue;
+    OSInitMessageQueue(sendQueue, g_amSendThread.msgs, 0x10);
+    OSCreateThread(&g_amIrqThread.thread, (void* (*)(void*))AmSys_IrqThread, irqQueue, irqQueue, 0x1000, 8, 1);
+    OSResumeThread(&g_amIrqThread.thread);
+    OSCreateThread(&g_amSendThread.thread, (void* (*)(void*))AmSys_SendThread, sendQueue, sendQueue, 0x1000, 8, 1);
+    OSResumeThread(&g_amSendThread.thread);
     fn_8028D704(fn_8029440C);
-    Net_SetSendHook(fn_802943D0);
+    Net_SetSendHook(AmSys_QueueSend);
 }
 
-s32 fn_802946A4(u8 id) {
+s32 AmSys_LoadFirmware(u8 id) {
     DVDFileInfo fi;
     AmFirm firm;
     s32 entry;
@@ -473,9 +473,9 @@ s32 fn_802946A4(u8 id) {
 }
 
 s32 AmSys_Shutdown(void) {
-    fn_8028BFB0();
-    fn_8028F0E8();
-    fn_80289E20();
+    AmJvs_Shutdown();
+    Net_Shutdown();
+    AmCoin_Clear();
     fn_80288B80();
     memset(&amsys_bss_806A469C, 0, sizeof(AmSys));
     return 0;
@@ -497,7 +497,7 @@ static inline void GetDate(u8* out) {
     }
 }
 
-s32 fn_80294810(s32 mode, s32 netArg, AmOptions* optIn) {
+s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
     AmBackup* bk = &amsys_bss_806A44A8;
     AmOptions opt;
     AmInfo* info;
@@ -548,7 +548,7 @@ s32 fn_80294810(s32 mode, s32 netArg, AmOptions* optIn) {
         bk->coinCfg[2] = opt.numCoin;
     }
     if (opt.coinCfg != 0) {
-        fn_8028A3EC(bk->coinCfg, opt.coinCfg);
+        AmCoin_ApplyConfigBytes(bk->coinCfg, opt.coinCfg);
     }
     if (opt.clearCoin != 0) {
         memset(bk->slot, 0, sizeof(bk->slot));
@@ -573,37 +573,37 @@ s32 fn_80294810(s32 mode, s32 netArg, AmOptions* optIn) {
             }
         }
     }
-    fn_8028A16C(bk->coinCfg, bk->slot, bk->jvsCfg);
-    if (fn_80289BEC(0)) {
-        fn_80289B7C(bk->coinCfg);
+    AmCoin_Init(bk->coinCfg, bk->slot, bk->jvsCfg);
+    if (AmCoin_TakeDirty(0)) {
+        AmCoin_GetConfig(bk->coinCfg);
         amsys_bss_806A469C.dirty = 1;
     }
-    if (fn_80289BEC(1)) {
-        fn_80289B04(bk->slot);
+    if (AmCoin_TakeDirty(1)) {
+        AmCoin_GetSlots(bk->slot);
         amsys_bss_806A469C.dirty = 1;
     }
-    if (fn_80289BEC(2)) {
-        fn_80289A90(bk->jvsCfg);
+    if (AmCoin_TakeDirty(2)) {
+        AmCoin_GetStats(bk->jvsCfg);
         amsys_bss_806A469C.dirty = 1;
     }
-    if (!fn_80293C04(&bk->netCfg)) {
+    if (!AmSys_ValidateNetCfg(&bk->netCfg)) {
         amsys_bss_806A469C.dirty = 1;
     }
     if (amsys_bss_806A469C.dirty != 0) {
         BackupWriteSlot0(0, bk);
         amsys_bss_806A469C.dirty = 0;
     }
-    if (fn_8028F160(netArg) != 0) {
+    if (Net_Init(netArg) != 0) {
         return 3;
     }
     Net_SetCallback(0, bk->jvsCfg);
     info = &amsys_bss_806A469C.info;
     Net_SetCallback(1, info);
-    fn_80294448();
-    if (fn_8028BFD4() != 0) {
+    AmSys_StartNetThreads();
+    if (AmJvs_Init() != 0) {
         return 4;
     }
-    fn_8028AFF4(&bk->netCfg);
+    AmJvs_SetBaseOutput(&bk->netCfg);
     amsys_bss_806A469C.ready = 1;
     memcpy(info->region, bk->region, 2);
     memcpy(info->jvsVer, Jvs_GetTxResultPtr() + 0x20, 2);
@@ -643,5 +643,5 @@ u32 amsys_bss_806D1E4C;
 u32 amsys_bss_806D1E48;
 AmSys amsys_bss_806A469C;
 AmBackup amsys_bss_806A44A8;
-AmThread amsys_bss_806A3130;
-AmThread amsys_bss_806A1DB8;
+AmThread g_amIrqThread;
+AmThread g_amSendThread;

@@ -1,7 +1,6 @@
 /*
  * 0x8013A534..0x8013A5BC: timed coin system update.
  */
-#pragma cplusplus on
 
 #include "game/types/ModelPair.h"
 

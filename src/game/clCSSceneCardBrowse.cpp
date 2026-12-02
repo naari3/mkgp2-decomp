@@ -20,7 +20,6 @@ extern unsigned char lbl_806D84D8[4];
  * 0x80157EA8..0x8015B6D0: clCSSceneCardBrowse and its page helpers.
  * Deferred generation emits these definitions in reverse source order.
  */
-#pragma cplusplus on
 
 #include "game/types/ListNode.h"
 
@@ -243,7 +242,7 @@ void PreviewModel_Queue(void *,int);
 void Draw2D_WTextF1Alpha(int,const void *,float,float,float,...);
 struct RankLog;
 const char *get_title_name_global(RankLog *log);
-extern unsigned int lbl_806D10A0;
+extern unsigned int g_rankLog;
 extern unsigned int lbl_806D8578;
 extern unsigned int lbl_806D857C;
 extern unsigned int lbl_806D8580;
@@ -446,7 +445,7 @@ static inline unsigned int Item_NameSprite(int n)
 #include "game/types/OptionDrawTarget.h"
 #include "game/types/OptionDrawScene.h"
 struct OptionDrawPoint { float x, y; };
-static inline RankLog *GetRankLog() { RankLog **pp = (RankLog **)&lbl_806D10A0; return (*pp == 0 ? 0 : *pp); }
+static inline RankLog *GetRankLog() { RankLog **pp = (RankLog **)&g_rankLog; return (*pp == 0 ? 0 : *pp); }
 
 /* ---- formerly game/Scene_8015AE3C.cpp ---- */
 /*
@@ -477,13 +476,11 @@ extern void clStream_setVolume(int, int);
 extern void SetRumbleOutput(int, int);
 extern void DestroyRumbleController(void);
 
-#pragma exceptions on
 
 }
 
 extern "C" {
 
-#pragma exceptions reset
 }
 
 /* ---- formerly game/Scene_8015AFCC.cpp ---- */
@@ -501,9 +498,7 @@ unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 unsigned char clStream_IsPlaying(int); int WeatherSystem_PickVariant(int); int fn_801932F8();
 void clStream_setVolume(int,int);
 }
-#pragma exceptions on
 
-#pragma exceptions reset
 
 void clCSSceneCardBrowse::Destroy() { delete this; }
 
@@ -1066,7 +1061,6 @@ extern "C" void CardBrowse_DrawTimeAttackData(OptionMenu *self, int layer, float
         }
     }
 }
-#pragma pop
 
 extern "C" void CardBrowse_UpdatePage(OptionMenu *self, int mode) {
     switch (mode) {

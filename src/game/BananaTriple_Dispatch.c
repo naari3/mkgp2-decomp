@@ -105,4 +105,3 @@ void BananaTriple_Dispatch_32to36(Item *item)
     if (state->timerC) state->timerC--;
     if (state->timer10) state->timer10--;
 }
-#pragma exceptions reset

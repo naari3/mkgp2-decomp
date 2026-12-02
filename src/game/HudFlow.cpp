@@ -59,7 +59,7 @@ void clResultType00::Leave(unsigned int state) {
         case 3: self->state=4; FlashFx_Show(g_flashFx); break;
         case 4:
             FlashFx_FadeOut(g_flashFx); ItemDisplay_Stop(ItemDisplay_GetOrCreate());
-            if (!lbl_806D17F0) self->state=6; else self->state=-1; break;
+            if (!g_continueChosen) self->state=6; else self->state=-1; break;
         case 5:
             ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); self->state=4; break;
         case 6: self->state=-1; break;

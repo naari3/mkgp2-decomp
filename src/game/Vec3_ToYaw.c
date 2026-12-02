@@ -6,4 +6,3 @@ extern double atan2(double, double);
 float Vec3_ToYaw(const float *v) {
     return atan2(v[0], v[2]);
 }
-#pragma exceptions reset

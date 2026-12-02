@@ -88,4 +88,3 @@ extern "C" FlowDispatcher *FlowDispatcher_Create(FlowEntry *table, int start) {
     }
     return FlowDispatcher_Create_bss_806D0F80;
 }
-#pragma exceptions reset

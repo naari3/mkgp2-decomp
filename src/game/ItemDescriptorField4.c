@@ -10,7 +10,6 @@ typedef struct ItemDescriptor {
 
 extern struct ItemDescriptor lbl_803DC530[];
 
-#pragma exceptions on
 
 unsigned int fn_8023DBEC(unsigned int itemDestId) {
     unsigned int descriptorIndex;

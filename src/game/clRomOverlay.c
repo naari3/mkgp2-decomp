@@ -10,7 +10,6 @@ extern RomOverlayNode *g_romListHead;
 extern const char lbl_802E9810[];
 extern void OverlayText(int layer, int x, int y, const char *format, ...);
 
-#pragma exceptions on
 void clRom_DumpListOverlay(void)
 {
     int index = 0;

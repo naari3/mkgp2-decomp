@@ -31,7 +31,6 @@ extern unsigned int g_sceneDrawListNextId;
 extern unsigned int lbl_806D10F8;
 }
 
-#pragma exceptions on
 
 extern "C" void DMAChannelManager_Init(void) {
     int i;
@@ -52,4 +51,3 @@ extern "C" void DMAChannelManager_Init(void) {
     lbl_806D10F0 = 1;
 }
 
-#pragma exceptions reset

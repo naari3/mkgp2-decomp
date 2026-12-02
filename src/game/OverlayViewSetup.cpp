@@ -39,7 +39,6 @@ extern "C" void GXSetScissor(unsigned int,unsigned int,unsigned int,unsigned int
 extern "C" void C_MTXLookAt(float [3][4],const float *,const float *,const float *);
 extern "C" void GXLoadPosMtxImm(float [3][4],int);
 extern "C" void GXSetCurrentMtx(int);
-#pragma exceptions on
 extern "C" void OverlayView_Setup(unsigned int mode) {
     float projection[4][4];
     GXSetCullMode(2);
@@ -73,4 +72,3 @@ extern "C" void OverlayView_Setup(unsigned int mode) {
     GXLoadPosMtxImm(lbl_806796C0,0);
     GXSetCurrentMtx(0);
 }
-#pragma exceptions reset

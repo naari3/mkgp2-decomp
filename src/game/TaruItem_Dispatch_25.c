@@ -143,4 +143,3 @@ void TaruItem_Dispatch_25(Item *item)
     if (state->timer3) state->timer3--;
     if (state->timer4) state->timer4--;
 }
-#pragma exceptions reset

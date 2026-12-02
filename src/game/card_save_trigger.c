@@ -12,14 +12,14 @@ extern "C" {
 
 #include "game/types/BackupData.h"
 extern PlayerData g_playerData;
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 
 
-extern unsigned char lbl_806D122A, g_cardCmdResult, lbl_806D1225, lbl_806D1248;
-extern unsigned char lbl_806D1228, lbl_806D1227, lbl_806CF0D4;
+extern unsigned char g_cardCmdBusy, g_cardCmdResult, g_cardSaveMode, g_cardSaveCleaning;
+extern unsigned char g_abortReceiptPending, g_cardEjected, lbl_806CF0D4;
 extern unsigned int g_cardSaveStartTick;
-extern int lbl_806D1210, lbl_806CF0E4, lbl_806D1220, g_cardRwSubState;
-extern int lbl_806D124C, lbl_806CF0D0, lbl_806CF0E8;
+extern int g_cardPrintErrorCode, g_cardCmdRetriesLeft, g_cardCmdStep, g_cardRwSubState;
+extern int lbl_806D124C, g_cardCmdSubStep, g_receiptErrorSource;
 unsigned int OSGetTick(void);
 unsigned char ServiceLatch_CheckTriggered(void);
 unsigned char card_rw_state_machine(void);
@@ -32,8 +32,8 @@ void PlayerData_GrantSpecialItems(PlayerData *pd, unsigned char a, unsigned char
 
 static inline void CaptureSnapshot(void)
 {
-    PlayerData *dst = &lbl_80598A60.player;
-    lbl_80598A60.captured = 1;
+    PlayerData *dst = &g_backupData.player;
+    g_backupData.captured = 1;
     *dst = g_playerData;
     card_backup();
 }
@@ -44,31 +44,31 @@ unsigned char card_save_trigger(unsigned char mode)
 {
     void *card;
 
-    lbl_806D1210 = 0;
-    lbl_806D122A = 1;
+    g_cardPrintErrorCode = 0;
+    g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
-    lbl_806CF0E4 = 5;
+    g_cardCmdRetriesLeft = 5;
     if (!ServiceLatch_CheckTriggered()) {
-        lbl_806D1210 = 1;
+        g_cardPrintErrorCode = 1;
         return 1;
     }
     card = Sci2Card_Singleton_Get();
-    lbl_806D1225 = mode;
-    lbl_806D1248 = 0;
+    g_cardSaveMode = mode;
+    g_cardSaveCleaning = 0;
     if (mode == 1) {
         CaptureSnapshot();
         g_playerData.update = 1;
-        if (lbl_806D1228 != 1) {
+        if (g_abortReceiptPending != 1) {
             g_cardSaveStartTick = OSGetTick();
-            lbl_806D1210 = 0;
-            lbl_806D122A = 1;
+            g_cardPrintErrorCode = 0;
+            g_cardCmdBusy = 1;
             g_cardCmdResult = 0;
-            lbl_806CF0E4 = 5;
+            g_cardCmdRetriesLeft = 5;
             if (!ServiceLatch_CheckTriggered()) {
-                lbl_806D1210 = 1;
+                g_cardPrintErrorCode = 1;
             } else {
-                lbl_806D1227 = 0;
-                lbl_806D1220 = 0;
+                g_cardEjected = 0;
+                g_cardCmdStep = 0;
                 g_cardRwSubState = 0;
                 card_rw_state_machine();
             }
@@ -79,7 +79,7 @@ unsigned char card_save_trigger(unsigned char mode)
         unsigned char a, b, c;
         g_cardCmdResult = Sci2Card_SendCmdCleaning(card);
         lbl_806D124C = 1;
-        lbl_806CF0D0 = 4;
+        g_cardCmdSubStep = 4;
         lbl_806CF0D4 = 1;
         a = (bool)OneIn(20);
         b = (bool)OneIn(20);
@@ -90,10 +90,7 @@ unsigned char card_save_trigger(unsigned char mode)
         PlayerData_GrantSpecialItems(&g_playerData, a, b, c, 0);
         CaptureSnapshot();
     }
-    lbl_806CF0E8 = 3;
+    g_receiptErrorSource = 3;
     return 1;
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
-#pragma cplusplus reset

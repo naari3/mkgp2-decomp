@@ -33,8 +33,8 @@ inline int nsWakeup::clButtonChecker::Tick() {
     if (self->delay != 0) { --self->delay; return 1; }
     if (self->polling) {
         ServiceInput *input = InputMgr_GetPlayer(GetInputManager(),0);
-        if (lbl_80598A60.itemButton2000 && input->Pressed(0x2000)==1) self->button2000=1;
-        if (lbl_80598A60.itemButton400 && input->Pressed(0x400)==1) self->button400=1;
+        if (g_backupData.itemButton2000 && input->Pressed(0x2000)==1) self->button2000=1;
+        if (g_backupData.itemButton400 && input->Pressed(0x400)==1) self->button400=1;
         self->polling=0;
     }
     if (self->button2000) return 3;

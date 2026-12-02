@@ -1,6 +1,6 @@
 #include <triforce/amjvs_internal.h>
 
-s32 fn_8028B9A4(void) {
+s32 AmJvs_Update(void) {
     u8* count = Jvs_GetNodeCountPtr();
     OSSemaphore* sem;
     JvsMgr* mgr;
@@ -8,9 +8,9 @@ s32 fn_8028B9A4(void) {
     s32 ret;
 
     JvsTx_Begin();
-    fn_80282E04();
+    BaseReq_GetStatus();
     for (i = 1; i <= *count; i++) {
-        fn_8028B48C(i);
+        AmJvs_QueueNodeRequests(i);
     }
     sem = &Mgr.sem;
     OSWaitSemaphore(sem);
@@ -18,22 +18,22 @@ s32 fn_8028B9A4(void) {
     if (mgr->outPending) {
         mgr->outPending = FALSE;
         if (mgr->out.data[0] == 0x20) {
-            fn_80282AC8(1, mgr->out.data[1] & 0x3F);
-            fn_80282AC8(0, mgr->out.data[2]);
-            fn_80282AC8(7, mgr->out.data[3]);
-            fn_80282AC8(8, mgr->out.data[4]);
-            fn_80282AC8(9, mgr->out.data[5]);
+            BaseReq_SetOutputReg(1, mgr->out.data[1] & 0x3F);
+            BaseReq_SetOutputReg(0, mgr->out.data[2]);
+            BaseReq_SetOutputReg(7, mgr->out.data[3]);
+            BaseReq_SetOutputReg(8, mgr->out.data[4]);
+            BaseReq_SetOutputReg(9, mgr->out.data[5]);
         }
     }
     if (Mgr.resetPending) {
         Mgr.resetPending = FALSE;
-        fn_80282C0C();
+        BaseReq_GetAnalog();
     }
     OSSignalSemaphore(sem);
-    ret = fn_80293580();
+    ret = AmUart_Update();
     JvsTx_Finish();
     Jvs_GetTxState();
     JvsTx_Send();
-    fn_8028B180(FALSE);
+    AmJvs_UpdateErrorStats(FALSE);
     return ret == 0 ? 0 : ret;
 }

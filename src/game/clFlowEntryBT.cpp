@@ -14,7 +14,7 @@ struct Sprite {
     Sprite(int anim, int loop, float x, float y, float sx, float sy, float a, float b);
 };
 
-/* Yes / no dialog (0x8C bytes, ctor fn_80161914). */
+/* Yes / no dialog (0x8C bytes, ctor ChoicePanel_ctor). */
 struct Dialog {
     char pad00[0x10];
     int phase;
@@ -53,7 +53,7 @@ extern "C" {
 extern int g_localPcbRole;
 extern int g_gameMode;
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern const int lbl_804ECA50[5];
 extern const float lbl_806DACA8;
 extern const float lbl_806DACAC;
@@ -294,7 +294,7 @@ clFlowEntryBT::clFlowEntryBT() {
     Sprite_SetAnimParam(icon, 0x1B18, lbl_804ECA50[peerCount]);
     if (!ServiceEnable_Get() || ServiceValue_Get()) {
         cleaning = 0;
-    } else if (!lbl_80598A60.cardRwAvailable || !lbl_80598A60.cardRw) {
+    } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
         cleaning = 0;
     }
     if (GetInput()) {

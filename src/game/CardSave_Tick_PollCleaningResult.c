@@ -3,18 +3,18 @@
 extern unsigned char Sci2Card_SendCmdCleaning(void *card);
 extern void Sci2Card_ResetRetryCount(void *card);
 extern void Backup_PublishShadowCopy_Inline(void);
-extern int lbl_806CF0D0;
-extern unsigned char lbl_806D1224;
-extern unsigned char lbl_806D1225;
+extern int g_cardCmdSubStep;
+extern unsigned char g_cardInReader;
+extern unsigned char g_cardSaveMode;
 extern unsigned char g_cardReceiptTestFlag;
-extern unsigned char lbl_806D1248;
+extern unsigned char g_cardSaveCleaning;
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 
 static inline void Cleaning_MarkFailed(void)
 {
     g_cardReceiptTestFlag = 1;
-    lbl_80598A60.b270 = 1;
+    g_backupData.b270 = 1;
     Backup_PublishShadowCopy_Inline();
 }
 
@@ -27,11 +27,11 @@ int CardSave_Tick_PollCleaningResult(void)
     unsigned char status1;
 
     if (!ServiceLatch_CheckTriggered()) {
-        lbl_806D1210 = 1;
+        g_cardPrintErrorCode = 1;
         return 1;
     }
     card = Sci2Card_Singleton_Get();
-    if (lbl_806D1210 != 0) {
+    if (g_cardPrintErrorCode != 0) {
         return 1;
     }
     if (g_cardCmdResult == 0) {
@@ -43,9 +43,9 @@ int CardSave_Tick_PollCleaningResult(void)
     }
     Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
     if (!Sci2Card_IsStatusOkNonTerm(card)) {
-        if (lbl_806D1248 == 0) {
+        if (g_cardSaveCleaning == 0) {
             Sci2Card_SetFailCode();
-            if (lbl_806D1210 == 2) {
+            if (g_cardPrintErrorCode == 2) {
                 Cleaning_MarkFailed();
             }
         } else {
@@ -53,31 +53,30 @@ int CardSave_Tick_PollCleaningResult(void)
                 Cleaning_MarkFailed();
             }
             Sci2Card_ResetRetryCount(card);
-            lbl_806D122A = 0;
-            lbl_806D1210 = 1;
-            lbl_806D122B = 0;
+            g_cardCmdBusy = 0;
+            g_cardPrintErrorCode = 1;
+            g_cardReceiptRetry = 0;
         }
-        lbl_806CF0D0 = 5;
+        g_cardCmdSubStep = 5;
         return 1;
     }
     if (Sci2Card_IsStatus3Zero(card) == 1) {
-        lbl_806D122A = 0;
-        lbl_806D1210 = 1;
-        lbl_806D122B = 0;
-        if (lbl_806D1248 == 1) {
+        g_cardCmdBusy = 0;
+        g_cardPrintErrorCode = 1;
+        g_cardReceiptRetry = 0;
+        if (g_cardSaveCleaning == 1) {
             return 1;
         }
-        lbl_806D1224 = 1;
-        lbl_806D1214 = lbl_806D1225 == 1 ? 4 : 1;
-        lbl_806D1225 = 0;
+        g_cardInReader = 1;
+        g_cardUnpackStatus = g_cardSaveMode == 1 ? 4 : 1;
+        g_cardSaveMode = 0;
         g_cardCmdResult = Sci2Card_SendCmdCleaning(card);
-        lbl_806D1248 = 1;
-        lbl_806D1210 = 0;
+        g_cardSaveCleaning = 1;
+        g_cardPrintErrorCode = 0;
         if (ServiceLatch_CheckTriggered()) {
-            lbl_806D1229 = 1;
+            g_registerReceiptPending = 1;
         }
-        lbl_806CF0DC = 0;
+        g_registerReceiptStep = 0;
     }
     return 0;
 }
-#pragma exceptions reset

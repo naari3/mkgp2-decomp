@@ -9,13 +9,13 @@ extern void Draw__18clMnSystem01SingleFv();
 extern void Update__18clMnSystem01SingleFv();
 extern void Destroy__18clMnSystem01SingleFv();
 extern void __dt__18clMnSystem01SingleFv();
-extern void fn_8020C650();
-extern void fn_8020C69C();
-extern void fn_8020C7BC();
+extern void Draw__12clMnSystem01Fv();
+extern void Update__12clMnSystem01Fv();
+extern void Destroy__12clMnSystem01Fv();
 extern void __dt__12clMnSystem01Fv();
-extern void fn_8020CD18();
-extern void fn_8020CD68();
-extern void fn_8020CE74();
+extern void Draw__10clMnSystemFv();
+extern void Update__10clMnSystemFv();
+extern void Destroy__10clMnSystemFv();
 extern void __dt__10clMnSystemFv();
 extern void fn_8020D1B8();
 extern char SceneBase_RTTI_806D0308[];
@@ -24,7 +24,6 @@ extern char __RTTI__18clMnSystem01Single[];
 extern char data_804EC990_data_806D0328[];
 extern char __RTTI__10clMnSystem[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 int lbl_804ECA18[5] = {

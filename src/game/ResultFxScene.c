@@ -95,7 +95,6 @@ static const int s_unk_80360538[3] = {0, 0, 0};
 static const float s_cupScale[8] = {0.03f, 0.03f, 0.026f, 0.03f, 0.03f, 0.03f, 0.03f, 0.03f};
 static const int s_cupOrder[8] = {7, 1, 8, 2, 3, 4, 5, 6};
 static const int s_unk_80360584[16] = {0};
-#pragma readonly_strings on
 static const char *s_trophyFiles[8][2] = {
     {"trpy_YI_A.dat", "trpy_YI_B.dat"},
     {"trpy_MR_A.dat", "trpy_MR_B.dat"},
@@ -106,7 +105,6 @@ static const char *s_trophyFiles[8][2] = {
     {"trpy_KP_A.dat", "trpy_KP_B.dat"},
     {"trpy_SP_A.dat", "trpy_SP_B.dat"},
 };
-#pragma readonly_strings reset
 static const int s_cupAnim[8] = {0x1529, 0x1521, 0x1527, 0x151B, 0x1519, 0x1523, 0x151F, 0x1525};
 static const int s_cupParam[8][3] = {
     {0x1EA2, 0x1EAA, 0x1EB2}, {0x1EA3, 0x1EAB, 0x1EB3}, {0x1EA4, 0x1EAC, 0x1EB4}, {0x1EA5, 0x1EAD, 0x1EB5},
@@ -153,7 +151,7 @@ extern void SpriteHandle_RecomputeCull(int h);
 extern void *GetInputManager(void);
 extern InputPlayer *InputMgr_GetPlayer(void *, int);
 extern void SetRumbleMode(unsigned int ch, unsigned int mode, int duration);
-extern struct { char pad[0x20]; signed char f20; } lbl_80598A60;
+extern struct { char pad[0x20]; signed char f20; } g_backupData;
 extern char ResultFx_data_806CF690[4];
 extern const char lbl_806D77C4[4];
 extern const char lbl_806D780C[7];
@@ -235,9 +233,9 @@ public:
     clCSPartsConquer();
 };
 
-struct PreviewModel : Handle {
+struct clCSModel : Handle {
     unsigned char body[0x1C];
-    PreviewModel(const char *name, int flag);
+    clCSModel(const char *name, int flag);
 };
 
 void clCSPartsConquer::Stop() {
@@ -415,7 +413,7 @@ clCSPartsConquer::clCSPartsConquer() {
     if (f24 < 0) {
         return;
     }
-    handle = new PreviewModel(s_trophyFiles[f24][special], 1);
+    handle = new clCSModel(s_trophyFiles[f24][special], 1);
     clCSModel_SetScreenPos(handle, 320.0f, 300.0f);
     clCSModel_SetScale(handle, 0.0f, 0.0f, 0.0f);
     clCSModel_SetColor(handle, 1.17f, 1.17f, 1.17f, 1.0f);

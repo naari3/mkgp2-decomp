@@ -56,6 +56,5 @@ void ItemObjectManager_Update(void)
     ItemObjectManager_TickActiveItems(&g_itemObjectManager);
 }
 }
-#pragma cplusplus off
 
 

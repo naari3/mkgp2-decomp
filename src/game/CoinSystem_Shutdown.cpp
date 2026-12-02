@@ -1,7 +1,6 @@
 /*
  * 0x8013A6F8..0x8013A778: coin system shutdown.
  */
-#pragma cplusplus on
 
 #include "game/types/ModelPair.h"
 

@@ -17,7 +17,6 @@ extern char data_80491704_data_80491720[];
 extern char data_80491704_data_8049173C[];
 extern char data_80491704_data_80491874[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 unsigned int g_dbgConsoleCols = 0x32;

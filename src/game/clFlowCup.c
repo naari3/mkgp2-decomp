@@ -114,7 +114,7 @@ struct SpriteInfo {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern CupName clFlowCup_data_8049ADE4[];
+extern CupName g_cupNames[];
 extern const float lbl_806D9CA4;
 extern InputState *g_pInputState;
 extern int g_roundIndex;
@@ -155,7 +155,7 @@ extern const float lbl_806D9CC0;
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern CupMark clFlowCup_data_8049AD58[];
+extern CupMark g_cupIconIds[];
 
 /* --- function index (1 fns, .text 0x801C7360..0x801C772C) ---
  * [  0] 0x801C7360 size:0x3CC   global clFlowCup_Draw
@@ -178,7 +178,7 @@ static inline void DrawSide(clFlowCup *self) {
     }
 }
 
-CupMark clFlowCup_data_8049AD58[10] = {
+CupMark g_cupIconIds[10] = {
     { 0x1777, 0x1780, 90.0f, 185.0f },
     { 0x1778, 0x1781, 161.0f, 263.0f },
     { 0x1779, 0x1782, 221.0f, 185.0f },
@@ -191,11 +191,11 @@ CupMark clFlowCup_data_8049AD58[10] = {
     { 0, 0, 0.0f, 0.0f },
 };
 
-short clFlowCup_Update_data_8049ADD0[10] = {
+short g_cupMusicIds[10] = {
     0x1744, 0x1745, 0x1746, 0x1747, 0x1748, 0x1749, 0x174A, 0x174B, 0, 0,
 };
 
-CupName clFlowCup_data_8049ADE4[9] = {
+CupName g_cupNames[9] = {
     { 0x1758, 0x1729, 127.0f, 142.0f },
     { 0x1758, 0x172A, 117.0f, 137.0f },
     { 0x1759, 0x172B, 137.0f, 157.0f },
@@ -297,7 +297,7 @@ const CupSide clFlowCup_Update_rodata_8039B228[8] = {
     { 446.0f, 192.0f, -130.0f, 526.0f, 192.0f, -50.0f },
     { 508.0f, 195.0f, 130.0f, 604.0f, 195.0f, 50.0f }
 };
-extern short clFlowCup_Update_data_8049ADD0[];
+extern short g_cupMusicIds[];
 
 /* --- function index (1 fns, .text 0x801C772C..0x801C88F4) ---
  * [  0] 0x801C772C size:0x11C8  global clFlowCup_Update
@@ -323,7 +323,7 @@ static inline void PlayCupMusic(clFlowCup *self, int sel) {
     if (self->music != 0 && self->musicState == 1) {
         self->musicSel = sel;
         Sprite_SetupAnim(self->music, 0x183, 0, 0);
-        Sprite_SetAnimParam(self->music, 0x1744, clFlowCup_Update_data_8049ADD0[self->musicSel]);
+        Sprite_SetAnimParam(self->music, 0x1744, g_cupMusicIds[self->musicSel]);
         fn_801A0550(self->music);
         SpriteAnim_SetFlag(self->music, 1);
     }
@@ -399,7 +399,6 @@ static inline void UpdateSides(clFlowCup *self) {
  */
 
 /* --- forward decls --- */
-#pragma exceptions on
 
 
 static inline int GetRound(clFlowCup *self) {
@@ -411,7 +410,6 @@ static inline int GetRound(clFlowCup *self) {
 }
 
 
-#pragma exceptions reset
 
 
 
@@ -437,7 +435,6 @@ static inline void SetScale(CupSpr *s, float v) {
 }
 
 
-#pragma exceptions reset
 
 
 clFlowCup::clFlowCup() {
@@ -446,8 +443,8 @@ clFlowCup::clFlowCup() {
     SpriteSystem_EnsureInit();
     PCBComm_PackAndTriggerCardSnapshot();
     SetSyncTarget(0x15);
-    PreloadResource(clFlowCup_data_8049ADE4[0].id0);
-    PreloadResource(clFlowCup_data_8049ADE4[0].id1);
+    PreloadResource(g_cupNames[0].id0);
+    PreloadResource(g_cupNames[0].id1);
     PreloadResource(0x1736);
     PreloadResource(0x1AE3);
     PreloadResource(0x1777);
@@ -532,8 +529,8 @@ clFlowCup::clFlowCup() {
     FigureUnlocks_Refresh(this, round);
     for (int k = 0; k < 9; k++) {
         icons[k] = new CupSpr(0x180, 1, 0);
-        Sprite_SetAnimParam(icons[k], 0x1777, clFlowCup_data_8049AD58[k].x0);
-        SetXY(icons[k], lbl_806D9C94 + clFlowCup_data_8049AD58[k].x, clFlowCup_data_8049AD58[k].y);
+        Sprite_SetAnimParam(icons[k], 0x1777, g_cupIconIds[k].x0);
+        SetXY(icons[k], lbl_806D9C94 + g_cupIconIds[k].x, g_cupIconIds[k].y);
         SetScale(icons[k], lbl_806D9C70);
     }
     sprite148 = new CupSpr(0x18F, 1, lbl_806D9CF8, lbl_806D9CC8, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
@@ -560,7 +557,7 @@ clFlowCup::clFlowCup() {
         musicState = 0;
         musicSel = 0;
         music = new CupSpr(0x36, 0, 0);
-        Sprite_SetAnimParam(music, 0x1744, clFlowCup_Update_data_8049ADD0[0]);
+        Sprite_SetAnimParam(music, 0x1744, g_cupMusicIds[0]);
         fn_801A0550(music);
         SetXY(music, lbl_806D9C74, lbl_806D9C78);
     }
@@ -583,8 +580,8 @@ clFlowCup::~clFlowCup() {
         state->edge = 0;
     }
     FlowTimer_Set(lbl_806D9CA4);
-    ReleaseResource(clFlowCup_data_8049ADE4[0].id1);
-    ReleaseResource(clFlowCup_data_8049ADE4[0].id0);
+    ReleaseResource(g_cupNames[0].id1);
+    ReleaseResource(g_cupNames[0].id0);
     Sprite_Destroy(self->sprite108, 1);
     Sprite_Destroy(self->sprite10C, 1);
     Sprite_Destroy(self->sprite18, 1);
@@ -800,7 +797,7 @@ int clFlowCup::Update() {
             if (self->music != 0 && self->musicState == 1) {
                 self->musicState = 2;
                 Sprite_SetupAnim(self->music, 0x35, 0, 0);
-                Sprite_SetAnimParam(self->music, 0x1744, clFlowCup_Update_data_8049ADD0[self->musicSel]);
+                Sprite_SetAnimParam(self->music, 0x1744, g_cupMusicIds[self->musicSel]);
                 fn_801A0550(self->music);
             }
             self->showC0 = 0;
@@ -854,8 +851,8 @@ int clFlowCup::Update() {
             base = lbl_806D9CD4 + self->x120;
         }
         for (i = 0; i < 8; i++) {
-            SetX(self->slots[i].sprite, self->x120 + clFlowCup_data_8049AD58[i].x);
-            SetX(self->icons[i], base + clFlowCup_data_8049AD58[i].x);
+            SetX(self->slots[i].sprite, self->x120 + g_cupIconIds[i].x);
+            SetX(self->icons[i], base + g_cupIconIds[i].x);
         }
         {
             float x = lbl_806D9CC4 + base;
@@ -946,7 +943,7 @@ void clFlowCup::Draw() {
         if (self->mode == 1) {
             SpriteInfo info;
 
-            SpriteAnim_Sample(self->slots[self->round].sprite, clFlowCup_data_8049AD58[self->round].id, &info);
+            SpriteAnim_Sample(self->slots[self->round].sprite, g_cupIconIds[self->round].id, &info);
             SprSlot_Create(0x15F4, 5, 0, 0, 0);
             SprSlot_SetPos(info.x - lbl_806D9CA8, lbl_806D9CAC + info.y);
             SprSlot_SetScale(lbl_806D9CB0, lbl_806D9CB0);
@@ -957,15 +954,15 @@ void clFlowCup::Draw() {
     if (self->state != 4 && self->round % 2 == 0) {
         DrawSide(self);
     }
-    SprSlot_Create(clFlowCup_data_8049ADE4[self->round].id0, 4, 0, 0, 0);
+    SprSlot_Create(g_cupNames[self->round].id0, 4, 0, 0, 0);
     SprSlot_SetPos(lbl_806D9CB4, lbl_806D9CB8);
     SprSlot_SetColor(lbl_806D9C88, lbl_806D9C88, lbl_806D9C88, self->alpha114);
     SprSlot_Commit();
-    SprSlot_Create(clFlowCup_data_8049ADE4[self->round].id1, 4, 0, 0, 0);
+    SprSlot_Create(g_cupNames[self->round].id1, 4, 0, 0, 0);
     if (isJapanese() == 0) {
-        SprSlot_SetPos(clFlowCup_data_8049ADE4[self->round].xEn, lbl_806D9CB8);
+        SprSlot_SetPos(g_cupNames[self->round].xEn, lbl_806D9CB8);
     } else {
-        SprSlot_SetPos(clFlowCup_data_8049ADE4[self->round].xJp, lbl_806D9CB8);
+        SprSlot_SetPos(g_cupNames[self->round].xJp, lbl_806D9CB8);
     }
     SprSlot_SetColor(lbl_806D9C88, lbl_806D9C88, lbl_806D9C88, self->alpha114);
     SprSlot_Commit();

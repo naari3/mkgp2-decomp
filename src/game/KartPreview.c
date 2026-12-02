@@ -245,7 +245,7 @@ const char lbl_803600F0[9] = "mspacman";
 #define sKPHidden18 "cart_punk_tire_rl_joint"
 #define sKPHidden19 "cart_punk_tire_rr_joint"
 extern char *KartPreview_data_8048EA98[];
-extern void dtor_8013DCBC();
+extern void __dt__18clCSModelInterfaceFv();
 
 #define KP_JOBJ(j) ((KPJObj *)(j))
 
@@ -439,7 +439,6 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     }
     return;
 }
-#pragma pop
 
 clCSKartModel::~clCSKartModel() {
     clCSKartModel *p = this;

@@ -7,7 +7,6 @@
 
 extern char SceneBase_RTTI_806D0308[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 void *CardMenuRoot_data_804EC828[3] = {

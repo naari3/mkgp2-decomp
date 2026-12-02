@@ -7,7 +7,7 @@ static inline u8 HandlerRlen(s32 cmd) {
     return Mgr.handler[cmd - 0x20].rlen;
 }
 
-s32 fn_8028B48C(s32 node) {
+s32 AmJvs_QueueNodeRequests(s32 node) {
     JvsNode* nodes = Jvs_GetNodes();
     JvsMgrNode* m;
     OSSemaphore* sem;
@@ -20,7 +20,7 @@ s32 fn_8028B48C(s32 node) {
     }
     sem = &Mgr.sem;
     OSWaitSemaphore(sem);
-    fn_80285638(node);
+    JvsReq_Begin(node);
     m = &Mgr.node[node];
     if (m->flags & 1) {
         ok = ok && JvsReq_SwitchInput(nodes[node].players, (nodes[node].swBits + 7) >> 3);
@@ -114,7 +114,7 @@ s32 fn_8028B48C(s32 node) {
             ok = (ok != 0) && (JvsReq_Raw(m->arg[i], m->data[i], HandlerRlen(i)) != 0);
         }
     }
-    fn_802854B0();
+    JvsReq_End();
     m->flags &= 0xFFFF;
     m->rawMask = 0;
     memset(m->arg, 0, sizeof(m->arg));

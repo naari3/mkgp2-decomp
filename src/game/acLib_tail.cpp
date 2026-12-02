@@ -23,9 +23,9 @@ C_REGION_END
 
 extern "C" int fn_802554DC(void) {
     if (AmSys_IsReady()) {
-        fn_8028B9A4();
+        AmJvs_Update();
         if (acLib_tail_bss_80679E28.busy == 0) {
-            int boards = fn_8028B0B4();
+            int boards = AmJvs_GetNodeCount();
             if (boards) {
                 fn_80255154(boards, 1);
                 int second = boards - 1;
@@ -34,7 +34,7 @@ extern "C" int fn_802554DC(void) {
                 }
             }
             if (acLib_tail_bss_80679ED4.req.state == 0) {
-                MediaRequest *req = fn_80288EAC();
+                MediaRequest *req = AmCoin_PopEvent();
                 if (req == 0) {
                     goto done;
                 }
@@ -50,7 +50,7 @@ extern "C" int fn_802554DC(void) {
                     } else {
                         port = acLib_tail_bss_80679E28.port0;
                     }
-                    if (fn_8028A8B4(port, cur->params.arg, cur->len) == 0) {
+                    if (AmJvs_DecCoin(port, cur->params.arg, cur->len) == 0) {
                         cur->state = 0;
                     }
                     break;
@@ -60,7 +60,7 @@ extern "C" int fn_802554DC(void) {
                 }
             }
         done:
-            fn_8029425C();
+            AmSys_SaveCoinBackup();
         }
         if (fn_80293BCC()) {
             acLibUpdateMedia();
@@ -89,26 +89,26 @@ extern "C" int fn_80255640(int a, int b, int c) {
     }
     memset(&acLib_tail_bss_80679E28, 0, 0xC);
     acLib_tail_bss_80679E28.busy = a;
-    ret = fn_80294810(a, b, c);
+    ret = AmSys_Init(a, b, c);
     if (ret != 0) {
         return ret;
     }
-    while (fn_8028BAD0() == 5) {
+    while (AmJvs_InitStep() == 5) {
         volatile int wait = 0x196E28;
         while (wait-- != 0) {
         }
     }
-    boards = fn_8028B0B4();
+    boards = AmJvs_GetNodeCount();
     switch (boards) {
     case 1:
-        fn_80289C68(0x20, 0);
+        AmCoin_SetChuteModes(0x20, 0);
         acLib_tail_bss_80679E28.port0 = boards;
         break;
     case 0:
         break;
     case 2:
     default:
-        fn_80289C68(0x10, 0x11);
+        AmCoin_SetChuteModes(0x10, 0x11);
         acLib_tail_bss_80679E28.port0 = boards;
         acLib_tail_bss_80679E28.port1 = boards - 1;
         break;

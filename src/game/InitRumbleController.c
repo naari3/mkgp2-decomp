@@ -27,7 +27,6 @@ typedef struct RumbleState {
 extern RumbleState *g_rumble;
 extern void *Alloc(int size);
 
-#pragma exceptions on
 int InitRumbleController(int deviceId) {
     RumbleState *p;
     int i;
@@ -48,4 +47,3 @@ int InitRumbleController(int deviceId) {
     if (g_rumble != 0) return 1;
     return 0;
 }
-#pragma exceptions reset

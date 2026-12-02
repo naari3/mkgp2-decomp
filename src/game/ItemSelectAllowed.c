@@ -2,7 +2,7 @@
 
 /* .rodata 0x803DC378..0x803DC530: per cup/round item slots, the default
  * slots and the two debug strings, pooled off one base. */
-const int IsItemSelectAllowed_rodata_803DC378[8][4][3] = {
+const int g_roundItemTable[8][4][3] = {
     {{0x5D, 0x2B, 0x39}, {0x2D, 0x5C, 0x73}, {0x5D, 0x5B, 0x71}, {0x73, 0x71, 0x3C}},
     {{0x39, 0x5B, 0x4E}, {0x3D, 0x4E, 0x3E}, {0x8, 0x3E, 0x22}, {0x3E, 0x22, 0x9B}},
     {{0x2B, 0x2D, 0x4A}, {0x39, 0x32, 0x69}, {0x5B, 0x50, 0x40}, {0x2D, 0x40, 0x6C}},
@@ -18,21 +18,20 @@ const int IsItemSelectAllowed_rodata_803DC378[8][4][3] = {
 unsigned char IsItemSelectAllowed(void) {
     int selected[3] = {0x3D, 0x2B, 0x39};
     int cup, round;
-    lbl_806D1264[0] = selected[0];
-    lbl_806D1264[1] = selected[1];
-    lbl_806D1264[2] = selected[2];
+    g_roundItemChoices[0] = selected[0];
+    g_roundItemChoices[1] = selected[1];
+    g_roundItemChoices[2] = selected[2];
     DebugPrintf("IsItemSelect : %d\n", IsSpecialItemRound() == 1);
-    DebugPrintf("getCardUse   : %d\n", lbl_806D12AD == 1);
-    if (IsSpecialItemRound() == 1 && lbl_806D12AD == 1) return 1;
+    DebugPrintf("getCardUse   : %d\n", g_cardUse == 1);
+    if (IsSpecialItemRound() == 1 && g_cardUse == 1) return 1;
     cup = g_cupId;
     round = g_roundIndex;
-    selected[0] = SelectRoundItem(IsItemSelectAllowed_rodata_803DC378, cup, round, 0);
-    selected[1] = SelectRoundItem(IsItemSelectAllowed_rodata_803DC378, cup, round, 1);
-    selected[2] = SelectRoundItem(IsItemSelectAllowed_rodata_803DC378, cup, round, 2);
-    lbl_806D1264[0] = selected[0];
-    lbl_806D1264[1] = selected[1];
-    lbl_806D1264[2] = selected[2];
+    selected[0] = SelectRoundItem(g_roundItemTable, cup, round, 0);
+    selected[1] = SelectRoundItem(g_roundItemTable, cup, round, 1);
+    selected[2] = SelectRoundItem(g_roundItemTable, cup, round, 2);
+    g_roundItemChoices[0] = selected[0];
+    g_roundItemChoices[1] = selected[1];
+    g_roundItemChoices[2] = selected[2];
     return 0;
 }
-#pragma pop
 

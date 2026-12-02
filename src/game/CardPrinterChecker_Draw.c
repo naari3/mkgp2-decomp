@@ -16,7 +16,7 @@ const unsigned int CardPrinterChecker_Draw_rodata_8031356C[10] = { TEXT_WORD(0x8
 const char lbl_80313594[] = "Card printing has failed";
 const unsigned int CardPrinterChecker_Draw_rodata_803135B0[9] = { TEXT_WORD(0x83, 0x8A, 0x81, '['), TEXT_WORD(0x83, '_', 0x83, 0x89), TEXT_WORD(0x83, 'C', 0x83, '^'), TEXT_WORD(0x82, 0xC9, 0x88, 0xD9), TEXT_WORD(0x8F, 0xED, 0x82, 0xAA), TEXT_WORD(0x94, 0xAD, 0x90, 0xB6), TEXT_WORD(0x82, 0xB5, 0x82, 0xDC), TEXT_WORD(0x82, 0xB5, 0x82, 0xBD), 0x00000000 };
 const char lbl_803135D4[] = "Card writer error";
-const char *const CardPrinterChecker_DrawStatusErrorLabel_rodata_803135E8[6][2][2] = { (const char *)&CardPrinterChecker_Draw_rodata_803134C0, (const char *)&lbl_806D33D8, (const char *)&lbl_803134E8, (const char *)&lbl_806D33D8, (const char *)&CardPrinterChecker_Draw_rodata_80313510, (const char *)&lbl_806D33E0, (const char *)&lbl_80313534, (const char *)&lbl_806D33E0, (const char *)&CardPrinterChecker_Draw_rodata_80313548, (const char *)&lbl_806D33E8, (const char *)&lbl_80313560, (const char *)&lbl_806D33E8, (const char *)&CardPrinterChecker_Draw_rodata_8031356C, (const char *)&lbl_806D33F0, (const char *)&lbl_80313594, (const char *)&lbl_806D33F0, (const char *)&CardPrinterChecker_Draw_rodata_803135B0, (const char *)&lbl_806D33F8, (const char *)&lbl_803135D4, (const char *)&lbl_806D33F8, 0, 0, 0, 0 };
+const char *const g_printerErrorLabels[6][2][2] = { (const char *)&CardPrinterChecker_Draw_rodata_803134C0, (const char *)&lbl_806D33D8, (const char *)&lbl_803134E8, (const char *)&lbl_806D33D8, (const char *)&CardPrinterChecker_Draw_rodata_80313510, (const char *)&lbl_806D33E0, (const char *)&lbl_80313534, (const char *)&lbl_806D33E0, (const char *)&CardPrinterChecker_Draw_rodata_80313548, (const char *)&lbl_806D33E8, (const char *)&lbl_80313560, (const char *)&lbl_806D33E8, (const char *)&CardPrinterChecker_Draw_rodata_8031356C, (const char *)&lbl_806D33F0, (const char *)&lbl_80313594, (const char *)&lbl_806D33F0, (const char *)&CardPrinterChecker_Draw_rodata_803135B0, (const char *)&lbl_806D33F8, (const char *)&lbl_803135D4, (const char *)&lbl_806D33F8, 0, 0, 0, 0 };
 #pragma force_active reset
 /*
  * Formatted text helpers and CardPrinterChecker status drawing,
@@ -58,7 +58,7 @@ struct TexMgr {
 };
 
 extern "C" {
-extern const char *const CardPrinterChecker_DrawStatusErrorLabel_rodata_803135E8[][2][2]; /* status error labels [code - 1][isJapanese][line] */
+extern const char *const g_printerErrorLabels[][2][2]; /* status error labels [code - 1][isJapanese][line] */
 extern const char lbl_806D3404[3]; /* "%s" */
 extern const char lbl_806D3420[5]; /* "RPS:" */
 extern const char lbl_806D342C[5]; /* "%02x" */
@@ -107,10 +107,10 @@ extern "C" void CardPrinterChecker_DrawStatusErrorLabel(int code)
 
     if (code != 0) {
         code--;
-        x = (24 - strlen(CardPrinterChecker_DrawStatusErrorLabel_rodata_803135E8[code][isJapanese()][0])) * 4 + 232;
-        label = CardPrinterChecker_DrawStatusErrorLabel_rodata_803135E8[code][isJapanese()][0];
+        x = (24 - strlen(g_printerErrorLabels[code][isJapanese()][0])) * 4 + 232;
+        label = g_printerErrorLabels[code][isJapanese()][0];
         TexMgr_DrawText_Format_Variant4(0, lbl_806D3404, x, 200.0f, label);
-        TexMgr_DrawText_Format_Variant4(0, lbl_806D3404, 308.0f, 296.0f, CardPrinterChecker_DrawStatusErrorLabel_rodata_803135E8[code][isJapanese()][1]);
+        TexMgr_DrawText_Format_Variant4(0, lbl_806D3404, 308.0f, 296.0f, g_printerErrorLabels[code][isJapanese()][1]);
     }
 }
 

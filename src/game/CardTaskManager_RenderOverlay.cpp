@@ -20,7 +20,7 @@ extern unsigned char lbl_806D3290[], lbl_806D3294[], lbl_806D3298[], lbl_806D32A
 /* owned pool .rodata 0x80312850..0x80312DEC (tools/data2c.py) */
 #pragma force_active on
 extern const char Card_rodata_80312850[12] = "CHECKING...";
-static const char *const lbl_8031285C[6] = {
+static const char *const g_cardTaskStateNames[6] = {
     (const char *)lbl_806D3290, Card_rodata_80312850, (const char *)lbl_806D3294,
     (const char *)lbl_806D3298, (const char *)lbl_806D3290, (const char *)lbl_806D3290
 };
@@ -56,7 +56,7 @@ extern const unsigned int CardTaskManager_RenderOverlay_rodata_80312B5C[6] = { T
 extern const char lbl_80312B74[] = "Card R/W will be cleaned";
 extern const unsigned int CardTaskManager_RenderOverlay_rodata_80312B90[3] = { TEXT_WORD(0x8E, 0xC0, 0x8D, 's'), TEXT_WORD(0x82, 0xB5, 0x82, 0xDC), TEXT_WORD(0x82, 0xB7, 0, 0) };
 extern const unsigned int CardTaskManager_RenderOverlay_rodata_80312B9C[3] = { TEXT_WORD(0x83, 'X', 0x83, 'L'), TEXT_WORD(0x83, 'b', 0x83, 'v'), 0x00000000 };
-extern const void *const CardPrinterChecker_Draw_rodata_80312BA8[26] = {
+extern const void *const g_printerCheckerTexts[26] = {
     (void *)&CardTaskManager_RenderOverlay_rodata_803128CC,
     (void *)&lbl_803128E4,
     (void *)&CardTaskManager_RenderOverlay_rodata_803129B0,
@@ -90,7 +90,7 @@ extern const unsigned int CardTaskManager_RenderOverlay_rodata_80312C38[6] = { T
 extern const char lbl_80312C50[] = "CAMERA DISABLED";
 extern const unsigned int CardTaskManager_RenderOverlay_rodata_80312C60[14] = { TEXT_WORD(0x83, 'A', 0x83, 'C'), TEXT_WORD(0x83, 'e', 0x83, 0x80), TEXT_WORD(0x83, '{', 0x83, '^'), TEXT_WORD(0x83, 0x93, 0x82, 0xDC), TEXT_WORD(0x82, 0xBD, 0x82, 0xCD), TEXT_WORD(0x91, 0xCE, 0x90, 0xED), TEXT_WORD(0x83, 'L', 0x83, 0x83), TEXT_WORD(0x83, 0x93, 0x83, 'Z'), TEXT_WORD(0x83, 0x8B, 0x83, '{'), TEXT_WORD(0x83, '^', 0x83, 0x93), TEXT_WORD(0x82, 0xF0, 0x89, 0x9F), TEXT_WORD(0x82, 0xB5, 0x82, 0xC4), TEXT_WORD(0x89, 0xBA, 0x82, 0xB3), TEXT_WORD(0x82, 0xA2, 0, 0) };
 extern const char lbl_80312C98[] = "Press Item button or Versus Cancel Button";
-extern const void *const CameraChecker_Draw_rodata_80312CC4[64] = {
+extern const void *const g_cameraCheckerTexts[64] = {
     (void *)0x43540000,
     (void *)0x43800000,
     (void *)&CardTaskManager_RenderOverlay_rodata_803128CC,
@@ -314,7 +314,7 @@ extern "C" void CardTaskManager_RenderOverlay(CardTaskManager *m) {
         CardTaskEntry *e = &m->entries[i];
         clInterface *t = e->task;
         const char *desc = g_cardTaskFactories[e->kind].text;
-        const char *name = lbl_8031285C[t->state];
+        const char *name = g_cardTaskStateNames[t->state];
         if (i > m->current) {
             name = lbl_806D32E0;
         }
@@ -330,4 +330,3 @@ extern "C" void CardTaskManager_RenderOverlay(CardTaskManager *m) {
         }
     }
 }
-#pragma use_lmw_stmw reset

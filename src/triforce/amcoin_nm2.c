@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 
-s32 fn_8028A3EC(CoinConfig* dst, u8* src) {
+s32 AmCoin_ApplyConfigBytes(CoinConfig* dst, u8* src) {
     CoinConfig tmp;
     const CoinTableEntry* t;
     u8 flags;
@@ -56,7 +56,7 @@ s32 fn_8028A3EC(CoinConfig* dst, u8* src) {
     tmp.startCost[5] = src[13];
     tmp.startCost[6] = src[14];
     tmp.startCost[7] = src[15];
-    if (!fn_80289ED8(&tmp)) {
+    if (!AmCoin_ValidateConfig(&tmp)) {
         return 2;
     }
     memcpy(dst, &tmp, sizeof(CoinConfig));

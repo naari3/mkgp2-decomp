@@ -140,8 +140,6 @@ void ParticleBurst_Draw(DrawEffect *self) {
     }
 }
 
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 typedef struct PBVec3 {
     float x, y, z;
@@ -157,21 +155,19 @@ static inline PBVec3 Mtx44_TransformVec3_ByValue(const float *m, PBVec3 v) { PBV
 #endif
 extern void clDrawMan_AddSorted_NoDepthBias(void *mgr, void (*fn)(DrawEffect *), DrawEffect *obj,
                                             float x, float y, float z, float bias);
-extern void *lbl_806D10AC;
+extern void *g_drawManager;
 extern PBVec3 ParticleBurst_DrawCb_rodata_803292C8;
 extern float lbl_805DF3D0[];
 
-#pragma exceptions on
 
 void ParticleBurst_DrawCb(DrawEffect *self) {
     PBVec3 p = ParticleBurst_DrawCb_rodata_803292C8;
     p = Mtx44_TransformVec3(lbl_805DF3D0, p);
-    clDrawMan_AddSorted_NoDepthBias(lbl_806D10AC == 0 ? 0 : lbl_806D10AC,
+    clDrawMan_AddSorted_NoDepthBias(g_drawManager == 0 ? 0 : g_drawManager,
                                     ParticleBurst_Draw, self, p.x, p.y, p.z,
                                     lbl_806D5034);
 }
 
-#pragma exceptions reset
 
 static inline float sinf(float x)
 {
@@ -183,8 +179,6 @@ static inline float cosf(float x)
     return (float)cos(x);
 }
 
-#pragma exceptions on
-#pragma use_lmw_stmw on
 
 void ParticleBurst_Update(DrawEffect *self)
 {
@@ -269,5 +263,3 @@ void ParticleBurst_Update(DrawEffect *self)
     }
 }
 
-#pragma use_lmw_stmw reset
-#pragma exceptions reset

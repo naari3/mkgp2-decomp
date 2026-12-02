@@ -90,12 +90,10 @@ extern "C" unsigned char SpecialFaceMesh_AddFace(clPlaneHitManager *self, const 
     return 1;
 }
 
-#pragma dont_inline on
 extern "C" unsigned char SpecialFaceMesh_RaycastThunk(clPlaneHitManager *self,
         const Vec3f *from, const Vec3f *to, Vec3f *out, Vec3f *normal) {
     return SpecialFaceMesh_Raycast(self, from, to, out, normal);
 }
-#pragma dont_inline reset
 
 FaceRaySegment::~FaceRaySegment() {}
 
@@ -360,7 +358,6 @@ inline SpecialFaceNative::SpecialFaceNative(const SpecialFaceSource *src) {
         if (maxZ < source.vertices[i].z) maxZ = source.vertices[i].z;
 }
 
-#pragma dont_inline on
 clPlaneHitManager::clPlaneHitManager(FaceSourceGroup *__restrict src, int extra) {
     PtrVec_Reserve(&faces, src->count + extra);
     int count;
@@ -377,7 +374,6 @@ clPlaneHitManager::clPlaneHitManager(FaceSourceGroup *__restrict src, int extra)
     }
 }
 
-#pragma dont_inline reset
 
 /* opt_strength_reduction off: the target's byte offset into faces.data is
  * the frontend index temp, coloured above the hoisted dtor address. */
@@ -387,4 +383,3 @@ clPlaneHitManager::~clPlaneHitManager() {
         delete faces.data[i];
     }
 }
-#pragma opt_strength_reduction reset

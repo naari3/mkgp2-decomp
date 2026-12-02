@@ -5,6 +5,6 @@
 #include "game/types/BackupData.h"
 
 extern PlayerData g_playerData;
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 
 #endif

@@ -403,9 +403,9 @@ struct PtrVec : PtrVecMid {
     ~PtrVec() {}
 };
 
-struct CoinPopupDetail {
-    CoinPopupDetail(int mode, int active, int index);
-    ~CoinPopupDetail();
+struct ChoicePanel {
+    ChoicePanel(int mode, int active, int index);
+    ~ChoicePanel();
     unsigned char active;
     char pad1[3];
     ResultBuf2 sprites;
@@ -440,7 +440,7 @@ struct CoinPopupDetail {
 
 
 extern "C" {
-extern ItemMsgWnd *lbl_806D1A88;
+extern ItemMsgWnd *g_flowCardFader;
 extern void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
 extern void SpriteAnimHandle_Destroy(void *h, int flag);
 extern void SpriteHandle_Destroy(void *h);
@@ -450,7 +450,7 @@ extern void ReleaseResource(int id);
 }
 
 static inline ItemMsgWnd *ItemMsg_Get() {
-    return lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88 = new ItemMsgWnd);
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new ItemMsgWnd);
 }
 
 /* clYTaskInterface, clCTaskInterface: their tables stay in the interface unit. */
@@ -478,7 +478,7 @@ struct clCSPartsGetTitle : clCTaskInterface {
     ResultPopupText *texts[2];
     void *anims[3];
     CoinPrompt *prompt;
-    CoinPopupDetail *detail;
+    ChoicePanel *detail;
     float alpha;
 };
 
@@ -548,7 +548,7 @@ extern void MemoryManager_TimedFree(void *p);
 extern void SpriteHandle_DrawOnce(void *p, int n);
 extern void SpriteAnim_Draw(void *p);
 extern void ChoicePanel_Update(void *self, int n, bool confirm);
-extern void ChoicePanel_StartConfirm(CoinPopupDetail *self);
+extern void ChoicePanel_StartConfirm(ChoicePanel *self);
 extern char __vt__Q215clCSSceneEnding15clTaskInterface[];
 extern const float lbl_806D86A4;
 extern const float lbl_806D86D8;
@@ -621,7 +621,7 @@ extern void SpriteAnim_Sample(void *obj, int id, float *out);
 extern void TexMgr_SetPos(void *t, float x, float y);
 extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *a, void *b, int c);
-extern void ChoicePanel_Draw(CoinPopupDetail *p);
+extern void ChoicePanel_Draw(ChoicePanel *p);
 extern void fn_801678FC(int mode, float r, float g, float b, float a);
 
 
@@ -639,7 +639,7 @@ extern const float lbl_806D87E4;
 extern const float lbl_806D87E8;
 extern const float lbl_806D87EC;
 
-void ChoicePanel_Draw(CoinPopupDetail *o) ;
+void ChoicePanel_Draw(ChoicePanel *o) ;
 
 typedef struct {
     int a;
@@ -660,22 +660,22 @@ extern int isJapanese(void);
 extern void **PtrVec_At(void *v, int i);
 extern unsigned char SpriteAnim_IsPlaying2(void *s);
 extern void Sprite_SetupAnim(void *sprite, int anim, int loop, int arg);
-extern void ChoicePanel_RefreshLayout(CoinPopupDetail *o);
+extern void ChoicePanel_RefreshLayout(ChoicePanel *o);
 
 static inline PopupInfo *PopupInfo_Get(int k) {
     return &resultscene_nm1_data_806CF908[isJapanese()][k];
 }
 
-void ChoicePanel_TickHide(CoinPopupDetail *o) ;
+void ChoicePanel_TickHide(ChoicePanel *o) ;
 
-void ChoicePanel_StartConfirm(CoinPopupDetail *o) ;
+void ChoicePanel_StartConfirm(ChoicePanel *o) ;
 
 extern void UiSE_Decide2(void);
 extern void SpriteAnim_Release(void *s);
 extern void TexMgr_SetTexture(void *tm, const char *fmt, ...);
 extern const char lbl_806D884C[4];
 
-void ChoicePanel_TickConfirm(CoinPopupDetail *o) ;
+void ChoicePanel_TickConfirm(ChoicePanel *o) ;
 
 typedef struct {
     char pad[0xc];
@@ -691,8 +691,8 @@ typedef struct {
 } PopupText;
 
 extern void Sprite_SetAnimParam(void *spr, short from, short to);
-extern unsigned char lbl_80598A60[0x2a];
-extern void ChoicePanel_PlaceTexts(CoinPopupDetail *o);
+extern unsigned char g_backupData[0x2a];
+extern void ChoicePanel_PlaceTexts(ChoicePanel *o);
 
 static inline void PopupSprite_SetPos(PopupSprite *s, float x, float y) {
     s->x = x;
@@ -711,7 +711,7 @@ static inline void PopupText_SetCol(PopupText *t, unsigned int c) {
 #define POPUP_SPR(o, i) ((PopupSprite *)*PtrVec_At(&(o)->sprites, (i)))
 #define POPUP_TXT(o, i) ((PopupText *)*PtrVec_At(&(o)->bufs, (i)))
 
-void ChoicePanel_RefreshLayout(CoinPopupDetail *o) ;
+void ChoicePanel_RefreshLayout(ChoicePanel *o) ;
 
 }
 
@@ -845,12 +845,12 @@ void fn_8015DEBC(ResultPartYD *o) ;
 }
 
 extern "C" {
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 extern PlayerData g_playerData;
 extern unsigned char get_title_result(void *t, int *a, int *b, int *c);
 
 static inline void *TitleTracker_Get(void) {
-    return SINGLETON_INSTANCE(lbl_806D10A0);
+    return SINGLETON_INSTANCE(g_rankLog);
 }
 
 int has_title_changed(void) ;
@@ -864,7 +864,7 @@ extern const float lbl_806D87F4;
 extern void TexMgr_SetScale(void *t, float sx, float sy);
 extern void TexMgr_SetAngle(void *t, float angle);
 
-void ChoicePanel_PlaceTexts(CoinPopupDetail *o) ;
+void ChoicePanel_PlaceTexts(ChoicePanel *o) ;
 }
 
 
@@ -883,7 +883,7 @@ static inline InputState *PopupInput_Peek() {
     return SINGLETON_INSTANCE(g_pInputState);
 }
 
-void ChoicePanel_UpdateCredits(CoinPopupDetail *o) ;
+void ChoicePanel_UpdateCredits(ChoicePanel *o) ;
 }
 
 
@@ -896,7 +896,7 @@ extern const float lbl_806D8830;
 extern int Clamp_Int(int v, int lo, int hi);
 extern void UiSE_SelectChange(void);
 
-static inline int Popup_CountIdle(CoinPopupDetail *o) {
+static inline int Popup_CountIdle(ChoicePanel *o) {
     int cnt = 0;
     void **it;
     for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) {
@@ -973,11 +973,11 @@ static inline bool RSInput_Pressed(InputState *in) {
     return in->held == 1;
 }
 
-static inline void *RSDetail_GetLabel(CoinPopupDetail *d, int index) {
+static inline void *RSDetail_GetLabel(ChoicePanel *d, int index) {
     return *PtrVec_At(&d->bufs, index);
 }
 
-static inline void RSDetail_Layout(CoinPopupDetail *d) {
+static inline void RSDetail_Layout(ChoicePanel *d) {
     PopupSprite_SetPos(POPUP_SPR(d, 0), d->ax, d->ay);
     PopupSprite_SetPos(POPUP_SPR(d, 1), d->bx, d->by);
     {
@@ -999,7 +999,7 @@ static inline void RSDetail_Layout(CoinPopupDetail *d) {
     }
 }
 
-static inline void RSDetail_SetPos(CoinPopupDetail *d, float ax, float ay, float bx, float by) {
+static inline void RSDetail_SetPos(ChoicePanel *d, float ax, float ay, float bx, float by) {
     d->ax = ax;
     d->ay = ay;
     d->bx = bx;
@@ -1007,15 +1007,15 @@ static inline void RSDetail_SetPos(CoinPopupDetail *d, float ax, float ay, float
     RSDetail_Layout(d);
 }
 
-static inline int RSDetail_Mode(CoinPopupDetail *d) {
+static inline int RSDetail_Mode(ChoicePanel *d) {
     return d->state < 2 ? 2 : d->mode;
 }
 
-static inline bool RSDetail_Accept(CoinPopupDetail *d) {
+static inline bool RSDetail_Accept(ChoicePanel *d) {
     return RSDetail_Mode(d) == 0;
 }
 
-static inline unsigned char RSDetail_Done(CoinPopupDetail *d) {
+static inline unsigned char RSDetail_Done(ChoicePanel *d) {
     return d->state == 6;
 }
 

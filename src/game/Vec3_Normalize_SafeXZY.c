@@ -15,4 +15,3 @@ void Vec3_Normalize_SafeXZY(float *dst, float *src) {
     }
 }
 
-#pragma exceptions reset

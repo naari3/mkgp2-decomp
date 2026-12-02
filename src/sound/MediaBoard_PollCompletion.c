@@ -9,4 +9,3 @@ void MediaBoard_PollCompletion(KartAudioChannel *self, float value) {
     self->targetVol =
         Saturate_Double(value, lbl_806D2940, lbl_806D2954);
 }
-#pragma exceptions reset

@@ -2,17 +2,17 @@
 
 JvsMgr amjvs_bss_806910B8;
 
-s32 fn_8028A598(s32 node, u8 n, u8* data) {
+s32 AmJvs_SetGpOut(s32 node, u8 n, u8* data) {
     OSSemaphore* sem = &Mgr.sem;
     s32 ret;
 
     OSWaitSemaphore(sem);
-    ret = fn_8028A618(node, n, data);
+    ret = AmJvs_SetGpOutNoLock(node, n, data);
     OSSignalSemaphore(sem);
     return ret;
 }
 
-s32 fn_8028A618(s32 node, u8 n, u8* data) {
+s32 AmJvs_SetGpOutNoLock(s32 node, u8 n, u8* data) {
     u8* count = Jvs_GetNodeCountPtr();
     JvsNode* nodes = Jvs_GetNodes();
     JvsMgrNode* m;

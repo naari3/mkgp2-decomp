@@ -114,10 +114,10 @@ inline bool Countdown_IsDone(Countdown *c) {
 #include "game/types/TaEntry.h"
 
 inline void *StrTitle_GetInstance() {
-    if (lbl_806D10A0 == 0) {
+    if (g_rankLog == 0) {
         return 0;
     }
-    return lbl_806D10A0;
+    return g_rankLog;
 }
 
 inline unsigned char clCSResultTA_Pressed(int mask) {

@@ -142,4 +142,3 @@ void KartItemAudio_PlaySEByItemId(KartItemAudio *self, int itemId) {
     }
 }
 
-#pragma exceptions reset

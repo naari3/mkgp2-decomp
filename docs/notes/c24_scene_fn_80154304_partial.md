@@ -280,9 +280,9 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    fn_80154304_L_801544C8:
 -    lwz r3, 0x18(r29)
 -    bl SetCourseScene3D
--    lis r3, clCSSceneAttract_data_8048F1A8@ha
+-    lis r3, g_opDemoJointNames@ha
 -    mr r27, r29
--    addi r28, r3, clCSSceneAttract_data_8048F1A8@l
+-    addi r28, r3, g_opDemoJointNames@l
 -    mr r26, r29
 -    li r30, 0x0
 -    fn_80154304_L_801544E4:
@@ -1132,17 +1132,17 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +    } else {
 +        self->keyT += 1.0f;
 +    }
-+    if (self->keyT >= lbl_80366E88[self->keyIdx].time) {
++    if (self->keyT >= g_salesCameraKeys[self->keyIdx].time) {
 +        if (self->keyIdx == 9) {
-+            self->keyT = lbl_80366E88[self->keyIdx].time - 1.0f;
++            self->keyT = g_salesCameraKeys[self->keyIdx].time - 1.0f;
 +        } else {
 +            self->keyIdx++;
 +            self->keyT = 0.0f;
 +        }
 +    }
-+    self->cam = (SceneCam *)SceneCache_AcquireACamera(self->list, lbl_80366E88[self->keyIdx].id);
-+    self->lobjs = SceneCache_AcquireModel(self->list, lbl_80366E88[self->keyIdx].id);
-+    self->obj20 = SceneCache_AcquireNormal(self->list, lbl_80366E88[self->keyIdx].id);
++    self->cam = (SceneCam *)SceneCache_AcquireACamera(self->list, g_salesCameraKeys[self->keyIdx].id);
++    self->lobjs = SceneCache_AcquireModel(self->list, g_salesCameraKeys[self->keyIdx].id);
++    self->obj20 = SceneCache_AcquireNormal(self->list, g_salesCameraKeys[self->keyIdx].id);
 +    if (self->cam != 0) {
 +        CamAnim_SetFrame((CourseCamAnim *)self->cam, self->keyT);
 +        CamAnim_Tick((CourseCamAnim *)self->cam);
@@ -1153,7 +1153,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +    }
 +    SetCourseScene3D(self->cam);
 +    for (i = 0; i < 6; i++) {
-+        self->jobjs[i] = ResolveJointByName(self->obj20, (char *)clCSSceneAttract_data_8048F1A8[i]);
++        self->jobjs[i] = ResolveJointByName(self->obj20, (char *)g_opDemoJointNames[i]);
 +        jobj = self->jobjs[i];
 +        if (jobj != 0) {
 +            JObjSetupMatrix(jobj);
@@ -1416,7 +1416,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +    {20.0f, 30.0f}, {320.0f, 40.0f}, {560.0f, 20.0f}, {10.0f, 440.0f}, {580.0f, 450.0f},
 +};
 +static const float lbl_80366E74[5] = {6.0f, 8.0f, 10.0f, 5.0f, 7.0f};
- static const DemoPhase lbl_80366E88[10] = {
+ static const DemoPhase g_salesCameraKeys[10] = {
 -    {200.0f, 0},
 -    {100.0f, 1},
 -    {120.0f, 2},
@@ -1431,5 +1431,5 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +    {60.0f, 5}, {240.0f, 6}, {300.0f, 7}, {180.0f, 8}, {240.0f, 9},
  };
  static const char lbl_80366ED8[] = "DN_stadium_short_a.dat";
- static const CourseModeInfo clCSSceneAttract_rodata_80366EF0[21] = {
+ static const CourseModeInfo g_salesPages[21] = {
 ```

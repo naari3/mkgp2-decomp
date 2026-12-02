@@ -81,4 +81,3 @@ void OnchiSpeaker_State2_Flight(Item *item, OnchiFlightState *state)
         Vec3_Add_DestFirst(&item->pos, &root, &state->offset);
     }
 }
-#pragma exceptions reset

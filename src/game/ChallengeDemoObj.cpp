@@ -2,7 +2,6 @@
  * 0x80126CC4..0x80127584: challenge demo that drives the kart past the
  * challenge object model (MH_challenge_obj.dat).
  */
-#pragma cplusplus on
 #include "game/DemoKartScene.h"
 #include "game/types/clCGameDemoMR.h"
 
@@ -84,8 +83,8 @@ clCGameDemoMR::~clCGameDemoMR() {
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
     SceneDrawList_Reset();
-    delete lbl_806D10AC;
-    lbl_806D10AC = 0;
+    delete g_drawManager;
+    g_drawManager = 0;
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
 }

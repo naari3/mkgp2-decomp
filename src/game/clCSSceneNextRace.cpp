@@ -60,8 +60,8 @@ static const float sHeaderFloats[255] = {
 
 extern "C" {
 extern InputState *g_pInputState;
-extern void *lbl_806D10A0;
-extern unsigned char lbl_806D17F0;
+extern void *g_rankLog;
+extern unsigned char g_continueChosen;
 unsigned char CreditMgr_TryConfirmPlay(int);
 unsigned char clCSPartsYNWindow_TickTimer(void *);
 void clCSPartsYNWindow_SetCursor(void *, int);
@@ -80,7 +80,7 @@ void clCSPartsYNWindow_DrawText(void *, int, const char *, float, float, float, 
 }
 
 static inline InputState *GetInputState() { return SINGLETON_INSTANCE(g_pInputState); }
-static inline void *TitleTracker() { return SINGLETON_INSTANCE(lbl_806D10A0); }
+static inline void *TitleTracker() { return SINGLETON_INSTANCE(g_rankLog); }
 
 #define LABEL(p, slot, text, y) clCSPartsYNWindow_DrawText(p, slot, text, lbl_806D88D4, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
 #define COUNT_LABEL(p, text, y) clCSPartsYNWindow_DrawText(p, 0, text, lbl_806D88D4, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, p->credits)
@@ -113,7 +113,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
         if (coins > 1 && coins != credits) changed = 1;
         noCredits = 0;
         expired = 0;
-        multiple = lbl_80598A60.coin;
+        multiple = g_backupData.coin;
         confirmed = 0;
         CreditMgr_SetActiveSlot(1);
     }
@@ -168,7 +168,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
 finish:
     if (clCSPartsYNWindow_GetCursor(s) == 0) {
         if (s->credits <= 0 && CreditMgr_TryConfirmPlay(1)) {
-            lbl_806D17F0 = 1;
+            g_continueChosen = 1;
             void *t = TitleTracker();
             if (t) {
                 TitleStats_ResetRaceStagingState(t);

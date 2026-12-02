@@ -14,7 +14,7 @@ extern void Backup_Shutdown(void);
 extern void AcLib_Shutdown(void);
 extern void *OSGetArenaHi(void);
 extern void *memset(void *dst, int value, unsigned int size);
-extern void fn_80287EE4(int, void *);
+extern void AmBoot_Reboot(int, void *);
 
 extern void *g_cardTaskManager;
 extern void *lbl_806D0FC8;
@@ -64,7 +64,7 @@ void Game_Shutdown(void)
     arena_tail = (char *)OSGetArenaHi() - 0x100;
     memset(arena_tail, 0, 0x100);
     *(int *)arena_tail = 1;
-    fn_80287EE4(0, arena_tail);
+    AmBoot_Reboot(0, arena_tail);
 }
 
 }

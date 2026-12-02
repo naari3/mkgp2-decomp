@@ -4,8 +4,6 @@
  * callees with differing prototypes); tools/extab_user_renames.json maps those
  * symbols back. */
 /* ==== game/Item_ComputeBiasedTargetPos.c (0x800d8e20) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 typedef struct Vec {
 float x;
 float y;
@@ -83,12 +81,7 @@ GetSpawnPosition(&d, 0.0f, d.y, k);
 }
 Vec3_Add_DestFirst(out, &kartPos, &d);
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 /* ==== game/Vec3_AddNormalizedXZ.c (0x800d8f6c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 static inline float MathInline_sqrtf(float x)
 {
 volatile float y;
@@ -117,14 +110,8 @@ Vec3_Scale(0.5f * (1.0f / mag), &step, dir);
 step.y = (0.0f);
 Vec3_Add_DestFirst(pos, pos, &step);
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/Item.c (0x800d8ff0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef unsigned char u8;
 typedef struct KartDriverView {
 char pad0[0x1F4];
@@ -266,14 +253,8 @@ return 0;
 }
 }
 
-#pragma cplusplus off
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/Item_OrbitAnchorKart.c (0x800d9340) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 #pragma cplusplus off
 extern unsigned char FinalLapCoinJump_CheckActiveForObject_p2(void *driver);
 extern void *KartDriver_GetKartRootMtx_p2(void *driver);
@@ -350,14 +331,8 @@ Vec3_Add_DestFirst(((Vec *)(self + (0xA0))) , (Vec *)((unsigned char *)(*(unsign
 (*(float *)(self + (0xB0))) = BuildOrientationFromYaw((*(float *)(self + (0xB0))) + dPitch);
 return 0;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ItemMotion.c (0x800d957c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct ItemMotionView {
 char pad0[8];
 int alias;
@@ -600,14 +575,8 @@ return 1;
 }
 return 0;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/Item_DecayVelocityScalar.c (0x800d9d50) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 void Item_DecayVelocityScalar(void *item, float scalar)
 {
 if (item != 0) {
@@ -615,14 +584,9 @@ float *velocity = (float *)((char *)item + 0xC4);
 *velocity = (0.9f) * *velocity + (0.1f) * scalar;
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ItemHoming.c (0x800d9d74) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw on
-#pragma cplusplus off
 typedef struct Float3 {
 float value[3];
 } Float3;
@@ -773,14 +737,8 @@ if (yaw != 0) {
 }
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ItemAcceleration.c (0x800da118) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct ItemAccelerationView {
 char pad0[0xB0];
 float yaw;
@@ -815,14 +773,8 @@ GetSpawnPosition(&item->velocity, (0.0f), (0.0f),
 (0.0f));
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ItemLaunch.c (0x800da1e4) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct ItemLaunchView {
 unsigned char pad00[0x2C];
 float launchScalar;
@@ -909,14 +861,8 @@ ClampLaunchPosition(self, kart, self->position, matrix, inverse);
 }
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ItemFlyingRender.c (0x800da63c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef float Matrix4[4][4];
 typedef float Matrix3x4[3][4];
 typedef struct ItemFlyingRenderView {
@@ -966,17 +912,10 @@ Matrix4_Multiply(attachmentTransform, localTransform, attachmentTransform);
 DbgScene_CopyMatrix3x4Transpose(item->renderMatrix, attachmentTransform);
 Mtx44_GetTranslation_RowMajor(&item->position, item->renderMatrix);
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ItemCharacterRender.c (0x800da740) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 #pragma cats off
 #pragma warn_notinlined off
-#pragma cplusplus off
 typedef struct KartDriverCharacterView {
 char pad0[0x1F8];
 unsigned int characterId;
@@ -1042,14 +981,8 @@ KartDriver_BuildJoint12EulerTransform(&item->render, item->driver,
 &offsetCopy, &eulerCopy, item->scale);
 Mtx44_GetTranslation_RowMajor(&item->position, item->render.matrix);
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ItemHandheldRender.c (0x800da890) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct ItemHandheldRenderView {
 char pad0[0x2C];
 float blend;
@@ -1152,14 +1085,8 @@ Matrix4_Multiply(work, local, work);
 DbgScene_CopyMatrix3x4Transpose(item->matrix, work);
 Mtx44_GetTranslation_RowMajor(&item->position, item->matrix);
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/GabyouItem.c (0x800dabbc) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct Item {
 unsigned char pad0[8];
 int id;
@@ -1223,7 +1150,6 @@ item->growth += rate;
 if (maximum < item->growth) item->growth = maximum;
 }
 
-#pragma exceptions on
 
 void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, GabyouHandItem *item, int mode)
 {
@@ -1292,15 +1218,8 @@ Mtx44_GetTranslation_RowMajor(&item->position, item->matrix);
 }
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ItemObject_DecrementCategoryBudget.c (0x800dae88) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct ItemOwner {
 unsigned char pad[0x344];
 void *categoryBudget;
@@ -1317,14 +1236,8 @@ if (item != 0) {
 ItemCategoryBudget_Decrement(item->owner->categoryBudget, item->category);
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ItemHitPropagation.c (0x800daebc) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct HitMtx44 { float m[16]; } HitMtx44;
 typedef struct HitEffectBus {
 unsigned char pad_00[0x10];
@@ -1480,14 +1393,8 @@ break;
 }
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ItemObject_TargetFirstHomingMatch.c (0x800db2b0) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct HomingState {
 unsigned char active;
 unsigned char pad_01[0x9B];
@@ -1528,14 +1435,8 @@ if (item != 0) {
 item->pad_18C[0] = 1;
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ItemGroundExplosion.c (0x800db3c0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct ItemExplosionView {
 unsigned char pad00[0xA0];
 Vec position;
@@ -1629,13 +1530,8 @@ soundPosition = self->position;
 SoundMgr_PlaySE_Positional(0x62, &soundPosition, 0);
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ItemObject_DispatchVtable1C_IfBoundedItem.cpp (0x800db6bc) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 #pragma cplusplus on
 class ItemBehavior {
 public:
@@ -1784,13 +1680,8 @@ return kart->itemBehavior->GetState();
 return -1;
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ItemTrackedHoming.c (0x800db784) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 #pragma cplusplus off
 extern void *KartDriver_GetKartRootMtx_p17(void *driver);
 void Item_ComputeYawRelativeApproach(Vec *out, void *kart,
@@ -1810,14 +1701,8 @@ Vec2_RotateY(&approach, &approach, BuildOrientationFromYaw(
 Vec3_Scale((0.5f), &approach, &approach);
 Vec3_Copy(out, &approach);
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ItemTrackedHomingState.c (0x800db864) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct ItemTrackedHomingView {
 char pad0[0xA0];
 Vec position;
@@ -1869,14 +1754,8 @@ Vec3_ScaleXZ(velocity, velocity, nextSpeed);
 Vec2_RotateY(velocity, velocity, (0.017453289f) * ((18.0f) * step));
 return item->state == 2;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ItemGroundProbes.c (0x800dba00) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 extern signed char ItemObject_GetGroundTypeAt_p19(Vec *position, float *groundY, int mode);
 float Item_ProbeLateralGroundPitch(const Vec *origin, float yaw,
 float distance, float heightAdjustment)
@@ -1934,14 +1813,8 @@ pitch = Vec3_ToPitch(&probe);
 }
 return pitch;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/Item_BendVelocityByGroundProbe.c (0x800dbd48) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 extern signed char ItemObject_GetGroundTypeAt_p20(Vec pos, float *outGroundY, int mode);
 static inline void BendInYawFrame(Vec *vel, float pitch, float *yaw)
 {
@@ -1970,14 +1843,8 @@ Vec3_Scale(speed * (1.0f / Vec3_Magnitude_Wrapper(vel)), vel, vel);
 }
 BendInYawFrame(vel, pitch, &groundY);
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/GabyouItem_BuildOrUpdateAttachTransform.c (0x800dbef8) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct SpriteSlot SpriteSlot;
 struct SpriteSlot {
 unsigned char flags;
@@ -2373,14 +2240,8 @@ SpriteSlot_TickAnim(&item->sprite);
 item->sprite.animated = 0;
 JointByName_GetMatrix4x4Transposed(dst, &item->sprite, base + 0x678);
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ItemObject_AllocGabyou.c (0x800dc418) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct GabyouSprite {
 unsigned char pad000[0x10];
 int variant;
@@ -2416,14 +2277,8 @@ e->state = 1;
 }
 return e;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/FindNearestDriverWithinConeAndRadius.c (0x800dc4c8) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus off
 typedef struct RaceContextSlot {
 unsigned int kind;
 unsigned char pad04[0xB4 - 0x04];
@@ -2462,14 +2317,8 @@ bestDist = dist;
 }
 return best;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/FinalLapCoinJump_CheckActiveForObject.c (0x800dc638) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 struct Accessory;
 struct DriverTail;
 struct EffectState;
@@ -2610,27 +2459,15 @@ return g_finalLapCoinJumpEnabled != 0;
 }
 return 0;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_GetJoint13_WorldPos.c (0x800dc690) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 extern void *KartDriver_GetJointByIdx_p25(void *driver, int idx);
 void KartDriver_GetJoint13_WorldPos(float *out, void *driver)
 {
 Mtx44_GetTranslation_RowMajor(out, KartDriver_GetJointByIdx_p25(driver, 0xd));
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartDriver_TransformWorldToLocalY0.c (0x800dc6d0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 extern float *KartDriver_GetKartRootMtx_p26(void *kart);
 extern void Mtx44_TransformVec3_p26(Vec *out, float m[4][4], Vec v);
 void KartDriver_TransformWorldToLocalY0(Vec *out, const Vec *world, void *kart)
@@ -2645,14 +2482,8 @@ Mtx44_TransformVec3_p26(&v, inv, v);
 v.x = (0.0f);
 Mtx44_TransformVec3_p26(out, m, v);
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/KartCharacterParam.c (0x800dc784) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 typedef struct KartCharacterView {
 unsigned char pad00[0x1F8];
 unsigned int characterId;
@@ -2756,7 +2587,4 @@ case 12: return 12;
 default: return 0;
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 

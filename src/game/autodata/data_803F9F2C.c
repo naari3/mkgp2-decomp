@@ -23,7 +23,6 @@ extern char data_803F9F2C_data_806CEF10[];
 /* layout as declared in src/game/ShadowBillboard.c */
 #include "game/types/PCCourseCamEntry.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 static unk32 lbl_803F9F2C[1] = {

@@ -86,4 +86,3 @@ HUDInitView::HUDInitView(int value) : owner(new HUDList)
         clCSResultGP_Load();
     }
 }
-#pragma cplusplus off

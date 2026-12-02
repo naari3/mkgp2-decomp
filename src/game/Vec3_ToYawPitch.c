@@ -25,4 +25,3 @@ void Vec3_ToYawPitch(float *v, float *outPitch, float *outYaw) {
     *outYaw = atan2(v[0], v[2]);
     *outPitch = atan2(up, horizontal);
 }
-#pragma exceptions reset

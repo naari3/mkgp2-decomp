@@ -6,9 +6,9 @@
 #include "game/BackupShadowCopy.h"
 
 void Backup_PublishShadowCopy(void) {
-    lbl_80598A60.time = OSGetTime();
+    g_backupData.time = OSGetTime();
     if (lbl_806D1120 != 0 && lbl_806D1128 == 0) {
-        BackupWriteSlot1(0, &lbl_80598A60);
+        BackupWriteSlot1(0, &g_backupData);
         Backup_CopyToPublished();
     }
 }

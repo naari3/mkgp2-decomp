@@ -6,7 +6,6 @@ extern char lbl_806D717C[5];
 /*
  * 0x8012BF5C..0x801313D0: coin game, boss Koopa, shells and coin particles.
  */
-#pragma cplusplus on
 
 #include "game/singleton.h"
 
@@ -60,7 +59,7 @@ extern float CGameCoin_8012BF5C_data_806CF590;
 extern float CGameCoin_8012BF5C_data_806CF594;
 extern float CGameCoin_8012BF5C_data_806CF598;
 extern CoinVObj *lbl_806D109C;
-extern CoinVObj *lbl_806D10AC;
+extern CoinVObj *g_drawManager;
 extern unsigned int lbl_806D7138;
 extern const float lbl_806D7140;
 extern const float lbl_806D7150;
@@ -275,7 +274,7 @@ extern void __dt__7DemoVfxFv(void *, int);
 extern void __dt__12EffectHandleFv(void *, int);
 extern void fn_80254134(void *, int);
 extern void *g_raceCamera;
-extern CoinVObj *lbl_806D10D0;
+extern CoinVObj *g_itemBoxManager;
 void *Alloc(unsigned long size);
 extern void ChallengeGoalCamera_Init();
 void *CourseEnvironment_ResolveJointInSlot0(void *env, const char *name);
@@ -704,7 +703,7 @@ struct clCGameKP : clCGame {
 
 extern "C" void fn_8012BF5C(CGameCoin *self) { /* 0x8012BF5C size:0x370 */
     if (self->scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
+        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         TransparentDraw_SortAndDispatch();
         CObj_DebugVizPathFlush(self->scene);
         SceneFog_Apply();
@@ -721,8 +720,8 @@ extern "C" void fn_8012BF5C(CGameCoin *self) { /* 0x8012BF5C size:0x370 */
         BossKoopa_Draw(self->koopa);
         DrawEffect_TickAndCull();
         fn_8016EACC(self->m74);
-        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(lbl_806D10AC));
-        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(lbl_806D10AC));
+        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
         Subsystem36c_DispatchPass4_Timed(self->env);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
@@ -741,7 +740,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
         fn_8012BF5C(self);
     } else if (self->defeated != 0) {
         if (self->defeatDemo->scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
+            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(self->defeatDemo->scene);
             SceneFog_Apply();
@@ -751,15 +750,15 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             Object_RenderJObjTree(demo->effect, 7);
             fn_8016EACC(self->m74);
             self->particles->Draw();
-            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(lbl_806D10AC));
-            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(lbl_806D10AC));
+            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
+            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
             self->defeatDemo->scene->Render();
         }
     } else {
         if (self->scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
+            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(self->scene);
             SceneFog_Apply();
@@ -768,8 +767,8 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             CourseEnvironment_RenderObjects_Timed(self->env);
             Subsystem36c_DispatchPass2_Timed(self->env);
             fn_8016EACC(self->m74);
-            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(lbl_806D10AC));
-            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(lbl_806D10AC));
+            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
+            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
             self->scene->Render();
@@ -1691,7 +1690,6 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     return -2;
 }
 #undef self
-#pragma pop
 
 extern "C" void DefeatDemo_Update(DefeatDemo *self) { /* 0x8012E69C size:0x5A8 */
     float s;
@@ -2624,15 +2622,15 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
     RankingTable_Init(GetRaceContextPtr());
-    delete lbl_806D10D0;
-    lbl_806D10D0 = 0;
+    delete g_itemBoxManager;
+    g_itemBoxManager = 0;
     SceneDrawList_Reset();
     delete lbl_806D109C;
     lbl_806D109C = 0;
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
-    delete lbl_806D10AC;
-    lbl_806D10AC = 0;
+    delete g_drawManager;
+    g_drawManager = 0;
 }
 #undef self
 

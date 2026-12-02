@@ -7,7 +7,6 @@
 
 extern char lbl_802E8D9C[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 char * const lbl_806D2260 = (char *)&lbl_802E8D9C;

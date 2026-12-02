@@ -46,19 +46,19 @@ typedef struct SoundQueue {
 
 extern u8 ClSound_Initialized;
 extern SoundDef lbl_80379554[];
-extern SoundQueue ClSound_InitSoundSystem_bss_80677F40[];
-extern SoundSlot ClSound_InitSoundSystem_bss_80678378[];
+extern SoundQueue g_soundQueue[];
+extern SoundSlot g_soundVoices[];
 
 static inline void SoundQueue_Stop(u32 id) {
     int i;
     for (i = 0; i < 37; i++) {
-        if (ClSound_InitSoundSystem_bss_80677F40[i].id == 0xFFFFFFFF) break;
-        if (id == ClSound_InitSoundSystem_bss_80677F40[i].id) {
+        if (g_soundQueue[i].id == 0xFFFFFFFF) break;
+        if (id == g_soundQueue[i].id) {
             SoundQueue *q;
             SoundQueue *e;
-            ClSound_InitSoundSystem_bss_80677F40[i].state = 3;
-            ClSound_InitSoundSystem_bss_80677F40[i].timer = 0;
-            q = ClSound_InitSoundSystem_bss_80677F40;
+            g_soundQueue[i].state = 3;
+            g_soundQueue[i].timer = 0;
+            q = g_soundQueue;
             e = &q[i];
             for (; i > 0; e--) {
                 SoundQueue t;
@@ -94,19 +94,19 @@ static inline void SoundQueue_Push(SoundQueue *q, SoundInfo *info) {
     if (i >= 0) {
         SoundQueue *p = &q[i];
         for (; i < 36; i++) {
-            SoundQueue *n = &ClSound_InitSoundSystem_bss_80677F40[i + 1];
+            SoundQueue *n = &g_soundQueue[i + 1];
             p->id = n->id;
             p->state = n->state;
             p->timer = n->timer;
             p++;
         }
-        ClSound_InitSoundSystem_bss_80677F40[36].id = 0xFFFFFFFF;
+        g_soundQueue[36].id = 0xFFFFFFFF;
     }
     for (i = 0; i < 37; i++, q++) {
         if (q->id == 0xFFFFFFFF) {
-            ClSound_InitSoundSystem_bss_80677F40[i].id = id;
-            ClSound_InitSoundSystem_bss_80677F40[i].state = 1;
-            ClSound_InitSoundSystem_bss_80677F40[i].timer = 10;
+            g_soundQueue[i].id = id;
+            g_soundQueue[i].state = 1;
+            g_soundQueue[i].timer = 10;
             break;
         }
     }
@@ -156,14 +156,14 @@ int SoundMgr_Play(u32 id) {
     if (index >= 0x1EA) {
         return 0;
     }
-    slots = ClSound_InitSoundSystem_bss_80678378;
+    slots = g_soundVoices;
     slot = SoundSlot_Find(slots, id);
     if (slot >= 0) {
-        if (ClSound_InitSoundSystem_bss_80678378[slot].info.x19 != 0) {
+        if (g_soundVoices[slot].info.x19 != 0) {
             return 1;
         }
-        SoundQueue_Stop(ClSound_InitSoundSystem_bss_80678378[slot].info.id);
-        ClSound_InitSoundSystem_bss_80678378[slot].flags = (ClSound_InitSoundSystem_bss_80678378[slot].flags & ~6) | 4;
+        SoundQueue_Stop(g_soundVoices[slot].info.id);
+        g_soundVoices[slot].flags = (g_soundVoices[slot].flags & ~6) | 4;
     }
     if (lbl_80379554[index].info.type == 2) {
         info = &lbl_80379554[index].info;
@@ -184,21 +184,21 @@ int SoundMgr_Play(u32 id) {
     if (i >= 32) {
         return 0;
     }
-    ClSound_InitSoundSystem_bss_80678378[i].flags = (((lbl_80379554[index].info.x18 >> 1) & 1) ? 0 : 0x200) | 0x11;
-    ClSound_InitSoundSystem_bss_80678378[i].info.id = id;
-    ClSound_InitSoundSystem_bss_80678378[i].info.group = lbl_80379554[index].info.group;
-    ClSound_InitSoundSystem_bss_80678378[i].info.x18 = lbl_80379554[index].info.x15;
-    ClSound_InitSoundSystem_bss_80678378[i].info.xC = -1;
-    ClSound_InitSoundSystem_bss_80678378[i].info.x10 = 0x80;
-    ClSound_InitSoundSystem_bss_80678378[i].info.x11 = 0x7F;
-    ClSound_InitSoundSystem_bss_80678378[i].info.x12 = 0x40;
-    ClSound_InitSoundSystem_bss_80678378[i].info.x13 = 0x40;
-    ClSound_InitSoundSystem_bss_80678378[i].info.x14 = lbl_80379554[index].info.x12;
-    ClSound_InitSoundSystem_bss_80678378[i].info.x16 = 0x2000;
-    ClSound_InitSoundSystem_bss_80678378[i].info.x19 = lbl_80379554[index].info.x14;
-    if (ClSound_InitSoundSystem_bss_80678378[i].info.x14 != 0x2000) {
-        ClSound_InitSoundSystem_bss_80678378[i].flags |= 0x80;
+    g_soundVoices[i].flags = (((lbl_80379554[index].info.x18 >> 1) & 1) ? 0 : 0x200) | 0x11;
+    g_soundVoices[i].info.id = id;
+    g_soundVoices[i].info.group = lbl_80379554[index].info.group;
+    g_soundVoices[i].info.x18 = lbl_80379554[index].info.x15;
+    g_soundVoices[i].info.xC = -1;
+    g_soundVoices[i].info.x10 = 0x80;
+    g_soundVoices[i].info.x11 = 0x7F;
+    g_soundVoices[i].info.x12 = 0x40;
+    g_soundVoices[i].info.x13 = 0x40;
+    g_soundVoices[i].info.x14 = lbl_80379554[index].info.x12;
+    g_soundVoices[i].info.x16 = 0x2000;
+    g_soundVoices[i].info.x19 = lbl_80379554[index].info.x14;
+    if (g_soundVoices[i].info.x14 != 0x2000) {
+        g_soundVoices[i].flags |= 0x80;
     }
-    SoundQueue_Push(ClSound_InitSoundSystem_bss_80677F40, &ClSound_InitSoundSystem_bss_80678378[i].info);
+    SoundQueue_Push(g_soundQueue, &g_soundVoices[i].info);
     return 1;
 }

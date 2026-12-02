@@ -10,7 +10,6 @@ extern float Vec3_Dot(const Vec *a, const Vec *b);
 extern float Vec3_Magnitude(const Vec *v);
 extern void PSVECScale(const Vec *src, Vec *dst, float s);
 
-#pragma exceptions on
 int BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) {
     Vec *ext = &BananaField_TestHitBox_rodata_8037D9E0[chara];
     Vec rel;
@@ -56,4 +55,3 @@ int BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) {
     }
     return !(d < -(ext->y * mag));
 }
-#pragma exceptions reset

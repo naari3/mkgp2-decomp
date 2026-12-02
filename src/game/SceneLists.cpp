@@ -3,7 +3,6 @@
  * for the object, cache and set lists of the attract / card browse scenes.
  */
 #include "game/types/size_t.h"
-#pragma cplusplus on
 
 #include "game/types/ListNode.h"
 

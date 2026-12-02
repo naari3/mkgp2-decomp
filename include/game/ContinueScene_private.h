@@ -21,13 +21,13 @@ struct CoinWindow {
 
 #include "game/types/CoinPrompt.h"
 
-struct CoinPopupDetail {
+struct ChoicePanel {
     int pad00[4];
     int state;
     int pad14;
     int mode;
     char pad1C[0x8C - 0x1C];
-    CoinPopupDetail(int a, int b, int c);
+    ChoicePanel(int a, int b, int c);
 };
 
 #include "game/types/ItemMsgWnd.h"
@@ -56,13 +56,13 @@ struct ItemDisplay;
 struct RankLog;
 
 extern "C" {
-extern ItemMsgWnd *lbl_806D1A88;
+extern ItemMsgWnd *g_flowCardFader;
 extern const int lbl_806D1AB8;
-extern unsigned char lbl_806D17F0;
+extern unsigned char g_continueChosen;
 extern unsigned char lbl_806D17F1;
 extern unsigned char lbl_806D17F2;
 extern int lbl_806D12C0;
-extern RankLog *lbl_806D10A0;
+extern RankLog *g_rankLog;
 extern int g_gameMode;
 extern int g_cupId;
 extern int g_ccClass;
@@ -74,7 +74,7 @@ extern const char ContinueScene_rodata_803F0860[];
 extern const char lbl_803EFEA0[];
 extern const char *lbl_806D0970[2];
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern const float lbl_806DC024;
 extern const float lbl_806DC028;
 extern const float lbl_806DC02C;
@@ -98,9 +98,9 @@ void SpritePairOwner_SetFrontHandlePos(CoinPrompt *p, float a, float b);
 void SpritePairOwner_SetBackPos(CoinPrompt *p, float a, float b);
 void SpritePairOwner_SetBackHandlePos(CoinPrompt *p, float a, float b);
 void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
-void ChoicePanel_Choose(CoinPopupDetail *p, int a, int b);
-void ChoicePanel_dtor(CoinPopupDetail *p, int flag);
-void ChoicePanel_Close(CoinPopupDetail *p);
+void ChoicePanel_Choose(ChoicePanel *p, int a, int b);
+void ChoicePanel_dtor(ChoicePanel *p, int flag);
+void ChoicePanel_Close(ChoicePanel *p);
 void TweenI_Set(FlowFaderI *f, int a, int b, int c);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Hide(ItemDisplay *d);
@@ -115,11 +115,11 @@ unsigned char PlayerData_HasReachedRound(void *data, int cc, int cup, int mode);
 }
 
 static inline ItemMsgWnd *ItemMsg_Get() {
-    return lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88 = new ItemMsgWnd);
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new ItemMsgWnd);
 }
 
 static inline RankLog *GetRankLog() {
-    return lbl_806D10A0 == 0 ? (RankLog *)0 : lbl_806D10A0;
+    return g_rankLog == 0 ? (RankLog *)0 : g_rankLog;
 }
 
 static inline bool IsNoCredit() {
@@ -152,7 +152,7 @@ struct ContinueScene : FlowScene {
     unsigned char noCredit;
     unsigned char started;
     CoinCounter *counter;
-    CoinPopupDetail *detail;
+    ChoicePanel *detail;
     CoinPromptHolder prompt;
     ContinueScene(int id);
     ~ContinueScene();

@@ -1,7 +1,6 @@
 /* fn_80124DF8: creates the challenge demo scene for the current challenge
  * cup (cups 9..16). */
 #include "game/types/size_t.h"
-#pragma cplusplus on
 
 void *operator new(size_t size);
 

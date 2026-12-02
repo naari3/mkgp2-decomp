@@ -25,7 +25,6 @@ extern char sdata_806D0540_data_804EE0B8[];
 extern char sdata_806D0540_data_804EE0EC[];
 extern char sdata_806D0540_data_804EE110[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 void *lbl_806D05F0[2] = {

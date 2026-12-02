@@ -41,7 +41,7 @@ extern float g_raceTimeRemaining, g_bestLapTime, g_totalRaceTime;
 extern void *g_weatherSystem;
 extern const float lbl_806D88FC, lbl_806D8900, lbl_806D8904, lbl_806D8060;
 extern const Vec Scene_80163EF4_rodata_80369C44, Scene_80163EF4_rodata_80369C50;
-extern Vec Scene_80163EF4_bss_80677CE8, Scene_80163EF4_bss_80677CF4;
+extern Vec g_playDemoProjMtx, g_playDemoScissor;
 int BattleRoulette_TickAndGetCounter();
 void *GetRaceContextPtr();
 void ItemObjectManager_PerFrameUpdate(void *);

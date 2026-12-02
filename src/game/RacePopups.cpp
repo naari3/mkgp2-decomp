@@ -64,11 +64,9 @@ clStartGo::~clStartGo() {
     }
 }
 
-#pragma dont_inline on
 extern "C" clStartGo *clStartGo_Create(int layer, int id) {
     return new clStartGo(layer, id);
 }
-#pragma dont_inline reset
 
 extern "C" void clStartGo_Load(void) {
     PreloadResource(0x13A6);

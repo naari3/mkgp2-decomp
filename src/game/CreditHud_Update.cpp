@@ -7,7 +7,7 @@
 extern "C" {
 extern int g_creditHudSlot;
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern const float lbl_806DAF30;
 unsigned int CreditMgr_PollAcceptor(void);
 int CreditMgr_GetCoinCount(int slot, int mode);
@@ -26,13 +26,13 @@ void CreditHud::Update() {
         *per1 = 0x1ECD;
     } else {
         int mode = g_creditHudSlot;
-        if (mode == 2 && lbl_80598A60.freeVs2P == 1) {
+        if (mode == 2 && g_backupData.freeVs2P == 1) {
             free = 1;
         }
-        if (mode == 3 && lbl_80598A60.freeVs3P == 1) {
+        if (mode == 3 && g_backupData.freeVs3P == 1) {
             free = 1;
         }
-        if (mode == 4 && lbl_80598A60.freeVs4P == 1) {
+        if (mode == 4 && g_backupData.freeVs4P == 1) {
             free = 1;
         }
         int coins = CreditMgr_GetCoinCount(0, -1);

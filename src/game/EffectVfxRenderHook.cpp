@@ -2,7 +2,7 @@
 #include "game/singleton.h"
 extern "C" {
 extern const float lbl_806D51C0;
-extern void *lbl_806D10AC;
+extern void *g_drawManager;
 void cLNormal3DWrap_Slot_GetOrLoadJointTransform(void *, EffectVfxVec *);
 void EffectVfx_KartChild_SetRotQuatAndRender(EffectVfxView *);
 void clDrawMan_AddSorted_DepthRange(void *, void (*)(EffectVfxView *), EffectVfxView *, float, float, float, float);
@@ -13,7 +13,7 @@ static inline void RenderIfUnmasked(EffectVfxView *effect) {
         if (effect->alpha <= lbl_806D51C0) return;
         EffectVfxVec position;
         cLNormal3DWrap_Slot_GetOrLoadJointTransform(effect->slot, &position);
-        void *manager = SINGLETON_INSTANCE(lbl_806D10AC);
+        void *manager = SINGLETON_INSTANCE(g_drawManager);
         clDrawMan_AddSorted_DepthRange(manager, EffectVfx_KartChild_SetRotQuatAndRender,
                                       effect, position.x, position.y, position.z, lbl_806D51C0);
         break;

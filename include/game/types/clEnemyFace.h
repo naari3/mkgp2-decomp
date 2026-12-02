@@ -165,7 +165,7 @@ extern TPLPalette *lbl_806D05F8[2];
 extern void *lbl_806D0600[2];
 extern const int lbl_806DB590[2];
 
-extern void *lbl_806D10AC;
+extern void *g_drawManager;
 extern FaceRequest lbl_80679CA0[4];
 extern int g_gameMode;
 extern KartRender *g_playerRenderObj;

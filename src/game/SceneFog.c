@@ -74,7 +74,6 @@ static inline void Fog_SetType(HSDObj *o, int v) {
     }
 }
 
-#pragma exceptions on
 
 void SceneFog_Disable(void) {
     HSD_FogSet(0);
@@ -154,4 +153,3 @@ void SceneFog_Create(void *desc) {
     }
 }
 
-#pragma exceptions reset

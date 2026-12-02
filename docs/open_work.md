@@ -140,7 +140,7 @@ build each unless noted:
   per-field indexing) all give `add base, idx`.
 - Stated natural form only: RankLog get_title_name_global 98.75%,
   SpriteAnim_DrawFrames without the pragma 97.97%, clMrrDisp2 `AddOffset` 99.76%,
-  amnet_nm3 fn_8028CB64 96.18%, acsocket_nm6 fn_80292AD8 99.93%.
+  amnet_nm3 Net_WaitIrq 96.18%, acsocket_nm6 AcSock_WriteTxChunk 99.93%.
 - RivalRun_CalcPathDistance (GC/2.6): ONE helper for both searches with
   `dist = K;` in front gives 99.94%; all that is left is `lfs f27; fmr
   f31,f27` against the target's `lfs f31; fmr f27,f31`. Trace: the constant
@@ -168,7 +168,7 @@ multi-dimensional arrays). Tried without result:
 - clFlowCard NameEntry::MoveKeys: `vert`, `c`, `r`, `wrap` are only used
   inside it, but as its own locals (six declaration orders) the best is
   99.39% (wrap, r, c, vert, btn, dx); 720 orders were not swept.
-- amnet_nm3 fn_8028CB64: the status as a bit-field struct (u16 and u8
+- amnet_nm3 Net_WaitIrq: the status as a bit-field struct (u16 and u8
   units) 92.8%, as `s16` 95.3%.
 - auto_ONKARTHIT_block.c again: `CmuVecCross` replaced by `PfsVecCross`
   with non-const parameters, with `up` (and `colY`) held through pointer
@@ -190,7 +190,7 @@ FindBonus inline with the table cast in the argument). Without result:
   94.29% (same instructions; the strength-reduction temporary starts after
   the member stores and takes r4, the target's offset starts with `bits`
   and `i` and takes r8), Item_OrbitAnchorKart 99.86%, amcoin_nm2
-  fn_8028A3EC 99.49% (r0/r3 swapped through the whole byte copy),
+  AmCoin_ApplyConfigBytes 99.49% (r0/r3 swapped through the whole byte copy),
   clItemBoxResponder_SpawnDebris `particles[i]` 98.44%.
 - clFlowCard `name.Get(i)` (`slwi; addi 0x28; lhzx`, the 135 shape) was not
   tried: the unit was claimed by another thread at the time. Try a cast on
@@ -304,7 +304,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   clEnemyThinkBoxVSsvr::CalcTargetSpeed (`extern long g_cupId...`,
   98d3fbd54), ClSound_InitSoundSystem (`unsigned long size`, bb9947269).
   No other single retype works. IsItemSelectAllowed: `long round` takes
-  it from 81 to 15 differing words (lbl_806D1264 base and cup swap
+  it from 81 to 15 differing words (g_roundItemChoices base and cup swap
   r29/r30); stores via an inline, decl order, cup types, the defaults as a
   const struct copy and `extern long` globals do not fix it.
   fn_8018D64C keeps a runtime `0 == 0` compare that every inline/argument
@@ -335,7 +335,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   GetInput(), SINGLETON_INSTANCE on the panel do not do it),
   clMnPopupManager_Update (clMnPopup, split right before `if (st->pending != -1)`;
   st via SINGLETON_INSTANCE, moving st above the TaskFind check, a
-  ServicePending(t, &lbl_806D0250) inline do not), clCrsDisp::UpdateMarkers
+  ServicePending(t, &g_popupState) inline do not), clCrsDisp::UpdateMarkers
   (anon_80218F40, split in WorldToMap between `rot = mi->rot` and
   `ang = K * rot`; `rot * K` leaves only the fmuls operand order, a
   null-checked mi read adds code). ItemWnd::ShowItem's opt_lifetimes half
@@ -362,7 +362,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   branch targets): three spots. (1) `int mode = 1` is stored to
   `error.code[2]` / `error.enabled` and passed as an argument; the target
   keeps one `li r4,1`, ours adds `li r0,1` (`code[2] = mode = 1` is closest,
-  18). (2) `calibration = &lbl_80598A60` is propagated to every use; the
+  18). (2) `calibration = &g_backupData` is propagated to every use; the
   target keeps it in r21 next to `config` in r22 (`calibration = config`
   merges both into one register). (3) `g_vblankValue = BootOptionDisabled()`
   gets an extra `rlwinm` u8 mask. optimization_level 1..3 is far worse.
@@ -467,7 +467,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   on, &command.available (RecvByte's count) is kept in r31 across the
   receive loop (`addi r31,r1,12; mr r4,r31`); pointer/reference params and
   a for(;;)/break loop do not stop it. clMnPopupManager_Update (clMnPopup): the target
-  materialises &lbl_806D0250 in r6 (`li r6,0; lwz r4,4(r6)`), which only
+  materialises &g_popupState in r6 (`li r6,0; lwz r4,4(r6)`), which only
   the unpropagated `st` gives. AI_SystemDtor (ThinkBoxCreate _p15): only
   the -1/0 constant registers swap in ResetRecord; an `empty` local, index
   loops and declaration forms do not move them. TripleBladeRing_SetWorldYaw:
@@ -723,7 +723,7 @@ Tried without result this round:
 - PCBCheck_ProcessLinks dead `base = 0`: no pragma with or without the
   dead store, `base` initialised at its declaration, indexing the global
   directly: all differ.
-- Scene_8015B70C integer table address: `&table[lbl_806D1594]`, through an
+- Scene_8015B70C integer table address: `&table[g_adjCourse]`, through an
   `index` local, `table + idx`, through a `models` pointer: all differ (the
   table is defined in the unit already).
 - Lane 3's non-const pointer finding (6e6bb5254) tried on the 2.x units of
@@ -1011,14 +1011,14 @@ Tried without result this round:
     declaration order.
   - resultscene_nm1 (12-02, n3): fits deferred + -sym on with
     clCSPartsGetTitle::Finish (inline, generated first through the __vt__9clCGameKP)
-    and the CoinPopupDetail functions (ChoicePanel_Draw..fn_80161914, its
+    and the ChoicePanel functions (ChoicePanel_Draw..ChoicePanel_ctor, its
     destructor ChoicePanel_dtor) in one file, the two ResultBuf destructors in a
-    second; the CoinPopupDetail functions would have to be generated out of
+    second; the ChoicePanel functions would have to be generated out of
     line after their first user (PGT::Draw / Update) although they are
-    called directly. Tried (12-02): the CoinPopupDetail functions and
+    called directly. Tried (12-02): the ChoicePanel functions and
     Finish `inline` in one included file, the ResultBuf destructors inline
     in a second, -sym on: the whole extab order comes out except that
-    ChoicePanel_Draw (into clCSPartsGetTitle::Draw) and ~CoinPopupDetail (into
+    ChoicePanel_Draw (into clCSPartsGetTitle::Draw) and ~ChoicePanel (into
     ~clCSPartsGetTitle) get inlined, even when defined after their users.
     `#pragma inline_max_size(N)` keeps both out of line for N up to ~350
     but then RSDetail_SetPos (and below 300 RSDetail_Layout) is called out
@@ -1126,10 +1126,10 @@ Tried without result this round:
   - resultscene_nm1 (12-02), nearly: the target is the .cpp (clCSPartsGetTitle,
     clCSSceneGetTitle, has_title_changed) plus two headers whose functions
     are inline and flushed after their users. Moving lines 6..446 into two
-    headers (ResultBuf1/2 dtors inline; Finish, ChoicePanel_Draw..fn_80161914,
-    the CoinPopupDetail ctor and dtor inline, wrapped in push/dont_inline
+    headers (ResultBuf1/2 dtors inline; Finish, ChoicePanel_Draw..ChoicePanel_ctor,
+    the ChoicePanel ctor and dtor inline, wrapped in push/dont_inline
     on/pop) and -sym on gives the target extab and .text for everything
-    except ChoicePanel_Draw and ~CoinPopupDetail: our compiler inlines them into
+    except ChoicePanel_Draw and ~ChoicePanel: our compiler inlines them into
     clCSPartsGetTitle::Draw and ~clCSPartsGetTitle (the target calls them,
     and generates them right after those callers). dont_inline around the
     callers does not stop deferred inlining; `#pragma inline_max_size(N)`
@@ -1434,8 +1434,8 @@ piece of the port's C++ ABI bridge) and from typed members.
   CardSaveData_Parser tags), used by CardData_InitDefaults, the two legacy
   parsers, the dispatch, PlayerData_FromLegacyCard and Items. The parser's row loops keep
   byte pointers (typed loops change the strength reduction). The card part
-  of lbl_80598A60 is part of `BackupData`.
-- Backup record (12-02, lane 2): lbl_80598A60 is one `BackupData`
+  of g_backupData is part of `BackupData`.
+- Backup record (12-02, lane 2): g_backupData is one `BackupData`
   (include/game/types/BackupData.h, 0x6A20: settings bytes 0x20..0x31,
   calibration, schedule, PlayerData at 0x90, stats at 0x274, hi-score
   tables at 0x4E0/0x31E0); about 50 TUs read members. The packed publish
@@ -1454,7 +1454,7 @@ piece of the port's C++ ABI bridge) and from typed members.
   FlowTimer_UpdateDigits): now `FlowTimer_Set`, fields `timeLeft`. Card
   flow state handlers are `<Step>_Update/Draw/Tick<State>/Finish`
   (CardRead, CoinWait, CardBuy, CardEntry); the two-choice panel is
-  `ChoicePanel_*` (class CoinPopupDetail in resultscene_nm1, ChoicePanel in
+  `ChoicePanel_*` (class ChoicePanel in resultscene_nm1, ChoicePanel in
   clFlowCard: one class, several views, still to merge); yes/no is
   `clMnYesNoManager_*` + `YesNo_*`; popups `MsgPopup_*`. Address-named
   card/menu units were renamed after their RTTI class (see git log). When
@@ -1470,6 +1470,29 @@ piece of the port's C++ ABI bridge) and from typed members.
   for task classes. `tools/name_from_extab.py [LO-HI ...]` lists fn_ symbols
   that the extab rename json already ties to one real Class::Method (lane 2
   applied it to its ranges on 12-02; about 130 remain elsewhere).
+  Later (12-02 evening): the attract parts (clCSPartsNintendo/Namco/Ranking/
+  Title/Rogo2/Kart/Explain/Sales/Namcam*) use their own members, no views;
+  clFlow globals are g_flowBg*/g_flowBanner*/g_flowGuide*/g_flowCoin*/
+  g_screenFade*/g_flowHint*/g_flowTimer*; card command state is
+  g_cardCmdBusy/Step/SubStep/RetriesLeft, g_cardPrintErrorCode; singletons
+  g_drawManager, g_rankLog, g_itemBoxManager; CoinPopupDetail is now spelled
+  ChoicePanel in every TU (layouts still per-TU views). Local stand-in types
+  whose constructor the extab json maps to a real class were given that
+  class name where no header already defines it (clCSSceneTest had six
+  clCSParts* names swapped).
+  Night of 12-02: card receipt/save/cleaning flags (g_receipt*, g_cardSave*,
+  g_cleaning*), the test-mode item tables are typed `struct MenuItem
+  g_<page>Items[]`, attract tables g_attractScript{Jp,Export,NoCard},
+  g_sales*, DemoCream folded into VObjPair, and the clMnCard*/clMnSystem*
+  fn_ symbols carry their mangled names. Still open in lane 2: the
+  FlowScene.h hierarchy (FlowRoot/FlowTask/FlowScene/FlowFaderI, used by
+  ~90 TUs through `_key` virtuals) is clYTaskInterface/clMnTaskInterface/
+  clMnCardT0Interface/clIntCounter, which clMnCardClasses.h and
+  types/clMnTaskInterface.h define a second time; merging them changes
+  every vptr/ctor symbol those TUs emit, so it needs one TU at a time with
+  a clean build. RaceHudResultTA/clCSResultGP still use CountText (=
+  clCSPartsGoal) etc. through types/clCSResultTA.h. fn_80149214 is the
+  inline ctor of an unnamed TextManager subclass (NamCamText, BdText).
   Two lanes once picked the same new name (Time_GetDigit) minutes apart and
   main stopped linking: after the rebase, `grep -c "^NAME = "
   config/GNLJ82/symbols.txt` must print 1 for every name you add.
@@ -1550,7 +1573,7 @@ piece of the port's C++ ABI bridge) and from typed members.
     give the same code once the two point lists' bounds are hidden (reads
     two points past each list; regalloc_patterns.md 138, one marked
     fakematch for the block-scope declarations).
-  - clFlowCard's keyboard tables (fn_801C1C14): `KeyTable t[4] = { {
+  - clFlowCard's keyboard tables (KanaMarkTables_Init): `KeyTable t[4] = { {
     lbl_806D99EC, ... } }` plus four pointer definitions give the same 0x6C
     bytes as `__sinit_clFlowCard_cpp`, but the compiler puts it after the
     six destructors (KeyBoard, KeyboardGroups, OwnX<ChoicePanel>,
@@ -1680,6 +1703,69 @@ piece of the port's C++ ABI bridge) and from typed members.
     Happened twice on 12-02 (EnemyItemTable, AIItemSlot: the rename of a
     function that shared the unit's name also rewrote the unit name).
     `python3 tools/check_units.py` finds it; land.sh runs it now.
+- Ninth round (n3 thread B, 12-02), marked fakematches:
+  - TransitionEffect_DrawCarRouletteOverlay: `#pragma dont_inline on`
+    removed. The vertex loop is written in the function body with float
+    locals for the offset (`float ox = 0.0f, oy = 0.0f;` and
+    `v = &table[i]` inside the loop) instead of the ScreenRouletteTableQuad
+    inline; `-inline deferred,auto` then no longer puts the function into
+    RenderPass. Whether the caller swallowed it has to be read from the
+    object (`bl` present in RenderPass), not from a diff total: the @N
+    renames shift and hide it. regalloc_patterns.md section 139.
+  - ItemAliasSprite::Draw (ItemAliasSpriteDraw.cpp): about 35 natural forms
+    tried, none matches. Target has `this` r31, primary colour r30, show
+    r29. Every natural form gives `this` r29 (colour r31/show r30, or with
+    the colour declared in the alias block show r31/colour r30, 84 bytes
+    off). Tried: `this->` directly, a local `self = this` in every
+    declaration order, an inline returning self, the whole body as an
+    inline taking self, the primary draw written out with a shared or a
+    block colour, `show = alias != 0`, `on` declared first. The fake
+    one-element loop stays.
+  - FlowPanel_SetPos / FlowPanel_Open (FlowKartPosition_private.h): the
+    text setter's temporary is copied Y word first, then X. Tried for the
+    position type: a plain member-wise `y = o.y; x = o.x` copy constructor
+    (MWCC merges it into one block copy, 140/148 bytes off), a
+    two-argument constructor in three spellings, a base holding x with y
+    in the derived struct, two member objects with their own copy
+    constructors, a float[2], passing x and y apart. None matches; the
+    icon's Y load without the volatile cast is 46 bytes off. Left as is.
+  - NamCam_TickCountdown (NamCamFlow.cpp, timer reload): same picture as
+    ItemAliasSprite::Draw. Target has self r31; every natural spelling of
+    the decrement and the voice call (pre/post decrement, `x = x - 1`,
+    through a pointer, a reference, a local, inline helpers for either
+    half) gives self r26 and shifts the five other saved registers.
+    `UiSE_TimeVoice(--self->timer)` keeps the registers but forwards the
+    stored value (no reload). clEzNamCam2's first label (Y loaded before
+    X): direct, pointer, x/y locals in both orders and a two-pass loop
+    do not give it. Both marks stay.
+  - bitpack_init: the byte offset is a real third variable in the target
+    (r8, zeroed at the top next to bits and i, before the field stores).
+    `schema[i]` loops in six spellings let MWCC create the offset in the
+    loop preheader instead (18 to 24 bytes off), also with a second index
+    that counts in step. The marked form may be close to the original.
+  - Repeated pragmas from unit merges: `tools/dedup_pragmas.py` removes
+    `#pragma NAME on|off` lines that repeat the state already in force
+    (218 lines in 9 files, 150 of them in clCSSceneAttract.cpp). It forgets
+    the state at push/pop/reset, quoted includes and conditionals; compare
+    main.dol after every run. Run it again after further unit merges.
+  - `#pragma dont_inline on` / `auto_inline off` in src/game tested one by
+    one (remove, rebuild the object, compare its code): 13 of 34 were no
+    longer needed and are gone (clFlowFigureBT, SpeedHud, clPlaneHitManager
+    x2, auto_ONKARTHIT_block, clItemBoxManager, Sci2Card, RacePopups,
+    clDNFlash, WarpZoneVector_Insert, BattleContinueScene, ContinueScene,
+    BBox_Clear). The 21 that remain change code when removed; for those,
+    regalloc_patterns.md section 139 says what to try in the callee.
+  - `tools/prune_pragmas.py`: removes pragma lines of a unit that do not
+    change its object (compiled with the unit's real command line, whole
+    object compared: sections, relocations, symbols). 2206 lines in 541
+    files of src/game went this way, mostly the per-fragment
+    `exceptions` / `use_lmw_stmw` / `cplusplus` pairs left by unit
+    merges. Not done: headers and .inc files, units outside src/game,
+    `force_active` (link time), auto_800A8F4C_block.c (removing one of
+    its pragmas hangs the compiler, the tool now gives a compile 120 s),
+    clsound/fn_801913B0.c (changed upstream meanwhile), and the three
+    units claimed at the time (clEnemyThink, clEnemyHitPosture,
+    ThinkBoxCreate). Run it on a unit after merging fragments into it.
 
 ### Who is on what (2026-12-01 15:12Z)
 

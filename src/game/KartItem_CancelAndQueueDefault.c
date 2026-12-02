@@ -58,4 +58,3 @@ int KartItem_CancelAndQueueDefault(CancelKart *kart) {
     return 1;
 }
 
-#pragma exceptions reset

@@ -119,4 +119,3 @@ extern "C" unsigned char Terrain_GetGroundHeight(float *pos, float *outHeight, f
     return 0;
 }
 
-#pragma cplusplus off

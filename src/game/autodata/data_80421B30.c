@@ -8,7 +8,6 @@
 /* layout as declared in src/game/fn_80108484.c */
 #include "game/types/ItemBendParam.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 ItemBendParam lbl_80421B30[7] = {

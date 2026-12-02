@@ -12,7 +12,7 @@ struct AttractJoinState {
     int next;
 };
 extern "C" {
-extern unsigned char lbl_806D117C;
+extern unsigned char g_noCreditAtTitle;
 extern int lbl_806D11A8, g_gameMode;
 extern const float lbl_806DA200, lbl_806DA204;
 void SetRumbleMode(int, int, int);
@@ -31,7 +31,7 @@ int AttractJoin_Poll(AttractJoinState *self) {
     unsigned char pressed = 0;
     if (self->inputDelay != 0) self->inputDelay--;
     else if (GetInput()->held == 1) pressed = 1;
-    if (lbl_806D117C == 0) {
+    if (g_noCreditAtTitle == 0) {
         if (self->coins != (float)CreditMgr_GetCoinCount(0, -1)) pressed = 1;
     }
     if (self->brightness <= lbl_806DA200 || CountPeersWithRole(1) == 0) {

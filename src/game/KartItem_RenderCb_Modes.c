@@ -25,7 +25,6 @@ extern void fn_802C2238(void);
 extern void Object_DtorWithGXSync(void *object, int flag);
 extern void MemoryManager_TimedFree(void *ptr);
 
-#pragma exceptions on
 void KartItem_RenderCb_Mode2or4_Post(int stage)
 {
     GXSetTevOrder(stage, 0xFF, 0x100, 6);
@@ -85,4 +84,3 @@ VisualEffectHolder *VisualEffectHolder_Dtor(VisualEffectHolder *holder, short fl
     }
     return holder;
 }
-#pragma exceptions reset

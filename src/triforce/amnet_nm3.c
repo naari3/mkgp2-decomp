@@ -119,7 +119,7 @@ s32 fn_8028C1B8(u8 channel) {
 }
 
 
-s32 fn_8028C5E4(u8 kind) {
+s32 Net_HandleIrq(u8 kind) {
     OSSemaphore* sem = &amnet_nm3_bss_80699140.sem;
     s32 ret;
 
@@ -158,7 +158,7 @@ static inline NetHandler HandlerFor(NetPacket* pkt) {
         }
         d++;
     }
-    return fn_80291738;
+    return AmSrv_Ack;
 }
 
 s32 fn_8028C644(u8 kind) {
@@ -213,7 +213,7 @@ s32 fn_8028C644(u8 kind) {
     return ret;
 }
 
-s32 fn_8028CB64(u8* out) {
+s32 Net_WaitIrq(u8* out) {
     u16 status;
     OSSemaphore* sem = &amnet_nm3_bss_80699140.irqSem;
     u32 index;
@@ -222,7 +222,7 @@ s32 fn_8028CB64(u8* out) {
     do {
         OSWaitSemaphore(sem);
         kind = 0;
-        fn_8028772C(0, 2, &status);
+        AmExi_ReadIrqStatus(0, 2, &status);
         /* fakematch (hand): a signed status test keeps one extra virtual register
          * live through allocation. The final mask needs no sign extension. */
         if ((s16)status & 0x10) {
@@ -247,7 +247,7 @@ s32 fn_8028CB64(u8* out) {
     return 1;
 }
 
-void fn_8028CC80(void) {
+void Net_OnExiIrq(void) {
     OSSignalSemaphore(&amnet_nm3_bss_80699140.irqSem);
 }
 

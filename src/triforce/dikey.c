@@ -10,8 +10,8 @@ typedef struct DIKey {
 
 extern DIKey* __DIKey;
 extern BOOL __OSInIPL;
-extern u32 fn_802867B8(u32 min, u32 max);
-extern BOOL fn_80286864(u32 num, u32 den);
+extern u32 AmRand_Range(u32 min, u32 max);
+extern BOOL AmRand_Chance(u32 num, u32 den);
 
 static u32 KeyReady = TRUE;
 static BOOL KeyDone0;
@@ -38,11 +38,11 @@ void fn_80286314(u32 cmd, u32 offset, u32 length) {
 static inline u16 SameParity(int shift) {
     u8 a;
     u8 b;
-    a = fn_802867B8(0, 0x7F);
+    a = AmRand_Range(0, 0x7F);
     a <<= shift;
-    b = fn_802867B8(0, 0x7F);
+    b = AmRand_Range(0, 0x7F);
     b <<= shift;
-    if (fn_80286864(1, 2)) {
+    if (AmRand_Chance(1, 2)) {
         a++;
         b++;
     }
@@ -52,11 +52,11 @@ static inline u16 SameParity(int shift) {
 static inline u16 DiffParity(int shift) {
     u8 a;
     u8 b;
-    a = fn_802867B8(0, 0x7F);
+    a = AmRand_Range(0, 0x7F);
     a <<= shift;
-    b = fn_802867B8(0, 0x7F);
+    b = AmRand_Range(0, 0x7F);
     b <<= shift;
-    if (fn_80286864(1, 2)) {
+    if (AmRand_Chance(1, 2)) {
         a++;
     } else {
         b++;
@@ -68,20 +68,20 @@ static BOOL fn_80286340(BOOL done, u32 key, u16* check, u32* value) {
     BOOL ret;
 
     if (done) {
-        *value = fn_802867B8(0, 0x7FFFFFFF);
+        *value = AmRand_Range(0, 0x7FFFFFFF);
         ret = FALSE;
-        if (fn_80286864(50, 100)) {
+        if (AmRand_Chance(50, 100)) {
             *check = SameParity(1);
         } else {
             *check = DiffParity(1);
         }
-    } else if (fn_80286864(20, 100)) {
+    } else if (AmRand_Chance(20, 100)) {
         *check = SameParity(1);
         ret = TRUE;
         *value = key;
     } else {
         *check = DiffParity(1);
-        *value = fn_802867B8(0, 0x7FFFFFFF);
+        *value = AmRand_Range(0, 0x7FFFFFFF);
         ret = FALSE;
     }
     return ret;
@@ -127,7 +127,7 @@ BOOL fn_80286570(void) {
     return TRUE;
 }
 
-void fn_80286730(void) {
+void DIKey_Save(void) {
     if (__OSInIPL) {
         __DIKey = (DIKey*)0x80000000;
         return;
@@ -138,7 +138,7 @@ void fn_80286730(void) {
     __DIKey = &SavedKey;
 }
 
-void fn_80286774(void) {
+void DIKey_Restore(void) {
     if (!__OSInIPL) {
         ((DIKey*)0x80000000)->cmd = SavedKey.cmd;
         ((DIKey*)0x80000000)->offset = SavedKey.offset;

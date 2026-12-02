@@ -46,7 +46,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | unrated | codex:other | `fn_8022B278` | c928fb29 | 73/73 | 33 | reg_only |  |
 | unrated | codex:other | `fn_8023B1A8` | 9200c6fe | 92/93 | 3 | copy:ours-extra (1) |  |
 | unrated | codex:other | `fn_8023D710` | 3a3f1b0b | 38/38 | 5 | reg_only |  |
-| unrated | codex:other | `fn_8028BAD0` | 4e83eb39 | 312/312 | 26 | reg_only |  |
+| unrated | codex:other | `AmJvs_InitStep` | 4e83eb39 | 312/312 | 26 | reg_only |  |
 | unrated | codex:other | `upvec2roll` | 59485ee9 | 124/125 | 0 | loop:shape (1) | loop:shape: target bnex1 / ours bx1 beqx1 |
 | unrated | try-scope-inside-if | `fn_801C1964` | 11f056f3 | 81/81 | 0 | order:blocks (1) | order:blocks: the run contains branches |
 | register lever, other classes shown | codex:declaration-order | `Update__9clRecDispFv` | a33ca3a2 | 321/321 | 55 | imm (1) | imm: target `lwz r27,4(r27)` / ours `lwz r28,60(r31)` |
@@ -60,8 +60,8 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register lever, other classes shown | counters-last-loop-not-inline | `Update__14clFlowCCBattleFv` | 51781f62 | 231/231 | 20 | order:load (1) |  |
 | register lever, other classes shown | inline-boundary | `ClSound_InitSoundSystem` | 0b362350 | 483/483 | 13 | operand-order (3) |  |
 | register lever, other classes shown | inline-matched-sibling | `Draw__Q29nsG2DLoad6clTileFv` | e65ad939 | 137/137 | 2 | order:load (1) |  |
-| register lever, other classes shown | loop-unroll-budget | `fn_8028AAC0` | afe7ea51 | 87/87 | 0 | select:compare (1) | select:compare: target `ble` / ours `beq` |
-| register lever, other classes shown | loop-unroll-budget | `fn_80293070` | 833c85a8 | 107/108 | 61 | address:materialise (2), order:store (3) | address:materialise: target has lix1 |
+| register lever, other classes shown | loop-unroll-budget | `AmJvs_GetCoinsNoLock` | afe7ea51 | 87/87 | 0 | select:compare (1) | select:compare: target `ble` / ours `beq` |
+| register lever, other classes shown | loop-unroll-budget | `AcSock_Init` | 833c85a8 | 107/108 | 61 | address:materialise (2), order:store (3) | address:materialise: target has lix1 |
 | register lever, other classes shown | named-local-among-inline-temps | `fn_8019C6B4` | 9f253c6a | 350/350 | 7 | order:store (1) |  |
 | register lever, other classes shown | saved-reg-first-handout-order | `Update__19clCSSceneAccoladeTAFv` | 8853f176 | 808/808 | 35 | order:loopstep (1), operand-order (1) | order:loopstep: registers are identical too: only the schedule differs |
 | hit | anchor-addi-object-boundary | `Sci2Card_BuildRetryReceiptLine` | 90b91fb3 | 386/394 | 68 | loop:shape (1), select:indexed (9), select:muldiv (1), load:ours-reloads (8), copy:target-extra (1), copy:ours-extra (9), address:materialise (11), order:expr (1), imm (1) | loop:shape: target - / ours bx1 lix1 |
@@ -96,8 +96,8 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | hit | codex:inline-helper | `fn_802064D8` | 354e45b4 | 237/235 | 21 | load:target-reloads (1), order:store (2), order:load (2) | load:target-reloads: 2 reload(s); `lfs f7,64(r29)` was already loaded 8 insns earlier (2 stores, 0 calls in between; memory) |
 | hit | codex:inline-helper | `Update__9clDNBressFv` | c0588a33 | 243/243 | 0 | load:const-vs-copy (1) | load:const-vs-copy: target `mr r30,r29` / ours `li r30,0` |
 | hit | codex:inline-helper | `fn_8023B318` | 7fc26664 | 307/307 | 11 | saved-regs (1), load:target-reloads (1), copy:ours-extra (2), length:other (1) | saved-regs: target saves 4 GPR / 0 FPR, ours 3 / 0 |
-| hit | codex:inline-helper | `fn_80287EE4` | 3ec6135e | 62/63 | 2 | address:pool (1), copy:target-extra (1) | address:pool: target has 0 `lis` here, ours 1: the target reaches the data from a base it already holds |
-| hit | codex:inline-helper | `fn_8028B180` | 3b57ea13 | 148/149 | 17 | copy:ours-extra (1) |  |
+| hit | codex:inline-helper | `AmBoot_Reboot` | 3ec6135e | 62/63 | 2 | address:pool (1), copy:target-extra (1) | address:pool: target has 0 `lis` here, ours 1: the target reaches the data from a base it already holds |
+| hit | codex:inline-helper | `AmJvs_UpdateErrorStats` | 3b57ea13 | 148/149 | 17 | copy:ours-extra (1) |  |
 | hit | codex:inline-helper | `roll2upvec` | 59485ee9 | 186/187 | 0 | loop:shape (1) | loop:shape: target bnex1 / ours bx1 beqx1 |
 | hit | codex:literal-vs-extern-constant | `ItemObject_CheckKartCollision` | 0db1f33a | 116/116 | 2 | operand-order (2) |  |
 | hit | codex:literal-vs-extern-constant | `Item_SpawnHitBurstParticles` | 9539ff84 | 113/114 | 10 | copy:ours-extra (1) |  |

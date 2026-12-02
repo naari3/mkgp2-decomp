@@ -120,5 +120,4 @@ extern "C" int PreviewLight_Acquire(void) {
     RenderTargetSingleton_bss_806D1558++;
     return 1;
 }
-#pragma cplusplus reset
 

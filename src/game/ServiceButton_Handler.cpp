@@ -55,7 +55,7 @@ extern "C" int ServiceButton_Handler() {
             delete lbl_806D12DC; lbl_806D12DC=0;
             AcLib_Shutdown();
             unsigned int *arena=(unsigned int *)((char *)OSGetArenaHi()-0x100);
-            memset(arena,0,0x100); *arena=1; fn_80287EE4(0,arena);
+            memset(arena,0,0x100); *arena=1; AmBoot_Reboot(0,arena);
             return 0;
         }
     } else if (InputMgr_GetPlayer(GetInputManager(),0)->Held(0x1000)) {

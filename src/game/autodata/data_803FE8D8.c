@@ -355,7 +355,6 @@ extern char lbl_806D3440[];
 /* layout as declared in src/game/CardTaskChecks.cpp */
 #include "game/types/CardTextLine.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 CardPrinterStatePtr CardPrinterChecker_StartCleaningJob_data_803FE8D8[1] = {
@@ -371,7 +370,7 @@ CardPrinterStatePtr CardPrinterChecker_State_CardEjectWait_data_803FE8FC[1] = {
     { 0, -1, (void *)fn_8008F074 }
 };
 /* decl: CardPrinterStatePtr */
-void *CardPrinterChecker_States_data_803FE908[4] = {
+void *g_printerCheckerStates[4] = {
     0,
     (void *)0xFFFFFFFF,
     (void *)fn_8008F074,
@@ -706,7 +705,7 @@ int *Items_data_803FED28[6] = {
     (int *)&data_803FE480_rodata_8031608C
 };
 /* decl: u8 */
-void *Card_VerifyChecksum_data_803FED40[12] = {
+void *g_cardHeaderFields[12] = {
     (void *)&lbl_803170FC,
     (void *)0x8,
     (void *)0x3,

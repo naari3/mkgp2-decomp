@@ -8,7 +8,6 @@
 extern char data_804EC754_data_804EC71C[];
 extern char data_804EC754_data_806D02E8[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 /* element type read off the values (all small integers), not from code */
@@ -19,7 +18,7 @@ int data_804EC754_data_804EC754[32] = {
     148, 147, 149, 153, 152, 157, 151, 154
 };
 /* decl: ItemList */
-void *CardSnapshot_ResolveCommonItems_data_804EC7D4[5] = {
+void *g_rewardItemLists[5] = {
     (void *)&data_804EC754_data_804EC754,
     (void *)0x20,
     (void *)&data_804EC754_data_804EC71C,

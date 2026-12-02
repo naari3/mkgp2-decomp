@@ -329,7 +329,7 @@ The scheduler pair swap documented above (canonical dtor "CW schedules
 - CarObject_FrameUpdate 0x8004DECC is now matched C in
   src/game/auto_ONKARTHIT_block.c using the 97% handoff appendix +
   one-expression tail + `void *t` cam-idiom spelling (the appendix
-  `unsigned int t = lbl_806D10A0;` does not compile - hard error in CW C;
+  `unsigned int t = g_rankLog;` does not compile - hard error in CW C;
   `(unsigned int)` casts on the loads un-fold the idiom into cmplw/mr +3 insns).
 
 ## c7_s1_20261105

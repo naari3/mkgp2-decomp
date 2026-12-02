@@ -65,7 +65,6 @@ static inline void KartPosition(Kart16B *k, Vec16B *p) {
     p->y=KartDriver_GetKartRootMtx(k)[7];
     p->z=KartDriver_GetKartRootMtx(k)[11];
 }
-#pragma exceptions on
 void fn_8016B32C(Weather16B *w) {
     if (g_weatherSystemInitialized) {
         int i;
@@ -227,4 +226,3 @@ void fn_8016B32C(Weather16B *w) {
         }
     }
 }
-#pragma exceptions reset

@@ -98,9 +98,9 @@ static inline void GetAlign(s32* tx, s32* rx) {
     }
 }
 
-void fn_80291C7C(AcSock*, void*, u32*, void*, u32*, void*, u32*, void*, u32*);
+void AcSock_PackSelectSets(AcSock*, void*, u32*, void*, u32*, void*, u32*, void*, u32*);
 s32 acClosesocket(s32);
-s32 fn_80292AD8(u8*, u32, s32, s32, s32);
-s32 fn_80292D18(u32, u8*, s32, s32, s32);
+s32 AcSock_WriteTxChunk(u8*, u32, s32, s32, s32);
+s32 AcSock_ReadRxChunk(u32, u8*, s32, s32, s32);
 
 #endif

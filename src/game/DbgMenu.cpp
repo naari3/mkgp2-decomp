@@ -450,8 +450,8 @@ typedef struct NameEntry {
 
 extern "C" {
 extern char DbgMenu_rodata_8032CB38[];
-extern DbgModel *lbl_806D10D0;
-extern DbgModel *lbl_806D10AC;
+extern DbgModel *g_itemBoxManager;
+extern DbgModel *g_drawManager;
 extern char lbl_806D58F8[8];
 extern char lbl_806D5900[4];
 extern void CourseEnvironment_Dtor(void *p, int flag);
@@ -987,13 +987,13 @@ static inline void Vtx(float *p, float *t)
 
 static inline DbgModel *DrawMan(void)
 {
-    DbgModel *m = lbl_806D10AC;
+    DbgModel *m = g_drawManager;
     return m == 0 ? 0 : m;
 }
 
 static inline DbgModel *ItemBoxMan(void)
 {
-    DbgModel *m = lbl_806D10D0;
+    DbgModel *m = g_itemBoxManager;
     return m == 0 ? 0 : m;
 }
 
@@ -1612,8 +1612,8 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(TplScene *self)
     clItemBoxManager_Update(ItemBoxMan());
     CourseEnvironment_UpdateAndCullZones_Timed(self->env);
     if (self->quit) {
-        delete lbl_806D10D0;
-        lbl_806D10D0 = 0;
+        delete g_itemBoxManager;
+        g_itemBoxManager = 0;
         CourseEnvironment_Dtor(self->env, 1);
         self->env = 0;
         delete self->scene;
@@ -1659,14 +1659,14 @@ clHidaka_test02::~clHidaka_test02()
     if (self->obj != 0) {
         Object_DtorWithGXSync(self->obj, 1);
     }
-    delete lbl_806D10D0;
-    lbl_806D10D0 = 0;
+    delete g_itemBoxManager;
+    g_itemBoxManager = 0;
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
     SceneDrawList_Reset();
-    delete lbl_806D10AC;
-    lbl_806D10AC = 0;
+    delete g_drawManager;
+    g_drawManager = 0;
     SpriteHandle_ResetAll();
 }
 

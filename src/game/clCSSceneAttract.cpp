@@ -33,7 +33,6 @@ extern unsigned char lbl_806D813C[5];
  * 0x8014E0C4..0x80157940: scene objects (kart/driver demo scene, menu
  * panels and their list helpers).
  */
-#pragma cplusplus on
 
 
 
@@ -128,12 +127,6 @@ struct AttractEntry {
 
 
 
-struct StatusInfo {
-    char pad0[0xC];
-    int fC;
-    int f10;
-    int f14;
-};
 
 struct LNode;
 #include "game/types/LIter.h"
@@ -242,7 +235,7 @@ void FlowCoinDisplay_Show(int a);
 extern void NamCamTexture_ctor(void *p);
 extern unsigned int g_cupId;
 extern unsigned int g_currentSceneState;
-extern struct TitleDB *lbl_806D10A0;
+extern struct TitleDB *g_rankLog;
 extern unsigned char lbl_806D12E1;
 extern unsigned int jumptable_8048FDCC[];
 unsigned char Sprite_AdvanceAnim(void *s, float dt);
@@ -254,17 +247,18 @@ void clRom_PurgeAll(void);
 void ReleaseResource(int id);
 void DestroyRumbleController(void);
 void fn_801933D0(int a);
-extern struct StatusInfo *clCSSceneAttract_bss_806D1580;
+class clCSSceneAttract;
+extern clCSSceneAttract *g_attractScene;
 void InitRumbleController(int on);
 unsigned char PreloadResource(int id);
 void SetLocalPcbRole(int role);
-extern bool lbl_806D117C;
-extern unsigned char lbl_806D12B0;
+extern bool g_noCreditAtTitle;
+extern unsigned char g_playConfirmed;
 extern unsigned char lbl_806D12E2;
-extern int lbl_80598A60[];
+extern int g_backupData[];
 extern void __dt__16clSceneInterfaceFv();
 void OverlayText(int a, int b, int line, const char *fmt, ...);
-extern const char *clCSSceneAttract_data_8048FD50[];
+extern const char *g_attractKindNames[];
 void Sprite_Destroy(void *s, int flag);
 void FlashFadeOverlay_Draw(void *h, float a, float b, float c, float d, float e, float f);
 extern unsigned int lbl_806D80A8;
@@ -330,7 +324,7 @@ void VfxSlotMgr_Shutdown(void);
 void PreviewModel_FreeLists(void);
 unsigned char clStream_IsPlaying(int slot);
 void clStream_stop(int slot);
-extern struct VObj *lbl_806D10AC;
+extern struct VObj *g_drawManager;
 void CObj_DebugVizPathFlush(void *c);
 void CourseEnvironment_RenderObjects_Timed(void *env);
 void DrawEffect_TickAndCull(void);
@@ -578,7 +572,7 @@ void ConfettiField_Draw(void *p);
 void __dt__18clItemBoxResponderFv(void *p, int flag);
 void CoinSystem_Shutdown(void);
 void __dt__12HomingMarkerFv(void *o, int flag);
-extern VObj *lbl_806D10D0;
+extern VObj *g_itemBoxManager;
 void PSMTXTrans(void *m, float x, float y, float z);
 void clItemBoxManager_Update(void *mgr);
 void CoinSystem_TimedUpdate(void);
@@ -900,7 +894,7 @@ struct TextPanelIds {
 #include "src/game/clCSSceneAttract_rodata.inc"
 
 /* .sdata 0x806CF828: the two joints clCSPartsExplain hides. */
-extern "C" const char *clCSSceneAttract_data_806CF828[2] = {
+extern "C" const char *g_dkDemoJointNames[2] = {
     lbl_80364BA8, sdata_806CF750_rodata_80364BC4,
 };
 
@@ -916,15 +910,15 @@ extern const char lbl_806D8058[];
 
 #pragma push
 #pragma force_active on
-static const char *clCSSceneAttract_data_8048F178[12] = {
+static const char *g_attractSpriteFiles[12] = {
     lbl_803643DC, lbl_803643F0, lbl_80364404, lbl_80364418, lbl_8036442C, lbl_80364440, lbl_80364454, lbl_80364468, lbl_8036447C, lbl_80364490, lbl_803644A8, lbl_803644BC,
 };
 
-static const char *clCSSceneAttract_data_8048F1A8[6] = {
+static const char *g_opDemoJointNames[6] = {
     lbl_80364B28, lbl_80364B3C, lbl_80364B50, lbl_80364B64, lbl_80364B78, lbl_80364B90,
 };
 
-static RaceScriptEntry lbl_8048F1C0[51] = {
+static RaceScriptEntry g_attractScriptJp[51] = {
     {1, 0, 2, 0, 0},
     {4, 0, 8, 0, 0},
     {4, 0x78, 0, 0, 0},
@@ -978,7 +972,7 @@ static RaceScriptEntry lbl_8048F1C0[51] = {
     {0x14, 0x78, 0, 0x17, 0},
 };
 
-static RaceScriptEntry lbl_8048F5BC[51] = {
+static RaceScriptEntry g_attractScriptExport[51] = {
     {1, 0, 2, 0, 0},
     {4, 0, 8, 0x18, 0},
     {4, 0x78, 0, 0x18, 0},
@@ -1032,7 +1026,7 @@ static RaceScriptEntry lbl_8048F5BC[51] = {
     {0x14, 0x78, 0, 0x2F, 0},
 };
 
-static RaceScriptEntry lbl_8048F9B8[46] = {
+static RaceScriptEntry g_attractScriptNoCard[46] = {
     {1, 0, 2, 0, 0},
     {4, 0, 8, 0x18, 0},
     {4, 0x78, 0, 0x18, 0},
@@ -1081,7 +1075,7 @@ static RaceScriptEntry lbl_8048F9B8[46] = {
     {0x14, 0x78, 0, 0x2F, 0},
 };
 
-extern const char *clCSSceneAttract_data_8048FD50[15] = {
+extern const char *g_attractKindNames[15] = {
     lbl_80367438, lbl_806D8020, lbl_806D8028, lbl_806D8030, lbl_806D8038, lbl_806D8040, lbl_806D8048, lbl_806D8050, lbl_80367444, lbl_80367454, lbl_80367464, lbl_80367470, lbl_8036747C, lbl_806D8058, 0,
 };
 
@@ -1123,8 +1117,8 @@ void *clCSPartsSales_Create(int);
 void *clCSPartsPlayDemo_Create(void *);
 void fn_801933D0(int);
 int isJapanese(void);
-extern bool lbl_806D117C;
-extern unsigned char lbl_806D12B0;
+extern bool g_noCreditAtTitle;
+extern unsigned char g_playConfirmed;
 extern const float lbl_806D8064;
 void MemoryManager_TimedFree(void *p);
 extern void __dt__16clSceneInterfaceFv();
@@ -1183,18 +1177,18 @@ public:
     clTaskInterface *scene;
     int index;
     unsigned int kind;
-    int f14;
-    unsigned char f18;
+    int loopCount;
+    unsigned char firstLoop;
     int course;
-    int f20;
+    int demoIndex;
     char pad24[4];
-    float f28;
-    int f2C;
+    float bannerT;
+    int bannerPhase;
     int credits;
-    unsigned char f34;
+    unsigned char creditChanged;
     int f38;
     unsigned char rumble;
-    int f40;
+    int rogoShown;
 
     clCSSceneAttract(int mode, void *arg);
     clCSSceneAttract();
@@ -1343,7 +1337,7 @@ static inline void *SprCache_Get(SprList *cache, unsigned int key) {
         SprCacheVal v;
         v.key = key;
         v.ref = 1;
-        v.res = new SprRes((char *)clCSSceneAttract_data_8048F178[key]);
+        v.res = new SprRes((char *)g_attractSpriteFiles[key]);
         SprCache_Insert(cache, &v);
         return v.res;
     }
@@ -1417,7 +1411,7 @@ public:
 
     void Preload(unsigned int i) {
         if (i < 80) {
-            SprCache_Get(&cache, clCSSceneAttract_rodata_803644D0[i].key);
+            SprCache_Get(&cache, g_attractSprites[i].key);
         }
     }
 };
@@ -1596,10 +1590,10 @@ List *LayerList_dtor(List *self, short flag);
 
 /* ---- Scene_8014E0C4 ---- */
 
-class Halation {
+class clLensFlare {
 public:
     char data[0x7C];
-    Halation(const char *name, void *joint, float a, float b);
+    clLensFlare(const char *name, void *joint, float a, float b);
 };
 
 class DemoLight {
@@ -1612,54 +1606,6 @@ public:
     float f18;
     char pad1C[8];
     DemoLight();
-};
-
-class CreamModel {
-public:
-    char data[0x20];
-    CreamModel(const char *name, int a);
-};
-
-struct CreamPos {
-    float x;
-    float y;
-};
-
-class DemoCream {
-public:
-    CreamModel *model;
-    CreamModel *plate;
-    unsigned char f08;
-    int f0C;
-    float f10;
-    unsigned char on[5];
-    CreamPos pos[5];
-    CreamPos vel[5];
-    float t[5];
-    unsigned char f80;
-    float f84;
-    float f88;
-    char pad8C[8];
-    float f94;
-
-    DemoCream() {
-        int i;
-        model = new CreamModel(lbl_80367590, 0);
-        plate = new CreamModel(lbl_8036759C, 0);
-        f08 = 0;
-        f0C = 0;
-        f10 = lbl_806D8064;
-        for (i = 0; i < 5; i++) {
-            on[i] = 1;
-            pos[i].x = ((const CreamPos *)lbl_80366E4C)[i].x;
-            pos[i].y = ((const CreamPos *)lbl_80366E4C)[i].y;
-            t[i] = lbl_806D8064;
-        }
-        f80 = 1;
-        f84 = lbl_806D7F68[0];
-        f88 = lbl_806D7F68[1];
-        f94 = lbl_806D8064;
-    }
 };
 
 class BdText {
@@ -1737,7 +1683,7 @@ struct StatusEntry {
     int pad;
 };
 
-#define STATUS_TABLE ((const StatusEntry *)clCSSceneAttract_rodata_80367488)
+#define STATUS_TABLE ((const StatusEntry *)g_attractStatusEntries)
 
 
 
@@ -2379,7 +2325,7 @@ static inline void SprScene_Sweep(clCSPartsSales *self, SprNodeBase *&e) {
 static inline void CourseScene_UpdateJoints(clCSPartsSales *self) {
     int i;
     for (i = 0; i < 6; i++) {
-        self->jobjs[i] = ResolveJointByName(self->obj20, ((char **)clCSSceneAttract_data_8048F1A8)[i]);
+        self->jobjs[i] = ResolveJointByName(self->obj20, ((char **)g_opDemoJointNames)[i]);
         if (self->jobjs[i] != 0) {
             PSMTXCopy(JObjGetMtxPtr(self->jobjs[i]), self->mtx[i]);
             if (self->hidden[i]) {
@@ -2474,7 +2420,6 @@ extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag)
 extern "C" void *CardBrowseList_ctor(void *l);
 extern "C" ListHead *dtor_80157850(ListHead *self, short flag);
 extern "C" ListHead *dtor_801578C8(ListHead *self, short flag);
-#pragma auto_inline on
 
 extern "C" ListHead *dtor_801578C8(ListHead *self, short flag);
 extern "C" ListHead *dtor_80157850(ListHead *self, short flag);
@@ -2492,8 +2437,6 @@ extern "C" void *SceneCache_AcquireModel(void *p0, int p1);
 extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsigned int type);
 extern "C" void *SceneCache_AcquireNormal(void *p0, int p1);
 extern "C" void *clCSPartsExplain_Create(void);
-#pragma auto_inline on
-#pragma auto_inline on
 inline SprInst::~SprInst() {}
 inline void clCSSceneAttract::clTaskInterface::Draw() {}
 inline unsigned char clCSSceneAttract::clTaskInterface::IsDone() { return 1; }
@@ -2519,7 +2462,6 @@ extern "C" void *CardBrowseList_ctor(void *l);
 extern "C" ListHead *dtor_80157850(ListHead *self, short flag);
 extern "C" ListHead *dtor_801578C8(ListHead *self, short flag);
 #pragma use_lmw_stmw on
-#pragma auto_inline on
 extern "C" ListHead *dtor_801578C8(ListHead *self, short flag) {
     if (self != 0) {
         if (self != 0) {
@@ -2538,8 +2480,6 @@ extern "C" ListHead *dtor_801578C8(ListHead *self, short flag) {
     }
     return self;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 extern "C" ListHead *dtor_80157850(ListHead *self, short flag) {
     if (self != 0) {
         if (self != 0) {
@@ -2558,33 +2498,25 @@ extern "C" ListHead *dtor_80157850(ListHead *self, short flag) {
     }
     return self;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 extern "C" void *CardBrowseList_ctor(void *l) {
     CardBrowseList_Init(l);
     return l;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsNamcam::Draw() {
     clCSPartsNamcam *self = this;
     SpriteHandle_DrawSingleLayer(0);
     if (self->cam != 0) {
-        FlashFadeOverlay_Draw(self->cam, 145.0f, 20.0f, 465.0f, 260.0f, (float)lbl_80598A60[0x13], (float)lbl_80598A60[0x12]);
+        FlashFadeOverlay_Draw(self->cam, 145.0f, 20.0f, 465.0f, 260.0f, (float)g_backupData[0x13], (float)g_backupData[0x12]);
     }
     SpriteHandle_DrawSingleLayer(1);
     if (self->alpha > 0.0f) {
         DrawColoredQuad(0, 0, 0, (int)(255.0f * self->alpha), 0.0f, 0.0f, 640.0f, 480.0f);
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline unsigned char clCSPartsNamcam::IsDone() {
     clCSPartsNamcam *o = this;
     return o->state == 9;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsNamcam::Update() {
     clCSPartsNamcam *self = this;
     float x;
@@ -2664,8 +2596,6 @@ inline void clCSPartsNamcam::Update() {
         break;
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline clCSPartsNamcam::~clCSPartsNamcam() {
     clCSPartsNamcam *self = this;
     NamCam *cam;
@@ -2691,20 +2621,16 @@ inline clCSPartsNamcam::~clCSPartsNamcam() {
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsNamcam::Release() {
     delete this;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsExplain::Draw() {
     if (this->active && this->cam != 0) {
     if (this->cam->Begin()) {
         int j;
         LObjList_ApplyForCObj(this->lobjs);
         CObj_DebugVizPathFlush(this->cam);
-        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
+        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         Object_RenderJObjTree(this->obj14, 7);
         for (j = 0; j < 2; j++) {
             if (this->jobjs[j] != 0) {
@@ -2719,10 +2645,10 @@ inline void clCSPartsExplain::Draw() {
         Object_RenderJObjTree(this->obj20, 7);
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(lbl_806D10AC));
-        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(lbl_806D10AC));
+        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
         if (this->t < 300.0f) {
-            clItemBoxManager_Draw(SINGLETON_INSTANCE(lbl_806D10D0));
+            clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
         }
         if (this->t >= 600.0f) {
             CoinRows_DrawTimed();
@@ -2738,13 +2664,9 @@ inline void clCSPartsExplain::Draw() {
     }
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline unsigned char clCSPartsExplain::IsDone() {
     return state == 9;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsExplain::Update() {
     int i;
     unsigned int n;
@@ -2791,7 +2713,7 @@ inline void clCSPartsExplain::Update() {
 
     for (i = 0; i < 2; i++) {
         ItemEffectBus_SnapshotAndFullReset(((KartDriver *)this->objs[i]->robj)->itemBus);
-        this->jobjs[i] = ResolveJointByName(this->obj20, (char *)clCSSceneAttract_data_806CF828[i]);
+        this->jobjs[i] = ResolveJointByName(this->obj20, (char *)g_dkDemoJointNames[i]);
         jobj = this->jobjs[i];
         if (jobj != 0) {
             JObjSetupMatrix(jobj);
@@ -2960,7 +2882,7 @@ inline void clCSPartsExplain::Update() {
     }
 
     if (this->t < 300.0f) {
-        clItemBoxManager_Update(SINGLETON_INSTANCE(lbl_806D10D0));
+        clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
     }
     if (this->t >= 600.0f) {
         CoinSystem_TimedUpdate();
@@ -3012,8 +2934,6 @@ inline void clCSPartsExplain::Update() {
         this->state = 9;
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline clCSPartsExplain::~clCSPartsExplain() {
     int i;
     SetCourseScene3D(0);
@@ -3028,42 +2948,34 @@ inline clCSPartsExplain::~clCSPartsExplain() {
         Object_DtorWithGXSync(this->obj14, 1);
     }
     ObjListSetFull_Destroy((ObjListSetFull *)this->obj4C, 1);
-    delete lbl_806D10D0;
-    lbl_806D10D0 = 0;
+    delete g_itemBoxManager;
+    g_itemBoxManager = 0;
     CoinSystem_Shutdown();
-    delete lbl_806D10AC;
-    lbl_806D10AC = 0;
+    delete g_drawManager;
+    g_drawManager = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsExplain::Release() {
     delete this;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline int clCSPartsKart::Respond(float *a, float *b, float *c) {
     *a = mtx[0][2];
     *b = mtx[1][2];
     *c = mtx[2][2];
     return 1;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline clCSPartsKart::~clCSPartsKart() {
     VisualEffectHolder_Dtor(effect, 1);
     KartDriver_Dtor(robj, 1);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsSales::Draw() {
     if (this->active && this->cam->Begin()) {
         int j;
         LObjList_ApplyForCObj(this->lobjs);
         CObj_DebugVizPathFlush(this->cam);
-        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
+        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         Object_RenderJObjTree(this->obj14, 7);
         for (j = 0; j < 6; j++) {
             if (this->jobjs[j] != 0) {
@@ -3078,8 +2990,8 @@ inline void clCSPartsSales::Draw() {
         Object_RenderJObjTree(this->obj20, 7);
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(lbl_806D10AC));
-        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(lbl_806D10AC));
+        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
         if (this->obj1A8 != 0) {
             this->obj1A8->Draw();
         }
@@ -3097,13 +3009,9 @@ inline void clCSPartsSales::Draw() {
         DrawColoredQuad(0, 0, 0, (int)(255.0f * this->alpha), 0.0f, 0.0f, 640.0f, 480.0f);
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline unsigned char clCSPartsSales::IsDone() {
     return state == 9;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, float x, float y, float sx, float sy, float rot, float r, float g, float b, float a) {
     float hw;
     float hh;
@@ -3116,8 +3024,8 @@ void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, flo
     if (id >= 80) {
         return;
     }
-    hw = sx * (0.5f * clCSSceneAttract_rodata_803644D0[id].w);
-    hh = sy * (0.5f * clCSSceneAttract_rodata_803644D0[id].h);
+    hw = sx * (0.5f * g_attractSprites[id].w);
+    hh = sy * (0.5f * g_attractSprites[id].h);
     if (rot != 0.0f) {
         float s = LookupSin(rot);
         float c = LookupCos(rot);
@@ -3135,7 +3043,7 @@ void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, flo
     if (x - hw > 640.0f || x + hw < 0.0f || y - hh > 480.0f || x + hw < 0.0f) {
         return;
     }
-    e = (SprEntry *)&clCSSceneAttract_rodata_803644D0[id];
+    e = (SprEntry *)&g_attractSprites[id];
     res = SprCache_Get(&cache, e->key);
     if (res == 0) {
         return;
@@ -3156,8 +3064,6 @@ void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, flo
     }
     SprList_PushBack(&layers[layer], &inst);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsSales::Update() {
     int i;
     SprNodeBase *e;
@@ -3178,17 +3084,17 @@ inline void clCSPartsSales::Update() {
     } else {
         this->keyT += 1.0f;
     }
-    if (this->keyT >= lbl_80366E88[this->keyIdx].time) {
+    if (this->keyT >= g_salesCameraKeys[this->keyIdx].time) {
         if (this->keyIdx == 9) {
-            this->keyT = lbl_80366E88[this->keyIdx].time - 1.0f;
+            this->keyT = g_salesCameraKeys[this->keyIdx].time - 1.0f;
         } else {
             this->keyIdx++;
             this->keyT = 0.0f;
         }
     }
-    this->cam = (SceneCam *)SceneCache_AcquireACamera(this->list, lbl_80366E88[this->keyIdx].id);
-    this->lobjs = SceneCache_AcquireModel(this->list, lbl_80366E88[this->keyIdx].id);
-    this->obj20 = SceneCache_AcquireNormal(this->list, lbl_80366E88[this->keyIdx].id);
+    this->cam = (SceneCam *)SceneCache_AcquireACamera(this->list, g_salesCameraKeys[this->keyIdx].id);
+    this->lobjs = SceneCache_AcquireModel(this->list, g_salesCameraKeys[this->keyIdx].id);
+    this->obj20 = SceneCache_AcquireNormal(this->list, g_salesCameraKeys[this->keyIdx].id);
     if (this->cam != 0) {
         CamAnim_SetFrame((CourseCamAnim *)this->cam, this->keyT);
         CamAnim_Tick((CourseCamAnim *)this->cam);
@@ -3347,8 +3253,6 @@ inline void clCSPartsSales::Update() {
         this->state = 9;
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag) {
     if (o != 0) {
         int i;
@@ -3408,8 +3312,6 @@ extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag)
     }
     return o;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline clCSPartsSales::~clCSPartsSales() {
     int i;
     SetCourseScene3D(0);
@@ -3438,14 +3340,12 @@ inline clCSPartsSales::~clCSPartsSales() {
     ObjListSetFull_Destroy((ObjListSetFull *)this->list, 1);
     delete[] (BdText *)this->arr;
     this->arr = 0;
-    delete lbl_806D10AC;
-    lbl_806D10AC = 0;
+    delete g_drawManager;
+    g_drawManager = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsSales::Release() {
     delete this;
 }
@@ -3470,8 +3370,6 @@ static inline void DropMenuInput(int drop) {
         delete (clMenuInput *)g_pInputState;
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsNintendo::Draw() {
     float proj[4][4];
     float view[3][4];
@@ -3525,13 +3423,9 @@ inline void clCSPartsNintendo::Draw() {
     }
     GXSavedState_Restore(&tex);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline unsigned char clCSPartsNintendo::IsDone() {
     return state == 9;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsNintendo::Update() {
     if (state != 9) {
         if (t < 30.0f) {
@@ -3547,8 +3441,6 @@ inline void clCSPartsNintendo::Update() {
         }
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline clCSPartsNintendo::~clCSPartsNintendo() {
     if (palette != 0) {
         TEXReleasePalette(&palette);
@@ -3556,13 +3448,9 @@ inline clCSPartsNintendo::~clCSPartsNintendo() {
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsNintendo::Release() {
     delete this;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsNamco::Draw() {
     float proj[4][4];
     float view[3][4];
@@ -3616,13 +3504,9 @@ inline void clCSPartsNamco::Draw() {
     }
     NamCamTexture_ctor(&tex);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline unsigned char clCSPartsNamco::IsDone() {
     return state == 9;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsNamco::Update() {
     if (state != 9) {
         if (t < 30.0f) {
@@ -3638,8 +3522,6 @@ inline void clCSPartsNamco::Update() {
         }
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline clCSPartsNamco::~clCSPartsNamco() {
     if (palette != 0) {
         TEXReleasePalette(&palette);
@@ -3648,13 +3530,9 @@ inline clCSPartsNamco::~clCSPartsNamco() {
     clRom_PurgeAll();
     fn_8002CFB8(0, 0, 0, 0xFF);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsNamco::Release() {
     delete this;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsRanking::Draw() {
     if (started) {
         SpriteHandle_DrawSingleLayer(0);
@@ -3663,13 +3541,9 @@ inline void clCSPartsRanking::Draw() {
         }
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline unsigned char clCSPartsRanking::IsDone() {
     return state == 9;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsRanking::Update() {
     float fade;
     float now;
@@ -3688,7 +3562,7 @@ inline void clCSPartsRanking::Update() {
         return;
     }
     course = cup - 1;
-    db = SINGLETON_INSTANCE(lbl_806D10A0);
+    db = SINGLETON_INSTANCE(g_rankLog);
     x0 = 0.0f;
     x1 = x0;
     if (t < 30.0f) {
@@ -3808,21 +3682,15 @@ inline void clCSPartsRanking::Update() {
         state = 9;
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline clCSPartsRanking::~clCSPartsRanking() {
-    delete lbl_806D10AC;
-    lbl_806D10AC = 0;
+    delete g_drawManager;
+    g_drawManager = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsRanking::Release() {
     delete this;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsTitle::Draw() {
     if (on) {
         if (sprite != 0) {
@@ -3848,26 +3716,18 @@ inline void clCSPartsTitle::Draw() {
         }
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline unsigned char clCSPartsTitle::IsDone() {
     return state == 9;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline clCSPartsTitle::~clCSPartsTitle() {
     if (sprite != 0) {
         Sprite_Destroy(sprite, 1);
     }
     SpriteHandle_ResetAll();
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsTitle::Release() {
     delete this;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h) {
     float proj[4][4];
     float view[3][4];
@@ -3906,8 +3766,6 @@ extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, fl
     GXPosition2f32(x + w, y + h);
     GXPosition2f32(x, y + h);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     char *scripts;
     int i;
@@ -3921,19 +3779,19 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     switch (Backup_GetRegion()) {
     case 1:
         if (IsCardValid() == 1) {
-            script = lbl_8048F5BC;
+            script = g_attractScriptExport;
             scriptCount = 0x33;
         } else {
-            script = lbl_8048F9B8;
+            script = g_attractScriptNoCard;
             scriptCount = 0x2E;
         }
         break;
     case 2:
-        script = lbl_8048F9B8;
+        script = g_attractScriptNoCard;
         scriptCount = 0x2E;
         break;
     default:
-        script = lbl_8048F1C0;
+        script = g_attractScriptJp;
         scriptCount = 0x33;
         break;
     }
@@ -3994,12 +3852,12 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
         PSMTXIdentity(mtx[i]);
         uv[i].u = lbl_806D8064;
         uv[i].v = lbl_806D8064;
-        if (clCSSceneAttract_rodata_80367200[i].enabled) {
+        if (g_salesKarts[i].enabled) {
             drivers[i] = new RaceDriver;
             if (drivers[i] != 0) {
-                KartDriver_Init(drivers[i], 0, clCSSceneAttract_rodata_80367200[i].character, mtx[i], i, 0, 0);
+                KartDriver_Init(drivers[i], 0, g_salesKarts[i].character, mtx[i], i, 0, 0);
             }
-            effects[i] = new RaceTornado(0, drivers[i], lbl_806D8064, lbl_806D8064, clCSSceneAttract_rodata_80367200[i].character, 1, lbl_806D8064);
+            effects[i] = new RaceTornado(0, drivers[i], lbl_806D8064, lbl_806D8064, g_salesKarts[i].character, 1, lbl_806D8064);
             TireEffect_ResetSpin(effects[i], lbl_806D8064, lbl_806D8068);
             if (i == 0) {
                 g_playerRenderObj = (unsigned int)drivers[i];
@@ -4032,8 +3890,6 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     obj574 = 0;
     PreviewModel_InitLists();
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 void clCSPartsSales2::Update() {
     int i;
     VfxVec scissor;
@@ -4041,7 +3897,7 @@ void clCSPartsSales2::Update() {
     if (!this->done) {
         this->timer++;
     }
-    if (clCSSceneAttract_rodata_80366EF0[this->mode].time <= this->timer) {
+    if (g_salesPages[this->mode].time <= this->timer) {
         if (this->started == 0) {
             int next = this->mode + 1;
             if (next < 21) {
@@ -4089,16 +3945,16 @@ void clCSPartsSales2::Update() {
         }
     }
     {
-        int k = clCSSceneAttract_rodata_80366EF0[this->mode].f10 * 3;
+        int k = g_salesPages[this->mode].f10 * 3;
         fn_8002CFB8(lbl_806D7F70[k], lbl_806D7F70[k + 1], lbl_806D7F70[k + 2], 0);
     }
     {
         int next = this->mode + 1;
-        if (next < 21 && clCSSceneAttract_rodata_80366EF0[this->mode].time - 15 <= this->timer) {
+        if (next < 21 && g_salesPages[this->mode].time - 15 <= this->timer) {
             ((void (*)(RaceScene *, int))RaceScene_LoadModeModel)((RaceScene *)this, next);
         }
     }
-    if (clCSSceneAttract_rodata_80366EF0[this->mode].id != -1) {
+    if (g_salesPages[this->mode].id != -1) {
         if (this->objs[this->mode] != 0) {
             CamAnim_SetFrame((CourseCamAnim *)this->objs[this->mode], (float)this->timer);
             CamAnim_Tick((CourseCamAnim *)this->objs[this->mode]);
@@ -4140,8 +3996,8 @@ void clCSPartsSales2::Update() {
                 }
             }
             if (this->sprites[idx] == 0) {
-                if (lbl_80367284[idx] != -1) {
-                    this->sprites[idx] = new SceneSprite(lbl_80367284[idx], 1, 0);
+                if (g_salesSpriteIds[idx] != -1) {
+                    this->sprites[idx] = new SceneSprite(g_salesSpriteIds[idx], 1, 0);
                     this->spriteOn[idx] = 1;
                 }
             }
@@ -4188,7 +4044,7 @@ void clCSPartsSales2::Update() {
                 }
                 this->stream = ClStream_PlayMono(fn_801B3A50(this->script[this->scriptIdx].arg)->path, 0, 0);
                 if (this->stream != -1) {
-                    ClStream_SetVolume(this->stream, (((unsigned char *)lbl_80598A60)[0x31] & 0x7F) * 2);
+                    ClStream_SetVolume(this->stream, (((unsigned char *)g_backupData)[0x31] & 0x7F) * 2);
                 }
             }
             break;
@@ -4218,7 +4074,7 @@ void clCSPartsSales2::Update() {
             if (this->drivers[i] != 0) {
                 void *jobj = 0;
                 if (this->models[this->mode] != 0) {
-                    jobj = ResolveJointByName(this->models[this->mode], (char *)clCSSceneAttract_rodata_80367200[i].joint);
+                    jobj = ResolveJointByName(this->models[this->mode], (char *)g_salesKarts[i].joint);
                 }
                 if (jobj != 0) {
                     float yaw0;
@@ -4234,7 +4090,7 @@ void clCSPartsSales2::Update() {
                     dist = Vec3_DistanceSqrt(&from, &to);
                     RenderObj_ItemStateMachine_Timed(this->drivers[i], 0, BuildOrientationFromYaw(yaw1 - yaw0) / 0.017453289f / 90.0f, dist);
                     col = 0;
-                    if (this->timer < clCSSceneAttract_rodata_80366EF0[this->mode].fC) {
+                    if (this->timer < g_salesPages[this->mode].fC) {
                         col = 0x20;
                     }
                     TornadoEffect_SetScalePairB0BC(this->effects[i], 0.0f, 1.0f);
@@ -4318,21 +4174,19 @@ void clCSPartsSales2::Update() {
         PreviewModel_Queue(this->obj574, 7);
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 void clCSPartsSales2::Draw() {
     int i;
     if (this->objs[this->mode] != 0) {
         SetCourseScene3D(this->objs[this->mode]);
         if (this->objs[this->mode]->Begin()) {
             unsigned char wave;
-            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
+            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
             LObjList_ApplyForCObj(this->lists[this->mode]);
-            if (clCSSceneAttract_rodata_80366EF0[this->mode].transparent) {
+            if (g_salesPages[this->mode].transparent) {
                 TransparentDraw_SortAndDispatch();
             }
             CObj_DebugVizPathFlush(this->objs[this->mode]);
-            if (this->env != 0 && clCSSceneAttract_rodata_80366EF0[this->mode].env) {
+            if (this->env != 0 && g_salesPages[this->mode].env) {
                 CourseEnvironment_RenderObjects_Timed(this->env);
                 Subsystem36c_DispatchPass2_Timed(this->env);
             }
@@ -4378,8 +4232,8 @@ void clCSPartsSales2::Draw() {
             }
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
-            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(lbl_806D10AC));
-            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(lbl_806D10AC));
+            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
+            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
             this->objs[this->mode]->End();
             HSD_LObjDeleteCurrentAll(0);
         }
@@ -4438,13 +4292,9 @@ void clCSPartsSales2::Draw() {
     PreviewModel_RenderLayer(7);
     SpriteHandle_DrawSingleLayer(6);
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSPartsSales2::Release() {
     delete this;
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 clCSPartsSales2::~clCSPartsSales2() {
     int i;
     if (this->obj574 != 0) {
@@ -4494,20 +4344,16 @@ clCSPartsSales2::~clCSPartsSales2() {
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
     SceneDrawList_Reset();
-    delete lbl_806D10AC;
-    lbl_806D10AC = 0;
+    delete g_drawManager;
+    g_drawManager = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 unsigned char clCSPartsSales2::IsDone() {
     unsigned char *o = (unsigned char *)this;
     return o[0x10];
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg) {
     int i;
 
@@ -4528,7 +4374,7 @@ extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg) {
         }
         break;
     case 5: {
-        const RaceKartDescR *k = clCSSceneAttract_rodata_80367200;
+        const RaceKartDescR *k = g_salesKarts;
         for (i = 0; i < 11; i++) {
             if (arg == (int)k[i].character) {
                 self->drivers[i] = new KartDrv;
@@ -4567,23 +4413,21 @@ extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg) {
         break;
     case 8:
         if (self->sprites[arg] == 0) {
-            if (lbl_80367284[arg] != -1) {
-                self->sprites[arg] = new SceneSprite(lbl_80367284[arg], 1, 0);
+            if (g_salesSpriteIds[arg] != -1) {
+                self->sprites[arg] = new SceneSprite(g_salesSpriteIds[arg], 1, 0);
                 self->spriteOn[arg] = 1;
             }
         }
         break;
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode) {
     const char *path;
 
-    if (clCSSceneAttract_rodata_80366EF0[mode].id == -1) {
+    if (g_salesPages[mode].id == -1) {
         return;
     }
-    path = ((const char *const *)&clCSSceneAttract_rodata_80364368)[clCSSceneAttract_rodata_80366EF0[mode].id];
+    path = ((const char *const *)&g_attractModelFiles)[g_salesPages[mode].id];
     LoadCam_(self, mode, path);
     if (self->lists[mode] == 0) {
         self->lists[mode] = new SceneCacheModel(path, 1);
@@ -4596,7 +4440,7 @@ extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode) {
         if (self->models[mode] != 0) {
             clNormal3D_Exec(self->models[mode]);
         }
-        if (clCSSceneAttract_rodata_80366EF0[mode].id == 0x15) {
+        if (g_salesPages[mode].id == 0x15) {
             ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)lbl_80367668), 0x10);
             ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)lbl_8036767C), 0x10);
             ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)lbl_80367690), 0x10);
@@ -4612,8 +4456,6 @@ extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode) {
         }
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
     TextPanelIds ids = TextPanelSpriteIds();
     char *info;
@@ -4649,8 +4491,6 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
         break;
     }
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSPartsRogo2::Update() {
     SprSlot_ClearAll();
     if (sprite != 0) {
@@ -4680,8 +4520,6 @@ void clCSPartsRogo2::Update() {
         break;
     }
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSPartsRogo2::Draw() {
     float a;
     if (sprite != 0) {
@@ -4706,13 +4544,9 @@ void clCSPartsRogo2::Draw() {
     }
     SpriteHandle_DrawSingleLayer(0);
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSPartsRogo2::Release() {
     delete this;
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 clCSPartsRogo2::~clCSPartsRogo2() {
     if (sprite != 0) {
         Sprite_Destroy(sprite, 1);
@@ -4723,13 +4557,9 @@ clCSPartsRogo2::~clCSPartsRogo2() {
     clRom_PurgeAll();
     fn_8002CFB8(0, 0, 0, 0);
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 unsigned char clCSPartsRogo2::IsDone() {
     return done;
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 clCSPartsNamcam2::clCSPartsNamcam2() {
     state = 0;
     t = 0.0f;
@@ -4758,8 +4588,6 @@ clCSPartsNamcam2::clCSPartsNamcam2() {
         width = 790.0f;
     }
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSPartsNamcam2::Update() {
     clCSPartsNamcam2 *self = this;
     float fade;
@@ -4844,25 +4672,19 @@ void clCSPartsNamcam2::Update() {
         SpriteHandle_DrawOnce(&c, 7);
     }
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSPartsNamcam2::Draw() {
     clCSPartsNamcam2 *self = this;
     SpriteHandle_DrawSingleLayer(0);
     if (self->cam != 0) {
-        FlashFadeOverlay_Draw(self->cam, 99.0f, 3.0f, 539.0f, 285.0f, (float)lbl_80598A60[0x13], (float)lbl_80598A60[0x12]);
+        FlashFadeOverlay_Draw(self->cam, 99.0f, 3.0f, 539.0f, 285.0f, (float)g_backupData[0x13], (float)g_backupData[0x12]);
     }
     SpriteHandle_DrawSingleLayer(4);
     SpriteHandle_DrawSingleLayer(5);
     SpriteHandle_DrawSingleLayer(6);
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSPartsNamcam2::Release() {
     delete this;
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 clCSPartsNamcam2::~clCSPartsNamcam2() {
     clCSPartsNamcam2 *self = this;
     NamCamC *cam;
@@ -4894,55 +4716,45 @@ clCSPartsNamcam2::~clCSPartsNamcam2() {
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 unsigned char clCSPartsNamcam2::IsDone() {
     return state == 9;
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 extern "C" void *clCSSceneAttract_Create(void) {
     return new clCSSceneAttract;
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 extern "C" void clCSSceneAttract_DebugPrint(void) {
-    if (clCSSceneAttract_bss_806D1580 != 0) {
-        OverlayText(1, 1, 2, lbl_80367628, clCSSceneAttract_bss_806D1580->f14);
-        OverlayText(1, 1, 3, lbl_80367638, clCSSceneAttract_bss_806D1580->fC);
-        OverlayText(1, 1, 4, lbl_80367648, clCSSceneAttract_bss_806D1580->f10);
-        OverlayText(1, 1, 5, lbl_80367658, clCSSceneAttract_data_8048FD50[clCSSceneAttract_bss_806D1580->f10]);
+    if (g_attractScene != 0) {
+        OverlayText(1, 1, 2, lbl_80367628, g_attractScene->loopCount);
+        OverlayText(1, 1, 3, lbl_80367638, g_attractScene->index);
+        OverlayText(1, 1, 4, lbl_80367648, g_attractScene->kind);
+        OverlayText(1, 1, 5, lbl_80367658, g_attractKindNames[g_attractScene->kind]);
     }
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSSceneAttract::Release() {
     delete this;
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 clCSSceneAttract::clCSSceneAttract() {
-    f14 = 0;
+    loopCount = 0;
     scene = 0;
     index = 0;
     kind = 0;
-    f18 = 1;
-    f28 = 0.0f;
-    f2C = 0;
+    firstLoop = 1;
+    bannerT = 0.0f;
+    bannerPhase = 0;
     credits = CreditMgr_GetCreditCount(0);
-    f34 = 0;
+    creditChanged = 0;
     f38 = 0;
-    if ((int)((unsigned char *)lbl_80598A60)[0x20] == 2) {
+    if ((int)((unsigned char *)g_backupData)[0x20] == 2) {
         rumble = 0;
     } else {
         rumble = 1;
     }
     rumble = 0;
     course = 0;
-    f20 = 0;
-    f40 = 0;
+    demoIndex = 0;
+    rogoShown = 0;
     if (lbl_806D12E2 == 0) {
-        f40 = 1;
+        rogoShown = 1;
         index = 1;
     }
     lbl_806D12E2 = 0;
@@ -4962,18 +4774,16 @@ clCSSceneAttract::clCSSceneAttract() {
         SetSyncTarget(4);
     }
     SetLocalPcbRole(0);
-    lbl_806D12B0 = 0;
+    g_playConfirmed = 0;
     SetResourceLoadingFlag(0);
-    lbl_806D117C = CreditMgr_GetCreditCount(0) <= 0;
+    g_noCreditAtTitle = CreditMgr_GetCreditCount(0) <= 0;
     CreditMgr_SetActiveSlot(0);
-    clCSSceneAttract_bss_806D1580 = (StatusInfo *)this;
+    g_attractScene = this;
     fn_801933D0(1);
     FlowCoinDisplay_Show(0);
     PreloadResource(0x1553);
     PreloadResource(0x1554);
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 clCSSceneAttract::~clCSSceneAttract() {
     ReleaseResource(0x1553);
     ReleaseResource(0x1554);
@@ -4984,7 +4794,7 @@ clCSSceneAttract::~clCSSceneAttract() {
     }
     FlowCoinDisplay_Show(0);
     CreditMgr_SetActiveSlot(0);
-    clCSSceneAttract_bss_806D1580 = 0;
+    g_attractScene = 0;
     fn_801933D0(0);
     fn_8002CFB8(0, 0, 0, 0xFF);
     SetRumbleOutput(0, 0);
@@ -4993,8 +4803,6 @@ clCSSceneAttract::~clCSSceneAttract() {
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSPartsTitle::Update() {
     float fade;
     int prev;
@@ -5029,14 +4837,12 @@ void clCSPartsTitle::Update() {
         state = 9;
     }
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSSceneAttract::Update() {
     int prev = credits;
     credits = CreditMgr_GetCreditCount(0);
     if (credits != prev) {
         const StatusEntry *e;
-        f34 = 1;
+        creditChanged = 1;
         e = STATUS_TABLE;
         if (e[index].kind != 6) {
             int i = 0;
@@ -5076,8 +4882,8 @@ void clCSSceneAttract::Update() {
             }
             if (STATUS_TABLE[index].kind >= 15) {
                 index = 1;
-                f18 = 0;
-                TitleDB *db = SINGLETON_INSTANCE(lbl_806D10A0);
+                firstLoop = 0;
+                TitleDB *db = SINGLETON_INSTANCE(g_rankLog);
                 if (db != 0) {
                     TitleTracker_OnAttract_Stub(db);
                 }
@@ -5089,7 +4895,7 @@ void clCSSceneAttract::Update() {
         kind = table[index].kind;
         switch (kind) {
         case 0:
-            f14++;
+            loopCount++;
             ServiceMode_UpdateScheduleGate();
             OperationClock_Commit();
             RaceFlow_ResetState_FullColdInit();
@@ -5103,7 +4909,7 @@ void clCSSceneAttract::Update() {
             scene = new clCSPartsNamco;
             break;
         case 2:
-            if (f18) {
+            if (firstLoop) {
                 scene = (clTaskInterface *)clCSPartsSales_Create(0);
             } else {
                 scene = (clTaskInterface *)clCSPartsSales_Create(1);
@@ -5147,13 +4953,13 @@ void clCSSceneAttract::Update() {
             scene = new clCSPartsNamcam;
             break;
         case 8:
-            scene = (clTaskInterface *)clCSPartsPlayDemo_Create((void *)f20);
-            if (++f20 >= 4) {
-                f20 = 0;
+            scene = (clTaskInterface *)clCSPartsPlayDemo_Create((void *)demoIndex);
+            if (++demoIndex >= 4) {
+                demoIndex = 0;
             }
             break;
         case 9:
-            if (f18) {
+            if (firstLoop) {
                 Frame_PostDrawOverlay();
                 Frame_UpdatePerFrameState();
                 scene = new clCSPartsSales2(0, -1);
@@ -5164,16 +4970,16 @@ void clCSSceneAttract::Update() {
             }
             break;
         case 10:
-            f14++;
+            loopCount++;
             ServiceMode_UpdateScheduleGate();
             OperationClock_Commit();
             RaceFlow_ResetState_FullColdInit();
-            if (f40) {
+            if (rogoShown) {
                 scene = new clCSPartsRogo2(0, 0);
             } else {
                 scene = new clCSPartsRogo2(0, 1);
             }
-            f40 = 1;
+            rogoShown = 1;
             break;
         case 11:
             scene = new clCSPartsRogo2(1, 0);
@@ -5198,8 +5004,6 @@ void clCSSceneAttract::Update() {
     SetRumbleOutput(0, rumble);
     RumbleUpdate();
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSSceneAttract::Draw() {
     DropMenuInput(0);
     if (!done) {
@@ -5217,24 +5021,22 @@ void clCSSceneAttract::Draw() {
             }
         }
         SpriteHandle_DrawSingleLayer(0);
-        if (clCSSceneAttract_rodata_80367488[index].on) {
-            float s = LUT_Sin12Bit(Saturate_Double(1.5f * f28, 0.0f, 180.0f));
+        if (g_attractStatusEntries[index].on) {
+            float s = LUT_Sin12Bit(Saturate_Double(1.5f * bannerT, 0.0f, 180.0f));
             int n = PcbSync_CountJoinedPcbsAdvancedKarts();
             CreditMgr_DrawCoinCreditBanner(0, 0xFFFFFF00 | ((unsigned int)(255.0f * s) & 0xFF), n);
-            if ((f28 += 1.0f) >= 120.0f) {
-                f28 = 0.0f;
-                f2C = (f2C + 1) & 1;
+            if ((bannerT += 1.0f) >= 120.0f) {
+                bannerT = 0.0f;
+                bannerPhase = (bannerPhase + 1) & 1;
             }
         } else {
-            f28 = 0.0f;
-            f2C = 0;
+            bannerT = 0.0f;
+            bannerPhase = 0;
         }
         SpriteHandle_DrawSingleLayer(6);
         HSD_StateInvalidate(-1);
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 clCSPartsSales::clCSPartsSales(int a)
 {
     unsigned int j;
@@ -5282,15 +5084,15 @@ clCSPartsSales::clCSPartsSales(int a)
     for (i = 0; i < 6; i++) {
         PSMTXIdentity(mtx[i]);
         drivers[i] = new KartDrv;
-        KartDriver_Init(drivers[i], 0, lbl_80364B10[i], mtx[i], i, 0, 0);
-        effects[i] = new TornadoFx(0, drivers[i], lbl_806D8064, lbl_806D8064, lbl_80364B10[i], 1, lbl_806D8064);
+        KartDriver_Init(drivers[i], 0, g_opDemoCharacters[i], mtx[i], i, 0, 0);
+        effects[i] = new TornadoFx(0, drivers[i], lbl_806D8064, lbl_806D8064, g_opDemoCharacters[i], 1, lbl_806D8064);
         jobjs[i] = 0;
         TornadoEffect_SetFlagC0(effects[i]);
         hidden[i] = 1;
     }
     color = 1;
     obj14 = new SceneCacheNormal(lbl_80367550, 0);
-    obj1A8 = (CourseFx *)new Halation(lbl_80367568, ResolveJointByName(obj14, (char *)lbl_80367578), 1.0f, 1.0f);
+    obj1A8 = (CourseFx *)new clLensFlare(lbl_80367568, ResolveJointByName(obj14, (char *)lbl_80367578), 1.0f, 1.0f);
     Object_ReleaseAnimResource(obj14);
     on1B0 = 0;
     obj1AC = new DemoLight;
@@ -5299,7 +5101,7 @@ clCSPartsSales::clCSPartsSales(int a)
     obj1AC->f10 = lbl_806D8078;
     obj1AC->f14 = lbl_806D807C;
     obj1AC->f18 = lbl_806D8080;
-    pair = (VObjPair *)new DemoCream;
+    pair = new VObjPair;
     arr = new BdText[2];
     arr[0].f18 = 0;
     arr[1].f18 = 0;
@@ -5310,9 +5112,9 @@ clCSPartsSales::clCSPartsSales(int a)
     SetResourceLoadingFlag(1);
     for (j = 0; j < 10; j++) {
         void *o;
-        SceneCache_AcquireACamera(list, lbl_80366E88[j].id);
-        SceneCache_AcquireModel(list, lbl_80366E88[j].id);
-        if ((o = SceneCache_AcquireNormal(list, lbl_80366E88[j].id)) != 0) {
+        SceneCache_AcquireACamera(list, g_salesCameraKeys[j].id);
+        SceneCache_AcquireModel(list, g_salesCameraKeys[j].id);
+        if ((o = SceneCache_AcquireNormal(list, g_salesCameraKeys[j].id)) != 0) {
             clNormal3D_SetScale(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
     }
@@ -5322,14 +5124,12 @@ clCSPartsSales::clCSPartsSales(int a)
     PreloadItemResources(0x39);
     PreloadItemResources(8);
 }
-#pragma use_lmw_stmw off
 #pragma auto_inline off
 extern "C" void *clCSPartsSales_Create(int a) {
     Frame_PostDrawOverlay();
     Frame_UpdatePerFrameState();
     return new clCSPartsSales(a);
 }
-#pragma use_lmw_stmw on
 #pragma auto_inline on
 extern "C" List *LayerList_dtor(List *self, short flag)
 {
@@ -5348,18 +5148,13 @@ extern "C" List *LayerList_dtor(List *self, short flag)
     }
     return self;
 }
-#pragma use_lmw_stmw on
 #pragma auto_inline off
 extern "C" void *SceneCache_AcquireACamera(void *p0, int p1) {
     return SceneCache_Acquire((SceneCacheList *)p0, p1, 2);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline off
 extern "C" void *SceneCache_AcquireModel(void *p0, int p1) {
     return SceneCache_Acquire((SceneCacheList *)p0, p1, 3);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline off
 extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsigned int type)
 {
     SceneCacheEntry entry;
@@ -5384,19 +5179,19 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
     entry.refCount = 1;
     switch (type) {
     case 0:
-        entry.obj = new SceneCacheNormal(((const char *const *)&clCSSceneAttract_rodata_80364368)[id], 0);
+        entry.obj = new SceneCacheNormal(((const char *const *)&g_attractModelFiles)[id], 0);
         if (entry.obj == 0) {
             return 0;
         }
         break;
     case 1:
-        entry.obj = new clCamera(((const char *const *)&clCSSceneAttract_rodata_80364368)[id]);
+        entry.obj = new clCamera(((const char *const *)&g_attractModelFiles)[id]);
         if (entry.obj == 0) {
             return 0;
         }
         break;
     case 2: {
-        clACamera *scene = new clACamera(((const char *const *)&clCSSceneAttract_rodata_80364368)[id]);
+        clACamera *scene = new clACamera(((const char *const *)&g_attractModelFiles)[id]);
         entry.obj = scene;
         if (scene == 0) {
             return 0;
@@ -5405,7 +5200,7 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
         break;
     }
     case 3:
-        entry.obj = new SceneCacheModel(((const char *const *)&clCSSceneAttract_rodata_80364368)[id], 1);
+        entry.obj = new SceneCacheModel(((const char *const *)&g_attractModelFiles)[id], 1);
         if (entry.obj == 0) {
             return 0;
         }
@@ -5419,13 +5214,9 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
     list->insert(pos, entry);
     return entry.obj;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline off
 extern "C" void *SceneCache_AcquireNormal(void *p0, int p1) {
     return SceneCache_Acquire((SceneCacheList *)p0, p1, 0);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 clCSPartsExplain::clCSPartsExplain()
 {
     int i;
@@ -5489,31 +5280,27 @@ clCSPartsExplain::clCSPartsExplain()
         }
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline off
 extern "C" void *clCSPartsExplain_Create(void)
 {
     Frame_PostDrawOverlay();
     Frame_UpdatePerFrameState();
     return new clCSPartsExplain;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline off
 clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
 {
-    clCSSceneAttract_bss_806D1580 = (StatusInfo *)this;
-    f14 = 0;
+    g_attractScene = this;
+    loopCount = 0;
     scene = 0;
     index = 0;
     kind = 0;
-    f18 = 1;
-    f28 = 0.0f;
-    f2C = 0;
+    firstLoop = 1;
+    bannerT = 0.0f;
+    bannerPhase = 0;
     credits = CreditMgr_GetCreditCount(0);
-    f34 = 0;
+    creditChanged = 0;
     f38 = 0;
     course = 0;
-    f20 = 0;
+    demoIndex = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     if (SINGLETON_INSTANCE(g_pInputState) != 0) {
@@ -5522,9 +5309,9 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
     }
     SetSyncTarget(4);
     SetLocalPcbRole(0);
-    lbl_806D12B0 = 0;
+    g_playConfirmed = 0;
     SetResourceLoadingFlag(0);
-    lbl_806D117C = CreditMgr_GetCreditCount(0) <= 0;
+    g_noCreditAtTitle = CreditMgr_GetCreditCount(0) <= 0;
     CreditMgr_SetActiveSlot(0);
     fn_801933D0(1);
     switch (mode) {

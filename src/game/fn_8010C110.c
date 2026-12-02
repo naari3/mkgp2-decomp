@@ -93,7 +93,6 @@ static inline void ScalarCurve4_Eval(ScalarCurve4 *c, float x, float *out)
     }
 }
 
-#pragma exceptions on
 void fn_8010C110(ItemObject *self, CloudItemWork *sub)
 {
     const char *pool = lbl_80331698;
@@ -336,4 +335,3 @@ void fn_8010C110(ItemObject *self, CloudItemWork *sub)
         }
     }
 }
-#pragma exceptions reset

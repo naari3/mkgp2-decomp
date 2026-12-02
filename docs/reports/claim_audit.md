@@ -96,7 +96,7 @@ None.
 | #2325 | game/Scene_80162D90.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 99.82 | 1 / 1 |
 | #2326 | game/DriveBehavior_HandleWpType.c | 0.2 | 2026-11-07 fbeadba | 0.2 | 99.82 | 1 / 1 |
 | #2327 | game/PCBCommPhase5.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 98.26 | 1 / 1 |
-| #2328 | game/mapobject/fn_8017BCF8.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 99.28 | 1 / 1 |
+| #2328 | game/mapobject/clModelM_Ctor.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 99.28 | 1 / 1 |
 | #2329 | game/Sci2Card_BuildItemGetReceiptLine.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 91.11 | 1 / 1 |
 | #2330 | triforce/amjvs_nm6.c | 0.2 | 2026-11-07 357ce0b | 0.2 | 96.81 | 1 / 1 |
 | #2331 | game/EffectVfx29_30_Item4SubFlame_Tick.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 97.69 | 1 / 1 |

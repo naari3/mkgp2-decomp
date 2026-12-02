@@ -1505,4 +1505,3 @@ inline void clMapEffectDKC::Draw(int mask) {
 
 
 
-#pragma exceptions reset

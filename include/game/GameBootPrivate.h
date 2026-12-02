@@ -31,7 +31,7 @@ typedef char BootBackupSizeCheck[sizeof(BootBackup) == 0x6a20 ? 1 : -1];
 struct BootDescriptor { unsigned int words[2]; int size, type; };
 struct BootClock { char bytes[16]; };
 extern "C" {
-extern BootBackup lbl_80598A60, g_backupShadowCopy;
+extern BootBackup g_backupData, g_backupShadowCopy;
 extern BootClock g_operationClock;
 extern BootDescriptor GameBoot_Init_bss_805A5EB0;
 extern unsigned char lbl_806CEF68, lbl_806CEF69, lbl_806D1120;

@@ -80,4 +80,3 @@ void TEXBindPaletteEntry_RGB(TexPaletteTable *table, void *obj, int idx)
     GXInitTexObjLOD(obj, img->minFilter, img->magFilter, img->minLod, img->maxLod, img->lodBias, 0,
                     img->edgeLod, 0);
 }
-#pragma exceptions reset

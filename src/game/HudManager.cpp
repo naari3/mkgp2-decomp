@@ -28,7 +28,7 @@ unsigned char Sci2Card_GetByteFlag1224(void);
 HudTask *FlowSceneList_Find(FlowSceneList *list, int id);
 void SpriteHandle_DrawLayerMask(int flags);
 void SpriteHandle_DrawSingleLayer(int mode);
-void fn_801493B0(HudTask *task);
+void clCSResultGP_DrawModels(HudTask *task);
 void SpriteHandle_DrawAllLayersThunk2(void);
 }
 
@@ -121,7 +121,7 @@ void HudManager::DrawMasked(unsigned int mask) {
             switch (style) {
             case 0:
                 SpriteHandle_DrawSingleLayer(5);
-                fn_801493B0(t);
+                clCSResultGP_DrawModels(t);
                 SpriteHandle_DrawSingleLayer(6);
                 break;
             case 2:

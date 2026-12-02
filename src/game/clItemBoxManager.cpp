@@ -4,9 +4,6 @@
  * suffixed _pN and mapped back in tools/extab_user_renames.json.
  * -inline deferred: the parts are in reverse address order. */
 /* ==== game/clItemBoxManager_nm1.cpp (0x8005f868) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 #pragma cats off
 #pragma warn_notinlined off
 #include "game/types/clItemBox.h"
@@ -122,7 +119,7 @@ struct BoxList_p5 : ListBase_p5<void *> {
 ~BoxList_p5() {}
 };
 class clItemBoxManager;
-/* One instance, registered by the constructor (lbl_806D10D0). */
+/* One instance, registered by the constructor (g_itemBoxManager). */
 template <class T> class teSingleton {
 public:
 teSingleton();
@@ -154,7 +151,6 @@ return n_p5;
 extern "C" void clItemBoxManager_Update_Inner(clItemBoxManager *self_p5);
 extern "C" void clItemBoxManager_Draw_Inner(clItemBoxManager *self_p5);
 
-#pragma auto_inline off
 
 struct Vec3_p5 {
 float x_p5, y_p5, z_p5;
@@ -221,7 +217,6 @@ boxes_p5.push_back_p5(clItemBox_FactoryCreate(entry));
 fn_8016CBAC_p5(table_p5);
 }
 }
-#pragma auto_inline on
 template <> teSingleton<clItemBoxManager>::~teSingleton() {}
 #pragma auto_inline off
 template <> ListImpl<void *>::ListImpl()
@@ -376,14 +371,8 @@ binder2nd_p5<equal_to_p5<void *>, void *> pred_p5(equal_p5, responder_p5);
 self_p5->responders_p5.remove_if_p5(pred_p5);
 }
 #pragma auto_inline reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/clItemBoxManager_ListDtors.cpp (0x8005f778) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 #pragma cats off
 #pragma warn_notinlined off
 void operator delete(void *ptr);
@@ -418,14 +407,8 @@ struct ItemBoxResponders : ItemBoxListBase {
 };
 ItemBoxResponders::~ItemBoxResponders() {}
 ItemBoxBoxes::~ItemBoxBoxes() {}
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/clItemBoxManager.cpp (0x8005f65c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 #pragma cats off
 #pragma warn_notinlined off
 void *operator new(size_t size);
@@ -527,14 +510,8 @@ delete static_cast<clItemBox *>(*it);
 clItemBoxManager_TeardownAssets();
 fn_8016CB4C();
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/clItemBox_FactoryCreate.cpp (0x8005f5d8) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 #pragma cats off
 #pragma warn_notinlined off
 void *operator new(size_t size);
@@ -546,26 +523,13 @@ return new clItemBox(entry->x, entry->z);
 }
 return new clItemBox(entry->x, entry->y, entry->z);
 }
-#pragma auto_inline reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/SpawnTable.c (0x8005f5cc) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus off
 #pragma cats off
 #pragma warn_notinlined off
-#pragma cplusplus off
 /* One spawn table row, as ItemBoxSpawnEntry above: flags bit 0 = no height,
  * bit 1 = end of table. */
-#pragma auto_inline off
 unsigned char IsSpawnTableTerminator(const ItemBoxSpawnEntry *entry) {
 return (entry->flags >> 1) & 1;
 }
-#pragma auto_inline reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 

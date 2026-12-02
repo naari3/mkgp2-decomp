@@ -38,7 +38,7 @@ static inline void AddCoinStats(u32 buttons, u32 idx, s32 coins, s32 credits) {
     }
 }
 
-s32 fn_802895E4(u32 chute, s32 n, u16* counters, u32 buttons) {
+s32 AmCoin_UpdateChute(u32 chute, s32 n, u16* counters, u32 buttons) {
     u32 idx;
     s32 added;
     s32 i;
@@ -60,12 +60,12 @@ s32 fn_802895E4(u32 chute, s32 n, u16* counters, u32 buttons) {
                 d = (counters[i] - c->count[i]) & 0xFFF;
                 if (d > 0) {
                     u32 slot;
-                    slot = fn_802894EC(chute, i);
+                    slot = AmCoin_ChuteToSlot(chute, i);
                     idx = GetCoinStatsIndex(chute, i);
-                    added = fn_80289324(slot, d * GetCoinMul(i));
+                    added = AmCoin_InsertCoins(slot, d * GetCoinMul(i));
                     AddCoinStats(buttons, idx, d, added);
                     if (!(counters[i] & 0xFFF)) {
-                        fn_80288DEC(1, chute, i + 1, counters[i] & ~0xFFF);
+                        AmCoin_PushEvent(1, chute, i + 1, counters[i] & ~0xFFF);
                     }
                 }
             }
@@ -76,8 +76,8 @@ s32 fn_802895E4(u32 chute, s32 n, u16* counters, u32 buttons) {
         for (i = 0; i < 4; i++) {
             if ((1 << i) & (c->prev & ~buttons)) {
                 u32 slot;
-                slot = fn_802894EC(chute, i);
-                added = fn_80289324(slot, GetCoinMul(i));
+                slot = AmCoin_ChuteToSlot(chute, i);
+                added = AmCoin_InsertCoins(slot, GetCoinMul(i));
                 AddCoinStats(buttons, i, 1, added);
                 if (st->cfg.serviceSplit == 0) {
                     c->count[0]++;
@@ -95,7 +95,7 @@ s32 fn_802895E4(u32 chute, s32 n, u16* counters, u32 buttons) {
                 }
             }
             if (bits != 0) {
-                fn_80288DEC(2, bits, 0, 0);
+                AmCoin_PushEvent(2, bits, 0, 0);
                 c->timer = 13;
             }
         } else {
@@ -106,7 +106,7 @@ s32 fn_802895E4(u32 chute, s32 n, u16* counters, u32 buttons) {
         for (i = 0; i < 4; i++) {
             if (buttons & (1 << (i + 4))) {
                 if (++c->hold[i] == 7) {
-                    added = fn_8028911C(fn_802894EC(chute, i), 1);
+                    added = AmCoin_AddService(AmCoin_ChuteToSlot(chute, i), 1);
                     if (!(buttons & 0x80000000)) {
                         OSWaitSemaphore(&Coin.sem);
                         Coin.stats.serviceCredits += added;

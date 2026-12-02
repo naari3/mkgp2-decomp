@@ -13,7 +13,7 @@ extern const int lbl_806DA848;
 extern const char *CardPrintConfig_bss_806D1AA0, *CardPrintConfig_bss_806D1AA4;
 extern const char *CardPrintConfig_bss_806D1AA8, *CardPrintConfig_bss_806D1AAC;
 extern const char *CardPrintConfig_data_804EED20[12];
-extern int lbl_806D1AB0;
+extern int g_cardFadeFrames;
 }
 struct CardPrintConfigInit {
     CardPrintConfigInit() {
@@ -33,7 +33,7 @@ struct CardPrintConfigInit {
         CardPrintConfig_data_804EED20[9] = lbl_806DBF9C;
         CardPrintConfig_data_804EED20[10] = lbl_806DBF9C;
         CardPrintConfig_data_804EED20[11] = lbl_806DBF9C;
-        lbl_806D1AB0 = lbl_806DA848;
+        g_cardFadeFrames = lbl_806DA848;
     }
 };
 static CardPrintConfigInit printConfigInit;

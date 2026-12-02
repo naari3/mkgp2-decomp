@@ -1,5 +1,4 @@
 #pragma cplusplus on
-#pragma exceptions on
 #include "game/types/DebrisResponder.h"
 #ifdef __MWERKS__
 #include "libc/stddef.h"

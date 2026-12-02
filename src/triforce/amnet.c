@@ -1,6 +1,6 @@
 #include <triforce/amnet_priv.h>
 
-s32 fn_8028C158(u8 ch) {
+s32 Net_SendChannel(u8 ch) {
     OSSemaphore* sem = &amnet_nm3_bss_80699140.sem;
     s32 ret;
 

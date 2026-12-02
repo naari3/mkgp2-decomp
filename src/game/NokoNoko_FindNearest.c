@@ -7,7 +7,6 @@ extern NokoNoko *g_nokonokoHead;
 extern void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
 extern float PSVECSquareMag(const Vec *v);
 
-#pragma exceptions on
 int NokoNoko_FindNearest(const Vec *pos, Vec *out) {
     NokoNoko *best;
     NokoNoko *n;
@@ -42,4 +41,3 @@ int NokoNoko_FindNearest(const Vec *pos, Vec *out) {
     }
     return 0;
 }
-#pragma exceptions reset

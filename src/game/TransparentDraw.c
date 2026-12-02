@@ -196,7 +196,6 @@ int TransparentDraw_InitEntry(TDrawEntry *self, TDrawDesc *desc) {
     return 1;
 }
 
-#pragma exceptions reset
 
 /* DestroyEntry is the CW deleting destructor of the entry (hidden short
  * flag, `delete this` when flag > 0). The handle release mirrors the
@@ -206,7 +205,6 @@ int TransparentDraw_InitEntry(TDrawEntry *self, TDrawDesc *desc) {
  */
 C_REGION_END
 #pragma cplusplus on
-#pragma exceptions on
 
 static inline int TDraw_RefDec(TDrawObj *obj) {
     unsigned char unreferenced;
@@ -242,7 +240,6 @@ TDrawEntryOwner::~TDrawEntryOwner() {
     }
 }
 
-#pragma exceptions reset
 #pragma cplusplus reset
 C_REGION_BEGIN
 
@@ -261,7 +258,6 @@ void TransparentDraw_ResetEntry(TDrawEntry *self) {
     self->variant = 0;
 }
 
-#pragma exceptions on
 int TransparentDraw_SortAndDispatch(void) {
     TDrawObj *chain;
     int i;
@@ -365,7 +361,6 @@ int TransparentDraw_SortAndDispatch(void) {
     HSD_LObjAddCurrent(lbl_806D10F8);
     return 1;
 }
-#pragma exceptions reset
 
 int TransparentDraw_RemoveByOwner(int owner) {
     int i;

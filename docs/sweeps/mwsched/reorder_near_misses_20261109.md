@@ -25,8 +25,8 @@ the scheduler's reason. How to act on a reason (docs/mwcc_internals.md):
 | `fn_801C0568` | game/fn_801BAA88 | 99.86 | 2 | not ready, order, critical |
 | `fn_801D7610` | game/fn_801D7610 | 99.94 | 2 | - |
 | `fn_80243074` | game/fn_80243074 | 99.28 | 2 | order |
-| `fn_8028CB64` | triforce/amnet_nm3 | 96.55 | 2 | - |
-| `fn_802854B0` | triforce/jvsio | 99.88 | 2 | - |
+| `Net_WaitIrq` | triforce/amnet_nm3 | 96.55 | 2 | - |
+| `JvsReq_End` | triforce/jvsio | 99.88 | 2 | - |
 | `CardData_InitDefaults` | game/CardData_InitDefaults | 99.92 | 3 | - |
 | `__ct__9MorphNodeFP8HSD_JObjP8HSD_JObj` | game/objview/fn_8018F8A8 | 99.05 | 3 | rank x2 |
 | `VoiceEvent_PushRace` | game/sprite/VoiceEvent_PushRace | 98.71 | 3 | order, unit was busy |
@@ -43,7 +43,7 @@ the scheduler's reason. How to act on a reason (docs/mwcc_internals.md):
 | `AI_SystemDtor` | game/AI_SystemDtor | 99.53 | 8 | memory x4 |
 | `GabyouItem_Tick_HeldAndHoming_2Eto31` | game/GabyouItemHeld | 99.38 | 8 | - |
 | `fn_802386E0` | game/ItemSelectRefill | 95.05 | 8 | order, RAW x2 |
-| `fn_802867B8` | triforce/random_nm1 | 95.23 | 8 | - |
+| `AmRand_Range` | triforce/random_nm1 | 95.23 | 8 | - |
 | `SetCourseParams` | game/SetCourseParams | 95.44 | 10 | uncovering x9, critical, order |
 | `fn_8028D8CC` | triforce/amnet_setup_nm | 99.25 | 14 | - |
 | `fn_80172948` | game/HomingMarkerUpdate | 95.86 | 30 | - |
@@ -211,8 +211,8 @@ the same code as our real build for this function.
 | `fn_801C0568` | same | post-RA:not-ready:latency, post-RA:order, post-RA:critical |  |
 | `fn_801D7610` | same | - | resched: MATCH if last block B18 re-scheduled post-RA (epilogue) |
 | `fn_80243074` | same | pre-RA:order |  |
-| `fn_8028CB64` | same | post-RA:not-ready:latency |  |
-| `fn_802854B0` | differs | pre-RA:dependence:RAW |  |
+| `Net_WaitIrq` | same | post-RA:not-ready:latency |  |
+| `JvsReq_End` | differs | pre-RA:dependence:RAW |  |
 | `CardData_InitDefaults` | same | - | resched: MATCH if last block B18 re-scheduled post-RA (epilogue) |
 | `__ct__9MorphNodeFP8HSD_JObjP8HSD_JObj` | same | pre-RA:rank x2 |  |
 | `VoiceEvent_PushRace` | same | pre-RA:order, pre-RA:unit-busy |  |
@@ -229,7 +229,7 @@ the same code as our real build for this function.
 | `AI_SystemDtor` | same | pre-RA:dependence:memory x4 |  |
 | `GabyouItem_Tick_HeldAndHoming_2Eto31` | differs | - |  |
 | `fn_802386E0` | same | pre-RA:order, pre-RA:dependence:RAW x2, post-RA:not-ready:latency, post-RA:unit-busy, post-RA:critical |  |
-| `fn_802867B8` | differs | - |  |
+| `AmRand_Range` | differs | - |  |
 | `SetCourseParams` | same | pre-RA:uncovering x9, pre-RA:critical, pre-RA:order |  |
 | `fn_8028D8CC` | same | post-RA:not-ready:latency x2, post-RA:not-ready:preds x5, post-RA:unit-busy, pre-RA:critical x2, pre-RA:rank, post-RA:dependence:WAR |  |
 | `fn_80172948` | same | post-RA:critical, post-RA:not-ready:latency x9, post-RA:not-ready:preds x5, post-RA:dependence:RAW, post-RA:height x4, post-RA:uncovering x3, post-RA:dependence:WAR |  |

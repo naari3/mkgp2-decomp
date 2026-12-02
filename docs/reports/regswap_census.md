@@ -197,7 +197,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | fn_801F140C | 98.16 | 32 | multi | after_call | const | r0->r27 r28->r29 r29->r28 | game/Menu801F0CC0.cpp |
 | clFlowGpPlease_Init | 99.84 | 21 | swap | body | const | r0->r7 r7->r0 | game/GpPleaseInit.cpp |
 | fn_8023A148 | 99.79 | 16 | swap | body | other | r0->r4 r4->r0 | game/fn_8023A148.cpp |
-| fn_8028A3EC | 99.49 | 11 | swap | body | load | r0->r3 r3->r0 | triforce/amcoin_nm2.c |
+| AmCoin_ApplyConfigBytes | 99.49 | 11 | swap | body | load | r0->r3 r3->r0 | triforce/amcoin_nm2.c |
 | fn_801D1684 | 99.16 | 14 | swap | body | load | r0->r4 r4->r0 | game/clFlowCourse.cpp |
 
 ### volatile / reg+other (10)
@@ -245,7 +245,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | function | % | lines | shape | where | value | mapping (target->ours) | TU |
 |---|---|---|---|---|---|---|---|
 | clNormal3D_Exec | 99.13 | 55 remat | cycle | after_call | load | r26->r30 r27->r28 r28->r29 r29->r26 r30->r27 | game/clNormal3D_Exec.cpp |
-| fn_802895E4 | 98.41 | 49 | multi | body | global | r16->r26 r17->r16 r18->r17 r19->r20 r20->r19 r22->r23 r23->r22 r24->r25 r25->r24 | triforce/amcoin_nm1.c |
+| AmCoin_UpdateChute | 98.41 | 49 | multi | body | global | r16->r26 r17->r16 r18->r17 r19->r20 r20->r19 r22->r23 r23->r22 r24->r25 r25->r24 | triforce/amcoin_nm1.c |
 | fn_801F1244 | 97.54 | 15 | swap | after_call | const | r28->r30 r30->r28 | game/Menu801F0CC0.cpp |
 | acInetAddr | 97.26 | 8 | swap | body | load | r26->r27 r27->r26 | triforce/acsocket_nm3.c |
 
@@ -280,7 +280,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | function | % | lines | shape | where | value | mapping (target->ours) | TU |
 |---|---|---|---|---|---|---|---|
 | Update__11clEzNamCam2Fv | 99.64 | 23 | multi | after_call | call_result | f0->f1 f1->f0 r27->r28 r28->r30 | game/NamCamFlow.cpp |
-| __ct__8clModelMFP10clNormal3DP8ModelDef | 99.28 | 16 | multi | body | load | f1->f0 r4->r3 | game/mapobject/fn_8017BCF8.cpp |
+| __ct__8clModelMFP10clNormal3DP8ModelDef | 99.28 | 16 | multi | body | load | f1->f0 r4->r3 | game/mapobject/clModelM_Ctor.cpp |
 
 ### volatile / reg+sched (1)
 

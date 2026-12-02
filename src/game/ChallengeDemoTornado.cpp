@@ -2,7 +2,6 @@
  * 0x80127584..0x80127ECC: challenge demo where the kart spins up its
  * tornado at frame 150 and releases it at frame 190.
  */
-#pragma cplusplus on
 #include "game/DemoKartScene.h"
 #include "game/types/KartDriver.h"
 #include "game/types/clCGameDemo.h"
@@ -113,8 +112,8 @@ clCGameDemoPC::~clCGameDemoPC() {
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
     SceneDrawList_Reset();
-    delete lbl_806D10AC;
-    lbl_806D10AC = 0;
+    delete g_drawManager;
+    g_drawManager = 0;
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
 }

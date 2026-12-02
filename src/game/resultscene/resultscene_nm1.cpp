@@ -11,7 +11,7 @@ ResultBuf2::~ResultBuf2() {}
 ResultBuf1::~ResultBuf1() {}
 #pragma auto_inline reset
 
-CoinPopupDetail::~CoinPopupDetail() {
+ChoicePanel::~ChoicePanel() {
     void **it;
     for (it = sprites.data; it != sprites.data + sprites.b; ++it) Sprite_Destroy(*it, 1);
     for (it = bufs.data; it != bufs.data + bufs.b; ++it) {
@@ -19,7 +19,7 @@ CoinPopupDetail::~CoinPopupDetail() {
     }
 }
 
-CoinPopupDetail::CoinPopupDetail(int initialMode, int enabled, int index)
+ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
     : active(enabled), sprites(2), state(0), pad14(2), mode(initialMode),
       ax(lbl_806D8818), ay(lbl_806D8850), bx(lbl_806D881C), by(lbl_806D8850),
       idxA(index), idxB(index), credits(-1), creditOn(0), on(0), extra(0),
@@ -32,7 +32,7 @@ CoinPopupDetail::CoinPopupDetail(int initialMode, int enabled, int index)
         creditOn = 1;
         nextIdx = idxA;
         int idx = 3;
-        if (!lbl_80598A60[0x27]) idx = 2;
+        if (!g_backupData[0x27]) idx = 2;
         idxA = idx;
         switch (nextIdx) {
         case 4: creditMgr = 2; break;
@@ -101,12 +101,12 @@ extern "C" {
 void ChoicePanel_Close(Obj80161888 *o) {
     o->active = 1;
     ChoicePanel_Choose(o, o->next, 1);
-    ChoicePanel_StartConfirm((CoinPopupDetail *)o);
+    ChoicePanel_StartConfirm((ChoicePanel *)o);
 }
 }
 
 extern "C" {
-void ChoicePanel_StartConfirm(CoinPopupDetail *o) {
+void ChoicePanel_StartConfirm(ChoicePanel *o) {
     int anim;
     if (o->mode == 0) {
         anim = resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxA)->a].animC;
@@ -126,7 +126,7 @@ void ChoicePanel_StartConfirm(CoinPopupDetail *o) {
 }
 
 extern "C" {
-void ChoicePanel_TickConfirm(CoinPopupDetail *o) {
+void ChoicePanel_TickConfirm(ChoicePanel *o) {
     if (o->active) {
         UiSE_Decide2();
         if (o->mode == 0) {
@@ -146,7 +146,7 @@ void ChoicePanel_TickConfirm(CoinPopupDetail *o) {
 }
 
 extern "C" {
-void ChoicePanel_TickHide(CoinPopupDetail *o) {
+void ChoicePanel_TickHide(ChoicePanel *o) {
     int cnt = 0;
     void **it;
     for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) {
@@ -169,7 +169,7 @@ void ChoicePanel_TickHide(CoinPopupDetail *o) {
 }
 
 extern "C" {
-void ChoicePanel_RefreshLayout(CoinPopupDetail *o) {
+void ChoicePanel_RefreshLayout(ChoicePanel *o) {
     PopupSprite_SetPos(POPUP_SPR(o, 0), o->ax, o->ay);
     PopupSprite_SetPos(POPUP_SPR(o, 1), o->bx, o->by);
     Sprite_SetAnimParam(*PtrVec_At(&o->sprites, 0), 0x23e7, 0x1ecd);
@@ -185,7 +185,7 @@ void ChoicePanel_RefreshLayout(CoinPopupDetail *o) {
     Sprite_SetAnimParam(*PtrVec_At(&o->sprites, 1), 0x1565, 0x1566);
     Sprite_SetAnimParam(*PtrVec_At(&o->sprites, 1), 0x1cf5, 0x1cf6);
     Sprite_SetAnimParam(*PtrVec_At(&o->sprites, 1), 0x1563, 0x1564);
-    if ((signed char)lbl_80598A60[0x20] == 2) {
+    if ((signed char)g_backupData[0x20] == 2) {
         Sprite_SetAnimParam(*PtrVec_At(&o->sprites, 0), 0x1cfb, 0x1d01);
     }
     if (o->mode == 0) {
@@ -208,7 +208,7 @@ void ChoicePanel_RefreshLayout(CoinPopupDetail *o) {
 }
 
 extern "C" {
-void ChoicePanel_UpdateCredits(CoinPopupDetail *o) {
+void ChoicePanel_UpdateCredits(ChoicePanel *o) {
     if (o->state < 2 && o->creditOn == 1) {
         bool unavailable;
         int credits = CreditMgr_GetCreditCount(o->creditMgr);
@@ -263,7 +263,7 @@ void ChoicePanel_UpdateCredits(CoinPopupDetail *o) {
 }
 
 extern "C" {
-void ChoicePanel_PlaceTexts(CoinPopupDetail *o) {
+void ChoicePanel_PlaceTexts(ChoicePanel *o) {
     float offset = lbl_806D87C8;
     float scale = lbl_806D87DC;
     float pos[12];
@@ -312,7 +312,7 @@ void ChoicePanel_PlaceTexts(CoinPopupDetail *o) {
 
 extern "C" {
 void ChoicePanel_Update(void *self, int step, bool confirm) {
-    CoinPopupDetail *o = (CoinPopupDetail *)self;
+    ChoicePanel *o = (ChoicePanel *)self;
     if (o->state == 0) {
         if (o->x44 <= 10) {
             o->x40 = (int)(lbl_806D8834 * ((float)o->x44 / lbl_806D880C));
@@ -389,7 +389,7 @@ void ChoicePanel_Update(void *self, int step, bool confirm) {
 }
 
 extern "C" {
-void ChoicePanel_Draw(CoinPopupDetail *o) {
+void ChoicePanel_Draw(ChoicePanel *o) {
     void **it;
     void *mgr;
     if (o->on) {
@@ -655,14 +655,14 @@ void clCSPartsGetTitle::Update() {
             s->timer = lbl_806D87C8;
             SpriteAnimParamBlock_Reload(s->anims[2], 0x1dd);
             SpriteAnimParamBlock_SetAnimParamCached(s->anims[2], 0x1ad4, 0x1ada);
-            s->detail = new CoinPopupDetail(0, 1, 0);
+            s->detail = new ChoicePanel(0, 1, 0);
             RSDetail_SetPos(s->detail, lbl_806D8818, lbl_806D87D4, lbl_806D881C, lbl_806D87D4);
             s->scale = lbl_806D880C;
         }
         break;
     case 6:
         if (!s->detail) {
-            s->detail = new CoinPopupDetail(0, 1, 0);
+            s->detail = new ChoicePanel(0, 1, 0);
             RSDetail_SetPos(s->detail, lbl_806D8818, lbl_806D87D4, lbl_806D881C, lbl_806D87D4);
         }
         s->scale -= lbl_806D8824;

@@ -43,4 +43,3 @@ void ItemDisplay_Destroy(void) {
         g_pItemDisplay = 0;
     }
 }
-#pragma exceptions reset

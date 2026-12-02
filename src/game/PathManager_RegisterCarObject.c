@@ -82,4 +82,3 @@ int PathManager_RegisterCarObject(PathMgr *self, float *px, float *py, float *pz
     return slot;
 }
 
-#pragma exceptions reset

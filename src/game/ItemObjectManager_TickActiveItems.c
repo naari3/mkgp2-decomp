@@ -92,4 +92,3 @@ void ItemObjectManager_TickActiveItems(ItemObjectManager *m)
     m->frame++;
     ItemHitRegistry_PruneStale();
 }
-#pragma use_lmw_stmw reset

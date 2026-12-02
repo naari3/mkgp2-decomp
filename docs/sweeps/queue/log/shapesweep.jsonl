@@ -46,7 +46,7 @@
 {"t": "2026-11-09T05:51:31.083543Z", "who": "shapesweep", "op": "add", "id": "Nb15e40", "text": "TitleCheck_NewClearedRecord_Race | game/RankLog | 99.88 | autopipe"}
 {"t": "2026-11-09T05:51:31.084118Z", "who": "shapesweep", "op": "take", "id": "Nb15e40"}
 {"t": "2026-11-09T05:52:38.511718Z", "who": "shapesweep", "op": "park", "id": "Nb15e40", "note": "shapesweep: 28 -> 28 lines ()"}
-{"t": "2026-11-09T05:52:38.656172Z", "who": "shapesweep", "op": "add", "id": "Nf368b0", "text": "fn_802854B0 | triforce/jvsio | 99.88 | autopipe"}
+{"t": "2026-11-09T05:52:38.656172Z", "who": "shapesweep", "op": "add", "id": "Nf368b0", "text": "JvsReq_End | triforce/jvsio | 99.88 | autopipe"}
 {"t": "2026-11-09T05:52:38.656866Z", "who": "shapesweep", "op": "take", "id": "Nf368b0"}
 {"t": "2026-11-09T05:53:16.508586Z", "who": "shapesweep", "op": "park", "id": "Nf368b0", "note": "shapesweep: 4 -> 4 lines ()"}
 {"t": "2026-11-09T05:53:16.669824Z", "who": "shapesweep", "op": "add", "id": "N56e126", "text": "Update__16clRsContinueTaskFv | game/ContinueSceneTick | 99.87 | autopipe"}
@@ -114,7 +114,7 @@
 {"t": "2026-11-09T06:12:19.969032Z", "who": "shapesweep", "op": "add", "id": "N7b7bcd", "text": "Update__11clEzNamCam2Fv | game/NamCamFlow | 99.69 | autopipe"}
 {"t": "2026-11-09T06:12:19.969786Z", "who": "shapesweep", "op": "take", "id": "N7b7bcd"}
 {"t": "2026-11-09T06:13:46.295535Z", "who": "shapesweep", "op": "park", "id": "N7b7bcd", "note": "shapesweep: 42 -> 42 lines ()"}
-{"t": "2026-11-09T06:13:46.524778Z", "who": "shapesweep", "op": "add", "id": "N4c0cd1", "text": "fn_802895E4 | triforce/amcoin_nm1 | 99.65 | autopipe"}
+{"t": "2026-11-09T06:13:46.524778Z", "who": "shapesweep", "op": "add", "id": "N4c0cd1", "text": "AmCoin_UpdateChute | triforce/amcoin_nm1 | 99.65 | autopipe"}
 {"t": "2026-11-09T06:13:46.526133Z", "who": "shapesweep", "op": "take", "id": "N4c0cd1"}
 {"t": "2026-11-09T06:15:00.373946Z", "who": "shapesweep", "op": "park", "id": "N4c0cd1", "note": "shapesweep: 42 -> 42 lines ()"}
 {"t": "2026-11-09T06:15:00.526585Z", "who": "shapesweep", "op": "add", "id": "N968a3e", "text": "FlashFadeOverlay_Draw | game/FlashFadeOverlay_Draw | 99.65 | autopipe"}

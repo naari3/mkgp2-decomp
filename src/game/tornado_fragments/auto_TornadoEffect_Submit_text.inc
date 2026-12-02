@@ -6,7 +6,7 @@ extern void clDrawMan_AddSorted(void *mgr, void (*fn)(), void *obj,
                                 float x, float y, float z, float bias);
 extern void TornadoEffect_RenderCallback();
 
-extern void *lbl_806D10AC;
+extern void *g_drawManager;
 extern const float lbl_806D28E4;
 
 #pragma exceptions on
@@ -17,7 +17,7 @@ void TornadoEffect_SubmitRender(TornadoEffect *self) {
     if (FinalLapCoinJump_CheckActiveForObject(TE_PTR(self, 0xC)) == 0 &&
         self->renderFrames > 0) {
         Object_GetJObjPositionVec(TE_PTR(self, 0xA8), &pos);
-        clDrawMan_AddSorted(lbl_806D10AC == 0 ? 0 : lbl_806D10AC,
+        clDrawMan_AddSorted(g_drawManager == 0 ? 0 : g_drawManager,
                             TornadoEffect_RenderCallback, TE_PTR(self, 0xA8),
                             pos.x, pos.y, pos.z, lbl_806D28E4);
     }

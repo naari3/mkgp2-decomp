@@ -24,7 +24,6 @@ s32 fn_8029121C(u8 ch) {
         fl = BSWAP16(req->flags) | 0x8000;
         rsp->flags = BSWAP16(fl);
     }
-    fn_8028D3E4(ch);
+    NetChan_Reply(ch);
     return 1;
 }
-#pragma opt_common_subs reset

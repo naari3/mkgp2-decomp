@@ -41,7 +41,7 @@ extern void clDrawMan_AddSorted_DepthRange(void *mgr, void (*fn)(TripleBladeRing
 
 /* data */
 extern unsigned char lbl_805DF3D0[0x98]; /* camera block; +0x80 = camera position Vec3 */
-extern void *lbl_806D10AC;               /* draw manager instance */
+extern void *g_drawManager;               /* draw manager instance */
 
 /* sdata2 literal pool constants */
 extern const float lbl_806D5028;
@@ -107,7 +107,7 @@ void TripleBladeRing_DrawCb(TripleBladeRing *self)
     mag = Vec3_Magnitude_Wrapper(&tmp);
     Vec3_Scale(lbl_806D5028 / mag, &tmp, &tmp);
     Vec3_Add_DestFirst(&pos, &self->pos, &tmp);
-    if ((mgr = lbl_806D10AC) == 0) {
+    if ((mgr = g_drawManager) == 0) {
         mgr = 0;
     }
     clDrawMan_AddSorted_DepthRange(mgr, TripleBladeRing_Draw, self, pos.x, pos.y, pos.z, lbl_806D5034);

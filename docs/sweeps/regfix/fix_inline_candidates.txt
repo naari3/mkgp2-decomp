@@ -44,7 +44,7 @@ game/ItemSelectChildSpriteDraw fn_8023DCEC
 game/fn_80243074 fn_80243074 
 game/fn_80243464 fn_80243464 
 triforce/jvsio JvsTx_OnTransferDone 
-triforce/amcoin_nm2 fn_8028A3EC 
+triforce/amcoin_nm2 AmCoin_ApplyConfigBytes 
 triforce/amnet_nm3 fn_8028C1B8 
 triforce/amnet_nm3 fn_8028C644 
 triforce/amsrv_nm1 fn_80291134 

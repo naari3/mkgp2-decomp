@@ -137,4 +137,3 @@ int JointByName_GetWorldPosition(float *out, JointByNameView *holder, char *name
     out[2] = mtx[2][3];
     return 1;
 }
-#pragma exceptions reset

@@ -149,4 +149,3 @@ extern "C" int clNormal3D_SetScale(Normal3D *self, float frame,
     }
     return 1;
 }
-#pragma cplusplus off

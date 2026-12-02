@@ -4,7 +4,6 @@
  * lean / reaction animations, toggles the parts per mode, bobs two joints
  * and drives the attachment bound to a driver joint.
  */
-#pragma cplusplus on
 
 #include "game/types/HSD_JObj.h"
 

@@ -80,4 +80,3 @@ void BombItem_DropAndSpawnExplosionTick(BombItem *self)
         self->timers[3]--;
     }
 }
-#pragma exceptions reset

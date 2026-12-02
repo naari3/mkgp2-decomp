@@ -33,7 +33,6 @@ extern char lbl_8032D03C[];
 extern char data_8041A4F8_data_806CF324[];
 extern char lbl_806D5868[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 int DbgMenu_data_8041C7E0[16] = {

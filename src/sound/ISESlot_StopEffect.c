@@ -14,4 +14,3 @@ int ISESlot_StopEffect(ISESlot *self, int idx, unsigned char value) {
     }
     return 1;
 }
-#pragma exceptions reset

@@ -21,12 +21,12 @@
 #pragma force_active on
 static unsigned int NamCamFlow_droppedWeakTables[9] = {0};
 #pragma force_active reset
-short NamCamFlow_data_804E52C0[16] = {0};
-short NamCamFlow_data_804E52E0[8] = {0};
+short g_namCamTexCoords[16] = {0};
+short g_namCamQuadPos[8] = {0};
 #pragma explicit_zero_data reset
-short NamCamFlow_data_806D0010 = 305;
-short NamCamFlow_data_806D0012 = 140;
-float NamCamFlow_data_806D0014 = 1.0f;
+short g_namCamPhotoPosX = 305;
+short g_namCamPhotoPosY = 140;
+float g_namCamFrameScale = 1.0f;
 
 struct NamCamTexture {
     char data[0x4C];
@@ -67,8 +67,8 @@ static inline void NamCamCopyCapture(NamCamFlow *self) {
     if (self->camera == 1) {
         GX_BeginDraw();
         GXTexModeSync();
-        int width = lbl_80598A60.namCamOffsetX;
-        int height = lbl_80598A60.namCamOffsetY;
+        int width = g_backupData.namCamOffsetX;
+        int height = g_backupData.namCamOffsetY;
         void *context = GetDisplayContext(GetDisplayBufferIndex());
         DrawNamCamImage(context,
             self->capture->buffers.p->pixels, 320, 240, 6,
@@ -83,8 +83,8 @@ static inline void NamCamCopyCapture(NamCamFlow *self) {
 
 extern "C" void NamCamImage_Draw(NamCamImage *self) {
     if (!self->ready) return;
-    float width = lbl_80598A60.namCamOffsetX;
-    float height = lbl_80598A60.namCamOffsetY;
+    float width = g_backupData.namCamOffsetX;
+    float height = g_backupData.namCamOffsetY;
     int left = (int)(16.0f - width);
     int right = (int)(16.0f + width);
     int top = (int)(12.0f - height);
@@ -100,14 +100,14 @@ extern "C" void NamCamImage_Draw(NamCamImage *self) {
     int u1 = (int)(0.8f * (lbl_806DA588 - (float)right));
     int v0 = (int)(1.0666667f * (float)top);
     int v1 = (int)(1.0666667f * (lbl_806DA58C - (float)bottom));
-    NamCamFlow_data_804E52E0[0] = x0; NamCamFlow_data_804E52E0[1] = y0;
-    NamCamFlow_data_804E52E0[2] = x1; NamCamFlow_data_804E52E0[3] = y0;
-    NamCamFlow_data_804E52E0[4] = x1; NamCamFlow_data_804E52E0[5] = y1;
-    NamCamFlow_data_804E52E0[6] = x0; NamCamFlow_data_804E52E0[7] = y1;
-    NamCamFlow_data_804E52C0[0] = u0; NamCamFlow_data_804E52C0[1] = v0;
-    NamCamFlow_data_804E52C0[2] = u1; NamCamFlow_data_804E52C0[3] = v0;
-    NamCamFlow_data_804E52C0[4] = u1; NamCamFlow_data_804E52C0[5] = v1;
-    NamCamFlow_data_804E52C0[6] = u0; NamCamFlow_data_804E52C0[7] = v1;
+    g_namCamQuadPos[0] = x0; g_namCamQuadPos[1] = y0;
+    g_namCamQuadPos[2] = x1; g_namCamQuadPos[3] = y0;
+    g_namCamQuadPos[4] = x1; g_namCamQuadPos[5] = y1;
+    g_namCamQuadPos[6] = x0; g_namCamQuadPos[7] = y1;
+    g_namCamTexCoords[0] = u0; g_namCamTexCoords[1] = v0;
+    g_namCamTexCoords[2] = u1; g_namCamTexCoords[3] = v0;
+    g_namCamTexCoords[4] = u1; g_namCamTexCoords[5] = v1;
+    g_namCamTexCoords[6] = u0; g_namCamTexCoords[7] = v1;
     NamCamTexture_ctor(self->display.p);
     OverlayView_Setup(0);
     GXSetZCompLoc(0);
@@ -124,13 +124,13 @@ extern "C" void NamCamImage_Draw(NamCamImage *self) {
     GXSetVtxAttrFmt(0, 13, 1, 2, 8);
     GXSetVtxDesc(9, 1);
     GXSetVtxDesc(13, 2);
-    GXSetArray(13, NamCamFlow_data_804E52C0, 4);
+    GXSetArray(13, g_namCamTexCoords, 4);
     GXBegin(128, 0, 4);
     short halfWidth;
-    halfWidth = (short)(lbl_806DA594 * NamCamFlow_data_806D0014);
-    halfHeight = (short)(lbl_806DA5F8 * NamCamFlow_data_806D0014);
-    short x = NamCamFlow_data_806D0010;
-    y = NamCamFlow_data_806D0012;
+    halfWidth = (short)(lbl_806DA594 * g_namCamFrameScale);
+    halfHeight = (short)(lbl_806DA5F8 * g_namCamFrameScale);
+    short x = g_namCamPhotoPosX;
+    y = g_namCamPhotoPosY;
     xLeft = x - halfWidth;
     NamCamPosition(xLeft, y - halfHeight); NamCamTexCoord(0);
     NamCamPosition(halfWidth + x, y - halfHeight); NamCamTexCoord(1);
@@ -347,10 +347,10 @@ void clEzNamCamDebug::Draw() {
     static const float kPos[4][2] = {
         {160.0f, 400.0f}, {170.0f, 420.0f}, {200.0f, 400.0f}, {207.5f, 420.0f},
     };
-    OverlayText((int)kPos[0][0], (int)kPos[0][1], 0, "PHOTO SCALE = %7.3f\201\223", NamCamFlow_data_806D0014);
-    OverlayText((int)kPos[1][0], (int)kPos[1][1], 0, "PHOTO POS X = %d", NamCamFlow_data_806D0010);
-    OverlayText((int)kPos[2][0], (int)kPos[2][1], 0, "PHOTO POS Y = %d", NamCamFlow_data_806D0012);
-    OverlayText((int)kPos[3][0], (int)kPos[3][1], 0, "FRAME SCALE = %7.3f\201\223", NamCamFlow_data_806D0014);
+    OverlayText((int)kPos[0][0], (int)kPos[0][1], 0, "PHOTO SCALE = %7.3f\201\223", g_namCamFrameScale);
+    OverlayText((int)kPos[1][0], (int)kPos[1][1], 0, "PHOTO POS X = %d", g_namCamPhotoPosX);
+    OverlayText((int)kPos[2][0], (int)kPos[2][1], 0, "PHOTO POS Y = %d", g_namCamPhotoPosY);
+    OverlayText((int)kPos[3][0], (int)kPos[3][1], 0, "FRAME SCALE = %7.3f\201\223", g_namCamFrameScale);
 }
 
 void clEzNamCamDebug::Update() {}
@@ -446,9 +446,9 @@ void clEzNamCam2::Update() {
     NamCam_DrawPrompt(self);
     if (self->state >= 0 && self->state <= 2) {
         capture = self->capture;
-        if (!NamCamFlow_bss_806D1964) { NamCamFlow_bss_806D1960 = 0; NamCamFlow_bss_806D1964 = 1; }
-        if (NamCamFlow_bss_806D1960 > 0) --NamCamFlow_bss_806D1960;
-        if (NamCamFlow_bss_806D1960 <= 0) {
+        if (!g_namCamLoadDelayInit) { g_namCamLoadDelay = 0; g_namCamLoadDelayInit = 1; }
+        if (g_namCamLoadDelay > 0) --g_namCamLoadDelay;
+        if (g_namCamLoadDelay <= 0) {
             void *handle;
             unsigned char descriptor[12];
             if (NamCam_GetImageHandle(&handle, 0) == 1) {
@@ -470,7 +470,7 @@ void clEzNamCam2::Update() {
                 }
                 capture->ready = 1;
             }
-            NamCamFlow_bss_806D1960 = 0;
+            g_namCamLoadDelay = 0;
         }
     }
     self->list->Update();

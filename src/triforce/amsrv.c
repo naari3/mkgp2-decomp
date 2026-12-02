@@ -60,6 +60,6 @@ s32 fn_80291098(u8 ch) {
     base[9] = BSWAP32(req->result);
     base[10] = BSWAP32(req->arg[0]);
     REPLY(rsp, req);
-    fn_8028D3E4(ch);
+    NetChan_Reply(ch);
     return 1;
 }

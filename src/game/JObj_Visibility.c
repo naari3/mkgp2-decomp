@@ -27,4 +27,3 @@ void JObj_Hide(void *unused, void *jobj, unsigned int flags) {
         HSD_JObjSetFlagsAll(jobj, flags);
     }
 }
-#pragma exceptions reset

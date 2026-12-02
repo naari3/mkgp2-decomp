@@ -5,7 +5,7 @@ struct ContinueSettings { char pad[12]; float value; };
 extern "C" {
 extern ContinueSettings *g_flashFx;
 extern const float lbl_806DBFC8, lbl_806DBFCC, lbl_806DBFD0, lbl_806DBFD4, lbl_806DBFD8, lbl_806DBFDC;
-extern unsigned char lbl_806D17F0, lbl_806D17F1, lbl_806D17F2;
+extern unsigned char g_continueChosen, lbl_806D17F1, lbl_806D17F2;
 extern PlayerData g_playerData;
 void PreloadResource(int);
 void card_force_backup_now();
@@ -48,7 +48,7 @@ inline clRsContinueBT::clRsContinueBT() {
 inline clRsContinueTA::clRsContinueTA() { fader.p->Set(255, 0, 15); route = 5; Start(route); }
 inline clRsContinueGP::clRsContinueGP() {
     PlayerData_RefreshAllCupsComplete(&g_playerData);
-    if (lbl_806D17F2 && lbl_806D17F0)
+    if (lbl_806D17F2 && g_continueChosen)
         route = 4;
     else
         route = 5;
@@ -125,7 +125,7 @@ void clRsContinueGP::Finish(int route) {
             this->route = 10;
             break;
         case 5:
-            if (lbl_806D17F0) {
+            if (g_continueChosen) {
                 fader.p->Set(0, 255, 15);
                 this->route = 10;
             } else {
@@ -169,7 +169,7 @@ void clRsContinueTA::Finish(int route) {
     if (child) {
         switch (route) {
         case 5:
-            if (lbl_806D17F0) {
+            if (g_continueChosen) {
                 fader.p->Set(0, 255, 15);
                 this->route = 10;
             } else if (ServiceEnable_Get() && !ServiceValue_Get()) {
@@ -224,7 +224,7 @@ void clRsContinueBT::Finish(int route) {
             } else this->route = 6;
             break;
         case 5:
-            if (lbl_806D17F0) {
+            if (g_continueChosen) {
                 if (lbl_806D17F1) {
                     fader.p->Set(0, 255, 15);
                     this->route = 10;

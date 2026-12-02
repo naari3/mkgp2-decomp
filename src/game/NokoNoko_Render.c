@@ -19,7 +19,6 @@ extern void Object_SetJObjPositionVec(void *obj, Vec *pos);
 extern void Object_SetJObjRotationY(void *obj, float v);
 extern void Object_RenderJObjTree(void *obj, int flags);
 
-#pragma exceptions on
 void NokoNoko_Render(void) {
     NokoNoko *n;
 
@@ -48,4 +47,3 @@ void NokoNoko_Render(void) {
         Object_RenderJObjTree(lbl_80677EC8[n->model], 7);
     }
 }
-#pragma exceptions reset

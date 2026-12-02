@@ -57,7 +57,6 @@ static inline void NokoNoko_TurnBack(NokoNoko *n) {
     n->radius = lbl_806D9334;
 }
 
-#pragma exceptions on
 void NokoNoko_Update(NokoNoko *self) {
     Quad from;
     Quad to;
@@ -202,4 +201,3 @@ void NokoNoko_Update(NokoNoko *self) {
         }
     }
 }
-#pragma exceptions reset

@@ -279,7 +279,6 @@ void clDNFlash::Spawn() {
 
 #pragma push
 
-#pragma dont_inline on
 unsigned char clDNFlash::Check() {
     if (burst > 0) {
         return 0;
@@ -324,7 +323,6 @@ unsigned char clDNFlash::Check() {
     inside = 1;
     return prev != 1;
 }
-#pragma pop
 
 
 void clDNFlash::Draw() {

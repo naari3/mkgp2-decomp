@@ -102,7 +102,6 @@ void CSAnim_DrawTrack(CSAnim *n, void *arg, int id) {
 
 C_REGION_END
 #pragma cplusplus on
-#pragma exceptions on
 /* clCSAnim::update. C++ with exceptions on: the function has an extab entry. */
 static inline unsigned int CSAnim_Pack2(float r, float g, float b, float a) {
     return ((unsigned char)(int)(255.0f * r) << 24) | ((unsigned char)(int)(255.0f * g) << 16) |
@@ -242,7 +241,6 @@ extern "C" void clCSAnim_update(CSAnim *n, float x, float y, float alpha) {
         n->color[3] = c;
     }
 }
-#pragma exceptions reset
 #pragma cplusplus off
 C_REGION_BEGIN
 
@@ -277,7 +275,6 @@ void CSAnim_Append(CSAnim *n, CSAnim *add) {
 
 C_REGION_END
 #pragma cplusplus on
-#pragma exceptions on
 void operator delete(void *p);
 
 CSAnim::~CSAnim() {
@@ -285,7 +282,6 @@ CSAnim::~CSAnim() {
         delete next;
     }
 }
-#pragma exceptions reset
 #pragma cplusplus off
 C_REGION_BEGIN
 

@@ -7,7 +7,6 @@
 #include "game/autodata.h"
 #include "game/types/Vec3.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 /* decl: GabyouReturnTable */

@@ -60,7 +60,7 @@ extern void VfxSlot_BindResource(void *slot, int id);
 extern void DrawEffect_NoopUpdate(void);
 
 extern void *g_courseScene3D;
-extern void *lbl_806D10AC;
+extern void *g_drawManager;
 extern TwinYaws lbl_806D5018; /* 8-byte local initializer {yaw0, yaw1} */
 extern const float lbl_806D5020;
 extern const float lbl_806D5024;
@@ -139,7 +139,7 @@ void TwinSpriteOverlay_Render(void *arg) {
 void TwinSpriteOverlay_AddDraw(VfxSlot *self) {
     Vec3 p = TwinSpriteOverlay_AddDraw_rodata_8032948C;
     p = Mtx44_TransformVec3(lbl_805DF3D0, p);
-    clDrawMan_AddSorted_NoDepthBias(lbl_806D10AC == 0 ? 0 : lbl_806D10AC,
+    clDrawMan_AddSorted_NoDepthBias(g_drawManager == 0 ? 0 : g_drawManager,
                                     TwinSpriteOverlay_Render, self, p.x, p.y, p.z,
                                     lbl_806D5034);
 }
@@ -217,4 +217,3 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
     }
 }
 
-#pragma exceptions reset

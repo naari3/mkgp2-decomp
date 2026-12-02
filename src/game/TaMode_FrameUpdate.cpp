@@ -306,9 +306,9 @@ extern HsdRefObj *TaMode_FrameUpdate_bss_806D13C8;
 static HsdRefObj * &TaMode_FrameUpdate_bss_806D13C8 = *(HsdRefObj * *)&::TaMode_FrameUpdate_bss_806D13C8;
 #endif
 #ifdef __MWERKS__
-extern Deletable *lbl_806D10D0;
-#else /* this namespace sees lbl_806D10D0 with another type: a view of the same object */
-static Deletable * &lbl_806D10D0 = *(Deletable * *)&tafu::lbl_806D10D0;
+extern Deletable *g_itemBoxManager;
+#else /* this namespace sees g_itemBoxManager with another type: a view of the same object */
+static Deletable * &g_itemBoxManager = *(Deletable * *)&tafu::g_itemBoxManager;
 #endif
 #ifdef __MWERKS__
 extern Deletable *lbl_806D109C;
@@ -609,8 +609,8 @@ TaMode::~TaMode()
     self->environment = 0;
     tadtor::g_taSound = 0;
     tadtor::SetPlayerCarObject(0);
-    delete lbl_806D10D0;
-    lbl_806D10D0 = 0;
+    delete g_itemBoxManager;
+    g_itemBoxManager = 0;
     CoinSystem_Shutdown();
     tadtor::g_raceCamera = 0;
     CourseBgm_Free();
@@ -866,7 +866,7 @@ int TaMode::FrameUpdate()
     HUD_FrameUpdate(self->hud);
     clItemBoxManager_Update(ItemBoxMgr());
     if (tafu::g_weatherSystem) fn_8016B32C(tafu::g_weatherSystem);
-    if (!lbl_806D0051 && pad->Pressed(0x400) == 1) return 2;
+    if (!g_ezTopUseMenuSystem && pad->Pressed(0x400) == 1) return 2;
     return -2;
 }
 

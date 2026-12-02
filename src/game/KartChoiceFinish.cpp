@@ -18,7 +18,7 @@ extern const float lbl_806DB9A8, lbl_806DB9AC, lbl_806DB9B0, lbl_806DB9B4;
 extern const float lbl_806DB9C0, lbl_806DB9C4, lbl_806DB9C8, lbl_806DB9CC, lbl_806DB9D0, lbl_806DB9D4;
 extern int g_gameMode, lbl_806D09C8, lbl_806D1ACC;
 extern unsigned char lbl_806D12E2;
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 void *GetInputManager();
 FinishInput *InputMgr_GetPlayer(void *, int);
 void SpriteHandle_DrawAllLayersThunk2();
@@ -88,8 +88,8 @@ clGameOver::~clGameOver() {
     SetKartVariant(0);
     g_gameMode = 0;
     CardSession_Reset();
-    if (SINGLETON_INSTANCE(lbl_806D10A0))
-        RankLog_Reset(SINGLETON_INSTANCE(lbl_806D10A0));
+    if (SINGLETON_INSTANCE(g_rankLog))
+        RankLog_Reset(SINGLETON_INSTANCE(g_rankLog));
     lbl_806D09C8 = -1;
     lbl_806D1ACC = 0;
     SpriteHandle_Destroy(handle);

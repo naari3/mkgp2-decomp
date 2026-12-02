@@ -208,7 +208,7 @@ struct VSRaceRow { signed char laps; unsigned char pad[3]; float remaining, bonu
 extern "C" {
 
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern VSPeer PCBCheckRecv_bss_805A6154[];
 extern VSCar* g_carObjects[];
 extern VSItems* g_itemSelects[];
@@ -216,17 +216,17 @@ extern int RaceScene_PlayerSlots_bss_805D2B00[];
 extern unsigned char VS_MODE[];
 extern const float lbl_806D47A4, lbl_806D47A8, lbl_806D47AC, lbl_806D47C0, lbl_806D47D0;
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_ccClass;
-extern int lbl_806CF110, lbl_806CF140, VSMode_Init_data_806CF144, lbl_806D129C, VSMode_FrameUpdate_bss_806D12F0;
+extern int g_itemChoiceMode, lbl_806CF140, VSMode_Init_data_806CF144, lbl_806D129C, VSMode_FrameUpdate_bss_806D12F0;
 extern int VSMode_FrameUpdate_bss_806D12EC, VSMode_FrameUpdate_bss_806D12FC, lbl_806D1050, g_kartStartSlot;
 extern int g_sceneTransitionTimer, g_finalRacePosition, g_currentLap, g_raceResultCode;
 extern int VSMode_Init_bss_806D1304, VSMode_Init_bss_806D1308, VSMode_FrameUpdate_bss_806D1300, g_totalLaps;
 extern int g_raceFrameCounterLo2digits, g_roundIndex, g_gameMode, g_humanPlayerCount;
 extern unsigned char g_isCommHost, g_namCamFlag, g_lakituStartAnimDone, g_raceEnded;
 extern unsigned char g_finalLapBannerShown, g_lapChangePending, VSMode_FrameUpdate_data_806CF148, lbl_806D12E8;
-extern unsigned char VSMode_FrameUpdate_bss_806D1318, VSMode_FrameUpdate_bss_806D1319, VSMode_FrameUpdate_bss_806D131C[4], lbl_806D1264[3];
+extern unsigned char VSMode_FrameUpdate_bss_806D1318, VSMode_FrameUpdate_bss_806D1319, VSMode_FrameUpdate_bss_806D131C[4], g_roundItemChoices[3];
 extern float g_bestLapTime, g_currentLapTime, g_totalRaceTime, g_raceTimeRemaining, g_lapBonusTimeDelta;
 extern int* HSD_RandSeedPtr;
-extern void* lbl_806D10A0;
+extern void* g_rankLog;
 extern void* VSMode_FrameUpdate_bss_806D12F8;
 extern KartDriver* g_playerRenderObj;
 extern VSCamera* g_raceCamera;
@@ -330,7 +330,7 @@ void VSMode_Init(void* self_)
 
     VSPeer* table = PCBCheckRecv_bss_805A6154;
     VSMode_FrameUpdate_bss_806D12FC = 0;
-    lbl_806CF140 = (signed char)lbl_80598A60.cabinet - 1;
+    lbl_806CF140 = (signed char)g_backupData.cabinet - 1;
     VSMode_Init_data_806CF144 = g_localPcbRole - 2;
     int i;
     int peers = 0;
@@ -339,7 +339,7 @@ void VSMode_Init(void* self_)
             table[lbl_806CF140].teamId)
             ++peers;
     if (peers == 4 && g_isCommHost == 1)
-        TitleTracker_OnRaceStart_Stub(lbl_806D10A0 == 0 ? 0 : lbl_806D10A0);
+        TitleTracker_OnRaceStart_Stub(g_rankLog == 0 ? 0 : g_rankLog);
     ProcessSystemTick("OK master or slave");
     DebugPrintf("MY_PCB %d master %d ENEMY MAX %d\n", lbl_806CF140, VSMode_Init_data_806CF144, peers);
     signed char* packet = (signed char*)SyncSlot_GetRecv();
@@ -460,14 +460,14 @@ void VSMode_Init(void* self_)
             g_carObjects[i]->itemSelect = g_itemSelects[i];
             VSItems* select = g_itemSelects[i];
             CarObject_GetRenderObj(g_carObjects[i])->itemSelect = select;
-            if (lbl_806CF110 == 1) {
+            if (g_itemChoiceMode == 1) {
                 ItemSelect_AddSlotItem(g_itemSelects[i], peer->items[0], 1);
                 ItemSelect_AddSlotItem(g_itemSelects[i], peer->items[1], 1);
                 ItemSelect_AddSlotItem(g_itemSelects[i], peer->items[2], 1);
                 if (i == lbl_806CF140) {
-                    lbl_806D1264[0] = peer->items[0];
-                    lbl_806D1264[1] = peer->items[1];
-                    lbl_806D1264[2] = peer->items[2];
+                    g_roundItemChoices[0] = peer->items[0];
+                    g_roundItemChoices[1] = peer->items[1];
+                    g_roundItemChoices[2] = peer->items[2];
                 }
             } else {
                 ItemSelect_AddSlotItem(g_itemSelects[i], peer->items[0], 1);
@@ -526,7 +526,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK effect_LoadData(EF_ITEM);");
     for (int i = 0; i < 4; ++i) {
         if (g_itemSelects[i])
-            for (int slot = 0; slot < (lbl_806CF110 == 1 ? 3 : 5); ++slot) {
+            for (int slot = 0; slot < (g_itemChoiceMode == 1 ? 3 : 5); ++slot) {
                 unsigned int item = ItemSelect_GetSlotItemId(g_itemSelects[i], slot);
                 if (item) {
                     PreloadItemResources(item);
@@ -562,7 +562,6 @@ void VSMode_Init(void* self_)
     VoiceSystem_SetCheckpointsForTotalLaps(g_totalLaps);
     g_raceRankingPathObject = VSMode_FrameUpdate_bss_806D12F4;
 }
-#pragma use_lmw_stmw reset
 }
 #undef CarObject_GetRenderObj
 #undef CarObject_GetTransformMatrix
@@ -622,7 +621,6 @@ void HitMessageOverlay_Destroy();
 
 
 }
-#pragma use_lmw_stmw on
 clGameBattle::~clGameBattle() {
     BtModeView *self = (BtModeView *)this;
     VoiceSystem_Shutdown();
@@ -679,8 +677,8 @@ clGameBattle::~clGameBattle() {
         self->child = 0;
         self->environment = 0;
         SetPlayerCarObject(0);
-        delete lbl_806D10D0;
-        lbl_806D10D0 = 0;
+        delete g_itemBoxManager;
+        g_itemBoxManager = 0;
         CoinSystem_Shutdown();
         g_raceCamera = 0;
         delete lbl_806D109C;
@@ -696,7 +694,6 @@ clGameBattle::~clGameBattle() {
         ProcessSystemTick((int)"all rom free!");
     }
 }
-#pragma use_lmw_stmw reset
 /* ==== VSMode_FrameUpdate ==== */
 #define CObj_ApplyScissor CObj_ApplyScissor_p0
 #define CObj_LoadProjMatrix CObj_LoadProjMatrix_p0
@@ -707,7 +704,7 @@ clGameBattle::~clGameBattle() {
 #define g_itemSelects g_itemSelects_p0
 #define g_playerRenderObj g_playerRenderObj_p0
 #define lbl_806D109C lbl_806D109C_p0
-#define lbl_806D10D0 lbl_806D10D0_p0
+#define g_itemBoxManager lbl_806D10D0_p0
 
 /* sdata symbols referenced from asm */
 extern unsigned char VSMode_FrameUpdate_bss_806D12F0[4];
@@ -757,9 +754,9 @@ extern ItemSelectView *g_itemSelects[];
 extern unsigned char lbl_806D1191;
 extern unsigned char VSMode_FrameUpdate_bss_806D1318;
 extern unsigned char VSMode_FrameUpdate_bss_806D1319;
-extern void *lbl_806D10A0;
+extern void *g_rankLog;
 extern void *lbl_806D109C;
-extern void *lbl_806D10D0;
+extern void *g_itemBoxManager;
 extern int g_finalRacePosition;
 extern int g_sceneTransitionTimer;
 extern void *VSMode_FrameUpdate_bss_806D12F4;
@@ -787,7 +784,7 @@ extern int VSMode_FrameUpdate_bss_806D1300;
 extern unsigned char g_lakituStartAnimDone;
 extern unsigned char g_lapChangePending;
 extern void *g_weatherSystem;
-extern unsigned char lbl_806D0051;
+extern unsigned char g_ezTopUseMenuSystem;
 
 unsigned char IsSyncReached(void);
 void SyncSlot_ApplyCourseChoice(void);
@@ -922,7 +919,7 @@ void fn_8016B32C(void *weather);
 
 static inline void *VsTitleStats(void)
 {
-    return SINGLETON_INSTANCE(lbl_806D10A0);
+    return SINGLETON_INSTANCE(g_rankLog);
 }
 
 static inline float VsQuantizeInput(float v)
@@ -942,7 +939,6 @@ static inline void VsSeedRandom(void)
     ReplayRandCursor_Reset(REG_ARGS1(0)); /* the callee ignores its parameter */
 }
 
-#pragma use_lmw_stmw on
 
 struct VsSyncBits {
     unsigned char phase : 5;
@@ -1450,7 +1446,7 @@ int clGameBattle::Update()
     }
 
     HUD_FrameUpdate(hud);
-    clItemBoxManager_Update(SINGLETON_INSTANCE(lbl_806D10D0));
+    clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
     CoinSystem_TimedUpdate();
     if (g_weatherSystem != 0) {
         fn_8016B32C(g_weatherSystem);
@@ -1464,13 +1460,12 @@ int clGameBattle::Update()
             }
         }
     }
-    if (!lbl_806D0051 && pad->Pressed(0x400) == 1) {
+    if (!g_ezTopUseMenuSystem && pad->Pressed(0x400) == 1) {
         return 4;
     }
     return -2;
 }
 #undef self
-#pragma use_lmw_stmw reset
 #undef CObj_ApplyScissor
 #undef CObj_LoadProjMatrix
 #undef HSD_RandSeedPtr
@@ -1480,5 +1475,5 @@ int clGameBattle::Update()
 #undef g_itemSelects
 #undef g_playerRenderObj
 #undef lbl_806D109C
-#undef lbl_806D10D0
+#undef g_itemBoxManager
 

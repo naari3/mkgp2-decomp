@@ -88,7 +88,6 @@ extern char lbl_806D9068[];
 extern char lbl_806D9070[];
 extern char lbl_806D9078[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 void *data_80491704_data_80491704[3] = {

@@ -22,7 +22,7 @@ extern int vsprintf(char *, const char *, va_list);
 extern void OSReport(const char *msg, ...);
 
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern char DebugTextOutput_bss_805960F0[0x2010];
 extern const char lbl_806D22D8[3];
 
@@ -30,7 +30,7 @@ void DebugTextOutput(int channel, const char *fmt, ...) {
     va_list args;
     int enabled;
 
-    if (IsDisplayModeEnabled(REG_ARGS1(channel)) && lbl_80598A60.debugDisplay != 0) {
+    if (IsDisplayModeEnabled(REG_ARGS1(channel)) && g_backupData.debugDisplay != 0) {
         enabled = OSDisableInterrupts();
         va_start(args, fmt);
         vsprintf(DebugTextOutput_bss_805960F0, fmt, args);
@@ -44,7 +44,7 @@ void OverlayText(int layer, int x, int y, const char *fmt, ...) {
     va_list args;
     int enabled;
 
-    if (IsDisplayModeEnabled(REG_ARGS1(layer)) && lbl_80598A60.debugDisplay != 0) {
+    if (IsDisplayModeEnabled(REG_ARGS1(layer)) && g_backupData.debugDisplay != 0) {
         enabled = OSDisableInterrupts();
         va_start(args, fmt);
         vsprintf(DebugTextOutput_bss_805960F0, fmt, args);

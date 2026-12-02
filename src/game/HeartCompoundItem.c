@@ -167,7 +167,6 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-#pragma use_lmw_stmw reset
 
 
 void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
@@ -285,4 +284,3 @@ void HeartCompoundItem_Update(ItemObject *self) {
     }
 }
 
-#pragma exceptions reset

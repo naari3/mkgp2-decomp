@@ -197,4 +197,3 @@ void KartItemAudio_PlayThrowConfirmSE(KartItemAudio *self, int itemId) {
     }
 }
 
-#pragma exceptions reset

@@ -3,7 +3,7 @@
  *
  * Validates the local PCB's card slot state. Returns 1 if the card is OK to
  * proceed, 0 if validation fails. Reads a small status block at
- * lbl_80598A60 (offsets 0x20/0x21/0x23/0x24) and consults
+ * g_backupData (offsets 0x20/0x21/0x23/0x24) and consults
  * PcbSlot_GetCharIdByte(0) / PcbSlot_GetByIndex(0) for further checks.
  *
  * Behaviour (per Ghidra / disasm):
@@ -30,14 +30,13 @@
  */
 
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 
 extern unsigned int PcbSlot_GetCharIdByte(int pcbIdx);
 extern unsigned char *PcbSlot_GetByIndex(int pcbIdx);
 
-#pragma exceptions on
 unsigned int IsCardValid(void) {
-    BackupData *p = &lbl_80598A60;
+    BackupData *p = &g_backupData;
     int state = p->region;
 
     if (state == 2) {
@@ -59,4 +58,3 @@ unsigned int IsCardValid(void) {
     }
     return 1;
 }
-#pragma exceptions reset

@@ -5,7 +5,7 @@ extern const float lbl_806DBFA0, lbl_806DBFA4, lbl_806DBFA8, lbl_806DBFAC;
 extern const float lbl_806DBFB0, lbl_806DBFB4, lbl_806DBFB8, lbl_806DBFBC;
 extern const char lbl_806DBFC0[4];
 #include "game/types/PrintErrorCaption.h"
-extern PrintErrorCaption CardPrintFlowRender_rodata_803EFD6C[];
+extern PrintErrorCaption g_printErrorCaptions[];
 void SpriteHandle_DrawOnce(ResCtrl *, int);
 const char *GetTextureByIdAndLang(int, int);
 void *TextRenderer_GetInstance();
@@ -31,11 +31,11 @@ void clRsCardT1::DrawError() {
     TexMgr_ApplyAlign(&text);
     TextRenderer_Draw(TextRenderer_GetInstance(), &text, 7);
     TexMgr_SetPos(&text, lbl_806DBFAC, lbl_806DBFB8);
-    TexMgr_SetTexture(&text, GetTextureByIdAndLang(CardPrintFlowRender_rodata_803EFD6C[error].texture, -1));
+    TexMgr_SetTexture(&text, GetTextureByIdAndLang(g_printErrorCaptions[error].texture, -1));
     TexMgr_ApplyAlign(&text);
     TextRenderer_Draw(TextRenderer_GetInstance(), &text, 7);
     TexMgr_SetPos(&text, lbl_806DBFAC, lbl_806DBFBC);
-    TexMgr_SetTexture(&text, lbl_806DBFC0, CardPrintFlowRender_rodata_803EFD6C[error].code);
+    TexMgr_SetTexture(&text, lbl_806DBFC0, g_printErrorCaptions[error].code);
     TexMgr_ApplyAlign(&text);
     TextRenderer_Draw(TextRenderer_GetInstance(), &text, 7);
 }

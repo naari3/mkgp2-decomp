@@ -47,12 +47,12 @@
 4. C vs C++ front end is irrelevant: C p7 == C++ q1, C p0 == C++ q0.
    `-Cpp_exceptions on/off` is irrelevant in both.
 5. cam-in-r3 / title-tracker idiom spelling matters in the same fn:
-   `void *t; t = lbl_806D10A0; if (t != lbl_806D10A0) {} else if (t == 0) t = 0;`
+   `void *t; t = g_rankLog; if (t != g_rankLog) {} else if (t == 0) t = 0;`
    with `(unsigned int)t` cast only at the call site folds to the target
    `lwz; cmplwi; bne; li 0` shape. Casting the loads instead
    (`t = (unsigned int)lbl...; if (t != (unsigned int)lbl...)`) un-folds it into
    `cmplw r0,r0; mr r3,r0; bne; cmplwi; bne` (+3 insns / +0xC .text shift).
-   Plain implicit `unsigned int t = lbl_806D10A0` (the 97% handoff appendix
+   Plain implicit `unsigned int t = g_rankLog` (the 97% handoff appendix
    spelling) is a hard ERROR in CW 1.3.2 C ("illegal implicit conversion"),
    not a warning. (probe: tools/compiler_probe/sct_cam_idiom.c)
 6. In-TU application: only the dtor tail spelling and the void*-t idiom were

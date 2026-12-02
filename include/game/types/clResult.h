@@ -25,7 +25,7 @@ struct clResult : clJobRunner {
         PlayerData_SetVariant(&g_playerData,g_characterId);
         SetKartVariantOnPlayer(&g_playerData,g_kartVariant);
         RoundResult_UpdateShowResult(RoundResult_GetInstance());
-        lbl_806D17F0=0; lbl_806D17F2=0; lbl_806D17F1=0;
+        g_continueChosen=0; lbl_806D17F2=0; lbl_806D17F1=0;
         if(g_gameMode==0) mode=0; else if(g_gameMode==1) mode=1; else mode=2;
         int selected=mode;
         if(!scene) switch(selected) {

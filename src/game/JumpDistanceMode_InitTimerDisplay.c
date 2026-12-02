@@ -8,7 +8,6 @@ C_REGION_BEGIN
  * resolves to the existing strong dtor_80082960 at final link. */
 C_REGION_END
 #pragma cplusplus on
-#pragma exceptions on
 typedef unsigned char u8;
 struct ResCtrl {
     int resourceId;
@@ -103,5 +102,3 @@ JumpTimer::JumpTimer(int input) {
     desc.scaleY = desc.scaleX = lbl_806DAE10;
     sprites[6] = SpriteHandle_CreateDefault(&desc, 4);
 }
-#pragma exceptions reset
-#pragma cplusplus reset

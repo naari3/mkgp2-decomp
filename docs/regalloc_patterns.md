@@ -1101,7 +1101,7 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `Item_HomingScanAndSteer` | game/ItemHoming.c | 99.29 | Resolved: f0 intermediary and extra fmr on direct yaw; li r28,0 instead of mr r28,r29 in scan initialization. Final residual: none. | 3. Recover inline ItemHoming_FindTarget for candidate selection while retaining caller scanOrigin copy: 99.67811%, 932 B; stack offsets and zero-copy instruction become exact, leaving only scan GPR/FPR swaps.... | 18c3dd0f |
 | `roll2upvec` | sysdolphin/baselib/cobj_nm2.c | 99.19 | Resolved: same folded output-pointer validation branch (+4 bytes); restored offsets allow normal sdata2 postprocessing to map every literal relocation... | Use the same nested output-pointer validation in the inline eye-vector helper: 100.0%. | 59485ee9 |
 | `ClStream_PlayStereo` | game/clstream/ClStream_PlayStereo.c | 98.97 | Resolved: baseline saved r24-r31 instead of r25-r31; left/s r28 vs r29, i byte offset r29 vs r28, file r24 vs r25, j byte offset r25 vs r30, t r30 vs r26.... | Route stream address lookup through static inline GetStream(index), matching an accessor boundary and changing inline-spliced register webs: text/extab/extabindex all 100%. | 9a96e99b |
-| `fn_8028B180` | triforce/amjvs_nm5.c | 98.75 | Resolved: initial clear used volatile r3 plus extra mr r31,r3 (596 B), whereas target materializes the manager directly in saved r31 (592 B). | H2c refinement: swap manager/count declaration positions in inline helper, as indicated by inline-splice allocation model; 592 B / 100.0%, manager r31, semaphore r30, count r29. | 3b57ea13 |
+| `AmJvs_UpdateErrorStats` | triforce/amjvs_nm5.c | 98.75 | Resolved: initial clear used volatile r3 plus extra mr r31,r3 (596 B), whereas target materializes the manager directly in saved r31 (592 B). | H2c refinement: swap manager/count declaration positions in inline helper, as indicated by inline-splice allocation model; 592 B / 100.0%, manager r31, semaphore r30, count r29. | 3b57ea13 |
 | `fn_8016FA50` | game/mapeffect/EffectFA_Ctor.cpp | 98.58 | Resolved: both loops had a three-way r26/r27/r28 identity cycle. Model loop target source walker r27, counter r28, destination walker r26; baseline... | H3: Retain model-loop helper; restore parts loop in constructor with its counter declared before MapEffectDef pointer. Counter takes target rank without helper scheduling changes: text 100%, 452 B; extab and index... | 2a9667a6 |
 | `Effect_KartJoint12_3Stage_Update` | game/EffectKartJoint12.cpp | 98.52 | Resolved: second-loop child/table r29/r28 versus target r28/r29, and fraction/alpha-base f1/f2 versus target f2/f1. Final residual none. | H5: Per-child updateChild(row,group,effect,i) inline helper, called by original indexed loop; 100%, 756B, restores table r29/child walker r28 without changing counter, schedule or EH. Retained. | 72b7c448 |
 | `fn_8023B318` | game/KartChoiceSelect.cpp | 98.52 | Eliminated: source flag initialized in volatile r5 and copied into dead status r31; target retains independent r28 from flag initialization through... | Small static inline ChoiceChanged(status, choice) owns BOTH TestChoiceFlag and conditional choice != -1 validation, then returns unsigned char: 100% text, extab and extabindex. This differs from c18 output-reference... | 7fc26664 |
@@ -1110,7 +1110,7 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `Terrain_GetTractionFactor` | game/Terrain_FlagsToTypeId_nm1.c | 97.59 | None. | H2: move only factor selection into static inline Terrain_TractionForFlags after caller normalization: 100%, 116B. Restores andis. mask and all target homes. | 73eae11a |
 | `fn_802064D8` | game/anon_80205DCC_m2.cpp | 97.56 | Resolved: right-to-left Show argument evaluation, cached scale loads, and FP coordinate homes. | Scale-first multiply in axis helpers plus Japanese py-before-px declarations: 100.0. | 354e45b4 |
 | `__ct__9clKPCharaFv` | game/mapeffect/CoursePropCtor.cpp | 97.33 | Resolved: early redundant table addi/mr, pool/resource/model-offset register partition, and pointer-selection merge; owned EH PC spans now exact. | {"id": 2, "family": "inline helper return boundary", "hypothesis": "SelectCourseProps() returns the native array for the round flags; retain traversal local in constructor.", "percent": 99.559746, "size": 636,... | d328db64 |
-| `fn_80287EE4` | triforce/amboot.c | 97.26 | Duplicate lis 0x8120 in save-region fallback: address subtraction used r3, then end was loaded separately into r31; extra instruction and differing argument... | Extract a static inline save-region helper with a size parameter: 100%; compiler shares end in r31 and emits target argument schedule. | 3ec6135e |
+| `AmBoot_Reboot` | triforce/amboot.c | 97.26 | Duplicate lis 0x8120 in save-region fallback: address subtraction used r3, then end was loaded separately into r31; extra instruction and differing argument... | Extract a static inline save-region helper with a size parameter: 100%; compiler shares end in r31 and emits target argument schedule. | 3ec6135e |
 | `CardSnapshot_ResolveCommonItems` | game/CardRewardSnapshot.cpp | 97.15 | None. | Extract real inline CountOwners(snaps,item) helper: 100%; restores target owner-count scan register partition and instruction schedule. | 004deaaa |
 
 ### Types / signedness / const / struct shape (21)
@@ -1166,7 +1166,7 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `KartFx_FlashOrbitTick` | game/KartFxFlash.cpp | 99.86 | Resolved: phase f4 vs target f5 and multiplier 2.0 f3 vs target f4 at 800BA828/838/83C/840/848. Root cause was omitted third floating-point call argument,... | H3: Correct VfxSlot_SetScaleVec3 to three float arguments and pass effect->scale as Z: 100.0, all 700B text plus EH8/index12 exact. Supported by other callers and cLNormal3DWrap_Slot_SetScaleVec3 definition. | c80e7e87 |
 | `HSD_TExpSchedule` | sysdolphin/baselib/texpdag_unlock.c | 99.84 | None. | Correct alpha selection from child c_dst to a_dst; restore canonical diagnostic filename and genuine data symbol boundaries: 100%. | edb11fbf |
 | `DrawEffect_Cb_KartWheel_DualSpawn` | game/DrawEffect_Cb_KartWheel_DualSpawn.c | 99.83 | Resolved eight child-cursor/phase-cursor r30/r31 operand differences. Originally target child r31/phase r30 versus source child r30/phase r31; now every... | H4 private WheelPairState with children[2], driver, angle/speed and timers[4]; replace raw CP cursor with d->children[i]: 100% text/extab/extabindex; retained and promoted. | 273e3b46 |
-| `fn_8028BAD0` | triforce/amjvs_nm7.c | 99.55 | Initially pure GPR coloring: NEXT_STATE zero r4/r5 vs target r0 and increment result r0 vs target r3/r4; case9 mulli/base/zero r0/r4/r5 vs target r4/r5/r0.... | H3: move Mgr.state++ before InitTimer=0 in NEXT_STATE and move case9 flags store before InitTimer=0: 100.0% all owned sections. | 4e83eb39 |
+| `AmJvs_InitStep` | triforce/amjvs_nm7.c | 99.55 | Initially pure GPR coloring: NEXT_STATE zero r4/r5 vs target r0 and increment result r0 vs target r3/r4; case9 mulli/base/zero r0/r4/r5 vs target r4/r5/r0.... | H3: move Mgr.state++ before InitTimer=0 in NEXT_STATE and move case9 flags store before InitTimer=0: 100.0% all owned sections. | 4e83eb39 |
 | `Effect_FourSpark_Res65_68_Update` | game/EffectFourSpark.cpp | 99.52 | Resolved: 25 FP identity rows in resource65/67 phase arithmetic, resource65 threshold, and resource67 growth envelope. Control flow, GPRs and stack were... | Direct (phase-start)/duration initializers and direct (0.6f*(1.0f+2.0f*t))*scale envelope avoid assigning intermediates to named persistent webs: 99.65565 -> 100.0, all sections exact. | 52ee4f4c |
 | `Update__11clMRAirShipFv` | game/objview/fn_80187084.c | 99.36 | Resolved: 15 argument-mismatch instructions in three wrapped point lookups. Target wrapped index r3/count r0; original draft index r0/count r3 or r4. No... | H3: pass Path186 pointer, count and index independently, defer path->points load inside CyclicPoint until after wrapping; target index r3/count r0 and load order restored; 100.0%. Retained. | fd33dad6 |
 | `fn_802055F4` | game/anon_802052E0_nm1.cpp | 98.96 | none | Use scale-first ButtonX for second sprite only, retaining offset-first first sprite and both Y products: 100%; exact 424-byte text and owned EH. | 484e8743 |
@@ -2628,7 +2628,7 @@ With both calls wrapped, all 1,834 instructions match.
 
 ### One signed mask can change a saved register in the AM interrupt receiver
 
-In `fn_8028CB64` the first test of the 16-bit status word uses a signed
+In `Net_WaitIrq` the first test of the 16-bit status word uses a signed
 view before masking bit 4. The GC/2.6 pre-allocation dump contains an
 `extsh` temporary. The final bit test discards the high bits, so the
 output has no sign-extension instruction. The extra interference raises
@@ -3102,7 +3102,7 @@ by value to the queue writer puts it in r7 while the queued write index
 uses r8. All 826 instructions match. The second jump table assigns
 command 0x24 to the byte at 0xBC and 0x25 to the pointer at 0xC0.
 
-In `fn_802854B0`, pass the used transmit length to the capacity helper
+In `JvsReq_End`, pass the used transmit length to the capacity helper
 and read the command length inside it. Transposing these two roles
 swaps the field-address calculations at offsets 0x0C and 0x14 in the
 emitted function. Both addresses belong to fields of the existing
@@ -3114,13 +3114,13 @@ Take bits 16–31 from each of the three successive LCG updates. Pack the
 low 15, 15 and 2 bits of these samples into one word. Moving the masks into
 the extraction expressions changes when the compiler issues the high-word
 `adde` in the range calculation. With extraction first, it follows the last
-`rlwimi` and all 43 instructions in `fn_802867B8` match.
+`rlwimi` and all 43 instructions in `AmRand_Range` match.
 
 For the probability test, the zero high words of the 64-bit factors and
 the false result can all use r31. In a separate inline helper returning
 `BOOL`, MWCC shares that zero. Leaving the result as a named local of the
 external function produces a second `li`. The inline form matches all 52
-instructions in `fn_80286864` with the existing build flags.
+instructions in `AmRand_Chance` with the existing build flags.
 
 ### Backup record read mode (GC/1.3.2, 97.46% to 100%)
 
@@ -4358,3 +4358,36 @@ same statements inside the TU do not, look for reads past the end of a
 table before blaming flags. The block-scope declaration is a fakematch
 unless the original source is known to have had one.
 
+## 139. A `bl` to an earlier function that `-inline auto` would swallow: look at how the callee is written before reaching for `dont_inline` (TransitionEffect_DrawCarRouletteOverlay)
+
+TransitionEffect.cpp is built with `-inline deferred,auto`. RenderPass calls
+DrawCarRouletteOverlay, defined just before it, with a real `bl`; written
+with the unit's inline helpers the callee is inlined into RenderPass.
+`#pragma dont_inline on` around it matched, as a fakematch.
+
+What decides it is the callee's own body before its inlines are expanded:
+
+| body of the callee | inlined into RenderPass |
+|---|---|
+| calls to inline helpers only (also with an extra pointer local, a function static, the projection calls written out, unused locals) | yes |
+| loop in the body, `for (int i...)` over `table[i]` through a per-vertex inline, no float locals | yes |
+| loop in the body `for (v = table; v != table + 16; ++v)` | yes |
+| loop in the body with `float ox = 0.0f, oy = 0.0f;` locals | no |
+| the look-at block written out (`Vec eye = ...; Vec up = ...; Vec target = ...;`) | no |
+
+So float or struct locals of the callee itself keep it out of line (the
+exact limit was not found). Among the forms that stay out of line the code
+of the callee still has to match:
+
+- `TransitionTextureVertex *v = table;` before the loop and `++v` in it
+  leaves `mr r4,r3` (v and the loop pointer are two registers);
+  `v = &table[i]` declared inside the loop matches.
+- `+ 0.0f` written as a literal is folded away; the target adds a zero
+  register twice, so the offset is a variable.
+- the look-at block written out puts eye/up/target on the stack in reverse
+  order (eye highest); the target has eye lowest, as an inline gives. That
+  block stays in the ScreenRotatedCamera inline.
+
+**Check**: `objdump -dr` of the caller for the `R_PPC_REL24` to the callee.
+A per-function byte diff is not enough: a swallowed extern function is
+still emitted, identical, and the literal renames of the unit shift.

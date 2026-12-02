@@ -12,7 +12,7 @@ typedef unsigned short wchar;
 extern unsigned char lbl_806D1120; /* backup available */
 extern int lbl_806D1128;           /* backup busy */
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern const float lbl_806D2EB4;   /* 599.999f */
 extern const wchar *Backup_ClearHiScores_data_803FDF70[9];
 extern const int Backup_ClearHiScores_rodata_8031128C[9];
@@ -37,8 +37,8 @@ int Backup_ClearHiScores(void)
         for (course = 0; course < 9; course++) {
             for (j = 0; j < 2; j++) {
                 for (k = 0; k < 2; k++) {
-                    HiScoreName *names = lbl_80598A60.names[i][course][j][k];
-                    float *times = lbl_80598A60.times[i][course][j][k];
+                    HiScoreName *names = g_backupData.names[i][course][j][k];
+                    float *times = g_backupData.times[i][course][j][k];
                     for (rank = 0; rank < 50; rank++) {
                         times[rank] = lbl_806D2EB4;
                         if (rank < 10) {
