@@ -6,6 +6,8 @@
  * flag, and phase 3 fades it out. While thrown it rides in front of the
  * kart, lerped from the hand matrix. State 3 frees the item. */
 #include "game/types/Vec.h"
+#include "game/types/KartDriver.h"
+#include "game/ItemEffectBusPrivate.h"
 
 typedef float Mtx44[4][4];
 typedef float Mtx34[3][4];
@@ -32,17 +34,12 @@ typedef struct BombItem {
     struct BombItem *blast;   /* 0x148 */
     unsigned char pad14C[0x180 - 0x14C];
     void *owner;              /* 0x180 */
-    void *driver;             /* 0x184 */
+    KartDriver *driver;       /* 0x184 */
     unsigned char pad188[0x18C - 0x188];
     signed char armed;        /* 0x18C */
     unsigned char pad18D[0x1DC - 0x18D];
     signed char team;         /* 0x1DC */
 } BombItem;
-
-typedef struct KartFlags {
-    char pad[0x10];
-    unsigned long long bits;
-} KartFlags;
 
 extern void BombExplosion_InitOrDestroy(BombItem *self);
 extern void BombExplosion_UpdateShockwaveVfx(BombItem *blast, Mtx34 *mtx);
@@ -65,8 +62,6 @@ extern void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch);
 extern void SpriteSlot_Container_Free(BombItem *self);
 extern void SpriteSlot_InitNonLoop(void *slot, int id);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
-
-#define KART_FLAGS(drv) (*(KartFlags **)((unsigned char *)(drv) + 0x304))
 
 void BombItem_Tick(BombItem *self)
 {
@@ -134,7 +129,7 @@ void BombItem_Tick(BombItem *self)
                 }
                 break;
             case 2:
-                if ((KART_FLAGS(self->driver)->bits & 0x4000000) == 0) {
+                if ((self->driver->itemBus->mask & 0x4000000) == 0) {
                     self->timers[0] = 0;
                 }
                 if (self->timers[0] == 0) {

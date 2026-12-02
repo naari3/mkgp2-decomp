@@ -20,11 +20,7 @@
  * game/LapDisp_SetTotalLaps.c.
  */
 
-typedef struct HUD {
-    char pad_00[0x1c];
-    unsigned int lapDispSlot;       // 0x1c: slot id used here (unsigned -> cmplwi)
-    /* 0x20 rnkDispSlot used by HUD_SetRacePosition */
-} HUD;
+#include "game/types/RaceHudSlots.h"
 
 extern int s_clLapDisp[2];          // lbl_806D0A40 (sdata, 0x8)
 extern int s_clCDispInterface[2];   // lbl_806D0A30 (sdata, 0x8)
@@ -33,10 +29,10 @@ extern void *fn_80271340(unsigned int slot, int zero1, void *cls, void *iface, i
 extern void LapDisp_SetTotalLaps(void *disp, int totalLaps);
 
 #pragma exceptions on
-void HUD_SetTotalLaps(HUD *self, int totalLaps) {
+void HUD_SetTotalLaps(RaceHudSlots *self, int totalLaps) {
     void *disp;
-    if (self->lapDispSlot != 0) {
-        disp = fn_80271340(self->lapDispSlot, 0, &s_clLapDisp, &s_clCDispInterface, 0);
+    if (self->lapDisp != 0) {
+        disp = fn_80271340(self->lapDisp, 0, &s_clLapDisp, &s_clCDispInterface, 0);
         LapDisp_SetTotalLaps(disp, totalLaps);
     }
 }

@@ -15,16 +15,18 @@
  * SDA21 path (target sdata size = 0x8 each).
  */
 
+#include "game/types/RaceHudSlots.h"
+
 extern char s_clCDispInterface[8];
 extern char HUD_SetRacePosition_data_806D0A50[8];
-extern void *fn_80271340(void *self, int a2, void *vtable1, void *vtable2, int a5);
+extern void *fn_80271340(unsigned int slot, int a2, void *vtable1, void *vtable2, int a5);
 extern void RnkDisp_SetPosition(void *disp, int newPosition);
 
 #pragma exceptions on
-void HUD_SetRacePosition(void *hud, int newPosition) {
+void HUD_SetRacePosition(RaceHudSlots *hud, int newPosition) {
     void *disp;
-    if (*(void **)((char *)hud + 0x20) != 0) {
-        disp = fn_80271340(*(void **)((char *)hud + 0x20), 0,
+    if (hud->rankDisp != 0) {
+        disp = fn_80271340(hud->rankDisp, 0,
                            HUD_SetRacePosition_data_806D0A50, s_clCDispInterface, 0);
         RnkDisp_SetPosition(disp, newPosition);
     }
