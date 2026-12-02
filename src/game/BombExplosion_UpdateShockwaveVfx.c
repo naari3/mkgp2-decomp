@@ -3,6 +3,9 @@
  * then four effects are laid out along the blast's reach: the flash at the
  * centre, a wall splash where a wall cuts the reach short, and two ground
  * shockwave rings, each tilted to the ground and faded with the distance. */
+#include "game/types/BombWork.h"
+#include "game/types/DrawEffect.h"
+#include "game/types/ItemObject.h"
 #include "game/types/Vec.h"
 
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
@@ -19,7 +22,7 @@ static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) 
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
 extern float KartFxParam_GetConst1p5(void *driver);
-extern void Item_PropagateHitToDriversInRadius(unsigned char *self, void *kart);
+extern void Item_PropagateHitToDriversInRadius(ItemObject *self, void *kart);
 extern void Mtx_Copy(void *dst, const void *src);
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
@@ -82,17 +85,14 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
 
-#define F(o) (*(float *)(self + (o)))
-#define P(o) (*(unsigned char **)(self + (o)))
-#define EF(o) (*(float *)(e + (o)))
-
-static inline float Bomb_Scale(unsigned char *self)
+static inline float Bomb_Scale(ItemObject *self)
 {
-    return 1.5f * KartFxParam_GetConst1p5(P(0x184));
+    return 1.5f * KartFxParam_GetConst1p5(((BombWork *)self->work)->driver);
 }
 
-void BombExplosion_UpdateShockwaveVfx(unsigned char *self, void *mtx)
+void BombExplosion_UpdateShockwaveVfx(ItemObject *self, void *mtx)
 {
+    BombWork *w = (BombWork *)self->work;
     float m[4][4];
     float m2[4][4];
     float m3[4][4];
@@ -104,7 +104,7 @@ void BombExplosion_UpdateShockwaveVfx(unsigned char *self, void *mtx)
     Vec rel;
     Vec p;
     Vec dd;
-    unsigned char *e;
+    DrawEffect *e;
     int blocked;
     float dist;
     float reach;
@@ -122,37 +122,37 @@ void BombExplosion_UpdateShockwaveVfx(unsigned char *self, void *mtx)
     }
     Mtx_TransposeToMtx44(m, mtx);
     Mtx44_GetTranslation_ColMajor(&ctr, m);
-    F(0xB0) = Mtx44_GetYawOfPosZ(m);
-    F(0xAC) = Mtx44_GetPitchOfPosZ(m);
-    GetSpawnPosition(self + 0xA0, 0.0f, 0.0f, 25.0f);
-    Mtx44_TransformVec3(self + 0xA0, m, *(Vec *)(self + 0xA0));
-    F(0xC4) = 10.0f * Bomb_Scale(self);
-    Item_PropagateHitToDriversInRadius(self, P(0x184));
-    GetSpawnPosition(self + 0xA0, 0.0f, 0.0f, 50.0f);
-    Mtx44_TransformVec3(self + 0xA0, m, *(Vec *)(self + 0xA0));
-    F(0xC4) = 15.0f * Bomb_Scale(self);
-    Item_PropagateHitToDriversInRadius(self, P(0x184));
+    self->rotation.y = Mtx44_GetYawOfPosZ(m);
+    self->rotation.x = Mtx44_GetPitchOfPosZ(m);
+    GetSpawnPosition(&self->position, 0.0f, 0.0f, 25.0f);
+    Mtx44_TransformVec3(&self->position, m, self->position);
+    self->scale = 10.0f * Bomb_Scale(self);
+    Item_PropagateHitToDriversInRadius(self, w->driver);
+    GetSpawnPosition(&self->position, 0.0f, 0.0f, 50.0f);
+    Mtx44_TransformVec3(&self->position, m, self->position);
+    self->scale = 15.0f * Bomb_Scale(self);
+    Item_PropagateHitToDriversInRadius(self, w->driver);
 
-    e = P(0x138);
+    e = (DrawEffect *)w->fx[0];
     if (e != 0) {
-        Mtx_Copy(e + 0x48, mtx);
-        Mtx44_GetTranslation_RowMajor(e + 0x8C, e + 0x48);
-        EF(0xB0) = Bomb_Scale(self);
-        e[0x28] = 1;
-        if (FinalLapCoinJump_CheckActiveForObject(P(0x184))) {
-            e[0x28] = 0;
+        Mtx_Copy(e->slot.mtx, mtx);
+        Mtx44_GetTranslation_RowMajor(&e->pos, e->slot.mtx);
+        e->scale = Bomb_Scale(self);
+        e->slot.visible = 1;
+        if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
+            e->slot.visible = 0;
         } else {
-            e[0x28] = 1;
+            e->slot.visible = 1;
         }
-        VfxSlot_TickAnim(e + 0x14, 1);
+        VfxSlot_TickAnim(&e->slot, 1);
     }
 
-    dist = Vec3_HorizontalDistance(&ctr, self + 0xA0);
+    dist = Vec3_HorizontalDistance(&ctr, &self->position);
     reach = dist;
-    Vec3_Copy(&hit, self + 0xA0);
-    blocked = ItemObject_RaycastWallStub(ctr, *(Vec *)(self + 0xA0), &hit, &nrm);
+    Vec3_Copy(&hit, &self->position);
+    blocked = ItemObject_RaycastWallStub(ctr, self->position, &hit, &nrm);
     if (blocked) {
-        Vec3_Subtract_DestFirst(&d, self + 0xA0, &ctr);
+        Vec3_Subtract_DestFirst(&d, &self->position, &ctr);
         Vec3_Scale(&d, &d, (1.0f / dist) * Vec3_HorizontalDistance(&ctr, &hit));
         Vec3_Add_DestFirst(&hit, &ctr, &d);
         GetSpawnPosition(&d, 0.0f, 0.0f, -1.0f);
@@ -161,87 +161,87 @@ void BombExplosion_UpdateShockwaveVfx(unsigned char *self, void *mtx)
         reach = Vec3_HorizontalDistance(&ctr, &hit);
     }
 
-    e = P(0x13C);
+    e = (DrawEffect *)w->fx[1];
     if (e != 0) {
         if (blocked) {
-            Vec3_Copy(e + 0x8C, &hit);
-            EF(0x9C) = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(&nrm));
-            EF(0xB0) = reach / dist;
-            if (EF(0xB0) < 0.2f) {
-                EF(0xB0) = 0.2f;
+            Vec3_Copy(&e->pos, &hit);
+            e->rot.y = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(&nrm));
+            e->scale = reach / dist;
+            if (e->scale < 0.2f) {
+                e->scale = 0.2f;
             }
-            if (1.0f < EF(0xB0)) {
-                EF(0xB0) = 1.0f;
+            if (1.0f < e->scale) {
+                e->scale = 1.0f;
             }
-            EF(0xB0) *= 0.2f * F(0xC4);
-            EF(0x2C) = (dist - reach) / dist;
-            if (1.0f < EF(0x2C)) {
-                EF(0x2C) = 1.0f;
+            e->scale *= 0.2f * self->scale;
+            e->slot.alpha = (dist - reach) / dist;
+            if (1.0f < e->slot.alpha) {
+                e->slot.alpha = 1.0f;
             }
-            sx = 3.0f * (FAbs_FloatAsDouble(BuildOrientationFromYaw(F(0xB0) - Vec3_ToYaw(&nrm))) / 1.570796f) + 1.0f;
-            Vec3_Subtract_DestFirst(&rel, &ctr, e + 0x8C);
-            Vec2_RotateY(&rel, &rel, -EF(0x9C));
-            EF(0xA0) = atan2(rel.y, rel.x);
+            sx = 3.0f * (FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.y - Vec3_ToYaw(&nrm))) / 1.570796f) + 1.0f;
+            Vec3_Subtract_DestFirst(&rel, &ctr, &e->pos);
+            Vec2_RotateY(&rel, &rel, -e->rot.y);
+            e->rot.z = atan2(rel.y, rel.x);
             Matrix4_Identity(m2);
-            Mtx44_Scale_PerAxis(m2, m2, EF(0xB0) * sx, EF(0xB0), EF(0xB0));
-            Matrix4_PreMultiplyRotZ(m2, m2, EF(0xA0));
-            Matrix4_PreMultiplyRotY(m2, m2, EF(0x9C));
-            Mtx44_Translate(m2, m2, *(Vec *)(e + 0x8C));
-            DbgScene_CopyMatrix3x4Transpose(e + 0x48, m2);
-            VfxSlot_TickAnim(e + 0x14, 1);
-            e[0x28] = 1;
+            Mtx44_Scale_PerAxis(m2, m2, e->scale * sx, e->scale, e->scale);
+            Matrix4_PreMultiplyRotZ(m2, m2, e->rot.z);
+            Matrix4_PreMultiplyRotY(m2, m2, e->rot.y);
+            Mtx44_Translate(m2, m2, e->pos);
+            DbgScene_CopyMatrix3x4Transpose(e->slot.mtx, m2);
+            VfxSlot_TickAnim(&e->slot, 1);
+            e->slot.visible = 1;
         } else {
-            e[0x28] = 0;
+            e->slot.visible = 0;
         }
     }
 
-    e = P(0x140);
+    e = (DrawEffect *)w->fx[2];
     if (e != 0) {
         if (ItemObject_GetGroundTypeAt(hit, &gy, 0)) {
             t = reach / dist;
             lim = 5.0f * t;
             h = hit.y - gy;
             if (h < lim) {
-                Vec3_Copy(e + 0x8C, &hit);
-                EF(0x90) = gy;
-                EF(0x9C) = F(0xB0);
-                EF(0x98) = Item_ProbeForwardGroundPitch(*(Vec *)(e + 0x8C), EF(0x9C), 5.0f, 0.0f);
-                EF(0xA0) = Item_ProbeLateralGroundPitch(*(Vec *)(e + 0x8C), EF(0x9C), 5.0f, 0.0f);
-                EF(0x90) += 2.0f;
-                EF(0xB0) = t * (lim - h) / lim;
-                if (EF(0xB0) < 0.2f) {
-                    EF(0xB0) = 0.2f;
+                Vec3_Copy(&e->pos, &hit);
+                e->pos.y = gy;
+                e->rot.y = self->rotation.y;
+                e->rot.x = Item_ProbeForwardGroundPitch(e->pos, e->rot.y, 5.0f, 0.0f);
+                e->rot.z = Item_ProbeLateralGroundPitch(e->pos, e->rot.y, 5.0f, 0.0f);
+                e->pos.y += 2.0f;
+                e->scale = t * (lim - h) / lim;
+                if (e->scale < 0.2f) {
+                    e->scale = 0.2f;
                 }
-                if (1.0f < EF(0xB0)) {
-                    EF(0xB0) = 1.0f;
+                if (1.0f < e->scale) {
+                    e->scale = 1.0f;
                 }
-                EF(0xB0) *= 0.2f * F(0xC4);
-                EF(0x2C) = (dist - reach) / dist;
-                if (1.0f < EF(0x2C)) {
-                    EF(0x2C) = 1.0f;
+                e->scale *= 0.2f * self->scale;
+                e->slot.alpha = (dist - reach) / dist;
+                if (1.0f < e->slot.alpha) {
+                    e->slot.alpha = 1.0f;
                 }
-                sy = 3.0 * ((0.2617993298918009 - FAbs_FloatAsDouble(BuildOrientationFromYaw(F(0xAC) - EF(0x98)))) / 0.26179933547973633) + 1.0;
+                sy = 3.0 * ((0.2617993298918009 - FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - e->rot.x))) / 0.26179933547973633) + 1.0;
                 if (4.0f < sy) {
                     sy = 4.0f;
                 }
                 Matrix4_Identity(m3);
                 Matrix4_PreMultiplyRotX(m3, m3, -1.570796f);
-                Mtx44_Scale_PerAxis(m3, m3, EF(0xB0), EF(0xB0), EF(0xB0) * sy);
-                Matrix4_PreMultiplyRotZ(m3, m3, EF(0xA0));
-                Matrix4_PreMultiplyRotX(m3, m3, EF(0x98));
-                Matrix4_PreMultiplyRotY(m3, m3, EF(0x9C));
-                Mtx44_Translate(m3, m3, *(Vec *)(e + 0x8C));
-                DbgScene_CopyMatrix3x4Transpose(e + 0x48, m3);
-                e[0x28] = 1;
+                Mtx44_Scale_PerAxis(m3, m3, e->scale, e->scale, e->scale * sy);
+                Matrix4_PreMultiplyRotZ(m3, m3, e->rot.z);
+                Matrix4_PreMultiplyRotX(m3, m3, e->rot.x);
+                Matrix4_PreMultiplyRotY(m3, m3, e->rot.y);
+                Mtx44_Translate(m3, m3, e->pos);
+                DbgScene_CopyMatrix3x4Transpose(e->slot.mtx, m3);
+                e->slot.visible = 1;
             } else {
-                e[0x28] = 0;
+                e->slot.visible = 0;
             }
         } else {
-            e[0x28] = 0;
+            e->slot.visible = 0;
         }
     }
 
-    e = P(0x144);
+    e = (DrawEffect *)w->fx[3];
     if (e != 0) {
         r = reach - 5.0f;
         if (0.0f < r) {
@@ -257,39 +257,39 @@ void BombExplosion_UpdateShockwaveVfx(unsigned char *self, void *mtx)
                 lim = 5.0f * t;
                 h = p.y - gy2;
                 if (h < lim) {
-                    Vec3_Copy(e + 0x8C, &p);
-                    EF(0x90) = gy2;
-                    EF(0x9C) = F(0xB0);
-                    EF(0x98) = Item_ProbeForwardGroundPitch(*(Vec *)(e + 0x8C), EF(0x9C), 5.0f, 0.0f);
-                    EF(0xA0) = Item_ProbeLateralGroundPitch(*(Vec *)(e + 0x8C), EF(0x9C), 5.0f, 0.0f);
-                    EF(0x90) += 2.0f;
-                    EF(0xB0) = t;
-                    if (EF(0xB0) < 0.2f) {
-                        EF(0xB0) = 0.2f;
+                    Vec3_Copy(&e->pos, &p);
+                    e->pos.y = gy2;
+                    e->rot.y = self->rotation.y;
+                    e->rot.x = Item_ProbeForwardGroundPitch(e->pos, e->rot.y, 5.0f, 0.0f);
+                    e->rot.z = Item_ProbeLateralGroundPitch(e->pos, e->rot.y, 5.0f, 0.0f);
+                    e->pos.y += 2.0f;
+                    e->scale = t;
+                    if (e->scale < 0.2f) {
+                        e->scale = 0.2f;
                     }
-                    EF(0xB0) *= 0.1f * F(0xC4);
-                    EF(0x2C) = (lim - h) / lim;
-                    if (1.0f < EF(0x2C)) {
-                        EF(0x2C) = 1.0f;
+                    e->scale *= 0.1f * self->scale;
+                    e->slot.alpha = (lim - h) / lim;
+                    if (1.0f < e->slot.alpha) {
+                        e->slot.alpha = 1.0f;
                     }
-                    sy = 3.0 * ((0.2617993298918009 - FAbs_FloatAsDouble(BuildOrientationFromYaw(F(0xAC) - EF(0x98)))) / 0.26179933547973633) + 1.0;
+                    sy = 3.0 * ((0.2617993298918009 - FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - e->rot.x))) / 0.26179933547973633) + 1.0;
                     if (4.0f < sy) {
                         sy = 4.0f;
                     }
                     Matrix4_Identity(m4);
                     Matrix4_PreMultiplyRotX(m4, m4, -1.570796f);
-                    Mtx44_Scale_PerAxis(m4, m4, EF(0xB0), EF(0xB0), EF(0xB0) * sy);
-                    Matrix4_PreMultiplyRotZ(m4, m4, EF(0xA0));
-                    Matrix4_PreMultiplyRotX(m4, m4, EF(0x98));
-                    Matrix4_PreMultiplyRotY(m4, m4, EF(0x9C));
-                    Mtx44_Translate(m4, m4, *(Vec *)(e + 0x8C));
-                    DbgScene_CopyMatrix3x4Transpose(e + 0x48, m4);
-                    e[0x28] = 1;
+                    Mtx44_Scale_PerAxis(m4, m4, e->scale, e->scale, e->scale * sy);
+                    Matrix4_PreMultiplyRotZ(m4, m4, e->rot.z);
+                    Matrix4_PreMultiplyRotX(m4, m4, e->rot.x);
+                    Matrix4_PreMultiplyRotY(m4, m4, e->rot.y);
+                    Mtx44_Translate(m4, m4, e->pos);
+                    DbgScene_CopyMatrix3x4Transpose(e->slot.mtx, m4);
+                    e->slot.visible = 1;
                 } else {
-                    e[0x28] = 0;
+                    e->slot.visible = 0;
                 }
             } else {
-                e[0x28] = 0;
+                e->slot.visible = 0;
             }
         }
     }
