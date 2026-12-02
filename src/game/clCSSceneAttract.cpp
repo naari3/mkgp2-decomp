@@ -128,12 +128,6 @@ struct AttractEntry {
 
 
 
-struct StatusInfo {
-    char pad0[0xC];
-    int fC;
-    int f10;
-    int f14;
-};
 
 struct LNode;
 #include "game/types/LIter.h"
@@ -254,7 +248,8 @@ void clRom_PurgeAll(void);
 void ReleaseResource(int id);
 void DestroyRumbleController(void);
 void fn_801933D0(int a);
-extern struct StatusInfo *clCSSceneAttract_bss_806D1580;
+class clCSSceneAttract;
+extern clCSSceneAttract *g_attractScene;
 void InitRumbleController(int on);
 unsigned char PreloadResource(int id);
 void SetLocalPcbRole(int role);
@@ -4907,11 +4902,11 @@ extern "C" void *clCSSceneAttract_Create(void) {
 #pragma use_lmw_stmw off
 #pragma auto_inline on
 extern "C" void clCSSceneAttract_DebugPrint(void) {
-    if (clCSSceneAttract_bss_806D1580 != 0) {
-        OverlayText(1, 1, 2, lbl_80367628, clCSSceneAttract_bss_806D1580->f14);
-        OverlayText(1, 1, 3, lbl_80367638, clCSSceneAttract_bss_806D1580->fC);
-        OverlayText(1, 1, 4, lbl_80367648, clCSSceneAttract_bss_806D1580->f10);
-        OverlayText(1, 1, 5, lbl_80367658, clCSSceneAttract_data_8048FD50[clCSSceneAttract_bss_806D1580->f10]);
+    if (g_attractScene != 0) {
+        OverlayText(1, 1, 2, lbl_80367628, g_attractScene->loopCount);
+        OverlayText(1, 1, 3, lbl_80367638, g_attractScene->index);
+        OverlayText(1, 1, 4, lbl_80367648, g_attractScene->kind);
+        OverlayText(1, 1, 5, lbl_80367658, clCSSceneAttract_data_8048FD50[g_attractScene->kind]);
     }
 }
 #pragma use_lmw_stmw off
@@ -4966,7 +4961,7 @@ clCSSceneAttract::clCSSceneAttract() {
     SetResourceLoadingFlag(0);
     lbl_806D117C = CreditMgr_GetCreditCount(0) <= 0;
     CreditMgr_SetActiveSlot(0);
-    clCSSceneAttract_bss_806D1580 = (StatusInfo *)this;
+    g_attractScene = this;
     fn_801933D0(1);
     FlowCoinDisplay_Show(0);
     PreloadResource(0x1553);
@@ -4984,7 +4979,7 @@ clCSSceneAttract::~clCSSceneAttract() {
     }
     FlowCoinDisplay_Show(0);
     CreditMgr_SetActiveSlot(0);
-    clCSSceneAttract_bss_806D1580 = 0;
+    g_attractScene = 0;
     fn_801933D0(0);
     fn_8002CFB8(0, 0, 0, 0xFF);
     SetRumbleOutput(0, 0);
@@ -5501,7 +5496,7 @@ extern "C" void *clCSPartsExplain_Create(void)
 #pragma auto_inline off
 clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
 {
-    clCSSceneAttract_bss_806D1580 = (StatusInfo *)this;
+    g_attractScene = this;
     loopCount = 0;
     scene = 0;
     index = 0;
