@@ -19,8 +19,8 @@ void fn_80217E9C(void);
 void fn_8021819C(void);
 void fn_8022B9B0(void);
 void fn_80243958(void);
-void fn_802512AC(void);
-void fn_802518C8(void);
+void clStartNum_Load(void);
+void clStartGo_Load(void);
 void fn_80252D6C(void);
 extern int g_cupId;
 extern int g_gameMode;
@@ -68,13 +68,13 @@ HUDInitView::HUDInitView(int value) : owner(new HUDList)
     style = -1;
     memset(entries, 0, sizeof(entries));
     if (g_cupId >= 9 && g_cupId <= 16) {
-        fn_802518C8();
+        clStartGo_Load();
         fn_80217E9C();
         fn_8021819C();
         fn_801477BC();
     } else {
-        fn_802512AC();
-        fn_802518C8();
+        clStartNum_Load();
+        clStartGo_Load();
         fn_80215708();
         Preload__12clTimeupDispFv();
         fn_8022B9B0();

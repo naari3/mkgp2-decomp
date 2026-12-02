@@ -65,8 +65,8 @@ extern void clNormal3D_Construct();
 extern const float lbl_806D76E0;
 extern const float lbl_806D76E4;
 
-void fn_8013D940(int layer);
-void fn_8013DA00(void);
+void PreviewModel_RenderLayer(int layer);
+void PreviewModel_RenderAll(void);
 }
 
 struct ListNodeBase {
@@ -144,7 +144,7 @@ struct PreviewLists {
 
 extern "C" PreviewLists *PreviewModel_bss_806D1560;
 
-extern "C" int fn_8013DBF8(void);
+extern "C" int PreviewModel_InitLists(void);
 
 static inline void RenderRange(CIter first, const ListBase::iterator &last) {
     for (; first != last; ++first) {
@@ -165,7 +165,7 @@ static inline void RenderAll(PreviewLists *p) {
         }
     }
 }
-int fn_8013DBF8(void) {
+int PreviewModel_InitLists(void) {
     if (!PreviewModel_bss_806D1560) {
         PreviewModel_bss_806D1560 = new PreviewLists;
     }
@@ -175,21 +175,21 @@ int fn_8013DBF8(void) {
     return 1;
 }
 
-extern "C" void fn_8013DB9C(void) {
+extern "C" void PreviewModel_FreeLists(void) {
     if (PreviewModel_bss_806D1560) {
         delete PreviewModel_bss_806D1560;
         PreviewModel_bss_806D1560 = 0;
     }
 }
 
-extern "C" void fn_8013DB2C(void) {
+extern "C" void PreviewModel_ClearLists(void) {
     PreviewLists *p = PreviewModel_bss_806D1560;
     if (p) {
         p->clearAll();
     }
 }
 
-extern "C" void fn_8013DAC8(clCSModel *m, int layer) {
+extern "C" void PreviewModel_Queue(clCSModel *m, int layer) {
     if (PreviewModel_bss_806D1560) {
         clCSModel *v = m;
         if (v && layer >= 0 && layer < 8) {
@@ -198,11 +198,11 @@ extern "C" void fn_8013DAC8(clCSModel *m, int layer) {
     }
 }
 
-extern "C" void fn_8013DA00(void) {
+extern "C" void PreviewModel_RenderAll(void) {
     if (PreviewModel_bss_806D1560) RenderAll(PreviewModel_bss_806D1560);
 }
 
-extern "C" void fn_8013D940(int layer) {
+extern "C" void PreviewModel_RenderLayer(int layer) {
     if (PreviewModel_bss_806D1560 && layer >= 0 && layer < 8) {
         PreviewList &l = PreviewModel_bss_806D1560->lists[layer];
         if (!l.empty()) {
@@ -241,7 +241,7 @@ clCSModel::~clCSModel() {
     fn_8013C3C0();
 }
 
-extern "C" int fn_8013D738(clCSModel *p, float sx, float sy) {
+extern "C" int clCSModel_SetScreenScale(clCSModel *p, float sx, float sy) {
     if (p->model == 0) {
         return 0;
     } else {
@@ -249,7 +249,7 @@ extern "C" int fn_8013D738(clCSModel *p, float sx, float sy) {
     }
 }
 
-extern "C" int fn_8013D704(clCSModel *p) {
+extern "C" int clCSModel_Exec(clCSModel *p) {
     int ret;
     if (p->model == 0) {
         ret = 0;
@@ -273,24 +273,24 @@ void clCSModel::Draw() {
     }
 }
 
-extern "C" void fn_8013D660(clCSModel *p, float x, float y) {
+extern "C" void clCSModel_SetScreenPos(clCSModel *p, float x, float y) {
     p->x = x;
     p->y = y;
 }
 
-extern "C" void fn_8013D634(clCSModel *p, float x, float y, float z) {
+extern "C" void clCSModel_SetPos(clCSModel *p, float x, float y, float z) {
     if (p->model) {
         Object_SetJObjPositionXYZ(p->model, x, y, z);
     }
 }
 
-extern "C" void fn_8013D608(clCSModel *p, float x, float y, float z) {
+extern "C" void clCSModel_SetScale(clCSModel *p, float x, float y, float z) {
     if (p->model) {
         Object_SetJObjScaleXYZ(p->model, x, y, z);
     }
 }
 
-extern "C" void fn_8013D59C(clCSModel *p, float rx, float ry, float rz) {
+extern "C" void clCSModel_SetRotation(clCSModel *p, float rx, float ry, float rz) {
     if (p->model) {
         Object_SetJObjRotationZ(p->model, rz);
         Object_SetJObjRotationX(p->model, rx);
@@ -298,13 +298,13 @@ extern "C" void fn_8013D59C(clCSModel *p, float rx, float ry, float rz) {
     }
 }
 
-extern "C" void fn_8013D570(clCSModel *p, float ry) {
+extern "C" void clCSModel_SetRotationY(clCSModel *p, float ry) {
     if (p->model) {
         Object_SetJObjRotationY(p->model, ry);
     }
 }
 
-extern "C" void fn_8013D50C(clCSModel *p, float r, float g, float b, float a) {
+extern "C" void clCSModel_SetColor(clCSModel *p, float r, float g, float b, float a) {
     Object_SetColorRGBA(p->model, 0, r, g, b, a);
     p->r = r;
     p->g = g;
@@ -312,7 +312,7 @@ extern "C" void fn_8013D50C(clCSModel *p, float r, float g, float b, float a) {
     p->a = a;
 }
 
-extern "C" void fn_8013D4B0(clCSModel *p, float a) {
+extern "C" void clCSModel_SetAlpha(clCSModel *p, float a) {
     Object_SetColorRGBA(p->model, 0, p->r, p->g, p->b, a);
     p->a = a;
 }

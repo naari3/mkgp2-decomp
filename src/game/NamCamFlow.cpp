@@ -222,17 +222,17 @@ clEzNamCam2::~clEzNamCam2() {
     list.p->KillAll();
     /* Normal array destruction uses the global array-delete runtime. */
     ::delete[] text;
-    fn_80120A08(0x50B);
-    fn_80120A08(0x50C);
-    fn_80120A08(0x68C);
+    ReleaseResource(0x50B);
+    ReleaseResource(0x50C);
+    ReleaseResource(0x68C);
     if (!isJapanese()) {
-        fn_80120A08(0x50D);
-        fn_80120A08(kNamCamModes[player][0]);
-        fn_80120A08(kNamCamIcons[player][0]);
+        ReleaseResource(0x50D);
+        ReleaseResource(kNamCamModes[player][0]);
+        ReleaseResource(kNamCamIcons[player][0]);
     } else {
-        fn_80120A08(0x1A7);
-        fn_80120A08(kNamCamModes[player][1]);
-        fn_80120A08(kNamCamIcons[player][1]);
+        ReleaseResource(0x1A7);
+        ReleaseResource(kNamCamModes[player][1]);
+        ReleaseResource(kNamCamIcons[player][1]);
     }
     fn_801F8E54();
 }

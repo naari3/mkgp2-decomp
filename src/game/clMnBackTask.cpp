@@ -150,7 +150,7 @@ clMnBackTask::clMnBackTask(int id) : clMnTaskInterface(id), fade(new FlowFaderF(
 clMnBackTask::~clMnBackTask() {
 }
 
-extern "C" clMnBackTask *fn_80201A48(int id) {
+extern "C" clMnBackTask *clMnBackTask_Create(int id) {
     return new clMnBackTask(id);
 }
 
@@ -256,7 +256,7 @@ clMnHandleTask::clMnHandleTask(int layer_, int id)
 clMnHandleTask::~clMnHandleTask() {
 }
 
-extern "C" clMnHandleTask *fn_802011D0(int layer, int id) {
+extern "C" clMnHandleTask *clMnHandleTask_Create(int layer, int id) {
     return new clMnHandleTask(layer, id);
 }
 
@@ -264,7 +264,7 @@ void clMnHandleTask::Finish() {
     delete this;
 }
 
-extern "C" void fn_80201148(clMnHandleTask *self) {
+extern "C" void clMnHandleTask_Close(clMnHandleTask *self) {
     if (self->state <= 1) {
         fn_8020A734(self->scale.p, 0xF, lbl_806DA878, lbl_806DA880);
         self->state = 2;
@@ -525,7 +525,7 @@ clMnPedalSprTask::clMnPedalSprTask(int type_, int layer_, int id)
 clMnPedalSprTask::~clMnPedalSprTask() {
 }
 
-extern "C" clMnPedalSprTask *fn_8020007C(int type, int layer, int id) {
+extern "C" clMnPedalSprTask *clMnPedalSprTask_Create(int type, int layer, int id) {
     return new clMnPedalSprTask(type, layer, id);
 }
 
@@ -565,7 +565,7 @@ void clMnPedalSprTask::Finish() {
     delete this;
 }
 
-extern "C" void fn_801FFFF4(clMnPedalSprTask *self) {
+extern "C" void clMnPedalSprTask_Close(clMnPedalSprTask *self) {
     if (self->state <= 1) {
         fn_8020A734(self->scale.p, 0xF, lbl_806DA878, lbl_806DA880);
         self->state = 2;
@@ -798,7 +798,7 @@ clMnTimeSprTask::~clMnTimeSprTask() {
     fn_801F4D3C(list.p);
 }
 
-extern "C" clMnTimeSprTask *fn_801FF00C(int layer, int id) {
+extern "C" clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id) {
     return new clMnTimeSprTask(layer, id);
 }
 
@@ -806,7 +806,7 @@ void clMnTimeSprTask::Finish() {
     delete this;
 }
 
-extern "C" void fn_801FEF34(clMnTimeSprTask *self, float x, float y) {
+extern "C" void clMnTimeSprTask_SetPos(clMnTimeSprTask *self, float x, float y) {
     int i;
     self->x = x;
     self->y = y;
@@ -818,7 +818,7 @@ extern "C" void fn_801FEF34(clMnTimeSprTask *self, float x, float y) {
     }
 }
 
-extern "C" void fn_801FEF18(clMnTimeSprTask *self, int timer) {
+extern "C" void clMnTimeSprTask_SetTimer(clMnTimeSprTask *self, int timer) {
     if (timer < 0 || timer > 5999) {
         timer = 0;
     }

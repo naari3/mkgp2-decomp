@@ -19,7 +19,7 @@ extern const float lbl_806DAE94;
 extern int g_countdownPhase;
 extern int g_gameMode;
 void PreloadResource(int res);
-void fn_80120A08(int res);
+void ReleaseResource(int res);
 void fn_8011FAFC(ResCtrl *ctrl, int layer);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);
@@ -176,9 +176,9 @@ void clCoinDisp::Update() {
         slide.p->Step();
         if (slide.p->Done()) {
             state = 5;
-            fn_80120A08(0xB74);
-            fn_80120A08(0xB73);
-            fn_80120A08(0xBD4);
+            ReleaseResource(0xB74);
+            ReleaseResource(0xB73);
+            ReleaseResource(0xBD4);
             for (int i = 0; i < 6; i++) {
                 SpriteHandle_SetActiveFlag(sprites[i], 0);
                 SpriteHandle_RecomputeCull(sprites[i]);

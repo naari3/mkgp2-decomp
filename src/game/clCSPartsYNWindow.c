@@ -54,7 +54,7 @@ extern void fn_8016918C(int, int, float, float, float, float, float, float, floa
 static inline void fn_8016918C_Reordered(int ctx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3) { fn_8016918C(ctx, a, x, y, sx, sy, c0, c1, c2, c3, b); }
 #define fn_8016918C fn_8016918C_Reordered
 #endif
-extern void fn_801FEF18(struct Countdown *c, int timer);
+extern void clMnTimeSprTask_SetTimer(struct Countdown *c, int timer);
 extern unsigned int lbl_806D7B60;
 extern unsigned int lbl_806D7B64;
 extern unsigned int lbl_806D7B68;
@@ -85,8 +85,8 @@ extern void fn_8016733C(void *p);
 extern void fn_801673A8(void *p);
 extern void fn_801673D4(void *p);
 extern void fn_801FE348(void);
-extern void fn_801FEF34(struct Countdown *c, float x, float y);
-extern struct Countdown *fn_801FF00C(int a, int b);
+extern void clMnTimeSprTask_SetPos(struct Countdown *c, float x, float y);
+extern struct Countdown *clMnTimeSprTask_Create(int a, int b);
 extern unsigned int lbl_806D7BBC;
 extern unsigned int lbl_806D7BC0;
 extern unsigned int lbl_806D7BC4;
@@ -308,7 +308,7 @@ void clCSPartsYNWindow::Draw()
     fn_8016918C(self->obj, 0x8cb, 0, self->slots[1].ox - 12.0f * self->slots[1].scx, self->slots[1].oy - 88.0f * self->slots[1].scy,
                 self->slots[1].scx, self->slots[1].scy, self->slots[1].m0, self->slots[1].m1, self->slots[1].m2, self->slots[1].m3);
     if (self->cd && Countdown_Done(self->cd)) {
-        fn_801FEF18(self->cd, self->timer);
+        clMnTimeSprTask_SetTimer(self->cd, self->timer);
         ((VObjC *)self->cd)->v10();
     }
     fn_801675A4(self->text);
@@ -341,8 +341,8 @@ void clCSPartsYNWindow::Update()
             fn_801673D4(self->text);
             fn_8016733C(self->text);
             if (self->cd == 0) {
-                self->cd = fn_801FF00C(0, 0);
-                fn_801FEF34(self->cd, 586.0f, 55.0f);
+                self->cd = clMnTimeSprTask_Create(0, 0);
+                clMnTimeSprTask_SetPos(self->cd, 586.0f, 55.0f);
             }
             if (self->cur == 0) {
                 fn_80146160(((LapItem *)self->gauge));

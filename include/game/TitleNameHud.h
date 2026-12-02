@@ -50,7 +50,7 @@ void fn_80121E10(ResCtrl *ctrl);
 void fn_8020A734(FlowFader *fader, int frames, float from, float to);
 float fn_8020A6CC(FlowFader *fader);
 void PreloadResource(int id);
-void fn_80120A08(int id);
+void ReleaseResource(int id);
 void DebugPrintf(const char *fmt, ...);
 }
 

@@ -241,7 +241,7 @@ void fn_8011F870(unsigned int mask);
 void fn_8011F994(int type);
 int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c);
 void fn_8012094C(void);
-int fn_80120A08(int id);
+int ReleaseResource(int id);
 unsigned char PreloadResource(int id);
 void SpriteHandlePool_GC(void);
 void fn_80121210(void);
@@ -1049,7 +1049,7 @@ extern "C" void fn_8012094C(void) {
 }
 
 /*
- * fn_80120A08 is a self-recursive inline: MWCC expands it into itself three
+ * ReleaseResource is a self-recursive inline: MWCC expands it into itself three
  * levels deep and only calls itself at the fourth. Stub_NoOp_80121c34 (an
  * identity) and fn_8011DC20 (the slot release, strong copy in ResourceSlot.c)
  * are inlines that hit the depth limit in the inner levels, so their weak
@@ -1071,11 +1071,11 @@ extern "C" inline void fn_8011DC20(ResEntry *r) {
     r->data0 = 0; r->data1 = 0; r->data2 = 0;
 }
 #pragma exceptions reset
-extern "C" int fn_80120A08(int id) {
+extern "C" int ReleaseResource(int id) {
     int a = Stub_NoOp_80121c34(id);
     int n = ResourceTable_GetChainNextId(a);
     if (n != -1) {
-        fn_80120A08(n);
+        ReleaseResource(n);
     }
     int key = ResourceTable_GetGroupKey(Stub_NoOp_80121c34(a));
     ResEntry *e = SpriteHandle_bss_806573E8;

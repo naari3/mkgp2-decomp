@@ -27,8 +27,8 @@ extern int g_gameMode;
 unsigned char fn_80254360(FlowSceneList *list, int id);
 void fn_8020EDB4(FlowSceneList *list, void *task, int mode);
 void *fn_8020E3D0(int layer, int id);
-void fn_80251288(void);
-void fn_8025189C(void);
+void clStartNum_Unload(void);
+void clStartGo_Unload(void);
 void fn_802156C4(void);
 void Unload__12clTimeupDispFv(void);
 }
@@ -56,8 +56,8 @@ extern "C" void fn_80253C74(HudManager *self, int a, int unused, int b) {
 extern "C" void fn_80253D00(HudManager *self) {
     if (!fn_80254360(self->list.p, 0x10)) {
         if (g_gameMode != 2) {
-            fn_80251288();
-            fn_8025189C();
+            clStartNum_Unload();
+            clStartGo_Unload();
             fn_802156C4();
             Unload__12clTimeupDispFv();
         }

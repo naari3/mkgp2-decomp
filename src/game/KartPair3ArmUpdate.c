@@ -60,7 +60,7 @@ extern unsigned char VBlankValue_Get(void);
 extern unsigned char *PcbSlot_GetByIndex(int idx);
 extern int FaceEffect_GetNameRes(int character, int set, int alt);
 extern void PreloadResource(int id);
-extern void fn_80120A08(int id);
+extern void ReleaseResource(int id);
 extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
 #ifdef __MWERKS__
@@ -232,10 +232,10 @@ void KartPair3ArmUpdate(ItemObject *self)
             c->se = -1;
         }
         if (c->voice != -1) {
-            fn_80120A08(c->voice);
+            ReleaseResource(c->voice);
         }
         if (c->line != -1) {
-            fn_80120A08(c->line);
+            ReleaseResource(c->line);
         }
         SpriteSlot_Container_Free(self);
         return;

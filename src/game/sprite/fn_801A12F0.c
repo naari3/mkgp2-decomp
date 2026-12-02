@@ -6,7 +6,7 @@ extern int g_spriteSystemInited;
 extern int lbl_806D16EC;
 extern int lbl_806D16E8;
 extern int lbl_80678A0C[200];
-extern void fn_80120A08(short id);
+extern void ReleaseResource(short id);
 extern void MemoryManager_Free(void *p);
 extern void SpriteHandle_Destroy(int h);
 
@@ -14,7 +14,7 @@ static inline void ReleaseParams(SpriteAnimData *d) {
     int i;
     if (d != 0 && g_spriteSystemInited == -1) {
         for (i = 0; d->params[i] != -1; i++) {
-            fn_80120A08(d->params[i]);
+            ReleaseResource(d->params[i]);
         }
     }
 }

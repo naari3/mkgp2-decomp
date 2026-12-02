@@ -6,7 +6,7 @@
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern void SpriteHandle_Destroy(unsigned int);
-extern void fn_80120A08(unsigned int);
+extern void ReleaseResource(unsigned int);
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned char g_tachometer_isInitialized;
@@ -39,9 +39,9 @@ int Tachometer_Destroy(void) {
     for (i = 0; i < 5; i++) {
         SpriteHandle_Destroy(Tachometer_bss_805D3320[i]);
     }
-    fn_80120A08(Tachometer_data_80411E20[*(unsigned char *)&Tachometer_bss_806D1459]);
-    fn_80120A08(Tachometer_data_80411E20[*(unsigned char *)&Tachometer_bss_806D1459 + 4]);
-    fn_80120A08(Tachometer_data_80411E20[*(unsigned char *)&Tachometer_bss_806D1459 + 0x38]);
+    ReleaseResource(Tachometer_data_80411E20[*(unsigned char *)&Tachometer_bss_806D1459]);
+    ReleaseResource(Tachometer_data_80411E20[*(unsigned char *)&Tachometer_bss_806D1459 + 4]);
+    ReleaseResource(Tachometer_data_80411E20[*(unsigned char *)&Tachometer_bss_806D1459 + 0x38]);
     g_tachometer_isInitialized = 0;
     return 1;
 }

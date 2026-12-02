@@ -26,7 +26,7 @@ extern const float lbl_806D77AC, lbl_806D77B0, lbl_806D77B8, lbl_806D7840, lbl_8
 extern const float lbl_806D7868;
 extern const float lbl_806D788C, lbl_806D7890, lbl_806D7894, lbl_806D7898;
 extern void PreloadResource(int resId);
-extern void fn_80120A08(int resId);
+extern void ReleaseResource(int resId);
 extern void SpriteAnimHandle_Destroy(void *h, int flag);
 extern void SpriteHandle_Destroy(int h);
 extern void SpriteGroup_CreateOrInit(void *out, const char *name, int mode, float a, float b);
@@ -119,7 +119,7 @@ extern void ClSound_PlayBgmStream(int a, int b);
 extern int fn_801932F8(void);
 extern void clStream_setVolume(int a, int v);
 extern void SpriteAnimParamBlock_Reload(void *p, int id);
-extern void fn_801FFFF4(void *h);
+extern void clMnPedalSprTask_Close(void *h);
 extern void fn_8023F1C8(void *p);
 extern void SoundMgr_Play(int id);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *p, int id, int v);
@@ -182,7 +182,7 @@ public:
 
 #include "game/types/HandleF.h"
 
-extern "C" HandleF *fn_8020007C(int a, int obj, int b);
+extern "C" HandleF *clMnPedalSprTask_Create(int a, int obj, int b);
 
 #include "game/types/SpriteRef.h"
 
@@ -268,13 +268,13 @@ clCSPartsChallenge::~clCSPartsChallenge() {
     }
     SpriteHandle_Destroy(sprite);
     int idx = cup - 1;
-    fn_80120A08(ResultFx_rodata_803604D8[idx]);
-    fn_80120A08(ResultFx_rodata_80360498[idx][0]);
-    fn_80120A08(ResultFx_rodata_80360498[idx][1]);
-    fn_80120A08(0x14E5);
-    fn_80120A08(0x14F5);
-    fn_80120A08(0x1CDA);
-    fn_80120A08(0x1CDD);
+    ReleaseResource(ResultFx_rodata_803604D8[idx]);
+    ReleaseResource(ResultFx_rodata_80360498[idx][0]);
+    ReleaseResource(ResultFx_rodata_80360498[idx][1]);
+    ReleaseResource(0x14E5);
+    ReleaseResource(0x14F5);
+    ReleaseResource(0x1CDA);
+    ReleaseResource(0x1CDD);
 }
 
 void clCSPartsChallenge::Update() {
@@ -313,12 +313,12 @@ void clCSPartsChallenge::Update() {
             if (handle) {
                 handle->Stop();
             }
-            handle = fn_8020007C(1, obj, 0);
+            handle = clMnPedalSprTask_Create(1, obj, 0);
             handle->SetXY(lbl_806DA870, lbl_806DA874);
         }
         if ((t += 1.0f) > 300.0f || pressed) {
             if (handle) {
-                fn_801FFFF4(handle);
+                clMnPedalSprTask_Close(handle);
             }
             state++;
             t = 0.0f;
@@ -367,13 +367,13 @@ void clCSPartsChallenge::Update() {
             if (handle) {
                 handle->Stop();
             }
-            handle = fn_8020007C(1, obj, 0);
+            handle = clMnPedalSprTask_Create(1, obj, 0);
             handle->SetXY(lbl_806DA870, lbl_806DA874);
         }
         if ((t += 1.0f) > 600.0f || pressed) {
             clStream_fade(3, 5);
             if (handle) {
-                fn_801FFFF4(handle);
+                clMnPedalSprTask_Close(handle);
             }
             state++;
             t = 0.0f;

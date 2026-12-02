@@ -446,7 +446,7 @@ extern void SpriteAnimHandle_Destroy(void *h, int flag);
 extern void SpriteHandle_Destroy(void *h);
 extern void fn_801699D8(int a, int b);
 extern void fn_80169C44(void);
-extern void fn_80120A08(int id);
+extern void ReleaseResource(int id);
 }
 
 static inline ItemMsgWnd *ItemMsg_Get() {
@@ -777,11 +777,11 @@ struct ResultPartYD {
 };
 
 extern "C" {
-extern void fn_8013D660(VObj *p, float x, float y);
+extern void clCSModel_SetScreenPos(VObj *p, float x, float y);
 extern const float lbl_806D8760, lbl_806D86B8, lbl_806D86B4;
-extern void fn_8013D4B0(VObj *p, float a);
-extern void fn_8013D608(VObj *p, float x, float y, float z);
-extern void fn_8013D59C(VObj *p, float x, float y, float z);
+extern void clCSModel_SetAlpha(VObj *p, float a);
+extern void clCSModel_SetScale(VObj *p, float x, float y, float z);
+extern void clCSModel_SetRotation(VObj *p, float x, float y, float z);
 extern void fn_8011FAB8(void);
 extern void SetCourseScene3D(RYScene *s);
 extern void LObjList_ApplyForCObj(void *l);
@@ -797,16 +797,16 @@ static inline void RYEntry_Draw(RYPair *p, RYEntry *e) {
                     float t;
                     float ssc = 0.035f * (t = 1.0f - (float)e->subs[j].n / 15.0f);
                     VObj *b = p->b;
-                    fn_8013D660(b, e->subs[j].x, e->subs[j].y);
-                    fn_8013D4B0(p->b, t);
-                    fn_8013D608(p->b, ssc, ssc, ssc);
+                    clCSModel_SetScreenPos(b, e->subs[j].x, e->subs[j].y);
+                    clCSModel_SetAlpha(p->b, t);
+                    clCSModel_SetScale(p->b, ssc, ssc, ssc);
                     p->b->v0C();
                 }
             }
             sc = 0.05f * e->scale;
-            fn_8013D660(p->a, e->x, e->y);
-            fn_8013D59C(p->a, 0.017453292f * e->rx, 0.017453292f * e->ry, 0.017453292f * e->rz);
-            fn_8013D608(p->a, sc, sc, sc);
+            clCSModel_SetScreenPos(p->a, e->x, e->y);
+            clCSModel_SetRotation(p->a, 0.017453292f * e->rx, 0.017453292f * e->ry, 0.017453292f * e->rz);
+            clCSModel_SetScale(p->a, sc, sc, sc);
             p->a->v0C();
         }
 }
@@ -1127,8 +1127,8 @@ extern void CObj_LoadIntoGX(VObj *cam, ResultVec *v);
 extern void CObj_ApplyViewport(VObj *cam, ResultVec *v);
 extern void ProcessSystemTick(int);
 extern int fn_80169E20(void);
-extern void fn_8013D738(VObj *f, float a, float b);
-extern void fn_8013D634(VObj *f, float x, float y, float z);
+extern void clCSModel_SetScreenScale(VObj *f, float a, float b);
+extern void clCSModel_SetPos(VObj *f, float x, float y, float z);
 extern void ClSound_PlayBgmStream(int ch, int n);
 extern unsigned char fn_801932F8(void);
 extern void clStream_setVolume(int ch, unsigned char vol);
@@ -1252,7 +1252,7 @@ struct ResultFade {
 
 
 static inline void Flake_SetPos(VObj *f, const ResultVec &v) {
-    fn_8013D634(f, v.x, v.y, v.z);
+    clCSModel_SetPos(f, v.x, v.y, v.z);
 }
 
 
@@ -1264,12 +1264,12 @@ struct ResultFlakes : RYPair {
         interval = 0x78;
         a = (VObj *)new ResultFlake("it_l_00_star.dat", 1);
         b = (VObj *)new ResultFlake("k_kira13.dat", 1);
-        fn_8013D738(a, lbl_806D8678, lbl_806D8674);
-        { const ResultVec *v = (const ResultVec *)lbl_803686EC; fn_8013D634(a, lbl_803686EC[0], v->y, v->z); }
-        fn_8013D608(a, lbl_806D86B4, lbl_806D86B4, lbl_806D86B4);
-        fn_8013D738(b, lbl_806D8678, lbl_806D8674);
-        { const ResultVec *v = (const ResultVec *)lbl_803686F8; fn_8013D634(b, lbl_803686F8[0], v->y, v->z); }
-        fn_8013D608(b, lbl_806D86B8, lbl_806D86B8, lbl_806D86B8);
+        clCSModel_SetScreenScale(a, lbl_806D8678, lbl_806D8674);
+        { const ResultVec *v = (const ResultVec *)lbl_803686EC; clCSModel_SetPos(a, lbl_803686EC[0], v->y, v->z); }
+        clCSModel_SetScale(a, lbl_806D86B4, lbl_806D86B4, lbl_806D86B4);
+        clCSModel_SetScreenScale(b, lbl_806D8678, lbl_806D8674);
+        { const ResultVec *v = (const ResultVec *)lbl_803686F8; clCSModel_SetPos(b, lbl_803686F8[0], v->y, v->z); }
+        clCSModel_SetScale(b, lbl_806D86B8, lbl_806D86B8, lbl_806D86B8);
         for (i = 0; i < 3; i++) RYEntry_Reset(&e[i]);
     }
 };

@@ -96,7 +96,7 @@ void fn_8023CCCC(clIndicator *ind, float x, float y);
 int PlayerData_ResolveUnlockedIdByIndex(PlayerData *pd, int idx);
 int Item_GetDescriptorField0(int item, int a);
 int Item_GetDescriptorFieldC(int item);
-void fn_80120A08(int id);
+void ReleaseResource(int id);
 void PreloadResource(int id);
 void SetSyncTarget(int target);
 void InitBGM(void);

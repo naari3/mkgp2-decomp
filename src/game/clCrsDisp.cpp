@@ -113,20 +113,20 @@ clCrsDisp::~clCrsDisp() {
         SpriteHandle_Destroy(sprites[i]);
     }
     delete[] order;
-    fn_80120A08(resId);
+    ReleaseResource(resId);
     switch (CupIndex()) {
     case 4:
-        fn_80120A08(0xC14);
+        ReleaseResource(0xC14);
         break;
     case 6:
-        fn_80120A08(0xC16);
+        ReleaseResource(0xC16);
         break;
     }
-    fn_80120A08(0xBCC);
-    fn_80120A08(0xBD2);
-    fn_80120A08(0xBD1);
+    ReleaseResource(0xBCC);
+    ReleaseResource(0xBD2);
+    ReleaseResource(0xBD1);
     for (int j = 0; j < 4; j++) {
-        fn_80120A08(j + 0xBCD);
+        ReleaseResource(j + 0xBCD);
     }
 }
 #pragma pop
@@ -328,13 +328,13 @@ void clCrsDisp::Update() {
         }
         break;
     case 5:
-        fn_80120A08(resId);
+        ReleaseResource(resId);
         switch (CupIndex()) {
         case 4:
-            fn_80120A08(0xC14);
+            ReleaseResource(0xC14);
             break;
         case 6:
-            fn_80120A08(0xC16);
+            ReleaseResource(0xC16);
             break;
         }
         return;

@@ -24,7 +24,7 @@ void fn_8013C674(void *,float);
 void fn_8013C6EC(void *,float,float,float);
 void fn_8013C4A4(void *,float);
 void fn_8013C91C(void *);
-void fn_8013DAC8(void *,int);
+void PreviewModel_Queue(void *,int);
 extern const float lbl_806D8394;
 extern const float lbl_806D8398;
 extern const float lbl_806D839C;

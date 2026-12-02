@@ -78,7 +78,7 @@ extern void __throw();
 extern void fn_801F7DAC();
 void HSD_StateInvalidate(int state);
 void fn_8011F994(int i);
-void fn_8013D940(int i);
+void PreviewModel_RenderLayer(int i);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 void RumbleUpdate(void);
@@ -101,7 +101,7 @@ int fn_801932F8(void);
 void fn_801FE27C(int t);
 void fn_801FE348(void);
 void fn_801FE390(void);
-void fn_801FEF18(void *obj, int t);
+void clMnTimeSprTask_SetTimer(void *obj, int t);
 extern const float lbl_806D8390;
 extern const float lbl_806D8394;
 extern const float lbl_806D8398;
@@ -267,7 +267,7 @@ void fn_8013C674(void *,float);
 void fn_8013C6EC(void *,float,float,float);
 void fn_8013C7B0(void *,float,float);
 void fn_8013C91C(void *);
-void fn_8013DAC8(void *,int);
+void PreviewModel_Queue(void *,int);
 void fn_80167C60(int,const void *,float,float,float,...);
 struct RankLog;
 const char *get_title_name_global(RankLog *log);
@@ -508,7 +508,7 @@ extern char Scene8015AFCC_vtable_8049003C[];
 extern char __vt__16clSceneInterface[];
 extern void MemoryManager_TimedFree(void *);
 extern void fn_80121210(void);
-extern void fn_8013DB9C(void);
+extern void PreviewModel_FreeLists(void);
 extern unsigned char clStream_IsPlaying(int);
 extern int fn_801932F8(void);
 extern void clStream_setVolume(int, int);
@@ -530,9 +530,9 @@ extern "C" {
 extern PlayerData g_playerData;
 extern const float lbl_806D8394,lbl_806D8398,lbl_806D839C;
 extern const float lbl_806D85D0,lbl_806D85D4,lbl_806D85D8,lbl_806D85DC,lbl_806D85E0;
-void fn_80121210(); void fn_8013DBF8();
-void *fn_801FF00C(int,int); void fn_801FEF34(void *,float,float);
-SelectPanel *fn_8020007C(int,int,int);
+void fn_80121210(); void PreviewModel_InitLists();
+void *clMnTimeSprTask_Create(int,int); void clMnTimeSprTask_SetPos(void *,float,float);
+SelectPanel *clMnPedalSprTask_Create(int,int,int);
 void InitRumbleController(int); void fn_801699D8(int,int); void SetRumbleMode(int,int,int);
 void PreloadResource(int); int Item_GetDescriptorField0(int,int); int Item_GetDescriptorFieldC(int);
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
@@ -547,12 +547,12 @@ void clCSSceneCardBrowse::Destroy() { delete this; }
 
 clCSSceneCardBrowse::clCSSceneCardBrowse() {
     int i; int itemId; int extra;
-    fn_80121210(); fn_8013DBF8();
+    fn_80121210(); PreviewModel_InitLists();
     active = 0; state = 0; timer = lbl_806D8394; mode = 0;
     driver = 0; player = &g_playerData; flag1c = 0; flag1d = 0; resource = 0x708;
-    panel = fn_801FF00C(0,0);
-    fn_801FEF34(panel,lbl_806D85D0,lbl_806D85D4);
-    panel2 = fn_8020007C(2,0,0);
+    panel = clMnTimeSprTask_Create(0,0);
+    clMnTimeSprTask_SetPos(panel,lbl_806D85D0,lbl_806D85D4);
+    panel2 = clMnPedalSprTask_Create(2,0,0);
     panel2->SetPos(lbl_806D85D8,lbl_806D85DC);
     badge = new SelectBadge;
     badge->mode = 0; badge->SetPos(lbl_806D85E0,lbl_806D85DC);
@@ -621,7 +621,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
 
 clCSSceneCardBrowse::~clCSSceneCardBrowse() {
     fn_80121210();
-    fn_8013DB9C();
+    PreviewModel_FreeLists();
     if (clStream_IsPlaying(1)) {
         clStream_setVolume(1, fn_801932F8());
     }
@@ -676,7 +676,7 @@ extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, 
     fn_8013C6EC(self->preview,0.018f,0.018f,0.018f);
     fn_8013C4A4(self->preview,alpha);
     fn_8013C91C(self->preview);
-    fn_8013DAC8(self->preview,layer);
+    PreviewModel_Queue(self->preview,layer);
     texture=GetTextureByIdAndLang(0x44,-1);
     imageX=268.0f+x;
     fn_80168D84(layer,texture,imageX,tp.y,alpha);
@@ -1185,7 +1185,7 @@ void clCSSceneCardBrowse::Update()
         return;
     }
     fn_801FE27C(resource);
-    fn_801FEF18(panel, resource);
+    clMnTimeSprTask_SetTimer(panel, resource);
     if (resource != 0) {
         resource--;
     }
@@ -1316,7 +1316,7 @@ void clCSSceneCardBrowse::Draw()
         ((DrawObj *)panel2)->Draw();
         HSD_StateInvalidate(-1);
         for (int i = 0; i < 8; i++) {
-            fn_8013D940(i);
+            PreviewModel_RenderLayer(i);
             fn_8011F994(i);
         }
         HSD_StateInvalidate(-1);

@@ -93,9 +93,9 @@ struct SetupChoiceView { char pad[0x20]; int result; int selection; };
 extern "C" {
 extern char CardSetupFlowSelect_data_806D0920[8], lbl_806D0900[8], lbl_806D08F8[8], lbl_806D0910[8], lbl_806D0908[8];
 void *fn_80271340(void *, int, const void *, const void *, int);
-void fn_801FEF18(void *, int);
-void fn_80201148(void *);
-void fn_801FFFF4(void *);
+void clMnTimeSprTask_SetTimer(void *, int);
+void clMnHandleTask_Close(void *);
+void clMnPedalSprTask_Close(void *);
 void fn_802043B8(FlowSceneList *, int);
 void PlayStats_AccumulatePlayTime(int);
 void *ItemDisplay_GetOrCreate();
@@ -179,9 +179,9 @@ void clRsCard::Update() {
         case 12: Receipt(); break;
         case 13: {
             FlowTask *task = fn_801F4DC0(this->list.p, 6);
-            if (task) fn_80201148(fn_80271340(task, 0, lbl_806D0910, lbl_806D08F8, 0));
+            if (task) clMnHandleTask_Close(fn_80271340(task, 0, lbl_806D0910, lbl_806D08F8, 0));
             task = fn_801F4DC0(this->list.p, 5);
-            if (task) fn_801FFFF4(fn_80271340(task, 0, lbl_806D0908, lbl_806D08F8, 0));
+            if (task) clMnPedalSprTask_Close(fn_80271340(task, 0, lbl_806D0908, lbl_806D08F8, 0));
             fn_802043B8(this->list.p, 4);
             this->state = 14;
             fn_8020AAD4(ItemDisplay_GetOrCreate());
@@ -240,13 +240,13 @@ void clRsCard::Result() {
         this->selection = ((SetupChoiceView *)fn_80271340(task, 0, CardSetupFlowResult_data_806D0928, lbl_806D08F8, 0))->selection;
         int result = ((SetupChoiceView *)fn_80271340(task, 0, CardSetupFlowResult_data_806D0928, lbl_806D08F8, 0))->result;
         task = fn_801F4DC0(this->list.p, 4);
-        if (task) fn_801FEF18(fn_80271340(task, 0, lbl_806D0900, lbl_806D08F8, 0), result);
+        if (task) clMnTimeSprTask_SetTimer(fn_80271340(task, 0, lbl_806D0900, lbl_806D08F8, 0), result);
     } else {
         task = fn_801F4DC0(this->list.p, 6);
-        if (task) fn_80201148(fn_80271340(task, 0, lbl_806D0910, lbl_806D08F8, 0));
+        if (task) clMnHandleTask_Close(fn_80271340(task, 0, lbl_806D0910, lbl_806D08F8, 0));
         fn_802043B8(this->list.p, 4);
         task = fn_801F4DC0(this->list.p, 5);
-        if (task) fn_801FFFF4(fn_80271340(task, 0, lbl_806D0908, lbl_806D08F8, 0));
+        if (task) clMnPedalSprTask_Close(fn_80271340(task, 0, lbl_806D0908, lbl_806D08F8, 0));
         if (this->selection == 0) {
             FlowSceneList *list = this->list.p;
             fn_801F4DF0(list, (FlowTask *)new clRsCardT1, 0);
@@ -281,13 +281,13 @@ void clRsCard::Select() {
         this->selection = ((SetupChoiceView *)fn_80271340(task, 0, CardSetupFlowSelect_data_806D0920, lbl_806D08F8, 0))->selection;
         int result = ((SetupChoiceView *)fn_80271340(task, 0, CardSetupFlowSelect_data_806D0920, lbl_806D08F8, 0))->result;
         task = fn_801F4DC0(this->list.p, 4);
-        if (task) fn_801FEF18(fn_80271340(task, 0, lbl_806D0900, lbl_806D08F8, 0), result);
+        if (task) clMnTimeSprTask_SetTimer(fn_80271340(task, 0, lbl_806D0900, lbl_806D08F8, 0), result);
     } else {
         task = fn_801F4DC0(this->list.p, 6);
-        if (task) fn_80201148(fn_80271340(task, 0, lbl_806D0910, lbl_806D08F8, 0));
+        if (task) clMnHandleTask_Close(fn_80271340(task, 0, lbl_806D0910, lbl_806D08F8, 0));
         fn_802043B8(this->list.p, 4);
         task = fn_801F4DC0(this->list.p, 5);
-        if (task) fn_801FFFF4(fn_80271340(task, 0, lbl_806D0908, lbl_806D08F8, 0));
+        if (task) clMnPedalSprTask_Close(fn_80271340(task, 0, lbl_806D0908, lbl_806D08F8, 0));
         fn_802043B8(this->list.p, 1);
         PlayStats_AccumulatePlayTime(1);
         if (this->selection == 0) {

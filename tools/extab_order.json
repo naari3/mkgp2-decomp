@@ -17,7 +17,7 @@
     "SpriteHandle_CreateEx",
     "fn_801208E0",
     "fn_8012094C",
-    "fn_80120A08",
+    "ReleaseResource",
     "PreloadResource",
     "fn_80121210",
     "fn_801213EC",

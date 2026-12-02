@@ -34,7 +34,7 @@ extern const float lbl_806D77AC, lbl_806D77B0, lbl_806D77B8, lbl_806D7840, lbl_8
 extern const float lbl_806D7868;
 extern const float lbl_806D788C, lbl_806D7890, lbl_806D7894, lbl_806D7898;
 extern void PreloadResource(int resId);
-extern void fn_80120A08(int resId);
+extern void ReleaseResource(int resId);
 extern void SpriteAnimHandle_Destroy(void *h, int flag);
 extern void SpriteHandle_Destroy(int h);
 extern void SpriteGroup_CreateOrInit(void *out, const char *name, int mode, float a, float b);
@@ -72,9 +72,9 @@ extern void MemoryManager_TimedFree(void *p);
 
 extern "C" {
 extern void ResCtrl_Init();
-extern void fn_8013D570(void *h, float rot);
-extern void fn_8013D608(void *h, float sx, float sy, float sz);
-extern void fn_8013D660(void *h, float x, float y);
+extern void clCSModel_SetRotationY(void *h, float rot);
+extern void clCSModel_SetScale(void *h, float sx, float sy, float sz);
+extern void clCSModel_SetScreenPos(void *h, float x, float y);
 extern void fn_80192688(int id, int on);
 extern unsigned char fn_8019FE78(void *spr);
 extern void fn_8019FF8C(void *spr, short id, struct SpritePos *out);
@@ -82,7 +82,7 @@ extern void dtor_80082960();
 
 
 extern unsigned char PlayerData_AllCupsCleared3rd(void *data, int cc);
-extern void fn_8013D50C(void *h, float sx, float sy, float sz, float a);
+extern void clCSModel_SetColor(void *h, float sx, float sy, float sz, float a);
 extern int g_ccClass;
 extern int g_roundIndex;
 extern struct PlayerDataView {
@@ -140,7 +140,7 @@ extern void ClSound_PlayBgmStream(int a, int b);
 extern int fn_801932F8(void);
 extern void clStream_setVolume(int a, int v);
 extern void SpriteAnimParamBlock_Reload(void *p, int id);
-extern void fn_801FFFF4(void *h);
+extern void clMnPedalSprTask_Close(void *h);
 extern void fn_8023F1C8(void *p);
 extern void SoundMgr_Play(int id);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *p, int id, int v);
@@ -174,7 +174,7 @@ extern const float lbl_806DA870, lbl_806DA874;
 
 #include "game/types/HandleF.h"
 
-extern "C" HandleF *fn_8020007C(int a, int obj, int b);
+extern "C" HandleF *clMnPedalSprTask_Create(int a, int obj, int b);
 
 /* Four-byte sprite-group names kept as ints (the original data is a word). */
 extern "C" {
@@ -276,7 +276,7 @@ void clCSPartsConquer::Update() {
         } else {
             s = (t - 18.0f) * (0.1f * s_cupScale[f24]) / 4.0f + s_cupScale[f24];
         }
-        fn_8013D608(handle, s, s, s);
+        clCSModel_SetScale(handle, s, s, s);
         u = t / 22.0f;
         tm.color = ((int)(255.0f * u) & 0xFF) | 0xE0E02000;
         ((SpriteRef *)anims[3])->spr->t = u;
@@ -287,7 +287,7 @@ void clCSPartsConquer::Update() {
         }
         break;
     case 1:
-        fn_8013D570(handle, 0.017453292f * (3.0f * t));
+        clCSModel_SetRotationY(handle, 0.017453292f * (3.0f * t));
         if (t >= 360.0f) {
             state = 2;
             t = 0.0f;
@@ -296,8 +296,8 @@ void clCSPartsConquer::Update() {
     case 2:
         fn_8019FF8C(*(void **)anims[1], s_cupParam[f24][f3C], &pos);
         sc = (1.0f - t / 30.0f) * s_cupScale[f24];
-        fn_8013D660(handle, Lerp(320.0f, pos.x, t, 30.0f), Lerp(300.0f, pos.y, t, 30.0f));
-        fn_8013D608(handle, sc, sc, sc);
+        clCSModel_SetScreenPos(handle, Lerp(320.0f, pos.x, t, 30.0f), Lerp(300.0f, pos.y, t, 30.0f));
+        clCSModel_SetScale(handle, sc, sc, sc);
         if (t >= 30.0f) {
             state = 3;
             t = 0.0f;
@@ -363,9 +363,9 @@ clCSPartsConquer::~clCSPartsConquer() {
         delete handle;
     }
     for (i = 0; i < 8; i++) {
-        fn_80120A08(s_cupAnim[i]);
-        fn_80120A08(s_cupParam[i][0]);
-        fn_80120A08(s_cupParam[i][1]);
+        ReleaseResource(s_cupAnim[i]);
+        ReleaseResource(s_cupParam[i][0]);
+        ReleaseResource(s_cupParam[i][1]);
     }
     for (int j = 0; j < 5; j++) {
         if (anims[j]) {
@@ -416,9 +416,9 @@ clCSPartsConquer::clCSPartsConquer() {
         return;
     }
     handle = new PreviewModel(s_trophyFiles[f24][special], 1);
-    fn_8013D660(handle, 320.0f, 300.0f);
-    fn_8013D608(handle, 0.0f, 0.0f, 0.0f);
-    fn_8013D50C(handle, 1.17f, 1.17f, 1.17f, 1.0f);
+    clCSModel_SetScreenPos(handle, 320.0f, 300.0f);
+    clCSModel_SetScale(handle, 0.0f, 0.0f, 0.0f);
+    clCSModel_SetColor(handle, 1.17f, 1.17f, 1.17f, 1.0f);
     state = 0;
     t = 0.0f;
     anims[0] = 0;

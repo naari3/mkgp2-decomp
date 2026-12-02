@@ -175,7 +175,7 @@ void RumbleUpdate(); void fn_801699D8(unsigned int,unsigned char);
 void PlaySelectChangeSE(); int FlowGuide_Close(); int fn_801B8398(int);
 void KartMovement_ResetOnGoal(void*); void* KartDriver_Dtor(void*,short);
 int Sprite_AdvanceAnim(FKSprite*,float);
-void fn_80169C44(); void LObjList_Destroy(void*,int); void MemoryManager_TimedFree(void*); void fn_80120A08(int);
+void fn_80169C44(); void LObjList_Destroy(void*,int); void MemoryManager_TimedFree(void*); void ReleaseResource(int);
 }
 static inline InputState* input() { return SINGLETON_INSTANCE(g_pInputState); }
 static inline int indexed_value(const int* table, unsigned int index) { return table[index]; }
@@ -293,7 +293,7 @@ clFlowKart::~clFlowKart() {
     if (texture != 0) {
         MemoryManager_TimedFree(texture);
     }
-    fn_80120A08(0x167F);
+    ReleaseResource(0x167F);
 }
 
 int clFlowKart::Update() {

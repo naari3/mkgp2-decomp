@@ -22,7 +22,7 @@ extern const float lbl_806DAE94;
 extern int g_countdownPhase;
 extern int g_gameMode;
 void PreloadResource(int res);
-void fn_80120A08(int res);
+void ReleaseResource(int res);
 void fn_8011FAFC(ResCtrl *ctrl, int layer);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);
@@ -76,11 +76,11 @@ extern "C" void fn_80215708(void) {
 }
 
 extern "C" void fn_802156C4(void) {
-    fn_80120A08(0xB1E);
-    fn_80120A08(0xB1F);
-    fn_80120A08(0xB20);
-    fn_80120A08(0xB21);
-    fn_80120A08(0xB22);
+    ReleaseResource(0xB1E);
+    ReleaseResource(0xB1F);
+    ReleaseResource(0xB20);
+    ReleaseResource(0xB21);
+    ReleaseResource(0xB22);
 }
 
 void clRaceCountNum::Update() {

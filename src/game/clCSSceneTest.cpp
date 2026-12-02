@@ -25,8 +25,8 @@ extern "C" {
 void fn_80121210(void);
 void fn_80252D6C(void);
 void fn_80252D48(void);
-void fn_8013DBF8(void);
-void fn_8013DB9C(void);
+void PreviewModel_InitLists(void);
+void PreviewModel_FreeLists(void);
 void *FUN_8003b120(unsigned long);
 void MemoryManager_Free(void *);
 void DebugPrintf(const char *, ...);
@@ -38,13 +38,13 @@ unsigned char PlayerData_AllCupsCleared3rd(void *, int);
 void SetCourseParams(unsigned int, int, int, int);
 void fn_8011F994(int on);
 void fn_801493B0(void *d);
-void fn_8013DA00(void);
+void PreviewModel_RenderAll(void);
 void fn_8011FAB8(void);
 void HSD_StateInvalidate(int state);
 char *get_title_name(void *, int, unsigned char, int, int);
 void fn_80168A4C(void *, const char *, float, float, ...);
 char *fn_8013C26C(int, int);
-void fn_80120A08(int);
+void ReleaseResource(int);
 #ifdef __MWERKS__
 void fn_801698B4(void *, float, float, int, unsigned int);
 #else
@@ -55,7 +55,7 @@ static inline void fn_801698B4_Reordered(void *a0, float a1, float a2, int a3, u
 #endif
 void fn_80168EFC(void *, const char *, float, float, ...);
 void GXDrawDone();
-void fn_8013DB2C();
+void PreviewModel_ClearLists();
 void *ItemRes_LookupByKey_Thunk(int);
 unsigned int Item_GetDescriptorField8(unsigned int);
 unsigned int Item_GetDescriptorFieldC(unsigned int);
@@ -73,13 +73,13 @@ extern const float lbl_806D8918;
 }
 struct ParamModel;
 extern "C" {
-void fn_8013D738(ParamModel *, float, float);
-void fn_8013D660(ParamModel *, float, float);
-void fn_8013D634(ParamModel *, float, float, float);
-void fn_8013D59C(ParamModel *, float, float, float);
-void fn_8013D608(ParamModel *, float, float, float);
-void fn_8013D4B0(ParamModel *, float);
-void fn_8013DAC8(ParamModel *, int);
+void clCSModel_SetScreenScale(ParamModel *, float, float);
+void clCSModel_SetScreenPos(ParamModel *, float, float);
+void clCSModel_SetPos(ParamModel *, float, float, float);
+void clCSModel_SetRotation(ParamModel *, float, float, float);
+void clCSModel_SetScale(ParamModel *, float, float, float);
+void clCSModel_SetAlpha(ParamModel *, float);
+void PreviewModel_Queue(ParamModel *, int);
 }
 
 /* The shared 255-float table that starts many units' .rodata; nothing reads
@@ -211,7 +211,7 @@ public:
         soundId += step;
         if (soundId <= -1) soundId = 0x2aff;
         if (soundId >= 0x2b00) soundId = 0;
-        if (old != soundId) fn_80120A08(old);
+        if (old != soundId) ReleaseResource(old);
         fn_801698B4(text, 320.0f, 240.0f, soundId, 0);
         fn_80168EFC(text, "\203X\203v\203\211\203C\203gID %04d", 20.0f, 20.0f, soundId);
     }
@@ -319,7 +319,7 @@ public:
     int editRepeat;
     ParamEntry *table;
     clCSPartsGetItemTest() {
-        fn_8013DBF8();
+        PreviewModel_InitLists();
         quit = 0; text = 0; item = 1; model = 0;
         table = (ParamEntry *)FUN_8003b120(0x1e4c);
         cursor = 0; editRepeat = 0;
@@ -327,7 +327,7 @@ public:
     }
     virtual void Finish() { delete this; }
     virtual ~clCSPartsGetItemTest() {
-        fn_8013DB9C();
+        PreviewModel_FreeLists();
         if (model) {
             delete model;
         }
@@ -373,7 +373,7 @@ public:
         else if (repeat == -1) next = item - 1;
         if (next != item) {
             GXDrawDone();
-            fn_8013DB2C();
+            PreviewModel_ClearLists();
             if (model) { delete model; model = 0; }
             if (next >= 0x115) item = 1;
             else if (next <= 0) item = 0x114;
@@ -412,14 +412,14 @@ public:
         if (p->v[5] >= 360.0f) p->v[5] -= 360.0f;
         if (!model) {
             model = new ParamModel(ItemRes_LookupByKey_Thunk(item), 1);
-            fn_8013D738(model, 0.0f, 1.0f);
+            clCSModel_SetScreenScale(model, 0.0f, 1.0f);
         }
         if (model) {
-            fn_8013D660(model, 114.0f, 358.0f);
-            fn_8013D634(model, 0.02f * p->v[0], 0.02f * p->v[1], 0.02f * p->v[2]);
-            fn_8013D59C(model, 0.017453292f * p->v[3], 0.017453292f * p->v[4], 0.017453292f * p->v[5]);
+            clCSModel_SetScreenPos(model, 114.0f, 358.0f);
+            clCSModel_SetPos(model, 0.02f * p->v[0], 0.02f * p->v[1], 0.02f * p->v[2]);
+            clCSModel_SetRotation(model, 0.017453292f * p->v[3], 0.017453292f * p->v[4], 0.017453292f * p->v[5]);
             float scale = 0.02f * p->v[6];
-            fn_8013D608(model, scale, scale, scale);
+            clCSModel_SetScale(model, scale, scale, scale);
             fn_80168A4C(text, ">", 70.0f, 24.0f * (cursor + 1) + 50.0f);
             fn_80168A4C(text, "\203A\203C\203e\203\200\202m\202n %03d", 100.0f, 50.0f, item);
             fn_80168A4C(text, "\202s\202w\201F%f", 100.0f, 74.0f, p->v[0]);
@@ -451,8 +451,8 @@ public:
             fn_80168B90(text, fn_8023D938(item, 0), 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f);
             fn_80168B90(text, fn_8023D938(item, 1), 416.0f, 382.0f, 1.0f, 1.0f, 1.0f, 1.0f);
             fn_80168B90(text, fn_8023D938(item, 2), 416.0f, 402.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-            fn_8013D4B0(model, 1.0f);
-            fn_8013DAC8(model, 0);
+            clCSModel_SetAlpha(model, 1.0f);
+            PreviewModel_Queue(model, 0);
         }
     }
     virtual void Draw() {}
@@ -682,7 +682,7 @@ void clCSSceneTest::Draw() {
         if (panel->Tick()) {
             panel->Draw();
             fn_8011F994(0);
-            fn_8013DA00();
+            PreviewModel_RenderAll();
             fn_8011F994(1);
         }
         break;

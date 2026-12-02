@@ -86,7 +86,7 @@ extern void FlowTimer_Set(float level);
 extern void Sprite_Destroy(void *sprite, int flag);
 
 extern void __dt__13clFlowProcessFv(void *self, int flag);
-extern void fn_80120A08(int id);
+extern void ReleaseResource(int id);
 extern void fn_801699D8(int a, int b);
 extern void fn_80169C44(void);
 
@@ -132,8 +132,8 @@ clFlowFigure::~clFlowFigure() {
         fn_801699D8(0, 0);
         fn_801699D8(1, 0);
         fn_80169C44();
-        fn_80120A08(0x1B4C);
-        fn_80120A08(0x1E86);
+        ReleaseResource(0x1B4C);
+        ReleaseResource(0x1E86);
         Sprite_SetAnimParam(sprites[1], lbl_8049BBE8[peerCount], 0x1B18);
         Sprite_Destroy(sprites[0], 1);
         Sprite_Destroy(sprites[1], 1);

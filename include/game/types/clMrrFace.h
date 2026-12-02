@@ -50,7 +50,7 @@ extern const float lbl_806DBE60, lbl_806DBE64;
 #include "game/types/tween_set_order.h"
 void fn_8020A734(FlowFader *, int, float, float);
 float fn_8020A6CC(FlowFader *);
-void fn_80120A08(int);
+void ReleaseResource(int);
 int fn_8023DBEC(int);
 void *GetEnemyParam();
 int *AI_GetItemList(void *, int, int, int, int);

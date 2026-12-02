@@ -106,10 +106,10 @@ unsigned char IsCardValid(void);
 extern void ResCtrl_Init();
 void fn_8011F994(int layer);
 void fn_8011FAFC(void *ctrl, int layer);
-void fn_8013D4B0(void *model, float a);
-void fn_8013D570(void *m, float a);
-void fn_8013D608(void *m, float x, float y, float z);
-void fn_8013D660(void *m, float x, float y);
+void clCSModel_SetAlpha(void *model, float a);
+void clCSModel_SetRotationY(void *m, float a);
+void clCSModel_SetScale(void *m, float x, float y, float z);
+void clCSModel_SetScreenPos(void *m, float x, float y);
 void fn_8014017C(void *p);
 void fn_801F8A34(void *ctx, void *tm, int layer);
 void *fn_801F8E58(void);
@@ -140,7 +140,7 @@ extern unsigned int lbl_806D7C90;
 extern unsigned int lbl_806D7C94;
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 extern void __unexpected();
-void fn_80120A08(int id);
+void ReleaseResource(int id);
 void fn_80140810(void *p, int flag);
 extern void fn_801F8E54();
 extern unsigned int __vt__16clYTaskInterface[];
@@ -148,8 +148,8 @@ extern unsigned int __vt__16clCTaskInterface[];
 extern unsigned int __vt__19clCSResultChallenge[];
 int Clamp_Int(int v, int lo, int hi);
 int GetCoinCount(void);
-void fn_8013D634(void *m, float x, float y, float z);
-void fn_8013D738(void *m, float a, float b);
+void clCSModel_SetPos(void *m, float x, float y, float z);
+void clCSModel_SetScreenScale(void *m, float a, float b);
 extern void __ct__9clCSModelFPvUc();
 extern void fn_80140874();
 extern const float lbl_806D7C98;
@@ -315,7 +315,7 @@ extern unsigned int lbl_806D7E1C;
 extern char RaceHud_80147470_rodata_803628A8[];
 extern void HSD_StateInvalidate(int n);
 extern void fn_8011FAB8(void);
-extern void fn_8013D940(int i);
+extern void PreviewModel_RenderLayer(int i);
 extern void Stop__16clCSPartsConquerFv(void *p);
 extern void fn_80167F24(int layer, const unsigned short *s, float x, float y, ...);
 #ifdef __MWERKS__
@@ -388,8 +388,8 @@ extern unsigned int lbl_806D7E94;
 extern unsigned int lbl_806D7E98;
 extern unsigned int CSSceneGetTitle_8014ADB4_data_8048F0FC[];
 int Item_GetDescriptorFieldC(int item);
-void fn_8013D50C(void *model, float r, float g, float b, float a);
-void fn_8013DAC8(void *model, int a);
+void clCSModel_SetColor(void *model, float r, float g, float b, float a);
+void PreviewModel_Queue(void *model, int a);
 void fn_80168B90(void *obj, const char *s, float x, float y, float r, float g, float b, float a, ...);
 void fn_80168D84(void *obj, const char *s, float x, float y, float a, ...);
 const char *fn_8023D938(int item, int line);
@@ -416,7 +416,7 @@ void Sprite_Destroy(void *p, int flag);
 extern void clRom_PurgeAll();
 extern void fn_8012094C();
 extern void fn_80121210();
-extern void fn_8013DB9C();
+extern void PreviewModel_FreeLists();
 extern void fn_80169C44();
 extern unsigned int __vt__16clSceneInterface[];
 extern unsigned int __vt__17clCSSceneAccolade[];
@@ -429,8 +429,8 @@ unsigned char ServiceEnable_Get(void);
 unsigned char ServiceValue_Get(void);
 struct GtSync *SyncSlot_GetRecv(void);
 struct GtItemPose *fn_8013BE98(int id);
-void fn_8013D59C(void *m, float x, float y, float z);
-void fn_8013DBF8(void);
+void clCSModel_SetRotation(void *m, float x, float y, float z);
+void PreviewModel_InitLists(void);
 void fn_801426A0(void *self, int idx, int kart);
 void *fn_80160238(void);
 void clStream_stop(int slot);
@@ -540,13 +540,13 @@ struct ObjTrio {
     void SetColor(float a) {
         int i;
         for (i = 0; i < 3; i++) {
-            fn_8013D50C(objs[i], 2.0f, 2.0f, 2.0f, a);
+            clCSModel_SetColor(objs[i], 2.0f, 2.0f, 2.0f, a);
         }
     }
     void Apply() {
         int i;
         for (i = 0; i < 3; i++) {
-            fn_8013DAC8(objs[i], f0);
+            PreviewModel_Queue(objs[i], f0);
         }
     }
     ~ObjTrio() {
@@ -564,13 +564,13 @@ struct ObjPair {
     void SetAlpha(float a) {
         int i;
         for (i = 0; i < 2; i++) {
-            fn_8013D4B0(objs[i], a);
+            clCSModel_SetAlpha(objs[i], a);
         }
     }
     void Apply() {
         int i;
         for (i = 0; i < 2; i++) {
-            fn_8013DAC8(objs[i], f0);
+            PreviewModel_Queue(objs[i], f0);
         }
     }
     ~ObjPair() {
@@ -897,12 +897,12 @@ inline unsigned char IsCleared(int count, int round) {
 }
 
 inline void GtSetPos(VObj *o, const GtVec &p, float k) {
-    fn_8013D634(o, p.x * k, p.y * k, p.z * k);
+    clCSModel_SetPos(o, p.x * k, p.y * k, p.z * k);
 }
 
 inline void GtSetScale(VObj *o, float s, float k) {
     float v = s * k;
-    fn_8013D608(o, v, v, v);
+    clCSModel_SetScale(o, v, v, v);
 }
 
 inline ObjTrio::ObjTrio() {
@@ -916,12 +916,12 @@ inline ObjTrio::ObjTrio() {
     rot = sPumpTrioRot;
     for (i = 0; i < 3; i++) {
         objs[i] = new GtModel(ItemRes_LookupByKey_Thunk(0x32), 1);
-        fn_8013D738(objs[i], 0.0f, 1.0f);
-        fn_8013D660(objs[i], 114.0f, 358.0f);
+        clCSModel_SetScreenScale(objs[i], 0.0f, 1.0f);
+        clCSModel_SetScreenPos(objs[i], 114.0f, 358.0f);
         GtSetPos(objs[i], *pos, 0.02f);
         GtSetScale(objs[i], *scale, 0.02f);
-        fn_8013D59C(objs[i], 0.017453292f * (*rot).x, 0.017453292f * (*rot).y, 0.017453292f * (*rot).z);
-        fn_8013D50C(objs[i], 2.0f, 2.0f, 2.0f, 0.0f);
+        clCSModel_SetRotation(objs[i], 0.017453292f * (*rot).x, 0.017453292f * (*rot).y, 0.017453292f * (*rot).z);
+        clCSModel_SetColor(objs[i], 2.0f, 2.0f, 2.0f, 0.0f);
         scale++;
         pos++;
         rot++;
@@ -936,11 +936,11 @@ inline ObjPair::ObjPair() {
     objs[1] = new GtModel("it_w_09_pump_dodai.dat", 1);
     for (i = 0; i < 2; i++) {
         const GtVec &p = sPumpPairPos[i];
-        fn_8013D738(objs[i], 0.0f, 1.0f);
-        fn_8013D660(objs[i], 114.0f, 358.0f);
+        clCSModel_SetScreenScale(objs[i], 0.0f, 1.0f);
+        clCSModel_SetScreenPos(objs[i], 114.0f, 358.0f);
         GtSetPos(objs[i], p, 0.02f);
-        fn_8013D608(objs[i], 0.02f, 0.02f, 0.02f);
-        fn_8013D59C(objs[i], 0.017453292f * sPumpPairRot.x, 0.017453292f * sPumpPairRot.y, 0.017453292f * sPumpPairRot.z);
+        clCSModel_SetScale(objs[i], 0.02f, 0.02f, 0.02f);
+        clCSModel_SetRotation(objs[i], 0.017453292f * sPumpPairRot.x, 0.017453292f * sPumpPairRot.y, 0.017453292f * sPumpPairRot.z);
     }
 }
 
@@ -949,7 +949,7 @@ inline ObjPair::ObjPair() {
 #pragma use_lmw_stmw reset
 
 /* ---- 0x8014CE74..0x8014D540: result-screen 3D part holders (was
- * game/CSPartsHolders.c, merged so fn_8014D038 reaches sPumpPair* /
+ * game/CSPartsHolders.c, merged so PumpPair_Init reaches sPumpPair* /
  * "it_w_09_pump.dat" through the section anchor, docs/regalloc_patterns.md §13). */
 #pragma use_lmw_stmw on
 
@@ -999,7 +999,7 @@ struct ResultScene {
 };
 
 extern "C" {
-TripleHolder *fn_8014D344(TripleHolder *h, int arg, float x, float y, float s);
+TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float y, float s);
 
 }
 
@@ -1078,7 +1078,7 @@ extern "C" void fn_8014D4B8(RunnerOwner *o) {
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
-extern "C" TripleHolder *fn_8014D344(TripleHolder *h, int arg, float x, float y, float s) {
+extern "C" TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float y, float s) {
     float *scale = (float *)((char *)CSSceneGetTitle_8014ADB4_rodata_80362D90 + 0xEB8);
     PartVec *pos = (PartVec *)((char *)CSSceneGetTitle_8014ADB4_rodata_80362D90 + 0xE70);
     PartVec *rot = (PartVec *)((char *)CSSceneGetTitle_8014ADB4_rodata_80362D90 + 0xE94);
@@ -1090,12 +1090,12 @@ extern "C" TripleHolder *fn_8014D344(TripleHolder *h, int arg, float x, float y,
     k = lbl_806D7EF4;
     for (i = 0; i < 3; i++) {
         c->parts[0] = (Part3D *)new PreviewPart((void *)ItemRes_LookupByKey_Thunk(0x32), 1);
-        fn_8013D738(c->parts[0], lbl_806D7E30, lbl_806D7E2C);
-        fn_8013D660(c->parts[0], x, y);
-        fn_8013D634(c->parts[0], pos->x * s, pos->y * s, pos->z * s);
-        fn_8013D608(c->parts[0], *scale * s, *scale * s, *scale * s);
-        fn_8013D59C(c->parts[0], k * rot->x, k * rot->y, k * rot->z);
-        fn_8013D50C(c->parts[0], lbl_806D7EE4, lbl_806D7EE4, lbl_806D7EE4, lbl_806D7E30);
+        clCSModel_SetScreenScale(c->parts[0], lbl_806D7E30, lbl_806D7E2C);
+        clCSModel_SetScreenPos(c->parts[0], x, y);
+        clCSModel_SetPos(c->parts[0], pos->x * s, pos->y * s, pos->z * s);
+        clCSModel_SetScale(c->parts[0], *scale * s, *scale * s, *scale * s);
+        clCSModel_SetRotation(c->parts[0], k * rot->x, k * rot->y, k * rot->z);
+        clCSModel_SetColor(c->parts[0], lbl_806D7EE4, lbl_806D7EE4, lbl_806D7EE4, lbl_806D7E30);
         scale++;
         pos++;
         rot++;
@@ -1118,36 +1118,36 @@ extern "C" void fn_8014D2AC(void) {
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
-extern "C" void fn_8014D250(TripleHolder *h) {
+extern "C" void ItemTrio_Queue(TripleHolder *h) {
     int i;
 
     for (i = 0; i < 3; i++) {
-        fn_8013DAC8(h->parts[i], h->arg);
+        PreviewModel_Queue(h->parts[i], h->arg);
     }
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
-extern "C" void fn_8014D1E0(TripleHolder *h, float a) {
+extern "C" void ItemTrio_SetAlpha(TripleHolder *h, float a) {
     int i;
 
     for (i = 0; i < 3; i++) {
-        fn_8013D50C(h->parts[i], 2.0f, 2.0f, 2.0f, a);
+        clCSModel_SetColor(h->parts[i], 2.0f, 2.0f, 2.0f, a);
     }
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
-extern "C" ObjPair *fn_8014D038(ObjPair *h, int arg, float x, float y, float s) {
+extern "C" ObjPair *PumpPair_Init(ObjPair *h, int arg, float x, float y, float s) {
     int i;
     h->f0 = arg;
     h->objs[0] = new GtModel("it_w_09_pump.dat", 1);
     h->objs[1] = new GtModel("it_w_09_pump_dodai.dat", 1);
     for (i = 0; i < 2; i++) {
         const GtVec &p = sPumpPairPos[i];
-        fn_8013D738(h->objs[i], 0.0f, 1.0f);
-        fn_8013D660(h->objs[i], x, y);
+        clCSModel_SetScreenScale(h->objs[i], 0.0f, 1.0f);
+        clCSModel_SetScreenPos(h->objs[i], x, y);
         GtSetPos(h->objs[i], p, s);
-        fn_8013D608(h->objs[i], s, s, s);
-        fn_8013D59C(h->objs[i], 0.017453292f * sPumpPairRot.x, 0.017453292f * sPumpPairRot.y, 0.017453292f * sPumpPairRot.z);
+        clCSModel_SetScale(h->objs[i], s, s, s);
+        clCSModel_SetRotation(h->objs[i], 0.017453292f * sPumpPairRot.x, 0.017453292f * sPumpPairRot.y, 0.017453292f * sPumpPairRot.z);
     }
     return h;
 }
@@ -1166,25 +1166,25 @@ extern "C" void fn_8014CFA0(void) {
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
-extern "C" void fn_8014CF44(PairHolder *h) {
+extern "C" void PumpPair_Queue(PairHolder *h) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        fn_8013DAC8(h->parts[i], h->arg);
+        PreviewModel_Queue(h->parts[i], h->arg);
     }
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
-extern "C" void fn_8014CEE8(PairHolder *h, float t) {
+extern "C" void PumpPair_SetAlpha(PairHolder *h, float t) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        fn_8013D4B0(h->parts[i], t);
+        clCSModel_SetAlpha(h->parts[i], t);
     }
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
-extern "C" clCSSceneAccolade *fn_8014CEAC(void) {
+extern "C" clCSSceneAccolade *clCSSceneAccolade_Create(void) {
     return new clCSSceneAccolade();
 }
 #pragma use_lmw_stmw reset
@@ -1206,7 +1206,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     unsigned char sync;
     int i;
 
-    fn_8013DBF8();
+    PreviewModel_InitLists();
     InitRumbleController(1);
     f8 = (VObj14 *)new GtRankList(1);
     f2D = 1;
@@ -1324,16 +1324,16 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
             f6C->SetAlpha(0.0f);
         } else {
             f3C = new GtModel(ItemRes_LookupByKey_Thunk(item), 1);
-            fn_8013D738(f3C, 0.0f, 1.0f);
-            fn_8013D660(f3C, 114.0f, 358.0f);
-            fn_8013D634(f3C, 0.02f * pose->pos[0], 0.02f * pose->pos[1], 0.02f * pose->pos[2]);
-            fn_8013D59C(f3C, 0.017453292f * pose->rot[0], 0.017453292f * pose->rot[1], 0.017453292f * pose->rot[2]);
+            clCSModel_SetScreenScale(f3C, 0.0f, 1.0f);
+            clCSModel_SetScreenPos(f3C, 114.0f, 358.0f);
+            clCSModel_SetPos(f3C, 0.02f * pose->pos[0], 0.02f * pose->pos[1], 0.02f * pose->pos[2]);
+            clCSModel_SetRotation(f3C, 0.017453292f * pose->rot[0], 0.017453292f * pose->rot[1], 0.017453292f * pose->rot[2]);
             {
                 float s = 0.02f * pose->scale;
-                fn_8013D608(f3C, s, s, s);
+                clCSModel_SetScale(f3C, s, s, s);
             }
             if (item == 0x81) {
-                fn_8013D50C(f3C, 1.3f, 1.3f, 1.3f, 0.0f);
+                clCSModel_SetColor(f3C, 1.3f, 1.3f, 1.3f, 0.0f);
             }
         }
     }
@@ -1375,7 +1375,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
 #pragma use_lmw_stmw on
 clCSSceneAccolade::~clCSSceneAccolade() {
     clCSSceneAccolade *self = this;
-        fn_8013DB9C();
+        PreviewModel_FreeLists();
         if (self->f64 != 0) {
             Sprite_Destroy(self->f64, 1);
             self->f64 = 0;
@@ -1450,8 +1450,8 @@ void clCSSceneAccolade::DrawItem(float alpha) {
         self->f6C->SetAlpha(alpha);
         self->f6C->Apply();
     } else {
-        fn_8013D4B0(self->f3C, alpha);
-        fn_8013DAC8(self->f3C, 1);
+        clCSModel_SetAlpha(self->f3C, alpha);
+        PreviewModel_Queue(self->f3C, 1);
     }
     self->f64->alpha = alpha;
 }
@@ -1848,7 +1848,7 @@ void clCSSceneAccolade::Draw()
             fn_801A0004(self->f64);
         }
         for (i = 0; i < 8; i++) {
-            fn_8013D940(i);
+            PreviewModel_RenderLayer(i);
         }
         HSD_StateInvalidate(-1);
     }

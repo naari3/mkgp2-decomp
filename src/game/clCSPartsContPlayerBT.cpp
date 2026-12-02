@@ -32,7 +32,7 @@ void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnim *s, int key, int value);
 void fn_8019FF6C(AnimObj *o, int loop);
 void fn_801A0004(AnimObj *o);
 void Sprite_AdvanceAnim(AnimObj *o, float step);
-void fn_80120A08(int res);
+void ReleaseResource(int res);
 int GetDisplayBufferIndex(void);
 }
 
@@ -207,14 +207,14 @@ clCSPartsContPlayerBT::~clCSPartsContPlayerBT() {
             icons[i] = 0;
         }
     }
-    fn_80120A08(0x157B);
-    fn_80120A08(0x1579);
-    fn_80120A08(0x157A);
-    fn_80120A08(0x156C);
-    fn_80120A08(0x156B);
-    fn_80120A08(0x1567);
-    fn_80120A08(0x156D);
-    fn_80120A08(0x1575);
+    ReleaseResource(0x157B);
+    ReleaseResource(0x1579);
+    ReleaseResource(0x157A);
+    ReleaseResource(0x156C);
+    ReleaseResource(0x156B);
+    ReleaseResource(0x1567);
+    ReleaseResource(0x156D);
+    ReleaseResource(0x1575);
 }
 
 clCSPartsContPlayerBT::clCSPartsContPlayerBT() {

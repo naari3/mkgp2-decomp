@@ -19,7 +19,7 @@ void clResultType00::Enter(unsigned int state) {
         switch (state) {
         case 0:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
-            self->child=fn_8014CEAC(); break;
+            self->child=clCSSceneAccolade_Create(); break;
         case 1:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
             fn_8021A0DC(lbl_806D1A60); self->child=fn_80160238(); break;

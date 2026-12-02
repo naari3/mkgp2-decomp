@@ -139,9 +139,9 @@ void SetCourseScene3D(void *scene);
 int MiniGame_GetTimerValue(void);
 void PreloadEffectResources(int id);
 float *MiniGame_GetCourseData(void);
-void fn_8013D738(void *obj, float a, float b);
-void fn_8013D608(void *obj, float x, float y, float z);
-void fn_8013D634(void *obj, float x, float y, float z);
+void clCSModel_SetScreenScale(void *obj, float a, float b);
+void clCSModel_SetScale(void *obj, float x, float y, float z);
+void clCSModel_SetPos(void *obj, float x, float y, float z);
 void InitRumbleController(int arg);
 void fn_801699D8(int a, int b);
 }
@@ -264,13 +264,13 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
     spin = lbl_806DAD7C;
     sparkle = 0;
     markers[0] = new LandingMarker(m0, 1);
-    fn_8013D738(markers[0], lbl_806DAD7C, lbl_806DAD70);
-    fn_8013D608(markers[0], lbl_806DAE0C, lbl_806DAE0C, lbl_806DAE0C);
-    fn_8013D634(markers[0], pos->x, pos->y, pos->z);
+    clCSModel_SetScreenScale(markers[0], lbl_806DAD7C, lbl_806DAD70);
+    clCSModel_SetScale(markers[0], lbl_806DAE0C, lbl_806DAE0C, lbl_806DAE0C);
+    clCSModel_SetPos(markers[0], pos->x, pos->y, pos->z);
     markers[1] = new LandingMarker(m1, 1);
-    fn_8013D738(markers[1], lbl_806DAD7C, lbl_806DAD70);
-    fn_8013D608(markers[1], lbl_806DAE0C, lbl_806DAE0C, lbl_806DAE0C);
-    fn_8013D634(markers[1], pos->x, pos->y, pos->z);
+    clCSModel_SetScreenScale(markers[1], lbl_806DAD7C, lbl_806DAD70);
+    clCSModel_SetScale(markers[1], lbl_806DAE0C, lbl_806DAE0C, lbl_806DAE0C);
+    clCSModel_SetPos(markers[1], pos->x, pos->y, pos->z);
     for (i = 0; i < 15; i++) {
         cells[i].x = cells2[i].x = xs[i % 5];
         cells[i].y = cells2[i].y = ys[i / 5];
@@ -1099,18 +1099,18 @@ static inline VObj *GetItemBoxMan() {
     return SINGLETON_INSTANCE(lbl_806D10D0);
 }
 
-extern "C" { void fn_8013D660(LandingMarker *,float,float); void fn_8013D570(LandingMarker *,float); void fn_8013D4B0(LandingMarker *,float); }
+extern "C" { void clCSModel_SetScreenPos(LandingMarker *,float,float); void clCSModel_SetRotationY(LandingMarker *,float); void clCSModel_SetAlpha(LandingMarker *,float); }
 static inline void DrawDigit(LandingGrid *d, GridCell *g) {
     GridCell *h = g;
-    fn_8013D660(d->markers[0], h->x, g->y);
-    fn_8013D570(d->markers[0], lbl_806DADD8 * h->rot);
-    fn_8013D4B0(d->markers[0], h->alpha);
+    clCSModel_SetScreenPos(d->markers[0], h->x, g->y);
+    clCSModel_SetRotationY(d->markers[0], lbl_806DADD8 * h->rot);
+    clCSModel_SetAlpha(d->markers[0], h->alpha);
     d->markers[0]->Draw();
     for (int i = 0; i < 5; i++) {
         GridSlot *t = &h->slots[i];
         if (t->age >= 0) {
-            fn_8013D660(d->markers[1], t->x, t->y);
-            fn_8013D4B0(d->markers[1], lbl_806DAD70 - (float)t->age / lbl_806DADDC);
+            clCSModel_SetScreenPos(d->markers[1], t->x, t->y);
+            clCSModel_SetAlpha(d->markers[1], lbl_806DAD70 - (float)t->age / lbl_806DADDC);
             d->markers[1]->Draw();
         }
     }

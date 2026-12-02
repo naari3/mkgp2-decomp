@@ -453,9 +453,9 @@ clFlowCCDate::~clFlowCCDate() {
         if (text[i] != 0) { delete text[i]; text[i] = 0; }
     }
     if (indicator != 0) { delete indicator; indicator = 0; }
-    fn_80120A08(0x15F7);
-    fn_80120A08(0x15F6);
-    fn_80120A08(0x1ECD);
+    ReleaseResource(0x15F7);
+    ReleaseResource(0x15F6);
+    ReleaseResource(0x1ECD);
 }
 
 int clFlowCCDate::Update() {
@@ -651,7 +651,7 @@ clFlowCCItem::~clFlowCCItem() {
     }
     SpriteHandle_Destroy(handle);
     for (int i = 0; i < 60; i++) SpriteHandle_Destroy(handles[i]);
-    fn_80120A08(0x1E3D);
+    ReleaseResource(0x1E3D);
     if (indicator != 0) { delete indicator; indicator = 0; }
 }
 
@@ -761,7 +761,7 @@ void clFlowCCItem::OnHidden() {}
 
 void clFlowCCItem::SlideOut() {
     for (int id = 0x1ECD; id < 0x23CD; id += 2) {
-        fn_80120A08(id);
+        ReleaseResource(id);
     }
 }
 
@@ -856,21 +856,21 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
 clFlowCCCharaItem::~clFlowCCCharaItem() {
     PlayerData *pd = &g_playerData;
     if (which == 1) {
-        for (int id = 0x1ECD; id <= 0x23CD; id += 2) fn_80120A08(id);
+        for (int id = 0x1ECD; id <= 0x23CD; id += 2) ReleaseResource(id);
     }
     for (int i = 0; i < 6; i++) {
         if ((int)kCharaGroups[which][i] == -1) {
-            fn_80120A08((short)Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(pd, fn_8023D844(0, 0)), 0));
+            ReleaseResource((short)Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(pd, fn_8023D844(0, 0)), 0));
         } else {
             for (int j = 0; j < 5; j++) {
                 int index = fn_8023D844(kCharaGroups[which][i], j + 1);
-                fn_80120A08((short)Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(pd, index), 0));
+                ReleaseResource((short)Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(pd, index), 0));
             }
         }
     }
     for (int i = 0; i < 6; i++) {
-        fn_80120A08(kCharaFrames[which][i][0]);
-        fn_80120A08(kCharaFrames[which][i][1]);
+        ReleaseResource(kCharaFrames[which][i][0]);
+        ReleaseResource(kCharaFrames[which][i][1]);
     }
     for (int i = 0; i < 11; i++) {
         if (grp[i] != 0) { SpriteAnimHandle_Destroy(grp[i], 1); grp[i] = 0; }
@@ -1096,12 +1096,12 @@ clFlowCCGP::~clFlowCCGP() {
         }
         PlayerData *pd = &g_playerData;
         if (PlayerData_AllCupsCleared3rd(pd, 0) == 1 || PlayerData_AllCupsCleared3rd(pd, 1) == 1 || PlayerData_AllCupsCleared3rd(pd, 2) == 1) {
-            fn_80120A08(0x15F4);
+            ReleaseResource(0x15F4);
         }
     }
-    fn_80120A08(0x15FD);
-    fn_80120A08(0x15D7);
-    fn_80120A08(0x15DB);
+    ReleaseResource(0x15FD);
+    ReleaseResource(0x15D7);
+    ReleaseResource(0x15DB);
     for (int i = 0; i < 9; i++) {
         if (grp[i] != 0) {
             SpriteAnimHandle_Destroy(grp[i], 1);
@@ -1263,8 +1263,8 @@ clFlowCCBattle::~clFlowCCBattle() {
         }
     }
     for (int i = 0; i < 10; i++) {
-        fn_80120A08(i + 0x15A6);
-        fn_80120A08(i + 0x159B);
+        ReleaseResource(i + 0x15A6);
+        ReleaseResource(i + 0x159B);
     }
 }
 
@@ -1398,7 +1398,7 @@ clFlowCardCheck::~clFlowCardCheck() {
     FlowTimer_Set(-1.0f);
     PlayerData *pd = &g_playerData;
     for (int i = 0; i < 60; i++) {
-        fn_80120A08(CardRes(pd, i));
+        ReleaseResource(CardRes(pd, i));
     }
     for (int i = 0; i < 8; i++) {
         if (pages[i] != 0) {

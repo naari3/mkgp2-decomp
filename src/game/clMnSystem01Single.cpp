@@ -9,7 +9,7 @@ void clMnSystem01Single::Draw() {
 }
 
 void clMnSystem01Single::Update() {
-    fn_80202A24();
+    clMnLabelManager_Update();
     list.p->Update();
     if (task == 0) {
         if (state == -1 && fn_8020A788(fade.p) == 0xFF) {
@@ -123,12 +123,12 @@ clMnSystem01Single::~clMnSystem01Single() {
 
 
 static inline void AddInitialTask(FlowSceneList *l) {
-    fn_801F4DF0(l, fn_80201A48(0), 2);
+    fn_801F4DF0(l, clMnBackTask_Create(0), 2);
 }
 
 clMnSystem01Single::clMnSystem01Single() : list(new SceneListImpl), fade(new FlowFaderI), task(0), state(0) {
     clMnLabelManager_Load(0);
-    fn_80202B48(0);
+    clMnLabel_Add(0);
     switch (lbl_806D1A30) {
     case 1:
         state = 0xB;
@@ -174,7 +174,7 @@ clMnSystem01Single::clMnSystem01Single() : list(new SceneListImpl), fade(new Flo
                 task = fn_801FA024();
                 break;
             case 5:
-                fn_80202A5C(0xF);
+                clMnLabel_Select(0xF);
                 task = fn_8015B6D0();
                 break;
             case 7:

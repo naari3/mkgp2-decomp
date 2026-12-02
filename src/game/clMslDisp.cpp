@@ -1,4 +1,4 @@
-extern "C" void fn_80120A08(int);
+extern "C" void ReleaseResource(int);
 extern "C" void PreloadResource(int);
 extern "C" const float lbl_806DBEDC;
 
@@ -11,7 +11,7 @@ public:
 };
 
 clMslDisp::~clMslDisp() {
-    fn_80120A08(0x1CB6);
+    ReleaseResource(0x1CB6);
 }
 
 clMslDisp::clMslDisp() {

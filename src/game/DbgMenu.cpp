@@ -168,7 +168,7 @@ extern InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
 extern void OverlayText(int layer, int flag, int row, char *fmt, ...);
 extern void fn_8002CFB8(int r, int g, int b, int a);
 extern void PreloadResource(int id);
-extern void fn_80120A08(int id);
+extern void ReleaseResource(int id);
 extern void DrawManager_GetOrCreate(void);
 extern void fn_80121210(void);
 extern void DMAChannelManager_Init(void);
@@ -195,19 +195,19 @@ extern void SetTimerModeEnabled(int on);
 extern void SetReverseRoundFlag(int on);
 extern void fn_80209AC4(int a, int b);
 extern int fn_80209A84(void);
-extern void fn_8013DBF8(void);
-extern void fn_8013DB9C(void);
+extern void PreviewModel_InitLists(void);
+extern void PreviewModel_FreeLists(void);
 extern ScaleVec *fn_8013BE98(int item);
 extern void *ItemRes_LookupByKey_Thunk(int item);
 extern void __ct__9clCSModelFPvUc(void *p, void *res, int a);
-extern void fn_8013D738(DbgModel *p, float a, float b);
-extern void fn_8013D660(DbgModel *p, float a, float b);
-extern void fn_8013D634(DbgModel *p, float x, float y, float z);
-extern void fn_8013D59C(DbgModel *p, float x, float y, float z);
-extern void fn_8013D608(DbgModel *p, float x, float y, float z);
-extern void fn_8013D4B0(DbgModel *p, float t);
-extern void fn_8013DAC8(DbgModel *p, int a);
-extern void fn_8013D940(int a);
+extern void clCSModel_SetScreenScale(DbgModel *p, float a, float b);
+extern void clCSModel_SetScreenPos(DbgModel *p, float a, float b);
+extern void clCSModel_SetPos(DbgModel *p, float x, float y, float z);
+extern void clCSModel_SetRotation(DbgModel *p, float x, float y, float z);
+extern void clCSModel_SetScale(DbgModel *p, float x, float y, float z);
+extern void clCSModel_SetAlpha(DbgModel *p, float t);
+extern void PreviewModel_Queue(DbgModel *p, int a);
+extern void PreviewModel_RenderLayer(int a);
 extern int Item_GetDescriptorField0(int item, int a);
 #ifdef __MWERKS__
 extern void fn_801695E0(int a, int id, int b, float x, float y, float z);
@@ -815,17 +815,17 @@ public:
         if (p->flags & 1) {
             ScaleVec *v;
             void *m;
-            fn_8013DBF8();
+            PreviewModel_InitLists();
             v = fn_8013BE98(p->item);
             m = new MenuItemModel(ItemRes_LookupByKey_Thunk(p->item), 1);
             p->model = (DbgModel *)m;
-            fn_8013D738(p->model, 0.0f, 1.0f);
-            fn_8013D660(p->model, 114.0f, 358.0f);
-            fn_8013D634(p->model, 0.02f * v->a[0], 0.02f * v->a[1], 0.02f * v->a[2]);
-            fn_8013D59C(p->model, 0.017453292f * v->b[0], 0.017453292f * v->b[1], 0.017453292f * v->b[2]);
+            clCSModel_SetScreenScale(p->model, 0.0f, 1.0f);
+            clCSModel_SetScreenPos(p->model, 114.0f, 358.0f);
+            clCSModel_SetPos(p->model, 0.02f * v->a[0], 0.02f * v->a[1], 0.02f * v->a[2]);
+            clCSModel_SetRotation(p->model, 0.017453292f * v->b[0], 0.017453292f * v->b[1], 0.017453292f * v->b[2]);
             {
                 float s = 0.02f * v->c;
-                fn_8013D608(p->model, s, s, s);
+                clCSModel_SetScale(p->model, s, s, s);
             }
             PreloadResource(0x14E2);
         }
@@ -1202,7 +1202,7 @@ unsigned char clHidaka_test00::Update()
     }
     OverlayText(2, 0, 0, lbl_806D5914, DbgMenu_bss_806D14C4);
     if (prev != DbgMenu_bss_806D14C4) {
-        fn_80120A08(prev);
+        ReleaseResource(prev);
     }
     ResCtrl r;
     fn_80121E10(&r);
@@ -2014,8 +2014,8 @@ unsigned char clHidaka_test12::Update()
     }
     if (self->flags & 1) {
         fn_801695E0(0, 0x14E2, 0, 113.0f, 374.0f, 1.0f);
-        fn_8013D4B0(self->model, 1.0f);
-        fn_8013DAC8(self->model, 7);
+        clCSModel_SetAlpha(self->model, 1.0f);
+        PreviewModel_Queue(self->model, 7);
     }
     if (self->flags & 2) {
         fn_801695E0(0, 0x14E2, 0, 413.0f, 374.0f, 1.0f);
@@ -2029,7 +2029,7 @@ void clHidaka_test12::Draw()
     clHidaka_test12 *self = this;
     if (self->flags & 1) {
         fn_8011FAB8();
-        fn_8013D940(7);
+        PreviewModel_RenderLayer(7);
     }
     if (self->flags & 2) {
         fn_8011FAB8();
@@ -2041,12 +2041,12 @@ clHidaka_test12::~clHidaka_test12()
     clHidaka_test12 *self = this;
     if (self->flags & 1) {
         delete self->model;
-        fn_8013DB9C();
-        fn_80120A08(0x14E2);
+        PreviewModel_FreeLists();
+        ReleaseResource(0x14E2);
     }
     if (self->flags & 2) {
-        fn_80120A08(0x14E2);
-        fn_80120A08(Item_GetDescriptorField0(self->item, 0));
+        ReleaseResource(0x14E2);
+        ReleaseResource(Item_GetDescriptorField0(self->item, 0));
     }
 }
 

@@ -10,7 +10,7 @@ void fn_8020A734(FlowFaderF *,int,float,float);
 float fn_8020A6CC(FlowFaderF *);
 int fn_8020A788(FlowFaderI *);
 void fn_8020A7CC(FlowFaderI *,int,int,int);
-void fn_80120A08(int);
+void ReleaseResource(int);
 void SpriteHandle_SetActiveFlag(int,int);
 void SpriteHandle_RecomputeCull(int);
 void SpriteHandle_SetCornerAlpha(int,unsigned char);
@@ -107,7 +107,7 @@ void clRnkDisp::Update() {
     case 6:
         if(scale.p->Done()) {
             state=8;
-            fn_80120A08(0xB23);
+            ReleaseResource(0xB23);
             for(int i=0;i<2;i++) { SpriteHandle_SetActiveFlag(sprites[i],0); SpriteHandle_RecomputeCull(sprites[i]); }
             return;
         }

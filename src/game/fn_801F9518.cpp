@@ -1,10 +1,10 @@
 #include "game/TextDraw801F.h"
 
-extern "C" void fn_80120A08(int);
+extern "C" void ReleaseResource(int);
 
 static inline void ReleaseGlyph(unsigned short id) {
     GlyphDraw801F *glyph = &lbl_804E5590[id];
-    fn_80120A08(glyph->largeResource);
+    ReleaseResource(glyph->largeResource);
 }
 
 extern "C" void fn_801F9518(void *object) {

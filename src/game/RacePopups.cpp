@@ -21,7 +21,7 @@ void fn_8011F744(int sprite, float sx, float sy);
 void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
 int fn_8020A788(FlowFader *fader);
 void PreloadResource(int id);
-void fn_80120A08(int id);
+void ReleaseResource(int id);
 }
 
 struct clYTaskInterface {
@@ -65,18 +65,18 @@ clStartGo::~clStartGo() {
 }
 
 #pragma dont_inline on
-extern "C" clStartGo *fn_802518EC(int layer, int id) {
+extern "C" clStartGo *clStartGo_Create(int layer, int id) {
     return new clStartGo(layer, id);
 }
 #pragma dont_inline reset
 
-extern "C" void fn_802518C8(void) {
+extern "C" void clStartGo_Load(void) {
     PreloadResource(0x13A6);
 }
 
-extern "C" void fn_8025189C(void) {
-    fn_80120A08(0x13A6);
-    fn_80120A08(0x13AF);
+extern "C" void clStartGo_Unload(void) {
+    ReleaseResource(0x13A6);
+    ReleaseResource(0x13AF);
 }
 
 void clStartGo::Update() {
@@ -144,16 +144,16 @@ clStartNum::~clStartNum() {
     }
 }
 
-extern "C" clStartNum *fn_802512D0(int kind, int layer, int id) {
+extern "C" clStartNum *clStartNum_Create(int kind, int layer, int id) {
     return new clStartNum(kind, layer, id);
 }
 
-extern "C" void fn_802512AC(void) {
+extern "C" void clStartNum_Load(void) {
     PreloadResource(0x13A3);
 }
 
-extern "C" void fn_80251288(void) {
-    fn_80120A08(0x13A3);
+extern "C" void clStartNum_Unload(void) {
+    ReleaseResource(0x13A3);
 }
 
 void clStartNum::Update() {

@@ -565,11 +565,11 @@ clCSPartsGetTitle::~clCSPartsGetTitle() {
     SpriteHandle_Destroy(sprite);
     fn_801699D8(0, 0);
     fn_80169C44();
-    fn_80120A08(0x971);
-    fn_80120A08(0x972);
-    fn_80120A08(0x1ad9);
-    fn_80120A08(0x1ada);
-    fn_80120A08(0x152c);
+    ReleaseResource(0x971);
+    ReleaseResource(0x972);
+    ReleaseResource(0x1ad9);
+    ReleaseResource(0x1ada);
+    ReleaseResource(0x152c);
     fn_80232284(ItemMsg_Get(), -1.0f);
 }
 

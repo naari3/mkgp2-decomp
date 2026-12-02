@@ -42,12 +42,12 @@ extern int lbl_803BFF40[], lbl_806D00D0, lbl_806D00D8, lbl_806D00E0, lbl_806D00F
 void *GetInputManager(); CardInput *InputMgr_GetPlayer(void *,int);
 CardMode *fn_801DAEC0(); void MsgPopup_Close();
 void fn_8020A7CC(void *,int,int,int);
-void fn_801FEF18(void *,int); void fn_80202A5C(int);
-void fn_802043B8(void *,int); void fn_801FFFF4(void *); void fn_80201148(void *); int MsgPopup_GetCurrent();
+void clMnTimeSprTask_SetTimer(void *,int); void clMnLabel_Select(int);
+void fn_802043B8(void *,int); void clMnPedalSprTask_Close(void *); void clMnHandleTask_Close(void *); int MsgPopup_GetCurrent();
 char *fn_801FE404(); int Sci2Card_GetUnpackStatusCode(); unsigned char Sci2Card_GetReceiptTestFlag();
 void MsgPopup_Open(int); void *fn_801FC1E0(int); unsigned char ServiceValue_Get();
-void *fn_801FF00C(int,int); void *fn_8020007C(int,int,int); void *fn_802011D0(int,int); void *fn_801FB634(int);
-void fn_80120A08(int);
+void *clMnTimeSprTask_Create(int,int); void *clMnPedalSprTask_Create(int,int,int); void *clMnHandleTask_Create(int,int); void *fn_801FB634(int);
+void ReleaseResource(int);
 }
 
 struct clMnCard : clSceneInterface {
@@ -73,7 +73,7 @@ struct clMnCard : clSceneInterface {
 void clMnCardT0::Finish() { delete this; }
 clMnCardT0::~clMnCardT0() {
     fn_801F4D3C(seq.p);
-    fn_80120A08(0x72F); fn_80120A08(0x734); fn_80120A08(0x730);
+    ReleaseResource(0x72F); ReleaseResource(0x734); ReleaseResource(0x730);
 }
 void clMnCardT0::Start() { clMnCardT0 *self = this;
 
@@ -89,19 +89,19 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
     mode = *(int *)(fn_801FE404() + 0x16C);
     {
         StepSeq *seq = (StepSeq *)self->seq.p;
-        seq->Add(fn_801FF00C(0, 8), 0);
+        seq->Add(clMnTimeSprTask_Create(0, 8), 0);
     }
     p = fn_801F4DC0(self->seq.p, 8);
     if (p != 0) {
-        fn_801FEF18(fn_80271340(p, 0, &lbl_806D00D0, &lbl_806D00C8, 0), lbl_803BFF40[0] + 1);
+        clMnTimeSprTask_SetTimer(fn_80271340(p, 0, &lbl_806D00D0, &lbl_806D00C8, 0), lbl_803BFF40[0] + 1);
     }
     {
         StepSeq *seq = (StepSeq *)self->seq.p;
-        seq->Add(fn_8020007C(0, 0, 9), 0x32);
+        seq->Add(clMnPedalSprTask_Create(0, 0, 9), 0x32);
     }
     {
         StepSeq *seq = (StepSeq *)self->seq.p;
-        seq->Add(fn_802011D0(0, 0xA), 0x32);
+        seq->Add(clMnHandleTask_Create(0, 0xA), 0x32);
     }
     if (mode == 2) {
         StepSeq *seq = (StepSeq *)self->seq.p;
@@ -125,7 +125,7 @@ void clMnCardT0::Advance() { clMnCardT0 *self = this;
     int n = 0;
     if (p) n = *(int *)(fn_80271340(p, 0, &lbl_806D00F0, &lbl_806D00C8, 0) + 0x20);
     void *o = fn_801F4DC0(self->seq.p, 8);
-    if (o) fn_801FEF18(fn_80271340(o, 0, &lbl_806D00D0, &lbl_806D00C8, 0), n);
+    if (o) clMnTimeSprTask_SetTimer(fn_80271340(o, 0, &lbl_806D00D0, &lbl_806D00C8, 0), n);
     if (!p) {
         p = (void *)*(int *)(fn_801FE404() + 0x16C);
         if (self->result == 0) {
@@ -134,7 +134,7 @@ void clMnCardT0::Advance() { clMnCardT0 *self = this;
                 else {
                     p = self->seq.p;
                     ((StepSeq *)p)->Add(new Obj801FA6A4(0, 4), 0);
-                    fn_80202A5C(0x10);
+                    clMnLabel_Select(0x10);
                     self->state = 5;
                 }
             } else self->state = 8;
@@ -147,7 +147,7 @@ void clMnCardT0::Advance() { clMnCardT0 *self = this;
             p = self->seq.p;
             ((StepSeq *)p)->Add(fn_801FC1E0(3), 0);
             self->state = 4;
-            fn_80202A5C(0x11);
+            clMnLabel_Select(0x11);
         }
     }
 }
@@ -172,8 +172,8 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
         if (self->fade.p->b >= self->fade.p->a) {
             fn_8020A7CC(self->fade.p, 0, 0, 1);
             if (fn_801F4DC0(self->seq.p, 4)) {
-                self->state = 5; fn_80202A5C(0x10);
-            } else { self->state = 3; fn_80202A5C(0x12); }
+                self->state = 5; clMnLabel_Select(0x10);
+            } else { self->state = 3; clMnLabel_Select(0x12); }
         }
         break;
     case 3: Advance(); break;
@@ -183,7 +183,7 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
         n4 = 0;
         if (p4) n4 = *(int *)(fn_80271340(p4, 0, &lbl_806D00F8, &lbl_806D00C8, 0) + 0x20);
         void *q = fn_801F4DC0(self->seq.p, 8);
-        if (q) fn_801FEF18(fn_80271340(q, 0, &lbl_806D00D0, &lbl_806D00C8, 0), n4);
+        if (q) clMnTimeSprTask_SetTimer(fn_80271340(q, 0, &lbl_806D00D0, &lbl_806D00C8, 0), n4);
         if (!p4) self->state = 8;
         break;
     }
@@ -194,16 +194,16 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
         n = 0;
         if (p) n = *(int *)(fn_80271340(p, 0, &lbl_806D0100, &lbl_806D00C8, 0) + 0x20);
         void *q = fn_801F4DC0(self->seq.p, 8);
-        if (q) fn_801FEF18(fn_80271340(q, 0, &lbl_806D00D0, &lbl_806D00C8, 0), n);
+        if (q) clMnTimeSprTask_SetTimer(fn_80271340(q, 0, &lbl_806D00D0, &lbl_806D00C8, 0), n);
         if (!p) self->state = 8;
         break;
     }
     case 8: {
         fn_802043B8(self->seq.p, 8);
         void *p = fn_801F4DC0(self->seq.p, 9);
-        if (p) fn_801FFFF4(fn_80271340(p, 0, &lbl_806D00D8, &lbl_806D00C8, 0));
+        if (p) clMnPedalSprTask_Close(fn_80271340(p, 0, &lbl_806D00D8, &lbl_806D00C8, 0));
         p = fn_801F4DC0(self->seq.p, 10);
-        if (p) fn_80201148(fn_80271340(p, 0, &lbl_806D00E0, &lbl_806D00C8, 0));
+        if (p) clMnHandleTask_Close(fn_80271340(p, 0, &lbl_806D00E0, &lbl_806D00C8, 0));
         MsgPopup_Close(); self->state = 9;
         break;
     }

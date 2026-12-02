@@ -3,12 +3,12 @@
 #include "game/types/clMnSystem01Battle.h"
 
 static inline void AddInitialTask(FlowSceneList *l) {
-    fn_801F4DF0(l, fn_80201A48(0), 2);
+    fn_801F4DF0(l, clMnBackTask_Create(0), 2);
 }
 
 clMnSystem01Battle::clMnSystem01Battle() : list(new SceneListImpl), fade(new FlowFaderI), task(0), state(0) {
     clMnLabelManager_Load(0);
-    fn_80202B48(0);
+    clMnLabel_Add(0);
     if (GetInput() == 0) {
         CreateInputState();
     }
@@ -106,7 +106,7 @@ void clMnSystem01Battle::Update() {
             bgmStarted = true;
         }
     }
-    fn_80202A24();
+    clMnLabelManager_Update();
     list.p->Update();
     if (task == 0) {
         if (state == -1 && fn_8020A788(fade.p) == 0xFF) {

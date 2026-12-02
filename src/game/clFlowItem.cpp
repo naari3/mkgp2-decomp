@@ -115,7 +115,7 @@ void SpriteHandle_RecomputeCull(int);
 void SpriteHandle_Destroy(unsigned int);
 int Sprite_AdvanceAnim(RefillSprite *, float);
 void fn_8011F804(int, float, float);
-void fn_80120A08(int);
+void ReleaseResource(int);
 void fn_8019FF6C(RefillSprite *, int);
 unsigned char fn_8019FF8C(RefillSprite *, int, void *);
 unsigned char PlayerData_HasItem(PlayerData *, int, int);
@@ -185,8 +185,8 @@ inline ItemGridState::~ItemGridState() {
         }
     }
     SpriteHandle_Destroy(this->handle);
-    fn_80120A08(0x192A);
-    fn_80120A08(0x192C);
+    ReleaseResource(0x192A);
+    ReleaseResource(0x192C);
 }
 
 static inline int ChoiceColumn(const RefillChoice *choice) { return choice->column; }
@@ -929,10 +929,10 @@ ItemSelectState::~ItemSelectState() {
         int index;
         if(i%11>=10) index=fn_8023D844(character,i/11);
         else index=ItemSelectState_rodata_803DC180[i/11][i%11];
-        fn_80120A08(Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(player,index),0));
+        ReleaseResource(Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(player,index),0));
     }
     for(int i=0;i<5;i++) SpriteHandle_Destroy(sprites[i]);
-    fn_80120A08(0x17bb);fn_80120A08(0x1d23);fn_80120A08(0x17ed);fn_80120A08(0x1e3d);
+    ReleaseResource(0x17bb);ReleaseResource(0x1d23);ReleaseResource(0x17ed);ReleaseResource(0x1e3d);
 }
 
 extern "C" void ItemSelect_Update(ItemSelectState *self) {

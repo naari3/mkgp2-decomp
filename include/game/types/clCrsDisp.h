@@ -53,7 +53,7 @@ extern int g_gameMode;
 extern int g_cupId;
 extern int g_longRoundFlag;
 void PreloadResource(int res);
-void fn_80120A08(int res);
+void ReleaseResource(int res);
 void fn_801208E0(int res, float *w, float *h);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);

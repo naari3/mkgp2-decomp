@@ -9480,7 +9480,7 @@ extern void OperationClock_Commit(void);
 extern void Sprite_Destroy(void *sprite, int flag);
 extern void fn_801A0B70(int);
 extern void SpriteSystem_EnsureInit(void);
-extern void fn_80120A08(int resId);
+extern void ReleaseResource(int resId);
 extern void DisplayContext_Dtor(void *ctx, int flag);
 extern void PcbComm_Shutdown(void);
 extern void FreeMediaBuffers(void);
@@ -9577,7 +9577,7 @@ fn_801A0B70(0);
 SpriteSystem_EnsureInit();
 OperationClock_Commit();
 if (this->openedByExtra == 0) {
-fn_80120A08(0x55C);
+ReleaseResource(0x55C);
 }
 ctx = lbl_806D1880;
 if (ctx == 0) {

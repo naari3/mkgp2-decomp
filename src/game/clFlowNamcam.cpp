@@ -74,7 +74,7 @@ void InitRumbleController(int);
 void fn_801699D8(int, int);
 void fn_80169C44(void);
 void EndScreenFade(int);
-void fn_80120A08(int id);
+void ReleaseResource(int id);
 void fn_80121210(void);
 
 extern PlayerData g_playerData;
@@ -343,7 +343,7 @@ clFlowNamcam::~clFlowNamcam() {
         delete icons[i];
         delete labels[i];
     }
-    fn_80120A08(0x18DD);
+    ReleaseResource(0x18DD);
     fn_80121210();
     SetupBgSprites(1);
 }

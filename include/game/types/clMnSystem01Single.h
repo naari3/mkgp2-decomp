@@ -35,7 +35,7 @@ extern int lbl_806D1A30;
 void card_force_backup_now(void);
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *pd, int ccClass);
 void fn_801FE3B4(FlowMgrInfo *mgr, int cup);
-int fn_80202A5C(int sel);
+int clMnLabel_Select(int sel);
 extern const char lbl_803C3544[];
 extern void *lbl_803FDF28[];
 extern void *lbl_803FDF40[];
@@ -46,11 +46,11 @@ SyncSlot *SyncSlot_GetHostSend(void);
 void ClSound_PlayBgmStream(int slot, int id);
 int fn_801932F8(void);
 void clStream_setVolume(int slot, int vol);
-void fn_80202A24(void);
+void clMnLabelManager_Update(void);
 void clMnLabelManager_Free(void);
 void clMnLabelManager_Load(int arg);
-int fn_80202B48(int cur);
-FlowTask *fn_80201A48(int arg);
+int clMnLabel_Add(int cur);
+FlowTask *clMnBackTask_Create(int arg);
 void fn_802043B8(FlowSceneList *list, int id);
 int fn_8020A788(FlowFaderI *t);
 void fn_8020A7CC(FlowFaderI *t, int from, int to, short dur);
@@ -117,7 +117,7 @@ struct clMnSystem01Single : clSceneInterface {
                 task = fn_801FA024();
                 break;
             case 5:
-                fn_80202A5C(0xF);
+                clMnLabel_Select(0xF);
                 task = fn_8015B6D0();
                 break;
             case 7:

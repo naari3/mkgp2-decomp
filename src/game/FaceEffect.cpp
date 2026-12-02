@@ -22,7 +22,7 @@ void PSMTXMultVec(const Mtx m, const Vec3 *src, Vec3 *dst);
 float Sinf_LUT_Wrap(float deg);
 float Cosf_LUT_Wrap(float deg);
 void PreloadResource(int id);
-void fn_80120A08(int id);
+void ReleaseResource(int id);
 void *PcbSlot_GetByIndex(int slot);
 unsigned char fn_8016C360(int id);
 void fn_8016C394(int id);
@@ -559,10 +559,10 @@ clFaceEffect::clFaceEffect(KartRender *k, int p) {
 }
 
 clFaceEffect::~clFaceEffect() {
-    fn_80120A08(0x540);
-    fn_80120A08(0xC2F);
-    fn_80120A08(0xC30);
-    fn_80120A08(0xC31);
+    ReleaseResource(0x540);
+    ReleaseResource(0xC2F);
+    ReleaseResource(0xC30);
+    ReleaseResource(0xC31);
     if (model) {
         delete model;
         model = 0;

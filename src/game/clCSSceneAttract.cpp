@@ -445,7 +445,7 @@ extern unsigned int lbl_806D8098;
 extern unsigned int lbl_806D80A0;
 void CreditMgr_SetActiveSlot(int slot);
 void clRom_PurgeAll(void);
-void fn_80120A08(int id);
+void ReleaseResource(int id);
 void fn_80169C44(void);
 void fn_801933D0(int a);
 extern struct StatusInfo *Scene_8014E0C4_bss_806D1580;
@@ -517,8 +517,8 @@ void KartDriver_Dtor(void *p, int flag);
 void SetActiveCamera(void *cam, int a);
 void TireEffect_ResetSpin(void *e, float a, float b);
 void VisualEffectHolder_Dtor(void *p, int flag);
-void fn_8013D4B0(void *p, float a);
-void fn_8013D738(void *o, float a, float b);
+void clCSModel_SetAlpha(void *p, float a);
+void clCSModel_SetScreenScale(void *o, float a, float b);
 extern unsigned int g_playerRenderObj;
 extern void *g_raceCamera;
 void ClRomTable_PurgeAll(void);
@@ -528,7 +528,7 @@ void Object_DtorWithGXSync(void *o, int flag);
 void SceneDrawList_Reset(void);
 void SetCourseScene3D(void *s);
 void VfxSlotMgr_Shutdown(void);
-void fn_8013DB9C(void);
+void PreviewModel_FreeLists(void);
 unsigned char clStream_IsPlaying(int slot);
 void clStream_stop(int slot);
 extern struct VObj *lbl_806D10AC;
@@ -550,7 +550,7 @@ void TransparentDraw_SortAndDispatch(void);
 void clDrawMan_Buckets_Dispatch(VObj *dm);
 void clDrawMan_Buckets_Reset(VObj *dm);
 void clDrawMan_EndFrame_NoOp(VObj *dm);
-void fn_8013D940(int layer);
+void PreviewModel_RenderLayer(int layer);
 #ifdef __MWERKS__
 void fn_801695E0(int layer, int id, int c, float x, float y, float s);
 #else
@@ -612,12 +612,12 @@ extern void VfxSlotMgr_Update(struct VfxVec *, struct VfxVec *);
 void __assert(char *file, int line, char *expr);
 void clStream_setVolume(int id, int vol);
 float fn_800D3184(void *a, void *b);
-void fn_8013D59C(void *p, float x, float y, float z);
-void fn_8013D608(void *p, float x, float y, float z);
-void fn_8013D634(void *p, float x, float y, float z);
-void fn_8013D660(void *p, float x, float y);
-void fn_8013D704(void *p);
-void fn_8013DAC8(void *p, int layer);
+void clCSModel_SetRotation(void *p, float x, float y, float z);
+void clCSModel_SetScale(void *p, float x, float y, float z);
+void clCSModel_SetPos(void *p, float x, float y, float z);
+void clCSModel_SetScreenPos(void *p, float x, float y);
+void clCSModel_Exec(void *p);
+void PreviewModel_Queue(void *p, int layer);
 void fn_80194AE0(int h, int vol);
 VoiceClip *fn_801B3A50(int id);
 extern unsigned int g_pcbSyncReady;
@@ -647,7 +647,7 @@ extern FileLoader *FileLoader_Open(const char *path);
 extern void *GetCourseDataPtr();
 extern void *HSD_LObjLoadDesc(void *desc);
 extern void InputManager_Init();
-extern void fn_8013DBF8();
+extern void PreviewModel_InitLists();
 extern unsigned int g_courseVariantIdx;
 extern unsigned int g_longRoundFlag;
 extern const float lbl_806D80C0;
@@ -920,14 +920,14 @@ struct VObjPair {
             int k;
             for (k = 0; k < 5; k++) {
                 if (on[k] && pos[k].x > 0.0f) {
-                    fn_8013D660(b, pos[k].x, pos[k].y);
-                    fn_8013D608(b, scale[k].x, scale[k].y, scale[k].x);
+                    clCSModel_SetScreenPos(b, pos[k].x, pos[k].y);
+                    clCSModel_SetScale(b, scale[k].x, scale[k].y, scale[k].x);
                     b->Update();
                 }
             }
             if (aOn) {
-                fn_8013D660(a, aPos.x, aPos.y);
-                fn_8013D608(a, aScale.x, aScale.y, aScale.x);
+                clCSModel_SetScreenPos(a, aPos.x, aPos.y);
+                clCSModel_SetScale(a, aScale.x, aScale.y, aScale.x);
                 a->Update();
             }
         }
@@ -4325,7 +4325,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     }
     stream = -1;
     obj574 = 0;
-    fn_8013DBF8();
+    PreviewModel_InitLists();
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
@@ -4604,13 +4604,13 @@ void clCSPartsSales2::Update() {
             }
         }
         s *= 0.01f;
-        fn_8013D660(this->obj574, x, y);
-        fn_8013D634(this->obj574, 0.0f, -0.16f, 0.0f);
-        fn_8013D59C(this->obj574, 0.0f, rot, 0.0f);
-        fn_8013D608(this->obj574, s * lbl_806D8180, s * lbl_806D8180, s * lbl_806D8180);
-        fn_8013D4B0(this->obj574, 1.0f);
-        fn_8013D704(this->obj574);
-        fn_8013DAC8(this->obj574, 7);
+        clCSModel_SetScreenPos(this->obj574, x, y);
+        clCSModel_SetPos(this->obj574, 0.0f, -0.16f, 0.0f);
+        clCSModel_SetRotation(this->obj574, 0.0f, rot, 0.0f);
+        clCSModel_SetScale(this->obj574, s * lbl_806D8180, s * lbl_806D8180, s * lbl_806D8180);
+        clCSModel_SetAlpha(this->obj574, 1.0f);
+        clCSModel_Exec(this->obj574);
+        PreviewModel_Queue(this->obj574, 7);
     }
 }
 #pragma use_lmw_stmw on
@@ -4730,7 +4730,7 @@ void clCSPartsSales2::Draw() {
     }
     fn_8011F994(0);
     fn_8011F994(4);
-    fn_8013D940(7);
+    PreviewModel_RenderLayer(7);
     fn_8011F994(6);
 }
 #pragma use_lmw_stmw off
@@ -4745,7 +4745,7 @@ clCSPartsSales2::~clCSPartsSales2() {
     if (this->obj574 != 0) {
         delete this->obj574;
     }
-    fn_8013DB9C();
+    PreviewModel_FreeLists();
     if (this->cardOn && this->cardSlot != -1 && clStream_IsPlaying(this->cardSlot)) {
         clStream_stop(this->cardSlot);
     }
@@ -4857,8 +4857,8 @@ extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg) {
         break;
     case 7:
         self->obj574 = new VObjModel((const char *)lbl_80367758, 0);
-        fn_8013D738(self->obj574, 0.0f, 1.0f);
-        fn_8013D4B0(self->obj574, 0.0f);
+        clCSModel_SetScreenScale(self->obj574, 0.0f, 1.0f);
+        clCSModel_SetAlpha(self->obj574, 0.0f);
         break;
     case 8:
         if (self->sprites[arg] == 0) {
@@ -5275,8 +5275,8 @@ clCSSceneAttract::clCSSceneAttract() {
 #pragma use_lmw_stmw off
 #pragma auto_inline on
 clCSSceneAttract::~clCSSceneAttract() {
-    fn_80120A08(0x1553);
-    fn_80120A08(0x1554);
+    ReleaseResource(0x1553);
+    ReleaseResource(0x1554);
     if (scene != 0) {
         GXDrawDone();
         scene->Release();

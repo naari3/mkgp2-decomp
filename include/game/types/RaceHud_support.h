@@ -101,10 +101,10 @@ unsigned char IsCardValid(void);
 extern void ResCtrl_Init();
 void fn_8011F994(int layer);
 void fn_8011FAFC(void *ctrl, int layer);
-void fn_8013D4B0(void *model, float a);
-void fn_8013D570(void *m, float a);
-void fn_8013D608(void *m, float x, float y, float z);
-void fn_8013D660(void *m, float x, float y);
+void clCSModel_SetAlpha(void *model, float a);
+void clCSModel_SetRotationY(void *m, float a);
+void clCSModel_SetScale(void *m, float x, float y, float z);
+void clCSModel_SetScreenPos(void *m, float x, float y);
 void fn_8014017C(void *p);
 void fn_801F8A34(void *ctx, void *tm, int layer);
 void *fn_801F8E58(void);
@@ -135,7 +135,7 @@ extern unsigned int lbl_806D7C90;
 extern unsigned int lbl_806D7C94;
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 extern void __unexpected();
-void fn_80120A08(int id);
+void ReleaseResource(int id);
 void fn_80140810(void *p, int flag);
 extern void fn_801F8E54();
 extern unsigned int __vt__16clYTaskInterface[];
@@ -143,8 +143,8 @@ extern unsigned int __vt__16clCTaskInterface[];
 extern unsigned int __vt__19clCSResultChallenge[];
 int Clamp_Int(int v, int lo, int hi);
 int GetCoinCount(void);
-void fn_8013D634(void *m, float x, float y, float z);
-void fn_8013D738(void *m, float a, float b);
+void clCSModel_SetPos(void *m, float x, float y, float z);
+void clCSModel_SetScreenScale(void *m, float a, float b);
 extern void __ct__9clCSModelFPvUc();
 extern void fn_80140874();
 extern const float lbl_806D7C98;
@@ -293,7 +293,7 @@ extern unsigned int lbl_806D7E1C;
 extern char RaceHud_80147470_rodata_803628A8[];
 extern void HSD_StateInvalidate();
 extern void fn_8011FAB8();
-extern void fn_8013D940();
+extern void PreviewModel_RenderLayer();
 extern void Stop__16clCSPartsConquerFv();
 extern void fn_80167F24();
 void fn_80169334(void *obj, int id, int flag, float x, float y, float sx, float sy, float a);
@@ -352,8 +352,8 @@ extern unsigned int lbl_806D7E94;
 extern unsigned int lbl_806D7E98;
 extern unsigned int CSSceneGetTitle_8014ADB4_data_8048F0FC[];
 int Item_GetDescriptorFieldC(int item);
-void fn_8013D50C(void *model, float r, float g, float b, float a);
-void fn_8013DAC8(void *model, int a);
+void clCSModel_SetColor(void *model, float r, float g, float b, float a);
+void PreviewModel_Queue(void *model, int a);
 void fn_80168B90(void *obj, const char *s, float x, float y, float r, float g, float b, float a, ...);
 void fn_80168D84(void *obj, const char *s, float x, float y, float a, ...);
 const char *fn_8023D938(int item, int line);
@@ -380,7 +380,7 @@ void Sprite_Destroy(void *p, int flag);
 extern void clRom_PurgeAll();
 extern void fn_8012094C();
 extern void fn_80121210();
-extern void fn_8013DB9C();
+extern void PreviewModel_FreeLists();
 extern void fn_80169C44();
 extern unsigned int __vt__16clSceneInterface[];
 extern unsigned int __vt__17clCSSceneAccolade[];
@@ -394,8 +394,8 @@ extern void ServiceValue_Get();
 extern void Sprite_InitWithAnim();
 extern void SyncSlot_GetRecv();
 extern void fn_8013BE98();
-extern void fn_8013D59C();
-extern void fn_8013DBF8();
+extern void clCSModel_SetRotation();
+extern void PreviewModel_InitLists();
 extern void __ct__18clCSPartsChallengeFv();
 extern void __ct__16clCSPartsConquerFv();
 extern void fn_801426A0();
@@ -513,13 +513,13 @@ struct ObjTrio {
     void SetColor(float a) {
         int i;
         for (i = 0; i < 3; i++) {
-            fn_8013D50C(objs[i], 2.0f, 2.0f, 2.0f, a);
+            clCSModel_SetColor(objs[i], 2.0f, 2.0f, 2.0f, a);
         }
     }
     void Apply() {
         int i;
         for (i = 0; i < 3; i++) {
-            fn_8013DAC8(objs[i], f0);
+            PreviewModel_Queue(objs[i], f0);
         }
     }
     ~ObjTrio() {
@@ -539,13 +539,13 @@ struct ObjPair {
     void SetAlpha(float a) {
         int i;
         for (i = 0; i < 2; i++) {
-            fn_8013D4B0(objs[i], a);
+            clCSModel_SetAlpha(objs[i], a);
         }
     }
     void Apply() {
         int i;
         for (i = 0; i < 2; i++) {
-            fn_8013DAC8(objs[i], f0);
+            PreviewModel_Queue(objs[i], f0);
         }
     }
     ~ObjPair() {

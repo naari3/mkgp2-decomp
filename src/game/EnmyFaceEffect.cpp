@@ -31,7 +31,7 @@ float Sinf_LUT_Wrap(float deg);
 float Cosf_LUT_Wrap(float deg);
 int rand(void);
 void PreloadResource(int id);
-void fn_80120A08(int id);
+void ReleaseResource(int id);
 void TEXReleasePalette(void *pal);
 void MemoryManager_Free(void *p);
 int fn_801DB8F0(void);
@@ -1035,7 +1035,7 @@ clEFacePoly::~clEFacePoly() {
         }
     }
     for (i = 0; i < 12; i++) {
-        fn_80120A08(sFaceSprites[12]);
+        ReleaseResource(sFaceSprites[12]);
     }
     if (effect) {
         delete effect;

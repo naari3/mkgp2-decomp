@@ -31,7 +31,7 @@ void fn_801F9014(TextManager *, const char *, ...);
 void fn_801F93D0(TextManager *, float, float);
 void fn_801F8A34(int, TextManager *, int);
 void TexMgr_Apply(TextManager *);
-void fn_80120A08(int);
+void ReleaseResource(int);
 void fn_8011F744(void *, float, float);
 void fn_8011F804(void *, float, float);
 
@@ -194,7 +194,7 @@ clNoDisp::clNoDisp(int layer_)
 }
 
 clNoDisp::~clNoDisp() {
-    fn_80120A08(0xc29);
+    ReleaseResource(0xc29);
     SpriteHandle_Destroy(sprite);
 }
 

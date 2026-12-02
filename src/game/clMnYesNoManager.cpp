@@ -187,8 +187,8 @@ void clMnYesNoManager_Free(void) {
         lbl_806D19F8 = 0;
     }
     lbl_806D19FC = 0;
-    fn_80120A08(0x72E);
-    fn_80120A08(0x74C);
+    ReleaseResource(0x72E);
+    ReleaseResource(0x74C);
     DebugPrintf(lbl_803C2764);
 }
 

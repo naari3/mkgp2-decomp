@@ -39,7 +39,7 @@ extern const float lbl_806DAC38;
 extern const float lbl_806DAC3C;
 
 void fn_8011FAB8(void);
-void fn_80120A08(int res);
+void ReleaseResource(int res);
 void PreloadResource(int res);
 void *ItemRes_LookupByKey_Thunk(int key);
 #ifdef __MWERKS__
@@ -50,24 +50,24 @@ extern void fn_80169334(int, int, float, float, float, float, float, int);
 static inline void fn_80169334_Reordered(int a, int res, int b, float x, float y, float sx, float sy, float alpha) { fn_80169334(a, res, x, y, sx, sy, alpha, b); }
 #define fn_80169334 fn_80169334_Reordered
 #endif
-void fn_8013D4B0(ShowModel *m, float alpha);
-void fn_8013D50C(ShowModel *m, float r, float g, float b, float alpha);
-void fn_8013D59C(ShowModel *m, float x, float y, float z);
-void fn_8013D608(ShowModel *m, float x, float y, float z);
-void fn_8013D634(ShowModel *m, float x, float y, float z);
-void fn_8013D660(ShowModel *m, float x, float y);
-void fn_8013D738(ShowModel *m, float a, float b);
-void fn_8013D940(int layer);
-void fn_8013DA00(void);
-void fn_8013DAC8(ShowModel *m, int layer);
-void fn_8013DB9C(void);
-void fn_8013DBF8(void);
+void clCSModel_SetAlpha(ShowModel *m, float alpha);
+void clCSModel_SetColor(ShowModel *m, float r, float g, float b, float alpha);
+void clCSModel_SetRotation(ShowModel *m, float x, float y, float z);
+void clCSModel_SetScale(ShowModel *m, float x, float y, float z);
+void clCSModel_SetPos(ShowModel *m, float x, float y, float z);
+void clCSModel_SetScreenPos(ShowModel *m, float x, float y);
+void clCSModel_SetScreenScale(ShowModel *m, float a, float b);
+void PreviewModel_RenderLayer(int layer);
+void PreviewModel_RenderAll(void);
+void PreviewModel_Queue(ShowModel *m, int layer);
+void PreviewModel_FreeLists(void);
+void PreviewModel_InitLists(void);
 ShowXform *fn_8013BE98(void);
-void fn_8014D1E0(ShowShellA *s, float alpha);
-void fn_8014D250(ShowShellA *s);
+void ItemTrio_SetAlpha(ShowShellA *s, float alpha);
+void ItemTrio_Queue(ShowShellA *s);
 void fn_8014D2AC(ShowShellA *s);
-void fn_8014CEE8(ShowShellB *s, float alpha);
-void fn_8014CF44(ShowShellB *s);
+void PumpPair_SetAlpha(ShowShellB *s, float alpha);
+void PumpPair_Queue(ShowShellB *s);
 void fn_8014CFA0(ShowShellB *s);
 void fn_8013AB74(ShowAnim *a, int layer, int frame);
 void clCSAnim_update(ShowAnim *a, float x, float y, float alpha);
@@ -88,11 +88,11 @@ ItemShowcase::~ItemShowcase() {
     if (shellB != 0) {
         delete shellB;
     }
-    fn_8013DB9C();
+    PreviewModel_FreeLists();
     if (loaded) {
-        fn_80120A08(0xBFF);
+        ReleaseResource(0xBFF);
     }
-    fn_80120A08(0x96A);
+    ReleaseResource(0x96A);
     if (anim != 0) {
         delete anim;
     }
@@ -104,17 +104,17 @@ void ItemShowcase::Draw() {
             fn_8011FAB8();
         }
         if (model != 0) {
-            fn_8013D940(7);
+            PreviewModel_RenderLayer(7);
         }
         if (shellA != 0) {
-            fn_8014D250(shellA);
-            fn_8013D940(7);
+            ItemTrio_Queue(shellA);
+            PreviewModel_RenderLayer(7);
         }
         if (shellB != 0) {
-            fn_8014CF44(shellB);
-            fn_8013D940(7);
+            PumpPair_Queue(shellB);
+            PreviewModel_RenderLayer(7);
         }
-        fn_8013DA00();
+        PreviewModel_RenderAll();
         if (anim != 0) {
             fn_8013AB74(anim, 4, -1);
         }
@@ -151,15 +151,15 @@ int ItemShowcase::Update() {
         fn_80169334(0, 0xBFF, 0, lbl_806DAC18, lbl_806DAC1C, lbl_806DAC20, lbl_806DAC20, glow);
     }
     if (model != 0) {
-        fn_8013D4B0(model, alpha);
-        fn_8013DAC8(model, 7);
+        clCSModel_SetAlpha(model, alpha);
+        PreviewModel_Queue(model, 7);
     }
     if (shellA != 0) {
-        fn_8014D1E0(shellA, alpha);
+        ItemTrio_SetAlpha(shellA, alpha);
         fn_8014D2AC(shellA);
     }
     if (shellB != 0) {
-        fn_8014CEE8(shellB, alpha);
+        PumpPair_SetAlpha(shellB, alpha);
         fn_8014CFA0(shellB);
     }
     if (anim != 0) {

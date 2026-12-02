@@ -23,8 +23,8 @@ void SoundMgr_PlaySE(int se);
 unsigned char fn_8016C360(int se);
 void fn_8016C394(int se);
 void fn_8020EDB4(FlowSceneList *list, void *task, int mode);
-void *fn_802518EC(int layer, int id);
-void *fn_802512D0(int kind, int layer, int id);
+void *clStartGo_Create(int layer, int id);
+void *clStartNum_Create(int kind, int layer, int id);
 void *fn_80215784(int kind, int layer, int id);
 }
 
@@ -45,10 +45,10 @@ extern "C" void HUD_FrameUpdate(HudManager *self)
         int id = self->phase + 50;
         if (g_countdownPhase == 0) {
             list = self->list.p;
-            fn_8020EDB4(list, fn_802518EC(4, id), 0);
+            fn_8020EDB4(list, clStartGo_Create(4, id), 0);
         } else {
             list = self->list.p;
-            fn_8020EDB4(list, fn_802512D0(self->phase, 4, id), 0);
+            fn_8020EDB4(list, clStartNum_Create(self->phase, 4, id), 0);
         }
         self->phase--;
     }

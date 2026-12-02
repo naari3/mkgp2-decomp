@@ -478,7 +478,7 @@ extern "C" {
 extern void fn_80169C44(void);
 extern void Object_DtorWithGXSync(void *o, int del);
 extern void clRom_PurgeAll(void);
-extern void fn_80120A08(int id);
+extern void ReleaseResource(int id);
 extern void fn_801A1678(void);
 extern void __dt__13clFlowProcessFv(void *self, int del);
 
@@ -659,13 +659,13 @@ clFlowChara::~clFlowChara() {
     self->x70 = 0;
     self->x74 = 0;
     self->x65 = 0;
-    fn_80120A08(0x167F);
-    fn_80120A08(0x169B);
-    fn_80120A08(0x16AC);
-    fn_80120A08(0x16AE);
-    fn_80120A08(0x16AD);
-    fn_80120A08(0x16AF);
-    fn_80120A08(0x16A8);
+    ReleaseResource(0x167F);
+    ReleaseResource(0x169B);
+    ReleaseResource(0x16AC);
+    ReleaseResource(0x16AE);
+    ReleaseResource(0x16AD);
+    ReleaseResource(0x16AF);
+    ReleaseResource(0x16A8);
     {
         DtorView *v = self;
         for (i = 0; i < 13; i++) {

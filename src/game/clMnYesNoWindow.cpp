@@ -1029,7 +1029,7 @@ void clMnCdAllowDraw::Draw() {}
 
 clMnCdAllow::~clMnCdAllow() {
     fn_801F4D3C(list.p);
-    fn_80120A08(0x8A3);
+    ReleaseResource(0x8A3);
 }
 
 void clMnCdAllow::Finish() {

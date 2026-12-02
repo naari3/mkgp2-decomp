@@ -33,7 +33,7 @@ extern const float lbl_806DACF0;
 extern const float lbl_806DACF4;
 extern const float lbl_806DACF8;
 void fn_8011FAFC(ResCtrl *ctrl, int layer);
-void fn_80120A08(int);
+void ReleaseResource(int);
 void PreloadResource(int);
 }
 
@@ -133,7 +133,7 @@ void clTimeupDisp::Preload() {
 }
 
 void clTimeupDisp::Unload() {
-    fn_80120A08(0x2AFA);
+    ReleaseResource(0x2AFA);
 }
 
 void clTimeupDisp::Finish() {

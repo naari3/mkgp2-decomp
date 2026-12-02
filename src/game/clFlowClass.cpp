@@ -178,7 +178,7 @@ extern void FlowTimer_Set(float level);
 
 extern unsigned char *SyncSlot_GetRecv(void);
 
-extern void fn_80120A08(int id);
+extern void ReleaseResource(int id);
 extern void fn_80169C44(void);
 extern void fn_801A1678(void);
 extern void EndScreenFade(int arg);
@@ -195,13 +195,13 @@ clFlowClass::~clFlowClass() {
         }
         FlowTimer_Set(lbl_806D9AF8);
         fn_80169C44();
-        fn_80120A08(0x166F);
-        fn_80120A08(0x1AE0);
-        fn_80120A08(0x1ADF);
-        fn_80120A08(0x1ADE);
-        fn_80120A08(0x1666);
-        fn_80120A08(0x1B12);
-        fn_80120A08(0x1B13);
+        ReleaseResource(0x166F);
+        ReleaseResource(0x1AE0);
+        ReleaseResource(0x1ADF);
+        ReleaseResource(0x1ADE);
+        ReleaseResource(0x1666);
+        ReleaseResource(0x1B12);
+        ReleaseResource(0x1B13);
         Sprite_Destroy(self->sprites[2], 1);
         Sprite_Destroy(self->sprites[1], 1);
         Sprite_Destroy(self->sprites[0], 1);

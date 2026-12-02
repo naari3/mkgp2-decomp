@@ -28,7 +28,7 @@ void SpriteLayer_SetResource(void *sprite, int id);
 void fn_8011F804(void *sprite, float x, float y);
 void fn_8011F744(void *sprite, float sx, float sy);
 int ItemAlias_DestToSource(int item, int *out);
-void fn_80120A08(int id);
+void ReleaseResource(int id);
 }
 
 struct clRubBack {
@@ -302,9 +302,9 @@ clRubDisp::clRubDisp() : icon(new clRubMark), flash(new clRubBack) {
 
 clRubDisp::~clRubDisp() {
     if (isJapanese() == 0) {
-        fn_80120A08(0x1557);
+        ReleaseResource(0x1557);
     } else {
-        fn_80120A08(0xD77);
+        ReleaseResource(0xD77);
     }
 }
 

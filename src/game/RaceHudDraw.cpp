@@ -49,6 +49,6 @@ void clResultInterface::Draw() {
         ItemMsgWnd *msg=lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88=new ItemMsgWnd);
         fn_802321F8(msg);
         fn_801FD800(&static_cast<ResultListOwner &>(*this));
-        for(int i=0;i<=7;++i) { fn_8011F994(i); fn_8013D940(i); }
+        for(int i=0;i<=7;++i) { fn_8011F994(i); PreviewModel_RenderLayer(i); }
     }
 }

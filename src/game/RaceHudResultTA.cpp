@@ -239,7 +239,7 @@ clCSResultTA::~clCSResultTA() {
 }
 
 clCSPartsAppearGhost::~clCSPartsAppearGhost() {
-    fn_80120A08(0x580);
+    ReleaseResource(0x580);
 }
 
 void clCSResultTA::Update() {
@@ -358,7 +358,7 @@ void clCSResultTA::Update() {
         break;
     case 5:
         if (0.0f == self->f14) {
-            fn_80120A08(0x8AE);
+            ReleaseResource(0x8AE);
         }
         fn_801678FC(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
         if ((self->f14 += 1.0f) >= 600.0f || clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)) {

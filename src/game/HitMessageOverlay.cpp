@@ -139,7 +139,7 @@ float fn_8020A6CC(clFloatCounter *t);
 void fn_80121E10(ResCtrl *c);
 void fn_8011FAFC(ResCtrl *c, int layer);
 extern void PreloadResource(int id);
-extern void fn_80120A08(int);
+extern void ReleaseResource(int);
 }
 
 extern "C" int HitMessageOverlay_Init(void)
@@ -174,9 +174,9 @@ extern "C" int HitMessageOverlay_Destroy(void)
     HitMessageOverlay_bss_806D1490 = 0;
     HitMessageOverlay_bss_806D148C = 0;
     HitMessageOverlay_bss_806D1478 = 0;
-    fn_80120A08(0xC6C);
-    fn_80120A08(0xC6D);
-    fn_80120A08(0xC6E);
+    ReleaseResource(0xC6C);
+    ReleaseResource(0xC6D);
+    ReleaseResource(0xC6E);
     return 1;
 }
 

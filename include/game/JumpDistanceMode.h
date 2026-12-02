@@ -31,16 +31,16 @@ unsigned char fn_8016C360(int se);
 void fn_8016C394(int se);
 }
 
-/* 2D sprite model (fn_8013D4B0 alpha, fn_8013D570 rotation, fn_8013D660 position). */
+/* 2D sprite model (clCSModel_SetAlpha alpha, clCSModel_SetRotationY rotation, clCSModel_SetScreenPos position). */
 struct LandingMarker {
     virtual ~LandingMarker();
     virtual void Draw();
 };
 
 extern "C" {
-void fn_8013D660(LandingMarker *m, float x, float y);
-void fn_8013D570(LandingMarker *m, float deg);
-void fn_8013D4B0(LandingMarker *m, float alpha);
+void clCSModel_SetScreenPos(LandingMarker *m, float x, float y);
+void clCSModel_SetRotationY(LandingMarker *m, float deg);
+void clCSModel_SetAlpha(LandingMarker *m, float alpha);
 }
 
 /* Sparkle that rises from a cell for 10 frames (age < 0 = unused). */

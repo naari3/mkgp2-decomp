@@ -8,12 +8,12 @@ extern "C" {
 extern int lbl_806D1A58;
 extern const float lbl_806DAF34;
 extern const float lbl_806DAF38;
-void fn_80120A08(int res);
+void ReleaseResource(int res);
 short *fn_801A0310(AnimSprite *s, int id);
 }
 
 CreditHud::~CreditHud() {
-    fn_80120A08(0x46);
+    ReleaseResource(0x46);
 }
 
 CreditHud::CreditHud(int mode) : sprite(new AnimSprite(0x17E, 1, 0)) {

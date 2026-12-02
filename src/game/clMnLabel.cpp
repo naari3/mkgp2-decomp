@@ -34,7 +34,7 @@ extern const float lbl_806DA90C;
 extern FlowSceneList *lbl_806D19E0;
 extern int lbl_806D19E4;
 extern int g_ccClass;
-void fn_80120A08(int id);
+void ReleaseResource(int id);
 }
 
 /* Character-class selector (__vt__9clCGameKP __vt__9clMnLabel). */
@@ -143,7 +143,7 @@ void clMnLabel::Finish() {
 
 clMnLabel::~clMnLabel() {
     if (g_ccClass != 0) {
-        fn_80120A08(0x8C5);
+        ReleaseResource(0x8C5);
     }
     fn_801F4D3C(list.p);
     delete[] bg;
@@ -165,19 +165,19 @@ clMnLabel::clMnLabel(int cur_, int layer_, int id)
     fn_8020A734(scale.p, 1, lbl_806DA8C8, lbl_806DA8C8);
 }
 
-extern "C" void fn_802029EC(void) {
+extern "C" void clMnLabelManager_Draw(void) {
     if (lbl_806D19E0) {
         lbl_806D19E0->Draw();
     }
 }
 
-extern "C" void fn_80202A24(void) {
+extern "C" void clMnLabelManager_Update(void) {
     if (lbl_806D19E0) {
         lbl_806D19E0->Update();
     }
 }
 
-extern "C" int fn_80202A5C(int sel) {
+extern "C" int clMnLabel_Select(int sel) {
     if (lbl_806D19E0 == 0) {
         return 0;
     }
@@ -201,7 +201,7 @@ extern "C" int fn_80202A5C(int sel) {
     return 0;
 }
 
-extern "C" int fn_80202B48(int cur) {
+extern "C" int clMnLabel_Add(int cur) {
     if (lbl_806D19E0 == 0) {
         return 0;
     }

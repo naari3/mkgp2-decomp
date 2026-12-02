@@ -387,11 +387,11 @@ extern "C" float fn_80243074(clMrrDisp2 *self, int index, const RivalPosition *p
 }
 
 static inline void LoadRivalResources() {
-    fn_80120A08(0xc2e);
-    fn_80120A08(0xc2d);
-    fn_80120A08(0x1cd3);
-    fn_80120A08(0x1cd4);
-    fn_80120A08(0x1cd6);
+    ReleaseResource(0xc2e);
+    ReleaseResource(0xc2d);
+    ReleaseResource(0x1cd3);
+    ReleaseResource(0x1cd4);
+    ReleaseResource(0x1cd6);
     if (g_gameMode != 1) {
         int *p;
         int mode, cup, round, i;
@@ -401,7 +401,7 @@ static inline void LoadRivalResources() {
             mode = g_gameMode;
             p = AI_GetItemList(GetEnemyParam(), mode, cup, round, i);
             while (*p != -1) {
-                fn_80120A08(fn_8023DBEC(*p));
+                ReleaseResource(fn_8023DBEC(*p));
                 ++p;
             }
         }

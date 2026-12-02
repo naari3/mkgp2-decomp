@@ -17,7 +17,7 @@ void clResultType02::Enter(unsigned int state) {
         switch (state) {
         case 0:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
-            this->child=fn_8014CEAC(); break;
+            this->child=clCSSceneAccolade_Create(); break;
         case 2:
             fn_8021A0DC(lbl_806D1A60);
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }

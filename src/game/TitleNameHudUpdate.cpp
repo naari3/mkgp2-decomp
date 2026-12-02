@@ -112,7 +112,7 @@ extern "C" clTitleDisp2 *fn_80252D90(int layer) {
 
 
 extern "C" void fn_80252D6C() { PreloadResource(3015); }
-extern "C" void fn_80252D48() { fn_80120A08(3015); }
+extern "C" void fn_80252D48() { ReleaseResource(3015); }
 
 void clTitleDisp2::Update() {
     if (title < 0) {

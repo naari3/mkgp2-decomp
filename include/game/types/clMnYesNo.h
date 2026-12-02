@@ -41,7 +41,7 @@ void fn_8020A734(FlowFader *fader, int frames, float from, float to);
 void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
 int fn_8020A788(FlowFader *fader);
 void PreloadResource(int id);
-void fn_80120A08(int id);
+void ReleaseResource(int id);
 void fn_8011FAFC(ResCtrl *ctrl, int layer);
 void fn_80121E10(ResCtrl *ctrl);
 }

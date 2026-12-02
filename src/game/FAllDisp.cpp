@@ -11,7 +11,7 @@
 extern "C" {
 extern unsigned char g_finalLapCoinJumpEnabled;
 void PreloadResource(int id);
-void fn_80120A08(int id);
+void ReleaseResource(int id);
 void fn_8011FAFC(ResCtrl *r, int prio);
 }
 
@@ -67,7 +67,7 @@ void clFAllDisp::Draw() {
 }
 
 clFAllDisp::~clFAllDisp() {
-    fn_80120A08(0xC6F);
+    ReleaseResource(0xC6F);
 }
 
 clFAllDisp::clFAllDisp() : visible(0), x(0.0f), y(0.0f), fade(new FlowFaderI), slide(new FlowFaderF(0.0f)), scale(new FlowFaderF(0.0f)) {

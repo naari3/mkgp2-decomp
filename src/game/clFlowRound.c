@@ -181,7 +181,7 @@ extern const float lbl_806D9D60;
 extern const float lbl_806D9D64;
 void MemoryManager_TimedFree(void *);
 void Sprite_Destroy(void *, int);
-void fn_80120A08(int);
+void ReleaseResource(int);
 void fn_80169C44(void);
 void fn_801A1678(void);
 void clFlowRound_Draw(RoundView *self);
@@ -1242,8 +1242,8 @@ clFlowRound::~clFlowRound() {
         state->edge = 0;
     }
     FlowTimer_Set(lbl_806D9D48);
-    fn_80120A08(clFlowRound_Draw_data_8049AFA0[clFlowRound_Draw_data_8049AF8C[g_cupId]]);
-    fn_80120A08(clFlowRound_data_806CFDF0[0]);
+    ReleaseResource(clFlowRound_Draw_data_8049AFA0[clFlowRound_Draw_data_8049AF8C[g_cupId]]);
+    ReleaseResource(clFlowRound_data_806CFDF0[0]);
     Sprite_Destroy(spr160, 1);
     Sprite_Destroy(spr15C, 1);
     Sprite_Destroy(sprEC, 1);

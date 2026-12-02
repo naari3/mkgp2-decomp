@@ -380,7 +380,7 @@ extern Sprite *lbl_806D1844;
 extern Sprite *lbl_80679280[3];
 extern Sprite *lbl_8067928C[4];
 extern "C" InputState *g_pInputState;
-void fn_80120A08(int id);
+void ReleaseResource(int id);
 unsigned char clStream_IsPlaying(int arg);
 void clStream_stop(int arg);
 void clStream_StopAll(void);
@@ -390,14 +390,14 @@ void fn_80121210(void);
 void clRom_PurgeAll(void);
 }
 clFlow::~clFlow() {
-fn_80120A08(0x186E);
-fn_80120A08(0x186F);
-fn_80120A08(0x1870);
-fn_80120A08(0x1871);
-fn_80120A08(0x1872);
-fn_80120A08(0x1873);
-fn_80120A08(0x1874);
-fn_80120A08(0x1875);
+ReleaseResource(0x186E);
+ReleaseResource(0x186F);
+ReleaseResource(0x1870);
+ReleaseResource(0x1871);
+ReleaseResource(0x1872);
+ReleaseResource(0x1873);
+ReleaseResource(0x1874);
+ReleaseResource(0x1875);
 if (lbl_806D17F4) {
 if (clStream_IsPlaying(1)) {
 clStream_stop(1);

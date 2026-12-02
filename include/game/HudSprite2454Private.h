@@ -25,7 +25,7 @@ struct HudSprite2457 {
 extern "C" {
 void fn_8011FAFC(ResCtrl *, int);
 void fn_80121E10(ResCtrl *);
-void fn_80120A08(int);
+void ReleaseResource(int);
 float fn_8020A6CC(HudTween *);
 int fn_8020A788(HudByteTween *);
 #include "game/types/tween_set_order.h"

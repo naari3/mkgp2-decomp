@@ -293,14 +293,14 @@ void fn_8011FAFC(ResCtrl *r, int layer);
 void fn_80121E10(ResCtrl *r);
 void fn_8013BEC8(int id);
 const char *fn_8013C26C(int id, int lang);
-void fn_8013D4B0(Model *m, float a);
-void fn_8013D59C(Model *m, float x, float y, float z);
-void fn_8013D608(Model *m, float x, float y, float z);
-void fn_8013D634(Model *m, float x, float y, float z);
-void fn_8013D660(Model *m, float x, float y);
-void fn_8013D738(Model *m, float a, float b);
-void fn_8013DAC8(Model *m, int layer);
-void fn_8013DBF8(void);
+void clCSModel_SetAlpha(Model *m, float a);
+void clCSModel_SetRotation(Model *m, float x, float y, float z);
+void clCSModel_SetScale(Model *m, float x, float y, float z);
+void clCSModel_SetPos(Model *m, float x, float y, float z);
+void clCSModel_SetScreenPos(Model *m, float x, float y);
+void clCSModel_SetScreenScale(Model *m, float a, float b);
+void PreviewModel_Queue(Model *m, int layer);
+void PreviewModel_InitLists(void);
 void fn_801699D8(int a, int b);
 void fn_80169C44(void);
 void fn_80192688(int id, int a);
@@ -980,10 +980,10 @@ void clGetCoinLine::Draw() {
         fn_801A0004(spr.get());
         fn_8011F994(1);
         if (model != 0) {
-            fn_8013D660(model, x - lbl_806DB2E0, lbl_806DB2E4 + y);
-            fn_8013D634(model, lbl_806DB190, lbl_806DB190, lbl_806DB248);
-            fn_8013D59C(model, lbl_806DB190, lbl_806DB1D8 * rot, lbl_806DB190);
-            fn_8013D608(model, lbl_806DB2E8, lbl_806DB2E8, lbl_806DB2E8);
+            clCSModel_SetScreenPos(model, x - lbl_806DB2E0, lbl_806DB2E4 + y);
+            clCSModel_SetPos(model, lbl_806DB190, lbl_806DB190, lbl_806DB248);
+            clCSModel_SetRotation(model, lbl_806DB190, lbl_806DB1D8 * rot, lbl_806DB190);
+            clCSModel_SetScale(model, lbl_806DB2E8, lbl_806DB2E8, lbl_806DB2E8);
             model->Draw();
         }
         Layout(y);
@@ -1092,7 +1092,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
         ItemDisplay *d = ItemDisplay_GetOrCreate();
         d->mode = 2;
     }
-    fn_8013DBF8();
+    PreviewModel_InitLists();
     lines[0] = 0;
     lines[1] = 0;
     lines[2] = 0;
@@ -1139,10 +1139,10 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     if (perfectCoins > 0) {
         hasPerfect = 1;
     }
-    fn_8013D59C(model, lbl_806DB1D8 * kOrigin[0], lbl_806DB1D8 * kOrigin[1], lbl_806DB1D8 * kOrigin[2]);
-    fn_8013D608(model, lbl_806DB2C4, lbl_806DB2C4, lbl_806DB2C4);
-    fn_8013D4B0(model, lbl_806DB194);
-    fn_8013D738(model, lbl_806DB190, lbl_806DB194);
+    clCSModel_SetRotation(model, lbl_806DB1D8 * kOrigin[0], lbl_806DB1D8 * kOrigin[1], lbl_806DB1D8 * kOrigin[2]);
+    clCSModel_SetScale(model, lbl_806DB2C4, lbl_806DB2C4, lbl_806DB2C4);
+    clCSModel_SetAlpha(model, lbl_806DB194);
+    clCSModel_SetScreenScale(model, lbl_806DB190, lbl_806DB194);
     FadeObj *fill = new FilterNode;
     fill->tracks[0].Set(lbl_806DB194, lbl_806DB190, lbl_806DB198);
     nodes.push_back(fill);
@@ -1405,8 +1405,8 @@ void ItemWnd::ShowItem() {
     }
     }
     if (kart != 0) {
-        fn_8013D4B0(kart, f);
-        fn_8013DAC8(kart, 5);
+        clCSModel_SetAlpha(kart, f);
+        PreviewModel_Queue(kart, 5);
     }
 }
 #pragma opt_propagation on
@@ -1583,7 +1583,7 @@ void ItemWnd::ShowOther() {
     }
     }
     if (item != 0) {
-        fn_8013DAC8((Model *)item, 5);
+        PreviewModel_Queue((Model *)item, 5);
     }
 }
 void ItemWnd::ShowKart() {
@@ -1858,9 +1858,9 @@ void clCSSceneCoinMilage::Draw() {
     }
     if (state == 1) {
         for (int i = 0; i < numCoins; i++) {
-            fn_8013D634(model, 0.0f, 0.0f, coins[i].z);
-            fn_8013D660(model, coins[i].x, coins[i].y);
-            fn_8013D59C(model, 0.0f, lbl_806DB1D8 * coins[i].rot, 0.0f);
+            clCSModel_SetPos(model, 0.0f, 0.0f, coins[i].z);
+            clCSModel_SetScreenPos(model, coins[i].x, coins[i].y);
+            clCSModel_SetRotation(model, 0.0f, lbl_806DB1D8 * coins[i].rot, 0.0f);
             model->Draw();
         }
     }
@@ -1913,8 +1913,8 @@ void clCSSceneCoinMilage::StateCoins() {
         sub = 0;
         wait = 0;
         state = 2;
-        fn_8013D634(model, lbl_806DB190, lbl_806DB190, lbl_806DB190);
-        fn_8013D59C(model, lbl_806DB190, lbl_806DB190, lbl_806DB190);
+        clCSModel_SetPos(model, lbl_806DB190, lbl_806DB190, lbl_806DB190);
+        clCSModel_SetRotation(model, lbl_806DB190, lbl_806DB190, lbl_806DB190);
     }
 }
 void clGetCoinLine::Layout(float y) {
@@ -2244,12 +2244,12 @@ void ItemWnd::Setup(int n, MilageItem *e) {
                 kart = 0;
             }
             kart = new Model(ItemRes_LookupByKey_Thunk(itemId), 1);
-            fn_8013D738(kart, lbl_806DB190, lbl_806DB194);
-            fn_8013D660(kart, lbl_806DB1CC, lbl_806DB1D0);
-            fn_8013D634(kart, lbl_806DB1D4 * pose->pos[0], lbl_806DB1D4 * pose->pos[1], lbl_806DB1D4 * pose->pos[2]);
-            fn_8013D59C(kart, lbl_806DB1D8 * pose->rot[0], lbl_806DB1D8 * pose->rot[1], lbl_806DB1D8 * pose->rot[2]);
+            clCSModel_SetScreenScale(kart, lbl_806DB190, lbl_806DB194);
+            clCSModel_SetScreenPos(kart, lbl_806DB1CC, lbl_806DB1D0);
+            clCSModel_SetPos(kart, lbl_806DB1D4 * pose->pos[0], lbl_806DB1D4 * pose->pos[1], lbl_806DB1D4 * pose->pos[2]);
+            clCSModel_SetRotation(kart, lbl_806DB1D8 * pose->rot[0], lbl_806DB1D8 * pose->rot[1], lbl_806DB1D8 * pose->rot[2]);
             float s = lbl_806DB1D4 * pose->scale;
-            fn_8013D608(kart, s, s, s);
+            clCSModel_SetScale(kart, s, s, s);
             TextSprite tmp;
             tmp.visible = 0;
             TexMgr_SetTexture(&tmp, fn_8023DAA8(itemId));

@@ -48,7 +48,7 @@ void fn_801F8A34(void *a, TextManager *tm, int layer);
 void fn_801F93D0(TextManager *tm, float sx, float sy);
 void DebugPrintf(const char *fmt, ...);
 void PreloadResource(int id);
-void fn_80120A08(int id);
+void ReleaseResource(int id);
 extern int lbl_806D19F0;
 extern const int lbl_803C210C[14];
 extern const int lbl_803C20D4[14];
@@ -1461,8 +1461,8 @@ extern "C" void clMnPopupManager_Free(void) {
         lbl_806D19E8 = 0;
     }
     lbl_806D19EC = 0;
-    fn_80120A08(0x72F);
-    fn_80120A08(0x731);
+    ReleaseResource(0x72F);
+    ReleaseResource(0x731);
     DebugPrintf("clMnPopupManager::free()\n");
 }
 
@@ -1804,7 +1804,7 @@ extern "C" void clMnLabelManager_Free(void) {
         lbl_806D19E0 = 0;
     }
     lbl_806D19E4 = 0;
-    fn_80120A08(0x867);
-    fn_80120A08(0x868);
-    fn_80120A08(0x8A9);
+    ReleaseResource(0x867);
+    ReleaseResource(0x868);
+    ReleaseResource(0x8A9);
 }

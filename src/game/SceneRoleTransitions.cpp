@@ -12,7 +12,7 @@ void card_force_backup_now();
 void fn_8020F3F0();
 void *ItemDisplay_GetOrCreate();
 void fn_8020AAD4(void *);
-void fn_80120A08(int);
+void ReleaseResource(int);
 unsigned char ServiceEnable_Get();
 unsigned char ServiceValue_Get();
 clSceneInterface *fn_80225F6C();
@@ -59,9 +59,9 @@ inline clRsContinueGP::clRsContinueGP() {
 clRsContinue::~clRsContinue() {
     fn_801F4D3C(list.p);
     fn_8020AAD4(ItemDisplay_GetOrCreate());
-    fn_80120A08(0x72F);
-    fn_80120A08(0x734);
-    fn_80120A08(0x730);
+    ReleaseResource(0x72F);
+    ReleaseResource(0x734);
+    ReleaseResource(0x730);
 }
 
 void clRsContinue::Update() {

@@ -43,11 +43,11 @@ extern const char lbl_806DC1E8[2];
 extern const char lbl_806DC218[8];
 void *ItemRes_LookupByKey_Thunk(int key);
 ShowXform *fn_8013BE98(int item);
-void fn_8013D59C(ShowModel *m, float x, float y, float z);
-void fn_8013D608(ShowModel *m, float x, float y, float z);
-void fn_8013D634(ShowModel *m, float x, float y, float z);
-void fn_8013D660(ShowModel *m, float x, float y);
-void fn_8013D738(ShowModel *m, float a, float b);
+void clCSModel_SetRotation(ShowModel *m, float x, float y, float z);
+void clCSModel_SetScale(ShowModel *m, float x, float y, float z);
+void clCSModel_SetPos(ShowModel *m, float x, float y, float z);
+void clCSModel_SetScreenPos(ShowModel *m, float x, float y);
+void clCSModel_SetScreenScale(ShowModel *m, float a, float b);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
 const char *fn_8023DAA8(int item);
@@ -211,9 +211,9 @@ void clItemViewer::Update() {
     }
     if (model) {
         float s = 0.02f * scale;
-        fn_8013D634(model, 0.02f * pos[0], 0.02f * pos[1], 0.02f * pos[2]);
-        fn_8013D59C(model, 0.017453292f * rot[0], 0.017453292f * rot[1], 0.017453292f * rot[2]);
-        fn_8013D608(model, s, s, s);
+        clCSModel_SetPos(model, 0.02f * pos[0], 0.02f * pos[1], 0.02f * pos[2]);
+        clCSModel_SetRotation(model, 0.017453292f * rot[0], 0.017453292f * rot[1], 0.017453292f * rot[2]);
+        clCSModel_SetScale(model, s, s, s);
     }
 }
 
@@ -286,11 +286,11 @@ void clItemViewer::LoadModel() {
         ShowXform *xf = fn_8013BE98(item);
         s = 0.02f * xf->scale;
         model = new ShowModel(ItemRes_LookupByKey_Thunk(item), 0);
-        fn_8013D738(model, 0.0f, 1.0f);
-        fn_8013D660(model, 320.0f, 240.0f);
-        fn_8013D634(model, 0.02f * xf->pos[0], 0.02f * xf->pos[1], 0.02f * xf->pos[2]);
-        fn_8013D59C(model, 0.017453292f * xf->rot[0], 0.017453292f * xf->rot[1], 0.017453292f * xf->rot[2]);
-        fn_8013D608(model, s, s, s);
+        clCSModel_SetScreenScale(model, 0.0f, 1.0f);
+        clCSModel_SetScreenPos(model, 320.0f, 240.0f);
+        clCSModel_SetPos(model, 0.02f * xf->pos[0], 0.02f * xf->pos[1], 0.02f * xf->pos[2]);
+        clCSModel_SetRotation(model, 0.017453292f * xf->rot[0], 0.017453292f * xf->rot[1], 0.017453292f * xf->rot[2]);
+        clCSModel_SetScale(model, s, s, s);
         pos[0] = xf->pos[0];
         pos[1] = xf->pos[1];
         pos[2] = xf->pos[2];
@@ -302,11 +302,11 @@ void clItemViewer::LoadModel() {
         const ViewerEntry *e = &ItemViewer_rodata_803F1234[item - 0x9F];
         s = 0.02f * e->xf.scale;
         model = new ShowModel((void *)e->file, 0);
-        fn_8013D738(model, 0.0f, 1.0f);
-        fn_8013D660(model, 320.0f, 240.0f);
-        fn_8013D634(model, 0.02f * e->xf.pos[0], 0.02f * e->xf.pos[1], 0.02f * e->xf.pos[2]);
-        fn_8013D59C(model, 0.017453292f * e->xf.rot[0], 0.017453292f * e->xf.rot[1], 0.017453292f * e->xf.rot[2]);
-        fn_8013D608(model, s, s, s);
+        clCSModel_SetScreenScale(model, 0.0f, 1.0f);
+        clCSModel_SetScreenPos(model, 320.0f, 240.0f);
+        clCSModel_SetPos(model, 0.02f * e->xf.pos[0], 0.02f * e->xf.pos[1], 0.02f * e->xf.pos[2]);
+        clCSModel_SetRotation(model, 0.017453292f * e->xf.rot[0], 0.017453292f * e->xf.rot[1], 0.017453292f * e->xf.rot[2]);
+        clCSModel_SetScale(model, s, s, s);
         pos[0] = e->xf.pos[0];
         pos[1] = e->xf.pos[1];
         pos[2] = e->xf.pos[2];

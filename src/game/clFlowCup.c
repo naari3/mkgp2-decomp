@@ -122,7 +122,7 @@ void fn_80169C44(void);
 void FlowTimer_Set(float);
 void Sprite_Destroy(void *, int);
 void MemoryManager_TimedFree(void *);
-void fn_80120A08(int);
+void ReleaseResource(int);
 void fn_801A1678(void);
 void __dt__13clFlowProcessFv(void *, int);
 
@@ -589,8 +589,8 @@ clFlowCup::~clFlowCup() {
         state->edge = 0;
     }
     FlowTimer_Set(lbl_806D9CA4);
-    fn_80120A08(clFlowCup_data_8049ADE4[0].id1);
-    fn_80120A08(clFlowCup_data_8049ADE4[0].id0);
+    ReleaseResource(clFlowCup_data_8049ADE4[0].id1);
+    ReleaseResource(clFlowCup_data_8049ADE4[0].id0);
     Sprite_Destroy(self->sprite108, 1);
     Sprite_Destroy(self->sprite10C, 1);
     Sprite_Destroy(self->sprite18, 1);

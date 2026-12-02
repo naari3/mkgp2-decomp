@@ -24,7 +24,7 @@ struct FlowMgrInfo {
 extern "C" {
 extern int g_localPcbRole;
 FlowMgrInfo *fn_801FE404(void);
-void fn_802029EC(void);
+void clMnLabelManager_Draw(void);
 void fn_8011FAB8(void);
 void fn_801F9AAC(void);
 void fn_801F9B64(void);
@@ -89,7 +89,7 @@ void clMnSystem01::Update() {
 }
 
 void clMnSystem01::Draw() {
-    fn_802029EC();
+    clMnLabelManager_Draw();
     if (task != 0) {
         task->Draw();
     }

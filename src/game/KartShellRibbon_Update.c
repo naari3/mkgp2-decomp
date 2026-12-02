@@ -19,7 +19,7 @@ extern unsigned char VBlankValue_Get(void);
 extern unsigned char *PcbSlot_GetByIndex(int pcbIdx);
 extern int FaceEffect_GetNameRes(int slot, int character, int alt);
 extern void PreloadResource(int id);
-extern void fn_80120A08(int id);
+extern void ReleaseResource(int id);
 extern void KartShellRibbon_DrawCb(unsigned char *self);
 
 void KartShellRibbon_Update(DrawEffect *self)
@@ -62,10 +62,10 @@ void KartShellRibbon_Update(DrawEffect *self)
 
     if (self->finished) {
         if (self->handle[0].id != -1) {
-            fn_80120A08(self->handle[0].id);
+            ReleaseResource(self->handle[0].id);
         }
         if (self->handle[1].id != -1) {
-            fn_80120A08(self->handle[1].id);
+            ReleaseResource(self->handle[1].id);
         }
         DrawEffect_Free(self);
     }

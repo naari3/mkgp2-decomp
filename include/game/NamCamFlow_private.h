@@ -177,7 +177,7 @@ void fn_801FE1D8();
 void *fn_80271340(void *, int, const void *, const void *, int);
 extern const float lbl_806DA5CC, lbl_806DA5D0, lbl_806DA5D4;
 extern const int lbl_806DA858;
-void fn_80120A08(int);
+void ReleaseResource(int);
 void fn_801F8E54();
 extern const int NamCamFlow_rodata_803BE4F4[][2], NamCamFlow_rodata_803BE444[][4];
 void *FUN_8003b120(unsigned long);

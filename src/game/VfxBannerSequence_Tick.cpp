@@ -28,7 +28,7 @@ void SpriteHandle_RecomputeCull(void *h);
 void SpriteHandle_SetCornerAlpha(void *h, unsigned char alpha);
 void SpriteHandle_Destroy(void *h);
 void PreloadResource(void *res);
-void fn_80120A08(void *res);
+void ReleaseResource(void *res);
 }
 
 extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
@@ -94,7 +94,7 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
             PreloadResource(VfxBannerSequence_Tick_rodata_803297E0[ahead]);
         }
         if (behind >= 0 && behind < 68) {
-            fn_80120A08(VfxBannerSequence_Tick_rodata_803297E0[behind]);
+            ReleaseResource(VfxBannerSequence_Tick_rodata_803297E0[behind]);
         }
         if (self->timers[0] > 110) {
             self->param[0] += lbl_806D5044;

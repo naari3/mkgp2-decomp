@@ -986,7 +986,7 @@ Tried without result this round:
   - SpriteHandle (12-02, n3): now -sym on with the list/timer helpers in
     src/game/SpriteHandle_lists.inc (included at four generation slots;
     one file, one section) and the __sinit in SpriteHandle_sinit.inc;
-    .text order comes out by itself, fn_80120A08/PreloadResource lost
+    .text order comes out by itself, ReleaseResource/PreloadResource lost
     their manual extab. The extab_order entry stays for one reason:
     dtor_80122068 is ~AccumTimer (rank 0, strong, out of line), yet
     CreateEx inlines it. With an inline dtor and exceptions on CreateEx
@@ -1192,7 +1192,7 @@ Tried without result this round:
   parameter preserves the separate loads. The neighboring fn_801B1D5C takes
   one int targetId before the two participant voice branches, sharing its load.
   Both functions and the entire linked DOL match.
-- CSSceneGetTitle fn_8014D344 (holder cursor): `h->parts[i]` 42 lines (the
+- CSSceneGetTitle ItemTrio_Init (holder cursor): `h->parts[i]` 42 lines (the
   cursor takes r31 instead of r28), all 120 declaration orders of
   scale/pos/rot/k/i 22 to 56, the tables indexed by `i` 40, a
   `Part3D **c = h->parts` stepped pointer 16 (right registers, offset 0
@@ -1310,7 +1310,7 @@ Tried without result this round:
   not and long parameters (only `volatile` matches); Scene_801636B4
   `DemoEntry163::character` as long/unsigned; clNameDisp `index` in six
   integer types; Card_VerifyChecksum's six locals (63 combinations);
-  fn_8014D344 and EnemyFace loop indices.
+  ItemTrio_Init and EnemyFace loop indices.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 

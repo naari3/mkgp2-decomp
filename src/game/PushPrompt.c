@@ -59,7 +59,7 @@ extern void fn_801673A8(void *p);
 extern void fn_801674AC(void *p);
 extern void fn_801675A4(void *p);
 extern void fn_801676AC(void *p, int flag);
-extern void fn_80120A08(int id);
+extern void ReleaseResource(int id);
 extern void SetRumbleMode(unsigned int ch, unsigned int mode, int duration);
 }
 
@@ -94,7 +94,7 @@ clCSPartsMsgWindow::clCSPartsMsgWindow() {
 }
 
 clCSPartsMsgWindow::~clCSPartsMsgWindow() {
-    fn_80120A08(0x57F);
+    ReleaseResource(0x57F);
     fn_801676AC(anim, 1);
 }
 

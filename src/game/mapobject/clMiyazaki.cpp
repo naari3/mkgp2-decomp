@@ -138,7 +138,7 @@ extern int lbl_806D1600;
 extern int lbl_806D15F8;
 extern unsigned char lbl_806CFBA1;
 void clMnLabelManager_Free();
-void fn_80202A24();
+void clMnLabelManager_Update();
 void *fn_801DAEC0();
 void fn_801DABFC(void *);
 void fn_8014F5E0();
@@ -164,7 +164,7 @@ int clMiyazaki::Update() {
             view10::clMnLabelManager_Free();
             if (view10::lbl_806CFBA1 != 1) view10::lbl_806CFBA1 = 1;
         } else {
-            view10::fn_80202A24();
+            view10::clMnLabelManager_Update();
             view10::lbl_806D15FC->Update();
             view10::fn_801DABFC(view10::fn_801DAEC0());
         }
@@ -191,7 +191,7 @@ public:
 
 extern "C++" {
 extern Obj *lbl_806D15FC;
-void fn_802029EC(void);
+void clMnLabelManager_Draw(void);
 void fn_8011FAB8(void);
 void fn_80180B34(void);
 void fn_8018005C(void);
@@ -204,7 +204,7 @@ void clMiyazaki::Draw() {
  using namespace view9;
 
     if (view9::lbl_806D15FC != 0) {
-        view9::fn_802029EC();
+        view9::clMnLabelManager_Draw();
         view9::lbl_806D15FC->Draw();
     }
     view9::fn_8011FAB8();
@@ -1373,7 +1373,7 @@ extern const char lbl_80376220[];
 extern float lbl_806D9080;
 void ItemUse_ResetAllKartUseSlots();
 int RankSlot_AppendOrUpdate(unsigned char,int,int,void *,unsigned char,unsigned char,int,unsigned char,float,float,int);
-VObject *fn_8014CEAC();
+VObject *clCSSceneAccolade_Create();
 VObject *fn_8015B6D0();
 VObject *fn_8014F6A4();
 VObject *fn_80160238();
@@ -1383,7 +1383,7 @@ VObject *fn_8015CB5C(int);
 VObject *fn_80163804(int,int);
 VObject *fn_80165C04(int,int);
 void clMnLabelManager_Load(int);
-void fn_80202B48(int);
+void clMnLabel_Add(int);
 void *fn_80180670(const char *,int);
 void fn_801804CC(void *,const char *);
 void fn_801814C8();
@@ -1597,7 +1597,7 @@ extern "C++" int fn_8017CE1C(int event, int unused, int item, int unused2, int s
                     if (i == 0) RankSlot_AppendOrUpdate(1,0,character,0,0,0,-1,1,0.0f,0.0f,-1);
                     else RankSlot_AppendOrUpdate(0,6,character,0,0,0,-1,1,0.0f,0.0f,-1);
                 }
-                SetScene(fn_8014CEAC());
+                SetScene(clCSSceneAccolade_Create());
                 return 0;
             case 1:
                 g_playerData.variant = character;
@@ -1633,7 +1633,7 @@ extern "C++" int fn_8017CE1C(int event, int unused, int item, int unused2, int s
             case 6: SetScene(fn_80162C3C()); return 0;
             case 7: SetScene(fn_8015BE44()); return 0;
             case 8:
-                clMnLabelManager_Load(0); fn_80202B48(0);
+                clMnLabelManager_Load(0); clMnLabel_Add(0);
                 if (lbl_806CFBA1 != 0) lbl_806CFBA1 = 0;
                 return 0;
             case 9:
