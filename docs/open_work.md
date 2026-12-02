@@ -1335,6 +1335,17 @@ Tried without result this round:
     in every caller (/tmp-free recipe: split the arguments at depth-1
     commas, permute, rebuild), look for the one order where all callers
     match, then give the definition that order and delete the shims.
+  - LANDED: clMnCardT02's fade length (lbl_806D19C8) is a constant with a
+    dynamic initializer, defined in the new unit clMnCardFadeLength.cpp; the
+    hand-written `fn_801FD320` and its `__declspec(section ".ctors")` entry
+    are gone and the reader's `const` declaration is the real one. A value
+    that readers load across stores, with one writer that is a .ctors
+    function, is `const T x = <another unit's constant>;`. Other hand-made
+    .ctors entries (`grep -rn 'section ".ctors"' src`) are candidates for
+    the same restoration. Facts found on the way: with `-inline deferred`
+    the functions come out in reverse source order but the static
+    initializer is still the last function of .text; an in-class virtual
+    emitted for the vtable sits in a section of its own after it.
   - KartMovement_CollisionUpdate normal copy (loads z, y, x; stores y, x, z;
     z in f2). A setter inline `Set(v, x, y, z) { v.y = y; v.x = x; v.z = z; }`
     matches only when z alone is passed through a getter inline (z becomes a

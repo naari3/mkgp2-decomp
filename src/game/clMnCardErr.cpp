@@ -8,7 +8,6 @@
 #include "game/types/FlowController.h"
 
 extern "C" {
-extern int lbl_806D19C8;
 extern const int lbl_806DA848;
 extern int g_cardErrorCode;
 extern int g_cardErrorAction;
