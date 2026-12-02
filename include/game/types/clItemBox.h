@@ -1,14 +1,40 @@
 #ifndef GAME_TYPES_CLITEMBOX_H
 #define GAME_TYPES_CLITEMBOX_H
 
-/* Merged from 1 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+#include "game/types/DebrisBurst.h"
+#include "game/types/Vec3f.h"
+
 typedef struct clItemBox clItemBox;
+#ifdef __cplusplus
+#include "game/types/pmf.h"
+PMF_TYPE(clItemBoxStep, clItemBox, int, ());
+#else
+typedef struct clItemBoxStep {
+    int thisDelta;
+    int vtableOffset;
+    union {
+        void *function;
+        int vptrOffset;
+    } target;
+} clItemBoxStep;
+#endif
+
 struct clItemBox {
-    /* 0x000 */ unsigned char pad_000[0x24];
-    /* 0x024 */ int state;
-    /* 0x028 */ unsigned char pad_028[0x4];
-    /* 0x02C */ float timer;
+    float baseHeight;
+    DebrisBurst *debris;
+    Vec3f position;
+    float rotation;
+    clItemBoxStep step;
+    int state;
+    float phase;
+    float timer;
+    float scale;
+#ifdef __cplusplus
+    int PopOut();
+    int Bobbing();
+    int Debris();
+    int Idle();
+#endif
 };
 
 #endif /* GAME_TYPES_CLITEMBOX_H */

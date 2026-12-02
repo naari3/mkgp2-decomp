@@ -2931,7 +2931,7 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
         text = text.replace(target, target.replace("mwcc_sjis_extab", "mwcc_sjis_ctor_bridge"), 1)
     # Plain (no extab_padding) TUs that only need the symbol renames, e.g. to
     # give an anonymous initializer literal the global name another TU uses.
-    for tu in ("triforce/jvsio",):
+    for tu in ("triforce/jvsio", "game/clItemBox_StepFn_Debris"):
         target = f"build build\\GNLJ82\\src\\{tu.replace('/', chr(92))}.o: mwcc_sjis "
         if sys.platform != "win32":
             target = f"build build/GNLJ82/src/{tu}.o: mwcc_sjis "

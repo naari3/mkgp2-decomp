@@ -2578,6 +2578,11 @@
     "@11": "@etb_80007B4C",
     "@12": "@eti_80020BA0"
   },
+  "src/game/clItemBox_StepFn_Debris.c": {
+    "__ct__11BoxParticleFv": "fn_8005E788",
+    "Idle__9clItemBoxFv": "fn_8005E794",
+    "Debris__9clItemBoxFv": "fn_8005E7E4"
+  },
   "src/game/clItemBoxResponder_DebrisParticle_Dtor.c": {
     "__dt__11BoxParticleFv": "clItemBoxResponder_DebrisParticle_Dtor",
     "__dl__FPv": "MemoryManager_TimedFree",
