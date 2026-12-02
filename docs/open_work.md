@@ -160,6 +160,17 @@ Tried without result this round:
 - STLContainer (std::exception) text order vs data order: lane 3's MSL
   layout gives the text order and loses the data order, the landed one the
   other way round; neither form gives both.
+- fn_80105CC4 `kind++; kind--;`: without it 2 lines (`clrlwi r28` before
+  `extsb r29`); `signed char` parameter, no locals, the two locals in
+  either order or assigned after `int i;`, explicit casts, an `int t` copy,
+  `(unsigned char)type - 3`, switching on `(signed char)type`: all 2 or worse.
+- PCBComm_Process phase-table zero: the plain loop from slot 0 is 4 lines
+  off (`li r29,0` before the `lbz`); hoisting `phases` into the `for`,
+  writing the header copy inline, storing before the copy: 4 or worse.
+- Terrain_GetGroundHeightWithPenetration without the volatile reads: the
+  plain orders (sentinel, x, store, z, grid) are 88+ lines off.
+- Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
+  entry and comparing the object's order: all still differ.
 
 The PC port benefits most from the first row (each real class removes a
 piece of the port's C++ ABI bridge) and from typed members.
