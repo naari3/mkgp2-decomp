@@ -1,8 +1,10 @@
-#include "game/types/Vec3.h"
+#include "game/types/ItemObject.h"
+#include "game/types/HandOverWork.h"
+#include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void HandOverItem_HandToHandTick(unsigned char *self, unsigned char *sub);
-extern void ItemObject_DecrementCategoryBudget(unsigned char *self);
+extern void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub);
+extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(void *self);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
@@ -13,32 +15,32 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
-void HandOverItem_Tick(unsigned char *self)
+void HandOverItem_Tick(ItemObject *self)
 {
-    unsigned char *sub = self + 0xEC;
-    Vec3 pos;
-    Vec3 rot;
+    HandOverWork *sub = (HandOverWork *)self->work;
+    Vec pos;
+    Vec rot;
 
-    switch ((signed char)self[0xC8]) {
+    switch (self->state) {
     case 0:
-        SpriteSlot_InitNonLoop(self + 0x14, 0x53);
-        self[0xC8] = 1;
-        self[0xC9] = 0;
+        SpriteSlot_InitNonLoop(&self->sprite, 0x53);
+        self->state = 1;
+        self->step = 0;
     case 1:
         HandOverItem_HandToHandTick(self, sub);
         break;
     case 2:
     case 3:
         ItemObject_DecrementCategoryBudget(self);
-        (*(unsigned char **)(sub + 0x98))[0x2B1] = 0;
+        sub->driver->noItems = 0;
         SpriteSlot_Container_Free(self);
         return;
     }
-    rot = *(Vec3 *)(self + 0xAC);
-    pos = *(Vec3 *)(self + 0xA0);
-    SpriteSlot_SetTransform(self + 0x14, (float *)&pos, (float *)&rot, *(float *)(self + 0xC4));
-    ItemObject_TickTimer((unsigned int *)(sub + 0x4));
-    ItemObject_TickTimer((unsigned int *)(sub + 0x8));
-    ItemObject_TickTimer((unsigned int *)(sub + 0xC));
-    ItemObject_TickTimer((unsigned int *)(sub + 0x10));
+    rot = self->rotation;
+    pos = self->position;
+    SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
+    ItemObject_TickTimer(&sub->timers[0]);
+    ItemObject_TickTimer(&sub->timers[1]);
+    ItemObject_TickTimer(&sub->timers[2]);
+    ItemObject_TickTimer(&sub->timers[3]);
 }

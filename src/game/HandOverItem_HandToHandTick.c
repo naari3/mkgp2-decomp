@@ -1,3 +1,5 @@
+#include "game/types/ItemObject.h"
+#include "game/types/HandOverWork.h"
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
@@ -48,7 +50,7 @@ extern void Vec3_Copy(void *dst, Vec *src);
 extern float Vec3_HorizontalYawTo(Vec *a, Vec *b);
 extern void ItemObject_DispatchVtable1C_IfBoundedItem(void *kart, int state, int arg);
 
-extern unsigned char g_itemObjectManager[];
+extern ItemObject g_itemObjectManager[];
 extern Vec HandOverItem_HandToHandTick_rodata_8032FF50;
 
 static inline float LerpF(float a, float b, float t)
@@ -56,11 +58,8 @@ static inline float LerpF(float a, float b, float t)
     return a * (1.0f - t) + b * t;
 }
 
-#define F(o) (*(float *)(self + (o)))
-#define SF(o) (*(float *)(sub + (o)))
-#define SP(o) (*(void **)(sub + (o)))
 
-void HandOverItem_HandToHandTick(unsigned char *self, unsigned char *sub)
+void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
 {
     float m[4][4];
     float inv[4][4];
@@ -68,208 +67,208 @@ void HandOverItem_HandToHandTick(unsigned char *self, unsigned char *sub)
     Vec dir;
     Vec pa;
     Vec pb;
-    unsigned char *it;
+    ItemObject *it;
     int i;
     float s;
     float y;
 
-    switch ((signed char)self[0xC9]) {
+    switch (self->step) {
     case 0:
-        self[0xC9]++;
-        self[0xCA] = 0;
+        self->step++;
+        self->subStep = 0;
     case 1:
-        switch ((signed char)self[0xCA]) {
+        switch (self->subStep) {
         case 0:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(self + 0x14, 1);
-            SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 0, 0.0f);
-            SpriteSlot_SetScale(self + 0x14, 1.0f);
-            self[0x28] = 1;
-            F(0x2C) = 0.0f;
-            self[0xCA]++;
+            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            self->sprite.animated = 1;
+            self->sprite.alpha = 0.0f;
+            self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 1.0f, -0.26179934f, 1.5f);
-            if (FinalLapCoinJump_CheckActiveForObject(SP(0x98))) {
-                self[0x28] = 0;
+            if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
+                self->sprite.animated = 0;
             } else {
-                self[0x28] = 1;
+                self->sprite.animated = 1;
             }
-            switch ((signed char)sub[0xA0]) {
+            switch (sub->launch) {
             case 1:
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(self + 0x14, 0);
-                sub[0xA0] = 0;
-                F(0x2C) = 1.0f;
-                self[0xC9]++;
-                self[0xCA] = 0;
+                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+                sub->launch = 0;
+                self->sprite.alpha = 1.0f;
+                self->step++;
+                self->subStep = 0;
                 break;
             case 2:
-                sub[0xA0] = 0;
-                self[0x28] = 0;
-                self[0xC8] = 3;
-                self[0xC9] = 0;
+                sub->launch = 0;
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
                 break;
             }
             break;
         }
         break;
     case 2:
-        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(SP(0x98)));
+        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
         Mtx44_GetTranslation_ColMajor(&pos, m);
-        switch ((signed char)self[0xCA]) {
+        switch (self->subStep) {
         case 0:
-            SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 1, 0.0f);
-            SpriteSlot_SetScale(self + 0x14, 1.0f);
+            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+            SpriteSlot_SetScale(&self->sprite, 1.0f);
             Mtx44_Inverse_GaussJordan(inv, m);
-            Mtx44_TransformVec3(sub + 0x34, inv, *(Vec *)(self + 0xA0));
-            if (*(signed char *)(sub + 0xF0)) {
-                *(unsigned int *)(sub + 0x4) = 780;
+            Mtx44_TransformVec3(&sub->offset, inv, self->position);
+            if (sub->longLife) {
+                sub->timers[0] = 780;
             } else {
-                *(unsigned int *)(sub + 0x4) = 600;
+                sub->timers[0] = 600;
             }
-            SF(0x14) = -1.570796f;
-            SF(0x18) = 0.0f;
+            sub->u14.angle = -1.570796f;
+            sub->blend = 0.0f;
             for (i = 0; i < 0x100; i++) {
-                it = g_itemObjectManager + i * 0x1EC;
-                if (*(signed char *)it && *(int *)(it + 0xC) == 0 && it != self && *(int *)(it + 0x8) == 0x54) {
-                    unsigned char *isub = it + 0xEC;
-                    if (SP(0x98) == *(void **)(isub + 0x98) && (char)it[0xC8] == 1 && (char)it[0xC9] == 2 && (char)it[0xCA] == 1) {
-                        *(unsigned int *)(isub + 0x4) = 0;
+                it = &g_itemObjectManager[i];
+                if (it->inUse && it->released == 0 && it != self && it->kind == 0x54) {
+                    HandOverWork *isub = (HandOverWork *)it->work;
+                    if (sub->driver == isub->driver && it->state == 1 && it->step == 2 && it->subStep == 1) {
+                        isub->timers[0] = 0;
                     }
                 }
             }
-            self[0xCA]++;
+            self->subStep++;
         case 1:
-            SP(0x9C) = FindNearestDriverWithinConeAndRadius(pos, SP(0x98), 1, Mtx44_GetYawOfPosZ(m), 0.785398f, 70.0f);
-            if (SP(0x9C) != 0) {
-                self[0xC9]++;
-                self[0xCA] = 0;
-            } else if (*(unsigned int *)(sub + 0x4) == 0) {
-                self[0xCA]++;
+            sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, Mtx44_GetYawOfPosZ(m), 0.785398f, 70.0f);
+            if (sub->target != 0) {
+                self->step++;
+                self->subStep = 0;
+            } else if (sub->timers[0] == 0) {
+                self->subStep++;
             }
             break;
         case 2:
-            F(0x2C) -= 0.1f;
-            if (F(0x2C) < 0.0f) {
-                self[0x28] = 0;
-                self[0xC8] = 3;
-                self[0xC9] = 0;
+            self->sprite.alpha -= 0.1f;
+            if (self->sprite.alpha < 0.0f) {
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
                 return;
             }
             break;
         }
-        if ((char)self[0x1E] == 1) {
-            SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 2, 0.0f);
-            SpriteSlot_SetScale(self + 0x14, 1.0f);
+        if ((char)self->sprite.state == 1) {
+            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
+            SpriteSlot_SetScale(&self->sprite, 1.0f);
         }
-        SF(0x18) += 0.06666667f;
-        if (1.0f < SF(0x18)) {
-            SF(0x18) = 1.0f;
+        sub->blend += 0.06666667f;
+        if (1.0f < sub->blend) {
+            sub->blend = 1.0f;
         }
-        SF(0x14) = BuildOrientationFromYaw(0.034906577f + SF(0x14));
+        sub->u14.angle = BuildOrientationFromYaw(0.034906577f + sub->u14.angle);
         dir = HandOverItem_HandToHandTick_rodata_8032FF50;
-        Vec2_RotateY(&dir, &dir, 0.785398f * (float)sin(SF(0x14)));
-        Vec3_Lerp(sub + 0x34, dir, *(Vec *)(sub + 0x34), SF(0x18));
-        Mtx44_TransformVec3(self + 0xA0, m, *(Vec *)(sub + 0x34));
-        s = (float)sin(SF(0x14));
+        Vec2_RotateY(&dir, &dir, 0.785398f * (float)sin(sub->u14.angle));
+        Vec3_Lerp(&sub->offset, dir, sub->offset, sub->blend);
+        Mtx44_TransformVec3(&self->position, m, sub->offset);
+        s = (float)sin(sub->u14.angle);
         y = BuildOrientationFromYaw(3.141592f + (0.785398f * s + Mtx44_GetYawOfPosZ(m)));
-        F(0xB0) = BuildOrientationFromYaw(F(0xB0) * (1.0f - SF(0x18)) + y * SF(0x18));
-        F(0xC4) = 1.5f * KartFxParam_GetConst1p5(SP(0x98));
-        if (FinalLapCoinJump_CheckActiveForObject(SP(0x98))) {
-            self[0x28] = 0;
+        self->rotation.y = BuildOrientationFromYaw(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
+        self->scale = 1.5f * KartFxParam_GetConst1p5(sub->driver);
+        if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
+            self->sprite.animated = 0;
         } else {
-            self[0x28] = 1;
+            self->sprite.animated = 1;
         }
         break;
     case 3:
-        Mtx44_GetTranslation_RowMajor(&pa, KartDriver_GetJointByIdx(SP(0x9C), 0xC));
-        pa.y = pa.y + KartCharacterParam_GetVfxBindHeightOffset(SP(0x9C));
+        Mtx44_GetTranslation_RowMajor(&pa, KartDriver_GetJointByIdx(sub->target, 0xC));
+        pa.y = pa.y + KartCharacterParam_GetVfxBindHeightOffset(sub->target);
         pa.y += 3.0f;
-        Mtx44_GetTranslation_RowMajor(&pb, KartDriver_GetJointByIdx(SP(0x98), 0xC));
-        pb.y = pb.y + KartCharacterParam_GetVfxBindHeightOffset(SP(0x98));
+        Mtx44_GetTranslation_RowMajor(&pb, KartDriver_GetJointByIdx(sub->driver, 0xC));
+        pb.y = pb.y + KartCharacterParam_GetVfxBindHeightOffset(sub->driver);
         pb.y += 3.0f;
-        switch ((signed char)self[0xCA]) {
+        switch (self->subStep) {
         case 0:
-            self[0x28] = 1;
-            SF(0x18) = 0.0f;
-            self[0xCA]++;
-            self[0xCB] = 0;
+            self->sprite.animated = 1;
+            sub->blend = 0.0f;
+            self->subStep++;
+            self->mode = 0;
         case 1:
-            switch ((signed char)self[0xCB]) {
+            switch (self->mode) {
             case 0:
-                SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 2, 0.0f);
-                SpriteSlot_SetScale(self + 0x14, 1.0f);
-                SF(0x14) = 0.0f;
-                self[0xCB]++;
+                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
+                SpriteSlot_SetScale(&self->sprite, 1.0f);
+                sub->u14.angle = 0.0f;
+                self->mode++;
             case 1:
-                Vec3_Lerp(self + 0xA0, pa, *(Vec *)(self + 0xA0), SF(0x14));
-                SF(0x14) += 0.05f;
-                if (1.0f < SF(0x14)) {
-                    SF(0x14) = 1.0f;
-                    *(int *)(sub + 0x24) = ItemObject_DispatchVtable18_GetState(SP(0x9C));
-                    ItemHit_Dispatch(self, 0, self + 0xA0, SP(0x9C));
-                    SoundMgr_PlaySE_Positional(0xB1, *(Vec *)(self + 0xA0), 0);
-                    self[0xCA]++;
-                    self[0xCB] = 0;
+                Vec3_Lerp(&self->position, pa, self->position, sub->u14.angle);
+                sub->u14.angle += 0.05f;
+                if (1.0f < sub->u14.angle) {
+                    sub->u14.angle = 1.0f;
+                    sub->takerState = ItemObject_DispatchVtable18_GetState(sub->target);
+                    ItemHit_Dispatch(self, 0, &self->position, sub->target);
+                    SoundMgr_PlaySE_Positional(0xB1, self->position, 0);
+                    self->subStep++;
+                    self->mode = 0;
                 }
                 break;
             }
             break;
         case 2:
-            switch ((signed char)self[0xCB]) {
+            switch (self->mode) {
             case 0:
-                SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 3, 0.0f);
-                SpriteSlot_SetScale(self + 0x14, 1.0f);
-                self[0xCB]++;
+                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
+                SpriteSlot_SetScale(&self->sprite, 1.0f);
+                self->mode++;
             case 1:
-                Vec3_Copy(self + 0xA0, &pa);
-                if ((char)self[0x1E] == 1) {
-                    self[0xCA]++;
-                    self[0xCB] = 0;
+                Vec3_Copy(&self->position, &pa);
+                if ((char)self->sprite.state == 1) {
+                    self->subStep++;
+                    self->mode = 0;
                 }
                 break;
             }
             break;
         case 3:
-            switch ((signed char)self[0xCB]) {
+            switch (self->mode) {
             case 0:
-                SF(0x14) = 0.0f;
-                self[0xCB]++;
+                sub->u14.angle = 0.0f;
+                self->mode++;
             case 1:
-                Vec3_Lerp(self + 0xA0, pb, *(Vec *)(self + 0xA0), SF(0x14));
-                SF(0x14) += 0.05f;
-                if (1.0f < SF(0x14)) {
-                    ItemObject_DispatchVtable1C_IfBoundedItem(SP(0x98), *(int *)(sub + 0x24), 0);
-                    SF(0x14) = 1.0f;
-                    self[0xCA]++;
-                    self[0xCB] = 0;
+                Vec3_Lerp(&self->position, pb, self->position, sub->u14.angle);
+                sub->u14.angle += 0.05f;
+                if (1.0f < sub->u14.angle) {
+                    ItemObject_DispatchVtable1C_IfBoundedItem(sub->driver, sub->takerState, 0);
+                    sub->u14.angle = 1.0f;
+                    self->subStep++;
+                    self->mode = 0;
                 }
                 break;
             }
             break;
         case 4:
-            if (FinalLapCoinJump_CheckActiveForObject(SP(0x98))) {
-                self[0x28] = 0;
+            if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
+                self->sprite.animated = 0;
             } else {
-                self[0x28] = 1;
+                self->sprite.animated = 1;
             }
-            Vec3_Copy(self + 0xA0, &pb);
-            F(0x2C) -= 0.1f;
-            if (F(0x2C) < 0.0f) {
-                self[0x28] = 0;
-                self[0xC8] = 3;
-                self[0xC9] = 0;
+            Vec3_Copy(&self->position, &pb);
+            self->sprite.alpha -= 0.1f;
+            if (self->sprite.alpha < 0.0f) {
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
                 return;
             }
             break;
         }
-        if ((char)self[0xCA] != 4) {
-            SF(0x18) += 0.1f;
-            if (1.0f < SF(0x18)) {
-                SF(0x18) = 1.0f;
+        if ((char)self->subStep != 4) {
+            sub->blend += 0.1f;
+            if (1.0f < sub->blend) {
+                sub->blend = 1.0f;
             }
             y = Vec3_HorizontalYawTo(&pa, &pb);
-            F(0xB0) = BuildOrientationFromYaw(F(0xB0) * (1.0f - SF(0x18)) + y * SF(0x18));
+            self->rotation.y = BuildOrientationFromYaw(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
         }
-        F(0xC4) = 1.5f * KartFxParam_GetConst1p5(SP(0x98));
+        self->scale = 1.5f * KartFxParam_GetConst1p5(sub->driver);
         break;
     }
 }

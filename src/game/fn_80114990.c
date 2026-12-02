@@ -224,6 +224,7 @@ void fn_80114990(ItemObject *self, LauncherItemWork *sub)
     Mtx44_Translate(r, r, self->position);
     DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, r);
 
+    /* The target tests both pointers as integers and loads them again below. */
     if (self->sprite.anim == 1 && *(unsigned int *)&sub->animA != 0 && *(unsigned int *)&sub->animB != 0) {
         void *a = sub->animA;
         void *b = sub->animB;
