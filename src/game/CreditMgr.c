@@ -72,7 +72,7 @@ C_REGION_END
 /* Sprite draw request (ResCtrl_Init / dtor_80082960). */
 struct ResCtrl {
     ResCtrl();
-    ~ResCtrl() {}
+    ~ResCtrl();
     int resId;
     int pad_4;
     int mode;
@@ -105,6 +105,7 @@ struct ResCtrl {
         colors[3] = col;
     }
 };
+#include "game/ResCtrlDtor.h"
 
 extern "C" void fn_80121E10(ResCtrl *ctrl);
 extern "C" void fn_8011FAFC(ResCtrl *ctrl, int layer);
@@ -295,8 +296,9 @@ extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int
 C_REGION_BEGIN
 
 /* The rest of the unit is code-generated deferred: CW emits deferred
- * functions back to front, so they are written in reverse address order,
- * and the weak ResCtrl destructor lands after them as in the target. */
+ * functions back to front, so they are written in reverse address order.
+ * ~ResCtrl comes from game/ResCtrlDtor.h: with -sym on it is generated
+ * first and placed after the unit's own functions, as in the target. */
 #pragma defer_codegen on
 
 int CreditMgr_ResetState(void) {

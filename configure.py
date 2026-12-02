@@ -1193,7 +1193,7 @@ config.libs = [
             Object(Matching, "game/Jyugemu_ReverseFlag_Dtor.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
             Object(Matching, "game/Jyugemu_ReverseFlag_Ctor.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Jyugemu_ReverseFlag_Enable.c"),
-            Object(Matching, "game/CreditMgr.c", extab_padding=b"", extra_cflags=["-use_lmw_stmw on"]),
+            Object(Matching, "game/CreditMgr.c", extab_padding=b"", extra_cflags=["-use_lmw_stmw on", "-sym on"]),
             Object(Matching, "game/TEXPaletteAccessors.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/CardTaskPrintJob_IsSuccess.c"),
             Object(Matching, "game/CardPrinterChecker_StartCleaning.c"),
