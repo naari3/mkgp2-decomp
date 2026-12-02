@@ -723,10 +723,8 @@
     "__dt__7ResCtrlFv": "dtor_80082960"
   },
   "src/game/CardPrinterChecker_Draw.c": {
-    "extab_TexMgr_DrawText_Format_Variant3": "@etb_80009328",
-    "extabindex_TexMgr_DrawText_Format_Variant3": "@eti_80021E48",
-    "extab_TexMgr_DrawText_Format_Variant4": "@etb_80009358",
-    "extabindex_TexMgr_DrawText_Format_Variant4": "@eti_80021E78"
+    "__ct__6TexMgrFv": "TexMgr_Init",
+    "__dt__6TexMgrFv": "dtor_800869D0"
   },
   "src/game/VfxSlot_SetMatrixSourceEnabled.c": {
     "@10": "@etb_8000A538",
