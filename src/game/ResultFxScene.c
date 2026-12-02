@@ -233,9 +233,9 @@ public:
     clCSPartsConquer();
 };
 
-struct PreviewModel : Handle {
+struct clCSModel : Handle {
     unsigned char body[0x1C];
-    PreviewModel(const char *name, int flag);
+    clCSModel(const char *name, int flag);
 };
 
 void clCSPartsConquer::Stop() {
@@ -413,7 +413,7 @@ clCSPartsConquer::clCSPartsConquer() {
     if (f24 < 0) {
         return;
     }
-    handle = new PreviewModel(s_trophyFiles[f24][special], 1);
+    handle = new clCSModel(s_trophyFiles[f24][special], 1);
     clCSModel_SetScreenPos(handle, 320.0f, 300.0f);
     clCSModel_SetScale(handle, 0.0f, 0.0f, 0.0f);
     clCSModel_SetColor(handle, 1.17f, 1.17f, 1.17f, 1.0f);

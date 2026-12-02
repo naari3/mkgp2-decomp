@@ -1590,10 +1590,10 @@ List *LayerList_dtor(List *self, short flag);
 
 /* ---- Scene_8014E0C4 ---- */
 
-class Halation {
+class clLensFlare {
 public:
     char data[0x7C];
-    Halation(const char *name, void *joint, float a, float b);
+    clLensFlare(const char *name, void *joint, float a, float b);
 };
 
 class DemoLight {
@@ -5092,7 +5092,7 @@ clCSPartsSales::clCSPartsSales(int a)
     }
     color = 1;
     obj14 = new SceneCacheNormal(lbl_80367550, 0);
-    obj1A8 = (CourseFx *)new Halation(lbl_80367568, ResolveJointByName(obj14, (char *)lbl_80367578), 1.0f, 1.0f);
+    obj1A8 = (CourseFx *)new clLensFlare(lbl_80367568, ResolveJointByName(obj14, (char *)lbl_80367578), 1.0f, 1.0f);
     Object_ReleaseAnimResource(obj14);
     on1B0 = 0;
     obj1AC = new DemoLight;

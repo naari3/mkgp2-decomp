@@ -88,7 +88,7 @@ struct clRsCard : clSceneInterface {
     void Initial();
 };
 struct SetupReceipt { int phase; char pad[0x1C]; unsigned char accepted; char tail[15]; SetupReceipt(int); unsigned char Done() { return phase == 5 ? true : false; } };
-struct SetupDialog : FlowTask { char pad[0x48]; SetupDialog(int, int); };
+struct clMnCardRenew : FlowTask { char pad[0x48]; clMnCardRenew(int, int); };
 struct SetupChoiceView { char pad[0x20]; int result; int selection; };
 extern "C" {
 extern char CardSetupFlowSelect_data_806D0920[8], lbl_806D0900[8], lbl_806D08F8[8], lbl_806D0910[8], lbl_806D0908[8];
@@ -214,7 +214,7 @@ void clRsCard::Receipt() {
         if (this->receipt->accepted == 1) {
             if (Sci2Card_GetUnpackStatusCode() == 5) {
                 FlowSceneList *list = this->list.p;
-                MnTaskManager_Add(list, new SetupDialog(1, 2), 40);
+                MnTaskManager_Add(list, new clMnCardRenew(1, 2), 40);
                 if (Sci2Card_GetReceiptTestFlag()) {
                     this->fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
                     this->state = 2;
@@ -329,12 +329,12 @@ void clRsCard::Initial() {
     else if (Sci2Card_GetUnpackStatusCode() == 5) {
         if (Sci2Card_GetReceiptTestFlag()) {
             FlowSceneList *list = this->list.p;
-            MnTaskManager_Add(list, new SetupDialog(1, 2), 40);
+            MnTaskManager_Add(list, new clMnCardRenew(1, 2), 40);
             this->fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
             this->state = 2;
         } else {
             FlowSceneList *list = this->list.p;
-            MnTaskManager_Add(list, new SetupDialog(1, 2), 40);
+            MnTaskManager_Add(list, new clMnCardRenew(1, 2), 40);
             this->state = 5;
         }
     } else {

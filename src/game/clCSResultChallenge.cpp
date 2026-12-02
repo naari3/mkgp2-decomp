@@ -579,10 +579,10 @@ struct ObjPair {
 
 
 
-class RecSprite : public VObj {
+class clCSModel : public VObj {
 public:
     char pad4[0x1C];
-    RecSprite(const char *file, int flag);
+    clCSModel(const char *file, int flag);
 };
 
 struct RecFx {
@@ -1208,7 +1208,7 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
 #pragma use_lmw_stmw on
 clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int id)
     : clCTaskInterface(id), active(act), layer(ly), state(0), t(lbl_806D7C2C), mode(md),
-      m24(new RecSprite(sRecordCoinModel, 0)), m28(new RecSprite(sRecordKiraModel, 1)),
+      m24(new clCSModel(sRecordCoinModel, 0)), m28(new clCSModel(sRecordKiraModel, 1)),
       f90(new RecFx), counter(0), step(new HudResSet(Clamp_Int(GetCoinCount(), 0, 15), md, ly)) {
     int i;
     glow = 0;

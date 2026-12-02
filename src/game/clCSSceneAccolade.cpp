@@ -774,9 +774,9 @@ struct TextManager {
 
 
 
-struct GtRankList {
+struct clCSPartsPlatform {
     char data[0x48];
-    GtRankList(int flag);
+    clCSPartsPlatform(int flag);
 };
 struct clCSPartsResultStage {
     char data[0x28];
@@ -1118,7 +1118,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
 
     PreviewModel_InitLists();
     InitRumbleController(1);
-    platform = (VObj14 *)new GtRankList(1);
+    platform = (VObj14 *)new clCSPartsPlatform(1);
     f2D = 1;
     if (!ServiceEnable_Get() || ServiceValue_Get() == 1) {
         f2D = 0;

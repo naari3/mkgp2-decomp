@@ -64,15 +64,15 @@ void Draw2D_TextF1ScaledRGBA(void *, const char *, float, float, float, float, .
 void Draw2D_TextF0RGBA(void *, const char *, float, float, float, float, float, float, ...);
 extern const float lbl_806D8918;
 }
-struct ParamModel;
+struct clCSModel;
 extern "C" {
-void clCSModel_SetScreenScale(ParamModel *, float, float);
-void clCSModel_SetScreenPos(ParamModel *, float, float);
-void clCSModel_SetPos(ParamModel *, float, float, float);
-void clCSModel_SetRotation(ParamModel *, float, float, float);
-void clCSModel_SetScale(ParamModel *, float, float, float);
-void clCSModel_SetAlpha(ParamModel *, float);
-void PreviewModel_Queue(ParamModel *, int);
+void clCSModel_SetScreenScale(clCSModel *, float, float);
+void clCSModel_SetScreenPos(clCSModel *, float, float);
+void clCSModel_SetPos(clCSModel *, float, float, float);
+void clCSModel_SetRotation(clCSModel *, float, float, float);
+void clCSModel_SetScale(clCSModel *, float, float, float);
+void clCSModel_SetAlpha(clCSModel *, float);
+void PreviewModel_Queue(clCSModel *, int);
 }
 
 /* The shared 255-float table that starts many units' .rodata; nothing reads
@@ -147,10 +147,10 @@ struct clCSPartsYNWindow : clCSPartsInerface { char bytes[0x84 - 0x18]; clCSPart
 struct clCSPartsMsgWindow : clCSPartsInerface { char bytes[0x48 - 0x18]; clCSPartsMsgWindow(); };
 struct clCSPartsTARanking : clCSPartsInerface { char bytes[0xd0 - 0x18]; clCSPartsTARanking(int, int, int); };
 
-struct ParamModel {
-    virtual ~ParamModel();
+struct clCSModel {
+    virtual ~clCSModel();
     char pad04[0x1c];
-    ParamModel(void *, int);
+    clCSModel(void *, int);
 };
 struct ParamValues { float v[7]; };
 struct ParamPair {
@@ -306,7 +306,7 @@ public:
     unsigned char quit;
     void *text;
     int item;
-    ParamModel *model;
+    clCSModel *model;
     int repeat;
     int cursor;
     int editRepeat;
@@ -404,7 +404,7 @@ public:
         if (p->v[5] < 0.0f) p->v[5] += 360.0f;
         if (p->v[5] >= 360.0f) p->v[5] -= 360.0f;
         if (!model) {
-            model = new ParamModel(ItemRes_LookupByKey_Thunk(item), 1);
+            model = new clCSModel(ItemRes_LookupByKey_Thunk(item), 1);
             clCSModel_SetScreenScale(model, 0.0f, 1.0f);
         }
         if (model) {
