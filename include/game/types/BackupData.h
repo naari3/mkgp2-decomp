@@ -4,6 +4,11 @@
 #include "game/types/PlayerData.h"
 #include "game/types/HiScoreName.h"
 
+/* Opening hours for one weekday (ServiceMode_UpdateScheduleGate). */
+typedef struct BackupScheduleSlot {
+    signed char hour, minute;
+} BackupScheduleSlot;
+
 /* The backup record lbl_80598A60 (working copy; g_backupShadowCopy is the
  * published copy, 0x6A20 bytes). 0x20..0x64 are the test mode settings:
  * the names follow the GAME OPTIONS page (CardCreate_Page.cpp,
@@ -49,7 +54,7 @@ typedef struct BackupData {
     /* 0x050 */ unsigned char freeVs2P;
     /* 0x051 */ unsigned char freeVs3P;
     /* 0x052 */ unsigned char freeVs4P;
-    /* 0x053 */ struct { signed char hour, minute; } schedule[7]; /* per weekday (ServiceMode_UpdateScheduleGate) */
+    /* 0x053 */ BackupScheduleSlot schedule[7]; /* per weekday (ServiceMode_UpdateScheduleGate) */
     unsigned char pad061[3];
     /* 0x064 */ unsigned char captured; /* the player record below is a capture */
     unsigned char pad065[3];

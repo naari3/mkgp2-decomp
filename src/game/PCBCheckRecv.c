@@ -2064,7 +2064,8 @@ struct Storage {
     u8 hostSnapshots[2][0x1C];
 };
 extern "C" {
-extern u8 lbl_80598A60[0x2A];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern u8 g_pcbCommEnabled, lbl_806D1191, g_pcbSyncReady;
 extern u8 PCBCheckRecv_data_806CEFC8, lbl_806D1193, g_confirmFlag, PCBComm_Init_bss_806D11AC;
 extern u8 g_isCommHost;
@@ -2356,7 +2357,7 @@ extern "C" int PcbComm_Shutdown(void)
 extern "C" int PCBComm_Init(void)
 {
     if (g_pcbCommEnabled == 1) return 0;
-    int myId = (signed char)lbl_80598A60[0x21];
+    int myId = (signed char)lbl_80598A60.cabinet;
     g_pcbCommEnabled = 1;
     lbl_806D1191 = 0;
     g_pcbSyncReady = 0;

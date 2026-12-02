@@ -53,7 +53,8 @@ extern int lbl_806D19F0;
 extern const int lbl_803C210C[14];
 extern const int lbl_803C20D4[14];
 extern const int lbl_803C1650[30];
-extern unsigned char lbl_80598A60[0x2A];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 }
 
 class clMnTaskManager : public clYTaskManager<clMnTaskInterface> {
@@ -1717,7 +1718,7 @@ void clMnPopup::Draw() {
 }
 
 void clMnPopupCoin::Update() {
-    TexMgr_SetTexture(&texts[1], fn_80202E78(msgId + (lbl_80598A60[0x27] != 0), 1), lbl_806D19F0);
+    TexMgr_SetTexture(&texts[1], fn_80202E78(msgId + (lbl_80598A60.coin != 0), 1), lbl_806D19F0);
     clMnPopup::Update();
 }
 

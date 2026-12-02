@@ -53,7 +53,8 @@ struct BroadcastSlot {
 extern "C" {
 extern BroadcastSlot PCBComm_BuildBroadcastSlot_bss_805A60C4;
 extern PlayerData g_playerData;
-extern unsigned char lbl_80598A60[0x2A];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern unsigned char g_confirmFlag, g_isCommHost, PCBComm_BuildBroadcastSlot_bss_806D12A0, lbl_806D12AD;
 extern unsigned char g_raceEnded, PCBComm_BuildBroadcastSlot_bss_806D12C4, lbl_806D12AE, g_isPcbHost;
 extern unsigned char lbl_806D1264[3];
@@ -97,10 +98,10 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->header.bytes.status.flag7 = lbl_806D12AD;
     slot->header.bytes.status.card = card;
     slot->header.bytes.status.confirmed = confirmed;
-    slot->header.bytes.status.display = lbl_80598A60[0x23];
+    slot->header.bytes.status.display = lbl_80598A60.cardRwAvailable;
     slot->header.bytes.status.flag2 = PCBComm_BuildBroadcastSlot_bss_806D12C4;
     slot->header.bytes.status.host = g_isPcbHost;
-    slot->header.bytes.status.displayLow = lbl_80598A60[0x29];
+    slot->header.bytes.status.displayLow = lbl_80598A60.vsBonus;
     slot->display.buffer = GetDisplayBufferIndex();
     slot->display.character = (unsigned char)g_characterId;
     slot->round.round = lbl_806CF12C;

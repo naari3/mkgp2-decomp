@@ -3,14 +3,15 @@
 #include "game/types/PcbIpEntry.h"
 
 extern PcbIpEntry g_pcbIpTable[4];
-extern signed char lbl_80598A60[0x2A];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern unsigned char lbl_806D1120;
 extern unsigned int fn_80292934(unsigned int ip);
 
 static inline int PcbIdToIp_ResolveId(int id)
 {
     if (id <= 0) {
-        id = lbl_80598A60[0x21];
+        id = lbl_80598A60.cabinet;
     }
     return id;
 }

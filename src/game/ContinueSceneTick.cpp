@@ -13,7 +13,7 @@ static inline void CounterDraw(CoinCounter *c, const char *base) {
     int credits = CreditMgr_GetCreditCount(c->slot);
     fn_801D9B70(c->window, GetInput()->held == 1);
     if (c->done != 1) {
-        idx = lbl_80598A60[0x27] ? 1 : 0;
+        idx = lbl_80598A60.coin ? 1 : 0;
         if (isJapanese() == 0) {
             sprintf(buf, lbl_806D0970[idx], credits);
             fn_801D8DF8(c->window, buf, 1);

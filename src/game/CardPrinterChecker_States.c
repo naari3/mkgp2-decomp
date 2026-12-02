@@ -12,7 +12,8 @@ extern CardPrinterStatePtr CardPrinterChecker_State_CleaningWait_data_803FE8F0; 
 extern CardPrinterStatePtr CardPrinterChecker_State_CardEjectWait_data_803FE8FC; /* done */
 extern CardPrinterStatePtr CardPrinterChecker_States_data_803FE908; /* failed */
 
-extern unsigned char lbl_80598A60[];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 
 void DebugPrintf(const char *fmt, ...);
 int isJapanese(void);
@@ -79,7 +80,7 @@ int CardPrinterChecker_State_CleaningWait(CardPrinterChecker *self)
         self->state = CardPrinterChecker_State_CleaningWait_data_803FE8F0;
         card_eject_init();
         self->stage = 4;
-        *(int *)(lbl_80598A60 + 0x26C) = 0;
+        lbl_80598A60.printCount = 0;
         Backup_PublishShadowCopy_Inline();
         return 0;
     }

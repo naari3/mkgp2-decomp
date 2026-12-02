@@ -113,7 +113,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
         if (coins > 1 && coins != credits) changed = 1;
         noCredits = 0;
         expired = 0;
-        multiple = lbl_80598A60[0x27];
+        multiple = lbl_80598A60.coin;
         confirmed = 0;
         CreditMgr_SetActiveSlot(1);
     }

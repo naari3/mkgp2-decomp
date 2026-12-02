@@ -13,7 +13,8 @@ extern const float lbl_806D2EB0;
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern unsigned char lbl_80598A60[];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 
 /* --- function index (5 fns, .text 0x80074910..0x80074C30) ---
  * [  0] 0x80074910 size:0xC0    global TaRecord_GetEntry_Indexed
@@ -38,7 +39,7 @@ void *TaRecord_GetEntry_Indexed(int index, int cc, int cup, int longRound, int r
     if (longRound < 0 || longRound >= 2) return 0;
     if (reverse < 0 || reverse >= 2) return 0;
     if (index < 0 || index >= 10) return 0;
-    return lbl_80598A60 + 0x4e0 + (cc - 1) * 0x1680 + cup * 0x280 + longRound * 0x140 + reverse * 0xa0 + index * 0x10;
+    return &lbl_80598A60.names[cc - 1][cup][longRound][reverse][index];
 }
 
 void *TaRecord_GetEntry_Current(int index) { /* 0x800749D0 size:0xD0 */
@@ -52,7 +53,7 @@ void *TaRecord_GetEntry_Current(int index) { /* 0x800749D0 size:0xD0 */
     if (longRound < 0 || longRound >= 2) return 0;
     if (reverse < 0 || reverse >= 2) return 0;
     if (index < 0 || index >= 10) return 0;
-    return lbl_80598A60 + 0x4e0 + (cc - 1) * 0x1680 + cup * 0x280 + longRound * 0x140 + reverse * 0xa0 + index * 0x10;
+    return &lbl_80598A60.names[cc - 1][cup][longRound][reverse][index];
 }
 
 float TaRecord_GetTime_Indexed(int index, int cc, int cup, int longRound, int reverse) { /* 0x80074AA0 size:0xBC */
@@ -62,7 +63,7 @@ float TaRecord_GetTime_Indexed(int index, int cc, int cup, int longRound, int re
     if (longRound < 0 || longRound >= 2) return lbl_806D2EB0;
     if (reverse < 0 || reverse >= 2) return lbl_806D2EB0;
     if (index < 0 || index >= 10) return lbl_806D2EB0;
-    return (*(float (*)[3][9][2][2][50])(lbl_80598A60 + 0x15c0))[cc][cup][longRound][reverse][index];
+    return lbl_80598A60.times[cc - 1][cup][longRound][reverse][index];
 }
 
 float TaRecord_GetTime_Current(int index) { /* 0x80074B5C size:0xCC */
@@ -76,7 +77,7 @@ float TaRecord_GetTime_Current(int index) { /* 0x80074B5C size:0xCC */
     if (longRound < 0 || longRound >= 2) return lbl_806D2EB0;
     if (reverse < 0 || reverse >= 2) return lbl_806D2EB0;
     if (index < 0 || index >= 10) return lbl_806D2EB0;
-    return (*(float (*)[3][9][2][2][50])(lbl_80598A60 + 0x15c0))[cc][cup][longRound][reverse][index];
+    return lbl_80598A60.times[cc - 1][cup][longRound][reverse][index];
 }
 
 int TaRecord_GetLastInsertedRank(void) { /* 0x80074C28 size:0x8 */

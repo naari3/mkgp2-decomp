@@ -7,7 +7,8 @@ void fn_80147574(void *, int);
 int CreditMgr_GetCreditCount(int);
 int CreditMgr_GetCoinsPerCredit(int);
 void CreditMgr_SetActiveSlot(int);
-extern unsigned char lbl_80598A60[0x2a];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 }
 struct ItemTransform162 { float x, y, z, scale; };
 extern "C" {
