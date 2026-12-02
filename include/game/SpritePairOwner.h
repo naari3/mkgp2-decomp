@@ -1,16 +1,7 @@
 #ifndef GAME_SPRITEPAIROWNER_H
 #define GAME_SPRITEPAIROWNER_H
 #include "game/FlowScene.h"
-/* Shared Sprite ABI already used by the flow scenes; observed fields only. */
-struct Sprite {
-    int field0, layer, pad_8;
-    float x, y;
-    char pad14[0x20 - 0x14];
-    float alpha;
-    char pad24[0x30 - 0x24];
-    Sprite(int resource, int mode, int flags);
-    ~Sprite();
-};
+#include "game/types/Sprite.h"
 struct SpritePairOwner {
     Sprite *sprites[2];
     int handles[2];

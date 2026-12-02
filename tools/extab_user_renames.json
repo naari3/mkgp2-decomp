@@ -13498,8 +13498,6 @@
     "fn_801A0550_p5": "fn_801A0550",
     "fn_8019FF6C_p5": "fn_8019FF6C",
     "Sprite_SetAnimParam_p6": "Sprite_SetAnimParam",
-    "b_p7": "b",
-    "r_p7": "r",
     "lbl_806D180C_p7": "lbl_806D180C",
     "lbl_806D1810_p7": "lbl_806D1810",
     "lbl_806D1814_p7": "lbl_806D1814",
@@ -13746,7 +13744,7 @@
     "__dt__16GameModeBase_p17Fv": "dtor_8002CDF4",
     "__ct__19CourseFrameTask_p17Fv": "FrameSelection_Init",
     "__ct__21MenuTaPleaseScene_p15Fv": "clFlowTaPlease_Init",
-    "__dt__13SpriteObj_p16Fv": "Sprite_Destroy",
+    "__dt__6SpriteFv": "Sprite_Destroy",
     "__ct__9Sprite_p7Fiii": "Sprite_InitWithAnim",
     "__ct__18MenuRoundScene_p15Fv": "clFlowRound_Init",
     "__ct__23MenuItemSelectScene_p15Fv": "clFlowItemSelect_Init"

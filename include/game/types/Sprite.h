@@ -1,14 +1,30 @@
 #ifndef GAME_TYPES_SPRITE_H
 #define GAME_TYPES_SPRITE_H
 
+/* The 0x30-byte animated 2D sprite. Constructors: Sprite_InitWithAnim
+ * (anim, loop, arg), fn_801A08B8 (anim, loop, x, y) and
+ * Sprite_CreateWithParams (anim, loop, x, y, scaleX, scaleY, rot, alpha);
+ * the destructor is Sprite_Destroy. Same layout as SpriteAnim in the C
+ * sprite code (c[0..5] = x, y, scaleX, scaleY, rot, alpha). */
 struct Sprite {
-    int pad_00;
-    int style;
-    int pad_08;
-    float x;
-    float y;
-    char pad14[0x30 - 0x14];
+    /* 0x00 */ int field0;
+    /* 0x04 */ int layer;
+    /* 0x08 */ float time;
+    /* 0x0C */ float x;
+    /* 0x10 */ float y;
+    /* 0x14 */ float scaleX;
+    /* 0x18 */ float scaleY;
+    /* 0x1C */ float rot;
+    /* 0x20 */ float alpha;
+    /* 0x24 */ const char *name;
+    /* 0x28 */ void *data;
+    /* 0x2C */ int pad2C;
     Sprite(int anim, int loop, int arg);
+    Sprite(int anim, int loop, float x, float y);
+    Sprite(int anim, int loop, float x, float y, float scaleX, float scaleY, float rot, float alpha);
+    ~Sprite();
+    void SetPos(float px, float py) { x = px; y = py; }
+    void SetScaleY(float sy) { scaleY = sy; }
 };
 
 #endif /* GAME_TYPES_SPRITE_H */

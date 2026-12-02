@@ -50,7 +50,7 @@ extern "C" void ItemDisplay_Start(ItemDisplay *self, int item) {
     self->currentItemId = item;
     self->pendingItemId = -1;
     Sprite_SetPos(self->sprite, lbl_806DABF8, lbl_806DABFC);
-    self->sprite->style = self->styleId;
+    self->sprite->layer = self->styleId;
 }
 
 extern "C" void fn_8020AC34(ItemDisplay *self) {
