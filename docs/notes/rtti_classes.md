@@ -2761,6 +2761,25 @@ autodata `data_803F56D0.c` is gone.
   clLightSpr::Draw, off under every compiler) matches. Left: a compiler
   build we do not have (between 1.3.2r and 2.0), or operator= written as an
   `asm` function in the original.
+- **nsG2DLoad, NodeDesc::operator= under GC/1.3.2 (lane 1, 2026-12-02)**:
+  source changes get the body exact but never the prologue, so this
+  direction is closed. With the copies written as temporaries in the
+  target's order (`float a = o.v38.x; int i = o.i2C; float b = o.v38.y;
+  i2C = i; v38.x = a; ...`) 1.3.2 gives everything after the prologue
+  instruction for instruction; what stays off (32 lines in diff) is the
+  target's `lfs f0,0x38(r4)` / `lwz r0,0x2c(r4)` / `lfs f1,0x3c(r4)` placed
+  between `mflr` and the `stw r31`/`stw r30` saves. The reason is in the
+  compilers' alias model (strings in mwcceppc.exe, Alias.c): 1.3.2 has one
+  set `ALIAS = {worst_case}`, so a load through any pointer it cannot place
+  (a parameter, a reference) may alias the callee-save stores and never
+  moves above them; 2.x splits it into `{worst_case_ptr}` and
+  `{worst_case_func}` and knows the frame is not reachable through a
+  parameter. A scan of every GC/1.3.2 game object in the target (2335
+  functions with callee saves) finds loads above the saves only through
+  addresses built from globals (`lis`/`addi`, 3 functions), never through a
+  parameter. Probe sources: /tmp only; the temporaries form is in this note.
+  So operator= is 2.x code, and the fix has to come from the helpers' side
+  (lane 3), or from a compiler build we do not have.
 - **std::exception / logic_error / length_error**: `ClStrPcb.cpp` matches
   under GC/2.0 as well, so the merged TU (0x80038824..0x80038F54) can be
   GC/2.0. With the classes written as in MSL (`exception` with an
