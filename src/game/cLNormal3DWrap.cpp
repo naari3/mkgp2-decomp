@@ -11,9 +11,13 @@
  * own .text after every function of this file.
  */
 
+#include "game/ItemModelTables.h"
+#include "game/types/clNormal3D.h"
+#include "game/types/size_t.h"
+
 extern "C" {
 void *FUN_8003b120(unsigned int size);
-void *memset(void *dst, int val, unsigned int n);
+void *memset(void *dst, int val, size_t n);
 void PSMTXIdentity(float m[3][4]);
 void AssocTree_FreeAll(void *tree, void *node);
 
@@ -22,12 +26,6 @@ extern const float lbl_806D3284; /* 0.0f */
 extern const float lbl_806D3288; /* -1.0f */
 extern int cLNormal3DWrap_bss_806D11D8; /* active slot count */
 extern int cLNormal3DWrap_Mgr_bss_806D11DC; /* peak active slot count */
-
-typedef struct ModelEntry {
-    void *archive;
-    int pad[4];
-} ModelEntry;
-extern ModelEntry lbl_8041BC00[];
 
 void *ResolveJointByName(void *obj, const char *name);
 void HSD_MtxGetTranslate(void *src, float *out);
@@ -46,29 +44,22 @@ void Object_RenderJObjTree(void *obj, int mask);
 void Object_RenderJObjEx(void *obj, void *joint, int mask);
 }
 
-class clNormal3D {
-public:
-    clNormal3D(void *archive, void *arg);
-    ~clNormal3D();
-    unsigned char m_data[0x5C];
-};
-
 class ModelHandle {
 public:
-    ModelHandle(void *archive, void *instance);
+    ModelHandle(const char *archive, clNormal3D *instance);
     ~ModelHandle() {}
 
-    void *m_archive;
-    void *m_instance;
+    const char *m_archive;
+    clNormal3D *m_instance;
     int m_refcount;
 };
 
 extern "C" {
-void *ModelHandle_GetArchive(ModelHandle *h);
-void *ModelHandle_GetInstance(ModelHandle *h);
+const char *ModelHandle_GetArchive(ModelHandle *h);
+clNormal3D *ModelHandle_GetInstance(ModelHandle *h);
 void ModelHandle_IncRefcount(ModelHandle *h);
 int ModelHandle_DecRefcountToZero(ModelHandle *h);
-void ModelHandle_SetInstance(ModelHandle *h, void *instance);
+void ModelHandle_SetInstance(ModelHandle *h, clNormal3D *instance);
 }
 
 class cLNormal3DWrap_Slot {
@@ -185,12 +176,12 @@ public:
 };
 
 
-extern "C" void ModelHandle_SetInstance(ModelHandle *h, void *instance)
+extern "C" void ModelHandle_SetInstance(ModelHandle *h, clNormal3D *instance)
 {
     h->m_instance = instance;
 }
 
-ModelHandle::ModelHandle(void *archive, void *instance)
+ModelHandle::ModelHandle(const char *archive, clNormal3D *instance)
 {
     m_archive = archive;
     m_instance = instance;
@@ -207,19 +198,19 @@ extern "C" void ModelHandle_IncRefcount(ModelHandle *h)
     h->m_refcount++;
 }
 
-void *ModelHandle_GetInstance(ModelHandle *h)
+clNormal3D *ModelHandle_GetInstance(ModelHandle *h)
 {
     return h->m_instance;
 }
 
-void *ModelHandle_GetArchive(ModelHandle *h)
+const char *ModelHandle_GetArchive(ModelHandle *h)
 {
     return h->m_archive;
 }
 
 extern "C" void cLNormal3DWrap_Slot_Render(cLNormal3DWrap_Slot *slot)
 {
-    void *obj = ModelHandle_GetInstance(slot->model);
+    clNormal3D *obj = ModelHandle_GetInstance(slot->model);
 
     if (slot->matrixSource != 0) {
         Object_BindMatrixSource(obj, slot->matrixSource, 0);
@@ -369,6 +360,17 @@ cLNormal3DWrap_Slot::~cLNormal3DWrap_Slot()
     Deactivate();
 }
 
+static inline const char *EffectArchiveForHandle(int index)
+{
+#ifndef __MWERKS__
+    /* The final unused handle reads the zero following the 152 archive rows
+     * in the GameCube image (DbgMenu_data_8041C7E0[0]). */
+    if (index == 0x98)
+        return 0;
+#endif
+    return lbl_8041BC00[index].archive;
+}
+
 clNormal3DNodeManager::clNormal3DNodeManager()
 {
     int i;
@@ -383,7 +385,7 @@ clNormal3DNodeManager::clNormal3DNodeManager()
     }
     m_freeCount = 0x200;
     for (j = 0; j < 0x99; j++) {
-        m_handles[j] = new ModelHandle(lbl_8041BC00[j].archive, 0);
+        m_handles[j] = new ModelHandle(EffectArchiveForHandle(j), 0);
         if (m_handles[j] != 0) {
             ModelHandle_DecRefcountToZero(m_handles[j]);
         }
@@ -398,7 +400,7 @@ clNormal3DNodeManager::~clNormal3DNodeManager()
     cLNormal3DWrap_bss_806D11D8 = 0;
     for (i = 0; i < 0x99; i++) {
         if (m_handles[i] != 0) {
-            obj = (clNormal3D *)ModelHandle_GetInstance(m_handles[i]);
+            obj = ModelHandle_GetInstance(m_handles[i]);
             if (obj != 0) {
                 delete obj;
             }
@@ -412,9 +414,9 @@ clNormal3DNodeManager::~clNormal3DNodeManager()
     delete[] m_handles;
 }
 
-extern "C" cLNormal3DWrap_Slot *cLNormal3DWrap_Mgr_AcquireSlot(clNormal3DNodeManager *mgr, int index, void *arg)
+extern "C" cLNormal3DWrap_Slot *cLNormal3DWrap_Mgr_AcquireSlot(clNormal3DNodeManager *mgr, int index, int flags)
 {
-    void *archive;
+    const char *archive;
     cLNormal3DWrap_Slot *slot;
 
     if (index < 0 || index >= 0x98) {
@@ -430,7 +432,7 @@ extern "C" cLNormal3DWrap_Slot *cLNormal3DWrap_Mgr_AcquireSlot(clNormal3DNodeMan
         slot->Activate(mgr->m_handles[index], index);
         return slot;
     }
-    ModelHandle_SetInstance(mgr->m_handles[index], new clNormal3D(archive, arg));
+    ModelHandle_SetInstance(mgr->m_handles[index], new clNormal3D(archive, flags));
     ModelHandle_IncRefcount(mgr->m_handles[index]);
     slot = mgr->PopFreeSlot();
     slot->Activate(mgr->m_handles[index], index);
