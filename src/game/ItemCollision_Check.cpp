@@ -6,6 +6,9 @@
 #include "game/types/Vec.h"
 
 #include "game/types/ItemClassEntry.h"
+#include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
+#include "game/ItemEffectBusPrivate.h"
 
 struct ItemHitSink {
     virtual void f0();
@@ -25,12 +28,6 @@ extern signed char ItemClass_GetFlagByte1(int idx);
 extern void RankLog_OnOpponentDefeated(void *log, int team, int flag);
 }
 
-#define F(o) (*(float *)(self + (o)))
-#define S8(o) (*(signed char *)(self + (o)))
-#define U32(o) (*(unsigned int *)(self + (o)))
-#define P(o) (*(unsigned char **)(self + (o)))
-#define KIND (*(int *)(self + 0x8))
-#define FLAGS(st) (*(unsigned long long *)((st) + 0x10))
 
 static inline void Timer_Tick(unsigned int *t)
 {
@@ -39,28 +36,29 @@ static inline void Timer_Tick(unsigned int *t)
     }
 }
 
-static inline int ItemCollision_IsContactActive(unsigned char *self)
+static inline int ItemCollision_IsContactActive(ItemObject *self)
 {
+    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     int slot;
     float r;
 
     if (self == 0) {
         return 0;
     }
-    if (S8(0x174) == 0) {
+    if (w->contactState == 0) {
         return 0;
     }
-    slot = *(int *)(self + 0x170);
+    slot = w->contactSlot;
     if (slot == -1) {
         return 0;
     }
-    r = 0.05f * (F(0xC4) * g_itemDescriptorTable[self[0x1C]].radius);
+    r = 0.05f * (self->scale * g_itemDescriptorTable[self->sprite.cls].radius);
     if (r < 1.0f) {
         r = 1.0f;
     }
     *(float *)(RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot) + 0xA4) = r;
-    if (*(int *)(RaceContextSlot_GetIfAlive(GetRaceContextPtr(), *(int *)(self + 0x170)) + 0x8) == 3) {
-        if (*(char *)(self + 0x174) == 1) {
+    if (*(int *)(RaceContextSlot_GetIfAlive(GetRaceContextPtr(), w->contactSlot) + 0x8) == 3) {
+        if (w->contactState == 1) {
             return 1;
         }
         return 0;
@@ -68,28 +66,29 @@ static inline int ItemCollision_IsContactActive(unsigned char *self)
     return 0;
 }
 
-static inline unsigned char *ItemCollision_GetContactKart(unsigned char *self)
+static inline KartDriver *ItemCollision_GetContactKart(ItemObject *self)
 {
+    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     int slot;
 
     if (self == 0) {
         return 0;
     }
-    if (S8(0x174) == 0) {
+    if (w->contactState == 0) {
         return 0;
     }
-    slot = *(int *)(self + 0x170);
+    slot = w->contactSlot;
     if (slot == -1) {
         return 0;
     }
-    return *(unsigned char **)(RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot) + 0xB8);
+    return *(KartDriver **)(RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot) + 0xB8);
 }
 
-static inline unsigned char ItemCollision_HasFlag(unsigned char *st, unsigned long long mask)
+static inline unsigned char ItemCollision_HasFlag(ItemEffectBus *st, unsigned long long mask)
 {
     unsigned char r;
 
-    if ((FLAGS(st) & mask) == 0) {
+    if ((st->mask & mask) == 0) {
         r = 0;
     } else {
         r = 1;
@@ -97,23 +96,23 @@ static inline unsigned char ItemCollision_HasFlag(unsigned char *st, unsigned lo
     return r;
 }
 
-static inline int ItemCollision_Classify(unsigned char *kart)
+static inline int ItemCollision_Classify(KartDriver *kart)
 {
-    unsigned char *st = *(unsigned char **)(kart + 0x304);
+    ItemEffectBus *st = kart->itemBus;
 
     if (ItemCollision_HasFlag(st, 0x0080000000000000ULL)) {
         return 2;
     }
-    if (FLAGS(st) & 0x0100000000000000ULL) {
+    if (st->mask & 0x0100000000000000ULL) {
         return 2;
     }
-    if (FLAGS(st) & 0x40) {
+    if (st->mask & 0x40) {
         return 2;
     }
-    if (FLAGS(st) & 0x400) {
+    if (st->mask & 0x400) {
         return 3;
     }
-    if (FLAGS(st) & 0x80) {
+    if (st->mask & 0x80) {
         return 5;
     }
     return 1;
@@ -127,27 +126,28 @@ static inline void *RankLog_Get(void)
     return lbl_806D10A0;
 }
 
-static inline int ItemCollision_GetTeam(unsigned char *kart)
+static inline int ItemCollision_GetTeam(KartDriver *kart)
 {
-    return *(int *)(kart + 0x1F4);
+    return kart->slot;
 }
 
-static inline void ItemCollision_LogDefeat(unsigned char *self, int team)
+static inline void ItemCollision_LogDefeat(ItemObject *self, int team)
 {
+    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     void *log = RankLog_Get();
 
     if (log != 0 && team >= 0 && team <= 3) {
-        int t = *(int *)(P(0x184) + 0x1F4);
-        RankLog_OnOpponentDefeated(log, t, ItemClass_GetFlagByte1(KIND));
+        int t = w->driver->slot;
+        RankLog_OnOpponentDefeated(log, t, ItemClass_GetFlagByte1(self->kind));
     }
 }
 
-static inline int ItemCollision_IsRacer(unsigned char *kart)
+static inline int ItemCollision_IsRacer(KartDriver *kart)
 {
     if (kart == 0) {
         return 0;
     }
-    switch (*(int *)(kart + 0x1F4)) {
+    switch (kart->slot) {
     case 0:
         return 1;
     case 1:
@@ -160,17 +160,18 @@ static inline int ItemCollision_IsRacer(unsigned char *kart)
     return 0;
 }
 
-extern "C" int ItemCollision_Check(unsigned char *self)
+extern "C" int ItemCollision_Check(ItemObject *self)
 {
-    unsigned char *kart;
+    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    KartDriver *kart;
     int result;
-    unsigned char *st;
+    ItemEffectBus *st;
     int team;
 
     if (self == 0) {
         return 0;
     }
-    Timer_Tick((unsigned int *)(self + 0x178));
+    Timer_Tick((unsigned int *)(&w->hitCooldown));
     if (!ItemCollision_IsContactActive(self)) {
         return 0;
     }
@@ -179,12 +180,12 @@ extern "C" int ItemCollision_Check(unsigned char *self)
         return 5;
     }
     result = ItemCollision_Classify(kart);
-    st = *(unsigned char **)(kart + 0x304);
+    st = kart->itemBus;
     if (self != 0 && kart != 0) {
         switch (result) {
         case 2:
-            if (FLAGS(st) & 0x40) {
-                SoundMgr_PlaySE_Positional(0xD4, *(Vec *)(self + 0xA0), 0);
+            if (st->mask & 0x40) {
+                SoundMgr_PlaySE_Positional(0xD4, self->position, 0);
             }
         case 3:
             if (st != 0) {
@@ -192,20 +193,20 @@ extern "C" int ItemCollision_Check(unsigned char *self)
             }
             break;
         case 1:
-            if (S8(0x17C) == 0 || U32(0x178) != 0) {
-                if (P(0x184) != 0) {
-                    team = ItemCollision_GetTeam(P(0x184));
-                    if (team != *(int *)(kart + 0x1F4)) {
-                        ItemHit_CommonKnockdown(P(0x184), *(int *)(kart + 0x248));
+            if (w->active == 0 || w->hitCooldown != 0) {
+                if (w->driver != 0) {
+                    team = ItemCollision_GetTeam(w->driver);
+                    if (team != kart->slot) {
+                        ItemHit_CommonKnockdown(w->driver, *(int *)&kart->raceSlot);
                     }
-                    (*(ItemHitSink **)(P(0x184) + 0x308))->onHit(kart, KIND);
+                    (*(ItemHitSink **)&w->driver->itemBehavior)->onHit(kart, self->kind);
                     ItemCollision_LogDefeat(self, team);
                 }
             }
             break;
         }
     }
-    if (*(unsigned char *)(kart + 0x2B8) != 0) {
+    if (kart->goalReached != 0) {
         if (ItemCollision_IsRacer(kart)) {
             return 2;
         }
