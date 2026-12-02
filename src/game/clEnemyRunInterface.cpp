@@ -13,6 +13,7 @@
  *
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
+#include "game/types/ItemEffectBusView.h"
 #include "game/PhysicsCollisionPrivate.h"
 #include "game/PhysicsGroundPrivate.h"
 #include "game/KartPhysicsCollisionForcePrivate.h"
@@ -44,8 +45,8 @@ void KartPhysics_GroundedMovement(GroundedMovementState *);
 void fn_801EE36C(PhysicsGroundState *);
 float AI_CalcRivalAvoidance(RivalAvoidanceState *);
 void KartPhysics_ApplyCollisionForce(CollisionForceState *);
-void PhysicsState_WallCollisionCheck(char *);
-int PhysicsState_KartCollisionCheck(char *);
+void PhysicsState_WallCollisionCheck(class clEnemyRunInterface *);
+int PhysicsState_KartCollisionCheck(class clEnemyRunInterface *);
 void fn_801ED798(PhysicsGroundState *, Vec3 *, PhysicsGroundMatrix *, float);
 void *Path_GetWaypointPtr(void *, int);
 char *fn_801DB9C4(void *, int);
@@ -85,9 +86,10 @@ public:
     int fieldC0,fieldC4,fieldC8;
     PhysicsCollisionVec push,collision;
     EnemyRunMatrix world;
-    int field124,field128;
+    void *collidedObject;        /* 0x124: set by PhysicsState_SetCollidedObject */
+    void *collidedKart;          /* 0x128: render object of the kart hit this frame */
     PhysicsCollisionVec vector12C;
-    unsigned char field138;
+    unsigned char wallHit;       /* 0x138 */
     char reserved139[3];
     float scale,field140,field144;
     int field148,field14C,field150;
@@ -144,13 +146,13 @@ clEnemyRunInterface::clEnemyRunInterface(int owner,int driver,int kart,int pathI
     pathId=pathIndex;
     active=1;
     enabled=1;
-    field124=0;
-    field128=0;
+    collidedObject=0;
+    collidedKart=0;
     smoothPitch=0.0f;
     smoothYaw=0.0f;
     targetPitch=0.0f;
     targetYaw=0.0f;
-    field138=0;
+    wallHit=0;
     fieldC4=0;
     fieldC8=0;
     scale=1.0f;
@@ -302,8 +304,8 @@ extern "C" void KartPhysics_UpdateSmoothing(SmoothingState *self) {
     }
     KartPhysics_ApplyCollisionForce((CollisionForceState *)self);
     self->world.identity();
-    PhysicsState_WallCollisionCheck((char *)self);
-    if((unsigned char)PhysicsState_KartCollisionCheck((char *)self)==1) PhysicsState_WallCollisionCheck((char *)self);
+    PhysicsState_WallCollisionCheck((clEnemyRunInterface *)self);
+    if((unsigned char)PhysicsState_KartCollisionCheck((clEnemyRunInterface *)self)==1) PhysicsState_WallCollisionCheck((clEnemyRunInterface *)self);
     fn_801ED798((PhysicsGroundState *)self,(Vec3 *)&self->positionX,(PhysicsGroundMatrix *)&self->world,self->matrixYaw);
     SmoothingMatrix scale;
     smoothingIdentity(scale);
@@ -1409,40 +1411,40 @@ static inline void CollisionLength(float &squared)
     }
 }
 
-extern "C" void PhysicsState_WallCollisionCheck(char *self)
+extern "C" void PhysicsState_WallCollisionCheck(clEnemyRunInterface *self)
 {
     float hitPosition[3];
     float hitNormal[3];
-    PH_B(self, 0x138) = 0;
-    if (Terrain_RaycastWall(self + 0x58, self + 0x4C, hitPosition, hitNormal)) {
-        PH_F(self, 0x4C) = hitPosition[0];
-        PH_F(self, 0x50) = hitPosition[1];
-        PH_F(self, 0x54) = hitPosition[2];
+    self->wallHit = 0;
+    if (Terrain_RaycastWall(&self->previous, &self->position, hitPosition, hitNormal)) {
+        self->position.x = hitPosition[0];
+        self->position.y = hitPosition[1];
+        self->position.z = hitPosition[2];
     }
-    WallCollisionMatrix original(*(WallCollisionMatrix *)(self + 0xE4));
-    original.applyYaw(PH_F(self, 0x84));
-    original.setTranslation(PH_F(self, 0x4C), PH_F(self, 0x50), PH_F(self, 0x54));
+    WallCollisionMatrix original(*(WallCollisionMatrix *)&self->world);
+    original.applyYaw(self->matrixYaw);
+    original.setTranslation(self->position.x, self->position.y, self->position.z);
     PhysicsCollisionVec endpoint;
     PhysicsCollisionVec *ep = WallEndpoint(endpoint);
     unsigned char applied = 0;
     for (int corner = 0; corner < 4; ++corner) {
         PhysicsCollisionVec scaled;
         const PhysicsCollisionVec &offset = lbl_803BDD28[corner];
-        SetScaledWallVector(scaled, offset.x, offset.y, offset.z, PH_F(self, 0x13C));
+        SetScaledWallVector(scaled, offset.x, offset.y, offset.z, self->scale);
         PhysicsCollisionVec correction;
         PhysicsCollisionVec normal;
         endpoint.x = original.m[3][0] + (original.m[0][0] * scaled.x + scaled.y * original.m[1][0] + scaled.z * original.m[2][0]);
         endpoint.y = original.m[3][1] + (original.m[0][1] * scaled.x + scaled.y * original.m[1][1] + scaled.z * original.m[2][1]);
         endpoint.z = original.m[3][2] + (scaled.x * original.m[0][2] + scaled.y * original.m[1][2] + scaled.z * original.m[2][2]);
-        if (Terrain_RaycastWall(self + 0x4C, ep, &correction, &normal)) {
+        if (Terrain_RaycastWall(&self->position, ep, &correction, &normal)) {
             correction.x -= endpoint.x;
             correction.y -= endpoint.y;
             correction.z -= endpoint.z;
             correction.y = 0.0f;
-            PH_F(self, 0x4C) += correction.x;
-            PH_F(self, 0x50) += correction.y;
-            PH_F(self, 0x54) += correction.z;
-            original.setTranslation(PH_F(self, 0x4C), PH_F(self, 0x50), PH_F(self, 0x54));
+            self->position.x += correction.x;
+            self->position.y += correction.y;
+            self->position.z += correction.z;
+            original.setTranslation(self->position.x, self->position.y, self->position.z);
             if (!applied) {
                 float xx = correction.x * correction.x;
                 float yy = correction.y * correction.y;
@@ -1455,12 +1457,12 @@ extern "C" void PhysicsState_WallCollisionCheck(char *self)
                 else force *= lbl_806DA4A4;
                 PhysicsCollisionVec push;
                 SetScaledWallVector(push, normal.x, normal.y, normal.z, force);
-                PH_F(self, 0xD8) += push.x;
-                PH_F(self, 0xDC) += push.y;
-                PH_F(self, 0xE0) += push.z;
+                self->collision.x += push.x;
+                self->collision.y += push.y;
+                self->collision.z += push.z;
                 applied = 1;
             }
-            PH_B(self, 0x138) = 1;
+            self->wallHit = 1;
         }
     }
 }
@@ -1514,18 +1516,18 @@ static inline unsigned char HasCollisionFlag(unsigned long long flags, unsigned 
     return 1;
 }
 
-extern "C" int PhysicsState_KartCollisionCheck(char *self)
+extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
 {
-    PH_I(self, 0x128) = 0;
+    self->collidedKart = 0;
     char *strings = lbl_803BD920;
     unsigned char hit = 0;
-    void *collision = PH_P(self, 0x124);
+    void *collision = self->collidedObject;
     PhysicsCollisionVec direction;
     float centerX, centerY, centerZ;
     float penetration = 0.0f;
     if (collision && PH_B(collision, 0)) {
         hit = 1;
-        PH_P(self, 0x128) = KartController_GetRenderObj(Read_U32[PH_I(PH_P(collision, 4), 0x2C)]);
+        self->collidedKart = KartController_GetRenderObj(Read_U32[PH_I(PH_P(collision, 4), 0x2C)]);
         void *other = PH_P(collision, 4);
         direction.set(PH_F(collision, 0xC), PH_F(collision, 0x10), PH_F(collision, 0x14));
         centerX = PH_F(other, 0x4C);
@@ -1550,31 +1552,31 @@ extern "C" int PhysicsState_KartCollisionCheck(char *self)
                 position.z = matrix[14];
                 PhysicsCollisionShape shape(-1, 0);
                 fn_802090F0(&shape, &position, &angles, lbl_806DA474, lbl_806DA478, lbl_806DA444);
-                if (0.0f < CollisionTest_CalcPenetration(g_objCollChecker, &shape, PH_P(self, 0x124))) {
+                if (0.0f < CollisionTest_CalcPenetration(g_objCollChecker, &shape, self->collidedObject)) {
                     hit = 1;
                     PhysicsPlainVec previous;
-                    previous.set(PH_F(self, 0x58), PH_F(self, 0x5C), PH_F(self, 0x60));
+                    previous.set(self->previous.x, self->previous.y, self->previous.z);
                     PhysicsPlainVec otherPosition;
                     PhysicsPlainVec delta;
                     otherPosition.set(matrix[12], matrix[13], matrix[14]);
-                    PH_P(self, 0x128) = CarObject_GetRenderObj(car);
+                    self->collidedKart = CarObject_GetRenderObj(car);
                     centerX = matrix[12];
                     centerZ = matrix[14];
                     Vec3_Subtract(&previous, &otherPosition, &delta);
                     Vec3_Normalize(&delta, &delta);
                     direction.set(delta.x, delta.y, delta.z);
-                    penetration = PH_F(strings, 0x3FC) * PH_F(self, 0x13C) + PH_F(strings, 0x3FC) - Vec3_Distance(&otherPosition, &previous);
-                    car->OnKartHit(KartController_GetRenderObj(Read_U32[PH_I(self, 0x10)]));
+                    penetration = PH_F(strings, 0x3FC) * self->scale + PH_F(strings, 0x3FC) - Vec3_Distance(&otherPosition, &previous);
+                    car->OnKartHit(KartController_GetRenderObj(Read_U32[self->kartId]));
                     break;
                 }
             }
         }
     }
     if (!hit) return 0;
-    void *render = PH_P(self, 8);
-    void *effects = PH_P(render, 0x304);
-    void *reaction = PH_P(self, 0xC);
-    unsigned long long flags = *(unsigned long long *)((char *)effects + 0x10);
+    void *render = (void *)self->ownerId;
+    ItemEffectBusView *effects = (ItemEffectBusView *)PH_P(render, 0x304);
+    void *reaction = (void *)self->driverId;
+    unsigned long long flags = effects->flags;
     /* fakematch (branch layout): switching on the byte preserves the mask
      * result in r5 across the join in GC/1.3.2.
      * natural: if (HasCollisionFlag(flags, 0x10000000ULL)) return 1; */
@@ -1584,22 +1586,22 @@ extern "C" int PhysicsState_KartCollisionCheck(char *self)
     default:
         return 1;
     }
-    void *otherEffects = PH_P(PH_P(self, 0x128), 0x304);
-    if ((*(unsigned long long *)((char *)otherEffects + 0x10) & 0x80ULL) != 0 || (flags & 0x80ULL) != 0) return 0;
+    ItemEffectBusView *otherEffects = (ItemEffectBusView *)PH_P(self->collidedKart, 0x304);
+    if ((otherEffects->flags & 0x80ULL) != 0 || (flags & 0x80ULL) != 0) return 0;
     PhysicsCollisionVec movement;
-    fn_80057960(reaction, PH_F(self, 0x58), PH_F(self, 0x5C), PH_F(self, 0x60), centerX, centerY, centerZ, 1.0f);
-    if (!PH_B(self, 0x138)) {
+    fn_80057960(reaction, self->previous.x, self->previous.y, self->previous.z, centerX, centerY, centerZ, 1.0f);
+    if (!self->wallHit) {
         direction.x *= lbl_806DA47C;
         direction.y *= lbl_806DA47C;
         direction.z *= lbl_806DA47C;
-        PH_F(self, 0xD8) += direction.x;
-        PH_F(self, 0xDC) += direction.y;
-        PH_F(self, 0xE0) += direction.z;
+        self->collision.x += direction.x;
+        self->collision.y += direction.y;
+        self->collision.z += direction.z;
     }
     {
         ApplyHitMovement(movement, PH_V(self, 0x4C), PH_V(self, 0x58), 1.0f);
         if (penetration >= 3.0f) {
-            float yaw = RelativeHitYaw((float)atan2(PH_F(self, 0x58) - centerX, PH_F(self, 0x60) - centerZ), PH_F(self, 0x84));
+            float yaw = RelativeHitYaw((float)atan2(self->previous.x - centerX, self->previous.z - centerZ), self->matrixYaw);
             if (yaw > 180.0f && yaw < 360.0f) KartReaction_Front(render);
             else if (yaw > 0.0f && yaw < 180.0f) KartReaction_Side(render);
             else KartReaction_Rear(render);
@@ -1726,16 +1728,16 @@ const unsigned int lbl_803BDE24[9] = {
     0x00000000, 0x00000000, 0x00000000,
 };
 
-void fn_801ECA14(char *self) {
-    void *path = *(void **)(self + 4);
+void fn_801ECA14(clEnemyRunInterface *self) {
+    void *path = self->path.p;
     char *point;
-    fn_801DBA60(path, fn_801DB99C(path, *(float *)(self + 0x4C), *(float *)(self + 0x50), *(float *)(self + 0x54), lbl_806DA468) + 2);
+    fn_801DBA60(path, fn_801DB99C(path, self->position.x, self->position.y, self->position.z, lbl_806DA468) + 2);
     DebugPrintf("*************************************\n");
-    DebugPrintf("renewal line %d\n", fn_801DBA34(*(void **)(self + 4)));
-    DebugPrintf("%f %f %f\n", *(float *)(self + 0x4C), *(float *)(self + 0x50), *(float *)(self + 0x54));
-    path = *(void **)(self + 4);
+    DebugPrintf("renewal line %d\n", fn_801DBA34(self->path.p));
+    DebugPrintf("%f %f %f\n", self->position.x, self->position.y, self->position.z);
+    path = self->path.p;
     point = fn_801DB9C4(path, fn_801DBA34(path));
-    DebugPrintf("%d %f %f %f\n", fn_801DBA34(*(void **)(self + 4)), *(float *)(point + 4), *(float *)(point + 8), *(float *)(point + 12));
+    DebugPrintf("%d %f %f %f\n", fn_801DBA34(self->path.p), *(float *)(point + 4), *(float *)(point + 8), *(float *)(point + 12));
 }
 
 
@@ -1749,13 +1751,13 @@ extern int fn_801DD934(int);
 extern int fn_801DD90C(int);
 extern float fn_801DD8E4(int);
 extern float lbl_806DA44C;
-void fn_801EC9AC(char *self) {
+void fn_801EC9AC(clEnemyRunInterface *self) {
     float value;
-    int id = fn_801DD934(*(int *)(self + 0x10));
+    int id = fn_801DD934(self->kartId);
     if (id != -1) {
-        *(int *)(self + 0x158) = fn_801DD90C(id);
+        self->field158 = fn_801DD90C(id);
         value = fn_801DD8E4(id);
-        *(float *)(self + 0x154) = ((value / lbl_806DA44C) / lbl_806DA44C) / lbl_806DA44C;
+        self->field154 = ((value / lbl_806DA44C) / lbl_806DA44C) / lbl_806DA44C;
     }
 }
 
@@ -1773,11 +1775,11 @@ extern "C" {
  *   PhysicsState_SetBrake @ 0x801EC99C: stb r4, 0x88(r3); blr
  *   PhysicsState_SetAccel @ 0x801EC9A4: stb r4, 0x64(r3); blr
  */
-void PhysicsState_SetAccel(void *self, unsigned char value) {
-    *((unsigned char *)self + 0x64) = value;
+void PhysicsState_SetAccel(clEnemyRunInterface *self, unsigned char value) {
+    self->active = value;
 }
-void PhysicsState_SetBrake(void *self, unsigned char value) {
-    *((unsigned char *)self + 0x88) = value;
+void PhysicsState_SetBrake(clEnemyRunInterface *self, unsigned char value) {
+    self->enabled = value;
 }
 }
 }
@@ -1792,31 +1794,29 @@ extern int g_cupId;
 extern void *GetEnemyParam(void);
 extern char *GetKartTuningEntry(void *, int, int, int);
 extern float lbl_806DA448;
-#define F(o) (*(float *)(self + (o)))
 
 static inline float AccelRate(char *entry) {
     return lbl_806DA448 * *(float *)(entry + 4);
 }
 
-void PhysicsState_AccelInterpolate(char *self, float a, float b) {
+void PhysicsState_AccelInterpolate(clEnemyRunInterface *self, float a, float b) {
     int round = g_roundIndex;
     int cup = g_cupId;
-    float step = lbl_806DA444 * AccelRate(GetKartTuningEntry(GetEnemyParam(), cup, round, *(int *)(self + 0x10)));
-    float d = a - F(0x6C);
-    if (step < d) F(0x6C) += step;
-    else if (d < -step) F(0x6C) -= step;
-    else F(0x6C) = a;
-    F(0x70) = a;
+    float step = lbl_806DA444 * AccelRate(GetKartTuningEntry(GetEnemyParam(), cup, round, self->kartId));
+    float d = a - self->smoothYaw;
+    if (step < d) self->smoothYaw += step;
+    else if (d < -step) self->smoothYaw -= step;
+    else self->smoothYaw = a;
+    self->targetYaw = a;
     {
-        float d = b - F(0x74);
-        if (step < d) F(0x74) += step;
-        else if (d < -step) F(0x74) -= step;
-        else F(0x74) = b;
+        float d = b - self->smoothPitch;
+        if (step < d) self->smoothPitch += step;
+        else if (d < -step) self->smoothPitch -= step;
+        else self->smoothPitch = b;
     }
-    F(0x78) = b;
+    self->targetPitch = b;
 }
 
-#undef F
 
 }
 }
@@ -1825,61 +1825,61 @@ void PhysicsState_AccelInterpolate(char *self, float a, float b) {
 namespace unit_PhysicsState_GetSpeed {
 extern "C" {
 
-void PhysicsState_SetSpeedImmediate(char *self, float a, float b) {
-    *(float *)(self + 0x6C) = a;
-    *(float *)(self + 0x70) = a;
-    *(float *)(self + 0x74) = b;
-    *(float *)(self + 0x78) = b;
+void PhysicsState_SetSpeedImmediate(clEnemyRunInterface *self, float a, float b) {
+    self->smoothYaw = a;
+    self->targetYaw = a;
+    self->smoothPitch = b;
+    self->targetPitch = b;
 }
-void PhysicsState_SetField90(char *self, float v) { *(float *)(self + 0x90) = v; }
-void PhysicsState_SetField94(char *self, float v) { *(float *)(self + 0x94) = v; }
-void PhysicsState_SetGrounded(char *self, unsigned char v) { *(unsigned char *)(self + 0xA4) = v; }
-void PhysicsState_SetPosition(char *self, float *pos) {
-    float *p = (float *)(self + 0x4C);
-    p[0] = pos[0];
-    p[1] = pos[1];
-    p[2] = pos[2];
+void PhysicsState_SetField90(clEnemyRunInterface *self, float v) { self->field90 = v; }
+void PhysicsState_SetField94(clEnemyRunInterface *self, float v) { self->field94 = v; }
+void PhysicsState_SetGrounded(clEnemyRunInterface *self, unsigned char v) { self->fieldA4 = v; }
+void PhysicsState_SetPosition(clEnemyRunInterface *self, float *pos) {
+    PhysicsCollisionVec *p = &self->position;
+    p->x = pos[0];
+    p->y = pos[1];
+    p->z = pos[2];
 }
-void fn_801EC830(char *self, float v) {
-    *(float *)(self + 0x7C) += v;
-    *(float *)(self + 0x84) += v;
+void fn_801EC830(clEnemyRunInterface *self, float v) {
+    self->yaw += v;
+    self->matrixYaw += v;
 }
-void fn_801EC828(char *self, float v) { *(float *)(self + 0x7C) = v; }
-void fn_801EC820(char *self, float v) { *(float *)(self + 0x84) = v; }
-void PhysicsState_SetCollidedObject(char *self, void *obj) { *(void **)(self + 0x124) = obj; }
-void fn_801EC810(char *self, unsigned char v) { *(unsigned char *)(self + 0x9C) = v; }
-void fn_801EC7F0(char *self, unsigned char flag) {
+void fn_801EC828(clEnemyRunInterface *self, float v) { self->yaw = v; }
+void fn_801EC820(clEnemyRunInterface *self, float v) { self->matrixYaw = v; }
+void PhysicsState_SetCollidedObject(clEnemyRunInterface *self, void *obj) { self->collidedObject = obj; }
+void fn_801EC810(clEnemyRunInterface *self, unsigned char v) { self->field9C = v; }
+void fn_801EC7F0(clEnemyRunInterface *self, unsigned char flag) {
     if (flag) {
-        *(int *)(self + 0xC4) = 2;
+        self->fieldC4 = 2;
     } else {
-        *(int *)(self + 0xC4) = 0;
+        self->fieldC4 = 0;
     }
 }
-void fn_801EC7E8(char *self, float v) { *(float *)(self + 0x13C) = v; }
-void fn_801EC7B4(char *self, const float *v) {
-    float *p = (float *)(self + 0xD8);
-    p[0] = p[0] + v[0];
-    p[1] = p[1] + v[1];
-    p[2] = p[2] + v[2];
+void fn_801EC7E8(clEnemyRunInterface *self, float v) { self->scale = v; }
+void fn_801EC7B4(clEnemyRunInterface *self, const float *v) {
+    PhysicsCollisionVec *p = &self->collision;
+    p->x = p->x + v[0];
+    p->y = p->y + v[1];
+    p->z = p->z + v[2];
 }
-void PhysicsState_SetFlag188(char *self, unsigned char v) { *(unsigned char *)(self + 0x188) = v; }
-int fn_801EC784(char *self) {
+void PhysicsState_SetFlag188(clEnemyRunInterface *self, unsigned char v) { self->field188 = v; }
+int fn_801EC784(clEnemyRunInterface *self) {
     int result = 0;
-    if (*(unsigned char *)(self + 0xA5) != 0 || *(int *)(self + 0xC0) > 0) {
+    if (self->fieldA5 != 0 || self->fieldC0 > 0) {
         result = 1;
     }
     return result;
 }
-int fn_801EC77C(char *self) { return *(int *)(self + 0x124); }
-int PhysicsState_GetCollisionKartIdx(char *self) { return *(int *)(self + 0x128); }
-void *PhysicsState_GetPositionPtr(char *self) { return self + 0x4C; }
-float PhysicsState_GetHeading(char *self) { return *(float *)(self + 0x84); }
-float fn_801EC75C(char *self) { return *(float *)(self + 0x7C); }
-float fn_801EC754(char *self) { return *(float *)(self + 0x7C); }
-float fn_801EC74C(char *self) { return *(float *)(self + 0x84); }
-void *PhysicsState_GetOrientMatrixPtr(char *self) { return self + 0xE4; }
-float PhysicsState_GetAngularVelocity(char *self) { return *(float *)(self + 0x8C); }
-float PhysicsState_GetSpeed(char *self) { return *(float *)(self + 0x68); }
+int fn_801EC77C(clEnemyRunInterface *self) { return (int)self->collidedObject; }
+int PhysicsState_GetCollisionKartIdx(clEnemyRunInterface *self) { return (int)self->collidedKart; }
+void *PhysicsState_GetPositionPtr(clEnemyRunInterface *self) { return &self->position; }
+float PhysicsState_GetHeading(clEnemyRunInterface *self) { return self->matrixYaw; }
+float fn_801EC75C(clEnemyRunInterface *self) { return self->yaw; }
+float fn_801EC754(clEnemyRunInterface *self) { return self->yaw; }
+float fn_801EC74C(clEnemyRunInterface *self) { return self->matrixYaw; }
+void *PhysicsState_GetOrientMatrixPtr(clEnemyRunInterface *self) { return &self->world; }
+float PhysicsState_GetAngularVelocity(clEnemyRunInterface *self) { return self->field8C; }
+float PhysicsState_GetSpeed(clEnemyRunInterface *self) { return self->speed; }
 }
 }
 
@@ -1888,8 +1888,8 @@ namespace unit_fn_801EC700 {
 extern "C" {
 extern int fn_801DBA58(void *follower);
 
-int fn_801EC700(char *self) {
-    void *follower = *(void **)(self + 0x4);
+int fn_801EC700(clEnemyRunInterface *self) {
+    void *follower = self->path.p;
     if (follower != 0) {
         return fn_801DBA58(follower);
     }
