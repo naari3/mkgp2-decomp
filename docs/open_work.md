@@ -192,6 +192,12 @@ strings). Tried without result, so start elsewhere or with a new idea:
 - Item_OrbitAnchorKart.c (lane 2, 2026-12-02): the target's empty branch is
   `bge else; b end`. An empty block, `;`, `if (off) {}`, `len = len;` and an
   inverted `>=` test drop the `b` (-4); `target = target;` is 8 words off.
+  Also tried: a `goto` past the two arms, nested if/else, ternaries (in
+  place, as the call argument, into a new local `t`), dead stores to
+  `lost`/`h`/`inner`/`outer`, `do {} while (0)`, `(void)target`. The ternary
+  and `t` forms are 8 words off, the rest 4 short. In the 8-word forms the
+  only difference is where `fmr f1,f28` sits (in the empty arm, not after
+  the join) and the two arms writing f1 instead of f28.
   (clFlowRound: `opt_common_subs off` for the whole TU breaks Init, Update
   and Dtor, so it is not a TU-wide setting.)
 - NokoNokoChallenge.c CalcResultText (lane 2, 2026-12-02): plain
