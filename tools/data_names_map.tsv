@@ -5161,7 +5161,6 @@ lbl_80638068	DbgMenu_bss_80638068
 lbl_8063825C	DbgMenu_bss_8063825C
 lbl_806382AC	DbgMenu_bss_806382AC
 lbl_80638300	g_itemObjectManager
-lbl_806567CB	crc32_bss_806567CB
 lbl_80656F08	ItemHitRegistry_bss_80656F08
 lbl_80657228	SpriteHandle_bss_80657228
 lbl_80657234	SpriteHandle_bss_80657234
