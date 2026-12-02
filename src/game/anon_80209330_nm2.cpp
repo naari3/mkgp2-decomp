@@ -2,8 +2,6 @@
 
 extern "C" int lbl_804EC568[32];
 
-#pragma push
-#pragma opt_common_subs off
 int fn_80209AC4(int a, int b) {
     if (!CardOK()) {
         return 0;
@@ -16,11 +14,12 @@ int fn_80209AC4(int a, int b) {
     }
     int result = 0;
     int row = a - 1;
-    int cc = g_ccClass == 2 ? 2 : 0;
+    int cls = g_ccClass;
+    int cc = cls == 2 ? 2 : 0;
     cc += b >= 4 ? 1 : 0;
     switch (cc) {
     case 0:
-        if (fn_801D5B8C(&g_playerData, g_ccClass, a, b) == 1) {
+        if (fn_801D5B8C(&g_playerData, cls, a, b) == 1) {
             result = lbl_806D02DC;
         } else {
             result = (lbl_804EC568 + row * 4)[b];
@@ -30,7 +29,7 @@ int fn_80209AC4(int a, int b) {
         }
         break;
     case 1:
-        if (b == 7 && !fn_801D5B8C(&g_playerData, g_ccClass, a, 7)) {
+        if (b == 7 && !fn_801D5B8C(&g_playerData, cls, a, 7)) {
             result = lbl_806D02DC;
         }
         break;
@@ -38,7 +37,7 @@ int fn_80209AC4(int a, int b) {
         result = lbl_806D02DC;
         break;
     case 3:
-        if (b == 7 && !fn_801D5B8C(&g_playerData, g_ccClass, a, 7)) {
+        if (b == 7 && !fn_801D5B8C(&g_playerData, cls, a, 7)) {
             result = lbl_806D02DC;
         }
         break;
@@ -46,4 +45,3 @@ int fn_80209AC4(int a, int b) {
     lbl_806D02E0 = result;
     return result;
 }
-#pragma pop
