@@ -74,12 +74,6 @@ extern char lbl_806DAD1C[7];
 extern char lbl_806DAD24[5];
 }
 
-template <> PtrVec<DemoObj *>::~PtrVec();
-template <> PtrVec<DemoNormal *>::~PtrVec();
-
-// fakematch: explicit specializations preserve deferred destructor code order.
-template <> PtrVec<DemoObj *>::~PtrVec() {}
-template <> PtrVec<DemoNormal *>::~PtrVec() {}
 
 struct clCGameDemoDN : clCGameDemo {
     unsigned char first;
