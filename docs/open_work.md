@@ -629,6 +629,10 @@ Tried without result this round:
   `delete`: fn_80225124 46 to 48 lines, 2 instructions short (the 0 is not
   hoisted into r31). A `Sprite *spr[1]` array was considered and dropped:
   fn_8023F5B4's third argument is an enable flag, not a count.
+- `long` for `int` (lane 3's lever) on the two natural forms above: all 63
+  combinations of the six int locals in clNormal3D_Exec (and
+  `Normal3D::count` as long) stay at 54; all 255 combinations of the eight
+  in SoundMgr_Play's helpers stay at 80.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
