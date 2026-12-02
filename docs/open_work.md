@@ -860,6 +860,19 @@ Tried without result this round:
     in one header. The target .text also puts ~clMnTaskManager (4BA0) and
     ~clYTaskManager (4C7C) with KillAll/Find/Add after the holders, and
     Finish (4E78) last.
+    Closer (12-02): the six holder dtors `inline` in a header and the four
+    dead ctors (NamCamImage, NamCamBuffers, NamCamCapture,
+    clNamcamMenuInterface) moved to the end of the file, so they are
+    generated first and flush the holders: the first four holders then lead
+    as in the target, ScaleHolder/ListHolder land right. With
+    ~clMnTaskManager out of line in a header included before ~clEzNamCam2
+    and the clYTaskManager members in their own header, everything matches
+    except ~clYTaskManager (4C7C): ours is generated right after
+    ~clEzNamCam2, before ~clMnTaskManager (the clYTaskManager table's
+    inline virtuals come out ahead of the function that first stores it);
+    the target has it after the clEzNamCam2 ctor and ListHolder's dtor.
+    Inline ~clMnTaskManager drops it from the unit (the clMnTaskManager key
+    function Update is in clMnPopup.cpp).
   - resultscene_nm1 (12-02), nearly: the target is the .cpp (clCSPartsGetTitle,
     clCSSceneGetTitle, has_title_changed) plus two headers whose functions
     are inline and flushed after their users. Moving lines 6..446 into two
