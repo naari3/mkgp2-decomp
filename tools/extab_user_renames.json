@@ -9367,7 +9367,7 @@
     "@8": "@eti_8001FBC8"
   },
   "src/game/dtor_80060024.cpp": {
-    "__ct__18clItemBoxResponderFPv": "clItemBoxResponder_Ctor",
+    "__ct__18clItemBoxResponderFPf": "clItemBoxResponder_Ctor",
     "__RTTI__18clItemBoxResponder": "clItemBoxResponder_data_806CEEB8",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@33": "lbl_802EE010",
