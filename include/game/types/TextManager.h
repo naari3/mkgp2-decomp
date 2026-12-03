@@ -6,6 +6,10 @@
  * TexMgr_Init; the setters are the TexMgr_* functions (TexMgr_SetPos,
  * TexMgr_SetPosZ, TexMgr_SetScale, TexMgr_SetAngle, TexMgr_SetAlign,
  * fn_801F8FF0 = mode, TexMgr_SetTexture / TexMgr_SetTextureW = glyphs).
+ *
+ * The empty destructor is inline; units that use it emit a weak copy
+ * (dtor_800869D0). A unit that did not emit one defines
+ * TEXTMANAGER_EXTERN_DTOR to see an out-of-line declaration instead.
  */
 struct TextManager {
     float x, y;                 /* 0x000 TexMgr_SetPos */
@@ -20,7 +24,11 @@ struct TextManager {
     int mode;                   /* 0x228 0 or 1 */
     float advance;              /* 0x22C extra advance per glyph */
     TextManager();
+#ifdef TEXTMANAGER_EXTERN_DTOR
+    ~TextManager();
+#else
     ~TextManager() {}
+#endif
 };
 
 #endif /* GAME_TYPES_TEXTMANAGER_H */
