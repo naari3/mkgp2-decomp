@@ -111,10 +111,7 @@ extern const Vec RaceScene_FrameUpdate_rodata_803215E0 = { 0.0f, 0.0f, 0.0f };
 
 }
 
-struct clGameWorld {
-    clGameWorld() {}
-    virtual ~clGameWorld() {}
-};
+#include "game/types/clGameWorld.h"
 class clGameSingle : public clGameWorld {
 public:
     clGameSingle();

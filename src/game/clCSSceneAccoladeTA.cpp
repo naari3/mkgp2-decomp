@@ -116,7 +116,7 @@ CoinContinue::CoinContinue()
     ((FadeText *)o)->SetSpacing(lbl_806DB120);
     PtrVec_InsertFill(&objs, objs.end(), 1, &o);
     TextSprite tmp;
-    tmp.visible = 1;
+    tmp.font = 1;
     TexMgr_SetTexture(&tmp, (const char *)GetTextureByIdAndLang(0x75, -1));
     TexMgr_Apply(&tmp);
     TexMgr_SetTexture(&tmp, (const char *)TaPassword_GetText());

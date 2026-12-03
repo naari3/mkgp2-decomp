@@ -62,9 +62,9 @@ template <class T> struct PtrVec : PtrVecBase<T> {
 /* 0x230-byte text sprite (ctor TexMgr_Init). */
 struct TextSprite {
     char pad000[0x18];
-    int visible;
+    int font;     /* TextManager.font */
     char pad01C[0x22C - 0x1C];
-    float spacing;
+    float advance;
     TextSprite();
     ~TextSprite() {}
 };
@@ -546,7 +546,7 @@ struct FadeText : FadeObj {
     FadeText(const unsigned short *s, float x) {
         tracks[3].Set(lbl_806DB09C, lbl_806DB09C, lbl_806DB07C);
         tracks[4].Set(x, x, lbl_806DB07C);
-        text.visible = 1;
+        text.font = 1;
         TexMgr_SetAlign(&text, 1);
         TexMgr_SetTextureW(&text, s);
         TexMgr_ApplyAlign(&text);
@@ -559,7 +559,7 @@ struct FadeText : FadeObj {
     FadeText(const char *s, float x) {
         tracks[3].Set(lbl_806DB09C, lbl_806DB09C, lbl_806DB07C);
         tracks[4].Set(x, x, lbl_806DB07C);
-        text.visible = 1;
+        text.font = 1;
         TexMgr_SetAlign(&text, 1);
         TexMgr_SetTexture(&text, s);
         TexMgr_ApplyAlign(&text);
@@ -571,7 +571,7 @@ struct FadeText : FadeObj {
     }
     virtual void _keyT();
     void SetSpacing(float sp) {
-        text.spacing = sp;
+        text.advance = sp;
         TexMgr_ApplyAlign(&text);
     }
 };

@@ -6,17 +6,17 @@ void *operator new(size_t);
 void operator delete(void *);
 #include "game/types/RaceParams.h"
 
-struct GameModeBase {
-    GameModeBase() {}
-    virtual ~GameModeBase() {}
+struct clGameWorld {
+    clGameWorld() {}
+    virtual ~clGameWorld() {}
 #ifdef __MWERKS__
     /* The base vtable is owned by the VS mode unit. A key function declared
      * out of line prevents CodeWarrior from appending a weak copy here. */
-    virtual int FrameUpdate();
+    virtual int Update();
 #else
-    virtual int FrameUpdate() = 0;
+    virtual int Update() = 0;
 #endif
-    virtual void Render() = 0;
+    virtual void Draw() = 0;
 };
 
 #include "game/types/EnvironmentMgr.h"
@@ -60,7 +60,7 @@ struct WeatherSystem {
 
 #include "game/types/ItemShowcase.h"
 
-struct TaMode : GameModeBase {
+struct clGameTimeAttack : clGameWorld {
     LakituStart *lakitu;           /* 0x04 */
     JyugemuFlag *jyugemuFlag;      /* 0x08 */
     JyugemuReverseFlag *jyugemuReverse; /* 0x0C */
@@ -76,10 +76,10 @@ struct TaMode : GameModeBase {
     unsigned char demoCamera;      /* 0x38 */
     ItemShowcase *overlay;         /* 0x3C */
 
-    TaMode();
-    virtual ~TaMode();
-    virtual int FrameUpdate();
-    virtual void Render();
+    clGameTimeAttack();
+    virtual ~clGameTimeAttack();
+    virtual int Update();
+    virtual void Draw();
 };
 
 extern "C" {
