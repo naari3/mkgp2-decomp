@@ -15,7 +15,7 @@
 
 #include "game/types/size_t.h"
 #include "libc/stddef.h"
-#include "game/types/Scene3DView.h"
+#include "game/types/clCamera.h"
 void *operator new(size_t size);
 void operator delete(void *p) throw();
 
@@ -1104,7 +1104,7 @@ void GXSetTevOrder(int,int,int,int); void GXSetTevOp(int,int);
 void GXSetNumTexGens(int); void GXSetTexCoordGen2(int,int,int,int,int,int);
 void GXSetCurrentMtx(int); void GXLoadPosMtxImm(FaceMtx,int);
 void GXBegin(int,int,int); void HSD_StateInvalidate(int);
-void *GetCourseScene3D(); void HSD_CObjGetViewingMtx(void *,FaceMtx);
+clCamera *GetCourseScene3D(); void HSD_CObjGetViewingMtx(void *,FaceMtx);
 float (*CObj_GetProjMatrix_Cached(void *))[4];
 void CObj_LoadProjMatrix(void *,FaceDrawVec *);
 void PSMTXScale(FaceMtx,float,float,float); void PSMTXTrans(FaceMtx,float,float,float);
@@ -1325,7 +1325,7 @@ extern "C" void FaceDrawModel_Draw(FaceDrawModel *self) {
     GXSetTevOrder(0,0,0,4); GXSetTevOp(0,0);
     GXSetNumTexGens(1); GXSetTexCoordGen2(0,1,4,0x3c,0,0x7d);
     GXSetCurrentMtx(0);
-    HSD_CObjGetViewingMtx(((Scene3DView *)GetCourseScene3D())->camera,view);
+    HSD_CObjGetViewingMtx(GetCourseScene3D()->cobj,view);
     GXLoadPosMtxImm(view,0);
     PSMTXScale(scale,self->scale*lbl_806D6DE4,self->scale*lbl_806D6DE8,self->scale);
     PSMTXTrans(translation,self->x,self->y,self->z);
@@ -1337,7 +1337,7 @@ extern "C" void FaceDrawModel_Draw(FaceDrawModel *self) {
     PSMTXConcat(scale,self->sub->m[1],world[1]);
     PSMTXConcat(translation,world[1],world[1]);
     offset.z=lbl_806DB5E0; offset.y=lbl_806DB5E0; offset.x=lbl_806DB5E0;
-    void *scene=GetCourseScene3D();
+    clCamera *scene=GetCourseScene3D();
     if (scene) {
         CObj_LoadProjMatrix(scene,&eye);
         offset.x=eye.x-self->x; offset.z=eye.z-self->z;
