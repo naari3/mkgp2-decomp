@@ -76,8 +76,8 @@ extern void Fog_UpdateFromCourseScene3D(void);
 int GetDisplayBufferIndex(void);
 extern void *GetInputManager(void);
 extern void *GetRaceContextPtr(void);
-extern void HSD_JObjSetMtxDirtySub(struct CoinJObj *);
-extern void HSD_JObjSetupMatrixSub(struct CoinJObj *);
+extern void HSD_JObjSetMtxDirtySub(struct HSD_JObj *);
+extern void HSD_JObjSetupMatrixSub(struct HSD_JObj *);
 extern void HUD_FrameUpdate(void *);
 extern unsigned char InputCmd_GetDetectedFlag(void *);
 extern void InputCmd_PushSample(void *, int, float, float, float);
@@ -159,8 +159,8 @@ extern unsigned int lbl_806D7194;
 extern const char CGameCoin_8012BF5C_rodata_80356730[];
 extern void HSD_CObjAnim(void *);
 extern void HSD_CObjReqAnim(void *, float);
-extern void HSD_JObjClearFlagsAll(struct CoinJObj *, int);
-extern void HSD_JObjSetFlagsAll(struct CoinJObj *, int);
+extern void HSD_JObjClearFlagsAll(struct HSD_JObj *, int);
+extern void HSD_JObjSetFlagsAll(struct HSD_JObj *, int);
 extern void Object_SetField8_AndDirty(void *, float);
 extern float Saturate_Double(float, float, float);
 extern void clNormal3D_Exec(void *);
@@ -199,7 +199,7 @@ extern void HudManager_dtor(void *, int);
 extern void *g_raceCamera;
 extern CoinVObj *g_itemBoxManager;
 void *Alloc(unsigned long size);
-struct CoinJObj *CourseEnvironment_ResolveJointInSlot0(void *env, const char *name);
+struct HSD_JObj *CourseEnvironment_ResolveJointInSlot0(void *env, const char *name);
 void CourseObjectManager_Init(void);
 void DMAChannelManager_Init(void);
 void DrawManager_GetOrCreate(void);
@@ -231,7 +231,7 @@ extern int lbl_806D12BC;
 extern void *lbl_803FDF28[];
 extern void *lbl_803FDF40[];
 extern void HSD_CObjAddAnim(void *, void *);
-extern struct CoinJObj *ResolveJointByName(void *, const char *);
+extern struct HSD_JObj *ResolveJointByName(void *, const char *);
 extern void clNormal3D_SetScale(void *, float, int, float, float, float);
 extern unsigned long OSGetTick(void);
 extern void Object_SetJObjPositionXYZ(void *, float, float, float);
@@ -279,17 +279,7 @@ struct CoinQuat {
     float w;
 };
 
-struct CoinJObj {
-    unsigned char pad0[0x8];
-    CoinJObj *next;
-    unsigned char padC[0x8];
-    unsigned int flags;
-    unsigned char pad18[0x4];
-    CoinQuat rotate;
-    CoinVec scale;
-    CoinVec translate;
-    float mtx[3][4];
-};
+#include "game/types/HSD_JObj.h"
 
 #include "game/types/clNormal3D.h"
 
@@ -309,11 +299,11 @@ struct DefeatDemo {
     void *spinA;
     void *spinB;
     void *spinC;
-    CoinJObj *wheelA;
-    CoinJObj *wheelB;
+    HSD_JObj *wheelA;
+    HSD_JObj *wheelB;
     float wheelAngleA;
     float wheelAngleB;
-    CoinJObj *flash;
+    HSD_JObj *flash;
 
     DefeatDemo();
     ~DefeatDemo();
@@ -330,7 +320,7 @@ struct KoopaFlame {
 
 struct KoopaFireball {
     clNormal3D *model;
-    CoinJObj *jobj;
+    HSD_JObj *jobj;
     float angle;
     int cooldown;
     unsigned char active;
@@ -393,7 +383,7 @@ struct CoinShell {
     float t;
     float mtx[3][4];
     float alpha;
-    CoinJObj *joint;
+    HSD_JObj *joint;
     ZoneVolume *ground;
     unsigned char landed;
     unsigned char pad4D[3];
@@ -732,7 +722,7 @@ extern "C" const unsigned int lbl_80356D60[0x9C] = {
  * from the tables the compiler writes at the end of the unit. */
 clCGameCoinBase *clCGameKP::CheckCoinType(clJobRunner *p) { return dynamic_cast<clCGameCoinBase *>(p); }
 
-static inline void CoinJObj_SetMtxDirty(CoinJObj *jobj) {
+static inline void CoinJObj_SetMtxDirty(HSD_JObj *jobj) {
     unsigned int flags;
     unsigned char dirty;
 
@@ -751,7 +741,7 @@ static inline void CoinJObj_SetMtxDirty(CoinJObj *jobj) {
     }
 }
 
-static inline void CoinJObj_SetRotationY(CoinJObj *jobj, float y) {
+static inline void CoinJObj_SetRotationY(HSD_JObj *jobj, float y) {
     if (jobj == 0) {
         __assert(lbl_806D7174, 0x2B8, lbl_806D717C);
     }
@@ -764,7 +754,7 @@ static inline void CoinJObj_SetRotationY(CoinJObj *jobj, float y) {
     }
 }
 
-static inline void CoinJObj_SetScaleX(CoinJObj *jobj, float x) {
+static inline void CoinJObj_SetScaleX(HSD_JObj *jobj, float x) {
     if (jobj == 0) {
         __assert(lbl_806D7174, 0x325, lbl_806D717C);
     }
@@ -774,7 +764,7 @@ static inline void CoinJObj_SetScaleX(CoinJObj *jobj, float x) {
     }
 }
 
-static inline void CoinJObj_SetScaleY(CoinJObj *jobj, float y) {
+static inline void CoinJObj_SetScaleY(HSD_JObj *jobj, float y) {
     if (jobj == 0) {
         __assert(lbl_806D7174, 0x333, lbl_806D717C);
     }
@@ -784,7 +774,7 @@ static inline void CoinJObj_SetScaleY(CoinJObj *jobj, float y) {
     }
 }
 
-static inline void CoinJObj_SetScaleZ(CoinJObj *jobj, float z) {
+static inline void CoinJObj_SetScaleZ(HSD_JObj *jobj, float z) {
     if (jobj == 0) {
         __assert(lbl_806D7174, 0x341, lbl_806D717C);
     }
@@ -835,7 +825,7 @@ struct CoinInput {
     unsigned int prevButtons;  /* 0x24 */
 };
 
-static inline void CoinJObj_SetupMatrix(CoinJObj *jobj) {
+static inline void CoinJObj_SetupMatrix(HSD_JObj *jobj) {
     unsigned int flags;
     unsigned char dirty;
 
@@ -857,7 +847,7 @@ static inline void CoinJObj_SetupMatrix(CoinJObj *jobj) {
     }
 }
 
-static inline float (*CoinJObj_GetMtxPtr(CoinJObj *jobj))[4] {
+static inline float (*CoinJObj_GetMtxPtr(HSD_JObj *jobj))[4] {
     CoinJObj_SetupMatrix(jobj);
     return jobj->mtx;
 }
@@ -1023,7 +1013,7 @@ static inline void CoinShell_EndFlight(CoinShell *ss) {
 
 static inline void CoinShell_LaunchFromJoint(CoinShell *ss) {
     float m[3][4];
-    CoinJObj *j = ss->joint;
+    HSD_JObj *j = ss->joint;
     if (j != 0) {
         CoinJObj_SetupMatrix(j);
         PSMTXRotRad(ss->mtx, 'Y', 3.1415927f);
@@ -1952,7 +1942,7 @@ inline CoinShell::CoinShell(int target, float spd) {
     effect = new EffectHandle;
     model = new clNormal3D(s_shellFile, 1);
     clNormal3D_SetFlags(model, 0x40000000, 0);
-    joint = (CoinJObj *)target;
+    joint = (HSD_JObj *)target;
     speed = spd;
     ground = new ZoneVolume((const ZoneSrc *)s_shellPathData, 1);
 }
@@ -2184,7 +2174,7 @@ void clCGameKPCoin::Draw() { /* 0x80130B5C size:0x1D0 */
             Object_SetColorAlphaOnly(model, shots[i].alpha, 0);
             Object_RenderJObjEx(model, LinkedNode_GetField10_OrFallback(model, 0), 7);
             node = LinkedNode_GetField10_OrFallback(model, 0);
-            Object_RenderJObjEx(model, node == 0 ? 0 : ((CoinJObj *)node)->next, 7);
+            Object_RenderJObjEx(model, node == 0 ? 0 : ((HSD_JObj *)node)->next, 7);
             for (j = 0; j < trailCount; j++) {
                 t = shots[i].trail[j].age / 10.0f;
                 scale = 2.0f - t;

@@ -3,7 +3,7 @@
 
 #include "game/types/clCGame.h"
 
-struct BossKoopa; struct ChallengeGoalCamera; struct CoinHsdObj; struct CoinJObj; struct CoinShell; struct CoinVObj; struct CourseEnvironment; struct CastleDebris; struct DefeatDemo; struct DemoVfx; struct HUD; struct InputCmd; struct KPCourseData; struct KPRival; struct KartAudioChannel; struct KartDriver; struct LakituStart; struct TornadoEffect; struct clCGameCoinBase; struct clCGameKPCoin; struct clCamera; struct clJobRunner;
+struct BossKoopa; struct ChallengeGoalCamera; struct CoinHsdObj; struct HSD_JObj; struct CoinShell; struct CoinVObj; struct CourseEnvironment; struct CastleDebris; struct DefeatDemo; struct DemoVfx; struct HUD; struct InputCmd; struct KPCourseData; struct KPRival; struct KartAudioChannel; struct KartDriver; struct LakituStart; struct TornadoEffect; struct clCGameCoinBase; struct clCGameKPCoin; struct clCamera; struct clJobRunner;
 
 /* The Koopa coin challenge (src/game/clCGameKP.cpp). The destructor is declared first, so it is the key function. */
 struct clCGameKP : clCGame {
@@ -44,8 +44,8 @@ struct clCGameKP : clCGame {
     void *lavaJointA;           /* 0xA4 */
     void *lavaJointB;           /* 0xA8 */
     void *lavaJointC;           /* 0xAC */
-    CoinJObj *skydome;          /* 0xB0 */
-    CoinJObj *skycloud;         /* 0xB4 */
+    HSD_JObj *skydome;          /* 0xB0 */
+    HSD_JObj *skycloud;         /* 0xB4 */
     float skydomeAngle;         /* 0xB8 */
     float skycloudAngle;        /* 0xBC */
     clCGameKPCoin *particles;   /* 0xC0 */
