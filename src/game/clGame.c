@@ -4795,8 +4795,8 @@ public:
     virtual ~teSingleton();
 };
 class clGame;
-extern "C" teSingleton<clGame> *lbl_806D12DC;
-template <class T> inline teSingleton<T>::teSingleton() { lbl_806D12DC = this; }
+extern "C" teSingleton<clGame> *g_clGameInstance;
+template <class T> inline teSingleton<T>::teSingleton() { g_clGameInstance = this; }
 template <> teSingleton<clGame>::~teSingleton();
 class clGame : public teSingleton<clGame> {
 public:
@@ -4819,11 +4819,11 @@ template <> teSingleton<clGame>::~teSingleton() {}
 
 extern "C" clGame *RaceContext_EnsureSingleton(void)
 {
-    teSingleton<clGame> *instance = SINGLETON_INSTANCE(lbl_806D12DC);
+    teSingleton<clGame> *instance = SINGLETON_INSTANCE(g_clGameInstance);
     if (instance == 0) {
         new clGame;
     }
-    return (clGame *)SINGLETON_INSTANCE(lbl_806D12DC);
+    return (clGame *)SINGLETON_INSTANCE(g_clGameInstance);
 }
 
 C_REGION_BEGIN

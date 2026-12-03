@@ -12,7 +12,7 @@ extern const float g_strPcbIntensityScales[3];
 extern int StrPcb_BeginEffect_rodata_802E9838[];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern unsigned int StrPcb_bss_806D1008;
+extern unsigned int g_strPcbLastOutputTick;
 
 extern int Clamp_Int(int value, int min, int max);
 extern void AcLib_Update(void);
@@ -161,5 +161,5 @@ void StrPcb_DrainInputBuffer(void)
             }
         }
     }
-    StrPcb_bss_806D1008 = OSGetTick();
+    g_strPcbLastOutputTick = OSGetTick();
 }

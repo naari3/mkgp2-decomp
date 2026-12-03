@@ -962,3 +962,9 @@ trees take about 10 GB with `--keep`.
   out of the file by hand (or with split_unit.chunks, as 56d53cd57's repair
   did), rename the file when its start moves, and edit splits.txt and
   autodata/align4.txt.
+- `float_pool_bounds.py --groups` (docs/reports/float_pool_groups.txt): units
+  that read the SAME pool entry are one TU, with everything between them.
+  83 runs, 479 units on 12-03. This is proof, not a hint, so it is the work
+  list for joining pieces; `--check` (units that span a boundary) is the
+  list for cutting. Entries read from both sides of a boundary are left
+  out: named constants, or code borrowing another TU's literal.
