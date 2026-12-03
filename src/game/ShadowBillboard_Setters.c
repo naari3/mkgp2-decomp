@@ -25,7 +25,7 @@ void ShadowBillboard_SetField0xA4(ShadowBillboard *sb, float value)
 
 int ShadowBillboard_IsRenderReady(ShadowBillboard *sb)
 {
-    return sb->renderAlpha > 0.0f;
+    return sb->introFade > 0.0f;
 }
 
 void ShadowBillboard_SetVec3At0x70(ShadowBillboard *sb, const Vec3f *v)

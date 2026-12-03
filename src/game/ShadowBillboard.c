@@ -21,46 +21,7 @@ extern char lbl_806D2BD4[5];
 
 #include "game/types/ShadowBillboardSrc.h"
 
-typedef struct SBShake {
-    int timer;
-    int fieldBC;
-    Vec3f offset;
-} SBShake;
-
-typedef struct ShadowBillboard {
-    unsigned char active; /* 0x00 */
-    unsigned char pad01[0x04 - 0x01];
-    int mode; /* 0x04 */
-    unsigned char pad08[0x0C - 0x08];
-    int level; /* 0x0C */
-    unsigned char pad10[0x14 - 0x10];
-    ShadowBillboardSrc *src;
-    unsigned char flag18; /* 0x18 */
-    unsigned char flag19; /* 0x19 */
-    unsigned char pad1A[0x1C - 0x1A];
-    float mtx1C[16]; /* 0x1C */
-    float *camMtx; /* 0x5C */
-    float fade60;
-    float fade64;
-    int fadeMode; /* 0x68 */
-    int holdMode;
-    Vec3f vec70;
-    Vec3f camPos;
-    Vec3f axis;
-    float field94;
-    float targetSaturation; /* 0x98 */
-    float saturation; /* 0x9C */
-    float introA0; /* 0xA0 */
-    float heightA4;
-    float bumpA8; /* 0xA8 */
-    unsigned char spinFlash; /* 0xAC */
-    unsigned char padAD[3];
-    float spinB0;
-    float spinB4;
-    struct SBShake shake; /* 0xB8 */
-    int courseCam; /* 0xCC */
-    float fxD0; /* 0xD0 */
-} ShadowBillboard;
+#include "game/types/ShadowBillboard.h"
 
 typedef struct PlayCamera {
     unsigned char pad00[0x5C];
@@ -426,15 +387,15 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
     }
 
     if (lineCam != 0) {
-        if (sb->introA0 > 0.0f) {
+        if (sb->introFade > 0.0f) {
             int t;
             int idx;
             int rem;
-            sb->introA0 -= 0.0027777778f;
-            if (sb->introA0 < 0.0f) {
-                sb->introA0 = 0.0f;
+            sb->introFade -= 0.0027777778f;
+            if (sb->introFade < 0.0f) {
+                sb->introFade = 0.0f;
             }
-            t = (int)(360.0f - 360.0f * sb->introA0);
+            t = (int)(360.0f - 360.0f * sb->introFade);
             idx = (int)((float)t / 120.0f);
             if (idx < 0) {
                 idx = 0;
@@ -890,7 +851,7 @@ struct clPlayCamera {
     float field94;
     float targetSaturation;
     float saturation;
-    float introA0;
+    float introFade;
     float heightA4;
     float fieldA8;
     PCSpin spin;
@@ -928,9 +889,9 @@ clPlayCamera::clPlayCamera(void *owner_, int viewIndex_, void *scene_, void *src
       src(src_), flag18(flag18_), flag19(1),
       view((float *)MemoryManager_AllocTagged(0x40, lbl_802EE4FC, 0x8E)),
       fade60(0.0f), fade64(0.0f), fadeMode(0), holdMode(0),
-      targetSaturation(0.0f), saturation(0.0f), introA0(0.0f), heightA4(0.0f), fieldA8(0.0f) {
+      targetSaturation(0.0f), saturation(0.0f), introFade(0.0f), heightA4(0.0f), fieldA8(0.0f) {
     if (isPlayer == 1) {
-        introA0 = 1.0f;
+        introFade = 1.0f;
     }
     Mtx44_Identity(view.m);
     RotateByYaw(180.0f + yaw);
@@ -970,7 +931,7 @@ clPlayCamera::clPlayCamera(void *owner_, int viewIndex_, void *scene_, void *src
             }
         }
         if (courseCam == -1) {
-            introA0 = 0.0f;
+            introFade = 0.0f;
         }
     }
 }
