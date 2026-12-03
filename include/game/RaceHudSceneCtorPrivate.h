@@ -19,7 +19,7 @@ struct InputImpl {
     unsigned char enabled,flag5,flag6,pad7;
     int fields[8];
 };
-struct ItemMsgWnd { char opaque[0x5C]; ItemMsgWnd(); };
+#include "game/types/clTimerDisp.h"
 extern "C" {
 extern void *lbl_803FDF28[],*lbl_803FDF40[];
 void *Alloc(unsigned long);
@@ -27,7 +27,7 @@ struct HudDisplayFlags { unsigned char active; char pad01[0x11]; unsigned char o
 HudDisplayFlags *PcbLink_GetInstance();
 void FlashFx_GetInstance();
 void *ItemDisplay_GetOrCreate();
-extern ItemMsgWnd *g_flowCardFader;
+extern clTimerDisp *g_flowCardFader;
 }
 static inline void CreateHudInput() {
     InputImpl *p=(InputImpl *)Alloc(0x28);

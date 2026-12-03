@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLMNCARDT01_H
 #include "game/types/clMnCardClasses.h"
 #include "game/singleton.h"
-#include "game/types/ItemMsgWnd.h"
+#include "game/types/clTimerDisp.h"
 
 struct CoinCounter {
     char body[0x10];
@@ -14,13 +14,13 @@ struct CoinWindow {
     CoinWindow();
 };
 
-#include "game/types/CoinPrompt.h"
+#include "game/types/SpritePairOwner.h"
 
 struct ChoicePanel;
 
 extern "C" {
 extern InputState *g_pInputState;
-extern ItemMsgWnd *g_flowCardFader;
+extern clTimerDisp *g_flowCardFader;
 extern int lbl_803BFF40[];
 extern const char *g_noCardWarningText[][3];
 extern const float lbl_806DA800;
@@ -37,20 +37,20 @@ extern const float lbl_806DA7E4;
 int isJapanese(void);
 void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
 void TexMgr_SetPos(TextManager *tm, float x, float y);
-void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
+void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 void ChoicePanel_dtor(ChoicePanel *p, int flag);
 void CoinCounter_dtor(CoinCounter *p, int flag);
 void CreditHud_SetActiveSlot(int mode);
 
-void SpritePairOwner_dtor(CoinPrompt *p, int flag);
+void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
 void FlowPanel_Destroy(CoinWindow *p, int flag);
-void SpritePairOwner_Reset(CoinPrompt *p);
-void SpritePairOwner_SetFrontPos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_SetFrontHandlePos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_SetBackPos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_SetBackHandlePos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_Tick(CoinPrompt *p);
-void SpritePairOwner_FadeIn(CoinPrompt *p);
+void SpritePairOwner_Reset(SpritePairOwner *p);
+void SpritePairOwner_SetFrontPos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetBackPos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetBackHandlePos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_Tick(SpritePairOwner *p);
+void SpritePairOwner_FadeIn(SpritePairOwner *p);
 }
 
 struct CoinWindowHolder {
@@ -63,8 +63,8 @@ struct CoinWindowHolder {
 
 #include "game/types/ChoicePanel.h"
 
-static inline ItemMsgWnd *ItemMsg_Get() {
-    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new ItemMsgWnd);
+static inline clTimerDisp *ItemMsg_Get() {
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
 }
 
 

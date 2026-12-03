@@ -16,7 +16,7 @@ extern unsigned int StrPcb_bss_806D1008;
 
 extern int Clamp_Int(int value, int min, int max);
 extern void fn_802554DC(void);
-extern void fn_802E5380(void);
+extern void Jvs_SendMainBoardId(void);
 extern int AmUart_GetRxCount(int chan, int *count);
 extern void AmUart_GetByte(int chan);
 
@@ -153,7 +153,7 @@ void StrPcb_DrainInputBuffer(void)
     int count;
 
     fn_802554DC();
-    fn_802E5380();
+    Jvs_SendMainBoardId();
     for (i = 0; i < 20; i++) {
         if (AmUart_GetRxCount(0, &count) == 0 && count > 0) {
             while (count-- > 0) {

@@ -540,7 +540,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
     SpriteHandle_SetActiveFlag(sprite, 0);
     SpriteHandle_SetPos(sprite, lbl_806D87D4, lbl_806D886C);
     SpriteHandle_RecomputeCull(sprite);
-    prompt = new CoinPrompt(0x74, -1, 0x1872, -1, 5);
+    prompt = new SpritePairOwner(0x74, -1, 0x1872, -1, 5);
     SpritePairOwner_SetFrontPos(prompt, lbl_806D8874, lbl_806D8800);
     SpritePairOwner_SetFrontHandlePos(prompt, lbl_806D8878, lbl_806D87E8);
     SpritePairOwner_SetFrontHandleActive(prompt, 0);
@@ -611,7 +611,7 @@ void clCSPartsGetTitle::Update() {
                 SpriteHandle_SetActiveFlag(s->sprite, 1);
                 SpriteAnimParamBlock_Reload(s->anims[2], 0xc7);
                 SpriteAnimParamBlock_SetAnimParamCached(s->anims[2], 0x1ad4, 0x1ad9);
-                s->prompt = new CoinPrompt(0x74, 0x4a, 0x1874, 0x1875, 5);
+                s->prompt = new SpritePairOwner(0x74, 0x4a, 0x1874, 0x1875, 5);
                 SpritePairOwner_SetFrontPos(s->prompt, lbl_806D87FC, lbl_806D8800);
                 SpritePairOwner_SetFrontHandlePos(s->prompt, lbl_806D87EC, lbl_806D87E8);
                 SpritePairOwner_SetBackPos(s->prompt, lbl_806D8804, lbl_806D87E8);

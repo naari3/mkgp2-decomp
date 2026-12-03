@@ -87,8 +87,8 @@ extern BOOL AmExi_WriteIrqMask(s32 chan, u32 dev, u16 data);
 extern BOOL AmExi_ReadIrqMask(s32 chan, u32 dev, u16* data);
 extern BOOL AmExi_WriteControl(s32 chan, u32 dev, u16 data);
 extern void AmExi_SetExiCallback(s32 chan, EXICallback callback);
-extern void fn_80290F70(u32* cfg);
-extern void fn_80291010(u32* cfg);
+extern void AmSrv_InitLinkA(u32* cfg);
+extern void AmSrv_InitLinkB(u32* cfg);
 extern void fn_80291098(u8 ch);
 extern void AmSrv_WriteMemBlock(u8 ch);
 extern void AmSrv_ReadMemBlock(u8 ch);
@@ -105,13 +105,13 @@ extern BOOL AmSys_ExiRelease(s32);
 extern BOOL AmSys_ExiAcquire(s32, s32);
 
 void Net_OnExiIrq(void);
-void fn_8028F25C(void);
-void fn_8028F298(void);
-void fn_8028F31C(void);
-void fn_8028F348(void);
-void fn_8028F3D8(void);
-void fn_8028F404(void);
-void fn_8028F430(void);
+void Net_AckIrqKind4(void);
+void Net_AfterSendKind3(void);
+void Net_AckIrqKind3(void);
+void Net_AfterSendKind2(void);
+void Net_AckIrqKind2(void);
+void Net_AfterSendKind1(void);
+void Net_AckIrqKind1(void);
 
 extern NetTrace g_amNetTrace[8];
 extern u32 amnet_nm3_bss_80693940[0x1000];
@@ -119,8 +119,8 @@ extern NetChan g_amNetChans[64];
 extern NetState g_amNet;
 extern u32 amnet_nm3_bss_806D1E40;
 extern u32 g_amNetTraceSeq;
-extern void (*g_amNetRecvHandlers[5])(void);
-extern void (*amnet_nm3_data_804F5814[5])(void);
+extern void (*g_amNetIrqHandlers[5])(void);
+extern void (*g_amNetAfterSendHandlers[5])(void);
 extern const u32 amnet_setup_nm_rodata_803F2798[10];
 extern const NetHandler amnet_setup_nm_rodata_803F2828[12];
 extern const NetHandler amnet_setup_nm_rodata_803F2858[4];
@@ -280,8 +280,8 @@ static inline NetHandler GetHandler(u16 cmd) {
     return AmSrv_Ack;
 }
 
-s32 fn_8028C1B8(u8 ch);
-s32 fn_8028C644(u8 kind);
+s32 Net_SendChannelImpl(u8 ch);
+s32 Net_HandleIrqImpl(u8 kind);
 u8 NetChan_PostIncoming(NetPacket* pkt);
 s32 Net_FindDeviceOfKind(s32 mask, u8 kind, u8* out);
 
@@ -290,7 +290,7 @@ static inline s32 LockedSend(u8 ch) {
     s32 ret;
 
     OSWaitSemaphore(sem);
-    ret = fn_8028C1B8(ch);
+    ret = Net_SendChannelImpl(ch);
     OSSignalSemaphore(sem);
     return ret;
 }
