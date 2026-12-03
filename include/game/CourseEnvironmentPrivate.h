@@ -1,6 +1,7 @@
 #ifndef GAME_COURSE_ENVIRONMENT_PRIVATE_H
 #define GAME_COURSE_ENVIRONMENT_PRIVATE_H
 #include "game/types/clModelMgr.h"
+struct clMapAnimManager;
 #include "game/types/clRom.h"
 #include "game/types/CollisionFile.h"
 #include "game/types/ShadowCaster.h"
@@ -63,12 +64,12 @@ struct CourseEnvironmentView {
     clModelMgr *effects;
     CourseSubsystem *subsystem;
     SwitchList *objectManager;
-    void *zoneManager;
+    clMapAnimManager *zoneManager;
     unsigned char field378;
 };
 
 /* Each external constructor is bridged to its existing unmangled symbol. */
 #include "game/types/clNormal3D.h"
-struct CEZoneManager { char data[0x180]; CEZoneManager(); };
+#include "game/types/clMapAnimManager.h"
 
 #endif
