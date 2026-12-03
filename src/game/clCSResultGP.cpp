@@ -6,6 +6,7 @@
 #include "game/types/RaceHud_support.h"
 #include "game/types/clResultTask.h"
 #include "game/CSParts.h"
+#include "game/types/clCSKartModel.h"
 
 
 /* clCSPartsGoal (types/clCSPartsGoal.h) under another name: this unit's
@@ -25,19 +26,19 @@ public:
 struct clCSResultGPEntry {
     int count;
     float t;
-    VObj *obj;
+    clCSKartModel *obj; /* the kart on the podium step */
 };
 
 #include "game/types/clCSResultGP.h"
 
 
 extern const float clCSResultChallenge_rodata_80362858[6] = {80.0f,176.0f,272.0f,368.0f,464.0f,560.0f};
-extern "C" void clCSResultGP_DrawModels(CountList *self) {
+extern "C" void clCSResultGP_DrawModels(clCSResultGP *self) {
     if (self->on) {
         int i;
         for (i = 0; i < 6; i++) {
             if (self->e[i].count > 1) {
-                self->e[i].obj->vC();
+                self->e[i].obj->Draw();
             }
         }
     }
@@ -63,7 +64,7 @@ void clCSResultGP::Update() {
             HudRankSlot *slot = RankSlot_GetByIndex(i);
             if (slot->kart >= 0 && this->e[i].count == 0) {
                 this->e[i].count = 1;
-                this->e[i].obj = (VObj *)new HudModel(slot->kart, 1);
+                this->e[i].obj = new clCSKartModel(slot->kart, 1);
                 if (slot->active) {
                     clCSKartModel_SetScale(this->e[i].obj, 0.014f, 0.014f, 0.014f);
                     clCSKartModel_SetColor(this->e[i].obj, 1.0f, 1.0f, 1.0f, 1.0f);

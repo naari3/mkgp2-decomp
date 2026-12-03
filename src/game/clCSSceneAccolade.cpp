@@ -37,9 +37,7 @@ extern unsigned char lbl_806D7E8C[7];
 
 #include "game/types/KartVariant.h"
 
-#include "game/types/CountEntry.h"
 
-#include "game/types/CountList.h"
 
 
 #include "game/types/CdHolder.h"
@@ -84,7 +82,6 @@ void clCSModel_SetScreenScale(void *m, float a, float b);
 void TexMgr_SetPos(void *tm, float x, float y);
 int isJapanese(void);
 struct HudRankSlot *RankSlot_GetByIndex(int i);
-void __ct__13clCSKartModelFiUc(void *m, int kart, int flag);
 extern const float lbl_806D6DE4;
 extern const float lbl_806D6DE8;
 extern int g_gameMode;
@@ -304,7 +301,6 @@ struct ResultFader {
 
 #include "game/types/HudRankSlot.h"
 
-#include "game/types/HudModel.h"
 
 
 struct GtVec {
