@@ -167,7 +167,7 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     time = g_totalRaceTime;
     f30 = lbl_806D7E00;
     rank = TaRecord_GetLastInsertedRank();
-    f28 = fn_80169DF0();
+    noRecord = fn_80169DF0();
     ghostAppeared = RoundResult_GetInstance()[1];
     ghostMsg = 0;
     for (i = 0; i < 6; i++) {
@@ -235,7 +235,7 @@ void clCSResultTA::Update() {
             self->timer = 0.0f;
             if (self->ghostAppeared == 1) {
                 self->state = 2;
-            } else if (self->f28 == 0) {
+            } else if (self->noRecord == 0) {
                 self->state = 3;
             } else {
                 self->state = 5;
@@ -257,7 +257,7 @@ void clCSResultTA::Update() {
                 self->ghostMsg = 0;
                 self->timer = 0.0f;
                 if (self->rank >= 0 && self->rank < 10) {
-                    if (self->f28 == 0) {
+                    if (self->noRecord == 0) {
                         self->state = 3;
                     } else {
                         self->state = 5;
