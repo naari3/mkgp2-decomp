@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_RANKSLOT_H
 #define GAME_TYPES_RANKSLOT_H
 
-/* One of the eight per-race result slots (clGame.c, SetCourseParams_bss_805D2948):
+/* One of the eight per-race result slots (clGame.c, g_rankSlots):
  * RankSlot_AppendOrUpdate fills one, SetCourseParams and the cold reset clear
  * all eight. The HUD reads the same slots as HudRankSlot. */
 typedef struct RankSlot RankSlot;

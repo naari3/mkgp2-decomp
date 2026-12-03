@@ -10,28 +10,11 @@
 #include "game/types/Vec3f.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clNormal3D.h"
-struct CourseObjTrail {
-    float time;
-    Vec3f offset;
-};
-struct CourseObj {
-    int type;
-    float x, y, z;
-    char pad10[8];
-    int state;
-    float f1C;
-    Vec3f p;
-    char pad2C[4];
-    float f30;
-    float f34;
-    unsigned char visible;
-    float mtx[3][4];
-    char pad6C[4];
-    CourseObjTrail trail[5];
-};
+#include "game/types/Coin.h"
+
 
 extern "C" {
-extern struct CourseObj *g_coinRows;
+extern Coin *g_coinRows;
 extern int g_coinRowCount;
 extern const float lbl_806D73E8;
 extern const float lbl_806D73EC;
@@ -45,10 +28,10 @@ HSD_JObj *Archive_GetRootJObj(void *model);
 HSD_JObj *LinkedNode_GetField10_OrFallback(void *model, int idx);
 void Mtx4x4_TransposeTo4x3(const void *src, void *dst);
 void Object_SetColorAlphaOnly(void *model, float alpha, int idx);
-void PSVECAdd(const Vec3f *a, const Vec3f *b, Vec3f *ab);
+void PSVECAdd(const Vec *a, const Vec *b, Vec *ab);
 double cos(double);
 double sin(double);
-unsigned char Cull_SphereVisibleEx(const Vec3f *p, Vec3f *out, float r);
+unsigned char Cull_SphereVisibleEx(const Vec *p, Vec *out, float r);
 void CourseObjects_Activate(void);
 void CoinRows_CollectAll(void);
 void CoinRows_Draw(void);
@@ -128,60 +111,60 @@ C_REGION_END
 
 extern "C" void CourseObjects_Activate(void)
 {
-    for (CourseObj *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
+    for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
         if (o->state == 0) {
             o->state = 1;
-            o->f34 = lbl_806D73E8;
-            o->f1C = lbl_806D73E8;
-            o->p.x = o->x;
-            o->p.y = o->y;
-            o->p.z = o->z;
-            o->f30 = lbl_806D73E8;
+            o->scale = lbl_806D73E8;
+            o->timer = lbl_806D73E8;
+            o->cur.x = o->pos.x;
+            o->cur.y = o->pos.y;
+            o->cur.z = o->pos.z;
+            o->spin = lbl_806D73E8;
         }
     }
 }
 
 extern "C" void CoinRows_CollectAll(void)
 {
-    for (CourseObj *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
+    for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
         if (o->state == 0 || o->state == 1) {
             o->state = 2;
-            o->f34 = lbl_806D73EC;
-            o->f1C = lbl_806D73E8;
-            o->p.x = o->x;
-            o->p.y = o->y;
-            o->p.z = o->z;
-            o->f30 = lbl_806D73E8;
+            o->scale = lbl_806D73EC;
+            o->timer = lbl_806D73E8;
+            o->cur.x = o->pos.x;
+            o->cur.y = o->pos.y;
+            o->cur.z = o->pos.z;
+            o->spin = lbl_806D73E8;
         }
     }
 }
 
 extern "C" void CoinRows_Draw(void)
 {
-    CourseObj *o;
+    Coin *o;
     int i;
 
     if (g_coinRowCount == 0) {
         return;
     }
     for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
-        Vec3f v;
+        Vec v;
         o->visible = 0;
         if (o->state == 0 || o->state == 4) {
             continue;
         }
-        if (o->f34 <= lbl_806D73E8) {
+        if (o->scale <= lbl_806D73E8) {
             continue;
         }
-        if (!Cull_SphereVisibleEx(&o->p, &v, 24.0f)) {
+        if (!Cull_SphereVisibleEx(&o->cur, &v, 24.0f)) {
             continue;
         }
         if (v.z > -2000.0f) {
             Matrix44 m;
             o->visible = 1;
             Mtx44Identity(&m);
-            Mtx44RotateY(&m, &m, o->f30);
-            Mtx44SetTranslation(&m, o->p.x, o->p.y, o->p.z);
+            Mtx44RotateY(&m, &m, o->spin);
+            Mtx44SetTranslation(&m, o->cur.x, o->cur.y, o->cur.z);
             Mtx4x4_TransposeTo4x3(&m, o->mtx);
         }
     }
@@ -189,8 +172,8 @@ extern "C" void CoinRows_Draw(void)
         GXChannel ch(LinkedNode_GetField10_OrFallback(g_itemCoinModel, 0),
             HSD_JObjGetDObj(LinkedNode_GetField10_OrFallback(g_itemCoinModel, 0)), 0x40000000, 1);
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
-            if (o->visible && o->type == 1) {
-                Object_SetColorAlphaOnly(g_itemCoinModel, o->f34, 0);
+            if (o->visible && o->mode == 1) {
+                Object_SetColorAlphaOnly(g_itemCoinModel, o->scale, 0);
                 GXChannel_PushTransform(&ch, o->mtx);
             }
         }
@@ -199,8 +182,8 @@ extern "C" void CoinRows_Draw(void)
         GXChannel ch(LinkedNode_GetField10_OrFallback(g_marioCoinModel, 0),
             HSD_JObjGetDObj(LinkedNode_GetField10_OrFallback(g_marioCoinModel, 0)), 0x40000000, 1);
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
-            if (o->visible && o->type == 2) {
-                Object_SetColorAlphaOnly(g_marioCoinModel, o->f34, 0);
+            if (o->visible && o->mode == 2) {
+                Object_SetColorAlphaOnly(g_marioCoinModel, o->scale, 0);
                 GXChannel_PushTransform(&ch, o->mtx);
             }
         }
@@ -209,8 +192,8 @@ extern "C" void CoinRows_Draw(void)
         HSD_JObj *jobj = JObjNext(LinkedNode_GetField10_OrFallback(g_marioCoinModel, 0));
         GXChannel ch(jobj, HSD_JObjGetDObj(JObjNext(LinkedNode_GetField10_OrFallback(g_marioCoinModel, 0))), 0x40000000, 1);
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
-            if (o->visible && o->type == 2) {
-                Object_SetColorAlphaOnly(g_marioCoinModel, o->f34, 0);
+            if (o->visible && o->mode == 2) {
+                Object_SetColorAlphaOnly(g_marioCoinModel, o->scale, 0);
                 GXChannel_PushTransform(&ch, o->mtx);
             }
         }
@@ -220,17 +203,17 @@ extern "C" void CoinRows_Draw(void)
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible == 1 && o->state == 3) {
                 for (i = 0; i < 5; i++) {
-                    CourseObjTrail *t = &o->trail[i];
-                    if (t->time >= 0.0f) {
-                        Vec3f pos;
+                    CoinSpark *t = &o->sparks[i];
+                    if (t->life >= 0.0f) {
+                        Vec pos;
                         Matrix44 m;
                         Matrix44 sc;
                         float mtx[3][4];
-                        float f = t->time / 10.0f;
-                        PSVECAdd(&o->p, &t->offset, &pos);
+                        float f = t->life / 10.0f;
+                        PSVECAdd(&o->cur, &t->offset, &pos);
                         float scale = 1.5f - 0.8f * f;
                         float fade = lbl_806D73EC - f;
-                        float alpha = fade * o->f34;
+                        float alpha = fade * o->scale;
                         Mtx44Identity(&sc);
                         sc.v[0] = scale;
                         sc.v[5] = scale;

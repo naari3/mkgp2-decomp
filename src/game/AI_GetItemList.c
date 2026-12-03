@@ -14,7 +14,7 @@ typedef struct BaseSpeed {
 extern int g_gameMode;
 extern int g_ccClass;
 extern int *g_clEnemyParam;
-extern ItemList AI_GetItemList_data_804E3D88[];
+extern ItemList g_aiItemLists[];
 extern const BaseSpeed kAIBaseSpeedTable_Race[];
 extern const BaseSpeed kAIBaseSpeedTable_BattleTimeAttack[];
 
@@ -3123,9 +3123,9 @@ ItemList AI_CalcLapSpeedBonus_data_804E21A0 = {{0x2B,0x3D,0x39,0xFFFFFFFF}};
 ItemList *AI_GetItemList(void *param, int mode, int cup, int round, int kart) {
     int idx = g_clEnemyParam[kart];
     if (idx < 0) {
-        return AI_GetItemList_data_804E3D88;
+        return g_aiItemLists;
     }
-    return &AI_GetItemList_data_804E3D88[idx];
+    return &g_aiItemLists[idx];
 }
 
 static inline KartTuningEntry *TuningEntry(int cup, int round, int kart) {

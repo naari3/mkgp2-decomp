@@ -35,7 +35,6 @@ double sin(double);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 
 /* rear-wheel joint table {2, 3} */
-extern const int lbl_806D51AC;
 
 extern void DrawEffect_Free(void *self);
 
@@ -52,46 +51,9 @@ typedef struct HitItem { unsigned char pad[0xA0]; Vec position; } HitItem;
 
 #define HIT_ITEM(e) ((HitItem *)(e)->target)
 
-extern const float lbl_806D54A8, lbl_806D54AC, lbl_806D54B0, lbl_806D54B4;
-
-extern const float lbl_806D54B8, lbl_806D54BC, lbl_806D54C0, lbl_806D54C4;
-
-extern const float lbl_806D54C8, lbl_806D54CC, lbl_806D54D0, lbl_806D54D4;
-
-extern const float lbl_806D54D8, lbl_806D54DC, lbl_806D54E0, lbl_806D54E4;
-
-extern const float lbl_806D54E8, lbl_806D54EC, lbl_806D54F0, lbl_806D54F4;
-
 int Item_AdvanceTrackedHomingState(HitItem *, Vec *, float);
 
-extern const float lbl_806D54B0, lbl_806D54B4, lbl_806D54B8, lbl_806D54C0;
-
-extern const float lbl_806D54C4, lbl_806D54C8, lbl_806D54CC, lbl_806D54E0;
-
-extern const float lbl_806D54E8, lbl_806D54F4, lbl_806D54F8, lbl_806D54FC;
-
-extern const float lbl_806D5500, lbl_806D5504, lbl_806D5508, lbl_806D550C;
-
-extern const float lbl_806D5510, lbl_806D5514, lbl_806D5518, lbl_806D551C;
-
-extern const float lbl_806D54A8, lbl_806D54AC, lbl_806D54E8;
-
-extern const float lbl_806D5520, lbl_806D54E0, lbl_806D54BC;
-
-extern const float lbl_806D5524, lbl_806D5528, lbl_806D54B8;
-
-extern const float lbl_806D54C0, lbl_806D5510;
-
-extern const float lbl_806D54F8, lbl_806D54FC, lbl_806D552C;
-
-extern const float lbl_806D5524, lbl_806D5528, lbl_806D54B8, lbl_806D54C0, lbl_806D5510;
-
 /* Target-observed field view; live Ghidra types were unavailable. */
-extern const float lbl_806D54F8, lbl_806D54FC, lbl_806D54E8, lbl_806D552C;
-
-extern const float lbl_806D54C8, lbl_806D54CC, lbl_806D54C4, lbl_806D5530;
-
-extern const float lbl_806D5534, lbl_806D54B8, lbl_806D5514;
 
 float Rand_RangeFloat(float, float);
 
@@ -320,24 +282,24 @@ void Effect_StarBurst_Update(DrawEffect *effect) {
             VfxSlot_ResolveJoint(&effect->slot, joints.joints[Rand_RangeIntMax(15) % 3]);
         }
         effect->slot.visible = 0;
-        effect->param[0] = lbl_806D54F8 * Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC);
-        effect->param[1] = lbl_806D54E8;
+        effect->param[0] = 0.8f * Rand_RangeFloat(0.8f, 1.2f);
+        effect->param[1] = 0.0f;
         GetSpawnPosition(&effect->offset,
-            Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC),
-            Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC),
-            Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC));
-        if (Rand_RangeIntMax(15) % 2) effect->offset.x *= lbl_806D552C;
-        if (Rand_RangeIntMax(15) % 2) effect->offset.y *= lbl_806D552C;
-        if (Rand_RangeIntMax(15) % 2) effect->offset.z *= lbl_806D552C;
-        effect->param[2] = lbl_806D54E8;
-        effect->rot.z = lbl_806D54C4 * Rand_RangeFloat(lbl_806D54C8, lbl_806D54CC);
+            Rand_RangeFloat(0.8f, 1.2f),
+            Rand_RangeFloat(0.8f, 1.2f),
+            Rand_RangeFloat(0.8f, 1.2f));
+        if (Rand_RangeIntMax(15) % 2) effect->offset.x *= (-1.0f);
+        if (Rand_RangeIntMax(15) % 2) effect->offset.y *= (-1.0f);
+        if (Rand_RangeIntMax(15) % 2) effect->offset.z *= (-1.0f);
+        effect->param[2] = 0.0f;
+        effect->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
         ++effect->state;
         effect->step = 0;
     case 1:
-        effect->rot.z = BuildOrientationFromYaw(lbl_806D5530 + effect->rot.z);
-        effect->scale = effect->param[0] * (lbl_806D54B8 - FAbs_FloatAsDouble((float)sin(lbl_806D54C4 * (lbl_806D54CC * effect->param[1] + lbl_806D5534))));
-        effect->param[1] += lbl_806D5514;
-        if (lbl_806D54B8 < effect->param[1]) {
+        effect->rot.z = BuildOrientationFromYaw(0.034906577f + effect->rot.z);
+        effect->scale = effect->param[0] * (1.0f - FAbs_FloatAsDouble((float)sin(0.017453289f * (180.0f * effect->param[1] + 90.0f))));
+        effect->param[1] += 0.033333335f;
+        if (1.0f < effect->param[1]) {
             effect->slot.visible = 0;
             effect->finished = 1;
             ++effect->state;
@@ -355,26 +317,26 @@ void Effect_SparkPlain_Update(DrawEffect *effect) {
     case 0:
         VfxSlot_BindResourceEx(&effect->slot, 0x7f, 0);
         effect->slot.visible = 0;
-        effect->param[0] = Rand_RangeFloat(lbl_806D54A8, lbl_806D54AC);
-        effect->param[1] = lbl_806D54E8;
+        effect->param[0] = Rand_RangeFloat(0.7f, 1.3f);
+        effect->param[1] = 0.0f;
         GetSpawnPosition(&effect->offset,
-            Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC),
-            Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC),
-            Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC));
-        if (Rand_RangeIntMax(15) % 2) effect->offset.x *= lbl_806D552C;
-        if (Rand_RangeIntMax(15) % 2) effect->offset.y *= lbl_806D552C;
-        if (Rand_RangeIntMax(15) % 2) effect->offset.z *= lbl_806D552C;
-        effect->param[2] = lbl_806D54E8;
+            Rand_RangeFloat(0.8f, 1.2f),
+            Rand_RangeFloat(0.8f, 1.2f),
+            Rand_RangeFloat(0.8f, 1.2f));
+        if (Rand_RangeIntMax(15) % 2) effect->offset.x *= (-1.0f);
+        if (Rand_RangeIntMax(15) % 2) effect->offset.y *= (-1.0f);
+        if (Rand_RangeIntMax(15) % 2) effect->offset.z *= (-1.0f);
+        effect->param[2] = 0.0f;
         ++effect->state;
     case 1:
-        effect->param[2] -= lbl_806D5524;
-        effect->param[1] = BuildOrientationFromYaw(lbl_806D5528 + effect->param[1]);
+        effect->param[2] -= 0.1f;
+        effect->param[1] = BuildOrientationFromYaw(0.5235987f + effect->param[1]);
         {
             float oscillation = (float)sin(effect->param[1]);
             effect->scale = effect->param[0] * (((1.0f + oscillation) / 2.0f) / 2.0f + 0.5f);
         }
-        effect->param[0] -= lbl_806D5510;
-        if (effect->param[0] < lbl_806D54E8) {
+        effect->param[0] -= 0.02f;
+        if (effect->param[0] < 0.0f) {
             effect->slot.visible = 0;
             effect->finished = 1;
             ++effect->state;
@@ -387,11 +349,11 @@ void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
     switch (effect->state) {
     case 0:
         VfxSlot_BindResourceEx(&effect->slot, 0x7f, 0);
-        effect->param[0] = Rand_RangeFloat(lbl_806D54A8, lbl_806D54AC);
-        effect->param[1] = lbl_806D54E8;
-        effect->pos.x += Rand_RangeFloat(lbl_806D5520, lbl_806D54E0);
-        effect->pos.y += Rand_RangeFloat(lbl_806D54BC, lbl_806D54E0);
-        effect->pos.z += Rand_RangeFloat(lbl_806D5520, lbl_806D54E0);
+        effect->param[0] = Rand_RangeFloat(0.7f, 1.3f);
+        effect->param[1] = 0.0f;
+        effect->pos.x += Rand_RangeFloat((-1.5f), 1.5f);
+        effect->pos.y += Rand_RangeFloat((-0.5f), 1.5f);
+        effect->pos.z += Rand_RangeFloat((-1.5f), 1.5f);
         if (effect->driver) {
             Vec translation;
             Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->driver));
@@ -399,14 +361,14 @@ void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
         } else {
             Vec3_Copy(&effect->offset, &effect->pos);
         }
-        effect->param[0] = Rand_RangeFloat(lbl_806D54A8, lbl_806D54AC);
-        effect->param[1] = lbl_806D54E8;
+        effect->param[0] = Rand_RangeFloat(0.7f, 1.3f);
+        effect->param[1] = 0.0f;
         ++effect->state;
     case 1:
     {
         float wave, pulse;
-        effect->offset.y -= lbl_806D5524;
-        effect->param[1] = BuildOrientationFromYaw(lbl_806D5528 + effect->param[1]);
+        effect->offset.y -= 0.1f;
+        effect->param[1] = BuildOrientationFromYaw(0.5235987f + effect->param[1]);
         wave = (float)sin(effect->param[1]);
         pulse = ((1.0f + wave) / 2.0f) / 2.0f + 0.5f;
         effect->scale = effect->param[0] * pulse;
@@ -417,8 +379,8 @@ void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
         } else {
             Vec3_Copy(&effect->pos, &effect->offset);
         }
-        effect->param[0] -= lbl_806D5510;
-        if (effect->param[0] < lbl_806D54E8) {
+        effect->param[0] -= 0.02f;
+        if (effect->param[0] < 0.0f) {
             DrawEffect_Free(effect);
             return;
         }
@@ -443,19 +405,19 @@ void Effect_ExplosionPiece_Update(DrawEffect *effect) {
         }
         Vec3_Copy(&effect->slot.color, &effect->offset);
         if (effect->flags[0] == 0) effect->param[0] = 1.0f;
-        else effect->param[0] = lbl_806D54E8;
+        else effect->param[0] = 0.0f;
         switch (effect->flags[1]) {
-        case 1: effect->param[1] = lbl_806D54C0 * Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC); break;
-        case 2: effect->param[1] = Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC); break;
-        case 3: effect->param[1] = lbl_806D54E0 * Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC); break;
-        case 4: effect->param[1] = lbl_806D5500 * Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC); break;
+        case 1: effect->param[1] = 0.5f * Rand_RangeFloat(0.8f, 1.2f); break;
+        case 2: effect->param[1] = Rand_RangeFloat(0.8f, 1.2f); break;
+        case 3: effect->param[1] = 1.5f * Rand_RangeFloat(0.8f, 1.2f); break;
+        case 4: effect->param[1] = 2.5f * Rand_RangeFloat(0.8f, 1.2f); break;
         }
-        if (effect->flags[0] == 0) effect->param[2] = lbl_806D54E8;
+        if (effect->flags[0] == 0) effect->param[2] = 0.0f;
         else effect->param[2] = 1.0f;
-        effect->rot.z = lbl_806D54C4 * Rand_RangeFloat(lbl_806D54C8, lbl_806D54CC);
-        effect->param[3] = lbl_806D54C4 * Rand_RangeFloat(lbl_806D5504, lbl_806D5508);
+        effect->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
+        effect->param[3] = 0.017453289f * Rand_RangeFloat((-2.0f), 2.0f);
         if (effect->driver) Mtx44_GetTranslation_RowMajor(&effect->offset, KartDriver_GetKartRootMtx(effect->driver));
-        GetSpawnPosition(&effect->origin, lbl_806D54E8, lbl_806D54E8, lbl_806D54E8);
+        GetSpawnPosition(&effect->origin, 0.0f, 0.0f, 0.0f);
         effect->timers[0] = 15;
         effect->param[4] = 1.0f;
         ++effect->state;
@@ -463,32 +425,32 @@ void Effect_ExplosionPiece_Update(DrawEffect *effect) {
     case 1:
         {
             float limit;
-            effect->param[0] += lbl_806D54B4;
+            effect->param[0] += 0.3f;
             limit = 1.0f;
             if (limit <= effect->param[0]) effect->param[0] = limit;
         }
         {
             float limit;
-            effect->param[2] += lbl_806D54B4;
+            effect->param[2] += 0.3f;
             limit = 1.0f;
             if (limit <= effect->param[2]) effect->param[2] = limit;
         }
         if (1.0f <= effect->param[0] && 1.0f <= effect->param[2]) ++effect->state;
         break;
     case 2:
-        effect->param[0] += lbl_806D550C;
-        effect->param[2] -= lbl_806D5510;
-        if (effect->param[2] < lbl_806D54E8) { DrawEffect_Free(effect); return; }
+        effect->param[0] += 0.005f;
+        effect->param[2] -= 0.02f;
+        if (effect->param[2] < 0.0f) { DrawEffect_Free(effect); return; }
         break;
     }
     if (effect->timers[0] == 0) {
         float zero;
-        effect->param[4] -= lbl_806D5514;
+        effect->param[4] -= 0.033333335f;
         zero = 0.0f;
         if (effect->param[4] < zero) effect->param[4] = zero;
     }
-    Vec3_Scale(lbl_806D5518, &effect->vel, &effect->vel);
-    effect->vel.y += lbl_806D54F4;
+    Vec3_Scale(0.95f, &effect->vel, &effect->vel);
+    effect->vel.y += 0.01f;
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->vel);
     if (effect->driver) {
         Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->driver));
@@ -500,14 +462,14 @@ void Effect_ExplosionPiece_Update(DrawEffect *effect) {
     }
     effect->rot.z = BuildOrientationFromYaw(effect->rot.z + effect->param[3]);
     switch (effect->flags[2]) {
-    case 0: effect->scale = lbl_806D54B0 * (effect->param[0] * effect->param[1]); break;
-    case 1: effect->scale = lbl_806D5508 * (effect->param[0] * effect->param[1]); break;
-    case 2: effect->scale = lbl_806D5508 * (effect->param[0] * effect->param[1]); break;
+    case 0: effect->scale = 3.0f * (effect->param[0] * effect->param[1]); break;
+    case 1: effect->scale = 2.0f * (effect->param[0] * effect->param[1]); break;
+    case 2: effect->scale = 2.0f * (effect->param[0] * effect->param[1]); break;
     }
     switch (effect->flags[3]) {
-    case 0: effect->slot.alpha = lbl_806D54C0 * effect->param[2]; break;
+    case 0: effect->slot.alpha = 0.5f * effect->param[2]; break;
     case 1: effect->slot.alpha = effect->param[2]; break;
-    case 2: effect->slot.alpha = lbl_806D551C * effect->param[2]; break;
+    case 2: effect->slot.alpha = 0.2f * effect->param[2]; break;
     }
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
@@ -532,46 +494,46 @@ void Effect_HitFlash_Update(DrawEffect *effect) {
         case 3: VfxSlot_BindResourceEx(&effect->slot, 0x57, 0); break;
         case 4: VfxSlot_BindResourceEx(&effect->slot, 0x58, 0); break;
         }
-        effect->param[0] = Rand_RangeFloat(lbl_806D54A8, lbl_806D54AC);
+        effect->param[0] = Rand_RangeFloat(0.7f, 1.3f);
         switch (effect->variant) {
         case 0: break;
-        case 1: effect->param[0] *= lbl_806D54B0; break;
+        case 1: effect->param[0] *= 3.0f; break;
         case 2: break;
-        case 3: effect->param[0] *= lbl_806D54B4; break;
-        case 4: effect->param[0] *= lbl_806D54B4; break;
+        case 3: effect->param[0] *= 0.3f; break;
+        case 4: effect->param[0] *= 0.3f; break;
         }
-        if (effect->flags[0]) effect->param[0] *= lbl_806D54B0;
-        effect->param[1] = lbl_806D54B8;
-        effect->param[2] = Rand_RangeFloat(lbl_806D54BC, lbl_806D54C0);
-        effect->rot.z = lbl_806D54C4 * Rand_RangeFloat(lbl_806D54C8, lbl_806D54CC);
-        effect->param[3] = lbl_806D54C4 * Rand_RangeFloat(lbl_806D54D0, lbl_806D54D4);
+        if (effect->flags[0]) effect->param[0] *= 3.0f;
+        effect->param[1] = 1.0f;
+        effect->param[2] = Rand_RangeFloat((-0.5f), 0.5f);
+        effect->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
+        effect->param[3] = 0.017453289f * Rand_RangeFloat((-10.0f), 10.0f);
         effect->timers[0] = 30;
         if (effect->driver) Mtx44_GetTranslation_RowMajor(&effect->offset, KartDriver_GetKartRootMtx(effect->driver));
         if (HIT_ITEM(effect)) {
             Vec3_Subtract_DestFirst(&effect->offset, &effect->pos, &HIT_ITEM(effect)->position);
-            Rand_RangeFloat(lbl_806D54D8, lbl_806D54DC);
-            Rand_RangeFloat(lbl_806D54D8, lbl_806D54DC);
-            Rand_RangeFloat(lbl_806D54D8, lbl_806D54DC);
-            effect->param[4] = Rand_RangeFloat(lbl_806D54C0, lbl_806D54E0);
+            Rand_RangeFloat((-5.0f), 5.0f);
+            Rand_RangeFloat((-5.0f), 5.0f);
+            Rand_RangeFloat((-5.0f), 5.0f);
+            effect->param[4] = Rand_RangeFloat(0.5f, 1.5f);
         }
         ++effect->state;
         break;
     case 1: break;
     }
     if (effect->timers[0] == 0) {
-        effect->param[1] -= lbl_806D54E4;
-        if (effect->param[1] < lbl_806D54E8) {
+        effect->param[1] -= 0.05f;
+        if (effect->param[1] < 0.0f) {
             DrawEffect_Free(effect);
             return;
         }
     }
-    effect->vel.y += lbl_806D54EC;
-    effect->vel.x *= lbl_806D54F0;
-    effect->vel.z *= lbl_806D54F0;
+    effect->vel.y += (-0.05f);
+    effect->vel.x *= 0.99f;
+    effect->vel.z *= 0.99f;
     effect->rot.z = BuildOrientationFromYaw(effect->rot.z + effect->param[3]);
-    if (FAbs_FloatAsDouble(effect->param[2]) < lbl_806D54F4) effect->param[2] = lbl_806D54E8;
-    else if (effect->param[2] < lbl_806D54E8) effect->param[2] += lbl_806D54F4;
-    else effect->param[2] -= lbl_806D54F4;
+    if (FAbs_FloatAsDouble(effect->param[2]) < 0.01f) effect->param[2] = 0.0f;
+    else if (effect->param[2] < 0.0f) effect->param[2] += 0.01f;
+    else effect->param[2] -= 0.01f;
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->vel);
     if (effect->driver) {
         Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->driver));
@@ -589,7 +551,7 @@ void Effect_HitFlash_Update(DrawEffect *effect) {
     {
         float one, anisotropy, scale;
         anisotropy = effect->param[2];
-        one = lbl_806D54B8;
+        one = 1.0f;
         scale = effect->scale;
         VfxSlot_SetScaleVec3(&effect->slot, scale * (one + anisotropy), scale * (one - anisotropy), scale);
     }

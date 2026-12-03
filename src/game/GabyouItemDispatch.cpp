@@ -41,7 +41,8 @@ struct GabyouDispatchView {
     GabyouDispatchContext context;
 };
 extern "C" {
-extern unsigned char lbl_805DF3D0[0x98];
+#include "game/types/CameraView.h"
+extern CameraView lbl_805DF3D0;
 extern float lbl_806D5D20, lbl_806D5D24, lbl_806D5D28, lbl_806D5D2C;
 extern float lbl_806D5D30, lbl_806D5D50, lbl_806D5D88, lbl_806D5D8C;
 void ItemObject_NullTick(GabyouDispatchView *);
@@ -290,7 +291,7 @@ void GabyouItem_Dispatch_2Eto31(GabyouDispatchView *item)
     case 0x31:
         if (context->effect) {
             JointByName_GetWorldPosition(&cameraEffectPosition, item->sprite, strings + 0x528);
-            Vec3_Subtract_DestFirst(&cameraOffset, &cameraEffectPosition, (Vec3 *)(lbl_805DF3D0 + 0x80));
+            Vec3_Subtract_DestFirst(&cameraOffset, &cameraEffectPosition, (Vec3 *)(&lbl_805DF3D0.eye));
             float magnitude = Vec3_Magnitude_Wrapper(&cameraOffset);
             magnitude = lbl_806D5D24 / magnitude;
             magnitude = lbl_806D5D50 * magnitude;

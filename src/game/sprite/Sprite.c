@@ -19,19 +19,9 @@ typedef struct SpriteView {
 #include "game/types/ResCtrl.h"
 
 /* The sprite being built by the SprSlot_ calls. */
-typedef struct SprSlotState {
-    int id;
-    int x4;
-    float x, y;
-    float scaleX, scaleY;
-    int x18;
-    float red, green, blue, alpha;
-    short redOffset, greenOffset, blueOffset, alphaOffset;
-    int x34;
-    ResCtrl rc;
-} SprSlotState;
+#include "game/types/SprMgr.h"
 
-extern SprSlotState g_sprSlotState;
+extern SprMgr g_sprSlotState;
 
 const char *SpriteAnim_GetName(SpriteAnim *s);
 int SpriteAnim_IsPlaying(SpriteAnim *s);

@@ -19,8 +19,8 @@ void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 float LUT_Sin12Bit(float);
-extern float lbl_80495994[];
-extern float lbl_80495A94[];
+extern float g_randTable64[];
+extern float g_randTable48[];
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
 extern const float lbl_806D95F0;
@@ -85,19 +85,19 @@ static inline ViewParticle *FindFree(clWCSnow *o) {
 }
 static inline float RandomX(clWCSnow *o, float lo, float hi) {
     if (o->randomX >= 64) o->randomX = 0;
-    return (hi - lo) * lbl_80495994[o->randomX++] + lo;
+    return (hi - lo) * g_randTable64[o->randomX++] + lo;
 }
 static inline float RandomY(clWCSnow *o, float lo, float hi) {
     if (o->randomY >= 48) o->randomY = 0;
-    return (hi - lo) * lbl_80495A94[o->randomY++] + lo;
+    return (hi - lo) * g_randTable48[o->randomY++] + lo;
 }
 static inline float RandomDelay(clWCSnow *o, float lo, float hi) {
     if (o->randomDelay >= 64) o->randomDelay = 0;
-    return (hi - lo) * lbl_80495994[o->randomDelay++] + lo;
+    return (hi - lo) * g_randTable64[o->randomDelay++] + lo;
 }
 static inline float RandomParam(clWCSnow *o, float lo, float hi) {
     if (o->randomParam >= 48) o->randomParam = 0;
-    return (hi - lo) * lbl_80495A94[o->randomParam++] + lo;
+    return (hi - lo) * g_randTable48[o->randomParam++] + lo;
 }
 
 static inline void UpdateParticles(clWCSnow *o, float motion) {

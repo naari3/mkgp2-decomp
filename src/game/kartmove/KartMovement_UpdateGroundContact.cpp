@@ -1,7 +1,7 @@
 #include "game/kartmove/ground_private.h"
 #include "game/kartmove/speed_private.h"
 
-extern SuspensionParam lbl_804963F8[2];
+extern SuspParam g_suspParams[2];
 extern const float lbl_806D9704, lbl_806D973C, lbl_806D9744;
 extern const float lbl_806D9748, lbl_806D974C, lbl_806D9728;
 extern const char lbl_8037DDC8[], lbl_8037DDD4[];
@@ -68,8 +68,8 @@ extern "C" void KartMovement_UpdateGroundContact(MovementInit *k) {
             if (!inverted) {
                 compression = corner->y - h;
                 if (compression >= 0.0f) {
-                    if (compression > lbl_804963F8[i >> 1].limit) {
-                        compression = lbl_804963F8[i >> 1].limit;
+                    if (compression > g_suspParams[i >> 1].limit) {
+                        compression = g_suspParams[i >> 1].limit;
                         k->flags[i] = 0;
                         h = corner->y;
                     } else {
@@ -82,7 +82,7 @@ extern "C" void KartMovement_UpdateGroundContact(MovementInit *k) {
                     }
                 } else { compression = 0.0f; contact = 1; }
             } else {
-                compression = lbl_804963F8[i >> 1].limit;
+                compression = g_suspParams[i >> 1].limit;
                 float clearance = lbl_806D9748 * LUT_Cosine(lbl_806D974C * up.y);
                 float d = corner->y - h;
                 if (d < clearance) {

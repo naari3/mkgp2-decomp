@@ -41,17 +41,14 @@ typedef struct Carrots {
     int se;                /* 0x48 */
 } Carrots;
 
-typedef struct Camera {
-    unsigned char pad0[0x80];
-    Vec pos;
-} Camera;
+#include "game/types/CameraView.h"
 
 extern int g_gameMode;
 extern unsigned char g_namCamFlag;
 extern PlayerData g_playerData;
 extern Int4 Kart_rodata_803292E0;
 extern Vec KartPair3ArmUpdate_rodata_803293D0;
-extern Camera lbl_805DF3D0;
+extern CameraView lbl_805DF3D0;
 
 extern void CarrotItemEffect_AddDraw(void *self);
 extern void SpriteSlot_InitNonLoop(void *slot, int res);
@@ -141,10 +138,10 @@ void KartPair3ArmUpdate(ItemObject *self)
     if (c->se < 0) {
         c->se = SoundMgr_CountActiveSEInstances(0xCD);
         if (c->se >= 0) {
-            SoundMgr_PlaySE_Positional(0xCD, lbl_805DF3D0.pos, c->se);
+            SoundMgr_PlaySE_Positional(0xCD, lbl_805DF3D0.eye, c->se);
         }
     } else {
-        SoundMgr_PlaySE_WithChannel(0xCD, lbl_805DF3D0.pos, c->se);
+        SoundMgr_PlaySE_WithChannel(0xCD, lbl_805DF3D0.eye, c->se);
     }
 
     for (i = 0; i < 3; i++) {

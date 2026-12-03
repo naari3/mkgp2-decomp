@@ -8,7 +8,7 @@
 #include "game/StrPcb.h"
 
 extern const float lbl_806D241C;
-extern const float StrPcb_rodata_802E9848[3];
+extern const float g_strPcbIntensityScales[3];
 extern int StrPcb_BeginEffect_rodata_802E9838[];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
@@ -138,7 +138,7 @@ void StrPcb_SetIntensityMode(StrPcbCmd *pcb, int mode)
 {
     int m = Clamp_Int(mode, 0, 2);
     pcb->intensityMode = m;
-    pcb->intensityScale = StrPcb_rodata_802E9848[m];
+    pcb->intensityScale = g_strPcbIntensityScales[m];
 }
 
 void StrPcb_BeginEffect(StrPcbCmd *pcb, int effect)

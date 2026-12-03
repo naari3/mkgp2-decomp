@@ -13,7 +13,7 @@ typedef struct TerrainTri {
     TerrainVertex verts[3];
     float edgeNormal[3][3];
     unsigned int wallEdges;
-    unsigned char pad_5C[4];
+    unsigned int attr;  /* surface attribute; bit 31 = special face */
     float plane[4];
 } TerrainTri;
 

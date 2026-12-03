@@ -9,7 +9,6 @@ extern unsigned char lbl_806D7288[5];
 #include "game/types/Vec3.h"
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
-#include "game/types/LNode.h"
 #include "game/types/Trail.h"
 #include "game/types/Shot.h"
 #include "game/types/ShotSet.h"
@@ -258,7 +257,7 @@ void Vec3_Normalize(Vec3 *src, Vec3 *dst);
 extern const float lbl_806D729C;
 extern void *__vt__15clCGameCoinBase[];
 extern void *__vt__13clCGameMRCoin[];
-struct LNode *LinkedNode_GetField10_OrFallback(void *o, int idx);
+struct HSD_JObj *LinkedNode_GetField10_OrFallback(void *o, struct HSD_JObj *target);
 void Object_RenderJObjTree(void *o, int mask);
 void Object_SetColorAlphaOnly(void *o, float a, int idx);
 void Object_SetJObjPositionVec(void *o, struct Vec3 *v);
@@ -272,8 +271,8 @@ float LUT_CosineDeg(float x);
 extern const float lbl_806D72EC;
 extern const float lbl_806D72F0;
 extern const float lbl_806D72F4;
-extern float lbl_80495994[];
-extern float lbl_80495A94[];
+extern float g_randTable64[];
+extern float g_randTable48[];
 
 
 
@@ -423,26 +422,7 @@ extern "C" const Vec3 SuikaBall_Render_rodata_803579F4[4][2] = {
 
 #include "game/singleton.h"
 
-union GXFifoPipe {
-    unsigned char u8;
-    unsigned short u16;
-    unsigned int u32;
-    float f32;
-};
-#include "game/types/at_address.h"
-volatile GXFifoPipe GXWGFifo AT_ADDRESS(0xCC008000);
-
-static inline void GXPosition3f32(float x, float y, float z)
-{
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y;
-    GXWGFifo.f32 = z;
-}
-
-static inline void GXColor1u32(unsigned int c)
-{
-    GXWGFifo.u32 = c;
-}
+#include <dolphin/gx/GXVert.h>
 
 static inline int HSD_JObjMtxIsDirty(HSD_JObj *jobj)
 {
@@ -852,7 +832,7 @@ void clCGameMRCoin::Update()
             }
             if ((s->timer & 3) == 0) {
                 for (j = 0; j < trailCount; j++) {
-                    if (Trail_Spawn(&tr[j], lbl_80495994[xC], lbl_80495A94[x10]) == true) {
+                    if (Trail_Spawn(&tr[j], g_randTable64[xC], g_randTable48[x10]) == true) {
                         tr[j].pos.x += s->pos.x;
                         tr[j].pos.y += s->pos.y;
                         tr[j].pos.z += s->pos.z;
@@ -883,8 +863,8 @@ void clCGameMRCoin::Draw()
             Object_SetJObjRotationY(model, lbl_806D7298 * ((ShotSet *)this)->shots[i].rot);
             Object_SetColorAlphaOnly(model, ((ShotSet *)this)->shots[i].alpha, 0);
             Object_RenderJObjEx(model, LinkedNode_GetField10_OrFallback(model, 0), 7);
-            LNode *n = LinkedNode_GetField10_OrFallback(model, 0);
-            Object_RenderJObjEx(model, n == 0 ? 0 : n->f8, 7);
+            HSD_JObj *n = LinkedNode_GetField10_OrFallback(model, 0);
+            Object_RenderJObjEx(model, n == 0 ? 0 : n->next, 7);
             for (int j = 0; j < trailCount; j++) {
                 float f = ((ShotSet *)this)->shots[i].trail[j].age / lbl_806D729C;
                 float sc = lbl_806D72A0 - f;

@@ -15,8 +15,8 @@ extern unsigned int ConfettiField_rodata_80360520[];
 extern const float lbl_806D7868, lbl_806D786C, lbl_806D7870, lbl_806D7874, lbl_806D7878;
 extern const float lbl_806D787C, lbl_806D7880, lbl_806D7884, lbl_806D7888;
 extern const float lbl_806D788C, lbl_806D7890, lbl_806D7894, lbl_806D7898;
-extern float lbl_80495994[];
-extern float lbl_80495A94[];
+extern float g_randTable64[];
+extern float g_randTable48[];
 extern void *OrthoCam_GetView(void);
 extern void *PreviewLight_Get(void);
 extern unsigned char CamView_Begin(void *rt);
@@ -66,34 +66,7 @@ union ConfettiColor {
     GXColorRGBA c;
 };
 
-union GXFifoPipe {
-    unsigned char u8;
-    unsigned short u16;
-    unsigned int u32;
-    unsigned long long u64;
-    signed char s8;
-    short s16;
-    int s32;
-    long long s64;
-    float f32;
-    double f64;
-};
-#include "game/types/at_address.h"
-volatile GXFifoPipe GXWGFifo AT_ADDRESS(0xCC008000);
-#define GXFIFO GXWGFifo
-
-static inline void GXPosition3f32(float x, float y, float z) {
-    GXFIFO.f32 = x;
-    GXFIFO.f32 = y;
-    GXFIFO.f32 = z;
-}
-
-static inline void GXColor4u8(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
-    GXFIFO.u8 = r;
-    GXFIFO.u8 = g;
-    GXFIFO.u8 = b;
-    GXFIFO.u8 = a;
-}
+#include <dolphin/gx/GXVert.h>
 
 void ConfettiField::Draw() {
     Mtx view;

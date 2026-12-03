@@ -32,13 +32,13 @@ struct ConfettiField {
         if (++rand48Idx >= 48) {
             rand48Idx = 0;
         }
-        return lbl_80495A94[rand48Idx];
+        return g_randTable48[rand48Idx];
     }
     float Rand64() {
         if (++rand64Idx >= 64) {
             rand64Idx = 0;
         }
-        return lbl_80495994[rand64Idx];
+        return g_randTable64[rand64Idx];
     }
 #endif
 };

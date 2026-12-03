@@ -37,32 +37,7 @@ void GXSetZCompLoc(unsigned char before);
 void GXSetZMode(unsigned char compare, int func, unsigned char update);
 }
 
-union GXFifoPipe {
-    unsigned int u32;
-    float f32;
-};
-#include "game/types/at_address.h"
-volatile GXFifoPipe GXWGFifo AT_ADDRESS(0xCC008000);
-
-static inline void GXPosition2f32(float x, float y) {
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y;
-}
-
-static inline void GXPosition3f32(float x, float y, float z) {
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y;
-    GXWGFifo.f32 = z;
-}
-
-static inline void GXColor1u32(unsigned int c) {
-    GXWGFifo.u32 = c;
-}
-
-static inline void GXTexCoord2f32(float s, float t) {
-    GXWGFifo.f32 = s;
-    GXWGFifo.f32 = t;
-}
+#include <dolphin/gx/GXVert.h>
 
 extern "C" {
 extern const float lbl_806D6D98;

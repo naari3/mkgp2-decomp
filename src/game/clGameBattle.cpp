@@ -113,7 +113,7 @@ extern unsigned char VS_MODE[];
 extern const float lbl_806D47A4, lbl_806D47A8, lbl_806D47AC, lbl_806D47C0, lbl_806D47D0;
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_ccClass;
 extern int g_itemChoiceMode, g_vsMyPcb, g_vsMasterPcb, lbl_806D129C;
-extern unsigned char VSMode_FrameUpdate_bss_806D12F0[4];
+extern unsigned char g_vsRandSeed[4];
 extern int VSMode_FrameUpdate_bss_806D12EC, VSMode_FrameUpdate_bss_806D12FC, lbl_806D1050, g_kartStartSlot;
 extern int g_sceneTransitionTimer, g_finalRacePosition, g_currentLap, g_raceResultCode;
 extern int VSMode_Init_bss_806D1304, VSMode_Init_bss_806D1308, VSMode_FrameUpdate_bss_806D1300, g_totalLaps;
@@ -202,7 +202,7 @@ void VSMode_Init(void* self_)
 {
     clGameBattle* self = (clGameBattle*)self_;
     ProcessSystemTick("start battle load!");
-    HSD_RandSeedPtr = (unsigned int *)VSMode_FrameUpdate_bss_806D12F0;
+    HSD_RandSeedPtr = (unsigned int *)g_vsRandSeed;
     *HSD_RandSeedPtr = SyncSlot_GetRecv()[0x1B];
     lbl_806D129C = 0;
     SetResourceLoadingFlag(0);
@@ -564,7 +564,7 @@ clGameBattle::~clGameBattle() {
 /* ==== VSMode_FrameUpdate ==== */
 
 /* sdata symbols referenced from asm */
-extern unsigned char VSMode_FrameUpdate_bss_806D12F0[4];
+extern unsigned char g_vsRandSeed[4];
 extern unsigned char VSMode_FrameUpdate_bss_806D131C[4];
 /*
  * clGameBattle::Update (0x8009E0D4, vtable slot 3). VS mode per-frame
@@ -769,8 +769,8 @@ static inline float VsQuantizeInput(float v)
 /* both sides seed their random streams from the byte the host sent */
 static inline void VsSeedRandom(void)
 {
-    memset(VSMode_FrameUpdate_bss_806D12F0, 0, 4);
-    HSD_RandSeedPtr = (unsigned int *)VSMode_FrameUpdate_bss_806D12F0;
+    memset(g_vsRandSeed, 0, 4);
+    HSD_RandSeedPtr = (unsigned int *)g_vsRandSeed;
     *HSD_RandSeedPtr = SyncSlot_GetRecv()[0x1b];
     Rand_SetSeedDebug(SyncSlot_GetRecv()[0x1b]);
     lbl_806D134C = SyncSlot_GetRecv()[0x1b];

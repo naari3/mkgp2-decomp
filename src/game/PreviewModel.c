@@ -138,7 +138,7 @@ struct PreviewLists {
     }
 };
 
-extern "C" PreviewLists *PreviewModel_bss_806D1560;
+extern "C" PreviewLists *g_previewLists;
 
 extern "C" int PreviewModel_InitLists(void);
 
@@ -162,45 +162,45 @@ static inline void RenderAll(PreviewLists *p) {
     }
 }
 int PreviewModel_InitLists(void) {
-    if (!PreviewModel_bss_806D1560) {
-        PreviewModel_bss_806D1560 = new PreviewLists;
+    if (!g_previewLists) {
+        g_previewLists = new PreviewLists;
     }
-    if (!PreviewModel_bss_806D1560) {
+    if (!g_previewLists) {
         return 0;
     }
     return 1;
 }
 
 extern "C" void PreviewModel_FreeLists(void) {
-    if (PreviewModel_bss_806D1560) {
-        delete PreviewModel_bss_806D1560;
-        PreviewModel_bss_806D1560 = 0;
+    if (g_previewLists) {
+        delete g_previewLists;
+        g_previewLists = 0;
     }
 }
 
 extern "C" void PreviewModel_ClearLists(void) {
-    PreviewLists *p = PreviewModel_bss_806D1560;
+    PreviewLists *p = g_previewLists;
     if (p) {
         p->clearAll();
     }
 }
 
 extern "C" void PreviewModel_Queue(clCSModel *m, int layer) {
-    if (PreviewModel_bss_806D1560) {
+    if (g_previewLists) {
         clCSModel *v = m;
         if (v && layer >= 0 && layer < 8) {
-            PreviewModel_bss_806D1560->lists[layer].push_back(v);
+            g_previewLists->lists[layer].push_back(v);
         }
     }
 }
 
 extern "C" void PreviewModel_RenderAll(void) {
-    if (PreviewModel_bss_806D1560) RenderAll(PreviewModel_bss_806D1560);
+    if (g_previewLists) RenderAll(g_previewLists);
 }
 
 extern "C" void PreviewModel_RenderLayer(int layer) {
-    if (PreviewModel_bss_806D1560 && layer >= 0 && layer < 8) {
-        PreviewList &l = PreviewModel_bss_806D1560->lists[layer];
+    if (g_previewLists && layer >= 0 && layer < 8) {
+        PreviewList &l = g_previewLists->lists[layer];
         if (!l.empty()) {
             ListNodeBase *e = &l.end_;
             CIter b = ListBase::iterator(e->next);

@@ -45,8 +45,8 @@ extern float lbl_806D74B0;
 extern float lbl_806D74B4;
 extern float lbl_806D74B8;
 extern float lbl_806D74BC;
-extern unsigned int OrthoCam_bss_806D1550;
-extern CamView *OrthoCam_bss_806D1554;
+extern unsigned int g_orthoCamRefCount;
+extern CamView *g_orthoCamView;
 
 extern float HSD_CObjGetNear(void *cobj);
 extern double atan(double);
@@ -114,7 +114,7 @@ int CamView_Begin(CamView *v) {
 }
 
 CamView *OrthoCam_GetView(void) {
-    return OrthoCam_bss_806D1554;
+    return g_orthoCamView;
 }
 
 static inline int HSDObj_RefDec(HsdRefObj *o) {
@@ -151,10 +151,10 @@ static inline void CamHolder_Free(CamHolder *h) {
 }
 
 void OrthoCam_Release(void) {
-    if (OrthoCam_bss_806D1550 != 0) {
-        if (--OrthoCam_bss_806D1550 == 0) {
-            CamHolder_Free((CamHolder *)OrthoCam_bss_806D1554);
-            OrthoCam_bss_806D1554 = 0;
+    if (g_orthoCamRefCount != 0) {
+        if (--g_orthoCamRefCount == 0) {
+            CamHolder_Free((CamHolder *)g_orthoCamView);
+            g_orthoCamView = 0;
         }
     }
 }
@@ -193,14 +193,14 @@ struct OrthoCamObj {
 };
 
 extern "C" int OrthoCam_Acquire(void) {
-    if (OrthoCam_bss_806D1550 == 0) {
+    if (g_orthoCamRefCount == 0) {
         OrthoCamObj *v = new OrthoCamObj;
-        OrthoCam_bss_806D1554 = (CamView *)v;
+        g_orthoCamView = (CamView *)v;
         if (v == 0) {
             return 0;
         }
     }
-    OrthoCam_bss_806D1550++;
+    g_orthoCamRefCount++;
     return 1;
 }
 

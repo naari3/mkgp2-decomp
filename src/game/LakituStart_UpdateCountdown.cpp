@@ -18,7 +18,7 @@ void Object_DriveAnimMatrix(clNormal3D *);
 extern float lbl_806CEDBC, LakituStart_UpdateCountdown_data_806CEDB8, LakituStart_UpdateCountdown_data_806CEDCC;
 extern const float lbl_806D2524, lbl_806D2528, lbl_806D252C, lbl_806D2530, lbl_806D2534;
 extern char lbl_806D2514[7], lbl_806D251C[5], lbl_802E9F54[];
-extern const char *LakituStart_UpdateCountdown_data_803F5910[6];
+extern const char *g_lakituCountdownJointNames[6];
 extern unsigned char g_lakituStartAnimDone;
 }
 static inline unsigned char NeedsEval(HSD_JObj *j) {
@@ -50,7 +50,7 @@ static inline void SetYaw(HSD_JObj *j, float v) {
 }
 static inline void HideCountdown(LakituStart *self) {
     for (unsigned i = 0; i < 6; ++i)
-        JObj_Hide(self->model, ResolveJointByName(self->model, LakituStart_UpdateCountdown_data_803F5910[i]), 0x10);
+        JObj_Hide(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[i]), 0x10);
 }
 struct SyncFlags { BITFIELDS2(unsigned char countdown:5, unsigned char flags:3) };
 extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
@@ -106,7 +106,7 @@ extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
             self->phase = 2;
             HideCountdown(self);
             g_countdownPhase = 3;
-            JObj_Show(self->model, ResolveJointByName(self->model, LakituStart_UpdateCountdown_data_803F5910[0]), 0x10);
+            JObj_Show(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[0]), 0x10);
             SoundMgr_PlaySE(69);
         }
     }
@@ -115,8 +115,8 @@ extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
             self->phase = 3;
             HideCountdown(self);
             g_countdownPhase = 2;
-            JObj_Show(self->model, ResolveJointByName(self->model, LakituStart_UpdateCountdown_data_803F5910[0]), 0x10);
-            JObj_Show(self->model, ResolveJointByName(self->model, LakituStart_UpdateCountdown_data_803F5910[1]), 0x10);
+            JObj_Show(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[0]), 0x10);
+            JObj_Show(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[1]), 0x10);
             SoundMgr_PlaySE(69);
         }
     }
@@ -125,9 +125,9 @@ extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
             self->phase = 4;
             HideCountdown(self);
             g_countdownPhase = 1;
-            JObj_Show(self->model, ResolveJointByName(self->model, LakituStart_UpdateCountdown_data_803F5910[0]), 0x10);
-            JObj_Show(self->model, ResolveJointByName(self->model, LakituStart_UpdateCountdown_data_803F5910[1]), 0x10);
-            JObj_Show(self->model, ResolveJointByName(self->model, LakituStart_UpdateCountdown_data_803F5910[2]), 0x10);
+            JObj_Show(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[0]), 0x10);
+            JObj_Show(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[1]), 0x10);
+            JObj_Show(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[2]), 0x10);
             SoundMgr_PlaySE(69);
         }
     }
@@ -136,9 +136,9 @@ extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
             self->phase = 6;
             HideCountdown(self);
             g_countdownPhase = 0;
-            JObj_Show(self->model, ResolveJointByName(self->model, LakituStart_UpdateCountdown_data_803F5910[3]), 0x10);
-            JObj_Show(self->model, ResolveJointByName(self->model, LakituStart_UpdateCountdown_data_803F5910[4]), 0x10);
-            JObj_Show(self->model, ResolveJointByName(self->model, LakituStart_UpdateCountdown_data_803F5910[5]), 0x10);
+            JObj_Show(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[3]), 0x10);
+            JObj_Show(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[4]), 0x10);
+            JObj_Show(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[5]), 0x10);
             SoundMgr_PlaySE(70);
         }
     }

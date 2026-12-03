@@ -209,7 +209,7 @@ void NokoNoko_Update(NokoNoko *self) {
 
 extern int g_nokonokoRandIndex;
 extern const float lbl_806D9350;
-extern float lbl_80495994[];
+extern float g_randTable64[];
 extern Vec NokoNoko_InitEntity_rodata_80377450[];
 extern float PSVECSquareMag(const Vec *v);
 extern double atan2(double y, double x);
@@ -237,7 +237,7 @@ NokoNoko *NokoNoko_InitEntity(NokoNoko *self, Vec *pos) {
         g_nokonokoRandIndex = 0;
     }
     {
-        float r = lbl_80495994[g_nokonokoRandIndex++];
+        float r = g_randTable64[g_nokonokoRandIndex++];
         self->kindTable = lbl_806D9350 * r;
     }
     self->kindIndex = 0;

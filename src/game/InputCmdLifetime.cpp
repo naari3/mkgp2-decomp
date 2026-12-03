@@ -23,7 +23,7 @@ InputCmdLifetime::~InputCmdLifetime()
 InputCmdLifetime::InputCmdLifetime(int count)
 {
     mode = 0;
-    config = InputCmd_data_806CEE50[0];
+    config = g_inputJumpMode[0];
     capacity = count;
     samples = new InputCmdSampleView[capacity];
     readIndex = 0;

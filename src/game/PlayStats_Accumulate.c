@@ -6,41 +6,16 @@
 #define PLAYSTATS_MAX 99999999u
 #define PLAYSTATS_MAX6 999999u
 
-typedef struct TaCourseStats {
-    unsigned int plays;
-    unsigned int best;
-} TaCourseStats;
+#include "game/types/PlayStats.h"
 
-typedef struct PlayStatsRace {
-    unsigned char pad00[0x14];
-    unsigned int wins; /* 0x14 */
-    unsigned int playFrames; /* 0x18 */
-    unsigned char pad1C[0x2C - 0x1C];
-    unsigned int gpByCc[3]; /* 0x2C */
-    unsigned int mode2ByCc[3]; /* 0x38 */
-    unsigned int mode1Cc1; /* 0x44 */
-    unsigned int mode1Cc2; /* 0x48 */
-    unsigned char pad4C[4];
-    unsigned int gpFrames; /* 0x50 */
-    unsigned char pad54[0x6C - 0x54];
-    unsigned int mode2Frames; /* 0x6C */
-    unsigned int vsPeers2; /* 0x70 */
-    unsigned int vsPeers3; /* 0x74 */
-    unsigned int vsPeers4; /* 0x78 */
-    unsigned char pad7C[4];
-    unsigned int vsPlays[8][4]; /* 0x80 */
-    unsigned int mode1Frames; /* 0x100 */
-    TaCourseStats ta[8][4]; /* 0x104 */
-    unsigned int rankByChar[13][2]; /* 0x204 */
-} PlayStatsRace;
 
-extern PlayStatsRace PlayStats_bss_805AC2E0;
+extern PlayStats g_playStats;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern PlayerData g_playerData;
 extern unsigned char g_playStatsEnabled; /* stats enabled */
 extern int g_playStatsFinishRank; /* finish rank */
-extern int PlayStats_bss_806D11EC;
+extern int g_playStatsSinglePlayJoins;
 extern int g_gameMode;
 extern int g_ccClass;
 extern int g_cupId;
@@ -53,15 +28,15 @@ int CountPeersWithRole(int role);
 
 #define PLAYSTATS_INC(field)                       \
     do {                                           \
-        if (++PlayStats_bss_805AC2E0.field > PLAYSTATS_MAX) { \
-            PlayStats_bss_805AC2E0.field = PLAYSTATS_MAX;    \
+        if (++g_playStats.field > PLAYSTATS_MAX) { \
+            g_playStats.field = PLAYSTATS_MAX;    \
         }                                          \
     } while (0)
 
 #define PLAYSTATS_INC6(field)                       \
     do {                                            \
-        if (++PlayStats_bss_805AC2E0.field > PLAYSTATS_MAX6) { \
-            PlayStats_bss_805AC2E0.field = PLAYSTATS_MAX6;    \
+        if (++g_playStats.field > PLAYSTATS_MAX6) { \
+            g_playStats.field = PLAYSTATS_MAX6;    \
         }                                           \
     } while (0)
 
@@ -75,7 +50,7 @@ void PlayStats_AccumulatePlayTime(unsigned char catchUp) {
     }
     n = 1;
     if (catchUp == 1) {
-        n = PlayStats_bss_806D11EC + 1;
+        n = g_playStatsSinglePlayJoins + 1;
     }
     for (i = 0; i < n; i++) {
         if (g_playStatsEnabled != 0) {

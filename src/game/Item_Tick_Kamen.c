@@ -34,7 +34,8 @@ extern void Matrix4_PreMultiplyRotY(float a, Mtx44 *dst, Mtx44 *src);
 extern void Mtx44_Translate(Mtx44 *dst, Mtx44 *src, Vec *v);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, Mtx44 *src);
 
-extern unsigned char lbl_805DF3D0[];
+#include "game/types/CameraView.h"
+extern CameraView lbl_805DF3D0;
 extern int g_gameMode;
 
 static inline void ItemObject_TickTimer(unsigned int *t)
@@ -72,7 +73,7 @@ void Item_Tick_Kamen(ItemObject *self)
     Mtx44 m;
     Vec tp;
     Vec g;
-    unsigned char *cam;
+    Vec *cam;
     float pitch;
     float yaw;
 
@@ -202,7 +203,7 @@ void Item_Tick_Kamen(ItemObject *self)
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
-    cam = lbl_805DF3D0 + 0x80;
+    cam = &lbl_805DF3D0.eye;
     pitch = Vec3_PitchTo(&self->position, cam);
     yaw = Vec3_HorizontalYawTo(&self->position, cam);
     Matrix4_Identity(&m);

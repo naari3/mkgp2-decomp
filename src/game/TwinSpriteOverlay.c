@@ -72,7 +72,8 @@ extern const float lbl_806D509C;
 extern const float lbl_806D50A0;
 extern Vec3 TwinSpriteOverlay_AddDraw_rodata_8032948C;
 extern TwinOffsets TwinSpriteOverlay_Render_rodata_80329498;
-extern float lbl_805DF3D0[];
+#include "game/types/CameraView.h"
+extern CameraView lbl_805DF3D0;
 extern unsigned char TwinSpriteOverlay_Update_data_8041A0E0[];
 extern unsigned char TwinSpriteOverlay_Update_data_8041A14C[];
 
@@ -138,7 +139,7 @@ void TwinSpriteOverlay_Render(void *arg) {
 
 void TwinSpriteOverlay_AddDraw(VfxSlot *self) {
     Vec3 p = TwinSpriteOverlay_AddDraw_rodata_8032948C;
-    p = Mtx44_TransformVec3(lbl_805DF3D0, p);
+    p = Mtx44_TransformVec3(&lbl_805DF3D0.world[0][0], p);
     clDrawMan_AddSorted_NoDepthBias(g_drawManager == 0 ? 0 : g_drawManager,
                                     TwinSpriteOverlay_Render, self, p.x, p.y, p.z,
                                     lbl_806D5034);

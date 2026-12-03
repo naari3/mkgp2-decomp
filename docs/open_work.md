@@ -222,6 +222,25 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
 - Card_VerifyChecksum: the natural single loop without the unroll pragmas
   under GC/1.3.2, 2.0, 2.5, 2.6, 2.7 (105 lines off), 1.3.2r and 3.0a3 (worse);
   not a compiler-version effect.
+- SoundMgr_Play: StopExistingVoice with its own `SoundEvent *` cursor
+  (the stated natural form) is 200 lines off.
+- TireSprite_Draw vertices: `s->vx[i]` indexing with the two texcoords as
+  named locals, as inline sums, through `uv[i * 2]`, or with the mark's own
+  uOffset/vOffset order are 40-69 lines off.
+- AI_CalcLapSpeedBonus common table: the plain array, `&table[0]`,
+  `table + 0`, and a `[1][5]` declaration passed as `table[0]` all keep the
+  member offset as the load displacement (6 lines off).
+- AI_CalcTargetSpeed_PairTracking first branch: `Read_U32[kart]` and
+  `EnemyParam_GetKartSpeedScales()[kart]` (the else branch's own form) is
+  only a register off: the shared `kart * 4` gets r24, the target r26.
+  Dropping the unused scaleOffset, moving the branch locals into the block,
+  or initializing them there does not move it.
+- Blocked on other work, not tried further: clCSSceneAccoladeTA's
+  AccoladeTA_PoolTail needs the real nsMenuUtil node classes and MSL
+  `vector<FadeObj *>` in the unit (the MSL-in-every-unit decision lane 2
+  noted); clNameDisp's and clEzMenu's FlowFader spellings need the counter
+  classes merged (clCounters.h has an invented `_key2` slot on clIntCounter,
+  whose target table is 0xC, dtor only).
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,

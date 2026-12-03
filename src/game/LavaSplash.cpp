@@ -21,7 +21,7 @@ typedef float Mtx[3][4];
 
 extern const char LavaSplash_rodata_8036E728[0x18] = {0};
 extern "C" {
-extern float lbl_80495994[64];
+extern float g_randTable64[64];
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
 double sin(double);
 double cos(double);
@@ -95,14 +95,14 @@ int clLavaSplash::Spawn(float x, float y, float z, float size) {
             bursts[i].pos.y = y;
             bursts[i].pos.z = z;
             for (j = 0; j < 10; j++) {
-                float angle = 6.2831855f * lbl_80495994[randIdx];
+                float angle = 6.2831855f * g_randTable64[randIdx];
                 randIdx++;
                 if (randIdx >= 64) {
                     randIdx = 0;
                 }
                 bursts[i].sparks[j].vel.x = size * (float)sin(angle);
                 bursts[i].sparks[j].vel.z = size * (float)cos(angle);
-                bursts[i].sparks[j].vel.y = size * (1.5f + lbl_80495994[randIdx]);
+                bursts[i].sparks[j].vel.y = size * (1.5f + g_randTable64[randIdx]);
                 bursts[i].sparks[j].pos.x = x;
                 bursts[i].sparks[j].pos.y = y;
                 bursts[i].sparks[j].pos.z = z;

@@ -17,7 +17,8 @@ typedef struct {
 } PulseTable;
 
 extern const char ItemObject_Tick_rodata_8032E060[];
-extern unsigned char lbl_805DF3D0[];
+#include "game/types/CameraView.h"
+extern CameraView lbl_805DF3D0;
 extern void ItemObject_NullTick(ItemObject *self);
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
@@ -281,7 +282,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
             } else {
                 w->child->sprite.alpha = 0.0f;
             }
-            Vec3_Subtract_DestFirst(&d, (Vec *)(lbl_805DF3D0 + 0x80), &w->child->position);
+            Vec3_Subtract_DestFirst(&d, (Vec *)(&lbl_805DF3D0.eye), &w->child->position);
             Vec3_Scale(0.1f * (1.0f / Vec3_Magnitude_Wrapper(&d)), &d, &d);
             Mtx_TransposeToMtx44(tm, w->child->sprite.matrix);
             Mtx44_Translate(tm, tm, d);

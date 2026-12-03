@@ -66,6 +66,6 @@ int CardReward_PickForCategory(int cat) {
         }
         delete[] ids;
     }
-    lbl_806D02E4 = result;
+    g_cardRewardPicked = result;
     return result;
 }

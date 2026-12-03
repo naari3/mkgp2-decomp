@@ -25,7 +25,7 @@ void operator delete(void *);
 typedef float Mtx[3][4];
 #include "game/types/GXChannel.h"
 extern "C" {
-extern const float lbl_80495A94[];
+extern const float g_randTable48[];
 void Vec3_Subtract(Vec3f *, Vec3f *, Vec3f *);
 void PSVECScale(Vec3f *, Vec3f *, float);
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
@@ -161,19 +161,19 @@ void clKPBubble::Update() {
                     it->shadows[i].scale = 0.0f;
                 }
             } else if (it->delay == 0 && spawned < 1 && it->cooldown == 0) {
-                it->shadows[i].scale = 0.5f * lbl_80495A94[it->randIdx] + 1.0f;
+                it->shadows[i].scale = 0.5f * g_randTable48[it->randIdx] + 1.0f;
                 if (++it->randIdx >= 48) {
                     it->randIdx = 0;
                 }
-                it->shadows[i].pos.x = 20.0f * lbl_80495A94[it->randIdx] + it->pos.x - 10.0f;
+                it->shadows[i].pos.x = 20.0f * g_randTable48[it->randIdx] + it->pos.x - 10.0f;
                 if (++it->randIdx >= 48) {
                     it->randIdx = 0;
                 }
-                it->shadows[i].pos.y = 20.0f * lbl_80495A94[it->randIdx] + it->pos.y - 10.0f;
+                it->shadows[i].pos.y = 20.0f * g_randTable48[it->randIdx] + it->pos.y - 10.0f;
                 if (++it->randIdx >= 48) {
                     it->randIdx = 0;
                 }
-                it->shadows[i].pos.z = 20.0f * lbl_80495A94[it->randIdx] + it->pos.z - 10.0f;
+                it->shadows[i].pos.z = 20.0f * g_randTable48[it->randIdx] + it->pos.z - 10.0f;
                 if (++it->randIdx >= 48) {
                     it->randIdx = 0;
                 }

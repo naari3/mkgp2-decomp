@@ -917,8 +917,34 @@ trees take about 10 GB with `--keep`.
   "table order" that blocked the join at 0x800C80C0: with the functions
   last-first and the flag, the 4Phase period table is a plain local
   initialiser and comes out in front of RalySmokeVariant's tables.
-  HitFx and ItemFx are written that way now; the other five still have
-  their tables as file-level `const` objects and want the same treatment.
+  All seven are written that way now (last function first).
+- TU0 starts at KartFx_MasterTick (0x800B510C), not 0x800B53BC: its pool
+  entries 0x806D51DC.. are that function's.
+- Each TU's .sdata2 is [small local initialisers][literal pool], 8-aligned:
+  KartFx 0x806D51A0, SmokeFx 0x806D53E0, HitFx 0x806D54A8, ItemFx
+  0x806D5550, BurstFx 0x806D5640, Callbacks 0x806D56F8, CoinFx 0x806D5770
+  (ends 0x806D5850). Six of them own the whole range now: the constants are
+  literals (`tools/pool_literals.py FILE LO HI`) and the compiler lays the
+  pool out as in the target, which is the proof that the boundaries are right.
+- KartFx owns only 0x806D51A0..0x806D51BC. Its pool starts with eight
+  literals (2, 0, 1, 0.1, 5, 3, 0.2, 0.05) that no single function reads in
+  that order, in front of the ones of the first function: something was
+  compiled before KartFx_MasterTick and is not in the binary (my reading: a
+  function at the end of the source that the linker dead-stripped). Writing
+  one to place them would be an invented function, so 0x806D51BC..0x806D53E0
+  stays in autodata and postprocess_sdata2 names the literals.
+- Literal versus named constant, what changed when the pool came home:
+  `x != 0.0f` loads the literal first where the target loads x first: write
+  `if (x)` (and `if (!x)` for `== 0.0f`); a double local compared with a
+  float zero wants the local declared float; `a * 0.5f` after `a += b`
+  is `a / 2.0f`.
+- Order of the literals inside one expression is NOT left to right:
+  `4.5f * (float)sin(k * (90.0f * p))` creates 4.5 before 90 whichever
+  side the constant is on. The target had 90 first, which takes two
+  statements (`grow = (float)sin(...); scale = 4.5f * grow;`).
+- ga.py compiles on its own: build/GNLJ82/src/.../X.o is stale until ninja
+  runs. And its small diff counts are not always relocation spelling: check
+  with the dol, or filter `@ha/@l` and compare what is left.
 - `tools/split_unit.py UNIT... --at ADDR=NEW.c` cuts units at function
   addresses (shared declarations copied and pruned, splits.txt and
   configure.py updated). Check afterwards: small data that a part owns out

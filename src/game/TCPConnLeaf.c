@@ -3,12 +3,8 @@ extern const char lbl_803123A0[14];
 extern const char* PcbConnStateIdToName_data_803FE400[12];
 extern int g_channelAddrRanges[4][2];
 
-typedef struct MediaBufferRow {
-    unsigned char active;
-    unsigned char pad[3];
-    void* buffer;
-} MediaBufferRow;
-extern MediaBufferRow g_mediaBuffers[6];
+#include "game/types/MediaBuffer.h"
+extern MediaBuffer g_mediaBuffers[6];
 
 const char* PcbConnStateIdToName(int state)
 {
@@ -30,8 +26,8 @@ int TCPConn_FreeTxBuffer(void* buffer)
 {
     int i;
     for (i = 0; i < 6; ++i) {
-        if (g_mediaBuffers[i].buffer == buffer) {
-            g_mediaBuffers[i].active = 0;
+        if (g_mediaBuffers[i].data == buffer) {
+            g_mediaBuffers[i].busy = 0;
             return 1;
         }
     }

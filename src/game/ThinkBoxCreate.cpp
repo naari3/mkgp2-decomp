@@ -63,22 +63,7 @@ C_REGION_END
 
 /* ==== game/ThinkBoxCreate.cpp (0x801ebf48) ==== */
 #include "game/types/size_t.h"
-typedef struct AIPairRecord {
-int kartId;
-void *driver;
-void *field08;
-int waypoint;
-int nearestKart;
-void *nearestDriver;
-float distanceSquared;
-int catchupTimer;
-float catchupDistanceSq;
-int avoidState;
-int avoidTimer;
-int playerDistance;
-int inSpeedRange;
-float speedBonus;
-} AIPairRecord;
+#include "game/types/AIPairRecord.h"
 void *operator new(size_t);
 void operator delete(void *) throw();
 extern "C"{
@@ -267,7 +252,7 @@ AISystemInitOwner(void *, void *, int);
 static inline void ResetRecord(AIPairRecord *p) {
 p->kartId = -1;
 p->driver = 0;
-p->field08 = 0;
+p->steering = 0;
 p->waypoint = 0;
 p->catchupTimer = 0;
 p->catchupDistanceSq = lbl_806DA3F4;
@@ -359,7 +344,7 @@ static inline void ResetRecordSlot(AIPairRecord *p)
     void *empty = 0;
     p->kartId = -1;
     p->driver = empty;
-    p->field08 = 0;
+    p->steering = 0;
     p->waypoint = 0;
     p->catchupTimer = 0;
     p->catchupDistanceSq = lbl_806DA3F4;
@@ -957,7 +942,7 @@ return (flags & mask) != 0;
 static inline float GPCatchup(AIPairRecord *record, int kart) {
 if (record->catchupTimer > 0) {
 GPSpeedParams *params = GetKartTuningGPSpeedParams(GetEnemyParam(), g_cupId, g_roundIndex, kart);
-if ((int)record->field08 < 0) {
+if (record->steering < 0) {
 float distance;
 --record->catchupTimer;
 if (record->catchupTimer <= 0) record->catchupTimer = -(int)(60.0f * (0.25f * params->cooldown));

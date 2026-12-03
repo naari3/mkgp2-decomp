@@ -90,7 +90,7 @@ extern "C" unsigned char Terrain_GetGroundHeight(float *pos, float *outHeight, f
                     outNormal[2] = tri->plane[2];
                 }
                 if (outAttr != 0) {
-                    *outAttr = *(unsigned int *)tri->pad_5C;
+                    *outAttr = tri->attr;
                 }
                 return 1;
             }

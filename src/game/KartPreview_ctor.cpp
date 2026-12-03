@@ -16,9 +16,7 @@ struct KartTireFX {
     KartTireFX(int id, int flags, JObj *fl, JObj *fr, JObj *rl, JObj *rr);
 };
 
-struct KartModelEntry {
-    const char *model;
-};
+#include "game/types/KartModelFiles.h"
 
 #include "game/types/CharacterDataEntry.h"
 
@@ -71,7 +69,7 @@ extern char *mario_cart_tire_rl_joint[];
 extern char *mario_cart_tire_rr_joint[];
 void __assert(const char *file, int line, const char *cond);
 void KartPreview_Clear(struct ChallengeScene *s);
-KartModelEntry *GetKartModelNameEntry(int id, int variant);
+KartModelFiles *GetKartModelNameEntry(int id, int variant);
 CharacterDataEntry *GetCharacterDataEntry(int id);
 void Object_SetAnimBinding(clNormal3D *obj, void *anim, int flags);
 void Object_DriveAnimAndSkin(clNormal3D *obj, float a, float b, clNormal3D *src);
@@ -113,7 +111,7 @@ static inline float JObjGetWorldY(JObj *jobj) {
 }
 
 extern "C" ChallengeScene *KartPreview_ctor(ChallengeScene *s, int id, void *anim) {
-    KartModelEntry *kart;
+    KartModelFiles *kart;
     CharacterDataEntry *chara;
     int i;
 
@@ -124,7 +122,7 @@ extern "C" ChallengeScene *KartPreview_ctor(ChallengeScene *s, int id, void *ani
     }
     kart = GetKartModelNameEntry(s->id, -1);
     chara = GetCharacterDataEntry(s->id);
-    s->kart = new clNormal3D(kart->model, 0);
+    s->kart = new clNormal3D(kart->full, 0);
     s->body = new clNormal3D(chara->body, 0);
     s->hand = new clNormal3D(chara->hand, 0);
     s->effect = new clNormal3D(chara->effect, 0);

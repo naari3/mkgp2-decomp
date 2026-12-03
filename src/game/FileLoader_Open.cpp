@@ -124,30 +124,14 @@ struct SpecialFace {
     int type; /* 0x30 */
 };
 
-struct CollFace {
-    unsigned char pad00[0x10];
-    float v[9]; /* 0x10 */
-    unsigned char pad34[0x28];
-    unsigned int flags; /* 0x5C */
-    unsigned char pad60[0x10];
-};
+#include "game/types/TerrainGrid.h"
 
-struct CollGroup {
-    CollFace *faces;
-    int count;
-    unsigned char pad08[8];
-};
-
-struct CollData {
-    unsigned char pad00[0x28];
-    CollGroup *groups; /* 0x28 */
-};
 
 struct SpecialFaceMesh;
 
 extern "C" {
 extern SpecialFaceMesh *g_specialFaceMesh;
-extern CollData *g_collisionData;
+extern TerrainGrid *g_collisionData;
 void SpecialFaceMesh_AddFace(SpecialFaceMesh *mesh, SpecialFace *face);
 }
 
@@ -163,7 +147,7 @@ static inline SpecialFaceMesh *SpecialFaceMesh_Get(void)
 extern "C" int Collision_RegisterSpecialFaces(void)
 {
     SpecialFaceMesh *mesh;
-    CollData *cd;
+    TerrainGrid *cd;
     int count;
     int i;
 
@@ -173,21 +157,21 @@ extern "C" int Collision_RegisterSpecialFaces(void)
     mesh = SpecialFaceMesh_Get();
     cd = g_collisionData;
     count = 0;
-    for (i = 0; cd->groups[i].faces != 0; i++) {
-        CollFace *f = cd->groups[i].faces;
-        int n = cd->groups[i].count;
+    for (i = 0; cd->cells[i].tris != 0; i++) {
+        TerrainTri *f = cd->cells[i].tris;
+        int n = cd->cells[i].triCount;
         while (n-- > 0) {
-            if (f->flags & 0x80000000) {
+            if (f->attr & 0x80000000) {
                 SpecialFace face;
-                face.v[0] = f->v[0];
-                face.v[1] = f->v[1];
-                face.v[2] = f->v[2];
-                face.v[3] = f->v[3];
-                face.v[4] = f->v[4];
-                face.v[5] = f->v[5];
-                face.v[6] = f->v[6];
-                face.v[7] = f->v[7];
-                face.v[8] = f->v[8];
+                face.v[0] = f->verts[0].x;
+                face.v[1] = f->verts[0].y;
+                face.v[2] = f->verts[0].z;
+                face.v[3] = f->verts[1].x;
+                face.v[4] = f->verts[1].y;
+                face.v[5] = f->verts[1].z;
+                face.v[6] = f->verts[2].x;
+                face.v[7] = f->verts[2].y;
+                face.v[8] = f->verts[2].z;
                 face.type = 3;
                 SpecialFaceMesh_AddFace(mesh, &face);
                 count++;

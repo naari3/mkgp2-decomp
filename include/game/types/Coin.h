@@ -6,10 +6,8 @@
 /* A course coin (g_coinRows): CoinSystem_UpdateAll runs its state
  * machine, CoinSystem_RemoveCoins takes coins back from a kart. */
 typedef struct CoinSpark {
-    float life;  /* 0x0 */
-    float x;     /* 0x4 */
-    float y;     /* 0x8 */
-    float z;     /* 0xC */
+    float life;  /* 0x0: frames since spawn, < 0 = idle */
+    Vec offset;  /* 0x4: from the coin's current position */
 } CoinSpark;
 
 typedef struct CoinFlags {
@@ -38,7 +36,10 @@ typedef struct Coin {
     float rot;             /* 0x2C */
     float spin;            /* 0x30 */
     float scale;           /* 0x34 */
-    unsigned char pad38[0x70 - 0x38];
+    unsigned char visible; /* 0x38: set while the coin is drawn */
+    unsigned char pad39[3];
+    float mtx[3][4];       /* 0x3C: draw matrix */
+    int field6C;           /* 0x6C: cleared by CoinSystem_Init, not read */
     CoinSpark sparks[5];   /* 0x70 */
 } Coin;
 

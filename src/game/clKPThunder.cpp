@@ -54,7 +54,7 @@ clKPThunder::~clKPThunder() {
     DebugPrintf(" DeleteMapEffect : clKPThunder\n");
 }
 
-extern const float lbl_80495994[64];
+extern const float g_randTable64[64];
 extern const float lbl_806D8CD0;
 
 void clKPThunder::Update() {
@@ -69,7 +69,7 @@ void clKPThunder::Update() {
         if (s->active) {
             if (++s->timer > 0x50) s->active = 0;
         } else if (this->cooldown == 0) {
-            v = (int)((float)this->count * lbl_80495994[this->randomIndex]);
+            v = (int)((float)this->count * g_randTable64[this->randomIndex]);
             found = 0;
             for (j = 0; j < 5; j++) {
                 if (this->sparks[j].active && this->sparks[j].index == v) found = 1;
@@ -79,7 +79,7 @@ void clKPThunder::Update() {
                 s->timer = 0;
                 s->index = v;
                 this->cooldown = 5;
-                this->cooldown = (int)(lbl_806D8CD0 * lbl_80495994[this->randomIndex]);
+                this->cooldown = (int)(lbl_806D8CD0 * g_randTable64[this->randomIndex]);
             }
         }
     }

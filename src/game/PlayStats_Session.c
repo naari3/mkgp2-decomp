@@ -3,15 +3,7 @@
  * 0x8008DC70..0x8008DE60.
  */
 
-typedef struct PlayStatsTimes {
-    unsigned int totalPlaySeconds; /* 0x00 */
-    unsigned int sessionSeconds; /* 0x04 */
-    unsigned int pad08;
-    unsigned int coinsInserted; /* 0x0C */
-    unsigned int creditsAdded; /* 0x10 */
-    unsigned int pad14[14];
-    unsigned int grandPrixSeconds; /* 0x4C */
-} PlayStatsTimes;
+#include "game/types/PlayStats.h"
 
 typedef struct BackupShadow {
     unsigned char pad000[0x280];
@@ -19,17 +11,17 @@ typedef struct BackupShadow {
     unsigned int creditsAdded;
 } BackupShadow;
 
-extern PlayStatsTimes PlayStats_bss_805AC2E0;
+extern PlayStats g_playStats;
 extern BackupShadow g_backupData;
 extern void *g_playStatsClock; /* daily clock */
 extern unsigned char g_playSessionActive; /* session active */
-extern unsigned char PlayStats_bss_806D11E5;
-extern unsigned char PlayStats_bss_806D11E6;
-extern unsigned char PlayStats_bss_806D11E7;
-extern unsigned char PlayStats_bss_806D11E8;
-extern unsigned char PlayStats_bss_806D11E9;
-extern unsigned char PlayStats_bss_806D11EA;
-extern int PlayStats_bss_806D11EC;
+extern unsigned char g_allCups3rdCounted0;
+extern unsigned char g_allCupsFinalCounted0;
+extern unsigned char g_allCups3rdCounted1;
+extern unsigned char g_allCupsFinalCounted1;
+extern unsigned char g_allCups3rdCounted2;
+extern unsigned char g_allCupsFinalCounted2;
+extern int g_playStatsSinglePlayJoins;
 extern int g_playSessionStartSeconds; /* session start seconds */
 extern int g_playStatsFinishRank;
 extern int g_gameMode;
@@ -51,9 +43,9 @@ int PlayStats_TickActiveSessionSeconds(void)
         return 0;
     }
     delta = DailyClock_GetCurrentSeconds(g_playStatsClock) - g_playSessionStartSeconds;
-    PlayStats_bss_805AC2E0.sessionSeconds += delta;
+    g_playStats.sessionSeconds += delta;
     if (g_gameMode == 0) {
-        PlayStats_bss_805AC2E0.grandPrixSeconds += delta;
+        g_playStats.grandPrixSeconds += delta;
     }
     OperationClock_Commit();
     return g_playSessionStartSeconds = DailyClock_GetCurrentSeconds(g_playStatsClock);
@@ -68,12 +60,12 @@ int PlayStats_EndPlaySession(void)
     }
     PlayStats_AccumulateFinishByRank();
     delta = DailyClock_GetCurrentSeconds(g_playStatsClock) - g_playSessionStartSeconds;
-    PlayStats_bss_805AC2E0.sessionSeconds += delta;
+    g_playStats.sessionSeconds += delta;
     if (g_gameMode == 0) {
-        PlayStats_bss_805AC2E0.grandPrixSeconds += delta;
+        g_playStats.grandPrixSeconds += delta;
     }
     OperationClock_Commit();
-    PlayStats_bss_806D11EC = 0;
+    g_playStatsSinglePlayJoins = 0;
     g_playSessionActive = 0;
     g_playSessionStartSeconds = 0;
     return 1;
@@ -85,28 +77,28 @@ int PlayStats_BeginPlaySession(void)
         return 0;
     }
     g_playSessionStartSeconds = DailyClock_GetCurrentSeconds(g_playStatsClock);
-    PlayStats_bss_806D11EC = 0;
+    g_playStatsSinglePlayJoins = 0;
     g_playSessionActive = 1;
     g_playStatsFinishRank = -1;
-    PlayStats_bss_806D11E5 = 0;
-    PlayStats_bss_806D11E6 = 0;
-    PlayStats_bss_806D11E7 = 0;
-    PlayStats_bss_806D11E8 = 0;
-    PlayStats_bss_806D11E9 = 0;
-    PlayStats_bss_806D11EA = 0;
+    g_allCups3rdCounted0 = 0;
+    g_allCupsFinalCounted0 = 0;
+    g_allCups3rdCounted1 = 0;
+    g_allCupsFinalCounted1 = 0;
+    g_allCups3rdCounted2 = 0;
+    g_allCupsFinalCounted2 = 0;
     return 1;
 }
 
 void PlayStats_PublishCoinCreditShadow(void)
 {
-    g_backupData.coinsInserted = PlayStats_bss_805AC2E0.coinsInserted;
-    g_backupData.creditsAdded = PlayStats_bss_805AC2E0.creditsAdded;
+    g_backupData.coinsInserted = g_playStats.coinsInserted;
+    g_backupData.creditsAdded = g_playStats.creditsAdded;
     Backup_PublishShadowCopy_Inline();
 }
 
 int PlayStats_PublishStatsBlockShadow(void)
 {
-    PlayStats_CopyStatsBlock((char *)&g_backupData + 0x274, &PlayStats_bss_805AC2E0);
+    PlayStats_CopyStatsBlock((char *)&g_backupData + 0x274, &g_playStats);
     Backup_PublishShadowCopy_Inline();
     return 1;
 }

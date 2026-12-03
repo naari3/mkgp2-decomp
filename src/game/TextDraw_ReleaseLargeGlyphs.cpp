@@ -3,7 +3,7 @@
 extern "C" void ReleaseResource(int);
 
 static inline void ReleaseGlyph(unsigned short id) {
-    GlyphDraw801F *glyph = &g_glyphTable[id];
+    CharEntry *glyph = &g_glyphTable[id];
     ReleaseResource(glyph->largeResource);
 }
 

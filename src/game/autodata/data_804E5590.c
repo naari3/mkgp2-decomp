@@ -31,10 +31,9 @@ extern char lbl_806D00A8[];
 extern char lbl_806D00B0[];
 extern char lbl_806D00B8[];
 
-/* layout as declared in src/game/CardCharLookup.c */
-#include "game/types/CardCharEntry.h"
+#include "game/types/CharEntry.h"
 
-CardCharEntry g_glyphTable[739] = {
+CharEntry g_glyphTable[739] = {
     { 0, 0x20, 7885, 9189, 10497 },
     { 1, 0x824F, 7887, 9191, 10499 },
     { 2, 0x8250, 7889, 9193, 10501 },

@@ -575,7 +575,7 @@ float Cosf_LUT_Wrap(float x);
 float LUT_Sin12Bit(float x);
 int SoundMgr_FadeOut(int se, int a);
 void SoundMgr_PlaySE(int se);
-extern const float lbl_80495994[64];
+extern const float g_randTable64[64];
 extern const float lbl_806DAD70;
 extern const float lbl_806DAD84;
 extern const float lbl_806DAD8C;
@@ -611,8 +611,8 @@ extern "C" void LandingGrid_Update(LandingGrid *g) {
                     for (int j = 0; j < 5; j++) {
                         if (g->cells[i].slots[j].age < 0) {
                             g->cells[i].slots[j].age = 0;
-                            g->cells[i].slots[j].x = lbl_806DADDC * LUT_Sin12Bit(lbl_806DADB4 * lbl_80495994[g->sparkle]) + g->cells[i].x;
-                            g->cells[i].slots[j].y = lbl_806DAD84 * LUT_Sin12Bit(lbl_806DADB4 * lbl_80495994[g->sparkle]) + g->cells[i].y;
+                            g->cells[i].slots[j].x = lbl_806DADDC * LUT_Sin12Bit(lbl_806DADB4 * g_randTable64[g->sparkle]) + g->cells[i].x;
+                            g->cells[i].slots[j].y = lbl_806DAD84 * LUT_Sin12Bit(lbl_806DADB4 * g_randTable64[g->sparkle]) + g->cells[i].y;
                             if (++g->sparkle >= 64) {
                                 g->sparkle = 0;
                             }
