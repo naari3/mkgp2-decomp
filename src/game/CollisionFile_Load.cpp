@@ -1,4 +1,4 @@
-/* CollisionFile_Load @ 0x801F9954 is the CECollision constructor.
+/* CollisionFile_Load @ 0x801F9954 is the CollisionFile constructor.
  * Native member initialization plus the inline type-count helper recover
  * the shared zero and indexed table walk. Remaining mismatch: the two
  * loop increments are scheduled in the opposite order (99.74419%). */
@@ -8,12 +8,7 @@ extern "C" {
 
 }
 
-struct CECollision {
-    u32 size;
-    void *data;
-    void *collision;
-    CECollision(const char *path);
-};
+#include "game/types/CollisionFile.h"
 
 extern "C" {
 
@@ -40,8 +35,8 @@ static inline int CountCollisionTypes(const CollisionTypeEntry *types) {
     return count;
 }
 
-CECollision::CECollision(const char *path) : size(0), data(0), collision(0) {
-    CECollision *self = this;
+CollisionFile::CollisionFile(const char *path) : size(0), data(0), collision(0) {
+    CollisionFile *self = this;
     CollisionDVDFileInfo file;
     u32 length;
     u32 last;

@@ -1,6 +1,7 @@
 #ifndef GAME_COURSE_ENVIRONMENT_PRIVATE_H
 #define GAME_COURSE_ENVIRONMENT_PRIVATE_H
 #include "game/types/clModelMgr.h"
+#include "game/types/CollisionFile.h"
 #include "game/types/ShadowCaster.h"
 #include "game/types/ZoneVisibility.h"
 struct clNormal3D;
@@ -50,7 +51,7 @@ struct CourseEnvironmentView {
     void *secondaryModel;
     float view[3][4];
     float projection[3];
-    void *collision;
+    CollisionFile *collision;
     void *archiveRegistration;
     void *archive;
     CourseZone *zones;
@@ -69,6 +70,5 @@ struct CourseEnvironmentView {
 #include "game/types/clNormal3D.h"
 struct CEArchive { char data[0x18]; CEArchive(const char *); };
 struct CEZoneManager { char data[0x180]; CEZoneManager(); };
-struct CECollision { char pad[8]; void *collisionData; CECollision(const char *); };
 
 #endif

@@ -16,11 +16,7 @@ struct LineBuffer {
     unsigned int tail[2];
 };
 
-struct DemoCollision {
-    char pad[8];
-    void *data;
-    DemoCollision(const char *file);
-};
+#include "game/types/CollisionFile.h"
 
 struct CoinEntry {
     float x;
@@ -48,7 +44,7 @@ void CoinSystem_Shutdown(void);
 void CoinRows_CollectAll(void);
 const char *GetCollisionFilename(void);
 void Collision_SetGlobalData(void *data, int arg);
-void HeapBuffer_Destroy(DemoCollision *c, int del);
+void CollisionFile_Destroy(CollisionFile *c, int del);
 void CoinSystem_Init(CoinSet *coins, int arg);
 }
 
@@ -98,7 +94,7 @@ struct clCGameDemoYI : clCGameDemo {
     clACamera *scene;
     int drawHandle;
     DemoNormal *normal;
-    DemoCollision *collision;
+    CollisionFile *collision;
     DemoDriver *driver;
     DemoTornado *tornado;
     Mtx matrix;
@@ -131,8 +127,8 @@ clCGameDemoYI::clCGameDemoYI() {
     normal = new DemoNormal(lbl_806D03B8, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
-    collision = new DemoCollision(GetCollisionFilename());
-    Collision_SetGlobalData(collision->data, 0);
+    collision = new CollisionFile(GetCollisionFilename());
+    Collision_SetGlobalData(collision->collision, 0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new DemoTornado(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
     joint = ResolveJointByName(normal, lbl_806D03BC);
@@ -171,7 +167,7 @@ clCGameDemoYI::~clCGameDemoYI() {
     SetPlayerCarObject(0);
     SetCourseScene3D(0);
     delete scene;
-    HeapBuffer_Destroy(collision, 1);
+    CollisionFile_Destroy(collision, 1);
     Object_DtorWithGXSync(normal, 1);
     VisualEffectHolder_Dtor(tornado, 1);
     KartDriver_Dtor(driver, 1);
