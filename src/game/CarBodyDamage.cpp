@@ -561,13 +561,13 @@ static inline void ArmAxisNormalize(C7Vec* v) {
     else { float inv=lbl_806D27FC/length; v->x*=inv; v->y*=inv; v->z*=inv; }
 }
 
-/* fakematch (register allocation): the copy of `src` and the cross product share one inline, the
- * copied components are locals declared z,y,x after the results, and the vectors arrive as PlainVec
- * pointers (a pointer of another type keeps tx/ty/tz from being forwarded into the stores).
- * natural: C7Vec axis = up; Cross(&axis, &v);  (a = b x a, as Car_Vec3CrossInPlace in carobject.cpp)
+/* fakematch (register allocation): the copy of `src` and the cross product share one inline and
+ * the copied components are locals declared z,y,x after the results. The vectors are seen through
+ * C7Vec's base C7VecData (through C7Vec itself the results are forwarded into the stores).
+ * natural: C7Vec axis = up; Cross(&axis, &v);  (a = b x a, as Car_Vec3CrossInPlace in carobject.cpp;
+ * 99.72% also with the base-class C7Vec, x and z of the copy swap f5/f7).
  * See docs/regalloc_patterns.md section 105. */
-struct PlainVec { float x,y,z; };
-static inline void ArmCrossCopy(PlainVec* out, const PlainVec* o, const PlainVec* src) {
+static inline void ArmCrossCopy(C7VecData* out, const C7VecData* o, const C7VecData* src) {
     float tx, ty, tz;
     float z=src->z; float y=src->y; float x=src->x;
     out->x=x; out->y=y; out->z=z;
@@ -625,7 +625,7 @@ extern "C" void ItemEffectImpact_TryArmInit(ImpactArmState* __restrict self, C7V
     C7Vec v=self->pos;
     Normalize(&v);
     C7Vec axis;
-    ArmCrossCopy((PlainVec*)&axis,(PlainVec*)&v,(PlainVec*)&up);
+    ArmCrossCopy(&axis,&v,&up);
     float length2=axis.z*axis.z+(axis.x*axis.x+axis.y*axis.y);
     if(length2>0.0f) { ArmAxisNormalize(&axis); self->axis=axis; }
     else ArmSet(&self->axis,self->start.m[0][0],self->start.m[0][1],self->start.m[0][2]);
@@ -1051,12 +1051,11 @@ static inline void SetVector(C7Vec *out, float x, float y, float z) {
     out->y = y;
     out->z = z;
 }
-struct TumbleVecData { float x, y, z; };
 /* out = a x b, with out first set to b. The copies of b are locals declared
  * after the results, so they are coloured first (x, y, z = f5, f6, f7) and
  * the results after them (docs/regalloc_patterns.md, "Cross product through
  * a base pointer"). */
-static inline void CrossCopy(const TumbleVecData *a, const TumbleVecData *b, TumbleVecData *out) {
+static inline void CrossCopy(const C7VecData *a, const C7VecData *b, C7VecData *out) {
     float tx, ty, tz;
     float z = b->z;
     float y = b->y;
@@ -1086,14 +1085,10 @@ extern "C" void ExplosionTumble_Init(C7Tumble* __restrict self, C7Vec* __restric
     Subtract(&v,&up);
     Normalize(&v);
     C7Vec axis;
-    /* fakematch (pointer casts): the helper has to see the vectors through a
-     * pointer of another type, or its results are forwarded into the stores
-     * and the block is scheduled and coloured differently.
-     * natural: C7Vec derives from a plain {x, y, z} struct and the helper takes
-     * the base type, so `CrossCopy(&up, &v, &axis)` converts implicitly (checked:
-     * same code). The shared header keeps the flat C7Vec while the sibling
-     * ItemEffectImpact_TryArmInit draft depends on it. */
-    CrossCopy((const TumbleVecData*)&up, (const TumbleVecData*)&v, (TumbleVecData*)&axis);
+    /* The helper takes C7Vec's base C7VecData: through C7Vec itself its
+     * results are forwarded into the stores and the block is scheduled and
+     * coloured differently. */
+    CrossCopy(&up, &v, &axis);
     float length2=axis.z*axis.z+(axis.x*axis.x+axis.y*axis.y);
     if(length2>0.0f) { Normalize(&axis); self->axis=axis; }
     else SetVector(&self->axis, self->start.m[0][0], self->start.m[0][1], self->start.m[0][2]);
