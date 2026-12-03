@@ -467,7 +467,7 @@
   },
   "src/game/JyugemuFlag.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
-    "__ct__11JyugemuFlagFP8FlagDesc": "Jyugemu_Flag_Ctor",
+    "__ct__11JyugemuFlagFP8clCamera": "Jyugemu_Flag_Ctor",
     "__dt__11JyugemuFlagFv": "Jyugemu_Flag_Dtor",
     "Tick__11JyugemuFlagFv": "Jyugemu_Flag_Tick",
     "Render__11JyugemuFlagFv": "Jyugemu_Flag_Render",
@@ -2019,7 +2019,6 @@
     "@6": "@eti_8001FFA0"
   },
   "src/game/MiniGame.c": {
-    "@31": "jumptable_8048E158",
     "MiniGame_CreateByCourseid__Fv": "MiniGame_CreateByCourseid",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@121": "@etb_8000BCF4",

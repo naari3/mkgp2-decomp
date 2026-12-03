@@ -214,7 +214,7 @@ extern const float DNBressInit_rodata_803D02B8[10] = {
 
 float DNBressInit_data_806D0540 = 1e+03f;
 float DNBressInit_data_806D0544 = 1e+03f;
-float lbl_806D0548[2] = {
+float g_dnBressTriggerDistSq[2] = {
     DNBressInit_data_806D0540 * DNBressInit_data_806D0540,
     DNBressInit_data_806D0544 * DNBressInit_data_806D0544
 };
@@ -609,7 +609,7 @@ void clDNBress::Update() {
             d.x = KartDriver_GetKartRootMtx(kart)[3] - d.x;
             d.y = lbl_806DB400;
             d.z = KartDriver_GetKartRootMtx(kart)[11] - d.z;
-            if (PSVECSquareMag(&d) < lbl_806D0548[type]) {
+            if (PSVECSquareMag(&d) < g_dnBressTriggerDistSq[type]) {
                 state = 1;
             }
         }

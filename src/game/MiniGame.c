@@ -173,7 +173,7 @@ extern const MiniGameStep lbl_806D6E30 = { -1, -1 };
 #define kStepEnd3 lbl_806D6E30
 
 /* .data 0x8048DAA8..0x8048E138 */
-const float *lbl_8048DAA8[8][3][2] = {
+const float *g_miniGameCardCourseData[8][3][2] = {
     (const float *)&lbl_80355138,
     (const float *)&lbl_80355150,
     (const float *)&lbl_80355168,
@@ -413,7 +413,7 @@ const float *MiniGame_GetCourseData(void) {
     if (IsCardValid() == 0) {
         return MiniGame_GetCourseData_data_8048E078[course][cc][half];
     } else {
-        return lbl_8048DAA8[course][cc][half];
+        return g_miniGameCardCourseData[course][cc][half];
     }
 }
 

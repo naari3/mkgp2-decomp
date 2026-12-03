@@ -2,7 +2,7 @@
 extern "C" {
 extern float lbl_806D9368[2];
 extern int g_cupId;
-extern void *lbl_806CFBE0, *lbl_806CFBE4;
+extern void *g_pacnflowerModelName, *g_pacnModelName;
 void DebugPrintf(const char *, ...);
 void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
 void *AllocArray(unsigned long);
@@ -112,7 +112,7 @@ clPacnflower::clPacnflower() {
     resource = 0;
     switch (g_cupId) {
     case 1:
-        resource = lbl_806CFBE0;
+        resource = g_pacnflowerModelName;
         pos = (Vec *)sPacnflowerPos;
         rot = lbl_806D9368;
         count = 2;
@@ -120,7 +120,7 @@ clPacnflower::clPacnflower() {
         yoff = 45.0f;
         break;
     case 2:
-        resource = lbl_806CFBE4;
+        resource = g_pacnModelName;
         pos = (Vec *)sPacnPos;
         rot = (float *)sPacnRot;
         count = 5;

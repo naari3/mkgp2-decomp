@@ -89,13 +89,13 @@ template <class T> T Max(const T &a, const T &b) {
 #define BOX(i) DNFlash_tail_rodata_803D07BC[i]
 /* Bounds of the trigger boxes. Dynamically initialized: the compiler's
  * static initializer is __sinit_clDNFlash_cpp, Min<float> / Max<float> follow it. */
-const Vec3f lbl_804EE008[4] = {
+const Vec3f g_dnFlashAreaMin[4] = {
     { Min(BOX(0).a.x, BOX(0).b.x), 0.0f, Min(BOX(0).a.z, BOX(0).b.z) },
     { Min(BOX(1).a.x, BOX(1).b.x), 0.0f, Min(BOX(1).a.z, BOX(1).b.z) },
     { Min(BOX(2).a.x, BOX(2).b.x), 0.0f, Min(BOX(2).a.z, BOX(2).b.z) },
     { Min(BOX(3).a.x, BOX(3).b.x), 0.0f, Min(BOX(3).a.z, BOX(3).b.z) },
 };
-const Vec3f lbl_804EE038[4] = {
+const Vec3f g_dnFlashAreaMax[4] = {
     { Max(BOX(0).a.x, BOX(0).b.x), 0.0f, Max(BOX(0).a.z, BOX(0).b.z) },
     { Max(BOX(1).a.x, BOX(1).b.x), 0.0f, Max(BOX(1).a.z, BOX(1).b.z) },
     { Max(BOX(2).a.x, BOX(2).b.x), 0.0f, Max(BOX(2).a.z, BOX(2).b.z) },
@@ -298,17 +298,17 @@ unsigned char clDNFlash::Check() {
     }
     unsigned char prev = inside;
     inside = 0;
-    float mnx = lbl_804EE008[t].x;
+    float mnx = g_dnFlashAreaMin[t].x;
     if (x < mnx) {
         return 0;
     }
-    if (x > lbl_804EE038[t].x) {
+    if (x > g_dnFlashAreaMax[t].x) {
         return 0;
     }
-    if (z < lbl_804EE008[t].z) {
+    if (z < g_dnFlashAreaMin[t].z) {
         return 0;
     }
-    if (z > lbl_804EE038[t].z) {
+    if (z > g_dnFlashAreaMax[t].z) {
         return 0;
     }
     float nx, nz;
