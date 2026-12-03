@@ -6,8 +6,6 @@ C_REGION_BEGIN
 C_REGION_END
 #pragma cplusplus on
 extern "C" {
-unsigned int OSGetTick(void);
-void Profiler_RecordFrame(int slot, float value);
 signed char Cull_SphereVisibleEx(void *sphere, float *viewPos, float radius);
 void VfxSlot_TickAnim(void *slot, int visible);
 extern const float lbl_806D4FD8; /* -1000.0 */
@@ -31,26 +29,7 @@ struct DrawEffectCull {
 
 extern "C" DrawEffectCull g_drawEffectSlots[0x200];
 
-class ScopedTimer {
-public:
-    inline ScopedTimer(int slot)
-    {
-        m_slot = slot;
-        m_startTick = OSGetTick();
-    }
-
-    inline ~ScopedTimer()
-    {
-        /* Keep the conversion in one expression to preserve scheduling. */
-        Profiler_RecordFrame(m_slot,
-            (float)(((OSGetTick() - m_startTick) * 8) /
-                ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D4FDC);
-    }
-
-private:
-    unsigned int m_startTick;
-    volatile int m_slot;
-};
+#include "game/types/ScopedTimer.h"
 
 static inline void TickDrawEffectPool(void)
 {

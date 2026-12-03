@@ -20,8 +20,6 @@ struct Slot {
 };
 #include "game/types/Resource.h"
 extern "C" {
-unsigned int OSGetTick();
-void Profiler_RecordFrame(int,float);
 void VfxSlot_Release(void*);
 void TireSprite_Release();
 void Vec3_Subtract_DestFirst(Vec*,const Vec*,const Vec*);
@@ -41,18 +39,7 @@ extern Resource *g_normal3DWrapMgr;
 extern Camera lbl_805DF3D0;
 extern const float lbl_806D4FDC,lbl_806D4FE8,lbl_806D4FEC,lbl_806D4FF0;
 }
-class ScopedTimer {
-public:
-    inline ScopedTimer(int slot) { m_slot=slot; m_startTick=OSGetTick(); }
-    inline ~ScopedTimer() {
-        Profiler_RecordFrame(m_slot,
-            (float)(((OSGetTick()-m_startTick)*8)/
-            ((*(unsigned int*)0x800000F8/4)/125000))/lbl_806D4FDC);
-    }
-private:
-    unsigned int m_startTick;
-    volatile int m_slot;
-};
+#include "game/types/ScopedTimer.h"
 static inline void BuildCamera(Vec origin,const Vec& target) {
     EulerAngles rotation;
     Vec direction;

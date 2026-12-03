@@ -1,19 +1,5 @@
 #include "game/types/bitfields.h"
-#ifdef __MWERKS__
-typedef struct __va_list_struct {
-    char gpr;
-    char fpr;
-    char reserved[2];
-    char *input_arg_area;
-    char *reg_save_area;
-} __va_list[1];
-typedef __va_list va_list;
-
-#define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
-#define va_end(ap)        ((void)0)
-#else
-#include <stdarg.h>
-#endif
+#include "game/types/va_list.h"
 
 struct GXColor {
     BITFIELDS4(unsigned int r:8, unsigned int g:8, unsigned int b:8, unsigned int a:8)
@@ -39,7 +25,7 @@ extern const unsigned short lbl_8036B390[0x100];
 extern "C" void Draw2D_WTextF0Alpha(void *dst, const unsigned short *fmt, float x, float y, float alpha, ...) {
     TextManager tex;
     va_list args;
-    Buf256 buf = *(const Buf256 *)lbl_8036B390;
+    WBuf256 buf = *(const WBuf256 *)lbl_8036B390;
 
     va_start(args, alpha);
     vswprintf(buf.c, 0x100, fmt, args);

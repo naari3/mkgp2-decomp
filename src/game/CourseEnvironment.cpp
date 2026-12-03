@@ -267,8 +267,6 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
 #pragma force_active reset
 
 extern "C" {
-unsigned int OSGetTick();
-void Profiler_RecordFrame(int, float);
 void __assert(const char *, int, const char *);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
 void *ResolveJointByName(void *, const char *);
@@ -348,17 +346,7 @@ void operator delete(void *);
 
 static inline int IsReverseRound() { return g_reverseRoundFlag != 0; }
 
-class ScopedTimer {
-public:
-    inline ScopedTimer(int id) { slot = id; start = OSGetTick(); }
-    inline ~ScopedTimer() {
-        Profiler_RecordFrame(slot, (float)(((OSGetTick() - start) * 8) /
-            ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D269C);
-    }
-private:
-    unsigned int start;
-    volatile int slot;
-};
+#include "game/types/ScopedTimer.h"
 
 #include "game/JObjEvalInline.h"
 

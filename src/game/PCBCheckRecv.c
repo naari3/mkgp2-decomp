@@ -2012,9 +2012,7 @@ extern float PCBCheckRecv_bss_806D11C0[2];
 extern long long PCBCheckRecv_bss_806D11C8;
 extern signed char g_pcbSyncPhasePerPcb[4];
 extern const float lbl_806D3168, lbl_806D316C, lbl_806D3198;
-u32 OSGetTick(void);
 long long OSGetTime(void);
-void Profiler_RecordFrame(int, float);
 u8 TCPListen_Poll(LifecycleListener *, u8);
 u32 PcbIdToIp_GetCached(int);
 void TCPConn_Close(LifecycleConn *);
@@ -2033,17 +2031,7 @@ LifecycleListener *PcbListener_Dtor(LifecycleListener *, short);
 void *memset(void *, int, unsigned long);
 void *memcpy(void *, const void *, unsigned long);
 }
-class ScopedTimer {
-    u32 start;
-    volatile int slot;
-public:
-    inline ScopedTimer(int value) { slot = value; start = OSGetTick(); }
-    inline ~ScopedTimer() {
-        Profiler_RecordFrame(slot,
-            (float)(((OSGetTick() - start) * 8) /
-                ((*(u32 *)0x800000F8 / 4) / 125000)) / lbl_806D3198);
-    }
-};
+#include "game/types/ScopedTimer.h"
 
 static inline int SlotId(Slot *slot) { return PCB_FLAGS16_ID(slot->flags.half); }
 static inline void SetSlotId(Slot *slot, int id) {

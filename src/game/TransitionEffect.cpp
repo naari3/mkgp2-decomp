@@ -19,8 +19,6 @@ void operator delete(void *) throw();
 extern "C" void Object_DtorWithGXSync(void *, int);
 extern "C" const float lbl_806D2FD0, lbl_806D2FDC, lbl_806D3054, lbl_806D3058;
 extern "C" {
-unsigned long OSGetTick();
-void Profiler_RecordFrame(int, float);
 extern const float lbl_806D2FD4, lbl_806D2FD8, lbl_806D2FE0, lbl_806D2FE4;
 extern const float lbl_806D2FE8, lbl_806D2FEC, lbl_806D2FF0, lbl_806D2FF4;
 }
@@ -102,16 +100,7 @@ inline TransitionEffectView *clScreenEffect::Create()
 
 
 
-class ScopedTimer {
-    unsigned int start;
-    int slot;
-public:
-    ScopedTimer(int id) { slot = id; start = OSGetTick(); }
-    ~ScopedTimer() {
-        Profiler_RecordFrame(slot, (float)(((OSGetTick() - start) << 3) /
-            ((*(volatile unsigned int *)0x800000F8 >> 2) / 125000)) / 1e+06f);
-    }
-};
+#include "game/types/ScopedTimer.h"
 
 
 
