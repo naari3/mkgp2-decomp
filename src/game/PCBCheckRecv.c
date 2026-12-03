@@ -18,7 +18,7 @@ C_REGION_BEGIN
  * is generated, right after DrawLinkErrorOverlay). Merged from 24 over-split files; each part keeps its own
  * local views of the pool behind #define/#undef renames
  * (tools/extab_user_renames.json maps X_pN back to X).
- * `&PCBCheckRecv_bss_805AC258[1]` stays a two-step `addi base,0x6398; addi +0x1c`
+ * `&g_pcbHostSnapshots[1]` stays a two-step `addi base,0x6398; addi +0x1c`
  * (mweppc AddPropagation.c refuses to fold a displacement into an add whose
  * alias is a non-local Object).
  * NonMatching: PCBComm_Process (99.95%, see docs/gave_up.md). */
@@ -77,15 +77,15 @@ extern const char lbl_803123A0[14] = "PROCESS_ERROR";
 /* Preserve the declaration order of the shared communication buffers. */
 C_REGION_END
 #pragma cplusplus on
-unsigned char PCBCheckRecv_bss_805A5EC0[0x204];
+unsigned char g_pcbBlockMessage[0x204];
 unsigned char PCBComm_BuildBroadcastSlot_bss_805A60C4[0x54];
 unsigned char g_pcbSyncTable[0x1C];
-unsigned char PCBCheck_ProcessLinks_bss_805A6134[0x10];
-unsigned char lbl_805A6144[0x10];
-PcbLinkSlot PCBCheckRecv_bss_805A6154[4];
-unsigned char PCBComm_PackAndTriggerCardSnapshot_bss_805A8A44[4][0x45];
+unsigned char g_pcbOutgoingConns[0x10];
+unsigned char g_pcbIncomingConns[0x10];
+PcbLinkSlot g_pcbLinkSlots[4];
+unsigned char g_pcbCardSnapshots[4][0x45];
 unsigned char g_ringBufferBase[64][0xDC];
-unsigned char PCBCheckRecv_bss_805AC258[2][0x1C];
+unsigned char g_pcbHostSnapshots[2][0x1C];
 #pragma cplusplus reset
 C_REGION_BEGIN
 extern unsigned char g_pcbCommEnabled, g_isCommHost;
@@ -124,9 +124,9 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
     if (g_pcbCommEnabled == 0) {
         return 0;
     }
-    slot = PCBCheckRecv_bss_805A6154;
+    slot = g_pcbLinkSlots;
     output = g_ringBufferBase[0];
-    status = PCBComm_PackAndTriggerCardSnapshot_bss_805A8A44[0];
+    status = g_pcbCardSnapshots[0];
     localSample = PCBComm_BuildBroadcastSlot_bss_805A60C4 + 0x2C;
     for (i = 0; i < 4; ++i, PCBCheck_NextPeer(&slot, &output, &status)) {
         if (slot->flags.byte.local == 1) {
@@ -160,7 +160,7 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
                                 memcpy(context + *(int*)packet * 0x200, packet + 4, 0x200);
                             }
                             if (type == 4) {
-                                memcpy(PCBCheckRecv_bss_805AC258, payload, 0x1C);
+                                memcpy(g_pcbHostSnapshots, payload, 0x1C);
                             }
                             if (type == 5) {
                                 memcpy(g_pcbSyncTable, payload, 0x1C);
@@ -229,10 +229,10 @@ int PCBComm_SendToAllPeers(void)
     int i;
     if (g_pcbCommEnabled == 0) return 0;
     PCBComm_BuildBroadcastSlot();
-    snapshot = Payload(PCBCheckRecv_bss_805AC258[0], sizeof(PCBCheckRecv_bss_805AC258[0]));
-    block = Payload(PCBCheckRecv_bss_805A5EC0, sizeof(int));
+    snapshot = Payload(g_pcbHostSnapshots[0], sizeof(g_pcbHostSnapshots[0]));
+    block = Payload(g_pcbBlockMessage, sizeof(int));
     scene = g_currentSceneState;
-    peer = PCBCheckRecv_bss_805A6154;
+    peer = g_pcbLinkSlots;
     for (i = 0; i < 4; i++, peer++) {
         void *connection = peer->primary;
         if (connection == 0) continue;
@@ -260,14 +260,14 @@ int PCBComm_SendToAllPeers(void)
         }
         if (peer->flags.byte.blocks != 0) {
             int index = peer->flags.byte.blocks - 1;
-            *(int *)PCBCheckRecv_bss_805A5EC0 = index;
+            *(int *)g_pcbBlockMessage = index;
             memcpy(block, PCBCheckRecv_bss_806D11B0 + index * 0x200, 0x200);
-            TCPConn_EnqueueMessage(peer->primary, 3, 0x204, PCBCheckRecv_bss_805A5EC0);
+            TCPConn_EnqueueMessage(peer->primary, 3, 0x204, g_pcbBlockMessage);
             peer->flags.byte.blocks = peer->flags.byte.blocks - 1;
         }
         if (peer->flags.byte.cardPending != 0) {
             TCPConn_EnqueueMessage(peer->primary, 6, 0x45,
-                                   (unsigned char *)PCBComm_PackAndTriggerCardSnapshot_bss_805A8A44 +
+                                   (unsigned char *)g_pcbCardSnapshots +
                                    (g_myPcbId - 1) * 0x45);
             peer->flags.byte.cardPending = 0;
         }
@@ -322,7 +322,7 @@ static inline u8 PeersReady(int role)
     u8 ready = 1;
     if (role != 0) {
         unsigned int scene = g_currentSceneState;
-        PcbLinkSlot* peer = (PcbLinkSlot *)PCBCheckRecv_bss_805A6154;
+        PcbLinkSlot* peer = (PcbLinkSlot *)g_pcbLinkSlots;
         for (i = 0; i < 4; ++i, ++peer)
             if (peer->hdr.bytes.head.role == role &&
                 PCB_HDR_SCENE(peer->hdr.word) != scene) ready = 0;
@@ -335,7 +335,7 @@ static inline void PeersReady2(int role, u8 *ready)
     int i;
     if (role != 0) {
         unsigned int scene = g_currentSceneState;
-        PcbLinkSlot* peer = (PcbLinkSlot *)PCBCheckRecv_bss_805A6154;
+        PcbLinkSlot* peer = (PcbLinkSlot *)g_pcbLinkSlots;
         for (i = 0; i < 4; ++i, ++peer)
             if (peer->hdr.bytes.head.role == role &&
                 PCB_HDR_SCENE(peer->hdr.word) != scene) *ready = 0;
@@ -384,7 +384,7 @@ static inline SyncOutput* HostOutput(CommStorage* storage)
 {
     if (g_isCommHost == 0) return 0;
     if (g_localPcbRole == 0) return 0;
-    return &((SyncOutput *)PCBCheckRecv_bss_805AC258)[1];
+    return &((SyncOutput *)g_pcbHostSnapshots)[1];
 }
 
 static inline void SelectRoleCards(PcbLinkSlot* peer, CardRow* card,
@@ -415,7 +415,7 @@ int PCBComm_ComputeSyncState(void)
     u8 usedPositions[4];
     int positionCount;
     int characterCount;
-    CommStorage* storage = (CommStorage*)PCBCheckRecv_bss_805A5EC0;
+    CommStorage* storage = (CommStorage*)g_pcbBlockMessage;
     PcbLinkSlot* firstPeer;
     SyncOutput* out = HostOutput(storage);
     PcbLinkSlot* peer;
@@ -424,14 +424,14 @@ int PCBComm_ComputeSyncState(void)
 
     if (out == 0) {
         if (g_localPcbRole != 0) return 0;
-        out = &((SyncOutput *)PCBCheckRecv_bss_805AC258)[0];
+        out = &((SyncOutput *)g_pcbHostSnapshots)[0];
     }
     ready = 1;
     PeersReady2(g_localPcbRole, &ready);
     if (ready == 1) out->scene = g_currentSceneState;
 
     if ((int)out->scene == 12) {
-        CountModeVotes(PCBCheckRecv_bss_805A6154, modeVotes, g_localPcbRole);
+        CountModeVotes(g_pcbLinkSlots, modeVotes, g_localPcbRole);
         winner = 0;
         for (i = 1; i < 3; ++i)
             if (modeVotes[i] > modeVotes[winner]) winner = i;
@@ -444,21 +444,21 @@ int PCBComm_ComputeSyncState(void)
     }
     if ((int)out->scene == 26) {
         int winner = 0;
-        CountTrackVotes(PCBCheckRecv_bss_805A6154, trackVotes, g_localPcbRole);
+        CountTrackVotes(g_pcbLinkSlots, trackVotes, g_localPcbRole);
         for (i = 0; i < 16; ++i)
             if (trackVotes[i] > trackVotes[winner]) winner = i;
         PCB_CHOICE_SET_TRACK(out->choice, winner);
     }
     if ((int)out->scene == 26) {
         int winner = 0;
-        CountOptionVotes(PCBCheckRecv_bss_805A6154, optionVotes, g_localPcbRole);
+        CountOptionVotes(g_pcbLinkSlots, optionVotes, g_localPcbRole);
         for (i = 0; i < 2; ++i)
             if (optionVotes[i] > optionVotes[winner]) winner = i;
         out->choice.bytes.option = winner;
     }
     if ((int)out->scene == 26 && out->commonItem == -1) {
-        CardRow* card = (CardRow *)PCBComm_PackAndTriggerCardSnapshot_bss_805A8A44;
-        firstPeer = PCBCheckRecv_bss_805A6154;
+        CardRow* card = (CardRow *)g_pcbCardSnapshots;
+        firstPeer = g_pcbLinkSlots;
         peer = firstPeer;
         cards = PCBComm_ComputeSyncState_rodata_80312234[0];
         role = g_localPcbRole;
@@ -525,7 +525,7 @@ int PCBComm_UpdateSyncPhase5(void)
         PCBCheckRecv_bss_806D11C0[1] = lbl_806D3160;
         return 1;
     }
-    slot = slots = PCBCheckRecv_bss_805A6154;
+    slot = slots = g_pcbLinkSlots;
     phase = phases = g_pcbSyncPhasePerPcb;
     for (i = 0; i < 4;) {
         unsigned int role;
@@ -609,7 +609,7 @@ int PCBComm_UpdateSyncPhase1(void)
     unsigned char truncate = 0;
     unsigned char reset = 0;
     int i;
-    slot = slots = PCBCheckRecv_bss_805A6154;
+    slot = slots = g_pcbLinkSlots;
     phase = phases = g_pcbSyncPhasePerPcb;
     for (i = 0; i < 4;) {
         unsigned int role;
@@ -671,7 +671,7 @@ int PCBComm_UpdateSyncPhase1(void)
     }
     return 1;
 }
-#undef PCBCheckRecv_bss_805A6154
+#undef g_pcbLinkSlots
 
 /* ==== CommBroadcast.c ==== */
 #define CommEntry CommEntry_p3
@@ -798,9 +798,9 @@ extern "C" int BootPCBCheck_Display(void)
         return 0;
     }
     for (i = 0; i < 4; i++) {
-        if (PCBCheckRecv_bss_805A6154[i].flags.byte.local == 1) {
+        if (g_pcbLinkSlots[i].flags.byte.local == 1) {
             DrawText(PCBCheckRecv_bss_806D11B8, 0x54, (i + 1) * 0x18, 7, lbl_806D315C, lbl_80312244, i + 1);
-        } else if (PCBCheckRecv_bss_805A6154[i].primary != 0 && PCBCheckRecv_bss_805A6154[i].secondary != 0) {
+        } else if (g_pcbLinkSlots[i].primary != 0 && g_pcbLinkSlots[i].secondary != 0) {
             DrawText(PCBCheckRecv_bss_806D11B8, 0x54, (i + 1) * 0x18, 7, lbl_806D315C, lbl_80312244, i + 1);
         } else {
             DrawText(PCBCheckRecv_bss_806D11B8, 0x54, (i + 1) * 0x18, 7, lbl_806D315C, lbl_80312254, i + 1);
@@ -826,9 +826,9 @@ extern "C" int BootPCBCheck_Poll(void)
     }
     PCBCheckRecv_bss_806D11BC--;
     for (i = 0; i < 4; i++) {
-        if (PCBCheckRecv_bss_805A6154[i].flags.byte.local == 1) {
+        if (g_pcbLinkSlots[i].flags.byte.local == 1) {
             n++;
-        } else if (PCBCheckRecv_bss_805A6154[i].flags.byte.sendUp == 1 && PCBCheckRecv_bss_805A6154[i].flags.byte.recvUp == 1) {
+        } else if (g_pcbLinkSlots[i].flags.byte.sendUp == 1 && g_pcbLinkSlots[i].flags.byte.recvUp == 1) {
             n++;
         }
     }
@@ -984,9 +984,9 @@ extern void* card_pack(void* source, void* destination, int mode);
 int PCBComm_PackAndTriggerCardSnapshot(void)
 {
     if (g_localPcbRole == 0) return 0;
-    card_pack(&g_playerData, PCBComm_PackAndTriggerCardSnapshot_bss_805A8A44[g_myPcbId - 1], 1);
+    card_pack(&g_playerData, g_pcbCardSnapshots[g_myPcbId - 1], 1);
     if (g_isCommHost == 0) {
-        PcbLinkSlot* slot = PCBCheckRecv_bss_805A6154;
+        PcbLinkSlot* slot = g_pcbLinkSlots;
         int local = g_myPcbId - 1;
         int role = g_localPcbRole;
         int i;
@@ -1018,7 +1018,7 @@ int ResetIOPorts(void) {
     }
     PCBCheckRecv_bss_806D11B0 = GetDisplayContext(g_myPcbId - 1);
     role = g_localPcbRole;
-    port = PCBCheckRecv_bss_805A6154;
+    port = g_pcbLinkSlots;
     for (i = 0; i < 4; i++, port++) {
         if (port->hdr.bytes.head.role == role) {
             port->flags.byte.blocks = 0x40; /* resend the whole display context */
@@ -1036,12 +1036,12 @@ void *PcbSyncTable_Ptr(void)
 }
 
 /* ==== SyncSlot.c ==== */
-#define PCBCheckRecv_bss_805AC258 ((unsigned char *)PCBCheckRecv_bss_805AC258)
+#define g_pcbHostSnapshots ((unsigned char *)g_pcbHostSnapshots)
 /*
  * msg_type 4 sync slot helpers.
  *
- * Two 0x1C-byte slots sit back-to-back at PCBCheckRecv_bss_805AC258 (recv) and
- * PCBCheckRecv_bss_805AC258 + 0x1C (host send).
+ * Two 0x1C-byte slots sit back-to-back at g_pcbHostSnapshots (recv) and
+ * g_pcbHostSnapshots + 0x1C (host send).
  */
 
 extern unsigned char g_isCommHost;
@@ -1052,23 +1052,23 @@ extern void *memset(void *, int, unsigned long);
 void *SyncSlot_GetHostSend(void) {
     unsigned char *p;
     if (g_isCommHost == 0) return (void *)0;
-    p = &PCBCheckRecv_bss_805AC258[0x1c];
+    p = &g_pcbHostSnapshots[0x1c];
     if (g_localPcbRole != 0) return p;
     return (void *)0;
 }
 
 void *SyncSlot_GetRecv(void) {
-    return PCBCheckRecv_bss_805AC258;
+    return g_pcbHostSnapshots;
 }
 
 void SyncSlot_Reset(void) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        memset(PCBCheckRecv_bss_805AC258 + i * 0x1c, 0, 0x1c);
+        memset(g_pcbHostSnapshots + i * 0x1c, 0, 0x1c);
     }
 }
-#undef PCBCheckRecv_bss_805AC258
+#undef g_pcbHostSnapshots
 
 /* ==== CommBroadcast_ClearTable.c ==== */
 #define g_ringBufferBase ((CommEntry *)g_ringBufferBase)
@@ -1118,7 +1118,7 @@ void PcbSlot_ResetScratchAreas(void)
 {
     int index;
     for (index = 0; index < 4; ++index) {
-        ResetScratchSlot(&PCBCheckRecv_bss_805A6154[index], index);
+        ResetScratchSlot(&g_pcbLinkSlots[index], index);
     }
 }
 
@@ -1175,13 +1175,13 @@ extern float lbl_806D3160;
 PcbLinkSlot *PcbSlot_GetByIndex(int index)
 {
     if (index < 0 || index >= 4) return 0;
-    return &PCBCheckRecv_bss_805A6154[index];
+    return &g_pcbLinkSlots[index];
 }
 
 unsigned int PcbSlot_GetSceneByIndex(int index)
 {
     if (index < 0 || index >= 4) return 0;
-    return PCB_HDR_SCENE(PCBCheckRecv_bss_805A6154[index].hdr.word);
+    return PCB_HDR_SCENE(g_pcbLinkSlots[index].hdr.word);
 }
 
 static inline unsigned int FinalReadyFlag(const PcbLinkFlags *ready)
@@ -1199,7 +1199,7 @@ static inline int ReadyByte(const PcbLinkFlags *ready)
 int PcbSlot_IsReadyByIndex(int index)
 {
     if (index < 0 || index >= 4) return 0;
-    return ReadyByte(&PCBCheckRecv_bss_805A6154[index].flags);
+    return ReadyByte(&g_pcbLinkSlots[index].flags);
 }
 
 float PcbSyncTable_LookupValueByState(int state)
@@ -1300,7 +1300,7 @@ int PCBComm_PromoteToClientConfirmed(void) {
 }
 
 /* ==== PcbSync_Counts.c ==== */
-#define PCBCheckRecv_bss_805AC258 ((signed char *)PCBCheckRecv_bss_805AC258)
+#define g_pcbHostSnapshots ((signed char *)g_pcbHostSnapshots)
 /* PCB sync-table and link-slot peer counters, 0x800856F4..0x80085DD8. */
 
 extern int g_myPcbId;
@@ -1385,7 +1385,7 @@ int PcbSync_AnyJoinedPcbHasReadyFlagBit1(void)
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (PCB_IS_JOINED(&PCBCheckRecv_bss_805A6154[i], i, g_myPcbId - 1) && PCBCheckRecv_bss_805A6154[i].hdr.bytes.status.pcbHost == 1) {
+        if (PCB_IS_JOINED(&g_pcbLinkSlots[i], i, g_myPcbId - 1) && g_pcbLinkSlots[i].hdr.bytes.status.pcbHost == 1) {
             return 1;
         }
     }
@@ -1398,7 +1398,7 @@ static inline int PcbSync_CountJoined(void)
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (PCB_IS_JOINED(&PCBCheckRecv_bss_805A6154[i], i, g_myPcbId - 1)) {
+        if (PCB_IS_JOINED(&g_pcbLinkSlots[i], i, g_myPcbId - 1)) {
             n++;
         }
     }
@@ -1411,7 +1411,7 @@ int PcbSync_CountJoinedPcbsAdvancedKarts(void)
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (PCB_IS_JOINED(&PCBCheckRecv_bss_805A6154[i], i, g_myPcbId - 1) && PCB_SLOT_SCENE(&PCBCheckRecv_bss_805A6154[i]) >= 8) {
+        if (PCB_IS_JOINED(&g_pcbLinkSlots[i], i, g_myPcbId - 1) && PCB_SLOT_SCENE(&g_pcbLinkSlots[i]) >= 8) {
             n--;
         }
     }
@@ -1424,7 +1424,7 @@ int PcbSync_CountJoinedPcbs(void)
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (PCB_IS_JOINED(&PCBCheckRecv_bss_805A6154[i], i, g_myPcbId - 1)) {
+        if (PCB_IS_JOINED(&g_pcbLinkSlots[i], i, g_myPcbId - 1)) {
             n++;
         }
     }
@@ -1440,8 +1440,8 @@ int PcbSync_AllKartsInValidSelectState(void)
         return 0;
     }
     for (i = 0; i < 4; i++) {
-        state = PCB_SLOT_SCENE(&PCBCheckRecv_bss_805A6154[i]);
-        if (state != 0 && state < 7 && PCBCheckRecv_bss_805A6154[i].hdr.bytes.head.role == 0 && state != 3 && state != 5) {
+        state = PCB_SLOT_SCENE(&g_pcbLinkSlots[i]);
+        if (state != 0 && state < 7 && g_pcbLinkSlots[i].hdr.bytes.head.role == 0 && state != 3 && state != 5) {
             return 0;
         }
     }
@@ -1450,7 +1450,7 @@ int PcbSync_AllKartsInValidSelectState(void)
 
 int IsSyncReached(void)
 {
-    return PCBCheckRecv_bss_805AC258[8] == g_currentSceneState;
+    return g_pcbHostSnapshots[8] == g_currentSceneState;
 }
 
 int PcbSync_AlwaysZero_Stub(void)
@@ -1459,23 +1459,23 @@ int PcbSync_AlwaysZero_Stub(void)
 }
 #undef PCB_SLOT_SCENE
 #undef PCB_IS_JOINED
-#undef PCBCheckRecv_bss_805AC258
+#undef g_pcbHostSnapshots
 
 /* ==== SyncSlot_ApplyCourseChoice.c ==== */
-#define PCBCheckRecv_bss_805AC258 ((unsigned short *)PCBCheckRecv_bss_805AC258)
+#define g_pcbHostSnapshots ((unsigned short *)g_pcbHostSnapshots)
 /*
  * SyncSlot_ApplyCourseChoice
- *   Reads the sync-slot byte at PCBCheckRecv_bss_805AC258 (delivered via msg_type 4) and
+ *   Reads the sync-slot byte at g_pcbHostSnapshots (delivered via msg_type 4) and
  *   applies the selected cup/course/lap-flag to the local race configuration.
  *
- *   Bit layout of PCBCheckRecv_bss_805AC258 (halfword):
+ *   Bit layout of g_pcbHostSnapshots (halfword):
  *     bits[10:4] = cupId  (7-bit, fed to GetCourseSelectEntry)
  *     bit[3]     = "lap shifted" flag (passed as 4th arg to SetCourseParams)
  *
  *   The selected cupId is also cached at lbl_806CF12C for later reads.
  *
  *   Held in its own TU (separate from SyncSlot.c) because SyncSlot.c declares
- *   PCBCheckRecv_bss_805AC258 as an `unsigned char[0x38]` blob to satisfy the manual asm
+ *   g_pcbHostSnapshots as an `unsigned char[0x38]` blob to satisfy the manual asm
  *   prologue in SyncSlot_Reset; this function needs the same address treated
  *   as halfword-aligned storage to reproduce the target's lhz/lbz access mix.
  */
@@ -1486,13 +1486,13 @@ extern int *GetCourseSelectEntry(int cupId);
 extern void SetCourseParams(int arg0, int arg1, int arg2, int lapShifted);
 
 int SyncSlot_ApplyCourseChoice(void) {
-    int *entry = GetCourseSelectEntry((PCBCheckRecv_bss_805AC258[0] >> 4) & 0x7f);
+    int *entry = GetCourseSelectEntry((g_pcbHostSnapshots[0] >> 4) & 0x7f);
     SetCourseParams(entry[0], entry[1], entry[2],
-                    (((unsigned char *)PCBCheckRecv_bss_805AC258)[1] >> 3) & 1);
-    lbl_806CF12C = (PCBCheckRecv_bss_805AC258[0] >> 4) & 0x7f;
+                    (((unsigned char *)g_pcbHostSnapshots)[1] >> 3) & 1);
+    lbl_806CF12C = (g_pcbHostSnapshots[0] >> 4) & 0x7f;
     return 1;
 }
-#undef PCBCheckRecv_bss_805AC258
+#undef g_pcbHostSnapshots
 
 /* ==== PcbDebugOverlay.c ==== */
 #define FKTex FKTex_p21
@@ -1576,27 +1576,27 @@ void DebugOverlay_DumpPcbState(void)
         OverlayText(1, 0, 1, lbl_8031226C, g_myPcbId, PcbListener_GetStateName(listener), listener->port);
     }
     for (i = 0; i < 4; i++) {
-        r = PCBCheckRecv_bss_805A6154[i].readIndex;
-        w = PCBCheckRecv_bss_805A6154[i].writeIndex;
+        r = g_pcbLinkSlots[i].readIndex;
+        w = g_pcbLinkSlots[i].writeIndex;
         for (pending = 0; w != r % 64; r++, pending++) {
         }
-        if (PCBCheckRecv_bss_805A6154[i].flags.byte.local == 1) {
-            OverlayText(1, 0, i + 2, lbl_80312284, PCB_FLAGS_ID(PCBCheckRecv_bss_805A6154[i].flags, half),
-                        PCBCheckRecv_bss_805A6154[i].hdr.bytes.head.role, PCB_SLOT_SCENE(&PCBCheckRecv_bss_805A6154[i]), pending);
+        if (g_pcbLinkSlots[i].flags.byte.local == 1) {
+            OverlayText(1, 0, i + 2, lbl_80312284, PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
+                        g_pcbLinkSlots[i].hdr.bytes.head.role, PCB_SLOT_SCENE(&g_pcbLinkSlots[i]), pending);
         } else {
-            primary = PCBCheckRecv_bss_805A6154[i].primary;
-            if (primary != 0 && (secondary = PCBCheckRecv_bss_805A6154[i].secondary) != 0) {
+            primary = g_pcbLinkSlots[i].primary;
+            if (primary != 0 && (secondary = g_pcbLinkSlots[i].secondary) != 0) {
                 closeCount = PcbConn_GetCloseCount(primary);
                 portCycle = PcbConn_GetPortCycle(primary);
                 secondaryName = PcbConn_GetStateName(secondary);
-                OverlayText(1, 0, i + 2, lbl_803122A8, PCB_FLAGS_ID(PCBCheckRecv_bss_805A6154[i].flags, half),
-                            PcbConn_GetStateName(PCBCheckRecv_bss_805A6154[i].primary), portCycle, closeCount,
-                            secondaryName, PCBCheckRecv_bss_805A6154[i].hdr.bytes.head.role,
-                            PCB_SLOT_SCENE(&PCBCheckRecv_bss_805A6154[i]), pending, secondary->recvRetries);
+                OverlayText(1, 0, i + 2, lbl_803122A8, PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
+                            PcbConn_GetStateName(g_pcbLinkSlots[i].primary), portCycle, closeCount,
+                            secondaryName, g_pcbLinkSlots[i].hdr.bytes.head.role,
+                            PCB_SLOT_SCENE(&g_pcbLinkSlots[i]), pending, secondary->recvRetries);
             } else {
-                OverlayText(1, 0, i + 2, lbl_803122DC, PCB_FLAGS_ID(PCBCheckRecv_bss_805A6154[i].flags, half),
+                OverlayText(1, 0, i + 2, lbl_803122DC, PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
                             PcbConn_GetStateName(primary), primary->portCycle,
-                            primary->closeCount, PCBCheckRecv_bss_805A6154[i].secondary);
+                            primary->closeCount, g_pcbLinkSlots[i].secondary);
             }
         }
     }
@@ -1761,11 +1761,11 @@ extern "C" int DrawLinkErrorOverlay(void)
 #define lbl_806D3168 lbl_806D3168
 #define lbl_806D316C lbl_806D316C
 #define memset memset
-#define g_out ((TCPConn **)PCBCheck_ProcessLinks_bss_805A6134)
-#define g_in ((TCPConn **)lbl_805A6144)
-#define g_slots ((PcbLinkSlot *)PCBCheckRecv_bss_805A6154)
+#define g_out ((TCPConn **)g_pcbOutgoingConns)
+#define g_in ((TCPConn **)g_pcbIncomingConns)
+#define g_slots ((PcbLinkSlot *)g_pcbLinkSlots)
 #define g_ring g_ringBufferBase
-#define g_snaps PCBCheckRecv_bss_805AC258
+#define g_snaps g_pcbHostSnapshots
 #define g_pcbSyncTable (*(Sync *)g_pcbSyncTable)
 /* Observed PCB storage only. Allocation types are opaque external lifetimes. */
 
@@ -1945,11 +1945,11 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 #define lbl_806D3168 lbl_806D3168
 #define lbl_806D316C lbl_806D316C
 #define memset memset
-#define g_out ((TCPConn **)PCBCheck_ProcessLinks_bss_805A6134)
-#define g_in ((TCPConn **)lbl_805A6144)
-#define g_slots ((PcbLinkSlot *)PCBCheckRecv_bss_805A6154)
+#define g_out ((TCPConn **)g_pcbOutgoingConns)
+#define g_in ((TCPConn **)g_pcbIncomingConns)
+#define g_slots ((PcbLinkSlot *)g_pcbLinkSlots)
 #define g_ring g_ringBufferBase
-#define g_snaps PCBCheckRecv_bss_805AC258
+#define g_snaps g_pcbHostSnapshots
 #define g_pcbSyncTable (*(Sync *)g_pcbSyncTable)
 extern "C" int PCBComm_Process(u8 receive, u8 send)
 {

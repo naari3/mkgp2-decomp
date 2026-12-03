@@ -49,7 +49,7 @@ typedef struct PcbLinkInfo {
     } classes;
     /* 0x08 */ unsigned char pad_08[4];
     /* 0x0C */ float value;
-    /* 0x10 */ unsigned short counters[3]; /* g_roundItemChoices */
+    /* 0x10 */ unsigned short items[3]; /* g_roundItemChoices */
     /* 0x16 */ unsigned short name[6];
     /* 0x22 */ unsigned short wins;
     /* 0x24 */ unsigned short losses;
@@ -72,7 +72,7 @@ typedef union PcbLinkFlags {
     struct { BITFIELDS4(unsigned short local:1, unsigned short upper:5, unsigned short id:3, unsigned short blocks:7) } half;
 } PcbLinkFlags;
 
-/* One cabinet's link slot (PCBCheckRecv_bss_805A6154[4]): the received
+/* One cabinet's link slot (g_pcbLinkSlots[4]): the received
  * header, a ring of 64 input samples and the two connections to that cabinet. */
 typedef struct PcbLinkSlot {
     PcbLinkHeader hdr;
@@ -90,6 +90,7 @@ typedef struct PcbLinkSlot {
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern PcbLinkSlot g_pcbLinkSlots[4]; /* one per cabinet, PCBCheckRecv.c */
 PcbLinkSlot *PcbSlot_GetByIndex(int index);
 #ifdef __cplusplus
 }
