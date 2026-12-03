@@ -54,6 +54,24 @@ C. They only fall once that has stopped.
 Pointer-to-integer casts are not here: counting them needs clang over every
 file (mkgp2-pc `pointer_width_census.py`, about 10 minutes).
 
+## Merging duplicate types
+
+Most names still counted in `type_dup_names` are views that differ on purpose,
+because the code only matches with them:
+
+- a constructor declared with other parameter types (`clNormal3D(const char *, unsigned char)`
+  against the real `FPCci`), or an opaque `char pad[N]` view next to the full layout;
+- signedness or `volatile` on one member (`ScopedTimer::m_slot`, `SpriteHandle::posMode`);
+- a destructor declared in one unit and implicit in another. A per-unit switch in the
+  shared header covers this case: `SCOPEDTIMER_OUTOFLINE_DTOR`, `WARPZONE_INSERT_UNIT`.
+
+Including a fuller header can change units that never touch the new members:
+`ResCtrl.h` brings inline code with float literals, so giving `CSParts.h` the
+full `clCSAnim` (with its `ResCtrl res`) moved `.sdata2` constants in 11 units and
+was reverted. After a header change, touch every unit that includes it (the
+build has no header dependencies) and snapshot all of them with
+`tools/at_label_remap.py` before the edit.
+
 ## History
 
 CI keeps one JSON line per main commit in `history/GNLJ82_restoration.jsonl`
