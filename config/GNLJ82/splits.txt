@@ -5661,12 +5661,12 @@ game/clCSSceneTest.cpp:
 game/autodata/rodata_8036A390.c:
 	.rodata     start:0x8036A390 end:0x8036BF90
 
-game/Sound_80167310.cpp:
+game/MnPromptPair_Prompts.cpp:
 	extab       start:0x8000FF60 end:0x8000FF88
 	extabindex  start:0x80025E38 end:0x80025E74
 	.text       start:0x80167310 end:0x801674AC
 
-game/Sound_801674AC.cpp:
+game/MnPromptPair.cpp:
 	extab       start:0x8000FF88 end:0x8000FFA0
 	extabindex  start:0x80025E74 end:0x80025E98
 	.text       start:0x801674AC end:0x80167744
@@ -5911,7 +5911,7 @@ game/mapeffect/clKPChara.cpp:
 game/autodata/data_80491200.c:
 	.data       start:0x80491200 end:0x80491230
 
-game/Scene_8016EACC.cpp:
+game/DemoVfx.cpp:
 	extab       start:0x80010628 end:0x80010668
 	extabindex  start:0x8002633C end:0x8002636C
 	.text       start:0x8016EACC end:0x8016F158
@@ -8217,7 +8217,7 @@ game/ObjGroup.c:
 	extabindex  start:0x8002A26C end:0x8002A2A8
 	.text       start:0x8021A430 end:0x8021A7BC
 
-game/fn_8021A7BC.c:
+game/clCSOrgKartModel_SetViewOffset.c:
 	.text       start:0x8021A7BC end:0x8021A7C8
 
 game/clCSOrgKartModel.cpp:

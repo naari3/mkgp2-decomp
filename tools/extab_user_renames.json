@@ -737,7 +737,7 @@
     "@384": "@etb_800104B4",
     "@385": "@eti_80026270"
   },
-  "src/game/Scene_8016EACC.cpp": {
+  "src/game/DemoVfx.cpp": {
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
