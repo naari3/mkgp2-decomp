@@ -1,12 +1,31 @@
 /* clKPBubble: placed bubbles and their shadow particles.
  * Deferred compilation emits the definitions in reverse source order.
  */
+#include "game/types/size_t.h"
+#include "game/types/HSD_JObj.h"
+#include "game/types/HSD_DObj.h"
+#include "game/types/clNormal3D.h"
 #include "game/types/clKPBubble.h"
+#include "game/types/clLavaSplash.h"
+extern "C" {
+extern char lbl_806D8B34[7], lbl_806D8B3C[5];
+extern const float lbl_806D8B30, lbl_806D8B0C;
+void DebugPrintf(const char *, ...);
+void *AllocArray(int);
+void Object_SetJObjScaleXYZ(void *,float,float,float);
+HSD_JObj *Archive_GetRootJObj(void *);
+void HSD_JObjSetFlags(HSD_JObj *,unsigned int);
+HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
+void HSD_DObjSetFlags(HSD_DObj *,int);
+void __assert(char *,int,char *);
+}
+void *operator new(size_t);
+void operator delete(void *);
+
 typedef float Mtx[3][4];
 #include "game/types/GXChannel.h"
 extern "C" {
 extern const float lbl_80495A94[];
-void Spawn__12clLavaSplashFffff(void *, float, float, float, float);
 void Vec3_Subtract(Vec3f *, Vec3f *, Vec3f *);
 void PSVECScale(Vec3f *, Vec3f *, float);
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
@@ -38,7 +57,7 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
     int k;
     HSD_DObj *d;
     DebugPrintf(" CreateMapEffect : clKPBubble\n");
-    sound = 0; modelA = 0; modelB = 0; archive = 0;
+    splash = 0; modelA = 0; modelB = 0; archive = 0;
     nodes = 0; selected = 0; slots = 0; count = 0;
     modelA = new clNormal3D("red_sphere.dat", 0);
     modelB = new clNormal3D("bubble_fire.dat", 0);
@@ -112,12 +131,12 @@ void clKPBubble::Update() {
                 it->t = 0.0f;
             }
         } else {
-            if (0.0f == it->t && sound) {
-                Spawn__12clLavaSplashFffff(sound, it->points[1].x, it->points[1].y, it->points[1].z, 5.0f);
+            if (0.0f == it->t && splash) {
+                splash->Spawn(it->points[1].x, it->points[1].y, it->points[1].z, 5.0f);
             }
             if (it->t >= 1.0f) {
-                if (sound) {
-                    Spawn__12clLavaSplashFffff(sound, it->points[2].x, it->points[2].y, it->points[2].z, 5.0f);
+                if (splash) {
+                    splash->Spawn(it->points[2].x, it->points[2].y, it->points[2].z, 5.0f);
                 }
                 it->delay = 60;
             }

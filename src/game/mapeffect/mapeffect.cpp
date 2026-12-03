@@ -499,12 +499,7 @@ struct clMoveTex : clMapEffectParts {
 #include "game/types/clDNStartCamera.h"
 #include "game/types/clDNBress.h"
 
-struct clKPBubble : clMapEffectParts {
-    clMapEffectParts *link;
-    char pad08[0x1C];
-
-    clKPBubble(HSD_JObj *);
-};
+#include "game/types/clKPBubble.h"
 #include "game/types/clLensFlare.h"
 
 #include "game/types/PartsNode.h"
@@ -711,7 +706,7 @@ inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int arg) {
         a = parts->Find(1);
         b = parts->Find(0x10);
         if (a && b) {
-            ((clKPBubble *)b)->link = a;
+            ((clKPBubble *)b)->splash = (clLavaSplash *)a;
         }
     }
     x10 = ResolveJointByName(root, "KP_castle_kp_frag_joint");

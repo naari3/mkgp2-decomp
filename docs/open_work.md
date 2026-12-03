@@ -1641,6 +1641,19 @@ piece of the port's C++ ABI bridge) and from typed members.
   is the fix, not one header. Globals left unnamed on purpose: the screen
   transition object lbl_806D109C (TransitionEffect_*, CameraEffect_Apply)
   is used in claimed auto_ONKARTHIT_block.c.
+  Second pass (lane 2, 12-03), what is left and why: the 137 dtor_8xxxxxxx
+  symbols are trivial dtors the json maps from mangled names, but most of
+  those classes are decomp-chosen (Holder8005278C, ESOwn1..7) and many
+  bodies are shared by several classes, so a mangled name would not be the
+  original's. RTTI descriptors: only the json's global: mappings can take
+  the __RTTI__ name; giving a per-unit local copy the compiler's own name
+  (identity mapping) moved sdata references in CarBodyDamage and broke the
+  link in clMnCardT0, so those keep lbl_ / data_ names. Most remaining
+  fieldNN / unkNN members are only zeroed in a ctor and never read by
+  name, so nothing shows what they hold. The module singletons
+  fn_801DB928/95C, fn_801DC630/664, fn_801DE7DC/810 (Release/Get pairs at
+  the head of the PathFollower, AIItemSlot and DriveBehavior code) are
+  named only by position, so they stay fn_.
 - Tenth round (n3 lane 1, 12-03), C++ marks, one compile each unless noted:
   - All data_order.json entries (10) retested one by one: all still needed;
     extab_order (17) and text_order (4) again all needed.
