@@ -3,30 +3,20 @@
 #include "game/FlowScene.h"
 #include "dolphin/mtx.h"
 
-struct RankingSprite {
-    int field0, layer, pad_8;
-    float x, y, sx, sy;
-    char pad1C[4];
-    float alpha;
-    char pad24[0xC];
-    RankingSprite(int, int, int);
-    RankingSprite(int, int, float, float, float, float, float, float);
-    ~RankingSprite();
-    void SetPos(float px, float py) { x = px; y = py; }
-};
+#include "game/types/Sprite.h"
 struct RankingDriver {
     char data[0x384];
     RankingDriver(int, int, Mtx, int, int, int);
     ~RankingDriver();
 };
 extern "C" {
-void Sprite_Destroy(RankingSprite *, int);
+void Sprite_Destroy(Sprite *, int);
 void KartDriver_Dtor(RankingDriver *, int);
 }
 struct RankingSpriteSlot {
-    RankingSprite *p;
+    Sprite *p;
     RankingSpriteSlot() {}
-    RankingSpriteSlot(RankingSprite *q) : p(q) {}
+    RankingSpriteSlot(Sprite *q) : p(q) {}
     ~RankingSpriteSlot() throw() { Sprite_Destroy(p, 1); }
 };
 struct RankingDriverSlot {
