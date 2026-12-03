@@ -85,11 +85,6 @@ static inline void RCCameraRelease(clShadow *camera)
 /* keep emit order = target section layout (do not sort). */
 
 /* --- extern decls --- */
-struct RevScene {
-    virtual void Slot8();
-    virtual unsigned char IsRenderReady();
-    virtual void RenderTail();
-};
 
 extern "C" {
 extern const unsigned int lbl_806DC1B0;
@@ -605,10 +600,10 @@ int clCGameWC::Update()
 void clCGameWC::Draw()
 {
     if (x40) {
-        if (((RevScene *)scene)->IsRenderReady() == 1) {
+        if (scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(*(void **)&g_drawManager));
             TransparentDraw_SortAndDispatch();
-            CObj_DebugVizPathFlush(((RevScene *)scene));
+            CObj_DebugVizPathFlush(scene);
             SceneFog_Apply();
             KartItem_RenderPipelinedWithEffects(car, 0);
             Object_RenderJObjIfWithinRange(lakitu);
@@ -624,7 +619,7 @@ void clCGameWC::Draw()
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&lbl_806D109C), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&lbl_806D109C), 4);
             HudManager_DrawMasked(hud, lbl_806DC1B0 | lbl_806DC190);
-            ((RevScene *)scene)->RenderTail();
+            scene->Render();
         }
         HudManager_DrawMasked(hud, lbl_806DC1B8);
         HudManager_DrawAll(hud);
@@ -640,7 +635,7 @@ clCGameWC::~clCGameWC()
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);
-        delete (RCVirtual *)scene;
+        delete scene;
         delete lakitu;
         delete goalCam;
         SetPlayerCarObject(0);
