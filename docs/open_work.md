@@ -1525,10 +1525,11 @@ piece of the port's C++ ABI bridge) and from typed members.
     and of the clCSSceneNextRaceBT units (NetJoin_private.h: its delete
     calls a weak empty destructor that the target keeps apart from
     dtor_800869D0, so a class of its own there).
-  - csSceneCoinMilage keeps a spelled-out ResCtrl (inline destructor in its
-    main .text; struct copies with `tail0..3`, not an array); so does
-    clFlowCard (KeyLabel_MakeResCtrl returns one by value). CreditMgr's has
-    an out-of-line destructor, ResultFx's is 4 bytes longer.
+  - ResCtrl's last four words are blendMode / blendSrc / blendDst / blendOp
+    (separate members, so struct copies stay member-wise; clFlowCard now
+    uses the header). csSceneCoinMilage keeps a spelled-out ResCtrl (inline
+    destructor in its main .text). CreditMgr's has an out-of-line
+    destructor, ResultFx's is 4 bytes longer.
   - CountText in RaceHudResultTA/clCSResultGP is clCSPartsGoal, but those
     units' `new` must not see a class operator delete (the EH cleanup
     would call a weak clCTaskInterface::operator delete).

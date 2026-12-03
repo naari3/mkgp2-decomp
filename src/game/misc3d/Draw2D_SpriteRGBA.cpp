@@ -8,7 +8,7 @@ void Draw2D_SpriteRGBA(void *dst, float x, float y, float red, float green, floa
     r.resId = id;
     r.Show(x, y, lbl_806D8A0C);
     r.SetColor(((unsigned char)(int)(lbl_806D8A10 * red) << 24) | ((unsigned char)(int)(lbl_806D8A10 * green) << 16) | ((unsigned char)(int)(lbl_806D8A10 * blue) << 8) | (unsigned char)(int)(lbl_806D8A10 * alpha));
-    if (flags & 1) { r.tail[0] = 1; r.tail[1] = 4; r.tail[2] = 1; }
+    if (flags & 1) { r.blendMode = 1; r.blendSrc = 4; r.blendDst = 1; }
     if (flags & 2) r.mode = 3;
     SpriteHandle_DrawOnce(&r, dst);
 }
