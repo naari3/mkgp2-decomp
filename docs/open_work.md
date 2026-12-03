@@ -129,6 +129,14 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
   pointer plus index, a named index, a `models` local (as Update uses earlier)
   and `g_adjCourse[g_adjCourseModels]` all put the base in r4 and the scaled
   index in r0; the target has them the other way round.
+- TaPassword_Build ShufflePacked: the same base/index register swap as
+  CourceAdj. `swap = g_taPasswordSwaps[schedule]`, `&g_taPasswordSwaps[
+  schedule]` through a row pointer, and a plain `[schedule][j][0]` loop are
+  all 14 lines off. The natural form under GC/1.3, 1.3.2r, 2.0, 2.5 and 2.6
+  is no better (1.3.2r/1.3 are far off), so it is not the compiler version.
+  Both marks are a local table (same-unit data base `addi rX,r31,N`) indexed
+  by a value scaled with mulli; whatever makes MWCC put the scaled index first
+  in the add would fix both.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
