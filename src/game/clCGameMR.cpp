@@ -73,35 +73,7 @@ struct SuikaSlot {
 #include "game/types/clCGame.h"
 struct clCamera; struct clShadow;
 struct clCGameMRCoin; struct CourseEnvironment;
-struct clCGameMR : clCGame {
-    virtual int Update();
-    virtual void Draw();
-    virtual ~clCGameMR();
-    float *courseData;
-    Destroyable *car;
-    LakituStart *lakitu;
-    CourseEnvironment *environment;
-    clCamera *scene;
-    ChallengeGoalCamera *m1C;
-    clShadow *shadow;
-    HSD_LObj *lights;
-    int x28;
-    void *hud;
-    unsigned char active, bgmOn, finished, goalReached;
-    int state, x38;
-    SuikaBallObj *m3C;
-    Gate *m40;
-    Deletable *m44, *m48;
-    float speedScale;
-    Vec3 prevPos;
-    SuikaSlot *slots;
-    clCGameMRCoin *m60;
-    GateList *bufs;
-    int coins;
-    clCGameMR();
-    void AddBallToCamera(void *cam);
-    void PrintTypeNames();
-};
+#include "game/types/clCGameMR.h"
 typedef clCGameMR SuikaBall;
 
 /* TOP-END */
