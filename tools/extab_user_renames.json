@@ -2526,7 +2526,6 @@
   "src/game/FinalLapBanner_Init.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__8Normal3DFPvi": "__ct__10clNormal3DFPCci",
     "__ct__14FinalLapBannerFPv": "FinalLapBanner_Init"
   },
   "src/game/Camera_Create.cpp": {

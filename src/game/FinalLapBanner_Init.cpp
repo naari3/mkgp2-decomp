@@ -18,7 +18,7 @@ struct HSD_JObj {
     Vec3 translate; /* 0x2C */
 };
 
-#include "game/types/Normal3D.h"
+#include "game/types/clNormal3D.h"
 
 extern "C" {
 extern const float lbl_806D3250;
@@ -61,13 +61,7 @@ static inline void set_translate(HSD_JObj *jobj, Vec3 *v)
     if (!(jobj->flags & 0x02000000)) dirty_matrix(jobj);
 }
 
-struct FinalLapBanner {
-    Normal3D *obj;
-    void *driver;
-    unsigned char active;
-
-    FinalLapBanner(void *driver);
-};
+#include "game/types/FinalLapBanner.h"
 
 FinalLapBanner::FinalLapBanner(void *drv)
 {
@@ -78,9 +72,9 @@ FinalLapBanner::FinalLapBanner(void *drv)
     data = FinalLapBanner_Init_rodata_803123B0;
     active = 0;
     if (isJapanese() == 0) {
-        obj = new Normal3D(data + 0x430, 0);
+        obj = new clNormal3D((const char *)(data + 0x430), 0);
     } else {
-        obj = new Normal3D(data + 0x444, 0);
+        obj = new clNormal3D((const char *)(data + 0x444), 0);
     }
     if (obj == 0) {
         return;
