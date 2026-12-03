@@ -13,8 +13,8 @@ extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern int Rand_RangeIntMax(int max);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
-extern void fn_8011B244(ItemObject *self, ItemWorkCommon *sub);
-extern void fn_8011AD98(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
@@ -139,14 +139,14 @@ void Item_Tick_Kamen(ItemObject *self)
             }
             break;
         case 1:
-            fn_8011B244(self, sub);
+            Item_Kamen_Homing(self, sub);
             break;
         }
         break;
     case 2:
         switch (self->mode) {
         case 0:
-            fn_8011AD98(self, sub);
+            Item_Kamen_StickToKart(self, sub);
             break;
         case 1:
             Item_TickSpinFall(self, sub);

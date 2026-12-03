@@ -49,7 +49,7 @@ extern const float lbl_806D6670; /* 180.0f */
 extern const float lbl_806D6674; /* 90.0f */
 extern const float lbl_806D6678; /* 270.0f */
 
-void fn_80105CC4(HitFlashSrc *src, HitFlashTarget *target, signed char type, float yaw)
+void Item_FireBall_SpawnHitFlash(HitFlashSrc *src, HitFlashTarget *target, signed char type, float yaw)
 {
     Vec3 dir;
     int i;

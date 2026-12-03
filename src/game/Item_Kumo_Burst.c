@@ -16,7 +16,7 @@ extern void Vec2_RotateY(void *dst, void *src, float a);
 extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
 extern char lbl_80331698[];
 
-void fn_8010BF20(ItemObject *self, unsigned char *ctx)
+void Item_Kumo_Burst(ItemObject *self, unsigned char *ctx)
 {
     Vec pos;
     Vec vel;

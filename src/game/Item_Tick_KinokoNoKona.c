@@ -5,7 +5,7 @@
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(void *slot, float scale);
-extern void fn_80100284(ItemObject *self, ItemWorkCommon *w);
+extern void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *w);
 extern unsigned char *ItemObject_SpawnWithAlias(int kind, int alias);
 extern void Vec3_Copy(void *dst, void *src);
 extern void Vec3_Scale(float s, void *dst, void *src);
@@ -77,7 +77,7 @@ void Item_Tick_KinokoNoKona(ItemObject *self)
         self->state = 1;
         self->step = 0;
     case 1:
-        fn_80100284(self, w);
+        Item_KinokoNoKona_HeldThrown(self, w);
         break;
     case 2:
         switch (self->mode) {

@@ -22,7 +22,7 @@ extern const float lbl_806D6894;
 extern const float lbl_806D6878;
 extern const float lbl_806D687C;
 
-void fn_8010DA90(ItemObject *self, ItemWorkCommon *sub)
+void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec t;
     Vec dir;

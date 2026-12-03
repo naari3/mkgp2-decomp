@@ -35,7 +35,7 @@ extern double sin(double);
 extern int g_ccClass;
 
 
-void fn_8011B244(ItemObject *self, ItemWorkCommon *sub)
+void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallResult;
     Vec posCopy;
