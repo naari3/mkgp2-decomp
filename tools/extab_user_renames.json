@@ -294,26 +294,6 @@
     "@5": "@etb_80005BA8",
     "@6": "@eti_8001F7F0"
   },
-  "src/game/NokoNoko_Update.c": {
-    "extab_NokoNoko_Update": "@etb_80011D1C",
-    "extabindex_NokoNoko_Update": "@eti_80026D74"
-  },
-  "src/game/NokoNoko_InitEntity.c": {
-    "extab_NokoNoko_InitEntity": "@etb_80011D24",
-    "extabindex_NokoNoko_InitEntity": "@eti_80026D80"
-  },
-  "src/game/NokoNoko_FindNearest.c": {
-    "extab_NokoNoko_FindNearest": "@etb_80011D2C",
-    "extabindex_NokoNoko_FindNearest": "@eti_80026D8C"
-  },
-  "src/game/NokoNoko_CheckHitAndKill.c": {
-    "extab_NokoNoko_CheckHitAndKill": "@etb_80011D34",
-    "extabindex_NokoNoko_CheckHitAndKill": "@eti_80026D98"
-  },
-  "src/game/NokoNoko_Render.c": {
-    "extab_NokoNoko_Render": "@etb_80011D3C",
-    "extabindex_NokoNoko_Render": "@eti_80026DA4"
-  },
   "src/game/NokoNoko_Init.c": {
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",

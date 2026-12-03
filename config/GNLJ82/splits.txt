@@ -6278,43 +6278,10 @@ game/autodata/data_80495C28.c:
 game/autodata/rodata_80377450.c:
 	.rodata     start:0x80377450 end:0x803776C8
 
-game/NokoNoko_Update.c:
-	extab       start:0x80011D1C end:0x80011D24
-	extabindex  start:0x80026D74 end:0x80026D80
-	.text       start:0x80187D2C end:0x801884E8
-
-game/NokoNoko_InitEntity.c:
-	extab       start:0x80011D24 end:0x80011D2C
-	extabindex  start:0x80026D80 end:0x80026D8C
-	.text       start:0x801884E8 end:0x801887BC
-
-game/NokoNoko_FindNearest.c:
-	extab       start:0x80011D2C end:0x80011D34
-	extabindex  start:0x80026D8C end:0x80026D98
-	.text       start:0x801887BC end:0x801888B8
-
-game/NokoNoko_CheckHitAndKill.c:
-	extab       start:0x80011D34 end:0x80011D3C
-	extabindex  start:0x80026D98 end:0x80026DA4
-	.text       start:0x801888B8 end:0x80188AE4
-
-game/NokoNoko_CountDefeated.c:
-	.text       start:0x80188AE4 end:0x80188B24
-
-game/NokoNoko_Render.c:
-	extab       start:0x80011D3C end:0x80011D44
-	extabindex  start:0x80026DA4 end:0x80026DB0
-	.text       start:0x80188B24 end:0x80188D0C
-
-game/NokoNoko.c:
-	extab       start:0x80011D44 end:0x80011D4C
-	extabindex  start:0x80026DB0 end:0x80026DBC
-	.text       start:0x80188D0C end:0x80188DA8
-
-game/nokonoko/NokoNoko_Shutdown.c:
-	extab       start:0x80011D4C end:0x80011D54
-	extabindex  start:0x80026DBC end:0x80026DC8
-	.text       start:0x80188DA8 end:0x80188E9C
+game/nokonoko/NokoNoko.c:
+	extab       start:0x80011D1C end:0x80011D54
+	extabindex  start:0x80026D74 end:0x80026DC8
+	.text       start:0x80187D2C end:0x80188E9C
 
 game/NokoNoko_Init.c:
 	extab       start:0x80011D54 end:0x80011DAC
