@@ -28,7 +28,7 @@ extern "C" {
  * The name lookups share the read-only table of 187 bilingual titles.
  */
 
-#include "game/types/RoundInfo.h"
+#include "game/types/RoundResult.h"
 
 typedef struct KartResult {
     unsigned char pad0[0x1F8];
@@ -37,7 +37,6 @@ typedef struct KartResult {
 
 extern int g_gameMode;
 extern int GetDisplayBufferIndex(void);
-extern RoundInfo *RoundResult_GetInstance(void);
 
 extern int RankLog_bss_806D13EC;
 extern int RankLog_bss_806D13F0;
@@ -1007,7 +1006,7 @@ void TitleTracker_ResetPerRound(void *self, int slot, int newRound)
 {
     if (IsLocalSlot(slot) == 1) {
         if (newRound == 1 && RankLog_bss_806D13EC > 0) {
-            if (RoundResult_GetInstance()->lapB == RoundResult_GetInstance()->lapA) {
+            if (RoundResult_GetInstance()->coinGoal == RoundResult_GetInstance()->coins) {
                 g_technicalTitleGrade = 0;
             }
         }

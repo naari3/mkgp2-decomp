@@ -10,6 +10,7 @@
 
 #include "game/FlowScene.h"
 #include "game/types/PlayerData.h"
+#include "game/types/RoundResult.h"
 
 #include "game/types/FlowPanel.h"
 
@@ -29,15 +30,6 @@ struct MsgParam {
     int g;
 };
 
-struct RoundResult {
-    unsigned char pad00[2];
-    unsigned char pending;
-    unsigned char pad03;
-    int cup;
-    int round;
-    char pad0C[8];
-    unsigned char done;
-};
 
 struct ItemDisplay;
 struct RankLog;
@@ -94,7 +86,6 @@ void ItemDisplay_Hide(ItemDisplay *d);
 void UiSE_CountdownTick(int t);
 void TitleStats_ResetRaceStagingState(RankLog *log);
 void RankLog_OnRoundComplete(RankLog *log);
-RoundResult *RoundResult_GetInstance(void);
 void DebugPrintf(const char *fmt, ...);
 int sprintf(char *buf, const char *fmt, ...);
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);

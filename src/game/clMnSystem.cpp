@@ -10,19 +10,20 @@ extern const unsigned int SceneBase_RTTI_806D0308[2];
 void *__dynamic_cast(void *object, int offset, const void *toType, const void *fromType, int isReference);
 }
 
-static inline int SelectCardMode(CardConfig *cfg) {
+static inline int SelectCardMode(RoundResult *cfg) {
     int mode = 1;
-    if (cfg->f02) mode = 2;
+    if (cfg->hasNext) mode = 2;
     return mode;
 }
 
 clMnSystem::clMnSystem() : task(0), state(0) {
-    CardConfig *cfg;
+    RoundResult *cfg;
     PcbLink_GetInstance();
     clButtonLamp *d = PcbLink_GetInstance();
     d->enabled = 1;
-    cfg = RoundResult_GetInstance(clMnSetting_GetInstance());
-    if (cfg->f0E == 0) {
+    clMnSetting_GetInstance();
+    cfg = RoundResult_GetInstance();
+    if (cfg->flagE == 0) {
         lbl_806D1A30 = 0;
         g_playConfirmed = 0;
         state = 0;
@@ -33,7 +34,7 @@ clMnSystem::clMnSystem() : task(0), state(0) {
         }
         role = g_localPcbRole;
         g_playConfirmed = 1;
-        if (cfg->f0F) {
+        if (cfg->flagF) {
             state = 1;
         } else {
             state = 3;

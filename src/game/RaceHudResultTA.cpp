@@ -168,7 +168,7 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     f30 = lbl_806D7E00;
     rank = TaRecord_GetLastInsertedRank();
     noRecord = fn_80169DF0();
-    ghostAppeared = RoundResult_GetInstance()[1];
+    ghostAppeared = RoundResult_GetInstance()->firstClear;
     ghostMsg = 0;
     for (i = 0; i < 6; i++) {
         name[i] = 0;

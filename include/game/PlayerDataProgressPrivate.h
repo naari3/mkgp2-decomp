@@ -7,7 +7,7 @@ typedef struct PlayerProgress {
     unsigned char visited[2][32];
 } PlayerProgress;
 extern int g_cupId, g_reverseRoundFlag, g_ccClass, g_longRoundFlag;
-extern unsigned char *RoundResult_GetInstance(void);
+#include "game/types/RoundResult.h"
 
 #include "game/types/PlayerData.h"
 static inline int CupRank(PlayerData *p, int cc, int cup) {

@@ -10,7 +10,7 @@
 
 #include "game/types/clMnSetting.h"
 
-#include "game/types/CardConfig.h"
+#include "game/types/RoundResult.h"
 
 #include "game/types/clButtonLamp.h"
 
@@ -35,7 +35,6 @@ extern void *lbl_803FDF40[];
 void *Alloc(unsigned long size);
 clMnSetting *clMnSetting_GetInstance(void);
 void clMnCardInfo_Reset(clMnSetting *mgr);
-CardConfig *RoundResult_GetInstance(clMnSetting *mgr);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void fn_8011F86C(void);
 void SpriteHandle_ResetAll(void);

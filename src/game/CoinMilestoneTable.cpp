@@ -43,7 +43,6 @@ typedef struct CoinRodata {
 } CoinRodata;
 
 
-#include "game/types/RaceResult.h"
 
 #include "game/types/RankSlot.h"
 

@@ -250,7 +250,7 @@ extern "C" {
 extern const float lbl_806D8894;
 unsigned char ServiceEnable_Get(void);
 unsigned char ServiceValue_Get(void);
-int *RoundResult_GetInstance(void);
+#include "game/types/RoundResult.h"
 void *CupRoundTable_GetInstance(void);
 int CupRoundTable_GetCourse(void *p, int a, int b);
 int CupRoundTable_GetVariant(void *p, int a, int b);
@@ -268,8 +268,8 @@ inline clCSSceneNextRace::clCSSceneNextRace() {
     timer = lbl_806D8894;
     service = 1;
     if (!ServiceEnable_Get() || ServiceValue_Get() == 1) service = 0;
-    a = RoundResult_GetInstance()[1];
-    b = RoundResult_GetInstance()[2];
+    a = RoundResult_GetInstance()->nextCup;
+    b = RoundResult_GetInstance()->nextRound;
     c = -1;
     d = -1;
     item = 0;

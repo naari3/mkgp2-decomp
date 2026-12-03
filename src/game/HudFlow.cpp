@@ -32,7 +32,7 @@ void clResultType00::Enter(unsigned int state) {
         case 4:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,ClSound_GetBgmVolume()); }
             FlashFx_Restart(g_flashFx); self->child=clRsContinueGP_Create(); break;
-        case 5: self->child=clCSSceneEnding_Create(RoundResult_GetInstance()->index); break;
+        case 5: self->child=clCSSceneEnding_Create(RoundResult_GetInstance()->ending); break;
         case 6:
             if (clStream_IsPlaying(1)) clStream_stop(1);
             RoundResult_Destroy(); self->child=(HudChild *)new clGameOver; break;
@@ -44,14 +44,14 @@ void clResultType00::Leave(unsigned int state) {
     clResultType00 *self=this;
     if (self->child) {
         switch (state) {
-        case 0: if (RoundResult_GetInstance()->flag) self->state=-1; else self->state=2; break;
+        case 0: if (RoundResult_GetInstance()->challengeShown) self->state=-1; else self->state=2; break;
         case 1: self->state=2; break;
         case 2:
             self->state=4;
-            if (RoundResult_GetInstance()->mode == 1 && g_roundIndex != 3 && g_roundIndex != 7 && g_cupId < 9) {
+            if (RoundResult_GetInstance()->rankImproved == 1 && g_roundIndex != 3 && g_roundIndex != 7 && g_cupId < 9) {
                 FlashFx_FadeOut(g_flashFx); self->state=3;
             }
-            if ((unsigned char)(RoundResult_GetInstance()->index >= 0) == 1) {
+            if ((unsigned char)(RoundResult_GetInstance()->ending >= 0) == 1) {
                 if (clStream_IsPlaying(1)) clStream_stop(1);
                 self->state=5;
             }
