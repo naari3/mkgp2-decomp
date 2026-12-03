@@ -580,9 +580,7 @@ float *velocity = (float *)((char *)item + 0xC4);
 
 /* ==== game/ItemHoming.c (0x800d9d74) ==== */
 #pragma use_lmw_stmw on
-typedef struct Float3 {
-float value[3];
-} Float3;
+#include "game/types/Float3.h"
 typedef struct ItemHomingView {
 char pad0[0xA0];
 Vec position;
@@ -1253,8 +1251,11 @@ unsigned char pad_04[0xB0];
 HitDriver *driver;
 } HitRaceSlot;
 typedef struct HitItem HitItem;
+/* An ItemObject seen from this part (ItemObject.h cannot be included here:
+ * a later part defines ItemBehavior itself). kind_01C is sprite.cls,
+ * radiusScale is scale. */
 struct HitItem {
-signed char state;
+signed char inUse;
 unsigned char pad_001[0x7];
 int kind;
 unsigned char pad_00C[0x10];
