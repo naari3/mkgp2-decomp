@@ -9647,8 +9647,6 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__9CountTextFii": "__ct__13clCSPartsGoalFii",
-    "__ct__8StrDigitFPc": "__ct__22clCSPartsResultTimeNumFi",
-    "__ct__8StrGaugeFv": "__ct__20clCSPartsResultStageFv",
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
     "m20__20clCSPartsAppearGhostFv": "fn_8014AC48",
     "__RTTI__18clCSPartsMsgWindow": "data_8048EEE8_data_806CF800",

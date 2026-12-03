@@ -22,10 +22,7 @@ static const CSAnimKey CSPartsResultTimeNum_rodata_80361C74[4] = {
     { CSANIM_GOTO, 0, 0, 0, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f }
 };
 
-struct clCSPartsResultTimeNum : clCSParts {
-    clCSPartsResultTimeNum(int res);
-    virtual ~clCSPartsResultTimeNum();
-};
+#include "game/types/clCSPartsResultTimeNum.h"
 
 clCSPartsResultTimeNum::clCSPartsResultTimeNum(int res) {
     PreloadResource(res);

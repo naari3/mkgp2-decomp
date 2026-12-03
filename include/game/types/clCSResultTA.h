@@ -18,8 +18,8 @@ public:
     float time;
     float f30;
     CountText *text;
-    clCSParts *gauge;      /* a StrGauge */
-    clCSParts *digits[9];  /* StrDigit */
+    clCSParts *gauge;      /* clCSPartsResultStage */
+    clCSParts *digits[9];  /* clCSPartsResultTimeNum */
     clCSPartsAppearGhost *ghostMsg;
     int f64;
     SpritePairOwner *box;

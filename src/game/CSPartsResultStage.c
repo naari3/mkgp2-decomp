@@ -75,14 +75,7 @@ static const int lbl_80361B84[17][2] = {
     {0x1A7C, 0x1A7D},
 };
 
-struct clCSPartsResultStage : clCSParts {
-    int mode;
-    int cup;
-    int longRound;
-
-    clCSPartsResultStage();
-    virtual ~clCSPartsResultStage();
-};
+#include "game/types/clCSPartsResultStage.h"
 
 clCSPartsResultStage::clCSPartsResultStage() {
     if (g_gameMode == 0) {

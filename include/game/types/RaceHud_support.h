@@ -109,7 +109,7 @@ extern const float lbl_806D7D68;
 void StrPcb_ClearStatusBits(void *p, int bits);
 void SpritePairOwner_dtor(void *p, int flag);
 int TaRecord_GetLastInsertedRank(void);
-char *Time_GetClockDigit(int n, float t);
+int Time_GetClockDigit(int n, float t);
 unsigned char fn_80169DF0(void);
 void SpritePairOwner_SetFrontHandlePos(struct SpritePairOwner *p, float x, float y);
 void SpritePairOwner_SetFrontPos(struct SpritePairOwner *p, float x, float y);
