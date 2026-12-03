@@ -21,16 +21,7 @@ BuiltinCObjDesc OrthoCam_data_8048E510 = {
  * right) like HSD_CObjSetOrtho.
  */
 
-typedef struct HSDClassInfo {
-    unsigned char pad[0x30];
-    void (*release) (void *obj);
-    void (*destroy) (void *obj);
-} HSDClassInfo;
-
-typedef struct HSDObj {
-    HSDClassInfo *info;
-    unsigned short ref_count;
-} HSDObj;
+#include "game/types/HsdRefObj.h"
 
 typedef struct CamView {
     unsigned char active;
@@ -43,7 +34,7 @@ typedef struct CamView {
 
 typedef struct CamHolder {
     int pad0;
-    HSDObj *obj;
+    HsdRefObj *obj;
 } CamHolder;
 
 extern float lbl_806D74A0;
@@ -126,22 +117,22 @@ CamView *OrthoCam_GetView(void) {
     return OrthoCam_bss_806D1554;
 }
 
-static inline int HSDObj_RefDec(HSDObj *o) {
-    unsigned char ret = o->ref_count == (unsigned short)-1;
+static inline int HSDObj_RefDec(HsdRefObj *o) {
+    unsigned char ret = o->ref == (unsigned short)-1;
     if (ret) {
         return ret;
     }
-    return (unsigned char)(o->ref_count-- == 0);
+    return (unsigned char)(o->ref-- == 0);
 }
 
-static inline void HSDObj_Release(HSDObj *o) {
+static inline void HSDObj_Release(HsdRefObj *o) {
     if (o) {
-        o->info->release(o);
-        o->info->destroy(o);
+        o->klass->release(o);
+        o->klass->destroy(o);
     }
 }
 
-static inline void HSDObj_Unref(HSDObj *o) {
+static inline void HSDObj_Unref(HsdRefObj *o) {
     if (o == 0) {
         return;
     }

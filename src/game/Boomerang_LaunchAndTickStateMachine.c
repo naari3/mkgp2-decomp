@@ -9,10 +9,7 @@
 #include "game/types/BoomerangWork.h"
 #include "game/types/Vec.h"
 
-typedef struct PaceKey {
-    float t[4];
-    float v[4];
-} PaceKey;
+#include "game/types/PaceKey.h"
 
 #include "game/types/BoomerangWork.h"
 
