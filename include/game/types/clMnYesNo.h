@@ -8,12 +8,12 @@
  * holding the two option buttons and a blinking cursor.
  *
  *   clMnTaskInterface
- *     clMnYesNoWindow    (__vt__9clCGameKP __vt__15clMnYesNoWindow, size 0x24)
- *     clMnCdAllow  (__vt__9clCGameKP __vt__11clMnCdAllow, size 0x28)
- *     clMnCdAllowDraw   (__vt__9clCGameKP __vt__15clMnCdAllowDraw, size 0x2C)
- *     clMnYesNoInterface  (ctor __ct__18clMnYesNoInterfaceFibii, __vt__9clCGameKP __vt__18clMnYesNoInterface, size 0x6C)
- *       clMnSelYes (__vt__9clCGameKP __vt__10clMnSelYes, size 0x84)
- *       clMnSelNo (__vt__9clCGameKP __vt__9clMnSelNo, size 0x74)
+ *     clMnYesNoWindow    (vtable __vt__15clMnYesNoWindow, size 0x24)
+ *     clMnCdAllow  (vtable __vt__11clMnCdAllow, size 0x28)
+ *     clMnCdAllowDraw   (vtable __vt__15clMnCdAllowDraw, size 0x2C)
+ *     clMnYesNoInterface  (ctor __ct__18clMnYesNoInterfaceFibii, vtable __vt__18clMnYesNoInterface, size 0x6C)
+ *       clMnSelYes (vtable __vt__10clMnSelYes, size 0x84)
+ *       clMnSelNo (vtable __vt__9clMnSelNo, size 0x74)
  */
 
 extern "C" {

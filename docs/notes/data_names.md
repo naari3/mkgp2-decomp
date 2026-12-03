@@ -10,7 +10,7 @@ from its users, keeping the address:
 
 | Users | Name |
 |---|---|
-| __vt__9clCGameKP / RTTI a TU maps a class to (extab_user_renames.json) | `<Class>_vtable_<ADDR>`, `<Class>_RTTI_<ADDR>` |
+| vtable / RTTI a TU maps a class to (extab_user_renames.json) | `<Class>_vtable_<ADDR>`, `<Class>_RTTI_<ADDR>` |
 | one named function | `<Function>_<kind>_<ADDR>` |
 | methods of one class only | `<Class>_<kind>_<ADDR>` |
 | functions of one unit (unit has a real name) | `<Unit>_<kind>_<ADDR>` |
@@ -33,8 +33,8 @@ Work in flight that still uses an old `lbl_` name: after rebasing, run
 tools/data_names_map.tsv, in files that differ from origin/main and in
 untracked files) or `fixup FILE...`.
 
-Do not use the mangled `__vt__...` name for a __vt__9clCGameKP symbol: a TU that emits
-its own weak copy of that __vt__9clCGameKP then defines it twice (link error).
+Do not use the mangled `__vt__...` name for a vtable symbol: a TU that emits
+its own weak copy of that vtable then defines it twice (link error).
 
 ## Names chosen by reading the users (2026-11-10)
 

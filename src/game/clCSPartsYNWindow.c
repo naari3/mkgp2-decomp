@@ -36,16 +36,10 @@ void UiSE_CountdownTick(int n);
 void UiSE_SelectChange(void);
 extern const float lbl_806D7B58;
 extern const float lbl_806D7B5C;
-void fn_801674AC(void *p);
-extern void fn_801675A4(void *p);
 void Draw2D_SpriteScaledRGBA(int ctx, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, int a, int b);
 extern void clMnTimeSprTask_SetTimer(struct Countdown *c, int timer);
 extern void CSParts_PlayTrack1(LapItem *p);
 extern void CSParts_PlayTrack0(LapItem *p);
-extern void fn_80167310(void *p);
-extern void fn_8016733C(void *p);
-extern void fn_801673A8(void *p);
-extern void fn_801673D4(void *p);
 extern void UiSE_Decide2(void);
 extern void clMnTimeSprTask_SetPos(struct Countdown *c, float x, float y);
 extern struct Countdown *clMnTimeSprTask_Create(int a, int b);
@@ -91,8 +85,7 @@ inline bool Countdown_Tick(Countdown *c) {
 #include "game/CSParts.h"
 #include "game/types/VObj14.h"
 extern "C" void YnSelectSound(void *);
-extern "C" void fn_801676AC(void *, int);
-struct LapHudText { int f0, f4, f8; LapHudText(int); };
+#include "game/types/MnPromptPair.h"
 #include "game/types/clCSPartsWindowArrow.h"
 class clCSPartsYNWindow : public clCSPartsInerface {
 public:
@@ -102,7 +95,7 @@ public:
     XfSlot slots[2];
     int timer;
     Countdown *cd;
-    LapHudText *text;
+    MnPromptPair *prompts;  /* pedal and wheel prompts */
     clCSPartsWindowArrow *arrow;
     clCSPartsYNWindow(int n);
     virtual ~clCSPartsYNWindow();
@@ -153,7 +146,7 @@ bool clCSPartsYNWindow::IsReady()
 void clCSPartsYNWindow::Render()
 {
     clCSPartsYNWindow *self = this;
-    fn_801674AC(self->text);
+    MnPromptPair_Draw(self->prompts);
     if (self->cd) {
         if (Countdown_Tick(self->cd)) {
             ((VObjC *)self->cd)->v14();
@@ -233,7 +226,7 @@ void clCSPartsYNWindow::Draw()
         clMnTimeSprTask_SetTimer(self->cd, self->timer);
         ((VObjC *)self->cd)->v10();
     }
-    fn_801675A4(self->text);
+    MnPromptPair_Update(self->prompts);
     ((LapItem *)self->arrow)->Update();
     ((LapItem *)self->arrow)->Draw();
 }
@@ -260,8 +253,8 @@ void clCSPartsYNWindow::Update()
         if ((self->modeTimer += 1.0f) >= 15.0f) {
             self->mode = 1;
             self->modeTimer = 0.0f;
-            fn_801673D4(self->text);
-            fn_8016733C(self->text);
+            MnPromptPair_ShowPedal(self->prompts);
+            MnPromptPair_ShowHandle(self->prompts);
             if (self->cd == 0) {
                 self->cd = clMnTimeSprTask_Create(0, 0);
                 clMnTimeSprTask_SetPos(self->cd, 586.0f, 55.0f);
@@ -338,8 +331,8 @@ void clCSPartsYNWindow::Update()
                 self->mode = 4;
             }
             self->modeTimer = 0.0f;
-            fn_801673A8(self->text);
-            fn_80167310(self->text);
+            MnPromptPair_ClosePedal(self->prompts);
+            MnPromptPair_CloseHandle(self->prompts);
             UiSE_Decide2();
         }
         break;
@@ -532,7 +525,7 @@ extern "C" void clCSPartsYNWindow_SetTimer(clCSPartsYNWindow *self, int v) {
 
 clCSPartsYNWindow::~clCSPartsYNWindow() {
     if (cd != 0) ((VObjC *)cd)->vC();
-    fn_801676AC(text, 1);
+    MnPromptPair_dtor(prompts, 1);
     delete arrow;
 }
 clCSPartsYNWindow::clCSPartsYNWindow(int n) {
@@ -542,7 +535,7 @@ clCSPartsYNWindow::clCSPartsYNWindow(int n) {
     cur = n;
     timer = 1200;
     cd = 0;
-    text = new LapHudText(0);
+    prompts = new MnPromptPair(0);
     arrow = new clCSPartsWindowArrow;
     arrow->SetLayer(obj);
     for (i = 0; i < 2; i++) {

@@ -1,4 +1,4 @@
-/* TextManager's out-of-line constructor (fn_80149214) is not emitted here. */
+/* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
 #define TEXTMANAGER_EXTERN_CTOR
 /*
  * clCSSceneAccoladeTA: the time attack result scene (lap time, rank, record

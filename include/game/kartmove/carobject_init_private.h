@@ -5,7 +5,7 @@
 
 struct MovementSettings {
     int speedClass;
-    float progress, field10, throttle, field18, field1c;
+    float progress, driveSpeed, throttle, field18, field1c;
     unsigned char capped, reverse;
     bool clamp;
     unsigned char pad_23;
@@ -51,10 +51,10 @@ struct CarMovementInit {
     MovementVector v298, v2a4, v2b0;
     unsigned char jumping, airborne, landed, pad2bf;
     int field2c0, flagsL, flagsR, pad2cc, pad2d0;
-    float field2d4, speedScale;
+    float maxFallSpeed, speedScale;
     unsigned char field2dc, pad2dd[3];
     float coinBonus, boostSpeed, boostAccel, boostGrip, mueScale, spdScale, field2f8;
-    unsigned char field2fc, field2fd, field2fe, pad2ff;
+    unsigned char field2fc, field2fd, atTargetSpeed, pad2ff;
     float scale;
     MovementVector v304, v310;
     int pad31c;

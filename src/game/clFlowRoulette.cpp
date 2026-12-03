@@ -3,10 +3,10 @@
    them one after another and the picks are kept for the race.
 
    One original TU, 0x801CB620..0x801CCAAC. Its .data starts with the three
-   weighted tables and their pointer array, then the base list and __vt__9clCGameKP;
+   weighted tables and their pointer array, then the base list and vtable;
    .rodata holds the table sizes and then the RTTI names; .sdata the sprite
    group descriptors and then the two RTTI records. Built with GC/2.6
-   -RTTI on -rostr -inline deferred,auto, so the compiler emits the __vt__9clCGameKP,
+   -RTTI on -rostr -inline deferred,auto, so the compiler emits the vtable,
    base list and RTTI, and generates the functions last to first: they are
    defined below in reverse address order. The weak FlowChildOwner dtor
    (dtor_801CCA30) is emitted right after the constructor, which needs it for

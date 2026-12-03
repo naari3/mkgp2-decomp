@@ -1,4 +1,4 @@
-/* TextManager's out-of-line constructor (fn_80149214) is not emitted here. */
+/* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
 #define TEXTMANAGER_EXTERN_CTOR
 /*
  * csSceneCoinMilage.cpp (0x8021F088..0x80224ECC): clCSSceneCoinMilage, the
@@ -13,13 +13,13 @@
 #include <memory>
 /*
  * 0x8021F088..0x80224ECC: csSceneCoinMilage.cpp, clCSSceneCoinMilage
- * (__vt__9clCGameKP __vt__19clCSSceneCoinMilage, base clSceneInterface __vt__16clSceneInterface).
+ * (vtable __vt__19clCSSceneCoinMilage, base clSceneInterface __vt__16clSceneInterface).
  *
  * After a race the scene rains coins, adds up the coins earned this game
  * into the coin mileage, then walks through every item the new mileage
  * unlocks and finally shows how many coins are left to the next one.
  *
- * The menu nodes it draws (nsMenuUtil::clMenuNode, __vt__9clCGameKP __vt__Q210nsMenuUtil10clMenuNode):
+ * The menu nodes it draws (nsMenuUtil::clMenuNode, vtable __vt__Q210nsMenuUtil10clMenuNode):
  * clGetCoinLine / clGetSumLine (one line of the coin breakdown),
  * clCoinPerfect (the "perfect" bonus) and clGetCoinSum (the mileage total).
  */
@@ -89,7 +89,7 @@ struct TextSprite {
     ~TextSprite() {}
 };
 
-/* 0x230-byte text manager (ctor fn_80149214, dtor dtor_800869D0). */
+/* 0x230-byte text manager (ctor __ct__11TextManagerFv, dtor dtor_800869D0). */
 #include "game/types/TextManager.h"
 
 /* 0x20-byte 3D model (ctor __ct__9clCSModelFPvUc). */
@@ -424,7 +424,7 @@ static inline unsigned int PackColor(int r, int g, int b, int a) {
 inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
 typedef nsMenuUtil::clMenuNode FadeObj;
 
-/* nsMenuUtil::clFilterNode: a full screen colour fill (__vt__9clCGameKP __vt__Q210nsMenuUtil12clFilterNode). */
+/* nsMenuUtil::clFilterNode: a full screen colour fill (vtable __vt__Q210nsMenuUtil12clFilterNode). */
 namespace nsMenuUtil {
 struct clFilterNode : FadeObj {
     unsigned char r;

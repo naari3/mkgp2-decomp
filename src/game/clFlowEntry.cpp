@@ -1,6 +1,6 @@
 /* clFlowEntry: Draw, Update, destructor and constructor, 0x801BA318..0x801BA9A0.
  * Deferred compilation emits the definitions below in reverse source order.
- * The compiler owns the __vt__9clCGameKP, base list, RTTI records and class-name pool;
+ * The compiler owns the vtable, base list, RTTI records and class-name pool;
  * per-TU symbol bridges retain the names used by the other flow units.
  */
 #include "game/FlowScene.h"

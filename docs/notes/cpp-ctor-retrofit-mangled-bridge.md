@@ -26,7 +26,7 @@ rename** して橋渡しする。ServiceMenu_Page.c の実例:
 __ct__11ServiceMenuFi     -> ServiceMenu_Init        (ctor 定義自体)
 __ct__12GameModeBaseFv    -> GameMode_BaseInit       (暗黙の base ctor call)
 __dt__12GameModeBaseFv    -> __dt__11clJobRunnerFv           (DESTROYBASE の dtor 参照)
-__vt__11ServiceMenu       -> CardCreate_Page_data_803FDE64            (__vt__9clCGameKP store)
+__vt__11ServiceMenu       -> CardCreate_Page_data_803FDE64            (vtable store)
 __ct__14DisplayContextFv  -> DisplayContext_Init     (new DisplayContext)
 __ct__6SpriteFiiff        -> SpriteAnim_Create             (new Sprite(...))
 __nw__FUl                 -> Alloc                   (operator new)
@@ -38,10 +38,10 @@ __dl__FPv                 -> MemoryManager_TimedFree (operator delete)
 
 ## 個別テクニック
 
-1. **__vt__9clCGameKP を emit させない**: class に「declared だが全 repo で未定義の
+1. **vtable を emit させない**: class に「declared だが全 repo で未定義の
    non-inline virtual」(key function) を 1 つ置く。CW は key function の定義
-   TU に __vt__9clCGameKP を emit するので、未定義なら参照は external のまま →
-   redefine-sym で元 binary の __vt__9clCGameKP symbol (lbl_*) に解決させる
+   TU に vtable を emit するので、未定義なら参照は external のまま →
+   redefine-sym で元 binary の vtable symbol (lbl_*) に解決させる
 2. **base class モデル**: `struct Base { Base(); virtual ~Base(); }` で
    vptr が offset 0、derived member は +4 から。base ctor / dtor は宣言のみ
    (extern 実体に rename で解決)
@@ -108,12 +108,12 @@ clMnCard_Create factory: canonical SceneListImpl + VHolder<FlowSceneList> and Fl
 ## c2_i2_8020007c_20261105
 Source: Codex worker c2_i2_8020007c_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 7 fn / 752 B.
 
-Countdown TU 8020007C has reversed EH ordering from ctor 80200240 through tail weak dtors 80201E8C..802020B8: their EH entries sit at 80018274, 8001829C, 800184E4, 8001856C, 80018594. Only first factory/dtor pair is a safe leading cut. Yes/no exact Draw/delete/factory functions isolate cleanly. Existing FlowYesNo/FlowCountdown declarations also emit unmatched __vt__9clCGameKP/RTTI data when relevant method definitions or dynamic_cast are present; a 100% text score is insufficient to promote those TUs.
+Countdown TU 8020007C has reversed EH ordering from ctor 80200240 through tail weak dtors 80201E8C..802020B8: their EH entries sit at 80018274, 8001829C, 800184E4, 8001856C, 80018594. Only first factory/dtor pair is a safe leading cut. Yes/no exact Draw/delete/factory functions isolate cleanly. Existing FlowYesNo/FlowCountdown declarations also emit unmatched vtable/RTTI data when relevant method definitions or dynamic_cast are present; a 100% text score is insufficient to promote those TUs.
 
 ## c2_b2_popups_20261105
 Source: Codex worker c2_b2_popups_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-CW GC/2.6 selects an earlier defined non-inline virtual as __vt__9clCGameKP key even when an undefined _key is declared last. Moving the undefined derived _key before other declarations suppresses extra __vt__9clCGameKP/RTTI emission while preserving inherited virtual slots and exact text (RacePopups, SpeedHud). SpeedHud ctor requires ResCtrl rc to remain alive through new GaugeMark(layer); moving that statement into rc scope preserves text and exactly reproduces nested EH cleanup ordering.
+CW GC/2.6 selects an earlier defined non-inline virtual as vtable key even when an undefined _key is declared last. Moving the undefined derived _key before other declarations suppresses extra vtable/RTTI emission while preserving inherited virtual slots and exact text (RacePopups, SpeedHud). SpeedHud ctor requires ResCtrl rc to remain alive through new GaugeMark(layer); moving that statement into rc scope preserves text and exactly reproduces nested EH cleanup ordering.
 
 ## c2_b2_popups_20261105
 Source: Codex worker c2_b2_popups_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -123,7 +123,7 @@ RacePopups/SpeedHud rescue resume: 100% individual function objdiff plus exact o
 ## c2_b3_8021550c_20261105
 Source: Codex worker c2_b3_8021550c_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 20 fn / 6360 B.
 
-For these native rescue TUs, placing the undefined virtual key declaration before the first defined non-inline virtual suppresses derived __vt__9clCGameKP emission without changing inherited dispatch slots or primary text. Explicit scopes around sequential ResCtrl locals reproduce target constructor EH lifetimes while empty destructors preserve all instruction bytes. Owned EH is exact even though objdiff whole-section scores fall due to appended weak destructor copies.
+For these native rescue TUs, placing the undefined virtual key declaration before the first defined non-inline virtual suppresses derived vtable emission without changing inherited dispatch slots or primary text. Explicit scopes around sequential ResCtrl locals reproduce target constructor EH lifetimes while empty destructors preserve all instruction bytes. Owned EH is exact even though objdiff whole-section scores fall due to appended weak destructor copies.
 
 ## c2_b1_banner_20261105
 Source: Codex worker c2_b1_banner_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 22 fn / 8604 B.
@@ -138,7 +138,7 @@ Rescue of existing NonMatching TUs must check retained function emission order, 
 ## c2_b5_80207324_20261105
 Source: Codex worker c2_b5_80207324_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 33 fn / 8244 B.
 
-Rescue of anon_801FEBD8 / anon_80202148 / anon_80207324: correct VHolder<FlowFaderF/I> mangled length is 21. Map implicit FlowFaderI destructor to __dt__12clIntCounterFv (target __vt__9clCGameKP __vt__12clIntCounter). Append weak destructor EH after owned entries in extab_order. Local synthetic RTTI can retain duplicate .data/.sdata even when text objdiff is 100%; explicit calls to the same CW dynamic-cast runtime with external target RTTI records removed all such sections while preserving every function at 100%. Full-link acceptance remains pending.
+Rescue of anon_801FEBD8 / anon_80202148 / anon_80207324: correct VHolder<FlowFaderF/I> mangled length is 21. Map implicit FlowFaderI destructor to __dt__12clIntCounterFv (target vtable __vt__12clIntCounter). Append weak destructor EH after owned entries in extab_order. Local synthetic RTTI can retain duplicate .data/.sdata even when text objdiff is 100%; explicit calls to the same CW dynamic-cast runtime with external target RTTI records removed all such sections while preserving every function at 100%. Full-link acceptance remains pending.
 
 ## c2_b5_80207324_20261105
 Source: Codex worker c2_b5_80207324_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 33 fn / 8244 B.
@@ -153,12 +153,12 @@ Per-function objdiff 100% plus primary EH equality do not prove TU text placemen
 ## c2_i6_8020bd68_20261105
 Source: Codex worker c2_i6_8020bd68_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 28 fn / 6940 B.
 
-Rescue of these four near-exact TUs: preserve exact runs, isolate NM bodies at accepted extab boundaries, bridge actual VHolder length 21 destructors, declare owned extab/index order with weak copies last, and map compiler @ symbols to target @etb/@eti. An undefined first-declared virtual key in a derived private class suppresses __vt__9clCGameKP emission without changing inherited virtual slots; a key declared after the destructor did not suppress emission. Popup inline helper dynamic_cast expressions emit RTTI even when unused, so restrict those helpers to the NM TU that uses them. DNFlash rodata string symbol sizes must match target sizes, with final zero gap kept in .rodata; bytes and all sections then match 100%.
+Rescue of these four near-exact TUs: preserve exact runs, isolate NM bodies at accepted extab boundaries, bridge actual VHolder length 21 destructors, declare owned extab/index order with weak copies last, and map compiler @ symbols to target @etb/@eti. An undefined first-declared virtual key in a derived private class suppresses vtable emission without changing inherited virtual slots; a key declared after the destructor did not suppress emission. Popup inline helper dynamic_cast expressions emit RTTI even when unused, so restrict those helpers to the NM TU that uses them. DNFlash rodata string symbol sizes must match target sizes, with final zero gap kept in .rodata; bytes and all sections then match 100%.
 
 ## c2_b6_8020d1c0_20261105
 Source: Codex worker c2_b6_8020d1c0_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 32 fn / 10276 B.
 
-FaceEffect GC/2.6 needs -rostr and -inline deferred for target __vt__9clCGameKP-before-jumptable ordering. Deferred emits out-of-line definitions in reverse order, so reverse source definitions verbatim; verify linked text layout after weak destructor discard, not just symbol objdiff percentages. Pencil resource must be an expression string literal so it emits after RTTI name. Identify packed resource tables separately in symbols.txt.
+FaceEffect GC/2.6 needs -rostr and -inline deferred for target vtable-before-jumptable ordering. Deferred emits out-of-line definitions in reverse order, so reverse source definitions verbatim; verify linked text layout after weak destructor discard, not just symbol objdiff percentages. Pencil resource must be an expression string literal so it emits after RTTI name. Identify packed resource tables separately in symbols.txt.
 
 ## c2_b6_8020d1c0_20261105
 Source: Codex worker c2_b6_8020d1c0_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 32 fn / 10276 B.
@@ -173,7 +173,7 @@ mapeffect rescue: Update__7YIStateFv has EH at 0x800117E0, preceding Draw__13clM
 ## c2_i1_mapeffect_20261105
 Source: Codex worker c2_i1_mapeffect_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 43 fn / 17296 B.
 
-When splitting a C++ TU, an anonymous-namespace class __vt__9clCGameKP reference can become STB_LOCAL SHN_UNDEF. llvm-objcopy symbol rename preserves binding, so a global fallback definition cannot resolve it. For mapeffect, naming the private namespace MapEffectPrivate and bridging its new mangled __vt__9clCGameKP names makes references global while preserving all prefix text/EH/data bytes. Audit all local undefined ELF symbols after any split.
+When splitting a C++ TU, an anonymous-namespace class vtable reference can become STB_LOCAL SHN_UNDEF. llvm-objcopy symbol rename preserves binding, so a global fallback definition cannot resolve it. For mapeffect, naming the private namespace MapEffectPrivate and bridging its new mangled vtable names makes references global while preserving all prefix text/EH/data bytes. Audit all local undefined ELF symbols after any split.
 
 ## c2_i1_mapeffect_20261105
 Source: Codex worker c2_i1_mapeffect_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 43 fn / 17296 B.
@@ -183,7 +183,7 @@ After a C++ split, compiler RTTI symbols can stay STB_LOCAL even for external-li
 ## c2_b4_8020f44c_20261105
 Source: Codex worker c2_b4_8020f44c_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 15 fn / 7744 B.
 
-CW GC/2.6 emits a strong derived __vt__9clCGameKP when its first non-inline virtual is defined, even if a later undefined key virtual exists (or the key is inherited). Redeclaring the inherited undefined key as the first virtual of each derived demo class suppresses that table. KartAlertPanel similarly needs its existing undefined key before its destructor; this TU contains no panel virtual dispatch. All 15 assigned functions retain 100% text. DemoBase weak dtor must bridge to clCGameDemo_Dtor for owned constructor EH; KartAlertPanel holder cleanup targets dtor_801F4A80, not dtor_80250668.
+CW GC/2.6 emits a strong derived vtable when its first non-inline virtual is defined, even if a later undefined key virtual exists (or the key is inherited). Redeclaring the inherited undefined key as the first virtual of each derived demo class suppresses that table. KartAlertPanel similarly needs its existing undefined key before its destructor; this TU contains no panel virtual dispatch. All 15 assigned functions retain 100% text. DemoBase weak dtor must bridge to clCGameDemo_Dtor for owned constructor EH; KartAlertPanel holder cleanup targets dtor_801F4A80, not dtor_80250668.
 
 ## c2_b4_8020f44c_20261105
 Source: Codex worker c2_b4_8020f44c_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 15 fn / 7744 B.
@@ -193,7 +193,7 @@ TU rescue must check primary function PHYSICAL order as well as per-function obj
 ## c2_i10_8021f088_20261105
 Source: Codex worker c2_i10_8021f088_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 19 fn / 7620 B.
 
-anon_8021F088 isolation: empty inline TextSprite destructor mapped to dtor_800869D0 restores DESTROYMEMBER EH without changing text; map Own<Sprite> dtor to dtor_8015E8AC, FadeObj to __dt__Q210nsMenuUtil10clMenuNodeFv, SceneBase to __dt__16clSceneInterfaceFv, PtrVec<FadeObj*> to dtor_80145F9C. Retain trailing #pragma inline_max_size(240) with CoinResultScene_Init so NextWnd ctor remains out of line and exact. Vtable-bearing destructors remain NonMatching: target vtables have RTTI pointers, whereas original RTTI-off source has zero; enabling RTTI after splitting duplicates base type records. Data order also prevents independently owning both the scene jump table (804EDE5C) and earlier-text line __vt__9clCGameKP (804EDE8C).
+anon_8021F088 isolation: empty inline TextSprite destructor mapped to dtor_800869D0 restores DESTROYMEMBER EH without changing text; map Own<Sprite> dtor to dtor_8015E8AC, FadeObj to __dt__Q210nsMenuUtil10clMenuNodeFv, SceneBase to __dt__16clSceneInterfaceFv, PtrVec<FadeObj*> to dtor_80145F9C. Retain trailing #pragma inline_max_size(240) with CoinResultScene_Init so NextWnd ctor remains out of line and exact. Vtable-bearing destructors remain NonMatching: target vtables have RTTI pointers, whereas original RTTI-off source has zero; enabling RTTI after splitting duplicates base type records. Data order also prevents independently owning both the scene jump table (804EDE5C) and earlier-text line vtable (804EDE8C).
 
 ## c2_i5_802253ec_20261105
 Source: Codex worker c2_i5_802253ec_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 25 fn / 7356 B.
@@ -208,12 +208,12 @@ Rescue verification must check physical .text function order as well as symbol-l
 ## c2_i11_dn_20261105
 Source: Codex worker c2_i11_dn_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 31 fn / 11788 B.
 
-For a derived class overriding inherited slots, declare an undefined new virtual BEFORE the override declarations to make it the CW key function without changing inherited slot indices. This suppresses emitted __vt__9clCGameKP; an ordinary native pointer table can retain an existing RTTI pointer while RTTI is off. Verified JobRunnerMode primary text and data 100%. Shared rodata visibility can control MWCC hoisted-base generation: DNStartDino tail requires all original rodata definitions in the same TU. Its full raw rodata and normalized relocations are exact although objdiff section scoring is 99.99344 due padded symbol boundaries.
+For a derived class overriding inherited slots, declare an undefined new virtual BEFORE the override declarations to make it the CW key function without changing inherited slot indices. This suppresses emitted vtable; an ordinary native pointer table can retain an existing RTTI pointer while RTTI is off. Verified JobRunnerMode primary text and data 100%. Shared rodata visibility can control MWCC hoisted-base generation: DNStartDino tail requires all original rodata definitions in the same TU. Its full raw rodata and normalized relocations are exact although objdiff section scoring is 99.99344 due padded symbol boundaries.
 
 ## c2_i11_dn_20261105
 Source: Codex worker c2_i11_dn_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 31 fn / 11788 B.
 
-With MWCC GC/2.6 -inline deferred, physical emission order can be reverse source-definition order even while every per-function objdiff score is 100%. Verify actual primary-function order/sizes in source .o against target .o, excluding discardable weak copies. In anon_80209FA4.cpp prefix and tail, reversing the out-of-line definitions restores target order without changing function bodies. Initial full-link failure had exactly 473 changed words inside permuted functions and 247 branch references to them, plus __vt__9clCGameKP/rodata/EH index references.
+With MWCC GC/2.6 -inline deferred, physical emission order can be reverse source-definition order even while every per-function objdiff score is 100%. Verify actual primary-function order/sizes in source .o against target .o, excluding discardable weak copies. In anon_80209FA4.cpp prefix and tail, reversing the out-of-line definitions restores target order without changing function bodies. Initial full-link failure had exactly 473 changed words inside permuted functions and 247 branch references to them, plus vtable/rodata/EH index references.
 
 ## c2_r5_80205dcc_20261105
 Source: Codex worker c2_r5_80205dcc_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 21 fn / 5584 B.
@@ -243,7 +243,7 @@ FlashFx: an explicit empty destructor makes deleting singleton FlashFx_Destroy e
 ## c2_r4_802161c4_20261105
 Source: Codex worker c2_r4_802161c4_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 36 fn / 5948 B.
 
-Popup rescue: opt-in suppression of unused Open/Close dynamic_cast helpers avoids emitted RTTI even with -RTTI on. Exact Close wrapper uses the same runtime call __dynamic_cast(t,0,MsgPopup_RTTI_806D0268,FlowTask_RTTI_806D0260,0) with external target RTTI records. First-declared SceneListImpl _key2 suppresses its __vt__9clCGameKP. Tail MsgPopupCoin dtor needs primary EH order before appended weak FlowFaderI/F and ResCtrl EH. A split with only two leaf getters has no extab, so omit extab_padding while retaining original compiler flags; dtk extab clean otherwise fails.
+Popup rescue: opt-in suppression of unused Open/Close dynamic_cast helpers avoids emitted RTTI even with -RTTI on. Exact Close wrapper uses the same runtime call __dynamic_cast(t,0,MsgPopup_RTTI_806D0268,FlowTask_RTTI_806D0260,0) with external target RTTI records. First-declared SceneListImpl _key2 suppresses its vtable. Tail MsgPopupCoin dtor needs primary EH order before appended weak FlowFaderI/F and ResCtrl EH. A split with only two leaf getters has no extab, so omit extab_padding while retaining original compiler flags; dtk extab clean otherwise fails.
 
 ## c2_r2_enemyface_20261105
 Source: Codex worker c2_r2_enemyface_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 32 fn / 5952 B.
@@ -258,7 +258,7 @@ No-EH C++ leaf split: extab_padding invokes dtk extab clean, which errors when n
 ## c2_r2_enemyface_20261105
 Source: Codex worker c2_r2_enemyface_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 32 fn / 5952 B.
 
-EnemyFace 8022BEB4 text/EH is exact but emitted clEFace3D __vt__9clCGameKP under RTTI-off has null at +0 whereas target 804EE134 references __RTTI__9clEFace3D. Leave destructor NonMatching and isolate exact Trigger 8022BF2C; do not promote based solely on 100% text.
+EnemyFace 8022BEB4 text/EH is exact but emitted clEFace3D vtable under RTTI-off has null at +0 whereas target 804EE134 references __RTTI__9clEFace3D. Leave destructor NonMatching and isolate exact Trigger 8022BF2C; do not promote based solely on 100% text.
 
 ## c3_u7_8021bc44_20261105
 Source: Codex worker c3_u7_8021bc44_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -273,7 +273,7 @@ c3 unlock: FadeLogo safe cuts are E3D0/E4C4 and F02C/F080/F18C/F220; DTK accepts
 ## c3_u18_carobject_20261105
 Source: Codex worker c3_u18_carobject_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 24 fn / 6588 B.
 
-TitleSelect Update__7clTitleFv at 800AC9AC is semantically counter > 180 ? -1 : -2 after increment; the old counter < 180 ternary looked like a mere five-row register residual (97.5%). SelectBase + inline derived constructors with real new expressions preserve exact text and naturally generate DELETEPOINTER and DESTROYBASE. Explicit original __vt__9clCGameKP stores avoid emitting extra RTTI. EH order stage factory, character factory, character dtor/tick/draw, stage dtor/debug, title dtor/debug gives text/extab/extabindex all 100%.
+TitleSelect Update__7clTitleFv at 800AC9AC is semantically counter > 180 ? -1 : -2 after increment; the old counter < 180 ternary looked like a mere five-row register residual (97.5%). SelectBase + inline derived constructors with real new expressions preserve exact text and naturally generate DELETEPOINTER and DESTROYBASE. Explicit original vtable stores avoid emitting extra RTTI. EH order stage factory, character factory, character dtor/tick/draw, stage dtor/debug, title dtor/debug gives text/extab/extabindex all 100%.
 
 ## c3_u8_resultscene_20261105
 Source: Codex worker c3_u8_resultscene_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -298,7 +298,7 @@ DbgMenu partial: real new/derived ctor fixes 01,07,08,10,12,13,RaceStart factory
 ## c3_n8_enemyface_20261105
 Source: Codex worker c3_n8_enemyface_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 3 fn / 1840 B.
 
-c3_n8: Minimap Update 80218F5C cached resId web reaches target r30 only when its declaration is function-scoped; block-scoped before cup/round stays r29. Isolate 80218F5C..80219538 with its 28-byte jump table and DATA_ALIGN4_TUS. TitleNameHud safe split is 80252EE4. Prefix factory/dtor text/EH exact after factory-first source order, removal of the old dont_inline scope (otherwise member dtors are called out of line), private undefined __vt__9clCGameKP keys, and owned @ EH bridges. Only appended weak TweenInterp_Dtor remains. Full-link acceptance pending.
+c3_n8: Minimap Update 80218F5C cached resId web reaches target r30 only when its declaration is function-scoped; block-scoped before cup/round stays r29. Isolate 80218F5C..80219538 with its 28-byte jump table and DATA_ALIGN4_TUS. TitleNameHud safe split is 80252EE4. Prefix factory/dtor text/EH exact after factory-first source order, removal of the old dont_inline scope (otherwise member dtors are called out of line), private undefined vtable keys, and owned @ EH bridges. Only appended weak TweenInterp_Dtor remains. Full-link acceptance pending.
 
 ## c3_u1_801baa88_20261105
 Source: Codex worker c3_u1_801baa88_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -323,7 +323,7 @@ c5_m2: NextWnd Update 80221674 requires case 0 early return; Count 802218A4 cach
 ## c5_s4_draweffectrel_20261105
 Source: Codex worker c5_s4_draweffectrel_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 736 B.
 
-c5_s4: EnemyFace_nm4 8022BEB4 rescued by a TU-private minimal class view with undefined first virtual key, suppressing RTTI-off duplicate __vt__9clCGameKP. Text/extab/extabindex remain 100%; Matching full link source input and DOL SHA-1 verified. DrawEffect ReleaseCallbackResources 800B542C reaches 100% by inline trail-group helper at self+0xD0 and centered -1..1 loop over group+0x98+i*4; reproduces target group base reuse.
+c5_s4: EnemyFace_nm4 8022BEB4 rescued by a TU-private minimal class view with undefined first virtual key, suppressing RTTI-off duplicate vtable. Text/extab/extabindex remain 100%; Matching full link source input and DOL SHA-1 verified. DrawEffect ReleaseCallbackResources 800B542C reaches 100% by inline trail-group helper at self+0xD0 and centered -1..1 loop over group+0x98+i*4; reproduces target group base reuse.
 
 ## c5_s9_terrainwalled_20261105
 Source: Codex worker c5_s9_terrainwalled_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 380 B.
@@ -373,7 +373,7 @@ clMnCardT0_Update becomes exact by declaring case-4 count then pointer at functi
 ## c5_s14_anon80218b80_20261105
 Source: Codex worker c5_s14_anon80218b80_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 752 B.
 
-c5_s14: clGetCoinLine dtor 80220780 can be rescued without owning its __vt__9clCGameKP: opt-in undefined virtual key before its destructor suppresses duplicate RTTI-off __vt__9clCGameKP and weak Draw emission; primary 224-byte text and 40-byte EH remain exact. Bridge compiler @167/@168 to @etb_8001B3D4/@eti_8002A44C. Appended weak ResCtrl dtor is discarded. CreditHud Update 80218B80 only needed Matching plus @26/@27 EH-name bridges. Coordinator full build and DOL SHA-1 verified, expected main.elf addresses checked.
+c5_s14: clGetCoinLine dtor 80220780 can be rescued without owning its vtable: opt-in undefined virtual key before its destructor suppresses duplicate RTTI-off vtable and weak Draw emission; primary 224-byte text and 40-byte EH remain exact. Bridge compiler @167/@168 to @etb_8001B3D4/@eti_8002A44C. Appended weak ResCtrl dtor is discarded. CreditHud Update 80218B80 only needed Matching plus @26/@27 EH-name bridges. Coordinator full build and DOL SHA-1 verified, expected main.elf addresses checked.
 
 ## c5_s16_anon8021f088_20261105
 Source: Codex worker c5_s16_anon8021f088_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 392 B.
@@ -443,7 +443,7 @@ c7_m9 partial: NamCamFlow group 801F2B70..801F4D3C has no safe internal EH cut. 
 ## c7_m10_20261105
 Source: Codex worker c7_m10_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-MenuModeLane 801F5BF4: inline MenuScene constructor must be visible before the owning MenuMode constructor. Add an undefined first-declared virtual key to suppress synthetic MenuScene __vt__9clCGameKP emission. Use inline MenuWidget::SetPosition(x,y) to capture each pointer once: direct widgets[i]->x/y writes caused three extra pointer reloads; method form gives exact 956-byte text and all owned EH. __dt__7clEzTopFv remains NonMatching after three hypotheses, despite the other seven functions and owned EH being exact. Reversed EH group 801F5A9C..801F6454 cannot be split to promote the exact subset.
+MenuModeLane 801F5BF4: inline MenuScene constructor must be visible before the owning MenuMode constructor. Add an undefined first-declared virtual key to suppress synthetic MenuScene vtable emission. Use inline MenuWidget::SetPosition(x,y) to capture each pointer once: direct widgets[i]->x/y writes caused three extra pointer reloads; method form gives exact 956-byte text and all owned EH. __dt__7clEzTopFv remains NonMatching after three hypotheses, despite the other seven functions and owned EH being exact. Reversed EH group 801F5A9C..801F6454 cannot be split to promote the exact subset.
 
 ## c7_s21_20261105
 Source: Codex worker c7_s21_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 1432 B.
@@ -573,7 +573,7 @@ c8_s63: clMrrDisp2_Create native new ItemListHud(layer) using existing HudPart a
 ## c8_s64_20261105
 Source: Codex worker c8_s64_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 3 fn / 1020 B.
 
-c8_s64: 80244128 native 592B and owned 60B EH match using real GaugePulse/FlowFaderI new, canonical VHolder/ResCtrl, captured SetPosition and ShowYX(r,y,x,z) to evaluate x before y. Ordinary Show(x,y,z) leaves a 99.91892% FP-coordinate swap. Concrete nonvirtual GaugePulse dtor with an undefined virtual key suppresses extra __vt__9clCGameKP data; polymorphic delete uses canonical VObject view. Native 80244378 (264B) and 80244480 (164B) also match. All actual ELF addresses/sizes checked, source edges verified, full DOL SHA-1 OK.
+c8_s64: 80244128 native 592B and owned 60B EH match using real GaugePulse/FlowFaderI new, canonical VHolder/ResCtrl, captured SetPosition and ShowYX(r,y,x,z) to evaluate x before y. Ordinary Show(x,y,z) leaves a 99.91892% FP-coordinate swap. Concrete nonvirtual GaugePulse dtor with an undefined virtual key suppresses extra vtable data; polymorphic delete uses canonical VObject view. Native 80244378 (264B) and 80244480 (164B) also match. All actual ELF addresses/sizes checked, source edges verified, full DOL SHA-1 OK.
 
 ## c8_s65_20261105
 Source: Codex worker c8_s65_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 4 fn / 3040 B.
@@ -708,7 +708,7 @@ c12_u23: Update__10clMrrDisp2Fv inline RivalItems captures directly into case-3 
 ## c12_u25_20261106
 Source: Codex worker c12_u25_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 292 B.
 
-c12_u25: CardModeRoot ctor 8020D00C remains 99.06542%, extra li r3,1 in state=3 branch. Hoisted shared int value 98.97196%, byte value97.850464%, ternary93.97196% all rejected. Safe dtk split at8020D00C isolates exact292B destructor. Private canonical declaration copy with Destroy override before CardModeRoot dtor and inherited Destroy redeclared before inline MenuModeBase dtor suppresses all duplicate __vt__9clCGameKP/RTTI/weak text; bridge @38/@39 to owned EH. All destructor sections100%, source-linked DOL SHA-1 OK. Thunk8020D1B8 is deliberately auto fallback after constructor range ends8020D1B8.
+c12_u25: CardModeRoot ctor 8020D00C remains 99.06542%, extra li r3,1 in state=3 branch. Hoisted shared int value 98.97196%, byte value97.850464%, ternary93.97196% all rejected. Safe dtk split at8020D00C isolates exact292B destructor. Private canonical declaration copy with Destroy override before CardModeRoot dtor and inherited Destroy redeclared before inline MenuModeBase dtor suppresses all duplicate vtable/RTTI/weak text; bridge @38/@39 to owned EH. All destructor sections100%, source-linked DOL SHA-1 OK. Thunk8020D1B8 is deliberately auto fallback after constructor range ends8020D1B8.
 
 ## c12_u32_20261106
 Source: Codex worker c12_u32_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -928,7 +928,7 @@ c16_u16 ItemWnd::Setup 8021F508: fresh baseline88.15076 vs report88.83. A TU-pri
 ## c16_u20_20261106
 Source: Codex worker c16_u20_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c16_u20 __dt__16clCSSceneGetRaceFv singleton destructor: canonical DeleteSprite(spr) fixes target conditional null assignment and improves fresh88.304344 to89.5 (176 vs184 B). Target zero r31 live across Sprite_Destroy remains absent; replacement-parameter helper invariant, pointer-return helper88.41304. Existing compiler emits unowned24B clCSSceneBanner __vt__9clCGameKP, another blocker for promotion. EH87.5/index91.66667 unchanged. Remains NonMatching after3 hypotheses; full fallback DOL SHA1 exact; zero native gain.
+c16_u20 __dt__16clCSSceneGetRaceFv singleton destructor: canonical DeleteSprite(spr) fixes target conditional null assignment and improves fresh88.304344 to89.5 (176 vs184 B). Target zero r31 live across Sprite_Destroy remains absent; replacement-parameter helper invariant, pointer-return helper88.41304. Existing compiler emits unowned24B clCSSceneBanner vtable, another blocker for promotion. EH87.5/index91.66667 unchanged. Remains NonMatching after3 hypotheses; full fallback DOL SHA1 exact; zero native gain.
 
 ## c16_u21_20261106
 Source: Codex worker c16_u21_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -978,7 +978,7 @@ c16_u49 ItemEffect_TornadoLift80053AE0: fresh82.47 ->86.44 by replacing aggregat
 ## c16_u46_20261106
 Source: Codex worker c16_u46_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c16_u46: canonical FlowFaderI out-of-line ctor at 80218B28 emits exact 52B including r6 base __vt__9clCGameKP. Existing bridge needs extab_padding routing, but dtk extab clean fails with No extab section found for this leaf ctor. No build logic changed per worker contract. Bridge-only postprocess support would unlock this TU without changing native constructor semantics; requires coordinator/owner decision. Reproduction evidence retained in build/c16_fader_a1.json and .s. Final allowed C ABI-view initializer is 98.46154%, register-only base-__vt__9clCGameKP residual, NonMatching.
+c16_u46: canonical FlowFaderI out-of-line ctor at 80218B28 emits exact 52B including r6 base vtable. Existing bridge needs extab_padding routing, but dtk extab clean fails with No extab section found for this leaf ctor. No build logic changed per worker contract. Bridge-only postprocess support would unlock this TU without changing native constructor semantics; requires coordinator/owner decision. Reproduction evidence retained in build/c16_fader_a1.json and .s. Final allowed C ABI-view initializer is 98.46154%, register-only base-vtable residual, NonMatching.
 
 ## c16_u47_20261106
 Source: Codex worker c16_u47_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1033,7 +1033,7 @@ c16_u106: PcbDebugOverlay DebugOverlay_DumpPcbState 80085E3C/528B resolves prior
 ## c16_u105_20261106
 Source: Codex worker c16_u105_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 584 B.
 
-c16_u105: YesNoCursor Update 80204F68/584B reaches 100% by keeping the cached visible local bool, matching its canonical member type; unsigned char produces the persistent list/visible r30/r31 swap. A separately named allocation result with the old unsigned-char local is invariant. TU-owned private declaration view with undefined Cursor _key2 before Update suppresses duplicate __vt__9clCGameKP/RTTI while reusing canonical FlowScene types and verbatim YesNoSpark ctor. Add @73/@74 owned EH/index bridges and FlowFaderF dtor -> TweenInterp_Dtor. Owned text/EH104/index12 all100; extra weak dtors discarded. Matching source-linked ELF 80204F68 size584 and EH80018DEC/index800298AC verified; full DOL SHA-1 ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65.
+c16_u105: YesNoCursor Update 80204F68/584B reaches 100% by keeping the cached visible local bool, matching its canonical member type; unsigned char produces the persistent list/visible r30/r31 swap. A separately named allocation result with the old unsigned-char local is invariant. TU-owned private declaration view with undefined Cursor _key2 before Update suppresses duplicate vtable/RTTI while reusing canonical FlowScene types and verbatim YesNoSpark ctor. Add @73/@74 owned EH/index bridges and FlowFaderF dtor -> TweenInterp_Dtor. Owned text/EH104/index12 all100; extra weak dtors discarded. Matching source-linked ELF 80204F68 size584 and EH80018DEC/index800298AC verified; full DOL SHA-1 ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65.
 
 ## c16_u111_20261106
 Source: Codex worker c16_u111_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1118,7 +1118,7 @@ c17_u37: NamCamFlow had four missing definitions (2BC8/43F8/4BA0/4C7C). New nati
 ## c17_u43_20261107
 Source: Codex worker c17_u43_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c17_u43: RaceHudAdjust 8024904C remains honest NM. Production C emits 36 B vs 8 B target. A genuine two-base C++ class with +8 secondary base and out-of-line override generates the exact subi/b adjustment thunk shape; declarations-only explicit template instantiation or unused inline override emit nothing. Future rescue should claim the primary HudAlternate destructor 80248F48 and its __vt__9clCGameKP together with the thunk, then reconstruct native virtual inheritance/dispatch and bridge names. This batch did not edit those matched owners. Corrected draft forwards the short deletion flag and returns HudRoot*; output remains identical to baseline.
+c17_u43: RaceHudAdjust 8024904C remains honest NM. Production C emits 36 B vs 8 B target. A genuine two-base C++ class with +8 secondary base and out-of-line override generates the exact subi/b adjustment thunk shape; declarations-only explicit template instantiation or unused inline override emit nothing. Future rescue should claim the primary HudAlternate destructor 80248F48 and its vtable together with the thunk, then reconstruct native virtual inheritance/dispatch and bridge names. This batch did not edit those matched owners. Corrected draft forwards the short deletion flag and returns HudRoot*; output remains identical to baseline.
 
 ## c17_u38_20261107
 Source: Codex worker c17_u38_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 17 fn / 11136 B.
@@ -1143,7 +1143,7 @@ c17_u55_20261107: __ct__6clFlowFv baseline 92.59424%. All defensive g_pInputStat
 ## c17_u56_20261107
 Source: Codex worker c17_u56_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c17_u56 ranking_display: fresh90.60096/2500B. Approved SINGLETON_INSTANCE getter removes opposite-polarity extra branch (90.777245/2496B). Native separate name pointer arrays owning .data8049B4A8..8049B510 yield exact104B data and91.104164/2492B text, EH91.32653/index91.66667 unchanged from baseline. Defining intervening RTTI base record and generated-name ABI __vt__9clCGameKP array does not pool compiler-internal vptr reference; reverted. Signed flag local changes comparison to xor/srawi/and and regresses91.00801; reverted. Still needs compiler-level persistent pool r30 for __vt__9clCGameKP+tables, iterator stack slots, allocation webs and panel scheduling. Single function remains NM, full fallback DOL SHA1OK, zero native gain.
+c17_u56 ranking_display: fresh90.60096/2500B. Approved SINGLETON_INSTANCE getter removes opposite-polarity extra branch (90.777245/2496B). Native separate name pointer arrays owning .data8049B4A8..8049B510 yield exact104B data and91.104164/2492B text, EH91.32653/index91.66667 unchanged from baseline. Defining intervening RTTI base record and generated-name ABI vtable array does not pool compiler-internal vptr reference; reverted. Signed flag local changes comparison to xor/srawi/and and regresses91.00801; reverted. Still needs compiler-level persistent pool r30 for vtable+tables, iterator stack slots, allocation webs and panel scheduling. Single function remains NM, full fallback DOL SHA1OK, zero native gain.
 
 ## c17_u65_20261107
 Source: Codex worker c17_u65_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 1224 B.
@@ -1283,7 +1283,7 @@ c18_u108 clMnCardT01_Update retry improves96.139275->99.387184. Full SetPanelTex
 ## c18_u90_20261107
 Source: Codex worker c18_u90_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c18_u90: ItemBoxConstruct8016D2D0/1228B improves96.87296->99.93485. Direct(root==0?0:root->child) loop initializers reproduce target null-first branch; helper ternaries introduce mr. Declare outer j before i, initialize i first, to fix r28/r29 swaps; hoist j/i/p/k/d after resources to put DObj walk in target r24 instead of r26.124B EH and12B index exact. Sole residual four initial address-setup rows: pool high scratch r7/source r3, base-__vt__9clCGameKP low/store r3/source r6. Whole DObj helper and out-of-class inline base ctor invariant. Typed pool direct fields add24B; explicit pool base retains scratch choice; reverted. Single-function TU remains NonMatching. Full fallback DOL SHA1 exact; zero native gain.
+c18_u90: ItemBoxConstruct8016D2D0/1228B improves96.87296->99.93485. Direct(root==0?0:root->child) loop initializers reproduce target null-first branch; helper ternaries introduce mr. Declare outer j before i, initialize i first, to fix r28/r29 swaps; hoist j/i/p/k/d after resources to put DObj walk in target r24 instead of r26.124B EH and12B index exact. Sole residual four initial address-setup rows: pool high scratch r7/source r3, base-vtable low/store r3/source r6. Whole DObj helper and out-of-class inline base ctor invariant. Typed pool direct fields add24B; explicit pool base retains scratch choice; reverted. Single-function TU remains NonMatching. Full fallback DOL SHA1 exact; zero native gain.
 
 ## c18_u62_20261107
 Source: Codex worker c18_u62_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1373,7 +1373,7 @@ c18_u171 MsgPopup::Tick: replacing extern layout-base lbl_806DAAC8 with original
 ## c18_u170_20261107
 Source: Codex worker c18_u170_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c18_u170: TaMode_Init fresh93.5946 ->94.20946 by declaring BATTLE as external TaModeRaceTables{RaceParams cups[8][3][2]} and using &BATTLE.cups[cup][cc][round] rather than casted byte-base indexing; keep one-based params[-6]. No-inferred-pool scores93.945946 ->94.40034 confirm real instruction improvement. Native grows2376->2384B vs target2368; EH94.897964/index95/data50 unchanged. Explicit ghost if/else regresses92.994934 and duplicates index arithmetic; full inline CreatePlayerCar regresses91.140205/2416B. Revert both. BATTLE pool8040EA58..8040F0A4 already belongs to TaMode_FrameUpdate.cpp, preventing in-scope __vt__9clCGameKP+658 pool coalescing; no ownership change attempted. Remaining first2 log rematerializations, player/PathManager GPR webs, ghost address/scheduling and parameter tail base/load-order differences. Singleton function staysNM, no B split; final coordinator fallback DOL SHA1 exact, native gain0.
+c18_u170: TaMode_Init fresh93.5946 ->94.20946 by declaring BATTLE as external TaModeRaceTables{RaceParams cups[8][3][2]} and using &BATTLE.cups[cup][cc][round] rather than casted byte-base indexing; keep one-based params[-6]. No-inferred-pool scores93.945946 ->94.40034 confirm real instruction improvement. Native grows2376->2384B vs target2368; EH94.897964/index95/data50 unchanged. Explicit ghost if/else regresses92.994934 and duplicates index arithmetic; full inline CreatePlayerCar regresses91.140205/2416B. Revert both. BATTLE pool8040EA58..8040F0A4 already belongs to TaMode_FrameUpdate.cpp, preventing in-scope vtable+658 pool coalescing; no ownership change attempted. Remaining first2 log rematerializations, player/PathManager GPR webs, ghost address/scheduling and parameter tail base/load-order differences. Singleton function staysNM, no B split; final coordinator fallback DOL SHA1 exact, native gain0.
 
 ## c18_u183_20261107
 Source: Codex worker c18_u183_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 812 B.
@@ -1438,7 +1438,7 @@ c18_u226: G2DSprite_SelectTexture resolves98.92523/432B to100%/428B by changing 
 ## c18_u223_20261107
 Source: Codex worker c18_u223_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 440 B.
 
-c18_u223 Camera_Create8003AACC/440B unlocks99.818184->100 by owning shadow.cpp static string arrays and using direct array references, letting MWCC construct one section-pool base r9 and derived-__vt__9clCGameKP address r3. Merely defining arrays while retaining explicit base+offset is instruction-invariant. Six strings at offsets0/C/18/24/34/48 produce83B rodata; split802E9D38..802E9D8B leaves existing trailing5B alignment auto, avoiding filler. Shrink lbl802E9D44 from76 to11 and name four following strings; globalize lbl802E9D38 and callback_name->lbl802E9D44 for external RTTI sdata references. Default objdiff text440/rodata83/EH28/index12 all100. Matching source edge true, linked ELF address/size and all owned ranges byte-exact, full DOL SHA1ea30f3b1 exact. +1 native fn440B; no B split.
+c18_u223 Camera_Create8003AACC/440B unlocks99.818184->100 by owning shadow.cpp static string arrays and using direct array references, letting MWCC construct one section-pool base r9 and derived-vtable address r3. Merely defining arrays while retaining explicit base+offset is instruction-invariant. Six strings at offsets0/C/18/24/34/48 produce83B rodata; split802E9D38..802E9D8B leaves existing trailing5B alignment auto, avoiding filler. Shrink lbl802E9D44 from76 to11 and name four following strings; globalize lbl802E9D38 and callback_name->lbl802E9D44 for external RTTI sdata references. Default objdiff text440/rodata83/EH28/index12 all100. Matching source edge true, linked ELF address/size and all owned ranges byte-exact, full DOL SHA1ea30f3b1 exact. +1 native fn440B; no B split.
 
 ## c18_u231_20261107
 Source: Codex worker c18_u231_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 136 B.
@@ -1513,7 +1513,7 @@ c19_u72 EnemyRun_BaseInit: declaration order row,column,output,right,n with colu
 ## c19_u77_20261107
 Source: Codex worker c19_u77_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 18 fn / 16760 B.
 
-c19_u77 ranking_display: target panel variant arithmetic at 801D2734..2754 computes flag>=2, not previous flag<2. For flag0/1/2/3, ((flag|~2)-((flag-2 unsigned)>>1))>>31 gives0/0/1/1. Correcting comparison improves fresh91.104164->91.464745, restores2496B and extabindex100; data100/EH91.581635. Genuine weak compiler-__vt__9clCGameKP emission using inline undefined virtual declarations does not restore persistent name-table/vptr pool (text invariant, extra data); reverted. Inline unsigned comparison helper invariant. No new pools/bridges/flags; singleton function stays NonMatching, fallback DOL SHA1 exact.
+c19_u77 ranking_display: target panel variant arithmetic at 801D2734..2754 computes flag>=2, not previous flag<2. For flag0/1/2/3, ((flag|~2)-((flag-2 unsigned)>>1))>>31 gives0/0/1/1. Correcting comparison improves fresh91.104164->91.464745, restores2496B and extabindex100; data100/EH91.581635. Genuine weak compiler-vtable emission using inline undefined virtual declarations does not restore persistent name-table/vptr pool (text invariant, extra data); reverted. Inline unsigned comparison helper invariant. No new pools/bridges/flags; singleton function stays NonMatching, fallback DOL SHA1 exact.
 
 ## c19_u78_20261107
 Source: Codex worker c19_u78_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 4 fn / 2244 B.
@@ -1523,7 +1523,7 @@ c19_u78 Menu801F0CC0: native __rlwimi alpha insertion has matched FlowPanelUpdat
 ## c19_u79_20261107
 Source: Codex worker c19_u79_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 1228 B.
 
-c19_u79 ItemBoxConstruct8016D2D0/1228B unlocks99.93485->100 by seven independent file-static const char strings and direct references, replacing external base+offset pointer. Native section pooling fixes pool-highr7/base-__vt__9clCGameKP-lowr3 scratch residual; previous typed aggregate was not equivalent. Own rodata8036D588..8036D620 and split original D5A8 size78 into deletion/create/model/fire/drop strings at20/40/60/70/80; all seven exact-length arrays. Export D588/D594 for RTTI and D5A8 for external destructor via add-only existing TU key. Source rodata149B naturally links to exact152B including trailing3B alignment; no filler. Text1228/EH124/index12/rodata152 report100 and linked ranges byte-exact, source edge true/full DOL SHA1ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65. Matching,+1nativefn1228B; no B split.
+c19_u79 ItemBoxConstruct8016D2D0/1228B unlocks99.93485->100 by seven independent file-static const char strings and direct references, replacing external base+offset pointer. Native section pooling fixes pool-highr7/base-vtable-lowr3 scratch residual; previous typed aggregate was not equivalent. Own rodata8036D588..8036D620 and split original D5A8 size78 into deletion/create/model/fire/drop strings at20/40/60/70/80; all seven exact-length arrays. Export D588/D594 for RTTI and D5A8 for external destructor via add-only existing TU key. Source rodata149B naturally links to exact152B including trailing3B alignment; no filler. Text1228/EH124/index12/rodata152 report100 and linked ranges byte-exact, source edge true/full DOL SHA1ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65. Matching,+1nativefn1228B; no B split.
 
 ## c19_u85_20261107
 Source: Codex worker c19_u85_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1553,7 +1553,7 @@ c19_u91 RaceDigits: inline scalar x/y getters inside a position-copy helper solv
 ## c19_u101_20261107
 Source: Codex worker c19_u101_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 1344 B.
 
-c19_u101 unlocks R-button 802055F4/8020579C (424/920B): TextRow(row,origin){return row+origin;} around ONLY the text row sum fixes sole reversed fadds, unlike prior whole-Y helper. Complete DrawButtonSprites(receiver) inline lifetime resolves layer/color GPR swap and narrows ResCtrl EH to target span0x46. First sprite X uses offset-first multiplication, second X scale-first; both Y offset-first. Local axis helpers preserve scale reloads. TU-private YesNoButtonR declaration with undefined _key3 first suppresses extra __vt__9clCGameKP; add owned @126/@127/@196/@197 EH bridges and order Update,DrawLabel,weak ResCtrl dtor. Text/extab/index100, source-linked fn addresses/sizes exact, full DOL SHA1ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65; +2 native functions/1344B.
+c19_u101 unlocks R-button 802055F4/8020579C (424/920B): TextRow(row,origin){return row+origin;} around ONLY the text row sum fixes sole reversed fadds, unlike prior whole-Y helper. Complete DrawButtonSprites(receiver) inline lifetime resolves layer/color GPR swap and narrows ResCtrl EH to target span0x46. First sprite X uses offset-first multiplication, second X scale-first; both Y offset-first. Local axis helpers preserve scale reloads. TU-private YesNoButtonR declaration with undefined _key3 first suppresses extra vtable; add owned @126/@127/@196/@197 EH bridges and order Update,DrawLabel,weak ResCtrl dtor. Text/extab/index100, source-linked fn addresses/sizes exact, full DOL SHA1ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65; +2 native functions/1344B.
 
 ## c19_u104_20261107
 Source: Codex worker c19_u104_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1648,7 +1648,7 @@ c19_u185 unlocks ItemShowcase ctor fn_8020B234 97.54237 ->100%, 708B. Semantic r
 ## c19_u189_20261107
 Source: Codex worker c19_u189_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 672 B.
 
-c19_u189: Update__21clCSPartsContPlayerBTFv unlocked from98.83929 to100%/672B. Explicit TeamIconRow cursor declared after icon, advanced sizeof(int), aligns cursor r30 and result/icon r31; initialize slot index before cursor for exact li/mr order (99.940475). Mirror SlotTeam in TU with int syncRole loaded before equality to cached role to fix final cmpw r0,r27 operand order (100%). Update-only opt-in declaration order puts existing undefined Draw override before Update; inherited vslots unchanged, duplicate32B __vt__9clCGameKP suppressed. No split/data/EH-map changes. Promote Matching; coordinator request1 full build SHA-1 ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65 OK. Linked fn at8021B68C size672; +1 native fn/+672B. Prior archived attempts are c17_u120 and c18_u200, not same-number u189.
+c19_u189: Update__21clCSPartsContPlayerBTFv unlocked from98.83929 to100%/672B. Explicit TeamIconRow cursor declared after icon, advanced sizeof(int), aligns cursor r30 and result/icon r31; initialize slot index before cursor for exact li/mr order (99.940475). Mirror SlotTeam in TU with int syncRole loaded before equality to cached role to fix final cmpw r0,r27 operand order (100%). Update-only opt-in declaration order puts existing undefined Draw override before Update; inherited vslots unchanged, duplicate32B vtable suppressed. No split/data/EH-map changes. Promote Matching; coordinator request1 full build SHA-1 ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65 OK. Linked fn at8021B68C size672; +1 native fn/+672B. Prior archived attempts are c17_u120 and c18_u200, not same-number u189.
 
 ## c19_u192_20261107
 Source: Codex worker c19_u192_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 4076 B.
@@ -1658,7 +1658,7 @@ c19_u192 Update__10clMrrDisp2Fv closes99.4->100,500B. Reusing loop index raises9
 ## c19_u197_20261107
 Source: Codex worker c19_u197_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 636 B.
 
-c19_u197 unlocks CoursePropCtor8016E568/636B97.32704->100. Four independent file-static pointer tables normal/reverse/long/long-reverse plus actual RTTI hierarchy and __vt__9clCGameKP records, referenced directly (no retained external base local), make CW emit native ...data.0 pool base inr31 and restore resource-r29/model-offset-r28/counter-r27/self-r30; intermediate632B98.74214. Inline zero-argument SelectCourseProps() returns the arrays and restores targetr0 merge then mrr31,r0,636B/EH100; pre-split99.559746 only relocation identities. Own data80491150..804911C4, split original80-byte pointer blob into28/28/12/12 symbols; six data bridges plus own @146/@147 EH aliases. Final text636/EH52/index12/data116 all100; actual main.elf ranges exact, source edge true, DOL SHA1ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65. Matching,+1native636B. No filler/DATA_ALIGN4/weak dtor/new flags. Combination of native independent objects and selector return boundary resolves earlier external aggregate/helper dead ends.
+c19_u197 unlocks CoursePropCtor8016E568/636B97.32704->100. Four independent file-static pointer tables normal/reverse/long/long-reverse plus actual RTTI hierarchy and vtable records, referenced directly (no retained external base local), make CW emit native ...data.0 pool base inr31 and restore resource-r29/model-offset-r28/counter-r27/self-r30; intermediate632B98.74214. Inline zero-argument SelectCourseProps() returns the arrays and restores targetr0 merge then mrr31,r0,636B/EH100; pre-split99.559746 only relocation identities. Own data80491150..804911C4, split original80-byte pointer blob into28/28/12/12 symbols; six data bridges plus own @146/@147 EH aliases. Final text636/EH52/index12/data116 all100; actual main.elf ranges exact, source edge true, DOL SHA1ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65. Matching,+1native636B. No filler/DATA_ALIGN4/weak dtor/new flags. Combination of native independent objects and selector return boundary resolves earlier external aggregate/helper dead ends.
 
 ## c19_u210_20261107
 Source: Codex worker c19_u210_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1893,7 +1893,7 @@ c21_u53 Update__14clFlowBtPleaseFv unlocked99.990715->100, text1292/EH40/index12
 ## c21_u57_20261108
 Source: Codex worker c21_u57_20261108 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c21_u57 __ct__16clCSOrgKartModelFiiUcUc: inherited opt_loop_invariants/opt_strength_reduction pragmas are forbidden on this lane; removed, raw95.762856->95.65506 (report96.50414). Distinct real static int IDs + individual char arrays reproduce all 1376B resource offsets and create ...rodata.0 anchor, unlike c18 aggregate probe; text95.339966/2384B due names/resources register exchange and still-indexed IDs, so reverted. Inline member animation loader94.427864/2392B; pointer postincrement inside new argument94.95854/2392B; reverted. Remaining +0x74 __vt__9clCGameKP/driver+tire table pooling documented in gave_up still needs original matched methods TU merged with ctor; neighbour outside sole claim. No flags/ranges/bridges changed; zero native gain; coordinator full fallback DOL SHA1 exact.
+c21_u57 __ct__16clCSOrgKartModelFiiUcUc: inherited opt_loop_invariants/opt_strength_reduction pragmas are forbidden on this lane; removed, raw95.762856->95.65506 (report96.50414). Distinct real static int IDs + individual char arrays reproduce all 1376B resource offsets and create ...rodata.0 anchor, unlike c18 aggregate probe; text95.339966/2384B due names/resources register exchange and still-indexed IDs, so reverted. Inline member animation loader94.427864/2392B; pointer postincrement inside new argument94.95854/2392B; reverted. Remaining +0x74 vtable/driver+tire table pooling documented in gave_up still needs original matched methods TU merged with ctor; neighbour outside sole claim. No flags/ranges/bridges changed; zero native gain; coordinator full fallback DOL SHA1 exact.
 
 ## c21_u61_20261108
 Source: Codex worker c21_u61_20261108 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1958,7 +1958,7 @@ c21_p26 Scene_8015B790: pool ownership already complete (rodata836B100%); no mis
 ## c21_p41_20261108
 Source: Codex worker c21_p41_20261108 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c21_p41: Owning BOTH fn8021ABFC pools as real distinct objects improves raw95.65506 to98.48259/report98.681595. .rodata803C4E60..803C53C0 (1376B) and .data804EDC88..804EDD20 (152B) all100%; no fillers needed. Separate driver/tire arrays restore all seven addi-zero rows and tire addi/lwzx. Native explicit __vt__16clCSOrgKartModel table definition has exact data/relocations but implicit compiler vptr reference still materializes independently; identical link name does not make this reference use section anchor. Compiler weak __vt__9clCGameKP via inline virtual declarations regresses92.21 and emits null RTTI header under current flags; explicit vptr assignment retains implicit store and regresses97.46. Kept H1 NonMatching. Primary2412B, EH95.679/index100; full fallback DOL SHA1 exact.
+c21_p41: Owning BOTH fn8021ABFC pools as real distinct objects improves raw95.65506 to98.48259/report98.681595. .rodata803C4E60..803C53C0 (1376B) and .data804EDC88..804EDD20 (152B) all100%; no fillers needed. Separate driver/tire arrays restore all seven addi-zero rows and tire addi/lwzx. Native explicit __vt__16clCSOrgKartModel table definition has exact data/relocations but implicit compiler vptr reference still materializes independently; identical link name does not make this reference use section anchor. Compiler weak vtable via inline virtual declarations regresses92.21 and emits null RTTI header under current flags; explicit vptr assignment retains implicit store and regresses97.46. Kept H1 NonMatching. Primary2412B, EH95.679/index100; full fallback DOL SHA1 exact.
 
 ## c21_p44_20261108
 Source: Codex worker c21_p44_20261108 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1973,7 +1973,7 @@ c21_p45 Menu801F0CC0: SetAlphaRange with helper-local int i declared before colo
 ## c21_p52_20261108
 Source: Codex worker c21_p52_20261108 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c21_p52: TaMode_Init owns previously unowned rodata80321980..80322120 with natural float scale/curve pool and exact-size ghost filenames/loading strings. Message blob80321FB0 partitioned into17 actual string symbols. Every rodata object100%; direct text stays95.505066 (report95.63176), EH95.7483/index100/data100; no missing functions. Local restrict ghost pointer byte-invariant and discarded. Full coordinator fallback DOL SHA1exact. Core unlock still requires owner-coordinated merge of FrameUpdate+Dtor+Init (text800A2B90..800A4578), .data EA58..F0E8 including currently unownedF0A4..F0C4 __vt__9clCGameKP suffix. No foreign edits, no native gain.
+c21_p52: TaMode_Init owns previously unowned rodata80321980..80322120 with natural float scale/curve pool and exact-size ghost filenames/loading strings. Message blob80321FB0 partitioned into17 actual string symbols. Every rodata object100%; direct text stays95.505066 (report95.63176), EH95.7483/index100/data100; no missing functions. Local restrict ghost pointer byte-invariant and discarded. Full coordinator fallback DOL SHA1exact. Core unlock still requires owner-coordinated merge of FrameUpdate+Dtor+Init (text800A2B90..800A4578), .data EA58..F0E8 including currently unownedF0A4..F0C4 vtable suffix. No foreign edits, no native gain.
 
 ## c21_p55_20261108
 Source: Codex worker c21_p55_20261108 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -2033,7 +2033,7 @@ c22_u35 ranking_display: baseline96.07692 ->96.10096 by natural bool RankingIsLo
 ## c22_u67_20261109
 Source: Codex worker c22_u67_20261109 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c22_u67: DoublyLinkedList_PushBefore 8005FEB4/168B improves94.97619->100% with real ListValueCopy<T> node member whose inline constructor has a function-try-block, initializes value(v), and on construction failure calls operator delete(h.release()). Placement-new guard now encloses constructor try-entry saved-SP store, exactly target lwz/stw-SP/stw sequence. TU-private list layout avoids changing shared manager/list destructor types. All other functions invariant; all11 owned EH payloads/index lengths/relocation targets exact, including PushBefore8B EH28180000/0. Data ownership .data803F9CE4..803F9D00 was tested first and reverted after invariant text; target uses separate __vt__9clCGameKP lis/addi pairs. Sound99.416664 r30/r31 and Remove97.64706 r27/r28 swaps remain; tail base dtor early EH binds reversed group. Keep honest NonMatching; native0; final coordinator DOL SHA1ea30f3b1 OK.
+c22_u67: DoublyLinkedList_PushBefore 8005FEB4/168B improves94.97619->100% with real ListValueCopy<T> node member whose inline constructor has a function-try-block, initializes value(v), and on construction failure calls operator delete(h.release()). Placement-new guard now encloses constructor try-entry saved-SP store, exactly target lwz/stw-SP/stw sequence. TU-private list layout avoids changing shared manager/list destructor types. All other functions invariant; all11 owned EH payloads/index lengths/relocation targets exact, including PushBefore8B EH28180000/0. Data ownership .data803F9CE4..803F9D00 was tested first and reverted after invariant text; target uses separate vtable lis/addi pairs. Sound99.416664 r30/r31 and Remove97.64706 r27/r28 swaps remain; tail base dtor early EH binds reversed group. Keep honest NonMatching; native0; final coordinator DOL SHA1ea30f3b1 OK.
 
 ## c22_u74_20261109
 Source: Codex worker c22_u74_20261109 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -2103,7 +2103,7 @@ c23_u24 NamCamFlow: all22 functions present, no safe internal EH cut. New root c
 ## c23_u39_20261109
 Source: Codex worker c23_u39_20261109 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c23_u39: Pools already owned at base38aa69a1. Explicit const int* ID cursor with for step id++,i++ restores full target animation loop, raw98.48259->98.89718/report99.01327. Pointerr23/countr26 and pointer-before-output-offset increments now exact. Final scale literal1 and inline binding helper invariant; reverted. Source now2416vs2412B because separate implicit __vt__9clCGameKP lis/addi still extra; EH95.37037/index95 reflect PC/length regression (baseline95.679/index100). Retained higher-text NM draft per coaching; no native gain. Coordinator merge with Matching game/clCSOrgKartModel.cpp still needed for implicit __vt__9clCGameKP pool anchor. Both pools remain100%; no config/range/bridge edits. Service fallback DOL SHA1 exact.
+c23_u39: Pools already owned at base38aa69a1. Explicit const int* ID cursor with for step id++,i++ restores full target animation loop, raw98.48259->98.89718/report99.01327. Pointerr23/countr26 and pointer-before-output-offset increments now exact. Final scale literal1 and inline binding helper invariant; reverted. Source now2416vs2412B because separate implicit vtable lis/addi still extra; EH95.37037/index95 reflect PC/length regression (baseline95.679/index100). Retained higher-text NM draft per coaching; no native gain. Coordinator merge with Matching game/clCSOrgKartModel.cpp still needed for implicit vtable pool anchor. Both pools remain100%; no config/range/bridge edits. Service fallback DOL SHA1 exact.
 
 ## c23_u82_20261109
 Source: Codex worker c23_u82_20261109 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.

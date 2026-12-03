@@ -76,7 +76,7 @@ inline MovementSettings::MovementSettings(int a, int b, bool special) {
     field28 = b;
     progress = 0.0f;
     throttle = 0.0f;
-    field10 = 0.0f;
+    driveSpeed = 0.0f;
     speedClass = 0;
     field18 = 0.0f;
     field1c = 1.0f;
@@ -130,9 +130,9 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
     v2a4.Set(0.0f, 0.0f, 0.0f);
     jumping = 0; airborne = 0;
     field2c0 = 1; flagsL = 1; flagsR = 1;
-    field2d4 = 35.0f; speedScale = 1.0f; field2dc = 0;
+    maxFallSpeed = 35.0f; speedScale = 1.0f; field2dc = 0;
     coinBonus = 0.0f; spdScale = 1.0f; mueScale = 1.0f;
-    field2fc = 0; field2fd = 0; field2fe = 0;
+    field2fc = 0; field2fd = 0; atTargetSpeed = 0;
     boostSpeed = 0.0f; boostAccel = 0.0f; boostGrip = 0.0f;
     field2f8 = 1.0f; scale = 1.0f;
     v310.Set(0.0f, 0.0f, 0.0f);

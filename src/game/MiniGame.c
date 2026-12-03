@@ -5,7 +5,7 @@
  * static initializer (__sinit_MiniGame_c, the last function) fills the last entry of
  * the 24 step tables, which sit between the first and the second pointer
  * table of this file's .data.
- * Compiled with -inline deferred (base list and __vt__9clCGameKP come before the
+ * Compiled with -inline deferred (base list and vtable come before the
  * factory's jump table in .data), so the functions are written from the last
  * address to the first.
  *

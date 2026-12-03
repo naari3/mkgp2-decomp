@@ -5,7 +5,7 @@
  * clCntSchedulerInterface / clFloatCntScheduler (RTTI names at 0x803C2E34 /
  * 0x803C2E20): plays a chain of clFloatCntSchedule keyframes through one float Tween.
  * Done and Update are defined in clYokome.cpp, which therefore owns the
- * clFloatCntScheduler __vt__9clCGameKP (0x804EC814) and its RTTI record: Done is the
+ * clFloatCntScheduler vtable (0x804EC814) and its RTTI record: Done is the
  * first out-of-line virtual in declaration order (the destructor is declared
  * last but keeps the inherited first slot). Both destructors are defined in
  * clFloatCntSchedule.cpp (__dt__19clFloatCntSchedulerFv, __dt__23clCntSchedulerInterfaceFv), which owns the

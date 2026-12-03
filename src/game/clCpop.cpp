@@ -101,7 +101,7 @@ static inline int PromptRes() {
     return IsCardValid() == 1 ? 0xB1A : 0xCD7;
 }
 
-/* Card logo that zooms in, pulses and then glows (__vt__9clCGameKP __vt__13clCpopSuccess). */
+/* Card logo that zooms in, pulses and then glows (vtable __vt__13clCpopSuccess). */
 struct clCpopSuccess : clCTaskInterface {
     int layer;
     int state;
@@ -116,7 +116,7 @@ struct clCpopSuccess : clCTaskInterface {
     void Hold();
 };
 
-/* Task list host that runs one clCpopFail1 (__vt__9clCGameKP __vt__10clCpopFail). */
+/* Task list host that runs one clCpopFail1 (vtable __vt__10clCpopFail). */
 struct clCpopFail : clCTaskInterface {
     VHolder<TaskListImpl> list;
     clCpopFail(int layer_, int id_);
@@ -126,7 +126,7 @@ struct clCpopFail : clCTaskInterface {
     void Draw();
 };
 
-/* Card logo bouncing in (__vt__9clCGameKP __vt__11clCpopFail1). */
+/* Card logo bouncing in (vtable __vt__11clCpopFail1). */
 struct clCpopFail1 : clCTaskInterface {
     int layer;
     VHolder<clFloatCntSchedule> key1;

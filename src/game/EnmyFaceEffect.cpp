@@ -4,7 +4,7 @@
  * Source file name from the rodata strings: imamura/EnmyFaceEffect.cpp.
  * The TU owns .rodata 0x803DAB54..0x803DAE88 and .bss 0x80679CE0..0x80679DE8.
  *
- * Built with -inline deferred -RTTI on -rostr: each __vt__9clCGameKP and RTTI name is
+ * Built with -inline deferred -RTTI on -rostr: each vtable and RTTI name is
  * emitted with its class's destructor, which puts __vt__11clEFacePoly before
  * the switch tables and __vt__17clEFacePolyEffect after them, as in the
  * target. The real TU probably starts earlier (EnemyFaceDraw at 0x8022BFA8

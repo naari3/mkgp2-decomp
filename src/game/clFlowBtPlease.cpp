@@ -412,7 +412,7 @@ static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
 
 /* ---- definitions, highest address first (-inline deferred) ---- */
 /* clPlayerPlate has no key function (Update and Draw are inline, its
- * destructor is implicit), so its __vt__9clCGameKP is emitted where the constructor
+ * destructor is implicit), so its vtable is emitted where the constructor
  * first uses it and the three virtuals are generated right after it. The
  * implicit destructor goes to the .text of RankingSpriteOwner_private.h
  * (-sym on), after FadeTrack's constructor (0x801D3354, 0x801D3364). */

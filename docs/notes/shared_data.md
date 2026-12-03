@@ -35,9 +35,9 @@ member is also called `cmd`.
 
 - **Vtables and RTTI records** (`alias_census.py --unnamed`, about 1,550
   rows, almost all `__vt__` / `__RTTI__`): the build names the compiler's own
-  __vt__9clCGameKP after compiling, and hand-written constructors store that address
+  vtable after compiling, and hand-written constructors store that address
   (`self->vt14 = __vt__9clCSParts`). There is no source object to put
-  the name on, and another compiler's __vt__9clCGameKP has another layout anyway. This
+  the name on, and another compiler's vtable has another layout anyway. This
   needs the classes to be real C++ classes on the port side, unit by unit.
   Named examples the port stubs today: `__vt__9clCSParts`,
   `data_804EE3A8_data_806D06E4` / `_806D06EC` (RTTI records that an autodata

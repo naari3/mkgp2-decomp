@@ -1,12 +1,7 @@
 #ifndef GAME_TYPES_CSCSPARTSMSGWINDOW_H
 #define GAME_TYPES_CSCSPARTSMSGWINDOW_H
 #include "game/CSParts.h"
-struct SpriteAnim {
-    void *data;
-    int f4;
-    int f8;
-    SpriteAnim(int a);
-};
+#include "game/types/MnPromptPair.h"
 
 
 struct clCSPartsMsgWindow : clCSPartsInerface {
@@ -17,7 +12,7 @@ struct clCSPartsMsgWindow : clCSPartsInerface {
     float px2, py2;
     float sx2, sy2;
     float fade;
-    SpriteAnim *anim;
+    MnPromptPair *prompts;  /* pedal and wheel prompts */
 
     clCSPartsMsgWindow();
     virtual ~clCSPartsMsgWindow();

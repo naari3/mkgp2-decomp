@@ -7,13 +7,13 @@ Written 2026-11-12. The Pages site has two pages:
 | [index.html](https://naari3.github.io/mkgp2-decomp/) "Matching" | the compiled bytes are the original ones | `tools/gen_progress_page.py` from `report.json` |
 | [restoration.html](https://naari3.github.io/mkgp2-decomp/restoration.html) "Source restoration" | how far the sources are from the form the game was written in | `tools/gen_restoration_page.py` from `tools/restoration.py` |
 
-The matched percentage does not move when a hand-written __vt__9clCGameKP becomes a
+The matched percentage does not move when a hand-written vtable becomes a
 class, a struct gets one definition or a function gets a name. The second
 page is where that work shows.
 
 ```
 python3 tools/restoration.py              # table, about 5 s, no build needed
-python3 tools/restoration.py --json       # everything, with one row per __vt__9clCGameKP
+python3 tools/restoration.py --json       # everything, with one row per vtable
 python3 tools/restoration.py --summary    # the flat numbers of one history row
 python3 tools/gen_restoration_page.py --out-dir site   # the page alone
 ```
@@ -27,7 +27,7 @@ the committed `docs/notes/rtti_classes.tsv` when there is no dol).
 
 | Number | History key | How |
 | --- | --- | --- |
-| Vtables emitted by the compiler | `vt_real` / `vt_total` | One row per __vt__9clCGameKP the RTTI names. **hand** when the table sits in a data-only unit (`src/game/autodata`), in no unit, or is an initialised array in a normal unit (`Foo_vtable[] = {`, `__vt__3Foo[] = {`). Otherwise the compiler emits it from a class definition: **real**. |
+| Vtables emitted by the compiler | `vt_real` / `vt_total` | One row per vtable the RTTI names. **hand** when the table sits in a data-only unit (`src/game/autodata`), in no unit, or is an initialised array in a normal unit (`Foo_vtable[] = {`, `__vt__3Foo[] = {`). Otherwise the compiler emits it from a class definition: **real**. |
 | ... with the original name | `vt_named` | A real table whose `__vt__` name in `extab_user_renames.json` (or whose symbol) carries the class name the RTTI record gives. The rest are real classes under an invented name. |
 | Type names with one definition | `type_names`, `type_dup_names`, `type_extra_copies` | `struct` / `union` / `class` definitions at file scope; a name defined in more than one file is a duplicate. Same rule as `tools/port_readiness.py`. |
 | Members without a name | `unk_members` | Member declarations called `unk_10`, `unk10`, `field_0x10`. |

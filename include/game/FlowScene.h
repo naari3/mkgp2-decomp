@@ -6,7 +6,7 @@
  * Card / continue / result flow scene hierarchy (0x801FC1E0..0x80207324).
  *
  *   clYTaskInterface, clMnTaskInterface (game/types/clYTaskInterface.h)
- *     clMnCardT0Interface (ctor __ct__19clMnCardT0InterfaceFi, dtor __dt__19clMnCardT0InterfaceFv, __vt__9clCGameKP __vt__19clMnCardT0Interface)
+ *     clMnCardT0Interface (ctor __ct__19clMnCardT0InterfaceFi, dtor __dt__19clMnCardT0InterfaceFv, vtable __vt__19clMnCardT0Interface)
  *
  * The faders carry an undefined `_key` virtual so CW never emits their
  * vtables here; the vptr stores resolve to the real lbl_* tables through
@@ -45,7 +45,7 @@ template <class T> struct VHolder {
 /* The menu task bases. */
 #include "game/types/clYTaskInterface.h"
 
-/* 0x230-byte text manager (ctor fn_80149214, dtor dtor_800869D0). */
+/* 0x230-byte text manager (ctor __ct__11TextManagerFv, dtor dtor_800869D0). */
 #define TEXTMANAGER_EXTERN_DTOR
 #include "game/types/TextManager.h"
 

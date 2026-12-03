@@ -34,7 +34,7 @@ struct CourseIcon {
 
 struct CourseBase {
 #ifdef CLFLOWCOURSE_REAL_VTABLE
-    /* The merged course TU (clFlowCourse.cpp) emits the real __vt__9clCGameKP and RTTI;
+    /* The merged course TU (clFlowCourse.cpp) emits the real vtable and RTTI;
      * it renames CourseBase/CourseFlow to clFlowProcess/clFlowCourse. */
     CourseBase();
     virtual ~CourseBase();
