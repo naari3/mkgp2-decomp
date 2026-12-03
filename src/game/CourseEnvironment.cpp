@@ -781,7 +781,7 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
 #include "game/clMapEffect.h"
 
 extern "C" {
-CourseEnvironmentView *InputManager_Init(CourseEnvironmentView *self) {
+CourseEnvironmentView *CourseEnvironment_Ctor(CourseEnvironmentView *self) {
     CourseEnvironment_ZeroInit(self);
     if (g_cupId >= 0) CourseScene_Load(self, g_cupId);
     return self;

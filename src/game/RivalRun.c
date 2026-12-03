@@ -44,7 +44,7 @@ struct RRScene {
 
 /* The mini-game classes (RTTI names "clCGameRB", "clCGame", "clJobRunner"). */
 #include "game/types/clJobRunner.h"
-struct CarObject; struct LakituStart; struct InputManager; 
+struct CarObject; struct LakituStart; struct CourseEnvironment; 
 struct ChallengeGoalCamera; struct clShadow; struct HSD_LObj; struct PathManager; struct RaceHud;
 struct ObjCollChecker; struct RIRival;
 #include "game/types/clCGame.h"
@@ -55,7 +55,7 @@ struct clCGameRB : clCGame {
     virtual ~clCGameRB();
     CarObject *car;           /* 0x08 */
     LakituStart *lakitu;      /* 0x0C */
-    InputManager *environment; /* 0x10 */
+    CourseEnvironment *environment; /* 0x10 */
     clCamera *scene;            /* 0x14 */
     ChallengeGoalCamera *goalCamera;   /* 0x18 */
     clShadow *shadow;           /* 0x1C */
@@ -1774,7 +1774,7 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 typedef struct RIVec { float x, y, z; } RIVec;
-#include "game/types/InputManager.h"
+#include "game/types/CourseEnvironment.h"
 #include "game/types/clShadow.h"
 #include "game/types/CarObject.h"
 static inline int RIGetCC() { return (int)g_ccClass; }
@@ -1858,7 +1858,7 @@ clCGameRB::clCGameRB() {
     ItemObjectManager_Init();
     CourseObjectManager_Init();
     SetReverseRoundFlag(0);
-    environment = new InputManager;
+    environment = new CourseEnvironment;
     CourseData_GetOrCreate(6, 0, 0);
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);

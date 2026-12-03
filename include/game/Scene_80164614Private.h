@@ -3,7 +3,7 @@
 #include "game/types/PlayerData.h"
 #include "game/Scene_80163EF4Private.h"
 struct HSD_LObj;
-#include "game/types/InputManager.h"
+#include "game/types/CourseEnvironment.h"
 #include "game/types/CarObject.h"
 #include "game/types/PathManager.h"
 struct Scene163 { char opaque[0x3084]; Scene163(const char *); };
