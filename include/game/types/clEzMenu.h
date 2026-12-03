@@ -4,10 +4,12 @@
 #include "game/FlowScene.h"
 #include "game/TestMenuPage.h"
 
-struct MenuRect801F { float x, y, w, h; };
-struct MenuSprite801F {
+struct EzMenuRect { float x, y, w, h; };
+/* The 0x94-byte sprite draw record (SpriteParams_SetColor; trivial
+ * destructor dtor_80122120, as in HomingMarker.cpp). */
+struct EffectSlot {
     char opaque[0x94];
-    ~MenuSprite801F();
+    ~EffectSlot();
 };
 #include "game/types/clSceneInterface.h"
 struct clEzMenu : clSceneInterface {
@@ -20,7 +22,7 @@ struct clEzMenu : clSceneInterface {
     virtual void Slot1C() = 0;
     virtual void Slot20() = 0;
     void *context;
-    MenuSprite801F *sprites;
+    EffectSlot *sprites;
     VHolder<clIntCounter> fade;
     int pad_14;
     int selection;
@@ -69,13 +71,13 @@ void clCGameDemoWC_StubBlr_800adda4();
 void clCGameDemoWC_StubBlr_800adda8(int);
 int TweenI_GetValue(clIntCounter *);
 void TweenI_Set(clIntCounter *, int, int, int);
-void SpriteParams_SetColor(MenuSprite801F *, unsigned int);
-void G2DSprite_DrawAtZ(void *, MenuSprite801F *, float);
-void SpriteTex_SetRect(MenuSprite801F *, void *, int, int);
-void TextureSprite_SetRect(MenuSprite801F *, void *, int, int);
-void ScrollState_SetPos(MenuSprite801F *, void *, float);
-void fn_801F6F7C(MenuSprite801F *, void *, float);
-void SpriteParams_SetScale(MenuSprite801F *, float, float);
+void SpriteParams_SetColor(EffectSlot *, unsigned int);
+void G2DSprite_DrawAtZ(void *, EffectSlot *, float);
+void SpriteTex_SetRect(EffectSlot *, void *, int, int);
+void TextureSprite_SetRect(EffectSlot *, void *, int, int);
+void ScrollState_SetPos(EffectSlot *, void *, float);
+void fn_801F6F7C(EffectSlot *, void *, float);
+void SpriteParams_SetScale(EffectSlot *, float, float);
 void TPLHolder_dtor(void *, int);
 void *StrPcb_GetInstance();
 void StrPcb_RunAndWaitIdle(void *);

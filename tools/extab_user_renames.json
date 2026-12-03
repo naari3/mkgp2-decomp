@@ -9707,7 +9707,7 @@
     "DrawLevel__8clEzMenuFv": "clEzMenu_DrawLevel",
     "DrawNone__8clEzMenuFv": "clEzMenu_DrawNone",
     "menuSelectRects": "global:lbl_804E4D30",
-    "__dt__14MenuSprite801FFv": "dtor_80122120",
+    "__dt__10EffectSlotFv": "dtor_80122120",
     "__vt__10FlowFaderI": "__vt__12clIntCounter",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dla__FPv": "MemoryManager_TimedFree",
