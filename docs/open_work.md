@@ -222,6 +222,11 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
 - Card_VerifyChecksum: the natural single loop without the unroll pragmas
   under GC/1.3.2, 2.0, 2.5, 2.6, 2.7 (105 lines off), 1.3.2r and 3.0a3 (worse);
   not a compiler-version effect.
+- SoundMgr_Play: StopExistingVoice with its own `SoundEvent *` cursor
+  (the stated natural form) is 200 lines off.
+- TireSprite_Draw vertices: `s->vx[i]` indexing with the two texcoords as
+  named locals, as inline sums, through `uv[i * 2]`, or with the mark's own
+  uOffset/vOffset order are 40-69 lines off.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
