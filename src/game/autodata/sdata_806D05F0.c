@@ -26,16 +26,16 @@ extern char sdata_806D0540_data_804EE0EC[];
 extern char sdata_806D0540_data_804EE110[];
 
 
-void *lbl_806D05F0[2] = {
+void *g_tireSpriteTextures[2] = {
     0,
     0
 };
 /* decl: TPLPalette * */
-void *lbl_806D05F8[2] = {
+void *g_tireSpritePalettes[2] = {
     0,
     0
 };
-void *lbl_806D0600[2] = {
+void *g_tireSpriteTluts[2] = {
     0,
     0
 };

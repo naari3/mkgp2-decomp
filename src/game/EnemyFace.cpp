@@ -20,10 +20,10 @@ static inline void LoadTireSpriteResources() {
     void **textures;
     int i;
     i = 0;
-    textures = lbl_806D05F0;
-    palettes = lbl_806D05F8;
+    textures = g_tireSpriteTextures;
+    palettes = g_tireSpritePalettes;
     resources = lbl_806DB590;
-    tluts = lbl_806D0600;
+    tluts = g_tireSpriteTluts;
     for (; i < 2; ++i) {
         if (*textures != 0 || *palettes != 0) return;
         const char *path = ResourceTable_GetFilePathPtr(*resources);
@@ -84,9 +84,9 @@ static inline void DrawTireVertices(TireSprite *s, unsigned int color, float u, 
 void TireSprite_Draw(TireSprite *s) {
     Mtx m;
 
-    if (lbl_806D05F0[0] == 0) {
+    if (g_tireSpriteTextures[0] == 0) {
         LoadTireSpriteResources();
-        if (lbl_806D05F0[0] == 0) {
+        if (g_tireSpriteTextures[0] == 0) {
             return;
         }
     }
@@ -114,9 +114,9 @@ void TireSprite_Draw(TireSprite *s) {
     GXSetTevColorOp(1, 0, 0, 0, 1, 0);
     GXSetTevAlphaIn(1, 7, 4, 0, 7);
     GXSetTevAlphaOp(1, 0, 0, 0, 1, 0);
-    GXLoadTexObj(lbl_806D05F0[0], 0);
-    GXLoadTlut(lbl_806D0600[0], 0);
-    GXLoadTexObj(lbl_806D05F0[1], 1);
+    GXLoadTexObj(g_tireSpriteTextures[0], 0);
+    GXLoadTlut(g_tireSpriteTluts[0], 0);
+    GXLoadTexObj(g_tireSpriteTextures[1], 1);
     int flip = s->flip;
     float u = 0.0f;
     float v = u;

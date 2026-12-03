@@ -15,7 +15,7 @@ extern int g_courseVariantIdx;
 extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
 extern int g_gameMode;
-extern float lbl_806D15F0;
+extern float g_modelCullScale;
 void *Alloc(unsigned long size);
 }
 
@@ -1466,5 +1466,5 @@ clModelMgr::clModelMgr(void *arg) {
         }
         p++;
     }
-    lbl_806D15F0 = scale;
+    g_modelCullScale = scale;
 }

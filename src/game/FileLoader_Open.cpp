@@ -146,14 +146,14 @@ struct CollData {
 struct SpecialFaceMesh;
 
 extern "C" {
-extern SpecialFaceMesh *lbl_806D1138;
+extern SpecialFaceMesh *g_specialFaceMesh;
 extern CollData *g_collisionData;
 void SpecialFaceMesh_AddFace(SpecialFaceMesh *mesh, SpecialFace *face);
 }
 
 static inline SpecialFaceMesh *SpecialFaceMesh_Get(void)
 {
-    SpecialFaceMesh *m = lbl_806D1138;
+    SpecialFaceMesh *m = g_specialFaceMesh;
     if (m == 0) {
         return 0;
     }

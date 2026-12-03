@@ -26,8 +26,8 @@ void PreloadItemResources(unsigned int item) {
         break;
     case 8:
         FileLoader_Open(g_itemDescriptorTable[8].model);
-        FileLoader_Open(lbl_8041BC00[41].archive);
-        FileLoader_Open(lbl_8041BC00[40].archive);
+        FileLoader_Open(g_effectModelTable[41].archive);
+        FileLoader_Open(g_effectModelTable[40].archive);
         PreloadEffectResources(0x14);
         PreloadEffectResources(0x12);
         break;
@@ -96,13 +96,13 @@ void PreloadItemResources(unsigned int item) {
         break;
     case 26:
         FileLoader_Open(g_itemDescriptorTable[26].model);
-        FileLoader_Open(lbl_8041BC00[42].archive);
-        FileLoader_Open(lbl_8041BC00[43].archive);
-        FileLoader_Open(lbl_8041BC00[44].archive);
+        FileLoader_Open(g_effectModelTable[42].archive);
+        FileLoader_Open(g_effectModelTable[43].archive);
+        FileLoader_Open(g_effectModelTable[44].archive);
         break;
     case 27:
         FileLoader_Open(g_itemDescriptorTable[27].model);
-        FileLoader_Open(lbl_8041BC00[7].archive);
+        FileLoader_Open(g_effectModelTable[7].archive);
         break;
     case 28:
         FileLoader_Open(g_itemDescriptorTable[28].model);
@@ -130,13 +130,13 @@ void PreloadItemResources(unsigned int item) {
         break;
     case 34:
         FileLoader_Open(g_itemDescriptorTable[34].model);
-        FileLoader_Open(lbl_8041BC00[49].archive);
+        FileLoader_Open(g_effectModelTable[49].archive);
         break;
     case 35:
         FileLoader_Open(g_itemDescriptorTable[35].model);
-        FileLoader_Open(lbl_8041BC00[52].archive);
-        FileLoader_Open(lbl_8041BC00[50].archive);
-        FileLoader_Open(lbl_8041BC00[51].archive);
+        FileLoader_Open(g_effectModelTable[52].archive);
+        FileLoader_Open(g_effectModelTable[50].archive);
+        FileLoader_Open(g_effectModelTable[51].archive);
         break;
     case 36:
         FileLoader_Open(g_itemDescriptorTable[36].model);
@@ -161,8 +161,8 @@ void PreloadItemResources(unsigned int item) {
         break;
     case 41:
         FileLoader_Open(g_itemDescriptorTable[41].model);
-        FileLoader_Open(lbl_8041BC00[53].archive);
-        FileLoader_Open(lbl_8041BC00[54].archive);
+        FileLoader_Open(g_effectModelTable[53].archive);
+        FileLoader_Open(g_effectModelTable[54].archive);
         break;
     case 42:
         FileLoader_Open(g_itemDescriptorTable[42].model);
@@ -173,18 +173,18 @@ void PreloadItemResources(unsigned int item) {
         break;
     case 44:
         FileLoader_Open(g_itemDescriptorTable[44].model);
-        FileLoader_Open(lbl_8041BC00[58].archive);
-        FileLoader_Open(lbl_8041BC00[58].archive);
-        FileLoader_Open(lbl_8041BC00[55].archive);
-        FileLoader_Open(lbl_8041BC00[56].archive);
-        FileLoader_Open(lbl_8041BC00[57].archive);
-        FileLoader_Open(lbl_8041BC00[59].archive);
+        FileLoader_Open(g_effectModelTable[58].archive);
+        FileLoader_Open(g_effectModelTable[58].archive);
+        FileLoader_Open(g_effectModelTable[55].archive);
+        FileLoader_Open(g_effectModelTable[56].archive);
+        FileLoader_Open(g_effectModelTable[57].archive);
+        FileLoader_Open(g_effectModelTable[59].archive);
         break;
     case 45:
         FileLoader_Open(g_itemDescriptorTable[45].model);
         FileLoader_Open(g_itemDescriptorTable[46].model);
         FileLoader_Open(g_itemDescriptorTable[47].model);
-        FileLoader_Open(lbl_8041BC00[17].archive);
+        FileLoader_Open(g_effectModelTable[17].archive);
         PreloadEffectResources(0x17);
         break;
     case 46:
@@ -206,8 +206,8 @@ void PreloadItemResources(unsigned int item) {
         break;
     case 49:
         FileLoader_Open(g_itemDescriptorTable[54].model);
-        FileLoader_Open(lbl_8041BC00[60].archive);
-        FileLoader_Open(lbl_8041BC00[61].archive);
+        FileLoader_Open(g_effectModelTable[60].archive);
+        FileLoader_Open(g_effectModelTable[61].archive);
         PreloadEffectResources(0x1b);
         break;
     case 50:
@@ -243,35 +243,35 @@ void PreloadItemResources(unsigned int item) {
         break;
     case 57:
         FileLoader_Open(g_itemDescriptorTable[61].model);
-        FileLoader_Open(lbl_8041BC00[123].archive);
-        FileLoader_Open(lbl_8041BC00[17].archive);
+        FileLoader_Open(g_effectModelTable[123].archive);
+        FileLoader_Open(g_effectModelTable[17].archive);
         break;
     case 58:
         FileLoader_Open(g_itemDescriptorTable[62].model);
-        FileLoader_Open(lbl_8041BC00[123].archive);
-        FileLoader_Open(lbl_8041BC00[17].archive);
+        FileLoader_Open(g_effectModelTable[123].archive);
+        FileLoader_Open(g_effectModelTable[17].archive);
         break;
     case 59:
         FileLoader_Open(g_itemDescriptorTable[63].model);
-        FileLoader_Open(lbl_8041BC00[141].archive);
-        FileLoader_Open(lbl_8041BC00[142].archive);
+        FileLoader_Open(g_effectModelTable[141].archive);
+        FileLoader_Open(g_effectModelTable[142].archive);
         break;
     case 60:
         FileLoader_Open(g_itemDescriptorTable[64].model);
-        FileLoader_Open(lbl_8041BC00[62].archive);
-        FileLoader_Open(lbl_8041BC00[55].archive);
-        FileLoader_Open(lbl_8041BC00[56].archive);
-        FileLoader_Open(lbl_8041BC00[57].archive);
-        FileLoader_Open(lbl_8041BC00[62].archive);
+        FileLoader_Open(g_effectModelTable[62].archive);
+        FileLoader_Open(g_effectModelTable[55].archive);
+        FileLoader_Open(g_effectModelTable[56].archive);
+        FileLoader_Open(g_effectModelTable[57].archive);
+        FileLoader_Open(g_effectModelTable[62].archive);
         break;
     case 61:
         FileLoader_Open(g_itemDescriptorTable[65].model);
         PreloadEffectResources(0x19);
-        FileLoader_Open(lbl_8041BC00[63].archive);
-        FileLoader_Open(lbl_8041BC00[64].archive);
-        FileLoader_Open(lbl_8041BC00[65].archive);
-        FileLoader_Open(lbl_8041BC00[66].archive);
-        FileLoader_Open(lbl_8041BC00[67].archive);
+        FileLoader_Open(g_effectModelTable[63].archive);
+        FileLoader_Open(g_effectModelTable[64].archive);
+        FileLoader_Open(g_effectModelTable[65].archive);
+        FileLoader_Open(g_effectModelTable[66].archive);
+        FileLoader_Open(g_effectModelTable[67].archive);
         break;
     case 62:
         FileLoader_Open(g_itemDescriptorTable[66].model);
@@ -282,15 +282,15 @@ void PreloadItemResources(unsigned int item) {
         FileLoader_Open(g_itemDescriptorTable[67].model);
         PreloadEffectResources(0x19);
         PreloadEffectResources(0x1a);
-        FileLoader_Open(lbl_8041BC00[68].archive);
-        FileLoader_Open(lbl_8041BC00[69].archive);
-        FileLoader_Open(lbl_8041BC00[70].archive);
-        FileLoader_Open(lbl_8041BC00[71].archive);
-        FileLoader_Open(lbl_8041BC00[72].archive);
+        FileLoader_Open(g_effectModelTable[68].archive);
+        FileLoader_Open(g_effectModelTable[69].archive);
+        FileLoader_Open(g_effectModelTable[70].archive);
+        FileLoader_Open(g_effectModelTable[71].archive);
+        FileLoader_Open(g_effectModelTable[72].archive);
         break;
     case 64:
         FileLoader_Open(g_itemDescriptorTable[68].model);
-        FileLoader_Open(lbl_8041BC00[109].archive);
+        FileLoader_Open(g_effectModelTable[109].archive);
         PreloadItemResources(0x65);
         break;
     case 65:
@@ -299,7 +299,7 @@ void PreloadItemResources(unsigned int item) {
         break;
     case 66:
         FileLoader_Open(g_itemDescriptorTable[70].model);
-        FileLoader_Open(lbl_8041BC00[73].archive);
+        FileLoader_Open(g_effectModelTable[73].archive);
         break;
     case 67:
         FileLoader_Open(g_itemDescriptorTable[71].model);
@@ -310,13 +310,13 @@ void PreloadItemResources(unsigned int item) {
         PreloadEffectResources(0x1b);
         break;
     case 69:
-        FileLoader_Open(lbl_8041BC00[75].archive);
-        FileLoader_Open(lbl_8041BC00[74].archive);
+        FileLoader_Open(g_effectModelTable[75].archive);
+        FileLoader_Open(g_effectModelTable[74].archive);
         PreloadEffectResources(0x18);
         break;
     case 70:
         FileLoader_Open(g_itemDescriptorTable[73].model);
-        FileLoader_Open(lbl_8041BC00[127].archive);
+        FileLoader_Open(g_effectModelTable[127].archive);
         PreloadEffectResources(0x17);
         break;
     case 71:
@@ -331,11 +331,11 @@ void PreloadItemResources(unsigned int item) {
     case 74:
         FileLoader_Open(g_itemDescriptorTable[76].model);
         PreloadItemResources(0x4b);
-        FileLoader_Open(lbl_8041BC00[77].archive);
+        FileLoader_Open(g_effectModelTable[77].archive);
         PreloadEffectResources(0x16);
         break;
     case 75:
-        FileLoader_Open(lbl_8041BC00[78].archive);
+        FileLoader_Open(g_effectModelTable[78].archive);
         break;
     case 76:
         FileLoader_Open(g_itemDescriptorTable[77].model);
@@ -354,13 +354,13 @@ void PreloadItemResources(unsigned int item) {
         break;
     case 80:
         FileLoader_Open(g_itemDescriptorTable[81].model);
-        FileLoader_Open(lbl_8041BC00[128].archive);
-        FileLoader_Open(lbl_8041BC00[115].archive);
-        FileLoader_Open(lbl_8041BC00[116].archive);
+        FileLoader_Open(g_effectModelTable[128].archive);
+        FileLoader_Open(g_effectModelTable[115].archive);
+        FileLoader_Open(g_effectModelTable[116].archive);
         PreloadResource(0xc68);
         break;
     case 81:
-        FileLoader_Open(lbl_8041BC00[100].archive);
+        FileLoader_Open(g_effectModelTable[100].archive);
         PreloadItemResources(0x67);
         break;
     case 82:
@@ -368,20 +368,20 @@ void PreloadItemResources(unsigned int item) {
         PreloadItemResources(0x53);
         break;
     case 83:
-        FileLoader_Open(lbl_8041BC00[79].archive);
-        FileLoader_Open(lbl_8041BC00[138].archive);
+        FileLoader_Open(g_effectModelTable[79].archive);
+        FileLoader_Open(g_effectModelTable[138].archive);
         break;
     case 84:
         FileLoader_Open(g_itemDescriptorTable[83].model);
         break;
     case 85:
         FileLoader_Open(g_itemDescriptorTable[84].model);
-        FileLoader_Open(lbl_8041BC00[129].archive);
-        FileLoader_Open(lbl_8041BC00[80].archive);
-        FileLoader_Open(lbl_8041BC00[81].archive);
-        FileLoader_Open(lbl_8041BC00[82].archive);
-        FileLoader_Open(lbl_8041BC00[83].archive);
-        FileLoader_Open(lbl_8041BC00[130].archive);
+        FileLoader_Open(g_effectModelTable[129].archive);
+        FileLoader_Open(g_effectModelTable[80].archive);
+        FileLoader_Open(g_effectModelTable[81].archive);
+        FileLoader_Open(g_effectModelTable[82].archive);
+        FileLoader_Open(g_effectModelTable[83].archive);
+        FileLoader_Open(g_effectModelTable[130].archive);
         PreloadResource(0xc66);
         break;
     case 86:
@@ -415,18 +415,18 @@ void PreloadItemResources(unsigned int item) {
         break;
     case 94:
         FileLoader_Open(g_itemDescriptorTable[93].model);
-        FileLoader_Open(lbl_8041BC00[86].archive);
+        FileLoader_Open(g_effectModelTable[86].archive);
         break;
     case 95:
         FileLoader_Open(g_itemDescriptorTable[94].model);
-        FileLoader_Open(lbl_8041BC00[87].archive);
-        FileLoader_Open(lbl_8041BC00[87].archive);
+        FileLoader_Open(g_effectModelTable[87].archive);
+        FileLoader_Open(g_effectModelTable[87].archive);
         PreloadEffectResources(0x18);
         break;
     case 96:
         FileLoader_Open(g_itemDescriptorTable[95].model);
-        FileLoader_Open(lbl_8041BC00[88].archive);
-        FileLoader_Open(lbl_8041BC00[88].archive);
+        FileLoader_Open(g_effectModelTable[88].archive);
+        FileLoader_Open(g_effectModelTable[88].archive);
         PreloadEffectResources(0x18);
         break;
     case 97:
@@ -435,28 +435,28 @@ void PreloadItemResources(unsigned int item) {
         break;
     case 98:
         FileLoader_Open(g_itemDescriptorTable[97].model);
-        FileLoader_Open(lbl_8041BC00[112].archive);
+        FileLoader_Open(g_effectModelTable[112].archive);
         PreloadEffectResources(0x12);
         break;
     case 99:
     case 100:
-        FileLoader_Open(lbl_8041BC00[119].archive);
-        FileLoader_Open(lbl_8041BC00[120].archive);
-        FileLoader_Open(lbl_8041BC00[121].archive);
-        FileLoader_Open(lbl_8041BC00[122].archive);
-        FileLoader_Open(lbl_8041BC00[114].archive);
+        FileLoader_Open(g_effectModelTable[119].archive);
+        FileLoader_Open(g_effectModelTable[120].archive);
+        FileLoader_Open(g_effectModelTable[121].archive);
+        FileLoader_Open(g_effectModelTable[122].archive);
+        FileLoader_Open(g_effectModelTable[114].archive);
         PreloadEffectResources(0x1b);
         break;
     case 101:
     case 102:
     case 103:
-        FileLoader_Open(lbl_8041BC00[109].archive);
+        FileLoader_Open(g_effectModelTable[109].archive);
         break;
     case 104:
-        FileLoader_Open(lbl_8041BC00[105].archive);
-        FileLoader_Open(lbl_8041BC00[107].archive);
-        FileLoader_Open(lbl_8041BC00[106].archive);
-        FileLoader_Open(lbl_8041BC00[108].archive);
+        FileLoader_Open(g_effectModelTable[105].archive);
+        FileLoader_Open(g_effectModelTable[107].archive);
+        FileLoader_Open(g_effectModelTable[106].archive);
+        FileLoader_Open(g_effectModelTable[108].archive);
         break;
     case 105:
         FileLoader_Open(g_itemDescriptorTable[98].model);
@@ -466,15 +466,15 @@ void PreloadItemResources(unsigned int item) {
         FileLoader_Open(g_itemDescriptorTable[102].model);
         FileLoader_Open(g_itemDescriptorTable[103].model);
         FileLoader_Open(g_itemDescriptorTable[104].model);
-        FileLoader_Open(lbl_8041BC00[89].archive);
+        FileLoader_Open(g_effectModelTable[89].archive);
         break;
     case 106:
         FileLoader_Open(g_itemDescriptorTable[105].model);
         break;
     case 107:
         FileLoader_Open(g_itemDescriptorTable[106].model);
-        FileLoader_Open(lbl_8041BC00[90].archive);
-        FileLoader_Open(lbl_8041BC00[91].archive);
+        FileLoader_Open(g_effectModelTable[90].archive);
+        FileLoader_Open(g_effectModelTable[91].archive);
         break;
     case 108:
         PreloadEffectResources(0x1d);
@@ -494,33 +494,33 @@ void PreloadItemResources(unsigned int item) {
         break;
     case 112:
         FileLoader_Open(g_itemDescriptorTable[107].model);
-        FileLoader_Open(lbl_8041BC00[118].archive);
+        FileLoader_Open(g_effectModelTable[118].archive);
         PreloadItemResources(0x64);
         PreloadEffectResources(0x18);
         break;
     case 113:
         FileLoader_Open(g_itemDescriptorTable[108].model);
-        FileLoader_Open(lbl_8041BC00[95].archive);
+        FileLoader_Open(g_effectModelTable[95].archive);
         PreloadEffectResources(0x1b);
         PreloadEffectResources(0x14);
         break;
     case 114:
         FileLoader_Open(g_itemDescriptorTable[109].model);
-        FileLoader_Open(lbl_8041BC00[98].archive);
+        FileLoader_Open(g_effectModelTable[98].archive);
         PreloadEffectResources(0x1b);
-        FileLoader_Open(lbl_8041BC00[12].archive);
+        FileLoader_Open(g_effectModelTable[12].archive);
         break;
     case 115:
         FileLoader_Open(g_itemDescriptorTable[110].model);
-        FileLoader_Open(lbl_8041BC00[126].archive);
+        FileLoader_Open(g_effectModelTable[126].archive);
         PreloadEffectResources(0x1b);
-        FileLoader_Open(lbl_8041BC00[134].archive);
-        FileLoader_Open(lbl_8041BC00[132].archive);
-        FileLoader_Open(lbl_8041BC00[133].archive);
+        FileLoader_Open(g_effectModelTable[134].archive);
+        FileLoader_Open(g_effectModelTable[132].archive);
+        FileLoader_Open(g_effectModelTable[133].archive);
         break;
     case 116:
         FileLoader_Open(g_itemDescriptorTable[111].model);
-        FileLoader_Open(lbl_8041BC00[99].archive);
+        FileLoader_Open(g_effectModelTable[99].archive);
         break;
     case 117:
         FileLoader_Open(g_itemDescriptorTable[112].model);
@@ -528,10 +528,10 @@ void PreloadItemResources(unsigned int item) {
         break;
     case 118:
         FileLoader_Open(g_itemDescriptorTable[113].model);
-        FileLoader_Open(lbl_8041BC00[104].archive);
-        FileLoader_Open(lbl_8041BC00[101].archive);
-        FileLoader_Open(lbl_8041BC00[102].archive);
-        FileLoader_Open(lbl_8041BC00[103].archive);
+        FileLoader_Open(g_effectModelTable[104].archive);
+        FileLoader_Open(g_effectModelTable[101].archive);
+        FileLoader_Open(g_effectModelTable[102].archive);
+        FileLoader_Open(g_effectModelTable[103].archive);
         break;
     case 119:
         FileLoader_Open(g_itemDescriptorTable[114].model);
@@ -541,7 +541,7 @@ void PreloadItemResources(unsigned int item) {
         break;
     case 120:
         FileLoader_Open(g_itemDescriptorTable[115].model);
-        FileLoader_Open(lbl_8041BC00[136].archive);
+        FileLoader_Open(g_effectModelTable[136].archive);
         break;
     case 121:
         FileLoader_Open(g_itemDescriptorTable[116].model);
@@ -588,7 +588,7 @@ void PreloadItemResources(unsigned int item) {
         break;
     case 136:
         FileLoader_Open(g_itemDescriptorTable[128].model);
-        FileLoader_Open(lbl_8041BC00[118].archive);
+        FileLoader_Open(g_effectModelTable[118].archive);
         PreloadEffectResources(0x1b);
         PreloadResource(0xc6a);
         break;
@@ -662,11 +662,11 @@ void PreloadItemResources(unsigned int item) {
         break;
     case 154:
         FileLoader_Open(g_itemDescriptorTable[148].model);
-        FileLoader_Open(lbl_8041BC00[144].archive);
-        FileLoader_Open(lbl_8041BC00[145].archive);
-        FileLoader_Open(lbl_8041BC00[42].archive);
-        FileLoader_Open(lbl_8041BC00[43].archive);
-        FileLoader_Open(lbl_8041BC00[44].archive);
+        FileLoader_Open(g_effectModelTable[144].archive);
+        FileLoader_Open(g_effectModelTable[145].archive);
+        FileLoader_Open(g_effectModelTable[42].archive);
+        FileLoader_Open(g_effectModelTable[43].archive);
+        FileLoader_Open(g_effectModelTable[44].archive);
         break;
     case 155:
     case 156:
@@ -679,14 +679,14 @@ void PreloadItemResources(unsigned int item) {
         FileLoader_Open(g_itemDescriptorTable[151].model);
         FileLoader_Open(g_itemDescriptorTable[152].model);
         FileLoader_Open(g_itemDescriptorTable[153].model);
-        FileLoader_Open(lbl_8041BC00[146].archive);
-        FileLoader_Open(lbl_8041BC00[129].archive);
-        FileLoader_Open(lbl_8041BC00[80].archive);
-        FileLoader_Open(lbl_8041BC00[81].archive);
-        FileLoader_Open(lbl_8041BC00[82].archive);
-        FileLoader_Open(lbl_8041BC00[83].archive);
-        FileLoader_Open(lbl_8041BC00[130].archive);
-        FileLoader_Open(lbl_8041BC00[148].archive);
+        FileLoader_Open(g_effectModelTable[146].archive);
+        FileLoader_Open(g_effectModelTable[129].archive);
+        FileLoader_Open(g_effectModelTable[80].archive);
+        FileLoader_Open(g_effectModelTable[81].archive);
+        FileLoader_Open(g_effectModelTable[82].archive);
+        FileLoader_Open(g_effectModelTable[83].archive);
+        FileLoader_Open(g_effectModelTable[130].archive);
+        FileLoader_Open(g_effectModelTable[148].archive);
         PreloadResource(0xc69);
         break;
     }

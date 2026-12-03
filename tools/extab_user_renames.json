@@ -423,8 +423,6 @@
     "@12": "@eti_800219BC"
   },
   "src/game/ItemObjectManager_Init.c": {
-    "@20": "@etb_8000B334",
-    "@21": "@eti_800239FC",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -7493,7 +7491,7 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clPlaneHitManager.cpp": {
-    "ms_instance__32teSingleton<17clPlaneHitManager>": "lbl_806D1138",
+    "ms_instance__32teSingleton<17clPlaneHitManager>": "g_specialFaceMesh",
     "__ct__17SpecialFaceNativeFPC17SpecialFaceSource": "SpecialFace_Init",
     "__ct__14SpecialFaceVecFv": "fn_8007C5DC",
     "__dt__14SpecialFaceVecFv": "dtor_80036E40",

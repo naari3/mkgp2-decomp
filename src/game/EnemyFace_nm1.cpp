@@ -11,10 +11,10 @@ void TireSprite_Load() {
 
     DebugPrintf(lbl_803DA6A0);
     i = 0;
-    textures = lbl_806D05F0;
-    palettes = lbl_806D05F8;
+    textures = g_tireSpriteTextures;
+    palettes = g_tireSpritePalettes;
     resources = lbl_806DB590;
-    tluts = lbl_806D0600;
+    tluts = g_tireSpriteTluts;
     for (; i < 2; i++, textures++, palettes++, resources++, tluts++) {
         if (*textures != 0) {
             return;

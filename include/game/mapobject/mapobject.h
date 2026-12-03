@@ -30,7 +30,7 @@ extern char lbl_806D8EA8[7];
 extern char lbl_806D8EB0[5];
 extern char lbl_803761A0[];
 extern char lbl_803761AC[];
-extern float lbl_806D15F0;
+extern float g_modelCullScale;
 void __assert(char *, int, char *);
 void HSD_JObjReqAnimAll(HSD_JObj *, float);
 void HSD_JObjAnimAll(HSD_JObj *);
