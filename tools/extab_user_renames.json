@@ -252,7 +252,7 @@
   "src/game/clFlowNamcam.cpp": {
     "Confirm__12clFlowNamcamFv": "FrameSelection_Confirm",
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__6SpriteFiiff": "SpriteAnim_Create",
     "__dt__6SpriteFv": "Sprite_Destroy",
     "__nw__FUl": "Alloc",
@@ -1748,7 +1748,7 @@
   },
   "src/game/clFlowCup.c": {
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__dt__9clFlowCupFv": "clFlowCup_Dtor",
     "Update__9clFlowCupFv": "clFlowCup_Update",
     "Draw__9clFlowCupFv": "clFlowCup_Draw",
@@ -1763,7 +1763,7 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim"
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
   },
   "src/game/DVDLoad_AsyncStop.c": {
     "@8": "@etb_800087E0",
@@ -2462,7 +2462,7 @@
     "__dt__9FlowPanelFv": "FlowPanel_Destroy",
     "__dt__11CoinCounterFv": "CoinCounter_dtor",
     "__dt__11clTimerDispFv": "clTimerDisp_dtor",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
@@ -2668,7 +2668,7 @@
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
     "__dt__14C8PromptHolderFv": "dtor_801CCA30",
     "__dt__11C8BoxHolderFv": "dtor_80145F04",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy",
     "__nw__FUl": "Alloc",
     "taScales": "clFlowTaPlease_Init_rodata_8039B470",
@@ -2696,12 +2696,12 @@
     "__dt__9SpritePtrFv": "dtor_8015E8AC",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim"
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
   },
   "src/game/FlowPanel_Close.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim"
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
   },
   "src/game/FlowPanel_Draw.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -3966,7 +3966,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__RTTI__13clFlowProcess": "clFlowProcess_RTTI_806D0338"
   },
@@ -4133,7 +4133,7 @@
     "Update__9CreditHudFv": "CreditHud_Update",
     "__dt__9CreditHudFv": "CreditHud_dtor",
     "__ct__9CreditHudFi": "CreditHud_ctor",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy",
     "__dt__15OwnPtr<6Sprite>Fv": "dtor_8015E8AC"
   },
@@ -4218,7 +4218,7 @@
     "__ct__9FadeTrackFv": "fn_8021ED0C",
     "__vt__7FadeObj": "__vt__Q210nsMenuUtil10clMenuNode",
     "__vt__8FadeText": "__vt__Q210nsMenuUtil12clStringNode",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__dt__6SpriteFv": "Sprite_Destroy",
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
@@ -4380,7 +4380,7 @@
     "__RTTI__Q210nsMenuUtil10clMenuNode": "lbl_806D04E0",
     "__ct__10TextSpriteFv": "TexMgr_Init",
     "__ct__19clCSSceneCoinMilageFv": "CoinResultScene_Init",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__7ItemWndFv": "ItemWnd_ctor",
     "__ct__7NextWndFv": "NextWnd_ctor",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -4859,7 +4859,7 @@
     "__dt__38PtrVector<PQ210nsMenuUtil10clMenuNode>Fv": "dtor_80145F9C",
     "at__38PtrVector<PQ210nsMenuUtil10clMenuNode>FUl": "PtrVec_At",
     "__dt__9ExcStrRefFv": "dtor_80038E30",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__dt__6SpriteFv": "Sprite_Destroy",
     "__nw__FUl": "Alloc",
@@ -5347,13 +5347,13 @@
     "__dt__11clTimerDispFv": "clTimerDisp_dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy"
   },
   "src/game/SpritePairOwnerLife.cpp": {
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
     "__dt__15SpritePairOwnerFv": "SpritePairOwner_dtor",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960"
@@ -5651,7 +5651,7 @@
     "__dt__12clFlowCourseFv": "clFlowCourse_Dtor",
     "Update__12clFlowCourseFv": "clFlowCourse_Update",
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__dt__6SpriteFv": "Sprite_Destroy",
     "__nw__FUl": "Alloc",
@@ -5732,7 +5732,7 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init"
   },
   "src/game/FlowPanelUpdate.cpp": {
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim"
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
   },
   "src/game/misc3d/Draw2D_SpriteAlpha.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -5796,7 +5796,7 @@
     "@69": "@eti_8002ACBC"
   },
   "src/game/KartChoiceFinish.cpp": {
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
@@ -6158,11 +6158,11 @@
     "__dt__12NetJoinPopupFv": "NetJoinPopup_dtor",
     "__ct__12NetJoinPopupFv": "NetJoinPopup_ctor",
     "__ct__11ChoicePanelFiii": "ChoicePanel_ctor",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy"
   },
   "src/game/ItemDisplay_m1.cpp": {
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -6253,7 +6253,7 @@
   "src/game/FlashFx_m1.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy",
     "__dt__15OwnPtr<6Sprite>Fv": "dtor_8015E8AC"
   },
@@ -6269,7 +6269,7 @@
     "__ct__12RankingWorldFPCc": "Scene3D_Init",
     "__ct__13RankingLightsFPCci": "SceneModel_Init",
     "__dt__13RankingLightsFv": "LObjList_Destroy",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__ct__13RankingDriverFiiPA4_fiii": "KartDriver_New_Full",
     "__dt__11TextManagerFv": "dtor_800869D0",
@@ -6756,7 +6756,7 @@
     "__vt__13ItemTestScene": "__vt__15clHidaka_test12",
     "__vt__14RaceStartScene": "__vt__15clHidaka_test13",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__13MenuRaceStartFi": "fn_8020B234",
     "__ct__13MenuItemModelFPvi": "__ct__9clCSModelFPvUc",
     "__ct__17ParticleTestSceneFv": "DbgScene05_TplTest2_Reset",
@@ -7270,7 +7270,7 @@
   "src/game/clCSSceneEnding_Update.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
     "__dt__12SpriteHolderFv": "dtor_8015E8AC",
@@ -7674,7 +7674,7 @@
     "@176": "@eti_8002B358"
   },
   "src/game/CupTile_StateChange.cpp": {
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@139": "@etb_80014234",
@@ -7694,7 +7694,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__13GpTextPayloadFi": "KartInfoPanel_Construct",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "@584": "lbl_8039B418",
     "__RTTI__13clFlowProcess": "data_8049AFD0_data_806CFE30",
     "__RTTI__Q210nsMenuUtil10clMenuNode": "lbl_806CFE40",
@@ -7749,7 +7749,7 @@
     "__dt__11TextManagerFv": "dtor_800869D0"
   },
   "src/game/FlowPanel_Open.cpp": {
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -7777,13 +7777,13 @@
   "src/game/SpriteAnimHandleCtor.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__16SpriteAnimHandleFi": "fn_8023F320"
   },
   "src/game/SpriteGroupCreate.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim"
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
   },
   "src/game/clMrrDisp2.cpp": {
     "@358": "sdata_806D0728_data_804EE760",
@@ -7838,12 +7838,12 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/FigureSlot_Tick.cpp": {
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/fn_8023F5B4.cpp": {
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -8330,7 +8330,7 @@
     "__ct__6SpriteFiiff": "SpriteAnim_Create",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
@@ -8378,7 +8378,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__11TextManagerFv": "dtor_800869D0",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__dt__10PairHolderFv": "fn_8014CFA4",
     "__dt__12TripleHolderFv": "fn_8014D2B0",
     "__RTTI__16clSceneInterface": "extern:lbl_806CF810",
@@ -8452,7 +8452,7 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "SpriteHandle_DrawOnce_r": "SpriteHandle_DrawOnce",
     "__ct__11ChoicePanelFiii": "ChoicePanel_ctor",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__15ResultPopupTextFv": "TexMgr_Init",
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
     "__dt__7ResCtrlFv": "dtor_80082960",
@@ -9084,7 +9084,7 @@
     "@1325": "lbl_8039983C",
     "@657": "jumptable_8049A748",
     "@1135": "jumptable_8049A77C",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "Sprite_SetAnimParam_p3": "Sprite_SetAnimParam",
@@ -9727,7 +9727,7 @@
     "@619": "jumptable_8049AA20",
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
     "__RTTI__13clFlowProcess": "lbl_806CFDB0",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__6SpriteFiiff": "SpriteAnim_Create",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
