@@ -280,8 +280,8 @@ extern const float lbl_806D7338;
 extern const float lbl_806D733C;
 extern const float lbl_806D7340;
 extern const float lbl_806D7344;
-extern Vec BiribiriLand_Update_bss_80677C88;
-extern Vec BiribiriLand_Update_bss_80677C94;
+extern Vec g_biribiriCamEye;
+extern Vec g_biribiriCamInterest;
 }
 
 static inline unsigned char BiribiriCheckObstacleHit(BiribiriObstacles *obs, Vec *pos)
@@ -391,10 +391,10 @@ int clCGamePC::Update()
             KartMovement_ResetOnGoal(CarObject_GetRenderObj(self->car));
         }
     }
-    CObj_LoadProjMatrix(self->scene, &BiribiriLand_Update_bss_80677C88);
-    CObj_ApplyScissor(self->scene, &BiribiriLand_Update_bss_80677C94);
+    CObj_LoadProjMatrix(self->scene, &g_biribiriCamEye);
+    CObj_ApplyScissor(self->scene, &g_biribiriCamInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(BiribiriLand_Update_bss_80677C88, BiribiriLand_Update_bss_80677C94);
+    VfxSlotMgr_Update(g_biribiriCamEye, g_biribiriCamInterest);
     if (IsRaceStarted() && self->finished == 0 && g_raceTimeRemaining >= 0.0f) {
         g_raceTimeRemaining -= 0.016666668f;
         if (g_raceTimeRemaining < 0.0f) {
@@ -528,7 +528,7 @@ void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
 }
 
 /* Model archive table (the scene's .data). */
-extern const char *BiribiriLand_Init_data_8048E430[7] = {
+extern const char *g_biribiriObjFiles[7] = {
     lbl_80357EFC, lbl_80357F08, lbl_80357F18, lbl_80357F28, lbl_80357F38, lbl_80357F48, lbl_80357F54,
 };
 
@@ -702,7 +702,7 @@ void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
 void clNormal3D_SetScale(void *obj, float a, int arg, float b, float c, float d);
 extern int g_characterId;
 extern int lbl_806D12BC;
-extern const char *BiribiriLand_Init_data_8048E430[];
+extern const char *g_biribiriObjFiles[];
 extern char __vt__7clCGame[];
 }
 
@@ -723,7 +723,7 @@ struct BLObstacles {
         int i;
         unsigned int j;
         for (i = 0; i < 7; i++) {
-            model[i] = new clNormal3D(BiribiriLand_Init_data_8048E430[i], 0);
+            model[i] = new clNormal3D(g_biribiriObjFiles[i], 0);
             if (i <= 5) {
                 Object_SetJObjScaleXYZ(model[i], 12.5f, 12.5f, 12.5f);
             }

@@ -3,24 +3,27 @@
 #include "game/types/gx_data.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"
-typedef struct BoundsVec { float x, y, z; } BoundsVec;
+#include "game/types/DListVec.h"
+typedef DListVec BoundsVec;
+typedef float (*MtxPtr)[4];
 #include "game/types/VtxDesc.h"
 #include "game/types/VtxAttrEntry.h"
 #include "game/types/HSD_PObj.h"
 extern VtxAttrEntry g_dlistVtxAttrs[22];
 extern unsigned int g_dlistVtxSize;
 extern const char lbl_80376F60[];
-extern const char lbl_806D9280[8], lbl_806D9288[8];
+extern const char lbl_806D9280[7];
+extern const char lbl_806D9288[5];
 extern const float lbl_806D927C, lbl_806D9264;
 extern void DList_SetupVtxLayout(VtxDesc *);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void __assert(const char *, int, const char *);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
-extern void PSMTXMultVec(void *, BoundsVec *, BoundsVec *);
-extern void Vec3_Subtract(BoundsVec *, BoundsVec *, BoundsVec *);
+extern void PSMTXMultVec(MtxPtr, const BoundsVec *, BoundsVec *);
+extern void Vec3_Subtract(const BoundsVec *, const BoundsVec *, BoundsVec *);
 extern float PSVECSquareMag(BoundsVec *);
 extern float Vec3_Magnitude(BoundsVec *);
-static inline unsigned int CmdSize(unsigned char *p, const char *messages) {
+static inline unsigned int CmdSize__Bounds(unsigned char *p, const char *messages) {
     switch (*p) {
     case 0x00:
         return 1;
@@ -54,7 +57,7 @@ static inline unsigned int CmdSize(unsigned char *p, const char *messages) {
 }
 
 
-static inline unsigned char ReadPosition(unsigned char *p, BoundsVec *out) {
+static inline unsigned char ReadPosition__Bounds(unsigned char *p, BoundsVec *out) {
     int i;
     for (i=0;i<22;++i) {
         if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr==255) break;
@@ -72,22 +75,22 @@ static inline unsigned char ReadPosition(unsigned char *p, BoundsVec *out) {
     }
     return 0;
 }
-static inline unsigned char MatrixDirty(HSD_JObj *j) {
+static inline unsigned char MatrixDirty__Bounds(HSD_JObj *j) {
     unsigned char dirty;
     if (!j) __assert(lbl_806D9280,0x25d,lbl_806D9288);
     dirty=0;
     if (!(j->flags & 0x800000) && (j->flags & 0x40)) dirty=1;
     return dirty;
 }
-static inline void SetupMatrix(HSD_JObj *j) {
+static inline void SetupMatrix__Bounds(HSD_JObj *j) {
     if (!j) __assert(lbl_806D9280,0x47c,lbl_806D9288);
-    if (j && MatrixDirty(j)) HSD_JObjSetupMatrixSub(j);
+    if (j && MatrixDirty__Bounds(j)) HSD_JObjSetupMatrixSub(j);
 }
-static inline void Transform(HSD_JObj *j, BoundsVec *v) {
-    SetupMatrix(j);
-    PSMTXMultVec((char *)j+0x44,v,v);
+static inline void Transform__Bounds(HSD_JObj *j, BoundsVec *v) {
+    SetupMatrix__Bounds(j);
+    PSMTXMultVec((MtxPtr)((char *)j+0x44),v,v);
 }
-static inline void Extend(BoundsVec *lo, BoundsVec *hi, BoundsVec *v) {
+static inline void Extend__Bounds(BoundsVec *lo, BoundsVec *hi, BoundsVec *v) {
     if (lbl_806D927C==lo->x && lbl_806D927C==lo->y && lbl_806D927C==lo->z &&
         lbl_806D927C==hi->x && lbl_806D927C==hi->y && lbl_806D927C==hi->z) {
         lo->x=v->x; lo->y=v->y; lo->z=v->z;

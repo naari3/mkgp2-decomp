@@ -199,7 +199,7 @@ const char lbl_803600F0[9] = "mspacman";
 #define sKPHidden17 "cart_punk_tire_fr_joint"
 #define sKPHidden18 "cart_punk_tire_rl_joint"
 #define sKPHidden19 "cart_punk_tire_rr_joint"
-extern char *KartPreview_data_8048EA98[];
+extern char *g_kartPreviewCharaNames[];
 extern void __dt__18clCSModelInterfaceFv();
 
 
@@ -289,11 +289,11 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
             clNormal3D_SetScale(obj24, lbl_806D76E0, 0, lbl_806D76E4, lbl_806D76E0, lbl_806D76EC);
             break;
         }
-        sprintf(buf, sKPFmtHead, KartPreview_data_8048EA98[chara]);
+        sprintf(buf, sKPFmtHead, g_kartPreviewCharaNames[chara]);
         jobj3C = ResolveJointByName(driver, buf);
-        sprintf(buf, sKPFmtHandL, KartPreview_data_8048EA98[chara]);
+        sprintf(buf, sKPFmtHandL, g_kartPreviewCharaNames[chara]);
         jobj40 = ResolveJointByName(driver, buf);
-        sprintf(buf, sKPFmtHandR, KartPreview_data_8048EA98[chara]);
+        sprintf(buf, sKPFmtHandR, g_kartPreviewCharaNames[chara]);
         jobj44 = ResolveJointByName(driver, buf);
         HSD_JObjSetFlags(jobj40, 0x10);
         HSD_JObjSetFlags(jobj44, 0x10);
@@ -307,7 +307,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
             float x;
             float y;
             float z;
-            sprintf(buf, sKPFmtDriver0, KartPreview_data_8048EA98[chara]);
+            sprintf(buf, sKPFmtDriver0, g_kartPreviewCharaNames[chara]);
             src = ResolveJointByName(kart, buf);
             if (!src) {
                 __assert(lbl_806D76D0, 0x3e4, lbl_806D76D8);
@@ -321,7 +321,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
             float x;
             float y;
             float z;
-            sprintf(buf, sKPFmtDriver1, KartPreview_data_8048EA98[chara]);
+            sprintf(buf, sKPFmtDriver1, g_kartPreviewCharaNames[chara]);
             src = ResolveJointByName(kart, buf);
             if (!src) {
                 __assert(lbl_806D76D0, 0x3e4, lbl_806D76D8);
@@ -335,7 +335,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
             float x;
             float y;
             float z;
-            sprintf(buf, sKPFmtDriver2, KartPreview_data_8048EA98[chara]);
+            sprintf(buf, sKPFmtDriver2, g_kartPreviewCharaNames[chara]);
             src = ResolveJointByName(kart, buf);
             if (!src) {
                 __assert(lbl_806D76D0, 0x3e4, lbl_806D76D8);
@@ -349,7 +349,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
             float x;
             float y;
             float z;
-            sprintf(buf, sKPFmtDriver3, KartPreview_data_8048EA98[chara]);
+            sprintf(buf, sKPFmtDriver3, g_kartPreviewCharaNames[chara]);
             src = ResolveJointByName(kart, buf);
             if (!src) {
                 __assert(lbl_806D76D0, 0x3e4, lbl_806D76D8);

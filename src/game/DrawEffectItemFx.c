@@ -1417,7 +1417,7 @@ void Effect_DriftExplosion_Res79_Update(DrawEffect *effect) {
  * chain of 15 joints while it grows, then fades. */
 
 /* joints of the shock ring (Effect_DriftExplosion_Res7A_JointChain_Update), in order */
-const char *Effect_DriftExplosion_Res7A_JointChain_Update_data_8041A494[15] = {
+const char *g_driftExplosionJointNames[15] = {
     "ef_explosion_dr1_joint",
     "ef_explosion_dr2_joint",
     "ef_explosion_dr3_joint",
@@ -1474,7 +1474,7 @@ void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect) {
     oldJoint = effect->flags[0];
     effect->flags[0] = (signed char)(14.0f * effect->param[0]);
     if ((unsigned int)effect->flags[0] >= 15U) effect->flags[0] = 14;
-    if (oldJoint != effect->flags[0]) VfxSlot_ResolveJoint(&effect->slot, Effect_DriftExplosion_Res7A_JointChain_Update_data_8041A494[effect->flags[0]]);
+    if (oldJoint != effect->flags[0]) VfxSlot_ResolveJoint(&effect->slot, g_driftExplosionJointNames[effect->flags[0]]);
     if (effect->timers[0]) --effect->timers[0];
     if (effect->timers[1]) --effect->timers[1];
     if (effect->timers[2]) --effect->timers[2];

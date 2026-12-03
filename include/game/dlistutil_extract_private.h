@@ -7,16 +7,13 @@
 /* dolphin/mtx.h pulls in libc headers unavailable to this game flag recipe. */
 #include "game/types/DListVec.h"
 typedef DListVec Vec;
-typedef float (*MtxPtr)[4];
 extern void PSMTXMultVec(MtxPtr, const Vec *, Vec *);
 
 /* Private views of the display-list descriptors used by these extractors. */
 #include "game/types/DListVtxDesc.h"
 
-typedef struct DListVtxEntry {
-    DListVtxDesc *desc;
-    unsigned int offset;
-} DListVtxEntry;
+#include "game/types/VtxAttrEntry.h"
+typedef VtxAttrEntry DListVtxEntry;
 
 #include "game/types/DListPObj.h"
 

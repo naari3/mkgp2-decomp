@@ -684,7 +684,7 @@ BuiltinLightDescPad g_renderTargetLightDesc = {
     { 0, &data_8048E548_data_8048EA5C, 0x0004, 0, { 0x80, 0x80, 0x80, 0xFF },
     0, 0, 0 }, 0
 };
-char *KartPreview_data_8048EA98[13] = {
+char *g_kartPreviewCharaNames[13] = {
     (char *)&lbl_806D7670,
     (char *)&lbl_806D7678,
     (char *)&lbl_806D7680,

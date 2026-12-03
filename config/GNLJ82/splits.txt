@@ -3917,78 +3917,20 @@ game/miyazakiconsole/DbgMenu.cpp:
 	extabindex  start:0x80026A80 end:0x80026B1C
 	.text       start:0x801801CC end:0x80181790
 
-game/debugdraw/DebugDraw.c:
-	extab       start:0x80011B08 end:0x80011B28
-	extabindex  start:0x80026B1C end:0x80026B4C
-	.text       start:0x80181790 end:0x80181EA4
-
-game/curveutil/Curve_QuadBezier.c:
-	.text       start:0x80181EA4 end:0x80181F18
-
-game/curveutil/Curve_SinArcPoint.c:
-	extab       start:0x80011B28 end:0x80011B30
-	extabindex  start:0x80026B4C end:0x80026B58
-	.text       start:0x80181F18 end:0x8018201C
-
-game/mobjclass/AdjustColorMObj.cpp:
-	extab       start:0x80011B30 end:0x80011B70
-	extabindex  start:0x80026B58 end:0x80026BB8
-	.text       start:0x8018201C end:0x80182684
+game/miyazakishare/DebugDrawMObj.c:
+	extab       start:0x80011B08 end:0x80011B70
+	extabindex  start:0x80026B1C end:0x80026BB8
+	.text       start:0x80181790 end:0x80182684
 
 game/mobjclass/MObjBuffer.cpp:
 	extab       start:0x80011B70 end:0x80011B90
 	extabindex  start:0x80026BB8 end:0x80026BE8
 	.text       start:0x80182684 end:0x80182A5C
 
-game/mobjclass/TObjTranslate.cpp:
-	extab       start:0x80011B90 end:0x80011BB0
-	extabindex  start:0x80026BE8 end:0x80026C18
-	.text       start:0x80182A5C end:0x80182ED0
-
-game/dlistutil/DList_Indices.c:
-	extab       start:0x80011BB0 end:0x80011BD8
-	extabindex  start:0x80026C18 end:0x80026C54
-	.text       start:0x80182ED0 end:0x80183CC4
-
-game/dlistutil/DList_Bounds.c:
-	extab       start:0x80011BD8 end:0x80011BF0
-	extabindex  start:0x80026C54 end:0x80026C78
-	.text       start:0x80183CC4 end:0x80184928
-
-game/dlistutil/DList_WorldQuads.c:
-	extab       start:0x80011BF0 end:0x80011C00
-	extabindex  start:0x80026C78 end:0x80026C90
-	.text       start:0x80184928 end:0x80185630
-
-game/dlistutil/DList_WorldFaces.c:
-	extab       start:0x80011C00 end:0x80011C10
-	extabindex  start:0x80026C90 end:0x80026CA8
-	.text       start:0x80185630 end:0x801866DC
-
-game/dlistutil/DList_SetupVtxLayout.c:
-	extab       start:0x80011C10 end:0x80011C18
-	extabindex  start:0x80026CA8 end:0x80026CB4
-	.text       start:0x801866DC end:0x801868EC
-
-game/LookupCos.c:
-	extab       start:0x80011C18 end:0x80011C20
-	extabindex  start:0x80026CB4 end:0x80026CC0
-	.text       start:0x801868EC end:0x80186928
-
-game/LookupSin.c:
-	extab       start:0x80011C20 end:0x80011C28
-	extabindex  start:0x80026CC0 end:0x80026CCC
-	.text       start:0x80186928 end:0x80186960
-
-game/miyazakishare/LUT_CosineDeg.c:
-	extab       start:0x80011C28 end:0x80011C30
-	extabindex  start:0x80026CCC end:0x80026CD8
-	.text       start:0x80186960 end:0x80186998
-
-game/LUT_Sin12Bit.c:
-	extab       start:0x80011C30 end:0x80011C38
-	extabindex  start:0x80026CD8 end:0x80026CE4
-	.text       start:0x80186998 end:0x801869C8
+game/miyazakishare/DListUtil.c:
+	extab       start:0x80011B90 end:0x80011C38
+	extabindex  start:0x80026BE8 end:0x80026CE4
+	.text       start:0x80182A5C end:0x801869C8
 
 game/objview/DObjGetNext.c:
 	.text       start:0x801869C8 end:0x801869E0
@@ -5753,25 +5695,10 @@ game/CoinMilestoneTable.cpp:
 game/TextRow_SetAlpha.cpp:
 	.text       start:0x802170F0 end:0x8021713C
 
-game/TextRow_Layout.cpp:
-	extab       start:0x8001A53C end:0x8001A544
-	extabindex  start:0x8002A0B0 end:0x8002A0BC
-	.text       start:0x8021713C end:0x80217298
-
-game/TextRow_AddText.cpp:
-	extab       start:0x8001A544 end:0x8001A55C
-	extabindex  start:0x8002A0BC end:0x8002A0C8
-	.text       start:0x80217298 end:0x80217390
-
-game/TextRow_Draw.cpp:
-	extab       start:0x8001A55C end:0x8001A564
-	extabindex  start:0x8002A0C8 end:0x8002A0D4
-	.text       start:0x80217390 end:0x80217404
-
 game/clCpop.cpp:
-	extab       start:0x8001A564 end:0x8001A8D4
-	extabindex  start:0x8002A0D4 end:0x8002A1A0
-	.text       start:0x80217404 end:0x80218B28
+	extab       start:0x8001A53C end:0x8001A8D4
+	extabindex  start:0x8002A0B0 end:0x8002A1A0
+	.text       start:0x8021713C end:0x80218B28
 	.rodata     start:0x803C4BA8 end:0x803C4BF8
 	.data       start:0x804EDB90 end:0x804EDC20
 	.sdata      start:0x806D0450 end:0x806D0478
@@ -5814,19 +5741,9 @@ game/autodata/rodata_803C4E50.c:
 	.rodata     start:0x803C4E50 end:0x803C4E60
 
 game/FlashFx.cpp:
-	extab       start:0x8001AA90 end:0x8001AAA8
-	extabindex  start:0x8002A224 end:0x8002A248
-	.text       start:0x80219FF4 end:0x8021A1C4
-
-game/FlashFx_nm1.cpp:
-	extab       start:0x8001AAA8 end:0x8001AAEC
-	extabindex  start:0x8002A248 end:0x8002A260
-	.text       start:0x8021A1C4 end:0x8021A354
-
-game/FlashFx_m1.cpp:
-	extab       start:0x8001AAEC end:0x8001AB40
-	extabindex  start:0x8002A260 end:0x8002A26C
-	.text       start:0x8021A354 end:0x8021A430
+	extab       start:0x8001AA90 end:0x8001AB40
+	extabindex  start:0x8002A224 end:0x8002A26C
+	.text       start:0x80219FF4 end:0x8021A430
 
 game/ObjGroup.c:
 	extab       start:0x8001AB40 end:0x8001AB68
@@ -5967,15 +5884,10 @@ game/autodata/sdata_806D05F0.c:
 	.sdata      start:0x806D05F0 end:0x806D0608
 
 game/EnemyFace.cpp:
-	extab       start:0x8001BE64 end:0x8001BE6C
-	extabindex  start:0x8002A824 end:0x8002A830
-	.text       start:0x8022ACE4 end:0x8022B150
+	extab       start:0x8001BE64 end:0x8001BE74
+	extabindex  start:0x8002A824 end:0x8002A83C
+	.text       start:0x8022ACE4 end:0x8022B1C8
 	.rodata     start:0x803DA278 end:0x803DA710
-
-game/EnemyFace_queue.cpp:
-	extab       start:0x8001BE6C end:0x8001BE74
-	extabindex  start:0x8002A830 end:0x8002A83C
-	.text       start:0x8022B150 end:0x8022B1C8
 
 game/EnemyFace_exact1.cpp:
 	extab       start:0x8001BE74 end:0x8001BE7C

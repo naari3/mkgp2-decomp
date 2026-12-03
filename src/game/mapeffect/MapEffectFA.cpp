@@ -9,7 +9,7 @@ extern "C" const char lbl_8036DD6C[] = "magic_pink.dat";
 extern "C" const char lbl_8036DD7C[] = "magic_white.dat";
 static inline void InitModels() {
     for (int i = 0; i < 3; i++) {
-        g_mapEffectFAModels[i] = new clNormal3D(EffectFA_Ctor_data_80491218[i], 0);
+        g_mapEffectFAModels[i] = new clNormal3D(g_magicEffectFiles[i], 0);
         HSD_JObjSetFlagsAll(Archive_GetRootJObj(g_mapEffectFAModels[i]), 0x200);
         JObjTree_SetMObjBuffers(Archive_GetRootJObj(g_mapEffectFAModels[i]), lbl_80495988);
     }

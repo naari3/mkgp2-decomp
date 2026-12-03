@@ -5,7 +5,7 @@
  * functions are written in reverse address order (ctor, dtor, Update, Draw).
  * The class action (RTTI + vtable) runs before the deferred ctor is
  * generated, so the ctor reaches the vtable through the .data section anchor
- * (lbl_804EDC88 + 0x74), like TaMode (docs/matching_rules.md section 6).
+ * (g_orgKartCharaNames + 0x74), like TaMode (docs/matching_rules.md section 6).
  */
 
 #include "game/types/size_t.h"
