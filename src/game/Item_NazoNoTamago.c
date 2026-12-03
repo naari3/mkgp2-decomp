@@ -220,7 +220,7 @@ extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float sc
 
 extern char lbl_80332038[];
 extern int g_gameMode;
-extern int lbl_806D134C;
+extern int g_tamagoPickCursor;
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
@@ -318,7 +318,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self)
         self->hitState = 0;
         tbl = *(ItemPickTable *)(str + 0x3FC);
         if (g_gameMode == 2) {
-            sub->u00.directHit = tbl.b[lbl_806D134C++ % 9];
+            sub->u00.directHit = tbl.b[g_tamagoPickCursor++ % 9];
         } else {
             sub->u00.directHit = Rand_RangeIntMax(15) % 3;
         }

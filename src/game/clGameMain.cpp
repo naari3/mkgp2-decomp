@@ -40,7 +40,7 @@ extern void HSD_FObjForceLinearInterp(int);
 extern GameModePlayerData g_playerData;
 extern int g_cupId;
 extern int g_gameMode;
-extern int lbl_806D134C;
+extern int g_tamagoPickCursor;
 extern int lbl_806D1350;
 #include "game/types/RoundResult.h"
 extern void *ChallengeDemo_Create(void);
@@ -95,7 +95,7 @@ public:
         PlayStats_AccumulatePlayTime(0);
         Backup_PublishShadowCopy_Inline();
         ZoneTable_Create();
-        lbl_806D134C = 0;
+        g_tamagoPickCursor = 0;
         lbl_806D1350 = 0;
         if (g_gameMode == 2) {
             scene = (Scene *)new clGameBattle;
