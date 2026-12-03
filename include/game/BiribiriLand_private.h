@@ -23,16 +23,4 @@ typedef struct HSD_LObj {
     BiribiriLightInfo *info;
     unsigned short references;
 } BiribiriLight;
-typedef struct BiribiriState {
-    void *vtable;
-    float baseTimer;
-    void *car, *lakitu, *environment, *scene, *goalCamera, *camera;
-    BiribiriLight *lights;
-    void *hud;
-    unsigned char visible, brake, finished, success;
-    int resultTimer;
-    BiribiriObstacles *obstacles;
-    void *goal;
-    Vec unused;
-} BiribiriState;
 #endif
