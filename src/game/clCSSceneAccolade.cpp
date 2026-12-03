@@ -472,14 +472,8 @@ extern "C" const unsigned int data_8048EEE8_rodata_80363CD4[7] = {
 
 #define CLCSPARTS_EXTERN_DTOR /* the base destructor stays out of line (clCSPartsPedal.cpp) */
 #include "game/types/clCSPartsPlatform.h"
-struct clCSPartsResultStage {
-    char data[0x28];
-    clCSPartsResultStage();
-};
-struct clCSPartsWindowArrow {
-    char data[0x1C];
-    clCSPartsWindowArrow();
-};
+#include "game/types/clCSPartsResultStage.h"
+#include "game/types/clCSPartsWindowArrow.h"
 #include "game/types/ConfettiField.h"
 struct clCSPartsChallenge {
     char data[0x44];
@@ -636,8 +630,8 @@ public:
     void DrawItem(float alpha);
 
     /* 0x008 */ clCSPartsPlatform *platform;
-    /* 0x00C */ clCSPartsInerface *resultStage;
-    /* 0x010 */ clCSPartsInerface *windowArrow;
+    /* 0x00C */ clCSPartsResultStage *resultStage;
+    /* 0x010 */ clCSPartsWindowArrow *windowArrow;
     /* 0x014 */ void *confetti;
     /* 0x018 */ void *prompt;
     /* 0x01C */ unsigned char pad_01C[0x4];
@@ -800,8 +794,8 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         }
     }
     ProcessSystemTick(0);
-    resultStage = (clCSPartsInerface *)new clCSPartsResultStage;
-    windowArrow = (clCSPartsInerface *)new clCSPartsWindowArrow;
+    resultStage = new clCSPartsResultStage;
+    windowArrow = new clCSPartsWindowArrow;
     confetti = new ConfettiField;
     prompt = 0;
     updated = 0;
