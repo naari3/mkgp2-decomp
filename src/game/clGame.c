@@ -4990,7 +4990,7 @@ extern unsigned char lbl_806D12AE;
 extern unsigned char lbl_806D12AF;
 extern unsigned char g_playConfirmed;
 extern int lbl_806D12C0;
-extern int SetCourseParams_bss_806D12D8;
+extern int g_rankSlotCount;
 extern unsigned char g_allCupsComplete[3];
 extern volatile unsigned char SetCourseParams_bss_806D1258;
 extern void *volatile g_raceResultLatest;
@@ -5031,7 +5031,7 @@ static inline void ResetCourseRanks(RankSlot *rank, float zero, int enabled)
     for (i = 0; i < 8; ++i) {
         ResetRankSlot(&rank[i], zero, enabled);
     }
-    SetCourseParams_bss_806D12D8 = 0;
+    g_rankSlotCount = 0;
 }
 
 #pragma push
@@ -6021,7 +6021,7 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, RankSlotTime *ti
                             unsigned char b18, unsigned char b19, int a1c, unsigned char b28,
                             float f20, float f24, int index)
 {
-    int slot = SetCourseParams_bss_806D12D8;
+    int slot = g_rankSlotCount;
     RankSlot *p;
 
     if (index > -1) {
@@ -6031,7 +6031,7 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, RankSlotTime *ti
         return -1;
     }
     p = &g_rankSlots[slot];
-    SetCourseParams_bss_806D12D8 = slot + 1;
+    g_rankSlotCount = slot + 1;
     p->active = kart;
     p->slot = a1;
     p->character = a2;
@@ -6095,7 +6095,7 @@ void ItemUse_ResetAllKartUseSlots(void)
         s->value24 = lbl_806D4790;
         s->enabled = 1;
     }
-    SetCourseParams_bss_806D12D8 = 0;
+    g_rankSlotCount = 0;
 }
 
 void SetSyncTarget(int v)

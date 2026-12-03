@@ -10,8 +10,8 @@ typedef struct SceneCleanupNode {
     char _pad8[0xC];
 } SceneCleanupNode;
 
-extern SceneCleanupNode SceneFlow_InitCleanupList_bss_805987B8;
-extern SceneCleanupNode SceneFlow_InitCleanupList_bss_805987CC;
+extern SceneCleanupNode g_sceneCleanupHead;
+extern SceneCleanupNode g_sceneCleanupTail;
 extern int g_sceneFlowCleanupTag;
 extern unsigned char lbl_806D1048;
 
@@ -24,8 +24,8 @@ void SceneFlow_SetCleanupTag(int tag) {
 }
 
 void SceneFlow_InitCleanupList(void) {
-    SceneCleanupNode *first = &SceneFlow_InitCleanupList_bss_805987B8;
-    SceneCleanupNode *last = &SceneFlow_InitCleanupList_bss_805987CC;
+    SceneCleanupNode *first = &g_sceneCleanupHead;
+    SceneCleanupNode *last = &g_sceneCleanupTail;
 
     first->next = 0;
     first->prev = last;
