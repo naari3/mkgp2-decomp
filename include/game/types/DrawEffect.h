@@ -57,4 +57,13 @@ struct DrawEffect {
     /* 0x194 */ unsigned char pad_194[0x38];
 };
 
+/* The members 0x0CC..0x120 as the spawner callbacks use them: they take
+ * the address of this block and reach the effects they spawned through it. */
+typedef struct DrawEffectLinks {
+    /* 0x00 */ void *target;
+    /* 0x04 */ unsigned char pad_04[0xC];
+    /* 0x10 */ DrawEffect *children[16];
+    /* 0x50 */ struct KartDriver *driver;
+} DrawEffectLinks;
+
 #endif /* GAME_TYPES_DRAWEFFECT_H */

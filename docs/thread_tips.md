@@ -786,3 +786,18 @@ trees take about 10 GB with `--keep`.
   static inline copies. When a piece carries hand-made inline copies of
   functions that live a few hundred bytes away, suspect a deferred TU.
 - `-inline deferred` works for C files too; no C++ is needed.
+- Pieces of one file that differ only in `-use_lmw_stmw on` are one TU with
+  the flag on: MWCC uses stmw/lmw only from a certain number of saved
+  registers, so the small functions come out the same either way
+  (DrawEffectCallbacks.c, 27 pieces). Try the file-wide flag before
+  wrapping pieces in `#pragma push / use_lmw_stmw on / pop`.
+- A spawner callback that addresses its children from `self + 0xCC` is using
+  the `DrawEffectLinks` view (types/DrawEffect.h): take
+  `(DrawEffectLinks *)&self->target` once and index `children[]` from it.
+- `Mtx44_TransformVec3` takes its input by pointer in C callers: write the
+  copy as a named local (`local = self->pos; f(&out, m, &local)`); a by-value
+  prototype puts the copy in a different stack slot.
+- `-inline deferred` C++ class files: Jyugemu flags (JyugemuFlag.cpp,
+  JyugemuReverseFlag.cpp) follow the MapEffectFA pattern; when a member
+  only matches as "wrapper calling an inline member", keep the inline member
+  (JyugemuFlag::Update) rather than a C-linkage wrapper.
