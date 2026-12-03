@@ -12,12 +12,12 @@ unsigned char InputCmd_GetDetectedFlag(InputCmdView *self)
 
 int InputCmd_GetGlobalConfig(void)
 {
-    return InputCmd_data_806CEE50[0];
+    return g_inputJumpMode[0];
 }
 
 void InputCmd_SetGlobalConfig(int jumpMode)
 {
-    InputCmd_data_806CEE50[0] = jumpMode;
+    g_inputJumpMode[0] = jumpMode;
 }
 
 /* Preserve the unmangled external constructor bridge used by array lifetime. */

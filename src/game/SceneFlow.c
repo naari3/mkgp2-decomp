@@ -12,7 +12,7 @@ typedef struct SceneCleanupNode {
 
 extern SceneCleanupNode SceneFlow_InitCleanupList_bss_805987B8;
 extern SceneCleanupNode SceneFlow_InitCleanupList_bss_805987CC;
-extern int SceneFlow_SetCleanupTag_bss_806D1040;
+extern int g_sceneFlowCleanupTag;
 extern unsigned char lbl_806D1048;
 
 int SceneFlow_DefaultGetZero(void) {
@@ -20,7 +20,7 @@ int SceneFlow_DefaultGetZero(void) {
 }
 
 void SceneFlow_SetCleanupTag(int tag) {
-    SceneFlow_SetCleanupTag_bss_806D1040 = tag;
+    g_sceneFlowCleanupTag = tag;
 }
 
 void SceneFlow_InitCleanupList(void) {

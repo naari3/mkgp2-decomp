@@ -447,7 +447,7 @@ HitCooldownEntry AI_GetHitCooldown_data_804E3D4C[5] = {
     { { 0, -1, -1, 7, -1 }, 200 },
     { { -1, -1, -1, -1, -1 }, 300 }
 };
-ItemList AI_GetItemList_data_804E3D88[50] = {
+ItemList g_aiItemLists[50] = {
     { { 43, 45, 57, -1 } },
     { { 93, 57, 148, -1 } },
     { { 43, 92, 147, -1 } },

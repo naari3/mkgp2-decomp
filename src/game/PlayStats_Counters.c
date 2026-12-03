@@ -24,7 +24,7 @@ typedef struct PlayStats {
 extern PlayStats PlayStats_bss_805AC2E0;
 extern unsigned char g_playStatsEnabled; /* stats enabled */
 extern int g_playStatsFinishRank;
-extern int PlayStats_bss_806D11EC;
+extern int g_playStatsSinglePlayJoins;
 extern unsigned char PlayStats_bss_806D11E5;
 extern unsigned char PlayStats_bss_806D11E6;
 extern unsigned char PlayStats_bss_806D11E7;
@@ -173,7 +173,7 @@ void PlayStats_IncSinglePlayJoin(void)
         return;
     }
     PLAYSTATS_INC(singlePlayJoins);
-    PlayStats_bss_806D11EC++;
+    g_playStatsSinglePlayJoins++;
 }
 
 void PlayStats_IncCreditAdded(void)

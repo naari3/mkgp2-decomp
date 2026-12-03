@@ -26,7 +26,7 @@ extern "C" {
 #include "game/types/CharacterData.h"
 
 
-extern unsigned int RenderTargetSingleton_bss_806D1558;
+extern unsigned int g_previewLightRefCount;
 extern RenderTargetHolder *g_previewLight;
 extern char RenderTargetSingleton_data_8048EA78[];
 extern char lbl_806D76D0[7];

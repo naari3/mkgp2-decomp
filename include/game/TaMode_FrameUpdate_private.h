@@ -150,10 +150,10 @@ extern "C" {
 struct TaRecord { int character; const char *name; int score; float time; };
 extern Vec TaMode_FrameUpdate_bss_805D2B28, TaMode_FrameUpdate_bss_805D2B34;
 #ifdef __MWERKS__
-extern void *g_taSound, *TaMode_FrameUpdate_bss_806D13A4, *g_taGhostCar;
+extern void *g_taSound, *g_taPathManager, *g_taGhostCar;
 #else /* this namespace sees them with another type: views of the same objects */
 static void * &g_taSound = *(void * *)&::g_taSound;
-static void * &TaMode_FrameUpdate_bss_806D13A4 = *(void * *)&::TaMode_FrameUpdate_bss_806D13A4;
+static void * &g_taPathManager = *(void * *)&::g_taPathManager;
 static void * &g_taGhostCar = *(void * *)&::g_taGhostCar;
 #endif
 #ifdef __MWERKS__

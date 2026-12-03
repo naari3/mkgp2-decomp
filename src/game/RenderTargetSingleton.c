@@ -13,7 +13,7 @@ C_REGION_BEGIN
 #include "game/types/CharacterData.h"
 
 
-extern unsigned int RenderTargetSingleton_bss_806D1558;
+extern unsigned int g_previewLightRefCount;
 extern RenderTargetHolder *g_previewLight;
 extern char RenderTargetSingleton_data_8048EA78[];
 extern char lbl_806D76D0[];
@@ -87,8 +87,8 @@ static inline void RenderTargetHolder_Free(RenderTargetHolder *h) {
 }
 
 void PreviewLight_Release(void) {
-    if (RenderTargetSingleton_bss_806D1558 != 0) {
-        if (--RenderTargetSingleton_bss_806D1558 == 0) {
+    if (g_previewLightRefCount != 0) {
+        if (--g_previewLightRefCount == 0) {
             RenderTargetHolder_Free(g_previewLight);
             g_previewLight = 0;
         }
@@ -109,14 +109,14 @@ struct RenderTargetObj {
 };
 
 extern "C" int PreviewLight_Acquire(void) {
-    if (RenderTargetSingleton_bss_806D1558 == 0) {
+    if (g_previewLightRefCount == 0) {
         RenderTargetObj *h = new RenderTargetObj;
         g_previewLight = (RenderTargetHolder *)h;
         if (h == 0) {
             return 0;
         }
     }
-    RenderTargetSingleton_bss_806D1558++;
+    g_previewLightRefCount++;
     return 1;
 }
 
