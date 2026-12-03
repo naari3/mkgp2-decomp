@@ -76,9 +76,9 @@ BuiltinLightDesc g_courseDataInstance = {
 int g_raceResultCode = -2;
 int g_sceneTransitionTimer = -1;
 
-struct clGameBattle { unsigned char opaque[0x38]; clGameBattle(); };
-struct clGameTimeAttack { unsigned char opaque[0x40]; clGameTimeAttack(); };
-struct clGameSingle { unsigned char opaque[0x40]; clGameSingle(); };
+#include "game/types/clGameBattle.h"
+#include "game/types/clGameTimeAttack.h"
+#include "game/types/clGameSingle.h"
 
 class clGameMain : public clJobRunner {
 public:

@@ -99,28 +99,7 @@ extern const Vec RaceScene_FrameUpdate_rodata_803215E0 = { 0.0f, 0.0f, 0.0f };
 
 }
 
-#include "game/types/clGameWorld.h"
-class clGameSingle : public clGameWorld {
-public:
-    clGameSingle();
-    virtual ~clGameSingle();
-    virtual int Update();
-    virtual void Draw();
-    LakituStart *lakitu;
-    JyugemuFlag *jyugemuFlag;
-    JyugemuReverseFlag *jyugemuReverse;
-    FinalLapBanner *lapBanner;
-    CourseEnvironment *environment;
-    void *pad18;
-    clCamera *scene;
-    void *pad20[2];
-    clShadow *camera;
-    RaceHud *hud;
-    void *pad30;
-    AISystem *ai;
-    ObjCollChecker *coll;
-    ItemShowcase *overlay;
-};
+#include "game/types/clGameSingle.h"
 
 extern "C" {
 
