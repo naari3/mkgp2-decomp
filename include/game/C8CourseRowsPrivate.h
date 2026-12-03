@@ -9,7 +9,6 @@ struct RowSpriteView { int a,b,c; float x,y,scaleX,scaleY; };
 extern "C" {
 extern RowLayout g_courseRowLayouts[];
 extern RowAnimation g_courseRowAnims[];
-extern const float lbl_806D9EF0;
 unsigned char Sprite_AdvanceAnim(AnimSprite *, float);
 void Sprite_SetupAnim(AnimSprite *, int, int, int);
 void Sprite_SetAnimParam(AnimSprite *, short, short);

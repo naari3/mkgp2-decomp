@@ -46,7 +46,6 @@ struct CardTextLine {
 };
 #include "game/types/BackupData.h"
 extern "C" {
-void *Alloc(unsigned long);
 extern void *CardTaskObject_vtable_803FE8B8[], *__vt__Q28nsWakeup15clButtonChecker[];
 extern CardTextLine CardTaskChecks_data_803FE480[][2];
 extern CardTextLine CardTaskWaitInput_DrawByButtons_data_803FE5FC[][2];
