@@ -112,12 +112,6 @@ extern const char lbl_80368C50[];
 extern const char lbl_80368C60[];
 extern const char lbl_80368C74[];
 extern const int EndingIntroSpriteIds[6];
-extern const char lbl_80368C9C[];
-extern const char lbl_80368CAC[];
-extern const char lbl_80368D28[];
-extern const char lbl_80368D38[];
-extern const char lbl_80368D5C[];
-extern const char lbl_80368D6C[];
 extern const PopupAnim resultscene_nm1_rodata_80368D80[4] __attribute__((aligned(8)));
 extern const unsigned char resultscene_rodata_80368DF0[0xC];
 extern const unsigned char resultscene_rodata_80368DFC[0x10];
@@ -138,11 +132,6 @@ extern const char lbl_8036902C[];
 extern const char lbl_80369038[];
 extern const char lbl_80369048[];
 extern const void *const sdata_806CF750_rodata_80369054[96];
-extern const char lbl_803691D4[];
-extern const char lbl_803691E8[];
-extern const char lbl_803691FC[];
-extern const char lbl_80369210[];
-extern const char lbl_80369224[];
 
 }
 
@@ -152,21 +141,13 @@ extern const char lbl_80369224[];
 
 #include "game/types/clCSModel.h"
 
-struct VObj {
-    virtual ~VObj();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-};
+
 
 extern "C" {
-extern void *Alloc(unsigned long size);
 extern void HSD_StateInvalidate(int state);
 }
 
 #include "game/types/clSceneInterface.h"
-
-
 
 extern "C" {
 extern unsigned char clStream_IsPlaying(int id);
@@ -182,8 +163,6 @@ extern void SpriteHandle_DrawSingleLayer(int i);
 
 #define CLCSSCENEENDING_INLINE_CTOR
 #include "game/types/clCSSceneEnding.h"
-
-
 
 extern "C" {
 extern void PtrVector_ConstructFill(void *, int, void *);
@@ -211,18 +190,10 @@ struct ResultBuf1 : ResultBufMid {
     ~ResultBuf1();
 };
 
-
-
 struct ResultBuf2 : ResultBufMid {
     ResultBuf2(int n) : ResultBufMid(n) {}
     ~ResultBuf2();
 };
-
-
-
-
-
-
 
 extern "C" {
 extern void Sprite_Destroy(void *s, int flag);
@@ -230,38 +201,16 @@ extern void ConfettiField_dtor(void *p, int flag);
 extern void SpriteHandle_ResetAll(void);
 }
 
-
-
-
-
-
-
 extern "C" void ClSound_Stop(int id);
 
 #include "game/types/SpriteHolder.h"
-
-
-
-
-
-
 
 extern "C" {
 extern void LObjList_Destroy(void *l, int flag);
 extern void KartDriver_Dtor(void *k, int flag);
 }
 
-
-
-
-
-
-
 #include "game/types/ResCtrl.h"
-
-
-
-
 
 #include "game/types/clTimerDisp.h"
 
@@ -286,8 +235,6 @@ struct PtrVec : PtrVecMid {
 #define CHOICEPANEL_TEXT_LIST ResultBuf1
 #define CHOICEPANEL_PART SpriteHolder
 #include "game/types/ChoicePanel.h"
-
-
 
 extern "C" {
 extern clTimerDisp *g_flowCardFader;
@@ -332,17 +279,8 @@ struct clCSPartsGetTitle : clCTaskInterface {
     float alpha;
 };
 
-
-
-
-
-
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
-
-
-
-
 
 extern "C" {
 extern void *GetInputManager(void);
@@ -379,20 +317,6 @@ extern void ChoicePanel_StartConfirm(ChoicePanel *self);
 extern const float lbl_806D86A4;
 extern const float lbl_806D86D8;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 int ChoicePanel_Choose(ChoicePanel *o, int v, bool unused);
 
 void ChoicePanel_Close(ChoicePanel *o);
@@ -401,9 +325,6 @@ clSceneInterface *clCSSceneGetTitle_Create(void) ;
 
 clSceneInterface *clCSSceneEnding_Create(int cup) ;
 
-
-
-
 extern void SpritePairOwner_Draw(void *p);
 extern void SpriteAnim_Sample(void *obj, int id, float *out);
 extern void TexMgr_SetPos(void *t, float x, float y);
@@ -411,9 +332,6 @@ extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *a, void *b, int c);
 extern void ChoicePanel_Draw(ChoicePanel *p);
 extern void fn_801678FC(int mode, float r, float g, float b, float a);
-
-
-
 
 extern void ResCtrl_Clear(ResCtrl *r);
 extern void SpriteHandle_DrawOnce_r(ResCtrl *r, int n);
@@ -440,8 +358,6 @@ typedef struct {
     const char *textD;
 } PopupInfo;
 
-
-
 extern PopupInfo *resultscene_nm1_data_806CF908[2];
 extern const PopupAnim resultscene_nm1_rodata_80368D80[];
 extern int isJapanese(void);
@@ -465,39 +381,26 @@ extern const char lbl_806D884C[4];
 
 void ChoicePanel_TickConfirm(ChoicePanel *o) ;
 
-typedef struct {
-    char pad[0xc];
-    float x;
-    float y;
-    float sx;
-    float sy;
-} PopupSprite;
-
-typedef struct {
-    char pad[0x20];
-    unsigned int col;
-} PopupText;
-
 extern void Sprite_SetAnimParam(void *spr, short from, short to);
 extern unsigned char g_backupData[0x2a];
 extern void ChoicePanel_PlaceTexts(ChoicePanel *o);
 
-static inline void PopupSprite_SetPos(PopupSprite *s, float x, float y) {
+static inline void PopupSprite_SetPos(ResultPopupSprite *s, float x, float y) {
     s->x = x;
     s->y = y;
 }
 
-static inline void PopupSprite_SetScale(PopupSprite *s, float k) {
+static inline void PopupSprite_SetScale(ResultPopupSprite *s, float k) {
     s->sx = k;
     s->sy = k;
 }
 
-static inline void PopupText_SetCol(PopupText *t, unsigned int c) {
-    t->col = c;
+static inline void PopupText_SetCol(ResultPopupText *t, unsigned int c) {
+    t->color = c;
 }
 
-#define POPUP_SPR(o, i) ((PopupSprite *)*PtrVec_At(&(o)->sprites, (i)))
-#define POPUP_TXT(o, i) ((PopupText *)*PtrVec_At(&(o)->labels, (i)))
+#define POPUP_SPR(o, i) ((ResultPopupSprite *)*PtrVec_At(&(o)->sprites, (i)))
+#define POPUP_TXT(o, i) ((ResultPopupText *)*PtrVec_At(&(o)->labels, (i)))
 
 void ChoicePanel_RefreshLayout(ChoicePanel *o) ;
 
@@ -508,10 +411,6 @@ struct ResultScene3D {
     virtual unsigned char v0C();
     virtual void v10();
 };
-
-
-
-
 
 struct ResultSparkle {
     int n;
@@ -548,8 +447,6 @@ struct ResultFlakes {
         delete b;
     }
 };
-
-
 
 extern "C" {
 extern void clCSModel_SetScreenPos(clCSModel *p, float x, float y);
@@ -591,10 +488,6 @@ static inline void ResultFlakes_Draw(ResultFlakes *p) {
     for (i = 0; i < 3; i++) ResultStar_Draw(p, &p->e[i]);
 }
 
-
-
-
-
 }
 
 extern "C" {
@@ -620,7 +513,6 @@ extern void TexMgr_SetAngle(void *t, float angle);
 void ChoicePanel_PlaceTexts(ChoicePanel *o) ;
 }
 
-
 extern "C" {
 extern int CreditMgr_GetCreditCount(int slot);
 extern int CreditMgr_GetCoinsPerCredit(int slot);
@@ -638,7 +530,6 @@ static inline InputState *PopupInput_Peek() {
 
 void ChoicePanel_UpdateCredits(ChoicePanel *o) ;
 }
-
 
 extern "C" {
 extern const float lbl_806D880C;
@@ -661,7 +552,6 @@ static inline int Popup_CountIdle(ChoicePanel *o) {
 void ChoicePanel_Update(void *self, int step, bool confirm) ;
 }
 
-
 extern "C" {
 extern unsigned char SoundMgr_Play(int id);
 extern void Sprite_SetAnimTime(void *s, float time);
@@ -674,15 +564,11 @@ extern const float lbl_806D8788;
 
 }
 
-
-
 extern "C" {
 extern const float lbl_806D8818, lbl_806D881C, lbl_806D8850, lbl_806D8854;
 extern const float lbl_806D8804, lbl_806D87FC, lbl_806D8800;
 extern void TexMgr_SetAlign(void *text, int mode);
 }
-
-
 
 extern "C" {
 extern unsigned char fn_80169DF0(void);
@@ -705,8 +591,6 @@ extern void SpritePairOwner_SetFrontPos(SpritePairOwner *, float, float);
 extern void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *, float, float);
 extern void SpritePairOwner_SetFrontHandleActive(SpritePairOwner *, int);
 }
-
-
 
 extern "C" {
 extern void SetRumbleMode(int a, int b, int c);
@@ -747,7 +631,7 @@ static inline void RSDetail_Layout(ChoicePanel *d) {
     TexMgr_SetPos(*PtrVec_At(&d->labels, 3), d->bx + d->offs[3][0], d->by + d->offs[3][1]);
     {
         float k = lbl_806D8820;
-        PopupSprite_SetPos((PopupSprite *)d->cursor.s, k * (d->bx - d->ax) + d->ax, k * (d->by - d->ay) + d->ay);
+        PopupSprite_SetPos((ResultPopupSprite *)d->cursor.s, k * (d->bx - d->ax) + d->ax, k * (d->by - d->ay) + d->ay);
     }
 }
 
@@ -839,16 +723,9 @@ void ResultFlakes_Update(ResultFlakes *p) ;
 extern "C" {
 extern unsigned long strlen(const char *text);
 extern ResultMessageRecord lbl_80490080[98];
-extern const char lbl_806D8650[4];
-extern const char lbl_806D8654[4];
-extern const char lbl_806D865C[4];
 
 /* Initialize cached lengths for the existing result-message records. */
-void fn_8015E928(void) ;
 }
-
-
-
 
 extern "C" {
 extern const float resultscene_rodata_80368704[][4];
@@ -885,7 +762,6 @@ extern const float lbl_806D86C0, lbl_806D86C4, lbl_806D86C8;
 struct ResultCam { char d[0x3084]; ResultCam(const char *path); };
 struct ResultModel { char d[0x28]; ResultModel(const char *path, unsigned char flag); };
 struct ResultDriver { char d[0x384]; ResultDriver(int a, int id, float *mtx, int b, int c, int d); };
-
 
 struct ResultKartSlot {
     ResultKartSlot(int n) {
@@ -988,7 +864,6 @@ static inline void KartSet_Draw(ResultKartSet *k) {
     }
 }
 
-
 struct ResultFade {
     ResultFade(int h) {
         timer = 0;
@@ -1025,11 +900,9 @@ static inline void Fade_Draw(ResultFade *f) {
     SpriteHandle_DrawOnce(&f->a, 0);
 }
 
-
 static inline void Flake_SetPos(clCSModel *f, const ResultVec &v) {
     clCSModel_SetPos(f, v.x, v.y, v.z);
 }
-
 
 inline ResultFlakes::ResultFlakes() {
     int i;
@@ -1046,12 +919,6 @@ inline ResultFlakes::ResultFlakes() {
     clCSModel_SetScale(b, lbl_806D86B8, lbl_806D86B8, lbl_806D86B8);
     for (i = 0; i < 3; i++) ResultStar_Reset(&e[i]);
 }
-
-
-
-
-
-
 
 extern "C" {
 extern void KartDriver_TriggerSlotC3Action(ResultDriver *d, float t);
@@ -1170,7 +1037,6 @@ static inline void Fade_Update(ResultFade *f) {
 }
 
 }
-
 
 /* Keep the primary destructor in the first group. The later group also needs
  * this body available for the original member-destructor inline expansion. */

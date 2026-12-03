@@ -24,13 +24,8 @@ struct HudSprite2457 {
 };
 extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *, int);
-void ResCtrl_Clear(ResCtrl *);
-void ReleaseResource(int);
-float Tween_GetValue(HudTween *);
-int TweenI_GetValue(HudByteTween *);
 #include "game/types/tween_set_order.h"
 void Tween_Set(HudTween *, int, float, float);
-void TweenI_Set(HudByteTween *, int, int, int);
 void MemoryManager_TimedFree(void *);
 extern float lbl_806DBE90, lbl_806DBE64, lbl_806DBED8;
 }
