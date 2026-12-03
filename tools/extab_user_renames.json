@@ -914,7 +914,7 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/mapobject/fn_8017B1C0.cpp": {
-    "__ct__10clModelMgrFPv": "fn_8017B1C0",
+    "__ct__10clModelMgrFPv": "clModelMgr_Ctor",
     "__nw__FUl": "Alloc"
   },
   "src/game/mobjclass/MObjBuffer.cpp": {
@@ -7212,7 +7212,7 @@
     "__ct__13CEZoneManagerFv": "fn_802407C8",
     "__ct__11CECollisionFPCc": "CollisionFile_Load",
     "__ct__11CEAnimationFPv": "fn_801742FC",
-    "__ct__9CEEffectsFPv": "fn_8017B1C0",
+    "__ct__10clModelMgrFPv": "clModelMgr_Ctor",
     "__ct__15CEObjectManagerFPv": "fn_8017A68C",
     "__ct__10CERendererFPvi": "fn_80174C8C",
     "__RTTI__11clMapEffect": "data_803F60B4_data_806CEDF0",

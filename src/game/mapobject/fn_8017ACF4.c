@@ -7,7 +7,7 @@ typedef struct Outer {
     Inner *inner;
 } Outer;
 
-Outer *fn_8017ACF4(Outer *self, short flag) {
+Outer *clModelMgr_Delete(Outer *self, short flag) {
     if (self) {
         if (self->inner) {
             __dt__12clModelGroupFv(self->inner, 1);
