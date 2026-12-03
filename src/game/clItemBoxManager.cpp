@@ -11,103 +11,103 @@ typedef struct ItemBoxSpawnEntry {
     float x, y, z;
     unsigned int flags;
 } ItemBoxSpawnEntry;
-void *operator new(size_t size_p5);
-void operator delete(void *ptr_p5);
-inline void *operator new(size_t, void *p_p5) { return p_p5; }
+void *operator new(size_t size);
+void operator delete(void *ptr);
+inline void *operator new(size_t, void *p) { return p; }
 extern "C" {
-unsigned int OSGetTick_p5(void);
-void Profiler_RecordFrame_p5(int slot_p5, float value_p5);
-extern const float lbl_806D2A10_p5;
-extern const float lbl_806D2A20_p5;
+unsigned int OSGetTick(void);
+void Profiler_RecordFrame(int slot, float value);
+extern const float lbl_806D2A10;
+extern const float lbl_806D2A20;
 int clItemBox_IsPickedUp(clItemBox *box);
 void clItemBox_ResetTimer(clItemBox *box);
 clItemBox *clItemBox_FactoryCreate(const ItemBoxSpawnEntry *entry);
 unsigned char IsSpawnTableTerminator(const ItemBoxSpawnEntry *entry);
-float *clItemBoxResponder_GetBoundPosVec3_p5(void *responder_p5);
-unsigned char clItemBoxResponder_IsCmdSlotFree_p5(void *responder_p5);
-void clItemBoxResponder_CmdGetWorldPos_p5(void *responder_p5, float *x_p5, float *y_p5, float *z_p5);
-void clItemBoxResponder_CmdSlotCountdown_p5(void *responder_p5);
-void clItemBoxManager_Bind_p5(int index_p5);
-void clItemBoxManager_UnbindCurrent_p5(void);
-void clItemBoxManager_TeardownAssets_p5(void);
-void clItemBoxManager_LoadAssets_p5(void);
-void fn_8016CB4C_p5(void);
-void fn_8016CBAC_p5(void *table_p5);
+float *clItemBoxResponder_GetBoundPosVec3(void *responder);
+unsigned char clItemBoxResponder_IsCmdSlotFree(void *responder);
+void clItemBoxResponder_CmdGetWorldPos(void *responder, float *x, float *y, float *z);
+void clItemBoxResponder_CmdSlotCountdown(void *responder);
+void clItemBoxManager_Bind(int index);
+void clItemBoxManager_UnbindCurrent(void);
+void clItemBoxManager_TeardownAssets(void);
+void clItemBoxManager_LoadAssets(void);
+void fn_8016CB4C(void);
+void fn_8016CBAC(void *table);
 }
 class ScopedTimer_p5 {
 public:
-ScopedTimer_p5(int slot_p5) { m_slot_p5 = slot_p5; m_startTick_p5 = OSGetTick_p5(); }
+ScopedTimer_p5(int slot) { m_slot = slot; m_startTick = OSGetTick(); }
 ~ScopedTimer_p5() {
-Profiler_RecordFrame_p5(m_slot_p5, (float)(((OSGetTick_p5() - m_startTick_p5) << 3) / ((*(volatile unsigned int *)0x800000F8 >> 2) / 125000)) / lbl_806D2A10_p5);
+Profiler_RecordFrame(m_slot, (float)(((OSGetTick() - m_startTick) << 3) / ((*(volatile unsigned int *)0x800000F8 >> 2) / 125000)) / lbl_806D2A10);
 }
 private:
-unsigned int m_startTick_p5;
-int m_slot_p5;
+unsigned int m_startTick;
+int m_slot;
 };
-template <class T_p5> struct equal_to_p5 {
-bool operator()(const T_p5 &a_p5, const T_p5 &b_p5) const { return a_p5 == b_p5; }
+template <class T> struct equal_to_p5 {
+bool operator()(const T &a, const T &b) const { return a == b; }
 };
-template <class Op_p5, class T_p5> struct binder2nd_p5 {
-Op_p5 op_p5;
-T_p5 value_p5;
-binder2nd_p5(const Op_p5 &o_p5, const T_p5 &v_p5) : op_p5(o_p5), value_p5(v_p5) {}
-bool operator()(const T_p5 &x_p5) const { return op_p5(x_p5, value_p5); }
+template <class Op, class T> struct binder2nd_p5 {
+Op op;
+T value;
+binder2nd_p5(const Op &o, const T &v) : op(o), value(v) {}
+bool operator()(const T &x) const { return op(x, value); }
 };
-template <class Op_p5, class T_p5> inline binder2nd_p5<Op_p5, T_p5> bind2nd(const Op_p5 &o_p5, const T_p5 &v_p5)
+template <class Op, class T> inline binder2nd_p5<Op, T> bind2nd(const Op &o, const T &v)
 {
-return binder2nd_p5<Op_p5, T_p5>(o_p5, v_p5);
+return binder2nd_p5<Op, T>(o, v);
 }
-template <class T_p5> struct NodeHolder_p5;
-template <class T_p5> struct ListValueCopy {
-T_p5 value_p5;
-ListValueCopy(const T_p5 &v_p5, NodeHolder_p5<T_p5> &h_p5);
-operator T_p5 &() { return value_p5; }
-operator const T_p5 &() const { return value_p5; }
+template <class T> struct NodeHolder_p5;
+template <class T> struct ListValueCopy {
+T value;
+ListValueCopy(const T &v, NodeHolder_p5<T> &h);
+operator T &() { return value; }
+operator const T &() const { return value; }
 };
-template <class T_p5> struct ListNode_p5 {
-ListNode_p5 *prev_p5;
-ListNode_p5 *next_p5;
-ListValueCopy<T_p5> value_p5;
+template <class T> struct ListNode_p5 {
+ListNode_p5 *prev;
+ListNode_p5 *next;
+ListValueCopy<T> value;
 };
-template <class T_p5> struct ListIter_p5 {
-ListNode_p5<T_p5> *node_p5;
+template <class T> struct ListIter_p5 {
+ListNode_p5<T> *node;
 ListIter_p5() {}
-ListIter_p5(ListNode_p5<T_p5> *n_p5) : node_p5(n_p5) {}
-T_p5 &operator*() const { return node_p5->value_p5; }
-ListIter_p5 &operator++() { node_p5 = node_p5->next_p5; return *this; }
-ListIter_p5 operator++(int) { ListIter_p5 tmp_p5 = *this; node_p5 = node_p5->next_p5; return tmp_p5; }
-bool operator==(const ListIter_p5 &o_p5) const { return node_p5 == o_p5.node_p5; }
-bool operator!=(const ListIter_p5 &o_p5) const { return node_p5 != o_p5.node_p5; }
+ListIter_p5(ListNode_p5<T> *n) : node(n) {}
+T &operator*() const { return node->value; }
+ListIter_p5 &operator++() { node = node->next; return *this; }
+ListIter_p5 operator++(int) { ListIter_p5 tmp = *this; node = node->next; return tmp; }
+bool operator==(const ListIter_p5 &o) const { return node == o.node; }
+bool operator!=(const ListIter_p5 &o) const { return node != o.node; }
 };
 struct ListHead_p5;
-template <class T_p5> struct NodeHolder_p5 {
-ListHead_p5 *owner_p5;
-ListNode_p5<T_p5> *p_p5;
-NodeHolder_p5(ListHead_p5 *o_p5, ListNode_p5<T_p5> *n_p5) : owner_p5(o_p5), p_p5(n_p5) {}
-ListNode_p5<T_p5> *release_p5() { ListNode_p5<T_p5> *n_p5 = p_p5; p_p5 = 0; return n_p5; }
+template <class T> struct NodeHolder_p5 {
+ListHead_p5 *owner;
+ListNode_p5<T> *p;
+NodeHolder_p5(ListHead_p5 *o, ListNode_p5<T> *n) : owner(o), p(n) {}
+ListNode_p5<T> *release() { ListNode_p5<T> *n = p; p = 0; return n; }
 };
 struct ListHead_p5 {
-ListHead_p5 *prev_p5;
-ListHead_p5 *next_p5;
+ListHead_p5 *prev;
+ListHead_p5 *next;
 };
-template <class T_p5> struct ListImpl {
-typedef ListNode_p5<T_p5> Node_p5;
-typedef ListIter_p5<T_p5> iterator_p5;
-unsigned long size_p5;
-ListHead_p5 head_p5;
+template <class T> struct ListImpl {
+typedef ListNode_p5<T> Node;
+typedef ListIter_p5<T> iterator;
+unsigned long size;
+ListHead_p5 head;
 ListImpl();
-~ListImpl() { erase(begin_p5(), end_p5()); }
-iterator_p5 begin_p5() { return iterator_p5(((Node_p5 *)&head_p5)->next_p5); }
-iterator_p5 end_p5() { return iterator_p5((Node_p5 *)&head_p5); }
-iterator_p5 erase(const iterator_p5 &first_p5, const iterator_p5 &last_p5);
-iterator_p5 insert(const iterator_p5 &pos_p5, const T_p5 &v_p5);
-void push_back_p5(const T_p5 &v_p5) { Node_p5 *n_p5 = (Node_p5 *)&head_p5; insert(iterator_p5(n_p5), v_p5); }
-template <class Pred_p5> void remove_if_p5(Pred_p5 pred_p5);
+~ListImpl() { erase(begin(), end()); }
+iterator begin() { return iterator(((Node *)&head)->next); }
+iterator end() { return iterator((Node *)&head); }
+iterator erase(const iterator &first, const iterator &last);
+iterator insert(const iterator &pos, const T &v);
+void push_back(const T &v) { Node *n = (Node *)&head; insert(iterator(n), v); }
+template <class Pred> void remove_if_p5(Pred pred);
 };
 template <> ListImpl<void *>::ListImpl();
-template <> ListIter_p5<void *> ListImpl<void *>::insert(const ListIter_p5<void *> &pos_p5, void * const &v_p5);
-template <> ListIter_p5<void *> ListImpl<void *>::erase(const ListIter_p5<void *> &first_p5, const ListIter_p5<void *> &last_p5);
-template <class T_p5> struct ListBase_p5 : ListImpl<T_p5> {
+template <> ListIter_p5<void *> ListImpl<void *>::insert(const ListIter_p5<void *> &pos, void * const &v);
+template <> ListIter_p5<void *> ListImpl<void *>::erase(const ListIter_p5<void *> &first, const ListIter_p5<void *> &last);
+template <class T> struct ListBase_p5 : ListImpl<T> {
 ~ListBase_p5() {}
 };
 struct ResponderList_p5 : ListBase_p5<void *> {
@@ -129,244 +129,244 @@ template <class T> inline teSingleton<T>::teSingleton() { lbl_806D10D0_p5 = this
 /* The item boxes of a course and the karts that can pick them up. */
 class clItemBoxManager : public teSingleton<clItemBoxManager> {
 public:
-clItemBoxManager(void *table_p5);
+clItemBoxManager(void *table);
 virtual ~clItemBoxManager();
-ResponderList_p5 responders_p5;
-BoxList_p5 boxes_p5;
-unsigned char active_p5;
+ResponderList_p5 responders;
+BoxList_p5 boxes;
+unsigned char active;
 };
 template <> struct NodeHolder_p5<void *> {
-ListHead_p5 *owner_p5;
-ListNode_p5<void *> *p_p5;
-NodeHolder_p5(ListHead_p5 *o_p5, ListNode_p5<void *> *n_p5) : owner_p5(o_p5), p_p5(n_p5) {}
-~NodeHolder_p5() { if (p_p5) operator delete(p_p5); }
-ListNode_p5<void *> *release_p5() {
-ListNode_p5<void *> *n_p5 = p_p5;
-p_p5 = 0;
-return n_p5;
+ListHead_p5 *owner;
+ListNode_p5<void *> *p;
+NodeHolder_p5(ListHead_p5 *o, ListNode_p5<void *> *n) : owner(o), p(n) {}
+~NodeHolder_p5() { if (p) operator delete(p); }
+ListNode_p5<void *> *release() {
+ListNode_p5<void *> *n = p;
+p = 0;
+return n;
 }
 };
-extern "C" void clItemBoxManager_Update_Inner(clItemBoxManager *self_p5);
-extern "C" void clItemBoxManager_Draw_Inner(clItemBoxManager *self_p5);
+extern "C" void clItemBoxManager_Update_Inner(clItemBoxManager *self);
+extern "C" void clItemBoxManager_Draw_Inner(clItemBoxManager *self);
 
 
-struct Vec3_p5 {
-float x_p5, y_p5, z_p5;
-Vec3_p5(float a_p5, float b_p5, float c_p5) : x_p5(a_p5), y_p5(b_p5), z_p5(c_p5) {}
-~Vec3_p5() {}
+struct Vec3 {
+float x, y, z;
+Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+~Vec3() {}
 };
-template <class T_p5> inline ListNode_p5<T_p5> *EraseListNodes(ListImpl<T_p5> *self_p5, ListNode_p5<T_p5> *first_p5, ListNode_p5<T_p5> *last_p5)
+template <class T> inline ListNode_p5<T> *EraseListNodes(ListImpl<T> *self, ListNode_p5<T> *first, ListNode_p5<T> *last)
 {
-if (first_p5 == last_p5) {
-return last_p5;
+if (first == last) {
+return last;
 }
-ListNode_p5<T_p5> *lp_p5 = last_p5->prev_p5;
-first_p5->prev_p5->next_p5 = lp_p5->next_p5;
-lp_p5->next_p5->prev_p5 = first_p5->prev_p5;
-while (first_p5 != last_p5) {
-ListNode_p5<T_p5> *n_p5 = first_p5;
-first_p5 = first_p5->next_p5;
-delete n_p5;
-self_p5->size_p5--;
+ListNode_p5<T> *lp = last->prev;
+first->prev->next = lp->next;
+lp->next->prev = first->prev;
+while (first != last) {
+ListNode_p5<T> *n = first;
+first = first->next;
+delete n;
+self->size--;
 }
-return last_p5;
+return last;
 }
-template <class T_p5> struct EraseIter_p5 {
-ListNode_p5<T_p5> *node_p5;
-EraseIter_p5(ListNode_p5<T_p5> *n_p5) : node_p5(n_p5) {}
-EraseIter_p5(const EraseIter_p5 &o_p5) : node_p5(o_p5.node_p5) {}
+template <class T> struct EraseIter {
+ListNode_p5<T> *node;
+EraseIter(ListNode_p5<T> *n) : node(n) {}
+EraseIter(const EraseIter &o) : node(o.node) {}
 };
-template <class T_p5> inline EraseIter_p5<T_p5> EraseListIters(ListImpl<T_p5> *self_p5, EraseIter_p5<T_p5> first_p5, EraseIter_p5<T_p5> last_p5)
+template <class T> inline EraseIter<T> EraseListIters(ListImpl<T> *self, EraseIter<T> first, EraseIter<T> last)
 {
-if (first_p5.node_p5 == last_p5.node_p5) {
-return last_p5;
+if (first.node == last.node) {
+return last;
 }
-ListNode_p5<T_p5> *lp_p5 = last_p5.node_p5->prev_p5;
-first_p5.node_p5->prev_p5->next_p5 = lp_p5->next_p5;
-lp_p5->next_p5->prev_p5 = first_p5.node_p5->prev_p5;
-while (first_p5.node_p5 != last_p5.node_p5) {
-ListNode_p5<T_p5> *n_p5 = first_p5.node_p5;
-first_p5.node_p5 = n_p5->next_p5;
-delete n_p5;
-self_p5->size_p5--;
+ListNode_p5<T> *lp = last.node->prev;
+first.node->prev->next = lp->next;
+lp->next->prev = first.node->prev;
+while (first.node != last.node) {
+ListNode_p5<T> *n = first.node;
+first.node = n->next;
+delete n;
+self->size--;
 }
-return last_p5;
+return last;
 }
-template <class T_p5>
-inline ListValueCopy<T_p5>::ListValueCopy(const T_p5 &v_p5, NodeHolder_p5<T_p5> &h_p5) try : value_p5(v_p5)
+template <class T>
+inline ListValueCopy<T>::ListValueCopy(const T &v, NodeHolder_p5<T> &h) try : value(v)
 {
 }
 catch (...) {
-operator delete(h_p5.release_p5());
+operator delete(h.release());
 }
-static inline clItemBoxManager *clItemBoxManager_Get_p5(void)
+static inline clItemBoxManager *clItemBoxManager_Get(void)
 {
 return (clItemBoxManager *)((lbl_806D10D0_p5) == 0 ? 0 : (lbl_806D10D0_p5)) ;
 }
-inline clItemBoxManager::clItemBoxManager(void *table_p5)
+inline clItemBoxManager::clItemBoxManager(void *table)
 {
-active_p5 = 1;
-if (table_p5 != 0) {
+active = 1;
+if (table != 0) {
 const ItemBoxSpawnEntry *entry;
-clItemBoxManager_LoadAssets_p5();
-for (entry = static_cast<const ItemBoxSpawnEntry *>(table_p5); !IsSpawnTableTerminator(entry); ++entry) {
-boxes_p5.push_back_p5(clItemBox_FactoryCreate(entry));
+clItemBoxManager_LoadAssets();
+for (entry = static_cast<const ItemBoxSpawnEntry *>(table); !IsSpawnTableTerminator(entry); ++entry) {
+boxes.push_back(clItemBox_FactoryCreate(entry));
 }
-fn_8016CBAC_p5(table_p5);
+fn_8016CBAC(table);
 }
 }
 template <> teSingleton<clItemBoxManager>::~teSingleton() {}
 #pragma auto_inline off
 template <> ListImpl<void *>::ListImpl()
 {
-ListHead_p5 *h_p5 = &head_p5;
-size_p5 = 0;
-h_p5->next_p5 = h_p5;
-h_p5->prev_p5 = h_p5;
+ListHead_p5 *h = &head;
+size = 0;
+h->next = h;
+h->prev = h;
 }
-template <> ListIter_p5<void *> ListImpl<void *>::insert(const iterator_p5 &pos_p5, void * const &v_p5)
+template <> ListIter_p5<void *> ListImpl<void *>::insert(const iterator &pos, void * const &v)
 {
-NodeHolder_p5<void *> h_p5(&head_p5, (Node_p5 *)operator new(sizeof(Node_p5)));
-new (&h_p5.p_p5->value_p5) ListValueCopy<void *>(v_p5, h_p5);
-Node_p5 *n_p5 = h_p5.release_p5();
-pos_p5.node_p5->prev_p5->next_p5 = n_p5;
-n_p5->prev_p5 = pos_p5.node_p5->prev_p5;
-pos_p5.node_p5->prev_p5 = n_p5;
-n_p5->next_p5 = pos_p5.node_p5;
-size_p5++;
-return iterator_p5(n_p5);
+NodeHolder_p5<void *> h(&head, (Node *)operator new(sizeof(Node)));
+new (&h.p->value) ListValueCopy<void *>(v, h);
+Node *n = h.release();
+pos.node->prev->next = n;
+n->prev = pos.node->prev;
+pos.node->prev = n;
+n->next = pos.node;
+size++;
+return iterator(n);
 }
-template <> ListIter_p5<void *> ListImpl<void *>::erase(const iterator_p5 &first__p5, const iterator_p5 &last__p5)
+template <> ListIter_p5<void *> ListImpl<void *>::erase(const iterator &first_, const iterator &last_)
 {
-iterator_p5 &first_p5 = (iterator_p5 &)first__p5;
-iterator_p5 &last_p5 = (iterator_p5 &)last__p5;
-if (first_p5 == last_p5) {
-return last_p5;
+iterator &first = (iterator &)first_;
+iterator &last = (iterator &)last_;
+if (first == last) {
+return last;
 }
-Node_p5 *f_p5 = first_p5.node_p5;
-Node_p5 *lp_p5 = last_p5.node_p5->prev_p5;
-f_p5->prev_p5->next_p5 = lp_p5->next_p5;
-lp_p5->next_p5->prev_p5 = f_p5->prev_p5;
-while (first_p5 != last_p5) {
-Node_p5 *n_p5 = first_p5.node_p5;
-++first_p5;
-delete n_p5;
-size_p5--;
+Node *f = first.node;
+Node *lp = last.node->prev;
+f->prev->next = lp->next;
+lp->next->prev = f->prev;
+while (first != last) {
+Node *n = first.node;
+++first;
+delete n;
+size--;
 }
-return last_p5;
+return last;
 }
-template <> template <> void ListImpl<void *>::remove_if_p5<binder2nd_p5<equal_to_p5<void *>, void *> >(binder2nd_p5<equal_to_p5<void *>, void *> pred_p5)
+template <> template <> void ListImpl<void *>::remove_if_p5<binder2nd_p5<equal_to_p5<void *>, void *> >(binder2nd_p5<equal_to_p5<void *>, void *> pred)
 {
-EraseIter_p5<void *> e_p5((ListNode_p5<void *> *)&head_p5);
-EraseIter_p5<void *> i_p5(e_p5.node_p5->next_p5);
-for (; i_p5.node_p5 != e_p5.node_p5; i_p5.node_p5 = i_p5.node_p5->next_p5) {
-if (pred_p5(i_p5.node_p5->value_p5)) {
-EraseIter_p5<void *> j_p5(i_p5);
-j_p5.node_p5 = j_p5.node_p5->next_p5;
-for (; j_p5.node_p5 != e_p5.node_p5; j_p5.node_p5 = j_p5.node_p5->next_p5) {
-if (!pred_p5(j_p5.node_p5->value_p5)) {
+EraseIter<void *> e((ListNode_p5<void *> *)&head);
+EraseIter<void *> i(e.node->next);
+for (; i.node != e.node; i.node = i.node->next) {
+if (pred(i.node->value)) {
+EraseIter<void *> j(i);
+j.node = j.node->next;
+for (; j.node != e.node; j.node = j.node->next) {
+if (!pred(j.node->value)) {
 break;
 }
 }
-i_p5 = EraseListIters(this, i_p5, j_p5);
-if (i_p5.node_p5 == e_p5.node_p5) {
+i = EraseListIters(this, i, j);
+if (i.node == e.node) {
 break;
 }
 }
 }
 }
-extern "C" clItemBoxManager *clItemBoxManager_GetOrCreate(void *table_p5)
+extern "C" clItemBoxManager *clItemBoxManager_GetOrCreate(void *table)
 {
-if (clItemBoxManager_Get_p5() == 0) {
-new clItemBoxManager(table_p5);
+if (clItemBoxManager_Get() == 0) {
+new clItemBoxManager(table);
 }
-return clItemBoxManager_Get_p5();
+return clItemBoxManager_Get();
 }
-extern "C" void clItemBoxManager_Update(clItemBoxManager *self_p5)
+extern "C" void clItemBoxManager_Update(clItemBoxManager *self)
 {
-ScopedTimer_p5 timer_p5(0x24);
-clItemBoxManager_Update_Inner(self_p5);
+ScopedTimer_p5 timer(0x24);
+clItemBoxManager_Update_Inner(self);
 }
-extern "C" void clItemBoxManager_Update_Inner(clItemBoxManager *self_p5)
+extern "C" void clItemBoxManager_Update_Inner(clItemBoxManager *self)
 {
-ListIter_p5<void *> it_p5;
-ListIter_p5<void *> rt_p5;
-ListNode_p5<void *> *boxEnd_p5;
-ListNode_p5<void *> *responderEnd_p5;
-if (!self_p5->active_p5) {
+ListIter_p5<void *> it;
+ListIter_p5<void *> rt;
+ListNode_p5<void *> *boxEnd;
+ListNode_p5<void *> *responderEnd;
+if (!self->active) {
 return;
 }
-if (self_p5->boxes_p5.size_p5 == 0) {
+if (self->boxes.size == 0) {
 return;
 }
-boxEnd_p5 = (ListNode_p5<void *> *)&self_p5->boxes_p5.head_p5;
-responderEnd_p5 = (ListNode_p5<void *> *)&self_p5->responders_p5.head_p5;
-for (it_p5.node_p5 = (ListNode_p5<void *> *)self_p5->boxes_p5.head_p5.next_p5; it_p5.node_p5 != boxEnd_p5; ++it_p5) {
-clItemBox *box = static_cast<clItemBox *>(*it_p5);
+boxEnd = (ListNode_p5<void *> *)&self->boxes.head;
+responderEnd = (ListNode_p5<void *> *)&self->responders.head;
+for (it.node = (ListNode_p5<void *> *)self->boxes.head.next; it.node != boxEnd; ++it) {
+clItemBox *box = static_cast<clItemBox *>(*it);
 if (static_cast<unsigned char>(box->Tick()) != 1) {
 continue;
 }
-for (rt_p5.node_p5 = (ListNode_p5<void *> *)self_p5->responders_p5.head_p5.next_p5; rt_p5.node_p5 != responderEnd_p5; ++rt_p5) {
-void *responder_p5 = *rt_p5;
-float *p_p5 = clItemBoxResponder_GetBoundPosVec3_p5(responder_p5);
-Vec3_p5 d_p5(p_p5[0], p_p5[1], p_p5[2]);
-d_p5.x_p5 -= box->position.x;
-d_p5.y_p5 -= box->position.y;
-d_p5.z_p5 -= box->position.z;
-if (d_p5.x_p5 * d_p5.x_p5 + d_p5.y_p5 * d_p5.y_p5 + d_p5.z_p5 * d_p5.z_p5 < lbl_806D2A20_p5) {
+for (rt.node = (ListNode_p5<void *> *)self->responders.head.next; rt.node != responderEnd; ++rt) {
+void *responder = *rt;
+float *p = clItemBoxResponder_GetBoundPosVec3(responder);
+Vec3 d(p[0], p[1], p[2]);
+d.x -= box->position.x;
+d.y -= box->position.y;
+d.z -= box->position.z;
+if (d.x * d.x + d.y * d.y + d.z * d.z < lbl_806D2A20) {
 if (static_cast<unsigned char>(clItemBox_IsPickedUp(box)) == 1) {
 clItemBox_ResetTimer(box);
-} else if (clItemBoxResponder_IsCmdSlotFree_p5(responder_p5) == 1) {
-float x_p5, y_p5, z_p5;
-clItemBoxResponder_CmdGetWorldPos_p5(responder_p5, &x_p5, &y_p5, &z_p5);
-box->TransitionToDebris(x_p5, y_p5, z_p5);
+} else if (clItemBoxResponder_IsCmdSlotFree(responder) == 1) {
+float x, y, z;
+clItemBoxResponder_CmdGetWorldPos(responder, &x, &y, &z);
+box->TransitionToDebris(x, y, z);
 }
 break;
 }
 }
 }
-for (rt_p5.node_p5 = responderEnd_p5->next_p5; rt_p5.node_p5 != responderEnd_p5; ++rt_p5) {
-clItemBoxResponder_CmdSlotCountdown_p5(*rt_p5);
+for (rt.node = responderEnd->next; rt.node != responderEnd; ++rt) {
+clItemBoxResponder_CmdSlotCountdown(*rt);
 }
 }
-extern "C" void clItemBoxManager_Draw(clItemBoxManager *self_p5)
+extern "C" void clItemBoxManager_Draw(clItemBoxManager *self)
 {
-ScopedTimer_p5 timer_p5(0x24);
-clItemBoxManager_Draw_Inner(self_p5);
+ScopedTimer_p5 timer(0x24);
+clItemBoxManager_Draw_Inner(self);
 }
-extern "C" void clItemBoxManager_Draw_Inner(clItemBoxManager *self_p5)
+extern "C" void clItemBoxManager_Draw_Inner(clItemBoxManager *self)
 {
-ListNode_p5<void *> *it_p5;
-ListNode_p5<void *> *e_p5;
-if (self_p5->boxes_p5.size_p5 == 0) {
+ListNode_p5<void *> *it;
+ListNode_p5<void *> *e;
+if (self->boxes.size == 0) {
 return;
 }
-e_p5 = (ListNode_p5<void *> *)&self_p5->boxes_p5.head_p5;
-clItemBoxManager_Bind_p5(0);
-for (it_p5 = e_p5->next_p5; it_p5 != e_p5; it_p5 = it_p5->next_p5) {
-static_cast<clItemBox *>(it_p5->value_p5.value_p5)->Draw();
+e = (ListNode_p5<void *> *)&self->boxes.head;
+clItemBoxManager_Bind(0);
+for (it = e->next; it != e; it = it->next) {
+static_cast<clItemBox *>(it->value.value)->Draw();
 }
-clItemBoxManager_UnbindCurrent_p5();
-clItemBoxManager_Bind_p5(1);
-for (it_p5 = e_p5->next_p5; it_p5 != e_p5; it_p5 = it_p5->next_p5) {
-static_cast<clItemBox *>(it_p5->value_p5.value_p5)->Draw();
+clItemBoxManager_UnbindCurrent();
+clItemBoxManager_Bind(1);
+for (it = e->next; it != e; it = it->next) {
+static_cast<clItemBox *>(it->value.value)->Draw();
 }
-clItemBoxManager_UnbindCurrent_p5();
-clItemBoxManager_Bind_p5(2);
-for (it_p5 = e_p5->next_p5; it_p5 != e_p5; it_p5 = it_p5->next_p5) {
-static_cast<clItemBox *>(it_p5->value_p5.value_p5)->Draw();
+clItemBoxManager_UnbindCurrent();
+clItemBoxManager_Bind(2);
+for (it = e->next; it != e; it = it->next) {
+static_cast<clItemBox *>(it->value.value)->Draw();
 }
-clItemBoxManager_UnbindCurrent_p5();
+clItemBoxManager_UnbindCurrent();
 }
-extern "C" void clItemBoxManager_RegisterResponder(clItemBoxManager *self_p5, void *responder_p5)
+extern "C" void clItemBoxManager_RegisterResponder(clItemBoxManager *self, void *responder)
 {
-self_p5->responders_p5.push_back_p5(responder_p5);
+self->responders.push_back(responder);
 }
-extern "C" void clItemBoxManager_UnregisterResponder(clItemBoxManager *self_p5, void *responder_p5)
+extern "C" void clItemBoxManager_UnregisterResponder(clItemBoxManager *self, void *responder)
 {
-equal_to_p5<void *> equal_p5;
-binder2nd_p5<equal_to_p5<void *>, void *> pred_p5(equal_p5, responder_p5);
-self_p5->responders_p5.remove_if_p5(pred_p5);
+equal_to_p5<void *> equal;
+binder2nd_p5<equal_to_p5<void *>, void *> pred(equal, responder);
+self->responders.remove_if_p5(pred);
 }
 #pragma auto_inline reset
 
@@ -410,8 +410,6 @@ void operator delete(void *ptr);
 extern "C" {
 unsigned int OSGetTick(void);
 void Profiler_RecordFrame(int slot, float value);
-extern const float lbl_806D2A10;
-extern const float lbl_806D2A20;
 float *clItemBoxResponder_GetBoundPosVec3(void *responder);
 unsigned char clItemBoxResponder_IsCmdSlotFree(void *responder);
 void clItemBoxResponder_CmdGetWorldPos(void *responder, float *x, float *y, float *z);
@@ -498,7 +496,7 @@ struct BoxList : ListBase<void *> {
 clItemBoxManager::~clItemBoxManager()
 {
 ListIter_p5<void *> it;
-for (it = boxes_p5.begin_p5(); it != boxes_p5.end_p5(); ++it) {
+for (it = boxes.begin(); it != boxes.end(); ++it) {
 delete static_cast<clItemBox *>(*it);
 }
 clItemBoxManager_TeardownAssets();
