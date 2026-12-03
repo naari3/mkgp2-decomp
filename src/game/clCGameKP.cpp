@@ -101,7 +101,7 @@ extern int NokoNokoChallenge_TransitionToResult(struct clCGameKP *);
 extern void Object_SetByte10_Return1(void *, int);
 extern void PSMTXCopy(float (*)[4], float (*)[4]);
 extern void PSMTXTrans(float (*)[4], float, float, float);
-extern float PSVECSquareMag(struct CoinVec *);
+extern float PSVECSquareMag(Vec3 *);
 extern void RenderObj_ItemStateMachine_Timed(void *, int, float, float);
 extern void RumbleUpdate(void);
 extern void SetCoinCount(int);
@@ -119,9 +119,9 @@ extern void TornadoEffect_ClearFlagC0AndSetC4(void *, float);
 extern void TornadoEffect_SetFlagC0(void *);
 extern void TornadoEffect_Tick(void *, int);
 extern void TransitionEffect_Tick(CoinVObj *);
-extern void Vec3_Normalize(struct CoinVec *, struct CoinVec *);
-extern void Vec3_Subtract(struct CoinVec *, struct CoinVec *, struct CoinVec *);
-extern void VfxSlotMgr_Update(struct CoinVec *, struct CoinVec *);
+extern void Vec3_Normalize(Vec3 *, Vec3 *);
+extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
+extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 extern void __assert(const char *, int, const char *);
 extern void KartPreview_Update(void *, float);
 extern void KartPreview_AnimDropShell(void *);
@@ -137,11 +137,11 @@ extern unsigned char SoundMgr_IsActive(int);
 extern void SoundMgr_Stop(int);
 extern void WeatherSystem_OnFinish(int);
 extern void DebrisBurst_Update(void *);
-extern int DebrisBurst_TriggerNear(void *, struct CoinVec *, float);
+extern int DebrisBurst_TriggerNear(void *, Vec3 *, float);
 extern int DebrisBurst_CountActive(void *);
 extern unsigned char DebrisBurst_AllActive(void *);
 extern void DemoVfx_Update(void *);
-extern void PosCache_SetPosition(void *, struct CoinVec *);
+extern void PosCache_SetPosition(void *, Vec3 *);
 extern void MarkerHandle_Reset(void *);
 extern void MarkerHandle_Arm(void *);
 extern void JObjTree_TranslateTObjs(void *, float, float);
@@ -168,15 +168,15 @@ extern int g_characterId;
 extern const char DefeatDemo_Update_rodata_80356C58[];
 extern float lbl_80495994[];
 extern float lbl_80495A94[];
-extern void PSMTXMultVec(float (*)[4], struct CoinVec *, struct CoinVec *);
-extern float Vec3_Dot(struct CoinVec *, struct CoinVec *);
+extern void PSMTXMultVec(float (*)[4], Vec3 *, Vec3 *);
+extern float Vec3_Dot(Vec3 *, Vec3 *);
 extern float KoopaFireball_Update_data_806CF578;
 extern float KoopaFireball_Update_data_806CF57C;
 extern float KoopaFireball_Update_data_806CF580;
 extern float KoopaFireball_Update_data_806CF584;
 extern float KoopaFireball_Update_data_806CF588;
 extern int KoopaFireball_Update_bss_806D1510;
-extern unsigned char Contains__10ZoneVolumeFP4Vec3(void *, struct CoinVec *);
+extern unsigned char Contains__10ZoneVolumeFP4Vec3(void *, Vec3 *);
 extern void HomingTarget_Update(void *);
 extern void AudioChannel_DtorWithSeStop(void *, int);
 extern void ClRomTable_PurgeAll(void);
@@ -266,18 +266,7 @@ void CGameCoin_ProcessInput(CoinInput *s);
 
 }
 
-struct CoinVec {
-    float x;
-    float y;
-    float z;
-};
 
-struct CoinQuat {
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 #include "game/types/HSD_JObj.h"
 
@@ -311,8 +300,8 @@ struct DefeatDemo {
 
 struct KoopaFlame {
     float life;
-    CoinVec vel;
-    CoinVec pos;
+    Vec3 vel;
+    Vec3 pos;
     float scale;
     float alpha;
     float grow;
@@ -327,7 +316,7 @@ struct KoopaFireball {
     int rnd64;
     int rnd48;
     unsigned char first;
-    CoinVec dir;
+    Vec3 dir;
     KoopaFlame flames[64];
 
     KoopaFireball(const char *modelPath) {
@@ -387,8 +376,8 @@ struct CoinShell {
     ZoneVolume *ground;
     unsigned char landed;
     unsigned char pad4D[3];
-    CoinVec aim;
-    CoinVec vel;
+    Vec3 aim;
+    Vec3 vel;
     float speed;
     CoinShell(int target, float spd);
     ~CoinShell();
@@ -892,7 +881,7 @@ struct CoinUpdatePad {
 };
 
 
-static inline void CoinShot_Spawn(clCGameCoinBase *pm, int kind, const CoinVec &pos, float angle) {
+static inline void CoinShot_Spawn(clCGameCoinBase *pm, int kind, const Vec3 &pos, float angle) {
     int idx;
 
     if (!IsCardValid()) {
@@ -959,7 +948,7 @@ static inline int CoinHitIsNear(int hit) {
 #pragma cplusplus off
 #include "game/types/c_region.h"
 C_REGION_BEGIN
-static inline void CoinVec_Copy(struct CoinVec *dst, const struct CoinVec *src) {
+static inline void CoinVec_Copy(Vec3 *dst, const Vec3 *src) {
     *dst = *src;
 }
 C_REGION_END
@@ -987,12 +976,12 @@ static inline void CoinShell_Arm(CoinShell *ss, const float *target) {
     }
 }
 
-static inline unsigned char KoopaFireball_HitsPlayer(KoopaFireball *fb, const CoinVec &pos) {
-    CoinVec d;
+static inline unsigned char KoopaFireball_HitsPlayer(KoopaFireball *fb, const Vec3 &pos) {
+    Vec3 d;
     float dy;
     for (int i = 0; i < 64; i++) {
         if (fb->flames[i].life < 0.0f) continue;
-        Vec3_Subtract((CoinVec *)&pos, &fb->flames[i].pos, &d);
+        Vec3_Subtract((Vec3 *)&pos, &fb->flames[i].pos, &d);
         d.y = 0.0f;
         if (!(PSVECSquareMag(&d) < 400.0f)) continue;
         dy = pos.y - d.y;
@@ -1048,15 +1037,15 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     void *bus;
     CoinUpdatePad *pad;
     CoinShell *ss;
-    CoinVec pos;
-    CoinVec side;
-    CoinVec fwd;
-    CoinVec eye;
-    CoinVec at;
-    CoinVec shellPos;
-    CoinVec coinPos;
-    CoinVec eye2;
-    CoinVec at2;
+    Vec3 pos;
+    Vec3 side;
+    Vec3 fwd;
+    Vec3 eye;
+    Vec3 at;
+    Vec3 shellPos;
+    Vec3 coinPos;
+    Vec3 eye2;
+    Vec3 at2;
     float tmp[3][4];
     float spawnMtx[3][4];
     float steer;
@@ -1644,7 +1633,7 @@ extern "C" void KoopaFireball_Update(KoopaFireball *self) { /* 0x8012F07C size:0
     float (*mtx)[4];
     int i;
     float m[3][4];
-    CoinVec d;
+    Vec3 d;
     float dot;
 
     if (self->jobj == 0) {
@@ -1723,7 +1712,7 @@ extern "C" void KoopaFireball_Update(KoopaFireball *self) { /* 0x8012F07C size:0
 }
 
 static inline void Shell_UpdateRolling(CoinShell *self) {
-    CoinVec pos;
+    Vec3 pos;
     float m[3][4];
 
     self->t += 1.0f;
