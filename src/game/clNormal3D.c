@@ -1,4 +1,3 @@
-
 #include "game/types/HSD_JObj.h"
 
 int clNormal3D_CountJObjs(void *self, HSD_JObj *jobj, int count)

@@ -17,18 +17,7 @@ typedef float (*MtxPtr)[4];
 
 #include "game/types/Vec3.h"
 
-struct JObj {
-    unsigned char pad0[0x8];
-    JObj *next;
-    JObj *parent;
-    JObj *child;
-    unsigned int flags;
-    unsigned char pad18[4];
-    float rotX, rotY, rotZ, rotW;
-    float scaleX, scaleY, scaleZ;
-    Vec3 translate;
-    Mtx mtx;
-};
+#include "game/types/HSD_JObj.h"
 
 #include "game/types/clNormal3D.h"
 
@@ -49,21 +38,21 @@ extern const char *PodiumPose_data_8048ED70[13];
 extern const char *PodiumPose_data_8048EDA4[13];
 extern clNormal3D *PodiumPose_bss_806D1568;
 extern clNormal3D *PodiumPose_bss_806D156C;
-extern JObj *PodiumPose_bss_806D1570;
-extern JObj *PodiumPose_bss_806D1574;
+extern HSD_JObj *PodiumPose_bss_806D1570;
+extern HSD_JObj *PodiumPose_bss_806D1574;
 extern int PodiumPose_bss_806D1578;
 
 extern const char lbl_806D7AA0[7]; /* lbl_806D7AA0 */
 extern const char lbl_806D7AA8[5]; /* "jobj" */
 extern const char lbl_806D7AC0[4]; /* "mtx" */
 extern void __assert(const char *file, int line, const char *expr);
-extern void HSD_JObjSetupMatrixSub(JObj *jobj);
-extern void HSD_JObjSetMtxDirtySub(JObj *jobj);
-extern void HSD_JObjSetFlagsAll(JObj *jobj, unsigned int flags);
-extern JObj *ResolveJointByName(void *model, const char *name);
-extern JObj *Archive_GetRootJObj(void *model);
+extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
+extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
+extern void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
+extern HSD_JObj *ResolveJointByName(void *model, const char *name);
+extern HSD_JObj *Archive_GetRootJObj(void *model);
 extern void Object_RenderJObjTree(void *model, int mask);
-extern void Object_RenderJObjEx(void *model, JObj *jobj, int mask);
+extern void Object_RenderJObjEx(void *model, HSD_JObj *jobj, int mask);
 extern void Object_DtorWithGXSync(void *model, int flag);
 extern void Object_SetJObjScaleXYZ(void *model, float x, float y, float z);
 extern void Object_SetJObjPositionVec(void *model, Vec3 *pos);
@@ -97,7 +86,7 @@ extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 
 extern "C" const volatile float lbl_806D7A88;
 
-static inline unsigned char JObjMtxIsDirty(JObj *jobj) {
+static inline unsigned char JObjMtxIsDirty(HSD_JObj *jobj) {
     unsigned char result;
     if (!jobj) {
         __assert(lbl_806D7AA0, 0x25D, lbl_806D7AA8);
@@ -109,7 +98,7 @@ static inline unsigned char JObjMtxIsDirty(JObj *jobj) {
     return result;
 }
 
-static inline void JObjSetupMatrix(JObj *jobj) {
+static inline void JObjSetupMatrix(HSD_JObj *jobj) {
     if (!jobj) {
         return;
     }
@@ -118,7 +107,7 @@ static inline void JObjSetupMatrix(JObj *jobj) {
     }
 }
 
-static inline MtxPtr JObjGetMtxPtr(JObj *jobj) {
+static inline MtxPtr JObjGetMtxPtr(HSD_JObj *jobj) {
     if (!jobj) {
         __assert(lbl_806D7AA0, 0x47C, lbl_806D7AA8);
     }
@@ -126,13 +115,13 @@ static inline MtxPtr JObjGetMtxPtr(JObj *jobj) {
     return jobj->mtx;
 }
 
-static inline void JObjSetMtxDirty(JObj *jobj) {
+static inline void JObjSetMtxDirty(HSD_JObj *jobj) {
     if (jobj && !JObjMtxIsDirty(jobj)) {
         HSD_JObjSetMtxDirtySub(jobj);
     }
 }
 
-static inline void JObjCopyMtx(JObj *jobj, MtxPtr mtx) {
+static inline void JObjCopyMtx(HSD_JObj *jobj, MtxPtr mtx) {
     if (!jobj) {
         __assert(lbl_806D7AA0, 0x495, lbl_806D7AA8);
     }
@@ -144,47 +133,47 @@ static inline void JObjCopyMtx(JObj *jobj, MtxPtr mtx) {
     JObjSetMtxDirty(jobj);
 }
 
-static inline float JObjGetScaleX(JObj *jobj) {
+static inline float JObjGetScaleX(HSD_JObj *jobj) {
     if (!jobj) {
         __assert(lbl_806D7AA0, 0x383, lbl_806D7AA8);
     }
-    return jobj->scaleX;
+    return jobj->scale.x;
 }
 
-static inline float JObjGetScaleY(JObj *jobj) {
+static inline float JObjGetScaleY(HSD_JObj *jobj) {
     if (!jobj) {
         __assert(lbl_806D7AA0, 0x38F, lbl_806D7AA8);
     }
-    return jobj->scaleY;
+    return jobj->scale.y;
 }
 
-static inline float JObjGetScaleZ(JObj *jobj) {
+static inline float JObjGetScaleZ(HSD_JObj *jobj) {
     if (!jobj) {
         __assert(lbl_806D7AA0, 0x39B, lbl_806D7AA8);
     }
-    return jobj->scaleZ;
+    return jobj->scale.z;
 }
 
-static inline JObj *JObjGetParent(JObj *jobj) {
+static inline HSD_JObj *JObjGetParent(HSD_JObj *jobj) {
     return !jobj ? 0 : jobj->parent;
 }
 
-static inline void JObjGetTranslation(JObj *jobj, Vec3 *t) {
+static inline void JObjGetTranslation(HSD_JObj *jobj, Vec3 *t) {
     if (!jobj) {
         __assert(lbl_806D7AA0, 0x3E4, lbl_806D7AA8);
     }
     *t = jobj->translate;
 }
 
-static inline float JObjGetRotationY(JObj *jobj) {
+static inline float JObjGetRotationY(HSD_JObj *jobj) {
     if (!jobj) {
         __assert(lbl_806D7AA0, 0x2FA, lbl_806D7AA8);
     }
-    return jobj->rotY;
+    return jobj->rotate.y;
 }
 
 /* Inverse of the accumulated joint scale, so a prop keeps its own size. */
-static inline void InvWorldScale(JObj *jobj, Mtx m) {
+static inline void InvWorldScale(HSD_JObj *jobj, Mtx m) {
     if (jobj) {
         float sx, sy, sz;
         sx = sy = sz = 1.0f;
@@ -269,9 +258,9 @@ struct PoseChar {
     Vec3 pos;
     Vec3 rot;
     clNormal3D *model;
-    JObj *head;
-    JObj *propJointB;
-    JObj *propJointA;
+    HSD_JObj *head;
+    HSD_JObj *propJointB;
+    HSD_JObj *propJointA;
     float frame;
 
     PoseChar(int kind, int mode, const Vec3 *pos, Vec3 *rot, float *scale);
@@ -316,9 +305,9 @@ int clCSPartsPlatform::IsDone() {
 }
 
 void clCSPartsPlatform::Render() {
-    JObj *root;
-    JObj *front;
-    JObj *back;
+    HSD_JObj *root;
+    HSD_JObj *front;
+    HSD_JObj *back;
     int i;
 
     if (cam->Ready()) {
@@ -434,7 +423,7 @@ unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
     Vec3 pos;
     Vec3 rot;
     int mode;
-    JObj *joint;
+    HSD_JObj *joint;
 
     if (slot < 0 || slot >= 6) {
         return 0;
