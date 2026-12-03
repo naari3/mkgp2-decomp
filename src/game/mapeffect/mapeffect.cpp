@@ -451,19 +451,24 @@ struct clMoveTex : clMapEffectParts {
         char pad[size - 4];                                                  \
         P_##sym();                                                           \
     };
+#define PART1C(cls, size)                                                    \
+    struct cls : clMapEffectParts {                                          \
+        char pad[size - 4];                                                  \
+        cls(JObj *);                                                         \
+    };
 #define PART1(sym, size)                                                     \
     struct P_##sym : clMapEffectParts {                                      \
         char pad[size - 4];                                                  \
         P_##sym(JObj *);                                                     \
     };
 
-PART1(fn_8018EDE0, 0x24)
-PART1(fn_8018E108, 0x1C)
+PART1C(clRBShootingStar, 0x24)
+PART1C(clRBBubble, 0x1C)
 PART1(fn_8018E510, 0xC)
 PART0(fn_801715A0, 0x2974)
 PART1(fn_8016FD0C, 0x8)
-PART1(fn_8016D920, 0xC)
-PART1(fn_80170544, 0x68)
+PART1C(clKPCandle, 0xC)
+PART1C(clKPThunder, 0x68)
 PART0(fn_8016E568, 0x14)
 PART0(fn_80170B5C, 0x10)
 PART0(fn_8018D3E0, 0x10)
@@ -474,7 +479,7 @@ PART0(fn_80197D20, 0x34)
 PART0(fn_8018A70C, 0x20)
 PART0(fn_8016AB58, 0x10)
 PART0(fn_8016A1AC, 0xC)
-PART1(fn_8016A3D4, 0x10)
+PART1C(clDKFallSound, 0x10)
 PART0(MapWaterEffect_Init, 0x10)
 PART0(fn_8016AF3C, 0x18)
 PART0(fn_80187878, 0xC)
@@ -638,8 +643,8 @@ inline clMapEffectRB::clMapEffectRB(JObj *root, int arg) {
     parts = new PartsList();
     ctx = (PartsCtx *)arg;
     if (parts) {
-        parts->Add(1, 1, new P_fn_8018EDE0(root));
-        parts->Add(2, 2, new P_fn_8018E108(root));
+        parts->Add(1, 1, new clRBShootingStar(root));
+        parts->Add(2, 2, new clRBBubble(root));
         parts->Add(4, 0, new P_fn_8018E510(ResolveJointByName(root, "RB_road_eisei_joint")));
         parts->Add(0, 0, new clMoveTex(root, lbl_80370FD0));
         if (!g_longRoundFlag && g_courseVariantIdx == 2) {
@@ -669,8 +674,8 @@ inline clMapEffectKP::clMapEffectKP(JObj *root, int arg) {
 
         parts->Add(1, 2, new P_fn_801715A0());
         parts->Add(2, 2, new P_fn_8016FD0C(ResolveJointByName(root, "KP_castle_KP_sekizou_null_joint")));
-        parts->Add(4, 2, new P_fn_8016D920(ResolveJointByName(root, "KP_castle_kp04_candle_joint")));
-        parts->Add(8, 0x22, new P_fn_80170544(ResolveJointByName(root, "KP_castle_kp021_thunder_joint")));
+        parts->Add(4, 2, new clKPCandle(ResolveJointByName(root, "KP_castle_kp04_candle_joint")));
+        parts->Add(8, 0x22, new clKPThunder(ResolveJointByName(root, "KP_castle_kp021_thunder_joint")));
         parts->Add(0x10, 2, new P_fn_8016D2D0(ResolveJointByName(root, "KP_castle_KP_fb_null_joint")));
         parts->Add(0x20, 2, new P_fn_8016E568());
         switch (g_courseVariantIdx) {
@@ -785,7 +790,7 @@ inline clMapEffectDK::clMapEffectDK(JObj *root, int arg) {
             parts->Add(2, 2, new P_fn_8016AB58());
             parts->Add(4, 2, new P_fn_8016A1AC());
         } else {
-            parts->Add(0x100, 0, new P_fn_8016A3D4(ResolveJointByName(root, "DK_jungle_Ef_M2_02_kiri_joint")));
+            parts->Add(0x100, 0, new clDKFallSound(ResolveJointByName(root, "DK_jungle_Ef_M2_02_kiri_joint")));
             parts->Add(0, 0, new clReverbCtrl(lbl_8037114C, 4));
         }
         parts->Add(0x10, 2, new P_MapWaterEffect_Init());

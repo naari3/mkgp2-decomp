@@ -239,7 +239,7 @@ extern float lbl_80495A94[];
 void Object_DtorWithGXSync(void *o, int flag);
 void TimeTrial_Render(TimeTrialMode *self);
 TimeTrialMode *TimeTrial_Destroy(TimeTrialMode *self, short flag);
-ModelPair *fn_8012A52C(ModelPair *self, short flag);
+ModelPair *clCGameDKCoin_dtor(ModelPair *self, short flag);
 
 #pragma section R ".extab_user"
 
