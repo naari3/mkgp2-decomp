@@ -7,10 +7,7 @@
 
 #include "game/HudManager.h"
 
-struct clCSResultChallenge {
-    char body[0xA0];
-    clCSResultChallenge(int layer, unsigned char active, int mode, int id);
-};
+#include "game/types/clCSResultChallenge.h"
 
 #include "game/types/clCSResultTA.h"
 #include "game/types/clCSResultGP.h"
