@@ -1593,20 +1593,10 @@ game/CreditMgr.c:
 	.text       start:0x80081184 end:0x8008299C
 	.sbss       start:0x806D1178 end:0x806D117C
 
-game/PCBCommBroadcast.c:
-	extab       start:0x80008D0C end:0x80008D14
-	extabindex  start:0x800217E8 end:0x800217F4
-	.text       start:0x8008299C end:0x80082DB8
-
-game/PCBCheckProcess.c:
-	extab       start:0x80008D14 end:0x80008D1C
-	extabindex  start:0x800217F4 end:0x80021800
-	.text       start:0x80082DB8 end:0x80083348
-
-game/PCBCheckRecv.c:
-	extab       start:0x80008D1C end:0x80008E3C
-	extabindex  start:0x80021800 end:0x80021920
-	.text       start:0x80083348 end:0x80086A0C
+game/PCBCheck.c:
+	extab       start:0x80008D0C end:0x80008E3C
+	extabindex  start:0x800217E8 end:0x80021920
+	.text       start:0x8008299C end:0x80086A0C
 	.rodata     start:0x80311E38 end:0x803123B0
 	.bss        start:0x805A5EC0 end:0x805AC290
 
