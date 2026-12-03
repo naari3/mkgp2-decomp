@@ -207,23 +207,14 @@ public:
 
 #include "game/types/ConfettiField.h"
 
-class clCpopSuccess : public clCTaskInterface {
-public:
-    char pad10[0x10];
-    clCpopSuccess(int layer, int flag);
-    static clCTaskInterface *Create(int layer) {
-        return new clCpopSuccess(layer, 0);
-    }
-};
+#include "game/types/clCpop.h"
 
-class clCpopFail : public clCTaskInterface {
-public:
-    char pad10[0x4];
-    clCpopFail(int layer, int flag);
-    static clCTaskInterface *Create(int layer) {
-        return new clCpopFail(layer, 0);
-    }
-};
+static inline clCTaskInterface *CreateCpopSuccess(int layer) {
+    return new clCpopSuccess(layer, 0);
+}
+static inline clCTaskInterface *CreateCpopFail(int layer) {
+    return new clCpopFail(layer, 0);
+}
 
 class clCSResultChallenge : public clCTaskInterface {
 public:
@@ -761,9 +752,9 @@ clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int 
     int i;
     glow = 0;
     if (active == 1) {
-        counter = clCpopSuccess::Create(layer);
+        counter = CreateCpopSuccess(layer);
     } else {
-        counter = clCpopFail::Create(layer);
+        counter = CreateCpopFail(layer);
     }
     clCSModel_SetScreenScale(coinModel.p, lbl_806D7C2C, lbl_806D7C38);
     clCSModel_SetScale(coinModel.p, lbl_806D7C8C, lbl_806D7C8C, lbl_806D7C8C);
