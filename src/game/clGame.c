@@ -4764,7 +4764,7 @@ typedef struct RaceKartSlot {
 C_REGION_END
 #pragma cplusplus on
 extern "C" {
-RaceKartSlot SetCourseParams_bss_805AC600[8];
+RaceKartSlot g_raceKartSlots[8];
 }
 /* The 128 race context slots are one global object with a constructor and a
  * destructor (0x800A4D34 / 0x800A4CD4, another unit): the unit's static
@@ -4856,7 +4856,7 @@ extern BackupData g_backupData;
 /* fakematch (permuter): retain the slot and rank temporaries when the default
  * course reset is inlined. natural: call the course reset with cup 1. */
 #pragma opt_dead_assignments off
-#define RACE_SLOTS ((RaceKartSlot *)SetCourseParams_bss_805AC600)
+#define RACE_SLOTS ((RaceKartSlot *)g_raceKartSlots)
 clGame::clGame() {
     int slot;
     bool noCredit;
@@ -4878,7 +4878,7 @@ clGame::clGame() {
 
     /* fakematch (permuter): CW stores the first driver through the pool anchor.
      * natural: initialize the seven CPU slots together. */
-    SetCourseParams_bss_805AC600[0].driverId = 6;
+    g_raceKartSlots[0].driverId = 6;
     RACE_SLOTS[slot].charId = 1;
     RACE_SLOTS[slot].field8 = 1;
     RACE_SLOTS[slot].fieldC = 0;
@@ -5100,7 +5100,7 @@ void PlayerData_ApplyItemUnlockById(int id)
 /* ==== SetCourseParams.c ==== */
 C_REGION_END
 #pragma cplusplus on
-#define SetCourseParams_bss_805AC600 ((RaceKartSlot *)SetCourseParams_bss_805AC600)
+#define g_raceKartSlots ((RaceKartSlot *)g_raceKartSlots)
 #define RaceSlot_ResetAll_bss_805D2938 ((int *)RaceSlot_ResetAll_bss_805D2938)
 /* SetCourseParams (0x8009CBFC): select cup/round/variant and reset the
  * per-race kart, lap and rank slots.
@@ -5127,13 +5127,13 @@ static inline void ResetCourseKarts(int cup, int longRound, int variant, int rev
     g_courseVariantIdx = variant;
     g_reverseRoundFlag = reverse;
     for (i = 0; i < 8; ++i) {
-        SetCourseParams_bss_805AC600[i].driverId = -1;
-        SetCourseParams_bss_805AC600[i].charId = -1;
-        SetCourseParams_bss_805AC600[i].field8 = 1;
-        SetCourseParams_bss_805AC600[i].items[0] = 0x24;
-        SetCourseParams_bss_805AC600[i].items[1] = 0x25;
-        SetCourseParams_bss_805AC600[i].items[2] = 0x26;
-        SetCourseParams_bss_805AC600[i].kartVariant = 0;
+        g_raceKartSlots[i].driverId = -1;
+        g_raceKartSlots[i].charId = -1;
+        g_raceKartSlots[i].field8 = 1;
+        g_raceKartSlots[i].items[0] = 0x24;
+        g_raceKartSlots[i].items[1] = 0x25;
+        g_raceKartSlots[i].items[2] = 0x26;
+        g_raceKartSlots[i].kartVariant = 0;
 #ifdef __MWERKS__
         RaceSlot_ResetAll_bss_805D2938[i] = 0;
 #else
@@ -5244,7 +5244,7 @@ static inline void SetDefaultCourseParameters(void)
 }
 #pragma pop
 
-#undef SetCourseParams_bss_805AC600
+#undef g_raceKartSlots
 #undef RaceSlot_ResetAll_bss_805D2938
 #pragma cplusplus off
 C_REGION_BEGIN
@@ -5553,13 +5553,13 @@ void RaceSlot_ResetAll(void)
     int i;
 
     for (i = 0; i < 8; i++) {
-        SetCourseParams_bss_805AC600[i].driverId = -1;
-        SetCourseParams_bss_805AC600[i].charId = -1;
-        SetCourseParams_bss_805AC600[i].field8 = 1;
-        SetCourseParams_bss_805AC600[i].items[0] = 0x24;
-        SetCourseParams_bss_805AC600[i].items[1] = 0x25;
-        SetCourseParams_bss_805AC600[i].items[2] = 0x26;
-        SetCourseParams_bss_805AC600[i].kartVariant = 0;
+        g_raceKartSlots[i].driverId = -1;
+        g_raceKartSlots[i].charId = -1;
+        g_raceKartSlots[i].field8 = 1;
+        g_raceKartSlots[i].items[0] = 0x24;
+        g_raceKartSlots[i].items[1] = 0x25;
+        g_raceKartSlots[i].items[2] = 0x26;
+        g_raceKartSlots[i].kartVariant = 0;
         RaceSlot_ResetAll_bss_805D2938[i] = 0;
     }
 }
@@ -5575,11 +5575,11 @@ int RaceSlot_InitSlot(int i, int driver, int chara, int f8, int fc)
     if (chara < 0 || chara >= 15) {
         return 0;
     }
-    SetCourseParams_bss_805AC600[i].driverId = driver;
-    SetCourseParams_bss_805AC600[i].charId = chara;
-    SetCourseParams_bss_805AC600[i].field8 = f8;
-    SetCourseParams_bss_805AC600[i].fieldC = fc;
-    SetCourseParams_bss_805AC600[i].kartVariant = 0;
+    g_raceKartSlots[i].driverId = driver;
+    g_raceKartSlots[i].charId = chara;
+    g_raceKartSlots[i].field8 = f8;
+    g_raceKartSlots[i].fieldC = fc;
+    g_raceKartSlots[i].kartVariant = 0;
     return 1;
 }
 
@@ -5591,7 +5591,7 @@ int RaceSlot_SetItemSlotByte(int i, int slot, unsigned char v)
     if (slot < 0 || slot >= 3) {
         return 0;
     }
-    SetCourseParams_bss_805AC600[i].items[slot] = v;
+    g_raceKartSlots[i].items[slot] = v;
     return 1;
 }
 
@@ -5600,7 +5600,7 @@ int RaceSlot_SetDriverPtr(int i, int v)
     if (i < 0 || i >= 8) {
         return 0;
     }
-    SetCourseParams_bss_805AC600[i].kartVariant = v;
+    g_raceKartSlots[i].kartVariant = v;
     return 1;
 }
 
@@ -5609,7 +5609,7 @@ int GetKartSlotKartVariant(int i)
     if (i < 0 || i >= 8) {
         return 0;
     }
-    return SetCourseParams_bss_805AC600[i].kartVariant;
+    return g_raceKartSlots[i].kartVariant;
 }
 
 int RaceSlot_GetDriverId(int i)
@@ -5617,7 +5617,7 @@ int RaceSlot_GetDriverId(int i)
     if (i < 0 || i >= 8) {
         return -1;
     }
-    return SetCourseParams_bss_805AC600[i].driverId;
+    return g_raceKartSlots[i].driverId;
 }
 
 int GetKartSlotCharId(int i)
@@ -5625,7 +5625,7 @@ int GetKartSlotCharId(int i)
     if (i < 0 || i >= 8) {
         return -1;
     }
-    return SetCourseParams_bss_805AC600[i].charId;
+    return g_raceKartSlots[i].charId;
 }
 
 CharacterData *GetCharacterDataEntry(int i)
@@ -5669,7 +5669,7 @@ int GetKartStartSlot(int driver)
         return -1;
     }
     for (i = 0; i < 8; i++) {
-        if (driver == SetCourseParams_bss_805AC600[i].driverId) {
+        if (driver == g_raceKartSlots[i].driverId) {
             return i;
         }
     }
@@ -5981,11 +5981,11 @@ static inline void KartSlot_Set(int i, int driver, int chr)
     if (i < 0 || i >= 8 || chr < 0 || chr >= 15) {
         return;
     }
-    SetCourseParams_bss_805AC600[i].driverId = driver;
-    SetCourseParams_bss_805AC600[i].charId = chr;
-    SetCourseParams_bss_805AC600[i].field8 = 1;
-    SetCourseParams_bss_805AC600[i].fieldC = 0;
-    SetCourseParams_bss_805AC600[i].kartVariant = 0;
+    g_raceKartSlots[i].driverId = driver;
+    g_raceKartSlots[i].charId = chr;
+    g_raceKartSlots[i].field8 = 1;
+    g_raceKartSlots[i].fieldC = 0;
+    g_raceKartSlots[i].kartVariant = 0;
 }
 
 #pragma use_lmw_stmw on

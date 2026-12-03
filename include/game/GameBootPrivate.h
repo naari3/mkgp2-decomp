@@ -33,7 +33,7 @@ struct BootClock { char bytes[16]; };
 extern "C" {
 extern BootBackup g_backupData, g_backupShadowCopy;
 extern BootClock g_operationClock;
-extern BootDescriptor GameBoot_Init_bss_805A5EB0;
+extern BootDescriptor g_backupReadDesc;
 extern unsigned char g_scheduleGateReload, g_scheduleGateValue, g_backupAvailable;
 extern int g_backupWriteDelay, lbl_806D1114, g_frameCounter, g_backupBusy;
 extern const char lbl_80310DE0[];

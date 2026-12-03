@@ -45,9 +45,9 @@ extern "C" void GameBoot_Init() {
     Backup_LoadFromMemoryOrInit();
     if (g_backupAvailable && g_backupBusy == 0) ClearBootStats();
     SnapshotBootBackup();
-    memcpy(&GameBoot_Init_bss_805A5EB0, messages + 0x6bc, 8);
-    GameBoot_Init_bss_805A5EB0.size = 0x6a20; GameBoot_Init_bss_805A5EB0.type = 0x11;
-    if (BackupReadConfigured(0, &g_backupData, &GameBoot_Init_bss_805A5EB0) != 0 || g_backupData.head.tag != 15 || g_backupData.head.a08 != 0) {
+    memcpy(&g_backupReadDesc, messages + 0x6bc, 8);
+    g_backupReadDesc.size = 0x6a20; g_backupReadDesc.type = 0x11;
+    if (BackupReadConfigured(0, &g_backupData, &g_backupReadDesc) != 0 || g_backupData.head.tag != 15 || g_backupData.head.a08 != 0) {
         Backup_LoadFromMemoryOrInit();
         Backup_ClearHiScores();
         if (g_backupAvailable && g_backupBusy == 0) ClearBootStats();
