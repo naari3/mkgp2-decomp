@@ -175,9 +175,7 @@ extern "C" int WarpZone_FindContainingOBB(WarpDashMgr *mgr, float x, float y, fl
     return -1;
 }
 
-#pragma cplusplus off
 
-#pragma cplusplus on
 extern "C" void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float *ox, float *oy, float *oz, float *speed, float x, float y, float z) {
     if (mgr->enabled) {
         if (zone == -1) {
@@ -196,9 +194,7 @@ extern "C" void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float *ox,
         }
     }
 }
-#pragma cplusplus off
 
-#pragma cplusplus on
 extern "C" int WarpZone_FindContaining(WarpDashMgr *mgr, float x, float y, float z) {
     if (!mgr->enabled) {
         return -1;
@@ -214,9 +210,7 @@ extern "C" int WarpZone_FindContaining(WarpDashMgr *mgr, float x, float y, float
     }
     return -1;
 }
-#pragma cplusplus off
 
-#pragma cplusplus on
 inline WarpDashMgr::~WarpDashMgr() {}
 
 extern "C" void WarpDashMgr_Cleanup(void) {
@@ -225,7 +219,6 @@ extern "C" void WarpDashMgr_Cleanup(void) {
         g_warpDashMgrs[i] = 0;
     }
 }
-#pragma cplusplus off
 C_REGION_BEGIN
 
 WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id) {
@@ -233,7 +226,6 @@ WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id) {
 }
 
 C_REGION_END
-#pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, unsigned char reverse, unsigned char id) {
     if (g_warpDashMgrs[id != 0] == 0) {
@@ -242,7 +234,6 @@ extern "C" WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, u
     return g_warpDashMgrs[id != 0];
 }
 #pragma use_lmw_stmw reset
-#pragma cplusplus off
 C_REGION_BEGIN
 
 void *Free_IfOwnedShort(void *p, short flag) {
@@ -364,7 +355,6 @@ void WarpAutoRun_OnEnter(WarpAutoRun *self, float f1, float f2, float f3, float 
 }
 
 C_REGION_END
-#pragma cplusplus on
 /* The manager must be a local of an inline function that is loaded straight
  * from the table (not through WarpDashMgr_GetInstance or an inline parameter)
  * and declared before `i`: that numbers it between the loop counter and the
@@ -400,7 +390,6 @@ done:
 extern "C" unsigned char WarpZone_CheckEntry(WarpAutoRun *self, float x, float y, float z) {
     return WarpAutoRun_FindZone(self, x, y, z);
 }
-#pragma cplusplus off
 C_REGION_BEGIN
 
 int Field4NotMinusOne(WarpAutoRun *self) {
@@ -408,7 +397,6 @@ int Field4NotMinusOne(WarpAutoRun *self) {
 }
 
 C_REGION_END
-#pragma cplusplus on
 static inline void WarpZone_SetVec(Vec3f *v, float x, float y, float z) {
     v->x = x;
     v->y = y;
