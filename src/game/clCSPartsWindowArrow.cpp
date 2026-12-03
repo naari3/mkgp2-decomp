@@ -5,8 +5,6 @@
 
 #include "game/types/InputPlayer.h"
 #include "game/types/CSAnimKey.h"
-#include "game/types/VObjC.h"
-#include "game/types/Countdown.h"
 #include "game/types/SelSlot.h"
 
 /* TOP-END */

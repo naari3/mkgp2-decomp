@@ -1,9 +1,11 @@
 #ifndef GAME_TYPES_STEPHOLDER_H
 #define GAME_TYPES_STEPHOLDER_H
 
+#include "game/types/VObjC.h"
+
 #include "game/types/Spark.h"
 
-/* Include before this header (each user already does): "game/types/HudResSet.h", "game/types/clYTaskInterface.h", "game/types/VObjC.h" */
+/* Include before this header (each user already does): "game/types/HudResSet.h", "game/types/clYTaskInterface.h" */
 
 typedef struct StepHolder {
     char pad0[0xC];

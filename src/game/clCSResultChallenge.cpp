@@ -15,7 +15,6 @@ extern unsigned char lbl_806D7CC0[4];
 
 #include "game/types/VObj14.h"
 
-#include "game/types/Countdown.h"
 
 #include "game/types/LapSlot.h"
 
@@ -32,19 +31,8 @@ extern unsigned char lbl_806D7CC0[4];
 
 
 
-#include "game/types/CdHolder.h"
 
 
-inline bool Countdown_Tick(Countdown *c) {
-    if (c->delay > 0) {
-        c->delay--;
-        return 0;
-    }
-    if (c->state == 1) {
-        c->state = 2;
-    }
-    return c->state <= 0;
-}
 
 /* TOP-END */
 
