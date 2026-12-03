@@ -819,7 +819,6 @@
   },
   "src/game/mapeffect/mapeffect.cpp": {
     "mapeffect_rodata_80371A34$localstatic3$NewKPZone__Fv": "mapeffect_rodata_80371A34",
-    "__ct__21P_MapWaterEffect_InitFv": "MapWaterEffect_Init",
     "__ct__10ZoneVolumeFPC8ZoneDesci": "ZoneList_ctor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -4771,7 +4770,6 @@
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
     "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__19ChallengeGoalCameraFv": "ChallengeGoalCamera_Init",
-    "__ct__14MapWaterEffectFv": "MapWaterEffect_Init",
     "__ct__3HUDFi": "HUD_Init",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
@@ -7861,7 +7859,6 @@
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
-    "__ct__7clWaterFv": "MapWaterEffect_Init",
     "__RTTI__16clMapEffectParts": "lbl_806CFCB0",
     "sKartTable": "MapWaterEffect_Init_rodata_8037D220",
     "sPuddleJoints": "lbl_8037D61C",
