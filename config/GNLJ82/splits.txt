@@ -1025,39 +1025,9 @@ game/AudioChannel_DtorWithSeStop.c:
 	.text       start:0x80058DE8 end:0x80058EA4
 
 game/KartAudioChannel.c:
-	extab       start:0x800076B8 end:0x800076C0
-	extabindex  start:0x800208AC end:0x800208B8
-	.text       start:0x80058EA4 end:0x80058F5C
-
-game/SoundVolumePan_Update.c:
-	extab       start:0x800076C0 end:0x800076C8
-	extabindex  start:0x800208B8 end:0x800208C4
-	.text       start:0x80058F5C end:0x800594D4
-
-sound/SoundObj_PlaySE_Direct.c:
-	extab       start:0x800076C8 end:0x800076D0
-	extabindex  start:0x800208C4 end:0x800208D0
-	.text       start:0x800594D4 end:0x8005957C
-
-sound/SoundCtrl_SetVolume.c:
-	extab       start:0x800076D0 end:0x800076D8
-	extabindex  start:0x800208D0 end:0x800208DC
-	.text       start:0x8005957C end:0x800595B4
-
-game/KartAudioChannel_Set24WithSeStop.c:
-	extab       start:0x800076D8 end:0x800076E0
-	extabindex  start:0x800208DC end:0x800208E8
-	.text       start:0x800595B4 end:0x80059644
-
-sound/MediaBoard_PollCompletion.c:
-	extab       start:0x800076E0 end:0x800076E8
-	extabindex  start:0x800208E8 end:0x800208F4
-	.text       start:0x80059644 end:0x8005967C
-
-game/KartAudioChannel_PlayColorMatchSE.c:
-	extab       start:0x800076E8 end:0x800076F0
-	extabindex  start:0x800208F4 end:0x80020900
-	.text       start:0x8005967C end:0x8005982C
+	extab       start:0x800076B8 end:0x800076F0
+	extabindex  start:0x800208AC end:0x80020900
+	.text       start:0x80058EA4 end:0x8005982C
 
 game/KartItemAudio_PlaySEByItemId.c:
 	extab       start:0x800076F0 end:0x800076F8
@@ -1544,31 +1514,15 @@ game/autodata/sdata2_806D2F40.c:
 game/autodata/data_803FE078.c:
 	.data       start:0x803FE078 end:0x803FE0A0
 
-game/KartItem_FindRearTarget_v1.cpp:
-	extab       start:0x80008620 end:0x80008628
-	extabindex  start:0x80021494 end:0x800214A0
-	.text       start:0x8007ADC0 end:0x8007AFC4
+game/KartItem_FindRearTarget.cpp:
+	extab       start:0x80008620 end:0x80008638
+	extabindex  start:0x80021494 end:0x800214B8
+	.text       start:0x8007ADC0 end:0x8007B44C
 
-game/KartItem_FindRearTarget_v2.cpp:
-	extab       start:0x80008628 end:0x80008630
-	extabindex  start:0x800214A0 end:0x800214AC
-	.text       start:0x8007AFC4 end:0x8007B208
-
-game/KartItem_FindRearTarget_v3.cpp:
-	extab       start:0x80008630 end:0x80008638
-	extabindex  start:0x800214AC end:0x800214B8
-	.text       start:0x8007B208 end:0x8007B44C
-
-game/ItemEffectState_Init.c:
-	.text       start:0x8007B44C end:0x8007B534
-
-game/ItemEffectMgr_TickPickLowestTimer.cpp:
+game/ItemEffectState.c:
 	extab       start:0x80008638 end:0x80008640
 	extabindex  start:0x800214B8 end:0x800214C4
-	.text       start:0x8007B534 end:0x8007B74C
-
-game/ItemEffectState_DefaultInit.c:
-	.text       start:0x8007B74C end:0x8007B798
+	.text       start:0x8007B44C end:0x8007B798
 
 game/clPlaneHitManager.cpp:
 	extab       start:0x80008640 end:0x80008798

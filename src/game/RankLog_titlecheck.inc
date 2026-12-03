@@ -266,7 +266,7 @@ unsigned char TitleCheck_UndefeatedStreak15(void)
     return 0;
 }
 
-unsigned char fn_800A8438(void)
+unsigned char TitleCheck_ResultRightAfterJump(void)
 {
     if (g_airStateFrames >= 0 && g_airStateFrames < 60) {
         if (g_raceResult > 0) {

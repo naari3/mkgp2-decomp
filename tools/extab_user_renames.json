@@ -1654,14 +1654,6 @@
     "__dt__11BoxParticleFv": "clItemBoxResponder_DebrisParticle_Dtor",
     "__dt__8SpawnVecFv": "dtor_80036E40"
   },
-  "src/game/KartAudioChannel.c": {
-    "@9": "@etb_800076B8",
-    "@10": "@eti_800208AC"
-  },
-  "src/game/KartAudioChannel_Set24WithSeStop.c": {
-    "@12": "@etb_800076D8",
-    "@13": "@eti_800208DC"
-  },
   "src/game/KartAudioChannel_StopSE8a.c": {
     "@9": "@etb_80007700",
     "@10": "@eti_80020918"
@@ -11109,5 +11101,33 @@
     "@188": "@eti_8002018C",
     "@202": "@etb_800068C8",
     "@203": "@eti_80020198"
+  },
+  "src/game/KartAudioChannel.c": {
+    "@9": "@etb_800076B8",
+    "@10": "@eti_800208AC",
+    "@116": "@etb_800076C0",
+    "@117": "@eti_800208B8",
+    "@126": "@etb_800076C8",
+    "@127": "@eti_800208C4",
+    "@132": "@etb_800076D0",
+    "@133": "@eti_800208D0",
+    "@145": "@etb_800076D8",
+    "@146": "@eti_800208DC",
+    "@151": "@etb_800076E0",
+    "@152": "@eti_800208E8",
+    "@194": "@etb_800076E8",
+    "@195": "@eti_800208F4"
+  },
+  "src/game/KartItem_FindRearTarget.cpp": {
+    "@34": "@etb_80008620",
+    "@35": "@eti_80021494",
+    "@68": "@etb_80008628",
+    "@69": "@eti_800214A0",
+    "@102": "@etb_80008630",
+    "@103": "@eti_800214AC"
+  },
+  "src/game/ItemEffectState.c": {
+    "@63": "@etb_80008638",
+    "@64": "@eti_800214B8"
   }
 }
