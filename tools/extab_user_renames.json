@@ -2755,7 +2755,7 @@
     "@246": "@etb_80019324",
     "@247": "@eti_80029A08"
   },
-  "src/game/CollisionMgr.cpp": {
+  "src/game/clObjCollChecker.cpp": {
     "Add__16clObjCollCheckerFP15CollisionObjecti": "CollisionMgr_Add",
     "__dt__16clObjCollCheckerFv": "CollisionMgr_dtor",
     "__dt__6PtrVecFv": "PtrVec_dtor",
@@ -2764,16 +2764,7 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "erase__6PtrVecFPP15CollisionObject": "PtrVec_erase",
     "Update__16clObjCollCheckerFv": "CollisionMgr_Update",
-    "@106": "@etb_80019354",
-    "@107": "@eti_80029A38",
-    "@113": "@etb_8001935C",
-    "@114": "@eti_80029A44",
-    "@121": "@etb_80019364",
-    "@122": "@eti_80029A50",
-    "@131": "@etb_8001936C",
-    "@132": "@eti_80029A5C",
-    "@137": "@etb_80019374",
-    "@138": "@eti_80029A68"
+    "__dt__15CollisionObjectFv": "dtor_80209180"
   },
   "src/game/ItemShowcase.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -5566,16 +5557,6 @@
     "__RTTI__17clMnTaskInterface": "data_804EC3E0_data_806D0290",
     "__RTTI__16clYTaskInterface": "data_804EC3E0_data_806D0288",
     "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/CollisionObject_SetBox.cpp": {
-  },
-  "src/game/CollisionObject.cpp": {
-    "__ct__6PtrVecFv": "PtrVec_ctor",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__15CollisionObjectFv": "dtor_80209180",
-    "erase__6PtrVecFPP15CollisionObject": "PtrVec_erase",
-    "@15": "@etb_8001937C",
-    "@16": "@eti_80029A74"
   },
   "src/game/EnemyFace_exact1.cpp": {
     "TireSprite_Draw__FP10TireSprite": "TireSprite_Draw",

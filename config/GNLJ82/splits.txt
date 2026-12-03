@@ -5310,7 +5310,7 @@ game/clMnPopup.cpp:
 	.sdata2     start:0x806DAAC8 end:0x806DAAD8
 
 game/autodata/sdata2_806DAAD8.c:
-	.sdata2     start:0x806DAAD8 end:0x806DAD68
+	.sdata2     start:0x806DAAD8 end:0x806DABA8
 
 game/clMnTaskInterface.cpp:
 	extab       start:0x80018C04 end:0x80018C0C
@@ -5339,31 +5339,14 @@ game/clMnYesNoManager.cpp:
 	extabindex  start:0x80029984 end:0x80029A14
 	.text       start:0x80207760 end:0x80207E3C
 
-game/CollisionTest.cpp:
-	extab       start:0x8001933C end:0x8001934C
-	extabindex  start:0x80029A14 end:0x80029A2C
-	.text       start:0x80207E3C end:0x802086AC
+game/clObjCollChecker.cpp:
+	extab       start:0x8001933C end:0x8001938C
+	extabindex  start:0x80029A14 end:0x80029A8C
+	.text       start:0x80207E3C end:0x80209330
+	.sdata2     start:0x806DABA8 end:0x806DABC8
 
-game/CollisionTest_TestPair.cpp:
-	extab       start:0x8001934C end:0x80019354
-	extabindex  start:0x80029A2C end:0x80029A38
-	.text       start:0x802086AC end:0x80208E2C
-
-game/CollisionTest_tail.cpp:
-	.text       start:0x80208E2C end:0x80208E30
-
-game/CollisionMgr.cpp:
-	extab       start:0x80019354 end:0x8001937C
-	extabindex  start:0x80029A38 end:0x80029A74
-	.text       start:0x80208E30 end:0x802090F0
-
-game/CollisionObject_SetBox.cpp:
-	.text       start:0x802090F0 end:0x80209180
-
-game/CollisionObject.cpp:
-	extab       start:0x8001937C end:0x8001938C
-	extabindex  start:0x80029A74 end:0x80029A8C
-	.text       start:0x80209180 end:0x80209330
+game/autodata/sdata2_806DABC8.c:
+	.sdata2     start:0x806DABC8 end:0x806DAD68
 
 game/CardReward.cpp:
 	.text       start:0x80209330 end:0x80209338

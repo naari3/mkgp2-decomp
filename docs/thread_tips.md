@@ -1013,3 +1013,7 @@ trees take about 10 GB with `--keep`.
 - Reversing a merged file whose pieces were already deferred: those pieces are written last function first already, so reversing the whole file flips them the wrong way. The function-by-function comparison pairs by name and does not notice; compare the symbol order of the built object with the target's.
 - Type views unified on the way: DListVec is Vec3, BoundsVec is DListVec, DListPObj is HSD_PObj, DListVtxEntry and DListAttrEntry are VtxAttrEntry. The three private dlist headers still carry three copies of the same inline helpers (CmdSize, ReadPosition, MatrixDirty, SetupMatrix) under different names: a later clean-up.
 - DObjGetNext/DObjGetMObj are non-static inline functions whose out-of-line copies these units emit weak; the linker keeps the copies at 0x801869C8.
+
+## Object collision TU: game/clObjCollChecker.cpp, 0x80207E3C..0x80209330 (2026-12-04)
+- 6 units (CollisionTest .. CollisionObject), all GC/2.6 with `-use_lmw_stmw on`, are one file that owns .sdata2 0x806DABA8..0x806DABC8 from plain literals (0.0f, the 0.5 and 3.0 of the inlined sqrt, 1.0f, -1.0f).
+- Two pieces had their own Col_Support; the one that reads the type through the `Col_GetType` accessor fits every caller.
