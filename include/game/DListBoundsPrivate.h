@@ -4,12 +4,7 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"
 typedef struct BoundsVec { float x, y, z; } BoundsVec;
-typedef struct VtxDesc {
-    int attr, type, count, format;
-    unsigned char frac, pad;
-    unsigned short stride;
-    float *array;
-} VtxDesc;
+#include "game/types/VtxDesc.h"
 typedef struct VtxAttrEntry { VtxDesc *desc; unsigned int offset; } VtxAttrEntry;
 struct HSD_PObj {
     void *info;

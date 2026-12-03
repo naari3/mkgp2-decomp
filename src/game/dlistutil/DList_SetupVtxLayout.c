@@ -1,13 +1,6 @@
 #pragma push
 #pragma use_lmw_stmw on
-typedef struct VtxDesc {
-    int attr;
-    int type;
-    int count;
-    int format;
-    int frac;
-    void *array;
-} VtxDesc;
+#include "game/types/VtxDesc.h"
 
 #include "game/types/VtxAttrEntry.h"
 

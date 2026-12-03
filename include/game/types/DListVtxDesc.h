@@ -1,17 +1,9 @@
 #ifndef GAME_TYPES_DLISTVTXDESC_H
 #define GAME_TYPES_DLISTVTXDESC_H
 
-/* One vertex attribute descriptor (HSD_VtxDescList layout) as the
- * display-list extractors read it. */
-typedef struct DListVtxDesc {
-    int attr;
-    int type;
-    int count;
-    int format;
-    unsigned char frac;
-    unsigned char pad11;
-    unsigned short stride;
-    float *array;
-} DListVtxDesc;
+#include "game/types/VtxDesc.h"
+
+/* The display-list extractors' name for the vertex attribute descriptor. */
+typedef VtxDesc DListVtxDesc;
 
 #endif /* GAME_TYPES_DLISTVTXDESC_H */
