@@ -18,19 +18,17 @@ void DebugPrintf(const char *fmt, ...);
 extern char lbl_803BD0D8[];
 }
 
-class clEnemyParam {
-public:
-    clEnemyParam() {
-        DebugPrintf(lbl_803BD0D8);
-        items[0] = -1;
-        items[1] = -1;
-        items[2] = -1;
-        items[3] = -1;
-        items[4] = -1;
-        items[5] = -1;
-    }
-    int items[6];
-};
+#include "game/types/clEnemyParam.h"
+
+inline clEnemyParam::clEnemyParam() {
+    DebugPrintf(lbl_803BD0D8);
+    itemListIds[0] = -1;
+    itemListIds[1] = -1;
+    itemListIds[2] = -1;
+    itemListIds[3] = -1;
+    itemListIds[4] = -1;
+    itemListIds[5] = -1;
+}
 
 extern "C" clEnemyParam *g_clEnemyParam;
 
@@ -38,5 +36,5 @@ extern "C" int *GetEnemyParam(void) {
     if (g_clEnemyParam == 0) {
         g_clEnemyParam = new clEnemyParam;
     }
-    return g_clEnemyParam->items;
+    return g_clEnemyParam->itemListIds;
 }
