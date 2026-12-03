@@ -905,8 +905,6 @@ config.libs = [
             Object(Matching, "game/LapBanner.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/SeqMenuScene.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-lang=c++", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/FinalLapCoinJump_SetEnable.c"),
-            Object(Matching, "game/ShadowBillboard_Lerp.c", mw_version="GC/2.6"),
-            Object(Matching, "game/ShadowBillboard_Setters.c", mw_version="GC/2.6"),
             Object(Matching, "game/ShadowBillboard.c", mw_version="GC/2.6", extab_padding=b"", extra_cflags=["-sym on"]),
             Object(Matching, "game/JyugemuFlag.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
             Object(Matching, "game/JyugemuReverseFlag.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
