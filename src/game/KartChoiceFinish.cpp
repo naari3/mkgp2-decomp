@@ -2,17 +2,7 @@
 #include "game/types/clButtonLamp.h"
 #include "game/SpritePairOwner.h"
 #include "game/types/clGameOver.h"
-struct FinishInput {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual float Axis();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual unsigned int Pressed(int);
-};
+#include "game/types/clInputInterface.h"
 extern "C" {
 extern const float lbl_806DB9A8, lbl_806DB9AC, lbl_806DB9B0, lbl_806DB9B4;
 extern const float lbl_806DB9C0, lbl_806DB9C4, lbl_806DB9C8, lbl_806DB9CC, lbl_806DB9D0, lbl_806DB9D4;
@@ -20,7 +10,7 @@ extern int g_gameMode, lbl_806D09C8, lbl_806D1ACC;
 extern unsigned char lbl_806D12E2;
 extern void *g_rankLog;
 void *GetInputManager();
-FinishInput *InputMgr_GetPlayer(void *, int);
+clInputInterface *InputMgr_GetPlayer(void *, int);
 void SpriteHandle_DrawAllLayersThunk2();
 unsigned char SpriteAnim_IsPlaying(Sprite *);
 void SetKartVariant(int);
@@ -103,9 +93,9 @@ clGameOver::~clGameOver() {
 void clGameOver::Update() {
     if (done == 1) return;
     unsigned char pressed;
-    FinishInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
     pressed = 1;
-    if (!input->Pressed(0x2000) && !(input->Axis() >= lbl_806DB9A8)) pressed = 0;
+    if (!input->GetPressed(0x2000) && !(input->GetAccelerator() >= lbl_806DB9A8)) pressed = 0;
     switch (state) {
     case 0:
         if (!SpriteAnim_IsPlaying(sprite)) { state = 1; timer = 0; }

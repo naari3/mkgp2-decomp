@@ -129,7 +129,7 @@ extern "C++" {
 void DbgConsole_Clear();
 void CGameCoin_ProcessInput(InputState *);
 void *GetInputManager();
-ConsoleInput *InputMgr_GetPlayer(void *, int);
+clInputInterface *InputMgr_GetPlayer(void *, int);
 extern int lbl_806D1600;
 extern int lbl_806D15F8;
 extern unsigned char lbl_806CFBA1;
