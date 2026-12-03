@@ -1,17 +1,9 @@
-typedef unsigned int u32;
 
-typedef struct JObj JObj;
-struct JObj {
-    char pad0[8];
-    JObj *next;
-    char padC[4];
-    JObj *child;
-    u32 flags;
-};
+#include "game/types/HSD_JObj.h"
 
-int clNormal3D_CountJObjs(void *self, JObj *jobj, int count)
+int clNormal3D_CountJObjs(void *self, HSD_JObj *jobj, int count)
 {
-    JObj *child;
+    HSD_JObj *child;
 
     if (jobj != 0) {
         count++;

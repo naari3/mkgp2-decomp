@@ -1,17 +1,9 @@
-/* Observed JObj links; no complete SDK layout is implied. */
-typedef unsigned int u32;
-typedef struct JObj JObj;
-struct JObj {
-    char pad0[8];
-    JObj* next;
-    char padC[4];
-    JObj* child;
-    u32 flags;
-};
+/* Observed HSD_JObj links; no complete SDK layout is implied. */
+#include "game/types/HSD_JObj.h"
 
-int clNormal3D_FlattenJObjTree(JObj* jobj, JObj** table, int index)
+int clNormal3D_FlattenJObjTree(HSD_JObj* jobj, HSD_JObj** table, int index)
 {
-    JObj* child;
+    HSD_JObj* child;
     if (jobj != 0) {
         table[index++] = jobj;
         if (!(jobj->flags & 0x1000)) {
