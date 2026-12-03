@@ -503,16 +503,7 @@ struct ObjListSet {
     }
 };
 
-struct HsdClassInfo {
-    char pad[0x30];
-    void (*release)(struct HsdObj *o);
-    void (*destroy)(struct HsdObj *o);
-};
-
-struct HsdObj {
-    HsdClassInfo *info;
-    unsigned short ref;
-};
+#include "game/types/HsdObj.h"
 
 /* clCSPartsSales2's camera reels are clACamera (Begin/End are Ready/Render).
  * Typed as clACamera, the unit emits clACamera's inline destructor ahead of
@@ -1414,25 +1405,6 @@ static inline void RaceObjUnref(HsdObj *o) {
     }
 }
 
-static inline int RefDec(HsdObj *o) {
-    int ret = o->ref == (unsigned short)-1;
-    if (ret) {
-        return ret;
-    }
-    return o->ref-- == 0;
-}
-
-static inline void ObjUnref(HsdObj *o) {
-    if (o == 0) {
-        return;
-    }
-    if (RefDec(o)) {
-        if (o != 0) {
-            o->info->release(o);
-            o->info->destroy(o);
-        }
-    }
-}
 
 static inline void RaceDrawLogo(float alpha) {
     if (alpha <= 0.0f) {
