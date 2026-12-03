@@ -183,7 +183,6 @@ struct ObjPair {
     }
 };
 
-#include "game/types/ResultFader.h"
 
 
 

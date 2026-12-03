@@ -422,7 +422,7 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     ProcessSystemTick(0);
     CourseObjectManager_Init();
     ProcessSystemTick(0);
-    s->environment = new Env163;
+    s->environment = new InputManager;
     ProcessSystemTick(0);
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     s->lights = HSD_LObjLoadDesc(GetCourseDataPtr());
@@ -464,10 +464,10 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     LakituStart_SetCountdownHoldFrames(s->lakitu, 320);
     s->flag = new Flag163(s->scene);
     s->reverseFlag = new Reverse163(CarObject_GetRenderObj(g_carObjects[0]));
-    s->banner = new Banner163(CarObject_GetRenderObj(g_carObjects[0]));
+    s->banner = new FinalLapBanner(CarObject_GetRenderObj(g_carObjects[0]));
     ProcessSystemTick(0);
     g_lakituStartAnimDone = 0;
-    s->collision = new Collision163;
+    s->collision = new ObjCollChecker;
     g_objCollChecker = s->collision;
     ProcessSystemTick(0);
     s->ai = new AI163(s->paths, s->collision, 0);
@@ -479,7 +479,7 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     g_itemSelects[3] = 0;
     char *variant = (char *)GetKartSlotKartVariant(s->slot);
     variant[0x2d0] = 1;
-    void *select = new Select163(s->slot, 0);
+    void *select = new ItemSelect(s->slot, 0);
     g_itemSelects[0] = select;
     ((CarObjectView *)g_carObjects[0])->itemSelect = select;
     ((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->itemSelect = g_itemSelects[0];

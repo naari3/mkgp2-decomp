@@ -108,7 +108,6 @@ void clCSResultGP_Load(void);
 
 }
 
-#include "game/types/ResultFader.h"
 
 
 

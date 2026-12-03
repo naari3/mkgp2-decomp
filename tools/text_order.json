@@ -1,7 +1,7 @@
 {
   "src/game/STLContainer.cpp": [
     "ClStrPcb_Dtor",
-    "ClStrPcb_Mid_Dtor",
+    "__dt__Q23std11logic_errorFv",
     "STLContainer_GlobalInit_854",
     "STLContainer_HeaderInit",
     "STLContainer_Dtor",
