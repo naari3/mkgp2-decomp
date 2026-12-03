@@ -162,6 +162,12 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
   local (assigned in the declaration or after) are 66 lines off; a
   `clCSModel **p = h->parts` cursor is closest (32 lines: it starts at
   h+4 and uses offset 0, the target keeps `h` and offset 4).
+- clEzNamCam2 ctor label position: copying the two table floats as a
+  `{x, y}` struct before the call is 172 lines off.
+- DList_GetPObjWorldQuads ShiftWindow: plain `head[1].x` is 1 line off (the
+  load CSEs into `0(older)` where the target reads `20(r1)`); `older->x`,
+  struct copies, and dropping older/newer for direct `pos[0] = pos[1]`
+  field or struct copies are far off (they renumber every register).
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
