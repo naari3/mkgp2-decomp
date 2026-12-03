@@ -905,3 +905,27 @@ trees take about 10 GB with `--keep`.
   0x800C64A8..0x800C9BE8 is one TU across 0x800C80C0, where the two files
   DrawEffectKartFx.c and DrawEffectCallbacks.c meet today.
   Both files are being cut again at the real boundaries.
+
+### Effect region cut at its seven TUs (12-03)
+
+- Files (address order): DrawEffectKartFx.c 0x800B53BC, DrawEffectSmokeFx.c
+  0x800C27D4, DrawEffectHitFx.c 0x800C4C30, DrawEffectItemFx.c 0x800C64A8,
+  DrawEffectBurstFx.c 0x800C9BE8, DrawEffectCallbacks.c 0x800CABEC,
+  DrawEffectCoinFx.c 0x800CC1DC (ends 0x800CE4C4).
+- These TUs were compiled with `-inline deferred`: their .rodata runs
+  AGAINST the function order (see the deferred tip above). That was the
+  "table order" that blocked the join at 0x800C80C0: with the functions
+  last-first and the flag, the 4Phase period table is a plain local
+  initialiser and comes out in front of RalySmokeVariant's tables.
+  HitFx and ItemFx are written that way now; the other five still have
+  their tables as file-level `const` objects and want the same treatment.
+- `tools/split_unit.py UNIT... --at ADDR=NEW.c` cuts units at function
+  addresses (shared declarations copied and pruned, splits.txt and
+  configure.py updated). Check afterwards: small data that a part owns out
+  of line (.sdata2 local initialisers) gets the whole span and must be
+  set by hand; a part made from two files can have clashing prototypes.
+- `tools/reverse_fns.py FILE` rewrites a unit last function first with
+  prototypes in front; add "-inline deferred" to its Object line.
+- Some local initialisers (the one in KartTwoPlaneRing_Tick at 0x806D5640,
+  `joints` at 0x806D51B4) land in .sdata2 in front of the TU's
+  literal pool, not in .rodata.

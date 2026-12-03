@@ -219,6 +219,9 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
   CardCreate_Page, PCBCheckProcess, Sprite, clFlowRound, WarpZone,
   VolumeCalibration, CardSaveData_Parser, clGame, carobject, ApplyYaw,
   clFlowCourse, PlayerData_ReadCardVersion, clFlowCard, amsrv, acsocket).
+- Card_VerifyChecksum: the natural single loop without the unroll pragmas
+  under GC/1.3.2, 2.0, 2.5, 2.6, 2.7 (105 lines off), 1.3.2r and 3.0a3 (worse);
+  not a compiler-version effect.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,

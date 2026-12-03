@@ -27,7 +27,7 @@ extern "C" {
 
 
 extern unsigned int RenderTargetSingleton_bss_806D1558;
-extern RenderTargetHolder *RenderTargetSingleton_bss_806D155C;
+extern RenderTargetHolder *g_previewLight;
 extern char RenderTargetSingleton_data_8048EA78[];
 extern char lbl_806D76D0[7];
 extern char lbl_806D76D8[5];

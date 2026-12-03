@@ -22,7 +22,7 @@ struct ServiceVI { unsigned char pad[0x48]; unsigned char r,g,b,a; };
 struct ServiceColor { unsigned char r,g,b,a; };
 extern "C" {
 extern int g_currentSceneState;
-extern unsigned char ServiceButton_bss_806D0F8D,g_bootStatsOverlay,g_serviceEnable,g_serviceValue;
+extern unsigned char g_serviceButtonExtra,g_bootStatsOverlay,g_serviceEnable,g_serviceValue;
 extern void *g_cardTaskManager,*lbl_806D0FD8,*lbl_806D0FC8;
 extern ServiceOwned *lbl_806D12DC;
 extern unsigned int *g_bootTimer;

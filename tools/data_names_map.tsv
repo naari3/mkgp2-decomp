@@ -6039,7 +6039,7 @@ lbl_806D0F78	inflateInit2__data_806D0F78
 lbl_806D0F80	FlowDispatcher_Create_bss_806D0F80
 lbl_806D0F88	FlashFadeOverlay_Draw_bss_806D0F88
 lbl_806D0F8C	FlashFadeOverlay_Draw_bss_806D0F8C
-lbl_806D0F8D	ServiceButton_bss_806D0F8D
+lbl_806D0F8D	g_serviceButtonExtra
 lbl_806D0F90	g_cardTaskManager
 lbl_806D0F94	g_serviceEnable
 lbl_806D0F98	g_serviceValue
@@ -6064,7 +6064,7 @@ lbl_806D1000	StrPcb_bss_806D1000
 lbl_806D1004	StrPcb_bss_806D1004
 lbl_806D1008	StrPcb_bss_806D1008
 lbl_806D100C	StrPcb_bss_806D100C
-lbl_806D1010	StrPcb_bss_806D1010
+lbl_806D1010	g_strPcbInstance
 lbl_806D1040	SceneFlow_SetCleanupTag_bss_806D1040
 lbl_806D1060	g_shadowAreaMgr
 lbl_806D1070	g_namCam
@@ -6229,9 +6229,9 @@ lbl_806D153C	CoinSystem_bss_806D153C
 lbl_806D1540	CoinSystem_bss_806D1540
 lbl_806D1544	CoinSystem_bss_806D1544
 lbl_806D1550	OrthoCam_bss_806D1550
-lbl_806D1554	OrthoCam_bss_806D1554
+lbl_806D1554	g_orthoCamView
 lbl_806D1558	RenderTargetSingleton_bss_806D1558
-lbl_806D155C	RenderTargetSingleton_bss_806D155C
+lbl_806D155C	g_previewLight
 lbl_806D1560	PreviewModel_bss_806D1560
 lbl_806D1568	PodiumPose_bss_806D1568
 lbl_806D156C	PodiumPose_bss_806D156C
