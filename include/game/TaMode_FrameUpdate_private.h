@@ -193,7 +193,7 @@ static unsigned int &TaMode_FrameUpdate_bss_806D13C4 = *(unsigned int *)&::TaMod
 extern int g_longRoundFlag, g_reverseRoundFlag;
 extern float TaMode_FrameUpdate_data_806CF19C;
 int __ptmf_test(const void *);
-void fn_8023E324(void *, int);
+void ItemSelectChildSprite_Update(void *, int);
 int KartMovement_GetCurrentItemId(TaRender *);
 unsigned char KartItem_GetByte_f4(void *);
 unsigned char Input_IsItemButtonPressed(int buttons);
@@ -201,9 +201,9 @@ unsigned char RenderObj_UseItem(TaRender *, int, int);
 void RankLog_OnPlayerVictory(void *, int, int);
 void CarObject_ApplyDriftBoost(void *, int, float);
 #ifdef __MWERKS__
-void fn_8023E1E4(void *, int, int);
-#else /* this namespace declares fn_8023E1E4 with other types: a view of the same object */
-static inline void fn_8023E1E4(void * a0, int a1, int a2) { ((void (*)(void *, int, int))&::fn_8023E1E4)(a0, a1, a2); }
+void ItemSelectChildSprite_SetItem(void *, int, int);
+#else /* this namespace declares ItemSelectChildSprite_SetItem with other types: a view of the same object */
+static inline void ItemSelectChildSprite_SetItem(void * a0, int a1, int a2) { ((void (*)(void *, int, int))&::ItemSelectChildSprite_SetItem)(a0, a1, a2); }
 #endif
 #ifdef __MWERKS__
 void KartMovement_EquipItem(TaRender *, int);

@@ -109,14 +109,14 @@ int CupRoundTable_GetCourse(void *, int, int);
 int CupRoundTable_GetVariant(void *, int, int);
 int CupRoundTable_GetRound(void *, int, int);
 signed char ItemClass_GetFlagByte0(int);
-void fn_8023E1E4(MenuWidget *, int, int);
-void fn_8023E324(MenuWidget *, int);
+void ItemSelectChildSprite_SetItem(MenuWidget *, int, int);
+void ItemSelectChildSprite_Update(MenuWidget *, int);
 void OverlayText(int, int, int, const char *, ...);
 const char *DebugOverlay_GetCupLabel(int);
 const char *DebugOverlay_GetLongRoundLabel(int);
 const char *DebugOverlay_GetDaytimeLabel(int);
 const char *GetCharacterName(int);
-void fn_8023E2F8(void *);
+void ItemSelectChildSprite_Draw(void *);
 extern const char lbl_806DA600[];
 extern const char lbl_806DA608[];
 extern const char lbl_806DA638[];
@@ -492,12 +492,12 @@ void clEzTopForText::Update() {
         }
         break;
     }
-    fn_8023E1E4(self->widgets[0], self->items[0], 0);
-    fn_8023E1E4(self->widgets[1], self->items[1], 0);
-    fn_8023E1E4(self->widgets[2], self->items[2], 0);
-    fn_8023E324(self->widgets[0], 1);
-    fn_8023E324(self->widgets[1], 1);
-    fn_8023E324(self->widgets[2], 1);
+    ItemSelectChildSprite_SetItem(self->widgets[0], self->items[0], 0);
+    ItemSelectChildSprite_SetItem(self->widgets[1], self->items[1], 0);
+    ItemSelectChildSprite_SetItem(self->widgets[2], self->items[2], 0);
+    ItemSelectChildSprite_Update(self->widgets[0], 1);
+    ItemSelectChildSprite_Update(self->widgets[1], 1);
+    ItemSelectChildSprite_Update(self->widgets[2], 1);
     if (!input->IsHeld(1)) {
         if (input->IsPressed(0x40) == 1) self->state--;
         else if (input->IsPressed(0x80) == 1) self->state++;
@@ -537,9 +537,9 @@ void clEzTopForText::Draw() {
     OverlayText(2, 3, 19, "Item1 : %s", GetItemDataEntry_Bounded(self->items[1])->name);
     OverlayText(2, 3, 20, "Item2 : %s", GetItemDataEntry_Bounded(self->items[2])->name);
     OverlayText(2, 3, 22, "ITEM SELECT TEST->");
-    fn_8023E2F8(self->widgets[0]);
+    ItemSelectChildSprite_Draw(self->widgets[0]);
     if (self->modeFlag == 1) {
-        fn_8023E2F8(self->widgets[1]);
-        fn_8023E2F8(self->widgets[2]);
+        ItemSelectChildSprite_Draw(self->widgets[1]);
+        ItemSelectChildSprite_Draw(self->widgets[2]);
     }
 }

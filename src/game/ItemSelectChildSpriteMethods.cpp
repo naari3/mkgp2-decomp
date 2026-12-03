@@ -1,16 +1,16 @@
 #include "game/ItemSelectChildSprite.h"
 
-extern "C" void fn_8023E154(ItemSelectChildSprite *self) {
+extern "C" void ItemSelectChildSprite_OnItemDecided(ItemSelectChildSprite *self) {
     self->countdown = 30;
     float value = Tween_GetValue(self->fade);
     Tween_Set(self->fade, 10, value, 0.0f);
 }
-extern "C" void fn_8023E19C(ItemSelectChildSprite *self) {
+extern "C" void ItemSelectChildSprite_OnRouletteStart(ItemSelectChildSprite *self) {
     self->countdown = 10;
     float value = Tween_GetValue(self->fade);
     Tween_Set(self->fade, 5, value, 0.8f);
 }
-extern "C" void fn_8023E1E4(ItemSelectChildSprite *self, int item, unsigned char changed) {
+extern "C" void ItemSelectChildSprite_SetItem(ItemSelectChildSprite *self, int item, unsigned char changed) {
     if (!((item > 0 && item < 0x115) || (item > 0x115 && item < 0x130))) {
         ItemSelectChildEffect *effect = self->effect;
         if (effect->active) {
@@ -29,10 +29,10 @@ extern "C" void fn_8023E1E4(ItemSelectChildSprite *self, int item, unsigned char
             if (1.0f == value || 0.0f == value)
                 Tween_Set(effect->fade.p, 5, 1.0f, 0.0f);
         }
-        fn_8023D458(self->item, item);
+        ItemAliasSprite_SetItem(self->item, item);
     }
 }
-extern "C" void fn_8023E2F8(ItemSelectChildSprite *self) {
+extern "C" void ItemSelectChildSprite_Draw(ItemSelectChildSprite *self) {
     fn_8023D2B4(self->item);
     SpriteHandle_DrawSingleLayer(3);
 }

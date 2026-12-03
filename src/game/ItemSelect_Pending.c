@@ -11,8 +11,8 @@ extern int BattleRoulette_TickAndGetCounter(void);
 extern void KartItem_CancelAndQueueDefault(KartDriver *kart);
 extern int KartMovement_GetCurrentItemId(KartDriver *kart);
 extern void SoundMgr_PlaySE(unsigned int id);
-extern void fn_8023E19C(void *hud);
-extern void fn_8023E1E4(void *hud, int a, int b);
+extern void ItemSelectChildSprite_OnRouletteStart(void *hud);
+extern void ItemSelectChildSprite_SetItem(void *hud, int a, int b);
 
 static inline unsigned char ItemSelect_IsBusy(ItemSelect *self, KartDriver *kart)
 {
@@ -43,7 +43,7 @@ int ItemSelect_OnDropAllCancel(ItemSelect *self, KartDriver *kart)
     self->state = 0;
     self->timer = 0;
     if (self->hud != 0) {
-        fn_8023E1E4(self->hud, -1, 0);
+        ItemSelectChildSprite_SetItem(self->hud, -1, 0);
     }
     KartItem_CancelAndQueueDefault(kart);
     self->cooldown = 0x1e;
@@ -117,7 +117,7 @@ int ItemSelect_StartRouletteSpin(ItemSelect *self, KartDriver *kart, int unused,
     self->result = -1;
     self->timer = 0x78;
     if (self->hud != 0) {
-        fn_8023E19C(self->hud);
+        ItemSelectChildSprite_OnRouletteStart(self->hud);
     }
     if (self->playSE != 0) {
         SoundMgr_PlaySE(0x4d);
