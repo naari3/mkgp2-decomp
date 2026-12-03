@@ -12951,8 +12951,6 @@
     "__ct__5HUD36Fv": "__ct__9clRubStarFv",
     "KartDriver_GetJointByIdx_p6": "KartDriver_GetJointByIdx",
     "KartDriver_GetJointByIdx_p7": "KartDriver_GetJointByIdx",
-    "lbl_806D2548_p8": "lbl_806D2548",
-    "lbl_806D2550_p8": "lbl_806D2550",
     "KartDriver_GetJointByIdx_p8": "KartDriver_GetJointByIdx",
     "Object_GetJObjLocalMatrix_p9": "Object_GetJObjLocalMatrix",
     "KartDriver_InitFull_rodata_802EADBC_p14": "KartDriver_InitFull_rodata_802EADBC",
@@ -12963,8 +12961,6 @@
     "Object_BindMatrixSource_p27": "Object_BindMatrixSource",
     "KartDriver_SetEulerY_4Joints_LastMirrored_p27": "KartDriver_SetEulerY_4Joints_LastMirrored",
     "Object_GetJObjLocalMatrix_p27": "Object_GetJObjLocalMatrix",
-    "lbl_806D2548_p27": "lbl_806D2548",
-    "lbl_806D2550_p27": "lbl_806D2550",
     "KartDriver_InitFull_rodata_802EADBC_p27": "KartDriver_InitFull_rodata_802EADBC",
     "RenderObj_ItemStateMachine_p28": "RenderObj_ItemStateMachine"
   },

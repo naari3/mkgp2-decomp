@@ -76,7 +76,7 @@ void SetSyncTarget(int id);
 int WeatherSystem_PickVariant(int sel);
 void clStream_setVolume(int ch, int vol);
 void CardBrowse_DrawBasicData(OptionMenu *self, int layer, float x, float y, float alpha);
-void fn_801678FC(int layer, float r, float g, float b, float a);
+void DrawScreenFill(int layer, float r, float g, float b, float a);
 void Draw2D_Sprite(int layer, float x, float y, int id, int flag);
 unsigned char clStream_IsPlaying(int ch);
 int ClSound_GetBgmVolume(void);
@@ -1105,7 +1105,7 @@ void clCSSceneCardBrowse::Update()
         timer += lbl_806D83B0;
         t = timer / lbl_806D83B4;
         DrawPage((OptionMenu *)this, mode, 1, lbl_806D8394, lbl_806D8394, lbl_806D83B0);
-        fn_801678FC(2, lbl_806D8394, lbl_806D8394, lbl_806D8394, lbl_806D83B0 - t);
+        DrawScreenFill(2, lbl_806D8394, lbl_806D8394, lbl_806D8394, lbl_806D83B0 - t);
         if (timer >= lbl_806D83B4) {
             state = 1;
             timer = lbl_806D8394;
@@ -1136,7 +1136,7 @@ void clCSSceneCardBrowse::Update()
         timer += lbl_806D83B0;
         t = timer / lbl_806D83B4;
         DrawPage((OptionMenu *)this, mode, 1, lbl_806D8394, lbl_806D8394, lbl_806D83B0);
-        fn_801678FC(2, lbl_806D8394, lbl_806D8394, lbl_806D8394, t);
+        DrawScreenFill(2, lbl_806D8394, lbl_806D8394, lbl_806D8394, t);
         if (timer >= lbl_806D83B4) {
             done = 1;
         }

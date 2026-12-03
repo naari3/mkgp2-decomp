@@ -331,7 +331,7 @@ extern void TexMgr_SetPos(void *t, float x, float y);
 extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *a, void *b, int c);
 extern void ChoicePanel_Draw(ChoicePanel *p);
-extern void fn_801678FC(int mode, float r, float g, float b, float a);
+extern void DrawScreenFill(int mode, float r, float g, float b, float a);
 
 extern void ResCtrl_Clear(ResCtrl *r);
 extern void SpriteHandle_DrawOnce_r(ResCtrl *r, int n);

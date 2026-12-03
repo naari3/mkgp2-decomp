@@ -29,7 +29,7 @@ int GetTableVariant(void) {
     return g_tableVariant;
 }
 
-void fn_801DC870(int variant) {
+void SetTableVariant(int variant) {
     g_tableVariant = variant;
     if (variant == 2) {
         g_tableVariant = 0;

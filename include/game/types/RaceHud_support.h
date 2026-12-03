@@ -97,7 +97,7 @@ float Saturate_Double(float v, float lo, float hi);
 void *StrPcb_GetInstance(void);
 void StrPcb_SetStatusBits(void *p, int bits, int flag);
 struct TaEntry *TaRecord_GetEntry_Current(int rank);
-void fn_801678FC(int layer, float r, float g, float b, float a);
+void DrawScreenFill(int layer, float r, float g, float b, float a);
 void SpritePairOwner_Tick(void *box);
 void SpritePairOwner_FadeOut(void *box);
 void SpritePairOwner_FadeIn(void *box);
