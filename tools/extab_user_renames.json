@@ -6154,7 +6154,6 @@
     "__dla__FPv": "MemoryManager_Free",
     "__ct__11TextManagerFv": "fn_80149214",
     "__dt__11TextManagerFv": "dtor_800869D0",
-    "@47": "lbl_80367368",
     "__ct__7PairObjFPCci": "__ct__9clCSModelFPvUc",
     "__dt__13NamCamTextureFv": "dtor_80080330",
     "__ct__8clCameraFPCc": "Scene3D_Init",

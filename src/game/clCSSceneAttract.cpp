@@ -38,35 +38,7 @@ extern unsigned char lbl_806D813C[5];
 
 
 
-struct ResCtrl {
-    int resId;
-    int pad_4;
-    int mode;
-    int pad_c;
-    unsigned char flag;
-    char pad11[3];
-    float x, y, z, width, height, rotation, scaleX, scaleY;
-    unsigned int colors[4];
-    char pad44[0x14];
-    ResCtrl();
-    ~ResCtrl() {}
-    inline void SetSize(float w, float h) {
-        width = w;
-        height = h;
-    }
-    inline void SetColor(unsigned int c) {
-        colors[0] = c;
-        colors[1] = c;
-        colors[2] = c;
-        colors[3] = c;
-    }
-    inline void Show(float px, float py, float pz) {
-        flag = 1;
-        x = px;
-        y = py;
-        z = pz;
-    }
-};
+#include "game/types/ResCtrl.h"
 
 class VObjD {
 public:
