@@ -75,7 +75,8 @@ extern void SpriteHandle_RecomputeCull(int h);
 extern void *GetInputManager(void);
 extern InputPlayer *InputMgr_GetPlayer(void *, int);
 extern void SetRumbleMode(unsigned int ch, unsigned int mode, int duration);
-extern struct { char pad[0x20]; signed char f20; } g_backupData;
+#include "game/types/BackupData.h"
+extern BackupData g_backupData;
 extern const char lbl_806D77C4[4];
 extern const char lbl_806D780C[7];
 extern const char lbl_806D7824[5];
@@ -404,7 +405,7 @@ void clCSPartsChallenge::DrawCaption(float a) {
     TexMgr t1;
     TexMgr t2;
     s = 0.1f * (1.0f - a) + 1.0f;
-    if (g_backupData.f20 == 0) {
+    if (g_backupData.region == 0) {
         TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
         TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1));
         TexMgr_SetTexture(&t2, lbl_806D77C4);

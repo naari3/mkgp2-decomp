@@ -84,7 +84,7 @@ int Backup_LoadFromMemoryOrInit(void)
     g_backupData.schedule[6].minute = 0;
     g_backupData.captured = 0;
     g_backupData.printCount = 0;
-    g_backupData.b270 = 0;
+    g_backupData.receiptTest = 0;
 
     AmCoin_GetStats(&coins);
     g_backupData.coinsSeen = coins.totalCoins;

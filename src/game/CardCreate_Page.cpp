@@ -3616,7 +3616,7 @@ DrawText(self->text, 0x54, 0xF0, 7, 1.0f, pool + 0x2064);
 break;
 case 5:
 case 6:
-if (g_playerData.b1A0) {
+if (g_playerData.legacyCard) {
 DrawText(self->text, 0x54, 0xC0, 7, 1.0f, pool + 0x22BC);
 } else if (g_playerData.update) {
 DrawText(self->text, 0x54, 0xC0, 7, 1.0f, pool + 0x22D8);

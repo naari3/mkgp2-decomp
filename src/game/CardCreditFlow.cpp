@@ -143,10 +143,10 @@ void clMnCardRenew::Update() {
     switch(oldState) {
     case 0:
         if(this->mode==1) {
-            if((unsigned char)g_playerData.b1A0==0) { this->slot=3; FlowPanel_Close(this->text); clFlowKart_SetupTextLayout(this->text,9); }
+            if((unsigned char)g_playerData.legacyCard==0) { this->slot=3; FlowPanel_Close(this->text); clFlowKart_SetupTextLayout(this->text,9); }
             else { this->slot=4; FlowPanel_Close(this->text); clFlowKart_SetupTextLayout(this->text,12); }
         } else {
-            if((unsigned char)g_playerData.b1A0==0) { this->slot=3; FlowPanel_Close(this->text); clFlowKart_SetupTextLayout(this->text,8); }
+            if((unsigned char)g_playerData.legacyCard==0) { this->slot=3; FlowPanel_Close(this->text); clFlowKart_SetupTextLayout(this->text,8); }
             else { this->slot=4; FlowPanel_Close(this->text); clFlowKart_SetupTextLayout(this->text,12); }
         }
         ItemDisplay_Start(ItemDisplay_GetOrCreate(),0x1ad6); CreditMgr_SetActiveSlot(this->slot);

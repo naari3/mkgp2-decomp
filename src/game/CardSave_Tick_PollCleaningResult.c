@@ -14,7 +14,7 @@ extern BackupData g_backupData;
 static inline void Cleaning_MarkFailed(void)
 {
     g_cardReceiptTestFlag = 1;
-    g_backupData.b270 = 1;
+    g_backupData.receiptTest = 1;
     Backup_PublishShadowCopy_Inline();
 }
 
