@@ -293,8 +293,8 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 void WeatherSystem_Update(void *w);
 unsigned char HudManager_ResultOverlayDone(void *hud);
 void HudManager_ShowChallengeResult(void *hud, int success, int text, int time);
-void fn_80253EBC(void *hud, float v);
-void fn_80253EC0(void *hud, float v);
+void HudManager_SetSpeedPercent(void *hud, float v);
+void HudManager_SetKartSpeed(void *hud, float v);
 void HudManager_SetSpeed(void *hud, float v);
 void *memset(void *p, int c, unsigned long n);
 
@@ -416,8 +416,8 @@ int clCGamePC::Update()
         }
     }
     HudManager_SetSpeed(self->hud, g_raceTimeRemaining);
-    fn_80253EBC(self->hud, lbl_806D7344 * CarObject_CalcSpeedRatio(self->car));
-    fn_80253EC0(self->hud, KartItem_GetCurrentSpeedWithBonus(self->car));
+    HudManager_SetSpeedPercent(self->hud, lbl_806D7344 * CarObject_CalcSpeedRatio(self->car));
+    HudManager_SetKartSpeed(self->hud, KartItem_GetCurrentSpeedWithBonus(self->car));
     HUD_FrameUpdate(self->hud);
     TransitionEffect_Tick(SINGLETON_INSTANCE(lbl_806D109C));
     if (self->finished) {

@@ -8822,7 +8822,7 @@ game/HudManagerModes.cpp:
 	extabindex  start:0x8002B9D0 end:0x8002BA00
 	.text       start:0x80253BE4 end:0x80253DF0
 
-game/fn_80253DF0.c:
+game/HudManager_ShowFinalLap.c:
 	extab       start:0x8001F0F8 end:0x8001F100
 	extabindex  start:0x8002BA00 end:0x8002BA0C
 	.text       start:0x80253DF0 end:0x80253E18
@@ -8845,7 +8845,7 @@ game/HudManagerLap.cpp:
 	extabindex  start:0x8002BA24 end:0x8002BA30
 	.text       start:0x80253EC4 end:0x80253F2C
 
-game/fn_80253F2C.c:
+game/HudManager_SetBestLapTime.c:
 	.text       start:0x80253F2C end:0x80253F34
 
 game/HUD_SetTotalLaps.c:

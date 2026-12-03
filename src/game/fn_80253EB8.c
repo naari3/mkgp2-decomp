@@ -1,8 +1,8 @@
 void fn_80253EB8(void) {
 }
 
-void fn_80253EBC(void) {
+void HudManager_SetSpeedPercent(void) {
 }
 
-void fn_80253EC0(void) {
+void HudManager_SetKartSpeed(void) {
 }
