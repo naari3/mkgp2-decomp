@@ -1497,7 +1497,7 @@ const int CourseTables_rodata_8035E120[8][2][4] = {
     { { 2360, 2361, 2362, -1 }, { 2363, 2364, 2365, -1 } },
     { { 2360, 2361, 2362, -1 }, { 2363, 2364, 2365, -1 } }
 };
-const Entry10 CourseTables_rodata_8035E220[4] = {
+const Entry10 g_itemClassColors[4] = {
     { { 1065353216, 1056964608, 1056964608, 1065353216 } },
     { { 1056964608, 1056964608, 1065353216, 1065353216 } },
     { { 1056964608, 1065353216, 1056964608, 1065353216 } },
@@ -1782,7 +1782,7 @@ const Entry1C CourseTables_rodata_8035E260[277] = {
     { { 0, -1073112678, 0, 1101791232, 1135263744, 1135755264, 1067869798 } },
     { { 0, 0, 0, 0, 0, 0, 1050253722 } }
 };
-const int CourseTables_rodata_803600AC[13] = {
+const int g_charaIconIds[13] = {
     7459, 7460, 7469, 7463, 7471, 7468, 7470, 7464,
     7461, 7467, 7465, 7462, 7466
 };
@@ -1805,7 +1805,7 @@ Entry10 *ItemClass_GetColor(int id) {
     if (id < 0 || id >= 4) {
         return 0;
     }
-    return (Entry10 *)&CourseTables_rodata_8035E220[id];
+    return (Entry10 *)&g_itemClassColors[id];
 }
 
 int Cup_GetSpriteResource(int course, int a, int b) {
@@ -1847,7 +1847,7 @@ int Chara_GetIconId(int id) {
     if (id < 0 || id >= 0xD) {
         return -1;
     }
-    return CourseTables_rodata_803600AC[id];
+    return g_charaIconIds[id];
 }
 
 #include "game/types/BackupData.h"

@@ -317,7 +317,7 @@ const AINonRaceParameters kAIBaseSpeedTable_BattleTimeAttack = {
     AI_CalcLapSpeedBonus_data_804E2170, AI_CalcLapSpeedBonus_data_804E2180, AI_CalcLapSpeedBonus_data_804E2190, AI_CalcLapSpeedBonus_data_804E21A0,
   }
 };
-const AICourseTuning AI_CalcLapSpeedBonus_rodata_803A0908[192] = {
+const AICourseTuning g_aiCourseTuning[192] = {
     { 0.5f, 15.0f, 10.0f, 100.0f, 100.0f, 20.0f, 120, 20.0f, 180, 20.0f, 300, 20.0f, 300 },
     { 0.5f, 15.0f, 10.0f, 100.0f, 100.0f, 20.0f, 120, 20.0f, 180, 20.0f, 300, 20.0f, 300 },
     { 0.699999988079071f, 20.0f, 10.0f, 100.0f, 120.0f, 10.0f, 300, 10.0f, 240, 20.0f, 300, 20.0f, 300 },

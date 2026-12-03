@@ -20,7 +20,7 @@ StrPcb::StrPcb(int target) : buffer(new int)
     int mode = Clamp_Int(1, 0, 2);
 
     intensityMode = mode;
-    intensityScale = StrPcb_rodata_802E9848[mode];
+    intensityScale = g_strPcbIntensityScales[mode];
     positionTarget = target;
     position10 = 0x1FF;
     position28 = 0x1FF;

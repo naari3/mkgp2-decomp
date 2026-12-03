@@ -108,7 +108,7 @@ char *Sci2Card_BuildRetryReceiptLine_data_806CF0F0[2] = {
 int card_eject_state_machine_data_806CF0F8[2] = {
     5, 0
 };
-void *DebugOverlay_GetLongRoundLabel_data_806CF100[2] = {
+void *g_debugLongRoundLabels[2] = {
     (void *)&lbl_806D46BC,
     (void *)&lbl_806D46C4
 };

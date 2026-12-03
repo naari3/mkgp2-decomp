@@ -4131,7 +4131,7 @@ void *GetCoinSpawnTable_data_8040B218[8][2][2][2] = {
     RaceScene_GetPerspFovyForCup_data_804073B4, RaceScene_GetPerspFovyForCup_data_80409A94, RaceScene_GetPerspFovyForCup_data_80408DB4, RaceScene_GetPerspFovyForCup_data_8040A594,
     RaceScene_GetPerspFovyForCup_data_80407554, RaceScene_GetPerspFovyForCup_data_80409B44, RaceScene_GetPerspFovyForCup_data_80408F54, RaceScene_GetPerspFovyForCup_data_8040A644,
 };
-void *DebugOverlay_GetCupLabel_data_8040B318[17] = {
+void *g_debugCupLabels[17] = {
     lbl_806D3600, (void *)lbl_8031BE30, (void *)lbl_8031BE3C, (void *)lbl_8031BE48,
     lbl_806D3608, (void *)lbl_8031BE54, lbl_806D3610, lbl_806D3618,
     (void *)lbl_8031BE60, (void *)lbl_8031BE6C, (void *)lbl_8031BE84, (void *)lbl_8031BE98,
@@ -4699,7 +4699,7 @@ float g_cupFarPlanes8[2][4] = {
 };
 
 /* element type read off the values (all floats), not from code */
-float TaMode_GetDemoCameraBookend_data_8040DE94[204] = {
+float g_taDemoCameraBookends[204] = {
     0.0f, 0.0f, -100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
     -100.0f, 0.0f, 0.0f, 0.0f, -95.0f, -115.0f, 0.0f, 0.0f,
     0.0f, 1000.0f, -95.0f, -115.0f, 0.0f, 0.0f, 0.0f, 1000.0f,
@@ -5256,7 +5256,7 @@ extern char lbl_806D46CC[];
 extern char lbl_806D46D4[];
 extern char lbl_806D46DC[];
 extern const unsigned int SetCourseParams_rodata_80320604[6];
-void *DebugOverlay_GetDaytimeLabel_data_8040E1C4[163] = {
+void *g_debugDaytimeLabels[163] = {
     (void *)&lbl_806D46CC,
     (void *)&lbl_806D46D4,
     (void *)&lbl_806D46DC,
@@ -5441,8 +5441,8 @@ extern void *SetCourseParams_bss_806D1278;
 
 
 
-extern void *DebugOverlay_GetLongRoundLabel_data_806CF100[2];
-extern void *DebugOverlay_GetCupLabel_data_8040B318[17];
+extern void *g_debugLongRoundLabels[2];
+extern void *g_debugCupLabels[17];
 
 
 
@@ -5512,7 +5512,7 @@ void *DebugOverlay_GetCupLabel(int i)
     if (i >= 17) {
         return 0;
     }
-    return DebugOverlay_GetCupLabel_data_8040B318[i];
+    return g_debugCupLabels[i];
 }
 
 void *DebugOverlay_GetLongRoundLabel(int i)
@@ -5523,7 +5523,7 @@ void *DebugOverlay_GetLongRoundLabel(int i)
     if (i >= 2) {
         return 0;
     }
-    return DebugOverlay_GetLongRoundLabel_data_806CF100[i];
+    return g_debugLongRoundLabels[i];
 }
 
 void *DebugOverlay_GetDaytimeLabel(int i)
@@ -5534,7 +5534,7 @@ void *DebugOverlay_GetDaytimeLabel(int i)
     if (i >= 4) {
         return 0;
     }
-    return DebugOverlay_GetDaytimeLabel_data_8040E1C4[i];
+    return g_debugDaytimeLabels[i];
 }
 
 int SetTimerModeEnabled(int v)
@@ -6190,7 +6190,7 @@ void *TaMode_GetDemoCameraBookend(void)
     if (g_longRoundFlag < 0) {
         return 0;
     }
-    return (unsigned char *)TaMode_GetDemoCameraBookend_data_8040DE94 + g_cupId * 0x30 + g_longRoundFlag * 0x18;
+    return (unsigned char *)g_taDemoCameraBookends + g_cupId * 0x30 + g_longRoundFlag * 0x18;
 }
 
 /* ==== card-name check ==== */
