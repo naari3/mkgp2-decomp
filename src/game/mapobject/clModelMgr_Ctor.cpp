@@ -19,13 +19,7 @@ extern float lbl_806D15F0;
 void *Alloc(unsigned long size);
 }
 
-struct clModelGroup {
-    clModelGroup *next;
-    void *obj;
-    void *models;
-    clModelGroup(const ModelEntry *entry);
-    void Append(clModelGroup *node);
-};
+#include "game/types/clModelGroup.h"
 
 #include "game/types/clModelMgr.h"
 

@@ -7097,10 +7097,10 @@ game/AI_CalcLapSpeedBonus.c:
 game/autodata/rodata_803BD08C.c:
 	.rodata     start:0x803BD08C end:0x803BD0EC
 
-game/fn_801DD8E4.c:
+game/EnemyRunChance_GetRate.c:
 	.text       start:0x801DD8E4 end:0x801DD934
 
-game/fn_801DD934.c:
+game/EnemyRunChance_Pick.c:
 	extab       start:0x80015988 end:0x80015990
 	extabindex  start:0x8002843C end:0x80028448
 	.text       start:0x801DD934 end:0x801DDA8C
