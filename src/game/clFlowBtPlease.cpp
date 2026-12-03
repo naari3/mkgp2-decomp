@@ -8,7 +8,7 @@
  * keyed elsewhere here; see docs/notes/rtti_classes.md ("clFlowBtPlease")
  * for the weak tables the original emitted after clPlayerPlate's table.
  */
-#include "game/types/PcbSlot.h"
+#include "game/types/PcbLinkSlot.h"
 #include "game/types/PlayerData.h"
 #include "game/RankingSpriteOwner_private.h"
 #include "game/types/clFlowProcess.h"
@@ -51,7 +51,6 @@ void TexMgr_SetTextureW(void *, const char *, ...);
 unsigned char IsCardValid();
 unsigned char FaceEffect_IsSlotActive(int);
 const char *get_title_name(void *, int, int, int, int);
-unsigned char *PcbSlot_GetByIndex(int);
 void SpriteAnim_SetFlag(Sprite *, int);
 unsigned char SpriteAnim_Sample(Sprite *, int, void *);
 int GetDisplayBufferIndex();
@@ -350,7 +349,6 @@ static inline bool RankingIsLongRound() {
 static inline float RankingPlacementY(const RankingPlacement *p) { return p->y; }
 static inline float RankingPlacementZ(const RankingPlacement *p) { return p->z; }
 
-union RankingPcbSlot { unsigned int flags; unsigned char bytes[4]; };
 static inline RankingFlowIter RankingAdvanceFlow(RankingFlowList *list) {
     RankingFlowIter end(list->End());
     for (RankingFlowIter node(list->first); node != end; ++node) {
@@ -620,23 +618,23 @@ clFlowBtPlease::clFlowBtPlease() {
     RankingAdd(&list, entry);
     for (int i = 0; i < 4; ++i) {
         players[i] = 0;
-        unsigned char *slot = PcbSlot_GetByIndex(i);
-        if ((int)((slot[0] >> 4) & 7) == g_localPcbRole) {
-            int character = ((PcbSlot *)slot)->character;
+        PcbLinkSlot *slot = PcbSlot_GetByIndex(i);
+        if ((int)slot->hdr.bytes.head.role == g_localPcbRole) {
+            int character = slot->info.display.character;
             const char *name = RankingCharacterName(character);
-            if ((slot[3] >> 7) & 1) name = (const char *)((PcbSlot *)slot)->name;
-            int number = ((PcbSlot *)slot)->number;
+            if (slot->hdr.bytes.status.cardUse) name = (const char *)slot->info.name;
+            int number = slot->info.wins;
             void *titleSource = RankingTitleSource();
-            const char *title = get_title_name(titleSource, ((PcbSlot *)slot)->title[0], ((PcbSlot *)slot)->title[1], ((PcbSlot *)slot)->character, ((PcbSlot *)slot)->title[2]);
+            const char *title = get_title_name(titleSource, slot->info.title[0], slot->info.title[1], slot->info.display.character, slot->info.title[2]);
             if (!IsCardValid()) title = lbl_806D9FEC;
             nsFlowBtPlease::clPlayerPlate *plate = new nsFlowBtPlease::clPlayerPlate(
                 15, (float)((count & 1) == 0 ? -146 : 768), (float)((count & 1) == 0 ? 174 : 466),
                 (float)(count / 2 == 0 ? 206 : 346), count,
-                ((PcbSlot *)slot)->screen,
-                ((PcbSlot *)slot)->character, ((unsigned int)((PcbSlot *)slot)->variant >= 2 ? 1 : 0) != 0,
-                ((PcbSlot *)slot)->plateArg8,
+                slot->info.display.screen,
+                slot->info.display.character, ((unsigned int)slot->info.classes.bytes.kart >= 2 ? 1 : 0) != 0,
+                slot->info.classes.bytes.mode,
                 name, number, title,
-                !FaceEffect_IsSlotActive(i) ? -1 : ((PcbSlot *)slot)->label,
+                !FaceEffect_IsSlotActive(i) ? -1 : PCB_SLOT_WINS(slot, info.classes.half.wins),
                 world, lights);
             players[i] = plate;
             RankingAdd(&list, plate);
@@ -658,9 +656,9 @@ int clFlowBtPlease::Update() {
     clFlowBtPlease *self = this;
     int i;
     for (i = 0; i < 4; ++i) {
-        RankingPcbSlot *slot = (RankingPcbSlot *)PcbSlot_GetByIndex(i);
-        if ((int)((slot->bytes[0] >> 4) & 7) == g_localPcbRole &&
-            (PCB_HDR_SCENE(slot->flags) == 0x27 || PCB_HDR_SCENE(slot->flags) == 0x28)) {
+        PcbLinkSlot *slot = PcbSlot_GetByIndex(i);
+        if ((int)slot->hdr.bytes.head.role == g_localPcbRole &&
+            (PCB_HDR_SCENE(slot->hdr.word) == 0x27 || PCB_HDR_SCENE(slot->hdr.word) == 0x28)) {
             if (self->players[i]) self->players[i]->hideMark = 1;
         }
     }
