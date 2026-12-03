@@ -255,7 +255,7 @@ static const char lbl_80323B4C[] = "it_k_03_triple_banana.dat";
 static const char lbl_80323B68[] = "it_k_03_triple_banana_model.dat";
 static const char lbl_80323B88[] = "it_w_09_pump.dat";
 static const char lbl_80323B9C[] = "it_w_09_pump_ball.dat";
-const ItemResPath ItemRes_LookupDatPathByKey_rodata_80323BB4[0xF6] = {
+const ItemResPath g_itemResPaths[0xF6] = {
 {lbl_80322200,lbl_80322200},
 {lbl_80322210,lbl_80322210},
 {lbl_80322228,lbl_80322228},
@@ -583,7 +583,7 @@ static inline int ItemRes_FindKey(int key)
 
 const char *ItemRes_LookupDatPathByKey(int key)
 {
-    return ItemRes_LookupDatPathByKey_rodata_80323BB4[ItemRes_FindKey(key)].path;
+    return g_itemResPaths[ItemRes_FindKey(key)].path;
 }
 
 void calc_title_params(void *unused, unsigned short *code, unsigned char *sub,

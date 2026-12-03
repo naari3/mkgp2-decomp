@@ -13,7 +13,7 @@ extern char lbl_802E9F1C[];
 extern char lbl_802E9F38[];
 
 
-char *LakituStart_UpdateCountdown_data_803F5910[6] = {
+char *g_lakituCountdownJointNames[6] = {
     (char *)&lbl_802E9EB8,
     (char *)&lbl_802E9ED0,
     (char *)&lbl_802E9EE8,

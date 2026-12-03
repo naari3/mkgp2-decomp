@@ -16,7 +16,7 @@ void AmUart_Close0(void);
 int AmUart_GetRxCount(int chan, int *count);
 void AmUart_GetByte(int chan);
 
-extern const float StrPcb_rodata_802E9848[3];
+extern const float g_strPcbIntensityScales[3];
 extern const float lbl_806D23E0;
 extern const float lbl_806D23E4;
 extern const float lbl_806D2400;
