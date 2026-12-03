@@ -1,7 +1,7 @@
-#include "game/types/Obj.h"
+/* PathFollower member, compiled as C++ with C linkage. */
+#pragma cplusplus on
+#include "game/PathFollowerPrivate.h"
 
-extern int Waypoint_FindNearest(int, float *, float, float, float, float);
-
-int PathFollower_FindNearestWaypoint(void *p0, float x, float y, float z, float maxDist) {
-    return Waypoint_FindNearest(((Obj *)p0)->f_C, 0, x, y, z, maxDist);
+extern "C" int PathFollower_FindNearestWaypoint(PathFollower *self, float x, float y, float z, float maxDist) {
+    return Waypoint_FindNearest(self->cursor.p, 0, x, y, z, maxDist);
 }

@@ -4327,14 +4327,6 @@
     "@245": "@eti_800249B0"
   },
   "src/game/ChallengeDemo_Create.cpp": {
-    "__ct__16ChallengeDemoObjFv": "__ct__13clCGameDemoMRFv",
-    "__ct__18ChallengeDemoShellFv": "__ct__13clCGameDemoDKFv",
-    "__ct__15ChallengeDemoWCFv": "__ct__13clCGameDemoWCFv",
-    "__ct__20ChallengeDemoTornadoFv": "__ct__13clCGameDemoPCFv",
-    "__ct__18ChallengeDemoBlockFv": "__ct__13clCGameDemoKPFv",
-    "__ct__16ChallengeDemoUraFv": "__ct__13clCGameDemoRBFv",
-    "__ct__17ChallengeDemoCoinFv": "__ct__13clCGameDemoYIFv",
-    "__ct__18ChallengeDemoExtraFv": "__ct__13clCGameDemoDNFv",
     "__nw__FUl": "Alloc"
   },
   "src/game/SpriteHandle.cpp": {
