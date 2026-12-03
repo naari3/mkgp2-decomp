@@ -88,18 +88,15 @@ static inline Vec3f *GetPosition(HSD_JObj *j) {
 extern "C" {
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void HSD_JObjDispAll(HSD_JObj *, int, int, int);
-void MapEffectFA_Draw(void *);
 extern int g_totalLaps;
 extern void *g_specialFaceMesh;
 KartDriver *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(KartDriver *);
 unsigned char Contains__10ZoneVolumeFP4Vec3(void *, Vec3f *);
-void MapEffectFA_Update(GrowSub *);
 void SpecialFaceMesh_AddFace(void *, GrowFace *);
 float LUT_Sin12Bit(float);
 void Object_DtorWithGXSync(void *, int);
 void __dt__10ZoneVolumeFv(void *, int);
-void *__dt__11MapEffectFAFv(void *, short);
 void MemoryManager_Free(void *);
 }
 static inline HSD_JObj *HSD_JObjGetChild(HSD_JObj *jobj) {
@@ -199,15 +196,15 @@ clKPTrap::clKPTrap() {
                 if (n<e->faceCount) e->faceCount=n;
             }
             /* The target copies the joint position into a stack Vec3 member by
-             * member (lfs/stfs) and keeps it in memory across the GrowSub
+             * member (lfs/stfs) and keeps it in memory across the MapEffectFA
              * allocation; a plain struct copy uses lwz/stw instead. */
             Vec3f *pp=GetPosition(e->jobj);
             Vec3f pos;
             Vec3f *ppos=&pos;
             ppos->x=pp->x; ppos->y=pp->y; ppos->z=pp->z;
-            e->sub=new GrowSub;
-            e->sub->pos=*ppos;
-            e->sub->scale=lbl_806D8D0C;
+            e->sub=new MapEffectFA;
+            e->sub->position=*ppos;
+            e->sub->radius=lbl_806D8D0C;
             if (++used>=count) break;
         }
     }
@@ -231,7 +228,7 @@ clKPTrap::~clKPTrap() {
                 entries[i].trigger = 0;
             }
             if (entries[i].sub) {
-                __dt__11MapEffectFAFv(entries[i].sub, 1);
+                delete entries[i].sub;
                 entries[i].sub = 0;
             }
         }
@@ -257,7 +254,7 @@ void clKPTrap::Update() {
                     p.z = KartDriver_GetKartRootMtx(kart)[11];
                     if (Contains__10ZoneVolumeFP4Vec3(e->trigger, &p)) {
                         e->state = 1;
-                        e->sub->started = 1;
+                        e->sub->active = 1;
                         break;
                     }
                 }
@@ -266,8 +263,8 @@ void clKPTrap::Update() {
         MapEffectFA_Update(e->sub);
         switch (e->state) {
         case 1: {
-            unsigned char done = e->sub->done;
-            e->sub->done = 0;
+            unsigned char done = e->sub->released;
+            e->sub->released = 0;
             if (done) {
                 void *mesh;
                 int f;

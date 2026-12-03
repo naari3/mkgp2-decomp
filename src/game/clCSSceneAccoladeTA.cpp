@@ -139,7 +139,7 @@ void CoinContinue::Select() {
         TaPassword_ClearSavedText();
         state = 2;
     } else if (detail.p->Choice() == 0) {
-        *(TaEntry *)&g_playerData.raceTime = lbl_80679C88;
+        *(TaEntry *)&g_playerData.raceTime = g_taRaceRecord;
         state = 2;
     }
     if (state == 2) {
@@ -742,7 +742,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     name.c[4] = 0;
     name.c[5] = 0;
     best = time;
-    lbl_80679C88.Set(g_kartVariant, g_characterId, g_ccClass, TA_isReverse(), g_longRoundFlag, g_cupId, lbl_806DB084 * g_totalRaceTime);
+    g_taRaceRecord.Set(g_kartVariant, g_characterId, g_ccClass, TA_isReverse(), g_longRoundFlag, g_cupId, lbl_806DB084 * g_totalRaceTime);
     if (TaPassword_GetText() != 0) {
         DebugPrintf(lbl_806DB088, TaPassword_GetText());
         unsigned short buf[5];
@@ -758,7 +758,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
         DebugPrintf("record:%f \n", TaPassword_GetRecord());
     }
     if (noRecord == 0) {
-        *(TaEntry *)&g_playerData.raceTime = lbl_80679C88;
+        *(TaEntry *)&g_playerData.raceTime = g_taRaceRecord;
     }
     int res;
     TA_makeDigits(this, res);

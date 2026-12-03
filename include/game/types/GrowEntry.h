@@ -2,7 +2,7 @@
 #define GAME_TYPES_GROWENTRY_H
 
 struct GrowFace;
-struct GrowSub;
+struct MapEffectFA;
 struct HSD_JObj;
 
 /* Merged from 3 per-TU views by tools/struct_merge.py: members are
@@ -16,7 +16,7 @@ struct GrowEntry {
     /* 0x010 */ int state;
     /* 0x014 */ float t;
     /* 0x018 */ float scale;
-    /* 0x01C */ struct GrowSub *sub;
+    /* 0x01C */ struct MapEffectFA *sub;
 };
 
 #endif /* GAME_TYPES_GROWENTRY_H */
