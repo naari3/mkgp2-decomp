@@ -6,7 +6,7 @@
  * clRsContinueTaskBT derives from clMnCardT0Interface. The compiler emits
  * its __vt__9clCGameKP (bridged to __vt__18clRsContinueTaskBT) and RTTI. It
  * reuses CoinCounter from ContinueScene.cpp out of line and waits for the
- * host PCB through a SyncWaiter (ctor __ct__21clCSPartsContPlayerBTFv).
+ * host PCB through a clCSPartsContPlayerBT.
  */
 
 #include "game/types/clMnCardClasses.h"
@@ -27,7 +27,7 @@ extern "C" OSTime OSGetTime(void);
 
 #include "game/types/clTimerDisp.h"
 
-#include "game/types/SyncWaiter.h"
+#include "game/types/clCSPartsContPlayerBT.h"
 
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
@@ -110,8 +110,6 @@ void SetSyncTarget(int target);
 float PcbSyncTable_LookupValueByState(int state);
 void SetPcbScratchFlag_806d11a4(void);
 unsigned char PCBComm_ConfirmHostBattle(void);
-int CountFlagged__21clCSPartsContPlayerBTFv(SyncWaiter *w);
-void BeginClose__21clCSPartsContPlayerBTFv(SyncWaiter *w);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 }
@@ -190,7 +188,7 @@ struct clRsContinueTaskBT : clMnCardT0Interface {
     unsigned char autoQuit;
     OSTime waitStart;
     unsigned char confirmed;
-    SyncWaiter *waiter;
+    clCSPartsContPlayerBT *waiter;
     CoinCounter *counter;
     ChoicePanel *detail;
     CoinPromptHolder prompt;
@@ -221,7 +219,7 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
     TweenI_Set(fader.p, 0, 0x1E, 0x1E);
     state = 1;
     CreditMgr_SetActiveSlot(1);
-    waiter = new SyncWaiter;
+    waiter = new clCSPartsContPlayerBT;
     counter = new CoinCounter(1);
     SpritePairOwner_SetFrontPos(prompt.p, lbl_806DC078, lbl_806DC07C);
     SpritePairOwner_SetFrontHandlePos(prompt.p, lbl_806DC054, lbl_806DC050);
@@ -420,11 +418,11 @@ void clRsContinueTaskBT::Update() {
         timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
         UiSE_CountdownTick((int)timeLeft);
         clTimerDisp_SetTime(ItemMsg_Get(), timeLeft);
-        if (CountFlagged__21clCSPartsContPlayerBTFv(waiter) == 0 && waiting == 0) {
+        if (waiter->CountFlagged() == 0 && waiting == 0) {
             waiting = 1;
             field38 = 0;
             waitStart = OSGetTime();
-            BeginClose__21clCSPartsContPlayerBTFv(waiter);
+            waiter->BeginClose();
         }
         if (waiting > 0) {
             if ((float)OSTicksToMilliseconds(OSGetTime() - waitStart) / lbl_806DC058 >= lbl_806DC05C) {
@@ -464,7 +462,7 @@ void clRsContinueTaskBT::Update() {
         break;
     case 8:
         if ((float)OSTicksToMilliseconds(OSGetTime() - waitStart) / lbl_806DC058 >= lbl_806DC060) {
-            BeginClose__21clCSPartsContPlayerBTFv(waiter);
+            waiter->BeginClose();
             state = 9;
         }
         break;

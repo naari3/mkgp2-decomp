@@ -58,10 +58,10 @@ void clCSSceneNextRaceBT::Update() {
             }
             break;
         }
-        if (CountFlagged__21clCSPartsContPlayerBTFv(waiter) == 0 && timing == 0) {
+        if (waiter->CountFlagged() == 0 && timing == 0) {
             timing = 1;
             t0 = OSGetTime();
-            BeginClose__21clCSPartsContPlayerBTFv(waiter);
+            waiter->BeginClose();
         }
         if (timing == 1 && (float)OSTicksToMilliseconds(OSGetTime() - t0) / lbl_806DB364 >= lbl_806DB368 && PCBComm_ConfirmHostBattle() == 1) {
             t0 = OSGetTime();
@@ -76,7 +76,7 @@ void clCSSceneNextRaceBT::Update() {
         }
         break;
     case 2:
-        if (CountFlagged__21clCSPartsContPlayerBTFv(waiter) == 0 && timing == 0) {
+        if (waiter->CountFlagged() == 0 && timing == 0) {
             timing = 1;
             t0 = OSGetTime();
             time = lbl_806DB35C;
@@ -127,7 +127,7 @@ void clCSSceneNextRaceBT::Update() {
                 SetLocalPcbRole(0);
                 lbl_806D17F1 = 0;
             }
-            BeginClose__21clCSPartsContPlayerBTFv(waiter);
+            waiter->BeginClose();
             RankLog *log = GetRankLog();
             if (log) {
                 RankLog_OnRoundComplete(log);

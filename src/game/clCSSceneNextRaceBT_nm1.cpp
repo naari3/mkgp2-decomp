@@ -20,8 +20,8 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     prompt = 0;
     popup = 0;
     SetInput(1);
-    waiter = new SyncWaiter;
-    SetLayer__21clCSPartsContPlayerBTFi(waiter, 1);
+    waiter = new clCSPartsContPlayerBT;
+    waiter->SetLayer(1);
     panel = new FlowPanel;
     clFlowKart_SetupTextLayout(panel, 0xE);
     FlowPanel_SetPos(panel, lbl_806DB374, lbl_806DB384);
