@@ -112,7 +112,7 @@ void SoundChannels_ClearAll(void);
 void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
-struct HsdObj *HSD_LObjLoadDesc(void *desc);
+struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void SetActiveCamera(int idx, void *camera);
 void ProcessSystemTick(int arg);
 void *GetRaceContextPtr(void);
@@ -148,7 +148,7 @@ void SetRumbleOutput(int a, int b);
 #include "game/types/KartDriver.h"
 
 struct InputManager { char data[0x37C]; InputManager(); ~InputManager(); };
-struct Camera { virtual ~Camera(); char data[0x28]; Camera (float, float, int, int, int); };
+#include "game/types/clShadow.h"
 struct CarObject { virtual void v0(); virtual ~CarObject(); char pad004[0xD4-4]; unsigned char stepping; char tail[0x118-0xD5]; CarObject(int, int, float, float, float, int, int, int, int, int, int); };
 static inline int GetCC() { return g_ccClass; }
 static inline int GetChara() { return g_characterId; }
@@ -302,8 +302,8 @@ struct clCGameDN : clCGame {
     clCamera *scene;
     ChallengeGoalCamera *goalCam;
     ItemSlot *itemSlot;
-    Camera *camera;
-    HsdObj *lights;
+    clShadow *shadow;
+    HSD_LObj *lights;
     HUD *hud;
     TimerDisplay *timer;
     GoalLine *lines[3];
@@ -337,6 +337,7 @@ struct HsdObj {
     HsdClassInfo *info;
     unsigned short ref;
 };
+struct HSD_LObj : HsdObj {};
 
 static inline int RefDec(HsdObj *o) {
     int ret = o->ref == (unsigned short)-1;
@@ -392,7 +393,7 @@ clCGameDN::clCGameDN() {
     scene = 0;
     goalCam = 0;
     itemSlot = 0;
-    camera = 0;
+    shadow = 0;
     lights = 0;
     hud = 0;
     timer = 0;
@@ -424,9 +425,9 @@ clCGameDN::clCGameDN() {
     CourseObjectManager_Init();
     env = new InputManager;
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
-    camera = new Camera (lbl_806DAE08, lbl_806DAD88, 0x100, 0x100, (int)lights);
-    SetActiveCamera(0, camera);
-    g_raceCamera = camera;
+    shadow = new clShadow(lbl_806DAE08, lbl_806DAD88, 0x100, 0x100, lights);
+    SetActiveCamera(0, shadow);
+    g_raceCamera = shadow;
     ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr());
     lbl_806D12BC = 0;
@@ -512,8 +513,8 @@ clCGameDN::~clCGameDN() {
     delete car;
     delete itemSlot;
     g_raceCamera = 0;
-    if (camera != 0) {
-        delete camera;
+    if (shadow != 0) {
+        delete shadow;
     }
     if (lights != 0) {
         ObjUnref(lights);

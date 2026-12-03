@@ -1,6 +1,7 @@
 /* Reverse-run minigame: real clCGameWC and compiler-emitted RTTI. */
 #include "game/singleton.h"
 #include "game/types/clCamera.h"
+#include "game/types/clShadow.h"
 #include "game/types/clJobRunner.h"
 struct clCGame : clJobRunner {
     float phase;
@@ -34,7 +35,7 @@ extern void WeatherSystem_Dtor(void *, int);
 extern void fn_80254134(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
-extern unsigned int g_raceCamera;
+extern clShadow *g_raceCamera;
 extern unsigned int g_weatherSystem;
 extern unsigned int lbl_806D109C;
 extern unsigned int g_drawManager;
@@ -68,6 +69,7 @@ struct RCLight {
     RCLightInfo *info;
     unsigned short references;
 };
+struct HSD_LObj : RCLight {};
 
 static inline int RCLightRefDec(RCLight *obj)
 {
@@ -88,7 +90,7 @@ static inline void RCLightUnref(RCLight *obj)
     if (obj && RCLightRefDec(obj))
         RCLightDelete(obj);
 }
-static inline void RCCameraRelease(RCVirtual *camera)
+static inline void RCCameraRelease(clShadow *camera)
 {
     if (camera)
         delete camera;
@@ -306,7 +308,7 @@ extern int IsUraCourseFromSubMode(void);
 extern void ItemObjectManager_Init();
 extern void PreloadEffectResources(int id);
 extern void ProcessSystemTick(int arg);
-extern int HSD_LObjLoadDesc(void *desc);
+extern HSD_LObj *HSD_LObjLoadDesc(void *desc);
 extern void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 extern void Scene3D_SetupProjection(void *scene, float a, float b);
 extern void SetCourseScene3D(void *scene);
@@ -342,7 +344,6 @@ void operator delete(void *p);
 
 typedef struct RCVec { float x, y, z; } RCVec;
 struct RCInputManager { char data[0x37C]; RCInputManager(); };
-struct RCCamera { char data[0x2C]; RCCamera (float a, float b, int w, int h, int target); };
 struct RCCarObject {
     char data[0x118];
     RCCarObject(int disp, int chara, float x, float z, float yaw, int a, int b, int c, int d, int e, int f);
@@ -399,8 +400,8 @@ struct clCGameWC : clCGame {
     virtual void Draw();
     virtual ~clCGameWC();
     RCInputManager *environment;
-    RCCamera *camera;
-    int renderTarget;
+    clShadow *shadow;
+    HSD_LObj *lights;
     RCCarObject *car;
     RCLakituStart *lakitu;
     clCamera *scene;
@@ -428,10 +429,10 @@ clCGameWC::clCGameWC() {
     ItemObjectManager_Init();
     CourseObjectManager_Init();
     environment = new RCInputManager;
-    renderTarget = HSD_LObjLoadDesc(GetCourseDataPtr());
-    camera = new RCCamera (1000.0f, 0.1f, 0x100, 0x100, renderTarget);
-    SetActiveCamera(0, camera);
-    *(RCCamera **)&g_raceCamera = camera;
+    lights = HSD_LObjLoadDesc(GetCourseDataPtr());
+    shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
+    SetActiveCamera(0, shadow);
+    g_raceCamera = shadow;
     ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr());
     lbl_806D12BC = 0;
@@ -695,9 +696,9 @@ clCGameWC::~clCGameWC()
         SetPlayerCarObject(0);
         delete (RCCarVirtual *)car;
         g_raceCamera = 0;
-        RCCameraRelease((RCVirtual *)camera);
-        if ((RCLight *)renderTarget)
-            RCLightUnref((RCLight *)renderTarget);
+        RCCameraRelease(shadow);
+        if (lights)
+            RCLightUnref(lights);
         CourseEnvironment_Dtor(environment, 1);
         fn_80254134(hud, 1);
         if (dirLine)
