@@ -17,7 +17,6 @@ void operator delete(void *p);
 #include "game/types/Trail.h"
 #include "game/types/Shot.h"
 #include "game/types/ShotSet.h"
-#include "game/types/ShotOwner.h"
 
 #include "game/types/ModelPair.h"
 
@@ -240,8 +239,6 @@ extern float lbl_80495A94[];
 void Object_DtorWithGXSync(void *o, int flag);
 void TimeTrial_Render(TimeTrialMode *self);
 TimeTrialMode *TimeTrial_Destroy(TimeTrialMode *self, short flag);
-void Draw__13clCGameDKCoinFv(ShotOwner *self);
-void Update__13clCGameDKCoinFv(ShotOwner *self);
 ModelPair *fn_8012A52C(ModelPair *self, short flag);
 
 #pragma section R ".extab_user"
@@ -383,22 +380,6 @@ struct NkShots : NkVObj {
     char pad4[0x10];
     NkShot shots[6];
 };
-struct NkView {
-    void *vptr;
-    int x4;
-    void *car;
-    void *lakitu;
-    void *env;
-    void *camera;
-    void *goalCam;
-    char pad1c[0xC];
-    void *hud;
-    NkIcons *icons;
-    NkVObj *water;
-    unsigned char active, x35, won;
-    int endDelay, resultFrames, count;
-    NkShots *shots;
-};
 
 extern "C" {
 extern unsigned char lbl_806D1290;
@@ -473,7 +454,7 @@ int NokoNokoChallenge_TransitionToResult(void *);
 void WeatherSystem_Update(void *);
 }
 
-static inline NkRender *NkGetRender(NkView *self) {
+static inline NkRender *NkGetRender(clCGameDK *self) {
     return (NkRender *)CarObject_GetRenderObj(self->car);
 }
 
@@ -533,7 +514,7 @@ static inline void NkFireShot(NkShots *s, NkVec *pos, NkVec *dir) {
     }
 }
 
-static inline void NkCheckHit(NkView *self, NkVec *pos, float radius, NkVec &hit, NkVec &dir, NkVelVec &vel) {
+static inline void NkCheckHit(clCGameDK *self, NkVec *pos, float radius, NkVec &hit, NkVec &dir, NkVelVec &vel) {
     if (NokoNoko_CheckHitAndKill(pos, &hit, radius) == 1) {
         KartItem_GetCarVelocityVec3(self->car, &vel);
         dir.x = hit.x - pos->x;
@@ -543,7 +524,7 @@ static inline void NkCheckHit(NkView *self, NkVec *pos, float radius, NkVec &hit
         dir.x = lbl_806D707C * (lbl_806D7080 * vel.x + dir.x);
         dir.z = lbl_806D707C * (lbl_806D7080 * vel.z + dir.z);
         dir.y = lbl_806D7054;
-        NkShots *shots = self->shots;
+        NkShots *shots = (NkShots *)self->shots;
         NkFireShot(shots, &hit, &dir);
     }
 }
@@ -682,8 +663,7 @@ struct IconSet {
     }
 };
 
-struct ShotVec {
-    float x, y, z;
+struct ShotVec : Vec3 {
     void Zero() { x = y = z = lbl_806D7070; }
 };
 struct CoinShotTrail { int age; ShotVec pos; };
@@ -751,7 +731,7 @@ struct clCGameDKCoin : clCGameCoinBase {
 
 
 
-static inline bool Trail_Spawn(Trail *t, float a, float b)
+static inline bool Trail_Spawn(CoinShotTrail *t, float a, float b)
 {
     if (t->age >= 0) {
         return false;
@@ -772,13 +752,13 @@ clCGameDKCoin::~clCGameDKCoin() {}
 
 void clCGameDKCoin::Update()
 {
-    Shot *s;
-    Trail *trails;
+    CoinShot *s;
+    CoinShotTrail *trails;
     int i;
     int j;
 
     for (i = 0; i < 6; i++) {
-        s = &((ShotSet *)this)->shots[i];
+        s = &shots[i];
         if (s->active) {
             trails = s->trail;
             s->pos.x += s->vel.x;
@@ -825,6 +805,8 @@ void clCGameDKCoin::Update()
     }
 }
 
+/* The shots still go through the ShotSet view: with shots[i] (or a CoinShot
+ * pointer) the trail alpha's fsubs and lfs swap f0/f1 (99.91%). */
 void clCGameDKCoin::Draw()
 {
     for (int i = 0; i < 6; i++) {
@@ -990,7 +972,7 @@ int clCGameDK::Update()
         }
         brake = input->brake();
         int holding = NkShouldHoldBrake(accel, brake);
-        if (NokoNokoChallenge_HandleBrakeInput(((NkView *)this), holding) == 1) {
+        if (NokoNokoChallenge_HandleBrakeInput(this, holding) == 1) {
             accel = lbl_806D7058;
         }
         CarObject_ApplyInput(car, input->steering(), accel, brake, IsRaceStarted());
@@ -1008,7 +990,7 @@ int clCGameDK::Update()
     }
     if (IsRaceStarted() == 1 && g_raceEnded != 1 && KartMovement_CanReceiveItem(CarObject_GetRenderObj(car), 1)) {
         RenderObj_UseItem(CarObject_GetRenderObj(car), 0, 0);
-        NkGetRender(((NkView *)this))->x290 = -1;
+        NkGetRender(this)->x290 = -1;
     }
     Fog_UpdateFromCourseScene3D();
     LakituStart_UpdateCountdown(lakitu);
@@ -1021,7 +1003,7 @@ int clCGameDK::Update()
     pos.z = mtx[2][3];
     NkVelVec vel;
     NkVec target;
-    NkCheckHit(((NkView *)this), &pos, lbl_806D7078, hit, dir, vel);
+    NkCheckHit(this, &pos, lbl_806D7078, hit, dir, vel);
 
     {
         NkSlot *slot = KartItem_GetCurrentISESlot(CarObject_GetRenderObj(car));
@@ -1033,7 +1015,7 @@ int clCGameDK::Update()
                 pos.x = joint->mtx[0][3];
                 pos.y = joint->mtx[1][3];
                 pos.z = joint->mtx[2][3];
-                NkCheckHit(((NkView *)this), &pos, lbl_806D7094, hit, dir, vel);
+                NkCheckHit(this, &pos, lbl_806D7094, hit, dir, vel);
             }
         }
     }
@@ -1046,7 +1028,7 @@ int clCGameDK::Update()
             NokoNoko_StopAllAlive();
             x36 = 1;
             x38 = 30;
-            NkGetRender(((NkView *)this))->x290 = 0;
+            NkGetRender(this)->x290 = 0;
             g_raceEnded = 1;
         } else {
             mtx = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car));
@@ -1062,19 +1044,19 @@ int clCGameDK::Update()
                 Vec3_Normalize(&pos, &pos);
                 float dot = Vec3_Dot(&target, &pos);
                 if (dot > lbl_806D7098) {
-                    NkGetRender(((NkView *)this))->x294 = lbl_806D7070;
+                    NkGetRender(this)->x294 = lbl_806D7070;
                 } else if (dot > lbl_806D709C) {
                     pos.x = mtx[0][0];
                     pos.y = mtx[1][0];
                     pos.z = mtx[2][0];
                     Vec3_Normalize(&pos, &pos);
                     if (Vec3_Dot(&target, &pos) > lbl_806D7070) {
-                        NkGetRender(((NkView *)this))->x294 = lbl_806D7058;
+                        NkGetRender(this)->x294 = lbl_806D7058;
                     } else {
-                        NkGetRender(((NkView *)this))->x294 = lbl_806D7054;
+                        NkGetRender(this)->x294 = lbl_806D7054;
                     }
                 } else {
-                    NkGetRender(((NkView *)this))->x294 = lbl_806D7070;
+                    NkGetRender(this)->x294 = lbl_806D7070;
                 }
             }
         }
@@ -1090,7 +1072,7 @@ int clCGameDK::Update()
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 NokoNoko_StopAllAlive();
-                NkGetRender(((NkView *)this))->x290 = 0;
+                NkGetRender(this)->x290 = 0;
                 g_raceEnded = 1;
             }
         }
@@ -1117,19 +1099,19 @@ int clCGameDK::Update()
                     SetCoinCount(coins);
                 }
                 if (x36 != 0) {
-                    HudManager_ShowChallengeResult(hud, 1, NokoNokoChallenge_CalcResultText(((NkView *)this), 1, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
+                    HudManager_ShowChallengeResult(hud, 1, NokoNokoChallenge_CalcResultText(this, 1, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
                     ((NkIcons *)icons)->exiting = 1;
                     KartMovement_ResetOnGoal(CarObject_GetRenderObj(car));
                 } else {
-                    HudManager_ShowChallengeResult(hud, 0, NokoNokoChallenge_CalcResultText(((NkView *)this), 0, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
+                    HudManager_ShowChallengeResult(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
                     ((NkIcons *)icons)->exiting = 1;
                     KartMovement_ResetOnTimeout(CarObject_GetRenderObj(car));
                 }
-                NokoNokoChallenge_SaveResult(((NkView *)this), coins, x36);
+                NokoNokoChallenge_SaveResult(this, coins, x36);
                 Object_SetByte10_Return1(scene, 1);
                 g_lakituStartAnimDone = 0;
             } else if (HudManager_ResultOverlayDone(hud)) {
-                return NokoNokoChallenge_TransitionToResult(((NkView *)this));
+                return NokoNokoChallenge_TransitionToResult(this);
             }
             x3C++;
         }

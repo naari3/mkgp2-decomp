@@ -1,3 +1,15 @@
+/* Time-attack ranking password: 25 characters of 5 bits each, shown on the
+ * accolade screen and printed on the card receipt.
+ * Names: clCSSceneAccoladeTA prints "password : %s" from TaPassword_GetText
+ * and then "chara :%d", "class :%d", "stage :%d", "type  :%d", "dir   :%d",
+ * "record:%f" from the getters; the parameter names of TaPassword_Build follow
+ * its two callers (chara, kart, cc, cup, long round, reverse, coins), which
+ * agree with the fields the getters read back (5 chara, 6 class - 1,
+ * 8 stage - 1, 9 type, 10 dir, 11..16 the time digits). */
+/* The packed bits and both texts live here, in the order this file first uses
+ * them (bits, text, saved text). The readers in TaPassword_Read.c touch the
+ * saved text first, so they cannot be part of this translation unit: merged
+ * into one file the two texts change places in .bss. */
 extern signed long long OSGetTime(void);
 #define OSTicksToMilliseconds(ticks) ((ticks) / ((*(unsigned long *)0x800000F8 / 4) / 1000))
 #include "game/CardEncodePrivate.h"
@@ -106,15 +118,17 @@ static inline unsigned char ShufflePacked(unsigned int seed) {
     return schedule;
 }
 
-/* Time-attack ranking password: 25 characters of 5 bits each, shown on the
- * accolade screen and printed on the card receipt.
- * Names: clCSSceneAccoladeTA prints "password : %s" from TaPassword_GetText
- * and then "chara :%d", "class :%d", "stage :%d", "type  :%d", "dir   :%d",
- * "record:%f" from the getters; the parameter names of TaPassword_Build follow
- * its two callers (chara, kart, cc, cup, long round, reverse, coins), which
- * agree with the fields the getters read back (5 chara, 6 class - 1,
- * 8 stage - 1, 9 type, 10 dir, 11..16 the time digits). */
-#pragma exceptions on
+extern unsigned char g_taPasswordValid;
+extern unsigned char g_taPasswordSaved;
+
+static inline void FillBytes(unsigned char *p, unsigned char v, int n) {
+    int i;
+    for (i = 0; i < n; i++) {
+        p[i] = v;
+    }
+}
+
+#pragma push
 #pragma use_lmw_stmw on
 void TaPassword_Build(const unsigned short *name, int chara, int kart,
                  int ccClass, int cup, int longRound, int reverse, unsigned int coins,
@@ -178,4 +192,11 @@ void TaPassword_Build(const unsigned short *name, int chara, int kart,
         EncodeText(g_taPasswordSavedText);
     }
 }
+#pragma pop
 
+
+void TaPassword_Clear(void) {
+    g_taPasswordValid = 0;
+    FillBytes(g_taPasswordBits, 0, 25);
+    FillBytes(g_taPasswordText, 0, 0x1a);
+}
