@@ -208,22 +208,22 @@ extern char lbl_806D2CDC[];
 extern char lbl_806D2CE4[];
 extern char lbl_806D2CEC[];
 extern char lbl_806D2CF4[];
-static const char * CardCreate_Page_data_803FBF80[3] = {
+static const char * s_cardCreateCc0Names[3] = {
     (const char *)&lbl_806D2C70,
     (const char *)&lbl_806D2C74,
     (const char *)&lbl_8030E598,
 };
-static const char * lbl_803FBF8C[3] = {
+static const char * s_cardCreateCc1Names[3] = {
     (const char *)&lbl_806D2C70,
     (const char *)&lbl_806D2C7C,
     (const char *)&lbl_8030E5A4,
 };
-static const char * lbl_803FBF98[3] = {
+static const char * s_cardCreateCc2Names[3] = {
     (const char *)&lbl_806D2C70,
     (const char *)&lbl_806D2C84,
     (const char *)&lbl_8030E5B0,
 };
-static const char * lbl_803FBFA4[13] = {
+static const char * s_cardCreateCharacterNames[13] = {
     (const char *)&lbl_806D2C9C,
     (const char *)&lbl_806D2CA4,
     (const char *)&lbl_806D2CAC,
@@ -238,7 +238,7 @@ static const char * lbl_803FBFA4[13] = {
     (const char *)&lbl_806D2CE4,
     (const char *)&lbl_806D2CEC,
 };
-static int lbl_803FBFD8[16] = {
+static int s_cardCreateWins[16] = {
     (int)0x0,
     (int)0x4,
     (int)0x9,
@@ -405,7 +405,7 @@ struct MenuItem g_handleInitItems[8] = {
     {2, 11, lbl_8030EF24},
     {0, 0, 0},
 };
-void *SwitchTest_Page_data_803FC654[45] = {
+void *g_switchTestMenuItems[45] = {
     (void *)0x3,
     (void *)0x1,
     (void *)&lbl_8030EDE0,
@@ -1480,7 +1480,7 @@ extern const float lbl_806D2D44, lbl_806D2D70, lbl_806D2D74;
 int OperationTime_Page(TestPage *, int, int);
 int NetDiag_QualityPage(TestPage *self, int phase, int arg)
 {
-char *tables = (*(char (*)[])&CardCreate_Page_data_803FBF80);
+char *tables = (*(char (*)[])&s_cardCreateCc0Names);
 if (phase == 0) self->cursor = 0;
 if (phase == 1) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
@@ -1661,7 +1661,7 @@ int NetDiag_CounterPage(TestPage *, int, int);
 
 extern "C"int Stats_PacketStats_UI(TestPage *self, int phase, int unused)
 {
-char *tables = (*(char (*)[])&CardCreate_Page_data_803FBF80);
+char *tables = (*(char (*)[])&s_cardCreateCc0Names);
 if (phase == 0) self->cursor = 0;
 if (phase == 1) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
@@ -1767,7 +1767,7 @@ return stats[0x2AC/4] + stats[0x2B0/4] + stats[0x2B4/4];
 }
 int NetDiag_PacketPage(TestPage *self, int phase, int arg)
 {
-char *tables = (*(char (*)[])&CardCreate_Page_data_803FBF80);
+char *tables = (*(char (*)[])&s_cardCreateCc0Names);
 if (phase == 0) self->cursor = 0;
 if (phase == 1) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
@@ -2317,10 +2317,10 @@ unsigned char extra;
 extern "C"{
 
 extern const float lbl_806D2D44;
-extern const char *CardCreate_Page_data_806CEF28[2];
-extern const char *CardCreate_Page_data_806CEF30[2];
-extern const char *CardCreate_Page_data_806CEF38[2];
-extern const char *CardCreate_Page_data_806CEF40[2];
+extern const char *g_cardCreateUsedNames[2];
+extern const char *g_cardCreateGoldNames[2];
+extern const char *g_cardCreateLocTestNames[2];
+extern const char *g_cardCreateItemModeNames[2];
 extern const char lbl_806D2D68[5];
 extern const char lbl_806D2DB0[2];
 extern PlayerData g_playerData;
@@ -2420,7 +2420,7 @@ coins = 0;
 coins = st->coins * 100 - 1;
 }
 PlayerData_Construct(&g_playerData, st->character, st->cc[0], st->cc[1], st->cc[2],
-st->flag[0], st->flag[1], st->flag[2], lbl_803FBFD8[st->rank],
+st->flag[0], st->flag[1], st->flag[2], s_cardCreateWins[st->rank],
 coins, st->extra);
 card_save_trigger(0);
 st->phase = 1;
@@ -2449,21 +2449,21 @@ text = self->text;
 if (text != 0) {
 st = self->createState;
 DrawText(text, 0xE, 0x18, 7, lbl_806D2D44, pool + 0x1F50);
-DrawText(text, 0x1C, 0x48, 7, lbl_806D2D44, pool + 0x1F5C, lbl_803FBFA4[st->character]);
-DrawText(text, 0x1C, 0x60, 7, lbl_806D2D44, pool + 0x1F70, CardCreate_Page_data_803FBF80[st->cc[0]]);
-DrawText(text, 0x1C, 0x78, 7, lbl_806D2D44, pool + 0x1F84, lbl_803FBF8C[st->cc[1]]);
-DrawText(text, 0x1C, 0x90, 7, lbl_806D2D44, pool + 0x1F98, lbl_803FBF98[st->cc[2]]);
-DrawText(text, 0x1C, 0xA8, 7, lbl_806D2D44, pool + 0x1FAC, CardCreate_Page_data_806CEF28[st->flag[0] != 0]);
-DrawText(text, 0x1C, 0xC0, 7, lbl_806D2D44, pool + 0x1FC0, CardCreate_Page_data_806CEF30[st->flag[1] != 0]);
-DrawText(text, 0x1C, 0xD8, 7, lbl_806D2D44, pool + 0x1FD4, CardCreate_Page_data_806CEF38[st->flag[2] != 0]);
-DrawText(text, 0x1C, 0xF0, 7, lbl_806D2D44, pool + 0x1FE8, lbl_803FBFD8[st->rank]);
+DrawText(text, 0x1C, 0x48, 7, lbl_806D2D44, pool + 0x1F5C, s_cardCreateCharacterNames[st->character]);
+DrawText(text, 0x1C, 0x60, 7, lbl_806D2D44, pool + 0x1F70, s_cardCreateCc0Names[st->cc[0]]);
+DrawText(text, 0x1C, 0x78, 7, lbl_806D2D44, pool + 0x1F84, s_cardCreateCc1Names[st->cc[1]]);
+DrawText(text, 0x1C, 0x90, 7, lbl_806D2D44, pool + 0x1F98, s_cardCreateCc2Names[st->cc[2]]);
+DrawText(text, 0x1C, 0xA8, 7, lbl_806D2D44, pool + 0x1FAC, g_cardCreateUsedNames[st->flag[0] != 0]);
+DrawText(text, 0x1C, 0xC0, 7, lbl_806D2D44, pool + 0x1FC0, g_cardCreateGoldNames[st->flag[1] != 0]);
+DrawText(text, 0x1C, 0xD8, 7, lbl_806D2D44, pool + 0x1FD4, g_cardCreateLocTestNames[st->flag[2] != 0]);
+DrawText(text, 0x1C, 0xF0, 7, lbl_806D2D44, pool + 0x1FE8, s_cardCreateWins[st->rank]);
 if (st->coins <= 0) {
 coins = 0;
 } else {
 coins = st->coins * 100 - 1;
 }
 DrawText(text, 0x1C, 0x108, 7, lbl_806D2D44, pool + 0x1FFC, coins);
-DrawText(text, 0x1C, 0x120, 7, lbl_806D2D44, pool + 0x2010, CardCreate_Page_data_806CEF40[st->extra != 0]);
+DrawText(text, 0x1C, 0x120, 7, lbl_806D2D44, pool + 0x2010, g_cardCreateItemModeNames[st->extra != 0]);
 DrawText(text, 0x1C, 0x138, 7, lbl_806D2D44, lbl_806D2D68);
 if (st->cursor == 10) {
 y = 0x138;
@@ -5084,7 +5084,7 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
                 DrawText(self->text, 0x15E, 0x120, 7, 1.0f, lbl_806D2D94);
             }
         }
-        SwitchTest_DrawItems((TestPage *)self, (*(MenuItem(*)[]) & SwitchTest_Page_data_803FC654), -1);
+        SwitchTest_DrawItems((TestPage *)self, (*(MenuItem(*)[]) & g_switchTestMenuItems), -1);
     }
     return 1;
 }

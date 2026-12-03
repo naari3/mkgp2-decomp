@@ -24,7 +24,7 @@ extern const float lbl_806D4E58;
 extern const float lbl_806D4E5C;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
-extern unsigned int Tachometer_data_80411E20[];
+extern unsigned int g_tachGlyphRes[];
 extern unsigned int g_tachSprites[];
 
 /* --- function index (1 fns, .text 0x800AB324..0x800AB6BC) ---
@@ -37,7 +37,7 @@ static inline int Tach_GlyphRes(int glyph) {
     if (glyph < 0 || glyph >= 38) {
         return 0;
     }
-    return ((int (*)[2])Tachometer_data_80411E20)[glyph][TACH_UNIT];
+    return ((int (*)[2])g_tachGlyphRes)[glyph][TACH_UNIT];
 }
 
 #pragma exceptions on

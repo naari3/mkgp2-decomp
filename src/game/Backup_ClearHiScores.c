@@ -14,7 +14,7 @@ extern int g_backupBusy;           /* backup busy */
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern const float lbl_806D2EB4;   /* 599.999f */
-extern const wchar *Backup_ClearHiScores_data_803FDF70[9];
+extern const wchar *g_defaultHiScoreNames[9];
 extern const int Backup_ClearHiScores_rodata_8031128C[9];
 extern unsigned int wcslen(const wchar *s);
 
@@ -49,8 +49,8 @@ int Backup_ClearHiScores(void)
                             rec->name[3] = 0;
                             rec->name[4] = 0;
                             rec->name[5] = 0;
-                            for (c = 0; c < wcslen(Backup_ClearHiScores_data_803FDF70[course]) && c < 5; c++) {
-                                rec->name[c] = Backup_ClearHiScores_data_803FDF70[course][c];
+                            for (c = 0; c < wcslen(g_defaultHiScoreNames[course]) && c < 5; c++) {
+                                rec->name[c] = g_defaultHiScoreNames[course][c];
                             }
                             rec->kart = Backup_ClearHiScores_rodata_8031128C[course];
                             rec->extra[0] = 0;

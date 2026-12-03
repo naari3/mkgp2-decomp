@@ -114,13 +114,13 @@ extern const float lbl_806D47A4, lbl_806D47A8, lbl_806D47AC, lbl_806D47C0, lbl_8
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_ccClass;
 extern int g_itemChoiceMode, g_vsMyPcb, g_vsMasterPcb, lbl_806D129C;
 extern unsigned char g_vsRandSeed[4];
-extern int VSMode_FrameUpdate_bss_806D12EC, VSMode_FrameUpdate_bss_806D12FC, lbl_806D1050, g_kartStartSlot;
+extern int g_vsKartSlot, g_vsSyncPhase, lbl_806D1050, g_kartStartSlot;
 extern int g_sceneTransitionTimer, g_finalRacePosition, g_currentLap, g_raceResultCode;
-extern int VSMode_Init_bss_806D1304, VSMode_Init_bss_806D1308, VSMode_FrameUpdate_bss_806D1300, g_totalLaps;
+extern int VSMode_Init_bss_806D1304, VSMode_Init_bss_806D1308, g_vsFramesSinceFinish, g_totalLaps;
 extern int g_raceFrameCounterLo2digits, g_roundIndex, g_gameMode, g_humanPlayerCount;
 extern unsigned char g_isCommHost, g_namCamFlag, g_lakituStartAnimDone, g_raceEnded;
 extern unsigned char g_finalLapBannerShown, g_lapChangePending, VSMode_FrameUpdate_data_806CF148, lbl_806D12E8;
-extern unsigned char VSMode_FrameUpdate_bss_806D1318, VSMode_FrameUpdate_bss_806D1319, VSMode_FrameUpdate_bss_806D131C[4], g_roundItemChoices[3];
+extern unsigned char g_vsReadySent, VSMode_FrameUpdate_bss_806D1319, VSMode_FrameUpdate_bss_806D131C[4], g_roundItemChoices[3];
 extern float g_bestLapTime, g_currentLapTime, g_totalRaceTime, g_raceTimeRemaining, g_lapBonusTimeDelta;
 extern unsigned int *HSD_RandSeedPtr;
 extern void* g_rankLog;
@@ -226,7 +226,7 @@ void VSMode_Init(void* self_)
     CoinSystem_Init(0, 2);
 
     PcbLinkSlot* table = g_pcbLinkSlots;
-    VSMode_FrameUpdate_bss_806D12FC = 0;
+    g_vsSyncPhase = 0;
     g_vsMyPcb = (signed char)g_backupData.cabinet - 1;
     g_vsMasterPcb = g_localPcbRole - 2;
     int i;
@@ -246,8 +246,8 @@ void VSMode_Init(void* self_)
     for (i = 0; i < 4; ++i)
         if (table[i].hdr.bytes.head.role ==
             table[g_vsMyPcb].hdr.bytes.head.role && i == g_vsMyPcb)
-            VSMode_FrameUpdate_bss_806D12EC = packet[i + 9];
-    g_kartStartSlot = VSMode_FrameUpdate_bss_806D12EC;
+            g_vsKartSlot = packet[i + 9];
+    g_kartStartSlot = g_vsKartSlot;
     ProcessSystemTick("OK setting!");
 
     for (i = 0; i < 4; ++i) {
@@ -300,10 +300,10 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK Player car center!");
     if (SyncSlot_GetHostSend())
         ((VSHostFlags*)(SyncSlot_GetHostSend() + 2))->ready = 0;
-    self->lakitu = new LakituStart("jyugemu_start.dat", VSMode_FrameUpdate_bss_806D12EC,
+    self->lakitu = new LakituStart("jyugemu_start.dat", g_vsKartSlot,
         lbl_806D47A4, lbl_806D47A4, lbl_806D47A4);
     LakituStart_SetCountdownHoldFrames(self->lakitu, 0x4E20);
-    self->scene = new clCamera((const char *)*GetKartModelNameEntry(GetKartSlotCharId(VSMode_FrameUpdate_bss_806D12EC), -1));
+    self->scene = new clCamera((const char *)*GetKartModelNameEntry(GetKartSlotCharId(g_vsKartSlot), -1));
     self->flag = new JyugemuFlag(self->scene);
     self->reverseFlag = new JyugemuReverseFlag(g_playerRenderObj);
     self->lapBanner = new FinalLapBanner(g_playerRenderObj);
@@ -394,7 +394,7 @@ void VSMode_Init(void* self_)
     VSMode_Init_bss_806D1308 = 0;
     VSMode_FrameUpdate_data_806CF148 = 1;
     lbl_806D12E8 = 0;
-    VSMode_FrameUpdate_bss_806D1300 = 0;
+    g_vsFramesSinceFinish = 0;
     g_totalLaps = row[-1][g_ccClass][g_longRoundFlag].laps;
     g_raceTimeRemaining = row[-1][g_ccClass][g_longRoundFlag].remaining;
     g_lapBonusTimeDelta = row[-1][g_ccClass][g_longRoundFlag].bonus;
@@ -446,7 +446,7 @@ void VSMode_Init(void* self_)
     }
     }
     ProcessSystemTick("OK ENEMY Item Model load!");
-    VSMode_FrameUpdate_bss_806D1318 = 0;
+    g_vsReadySent = 0;
     VSMode_FrameUpdate_bss_806D1319 = 1;
     unsigned long long time = OSGetTime();
     for (i = 0; i < 4; ++i) {
@@ -590,21 +590,21 @@ extern "C" {
 extern int g_currentSceneState;
 extern unsigned char g_isCommHost;
 extern unsigned int *HSD_RandSeedPtr;
-extern int lbl_806D134C;
+extern int g_tamagoPickCursor;
 extern int lbl_806D1350;
 extern int VSMode_FrameUpdate_bss_806D1310;
 extern int lbl_806D1314;
 extern unsigned char g_raceEnded;
 extern PlayerData g_playerData;
 extern unsigned char g_pcbLinkError;
-extern unsigned char VSMode_FrameUpdate_bss_806D1318;
+extern unsigned char g_vsReadySent;
 extern unsigned char VSMode_FrameUpdate_bss_806D1319;
 extern void *g_rankLog;
 extern int g_finalRacePosition;
 extern int g_sceneTransitionTimer;
 extern unsigned char VSMode_FrameUpdate_data_806CF148;
 extern float g_raceTimeRemaining;
-extern int VSMode_FrameUpdate_bss_806D12FC;
+extern int g_vsSyncPhase;
 extern AIItemSlot g_aiItemSlots[];
 extern int g_ccClass;
 extern int g_vsMyPcb;
@@ -619,8 +619,8 @@ extern float g_totalRaceTime;
 extern unsigned char g_finalLapBannerShown;
 extern int g_raceResultCode;
 extern unsigned char g_hitMessageEnabled;
-extern int VSMode_FrameUpdate_bss_806D12EC;
-extern int VSMode_FrameUpdate_bss_806D1300;
+extern int g_vsKartSlot;
+extern int g_vsFramesSinceFinish;
 extern unsigned char g_lakituStartAnimDone;
 extern unsigned char g_lapChangePending;
 extern unsigned char g_ezTopUseMenuSystem;
@@ -773,7 +773,7 @@ static inline void VsSeedRandom(void)
     HSD_RandSeedPtr = (unsigned int *)g_vsRandSeed;
     *HSD_RandSeedPtr = SyncSlot_GetRecv()[0x1b];
     Rand_SetSeedDebug(SyncSlot_GetRecv()[0x1b]);
-    lbl_806D134C = SyncSlot_GetRecv()[0x1b];
+    g_tamagoPickCursor = SyncSlot_GetRecv()[0x1b];
     lbl_806D1350 = SyncSlot_GetRecv()[0x1b];
     ReplayRandCursor_Reset(REG_ARGS1(0)); /* the callee ignores its parameter */
 }
@@ -887,8 +887,8 @@ int clGameBattle::Update()
     if (SyncSlot_GetHostSend() != 0) {
         Race_PerFrameTickAndAudio();
     }
-    if (!VSMode_FrameUpdate_bss_806D1318 && Live_IsConnectReady()) {
-        VSMode_FrameUpdate_bss_806D1318 = 1;
+    if (!g_vsReadySent && Live_IsConnectReady()) {
+        g_vsReadySent = 1;
         if (SyncSlot_GetHostSend() != 0) {
             ((VsSyncBits *)SyncSlot_GetHostSend())->ready = 1;
         }
@@ -947,8 +947,8 @@ int clGameBattle::Update()
     }
 
     int n = ((VsSyncBits *)SyncSlot_GetRecv())->phase;
-    if (n != VSMode_FrameUpdate_bss_806D12FC) {
-        VSMode_FrameUpdate_bss_806D12FC = n;
+    if (n != g_vsSyncPhase) {
+        g_vsSyncPhase = n;
         if (n == 3) {
             WeatherSystem_StartRace();
         }
@@ -1249,9 +1249,9 @@ int clGameBattle::Update()
             CoinJumpFlasher_SetArmed(g_carObjects[g_vsMyPcb], 0);
             ItemSelect_Reset(g_itemSelects[g_vsMyPcb], 0);
             g_finalRacePosition = g_playerRenderObj->airState;
-            RaceResult_StoreLatest(GetKartSlotCharId(VSMode_FrameUpdate_bss_806D12EC), g_finalRacePosition, g_bestLapTime,
+            RaceResult_StoreLatest(GetKartSlotCharId(g_vsKartSlot), g_finalRacePosition, g_bestLapTime,
                                    g_totalRaceTime);
-            g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(VSMode_FrameUpdate_bss_806D12EC), g_finalRacePosition,
+            g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(g_vsKartSlot), g_finalRacePosition,
                                                            g_bestLapTime, g_totalRaceTime);
             SetRaceResultLatestPtr(REG_ARGS1((void *)g_raceResultCode)); /* r3 still holds the rank just stored */
             HudManager_ShowFinish(hud);
@@ -1265,7 +1265,7 @@ int clGameBattle::Update()
             CoinEvent_PlayResultSE(g_carObjects[g_vsMyPcb], g_finalRacePosition);
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
-            VSMode_FrameUpdate_bss_806D1300++;
+            g_vsFramesSinceFinish++;
             stats = VsTitleStats();
             if (stats != 0) {
                 RankLog_SetRaceResult(stats, GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
@@ -1282,8 +1282,8 @@ int clGameBattle::Update()
             }
             g_lapChangePending = 0;
         }
-    } else if (VSMode_FrameUpdate_bss_806D1300 != 0) {
-        VSMode_FrameUpdate_bss_806D1300++;
+    } else if (g_vsFramesSinceFinish != 0) {
+        g_vsFramesSinceFinish++;
     }
 
     HUD_FrameUpdate(hud);

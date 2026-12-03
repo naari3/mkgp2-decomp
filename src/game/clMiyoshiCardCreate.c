@@ -49,25 +49,25 @@ extern const char lbl_806D2A28[], lbl_806D2A2C[], lbl_806D2A34[], lbl_806D2A3C[]
 extern void card_eject_init(), card_eject_state_machine(), card_send_cleaning_cmd_init(),
     card_cleaning_state_machine(), card_send_read_cmd_init_dup_unused(), card_read_state_machine(),
     Sci2Card_WriteTrackData_StartFlow(), Sci2Card_WriteTrackData_PollState();
-extern const char *clMiyoshiCardCreate_Draw_data_803F9E18[3] = { lbl_806D2A28, lbl_806D2A2C, lbl_802EE028 };
+extern const char *sMiyCC0[3] = { lbl_806D2A28, lbl_806D2A2C, lbl_802EE028 };
 static const char *sMiyCC1[3] = { lbl_806D2A28, lbl_806D2A34, lbl_802EE034 };
 static const char *sMiyCC2[3] = { lbl_806D2A28, lbl_806D2A3C, lbl_802EE040 };
 static const char *sMiyChara[13] = {
     lbl_806D2A54, lbl_806D2A5C, lbl_806D2A64, lbl_806D2A6C, lbl_806D2A74, lbl_806D2A7C, lbl_802EE074, lbl_806D2A84, lbl_806D2A8C, lbl_802EE080, lbl_806D2A94, lbl_806D2A9C, lbl_806D2AA4
 };
-int clMiyoshiCardCreate_Tick_data_803F9E70[16] = { 0, 4, 9, 14, 19, 24, 29, 34, 39, 44, 49, 59, 69, 79, 89, 99 };
+int sMiyWins[16] = { 0, 4, 9, 14, 19, 24, 29, 34, 39, 44, 49, 59, 69, 79, 89, 99 };
 struct MiyoshiCardCmd { void (*init)(); void (*poll)(); const char *name; };
-struct MiyoshiCardCmd lbl_803F9EB0[4] = {
+struct MiyoshiCardCmd sMiyCardCmds[4] = {
     { card_eject_init, card_eject_state_machine, lbl_806D2B38 },
     { card_send_cleaning_cmd_init, card_cleaning_state_machine, lbl_806D2B40 },
     { card_send_read_cmd_init_dup_unused, card_read_state_machine, lbl_806D2B48 },
     { Sci2Card_WriteTrackData_StartFlow, Sci2Card_WriteTrackData_PollState, lbl_806D2B50 },
 };
 extern const char lbl_806D2A44[], lbl_806D2A48[], lbl_806D2A4C[];
-const char *clMiyoshiCardCreate_Draw_data_806CEEC0[2] = { lbl_806D2A44, lbl_806D2A48 };
-const char *clMiyoshiCardCreate_Draw_data_806CEEC8[2] = { lbl_802EE04C, lbl_802EE058 };
-const char *clMiyoshiCardCreate_Draw_data_806CEED0[2] = { lbl_806D2A4C, lbl_802EE064 };
-const char *clMiyoshiCardCreate_Draw_data_806CEED8[2] = { lbl_802EE08C, lbl_802EE09C };
+const char *sMiyUsedNames[2] = { lbl_806D2A44, lbl_806D2A48 };
+const char *sMiyGoldNames[2] = { lbl_802EE04C, lbl_802EE058 };
+const char *sMiyLocTestNames[2] = { lbl_806D2A4C, lbl_802EE064 };
+const char *sMiyItemModeNames[2] = { lbl_802EE08C, lbl_802EE09C };
 /* Only observed lifetime/layout: 4B mode, 44B state, 216B display context. */
 C_REGION_END
 #pragma cplusplus on
@@ -200,7 +200,7 @@ int clMiyoshi::Update() {
                     points = state->points * 100 - 1;
                 }
                 PlayerData_Construct(&g_playerData, state->character, state->cc0, state->cc1, state->cc2, state->flag0,
-                                     state->flag1, state->flag2, clMiyoshiCardCreate_Tick_data_803F9E70[state->kart], points, state->flag3);
+                                     state->flag1, state->flag2, sMiyWins[state->kart], points, state->flag3);
                 card_save_trigger(0);
                 state->status = 1;
                 break;
@@ -237,20 +237,20 @@ static inline void Miyoshi_DrawMenu(MiyoshiDisplay *context) {
     state = g_miyoshiState;
     DrawText(context, 14, 24, 7, lbl_806D2B58, "CARD CREATE");
     DrawText(context, 28, 72, 7, lbl_806D2B58, "CHR           %s", sMiyChara[state->character]);
-    DrawText(context, 28, 96, 7, lbl_806D2B58, "50CC CLEAR    %s", clMiyoshiCardCreate_Draw_data_803F9E18[state->cc0]);
+    DrawText(context, 28, 96, 7, lbl_806D2B58, "50CC CLEAR    %s", sMiyCC0[state->cc0]);
     DrawText(context, 28, 120, 7, lbl_806D2B58, "100CC CLEAR   %s", sMiyCC1[state->cc1]);
     DrawText(context, 28, 144, 7, lbl_806D2B58, "150CC CLEAR   %s", sMiyCC2[state->cc2]);
-    DrawText(context, 28, 168, 7, lbl_806D2B58, "USED          %s", clMiyoshiCardCreate_Draw_data_806CEEC0[state->flag0 != 0]);
-    DrawText(context, 28, 192, 7, lbl_806D2B58, "GOLD          %s", clMiyoshiCardCreate_Draw_data_806CEEC8[state->flag1 != 0]);
-    DrawText(context, 28, 216, 7, lbl_806D2B58, "LOCATION TEST %s", clMiyoshiCardCreate_Draw_data_806CEED0[state->flag2 != 0]);
-    DrawText(context, 28, 240, 7, lbl_806D2B58, "WINS          %d", clMiyoshiCardCreate_Tick_data_803F9E70[state->kart]);
+    DrawText(context, 28, 168, 7, lbl_806D2B58, "USED          %s", sMiyUsedNames[state->flag0 != 0]);
+    DrawText(context, 28, 192, 7, lbl_806D2B58, "GOLD          %s", sMiyGoldNames[state->flag1 != 0]);
+    DrawText(context, 28, 216, 7, lbl_806D2B58, "LOCATION TEST %s", sMiyLocTestNames[state->flag2 != 0]);
+    DrawText(context, 28, 240, 7, lbl_806D2B58, "WINS          %d", sMiyWins[state->kart]);
     if (state->points <= 0) {
         points = 0;
     } else {
         points = state->points * 100 - 1;
     }
     DrawText(context, 28, 264, 7, lbl_806D2B58, "MILAGE        %d", points);
-    DrawText(context, 28, 288, 7, lbl_806D2B58, "NORMAL ITEM   %s", clMiyoshiCardCreate_Draw_data_806CEED8[state->flag3 != 0]);
+    DrawText(context, 28, 288, 7, lbl_806D2B58, "NORMAL ITEM   %s", sMiyItemModeNames[state->flag3 != 0]);
     DrawText(context, 28, 312, 7, lbl_806D2B58, lbl_806D2B5C);
     if (state->selection == 10) {
         y = 312;

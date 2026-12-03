@@ -103,7 +103,7 @@ extern void PlayerData_IncPlayCount(PlayerData *p);
 extern RankEntry *RaceResult_GetRankEntry(int i);
 extern void DebugPrintf(const char *fmt, ...);
 void DetermineTitle(unsigned char arg);
-extern char *RankLog_data_806CF1E8;
+extern char *g_rankLogEmptyText;
 extern char lbl_806D4A44[4];
 extern char lbl_806D4DD8[5];
 extern char lbl_806D4DE0[7];
@@ -344,7 +344,7 @@ static inline unsigned char IsLocalSlot(int slot)
 static inline char *NameStr(int name)
 {
     if (name < 0 || name >= 0x26) {
-        return RankLog_data_806CF1E8;
+        return g_rankLogEmptyText;
     }
     if (isJapanese() == 0) {
         return g_titleNames[name].en;
@@ -356,7 +356,7 @@ static inline char *NameStr(int name)
 static inline char *TitleStr(int title)
 {
     if (title < 0 || title >= 0xBB) {
-        return RankLog_data_806CF1E8;
+        return g_rankLogEmptyText;
     }
     if (isJapanese() == 0) {
         return RankLog_titleEntries[title].en;

@@ -1,5 +1,79 @@
+#pragma auto_inline off
 #include "game/objview/item_state_private.h"
 #include "game/StarItemPrivate.h"
+
+typedef struct BurstVec3 { float x, y, z; } BurstVec3;
+typedef struct BurstItem {
+    unsigned char pad00[0x9C];
+    void *driver;
+    BurstVec3 position;
+} BurstItem;
+typedef struct BurstEffect {
+    unsigned char pad00[0x10];
+    int state;
+    unsigned char pad14[0x78];
+    BurstVec3 position;
+    unsigned char pad98[0xC];
+    BurstVec3 velocity;
+    unsigned char padB0[0x1C];
+    void *trackedDriver;
+    unsigned char padD0[0x4C];
+    void *owner;
+} BurstEffect;
+
+extern BurstEffect *DrawEffect_SpawnDirect(void (*update)(BurstEffect *));
+extern void Effect_DustScatter_Update(BurstEffect *);
+extern void Effect_HitFlash_Update(BurstEffect *);
+extern void Vec3_Copy(void *, void *);
+extern void GetSpawnPosition(void *, float, float, float);
+extern void Vec2_RotateX(BurstVec3 *, const BurstVec3 *, float);
+extern void Vec2_RotateY(void *, void *, float);
+extern float BuildOrientationFromYaw(float);
+extern float Rand_RangeFloat(float, float);
+extern const float lbl_806D63F8, lbl_806D63FC, lbl_806D6400;
+extern const float lbl_806D6404, lbl_806D6408, lbl_806D640C;
+extern const float lbl_806D6410, lbl_806D6414, lbl_806D6418, lbl_806D641C;
+
+void Item_SpawnHitBurstParticles(BurstItem *item, BurstItem *other, signed char kind, float yaw) {
+    BurstEffect *effect;
+    int count = 1;
+    int signedKind;
+    int i;
+    BurstVec3 velocity;
+
+    if (kind != 3) count = 5;
+    signedKind = kind;
+    for (i = 0; i < count; i++) {
+        if (signedKind != 2) {
+            effect = (void *)DrawEffect_SpawnDirect(Effect_DustScatter_Update);
+        } else {
+            effect = (void *)DrawEffect_SpawnDirect(Effect_HitFlash_Update);
+        }
+        if (effect != 0) {
+            effect->state = 2;
+            Vec3_Copy(&effect->position, &item->position);
+            GetSpawnPosition(&velocity, 0.0f, 0.0f, Rand_RangeFloat(lbl_806D63FC, lbl_806D6400));
+            switch (signedKind) {
+            case 0:
+            case 3:
+                Vec2_RotateX(&velocity, &velocity, lbl_806D6404 * Rand_RangeFloat(lbl_806D6408, lbl_806D640C));
+                Vec2_RotateY(&velocity, &velocity, lbl_806D6404 * Rand_RangeFloat(lbl_806D6410, lbl_806D6414));
+                break;
+            case 1:
+                Vec2_RotateX(&velocity, &velocity, lbl_806D6404 * Rand_RangeFloat(lbl_806D6408, lbl_806D640C));
+                Vec2_RotateY(&velocity, &velocity, BuildOrientationFromYaw(yaw + lbl_806D6404 * Rand_RangeFloat(lbl_806D6418, lbl_806D641C)));
+                break;
+            case 2:
+                GetSpawnPosition(&velocity, lbl_806D63F8, lbl_806D63F8, lbl_806D63F8);
+                break;
+            }
+            Vec3_Copy(&effect->velocity, &velocity);
+            effect->owner = other->driver;
+            if (kind == 2) effect->trackedDriver = item->driver;
+        }
+    }
+}
+
 /* === extracted from auto_StarItem_BoundToVict_text === */
 /* Copy into the TU between forward decls and function bodies; */
 /* keep emit order = target section layout (do not sort). */
@@ -7,12 +81,9 @@
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern float BuildOrientationFromYaw(float);
 float FAbs_FloatAsDouble(float);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject();
-extern void GetSpawnPosition(Vec3 *, float, float, float);
 extern void Item_DecayVelocityScalar(Item *, float);
-extern void Item_SpawnHitBurstParticles(void *, void *, int, float);
 extern void JointByName_GetMatrix4x4Transposed();
 void *KartDriver_GetJointByIdx();
 extern void * KartDriver_GetKartRootMtx();
@@ -26,9 +97,7 @@ extern void Mtx44_TransformVec3();
 extern void Mtx_TransposeToMtx44();
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, int, float);
 extern void SpriteSlot_SetScale(void *, float);
-extern void Vec2_RotateY(void *, void *, float);
 extern void Vec3_Add_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
-extern void Vec3_Copy(Vec3 *, const Vec3 *);
 extern void Vec3_Lerp(void *, void *, void *, float);
 extern void Vec3_Subtract_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
 float Vec3_ToYaw();
@@ -149,7 +218,7 @@ void StarItem_BoundToVictimTick(Item *item, StarWork *work)
         item->rotation.y = BuildOrientationFromYaw(lbl_806D63F8 + (lbl_806D6450 + Mtx44_GetYawOfPosZ(orientation)));
         Item_DecayVelocityScalar(item, lbl_806D63FC * KartFxParam_GetConst1p5(work->target));
         if (item->step == 3 && work->timer2 == 0) {
-            Item_SpawnHitBurstParticles(item, work, 3, lbl_806D63F8);
+            Item_SpawnHitBurstParticles((void *)item, (void *)work, 3, lbl_806D63F8);
             work->timer2 = 10;
         }
         if (work->timer3 == 0 && (((StarDriver *)work->target)->flags->bits & 0x10000ULL)) {
@@ -266,7 +335,6 @@ void StarItem_FallRecoveryTick(Item *item, StarWork *work)
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-unsigned char *DrawEffect_SpawnDirect();
 int ItemAlias_HitRemapLookup();
 int ItemCollision_Check();
 extern void ItemHit_Dispatch();
@@ -470,13 +538,13 @@ void StarItem_FlightAndLockOnTick(Item *item, StarWork *work)
                 item->velocity.y = lbl_806D6454;
                 item->velocity.x *= lbl_806D646C;
                 item->velocity.z *= lbl_806D646C;
-                Item_SpawnHitBurstParticles(item, work, 0, lbl_806D63F8);
+                Item_SpawnHitBurstParticles((void *)item, (void *)work, 0, lbl_806D63F8);
                 burstPos = item->pos;
                 SoundMgr_PlaySE_Positional(0x84, &burstPos, 0);
                 item->phase = 2; item->subphase = 0; item->reason = 4;
                 return;
             }
-            Item_SpawnHitBurstParticles(item, work, 2, lbl_806D63F8);
+            Item_SpawnHitBurstParticles((void *)item, (void *)work, 2, lbl_806D63F8);
             item->phase = 2; item->subphase = 0; item->reason = 6;
             return;
         }
@@ -491,8 +559,8 @@ void StarItem_FlightAndLockOnTick(Item *item, StarWork *work)
             SpriteSlot_SetAnimFrameAndApplyScale(item->sprite, 0, lbl_806D63F8);
             SpriteSlot_SetScale(item->sprite, lbl_806D63F8);
             work->height = Vec3_ToYaw(&wallNormal);
-            Item_SpawnHitBurstParticles(item, work, 1, work->height);
-            effect = DrawEffect_SpawnDirect(EffectVfx82_FieldItemDropPuff_Tick);
+            Item_SpawnHitBurstParticles((void *)item, (void *)work, 1, work->height);
+            effect = (void *)DrawEffect_SpawnDirect((void *)EffectVfx82_FieldItemDropPuff_Tick);
             if (effect != 0) {
                 Vec3_Copy((Vec3 *)(effect + 0x8C), &item->pos);
                 GetSpawnPosition((Vec3 *)(effect + 0x98), lbl_806D63F8, lbl_806D6450 + work->height, lbl_806D63F8);

@@ -6,7 +6,7 @@
   },
   "src/game/extlib.cpp": {
     "_align8": ["id2"],
-    ".data": ["__vt__16clSceneInterface", "GXChannel_PushChannelColors_data_803FE0E0"],
+    ".data": ["__vt__16clSceneInterface", "g_tevKColorIds"],
     ".rodata": ["lbl_80311C50", "id2", "@183", "@184"]
   },
   "src/game/clYokome.cpp": {

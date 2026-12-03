@@ -61,15 +61,13 @@ typedef struct JointByNameView {
     void *model;              /* +0x004 */
 } JointByNameView;
 
-extern char lbl_806D5968[7];
-extern char lbl_806D5970[5];
 extern void __assert(char *, int, char *);
 extern HSD_JObj *ResolveJointByName(void *model, char *name);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 extern void PSMTXCopy(const Mtx src, Mtx dst);
 extern void Mtx_TransposeToMtx44(float *dst, const Mtx src);
 
-static void update_matrix__JointByName(HSD_JObj *jobj) {
+static inline void update_matrix__JointByName(HSD_JObj *jobj) {
     unsigned int flags;
     unsigned char dirty;
 
@@ -92,11 +90,11 @@ void JointByName_GetLocalMatrix4x3(Mtx dst, JointByNameView *holder, char *name)
         jobj = ResolveJointByName(holder->model, name);
         if (jobj != 0) {
             if (jobj == 0) {
-                __assert(lbl_806D5968, 0x47C, lbl_806D5970);
+                __assert("jobj.h", 0x47C, "jobj");
             }
             if (jobj != 0) {
                 if (jobj == 0) {
-                    __assert(lbl_806D5968, 0x25D, lbl_806D5970);
+                    __assert("jobj.h", 0x25D, "jobj");
                 }
                 update_matrix__JointByName(jobj);
             }
@@ -116,11 +114,11 @@ void JointByName_GetMatrix4x4Transposed(float *dst, JointByNameView *holder, cha
         jobj = ResolveJointByName(holder->model, name);
         if (jobj != 0) {
             if (jobj == 0) {
-                __assert(lbl_806D5968, 0x47C, lbl_806D5970);
+                __assert("jobj.h", 0x47C, "jobj");
             }
             if (jobj != 0) {
                 if (jobj == 0) {
-                    __assert(lbl_806D5968, 0x25D, lbl_806D5970);
+                    __assert("jobj.h", 0x25D, "jobj");
                 }
                 update_matrix__JointByName(jobj);
             }
@@ -149,11 +147,11 @@ int JointByName_GetWorldPosition(float *out, JointByNameView *holder, char *name
         return 0;
     }
     if (jobj == 0) {
-        __assert(lbl_806D5968, 0x47C, lbl_806D5970);
+        __assert("jobj.h", 0x47C, "jobj");
     }
     if (jobj != 0) {
         if (jobj == 0) {
-            __assert(lbl_806D5968, 0x25D, lbl_806D5970);
+            __assert("jobj.h", 0x25D, "jobj");
         }
         update_matrix__JointByName(jobj);
     }
@@ -509,7 +507,7 @@ C_REGION_END
 void* operator new(size_t);
 void operator delete(void*);
 
-struct LoopSpriteSlot {
+struct SpriteSlotInit {
     unsigned char active, state, opaque2[2];
     clNormal3D* object;
     unsigned char modelIndex;
@@ -526,13 +524,26 @@ int Object_SetField14_IfValid(clNormal3D*, float);
 void GetSpawnPosition(Vec*, float, float, float);
 int clNormal3D_SetScale(clNormal3D*, float, clNormal3D*, float, float, float);
 
-static inline float SpriteSlot_GetFrame__SpriteSlot_InitLoop(LoopSpriteSlot *slot)
+static inline float SpriteSlotInit_GetFrame(SpriteSlotInit *slot)
 {
     const SpriteAnimEntry *anim = &g_itemDescriptorTable[slot->modelIndex].anims[slot->rowIndex];
     return anim->start + slot->frameOffset;
 }
 
-void SpriteSlot_InitLoop(LoopSpriteSlot* self, unsigned char modelIndex)
+/* Selects an animation row and a frame offset inside it. Both initialisers
+ * inline this with offset 0.0f; the addition survives, which a literal written
+ * in place would not. */
+static inline void SpriteSlot_SelectRow(SpriteSlotInit *self, int row, float offset) {
+    float frame;
+    self->rowIndex = row;
+    frame = offset + g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].start;
+    if (g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].end < frame)
+        frame = g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].end;
+    self->completed = 0;
+    self->frameOffset = frame - g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].start;
+}
+
+void SpriteSlot_InitLoop(SpriteSlotInit* self, unsigned char modelIndex)
 {
     self->active = 0;
     self->state = 0;
@@ -545,13 +556,8 @@ void SpriteSlot_InitLoop(LoopSpriteSlot* self, unsigned char modelIndex)
     self->scale = 1.0f;
     GetSpawnPosition(&self->position, 1.0f, 1.0f, 1.0f);
     if (self->object != 0) {
-        self->rowIndex = 0;
-        float frame = 0.0f + g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].start;
-        if (g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].end < frame)
-            frame = g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].end;
-        self->completed = 0;
-        self->frameOffset = frame - g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].start;
-        float scaleFrame = SpriteSlot_GetFrame__SpriteSlot_InitLoop(self);
+        SpriteSlot_SelectRow(self, 0, 0.0f);
+        float scaleFrame = SpriteSlotInit_GetFrame(self);
         clNormal3D_SetScale(self->object, scaleFrame, 0,
             1.0f, 0.0f, 0.0f);
         Object_SetField14_IfValid(self->object, 0.0f);
@@ -571,29 +577,12 @@ C_REGION_END
 void* operator new(size_t);
 void operator delete(void*);
 
-struct NonLoopSpriteSlot {
-    unsigned char active, state, opaque2[2];
-    clNormal3D* object;
-    unsigned char modelIndex;
-    signed char rowIndex;
-    unsigned char completed, opaqueB;
-    float frameOffset, speed;
-    unsigned char looping, opaque15[3];
-    float scale;
-    Vec position;
-};
 extern "C" {
 int Object_SetField14_IfValid(clNormal3D*, float);
 void GetSpawnPosition(Vec*, float, float, float);
 int clNormal3D_SetScale(clNormal3D*, float, clNormal3D*, float, float, float);
 
-static inline float SpriteSlot_GetFrame__SpriteSlot_InitNonLoop(NonLoopSpriteSlot *slot)
-{
-    const SpriteAnimEntry *anim = &g_itemDescriptorTable[slot->modelIndex].anims[slot->rowIndex];
-    return anim->start + slot->frameOffset;
-}
-
-void SpriteSlot_InitNonLoop(NonLoopSpriteSlot* self, unsigned char modelIndex)
+void SpriteSlot_InitNonLoop(SpriteSlotInit* self, unsigned char modelIndex)
 {
     self->active = 0;
     self->state = 1;
@@ -605,13 +594,8 @@ void SpriteSlot_InitNonLoop(NonLoopSpriteSlot* self, unsigned char modelIndex)
     self->scale = 1.0f;
     GetSpawnPosition(&self->position, 1.0f, 1.0f, 1.0f);
     if (self->object != 0) {
-        self->rowIndex = 0;
-        float frame = 0.0f + g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].start;
-        if (g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].end < frame)
-            frame = g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].end;
-        self->completed = 0;
-        self->frameOffset = frame - g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].start;
-        float scaleFrame = SpriteSlot_GetFrame__SpriteSlot_InitNonLoop(self);
+        SpriteSlot_SelectRow(self, 0, 0.0f);
+        float scaleFrame = SpriteSlotInit_GetFrame(self);
         clNormal3D_SetScale(self->object, scaleFrame, 0,
             1.0f, 0.0f, 0.0f);
         Object_SetField14_IfValid(self->object, 0.0f);

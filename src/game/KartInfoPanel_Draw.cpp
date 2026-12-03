@@ -26,10 +26,10 @@ static inline void FKDrawWhiteText(KartInfoPanel *self,KartInfoLabel *part) {
 }
 extern "C" void KartInfoPanel_Draw(KartInfoPanel *self) {
     SpriteAnim_Draw(self->sprite);
-    if ((unsigned char)(lbl_8039E9F8[self->kind].name >= 0) == 1)
+    if ((unsigned char)(g_kartInfoPanelEntries[self->kind].name >= 0) == 1)
         FKDrawText(self,&self->name,0xE0,0x20,0x20);
     for (int i=0;i<3;++i) {
-        if ((unsigned char)(lbl_8039E9F8[self->kind].text[i] >= 0) == 1) {
+        if ((unsigned char)(g_kartInfoPanelEntries[self->kind].text[i] >= 0) == 1) {
             FKDrawWhiteText(self,&self->subs[i]);
         }
     }

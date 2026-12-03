@@ -46,7 +46,7 @@ clSceneInterface *clItemViewer_Create(void);
 
 extern "C" {
 extern const JobRodata lbl_803C2840;
-extern const JobEntry lbl_803C2D20[14];
+extern const JobEntry g_yokomeJobs[14];
 extern const char lbl_806DABC8[2];
 extern const char lbl_806DABCC[8];
 }
@@ -280,7 +280,7 @@ int clYokome::Update() {
     in = InputMgr_GetPlayer(GetInputManager(), 0);
     if (task == 0) {
         if (in->IsPressed(1) == 1) {
-            task = CreateJob(lbl_803C2D20[sel].type);
+            task = CreateJob(g_yokomeJobs[sel].type);
         } else if (in->IsPressed(0x400) == 1) {
             return -4;
         } else if (in->IsPressed(0x80) == 1) {

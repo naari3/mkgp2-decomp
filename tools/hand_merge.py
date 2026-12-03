@@ -74,7 +74,7 @@ if sys.argv[1] == '--tidy':
 out, pieces = sys.argv[1], sys.argv[2:]
 ren = open('tools/extab_user_renames.json').read()
 for p in pieces:
-    if '"src/%s"' % p in ren:
+    if '"src/%s"' % p in ren and p != out:
         sys.exit('%s has extab renames; merge them by hand first' % p)
 cfg = open('configure.py').read()
 lines = {}

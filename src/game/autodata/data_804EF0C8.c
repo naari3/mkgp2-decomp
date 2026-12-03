@@ -53,7 +53,7 @@ extern char lbl_806DC0D0[];
 extern char lbl_806DC0D8[];
 
 
-char *KartAlertPanel_data_804EF0C8[13] = {
+char *g_alertPanelKanaNames[13] = {
     (char *)&lbl_806DC0A8,
     (char *)&data_804EF0C8_rodata_803F0EE0,
     (char *)&lbl_806DC0B0,
@@ -68,7 +68,7 @@ char *KartAlertPanel_data_804EF0C8[13] = {
     (char *)&data_804EF0C8_rodata_803F0F34,
     (char *)&data_804EF0C8_rodata_803F0F40
 };
-char *KartAlertPanel_data_804EF0FC[13] = {
+char *g_alertPanelRomanNames[13] = {
     (char *)&data_804EF0C8_rodata_803F0F4C,
     (char *)&data_804EF0C8_rodata_803F0F58,
     (char *)&data_804EF0C8_rodata_803F0F64,

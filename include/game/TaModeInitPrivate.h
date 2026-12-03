@@ -192,8 +192,8 @@ void VoiceQueue_Clear(int flag);
 #include "game/ItemSelectChildSprite.h"
 struct TaGhostSource { int character; const char *file; unsigned long size; int unused; };
 extern "C" {
-extern int TaMode_Init_bss_806D13CC, g_characterId, TaMode_FrameUpdate_bss_806D13A8, TaMode_FrameUpdate_bss_806D1394, TaMode_FrameUpdate_bss_806D139C, TaMode_FrameUpdate_data_806CF198, TaMode_FrameUpdate_bss_806D13AC, TaMode_FrameUpdate_bss_806D13B0;
-extern unsigned char TaMode_FrameUpdate_bss_806D13A0, lbl_806D13A1, TaMode_FrameUpdate_bss_806D13B8;
+extern int g_taRandSeed, g_characterId, g_taKartSlot, g_taGhostFrame, TaMode_FrameUpdate_bss_806D139C, TaMode_FrameUpdate_data_806CF198, g_taBoostItemsLeft, g_taItemUseCooldown;
+extern unsigned char g_taGhostEnabled, lbl_806D13A1, g_taAutoAccel;
 extern CarObject *g_taGhostCar;
 extern PathManager *g_taPathManager;
 extern void *TaMode_FrameUpdate_bss_806D1390, *TaMode_FrameUpdate_bss_806D1388;
@@ -201,7 +201,7 @@ extern HSD_LObj *g_taShadowLight;
 extern unsigned long TaMode_FrameUpdate_bss_806D138C;
 extern ItemSelectChildSprite *g_taSound;
 extern float TaMode_FrameUpdate_data_806CF19C;
-extern unsigned long TaMode_FrameUpdate_bss_806D13C0, TaMode_FrameUpdate_bss_806D13C4;
+extern unsigned long g_taIdleSinceHi, g_taIdleSinceLo;
 void RaceSlot_ResetAll();
 void RaceSlot_InitSlot(int, int, int, int, int);
 unsigned char GetVBlankFlag();

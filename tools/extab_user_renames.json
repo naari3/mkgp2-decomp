@@ -7,9 +7,6 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__15DebrisResponderF9DebrisVec9DebrisVec": "clItemBoxResponder_SpawnDebris"
   },
-  "src/game/CoinSystem_Shutdown.cpp": {
-    "__dt__10clNormal3DFv": "Object_DtorWithGXSync"
-  },
   "src/game/clFloatCntSchedule.cpp": {
     "__dt__30VHolder<19clFloatCntScheduler>Fv": "dtor_801FEAB8",
     "__dt__29VHolder<18clFloatCntSchedule>Fv": "dtor_801FEB48",
@@ -336,18 +333,6 @@
     "@5": "@etb_80006880",
     "@6": "@eti_8002012C"
   },
-  "src/game/BananaField_Render.c": {
-    "extab_BananaField_Render": "@etb_800124B0",
-    "extabindex_BananaField_Render": "@eti_80027314"
-  },
-  "src/game/BananaField_CheckCollision.c": {
-    "extab_BananaField_CheckCollision": "@etb_800124B8",
-    "extabindex_BananaField_CheckCollision": "@eti_80027320"
-  },
-  "src/game/BananaField_TestHitBox.c": {
-    "extab_BananaField_TestHitBox": "@etb_800124D8",
-    "extabindex_BananaField_TestHitBox": "@eti_80027338"
-  },
   "src/game/ItemSelect_Pending.c": {
     "@22": "global:@etb_80007DC0",
     "@54": "@etb_80007DC8",
@@ -391,7 +376,7 @@
     "extab_LookupCos": "@etb_80011C18",
     "extabindex_LookupCos": "@eti_80026CB4"
   },
-  "src/game/LUT_Cosine.c": {
+  "src/game/LUT_Trig.c": {
     "@12": "@etb_800080A0"
   },
   "src/game/ItemSelect.c": {
@@ -997,9 +982,6 @@
   "src/game/kartmove/KartMovement_OrientFromCorners.cpp": {
     "__dt__3VecFv": "dtor_80036E40"
   },
-  "src/game/bbox/BBox_EnsureChild.cpp": {
-    "__nw__FUl": "Alloc"
-  },
   "src/game/auto_ONKARTHIT_block.c": {
     "@2576": "jumptable_803F7640",
     "@3190": "lbl_802EDAA4",
@@ -1320,7 +1302,7 @@
     "extab_EggItem_Dispatch_3B3C": "@etb_8000B5EC",
     "extabindex_EggItem_Dispatch_3B3C": "@eti_80023DF8"
   },
-  "src/game/GabyouTripleChild.c": {
+  "src/game/GabyouTriple.c": {
     "@34": "@etb_8000B6A4",
     "@35": "@eti_80023F0C",
     "@99": "@etb_8000B6AC",
@@ -1466,18 +1448,13 @@
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
   },
-  "src/game/AnimStatePool.c": {
+  "src/game/AnimState.c": {
     "@19": "@etb_8000A488",
     "@42": "@etb_8000A490",
     "@57": "@etb_8000A4A8",
     "@20": "@eti_80022910",
     "@43": "@eti_8002291C",
     "@58": "@eti_80022928"
-  },
-  "src/game/CoinSystem_Init.c": {
-    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/ItemObjectManager_Controls.c": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -2225,14 +2202,6 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "@36": "@etb_80009388",
     "@37": "@eti_80021EA8"
-  },
-  "src/game/BananaPositionData_Init.cpp": {
-    "__ct__11BananaFieldFi": "BananaPositionData_Init"
-  },
-  "src/game/FinalLapBanner_Init.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__14FinalLapBannerFPv": "FinalLapBanner_Init"
   },
   "src/game/Camera_Create.cpp": {
     "@58": "global:lbl_802E9D38",
@@ -3863,15 +3832,6 @@
     "@103": "lbl_803C6EBC",
     "@102": "lbl_804EDF58"
   },
-  "src/game/ChallengeGoalCamera_dtor.c": {
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/ChallengeGoalCamera_Init.cpp": {
-    "__nw__FUl": "Alloc"
-  },
-  "src/game/SuikaBallObj_Init.cpp": {
-    "__nw__FUl": "Alloc"
-  },
   "src/game/ChallengeDemoShell.cpp": {
     "__dt__11DemoTornadoFv": "VisualEffectHolder_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -4350,9 +4310,6 @@
     "@823": "@etb_8000C47C",
     "@824": "@eti_80024A04"
   },
-  "src/game/KartPreview_ctor.cpp": {
-    "__ct__10KartTireFXFiiP4JObjP4JObjP4JObjP4JObj": "KartTireFX_Ctor"
-  },
   "src/game/clCGameKP.cpp": {
     "__ct__12EffectHandleFv": "EffectHandle_ctor",
     "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
@@ -4453,10 +4410,6 @@
     "extabindex_fn_80119AB4": "@eti_800244C4",
     "extab_fn_80119D44": "@etb_8000BA7C",
     "extabindex_fn_80119D44": "@eti_800244D0"
-  },
-  "src/game/SuikaBallObj_UpdatePhysics.c": {
-    "extab_SuikaBallObj_UpdatePhysics": "@etb_8000BE90",
-    "extabindex_SuikaBallObj_UpdatePhysics": "@eti_80024878"
   },
   "src/game/clCGameDemoKP.cpp": {
     "__dt__11DemoTornadoFv": "VisualEffectHolder_Dtor",
@@ -7210,10 +7163,6 @@
     "@438": "@eti_800292AC",
     "@440": "@etb_80017B24",
     "@441": "@eti_800292B8"
-  },
-  "src/game/CourseObjects_Activate.cpp": {
-    "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
-    "__dt__9GXChannelFv": "GXChannel_Dtor"
   },
   "src/game/objview/RainScreen_Ctor.cpp": {
     "__nw__FUl": "Alloc",
@@ -11055,5 +11004,103 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__14DisplayContextFv": "DisplayContext_Init"
+  },
+  "src/game/LapBanner.c": {
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__ct__14FinalLapBannerFPv": "FinalLapBanner_Init",
+    "@48": "@etb_80008ED4",
+    "@49": "@eti_80021A04",
+    "@58": "@etb_80008EDC",
+    "@59": "@eti_80021A10",
+    "@131": "@etb_80008EE4",
+    "@132": "@eti_80021A1C",
+    "@141": "@etb_80008EEC",
+    "@142": "@eti_80021A28"
+  },
+  "src/game/GabyouItem.cpp": {
+    "@54": "@etb_8000B73C",
+    "@55": "@eti_80023FF0",
+    "@106": "@etb_8000B744",
+    "@107": "@eti_80023FFC",
+    "@377": "@etb_8000B74C",
+    "@378": "@eti_80024008",
+    "@452": "@etb_8000B754",
+    "@453": "@eti_80024014"
+  },
+  "src/game/SuikaBallObj.c": {
+    "__nw__FUl": "Alloc",
+    "@97": "@etb_8000BE90",
+    "@98": "@eti_80024878",
+    "@110": "@etb_8000BE98",
+    "@111": "@eti_80024884",
+    "@136": "@etb_8000BEA0",
+    "@137": "@eti_80024890"
+  },
+  "src/game/ChallengeGoalCamera.c": {
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@30": "@etb_8000BEB8",
+    "@31": "@eti_8002489C",
+    "@67": "@etb_8000BEC0",
+    "@68": "@eti_800248A8",
+    "@105": "@etb_8000BEC8",
+    "@106": "@eti_800248B4"
+  },
+  "src/game/KartPreviewObj.c": {
+    "__ct__10KartTireFXFiiP4JObjP4JObjP4JObjP4JObj": "KartTireFX_Ctor",
+    "@224": "@etb_8000C698",
+    "@225": "@eti_80024A28",
+    "@258": "@etb_8000C6A0",
+    "@259": "@eti_80024A34",
+    "@343": "@etb_8000C6A8",
+    "@344": "@eti_80024A40",
+    "@462": "@etb_8000C720",
+    "@463": "@eti_80024A4C"
+  },
+  "src/game/CoinSystem.c": {
+    "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
+    "__dt__9GXChannelFv": "GXChannel_Dtor",
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@328": "@etb_8000D268",
+    "@329": "@eti_80024C68",
+    "@341": "@etb_8000D2B0",
+    "@342": "@eti_80024C74",
+    "@546": "@etb_8000D2C8",
+    "@547": "@eti_80024C80",
+    "@557": "@etb_8000D2D0",
+    "@558": "@eti_80024C8C",
+    "@616": "@etb_8000D2E8",
+    "@617": "@eti_80024C98",
+    "@711": "@etb_8000D2F0",
+    "@712": "@eti_80024CA4"
+  },
+  "src/game/bbox/BBox.c": {
+    "__nw__FUl": "Alloc",
+    "@27": "@etb_80011DBC",
+    "@28": "@eti_80026DEC",
+    "@39": "@etb_80011DD4",
+    "@40": "@eti_80026DF8",
+    "@109": "@etb_80011DDC",
+    "@110": "@eti_80026E04",
+    "@218": "@etb_80011DE4",
+    "@219": "@eti_80026E10",
+    "@225": "@etb_80011DEC",
+    "@226": "@eti_80026E1C",
+    "@276": "@etb_80011DF4",
+    "@277": "@eti_80026E28",
+    "@283": "@etb_80011DFC",
+    "@284": "@eti_80026E34"
+  },
+  "src/game/BananaField.c": {
+    "__ct__11BananaFieldFi": "BananaPositionData_Init",
+    "@26": "@etb_800124B0",
+    "@27": "@eti_80027314",
+    "@53": "@etb_800124B8",
+    "@54": "@eti_80027320",
+    "@106": "@etb_800124D8",
+    "@107": "@eti_80027338"
   }
 }

@@ -56,7 +56,7 @@ const char lbl_803C2CD4[] = "Particle test.";
 const char lbl_803C2CE4[] = "Performance test.";
 const char lbl_803C2CF8[] = "New sprite test.";
 const char lbl_803C2D0C[] = "Old sprite sample.";
-const JobEntry lbl_803C2D20[14] = {
+const JobEntry g_yokomeJobs[14] = {
     { 14, (void *)&lbl_803C2C3C },
     { 5, (void *)&lbl_803C2C48 },
     { 15, (void *)&lbl_803C2C54 },

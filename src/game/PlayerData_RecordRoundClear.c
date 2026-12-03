@@ -1,5 +1,5 @@
 #include "game/PlayerDataProgressPrivate.h"
-extern int lbl_806D09C8;
+extern int g_pendingEnding;
 extern PlayerData g_playerData;
 extern unsigned char g_allCupsComplete[3];
 #include "game/types/BackupData.h"
@@ -42,7 +42,7 @@ static inline unsigned char AllCupsComplete(PlayerData *self, int cc) {
     return all;
 }
 void PlayerData_RecordRoundClear(PlayerData *self, int cup, int round, unsigned char update) {
-    lbl_806D09C8 = -1;
+    g_pendingEnding = -1;
     if (update) {
         PlayerData old = *self;
         int award = -1;
@@ -75,7 +75,7 @@ void PlayerData_RecordRoundClear(PlayerData *self, int cup, int round, unsigned 
             } else award = -1;
         }
         if (award >= 0) {
-            lbl_806D09C8 = award;
+            g_pendingEnding = award;
             RoundResult_GetInstance()->ending = award;
         }
         if (AllCupsComplete(self, cc) == 1) g_allCupsComplete[cc] = 1;

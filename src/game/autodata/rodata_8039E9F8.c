@@ -15,5 +15,5 @@ const struct lbl_8039E9F8_Row {
     short text[3];
     short pad12;
     int tail;
-} lbl_8039E9F8 = { 415, { 6052, 7709, 5049 }, 7885, { 7887, 7889, 7891 }, 0, 0 };
+} g_kartInfoPanelEntries = { 415, { 6052, 7709, 5049 }, 7885, { 7887, 7889, 7891 }, 0, 0 };
 

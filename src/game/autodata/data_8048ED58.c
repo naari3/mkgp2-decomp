@@ -70,7 +70,7 @@ extern char lbl_806D7A68[];
 extern char lbl_806D7A70[];
 
 
-char *PodiumPose_data_8048ED58[6] = {
+char *g_ceremonyJointNames[6] = {
     (char *)&lbl_803608D0,
     (char *)&lbl_803608E8,
     (char *)&lbl_80360900,
@@ -78,7 +78,7 @@ char *PodiumPose_data_8048ED58[6] = {
     (char *)&lbl_80360930,
     (char *)&lbl_80360948
 };
-char *PodiumPose_data_8048ED70[13] = {
+char *g_podiumSetModelFiles[13] = {
     (char *)&lbl_80360960,
     (char *)&lbl_80360970,
     (char *)&lbl_80360980,
@@ -93,7 +93,7 @@ char *PodiumPose_data_8048ED70[13] = {
     (char *)&lbl_80360A14,
     (char *)&lbl_80360A24
 };
-char *PodiumPose_data_8048EDA4[13] = {
+char *g_podiumCharacterNames[13] = {
     (char *)&lbl_806D7A18,
     (char *)&lbl_806D7A20,
     (char *)&lbl_806D7A28,

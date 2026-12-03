@@ -388,7 +388,7 @@ void MemoryManager_TimedFree(void *);
 extern const char lbl_806D2684[7], lbl_806D268C[5];
 extern const float lbl_806D2680, lbl_806D2694, lbl_806D269C, lbl_806D26A8;
 extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
-extern int lbl_806CF128;
+extern int g_courseObjectLap;
 void Caster_Cull(void *);
 void DistanceSwitchList_Update(SwitchList *);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
@@ -572,7 +572,7 @@ void CourseEnvironment_UpdateAndCullZones(CourseEnvironmentView *self) {
             }
             if (objects) {
                 for (; objects->kind != -1; ++objects) {
-                    if (objects->variant == -1 || objects->variant == lbl_806CF128)
+                    if (objects->variant == -1 || objects->variant == g_courseObjectLap)
                         ++self->slots[objects->slot].references;
                 }
             }

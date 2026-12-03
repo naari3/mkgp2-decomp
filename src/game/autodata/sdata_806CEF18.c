@@ -101,16 +101,16 @@ unsigned short g_sineLutIndexMask[4] = {
 unsigned int DMAChannelManager_Init_data_806CEF20[2] = {
     0x8, 0x0
 };
-const char *CardCreate_Page_data_806CEF28[2] = {
+const char *g_cardCreateUsedNames[2] = {
     (const char *)&lbl_806D2C8C, (const char *)&lbl_806D2C90
 };
-const char *CardCreate_Page_data_806CEF30[2] = {
+const char *g_cardCreateGoldNames[2] = {
     (const char *)&lbl_8030E5BC, (const char *)&lbl_8030E5C8
 };
-const char *CardCreate_Page_data_806CEF38[2] = {
+const char *g_cardCreateLocTestNames[2] = {
     (const char *)&lbl_806D2C94, (const char *)&lbl_8030E5D4
 };
-void *CardCreate_Page_data_806CEF40[2] = {
+void *g_cardCreateItemModeNames[2] = {
     (void *)&lbl_8030E5FC,
     (void *)&CardCreate_Page_rodata_8030E60C
 };

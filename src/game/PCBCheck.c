@@ -62,7 +62,7 @@ extern unsigned char g_confirmFlag, g_isCommHost, PCBComm_BuildBroadcastSlot_bss
 extern unsigned char g_raceEnded, PCBComm_BuildBroadcastSlot_bss_806D12C4, lbl_806D12AE, g_isPcbHost;
 extern unsigned char g_roundItemChoices[3];
 extern int g_localPcbRole, lbl_806D129C, g_currentSceneState;
-extern unsigned int lbl_806D11A4, lbl_806D11A8, lbl_806CF12C;
+extern unsigned int lbl_806D11A4, lbl_806D11A8, g_syncCupId;
 extern int lbl_806D12BC;
 extern int g_reverseRoundFlag, g_characterId, g_ccClass, g_kartVariant;
 extern int g_consecutiveWinsTier, g_ringReadIdx, g_ringWriteIdx;
@@ -108,7 +108,7 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->header.bytes.status.displayLow = g_backupData.vsBonus;
     slot->display.buffer = GetDisplayBufferIndex();
     slot->display.character = (unsigned char)g_characterId;
-    slot->round.round = lbl_806CF12C;
+    slot->round.round = g_syncCupId;
     slot->round.reverse = (unsigned char)g_reverseRoundFlag;
     slot->classes.bytes.first.mode = lbl_806D12BC;
     slot->classes.bytes.first.cc = g_ccClass;
@@ -1761,7 +1761,7 @@ int PcbSync_AlwaysZero_Stub(void)
  *     bits[10:4] = cupId  (7-bit, fed to GetCourseSelectEntry)
  *     bit[3]     = "lap shifted" flag (passed as 4th arg to SetCourseParams)
  *
- *   The selected cupId is also cached at lbl_806CF12C for later reads.
+ *   The selected cupId is also cached at g_syncCupId for later reads.
  *
  *   Held in its own TU (separate from SyncSlot.c) because SyncSlot.c declares
  *   g_pcbHostSnapshots as an `unsigned char[0x38]` blob to satisfy the manual asm
@@ -1769,7 +1769,7 @@ int PcbSync_AlwaysZero_Stub(void)
  *   as halfword-aligned storage to reproduce the target's lhz/lbz access mix.
  */
 
-extern unsigned int lbl_806CF12C;
+extern unsigned int g_syncCupId;
 
 extern int *GetCourseSelectEntry(int cupId);
 extern void SetCourseParams(int arg0, int arg1, int arg2, int lapShifted);
@@ -1778,7 +1778,7 @@ int SyncSlot_ApplyCourseChoice(void) {
     int *entry = GetCourseSelectEntry((g_pcbHostSnapshots[0] >> 4) & 0x7f);
     SetCourseParams(entry[0], entry[1], entry[2],
                     (((unsigned char *)g_pcbHostSnapshots)[1] >> 3) & 1);
-    lbl_806CF12C = (g_pcbHostSnapshots[0] >> 4) & 0x7f;
+    g_syncCupId = (g_pcbHostSnapshots[0] >> 4) & 0x7f;
     return 1;
 }
 #undef g_pcbHostSnapshots
