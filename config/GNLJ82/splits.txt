@@ -1026,71 +1026,23 @@ game/EffectSteering.c:
 	.sdata      start:0x806CEE58 end:0x806CEEA0
 	.sdata2     start:0x806D29A0 end:0x806D29A8
 
-game/autodata/sdata2_806D29A8.c:
-	.sdata2     start:0x806D29A8 end:0x806D2F34
-
 game/autodata/sdata_806CEEA0.c:
 	.sdata      start:0x806CEEA0 end:0x806CEEA8
 
 game/autodata/rodata_802EDEF8.c:
 	.rodata     start:0x802EDEF8 end:0x802EDF20
 
-game/clItemBoxResponder_DebrisArray_Dtor.c:
-	extab       start:0x80007B4C end:0x80007B54
-	extabindex  start:0x80020BA0 end:0x80020BAC
-	.text       start:0x8005D954 end:0x8005D9D4
-
-game/clItemBoxResponder_DebrisParticle_Dtor.c:
-	extab       start:0x80007B54 end:0x80007B5C
-	extabindex  start:0x80020BAC end:0x80020BB8
-	.text       start:0x8005D9D4 end:0x8005DA18
-
-game/clItemBoxResponder_Rebind.c:
-	extab       start:0x80007B5C end:0x80007B64
-	extabindex  start:0x80020BB8 end:0x80020BC4
-	.text       start:0x8005DA18 end:0x8005DB3C
-
-game/clItemBoxResponder_DrawDebris.c:
-	extab       start:0x80007B64 end:0x80007B6C
-	extabindex  start:0x80020BC4 end:0x80020BD0
-	.text       start:0x8005DB3C end:0x8005DBA0
-
-game/clItemBoxResponder_DrawDebrisParticle.c:
-	extab       start:0x80007B6C end:0x80007B74
-	extabindex  start:0x80020BD0 end:0x80020BDC
-	.text       start:0x8005DBA0 end:0x8005E330
-
-game/clItemBoxResponder_TickDebris.c:
-	.text       start:0x8005E330 end:0x8005E46C
-
-game/clItemBoxResponder_SpawnDebris.c:
-	extab       start:0x80007B74 end:0x80007B9C
-	extabindex  start:0x80020BDC end:0x80020BE8
-	.text       start:0x8005E46C end:0x8005E788
-
-game/clItemBox_StepFn_Debris.c:
-	.text       start:0x8005E788 end:0x8005E924
-
-game/clItemBox_StepFn_Bobbing.c:
-	extab       start:0x80007B9C end:0x80007BA4
-	extabindex  start:0x80020BE8 end:0x80020BF4
-	.text       start:0x8005E924 end:0x8005E9D0
-
-game/clItemBox_StepFn_PopOut.c:
-	extab       start:0x80007BA4 end:0x80007BAC
-	extabindex  start:0x80020BF4 end:0x80020C00
-	.text       start:0x8005E9D0 end:0x8005EA74
-
-game/clItemBox_ResetTimer_IsPickedUp.c:
-	.text       start:0x8005EA74 end:0x8005EA94
-
 game/clItemBox.cpp:
-	extab       start:0x80007BAC end:0x80007C9C
-	extabindex  start:0x80020C00 end:0x80020C84
-	.text       start:0x8005EA94 end:0x8005F5CC
+	extab       start:0x80007B4C end:0x80007C9C
+	extabindex  start:0x80020BA0 end:0x80020C84
+	.text       start:0x8005D954 end:0x8005F5CC
 	.ctors      start:0x802E88F4 end:0x802E88F8
 	.rodata     start:0x802EDF20 end:0x802EDFD8
 	.data       start:0x803F9C60 end:0x803F9CD8
+	.sdata2     start:0x806D29A8 end:0x806D2A10
+
+game/autodata/sdata2_806D2A10.c:
+	.sdata2     start:0x806D2A10 end:0x806D2F34
 
 game/clItemBoxManager.cpp:
 	extab       start:0x80007C9C end:0x80007DA8

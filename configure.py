@@ -583,13 +583,6 @@ config.libs = [
             Object(Matching, "game/RaceContextSlotDriver.c"),
             Object(Matching, "game/BombItem_Active.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/BtMode_RenderFrame.c", extab_padding=b"\x00\x00"),
-            Object(Matching, "game/clItemBoxResponder_DebrisArray_Dtor.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
-            Object(Matching, "game/clItemBoxResponder_DebrisParticle_Dtor.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
-            Object(Matching, "game/clItemBoxResponder_Rebind.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
-            Object(Matching, "game/clItemBoxResponder_DrawDebris.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
-            Object(Matching, "game/clItemBoxResponder_DrawDebrisParticle.c", extab_padding=b"\x00\x00"),
-            Object(Matching, "game/clItemBoxResponder_TickDebris.c"),
-            Object(Matching, "game/clItemBoxResponder_SpawnDebris.c", mw_version="GC/2.6", extab_padding=b"\x00\x00"),
             Object(Matching, "game/clItemBoxResponder.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
             Object(Matching, "game/KartAudioChannel.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/KartAudioChannel_StopSE8a.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
@@ -1029,11 +1022,7 @@ config.libs = [
             Object(Matching, "game/ItemBox_ProcessPickup.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/ItemSelect_DrawUIHelperIfActive.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemSelect_Pending.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
-            Object(Matching, "game/clItemBox_StepFn_Debris.c"),
-            Object(Matching, "game/clItemBox_StepFn_Bobbing.c", extab_padding=b"\x00\x00"),
-            Object(Matching, "game/clItemBox_StepFn_PopOut.c", extab_padding=b"\x00\x00"),
-            Object(Matching, "game/clItemBox_ResetTimer_IsPickedUp.c"),
-            Object(Matching, "game/clItemBox.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
+            Object(Matching, "game/clItemBox.cpp", mw_version="GC/2.6", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
             Object(Matching, "game/clItemBoxManager.cpp", extab_padding=b"", mw_version="GC/2.0", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/MJObj_ColorFloat.c", extab_padding=b""),
             Object(Matching, "game/MJObj_InitMember.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
@@ -2190,7 +2179,7 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
         text = text.replace(target, target.replace("mwcc_sjis_extab", "mwcc_sjis_ctor_bridge"), 1)
     # Plain (no extab_padding) TUs that only need the symbol renames, e.g. to
     # give an anonymous initializer literal the global name another TU uses.
-    for tu in ("triforce/jvsio", "game/clItemBox_StepFn_Debris"):
+    for tu in ("triforce/jvsio",):
         target = f"build build\\GNLJ82\\src\\{tu.replace('/', chr(92))}.o: mwcc_sjis "
         if sys.platform != "win32":
             target = f"build build/GNLJ82/src/{tu}.o: mwcc_sjis "

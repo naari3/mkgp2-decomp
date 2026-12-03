@@ -315,12 +315,6 @@
     "extab_MJObj_SetColorRGBA_Float": "@etb_80005ED0",
     "extabindex_MJObj_SetColorRGBA_Float": "@eti_8001FB5C"
   },
-  "src/game/clItemBox_StepFn_Bobbing.c": {
-    "Bobbing__9clItemBoxFv": "clItemBox_StepFn_Bobbing"
-  },
-  "src/game/clItemBox_StepFn_PopOut.c": {
-    "PopOut__9clItemBoxFv": "clItemBox_StepFn_PopOut"
-  },
   "src/game/NamCam_TickShutdownCountdown.c": {
     "@18": "@etb_80006870",
     "@19": "@eti_80020114"
@@ -1467,43 +1461,9 @@
     "extab_BtMode_RenderFrame": "@etb_80009A60",
     "extabindex_BtMode_RenderFrame": "@eti_80022310"
   },
-  "src/game/clItemBoxResponder_DebrisArray_Dtor.c": {
-    "__dt__15DebrisResponderFv": "clItemBoxResponder_DebrisArray_Dtor",
-    "__dt__11BoxParticleFv": "clItemBoxResponder_DebrisParticle_Dtor",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "@13": "@etb_80007B4C",
-    "@14": "@eti_80020BA0"
-  },
-  "src/game/clItemBox_StepFn_Debris.c": {
-    "__ct__11BoxParticleFv": "clItemBoxResponder_DebrisParticle_Ctor",
-    "Idle__9clItemBoxFv": "clItemBox_Idle",
-    "Debris__9clItemBoxFv": "clItemBox_Debris"
-  },
-  "src/game/clItemBoxResponder_DebrisParticle_Dtor.c": {
-    "__dt__11BoxParticleFv": "clItemBoxResponder_DebrisParticle_Dtor",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "@7": "@etb_80007B54",
-    "@8": "@eti_80020BAC"
-  },
-  "src/game/clItemBoxResponder_Rebind.c": {
-    "@27": "@etb_80007B5C",
-    "@28": "@eti_80020BB8"
-  },
-  "src/game/clItemBoxResponder_DrawDebris.c": {
-    "@13": "@etb_80007B64",
-    "@14": "@eti_80020BC4"
-  },
   "src/game/clItemBoxResponder.c": {
     "@5": "@etb_80007DA8",
     "@6": "@eti_80020D38"
-  },
-  "src/game/clItemBoxResponder_SpawnDebris.c": {
-    "__ct__15DebrisResponderF9DebrisVec9DebrisVec": "clItemBoxResponder_SpawnDebris",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__11BoxParticleFv": "clItemBoxResponder_DebrisParticle_Ctor",
-    "__dt__11BoxParticleFv": "clItemBoxResponder_DebrisParticle_Dtor",
-    "__dt__8SpawnVecFv": "dtor_80036E40"
   },
   "src/game/KartAudioChannel_StopSE8a.c": {
     "@9": "@etb_80007700",
@@ -10029,7 +9989,12 @@
     "Debris__9clItemBoxFv": "clItemBox_Debris",
     "Idle__9clItemBoxFv": "clItemBox_Idle",
     "__sinit_clItemBox_cpp": "clItemBoxManager_InitStateTable",
-    "@160": "global:@etb_80007BBC"
+    "__dt__15DebrisResponderFv": "clItemBoxResponder_DebrisArray_Dtor",
+    "__ct__15DebrisResponderF9DebrisVec9DebrisVec": "clItemBoxResponder_SpawnDebris",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__dt__8SpawnVecFv": "dtor_80036E40",
+    "@574": "global:@etb_80007BBC"
   },
   "src/game/clItemBoxManager.cpp": {
     "__ct__9clItemBoxFff": "clItemBox_Ctor_GroundSnap",
