@@ -168,7 +168,7 @@ int ResourceTable_GetSlotIndex(int id);
 TEXDescriptor *TEXGetPaletteEntry(void *pal, unsigned int idx);
 extern const float lbl_806D6D88;
 extern unsigned int lbl_806D6D90;
-extern ResEntry SpriteHandle_bss_806573E8[600];
+extern ResEntry g_spriteResSlots[600];
 extern SpriteList *g_spriteList;
 extern const float lbl_806D6D98;
 extern const float lbl_806D6D9C;
@@ -176,7 +176,7 @@ extern float g_spriteProfileTimes[];
 extern void __dt__11ScopedTimerFv();
 void MemoryManager_Free(void *p);
 void TEXReleasePalette(void **pal);
-extern int SpriteHandle_bss_8065B588[600];
+extern int g_spriteResRefCounts[600];
 void ResEntry_Release(ResEntry *e);
 unsigned char ResourceSlot_Load(ResEntry *e, int id);
 extern void Alloc();
@@ -204,8 +204,8 @@ unsigned int lbl_80657294[3];
 unsigned int lbl_806572A0[0x30];
 unsigned int SpriteHandle_bss_80657360[0x10];
 SavedGXState SpriteHandle_bss_806573A0;
-ResEntry SpriteHandle_bss_806573E8[600];
-int SpriteHandle_bss_8065B588[600];
+ResEntry g_spriteResSlots[600];
+int g_spriteResRefCounts[600];
 SpriteHandle g_SpriteHandlePool[500];
 void SpriteHandle_DrawAllLayers(void);
 void SpriteHandle_Begin2D(unsigned char a);
@@ -475,8 +475,8 @@ static inline ResEntry *FindResEntry(int id) {
     int key = ResourceTable_GetGroupKey(id);
     int i;
     for (i = 0; i < 600; i++) {
-        if (key == SpriteHandle_bss_806573E8[i].prev) {
-            return &SpriteHandle_bss_806573E8[i];
+        if (key == g_spriteResSlots[i].prev) {
+            return &g_spriteResSlots[i];
         }
     }
     return 0;
@@ -989,7 +989,7 @@ extern "C" void SpriteHandle_GetResourceSize(int id, float *x, float *y) {
 extern "C" void ResEntry_ReleaseAll(void) {
     int i;
     for (i = 0; i < 600; i++) {
-        ResEntry *e = &SpriteHandle_bss_806573E8[i];
+        ResEntry *e = &g_spriteResSlots[i];
         if (e->palette != 0 && e->id < 0x2B00) {
             TEXReleasePalette(&e->palette);
         }
@@ -1003,7 +1003,7 @@ extern "C" void ResEntry_ReleaseAll(void) {
         e->data0 = 0;
         e->data1 = 0;
         e->data2 = 0;
-        SpriteHandle_bss_8065B588[i] = 0;
+        g_spriteResRefCounts[i] = 0;
     }
 }
 
@@ -1035,12 +1035,12 @@ extern "C" int ReleaseResource(int id) {
         ReleaseResource(n);
     }
     int key = ResourceTable_GetGroupKey(Stub_NoOp_80121c34(a));
-    ResEntry *e = SpriteHandle_bss_806573E8;
+    ResEntry *e = g_spriteResSlots;
     for (int i = 0; i < 600; e++, i++) {
         if (key == e->prev) {
-            SpriteHandle_bss_8065B588[i]--;
-            if (SpriteHandle_bss_8065B588[i] == 0) {
-                ResEntry_Release(&SpriteHandle_bss_806573E8[i]);
+            g_spriteResRefCounts[i]--;
+            if (g_spriteResRefCounts[i] == 0) {
+                ResEntry_Release(&g_spriteResSlots[i]);
             }
             return 1;
         }
@@ -1060,16 +1060,16 @@ extern "C" unsigned char PreloadResource(int id) {
     int key = ResourceTable_GetGroupKey(a);
     int i;
     for (i = 0; i < 600; i++) {
-        if (key == SpriteHandle_bss_806573E8[i].prev) {
-            SpriteHandle_bss_8065B588[i]++;
+        if (key == g_spriteResSlots[i].prev) {
+            g_spriteResRefCounts[i]++;
             return 1;
         }
     }
     for (i = 0; i < 600; i++) {
-        if (SpriteHandle_bss_806573E8[i].prev == -1) {
-            unsigned char ok = ResourceSlot_Load(&SpriteHandle_bss_806573E8[i], id);
+        if (g_spriteResSlots[i].prev == -1) {
+            unsigned char ok = ResourceSlot_Load(&g_spriteResSlots[i], id);
             if (ok == 1) {
-                SpriteHandle_bss_8065B588[i]++;
+                g_spriteResRefCounts[i]++;
             }
             return ok;
         }
