@@ -16,6 +16,10 @@
 
 #include "game/miyazakiconsole/console_update_private.h"
 #include "game/types/clJobRunner.h"
+#include "game/types/clSceneInterface.h"
+
+/* The scene the debug menu started, 0 while the menu shows. */
+extern clSceneInterface *lbl_806D15FC;
 
 struct clMiyazaki : clJobRunner {
     int unused;
@@ -35,7 +39,6 @@ extern const char lbl_80376220[];
 extern const char lbl_806D923C[4];
 extern void *lbl_803FDF28[], *lbl_803FDF40[];
 extern int lbl_806D15F8, lbl_806D1600, lbl_806D166C, lbl_806D1670;
-extern VObject *lbl_806D15FC;
 void DbgConsole_Init();
 Menu *DbgMenu_Push(const char *);
 void DbgMenu_SetCallback(Menu *, void *);
@@ -66,7 +69,7 @@ extern "C++" clMiyazaki *clMiyazaki_Create() {
 clMiyazaki::clMiyazaki(const char *s) {
         using namespace create_view;
         create_view::lbl_806D15F8=0;
-        create_view::lbl_806D15FC=0;
+        lbl_806D15FC=0;
         create_view::lbl_806D1600=0;
         create_view::DbgConsole_Init();
         create_view::lbl_806D166C=0;
@@ -99,16 +102,10 @@ void DbgConsole_Free(void);
 void MemoryManager_TimedFree(void *p);
 }
 
-struct VRel {
-    virtual void v0();
-    virtual void Release();
-};
-
 struct VDel {
     virtual ~VDel();
 };
 
-extern VRel *lbl_806D15FC;
 
 
 
@@ -116,9 +113,9 @@ extern VRel *lbl_806D15FC;
 clMiyazaki::~clMiyazaki() {
     using namespace view11;
     view11::PcbLink_Destroy();
-    if (view11::lbl_806D15FC != 0) {
-        view11::lbl_806D15FC->Release();
-        view11::lbl_806D15FC = 0;
+    if (lbl_806D15FC != 0) {
+        lbl_806D15FC->Destroy();
+        lbl_806D15FC = 0;
     }
     view11::DbgMenu_CloseAll();
     view11::DbgConsole_Free();
@@ -133,7 +130,6 @@ void DbgConsole_Clear();
 void CGameCoin_ProcessInput(InputState *);
 void *GetInputManager();
 ConsoleInput *InputMgr_GetPlayer(void *, int);
-extern ConsolePage *lbl_806D15FC;
 extern int lbl_806D1600;
 extern int lbl_806D15F8;
 extern unsigned char lbl_806CFBA1;
@@ -151,21 +147,21 @@ int clMiyazaki::Update() {
 
     view10::DbgConsole_Clear();
     if (GetInput() != 0) view10::CGameCoin_ProcessInput(GetInput());
-    if (view10::lbl_806D15FC != 0) {
+    if (lbl_806D15FC != 0) {
         unsigned char close = 0;
         if (view10::InputMgr_GetPlayer(view10::GetInputManager(), 0)->IsHeld(0x400)) {
             if (++view10::lbl_806D1600 >= 60) close = 1;
         } else {
             view10::lbl_806D1600 = 0;
         }
-        if (view10::lbl_806D15FC->closed != 0 || close) {
-            view10::lbl_806D15FC->Release();
-            view10::lbl_806D15FC = 0;
+        if (lbl_806D15FC->done != 0 || close) {
+            lbl_806D15FC->Destroy();
+            lbl_806D15FC = 0;
             view10::clMnLabelManager_Free();
             if (view10::lbl_806CFBA1 != 1) view10::lbl_806CFBA1 = 1;
         } else {
             view10::clMnLabelManager_Update();
-            view10::lbl_806D15FC->Update();
+            lbl_806D15FC->Update();
             view10::StatusOutput_Update(view10::PcbLink_GetInstance());
         }
         view10::clCSSceneAttract_DebugPrint();
@@ -181,16 +177,7 @@ int clMiyazaki::Update() {
     return -2;
 }
 namespace view9 {
-class Obj {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void Draw();
-};
-
 extern "C++" {
-extern Obj *lbl_806D15FC;
 void clMnLabelManager_Draw(void);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void DbgMenu_DrawAll(void);
@@ -203,13 +190,13 @@ void HSD_StateInvalidate(int);
 void clMiyazaki::Draw() {
  using namespace view9;
 
-    if (view9::lbl_806D15FC != 0) {
+    if (lbl_806D15FC != 0) {
         view9::clMnLabelManager_Draw();
-        view9::lbl_806D15FC->Draw();
+        lbl_806D15FC->Draw();
     }
     view9::SpriteHandle_DrawAllLayersThunk2();
     view9::DbgMenu_DrawAll();
-    if (view9::lbl_806D15FC == 0) {
+    if (lbl_806D15FC == 0) {
         view9::DbgConsole_Flush();
     }
     HSD_StateInvalidate(0x7F);
@@ -1356,7 +1343,6 @@ extern "C++" int fn_8017D660(int event, int unused, unsigned int item, int unuse
 namespace view0 {
 
 extern "C++" {
-extern VObject *lbl_806D15FC;
 extern unsigned char lbl_806CFBA1;
 extern int g_characterId;
 extern PlayerData g_playerData;
@@ -1366,15 +1352,15 @@ extern const char lbl_80376220[];
 extern float lbl_806D9080;
 void ItemUse_ResetAllKartUseSlots();
 int RankSlot_AppendOrUpdate(unsigned char,int,int,void *,unsigned char,unsigned char,int,unsigned char,float,float,int);
-VObject *clCSSceneAccolade_Create();
-VObject *clCSSceneCardBrowse_Create();
-VObject *clCSSceneAttract_Create();
-VObject *clCSSceneGetTitle_Create();
-VObject *clCSSceneNextRace_Create();
-VObject *clCSSceneCourceAdj_Create();
-VObject *clCSSceneEnding_Create(int);
-VObject *clCSScenePlayDemo_Create(int,int);
-VObject *clCSSceneTest_Create(int,int);
+clSceneInterface *clCSSceneAccolade_Create();
+clSceneInterface *clCSSceneCardBrowse_Create();
+clSceneInterface *clCSSceneAttract_Create();
+clSceneInterface *clCSSceneGetTitle_Create();
+clSceneInterface *clCSSceneNextRace_Create();
+clSceneInterface *clCSSceneCourceAdj_Create();
+clSceneInterface *clCSSceneEnding_Create(int);
+clSceneInterface *clCSScenePlayDemo_Create(int,int);
+clSceneInterface *clCSSceneTest_Create(int,int);
 void clMnLabelManager_Load(int);
 void clMnLabel_Add(int);
 void *DbgMenu_OpenPopup(const char *,int);
@@ -1456,7 +1442,7 @@ static inline void ClearScene() {
     }
     if (lbl_806CFBA1 != 1) lbl_806CFBA1 = 1;
 }
-static inline void SetScene(VObject *scene) {
+static inline void SetScene(clSceneInterface *scene) {
     lbl_806D15FC = scene;
     if (lbl_806CFBA1 != 0) lbl_806CFBA1 = 0;
 }
