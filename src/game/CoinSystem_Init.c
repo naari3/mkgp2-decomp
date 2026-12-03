@@ -18,22 +18,11 @@ void *operator new(size_t);
 void operator delete(void *);
 #include "game/types/clNormal3D.h"
 #include "game/types/CoinSpawn.h"
-struct CoinColumn { float first; unsigned char rest[12]; };
-struct CoinRow {
-    int mode;
-    float x, y, z;
-    int owner, count, state;
-    float timer;
-    unsigned char opaque20[0x14];
-    float scale;
-    unsigned char opaque38[0x34];
-    int field6c;
-    CoinColumn columns[5];
-};
+#include "game/types/Coin.h"
 #include "game/types/RoundResult.h"
 extern "C" {
 extern clNormal3D *g_itemCoinModel, *g_marioCoinModel, *g_coinSparkleModel;
-extern CoinRow *g_coinRows;
+extern Coin *g_coinRows;
 extern int g_coinRowCount, g_coinSparkDelay, g_coinSparkAngleIdx, g_coinSparkYIdx;
 extern unsigned char lbl_806D1548[8];
 extern void *g_rankLog;
@@ -70,27 +59,27 @@ static inline void CoinFill(CoinSpawn *table, int mode)
         CoinSpawn *cursor;
         cursor = table;
         for (i = 0, offset = i; i < g_coinRowCount;
-             ++cursor, offset += sizeof(CoinRow), ++i) {
+             ++cursor, offset += sizeof(Coin), ++i) {
             float height;
-            ((CoinRow *)((unsigned char *)g_coinRows + offset))->x = cursor->x;
-            ((CoinRow *)((unsigned char *)g_coinRows + offset))->y = cursor->y;
-            ((CoinRow *)((unsigned char *)g_coinRows + offset))->z = cursor->z;
-            ((CoinRow *)((unsigned char *)g_coinRows + offset))->mode = mode;
-            ((CoinRow *)((unsigned char *)g_coinRows + offset))->state = 0;
-            ((CoinRow *)((unsigned char *)g_coinRows + offset))->owner = 0;
-            ((CoinRow *)((unsigned char *)g_coinRows + offset))->field6c = 0;
-            ((CoinRow *)((unsigned char *)g_coinRows + offset))->count = -1;
-            ((CoinRow *)((unsigned char *)g_coinRows + offset))->timer = lbl_806D73E8;
-            ((CoinRow *)((unsigned char *)g_coinRows + offset))->scale = lbl_806D73E8;
+            ((Coin *)((unsigned char *)g_coinRows + offset))->pos.x = cursor->x;
+            ((Coin *)((unsigned char *)g_coinRows + offset))->pos.y = cursor->y;
+            ((Coin *)((unsigned char *)g_coinRows + offset))->pos.z = cursor->z;
+            ((Coin *)((unsigned char *)g_coinRows + offset))->mode = mode;
+            ((Coin *)((unsigned char *)g_coinRows + offset))->state = 0;
+            ((Coin *)((unsigned char *)g_coinRows + offset))->owner = 0;
+            ((Coin *)((unsigned char *)g_coinRows + offset))->field6C = 0;
+            ((Coin *)((unsigned char *)g_coinRows + offset))->count = -1;
+            ((Coin *)((unsigned char *)g_coinRows + offset))->timer = lbl_806D73E8;
+            ((Coin *)((unsigned char *)g_coinRows + offset))->scale = lbl_806D73E8;
             if ((cursor->flags & 1) && Terrain_GetGroundHeight(
-                &((CoinRow *)((unsigned char *)g_coinRows + offset))->x, &height, 0, 0)) {
-                ((CoinRow *)((unsigned char *)g_coinRows + offset))->y = height;
+                &((Coin *)((unsigned char *)g_coinRows + offset))->pos.x, &height, 0, 0)) {
+                ((Coin *)((unsigned char *)g_coinRows + offset))->pos.y = height;
             }
-            ((CoinRow *)((unsigned char *)g_coinRows + offset))->columns[0].first = lbl_806D7440;
-            ((CoinRow *)((unsigned char *)g_coinRows + offset))->columns[1].first = lbl_806D7440;
-            ((CoinRow *)((unsigned char *)g_coinRows + offset))->columns[2].first = lbl_806D7440;
-            ((CoinRow *)((unsigned char *)g_coinRows + offset))->columns[3].first = lbl_806D7440;
-            ((CoinRow *)((unsigned char *)g_coinRows + offset))->columns[4].first = lbl_806D7440;
+            ((Coin *)((unsigned char *)g_coinRows + offset))->sparks[0].life = lbl_806D7440;
+            ((Coin *)((unsigned char *)g_coinRows + offset))->sparks[1].life = lbl_806D7440;
+            ((Coin *)((unsigned char *)g_coinRows + offset))->sparks[2].life = lbl_806D7440;
+            ((Coin *)((unsigned char *)g_coinRows + offset))->sparks[3].life = lbl_806D7440;
+            ((Coin *)((unsigned char *)g_coinRows + offset))->sparks[4].life = lbl_806D7440;
         }
 }
 extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
@@ -124,7 +113,7 @@ extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
         void *log = CoinRankLog();
         if (log) RankLog_UpdateTechnicalFlag(log, g_coinRowCount);
     }
-    g_coinRows = (CoinRow *)AllocArray(g_coinRowCount * sizeof(CoinRow));
+    g_coinRows = (Coin *)AllocArray(g_coinRowCount * sizeof(Coin));
     if (!g_coinRows) goto fail;
     CoinFill(table, mode);
     g_coinSparkDelay = 0; g_coinSparkAngleIdx = 0; g_coinSparkYIdx = 0;
