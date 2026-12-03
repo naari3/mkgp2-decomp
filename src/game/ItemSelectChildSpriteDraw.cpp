@@ -31,7 +31,7 @@ extern const char childFloatCounterName[] = "clFloatCounter";
 #pragma force_active reset
 extern "C" {
 void fn_8023D2B8(ItemAliasSprite *);
-int TweenI_GetValue(FlowFader *);
+int TweenI_GetValue(clCounterInterface *);
 }
 static inline void DrawEffect(ItemSelectChildSprite *self, int active) {
     ItemSelectChildEffect *effect = self->effect;

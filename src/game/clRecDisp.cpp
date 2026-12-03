@@ -14,7 +14,7 @@ public:
     void *sprites[4];
     int state, mode;
     float offset, scale;
-    VHolder<FlowFaderF> slide;
+    VHolder<clFloatCounter> slide;
     int lastLap;
     DigitList list;
     DigitOwner main, others[5];
@@ -67,11 +67,11 @@ int RaceDigits_data_806D0860[1] = { 0 };
 }
 
 DigitPanel::DigitPanel(int layer_) : layer(layer_),state(-1),variant(0),
-    slide(new FlowFaderF(0.0f)),reveal(new FlowFaderI) {
+    slide(new clFloatCounter(0.0f)),reveal(new clIntCounter) {
     offset=220.0f; scale=1.0f;
     number=0.0f; position.x=0.0f; position.y=0.0f;
     PreloadResource(0xB3B);
-    tweens=new FlowFaderF[10];
+    tweens=new clFloatCounter[10];
     if(!IsRaceStarted()) {
         slide.p->Set(220.0f,0.0f,7);
         for(int i=0;i<10;i++) tweens[i].Set(220.0f,1.0f,7);
@@ -163,7 +163,7 @@ void DigitPanel::Update() {
 #pragma push
 #pragma optimization_level 3
 clRecDisp::clRecDisp(int mode_, int layer_) : layer(layer_),state(-1),mode(mode_),
-    offset(220.0f),scale(1.0f),slide(new FlowFaderF(0.0f)),lastLap(0),main(0) {
+    offset(220.0f),scale(1.0f),slide(new clFloatCounter(0.0f)),lastLap(0),main(0) {
     PreloadResource(0xB53); PreloadResource(0xBD3);
     if(g_gameMode==1) { PreloadResource(0xBE5); PreloadResource(0xBF1); }
     {

@@ -7,7 +7,7 @@ struct ItemSelectChildEffect {
     unsigned char active;
     float x, y, scale;
     int handles[2];
-    VHolder<FlowFaderF> fade;
+    VHolder<clFloatCounter> fade;
     ItemSelectChildEffect();
     ~ItemSelectChildEffect() {
         for (int i=0; i<2; ++i) SpriteHandle_Destroy(handles[i]);
@@ -17,8 +17,8 @@ struct ItemSelectChildOverlay {
     unsigned char active;
     float x, y, scale;
     int handles[2];
-    VHolder<FlowFaderF> fade;
-    VHolder<FlowFaderI> alpha, pulse;
+    VHolder<clFloatCounter> fade;
+    VHolder<clIntCounter> alpha, pulse;
     ItemSelectChildOverlay();
     ~ItemSelectChildOverlay();
 };
@@ -26,14 +26,14 @@ struct ItemSelectChildSprite {
     ItemAliasSprite *item;
     ItemSelectChildEffect *effect;
     ItemSelectChildOverlay *overlay;
-    VHolder<FlowFaderF> slide;
-    VHolder<FlowFaderI> timer;
+    VHolder<clFloatCounter> slide;
+    VHolder<clIntCounter> timer;
     int state, phase;
     float y, scale;
     int color;
     unsigned char mode;
     int handle, variant;
-    FlowFaderF *fade;
+    clFloatCounter *fade;
     int countdown;
     float x, baseY;
     ItemSelectChildSprite(int mode);
@@ -41,10 +41,10 @@ struct ItemSelectChildSprite {
 };
 extern "C" {
 extern const float lbl_806DBDA8, lbl_806DBDB0, lbl_806DBDB4;
-float Tween_GetValue(FlowFader *);
+float Tween_GetValue(clCounterInterface *);
 #include "game/types/tween_set_order.h"
-void Tween_Set(FlowFader *, int, float, float);
-void TweenI_Set(FlowFader *, int, int, int);
+void Tween_Set(clCounterInterface *, int, float, float);
+void TweenI_Set(clCounterInterface *, int, int, int);
 void fn_8023D458(ItemAliasSprite *, int);
 void fn_8023D2B4(ItemAliasSprite *);
 void SpriteHandle_DrawSingleLayer(int);

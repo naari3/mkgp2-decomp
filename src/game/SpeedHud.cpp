@@ -36,10 +36,10 @@ void SpriteHandle_SetPos(int sprite, float x, float y);
 void SpriteHandle_SetScale(int sprite, float sx, float sy);
 void SpriteHandle_SetRGB(int sprite, unsigned char r, unsigned char g, unsigned char b);
 #include "game/types/tween_set_order.h"
-void Tween_Set(FlowFader *fader, int frames, float from, float to);
-void TweenI_Set(FlowFader *fader, int a, int b, int c);
-float Tween_GetValue(FlowFader *fader);
-int TweenI_GetValue(FlowFader *fader);
+void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
+void TweenI_Set(clCounterInterface *fader, int a, int b, int c);
+float Tween_GetValue(clCounterInterface *fader);
+int TweenI_GetValue(clCounterInterface *fader);
 int Fraction_GetDigit(int value, int digit);
 void PreloadResource(int id);
 }
@@ -48,12 +48,12 @@ void PreloadResource(int id);
 
 struct GaugeMark {
     int sprite;
-    VHolder<FlowFaderF> scale;
-    VHolder<FlowFaderI> fade;
+    VHolder<clFloatCounter> scale;
+    VHolder<clIntCounter> fade;
     unsigned char active;
     float x;
     GaugeMark(int layer)
-        : scale(new FlowFaderF(lbl_806DC128)), fade(new FlowFaderI), active(0), x(lbl_806DC128) {
+        : scale(new clFloatCounter(lbl_806DC128)), fade(new clIntCounter), active(0), x(lbl_806DC128) {
         ResCtrl rc;
         rc.resId = 0xB35;
         rc.mode = 4;
@@ -107,9 +107,9 @@ struct clTimDisp : clCDispInterface {
     int layer;
     int sprites[4];
     int state;
-    VHolder<FlowFaderF> slide;
-    VHolder<FlowFaderF> digitScale;
-    VHolder<FlowFaderF> iconScale;
+    VHolder<clFloatCounter> slide;
+    VHolder<clFloatCounter> digitScale;
+    VHolder<clFloatCounter> iconScale;
     float value;
     unsigned char showDigits;
     unsigned char low;
@@ -124,8 +124,8 @@ struct clTimDisp : clCDispInterface {
 };
 
 clTimDisp::clTimDisp(int layer_)
-    : layer(layer_), state(-1), slide(new FlowFaderF(lbl_806DC128)),
-      digitScale(new FlowFaderF(lbl_806DC128)), iconScale(new FlowFaderF(lbl_806DC128)),
+    : layer(layer_), state(-1), slide(new clFloatCounter(lbl_806DC128)),
+      digitScale(new clFloatCounter(lbl_806DC128)), iconScale(new clFloatCounter(lbl_806DC128)),
       value(lbl_806DC128), mark(0) {
     int i;
     PreloadResource(0xB29);

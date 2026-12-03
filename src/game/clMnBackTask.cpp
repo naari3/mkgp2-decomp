@@ -40,11 +40,11 @@ struct clMnHandleFont {
     float y;
     float mul;
     int counter;
-    VHolder<FlowFaderF> scale;
-    VHolder<FlowFaderI> fade;
+    VHolder<clFloatCounter> scale;
+    VHolder<clIntCounter> fade;
     clMnHandleFont(int layer_)
         : layer(layer_), field08(0), x(lbl_806DA880), y(lbl_806DA880), mul(lbl_806DA878), counter(0),
-          scale(new FlowFaderF(lbl_806DA880)), fade(new FlowFaderI) {
+          scale(new clFloatCounter(lbl_806DA880)), fade(new clIntCounter) {
         PreloadResource(0x8A2);
         Tween_Set(scale.p, 0xA, lbl_806DA894, lbl_806DA898);
         TweenI_Set(fade.p, 0xCC, 0xCC, 0xA);
@@ -63,7 +63,7 @@ struct clMnHandleTask : clMnTaskInterface {
     int state;
     VHolder<clMnHandleFont> part;
     VHolder<FlowSceneList> list;
-    VHolder<FlowFaderF> scale;
+    VHolder<clFloatCounter> scale;
     float x;
     float y;
     int counter;
@@ -100,7 +100,7 @@ struct clMnBackTask : clMnTaskInterface {
     VHolder<CcLObjList> lobj;
     VHolder<CcNormal3D> model0;
     VHolder<CcNormal3D> model1;
-    VHolder<FlowFaderF> fade;
+    VHolder<clFloatCounter> fade;
     int ccClass;
     clMnBackTask(int id);
     ~clMnBackTask();
@@ -128,7 +128,7 @@ inline void VHolder<CcScene>::Reset(CcScene *q) throw() {
 }
 
 
-clMnBackTask::clMnBackTask(int id) : clMnTaskInterface(id), fade(new FlowFaderF(lbl_806DA880)) {
+clMnBackTask::clMnBackTask(int id) : clMnTaskInterface(id), fade(new clFloatCounter(lbl_806DA880)) {
     const char *name = lbl_803C0064[0];
     ccClass = g_ccClass;
     scene.Reset(new CcScene(name));
@@ -244,7 +244,7 @@ void clMnHandleFont::Draw() {
 
 clMnHandleTask::clMnHandleTask(int layer_, int id)
     : clMnTaskInterface(id), layer(layer_), state(0), part(new clMnHandleFont(layer_)), list(new SceneListImpl),
-      scale(new FlowFaderF(lbl_806DA880)), x(lbl_806DA8B4), y(lbl_806DA8B8), counter(0) {
+      scale(new clFloatCounter(lbl_806DA880)), x(lbl_806DA8B4), y(lbl_806DA8B8), counter(0) {
     PreloadResource(0x89B);
     PreloadResource(0x89C);
     PreloadResource(0x89D);
@@ -497,7 +497,7 @@ void clMnPedalFontLeft::Draw() {
 clMnPedalSprTask::clMnPedalSprTask(int type_, int layer_, int id)
     : clMnTaskInterface(id), layer(layer_), state(0), x(lbl_806DA88C), y(lbl_806DA890), counter(0),
       partA(new clMnPedalFontRight(type_, layer_)), partB(new clMnPedalFontLeft(type_, layer_)),
-      scale(new FlowFaderF(lbl_806DA880)), fade(new FlowFaderI), resId(0x88B) {
+      scale(new clFloatCounter(lbl_806DA880)), fade(new clIntCounter), resId(0x88B) {
     if (type_ <= -1 || type_ >= 6) {
         type = 0;
     } else {
@@ -778,7 +778,7 @@ void clMnTimeLightsSpr::Draw() {
 
 clMnTimeSprTask::clMnTimeSprTask(int layer_, int id)
     : clMnTaskInterface(id), list(new SceneListImpl), layer(layer_), x(lbl_806DA884), y(lbl_806DA888),
-      fade(new FlowFaderI), timer(0), field28(0) {
+      fade(new clIntCounter), timer(0), field28(0) {
     FlowSceneList *l;
     int lay;
     int i;

@@ -39,11 +39,11 @@ void Tachometer_SetMaxSpeedRef(float v);
 struct clRaceCountNum : clCTaskInterface {
     int layer;
     int kind;
-    VHolder<FlowFaderI> alpha;
-    VHolder<FlowFaderF> scale;
+    VHolder<clIntCounter> alpha;
+    VHolder<clFloatCounter> scale;
     clRaceCountNum(int kind_, int layer_, int id_)
-        : clCTaskInterface(id_), layer(layer_), kind(kind_), alpha(new FlowFaderI),
-          scale(new FlowFaderF(lbl_806DAE7C)) {
+        : clCTaskInterface(id_), layer(layer_), kind(kind_), alpha(new clIntCounter),
+          scale(new clFloatCounter(lbl_806DAE7C)) {
         if (kind_ < 1 || kind_ > 5) {
             kind = 1;
         }

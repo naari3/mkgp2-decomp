@@ -2,7 +2,7 @@
 #include "game/KartChoiceOwnerPrivate.h"
 extern "C" {
 extern unsigned char g_raceEnded;
-int TweenI_GetValue(FlowFader *);
+int TweenI_GetValue(clCounterInterface *);
 void SoundMgr_PlaySE(int);
 void fn_8023DCEC(ItemSelectChildSprite *, int);
 }

@@ -101,7 +101,7 @@ void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
 void ChoicePanel_Choose(ChoicePanel *p, int a, int b);
 void ChoicePanel_dtor(ChoicePanel *p, int flag);
 void ChoicePanel_Close(ChoicePanel *p);
-void TweenI_Set(FlowFaderI *f, int a, int b, int c);
+void TweenI_Set(clIntCounter *f, int a, int b, int c);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Hide(ItemDisplay *d);
 void UiSE_CountdownTick(int t);

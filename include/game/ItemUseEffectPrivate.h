@@ -19,10 +19,10 @@ struct ItemUseBurst {
     virtual void _key();
     void *context;
     float x,y,scale;
-    VHolder<FlowFaderF> fade, size;
-    VHolder<FlowFaderI> alpha;
+    VHolder<clFloatCounter> fade, size;
+    VHolder<clIntCounter> alpha;
     ItemUseBurst(void *c) : context(c), x(0.0f), y(0.0f), scale(1.0f),
-        fade(new FlowFaderF(0.0f)), size(new FlowFaderF(0.0f)), alpha(new FlowFaderI) {
+        fade(new clFloatCounter(0.0f)), size(new clFloatCounter(0.0f)), alpha(new clIntCounter) {
         fade.p->Set(0.0f, 1.0f, 10);
         size.p->Set(0.0f, lbl_806DBED4, 20);
         alpha.p->Set(0,255,10);
@@ -35,11 +35,11 @@ struct ItemUseEffect {
     void *context;
     int state, item, cat568, cat79, bananas, shells, category;
     float x,y,scale;
-    VHolder<FlowFaderF> fade;
-    VHolder<FlowFaderI> alpha;
-    VHolder<FlowFaderF> size;
-    VHolder<FlowFaderI> color, flash;
-    VHolder<FlowFaderF> offset;
+    VHolder<clFloatCounter> fade;
+    VHolder<clIntCounter> alpha;
+    VHolder<clFloatCounter> size;
+    VHolder<clIntCounter> color, flash;
+    VHolder<clFloatCounter> offset;
     ItemUseBurst *burst;
     ItemUseEffect(ItemUseOwner *, int, void *);
 };

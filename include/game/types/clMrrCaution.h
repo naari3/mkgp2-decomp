@@ -6,8 +6,8 @@ struct clMrrCaution {
     virtual ~clMrrCaution();
     int kart, layer;
     float x, y, scale;
-    VHolder<FlowFaderI> fade;
-    clMrrCaution(int a, int b) : kart(a), layer(b), x(0.0f), y(0.0f), scale(1.0f), fade(new FlowFaderI) {
+    VHolder<clIntCounter> fade;
+    clMrrCaution(int a, int b) : kart(a), layer(b), x(0.0f), y(0.0f), scale(1.0f), fade(new clIntCounter) {
         fade.p->Set(0, 255, 5);
     }
     void SetPosition(float px,float py) { x=px; y=py; }

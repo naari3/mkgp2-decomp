@@ -11,8 +11,8 @@ void SpriteHandle_RecomputeCull(int);
 void SpriteLayer_SetResource(int, int);
 void SpriteHandle_Destroy(int);
 #include "game/types/tween_set_order.h"
-void Tween_Set(FlowFaderF *,int,float,float);
-float Tween_GetValue(FlowFaderF *);
+void Tween_Set(clFloatCounter *,int,float,float);
+float Tween_GetValue(clFloatCounter *);
 void SpriteHandle_SetPos(int,float,float);
 void SpriteHandle_SetScale(int,float,float);
 }
@@ -26,7 +26,7 @@ struct clLapDisp : clCDispInterface {
     int layer;
     int sprites[3];
     int state, position;
-    VHolder<FlowFaderF> fade, scale;
+    VHolder<clFloatCounter> fade, scale;
     int currentLap, totalLaps, currentLapFloor;
     clLapDisp(int, int);
     void SetCurrentLap(int);
@@ -34,7 +34,7 @@ struct clLapDisp : clCDispInterface {
 };
 clLapDisp::clLapDisp(int mode_, int layer_)
     : layer(layer_), state(-1), position(mode_),
-      fade(new FlowFaderF(lbl_806DBDD0)), scale(new FlowFaderF(lbl_806DBDD0)),
+      fade(new clFloatCounter(lbl_806DBDD0)), scale(new clFloatCounter(lbl_806DBDD0)),
       currentLap(0), currentLapFloor(1) {
     PreloadResource(0xB3B);
     PreloadResource(0xB3C);

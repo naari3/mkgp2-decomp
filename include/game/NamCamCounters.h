@@ -1,6 +1,6 @@
 #ifndef GAME_NAMCAMCOUNTERS_H
 #define GAME_NAMCAMCOUNTERS_H
-/* The counters (FlowFaderI / FlowFaderF of game/FlowScene.h) under their
+/* The counters (clIntCounter / clFloatCounter of game/FlowScene.h) under their
  * real names. Every unit that constructs one emits weak tables for all
  * three; mwld keeps the earlier copies (fn_801F0CBC.cpp, HitMessageOverlay.cpp)
  * and zero-fills these, the nine zero words at 0x804E529C. */

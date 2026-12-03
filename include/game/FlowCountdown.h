@@ -20,10 +20,10 @@ extern int lbl_803C01C4[15];
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void PreloadResource(int id);
 #include "game/types/tween_set_order.h"
-void Tween_Set(FlowFader *fader, int frames, float from, float to);
-void TweenI_Set(FlowFader *fader, int a, int b, int c);
-float Tween_GetValue(FlowFader *fader);
-int TweenI_GetValue(FlowFader *fader);
+void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
+void TweenI_Set(clCounterInterface *fader, int a, int b, int c);
+float Tween_GetValue(clCounterInterface *fader);
+int TweenI_GetValue(clCounterInterface *fader);
 extern float lbl_803C014C[15][2];
 extern float lbl_803C0228[2][2];
 void ResCtrl_Clear(ResCtrl *ctrl);
@@ -37,15 +37,15 @@ struct CountdownDot : clMnTaskInterface {
     int layer;
     float x;
     float y;
-    VHolder<FlowFaderF> scale;
-    VHolder<FlowFaderI> fade;
+    VHolder<clFloatCounter> scale;
+    VHolder<clIntCounter> fade;
     void SetPos(float px, float py) {
         x = px;
         y = py;
     }
     CountdownDot(int idx, int layer_)
         : clMnTaskInterface(idx), active(0), layer(layer_), x(lbl_806DA880), y(lbl_806DA880),
-          scale(new FlowFaderF(lbl_806DA880)), fade(new FlowFaderI) {
+          scale(new clFloatCounter(lbl_806DA880)), fade(new clIntCounter) {
         if (idx < 0 || idx > 14) {
             index = 0;
         } else {
@@ -65,15 +65,15 @@ struct CountdownDigit : clMnTaskInterface {
     float x;
     float y;
     int seconds;
-    VHolder<FlowFaderF> scale;
-    VHolder<FlowFaderI> fade;
+    VHolder<clFloatCounter> scale;
+    VHolder<clIntCounter> fade;
     void SetPos(float px, float py) {
         x = px;
         y = py;
     }
     CountdownDigit(int id, int layer_, int secs)
         : clMnTaskInterface(id), layer(layer_), x(lbl_806DA880), y(lbl_806DA880), seconds(secs),
-          scale(new FlowFaderF(lbl_806DA880)), fade(new FlowFaderI) {
+          scale(new clFloatCounter(lbl_806DA880)), fade(new clIntCounter) {
         int i;
         int *res;
         if (secs < 0 || secs > 99) {
@@ -95,7 +95,7 @@ struct Countdown : clMnTaskInterface {
     int layer;
     float x;
     float y;
-    VHolder<FlowFaderI> fade;
+    VHolder<clIntCounter> fade;
     int timer;
     int pad_28;
     Countdown(int layer_, int id);
@@ -114,11 +114,11 @@ struct BannerPartA {
     float y;
     float mul;
     int counter;
-    VHolder<FlowFaderF> scale;
-    VHolder<FlowFaderI> fade;
+    VHolder<clFloatCounter> scale;
+    VHolder<clIntCounter> fade;
     BannerPartA(int type_, int layer_)
         : layer(layer_), field0C(0), x(lbl_806DA880), y(lbl_806DA880), counter(0),
-          scale(new FlowFaderF(lbl_806DA880)), fade(new FlowFaderI) {
+          scale(new clFloatCounter(lbl_806DA880)), fade(new clIntCounter) {
         if (type_ <= -1 || type_ >= 6) {
             type = 0;
         } else {
@@ -147,11 +147,11 @@ struct BannerPartB {
     float y;
     float mul;
     int counter;
-    VHolder<FlowFaderF> scale;
-    VHolder<FlowFaderI> fade;
+    VHolder<clFloatCounter> scale;
+    VHolder<clIntCounter> fade;
     BannerPartB(int type_, int layer_)
         : layer(layer_), field0C(0), x(lbl_806DA880), y(lbl_806DA880), counter(0),
-          scale(new FlowFaderF(lbl_806DA880)), fade(new FlowFaderI) {
+          scale(new clFloatCounter(lbl_806DA880)), fade(new clIntCounter) {
         if (type_ <= -1 || type_ >= 6) {
             type = 0;
         } else {
@@ -188,8 +188,8 @@ struct CountdownBanner : clMnTaskInterface {
     int counter;
     VHolder<BannerPartA> partA;
     VHolder<BannerPartB> partB;
-    VHolder<FlowFaderF> scale;
-    VHolder<FlowFaderI> fade;
+    VHolder<clFloatCounter> scale;
+    VHolder<clIntCounter> fade;
     int resId;
     CountdownBanner(int type_, int layer_, int id);
     ~CountdownBanner();

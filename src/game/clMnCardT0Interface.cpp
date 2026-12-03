@@ -18,7 +18,7 @@ extern const float lbl_806DA834;
 extern const float lbl_806DA838;
 extern const float lbl_806DA83C;
 extern PlayerData g_playerData;
-void TweenI_Set(FlowFader *fader, int a, int b, int c);
+void TweenI_Set(clCounterInterface *fader, int a, int b, int c);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int mode);
 void card_eject_init(void);
@@ -32,7 +32,7 @@ clMnCardT0Interface::~clMnCardT0Interface() {
 }
 
 clMnCardT0Interface::clMnCardT0Interface(int id)
-    : clMnTaskInterface(id), list(new SceneListImpl), fader(new FlowFaderI), state(0), subState(0),
+    : clMnTaskInterface(id), list(new SceneListImpl), fader(new clIntCounter), state(0), subState(0),
       timer(0), cursor(0) {
     TweenI_Set(fader.p, 0, 0, 1);
 }

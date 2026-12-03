@@ -42,8 +42,8 @@ void clMnLabelManager_Load(int arg);
 int clMnLabel_Add(int cur);
 clMnTaskInterface *clMnBackTask_Create(int arg);
 void clMnTaskManager_Kill(FlowSceneList *list, int id);
-int TweenI_GetValue(FlowFaderI *t);
-void TweenI_Set(FlowFaderI *t, int from, int to, short dur);
+int TweenI_GetValue(clIntCounter *t);
+void TweenI_Set(clIntCounter *t, int from, int to, short dur);
 FlowMgrInfo *clMnSetting_GetInstance(void);
 void clMnCardInfo_CopyName(FlowMgrInfo *mgr, PlayerData *pd);
 SceneBase *clMnCard_Create(void);
@@ -78,7 +78,7 @@ static inline void CreateInputState() {
 
 struct clMnSystem01Battle : clSceneInterface {
     VHolder<FlowSceneList> list;
-    VHolder<FlowFaderI> fade;
+    VHolder<clIntCounter> fade;
     SceneBase *task;
     int state;
     bool bgmStarted;

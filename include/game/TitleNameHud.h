@@ -47,8 +47,8 @@ void SpriteHandle_SetPos(int sprite, float x, float y);
 void SpriteHandle_SetScale(int sprite, float sx, float sy);
 void ResCtrl_Clear(ResCtrl *ctrl);
 #include "game/types/tween_set_order.h"
-void Tween_Set(FlowFader *fader, int frames, float from, float to);
-float Tween_GetValue(FlowFader *fader);
+void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
+float Tween_GetValue(clCounterInterface *fader);
 void PreloadResource(int id);
 void ReleaseResource(int id);
 void DebugPrintf(const char *fmt, ...);

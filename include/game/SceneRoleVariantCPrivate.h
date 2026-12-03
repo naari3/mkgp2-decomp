@@ -19,7 +19,7 @@ struct SceneRoleVariantCBase : SceneRoleVariantCRoot {
     SceneRoleVariantCChild *child;
     int route;
     VHolder<FlowSceneList> list;
-    VHolder<FlowFaderI> fader;
+    VHolder<clIntCounter> fader;
     SceneRoleVariantCBase();
     ~SceneRoleVariantCBase();
     virtual void SlotC();

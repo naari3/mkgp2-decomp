@@ -90,9 +90,9 @@ struct clCrsDisp : clCDispInterface {
     float y;
     float scale;
     unsigned char others[8];
-    VHolder<FlowFaderI> blink;
-    VHolder<FlowFaderF> slide;
-    VHolder<FlowFaderF> zoom;
+    VHolder<clIntCounter> blink;
+    VHolder<clFloatCounter> slide;
+    VHolder<clFloatCounter> zoom;
     float slideX;
     clCrsDisp(int unused, int layer_);
     virtual ~clCrsDisp();

@@ -71,7 +71,7 @@ inline SetupName::~SetupName() {
 }
 struct clRsCard : clSceneInterface {
     VHolder<FlowSceneList> list;
-    VHolder<FlowFaderI> fader;
+    VHolder<clIntCounter> fader;
     int state, selection;
     SetupName *name;
     PrintKartHolder kart;
@@ -128,7 +128,7 @@ void DebugPrintf(const char *, ...);
    non-const declaration); const lets GC/2.6 hoist its load over member stores. */
 extern const int g_cardFadeFrames;
 }
-inline clRsCardT1::clRsCardT1() : clMnTaskInterface(3), list(new SceneListImpl), fader(new FlowFaderI), kart(new PrintKart), phase(0) {
+inline clRsCardT1::clRsCardT1() : clMnTaskInterface(3), list(new SceneListImpl), fader(new clIntCounter), kart(new PrintKart), phase(0) {
     PreloadResource(0x1ECD);
     PreloadResource(0x72F);
     PreloadResource(0x734);
@@ -352,7 +352,7 @@ clRsCard::~clRsCard() {
     delete name;
     MnTaskManager_KillAll(list.p);
 }
-clRsCard::clRsCard() : list(new SceneListImpl), fader(new FlowFaderI),
+clRsCard::clRsCard() : list(new SceneListImpl), fader(new clIntCounter),
     state(0), selection(0), name(0), kart(new PrintKart), receipt(0) {
     if (GetInput()) SetInput(1);
     fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);

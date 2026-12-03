@@ -1,5 +1,12 @@
 #include "game/types/pmf.h"
+/* FAKEMATCH: game/types/clIntCounter801F.h at the end of this unit declares
+ * the counters a second time; the first declaration (game/FlowScene.h) is
+ * spelled FlowFader / FlowFaderI here so the two do not collide. */
+#define clCounterInterface FlowFader
+#define clIntCounter FlowFaderI
 #include "game/types/clEzMenu.h"
+#undef clCounterInterface
+#undef clIntCounter
 
 /* Menu layout coordinates (separate objects: the menu methods reach them through the
  * section anchor, base + object offset, then + element offset), followed by two

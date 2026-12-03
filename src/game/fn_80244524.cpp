@@ -3,7 +3,7 @@ extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *, int);
 void ResCtrl_Clear(ResCtrl *);
 }
-inline void MrrTweenTick(FlowFader *t) { t->b++; short limit=t->a; if(t->b>=limit) t->b=limit; }
+inline void MrrTweenTick(clCounterInterface *t) { t->b++; short limit=t->a; if(t->b>=limit) t->b=limit; }
 static inline unsigned int MaskColor(int value) { int mask=-256; return value | mask; }
 clMrrItemEffect::~clMrrItemEffect() {}
 
@@ -42,9 +42,9 @@ clMrrItem::clMrrItem(ItemUseOwner *o, int id, void *c)
  cat79(ItemUseStats_GetCountCat7_9(owner->stats)),
  bananas(ItemUseStats_GetCountBanana(owner->stats)),
  shells(ItemUseStats_GetCountShell(owner->stats)), category(0),
- x(0.0f), y(0.0f), scale(1.0f), fade(new FlowFaderF(0.0f)),
- alpha(new FlowFaderI), size(new FlowFaderF(0.0f)), color(new FlowFaderI),
- flash(new FlowFaderI), offset(new FlowFaderF(0.0f)), burst(0) {
+ x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter(0.0f)),
+ alpha(new clIntCounter), size(new clFloatCounter(0.0f)), color(new clIntCounter),
+ flash(new clIntCounter), offset(new clFloatCounter(0.0f)), burst(0) {
  fade.p->Set(0.0f, lbl_806DBEC0,8);
  alpha.p->Set(255,255,8);
  size.p->Set(0.0f,lbl_806DBEC0,8);

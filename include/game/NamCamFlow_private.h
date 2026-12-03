@@ -2,6 +2,7 @@
 #define GAME_NAMCAMFLOW_PRIVATE_H
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
+#define FLOWSCENE_NO_COUNTERS /* game/NamCamCounters.h below */
 #include "game/FlowScene.h"
 #define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/clSceneInterface.h"

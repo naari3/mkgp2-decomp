@@ -37,9 +37,9 @@ extern const float lbl_806DAB54;
 extern const YesNoPos lbl_806DAAF8;
 
 #include "game/types/tween_set_order.h"
-void Tween_Set(FlowFader *fader, int frames, float from, float to);
-void TweenI_Set(FlowFader *fader, int a, int b, int c);
-int TweenI_GetValue(FlowFader *fader);
+void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
+void TweenI_Set(clCounterInterface *fader, int a, int b, int c);
+int TweenI_GetValue(clCounterInterface *fader);
 void PreloadResource(int id);
 void ReleaseResource(int id);
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
@@ -53,7 +53,7 @@ struct clMnYesNoInterface : clMnTaskInterface {
     const char *text0;
     const char *text1;
     int state;
-    VHolder<FlowFaderF> fade;
+    VHolder<clFloatCounter> fade;
     float x;
     float y;
     float slideX;
@@ -63,13 +63,13 @@ struct clMnYesNoInterface : clMnTaskInterface {
     float scaleY;
     int alpha;
     bool selected;
-    VHolder<FlowFaderF> appear;
-    VHolder<FlowFaderF> offX;
-    VHolder<FlowFaderF> offY;
-    VHolder<FlowFaderI> alphaF;
-    VHolder<FlowFaderF> pulse;
-    VHolder<FlowFaderF> zoomX;
-    VHolder<FlowFaderF> zoomY;
+    VHolder<clFloatCounter> appear;
+    VHolder<clFloatCounter> offX;
+    VHolder<clFloatCounter> offY;
+    VHolder<clIntCounter> alphaF;
+    VHolder<clFloatCounter> pulse;
+    VHolder<clFloatCounter> zoomX;
+    VHolder<clFloatCounter> zoomY;
     clMnYesNoInterface(int kind_, bool flag, int layer_, int id);
     ~clMnYesNoInterface();
 
@@ -147,13 +147,13 @@ struct clMnYesNoInterface : clMnTaskInterface {
 struct clMnSelYes : clMnYesNoInterface {
     unsigned char promptActive;
     unsigned char showText;
-    VHolder<FlowFaderI> fader70;
-    VHolder<FlowFaderF> fader74;
-    VHolder<FlowFaderF> fader78;
+    VHolder<clIntCounter> fader70;
+    VHolder<clFloatCounter> fader74;
+    VHolder<clFloatCounter> fader78;
     TextManager *texts;
     bool noCredits;
     clMnSelYes(int kind_, int layer_) : clMnYesNoInterface(kind_, 1, layer_, 0), promptActive(0), showText(1),
-        fader70(new FlowFaderI), fader74(new FlowFaderF(lbl_806DAB10)), fader78(new FlowFaderF(lbl_806DAB10)) {
+        fader70(new clIntCounter), fader74(new clFloatCounter(lbl_806DAB10)), fader78(new clFloatCounter(lbl_806DAB10)) {
         PreloadResource(0x729);
         PreloadResource(0x730);
         TweenI_Set(fader70.p, 0, 0, 1);
@@ -193,15 +193,15 @@ struct clMnSelNo : clMnYesNoInterface {
 };
 
 struct clMnCdAllowDraw : clMnTaskInterface {
-    VHolder<FlowFaderF> offset;
-    VHolder<FlowFaderF> scale;
-    VHolder<FlowFaderF> alpha;
+    VHolder<clFloatCounter> offset;
+    VHolder<clFloatCounter> scale;
+    VHolder<clFloatCounter> alpha;
     int layer;
     float x;
     float y;
     unsigned char flag;
     clMnCdAllowDraw(int id, int layer_, float x_, float y_, unsigned char flag_)
-        : clMnTaskInterface(id), offset(new FlowFaderF(lbl_806DAB10)), scale(new FlowFaderF(lbl_806DAB10)), alpha(new FlowFaderF(lbl_806DAB10)),
+        : clMnTaskInterface(id), offset(new clFloatCounter(lbl_806DAB10)), scale(new clFloatCounter(lbl_806DAB10)), alpha(new clFloatCounter(lbl_806DAB10)),
           layer(layer_), x(x_), y(y_), flag(flag_) {
         Tween_Set(offset.p, 0x14, lbl_806DAB10, lbl_806DAB54);
         Tween_Set(scale.p, 0xA, lbl_806DAB18, lbl_806DAB20);
@@ -215,13 +215,13 @@ struct clMnCdAllowDraw : clMnTaskInterface {
 
 struct clMnCdAllow : clMnTaskInterface {
     VHolder<FlowSceneList> list;
-    VHolder<FlowFaderI> timer;
+    VHolder<clIntCounter> timer;
     int layer;
     float x;
     float y;
     bool visible;
     clMnCdAllow(int layer_)
-        : clMnTaskInterface(0xA), list(new SceneListImpl), timer(new FlowFaderI), layer(layer_),
+        : clMnTaskInterface(0xA), list(new SceneListImpl), timer(new clIntCounter), layer(layer_),
           x(lbl_806DAAF8.x), y(lbl_806DAAF8.y), visible(1) {
         PreloadResource(0x8A3);
         TweenI_Set(timer.p, 0, 0x3C, 0x3C);
