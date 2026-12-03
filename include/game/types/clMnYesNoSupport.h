@@ -80,14 +80,14 @@ struct FlowSceneList {
     FlowSceneList() {}
 };
 
-struct SceneListImpl : FlowSceneList {
-    SceneListImpl() {}
-#ifdef SCENELISTIMPL_EXTERNAL_VTABLE
+struct clMnTaskManager : FlowSceneList {
+    clMnTaskManager() {}
+#ifdef CLMNTASKMANAGER_EXTERNAL_VTABLE
     virtual void _key2();
 #endif
     virtual void Update();
     virtual void Draw();
-#ifndef SCENELISTIMPL_EXTERNAL_VTABLE
+#ifndef CLMNTASKMANAGER_EXTERNAL_VTABLE
     virtual void _key2();
 #endif
     void Sort();

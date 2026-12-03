@@ -221,7 +221,7 @@ struct clMnCdAllow : clMnTaskInterface {
     float y;
     bool visible;
     clMnCdAllow(int layer_)
-        : clMnTaskInterface(0xA), list(new SceneListImpl), timer(new clIntCounter), layer(layer_),
+        : clMnTaskInterface(0xA), list(new clMnTaskManager), timer(new clIntCounter), layer(layer_),
           x(lbl_806DAAF8.x), y(lbl_806DAAF8.y), visible(1) {
         PreloadResource(0x8A3);
         TweenI_Set(timer.p, 0, 0x3C, 0x3C);

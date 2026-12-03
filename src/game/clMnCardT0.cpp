@@ -24,7 +24,7 @@ struct clMnCardT0 : clMnTaskInterface {
     virtual void Draw();
     void Start();
     void Advance();
-    clMnCardT0() : clMnTaskInterface(0), seq(new SceneListImpl), fade(new clIntCounter), state(0), result(0) {
+    clMnCardT0() : clMnTaskInterface(0), seq(new clMnTaskManager), fade(new clIntCounter), state(0), result(0) {
         PreloadResource(0x1ECD); PreloadResource(0x72F); PreloadResource(0x734); PreloadResource(0x730);
         fade.p->Set(0, 0, 1);
     }
@@ -57,7 +57,7 @@ struct clMnCard : clSceneInterface {
     virtual void Draw();
     VHolder<FlowSceneList> seq;
     int step;
-    clMnCard() : seq(new SceneListImpl), step(0) {
+    clMnCard() : seq(new clMnTaskManager), step(0) {
         SetSyncTarget(9); lbl_806D19B8 = 0;
         TextRenderer_GetInstance(); clMnYesNoManager_Load(6); clMnPopupManager_Load(7);
         FlowSceneList *list = seq.p;

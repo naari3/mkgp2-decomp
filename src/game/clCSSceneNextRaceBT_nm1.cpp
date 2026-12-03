@@ -13,7 +13,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     t0 = 0;
     timing = 0;
     count = 0;
-    list = new SceneListImpl;
+    list = new clMnTaskManager;
     waiter = 0;
     panel = 0;
     box = 0;

@@ -11,6 +11,7 @@
  * front of its base's name (.rodata); MsgPopup_GetCurrent reads through volatile
  * (see there).
  */
+#define FLOWSCENE_NO_TASKMANAGER /* clMnTaskManager below */
 #include "game/FlowScene.h"
 #include "game/types/clMnTaskInterface.h"
 #include "game/types/clYTaskManager.h"

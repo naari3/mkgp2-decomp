@@ -30,24 +30,6 @@ struct InputPlayer {
     virtual unsigned int Held(int mask);
 };
 
-struct RaceScene {
-    void *__vt__9clCGameKP;
-    void *lakitu;          /* 0x04 */
-    void *jyugemuFlag;     /* 0x08 */
-    void *jyugemuReverse;  /* 0x0C */
-    void *lapBanner;       /* 0x10 */
-    void *environment;     /* 0x14 */
-    void *pad18;
-    void *scene;           /* 0x1C */
-    void *pad20[3];
-    void *hud;             /* 0x2C */
-    void *pad30;
-    int finishFrames;       /* 0x34 */
-    unsigned char demoCamera; /* 0x38 */
-    unsigned char pad39[3];
-    void *overlay;         /* 0x3C */
-};
-
 extern "C" {
 extern int g_sceneTransitionTimer;
 extern void *g_rankLog;

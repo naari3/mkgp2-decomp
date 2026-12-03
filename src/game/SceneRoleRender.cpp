@@ -41,7 +41,7 @@ clMnTaskInterface *clRsContinueTask_Create(int);
 static inline RankLog *RoleRankLog() { return SINGLETON_INSTANCE(g_rankLog); }
 
 /* Deferred generation: reverse target address order. */
-clRsContinue00::clRsContinue00() : list(new SceneListImpl), result(0), missing(0)
+clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0)
 {
     ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1ADC);
     InputState *in = GetInput();

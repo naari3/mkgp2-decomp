@@ -2,7 +2,8 @@
 #define GAME_TYPES_RACECAMERA_H
 
 struct RaceCamera {
-    unsigned char data[0x2C];
+    virtual ~RaceCamera();
+    unsigned char data[0x28];
     RaceCamera (float fovy, float aspect, int width, int height, void *renderTarget);
 };
 
