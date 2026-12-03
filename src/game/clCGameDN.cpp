@@ -102,7 +102,6 @@ extern const float lbl_806DADDC;
 extern const float lbl_806DAE08;
 extern const float lbl_806DAE0C;
 
-void GameMode_BaseInit(void *self);
 void DrawManager_GetOrCreate(void);
 void SetResourceLoadingFlag(unsigned char on);
 void DMAChannelManager_Init(void);
@@ -157,7 +156,6 @@ struct PlayerCar : CtorCar {
         : CtorCar(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 1, 7, 0, 0) {}
 };
 struct ItemSlot { char data[0x44]; ItemSlot(int arg); ~ItemSlot(); };
-#define LAKITUSTART_DTOR
 #include "game/types/LakituStart.h"
 #include "game/types/clCamera.h"
 struct ChallengeGoalCamera { char data[8]; ChallengeGoalCamera(); ~ChallengeGoalCamera(); };
@@ -171,7 +169,7 @@ struct SpriteHandle;
 extern "C" void SpriteHandle_Destroy(SpriteHandle *);
 #include "game/types/clCGameDN.h"
 inline TimerDisplay::~TimerDisplay() { for (int i=0;i<7;i++) SpriteHandle_Destroy(digits[i]); }
-struct WeatherSystem { char data[0x1B4]; WeatherSystem(int); ~WeatherSystem(); };
+#include "game/types/WeatherSystem.h"
 struct LandingMarker { virtual ~LandingMarker(); virtual void Draw(); char data[0x1C]; LandingMarker(const void *, int); };
 
 inline JDCamera::JDCamera(void *s) {
@@ -483,7 +481,7 @@ static inline void AddLift(CarObject *car, float lift) {
     ((KartRender *)CarObject_GetRenderObj(car))->lift += lift;
 }
 
-extern "C" void fn_802128F4(JumpGauge *g, CarObject *car) {
+extern "C" void JumpGauge_Update(JumpGauge *g, CarObject *car) {
     if ((g->running || g->start) && car != 0) {
         KartPos pos;
         float *m = KartDriver_GetKartRootMtx(((KartRender *)CarObject_GetRenderObj(car)));
@@ -598,7 +596,7 @@ static inline void TickSlot(GridSlot *s, float rise) {
     }
 }
 
-extern "C" void fn_802124FC(LandingGrid *g) {
+extern "C" void LandingGrid_Update(LandingGrid *g) {
     if (IsCardValid()) {
         float rise = lbl_806DADF8;
         for (int i = 0; i < 15; i++) {
@@ -839,7 +837,7 @@ int clCGameDN::Update() {
         ready = 1;
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
-    fn_802128F4(gauge, car);
+    JumpGauge_Update(gauge, car);
     ItemSelectChildSprite_Update(itemSlot, ready);
     JumpDistanceMode_HandlePhysics(this);
     Fog_UpdateFromCourseScene3D();
@@ -864,7 +862,7 @@ int clCGameDN::Update() {
             g_raceEnded = 1;
         }
     }
-    fn_802124FC(grid);
+    LandingGrid_Update(grid);
     HudManager_SetSpeed(hud, g_raceTimeRemaining);
     fn_80253EBC(hud, lbl_806DADA4 * CarObject_CalcSpeedRatio(car));
     fn_80253EC0(hud, KartItem_GetCurrentSpeedWithBonus(car));

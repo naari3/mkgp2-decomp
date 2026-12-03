@@ -69,7 +69,7 @@ void Dummy__12clFaceEffectFv(ChoiceOther *, int);
 void Update__12clFaceEffectFUc(ChoiceOther *, int);
 unsigned char ServiceEnable_Get();
 unsigned char ServiceValue_Get();
-unsigned char Sci2Card_GetByteFlag1224();
+unsigned char Sci2Card_IsCardInReader();
 void *GetPlayerCarObject();
 ChoiceRender *CarObject_GetRenderObj(void *);
 unsigned char FaceEffect_GetRes(int *, int *, int *, int, int, unsigned char);

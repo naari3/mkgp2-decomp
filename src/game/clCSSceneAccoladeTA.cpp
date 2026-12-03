@@ -732,7 +732,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
       credit(0), record(0), banner(0), title(0), coin(0), entry(0), prompt(new SpritePairOwner(0x74, -1, 0x1872, -1, 4)),
       course(new Sprite(0x14F, 0, 0)), blink(new Blink) {
     rank = TaRecord_GetLastInsertedRank();
-    noRecord = fn_80169DF0();
+    noRecord = Card_IsCardInReader();
     showBanner = RoundResult_GetInstance()->firstClear;
     time = g_totalRaceTime;
     name.c[0] = 0;

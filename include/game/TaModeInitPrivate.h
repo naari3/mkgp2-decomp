@@ -34,10 +34,7 @@ struct CarObject {
 
 #include "game/types/clCamera.h"
 
-struct JyugemuFlag {
-    unsigned char data[0xC];
-    JyugemuFlag(clCamera *scene);
-};
+#include "game/types/JyugemuFlag.h"
 
 #include "game/types/JyugemuReverseFlag.h"
 
@@ -48,10 +45,7 @@ struct JyugemuFlag {
 
 #include "game/types/ItemSelect.h"
 
-struct WeatherSystem {
-    unsigned char data[0x1B4];
-    WeatherSystem(int flag);
-};
+#include "game/types/WeatherSystem.h"
 
 #include "game/types/RaceHud.h"
 

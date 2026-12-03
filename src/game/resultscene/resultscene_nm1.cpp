@@ -487,7 +487,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
     mode = a;
     state = 0;
     timer = lbl_806D87C8;
-    flag = fn_80169DF0();
+    flag = Card_IsCardInReader();
     timer2 = lbl_806D87C8;
     hasTitle = 1;
     titleChanged = 0;

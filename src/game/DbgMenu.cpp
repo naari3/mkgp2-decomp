@@ -125,7 +125,6 @@ typedef struct ScaleVec {
 extern "C" {
 extern void *Alloc(unsigned long size);
 extern void MemoryManager_TimedFree(void *p);
-extern void GameMode_BaseInit(void *self);
 extern void *GetInputManager(void);
 extern InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
 extern void OverlayText(int layer, int flag, int row, char *fmt, ...);

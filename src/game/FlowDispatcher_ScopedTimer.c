@@ -17,7 +17,7 @@ extern "C" void DebugLog_LvIdMsg(int lv, int id, const char *msg);
 extern "C" void DebugPrintf(const char *fmt, ...);
 extern "C" void HeapStats_DumpForTag(const char *tag, int flag);
 extern "C" void MemoryManager_TimedFree(void *);
-extern "C" unsigned int OSGetTick(void);
+extern "C" unsigned long OSGetTick(void);
 extern "C" void Profiler_RecordFrame(int, float);
 
 /* --- extern decls: sda21-referenced data --- */

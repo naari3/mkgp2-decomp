@@ -33,7 +33,7 @@ void card_send_ping_cmd_init();
 unsigned char card_ping_state_machine();
 int CardErr_CheckPing();
 void Sci2Card_ResetRetryAndStatus();
-unsigned char Sci2Card_GetByteFlag1224();
+unsigned char Sci2Card_IsCardInReader();
 void card_send_read_cmd_init();
 void YesNo_Close();
 unsigned char YesNo_IsOpen();
@@ -318,7 +318,7 @@ void clMnCardT00::Update() {
                 Sci2Card_ResetRetryAndStatus(); this->state = 8; this->subState = 0;
                 break;
             case 0:
-                if (!Sci2Card_GetByteFlag1224()) {
+                if (!Sci2Card_IsCardInReader()) {
                     if (this->cursor == 0) { YesNo_SetChoice(1); this->cursor = 1; }
                     UiSE_Decide2(); MsgPopup_Close(); this->state = 9;
                 } else {

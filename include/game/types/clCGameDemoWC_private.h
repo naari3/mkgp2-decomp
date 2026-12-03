@@ -8,7 +8,7 @@
  * with its tornado effect and some extra models, run for a fixed time with
  * a fade in / fade out.
  *
- *   DemoRoot (ctor GameMode_BaseInit, dtor __dt__11clJobRunnerFv)
+ *   DemoRoot = clJobRunner
  *     DemoBase (vtable __vt__11clCGameDemo, inline)
  */
 

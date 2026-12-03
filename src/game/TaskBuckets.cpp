@@ -4,13 +4,13 @@ extern "C" {
 extern char lbl_806D07D8[8], lbl_806D07D0[8];
 void *__dynamic_cast(void *, int, void *, void *, int);
 void Seek__9clMapAnimFi(void *, int);
-void fn_8023FF18(TaskBucket *self, int group) {
+void TaskBucket_DrawGroup(TaskBucket *self, int group) {
     TaskBucket *bucket = &self[group];
     if (bucket->count != 0) {
         for (BucketTask **it = bucket->start; it != bucket->End(); ++it) (*it)->Draw();
     }
 }
-int fn_8023FF90(TaskBucket *self, int group) {
+int TaskBucket_UpdateGroup(TaskBucket *self, int group) {
     TaskBucket *bucket = &self[group];
     if (bucket->count == 0) return 0;
     for (BucketTask **it = bucket->start; it != bucket->End(); ++it) (*it)->Update();

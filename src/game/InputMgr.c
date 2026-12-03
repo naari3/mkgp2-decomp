@@ -8,14 +8,14 @@ void *operator new(size_t);
 void operator delete(void *);
 extern "C" void JvsInput_ResetCalibration(void);
 extern "C" void InputMgr_TeardownStub(void);
-struct InputObject {
-    InputObject(int);
-    virtual ~InputObject();
+struct clInputJAMMA {
+    clInputJAMMA(int);
+    virtual ~clInputJAMMA();
     char payload[0x24];
 };
 struct InputManager {
-    InputObject *input;
-    InputManager() { JvsInput_ResetCalibration(); input = new InputObject(0); }
+    clInputJAMMA *input;
+    InputManager() { JvsInput_ResetCalibration(); input = new clInputJAMMA(0); }
     ~InputManager() { delete input; InputMgr_TeardownStub(); }
 };
 extern "C" {

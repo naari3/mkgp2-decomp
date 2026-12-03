@@ -53,7 +53,7 @@ struct clCardPrinterChecker : clInterface {
         const char *messages=Card_rodata_80312850;
         if (!Sci2Card_WaitPingStatus()) return 1;
         if (Sci2Card_GetPrintErrorCode()!=1) return self->CleaningError();
-        if (!Sci2Card_GetByteFlag1224()) return self->SelectCleaning(messages);
+        if (!Sci2Card_IsCardInReader()) return self->SelectCleaning(messages);
         DebugPrintf(messages+0x680);
         self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::RemainCardJobEnd); self->result=4;
         card_eject_init(); return 1;
@@ -63,7 +63,7 @@ struct clCardPrinterChecker : clInterface {
         const char *messages=Card_rodata_80312850;
         if (!card_eject_state_machine()) return 1;
         if (Sci2Card_GetPrintErrorCode()!=1) {
-            if (Sci2Card_GetByteFlag1224()==1) { card_eject_init(); return 1; }
+            if (Sci2Card_IsCardInReader()==1) { card_eject_init(); return 1; }
             return self->CleaningError();
         }
         DebugPrintf(messages+0x68C);

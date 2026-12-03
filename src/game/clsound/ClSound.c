@@ -98,7 +98,6 @@ int clStream_fade(unsigned int id, unsigned int arg) {
     return 1;
 }
 
-#pragma push
 #pragma use_lmw_stmw on
 typedef struct ClBgmFiles { const char* left; const char* right; } ClBgmFiles;
 extern const unsigned char ClSound_rodata_80379100[];
@@ -147,10 +146,7 @@ int ClSound_PlayBgmStream(unsigned int id, unsigned int arg) {
     DebugPrintf((const char*)resources+0x3ec4,id);
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma use_lmw_stmw on
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern unsigned char g_soundSystemVolume, g_soundReverbOn;
@@ -296,7 +292,6 @@ void ClSound_UpdateVoices(void) {
     }
     OSRestoreInterrupts(interrupts);
 }
-#pragma pop
 
 #include "game/types/bitfields.h"
 #include "game/types/PlayerData.h"
@@ -447,7 +442,6 @@ int ClSound_SetVolumeScale(unsigned int id, float f) {
     return 1;
 }
 
-#pragma use_lmw_stmw on
 extern float PSVECSquareMag(ClSoundVec *v);
 
 int ClSound_SetPosNearest(unsigned int id, ClSoundVec *pts, int n) {
@@ -906,12 +900,12 @@ void ClSound_SetReverb(unsigned char v) {
 
 /* WeatherSystem_PickVariant: forced id -1 consults the card flag and the
  * player data, 0..4 pick clear/cloudy/overcast/rain/thunder. */
-extern unsigned char Sci2Card_GetByteFlag1224(void);
+extern unsigned char Sci2Card_IsCardInReader(void);
 extern PlayerData g_playerData;
 
 unsigned char WeatherSystem_PickVariant(int forcedId) {
     if (forcedId < 0) {
-        if ((Sci2Card_GetByteFlag1224() & 0xFF) == 0) {
+        if ((Sci2Card_IsCardInReader() & 0xFF) == 0) {
             return 0x5F;
         }
         forcedId = g_playerData.volume;
@@ -1135,8 +1129,6 @@ void ClSound_Shutdown(void) {
     }
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 #include "game/clsound_s25_private.h"
 
 /* Separate objects let MWCC retain the shared BSS base and subobject addresses. */
@@ -1274,5 +1266,4 @@ fail:
         ClSound_Initialized = 0;
     }
 }
-#pragma pop
 

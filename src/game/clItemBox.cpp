@@ -50,7 +50,7 @@ extern char lbl_802EDF14[];
 
 void GXChannel_Bind(GXChannel *channel);
 void GXChannel_Unbind(GXChannel *channel);
-void dtor_8007D9C4(GXChannel *channel, int flag);
+void GXChannel_Dtor(GXChannel *channel, int flag);
 void Object_DtorWithGXSync(void *object, int flag);
 void *ResolveJointByName(void *object, const char *name);
 void JObj_Hide(void *object, void *jobj, int flags);
@@ -105,11 +105,11 @@ void clItemBoxManager_LoadAssets(void)
 
 void clItemBoxManager_TeardownAssets(void)
 {
-    dtor_8007D9C4(clItemBox_bss_806D10B0, 1);
+    GXChannel_Dtor(clItemBox_bss_806D10B0, 1);
     clItemBox_bss_806D10B0 = 0;
-    dtor_8007D9C4(clItemBox_bss_806D10B4, 1);
+    GXChannel_Dtor(clItemBox_bss_806D10B4, 1);
     clItemBox_bss_806D10B4 = 0;
-    dtor_8007D9C4(clItemBox_bss_806D10B8, 1);
+    GXChannel_Dtor(clItemBox_bss_806D10B8, 1);
     clItemBox_bss_806D10B8 = 0;
     Object_DtorWithGXSync(clItemBox_bss_806D10BC, 1);
     clItemBox_bss_806D10BC = 0;

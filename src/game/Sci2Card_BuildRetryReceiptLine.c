@@ -1829,7 +1829,7 @@ return g_cardReceiptTestFlag;
 int Sci2Card_GetUnpackStatusCode(void) {
 return g_cardUnpackStatus;
 }
-unsigned char Sci2Card_GetByteFlag1224(void) {
+unsigned char Sci2Card_IsCardInReader(void) {
 return g_cardInReader;
 }
 

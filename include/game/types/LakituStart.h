@@ -17,9 +17,7 @@ struct LakituStart {
     float x, y, z;          /* 0x48 */
     int holdFrames;         /* 0x54 */
     LakituStart(const char *file, int start, float x, float y, float z);
-#ifdef LAKITUSTART_DTOR
     ~LakituStart();
-#endif
 };
 
 #endif /* GAME_TYPES_LAKITUSTART_H */

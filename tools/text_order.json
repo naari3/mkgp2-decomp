@@ -22,14 +22,14 @@
     "BossKoopa_UpdateAnim",
     "KoopaFireball_Update",
     "Shell_UpdateState",
-    "CGameCoin_Destroy",
+    "__dt__9clCGameKPFv",
     "__ct__9clCGameKPFv",
     "CGameCoin_InitDefeatDemo",
     "BossKoopa_Init",
     "CGameCoin_InitFields",
     "CoinParticle_Draw",
     "CoinParticle_Update",
-    "CoinParticleManager_Destroy",
+    "__dt__13clCGameKPCoinFv",
     "CGameCoin_ProcessInput"
   ],
 "src/game/clCSSceneAttract.cpp": [

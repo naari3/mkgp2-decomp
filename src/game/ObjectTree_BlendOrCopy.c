@@ -7,16 +7,7 @@
  * inlines the self-recursive call once, and leaves the copy inside that
  * inlined level as a real call. `extern inline` reproduces this without
  * emitting a second definition. */
-typedef struct HSD_JObj {
-    unsigned char pad00[0x8];
-    struct HSD_JObj *next;  /* 0x08 */
-    unsigned char pad0C[0x4];
-    struct HSD_JObj *child; /* 0x10 */
-    unsigned char pad14[0x8];
-    float rotation[4];      /* 0x1C */
-    float scale[3];         /* 0x2C */
-    float position[3];      /* 0x38 */
-} HSD_JObj;
+#include "game/types/HSD_JObj.h"
 
 extern const float lbl_806D2340;
 
@@ -25,16 +16,16 @@ extern void ObjectTree_BlendQuatLerp(void *object, HSD_JObj *src, HSD_JObj *dst,
                                      HSD_JObj *blend, float weight);
 extern inline void Object_CopyFieldsRotPosScale(void *object, HSD_JObj *src, HSD_JObj *dst)
 {
-    dst->position[0] = src->position[0];
-    dst->position[1] = src->position[1];
-    dst->position[2] = src->position[2];
-    dst->rotation[0] = src->rotation[0];
-    dst->rotation[1] = src->rotation[1];
-    dst->rotation[2] = src->rotation[2];
-    dst->rotation[3] = src->rotation[3];
-    dst->scale[0] = src->scale[0];
-    dst->scale[1] = src->scale[1];
-    dst->scale[2] = src->scale[2];
+    dst->translate.x = src->translate.x;
+    dst->translate.y = src->translate.y;
+    dst->translate.z = src->translate.z;
+    dst->rotate.x = src->rotate.x;
+    dst->rotate.y = src->rotate.y;
+    dst->rotate.z = src->rotate.z;
+    dst->rotate.w = src->rotate.w;
+    dst->scale.x = src->scale.x;
+    dst->scale.y = src->scale.y;
+    dst->scale.z = src->scale.z;
 }
 
 #pragma exceptions on

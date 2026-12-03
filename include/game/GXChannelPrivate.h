@@ -55,8 +55,14 @@ typedef struct HSD_PObj {
     u8 *display;              /* 0x10 */
 } HSD_PObj;
 
+typedef struct HSD_MObjInfo {
+    u8 pad00[0x50];
+    void (*unset)(struct HSD_MObj *mobj, void *arg); /* 0x50 */
+} HSD_MObjInfo;
+
 typedef struct HSD_MObj {
-    u8 pad00[0x1C];
+    HSD_MObjInfo *class_info; /* 0x00 */
+    u8 pad04[0x18];
     void *colors; /* 0x1C: channel colour table for GXChannel_PushChannelColors */
 } HSD_MObj;
 
@@ -67,12 +73,7 @@ typedef struct HSD_DObj {
     HSD_PObj *pobj;        /* 0x0C */
 } HSD_DObj;
 
-typedef struct HSD_JObj {
-    u8 pad00[0x14];
-    u32 flags;   /* 0x14 */
-    u8 pad18[0x44 - 0x18];
-    Mtx mtx;     /* 0x44 */
-} HSD_JObj;
+#include "game/types/HSD_JObj.h"
 
 typedef struct HSD_CObj {
     u8 pad00[0x54];

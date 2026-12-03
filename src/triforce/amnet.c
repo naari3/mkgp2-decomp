@@ -442,7 +442,7 @@ void Net_DevRead(u32 addr, void* buf, u32 len) {
 }
 
 u32 Net_GetTimeout(void) {
-    return g_amNet.unkC8;
+    return g_amNet.timeout;
 }
 
 u32* Net_GetResetState(void) {
@@ -896,7 +896,7 @@ s32 Net_Init(u32 param) {
 
     memset(&g_amNet, 0, sizeof(NetState));
     g_amNet.param = param;
-    g_amNet.unkC8 = 0x01000000;
+    g_amNet.timeout = 0x01000000;
     OSInitSemaphore(&g_amNet.sem, 1);
     memset(g_amNetChans, 0, sizeof(g_amNetChans));
     if (!AmSys_ExiAcquire(0, 2)) {

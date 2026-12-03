@@ -982,13 +982,7 @@ static inline void *SprCache_Get(SprList *cache, unsigned int key) {
 
 #include "game/types/clNormal3D.h"
 
-class clItemBoxResponder {
-public:
-    clItemBoxResponder(float *pos);
-    virtual int Respond(float *x, float *y, float *z) = 0;
-    virtual ~clItemBoxResponder();
-    char pad4[8];
-};
+#include "game/types/clItemBoxResponder.h"
 
 class clCSPartsKart : public clItemBoxResponder {
 public:

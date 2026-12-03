@@ -15,6 +15,7 @@
  * The parts keep their own declarations, renamed with `_pN`
  * (tools/extab_user_renames.json maps them back). */
 #include "game/types/text_word.h"
+#include "game/types/LakituStart.h"
 #include "game/types/PlayerData.h"
 #include "game/types/reg_args.h"
 #include "game/types/bitfields.h"
@@ -133,22 +134,22 @@ void operator delete(void*);
 struct VSCamera { unsigned char bytes[0x2C]; VSCamera (float, float, int, int, void*); };
 #include "game/types/CarObject.h"
 #include "game/types/PathManager.h"
-#include "game/types/LakituStart.h"
 struct VSScene { unsigned char bytes[0x3084]; VSScene(void*); };
-struct VSFlag { unsigned char bytes[0xC]; VSFlag(VSScene*); };
-struct VSReverse { unsigned char bytes[0x14]; VSReverse(void*); };
+#include "game/types/clCamera.h"
+#include "game/types/JyugemuFlag.h"
+#include "game/types/JyugemuReverseFlag.h"
 #include "game/types/InputManager.h"
 #include "game/types/FinalLapBanner.h"
 #include "game/types/AISystem.h"
 #include "game/types/RaceHud.h"
-struct VSItems { unsigned char bytes[0x88]; VSItems(int, unsigned char); };
-struct VSWeather { unsigned char bytes[0x1B4]; VSWeather(unsigned char); };
+#include "game/types/ItemSelect.h"
+#include "game/types/WeatherSystem.h"
 #include "game/types/ItemShowcase.h"
 struct VSOwner {
     void* unseen0;
     LakituStart* lakitu;
-    VSFlag* flag;
-    VSReverse* reverse;
+    JyugemuFlag* flag;
+    JyugemuReverseFlag* reverse;
     FinalLapBanner* finalLap;
     InputManager* input;
     VSScene* scene;
@@ -180,7 +181,7 @@ extern "C" {
 extern BackupData g_backupData;
 extern VSPeer PCBCheckRecv_bss_805A6154[];
 extern CarObject* g_carObjects[];
-extern VSItems* g_itemSelects[];
+extern ItemSelect* g_itemSelects[];
 extern int RaceScene_PlayerSlots_bss_805D2B00[];
 extern unsigned char VS_MODE[];
 extern const float lbl_806D47A4, lbl_806D47A8, lbl_806D47AC, lbl_806D47C0, lbl_806D47D0;
@@ -201,7 +202,7 @@ extern KartDriver* g_playerRenderObj;
 extern VSCamera* g_raceCamera;
 extern ObjCollChecker* g_objCollChecker;
 extern RaceHud* g_raceHud;
-extern VSWeather* g_weatherSystem;
+extern WeatherSystem* g_weatherSystem;
 extern PathManager* VSMode_FrameUpdate_bss_806D12F4;
 extern PathManager* g_raceRankingPathObject;
 
@@ -249,8 +250,8 @@ void HitMessageOverlay_Init();
 void HUD_RegisterOverlay(RaceHud*, int, int);
 int IsTimerModeEnabled();
 void fn_80253EB8(RaceHud*, float);
-void ItemSelect_AddSlotItem(VSItems*, int, int);
-unsigned char ItemSelect_GetSlotItemId(VSItems*, int);
+void ItemSelect_AddSlotItem(ItemSelect*, int, int);
+unsigned char ItemSelect_GetSlotItemId(ItemSelect*, int);
 void SetCourseScene3D(VSScene*);
 void HUD_SetTotalLaps(RaceHud*, int);
 void CourseBgm_Load();
@@ -376,8 +377,8 @@ void VSMode_Init(void* self_)
         lbl_806D47A4, lbl_806D47A4, lbl_806D47A4);
     LakituStart_SetCountdownHoldFrames(self->lakitu, 0x4E20);
     self->scene = new VSScene(*GetKartModelNameEntry(GetKartSlotCharId(VSMode_FrameUpdate_bss_806D12EC), -1));
-    self->flag = new VSFlag(self->scene);
-    self->reverse = new VSReverse(g_playerRenderObj);
+    self->flag = new JyugemuFlag((clCamera *)self->scene);
+    self->reverse = new JyugemuReverseFlag(g_playerRenderObj);
     self->finalLap = new FinalLapBanner(g_playerRenderObj);
     float projectionX, projectionZ;
     Scene3D_GetCameraPos(self->scene, &projectionX, &projectionZ);
@@ -424,10 +425,10 @@ void VSMode_Init(void* self_)
         if (i == lbl_806CF140 ||
             peer->teamId == table[lbl_806CF140].teamId) {
             int slot = packet[i + 9];
-            if (i == lbl_806CF140) g_itemSelects[i] = new VSItems(slot, 1);
-            else g_itemSelects[i] = new VSItems(slot, 0);
+            if (i == lbl_806CF140) g_itemSelects[i] = new ItemSelect(slot, 1);
+            else g_itemSelects[i] = new ItemSelect(slot, 0);
             g_carObjects[i]->itemSelect = g_itemSelects[i];
-            VSItems* select = g_itemSelects[i];
+            ItemSelect* select = g_itemSelects[i];
             CarObject_GetRenderObj(g_carObjects[i])->itemSelect = select;
             if (g_itemChoiceMode == 1) {
                 ItemSelect_AddSlotItem(g_itemSelects[i], peer->items[0], 1);
@@ -473,7 +474,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK TIME setting!");
     HUD_SetTotalLaps(self->hud, g_totalLaps);
     CourseBgm_Load();
-    if (!g_weatherSystem) g_weatherSystem = new VSWeather(1);
+    if (!g_weatherSystem) g_weatherSystem = new WeatherSystem(1);
     SetResourceLoadingFlag(1);
     lbl_806D129C = 1;
     g_raceFrameCounterLo2digits = 0;
@@ -602,7 +603,7 @@ clGameBattle::~clGameBattle() {
         ProcessSystemTick((int)"citemsel tachometer hitface free!");
         HudManager_dtor(self->field24, 1);
         delete self->child;
-        LakituStart_Dtor(self->start, 1);
+        delete (LakituStart *)self->start;
         Jyugemu_Flag_Dtor(self->flag, 1);
         Jyugemu_ReverseFlag_Dtor(self->reverseFlag, 1);
         LapBannerScene_Dtor(self->banner, 1);
@@ -809,7 +810,7 @@ void KartItem_UpdateShadowBillboardAndViewport(void *car, void *scene, int flag)
 void Fog_UpdateFromCourseScene3D(void);
 void PathManager_UpdateAll(void *path);
 unsigned char LakituStart_UpdateCountdown(void *lakitu);
-void LakituStart_Dtor(void *lakitu, int flag);
+void __dt__11LakituStartFv(void *lakitu, int flag);
 void Jyugemu_Flag_Tick(void *flag);
 void Jyugemu_ReverseFlag_Tick(void *flag);
 void LapBannerScene_UpdateAndDriveAnim(void *banner);
@@ -1258,7 +1259,9 @@ int clGameBattle::Update()
     Fog_UpdateFromCourseScene3D();
     PathManager_UpdateAll(VSMode_FrameUpdate_bss_806D12F4);
     if (lakitu != 0 && !LakituStart_UpdateCountdown(lakitu)) {
-        LakituStart_Dtor(lakitu, 1);
+        /* the destructor is called directly with the delete flag: a
+         * delete-expression would test lakitu for null a second time */
+        __dt__11LakituStartFv(lakitu, 1);
         lakitu = 0;
     }
     Jyugemu_Flag_Tick(goalFlag);

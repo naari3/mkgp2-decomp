@@ -276,7 +276,7 @@ extern const float lbl_806D2680, lbl_806D2694, lbl_806D269C, lbl_806D26A8;
 extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
 extern int lbl_806CF128;
 void Caster_Cull(void *);
-void DistanceSwitchList_Update(void *);
+void DistanceSwitchList_Update(SwitchList *);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 void Object_RenderJObjEx(void *, HSD_JObj *, int);
@@ -285,8 +285,8 @@ void SceneFog_Disable();
 void SceneFog_Apply();
 HSD_JObj *LinkedNode_GetField10_OrFallback(void *, HSD_JObj *);
 void ObjectChain_RenderInZRange(CourseEnvironmentView *, int, HSD_JObj *, void *, float, float);
-void fn_8023FF18(void *, int);
-void fn_8017AA80(void *);
+void TaskBucket_DrawGroup(void *, int);
+void clModelMgr_Draw(clModelMgr *);
 void *GetCourseScene3D();
 void *CObj_GetViewMatrix_Cached(void *);
 void PSMTXCopy(void *, void *);
@@ -294,14 +294,14 @@ void CObj_LoadProjMatrix(void *, void *);
 void Object_DriveAnimMatrix(void *);
 void clNormal3D_Exec(void *);
 void ZoneVisibility_Update(void *);
-void fn_8017AC54(void *);
-unsigned char fn_8023FF90(void *, int);
+void clModelMgr_Update(clModelMgr *);
+unsigned char TaskBucket_UpdateGroup(void *, int);
 void JObj_Show(void *, HSD_JObj *, int);
 void JObj_Hide(void *, HSD_JObj *, int);
 void Occluder_FreeAll();
 void __dt__6CasterFv(void *, int);
 void __dt__14ZoneVisibilityFv(void *, int);
-void fn_8017ACF4(void *, int);
+void clModelMgr_Delete(clModelMgr *, int);
 void DistanceSwitchList_Destroy(void *, int);
 void fn_802406A4(void *, int);
 void Object_DtorWithGXSync(void *, int);
@@ -401,11 +401,11 @@ void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
             if (s->references && s->model) {
                 HSD_JObj *joint = LinkedNode_GetField10_OrFallback(s->model, s->joint);
                 if (joint) ObjectChain_RenderInZRange(self, 0, joint, s->model, lbl_806D26A8, lbl_806D26A8);
-                fn_8023FF18(self->zoneManager, i);
+                TaskBucket_DrawGroup(self->zoneManager, i);
             }
         }
     }
-    if (self->effects) fn_8017AA80(self->effects);
+    if (self->effects) clModelMgr_Draw(self->effects);
 }
 
 void CourseEnvironment_RenderObjects_Timed(CourseEnvironmentView *self) {
@@ -438,7 +438,7 @@ void CourseEnvironment_UpdateAndCullZones(CourseEnvironmentView *self) {
         }
     }
     if (self->animationManager) ZoneVisibility_Update(self->animationManager);
-    if (self->effects) fn_8017AC54(self->effects);
+    if (self->effects) clModelMgr_Update(self->effects);
     if (self->subsystem) self->subsystem->Update();
     if (self->zones) {
         float camera[3];
@@ -475,7 +475,7 @@ void CourseEnvironment_UpdateAndCullZones(CourseEnvironmentView *self) {
             CourseZoneSlot *s = &self->slots[i];
             if (s->references) {
                 if (s->filename) {
-                    if (s->model && !fn_8023FF90(self->zoneManager, i)) clNormal3D_Exec(s->model);
+                    if (s->model && !TaskBucket_UpdateGroup(self->zoneManager, i)) clNormal3D_Exec(s->model);
                 } else if (s->joint) {
                     if (s->references == 100) JObj_Hide(self->models[0], s->joint, 0x10);
                     else if (s->references < 100) JObj_Show(self->models[0], s->joint, 0x10);
@@ -678,12 +678,12 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     Collision_RegisterSpecialFaces();
     ProcessSystemTick(0);
     self->animationManager = new CEAnimation(self->models[0]);
-    self->effects = new CEEffects(self->models[0]);
-    if (self->effects) *(void **)self->effects = self->animationManager;
+    self->effects = new clModelMgr(self->models[0]);
+    if (self->effects) self->effects->cam = (Cam *)self->animationManager;
     ProcessSystemTick(0);
     self->subsystem = (CourseSubsystem *)clMapEffect_CreateForCup(self->models[0], self->animationManager);
     ProcessSystemTick(0);
-    self->objectManager = new CEObjectManager(self->models[0]);
+    self->objectManager = new SwitchList(self->models[0]);
     if (self->models[0]) {
         if (!g_longRoundFlag) Occluder_CollectFromJObj(shortJoint); else Occluder_CollectFromJObj(longJoint);
         JObj_Hide(self->models[0], shortJoint, 0x10);
@@ -739,7 +739,7 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
         self->secondaryRenderer = 0;
         if (self->animationManager) __dt__14ZoneVisibilityFv(self->animationManager, 1);
         self->animationManager = 0;
-        if (self->effects) fn_8017ACF4(self->effects, 1);
+        if (self->effects) clModelMgr_Delete(self->effects, 1);
         self->effects = 0;
         ProcessSystemTick(0);
         if (self->subsystem) { if (self->subsystem) self->subsystem->Destroy(1); }

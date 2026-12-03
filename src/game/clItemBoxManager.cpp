@@ -15,7 +15,7 @@ void *operator new(size_t size);
 void operator delete(void *ptr);
 inline void *operator new(size_t, void *p) { return p; }
 extern "C" {
-unsigned int OSGetTick(void);
+unsigned long OSGetTick(void);
 void Profiler_RecordFrame(int slot, float value);
 extern const float lbl_806D2A10;
 extern const float lbl_806D2A20;
@@ -34,16 +34,7 @@ void clItemBoxManager_LoadAssets(void);
 void clItemboxCheck_Destroy(void);
 void clItemboxCheck_Create(void *table);
 }
-class ScopedTimer_p5 {
-public:
-ScopedTimer_p5(int slot) { m_slot = slot; m_startTick = OSGetTick(); }
-~ScopedTimer_p5() {
-Profiler_RecordFrame(m_slot, (float)(((OSGetTick() - m_startTick) << 3) / ((*(volatile unsigned int *)0x800000F8 >> 2) / 125000)) / lbl_806D2A10);
-}
-private:
-unsigned int m_startTick;
-int m_slot;
-};
+#include "game/types/ScopedTimer.h"
 template <class T> struct equal_to_p5 {
 bool operator()(const T &a, const T &b) const { return a == b; }
 };
@@ -284,7 +275,7 @@ return clItemBoxManager_Get();
 }
 extern "C" void clItemBoxManager_Update(clItemBoxManager *self)
 {
-ScopedTimer_p5 timer(0x24);
+ScopedTimer timer(0x24);
 clItemBoxManager_Update_Inner(self);
 }
 extern "C" void clItemBoxManager_Update_Inner(clItemBoxManager *self)
@@ -331,7 +322,7 @@ clItemBoxResponder_CmdSlotCountdown(*rt);
 }
 extern "C" void clItemBoxManager_Draw(clItemBoxManager *self)
 {
-ScopedTimer_p5 timer(0x24);
+ScopedTimer timer(0x24);
 clItemBoxManager_Draw_Inner(self);
 }
 extern "C" void clItemBoxManager_Draw_Inner(clItemBoxManager *self)
@@ -408,7 +399,7 @@ ItemBoxBoxes::~ItemBoxBoxes() {}
 void *operator new(size_t size);
 void operator delete(void *ptr);
 extern "C" {
-unsigned int OSGetTick(void);
+unsigned long OSGetTick(void);
 void Profiler_RecordFrame(int slot, float value);
 float *clItemBoxResponder_GetBoundPosVec3(void *responder);
 unsigned char clItemBoxResponder_IsCmdSlotFree(void *responder);
@@ -421,16 +412,7 @@ void clItemBoxManager_LoadAssets(void);
 void clItemboxCheck_Destroy(void);
 void clItemboxCheck_Create(void *table);
 }
-class ScopedTimer {
-public:
-ScopedTimer(int slot) { m_slot = slot; m_startTick = OSGetTick(); }
-~ScopedTimer() {
-Profiler_RecordFrame(m_slot, (float)(((OSGetTick() - m_startTick) << 3) / ((*(volatile unsigned int *)0x800000F8 >> 2) / 125000)) / lbl_806D2A10);
-}
-private:
-unsigned int m_startTick;
-int m_slot;
-};
+#include "game/types/ScopedTimer.h"
 template <class T> struct equal_to {
 bool operator()(const T &a, const T &b) const { return a == b; }
 };

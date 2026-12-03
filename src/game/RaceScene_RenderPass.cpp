@@ -1,6 +1,7 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
 #include "game/types/PlayerData.h"
+#include "game/types/LakituStart.h"
 /* clGameSingle::clGameSingle (0x800A1D80): constructor of the race scene. Builds the
  * course, camera, player kart, path manager, Lakitu, HUD and the per-race
  * managers, logging the heap use after each step, then preloads the
@@ -25,14 +26,10 @@ struct CarObject {
 
 #include "game/types/PathManager.h"
 
-#include "game/types/LakituStart.h"
 
 #include "game/types/clCamera.h"
 
-struct JyugemuFlag {
-    unsigned char data[0xC];
-    JyugemuFlag(clCamera *scene);
-};
+#include "game/types/JyugemuFlag.h"
 
 #include "game/types/JyugemuReverseFlag.h"
 
@@ -303,7 +300,6 @@ void KartItem_UpdateShadowBillboardAndViewport(void *car, void *scene, int flag)
 void Fog_UpdateFromCourseScene3D(void);
 void PathManager_UpdateAll(void *path);
 unsigned char LakituStart_UpdateCountdown(void *lakitu);
-void LakituStart_Dtor(void *lakitu, int flag);
 void Jyugemu_Flag_Tick(void *flag);
 void Jyugemu_ReverseFlag_Tick(void *flag);
 void LapBannerScene_UpdateAndDriveAnim(void *banner);
@@ -779,7 +775,7 @@ clGameSingle::~clGameSingle()
         ProcessSystemTick("citemsel tachometer hitface free!");
         HudManager_dtor(this->hud, 1);
         delete this->scene;
-        LakituStart_Dtor(this->lakitu, 1);
+        delete this->lakitu;
         Jyugemu_Flag_Dtor(this->jyugemuFlag, 1);
         Jyugemu_ReverseFlag_Dtor(this->jyugemuReverse, 1);
         LapBannerScene_Dtor(this->lapBanner, 1);
@@ -949,7 +945,7 @@ int clGameSingle::Update()
     Fog_UpdateFromCourseScene3D();
     PathManager_UpdateAll(g_pathManager);
     if (this->lakitu != 0 && !LakituStart_UpdateCountdown(this->lakitu)) {
-        LakituStart_Dtor(this->lakitu, 1);
+        delete this->lakitu;
         this->lakitu = 0;
     }
     Jyugemu_Flag_Tick(this->jyugemuFlag);

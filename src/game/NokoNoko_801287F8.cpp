@@ -1,5 +1,7 @@
 
 #include "game/types/size_t.h"
+#include "game/types/LakituStart.h"
+#include "game/types/ChallengeGoalCamera.h"
 #include "game/singleton.h"
 /* sdata symbols referenced from asm */
 extern unsigned char lbl_806D7084[7];
@@ -160,7 +162,6 @@ extern void dtor_80036E40();
 void ClRomTable_PurgeAll(void);
 void CourseEnvironment_Dtor(void *env, int del);
 void ItemObjectManager_Reset(void);
-void LakituStart_Dtor(void *l, int del);
 void MemoryManager_TimedFree(void *p);
 void SceneDrawList_Reset(void);
 void VfxSlotMgr_Shutdown(void);
@@ -168,7 +169,6 @@ void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long co
 void clRom_PurgeAll(void);
 void __dt__7clCGameFv(void *self, int del);
 void SpriteHandle_ResetAll(void);
-void ChallengeGoalCamera_dtor(void *cam, int del);
 void WeatherSystem_Dtor(void *w, int del);
 void NokoNoko_Shutdown(void);
 void HudManager_dtor(void *hud, int del);
@@ -176,11 +176,8 @@ void dtor_80082960(void);
 extern void *__vt__9clCGameDK[];
 extern void Alloc();
 extern void CarObject_Init();
-extern void ChallengeGoalCamera_Init();
-extern void GameMode_BaseInit();
 extern void HUD_Init();
 extern void InputManager_Init();
-extern void Scene3D_Init();
 extern void WeatherSystem_Init();
 extern void __construct_array();
 extern void clNormal3D_Construct();
@@ -206,7 +203,6 @@ extern const float lbl_806D70B8;
 extern float lbl_80495994[];
 extern float lbl_80495A94[];
 void Object_DtorWithGXSync(void *o, int flag);
-ModelPair *clCGameDKCoin_dtor(ModelPair *self, short flag);
 
 #pragma section R ".extab_user"
 
@@ -571,9 +567,7 @@ struct PlayerCar : CarObject {
     PlayerCar(const float *x, const float *z, int chara)
         : CarObject(GetDisplayBufferIndex(), chara, *x, *z, GetCourseStartYaw(), 0, 0, 1, 1, 0, 0) {}
 };
-#include "game/types/LakituStart.h"
 #include "game/types/clCamera.h"
-#include "game/types/ChallengeGoalCamera.h"
 #include "game/types/clMapEffectParts.h"
 struct clWater : clMapEffectParts { virtual ~clWater(); char data[0xC]; clWater(); };
 #include "game/types/HUD.h"
@@ -831,8 +825,8 @@ clCGameDK::~clCGameDK()
         SetActiveCamera(0, 0);
         delete shots;
         delete scene;
-        LakituStart_Dtor(lakitu, 1);
-        ChallengeGoalCamera_dtor(goalCam, 1);
+        delete lakitu;
+        delete goalCam;
         delete water;
         SetPlayerCarObject(0);
         delete (VObjSub *)car;

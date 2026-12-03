@@ -32,6 +32,8 @@ typedef struct RRRivalAI {
 
 C_REGION_END
 #pragma cplusplus on
+#include "game/types/LakituStart.h"
+#include "game/types/ChallengeGoalCamera.h"
 #include "game/types/clCamera.h"
 /* scene camera object (self->scene) */
 struct RRScene {
@@ -1603,7 +1605,6 @@ float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to) {
 extern void ClRomTable_PurgeAll();
 extern void CourseEnvironment_Dtor(void *, int);
 extern void ItemObjectManager_Reset();
-extern void LakituStart_Dtor(void *, int);
 extern void MemoryManager_TimedFree(void *);
 extern void PathParticipantArray_Dtor(void *, int);
 extern void Path_ResetCursorForKart(void *, int);
@@ -1614,7 +1615,6 @@ extern void SetPlayerCarObject(void *);
 extern void SetResourceLoadingFlag(int);
 extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
-extern void ChallengeGoalCamera_dtor(void *, int);
 extern void WeatherSystem_Dtor(void *, int);
 extern void CollisionMgr_dtor(void *, int);
 extern void HudManager_dtor(void *, int);
@@ -1694,8 +1694,8 @@ clCGameRB::~clCGameRB()
         g_objCollChecker = 0;
         CollisionMgr_dtor(collision, 1);
         delete (RRVirtual *)scene;
-        LakituStart_Dtor(lakitu, 1);
-        ChallengeGoalCamera_dtor(goalCamera, 1);
+        delete lakitu;
+        delete goalCamera;
         SetPlayerCarObject(0);
         delete (RRCarVirtual *)car;
         RRDestroyRival((RRRival *)rival);
@@ -1831,8 +1831,6 @@ struct RIRivalCar : CarObject {
     RIRivalCar(RIVec *pos, int cc, int lod)
         : CarObject(6, 0, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 0, lod, 0, 0) {}
 };
-#include "game/types/LakituStart.h"
-#include "game/types/ChallengeGoalCamera.h"
 #include "game/types/RaceHud.h"
 #include "game/types/WeatherSystem.h"
 

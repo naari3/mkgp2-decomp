@@ -1738,51 +1738,15 @@ game/autodata/sdata_806CEFB8.c:
 game/autodata/rodata_80311DB0.c:
 	.rodata     start:0x80311DB0 end:0x80311E38
 
-game/Jyugemu_Flag_SetKartDriver.c:
-	.text       start:0x800806D4 end:0x800806F4
+game/JyugemuFlag.cpp:
+	extab       start:0x800089FC end:0x80008A2C
+	extabindex  start:0x800216F8 end:0x80021728
+	.text       start:0x800806D4 end:0x80080B20
 
-game/Jyugemu_Flag_Render.c:
-	extab       start:0x800089FC end:0x80008A04
-	extabindex  start:0x800216F8 end:0x80021704
-	.text       start:0x800806F4 end:0x80080748
-
-game/Jyugemu_Flag_Tick.c:
-	extab       start:0x80008A04 end:0x80008A0C
-	extabindex  start:0x80021704 end:0x80021710
-	.text       start:0x80080748 end:0x80080A14
-
-game/Jyugemu_Flag_Dtor.c:
-	extab       start:0x80008A0C end:0x80008A14
-	extabindex  start:0x80021710 end:0x8002171C
-	.text       start:0x80080A14 end:0x80080A74
-
-game/Jyugemu_Flag_Ctor.c:
-	extab       start:0x80008A14 end:0x80008A2C
-	extabindex  start:0x8002171C end:0x80021728
-	.text       start:0x80080A74 end:0x80080B20
-
-game/Jyugemu_ReverseFlag.c:
-	extab       start:0x80008A2C end:0x80008A3C
-	extabindex  start:0x80021728 end:0x80021740
-	.text       start:0x80080B20 end:0x80080C10
-
-game/Jyugemu_ReverseFlag_Tick.c:
-	extab       start:0x80008A3C end:0x80008A44
-	extabindex  start:0x80021740 end:0x8002174C
-	.text       start:0x80080C10 end:0x80080FAC
-
-game/Jyugemu_ReverseFlag_Dtor.c:
-	extab       start:0x80008A44 end:0x80008A4C
-	extabindex  start:0x8002174C end:0x80021758
-	.text       start:0x80080FAC end:0x8008100C
-
-game/Jyugemu_ReverseFlag_Ctor.c:
-	extab       start:0x80008A4C end:0x80008A64
-	extabindex  start:0x80021758 end:0x80021764
-	.text       start:0x8008100C end:0x8008117C
-
-game/Jyugemu_ReverseFlag_Enable.c:
-	.text       start:0x8008117C end:0x80081184
+game/JyugemuReverseFlag.cpp:
+	extab       start:0x80008A2C end:0x80008A64
+	extabindex  start:0x80021728 end:0x80021764
+	.text       start:0x80080B20 end:0x80081184
 
 game/CreditMgr.c:
 	extab       start:0x80008A64 end:0x80008D0C
@@ -3301,155 +3265,25 @@ game/EffectInit76.cpp:
 	extabindex  start:0x80023108 end:0x80023114
 	.text       start:0x800C8038 end:0x800C80C0
 
-game/DrawEffect_Cb_RalySmokeVariant_Tick.c:
-	extab       start:0x8000AA70 end:0x8000AA78
-	extabindex  start:0x80023114 end:0x80023120
-	.text       start:0x800C80C0 end:0x800C83FC
+game/DrawEffectCallbacks.c:
+	extab       start:0x8000AA70 end:0x8000AB78
+	extabindex  start:0x80023114 end:0x800232A0
+	.text       start:0x800C80C0 end:0x800CC130
 	.rodata     start:0x8032A7E0 end:0x8032A890
-
-game/autodata/rodata_8032A890.c:
-	.rodata     start:0x8032A890 end:0x8032D04C
-
-game/DrawEffect_Cb_RalySmokeSpawner_4Wheel.c:
-	extab       start:0x8000AA78 end:0x8000AA80
-	extabindex  start:0x80023120 end:0x8002312C
-	.text       start:0x800C83FC end:0x800C8490
-
-game/DrawEffect_Cb_KartItemTrail_4Phase.c:
-	extab       start:0x8000AA80 end:0x8000AA88
-	extabindex  start:0x8002312C end:0x80023138
-	.text       start:0x800C8490 end:0x800C8B6C
-
-game/DrawEffect_Cb_KartItemTrail_SpawnerSwarm.c:
-	extab       start:0x8000AA88 end:0x8000AA90
-	extabindex  start:0x80023138 end:0x80023144
-	.text       start:0x800C8B6C end:0x800C8CD0
-
-game/DrawEffect_KartItemTrail_ExplodeAndPropagate.c:
-	extab       start:0x8000AA90 end:0x8000AA98
-	extabindex  start:0x80023144 end:0x80023150
-	.text       start:0x800C8CD0 end:0x800C8E30
-
-game/DrawEffect_Cb_KartShadow_TwoSlot.c:
-	extab       start:0x8000AA98 end:0x8000AAA0
-	extabindex  start:0x80023150 end:0x8002315C
-	.text       start:0x800C8E30 end:0x800C8F3C
-
-game/DrawEffect_Cb_KartImpactRing_Tick.c:
-	extab       start:0x8000AAA0 end:0x8000AAA8
-	extabindex  start:0x8002315C end:0x80023168
-	.text       start:0x800C8F3C end:0x800C9160
-
-game/DrawEffect_KartImpactRing_SpawnFromVfx.c:
-	extab       start:0x8000AAA8 end:0x8000AAB0
-	extabindex  start:0x80023168 end:0x80023174
-	.text       start:0x800C9160 end:0x800C92F8
-
-game/DrawEffect_Cb_KartVfx4B_StubInit.c:
-	extab       start:0x8000AAB0 end:0x8000AAB8
-	extabindex  start:0x80023174 end:0x80023180
-	.text       start:0x800C92F8 end:0x800C9364
-
-game/DrawEffect_Cb_CircleFlare_Tick.c:
-	extab       start:0x8000AAB8 end:0x8000AAC0
-	extabindex  start:0x80023180 end:0x8002318C
-	.text       start:0x800C9364 end:0x800C9500
-
-game/DrawEffect_Cb_ItemBoxBurstFlash_Tick.c:
-	extab       start:0x8000AAC0 end:0x8000AAC8
-	extabindex  start:0x8002318C end:0x80023198
-	.text       start:0x800C9500 end:0x800C95B8
-
-game/DrawEffect_Cb_ItemBoxBurstSpawner.c:
-	extab       start:0x8000AAC8 end:0x8000AAD0
-	extabindex  start:0x80023198 end:0x800231A4
-	.text       start:0x800C95B8 end:0x800C968C
-
-game/DrawEffect_Cb_KartWheelSmokeOrbital_Tick.c:
-	extab       start:0x8000AAD0 end:0x8000AAD8
-	extabindex  start:0x800231A4 end:0x800231B0
-	.text       start:0x800C968C end:0x800C99F0
-
-game/DrawEffect_KartImpactRing_AdvanceByVfxDelta.c:
-	extab       start:0x8000AAD8 end:0x8000AAE0
-	extabindex  start:0x800231B0 end:0x800231BC
-	.text       start:0x800C99F0 end:0x800C9B10
-
-game/DrawEffect_Cb_UVScroll_Tick.c:
-	extab       start:0x8000AAE0 end:0x8000AAE8
-	extabindex  start:0x800231BC end:0x800231C8
-	.text       start:0x800C9B10 end:0x800C9BE8
-
-game/DrawEffect_Cb_KartSparkleSpray_Tick.c:
-	extab       start:0x8000AAE8 end:0x8000AAF0
-	extabindex  start:0x800231C8 end:0x800231D4
-	.text       start:0x800C9BE8 end:0x800C9EB8
-
-game/DrawEffect_Cb_KartSparkleSpray_Spawner.c:
-	extab       start:0x8000AAF0 end:0x8000AAF8
-	extabindex  start:0x800231D4 end:0x800231E0
-	.text       start:0x800C9EB8 end:0x800CA000
-
-game/DrawEffect_Cb_KartRotatingSparkle_Tick.c:
-	extab       start:0x8000AAF8 end:0x8000AB00
-	extabindex  start:0x800231E0 end:0x800231EC
-	.text       start:0x800CA000 end:0x800CA1E8
-
-game/DrawEffect_Cb_KartHaloPlate_Init.c:
-	extab       start:0x8000AB00 end:0x8000AB08
-	extabindex  start:0x800231EC end:0x800231F8
-	.text       start:0x800CA1E8 end:0x800CA2C4
-
-game/DrawEffect_Cb_KartFlatBurst_Tick.c:
-	extab       start:0x8000AB08 end:0x8000AB10
-	extabindex  start:0x800231F8 end:0x80023204
-	.text       start:0x800CA2C4 end:0x800CA4B0
-
-game/DrawEffect_Cb_KartFlatBurst_Spawner.c:
-	extab       start:0x8000AB10 end:0x8000AB18
-	extabindex  start:0x80023204 end:0x80023210
-	.text       start:0x800CA4B0 end:0x800CA5EC
-
-game/DrawEffect_Cb_KartTwoPlaneRing_Tick.c:
-	extab       start:0x8000AB18 end:0x8000AB20
-	extabindex  start:0x80023210 end:0x8002321C
-	.text       start:0x800CA5EC end:0x800CA79C
+	.data       start:0x8041A4D0 end:0x8041A4F4
 	.sdata2     start:0x806D5640 end:0x806D5658
 
 game/autodata/sdata2_806D5658.c:
 	.sdata2     start:0x806D5658 end:0x806D5AB8
-
-game/DrawEffect_SmokePuff_Update.c:
-	extab       start:0x8000AB20 end:0x8000AB28
-	extabindex  start:0x8002321C end:0x80023228
-	.text       start:0x800CA79C end:0x800CA8D8
-
-game/DrawEffect_SparkDescend_Update.c:
-	extab       start:0x8000AB28 end:0x8000AB30
-	extabindex  start:0x80023228 end:0x80023234
-	.text       start:0x800CA8D8 end:0x800CAA7C
-
-game/DrawEffect_Splatter_Update.c:
-	extab       start:0x8000AB30 end:0x8000AB38
-	extabindex  start:0x80023234 end:0x80023240
-	.text       start:0x800CAA7C end:0x800CABEC
-
-game/DrawEffect_KartSpark_Update.c:
-	extab       start:0x8000AB38 end:0x8000AB40
-	extabindex  start:0x80023240 end:0x8002324C
-	.text       start:0x800CABEC end:0x800CAE78
-
-game/DrawEffect_KartDustRing_Update.c:
-	extab       start:0x8000AB40 end:0x8000AB78
-	extabindex  start:0x8002324C end:0x800232A0
-	.text       start:0x800CAE78 end:0x800CC130
-	.data       start:0x8041A4D0 end:0x8041A4F4
 
 game/ItemModelTables.c:
 	.data       start:0x8041A4F8 end:0x8041C7E0
 
 game/autodata/data_8041C7E0.c:
 	.data       start:0x8041C7E0 end:0x8041C990
+
+game/autodata/rodata_8032A890.c:
+	.rodata     start:0x8032A890 end:0x8032D04C
 
 game/DrawEffect_TrailDot_Spawn.c:
 	extab       start:0x8000AB78 end:0x8000AB80
@@ -5768,7 +5602,7 @@ game/InitRumbleController.c:
 	extabindex  start:0x80025FD0 end:0x80025FDC
 	.text       start:0x80169D60 end:0x80169DF0
 
-game/fn_80169DF0.c:
+game/Card_IsCardInReader.c:
 	extab       start:0x800101D8 end:0x800101E0
 	extabindex  start:0x80025FDC end:0x80025FE8
 	.text       start:0x80169DF0 end:0x80169E10

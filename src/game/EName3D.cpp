@@ -15,7 +15,7 @@ void *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
 void TexMgr_SetTexture(void *tex, const char *name, ...);
 void TexMgr_SetTextureW(void *tex, const unsigned short *name, ...);
 void TexMgr_SetAlign(void *tex, int on);
-void fn_801F8FF0(void *tex, int on);
+void TexMgr_SetMode(void *tex, int on);
 void TexMgr_ApplyAlign(void *tex);
 void TexMgr_Apply(void *tex);
 void *TextRenderer_GetInstance(void);
@@ -127,7 +127,7 @@ clEName3D::clEName3D(KartRender *k, int p) {
         TexMgr_SetAlign(tex, 1);
     }
     TexMgr_SetAlign(tex, 1);
-    fn_801F8FF0(tex, 1);
+    TexMgr_SetMode(tex, 1);
     TexMgr_ApplyAlign(tex);
     TexMgr_Apply(tex);
 }

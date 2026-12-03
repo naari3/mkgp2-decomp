@@ -145,7 +145,7 @@ void *GetPlayerCarObject(void);
 KartDriver *CarObject_GetRenderObj(void *car);
 const float *KartDriver_GetKartRootMtx(KartDriver *k);
 void Update__8GateAnimFv(AnimCtrl *a);
-void fn_8023FE74(AnimCtrl *a, int b, int frame);
+void TaskBucket_SeekMapAnims(AnimCtrl *a, int b, int frame);
 void MapAnim_LoadGroup(AnimCtrl *a, const char *file, int b, clNormal3D *m, const char **names);
 void SoundMgr_PlaySE(int id);
 void SoundMgr_SetPos(int id, Vec3f *pos);
@@ -429,7 +429,7 @@ void clDNBress::Breathe() {
         cooldown--;
     }
     if (++x68 >= lbl_803D0240[1][type]) {
-        fn_8023FE74(anim, 0, lbl_803D0240[0][type]);
+        TaskBucket_SeekMapAnims(anim, 0, lbl_803D0240[0][type]);
         x68 = 0;
     }
     if (++timer >= lbl_803D0240[1][type] * 4) {
@@ -438,7 +438,7 @@ void clDNBress::Breathe() {
         timer = 0;
         sePlaying = 0;
         state = 3;
-        fn_8023FE74(anim, 0, lbl_803D0240[1][type] + lbl_803D0240[0][type]);
+        TaskBucket_SeekMapAnims(anim, 0, lbl_803D0240[1][type] + lbl_803D0240[0][type]);
         SoundMgr_Stop(0x44);
     }
 }
@@ -663,7 +663,7 @@ void clDNBress::Update() {
             timer = 0;
             x4c = 0;
             clNormal3D_SetScale(model, lbl_806DB400, 0, lbl_806DB404, lbl_806DB400, lbl_806DB400);
-            fn_8023FE74(anim, 0, 0);
+            TaskBucket_SeekMapAnims(anim, 0, 0);
         } else if (timer == lbl_806DB3E8[type]) {
             HSD_JObj *jobj = joint;
             SetupJointMatrix(jobj);
@@ -679,7 +679,7 @@ void clDNBress::Update() {
             state = 2;
             x4c = 1;
             timer = 0;
-            fn_8023FE74(anim, 0, lbl_803D0240[0][type]);
+            TaskBucket_SeekMapAnims(anim, 0, lbl_803D0240[0][type]);
             break;
         }
         timer++;

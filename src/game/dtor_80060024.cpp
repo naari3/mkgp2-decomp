@@ -1,14 +1,6 @@
 #include "game/singleton.h"
 
-class clItemBoxResponder {
-public:
-    virtual void Respond() = 0;
-    virtual ~clItemBoxResponder();
-    clItemBoxResponder(void *owner);
-
-    void *owner;
-    int registered;
-};
+#include "game/types/clItemBoxResponder.h"
 
 extern "C" {
 extern void *g_itemBoxManager;
@@ -23,9 +15,9 @@ clItemBoxResponder::~clItemBoxResponder() {
     }
 }
 
-clItemBoxResponder::clItemBoxResponder(void *owner) {
-    this->owner = owner;
-    registered = 0;
+clItemBoxResponder::clItemBoxResponder(float *pos) {
+    boundPos = pos;
+    cmdTimer = 0;
     if (SINGLETON_INSTANCE(g_itemBoxManager) == 0) {
         return;
     }

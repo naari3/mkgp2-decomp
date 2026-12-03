@@ -122,7 +122,7 @@ void *clModelP_vtable_80491748[4] = {
     (void *)fn_8017ACBC,
     (void *)Draw__8clModelPFv
 };
-void *clModel_vtable_80491758[4] = {
+void *__vt__7clModel[4] = {
     (void *)&lbl_806CFB50,
     0,
     (void *)fn_8017ACBC,

@@ -1,13 +1,14 @@
-typedef int s32;
-typedef s32 M2C_UNK;
-#define NULL 0
+/* The table singleton has no state of its own: it lives in a static byte. */
+typedef struct CupRoundTable {
+    unsigned char unused;
+} CupRoundTable;
 
-extern M2C_UNK *g_cupRoundTable;
-extern M2C_UNK lbl_806D19A0;
+extern CupRoundTable *g_cupRoundTable;
+extern CupRoundTable g_cupRoundTableStorage;
 
-M2C_UNK *CupRoundTable_GetInstance(void) {
-    if ((M2C_UNK *) g_cupRoundTable == NULL) {
-        g_cupRoundTable = &lbl_806D19A0;
+CupRoundTable *CupRoundTable_GetInstance(void) {
+    if (g_cupRoundTable == 0) {
+        g_cupRoundTable = &g_cupRoundTableStorage;
     }
     return g_cupRoundTable;
 }

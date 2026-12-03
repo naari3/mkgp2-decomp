@@ -574,11 +574,7 @@ C_REGION_END
 #pragma use_lmw_stmw on
 extern "C"{
 }
-typedef struct Vec {
-float x;
-float y;
-float z;
-} Vec;
+#include "game/types/Vec.h"
 typedef float Mtx[3][4];
 extern "C"{
 void PSMTXIdentity(Mtx m);

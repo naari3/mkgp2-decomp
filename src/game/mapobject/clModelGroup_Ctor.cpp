@@ -1,4 +1,5 @@
-#include "game/mapobject/mapobject17b_private.h"
+#define CLMODEL_DTOR
+#include "game/mapobject/mapobject.h"
 
 extern "C" void clModel_ListAppend(clModel *, clModel *);
 

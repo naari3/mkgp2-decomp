@@ -24,7 +24,7 @@ HudPart *clNameDisp_Create(int layer);
 HudPart *clNoDisp_Create(int layer);
 unsigned char ServiceEnable_Get(void);
 unsigned char ServiceValue_Get(void);
-unsigned char Sci2Card_GetByteFlag1224(void);
+unsigned char Sci2Card_IsCardInReader(void);
 clMnTaskInterface *FlowSceneList_Find(FlowSceneList *list, int id);
 void SpriteHandle_DrawLayerMask(int flags);
 void SpriteHandle_DrawSingleLayer(int mode);
@@ -74,7 +74,7 @@ HudPart *HudManager::CreatePart(int idx, unsigned char force) {
         return clCoinDisp_Create(1);
     case 9:
         if (ServiceEnable_Get() && !ServiceValue_Get()) {
-            if (Sci2Card_GetByteFlag1224()) {
+            if (Sci2Card_IsCardInReader()) {
                 return clTitleDisp2_Create(1);
             }
             return 0;

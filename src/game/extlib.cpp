@@ -316,33 +316,11 @@ extern void HSD_ClearVtxDesc(void);
 /* ==== was GXChannel_Unbind.c ==== */
 /* Unbind a GX channel: let the bound object restore its state, then clear
  * the current HSD MObj/DObj, vertex descriptors and render state. */
-typedef struct UnbindObjClass {
-    unsigned char pad00[0x50];
-    void (*unbind)(void *obj, void *arg);
-} UnbindObjClass;
-
-typedef struct UnbindObj {
-    UnbindObjClass *klass;
-} UnbindObj;
-
-typedef struct UnbindOwner {
-    unsigned char pad00[0x8];
-    UnbindObj *obj; /* 0x08 */
-} UnbindOwner;
-
-typedef struct GXChannelUnbindView {
-    unsigned char pad00[0x4];
-    UnbindOwner *owner;      /* 0x04 */
-    void *arg;           /* 0x08 */
-    unsigned char bound; /* 0x0C */
-} GXChannelUnbindView;
-
-
-int GXChannel_Unbind(GXChannelUnbindView *self)
+int GXChannel_Unbind(GXChannel *self)
 {
     if (self->bound == 1) {
-        UnbindObj *obj = self->owner->obj;
-        obj->klass->unbind(obj, self->arg);
+        HSD_MObj *mobj = self->dobj->mobj;
+        mobj->class_info->unset(mobj, self->arg);
         HSD_MObjSetCurrent(0);
         HSD_DObjSetCurrent(0);
         HSD_ClearVtxDesc();
@@ -423,42 +401,20 @@ int GXChannel_Bind(GXChannel *self)
 }
 
 /* ==== was dtor_8007D9C4.c ==== */
-typedef struct RenderTarget RenderTarget;
-
-typedef struct RenderTargetVtbl {
-    void *slots[20];
-    void (*release)(RenderTarget *, int handle);
-} RenderTargetVtbl;
-
-struct RenderTarget {
-    RenderTargetVtbl *vtbl;
-};
-
-typedef struct RenderOwner {
-    unsigned char pad[8];
-    RenderTarget *target;
-} RenderOwner;
-
-typedef struct RenderSession {
-    unsigned char pad[4];
-    RenderOwner *owner;
-    int handle;
-    unsigned char active;
-} RenderSession;
-
+/* GXChannel's destructor: unbinds the channel if it is still bound. */
 extern void MemoryManager_TimedFree(void *);
 
-RenderSession *dtor_8007D9C4(RenderSession *self, short flags) {
+GXChannel *GXChannel_Dtor(GXChannel *self, short flags) {
     if (self != 0) {
-        if (self->active == 1) {
-            RenderTarget *target = self->owner->target;
+        if (self->bound == 1) {
+            HSD_MObj *mobj = self->dobj->mobj;
 
-            target->vtbl->release(target, self->handle);
+            mobj->class_info->unset(mobj, self->arg);
             HSD_MObjSetCurrent(0);
             HSD_DObjSetCurrent(0);
             HSD_ClearVtxDesc();
             HSD_StateInvalidate(-1);
-            self->active = 0;
+            self->bound = 0;
         }
         if (flags > 0) {
             MemoryManager_TimedFree(self);

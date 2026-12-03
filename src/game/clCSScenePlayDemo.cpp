@@ -1,4 +1,5 @@
 #include "game/Scene_80164614Private.h"
+#include "game/types/LakituStart.h"
 #include "game/types/KartDriver.h"
 #include "game/types/CarObjectView.h"
 #include "game/types/DemoRace.h"
@@ -122,7 +123,7 @@ extern "C" DemoRace *DemoRace_Destroy(DemoRace *s, short flag) {
         ItemSelect_Dtor(g_itemSelects[0], 1);
         SetCourseScene3D(0);
         delete s->scene;
-        LakituStart_Dtor(s->lakitu, 1);
+        delete (LakituStart *)s->lakitu;
         Jyugemu_Flag_Dtor(s->flag, 1);
         Jyugemu_ReverseFlag_Dtor(s->reverseFlag, 1);
         LapBannerScene_Dtor(s->banner, 1);
@@ -462,8 +463,8 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     ProcessSystemTick(0);
     s->lakitu = new LakituStart(demoLakituName, s->slot, lbl_806D88F0, lbl_806D88F0, lbl_806D88F0);
     LakituStart_SetCountdownHoldFrames(s->lakitu, 320);
-    s->flag = new Flag163(s->scene);
-    s->reverseFlag = new Reverse163(CarObject_GetRenderObj(g_carObjects[0]));
+    s->flag = new JyugemuFlag(s->scene);
+    s->reverseFlag = new JyugemuReverseFlag(CarObject_GetRenderObj(g_carObjects[0]));
     s->banner = new FinalLapBanner(CarObject_GetRenderObj(g_carObjects[0]));
     ProcessSystemTick(0);
     g_lakituStartAnimDone = 0;

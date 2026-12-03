@@ -1,5 +1,7 @@
 /* Reverse-run minigame: real clCGameWC and compiler-emitted RTTI. */
 #include "game/singleton.h"
+#include "game/types/LakituStart.h"
+#include "game/types/ChallengeGoalCamera.h"
 #include "game/types/clCamera.h"
 #include "game/types/clShadow.h"
 #include "game/types/clJobRunner.h"
@@ -16,7 +18,6 @@ extern void ClRomTable_PurgeAll();
 extern void CourseEnvironment_Dtor(void *, int);
 extern void *GetRaceContextPtr();
 extern void ItemObjectManager_Reset();
-extern void LakituStart_Dtor(void *, int);
 extern void MemoryManager_TimedFree(void *);
 extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset();
@@ -26,7 +27,6 @@ extern void SetResourceLoadingFlag(int);
 extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
 extern void __dt__7clCGameFv(void *, int);
-extern void ChallengeGoalCamera_dtor(void *, int);
 extern void WeatherSystem_Dtor(void *, int);
 extern void HudManager_dtor(void *, int);
 
@@ -346,8 +346,6 @@ struct RCPlayerCar : CarObject {
         : CarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, BuildOrientationFromYaw(GetCourseStartYaw() + 3.141592f), 0, 0, 1, 0, 0, 0) {}
 };
 struct RCRenderObj { char pad0[0x238]; int x238; };
-#include "game/types/LakituStart.h"
-#include "game/types/ChallengeGoalCamera.h"
 #include "game/types/HUD.h"
 struct RCBananaData { char data[0x10]; RCBananaData(int ura); };
 #include "game/types/WeatherSystem.h"
@@ -684,8 +682,8 @@ clCGameWC::~clCGameWC()
         }
         SetActiveCamera(0, 0);
         delete (RCVirtual *)scene;
-        LakituStart_Dtor(lakitu, 1);
-        ChallengeGoalCamera_dtor(goalCam, 1);
+        delete lakitu;
+        delete goalCam;
         SetPlayerCarObject(0);
         delete (RCCarVirtual *)car;
         g_raceCamera = 0;
