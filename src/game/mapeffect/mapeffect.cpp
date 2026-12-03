@@ -16,7 +16,6 @@
 
 #pragma readonly_strings on
 
-struct ZoneDesc;
 
 #include "game/types/HSD_JObj.h"
 struct clNormal3D;
@@ -408,7 +407,7 @@ struct clReverbCtrl : clMapEffectParts {
     clReverbCtrl(const unsigned int *desc, int n) {
         vol = 0;
         if (desc) {
-            vol = new ZoneVolume((const ZoneDesc *)desc, n);
+            vol = new ZoneVolume((const ZoneSrc *)desc, n);
         }
     }
 };
@@ -564,7 +563,7 @@ inline ZoneVolume *NewKPZone() {
         0x449A6000, 0x00000000, 0x440AC000, 0x449A6000, 0x00000000, 0x43910000,
         0x00000000, 0x00000000, 0x00000000,
     };
-    return new ZoneVolume((const ZoneDesc *)mapeffect_rodata_80371A34, 3);
+    return new ZoneVolume((const ZoneSrc *)mapeffect_rodata_80371A34, 3);
 }
 
 

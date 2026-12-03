@@ -316,12 +316,8 @@ static const char *sRoadLongReverseNames[11] = {
     0,
 };
 
-struct ZoneVolume {
-    ZoneVolume(const ZoneDesc *desc, int closed);
-    ~ZoneVolume();
-    unsigned char Contains(Vec3f *pos);
-    char pad00[0x4];
-};
+#include "game/types/ZoneVolume.h"
+
 
 struct Zone {
     Zone *next;
@@ -335,7 +331,7 @@ struct Zone {
         mask = 0;
         this->id = id;
         if (desc) {
-            vol = new ZoneVolume(desc, 1);
+            vol = new ZoneVolume((const ZoneSrc *)desc, 1);
             mask = desc->mask;
         }
     }

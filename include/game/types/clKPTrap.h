@@ -12,7 +12,7 @@ void operator delete(void *);
 struct clNormal3D { char opaque[0x5C]; clNormal3D(void *, int); };
 struct GrowDObj { char pad00[0xC]; void *pobj; };
 struct GrowFace { char data[0x34]; };
-struct GrowAnim { void *data; GrowAnim(DListQuadInfo *, int); };
+#include "game/types/ZoneVolume.h"
 struct GrowSub {
     Vec3f pos; float scale;
     unsigned char started, done;
