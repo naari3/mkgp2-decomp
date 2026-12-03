@@ -4567,28 +4567,28 @@ game/Item_Tick_KinokoNoKona.c:
 	.text       start:0x80100828 end:0x80100F64
 	.data       start:0x80421868 end:0x80421890
 
-game/fn_80100F64.c:
+game/Item_SealMissile_ClampOn.c:
 	extab       start:0x8000B7DC end:0x8000B7E4
 	extabindex  start:0x800240E0 end:0x800240EC
 	.text       start:0x80100F64 end:0x80101A58
 
-game/fn_80101A58.c:
+game/Item_SealMissile_ClampOn59.c:
 	extab       start:0x8000B7E4 end:0x8000B7EC
 	extabindex  start:0x800240EC end:0x800240F8
 	.text       start:0x80101A58 end:0x801022E0
 
-game/fn_801022E0.c:
+game/Item_SealMissile_BounceSettle.c:
 	extab       start:0x8000B7EC end:0x8000B7F4
 	extabindex  start:0x800240F8 end:0x80024104
 	.text       start:0x801022E0 end:0x801025C0
 	.data       start:0x80421890 end:0x804218B8
 
-game/fn_801025C0.c:
+game/Item_SealMissile_Flight.c:
 	extab       start:0x8000B7F4 end:0x8000B7FC
 	extabindex  start:0x80024104 end:0x80024110
 	.text       start:0x801025C0 end:0x80102DE0
 
-game/fn_80102DE0.c:
+game/Item_Tick_SealMissile.c:
 	extab       start:0x8000B7FC end:0x8000B804
 	extabindex  start:0x80024110 end:0x8002411C
 	.text       start:0x80102DE0 end:0x80103144
@@ -4597,12 +4597,12 @@ game/fn_80102DE0.c:
 game/autodata/data_804218E0.c:
 	.data       start:0x804218E0 end:0x80421A00
 
-game/fn_80103144.c:
+game/Item_KartPart_HeldThrown.c:
 	extab       start:0x8000B804 end:0x8000B80C
 	extabindex  start:0x8002411C end:0x80024128
 	.text       start:0x80103144 end:0x8010376C
 
-game/fn_8010376C.c:
+game/Item_Tick_KartPart.c:
 	extab       start:0x8000B80C end:0x8000B814
 	extabindex  start:0x80024128 end:0x80024134
 	.text       start:0x8010376C end:0x801046C4
@@ -4752,7 +4752,7 @@ game/fn_8010BF20.c:
 	extabindex  start:0x80024260 end:0x8002426C
 	.text       start:0x8010BF20 end:0x8010C110
 
-game/fn_8010C110.c:
+game/Item_Kumo_FollowKart.c:
 	extab       start:0x8000B8E4 end:0x8000B8EC
 	extabindex  start:0x8002426C end:0x80024278
 	.text       start:0x8010C110 end:0x8010CC40
@@ -6098,17 +6098,17 @@ game/LensFlare.cpp:
 game/autodata/sdata_806CFAC8.c:
 	.sdata      start:0x806CFAC8 end:0x806CFAD0
 
-game/fn_8017218C.c:
+game/HomingTarget_Draw.c:
 	extab       start:0x8001094C end:0x80010954
 	extabindex  start:0x80026498 end:0x800264A4
 	.text       start:0x8017218C end:0x801721B0
 
-game/Scene_801721B0.cpp:
+game/HomingTargetRef_Draw.cpp:
 	extab       start:0x80010954 end:0x8001095C
 	extabindex  start:0x800264A4 end:0x800264B0
 	.text       start:0x801721B0 end:0x80172844
 
-game/Scene_80172844.cpp:
+game/HomingTarget_Update.cpp:
 	extab       start:0x8001095C end:0x80010964
 	extabindex  start:0x800264B0 end:0x800264BC
 	.text       start:0x80172844 end:0x80172948

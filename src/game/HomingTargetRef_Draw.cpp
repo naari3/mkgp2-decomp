@@ -78,7 +78,7 @@ static inline void DrawLayer(SharedEffect *fx, RefSub *sub, int k, int si, float
 
 extern "C" {
 
-void fn_801721B0(SharedRef *self) {
+void HomingTargetRef_Draw(SharedRef *self) {
     SharedEffect *fx;
     float x;
     float y;

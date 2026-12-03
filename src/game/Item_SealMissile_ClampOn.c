@@ -93,7 +93,7 @@ extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern unsigned char lbl_803307E8[];
 
 
-void fn_80100F64(ItemObject *self, SealMissileWork *w)
+void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
 {
     struct ConstPool { unsigned char pad[0x438]; Vec offset; JointNames names; };
     struct ConstPool *pool = (struct ConstPool *)lbl_803307E8;

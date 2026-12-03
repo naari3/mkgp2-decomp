@@ -49,7 +49,7 @@ extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void
 extern int g_ccClass;
 
 
-void fn_80103144(ItemObject *self, ThrownItemWork *w)
+void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
 {
     int hit;
 

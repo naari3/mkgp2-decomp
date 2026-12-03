@@ -1918,6 +1918,31 @@ piece of the port's C++ ABI bridge) and from typed members.
     sysdolphin/baselib/class.c does not link to the same main.dol. The
     comparison has to keep the symbol table (a first version without it
     proposed a removal that dropped AnimStatePool_Free).
+  - More tries without a match (12-03, second pass):
+    - Table address plus index (bitread ShufflePacked, amnet_nm3
+      TracePacket): the target loads the table address into a scratch of
+      its own (`addi r3, r28, 0x60` ... `add r6, r3, r4`), every pointer
+      form puts it in the result register. Index-left sums, an inline
+      returning the row or the row's start index, a flat `[72][2]` view:
+      all the same 10 lines. Only integer `+=` on the result of an
+      inline gives the target, which is what the fakematch does.
+    - clGame constructor: the seven CPU slots are fully unrolled in the
+      target (fieldC through a copy of the pool anchor, the rest through
+      r6). One loop from slot 0 is 136 lines off; slot 0 written out
+      with RACE_SLOTS[0] or the array name is 4 lines off (its stores
+      use r25 instead of r6).
+    - PlayerData_Reset as a void function: three direct stores, a loop,
+      a pointer local, an inline for the flags: all 2 lines off (the
+      epilogue order). An inline for the tail that takes `self` is not
+      inlined.
+    - RivalRun constructor tail: seven orders and spellings of the two
+      timer copies and the speed test, 6 lines or more.
+    - Terrain_GetGroundHeightWithPenetration with plain reads: 28 lines
+      or more.
+    - acModifyMyIPaddr without `opt_lifetimes off`: every order of the
+      four declarations is 30 lines off. The target keeps `off` in one
+      register (r29) for both the staging offset and the sum; without
+      the pragma it is split in two.
   - Tried without a match (12-03), all kept as they are:
     - dlistutil fn_80184928 ShiftWindow: every spelling of
       `head->x = head[1].x` (inline or in the body, any definition of

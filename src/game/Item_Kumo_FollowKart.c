@@ -1,4 +1,4 @@
-/* fn_8010C110: held-item tick for the 0x71..0x73 item kinds. Spawns and
+/* Item_Kumo_FollowKart: held-item tick for the 0x71..0x73 item kinds. Spawns and
  * fades the attached effect, follows the kart toward the camera side, and
  * scales its joints along keyframe curves. */
 #include "game/types/ItemObject.h"
@@ -92,7 +92,7 @@ static inline void ScalarCurve4_Eval(ScalarCurve4 *c, float x, float *out)
     }
 }
 
-void fn_8010C110(ItemObject *self, CloudItemWork *sub)
+void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
 {
     const char *pool = lbl_80331698;
     Vec kartPos;

@@ -85,7 +85,7 @@ extern Vec lbl_80330C14;
 extern char lbl_80330D00[];
 
 
-void fn_80101A58(ItemObject *self, SealMissileWork *w)
+void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
 {
     float m[4][4];
     Vec rootPos;

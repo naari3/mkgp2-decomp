@@ -60,7 +60,7 @@ extern int g_ccClass;
 extern unsigned char lbl_803307E8[];
 
 
-void fn_801025C0(ItemObject *self, SealMissileWork *w)
+void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
 {
     unsigned char *base = lbl_803307E8;
     Vec n;

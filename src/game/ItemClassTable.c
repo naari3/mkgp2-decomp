@@ -38,8 +38,8 @@ extern void TornadoItem_HoldTick(struct ItemObject *);
 extern void TornadoLaunch_Tick(struct ItemObject *);
 extern void ItemObject_NullTick(struct ItemObject *);
 extern void Item_Tick_KinokoNoKona(struct ItemObject *);
-extern void fn_80102DE0(struct ItemObject *);
-extern void fn_8010376C(struct ItemObject *);
+extern void Item_Tick_SealMissile(struct ItemObject *);
+extern void Item_Tick_KartPart(struct ItemObject *);
 extern void Item_Tick_WaraiBukuro(struct ItemObject *);
 extern void Item_Tick_FireBall(struct ItemObject *);
 extern void Item_Tick_RarryX(struct ItemObject *);
@@ -315,11 +315,11 @@ ItemClassRow g_itemClassTable[278] = {
     { BoomerangItem_Tick, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D6A0, 0, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { Item_Tick_KinokoNoKona, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D6B0, 2, { 0, 0, 0 } },
-    { fn_80102DE0, 1, 5, 0, 1, 6, { 0, 0, 0 }, lbl_8032D6C0, 2, { 0, 0, 0 } },
-    { fn_80102DE0, 1, 5, 0, 1, 6, { 0, 0, 0 }, lbl_806D5A30, 2, { 0, 0, 0 } },
-    { fn_8010376C, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D6D4, 2, { 0, 0, 0 } },
-    { fn_8010376C, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D6E4, 2, { 0, 0, 0 } },
-    { fn_8010376C, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D6F4, 2, { 0, 0, 0 } },
+    { Item_Tick_SealMissile, 1, 5, 0, 1, 6, { 0, 0, 0 }, lbl_8032D6C0, 2, { 0, 0, 0 } },
+    { Item_Tick_SealMissile, 1, 5, 0, 1, 6, { 0, 0, 0 }, lbl_806D5A30, 2, { 0, 0, 0 } },
+    { Item_Tick_KartPart, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D6D4, 2, { 0, 0, 0 } },
+    { Item_Tick_KartPart, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D6E4, 2, { 0, 0, 0 } },
+    { Item_Tick_KartPart, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D6F4, 2, { 0, 0, 0 } },
     { Item_Tick_WaraiBukuro, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D704, 2, { 0, 0, 0 } },
     { Item_Tick_FireBall, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D714, 3, { 0, 0, 0 } },
     { Item_Tick_FireBall, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D724, 3, { 0, 0, 0 } },

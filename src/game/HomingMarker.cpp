@@ -183,8 +183,8 @@ struct HomingMarker {
 
 extern "C" {
 extern const Vec2f Scene_801734B0_rodata_8036E954[];
-void fn_801721B0(SharedRef *);
-void fn_80172948(SharedRef *);
+void HomingTargetRef_Draw(SharedRef *);
+void HomingTargetRef_Update(SharedRef *);
 void *GetCourseScene3D(void);
 float *KartDriver_GetKartRootMtx(void *);
 void CObj_ProjectPoint(void *, float *, float *, float *, float *, float, float, float);
@@ -248,7 +248,7 @@ EffectHandle::EffectHandle() {
 extern "C" {
 
 void EffectHandle_Draw(EffectHandle *self) {
-    fn_801721B0(self->ref);
+    HomingTargetRef_Draw(self->ref);
 }
 
 void HomingMarker_Update(HomingMarker *self) {
@@ -318,7 +318,7 @@ void HomingMarker_Update(HomingMarker *self) {
         break;
     }
     self->ref->SetPos(self->cur.x, self->cur.y, self->cur.z);
-    fn_80172948(self->ref);
+    HomingTargetRef_Update(self->ref);
     if (self->driver->sound) {
         if (state == 3) {
             if (!SoundMgr_IsActive(0x6B)) {
