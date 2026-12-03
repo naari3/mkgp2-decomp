@@ -34,7 +34,7 @@ extern "C" {
 extern BootBackup g_backupData, g_backupShadowCopy;
 extern BootClock g_operationClock;
 extern BootDescriptor GameBoot_Init_bss_805A5EB0;
-extern unsigned char lbl_806CEF68, lbl_806CEF69, g_backupAvailable;
+extern unsigned char g_scheduleGateReload, g_scheduleGateValue, g_backupAvailable;
 extern int g_backupWriteDelay, lbl_806D1114, g_frameCounter, g_backupBusy;
 extern const char lbl_80310DE0[];
 extern const char *lbl_806D1118, *lbl_806D111C;

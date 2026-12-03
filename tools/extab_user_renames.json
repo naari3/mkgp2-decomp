@@ -375,11 +375,6 @@
     "@21": "@etb_80005860",
     "@22": "@eti_8001F4C0"
   },
-  "src/game/FlowDispatcher_ScopedTimer.c": {
-    "__ct__12SeqMenuSceneFP9FlowEntry": "SeqMenuScene_Init",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
   "src/game/LookupSin.c": {
     "extab_LookupSin": "@etb_80011C20",
     "extabindex_LookupSin": "@eti_80026CC0"
@@ -6339,14 +6334,6 @@
   "src/game/ServiceButton_Handler.cpp": {
     "__ct__11ServiceMenuFi": "ServiceMenu_Init"
   },
-  "src/game/MainGameLoop.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__9CreditHudFi": "CreditHud_ctor",
-    "__dt__9CreditHudFv": "CreditHud_dtor",
-    "Update__9CreditHudFv": "CreditHud_Update",
-    "@90": "@etb_80005618"
-  },
   "src/game/LakituStart_Dtor.c": {
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync"
@@ -10941,10 +10928,6 @@
     "@10": "@etb_800159D0",
     "@11": "@eti_80028490"
   },
-  "src/game/DebugOverlay_Dispatch.cpp": {
-    "@28": "@etb_80005608",
-    "@29": "@eti_8001F3AC"
-  },
   "src/game/CardSession.cpp": {
     "@24": "@etb_80019C98",
     "@25": "@eti_80029E88",
@@ -11043,5 +11026,23 @@
   "src/game/CoinMilestoneTable.cpp": {
     "@44": "@etb_8001A52C",
     "@45": "@eti_8002A098"
+  },
+  "src/game/FlowDispatcher.cpp": {
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__ct__9CreditHudFi": "CreditHud_ctor",
+    "__dt__9CreditHudFv": "CreditHud_dtor",
+    "Update__9CreditHudFv": "CreditHud_Update",
+    "__ct__12SeqMenuSceneFP9FlowEntry": "SeqMenuScene_Init",
+    "@28": "@etb_80005608",
+    "@29": "@eti_8001F3AC",
+    "@52": "@etb_80005610",
+    "@53": "@eti_8001F3B8",
+    "@142": "@etb_80005618",
+    "@143": "@eti_8001F3C4",
+    "@147": "@etb_800056B8",
+    "@148": "@eti_8001F3D0",
+    "@174": "@etb_800056C0",
+    "@175": "@eti_8001F3DC"
   }
 }

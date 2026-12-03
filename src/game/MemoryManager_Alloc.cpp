@@ -10,7 +10,7 @@
  *
  * Unlike MemoryManager_TimedFree, the ScopedTimer destructor is NOT inlined
  * here: both functions call the canonical out-of-line __dt__11ScopedTimerFv
- * (0x8002CCD8, owned by FlowDispatcher_ScopedTimer.c), so the class only
+ * (0x8002CCD8, owned by game/FlowDispatcher.cpp), so the class only
  * declares the destructor in this TU.
  *
  * Exception metadata (auto-emitted by CW with -Cpp_exceptions on):

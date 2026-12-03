@@ -4,8 +4,8 @@
 
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern unsigned char lbl_806CEF68;
-extern unsigned char lbl_806CEF69;
+extern unsigned char g_scheduleGateReload;
+extern unsigned char g_scheduleGateValue;
 extern unsigned char PcbSync_AlwaysZero_Stub(void);
 extern unsigned char ServiceValue_Get(void);
 extern void ServiceValue_Set(int);
@@ -42,11 +42,11 @@ static inline int in_window(OSCalendarTime *time) {
 void ServiceMode_UpdateScheduleGate(void) {
     OSCalendarTime time;
 
-    if (PcbSync_AlwaysZero_Stub() || lbl_806CEF68 != 0) {
-        lbl_806CEF69 = ServiceValue_Get();
-        lbl_806CEF68 = 0;
+    if (PcbSync_AlwaysZero_Stub() || g_scheduleGateReload != 0) {
+        g_scheduleGateValue = ServiceValue_Get();
+        g_scheduleGateReload = 0;
     }
-    if (ServiceEnable_Get() && lbl_806CEF69 != 1) {
+    if (ServiceEnable_Get() && g_scheduleGateValue != 1) {
         OSTicksToCalendarTime(OSGetTime(), &time);
         ServiceValue_Set(in_window(&time));
     }
