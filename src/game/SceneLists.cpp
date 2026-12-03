@@ -55,7 +55,6 @@ struct ListNodeGuard {
 
 #include "game/types/InputState.h"
 
-#include "game/types/MenuTarget.h"
 
 
 /* TOP-END */

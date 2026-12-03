@@ -834,7 +834,7 @@ struct SuikaUnk44 { char data[0xC]; SuikaUnk44(); };
 struct SuikaUnk48 { char data[0x10]; SuikaUnk48(); };
 
 /*
- * SuikaBall_Init: the mode's constructor. The goal-line constructor takes
+ * clCGameMR::clCGameMR: the mode's constructor. The goal-line constructor takes
  * its two end points by value and forwards them to Set() by value; that
  * extra copy (and MkVec's local) is what gives the target's stack layout.
  * Float literals in the joint-set loop keep 0.0f from being hoisted into f31.

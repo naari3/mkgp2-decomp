@@ -9,9 +9,10 @@
 
 void* operator new(size_t);
 void operator delete(void*);
-struct FKScene;
+#include "game/types/clCamera.h"
 struct FKDriver;
-struct FKTex;
+#include "game/types/TexMgr.h"
+#include "game/types/LObjList.h"
 struct FKVec { float x, y, z; };
 /* .rodata 0x8039E508..0x8039E9F8 */
 extern "C" {
@@ -102,10 +103,7 @@ struct FKResource {
     FKResource();
     ~FKResource() {}
 };
-struct FKScene { virtual ~FKScene(); virtual bool Begin(); virtual void End(); unsigned char opaque[0x3080]; FKScene(const char*); };
-struct FKModel { unsigned char opaque[0x28]; FKModel(const char*, unsigned char); };
 struct FKDriver { unsigned char opaque[0x384]; FKDriver(int, int, float*, int, int, int); };
-struct FKTex { unsigned char opaque[0x22c]; float scale; FKTex(); };
 
 class clFlowKart : public clFlowProcess {
 public:
@@ -116,13 +114,13 @@ public:
     unsigned char pending, pad11[3];
     int frame;
     float timeLeft;
-    FKScene* scene;
-    FKModel* model;
+    clCamera* scene;
+    LObjList* model;
     FKDriver* drivers[2];
     float matrix[12];
     FKVec position;
     Sprite* sprites[6];
-    FKTex* texture;
+    TexMgr* texture;
     FKResource resource;
     clFlowKart();
     void UpdateDisplay(int);
@@ -137,8 +135,8 @@ extern signed char g_flowHintFade, g_flowHintVariant;
 extern const float lbl_806DA130, lbl_806DA134, lbl_806DA138, lbl_806DA13C, lbl_806DA144, lbl_806DA14C, lbl_806DA154, lbl_806DA15C, lbl_806DA174, lbl_806DA178, lbl_806DA17C, lbl_806DA180, lbl_806DA184, lbl_806DA188, lbl_806DA18C, lbl_806DA120, lbl_806DA124, lbl_806DA128, lbl_806DA12C, lbl_806DA140, lbl_806DA148, lbl_806DA150, lbl_806DA158, lbl_806DA160, lbl_806DA164, lbl_806DA168, lbl_806DA16C, lbl_806DA170;
 void SetSyncTarget(int);
 unsigned char PreloadResource(int);
-int CObj_LoadIntoGX(FKScene*, const FKVec*);
-int CObj_ApplyViewport(FKScene*, const FKVec*);
+int CObj_LoadIntoGX(clCamera*, const FKVec*);
+int CObj_ApplyViewport(clCamera*, const FKVec*);
 void PSMTXScale(float*, float, float, float);
 void PSMTXTrans(float*, float, float, float);
 void PSMTXIdentity(float*);
@@ -148,8 +146,8 @@ unsigned char RenderObj_ItemStateMachine_Timed(FKDriver*, int, float, float);
 unsigned char FlowTimer_Set(float);
 unsigned char FlowGuide_Open(int);
 const char* GetTextureByIdAndLang(unsigned int, int);
-void TexMgr_SetTexture(FKTex*, const char*, ...);
-void TexMgr_SetPos(FKTex*, float, float);
+void TexMgr_SetTexture(TexMgr*, const char*, ...);
+void TexMgr_SetPos(TexMgr*, float, float);
 int isJapanese();
 int GetCoinMilage(PlayerData *);
 unsigned char InitRumbleController(unsigned char);
@@ -200,8 +198,8 @@ clFlowKart::clFlowKart() {
     pending = 0;
     drivers[0] = 0;
     drivers[1] = 0;
-    scene = new FKScene("cone.dat");
-    model = new FKModel("cone.dat", 0);
+    scene = new clCamera("cone.dat");
+    model = new LObjList("cone.dat", 0);
     initialScale = lbl_806DA174;
     zero = lbl_806DA13C;
     z = lbl_806DA178;
@@ -244,10 +242,10 @@ clFlowKart::clFlowKart() {
     }
     FlowTimer_Set(lbl_806DA144);
     FlowGuide_Open(0x1ae2);
-    texture = new FKTex;
+    texture = new TexMgr;
     TexMgr_SetTexture(texture, GetTextureByIdAndLang(indexed_value(lbl_8039E96C, g_characterId) + 0x95, -1));
     TexMgr_SetPos(texture, lbl_806DA17C, lbl_806DA14C);
-    texture->scale = !isJapanese() ? lbl_806DA180 : lbl_806DA184;
+    texture->spacing = !isJapanese() ? lbl_806DA180 : lbl_806DA184;
     resource.id = 0x1d5c;
     resource.width = lbl_806DA188;
     resource.height = lbl_806DA188;
@@ -398,13 +396,13 @@ void clFlowKart::Draw() {
     SprSlot_ClearAll();
     if (scene != 0) {
         SetCourseScene3D(scene);
-        if ((unsigned char)scene->Begin()) {
+        if (scene->Ready()) {
             LObjList_ApplyForCObj(model);
             CObj_DebugVizPathFlush(scene);
             if (drivers[selection] != 0) {
                 KartDriver_RenderTimed(drivers[selection], 0, 1);
             }
-            scene->End();
+            scene->Render();
         }
         SetCourseScene3D(0);
     }

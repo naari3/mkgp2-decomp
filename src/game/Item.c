@@ -1,3 +1,5 @@
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 /* 29 TUs merged by tools/merge_tus.py, .text 0x800d8e20..0x800dca70.
  * Each section is the preprocessed original TU. Names keep a _pN suffix only
  * where the parts declare them differently (types defined in several parts,
@@ -197,6 +199,7 @@ if ((u8)finalLap != 0) {
 }
 }
 
+C_REGION_END
 #pragma cplusplus on
 
 class ItemDispatcher {
@@ -250,6 +253,7 @@ return 0;
 
 /* ==== game/Item_OrbitAnchorKart.c (0x800d9340) ==== */
 #pragma cplusplus off
+C_REGION_BEGIN
 extern unsigned char FinalLapCoinJump_CheckActiveForObject_p2(void *driver);
 extern float FAbs_FloatAsDouble(float x);
 extern void Vec3_ScaleXZ(Vec *out, const Vec *in, float s);
@@ -476,6 +480,9 @@ return 1;
 }
 return 0;
 }
+#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
+#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
+#endif
 extern void SoundMgr_PlaySE_Positional(unsigned int sound, const Vec *position,
 int mode);
 extern void DrawEffect_TrailDot_Spawn(const Vec *position, const Vec *velocity,
@@ -618,7 +625,7 @@ Vec candidatePosition;
 bestDriver = 0;
 index = 0;
 for (; index < 128; index++) {
-RaceSlotView *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), index);
+RaceSlotView *slot = (RaceSlotView *)RaceContextSlot_GetIfAlive(GetRaceContextPtr(), index);
 if (slot != 0 && ((unsigned int)slot->type <= 3 || slot->type == 6)) {
 driver = slot->driver;
 if (owner == 0 || owner != driver) {
@@ -964,6 +971,15 @@ KartDriver_BuildJoint12EulerTransform(&item->render, item->driver,
 &offsetCopy, &eulerCopy, item->scale);
 Mtx44_GetTranslation_RowMajor(&item->position, item->render.matrix);
 }
+#ifndef __MWERKS__
+/* Entry for the units that pass the two by-value vectors as addresses of
+ * their own copies, which is the same call under MWCC (see
+ * SoundMgr_PlaySE_Positional.c). */
+void Item_RenderCharacterScaledFromJoint12_ByAddress(ItemCharacterRenderView *item, const Vec *offset, const Vec *euler, int mode, float scale)
+{
+Item_RenderCharacterScaledFromJoint12(item, *offset, *euler, mode, scale);
+}
+#endif
 
 /* ==== game/ItemHandheldRender.c (0x800da890) ==== */
 typedef struct ItemHandheldRenderView {
@@ -1293,7 +1309,7 @@ void Item_PropagateHitToAllDrivers(HitItem *item, HitDriver *excluded)
 {
 int i;
 for (i = 0; i < 128; i++) {
-HitRaceSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
+HitRaceSlot *slot = (HitRaceSlot *)RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
 HitDriver *driver;
 int classification;
 if (slot == 0) {
@@ -1336,7 +1352,7 @@ return;
 radius = item->radiusScale * g_itemDescriptorTable[item->kind_01C].radius;
 radius = (5.0f) + radius;
 for (i = 0; i < 128; i++) {
-HitRaceSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
+HitRaceSlot *slot = (HitRaceSlot *)RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
 int classification;
 if (slot == 0) {
 continue;
@@ -1479,7 +1495,7 @@ Vec2_RotateY(&self->direction, &self->direction, -firstHeight);
 Vec2_RotateX(&self->direction, &self->direction, (-0.26179934f));
 Vec2_RotateY(&self->direction, &self->direction, firstHeight);
 for (i = 0; i < 6; ++i) {
-effect = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+effect = (ExplosionEffectView *)DrawEffect_SpawnDirect((void *)Effect_ExplosionPiece_Update);
 if (effect != 0) {
 Vec3_Copy(&effect->position, &self->position);
 GetSpawnPosition(&effect->velocity, (0.0f), (0.0f), (1.0f));
@@ -1492,7 +1508,7 @@ effect->driver = self->driver;
 GetSpawnPosition(&effect->localPosition, (1.0f), (1.0f), (1.0f));
 }
 }
-effect = DrawEffect_SpawnDirect(Effect_KartJoint12_3Stage_Update);
+effect = (ExplosionEffectView *)DrawEffect_SpawnDirect((void *)Effect_KartJoint12_3Stage_Update);
 if (effect != 0) {
 Mtx_TransposeToMtx44(inverseMatrix, KartDriver_GetKartRootMtx(self->driver));
 Mtx44_Inverse_GaussJordan(inverseMatrix, inverseMatrix);
@@ -1506,6 +1522,7 @@ SoundMgr_PlaySE_Positional(0x62, &soundPosition, 0);
 }
 
 /* ==== game/ItemObject_DispatchVtable1C_IfBoundedItem.cpp (0x800db6bc) ==== */
+C_REGION_END
 #pragma cplusplus on
 class ItemBehavior {
 public:
@@ -1537,6 +1554,7 @@ return -1;
 
 /* ==== game/ItemTrackedHoming.c (0x800db784) ==== */
 #pragma cplusplus off
+C_REGION_BEGIN
 void Item_ComputeYawRelativeApproach(Vec *out, void *kart,
 const Vec *position, const Vec *direction)
 {
@@ -1918,7 +1936,7 @@ float bestDist;
 Vec p;
 int i;
 for (i = 0; i < 0x80; i++) {
-RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
+RaceContextSlot *slot = (RaceContextSlot *)RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
 if (slot != 0 && (slot->kind <= 3 || (int)slot->kind == 6)) {
 void *driver = slot->driver;
 float angle;
@@ -2099,4 +2117,5 @@ case 12: return 12;
 default: return 0;
 }
 }
+C_REGION_END
 

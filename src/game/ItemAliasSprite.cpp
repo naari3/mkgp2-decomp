@@ -11,7 +11,7 @@ static inline int ResolveItem(int item, signed char *alias) {
     }
     return lbl_803DC530[index].resource;
 }
-extern "C" void fn_8023D458(ItemAliasSprite *self,int item) {
+extern "C" void ItemAliasSprite_SetItem(ItemAliasSprite *self,int item) {
     self->item=item;
     if (!((item>0 && item<0x115) || (item>0x115 && item<0x137))) self->item=0;
     if (item>0x115 && item<0x137) {

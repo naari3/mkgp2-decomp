@@ -1541,6 +1541,22 @@ piece of the port's C++ ABI bridge) and from typed members.
   RaceHudResultTA/clCSResultGP still use CountText (=
   clCSPartsGoal) etc. through types/clCSResultTA.h. fn_80149214 is the
   inline ctor of an unnamed TextManager subclass (NamCamText, BdText).
+  12-03 (lane 2, all byte-identical): every local view of the 0x30-byte
+  sprite is `Sprite` (types/Sprite.h, usable from C; the 3-argument ctor is
+  `(anim, unsigned char loop, short *params)`); the 0xCC handle is
+  `SpriteAnimHandle` (SpriteAnimHandle_private.h, ctor
+  SpriteAnimHandle_Create); the item info panel is `KartInfoPanel`
+  (types/KartInfoPanel.h, KARTINFOPANEL_SPRITE picks each unit's owning
+  pointer); the select/result/attract 3D scenes are `clCamera` with
+  `LObjList` lights (SceneModel_Init) and `clNormal3D` models; TestPage,
+  TaEntry, FlowPanel (now C-usable) have one header each; TexMgr's 0x22C is
+  `spacing`. Views kept on purpose: clCSSceneAttract's RaceCam (typed as
+  clACamera the inline ~clACamera is emitted earlier), clFlowTaPlease's
+  C8ParamSprite (its inline 2-argument ctor is the original shape),
+  clCSPartsYNWindow in clCSSceneNextRace (the NR subclass overrides
+  IsReady as `int Poll`), clCSResultChallenge's clCSModel (PtrHolder holds
+  a VObj*), DemoSceneBase/DemoScene (= clCamera/clACamera, shared with the
+  challenge demos).
   Two lanes once picked the same new name (Time_GetDigit) minutes apart and
   main stopped linking: after the rebase, `grep -c "^NAME = "
   config/GNLJ82/symbols.txt` must print 1 for every name you add.

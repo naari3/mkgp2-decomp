@@ -3,11 +3,11 @@ typedef struct ItemSelect {
     void *ui_helper;
 } ItemSelect;
 
-extern void fn_8023E2F8(void *);
+extern void ItemSelectChildSprite_Draw(void *);
 
 void ItemSelect_DrawUIHelperIfActive(ItemSelect *item_select)
 {
     if (item_select->ui_helper != 0) {
-        fn_8023E2F8(item_select->ui_helper);
+        ItemSelectChildSprite_Draw(item_select->ui_helper);
     }
 }

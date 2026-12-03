@@ -1,3 +1,5 @@
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 /* Tornado visual controller. Its fragments follow the target text order. */
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
@@ -30,6 +32,7 @@ static inline struct DrawEffect *DrawEffect_SpawnWithDescriptor_ByValue(unsigned
 #endif
 void Object_RenderJObjTree(void *, int);
 
+C_REGION_END
 #pragma cplusplus on
 typedef struct TornadoEffect TornadoEffect;
 struct TEVec3 {
@@ -95,6 +98,7 @@ struct TornadoEffect {
 
 #include "tornado_fragments/auto_TornadoEffect_InitDe_text.inc"
 #include "tornado_fragments/auto_TornadoEffect_Ctor_text.inc"
+C_REGION_BEGIN
 #include "tornado_fragments/auto_TornadoEffect_Render_text.inc"
 #include "tornado_fragments/auto_TornadoEffect_Submit_text.inc"
 #include "tornado_fragments/auto_TornadoEffect_Tick_text.inc"
@@ -120,5 +124,6 @@ struct TornadoEffect {
  * controller functions so that it is emitted last; its exception record is
  * dropped at link time. Natural: an empty inline destructor in TEVec3 itself
  * (emitted in front of the controller functions instead). */
+C_REGION_END
 #pragma cplusplus on
 inline TEVec3::~TEVec3() {}

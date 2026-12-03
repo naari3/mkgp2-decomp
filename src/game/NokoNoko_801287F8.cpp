@@ -571,8 +571,8 @@ static inline void ObjUnref(HsdObj *o)
 
 
 
-/* NokoNokoChallenge_Init (0x80129938): constructor of the Noko Noko
- * challenge mode, the same minigame-ctor shape as JumpDistanceMode_Init.
+/* clCGameDK::clCGameDK (0x80129938): constructor of the Noko Noko
+ * challenge mode, the same minigame-ctor shape as clCGameDN::clCGameDN.
  * The TU owns .rodata 0x803561E8..0x80356708, so the icon table and the
  * model file names are addressed off one pool base (r30). Mangled names
  * are mapped in tools/extab_user_renames.json. */

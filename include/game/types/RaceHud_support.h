@@ -53,7 +53,7 @@ void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 void ReleaseResource(int id);
 int isJapanese(void);
 float LUT_Sin12Bit(float a);
-struct HudRankSlot *RankSlot_GetByIndex(int i);
+struct RankSlot *RankSlot_GetByIndex(int i);
 void Draw2D_WTextF0(int layer, const unsigned short *s, float x, float y, ...);
 void Draw2D_SpriteRGBA(int layer, float x, float y, float r, float g, float b, float a, int id, int flag);
 void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float sy, int id, int flag);
@@ -151,7 +151,7 @@ inline PtrHolder *PtrHolder_Destroy(PtrHolder *self, short flag) throw() {
 }
 
 struct ObjTrio {
-    int f0;
+    int layer;
     VObj *objs[3];
     void SetColor(float a) {
         int i;
@@ -162,7 +162,7 @@ struct ObjTrio {
     void Apply() {
         int i;
         for (i = 0; i < 3; i++) {
-            PreviewModel_Queue(objs[i], f0);
+            PreviewModel_Queue(objs[i], layer);
         }
     }
     ~ObjTrio() {
@@ -177,7 +177,7 @@ struct ObjTrio {
 };
 
 struct ObjPair {
-    int f0;
+    int layer;
     VObj *objs[2];
     void SetAlpha(float a) {
         int i;
@@ -188,7 +188,7 @@ struct ObjPair {
     void Apply() {
         int i;
         for (i = 0; i < 2; i++) {
-            PreviewModel_Queue(objs[i], f0);
+            PreviewModel_Queue(objs[i], layer);
         }
     }
     ~ObjPair() {
@@ -213,7 +213,7 @@ struct ObjPair {
 #include "game/types/clInputInterface.h"
 
 
-#include "game/types/HudRankSlot.h"
+#include "game/types/RankSlot.h"
 
 
 

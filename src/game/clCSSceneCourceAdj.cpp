@@ -5,20 +5,13 @@
 
 #include "game/types/clSceneInterface.h"
 #include "game/types/ViewerVec.h"
-struct ViewerScene3D {
-    virtual ~ViewerScene3D();
-    virtual unsigned char IsReady();
-    virtual void Draw();
-    void *camera;
-    char opaque[0x3084 - 8];
-    ViewerScene3D(unsigned int);
-};
-struct ViewerNormal3D { char opaque[0x5c]; ViewerNormal3D(unsigned int, int); };
+#include "game/types/clCamera.h"
+#include "game/types/clNormal3D.h"
 extern "C" {
 void SpriteHandle_ResetAll();
 void GXDrawDone();
 void Object_DtorWithGXSync(void *, int);
-void CObj_DebugVizPathFlush(ViewerScene3D *);
+void CObj_DebugVizPathFlush(clCamera *);
 void Object_RenderJObjTree(void *, int);
 void SpriteHandle_DrawAllLayersThunk2();
 void HSD_StateInvalidate(int);
@@ -29,10 +22,10 @@ extern "C" {
 void *GetInputManager(); clInputInterface *InputMgr_GetPlayer(void *, int);
 extern int g_adjCourse, g_adjAxis, g_adjCourseRepeat, g_adjValueRepeat;
 extern float g_adjModelX, g_adjModelZ;
-extern ViewerScene3D *g_adjViewerScene;
-extern ViewerNormal3D *g_adjViewerModel;
+extern clCamera *g_adjViewerScene;
+extern clNormal3D *g_adjViewerModel;
 extern ViewerVec g_adjEyePos;
-void clCSSceneCourceAdj_LoadViewer(unsigned int, float);
+void clCSSceneCourceAdj_LoadViewer(const char *, float);
 void Draw2D_TextF0(int, float, float, const char *, ...);
 void Draw2D_SpriteScaledRotAlpha(void *, float, float, float, float, float, float, int, unsigned int);
 void Object_SetJObjPositionX(void *, float);
@@ -102,7 +95,7 @@ struct clCSSceneCourceAdj : clSceneInterface {
         g_adjAxis = 0;
         g_adjCourseRepeat = 0;
         g_adjValueRepeat = 0;
-        clCSSceneCourceAdj_LoadViewer((unsigned int)g_adjCourseModels[0].res, g_adjCourseModels[0].scale);
+        clCSSceneCourceAdj_LoadViewer(g_adjCourseModels[0].res, g_adjCourseModels[0].scale);
         g_adjModelZ = g_adjModelX = 0.0f;
     }
 };
@@ -117,7 +110,7 @@ void HSD_CObjSetRoll(void *, float);
 float HSD_CObjGetFov(void *);
 }
 
-extern "C" void clCSSceneCourceAdj_LoadViewer(unsigned int resId, float scale) {
+extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
     GXDrawDone();
     if (g_adjViewerScene) {
         delete g_adjViewerScene;
@@ -128,14 +121,14 @@ extern "C" void clCSSceneCourceAdj_LoadViewer(unsigned int resId, float scale) {
         g_adjViewerModel = 0;
     }
     if (resId) {
-        g_adjViewerScene = new ViewerScene3D(resId);
-        g_adjViewerModel = new ViewerNormal3D(resId, 0);
+        g_adjViewerScene = new clCamera(resId);
+        g_adjViewerModel = new clNormal3D(resId, 0);
 
         if (!g_adjViewerScene || !g_adjViewerModel) return;
         g_adjEyePos.x = lbl_806D85EC;
         g_adjEyePos.y = scale;
         g_adjEyePos.z = lbl_806D85EC;
-        void *camera = g_adjViewerScene->camera;
+        void *camera = g_adjViewerScene->cobj;
         if (camera) {
             ViewerVec interest;
             interest.x = lbl_806D85EC;
@@ -171,7 +164,7 @@ void clCSSceneCourceAdj::Update() {
     if (g_adjCourse != selected) {
         g_adjCourse = selected;
         const ModelEntry *models = g_adjCourseModels;
-        clCSSceneCourceAdj_LoadViewer((unsigned int)models[selected].res, models[selected].scale);
+        clCSSceneCourceAdj_LoadViewer(models[selected].res, models[selected].scale);
         g_adjModelX = lbl_806D85EC;
         g_adjModelZ = lbl_806D85EC;
         return;
@@ -216,17 +209,17 @@ void clCSSceneCourceAdj::Update() {
         const ModelEntry *entry = (const ModelEntry *)off;
         float size = lbl_806D8628 * entry->iconScale;
         Draw2D_SpriteScaledRotAlpha(0, lbl_806D862C, lbl_806D8630, size, size, lbl_806D8634 * -entry->iconY, lbl_806D8638, entry->icon, 0);
-        void *camera = g_adjViewerScene->camera;
+        void *camera = g_adjViewerScene->cobj;
         if (camera) HSD_CObjSetEyePosition(camera, &g_adjEyePos);
     }
 }
 
 void clCSSceneCourceAdj::Draw() {
     if (g_adjViewerScene != 0 && g_adjViewerModel != 0) {
-        if (g_adjViewerScene->IsReady() == 1) {
+        if (g_adjViewerScene->Ready() == 1) {
             CObj_DebugVizPathFlush(g_adjViewerScene);
             Object_RenderJObjTree(g_adjViewerModel, 7);
-            g_adjViewerScene->Draw();
+            g_adjViewerScene->Render();
         }
     }
     SpriteHandle_DrawAllLayersThunk2();

@@ -56,7 +56,7 @@ void ItemBox_ProcessPickup(PickupState *self, void *car, int unused, void *input
             else ClearLights();
         }
     }
-    if (self->hud) fn_8023E324(self->hud, frame);
+    if (self->hud) ItemSelectChildSprite_Update(self->hud, frame);
     if (self->timer > 0) {
         if (g_gameMode != 2 || g_isCommHost != 0) {
             if (self->timer > 1 && self->spinning && Input_IsItemButtonPressed(input)) {
@@ -91,7 +91,7 @@ void ItemBox_ProcessPickup(PickupState *self, void *car, int unused, void *input
                 KartItem_PlaySE_0x09(car);
             } else self->timer = 1;
             if (self->hud) {
-                fn_8023E154(self->hud);
+                ItemSelectChildSprite_OnItemDecided(self->hud);
                 item = self->slots[self->slot].itemId;
                 count = self->state;
                 switch (item) {
@@ -109,7 +109,7 @@ void ItemBox_ProcessPickup(PickupState *self, void *car, int unused, void *input
                 case 0x86: item = ItemBox_ProcessPickup_data_803F9D10[count + 32]; break;
                 case 0x87: item = ItemBox_ProcessPickup_data_803F9D10[count + 35]; break;
                 }
-                fn_8023E1E4(self->hud, item, 0);
+                ItemSelectChildSprite_SetItem(self->hud, item, 0);
             }
             if (self->playSE && self->active) {
                 SoundMgr_Stop(0x4d);
@@ -136,7 +136,7 @@ void ItemBox_ProcessPickup(PickupState *self, void *car, int unused, void *input
                 case 0x86: item = ItemBox_ProcessPickup_data_803F9D10[35]; break;
                 case 0x87: item = ItemBox_ProcessPickup_data_803F9D10[38]; break;
                 }
-                fn_8023E1E4(self->hud, item, 0);
+                ItemSelectChildSprite_SetItem(self->hud, item, 0);
             }
         }
     } else {
@@ -146,7 +146,7 @@ void ItemBox_ProcessPickup(PickupState *self, void *car, int unused, void *input
                 self->state--;
                 if (self->state <= 0) {
                     self->slot = -1;
-                    if (self->hud) fn_8023E1E4(self->hud, -1, 0);
+                    if (self->hud) ItemSelectChildSprite_SetItem(self->hud, -1, 0);
                 } else self->timer = 1;
             }
         }

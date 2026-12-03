@@ -1332,7 +1332,7 @@ static inline void RivalRun_CopyVec(RRVec3 *dst, RRVec3 *src) {
  * so a caller that has already read f->lane reads it again here (as the
  * target does in RivalRun_RivalTactics). */
 static inline void RivalRun_SetLane(void *follower, int lane) {
-    RRPathFollower *f = follower;
+    RRPathFollower *f = (RRPathFollower *)follower;
     if (lane >= 0 && lane < 3 && f->lane != lane) {
         f->lane = lane;
         f->needsSearch = 1;
@@ -1777,7 +1777,7 @@ extern unsigned int lbl_806D73D8;
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 extern unsigned int __vt__7clCGame[];
 
-/* --- native C++ ctor (same shape as ReverseChallenge_Init / JumpDistanceMode_Init) --- */
+/* --- native C++ ctor (same shape as clCGameWC::clCGameWC / clCGameDN::clCGameDN) --- */
 C_REGION_END
 #pragma cplusplus on
 void *operator new(size_t size);

@@ -159,7 +159,7 @@ struct VSAI { unsigned char bytes[4]; VSAI(VSPath*, VSCollision*, int); };
 struct VSHud { unsigned char bytes[0x80]; VSHud(VSPath*); };
 struct VSItems { unsigned char bytes[0x88]; VSItems(int, unsigned char); };
 struct VSWeather { unsigned char bytes[0x1B4]; VSWeather(unsigned char); };
-struct VSFinalObject { unsigned char bytes[0x24]; VSFinalObject(int); };
+#include "game/types/ItemShowcase.h"
 struct VSOwner {
     void* unseen0;
     VSLakitu* lakitu;
@@ -174,7 +174,7 @@ struct VSOwner {
     void* unseen28;
     VSAI* ai;
     VSCollision* collision;
-    VSFinalObject* finalObject;
+    ItemShowcase* finalObject;
 };
 struct VSPeer {
     BITFIELDS3(unsigned char teamTop:1, unsigned char teamId:3, unsigned char teamLow:4)
@@ -543,7 +543,7 @@ void VSMode_Init(void* self_)
     }
     ProcessSystemTick("OK live setting");
     g_humanPlayerCount = *(int*)(SyncSlot_GetRecv() + 4);
-    self->finalObject = new VSFinalObject(0x168);
+    self->finalObject = new ItemShowcase(0x168);
     VoiceSystem_SetCheckpointsForTotalLaps(g_totalLaps);
     g_raceRankingPathObject = VSMode_FrameUpdate_bss_806D12F4;
 }

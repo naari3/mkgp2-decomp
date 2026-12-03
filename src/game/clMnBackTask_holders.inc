@@ -3,10 +3,10 @@
  * after ~clMnHandleFont; their .text follows the VHolder header's. The other
  * holder destructors are the plain VHolder template, generated after the
  * constructor whose cleanup names them. */
-VHolder<CcScene>::~VHolder() throw() {
+VHolder<clCamera>::~VHolder() throw() {
     delete p;
 }
 
-VHolder<CcLObjList>::~VHolder() throw() {
+VHolder<LObjList>::~VHolder() throw() {
     delete p;
 }

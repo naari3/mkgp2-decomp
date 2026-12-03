@@ -61,10 +61,10 @@ void clCSResultGP::Update() {
     }
     if (this->on) {
         for (i = 0; i < 6; i++) {
-            HudRankSlot *slot = RankSlot_GetByIndex(i);
-            if (slot->kart >= 0 && this->e[i].count == 0) {
+            RankSlot *slot = RankSlot_GetByIndex(i);
+            if (slot->character >= 0 && this->e[i].count == 0) {
                 this->e[i].count = 1;
-                this->e[i].obj = new clCSKartModel(slot->kart, 1);
+                this->e[i].obj = new clCSKartModel(slot->character, 1);
                 if (slot->active) {
                     clCSKartModel_SetScale(this->e[i].obj, 0.014f, 0.014f, 0.014f);
                     clCSKartModel_SetColor(this->e[i].obj, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -77,7 +77,7 @@ void clCSResultGP::Update() {
         }
         if (this->t > 300.0f) {
             for (i = 0; i < 6; i++) {
-                HudRankSlot *slot;
+                RankSlot *slot;
                 float x;
                 float y;
                 float sy;
@@ -157,7 +157,7 @@ void clCSResultGP::Update() {
                     if (slot->icon >= 0) {
                         float ix = 10.0f + x;
                         Draw2D_SpriteScaled(this->layer + 1, ix, 370.0f, 0.75f * lbl_806D6DE4, 0.75f * lbl_806D6DE8, slot->icon + 0x2B00, 0);
-                        Draw2D_SpriteScaled(this->layer + 1, ix, 370.0f, 0.75f, 0.75f, FaceEffect_GetNameRes(slot->chr, slot->kart, 0), 0);
+                        Draw2D_SpriteScaled(this->layer + 1, ix, 370.0f, 0.75f, 0.75f, FaceEffect_GetNameRes(slot->slot, slot->character, 0), 0);
                     }
                     Draw2D_WTextF0(this->layer + 1, slot->name, -30.0f + x, 408.0f);
                     nx = -20.0f + x;

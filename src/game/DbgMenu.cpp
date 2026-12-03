@@ -112,29 +112,7 @@ typedef struct SceneItem {
     int flags;
 } SceneItem;
 
-/* Sprite request block. The ctor is out of line (ResCtrl_Init); the empty
- * inline dtor (weak copy = dtor_80082960) only shows up as destroy-local
- * actions in the exception tables. */
-typedef struct ResCtrl {
-    ResCtrl();
-    ~ResCtrl() {}
-    int id;
-    int pad_4;
-    int mode;
-    int pad_C;
-    unsigned char flag10;
-    unsigned char pad11[3];
-    float x;
-    float y;
-    float z;
-    float width;
-    float height;
-    float w28;
-    unsigned char pad2C[4];
-    float w;
-    int colors[4];
-    unsigned char pad44[0x14];
-} ResCtrl;
+#include "game/types/ResCtrl.h"
 
 #include "game/types/ScrollEntry.h"
 
@@ -195,7 +173,7 @@ extern void PreviewModel_Queue(DbgModel *p, int a);
 extern void PreviewModel_RenderLayer(int a);
 extern int Item_GetDescriptorField0(int item, int a);
 extern void Draw2D_SpriteAlpha(int a, float x, float y, float z, int id, int b);
-extern void fn_8020B234(void *p, int a);
+extern void ItemShowcase_ctor(void *p, int a);
 extern void ItemShowcase_dtor(void *p, int flag);
 extern void ItemShowcase_Draw(void *p);
 extern unsigned char ItemShowcase_Update(void *p);
@@ -335,6 +313,7 @@ extern const float lbl_806D58E0;
 }
 
 #include "game/types/WGPipe.h"
+#include "game/types/ItemShowcase.h"
 
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
@@ -347,8 +326,6 @@ typedef struct TexPalEntry {
     TexHeader *tex;
     void *ci;
 } TexPalEntry;
-
-typedef ResCtrl ResCtrlFull;
 
 extern "C" {
 extern void GXSetBlendMode(int a, int b, int c, int d);
@@ -370,12 +347,7 @@ extern void GXLoadTlut(void *obj, int id);
 extern void GXBegin(int prim, int fmt, int n);
 }
 
-class Scene3D {
-public:
-    virtual ~Scene3D();
-    virtual unsigned char Begin();
-    virtual void End();
-};
+#include "game/types/clCamera.h"
 
 class InputAxes {
 public:
@@ -387,47 +359,7 @@ public:
     virtual float StickY();
 };
 
-typedef struct TplScene {
-    void *vt;
-    int state;
-    int inited;
-    unsigned char quit;
-    unsigned char next;
-    unsigned char save;
-    unsigned char inc;
-    unsigned char dec;
-    unsigned char b11;
-    unsigned char b12;
-    unsigned char b13;
-    unsigned char b14;
-    unsigned char pad15[3];
-    float yawP;
-    float yawN;
-    float pitchP;
-    float pitchN;
-    float zoomP;
-    float zoomN;
-    int sel;
-    int cup;
-    int lr;
-    int rev;
-    int variant;
-    Vec3 pos;
-    Vec3 target;
-    float yaw;
-    float pitch;
-    float dist;
-    int mode;
-    int savedMode;
-    Vec3 saved;
-    float t;
-    Vec3 a;
-    Vec3 b;
-    Vec3 c;
-    void *env;
-    Scene3D *scene;
-    void *obj;
-} TplScene;
+class clHidaka_test02;
 
 typedef struct NameEntry {
     char *name;
@@ -448,7 +380,6 @@ extern void SceneDrawList_Reset(void);
 extern void clDrawMan_Buckets_Reset(DbgModel *m);
 extern void clDrawMan_EndFrame_NoOp(DbgModel *m);
 extern void clDrawMan_Buckets_Dispatch(DbgModel *m);
-extern void CObj_DebugVizPathFlush(Scene3D *s);
 extern void CourseEnvironment_RenderObjects_Timed(void *e);
 extern void Subsystem36c_DispatchPass2_Timed(void *e);
 extern void clItemBoxManager_Draw(DbgModel *m);
@@ -457,7 +388,6 @@ extern void Object_JObjUpdate_870(void *o, int flags);
 extern void Object_SetJObjPositionVec(void *o, Vec3 *v);
 extern void InputManager_Init(void *p);
 extern NameEntry *GetKartModelNameEntry(int a, int b);
-extern void Scene3D_Init(void *p, char *name);
 extern void GetStartPosition(int a, float *x, float *y, float *z);
 extern float GetCourseStartYaw(void);
 extern void GetSpawnPosition(Vec3 *out, float x, float y, float z);
@@ -474,14 +404,14 @@ extern float BuildOrientationFromYaw(float a);
 extern void *GetCourseBgmEntry(void);
 extern void SoundDriver_GetOrCreate(void *table);
 extern void DebugPrintf(char *fmt, ...);
-extern void CObj_LoadIntoGX(Scene3D *s, Vec3 *v);
-extern void CObj_ApplyViewport(Scene3D *s, Vec3 *v);
-extern void SetCourseScene3D(Scene3D *s);
+extern void CObj_LoadIntoGX(clCamera *s, Vec3 *v);
+extern void CObj_ApplyViewport(clCamera *s, Vec3 *v);
+extern void SetCourseScene3D(clCamera *s);
 extern void CourseEnvironment_UpdateAndCullZones_Timed(void *e);
 extern float FAbs_FloatAsDouble(float x);
-extern void DbgScene03_TplTest_PollInput(TplScene *s);
-extern void DbgScene03_TplTest_SelectStage(TplScene *s);
-extern void DbgScene03_TplTest_UpdateCamera(TplScene *s);
+extern void DbgScene03_TplTest_PollInput(clHidaka_test02 *s);
+extern void DbgScene03_TplTest_SelectStage(clHidaka_test02 *s);
+extern void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *s);
 }
 
 #define STR(off) (str + (off))
@@ -517,16 +447,6 @@ class MenuInputManager {
     char opaque[0x37C];
 public:
     MenuInputManager();
-};
-class MenuScene3D {
-    char opaque[0x3084];
-public:
-    MenuScene3D(char *);
-};
-class MenuRaceStart {
-    char opaque[0x24];
-public:
-    MenuRaceStart(int);
 };
 class MenuItemModel {
     char opaque[0x20];
@@ -602,7 +522,7 @@ public:
     Vec3 b;
     Vec3 c;
     void *env;
-    Scene3D *scene;
+    clCamera *scene;
     void *obj;
 public:
     clHidaka_test02() {
@@ -695,8 +615,8 @@ public:
     clHidaka_test06() {
         ResCtrl r;
         ResCtrl_Clear(&r);
-        r.id = 0x868;
-        r.flag10 = 1;
+        r.resId = 0x868;
+        r.flag = 1;
         r.x = 320.0f;
         r.y = 240.0f;
         r.z = 1.0f;
@@ -835,7 +755,7 @@ public:
     void *obj;
     clHidaka_test13() {
         SetupRaceDefaults();
-        obj = new MenuRaceStart(0x12C);
+        obj = new ItemShowcase(0x12C);
     }
 };
 
@@ -928,7 +848,7 @@ static inline void Particle_UpdatePool(void)
             if (e->handle == 0 && e->id != -1) {
                 ResCtrl r;
                 ResCtrl_Clear(&r);
-                r.id = e->id;
+                r.resId = e->id;
                 e->handle = (int)SpriteHandle_CreateDefault(&r, e->type);
             }
             if (*state == 2 && e->done) {
@@ -977,14 +897,14 @@ static inline DbgModel *ItemBoxMan(void)
     return m == 0 ? 0 : m;
 }
 
-static inline void OrbitOffset(Vec3 *v, TplScene *self, float d)
+static inline void OrbitOffset(Vec3 *v, clHidaka_test02 *self, float d)
 {
     GetSpawnPosition(v, 0.0f, 0.0f, d);
     Vec2_RotateX(v, v, self->pitch);
     Vec2_RotateY(v, v, self->yaw);
 }
 
-static inline int TurnYawPitch(TplScene *self)
+static inline int TurnYawPitch(clHidaka_test02 *self)
 {
     int changed = 0;
 
@@ -1001,7 +921,7 @@ static inline int TurnYawPitch(TplScene *self)
     return changed;
 }
 
-static inline int Zoom(TplScene *self, int changed)
+static inline int Zoom(clHidaka_test02 *self, int changed)
 {
     if (lbl_806D58E8 < self->zoomP || lbl_806D58E8 < self->zoomN) {
         self->dist = lbl_806D58EC * self->zoomP + self->dist;
@@ -1011,7 +931,7 @@ static inline int Zoom(TplScene *self, int changed)
     return changed;
 }
 
-static inline void LerpPos(TplScene *self, Vec3 b, Vec3 a)
+static inline void LerpPos(clHidaka_test02 *self, Vec3 b, Vec3 a)
 {
     Vec3_Lerp(&self->pos, &b, &a, self->t);
 }
@@ -1179,8 +1099,8 @@ unsigned char clHidaka_test00::Update()
     }
     ResCtrl r;
     ResCtrl_Clear(&r);
-    r.id = DbgMenu_bss_806D14C4;
-    r.flag10 = 1;
+    r.resId = DbgMenu_bss_806D14C4;
+    r.flag = 1;
     r.x = 320.0f;
     r.y = 240.0f;
     r.z = 1.0f;
@@ -1205,15 +1125,15 @@ unsigned char clHidaka_test01::Update()
     }
     ResCtrl r;
     ResCtrl_Clear(&r);
-    r.id = 0xBFF;
-    r.flag10 = 1;
+    r.resId = 0xBFF;
+    r.flag = 1;
     r.x = 150.0f;
     r.y = 240.0f;
     r.z = 1.0f;
     SpriteHandle_DrawOnce(&r, 0);
     ResCtrl_Clear(&r);
-    r.id = 0x1E91;
-    r.flag10 = 1;
+    r.resId = 0x1E91;
+    r.flag = 1;
     r.x = 300.0f;
     r.y = 240.0f;
     r.z = 1.0f;
@@ -1234,19 +1154,19 @@ clHidaka_test01::~clHidaka_test01()
 unsigned char clHidaka_test02::Update()
 {
     clHidaka_test02 *self = this;
-    DbgScene03_TplTest_PollInput((TplScene *)self);
+    DbgScene03_TplTest_PollInput(self);
     switch (self->state) {
     case 0:
-        DbgScene03_TplTest_SelectStage((TplScene *)self);
+        DbgScene03_TplTest_SelectStage(self);
         break;
     case 1:
-        DbgScene03_TplTest_UpdateCamera((TplScene *)self);
+        DbgScene03_TplTest_UpdateCamera(self);
         break;
     }
     return 0;
 }
 
-extern "C" void DbgScene03_TplTest_PollInput(TplScene *self)
+extern "C" void DbgScene03_TplTest_PollInput(clHidaka_test02 *self)
 {
     InputPlayer *pad;
     float x;
@@ -1352,7 +1272,7 @@ extern "C" void DbgScene03_TplTest_PollInput(TplScene *self)
     }
 }
 
-extern "C" void DbgScene03_TplTest_SelectStage(TplScene *self)
+extern "C" void DbgScene03_TplTest_SelectStage(clHidaka_test02 *self)
 {
     char *str = DbgMenu_rodata_8032CB38;
     int row;
@@ -1459,7 +1379,7 @@ extern "C" void DbgScene03_TplTest_SelectStage(TplScene *self)
     }
 }
 
-extern "C" void DbgScene03_TplTest_UpdateCamera(TplScene *self)
+extern "C" void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *self)
 {
     char *str = DbgMenu_rodata_8032CB38;
     int row;
@@ -1470,7 +1390,7 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(TplScene *self)
         SetReverseRoundFlag(self->rev);
         g_courseVariantIdx = self->variant;
         self->env = new MenuInputManager;
-        self->scene = (Scene3D *)new MenuScene3D(GetKartModelNameEntry(0, -1)->name);
+        self->scene = new clCamera(GetKartModelNameEntry(0, -1)->name);
         GetStartPosition(0, &self->pos.x, &self->pos.y, &self->pos.z);
         self->pos.y += lbl_806D58E0;
         self->yaw = lbl_806D58E4 * GetCourseStartYaw();
@@ -1608,9 +1528,9 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(TplScene *self)
 void clHidaka_test02::Draw()
 {
     clHidaka_test02 *self = this;
-    if (self->scene != 0 && self->env != 0 && self->scene->Begin()) {
+    if (self->scene != 0 && self->env != 0 && self->scene->Ready()) {
         clDrawMan_Buckets_Reset(DrawMan());
-        CObj_DebugVizPathFlush(self->scene);
+        self->scene->DebugFlush();
         CourseEnvironment_RenderObjects_Timed(self->env);
         Subsystem36c_DispatchPass2_Timed(self->env);
         clItemBoxManager_Draw(ItemBoxMan());
@@ -1623,7 +1543,7 @@ void clHidaka_test02::Draw()
         Object_RenderJObjTree(self->obj, 7);
         clDrawMan_EndFrame_NoOp(DrawMan());
         clDrawMan_Buckets_Dispatch(DrawMan());
-        self->scene->End();
+        self->scene->Render();
     }
 }
 
@@ -1670,7 +1590,7 @@ void clHidaka_test03::Draw()
         ResCtrl r;
         ResCtrl_Clear(&r);
         r.mode = 2;
-        r.flag10 = 0;
+        r.flag = 0;
         r.x = 0.0f;
         r.y = 0.0f;
         r.z = 1.0f;
@@ -1786,7 +1706,7 @@ void clHidaka_test05::Draw()
     DbgScene_Setup2D();
     ResCtrl r;
     ResCtrl_Clear(&r);
-    r.flag10 = 1;
+    r.flag = 1;
     r.x = 0.0f;
     r.y = 0.0f;
     r.z = 1.0f;
@@ -1954,12 +1874,12 @@ unsigned char clHidaka_test11::Update()
         for (i = 0; i < TestMenuScrollList_Update_data_806CF32C; i++) {
             ResCtrl r;
             ResCtrl_Clear(&r);
-            r.id = TestMenuScrollList_Update_data_8041C8C0[i].id;
-            r.flag10 = 1;
+            r.resId = TestMenuScrollList_Update_data_8041C8C0[i].id;
+            r.flag = 1;
             r.x = TestMenuScrollList_Update_data_8041C8C0[i].x;
             r.y = TestMenuScrollList_Update_bss_806D14C8 + TestMenuScrollList_Update_data_8041C8C0[i].y;
             r.z = 1.0f;
-            r.w28 = TestMenuScrollList_Update_data_8041C8C0[i].w;
+            r.rotation = TestMenuScrollList_Update_data_8041C8C0[i].w;
             SpriteHandle_DrawOnce(&r, 7);
         }
     }

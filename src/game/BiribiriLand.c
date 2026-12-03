@@ -681,7 +681,7 @@ clCGamePC::~clCGamePC()
 C_REGION_BEGIN
 
 
-/* === BiribiriLand_Init: C++ ctor (same template as ReverseChallenge_Init / RivalRun_Init) === */
+/* === clCGamePC::clCGamePC: C++ ctor (same template as clCGameWC::clCGameWC / clCGameRB::clCGameRB) === */
 C_REGION_END
 void *operator new(size_t size);
 void operator delete(void *p);

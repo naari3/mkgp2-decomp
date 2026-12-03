@@ -414,7 +414,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     GameBoot_Init();
     PlayStats_LoadOrInitForBoot();
     RaceContext_EnsureSingleton();
-    if (g_backupData.b270==1) Sci2Card_FlagReceiptTestEnable();
+    if (g_backupData.receiptTest==1) Sci2Card_FlagReceiptTestEnable();
     BackupData *config=&g_backupData;
     unsigned char enabled=config->cardRwAvailable;
     g_serviceEnable=enabled;

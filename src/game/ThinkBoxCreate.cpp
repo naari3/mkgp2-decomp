@@ -51,11 +51,14 @@ public:
  * (tools/extab_user_renames.json maps the symbols back). */
 /* ==== game/fn_801EC3DC.c (0x801ec3dc) ==== */
 #pragma cplusplus off
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 typedef int s32;
 s32 fn_801DE7C4();
 extern int lbl_806D1920;
 #include "game/ThinkBoxSinit.h"
 __declspec(section ".ctors") static void (*const s_fn_801EC3DC_ctor)(void) = fn_801EC3DC;
+C_REGION_END
 #pragma cplusplus reset
 
 /* ==== game/ThinkBoxCreate.cpp (0x801ebf48) ==== */
@@ -518,6 +521,7 @@ UpdateAll(self);
 
 /* ==== game/AISystem_RenderAll.c (0x801eb91c) ==== */
 #pragma cplusplus off
+C_REGION_BEGIN
 extern void *PathFollower_EnsureGlobalAlloc_p13(void);
 extern void fn_801DC510(void *pf, int arg);
 extern void AI_Render(void *kart, int arg);
@@ -532,11 +536,13 @@ AI_Render(Read_U32[i], arg);
 fn_801DC510(PathFollower_EnsureGlobalAlloc_p13(), 0);
 }
 }
+C_REGION_END
 #pragma cplusplus reset
 
 /* ==== game/PseudoRandom_NextIndex.c (0x801eb708) ==== */
 #pragma use_lmw_stmw on
 #pragma cplusplus off
+C_REGION_BEGIN
 typedef struct SyncSlot {
 char pad00[0x1B];
 unsigned char seed;
@@ -560,6 +566,7 @@ return SyncSlot_GetRecv()->seed % 16;
 }
 return tbl[g_pseudoRandomCounter++ % 16];
 }
+C_REGION_END
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
@@ -1078,6 +1085,7 @@ GPSetSpeed(ctrl, max, min);
 /* ==== game/AI_CalcItemSpeedBonus.c (0x801ea500) ==== */
 #pragma use_lmw_stmw on
 #pragma cplusplus off
+C_REGION_BEGIN
 typedef unsigned long long ItemEffectMask;
 typedef struct ItemEffectBus {
 void *driver;
@@ -1177,6 +1185,7 @@ self->hitPenalty = 0.0f;
 }
 return bonus;
 }
+C_REGION_END
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
@@ -1220,7 +1229,14 @@ void *KartDriver_GetJObjRootIfReady(void *);
 void Object_GetJObjPositionVec(void *, Vec3 *);
 float AI_GetYaw(void *);
 int AI_GetItemType(void *);
+#ifdef __MWERKS__
 unsigned char AI_CheckTargetInRange(int, Vec3, Vec3, float);
+#else
+/* The definition takes these structs by address; see docs/notes/port_abi.md. */
+extern unsigned char AI_CheckTargetInRange(int, Vec3 *, Vec3 *, float);
+static inline unsigned char AI_CheckTargetInRange_ByValue(int a0, Vec3 a1, Vec3 a2, float a3) { return AI_CheckTargetInRange(a0, &a1, &a2, a3); }
+#define AI_CheckTargetInRange AI_CheckTargetInRange_ByValue
+#endif
 unsigned char AI_RollItemUseProbability(int);
 int GetCourseSectionType(int);
 void AI_UseItem(void *, void *);
@@ -1594,7 +1610,9 @@ extern void *KartDriver_GetJObjRootIfReady(void *);
 extern void Object_GetJObjPositionVec(void *, Vec3 *);
 extern float AI_GetYaw(void *);
 extern int AI_GetItemType(void *);
+#ifdef __MWERKS__
 extern unsigned char AI_CheckTargetInRange(int, Vec3, Vec3, float);
+#endif
 extern unsigned char AI_RollItemUseProbability(int);
 extern void AIItemSlot_SetItemUse(int, int);
 extern void AIItemSlot_SetItemTarget(int, int);

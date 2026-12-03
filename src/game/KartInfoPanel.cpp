@@ -7,20 +7,8 @@ struct SpritePtr {
     ~SpritePtr();
     Sprite *operator->() { return p; }
 };
-struct KartInfoEntry {
-    int res;
-    short v[3];
-    short name;
-    short text[3];
-    char pad12[2];
-};
-struct KartInfoLabel {
-    const wchar_t *text;
-    wchar_t buf[0x21];
-    char pad46[2];
-    float x;
-    float y;
-};
+#define KARTINFOPANEL_SPRITE SpritePtr
+#include "game/types/KartInfoPanel.h"
 extern "C" {
 extern KartInfoEntry lbl_8039E9F8[];
 extern const float lbl_806DA198, lbl_806DA19C;
@@ -34,20 +22,6 @@ wchar_t *wmemset(wchar_t *, wchar_t, unsigned long);
 
 static unsigned char HasText(short v) { return v >= 0; }
 
-class KartInfoPanel {
-public:
-    int kind;
-    SpritePtr sprite;
-    int layer;
-    float x;
-    float y;
-    KartInfoLabel name;
-    KartInfoLabel subs[3];
-    short v[3];
-    char pad15A[2];
-    float alpha;
-    KartInfoPanel(int k);
-};
 
 KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(lbl_8039E9F8[k].res, 1, 0))
 {
@@ -56,9 +30,9 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(lbl_8039E9F8[k]
     SpriteNodeInfo pos;
     Sprite *spr;
 
-    v[0] = lbl_8039E9F8[kind].v[0];
-    v[1] = lbl_8039E9F8[kind].v[1];
-    v[2] = lbl_8039E9F8[kind].v[2];
+    params[0] = lbl_8039E9F8[kind].v[0];
+    params[1] = lbl_8039E9F8[kind].v[1];
+    params[2] = lbl_8039E9F8[kind].v[2];
     layer = 7;
     sprite->SetLayer(layer);
     x = lbl_806DA19C;

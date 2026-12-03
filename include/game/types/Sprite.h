@@ -19,6 +19,7 @@ struct Sprite {
     /* 0x24 */ const char *name;
     /* 0x28 */ void *data;
     /* 0x2C */ int pad2C;
+#ifdef __cplusplus
     Sprite(int anim, unsigned char loop, short *params); /* params: -1 terminated, or none */
     Sprite(int anim, int loop, float x, float y);
     Sprite(int anim, int loop, float x, float y, float scaleX, float scaleY, float rot, float alpha);
@@ -30,6 +31,10 @@ struct Sprite {
     void SetAlpha(float a) { alpha = a; }
     void SetScaleY(float sy) { scaleY = sy; }
     void SetAnimParam(int key, short value);
+#endif
 };
+#ifndef __cplusplus
+typedef struct Sprite Sprite;
+#endif
 
 #endif /* GAME_TYPES_SPRITE_H */

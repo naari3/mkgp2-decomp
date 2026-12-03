@@ -116,44 +116,21 @@ void ChallengeResultHud_AnimExtra(struct HudResSet *o);
  * names their destructors. The shared headers game/types/ResTrio.h and
  * HudResSet.h still describe the same objects as raw byte arrays for the
  * units that have not been converted. */
-struct HRes {
-    int resId;
-    int pad_4;
-    int mode;
-    int pad_C;
-    unsigned char flag;
-    char pad11[3];
-    float x;
-    float y;
-    float z;
-    float width;
-    float height;
-    float pad_28;
-    float scaleX;
-    float scaleY;
-    unsigned int colors[4];
-    char pad44[0x58 - 0x44];
-    HRes();
-    ~HRes();
-    void Show(float px, float py, float pz) {
-        flag = 1;
-        x = px;
-        y = py;
-        z = pz;
+#include "game/types/ResCtrl.h"
+
+/* The same as ResCtrl::SetColor, written as a loop (it compiles differently). */
+static inline void HudRes_FillColors(ResCtrl *r, unsigned int c) {
+    int j;
+    for (j = 0; j < 4; j++) {
+        r->colors[j] = c;
     }
-    void SetColors(unsigned int c) {
-        int j;
-        for (j = 0; j < 4; j++) {
-            colors[j] = c;
-        }
-    }
-};
+}
 
 #define TEXTMANAGER_EXTERN_CTOR /* defined in clCSResultChallenge_text.inc */
 #include "game/types/TextManager.h"
 
 struct ResTrio {
-    HRes res[3];
+    ResCtrl res[3];
     ~ResTrio() {}
 };
 
@@ -167,7 +144,7 @@ struct HudResState {
 
 struct HudResSet : HudResState {
     HudResSet(int coins, int param, int ly);
-    HRes res[11];
+    ResCtrl res[11];
     TextManager texts[3];
     ResTrio tail;
     ~HudResSet() {}
@@ -182,7 +159,7 @@ struct HudResHolder {
 #include "game/types/PtrHolder.h"
 
 struct ObjTrio {
-    int f0;
+    int layer;
     VObj *objs[3];
     void SetColor(float a) {
         int i;
@@ -193,7 +170,7 @@ struct ObjTrio {
     void Apply() {
         int i;
         for (i = 0; i < 3; i++) {
-            PreviewModel_Queue(objs[i], f0);
+            PreviewModel_Queue(objs[i], layer);
         }
     }
     ~ObjTrio() {
@@ -208,7 +185,7 @@ struct ObjTrio {
 };
 
 struct ObjPair {
-    int f0;
+    int layer;
     VObj *objs[2];
     void SetAlpha(float a) {
         int i;
@@ -219,7 +196,7 @@ struct ObjPair {
     void Apply() {
         int i;
         for (i = 0; i < 2; i++) {
-            PreviewModel_Queue(objs[i], f0);
+            PreviewModel_Queue(objs[i], layer);
         }
     }
     ~ObjPair() {
@@ -244,7 +221,7 @@ struct ObjPair {
 #include "game/types/clInputInterface.h"
 
 
-#include "game/types/HudRankSlot.h"
+#include "game/types/RankSlot.h"
 
 
 
@@ -374,7 +351,7 @@ static inline void HudTexts_SetColor(HudResSet *o, int c, int a) {
         o->texts[i].color = c;
     }
 }
-static inline void HudRes_SetColor(HRes *r, unsigned int c) {
+static inline void HudRes_SetColor(ResCtrl *r, unsigned int c) {
     r->colors[0] = c;
     r->colors[1] = c;
     r->colors[2] = c;
@@ -524,8 +501,6 @@ extern "C" void ChallengeResultHud_AnimExtra(HudResSet *set) {
         }
     }
 }
-
-#include "game/types/ResCtrl.h"
 
 inline void ResTrio_Draw(ResTrio *t, int layer) {
     SpriteHandle_DrawOnce(&t->res[0], layer);
@@ -743,7 +718,7 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
     res[10].resId = t;
     res[10].mode = 3;
     for (i = 0; i < 11; i++) {
-        res[i].SetColors(0xFFFFFF00);
+        HudRes_FillColors(&res[i], 0xFFFFFF00);
     }
     TexMgr_SetTexture(&texts[0], GetTextureByIdAndLang(0x8A, -1));
     TexMgr_SetPos(&texts[0], lbl_806D7CBC, lbl_806D7CAC);

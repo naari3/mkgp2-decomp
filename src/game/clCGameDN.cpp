@@ -1,6 +1,6 @@
 #include "game/singleton.h"
 extern "C" { unsigned char SoundMgr_IsActive(int); void SoundMgr_Stop(int); }
-/* JumpDistanceMode_Init (0x80213210): constructor of the jump-distance
+/* clCGameDN::clCGameDN (0x80213210): constructor of the jump-distance
  * minigame mode. Builds the player kart, camera, HUD, goal lines and
  * landing-grid objects. */
 
@@ -125,7 +125,7 @@ void CarObject_SetPosition(void *car, Vec *pos);
 struct KartDriver *CarObject_GetRenderObj(struct CarObject *car);
 void *CarObject_GetKartMovementPtr(void *car);
 void KartMovement_EquipItem(void *obj, int item);
-void fn_8023E1E4(void *obj, int item, int arg);
+void ItemSelectChildSprite_SetItem(void *obj, int item, int arg);
 void SetPlayerCarObject(void *car);
 const char **GetKartModelNameEntry(int chara, int arg);
 void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
@@ -366,7 +366,7 @@ clCGameDN::clCGameDN() {
     }
     KartMovement_EquipItem(CarObject_GetRenderObj(car), 0x17);
     itemSlot = new ItemSlot(0);
-    fn_8023E1E4(itemSlot, 0x17, 0);
+    ItemSelectChildSprite_SetItem(itemSlot, 0x17, 0);
     SetPlayerCarObject(car);
     g_playerRenderObj = CarObject_GetRenderObj(car);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
@@ -705,7 +705,7 @@ extern const float JumpDistanceMode_rodata_803C3CF0[14];
 void *GetRaceContextPtr();
 void ItemObjectManager_PerFrameUpdate(void *);
 
-void fn_8023E324(void *, unsigned char);
+void ItemSelectChildSprite_Update(void *, unsigned char);
 void JumpDistanceMode_HandlePhysics(clCGameDN *);
 void JumpDistanceMode_UpdateGameplay(clCGameDN *);
 void Fog_UpdateFromCourseScene3D();
@@ -872,7 +872,7 @@ int clCGameDN::Update() {
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     fn_802128F4(gauge, car);
-    fn_8023E324(itemSlot, ready);
+    ItemSelectChildSprite_Update(itemSlot, ready);
     JumpDistanceMode_HandlePhysics(this);
     Fog_UpdateFromCourseScene3D();
     UpdateIntroCamera(introCam);
@@ -974,7 +974,7 @@ void Object_RenderJObjIfWithinRange(void *obj);
 void CourseEnvironment_RenderObjects_Timed(void *env);
 void Subsystem36c_DispatchPass2_Timed(void *env);
 void Subsystem36c_DispatchPass4_Timed(void *env);
-void fn_8023E2F8(void *p);
+void ItemSelectChildSprite_Draw(void *p);
 void clItemBoxManager_Draw(VObj *m);
 void ItemObjectManager_Render(void);
 void DrawEffect_TickAndCull(void);
@@ -1025,7 +1025,7 @@ void clCGameDN::Draw() {
             KartItem_RenderPipelinedWithEffects(car, 0);
             Object_RenderJObjIfWithinRange(lakitu);
             CourseEnvironment_RenderObjects_Timed(env);
-            fn_8023E2F8(itemSlot);
+            ItemSelectChildSprite_Draw(itemSlot);
             clItemBoxManager_Draw(GetItemBoxMan());
             Subsystem36c_DispatchPass2_Timed(env);
             ItemObjectManager_Render();

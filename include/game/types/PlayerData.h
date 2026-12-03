@@ -35,7 +35,7 @@ struct PlayerData {
     /* 0x19D */ unsigned char camera; /* CAMERA-TAG: NamCam photo on, default 1 */
     /* 0x19E */ unsigned char live; /* LIVE-TAG: voice stream on, default 1 */
     /* 0x19F */ unsigned char volumeFlag; /* passed to SetCardVolumeFlagByte */
-    /* 0x1A0 */ unsigned char b1A0;
+    /* 0x1A0 */ unsigned char legacyCard; /* set when a version 0 card was read; the card flows then offer a renewal (slot 4) */
     /* 0x1A4 */ unsigned int country; /* COUNTRY, isJapanese() at reset */
     /* 0x1A8 */ unsigned char allItems; /* set when every item is unlocked */
     /* 0x1AC */ int playCount; /* PLAYCOUNT-TAG */

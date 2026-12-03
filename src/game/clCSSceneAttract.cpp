@@ -38,12 +38,9 @@ extern unsigned char lbl_806D813C[5];
 
 #include "game/types/ResCtrl.h"
 
-class SceneCam {
-public:
-    virtual void _keySceneCam();
-    virtual unsigned char Begin();
-    virtual void End();
-};
+/* The animated-camera 3D scenes (SceneCache_AcquireACamera, the sales
+ * reels); defined below with clCamera. */
+class clACamera;
 
 struct ObjListSet;
 
@@ -517,6 +514,9 @@ struct HsdObj {
     unsigned short ref;
 };
 
+/* clCSPartsSales2's camera reels are clACamera (Begin/End are Ready/Render).
+ * Typed as clACamera, the unit emits clACamera's inline destructor ahead of
+ * SmallObj_Dtor_VtableB instead of after it, so this view stays. */
 class RaceCam : public VObj {
 public:
     virtual ~RaceCam();
@@ -980,10 +980,7 @@ static inline void *SprCache_Get(SprList *cache, unsigned int key) {
     }
 }
 
-struct SceneCacheNormal {
-    unsigned char opaque[0x5c];
-    SceneCacheNormal(const char *path, int flags);
-};
+#include "game/types/clNormal3D.h"
 
 class clItemBoxResponder {
 public:
@@ -1063,8 +1060,8 @@ public:
     float t;
     float alpha;
     int mode;
-    SceneCacheNormal *stage;
-    SceneCam *cam;
+    clNormal3D *stage;
+    clACamera *cam;
     void *lobjs;
     void *scene;
     unsigned char active;
@@ -1125,18 +1122,8 @@ extern "C" {
 void HSD_CObjAddAnim(void *cobj, void *anim);
 }
 
-/* The 3D scene with a camera; clACamera plays the camera animation. */
-class clCamera {
-public:
-    clCamera(const char *path);
-    virtual ~clCamera();
-    virtual unsigned char Ready();
-    virtual void Render();
-    void *camera;                       /* 0x0004 */
-    unsigned char opaque8[0x24];
-    SceneCacheDescriptor *descriptor;   /* 0x002C */
-    unsigned char opaque30[0x3054];
-};
+/* clACamera: the 3D scene that plays its camera animation. */
+#include "game/types/clCamera.h"
 
 class clACamera : public clCamera {
 public:
@@ -1149,21 +1136,18 @@ public:
     }
     virtual ~clACamera() {}
     void start() {
-        if (camera) {
+        if (cobj) {
             active = 1;
             frame = 0.0f;
             speed = 1.0f;
-            HSD_CObjAddAnim(camera, descriptor_value(descriptor));
-            HSD_CObjReqAnim(camera, frame);
-            HSD_CObjAnim(camera);
+            HSD_CObjAddAnim(cobj, descriptor_value((SceneCacheDescriptor *)desc));
+            HSD_CObjReqAnim(cobj, frame);
+            HSD_CObjAnim(cobj);
         }
     }
 };
 
-struct SceneCacheModel {
-    unsigned char opaque[0x28];
-    SceneCacheModel(const char *path, int flags);
-};
+#include "game/types/LObjList.h"
 
 struct SceneCacheEntry {
     unsigned int key;  /* id | type << 29 */
@@ -1231,7 +1215,7 @@ public:
     float t;
     float alpha;
     void *stage;
-    SceneCam *cam;
+    clACamera *cam;
     void *lobjs;
     void *scene;
     CourseSprTrack *tracks;
@@ -1459,8 +1443,8 @@ struct RaceSceneAnimCam : clACamera {
             } else {
                 frame += speed;
             }
-            HSD_CObjReqAnim(camera, frame);
-            HSD_CObjAnim(camera);
+            HSD_CObjReqAnim(cobj, frame);
+            HSD_CObjAnim(cobj);
         }
     }
 };
@@ -2043,7 +2027,7 @@ inline void clCSPartsNamcam::Release() {
 }
 inline void clCSPartsExplain::Draw() {
     if (this->active && this->cam != 0) {
-    if (this->cam->Begin()) {
+    if (this->cam->Ready()) {
         int j;
         LObjList_ApplyForCObj(this->lobjs);
         CObj_DebugVizPathFlush(this->cam);
@@ -2073,7 +2057,7 @@ inline void clCSPartsExplain::Draw() {
         if (this->t >= 300.0f && this->t < 600.0f) {
             EffectHandle_Draw(this->marker);
         }
-        this->cam->End();
+        this->cam->Render();
     }
     ((ObjListSet *)this->cache)->FlushAll();
     if (this->alpha > 0.0f) {
@@ -2114,7 +2098,7 @@ inline void clCSPartsExplain::Update() {
             this->phaseT = 299.0f;
         }
     }
-    this->cam = (SceneCam *)SceneCache_AcquireACamera(this->cache, this->phase);
+    this->cam = (clACamera *)SceneCache_AcquireACamera(this->cache, this->phase);
     this->lobjs = SceneCache_AcquireModel(this->cache, this->phase);
     this->scene = SceneCache_AcquireNormal(this->cache, this->phase);
 
@@ -2388,7 +2372,7 @@ inline clCSPartsKart::~clCSPartsKart() {
     KartDriver_Dtor(robj, 1);
 }
 inline void clCSPartsSales::Draw() {
-    if (this->active && this->cam->Begin()) {
+    if (this->active && this->cam->Ready()) {
         int j;
         LObjList_ApplyForCObj(this->lobjs);
         CObj_DebugVizPathFlush(this->cam);
@@ -2412,7 +2396,7 @@ inline void clCSPartsSales::Draw() {
         if (this->flare != 0) {
             this->flare->Draw();
         }
-        this->cam->End();
+        this->cam->Render();
     }
     if (this->confettiOn) {
         ConfettiField_Draw(this->confetti);
@@ -2509,7 +2493,7 @@ inline void clCSPartsSales::Update() {
             this->keyT = 0.0f;
         }
     }
-    this->cam = (SceneCam *)SceneCache_AcquireACamera(this->list, g_salesCameraKeys[this->keyIdx].id);
+    this->cam = (clACamera *)SceneCache_AcquireACamera(this->list, g_salesCameraKeys[this->keyIdx].id);
     this->lobjs = SceneCache_AcquireModel(this->list, g_salesCameraKeys[this->keyIdx].id);
     this->scene = SceneCache_AcquireNormal(this->list, g_salesCameraKeys[this->keyIdx].id);
     if (this->cam != 0) {
@@ -3846,10 +3830,10 @@ extern "C" void RaceScene_LoadModeModel(clCSPartsSales2 *self, int mode) {
     path = ((const char *const *)&g_attractModelFiles)[g_salesPages[mode].id];
     LoadCam_(self, mode, path);
     if (self->lists[mode] == 0) {
-        self->lists[mode] = new SceneCacheModel(path, 1);
+        self->lists[mode] = new LObjList(path, 1);
     }
     if (self->models[mode] == 0) {
-        self->models[mode] = new SceneCacheNormal(path, 0);
+        self->models[mode] = new clNormal3D(path, 0);
         if (self->models[mode] != 0) {
             clNormal3D_SetScale(self->models[mode], 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
@@ -4507,7 +4491,7 @@ clCSPartsSales::clCSPartsSales(int a)
         hidden[i] = 1;
     }
     color = 1;
-    stage = new SceneCacheNormal(lbl_80367550, 0);
+    stage = new clNormal3D(lbl_80367550, 0);
     flare = (CourseFx *)new clLensFlare(lbl_80367568, ResolveJointByName(stage, (char *)lbl_80367578), 1.0f, 1.0f);
     Object_ReleaseAnimResource(stage);
     confettiOn = 0;
@@ -4593,7 +4577,7 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
     entry.refCount = 1;
     switch (type) {
     case 0:
-        entry.obj = new SceneCacheNormal(((const char *const *)&g_attractModelFiles)[id], 0);
+        entry.obj = new clNormal3D(((const char *const *)&g_attractModelFiles)[id], 0);
         if (entry.obj == 0) {
             return 0;
         }
@@ -4614,7 +4598,7 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
         break;
     }
     case 3:
-        entry.obj = new SceneCacheModel(((const char *const *)&g_attractModelFiles)[id], 1);
+        entry.obj = new LObjList(((const char *const *)&g_attractModelFiles)[id], 1);
         if (entry.obj == 0) {
             return 0;
         }
@@ -4644,7 +4628,7 @@ clCSPartsExplain::clCSPartsExplain()
     phase = 0;
     phaseT = lbl_806D8064;
     blink = lbl_806D8064;
-    stage = new SceneCacheNormal(lbl_80367540, 0);
+    stage = new clNormal3D(lbl_80367540, 0);
     cam = 0;
     lobjs = 0;
     scene = 0;

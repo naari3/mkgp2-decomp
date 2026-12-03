@@ -51,7 +51,7 @@ struct JyugemuFlag {
 
 #include "game/types/RaceHud.h"
 
-#include "game/types/SceneOverlay.h"
+#include "game/types/ItemShowcase.h"
 
 
 
@@ -134,7 +134,7 @@ public:
     void *pad30;
     AISystem *ai;
     ObjCollChecker *coll;
-    SceneOverlay *overlay;
+    ItemShowcase *overlay;
 };
 
 extern "C" {
@@ -756,7 +756,7 @@ clGameSingle::clGameSingle()
     }
     ProcessSystemTick("OK live setting");
     g_humanPlayerCount = CardReward_GetItem();
-    overlay = new SceneOverlay(0x168);
+    overlay = new ItemShowcase(0x168);
     VoiceSystem_SetCheckpointsForTotalLaps(g_totalLaps);
     g_raceRankingPathObject = g_pathManager;
     VoiceQueue_Clear(0);

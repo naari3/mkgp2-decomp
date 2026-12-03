@@ -23,7 +23,7 @@
     "KoopaFireball_Update",
     "Shell_UpdateState",
     "CGameCoin_Destroy",
-    "CGameCoin_Init",
+    "__ct__9clCGameKPFv",
     "CGameCoin_InitDefeatDemo",
     "BossKoopa_Init",
     "CGameCoin_InitFields",

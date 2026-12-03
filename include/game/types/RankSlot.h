@@ -9,8 +9,8 @@ struct RankSlot {
     /* 0x000 */ unsigned char active;
     /* 0x001 */ unsigned char pad_001[0x1];
     /* 0x002 */ unsigned short name[7];  /* up to 5 characters, 0-terminated */
-    /* 0x010 */ int driverId;
-    /* 0x014 */ int charId;
+    /* 0x010 */ int slot;      /* the player's cabinet slot (0..3), 6 for a CPU kart */
+    /* 0x014 */ int character;
     /* 0x018 */ unsigned char flag18;
     /* 0x019 */ unsigned char flag19;
     /* 0x01A */ unsigned char pad_01A[0x2];

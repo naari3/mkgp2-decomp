@@ -4,11 +4,9 @@
  * (vtable + RTTI base list) before the ctor is generated, so the ctor reaches
  * the vtable through the .data section anchor (target: anchor+0x658).
  * Render is BtMode_RenderFrame (own TU). */
-#ifdef __MWERKS__
 /* These class names appear in the original RTTI string pool. */
 #define GameModeBase clGameWorld
 #define TaMode clGameTimeAttack
-#endif
 #include "game/TaModeInitPrivate.h"
 #include "game/types/KartDriver.h"
 
@@ -510,7 +508,7 @@ TaMode::TaMode() {
     PreloadItemResources(0x17);
     KartMovement_EquipItem(CarObject_GetRenderObj(g_carObjects[0]), 0x17);
     g_taSound = new TaSound(0);
-    if (g_taSound) fn_8023E1E4(g_taSound, 0x117, 0);
+    if (g_taSound) ItemSelectChildSprite_SetItem(g_taSound, 0x117, 0);
     StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
     StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
     ProcessSystemTick("OK ENEMY Item Model load!");
@@ -611,7 +609,7 @@ int TaMode::FrameUpdate()
     using namespace tafu;
     using tafu::CarObject_GetRenderObj;
     using tafu::CarObject_GetTransformMatrix;
-    using tafu::fn_8023E1E4;
+    using tafu::ItemSelectChildSprite_SetItem;
     InputPlayer *pad = InputMgr_GetPlayer(GetInputManager(), 0);
     if (tafu::g_sceneTransitionTimer > 0 && --tafu::g_sceneTransitionTimer == 0) {
         tafu::SetSyncTarget(0x2d);
@@ -625,7 +623,7 @@ int TaMode::FrameUpdate()
     void *camera;
     signed char started;
     ItemObjectManager_PerFrameUpdate(tafu::GetRaceContextPtr());
-    if (tafu::g_taSound) fn_8023E324(tafu::g_taSound, __ptmf_test(taMemberFunction) != 0);
+    if (tafu::g_taSound) ItemSelectChildSprite_Update(tafu::g_taSound, __ptmf_test(taMemberFunction) != 0);
     if (tafu::g_raceEnded != 1) {
         unsigned long long now = tafu::OSGetTime();
         steer = QuantizeInput(pad->Steer());
@@ -660,9 +658,9 @@ int TaMode::FrameUpdate()
                         CarObject_ApplyDriftBoost(tafu::g_carObjects[0], 5, 3.0f);
                         --tafu::TaMode_FrameUpdate_bss_806D13AC;
                         if (tafu::g_taSound) {
-                            if (tafu::TaMode_FrameUpdate_bss_806D13AC == 2) fn_8023E1E4(tafu::g_taSound, 0x116, 0);
-                            if (tafu::TaMode_FrameUpdate_bss_806D13AC == 1) fn_8023E1E4(tafu::g_taSound, 0x17, 0);
-                            if (tafu::TaMode_FrameUpdate_bss_806D13AC == 0) fn_8023E1E4(tafu::g_taSound, -1, 0);
+                            if (tafu::TaMode_FrameUpdate_bss_806D13AC == 2) ItemSelectChildSprite_SetItem(tafu::g_taSound, 0x116, 0);
+                            if (tafu::TaMode_FrameUpdate_bss_806D13AC == 1) ItemSelectChildSprite_SetItem(tafu::g_taSound, 0x17, 0);
+                            if (tafu::TaMode_FrameUpdate_bss_806D13AC == 0) ItemSelectChildSprite_SetItem(tafu::g_taSound, -1, 0);
                         }
                         tafu::TaMode_FrameUpdate_bss_806D13B0 = 30;
                     }

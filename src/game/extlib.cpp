@@ -128,6 +128,8 @@ int GXChannel_PushTransform(GXChannel *self, Mtx mtx)
 
 /* ==== was GXChannel_PushChannelColors.c ==== */
 #pragma cplusplus off
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 /*
  * GXChannel_PushChannelColors @ 0x8007D2AC: the game's copy of sysdolphin's
  * HSD_TExpSetReg (texp.c), built in extlib.cpp. Collects the constant
@@ -549,3 +551,4 @@ GXChannel *GXChannel_Init(GXChannel *self, HSD_JObj *jobj, HSD_DObj *dobj, void 
 }
 
 }
+C_REGION_END

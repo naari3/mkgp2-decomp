@@ -58,7 +58,7 @@ struct WeatherSystem {
 
 #include "game/types/RaceHud.h"
 
-#include "game/types/SceneOverlay.h"
+#include "game/types/ItemShowcase.h"
 
 struct TaMode : GameModeBase {
     LakituStart *lakitu;           /* 0x04 */
@@ -74,7 +74,7 @@ struct TaMode : GameModeBase {
     void *pad30;
     int finishFrames;              /* 0x34 */
     unsigned char demoCamera;      /* 0x38 */
-    SceneOverlay *overlay;         /* 0x3C */
+    ItemShowcase *overlay;         /* 0x3C */
 
     TaMode();
     virtual ~TaMode();
@@ -238,7 +238,7 @@ void *DVDFile_LoadSync(const char *);
 int PathManager_RegisterCarObject(PathManager *, float *, float *, float *, CarObject *, void *, int);
 void KartMovement_EquipItem(void *, int);
 void ItemEffectBus_OrMask(void *, unsigned long long);
-void fn_8023E1E4(TaSound *, int, int);
+void ItemSelectChildSprite_SetItem(TaSound *, int, int);
 void *StrPcb_GetInstance();
 void StrPcb_SetStatusBits(void *, int, int);
 int IsTimerModeEnabled();

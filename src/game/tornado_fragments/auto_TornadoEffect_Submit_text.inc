@@ -4,7 +4,7 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Object_GetJObjPositionVec(void *obj, Vec *out);
 extern void clDrawMan_AddSorted(void *mgr, void (*fn)(), void *obj,
                                 float x, float y, float z, float bias);
-extern void TornadoEffect_RenderCallback();
+extern void TornadoEffect_RenderCallback(void *e);
 
 extern void *g_drawManager;
 extern const float lbl_806D28E4;
@@ -18,7 +18,7 @@ void TornadoEffect_SubmitRender(TornadoEffect *self) {
         self->renderFrames > 0) {
         Object_GetJObjPositionVec(TE_PTR(self, 0xA8), &pos);
         clDrawMan_AddSorted(g_drawManager == 0 ? 0 : g_drawManager,
-                            TornadoEffect_RenderCallback, TE_PTR(self, 0xA8),
+                            (void (*)())TornadoEffect_RenderCallback, TE_PTR(self, 0xA8),
                             pos.x, pos.y, pos.z, lbl_806D28E4);
     }
 }

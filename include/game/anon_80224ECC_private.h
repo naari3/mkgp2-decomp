@@ -13,7 +13,7 @@ void operator delete(void *p) throw();
 
 #include "game/types/Sprite.h"
 
-#include "game/types/SceneObj.h"
+#include "game/types/SpritePairOwner.h"
 
 #include "game/types/RoundResult.h"
 
@@ -59,7 +59,7 @@ static inline InputState *GetInput() {
 #include "game/types/clSceneInterface.h"
 
 struct clCSSceneGetRace : clSceneInterface {
-    SceneObj *obj;
+    SpritePairOwner *obj;
     int xc;
     int timer;
     int state;
