@@ -1652,7 +1652,7 @@ return voice;
 extern int g_currentVoiceDispatchId;
 extern signed char lbl_806D1775, lbl_806D1777;
 extern unsigned char g_bgmStateId;
-void fn_801A1D98(void) {
+void RaceVoice_TickHitCallMode1(void) {
 if (g_voiceQueueHead == 0 && g_currentVoiceDispatchId == -1) {
 if (lbl_806D1777 > g_raceEntryArray[lbl_806D1775].player) {
 if ((lbl_806D1777 + g_raceEntryArray[lbl_806D1775].player) % 2 == 0) {
@@ -1673,7 +1673,7 @@ g_bgmStateId = 0;
 
 
 extern signed char lbl_806D1775, lbl_806D1776, lbl_806D1777, lbl_806D177C;
-void fn_801A24B8(void) {
+void RaceVoice_TickHitCall(void) {
 if (g_voiceQueueHead == 0 && g_currentVoiceDispatchId == -1) {
 if (lbl_806D1777 > g_raceEntryArray[lbl_806D1775].player) {
 if ((lbl_806D1777 + g_raceEntryArray[lbl_806D1775].player) % 2 == 0) {
@@ -1706,7 +1706,7 @@ g_bgmStateId = 0;
 extern signed char lbl_806D1775, lbl_806D1776, lbl_806D1777;
 extern int lbl_806D1778;
 extern unsigned int g_voiceTickCounter;
-void fn_801A32BC(void) {
+void RaceVoice_TickItemUseCall(void) {
 RaceEntry *current;
 g_bgmStateId = 0;
 current = &g_raceEntryArray[lbl_806D1775];
@@ -1745,7 +1745,7 @@ SpriteVoice_Push(0x1E4, 11, 1, 1);
 extern OSTime g_bgmStateTimeHi;
 extern const float lbl_806D9804, lbl_806D980C;
 extern signed char lbl_806D1776;
-void fn_801A4A10(void) {
+void RaceVoice_TickItemAttackCall(void) {
 if ((float)((OSGetTime() - g_bgmStateTimeHi) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804 > lbl_806D980C) {
 SpriteVoice_Push(SpriteVoice_Select(g_raceEntryArray[lbl_806D1776].character,
 g_raceEntryArray[lbl_806D1776].id), 7, 1, 1);
@@ -6005,27 +6005,27 @@ extern unsigned char ClStream_IsActive(int);
 extern void ClStream_Stop(int);
 extern int ClStream_PlayMono(void *, int, int);
 extern unsigned char fn_80194AE0_p50(unsigned int, unsigned char);
-extern void fn_801A4A10_p50(void), RaceVoice_TickCountdownCall(void), fn_801A32BC(void), fn_801A24B8_p50(void), fn_801A1D98_p50(void);
+extern void RaceVoice_TickItemAttackCall_p50(void), RaceVoice_TickCountdownCall(void), RaceVoice_TickItemUseCall(void), RaceVoice_TickHitCall_p50(void), RaceVoice_TickHitCallMode1_p50(void);
 extern void RaceVoice_TickOpeningCall(void), RaceVoice_TickFirstLapCall(void), RaceVoice_TickFinalLapCall(void), RaceVoice_TickMidRaceCall(void), fn_801A6538(void);
 extern void fn_801A5DC0(void), RaceVoice_TickGoalFanfare(void);
 #define TickBgmState() (*(signed char *)&g_bgmStateId)
 static inline void TickBgm(void) {
 if (TickBgmState() != 0) {
-if (TickBgmState() == 7) fn_801A4A10_p50();
+if (TickBgmState() == 7) RaceVoice_TickItemAttackCall_p50();
 if ((int)g_bgmStateId == 8) RaceVoice_TickCountdownCall();
 if ((int)g_bgmStateId == 110 && g_voiceQueueHead == 0 && g_currentVoiceDispatchId == -1) {
 if ((float)((OSGetTime() - g_bgmStateTimeHi_p50) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804 > lbl_806D9808)
 g_bgmStateId = 0;
 else if (!((float)((OSGetTime() - g_bgmStateTimeHi_p50) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804 <= lbl_806D1788))
-fn_801A32BC();
+RaceVoice_TickItemUseCall();
 }
 if ((int)g_bgmStateId == 111 && g_voiceQueueHead == 0 && g_currentVoiceDispatchId == -1) {
 if ((float)((OSGetTime() - g_bgmStateTimeHi_p50) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804 > lbl_806D9808)
 g_bgmStateId = 0;
-else fn_801A32BC();
+else RaceVoice_TickItemUseCall();
 }
-if ((int)g_bgmStateId == 14) fn_801A24B8_p50();
-if ((int)g_bgmStateId == 15) fn_801A1D98_p50();
+if ((int)g_bgmStateId == 14) RaceVoice_TickHitCall_p50();
+if ((int)g_bgmStateId == 15) RaceVoice_TickHitCallMode1_p50();
 } else {
 RaceVoice_TickOpeningCall(); RaceVoice_TickFirstLapCall(); RaceVoice_TickFinalLapCall(); RaceVoice_TickMidRaceCall(); RaceVoice_TickCountdownCall(); fn_801A6538();
 }
