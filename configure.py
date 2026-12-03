@@ -484,11 +484,6 @@ config.libs = [
             Object(Matching, "sysdolphin/baselib/video.c"),
             Object(Matching, "sysdolphin/baselib/dobj.c"),
             Object(Matching, "sysdolphin/baselib/tobj.c"),
-            Object(Matching, "sysdolphin/baselib/tobj_reset_nm.c"),
-            Object(Matching, "sysdolphin/baselib/tobj_reset_consts.c"),
-            Object(Matching, "sysdolphin/baselib/tobj_anim.c"),
-            Object(Matching, "sysdolphin/baselib/tobj_nm.c"),
-            Object(Matching, "sysdolphin/baselib/tobj_mtx_pool_nm.c"),
             Object(Matching, "sysdolphin/baselib/state.c"),
             Object(Matching, "sysdolphin/baselib/state_render.c"),
             Object(Matching, "sysdolphin/baselib/state_color.c", mw_version="GC/2.7"),
@@ -2356,7 +2351,6 @@ def _inject_data_align4_weak_tus() -> None:
 SDATA2_ALIGN4_TUS = [
     "game/Terrain_FlagsToDebugString",
     "game/ENo3D",
-    "sysdolphin/baselib/tobj_mtx_pool_nm",
 ]
 
 
