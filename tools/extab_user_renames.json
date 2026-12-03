@@ -938,7 +938,7 @@
   },
   "src/game/ShadowCaster.cpp": {
     "__ct__6CasterFP4JObjUc": "fn_80174C8C",
-    "__dt__9ShadowSetFv": "dtor_8018A0A8",
+    "__dt__9ShadowSetFv": "__dt__4BBoxFv",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },

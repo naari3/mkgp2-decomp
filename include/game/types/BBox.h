@@ -1,18 +1,25 @@
 #ifndef GAME_TYPES_BBOX_H
 #define GAME_TYPES_BBOX_H
-
 #include "game/types/Vec3.h"
 
-typedef struct BBox {
-    Vec3 min;
-    Vec3 max;
-    Vec3 center;
-    float radius;
-    int x28;
-    int x2c;
-    int x30;
-    int x34;
-    int x38;
-} BBox;
+typedef struct FlagObject { unsigned char pad[0x14]; unsigned int flags; } FlagObject;
 
-#endif /* GAME_TYPES_BBOX_H */
+/* One shadow caster stored in an octree node. */
+typedef struct ShadowEntry {
+    struct ShadowEntry *next;
+    FlagObject *dobj;
+    Vec3 pos;
+    float radius;
+    FlagObject *jobj;
+} ShadowEntry;
+
+/* Octree node of the shadow set. */
+typedef struct BBox {
+    Vec3 min, max, center;
+    float radius;
+    int oct, parent;
+    struct BBox *next, *child;
+    ShadowEntry *head;
+    int cursor;
+} BBox;
+#endif
