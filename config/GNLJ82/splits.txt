@@ -2870,25 +2870,10 @@ game/TornadoFlight.c:
 game/autodata/rodata_8032FA78.c:
 	.rodata     start:0x8032FF10 end:0x80330392
 
-game/GabyouItemReturn.cpp:
-	extab       start:0x8000B73C end:0x8000B744
-	extabindex  start:0x80023FF0 end:0x80023FFC
-	.text       start:0x800FA3D8 end:0x800FA6DC
-
-game/GabyouItemFall.cpp:
-	extab       start:0x8000B744 end:0x8000B74C
-	extabindex  start:0x80023FFC end:0x80024008
-	.text       start:0x800FA6DC end:0x800FA98C
-
-game/GabyouItemFlight.cpp:
-	extab       start:0x8000B74C end:0x8000B754
-	extabindex  start:0x80024008 end:0x80024014
-	.text       start:0x800FA98C end:0x800FB818
-
-game/GabyouItemTick.cpp:
-	extab       start:0x8000B754 end:0x8000B75C
-	extabindex  start:0x80024014 end:0x80024020
-	.text       start:0x800FB818 end:0x800FBBD4
+game/GabyouItem.cpp:
+	extab       start:0x8000B73C end:0x8000B75C
+	extabindex  start:0x80023FF0 end:0x80024020
+	.text       start:0x800FA3D8 end:0x800FBBD4
 	.data       start:0x80421818 end:0x80421840
 
 game/BombItem_DropAndSpawnExplosionTick.c:
