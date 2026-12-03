@@ -3,9 +3,9 @@
 
 #include "game/ItemModelTables.h"
 
-struct FileLoader;
+struct clRom;
 extern int ItemAlias_DestToSource(unsigned int item, void *alias);
-extern struct FileLoader *FileLoader_Open(const char *path);
+extern struct clRom *FileLoader_Open(const char *path);
 extern void PreloadEffectResources(int set);
 extern void PreloadResource(int resource);
 

@@ -308,7 +308,6 @@ void Object_DtorWithGXSync(void *, int);
 void CollisionFile_Destroy(void *, int);
 void ProcessSystemTick(int);
 void TransparentDraw_RemoveByOwner(void *);
-void clRom_DtorForce(void *, int);
 extern CourseSubsystem *lbl_806D1138;
 void WarpDashMgr_Cleanup();
 void ShadowAreaMgr_Destroy();
@@ -513,7 +512,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     names = GetJointNameTable();
     if (GetCourseModelFilename()) self->models[0] = new clNormal3D(GetCourseModelFilename(), 0);
     ProcessSystemTick(0);
-    self->archive = new CEArchive(GetCollisionBinFilename());
+    self->archive = new clRom(GetCollisionBinFilename());
     self->archiveRegistration = SceneDrawList_RegisterArchive(self->archive, 4);
     if (g_cupId == 4) self->objects = GetCourseObjectTable();
     else if (g_cupId == 6) self->objects = GetCourseObjectTable();
@@ -765,7 +764,7 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
         }
         ProcessSystemTick(0);
         TransparentDraw_RemoveByOwner(self->archiveRegistration);
-        clRom_DtorForce(self->archive, 1); self->archive = 0;
+        delete self->archive; self->archive = 0;
         if (lbl_806D1138) lbl_806D1138->Destroy(1);
         lbl_806D1138 = 0;
         WarpDashMgr_Cleanup(); ShadowAreaMgr_Destroy();

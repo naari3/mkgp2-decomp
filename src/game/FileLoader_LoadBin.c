@@ -1,28 +1,28 @@
-#include "game/types/FileLoader.h"
+#include "game/types/clRom.h"
 
 extern int g_romActiveCount;
 extern int g_romActiveCountPeak;
-extern FileLoader *g_romListHead;
-extern FileLoader *g_romListTail;
+extern clRom *g_romListHead;
+extern clRom *g_romListTail;
 extern char lbl_802E9800[];
 extern void *DVDLoad_OpenAllocReadRelocSync(char *path);
 extern void DebugPrintf(const char *, ...);
 
-FileLoader *FileLoader_LoadBin(FileLoader *loader, char *path) {
+clRom *__ct__5clRomFPCc(clRom *loader, char *path) {
     int attempt;
 
     g_romActiveCount++;
     if (g_romActiveCountPeak < g_romActiveCount) {
         g_romActiveCountPeak = g_romActiveCount;
     }
-    loader->done = 0;
-    loader->state = 1;
+    loader->rawBlock = 0;
+    loader->references = 1;
     loader->path = path;
-    loader->prev = 0;
+    loader->previous = 0;
     loader->next = 0;
-    loader->data = 0;
+    loader->archive = 0;
     attempt = 1;
-    while ((loader->data = DVDLoad_OpenAllocReadRelocSync(path)) == 0) {
+    while ((loader->archive = DVDLoad_OpenAllocReadRelocSync(path)) == 0) {
         attempt++;
         DebugPrintf(lbl_802E9800, attempt);
     }
@@ -30,7 +30,7 @@ FileLoader *FileLoader_LoadBin(FileLoader *loader, char *path) {
         g_romListHead = loader;
         g_romListTail = loader;
     } else {
-        loader->prev = g_romListTail;
+        loader->previous = g_romListTail;
         g_romListTail->next = loader;
         g_romListTail = loader;
     }

@@ -278,9 +278,6 @@
     "@26": "@etb_8000A858",
     "@27": "@eti_80022DF0"
   },
-  "src/game/clRomDtor.c": {
-    "__dt__5clRomFv": "clRom_DtorForce"
-  },
   "src/game/TCPConnPoll.c": {
     "@93": "jumptable_803FE3D0",
     "@94": "@etb_80008E74",
@@ -7144,7 +7141,6 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
-    "__ct__9CEArchiveFPCc": "FileLoader_LoadBin",
     "__ct__13CEZoneManagerFv": "fn_802407C8",
     "__ct__13CollisionFileFPCc": "CollisionFile_Load",
     "__RTTI__11clMapEffect": "data_803F60B4_data_806CEDF0",

@@ -1,8 +1,8 @@
 /* Resource-set dependencies, 0x800DEF74..0x800DF56C. */
 #include "game/ItemModelTables.h"
 
-struct FileLoader;
-extern struct FileLoader *FileLoader_Open(const char *name);
+struct clRom;
+extern struct clRom *FileLoader_Open(const char *name);
 
 void PreloadEffectResources(int set) {
     switch (set) {
