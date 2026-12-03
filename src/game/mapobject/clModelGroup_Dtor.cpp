@@ -1,18 +1,10 @@
+#define CLMODEL_DTOR
 #define CLMODELGROUP_DTOR
-#include "game/types/clModelGroup.h"
-#include "game/types/clNormal3D.h"
+#include "game/mapobject/mapobject.h"
 
-class clModel {
-public:
-    clModel *next;
-    char pad04[0x18];
-    virtual void Update();
-    virtual void Draw();
-    ~clModel() {
-        if (next) delete next;
-    }
-};
-
+inline clModel::~clModel() {
+    if (next) delete next;
+}
 
 clModelGroup::~clModelGroup() {
     if (next) delete next;
