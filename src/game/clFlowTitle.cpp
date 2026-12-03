@@ -18,7 +18,6 @@ extern void *lbl_803FDF28[];
 extern void *lbl_803FDF40[];
 extern unsigned char g_flowTitleActive;
 void *Alloc(unsigned long size);
-void MemoryManager_TimedFree(void *p);
 void RaceFlow_ResetState_FullColdInit(void);
 void RaceSlot_ResetAll(void);
 void *StrPcb_GetInstance(void);

@@ -12,18 +12,8 @@ struct CoinJumpEffect {
 };
 #include "game/types/CoinJumpCamera.h"
 extern "C" {
-extern CoinJumpCamera lbl_805DF3D0;
 extern const float lbl_806D5770, lbl_806D577C, lbl_806D5780, lbl_806D5784, lbl_806D5790, lbl_806D5798, lbl_806D57D8, lbl_806D57F4;
 extern const float lbl_806D5810, lbl_806D5814, lbl_806D581C, lbl_806D5820, lbl_806D5824, lbl_806D5828, lbl_806D582C, lbl_806D5830, lbl_806D5834, lbl_806D5838, lbl_806D583C, lbl_806D5840, lbl_806D5844, lbl_806D5848, lbl_806D584C;
-void Vec3_Copy(CoinJumpVec *,const CoinJumpVec *);
-void Vec3_Subtract_DestFirst(CoinJumpVec *,const CoinJumpVec *,const CoinJumpVec *);
-void Vec3_Add_DestFirst(CoinJumpVec *,const CoinJumpVec *,const CoinJumpVec *);
-float Vec3_Magnitude_Wrapper(const CoinJumpVec *);
-void Vec3_Scale(float, CoinJumpVec *, const CoinJumpVec *);
-float BuildOrientationFromYaw(float);
-void VfxSlot_SetPositionFromVec(void *,CoinJumpVec);
-void VfxSlot_SetRotationZ(float, void *);
-void VfxSlot_SetScaleUniform(float, void *);
 void VfxSlot_SetUVScroll(void *,float,float);
 void VfxSlot_BindResourceEx(void *,int,int);
 CoinJumpEffect *DrawEffect_SpawnDirect(void (*)(CoinJumpEffect *));

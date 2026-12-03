@@ -121,10 +121,8 @@ extern int g_roundIndex;
 void DestroyRumbleController(void);
 void FlowTimer_Set(float);
 void Sprite_Destroy(void *, int);
-void MemoryManager_TimedFree(void *);
 void ReleaseResource(int);
 void SpriteSystem_ReleaseResources(void);
-void __dt__13clFlowProcessFv(void *, int);
 
 /* === extracted from auto_clFlowCup_Draw_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -243,7 +241,6 @@ static inline InputState *input_state(void) {
 }
 
 /* === clFlowCup_Update (C++) === */
-extern void *Alloc(unsigned long size);
 extern void CupTile_StateChange(clFlowCup *self, int idx, int mode);
 extern void *GetInputManager(void);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
@@ -251,8 +248,6 @@ extern void RumbleUpdate(void);
 extern void SetCourseParams(int course, int a, int b, int c);
 extern void SetRumbleMode(int a, int b, int c);
 extern unsigned char Sprite_AdvanceAnim(CupSpr *spr, float step);
-extern void Sprite_CreateWithParams(void *spr, int id, int loop, float x, float y, float sx, float sy, float rot, float a);
-extern void Sprite_InitWithAnim(void *spr, int id, int loop, int c);
 extern void Sprite_SetAnimParam(CupSpr *spr, int a, int b);
 extern void Sprite_SetupAnim(CupSpr *spr, int id, int loop, int c);
 extern void SetRumbleOutput(int a, int b);

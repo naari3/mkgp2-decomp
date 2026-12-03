@@ -77,17 +77,13 @@ extern "C" {
 void DebugPrintf(const char *fmt, ...);
 void InitBGM(void);
 void InitRumbleController(int);
-void InitializeFrameSelection(void *self);
 void PreloadResource(int id);
-void ResCtrl_Init(ResCtrl *ctrl);
 unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mirror);
 unsigned char RoundIsUnlocked(PlayerData *data, int round);
 void FlowTimer_Set(float);
 void SetSyncTarget(int);
 void SetupBgSprites(int);
 void SpriteSystem_EnsureInit(void);
-void Sprite_CreateWithParams(void *spr, int id, int flag, float a, float b, float c, float d, float e, float f);
-void Sprite_InitWithAnim(void *spr, int id, int a, int b);
 void Sprite_SetAnimParam(void *spr, int a, int b);
 void SpriteAnim_Preload(void *spr);
 void FlowCaption_Decide(int);
@@ -493,9 +489,6 @@ void clFlowRound::Draw() {
 
 
 
-extern "C" {
-void *Alloc(unsigned long size);
-}
 struct CourseParams {
     int a;
     int b;
@@ -906,8 +899,6 @@ int clFlowRound::Update() {
     return -1;
 }
 
-extern "C" {
-}
 #pragma defer_codegen reset
 
 inline SprFlag::SprFlag() {

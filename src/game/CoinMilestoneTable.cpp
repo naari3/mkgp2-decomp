@@ -42,7 +42,6 @@ typedef struct CoinRodata {
     CoinTimeTable timesRev;
 } CoinRodata;
 
-extern const CoinRodata CalcEarnedCoins_rodata_803C3F50;
 
 #include "game/types/RaceResult.h"
 
@@ -56,30 +55,8 @@ extern const int lbl_803C4440[13];
 extern const int lbl_803C4474[10];
 extern const int lbl_803C449C[10];
 
-extern PlayerData g_playerData;
-extern int g_extraCoinsToAdd;
-extern int g_coinMilageBeforeRace;
-extern int extraBattleBonus;
-extern int battleBonus;
-extern int positionBonus;
 extern int winBonus;
-extern int baseCoins;
-extern int g_earnedCoins;
-extern int g_ccClass;
-extern int g_gameMode;
-extern int g_cupId;
-extern int g_longRoundFlag;
-extern int g_reverseRoundFlag;
-extern unsigned char g_raceEnded;
-extern float g_totalRaceTime;
-extern int lbl_806D1ACC;
-extern const float lbl_806DAEB0;
-extern const float lbl_806DAEB4;
-extern const float lbl_806DAEB8;
 
-int GetCoinMilage(void *playerData);
-RaceResult *RoundResult_GetInstance(void);
-RankSlot *RankSlot_GetByIndex(int i);
 int isJapanese(void);
 
 int CoinTicket_GetAnimId(int i) {

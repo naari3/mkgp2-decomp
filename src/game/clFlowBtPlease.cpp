@@ -40,7 +40,6 @@ unsigned char IsSyncReached();
 void FlowCoinDisplay_Show(int);
 void SetTimerModeEnabled(int);
 void SyncSlot_ApplyCourseChoice();
-void LObjList_Destroy(void *, int);
 void CObj_LoadIntoGX(void *, const float *);
 void CObj_ApplyViewport(void *, const float *);
 void SetupBgSprites(unsigned char);

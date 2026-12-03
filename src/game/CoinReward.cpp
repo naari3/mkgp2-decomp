@@ -200,7 +200,6 @@ extern "C" {
 extern const int lbl_803C4440[13];
 extern const int lbl_803C4474[10];
 extern const int lbl_803C449C[10];
-extern const char *lbl_804EDB40[10][2];
 
 extern PlayerData g_playerData;
 extern int g_extraCoinsToAdd;
