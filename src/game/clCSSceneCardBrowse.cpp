@@ -21,15 +21,7 @@ extern unsigned char lbl_806D84D8[4];
  * Deferred generation emits these definitions in reverse source order.
  */
 
-#include "game/types/ListNode.h"
-
-#include "game/types/ListIter.h"
-
-#include "game/types/List.h"
-
 #include "game/types/DataBuf.h"
-
-#include "game/types/DrawObj.h"
 
 #include "game/types/InputState.h"
 
@@ -45,20 +37,6 @@ struct MenuTarget {
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 
-struct WidgetBase {
-    char pad0[0x14];
-};
-
-class Widget : public WidgetBase {
-public:
-    virtual void v8();
-    virtual void vC();
-    virtual void v10();
-    virtual void Update();
-    virtual void Draw();
-};
-
-#include "game/types/OptionMenu.h"
 #include "game/types/clCSSceneCardBrowse.h"
 
 /* TOP-END */
@@ -75,7 +53,7 @@ void SetRumbleMode(int a, int b, int c);
 void SetSyncTarget(int id);
 int WeatherSystem_PickVariant(int sel);
 void clStream_setVolume(int ch, int vol);
-void CardBrowse_DrawBasicData(OptionMenu *self, int layer, float x, float y, float alpha);
+void CardBrowse_DrawBasicData(clCSSceneCardBrowse *self, int layer, float x, float y, float alpha);
 void DrawScreenFill(int layer, float r, float g, float b, float a);
 void Draw2D_Sprite(int layer, float x, float y, int id, int flag);
 unsigned char clStream_IsPlaying(int ch);
@@ -83,7 +61,7 @@ int ClSound_GetBgmVolume(void);
 void UiSE_CountdownTick(int t);
 void UiSE_Decide2(void);
 void UiSE_SelectChange(void);
-void clMnTimeSprTask_SetTimer(void *obj, int t);
+void clMnTimeSprTask_SetTimer(clMnTimeSprTask *obj, int t);
 extern const float lbl_806D8390;
 extern const float lbl_806D8394;
 extern const float lbl_806D8398;
@@ -136,21 +114,15 @@ void Draw2D_TextF0RGBA(int layer, const void *s, float x, float y, float r, floa
 void Draw2D_SpriteScaledRGBA(int layer, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int f);
 extern const char *Item_GetLocalizedVariantText(int, int);
 extern const char *Item_GetLocalizedName(int);
-void CardBrowseList_Init(List *l);
+void CardBrowseList_Init(DoublyLinkedList *l);
 DataBuf *dtor_80157EC0(DataBuf *self, short flag);
-void CardBrowse_UpdatePage(OptionMenu *self, int mode);
-void CardBrowse_DrawTimeAttackData(OptionMenu *self, int layer, float x, float y, float alpha);
-void CardBrowse_DrawVersusData(OptionMenu *self, int layer, float x, float y, float alpha);
-void CardBrowse_DrawGrandPrixData(OptionMenu *self, int layer, float x, float y, float alpha);
-void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, float y, float alpha);
+void CardBrowse_UpdatePage(clCSSceneCardBrowse *self, int mode);
+void CardBrowse_DrawTimeAttackData(clCSSceneCardBrowse *self, int layer, float x, float y, float alpha);
+void CardBrowse_DrawVersusData(clCSSceneCardBrowse *self, int layer, float x, float y, float alpha);
+void CardBrowse_DrawGrandPrixData(clCSSceneCardBrowse *self, int layer, float x, float y, float alpha);
+void CardBrowse_DrawItemData(clCSSceneCardBrowse *self, int layer, float x, float y, float alpha);
 
 const char *Chara_GetName(int,int);
-void clCSKartModel_SetAlpha(void *,float);
-void clCSKartModel_SetRotationY(void *,float);
-void clCSKartModel_SetRotationX(void *,float);
-void clCSKartModel_SetScale(void *,float,float,float);
-void clCSKartModel_SetViewOffset(void *,float,float);
-void clCSKartModel_Animate(void *);
 void PreviewModel_Queue(void *,int);
 void Draw2D_WTextF1Alpha(int,const void *,float,float,float,...);
 struct RankLog;
@@ -245,7 +217,7 @@ static inline InputPlayer *player0(void)
     return InputMgr_GetPlayer(GetInputManager(), 0);
 }
 
-static inline void DrawPage(OptionMenu *self, int page, int layer, float x, float y, float alpha)
+static inline void DrawPage(clCSSceneCardBrowse *self, int page, int layer, float x, float y, float alpha)
 {
     switch (page) {
     case 0:
@@ -286,32 +258,6 @@ struct ItemColor {
     float a;
 };
 
-struct WidgetView {
-    int layer;
-    char pad4[4];
-    float x;
-    float y;
-    float alpha;
-};
-
-static inline void Widget_SetLayer(Widget *w, int layer)
-{
-    if (layer >= 0 && layer < 8) {
-        ((WidgetView *)w)->layer = layer;
-    }
-}
-
-static inline void Widget_SetPos(Widget *w, float x, float y)
-{
-    ((WidgetView *)w)->x = x;
-    ((WidgetView *)w)->y = y;
-}
-
-static inline void Widget_SetAlpha(Widget *w, float a)
-{
-    ((WidgetView *)w)->alpha = a;
-}
-
 static inline int Item_IsSpecial(int id)
 {
     return id >= 0x9f;
@@ -329,10 +275,6 @@ static inline unsigned int Item_NameSprite(int n)
 }
 
 /* ---- formerly OptionMenuDraw.cpp ---- */
-#include "game/types/OptionDrawPrefix.h"
-#include "game/types/OptionDrawPanel.h"
-#include "game/types/OptionDrawTarget.h"
-#include "game/types/OptionDrawScene.h"
 struct OptionDrawPoint { float x, y; };
 static inline RankLog *GetRankLog() { RankLog **pp = (RankLog **)&g_rankLog; return (*pp == 0 ? 0 : *pp); }
 
@@ -342,16 +284,6 @@ static inline RankLog *GetRankLog() { RankLog **pp = (RankLog **)&g_rankLog; ret
  * clCSSceneCardBrowse_ctor (__vt__9clCGameKP __vt__19clCSSceneCardBrowse, base __vt__9clCGameKP __vt__16clSceneInterface).
  */
 
-struct VObj {
-    virtual ~VObj();
-    virtual void Update();
-};
-
-#include "game/types/VObjPad.h"
-
-struct VObj14 : VObjPad {
-    virtual ~VObj14();
-};
 
 extern "C" {
 extern void MemoryManager_TimedFree(void *);
@@ -374,8 +306,8 @@ extern PlayerData g_playerData;
 extern const float lbl_806D8394,lbl_806D8398,lbl_806D839C;
 extern const float lbl_806D85D0,lbl_806D85D4,lbl_806D85D8,lbl_806D85DC,lbl_806D85E0;
 void SpriteHandle_ResetAll(); void PreviewModel_InitLists();
-void *clMnTimeSprTask_Create(int,int); void clMnTimeSprTask_SetPos(void *,float,float);
-SelectPanel *clMnPedalSprTask_Create(int,int,int);
+clMnTimeSprTask *clMnTimeSprTask_Create(int,int); void clMnTimeSprTask_SetPos(clMnTimeSprTask *,float,float);
+clMnPedalSprTask *clMnPedalSprTask_Create(int,int,int);
 void InitRumbleController(int); void SetRumbleOutput(int,int); void SetRumbleMode(int,int,int);
 void PreloadResource(int); int Item_GetDescriptorField0(int,int); int Item_GetDescriptorFieldC(int);
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
@@ -389,12 +321,12 @@ void clCSSceneCardBrowse::Destroy() { delete this; }
 clCSSceneCardBrowse::clCSSceneCardBrowse() {
     int i; int itemId; int extra;
     SpriteHandle_ResetAll(); PreviewModel_InitLists();
-    active = 0; state = 0; timer = lbl_806D8394; mode = 0;
-    driver = 0; player = &g_playerData; flag1c = 0; flag1d = 0; resource = 0x708;
-    panel = clMnTimeSprTask_Create(0,0);
-    clMnTimeSprTask_SetPos(panel,lbl_806D85D0,lbl_806D85D4);
-    panel2 = clMnPedalSprTask_Create(2,0,0);
-    panel2->SetPos(lbl_806D85D8,lbl_806D85DC);
+    active = 0; state = 0; timer = lbl_806D8394; page = 0;
+    driver = 0; player = &g_playerData; stickHeld = 0; toggleEnabled = 0; timeout = 0x708;
+    timeSpr = clMnTimeSprTask_Create(0,0);
+    clMnTimeSprTask_SetPos(timeSpr,lbl_806D85D0,lbl_806D85D4);
+    pedalSpr = clMnPedalSprTask_Create(2,0,0);
+    pedalSpr->SetPos(lbl_806D85D8,lbl_806D85DC);
     badge = new clCSPartsPageChange;
     badge->obj = 0; badge->SetPos(lbl_806D85E0,lbl_806D85DC);
     prompt = new clCSPartsPedal;
@@ -406,18 +338,18 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     if (character < 0) character = 0;
     driver = new clCSKartModel(character,1);
     extraItem = new clCSPartsHandle(1);
-    kind = player->lastGetItem;
-    valueA = player->wins;
-    valueB = player->losses;
-    hundredsA = (int)valueA / 100;
-    tensA = ((int)valueA - hundredsA*100)/10;
-    onesA = (int)valueA - (unsigned char)hundredsA*100 - (unsigned char)tensA*10;
-    hundredsB = (int)valueB / 100;
-    tensB = ((int)valueB - hundredsB*100)/10;
-    onesB = (int)valueB - (unsigned char)hundredsB*100 - (unsigned char)tensB*10;
+    lastItem = player->lastGetItem;
+    wins = player->wins;
+    losses = player->losses;
+    digitsA[0] = (int)wins / 100;
+    digitsA[1] = ((int)wins - digitsA[0]*100)/10;
+    digitsA[2] = (int)wins - (unsigned char)digitsA[0]*100 - (unsigned char)digitsA[1]*10;
+    digitsB[0] = (int)losses / 100;
+    digitsB[1] = ((int)losses - digitsB[0]*100)/10;
+    digitsB[2] = (int)losses - (unsigned char)digitsB[0]*100 - (unsigned char)digitsB[1]*10;
     for (int i=0;i<4;++i) {
-        values[i] = lbl_806D8394;
-        arrayA[i] = 0; arrayB[i] = 0; arrayC[i] = 0; arrayD[i] = 0;
+        time[i] = lbl_806D8394;
+        course[i] = 0; mode[i] = 0; isNew[i] = 0; kind[i] = 0;
     }
     InitRumbleController(1);
     SetRumbleOutput(0,1); SetRumbleOutput(1,1); SetRumbleMode(1,2,-1);
@@ -443,19 +375,19 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     for(i=0;i<6;++i) PreloadResource(i+0x7dd);
     for(i=0;i<6;++i) PreloadResource(i+0x76c);
     for(i=0;i<12;++i) PreloadResource(i+0x7e4);
-    switch(mode) {
+    switch(page) {
     case 0:
-        f44 = lbl_806D8394; f50 = lbl_806D8398; f54 = lbl_806D839C;
+        blink = lbl_806D8394; fade50 = lbl_806D8398; fade54 = lbl_806D839C;
         { i = volume; if(clStream_IsPlaying(1)) clStream_setVolume(1,WeatherSystem_PickVariant(i)); }
         break;
     case 1:
-        i=0; f5c=lbl_806D8394; first=i; count=i;
+        i=0; blink2=lbl_806D8394; selItem=i; count=i;
         for(;i<60;++i) {
-            if(player->unlockFlags[i]) { ++count; if(first<0) first=i; }
+            if(player->unlockFlags[i]) { ++count; if(selItem<0) selItem=i; }
         }
         if(clStream_IsPlaying(1)) clStream_setVolume(1,ClSound_GetBgmVolume());
         break;
-    case 3: index=-1; other=0; break;
+    case 3: scroll=-1; scrollTimer=0; break;
     case 2: case 4: break;
     }
 }
@@ -466,11 +398,11 @@ clCSSceneCardBrowse::~clCSSceneCardBrowse() {
     if (clStream_IsPlaying(1)) {
         clStream_setVolume(1, ClSound_GetBgmVolume());
     }
-    if (panel) {
-        ((VObj *)panel)->Update();
+    if (timeSpr) {
+        timeSpr->Finish();
     }
-    if (panel2) {
-        ((VObj *)panel2)->Update();
+    if (pedalSpr) {
+        pedalSpr->Finish();
     }
     if (badge) {
         delete badge;
@@ -485,14 +417,13 @@ clCSSceneCardBrowse::~clCSSceneCardBrowse() {
         delete extraItem;
     }
     if (driver) {
-        delete (VObj *)driver;
+        delete driver;
     }
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
 }
 
-extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, float y, float alpha) {
-    OptionDrawScene *self = (OptionDrawScene *)self_;
+extern "C" void CardBrowse_DrawBasicData(clCSSceneCardBrowse *self, int layer, float x, float y, float alpha) {
     OptionDrawPoint rowOrigin;
     float nameX, rowY, imageX, nameY, titleY; OptionDrawPoint tp;
     float pulseScale, pulseAlpha;
@@ -509,20 +440,20 @@ extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, 
     }
     const char *texture = GetTextureByIdAndLang(0x46,-1);
     Draw2D_TextF0Alpha(layer, texture, 30.0f+x, tp.y=156.0f+y, alpha);
-    texture = Chara_GetName(self->texture,-1);
+    texture = Chara_GetName(self->character,-1);
     Draw2D_TextF1Alpha(layer, texture, 34.0f+x, nameY=184.0f+y, alpha);
-    clCSKartModel_SetViewOffset(self->preview,140.0f+x,370.0f+y);
-    clCSKartModel_SetRotationY(self->preview,-0.13962634f);
-    clCSKartModel_SetRotationX(self->preview,0.17453292f);
-    clCSKartModel_SetScale(self->preview,0.018f,0.018f,0.018f);
-    clCSKartModel_SetAlpha(self->preview,alpha);
-    clCSKartModel_Animate(self->preview);
-    PreviewModel_Queue(self->preview,layer);
+    clCSKartModel_SetViewOffset(self->driver,140.0f+x,370.0f+y);
+    clCSKartModel_SetRotationY(self->driver,-0.13962634f);
+    clCSKartModel_SetRotationX(self->driver,0.17453292f);
+    clCSKartModel_SetScale(self->driver,0.018f,0.018f,0.018f);
+    clCSKartModel_SetAlpha(self->driver,alpha);
+    clCSKartModel_Animate(self->driver);
+    PreviewModel_Queue(self->driver,layer);
     texture=GetTextureByIdAndLang(0x44,-1);
     imageX=268.0f+x;
     Draw2D_TextF0Alpha(layer,texture,imageX,tp.y,alpha);
     nameX=388.0f+x;
-    Draw2D_WTextF1Alpha(layer,self->target,nameX,152.0f+y,alpha);
+    Draw2D_WTextF1Alpha(layer,self->player->name,nameX,152.0f+y,alpha);
     Draw2D_TextF0Alpha(layer,GetTextureByIdAndLang(0x45,-1),imageX,188.0f+y,alpha);
     RankLog *global=GetRankLog();
     title=(const char *)lbl_806D859C;
@@ -532,29 +463,28 @@ extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, 
     else
         Draw2D_TextF1ScaledAlpha(layer,title,nameX,nameY,0.9f,1.0f,alpha);
     Draw2D_TextF0Alpha(layer,GetTextureByIdAndLang(0x48,-1),imageX,220.0f+y,alpha);
-    count=self->target->count-1;
+    count=self->player->playsLeft-1;
     count=count & (((unsigned int)count >> 31)-1);
     Draw2D_TextF1Alpha(layer,GetTextureByIdAndLang(0x49,-1),nameX,216.0f+y,alpha,count);
     rowOrigin.x=435.0f+x;
     Draw2D_SpriteAlpha(layer, rowOrigin.x, 256.0f+y, alpha, 0x643, 0);
-    if (self->toggle) {
+    if (self->camera) {
         Draw2D_SpriteAlpha(layer, 301.0f+x, rowY=308.0f+y, alpha, 0x67D, 0);
         Draw2D_SpriteAlpha(layer, 444.0f+x, rowY, alpha, 0x67C, 0);
     } else {
         Draw2D_SpriteAlpha(layer, 301.0f+x, rowY=308.0f+y, alpha, 0x67B, 0);
         Draw2D_SpriteAlpha(layer, 444.0f+x, rowY, alpha, 0x67E, 0);
     }
-    OptionDrawPanel *panel=self->panel38;
-    if(layer>=0 && layer<8)panel->layer=layer;
-    panel=self->panel38; panel->x=591.0f+x;panel->y=305.0f+y;
-    self->panel38->alpha=alpha;
-    self->panel38->Draw();
+    self->prompt->SetLayer(layer);
+    self->prompt->SetPos(591.0f+x, 305.0f+y);
+    self->prompt->alpha=alpha;
+    self->prompt->Draw();
     rowY=356.0f+y;
     Draw2D_SpriteAlpha(layer, rowOrigin.x, rowY, alpha, 0x642, 0);
     rowOrigin.y=33.0f+rowY;
     positions=optionPositions;
     for(i=0;i<5;i++,positions++) {
-        if(self->selection==i)
+        if(self->volume==i)
             Draw2D_SpriteAlpha(layer, rowOrigin.x+*positions, rowOrigin.y, alpha, 0x676+i, 0);
         else
             Draw2D_SpriteAlpha(layer, rowOrigin.x+*positions, rowOrigin.y, alpha, 0x671+i, 0);
@@ -564,11 +494,10 @@ extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, 
         Draw2D_TextF0RGBA(layer,texture,428.0f+x,rowY,1.0f,0.0f,0.0f,alpha);
     } else if(isJapanese()==0)
         Draw2D_TextF0Alpha(layer,"音量を変更できます。",428.0f+x,rowY,alpha);
-    panel=self->panel3C;
-    if(layer>=0 && layer<8)panel->layer=layer;
-    panel=self->panel3C;panel->x=526.0f+x;panel->y=388.0f+y;
-    self->panel3C->alpha=alpha;
-    self->panel3C->Draw();
+    self->item->SetLayer(layer);
+    self->item->SetPos(526.0f+x, 388.0f+y);
+    self->item->alpha=alpha;
+    self->item->Draw();
     if(self->fade54<25.0f) {
         float t=self->fade54;
         if(t<10.0f) {
@@ -578,7 +507,7 @@ extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, 
             pulseScale=1.0f+(t-10.0f)/10.0f;
             pulseAlpha=1.0f-(t-10.0f)/10.0f;
         }
-        Draw2D_SpriteScaledAlpha(layer, rowOrigin.x+optionPositions[self->selection], rowOrigin.y, pulseScale, pulseScale, pulseAlpha*alpha, 0x67F, 0);
+        Draw2D_SpriteScaledAlpha(layer, rowOrigin.x+optionPositions[self->volume], rowOrigin.y, pulseScale, pulseScale, pulseAlpha*alpha, 0x67F, 0);
         t=self->fade54;
         if(t>5.0f) {
             if(t<15.0f) {
@@ -589,12 +518,12 @@ extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, 
                 pulseScale=1.0f+(t-15.0f)/10.0f;
                 pulseAlpha=1.0f-(t-15.0f)/10.0f;
             }
-            Draw2D_SpriteScaledAlpha(layer, rowOrigin.x+optionPositions[self->selection], rowOrigin.y, pulseScale, pulseScale, pulseAlpha*alpha, 0x67F, 0);
+            Draw2D_SpriteScaledAlpha(layer, rowOrigin.x+optionPositions[self->volume], rowOrigin.y, pulseScale, pulseScale, pulseAlpha*alpha, 0x67F, 0);
         }
     }
 }
 
-extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, float y, float alpha)
+extern "C" void CardBrowse_DrawItemData(clCSSceneCardBrowse *self, int layer, float x, float y, float alpha)
 {
     float rowY;
     float rowY2;
@@ -612,7 +541,7 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
     int idx;
     int j;
     int i;
-    int page = self->value / 12;
+    int page = self->selItem / 12;
     unsigned char special;
     for (i = 0; i < 5; i++) {
         float cy = y + (34.0f * i + 155.0f);
@@ -623,8 +552,8 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
             int id = PlayerData_GetUnlockedItemIdByIndex_U8(idx);
             special = Item_IsSpecial(id);
             if (i == page) {
-                if (self->value != idx) {
-                    if (self->target->unlocked[idx]) {
+                if (self->selItem != idx) {
+                    if (self->player->unlockFlags[idx]) {
                         Draw2D_SpriteScaledAlpha(layer, cx, cy, 0.75f, 0.75f, alpha, Item_GetDescriptorField0(id, 0), 0);
                         if (special) {
                             Draw2D_SpriteScaledAlpha(layer, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, alpha, 0x7c5, 0);
@@ -634,7 +563,7 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
                     }
                 }
             } else {
-                if (self->target->unlocked[idx]) {
+                if (self->player->unlockFlags[idx]) {
                     Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha, Item_GetDescriptorField0(id, 0), 0);
                     if (special) {
                         Draw2D_SpriteScaledRGBA(layer, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha, 0x7c5, 0);
@@ -648,8 +577,8 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
     for (i = 0; i < 5; i++) {
         for (j = 0; j < 12; j++) {
             idx = i * 12 + j;
-            if (self->value != idx && self->target->unlocked[idx]) {
-                if (self->equipped == PlayerData_GetUnlockedItemIdByIndex_U8(idx)) {
+            if (self->selItem != idx && self->player->unlockFlags[idx]) {
+                if (self->lastItem == PlayerData_GetUnlockedItemIdByIndex_U8(idx)) {
                     float rx = 46.0f * j + 65.0f;
                     float ry = 34.0f * i + 155.0f;
                     if (i == page) {
@@ -665,7 +594,7 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
     float px = 317.0f + x;
     py = 368.0f + y;
     Draw2D_SpriteAlpha(layer, px, py, alpha, 0x641, 0);
-    if (self->value >= 0) {
+    if (self->selItem >= 0) {
         float selX;
         float selY;
         float sx;
@@ -673,18 +602,18 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
         float cx2;
         float tx;
         float sy;
-        int id = PlayerData_GetUnlockedItemIdByIndex_U8(self->value);
+        int id = PlayerData_GetUnlockedItemIdByIndex_U8(self->selItem);
         special = Item_IsSpecial(id);
-        selX = 46.0f * (self->value % 12) + 65.0f;
-        selY = 34.0f * (self->value / 12) + 155.0f;
+        selX = 46.0f * (self->selItem % 12) + 65.0f;
+        selY = 34.0f * (self->selItem / 12) + 155.0f;
         int nameId = Item_GetDescriptorFieldC(id);
         int kind = Item_GetDescriptorField8(id);
         int spr = Item_NameSprite(nameId);
         ItemColor *col = ItemClass_GetColor(kind);
-        Widget_SetLayer(self->w40, layer);
-        Widget_SetPos(self->w40, 599.0f + x, 356.0f + y);
-        Widget_SetAlpha(self->w40, alpha);
-        self->w40->Draw();
+        self->extraItem->SetLayer(layer);
+        self->extraItem->SetPos(599.0f + x, 356.0f + y);
+        self->extraItem->alpha = alpha;
+        self->extraItem->Draw();
         float t = self->blink2;
         if (t < 10.0f) {
             sx = 0.75f + 0.28f * t / 10.0f;
@@ -717,12 +646,12 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
         cx2 = x + selX;
         cy2 = y + selY;
         Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, 0x7cf, 0);
-        if (self->target->unlocked[self->value]) {
+        if (self->player->unlockFlags[self->selItem]) {
             Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, Item_GetDescriptorField0(id, 0), 0);
             if (special) {
                 Draw2D_SpriteScaledAlpha(layer, 20.0f * sx + cx2, cy2 - 14.0f * sy, sx, sy, alpha, 0x7c5, 0);
             }
-            if (self->equipped == id) {
+            if (self->lastItem == id) {
                 Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, 0x7d3, 0);
             }
             Draw2D_SpriteAlpha(layer, px - 104.0f, 1.0f + py, alpha, spr, 0);
@@ -744,7 +673,7 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
     }
 }
 
-extern "C" void CardBrowse_DrawGrandPrixData(OptionMenu *self, int layer, float x, float y, float alpha)
+extern "C" void CardBrowse_DrawGrandPrixData(clCSSceneCardBrowse *self, int layer, float x, float y, float alpha)
 {
     float rowY;
 
@@ -811,7 +740,7 @@ extern "C" void CardBrowse_DrawGrandPrixData(OptionMenu *self, int layer, float 
     }
 }
 
-extern "C" void CardBrowse_DrawVersusData(OptionMenu *self, int layer, float x, float y, float alpha)
+extern "C" void CardBrowse_DrawVersusData(clCSSceneCardBrowse *self, int layer, float x, float y, float alpha)
 {
     float colX;
     float gridY;
@@ -892,7 +821,7 @@ extern "C" void CardBrowse_DrawVersusData(OptionMenu *self, int layer, float x, 
 
 #pragma push
 #pragma opt_loop_invariants off
-extern "C" void CardBrowse_DrawTimeAttackData(OptionMenu *self, int layer, float x, float y, float alpha)
+extern "C" void CardBrowse_DrawTimeAttackData(clCSSceneCardBrowse *self, int layer, float x, float y, float alpha)
 {
     float bx;
     float by;
@@ -947,37 +876,38 @@ extern "C" void CardBrowse_DrawTimeAttackData(OptionMenu *self, int layer, float
 }
 #pragma pop
 
-extern "C" void CardBrowse_UpdatePage(OptionMenu *self, int mode) {
+extern "C" void CardBrowse_UpdatePage(clCSSceneCardBrowse *self, int mode) {
     switch (mode) {
     case 0:
         if (input_state()) {
             int dir = input_state()->dir;
             if (dir == 1) {
-                if (self->sel < 4) {
+                if (self->volume < 4) {
                     UiSE_CursorMove();
-                    self->sel++;
-                    self->target->sel = self->sel;
+                    self->volume++;
+                    self->player->volume = self->volume;
                     self->fade50 = lbl_806D8394;
                     self->fade54 = lbl_806D8394;
-                    unsigned char v = self->sel;
+                    unsigned char v = self->volume;
                     if (clStream_IsPlaying(1)) clStream_setVolume(1, WeatherSystem_PickVariant(v));
                 }
             } else if (dir == -1) {
-                if (self->sel != 0) {
+                if (self->volume != 0) {
                     UiSE_CursorMove();
-                    self->sel--;
-                    self->target->sel = self->sel;
+                    self->volume--;
+                    self->player->volume = self->volume;
                     self->fade50 = lbl_806D8394;
                     self->fade54 = lbl_806D8394;
-                    unsigned char v = self->sel;
+                    unsigned char v = self->volume;
                     if (clStream_IsPlaying(1)) clStream_setVolume(1, WeatherSystem_PickVariant(v));
                 }
             }
         }
         if (self->toggleEnabled) {
             UiSE_CursorMove();
-            self->toggle = !self->toggle;
-            self->target->flag = self->toggle;
+            /* stored as a bool (the code tests the bool result, not the byte) */
+            *(bool *)&self->camera = !self->camera;
+            self->player->camera = self->camera;
         }
         if (self->fade50 < lbl_806D8398) self->fade50 += lbl_806D83B0;
         if (self->fade54 < lbl_806D839C) self->fade54 += lbl_806D83B0;
@@ -988,13 +918,13 @@ extern "C" void CardBrowse_UpdatePage(OptionMenu *self, int mode) {
             int dir = input_state()->dir;
             if (dir == 1) {
                 UiSE_CursorMove();
-                self->value++;
-                if (self->value >= 60) self->value = 0;
+                self->selItem++;
+                if (self->selItem >= 60) self->selItem = 0;
                 self->blink2 = lbl_806D8394;
             } else if (dir == -1) {
                 UiSE_CursorMove();
-                self->value--;
-                if (self->value < 0) self->value = 59;
+                self->selItem--;
+                if (self->selItem < 0) self->selItem = 59;
                 self->blink2 = lbl_806D8394;
             }
         }
@@ -1023,31 +953,31 @@ void clCSSceneCardBrowse::Update()
     if (done != 0) {
         return;
     }
-    UiSE_CountdownTick(resource);
-    clMnTimeSprTask_SetTimer(panel, resource);
-    if (resource != 0) {
-        resource--;
+    UiSE_CountdownTick(timeout);
+    clMnTimeSprTask_SetTimer(timeSpr, timeout);
+    if (timeout != 0) {
+        timeout--;
     }
     if (player0()->GetBrake() > lbl_806D8390) {
-        if (flag1c == 0) {
-            flag1c = 1;
-            flag1d = 1;
+        if (stickHeld == 0) {
+            stickHeld = 1;
+            toggleEnabled = 1;
         } else {
-            flag1d = 0;
+            toggleEnabled = 0;
         }
     } else {
-        flag1c = 0;
-        flag1d = 0;
+        stickHeld = 0;
+        toggleEnabled = 0;
     }
     if (state == 1) {
-        if (resource == 0 || player0()->IsPressed(0x100) || player0()->IsPressed(0x2000)) {
+        if (timeout == 0 || player0()->IsPressed(0x100) || player0()->IsPressed(0x2000)) {
             SetRumbleMode(0, 4, 10);
             UiSE_Decide2();
             SetSyncTarget(14);
             state = 8;
         } else if (player0()->IsPressed(0x400)) {
             UiSE_SelectChange();
-            nextPage = mode + 1;
+            nextPage = page + 1;
             if (nextPage >= 5) {
                 nextPage = 0;
             }
@@ -1055,9 +985,9 @@ void clCSSceneCardBrowse::Update()
             timer = lbl_806D8394;
             switch (nextPage) {
             case 0: {
-                f44 = lbl_806D8394;
-                f50 = lbl_806D8398;
-                f54 = lbl_806D839C;
+                blink = lbl_806D8394;
+                fade50 = lbl_806D8398;
+                fade54 = lbl_806D839C;
                 unsigned char v = volume;
                 if (clStream_IsPlaying(1)) {
                     clStream_setVolume(1, WeatherSystem_PickVariant(v));
@@ -1065,14 +995,14 @@ void clCSSceneCardBrowse::Update()
                 break;
             }
             case 1:
-                f5c = lbl_806D8394;
+                blink2 = lbl_806D8394;
                 int k;
-                count = first = k = 0;
+                count = selItem = k = 0;
                 for (; k < 60; k++) {
                     if (player->unlockFlags[k]) {
                         count++;
-                        if (first < 0) {
-                            first = k;
+                        if (selItem < 0) {
+                            selItem = k;
                         }
                     }
                 }
@@ -1083,8 +1013,8 @@ void clCSSceneCardBrowse::Update()
             case 2:
                 break;
             case 3:
-                index = -1;
-                other = 0;
+                scroll = -1;
+                scrollTimer = 0;
                 break;
             case 4:
                 break;
@@ -1093,8 +1023,8 @@ void clCSSceneCardBrowse::Update()
     }
     Draw2D_Sprite(0, lbl_806D83A0, lbl_806D83A4, 0x640, 0);
     Draw2D_Sprite(0, lbl_806D83A8, lbl_806D83AC, 0x63f, 0);
-    ((DrawObj *)panel)->v10();
-    ((DrawObj *)panel2)->v10();
+    timeSpr->Update();
+    pedalSpr->Update();
     badge->Update();
     badge->Draw();
     prompt->Update();
@@ -1104,7 +1034,7 @@ void clCSSceneCardBrowse::Update()
     case 0:
         timer += lbl_806D83B0;
         t = timer / lbl_806D83B4;
-        DrawPage((OptionMenu *)this, mode, 1, lbl_806D8394, lbl_806D8394, lbl_806D83B0);
+        DrawPage(this, page, 1, lbl_806D8394, lbl_806D8394, lbl_806D83B0);
         DrawScreenFill(2, lbl_806D8394, lbl_806D8394, lbl_806D8394, lbl_806D83B0 - t);
         if (timer >= lbl_806D83B4) {
             state = 1;
@@ -1112,30 +1042,30 @@ void clCSSceneCardBrowse::Update()
         }
         break;
     case 1:
-        CardBrowse_UpdatePage((OptionMenu *)this, mode);
-        DrawPage((OptionMenu *)this, mode, 1, lbl_806D8394, lbl_806D8394, lbl_806D83B0);
+        CardBrowse_UpdatePage(this, page);
+        DrawPage(this, page, 1, lbl_806D8394, lbl_806D8394, lbl_806D83B0);
         break;
     case 2:
         timer += lbl_806D83B0;
         t = timer / lbl_806D83B8;
-        DrawPage((OptionMenu *)this, nextPage, 1, lbl_806D8394, lbl_806D8394, t);
+        DrawPage(this, nextPage, 1, lbl_806D8394, lbl_806D8394, t);
         Draw2D_Sprite(1, lbl_806D83A8 - lbl_806D83BC * t, lbl_806D83AC, 0x63f, 0);
-        DrawPage((OptionMenu *)this, mode, 2, lbl_806D83C0 * t, lbl_806D8394, lbl_806D83B0);
+        DrawPage(this, page, 2, lbl_806D83C0 * t, lbl_806D8394, lbl_806D83B0);
         if (timer >= lbl_806D83B8) {
-            mode = nextPage;
+            page = nextPage;
             state = 1;
             timer = lbl_806D8394;
         }
         break;
     case 8:
-        DrawPage((OptionMenu *)this, mode, 1, lbl_806D8394, lbl_806D8394, lbl_806D83B0);
+        DrawPage(this, page, 1, lbl_806D8394, lbl_806D8394, lbl_806D83B0);
         state = 9;
         timer = lbl_806D8394;
         break;
     case 9:
         timer += lbl_806D83B0;
         t = timer / lbl_806D83B4;
-        DrawPage((OptionMenu *)this, mode, 1, lbl_806D8394, lbl_806D8394, lbl_806D83B0);
+        DrawPage(this, page, 1, lbl_806D8394, lbl_806D8394, lbl_806D83B0);
         DrawScreenFill(2, lbl_806D8394, lbl_806D8394, lbl_806D8394, t);
         if (timer >= lbl_806D83B4) {
             done = 1;
@@ -1151,8 +1081,8 @@ void clCSSceneCardBrowse::Update()
 void clCSSceneCardBrowse::Draw()
 {
     if (done == 0 && active == 1) {
-        ((DrawObj *)panel)->Draw();
-        ((DrawObj *)panel2)->Draw();
+        timeSpr->Draw();
+        pedalSpr->Draw();
         HSD_StateInvalidate(-1);
         for (int i = 0; i < 8; i++) {
             PreviewModel_RenderLayer(i);
@@ -1175,10 +1105,10 @@ extern "C" DataBuf *dtor_80157EC0(DataBuf *self, short flag)
     return self;
 }
 
-extern "C" void CardBrowseList_Init(List *l)
+extern "C" void CardBrowseList_Init(DoublyLinkedList *l)
 {
-    ListNode *h = &l->head;
-    l->size = 0;
+    ListNode *h = l->End();
+    l->count = 0;
     h->next = h;
     h->prev = h;
 }

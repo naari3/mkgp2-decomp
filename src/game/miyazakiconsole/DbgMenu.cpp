@@ -1,0 +1,396 @@
+#define MENU_DTOR_OUTLINE
+#include "game/miyazakiconsole/miyazakiconsole.h"
+#include "game/miyazakiconsole/console_draw_private.h"
+
+/* Debug menu stack (Miyazaki's console): a chain of menus from the root to
+ * the top one, plus one optional popup.
+ * Built with deferred inlining, which emits the functions in reverse source
+ * order: the file reads from DbgMenu_Push down to DbgMenu_DeleteChildren. */
+
+struct ConsoleInput {
+    virtual void slot08();
+    virtual void slot0c();
+    virtual void slot10();
+    virtual void slot14();
+    virtual void slot18();
+    virtual void slot1c();
+    virtual bool IsTriggered(int mask);
+    virtual bool IsHeld(int mask);
+};
+
+extern "C" {
+extern Menu *g_dbgMenuRoot;
+extern Menu *g_dbgMenuTop;
+extern Menu *g_dbgMenuPopup;
+extern unsigned char lbl_806CFBA0;
+extern unsigned char lbl_806CFBA1;
+extern int lbl_806D1664;
+extern unsigned int lbl_806D1668;
+extern int lbl_806D166C;
+extern int lbl_806D1670;
+extern const TextBuffer lbl_80376E38;
+extern const char lbl_806D9248[4], lbl_806D924C[4], lbl_806D9250[4], lbl_806D9254[4], lbl_806D9258[4];
+char *strncat(char *, const char *, unsigned long);
+void DbgConsole_Printf(int, int, const char *, ...);
+void *GetInputManager();
+ConsoleInput *InputMgr_GetPlayer(void *, int);
+
+void DbgMenu_DeleteChildren(Menu *m);
+void DbgMenu_Draw(Menu *m, int x, int y, unsigned char dim);
+unsigned int DbgMenu_ReadInput(Menu *m);
+}
+
+extern "C" Menu *DbgMenu_Push(const char *name) {
+    Menu *m = new Menu(name);
+    if (g_dbgMenuRoot != 0) {
+        g_dbgMenuTop->child = m;
+        m->parent = g_dbgMenuTop;
+        g_dbgMenuTop = m;
+    } else {
+        g_dbgMenuRoot = m;
+        g_dbgMenuTop = m;
+    }
+    return m;
+}
+
+extern "C" void DbgMenu_Pop(void) {
+    if (g_dbgMenuPopup != 0) {
+        delete g_dbgMenuPopup;
+        g_dbgMenuPopup = 0;
+    }
+    if (g_dbgMenuTop != g_dbgMenuRoot) {
+        g_dbgMenuTop = g_dbgMenuTop->parent;
+        delete g_dbgMenuTop->child;
+        g_dbgMenuTop->child = 0;
+    } else {
+        DbgMenu_DeleteChildren(g_dbgMenuRoot);
+        delete g_dbgMenuRoot;
+        g_dbgMenuRoot = 0;
+        g_dbgMenuTop = 0;
+    }
+}
+
+extern "C" void DbgMenu_CloseAll(void) {
+    if (g_dbgMenuPopup != 0) {
+        delete g_dbgMenuPopup;
+        g_dbgMenuPopup = 0;
+    }
+    if (g_dbgMenuRoot != 0) {
+        DbgMenu_DeleteChildren(g_dbgMenuRoot);
+        delete g_dbgMenuRoot;
+        g_dbgMenuRoot = 0;
+        g_dbgMenuTop = 0;
+    }
+}
+
+extern "C" void DbgMenu_Update(void) {
+    if (g_dbgMenuRoot == 0) {
+        return;
+    }
+    if (++lbl_806D1664 > 30) {
+        lbl_806D1664 = 0;
+    }
+    if (lbl_806CFBA1 != 0) {
+        if (g_dbgMenuPopup != 0) {
+            switch (DbgMenu_ReadInput(g_dbgMenuPopup)) {
+            case 1: {
+                unsigned int sel = g_dbgMenuPopup->cursor;
+                delete g_dbgMenuPopup;
+                g_dbgMenuPopup = 0;
+                Menu *m = g_dbgMenuTop;
+                if (m->callback != 0) {
+                    m->callback(1, m->user, m->cursor, 1, sel);
+                }
+                break;
+            }
+            case 11:
+                delete g_dbgMenuPopup;
+                g_dbgMenuPopup = 0;
+                break;
+            }
+            return;
+        }
+        unsigned int key = DbgMenu_ReadInput(g_dbgMenuTop);
+        if (key != 0) {
+            Menu *m = g_dbgMenuTop;
+            if (m->callback != 0) {
+                m->callback(0, m->user, m->cursor, 1, key);
+            }
+        }
+    }
+    Menu *m = g_dbgMenuTop;
+    if (m->callback != 0) {
+        m->callback(3, m->user, m->cursor, 1, 0);
+    }
+}
+
+#define REPEAT() (++lbl_806D1668 > 15 && lbl_806D1668 % 5 == 0)
+
+extern "C" unsigned int DbgMenu_ReadInput(Menu *m) {
+    ConsoleInput *in = InputMgr_GetPlayer(GetInputManager(), 0);
+
+    if (in->IsTriggered(0x10)) {
+        lbl_806D1664 = 0;
+        lbl_806D1668 = 0;
+        return 5;
+    } else if (in->IsHeld(0x10)) {
+        if (REPEAT()) {
+            lbl_806D1664 = 0;
+            return 5;
+        }
+    } else if (in->IsTriggered(0x20)) {
+        lbl_806D1664 = 0;
+        lbl_806D1668 = 0;
+        return 6;
+    } else if (in->IsHeld(0x20)) {
+        if (REPEAT()) {
+            lbl_806D1664 = 0;
+            return 6;
+        }
+    } else if (in->IsTriggered(0x40)) {
+        if (m->count != 0) {
+            if (m->cursor != 0) {
+                m->cursor--;
+            } else {
+                m->cursor = m->count - 1;
+            }
+            lbl_806D1664 = 0;
+            lbl_806D1668 = 0;
+            return 7;
+        }
+    } else if (in->IsHeld(0x40)) {
+        if (m->count != 0 && REPEAT()) {
+            if (m->cursor != 0) {
+                m->cursor--;
+            } else {
+                m->cursor = m->count - 1;
+            }
+            lbl_806D1664 = 0;
+            return 7;
+        }
+    } else if (in->IsTriggered(0x80)) {
+        if (m->count != 0) {
+            if (m->cursor < m->count - 1) {
+                m->cursor++;
+            } else {
+                m->cursor = 0;
+            }
+            lbl_806D1664 = 0;
+            lbl_806D1668 = 0;
+            return 8;
+        }
+    } else if (in->IsHeld(0x80)) {
+        if (m->count != 0 && REPEAT()) {
+            if (m->cursor < m->count - 1) {
+                m->cursor++;
+            } else {
+                m->cursor = 0;
+            }
+            lbl_806D1664 = 0;
+            return 8;
+        }
+    } else if (in->IsTriggered(0x1)) {
+        lbl_806D1664 = 0;
+        lbl_806D1668 = 0;
+        return 1;
+    } else if (in->IsTriggered(0x2)) {
+        lbl_806D1664 = 0;
+        lbl_806D1668 = 0;
+        return 2;
+    } else if (in->IsTriggered(0x4)) {
+        lbl_806D1664 = 0;
+        lbl_806D1668 = 0;
+        return 3;
+    } else if (in->IsTriggered(0x8)) {
+        lbl_806D1664 = 0;
+        lbl_806D1668 = 0;
+        return 4;
+    } else if (in->IsTriggered(0x100)) {
+        lbl_806D1664 = 0;
+        lbl_806D1668 = 0;
+        return 9;
+    } else if (in->IsTriggered(0x200)) {
+        lbl_806D1664 = 0;
+        lbl_806D1668 = 0;
+        return 10;
+    } else if (in->IsTriggered(0x400)) {
+        lbl_806D1664 = 0;
+        lbl_806D1668 = 0;
+        return 11;
+    } else {
+        lbl_806D1668 = 0;
+    }
+    return 0;
+}
+
+extern "C" void DbgMenu_DrawAll(void) {
+    Menu *m;
+    if (g_dbgMenuRoot == 0) {
+        return;
+    }
+    if (lbl_806CFBA1 != 0) {
+        if (g_dbgMenuPopup != 0) {
+            DbgMenu_Draw(g_dbgMenuTop, lbl_806D166C, lbl_806D1670, 0);
+            if (lbl_806CFBA0 != 0) {
+                unsigned int n = g_dbgMenuTop->count;
+                int line;
+                if (n < 9) {
+                    line = g_dbgMenuTop->cursor;
+                } else if (g_dbgMenuTop->cursor < 4) {
+                    line = g_dbgMenuTop->cursor;
+                } else if (g_dbgMenuTop->cursor > n - 4) {
+                    line = 9 - (n - g_dbgMenuTop->cursor);
+                } else {
+                    line = 4;
+                }
+                DbgMenu_Draw(g_dbgMenuPopup, lbl_806D166C + 2, lbl_806D1670 + line + 3, 1);
+            } else {
+                DbgMenu_Draw(g_dbgMenuPopup, lbl_806D166C + 2, lbl_806D1670 + 2, 1);
+            }
+        } else {
+            DbgMenu_Draw(g_dbgMenuTop, lbl_806D166C, lbl_806D1670, 1);
+        }
+    }
+    for (m = g_dbgMenuRoot; m != 0; m = m->child) {
+        if (m->callback != 0) {
+            m->callback(4, m->user, m->cursor, (unsigned char)(m == g_dbgMenuTop), 0);
+        }
+    }
+}
+
+#pragma push
+#pragma use_lmw_stmw on
+static inline void DrawBorderFrame(TextBuffer &buf, int x, int y, int lines) {
+    int col;
+    int row;
+    for (row = 0; row < lines; row++) {
+        buf.Clear();
+        col = 0;
+        do {
+            if (row == 0 || row == lines - 1) {
+                if (col == 0 || col == 34) strncat(buf.text, lbl_806D9248, 1);
+                else strncat(buf.text, lbl_806D924C, 1);
+            } else {
+                if (col == 0 || col == 34) strncat(buf.text, lbl_806D9250, 1);
+                else strncat(buf.text, lbl_806D9254, 1);
+            }
+        } while (++col < 35);
+        DbgConsole_Printf(x, y + row, buf.text);
+    }
+}
+extern "C" void DbgMenu_Draw(Menu *m, int x, int y, unsigned char dim) {
+    const char *strings = lbl_80376E38.text;
+    if (m->count == 0) {
+        TextBuffer buf = lbl_80376E38;
+        DrawBorderFrame(buf, x, y, 4);
+        DbgConsole_Printf(x+22, y, strings+0x100);
+        DbgConsole_Printf(x+1, y+1, m->title);
+        DbgConsole_Printf(x+2, y+2, strings+0x10c);
+    } else {
+        unsigned int start = 0;
+        int lines;
+        lines = (m->count < 9 ? m->count : 9) + 3;
+        TextBuffer buf = *(const TextBuffer *)strings;
+        DrawBorderFrame(buf, x, y, lines);
+        DbgConsole_Printf(x+22, y, strings+0x11c, m->cursor+1, m->count);
+        if (m->count > 9) {
+            if (m->cursor < 4) start=0;
+            else if (m->cursor+4 >= m->count) start=m->count-9;
+            else start=m->cursor-4;
+        }
+        DbgConsole_Printf(x+1, y+1, m->title);
+        int top;
+        int i;
+        MenuItem *item;
+        item=m->head;
+        top=y+2;
+        for (i=0; i<m->count; i++) {
+            if (item != 0) {
+                if (i>=start && i<start+9) {
+                    if (i==m->cursor) {
+                        if (lbl_806D1664<=15 || !dim) DbgConsole_Printf(x+1, top+i-start, lbl_806D9258);
+                    }
+                    DbgConsole_Printf(x+2, top+i-start, item->name);
+                }
+                item=item->next;
+            }
+        }
+    }
+}
+#pragma pop
+
+extern "C" Menu *DbgMenu_OpenPopup(const char *name, unsigned char flag) {
+    if (g_dbgMenuRoot == 0) {
+        return 0;
+    }
+    if (g_dbgMenuPopup != 0) {
+        delete g_dbgMenuPopup;
+        g_dbgMenuPopup = 0;
+    }
+    g_dbgMenuPopup = new Menu(name);
+    lbl_806CFBA0 = flag;
+    return g_dbgMenuPopup;
+}
+
+Menu::~Menu() {
+    if (callback != 0) {
+        callback(2, user, cursor, 1, 0);
+    }
+    Clear();
+}
+
+extern "C" void DbgMenu_SetCallback(Menu *m, MenuCallback callback) {
+    m->callback = callback;
+}
+
+extern "C" void DbgMenu_AddItem(Menu *m, const char *name) {
+    MenuItem *it = new MenuItem;
+    unsigned long i;
+    if (it == 0) {
+        return;
+    }
+    i = 0;
+    if (name != 0) {
+        unsigned long len = strlen(name);
+        for (i = 0; i < len && i < 0x20; i++) {
+            it->name[i] = name[i];
+        }
+    }
+    it->name[i] = 0;
+    if (m->count == 0) {
+        m->head = it;
+        m->tail = it;
+    } else {
+        m->tail->next = it;
+        m->tail = it;
+    }
+    m->count++;
+}
+
+void Menu::Clear() {
+    if (head != 0) {
+        MenuItem *p = head;
+        while (p != 0) {
+            MenuItem *next = p->next;
+            delete p;
+            p = next;
+        }
+    }
+    head = 0;
+    tail = 0;
+    count = 0;
+    cursor = 0;
+}
+
+MenuItem::~MenuItem() {}
+
+#pragma push
+#pragma use_lmw_stmw on
+extern "C" void DbgMenu_DeleteChildren(Menu *m) {
+    if (m->child != 0) {
+        DbgMenu_DeleteChildren(m->child);
+        delete m->child;
+        m->child = 0;
+    }
+}
+#pragma pop

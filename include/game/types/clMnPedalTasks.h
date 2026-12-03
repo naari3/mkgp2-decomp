@@ -147,6 +147,10 @@ struct clMnPedalSprTask : clMnTaskInterface {
     VHolder<clFloatCounter> scale;
     VHolder<clIntCounter> fade;
     int resId;
+    void SetPos(float px, float py) {
+        x = px;
+        y = py;
+    }
     clMnPedalSprTask(int type_, int layer_, int id);
     ~clMnPedalSprTask();
     virtual void Finish();

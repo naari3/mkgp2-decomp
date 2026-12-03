@@ -10,6 +10,7 @@
 #pragma cplusplus on
 
 #include "game/types/VObj.h"
+#include "game/types/clCSKartModel.h"
 
 #include "game/types/VObjC.h"
 
@@ -31,9 +32,7 @@
 
 #include "game/types/KartVariant.h"
 
-#include "game/types/CountEntry.h"
 
-#include "game/types/CountList.h"
 
 
 #include "game/types/CdHolder.h"
@@ -66,15 +65,6 @@ void ReleaseResource(int id);
 int isJapanese(void);
 float LUT_Sin12Bit(float a);
 struct HudRankSlot *RankSlot_GetByIndex(int i);
-void clCSKartModel_SetColor(void *m, float r, float g, float b, float a);
-void clCSKartModel_SetRotationY(void *m, float a);
-void clCSKartModel_SetRotationX(void *m, float a);
-void clCSKartModel_SetScale(void *m, float x, float y, float z);
-void clCSKartModel_SetViewOffset(void *m, float x, float y);
-void clCSKartModel_Animate(void *m);
-void clCSKartModel_PlayPlacedAnim(void *m);
-void clCSKartModel_PlayWinAnim(void *m);
-void __ct__13clCSKartModelFiUc(void *m, int kart, int flag);
 void Draw2D_WTextF0(int layer, const unsigned short *s, float x, float y, ...);
 void Draw2D_SpriteRGBA(int layer, float x, float y, float r, float g, float b, float a, int id, int flag);
 void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float sy, int id, int flag);
@@ -129,7 +119,7 @@ extern "C" HudResSet *HudResSet_ctor(HudResSet *set, int coins, int param, int l
 #else
 void HudResSet_ctor(void);
 #endif
-void clCSResultGP_DrawModels(CountList *self);
+void clCSResultGP_DrawModels(class clCSResultGP *self);
 void clCSResultGP_Load(void);
 
 }
@@ -237,7 +227,6 @@ struct ObjPair {
 
 #include "game/types/HudRankSlot.h"
 
-#include "game/types/HudModel.h"
 
 
 

@@ -15,12 +15,12 @@ struct MenuItem {
         name[0] = 0;
         next = 0;
     }
-    ~MenuItem() {}
+    ~MenuItem();
 };
 
 struct Menu {
-    int x0;
-    int x4;
+    Menu *parent;
+    Menu *child;
     int x8;
     char title[0x24];
     MenuItem *head;
@@ -46,34 +46,40 @@ struct Menu {
         x8 = 0;
         callback = 0;
         user = 0;
-        x0 = 0;
-        x4 = 0;
+        parent = 0;
+        child = 0;
     }
     ~Menu();
-    void Clear() {
-        if (head != 0) {
-            MenuItem *p = head;
-            while (p != 0) {
-                MenuItem *next = p->next;
-                delete p;
-                p = next;
-            }
-        }
-        head = 0;
-        tail = 0;
-        count = 0;
-        cursor = 0;
-    }
+    void Clear();
 };
 
+/* The member functions below are ordinary (non-inline) definitions in
+ * miyazakiconsole/DbgMenu.cpp, which defines MENU_DTOR_OUTLINE; clMiyazaki.cpp
+ * still sees them as inline. */
 #ifndef MENU_DTOR_OUTLINE
-inline
-#endif
-Menu::~Menu() {
+inline MenuItem::~MenuItem() {}
+
+inline void Menu::Clear() {
+    if (head != 0) {
+        MenuItem *p = head;
+        while (p != 0) {
+            MenuItem *next = p->next;
+            delete p;
+            p = next;
+        }
+    }
+    head = 0;
+    tail = 0;
+    count = 0;
+    cursor = 0;
+}
+
+inline Menu::~Menu() {
     if (callback != 0) {
         callback(2, user, cursor, 1, 0);
     }
     Clear();
 }
+#endif
 
 #endif

@@ -29,9 +29,7 @@ extern unsigned char lbl_806D7CC0[4];
 
 #include "game/types/KartVariant.h"
 
-#include "game/types/CountEntry.h"
 
-#include "game/types/CountList.h"
 
 
 #include "game/types/CdHolder.h"
@@ -114,7 +112,6 @@ extern const float lbl_806D7CC8;
 extern const float lbl_806D7CCC;
 extern const float lbl_806D7CD0;
 extern const float lbl_806D7CD4;
-void __ct__13clCSKartModelFiUc(void *m, int kart, int flag);
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
 void clCSResultChallenge_Load(void);
@@ -261,7 +258,6 @@ struct ObjPair {
 
 #include "game/types/HudRankSlot.h"
 
-#include "game/types/HudModel.h"
 
 
 #include "game/types/clResultTask.h"
