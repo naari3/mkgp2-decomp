@@ -21,7 +21,6 @@ void SpritePairOwner::Reset() {
     Tick();
 }
 
-#pragma push
 /* SpritePairOwner: alpha fade speed per tick. */
 #include "game/types/SpritePairOwner.h"
 
@@ -37,7 +36,6 @@ void SpritePairOwner_FadeIn(SpritePairOwner *self) {
     self->speed = lbl_806DB9EC;
 }
 }
-#pragma pop
 
 #pragma use_lmw_stmw on
 SpritePairOwner::~SpritePairOwner() {

@@ -1,4 +1,3 @@
-#pragma push
 #include "game/types/ItemEffectCallback.h"
 
 #include "game/types/ItemEffectState.h"
@@ -42,7 +41,6 @@ void ItemEffectState_Init(ItemEffectState *st, int type)
         break;
     }
 }
-#pragma pop
 
 #pragma cplusplus on
 #include "game/types/pmf.h"
@@ -131,7 +129,6 @@ extern "C" int ItemEffectMgr_TickPickLowestTimer(ItemEffectMgr *self)
 #pragma cplusplus reset
 #endif
 
-#pragma push
 
 /* 0x8007B74C: reset an item effect state to its defaults. */
 void ItemEffectState_DefaultInit(ItemEffectState *st, int owner)
@@ -145,5 +142,4 @@ void ItemEffectState_DefaultInit(ItemEffectState *st, int owner)
     st->index = -1;
     st->flags = 0;
 }
-#pragma pop
 

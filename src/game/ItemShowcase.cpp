@@ -1,4 +1,3 @@
-#pragma push
 /*
  * 0x8020AF08..0x8020B4F8: item showcase (spinning item model / shell
  * effect with a sparkle animation set) shown on the item get screen.
@@ -160,9 +159,7 @@ int ItemShowcase::Update() {
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
 /*
  * 0x8020AF08..0x8020B4F8: item showcase (spinning item model / shell
  * effect with a sparkle animation set) shown on the item get screen.
@@ -317,5 +314,4 @@ ItemShowcase::ItemShowcase(int t) {
     CSAnim_Append(anim, new ShowAnim(0x96A, 0, 1, sparkleC, 0));
     CSAnim_PlayTrack(anim, -1);
 }
-#pragma pop
 

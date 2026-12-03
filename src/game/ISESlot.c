@@ -78,7 +78,6 @@ int ISESlot_TickIfActiveNotBattle6(ISESlot *slot, KartDriver *target, KartDriver
     return 1;
 }
 
-#pragma push
 /* Forward an equipment-slot command to the bound item's work bytes. */
 
 int ISESlot_StopEffect(ISESlot *self, int idx, unsigned char value) {
@@ -92,9 +91,7 @@ int ISESlot_StopEffect(ISESlot *self, int idx, unsigned char value) {
     }
     return 1;
 }
-#pragma pop
 
-#pragma push
 
 int ISESlot_StartCleanup(ISESlot *slot, int mode)
 {
@@ -110,7 +107,6 @@ unsigned char ISESlot_IsActive(ISESlot *slot)
 {
     return slot->active;
 }
-#pragma pop
 
 /*
  * ISESlot_FrameUpdate @ 0x80049B70 (size 0x154)

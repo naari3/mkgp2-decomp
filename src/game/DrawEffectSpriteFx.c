@@ -704,7 +704,6 @@ extern "C" void DebrisArray_Update(DebrisArray *self);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-#pragma push
 extern "C" void DebrisArray_Update(DebrisArray *self)
 {
     switch (self->state) {
@@ -726,23 +725,17 @@ extern "C" void DebrisArray_Update(DebrisArray *self)
         DrawEffect_Free(self);
     }
 }
-#pragma pop
 #pragma cplusplus reset
 
-#pragma push
 void DebrisArray_DrawCb(DebrisArray *self) {
  clDrawMan_AddSorted_DepthRange(GetDrawManager(),(void *)DebrisArray_DrawForward,self,self->position.x,self->position.y,self->position.z,0.0f);
 }
-#pragma pop
 
-#pragma push
 /* ---- DebrisArray_DrawForward.c ---- */
 void DebrisArray_DrawForward(DebrisArray *self) {
     clItemBoxResponder_Rebind(self->responder);
 }
-#pragma pop
 
-#pragma push
 /* ---- SpawnRisingTextAndBurst.c ---- */
 void SpawnRisingTextAndBurst(void *effect)
 {
@@ -750,9 +743,7 @@ void SpawnRisingTextAndBurst(void *effect)
     DrawEffect_SpawnDirect(ParticleBurst_Update);
     DrawEffect_Free(effect);
 }
-#pragma pop
 
-#pragma push
 /* ---- RisingTextSprite_Update.c ---- */
 /* RisingTextSprite_Update (0x800B4804): screen-space text sprite (id 0x91)
  * that rises from the screen centre while growing, then is freed once it
@@ -806,7 +797,6 @@ void RisingTextSprite_Update(ItemObject *self)
     if ((w->timers[2]) != 0) (w->timers[2])--;
     if ((w->timers[3]) != 0) (w->timers[3])--;
 }
-#pragma pop
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -894,13 +884,11 @@ void ParticleBurst_Update(DrawEffect *self)
 }
 #pragma pop
 
-#pragma push
 void ParticleBurst_DrawCb(DrawEffect *self) {
     PBVec3 p = {0.0f, 0.0f, 1.0f};
     Mtx44_TransformVec3_ByValue__ParticleBurst(p, &lbl_805DF3D0.world[0][0], p);
     clDrawMan_AddSorted_NoDepthBias(g_drawManager == 0 ? 0 : g_drawManager, (void *)ParticleBurst_Draw, self, p.x, p.y, p.z, 0.0f);
 }
-#pragma pop
 
 #pragma push
 #pragma use_lmw_stmw on
