@@ -50,16 +50,6 @@ struct SuikaBallObj {
     void SetParams(float a, float b, float c, float d, float e, float f) { x64 = a; x68 = b; x6C = c; x70 = d; x74 = e; x78 = f; }
 };
 
-struct Gate {
-    Vec3 pos;
-    char padC[0x24 - 0xC];
-    Vec3 normal;            /* 0x24 */
-};
-
-struct GateList {
-    Gate *gates[4];
-    int next;               /* 0x10 */
-};
 
 struct SuikaSlot {
     clNormal3D *objA;
@@ -590,14 +580,39 @@ static inline void DrawCardWalls(void)
 
 
 
-static inline float Gate_Side(Gate *gate, Vec3 *pos)
+/* A goal or checkpoint line: two end points, the direction between them
+ * and its normal in the ground plane. */
+struct GVec { float x, y, z; };
+static inline GVec MkVec(float x, float y, float z) { GVec v; v.x = x; v.y = y; v.z = z; return v; }
+struct GoalLine {
+    Vec3 p0, p1, dir, normal;
+    GoalLine(GVec a, GVec b) { Set(a, b); }
+    void Set(GVec a, GVec b) {
+        p0.x = a.x; p0.y = a.y; p0.z = a.z;
+        p1.x = b.x; p1.y = b.y; p1.z = b.z;
+        Vec3_Subtract(&p1, &p0, &dir);
+        Vec3_Normalize(&dir, &dir);
+        normal.x = -dir.z; normal.y = dir.y; normal.z = dir.x;
+    }
+};
+struct GoalLineSet {
+    GoalLine *lines[4];
+    int next;
+    GoalLineSet(const Vec3 (*tbl)[2]) {
+        next = 0;
+        for (int i = 0; i < 4; i++) {
+            lines[i] = new GoalLine(*(const GVec *)&tbl[i][0], *(const GVec *)&tbl[i][1]);
+        }
+    }
+};
+static inline float Gate_Side(GoalLine *gate, Vec3 *pos)
 {
     Vec3 rel;
-    Vec3_Subtract(pos, &gate->pos, &rel);
+    Vec3_Subtract(pos, &gate->p0, &rel);
     return Vec3_Dot(&rel, &gate->normal);
 }
 
-static inline bool Gate_IsPassed(Gate *gate, Vec3 *pos)
+static inline bool Gate_IsPassed(GoalLine *gate, Vec3 *pos)
 {
     if (Gate_Side(gate, pos) > 0.0f) {
         return true;
@@ -605,12 +620,12 @@ static inline bool Gate_IsPassed(Gate *gate, Vec3 *pos)
     return false;
 }
 
-static inline bool GateList_Update(GateList *list, Vec3 *pos)
+static inline bool GateList_Update(GoalLineSet *list, Vec3 *pos)
 {
     if (list->next >= 4) {
         return false;
     }
-    if (Gate_IsPassed(list->gates[list->next], pos) == true) {
+    if (Gate_IsPassed(list->lines[list->next], pos) == true) {
         list->next++;
         return true;
     }
@@ -645,11 +660,11 @@ static inline void HsdRef_Unref(HsdRefObj *o)
 
 static inline void FreeBufs(SuikaBall *self)
 {
-    GateList *bufs = self->bufs;
+    GoalLineSet *bufs = self->checkpoints;
     if (bufs != 0) {
         for (int i = 0; i < 4; i++) {
-            if (bufs->gates[i] != 0) {
-                MemoryManager_TimedFree(bufs->gates[i]);
+            if (bufs->lines[i] != 0) {
+                MemoryManager_TimedFree(bufs->lines[i]);
             }
         }
         MemoryManager_TimedFree(bufs);
@@ -718,29 +733,6 @@ struct clCGameMRCoin : clCGameCoinBase {
     virtual void Draw();
 };
 
-struct GVec { float x, y, z; };
-static inline GVec MkVec(float x, float y, float z) { GVec v; v.x = x; v.y = y; v.z = z; return v; }
-struct GoalLine {
-    Vec3 p0, p1, dir, normal;
-    GoalLine(GVec a, GVec b) { Set(a, b); }
-    void Set(GVec a, GVec b) {
-        p0.x = a.x; p0.y = a.y; p0.z = a.z;
-        p1.x = b.x; p1.y = b.y; p1.z = b.z;
-        Vec3_Subtract(&p1, &p0, &dir);
-        Vec3_Normalize(&dir, &dir);
-        normal.x = -dir.z; normal.y = dir.y; normal.z = dir.x;
-    }
-};
-struct GoalLineSet {
-    GoalLine *lines[4];
-    int next;
-    GoalLineSet(const Vec3 (*tbl)[2]) {
-        next = 0;
-        for (int i = 0; i < 4; i++) {
-            lines[i] = new GoalLine(*(const GVec *)&tbl[i][0], *(const GVec *)&tbl[i][1]);
-        }
-    }
-};
 struct JointSet {
     clNormal3D *a;
     clNormal3D *b;
@@ -972,7 +964,7 @@ clCGameMR::clCGameMR() {
     }
     sea = new clSea;
     ripple = new clRipple;
-    m40 = (Gate *)new GoalLine(MkVec(lbl_806D7308, lbl_806D7300, lbl_806D730C), MkVec(lbl_806D7310, lbl_806D7300, lbl_806D7314));
+    goalLine = new GoalLine(MkVec(lbl_806D7308, lbl_806D7300, lbl_806D730C), MkVec(lbl_806D7310, lbl_806D7300, lbl_806D7314));
     slots = (SuikaSlot *)AllocArray(sizeof(JointSet) * 3);
     for (unsigned int i = 0; i < 3; i++) {
         JointSet *s = (JointSet *)&slots[i];
@@ -989,7 +981,7 @@ clCGameMR::clCGameMR() {
         }
     }
     m60 = new clCGameMRCoin("mario_coin.dat", "k_kira13.dat");
-    bufs = (GateList *)new GoalLineSet(SuikaBall_Render_rodata_803579F4);
+    checkpoints = new GoalLineSet(SuikaBall_Render_rodata_803579F4);
     coins = 0;
     if (g_weatherSystem == 0) {
         g_weatherSystem = new WeatherSystem(1);
@@ -1025,8 +1017,8 @@ clCGameMR::~clCGameMR()
         delete self->environment;
         HudManager_dtor(self->hud, 1);
         SuikaBallObj_Dtor(self->m3C, 1);
-        if (self->m40 != 0) {
-            MemoryManager_TimedFree(self->m40);
+        if (self->goalLine != 0) {
+            MemoryManager_TimedFree(self->goalLine);
         }
         delete self->sea;
         delete self->ripple;
@@ -1155,7 +1147,7 @@ int clCGameMR::Update()
         pos.x = self->m3C->pos.x;
         pos.y = self->m3C->pos.y;
         pos.z = self->m3C->pos.z;
-        if (Gate_Side(self->m40, &pos) > 0.0f) {
+        if (Gate_Side(self->goalLine, &pos) > 0.0f) {
             self->m3C->goal = 1;
             self->goalReached = 1;
             self->finished = 1;
@@ -1167,8 +1159,8 @@ int clCGameMR::Update()
             Fireworks_Launch(self->m60, &pos, kx, kz, 1.570796f);
             Fireworks_Launch(self->m60, &pos, kx, kz, -1.570796f);
         }
-        if (GateList_Update(self->bufs, &pos) == true) {
-            if (self->bufs->next <= 3) {
+        if (GateList_Update(self->checkpoints, &pos) == true) {
+            if (self->checkpoints->next <= 3) {
                 Fireworks_Launch(self->m60, &pos, kx, kz, 0.5235987f);
                 Fireworks_Launch(self->m60, &pos, kx, kz, -0.5235987f);
                 self->coins += 2;

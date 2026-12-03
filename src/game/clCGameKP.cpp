@@ -1127,7 +1127,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 CoinShell *active;
                 int particleKind;
             } shell;
-            shell.active = (CoinShell *)shellSet;
+            shell.active = shellSet;
             switch (shell.active->state) {
             case 0:
                 if (shellWait > 0) {
@@ -1155,7 +1155,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 break;
             case 2:
                 if (KartPreview_AnimHoldShell(rival)) {
-                    CoinShell_Arm((CoinShell *)shellSet, s_laneTargets + laneTarget * 3);
+                    CoinShell_Arm(shellSet, s_laneTargets + laneTarget * 3);
                     shellWait = course->shellWait;
                     SetRumbleOutput(0, 1);
                     SetRumbleOutput(1, 1);
@@ -1181,7 +1181,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 shellPos.z = shell.active->mtx[2][3];
                 hit = DebrisBurst_TriggerNear(debris, &shellPos, 5.0f);
                 if (hit >= 0) {
-                    ss = (CoinShell *)shellSet;
+                    ss = shellSet;
                     if (ss->state == 4) {
                         ss->state = 5;
                         ss->t = 0.0f;
@@ -1230,7 +1230,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                         }
                     }
                     if (lane != laneTarget) {
-                        CoinShell_UpdateAim((CoinShell *)shellSet, s_laneTargets + laneTarget * 3);
+                        CoinShell_UpdateAim(shellSet, s_laneTargets + laneTarget * 3);
                         TornadoEffect_SetFlagC0(tornado);
                         SoundObj_PlaySE_Direct(audio, 0x56);
                         KartPreview_AnimJump(rival);
@@ -1278,11 +1278,11 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         fb = koopa->fireball;
         hitFlame = KoopaFireball_HitsPlayer(fb, pos);
         if (hitFlame) {
-            ss = (CoinShell *)shellSet;
+            ss = shellSet;
             if (ss->state == 3 && course->loseShellOnHit) {
                 SetRumbleOutput(0, 0);
                 SetRumbleOutput(1, 0);
-                ss = (CoinShell *)shellSet;
+                ss = shellSet;
                 if (ss->state == 3) {
                     ss->state = 6;
                     ss->t = 0.0f;
@@ -1290,7 +1290,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 }
                 KartPreview_AnimDropShell(rival);
             }
-            ss = (CoinShell *)shellSet;
+            ss = shellSet;
             if (CoinShell_IsFlying(ss)) {
                 CoinShell_EndFlight(ss);
             }

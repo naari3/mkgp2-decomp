@@ -884,7 +884,7 @@ int clCGameDK::Update()
     NokoNoko_UpdateAll();
     if (g_raceEnded != 1) {
         defeated = NokoNoko_CountDefeated();
-        NkSetCounter(((IconSet *)icons), Clamp_Int(defeated, 0, count));
+        NkSetCounter(icons, Clamp_Int(defeated, 0, count));
         if (defeated >= count) {
             NokoNoko_StopAllAlive();
             x36 = 1;
@@ -942,7 +942,7 @@ int clCGameDK::Update()
     HudManager_SetSpeedPercent(hud, lbl_806D70A4 * CarObject_CalcSpeedRatio(car));
     HudManager_SetKartSpeed(hud, KartItem_GetCurrentSpeedWithBonus(car));
     HUD_FrameUpdate(hud);
-    NkUpdateIcons(((IconSet *)icons));
+    NkUpdateIcons(icons);
     TransitionEffect_Tick(SINGLETON_INSTANCE(lbl_806D109C));
     if (g_raceEnded == 1) {
         if (x38 > 0) {
@@ -961,11 +961,11 @@ int clCGameDK::Update()
                 }
                 if (x36 != 0) {
                     HudManager_ShowChallengeResult(hud, 1, NokoNokoChallenge_CalcResultText(this, 1, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
-                    ((IconSet *)icons)->exiting = 1;
+                    icons->exiting = 1;
                     KartMovement_ResetOnGoal(CarObject_GetRenderObj(car));
                 } else {
                     HudManager_ShowChallengeResult(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
-                    ((IconSet *)icons)->exiting = 1;
+                    icons->exiting = 1;
                     KartMovement_ResetOnTimeout(CarObject_GetRenderObj(car));
                 }
                 NokoNokoChallenge_SaveResult(this, coins, x36);
