@@ -221,7 +221,7 @@ BOOL BaseReq_GetAnalog(void) {
     return FALSE;
 }
 
-BOOL fn_80282C68(u8 v) {
+BOOL BaseReq_Cmd12(u8 v) {
     if (tx.len < 0x7D) {
         PUT(0x12);
         PUT(1);

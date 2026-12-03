@@ -493,7 +493,7 @@ PART0C(clPacnflower, 0x20)
 PART0C(clDKOstrich, 0x10)
 PART0C(clDKBirdB, 0xC)
 PART1C(clDKFallSound, 0x10)
-PART0(MapWaterEffect_Init, 0x10)
+PART0C(clWater, 0x10)
 PART0C(clDKRain, 0x18)
 PART0C(clMRLightHouse, 0xC)
 PART0C(clSea, 0xC)
@@ -625,7 +625,7 @@ inline clMapEffectDN::clMapEffectDN(clNormal3D *root, int arg) {
         }
         if (g_longRoundFlag == 1 && g_cupId != 0x10) {
             parts->Add(1, 2, new clDNBress(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
-            parts->Add(0x10, 2, new P_MapWaterEffect_Init());
+            parts->Add(0x10, 2, new clWater());
             parts->Add(0, 0, new clReverbCtrl(lbl_803719F8, 1));
         } else {
             parts->Add(0, 0, new clReverbCtrl(lbl_803719BC, 1));
@@ -810,7 +810,7 @@ inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int arg) {
             parts->Add(0x100, 0, new clDKFallSound(ResolveJointByName(root, "DK_jungle_Ef_M2_02_kiri_joint")));
             parts->Add(0, 0, new clReverbCtrl(lbl_8037114C, 4));
         }
-        parts->Add(0x10, 2, new P_MapWaterEffect_Init());
+        parts->Add(0x10, 2, new clWater());
         if (g_courseVariantIdx == 1) {
             parts->Add(0x20, 4, new clDKRain());
         }
