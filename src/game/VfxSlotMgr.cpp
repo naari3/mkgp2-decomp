@@ -23,7 +23,7 @@ extern "C" {
 unsigned int OSGetTick();
 void Profiler_RecordFrame(int,float);
 void VfxSlot_Release(void*);
-void fn_8022B1C8();
+void TireSprite_Release();
 void Vec3_Subtract_DestFirst(Vec*,const Vec*,const Vec*);
 void Vec3_ToYawPitch(const Vec*,float*,float*);
 #ifdef __MWERKS__

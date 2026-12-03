@@ -25,7 +25,7 @@ extern const float lbl_806D5284; /* 0.02 */
 extern const float lbl_806D528C; /* 0.01 */
 extern const float lbl_806D5374; /* 0.85 */
 
-extern void fn_8022B150(void);
+extern void TireSprite_Queue(void);
 extern float *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx_TransposeToMtx44(float m[4][4], float *src);
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
@@ -244,7 +244,7 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
         if (c->type == 5) {
             self->slot.active++;
         }
-        self->slot.draw = (void (*)(VfxSlot *))fn_8022B150;
+        self->slot.draw = (void (*)(VfxSlot *))TireSprite_Queue;
         self->slot.alpha = lbl_806D5208;
         self->slot.visible = 0;
         c->visCheck = 0;
