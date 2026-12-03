@@ -15,7 +15,7 @@ void HSD_JObjSetupMatrixSub(HSD_JObj *);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void HSD_JObjReqAnim(HSD_JObj *, float);
 void HSD_JObjDispAll(HSD_JObj *, int, int, int);
-void fn_802D0EC0(HSD_JObj *);
+void HSD_JObjDestroy(HSD_JObj *);
 void PSMTXCopy(const float (*)[4], float (*)[4]);
 void __assert(const char *, int, const char *);
 void DebugPrintf(const char *, ...);
@@ -82,7 +82,7 @@ struct MatrixChild {
         PSMTXCopy(Matrix(source), matrix);
         SetMatrix(joint, matrix);
     }
-    ~MatrixChild() { fn_802D0EC0(joint); }
+    ~MatrixChild() { HSD_JObjDestroy(joint); }
 };
 // The three vector storage layers account for the nested destructor guards.
 struct ChildVectorData {

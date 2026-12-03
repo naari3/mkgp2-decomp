@@ -31,10 +31,10 @@ static inline f32 TObjClamp(f32 x, f32 lo, f32 hi)
     }
     return x;
 }
-extern void* tobj_unk_ptr;
-extern f32 tobj_unk_f0;
-extern f32 tobj_unk_f1;
-extern int tobj_unk_flag;
+extern void* tobj_uv_mtx;
+extern f32 tobj_reflection_offset_u;
+extern f32 tobj_reflection_offset_v;
+extern int tobj_reflection_offset_on;
 void fn_802D47F4(int);
 void TObjUpdateFunc(void* obj, enum_t type, HSD_ObjData* val)
 {
@@ -384,10 +384,10 @@ static u32 HSD_TexMapID2PTTexMtx(GXTexMapID id)
 #define FLT_EPSILON 1.00000001335e-10F
 
 #include "tobj_private.h"
-extern void* tobj_unk_ptr;
-extern f32 tobj_unk_f0;
-extern f32 tobj_unk_f1;
-extern int tobj_unk_flag;
+extern void* tobj_uv_mtx;
+extern f32 tobj_reflection_offset_u;
+extern f32 tobj_reflection_offset_v;
+extern int tobj_reflection_offset_on;
 void fn_802D47F4(int);
 extern char lbl_806D0C94[7];
 extern char lbl_806D0CA4[5];
@@ -459,9 +459,9 @@ static void TObjSetupMtx(HSD_TObj* tobj)
                 (tobj->mtx[i][2] +
                  (0.5F * tobj->mtx[i][0] + 0.5F * tobj->mtx[i][1]));
         }
-        if (tobj_unk_flag) {
-            mtx[0][3] += tobj_unk_f0;
-            mtx[1][3] += tobj_unk_f1;
+        if (tobj_reflection_offset_on) {
+            mtx[0][3] += tobj_reflection_offset_u;
+            mtx[1][3] += tobj_reflection_offset_v;
         }
         GXLoadTexMtxImm(mtx, tobj->mtxid, GX_MTX3x4);
     } break;
@@ -520,7 +520,7 @@ static void TObjSetupMtx(HSD_TObj* tobj)
     } break;
 
     default:
-        if (!tobj_unk_ptr || tobj_coord(tobj) != TEX_COORD_UV) {
+        if (!tobj_uv_mtx || tobj_coord(tobj) != TEX_COORD_UV) {
             if (tobj_bump(tobj)) {
                 GXLoadTexMtxImm(tobj->mtx, tobj->mtxid, GX_MTX2x4);
             } else {
@@ -528,7 +528,7 @@ static void TObjSetupMtx(HSD_TObj* tobj)
             }
         } else {
             Mtx mtx;
-            MTXConcat(tobj_unk_ptr, tobj->mtx, mtx);
+            MTXConcat(tobj_uv_mtx, tobj->mtx, mtx);
             if (tobj_bump(tobj)) {
                 GXLoadTexMtxImm(mtx, tobj->mtxid, GX_MTX2x4);
             } else {
@@ -637,10 +637,10 @@ void HSD_TObjSetupTextureCoordGen(HSD_TObj* tobj)
 #define FLT_EPSILON 1.00000001335e-10F
 
 #include "tobj_private.h"
-extern void* tobj_unk_ptr;
-extern f32 tobj_unk_f0;
-extern f32 tobj_unk_f1;
-extern int tobj_unk_flag;
+extern void* tobj_uv_mtx;
+extern f32 tobj_reflection_offset_u;
+extern f32 tobj_reflection_offset_v;
+extern int tobj_reflection_offset_on;
 void fn_802D47F4(int);
 extern char lbl_806D0C94[7];
 extern char lbl_806D0CAC[2];
@@ -1034,10 +1034,10 @@ void MakeColorGenTExp(u32 lightmap, HSD_TObj* tobj, HSD_TExp** c,
 #define FLT_EPSILON 1.00000001335e-10F
 
 #include "tobj_private.h"
-extern void* tobj_unk_ptr;
-extern f32 tobj_unk_f0;
-extern f32 tobj_unk_f1;
-extern int tobj_unk_flag;
+extern void* tobj_uv_mtx;
+extern f32 tobj_reflection_offset_u;
+extern f32 tobj_reflection_offset_v;
+extern int tobj_reflection_offset_on;
 void fn_802D47F4(int);
 extern char lbl_806D0C94[7];
 extern char lbl_806D0CAC[2];
@@ -1240,7 +1240,7 @@ s32 HSD_TObjAssignResources(HSD_TObj* tobj_top)
             tobj->mtxid = SetupTexMapID2PTTexMtx(tobj->id);
             switch (tobj_coord(tobj)) {
             case TEX_COORD_REFLECTION:
-                if (tobj_unk_flag) {
+                if (tobj_reflection_offset_on) {
                     tobj->wrap_s = GX_REPEAT;
                     tobj->wrap_t = GX_REPEAT;
                 }
@@ -1305,10 +1305,10 @@ s32 HSD_TObjAssignResources(HSD_TObj* tobj_top)
 #define FLT_EPSILON 1.00000001335e-10F
 
 #include "tobj_private.h"
-extern void* tobj_unk_ptr;
-extern f32 tobj_unk_f0;
-extern f32 tobj_unk_f1;
-extern int tobj_unk_flag;
+extern void* tobj_uv_mtx;
+extern f32 tobj_reflection_offset_u;
+extern f32 tobj_reflection_offset_v;
+extern int tobj_reflection_offset_on;
 void fn_802D47F4(int);
 extern char lbl_806D0C94[7];
 extern char lbl_806D0CAC[2];
@@ -1464,10 +1464,10 @@ void HSD_TObjSetup(HSD_TObj* tobj)
 #define FLT_EPSILON 1.00000001335e-10F
 
 #include "tobj_private.h"
-extern void* tobj_unk_ptr;
-extern f32 tobj_unk_f0;
-extern f32 tobj_unk_f1;
-extern int tobj_unk_flag;
+extern void* tobj_uv_mtx;
+extern f32 tobj_reflection_offset_u;
+extern f32 tobj_reflection_offset_v;
+extern int tobj_reflection_offset_on;
 void fn_802D47F4(int);
 extern char lbl_806D0C94[7];
 extern char lbl_806D0CAC[2];

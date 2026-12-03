@@ -760,7 +760,7 @@ s32 JObjLoad(HSD_JObj* jobj, HSD_Joint* joint, HSD_JObj* parent)
 /* mkgp2: find the jobj built from `joint` in a tree loaded from joint_root. */
 #pragma push
 #pragma inline_max_size(600)
-HSD_JObj* fn_802CFB68(HSD_Joint* joint, HSD_Joint* joint_root,
+HSD_JObj* HSD_JObjFindByJoint(HSD_Joint* joint, HSD_Joint* joint_root,
                       HSD_JObj* jobj_root)
 {
     HSD_Joint* jnt;
@@ -777,7 +777,7 @@ HSD_JObj* fn_802CFB68(HSD_Joint* joint, HSD_Joint* joint_root,
                 return jp;
             }
             if (!(jp->flags & JOBJ_INSTANCE)) {
-                found = fn_802CFB68(joint, jnt->child, jp->child);
+                found = HSD_JObjFindByJoint(joint, jnt->child, jp->child);
                 if (found != NULL) {
                     return found;
                 }
@@ -1163,7 +1163,7 @@ void HSD_JObjClearFlagsAll(HSD_JObj* jobj, u32 flags)
 #pragma pop
 
 /* mkgp2: destroys the object through its class without releasing it first. */
-void fn_802D0EC0(HSD_JObj* jobj)
+void HSD_JObjDestroy(HSD_JObj* jobj)
 {
     if (jobj != NULL) {
         HSD_CLASS_METHOD(jobj)->destroy((HSD_Class*) jobj);

@@ -4,7 +4,7 @@
  * Thin wrapper for Asset_LoadAndDecompressByType (Asset_LoadAndDecompressByType) that loads a
  * NamCam image. Three caller-visible args (imageData, imageId, pParams) are
  * forwarded as the wider callee signature with the decoder type set to 3
- * (-> fn_8029BCF0 dispatch path) and a stack byte argument of 0xFF.
+ * (-> THPDecDecodeRGBA8 dispatch path) and a stack byte argument of 0xFF.
  *
  * The Ghidra decompile shows only 4 args, but the real callee consumes
  * r3-r10 plus a stack byte at 0xB(r1). Writing the wrapper with the wider

@@ -9,5 +9,5 @@ typedef struct DIKey {
 } DIKey;
 
 extern DIKey* __DIKey;
-void fn_8028625C(u32 cmd, u32 offset, u32 length);
+void DI_WriteEncodedCommand(u32 cmd, u32 offset, u32 length);
 #endif
