@@ -6,7 +6,7 @@
 typedef struct AIPairRecord {
     /* 0x00 */ int kartId;
     /* 0x04 */ void *driver;
-    /* 0x08 */ void *field08;
+    /* 0x08 */ int steering;  /* < 0 left, > 0 right (PathFollower_Update) */
     /* 0x0C */ int waypoint;
     /* 0x10 */ int nearestKart;
     /* 0x14 */ void *nearestDriver;
