@@ -86,7 +86,7 @@ extern const Vec3f lbl_804EE008[4];
 extern const Vec3f lbl_804EE038[4];
 void __assert(const char *file, int line, const char *cond);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *m);
-void *HSD_JObjGetDObj(HSD_JObj *jobj);
+HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int on);
 float (*Object_GetJObjLocalMatrix(clNormal3D *m))[4];

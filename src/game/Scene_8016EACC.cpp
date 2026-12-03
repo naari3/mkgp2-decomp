@@ -7,6 +7,7 @@
 typedef float Mtx[3][4];
 
 #include "game/types/Vec3f.h"
+#include "game/types/HSD_JObj.h"
 
 struct ScreenParticle {
     unsigned char active;
@@ -25,7 +26,7 @@ struct ScreenParticle {
 
 struct DemoVfx {
     void *model;
-    void *roots[3];
+    HSD_JObj *roots[3];
     ScreenParticle parts[60];
     int spawnTimer;
     int randA;
@@ -47,7 +48,7 @@ void *GetCourseScene3D(void);
 float *CObj_GetProjMatrix_Cached(void *);
 void Scene3D_GetCameraPos(void *, float *, float *);
 double tan(double);
-void *HSD_JObjGetDObj(void *);
+HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 void PSMTXMultVec(float *, Vec3f *, Vec3f *);
 void PSMTXScale(Mtx, float, float, float);
 void PSMTXConcat(Mtx, float *, Mtx);
@@ -58,9 +59,9 @@ void Object_DtorWithGXSync(void *, int);
 void MemoryManager_TimedFree(void *);
 extern float lbl_80495994[64];
 extern float lbl_80495A94[48];
-void *Archive_GetRootJObj(void *);
+HSD_JObj *Archive_GetRootJObj(void *);
 void JObjTree_SetMObjBufferPreset(void *, int);
-void *ResolveJointByName(void *, const char *);
+HSD_JObj *ResolveJointByName(void *, const char *);
 }
 
 static inline float Rand64(int *idx) {

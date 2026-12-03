@@ -15,22 +15,17 @@ struct CoinVObj {
     virtual void Draw();
 };
 
-class GXChannel {
-public:
-    GXChannel(void *jobj, void *dobj, int flags, int bind);
-    ~GXChannel();
-    unsigned char data[0x14];
-};
+#include "game/types/GXChannel.h"
 
 extern "C" {
-extern void *Archive_GetRootJObj(void *);
+extern HSD_JObj *Archive_GetRootJObj(void *);
 extern void CObj_DebugVizPathFlush(void *);
 extern float (*CObj_GetProjMatrix_Cached(void *))[4];
 extern void CourseEnvironment_RenderObjects_Timed(void *);
 extern void DrawEffect_TickAndCull(void);
 extern void GXChannel_PushTransform(GXChannel *, float (*)[4]);
 extern void *GetCourseScene3D(void);
-extern void *HSD_JObjGetDObj(void *);
+extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 extern void ItemObjectManager_Render(void);
 extern void KartItem_DispatchEffectRenderByState(void *);
 extern void KartItem_FlushPendingRender_v2(void *);

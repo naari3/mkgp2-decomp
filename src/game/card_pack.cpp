@@ -6,13 +6,12 @@ typedef unsigned short u16;
 
 #include "game/types/PlayerData.h"
 
-#include "game/types/CardBitpack.h"
+#include "game/types/Bitpack.h"
 
 extern "C" {
 extern void DebugPrintf(const char *, ...);
 extern void *memset(void *, int, unsigned long);
 extern void *memcpy(void *, const void *, unsigned long);
-extern void bitpack_init(void *, void *, int, void *, u8);
 extern int bitpack_get_used_bits(void *);
 extern int bitpack_get_used_bytes(void *);
 extern void bitpack_write_field(void *, unsigned int, const char *, int);
@@ -53,7 +52,7 @@ static inline u8 CupCleared(PlayerData *p, int cc, int cup, int round) {
 
 extern "C" int card_pack(PlayerData *self, u8 *out) {
     const char *messages = lbl_8039C718;
-    CardBitpack pack;
+    Bitpack pack;
     u8 buf[0x45];
     u16 title;
     u8 title2;
@@ -66,7 +65,7 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
         return 0;
     }
     memset(buf, 0, 0x45);
-    bitpack_init(&pack, lbl_8049B6A0, 0x49, buf, 1);
+    bitpack_init(&pack, (BitpackEntry *)lbl_8049B6A0, 0x49, buf, 1);
     DebugPrintf(messages + 0x1A80, bitpack_get_used_bytes(&pack), bitpack_get_used_bits(&pack));
     if (bitpack_get_used_bytes(&pack) > 0x45) {
         DebugPrintf(messages + 0x1AA0, bitpack_get_used_bytes(&pack));
