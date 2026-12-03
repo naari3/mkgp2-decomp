@@ -923,13 +923,13 @@ config.libs = [
             Object(Matching, "game/CharaPop12_SpawnAll.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/KartShellRibbon_DrawCb.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/SpawnRisingTextAndBurst.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/DrawEffectKartFx.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/DrawEffectSmokeFx.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/DrawEffectKartFx.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"]),
+            Object(Matching, "game/DrawEffectSmokeFx.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"]),
             Object(Matching, "game/DrawEffectHitFx.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"]),
             Object(Matching, "game/DrawEffectItemFx.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"]),
-            Object(Matching, "game/DrawEffectBurstFx.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/DrawEffectCallbacks.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/DrawEffectCoinFx.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/DrawEffectBurstFx.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"]),
+            Object(Matching, "game/DrawEffectCallbacks.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"]),
+            Object(Matching, "game/DrawEffectCoinFx.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"]),
             Object(Matching, "game/DbgScene_InitAnimSlotArray.cpp", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),  #g2
             Object(Matching, "game/DbgScene_CopyMatrix3x4Transpose.c"),  #g2
             Object(Matching, "game/Mtx_TransposeToMtx44.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
@@ -1213,7 +1213,6 @@ config.libs = [
             Object(Matching, "game/MJObj_SetColor.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], extab_padding=b""),
             Object(Matching, "game/DisplayBuffer_GetByIndex.c"),
             Object(Matching, "game/TexMgr_Apply.c", extab_padding=b"\x00\x00"),
-            Object(Matching, "game/KartFx.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/VfxSpritePopup.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/CelebPop17Update.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/CelebPop17Spawn.cpp", extra_cflags=["-Cpp_exceptions on"]),
@@ -2670,7 +2669,6 @@ def _inject_data_align4_weak_tus() -> None:
 SDATA2_ALIGN4_TUS = [
     "game/Terrain_FlagsToDebugString",
     "game/ENo3D",
-    "game/DrawEffectKartFx",
     "sysdolphin/baselib/tobj_mtx_pool_nm",
 ]
 
