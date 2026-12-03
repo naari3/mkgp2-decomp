@@ -5252,6 +5252,7 @@
     "sZone": "lbl_8036CE0C"
   },
   "src/game/mapeffect/Cave16ACtor.cpp": {
+    "__dt__10RainScreenFv": "RainScreen_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__RTTI__16clMapEffectParts": "data_80490FE0_data_806CFA18",
     "@174": "global:lbl_8036D4CC",
