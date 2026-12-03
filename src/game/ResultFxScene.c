@@ -329,7 +329,7 @@ clCSPartsConquer::clCSPartsConquer() {
     }
     tm.mode = 1;
     TexMgr_SetAlign(&tm, 1);
-    tm.fade = -3.0f;
+    tm.spacing = -3.0f;
     tm.color = 0xE0E02000;
     TexMgr_SetPos(&tm, 320.0f, 326.0f);
     TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x5C, -1), Cup_GetName(g_cupId, -1));

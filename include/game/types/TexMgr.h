@@ -7,7 +7,7 @@ struct TexMgr {
     unsigned char pad1C[4];
     unsigned int color;
     unsigned char pad24[0x208];
-    float fade;
+    float spacing; /* 0x22C letter spacing: -2 for Japanese, -2.5 otherwise in the character select */
     TexMgr();
     ~TexMgr() {}
     void SetColor(unsigned int c) {
