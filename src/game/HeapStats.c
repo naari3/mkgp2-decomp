@@ -76,7 +76,7 @@ extern void *__OSCurrHeap;
 extern BootTimer *g_bootTimer;
 extern int BootStateStruct_RefreshIfDue_bss_806D0FA4;
 extern signed char BootStateStruct_RefreshIfDue_bss_806D0FA8;
-extern void *lbl_806D1880;
+extern void *g_displayContext;
 extern const float lbl_806D2294;
 extern const float lbl_806D22B4;
 extern const char lbl_802E8F48[];

@@ -121,7 +121,7 @@ extern const char lbl_806D22AC[4];
 extern char g_backupBufferTexture[];
 extern BootVI HSD_VIData;
 extern BootColor g_frameClearColor;
-extern void *g_cardTaskManager, *lbl_806D1880, *lbl_806D12DC;
+extern void *g_cardTaskManager, *g_displayContext, *lbl_806D12DC;
 extern char *lbl_806D0FC8;
 extern unsigned int BootDispatcher_bss_806D0FCC, BootDispatcher_bss_806D0FD0, BootDispatcher_bss_806D0FD4;
 extern const char lbl_806D2290[4];
@@ -225,13 +225,13 @@ public:
     void *display;
     BootNotice() {
         remaining=599;
-        if (!lbl_806D1880) lbl_806D1880=new BootDisplay;
-        display=lbl_806D1880;
+        if (!g_displayContext) g_displayContext=new BootDisplay;
+        display=g_displayContext;
     }
     ~BootNotice() {
-        if (!lbl_806D1880) {
-            DisplayContext_Dtor(lbl_806D1880,1);
-            lbl_806D1880=0;
+        if (!g_displayContext) {
+            DisplayContext_Dtor(g_displayContext,1);
+            g_displayContext=0;
         }
     }
     unsigned char Done() {

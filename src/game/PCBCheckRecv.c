@@ -941,7 +941,7 @@ C_REGION_BEGIN
  *
  * Behaviour:
  *   - if (g_BootNoticeArm == 0) return 0;            (PCBCheckRecv_bss_806D11B8)
- *   - if (g_BootNoticeOverlay == 0)                  (lbl_806D1880)
+ *   - if (g_BootNoticeOverlay == 0)                  (g_displayContext)
  *         DisplayContext_Dtor(g_BootNoticeOverlay, 1);       (cleanup, value is 0)
  *         g_BootNoticeOverlay = 0;                   (dead store: emitted)
  *   - g_BootNoticeArm = 0;
@@ -954,7 +954,7 @@ C_REGION_BEGIN
  */
 
 extern unsigned int PCBCheckRecv_bss_806D11B8;   // .sbss size 0x4: notice-arm flag
-extern unsigned int lbl_806D1880;   // .sbss size 0x8: notice overlay alloc slot
+extern unsigned int g_displayContext;   // .sbss size 0x8: notice overlay alloc slot
 extern void DisplayContext_Dtor(unsigned int p, int q);
 extern void SetSyncTarget(int target);
 
@@ -962,9 +962,9 @@ int BootNotice_CheckEnterCondition(void) {
     if (PCBCheckRecv_bss_806D11B8 == 0) {
         return 0;
     }
-    if (lbl_806D1880 == 0) {
-        DisplayContext_Dtor(lbl_806D1880, 1);
-        lbl_806D1880 = 0;
+    if (g_displayContext == 0) {
+        DisplayContext_Dtor(g_displayContext, 1);
+        g_displayContext = 0;
     }
     PCBCheckRecv_bss_806D11B8 = 0;
     SetSyncTarget(2);
@@ -986,7 +986,7 @@ int BootNotice_CheckEnterCondition(void) {
  * and arms the 0xE10 (3600-frame / 60 s) wait counter.
  *
  *   - if (g_BootPCBCheckArm != 0) return 0;            (PCBCheckRecv_bss_806D11B8 -- gate)
- *   - if (g_BootPCBCheckBuf == 0) {                    (lbl_806D1880)
+ *   - if (g_BootPCBCheckBuf == 0) {                    (g_displayContext)
  *         buf = Alloc(0xD8);
  *         if (buf != 0) DisplayContext_Init();
  *         g_BootPCBCheckBuf = buf;
@@ -1015,7 +1015,7 @@ extern void MemoryManager_TimedFree(void *);
 
 extern unsigned int PCBCheckRecv_bss_806D11B8;   // .sbss size 0x4: gate (init done flag, holds buf ptr)
 extern unsigned int PCBCheckRecv_bss_806D11BC;   // .sbss size 0x4: 60s wait counter
-extern unsigned int lbl_806D1880;   // .sbss size 0x8: allocated state buffer ptr
+extern unsigned int g_displayContext;   // .sbss size 0x8: allocated state buffer ptr
 extern unsigned int g_pcbListener;  // .sbss size 0x4: PCB listener handle
 
 /* --- forward decl --- */
@@ -1034,11 +1034,11 @@ extern "C" int BootPCBCheck_Init(void) {
     if (PCBCheckRecv_bss_806D11B8 != 0) {
         return 0;
     }
-    if (lbl_806D1880 == 0) {
-        lbl_806D1880 = (unsigned int)new DisplayContext;
+    if (g_displayContext == 0) {
+        g_displayContext = (unsigned int)new DisplayContext;
     }
-    PCBCheckRecv_bss_806D11B8 = lbl_806D1880;
-    if (lbl_806D1880 == 0) {
+    PCBCheckRecv_bss_806D11B8 = g_displayContext;
+    if (g_displayContext == 0) {
         return 0;
     }
     SetSyncTarget(0x36);

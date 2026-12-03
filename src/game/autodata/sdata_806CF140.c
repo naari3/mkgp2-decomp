@@ -34,8 +34,8 @@ extern char lbl_806D4748[];
 
 
 /* decl: int / unsigned int */
-int lbl_806CF140 = -1;
-int VSMode_Init_data_806CF144 = -1;
+int g_vsMyPcb = -1;
+int g_vsMasterPcb = -1;
 /* decl: unsigned char / unsigned int */
 unk8 VSMode_FrameUpdate_data_806CF148[1] = {
     0x01
