@@ -4606,6 +4606,7 @@
     "@79": "@etb_8000DE74"
   },
   "src/game/clCGameDK.cpp": {
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "s_iconPos": "NkIconPositions",
     "s_lakituFile": "NkLakituFilename",
     "s_coinFile": "NkCoinFilename",
@@ -4698,6 +4699,7 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCGameMR.cpp": {
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__ct__12InputManagerFv": "InputManager_Init",
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
     "__ct__3HUDFi": "HUD_Init",

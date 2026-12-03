@@ -769,8 +769,8 @@ inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trail
 
 
 inline clCGameCoinBase::~clCGameCoinBase() {
-    Object_DtorWithGXSync(model, 1);
-    Object_DtorWithGXSync(trailModel, 1);
+    delete model;
+    delete trailModel;
 }
 
 struct clCGameMRCoin : clCGameCoinBase {
