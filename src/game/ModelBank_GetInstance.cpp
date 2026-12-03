@@ -73,39 +73,33 @@ static const void *const selectModels[13] = {select_803BF9D0, select_803BF9E4, s
 SHARED_STATIC const char destroyLog[] = "clCharSelTank _dt\n";
 static const char createLog[] = "clCharSelTank _ct\n";
 
-struct ModelPair {
-    int id;
-    clNormal3D *obj[2];
-    ModelPair(int n) : id(n) {
-        obj[0] = 0;
-        obj[1] = 0;
-        const void *desc;
-        for (int i = 0; i < 2; i++) {
-            desc = 0;
-            int index = id;
-            if (!obj[i]) {
-                switch (i) {
-                case 0:
-                    if (!(index > -1 && index < 13)) index = 0;
-                    desc = demoModels[index];
-                    break;
-                case 1:
-                    if (!(index > -1 && index < 13)) index = 0;
-                    desc = selectModels[index];
-                    break;
-                }
-                if (desc) obj[i] = new clNormal3D((const char *)desc, 0);
+#include "game/types/ModelBank.h"
+inline ModelPair::ModelPair(int n) : id(n) {
+    obj[0] = 0;
+    obj[1] = 0;
+    const void *desc;
+    for (int i = 0; i < 2; i++) {
+        desc = 0;
+        int index = id;
+        if (!obj[i]) {
+            switch (i) {
+            case 0:
+                if (!(index > -1 && index < 13)) index = 0;
+                desc = demoModels[index];
+                break;
+            case 1:
+                if (!(index > -1 && index < 13)) index = 0;
+                desc = selectModels[index];
+                break;
             }
+            if (desc) obj[i] = new clNormal3D((const char *)desc, 0);
         }
     }
-};
-struct ModelBank {
-    ModelPair *pairs[13];
-    ModelBank() {
-        DebugPrintf(createLog);
-        for (int i = 0; i < 13; i++) pairs[i] = new ModelPair(i);
-    }
-};
+}
+inline ModelBank::ModelBank() {
+    DebugPrintf(createLog);
+    for (int i = 0; i < 13; i++) pairs[i] = new ModelPair(i);
+}
 extern "C" ModelBank *g_modelBank;
 extern "C" ModelBank *ModelBank_GetInstance() {
     if (!g_modelBank) g_modelBank = new ModelBank;

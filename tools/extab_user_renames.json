@@ -5403,8 +5403,6 @@
   "src/game/ModelBank_GetInstance.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "@142": "@etb_80017700",
-    "@143": "@eti_80029108",
     "...rodata.0": "global:lbl_803BF440",
     "animationKeys": "global:lbl_803BF44C",
     "msPacman": "global:lbl_803BF83C",
