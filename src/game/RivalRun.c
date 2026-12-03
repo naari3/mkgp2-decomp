@@ -1629,7 +1629,7 @@ extern struct clShadow *g_raceCamera;
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 
 /* --- function index (1 fns, .text 0x80136BA8..0x80136EA0) ---
- * [  0] 0x80136BA8 size:0x2F8   global RivalRun_Destroy
+ * [  0] 0x80136BA8 size:0x2F8   global __dt__9clCGameRBFv
  */
 
 /* --- native C++ island (deleting-destructor shape, see BiribiriLand.c) --- */

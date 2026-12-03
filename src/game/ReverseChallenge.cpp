@@ -43,7 +43,7 @@ extern unsigned int g_itemBoxManager;
 extern unsigned int __vt__9clCGameWC[];
 
 /* --- function index (1 fns, .text 0x800ACD60..0x800ACFC0) ---
- * [  0] 0x800ACD60 size:0x260   global ReverseChallenge_Dtor
+ * [  0] 0x800ACD60 size:0x260   global __dt__9clCGameWCFv
  */
 
 }

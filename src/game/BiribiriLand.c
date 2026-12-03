@@ -587,7 +587,7 @@ extern unsigned int g_itemBoxManager;
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 
 /* --- function index (1 fns, .text 0x80134D68..0x80134FF0) ---
- * [  0] 0x80134D68 size:0x288   global BiribiriLand_Destroy
+ * [  0] 0x80134D68 size:0x288   global __dt__9clCGamePCFv
  */
 
 /* --- forward decls --- */

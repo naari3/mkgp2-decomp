@@ -554,7 +554,7 @@ void VSMode_Init(void* self_)
 #undef VSMode_FrameUpdate_bss_806D131C
 #undef new
 
-/* ==== BtMode_Dtor ==== */
+/* ==== clGameBattle::~clGameBattle ==== */
 #include "game/BtMode_DtorPrivate.h"
 extern "C" {
 extern void *g_weatherSystem;

@@ -7,10 +7,10 @@
 #include "game/types/hsd_desc.h"
 #include "game/types/RaceParams.h"
 
-extern void GameModeBase_Dtor();
+extern void __dt__10clGameMainFv();
 extern void GameModeBase_FrameUpdate();
 extern void GameModeBase_FrameUpdate2();
-extern void RaceScene_Dtor();
+extern void __dt__12clGameSingleFv();
 extern void RaceScene_FrameUpdate();
 extern void RaceScene_RenderPass();
 extern char data_8040E780_data_806CF168[];
