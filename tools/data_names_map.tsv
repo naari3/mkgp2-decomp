@@ -3783,7 +3783,7 @@ lbl_803F5788	JvsInput_data_803F5788
 lbl_803F57C0	VolumeCalibration_data_803F57C0
 lbl_803F57CC	clCab_vtable_803F57CC
 lbl_803F57E0	g_mjobjClassInfo
-lbl_803F5834	MObj_data_803F5834
+lbl_803F5834	g_modelMObjClassInfo
 lbl_803F5888	g_mobj1ClassInfo
 lbl_803F58E0	clCallback_vtable_803F58E0
 lbl_803F58F0	data_803F57E0_data_803F58F0
