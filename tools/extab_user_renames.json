@@ -10058,6 +10058,7 @@
     "@1322": "@eti_800279BC"
   },
   "src/game/CoinChallenge.cpp": {
+    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__9clCGameYIFv": "MiniGame_CoinChallenge_Init",
     "Update__9clCGameYIFv": "MiniGame_CoinChallenge_Update",
     "Draw__9clCGameYIFv": "MiniGame_CoinChallenge_Destroy",
