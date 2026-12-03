@@ -1,8 +1,23 @@
 #ifndef GAME_TYPES_CLGAMECOINBASE_H
 #define GAME_TYPES_CLGAMECOINBASE_H
 
-/* The owning unit declares CoinShot and clNormal3D before this header. */
+/* The owning unit declares ShotVec (a Vec3 whose Zero() uses the unit's own
+ * 0.0f constant) and clNormal3D before this header. */
 struct clJobRunner;
+
+/* One coin shot and its 20-point trail. */
+struct CoinShotTrail { int age; ShotVec pos; };
+struct CoinShot {
+    int active;
+    int x4;
+    int timer;
+    ShotVec pos;
+    ShotVec vel;
+    float rot;
+    float alpha;
+    CoinShotTrail trail[20];
+};
+
 extern "C" void Object_DtorWithGXSync(void *, int);
 
 struct clCGameCoinBase {

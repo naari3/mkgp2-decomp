@@ -738,17 +738,6 @@ struct PlayerCar : CarObject {
 struct ShotVec : Vec3 {
     void Zero() { x = y = z = lbl_806D72B8; }
 };
-struct CoinShotTrail { int age; ShotVec pos; };
-struct CoinShot {
-    int active;
-    int x4;
-    int timer;
-    ShotVec pos;
-    ShotVec vel;
-    float rot;
-    float alpha;
-    CoinShotTrail trail[20];
-};
 
 #include "game/types/clCGameCoinBase.h"
 
