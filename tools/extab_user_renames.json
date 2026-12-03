@@ -713,11 +713,10 @@
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
     "PushTransform__9GXChannelFPA4_f": "GXChannel_PushTransform",
     "__dt__9GXChannelFv": "dtor_8007D9C4",
-    "__ct__10clKPBubbleFP8BoxJoint": "clKPBubble_ctor",
     "__RTTI__10clKPBubble": "data_80491100_data_806CFA38",
     "__RTTI__16clMapEffectParts": "data_80491100_data_806CFA30",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
-    "__ct__8BoxModelFPCci": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@163": "global:lbl_8036D588",
@@ -820,10 +819,6 @@
   },
   "src/game/mapeffect/mapeffect.cpp": {
     "mapeffect_rodata_80371A34$localstatic3$NewKPZone__Fv": "mapeffect_rodata_80371A34",
-    "__ct__13clDKFallSoundFP8HSD_JObj": "clDKFallSound_ctor",
-    "__ct__10clKPBubbleFP8HSD_JObj": "clKPBubble_ctor",
-    "__ct__10clKPCandleFP8HSD_JObj": "clKPCandle_ctor",
-    "__ct__11clKPThunderFP8HSD_JObj": "clKPThunder_ctor",
     "__ct__9clDNBressFP8HSD_JObj": "__ct__9clDNBressFv",
     "__ct__9clDNFlashFP8HSD_JObj": "__ct__9clDNFlashFv",
     "__ct__21P_MapWaterEffect_InitFv": "MapWaterEffect_Init",
@@ -7329,7 +7324,6 @@
     "@767": "@eti_800200CC"
   },
   "src/game/clKPThunder.cpp": {
-    "__ct__11clKPThunderFP11RenderJoint": "clKPThunder_ctor",
     "__RTTI__16clMapEffectParts": "data_804911C4_data_806CFA88",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
@@ -8854,7 +8848,6 @@
     "@25": "@eti_800211F4"
   },
   "src/game/clDKFallSound.cpp": {
-    "__ct__13clDKFallSoundFP12KiriJoint16A": "clDKFallSound_ctor",
     "__RTTI__16clMapEffectParts": "data_80490FE0_data_806CF9F0",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -9027,7 +9020,6 @@
     "@66": "global:lbl_8036D640",
     "@78": "global:lbl_8036D660",
     "@79": "global:lbl_8036D680",
-    "__ct__10clKPCandleFP12MarkerSource": "clKPCandle_ctor",
     "__RTTI__16clMapEffectParts": "data_80491100_data_806CFA40",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",

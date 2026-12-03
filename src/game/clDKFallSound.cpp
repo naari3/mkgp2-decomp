@@ -3,14 +3,13 @@
 #include "game/types/clMapEffectParts.h"
 
 void operator delete(void *) throw();
-struct KiriJoint16A;
 struct clDKFallSound : clMapEffectParts {
     Vec3f *positions;
     int count;
     unsigned char playing;
     virtual ~clDKFallSound();
     virtual void Update();
-    clDKFallSound(KiriJoint16A *);
+    clDKFallSound(HSD_JObj *);
 };
 extern "C" {
 unsigned char SoundMgr_PlaySE(int);
@@ -21,38 +20,29 @@ void DebugPrintf(const char *, ...);
 void *AllocArray(unsigned long);
 }
 
-struct KiriJoint16A {
-    char pad[8];
-    KiriJoint16A *next;
-    KiriJoint16A *parent;
-    KiriJoint16A *child;
-    unsigned int flags;
-    char pad18[0x2c];
-    float mtx[3][4];
-};
 extern "C" {
 extern char lbl_806D8A30[7], lbl_806D8A38[5];
 extern const char lbl_8036C9D8[];
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
 }
-static inline unsigned char Dirty(KiriJoint16A *j) {
+static inline unsigned char Dirty(HSD_JObj *j) {
     if (!j) __assert(lbl_806D8A30, 0x25d, lbl_806D8A38);
     unsigned char ret=0;
     if (!(j->flags & 0x800000) && (j->flags & 0x40)) ret=1;
     return ret;
 }
-static inline float (*Matrix(KiriJoint16A *j))[4] {
+static inline float (*Matrix(HSD_JObj *j))[4] {
     if (!j) __assert(lbl_806D8A30, 0x47c, lbl_806D8A38);
-    if (j && Dirty(j)) HSD_JObjSetupMatrixSub((HSD_JObj *)j);
+    if (j && Dirty(j)) HSD_JObjSetupMatrixSub(j);
     return j->mtx;
 }
-clDKFallSound::clDKFallSound(KiriJoint16A *root) {
+clDKFallSound::clDKFallSound(HSD_JObj *root) {
     DebugPrintf(" CreateMapEffect : clDKFallSound\n");
     positions = 0;
     count = 0;
     playing = 0;
     if (!root) return;
-    KiriJoint16A *j;
+    HSD_JObj *j;
     for (j=(root == 0 ? 0 : root->child); j; j=(j == 0 ? 0 : j->next)) count++;
     if (count) {
         positions=(Vec3f *)AllocArray(count * sizeof(Vec3f));

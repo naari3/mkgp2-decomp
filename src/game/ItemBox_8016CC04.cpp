@@ -17,7 +17,7 @@ void MemoryManager_Free(void *);
 void MemoryManager_TimedFree(void *);
 void DebugPrintf(const char *, ...);
 
-void HSD_DObjClearFlags(BoxDObj *, int);
+void HSD_DObjClearFlags(HSD_DObj *, int);
 
 unsigned char Cull_SphereVisible(Vec3f *, float);
 void Object_SetJObjPositionVec(void *, Vec3f *);
@@ -31,25 +31,25 @@ void PSMTXScale(Mtx, float, float, float);
 
 }
 
-clKPBubble::clKPBubble(BoxJoint *root) {
-    BoxJoint *j;
+clKPBubble::clKPBubble(HSD_JObj *root) {
+    HSD_JObj *j;
     int i;
-    BoxJoint *p;
+    HSD_JObj *p;
     int k;
-    BoxDObj *d;
+    HSD_DObj *d;
     DebugPrintf(" CreateMapEffect : clKPBubble\n");
     sound = 0; modelA = 0; modelB = 0; archive = 0;
     nodes = 0; selected = 0; slots = 0; count = 0;
-    modelA = new BoxModel("red_sphere.dat", 0);
-    modelB = new BoxModel("bubble_fire.dat", 0);
-    archive = new BoxModel("bubble_fire_drop.dat", 0);
+    modelA = new clNormal3D("red_sphere.dat", 0);
+    modelB = new clNormal3D("bubble_fire.dat", 0);
+    archive = new clNormal3D("bubble_fire_drop.dat", 0);
     if (!modelA || !modelB || !archive) return;
     Object_SetJObjScaleXYZ(modelA,lbl_806D8B30,lbl_806D8B30,lbl_806D8B30);
     Object_SetJObjScaleXYZ(modelB,lbl_806D8B30,lbl_806D8B30,lbl_806D8B30);
     HSD_JObjSetFlags(Archive_GetRootJObj(archive),0x200);
     nodes = HSD_JObjGetDObj(Archive_GetRootJObj(modelB));
     for (d = nodes; d; d = d->next) HSD_DObjSetFlags(d,1);
-    for (BoxJoint *j = (root == 0 ? 0 : root->child); j; j = j->next) ++count;
+    for (HSD_JObj *j = (root == 0 ? 0 : root->child); j; j = j->next) ++count;
     if (count == 0) return;
     slots = (BoxSlot *)AllocArray(count * sizeof(BoxSlot));
     if (!slots) { count = 0; return; }
@@ -62,11 +62,11 @@ clKPBubble::clKPBubble(BoxJoint *root) {
         for (; p; p = p->next, ++k) {
             if (k > 3) break;
             if (!p) __assert(lbl_806D8B34,0x3f1,lbl_806D8B3C);
-            slots[i].points[k].x = p->pos.x;
+            slots[i].points[k].x = p->translate.x;
             if (!p) __assert(lbl_806D8B34,0x3fd,lbl_806D8B3C);
-            slots[i].points[k].y = p->pos.y;
+            slots[i].points[k].y = p->translate.y;
             if (!p) __assert(lbl_806D8B34,0x409,lbl_806D8B3C);
-            slots[i].points[k].z = p->pos.z;
+            slots[i].points[k].z = p->translate.z;
         }
         slots[i].pos.x = lbl_806D8B0C;
         slots[i].pos.y = lbl_806D8B0C;
@@ -174,7 +174,7 @@ void clKPBubble::Update() {
 void clKPBubble::Draw() {
     int n;
     BoxSlot *it;
-    BoxDObj *node;
+    HSD_DObj *node;
     int i;
 
     if (count == 0) {
@@ -216,7 +216,7 @@ void clKPBubble::Draw() {
         }
     }
 
-    GXChannel ch((HSD_JObj *)Archive_GetRootJObj(archive), (HSD_DObj *)HSD_JObjGetDObj(Archive_GetRootJObj(archive)), 0x40000000, 1);
+    GXChannel ch(Archive_GetRootJObj(archive), HSD_JObjGetDObj(Archive_GetRootJObj(archive)), 0x40000000, 1);
 
     for (it = slots; it <= &slots[count - 1]; it++) {
         for (i = 0; i < 10; i++) {
