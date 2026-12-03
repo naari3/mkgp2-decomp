@@ -102,52 +102,10 @@ short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 
 }
 }
-namespace course_draw {
 extern "C" {
-typedef struct Sprite Sprite;
-typedef struct ResCtrl ResCtrl;
-
-typedef struct OptSprite {
-    Sprite *sprite;
-    unsigned char visible;
-} OptSprite;
-
-
-typedef struct ItemSlot {
-    Sprite *sprite;
-    int pad4;
-} ItemSlot;
-
-typedef struct ItemSelectView {
-    char pad000[8];
-    int selected;
-    char pad00C[0x24 - 0xC];
-    ItemSlot items[18];
-    Sprite *bg;
-    Sprite *frame;
-    Sprite *title;
-    Sprite *cursor;
-    Sprite *arrowL;
-    Sprite *arrowR;
-    char pad0CC[0xD4 - 0xCC];
-    char fade[0x12C - 0xD4];
-    Sprite *help;
-    Sprite *timer;
-    OptSprite *badge;
-    Sprite *extra0;
-    Sprite *extra1;
-    unsigned char showExtra0;
-    unsigned char showExtra1;
-    char pad142[2];
-    CourseIcon *players[4];
-    CourseBanner *banner;
-} ItemSelectView;
-
 extern int g_gameMode;
-extern void SpriteAnim_Draw(Sprite *s);
-extern void SpriteHandle_DrawOnce(void *ctrl, int layer);
-
-}
+void SpriteAnim_Draw(CourseSprite *s);
+void SpriteHandle_DrawOnce(void *ctrl, int layer);
 }
 #include "game/clFlowCourse_Update_private.h"
 namespace course_update {
@@ -893,70 +851,64 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
 #pragma pop
 
 }
-namespace course_draw {
-extern "C" {
-void Draw__12clFlowCourseFv(ItemSelectView *self)
-{
+void CourseFlow::Draw() {
     CourseBanner *b;
     int i;
     int j;
 
-    if (self->bg != 0) {
-        SpriteAnim_Draw(self->bg);
+    if (left != 0) {
+        SpriteAnim_Draw(left);
     }
-    if (self->frame != 0) {
-        SpriteAnim_Draw(self->frame);
+    if (right != 0) {
+        SpriteAnim_Draw(right);
     }
-    if (self->arrowL != 0) {
-        SpriteAnim_Draw(self->arrowL);
+    if (cupName != 0) {
+        SpriteAnim_Draw(cupName);
     }
-    if (self->title != 0) {
-        SpriteAnim_Draw(self->title);
+    if (pageHintA != 0) {
+        SpriteAnim_Draw(pageHintA);
     }
-    if (self->cursor != 0) {
-        SpriteAnim_Draw(self->cursor);
+    if (pageHintB != 0) {
+        SpriteAnim_Draw(pageHintB);
     }
-    if (self->arrowR != 0) {
-        SpriteAnim_Draw(self->arrowR);
+    if (map != 0) {
+        SpriteAnim_Draw(map);
     }
-    if (self->help != 0) {
-        SpriteAnim_Draw(self->help);
+    if (leftFrame != 0) {
+        SpriteAnim_Draw(leftFrame);
     }
-    if (self->timer != 0) {
-        SpriteAnim_Draw(self->timer);
+    if (rightFrame != 0) {
+        SpriteAnim_Draw(rightFrame);
     }
-    SpriteHandle_DrawOnce(self->fade, 5);
-    if (self->badge != 0 && self->badge->visible) {
-        SpriteAnim_Draw(self->badge->sprite);
+    SpriteHandle_DrawOnce(&preview, 5);
+    if (pulse != 0 && pulse->active) {
+        SpriteAnim_Draw(pulse->sprite);
     }
     for (i = 0; i < 18; i++) {
-        if (i != self->selected && self->items[i].sprite != 0) {
-            SpriteAnim_Draw(self->items[i].sprite);
+        if (i != selection && slots[i].sprite != 0) {
+            SpriteAnim_Draw(slots[i].sprite);
         }
     }
-    if (self->items[self->selected].sprite != 0) {
-        SpriteAnim_Draw(self->items[self->selected].sprite);
+    if (slots[selection].sprite != 0) {
+        SpriteAnim_Draw(slots[selection].sprite);
     }
-    if (self->extra0 != 0 && self->showExtra0) {
-        SpriteAnim_Draw(self->extra0);
+    if (prevArrow != 0 && prevArrowShown) {
+        SpriteAnim_Draw(prevArrow);
     }
-    if (self->extra1 != 0 && self->showExtra1) {
-        SpriteAnim_Draw(self->extra1);
+    if (nextArrow != 0 && nextArrowShown) {
+        SpriteAnim_Draw(nextArrow);
     }
     if (g_gameMode == 2) {
         for (j = 0; j < 4; j++) {
-            SpriteHandle_DrawOnce(self->players[j], self->players[j]->layer);
+            SpriteHandle_DrawOnce(icons[j], icons[j]->layer);
         }
-        b = self->banner;
+        b = banner;
         if (b != 0 && b->state != 3) {
             SpriteHandle_DrawOnce(&b->main, 6);
             SpriteHandle_DrawOnce(&b->labels[0], 6);
             SpriteHandle_DrawOnce(&b->labels[1], 6);
         }
     }
-}
-
-}
 }
 namespace course_rows {
 extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
