@@ -3,6 +3,7 @@
 #include "game/types/clSceneInterface.h"
 #include "game/types/clMnTaskInterface.h"
 #include "game/types/clMnSetting.h"
+#include "game/types/clMnCardT02.h"
 
 extern "C" {
 extern int lbl_806D19B8, lbl_806D0108, lbl_806D00C8;
@@ -35,8 +36,6 @@ struct CardInput {
     virtual unsigned char Pressed(int);
 };
 struct StepSeq { void Add(void *, int); };
-struct Obj801FA6A4 { char pad[0x48]; Obj801FA6A4(int,int); };
-struct Obj801FA864 { char pad[0x48]; Obj801FA864(int,int); };
 extern "C" {
 extern const int lbl_806DA860;
 extern int lbl_803BFF40[], lbl_806D00D0, lbl_806D00D8, lbl_806D00E0, lbl_806D00F0, lbl_806D00F8, lbl_806D0100;
@@ -110,7 +109,7 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
     } else if (Sci2Card_GetUnpackStatusCode() == 5) {
         /* Reusing the dead mode slot reproduces the original register choice. */
         mode = (int)self->seq.p;
-        ((StepSeq *)mode)->Add(new Obj801FA864(0, 4), 0x28);
+        ((StepSeq *)mode)->Add(new clMnCardT02(0, 4), 0x28);
     } else {
         StepSeq *seq = (StepSeq *)self->seq.p;
         seq->Add(clMnCardT00_Create(2), 0x28);
@@ -134,7 +133,7 @@ void clMnCardT0::Advance() { clMnCardT0 *self = this;
                 if ((int)p == 2) self->state = 8;
                 else {
                     p = self->seq.p;
-                    ((StepSeq *)p)->Add(new Obj801FA6A4(0, 4), 0);
+                    ((StepSeq *)p)->Add(new clMnCardT02(0, 4), 0);
                     clMnLabel_Select(0x10);
                     self->state = 5;
                 }
