@@ -15,7 +15,7 @@ void JobRunner_GetInstance(void);
 
 struct clMnCardInfo {
     virtual ~clMnCardInfo() {}
-    int x4;
+    int checkCount;
     int x8;
     u8 xc;
     u8 a1[6]; u8 b1[6]; u8 e1[6]; u8 c1[6][4]; u8 d1[6][4]; u8 f1[6][4];
