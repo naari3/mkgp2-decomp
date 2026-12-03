@@ -52,16 +52,8 @@ struct CountText {
 
 #include "game/types/clCSPartsMsgWindow.h"
 struct clCSPartsAppearGhost;
-class StrDigit : public clCSParts {
-public:
-    StrDigit(char *res);
-};
-
-class StrGauge : public clCSParts {
-public:
-    char pad1C[0xC];
-    StrGauge();
-};
+#include "game/types/clCSPartsResultTimeNum.h"
+#include "game/types/clCSPartsResultStage.h"
 
 #include "game/types/SpritePairOwner.h"
 
@@ -175,20 +167,20 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     time = g_totalRaceTime;
     f30 = lbl_806D7E00;
     rank = TaRecord_GetLastInsertedRank();
-    f28 = fn_80169DF0();
+    noRecord = fn_80169DF0();
     ghostAppeared = RoundResult_GetInstance()[1];
     ghostMsg = 0;
     for (i = 0; i < 6; i++) {
         name[i] = 0;
     }
     for (i = 0; i < 9; i++) {
-        char *res = Time_GetClockDigit(8 - i, time) + 0x998;
-        digits[i] = new StrDigit(res);
+        int res = Time_GetClockDigit(8 - i, time) + 0x998;
+        digits[i] = new clCSPartsResultTimeNum(res);
         digits[i]->SetLayer(ly);
         digits[i]->Start();
     }
     text = new CountText(ly, 0);
-    gauge = new StrGauge;
+    gauge = new clCSPartsResultStage;
     f64 = 0;
     gauge->SetLayer(ly);
     box = new SpritePairOwner(0x74, -1, 0x1872, -1, 4);
@@ -243,7 +235,7 @@ void clCSResultTA::Update() {
             self->timer = 0.0f;
             if (self->ghostAppeared == 1) {
                 self->state = 2;
-            } else if (self->f28 == 0) {
+            } else if (self->noRecord == 0) {
                 self->state = 3;
             } else {
                 self->state = 5;
@@ -265,7 +257,7 @@ void clCSResultTA::Update() {
                 self->ghostMsg = 0;
                 self->timer = 0.0f;
                 if (self->rank >= 0 && self->rank < 10) {
-                    if (self->f28 == 0) {
+                    if (self->noRecord == 0) {
                         self->state = 3;
                     } else {
                         self->state = 5;

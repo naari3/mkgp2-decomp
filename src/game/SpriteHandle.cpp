@@ -182,7 +182,7 @@ extern int SpriteHandle_bss_8065B588[600];
 void ResEntry_Release(ResEntry *e);
 unsigned char ResourceSlot_Load(ResEntry *e, int id);
 extern void Alloc();
-extern void FUN_8003b120();
+extern void AllocArray();
 void MemoryManager_TimedFree(void *p);
 void fn_801F6494(void);
 extern unsigned char lbl_806D14FD;

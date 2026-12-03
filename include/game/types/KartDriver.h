@@ -21,13 +21,13 @@ struct KartDriver {
     /* 0x00C */ struct Normal3D *driver;  /* also: character */
     /* 0x010 */ struct Normal3D *animation;
     /* 0x014 */ struct Normal3D *other;
-    /* 0x018 */ struct Normal3D *obj18;  /* also: shadow */
+    /* 0x018 */ struct Normal3D *shadow;  /* mario_shadow_dat model (far table for modes 2/3) */
     /* 0x01C */ struct Normal3D *accessory;
-    /* 0x020 */ struct Normal3D *extra;
+    /* 0x020 */ struct Normal3D *ponytail;  /* Peach only: sPeachPonytailModel */
     /* 0x024 */ struct Normal3D *parts[49];  /* also: slots */
     /* 0x0E8 */ struct HSD_JObj *wheel[4];  /* also: tires */
     /* 0x0F8 */ void *ground[4];
-    /* 0x108 */ void *joint108;
+    /* 0x108 */ void *barJoint;  /* Mametchi kart bar joint (modes 2/3) */
     /* 0x10C */ void *engine;
     /* 0x110 */ void *body;
     /* 0x114 */ void *mufflerL;
@@ -45,14 +45,14 @@ struct KartDriver {
     /* 0x144 */ void *joint144;
     /* 0x148 */ void *joint148;
     /* 0x14C */ void *joint14C;
-    /* 0x150 */ void *extraEnabled;  /* also: joint150 */
-    /* 0x154 */ void *joint154;
-    /* 0x158 */ void *joint158;
-    /* 0x15C */ void *joint15C;
-    /* 0x160 */ void *joint160;
-    /* 0x164 */ struct HSD_JObj *joint164;
-    /* 0x168 */ struct HSD_JObj *joint_168;  /* also: joint168 */
-    /* 0x16C */ struct HSD_JObj *joint16C;
+    /* 0x150 */ void *ponytailJoint;  /* Peach only; nonzero also enables drawing ponytail */
+    /* 0x154 */ void *positionJoint;  /* mario_cart_position_joint (modes 2/3) */
+    /* 0x158 */ void *headHappyJoint;  /* Mametchi head variants, shown/hidden by face */
+    /* 0x15C */ void *headNormalJoint;
+    /* 0x160 */ void *headSadJoint;
+    /* 0x164 */ struct HSD_JObj *suspensionJoint;  /* Waluigi kart suspension (modes 2/3) */
+    /* 0x168 */ struct HSD_JObj *propellerJoint;  /* Monster kart; spun through baseRotZ */
+    /* 0x16C */ struct HSD_JObj *wingJoint;  /* Monster kart wing */
     /* 0x170 */ float baseRotZ;
     /* 0x174 */ unsigned char showAccessory;
     /* 0x175 */ unsigned char pad_175[0x3];
@@ -108,9 +108,9 @@ struct KartDriver {
     /* 0x318 */ float a318;
     /* 0x31C */ float a31C;
     /* 0x320 */ float a320;
-    /* 0x324 */ float a324;
-    /* 0x328 */ float a328;
-    /* 0x32C */ struct EffectState *a32C;
+    /* 0x324 */ float engineRestY;  /* the engine joint's Y translation after Init (joint 8) */
+    /* 0x328 */ float bodyRestY;  /* the body joint's Y translation after Init (joint 9) */
+    /* 0x32C */ struct EffectState *effectState;
     /* 0x330 */ unsigned char pad_330[0x8];
     /* 0x338 */ float velocity[3];
     /* 0x344 */ struct DriverTail *tail;

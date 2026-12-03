@@ -244,24 +244,6 @@ struct HsdRefObj {
     unsigned short ref;
 };
 
-struct RaceScene {
-    void *__vt__9clCGameKP;
-    void *lakitu;          /* 0x04 */
-    void *jyugemuFlag;     /* 0x08 */
-    void *jyugemuReverse;  /* 0x0C */
-    void *lapBanner;       /* 0x10 */
-    void *environment;     /* 0x14 */
-    void *pad18;
-    Deletable *camera;     /* 0x1C */
-    void *pad20[2];
-    Deletable *shadow;     /* 0x28 */
-    void *hud;             /* 0x2C */
-    void *pad30;
-    void *ai;              /* 0x34 */
-    void *hud38;           /* 0x38 */
-    void *overlay;         /* 0x3C */
-};
-
 extern "C" {
 #ifdef __MWERKS__
 extern char TaMode_FrameUpdate_rodata_80321980[];
@@ -425,7 +407,7 @@ TaMode::TaMode() {
     environment = new EnvironmentMgr;
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     TaMode_FrameUpdate_bss_806D13C8 = HSD_LObjLoadDesc(GetCourseDataPtr());
-    camera = new RaceCamera (lbl_806D483C, lbl_806D4838, 0x200, 0x200, TaMode_FrameUpdate_bss_806D13C8);
+    camera = new clShadow(lbl_806D483C, lbl_806D4838, 0x200, 0x200, TaMode_FrameUpdate_bss_806D13C8);
     SetActiveCamera(0, camera);
     g_raceCamera = camera;
     ProcessSystemTick("OK shadow!");
@@ -506,8 +488,8 @@ TaMode::TaMode() {
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;
-    ai = 0;
-    flag38 = 0;
+    finishFrames = 0;
+    demoCamera = 0;
     g_bestLapTime = lbl_806D4830;
     g_currentLapTime = lbl_806D4830;
     g_totalRaceTime = lbl_806D4830;
@@ -559,7 +541,6 @@ TaMode::TaMode() {
 TaMode::~TaMode()
 {
     using namespace tadtor;
-    tadtor::RaceScene *self = (tadtor::RaceScene *)this;
 
     if (tadtor::g_weatherSystem != 0) {
         WeatherSystem_Dtor(tadtor::g_weatherSystem, 1);
@@ -574,21 +555,21 @@ TaMode::~TaMode()
     tadtor::TaMode_FrameUpdate_bss_806D1390 = 0;
     tadtor::ProcessSystemTick("OK ghost!");
     Tachometer_Destroy();
-    fn_80254134(self->hud, 1);
-    delete self->camera;
-    LakituStart_Dtor(self->lakitu, 1);
-    Jyugemu_Flag_Dtor(self->jyugemuFlag, 1);
-    Jyugemu_ReverseFlag_Dtor(self->jyugemuReverse, 1);
-    LapBannerScene_Dtor(self->lapBanner, 1);
+    fn_80254134(hud, 1);
+    delete scene;
+    LakituStart_Dtor(lakitu, 1);
+    Jyugemu_Flag_Dtor(jyugemuFlag, 1);
+    Jyugemu_ReverseFlag_Dtor(jyugemuReverse, 1);
+    LapBannerScene_Dtor(lapBanner, 1);
     PathParticipantArray_Dtor(tadtor::TaMode_FrameUpdate_bss_806D13A4, 1);
     if (tadtor::g_carObjects[0] != 0) {
         tadtor::g_carObjects[0]->Destroy(1);
     }
-    if (self->shadow != 0) {
-        delete self->shadow;
+    if (camera != 0) {
+        delete camera;
     }
     tadtor::ProcessSystemTick("camera jugemu shadow free!");
-    CourseEnvironment_Dtor(self->environment, 1);
+    CourseEnvironment_Dtor(environment, 1);
     fn_8023E808(tadtor::g_taSound, 1);
     tadtor::ProcessSystemTick("map free!");
     if (tadtor::TaMode_FrameUpdate_bss_806D13C8 != 0) {
@@ -599,14 +580,14 @@ TaMode::~TaMode()
     VfxSlotMgr_Shutdown();
     tadtor::RankingTable_Init(tadtor::GetRaceContextPtr());
     ClRomTable_PurgeAll();
-    self->lakitu = 0;
-    self->jyugemuFlag = 0;
-    self->jyugemuReverse = 0;
-    self->lapBanner = 0;
+    lakitu = 0;
+    jyugemuFlag = 0;
+    jyugemuReverse = 0;
+    lapBanner = 0;
     tadtor::g_carObjects[0] = 0;
     tadtor::TaMode_FrameUpdate_bss_806D13A4 = 0;
-    self->camera = 0;
-    self->environment = 0;
+    scene = 0;
+    environment = 0;
     tadtor::g_taSound = 0;
     tadtor::SetPlayerCarObject(0);
     delete g_itemBoxManager;
@@ -631,7 +612,6 @@ int TaMode::FrameUpdate()
     using tafu::CarObject_GetRenderObj;
     using tafu::CarObject_GetTransformMatrix;
     using tafu::fn_8023E1E4;
-    RaceScene *self = (RaceScene *)this;
     InputPlayer *pad = InputMgr_GetPlayer(GetInputManager(), 0);
     if (tafu::g_sceneTransitionTimer > 0 && --tafu::g_sceneTransitionTimer == 0) {
         tafu::SetSyncTarget(0x2d);
@@ -756,8 +736,8 @@ int TaMode::FrameUpdate()
         }
     }
     if (!tafu::lbl_806D13A1) tafu::lbl_806D13A1 = 1;
-    if (self->demoCamera) {
-        Object_SetByte10_Return1(self->scene, 0);
+    if (demoCamera) {
+        Object_SetByte10_Return1(scene, 0);
         TaBookend *book = TaMode_GetDemoCameraBookend();
         if (book) {
             Vec direction;
@@ -766,8 +746,8 @@ int TaMode::FrameUpdate()
             direction.x = 1000.0f * direction.x + book->target.x;
             direction.y = 100.0f + (1000.0f * direction.y + book->target.y);
             direction.z = 1000.0f * direction.z + book->target.z;
-            CObj_LoadIntoGX(self->scene, &direction);
-            CObj_ApplyViewport(self->scene, &book->target);
+            CObj_LoadIntoGX(scene, &direction);
+            CObj_ApplyViewport(scene, &book->target);
         }
         camera = tafu::g_raceCamera;
         SceneRender_SetViewportRect(camera,
@@ -777,40 +757,40 @@ int TaMode::FrameUpdate()
             CarObject_GetTransformMatrix(tafu::g_carObjects[0])[8],
             CarObject_GetTransformMatrix(tafu::g_carObjects[0])[9],
             CarObject_GetTransformMatrix(tafu::g_carObjects[0])[10]);
-    } else KartItem_UpdateShadowBillboardAndViewport(tafu::g_carObjects[0], self->scene, 0);
+    } else KartItem_UpdateShadowBillboardAndViewport(tafu::g_carObjects[0], scene, 0);
     Fog_UpdateFromCourseScene3D();
     PathManager_UpdateAll(tafu::TaMode_FrameUpdate_bss_806D13A4);
-    LakituStart_UpdateCountdown(self->lakitu);
-    Jyugemu_Flag_Tick(self->jyugemuFlag);
-    Jyugemu_ReverseFlag_Tick(self->jyugemuReverse);
-    LapBannerScene_UpdateAndDriveAnim(self->lapBanner);
-    CourseEnvironment_UpdateAndCullZones_Timed(self->environment);
-    CObj_LoadProjMatrix(self->scene, &TaMode_FrameUpdate_bss_805D2B28);
-    CObj_ApplyScissor(self->scene, &TaMode_FrameUpdate_bss_805D2B34);
+    LakituStart_UpdateCountdown(lakitu);
+    Jyugemu_Flag_Tick(jyugemuFlag);
+    Jyugemu_ReverseFlag_Tick(jyugemuReverse);
+    LapBannerScene_UpdateAndDriveAnim(lapBanner);
+    CourseEnvironment_UpdateAndCullZones_Timed(environment);
+    CObj_LoadProjMatrix(scene, &TaMode_FrameUpdate_bss_805D2B28);
+    CObj_ApplyScissor(scene, &TaMode_FrameUpdate_bss_805D2B34);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(TaMode_FrameUpdate_bss_805D2B28, TaMode_FrameUpdate_bss_805D2B34);
     if (g_rendererGateFlag == 1 && IsRaceStarted() == 1 && !tafu::g_raceEnded && tafu::g_raceTimeRemaining > 0.0f) {
         tafu::g_raceTimeRemaining -= 0.016666668f;
         if (tafu::g_raceTimeRemaining <= 0.0f) {
             tafu::g_raceTimeRemaining = 0.0f;
-            HudManager_ShowTimeUp(self->hud);
+            HudManager_ShowTimeUp(hud);
             tafu::g_sceneTransitionTimer = 180;
             WeatherSystem_OnFinish(0);
         }
     }
     Tachometer_RenderDigits();
-    HUD_SetCurrentLap(self->hud, tafu::g_currentLap);
-    HudManager_SetSpeed(self->hud, tafu::g_raceTimeRemaining);
-    fn_80253EBC(self->hud, 100.0f * CarObject_CalcSpeedRatio(tafu::g_carObjects[0]));
-    fn_80253EC0(self->hud, KartItem_GetCurrentSpeedWithBonus(tafu::g_carObjects[0]));
-    HudManager_SetLapScale(self->hud, tafu::g_currentLapTime);
-    fn_80253F2C(self->hud, tafu::g_bestLapTime);
-    HUD_SetRacePosition(self->hud, tafu::g_finalRacePosition);
-    HudManager_SetCoinCount(self->hud, CarObject_GetRenderObj(tafu::g_carObjects[0])->coins);
+    HUD_SetCurrentLap(hud, tafu::g_currentLap);
+    HudManager_SetSpeed(hud, tafu::g_raceTimeRemaining);
+    fn_80253EBC(hud, 100.0f * CarObject_CalcSpeedRatio(tafu::g_carObjects[0]));
+    fn_80253EC0(hud, KartItem_GetCurrentSpeedWithBonus(tafu::g_carObjects[0]));
+    HudManager_SetLapScale(hud, tafu::g_currentLapTime);
+    fn_80253F2C(hud, tafu::g_bestLapTime);
+    HUD_SetRacePosition(hud, tafu::g_finalRacePosition);
+    HudManager_SetCoinCount(hud, CarObject_GetRenderObj(tafu::g_carObjects[0])->coins);
     TransitionEffect_Tick(Transition());
     if (!tafu::g_finalLapBannerShown && tafu::g_currentLap >= tafu::g_totalLaps) {
         tafu::g_finalLapBannerShown = 1;
-        fn_80253DF0(self->hud);
+        fn_80253DF0(hud);
     }
     if (0.0f != tafu::g_raceTimeRemaining && tafu::g_raceResultCode == -2) {
         if (tafu::g_currentLap >= tafu::g_totalLaps + 1) {
@@ -820,7 +800,7 @@ int TaMode::FrameUpdate()
             tafu::g_finalRacePosition = ((TaRender *)tafu::g_playerRenderObj)->position;
             tafu::g_raceResultCode = -1;
             int rank = TaRecord_InsertResult(&tafu::g_playerData, tafu::g_playerData.title, tafu::g_playerData.titleParam, tafu::g_playerData.titleName, tafu::GetKartSlotCharId(tafu::TaMode_FrameUpdate_bss_806D13A8), tafu::g_totalRaceTime);
-            Jyugemu_Flag_SetKartDriver(self->jyugemuFlag, CarObject_GetRenderObj(tafu::g_carObjects[0]));
+            Jyugemu_Flag_SetKartDriver(jyugemuFlag, CarObject_GetRenderObj(tafu::g_carObjects[0]));
             if (tafu::g_ccClass == 2) {
                 if (tafu::TaMode_FrameUpdate_bss_806D13A0) {
                     if (tafu::g_finalRacePosition == 0) PlayerProgress_MarkCourseVisited(&tafu::g_playerData);
@@ -840,30 +820,30 @@ int TaMode::FrameUpdate()
                 TitleStats_CaptureRoundContext(stats, rank, tafu::g_totalRaceTime);
                 TitleStats_FinalizeRace_PlayCountThenTitle(stats);
             }
-            HudManager_ShowFinish(self->hud);
-            Object_SetByte10_Return1(self->scene, 1);
+            HudManager_ShowFinish(hud);
+            Object_SetByte10_Return1(scene, 1);
             WeatherSystem_OnFinish(1);
             tafu::g_raceEnded = 1;
             tafu::g_lakituStartAnimDone = 0;
-            ++self->finishFrames;
+            ++finishFrames;
             tafu::TaMode_FrameUpdate_data_806CF19C = tafu::g_totalRaceTime;
         } else if (tafu::g_lapChangePending) {
             if (tafu::g_finalLapBannerShown) {
                 WeatherSystem_OnFinalLap();
-                LapBannerScene_TriggerBannerAnim(self->lapBanner);
+                LapBannerScene_TriggerBannerAnim(lapBanner);
             } else WeatherSystem_OnLap();
             void *stats = TitleStats();
             if (stats) TitleTracker_ResetPerRound(stats, tafu::GetDisplayBufferIndex(), tafu::g_currentLap - 1);
             tafu::g_lapChangePending = 0;
         }
-    } else if (self->finishFrames != 0) {
-        if (++self->finishFrames > 300) self->demoCamera = 1;
-        if (HudManager_ResultOverlayDone(self->hud)) {
+    } else if (finishFrames != 0) {
+        if (++finishFrames > 300) demoCamera = 1;
+        if (HudManager_ResultOverlayDone(hud)) {
             tafu::SetSyncTarget(0x2d);
             return 13;
         }
     }
-    HUD_FrameUpdate(self->hud);
+    HUD_FrameUpdate(hud);
     clItemBoxManager_Update(ItemBoxMgr());
     if (tafu::g_weatherSystem) WeatherSystem_Update(tafu::g_weatherSystem);
     if (!g_ezTopUseMenuSystem && pad->Pressed(0x400) == 1) return 2;

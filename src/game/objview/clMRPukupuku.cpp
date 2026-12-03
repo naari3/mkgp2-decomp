@@ -7,7 +7,7 @@ void *operator new(size_t);
 void operator delete(void *);
 extern "C" {
 void DebugPrintf(const char *, ...);
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
 unsigned char Cull_SphereVisible(Vec3 *, float);
@@ -43,7 +43,7 @@ clMRPukupuku::clMRPukupuku() {
     slots = 0;
     model = new clNormal3D("MRA_puku.dat", 0);
     if (model == 0) return;
-    slots = (PukupukuPlacement *)FUN_8003b120(0x60);
+    slots = (PukupukuPlacement *)AllocArray(0x60);
     if (slots == 0) return;
     for (i = 0; i < 3; i++) {
         slots[i].pos.x = lbl_806D92F4;

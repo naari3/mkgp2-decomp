@@ -1,16 +1,15 @@
 #include "game/types/clMnCardT02.h"
+#include "game/types/clButtonLamp.h"
 #include "game/types/PlayerData.h"
 struct CardInput {
     virtual void v0(); virtual void v1(); virtual float v2();
     virtual void v3(); virtual float v4(); virtual float v5();
     virtual unsigned char Pressed(int);
 };
-struct CardMode { int pad[2]; int light; };
 extern "C" {
 extern const int lbl_806DA860;
 void *GetInputManager();
 CardInput *InputMgr_GetPlayer(void *, int);
-CardMode *PcbLink_GetInstance();
 void MsgPopup_Close();
 void TweenI_Set(clIntCounter *, int, int, int);
 int MsgPopup_GetCurrent();
@@ -41,7 +40,7 @@ unsigned char CreditMgr_TryConfirmPlay(int);
 void UiSE_Decide2();
 void UiSE_SelectChange();
 void clMnSetting_Destroy();
-void clMnSetting_GetInstance();
+struct clMnSetting *clMnSetting_GetInstance();
 void UiSE_CountdownTick(int);
 void PlayerData_ResetForFlow();
 void YesNo_SetPromptActive(int);
@@ -248,9 +247,9 @@ void clMnCardT02::Update() {
         if (input->Pressed(lbl_806DA860)) this->lightTimer = 10;
         if (this->lightTimer > 0) {
             --this->lightTimer;
-            { CardMode *mode = PcbLink_GetInstance(); mode->light = 4; }
+            { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 4; }
         } else {
-            { CardMode *mode = PcbLink_GetInstance(); mode->light = 1; }
+            { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 1; }
         }
     }
     switch (state) {
@@ -277,8 +276,8 @@ void clMnCardT02::Update() {
         this->state = 1;
         break;
     case 1:
-        if (input->Pressed(lbl_806DA860)) { CardMode *mode = PcbLink_GetInstance(); mode->light = 0; }
-        else { CardMode *mode = PcbLink_GetInstance(); mode->light = 1; }
+        if (input->Pressed(lbl_806DA860)) { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 0; }
+        else { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 1; }
         this->fader.p->Step();
         if (this->fader.p->frame >= this->fader.p->duration || input->Pressed(lbl_806DA860)) {
             if (Sci2Card_GetReceiptTestFlag()) {
@@ -293,8 +292,8 @@ void clMnCardT02::Update() {
         }
         break;
     case 2:
-        if (input->Pressed(lbl_806DA860)) { CardMode *mode = PcbLink_GetInstance(); mode->light = 0; }
-        else { CardMode *mode = PcbLink_GetInstance(); mode->light = 1; }
+        if (input->Pressed(lbl_806DA860)) { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 0; }
+        else { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 1; }
         this->fader.p->Step();
         if (this->waitTimer != 0) --this->waitTimer;
         else if (this->fader.p->frame >= this->fader.p->duration || input->Pressed(lbl_806DA860)) {
@@ -352,7 +351,7 @@ void clMnCardT02::Update() {
         }
         break;
     case 8:
-        { CardMode *mode = PcbLink_GetInstance(); mode->light = 0; }
+        { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 0; }
         Eject();
         break;
     case 9:

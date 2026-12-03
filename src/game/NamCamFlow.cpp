@@ -392,11 +392,11 @@ void clEzNamCam2::Update() {
     NamCamBuffers *buffer;
     if (self->finished) return;
     NamCamPlayerInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
-    NamCamSyncState *sync;
+    clButtonLamp *sync;
     switch (self->state) {
     case 0:
         sync = PcbLink_GetInstance();
-        sync->state = 1;
+        sync->mode[0] = 1;
         self->fade->Step();
         if (self->fade->Done()) self->state = 1;
         break;
@@ -405,7 +405,7 @@ void clEzNamCam2::Update() {
         break;
     case 2:
         sync = PcbLink_GetInstance();
-        sync->state = 4;
+        sync->mode[0] = 4;
         self->fade->Step();
         if (self->fade->Done()) {
             self->timer = lbl_806DA858;
@@ -415,7 +415,7 @@ void clEzNamCam2::Update() {
         break;
     case 3:
         sync = PcbLink_GetInstance();
-        sync->state = 0;
+        sync->mode[0] = 0;
         if (self->timer > 0) --self->timer;
         if (input->Pressed(0x2500) || self->timer <= 0) {
             SetSyncTarget(20);
@@ -495,11 +495,11 @@ NamCamImage::NamCamImage() : ready(0),
     display((unsigned char *)new NamCamTexture), scratch(new unsigned char) {}
 
 NamCamBuffers::NamCamBuffers() : size(0x4B000), pixels(0) {
-    pixels = FUN_8003b120(size);
+    pixels = AllocArray(size);
 }
 
 NamCamCapture::NamCamCapture() : image(new NamCamImage), buffers(new NamCamBuffers),
-    ready(0), pixels(FUN_8003b120(0x4B000)) { NamCam_Init(); }
+    ready(0), pixels(AllocArray(0x4B000)) { NamCam_Init(); }
 
 clNamcamMenuInterface::clNamcamMenuInterface(int whichPlayer) : capture(new NamCamCapture),
     player(whichPlayer), fade(new clIntCounter), color(0) {

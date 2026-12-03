@@ -1,17 +1,11 @@
 #pragma cplusplus on
-/* Two-channel status output, with steady and blinking modes. */
-typedef struct StatusOutput {
-    unsigned char enabled;
-    int frame;
-    int mode[2];
-    bool out[2];
-    unsigned char status;
-} StatusOutput;
+/* The button lamps (clButtonLamp): steady and blinking modes. */
+#include "game/types/clButtonLamp.h"
 extern "C" const unsigned char lbl_806DA260, lbl_806DA261;
 extern "C" void *StrPcb_GetInstance(void);
 extern "C" void StrPcb_SetStatusBits(void *, int, int);
 extern "C" void StrPcb_ClearStatusBits(void *, int);
-extern "C" void StatusOutput_Update(StatusOutput *self) {
+extern "C" void StatusOutput_Update(clButtonLamp *self) {
     unsigned int on, off;
     int frame;
     if (self->enabled) {

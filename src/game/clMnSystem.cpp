@@ -19,8 +19,8 @@ static inline int SelectCardMode(CardConfig *cfg) {
 clMnSystem::clMnSystem() : task(0), state(0) {
     CardConfig *cfg;
     PcbLink_GetInstance();
-    DispFlags *d = PcbLink_GetInstance();
-    d->f00 = 1;
+    clButtonLamp *d = PcbLink_GetInstance();
+    d->enabled = 1;
     cfg = RoundResult_GetInstance(clMnSetting_GetInstance());
     if (cfg->f0E == 0) {
         lbl_806D1A30 = 0;
@@ -177,11 +177,11 @@ void clMnSystem::OnTaskDone(int st) {
             if (GetInput() == 0) {
                 CreateInputState();
             }
-            if (clMnSetting_GetInstance()->f194) {
+            if (clMnSetting_GetInstance()->flag194) {
                 role = 0;
                 SetLocalPcbRole(0);
                 {
-                    FlowMgrInfo *st = clMnSetting_GetInstance();
+                    clMnSetting *st = clMnSetting_GetInstance();
                     st->role = 0;
                 }
                 StrPcb_ForceRun_Neutral(StrPcb_GetInstance());

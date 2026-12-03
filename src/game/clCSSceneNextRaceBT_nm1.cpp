@@ -13,15 +13,15 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     t0 = 0;
     timing = 0;
     count = 0;
-    list = new SceneListImpl;
+    list = new clMnTaskManager;
     waiter = 0;
     panel = 0;
     box = 0;
     prompt = 0;
     popup = 0;
     SetInput(1);
-    waiter = new SyncWaiter;
-    SetLayer__21clCSPartsContPlayerBTFi(waiter, 1);
+    waiter = new clCSPartsContPlayerBT;
+    waiter->SetLayer(1);
     panel = new FlowPanel;
     clFlowKart_SetupTextLayout(panel, 0xE);
     FlowPanel_SetPos(panel, lbl_806DB374, lbl_806DB384);

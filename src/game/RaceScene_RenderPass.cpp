@@ -13,7 +13,7 @@
 
 #include "game/types/EnvironmentMgr.h"
 
-#include "game/types/RaceCamera.h"
+#include "game/types/clShadow.h"
 #include "game/types/KartDriver.h"
 
 struct CarObject {
@@ -68,6 +68,7 @@ struct HsdClass {
     void (*destroy)(void *obj);
 };
 #include "game/types/HsdRefObj.h"
+struct HSD_LObj : HsdRefObj {};
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 extern "C" {
@@ -128,7 +129,7 @@ public:
     void *pad18;
     clCamera *scene;
     void *pad20[2];
-    RaceCamera *camera;
+    clShadow *camera;
     RaceHud *hud;
     void *pad30;
     AISystem *ai;
@@ -166,8 +167,8 @@ extern int g_ccClass;
 extern int g_kartVariant;
 extern int g_playerKartSlot;
 extern int g_kartStartSlot;
-extern HsdRefObj *g_raceRenderTarget;
-extern RaceCamera *g_raceCamera;
+extern HSD_LObj *g_raceRenderTarget;
+extern clShadow *g_raceCamera;
 extern CarObject *g_carObjects[4];
 extern ItemSelect *g_itemSelects[4];
 extern PlayerData g_playerData;
@@ -218,8 +219,8 @@ void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
 void *GetCourseDataPtr(void);
-HsdRefObj *HSD_LObjLoadDesc(void *desc);
-void SetActiveCamera(int index, RaceCamera *cam);
+HSD_LObj *HSD_LObjLoadDesc(void *desc);
+void SetActiveCamera(int index, clShadow *cam);
 void *GetRaceContextPtr(void);
 void RankingTable_Init(void *ctx);
 void *GetCourseBgmEntry(void);
@@ -558,7 +559,7 @@ clGameSingle::clGameSingle()
     heap = HeapStats_DumpForTag("map manager", heap);
     g_raceRenderTarget = HSD_LObjLoadDesc(GetCourseDataPtr());
     heap = HeapStats_DumpForTag(lbl_806D4804, heap);
-    camera = new RaceCamera (lbl_806D47E0, lbl_806D47DC, 0x200, 0x200, g_raceRenderTarget);
+    camera = new clShadow(lbl_806D47E0, lbl_806D47DC, 0x200, 0x200, g_raceRenderTarget);
     SetActiveCamera(0, camera);
     g_raceCamera = camera;
     heap = HeapStats_DumpForTag("clGame::shadow()", heap);
@@ -794,7 +795,7 @@ clGameSingle::~clGameSingle()
             ((CarDeletable *)g_carObjects[0])->Destroy(1);
         }
         if (this->camera != 0) {
-            delete (Deletable *)this->camera;
+            delete this->camera;
         }
         CourseEnvironment_Dtor(this->environment, 1);
         ProcessSystemTick("car shadow map free!");

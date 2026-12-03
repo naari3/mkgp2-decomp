@@ -1,0 +1,14 @@
+#ifndef GAME_TYPES_CLCSPARTSWINDOWARROW_H
+#define GAME_TYPES_CLCSPARTSWINDOWARROW_H
+
+/* clCSPartsWindowArrow (game/clCSPartsWindowArrow.cpp): the blinking arrow
+ * (sprite 0x8CD) of the result screens' windows, a clCSParts of four
+ * animation nodes. */
+#include "game/CSParts.h"
+
+struct clCSPartsWindowArrow : clCSParts {
+    clCSPartsWindowArrow();
+    virtual ~clCSPartsWindowArrow();
+};
+
+#endif /* GAME_TYPES_CLCSPARTSWINDOWARROW_H */

@@ -7,12 +7,12 @@ C_REGION_END
 #pragma cplusplus on
 void *operator new(size_t);
 void operator delete(void *);
+struct clTimeupDisp { static void Preload(); };
 extern "C" {
 void DoublyLinkedList_Init(void *list);
 void *memset(void *destination, int value, unsigned long size);
 void clCSResultChallenge_Load(void);
 void clCSResultGP_Load(void);
-void Preload__12clTimeupDispFv(void);
 void clRaceCountNum_Load(void);
 void clCoinDisp_Load(void);
 void fn_80217E9C(void);
@@ -76,7 +76,7 @@ HUDInitView::HUDInitView(int value) : owner(new HUDList)
         clStartNum_Load();
         clStartGo_Load();
         clRaceCountNum_Load();
-        Preload__12clTimeupDispFv();
+        clTimeupDisp::Preload();
         EnemyFace_Preload();
         clTitleDisp2_Load();
         clMrrDisp2_Load();

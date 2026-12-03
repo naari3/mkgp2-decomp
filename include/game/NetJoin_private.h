@@ -1,9 +1,10 @@
 #ifndef NET_JOIN_PRIVATE_H
 #define NET_JOIN_PRIVATE_H
+#include "game/types/clButtonLamp.h"
 /*
  * 0x802253EC..0x80226640: network single-play join scene (__vt__9clCGameKP
  * __vt__19clCSSceneNextRaceBT, base clSceneInterface __vt__16clSceneInterface). Scrolls a "waiting
- * for host" text, waits for the host PCB through a SyncWaiter and lets the
+ * for host" text, waits for the host PCB through a clCSPartsContPlayerBT and lets the
  * player open a coin popup (NetJoinPopup) while waiting.
  */
 
@@ -39,7 +40,7 @@ struct TextSprite {
 
 #include "game/types/SceneObj.h"
 
-#include "game/types/SyncWaiter.h"
+#include "game/types/clCSPartsContPlayerBT.h"
 
 #include "game/types/FlowPanel.h"
 
@@ -47,11 +48,6 @@ struct TextSprite {
 
 #include "game/types/clTimerDisp.h"
 
-struct PcbMode {
-    char pad00[8];
-    int mode;
-    int sub;
-};
 
 struct RankLog;
 
@@ -90,16 +86,12 @@ extern const float lbl_806DB3B0;
 extern const float lbl_806DB3B4;
 extern const float lbl_806DB3B8;
 extern const float lbl_806DB3C8;
-PcbMode *PcbLink_GetInstance(void);
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
 float PcbSyncTable_LookupValueByState(int state);
 void SetPcbScratchFlag_806d11a4(void);
 unsigned char PCBComm_ConfirmHostBattle(void);
 void PlayStats_IncSinglePlayJoin(void);
-int CountFlagged__21clCSPartsContPlayerBTFv(SyncWaiter *w);
-void BeginClose__21clCSPartsContPlayerBTFv(SyncWaiter *w);
-void SetLayer__21clCSPartsContPlayerBTFi(SyncWaiter *w, int a);
 void FlowPanel_Draw(FlowPanel *p);
 void FlowPanel_Update(FlowPanel *p, int pressed);
 void FlowPanel_Destroy(FlowPanel *p, short flag);
@@ -174,13 +166,13 @@ static inline RankLog *GetRankLog() {
 }
 
 static inline void SetPcbMode(int mode) {
-    PcbMode *m = PcbLink_GetInstance();
-    m->mode = mode;
+    clButtonLamp *m = PcbLink_GetInstance();
+    m->mode[0] = mode;
 }
 
 static inline void SetPcbSub(int sub) {
-    PcbMode *m = PcbLink_GetInstance();
-    m->sub = sub;
+    clButtonLamp *m = PcbLink_GetInstance();
+    m->mode[1] = sub;
 }
 
 static inline void SetInput(unsigned char en) {
@@ -220,7 +212,7 @@ struct clCSSceneNextRaceBT : clSceneInterface {
     unsigned char timing;
     int count;
     FlowSceneList *list;
-    SyncWaiter *waiter;
+    clCSPartsContPlayerBT *waiter;
     FlowPanel *panel;
     SpriteBox *box;
     TextSprite *text;

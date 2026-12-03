@@ -13,13 +13,13 @@ public:
     float blinkT;
     int state;
     int rank;
-    unsigned char f28;
+    unsigned char noRecord;   /* fn_80169DF0 (card flag): skip the name entry */
     unsigned char ghostAppeared;
     float time;
     float f30;
     CountText *text;
-    clCSParts *gauge;      /* a StrGauge */
-    clCSParts *digits[9];  /* StrDigit */
+    clCSParts *gauge;      /* clCSPartsResultStage */
+    clCSParts *digits[9];  /* clCSPartsResultTimeNum */
     clCSPartsAppearGhost *ghostMsg;
     int f64;
     SpritePairOwner *box;

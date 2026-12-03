@@ -1,6 +1,18 @@
 #ifndef GAME_TYPES_CLMNSETTING_H
 #define GAME_TYPES_CLMNSETTING_H
 
+/*
+ * clMnSetting (RTTI): the singleton that carries the menu choices of the
+ * card mode (clMnSetting_GetInstance, game/clMnSetting.cpp) on top of the
+ * card's unlock state (clMnCardInfo).
+ */
+typedef unsigned char u8;
+extern "C" {
+void DebugPrintf(const char *, ...);
+void CupRoundTable_GetInstance(void);
+void JobRunner_GetInstance(void);
+}
+
 struct clMnCardInfo {
     virtual ~clMnCardInfo() {}
     int x4;
@@ -12,8 +24,8 @@ struct clMnCardInfo {
     u8 a4[6]; u8 b4[6]; u8 c4[6][4]; u8 d4[6][4]; u8 f4[6][4];
     int x134[6];
     char pad14c[0xC];
-    short x158[6];
-    int x164;
+    short name[6];          /* the card name, copied out by CopyName */
+    int chara;
     clMnCardInfo() { Init(); }
     void Init();
     void CopyName(void *dst);
@@ -30,11 +42,11 @@ struct clMnSetting : clMnCardInfo {
     int variant;
     int pad184;
     int items[3];
-    unsigned char flag194;
+    unsigned char flag194;  /* clMnSystem skips the link and runs alone */
     unsigned char flag195;
     unsigned char flag196;
-    unsigned char flag197;
-    clMnSetting() : flag194(0), flag195(0), flag196(0), flag197(0) {
+    unsigned char classChosen; /* the GP menu took the class from the card */
+    clMnSetting() : flag194(0), flag195(0), flag196(0), classChosen(0) {
         DebugPrintf("clMnSetting _ct\n");
         CupRoundTable_GetInstance();
         JobRunner_GetInstance();

@@ -9,7 +9,7 @@
 
 struct clCSResultChallenge {
     char body[0xA0];
-    clCSResultChallenge(int layer, int a, int b, int id);
+    clCSResultChallenge(int layer, unsigned char active, int mode, int id);
 };
 
 struct clCSResultTA {
@@ -30,8 +30,8 @@ void *clTimeupDisp_Create(int layer, int id);
 void clStartNum_Unload(void);
 void clStartGo_Unload(void);
 void clRaceCountNum_Unload(void);
-void Unload__12clTimeupDispFv(void);
 }
+struct clTimeupDisp { static void Unload(); };
 
 extern "C" void HudManager_ShowTimeUp(HudManager *self) {
     if (!FlowSceneList_Contains(self->list.p, 0x13)) {
@@ -44,10 +44,10 @@ extern "C" bool HudManager_ResultOverlayDone(const HudManager *self) {
     return !FlowSceneList_Contains(self->list.p, 0x10);
 }
 
-extern "C" void HudManager_ShowChallengeResult(HudManager *self, int a, int unused, int b) {
+extern "C" void HudManager_ShowChallengeResult(HudManager *self, unsigned char active, int unused, int mode) {
     if (!FlowSceneList_Contains(self->list.p, 0x10)) {
         FlowSceneList *list = self->list.p;
-        TaskList_Add(list, new clCSResultChallenge(5, a, b, 0x10), 0);
+        TaskList_Add(list, new clCSResultChallenge(5, active, mode, 0x10), 0);
         self->style = 2;
         self->HideAll();
     }
@@ -59,7 +59,7 @@ extern "C" void HudManager_ShowFinish(HudManager *self) {
             clStartNum_Unload();
             clStartGo_Unload();
             clRaceCountNum_Unload();
-            Unload__12clTimeupDispFv();
+            clTimeupDisp::Unload();
         }
         if (g_gameMode == 1) {
             FlowSceneList *list = self->list.p;

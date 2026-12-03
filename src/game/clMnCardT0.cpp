@@ -1,6 +1,9 @@
 #include "game/FlowScene.h"
+#include "game/types/clButtonLamp.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/clMnTaskInterface.h"
+#include "game/types/clMnSetting.h"
+#include "game/types/clMnCardT02.h"
 
 extern "C" {
 extern int lbl_806D19B8, lbl_806D0108, lbl_806D00C8;
@@ -21,7 +24,7 @@ struct clMnCardT0 : clMnTaskInterface {
     virtual void Draw();
     void Start();
     void Advance();
-    clMnCardT0() : clMnTaskInterface(0), seq(new SceneListImpl), fade(new clIntCounter), state(0), result(0) {
+    clMnCardT0() : clMnTaskInterface(0), seq(new clMnTaskManager), fade(new clIntCounter), state(0), result(0) {
         PreloadResource(0x1ECD); PreloadResource(0x72F); PreloadResource(0x734); PreloadResource(0x730);
         fade.p->Set(0, 0, 1);
     }
@@ -32,19 +35,16 @@ struct CardInput {
     virtual void v3(); virtual float v4(); virtual float v5();
     virtual unsigned char Pressed(int);
 };
-struct CardMode { int pad[2]; int light; };
 struct StepSeq { void Add(void *, int); };
-struct Obj801FA6A4 { char pad[0x48]; Obj801FA6A4(int,int); };
-struct Obj801FA864 { char pad[0x48]; Obj801FA864(int,int); };
 extern "C" {
 extern const int lbl_806DA860;
 extern int lbl_803BFF40[], lbl_806D00D0, lbl_806D00D8, lbl_806D00E0, lbl_806D00F0, lbl_806D00F8, lbl_806D0100;
 void *GetInputManager(); CardInput *InputMgr_GetPlayer(void *,int);
-CardMode *PcbLink_GetInstance(); void MsgPopup_Close();
+void MsgPopup_Close();
 void TweenI_Set(void *,int,int,int);
 void clMnTimeSprTask_SetTimer(void *,int); void clMnLabel_Select(int);
 void clMnTaskManager_Kill(void *,int); void clMnPedalSprTask_Close(void *); void clMnHandleTask_Close(void *); int MsgPopup_GetCurrent();
-char *clMnSetting_GetInstance(); int Sci2Card_GetUnpackStatusCode(); unsigned char Sci2Card_GetReceiptTestFlag();
+clMnSetting *clMnSetting_GetInstance(); int Sci2Card_GetUnpackStatusCode(); unsigned char Sci2Card_GetReceiptTestFlag();
 void MsgPopup_Open(int); void *clMnCardT01_Create(int); unsigned char ServiceValue_Get();
 void *clMnTimeSprTask_Create(int,int); void *clMnPedalSprTask_Create(int,int,int); void *clMnHandleTask_Create(int,int); void *clMnCardT00_Create(int);
 void ReleaseResource(int);
@@ -57,7 +57,7 @@ struct clMnCard : clSceneInterface {
     virtual void Draw();
     VHolder<FlowSceneList> seq;
     int step;
-    clMnCard() : seq(new SceneListImpl), step(0) {
+    clMnCard() : seq(new clMnTaskManager), step(0) {
         SetSyncTarget(9); lbl_806D19B8 = 0;
         TextRenderer_GetInstance(); clMnYesNoManager_Load(6); clMnPopupManager_Load(7);
         FlowSceneList *list = seq.p;
@@ -86,7 +86,7 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
         self->state = 1;
         return;
     }
-    mode = *(int *)(clMnSetting_GetInstance() + 0x16C);
+    mode = clMnSetting_GetInstance()->mode;
     {
         StepSeq *seq = (StepSeq *)self->seq.p;
         seq->Add(clMnTimeSprTask_Create(0, 8), 0);
@@ -109,7 +109,7 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
     } else if (Sci2Card_GetUnpackStatusCode() == 5) {
         /* Reusing the dead mode slot reproduces the original register choice. */
         mode = (int)self->seq.p;
-        ((StepSeq *)mode)->Add(new Obj801FA864(0, 4), 0x28);
+        ((StepSeq *)mode)->Add(new clMnCardT02(0, 4), 0x28);
     } else {
         StepSeq *seq = (StepSeq *)self->seq.p;
         seq->Add(clMnCardT00_Create(2), 0x28);
@@ -127,13 +127,13 @@ void clMnCardT0::Advance() { clMnCardT0 *self = this;
     void *o = MnTaskManager_Find(self->seq.p, 8);
     if (o) clMnTimeSprTask_SetTimer(__dynamic_cast(o, 0, &lbl_806D00D0, &lbl_806D00C8, 0), n);
     if (!p) {
-        p = (void *)*(int *)(clMnSetting_GetInstance() + 0x16C);
+        p = (void *)clMnSetting_GetInstance()->mode;
         if (self->result == 0) {
             if (Sci2Card_GetUnpackStatusCode() == 5) {
                 if ((int)p == 2) self->state = 8;
                 else {
                     p = self->seq.p;
-                    ((StepSeq *)p)->Add(new Obj801FA6A4(0, 4), 0);
+                    ((StepSeq *)p)->Add(new clMnCardT02(0, 4), 0);
                     clMnLabel_Select(0x10);
                     self->state = 5;
                 }
@@ -160,8 +160,8 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
     switch (self->state) {
     case 0: Start(); break;
     case 1:
-        if (input->Pressed(lbl_806DA860)) { CardMode *m = PcbLink_GetInstance(); m->light = 0; }
-        else { CardMode *m = PcbLink_GetInstance(); m->light = 1; }
+        if (input->Pressed(lbl_806DA860)) { clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 0; }
+        else { clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 1; }
         self->fade.p->Step();
         if (input->Pressed(lbl_806DA860) || self->fade.p->frame >= self->fade.p->duration) {
             MsgPopup_Close(); self->state = 8;

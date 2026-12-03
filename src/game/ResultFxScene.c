@@ -122,43 +122,19 @@ static inline float Lerp(float a, float b, float cur, float end) {
     return (b - a) * (cur / end) + a;
 }
 
-class clCSPartsConquer : public clCSPartsInerface {
-public:
-    int state;
-    float t;
-    int cupTextId;          /* cup + 0x9A4, never read */
-    int slot;               /* the cup's place in s_cupOrder, -1 if none */
-    unsigned char bgmStarted;
-    Handle *handle;
-    unsigned char cleared[8]; /* per slot: cup already cleared (shown won); this cup is 0 */
-    int frameOn;            /* s_cupParam column of a won cup: 1, or 2 when all cups were cleared */
-    int frameOff;           /* s_cupParam column of an empty slot (0) */
-    TexMgr tm;
-    void *anims[5];
+#include "game/types/clCSPartsConquer.h"
 
-    void Stop();
-    virtual void Draw();
-    virtual void Update();
-    unsigned char IsDone();
-    virtual ~clCSPartsConquer();
-    clCSPartsConquer();
-};
-
-struct clCSModel : Handle {
-    unsigned char body[0x1C];
-    clCSModel(const char *name, int flag);
-};
 
 void clCSPartsConquer::Stop() {
     if (state >= 0 && state != 6 && state >= 2 && state < 4) {
-        handle->Stop();
+        trophy->Draw();
     }
 }
 
 void clCSPartsConquer::Draw() {
     int i;
 
-    handle->Stop();
+    trophy->Draw();
     for (i = 0; i < 5; i++) {
         if (anims[i]) {
             SpriteAnim_Draw(*(void **)anims[i]);
@@ -185,7 +161,7 @@ void clCSPartsConquer::Update() {
         } else {
             s = (t - 18.0f) * (0.1f * s_cupScale[slot]) / 4.0f + s_cupScale[slot];
         }
-        clCSModel_SetScale(handle, s, s, s);
+        clCSModel_SetScale(trophy, s, s, s);
         u = t / 22.0f;
         tm.color = ((int)(255.0f * u) & 0xFF) | 0xE0E02000;
         ((SpriteRef *)anims[3])->spr->t = u;
@@ -196,7 +172,7 @@ void clCSPartsConquer::Update() {
         }
         break;
     case 1:
-        clCSModel_SetRotationY(handle, 0.017453292f * (3.0f * t));
+        clCSModel_SetRotationY(trophy, 0.017453292f * (3.0f * t));
         if (t >= 360.0f) {
             state = 2;
             t = 0.0f;
@@ -205,8 +181,8 @@ void clCSPartsConquer::Update() {
     case 2:
         SpriteAnim_Sample(*(void **)anims[1], s_cupParam[slot][frameOff], &pos);
         sc = (1.0f - t / 30.0f) * s_cupScale[slot];
-        clCSModel_SetScreenPos(handle, Lerp(320.0f, pos.x, t, 30.0f), Lerp(300.0f, pos.y, t, 30.0f));
-        clCSModel_SetScale(handle, sc, sc, sc);
+        clCSModel_SetScreenPos(trophy, Lerp(320.0f, pos.x, t, 30.0f), Lerp(300.0f, pos.y, t, 30.0f));
+        clCSModel_SetScale(trophy, sc, sc, sc);
         if (t >= 30.0f) {
             state = 3;
             t = 0.0f;
@@ -268,8 +244,8 @@ unsigned char clCSPartsConquer::IsDone() {
 clCSPartsConquer::~clCSPartsConquer() {
     int i;
 
-    if (handle) {
-        delete handle;
+    if (trophy) {
+        delete trophy;
     }
     for (i = 0; i < 8; i++) {
         ReleaseResource(s_cupAnim[i]);
@@ -324,10 +300,10 @@ clCSPartsConquer::clCSPartsConquer() {
     if (slot < 0) {
         return;
     }
-    handle = new clCSModel(s_trophyFiles[slot][special], 1);
-    clCSModel_SetScreenPos(handle, 320.0f, 300.0f);
-    clCSModel_SetScale(handle, 0.0f, 0.0f, 0.0f);
-    clCSModel_SetColor(handle, 1.17f, 1.17f, 1.17f, 1.0f);
+    trophy = new clCSModel((void *)s_trophyFiles[slot][special], 1);
+    clCSModel_SetScreenPos(trophy, 320.0f, 300.0f);
+    clCSModel_SetScale(trophy, 0.0f, 0.0f, 0.0f);
+    clCSModel_SetColor(trophy, 1.17f, 1.17f, 1.17f, 1.0f);
     state = 0;
     t = 0.0f;
     anims[0] = 0;

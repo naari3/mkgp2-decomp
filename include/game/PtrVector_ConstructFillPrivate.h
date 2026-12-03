@@ -4,7 +4,7 @@
 extern "C" {
 unsigned long strlen(const char *);
 char *strcpy(char *, const char *);
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 void SharedPtr_Init(void *, void *);
 void *Alloc(unsigned long);
 }
@@ -19,7 +19,7 @@ struct exception {
 namespace std {
 struct SceneString {
     ClStr value;
-    SceneString(const char *s) : value(FUN_8003b120(strlen(s) + 1)) {
+    SceneString(const char *s) : value(AllocArray(strlen(s) + 1)) {
         strcpy(value.ptr, s);
     }
     ~SceneString();

@@ -48,7 +48,7 @@ unsigned char RandSeedDebug_SetEnable(unsigned char);
 void SetTimerModeEnabled(int);
 void SetReverseRoundFlag(int);
 void DebugPrintf(const char *, ...);
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 void *memset(void *, int, unsigned long);
 void *memcpy(void *, const void *, unsigned long);
 int DVDOpen(const char *, DVDFile163 *);

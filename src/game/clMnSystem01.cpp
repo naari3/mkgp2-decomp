@@ -7,23 +7,11 @@
 
 #include "game/types/clMnSystem01.h"
 
-struct FlowMgrInfo {
-    char pad000[0x164];
-    int chara;
-    int pad168;
-    int mode;
-    int roundIndex;
-    int cup;
-    int longRound;
-    int reverse;
-    int variant;
-    int pad184;
-    int items[3];
-};
+#include "game/types/clMnSetting.h"
 
 extern "C" {
 extern int g_localPcbRole;
-FlowMgrInfo *clMnSetting_GetInstance(void);
+clMnSetting *clMnSetting_GetInstance(void);
 void clMnLabelManager_Draw(void);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void ModelBank_Destroy(void);

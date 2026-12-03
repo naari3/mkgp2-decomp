@@ -32,7 +32,7 @@ struct Cave16A : MapPart16A {
 extern "C" {
 extern const float lbl_806D8A70;
 extern int g_longRoundFlag;
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 DObj16A *HSD_JObjGetDObj(HSD_JObj *);
 TObj16A *HSD_MObjGetTObj(void *);
 void Object_RenderJObjEx(clNormal3D *, HSD_JObj *, int);

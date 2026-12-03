@@ -179,7 +179,7 @@ void TEXReleasePalette(TPLPalette **pal);
 TPLDescriptor *TEXGetPaletteEntry(TPLPalette *pal, unsigned int idx);
 void TEXBindPaletteEntry_CI(TPLPalette *pal, void *texObjs, void *tluts, int a, unsigned int idx);
 void TEXBindPaletteEntry_RGB(TPLPalette *pal, void *texObjs, unsigned int idx);
-void *FUN_8003b120(unsigned int size);
+void *AllocArray(unsigned int size);
 void MemoryManager_Free(void *p);
 void GXSetCullMode(int mode);
 void GXClearVtxDesc(void);
@@ -244,8 +244,8 @@ static inline void LoadTireSprites() {
             return;
         }
         unsigned int n = lbl_806D05F8[i]->count;
-        lbl_806D05F0[i] = FUN_8003b120(n << 5);
-        lbl_806D0600[i] = FUN_8003b120(n * 0xC);
+        lbl_806D05F0[i] = AllocArray(n << 5);
+        lbl_806D0600[i] = AllocArray(n * 0xC);
         for (unsigned int k = 0; k < n; k++) {
             if (TEXGetPaletteEntry(lbl_806D05F8[i], k)->clut) {
                 TEXBindPaletteEntry_CI(lbl_806D05F8[i], lbl_806D05F0[i], lbl_806D0600[i], 0, k);

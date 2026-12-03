@@ -94,20 +94,26 @@ struct FlowSceneList {
     FlowSceneList() {}
 };
 
-struct SceneListImpl : FlowSceneList {
-    SceneListImpl() {}
-#ifdef SCENELISTIMPL_EXTERNAL_VTABLE
+/* clMnTaskManager (RTTI): the menus' task list. Seen here as a
+ * FlowSceneList child; game/NamCamFlow_private.h has the
+ * clYTaskManager<clMnTaskInterface> form and defines
+ * FLOWSCENE_NO_TASKMANAGER. */
+#ifndef FLOWSCENE_NO_TASKMANAGER
+struct clMnTaskManager : FlowSceneList {
+    clMnTaskManager() {}
+#ifdef CLMNTASKMANAGER_EXTERNAL_VTABLE
     virtual void _key2();
 #endif
     virtual void Update();
     virtual void Draw();
-#ifndef SCENELISTIMPL_EXTERNAL_VTABLE
+#ifndef CLMNTASKMANAGER_EXTERNAL_VTABLE
     virtual void _key2();
 #endif
     void Sort();
     void Kill(unsigned int id);
     ListIter Remove(ListIter it) { return entries.Erase(it); }
 };
+#endif /* FLOWSCENE_NO_TASKMANAGER */
 
 extern "C" {
 clMnTaskInterface *MnTaskManager_Find(FlowSceneList *list, int id);

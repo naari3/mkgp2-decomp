@@ -13,7 +13,7 @@ struct clPCGrass : clMapEffectParts {
 extern "C" {
 extern int g_courseVariantIdx, g_longRoundFlag;
 extern const float lbl_806D93E0;
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 void Object_RenderJObjTree(void *, int);
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
@@ -38,7 +38,7 @@ clPCGrass::clPCGrass() {
     }
     for (i=0;i<5;i++) if (mask & (1<<i)) count++;
     if (count==0) return;
-    models=(clNormal3D **)FUN_8003b120(count*4);
+    models=(clNormal3D **)AllocArray(count*4);
     if (!models) { count=0; return; }
     for (i=0;i<count;i++) models[i]=0;
     n=0;

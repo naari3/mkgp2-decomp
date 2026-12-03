@@ -176,7 +176,7 @@ void TEXReleasePalette(TPLPalette **pal);
 TPLDescriptor *TEXGetPaletteEntry(TPLPalette *pal, unsigned int idx);
 void TEXBindPaletteEntry_CI(TPLPalette *pal, void *texObjs, void *tluts, int a, unsigned int idx);
 void TEXBindPaletteEntry_RGB(TPLPalette *pal, void *texObjs, unsigned int idx);
-void *FUN_8003b120(unsigned int size);
+void *AllocArray(unsigned int size);
 void MemoryManager_Free(void *p);
 void GXSetCullMode(int mode);
 void GXClearVtxDesc(void);

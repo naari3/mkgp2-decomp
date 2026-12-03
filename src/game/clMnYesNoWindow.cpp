@@ -1005,7 +1005,7 @@ void clMnCdAllow::Draw() {
 }
 
 clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, int id)
-    : clMnTaskInterface(id), list(new SceneListImpl), layer(layer_), kind(kind_), choice(defYes ? 0 : 1), promptActive(0) {
+    : clMnTaskInterface(id), list(new clMnTaskManager), layer(layer_), kind(kind_), choice(defYes ? 0 : 1), promptActive(0) {
     {
         FlowSceneList *l = list.p;
         MnTaskManager_Add(l, new clMnSelYes(kind_, layer_), 0);

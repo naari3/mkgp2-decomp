@@ -27,7 +27,7 @@ struct clCameraChecker : clInterface {
         void *handle;
         if (NamCam_GetImageHandle(&handle,0)==0) return 1;
         self->timeout=300;
-        void *buffer=FUN_8003b120(0x4B000);
+        void *buffer=AllocArray(0x4B000);
         unsigned int loaded=NamCam_LoadImage(handle,buffer,imageInfo)!=0;
         MemoryManager_Free(buffer);
         if (!loaded) {

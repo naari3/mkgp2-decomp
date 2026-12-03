@@ -1,0 +1,31 @@
+#ifndef GAME_TYPES_CLCSPARTSCHALLENGE_H
+#define GAME_TYPES_CLCSPARTSCHALLENGE_H
+
+/* clCSPartsChallenge (game/ResultFx.c): the cup trophy part of the result
+ * screens, with the cup title and caption. 0x44 bytes. */
+#include "game/types/clCSPartsInerface.h"
+
+struct HandleF;
+
+class clCSPartsChallenge : public clCSPartsInerface {
+public:
+    int cup;
+    int state;
+    float t;
+    float t2;
+    HandleF *handle;
+    void *anims[3];
+    int sprite;
+    unsigned char done;
+    float t3;
+
+    clCSPartsChallenge();
+    virtual ~clCSPartsChallenge();
+    virtual void Update();
+    virtual void Draw();
+    virtual void Render();
+    void DrawCaption(float a);
+    void DrawTitle(float a);
+};
+
+#endif /* GAME_TYPES_CLCSPARTSCHALLENGE_H */

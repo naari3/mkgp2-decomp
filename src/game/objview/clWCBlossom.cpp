@@ -36,7 +36,7 @@ ParticleEmitter kEmitters[7] = {
 extern "C" {
 extern int g_courseVariantIdx;
 extern void clNormal3D_SetFlags(clNormal3D *, unsigned int, int);
-extern void *FUN_8003b120(unsigned long);
+extern void *AllocArray(unsigned long);
 extern void Vec3_Normalize(const Vec3f *, Vec3f *);
 }
 clWCBlossom::clWCBlossom() {
@@ -57,8 +57,8 @@ clWCBlossom::clWCBlossom() {
     default: model = new clNormal3D("ef_cherryblossom.dat", 1); break;
     }
     clNormal3D_SetFlags(model, 0x40000000, 0);
-    directions = (ParticleDirection *)FUN_8003b120(0x70);
-    particles = (ObjParticle *)FUN_8003b120(0x13B0);
+    directions = (ParticleDirection *)AllocArray(0x70);
+    particles = (ObjParticle *)AllocArray(0x13B0);
     for (i = 0; i < 7; i++) {
         Vec3_Subtract(&kEmitters[i].end, &kEmitters[i].start, &directions[i].direction);
         Vec3_Normalize(&directions[i].direction, &directions[i].direction);

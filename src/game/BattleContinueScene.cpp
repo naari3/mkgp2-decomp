@@ -1,11 +1,12 @@
 #include "game/singleton.h"
+#include "game/types/clButtonLamp.h"
 /*
  * Network battle continue scene @ 0x8024E344..0x8024F400.
  *
  * clRsContinueTaskBT derives from clMnCardT0Interface. The compiler emits
  * its __vt__9clCGameKP (bridged to __vt__18clRsContinueTaskBT) and RTTI. It
  * reuses CoinCounter from ContinueScene.cpp out of line and waits for the
- * host PCB through a SyncWaiter (ctor __ct__21clCSPartsContPlayerBTFv).
+ * host PCB through a clCSPartsContPlayerBT.
  */
 
 #include "game/types/clMnCardClasses.h"
@@ -26,23 +27,13 @@ extern "C" OSTime OSGetTime(void);
 
 #include "game/types/clTimerDisp.h"
 
-#include "game/types/SyncWaiter.h"
+#include "game/types/clCSPartsContPlayerBT.h"
 
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 
-struct Panel {
-    int kind;
-    int timer;
-    ResCtrl frame;
-    ResCtrl labels[2];
-    Panel();
-};
+#include "game/types/CourseBanner.h"
 
-struct PcbMode {
-    char pad00[8];
-    int mode;
-};
 
 struct ItemDisplay;
 struct RankLog;
@@ -106,16 +97,13 @@ void CoinCounter_dtor(CoinCounter *p, int flag);
 void CoinCounter_Draw(CoinCounter *p);
 void CoinCounter_Update(CoinCounter *p);
 void CoinCounter_Show(CoinCounter *p);
-PcbMode *PcbLink_GetInstance(void);
-void fn_801D1684(Panel *p);
+void CourseBanner_Update(CourseBanner *b);
 void SpriteHandle_DrawOnce(ResCtrl *r, int mode);
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
 float PcbSyncTable_LookupValueByState(int state);
 void SetPcbScratchFlag_806d11a4(void);
 unsigned char PCBComm_ConfirmHostBattle(void);
-int CountFlagged__21clCSPartsContPlayerBTFv(SyncWaiter *w);
-void BeginClose__21clCSPartsContPlayerBTFv(SyncWaiter *w);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 }
@@ -129,8 +117,8 @@ static inline RankLog *GetRankLog() {
 }
 
 static inline void SetPcbMode(int mode) {
-    PcbMode *m = PcbLink_GetInstance();
-    m->mode = mode;
+    clButtonLamp *m = PcbLink_GetInstance();
+    m->mode[0] = mode;
 }
 
 static inline bool IsNoCredit() {
@@ -149,15 +137,15 @@ static inline float ElapsedMs(OSTime start) {
 
 #include "game/types/CoinPromptHolder.h"
 
-inline Panel::Panel() : kind(3), timer(0) {
-    frame.mode = 2;
-    frame.SetSize(lbl_806DC038, lbl_806DC03C);
-    frame.Show(lbl_806DC040, lbl_806DC044, lbl_806DC048);
+inline CourseBanner::CourseBanner() : state(3), timer(0) {
+    main.mode = 2;
+    main.SetSize(lbl_806DC038, lbl_806DC03C);
+    main.Show(lbl_806DC040, lbl_806DC044, lbl_806DC048);
     labels[0].resId = 0x1B12;
     labels[0].Show(lbl_806DC040, lbl_806DC044, lbl_806DC048);
     labels[1].resId = 0x1B13;
     labels[1].Show(lbl_806DC040, lbl_806DC068, lbl_806DC048);
-    frame.SetColor(0);
+    main.SetColor(0);
     labels[0].SetColor(0xFFFFFF00);
     labels[1].SetColor(0xFFFFFF00);
 }
@@ -194,11 +182,11 @@ struct clRsContinueTaskBT : clMnCardT0Interface {
     unsigned char autoQuit;
     OSTime waitStart;
     unsigned char confirmed;
-    SyncWaiter *waiter;
+    clCSPartsContPlayerBT *waiter;
     CoinCounter *counter;
     ChoicePanel *detail;
     CoinPromptHolder prompt;
-    VHolder<Panel> panel;
+    VHolder<CourseBanner> panel;
     clRsContinueTaskBT(int id);
     virtual ~clRsContinueTaskBT();
     virtual void Finish();
@@ -214,7 +202,7 @@ struct clRsContinueTaskBT : clMnCardT0Interface {
 clRsContinueTaskBT::clRsContinueTaskBT(int id)
     : clMnCardT0Interface(id), field2C(0), coins(CreditMgr_GetCoinCount(0, -1)), noCredit(0), started(0),
       field38(0), waiting(0), autoQuit(0), confirmed(0), waiter(0), counter(0), detail(0),
-      prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 3)), panel(new Panel) {
+      prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 3)), panel(new CourseBanner) {
     SetLocalPcbRole(5);
     cursor = 0;
     state = 0;
@@ -225,7 +213,7 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
     TweenI_Set(fader.p, 0, 0x1E, 0x1E);
     state = 1;
     CreditMgr_SetActiveSlot(1);
-    waiter = new SyncWaiter;
+    waiter = new clCSPartsContPlayerBT;
     counter = new CoinCounter(1);
     SpritePairOwner_SetFrontPos(prompt.p, lbl_806DC078, lbl_806DC07C);
     SpritePairOwner_SetFrontHandlePos(prompt.p, lbl_806DC054, lbl_806DC050);
@@ -359,9 +347,9 @@ confirmed_:
     ChoicePanel_Choose(detail, 0, 1);
     DebugPrintf("Continue  - RsContinueTaskBT.cpp\n");
     {
-        Panel *p = panel.p;
-        if (p->kind == 3) {
-            p->kind = 0;
+        CourseBanner *p = panel.p;
+        if (p->state == 3) {
+            p->state = 0;
             p->timer = 0;
         }
     }
@@ -424,18 +412,18 @@ void clRsContinueTaskBT::Update() {
         timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
         UiSE_CountdownTick((int)timeLeft);
         clTimerDisp_SetTime(ItemMsg_Get(), timeLeft);
-        if (CountFlagged__21clCSPartsContPlayerBTFv(waiter) == 0 && waiting == 0) {
+        if (waiter->CountFlagged() == 0 && waiting == 0) {
             waiting = 1;
             field38 = 0;
             waitStart = OSGetTime();
-            BeginClose__21clCSPartsContPlayerBTFv(waiter);
+            waiter->BeginClose();
         }
         if (waiting > 0) {
             if ((float)OSTicksToMilliseconds(OSGetTime() - waitStart) / lbl_806DC058 >= lbl_806DC05C) {
                 if (PCBComm_ConfirmHostBattle() == 1) {
-                    Panel *p = panel.p;
-                    if (p->kind == 0 || p->kind == 1) {
-                        p->kind = 2;
+                    CourseBanner *p = panel.p;
+                    if (p->state == 0 || p->state == 1) {
+                        p->state = 2;
                         p->timer = 0;
                     }
                     g_continueChosen = 1;
@@ -468,7 +456,7 @@ void clRsContinueTaskBT::Update() {
         break;
     case 8:
         if ((float)OSTicksToMilliseconds(OSGetTime() - waitStart) / lbl_806DC058 >= lbl_806DC060) {
-            BeginClose__21clCSPartsContPlayerBTFv(waiter);
+            waiter->BeginClose();
             state = 9;
         }
         break;
@@ -501,7 +489,7 @@ void clRsContinueTaskBT::Update() {
         }
     }
     CoinCounter_Draw(counter);
-    fn_801D1684(panel.p);
+    CourseBanner_Update(panel.p);
 }
 
 
@@ -516,9 +504,9 @@ void clRsContinueTaskBT::Draw() {
         CoinCounter_Update(counter);
     }
     {
-        Panel *p = panel.p;
-        if (p->kind != 3) {
-            SpriteHandle_DrawOnce(&p->frame, 6);
+        CourseBanner *p = panel.p;
+        if (p->state != 3) {
+            SpriteHandle_DrawOnce(&p->main, 6);
             SpriteHandle_DrawOnce(&p->labels[0], 6);
             SpriteHandle_DrawOnce(&p->labels[1], 6);
         }

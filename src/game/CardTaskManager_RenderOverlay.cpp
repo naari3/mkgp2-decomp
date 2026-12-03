@@ -219,7 +219,7 @@ static inline void AddTask(CardTaskManager *self, clInterface *task, int kind)
 static inline void Initialize(CardTaskManager *self)
 {
     self->count = 0;
-    self->entries = (CardTaskEntry *)FUN_8003b120(32);
+    self->entries = (CardTaskEntry *)AllocArray(32);
     self->entries[0].task = 0;
     self->entries[1].task = 0;
     self->entries[2].task = 0;

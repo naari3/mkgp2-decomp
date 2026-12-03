@@ -1,12 +1,12 @@
 #ifndef GAME_CLFLOWCOURSEBANNER_H
 #define GAME_CLFLOWCOURSEBANNER_H
-/* CourseBanner's per-frame fade (fn_801D1684), defined in a header in the
+/* CourseBanner_Update, the banner's per-frame fade, defined in a header in the
  * original, included right before clFlowCourse_Update: with -inline deferred
  * it is generated right after that function, and -sym on places it after
  * the unit's own functions. */
 #pragma push
 #pragma dont_inline on
-extern "C" void fn_801D1684(CourseBanner *self) {
+extern "C" void CourseBanner_Update(CourseBanner *self) {
     if (self->state == 3) return;
     switch (self->state) {
     case 0: {

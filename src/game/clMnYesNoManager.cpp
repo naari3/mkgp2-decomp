@@ -110,7 +110,7 @@ int YesNo_Close(void) {
         clMnSelNo *r = CastYesNoButtonR(MnTaskManager_Find(task->list.p, 1));
         CloseButton(l);
         CloseButton(r);
-        ((SceneListImpl *)task->list.p)->Kill(0xA);
+        ((clMnTaskManager *)task->list.p)->Kill(0xA);
         return 1;
     }
     return 0;
@@ -189,7 +189,7 @@ void clMnYesNoManager_Free(void) {
 void clMnYesNoManager_Load(int layer) {
     DebugPrintf(lbl_803C2780);
     if (g_yesNoTasks == 0) {
-        g_yesNoTasks = new SceneListImpl;
+        g_yesNoTasks = new clMnTaskManager;
     }
     g_yesNoLayer = layer;
     PreloadResource(0x72E);

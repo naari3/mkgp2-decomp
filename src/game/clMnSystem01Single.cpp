@@ -126,7 +126,7 @@ static inline void AddInitialTask(FlowSceneList *l) {
     MnTaskManager_Add(l, clMnBackTask_Create(0), 2);
 }
 
-clMnSystem01Single::clMnSystem01Single() : list(new SceneListImpl), fade(new clIntCounter), task(0), state(0) {
+clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new clIntCounter), task(0), state(0) {
     clMnLabelManager_Load(0);
     clMnLabel_Add(0);
     switch (lbl_806D1A30) {

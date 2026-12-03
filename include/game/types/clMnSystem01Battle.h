@@ -11,12 +11,7 @@
 #include "game/types/SceneBase.h"
 #include "game/types/clSceneInterface.h"
 
-struct FlowMgrInfo {
-    char pad000[0x164];
-    int chara;
-    int pad168;
-    int mode;
-};
+#include "game/types/clMnSetting.h"
 
 #include "game/types/PlayerData.h"
 
@@ -43,8 +38,8 @@ clMnTaskInterface *clMnBackTask_Create(int arg);
 void clMnTaskManager_Kill(FlowSceneList *list, int id);
 int TweenI_GetValue(clIntCounter *t);
 void TweenI_Set(clIntCounter *t, int from, int to, short dur);
-FlowMgrInfo *clMnSetting_GetInstance(void);
-void clMnCardInfo_CopyName(FlowMgrInfo *mgr, PlayerData *pd);
+clMnSetting *clMnSetting_GetInstance(void);
+void clMnCardInfo_CopyName(clMnSetting *mgr, PlayerData *pd);
 SceneBase *clMnCard_Create(void);
 SceneBase *clEzNamCam2_Create(int chara, int arg);
 void SpriteHandle_DrawAllLayersThunk2(void);

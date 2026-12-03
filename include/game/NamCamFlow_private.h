@@ -3,6 +3,7 @@
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
 #define FLOWSCENE_NO_COUNTERS /* game/NamCamCounters.h below */
+#define FLOWSCENE_NO_TASKMANAGER /* clMnTaskManager below */
 #include "game/FlowScene.h"
 #define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/clSceneInterface.h"
@@ -178,7 +179,7 @@ extern const int lbl_806DA858;
 void ReleaseResource(int);
 void fn_801F8E54();
 extern const int NamCamFlow_rodata_803BE4F4[][2], NamCamFlow_rodata_803BE444[][4];
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 void NamCam_Init();
 unsigned char GetVBlankFlag();
 unsigned char VBlankValue_Get();

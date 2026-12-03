@@ -31,8 +31,8 @@ static inline void LoadTireSpriteResources() {
         TEXLoadPalette_Retry(palettes, path);
         if (*palettes == 0) return;
         unsigned int count = (*palettes)->count;
-        *textures = FUN_8003b120(count << 5);
-        *tluts = FUN_8003b120(count * 0xC);
+        *textures = AllocArray(count << 5);
+        *tluts = AllocArray(count * 0xC);
         for (unsigned int k = 0; k < count; ++k) {
             if (TEXGetPaletteEntry(*palettes, k)->clut) {
                 TEXBindPaletteEntry_CI(*palettes, *textures, *tluts, 0, k);

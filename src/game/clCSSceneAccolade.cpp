@@ -15,6 +15,7 @@ extern unsigned char lbl_806D7E8C[7];
  */
 
 #include "game/types/VObj.h"
+#include "game/types/clCSModel.h"
 
 #include "game/types/VObjC.h"
 
@@ -94,7 +95,6 @@ unsigned char *RoundResult_GetInstance(void);
 extern void HSD_StateInvalidate(int n);
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void PreviewModel_RenderLayer(int i);
-extern void Stop__16clCSPartsConquerFv(void *p);
 extern void Draw2D_WTextF0Alpha(int layer, const unsigned short *s, float x, float y, ...);
 void Draw2D_SpriteScaledAlpha(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
 extern void SpriteAnim_Draw(void *spr);
@@ -111,7 +111,6 @@ void ClSound_PlayBgmStream(int slot, int id);
 void SetRumbleMode(int a, int b, int c);
 unsigned char Sprite_AdvanceAnim(void *s, float step);
 void clStream_setVolume(int slot, int vol);
-unsigned char IsDone__16clCSPartsConquerFv(void *p);
 unsigned char clCSPartsPlatform_IsDone(void *p);
 void SetRumbleOutput(int a, int b);
 unsigned char clStream_IsPlaying(int slot);
@@ -234,7 +233,7 @@ inline PtrHolder *PtrHolder_Destroy(PtrHolder *self, short flag) throw() {
 
 struct ObjTrio {
     int f0;
-    VObj *objs[3];
+    clCSModel *objs[3];
     ObjTrio();
     void SetColor(float a) {
         int i;
@@ -258,7 +257,7 @@ struct ObjTrio {
 
 struct ObjPair {
     int f0;
-    VObj *objs[2];
+    clCSModel *objs[2];
     ObjPair();
     void SetAlpha(float a) {
         int i;
@@ -473,24 +472,11 @@ extern "C" const unsigned int data_8048EEE8_rodata_80363CD4[7] = {
 
 #define CLCSPARTS_EXTERN_DTOR /* the base destructor stays out of line (clCSPartsPedal.cpp) */
 #include "game/types/clCSPartsPlatform.h"
-struct clCSPartsResultStage {
-    char data[0x28];
-    clCSPartsResultStage();
-};
-struct clCSPartsWindowArrow {
-    char data[0x1C];
-    clCSPartsWindowArrow();
-};
+#include "game/types/clCSPartsResultStage.h"
+#include "game/types/clCSPartsWindowArrow.h"
 #include "game/types/ConfettiField.h"
-struct clCSPartsChallenge {
-    char data[0x44];
-    clCSPartsChallenge();
-};
-struct clCSPartsConquer {
-    int f0;
-    char pad4[0x280];
-    clCSPartsConquer();
-};
+#include "game/types/clCSPartsChallenge.h"
+#include "game/types/clCSPartsConquer.h"
 struct GtFlowInfo {
     unsigned char f0;
     char pad1;
@@ -515,11 +501,6 @@ struct GtSync {
     int item;
 };
 
-class GtModel : public VObj {
-public:
-    char pad4[0x1C];
-    GtModel(const char *name, int flag);
-};
 
 /* pump trophy (item 0x9B): three stacked models */
 inline unsigned char IsCleared(int count, int round) {
@@ -530,11 +511,11 @@ inline unsigned char IsCleared(int count, int round) {
     return r;
 }
 
-inline void GtSetPos(VObj *o, const GtVec &p, float k) {
+inline void GtSetPos(clCSModel *o, const GtVec &p, float k) {
     clCSModel_SetPos(o, p.x * k, p.y * k, p.z * k);
 }
 
-inline void GtSetScale(VObj *o, float s, float k) {
+inline void GtSetScale(clCSModel *o, float s, float k) {
     float v = s * k;
     clCSModel_SetScale(o, v, v, v);
 }
@@ -549,7 +530,7 @@ inline ObjTrio::ObjTrio() {
     pos = sPumpTrioPos;
     rot = sPumpTrioRot;
     for (i = 0; i < 3; i++) {
-        objs[i] = new GtModel(ItemRes_LookupByKey_Thunk(0x32), 1);
+        objs[i] = new clCSModel((void *)ItemRes_LookupByKey_Thunk(0x32), 1);
         clCSModel_SetScreenScale(objs[i], 0.0f, 1.0f);
         clCSModel_SetScreenPos(objs[i], 114.0f, 358.0f);
         GtSetPos(objs[i], *pos, 0.02f);
@@ -566,8 +547,8 @@ inline ObjTrio::ObjTrio() {
 inline ObjPair::ObjPair() {
     int i;
     f0 = 1;
-    objs[0] = new GtModel("it_w_09_pump.dat", 1);
-    objs[1] = new GtModel("it_w_09_pump_dodai.dat", 1);
+    objs[0] = new clCSModel((void *)"it_w_09_pump.dat", 1);
+    objs[1] = new clCSModel((void *)"it_w_09_pump_dodai.dat", 1);
     for (i = 0; i < 2; i++) {
         const GtVec &p = sPumpPairPos[i];
         clCSModel_SetScreenScale(objs[i], 0.0f, 1.0f);
@@ -587,22 +568,18 @@ inline ObjPair::ObjPair() {
 void *operator new(size_t);
 void operator delete(void *);
 
-struct CSPVObj {
-    virtual ~CSPVObj();
-};
 
-struct Part3D;
 
 
 struct PairHolder {
     int arg;
-    Part3D *parts[2];
+    clCSModel *parts[2];
     ~PairHolder();
 };
 
 struct TripleHolder {
     int arg;
-    Part3D *parts[3];
+    clCSModel *parts[3];
     ~TripleHolder();
 };
 
@@ -630,7 +607,6 @@ TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float y, float s)
 
 }
 
-#include "game/types/clCSModel.h"
 struct PartVec { float x, y, z; };
 
 /* Three-model holder ctor body: one preview model per slot, placed from
@@ -651,8 +627,8 @@ public:
     void DrawItem(float alpha);
 
     /* 0x008 */ clCSPartsPlatform *platform;
-    /* 0x00C */ clCSPartsInerface *resultStage;
-    /* 0x010 */ clCSPartsInerface *windowArrow;
+    /* 0x00C */ clCSPartsResultStage *resultStage;
+    /* 0x010 */ clCSPartsWindowArrow *windowArrow;
     /* 0x014 */ void *confetti;
     /* 0x018 */ void *prompt;
     /* 0x01C */ unsigned char pad_01C[0x4];
@@ -668,14 +644,14 @@ public:
     /* 0x034 */ unsigned char playerActive;
     /* 0x035 */ unsigned char pad_035[0x3];
     /* 0x038 */ int item;
-    /* 0x03C */ struct VObj *itemModel;
+    /* 0x03C */ clCSModel *itemModel;
     /* 0x040 */ unsigned char cupCleared;
     /* 0x041 */ unsigned char pad_041[0x3];
-    /* 0x044 */ struct VObj14F *coinPanel;
+    /* 0x044 */ clCSPartsChallenge *coinPanel;
     int clearedCupLabel;
     /* 0x04C */ unsigned char titleEarned;
     /* 0x04D */ unsigned char pad_04D[0x3];
-    /* 0x050 */ clCSPartsInerface *titlePanel; /* clCSPartsConquer */
+    /* 0x050 */ clCSPartsConquer *titlePanel;
     /* 0x054 */ struct VObjCF *titleScene;
     /* 0x058 */ unsigned char titleSceneStarted;
     /* 0x059 */ unsigned char pad_059[0x3];
@@ -708,7 +684,7 @@ extern "C" TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float 
     h->arg = arg;
     k = lbl_806D7EF4;
     for (i = 0; i < 3; i++) {
-        c->parts[0] = (Part3D *)new clCSModel((void *)ItemRes_LookupByKey_Thunk(0x32), 1);
+        c->parts[0] = new clCSModel((void *)ItemRes_LookupByKey_Thunk(0x32), 1);
         clCSModel_SetScreenScale(c->parts[0], lbl_806D7E30, lbl_806D7E2C);
         clCSModel_SetScreenPos(c->parts[0], x, y);
         clCSModel_SetPos(c->parts[0], pos->x * s, pos->y * s, pos->z * s);
@@ -726,7 +702,7 @@ TripleHolder::~TripleHolder() {
     int i;
 
     for (i = 0; i < 3; i++) {
-        delete (CSPVObj *)parts[i];
+        delete parts[i];
     }
 }
 extern "C" void ItemTrio_Update(void) {
@@ -748,8 +724,8 @@ extern "C" void ItemTrio_SetAlpha(TripleHolder *h, float a) {
 extern "C" ObjPair *PumpPair_Init(ObjPair *h, int arg, float x, float y, float s) {
     int i;
     h->f0 = arg;
-    h->objs[0] = new GtModel("it_w_09_pump.dat", 1);
-    h->objs[1] = new GtModel("it_w_09_pump_dodai.dat", 1);
+    h->objs[0] = new clCSModel((void *)"it_w_09_pump.dat", 1);
+    h->objs[1] = new clCSModel((void *)"it_w_09_pump_dodai.dat", 1);
     for (i = 0; i < 2; i++) {
         const GtVec &p = sPumpPairPos[i];
         clCSModel_SetScreenScale(h->objs[i], 0.0f, 1.0f);
@@ -764,7 +740,7 @@ PairHolder::~PairHolder() {
     int i;
 
     for (i = 0; i < 2; i++) {
-        delete (CSPVObj *)parts[i];
+        delete parts[i];
     }
 }
 extern "C" void PumpPair_Update(void) {
@@ -815,8 +791,8 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         }
     }
     ProcessSystemTick(0);
-    resultStage = (clCSPartsInerface *)new clCSPartsResultStage;
-    windowArrow = (clCSPartsInerface *)new clCSPartsWindowArrow;
+    resultStage = new clCSPartsResultStage;
+    windowArrow = new clCSPartsWindowArrow;
     confetti = new ConfettiField;
     prompt = 0;
     updated = 0;
@@ -905,7 +881,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         SetTableVariant(2);
     }
     if (cupCleared) {
-        coinPanel = (VObj14F *)new clCSPartsChallenge;
+        coinPanel = new clCSPartsChallenge;
         GtFlowInfo *info = (GtFlowInfo *)RoundResult_GetInstance();
         info->fC = 1;
     }
@@ -918,7 +894,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
             pumpPair = new ObjPair;
             pumpPair->SetAlpha(0.0f);
         } else {
-            itemModel = new GtModel(ItemRes_LookupByKey_Thunk(item), 1);
+            itemModel = new clCSModel((void *)ItemRes_LookupByKey_Thunk(item), 1);
             clCSModel_SetScreenScale(itemModel, 0.0f, 1.0f);
             clCSModel_SetScreenPos(itemModel, 114.0f, 358.0f);
             clCSModel_SetPos(itemModel, 0.02f * pose->pos[0], 0.02f * pose->pos[1], 0.02f * pose->pos[2]);
@@ -948,8 +924,8 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         clStream_stop(1);
     }
     if (titleEarned == 1) {
-        titlePanel = (clCSPartsInerface *)new clCSPartsConquer;
-        ((clCSPartsConquer *)titlePanel)->f0 = 0;
+        titlePanel = new clCSPartsConquer;
+        titlePanel->SetLayer(0);
     }
     PreloadResource(0x14E5);
     if (item != 0) {
@@ -1274,7 +1250,7 @@ void clCSSceneAccolade::Update() {
             self->titlePanel->Update();
             self->titlePanel->Draw();
         }
-        if (self->titlePanel != 0 && IsDone__16clCSPartsConquerFv(self->titlePanel)) {
+        if (self->titlePanel != 0 && self->titlePanel->IsDone()) {
             self->state = 13;
             self->t = lbl_806D7E30;
         }
@@ -1299,8 +1275,8 @@ void clCSSceneAccolade::Update() {
     case 15:
         self->resultStage->Update();
         self->resultStage->Draw();
-        self->coinPanel->v14();
-        if (self->coinPanel->f4 != 0) {
+        self->coinPanel->Update();
+        if (self->coinPanel->finished != 0) {
             self->state = 16;
             self->t = lbl_806D7E30;
         }
@@ -1308,7 +1284,7 @@ void clCSSceneAccolade::Update() {
     case 16:
         self->resultStage->Update();
         self->resultStage->Draw();
-        self->coinPanel->v14();
+        self->coinPanel->Update();
         DrawScreenFill(7, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, self->t / lbl_806D7E40);
         self->titleFade = self->t / lbl_806D7E40;
         if (self->t >= lbl_806D7E40) {
@@ -1424,14 +1400,14 @@ void clCSSceneAccolade::Draw()
         self->platform->Render();
         ConfettiField_Draw(self->confetti);
         if (self->state >= 11 && self->state <= 13 && self->titlePanel != 0) {
-            Stop__16clCSPartsConquerFv(self->titlePanel);
+            self->titlePanel->Stop();
         }
         if (self->state >= 5 && self->state <= 7) {
             SpriteHandle_DrawAllLayersThunk2();
         }
         if (self->state >= 14 && self->state <= 16) {
-            self->coinPanel->v18();
-            self->coinPanel->v1C();
+            self->coinPanel->Draw();
+            self->coinPanel->Render();
         }
         if (self->itemFader != 0) {
             SpriteAnim_Draw(self->itemFader);

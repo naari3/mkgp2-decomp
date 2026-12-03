@@ -30,7 +30,7 @@ extern "C" {
 extern char lbl_806D8B34[7], lbl_806D8B3C[5];
 extern const float lbl_806D8B30, lbl_806D8B0C;
 void DebugPrintf(const char *, ...);
-void *FUN_8003b120(int);
+void *AllocArray(int);
 void Object_SetJObjScaleXYZ(void *,float,float,float);
 BoxJoint *Archive_GetRootJObj(void *);
 void HSD_JObjSetFlags(BoxJoint *,unsigned int);

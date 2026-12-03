@@ -27,7 +27,7 @@ void clTitleDisp2_Load(void);
 void clTitleDisp2_Unload(void);
 void PreviewModel_InitLists(void);
 void PreviewModel_FreeLists(void);
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 void MemoryManager_Free(void *);
 void DebugPrintf(const char *, ...);
 extern PlayerData g_playerData;
@@ -98,10 +98,10 @@ public:
 #include "game/types/clCSPartsInerface.h"
 struct clCSResultGP : clCTaskInterface { char bytes[0x78 - 0x10]; clCSResultGP(int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
 struct clCSResultTA : clCTaskInterface { char bytes[0x7c - 0x10]; clCSResultTA(int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
-struct clCSPartsKart : clCTaskInterface { char bytes[0xa0 - 0x10]; clCSPartsKart(int, int, int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
-struct clCSPartsChallenge : clCSPartsInerface { char bytes[0x44 - 0x18]; clCSPartsChallenge(); };
+struct clCSResultChallenge : clCTaskInterface { char bytes[0xa0 - 0x10]; clCSResultChallenge(int, unsigned char, int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
+#include "game/types/clCSPartsChallenge.h"
 struct clCSPartsYNWindow : clCSPartsInerface { char bytes[0x84 - 0x18]; clCSPartsYNWindow(int); };
-struct clCSPartsMsgWindow : clCSPartsInerface { char bytes[0x48 - 0x18]; clCSPartsMsgWindow(); };
+#include "game/types/clCSPartsMsgWindow.h"
 struct clCSPartsTARanking : clCSPartsInerface { char bytes[0xd0 - 0x18]; clCSPartsTARanking(int, int, int); };
 
 #include "game/types/clCSModel.h"
@@ -267,7 +267,7 @@ public:
     clCSPartsGetItemTest() : clCTaskInterface(0) {
         PreviewModel_InitLists();
         quit = 0; text = 0; item = 1; model = 0;
-        table = (ParamEntry *)FUN_8003b120(0x1e4c);
+        table = (ParamEntry *)AllocArray(0x1e4c);
         cursor = 0; editRepeat = 0;
         for (int i = 0; i < 277; i++) table[i] = *Item_GetDisplayXform(i);
     }
@@ -543,7 +543,7 @@ clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
         panel = new clCSResultTA(0, 0);
         break;
     case 2:
-        if (!value) panel = new clCSPartsKart(0, 0, 1, 0);
+        if (!value) panel = new clCSResultChallenge(0, 0, 1, 0);
         else {
             int count = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1 ? 10 : 5;
             for (int i = 0; i < 3; i++) {
