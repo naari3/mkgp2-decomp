@@ -4,7 +4,7 @@
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub);
-extern void fn_8010C110(ItemObject *self, CloudItemWork *sub);
+extern void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub);
 extern void fn_8010BF20(ItemObject *self, CloudItemWork *sub);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(void *slot, float scale);
@@ -112,7 +112,7 @@ void Item_Tick_Kumo(ItemObject *self)
     case 2:
         switch (self->mode) {
         case 0:
-            fn_8010C110(self, sub);
+            Item_Kumo_FollowKart(self, sub);
             break;
         case 1:
             fn_8010BF20(self, sub);

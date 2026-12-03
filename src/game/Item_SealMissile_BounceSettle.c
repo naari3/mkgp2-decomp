@@ -1,4 +1,4 @@
-/* fn_801022E0 (0x801022E0): bounce-off/settle motion of a dropped item.
+/* Item_SealMissile_BounceSettle (0x801022E0): bounce-off/settle motion of a dropped item.
  * Bound to a kart it keeps its offset and falls; free it settles on the
  * ground. It fades out after 10 frames (immediately for kind 5) and spins
  * by kind. */
@@ -26,7 +26,7 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float sc
 extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 
-void fn_801022E0(ItemObject *self, SealMissileWork *w)
+void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
 {
     switch (self->step) {
     case 0:

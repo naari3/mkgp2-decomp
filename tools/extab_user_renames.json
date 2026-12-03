@@ -6308,7 +6308,7 @@
     "extab_fn_8013A6F8": "@etb_8000D2E8",
     "extabindex_fn_8013A6F8": "@eti_80024C98"
   },
-  "src/game/fn_8010C110.c": {
+  "src/game/Item_Kumo_FollowKart.c": {
     "extab_fn_8010C110": "@etb_8000B8E4",
     "extabindex_fn_8010C110": "@eti_8002426C"
   },

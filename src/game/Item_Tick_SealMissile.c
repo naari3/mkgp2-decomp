@@ -5,10 +5,10 @@
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(void *slot, float scale);
-extern void fn_801025C0(ItemObject *self, SealMissileWork *w);
-extern void fn_80101A58(ItemObject *self, SealMissileWork *w);
-extern void fn_80100F64(ItemObject *self, SealMissileWork *w);
-extern void fn_801022E0(ItemObject *self, SealMissileWork *w);
+extern void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w);
+extern void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w);
+extern void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w);
+extern void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
@@ -34,7 +34,7 @@ static inline void Timer_Tick(unsigned int *t)
     }
 }
 
-void fn_80102DE0(ItemObject *self)
+void Item_Tick_SealMissile(ItemObject *self)
 {
     SealMissileWork *w = (SealMissileWork *)self->work;
 
@@ -50,19 +50,19 @@ void fn_80102DE0(ItemObject *self)
         self->state = 1;
         self->step = 0;
     case 1:
-        fn_801025C0(self, w);
+        Item_SealMissile_Flight(self, w);
         break;
     case 2:
         switch (self->mode) {
         case 0:
             if (self->kind == 0x59) {
-                fn_80101A58(self, w);
+                Item_SealMissile_ClampOn59(self, w);
             } else {
-                fn_80100F64(self, w);
+                Item_SealMissile_ClampOn(self, w);
             }
             break;
         case 1:
-            fn_801022E0(self, w);
+            Item_SealMissile_BounceSettle(self, w);
             break;
         case 3:
             switch (self->step) {
@@ -82,7 +82,7 @@ void fn_80102DE0(ItemObject *self)
             }
             break;
         case 4:
-            fn_801022E0(self, w);
+            Item_SealMissile_BounceSettle(self, w);
             break;
         case 6:
             switch (self->step) {
@@ -109,13 +109,13 @@ void fn_80102DE0(ItemObject *self)
             }
             break;
         case 7:
-            fn_801022E0(self, w);
+            Item_SealMissile_BounceSettle(self, w);
             break;
         case 9:
-            fn_801022E0(self, w);
+            Item_SealMissile_BounceSettle(self, w);
             break;
         case 5:
-            fn_801022E0(self, w);
+            Item_SealMissile_BounceSettle(self, w);
             break;
         }
         break;
