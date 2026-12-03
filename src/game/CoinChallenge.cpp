@@ -38,6 +38,7 @@ struct HsdObj {
     HsdClassInfo *info;
     unsigned short ref;
 };
+struct HSD_LObj : HsdObj {};
 
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
@@ -49,11 +50,7 @@ struct CarObject {
     virtual ~CarObject();
     unsigned char pad[0xF9]; unsigned char fd, fe; unsigned char tail[0x19];
 };
-struct Camera {
-    Camera (float, float, int, int, void *);
-    virtual ~Camera();
-    unsigned char opaque[0x28];
-};
+#include "game/types/clShadow.h"
 struct WeatherSystem { unsigned char opaque[0x1B4]; WeatherSystem(unsigned char); ~WeatherSystem(); };
 struct LakituStart { unsigned char opaque[0x58]; LakituStart(const char *, int, float, float, float); ~LakituStart(); };
 struct CourseEnvironment { unsigned char opaque[0x37C]; CourseEnvironment(); ~CourseEnvironment(); };
@@ -168,7 +165,7 @@ void* DrawManager_GetOrCreate();
 void DMAChannelManager_Init(); void* TransitionEffect_GetOrCreate();
 void SoundChannels_ClearAll(); void ItemObjectManager_Init();
 void CourseObjectManager_Init(); void SetReverseRoundFlag(unsigned char);
-void* GetCourseDataPtr(); HsdObj* HSD_LObjLoadDesc(void*);
+void* GetCourseDataPtr(); HSD_LObj* HSD_LObjLoadDesc(void*);
 void ProcessSystemTick(int);
 void* SoundDriver_GetOrCreate(void*);
 int GetStartPosition(int,float*,float*,float*); float GetCourseStartYaw();
@@ -223,8 +220,8 @@ struct clCGameYI : clCGame {
     /* 0x10 */ CourseEnvironment *env;
     /* 0x14 */ clCamera *scene;
     /* 0x18 */ ChallengeGoalCamera *goalCam;
-    /* 0x1C */ Camera *camera;
-    /* 0x20 */ HsdObj *lights;
+    /* 0x1C */ clShadow *shadow;
+    /* 0x20 */ HSD_LObj *lights;
     /* 0x24 */ int x24;
     /* 0x28 */ HUD *hud;
     /* 0x2C */ CoinIcons *icons;
@@ -255,8 +252,8 @@ clCGameYI::clCGameYI() {
     CourseObjectManager_Init(); SetReverseRoundFlag(0);
     env=new CourseEnvironment;
     lights=HSD_LObjLoadDesc(GetCourseDataPtr());
-    camera=new Camera (1000.0f, 0.1f, 256, 256, lights);
-    SetActiveCamera(0,camera); g_raceCamera=camera; ProcessSystemTick(0);
+    shadow=new clShadow(1000.0f, 0.1f, 256, 256, lights);
+    SetActiveCamera(0,shadow); g_raceCamera=shadow; ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr()); lbl_806D12BC=0; SoundDriver_GetOrCreate(0);
     float x,z; GetStartPosition(0,&x,0,&z);
     car=(CarObject*)new CICar(&x,&z); car->fd=0; car->fe=0;
@@ -319,8 +316,8 @@ clCGameYI::~clCGameYI() {
     SetPlayerCarObject(0);
     delete car;
     g_raceCamera = 0;
-    if (camera != 0) {
-        delete camera;
+    if (shadow != 0) {
+        delete shadow;
     }
     if (lights != 0) {
         ObjUnref(lights);
