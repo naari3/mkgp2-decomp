@@ -183,25 +183,25 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
     Sub(k->velocityDelta, k->velocity);
     if (wheelsOff != 4 && k->liftVelocity.y <= lbl_806D96D0) KartMovement_AddHorizontalImpulse(k, &k->velocityDelta);
     force = Car_Vec3Length(&k->velocityDelta);
-    float previousSpeed = Car_Vec3Length(&k->v188);
+    float previousSpeed = Car_Vec3Length(&k->previousVelocity);
     float drag = Param(k, 0x18);
     float response = k->response;
     previousSpeed = drag * previousSpeed;
     force += response * previousSpeed;
     float targetSpeed = Car_Vec3Length(&k->desiredVelocity);
     if (Car_Vec3Length(&k->velocity) > targetSpeed) force *= lbl_806D9768;
-    float limit = k->field2f8 * (k->gripLimit + k->boostGrip);
+    float limit = k->gripScale * (k->gripLimit + k->boostGrip);
     float targetResponse, targetDamping;
     if (force > limit) {
         targetResponse = limit / force;
-        targetResponse *= k->field3c;
-        Scale(k->v188, targetResponse);
+        targetResponse *= k->responseScale;
+        Scale(k->previousVelocity, targetResponse);
         float lower = MinimumResponse(k);
         if (targetResponse <= lower) targetResponse = lower;
         targetDamping = Param(k, 8);
     } else {
         targetDamping = Param(k, 4);
-        Scale(k->v188, lbl_806D96D0);
+        Scale(k->previousVelocity, lbl_806D96D0);
         targetResponse = lbl_806D96D4;
     }
     {
@@ -299,11 +299,11 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
         float dyOut = (1.0f / 60.0f) * ((1.0f / 120.0f) * dy + dy);
         InitVec displacement(dxOut, dyOut, dzOut);
         ApplyDisplacement(k, displacement, lbl_806D973C+k->coinBonus);
-        Add(k->pos, k->v310);
+        Add(k->pos, k->positionOffset);
         Add(k->pos, (Vec3 &)k->v1ac);
     }
-    Copy(k->v188, k->velocity);
-    Scale(k->v188, Param(k, 0x60));
+    Copy(k->previousVelocity, k->velocity);
+    Scale(k->previousVelocity, Param(k, 0x60));
     if (k->airborne == 0) {
         InitVec velocity(k->velocity.x, k->velocity.y, k->velocity.z);
         velocity.y = lbl_806D96D0;
@@ -359,11 +359,11 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
         float sign = Dot(k->velocity, forward) > lbl_806D96D0 ? lbl_806D96D4 : lbl_806D9794;
         float invX = lbl_806D96D4/Param(k, 0x88);
         float invY = lbl_806D96D4/Param(k, 0x8c);
-        k->field1e4 += sign*(lbl_806D9780*(invX*Car_Vec3Length(&k->velocity)));
+        k->wheelSpin += sign*(lbl_806D9780*(invX*Car_Vec3Length(&k->velocity)));
         float rotation = k->speedScale*(invY*(k->reverse == 0 ? k->driveSpeed : -k->driveSpeed));
         float minimum = invY*Car_Vec3Length(&k->velocity);
         if (Abs(rotation) < Abs(minimum)) rotation = minimum;
-        if (active == 1) k->field1e8 += lbl_806D9780*rotation;
+        if (active == 1) k->driveWheelSpin += lbl_806D9780*rotation;
     }
     KartMovement_ApplyYaw(k);
     k->hit = 0; k->frontHit = 0; k->rearHit = 0;
@@ -389,5 +389,5 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
         ApplyLift(k, lift);
     }
     for (int i = 0; i < 16; ++i) ((float *)&k->matrixD8)[i] = ((float *)&k->orientation)[i];
-    Clear(k->v310);
+    Clear(k->positionOffset);
 }

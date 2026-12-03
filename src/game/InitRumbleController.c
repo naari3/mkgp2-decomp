@@ -14,15 +14,7 @@
  * GetCourseSectionType.c).
  */
 
-typedef struct RumbleState {
-    unsigned char useJvs;
-    unsigned char base[2];
-    unsigned char out[2];
-    char pad05[3];
-    unsigned int mode[2];
-    int duration[2];
-    int timer[2];
-} RumbleState;
+#include "game/types/RumbleState.h"
 
 extern RumbleState *g_rumble;
 extern void *Alloc(int size);
