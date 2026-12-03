@@ -46,18 +46,14 @@ typedef struct HeapDesc {
 #define MINOBJSIZE (HEADERSIZE + ALIGNMENT)
 
 extern void *g_texPaletteTotalLoadedSize; /* TEXPalette total loaded size */
-extern HeapDesc *OSAlloc_Game_bss_806D1200; /* HeapArray */
-extern int OSAlloc_Game_bss_806D1204; /* NumHeaps */
-extern void *OSAlloc_Game_bss_806D1208; /* ArenaStart */
-extern void *OSAlloc_Game_bss_806D120C; /* ArenaEnd */
+extern HeapDesc *HeapArray;
+extern int NumHeaps;
+extern void *ArenaStart;
+extern void *ArenaEnd;
 extern volatile int __OSCurrHeap;
 
 void DebugPrintf(const char *fmt, ...);
 
-#define HeapArray OSAlloc_Game_bss_806D1200
-#define NumHeaps OSAlloc_Game_bss_806D1204
-#define ArenaStart OSAlloc_Game_bss_806D1208
-#define ArenaEnd OSAlloc_Game_bss_806D120C
 #define __OSCurrHeap __OSCurrHeap
 
 #define InRange(cell, arenaStart, arenaEnd) \
