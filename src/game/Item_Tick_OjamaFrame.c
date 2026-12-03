@@ -35,7 +35,8 @@ extern void DbgScene_CopyMatrix3x4Transpose(void *dst, Mtx44 *src);
 extern void Vec3_Copy(void *dst, void *src);
 extern void Mtx_Copy(void *dst, void *src);
 
-extern unsigned char lbl_805DF3D0[];
+#include "game/types/CameraView.h"
+extern CameraView lbl_805DF3D0;
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
@@ -72,7 +73,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
     Mtx44 m;
     Vec tp;
     Vec g;
-    unsigned char *cam;
+    Vec *cam;
     float pitch;
     float yaw;
 
@@ -193,7 +194,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
-    cam = lbl_805DF3D0 + 0x80;
+    cam = &lbl_805DF3D0.eye;
     pitch = Vec3_PitchTo(&self->position, cam);
     yaw = Vec3_HorizontalYawTo(&self->position, cam);
     Matrix4_Identity(&m);
