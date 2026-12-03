@@ -1,7 +1,7 @@
 #include "game/FlowKartPosition_private.h"
 
-static inline void SetPanelIconPosition(FKPositionIcon *icon, FKPosition position) {
-    icon->active = 1;
+static inline void SetPanelIconPosition(ResCtrl *icon, FKPosition position) {
+    icon->flag = 1;
     icon->x = position.x;
     /* fakematch (permuter): keep this Y load in its own local register.
      * natural: icon->y = position.y. */
@@ -10,8 +10,8 @@ static inline void SetPanelIconPosition(FKPositionIcon *icon, FKPosition positio
     icon->z = 1.0f;
 }
 
-extern "C" void FlowPanel_SetPos(FKPositionPanel *self, float x, float y) {
-    if (self->labelA) self->labelA->SetPosition(x,y);
+extern "C" void FlowPanel_SetPos(FlowPanel *self, float x, float y) {
+    if (self->labelA) FKSetSpritePos(self->labelA,x,y);
     if (self->mode == 1) {
         FKPlaceText(self->texts[0],FKTextOffset(x,y,lbl_8039FC60[1]));
         FKPlaceText(self->texts[1],FKTextOffset(x,y,lbl_8039FC60[2]));
@@ -23,7 +23,7 @@ extern "C" void FlowPanel_SetPos(FKPositionPanel *self, float x, float y) {
     }
     SetPanelIconPosition(self->icons[1], FKOffset(x,y,lbl_8039FC60[7]));
     SetPanelIconPosition(self->icons[0], FKOffset(x,y,lbl_8039FC60[9]));
-    self->icons[2]->SetPosition(FKOffset(x,y,lbl_8039FC60[8]));
-    if (self->state == 2) self->icons[1]->SetPosition(FKOffset(x,y,lbl_8039FC60[9]));
-    if (self->state == 3) self->labelB->SetPosition(FKOffset(x,y,lbl_8039FC60[7]));
+    FKShowIconAt(self->icons[2],FKOffset(x,y,lbl_8039FC60[8]));
+    if (self->iconMode == 2) FKShowIconAt(self->icons[1],FKOffset(x,y,lbl_8039FC60[9]));
+    if (self->iconMode == 3) FKSetSpritePos(self->labelB,FKOffset(x,y,lbl_8039FC60[7]));
 }

@@ -1851,6 +1851,13 @@ piece of the port's C++ ABI bridge) and from typed members.
   - clCSSceneCourceAdj (table entry through a named offset): `&t[i]`,
     `t + i`, a local index, a local table pointer, a reference, an inline
     getter, direct `t[i].field` reads: all 8 bytes off.
+  - fn_80105CC4 (`kind++; kind--;` removed): the type parameter is a
+    `signed char`, not an int. With that, `switch (type)` and
+    `type == 3 || type == 4` give the extsb before the range check with
+    no extra locals. Both callers' extern declarations now say
+    `signed char` too. Tried and rejected: int parameter with a char
+    local (2 bytes off), range check on the local (18), `3 <= type &&
+    type <= 4` (44).
 
 ### Who is on what (2026-12-01 15:12Z)
 

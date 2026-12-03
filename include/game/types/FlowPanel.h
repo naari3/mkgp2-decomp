@@ -3,25 +3,38 @@
 
 struct ResCtrl;
 struct Sprite;
-struct TexMgr;
+struct TextManager;
 
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
-typedef struct FlowPanel FlowPanel;
+/* The text an open request shows (FlowPanel_Open); a request that comes in
+ * while the panel is busy waits in FlowPanel::pending. */
+struct FlowPanelEntry {
+    int resource[2];
+    const char *text[3];
+    int mode;  /* text alignment (TexMgr_SetAlign) */
+    int state; /* icon mode */
+};
+
+/* The 0x68-byte message panel of the flow screens: ctor FlowPanel::FlowPanel
+ * (FlowPanelCtor.cpp), FlowPanel_Open / _Update / _Close / _Draw. */
 struct FlowPanel {
-    /* 0x000 */ int state;
-    /* 0x004 */ int field4;
-    /* 0x008 */ int field8;
-    /* 0x00C */ int pad_C;
-    /* 0x010 */ int alpha;
-    /* 0x014 */ int layer;
-    /* 0x018 */ unsigned char pad_018[0x8];
-    /* 0x020 */ unsigned char showBg;
-    /* 0x021 */ unsigned char pad_021[0x27];
-    /* 0x048 */ void *labelB;
-    /* 0x04C */ struct Sprite *labelA;
-    /* 0x050 */ struct ResCtrl *icons[3];
-    /* 0x05C */ struct TexMgr *texts[3];
+    /* 0x00 */ int state;  /* 0 closed, 1 opening, ..., 3 closing */
+    /* 0x04 */ int layout;
+    /* 0x08 */ int timer;
+    /* 0x0C */ int field0C;
+    /* 0x10 */ int alpha;
+    /* 0x14 */ int layer;
+    /* 0x18 */ int mode;     /* text alignment of the open entry */
+    /* 0x1C */ int iconMode; /* the open entry's state */
+    /* 0x20 */ unsigned char showBg;
+    /* 0x21 */ unsigned char autoClose;
+    /* 0x24 */ FlowPanelEntry pending;
+    /* 0x40 */ int nextLayout;
+    /* 0x44 */ unsigned char queued;
+    /* 0x48 */ Sprite *labelB;
+    /* 0x4C */ Sprite *labelA;
+    /* 0x50 */ ResCtrl *icons[3];
+    /* 0x5C */ TextManager *texts[3];
+    FlowPanel();
 };
 
 #endif /* GAME_TYPES_FLOWPANEL_H */

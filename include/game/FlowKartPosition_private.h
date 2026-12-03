@@ -5,18 +5,12 @@ struct TextManager;
 static inline FKPosition operator+(const FKPosition &a, const FKPosition &b) {
     FKPosition r; r.x = a.x + b.x; r.y = a.y + b.y; return r;
 }
-struct FKPositioned { char pad[0xC]; float x, y;
-    void SetPosition(float a,float b) { x=a; y=b; }
-    void SetPosition(FKPosition p) { x=p.x; y=p.y; }
-};
-struct FKPositionIcon { char pad[0x10]; unsigned char active; char pad11[3]; float x,y,z;
-    void SetPosition(FKPosition p) { active=1; x=p.x; y=p.y; z=1.0f; }
-};
-struct FKPositionPanel {
-    char pad00[0x18]; int mode; int state;
-    char pad20[0x28]; FKPositioned *labelB, *labelA;
-    FKPositionIcon *icons[3]; TextManager *texts[3];
-};
+#include "game/types/FlowPanel.h"
+#include "game/types/Sprite.h"
+#include "game/types/ResCtrl.h"
+static inline void FKSetSpritePos(Sprite *s, float a, float b) { s->x=a; s->y=b; }
+static inline void FKSetSpritePos(Sprite *s, FKPosition p) { s->x=p.x; s->y=p.y; }
+static inline void FKShowIconAt(ResCtrl *icon, FKPosition p) { icon->flag=1; icon->x=p.x; icon->y=p.y; icon->z=1.0f; }
 extern "C" {
 extern const FKPosition lbl_8039FC60[];
 void TexMgr_SetPos(TextManager *, float, float);

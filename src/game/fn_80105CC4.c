@@ -49,11 +49,9 @@ extern const float lbl_806D6670; /* 180.0f */
 extern const float lbl_806D6674; /* 90.0f */
 extern const float lbl_806D6678; /* 270.0f */
 
-void fn_80105CC4(HitFlashSrc *src, HitFlashTarget *target, int type, float yaw)
+void fn_80105CC4(HitFlashSrc *src, HitFlashTarget *target, signed char type, float yaw)
 {
     Vec3 dir;
-    signed char kind = type;
-    unsigned char sub = type - 3;
     int i;
 
     for (i = 0; i < 8; i++) {
@@ -61,15 +59,13 @@ void fn_80105CC4(HitFlashSrc *src, HitFlashTarget *target, int type, float yaw)
         if (e != 0) {
             if (src->kind == 0x5F) {
                 e->variant = 3;
-                kind++; /* fakematch: keeps kind's extsb ahead of sub's clrlwi */
-                kind--;
             } else {
                 e->variant = 4;
             }
             Vec3_Copy(&e->pos, &src->pos);
             GetSpawnPosition(&dir, 0.0f, 0.0f,
                              lbl_806D6654 * Rand_RangeFloat(lbl_806D6658, lbl_806D665C));
-            switch (kind) {
+            switch (type) {
             case 0:
             case 2:
             case 3:
@@ -88,15 +84,15 @@ void fn_80105CC4(HitFlashSrc *src, HitFlashTarget *target, int type, float yaw)
                 break;
             }
             Vec3_Copy(&e->dir, &dir);
-            if ((signed char)type == 0) {
+            if (type == 0) {
                 e->param11C = target->param98;
             } else {
                 e->param11C = target->param9C;
             }
-            if ((signed char)type == 6) {
+            if (type == 6) {
                 e->paramCC = src->param9C;
             }
-            if (sub <= 1 || (signed char)type == 5) {
+            if (type == 3 || type == 4 || type == 5) {
                 e->flag190 = 1;
             }
         }
