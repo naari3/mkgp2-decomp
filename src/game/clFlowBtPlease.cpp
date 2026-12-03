@@ -119,7 +119,7 @@ public:
         tracks[4].time = lbl_806D9FA8;
         tracks[4].value = lbl_806D9FD0;
         tracks[4].active = 1;
-        text.visible = 1;
+        text.font = 1;
         TexMgr_SetAlign(&text, 1);
         TexMgr_SetTextureW(&text, str);
         TexMgr_ApplyAlign(&text);

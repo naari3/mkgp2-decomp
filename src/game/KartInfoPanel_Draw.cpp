@@ -8,7 +8,7 @@ static inline void FKDrawText(FKDrawView *self,FKDrawPart *part,unsigned char r,
     TexMgr_SetTexture(&t,s);
     TexMgr_SetPos(&t,x,y);
     unsigned char a=(int)(lbl_806DA190*self->alpha);
-    t.scale=lbl_806DA194;
+    t.advance=lbl_806DA194;
     t.color=FKColor(r,g,b,a);
     TextRenderer_Draw(TextRenderer_GetInstance(),&t,self->layer);
 }
@@ -20,7 +20,7 @@ static inline void FKDrawWhiteText(FKDrawView *self,FKDrawPart *part) {
     TexMgr_SetTexture(&t,s);
     TexMgr_SetPos(&t,x,y);
     int a=(int)(lbl_806DA190*self->alpha);
-    t.scale=lbl_806DA194;
+    t.advance=lbl_806DA194;
     t.color=__rlwimi(0xFFFFFF00U,a,0,24,31);
     TextRenderer_Draw(TextRenderer_GetInstance(),&t,self->layer);
 }

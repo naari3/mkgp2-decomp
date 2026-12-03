@@ -1565,7 +1565,7 @@ clMnPopup::clMnPopup(int msg, int layer_, int id)
     ctrls[2].resId = 0x731;
     texts = new TextManager[4];
     for (i = 0; i < 4; i++) {
-        texts[i].visible = 1;
+        texts[i].font = 1;
         TexMgr_SetTexture(&texts[i], MsgPopup_GetText(msg, i));
     }
 }

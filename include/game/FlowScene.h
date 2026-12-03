@@ -46,19 +46,8 @@ template <class T> struct VHolder {
 #include "game/types/clYTaskInterface.h"
 
 /* 0x230-byte text manager (ctor fn_80149214, dtor dtor_800869D0). */
-struct TextManager {
-    float x, y;          /* TexMgr_SetPos */
-    float cursorX;
-    float scaleX, scaleY;  /* TexMgr_SetScale */
-    float angle;         /* TexMgr_SetAngle */
-    int visible;
-    char pad01C[4];
-    unsigned int color;
-    char pad024[0x22C - 0x24];
-    float scale;
-    TextManager();
-    ~TextManager();
-};
+#define TEXTMANAGER_EXTERN_DTOR
+#include "game/types/TextManager.h"
 
 extern "C" {
 int isJapanese(void);

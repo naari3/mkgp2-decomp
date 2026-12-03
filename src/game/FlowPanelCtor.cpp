@@ -32,8 +32,8 @@ FlowPanel::FlowPanel() {
     for (int i = 0; i < 3; i++) {
         texts[i] = new GlyphText;
         TexMgr_SetTexture(texts[i]->tm(), lbl_806DA1AC);
-        texts[i]->tm()->scale = scale;
-        texts[i]->tm()->visible = 1;
+        texts[i]->tm()->advance = scale;
+        texts[i]->tm()->font = 1;
         TexMgr_SetScale(texts[i]->tm(), spacing, spacing);
     }
     nextLayout = -1;
