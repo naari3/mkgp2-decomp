@@ -26,21 +26,15 @@ static inline HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
     return dobj ? dobj->next : 0;
 }
 
-struct Obj8018D82C {
-    clNormal3D *model;
-    int pad4[4];
-    HSD_DObj *dobjs[1];
-    unsigned char flag;
-    Obj8018D82C();
-};
+#include "game/types/RainScreen.h"
 
-Obj8018D82C::Obj8018D82C() {
+RainScreen::RainScreen() {
     HSD_JObj *jobj;
     HSD_DObj *dobj;
     int i;
     model = 0;
     dobjs[0] = 0;
-    flag = 0;
+    visible = 0;
     clNormal3D *m = new clNormal3D(lbl_80377F60, 0);
     model = m;
     if (m != 0) {

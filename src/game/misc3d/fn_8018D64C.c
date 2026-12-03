@@ -1,10 +1,4 @@
-typedef struct LightView {
-    void *object;
-    float x, y, z;
-    float scale;
-    void *dobj;
-    unsigned char visible;
-} LightView;
+#include "game/types/RainScreen.h"
 
 extern void HSD_DObjClearFlags(void *, unsigned int);
 extern void HSD_DObjSetFlags(void *, unsigned int);
@@ -20,9 +14,10 @@ static inline void SetHidden(void *dobj, int hidden) {
 }
 
 #pragma opt_propagation off
-void fn_8018D64C(LightView *self) {
-    if (self->object != 0 && self->visible != 0) {
-        void *dobj = self->dobj;
+/* RainScreen_Draw: draws the visible rain overlay at its place and size. */
+void RainScreen_Draw(RainScreen *self) {
+    if (self->model != 0 && self->visible != 0) {
+        struct HSD_DObj *dobj = self->dobjs[0];
         int hidden = 0;
         if (dobj == 0) return;
         {
@@ -30,8 +25,8 @@ void fn_8018D64C(LightView *self) {
             if (z == hidden) HSD_DObjClearFlags(dobj, 1);
             else HSD_DObjSetFlags(dobj, 1);
         }
-        Object_SetJObjPositionXYZ(self->object, self->x, self->y, self->z);
-        Object_SetJObjScaleXYZ(self->object, self->scale, self->scale, self->scale);
-        Object_RenderJObjTree(self->object, 7);
+        Object_SetJObjPositionXYZ(self->model, self->pos.x, self->pos.y, self->pos.z);
+        Object_SetJObjScaleXYZ(self->model, self->scale, self->scale, self->scale);
+        Object_RenderJObjTree(self->model, 7);
     }
 }

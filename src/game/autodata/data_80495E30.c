@@ -29,7 +29,7 @@ extern char data_80491988_data_806CFBF8[];
 
 /* layout as declared in src/game/objview/fn_8018D82C.cpp */
 typedef struct TexWrap {
-    float depth;            /* fn_8018D6F0 reads the object as float[4] */
+    float depth;            /* RainScreen_Update reads the object as float[4] */
     unsigned char s;
     unsigned char t;
     unsigned char pad6[2];

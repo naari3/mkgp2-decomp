@@ -1,11 +1,11 @@
 #ifndef GAME_TYPES_CLDKRAIN_H
 #define GAME_TYPES_CLDKRAIN_H
 #include "game/types/clMapEffectParts.h"
-struct Obj16A;
+struct RainScreen;
 struct Zone16A;
 class clNormal3D;
 struct clDKRain : clMapEffectParts {
-    Obj16A *model;
+    RainScreen *model;
     Zone16A *zone;
     unsigned char hit;
     unsigned char align[3];

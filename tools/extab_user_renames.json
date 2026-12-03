@@ -5305,7 +5305,6 @@
     "sZone": "lbl_8036CE0C"
   },
   "src/game/mapeffect/Cave16ACtor.cpp": {
-    "__ct__6Obj16AFv": "fn_8018D82C",
     "__ct__7Zone16AFPCvi": "ZoneList_ctor",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
@@ -7663,8 +7662,7 @@
   "src/game/objview/fn_8018D82C.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
-    "__ct__11Obj8018D82CFv": "fn_8018D82C"
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct"
   },
   "src/game/objview/clRipple.cpp": {
     "__nw__FUl": "Alloc",
