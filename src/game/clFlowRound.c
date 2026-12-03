@@ -137,7 +137,7 @@ void SpriteSystem_EnsureInit(void);
 void Sprite_CreateWithParams(void *spr, int id, int flag, float a, float b, float c, float d, float e, float f);
 void Sprite_InitWithAnim(void *spr, int id, int a, int b);
 void Sprite_SetAnimParam(void *spr, int a, int b);
-void fn_801A0550(void *spr);
+void SpriteAnim_Preload(void *spr);
 void FlowCaption_Decide(int);
 void FlowCaption_Open(int, int, int);
 int RoundTiles_SetState(clFlowRound *self, int i, int flag);
@@ -314,7 +314,7 @@ int RoundTiles_SetState(::clFlowRound *self_, int index, int state) {
             break;
         }
         Sprite_SetAnimParam(slot->sprite, 0x1A1E, param->a);
-        fn_801A0550(slot->sprite);
+        SpriteAnim_Preload(slot->sprite);
         slot->sprite->Position(pos->x, pos->y + offset);
         slot->sprite->Scale(lbl_806D9D3C);
         break;
@@ -345,7 +345,7 @@ int RoundTiles_SetState(::clFlowRound *self_, int index, int state) {
             break;
         }
         Sprite_SetAnimParam(slot->sprite, 0x1A1E, param->a);
-        fn_801A0550(slot->sprite);
+        SpriteAnim_Preload(slot->sprite);
         slot->sprite->Position(pos->x, pos->y + offset);
         slot->sprite->Scale(lbl_806D9D3C);
         SpriteAnim_SetFlag(slot->sprite, 1);
@@ -377,7 +377,7 @@ int RoundTiles_SetState(::clFlowRound *self_, int index, int state) {
             break;
         }
         Sprite_SetAnimParam(slot->sprite, 0x1A1E, param->a);
-        fn_801A0550(slot->sprite);
+        SpriteAnim_Preload(slot->sprite);
         slot->sprite->Position(pos->x, pos->y + offset);
         slot->sprite->Scale(lbl_806D9D3C);
         break;
@@ -408,7 +408,7 @@ int RoundTiles_SetState(::clFlowRound *self_, int index, int state) {
             break;
         }
         Sprite_SetAnimParam(slot->sprite, 0x1A1E, param->a);
-        fn_801A0550(slot->sprite);
+        SpriteAnim_Preload(slot->sprite);
         slot->sprite->Position(pos->x, pos->y + offset);
         slot->sprite->Scale(lbl_806D9D28);
         SpriteAnim_SetFlag(slot->sprite, 1);
@@ -440,7 +440,7 @@ int RoundTiles_SetState(::clFlowRound *self_, int index, int state) {
             break;
         }
         Sprite_SetAnimParam(slot->sprite, 0x1A1E, param->a);
-        fn_801A0550(slot->sprite);
+        SpriteAnim_Preload(slot->sprite);
         slot->sprite->Position(pos->x, pos->y + offset);
         slot->sprite->Scale(lbl_806D9D28);
         break;
@@ -471,7 +471,7 @@ int RoundTiles_SetState(::clFlowRound *self_, int index, int state) {
             break;
         }
         Sprite_SetAnimParam(slot->sprite, 0x1A1E, param->a);
-        fn_801A0550(slot->sprite);
+        SpriteAnim_Preload(slot->sprite);
         slot->sprite->Position(pos->x, pos->y + offset);
         slot->sprite->Scale(lbl_806D9D3C);
         break;
@@ -724,7 +724,7 @@ static inline void SetTitle(clFlowRound *self, int idx) {
         self->x84 = idx;
         Sprite_SetupAnim(self->spr88, 0x1BF, 0, 0);
         Sprite_SetAnimParam(self->spr88, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
-        fn_801A0550(self->spr88);
+        SpriteAnim_Preload(self->spr88);
         SpriteAnim_SetFlag(self->spr88, 1);
     }
 }
@@ -927,7 +927,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
                 self->x80 = 2;
                 Sprite_SetupAnim(self->spr88, 0x83, 0, 0);
                 Sprite_SetAnimParam(self->spr88, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
-                fn_801A0550(self->spr88);
+                SpriteAnim_Preload(self->spr88);
             }
             self->x24 = 0;
             self->x20 = 1;
@@ -1029,7 +1029,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
                     break;
                 }
                 Sprite_SetAnimParam(self->slots[j].spr, 0x1A1E, res->a);
-                fn_801A0550(self->slots[j].spr);
+                SpriteAnim_Preload(self->slots[j].spr);
                 SetPos(self->slots[j].spr, pos->x, pos->y + dy);
                 SetScale(self->slots[j].spr, lbl_806D9D28, lbl_806D9D28);
                 SpriteAnim_SetFlag(self->slots[j].spr, 1);
@@ -1209,7 +1209,7 @@ clFlowRound::clFlowRound() {
         self->x84 = 0;
         self->spr88 = new Sprite(0x84, 0, 0);
         Sprite_SetAnimParam(self->spr88, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
-        fn_801A0550(self->spr88);
+        SpriteAnim_Preload(self->spr88);
         spr = self->spr88;
         spr->x = lbl_806D9D10;
         spr->y = lbl_806D9D14;

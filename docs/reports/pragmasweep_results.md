@@ -298,7 +298,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `AssocTree_FreeAll` | game/AssocTree_FreeAll | 99.03 | GC/1.3.2: 430 | 259 | GC/1.2.5n + opt_common_subs off, peephole off | onmokoworks |
 | `QuadFrame_FromCornerPtrs` | game/QuadFrame_FromCornerPtrs | 93.97 | GC/1.3.2: 267 | 267 | GC/1.3.2 | naari3 |
 | `DrawEffect_ItemHitBurst_Spawn` | game/DrawEffect_ItemHitBurst_Spawn | 96.85 | GC/1.3.2: 347 | 280 | GC/1.3.2 + opt_common_subs off | onmokoworks |
-| `fn_8019F5BC` | game/sprite/fn_8019F5BC | 95.77 | GC/1.3.2: 286 | 286 | GC/1.3.2 | onmokoworks |
+| `SpriteAnim_SampleTree` | game/sprite/fn_8019F5BC | 95.77 | GC/1.3.2: 286 | 286 | GC/1.3.2 | onmokoworks |
 | `ItemSelectState_Init` | game/ItemSelectState_Init | 91.52 | GC/1.3.2: 333 | 286 | GC/1.3.2 + opt_common_subs off | naari3 |
 | `Sci2Card_BuildItemGetReceiptLine` | game/Sci2Card_BuildItemGetReceiptLine | 91.11 | GC/1.3.2: 309 | 309 | GC/1.3.2 | onmokoworks |
 | `SpecialFace_RaycastSegment` | game/SpecialFaceMesh_Raycast | 86.15 | GC/2.6: 339 | 309 | GC/1.3 + opt_common_subs off | onmokoworks |

@@ -773,7 +773,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     course.p->SetPos(lbl_806DB09C, lbl_806DB0A0);
     SetCourseAnim(course.p, 0xA9C, 0);
     SetCourseAnim(course.p, 0xA9D, 1);
-    fn_801A0550(course.p);
+    SpriteAnim_Preload(course.p);
     course.p->alpha = lbl_806DB07C;
     blink.p->spr->layer = 5;
     blink.p->spr->x = Course_GetRecordCursorX(g_cupId, g_longRoundFlag);

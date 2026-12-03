@@ -33,7 +33,7 @@ int Course_GetPreviewAnimId(int, int, int);
 void Sprite_SetAnimParam(CourseSprite *, int, int);
 void Sprite_AdvanceAnim(CourseSprite *, float);
 void Sprite_Destroy(void *, int);
-void fn_801A0550(CourseSprite *);
+void SpriteAnim_Preload(CourseSprite *);
 void SpriteAnim_Draw(void *);
 int Round_GetLabelAnimId(int);
 int Cup_GetPanelSpriteId(int);
@@ -90,7 +90,7 @@ clFlowGpPlease::clFlowGpPlease() {
     sprite->x = lbl_806D9E30; sprite->y = lbl_806D9E34;
     Sprite_SetAnimParam(sprite, 0xa9c, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 0));
     Sprite_SetAnimParam(sprite, 0xa9d, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 1));
-    fn_801A0550(sprite);
+    SpriteAnim_Preload(sprite);
     sprite->layer = 0;
     nsMenuUtil::clMenuNode *panel = new nsMenuUtil::clMenuNode(sprite, 0);
     list.push_back(panel);

@@ -33,7 +33,7 @@
 | `TaMode_Init` | game/TaMode_FrameUpdate | 99.66 | 58 | 58 | 99.63 -> 99.66 | single-expr | single expr: laps -> (params[-6].laps) |
 | `fn_801E2FD4` | game/fn_801DEF94 | 71.24 | 69 | 67 | 71.06 -> 72.89 | restrict-input-ptrs | restrict s |
 | `fn_801E435C` | game/fn_801DEF94 | 99.48 | 70 | 68 | 99.48 -> 99.34 | single-expr | [ResizeEnd] single expr: ptr -> (it.ptr) |
-| `fn_8019F5BC` | game/sprite/fn_8019F5BC | 97.67 | 86 | 78 | 97.67 -> 97.74 | inline-to-named-locals | SpriteAnim_ScaleTranslate@1455 subst front |
+| `SpriteAnim_SampleTree` | game/sprite/fn_8019F5BC | 97.67 | 86 | 78 | 97.67 -> 97.74 | inline-to-named-locals | SpriteAnim_ScaleTranslate@1455 subst front |
 | `Card_VerifyChecksum` | game/CardSaveData_Parser | 96.38 | 84 | 82 | 96.38 -> 96.49 | index-for-walk | expected -> lbl_806D34A4[j] |
 | `DrawResult__19clCSSceneAccoladeTAFf` | game/anon_8021BC44_nm1 | 98.88 | 100 | 86 | 98.32 -> 98.32 | arg-order-prototype | Draw2D_SpriteAlpha order [3, 4, 5, 0, 1, 2] |
 | `fn_801D92D0` | game/fn_801D92D0 | 90.39 | 112 | 108 | 90.39 -> 89.83 | single-expr | single expr: mode -> (entry->mode) |

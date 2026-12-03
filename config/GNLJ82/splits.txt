@@ -7218,7 +7218,7 @@ game/kartmove/carobject.cpp:
 	extabindex  start:0x80027464 end:0x800274E8
 	.text       start:0x8019E1A8 end:0x8019F5BC
 
-game/sprite/fn_8019F5BC.c:
+game/sprite/SpriteAnim_SampleTree.c:
 	extab       start:0x80012980 end:0x80012988
 	extabindex  start:0x800274E8 end:0x800274F4
 	.text       start:0x8019F5BC end:0x8019FA30
@@ -7284,7 +7284,7 @@ game/sprite/SpriteAnim_Release.c:
 	extabindex  start:0x80027524 end:0x80027530
 	.text       start:0x801A0500 end:0x801A0550
 
-game/sprite/fn_801A0550.c:
+game/sprite/SpriteAnim_Preload.c:
 	extab       start:0x800129B0 end:0x800129B8
 	extabindex  start:0x80027530 end:0x8002753C
 	.text       start:0x801A0550 end:0x801A0584
@@ -7375,7 +7375,7 @@ game/sprite/SpriteAnimData_Free.c:
 	extabindex  start:0x800275F0 end:0x800275FC
 	.text       start:0x801A12F0 end:0x801A13BC
 
-game/sprite/fn_801A13BC.c:
+game/sprite/SpriteAnimData_Preload.c:
 	extab       start:0x80012A38 end:0x80012A40
 	extabindex  start:0x800275FC end:0x80027608
 	.text       start:0x801A13BC end:0x801A1494

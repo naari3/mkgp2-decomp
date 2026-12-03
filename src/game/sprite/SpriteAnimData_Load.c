@@ -4,7 +4,7 @@ extern int lbl_806D16EC;
 extern int lbl_806D16E8;
 extern int lbl_80678A0C[200];
 extern int g_spriteSystemInited;
-extern short lbl_80678D2C[];
+extern short g_spritePreloadIds[];
 extern SpriteAnimData *DVDFile_LoadSync(const char *name);
 extern int SprFile_Relocate(SpriteAnimData *d, unsigned int params);
 extern void PreloadResource(short id);
@@ -18,7 +18,7 @@ static inline void PreloadParams(SpriteAnimData *d) {
         if (n != -1) {
             int j;
             for (j = 0; j < n; j++) {
-                if (lbl_80678D2C[j] == d->params[i]) {
+                if (g_spritePreloadIds[j] == d->params[i]) {
                     isNew = 0;
                     break;
                 }
@@ -26,7 +26,7 @@ static inline void PreloadParams(SpriteAnimData *d) {
         }
         if (isNew) {
             if (n != -1) {
-                lbl_80678D2C[n] = d->params[i];
+                g_spritePreloadIds[n] = d->params[i];
                 g_spriteSystemInited++;
             }
             PreloadResource(d->params[i]);

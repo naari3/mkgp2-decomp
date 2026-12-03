@@ -117,7 +117,7 @@ None.
 | #2346 | triforce/amcoin_nm1.c | 0.2 | 2026-11-07 9b0f2dc | 0.2 | 96.77 | 1 / 1 |
 | #2347 | sysdolphin/baselib/cobj_nm3.c | 0.2 | 2026-11-07 141ccb1 | 0.2 | 97.08 | 1 / 1 |
 | #2348 | game/Scene_8015B790.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 96.16 | 1 / 1 |
-| #2349 | game/sprite/fn_8019F5BC.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 95.77 | 1 / 1 |
+| #2349 | game/sprite/SpriteAnim_SampleTree.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 95.77 | 1 / 1 |
 | #2350 | game/kartmove/KartMovement_RotateByYaw.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 80.06 | 1 / 1 |
 | #2351 | game/AI_CalcTargetSpeed_PairTracking.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 99.47 | 1 / 1 |
 | #2352 | game/ItemSelectChildSpriteDraw.cpp | 0.2 | 2026-11-07 8032cd3 | 0.2 | 95.23 | 1 / 1 |

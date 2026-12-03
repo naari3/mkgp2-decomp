@@ -170,7 +170,7 @@ struct FrameSet {
 
 extern "C" {
 void Sprite_SetupAnim(Sprite *sprite, int anim, int loop, int flags);
-void fn_801A0550(Sprite *sprite);
+void SpriteAnim_Preload(Sprite *sprite);
 }
 
 
@@ -996,7 +996,7 @@ extern "C" void FrameSet_SetSprite(FrameSet *self, int slot, int anim, int index
     }
     Sprite_SetAnimParam(self->sprites[slot], 0x169B, FrameParam_ARRAY_8049aad0[slot].animA);
     Sprite_SetAnimParam(self->sprites[slot], 0x16A8, FrameParam_ARRAY_8049aad0[slot].animB);
-    fn_801A0550(self->sprites[slot]);
+    SpriteAnim_Preload(self->sprites[slot]);
     self->sprites[slot]->SetPos(FrameParam_ARRAY_8049aad0[slot].step * FrameParam_ARRAY_8049aad0[slot].index + FrameParam_ARRAY_8049aad0[slot].baseX,
                                 FrameParam_ARRAY_8049aad0[slot].y);
     self->sprites[slot]->SetScale(scale);

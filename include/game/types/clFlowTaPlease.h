@@ -56,7 +56,7 @@ short *SpriteAnim_FindParam(AnimSprite *,int);
 void Sprite_SetAnimParam(AnimSprite *,short,short);
 float TaRecord_GetTime_Current(int);
 int Time_GetClockDigit(int,float);
-void fn_801A0550(AnimSprite *);
+void SpriteAnim_Preload(AnimSprite *);
 void SpritePairOwner_SetFrontPos(C8Prompt *,float,float);
 void SpritePairOwner_SetFrontHandlePos(C8Prompt *,float,float);
 float Course_GetRecordCursorX(int,int);

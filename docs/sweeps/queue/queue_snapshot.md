@@ -329,7 +329,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [ ] N2e1337 fn_801F19C8 | game/Menu801F0CC0 | 96.02 | unqueued near miss (R6 report sweep 11-08)
 - [parked shapesweep3: shapesweep: 4 -> 4 lines ()] N99f091 Terrain_GetGroundHeightWithPenetration | game/Terrain_GetGroundHeight | 95.97 | unqueued near miss (R6 report sweep 11-08)
 - [parked R6: R6: 4 lines: entry schedule of the &cmd.len/&tx.len address CSEs (target lhz;addi tx;lhz;addi cmd). Condition operand orders and temps worse; pragmasweep none.] N6c9729 JvsReq_End | triforce/jvsio | 95.92 | unqueued near miss (R6 report sweep 11-08)
-- [ ] N2eefd8 fn_8019F5BC | game/sprite/fn_8019F5BC | 95.77 | unqueued near miss (R6 report sweep 11-08)
+- [ ] N2eefd8 SpriteAnim_SampleTree | game/sprite/fn_8019F5BC | 95.77 | unqueued near miss (R6 report sweep 11-08)
 - [ ] Ndcffba KartPhysics_GroundedMovement | game/KartPhysics_GroundedMovement | 95.73 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N214e14 IsItemSelectAllowed | game/ItemSelectAllowed | 95.72 | unqueued near miss (R6 report sweep 11-08)
 - [ ] Ne04bd7 PCBComm_Init | game/PCBCommLifecycle | 95.68 | unqueued near miss (R6 report sweep 11-08)

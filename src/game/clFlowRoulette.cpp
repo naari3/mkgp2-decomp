@@ -101,7 +101,7 @@ float SpriteAnim_GetTime(Sprite *);
 void SpriteAnim_SetFlag(Sprite *, int);
 unsigned char SpriteAnim_Sample(Sprite *, int, SpriteNodeInfo *);
 void SpriteAnim_Draw(Sprite *);
-void fn_801A0550(Sprite *);
+void SpriteAnim_Preload(Sprite *);
 void TextRenderer_Draw(void *, void *, int);
 void *TextRenderer_GetInstance(void);
 void ItemDisplay_Draw(void *);
@@ -565,7 +565,7 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item)
     int i;
 
     SpriteAnimParamBlock_Reload(this->groups[slot], 0x53);
-    fn_801A0550(this->groups[slot]->sprite);
+    SpriteAnim_Preload(this->groups[slot]->sprite);
     SpriteAnimParamBlock_SetKey(this->groups[slot], 0x13B9, Item_GetDescriptorField0(item, 0));
     n = Item_GetDescriptorFieldC(item);
     SpriteAnimParamBlock_SetKey(this->groups[slot], 0x1E1D, n < 0 ? -1 : n + 0x1E1D);
