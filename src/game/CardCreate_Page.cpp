@@ -5878,7 +5878,7 @@ extern void SpriteSystem_Begin(void);
 
 extern char g_backupData[0x2A];
 extern void *g_testModeSprite;
-extern unsigned char lbl_806D117D;
+extern unsigned char g_testModeActive;
 extern float lbl_806D2E24;
 extern float lbl_806D2E9C;
 }
@@ -5963,7 +5963,7 @@ FreeMediaBuffers();
 }
 clTestMode::clTestMode(int pageId_) {
 Sprite *spr;
-lbl_806D117D = 1;
+g_testModeActive = 1;
 InitGlobalTimer();
 PCBComm_Init();
 ClSound_StopAll();

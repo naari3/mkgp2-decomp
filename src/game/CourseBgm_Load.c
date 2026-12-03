@@ -15,9 +15,9 @@
  *                                   misleading legacy symbol name)
  *   CourseBgm_Load_bss_806D10E0     (.sbss)      = number of leading zero header slots
  *                                   skipped (stride 16 = 4 ints)
- *   lbl_806D10E4     (.sbss)      = 0 (cursor reset)
- *   lbl_806CEEF8     (.sdata)     = 6 (state)
- *   lbl_806CEEFC     (.sdata)     = -1 (reset)
+ *   g_soundDirPoint     (.sbss)      = 0 (cursor reset)
+ *   g_soundDirLookahead     (.sdata)     = 6 (state)
+ *   g_soundDirLastSegment     (.sdata)     = -1 (reset)
  *
  * Note: the loop walks the loaded blob in 16-byte strides reading int[0] of
  * each block until non-zero, counting how many leading "empty" entries are
@@ -34,9 +34,9 @@ extern int  *DVDFile_LoadSync(char *path);    /* DVDFile_LoadSync */
 extern int  *g_courseBgm;                /* .sbss 0x806D10E8 */
 extern int  *g_courseBgmSize;            /* .sbss 0x806D10EC (ptr companion) */
 extern int   CourseBgm_Load_bss_806D10E0;               /* .sbss 0x806D10E0 (skip count) */
-extern int   lbl_806D10E4;               /* .sbss 0x806D10E4 (cursor reset) */
-extern int   lbl_806CEEF8;               /* .sdata 0x806CEEF8 (state) */
-extern int   lbl_806CEEFC;               /* .sdata 0x806CEEFC (reset) */
+extern int   g_soundDirPoint;               /* .sbss 0x806D10E4 (cursor reset) */
+extern int   g_soundDirLookahead;               /* .sdata 0x806CEEF8 (state) */
+extern int   g_soundDirLastSegment;               /* .sdata 0x806CEEFC (reset) */
 
 void CourseBgm_Load(void) {
     char *path;
@@ -55,7 +55,7 @@ void CourseBgm_Load(void) {
         g_courseBgmSize = 0;
         CourseBgm_Load_bss_806D10E0 = 0;
     }
-    lbl_806CEEF8 = 6;
-    lbl_806CEEFC = -1;
-    lbl_806D10E4 = 0;
+    g_soundDirLookahead = 6;
+    g_soundDirLastSegment = -1;
+    g_soundDirPoint = 0;
 }

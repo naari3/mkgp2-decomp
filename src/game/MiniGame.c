@@ -277,17 +277,9 @@ static inline int round_half(void) {
  * destructor is the key function; Update and Draw are empty. */
 #include "game/types/clCGame.h"
 
-class clCGameMR {
-    char data[0x6c];
-public:
-    clCGameMR();
-};
+#include "game/types/clCGameMR.h"
 
-class clCGameDK {
-    char data[0x48];
-public:
-    clCGameDK();
-};
+#include "game/types/clCGameDK.h"
 
 class clCGameWC {
     char data[0x4c];
@@ -301,11 +293,7 @@ public:
     clCGamePC();
 };
 
-class clCGameKP {
-    char data[0xc4];
-public:
-    clCGameKP();
-};
+#include "game/types/clCGameKP.h"
 
 class clCGameRB {
     char data[0x3c];

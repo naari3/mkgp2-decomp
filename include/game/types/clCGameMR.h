@@ -1,0 +1,38 @@
+#ifndef GAME_TYPES_CLCGAMEMR_H
+#define GAME_TYPES_CLCGAMEMR_H
+
+#include "game/types/clCGame.h"
+#include "game/types/Vec3.h"
+struct ChallengeGoalCamera; struct CourseEnvironment; struct Deletable; struct Destroyable; struct Gate; struct GateList; struct HSD_LObj; struct LakituStart; struct SuikaBallObj; struct SuikaSlot; struct clCGameMRCoin; struct clCamera; struct clShadow;
+
+/* The Suika (watermelon ball) coin challenge (src/game/clCGameMR.cpp). */
+struct clCGameMR : clCGame {
+    virtual int Update();
+    virtual void Draw();
+    virtual ~clCGameMR();
+    float *courseData;
+    Destroyable *car;
+    LakituStart *lakitu;
+    CourseEnvironment *environment;
+    clCamera *scene;
+    ChallengeGoalCamera *m1C;
+    clShadow *shadow;
+    HSD_LObj *lights;
+    int x28;
+    void *hud;
+    unsigned char active, bgmOn, finished, goalReached;
+    int state, x38;
+    SuikaBallObj *m3C;
+    Gate *m40;
+    Deletable *m44, *m48;
+    float speedScale;
+    Vec3 prevPos;
+    SuikaSlot *slots;
+    clCGameMRCoin *m60;
+    GateList *bufs;
+    int coins;
+    clCGameMR();
+    void AddBallToCamera(void *cam);
+    void PrintTypeNames();
+};
+#endif /* GAME_TYPES_CLCGAMEMR_H */
