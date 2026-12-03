@@ -264,7 +264,7 @@ extern void VfxSlotMgr_Shutdown(void);
 extern void VisualEffectHolder_Dtor(void *, int);
 extern void clRom_PurgeAll(void);
 extern void __dt__7clCGameFv(void *, int);
-extern void fn_80123B48(void *, int);
+extern void ZoneList_dtor(void *, int);
 extern void ChallengeGoalCamera_dtor(void *, int);
 extern void KartPreview_dtor(void *, int);
 extern void DestroyRumbleController(void);
@@ -316,7 +316,7 @@ void TransitionEffect_GetOrCreate(void);
 extern void WeatherSystem_Init();
 extern void clNormal3D_Construct();
 void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
-extern void fn_80123BB4();
+extern void ZoneList_ctor();
 extern void KartPreview_ctor();
 extern void fn_8016E064();
 extern void fn_8016F010();
@@ -2075,7 +2075,7 @@ static inline void CoinShellSet_Delete(CoinShellSet *set) {
     if (set != 0) {
         __dt__12EffectHandleFv(set->model, 1);
         Object_DtorWithGXSync(set->jobj, 1);
-        fn_80123B48(set->shells, 1);
+        ZoneList_dtor(set->shells, 1);
         MemoryManager_TimedFree(set);
     }
 }

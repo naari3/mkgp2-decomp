@@ -113,7 +113,7 @@ extern void fn_8018D6F0(void *, void *, float *);
 extern void JObjTree_TranslateTObjs(void *, float, float);
 extern void SoundMgr_Stop(int);
 extern void fn_8018D7CC(void *, int);
-extern void fn_80123B48(void *, int);
+extern void ZoneList_dtor(void *, int);
 extern void Object_DtorWithGXSync(void *, int);
 extern void MemoryManager_TimedFree(void *);
 
@@ -144,7 +144,7 @@ clDKRain::clDKRain() {
 clDKRain::~clDKRain() {
     SoundMgr_Stop(0x3A);
     fn_8018D7CC(model, 1);
-    fn_80123B48(zone, 1);
+    ZoneList_dtor(zone, 1);
     if (archive) Object_DtorWithGXSync(archive, 1);
     DebugPrintf(" DeleteMapEffect : clDKRain\n");
 }
