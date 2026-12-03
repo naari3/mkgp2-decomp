@@ -26,7 +26,7 @@ extern void Matrix4_Multiply(float a[4][4], float b[4][4], float out[4][4]);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject_p28(void *driver);
 extern void VfxSlot_SetScaleUniform(float scale, void *slot);
-extern void *KartDriver_GetKartRootMtx_p28(void *driver);
+extern void *KartDriver_GetKartRootMtx(void *driver);
 extern void Mtx44_GetTranslation_RowMajor(const void *, const void *);
 extern void Vec3_Copy(Vec *dst, const Vec *src);
 extern void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
@@ -38,7 +38,7 @@ extern void Vec2_RotateX(Vec *out, const Vec *in, float angle);
 extern void Vec2_RotateY(Vec *out, const Vec *in, float angle);
 extern void Vec2_RotateZ(Vec *out, const Vec *in, float angle);
 extern void GetSpawnPosition(Vec *out, float x, float y, float z);
-extern void *KartDriver_GetJointByIdx_p28(void *driver, int idx);
+extern void *KartDriver_GetJointByIdx(void *driver, int idx);
 static inline void DrawEffect_TickTimer_p28(unsigned int *t)
 {
 if (*t != 0) {
@@ -53,7 +53,7 @@ Vec kartPos;
 Vec d;
 float mag;
 float k;
-Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx_p28(driver));
+Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(driver));
 Vec3_Subtract_DestFirst(&d, target, &kartPos);
 mag = Vec3_HorizontalMagnitude(&d);
 switch (*(unsigned int *)(driver + 0x1F8)) {
@@ -134,13 +134,11 @@ float tetherAlpha;
 char padC8[0xC0];
 KartDriverView *driver;
 } ItemView;
-extern void *KartDriver_GetKartRootMtx_p1(KartDriverView *driver);
 extern void Vec3_Subtract_DestFirst(Vec *out, const Vec *a, const Vec *b);
 extern u8 g_finalLapCoinJumpEnabled;
 extern int ItemAlias_HitRemapLookup(int alias);
 extern int ItemAlias_DestToSource(int alias, int zero);
 extern u8 ItemAliasTable_LookupSlotIndex(u8 source);
-extern void *KartDriver_GetJointByIdx_p1(KartDriverView *driver, int index);
 extern float BuildOrientationFromYaw(float angle);
 void Item_PrepareHitRebound(ItemView *item, Vec *rebound, Vec *oldPosition,
 int *state)
@@ -152,7 +150,7 @@ if (item == 0) {
 return;
 }
 Mtx44_GetTranslation_RowMajor(
-&kartPosition, KartDriver_GetKartRootMtx_p1(item->driver));
+&kartPosition, KartDriver_GetKartRootMtx(item->driver));
 Vec3_Subtract_DestFirst(&item->velocity, &item->velocity, &item->position);
 Vec3_Subtract_DestFirst(&item->velocity, &item->velocity, &item->position);
 Vec3_Copy(oldPosition, &item->position);
@@ -243,7 +241,7 @@ dispatcher = driver->itemDispatcher;
 return 1;
 }
 Mtx44_GetTranslation_RowMajor(
-&jointPosition, KartDriver_GetJointByIdx_p1(item->driver, 13));
+&jointPosition, KartDriver_GetJointByIdx(item->driver, 13));
 Vec3_Subtract_DestFirst(&item->position, &jointPosition, &item->velocity);
 Vec3_Scale(*progress, &item->position, &item->position);
 item->tetherAlpha = tetherScale * ((1.0f) - *progress);
@@ -257,8 +255,6 @@ return 0;
 /* ==== game/Item_OrbitAnchorKart.c (0x800d9340) ==== */
 #pragma cplusplus off
 extern unsigned char FinalLapCoinJump_CheckActiveForObject_p2(void *driver);
-extern void *KartDriver_GetKartRootMtx_p2(void *driver);
-extern void *KartDriver_GetJointByIdx_p2(void *driver, int idx);
 static inline void DrawEffect_TickTimer_p2(unsigned int *t)
 {
 if (*t != 0) {
@@ -605,7 +601,6 @@ int type;
 char pad4[0xB0];
 void *driver;
 } RaceSlotView;
-extern void *KartDriver_GetKartRootMtx_p5(void *driver);
 extern float Vec3_HorizontalYawTo(const Vec *from, const Vec *to);
 extern void Vec2_RotateY(Vec *out, const Vec *in, float yaw);
 extern unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to,
@@ -619,7 +614,7 @@ static inline float ItemHoming_GetTargetYaw(const Vec *origin, void *driver)
 {
 Vec targetPosition;
 Mtx44_GetTranslation_RowMajor(&targetPosition,
-KartDriver_GetKartRootMtx_p5(driver));
+KartDriver_GetKartRootMtx(driver));
 return Vec3_HorizontalYawTo(origin, &targetPosition);
 }
 static inline void *ItemHoming_FindTarget(Vec *scanOrigin, void *owner, float currentYaw)
@@ -639,7 +634,7 @@ driver = slot->driver;
 if (owner == 0 || owner != driver) {
 float distance;
 Mtx44_GetTranslation_RowMajor(&candidatePosition,
-KartDriver_GetKartRootMtx_p5(driver));
+KartDriver_GetKartRootMtx(driver));
 angle = FAbs_FloatAsDouble(BuildOrientationFromYaw(
 Vec3_HorizontalYawTo(scanOrigin, &candidatePosition) - currentYaw));
 distance = Vec3_HorizontalDistance(scanOrigin, &candidatePosition);
@@ -790,8 +785,6 @@ unsigned char pad188[8];
 Vec direction;
 } ItemLaunchView;
 extern signed char ItemObject_GetGroundTypeAt_p7(Vec position, float *height, int mode);
-extern const float *KartDriver_GetJointByIdx_p7(void *kart, int index);
-extern const float *KartDriver_GetKartRootMtx_p7(void *kart);
 extern void Mtx44_Inverse_GaussJordan(void *, const void *);
 extern void Mtx44_TransformVec3_p7(Vec *out, const float *matrix, const Vec *in);
 static inline void BendLaunchVelocity(Vec *velocity, Vec position,
@@ -826,7 +819,7 @@ Vec localPosition;
 Vec transformCopy1;
 Vec transformCopy2;
 Vec3_Copy(&localPosition, &position);
-Mtx_TransposeToMtx44(matrix, KartDriver_GetKartRootMtx_p7(kart));
+Mtx_TransposeToMtx44(matrix, KartDriver_GetKartRootMtx(kart));
 Mtx44_Inverse_GaussJordan(inverse, matrix);
 transformCopy1 = localPosition;
 Mtx44_TransformVec3_p7(&localPosition, inverse, &transformCopy1);
@@ -844,7 +837,7 @@ self->launchScalar = (1.0f);
 self->yaw = Vec3_ToYaw(&self->direction);
 if (origin != 0) {
 Mtx44_GetTranslation_RowMajor(&jointRelative,
-KartDriver_GetJointByIdx_p7(self->kart, 12));
+KartDriver_GetJointByIdx(self->kart, 12));
 Vec3_Subtract_DestFirst(&jointRelative, &jointRelative, origin);
 Vec2_RotateY(&jointRelative, &jointRelative, -self->yaw);
 if (jointRelative.z < 0.0f)
@@ -995,8 +988,6 @@ float scale;
 char padC8[0xBC];
 KartDriverCharacterView *driver;
 } ItemHandheldRenderView;
-extern Matrix3x4 *KartDriver_GetKartRootMtx_p10(KartDriverCharacterView *);
-extern Matrix3x4 *KartDriver_GetJointByIdx_p10(KartDriverCharacterView *, int);
 extern void Mtx44_GetTranslation_ColMajor(Vec *, const Matrix4);
 extern void Matrix4_Copy(Matrix4 out, const Matrix4 in);
 extern void Mtx44_Translate_p10(Matrix4 out, const Matrix4 in, const Vec *);
@@ -1048,10 +1039,10 @@ item->scale += scale / (1e+01f);
 if (scale < item->scale) item->scale = scale;
 break;
 }
-Mtx_TransposeToMtx44(root, *KartDriver_GetKartRootMtx_p10(item->driver));
+Mtx_TransposeToMtx44(root, *(Matrix3x4 *)KartDriver_GetKartRootMtx(item->driver));
 Mtx44_GetTranslation_ColMajor(&rootPosition, root);
 Mtx44_GetTranslation_RowMajor(&jointPosition,
-*KartDriver_GetJointByIdx_p10(item->driver, 12));
+*(Matrix3x4 *)KartDriver_GetJointByIdx(item->driver, 12));
 Matrix4_Copy(work, root);
 Matrix4_PreMultiplyTranslation(-rootPosition.x, -rootPosition.y, -rootPosition.z, work, work);
 translation = jointPosition;
@@ -1139,8 +1130,6 @@ unsigned char pad78[0x28]; Vec position;
 unsigned char padac[0x18]; float scale;
 unsigned char padc8[0xbc]; HandDriver *driver;
 } GabyouHandItem;
-extern void *KartDriver_GetKartRootMtx_p11(void *);
-extern void *KartDriver_GetJointByIdx_p11(void *, int);
 extern void Mtx44_Translate_p11(float [4][4], float [4][4], Vec);
 extern void Matrix4_Identity(float [4][4]);
 static inline void GabyouItem_Grow(GabyouHandItem *item, float rate)
@@ -1184,9 +1173,9 @@ case 12: factor = (1.0f); break;
 default: factor = (0.0f); break;
 }
 item->scale = scale * factor;
-Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx_p11(item->driver));
+Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(item->driver));
 Mtx44_GetTranslation_ColMajor(&rootPos, root);
-Mtx44_GetTranslation_RowMajor(&handPos, KartDriver_GetJointByIdx_p11(item->driver, 12));
+Mtx44_GetTranslation_RowMajor(&handPos, KartDriver_GetJointByIdx(item->driver, 12));
 Matrix4_Copy(local, root);
 Matrix4_PreMultiplyTranslation(-rootPos.x, -rootPos.y, -rootPos.z, local, local);
 Mtx44_Translate_p11(local, local, handPos);
@@ -1276,7 +1265,6 @@ unsigned char pad_0C[8];
 extern void ItemHit_Dispatch(HitItem *item, signed char mode,
 const Vec *position, HitDriver *driver);
 extern void ItemEffectBus_OrMask(HitEffectBus *effects, unsigned long long mask);
-extern const void *KartDriver_GetKartRootMtx_p13(HitDriver *driver);
 extern void Mtx44_TransformVec3_p13(Vec *dest, const HitMtx44 *matrix,
 const Vec *source);
 extern float Vec3_DistanceSqrt(const Vec *a, const Vec *b);
@@ -1369,7 +1357,7 @@ driver = slot->driver;
 if (excluded != 0 && excluded == driver) {
 continue;
 }
-Mtx_TransposeToMtx44(&matrix, KartDriver_GetKartRootMtx_p13(driver));
+Mtx_TransposeToMtx44(&matrix, KartDriver_GetKartRootMtx(driver));
 position = Item_PropagateHitToDriversInRadius_rodata_8032DDF4;
 origin = position;
 Mtx44_TransformVec3_p13(&position, &matrix, &origin);
@@ -1469,7 +1457,6 @@ extern void Vec3_Subtract_DestFirst(Vec*, const Vec*, const Vec*);
 extern float Rand_RangeFloat(float, float);
 extern void Effect_ExplosionPiece_Update(void);
 extern void Effect_KartJoint12_3Stage_Update(void);
-extern const void* KartDriver_GetKartRootMtx_p15(void*);
 extern void Mtx44_TransformVec3_p15(Vec*, const float [4][4], const Vec*);
 extern void SoundMgr_PlaySE_Positional(unsigned int sound, const Vec *position,
 int mode);
@@ -1520,7 +1507,7 @@ GetSpawnPosition(&effect->localPosition, (1.0f), (1.0f), (1.0f));
 }
 effect = DrawEffect_SpawnDirect(Effect_KartJoint12_3Stage_Update);
 if (effect != 0) {
-Mtx_TransposeToMtx44(inverseMatrix, KartDriver_GetKartRootMtx_p15(self->driver));
+Mtx_TransposeToMtx44(inverseMatrix, KartDriver_GetKartRootMtx(self->driver));
 Mtx44_Inverse_GaussJordan(inverseMatrix, inverseMatrix);
 transformPosition = self->position;
 Mtx44_TransformVec3_p15(&effect->localPosition, inverseMatrix, &transformPosition);
@@ -1683,7 +1670,6 @@ return -1;
 
 /* ==== game/ItemTrackedHoming.c (0x800db784) ==== */
 #pragma cplusplus off
-extern void *KartDriver_GetKartRootMtx_p17(void *driver);
 void Item_ComputeYawRelativeApproach(Vec *out, void *kart,
 const Vec *position, const Vec *direction)
 {
@@ -1694,7 +1680,7 @@ float yaw;
 Vec3_Copy(&approach, direction);
 Vec3_Magnitude_Wrapper(&approach);
 yaw = Vec3_ToYaw(&approach);
-Mtx44_GetTranslation_RowMajor(&kartPosition, KartDriver_GetKartRootMtx_p17(kart));
+Mtx44_GetTranslation_RowMajor(&kartPosition, KartDriver_GetKartRootMtx(kart));
 Vec3_Subtract_DestFirst(&relativePosition, position, direction);
 Vec2_RotateY(&approach, &approach, BuildOrientationFromYaw(
 -yaw + Vec3_HorizontalYawTo(&kartPosition, &relativePosition)));
@@ -2085,8 +2071,6 @@ unsigned char pad_0F1[0x3];
 int aliasKind;
 };
 extern unsigned char GabyouItem_BuildOrUpdateAttachTransform_rodata_8032D9C8[];
-extern void *KartDriver_GetJointByIdx_p21(void *kart, int idx);
-extern void *KartDriver_GetKartRootMtx_p21(void *kart);
 extern float Mtx44_GetYawOfPosZ_Padded(void *mtx);
 extern void Mtx44_Translate_p21(float dst[4][4], float src[4][4], Vec v);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
@@ -2176,12 +2160,12 @@ float t;
 float x;
 pos = *(Vec *)(base + 0x414);
 if (kart != 0) {
-Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetJointByIdx_p21(kart, 0xC));
+Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetJointByIdx(kart, 0xC));
 pos.y += Gabyou_HandHeight(kart);
 }
 rot = *(Vec *)(base + 0x420);
 if (kart != 0) {
-rot.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx_p21(kart));
+rot.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(kart));
 }
 scale = 1.0f;
 if (kart != 0) {
@@ -2199,9 +2183,9 @@ item->scale = scale;
 pos.y += -1.5f * item->scale;
 Vec3_Copy(&item->position, &pos);
 Vec3_Copy(&item->rotation, &rot);
-Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx_p21(kart));
+Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(kart));
 Mtx44_GetTranslation_ColMajor(&rootPos, root);
-Mtx44_GetTranslation_RowMajor(&handPos, KartDriver_GetJointByIdx_p21(kart, 0xC));
+Mtx44_GetTranslation_RowMajor(&handPos, KartDriver_GetJointByIdx(kart, 0xC));
 Matrix4_Copy(mtx, root);
 Matrix4_PreMultiplyTranslation(-rootPos.x, -rootPos.y, -rootPos.z, mtx, mtx);
 Mtx44_Translate_p21(mtx, mtx, handPos);
@@ -2284,7 +2268,6 @@ unsigned int kind;
 unsigned char pad04[0xB4 - 0x04];
 void *driver;
 } RaceContextSlot;
-extern void *KartDriver_GetKartRootMtx_p23(void *driver);
 void *FindNearestDriverWithinConeAndRadius(const Vec *pos, void *exclude, int byDistance,
 float yaw, float cone, float radius)
 {
@@ -2302,7 +2285,7 @@ float dist;
 if (exclude != 0 && exclude == driver) {
 continue;
 }
-Mtx44_GetTranslation_RowMajor(&p, KartDriver_GetKartRootMtx_p23(driver));
+Mtx44_GetTranslation_RowMajor(&p, KartDriver_GetKartRootMtx(driver));
 angle = FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_HorizontalYawTo(pos, &p) - yaw));
 dist = Vec3_HorizontalDistance(pos, &p);
 if (angle < cone && dist < radius) {
@@ -2461,14 +2444,12 @@ return 0;
 }
 
 /* ==== game/KartDriver_GetJoint13_WorldPos.c (0x800dc690) ==== */
-extern void *KartDriver_GetJointByIdx_p25(void *driver, int idx);
 void KartDriver_GetJoint13_WorldPos(float *out, void *driver)
 {
-Mtx44_GetTranslation_RowMajor(out, KartDriver_GetJointByIdx_p25(driver, 0xd));
+Mtx44_GetTranslation_RowMajor(out, KartDriver_GetJointByIdx(driver, 0xd));
 }
 
 /* ==== game/KartDriver_TransformWorldToLocalY0.c (0x800dc6d0) ==== */
-extern float *KartDriver_GetKartRootMtx_p26(void *kart);
 extern void Mtx44_TransformVec3_p26(Vec *out, float m[4][4], Vec v);
 void KartDriver_TransformWorldToLocalY0(Vec *out, const Vec *world, void *kart)
 {
@@ -2476,7 +2457,7 @@ float m[4][4];
 float inv[4][4];
 Vec v;
 Vec3_Copy(&v, world);
-Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx_p26(kart));
+Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(kart));
 Mtx44_Inverse_GaussJordan(inv, m);
 Mtx44_TransformVec3_p26(&v, inv, v);
 v.x = (0.0f);
