@@ -5,7 +5,7 @@
  * A line of glyph text drawn by TextRenderer_Draw. The setters are the
  * TexMgr_* functions (TexMgr_SetPos,
  * TexMgr_SetPosZ, TexMgr_SetScale, TexMgr_SetAngle, TexMgr_SetAlign,
- * fn_801F8FF0 = mode, TexMgr_SetTexture / TexMgr_SetTextureW = glyphs).
+ * TexMgr_SetMode = mode, TexMgr_SetTexture / TexMgr_SetTextureW = glyphs).
  *
  * The constructor is inline: TexMgr_Init (0x801F93F8, a plain function: it
  * does not return this) fills the fields. Where a unit needs it out of line
