@@ -3836,11 +3836,9 @@ extern "C" void CarObject_MainUpdate(CarObjMainView *self, void *arg) { /* 0x800
     CmuMainBody(self, arg);
 }
 #pragma pop
-#pragma exceptions reset
 #pragma cplusplus off
 C_REGION_BEGIN
 
-#pragma exceptions off
 /* inline-expanded ScopedTimer (id 0x28): ctor stores id + OSGetTick at
  * sp+0xc/0x8; dtor converts elapsed ticks to microseconds and reports ms.
  * The us->float conversion must stay nested in the Profiler_RecordFrame
@@ -5810,7 +5808,6 @@ void ItemEffect_Projectile(ItemStateBlock *self, int idx, void *arg) { /* 0x8005
         *(ProjPair *)&self->activeId = *(const ProjPair *)&ItemEffect_Projectile_rodata_802ED5B4[idx].valC;
     }
 }
-#pragma exceptions reset
 
 int ItemTable_FindEntryByIdStride16(ItemCatEntry16 *tbl, int count, int itemId) { /* 0x80051CB8 size:0x38 */
     int i;
@@ -5885,7 +5882,6 @@ struct SweepKartBase {
     virtual void v38();
     virtual void OnKartCollide(void *other);
 };
-#pragma exceptions off
 void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
     CollProbe objA;
     CollProbe objB;

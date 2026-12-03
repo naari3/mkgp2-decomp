@@ -1891,6 +1891,14 @@ piece of the port's C++ ABI bridge) and from typed members.
     (`mr r31, r28` before `addi r30, r1, 0x9c`), a `right` local in the
     body is 143 lines off, and an inline with its own or a by-value
     index is 22.
+  - `tools/prune_pragmas.py --ignore-extab` (12-03, after lane 1's
+    finding that some exceptions pragmas change the object but not
+    main.dol): compares everything except the contents of the exception
+    tables (their sizes still count, and `.comment`/`.mwcats` are left
+    out). Run over the 128 C files with exceptions pragmas it proposed
+    four lines, all in auto_ONKARTHIT_block.c; the other units lose
+    their records without the pragma and do not link the same. Not run
+    on the C++ files (lane 1's side).
   - Tried without a match (12-03), all kept as they are:
     - dlistutil fn_80184928 ShiftWindow: every spelling of
       `head->x = head[1].x` (inline or in the body, any definition of
