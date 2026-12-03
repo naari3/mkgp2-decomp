@@ -1,8 +1,7 @@
-typedef struct Obj {
-    unsigned char pad_0[0x1C];
-    int f_1C;
-} Obj;
+/* PathFollower member, compiled as C++ with C linkage. */
+#pragma cplusplus on
+#include "game/PathFollowerPrivate.h"
 
-void PathFollower_RequestPath(Obj *obj, int value) {
-    obj->f_1C = value;
+extern "C" void PathFollower_RequestPath(PathFollower *self, int value) {
+    self->requested = value;
 }

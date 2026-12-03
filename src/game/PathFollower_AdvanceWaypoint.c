@@ -1,7 +1,7 @@
-#include "game/types/Obj.h"
+/* PathFollower member, compiled as C++ with C linkage. */
+#pragma cplusplus on
+#include "game/PathFollowerPrivate.h"
 
-extern void Waypoint_Advance(int);
-
-void PathFollower_AdvanceWaypoint(void *p0) {
-    Waypoint_Advance(((Obj *)p0)->f_C);
+extern "C" void PathFollower_AdvanceWaypoint(PathFollower *self) {
+    Waypoint_Advance(self->cursor.p);
 }
