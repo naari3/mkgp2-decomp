@@ -2189,7 +2189,7 @@ void *GetCourseScene3D(void);
 float (*CObj_GetViewMatrix_Cached(void *))[4];
 void Vec3_Normalize(Vec3f *, Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
-void fn_80245704(void *);
+void RenderOverlay_Draw(void *);
 void Update__9clRubDispFv(void *);
 void clRubStar_Update(void *);
 extern unsigned char g_finalLapCoinJumpEnabled;
@@ -2518,7 +2518,7 @@ RenderOverlay *overlay = obj->overlay;
 overlay->x = (float)((int)(lbl_806D2634 * dot) + 310);
 overlay->y = (float)((int)(lbl_806D2638 * (float)__fabs(dot)) + 180);
 }
-fn_80245704(obj->overlay);
+RenderOverlay_Draw(obj->overlay);
 }
 if (obj->rubDispId != -1) Update__9clRubDispFv(obj->rubDisp);
 if (obj->rubStar) clRubStar_Update(obj->rubStar);

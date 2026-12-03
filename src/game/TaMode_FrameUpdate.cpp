@@ -453,7 +453,7 @@ clGameTimeAttack::clGameTimeAttack() {
     HUD_RegisterOverlay(hud, 14, 0);
     if (IsTimerModeEnabled() == 1) HUD_RegisterOverlay(hud, 4, 0);
     HUD_RegisterOverlay(hud, 13, 0);
-    fn_80253EB8(hud, lbl_806D484C);
+    HudManager_SetScale(hud, lbl_806D484C);
     HUD_RegisterOverlay(hud, 8, 0);
     HUD_RegisterOverlay(hud, 9, 0);
     HUD_RegisterOverlay(hud, 21, 0);

@@ -246,7 +246,7 @@ void DebugPrintf(const char *fmt, ...);
 void Tachometer_Init(void);
 void HitMessageOverlay_Init(void);
 void HUD_RegisterOverlay(RaceHud *hud, int id, int flag);
-void fn_80253EB8(RaceHud *hud, float scale);
+void HudManager_SetScale(RaceHud *hud, float scale);
 void HUD_SetTotalLaps(RaceHud *hud, int laps);
 long long OSGetTime(void);
 int TEXPalette_GetTotalLoadedSize(void);
@@ -715,7 +715,7 @@ clGameSingle::clGameSingle()
     HUD_RegisterOverlay(hud, 0xE, 0);
     HUD_RegisterOverlay(hud, 4, 0);
     HUD_RegisterOverlay(hud, 0xD, 0);
-    fn_80253EB8(hud, lbl_806D47F4);
+    HudManager_SetScale(hud, lbl_806D47F4);
     HUD_RegisterOverlay(hud, 8, 0);
     HUD_RegisterOverlay(hud, 9, 0);
     HUD_SetTotalLaps(hud, g_totalLaps);
