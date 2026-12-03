@@ -12,8 +12,9 @@
  * Draw is RaceScene_RenderFrame (src/game/RaceScene_RenderFrame.cpp, lower
  * address, still a separate unit).
  *
- * The parts keep their own declarations, renamed with `_pN`
- * (tools/extab_user_renames.json maps them back). */
+ * Every part uses the real symbol names (no `_pN` aliases left); the frame
+ * update reads the karts and item roulettes through the VsCarObject and
+ * ItemSelectView layouts. */
 #include "game/types/text_word.h"
 #include "game/types/LakituStart.h"
 #include "game/types/PlayerData.h"
@@ -571,8 +572,6 @@ clGameBattle::~clGameBattle() {
     }
 }
 /* ==== VSMode_FrameUpdate ==== */
-#define g_carObjects g_carObjects_p0
-#define g_itemSelects g_itemSelects_p0
 
 /* sdata symbols referenced from asm */
 extern unsigned char VSMode_FrameUpdate_bss_806D12F0[4];
@@ -617,8 +616,6 @@ extern int VSMode_FrameUpdate_bss_806D1310;
 extern int lbl_806D1314;
 extern unsigned char g_raceEnded;
 extern PlayerData g_playerData;
-extern VsCarObject *g_carObjects[];
-extern ItemSelectView *g_itemSelects[];
 extern unsigned char lbl_806D1191;
 extern unsigned char VSMode_FrameUpdate_bss_806D1318;
 extern unsigned char VSMode_FrameUpdate_bss_806D1319;
@@ -1075,7 +1072,7 @@ int clGameBattle::Update()
             started = IsRaceStarted();
             h = held[i];
             if (!g_isCommHost) {
-                g_itemSelects[i]->result = slot->rouletteResult;
+                ((ItemSelectView *)g_itemSelects[i])->result = slot->rouletteResult;
             }
         }
 
@@ -1085,7 +1082,7 @@ int clGameBattle::Update()
             slot->pos[0] = m[12];
             slot->pos[1] = m[13];
             slot->pos[2] = m[14];
-            slot->yaw = g_carObjects[i]->move->yaw;
+            slot->yaw = ((VsCarObject *)g_carObjects[i])->move->yaw;
         } else {
             CarObject_SetPosition(g_carObjects[i], slot->pos);
             KartItem_SetCarObjectField1c8Float(g_carObjects[i], slot->yaw);
@@ -1103,7 +1100,7 @@ int clGameBattle::Update()
             ItemBox_ProcessPickup(g_itemSelects[i], g_carObjects[i], 0, h, 0, steer);
         }
         if (g_isCommHost == 1) {
-            slot->rouletteResult = g_itemSelects[i]->result;
+            slot->rouletteResult = ((ItemSelectView *)g_itemSelects[i])->result;
         }
         if (send != 0 && ((VsSyncBits *)send)->phase < 4 && CarObject_GetRenderObj(g_carObjects[i])->lap == 1) {
             ((VsSyncBits *)send)->phase = 4;
@@ -1319,7 +1316,7 @@ int clGameBattle::Update()
         /* host: publish each kart's next roulette value */
         for (int i = 0; i < 4; i++) {
             if (g_carObjects[i] != 0) {
-                unsigned short next = g_itemSelects[i]->slot + 1;
+                unsigned short next = ((ItemSelectView *)g_itemSelects[i])->slot + 1;
                 RingBuffer_GetKartSlot(i)->rouletteSlot = next;
             }
         }
@@ -1331,6 +1328,4 @@ int clGameBattle::Update()
 }
 #undef self
 #undef VfxSlotMgr_Update
-#undef g_carObjects
-#undef g_itemSelects
 

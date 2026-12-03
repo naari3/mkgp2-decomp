@@ -1902,8 +1902,6 @@
     "Draw__12clGameBattleFv": "RaceScene_RenderFrame",
     "__RTTI__11clGameWorld": "VSMode_FrameUpdate_data_806CF150",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "g_carObjects_p0": "g_carObjects",
-    "g_itemSelects_p0": "g_itemSelects",
     "@1022": "@etb_8000962C",
     "@1023": "@eti_80022238",
     "@1098": "@etb_80009634",
