@@ -17,7 +17,7 @@ C_REGION_END
 void *operator new(size_t);
 void operator delete(void *);
 #include "game/types/clNormal3D.h"
-struct CoinSpawn { float x, y, z; unsigned int flags; };
+#include "game/types/CoinSpawn.h"
 struct CoinColumn { float first; unsigned char rest[12]; };
 struct CoinRow {
     int mode;
