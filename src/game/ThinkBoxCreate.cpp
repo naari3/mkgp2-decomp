@@ -51,11 +51,11 @@ public:
  * (tools/extab_user_renames.json maps the symbols back). */
 /* ==== game/fn_801EC3DC.c (0x801ec3dc) ==== */
 #pragma cplusplus off
-typedef int s32_p18;
-s32_p18 fn_801DE7C4_p18();
-extern s32_p18 lbl_806D1920_p18;
+typedef int s32;
+s32 fn_801DE7C4();
+extern s32 lbl_806D1920_p18;
 #include "game/ThinkBoxSinit.h"
-__declspec(section ".ctors") static void (*const s_fn_801EC3DC_ctor_p18)(void) = fn_801EC3DC;
+__declspec(section ".ctors") static void (*const s_fn_801EC3DC_ctor)(void) = fn_801EC3DC;
 #pragma cplusplus reset
 
 /* ==== game/ThinkBoxCreate.cpp (0x801ebf48) ==== */
@@ -79,14 +79,14 @@ float speedBonus;
 void *operator new(size_t);
 void operator delete(void *) throw();
 extern "C"{
-extern int g_gameMode_p17;
-extern unsigned char g_isCommHost_p17;
-extern void *g_pathSystem_p17;
-extern const float lbl_806DA3F4_p17;
+extern int g_gameMode;
+extern unsigned char g_isCommHost;
+extern void *g_pathSystem;
+extern const float lbl_806DA3F4;
 extern AIPairRecord lbl_806793D8[8];
-int GetKartSlotCharId_p17(int);
-int Path_GetTotalCount_p17(void *);
-void fn_801DC778_p17();
+int GetKartSlotCharId(int);
+int Path_GetTotalCount(void *);
+void fn_801DC778();
 void MemoryManager_TimedFree_p17(void *);
 }
 inline clEnemyThinkBoxInterface::clEnemyThinkBoxInterface() {
@@ -94,34 +94,34 @@ car = 0;
 partnerCar = 0;
 frame = 0;
 characterCount = 0;
-for (int i_p17 = 0; i_p17 < 8; ++i_p17)
-if (GetKartSlotCharId_p17(i_p17) == 6) ++characterCount;
+for (int i = 0; i < 8; ++i)
+if (GetKartSlotCharId(i) == 6) ++characterCount;
 }
 inline clEnemyThinkBoxGrandPrix::clEnemyThinkBoxGrandPrix() {
-pathInterval = Path_GetTotalCount_p17(g_pathSystem_p17) / 10;
+pathInterval = Path_GetTotalCount(g_pathSystem) / 10;
 flag18 = 0;
 flag19 = 0;
 field1C = 0;
-field20 = lbl_806DA3F4_p17;
+field20 = lbl_806DA3F4;
 field24 = 0;
-field28 = lbl_806DA3F4_p17;
+field28 = lbl_806DA3F4;
 selectedKart = -1;
-for (int i_p17 = 0; i_p17 < 8; ++i_p17) {
-struct DriverView_p17 { char opaque_p17[0x1F4]; int type_p17; };
-DriverView_p17 *driver_p17 = (DriverView_p17 *)lbl_806793D8[i_p17].driver;
-if (driver_p17 && driver_p17->type_p17 >= 0 && driver_p17->type_p17 <= 3) {
-selectedKart = i_p17;
+for (int i = 0; i < 8; ++i) {
+struct DriverView { char opaque[0x1F4]; int type; };
+DriverView *driver = (DriverView *)lbl_806793D8[i].driver;
+if (driver && driver->type >= 0 && driver->type <= 3) {
+selectedKart = i;
 break;
 }
 }
 }
-inline clEnemyThinkBoxVSsvr::clEnemyThinkBoxVSsvr() { fn_801DC778_p17(); }
-inline clEnemyThinkBoxVScli::clEnemyThinkBoxVScli() { fn_801DC778_p17(); }
+inline clEnemyThinkBoxVSsvr::clEnemyThinkBoxVSsvr() { fn_801DC778(); }
+inline clEnemyThinkBoxVScli::clEnemyThinkBoxVScli() { fn_801DC778(); }
 struct ThinkBoxStorage_p17 { void *storage_p17; };
 extern "C"clEnemyThinkBoxInterface *ThinkBox_Create() {
-if (g_gameMode_p17 == 0) return new clEnemyThinkBoxGrandPrix;
-if (g_isCommHost_p17) {
-if (g_gameMode_p17 == 2) return new clEnemyThinkBoxVSsvr;
+if (g_gameMode == 0) return new clEnemyThinkBoxGrandPrix;
+if (g_isCommHost) {
+if (g_gameMode == 2) return new clEnemyThinkBoxVSsvr;
 return new clEnemyThinkBoxGrandPrix;
 }
 return new clEnemyThinkBoxVScli;
@@ -226,14 +226,12 @@ int fa8, fac, fb0, fb4, fb8, fbc, fc0, fc4, fc8, fcc;
 int fd0, fd4, fd8, fdc, fe0, fe4, fe8, fec, ff0;
 AIKart(void *, int, int, int);
 };
-struct ThinkBoxBase_p16;
+struct ThinkBoxBase;
 extern "C"{
 void MemoryManager_TimedFree(void *);
 extern int g_gameMode, g_roundIndex, g_cupId, g_pseudoRandomCounter;
 extern void *g_pathSystem, *lbl_806D1928;
 extern void *Read_U32[8];
-extern AIPairRecord lbl_806793D8[8];
-extern const float lbl_806DA3F4;
 void *GetEnemyParam();
 void fn_801DE1B0_p16();
 void PathFollower_EnsureGlobalAlloc();
@@ -249,13 +247,13 @@ void *GetKartTuningEntry(void *, int, int, int);
 void AI_SetAvoidance(AIKart *, int);
 void fn_801E6E20(AIKart *);
 void *CarObjects_FindByEventType(int, int *);
-ThinkBoxBase_p16 *ThinkBox_Create_p16();
+ThinkBoxBase *ThinkBox_Create_p16();
 }
 struct AISystemBox {
-ThinkBoxBase_p16 *p;
+ThinkBoxBase *p;
 AISystemBox() : p(0) {}
 ~AISystemBox() { MemoryManager_TimedFree(p); }
-void reset(ThinkBoxBase_p16 *q) {
+void reset(ThinkBoxBase *q) {
 if (p != q) { MemoryManager_TimedFree(p); p = q; }
 }
 };
@@ -337,11 +335,7 @@ public:
 };
 struct AISystemOwner { void *storage; };
 extern "C" {
-extern void *Read_U32[8];
-extern AIPairRecord lbl_806793D8[8];
-extern const float lbl_806DA3F4;
 extern void *lbl_806D1928;
-extern void *g_pathSystem;
 void fn_801DE7DC();
 void fn_801DB928();
 void fn_801DC630();
@@ -420,8 +414,6 @@ char pad1FC[0x40];
 int rank;
 int lap;
 } AISpeedRender;
-extern void *Read_U32[8];
-extern AIPairRecord lbl_806793D8[8];
 extern int lbl_806D1920;
 extern int g_cupId, g_roundIndex, g_totalLaps;
 extern const float lbl_806DA3E0, lbl_806DA3E4;
@@ -463,9 +455,6 @@ void *firstCar;
 };
 struct RankingManager { RankingThinkBox *box; };
 extern "C"{
-extern int g_gameMode;
-extern void *Read_U32[8];
-extern void *lbl_806D1928;
 unsigned char IsRaceStarted();
 void *GetPlayerCarBySlot(int);
 void fn_801DC774();
@@ -533,8 +522,6 @@ UpdateAll(self);
 extern void *PathFollower_EnsureGlobalAlloc_p13(void);
 extern void fn_801DC510(void *pf, int arg);
 extern void AI_Render(void *kart, int arg);
-extern void *Read_U32[8];
-extern int g_gameMode;
 void AISystem_RenderAll(void *self, int arg) {
 int i;
 if (g_gameMode != 1) {
@@ -555,7 +542,6 @@ typedef struct SyncSlot {
 char pad00[0x1B];
 unsigned char seed;
 } SyncSlot;
-extern int g_gameMode;
 extern int g_pseudoRandomCounter;
 extern SyncSlot *SyncSlot_GetRecv(void);
 float PseudoRandom_Next(void)
@@ -581,21 +567,6 @@ return tbl[g_pseudoRandomCounter++ % 16];
 /* ==== game/AI_UpdatePerFrameState.cpp (0x801eadc8) ==== */
 #pragma use_lmw_stmw on
 extern "C"{
-extern void *Read_U32[8];
-extern AIPairRecord lbl_806793D8[8];
-extern int lbl_806D1920;
-extern int g_cupId, g_roundIndex, g_totalLaps;
-extern const float lbl_806DA3E0, lbl_806DA3E4;
-extern void *GetEnemyParam(void);
-extern float GetBaseSpeedMax(void *, int, int);
-extern float GetBaseSpeedMin(void *, int, int);
-extern float *EnemyParam_GetKartSpeedScales(void);
-extern void KartController_SetTargetSpeed(void *, float, float);
-extern AISpeedRender *KartController_GetRenderObj(void *);
-extern AISpeedRender *CarObject_GetRenderObj(void *);
-extern int AI_GetLapDifference(void *);
-extern float AI_CalcDistanceSpeedBonus(int, int, int);
-extern float AI_CalcLapSpeedBonus(int, int, int, int);
 }
 typedef struct Vec {
 float x;
@@ -642,7 +613,6 @@ AIFramePosition(float a, float b, float c) { x=a; y=b; z=c; }
 static inline float &PlayerDistance(AIPairRecord *p) { return *(float *)&p->playerDistance; }
 static inline unsigned char &InSpeedRange(AIPairRecord *p) { return *(unsigned char *)&p->inSpeedRange; }
 extern "C"{
-extern void *g_pathSystem;
 extern const float lbl_806DA3E8, lbl_806DA3EC, lbl_806DA3F0, lbl_806DA3F4;
 extern const float lbl_806DA40C, lbl_806DA414;
 float *KartDriver_GetKartRootMtx(void *);
@@ -876,7 +846,6 @@ virtual void vC();
 virtual void Think(int kart);
 };
 extern "C"{
-extern void *Read_U32[8];
 extern int g_cupId;
 extern int g_roundIndex;
 extern PathSlot lbl_806792D8[8];
@@ -907,7 +876,6 @@ return lbl_806DA3E0 * (lbl_806DA3E4 * TuningFactor(kart));
 extern "C"{
 unsigned char AI_HasItemBoxHit(void *);
 void AI_SetItemBoxHit(void *, int);
-extern int g_gameMode;
 int *AI_GetItemList(void *, int, int, int, int);
 int ReplayRandCursor_Advance(void *, int, int);
 }
@@ -947,21 +915,6 @@ AI_SetItemRestore(ctrl, items[ReplayRandCursor_Advance(items, count, 0)]);
 /* ==== game/AI_CalcGPTargetSpeed.c (0x801ea6f0) ==== */
 #pragma use_lmw_stmw on
 extern "C" {
-extern void *Read_U32[8];
-extern AIPairRecord lbl_806793D8[8];
-extern int lbl_806D1920;
-extern int g_cupId, g_roundIndex, g_totalLaps;
-extern const float lbl_806DA3E0, lbl_806DA3E4;
-extern void *GetEnemyParam(void);
-extern float GetBaseSpeedMax(void *, int, int);
-extern float GetBaseSpeedMin(void *, int, int);
-extern float *EnemyParam_GetKartSpeedScales(void);
-extern void KartController_SetTargetSpeed(void *, float, float);
-extern AISpeedRender *KartController_GetRenderObj(void *);
-extern AISpeedRender *CarObject_GetRenderObj(void *);
-extern int AI_GetLapDifference(void *);
-extern float AI_CalcDistanceSpeedBonus(int, int, int);
-extern float AI_CalcLapSpeedBonus(int, int, int, int);
 typedef struct GPOwner { AISpeedOwner common; int field10, followDistance; } GPOwner;
 typedef struct GPStatus { char pad[0x10]; unsigned long long flagsA, flagsB; } GPStatus;
 typedef struct GPDriver {
@@ -1267,7 +1220,6 @@ float boostPenalty;
 int hitTimer;
 float hitPenalty;
 } AIItemState;
-extern void *Read_U32[8];
 extern void *clEnemyParam4Player_Get(void);
 extern KartDriver *CarObject_GetRenderObj_p8(void *car);
 extern float clEnemyParam4Player_GetBoostBonus(void *param);
@@ -1362,7 +1314,6 @@ int rank;
 int lap;
 };
 extern "C"{
-extern void *Read_U32[8];
 extern int g_totalLaps;
 AIItemRender *KartController_GetRenderObj_p7(void *);
 AIItemRender *CarObject_GetRenderObj_p7(void *);
@@ -1444,27 +1395,10 @@ AI_UseItem(ctrl, target);
 /* ==== game/fn_801E9E74.c (0x801e9e74) ==== */
 #pragma use_lmw_stmw on
 extern "C" {
-extern void *Read_U32[8];
-extern AIPairRecord lbl_806793D8[8];
-extern int lbl_806D1920;
-extern int g_cupId, g_roundIndex, g_totalLaps;
-extern const float lbl_806DA3E0, lbl_806DA3E4;
-extern void *GetEnemyParam(void);
-extern float GetBaseSpeedMax(void *, int, int);
-extern float GetBaseSpeedMin(void *, int, int);
-extern float *EnemyParam_GetKartSpeedScales(void);
-extern void KartController_SetTargetSpeed(void *, float, float);
-extern AISpeedRender *KartController_GetRenderObj(void *);
-extern AISpeedRender *CarObject_GetRenderObj(void *);
-extern int AI_GetLapDifference(void *);
-extern float AI_CalcDistanceSpeedBonus(int, int, int);
-extern float AI_CalcLapSpeedBonus(int, int, int, int);
 extern void *GetPlayerCarObject(void);
 extern float *KartDriver_GetKartRootMtx(void *);
 extern const Vec3 lbl_803BD8A8;
 /* With the zero vector defined here, Update matches only with this. */
-extern const float lbl_806DA3E8, lbl_806DA3EC, lbl_806DA3F0, lbl_806DA3F4;
-extern void *g_pathSystem;
 extern int Waypoint_FindNearest(void *, int, float, float, float, float);
 extern float PSVECSquareDistance(const Vec3 *, const Vec3 *);
 extern int GroupBonusRule_Find(void);
@@ -1588,12 +1522,6 @@ for (i = 0, record = base; i < 8; ++i, ++record) ResetRecord_p6(record);
 /* ==== game/fn_801E9CBC.cpp (0x801e9cbc) ==== */
 #pragma use_lmw_stmw on
 extern "C"{
-extern void *Read_U32[8];
-extern int g_cupId;
-extern int g_roundIndex;
-extern PathSlot lbl_806792D8[8];
-extern const float lbl_806DA3E0;
-extern const float lbl_806DA3E4;
 void *GetEnemyParam(void);
 float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
 unsigned char IsRaceStarted(void);
@@ -1609,7 +1537,6 @@ void AI_SetItemRestore(void *kart, int v);
 extern "C"{
 unsigned char AI_HasItemBoxHit(void *);
 void AI_SetItemBoxHit(void *, int);
-extern int g_gameMode;
 int *AI_GetItemList(void *, int, int, int, int);
 int ReplayRandCursor_Advance(void *, int, int);
 }
@@ -1674,23 +1601,9 @@ AIItemSlot_SetGrantedItem(kart, item);
 /* ==== game/AI_CalcTargetSpeed_PairTracking.c (0x801e9a84) ==== */
 #pragma use_lmw_stmw on
 extern "C" {
-extern void *Read_U32[8];
-extern AIPairRecord lbl_806793D8[8];
-extern int lbl_806D1920;
 /* s32 (long) in the original: the int conversion of the cup and round
  * reads keeps them in their own registers without opt_propagation off. */
 extern long g_cupId_p4, g_roundIndex_p4, g_totalLaps_p4;
-extern const float lbl_806DA3E0, lbl_806DA3E4;
-extern void *GetEnemyParam(void);
-extern float GetBaseSpeedMax(void *, int, int);
-extern float GetBaseSpeedMin(void *, int, int);
-extern float *EnemyParam_GetKartSpeedScales(void);
-extern void KartController_SetTargetSpeed(void *, float, float);
-extern AISpeedRender *KartController_GetRenderObj(void *);
-extern AISpeedRender *CarObject_GetRenderObj(void *);
-extern int AI_GetLapDifference(void *);
-extern float AI_CalcDistanceSpeedBonus(int, int, int);
-extern float AI_CalcLapSpeedBonus(int, int, int, int);
 
 
 static inline void PairSetSpeed(void *ctrl, float max, float min) {
@@ -1777,21 +1690,6 @@ Pair(this, kart);
 /* ==== game/AI_DecideAndUseItem_PairTracking.cpp (0x801e9840) ==== */
 #pragma use_lmw_stmw on
 extern "C"{
-extern void *Read_U32[8];
-extern AIPairRecord lbl_806793D8[8];
-extern int lbl_806D1920;
-extern int g_cupId, g_roundIndex, g_totalLaps;
-extern const float lbl_806DA3E0, lbl_806DA3E4;
-extern void *GetEnemyParam(void);
-extern float GetBaseSpeedMax(void *, int, int);
-extern float GetBaseSpeedMin(void *, int, int);
-extern float *EnemyParam_GetKartSpeedScales(void);
-extern void KartController_SetTargetSpeed(void *, float, float);
-extern AISpeedRender *KartController_GetRenderObj(void *);
-extern AISpeedRender *CarObject_GetRenderObj(void *);
-extern int AI_GetLapDifference(void *);
-extern float AI_CalcDistanceSpeedBonus(int, int, int);
-extern float AI_CalcLapSpeedBonus(int, int, int, int);
 typedef struct PairItemController { char pad[0xEC]; int itemTimer, hitTimer; } PairItemController;
 typedef struct PairItemRender { char pad[0x248]; int kartId; } PairItemRender;
 extern unsigned char AI_HasItem(void *);
@@ -1872,14 +1770,9 @@ int field08;
 int frame;
 } AISystemState;
 typedef Vec3 AIVec;
-extern AIPairRecord lbl_806793D8[8];
-extern int lbl_806D1920;
-extern void *g_pathSystem;
 extern const float lbl_806DA3E8;
 extern const float lbl_806DA3EC;
 extern const float lbl_806DA3F0;
-extern float *KartDriver_GetKartRootMtx(void *);
-extern int Waypoint_FindNearest(void *, int, float, float, float, float);
 extern float PSVECSquareDistance(const AIVec *, const AIVec *);
 static inline void FindNearestKart(AIPairRecord *record, AIPairRecord *base, const AIVec *pos, AIVec *p) {
 AIPairRecord *other;
@@ -1937,12 +1830,6 @@ FindNearestKart(record, base, &pos, &p);
 
 /* ==== game/fn_801E9594.cpp (0x801e9594) ==== */
 extern "C"{
-extern void *Read_U32[8];
-extern int g_cupId;
-extern int g_roundIndex;
-extern PathSlot lbl_806792D8[8];
-extern const float lbl_806DA3E0;
-extern const float lbl_806DA3E4;
 void *GetEnemyParam(void);
 float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
 unsigned char IsRaceStarted(void);
@@ -1981,27 +1868,11 @@ AI_SetItemRestore(ctrl, target);
 /* ==== game/AI_CalcVSTargetSpeed.c (0x801e93ac) ==== */
 #pragma use_lmw_stmw on
 extern "C" {
-extern void *Read_U32[8];
-extern AIPairRecord lbl_806793D8[8];
-extern int lbl_806D1920;
-extern int g_cupId, g_roundIndex, g_totalLaps;
-extern const float lbl_806DA3E0, lbl_806DA3E4;
-extern void *GetEnemyParam(void);
-extern float GetBaseSpeedMax(void *, int, int);
-extern float GetBaseSpeedMin(void *, int, int);
-extern float *EnemyParam_GetKartSpeedScales(void);
-extern void KartController_SetTargetSpeed(void *, float, float);
-extern AISpeedRender *KartController_GetRenderObj(void *);
-extern AISpeedRender *CarObject_GetRenderObj(void *);
-extern int AI_GetLapDifference(void *);
-extern float AI_CalcDistanceSpeedBonus(int, int, int);
-extern float AI_CalcLapSpeedBonus(int, int, int, int);
 
 
 extern int AIItemSlot_GetItemUse(int);
 extern int AIItemSlot_GetItemTarget(int);
 extern void *GetKartSlotKartVariant(int);
-extern void AI_UseItem(void *, void *);
 static inline void VSSetSpeed(void *ctrl, float max, float min) {
 KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * max), 10.0f * (1000.0f * min));
 }
