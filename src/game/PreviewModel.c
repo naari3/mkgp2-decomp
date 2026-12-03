@@ -55,7 +55,7 @@ void operator delete(void *p);
 
 extern "C" {
 extern void DoublyLinkedList_EraseRange();
-extern void clNormal3D_Construct();
+extern void __ct__10clNormal3DFPCci();
 extern const float lbl_806D76E0;
 extern const float lbl_806D76E4;
 

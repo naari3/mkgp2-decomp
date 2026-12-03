@@ -1628,6 +1628,19 @@ piece of the port's C++ ABI bridge) and from typed members.
   resultscene, -sym on alone not enough for the other three). Retried
   HudResultFlow with an in-class Destroy and no entry: .text comes out in
   extab order (Destroy, Leave, Enter, dtor, ctor), main.dol differs.
+  Duplicate types left by lane 2 (12-03), with the reason: CarObject (7
+  copies) is the RTTI class clCarObject, defined in the claimed
+  auto_ONKARTHIT_block.c; one header needs that unit. KartRender (6) is a
+  view of KartDriver, but its name is in mangled symbols
+  (__ct__9clEName3DFP10KartRenderi and others), so changing it renames
+  symbols. std::exception / logic_error / length_error (7) differ only in
+  the message holder (WarpErrorString, RingShared, ClStr, SceneString, all
+  MSL's _RefCountedPtr<char>); one <stdexcept> header needs those holders
+  merged first. PcbSlot, KartAudioChannel and LNode copies are different
+  objects or views with conflicting member types; renaming them per object
+  is the fix, not one header. Globals left unnamed on purpose: the screen
+  transition object lbl_806D109C (TransitionEffect_*, CameraEffect_Apply)
+  is used in claimed auto_ONKARTHIT_block.c.
 - Tenth round (n3 lane 1, 12-03), C++ marks, one compile each unless noted:
   - All data_order.json entries (10) retested one by one: all still needed;
     extab_order (17) and text_order (4) again all needed.
@@ -1947,7 +1960,7 @@ piece of the port's C++ ABI bridge) and from typed members.
     files of src/game went this way, mostly the per-fragment
     `exceptions` / `use_lmw_stmw` / `cplusplus` pairs left by unit
     merges. Not done: headers and .inc files, units outside src/game,
-    `force_active` (link time), auto_800A8F4C_block.c (removing one of
+    `force_active` (link time), WarpZone_FindContainingOBB.c (removing one of
     its pragmas hangs the compiler, the tool now gives a compile 120 s),
     clsound/fn_801913B0.c (changed upstream meanwhile), and the three
     units claimed at the time (clEnemyThink, clEnemyHitPosture,

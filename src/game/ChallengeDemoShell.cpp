@@ -102,8 +102,8 @@ clCGameDemoDK::~clCGameDemoDK() {
     SetPlayerCarObject(0);
     SetCourseScene3D(0);
     delete scene;
-    Object_DtorWithGXSync(normal, 1);
-    Object_DtorWithGXSync(shells, 1);
+    delete normal;
+    delete shells;
     VisualEffectHolder_Dtor(tornado, 1);
     KartDriver_Dtor(driver, 1);
     ItemObjectManager_Reset();

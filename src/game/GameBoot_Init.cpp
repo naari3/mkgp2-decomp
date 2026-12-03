@@ -30,7 +30,7 @@ static inline void ConfigureBootIP(BootBackup *backup, const char *messages) {
 }
 static inline void FinishBootBackup(char *backup) {
     backup[0x2a] = 0;
-    if (lbl_806D1120 && lbl_806D1128 == 0) {
+    if (g_backupAvailable && g_backupBusy == 0) {
         BackupWriteSlot1(0, (BootBackup *)backup);
         SnapshotBootBackup();
     }
@@ -40,18 +40,18 @@ extern "C" void GameBoot_Init() {
     OperationClockState_Reset(&g_operationClock);
     OperationClockState_StartTick(&g_operationClock);
     lbl_806CEF68 = 1; lbl_806CEF69 = 0;
-    lbl_806D1124 = 0; lbl_806D1120 = 1;
+    lbl_806D1124 = 0; g_backupAvailable = 1;
     lbl_806D1114 = 0x708; lbl_806D1110 = 0;
     Backup_LoadFromMemoryOrInit();
-    if (lbl_806D1120 && lbl_806D1128 == 0) ClearBootStats();
+    if (g_backupAvailable && g_backupBusy == 0) ClearBootStats();
     SnapshotBootBackup();
     memcpy(&GameBoot_Init_bss_805A5EB0, messages + 0x6bc, 8);
     GameBoot_Init_bss_805A5EB0.size = 0x6a20; GameBoot_Init_bss_805A5EB0.type = 0x11;
     if (BackupReadConfigured(0, &g_backupData, &GameBoot_Init_bss_805A5EB0) != 0 || g_backupData.head.tag != 15 || g_backupData.head.a08 != 0) {
         Backup_LoadFromMemoryOrInit();
         Backup_ClearHiScores();
-        if (lbl_806D1120 && lbl_806D1128 == 0) ClearBootStats();
-        if (lbl_806D1120 && lbl_806D1128 == 0) {
+        if (g_backupAvailable && g_backupBusy == 0) ClearBootStats();
+        if (g_backupAvailable && g_backupBusy == 0) {
             BackupWriteSlot1(0, &g_backupData);
             SnapshotBootBackup();
         }
@@ -59,7 +59,7 @@ extern "C" void GameBoot_Init() {
         lbl_806D1124 = 4;
     } else CreditMgr_ResetState(0);
     SnapshotBootBackup();
-    if (lbl_806D1120) ConfigureBootIP(&g_backupData, messages);
+    if (g_backupAvailable) ConfigureBootIP(&g_backupData, messages);
     FinishBootBackup((char *)&g_backupData);
     lbl_806D1118 = messages + 0x6c8;
     lbl_806D111C = messages + 0x6d4;

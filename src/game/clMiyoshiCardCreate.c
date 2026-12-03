@@ -77,7 +77,7 @@ struct MiyoshiState;
 struct MiyoshiDisplay;
 extern "C" {
 extern MiyoshiState *clMiyoshiCardCreate_bss_806D10D8;
-extern MiyoshiDisplay *lbl_806D1880;
+extern MiyoshiDisplay *g_displayContext;
 void MemoryManager_TimedFree(void *);
 void *DisplayContext_Dtor(void *, short);
 }
@@ -116,8 +116,8 @@ struct MiyoshiDisplay {
     MiyoshiDisplay();
 };
 static inline void Miyoshi_EnsureContext() {
-    if (lbl_806D1880 == 0) {
-        lbl_806D1880 = new MiyoshiDisplay;
+    if (g_displayContext == 0) {
+        g_displayContext = new MiyoshiDisplay;
     }
 }
 struct MiyoshiInput {
@@ -146,9 +146,9 @@ clMiyoshi::~clMiyoshi() {
     MemoryManager_TimedFree((void *)clMiyoshiCardCreate_bss_806D10D8);
     clMiyoshiCardCreate_bss_806D10D8 = 0;
     /* Counterintuitive but authoritative: call when the pointer is NULL. */
-    if (lbl_806D1880 == 0) {
-        DisplayContext_Dtor((void *)lbl_806D1880, 1);
-        lbl_806D1880 = 0;
+    if (g_displayContext == 0) {
+        DisplayContext_Dtor((void *)g_displayContext, 1);
+        g_displayContext = 0;
     }
 }
 int clMiyoshi::Update() {
@@ -262,11 +262,11 @@ static inline void Miyoshi_DrawMenu(MiyoshiDisplay *context) {
         DrawText(context, 14, y, 7, lbl_806D2B58, lbl_806D2B64);
     }
     Miyoshi_EnsureContext();
-    DisplayContext_Flush(lbl_806D1880);
+    DisplayContext_Flush(g_displayContext);
 }
 void clMiyoshi::Draw() {
     Miyoshi_EnsureContext();
-    Miyoshi_DrawMenu(lbl_806D1880);
+    Miyoshi_DrawMenu(g_displayContext);
 }
 
 

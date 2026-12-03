@@ -4,8 +4,8 @@
 
 typedef struct OperationClockState OperationClockState;
 
-extern unsigned char lbl_806D1120;
-extern int lbl_806D1128;
+extern unsigned char g_backupAvailable;
+extern int g_backupBusy;
 extern BackupData g_backupData;
 extern OperationClockState g_operationClock;
 extern void *memset(void *dst, int c, unsigned long n);
@@ -16,10 +16,10 @@ extern void OperationClockState_StartTick(OperationClockState *state);
 
 int Backup_ClearBookkeeping(void)
 {
-    if (lbl_806D1120 == 0) {
+    if (g_backupAvailable == 0) {
         return 0;
     }
-    if (lbl_806D1128 != 0) {
+    if (g_backupBusy != 0) {
         return 0;
     }
     memset(g_backupData.stats, 0, sizeof(g_backupData.stats));

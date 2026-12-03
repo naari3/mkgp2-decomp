@@ -885,7 +885,7 @@ public:
     unsigned char flag15;
     float speedScale;
     float acceleration;
-    float parameter20;
+    float speedFactor;
     float phase;
     unsigned char flag28;
     unsigned char pad29[7];
@@ -906,7 +906,7 @@ DriveBehavior::DriveBehavior(void *owner, void *path) : queue(1) {
     itemLocked = 0;
     flag15 = 0;
     speedScale = lbl_806DA2D0;
-    parameter20 = lbl_806DA2DC;
+    speedFactor = lbl_806DA2DC;
     acceleration = lbl_806D18FC;
     waypoint = 0;
     remaining = 0;
@@ -967,8 +967,8 @@ extern "C" float DriveBehavior_GetAcceleration(DriveBehavior *self) {
     return self->acceleration;
 }
 
-extern "C" float fn_801DEC44(DriveBehavior *self) {
-    return self->parameter20;
+extern "C" float DriveBehavior_GetSpeedFactor(DriveBehavior *self) {
+    return self->speedFactor;
 }
 
 extern "C" unsigned char DriveBehavior_ShouldSpin(DriveBehavior *self) {
@@ -1086,7 +1086,7 @@ extern "C" void DriveBehavior_HandleWpType(DriveBehavior *self, int waypoint) {
     }
     self->speedScale = speed;
     self->acceleration = acceleration;
-    self->parameter20 = EnemyItemTable_GetDriveParam(EnemyItemTable_Get(), waypoint);
+    self->speedFactor = EnemyItemTable_GetDriveParam(EnemyItemTable_Get(), waypoint);
 }
 
 

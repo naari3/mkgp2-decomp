@@ -5,7 +5,7 @@ struct OperationClockStatsView {
     unsigned int totalPlaySeconds;
 };
 extern "C" {
-extern unsigned char lbl_806D1120;
+extern unsigned char g_backupAvailable;
 extern OperationClockState g_operationClock;
 extern OperationClockStatsView g_backupData;
 void OperationClockState_CommitDelta(OperationClockState*);
@@ -16,7 +16,7 @@ void PlayStats_AddTotalPlaySeconds(unsigned int);
 void PlayStats_PublishStatsBlockShadow(void);
 
 void OperationClock_Commit(void) {
-    if (lbl_806D1120) {
+    if (g_backupAvailable) {
         OperationClockState_CommitDelta(&g_operationClock);
         PlayStats_AddTotalPlaySeconds(g_operationClock.deltaSeconds);
         PlayStats_PublishStatsBlockShadow();

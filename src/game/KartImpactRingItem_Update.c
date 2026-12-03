@@ -35,7 +35,7 @@ void KartImpactRingItem_Update(ItemObject *self)
         self->sprite.cls = 0x9B;
         w->u14.f = 0.0f;
         w->timers[0] = 1800;
-        w->fx = DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx4B_StubInit);
+        w->fx = (unsigned char *)DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx4B_StubInit);
         if (w->fx != 0) {
             *(void **)(w->fx + 0x11C) = w->driver;
         }

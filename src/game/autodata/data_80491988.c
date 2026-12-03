@@ -83,7 +83,7 @@ extern char __RTTI__5clSea[];
 /* layout as declared in src/game/NokoNoko_Init.c */
 #include "game/types/SpawnRow.h"
 
-/* layout as declared in src/game/objview/fn_8018D82C.cpp */
+/* layout as declared in src/game/objview/RainScreen_Ctor.cpp */
 typedef struct TexWrap {
     int pad0;
     unsigned char s;

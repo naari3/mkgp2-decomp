@@ -32,6 +32,7 @@ struct CollisionObject {
     Vec half;
     Vec rot;
     Vec pos;
+    CollisionObject(int type, int field2C);
     ~CollisionObject();
 };
 

@@ -54,8 +54,8 @@ typedef struct BackupWords {
 } BackupWords; /* size 0x6A20 */
 #pragma options align=reset
 
-extern unsigned char lbl_806D1120; /* backup available */
-extern int lbl_806D1128;           /* backup busy */
+extern unsigned char g_backupAvailable; /* backup available */
+extern int g_backupBusy;           /* backup busy */
 extern BackupWords g_backupData;    /* working copy */
 extern BackupWords g_backupShadowCopy;    /* published copy */
 extern void BackupWriteSlot1(int, BackupWords *);

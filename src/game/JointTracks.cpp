@@ -4237,7 +4237,7 @@ extern "C" {
 static void AddTracks(TaskBucket *self, const TrackGroup *entry, int group, void *model);
 static void AddAnimated(TaskBucket *self, const char **animated, int group, void *model);
 void *fn_802407C8(TaskBucket *self) {
-    __construct_array(self, (void *)fn_80241C08, (void *)fn_80240764, 12, 32);
+    __construct_array(self, (void *)TaskBucket_Init, (void *)fn_80240764, 12, 32);
     return self;
 }
 

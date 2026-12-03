@@ -238,13 +238,13 @@ extern void KartMovement_SetMatrix(void *, float *);
 extern void KartMovement_SetRotation(void *, float *); /* ForwardToCarMovement_8019a6a4 forwards its own second argument (r4 is left alone) */
 extern float KartMovement_GetWheelDrop(void *movement, int wheel);
 extern unsigned char KartMovement_TryJump(void *mv, float f);
-extern void fn_8019A9BC(void *, float, float, float);
+extern void KartMovement_PitchUpAndLift(void *, float, float, float);
 extern void KartMovement_SyncPrevMatrices(void *);
 extern void RaceVoice_MarkAnnounced(void *);
 extern void RaceVoice_SetRivalPair(void *, void *);
 extern void RaceVoice_SilenceEntry(int);
-extern void fn_802090F0(void *obj, void *center, void *half, float f1, float f2, float f3);
-extern void fn_802091BC(void *, int, int);
+extern void CollisionObject_SetBox(void *obj, void *center, void *half, float f1, float f2, float f3);
+extern void __ct__15CollisionObjectFii(void *, int, int);
 extern void __throw();
 extern char *strcpy(char *, const char *);
 extern double cos(double x);
@@ -909,7 +909,7 @@ struct StlListNode {
     SweepCarObj *obj;       /* 0x8 */
 };
 
-/* collision sweep scratch object inited by fn_802091BC / destroyed by dtor_80209180 */
+/* collision sweep scratch object inited by __ct__15CollisionObjectFii / destroyed by dtor_80209180 */
 typedef struct CollProbe {
     double pad[11];         /* 0x58 bytes, 8-aligned */
 } CollProbe;
@@ -5057,7 +5057,7 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, KartItemOpsView *owner, unsigned
             mov->speed = sp;
         }
         if (owner->aiTimerD0 <= 0) {
-            fn_8019A9BC(owner->movement, lbl_806D26EC, lbl_806D26EC, lbl_806D26EC);
+            KartMovement_PitchUpAndLift(owner->movement, lbl_806D26EC, lbl_806D26EC, lbl_806D26EC);
             owner->aiTimerD0 = 0x2d;
         }
     } else {
@@ -5935,7 +5935,7 @@ void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
         nb = self->list.tail;
         if (!((unsigned char (*)(Bitset *, int))Bitset_TestBit)(&bs, i)) {
             j = 0;
-            fn_802091BC(&objA, -1, 0);
+            __ct__15CollisionObjectFii(&objA, -1, 0);
             mt = (float *)((char *)na->obj->body28 + 0x58);
             Mtx4x4_TransposeTo4x3(mt, mtxA);
             HSD_MtxGetRotation(mtxA, scrA);
@@ -5947,13 +5947,13 @@ void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
             centerA.x = mt[12];
             centerA.y = mt[13];
             centerA.z = mt[14];
-            fn_802090F0(&objA, &centerA, &halfA, lbl_806D2704, lbl_806D27B0, lbl_806D2714);
+            CollisionObject_SetBox(&objA, &centerA, &halfA, lbl_806D2704, lbl_806D27B0, lbl_806D2714);
             while (nb != sent) {
                 if (i != j) {
                     ref3.i = j;
                     ref3.b = &bs;
                     if (!Bitset_TestBit(&bs, j)) {
-                        fn_802091BC(&objB, -1, 0);
+                        __ct__15CollisionObjectFii(&objB, -1, 0);
                         mt = (float *)((char *)nb->obj->body28 + 0x58);
                         Mtx4x4_TransposeTo4x3(mt, mtxB);
                         HSD_MtxGetRotation(mtxB, scrB);
@@ -5965,7 +5965,7 @@ void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
                         centerB.x = mt[12];
                         centerB.y = mt[13];
                         centerB.z = mt[14];
-                        fn_802090F0(&objB, &centerB, &halfB, lbl_806D2704, lbl_806D27B0, lbl_806D2714);
+                        CollisionObject_SetBox(&objB, &centerB, &halfB, lbl_806D2704, lbl_806D27B0, lbl_806D2714);
                         if (g_objCollChecker) {
                             if (CollisionTest_CalcPenetration(g_objCollChecker, &objA, &objB) > lbl_806D26EC) {
                                 ((SweepKartBase *)na->obj)->OnKartCollide(nb->obj->coll2c);

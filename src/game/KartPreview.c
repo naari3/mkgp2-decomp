@@ -152,7 +152,7 @@ typedef struct KPStrings {
 
 extern KPModelName *GetKartModelNameEntry(int chara, int kind);
 extern HSD_JObj *ResolveJointByName(void *model, const char *name);
-extern void clNormal3D_Construct(void *self, const char *name, int flags);
+extern void __ct__10clNormal3DFPCci(void *self, const char *name, int flags);
 extern void clNormal3D_SetFlags(void *model, unsigned int flags, int b);
 extern void OrthoCam_Acquire(void);
 extern int sprintf(char *buf, const char *fmt, ...);

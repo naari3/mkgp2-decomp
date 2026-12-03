@@ -139,8 +139,8 @@ extern "C" int ShadowAreaMgr_BuildFromArchive(ShadowAreaMgr *self, void *archive
     if (archive == 0) {
         return 0;
     }
-    SAArchiveOwner model(new SAArchiveModel(archive, 0));
-    root = (HSD_JObj *)Archive_GetRootJObj(model.object);
+    VHolder<clNormal3D> model(new clNormal3D((const char *)archive, 0));
+    root = (HSD_JObj *)Archive_GetRootJObj(model.p);
     count = 0;
     while (root != 0) {
         node = HSD_JObjGetDObj(root);

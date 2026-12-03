@@ -6,9 +6,9 @@
 extern "C" void *dtor_8002F910(void *self, short flag)
 {
     if (self) {
-        if (lbl_806D1880 == 0) {
-            DisplayContext_Dtor(lbl_806D1880, 1);
-            lbl_806D1880 = 0;
+        if (g_displayContext == 0) {
+            DisplayContext_Dtor(g_displayContext, 1);
+            g_displayContext = 0;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);

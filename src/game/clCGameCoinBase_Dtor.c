@@ -1,4 +1,4 @@
-/* dtor_8012A5AC: deleting destructor of a two-model preview holder. */
+/* __dt__15clCGameCoinBaseFv: deleting destructor of a two-model preview holder. */
 typedef struct PreviewModels {
     void *vtbl;
     void *body;
@@ -9,7 +9,7 @@ extern char __vt__15clCGameCoinBase[];
 extern void Object_DtorWithGXSync(void *obj, int del);
 extern void MemoryManager_TimedFree(void *p);
 
-PreviewModels *dtor_8012A5AC(PreviewModels *self, short flag)
+PreviewModels *__dt__15clCGameCoinBaseFv(PreviewModels *self, short flag)
 {
     if (self != 0) {
         self->vtbl = __vt__15clCGameCoinBase;
