@@ -221,7 +221,7 @@ struct ObjPair {
 #include "game/types/clInputInterface.h"
 
 
-#include "game/types/HudRankSlot.h"
+#include "game/types/RankSlot.h"
 
 
 

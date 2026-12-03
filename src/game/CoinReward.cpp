@@ -189,9 +189,7 @@ static const CoinTimeTable kTimesRev = {{
 } /* extern "C" */
 #include "game/types/RoundResult.h"
 
-typedef struct RankSlot {
-    unsigned char active;
-} RankSlot;
+#include "game/types/RankSlot.h"
 
 #include "game/types/PlayerData.h"
 
