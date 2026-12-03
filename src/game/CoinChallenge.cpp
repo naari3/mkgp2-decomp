@@ -42,7 +42,7 @@ struct CarObject {
     unsigned char pad[0xF9]; unsigned char fd, fe; unsigned char tail[0x19];
 };
 #include "game/types/clShadow.h"
-struct WeatherSystem { unsigned char opaque[0x1B4]; WeatherSystem(unsigned char); ~WeatherSystem(); };
+#include "game/types/WeatherSystem.h"
 struct LakituStart { unsigned char opaque[0x58]; LakituStart(const char *, int, float, float, float); ~LakituStart(); };
 struct CourseEnvironment { unsigned char opaque[0x37C]; CourseEnvironment(); ~CourseEnvironment(); };
 struct ChallengeGoalCamera { unsigned char opaque[8]; ChallengeGoalCamera(); ~ChallengeGoalCamera(); };
