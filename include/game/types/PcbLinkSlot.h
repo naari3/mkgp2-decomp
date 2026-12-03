@@ -12,7 +12,8 @@ typedef struct TCPConn {
     unsigned char pad_24[0x10];
     int portCycle;
     int closeCount;
-} TCPConn;
+    unsigned char pad_3C[0x24];
+} TCPConn; /* 0x60: PCBComm_Init allocates one per peer and direction */
 
 /* The four bytes every cabinet sends first (PCBComm_BuildBroadcastSlot
  * fills them; PCBCommBroadcast.c names the same bits). */

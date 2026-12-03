@@ -1761,47 +1761,24 @@ extern "C" int DrawLinkErrorOverlay(void)
 #define lbl_806D3168 lbl_806D3168
 #define lbl_806D316C lbl_806D316C
 #define memset memset
-#define g_out ((LifecycleConn **)PCBCheck_ProcessLinks_bss_805A6134)
-#define g_in ((LifecycleConn **)lbl_805A6144)
-#define g_slots ((Slot *)PCBCheckRecv_bss_805A6154)
+#define g_out ((TCPConn **)PCBCheck_ProcessLinks_bss_805A6134)
+#define g_in ((TCPConn **)lbl_805A6144)
+#define g_slots ((PcbLinkSlot *)PCBCheckRecv_bss_805A6154)
 #define g_ring g_ringBufferBase
 #define g_snaps PCBCheckRecv_bss_805AC258
 #define g_pcbSyncTable (*(Sync *)g_pcbSyncTable)
 /* Observed PCB storage only. Allocation types are opaque external lifetimes. */
 
+/* TCPConn is a plain C struct here; the connections are allocated with a
+ * C++ constructor (PcbConn_MarkDisabled, 0x80087880). */
+struct TCPConnObject {
+    TCPConn conn;
+    TCPConnObject();
+};
 class LifecycleListener {
 public:
     u8 bytes[0x40];
     LifecycleListener();
-};
-class LifecycleConn {
-public:
-    u8 bytes[0x60];
-    LifecycleConn();
-};
-struct RoleByte { BITFIELDS3(u8 high:1, u8 role:3, u8 low:4) };
-union PacketHead {
-    u32 word;
-    struct { RoleByte role; u8 remaining[3]; } bytes;
-};
-union SlotFlags {
-    u16 half;
-    struct { BITFIELDS4(u16 local:1, u16 reserved:5, u16 id:3, u16 blocks:7) } ids;
-    struct {
-        BITFIELDS7(u8 local:1, u8 idHigh:1, u8 tx:1, u8 rx:1, u8 card:1, u8 ack:1, u8 low:2)
-        BITFIELDS2(u8 idLow:1, u8 blocks:7)
-    } bits;
-};
-struct Slot {
-    PacketHead header;
-    u8 payload[0xA28];
-    LifecycleConn *send;
-    LifecycleConn *recv;
-    SlotFlags flags;
-    short count;
-    signed char read;
-    signed char write;
-    u8 tail[2];
 };
 struct Sync {
     u8 scenes[4];
@@ -1809,16 +1786,6 @@ struct Sync {
     float timers[4];
     u8 ready;
     u8 tail[3];
-};
-struct Storage {
-    u8 prefix[0x258];
-    Sync sync;
-    LifecycleConn *outgoing[4];
-    LifecycleConn *incoming[4];
-    Slot slots[4];
-    u8 cards[4][0x45];
-    u8 ring[64][0xDC];
-    u8 hostSnapshots[2][0x1C];
 };
 extern "C" {
 #include "game/types/BackupData.h"
@@ -1837,10 +1804,10 @@ extern const float lbl_806D3168, lbl_806D316C, lbl_806D3198;
 long long OSGetTime(void);
 u8 TCPListen_Poll(LifecycleListener *, u8);
 u32 PcbIdToIp_GetCached(int);
-void TCPConn_Close(LifecycleConn *);
-void TCPConn_Init(LifecycleConn *, int, int, u32);
+void TCPConn_Close(TCPConn *);
+void TCPConn_Init(TCPConn *, int, int, u32);
 int PcbListener_TakeAcceptedSocket(LifecycleListener *);
-int PcbConn_RecycleIfOver(LifecycleConn *);
+int PcbConn_RecycleIfOver(TCPConn *);
 int PCBCheck_StateSet(LifecycleListener *);
 int PCBCheck_ProcessLinks(void);
 int PCBComm_UpdateSyncPhase1(void);
@@ -1848,18 +1815,18 @@ int PCBComm_UpdateSyncPhase5(void);
 int PCBComm_ComputeSyncState(void);
 int PCBComm_SendToAllPeers(void);
 int PCBCheck_RecvLinkData(u8);
-LifecycleConn *PcbConn_Close(LifecycleConn *, short);
+TCPConn *PcbConn_Close(TCPConn *, short);
 LifecycleListener *PcbListener_Dtor(LifecycleListener *, short);
 void *memset(void *, int, unsigned long);
 void *memcpy(void *, const void *, unsigned long);
 }
 #include "game/types/ScopedTimer.h"
 
-static inline int SlotId(Slot *slot) { return PCB_FLAGS16_ID(slot->flags.half); }
-static inline void SetSlotId(Slot *slot, int id) {
-    PCB_FLAGS_SET_ID(slot->flags, ids, id);
+static inline int SlotId(PcbLinkSlot *slot) { return PCB_FLAGS16_ID(slot->flags.value); }
+static inline void SetSlotId(PcbLinkSlot *slot, int id) {
+    PCB_FLAGS_SET_ID(slot->flags, half, id);
 }
-static inline void ClearPackets(Slot *slot) {
+static inline void ClearPackets(PcbLinkSlot *slot) {
     u8 *cursor;
     int count = 0;
     cursor = (u8 *)slot;
@@ -1877,19 +1844,19 @@ static inline void ClearRing(u8 *&cursor) {
         cursor += 0xDC;
     } while (count < 64);
 }
-static inline void ResetScratch(Slot *slot, int index) {
+static inline void ResetScratch(PcbLinkSlot *slot, int index) {
     if (index >= 0 && index < 4) {
-        if (slot->flags.bits.local == 1) { slot->read = 0; slot->write = 2; }
-        else { slot->read = 0; slot->write = 1; }
+        if (slot->flags.byte.local == 1) { slot->readIndex = 0; slot->writeIndex = 2; }
+        else { slot->readIndex = 0; slot->writeIndex = 1; }
         memset(slot, 0, 0x2C);
         ClearPackets(slot);
     }
 }
 
-static inline void CopySyncHeader(Sync *sync, const Slot *slots, int index)
+static inline void CopySyncHeader(Sync *sync, const PcbLinkSlot *slots, int index)
 {
-    sync->scenes[index] = PCB_HDR_SCENE(slots[index].header.word);
-    sync->roles[index] = slots[index].header.bytes.role.role;
+    sync->scenes[index] = PCB_HDR_SCENE(slots[index].hdr.word);
+    sync->roles[index] = slots[index].hdr.bytes.head.role;
 }
 
 
@@ -1978,9 +1945,9 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 #define lbl_806D3168 lbl_806D3168
 #define lbl_806D316C lbl_806D316C
 #define memset memset
-#define g_out ((LifecycleConn **)PCBCheck_ProcessLinks_bss_805A6134)
-#define g_in ((LifecycleConn **)lbl_805A6144)
-#define g_slots ((Slot *)PCBCheckRecv_bss_805A6154)
+#define g_out ((TCPConn **)PCBCheck_ProcessLinks_bss_805A6134)
+#define g_in ((TCPConn **)lbl_805A6144)
+#define g_slots ((PcbLinkSlot *)PCBCheckRecv_bss_805A6154)
 #define g_ring g_ringBufferBase
 #define g_snaps PCBCheckRecv_bss_805AC258
 #define g_pcbSyncTable (*(Sync *)g_pcbSyncTable)
@@ -1988,7 +1955,7 @@ extern "C" int PCBComm_Process(u8 receive, u8 send)
 {
     if (g_pcbCommEnabled == 0) return 0;
     if (lbl_806D1191 == 1) return 0;
-    Slot *slots;
+    PcbLinkSlot *slots;
     signed char *phases;
     Sync *sync;
     int i;
@@ -2008,22 +1975,22 @@ extern "C" int PCBComm_Process(u8 receive, u8 send)
             TCPListen_Poll(g_pcbListener, 0) == 1) {
             slots = g_slots;
             address = *(u32 *)(g_pcbListener->bytes + 0x34);
-            Slot *slot = slots;
+            PcbLinkSlot *slot = slots;
             for (i = 0; i < 4; ++i, ++slot) {
-                if (slot->flags.bits.local != 1 && address == PcbIdToIp_GetCached(SlotId(slot))) {
-                    off = i * sizeof(Slot);
-                    Slot *sel = (Slot *)((u8 *)&g_slots[0].recv + off);
-                    if (*(LifecycleConn **)sel != 0) TCPConn_Close(*(LifecycleConn **)sel);
-                    *(LifecycleConn **)sel = g_in[i];
+                if (slot->flags.byte.local != 1 && address == PcbIdToIp_GetCached(SlotId(slot))) {
+                    off = i * sizeof(PcbLinkSlot);
+                    PcbLinkSlot *sel = (PcbLinkSlot *)((u8 *)&g_slots[0].secondary + off);
+                    if (*(TCPConn **)sel != 0) TCPConn_Close(*(TCPConn **)sel);
+                    *(TCPConn **)sel = g_in[i];
                     int socket = PcbListener_TakeAcceptedSocket(g_pcbListener);
-                    TCPConn_Init(*(LifecycleConn **)sel, PCB_FLAGS_ID(*(SlotFlags *)((u8 *)g_slots + 0xa34 + off), ids), socket, 1);
+                    TCPConn_Init(*(TCPConn **)sel, PCB_FLAGS_ID(*(PcbLinkFlags *)((u8 *)g_slots + 0xa34 + off), half), socket, 1);
                     accepted = 1;
                     break;
                 }
             }
             if (accepted) {
                 for (i = 0; i < 4; ++i, ++slots) {
-                    if (slots->send != 0) PcbConn_RecycleIfOver(slots->send);
+                    if (slots->primary != 0) PcbConn_RecycleIfOver(slots->primary);
                 }
             }
             PCBCheck_StateSet(g_pcbListener);
@@ -2052,9 +2019,9 @@ extern "C" int PCBComm_Process(u8 receive, u8 send)
                 }
             }
             g_pcbSyncTable.ready = 1;
-            Slot *cursor = slots;
+            PcbLinkSlot *cursor = slots;
             for (i = 0; i < 4; ++i, ++cursor) {
-                if (PCB_HDR_SCENE(cursor->header.word) != 0 && PCB_HDR_SCENE(cursor->header.word) < 7 && cursor->header.bytes.role.role == 0 && PCB_HDR_SCENE(cursor->header.word) == 3) {
+                if (PCB_HDR_SCENE(cursor->hdr.word) != 0 && PCB_HDR_SCENE(cursor->hdr.word) < 7 && cursor->hdr.bytes.head.role == 0 && PCB_HDR_SCENE(cursor->hdr.word) == 3) {
                     g_pcbSyncTable.ready = 0;
                     break;
                 }
@@ -2077,17 +2044,17 @@ extern "C" int PCBComm_Process(u8 receive, u8 send)
 extern "C" int PcbComm_Shutdown(void)
 {
     if (g_pcbCommEnabled == 0) return 0;
-    Slot *slot = g_slots;
-    LifecycleConn **outgoing = g_out;
-    LifecycleConn **incoming = g_in;
+    PcbLinkSlot *slot = g_slots;
+    TCPConn **outgoing = g_out;
+    TCPConn **incoming = g_in;
     int i;
     for (i = 0; i < 4; ++i, ++slot, ++outgoing, ++incoming) {
-        if (slot->send != 0) TCPConn_Close(slot->send);
-        if (slot->recv != 0) TCPConn_Close(slot->recv);
+        if (slot->primary != 0) TCPConn_Close(slot->primary);
+        if (slot->secondary != 0) TCPConn_Close(slot->secondary);
         PcbConn_Close(*outgoing, 1);
         PcbConn_Close(*incoming, 1);
-        slot->send = 0;
-        slot->recv = 0;
+        slot->primary = 0;
+        slot->secondary = 0;
         *outgoing = 0;
         *incoming = 0;
     }
@@ -2117,33 +2084,33 @@ extern "C" int PCBComm_Init(void)
     PCBCheckRecv_bss_806D11C0[0] = lbl_806D316C;
     PCBCheckRecv_bss_806D11C0[1] = lbl_806D3168;
     PCBCheckRecv_bss_806D11C8 = OSGetTime();
-    LifecycleConn **outgoing = g_out;
-    LifecycleConn **incoming = g_in;
-    Slot *slot = g_slots;
+    TCPConn **outgoing = g_out;
+    TCPConn **incoming = g_in;
+    PcbLinkSlot *slot = g_slots;
     int i;
     for (i = 0; i < 4; ++i, ++outgoing, ++incoming, ++slot) {
         if (i == g_myPcbId - 1) { *outgoing = 0; *incoming = 0; }
-        else { *outgoing = new LifecycleConn; *incoming = new LifecycleConn; }
+        else { *outgoing = (TCPConn *)new TCPConnObject; *incoming = (TCPConn *)new TCPConnObject; }
         if (i >= 0 && i < 4) {
             int id = i + 1;
             SetSlotId(slot, id);
-            slot->flags.bits.tx = 0;
-            slot->flags.bits.rx = 0;
-            slot->count = 0;
-            slot->flags.bits.blocks = 0;
-            slot->flags.bits.card = 0;
-            slot->flags.bits.ack = 1;
+            slot->flags.byte.sendUp = 0;
+            slot->flags.byte.recvUp = 0;
+            slot->timeout = 0;
+            slot->flags.byte.blocks = 0;
+            slot->flags.byte.cardPending = 0;
+            slot->flags.byte.received = 1;
             int sid = SlotId(slot);
             if (sid == g_myPcbId) {
-                slot->flags.bits.local = 1;
-                slot->send = 0;
-                slot->recv = 0;
+                slot->flags.byte.local = 1;
+                slot->primary = 0;
+                slot->secondary = 0;
             } else {
-                slot->flags.bits.local = 0;
-                slot->send = g_out[id - 1];
-                slot->recv = 0;
-                TCPConn_Close(slot->send);
-                TCPConn_Init(slot->send, i + 1, -1, 0);
+                slot->flags.byte.local = 0;
+                slot->primary = g_out[id - 1];
+                slot->secondary = 0;
+                TCPConn_Close(slot->primary);
+                TCPConn_Init(slot->primary, i + 1, -1, 0);
             }
             ResetScratch(slot, i);
         }
