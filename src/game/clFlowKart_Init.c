@@ -95,15 +95,7 @@ static const FKVec s_position = { 10.0f, -5.5f, 3.0f };
 #include "game/types/clFlowProcess.h"
 #include "game/types/InputState.h"
 #include "game/types/Sprite.h"
-struct FKResource {
-    int id, chain, mode, opaqueC;
-    unsigned char enabled, opaque11[3];
-    float x, y, z, scaleX, scaleY, angle, width, height;
-    int parameters[4];
-    unsigned char opaque44[0x14];
-    FKResource();
-    ~FKResource() {}
-};
+#include "game/types/ResCtrl.h"
 struct FKDriver { unsigned char opaque[0x384]; FKDriver(int, int, float*, int, int, int); };
 
 class clFlowKart : public clFlowProcess {
@@ -122,7 +114,7 @@ public:
     FKVec position;
     Sprite* sprites[6];
     TextManager* texture;
-    FKResource resource;
+    ResCtrl resource;
     clFlowKart();
     void UpdateDisplay(int);
     int HandleConfirm();
@@ -247,19 +239,19 @@ clFlowKart::clFlowKart() {
     TexMgr_SetTexture(texture, GetTextureByIdAndLang(indexed_value(lbl_8039E96C, g_characterId) + 0x95, -1));
     TexMgr_SetPos(texture, lbl_806DA17C, lbl_806DA14C);
     texture->advance = !isJapanese() ? lbl_806DA180 : lbl_806DA184;
-    resource.id = 0x1d5c;
-    resource.width = lbl_806DA188;
-    resource.height = lbl_806DA188;
-    resource.enabled = 1;
+    resource.resId = 0x1d5c;
+    resource.scaleX = lbl_806DA188;
+    resource.scaleY = lbl_806DA188;
+    resource.flag = 1;
     resource.x = lbl_806DA18C;
     resource.y = lbl_806DA154;
     resource.z = lbl_806DA15C;
     character = g_characterId;
     if (GetCoinMilage(&g_playerData) < g_kartEnhancedUnlockThreshold[character]) {
-        resource.parameters[0] = -256;
-        resource.parameters[1] = -256;
-        resource.parameters[2] = -256;
-        resource.parameters[3] = -256;
+        resource.colors[0] = -256;
+        resource.colors[1] = -256;
+        resource.colors[2] = -256;
+        resource.colors[3] = -256;
     }
     InitRumbleController(1);
 }
