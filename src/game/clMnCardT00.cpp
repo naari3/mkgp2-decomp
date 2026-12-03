@@ -2,7 +2,7 @@
 #include "game/types/size_t.h"
 #include "game/types/PlayerData.h"
 #include "game/types/InputPlayer.h"
-#include "game/types/PcbMode.h"
+#include "game/types/clButtonLamp.h"
 void *operator new(size_t);
 void operator delete(void *) throw();
 struct Fader { int vptr; short duration, time; };
@@ -56,7 +56,6 @@ extern const int lbl_803BFF54[];
 extern PlayerData g_playerData;
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
-PcbMode *PcbLink_GetInstance(void);
 unsigned char card_read_tick(void);
 void MsgPopup_Close(void);
 void CardRegister_KickoffArm(void);
@@ -166,11 +165,11 @@ void clMnCardT00::PrintCard() {
     int sel;
 
     if (state != 0 && state != 1) {
-        PcbMode *m = PcbLink_GetInstance();
-        m->light = 0;
+        clButtonLamp *m = PcbLink_GetInstance();
+        m->mode[0] = 0;
     } else {
-        PcbMode *m = PcbLink_GetInstance();
-        m->light = 4;
+        clButtonLamp *m = PcbLink_GetInstance();
+        m->mode[0] = 4;
     }
 
     switch (state) {
@@ -300,8 +299,8 @@ void clMnCardT00::Update() {
         if (input->IsPressed(lbl_806DA860)) this->flash = 10;
         if (this->flash > 0) {
             this->flash--;
-            PcbMode *m = PcbLink_GetInstance(); m->light = 4;
-        } else { PcbMode *m = PcbLink_GetInstance(); m->light = 1; }
+            clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 4;
+        } else { clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 1; }
     }
     switch (state) {
     case -1: break;
@@ -370,8 +369,8 @@ void clMnCardT00::Update() {
         }
         break;
     case 7:
-        if (MsgPopup_GetCurrent() == -1) { PcbMode *m = PcbLink_GetInstance(); m->light = 4; }
-        else { PcbMode *m = PcbLink_GetInstance(); m->light = 0; }
+        if (MsgPopup_GetCurrent() == -1) { clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 4; }
+        else { clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 0; }
         this->reading = 1; card_send_read_cmd_init(); this->state = 8; this->result = 0;
         break;
     case 8: PrintCard(); break;

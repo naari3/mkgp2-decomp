@@ -9,15 +9,15 @@ clResultInterface::clResultInterface() : state(-1),child(0) {
         in->enabled=1; in->held=0; in->edge=0;
     }
     PcbLink_GetInstance();
-    PcbLink_GetInstance()->SetActive(1);
-    PcbLink_GetInstance()->SetOther(1);
+    PcbLink_GetInstance()->SetEnabled(1);
+    PcbLink_GetInstance()->SetStatus(1);
     FlashFx_GetInstance();
     ItemDisplay_GetOrCreate();
     g_flowCardFader ? g_flowCardFader : (g_flowCardFader=new clTimerDisp);
 }
 clResultInterface::~clResultInterface() {
     if(g_flowCardFader) { clTimerDisp_dtor(g_flowCardFader,1); g_flowCardFader=0; }
-    fn_8011F86C(); PcbLink_GetInstance()->SetOther(0);
+    fn_8011F86C(); PcbLink_GetInstance()->SetStatus(0);
     PcbLink_Destroy(); FlashFx_Destroy(); ItemDisplay_Destroy();
 }
 void clResultInterface::Update() {

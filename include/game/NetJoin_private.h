@@ -1,5 +1,6 @@
 #ifndef NET_JOIN_PRIVATE_H
 #define NET_JOIN_PRIVATE_H
+#include "game/types/clButtonLamp.h"
 /*
  * 0x802253EC..0x80226640: network single-play join scene (__vt__9clCGameKP
  * __vt__19clCSSceneNextRaceBT, base clSceneInterface __vt__16clSceneInterface). Scrolls a "waiting
@@ -47,11 +48,6 @@ struct TextSprite {
 
 #include "game/types/clTimerDisp.h"
 
-struct PcbMode {
-    char pad00[8];
-    int mode;
-    int sub;
-};
 
 struct RankLog;
 
@@ -90,7 +86,6 @@ extern const float lbl_806DB3B0;
 extern const float lbl_806DB3B4;
 extern const float lbl_806DB3B8;
 extern const float lbl_806DB3C8;
-PcbMode *PcbLink_GetInstance(void);
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
 float PcbSyncTable_LookupValueByState(int state);
@@ -174,13 +169,13 @@ static inline RankLog *GetRankLog() {
 }
 
 static inline void SetPcbMode(int mode) {
-    PcbMode *m = PcbLink_GetInstance();
-    m->mode = mode;
+    clButtonLamp *m = PcbLink_GetInstance();
+    m->mode[0] = mode;
 }
 
 static inline void SetPcbSub(int sub) {
-    PcbMode *m = PcbLink_GetInstance();
-    m->sub = sub;
+    clButtonLamp *m = PcbLink_GetInstance();
+    m->mode[1] = sub;
 }
 
 static inline void SetInput(unsigned char en) {

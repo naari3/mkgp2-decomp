@@ -1,6 +1,7 @@
 /* TextManager's out-of-line constructor (fn_80149214) is not emitted here. */
 #define TEXTMANAGER_EXTERN_CTOR
 #include "game/types/clMnCardT01.h"
+#include "game/types/clButtonLamp.h"
 #include "game/types/PlayerData.h"
 #include "game/types/Sprite.h"
 extern "C" void TweenI_Set(void *, int, int, int);
@@ -8,11 +9,9 @@ extern "C" void TweenI_Set(void *, int, int, int);
 #include "game/singleton.h"
 /* One slot of a ChoicePanel list, as PtrVec_At returns it. */
 union PanelSlot { Sprite *sprite; TextManager *text; };
-struct BuyMode { int pad[2]; int light; };
 extern "C" {
 extern const float lbl_806DA7F0, lbl_806DA7F4, lbl_806DA7F8, lbl_806DA7FC;
 extern const int lbl_806DA848;
-BuyMode *PcbLink_GetInstance();
 PanelSlot *PtrVec_At(void *, int);
 
 void ChoicePanel_Choose(void *, int, int); void ChoicePanel_Close(void *);
@@ -129,8 +128,8 @@ clMnCardT01::~clMnCardT01() {
     CreditMgr_SetActiveSlot(0);
     CreditHud_SetActiveSlot(0);
     {
-        BuyMode *mgr = PcbLink_GetInstance();
-        mgr->light = 0;
+        clButtonLamp *mgr = PcbLink_GetInstance();
+        mgr->mode[0] = 0;
     }
 }
 
@@ -217,8 +216,8 @@ void clMnCardT01::Update() {
     InputState *input = SINGLETON_INSTANCE(g_pInputState);
     if (input->held == 1) self->lightTimer = 10;
     if (self->lightTimer > 0) {
-        self->lightTimer--; BuyMode *m = PcbLink_GetInstance(); m->light = 4;
-    } else { BuyMode *m = PcbLink_GetInstance(); m->light = 1; }
+        self->lightTimer--; clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 4;
+    } else { clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 1; }
     switch (self->state) {
     case -1: break;
     case 0:
