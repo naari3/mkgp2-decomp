@@ -674,7 +674,7 @@ extern unsigned char VSMode_FrameUpdate_bss_806D131C[1];
  */
 #include "game/singleton.h"
 #include "game/types/CommRing.h"
-#include "game/types/Entry_806792D8.h"
+#include "game/types/AIItemSlot.h"
 #include "game/types/ItemSelectView.h"
 #include "game/types/KartDriver.h"
 #include "game/types/KartMove.h"
@@ -717,7 +717,7 @@ extern int g_sceneTransitionTimer;
 extern unsigned char VSMode_FrameUpdate_data_806CF148;
 extern float g_raceTimeRemaining;
 extern int VSMode_FrameUpdate_bss_806D12FC;
-extern Entry_806792D8 lbl_806792D8[];
+extern AIItemSlot lbl_806792D8[];
 extern int g_ccClass;
 extern int lbl_806CF140;
 extern KartDriver *g_playerRenderObj;
@@ -1075,7 +1075,7 @@ int clGameBattle::Update()
         for (int i = 0; i < 8; i++) {
             if (RaceSlot_GetDriverId(i) == 6) {
                 CommCpuSlot *rank = RingBuffer_GetRankSlot(n++);
-                Entry_806792D8 *e = &lbl_806792D8[i];
+                AIItemSlot *e = &lbl_806792D8[i];
                 AIItemSlot_SetPosition(i, rank);
                 e->speed = rank->speed;
                 e->accel = rank->accel;
@@ -1094,7 +1094,7 @@ int clGameBattle::Update()
         for (int i = 0; i < 8; i++) {
             if (RaceSlot_GetDriverId(i) == 6) {
                 CommCpuSlot *rank = RingBuffer_GetRankSlot(n++);
-                Entry_806792D8 *e = &lbl_806792D8[i];
+                AIItemSlot *e = &lbl_806792D8[i];
                 float *pos = AIItemSlot_GetEntry(i);
                 rank->pos[0] = pos[0];
                 rank->pos[1] = pos[1];

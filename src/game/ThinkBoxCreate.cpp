@@ -89,7 +89,7 @@ extern const float lbl_806DA3F4;
 extern AIPairRecord lbl_806793D8[8];
 int GetKartSlotCharId(int);
 int Path_GetTotalCount(void *);
-void fn_801DC778();
+void AIItemSlot_ResetAll();
 void MemoryManager_TimedFree_p17(void *);
 }
 inline clEnemyThinkBoxInterface::clEnemyThinkBoxInterface() {
@@ -118,8 +118,8 @@ break;
 }
 }
 }
-inline clEnemyThinkBoxVSsvr::clEnemyThinkBoxVSsvr() { fn_801DC778(); }
-inline clEnemyThinkBoxVScli::clEnemyThinkBoxVScli() { fn_801DC778(); }
+inline clEnemyThinkBoxVSsvr::clEnemyThinkBoxVSsvr() { AIItemSlot_ResetAll(); }
+inline clEnemyThinkBoxVScli::clEnemyThinkBoxVScli() { AIItemSlot_ResetAll(); }
 struct ThinkBoxStorage_p17 { void *storage_p17; };
 extern "C"clEnemyThinkBoxInterface *ThinkBox_Create() {
 if (g_gameMode == 0) return new clEnemyThinkBoxGrandPrix;
@@ -836,12 +836,7 @@ if (p) p->speedBonus=lbl_806DA3F4;
 #undef self
 /* ==== game/AI_PerKartUpdate.cpp (0x801eaca0) ==== */
 #pragma use_lmw_stmw on
-typedef struct PathSlot {
-float v[3];
-float speed;
-float accel;
-int ids[3];
-} PathSlot;
+#include "game/types/AIItemSlot.h"
 class KartAI {
 public:
 virtual void v8();
@@ -851,7 +846,7 @@ virtual void Think(int kart);
 extern "C"{
 extern int g_cupId;
 extern int g_roundIndex;
-extern PathSlot lbl_806792D8[8];
+extern AIItemSlot lbl_806792D8[8];
 extern const float lbl_806DA3E0;
 extern const float lbl_806DA3E4;
 void *GetEnemyParam(void);
