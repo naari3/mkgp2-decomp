@@ -7,7 +7,7 @@
 
 #include "game/types/DrawEffect.h"
 
-#include "game/types/BombItem.h"
+#include "game/types/ItemObject.h"
 
 extern unsigned int Effect_KartWaveGlow_Update[];
 extern const Vec BombItem_DropAndSpawnExplosionTick_rodata_8032FF40;
@@ -16,7 +16,7 @@ extern DrawEffect *DrawEffect_SpawnDirect(void *update);
 extern void *KartDriver_GetKartRootMtx(void *driver);
 extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 extern void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch);
-extern BombItem *ItemObject_SpawnWithAlias(int id, int alias);
+extern ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
 extern void Mtx_TransposeToMtx44(float dst[4][4], void *src);
 #ifdef __MWERKS__
 extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec in);
@@ -26,40 +26,40 @@ extern void Mtx44_TransformVec3(Vec *, float m[4][4], Vec *);
 static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec in) { Mtx44_TransformVec3(out, m, &in); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
-extern void ItemObject_DecrementCategoryBudget(BombItem *self);
-extern void SpriteSlot_Container_Free(BombItem *self);
+extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
+extern void SpriteSlot_Container_Free(ItemObject *self);
 
 #pragma exceptions on
-void BombItem_DropAndSpawnExplosionTick(BombItem *self)
+void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
 {
     DrawEffect *glow;
-    BombItem *blast;
+    ItemObject *blast;
     Vec pos;
     float m[4][4];
 
     switch (self->state) {
     case 0:
-        if (self->armed) {
+        if (self->common.launch) {
             glow = DrawEffect_SpawnDirect(Effect_KartWaveGlow_Update);
             if (glow != 0) {
-                glow->driver = self->driver;
+                glow->driver = self->common.driver;
             }
-            Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetKartRootMtx(self->driver));
+            Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetKartRootMtx(self->common.driver));
             SoundMgr_PlaySE_Positional(0xB7, pos, 0);
-            self->timers[0] = 10;
+            self->common.timers[0] = 10;
             self->state++;
         }
         break;
     case 1:
-        if (self->timers[0] == 0) {
+        if (self->common.timers[0] == 0) {
             blast = ItemObject_SpawnWithAlias(0x67, 0xFF);
             if (blast != 0) {
-                blast->team = self->team;
-                blast->tag = self->tag;
-                Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(self->driver));
-                Mtx44_TransformVec3(&blast->pos, m, BombItem_DropAndSpawnExplosionTick_rodata_8032FF40);
-                blast->owner = self->owner;
-                blast->driver = self->driver;
+                blast->common.aliased = self->common.aliased;
+                blast->common.aliasKind = self->common.aliasKind;
+                Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(self->common.driver));
+                Mtx44_TransformVec3(&blast->position, m, BombItem_DropAndSpawnExplosionTick_rodata_8032FF40);
+                blast->common.owner = self->common.owner;
+                blast->common.driver = self->common.driver;
             }
             ItemObject_DecrementCategoryBudget(self);
             SpriteSlot_Container_Free(self);
@@ -67,16 +67,16 @@ void BombItem_DropAndSpawnExplosionTick(BombItem *self)
         }
         break;
     }
-    if (self->timers[0] != 0) {
-        self->timers[0]--;
+    if (self->common.timers[0] != 0) {
+        self->common.timers[0]--;
     }
-    if (self->timers[1] != 0) {
-        self->timers[1]--;
+    if (self->common.timers[1] != 0) {
+        self->common.timers[1]--;
     }
-    if (self->timers[2] != 0) {
-        self->timers[2]--;
+    if (self->common.timers[2] != 0) {
+        self->common.timers[2]--;
     }
-    if (self->timers[3] != 0) {
-        self->timers[3]--;
+    if (self->common.timers[3] != 0) {
+        self->common.timers[3]--;
     }
 }
