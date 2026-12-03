@@ -1,3 +1,4 @@
+#pragma cplusplus on
 #include "game/types/bitfields.h"
 #include "game/LakituStartPrivate.h"
 extern "C" {
@@ -147,3 +148,65 @@ extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
     if (self->frame >= lbl_806CEDBC) g_lakituStartAnimDone = 1;
     return 1;
 }
+#pragma cplusplus reset
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif
+
+/*
+ * LakituStart::~LakituStart @ 0x8003DAE0 (size 0x60): deletes the
+ * Lakitu's model (clNormal3D, whose destructor is Object_DtorWithGXSync).
+ *
+ * `#pragma exceptions on` lets CW emit the matching extab (0x800060D0)
+ * and extabindex (0x8001FCE8) entries.
+ */
+#pragma cplusplus on
+
+#include "game/types/LakituStart.h"
+#include "game/types/clNormal3D.h"
+
+void operator delete(void *p);
+
+#pragma exceptions on
+LakituStart::~LakituStart() {
+    if (model != 0) {
+        delete model;
+    }
+}
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif
+
+#pragma cplusplus on
+LakituStart::LakituStart(const char *desc, int start, float px, float py, float pz) {
+    model = 0;
+    PSMTXIdentity(matrix);
+    g_lakituDropStarted = 0;
+    model = new clNormal3D(desc, 0);
+    if (model) {
+        clNormal3D_SetScale(model, lbl_806D2510, 0, LakituStart_Init_data_806CEDD0, lbl_806D2510, lbl_806D2510);
+        float sz, sx;
+        GetStartPosition(start, &sx, 0, &sz);
+        matrix[0][3] = sx + LakituStart_data_806CEDC0;
+        matrix[1][3] = lbl_806D2510;
+        matrix[2][3] = sz + LakituStart_data_806CEDC8;
+        Vec3f p;
+        p.x = sx;
+        p.z = sz;
+        Terrain_GetGroundHeight(&p, &p.y, 0, 0);
+        frame = lbl_806D2510;
+        released = lbl_806D2510;
+        ground = p.y + LakituStart_data_806CEDC4;
+        angle = lbl_806D2538;
+        phase = 0;
+        SetRaceStartFlag(0);
+        g_countdownPhase = 4;
+    }
+    x = px; y = py; z = pz;
+    holdFrames = 0;
+}
+#pragma cplusplus reset
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif
+

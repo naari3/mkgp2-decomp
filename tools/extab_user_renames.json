@@ -6319,14 +6319,6 @@
   "src/game/ServiceButton_Handler.cpp": {
     "__ct__11ServiceMenuFi": "ServiceMenu_Init"
   },
-  "src/game/LakituStart_Dtor.c": {
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__10clNormal3DFv": "Object_DtorWithGXSync"
-  },
-  "src/game/LakituStart_Init.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
   "src/game/clDrawManager.cpp": {
     "__nw__FUl": "Alloc",
     "__nwa__FUl": "AllocArray",
@@ -11065,5 +11057,16 @@
     "@74": "@eti_8001FB14",
     "@77": "@etb_80005E98",
     "@78": "@eti_8001FB20"
+  },
+  "src/game/LakituStartCountdown.cpp": {
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
+    "@167": "@etb_800060C8",
+    "@168": "@eti_8001FCDC",
+    "@178": "@etb_800060D0",
+    "@179": "@eti_8001FCE8",
+    "@192": "@etb_800060D8",
+    "@193": "@eti_8001FCF4"
   }
 }
