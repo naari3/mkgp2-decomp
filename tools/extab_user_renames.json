@@ -551,46 +551,6 @@
     "__ct__11TextManagerFv": "TexMgr_Init",
     "__dt__11TextManagerFv": "dtor_800869D0"
   },
-  "src/game/VfxSlot_SetMatrixSourceEnabled.c": {
-    "@10": "@etb_8000A538",
-    "@11": "@eti_800229B8"
-  },
-  "src/game/VfxSlot_SetScaleUniform.c": {
-    "@7": "@etb_8000A548",
-    "@8": "@eti_800229D0"
-  },
-  "src/game/VfxSlot_SetRotationXYZFromVec.c": {
-    "@8": "@etb_8000A558",
-    "@9": "@eti_800229E8"
-  },
-  "src/game/VfxSlot_SetPositionFromVec.c": {
-    "@8": "@etb_8000A568",
-    "@9": "@eti_80022A00"
-  },
-  "src/game/VfxSlot_Release.c": {
-    "@8": "@etb_8000A570",
-    "@9": "@eti_80022A0C"
-  },
-  "src/game/VfxSlot_RegisterDraw.c": {
-    "@33": "@etb_8000A578",
-    "@34": "@eti_80022A18"
-  },
-  "src/game/VfxSlot_Render.c": {
-    "@5": "@etb_8000A580",
-    "@6": "@eti_80022A24"
-  },
-  "src/game/VfxSlot_TickAnim.c": {
-    "extab_VfxSlot_TickAnim": "@etb_8000A588",
-    "extabindex_VfxSlot_TickAnim": "@eti_80022A30"
-  },
-  "src/game/VfxSlot_BindResource.c": {
-    "extab_VfxSlot_BindResource": "@etb_8000A590",
-    "extabindex_VfxSlot_BindResource": "@eti_80022A3C"
-  },
-  "src/game/VfxSlot_BindResourceEx.c": {
-    "@13": "@etb_8000A598",
-    "@14": "@eti_80022A48"
-  },
   "src/game/SpriteAnimParamBlock.c": {
     "extab_SpriteAnimParamBlock_Reload": "@etb_8001CDA4",
     "extabindex_SpriteAnimParamBlock_Reload": "@eti_8002AF2C"
