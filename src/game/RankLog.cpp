@@ -435,7 +435,7 @@ static inline int CupSlot(int cup)
 
 
 extern int g_coinsCollectedBySlot[4];
-extern int *fn_8016CB44(void);
+extern int *clItemboxCheck_Get(void);
 extern int g_kartVariant;
 extern int GetCoinMilage(PlayerData *p);
 extern signed char PlayerData_GetStreak(PlayerData *p);
@@ -465,7 +465,7 @@ static inline int TargetScore(void)
     } else {
         t = 0;
     }
-    n = fn_8016CB44() != 0 ? *fn_8016CB44() : 0;
+    n = clItemboxCheck_Get() != 0 ? *clItemboxCheck_Get() : 0;
     return t * n;
 }
 
@@ -525,7 +525,7 @@ extern float KartItem_GetMaxSpeedWithBonus(void *car);
 extern float KartMovement_GetVelocityMagnitude(KartDriver *obj);
 extern void *ZoneTable_Get(void);
 extern int ZoneTable_FindContaining(void *zones, Vec *pos);
-extern int PointList_FindWithinRadiusXZ(void *zones, Vec *pos);
+extern int clItemboxCheck_FindWithinRadiusXZ(void *zones, Vec *pos);
 
 
 }
@@ -1226,9 +1226,9 @@ void RankLog_UpdatePerFrame(void)
         }
         RankLog_data_806CF21C = idx;
     }
-    zones = fn_8016CB44();
+    zones = clItemboxCheck_Get();
     if (zones != 0 && lbl_806D1420 != 0) {
-        int idx = PointList_FindWithinRadiusXZ(zones, &pos);
+        int idx = clItemboxCheck_FindWithinRadiusXZ(zones, &pos);
         if (idx >= 0 && !(lbl_806D1428 & (1 << idx))) {
             lbl_806D1428 |= 1 << idx;
             RankLog_bss_806D1424++;
