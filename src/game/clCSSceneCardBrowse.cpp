@@ -123,12 +123,6 @@ void CardBrowse_DrawGrandPrixData(clCSSceneCardBrowse *self, int layer, float x,
 void CardBrowse_DrawItemData(clCSSceneCardBrowse *self, int layer, float x, float y, float alpha);
 
 const char *Chara_GetName(int,int);
-void clCSKartModel_SetAlpha(void *,float);
-void clCSKartModel_SetRotationY(void *,float);
-void clCSKartModel_SetRotationX(void *,float);
-void clCSKartModel_SetScale(void *,float,float,float);
-void clCSKartModel_SetViewOffset(void *,float,float);
-void clCSKartModel_Animate(void *);
 void PreviewModel_Queue(void *,int);
 void Draw2D_WTextF1Alpha(int,const void *,float,float,float,...);
 struct RankLog;
