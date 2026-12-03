@@ -1894,6 +1894,11 @@
     "extabindex_SoundMgr_PlaySE_Positional": "@eti_80023C60"
   },
   "src/game/clGameBattle.cpp": {
+    "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
+    "__dt__11PathManagerFv": "PathParticipantArray_Dtor",
+    "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
+    "__dt__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Dtor",
+    "__dt__11JyugemuFlagFv": "Jyugemu_Flag_Dtor",
     "Update__12clGameBattleFv": "VSMode_FrameUpdate",
     "Draw__12clGameBattleFv": "RaceScene_RenderFrame",
     "__RTTI__11clGameWorld": "VSMode_FrameUpdate_data_806CF150",
@@ -1941,10 +1946,8 @@
     "@1315": "@etb_80009760",
     "@1316": "@eti_80022268",
     "__ct__17CourseEnvironmentFv": "CourseEnvironment_Ctor",
-    "__ct__8VSCameraFffiiPv": "__ct__8clShadowFffiiP8HSD_LObj",
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
     "__ct__11PathManagerFPvP9CarObjectPvPfPfPf": "PathManager_Init",
-    "__ct__7VSSceneFPv": "__ct__8clCameraFPCc",
     "__ct__11JyugemuFlagFP8clCamera": "Jyugemu_Flag_Ctor",
     "__ct__18JyugemuReverseFlagFPv": "Jyugemu_ReverseFlag_Ctor",
     "__ct__14FinalLapBannerFPv": "FinalLapBanner_Init",
