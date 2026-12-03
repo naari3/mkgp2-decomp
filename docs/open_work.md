@@ -168,6 +168,14 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
   load CSEs into `0(older)` where the target reads `20(r1)`); `older->x`,
   struct copies, and dropping older/newer for direct `pos[0] = pos[1]`
   field or struct copies are far off (they renumber every register).
+- clGetCoinLine::Layout third flash branch: the stated natural form, a
+  separate assignment, `f * K`, a negated form and v declared first are all
+  24-25 lines off (float registers).
+- PCBComm_Process sync phases: the natural loop from slot zero is two
+  instructions off (`li r8,0` and the first `lbz` scheduled after the header
+  loads, target before); `*(phases + i)` the same; the global indexed
+  directly, a byte cursor, a do-while and a peeled first store are 10-160
+  lines off.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
