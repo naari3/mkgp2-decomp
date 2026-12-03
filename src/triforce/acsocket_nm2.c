@@ -37,7 +37,7 @@ s32 acModifyMyIPaddr(const char* ip, s32 mask) {
     memcpy(buf, ip, strlen(ip));
     Net_DevWrite(Buf, k->bufAddr + State.bufOff, 0x40);
     k->cmd = 21;
-    k->result = fn_8028FCF0(State.devBase + off, strlen(ip), mask);
+    k->result = NetSock_ModifyMyIPaddr(State.devBase + off, strlen(ip), mask);
     OSWaitSemaphore(sem);
     k->ready = 1;
     OSSignalSemaphore(sem);

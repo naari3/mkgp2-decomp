@@ -20,7 +20,7 @@ static const GXRenderModeObj Mode1 = {
 
 static const GXRenderModeObj* Modes[2] = {&Mode0, &Mode1};
 
-BOOL fn_80287E34(void) {
+BOOL AmBoot_ReadDiskID(void) {
     DVDCommandBlock block;
     DVDDiskID* id = DVDGetCurrentDiskID();
 
@@ -34,7 +34,7 @@ BOOL fn_80287E34(void) {
     return FALSE;
 }
 
-const GXRenderModeObj* fn_80287EC4(u32 i) {
+const GXRenderModeObj* AmBoot_GetRenderMode(u32 i) {
     if (i >= 2) {
         return NULL;
     }

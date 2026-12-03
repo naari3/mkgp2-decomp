@@ -121,7 +121,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 void HudManager_ShowTimeUp(void *hud);
-void fn_8016C554(int flag);
+void WeatherSystem_OnFinish(int flag);
 void Tachometer_RenderDigits(void);
 void HUD_SetCurrentLap(void *hud, int lap);
 void HudManager_SetSpeed(void *hud, float time);
@@ -142,9 +142,9 @@ void HudManager_ShowFinish(void *hud);
 void Object_SetByte10_Return1(void *scene, int v);
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void RankLog_SetRaceResult(void *stats, int display, int pos, int time);
-void fn_8016C598(void);
+void WeatherSystem_OnFinalLap(void);
 void LapBannerScene_TriggerBannerAnim(void *banner);
-void fn_8016C5CC(void);
+void WeatherSystem_OnLap(void);
 void TitleTracker_ResetPerRound(void *stats, int display, int lap);
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);

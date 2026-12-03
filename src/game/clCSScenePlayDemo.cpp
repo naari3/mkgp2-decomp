@@ -316,19 +316,19 @@ extern "C" int DemoRace_Tick(LoaderTick163 *s) {
             if (g_finalRacePosition == 0) {
                 Jyugemu_Flag_SetKartDriver(s->flag, CarObject_GetRenderObj(g_carObjects[0]));
                 KartMovement_ResetOnGoal(CarObject_GetRenderObj(g_carObjects[0]));
-                fn_8016C554(1);
+                WeatherSystem_OnFinish(1);
             } else {
                 KartMovement_ResetOnTimeout(CarObject_GetRenderObj(g_carObjects[0]));
-                fn_8016C554(0);
+                WeatherSystem_OnFinish(0);
             }
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
             CapTime(60.0f, s->time);
         } else if (g_lapChangePending) {
             if (g_finalLapBannerShown) {
-                fn_8016C598();
+                WeatherSystem_OnFinalLap();
                 LapBannerScene_TriggerBannerAnim(s->banner);
-            } else fn_8016C5CC();
+            } else WeatherSystem_OnLap();
             g_lapChangePending = 0;
         }
     }

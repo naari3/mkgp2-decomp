@@ -18,10 +18,10 @@ void PPCMthid0(unsigned int);
 void AmBoot_GetSavedRegion(void *);
 int fn_80255640(int, int, BootError *);
 unsigned int AmJvs_GetBaseStatus();
-void *fn_80287EC4(int);
+void *AmBoot_GetRenderMode(int);
 void AmCoin_SetCreditMax(int);
 BootState *AmSys_GetInfo();
-int fn_80293BCC();
+int AmSys_IsStarted();
 void fn_802554DC();
 void SceneFlow_InitCleanupList();
 void SceneFlow_SetCleanupTag(int);
@@ -382,7 +382,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     error.enabled = mode;
     if (isService) mode=2;
     if (fn_80255640(serviceArg, mode, &error) == 0) {
-        component=fn_80287EC4((~AmJvs_GetBaseStatus()>>5)&1);
+        component=AmBoot_GetRenderMode((~AmJvs_GetBaseStatus()>>5)&1);
         BootState *state=AmSys_GetInfo();
         AmCoin_SetCreditMax(255);
         g_bootState=*state;
@@ -405,7 +405,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     HSD_InitComponent(component);
     VIWaitForRetrace(); VIWaitForRetrace();
     g_bootTimer=(BootTimer *)Alloc(4);
-    while (!fn_80293BCC()) {
+    while (!AmSys_IsStarted()) {
         BootWait wait;
         wait.Start();
         while (wait.Done() == 0) {}

@@ -235,8 +235,8 @@ extern float KartMovement_GetWheelDrop(void *movement, int wheel);
 extern unsigned char KartMovement_TryJump(void *mv, float f);
 extern void fn_8019A9BC(void *, float, float, float);
 extern void KartMovement_SyncPrevMatrices(void *);
-extern void fn_801B1410(void *);
-extern void fn_801B1458(void *, void *);
+extern void RaceVoice_MarkAnnounced(void *);
+extern void RaceVoice_SetRivalPair(void *, void *);
 extern void fn_801B5B60(int);
 extern void fn_802090F0(void *obj, void *center, void *half, float f1, float f2, float f3);
 extern void fn_802091BC(void *, int, int);
@@ -1631,7 +1631,7 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView
             if ((self->ownerDriver->itemBus->flags & 0x30000000ULL) == 0) {
                 SoundObj_PlaySE_Direct(self->soundCtrl, 0x58);
                 SoundObj_PlaySE(self->soundCtrl, 0x11);
-                fn_801B1458(self->ownerDriver, victim);
+                RaceVoice_SetRivalPair(self->ownerDriver, victim);
                 if (self->hitTimerC4 <= 0) {
                     void *rank;
 
@@ -3143,7 +3143,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
                     }
                     self->coinCountC8 = self->ownerDriver->coins2cc;
                 }
-                fn_801B1410(self->ownerDriver);
+                RaceVoice_MarkAnnounced(self->ownerDriver);
                 if ((t = g_rankLog) == 0) {
                     t = 0;
                 }

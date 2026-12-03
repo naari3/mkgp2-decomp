@@ -1,6 +1,6 @@
 #include <triforce/ambackup_private.h>
 
-s32 fn_80288574(u32 chan, void* data, BackupConfig* cfg) {
+s32 BackupReadConfigured(u32 chan, void* data, BackupConfig* cfg) {
     s32 ret;
     OSSemaphore* sem;
     BackupEntry* e;
@@ -20,7 +20,7 @@ s32 fn_80288574(u32 chan, void* data, BackupConfig* cfg) {
     return ret;
 }
 
-s32 fn_80288668(u32 chan, void* data) {
+s32 BackupRead(u32 chan, void* data) {
     s32 ret;
     OSSemaphore* sem;
 

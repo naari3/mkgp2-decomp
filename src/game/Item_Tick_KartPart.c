@@ -20,7 +20,7 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled
 extern void DrawEffect_KartWheel_TripleChildSpawn(unsigned char *self);
 extern void Effect_ExplosionPiece_Update(unsigned char *e);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
-extern void fn_80103144(ItemObject *self, ThrownItemWork *w);
+extern void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w);
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 #ifdef __MWERKS__
 extern void Vec3_AddNormalizedXZ(ItemObject *self, void *a, Vec b);
@@ -229,7 +229,7 @@ static inline void Timer_Tick(unsigned int *t)
     }
 }
 
-void fn_8010376C(ItemObject *self)
+void Item_Tick_KartPart(ItemObject *self)
 {
     unsigned char *base = lbl_80330D10;
     ThrownItemWork *w = (ThrownItemWork *)self->work;
@@ -269,7 +269,7 @@ void fn_8010376C(ItemObject *self)
         self->state = 1;
         self->step = 0;
     case 1:
-        fn_80103144(self, w);
+        Item_KartPart_HeldThrown(self, w);
         break;
     case 2:
         switch (self->mode) {

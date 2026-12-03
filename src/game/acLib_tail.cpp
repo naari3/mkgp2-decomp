@@ -62,10 +62,10 @@ extern "C" int fn_802554DC(void) {
         done:
             AmSys_SaveCoinBackup();
         }
-        if (fn_80293BCC()) {
+        if (AmSys_IsStarted()) {
             acLibUpdateMedia();
         }
-        fn_80293DD4();
+        AmSys_Update();
     }
     return 0;
 }

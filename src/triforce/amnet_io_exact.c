@@ -62,7 +62,7 @@ NetSendHook Net_SetSendHook(NetSendHook hook) {
     return old;
 }
 
-void* fn_8028D704(void* hook) {
+void* Net_SetIrqHook(void* hook) {
     void* old = g_amNet.hookB0;
     g_amNet.hookB0 = hook;
     return old;
@@ -128,7 +128,7 @@ s32 Net_FindDevice(s32 mask, u8* out) {
 
 /* ---- amnet_nm2.c ---- */
 
-u32 fn_8028D870(void) {
+u32 Net_GetCoinSlotCount(void) {
     u32 ret = 8;
     if (g_amNet.numDev != 0 && FindDev(0x29) != NULL) {
         ret = (u8)(g_amNet.hwFlags & 7);

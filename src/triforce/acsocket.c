@@ -15,7 +15,7 @@ s32 acSocket(s32 domain, s32 type, s32 proto) {
     memset(&k->addrOff, 0, 0x10);
     OSSignalSemaphore(sem);
     k->cmd = 11;
-    k->result = fn_8028F590(domain, type, proto);
+    k->result = NetSock_Socket(domain, type, proto);
     OSWaitSemaphore(sem);
     k->ready = 1;
     OSSignalSemaphore(sem);
@@ -37,7 +37,7 @@ s32 acSetTimeOuts(s32 s, s32 a0, s32 a1, s32 a2) {
     memset(&k->addrOff, 0, 0x10);
     OSSignalSemaphore(sem);
     k->cmd = 16;
-    k->result = fn_8028F7EC(s, a0, a1, a2);
+    k->result = NetSock_SetTimeOuts(s, a0, a1, a2);
     OSWaitSemaphore(sem);
     k->ready = 1;
     OSSignalSemaphore(sem);
@@ -63,7 +63,7 @@ s32 acSend(s32 s, u32 off, s32 len, s32 flags) {
     OSSignalSemaphore(sem);
     off = State.txOff + off;
     k->cmd = 10;
-    k->id = fn_8028F9BC(8, s, State.devBase + off, len, flags);
+    k->id = NetSock_SendRequest(8, s, State.devBase + off, len, flags);
     if (k->id == 0) {
         k->result = -2;
         OSWaitSemaphore(sem);
@@ -101,7 +101,7 @@ s32 acSelect(s32 nfds, void* rd, void* wr, void* ex, void* tv) {
     OSSignalSemaphore(sem);
     AcSock_PackSelectSets(k, rd, &rdOff, wr, &wrOff, ex, &exOff, tv, &tvOff);
     k->cmd = 12;
-    k->result = fn_8028FA70(nfds, State.devBase + rdOff, State.devBase + wrOff, State.devBase + exOff,
+    k->result = NetSock_Select(nfds, State.devBase + rdOff, State.devBase + wrOff, State.devBase + exOff,
                             State.devBase + tvOff);
     if (!(k->result & 0x80000000)) {
         exResult = exOff;

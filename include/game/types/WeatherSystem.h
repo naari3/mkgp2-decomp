@@ -9,7 +9,7 @@ struct WeatherSystem { char data[0x1B4]; WeatherSystem(int arg); };
 
 /* The race BGM / ambience controller g_weatherSystem (0x1B4 bytes; the C++
  * users above see it opaque). WeatherSystem_Init fills it, WeatherSystem_Update
- * runs it once a frame, fn_8016BF20 takes the scene's commands. */
+ * runs it once a frame, WeatherSystem_Command takes the scene's commands. */
 typedef struct WeatherSystem {
     /* 0x000 */ unsigned char kind;     /* 0 = no BGM */
     /* 0x001 */ unsigned char volume;   /* WeatherSystem_PickVariant */

@@ -328,8 +328,8 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 void HudManager_ShowTimeUp(void *hud);
-void fn_8016C554(int flag);
-void fn_801B12A0(void);
+void WeatherSystem_OnFinish(int flag);
+void VoiceSystem_StartGoalFanfare(void);
 void Tachometer_RenderDigits(void);
 void HitMessageOverlay_FrameUpdate(void);
 void HUD_SetCurrentLap(void *hud, int lap);
@@ -358,9 +358,9 @@ void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void PlayStats_OnRace1stPlace_Stub(void);
 void CoinEvent_PlayResultSE(void *car, int pos);
 void RankLog_SetRaceResult(void *stats, int display, int pos, int time);
-void fn_8016C598(void);
+void WeatherSystem_OnFinalLap(void);
 void LapBannerScene_TriggerBannerAnim(void *banner);
-void fn_8016C5CC(void);
+void WeatherSystem_OnLap(void);
 void TitleTracker_ResetPerRound(void *stats, int display, int lap);
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
@@ -977,8 +977,8 @@ int clGameSingle::Update()
             if (!g_raceEnded) {
                 HudManager_ShowTimeUp(this->hud);
                 g_sceneTransitionTimer = 0x3C;
-                fn_8016C554(0);
-                fn_801B12A0();
+                WeatherSystem_OnFinish(0);
+                VoiceSystem_StartGoalFanfare();
                 g_nonFirstFinishFlag = 1;
             }
         }
@@ -1027,11 +1027,11 @@ int clGameSingle::Update()
             Object_SetByte10_Return1(this->scene, 1);
             if (g_finalRacePosition == 0) {
                 Jyugemu_Flag_SetKartDriver(this->jyugemuFlag, CarObject_GetRenderObj(g_carObjects[0]));
-                fn_8016C554(1);
+                WeatherSystem_OnFinish(1);
                 PlayStats_OnRace1stPlace_Stub();
                 g_nonFirstFinishFlag = 0;
             } else {
-                fn_8016C554(0);
+                WeatherSystem_OnFinish(0);
                 g_nonFirstFinishFlag = 1;
             }
             CoinEvent_PlayResultSE(g_carObjects[0], g_finalRacePosition);
@@ -1044,10 +1044,10 @@ int clGameSingle::Update()
             }
         } else if (g_lapChangePending) {
             if (g_finalLapBannerShown) {
-                fn_8016C598();
+                WeatherSystem_OnFinalLap();
                 LapBannerScene_TriggerBannerAnim(this->lapBanner);
             } else {
-                fn_8016C5CC();
+                WeatherSystem_OnLap();
             }
             void *stats = TitleStats();
             if (stats != 0) {

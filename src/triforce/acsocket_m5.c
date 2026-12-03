@@ -15,7 +15,7 @@ s32 acClosesocket(s32 s) {
     memset(&k->addrOff, 0, 0x10);
     OSSignalSemaphore(sem);
     k->cmd = 3;
-    k->result = fn_802904C0(s);
+    k->result = NetSock_Closesocket(s);
     OSWaitSemaphore(sem);
     k->ready = 1;
     OSSignalSemaphore(sem);

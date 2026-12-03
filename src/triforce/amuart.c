@@ -128,7 +128,7 @@ s32 AmUart_PutByte(s32 ch, u8 b) {
     return ret;
 }
 
-s32 fn_8029345C(s32 ch, u8* data, u32 len) {
+s32 AmUart_WriteBlock(s32 ch, u8* data, u32 len) {
     OSSemaphore* sem;
     s32 ret = 0;
     UartChan* c;
@@ -200,7 +200,7 @@ s32 AmUart_Update(void) {
                 err |= 4 << ch;
             }
             OSSignalSemaphore(sem);
-            if (fn_8029345C(ch, g_amUartRxBuffer, len)) {
+            if (AmUart_WriteBlock(ch, g_amUartRxBuffer, len)) {
                 err |= 4 << ch;
             }
         }

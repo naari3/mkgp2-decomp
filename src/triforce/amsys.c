@@ -96,8 +96,8 @@ typedef struct AmBackupDesc {
 extern s32 exi_disconnect(s32 a0);
 extern s32 exi_connect2(s32 a0, s32 a1);
 extern s32 BackupWriteSlot0(s32 a, AmBackup* bk);
-extern u32 fn_80288668(s32 a, AmBackup* bk);
-extern void fn_80288B80(void);
+extern u32 BackupRead(s32 a, AmBackup* bk);
+extern void AmBackup_Shutdown(void);
 extern s32 BackupInit(const AmBackupDesc* desc);
 extern void AmCoin_GetStats(void* p);
 extern void AmCoin_GetSlots(void* p);
@@ -115,21 +115,21 @@ extern s32 Net_WaitIrq(u8* ch);
 extern s32 NetChan_Free(u8 id);
 extern void Net_SetCallback(u32 idx, void* cb);
 extern void Net_SetSendHook(s32 (*cb)(u8));
-extern void fn_8028D704(s32 (*cb)(u8));
+extern void Net_SetIrqHook(s32 (*cb)(u8));
 extern void Net_SetBase(u32 idx, u32 val);
-extern u8 fn_8028D870(void);
+extern u8 Net_GetCoinSlotCount(void);
 extern s32 fn_8028D8CC(u8 id, void* arg);
-extern void fn_8028EAA8(u8 id);
+extern void Net_ResetDevice(u8 id);
 extern u8 Net_AddDevice(u8 id);
 extern u8 Net_DetectMediaBoard(void);
 extern void Net_Shutdown(void);
 extern s32 Net_Init(s32 a);
-extern s32 fn_802908D0(char* out);
-extern s32 fn_802909FC(char* out);
-extern s32 fn_80290B28(u16* a, u16* b);
-extern s32 fn_80290C6C(u16* a, u16* b);
-extern s32 fn_80290DB0(u8 id, u32* out);
-extern u8 fn_80290E44(s32 mask, u32 a0);
+extern s32 NetSys_GetNetSerial(char* out);
+extern s32 NetSys_GetMediaSerial(char* out);
+extern s32 NetSys_GetNetVersion(u16* a, u16* b);
+extern s32 NetSys_GetMediaVersion(u16* a, u16* b);
+extern s32 NetSys_PollIpReply(u8 id, u32* out);
+extern u8 NetSys_RequestIp(s32 mask, u32 a0);
 extern u8* Jvs_GetTxResultPtr(void);
 
 extern AmThread g_amSendThread;
@@ -163,7 +163,7 @@ AmInfo* AmSys_GetInfo(void) {
     return &g_amSys.info;
 }
 
-BOOL fn_80293BCC(void) {
+BOOL AmSys_IsStarted(void) {
     return g_amSys.state >= 4;
 }
 
@@ -221,7 +221,7 @@ BOOL AmSys_ValidateNetCfg(AmNetCfg* cfg) {
 
 s32 AmSys_LoadFirmware(u8 id);
 
-s32 fn_80293DD4(void) {
+s32 AmSys_Update(void) {
     AmSys* s = &g_amSys;
     AmFirm* firm;
     AmInfo* info;
@@ -247,7 +247,7 @@ s32 fn_80293DD4(void) {
         if (fn_8028D8CC(g_amSys.mbId, &firm->size) != 0) {
             break;
         }
-        g_amSys.numCoin = fn_8028D870();
+        g_amSys.numCoin = Net_GetCoinSlotCount();
         if (g_amSys.ownFirm != 0 && firm->size != 0 && firm->buf != NULL) {
             firm->size = 0;
             OSFreeToHeap(__OSCurrHeap, firm->buf);
@@ -259,14 +259,14 @@ s32 fn_80293DD4(void) {
         g_amSysNetChan = 0;
     case 3:
         if (g_amSysNetWaitTicks == 0) {
-            g_amSysNetChan = fn_80290E44(0, 1);
+            g_amSysNetChan = NetSys_RequestIp(0, 1);
             if (g_amSysNetChan == 0) {
                 s->state = 0;
                 break;
             }
         }
         ip = 0;
-        if (fn_80290DB0(g_amSysNetChan, &ip) != 0) {
+        if (NetSys_PollIpReply(g_amSysNetChan, &ip) != 0) {
             if (++g_amSysNetWaitTicks < 60) {
                 break;
             }
@@ -276,17 +276,17 @@ s32 fn_80293DD4(void) {
             g_amSysNetWaitTicks = 0;
             NetChan_Free(g_amSysNetChan);
             g_amSysNetChan = 0;
-            fn_8028EAA8(g_amSys.mbId);
+            Net_ResetDevice(g_amSys.mbId);
             break;
         }
         g_amSysNetChan = 0;
         Net_SetBase(0, ip);
         info = &g_amSys.info;
         ver = 0;
-        fn_80290C6C(&ver, NULL);
+        NetSys_GetMediaVersion(&ver, NULL);
         info->mbVer[1] = ver;
         info->mbVer[0] = (ver >> 8) & 0xFF;
-        fn_802909FC(info->mbSerial);
+        NetSys_GetMediaSerial(info->mbSerial);
         if (info->mbSerial[4] != '-') {
             for (i = 16; i > 4; i--) {
                 info->mbSerial[i] = info->mbSerial[i - 1];
@@ -310,14 +310,14 @@ s32 fn_80293DD4(void) {
         g_amSysNetChan = 0;
     case 6:
         if (g_amSysNetWaitTicks == 0) {
-            g_amSysNetChan = fn_80290E44(0x80000000, 1);
+            g_amSysNetChan = NetSys_RequestIp(0x80000000, 1);
             if (g_amSysNetChan == 0) {
                 s->state = 0;
                 break;
             }
         }
         ip = 0;
-        if (fn_80290DB0(g_amSysNetChan, &ip) != 0) {
+        if (NetSys_PollIpReply(g_amSysNetChan, &ip) != 0) {
             if (++g_amSysNetWaitTicks < 60) {
                 break;
             }
@@ -328,16 +328,16 @@ s32 fn_80293DD4(void) {
             g_amSysNetWaitTicks = 0;
             NetChan_Free(g_amSysNetChan);
             g_amSysNetChan = 0;
-            fn_8028EAA8(g_amSys.netId);
+            Net_ResetDevice(g_amSys.netId);
             break;
         }
         g_amSysNetChan = 0;
         info = &g_amSys.info;
         unused = 0;
-        fn_80290B28(&unused, NULL);
+        NetSys_GetNetVersion(&unused, NULL);
         info->netVer[1] = unused;
         info->netVer[0] = (unused >> 8) & 0xFF;
-        fn_802908D0(info->netSerial);
+        NetSys_GetNetSerial(info->netSerial);
         if (info->netSerial[4] != '-') {
             for (i = 16; i > 4; i--) {
                 info->netSerial[i] = info->netSerial[i - 1];
@@ -400,7 +400,7 @@ s32 AmSys_QueueSend(u8 ch) {
     return 0;
 }
 
-s32 fn_8029440C(u8 ch) {
+s32 AmSys_QueueIrq(u8 ch) {
     OSSendMessage(&g_amIrqThread.queue, (void*)(u32)ch, 1);
     return 0;
 }
@@ -432,7 +432,7 @@ void AmSys_StartNetThreads(void) {
     OSResumeThread(&g_amIrqThread.thread);
     OSCreateThread(&g_amSendThread.thread, (void* (*)(void*))AmSys_SendThread, sendQueue, sendQueue, 0x1000, 8, 1);
     OSResumeThread(&g_amSendThread.thread);
-    fn_8028D704(fn_8029440C);
+    Net_SetIrqHook(AmSys_QueueIrq);
     Net_SetSendHook(AmSys_QueueSend);
 }
 
@@ -475,7 +475,7 @@ s32 AmSys_Shutdown(void) {
     AmJvs_Shutdown();
     Net_Shutdown();
     AmCoin_Clear();
-    fn_80288B80();
+    AmBackup_Shutdown();
     memset(&g_amSys, 0, sizeof(AmSys));
     return 0;
 }
@@ -524,7 +524,7 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
     if (BackupInit(&BackupDesc) != 0) {
         return 2;
     }
-    r = fn_80288668(0, bk);
+    r = BackupRead(0, bk);
     if (r == 1) {
         memset(bk, 0, sizeof(AmBackup));
         bk->version = 1;
