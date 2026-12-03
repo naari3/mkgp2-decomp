@@ -41,7 +41,7 @@ extern void TextRenderer_Draw(void *p, void *tm, int n);
 inline ResCtrl::~ResCtrl() {}
 
 extern "C" {
-extern void fn_801678FC(int layer, float r, float g, float b, float a);
+extern void DrawScreenFill(int layer, float r, float g, float b, float a);
 extern void Draw2D_SpriteAlpha(int obj, float x, float y, float a, int id, int flag);
 extern void Draw2D_SpriteScaledRGBA(int obj, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int flag);
 extern void SpriteHandle_DrawOnce(void *res, int n);
@@ -531,13 +531,13 @@ void clCSPartsChallenge::Draw() {
         break;
     case 2:
         DrawTitle(1.0f);
-        fn_801678FC(7, 0.0f, 0.0f, 0.0f, t / 15.0f);
+        DrawScreenFill(7, 0.0f, 0.0f, 0.0f, t / 15.0f);
         break;
     case 3:
-        fn_801678FC(7, 0.0f, 0.0f, 0.0f, 1.0f);
+        DrawScreenFill(7, 0.0f, 0.0f, 0.0f, 1.0f);
         break;
     case 4:
-        fn_801678FC(7, 0.0f, 0.0f, 0.0f, 1.0f - t / 15.0f);
+        DrawScreenFill(7, 0.0f, 0.0f, 0.0f, 1.0f - t / 15.0f);
         break;
     case 5:
         DrawCaption(t / 15.0f);

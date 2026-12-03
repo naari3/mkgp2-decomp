@@ -2,12 +2,12 @@
 void clResultType00::Destroy() { delete this; }
 clResultType00::clResultType00() {
     int cup=g_cupId;
-    fn_801DC870(0);
+    SetTableVariant(0);
     if (cup >= 9) {
         if (has_title_changed() == 1) state=1; else state=2;
     } else if (!g_raceEnded) {
         if (has_title_changed() == 1) state=1; else state=2;
-        fn_801DC870(1);
+        SetTableVariant(1);
     } else state=0;
     Enter(state);
 }

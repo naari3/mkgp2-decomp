@@ -112,9 +112,6 @@ extern "C" {
 
 extern float Scene_8015BCC4_bss_806D1590;
 extern const float lbl_806D8648;
-void GXDrawDone();
-void Object_DtorWithGXSync(void *, int);
-void HSD_CObjSetEyePosition(void *, const ViewerVec *);
 void HSD_CObjSetInterest(void *, const ViewerVec *);
 void HSD_CObjSetRoll(void *, float);
 float HSD_CObjGetFov(void *);

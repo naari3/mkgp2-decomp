@@ -159,7 +159,7 @@ public:
         if (soundId >= 0x2b00) soundId = 0;
         if (old != soundId) ReleaseResource(old);
         Draw2D_Sprite(text, 320.0f, 240.0f, soundId, 0);
-        Draw2D_TextF0(text, "\203X\203v\203\211\203C\203gID %04d", 20.0f, 20.0f, soundId);
+        Draw2D_TextF0(text, "スプライトID %04d", 20.0f, 20.0f, soundId);
     }
     virtual void Draw() {}
 };
@@ -220,15 +220,15 @@ public:
                 break;
             }
         }
-        Draw2D_TextF1(text, "\201\204", 20.0f, 24.0f * cursor + 140.0f);
-        Draw2D_TextF1(text, "\202b\202g\202`\202q\202` \201F %s", 40.0f, 140.0f, Chara_GetName(character, -1));
-        Draw2D_TextF1(text, "\202s\202h\202s\202k\202d \201F %d", 40.0f, 164.0f, title);
-        Draw2D_TextF1(text, "\202o\202`\202q\202`\202l \201F %d", 40.0f, 188.0f, variant);
+        Draw2D_TextF1(text, "＞", 20.0f, 24.0f * cursor + 140.0f);
+        Draw2D_TextF1(text, "ＣＨＡＲＡ ： %s", 40.0f, 140.0f, Chara_GetName(character, -1));
+        Draw2D_TextF1(text, "ＴＩＴＬＥ ： %d", 40.0f, 164.0f, title);
+        Draw2D_TextF1(text, "ＰＡＲＡＭ ： %d", 40.0f, 188.0f, variant);
         void *db;
         if ((db = g_rankLog) == 0) db = 0;
         if (db) {
             char *name = get_title_name(db, title, variant, character, 0);
-            Draw2D_TextF1(text, "\217\314\215\206\201u %s \201v", 40.0f, 236.0f, name);
+            Draw2D_TextF1(text, "称号「 %s 」", 40.0f, 236.0f, name);
         }
         if (changed) {
             if (preview) {
@@ -367,14 +367,14 @@ public:
             float scale = 0.02f * p->v[6];
             clCSModel_SetScale(model, scale, scale, scale);
             Draw2D_TextF1(text, ">", 70.0f, 24.0f * (cursor + 1) + 50.0f);
-            Draw2D_TextF1(text, "\203A\203C\203e\203\200\202m\202n %03d", 100.0f, 50.0f, item);
-            Draw2D_TextF1(text, "\202s\202w\201F%f", 100.0f, 74.0f, p->v[0]);
-            Draw2D_TextF1(text, "\202s\202x\201F%f", 100.0f, 98.0f, p->v[1]);
-            Draw2D_TextF1(text, "\202s\202y\201F%f", 100.0f, 122.0f, p->v[2]);
-            Draw2D_TextF1(text, "\202q\202w\201F%f", 100.0f, 146.0f, p->v[3]);
-            Draw2D_TextF1(text, "\202q\202x\201F%f", 100.0f, 170.0f, p->v[4]);
-            Draw2D_TextF1(text, "\202q\202y\201F%f", 100.0f, 194.0f, p->v[5]);
-            Draw2D_TextF1(text, "\202r\201@\201F%f", 100.0f, 218.0f, p->v[6]);
+            Draw2D_TextF1(text, "アイテムＮＯ %03d", 100.0f, 50.0f, item);
+            Draw2D_TextF1(text, "ＴＸ：%f", 100.0f, 74.0f, p->v[0]);
+            Draw2D_TextF1(text, "ＴＹ：%f", 100.0f, 98.0f, p->v[1]);
+            Draw2D_TextF1(text, "ＴＺ：%f", 100.0f, 122.0f, p->v[2]);
+            Draw2D_TextF1(text, "ＲＸ：%f", 100.0f, 146.0f, p->v[3]);
+            Draw2D_TextF1(text, "ＲＹ：%f", 100.0f, 170.0f, p->v[4]);
+            Draw2D_TextF1(text, "ＲＺ：%f", 100.0f, 194.0f, p->v[5]);
+            Draw2D_TextF1(text, "Ｓ　：%f", 100.0f, 218.0f, p->v[6]);
             tier = Item_GetDescriptorField8(item);
             fieldC = Item_GetDescriptorFieldC(item);
             if (tier < 0) icon8 = -1;
@@ -389,7 +389,7 @@ public:
             Draw2D_SpriteRGBA(text, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, iconC, 0);
             icon = Item_GetDescriptorField0(item, 0);
             Draw2D_SpriteRGBA(text, 377.0f, 395.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon, 0);
-            Draw2D_TextF1RGBA(text, "\220V\202\265\202\242\203A\203C\203e\203\200\202\360\212l\223\276\202\265\202\334\202\265\202\275\201I\201I", 206.0f, 319.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+            Draw2D_TextF1RGBA(text, "新しいアイテムを獲得しました！！", 206.0f, 319.0f, 1.0f, 1.0f, 1.0f, 1.0f);
             if (params) {
                 char *name = Item_GetLocalizedName(item);
                 Draw2D_TextF1ScaledRGBA(text, name, 224.0f, 362.0f, 0.66f, 0.66f, params[0], params[1], params[2], params[3]);

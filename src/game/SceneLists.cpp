@@ -76,7 +76,7 @@ extern void SetSyncTarget();
 int WeatherSystem_PickVariant(int sel);
 void clStream_setVolume(int ch, int vol);
 extern void CardBrowse_DrawBasicData();
-extern void fn_801678FC();
+extern void DrawScreenFill();
 extern void Draw2D_Sprite();
 unsigned char clStream_IsPlaying(int ch);
 extern void ClSound_GetBgmVolume();

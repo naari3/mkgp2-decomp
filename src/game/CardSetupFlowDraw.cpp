@@ -293,9 +293,7 @@ void clRsCard::Select() {
 
 extern "C" {
 unsigned char Sci2Card_GetByteFlag1224();
-unsigned char Sci2Card_GetReceiptTestFlag();
 unsigned char ServiceValue_Get();
-int Sci2Card_GetUnpackStatusCode();
 
 extern int lbl_806D19B8;
 clMnTaskInterface *clMnCardT01_Create(int);

@@ -497,7 +497,7 @@ void clStaffrollTask::Update() {
     if (fd >= lbl_806D8678) {
         unsigned int c;
         if ((fade = fd + lbl_806D8674) > 30.0f) fade = 30.0f;
-        fn_801678FC(0, lbl_806D8678, lbl_806D8678, lbl_806D8678, fade / lbl_806D86A4);
+        DrawScreenFill(0, lbl_806D8678, lbl_806D8678, lbl_806D8678, fade / lbl_806D86A4);
         c = (unsigned char)(int)(lbl_806D86E8 * (fade / lbl_806D86A4));
         fadeQuad.colors[0] = c;
         fadeQuad.colors[1] = c;

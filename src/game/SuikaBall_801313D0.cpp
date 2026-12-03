@@ -325,7 +325,7 @@ extern float lbl_80495A94[];
 
 
 
-ModelPair *fn_80134164(ModelPair *self, short flag);
+ModelPair *clCGameMRCoin_dtor(ModelPair *self, short flag);
 
 #pragma section R ".extab_user"
 

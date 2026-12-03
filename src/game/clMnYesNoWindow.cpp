@@ -74,7 +74,6 @@ extern unsigned char YesNoCursor_RTTI_806D02B8[8];
 
 /* Use the original RTTI records through the CW cast runtime. */
 extern "C" {
-void *__dynamic_cast(void *, int, void *, void *, int);
 extern unsigned char FlowTask_RTTI_806D02A0[8];
 extern unsigned char YesNoCursor_RTTI_806D02B8[8];
 }
@@ -143,12 +142,6 @@ extern const float lbl_803C26AC[3];
  */
 
 extern "C" {
-void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
-void ResCtrl_Clear(ResCtrl *ctrl);
-float Tween_GetValue(clCounterInterface *fader);
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *a, TextManager *tm, int layer);
-void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 extern const float lbl_806DAB58;
 extern const float lbl_806DAB5C;
 extern const float lbl_806DAB60;
@@ -234,12 +227,6 @@ static inline float TextRow(float row, float origin) {
  */
 
 extern "C" {
-void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
-void ResCtrl_Clear(ResCtrl *ctrl);
-float Tween_GetValue(clCounterInterface *fader);
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *a, TextManager *tm, int layer);
-void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 extern const float lbl_806DAB58;
 extern const float lbl_806DAB5C;
 extern const float lbl_806DAB60;
@@ -263,10 +250,6 @@ extern const float lbl_803C26AC[3];
  */
 
 extern "C" {
-float Tween_GetValue(clCounterInterface *fader);
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *a, TextManager *tm, int layer);
-void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
 extern unsigned char g_backupData[];
@@ -337,12 +320,6 @@ static inline void DrawBackground(clMnSelYes *button) {
  */
 
 extern "C" {
-float Tween_GetValue(clCounterInterface *fader);
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *a, TextManager *tm, int layer);
-void TexMgr_SetScale(TextManager *tm, float sx, float sy);
-int CreditMgr_GetPlayState(int slot);
-int CreditMgr_GetCreditCount(int slot);
 extern unsigned char g_backupData[];
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
@@ -378,12 +355,6 @@ extern const float lbl_803C2694[3];
  */
 
 extern "C" {
-float Tween_GetValue(clCounterInterface *fader);
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *a, TextManager *tm, int layer);
-void TexMgr_SetScale(TextManager *tm, float sx, float sy);
-int CreditMgr_GetPlayState(int slot);
-int CreditMgr_GetCreditCount(int slot);
 extern unsigned char g_backupData[];
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
@@ -422,12 +393,6 @@ extern const float lbl_803C2694[3];
  */
 
 extern "C" {
-float Tween_GetValue(clCounterInterface *fader);
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *a, TextManager *tm, int layer);
-void TexMgr_SetScale(TextManager *tm, float sx, float sy);
-int CreditMgr_GetPlayState(int slot);
-int CreditMgr_GetCreditCount(int slot);
 extern unsigned char g_backupData[];
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
@@ -465,12 +430,6 @@ extern const float lbl_803C2694[3];
  */
 
 extern "C" {
-float Tween_GetValue(clCounterInterface *fader);
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *a, TextManager *tm, int layer);
-void TexMgr_SetScale(TextManager *tm, float sx, float sy);
-int CreditMgr_GetPlayState(int slot);
-int CreditMgr_GetCreditCount(int slot);
 extern unsigned char g_backupData[];
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
@@ -503,7 +462,6 @@ extern const float lbl_803C2694[3];
 
 /* Reuse the original RTTI records through the CW cast runtime. */
 extern "C" {
-void *__dynamic_cast(void *, int, void *, void *, int);
 extern unsigned char FlowTask_RTTI_806D02A0[8];
 extern unsigned char YesNoButtonL_RTTI_806D02C0[8];
 extern unsigned char YesNoButtonR_RTTI_806D02C8[8];
@@ -1131,13 +1089,13 @@ void clMnYesNoWindow::Draw() {
 /* Uncalled pool-order member, as clLineManager::PrintLines (layout fakematch).
  * These are the original selector formats and inline helper RTTI names. */
 void clMnYesNoWindow::PrintPoolStrings() {
-    DebugPrintf("\201@\203R\203C\203\223\202\360%d\226\207");
-    DebugPrintf("\201@\203R\203C\203\223\202\360\202\240\202\306%d\226\207");
-    DebugPrintf("\201@%d00\211~");
-    DebugPrintf("\201@\202\240\202\306%d00\211~");
-    DebugPrintf("\201@ \223\374\202\352\202\304\202\255\202\276\202\263\202\242");
-    DebugPrintf("\201@Please insert");
-    DebugPrintf("\201@ %d coin(s)");
+    DebugPrintf("　コインを%d枚");
+    DebugPrintf("　コインをあと%d枚");
+    DebugPrintf("　%d00円");
+    DebugPrintf("　あと%d00円");
+    DebugPrintf("　 入れてください");
+    DebugPrintf("　Please insert");
+    DebugPrintf("　 %d coin(s)");
     DebugPrintf("clMnYesNoManager::free()\n");
     DebugPrintf("clMnYesNoManager::load()\n");
     DebugPrintf("clFloatCounter");
