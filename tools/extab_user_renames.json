@@ -9566,10 +9566,10 @@
     "__ct__9CountTextFii": "__ct__13clCSPartsGoalFii",
     "__RTTI__16clYTaskInterface": "lbl_806CF7C8",
     "__RTTI__16clCTaskInterface": "data_8048EEE8_data_806CF7D0",
-    "@107": "@etb_8000E210",
-    "@108": "@eti_800253DC",
-    "@123": "@etb_8000E218",
-    "@124": "@eti_800253E8",
+    "@109": "@etb_8000E210",
+    "@110": "@eti_800253DC",
+    "@125": "@etb_8000E218",
+    "@126": "@eti_800253E8",
     "@240": "@etb_8000E220",
     "@241": "@eti_800253F4",
     "@272": "@etb_8000E238",
@@ -9578,8 +9578,8 @@
     "@301": "@eti_8002540C",
     "@328": "@etb_8000E298",
     "@329": "@eti_80025418",
-    "@91": "@etb_8000E208",
-    "@92": "@eti_80025424"
+    "@93": "@etb_8000E208",
+    "@94": "@eti_80025424"
   },
   "src/game/RaceHudResultTA.cpp": {
     "__RTTI__16clYTaskInterface": "lbl_806CF7E0",
