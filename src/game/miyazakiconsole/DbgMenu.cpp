@@ -7,16 +7,7 @@
  * Built with deferred inlining, which emits the functions in reverse source
  * order: the file reads from DbgMenu_Push down to DbgMenu_DeleteChildren. */
 
-struct ConsoleInput {
-    virtual void slot08();
-    virtual void slot0c();
-    virtual void slot10();
-    virtual void slot14();
-    virtual void slot18();
-    virtual void slot1c();
-    virtual bool IsTriggered(int mask);
-    virtual bool IsHeld(int mask);
-};
+#include "game/types/clInputInterface.h"
 
 extern "C" {
 extern Menu *g_dbgMenuRoot;
@@ -33,7 +24,7 @@ extern const char lbl_806D9248[4], lbl_806D924C[4], lbl_806D9250[4], lbl_806D925
 char *strncat(char *, const char *, unsigned long);
 void DbgConsole_Printf(int, int, const char *, ...);
 void *GetInputManager();
-ConsoleInput *InputMgr_GetPlayer(void *, int);
+clInputInterface *InputMgr_GetPlayer(void *, int);
 
 void DbgMenu_DeleteChildren(Menu *m);
 void DbgMenu_Draw(Menu *m, int x, int y, unsigned char dim);
@@ -127,9 +118,9 @@ extern "C" void DbgMenu_Update(void) {
 #define REPEAT() (++lbl_806D1668 > 15 && lbl_806D1668 % 5 == 0)
 
 extern "C" unsigned int DbgMenu_ReadInput(Menu *m) {
-    ConsoleInput *in = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *in = InputMgr_GetPlayer(GetInputManager(), 0);
 
-    if (in->IsTriggered(0x10)) {
+    if (in->IsPressed(0x10)) {
         lbl_806D1664 = 0;
         lbl_806D1668 = 0;
         return 5;
@@ -138,7 +129,7 @@ extern "C" unsigned int DbgMenu_ReadInput(Menu *m) {
             lbl_806D1664 = 0;
             return 5;
         }
-    } else if (in->IsTriggered(0x20)) {
+    } else if (in->IsPressed(0x20)) {
         lbl_806D1664 = 0;
         lbl_806D1668 = 0;
         return 6;
@@ -147,7 +138,7 @@ extern "C" unsigned int DbgMenu_ReadInput(Menu *m) {
             lbl_806D1664 = 0;
             return 6;
         }
-    } else if (in->IsTriggered(0x40)) {
+    } else if (in->IsPressed(0x40)) {
         if (m->count != 0) {
             if (m->cursor != 0) {
                 m->cursor--;
@@ -168,7 +159,7 @@ extern "C" unsigned int DbgMenu_ReadInput(Menu *m) {
             lbl_806D1664 = 0;
             return 7;
         }
-    } else if (in->IsTriggered(0x80)) {
+    } else if (in->IsPressed(0x80)) {
         if (m->count != 0) {
             if (m->cursor < m->count - 1) {
                 m->cursor++;
@@ -189,31 +180,31 @@ extern "C" unsigned int DbgMenu_ReadInput(Menu *m) {
             lbl_806D1664 = 0;
             return 8;
         }
-    } else if (in->IsTriggered(0x1)) {
+    } else if (in->IsPressed(0x1)) {
         lbl_806D1664 = 0;
         lbl_806D1668 = 0;
         return 1;
-    } else if (in->IsTriggered(0x2)) {
+    } else if (in->IsPressed(0x2)) {
         lbl_806D1664 = 0;
         lbl_806D1668 = 0;
         return 2;
-    } else if (in->IsTriggered(0x4)) {
+    } else if (in->IsPressed(0x4)) {
         lbl_806D1664 = 0;
         lbl_806D1668 = 0;
         return 3;
-    } else if (in->IsTriggered(0x8)) {
+    } else if (in->IsPressed(0x8)) {
         lbl_806D1664 = 0;
         lbl_806D1668 = 0;
         return 4;
-    } else if (in->IsTriggered(0x100)) {
+    } else if (in->IsPressed(0x100)) {
         lbl_806D1664 = 0;
         lbl_806D1668 = 0;
         return 9;
-    } else if (in->IsTriggered(0x200)) {
+    } else if (in->IsPressed(0x200)) {
         lbl_806D1664 = 0;
         lbl_806D1668 = 0;
         return 10;
-    } else if (in->IsTriggered(0x400)) {
+    } else if (in->IsPressed(0x400)) {
         lbl_806D1664 = 0;
         lbl_806D1668 = 0;
         return 11;
