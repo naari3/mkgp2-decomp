@@ -36,10 +36,10 @@ struct KartDriver {
     /* 0x120 */ void *teresa;
     /* 0x124 */ void *info;
     /* 0x128 */ void *head;
-    /* 0x12C */ void *a12C;
+    /* 0x12C */ void *fireJoint;  /* Bowser only: chara_koopa_fire_null_joint */
     /* 0x130 */ void *handGoo;
     /* 0x134 */ void *handPa;
-    /* 0x138 */ void *a138;
+    /* 0x138 */ void *handFinJoint;  /* chara_mario_hand_fin_joint (none for the special karts) */
     /* 0x13C */ void *joint13C;
     /* 0x140 */ void *joint140;
     /* 0x144 */ void *joint144;
