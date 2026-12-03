@@ -212,10 +212,7 @@ static inline InputState *GetInput(void) {
 
 #include "game/types/TexMgr.h"
 
-struct Scene3D {
-    char _opaque[0x3084];
-    Scene3D(const char *path);
-};
+#include "game/types/clCamera.h"
 
 #include "game/types/LObjList.h"
 
@@ -254,13 +251,6 @@ struct CharaJoint {
     unsigned char pad[0x14]; unsigned int flags;
     unsigned char pad18[0x2C]; CharaMatrix matrix;
 };
-/* The character select's 3D scene (camera): Begin returns whether the
- * frame may draw, End closes it. */
-struct CharaOwner {
-    virtual void Destroy(short); /* deleting destructor */
-    virtual unsigned char Begin();
-    virtual void End();
-};
 
 /* clFlowChara, the character select flow. */
 class clFlowChara : public clFlowProcess {
@@ -281,7 +271,7 @@ public:
     unsigned char pad66[2];
     int cursor;                  /* 0x068 */
     float timeLeft;               /* 0x06C */
-    CharaOwner* owner;              /* 0x070 */
+    clCamera* owner;                /* 0x070 the 3D scene camera */
     LObjList* lightList;            /* 0x074 */
     CharaMatrix matrix;             /* 0x078 */
     int variants[13];               /* 0x0A8 */
@@ -477,7 +467,7 @@ clFlowChara::clFlowChara() {
             variants[j] = 1;
         }
     }
-    owner = (CharaOwner *)new Scene3D(modelName13);
+    owner = new clCamera(modelName13);
     lightList = new LObjList(modelName13, 1);
     TexMgr tm;
 
@@ -535,7 +525,7 @@ clFlowChara::~clFlowChara() {
         delete models[i];
     }
     clRom_PurgeAll();
-    if (owner) owner->Destroy(1);
+    delete owner;
     LObjList_Destroy(lightList, 1);
     owner = 0;
     lightList = 0;
@@ -706,7 +696,7 @@ int clFlowChara::Update()
         if (self->frame == 14) {
             if (self->result == 15) FlowCaption_Decide(soundCopy.ids[self->selection]);
             else FlowCaption_Close(soundCopy.ids[self->selection]);
-            if (self->owner) self->owner->Destroy(1);
+            delete self->owner;
             LObjList_Destroy(self->lightList, 1);
             self->owner = 0; self->lightList = 0; self->display = 0;
             Sprite_Destroy(self->header, 1); self->header = 0;
@@ -800,12 +790,12 @@ void clFlowChara::Draw() {
         if(stats[0]) SpriteAnim_Draw(stats[0]);
         if(stats[1]) SpriteAnim_Draw(stats[1]);
         if(stats[2]) SpriteAnim_Draw(stats[2]);
-        if(owner && owner->Begin()) {
+        if(owner && owner->Ready()) {
             LObjList_ApplyForCObj(lightList); CObj_DebugVizPathFlush(owner);
             if(alternateNormals[selection]) Object_RenderJObjTree(alternateNormals[selection],7);
             if(models[selection]) models[selection]->Draw();
             if(normals[selection]) Object_RenderJObjTree(normals[selection],7);
-            owner->End();
+            owner->Render();
         }
     }
     if(state == 1 || state == 2 || state == 3) {
