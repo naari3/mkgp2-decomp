@@ -467,7 +467,7 @@
   },
   "src/game/JyugemuFlag.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
-    "__ct__11JyugemuFlagFP8FlagDesc": "Jyugemu_Flag_Ctor",
+    "__ct__11JyugemuFlagFP8clCamera": "Jyugemu_Flag_Ctor",
     "__dt__11JyugemuFlagFv": "Jyugemu_Flag_Dtor",
     "Tick__11JyugemuFlagFv": "Jyugemu_Flag_Tick",
     "Render__11JyugemuFlagFv": "Jyugemu_Flag_Render",

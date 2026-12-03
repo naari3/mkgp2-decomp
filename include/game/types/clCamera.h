@@ -17,7 +17,8 @@ struct clCamera {
     unsigned char flagA; /* 0x0A */
     float c; /* 0x0C */
     float d; /* 0x10 */
-    unsigned char pad14[0x10];
+    float offsetX, offsetY, offsetZ; /* 0x14 JyugemuFlag::Update adds these to the kart's position */
+    float yaw;                       /* 0x20 and turns the flag by this */
     unsigned int ready; /* 0x24 */
     void *archive; /* 0x28 */
     Scene3DDesc *desc; /* 0x2C */

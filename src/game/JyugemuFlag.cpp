@@ -22,21 +22,8 @@ void Object_DtorWithGXSync(void *model, int del);
 void clNormal3D_SetScale(clNormal3D *n, float a, int mode, float b, float c, float d);
 }
 
-/* Resource offsets are added to the kart root translation each frame. */
-struct FlagDesc { char pad[0x14]; float x, y, z, angle; };
-
-struct JyugemuFlag {
-    clNormal3D *model;
-    FlagDesc *desc;
-    void *driver;
-
-    JyugemuFlag(FlagDesc *desc);
-    ~JyugemuFlag();
-    int Update();
-    int Tick();
-    int Render();
-    int SetKartDriver(void *driver);
-};
+#include "game/types/clCamera.h"
+#include "game/types/JyugemuFlag.h"
 
 #include "game/types/JointTransform.h"
 static inline JointTransform *Transform(HSD_JObj *j) { return (JointTransform *)&j->rotate; }
@@ -75,11 +62,11 @@ static inline void RotateY(HSD_JObj *j, float v) {
 }
 
 
-JyugemuFlag::JyugemuFlag(FlagDesc *desc_) {
+JyugemuFlag::JyugemuFlag(clCamera *scene_) {
     clNormal3D *n;
 
     this->model = 0;
-    if (desc_ == 0) {
+    if (scene_ == 0) {
         return;
     }
     this->model = new clNormal3D(lbl_80311DD8, 0);
@@ -89,7 +76,7 @@ JyugemuFlag::JyugemuFlag(FlagDesc *desc_) {
     }
     clNormal3D_SetScale(n, lbl_806D3074, 0, Jyugemu_Flag_Ctor_data_806CEFB8,
                         lbl_806D3074, Jyugemu_Flag_Ctor_data_806CEFBC);
-    this->desc = desc_;
+    this->scene = scene_;
     this->driver = 0;
 }
 
@@ -101,16 +88,16 @@ JyugemuFlag::~JyugemuFlag() {
 /* The target keeps `this` live across the setters the way an inlined
  * member does, so the work sits in an inline member. */
 inline int JyugemuFlag::Update() {
-    FlagDesc *desc;
+    clCamera *scene;
     float (*matrix)[4];
     if (!this->model) return 0;
     if (!this->driver) return 0;
-    desc = this->desc;
+    scene = this->scene;
     matrix = KartDriver_GetKartRootMtx(this->driver);
-    SetX(Archive_GetRootJObj(this->model), desc->x + matrix[0][3]);
-    SetY(Archive_GetRootJObj(this->model), desc->y + matrix[1][3]);
-    SetZ(Archive_GetRootJObj(this->model), desc->z + matrix[2][3]);
-    RotateY(Archive_GetRootJObj(this->model), lbl_806D3070 * this->desc->angle);
+    SetX(Archive_GetRootJObj(this->model), scene->offsetX + matrix[0][3]);
+    SetY(Archive_GetRootJObj(this->model), scene->offsetY + matrix[1][3]);
+    SetZ(Archive_GetRootJObj(this->model), scene->offsetZ + matrix[2][3]);
+    RotateY(Archive_GetRootJObj(this->model), lbl_806D3070 * this->scene->yaw);
     clNormal3D_Exec(this->model);
     Object_DriveAnimMatrix(this->model);
     return 1;
