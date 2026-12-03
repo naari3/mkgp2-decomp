@@ -468,23 +468,17 @@ struct clMoveTex : clMapEffectParts {
     };
 
 /* These two take the course model itself, not one of its joints. */
-struct clRBShootingStar : clMapEffectParts {
-    char pad[0x24 - 4];
-    clRBShootingStar(clNormal3D *);
-};
-struct clRBBubble : clMapEffectParts {
-    char pad[0x1C - 4];
-    clRBBubble(clNormal3D *);
-};
-PART1C(clRBSatellite, 0xC)
+#include "game/types/clRBShootingStar.h"
+#include "game/types/clRBBubble.h"
+#include "game/types/clRBSatellite.h"
 PART0C(clLavaSplash, 0x2974)
-PART1C(clKPSekizou, 0x8)
-PART1C(clKPCandle, 0xC)
+#include "game/types/clKPSekizou.h"
+#include "game/types/clKPCandle.h"
 #include "game/types/clKPThunder.h"
-PART0C(clKPChara, 0x14)
+#include "game/types/clKPChara.h"
 #include "game/types/clKPTrap.h"
-PART0C(clPCGrass, 0x10)
-PART0C(clPCFruit, 0xC)
+#include "game/types/clPCGrass.h"
+#include "game/types/clPCFruit.h"
 PART0C(clWCYukinko, 0x20)
 PART0C(clWCBlossom, 0x24)
 PART0C(clWCSnow, 0x34)

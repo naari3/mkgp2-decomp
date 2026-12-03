@@ -14,14 +14,7 @@ void Object_DtorWithGXSync(void *, int);
 void DebugPrintf(const char *, ...);
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 }
-struct clPCFruit : clMapEffectParts {
-    clNormal3D *model;
-    HSD_JObj *joint;
-    clPCFruit();
-    virtual ~clPCFruit();
-    virtual void Update();
-    virtual void Draw();
-};
+#include "game/types/clPCFruit.h"
 static inline HSD_JObj *JObjGetChild(HSD_JObj *jobj) {
     if (jobj == 0) {
         return 0;
