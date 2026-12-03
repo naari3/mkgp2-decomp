@@ -1,4 +1,3 @@
-#include "game/types/bitfields.h"
 /*
  * 0x80230404..0x80230644: clENo3D, the player-number badge drawn next to a
  * rival's face icon in network battle mode.
@@ -23,10 +22,6 @@ extern const float lbl_806DB6D0; /* 1.0 */
 #include "game/types/ResCtrl.h"
 
 void SpriteHandle_DrawOnce(ResCtrl *r, int prio);
-
-struct PcbSlot {
-    BITFIELDS2_PAD(unsigned char :4, unsigned char pad:1, unsigned char role:3)
-};
 
 #include "game/ItemEffectBusPrivate.h"
 
