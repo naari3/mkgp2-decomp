@@ -370,7 +370,7 @@ int clFlowTaPlease::Update() {
             float scale;
             if (badge->mode == 0) scale = badge->timer * lbl_806D9EB4;
             else scale = lbl_806D9EA8 - badge->timer * lbl_806D9EB4;
-            badge->sprite->scale = scale;
+            badge->sprite->alpha = scale;
             if (badge->timer++ == 8 && badge->mode) {
                 badge->enabled = 0;
                 badge->mode = 0;
