@@ -31,10 +31,10 @@ extern void *g_rankLog;
 extern const char lbl_806D9F70[], lbl_806D9F78[], lbl_806D9F80[], lbl_806D9F88[];
 extern const char lbl_806D9F90[], lbl_806D9F98[], lbl_806D9FA0[];
 
-void SpriteAnim_Draw(RankingSprite *);
+void SpriteAnim_Draw(Sprite *);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void SprSlot_ClearAll(void);
-void Sprite_AdvanceAnim(RankingSprite *, float);
+void Sprite_AdvanceAnim(Sprite *, float);
 void SetSyncTarget(int);
 unsigned char IsSyncReached();
 void FlowCoinDisplay_Show(int);
@@ -45,15 +45,15 @@ void CObj_ApplyViewport(void *, const float *);
 void SetupBgSprites(unsigned char);
 short Course_GetPreviewAnimId(int, int, int);
 short Cup_GetPanelSpriteId(int);
-int Sprite_SetAnimParam(RankingSprite *, short key, const short value);
+int Sprite_SetAnimParam(Sprite *, short key, const short value);
 const char *Course_GetName(int, int, int);
 void TexMgr_SetTextureW(void *, const char *, ...);
 unsigned char IsCardValid();
 unsigned char FaceEffect_IsSlotActive(int);
 const char *get_title_name(void *, int, int, int, int);
 unsigned char *PcbSlot_GetByIndex(int);
-void SpriteAnim_SetFlag(RankingSprite *, int);
-unsigned char SpriteAnim_Sample(RankingSprite *, int, void *);
+void SpriteAnim_SetFlag(Sprite *, int);
+unsigned char SpriteAnim_Sample(Sprite *, int, void *);
 int GetDisplayBufferIndex();
 short FaceEffect_GetEmblemId(int);
 int FaceEffect_GetEmblemRes(int);
@@ -84,7 +84,7 @@ struct RankingLights {
     ~RankingLights();
 };
 
-#define MENUNODE_SPRITE RankingSprite
+#define MENUNODE_SPRITE Sprite
 #include "game/types/clMenuNode.h"
 inline nsMenuUtil::clMenuNode::~clMenuNode() { Sprite_Destroy(sprite, 1); }
 namespace nsMenuUtil {
@@ -381,8 +381,8 @@ static inline RankingFlowIter RankingAdvanceFlow(RankingFlowList *list) {
             entry->Update();
             if (entry->sprite) {
                 if (entry->tracks[0].active == 1) entry->sprite->alpha = entry->tracks[0].value;
-                if (entry->tracks[1].active == 1) entry->sprite->sx = entry->tracks[1].value;
-                if (entry->tracks[2].active == 1) entry->sprite->sy = entry->tracks[2].value;
+                if (entry->tracks[1].active == 1) entry->sprite->scaleX = entry->tracks[1].value;
+                if (entry->tracks[2].active == 1) entry->sprite->scaleY = entry->tracks[2].value;
                 if (entry->tracks[3].active == 1) entry->sprite->x = entry->tracks[3].value;
                 if (entry->tracks[4].active == 1) entry->sprite->y = entry->tracks[4].value;
                 Sprite_AdvanceAnim(entry->sprite, lbl_806D9FC0);
@@ -485,8 +485,8 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
         const char *name, int number, const char *detail, int label, RankingWorld *scene_, RankingLights *lights_)
     : nsMenuUtil::clMenuNode(0, frames),
       placement(&rankingPlacements[position]),
-      back(new RankingSprite(0x1E1, 1, 0)), front(new RankingSprite(0x1E0, 1, 0)),
-      mark(new RankingSprite(0xCA, 1, 0)),
+      back(new Sprite(0x1E1, 1, 0)), front(new Sprite(0x1E0, 1, 0)),
+      mark(new Sprite(0xCA, 1, 0)),
       driver(new RankingDriver(6, character, matrix, 0, 0, variant == 1 ? RankingDriverAlternate : RankingDriverNormal)),
       speed(lbl_806D9FA8), time(lbl_806D9FA8), scene(scene_), lights(lights_), y(panelY), hideMark(0) {
     alternate = 0;
@@ -548,7 +548,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     } else {
         alternate = 1;
         resource = rankingResources[character];
-        RankingSprite *sprite = front.p;
+        Sprite *sprite = front.p;
         short anim = FaceEffect_GetEmblemRes(screen);
         Sprite_SetAnimParam(sprite, 0xC24, anim);
         labelB = -1;
@@ -596,7 +596,7 @@ clFlowBtPlease::clFlowBtPlease() {
     SetSyncTarget(0x27);
     SetupBgSprites(0);
     state = -1;
-    RankingSprite *sprite = new RankingSprite(0x14F, 1, 0);
+    Sprite *sprite = new Sprite(0x14F, 1, 0);
     bool longRound = RankingIsLongRound();
     Sprite_SetAnimParam(sprite, 0xA9C, Course_GetPreviewAnimId(g_cupId, longRound, 0));
     Sprite_SetAnimParam(sprite, 0xA9D, Course_GetPreviewAnimId(g_cupId, longRound, 1));
@@ -606,7 +606,7 @@ clFlowBtPlease::clFlowBtPlease() {
     RankingAdd(&list, new nsMenuUtil::clMenuNode(sprite, 0));
     nsMenuUtil::clMenuNode *entry;
     if (g_reverseRoundFlag == 1) {
-        RankingSprite *mirror = new RankingSprite(0x9E, 1, rankingMirrorX[(g_cupId-1)*2+g_longRoundFlag],
+        Sprite *mirror = new Sprite(0x9E, 1, rankingMirrorX[(g_cupId-1)*2+g_longRoundFlag],
             lbl_806D9FD0, lbl_806D9FAC, lbl_806D9FAC, lbl_806D9FA8, lbl_806D9FAC);
         mirror->layer = 6;
         entry = new nsMenuUtil::clMenuNode(mirror, 20);
