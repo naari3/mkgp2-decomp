@@ -14,7 +14,7 @@ extern void *lbl_806D109C;
 extern int g_totalLaps;
 extern int g_currentLap;
 extern const float lbl_806D88F0, lbl_806D88F4, lbl_806D88F8;
-void Stub_NoOp_80030aec(DemoSceneBase *);
+void Stub_NoOp_80030aec(clCamera *);
 void Object_RenderJObjIfWithinRange(void *);
 void Jyugemu_Flag_Render(void *);
 void Jyugemu_ReverseFlag_Render(void *);
@@ -34,7 +34,7 @@ void clItemBoxManager_Draw(void *);
 void TransitionEffect_RenderPass(void *, int);
 void ItemSelect_DrawUIHelperIfActive(void *);
 void HSD_LObjDeleteCurrentAll(int);
-void DebugDraw_ScreenFill(DemoSceneBase *, int, float, int, int, int, int);
+void DebugDraw_ScreenFill(clCamera *, int, float, int, int, int, int);
 }
 
 static inline void *BoxManager() { return g_itemBoxManager == 0 ? 0 : g_itemBoxManager; }

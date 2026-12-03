@@ -10,7 +10,7 @@
  */
 struct HSD_LObj;
 struct clShadow;
-struct DemoSceneBase;
+struct clCamera;
 
 /* One frame of recorded input; DemoRace_Destroy prints them as a table. */
 struct DemoInput {
@@ -36,7 +36,7 @@ struct DemoRace {
     char pad42[2];
     float time;               /* 0x44 frames left after the goal */
     float fade;               /* 0x48 */
-    DemoSceneBase *scene;     /* 0x4C the course clCamera */
+    clCamera *scene;     /* 0x4C the course clCamera */
     int pad50;
     int heldItemFrames;       /* 0x54 */
     int pad58;

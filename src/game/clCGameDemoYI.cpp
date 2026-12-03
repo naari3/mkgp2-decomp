@@ -39,8 +39,8 @@ extern "C" {
 extern char lbl_806DAD54[7];
 extern char lbl_806DAD5C[5];
 int sprintf(char *s, const char *format, ...);
-LineBuffer *CObj_GetLineBufferPtr(DemoSceneBase *scene);
-void *CObj_GetViewMatrix_Cached(DemoSceneBase *scene);
+LineBuffer *CObj_GetLineBufferPtr(clCamera *scene);
+void *CObj_GetViewMatrix_Cached(clCamera *scene);
 void Cull_BeginFrame(void *view, LineBuffer *buf);
 void CoinRows_DrawTimed(void);
 void CoinSystem_TimedUpdate(void);
@@ -95,7 +95,7 @@ static inline void SetupJointMatrix(HSD_JObj *jobj) {
 struct clCGameDemoYI : clCGameDemo {
     unsigned char first;
     float time;
-    DemoScene *scene;
+    clACamera *scene;
     int drawHandle;
     DemoNormal *normal;
     DemoCollision *collision;
@@ -126,7 +126,7 @@ clCGameDemoYI::clCGameDemoYI() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    scene = new DemoScene(lbl_806D03B8, -1.0f, 0.0f);
+    scene = new clACamera(lbl_806D03B8, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new DemoNormal(lbl_806D03B8, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
@@ -196,10 +196,10 @@ int clCGameDemoYI::Update() {
     Object_SetField8_AndDirty(normal, time);
     clNormal3D_Exec(normal);
     {
-        DemoScene *s = scene;
+        clACamera *s = scene;
         float t = time;
         if (!(s->frame < 0.0f) && !(t < 0.0f)) {
-            s->active = 1;
+            s->restart = 1;
             s->frame = t;
         }
     }

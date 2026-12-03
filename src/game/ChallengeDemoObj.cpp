@@ -49,7 +49,7 @@ clCGameDemoMR::clCGameDemoMR() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    scene = new DemoScene(ChallengeDemoObj_data_806CF4E0, -1.0f, 0.0f);
+    scene = new clACamera(ChallengeDemoObj_data_806CF4E0, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new DemoNormal(ChallengeDemoObj_data_806CF4E0, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
@@ -100,10 +100,10 @@ int clCGameDemoMR::Update() {
     Object_SetField8_AndDirty(normal, time);
     clNormal3D_Exec(normal);
     {
-        DemoScene *s = scene;
+        clACamera *s = scene;
         float t = time;
         if (!(s->frame < 0.0f) && !(t < 0.0f)) {
-            s->active = 1;
+            s->restart = 1;
             s->frame = t;
         }
     }

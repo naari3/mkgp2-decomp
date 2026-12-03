@@ -10,14 +10,14 @@ extern const char lbl_80355978[];
 }
 
 struct ChallengeGoalCamera {
-    DemoScene *scene;
+    clACamera *scene;
     float t;
 };
 
 extern "C" ChallengeGoalCamera *ChallengeGoalCamera_Init(ChallengeGoalCamera *self)
 {
-    self->scene = new DemoScene(lbl_80355978, lbl_806D6EAC, lbl_806D6EA8);
-    DemoScene *s = self->scene;
+    self->scene = new clACamera(lbl_80355978, lbl_806D6EAC, lbl_806D6EA8);
+    clACamera *s = self->scene;
     if (s != 0) {
         s->Start(lbl_806D6EA8, lbl_806D6EB0);
     }
