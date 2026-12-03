@@ -12,36 +12,87 @@ typedef struct TCPConn {
     unsigned char pad_24[0x10];
     int portCycle;
     int closeCount;
-} TCPConn;
+    unsigned char pad_3C[0x24];
+} TCPConn; /* 0x60: PCBComm_Init allocates one per peer and direction */
 
-/* The slot flags: byte view and the 16-bit view the cabinet id spans
- * (PCB_FLAGS_ID in pcb_link.h). */
+/* The four bytes every cabinet sends first (PCBComm_BuildBroadcastSlot
+ * fills them; PCBCommBroadcast.c names the same bits). */
+typedef struct PcbHeadByte {
+    BITFIELDS5(unsigned char active:1, unsigned char role:3, unsigned char commHost:1 /* g_isCommHost */, unsigned char flag2:1, unsigned char low:2)
+} PcbHeadByte;
+typedef struct PcbStateByte {
+    BITFIELDS8(unsigned char sceneLow:1, unsigned char raceEnded:1, unsigned char flag5:1, unsigned char unused4:1,
+               unsigned char active:1, unsigned char scratch:1 /* lbl_806D11A4 */, unsigned char scratchNext:1 /* lbl_806D11A8 */, unsigned char flag0:1)
+} PcbStateByte;
+typedef struct PcbStatusByte {
+    BITFIELDS8(unsigned char cardUse:1, unsigned char camera:1 /* g_playerData.camera != 0 */, unsigned char confirmed:1 /* g_confirmFlag and the VBlank flag */, unsigned char cardRw:1,
+               unsigned char unused3:1, unsigned char flag2:1, unsigned char pcbHost:1 /* g_isPcbHost */, unsigned char vsBonus:1)
+} PcbStatusByte;
+/* word: the scene sits in bits 22..15 (PCB_HDR_SCENE in pcb_link.h). */
+typedef union PcbLinkHeader {
+    unsigned int word;
+    struct { PcbHeadByte head; unsigned char second; PcbStateByte state; PcbStatusByte status; } bytes;
+} PcbLinkHeader;
+
+/* The 0x28 bytes after the header word, as PCBComm_BuildBroadcastSlot fills
+ * them (PCBCommBroadcast.c's BroadcastSlot). Offsets are from the slot.
+ * classes.half.wins crosses a byte: read it with PCB_SLOT_WINS. */
+typedef struct PcbLinkInfo {
+    /* 0x04 */ struct { BITFIELDS2(unsigned char character:4 /* g_characterId */, unsigned char screen:4 /* display buffer index */) } display;
+    /* 0x05 */ struct { BITFIELDS2(unsigned char round:7 /* lbl_806CF12C */, unsigned char reverse:1 /* g_reverseRoundFlag */) } round;
+    /* 0x06 */ union {
+        struct {
+            BITFIELDS5(unsigned char mode:2, unsigned char cc:2 /* g_ccClass */, unsigned char allCleared:1, unsigned char kart:2 /* g_kartVariant */, unsigned char low:1)
+            unsigned char second;
+        } bytes;
+        struct { BITFIELDS3(unsigned short upper:7, unsigned short wins:4 /* g_consecutiveWinsTier */, unsigned short low:5) } half;
+    } classes;
+    /* 0x08 */ unsigned char pad_08[4];
+    /* 0x0C */ float value;
+    /* 0x10 */ unsigned short counters[3]; /* g_roundItemChoices */
+    /* 0x16 */ unsigned short name[6];
+    /* 0x22 */ unsigned short wins;
+    /* 0x24 */ unsigned short losses;
+    /* 0x26 */ unsigned char title[3]; /* get_title_name arguments */
+    /* 0x29 */ unsigned char pad_29[3];
+} PcbLinkInfo;
+
+/* The slot flags at 0xA34: byte view, and the 16-bit view the cabinet id
+ * spans (PCB_FLAGS_ID / PCB_FLAGS16_ID in pcb_link.h).
+ *   sendUp / recvUp: the primary / secondary connection is established
+ *   cardPending: send this cabinet our card (PCBComm_PackAndTriggerCardSnapshot)
+ *   received: a packet came in since the last send (SendToAllPeers waits on it)
+ *   blocks: display-context blocks still to send (message 3) */
 typedef union PcbLinkFlags {
+    unsigned short value;
     struct {
-        BITFIELDS7(unsigned char local:1, unsigned char reserved6:1, unsigned char polled:1, unsigned char receiving:1, unsigned char reserved3:1, unsigned char dirty:1, unsigned char reserved0:2)
-        BITFIELDS2(unsigned char reserved7:1, unsigned char low:7)
+        BITFIELDS7(unsigned char local:1, unsigned char reserved6:1, unsigned char sendUp:1, unsigned char recvUp:1, unsigned char cardPending:1, unsigned char received:1, unsigned char idHigh:2)
+        BITFIELDS2(unsigned char idLow:1, unsigned char blocks:7)
     } byte;
-    struct { BITFIELDS3(unsigned short upper:6, unsigned short id:3, unsigned short lower:7) } half;
+    struct { BITFIELDS4(unsigned short local:1, unsigned short upper:5, unsigned short id:3, unsigned short blocks:7) } half;
 } PcbLinkFlags;
 
 /* One cabinet's link slot (PCBCheckRecv_bss_805A6154[4]): the received
- * header, a ring of 64 samples and the two connections to that cabinet. */
+ * header, a ring of 64 input samples and the two connections to that cabinet. */
 typedef struct PcbLinkSlot {
-    union {
-        unsigned int word;
-        struct {
-            BITFIELDS3(unsigned char unused7:1, unsigned char team:3, unsigned char unusedLow:4)
-        } bits;
-    } hdr;
-    unsigned char header[0x28];
+    PcbLinkHeader hdr;
+    PcbLinkInfo info;
     unsigned char samples[64][0x28];
-    TCPConn *primary;
-    TCPConn *secondary;
+    TCPConn *primary;   /* we send on it */
+    TCPConn *secondary; /* we receive on it */
     PcbLinkFlags flags; /* local: this cabinet's own slot */
     short timeout;
     signed char readIndex;
     signed char writeIndex;
     unsigned char pad_A3A[2];
 } PcbLinkSlot;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+PcbLinkSlot *PcbSlot_GetByIndex(int index);
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* GAME_TYPES_PCBLINKSLOT_H */

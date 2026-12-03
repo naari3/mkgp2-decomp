@@ -7,7 +7,7 @@
  * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct CameraView CameraView;
 struct CameraView {
-    /* 0x000 */ unsigned char pad_000[0x40];
+    /* 0x000 */ float world[4][4];  /* camera to world */
     /* 0x040 */ float view[4][4];
     /* 0x080 */ Vec eye;
 };

@@ -5,6 +5,7 @@
 /* ==== pool (tools/data2c.py) ==== */
 #include "game/types/TestPage.h"
 #include "game/types/PlayerData.h"
+#include "game/types/PcbLinkSlot.h"
 struct ReadWritePage;
 #pragma cplusplus off
 #include "game/types/c_region.h"
@@ -5281,10 +5282,6 @@ unsigned char pad2A[0x1A];
 unsigned char flag44;
 unsigned char flag45;
 };
-struct GamePcbSlot {
-unsigned char pad0[3];
-unsigned char flags;
-};
 extern "C"{
 
 extern const char lbl_806D2D94[4], lbl_806D2DA4[6], lbl_806D2DAC[3];
@@ -5293,7 +5290,6 @@ extern const char lbl_806D2E78[5], lbl_806D2E80[4], lbl_806D2E84[5];
 extern const char lbl_806D2E8C[8], lbl_806D2E94[7];
 void Backup_PublishShadowCopy_Inline(void);
 void PcbIdToIpAndModify(int);
-GamePcbSlot *PcbSlot_GetByIndex(int);
 unsigned char PcbSlot_IsReadyByIndex(int);
 int PcbSync_CountJoinedPcbs(void);
 void VBlankValue_Set(int);
@@ -5333,7 +5329,7 @@ if (++self->cursor > 6) self->cursor = 0;
 if (((GameSettings *)self->data)->cabinet != 1 && self->cursor == 4) ++self->cursor;
 }
 if (((GameSettings *)self->data)->cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
-((GameSettings *)self->data)->linkOption = GameSetting_Flag(PcbSlot_GetByIndex(0)->flags & 1);
+((GameSettings *)self->data)->linkOption = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus);
 }
 if (GameSetting_Pressed(pl, 0x1000)) {
 if (self->cursor == 0) {
@@ -5463,8 +5459,8 @@ if (((GameSettings *)self->data)->serviceEnabled == 0 && self->cursor == 2) ++se
 if (((GameSettings *)self->data)->cabinet != 1 && self->cursor == 6) ++self->cursor;
 }
 if (((GameSettings *)self->data)->cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
-((GameSettings *)self->data)->serviceEnabled = GameSetting_Flag((PcbSlot_GetByIndex(0)->flags >> 4) & 1);
-((GameSettings *)self->data)->linkOption = GameSetting_Flag(PcbSlot_GetByIndex(0)->flags & 1);
+((GameSettings *)self->data)->serviceEnabled = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw);
+((GameSettings *)self->data)->linkOption = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus);
 }
 if (GameSetting_Pressed(pl, 0x1000)) {
 if (self->cursor == 0) {
@@ -5636,8 +5632,8 @@ if (++self->cursor > 7) self->cursor = 0;
 if (((GameSettings *)self->data)->cabinet != 1 && self->cursor == 5) ++self->cursor;
 }
 if (((GameSettings *)self->data)->cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
-((GameSettings *)self->data)->serviceEnabled = GameSetting_Flag((PcbSlot_GetByIndex(0)->flags >> 4) & 1);
-((GameSettings *)self->data)->linkOption = GameSetting_Flag(PcbSlot_GetByIndex(0)->flags & 1);
+((GameSettings *)self->data)->serviceEnabled = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw);
+((GameSettings *)self->data)->linkOption = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus);
 }
 if (GameSetting_Pressed(pl, 0x1000)) {
 if (self->cursor == 0) {

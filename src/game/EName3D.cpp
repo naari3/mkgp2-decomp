@@ -10,7 +10,6 @@ void operator delete(void *p) throw();
 
 extern "C" {
 int isJapanese(void);
-void *PcbSlot_GetByIndex(int slot);
 void *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
 void TexMgr_SetTexture(void *tex, const char *name, ...);
 void TexMgr_SetTextureW(void *tex, const unsigned short *name, ...);
@@ -31,7 +30,7 @@ extern int g_localPcbRole;
 
 #include "game/types/KartRender.h"
 
-#include "game/types/PcbSlot.h"
+#include "game/types/PcbLinkSlot.h"
 
 #include "game/types/TextManager.h"
 
@@ -92,9 +91,9 @@ clEName3D::clEName3D(KartRender *k, int p) {
     }
     unsigned short wname[6] = {0xFFFF};
     if (k->slot != 6) {
-        PcbSlot *s = (PcbSlot *)PcbSlot_GetByIndex(k->slot);
-        if (((s->b0 >> 4) & 7) == g_localPcbRole && ((s->b3 >> 7) & 1)) {
-            wcsncpy(wname, s->name, 12);
+        PcbLinkSlot *s = PcbSlot_GetByIndex(k->slot);
+        if (s->hdr.bytes.head.role == g_localPcbRole && s->hdr.bytes.status.cardUse) {
+            wcsncpy(wname, s->info.name, 12);
         }
     }
     if (wname[0] == 0xFFFF) {
@@ -117,11 +116,7 @@ clEName3D::clEName3D(KartRender *k, int p) {
 }
 
 clEName3D::~clEName3D() {
-    /* FAKEMATCH: frees without running ~TextManager (the target calls
-     * no destructor here). */
-    if (tex) {
-        operator delete(tex);
-    }
+    delete tex;
     CardName_ReleaseTexture();
 }
 

@@ -925,7 +925,6 @@ config.libs = [
             Object(Matching, "game/KartShellRibbon_DrawCb.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/SpawnRisingTextAndBurst.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/DrawEffectKartFx.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/DrawEffect_TrailDot_Spawn.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/DbgScene_InitAnimSlotArray.cpp", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),  #g2
             Object(Matching, "game/DbgScene_CopyMatrix3x4Transpose.c"),  #g2
             Object(Matching, "game/Mtx_TransposeToMtx44.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
@@ -989,7 +988,6 @@ config.libs = [
             Object(Matching, "game/VfxBannerSequence_Tick.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Item_WaraiBukuro_SettleOnGround.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ItemObject_Tick_Kind28_BananaTrioSpawner.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/Item_SealMissile_BounceSettle.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/CharaPop12_Update.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Boomerang_ReturnAndAcquireTargetTick.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/GameMode_TitleSelect.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-sym on"]),  #g2
@@ -1029,10 +1027,7 @@ config.libs = [
             Object(Matching, "game/HandOverItem_HandToHandTick.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Item_KinokoNoKona_HeldThrown.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Item_Tick_KinokoNoKona.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/Item_SealMissile_ClampOn.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
-            Object(Matching, "game/Item_SealMissile_ClampOn59.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/Item_SealMissile_Flight.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/Item_Tick_SealMissile.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
+            Object(Matching, "game/Item_SealMissile.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
             Object(Matching, "game/Item_KartPart_HeldThrown.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Item_Tick_KartPart.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
             Object(Matching, "game/Item_WaraiBukuro_ClingToKart.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
@@ -1223,27 +1218,9 @@ config.libs = [
             Object(Matching, "game/DisplayBuffer_GetByIndex.c"),
             Object(Matching, "game/TexMgr_Apply.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/KartFx.c", extab_padding=b"\x00\x00"),
-            Object(Matching, "game/EffectChild35.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/EffectFourSpark.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/EffectChild3C.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/EffectSparkSprayInit.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/EffectSpinBurst.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/EffectSeC2.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/EffectInit25.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/VfxSpritePopup.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/EffectInit31.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/EffectChildPair.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/EffectPlaceE4.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/EffectAnim5A.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/EffectDustScatter.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/EffectYawPitch.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/CoinJumpFx.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/CelebPop17Update.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/CelebPop17Spawn.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/CoinJumpFxSpawn.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/EffectKartTrail3A.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/EffectUvScroll.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/EffectRotatePair.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/nokonoko/NokoNoko.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/NokoNoko_Init.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/FigureSlot_Tick.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),

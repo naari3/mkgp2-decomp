@@ -15,7 +15,7 @@
 extern "C" {
 extern int g_localPcbRole;
 unsigned char *PcbSyncTable_Ptr(void);
-int PcbSlot_GetCharIdByte(int slot);
+int PcbSlot_GetSceneByIndex(int slot);
 void SpriteAnimParamBlock_SetKey(SpriteAnimHandle *s, int key, int value);
 void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *s, int key, int value);
 void SpriteAnim_SetFlag(Sprite *o, int loop);
@@ -94,18 +94,18 @@ static inline int QuerySlotTeam(int i) {
     int t = 0;
     int syncRole = PcbSyncTable_Ptr()[i + 4];
     if (syncRole == role) {
-        if (PcbSlot_GetCharIdByte(i) == 0x2D || PcbSlot_GetCharIdByte(i) == 0x2E ||
-            PcbSlot_GetCharIdByte(i) == 0x2F) {
+        if (PcbSlot_GetSceneByIndex(i) == 0x2D || PcbSlot_GetSceneByIndex(i) == 0x2E ||
+            PcbSlot_GetSceneByIndex(i) == 0x2F) {
             t = 1;
         }
-        if (PcbSlot_GetCharIdByte(i) == 0x31) {
+        if (PcbSlot_GetSceneByIndex(i) == 0x31) {
             t = 1;
         }
-        if (PcbSlot_GetCharIdByte(i) == 0x32) {
+        if (PcbSlot_GetSceneByIndex(i) == 0x32) {
             t = 2;
         }
     }
-    if (PcbSlot_GetCharIdByte(i) == 0x30) {
+    if (PcbSlot_GetSceneByIndex(i) == 0x30) {
         t = 3;
     }
     return t;

@@ -28,8 +28,8 @@ extern const float lbl_806D239C;
 
 static inline int Terrain_EdgeSide(TerrainTri *tri, int e, float x, float z)
 {
-    float a = -tri->edgeNormal[e][2] * (x - tri->v[e][0]);
-    float b = tri->edgeNormal[e][0] * (z - tri->v[e][2]);
+    float a = -tri->edgeNormal[e][2] * (x - tri->verts[e].x);
+    float b = tri->edgeNormal[e][0] * (z - tri->verts[e].z);
 
     return a + b > 0.0f;
 }
@@ -49,7 +49,7 @@ static inline int Terrain_OutsideEdges(TerrainTri *tri, float x, float z)
 
 static inline float Terrain_PlaneSide(TerrainTri *tri, float x, float y, float z)
 {
-    return tri->plane[2] * (z - tri->v[0][2]) + (tri->plane[0] * (x - tri->v[0][0]) + tri->plane[1] * (y - tri->v[0][1]));
+    return tri->plane[2] * (z - tri->verts[0].z) + (tri->plane[0] * (x - tri->verts[0].x) + tri->plane[1] * (y - tri->verts[0].y));
 }
 
 /* fakematch: read the sentinel before X, then read Z before the grid.

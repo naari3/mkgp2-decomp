@@ -98,6 +98,71 @@ real cause was the member (`AcSock::ready` is `volatile`). So what is left is
 one function at a time; look for a cause in a type or declaration (volatile
 or const member, parameter type) before trying statement shapes.
 
+Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
+- Pool-placing uncalled members replaced by the ASSUMED dynamic_cast type
+  check (matching_rules 0): a downcast places the *target* class name first,
+  then the source. clCSScenePlayDemo needs the base name first
+  (clSceneInterface, then clCSScenePlayDemo), so `dynamic_cast<clCSScenePlayDemo
+  *>(clSceneInterface *)` puts them in the wrong order. clFlowGpPlease with
+  `dynamic_cast<clFlowGpPlease *>(clFlowProcess *)` plus `dynamic_cast<
+  clFilterNode *>(clMenuNode *)` places clFilterNode first and changes .text
+  (the cast instantiates clFilterNode's inlines early). clCamera has no base or
+  derived class here, so only `dynamic_cast<void *>` would place its name,
+  which is not the game's pattern. The other placers (CardBrowse, PodiumPose,
+  RaceHudResultTA, clMnYesNoWindow) need base names or plain literals, so
+  the same order problem applies.
+- bitpack_init: the plain `self->schema[i]` loop is identical except for
+  registers; the compiler's strength-reduced offset gets r4 (allocated after
+  the arguments die) where the target has the user variable in r8. Five
+  declaration and loop shapes tried; `int i; int bits;` is closest.
+- clMiyoshi::Update tail: an int ret variable, a switch, and inline helpers
+  returning bool or int (`if`/ternary) all hoist `li r3,-2`. Only a
+  condition spelled `state->status == 3 ? 1 : 0` matches without the goto,
+  which is no more natural, so the goto stays.
+- FlowPanel_Open / FlowPanel_SetPos: passing FKPosition by const reference
+  instead of the volatile Y read swaps float registers in both.
+- NamCam_TickCountdown: `UiSE_TimeVoice(--self->timer)` is 3 lines off (no
+  reload after the store; the target stores and reloads); `self->timer--;`
+  or `-= 1` then the plain call change the register allocation of the whole
+  loop. The reload is the point of the mark.
+- clCSSceneCourceAdj::Update entry: `&g_adjCourseModels[g_adjCourse]`,
+  pointer plus index, a named index, a `models` local (as Update uses earlier)
+  and `g_adjCourse[g_adjCourseModels]` all put the base in r4 and the scaled
+  index in r0; the target has them the other way round.
+- TaPassword_Build ShufflePacked: the same base/index register swap as
+  CourceAdj. `swap = g_taPasswordSwaps[schedule]`, `&g_taPasswordSwaps[
+  schedule]` through a row pointer, and a plain `[schedule][j][0]` loop are
+  all 14 lines off. The natural form under GC/1.3, 1.3.2r, 2.0, 2.5 and 2.6
+  is no better (1.3.2r/1.3 are far off), so it is not the compiler version.
+  Both marks are a local table (same-unit data base `addi rX,r31,N`) indexed
+  by a value scaled with mulli; whatever makes MWCC put the scaled index first
+  in the add would fix both.
+  A row pointer variable, a `(const char *)` byte offset and an explicit
+  table-pointer local give the same swap in TaPassword; only the uintptr_t
+  integer sum matches.
+- CardData_InitDefaults tail: with the test removed (or a plain `return;`)
+  the only difference is the epilogue's `lwz r0,20(r1)` scheduled after the
+  r31/r30 restores (4 lines). The target needs the epilogue in its own block.
+  Note the gpResult loop clears 0x30 bytes of a `[6][4]` array, so the
+  field's real type (and the loop the original wrote) is probably different.
+  Returning `data` or a field address (as PlayerData_Reset's mark does) is
+  118 lines off; `i = 0;` or an empty loop at the end change nothing.
+- REMOVED (c41201901): EName3D and clCpop freed TextManager pointers with
+  `operator delete`; plain `delete` matches with the empty inline
+  `~TextManager`. clCpop sees FlowScene.h's out-of-line declaration, so it
+  defines the inline body itself, as KartAlertPanel does.
+- AmCoin_ApplyConfigBytes: `&CoinTable[tmp.coinSetting]`, `CoinTable +`,
+  an `(int)` index and a two-step `t += ` are all 26-36 lines off.
+- MsgPopup_GetCurrent: plain read, ternary, if/else with the read first,
+  and a `MsgPopupState *` local all merge the `li r3,-1` exit (8 lines).
+- WarpAutoRun_Init without `scheduling 601`: plain stores, a `zero` local
+  (const or not) and chained vel stores all put both `li r0` first (9-15
+  lines).
+- ItemTrio_Init (clCSSceneAccolade): `h->parts[i]`, a `clCSModel *m`
+  local (assigned in the declaration or after) are 66 lines off; a
+  `clCSModel **p = h->parts` cursor is closest (32 lines: it starts at
+  h+4 and uses offset 0, the target keeps `h` and offset 4).
+
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
 ItemAliasSpriteDraw and DrawEffectItemFx all have their tried forms written

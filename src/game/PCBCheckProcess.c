@@ -42,10 +42,10 @@ static inline void PCBCheck_ResetAll(PcbLinkSlot* base)
         if (base->secondary != 0) TCPConn_Close(base->primary);
         base->primary = 0;
         base->secondary = 0;
-        base->flags.byte.receiving = 0;
-        base->flags.byte.polled = 0;
+        base->flags.byte.recvUp = 0;
+        base->flags.byte.sendUp = 0;
         base->timeout = 0;
-        base->flags.byte.dirty = 1;
+        base->flags.byte.received = 1;
         PCBCheck_ClearSlotData(base, index);
         ++index;
         ++base;
@@ -70,10 +70,10 @@ static inline void PCBCheck_ResetLinks(int requested)
             reset->primary = 0;
             reset->secondary = 0;
         }
-        reset->flags.byte.receiving = 0;
-        reset->flags.byte.polled = 0;
+        reset->flags.byte.recvUp = 0;
+        reset->flags.byte.sendUp = 0;
         reset->timeout = 0;
-        reset->flags.byte.dirty = 1;
+        reset->flags.byte.received = 1;
         PCBCheck_ClearSlotData(reset, index);
         ++index;
         --count;
@@ -85,12 +85,12 @@ static inline void PCBCheck_InitSlot(PcbLinkSlot* slot, int i)
 {
     int id = i + 1;
     PCB_FLAGS_SET_ID(slot->flags, half, id);
-    slot->flags.byte.polled = 0;
-    slot->flags.byte.receiving = 0;
+    slot->flags.byte.sendUp = 0;
+    slot->flags.byte.recvUp = 0;
     slot->timeout = 0;
-    slot->flags.byte.low = 0;
-    slot->flags.byte.reserved3 = 0;
-    slot->flags.byte.dirty = 1;
+    slot->flags.byte.blocks = 0;
+    slot->flags.byte.cardPending = 0;
+    slot->flags.byte.received = 1;
     if (PCB_FLAGS_ID(slot->flags, half) == g_myPcbId) {
         slot->flags.byte.local = 1;
         slot->primary = 0;
@@ -126,13 +126,13 @@ int PCBCheck_ProcessLinks(void)
         slot = &base[i];
         recover = 0;
         if (slot->primary != 0) {
-            if (TCPConn_Poll(slot->primary, 1) == 1) slot->flags.byte.polled = 1;
-            else slot->flags.byte.polled = 0;
+            if (TCPConn_Poll(slot->primary, 1) == 1) slot->flags.byte.sendUp = 1;
+            else slot->flags.byte.sendUp = 0;
             if (slot->primary->state == 0) recover = 1;
         }
         if (slot->secondary != 0) {
-            if (TCPConn_Poll(slot->secondary, 1) == 1) slot->flags.byte.receiving = 1;
-            else slot->flags.byte.receiving = 0;
+            if (TCPConn_Poll(slot->secondary, 1) == 1) slot->flags.byte.recvUp = 1;
+            else slot->flags.byte.recvUp = 0;
             if (slot->secondary->state == 0) recover = 1;
             slot->timeout = 0;
         } else {
@@ -141,7 +141,7 @@ int PCBCheck_ProcessLinks(void)
             } else slot->timeout = 0;
         }
         if (recover == 1) {
-            if (g_localPcbRole != 0 && slot->hdr.bits.team == g_localPcbRole) {
+            if (g_localPcbRole != 0 && slot->hdr.bytes.head.role == g_localPcbRole) {
                 PCBCheck_ResetAll(base);
                 PCBCheck_StateSet(g_pcbListener);
                 lbl_806D1191 = 1;
@@ -154,7 +154,7 @@ int PCBCheck_ProcessLinks(void)
                 }
             }
         }
-        if (candidate == -1 && slot->flags.byte.polled == 1 && slot->flags.byte.receiving == 1) candidate = i;
+        if (candidate == -1 && slot->flags.byte.sendUp == 1 && slot->flags.byte.recvUp == 1) candidate = i;
     }
     if (candidate == -1 || g_myPcbId - 1 < candidate) g_pcbSyncReady = 1;
     else g_pcbSyncReady = 0;

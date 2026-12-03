@@ -6,6 +6,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/PlayerData.h"
 #include "game/types/Vec.h"
+#include "game/types/PcbLinkSlot.h"
 #include "game/types/Vec2.h"
 #include "game/types/Int4.h"
 
@@ -57,7 +58,6 @@ extern void SpriteSlot_InitNonLoop(void *slot, int res);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern unsigned char GetVBlankFlag(void);
 extern unsigned char VBlankValue_Get(void);
-extern unsigned char *PcbSlot_GetByIndex(int idx);
 extern int FaceEffect_GetNameRes(int character, int set, int alt);
 extern void PreloadResource(int id);
 extern void ReleaseResource(int id);
@@ -93,7 +93,7 @@ static inline void Carrot_InitVoice(Carrots *c)
             c->voice = FaceEffect_GetNameRes(character, kart->lineSet, 0);
             c->line = lines.v[character];
         }
-    } else if (g_gameMode == 2 && character != 6 && ((PcbSlot_GetByIndex(character)[3] >> 5) & 1)) {
+    } else if (g_gameMode == 2 && character != 6 && PcbSlot_GetByIndex(character)->hdr.bytes.status.confirmed) {
         c->voice = FaceEffect_GetNameRes(character, kart->lineSet, 1);
         c->line = lines.v[character];
     }

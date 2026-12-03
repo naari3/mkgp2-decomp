@@ -844,7 +844,10 @@ trees take about 10 GB with `--keep`.
   it the copy changes. It stays defined in DrawEffectKartFx.c and declared
   non-const `extern` in DrawEffectCallbacks.c until the order MWCC emits
   these tables in is understood (the block 0x8032A430..0x8032A7E0 is not in
-  function order either). The strings 0x8032A890..0x8032A9F8 in
+  function order either). Also tried: the table inside a `static inline`
+  helper defined in front of RalySmokeVariant; the code matches but the
+  helper's locals take the lowest stack slots, where the target has the
+  table in the highest (0x20), so it is a local of the function itself. The strings 0x8032A890..0x8032A9F8 in
   autodata/rodata_8032A890.c are this TU's joint names
   (Effect_DriftExplosion_Res7A table in .data).
 - An autodata unit inside a range to merge: hand_merge.py has no Object
@@ -869,3 +872,14 @@ trees take about 10 GB with `--keep`.
 - `tools/at_label_remap.py snapshot` before an edit, `apply --write` after,
   when the DOL breaks only through @N renumbering; snapshot from a build of
   the unedited tree, or keys get dropped.
+
+### Effect callbacks 0x800C80C0..0x800CE4C4 are one file (12-03)
+
+- The 19 pieces after `DrawEffectCallbacks.c` are C on `DrawEffect` now and
+  live in that file. `CameraView` got `world` (matrix at 0); use
+  `lbl_805DF3D0.world` / `.view` / `.eye` instead of casts.
+- `VfxSlot.resource` is a signed char; a `switch` over it that the original
+  compiled without `extsb` needs `(unsigned char)` (FourSpark).
+- A matrix local declared in a `case` block of the C++ piece (`inverse` in
+  KartTrailRes3A) takes its stack slot in order of appearance: hoist it
+  between the function-level locals that surround it.

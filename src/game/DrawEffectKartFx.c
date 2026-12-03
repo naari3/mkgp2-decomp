@@ -1794,7 +1794,7 @@ void KartFx_DustStreamerPieceTick(DrawEffect *effect)
     transformed.x = lbl_806D52A0 * effect->pos.x;
     transformed.y = lbl_806D52A4 * effect->pos.y;
     transformed.z = lbl_806D52A8 + effect->pos.z;
-    Mtx44_TransformVec3_ByValue(&transformed, (float (*)[4])&lbl_805DF3D0, transformed);
+    Mtx44_TransformVec3_ByValue(&transformed, lbl_805DF3D0.world, transformed);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, transformed);
     scale = effect->scale * effect->param[0];
     if (effect->variant == 0)
@@ -1857,7 +1857,7 @@ void KartFx_JumpRingGlowTick(DrawEffect *effect) {
     {
         Vec transformed;
         float step, maximum, current;
-        Mtx44_TransformVec3_ByValue(&transformed, (float (*)[4])&lbl_805DF3D0, effect->pos);
+        Mtx44_TransformVec3_ByValue(&transformed, lbl_805DF3D0.world, effect->pos);
         VfxSlot_SetPositionFromVec_ByValue(&effect->slot, transformed);
         current = effect->scale;
         step = lbl_806D51C8;
@@ -1908,7 +1908,7 @@ void KartFx_JumpDustSmokeTick(DrawEffect *effect) {
     }
     {
         Vec transformed;
-        Mtx44_TransformVec3_ByValue(&transformed, (float (*)[4])&lbl_805DF3D0, effect->pos);
+        Mtx44_TransformVec3_ByValue(&transformed, lbl_805DF3D0.world, effect->pos);
         VfxSlot_SetPositionFromVec_ByValue(&effect->slot, transformed);
     }
     VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
@@ -2361,7 +2361,7 @@ void KartFx_FlashOrbitTick(DrawEffect *effect) {
     Vec3_Scale(effect->scale * (lbl_806D5300 * (lbl_806D51C4 / Vec3_Magnitude_Wrapper(&displacement))), &displacement, &displacement);
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &displacement);
     Vec3_Scale(effect->scale, &displacement, &effect->offset);
-    Mtx44_TransformVec3_ByValue(&displacement, (float (*)[4])&lbl_805DF3D0, displacement);
+    Mtx44_TransformVec3_ByValue(&displacement, lbl_805DF3D0.world, displacement);
     Vec3_Subtract_DestFirst(&displacement, &displacement, camera);
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &displacement);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
@@ -2752,7 +2752,7 @@ void KartFx_DriftSparkParticleTick(DrawEffect *effect) {
         VfxSlot_BindResourceEx(&effect->slot, 0x8c, 0);
         effect->slot.active = 1;
         GetSpawnPosition(&cameraOffset, lbl_806D51C0, lbl_806D51C0, lbl_806D5310);
-        Mtx44_TransformVec3_ByValue(&cameraOffset, (float (*)[4])&lbl_805DF3D0, cameraOffset);
+        Mtx44_TransformVec3_ByValue(&cameraOffset, lbl_805DF3D0.world, cameraOffset);
         Vec3_Subtract_DestFirst(&cameraOffset, &cameraOffset, &lbl_805DF3D0.eye);
         GetSpawnPosition(&kartOffset, lbl_806D51C0, lbl_806D52A8, lbl_806D51C0);
         Mtx_TransposeToMtx44(matrix, KartDriver_GetKartRootMtx(effect->driver));
@@ -2806,7 +2806,7 @@ void KartFx_DriftSparkParticleTick(DrawEffect *effect) {
     screen.x = lbl_806D52A0 * effect->pos.x;
     screen.y = lbl_806D52A4 * effect->pos.y;
     screen.z = lbl_806D52A8;
-    Mtx44_TransformVec3_ByValue(&screen, (float (*)[4])&lbl_805DF3D0, screen);
+    Mtx44_TransformVec3_ByValue(&screen, lbl_805DF3D0.world, screen);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, screen);
     if (((KartFxKart *)effect->driver)->enabled == 0) effect->slot.visible = 0;
     else effect->slot.visible = 1;
@@ -5281,7 +5281,7 @@ void EffectVfx83_ItemWingBurst_Tick(DrawEffect *self)
     Vec3_Add_DestFirst(&self->offset, &self->offset, &self->vel);
     self->vel.y -= 0.015f;
     Vec3_Add_DestFirst(&self->pos, &trans, &self->offset);
-    Mtx44_Inverse_GaussJordan(inv, (float (*)[4])&lbl_805DF3D0);
+    Mtx44_Inverse_GaussJordan(inv, lbl_805DF3D0.world);
     c1 = self->pos;
     Mtx44_TransformVec3(&a, inv, &c1);
     Vec3_Add_DestFirst(&b, &self->pos, &self->vel);

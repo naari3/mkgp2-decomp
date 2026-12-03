@@ -353,12 +353,11 @@ extern "C" TextRow *TextRow_ctor(TextRow *row) {
 
 #include "src/game/clCpop_successfinish.inc"
 
+/* FlowScene.h declares the destructor out of line; here it is inlined. */
+inline TextManager::~TextManager() {}
+
 TextRow::~TextRow() {
     for (TextManager **it = sprites.begin(); it != sprites.end(); it++) {
-        /* FAKEMATCH: frees without running ~TextManager (the target calls
-         * no destructor here, the inline empty one would be called). */
-        if (*it != 0) {
-            operator delete(*it);
-        }
+        delete *it;
     }
 }

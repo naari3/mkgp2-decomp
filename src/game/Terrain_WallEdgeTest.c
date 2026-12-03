@@ -4,7 +4,6 @@
 
 #include "libc/stddef.h"
 #include "game/types/TerrainVertex.h"
-#include "game/types/TerrainTriangle.h"
 #include "game/types/TerrainSegment.h"
 #include "game/types/TerrainSample.h"
 #include "game/types/TerrainStepper.h"
@@ -20,7 +19,7 @@ static TerrainSegment emptyWallSegment = { 0.0f, 0.0f, 0.0f, 0.0f };
 
 extern unsigned char Math_SegmentIntersection2D(void *self, float ax, float az, float bx, float bz, float cx,
                                                 float cz, float dx, float dz, float *out);
-extern unsigned char Terrain_WallSegmentTest(TerrainStepper *stepper, void *walls, TerrainSegment *seg);
+extern unsigned char Terrain_WallSegmentTest(TerrainStepper *stepper, TerrainCell *cell, TerrainSegment *seg);
 
 unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
 {
@@ -28,7 +27,7 @@ unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
     TerrainSegment seg;
     int e;
     unsigned int edges;
-    TerrainTriangle *tri;
+    TerrainTri *tri;
     unsigned char *vertexCursor;
     int k;
     TerrainSample *sample;
@@ -53,21 +52,21 @@ unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
                 for (e = 0, vertexCursor = (unsigned char *)tri; e < 3; e++, vertexCursor += sizeof(TerrainVertex)) {
                     if ((edges >> e) & 1) {
                         int next = (e + 1) % 3;
-                        const TerrainVertex *current = (const TerrainVertex *)(vertexCursor + offsetof(TerrainTriangle, verts));
+                        const TerrainVertex *current = (const TerrainVertex *)(vertexCursor + offsetof(TerrainTri, verts));
 
                         if (Math_SegmentIntersection2D(stepper, seg.ax, seg.az,
                                                        seg.bx, seg.bz,
                                                        current->x, current->z, tri->verts[next].x, tri->verts[next].z,
-                                                       &stepper->x) == 1) {
+                                                       &stepper->pos.x) == 1) {
                             float len;
                             float inv;
 
-                            stepper->normal[0] = -(tri->verts[next].z - tri->verts[e].z);
-                            stepper->normal[1] = lbl_806D2384;
-                            stepper->normal[2] = tri->verts[next].x - tri->verts[e].x;
-                            len = stepper->normal[0] * stepper->normal[0] +
-                                  stepper->normal[1] * stepper->normal[1] +
-                                  stepper->normal[2] * stepper->normal[2];
+                            stepper->normal.x = -(tri->verts[next].z - tri->verts[e].z);
+                            stepper->normal.y = lbl_806D2384;
+                            stepper->normal.z = tri->verts[next].x - tri->verts[e].x;
+                            len = stepper->normal.x * stepper->normal.x +
+                                  stepper->normal.y * stepper->normal.y +
+                                  stepper->normal.z * stepper->normal.z;
                             if (len > lbl_806D2384) {
                                 double guess = __frsqrte(len);
                                 volatile float y;
@@ -79,9 +78,9 @@ unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
                                 len = y;
                             }
                             inv = lbl_806D2388 / len;
-                            stepper->normal[0] *= inv;
-                            stepper->normal[1] *= inv;
-                            stepper->normal[2] *= inv;
+                            stepper->normal.x *= inv;
+                            stepper->normal.y *= inv;
+                            stepper->normal.z *= inv;
                             hit = 1;
                             goto tested;
                         }
@@ -94,7 +93,7 @@ tested:
         if (hit == 1) {
             return 1;
         }
-        if (Terrain_WallSegmentTest(stepper, sample->walls, &seg) == 1) {
+        if (Terrain_WallSegmentTest(stepper, sample->cell, &seg) == 1) {
             return 1;
         }
     }
