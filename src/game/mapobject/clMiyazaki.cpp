@@ -222,10 +222,10 @@ void DbgMenu_AddItem(Menu *,const char *);
 void Clear__4MenuFv(Menu *);
 void DbgMenu_SetCallback(Menu *,void *);
 void fn_8017EB58();
-void fn_8017F1E8();
+void MiyazakiConsole_FxPlayerMenu();
 void fn_8017D660();
 void fn_8017CE1C();
-void fn_8017EFFC(unsigned int);
+void MiyazakiConsole_OpenVoicePlayer(unsigned int);
 void DMAChannelManager_Init();
 void PlayerData_Reset(void *,int);
 }
@@ -341,7 +341,7 @@ extern "C++" int clMiyazaki_MenuCallback(unsigned int msg,void *,int cursor,int,
                 lbl_806D1604=0;
                 sprintf(title,s+0xb30,lbl_80491768[sub]);
                 menu=DbgMenu_Push(title);
-                DbgMenu_SetCallback(menu,(void *)fn_8017F1E8);
+                DbgMenu_SetCallback(menu,(void *)MiyazakiConsole_FxPlayerMenu);
                 if (menu!=0) {
                     const unsigned int *range=(const unsigned int *)(s+0x4c8);
                     for (id=range[lbl_806D1608*2];id<=range[lbl_806D1608*2+1];id++) {
@@ -356,7 +356,7 @@ extern "C++" int clMiyazaki_MenuCallback(unsigned int msg,void *,int cursor,int,
             }
             break;
         case 1:
-            fn_8017EFFC(sub);
+            MiyazakiConsole_OpenVoicePlayer(sub);
             break;
         case 3:
             lbl_806D1614=sub;
@@ -403,7 +403,7 @@ extern "C++" int clMiyazaki_MenuCallback(unsigned int msg,void *,int cursor,int,
 }
 
 namespace view7 {
-extern "C++" int fn_8017EC90(int, void *, int, int, unsigned int);
+extern "C++" int MiyazakiConsole_VoicePlayerMenu(int, void *, int, int, unsigned int);
 extern "C++" {
 extern const char lbl_806D91D4[4];
 extern unsigned int lbl_806CFB70;
@@ -515,7 +515,7 @@ static inline void SoundMenuDraw() {
 }
 
 
-/* ---- fn_8017EFFC: voice player menu (was miyazakiconsole/fn_8017EFFC.cpp) ---- */
+/* ---- MiyazakiConsole_OpenVoicePlayer: voice player menu (was miyazakiconsole/fn_8017EFFC.cpp) ---- */
 extern "C++" {
 extern const char *lbl_8049178C[21];
 int sprintf(char *, const char *, ...);
@@ -524,8 +524,8 @@ void DbgMenu_SetCallback(Menu *, void *);
 void DbgMenu_AddItem(Menu *, const char *);
 }
 
-/* ---- fn_8017F1E8: FX player menu (was miyazakiconsole/fn_8017F1E8.cpp) ---- */
-extern "C++" int fn_8017F1E8(int msg, void *, int arg, int, unsigned int sub) {
+/* ---- MiyazakiConsole_FxPlayerMenu: FX player menu (was miyazakiconsole/fn_8017F1E8.cpp) ---- */
+extern "C++" int MiyazakiConsole_FxPlayerMenu(int msg, void *, int arg, int, unsigned int sub) {
     arg += consoleData_4C8[lbl_806D1608*2];
     switch (msg) {
     case 0:
@@ -582,7 +582,7 @@ extern "C++" int fn_8017F1E8(int msg, void *, int arg, int, unsigned int sub) {
     return 0;
 }
 
-extern "C++" void fn_8017EFFC(unsigned int kind) {
+extern "C++" void MiyazakiConsole_OpenVoicePlayer(unsigned int kind) {
     char title[64];
     lbl_806D1610 = kind;
     switch(kind) {
@@ -601,7 +601,7 @@ extern "C++" void fn_8017EFFC(unsigned int kind) {
     case 12: sprintf(title, "Voice player : MAMETCH"); break;
     }
     Menu *menu = DbgMenu_Push(title);
-    DbgMenu_SetCallback(menu, (void *)fn_8017EC90);
+    DbgMenu_SetCallback(menu, (void *)MiyazakiConsole_VoicePlayerMenu);
     for (unsigned int i=0; i<21; i++) DbgMenu_AddItem(menu, lbl_8049178C[i]);
     if (lbl_806D1610==4) DbgMenu_AddItem(menu, "LAUGHING");
     lbl_806CFB78 = (ClSound_GetDefaultVolume(consoleData_57C[lbl_806D1610]) >> 1) & 0x7f;
@@ -610,7 +610,7 @@ extern "C++" void fn_8017EFFC(unsigned int kind) {
 }
 
 
-extern "C++" int fn_8017EC90(int msg, void *, int arg, int, unsigned int sub) {
+extern "C++" int MiyazakiConsole_VoicePlayerMenu(int msg, void *, int arg, int, unsigned int sub) {
     switch (msg) {
     case 0:
         switch (sub) {
@@ -817,7 +817,7 @@ static inline void RemoveNode(clPathNode *n) {
     }
 }
 
-extern "C++" void fn_8017E824(const char *name) {
+extern "C++" void MiyazakiConsole_LoadCamera(const char *name) {
     GXDrawDone();
     while (lbl_806D1640 != 0) {
         RemoveNode(lbl_806D1640);
@@ -944,7 +944,7 @@ extern clPathNode *lbl_806D163C;
 extern clPathNode *lbl_806D1640;
 }
 
-extern "C++" int fn_8017E6A8(void) {
+extern "C++" int MiyazakiConsole_AddPathNode(void) {
     clPathNode *n = new clPathNode;
     if (n != 0) {
         if (lbl_806D163C == 0) {
@@ -1050,7 +1050,7 @@ extern "C++" void fn_8017DF00() {
         }
     } else if (lbl_806D1628 == 2) {
         if (input->IsPressed(8)) {
-            if (fn_8017E6A8()) {
+            if (MiyazakiConsole_AddPathNode()) {
                 clPathNode *node = lbl_806D1640;
                 node->points[0].x = lbl_80677D00.x;
                 node->points[0].z = lbl_80677D00.z;
@@ -1110,7 +1110,7 @@ void DbgMenu_AddItem(void *, const char *);
 void Clear__4MenuFv(void *);
 void DbgMenu_SetCallback(void *, int (*)(int,int,unsigned int,int,unsigned int));
 void DbgMenu_Pop();
-void fn_8017E824(const char *);
+void MiyazakiConsole_LoadCamera(const char *);
 void fn_8017DF00();
 void OverlayText(int,int,int,const char *,...);
 void DbgConsole_Printf(int,int,const char *,...);
@@ -1216,7 +1216,7 @@ extern "C++" int fn_8017D660(int event, int unused, unsigned int item, int unuse
         case 9:
             if (lbl_806CFB85) {
                 char filename[0x100];
-                if (MapDebugFindFile(filename, item)) fn_8017E824(filename);
+                if (MapDebugFindFile(filename, item)) MiyazakiConsole_LoadCamera(filename);
             }
             break;
         case 11: DbgMenu_Pop(); break;
