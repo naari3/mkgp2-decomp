@@ -101,7 +101,7 @@ struct clCSResultTA : clCTaskInterface { char bytes[0x7c - 0x10]; clCSResultTA(i
 struct clCSResultChallenge : clCTaskInterface { char bytes[0xa0 - 0x10]; clCSResultChallenge(int, unsigned char, int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
 #include "game/types/clCSPartsChallenge.h"
 struct clCSPartsYNWindow : clCSPartsInerface { char bytes[0x84 - 0x18]; clCSPartsYNWindow(int); };
-struct clCSPartsMsgWindow : clCSPartsInerface { char bytes[0x48 - 0x18]; clCSPartsMsgWindow(); };
+#include "game/types/clCSPartsMsgWindow.h"
 struct clCSPartsTARanking : clCSPartsInerface { char bytes[0xd0 - 0x18]; clCSPartsTARanking(int, int, int); };
 
 #include "game/types/clCSModel.h"
