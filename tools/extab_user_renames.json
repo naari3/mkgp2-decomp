@@ -12979,7 +12979,6 @@
     "__ct__9AccessoryFP10KartDriver": "HomingMarker_ctor",
     "__ct__11EffectStateFP10KartDriver": "ItemEffectState_DefaultInit",
     "__ct__9EffectBusFP10KartDriver": "ItemEffectBus_Init",
-    "__ct__10TireFX_p29FiiPvPvPvPv": "KartTireFX_Ctor",
     "__ct__12Normal3D_p29FPCci": "clNormal3D_Construct",
     "__ct__13EffectBus_p29FP10Driver_p29": "ItemEffectBus_Init",
     "__dt__15ScopedTimer_p26Fv": "__dt__11ScopedTimerFv",

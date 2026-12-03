@@ -1247,7 +1247,6 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D_p5;
-struct TireFX_p5;
 typedef struct KartDriverView KartDriverView;
 struct KartDriverView {
 struct Normal3D_p5 *model;
@@ -1325,7 +1324,7 @@ unsigned char pad_2D1[0xB];
 void *seSlots[10];
 struct ItemEffectBus *itemBus;
 unsigned char pad_308[0x4];
-struct TireFX_p5 *tireFX;
+void *tireFX; /* a TireFX (game/types/TireFX.h), a C++ type this C part cannot name */
 unsigned char pad_310[0x8];
 float a318;
 float a31C;
@@ -1409,7 +1408,6 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D_p6;
-struct TireFX_p6;
 typedef float Mtx[3][4];
 extern float (*Object_GetJObjLocalMatrix(void *model))[4];
 extern float (*KartDriver_GetJointByIdx_p6(KartDriverView *self, int idx))[4];
@@ -1570,7 +1568,6 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D_p9;
-struct TireFX_p9;
 extern void *Object_GetJObjLocalMatrix_p9(void *model);
 void *KartDriver_GetKartRootMtx(KartDriverView *self)
 {
@@ -1588,7 +1585,6 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D_p10;
-struct TireFX_p10;
 extern char lbl_806D2548[7];
 extern char lbl_806D2550[5];
 extern void __assert(const char *file, int line, const char *cond);
@@ -1639,7 +1635,6 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D_p11;
-struct TireFX_p11;
 static inline int HSD_JObjMtxIsDirty_p11(HSD_JObj *jobj)
 {
 unsigned char result;
@@ -1674,7 +1669,6 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D_p12;
-struct TireFX_p12;
 static inline int HSD_JObjMtxIsDirty_p12(HSD_JObj *jobj)
 {
 unsigned char result;
@@ -1709,7 +1703,6 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D_p13;
-struct TireFX_p13;
 static inline int HSD_JObjMtxIsDirty_p13(HSD_JObj *jobj)
 {
 unsigned char result;
@@ -1744,7 +1737,6 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D_p14;
-struct TireFX_p14;
 extern char KartDriver_InitFull_rodata_802EADBC_p14[];
 static inline int HSD_JObjMtxIsDirty_p14(HSD_JObj *jobj)
 {
@@ -1805,7 +1797,6 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D_p15;
-struct TireFX_p15;
 static inline int HSD_JObjMtxIsDirty_p15(HSD_JObj *jobj)
 {
 unsigned char result;
@@ -1860,7 +1851,6 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D_p16;
-struct TireFX_p16;
 extern void KartTireFX_AddYaw(void *tireFX, float value);
 int KartDriver_TriggerSlotC3Action(KartDriverView *self, float value)
 {
@@ -1881,7 +1871,6 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D_p17;
-struct TireFX_p17;
 extern void KartTireFX_AddPitch(void *tireFX, float value);
 int KartDriver_TickAction_79234(KartDriverView *self, float value)
 {
@@ -1902,7 +1891,6 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D_p18;
-struct TireFX_p18;
 extern void KartTireFX_AddSpinBoth(void *tireFX, float value);
 int KartDriver_TickAction_79244(KartDriverView *self, float value)
 {
@@ -1923,7 +1911,6 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D_p19;
-struct TireFX_p19;
 extern void KartTireFX_SetYaw(void *tireFX, float value);
 int KartDriver_TickAction_79260(KartDriverView *self, float value)
 {
@@ -1945,7 +1932,6 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D_p20;
-struct TireFX_p20;
 extern char KartDriver_InitFull_rodata_802EADBC_p20[];
 extern void KartTireFX_SetPitch(void *fx, float pitch);
 static inline int HSD_JObjMtxIsDirty_p20(HSD_JObj *jobj)
@@ -1999,7 +1985,6 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D_p21;
-struct TireFX_p21;
 extern void KartTireFX_SetRollPair_Joints88_90(void *tireFX, int value);
 int KartDriver_TickAction_78778(KartDriverView *self, int value)
 {
@@ -2020,7 +2005,6 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D_p22;
-struct TireFX_p22;
 extern void KartTireFX_SetRollPair_Joints84_8c(void *tireFX, int value);
 int KartDriver_TickAction_78a3c(KartDriverView *self, int value)
 {
@@ -2041,7 +2025,6 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D_p23;
-struct TireFX_p23;
 extern void KartTireFX_SetVisibleAll4Wheels_p23(void *tireFX, int value);
 int KartDriver_TickAction_78d00(KartDriverView *self, int value)
 {
@@ -2102,7 +2085,6 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D_p25;
-struct TireFX_p25;
 extern void *GetCourseScene3D(void);
 extern void CObj_LoadProjMatrix(void *scene, Vec *out);
 extern void Object_GetJObjPositionVec(void *obj, Vec *out);
@@ -2733,7 +2715,7 @@ return RenderObj_ItemStateMachine_p28(obj, arg, a, b);
 struct Driver_p29;
 struct Normal3D_p29 { unsigned char opaque[92]; Normal3D_p29(const char *, int); };
 struct EffectBus_p29 { unsigned char opaque[88]; EffectBus_p29(Driver_p29 *); };
-struct TireFX_p29 { unsigned char opaque[196]; TireFX_p29(int,int,void*,void*,void*,void*); };
+#include "game/types/TireFX.h"
 struct DriverTail_p29 {
 Driver_p29 *owner; int a04, a08, a0C, a10;
 unsigned char a14,a15,pad16[2]; int a18;
@@ -2752,7 +2734,7 @@ unsigned char pad21C[32]; int slot;
 unsigned char pad240[8]; int raceSlot;
 unsigned char pad24C[132]; unsigned char startSlot;
 unsigned char pad2D1[51]; EffectBus_p29 *effects;
-unsigned char pad308[4]; TireFX_p29 *tireFX;
+unsigned char pad308[4]; TireFX *tireFX;
 unsigned char pad310[8]; float a318,a31C,a320,a324,a328;
 void *a32C; unsigned char pad330[20]; DriverTail_p29 *tail;
 unsigned char pad348[20]; void *a35C,*a360;
@@ -2783,7 +2765,7 @@ void JObj_Hide_p29(Normal3D_p29*,void*,unsigned int);
 void JObj_Show_p29(Normal3D_p29*,void*,unsigned int);
 JointMatrix_p29 *KartDriver_GetJointByIdx_p29(Driver_p29*,int);
 void SceneRender_CmdB_8aa20(void*,void*);
-void KartTireFX_SetVisibleAll4Wheels_p29(TireFX_p29*,int);
+void KartTireFX_SetVisibleAll4Wheels_p29(TireFX*,int);
 int clNormal3D_SetScale_p29(Normal3D_p29*,Normal3D_p29*,float,float,float,float);
 extern const char *chara_mario_hand_goo_joint[];
 extern const char *chara_mario_hand_pa_joint[];
@@ -2896,7 +2878,7 @@ void *camera=g_raceCamera;
 SceneRender_CmdB_8aa20(camera,Archive_GetRootJObj_p29(self->shadow));
 } else self->shadow=0;
 self->a1C=0; self->a35C=0; self->a360=0;
-self->tireFX=new TireFX_p29(characterId,mode,self->tires[0],self->tires[1],self->tires[2],self->tires[3]);
+self->tireFX=new TireFX(characterId,mode,self->tires[0],self->tires[1],self->tires[2],self->tires[3]);
 if (self->tireFX) KartTireFX_SetVisibleAll4Wheels_p29(self->tireFX,0);
 self->a32C=0;
 self->tail=new DriverTail_p29(self);

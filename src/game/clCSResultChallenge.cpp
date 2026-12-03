@@ -260,7 +260,6 @@ struct ObjPair {
 
 #include "game/types/HudInput.h"
 
-#include "game/types/ResultPanel.h"
 
 #include "game/types/HudRankSlot.h"
 
