@@ -1676,7 +1676,6 @@
     "choiceResources": "lbl_803DC2B4",
     "__RTTI__13clFlowProcess": "data_804EE520_data_806D0784",
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
-    "__ct__11clTimerDispFv": "fn_802325FC",
     "__ct__15ItemSelectStateFv": "ItemSelectState_Init",
     "__ct__13ItemGridStateFv": "ItemGridState_Init",
     "__ct__8IconPackFv": "fn_8023B1A8",
@@ -2650,11 +2649,8 @@
     "Update__Q210nsMenuUtil10clMenuNodeFv": "clMenuNode_Update",
     "__ct__11ChoicePanelFiii": "ChoicePanel_ctor",
     "__dt__11ChoicePanelFv": "ChoicePanel_dtor",
-    "__ct__9FlowPanelFv": "fn_801DA06C",
     "__dt__9FlowPanelFv": "FlowPanel_Destroy",
-    "__ct__11CoinCounterFi": "fn_8024E2A4",
     "__dt__11CoinCounterFv": "CoinCounter_dtor",
-    "__ct__11clTimerDispFv": "fn_802325FC",
     "__dt__11clTimerDispFv": "clTimerDisp_dtor",
     "__ct__6SpriteFiii": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy",
@@ -3844,7 +3840,6 @@
     "__RTTI__16clYTaskInterface": "extern:lbl_806D0978",
     "__RTTI__17clMnTaskInterface": "extern:lbl_806D0980",
     "__RTTI__19clMnCardT0Interface": "extern:lbl_806D0988",
-    "__ct__11CoinCounterFi": "fn_8024E2A4",
     "__dt__11CoinCounterFv": "CoinCounter_dtor",
     "Show__11CoinCounterFv": "CoinCounter_Show",
     "Draw__11CoinCounterFv": "CoinCounter_Draw",
@@ -3855,8 +3850,6 @@
     "Cancel__13ContinueSceneFv": "clRsContinueTask_Cancel",
     "Confirm__13ContinueSceneFv": "clRsContinueTask_Confirm",
     "__vt__13ContinueScene": "__vt__16clRsContinueTask",
-    "__ct__11clTimerDispFv": "fn_802325FC",
-    "__ct__9FlowPanelFv": "fn_801DA06C",
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
     "__ct__11ChoicePanelFiii": "ChoicePanel_ctor",
     "__ct__9FlowSceneFi": "__ct__19clMnCardT0InterfaceFi",
@@ -3870,10 +3863,8 @@
     "Update__18clRsContinueTaskBTFv": "clRsContinueTaskBT_Update",
     "Draw__18clRsContinueTaskBTFv": "clRsContinueTaskBT_Draw",
     "__dt__15VHolder<5Panel>Fv": "dtor_8024F35C",
-    "__ct__11clTimerDispFv": "fn_802325FC",
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
     "__ct__11ChoicePanelFiii": "ChoicePanel_ctor",
-    "__ct__11CoinCounterFi": "fn_8024E2A4",
     "__ct__10SyncWaiterFv": "__ct__21clCSPartsContPlayerBTFv",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
@@ -4678,7 +4669,6 @@
     "__dt__15SpritePairOwnerFv": "SpritePairOwner_dtor",
     "__dt__9CreditHudFv": "CreditHud_dtor",
     "__ct__21clCSPartsResultRecordFv": "__ct__18clCSPartsTARankingFv",
-    "__ct__11clTimerDispFv": "fn_802325FC",
     "__dt__11clTimerDispFv": "clTimerDisp_dtor",
     "__ct__11ChoicePanelFiii": "ChoicePanel_ctor",
     "__dt__12DetailHolderFv": "dtor_801C1D40",
@@ -4726,7 +4716,6 @@
   "src/game/clCSSceneChangeSingle.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__9FlowPanelFv": "fn_801DA06C",
     "__RTTI__16clSceneInterface": "data_804EDE10_data_806D04C0",
     "@52": "lbl_803C65E0",
     "@54": "lbl_803C65F8",
@@ -4876,7 +4865,6 @@
     "Update__12NetJoinPopupFv": "NetJoinPopup_Update",
     "__dt__12NetJoinPopupFv": "NetJoinPopup_dtor",
     "__ct__12NetJoinPopupFv": "NetJoinPopup_ctor",
-    "__ct__11clTimerDispFv": "fn_802325FC",
     "__dt__8SceneObjFv": "SpritePairOwner_dtor",
     "Update__8SceneObjFv": "SpritePairOwner_Tick",
     "Draw__8SceneObjFv": "SpritePairOwner_Draw",
@@ -4888,7 +4876,6 @@
   "src/game/clCSSceneNextRaceGP.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__9FlowPanelFv": "fn_801DA06C",
     "__RTTI__16clSceneInterface": "clSceneInterface_RTTI_806D0530",
     "@101": "lbl_803C6EA8",
     "@103": "lbl_803C6EBC",
@@ -6017,11 +6004,9 @@
     "@160": "@eti_8002AA64"
   },
   "src/game/TimerDisp.cpp": {
-    "Reset__11clTimerDispFv": "fn_802321D4",
     "Draw__11clTimerDispFv": "clTimerDisp_Draw",
     "SetTime__11clTimerDispFf": "clTimerDisp_SetTime",
     "__dt__11clTimerDispFv": "clTimerDisp_dtor",
-    "__ct__11clTimerDispFv": "fn_802325FC",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__6SpriteFiii": "Sprite_InitWithAnim",
@@ -6161,7 +6146,6 @@
     "__dt__8clRsCardFv": "clRsCard_dtor",
     "__RTTI__8clRsCard": "data_804EEE60_data_806D0938",
     "__RTTI__16clSceneInterface": "data_804EEE60_data_806D0930",
-    "__ct__9FlowPanelFv": "fn_801DA06C",
     "__dt__9FlowPanelFv": "FlowPanel_Destroy",
     "__dt__15PrintKartHolderFv": "dtor_801C1DBC",
     "Draw__8clRsCardFv": "clRsCard_Draw",
@@ -6478,7 +6462,6 @@
     "@1389": "@eti_80027FC8"
   },
   "src/game/FlowPanelCtor.cpp": {
-    "__ct__9FlowPanelFv": "fn_801DA06C",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__ct__11TextManagerFv": "TexMgr_Init"
   },
@@ -6895,7 +6878,6 @@
     "@511": "@eti_8002A770"
   },
   "src/game/ContinueScene_nm1.cpp": {
-    "__ct__11CoinCounterFi": "fn_8024E2A4",
     "__dt__11CoinCounterFv": "CoinCounter_dtor",
     "Show__11CoinCounterFv": "CoinCounter_Show",
     "Draw__11CoinCounterFv": "CoinCounter_Draw",
@@ -6906,8 +6888,6 @@
     "Cancel__13ContinueSceneFv": "clRsContinueTask_Cancel",
     "Confirm__13ContinueSceneFv": "clRsContinueTask_Confirm",
     "__vt__13ContinueScene": "__vt__16clRsContinueTask",
-    "__ct__11clTimerDispFv": "fn_802325FC",
-    "__ct__9FlowPanelFv": "fn_801DA06C",
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
     "__ct__11ChoicePanelFiii": "ChoicePanel_ctor",
     "__ct__9FlowSceneFi": "__ct__19clMnCardT0InterfaceFi",
@@ -6917,7 +6897,6 @@
     "@63": "@eti_8002B6D0"
   },
   "src/game/ContinueScene_tail.cpp": {
-    "__ct__11CoinCounterFi": "fn_8024E2A4",
     "__dt__11CoinCounterFv": "CoinCounter_dtor",
     "Show__11CoinCounterFv": "CoinCounter_Show",
     "Draw__11CoinCounterFv": "CoinCounter_Draw",
@@ -6928,8 +6907,6 @@
     "Cancel__13ContinueSceneFv": "clRsContinueTask_Cancel",
     "Confirm__13ContinueSceneFv": "clRsContinueTask_Confirm",
     "__vt__13ContinueScene": "__vt__16clRsContinueTask",
-    "__ct__11clTimerDispFv": "fn_802325FC",
-    "__ct__9FlowPanelFv": "fn_801DA06C",
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
     "__ct__11ChoicePanelFiii": "ChoicePanel_ctor",
     "__ct__9FlowSceneFi": "__ct__19clMnCardT0InterfaceFi",
@@ -6945,7 +6922,6 @@
     "__vt__13FlowSceneList": "lbl_804E533C",
     "__vt__13SceneListImpl": "__vt__15clMnTaskManager",
     "__ct__10SyncWaiterFv": "__ct__21clCSPartsContPlayerBTFv",
-    "__ct__9FlowPanelFv": "fn_801DA06C",
     "__ct__10TextSpriteFv": "TexMgr_Init",
     "__ct__8SceneObjFiiiii": "SpritePairOwner_ctor"
   },
@@ -8307,10 +8283,7 @@
   },
   "src/game/CardCreditFlow.cpp": {
     "__ct__11ChoicePanelFiii": "ChoicePanel_ctor",
-    "__ct__9FlowPanelFv": "fn_801DA06C",
-    "__ct__11CoinCounterFi": "fn_8024E2A4",
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
-    "__ct__11clTimerDispFv": "fn_802325FC",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "Set__12clIntCounterFiis": "TweenI_Set",
@@ -8727,8 +8700,7 @@
     "Cancel__16clRsContinueTaskFv": "clRsContinueTask_Cancel",
     "Confirm__16clRsContinueTaskFv": "clRsContinueTask_Confirm",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__11clTimerDispFv": "fn_802325FC"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/FigureSlot_Tick.cpp": {
     "__ct__12FigureSpriteFiii": "Sprite_InitWithAnim",
@@ -8778,7 +8750,6 @@
   "src/game/RaceHudDraw.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__11clTimerDispFv": "fn_802325FC",
     "__RTTI__16clSceneInterface": "data_804EEC98_data_806D08D0",
     "__RTTI__17clResultInterface": "data_804EEC98_data_806D08D8",
     "__ct__15ResultListOwnerFv": "__ct__14clCardErrCheckFv",
@@ -9386,7 +9357,6 @@
     "__dt__10ResultBuf1Fv": "dtor_801620D4",
     "__dt__10ResultBuf2Fv": "dtor_80162138",
     "__dt__12SpriteHolderFv": "dtor_8015E8AC",
-    "__ct__11clTimerDispFv": "fn_802325FC",
     "__dt__15SpritePairOwnerFv": "SpritePairOwner_dtor",
     "__dt__11ChoicePanelFv": "ChoicePanel_dtor",
     "__RTTI__16clYTaskInterface": "data_8048FE08_data_806CF920",
@@ -10887,10 +10857,7 @@
     "__ct__9SpriteObjFiiffffff": "Sprite_CreateWithParams"
   },
   "src/game/clMnCardT01.cpp": {
-    "__ct__11clTimerDispFv": "fn_802325FC",
-    "__ct__9FlowPanelFv": "fn_801DA06C",
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
-    "__ct__11CoinCounterFi": "fn_8024E2A4",
     "__nwa__FUl": "FUN_8003b120",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",

@@ -5,7 +5,6 @@ ContinueMode *PcbLink_GetInstance();
 void SpritePairOwner_FadeIn(SpritePairOwner *);
 void SpritePairOwner_FadeOut(SpritePairOwner *);
 void SpritePairOwner_Tick(SpritePairOwner *);
-void fn_802321D4(clTimerDisp *);
 void ChoicePanel_Update(ChoicePanel *, int, int);
 static inline void CounterDraw(CoinCounter *c, const char *base) {
     char buf[0x80];
@@ -61,7 +60,7 @@ void clRsContinueTask::Update() {
         if (this->counter->done == 1) this->state = 2;
         break;
     case 7:
-        fn_802321D4(ItemMsg_Get());
+        ItemMsg_Get()->Reset();
         SpritePairOwner_FadeOut(this->prompt.p);
         ChoicePanel_Close(this->detail);
         this->state = 8;

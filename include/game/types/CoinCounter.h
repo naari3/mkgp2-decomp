@@ -4,8 +4,7 @@
 /*
  * The coin / credit counter of the card and continue screens: shows the
  * credits of one CreditMgr slot in a window. 0x10 bytes; the methods are in
- * game/ContinueScene*.cpp (CoinCounter_Update, _Draw, _Show, _dtor; the
- * constructor is fn_8024E2A4).
+ * game/ContinueScene*.cpp (CoinCounter_Update, _Draw, _Show, _dtor).
  */
 struct FlowPanel;
 
