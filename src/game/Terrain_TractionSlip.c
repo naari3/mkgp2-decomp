@@ -1,3 +1,7 @@
+/*
+ * Terrain traction and slip factors for a face's flags, 0x800A5284..0x800A5384.
+ * One unit: the two functions share their float literals.
+ */
 extern int g_cupId;
 extern int g_courseVariantIdx;
 extern const float lbl_806D48B0;
@@ -17,6 +21,31 @@ static inline unsigned int Terrain_PatchHi(unsigned int flags)
     flags &= mask;
     flags |= add;
     return flags;
+}
+
+static inline float Terrain_TractionForFlags(unsigned int flags)
+{
+    unsigned int f = flags & 0x500000;
+    if (f & 0x100000) {
+        return lbl_806D48B0;
+    }
+    if (f & 0x400000) {
+        return lbl_806D48B4;
+    }
+    return lbl_806D48B8;
+}
+
+float Terrain_GetTractionFactor(unsigned int flags)
+{
+    unsigned int hi = flags;
+    unsigned int f = flags & 0xFF0FFFFF;
+    if (g_cupId == 2 && (f & 0x80)) {
+        f &= ~0x80;
+        f |= 0x40;
+        hi = Terrain_PatchHi(flags);
+    }
+    f |= hi & 0xF00000;
+    return Terrain_TractionForFlags(f);
 }
 
 static inline float Terrain_SlipForFlags(unsigned int flags, int cup)
@@ -51,3 +80,4 @@ float Terrain_GetSlipFactor(unsigned int flags)
     f |= hi & 0xF00000;
     return Terrain_SlipForFlags(f, cup);
 }
+

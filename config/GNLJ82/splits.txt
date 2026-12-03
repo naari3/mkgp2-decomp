@@ -1026,71 +1026,23 @@ game/EffectSteering.c:
 	.sdata      start:0x806CEE58 end:0x806CEEA0
 	.sdata2     start:0x806D29A0 end:0x806D29A8
 
-game/autodata/sdata2_806D29A8.c:
-	.sdata2     start:0x806D29A8 end:0x806D2F34
-
 game/autodata/sdata_806CEEA0.c:
 	.sdata      start:0x806CEEA0 end:0x806CEEA8
 
 game/autodata/rodata_802EDEF8.c:
 	.rodata     start:0x802EDEF8 end:0x802EDF20
 
-game/clItemBoxResponder_DebrisArray_Dtor.c:
-	extab       start:0x80007B4C end:0x80007B54
-	extabindex  start:0x80020BA0 end:0x80020BAC
-	.text       start:0x8005D954 end:0x8005D9D4
-
-game/clItemBoxResponder_DebrisParticle_Dtor.c:
-	extab       start:0x80007B54 end:0x80007B5C
-	extabindex  start:0x80020BAC end:0x80020BB8
-	.text       start:0x8005D9D4 end:0x8005DA18
-
-game/clItemBoxResponder_Rebind.c:
-	extab       start:0x80007B5C end:0x80007B64
-	extabindex  start:0x80020BB8 end:0x80020BC4
-	.text       start:0x8005DA18 end:0x8005DB3C
-
-game/clItemBoxResponder_DrawDebris.c:
-	extab       start:0x80007B64 end:0x80007B6C
-	extabindex  start:0x80020BC4 end:0x80020BD0
-	.text       start:0x8005DB3C end:0x8005DBA0
-
-game/clItemBoxResponder_DrawDebrisParticle.c:
-	extab       start:0x80007B6C end:0x80007B74
-	extabindex  start:0x80020BD0 end:0x80020BDC
-	.text       start:0x8005DBA0 end:0x8005E330
-
-game/clItemBoxResponder_TickDebris.c:
-	.text       start:0x8005E330 end:0x8005E46C
-
-game/clItemBoxResponder_SpawnDebris.c:
-	extab       start:0x80007B74 end:0x80007B9C
-	extabindex  start:0x80020BDC end:0x80020BE8
-	.text       start:0x8005E46C end:0x8005E788
-
-game/clItemBox_StepFn_Debris.c:
-	.text       start:0x8005E788 end:0x8005E924
-
-game/clItemBox_StepFn_Bobbing.c:
-	extab       start:0x80007B9C end:0x80007BA4
-	extabindex  start:0x80020BE8 end:0x80020BF4
-	.text       start:0x8005E924 end:0x8005E9D0
-
-game/clItemBox_StepFn_PopOut.c:
-	extab       start:0x80007BA4 end:0x80007BAC
-	extabindex  start:0x80020BF4 end:0x80020C00
-	.text       start:0x8005E9D0 end:0x8005EA74
-
-game/clItemBox_ResetTimer_IsPickedUp.c:
-	.text       start:0x8005EA74 end:0x8005EA94
-
 game/clItemBox.cpp:
-	extab       start:0x80007BAC end:0x80007C9C
-	extabindex  start:0x80020C00 end:0x80020C84
-	.text       start:0x8005EA94 end:0x8005F5CC
+	extab       start:0x80007B4C end:0x80007C9C
+	extabindex  start:0x80020BA0 end:0x80020C84
+	.text       start:0x8005D954 end:0x8005F5CC
 	.ctors      start:0x802E88F4 end:0x802E88F8
 	.rodata     start:0x802EDF20 end:0x802EDFD8
 	.data       start:0x803F9C60 end:0x803F9CD8
+	.sdata2     start:0x806D29A8 end:0x806D2A10
+
+game/autodata/sdata2_806D2A10.c:
+	.sdata2     start:0x806D2A10 end:0x806D2F34
 
 game/clItemBoxManager.cpp:
 	extab       start:0x80007C9C end:0x80007DA8
@@ -1162,18 +1114,10 @@ game/dtor_8006178C.c:
 game/FinalLapCoinJump_SetEnable.c:
 	.text       start:0x80061804 end:0x8006181C
 
-game/ShadowBillboard_Lerp.c:
-	extab       start:0x80007E84 end:0x80007E8C
-	extabindex  start:0x80020E04 end:0x80020E10
-	.text       start:0x8006181C end:0x80061918
-
-game/ShadowBillboard_Setters.c:
-	.text       start:0x80061918 end:0x80061954
-
 game/ShadowBillboard.c:
-	extab       start:0x80007E8C end:0x80007F1C
-	extabindex  start:0x80020E10 end:0x80020E70
-	.text       start:0x80061954 end:0x80064CD4
+	extab       start:0x80007E84 end:0x80007F1C
+	extabindex  start:0x80020E04 end:0x80020E70
+	.text       start:0x8006181C end:0x80064CD4
 	.rodata     start:0x802EE320 end:0x802EE510
 
 game/PCMtxBuf_Dtor.c:
@@ -2049,11 +1993,8 @@ game/RaceContextSlot_Dtor.c:
 game/Terrain_FlagsToTypeId.c:
 	.text       start:0x800A51C4 end:0x800A5284
 
-game/Terrain_FlagsToTypeId_nm1.c:
-	.text       start:0x800A5284 end:0x800A52F8
-
-game/Terrain_FlagsToTypeId_nm2.c:
-	.text       start:0x800A52F8 end:0x800A5384
+game/Terrain_TractionSlip.c:
+	.text       start:0x800A5284 end:0x800A5384
 
 game/Terrain_FlagsToDebugString.c:
 	extab       start:0x80009C94 end:0x80009C9C
@@ -4216,12 +4157,12 @@ game/kartmove/KartMovement_SetTravelProgress.c:
 game/kartmove/KartMovement_TryJump.c:
 	.text       start:0x8019A8A4 end:0x8019A9BC
 
-game/kartmove/fn_8019A9BC.cpp:
+game/kartmove/KartMovement_PitchUpAndLift.cpp:
 	extab       start:0x80012648 end:0x80012660
 	extabindex  start:0x80027410 end:0x8002741C
 	.text       start:0x8019A9BC end:0x8019ADF4
 
-game/kartmove/fn_8019ADF4.c:
+game/kartmove/KartMovement_AddHorizontalImpulse.c:
 	extab       start:0x80012660 end:0x80012668
 	extabindex  start:0x8002741C end:0x80027428
 	.text       start:0x8019ADF4 end:0x8019B080
@@ -4806,7 +4747,7 @@ game/AIItemSlot_SetPosition.c:
 	extabindex  start:0x800283B8 end:0x800283C4
 	.text       start:0x801DC740 end:0x801DC774
 
-game/fn_801DC774.c:
+game/AIItemSlot_ResetAll.c:
 	.text       start:0x801DC774 end:0x801DC888
 
 game/AI_GetHitCooldown.c:
@@ -6112,7 +6053,7 @@ game/clMrrItem.cpp:
 game/fn_80245700.c:
 	.text       start:0x80245700 end:0x80245704
 
-game/fn_80245704.cpp:
+game/RenderOverlay_Draw.cpp:
 	extab       start:0x8001D430 end:0x8001D448
 	extabindex  start:0x8002B1F0 end:0x8002B1FC
 	.text       start:0x80245704 end:0x80245780
@@ -6448,7 +6389,7 @@ game/HUD_SetRacePosition.c:
 	extabindex  start:0x8002BA18 end:0x8002BA24
 	.text       start:0x80253E68 end:0x80253EB8
 
-game/fn_80253EB8.c:
+game/HudManager_SetScale.c:
 	.text       start:0x80253EB8 end:0x80253EC4
 
 game/HudManagerLap.cpp:

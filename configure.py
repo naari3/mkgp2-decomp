@@ -583,13 +583,6 @@ config.libs = [
             Object(Matching, "game/RaceContextSlotDriver.c"),
             Object(Matching, "game/BombItem_Active.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/BtMode_RenderFrame.c", extab_padding=b"\x00\x00"),
-            Object(Matching, "game/clItemBoxResponder_DebrisArray_Dtor.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
-            Object(Matching, "game/clItemBoxResponder_DebrisParticle_Dtor.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
-            Object(Matching, "game/clItemBoxResponder_Rebind.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
-            Object(Matching, "game/clItemBoxResponder_DrawDebris.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
-            Object(Matching, "game/clItemBoxResponder_DrawDebrisParticle.c", extab_padding=b"\x00\x00"),
-            Object(Matching, "game/clItemBoxResponder_TickDebris.c"),
-            Object(Matching, "game/clItemBoxResponder_SpawnDebris.c", mw_version="GC/2.6", extab_padding=b"\x00\x00"),
             Object(Matching, "game/clItemBoxResponder.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
             Object(Matching, "game/KartAudioChannel.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/KartAudioChannel_StopSE8a.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
@@ -704,7 +697,7 @@ config.libs = [
             Object(Matching, "game/clCSSceneNextRaceBTTimer.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"], mw_version="GC/2.6"),
             Object(Matching, "game/CardSession_GetEjectError.c"),
             Object(Matching, "game/ShadowTree_Counts.c"),
-            Object(Matching, "game/fn_80253EB8.c"),
+            Object(Matching, "game/HudManager_SetScale.c"),
             Object(Matching, "game/clCSOrgKartModel_SetViewOffset.c"),
             Object(Matching, "game/HudManager_SetBestLapTime.c"),
             Object(Matching, "game/CreditHud_SetActiveSlot.c"),
@@ -861,8 +854,7 @@ config.libs = [
             Object(Matching, "game/KartItem_ApplyEffectToTarget.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ZlibInflate_BufferToBuffer.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-i src/zlib"]),  #g2
             Object(Matching, "game/Terrain_FlagsToTypeId.c"),  #g2
-            Object(Matching, "game/Terrain_FlagsToTypeId_nm1.c"),  #g2
-            Object(Matching, "game/Terrain_FlagsToTypeId_nm2.c"),  #g2
+            Object(Matching, "game/Terrain_TractionSlip.c"),  #g2
             Object(Matching, "game/ItemObject_SpawnWithAlias.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/Item_FireBall.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/Terrain_FlagsToDebugString.c", extra_cflags=["-Cpp_exceptions on", "-str reuse,readonly"]),  #g2
@@ -905,8 +897,6 @@ config.libs = [
             Object(Matching, "game/LapBanner.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/SeqMenuScene.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-lang=c++", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/FinalLapCoinJump_SetEnable.c"),
-            Object(Matching, "game/ShadowBillboard_Lerp.c", mw_version="GC/2.6"),
-            Object(Matching, "game/ShadowBillboard_Setters.c", mw_version="GC/2.6"),
             Object(Matching, "game/ShadowBillboard.c", mw_version="GC/2.6", extab_padding=b"", extra_cflags=["-sym on"]),
             Object(Matching, "game/JyugemuFlag.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
             Object(Matching, "game/JyugemuReverseFlag.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
@@ -1032,11 +1022,7 @@ config.libs = [
             Object(Matching, "game/ItemBox_ProcessPickup.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/ItemSelect_DrawUIHelperIfActive.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemSelect_Pending.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
-            Object(Matching, "game/clItemBox_StepFn_Debris.c"),
-            Object(Matching, "game/clItemBox_StepFn_Bobbing.c", extab_padding=b"\x00\x00"),
-            Object(Matching, "game/clItemBox_StepFn_PopOut.c", extab_padding=b"\x00\x00"),
-            Object(Matching, "game/clItemBox_ResetTimer_IsPickedUp.c"),
-            Object(Matching, "game/clItemBox.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
+            Object(Matching, "game/clItemBox.cpp", mw_version="GC/2.6", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
             Object(Matching, "game/clItemBoxManager.cpp", extab_padding=b"", mw_version="GC/2.0", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/MJObj_ColorFloat.c", extab_padding=b""),
             Object(Matching, "game/MJObj_InitMember.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
@@ -1442,7 +1428,7 @@ config.libs = [
             Object(Matching, "game/clFlowChara.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/clFlowCourse.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr", "-inline deferred", "-RTTI on", "-sym on"], mw_version="GC/2.6"),
             Object(Matching, "game/clSpriteViewer.cpp", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"], extab_padding=b""),
-            Object(Matching, "game/fn_801DC774.c"),
+            Object(Matching, "game/AIItemSlot_ResetAll.c"),
             Object(Matching, "game/G2DLoad.cpp", extab_padding=b"", extra_cflags=["-rostr","-RTTI on","-Cpp_exceptions on","-use_lmw_stmw on","-inline deferred"], mw_version="GC/2.6"),
             Object(Matching, "game/TextRenderer_Draw.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/clFlowBtPlease.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-i include/libc", "-sym on"]),
@@ -1473,7 +1459,7 @@ config.libs = [
             Object(Matching, "game/CardCharTable.c"),
             Object(Matching, "game/CardCharLookup.c", mw_version="GC/2.6"),
             Object(Matching, "game/CardCharLookup_tail.c"),
-            Object(Matching, "game/fn_80245704.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"], mw_version="GC/2.6"),
+            Object(Matching, "game/RenderOverlay_Draw.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"], mw_version="GC/2.6"),
             Object(Matching, "game/clMslDisp.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/G2DSprite_GetWrapSize.c"),
             Object(Matching, "game/clNameDisp.cpp", mw_version="GC/2.6", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
@@ -1593,7 +1579,7 @@ config.libs = [
             Object(Matching, "game/kartmove/KartMovement_SetReverse.c"),
             Object(Matching, "game/kartmove/KartMovement_CalcMaxSpeed.c"),
             Object(Matching, "game/kartmove/KartMovement_RotateByYaw.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/kartmove/fn_8019ADF4.c", extab_padding=b"", mw_version="GC/2.7"),
+            Object(Matching, "game/kartmove/KartMovement_AddHorizontalImpulse.c", extab_padding=b"", mw_version="GC/2.7"),
             Object(Matching, "game/kartmove/KartMovement_CalcCurrentSpeed.c", mw_version="GC/2.7"),
             Object(Matching, "game/kartmove/KartMovement_CalcSpeedWithCoinBonus.c", mw_version="GC/2.7"),
             Object(Matching, "game/kartmove/KartMovement_GetWheelDrop.c"),
@@ -1601,7 +1587,7 @@ config.libs = [
             Object(Matching, "game/kartmove/KartMovement_UpdateSuspension.c"),
             Object(Matching, "game/kartmove/KartMovement_PhysicsStep.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/kartmove/KartMovement_ApplyYaw.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/kartmove/fn_8019A9BC.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/kartmove/KartMovement_PitchUpAndLift.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/kartmove/KartMovement_UpdateGroundContact.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/sprite/Sprite.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/sprite/SprMgr_global.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
@@ -2193,7 +2179,7 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
         text = text.replace(target, target.replace("mwcc_sjis_extab", "mwcc_sjis_ctor_bridge"), 1)
     # Plain (no extab_padding) TUs that only need the symbol renames, e.g. to
     # give an anonymous initializer literal the global name another TU uses.
-    for tu in ("triforce/jvsio", "game/clItemBox_StepFn_Debris"):
+    for tu in ("triforce/jvsio",):
         target = f"build build\\GNLJ82\\src\\{tu.replace('/', chr(92))}.o: mwcc_sjis "
         if sys.platform != "win32":
             target = f"build build/GNLJ82/src/{tu}.o: mwcc_sjis "
