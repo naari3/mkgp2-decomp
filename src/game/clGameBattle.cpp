@@ -41,8 +41,6 @@ static VsVec s_vsProj;
 static VsVec s_vsScissor;
 
 /* ==== clGameBattle::clGameBattle ==== */
-#define g_gameMode g_gameMode_p3
-#define lbl_806D1050 lbl_806D1050_p3
 extern "C" {
 void DebugPrintf(const char *fmt, ...);
 void ItemUse_ResetAllKartUseSlots();
@@ -52,10 +50,10 @@ void RaceSlot_ResetAll();
 void SetSyncTarget(int);
 void VoiceSystem_Init();
 extern unsigned char g_finalLapCoinJumpEnabled;
-extern unsigned int g_gameMode;
+extern int g_gameMode;
 extern unsigned int g_spawnedKartCount;
 extern int BtMode_Init_data_806CF14C;
-extern unsigned int lbl_806D1050;
+extern int lbl_806D1050;
 extern unsigned char BtMode_Init_bss_806D130C;
 }
 
@@ -79,8 +77,6 @@ clGameBattle::clGameBattle()
     BtMode_Init_data_806CF14C = -1;
     BtMode_Init_bss_806D130C = 0;
 }
-#undef g_gameMode
-#undef lbl_806D1050
 
 /* ==== VSMode_Init ==== */
 /* VSMode_Init in C++. Layouts describe only the bytes this caller touches. */
