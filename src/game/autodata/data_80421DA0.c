@@ -7,7 +7,7 @@
 
 
 /* decl: SparkOffsets */
-float lbl_80421DA0[10] = {
+float g_superStarHandOffsets[10] = {
     0.0f, 0.5f, 0.0f, 0.0f, 2.6179934f, 0.0f, 0.0f, 3.0f,
     0.0f, 0.0f
 };

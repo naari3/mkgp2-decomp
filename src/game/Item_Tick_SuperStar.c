@@ -51,16 +51,16 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #endif
 extern void Vec3_Add_DestFirst(Vec *dst, void *a, void *b);
 extern void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
-extern unsigned int lbl_806CF3E8;
-extern float lbl_806CF3EC;
-extern float lbl_806CF3F0;
+extern unsigned int g_superStarSpriteClass;
+extern float g_superStarHandScale;
+extern float g_superStarSparkScale;
 extern const float lbl_806D69A8;
 extern const float lbl_806D69BC;
-extern SparkOffsets lbl_80421DA0;
+extern SparkOffsets g_superStarHandOffsets;
 
 static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets *offsets)
 {
-    Item_RenderHandheldByCharacter(self, offsets->hand, offsets->handRot, 1, lbl_806CF3EC);
+    Item_RenderHandheldByCharacter(self, offsets->hand, offsets->handRot, 1, g_superStarHandScale);
     switch (sub->launch) {
     case 1:
         sub->launch = 0;
@@ -85,12 +85,12 @@ static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets 
 
 void Item_Tick_SuperStar(ItemObject *self)
 {
-    SparkOffsets *offsets = &lbl_80421DA0;
+    SparkOffsets *offsets = &g_superStarHandOffsets;
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
     case 0:
-        SpriteSlot_InitNonLoop(&self->sprite, lbl_806CF3E8);
+        SpriteSlot_InitNonLoop(&self->sprite, g_superStarSpriteClass);
         self->sprite.alpha = lbl_806D69A8;
         sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
@@ -120,9 +120,9 @@ void Item_Tick_SuperStar(ItemObject *self)
         Vec pos;
         Vec3_Add_DestFirst(&pos, &self->position, &offsets->spark);
         if (self->sprite.animated) {
-            Effect_SparkSpray_PlaceChildren(sub->fx, pos, self->scale * lbl_806CF3F0, self->sprite.alpha);
+            Effect_SparkSpray_PlaceChildren(sub->fx, pos, self->scale * g_superStarSparkScale, self->sprite.alpha);
         } else {
-            Effect_SparkSpray_PlaceChildren(sub->fx, pos, self->scale * lbl_806CF3F0, lbl_806D69A8);
+            Effect_SparkSpray_PlaceChildren(sub->fx, pos, self->scale * g_superStarSparkScale, lbl_806D69A8);
         }
     }
     if (sub->timers[0]) (sub->timers[0])--;
