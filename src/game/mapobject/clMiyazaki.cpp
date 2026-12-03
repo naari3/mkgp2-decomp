@@ -221,10 +221,10 @@ Menu *DbgMenu_Push(const char *);
 void DbgMenu_AddItem(Menu *,const char *);
 void Clear__4MenuFv(Menu *);
 void DbgMenu_SetCallback(Menu *,void *);
-void fn_8017EB58();
+void MiyazakiConsole_OnNumberMenu();
 void MiyazakiConsole_FxPlayerMenu();
-void fn_8017D660();
-void fn_8017CE1C();
+void MapDebug_OnFileMenu();
+void MiyazakiConsole_OnCharacterMenu();
 void MiyazakiConsole_OpenVoicePlayer(unsigned int);
 void DMAChannelManager_Init();
 void PlayerData_Reset(void *,int);
@@ -234,7 +234,7 @@ void PlayerData_Reset(void *,int);
  * below the loop temps and swapped r29/r30/r31 (regfix diag, 11-09). */
 static inline void CreateNumberMenu(const char *name) {
     Menu *m=DbgMenu_Push(name);
-    DbgMenu_SetCallback(m,(void *)fn_8017EB58);
+    DbgMenu_SetCallback(m,(void *)MiyazakiConsole_OnNumberMenu);
     char text[16];
     for (int i=0;i<21;i++) {
         sprintf(text,lbl_806D91CC,i);
@@ -267,7 +267,7 @@ static inline void CreateSoundKindMenu(const char *s) {
 static inline bool ListStreamFiles(Menu *&m,const char *s) {
     m=DbgMenu_Push(s+0x7d0);
     if (m==0) return false;
-    DbgMenu_SetCallback(m,(void *)fn_8017D660);
+    DbgMenu_SetCallback(m,(void *)MapDebug_OnFileMenu);
     Clear__4MenuFv(m);
     DVDDir dir;
     DVDDirEntry entry;
@@ -375,7 +375,7 @@ extern "C++" int clMiyazaki_MenuCallback(unsigned int msg,void *,int cursor,int,
         case 4: {
             g_characterId=sub;
             Menu *m=DbgMenu_Push(lbl_806D9154);
-            DbgMenu_SetCallback(m,(void *)fn_8017CE1C);
+            DbgMenu_SetCallback(m,(void *)MiyazakiConsole_OnCharacterMenu);
             DbgMenu_AddItem(m,s+0x738);
             DbgMenu_AddItem(m,s+0x744);
             DbgMenu_AddItem(m,lbl_806D915C);
@@ -690,7 +690,7 @@ extern void clStream_setVolume(int slot, int vol);
 extern void DbgMenu_Pop(void);
 extern void DbgConsole_Printf(void *, char *, const char *, ...);
 
-int fn_8017EB58(int msg, int a1, int arg, int a3, int sub) {
+int MiyazakiConsole_OnNumberMenu(int msg, int a1, int arg, int a3, int sub) {
     int ofs;
     Node *node;
     void *dst;
@@ -1008,7 +1008,7 @@ static inline void MapDebugEditOrPrint(const char *base, clInputInterface *input
     }
 }
 
-extern "C++" void fn_8017DF00() {
+extern "C++" void MapDebug_UpdateEdit() {
     const char *base = lbl_80376220;
     if (lbl_806D1618 == 0 || lbl_806D1620 == 0) return;
     unsigned char right;
@@ -1111,7 +1111,7 @@ void Clear__4MenuFv(void *);
 void DbgMenu_SetCallback(void *, int (*)(int,int,unsigned int,int,unsigned int));
 void DbgMenu_Pop();
 void MiyazakiConsole_LoadCamera(const char *);
-void fn_8017DF00();
+void MapDebug_UpdateEdit();
 void OverlayText(int,int,int,const char *,...);
 void DbgConsole_Printf(int,int,const char *,...);
 void TransparentDraw_SortAndDispatch();
@@ -1128,14 +1128,14 @@ void DebugDraw_Line(Vec3f *,Vec3f *,int,int,int,int,int);
 void DebugDraw_Point(Vec3f *,int,int,int,int,int);
 }
 
-extern "C++" int fn_8017D660(int,int,unsigned int,int,unsigned int);
+extern "C++" int MapDebug_OnFileMenu(int,int,unsigned int,int,unsigned int);
 
 static inline void MapDebugListFiles(const char *base) {
                 void *menu = g_dbgMenuTop;
                 if (menu == 0) {
                     menu = DbgMenu_Push(base + 0x7D0);
                     if (menu == 0) return;
-                    DbgMenu_SetCallback(menu, fn_8017D660);
+                    DbgMenu_SetCallback(menu, MapDebug_OnFileMenu);
                 }
                 Clear__4MenuFv(menu);
                 DVDDir dir;
@@ -1208,7 +1208,7 @@ static inline void MapDebugDrawPath() {
                 }
 }
 
-extern "C++" int fn_8017D660(int event, int unused, unsigned int item, int unused2, unsigned int selection) {
+extern "C++" int MapDebug_OnFileMenu(int event, int unused, unsigned int item, int unused2, unsigned int selection) {
     const char *base = lbl_80376220;
     switch (event) {
     case 0:
@@ -1281,7 +1281,7 @@ extern "C++" int fn_8017D660(int event, int unused, unsigned int item, int unuse
         }
         lbl_806D162C = 0;
         return 0;
-    case 3: fn_8017DF00(); return 0;
+    case 3: MapDebug_UpdateEdit(); return 0;
     case 4:
         OverlayText(1,0,25,base + 0x7DC);
         switch (lbl_806D1628) {
@@ -1561,7 +1561,7 @@ static inline int SelectSubmenu(int item, int selection, const char *base) {
     return 0;
 }
 
-extern "C++" int fn_8017CE1C(int event, int unused, int item, int unused2, int selection) {
+extern "C++" int MiyazakiConsole_OnCharacterMenu(int event, int unused, int item, int unused2, int selection) {
     const char *base = lbl_80376220;
     switch (event) {
     case 0:

@@ -889,10 +889,7 @@ return 1;
 
 
 /* ==== game/KartItem_CancelIfNotForced.c (0x800404c4) ==== */
-typedef struct CancelFlag {
-unsigned char pad0[4];
-unsigned char active;
-} CancelFlag;
+#include "game/types/CancelFlag.h"
 typedef struct CancelKart {
 unsigned char pad000[0x174];
 unsigned char showAccessory;
@@ -1207,17 +1204,8 @@ return 1;
 /* ==== game/KartReaction.c (0x80040c24) ==== */
 typedef unsigned char u8;
 typedef int s32;
-typedef struct Quat {
-float x;
-float y;
-float z;
-float w;
-} Quat;
-typedef struct Vec3 {
-float x;
-float y;
-float z;
-} Vec3;
+#include "game/types/Quat.h"
+#include "game/types/Vec3.h"
 struct Vec3;
 typedef struct HSD_JObj HSD_JObj;
 struct HSD_JObj {
@@ -1907,11 +1895,7 @@ return root;
 }
 
 /* ==== game/KartDriver_Render.c (0x80042350) ==== */
-typedef struct Vec {
-float x;
-float y;
-float z;
-} Vec;
+#include "game/types/Vec.h"
 typedef unsigned long long ItemEffectMask;
 typedef struct ItemEffectBus {
 void *driver;

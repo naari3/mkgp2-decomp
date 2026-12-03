@@ -78,16 +78,7 @@ static const CoursePropData *sReverseProps[7] = {
 static const CoursePropData *sLongProps[3] = { &sNokoPata0Long, &sNokoPata1Long, 0 };
 static const CoursePropData *sLongReverseProps[3] = { &sNokoPata0LongRev, &sNokoPata1LongRev, 0 };
 
-class clKPChara : public clMapEffectParts {
-public:
-    clNormal3D *models[3];
-    clKPCharaData *nodes;
-
-    clKPChara();
-    virtual ~clKPChara();
-    virtual void Update();
-    virtual void Draw();
-};
+#include "game/types/clKPChara.h"
 
 /* Definitions in reverse address order: -inline deferred emits them backwards.
  * The three clKPCharaData Update functions are inline (weak), so their tables

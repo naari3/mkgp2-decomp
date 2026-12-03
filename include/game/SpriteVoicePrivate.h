@@ -87,11 +87,11 @@ typedef struct SpriteVoiceRaceEntry {
 } SpriteVoiceRaceEntry;
 extern SpriteVoiceRaceEntry g_raceEntryArray[8];
 extern int g_gameMode;
-extern short lbl_80496C54[14];
-extern short lbl_80496CF4[52];
+extern short g_characterVoices[14];
+extern short g_characterModeVoices[52];
 static inline short SpriteVoice_Select(int character, int id) {
-    short *normal = lbl_80496C54;
-    short *special = lbl_80496CF4;
+    short *normal = g_characterVoices;
+    short *special = g_characterModeVoices;
     short voice = 0x43;
     if (character > -1 && character < 13) {
         if (g_gameMode == 2) {

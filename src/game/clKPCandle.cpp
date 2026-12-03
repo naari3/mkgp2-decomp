@@ -7,14 +7,7 @@
 #include "game/types/clNormal3D.h"
 #include "game/types/clMapEffectParts.h"
 
-struct clKPCandle : clMapEffectParts {
-    virtual ~clKPCandle();
-    virtual void Update();
-    virtual void Draw();
-    clNormal3D *model;
-    HSD_JObj *chain;
-    clKPCandle(HSD_JObj *src);
-};
+#include "game/types/clKPCandle.h"
 
 extern "C" {
 extern char lbl_806D8B48[7];

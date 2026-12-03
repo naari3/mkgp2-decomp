@@ -26,7 +26,7 @@ typedef struct EffectModelRow {
 extern "C" {
 #endif
 extern ItemModelRow g_itemDescriptorTable[203];
-extern EffectModelRow lbl_8041BC00[152];
+extern EffectModelRow g_effectModelTable[152];
 #ifdef __cplusplus
 }
 #endif

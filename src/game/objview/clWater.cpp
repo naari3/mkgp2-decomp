@@ -1,9 +1,9 @@
 /*
  * 0x801954F4..0x80196028: clWater, the animated water models of the DK
  * courses (puddles, the jungle waterfall and its ripples, the dinosaur
- * course's ripples). Each model is a Group; each named joint of it an Item
+ * course's ripples). Each model is a WaterGroup; each named joint of it an WaterItem
  * that is drawn only when its bounding sphere is in view and whose texture
- * scrolls by the Item's speed.
+ * scrolls by the WaterItem's speed.
  *
  * One TU (was objview/fn_801954F4.c, fn_8019561C.c, fn_8019571C.c,
  * fn_801957AC.cpp, fn_80195A7C.cpp, MapWaterEffect_Init.c, fn_80195CD4.c,
@@ -13,7 +13,7 @@
  * 0x806CFCB0..0x806CFCC0 and .sdata2 0x806D9550..0x806D9560; the compiler
  * emits the class names, RTTI, base list and vtable.
  */
-#include "game/types/clMapEffectParts.h"
+#include "game/types/clWater.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/Vec3.h"
 
@@ -51,14 +51,14 @@ struct WaterModelParams {
     int count;
 };
 
-struct Item {
-    Item *next;
+struct WaterItem {
+    WaterItem *next;
     const WaterJointParams *params;
     HSD_JObj *jobj;
     Vec3 pos;
     float radius;
 
-    Item(const WaterJointParams *p, clNormal3D *model) {
+    WaterItem(const WaterJointParams *p, clNormal3D *model) {
         next = 0;
         jobj = 0;
         pos.x = 0.0f;
@@ -91,10 +91,10 @@ struct Item {
             HSD_JObjClearFlags(jobj, 0x10);
         }
     }
-    ~Item() {
+    ~WaterItem() {
         if (next) delete next;
     }
-    void Append(Item *item) {
+    void Append(WaterItem *item) {
         if (next != 0) {
             next->Append(item);
         } else {
@@ -109,18 +109,18 @@ struct Item {
     }
 };
 
-struct Group {
-    Group *next;
+struct WaterGroup {
+    WaterGroup *next;
     clNormal3D *model;
-    Item *items;
+    WaterItem *items;
 
-    Group(const WaterModelParams *p) {
+    WaterGroup(const WaterModelParams *p) {
         int i;
         next = 0;
         items = 0;
         model = new clNormal3D(p->model, 0);
         for (i = 0; i < p->count; i++) {
-            Item *it = new Item(&p->joints[i], model);
+            WaterItem *it = new WaterItem(&p->joints[i], model);
             if (items != 0) {
                 items->Append(it);
             } else {
@@ -128,12 +128,12 @@ struct Group {
             }
         }
     }
-    ~Group() {
+    ~WaterGroup() {
         if (next) delete next;
         if (items) delete items;
         if (model) delete model;
     }
-    void Append(Group *g) {
+    void Append(WaterGroup *g) {
         if (next != 0) {
             next->Append(g);
         } else {
@@ -142,26 +142,15 @@ struct Group {
     }
 };
 
-class clWater : public clMapEffectParts {
-public:
-    Group *groups;
-    int type; /* the cup */
-    unsigned char inside; /* the player is inside sBounds (cup 8) */
-
-    clWater();
-    virtual ~clWater();
-    virtual void Update();
-    virtual void Draw();
-    void DrawAll() {
-        Item *it;
-        Group *g;
-        for (g = groups; g != 0; g = g->next) {
-            for (it = g->items; it != 0; it = it->next) {
-                it->Draw();
-            }
+inline void clWater::DrawAll() {
+    WaterItem *it;
+    WaterGroup *g;
+    for (g = groups; g != 0; g = g->next) {
+        for (it = g->items; it != 0; it = it->next) {
+            it->Draw();
         }
     }
-};
+}
 
 /* Kart table every unit including the shared header carries (unused here). */
 static const float sKartTable[255] = {
@@ -244,7 +233,7 @@ clWater::clWater() {
     }
     if (params == 0 || count == 0) return;
     for (i = 0; i < count; i++) {
-        Group *g = new Group(&params[i]);
+        WaterGroup *g = new WaterGroup(&params[i]);
         if (groups) groups->Append(g);
         else groups = g;
     }
@@ -258,8 +247,8 @@ clWater::~clWater() {
 void clWater::Update() {
     void *kart;
     float (*m)[4];
-    Group *g;
-    Item *e;
+    WaterGroup *g;
+    WaterItem *e;
 
     if (type == 8) {
         if ((kart = g_playerRenderObj) != 0 && IsRaceStarted() == 1) {
@@ -276,8 +265,8 @@ void clWater::Update() {
             }
         }
     } else {
-        Item *e2;
-        Group *g2;
+        WaterItem *e2;
+        WaterGroup *g2;
         for (g2 = groups; g2 != 0; g2 = g2->next) {
             for (e2 = g2->items; e2 != 0; e2 = e2->next) {
             }
@@ -286,8 +275,8 @@ void clWater::Update() {
 }
 
 void clWater::Draw() {
-    Group *g;
-    Item *it;
+    WaterGroup *g;
+    WaterItem *it;
     if (type == 8) {
         if (inside == 1) {
             return;

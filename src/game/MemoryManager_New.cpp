@@ -13,7 +13,7 @@ extern "C" void DebugPrintf(const char *fmt, ...);
 extern "C" void *OSAllocFromHeap(void *heap, unsigned int size);
 extern "C" int snprintf(char *, unsigned long, const char *, ...);
 
-extern "C" unsigned char lbl_806D0FA1;
+extern "C" unsigned char g_memoryManagerReady;
 extern "C" void *__OSCurrHeap;
 extern "C" const char lbl_802E9D90[]; /* MemoryManager message pool */
 
@@ -33,7 +33,7 @@ extern "C" void *AllocArray(unsigned int size)
     char buf[0x200];
     void *ptr;
 
-    if (lbl_806D0FA1 == 0) {
+    if (g_memoryManagerReady == 0) {
         snprintf(buf, 0x200, strings + MM_STR_NO_INIT);
         DebugPrintf(buf);
         DebugPrintf(strings + MM_STR_STOP_REQUEST);
@@ -62,7 +62,7 @@ extern "C" void *Alloc(unsigned int size)
     char buf[0x200];
     void *ptr;
 
-    if (lbl_806D0FA1 == 0) {
+    if (g_memoryManagerReady == 0) {
         snprintf(buf, 0x200, strings + MM_STR_NO_INIT);
         DebugPrintf(buf);
         DebugPrintf(strings + MM_STR_STOP_REQUEST);

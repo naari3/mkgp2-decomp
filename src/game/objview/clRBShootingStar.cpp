@@ -1,18 +1,7 @@
 #include "game/objview/emitter_private.h"
 #include "game/types/clMapEffectParts.h"
 
-class clRBShootingStar : public clMapEffectParts {
-public:
-    virtual ~clRBShootingStar();
-    virtual void Update();
-    virtual void Draw();
-    clRBShootingStar(clNormal3D *);
-    clNormal3D *model, *billboard;
-    int count;
-    ViewMatrixParticle *matrices;
-    ViewBillboardParticle *particles;
-    int delay, randomIndex, variationIndex;
-};
+#include "game/types/clRBShootingStar.h"
 extern "C" {
 void MemoryManager_Free(void *);
 void Object_DtorWithGXSync(void *, int);

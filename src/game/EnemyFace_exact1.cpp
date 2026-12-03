@@ -2,17 +2,17 @@
 
 void TireSprite_Release() {
     for (int i = 0; i < 2; i++) {
-        if (lbl_806D05F8[i]) {
-            TEXReleasePalette(&lbl_806D05F8[i]);
-            lbl_806D05F8[i] = 0;
+        if (g_tireSpritePalettes[i]) {
+            TEXReleasePalette(&g_tireSpritePalettes[i]);
+            g_tireSpritePalettes[i] = 0;
         }
-        if (lbl_806D05F0[i]) {
-            MemoryManager_Free(lbl_806D05F0[i]);
-            lbl_806D05F0[i] = 0;
+        if (g_tireSpriteTextures[i]) {
+            MemoryManager_Free(g_tireSpriteTextures[i]);
+            g_tireSpriteTextures[i] = 0;
         }
-        if (lbl_806D0600[i]) {
-            MemoryManager_Free(lbl_806D0600[i]);
-            lbl_806D0600[i] = 0;
+        if (g_tireSpriteTluts[i]) {
+            MemoryManager_Free(g_tireSpriteTluts[i]);
+            g_tireSpriteTluts[i] = 0;
         }
     }
 }

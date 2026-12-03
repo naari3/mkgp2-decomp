@@ -20,7 +20,7 @@ typedef struct CommKartSlot {
     /* 0x26 */ unsigned char pad26[2];
 } CommKartSlot;
 
-/* one CPU kart's state, copied from lbl_806792D8 (0x18 bytes) */
+/* one CPU kart's state, copied from g_aiItemSlots (0x18 bytes) */
 typedef struct CommCpuSlot {
     /* 0x00 */ float pos[3];
     /* 0x0C */ float speed;

@@ -40,8 +40,8 @@ extern "C" void GameBoot_Init() {
     OperationClockState_Reset(&g_operationClock);
     OperationClockState_StartTick(&g_operationClock);
     lbl_806CEF68 = 1; lbl_806CEF69 = 0;
-    lbl_806D1124 = 0; g_backupAvailable = 1;
-    lbl_806D1114 = 0x708; lbl_806D1110 = 0;
+    g_backupWriteDelay = 0; g_backupAvailable = 1;
+    lbl_806D1114 = 0x708; g_frameCounter = 0;
     Backup_LoadFromMemoryOrInit();
     if (g_backupAvailable && g_backupBusy == 0) ClearBootStats();
     SnapshotBootBackup();
@@ -56,7 +56,7 @@ extern "C" void GameBoot_Init() {
             SnapshotBootBackup();
         }
         CreditMgr_ResetState(1);
-        lbl_806D1124 = 4;
+        g_backupWriteDelay = 4;
     } else CreditMgr_ResetState(0);
     SnapshotBootBackup();
     if (g_backupAvailable) ConfigureBootIP(&g_backupData, messages);

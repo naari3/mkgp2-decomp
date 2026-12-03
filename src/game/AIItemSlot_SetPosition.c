@@ -1,8 +1,8 @@
 #include "game/types/AIItemSlot.h"
 
-extern AIItemSlot lbl_806792D8[];
+extern AIItemSlot g_aiItemSlots[];
 extern void *memcpy(void *dst, const void *src, unsigned long n);
 
 void AIItemSlot_SetPosition(int idx, const void *src) {
-    memcpy(&lbl_806792D8[idx], src, 0xC);
+    memcpy(&g_aiItemSlots[idx], src, 0xC);
 }

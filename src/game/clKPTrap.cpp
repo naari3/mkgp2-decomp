@@ -90,7 +90,7 @@ void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void HSD_JObjDispAll(HSD_JObj *, int, int, int);
 void MapEffectFA_Draw(void *);
 extern int g_totalLaps;
-extern void *lbl_806D1138;
+extern void *g_specialFaceMesh;
 KartDriver *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(KartDriver *);
 unsigned char Contains__10ZoneVolumeFP4Vec3(void *, Vec3f *);
@@ -217,7 +217,7 @@ clKPTrap::~clKPTrap() {
     int i;
 
     if (model) {
-        Object_DtorWithGXSync(model, 1);
+        delete model;
     }
     if (entries) {
         for (i = 0; i < count; i++) {
@@ -272,7 +272,7 @@ void clKPTrap::Update() {
                 void *mesh;
                 int f;
                 e->state = 2;
-                mesh = SINGLETON_INSTANCE(lbl_806D1138);
+                mesh = SINGLETON_INSTANCE(g_specialFaceMesh);
                 for (f = 0; f < e->faceCount; f++) {
                     SpecialFaceMesh_AddFace(mesh, &e->faces[f]);
                 }

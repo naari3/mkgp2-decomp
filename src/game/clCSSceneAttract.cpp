@@ -3270,8 +3270,8 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     }
     RaceScene_LoadModeModel(this, this->mode);
     enum { ToonSmoke = 149, ToonSmokeS = 150 };
-    FileLoader_Open(lbl_8041BC00[ToonSmoke].archive);
-    FileLoader_Open(lbl_8041BC00[ToonSmokeS].archive);
+    FileLoader_Open(g_effectModelTable[ToonSmoke].archive);
+    FileLoader_Open(g_effectModelTable[ToonSmokeS].archive);
     for (i = 0; i < scriptCount; i++) {
         AttractScriptEntry *e = &script[i];
         int type = e->type;

@@ -1,0 +1,27 @@
+#ifndef GAME_TYPES_CLWCSNOW_H
+#define GAME_TYPES_CLWCSNOW_H
+
+#include "game/types/clMapEffectParts.h"
+
+#include "game/types/Vec3f.h"
+struct clNormal3D;
+struct ZoneVolume;
+struct ViewParticle;
+
+/* Falling snow (objview/clWCSnow.cpp). */
+struct clWCSnow : clMapEffectParts {
+    clNormal3D *model;
+    ZoneVolume *table;
+    ViewParticle *particles;
+    int delay;
+    unsigned char reset, enabled;
+    unsigned char pad16[2];
+    Vec3f position;
+    int randomX, randomY, randomParam, randomDelay;
+    clWCSnow();
+    virtual ~clWCSnow();
+    virtual void Update();
+    virtual void Draw();
+};
+
+#endif /* GAME_TYPES_CLWCSNOW_H */

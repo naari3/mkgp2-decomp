@@ -74,7 +74,7 @@ static inline void FrameBackup_CaptureCalibration(struct FrameBackup *backup,
 #pragma opt_common_subs off
 void FrameUpdate(void)
 {
-    if (lbl_806D1124 != 0 && --lbl_806D1124 <= 0) {
+    if (g_backupWriteDelay != 0 && --g_backupWriteDelay <= 0) {
         FrameBackup_CaptureCalibration(&g_backupData, (const unsigned short *)g_jvsOperatorBits);
         if (g_backupAvailable != 0 && g_backupBusy == 0) {
             BackupWriteSlot1(0, &g_backupData);
@@ -82,7 +82,7 @@ void FrameUpdate(void)
         }
     }
     if (lbl_806D1114 > 0) --lbl_806D1114;
-    ++lbl_806D1110;
+    ++g_frameCounter;
 }
 #pragma pop
 

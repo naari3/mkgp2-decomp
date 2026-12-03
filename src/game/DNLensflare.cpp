@@ -13,14 +13,7 @@ void operator delete(void *p) throw();
 
 #include "game/types/clLensFlare.h"
 
-struct clDNLensflare : clMapEffectParts {
-    clLensFlare *flares[4];
-
-    clDNLensflare();
-    virtual ~clDNLensflare();
-    virtual void Update();
-    virtual void Draw();
-};
+#include "game/types/clDNLensflare.h"
 
 struct KartRender;
 

@@ -159,17 +159,7 @@ struct Pair {
     const char *a, *b;
 };
 
-class clRipple : public clMapEffectParts {
-public:
-    clNormal3D *model;
-    float phase;
-    MorphNode *head;
-
-    clRipple();
-    virtual ~clRipple();
-    virtual void Update();
-    virtual void Draw();
-};
+#include "game/types/clRipple.h"
 
 static const char *sDayModel = "ripple.dat";
 static const Pair sDayPairs[3] = {

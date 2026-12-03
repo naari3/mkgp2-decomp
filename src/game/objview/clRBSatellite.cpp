@@ -59,15 +59,7 @@ static inline HSD_JObj *HSD_JObjGetNext(HSD_JObj *jobj) {
     return jobj->next;
 }
 
-class clRBSatellite : public clMapEffectParts {
-public:
-    HSD_JObj *root;
-    float angle;
-
-    clRBSatellite(HSD_JObj *root);
-    virtual ~clRBSatellite();
-    virtual void Update();
-};
+#include "game/types/clRBSatellite.h"
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 

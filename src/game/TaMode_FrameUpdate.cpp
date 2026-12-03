@@ -366,7 +366,7 @@ static inline void ApplyTimeAttackRaceParams() {
 clGameTimeAttack::clGameTimeAttack() {
     float startX, startY;
     HSD_RandSeedPtr = &TaMode_Init_bss_806D13CC;
-    *HSD_RandSeedPtr = lbl_806D1110;
+    *HSD_RandSeedPtr = g_frameCounter;
     g_gameMode = 1;
     SetSyncTarget(0x2a);
     g_isCommHost = 0;

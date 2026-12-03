@@ -11,20 +11,7 @@ struct ViewParticle {
     float x, y, depth, alpha;
     float speed, amplitude, angle, angularSpeed;
 };
-struct clWCSnow : clMapEffectParts {
-    clNormal3D *model;
-    ZoneVolume *table;
-    ViewParticle *particles;
-    int delay;
-    unsigned char reset, enabled;
-    unsigned char pad16[2];
-    Vec3f position;
-    int randomX, randomY, randomParam, randomDelay;
-    clWCSnow();
-    virtual ~clWCSnow();
-    virtual void Update();
-    virtual void Draw();
-};
+#include "game/types/clWCSnow.h"
 extern "C" {
 void CObj_LoadProjMatrix(void *, Vec3f *);
 void CObj_ApplyScissor(void *, Vec3f *);

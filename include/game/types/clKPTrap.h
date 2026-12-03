@@ -9,7 +9,7 @@
 struct DListQuadInfo { Vec3f vertex[4]; int flags; float value1, value2; };
 void *operator new(size_t);
 void operator delete(void *);
-struct clNormal3D { char opaque[0x5C]; clNormal3D(void *, int); };
+#include "game/types/clNormal3D.h"
 struct GrowDObj { char pad00[0xC]; void *pobj; };
 struct GrowFace { char data[0x34]; };
 #include "game/types/ZoneVolume.h"

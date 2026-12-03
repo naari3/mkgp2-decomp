@@ -81,7 +81,7 @@ public:
     unsigned char avoidanceEnabled,avoiding;
     char reserved9E[2];
     int cooldown;
-    unsigned char grounded,fieldA5;
+    unsigned char grounded,colliding;
     char reservedA6[2];
     PhysicsCollisionVec vectorA8,vectorB4;
     int collisionTimer,fieldC4,fieldC8;
@@ -94,8 +94,8 @@ public:
     char reserved139[3];
     float scale,lateralPosition,lateralWander;
     int wanderTimer,avoidanceMode,avoidanceTimer;
-    float field154;
-    int field158;
+    float runChanceRate;
+    int runChanceFrames;
     float avoidanceOffset;
     int selectedPath,previousSelectedPath;
     float field168;
@@ -162,7 +162,7 @@ clEnemyRunInterface::clEnemyRunInterface(int owner,int driver,int kart,int pathI
     turnStep=0.0f;
     avoiding=0;
     avoidanceEnabled=0;
-    fieldA5=0;
+    colliding=0;
     collisionTimer=0;
     grounded=1;
     collision.set(0.0f,0.0f,0.0f);
@@ -205,8 +205,8 @@ clEnemyRunInterface::clEnemyRunInterface(int owner,int driver,int kart,int pathI
     wanderTimer=0;
     avoidanceMode=-1;
     avoidanceTimer=0;
-    field154=0.0f;
-    field158=0;
+    runChanceRate=0.0f;
+    runChanceFrames=0;
     avoidanceOffset=0.0f;
     selectedPath=-1;
     previousSelectedPath=-1;
@@ -343,7 +343,7 @@ namespace unit_KartPhysics_GroundedMovement {
 /* Grounded AI movement, reconstructed from 0x801EED14..0x801EFFA4. */
 
 extern "C" {
-extern AIPairRecord lbl_806793D8[8];
+extern AIPairRecord g_aiPairRecords[8];
 extern void *g_courseData;
 extern const float lbl_806DA4FC;
 extern float lbl_806D1930, lbl_806D193C;
@@ -487,7 +487,7 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
     case -1: default:
         if (self->avoidanceTimer<=0) {
             void *lateral;
-            AIPairRecord *pair=&lbl_806793D8[self->kartId];
+            AIPairRecord *pair=&g_aiPairRecords[self->kartId];
             float magnitude=1.0f;
             if (pair->nearestKart>=0) {
                 float distance=pair->distanceSquared;
@@ -718,7 +718,7 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
     }
     float steering=heading;
     if (self->avoidanceEnabled) {
-        AIPairRecord *pair=lbl_806793D8+self->kartId;
+        AIPairRecord *pair=g_aiPairRecords+self->kartId;
         if (pair->avoidState!=2) steering=heading+AI_CalcRivalAvoidance((RivalAvoidanceState *)self);
     }
     if (self->steeringLock<=0) steering+=self->SteeringCorrection(steering);
@@ -787,7 +787,7 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
 namespace unit_AI_CalcRivalAvoidance {
 extern "C" {
 extern void *g_pathSystem;
-extern AIPairRecord lbl_806793D8[8];
+extern AIPairRecord g_aiPairRecords[8];
 extern const float lbl_806DA4E0,lbl_806DA4E8,lbl_806DA4EC,lbl_806DA4F0;
 extern const float lbl_806DA4E4;
 extern float lbl_806DA4F4,lbl_806DA4F8,lbl_806DA448;
@@ -819,7 +819,7 @@ static inline float normalizeRivalAngle(float angle) {
     return raiseRivalAngle(angle,-3.1415927f,6.2831855f);
 }
 static inline unsigned char findRival(RivalAvoidanceState *self,RivalAvoidanceCandidate &candidate) {
-    AIPairRecord *tracking=&lbl_806793D8[self->kartId];
+    AIPairRecord *tracking=&g_aiPairRecords[self->kartId];
     if(tracking->nearestKart<0) return 0;
     {
         RivalPathEntry *rival=PathManager_GetEntrySubStruct(g_pathSystem,tracking->nearestKart);
@@ -1751,9 +1751,9 @@ void fn_801EC9AC(clEnemyRunInterface *self) {
     float value;
     int id = EnemyRunChance_Pick(self->kartId);
     if (id != -1) {
-        self->field158 = EnemyRunChance_GetFrames(id);
+        self->runChanceFrames = EnemyRunChance_GetFrames(id);
         value = EnemyRunChance_GetRate(id);
-        self->field154 = ((value / lbl_806DA44C) / lbl_806DA44C) / lbl_806DA44C;
+        self->runChanceRate = ((value / lbl_806DA44C) / lbl_806DA44C) / lbl_806DA44C;
     }
 }
 
@@ -1861,7 +1861,7 @@ void PhysicsState_AddPush(clEnemyRunInterface *self, const float *v) {
 void PhysicsState_SetFlag188(clEnemyRunInterface *self, unsigned char v) { self->warped = v; }
 int PhysicsState_IsColliding(clEnemyRunInterface *self) {
     int result = 0;
-    if (self->fieldA5 != 0 || self->collisionTimer > 0) {
+    if (self->colliding != 0 || self->collisionTimer > 0) {
         result = 1;
     }
     return result;

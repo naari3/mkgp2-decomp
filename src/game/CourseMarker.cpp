@@ -18,13 +18,13 @@
 
 #include "game/types/MarkerPath.h"
 
-typedef struct Marker {
+typedef struct DKBirdMarker {
     int state;
     float t;
     float frame;
     Vec3f pos;
     float rotY;
-} Marker;
+} DKBirdMarker;
 
 #include "game/types/KartDriver.h"
 
@@ -65,15 +65,7 @@ static const MarkerPath sPaths[3] = {
 
 /* The flock of birds on the DK course: three markers that fly along a curve
  * when a kart comes close. */
-class clDKBirdB : public clMapEffectParts {
-public:
-    clDKBirdB();
-    virtual ~clDKBirdB();
-    virtual void Update();
-    virtual void Draw();
-    clNormal3D *model;
-    Marker *markers;
-};
+#include "game/types/clDKBirdB.h"
 
 void clMapEffectParts::Enable(bool) {}
 
@@ -81,7 +73,7 @@ clDKBirdB::clDKBirdB() {
     DebugPrintf(" CreateMapEffect : clDKBirdB\n");
     model = new clNormal3D(sModelName, 0);
     clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    markers = (Marker *)AllocArray(sizeof(Marker) * 3);
+    markers = (DKBirdMarker *)AllocArray(sizeof(DKBirdMarker) * 3);
     markers[0].state = 0;
     markers[1].state = 0;
     markers[2].state = 0;

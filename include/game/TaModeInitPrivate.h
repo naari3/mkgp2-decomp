@@ -92,7 +92,7 @@ extern const float lbl_806D4830, lbl_806D4834, lbl_806D4838, lbl_806D483C, lbl_8
 
 extern int *HSD_RandSeedPtr;
 extern int g_raceSceneContextSwitch;
-extern int lbl_806D1110;
+extern int g_frameCounter;
 extern int g_gameMode;
 extern unsigned char g_isCommHost;
 extern int g_spawnedKartCount;

@@ -1,25 +1,25 @@
 #include "game/types/GroupBonusRule.h"
 
-extern GroupBonusRule lbl_804E3644[];
+extern GroupBonusRule g_groupBonusRules[];
 extern const float FLOAT_defaultBonus;
 
 float GroupBonusRule_GetBonus(int idx) {
     if (idx < 0) {
         return FLOAT_defaultBonus;
     }
-    return lbl_804E3644[idx].bonus;
+    return g_groupBonusRules[idx].bonus;
 }
 
 int GroupBonusRule_GetMinCount(int idx) {
     if (idx < 0) {
         return 0;
     }
-    return lbl_804E3644[idx].minCount;
+    return g_groupBonusRules[idx].minCount;
 }
 
 float GroupBonusRule_GetRadius(int idx) {
     if (idx < 0) {
         return FLOAT_defaultBonus;
     }
-    return lbl_804E3644[idx].radius;
+    return g_groupBonusRules[idx].radius;
 }

@@ -12,15 +12,7 @@ void *AllocArray(unsigned long);
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
 }
-struct clMRAirShip : clMapEffectParts {
-    clNormal3D *object;
-    AirShipPathState *paths;
-    float rotation, phase, phase2;
-    clMRAirShip();
-    virtual ~clMRAirShip();
-    virtual void Update();
-    virtual void Draw();
-};
+#include "game/types/clMRAirShip.h"
 struct Path186Def {
     const char *joint[4];
     Vec3f *points;
