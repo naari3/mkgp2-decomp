@@ -7602,9 +7602,6 @@
     "__dt__11AISystemBoxFv": "dtor_801EC388",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "g_cupId_p4": "g_cupId",
-    "g_roundIndex_p4": "g_roundIndex",
-    "g_totalLaps_p4": "g_totalLaps",
     "AI_DecideAndUseItem_PairTracking_p4": "AI_DecideAndUseItem_PairTracking",
     "KartController_GetRenderObj_p5": "KartController_GetRenderObj",
     "KartController_GetRenderObj_p7": "KartController_GetRenderObj",
@@ -7618,9 +7615,7 @@
     "fn_801DE1B0_p16": "clEnemyParam4Player_Get",
     "KartController_GetRenderObj_p16": "KartController_GetRenderObj",
     "ThinkBox_Create_p16": "ThinkBox_Create",
-    "MemoryManager_TimedFree_p17": "MemoryManager_TimedFree",
-    "fn_801DE7C4_p18": "fn_801DE7C4",
-    "lbl_806D1920_p18": "lbl_806D1920"
+    "MemoryManager_TimedFree_p17": "MemoryManager_TimedFree"
   },
   "src/game/objview/clRBShootingStar.cpp": {
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
