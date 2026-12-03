@@ -3,12 +3,8 @@
 #include "game/types/clJobRunner.h"
 #include "game/MenuModeLane_private.h"
 #include "game/HudFlowPrivate.h"
-/* The three result flows (types/clResultType0N.h). Seen opaque here: the
- * full headers give clResultInterface two different private bases and cannot
- * be included together. */
-struct clResultType00 { char opaque[0x18]; clResultType00(); };
-struct clResultType01 { char opaque[0x18]; clResultType01(); };
-struct clResultType02 { char opaque[0x18]; clResultType02(); };
+#include "game/types/clResultType00.h"
+#include "game/types/clResultType02.h"
 extern "C" {
 extern unsigned char lbl_806D17F1, lbl_806D17F2;
 void CupRoundTable_GetInstance(); void CardSession_Reset();
@@ -32,9 +28,9 @@ struct clResult : clJobRunner {
         if(g_gameMode==0) mode=0; else if(g_gameMode==1) mode=1; else mode=2;
         int selected=mode;
         if(!scene) switch(selected) {
-        case 0: scene=(clSceneInterface *)new clResultType00; break;
-        case 1: scene=(clSceneInterface *)new clResultType01; break;
-        case 2: scene=(clSceneInterface *)new clResultType02; break;
+        case 0: scene=new clResultType00; break;
+        case 1: scene=new clResultType01; break;
+        case 2: scene=new clResultType02; break;
         }
     }
 };

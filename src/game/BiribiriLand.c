@@ -97,6 +97,7 @@ extern const BiribiriObstacleDesc BiribiriLand_rodata_80357F6C[9] = {
 
 C_REGION_END
 #pragma cplusplus on
+#include "game/types/clShadow.h"
 struct BiribiriScene {
     virtual ~BiribiriScene();
     virtual unsigned char IsReady();
@@ -120,8 +121,9 @@ public:
     virtual int Update();
     virtual void Draw();
     virtual ~clCGamePC();
-    void *car, *lakitu, *environment, *scene, *goalCamera, *camera;
-    BiribiriLight *lights;
+    void *car, *lakitu, *environment, *scene, *goalCamera;
+    clShadow *shadow;
+    HSD_LObj *lights;
     void *hud;
     unsigned char visible, brake, finished, success;
     int resultTimer;
@@ -584,7 +586,7 @@ extern void WeatherSystem_Dtor(void *, int);
 extern void HudManager_dtor(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
-extern unsigned int g_raceCamera;
+extern struct clShadow *g_raceCamera;
 extern unsigned int g_weatherSystem;
 extern unsigned int g_itemBoxManager;
 
@@ -628,7 +630,7 @@ static inline void BiribiriLightUnref(BiribiriLight *obj)
     if (obj && BiribiriRefDec(obj))
         BiribiriLightDelete(obj);
 }
-static inline void BiribiriCameraRelease(BiribiriVirtual *camera)
+static inline void BiribiriCameraRelease(clShadow *camera)
 {
     if (camera)
         delete camera;
@@ -659,7 +661,7 @@ clCGamePC::~clCGamePC()
         SetPlayerCarObject(0);
         delete (BiribiriCarVirtual *)self->car;
         g_raceCamera = 0;
-        BiribiriCameraRelease((BiribiriVirtual *)self->camera);
+        BiribiriCameraRelease(self->shadow);
         if (self->lights)
             BiribiriLightUnref(self->lights);
         CourseEnvironment_Dtor(self->environment, 1);
@@ -699,7 +701,7 @@ void SoundChannels_ClearAll(void);
 void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
-int HSD_LObjLoadDesc(void *desc);
+struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void ProcessSystemTick(int arg);
 void SoundDriver_GetOrCreate(int arg);
 int GetDisplayBufferIndex(void);
@@ -722,7 +724,6 @@ extern char __vt__7clCGame[];
 }
 
 struct BLInputManager { char data[0x37C]; BLInputManager(); };
-struct BLCamera { char data[0x2C]; BLCamera (float a, float b, int w, int h, int target); };
 struct BLCarObject {
     char data[0x118];
     BLCarObject(int disp, int chara, float x, float z, float yaw, int cc, int a, int b, int c, int d, int e);
@@ -805,7 +806,7 @@ clCGamePC::clCGamePC() {
     environment = 0;
     scene = 0;
     goalCamera = 0;
-    camera = 0;
+    shadow = 0;
     lights = 0;
     hud = 0;
     visible = 0;
@@ -826,10 +827,10 @@ clCGamePC::clCGamePC() {
     ItemObjectManager_Init();
     CourseObjectManager_Init();
     environment = new BLInputManager;
-    lights = (BiribiriLight *)HSD_LObjLoadDesc(GetCourseDataPtr());
-    camera = new BLCamera (1000.0f, 0.1f, 0x100, 0x100, (int)lights);
-    SetActiveCamera(0, camera);
-    *(void **)&g_raceCamera = camera;
+    lights = HSD_LObjLoadDesc(GetCourseDataPtr());
+    shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
+    SetActiveCamera(0, shadow);
+    g_raceCamera = shadow;
     ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr());
     lbl_806D12BC = 0;
