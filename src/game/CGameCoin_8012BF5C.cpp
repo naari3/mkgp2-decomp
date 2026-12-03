@@ -1,4 +1,5 @@
 #include "game/types/text_word.h"
+#include "game/types/ChallengeGoalCamera.h"
 
 /* Assertion strings used by the JObj helpers. */
 extern char lbl_806D7174[7];
@@ -193,7 +194,6 @@ extern void VfxSlotMgr_Shutdown(void);
 extern void VisualEffectHolder_Dtor(void *, int);
 extern void clRom_PurgeAll(void);
 extern void ZoneList_dtor(void *, int);
-extern void ChallengeGoalCamera_dtor(void *, int);
 extern void KartPreview_dtor(void *, int);
 extern void DestroyRumbleController(void);
 extern void WeatherSystem_Dtor(void *, int);
@@ -1986,7 +1986,6 @@ struct KPRival {
     KPRival(int chara, void *start);
 };
 #include "game/types/LakituStart.h"
-#include "game/types/ChallengeGoalCamera.h"
 #include "game/types/HUD.h"
 #include "game/types/WeatherSystem.h"
 struct KPShellPath { char data[0x20]; KPShellPath(); };
@@ -2374,7 +2373,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     SetCourseScene3D(0);
     delete scene;
     LakituStart_Dtor(lakitu, 1);
-    ChallengeGoalCamera_dtor(goalCam, 1);
+    delete goalCam;
     SetPlayerCarObject(0);
     KartDriver_Dtor(driver, 1);
     VisualEffectHolder_Dtor(tornado, 1);

@@ -1,4 +1,4 @@
-/* ChallengeGoalCamera_Init (0x80124CF4): creates the challenge goal
+/* ChallengeGoalCamera::ChallengeGoalCamera (0x80124CF4): creates the challenge goal
  * camera scene and starts its camera animation. */
 #include "game/DemoKartScene.h"
 
@@ -9,18 +9,15 @@ extern const float lbl_806D6EB0;
 extern const char lbl_80355978[];
 }
 
-struct ChallengeGoalCamera {
-    clACamera *scene;
-    float t;
-};
+#include "game/types/ChallengeGoalCamera.h"
 
-extern "C" ChallengeGoalCamera *ChallengeGoalCamera_Init(ChallengeGoalCamera *self)
+ChallengeGoalCamera::ChallengeGoalCamera()
 {
+    ChallengeGoalCamera *self = this;
     self->scene = new clACamera(lbl_80355978, lbl_806D6EAC, lbl_806D6EA8);
     clACamera *s = self->scene;
     if (s != 0) {
         s->Start(lbl_806D6EA8, lbl_806D6EB0);
     }
     self->t = lbl_806D6EA8;
-    return self;
 }

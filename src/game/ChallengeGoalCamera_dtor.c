@@ -1,25 +1,16 @@
 #pragma cplusplus on
 
-class Obj {
-public:
-    virtual ~Obj();
-};
+/* ChallengeGoalCamera::~ChallengeGoalCamera (0x80124C84): deletes the goal
+ * camera's clACamera. */
+#define CLACAMERA_EXTERN_DTOR
+#include "game/types/clACamera.h"
+#include "game/types/ChallengeGoalCamera.h"
 
-extern "C" void MemoryManager_TimedFree(void *p);
+void operator delete(void *p);
 
-struct Holder {
-    Obj *obj;
-};
-
-extern "C" Holder *ChallengeGoalCamera_dtor(Holder *self, short flag)
+ChallengeGoalCamera::~ChallengeGoalCamera()
 {
-    if (self != 0) {
-        if (self->obj != 0) {
-            delete self->obj;
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
+    if (scene != 0) {
+        delete scene;
     }
-    return self;
 }
