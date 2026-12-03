@@ -2539,7 +2539,7 @@ struct HUD36 { unsigned char opaque[36]; HUD36(); };
 #include "game/types/TireFX.h"
 #include "game/types/DriverTail.h"
 #include "game/types/KartDriver.h"
-struct ModelEntry { const char *file,*wheelA,*wheelB; };
+#include "game/types/KartModelFiles.h"
 #include "game/types/CharacterEntry.h"
 #include "game/types/JointMatrix.h"
 extern "C" {
@@ -2549,7 +2549,7 @@ extern const float lbl_806D264C,lbl_806D2650,lbl_806D2654,lbl_806D2658;
 int VoiceSystem_BindKartDriver(int,int,int,KartDriver*);
 extern const char *chara_mario_hand_fin_joint[];
 int HeapStats_DumpForTag(const char *,int);
-ModelEntry *GetKartModelNameEntry(int,int);
+KartModelFiles *GetKartModelNameEntry(int,int);
 CharacterEntry *GetCharacterDataEntry(int);
 void *GetRaceContextPtr(void);
 int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int);
@@ -2585,10 +2585,10 @@ extern const char *mario_cart_tire_rr_joint[];
 }
 extern "C"int KartDriver_Init(KartDriver *self,int id,int characterId,void *matrix,int slot,int unused,int mode) {
 int heap=HeapStats_DumpForTag((const char *)lbl_806D263C,0);
-ModelEntry *model=GetKartModelNameEntry(characterId,mode);
+KartModelFiles *model=GetKartModelNameEntry(characterId,mode);
 CharacterEntry *character=GetCharacterDataEntry(characterId);
 self->slot=id; self->chara=characterId;
-self->model=new Normal3D((void *)model->file,0);
+self->model=new Normal3D((void *)model->full,0);
 self->driver=new Normal3D((void *)character->file,0);
 self->animation=new Normal3D((void *)character->anim,0);
 self->other=new Normal3D((void *)character->other,0);
@@ -2700,7 +2700,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     int special=-1;
     if (g_cupId==14 && id==6) { characterId=0; special=(g_roundIndex>=4) ? 1 : 0; }
     int heap=HeapStats_DumpForTag((const char *)lbl_806D263C,0);
-    ModelEntry *model; CharacterEntry *character;
+    KartModelFiles *model; CharacterEntry *character;
     if (special>=0) {
         model=GetKartModelNameEntry(characterId,1);
         character=&specialEntries[special];
@@ -2709,7 +2709,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
         character=GetCharacterDataEntry(characterId);
     }
     self->slot=id; self->chara=characterId;
-    self->model=new Normal3D((void *)model->file,0);
+    self->model=new Normal3D((void *)model->full,0);
     self->driver=new Normal3D((void *)character->file,0);
     self->animation=new Normal3D((void *)character->anim,0);
     self->other=new Normal3D((void *)character->other,0);
@@ -2717,7 +2717,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     self->a22C=a8; self->airState=slot; self->raceSlot=(void *)slot; self->a24C=0;
     if (!self->model || !self->driver || !self->animation || !self->other) return 0;
     if (mode==2 || mode==3) { self->lodMid=0; self->lodFar=0; }
-    else { self->lodMid=new Normal3D((void *)model->wheelA,0); self->lodFar=new Normal3D((void *)model->wheelB,0); }
+    else { self->lodMid=new Normal3D((void *)model->mid,0); self->lodFar=new Normal3D((void *)model->low,0); }
     RaceSlot_SetDriverPtr((int)(unsigned long)self->raceSlot,self);
     if ((int)(unsigned long)self->raceSlot==g_kartStartSlot) self->forceDraw=1; else self->forceDraw=0;
     self->matrixSource=matrix;
