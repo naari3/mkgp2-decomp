@@ -32,21 +32,7 @@ C_REGION_END
 #pragma cplusplus on
 #pragma exceptions on
 
-#ifdef __MWERKS__
-typedef struct __va_list_struct {
-    char gpr;
-    char fpr;
-    char reserved[2];
-    char *input_arg_area;
-    char *reg_save_area;
-} __va_list[1];
-typedef __va_list va_list;
-
-#define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
-#define va_end(ap) ((void)0)
-#else
-#include <stdarg.h>
-#endif
+#include "game/types/va_list.h"
 
 #define TEXTMANAGER_EXTERN_CTOR
 #include "game/types/TextManager.h"
