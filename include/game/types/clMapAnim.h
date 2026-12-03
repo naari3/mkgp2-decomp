@@ -147,7 +147,7 @@ void PtrVec_InsertFill(void *, void *, unsigned int, const void *);
 void __destroy_arr(void *, void *, unsigned int, unsigned int);
 void __construct_array(void *, void *, void *, unsigned int, unsigned int);
 void *fn_80240764(TaskBucket *, short);
-void *fn_80241C08(TaskBucket *);
+void *TaskBucket_Init(TaskBucket *);
 void MapAnim_AddInstances(TaskBucket *, const ChildBinding *, int, void *);
 int MapAnim_LoadGroup(TaskBucket *, const char *, int, void *, const TrackGroup *);
 }

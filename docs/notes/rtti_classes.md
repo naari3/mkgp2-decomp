@@ -434,7 +434,7 @@ Nondeferred weak-copy exports are flushed by the normal CParser_ParseDeclaration
 ## r9_c5_20261112
 Source: Codex worker r9_c5_20261112 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-RULE (r9_c5, GC/1.3.2 verified; compiler-source model at pinned mweppc 919828d): vtable order is the class-action stack, not a universal base-first/deferred test. [CClass_MemberDef](https://github.com/doldecomp/mweppc/blob/919828d97d33d236da675824d43c5d57332afe74/src/compiler/frontend/CClass.c#L1940) queues a key-function class when its definition is parsed; [CParser_NewClassAction/GlobalCleanup](https://github.com/doldecomp/mweppc/blob/919828d97d33d236da675824d43c5d57332afe74/src/compiler/frontend/CParser.c#L3666) prepend/pop this stack, while inline-base vtables queue lazily through CInline_ObjectAddrRef callbacks. Ordinary deferred code uses a separate reverse-definition export list ([CInline_GenFunc/GenerateDeferredFuncs](https://github.com/doldecomp/mweppc/blob/919828d97d33d236da675824d43c5d57332afe74/src/compiler/frontend/CInline.c#L4375)). For DK/Coin, -inline deferred,noauto, ordinary methods in reverse target order, a non-inline DKCoin destructor and an inline CoinBase destructor give .data DK lists/vtable -> CoinBase weak vtable -> DKCoin list/vtable. The early weak destructor body is harmless because the existing strong native dtor_8012A5AC bridge remains separate and MWLD discards the copies. Names can be placed independently: the CRTTI dynamic_cast parser calls ConstructTypeInfoObject immediately, allocating the name before its recursive ancestor records/base lists. The approved marked uncalled CheckType member after icon positions seeds DK/JobRunner/clCGame names; explicit real log-string arrays then filenames follow; a second CheckType after filenames seeds CoinBase; DKCoin names/list arrive with its later class action. Reproduction: build/r9_c5_probe/order*.cpp separates declarations, key definitions and inline/deferred mode; Noko_probe.cpp has the right table order but wrong name pool; Noko_rtti_probe.cpp fixes pooling; Noko_members_probe.cpp removes the unnecessary local self and makes all seven native methods 100%. Final production owner is game/NokoNoko_801287F8.cpp; all 14 touched-TU methods, owned EH/data and full source-linked DOL verified, SHA-1 ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65. No new function pragma, table payload, or filler was used.
+RULE (r9_c5, GC/1.3.2 verified; compiler-source model at pinned mweppc 919828d): vtable order is the class-action stack, not a universal base-first/deferred test. [CClass_MemberDef](https://github.com/doldecomp/mweppc/blob/919828d97d33d236da675824d43c5d57332afe74/src/compiler/frontend/CClass.c#L1940) queues a key-function class when its definition is parsed; [CParser_NewClassAction/GlobalCleanup](https://github.com/doldecomp/mweppc/blob/919828d97d33d236da675824d43c5d57332afe74/src/compiler/frontend/CParser.c#L3666) prepend/pop this stack, while inline-base vtables queue lazily through CInline_ObjectAddrRef callbacks. Ordinary deferred code uses a separate reverse-definition export list ([CInline_GenFunc/GenerateDeferredFuncs](https://github.com/doldecomp/mweppc/blob/919828d97d33d236da675824d43c5d57332afe74/src/compiler/frontend/CInline.c#L4375)). For DK/Coin, -inline deferred,noauto, ordinary methods in reverse target order, a non-inline DKCoin destructor and an inline CoinBase destructor give .data DK lists/vtable -> CoinBase weak vtable -> DKCoin list/vtable. The early weak destructor body is harmless because the existing strong native dtor_8012A5AC bridge remains separate and MWLD discards the copies. Names can be placed independently: the CRTTI dynamic_cast parser calls ConstructTypeInfoObject immediately, allocating the name before its recursive ancestor records/base lists. The approved marked uncalled CheckType member after icon positions seeds DK/JobRunner/clCGame names; explicit real log-string arrays then filenames follow; a second CheckType after filenames seeds CoinBase; DKCoin names/list arrive with its later class action. Reproduction: build/r9_c5_probe/order*.cpp separates declarations, key definitions and inline/deferred mode; Noko_probe.cpp has the right table order but wrong name pool; Noko_rtti_probe.cpp fixes pooling; Noko_members_probe.cpp removes the unnecessary local self and makes all seven native methods 100%. Final production owner is game/clCGameDK.cpp; all 14 touched-TU methods, owned EH/data and full source-linked DOL verified, SHA-1 ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65. No new function pragma, table payload, or filler was used.
 
 ## r9_c5_20261112
 Source: Codex worker r9_c5_20261112 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1220,7 +1220,7 @@ clMapEffectParts` (the rising bubbles of the Rainbow course) and replaced
   `Vec3` is a `#pragma cplusplus off` typedef (a C aggregate). A C++ struct
   copies it member by member with float loads, 4 bytes longer.
 - The RainLens helpers at 0x8018D64C..0x8018D968 (`fn_8018D64C.c`,
-  `fn_8018D6F0.c`, `fn_8018D7CC.c`, `fn_8018D82C.cpp`, "rain_l.dat") are not
+  `fn_8018D6F0.c`, `fn_8018D7CC.c`, `RainScreen_Ctor.cpp`, "rain_l.dat") are not
   part of this unit: put in it, they move its `.rodata` by 4. They belong to
   the TU before (clDKRain, `fn_8018D068.cpp`), whose `.rodata` ends at
   0x80377F6C; the bubble unit starts 16-aligned at 0x80377F70.
@@ -1733,7 +1733,7 @@ records) and `.sdata2` 806D7378..380 (the "clCGame" name); the tails
 - "clCGame" has to be owned (.sdata2 carve + plain rename). An `extern:` rename
   shifts the ctor's extab by 4 in the link (same as clCGameDK, r9_c5).
 
-### clCGameKP + clCGameKPCoin (CGameCoin_8012BF5C.cpp, GC/1.3.2, 2026-12-01)
+### clCGameKP + clCGameKPCoin (clCGameKP.cpp, GC/1.3.2, 2026-12-01)
 
 The Koopa coin challenge and its coin shots. `clCGame : clJobRunner` (local
 copy as in RivalRun/NokoNoko), `clCGameKP : clCGame` (Update =
@@ -2011,7 +2011,7 @@ vtable), `.sdata` 0x806CF5F0..0x806CF60C (the glow offset, then the three
 records) and `.sdata2` 0x806D7318..0x806D7320 ("clCGame", an 8-byte string,
 goes to `.sdata2`). Every function kept its size on the first compile.
 
-- clCGame is declared as in `NokoNoko_801287F8.cpp` (key elsewhere,
+- clCGame is declared as in `clCGameDK.cpp` (key elsewhere,
   `__vt__7clCGame` renamed to `__vt__7clCGame`, `__dt__7clCGameFv` to
   `__dt__7clCGameFv`); the compiler-written deleting destructor reproduces the
   old hand-written Destroy exactly.
@@ -2517,7 +2517,7 @@ base lists, RTTI records and names, clCarObject's `this -= 12` thunks and
 the weak `teSingleton<clCollPlayer>` destructor. main.dol unchanged.
 
 - `class clCarObject : public clItemBoxResponder, clHitReaction` (bases as
-  in `clEnemyThink.cpp`; clItemBoxResponder is keyed in dtor_80060024.cpp,
+  in `clEnemyThink.cpp`; clItemBoxResponder is keyed in clItemBoxResponder_Dtor.cpp,
   clHitReaction in WarpZone_Dtor.cpp). The bases' slots are named as in
   clEnemyThink, with clHitReaction's Method1 called PlayHitSE here.
 - **Key function and the appended overriders.** The overriders of the

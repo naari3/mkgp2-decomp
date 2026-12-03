@@ -186,7 +186,7 @@ extern unsigned int ResCtrl_Init[];
 extern unsigned int __vt__7clCGame[];
 extern void *__vt__15clCGameCoinBase[];
 extern void *__vt__13clCGameDKCoin[];
-extern void dtor_8012A5AC();
+extern void __dt__15clCGameCoinBaseFv();
 struct LNode *LinkedNode_GetField10_OrFallback(void *o, int idx);
 void Object_RenderJObjEx(void *o, void *node, int mask);
 void Object_RenderJObjTree(void *o, int mask);

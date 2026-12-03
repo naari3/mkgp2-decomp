@@ -658,7 +658,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/ItemBox_8016CC04.cpp": {
+  "src/game/clKPBubble.cpp": {
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
     "PushTransform__9GXChannelFPA4_f": "GXChannel_PushTransform",
     "__dt__9GXChannelFv": "GXChannel_Dtor",
@@ -4598,7 +4598,7 @@
     "@80": "@eti_800252A4",
     "@79": "@etb_8000DE74"
   },
-  "src/game/NokoNoko_801287F8.cpp": {
+  "src/game/clCGameDK.cpp": {
     "s_iconPos": "NkIconPositions",
     "s_lakituFile": "NkLakituFilename",
     "s_coinFile": "NkCoinFilename",
@@ -4617,7 +4617,7 @@
     "__ct__13WeatherSystemFUc": "WeatherSystem_Init",
     "__nw__FUl": "Alloc",
     "__dt__8NkVelVecFv": "dtor_80036E40",
-    "__dt__15clCGameCoinBaseFv": "dtor_8012A5AC",
+    "__dt__15clCGameCoinBaseFv": "__dt__15clCGameCoinBaseFv",
     "__RTTI__15clCGameCoinBase": "lbl_806CF560",
     "__RTTI__13clCGameDKCoin": "data_8048E200_data_806CF568",
     "CheckType__9clCGameDKFP11clJobRunner": "PrintTypeNames__9clCGameDKFv",
@@ -4642,7 +4642,7 @@
   "src/game/KartPreview_ctor.cpp": {
     "__ct__10KartTireFXFiiP4JObjP4JObjP4JObjP4JObj": "KartTireFX_Ctor"
   },
-  "src/game/CGameCoin_8012BF5C.cpp": {
+  "src/game/clCGameKP.cpp": {
     "@118": "@etb_8000C730",
     "@119": "@eti_80024A58",
     "@180": "@etb_8000C748",
@@ -4673,7 +4673,7 @@
     "__dt__9GXChannelFv": "GXChannel_Dtor",
     "Update__9clCGameKPFv": "CGameCoin_Update",
     "Draw__9clCGameKPFv": "CGameCoin_Draw",
-    "__dt__15clCGameCoinBaseFv": "dtor_8012A5AC",
+    "__dt__15clCGameCoinBaseFv": "__dt__15clCGameCoinBaseFv",
     "Update__13clCGameKPCoinFv": "CoinParticle_Update",
     "Draw__13clCGameKPCoinFv": "CoinParticle_Draw",
     "__ct__12InputManagerFv": "InputManager_Init",
@@ -4689,7 +4689,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/SuikaBall_801313D0.cpp": {
+  "src/game/clCGameMR.cpp": {
     "__ct__12InputManagerFv": "InputManager_Init",
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
     "__ct__3HUDFi": "HUD_Init",
@@ -4707,7 +4707,7 @@
     "__vt__15clCGameCoinBase": "extern:__vt__15clCGameCoinBase",
     "__RTTI__15clCGameCoinBase": "data_8048E200_data_806CF5E0",
     "__RTTI__13clCGameMRCoin": "data_8048E200_data_806CF5E8",
-    "__dt__15clCGameCoinBaseFv": "dtor_8012A5AC",
+    "__dt__15clCGameCoinBaseFv": "__dt__15clCGameCoinBaseFv",
     "@428": "lbl_80357A54",
     "@430": "lbl_80357A60",
     "@431": "extern:lbl_806D7278",
@@ -6584,7 +6584,7 @@
     "@138": "@etb_800084A0",
     "@139": "@eti_80021440"
   },
-  "src/game/TwoSubDtor_Pending_80064f58.cpp": {
+  "src/game/C7SpeedOwners_Dtor.cpp": {
     "__dt__13C7SpeedOwnersFv": "TwoSubDtor_Pending_80064f58",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@42": "@etb_80007F3C",
@@ -7066,7 +7066,7 @@
   "src/game/kartmove/KartMovement_CollisionUpdate.cpp": {
     "__dt__12CollisionVecFv": "dtor_80036E40"
   },
-  "src/game/mapobject/fn_8017A68C.cpp": {
+  "src/game/mapobject/SwitchList_Ctor.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@4": "global:lbl_80371E98",
@@ -7292,7 +7292,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/fn_80244524.cpp": {
+  "src/game/clMrrItem.cpp": {
     "Set__14clFloatCounterFffs": "Tween_Set",
     "Value__14clFloatCounterFv": "Tween_GetValue",
     "Value__12clIntCounterFv": "TweenI_GetValue",
@@ -7442,7 +7442,7 @@
     "__ct__10MetricSlotFv": "MetricsTable_DefaultSlotInit",
     "@5": "global:MetricsTable_Init_bss_805985A8"
   },
-  "src/game/auto_800A8F4C_block.c": {
+  "src/game/WarpZone_FindContainingOBB.c": {
     "__dt__12WarpZoneListFv": "dtor_800AA69C",
     "__ct__11WarpDashMgrFiUcUcUc": "WarpDashMgr_Init",
     "__ct__8WarpZoneFP8WarpNode": "WarpZone_CalcEdgeVectors",
@@ -7543,11 +7543,11 @@
     "@440": "@etb_80017B24",
     "@441": "@eti_800292B8"
   },
-  "src/game/CourseObjects_80138CE4.cpp": {
+  "src/game/CourseObjects_Activate.cpp": {
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
     "__dt__9GXChannelFv": "GXChannel_Dtor"
   },
-  "src/game/objview/fn_8018D82C.cpp": {
+  "src/game/objview/RainScreen_Ctor.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -9210,7 +9210,7 @@
     "@7": "@etb_80005F18",
     "@8": "@eti_8001FBC8"
   },
-  "src/game/dtor_80060024.cpp": {
+  "src/game/clItemBoxResponder_Dtor.cpp": {
     "__ct__18clItemBoxResponderFPf": "clItemBoxResponder_Ctor",
     "__RTTI__18clItemBoxResponder": "clItemBoxResponder_data_806CEEB8",
     "__dl__FPv": "MemoryManager_TimedFree",

@@ -14,7 +14,7 @@
     "dtor_80038E30",
     "SharedPtr_Init"
   ],
-  "src/game/CGameCoin_8012BF5C.cpp": [
+  "src/game/clCGameKP.cpp": [
     "clCGameKP_DrawRace",
     "CGameCoin_Draw",
     "CGameCoin_Update",
