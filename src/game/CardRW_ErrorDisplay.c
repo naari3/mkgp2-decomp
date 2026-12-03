@@ -8,7 +8,7 @@ extern const char lbl_806D2D50[4];
 extern const char lbl_806D2D54[4];
 extern const char lbl_806D2D58[4];
 
-unsigned char CardRW_ErrorDisplay(CardRWTestPage *self, unsigned char draw,
+unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
                                   unsigned char retry, unsigned char recover)
 {
     const char *strings = lbl_8030E598;

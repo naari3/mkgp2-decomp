@@ -2192,8 +2192,6 @@
   "src/game/CardRW_ErrorDisplay.c": {},
   "src/game/HUD_RegisterOverlay.c": {},
   "src/game/HUD_Init.c": {
-    "@17": "@etb_8001F158",
-    "@18": "@eti_8002BA60",
     "__ct__11HUDInitViewFi": "HUD_Init",
     "__vt__11HUDListBase": "lbl_804ECAC0",
     "__vt__7HUDList": "__vt__14clCTaskManager",
