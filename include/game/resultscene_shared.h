@@ -180,26 +180,8 @@ extern void ConfettiField_Draw(void *p);
 extern void SpriteHandle_DrawSingleLayer(int i);
 }
 
-struct clCSSceneEnding : clSceneInterface {
-    struct clTaskInterface;
-    clCSSceneEnding(int c) {
-        cup = c;
-        xc = 0;
-        obj = 0;
-        g_cupId = 0;
-        if (cup < 0 || cup > 5) {
-            DebugPrintf("ERROR:csSceneEndeing  EndeingID is outside the range!!\n");
-            cup = 0;
-        }
-    }
-    virtual ~clCSSceneEnding();
-    virtual void Destroy();
-    virtual void Update();
-    virtual void Draw();
-    int cup;
-    int xc;
-    VObj *obj;
-};
+#define CLCSSCENEENDING_INLINE_CTOR
+#include "game/types/clCSSceneEnding.h"
 
 
 
@@ -238,18 +220,9 @@ struct ResultBuf2 : ResultBufMid {
 
 
 
-struct ResultInnerBase {
-    char pad[0x14];
-};
 
-struct ResultInner : ResultInnerBase {
-    virtual ~ResultInner();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-};
+
+
 
 extern "C" {
 extern void Sprite_Destroy(void *s, int flag);
@@ -257,23 +230,9 @@ extern void ConfettiField_dtor(void *p, int flag);
 extern void SpriteHandle_ResetAll(void);
 }
 
-struct clCSSceneEnding::clTaskInterface {
-    virtual ~clTaskInterface();
-    virtual void Update();
-    virtual void Draw();
-    virtual int IsFinished();
-};
 
-struct clAccoladeTask : clCSSceneEnding::clTaskInterface {
-    virtual ~clAccoladeTask();
-    virtual void Update();
-    virtual void Draw();
-    virtual int IsFinished();
-    char pad4[0x1c - 4];
-    void *p1c;
-    ResultInner *inner;
-    void *sprite;
-};
+
+
 
 
 
@@ -283,15 +242,7 @@ extern "C" void ClSound_Stop(int id);
 
 
 
-struct clMessageTask : clCSSceneEnding::clTaskInterface {
-    virtual ~clMessageTask();
-    virtual void Update();
-    virtual void Draw();
-    virtual int IsFinished();
-    int idx;
-    char pad8[0x6c - 8];
-    SpriteHolder spr;
-};
+
 
 
 
@@ -327,51 +278,9 @@ struct ResultKarts {
     }
 };
 
-struct ResCtrlR {
-    ResCtrlR();
-    ~ResCtrlR() {}
-    int id;
-    int pad4;
-    int mode;
-    int padc;
-    unsigned char enable;
-    unsigned char pad11[3];
-    float x;
-    float y;
-    float z;
-    float u;
-    float v;
-    char pad28[0x34 - 0x28];
-    int c0;
-    int c1;
-    int c2;
-    int c3;
-    char pad44[0x58 - 0x44];
-};
+#include "game/types/ResCtrl.h"
 
-struct clStaffrollTask : clCSSceneEnding::clTaskInterface {
-    clStaffrollTask(int idx);
-    virtual ~clStaffrollTask();
-    virtual void Update();
-    virtual void Draw();
-    virtual int IsFinished();
-    int mode;
-    int half;
-    int idx;
-    float timer;
-    unsigned char started;
-    char pad15[3];
-    int x18;
-    float wait;
-    int x20;
-    float x24;
-    float fade;
-    ResultKarts *karts;
-    char *buf;
-    ResultPair *pair;
-    ResCtrlR r38;
-    ResCtrlR r90;
-};
+
 
 
 
@@ -452,22 +361,9 @@ struct clCSPartsGetTitle : clCTaskInterface {
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 
-struct ResultPartE608Sprite {
-    char pad[0x20];
-    float alpha;
-};
 
-struct ResultPartE608 {
-    void *vt;
-    int idx;
-    int timer;
-    int phase;
-    unsigned char done;
-    char pad11[0x48 - 0x11];
-    unsigned int col[4];
-    char pad58[0x6c - 0x58];
-    ResultPartE608Sprite *spr;
-};
+
+
 
 extern "C" {
 extern void *GetInputManager(void);
@@ -513,19 +409,10 @@ typedef struct {
 } Obj8015CD40;
 
 
-typedef struct {
-    char pad0[0x10];
-    int state;
-} Obj8015E1D4;
 
 
-typedef struct {
-    char pad0[0x10];
-    unsigned char mode;
-    char pad11[3];
-    char sub[0x6c - 0x14];
-    void *p6c;
-} Obj8015E804;
+
+
 
 
 
@@ -540,18 +427,7 @@ clSceneInterface *clCSSceneGetTitle_Create(void) ;
 
 clSceneInterface *clCSSceneEnding_Create(int cup) ;
 
-typedef struct {
-    char pad0[0x10];
-    int stage;
-    char pad14[4];
-    unsigned char on;
-    char pad19[3];
-    void *p1c;
-    ResultInner *inner;
-    void *p24;
-    char res28[0x80 - 0x28];
-    char res80[4];
-} Obj8015E48C;
+
 
 
 extern void SpritePairOwner_Draw(void *p);
@@ -565,8 +441,8 @@ extern void fn_801678FC(int mode, float r, float g, float b, float a);
 
 
 
-extern void ResCtrl_Clear(ResCtrlR *r);
-extern void SpriteHandle_DrawOnce_r(ResCtrlR *r, int n);
+extern void ResCtrl_Clear(ResCtrl *r);
+extern void SpriteHandle_DrawOnce_r(ResCtrl *r, int n);
 extern const float lbl_806D87CC;
 extern const float lbl_806D87D0;
 extern const float lbl_806D87D4;
@@ -881,7 +757,7 @@ extern const char *get_title_name(void *, int, unsigned char, int, int);
 extern const char *get_title_name_global(void *);
 extern void SpriteGroup_CreateOrInit(void **, const char *, int, float, float);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *, int, int);
-extern void *SpriteHandle_CreateDefault(ResCtrlR *, int);
+extern void *SpriteHandle_CreateDefault(ResCtrl *, int);
 extern void SpriteHandle_SetActiveFlag(void *, int);
 extern void SpriteHandle_SetPos(void *, float, float);
 extern void SpriteHandle_RecomputeCull(void *);
@@ -1153,25 +1029,25 @@ struct ResultFade {
         xb4 = 0;
         xb8 = 0;
         half = h;
-        a.enable = 1;
+        a.flag = 1;
         a.x = lbl_806D86AC;
         a.y = lbl_806D86B0;
         a.z = lbl_806D8674;
-        a.c0 = -0x100;
-        a.c1 = -0x100;
-        a.c2 = -0x100;
-        a.c3 = -0x100;
-        b.enable = 1;
+        a.colors[0] = -0x100;
+        a.colors[1] = -0x100;
+        a.colors[2] = -0x100;
+        a.colors[3] = -0x100;
+        b.flag = 1;
         b.x = lbl_806D86AC;
         b.y = lbl_806D86B0;
         b.z = lbl_806D8674;
-        b.c0 = -0x100;
-        b.c1 = -0x100;
-        b.c2 = -0x100;
-        b.c3 = -0x100;
+        b.colors[0] = -0x100;
+        b.colors[1] = -0x100;
+        b.colors[2] = -0x100;
+        b.colors[3] = -0x100;
     }
-    ResCtrlR a;
-    ResCtrlR b;
+    ResCtrl a;
+    ResCtrl b;
     int xb0, xb4, xb8;
     int half;
 };
