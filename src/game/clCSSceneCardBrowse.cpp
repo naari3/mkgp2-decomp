@@ -396,7 +396,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     panel2 = clMnPedalSprTask_Create(2,0,0);
     panel2->SetPos(lbl_806D85D8,lbl_806D85DC);
     badge = new clCSPartsPageChange;
-    badge->mode = 0; badge->SetPos(lbl_806D85E0,lbl_806D85DC);
+    badge->obj = 0; badge->SetPos(lbl_806D85E0,lbl_806D85DC);
     prompt = new clCSPartsPedal;
     item = new clCSPartsHandle(0);
     character = (signed char)player->variant;
@@ -473,16 +473,16 @@ clCSSceneCardBrowse::~clCSSceneCardBrowse() {
         ((VObj *)panel2)->Update();
     }
     if (badge) {
-        delete (VObj14 *)badge;
+        delete badge;
     }
     if (prompt) {
-        delete (VObj14 *)prompt;
+        delete prompt;
     }
     if (item) {
-        delete (VObj14 *)item;
+        delete item;
     }
     if (extraItem) {
-        delete (VObj14 *)extraItem;
+        delete extraItem;
     }
     if (driver) {
         delete (VObj *)driver;
@@ -1095,11 +1095,11 @@ void clCSSceneCardBrowse::Update()
     Draw2D_Sprite(0, lbl_806D83A8, lbl_806D83AC, 0x63f, 0);
     ((DrawObj *)panel)->v10();
     ((DrawObj *)panel2)->v10();
-    ((Widget *)badge)->Update();
-    ((Widget *)badge)->Draw();
-    ((Widget *)prompt)->Update();
-    ((Widget *)item)->Update();
-    ((Widget *)extraItem)->Update();
+    badge->Update();
+    badge->Draw();
+    prompt->Update();
+    item->Update();
+    extraItem->Update();
     switch (state) {
     case 0:
         timer += lbl_806D83B0;

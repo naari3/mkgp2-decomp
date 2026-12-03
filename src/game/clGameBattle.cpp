@@ -123,21 +123,6 @@ clGameBattle::clGameBattle()
 #define SetCourseScene3D SetCourseScene3D_p2
 #define SetPlayerCarObject SetPlayerCarObject_p2
 #define SetResourceLoadingFlag SetResourceLoadingFlag_p2
-#define VSAI VSAI_p2
-#define VSCamera VSCamera_p2
-#define VSCar VSCar_p2
-#define VSCollision VSCollision_p2
-#define VSFinalLap VSFinalLap_p2
-#define VSFinalObject VSFinalObject_p2
-#define VSFlag VSFlag_p2
-#define VSHud VSHud_p2
-#define VSInput VSInput_p2
-#define VSItems VSItems_p2
-#define VSLakitu VSLakitu_p2
-#define VSPath VSPath_p2
-#define VSReverse VSReverse_p2
-#define VSScene VSScene_p2
-#define VSWeather VSWeather_p2
 #define g_carObjects g_carObjects_p2
 #define g_itemSelects g_itemSelects_p2
 #define g_playerRenderObj g_playerRenderObj_p2
@@ -573,21 +558,6 @@ void VSMode_Init(void* self_)
 #undef SetCourseScene3D
 #undef SetPlayerCarObject
 #undef SetResourceLoadingFlag
-#undef VSAI
-#undef VSCamera
-#undef VSCar
-#undef VSCollision
-#undef VSFinalLap
-#undef VSFinalObject
-#undef VSFlag
-#undef VSHud
-#undef VSInput
-#undef VSItems
-#undef VSLakitu
-#undef VSPath
-#undef VSReverse
-#undef VSScene
-#undef VSWeather
 #undef delete
 #undef g_carObjects
 #undef g_itemSelects

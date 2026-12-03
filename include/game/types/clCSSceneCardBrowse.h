@@ -3,15 +3,9 @@
 #include "game/PlayerDataProgressPrivate.h"
 #include "game/types/clSceneInterface.h"
 struct SelectPanel { char prefix[0x1c]; float x,y; void SetPos(float a,float b) { x=a; y=b; } };
-/* Views of the parts the browser creates (their classes are in
- * game/types/clCSPartsPedal.h and game/KartPreview.c). */
-struct clCSPartsPageChange {
-    int mode; int pad_4; float x,y; char tail[0x10];
-    clCSPartsPageChange();
-    void SetPos(float a,float b) { x=a; y=b; }
-};
-struct clCSPartsPedal { char data[0x20]; clCSPartsPedal(); };
-struct clCSPartsHandle { char data[0x20]; clCSPartsHandle(int); };
+#define CLCSPARTS_EXTERN_DTOR
+#include "game/types/clCSPartsPedal.h"
+/* View of the kart model the browser shows (game/KartPreview.c). */
 struct clCSKartModel { char data[0x90]; clCSKartModel(int, unsigned char); };
 struct clCSSceneCardBrowse : clSceneInterface {
     virtual ~clCSSceneCardBrowse();
