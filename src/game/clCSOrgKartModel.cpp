@@ -114,46 +114,8 @@ static inline void JObjSetTranslate(HSD_JObj *jobj, Vec3 *t) {
     }
 }
 
-#include "game/types/clCSModelInterface.h"
-
-struct clCSOrgKartModel : clCSModelInterface {
-    clNormal3D *kart;
-    clNormal3D *tires;
-    clNormal3D *driver;
-    clNormal3D *driverAnim;
-    clNormal3D *anims[4];
-    clNormal3D *pony;
-    HSD_JObj *ponyJoint;
-    HSD_JObj *tireJoints[4];
-    HSD_JObj *handJoints[3];
-    int character;
-    int animSel;
-    float animTime;
-    float animEnd;
-    void *kartAnim;
-    float viewX;            /* frustum shift (clCSOrgKartModel_SetViewOffset) */
-    float viewY;
-    clCSOrgKartModel(int character_, int variant, unsigned char withDriver, unsigned char flag);
-    virtual ~clCSOrgKartModel();
-    virtual void Draw();
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
-    virtual void Slot6() = 0;
-    virtual void Slot7() = 0;
-    virtual void Slot8() = 0;
-    void Update();
-    void DrawPony() {
-        if (pony != 0) {
-            HSD_JObj *j = ponyJoint;
-            if (j != 0) {
-                JObjSetupMatrix(j);
-                Object_SetAnimBinding(pony, j->mtx, 0);
-                Object_DriveAnimMatrix(pony);
-                Object_RenderJObjTree(pony, 7);
-            }
-        }
-    }
-};
+#define CLCSORGKARTMODEL_IMPL
+#include "game/types/clCSOrgKartModel.h"
 
 static const int animIds[4] = {0, 5, 42, 43};
 static const char pool_803C4E70[9] = "mspacman";
@@ -204,7 +166,7 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
     tires = 0;
     driver = 0;
     driverAnim = 0;
-    kartAnim = 0;
+    kartMtx = 0;
     anims[0] = 0;
     anims[1] = 0;
     anims[2] = 0;
@@ -330,8 +292,8 @@ clCSOrgKartModel::~clCSOrgKartModel() {
 }
 
 void clCSOrgKartModel::Update() {
-    if (kartAnim != 0) {
-        Object_SetAnimBinding(kart, kartAnim, 0);
+    if (kartMtx != 0) {
+        Object_SetAnimBinding(kart, kartMtx, 0);
     }
     if (driver != 0) {
         clNormal3D *a;
@@ -358,7 +320,7 @@ void clCSOrgKartModel::Update() {
 
 void clCSOrgKartModel::Draw() {
     if (OrthoCam_GetView() != 0 && PreviewLight_Get() != 0) {
-        if (kartAnim != 0) {
+        if (kartMtx != 0) {
             Object_RenderJObjTree(kart, 7);
             Object_RenderJObjTree(tires, 7);
             if (driver != 0) {
