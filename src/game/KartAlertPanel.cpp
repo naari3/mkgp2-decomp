@@ -12,14 +12,7 @@
 #include "game/types/Vec2.h"
 
 #include "game/types/NameBuf.h"
-
-struct PcbSlot {
-    BITFIELDS3(unsigned char b0_0:1, unsigned char role:3, unsigned char b0_4:4)
-    char pad01[2];
-    BITFIELDS2(unsigned char hasName:1, unsigned char b3_1:7)
-    char pad04[0x12];
-    unsigned short name[6];
-};
+#include "game/types/PcbLinkSlot.h"
 
 #include "game/types/KartState.h"
 
@@ -46,7 +39,6 @@ extern const char *KartAlertPanel_data_804EF0FC[];
 extern AlertKart *g_playerRenderObj;
 extern int g_localPcbRole;
 AlertKart *GetKartSlotKartVariant(int slot);
-PcbSlot *PcbSlot_GetByIndex(int slot);
 unsigned short *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);
@@ -164,7 +156,7 @@ void clRubStar::Refresh() {
         local = 0;
         slot = kart->slot;
         if (slot != 6) {
-            int role = PcbSlot_GetByIndex(slot)->role;
+            int role = PcbSlot_GetByIndex(slot)->hdr.bytes.head.role;
             if (role == g_localPcbRole) {
                 local = 1;
             }
@@ -175,9 +167,9 @@ void clRubStar::Refresh() {
         }
         name = *(const NameBuf *)(base + 0x50C);
         if (local) {
-            PcbSlot *p = PcbSlot_GetByIndex(slot);
-            if (p->hasName) {
-                wcsncpy((unsigned short *)&name, p->name, 0xC);
+            PcbLinkSlot *p = PcbSlot_GetByIndex(slot);
+            if (p->hdr.bytes.status.cardUse) {
+                wcsncpy((unsigned short *)&name, p->info.name, 0xC);
             }
         }
         sprites[0]->SetResource(0x14AB);

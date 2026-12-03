@@ -359,7 +359,7 @@ static inline void CountModeVotes(PcbLinkSlot* peer, int* votes, int role)
     for (i = 0; i < 3; ++i) votes[i] = 0;
     for (i = 0; i < 4; ++i, ++peer)
         if (peer->hdr.bytes.head.role == role)
-            ++votes[(peer->info.classes >> 4) & 3];
+            ++votes[peer->info.classes.bytes.cc];
 }
 
 static inline void CountTrackVotes(PcbLinkSlot* peer, int* votes, int role)
@@ -402,7 +402,7 @@ static inline void MarkUsedCharacters(PcbLinkSlot* peer, u8* used, int role)
     int i;
     for (i = 0; i < 4; ++i, ++peer)
         if (peer->hdr.bytes.head.role == role)
-            used[(peer->info.display >> 4) & 15] = 1;
+            used[peer->info.display.character] = 1;
 }
 
 int PCBComm_ComputeSyncState(void)
@@ -1172,7 +1172,7 @@ void *RingBuffer_GetKartSlot(int kartIdx) {
 extern int g_myPcbId;
 extern float lbl_806D3160;
 
-void *PcbSlot_GetByIndex(int index)
+PcbLinkSlot *PcbSlot_GetByIndex(int index)
 {
     if (index < 0 || index >= 4) return 0;
     return &PCBCheckRecv_bss_805A6154[index];

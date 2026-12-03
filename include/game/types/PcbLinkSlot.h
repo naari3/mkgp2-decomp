@@ -25,7 +25,7 @@ typedef struct PcbStateByte {
                unsigned char active:1, unsigned char scratch:1 /* lbl_806D11A4 */, unsigned char scratchNext:1 /* lbl_806D11A8 */, unsigned char flag0:1)
 } PcbStateByte;
 typedef struct PcbStatusByte {
-    BITFIELDS8(unsigned char cardUse:1, unsigned char card:1, unsigned char confirmed:1, unsigned char cardRw:1,
+    BITFIELDS8(unsigned char cardUse:1, unsigned char camera:1 /* g_playerData.camera != 0 */, unsigned char confirmed:1 /* g_confirmFlag and the VBlank flag */, unsigned char cardRw:1,
                unsigned char unused3:1, unsigned char flag2:1, unsigned char pcbHost:1 /* g_isPcbHost */, unsigned char vsBonus:1)
 } PcbStatusByte;
 /* word: the scene sits in bits 22..15 (PCB_HDR_SCENE in pcb_link.h). */
@@ -34,13 +34,27 @@ typedef union PcbLinkHeader {
     struct { PcbHeadByte head; unsigned char second; PcbStateByte state; PcbStatusByte status; } bytes;
 } PcbLinkHeader;
 
-/* The 0x28 bytes after the header word (PCBCommBroadcast.c's BroadcastSlot
- * names them all; only the bytes the sync code reads are spelled out). */
+/* The 0x28 bytes after the header word, as PCBComm_BuildBroadcastSlot fills
+ * them (PCBCommBroadcast.c's BroadcastSlot). Offsets are from the slot.
+ * classes.half.wins crosses a byte: read it with PCB_SLOT_WINS. */
 typedef struct PcbLinkInfo {
-    unsigned char display; /* character << 4 | display buffer index */
-    struct { BITFIELDS2(unsigned char round:7 /* lbl_806CF12C */, unsigned char reverse:1 /* g_reverseRoundFlag */) } round;
-    unsigned char classes; /* mode:2, cc:2 (g_ccClass), allCleared:1, kart:2, low:1 */
-    unsigned char rest[0x25];
+    /* 0x04 */ struct { BITFIELDS2(unsigned char character:4 /* g_characterId */, unsigned char screen:4 /* display buffer index */) } display;
+    /* 0x05 */ struct { BITFIELDS2(unsigned char round:7 /* lbl_806CF12C */, unsigned char reverse:1 /* g_reverseRoundFlag */) } round;
+    /* 0x06 */ union {
+        struct {
+            BITFIELDS5(unsigned char mode:2, unsigned char cc:2 /* g_ccClass */, unsigned char allCleared:1, unsigned char kart:2 /* g_kartVariant */, unsigned char low:1)
+            unsigned char second;
+        } bytes;
+        struct { BITFIELDS3(unsigned short upper:7, unsigned short wins:4 /* g_consecutiveWinsTier */, unsigned short low:5) } half;
+    } classes;
+    /* 0x08 */ unsigned char pad_08[4];
+    /* 0x0C */ float value;
+    /* 0x10 */ unsigned short counters[3]; /* g_roundItemChoices */
+    /* 0x16 */ unsigned short name[6];
+    /* 0x22 */ unsigned short wins;
+    /* 0x24 */ unsigned short losses;
+    /* 0x26 */ unsigned char title[3]; /* get_title_name arguments */
+    /* 0x29 */ unsigned char pad_29[3];
 } PcbLinkInfo;
 
 /* The slot flags at 0xA34: byte view, and the 16-bit view the cabinet id
@@ -72,5 +86,13 @@ typedef struct PcbLinkSlot {
     signed char writeIndex;
     unsigned char pad_A3A[2];
 } PcbLinkSlot;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+PcbLinkSlot *PcbSlot_GetByIndex(int index);
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* GAME_TYPES_PCBLINKSLOT_H */

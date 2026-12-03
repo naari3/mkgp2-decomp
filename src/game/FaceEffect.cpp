@@ -1,5 +1,6 @@
 #include "game/types/pcb_link.h"
 #include "game/types/bitfields.h"
+#include "game/types/PcbLinkSlot.h"
 /*
  * 0x80230644..0x80231D50: clFaceEffect, the reaction icon (tears, sweat,
  * pencil scribble, ...) drawn on a rival's face icon, plus the helper
@@ -23,7 +24,6 @@ float Sinf_LUT_Wrap(float deg);
 float Cosf_LUT_Wrap(float deg);
 void PreloadResource(int id);
 void ReleaseResource(int id);
-void *PcbSlot_GetByIndex(int slot);
 unsigned char SoundMgr_IsActive(int id);
 void SoundMgr_Stop(int id);
 void SoundMgr_PlaySE(int id);
@@ -46,14 +46,6 @@ extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *r, int prio);
 void ResCtrl_Clear(ResCtrl *r);
 }
-
-struct PcbSlot {
-    unsigned char b0, b1, b2;
-    BITFIELDS3(unsigned char b3_0:2, unsigned char active:1, unsigned char b3_3:5)
-    unsigned char b4, b5;
-    /* the class bytes of the link slot (ClassHeader in PCBCommBroadcast.c); tier is its wins field */
-    BITFIELDS3(unsigned short h6_0:7, unsigned short tier:4, unsigned short h6_11:5)
-};
 
 #include "game/ItemEffectBusPrivate.h"
 
@@ -276,7 +268,7 @@ static inline unsigned char IsSlotActive(int slot) {
     unsigned char r;
     if (slot < 0 || slot > 3) {
         r = 0;
-    } else if (!((PcbSlot *)PcbSlot_GetByIndex(slot))->active) {
+    } else if (!PcbSlot_GetByIndex(slot)->hdr.bytes.status.confirmed) {
         r = 0;
     } else {
         r = 1;
@@ -310,7 +302,7 @@ static inline int NameResOf(int chara, int slot, unsigned char useSlot) {
         int res = kNameRes[chara];
         int tier;
         if (useSlot == 1) {
-            tier = PCB_SLOT_WINS((PcbSlot *)PcbSlot_GetByIndex(slot), tier);
+            tier = PCB_SLOT_WINS(PcbSlot_GetByIndex(slot), info.classes.half.wins);
         } else {
             tier = g_consecutiveWinsTier;
         }
@@ -351,7 +343,7 @@ int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlot) {
         res = kNameRes[chara];
         int tier;
         if (useSlot == 1) {
-            tier = PCB_SLOT_WINS((PcbSlot *)PcbSlot_GetByIndex(slot), tier);
+            tier = PCB_SLOT_WINS(PcbSlot_GetByIndex(slot), info.classes.half.wins);
         } else {
             tier = g_consecutiveWinsTier;
         }
@@ -453,7 +445,7 @@ unsigned char FaceEffect_IsSlotActive(int slot) {
     if (slot < 0 || slot > 3) {
         return 0;
     }
-    return ((PcbSlot *)PcbSlot_GetByIndex(slot))->active != 0;
+    return PcbSlot_GetByIndex(slot)->hdr.bytes.status.confirmed != 0;
 }
 
 clFaceEffect::clFaceEffect(KartRender *k, int p) {
