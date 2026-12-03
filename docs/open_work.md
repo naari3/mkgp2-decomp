@@ -235,6 +235,12 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
   only a register off: the shared `kart * 4` gets r24, the target r26.
   Dropping the unused scaleOffset, moving the branch locals into the block,
   or initializing them there does not move it.
+- Blocked on other work, not tried further: clCSSceneAccoladeTA's
+  AccoladeTA_PoolTail needs the real nsMenuUtil node classes and MSL
+  `vector<FadeObj *>` in the unit (the MSL-in-every-unit decision lane 2
+  noted); clNameDisp's and clEzMenu's FlowFader spellings need the counter
+  classes merged (clCounters.h has an invented `_key2` slot on clIntCounter,
+  whose target table is 0xC, dtor only).
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
