@@ -54,7 +54,6 @@ extern "C" char clFlowKart_SetupTextLayout_rodata_8039F19C[];
 extern "C" char clFlowKart_SetupTextLayout_rodata_8039F1B4[];
 extern "C" char lbl_806DA1A8[];
 extern "C" char lbl_806DA1AC[];
-#pragma force_active on
 extern "C" const void *const clFlowKart_SetupTextLayout_rodata_8039F1C8[224] = {
     (void *)0x1AEB,
     (void *)0x1D04,
@@ -553,7 +552,6 @@ extern "C" const void *const clFlowKart_SetupTextLayout_rodata_8039F8E0[224] = {
     (void *)0x0,
     (void *)0x0
 };
-#pragma force_active reset
 extern "C" struct Vec2 {
     float x, y;
 };

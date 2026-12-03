@@ -26,7 +26,6 @@ extern char sdata_806D0410_data_804EDBC8[];
 extern char sdata_806D0410_data_804EDBF4[];
 extern char sdata_806D0410_data_804EDC20[];
 
-#pragma force_active on
 
 int winBonus = -1;
 int positionBonus = -1;
@@ -36,4 +35,3 @@ int extraBattleBonus[2] = {
     -1, 0
 };
 
-#pragma force_active reset

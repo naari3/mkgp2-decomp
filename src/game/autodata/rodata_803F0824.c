@@ -299,7 +299,6 @@ typedef struct lbl_803EFEA0_Pool {
     int i_408[70];
 } lbl_803EFEA0_Pool;
 
-#pragma force_active on
 
 const struct { char s_014[20]; char s_028[16]; } lbl_803F0824 = {
     "\223\374\202\352\202\304\202\255\202\276\202\263\202\242\201B",
@@ -310,4 +309,3 @@ const char lbl_803F0848[24] = {
     -126, -60, -126, -83, -126, -66, -126, -77, -126, -94, 0, 0
 };
 
-#pragma force_active reset

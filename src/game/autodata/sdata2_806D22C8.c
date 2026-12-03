@@ -7,7 +7,6 @@
 
 extern char lbl_802E8D9C[];
 
-#pragma force_active on
 
 const char lbl_806D22C8[] = "SeqMenu";
 const char lbl_806D22D0[] = "=>";
@@ -98,4 +97,3 @@ const char lbl_806D2470[] = "N3WRAP";
 const float lbl_806D2478 = 0.0f;
 const float lbl_806D247C = 0.016666668f;
 
-#pragma force_active reset

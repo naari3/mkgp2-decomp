@@ -1,5 +1,4 @@
 /* The boomerang tick addresses its joints relative to this table. */
-#pragma force_active on
 const float BoomerangItem_Tick_rodata_80330398[255] = {
     1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
     66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
@@ -42,7 +41,6 @@ const PaceKey Boomerang_LaunchAndTickStateMachine_rodata_80330794 = {
 static const char boomerangHatiJoint[] = "item_hati_joint";
 static const char boomerangFlowerJoint[] = "item_flower_joint";
 static const char boomerangTopJoint[] = "item_top_joint";
-#pragma force_active reset
 /* BoomerangItem_Tick (0x800FFBB8): per-frame tick of the boomerang item.
  * On spawn it allocates its partner object (kind 0x57) and splits the two
  * blade joints between them. State 1 is held/flying, state 2 fades it out

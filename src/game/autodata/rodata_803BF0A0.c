@@ -8,7 +8,6 @@
 /* layout as declared in src/game/Glyph_GetNormalResource.c */
 #include "game/types/CupRoundParams.h"
 
-#pragma force_active on
 /* 8-aligned in the original: probably the first object of a TU */
 const CupRoundParams CupRoundParamTable[64] __attribute__((aligned(8))) = {
     { 0, 0, 0, 0 },
@@ -109,4 +108,3 @@ const char *const CollisionFile_Load_rodata_803BF3D0[28] = {
     0, 0
 };
 
-#pragma force_active reset

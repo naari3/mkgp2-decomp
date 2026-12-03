@@ -9,7 +9,6 @@ extern char lbl_803C3508[];
 extern char lbl_803C351C[];
 extern char CardMenuRoot_data_804EC828[];
 
-#pragma force_active on
 
 /* decl: unsigned int */
 const char *SceneBase_RTTI_806D0308[2] = {
@@ -21,4 +20,3 @@ void *CardMenuRoot_RTTI_806D0310[2] = {
     (void *)&CardMenuRoot_data_804EC828
 };
 
-#pragma force_active reset

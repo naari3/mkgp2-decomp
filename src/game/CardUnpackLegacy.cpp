@@ -68,7 +68,6 @@ extern "C" char lbl_806D3480[];
 extern "C" char lbl_806D3484[];
 extern "C" char lbl_806D348C[];
 extern "C" char lbl_806D3494[];
-#pragma force_active on
 extern "C" void *g_cardFieldsV0[220] = {
     (void *)&lbl_803170FC,
     (void *)0x8,
@@ -549,7 +548,6 @@ extern "C" void *g_cardFieldsV1[256] = {
     (void *)0x1,
     (void *)0x0
 };
-#pragma force_active reset
 extern "C" /*
  * Legacy card dispatch with native new-expression cleanup.
  * Keep usage queries as call arguments for right-to-left evaluation.

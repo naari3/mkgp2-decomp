@@ -161,7 +161,6 @@ typedef struct lbl_803175A0_Pool {
     int i_0DC;
 } lbl_803175A0_Pool;
 
-#pragma force_active on
 
 const lbl_803175A0_Pool lbl_803175A0 = {
     "******** card unpack **********\n",
@@ -384,4 +383,3 @@ void *const g_kartParamCcVariantTable[48] = {
     0
 };
 
-#pragma force_active reset

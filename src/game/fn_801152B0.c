@@ -2,7 +2,6 @@
 #include "game/types/LauncherItemWork.h"
 #include "game/types/AnimEntry.h"
 /* --- owned .data 0x80421DC8..0x80421F20 (tools/own_data.py) --- */
-#pragma force_active on
 unsigned int lbl_80421DC8[4] = { 0x00000000, 0x00000009, 0x0000000F, 0xFFFFFFFE };
 unsigned int lbl_80421DD8[3] = { 0x3F800000, 0x3FA66666, 0x3F800000 };
 unsigned int lbl_80421DE4[5] = { 0x00000000, 0x00000004, 0x0000000A, 0x0000000F, 0xFFFFFFFE };
@@ -33,7 +32,6 @@ AnimEntry lbl_80421EE8[7] = {
     { 10, { 0, 0, 0 }, &lbl_80421ED4 },
     { 13, { 0, 0, 0 }, 0 }
 };
-#pragma force_active reset
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void ItemObject_NullTick(ItemObject *self);

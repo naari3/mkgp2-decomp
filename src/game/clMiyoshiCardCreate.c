@@ -8,7 +8,6 @@ C_REGION_BEGIN
  * addresses its menu strings from the section start (lbl_802EE028 + 0x220..).
  * Objects used by name from .data/.sdata keep their lbl_ names. */
 extern const char lbl_806D2A54[], lbl_806D2AAC[], lbl_806D2AB4[], lbl_806D2ABC[], lbl_806D2AC4[], lbl_806D2ACC[], lbl_806D2AD4[], lbl_806D2ADC[], lbl_806D2AE4[], lbl_806D2AEC[], lbl_806D2AF4[], lbl_806D2AFC[], lbl_806D2B04[], lbl_806D2B08[], lbl_806D2B10[], lbl_806D2B18[], lbl_806D2B20[], lbl_806D2B28[], lbl_806D2B30[];
-#pragma force_active on
 extern const char lbl_802EE028[] = "50cc URA";
 extern const char lbl_802EE034[] = "100cc URA";
 extern const char lbl_802EE040[] = "150cc URA";
@@ -44,14 +43,12 @@ extern const char lbl_802EE1D4[] = "flying disc";
 extern const char *const lbl_802EE1E0[20] = {
     lbl_802EE180, lbl_806D2AE4, lbl_802EE18C, lbl_806D2AEC, lbl_806D2AF4, lbl_802EE198, lbl_806D2A54, lbl_806D2AFC, lbl_806D2B04, lbl_806D2B08, lbl_806D2B10, lbl_802EE1A4, lbl_802EE1B0, lbl_802EE1BC, lbl_802EE1C8, lbl_806D2B18, lbl_802EE1D4, lbl_806D2B20, lbl_806D2B28, lbl_806D2B30
 };
-#pragma force_active reset
 /* .data 0x803F9E18..0x803F9F2C is this file's too: Draw indexes the name
  * tables from one data base (addi rX, base, 0x24 / 0x0 / 0xC / 0x18 / 0x58). */
 extern const char lbl_806D2A28[], lbl_806D2A2C[], lbl_806D2A34[], lbl_806D2A3C[], lbl_806D2A54[], lbl_806D2A5C[], lbl_806D2A64[], lbl_806D2A6C[], lbl_806D2A74[], lbl_806D2A7C[], lbl_806D2A84[], lbl_806D2A8C[], lbl_806D2A94[], lbl_806D2A9C[], lbl_806D2AA4[], lbl_806D2B38[], lbl_806D2B40[], lbl_806D2B48[], lbl_806D2B50[];
 extern void card_eject_init(), card_eject_state_machine(), card_send_cleaning_cmd_init(),
     card_cleaning_state_machine(), card_send_read_cmd_init_dup_unused(), card_read_state_machine(),
     Sci2Card_WriteTrackData_StartFlow(), Sci2Card_WriteTrackData_PollState();
-#pragma force_active on
 extern const char *clMiyoshiCardCreate_Draw_data_803F9E18[3] = { lbl_806D2A28, lbl_806D2A2C, lbl_802EE028 };
 static const char *sMiyCC1[3] = { lbl_806D2A28, lbl_806D2A34, lbl_802EE034 };
 static const char *sMiyCC2[3] = { lbl_806D2A28, lbl_806D2A3C, lbl_802EE040 };
@@ -71,7 +68,6 @@ const char *clMiyoshiCardCreate_Draw_data_806CEEC0[2] = { lbl_806D2A44, lbl_806D
 const char *clMiyoshiCardCreate_Draw_data_806CEEC8[2] = { lbl_802EE04C, lbl_802EE058 };
 const char *clMiyoshiCardCreate_Draw_data_806CEED0[2] = { lbl_806D2A4C, lbl_802EE064 };
 const char *clMiyoshiCardCreate_Draw_data_806CEED8[2] = { lbl_802EE08C, lbl_802EE09C };
-#pragma force_active reset
 /* Only observed lifetime/layout: 4B mode, 44B state, 216B display context. */
 C_REGION_END
 #pragma cplusplus on

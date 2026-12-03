@@ -32,10 +32,8 @@ extern char lbl_806D46BC[];
 extern char lbl_806D46C4[];
 extern char lbl_806D4748[];
 
-#pragma force_active on
 
 unsigned char g_randSeedDebugEnable[8] = {
     0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0
 };
 
-#pragma force_active reset

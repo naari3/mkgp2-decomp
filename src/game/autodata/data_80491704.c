@@ -88,7 +88,6 @@ extern char lbl_806D9068[];
 extern char lbl_806D9070[];
 extern char lbl_806D9078[];
 
-#pragma force_active on
 
 void *data_80491704_data_80491704[3] = {
     (void *)&lbl_806CFB50,
@@ -203,4 +202,3 @@ char *lbl_804917E0[37] = {
     (char *)&lbl_806D9078
 };
 
-#pragma force_active reset

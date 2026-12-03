@@ -26,7 +26,6 @@ extern char lbl_806D22C0[];
 /* layout as declared in src/game/BootDispatcher.cpp */
 #include "game/types/BootColor.h"
 
-#pragma force_active on
 
 /* decl: CollData * / TerrainGrid * / void * */
 void *g_collisionData[2] = {
@@ -34,4 +33,3 @@ void *g_collisionData[2] = {
     0
 };
 
-#pragma force_active reset

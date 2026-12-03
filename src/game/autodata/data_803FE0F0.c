@@ -45,7 +45,6 @@ extern char lbl_806D2EA8[];
 /* layout as declared in src/game/TransitionEffect.cpp */
 #include "game/types/TransitionTextureVertex.h"
 
-#pragma force_active on
 
 TransitionTextureVertex TransitionEffect_RenderPass_data_803FE0F0[16] = {
     { -5.0f, -5.0f, 5.0f, 5.0f, 0xFFFFFFF0 },
@@ -84,4 +83,3 @@ TransitionTextureVertex TransitionEffect_DrawCarRouletteOverlay_data_803FE230[16
     { 390.0f, 210.0f, 390.0f, 210.0f, 0xFFFFFF40 }
 };
 
-#pragma force_active reset

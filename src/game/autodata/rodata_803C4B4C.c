@@ -8,11 +8,9 @@
 /* layout as declared in src/game/anon_80218F40_nm1_tail.cpp */
 #include "game/types/MapInfo.h"
 
-#pragma force_active on
 
 const char lbl_803C4B4C[] = "Get item error!! Milage coin is %d  - imamura/CoinMilage.cpp , %d\n";
 const float lbl_803C4B90[6] = {
     3.2e+02f, 2.5e+02f, 275.0f, 134.0f, 387.0f, 2.4e+02f
 };
 
-#pragma force_active reset

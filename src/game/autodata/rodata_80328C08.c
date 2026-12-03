@@ -39,7 +39,6 @@ extern char lbl_806D4F2C[];
 /* layout as declared in src/game/ReverseChallenge.c */
 #include "game/types/RCQuadPtsC.h"
 
-#pragma force_active on
 
 /* 8-aligned in the original: probably the first object of a TU */
 const char lbl_80328C08[] __attribute__((aligned(8))) = "ModeSelect";
@@ -118,4 +117,3 @@ void * const main_rodata_80328C94[63] = {
     0
 };
 
-#pragma force_active reset

@@ -42,9 +42,7 @@ extern char lbl_806D4F2C[];
 /* layout as declared in src/game/ReverseChallenge.c */
 #include "game/types/RCQuadPtsC.h"
 
-#pragma force_active on
 
 const char lbl_80328DB8[] = "SeqStageSelect";
 const char lbl_80328DC8[] = "SeqTitle";
 
-#pragma force_active reset

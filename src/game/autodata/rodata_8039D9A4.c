@@ -6,7 +6,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const char lbl_8039D9A4[] = "APP-CODE";
 const char lbl_8039D9B0[] = "CHECKSUM";
@@ -478,4 +477,3 @@ void *const lbl_8039DFC4[337] = {
     (void *)TEXT_WORD('d', '\n', 0, 0)
 };
 
-#pragma force_active reset

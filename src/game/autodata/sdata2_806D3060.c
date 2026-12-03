@@ -14,7 +14,6 @@ typedef struct lbl_806D3584_Pool {
     char s_000[8];
 } lbl_806D3584_Pool;
 
-#pragma force_active on
 
 const char lbl_806D3060[] = "jobj.h";
 const char lbl_806D3068[] = "jobj";
@@ -889,4 +888,3 @@ const unsigned short lbl_806D4738[2] = { 0x824F, 0 };
 const unsigned short lbl_806D473C[2] = { 0x826E, 0 };
 const unsigned short lbl_806D4740[4] = { 0x8196, 0x8197, 0x817E, 0 };
 
-#pragma force_active reset

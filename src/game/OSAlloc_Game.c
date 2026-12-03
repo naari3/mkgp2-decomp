@@ -1,7 +1,6 @@
 #include "libc/stddef.h"
 
 /* --- owned .rodata 0x80313048..0x803133E0 (tools/own_data.py) --- */
-#pragma force_active on
 const char OSCheckHeap_rodata_80313048[920] =
     "\nOSDumpHeap(%d):\n\0\0\0"
     "--------Inactive\n\0\0\0"
@@ -22,7 +21,6 @@ const char OSCheckHeap_rodata_80313048[920] =
     "OSCheckHeap: Failed hd->free == NULL || hd->free->prev == NULL in %d\0\0\0\0"
     "OSCheckHeap: Failed cell->next == NULL || (char*) cell + cell->size < (char*) cell->next in %d\0\0"
     "OSCheckHeap: Failed total == hd->size in %d\0\0\0\0";
-#pragma force_active reset
 /*
  * Game-side copy of the Dolphin OS heap allocator, 0x8008E9A0..0x8008F07C.
  * Same layout as the SDK OSAlloc.c, but OSAllocFromHeap is best-fit and

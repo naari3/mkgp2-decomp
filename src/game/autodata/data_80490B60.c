@@ -28,7 +28,6 @@ extern char __RTTI__17clCSPartsPlayDemo[];
 /* layout as declared in src/game/Scene_80164614.cpp */
 #include "game/types/RaceLimits163.h"
 
-#pragma force_active on
 
 RaceLimits163 DEMO[48] = {
     { 6, { 0, 0, 0 }, 120.0f, 15.0f },
@@ -81,4 +80,3 @@ RaceLimits163 DEMO[48] = {
     { 5, { 0, 0, 0 }, 100.0f, 30.0f }
 };
 
-#pragma force_active reset

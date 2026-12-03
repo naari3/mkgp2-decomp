@@ -7,7 +7,6 @@
 #include "game/autodata.h"
 #include "game/types/Vec3.h"
 
-#pragma force_active on
 
 /* decl: GabyouReturnTable */
 const float GabyouItem_ReturnToHandTick_rodata_8032FF10[12] = {
@@ -63,4 +62,3 @@ const Vec3 StarItem_BoundToVictimTick_rodata_80330374[1] = {
 };
 const char lbl_80330380[] = "item_center_joint";
 
-#pragma force_active reset

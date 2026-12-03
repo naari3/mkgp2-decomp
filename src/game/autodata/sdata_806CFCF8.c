@@ -52,7 +52,6 @@ extern char clFlowCup_data_8049AE50[];
 extern char lbl_806D9550[];
 extern char lbl_806D9880[];
 
-#pragma force_active on
 
 float lbl_806CFCF8[2] = {
     2.0f, 0.0f
@@ -78,4 +77,3 @@ int g_currentRaceEventPlayer[2] = {
     -1, 0
 };
 
-#pragma force_active reset

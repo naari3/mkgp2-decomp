@@ -7,7 +7,6 @@
 
 extern char lbl_802E8D9C[];
 
-#pragma force_active on
 
 char * const lbl_806D2260 = (char *)&lbl_802E8D9C;
 const char lbl_806D2264[4] = {
@@ -36,4 +35,3 @@ const char lbl_806D22AC[5] = {
 const float lbl_806D22B4 = 0.0009765625f;
 const double lbl_806D22B8 = 4503601774854144.0;
 
-#pragma force_active reset

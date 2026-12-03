@@ -7,7 +7,6 @@
 
 extern char SceneBase_RTTI_806D0308[];
 
-#pragma force_active on
 
 void *CardMenuRoot_data_804EC828[3] = {
     (void *)&SceneBase_RTTI_806D0308,
@@ -15,4 +14,3 @@ void *CardMenuRoot_data_804EC828[3] = {
     0
 };
 
-#pragma force_active reset

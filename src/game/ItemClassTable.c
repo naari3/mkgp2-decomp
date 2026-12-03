@@ -224,7 +224,6 @@ extern char lbl_806D5A68[];
 extern char lbl_806D5A70[];
 extern char lbl_806D5A78[];
 
-#pragma force_active on
 
 ItemClassRow g_itemClassTable[278] = {
     { ItemObject_Tick_AwaitInitThenFree, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D5978, 0, { 0, 0, 0 } },
@@ -665,4 +664,3 @@ ItemAliasEntry g_itemAliasTable[156] = {
     { 0, 0, 0 }
 };
 
-#pragma force_active reset

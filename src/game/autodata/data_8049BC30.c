@@ -135,7 +135,6 @@ extern char lbl_806DA108[];
 /* layout as declared in src/game/EnemyItemTable_GetEffectKind.c */
 #include "game/types/TableEntry_8049BC30.h"
 
-#pragma force_active on
 
 TableEntry_8049BC30 g_enemyItemTable[159] = {
     { 0, 0, 60, 1.0f, 0, 0, 0, 0 },
@@ -303,4 +302,3 @@ int kDummyOnePointPath[8] = {
     1, 0, 0, 0, -1, 0, 0, 0
 };
 
-#pragma force_active reset

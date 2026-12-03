@@ -369,7 +369,6 @@ int HSD_Index2TevStage(int idx)
 
 #ifdef MUST_MATCH
 #pragma push
-#pragma force_active on
 #endif
 #ifdef MUST_MATCH
 #pragma pop
@@ -472,7 +471,6 @@ int HSD_TexCoordID2Num(int id)
 
 #ifdef MUST_MATCH
 #pragma push
-#pragma force_active on
 #endif
 #ifdef MUST_MATCH
 #pragma pop

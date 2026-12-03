@@ -5,7 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 /* decl: Vec */
 float lbl_80421F20[40] = {
@@ -16,4 +15,3 @@ float lbl_80421F20[40] = {
     0.0f, 0.0f, 2.5f, 0.0f, 0.0f, 1.5f, -1.0f, 0.0f
 };
 
-#pragma force_active reset

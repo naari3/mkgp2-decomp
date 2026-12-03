@@ -101,7 +101,6 @@ typedef struct ResultMessageRecord {
     char pad15[3];
 } ResultMessageRecord;
 
-#pragma force_active on
 
 ResultMessageRecord lbl_80490080[99] = {
     { (void *)&lbl_80368734, 0, 24.0f, -1, 0, 1, { 0, 0, 0 } },
@@ -205,4 +204,3 @@ ResultMessageRecord lbl_80490080[99] = {
     { 0, 0, 0.0f, 0, 0, 0, { 0, 0, 0 } }
 };
 
-#pragma force_active reset

@@ -159,7 +159,6 @@ void TObjUpdateFunc(void* obj, enum_t type, HSD_ObjData* val)
 }
 
 #undef FLT_EPSILON
-#pragma force_active reset
 
 /* ---- tobj_load.c ---- */
 #include "tobj.h"
@@ -308,7 +307,6 @@ HSD_TObj* _HSD_TObjGetCurrentByType(HSD_TObj* from, u32 mapping)
 #undef FLT_EPSILON
 #undef HSD_ASSERT
 #undef __FILE__
-#pragma force_active reset
 
 /* ---- tobj_texmap_nm.c ---- */
 #include "tobj.h"
@@ -337,7 +335,6 @@ extern char lbl_806D0C9C[5];
 #define __FILE__ lbl_806D0C94
 #undef HSD_ASSERT
 #define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, lbl_806D0C9C))
-#pragma force_active on
 static u32 HSD_TexMapID2PTTexMtx(GXTexMapID id)
 {
     switch (id) {
@@ -367,7 +364,6 @@ static u32 HSD_TexMapID2PTTexMtx(GXTexMapID id)
 #undef HSD_ASSERT
 #undef HSD_Panic
 #undef __FILE__
-#pragma force_active reset
 
 /* ---- tobj_mtx_nm.c ---- */
 #include "tobj.h"
@@ -621,7 +617,6 @@ void HSD_TObjSetupTextureCoordGen(HSD_TObj* tobj)
 }
 
 #undef FLT_EPSILON
-#pragma force_active reset
 
 /* ---- tobj_color.c ---- */
 #include "tobj.h"
@@ -1019,7 +1014,6 @@ void MakeColorGenTExp(u32 lightmap, HSD_TObj* tobj, HSD_TExp** c,
 #undef FLT_EPSILON
 #undef HSD_ASSERT
 #undef __FILE__
-#pragma force_active reset
 
 /* ---- tobj_setup_nm.c ---- */
 #include "tobj.h"
@@ -1291,7 +1285,6 @@ s32 HSD_TObjAssignResources(HSD_TObj* tobj_top)
 #undef FLT_EPSILON
 #undef HSD_ASSERT
 #undef __FILE__
-#pragma force_active reset
 
 /* ---- tobj_setup_nm1.c ---- */
 #include "tobj.h"
@@ -1451,7 +1444,6 @@ void HSD_TObjSetup(HSD_TObj* tobj)
 }
 
 #undef FLT_EPSILON
-#pragma force_active reset
 
 /* ---- tobj_index.c ---- */
 #include "tobj.h"
@@ -1838,7 +1830,6 @@ void HSD_ImageDescCopyFromEFB(HSD_ImageDesc* idesc, u16 origx, u16 origy,
 #undef HSD_ASSERT
 #undef HSD_Panic
 #undef __FILE__
-#pragma force_active reset
 
 /* ---- tobj_class.c ---- */
 #include "tobj.h"
@@ -1914,7 +1905,6 @@ void TObjAmnesia(HSD_ClassInfo* info)
 }
 
 #undef FLT_EPSILON
-#pragma force_active reset
 
 /* ---- tobj_info_nm.c ---- */
 #include "tobj.h"
@@ -1958,4 +1948,3 @@ void TObjInfoInit(void)
 }
 
 #undef FLT_EPSILON
-#pragma force_active reset

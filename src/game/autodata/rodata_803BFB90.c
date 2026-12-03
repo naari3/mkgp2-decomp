@@ -5,7 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const char lbl_803BFB90[] = "clMnTimeSprTask";
 const char lbl_803BFBA0[] = "clYTaskInterface";
@@ -17,4 +16,3 @@ const char lbl_803BFBF8[] = "clMnCardT0Interface";
 const char lbl_803BFC0C[] = "clMnCardT01";
 const char lbl_803BFC18[] = "clMnCardT02";
 
-#pragma force_active reset

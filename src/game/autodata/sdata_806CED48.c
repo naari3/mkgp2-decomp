@@ -26,10 +26,8 @@ extern char lbl_806D22C0[];
 /* layout as declared in src/game/BootDispatcher.cpp */
 #include "game/types/BootColor.h"
 
-#pragma force_active on
 
 unsigned int DeadCounter_Set_ced48_data_806CED48[2] = {
     0x7, 0x0
 };
 
-#pragma force_active reset

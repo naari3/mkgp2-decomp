@@ -14,7 +14,6 @@ typedef struct lbl_806D3584_Pool {
     char s_000[8];
 } lbl_806D3584_Pool;
 
-#pragma force_active on
 
 const char lbl_806D4750[] = "%s\n";
 const unsigned short lbl_806D4754[2] = { 0x8272, 0 };
@@ -53,4 +52,3 @@ const float lbl_806D47D0[2] = {
     1e+01f, 0.0f
 };
 
-#pragma force_active reset

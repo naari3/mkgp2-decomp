@@ -12,7 +12,6 @@ extern char lbl_806CEEA8[];
 extern char __RTTI__16clItemBoxManager[];
 extern char clItemBoxResponder_data_806CEEB8[];
 
-#pragma force_active on
 
 int ItemBox_ProcessPickup_data_803F9D10[39] = {
     61, 280, 281, 50, 286, 287, 23, 278,
@@ -22,4 +21,3 @@ int ItemBox_ProcessPickup_data_803F9D10[39] = {
     299, 79, 300, 301, 62, 302, 303
 };
 
-#pragma force_active reset

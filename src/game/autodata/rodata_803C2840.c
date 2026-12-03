@@ -6,7 +6,6 @@
 #include "game/autodata.h"
 #include "game/types/JobEntry.h"
 
-#pragma force_active on
 
 /* decl: JobRodata */
 const float lbl_803C2840[255] = {
@@ -74,4 +73,3 @@ const JobEntry lbl_803C2D20[14] = {
     { 13, (void *)&lbl_803C2D0C }
 };
 
-#pragma force_active reset

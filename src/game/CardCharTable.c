@@ -1,7 +1,6 @@
 #include "game/types/CharEntry.h"
 
 extern CharEntry g_glyphTable[];
-#pragma force_active on
 CharEntry g_cardCharSjisTable[815] = {
 {0x0,0x8140,0,0,0},
 {0x1,0x82A0,0,0,0},
@@ -819,7 +818,6 @@ CharEntry g_cardCharSjisTable[815] = {
 {0x32E,0x26,0,0,0},
 {0x32F,0x40,0,0,0},
 };
-#pragma force_active reset
 
 unsigned short CardChar_ToSjis(unsigned short c) {
     unsigned short ret = 0x8140;

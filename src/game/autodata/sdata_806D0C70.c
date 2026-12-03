@@ -5,10 +5,8 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 unsigned short dspSlaveLength[4] = {
     0x1EC0, 0x0, 0x0, 0x0
 };
 
-#pragma force_active reset

@@ -74,10 +74,8 @@ typedef struct CSAnim CSAnim;
 const int lbl_806D7480 = 4;
 extern const int lbl_806D7498;
 /* .rodata 0x8035C678..0x8035C6B8 (owned) */
-#pragma force_active on
 extern const char lbl_8035C678[] = "csAnim.cpp";
 extern const char lbl_8035C684[] = "clCSAnim::update() : ACT_JUMP    not found LABEL\n";
-#pragma force_active reset
 
 extern void SpriteHandle_DrawOnce(void *res, void *arg);
 extern void OSPanic(const char *file, int line, const char *msg, ...);

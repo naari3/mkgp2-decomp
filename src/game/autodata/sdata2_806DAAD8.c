@@ -6,7 +6,6 @@
 #include "game/autodata.h"
 #include "game/types/YesNoPos.h"
 
-#pragma force_active on
 
 const float lbl_806DAAD8 = 134.0f;
 const float lbl_806DAADC = 0.0f;
@@ -167,4 +166,3 @@ const char lbl_806DAD54[] = "jobj.h";
 const char lbl_806DAD5C[] = "jobj";
 const float lbl_806DAD64 = 0.06981111f;
 
-#pragma force_active reset

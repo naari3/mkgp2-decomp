@@ -191,11 +191,9 @@ extern char lbl_806D7318[];
 extern char lbl_806D7378[];
 extern char lbl_806D74C0[];
 
-#pragma force_active on
 
 /* decl: char* */
 char *clCGameDemoWC_Ctor_data_806CF2C8 = (char *)&lbl_80328E28;
 /* decl: char* */
 char *clCGameDemoWC_Ctor_data_806CF2CC = (char *)&lbl_80328E40;
 
-#pragma force_active reset

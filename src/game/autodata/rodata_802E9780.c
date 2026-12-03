@@ -8,7 +8,6 @@
 #include "game/types/Quat.h"
 #include "game/types/TerrainSegment.h"
 
-#pragma force_active on
 
 const Quat JObj_SetRotationQuat_rodata_802E9780[1] = {
     { 0.0f, 0.0f, 0.0f, 0.0f }
@@ -32,4 +31,3 @@ const float StrPcb_rodata_802E9848[3] = {
 const char lbl_802E9854[] = "strpcb result code is %c%c%c\n";
 const char lbl_802E9874[] = "strpcb(e) result code is %c%c%c\n";
 
-#pragma force_active reset

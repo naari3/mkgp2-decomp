@@ -6,7 +6,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const unsigned int ConfettiField_rodata_80360520[6] = {
     /* r, g, b, a: read through a { r, g, b, a } byte union (ConfettiField.c) */
@@ -14,4 +13,3 @@ const unsigned int ConfettiField_rodata_80360520[6] = {
     TEXT_WORD(0, 0, 0xFF, 0xBF), TEXT_WORD(0xFF, 0xFF, 0, 0xBF), TEXT_WORD(0xFF, 0, 0xFF, 0xBF)
 };
 
-#pragma force_active reset

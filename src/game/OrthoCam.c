@@ -3,7 +3,6 @@ C_REGION_BEGIN
 /* --- owned .data 0x8048E4E8..0x8048E548 (tools/own_data.py) --- */
 #include "game/types/size_t.h"
 #include "game/types/hsd_desc.h"
-#pragma force_active on
 BuiltinWObjDesc OrthoCam_data_8048E4E8 = { 0, { 0.0f, 0.0f, 1.0f }, 0 };   /* eye */
 BuiltinWObjDesc OrthoCam_data_8048E4FC = { 0, { 0.0f, 0.0f, 0.0f }, 0 };   /* interest */
 BuiltinCObjDesc OrthoCam_data_8048E510 = {
@@ -16,7 +15,6 @@ BuiltinCObjDesc OrthoCam_data_8048E510 = {
     0.1f, 32768.0f,
     41.539440155029296875f, 1.18f
 };
-#pragma force_active reset
 /*
  * Orthographic HSD camera wrapper and its ref-counted singleton
  * (0x8013BA90..0x8013BE98). HSD_CObjSetFrustum takes (cobj, top, bottom, left,

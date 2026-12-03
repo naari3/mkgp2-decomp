@@ -1,5 +1,4 @@
 /* --- owned .rodata 0x8032E648..0x8032EA98 (tools/own_data.py) --- */
-#pragma force_active on
 /* was a byte array; cut into strings, floats and small integers by value and at the offsets this unit uses
  * (tools/autodata_bytes.py). x_ members are bytes that fit
  * none of these and are still in the console's byte order if they are wider than a byte. */
@@ -21,7 +20,6 @@ const ItemObject_Tick_Kind2c_Horn_rodata_8032E648_Pool ItemObject_Tick_Kind2c_Ho
     "horn_chn6_joint",
     0
 };
-#pragma force_active reset
 /* ItemObject_Tick_Kind2c_Horn (0x800E4F18): horn held in the character's
  * hand. It fades in and out with the hold state, hits drivers in range and
  * spawns a blast trail when triggered, and scales its two bell joints along

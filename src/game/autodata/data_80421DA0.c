@@ -5,7 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 /* decl: SparkOffsets */
 float lbl_80421DA0[10] = {
@@ -13,4 +12,3 @@ float lbl_80421DA0[10] = {
     0.0f, 0.0f
 };
 
-#pragma force_active reset

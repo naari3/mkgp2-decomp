@@ -6,7 +6,6 @@
 #include "game/autodata.h"
 #include "game/types/CountdownResStep.h"
 
-#pragma force_active on
 
 /* 8-aligned in the original: probably the first object of a TU */
 const int lbl_803BFF40[5] __attribute__((aligned(8))) = {
@@ -16,4 +15,3 @@ const int lbl_803BFF54[5] = {
     1200, 1200, 1200, 600, 1200
 };
 
-#pragma force_active reset

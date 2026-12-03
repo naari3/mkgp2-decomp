@@ -94,7 +94,6 @@ extern char lbl_806D2C8C[];
 extern char lbl_806D2C90[];
 extern char lbl_806D2C94[];
 
-#pragma force_active on
 
 unsigned short g_sineLutIndexMask[4] = {
     0xFFFF, 0x0, 0x0, 0x0
@@ -116,4 +115,3 @@ void *CardCreate_Page_data_806CEF40[2] = {
     (void *)&CardCreate_Page_rodata_8030E60C
 };
 
-#pragma force_active reset

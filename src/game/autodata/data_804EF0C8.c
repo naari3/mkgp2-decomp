@@ -52,7 +52,6 @@ extern char lbl_806DC0C8[];
 extern char lbl_806DC0D0[];
 extern char lbl_806DC0D8[];
 
-#pragma force_active on
 
 char *KartAlertPanel_data_804EF0C8[13] = {
     (char *)&lbl_806DC0A8,
@@ -85,4 +84,3 @@ char *KartAlertPanel_data_804EF0FC[13] = {
     (char *)&data_804EF0C8_rodata_803F0FB8
 };
 
-#pragma force_active reset

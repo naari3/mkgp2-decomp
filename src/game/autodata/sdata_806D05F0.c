@@ -25,7 +25,6 @@ extern char sdata_806D0540_data_804EE0B8[];
 extern char sdata_806D0540_data_804EE0EC[];
 extern char sdata_806D0540_data_804EE110[];
 
-#pragma force_active on
 
 void *lbl_806D05F0[2] = {
     0,
@@ -41,4 +40,3 @@ void *lbl_806D0600[2] = {
     0
 };
 
-#pragma force_active reset

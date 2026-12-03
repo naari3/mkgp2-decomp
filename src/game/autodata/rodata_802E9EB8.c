@@ -5,7 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const char lbl_802E9EB8[] = "jugem_start_red_1_joint";
 const char lbl_802E9ED0[] = "jugem_start_red_2_joint";
@@ -15,4 +14,3 @@ const char lbl_802E9F1C[] = "jugem_start_blue_2_joint";
 const char lbl_802E9F38[] = "jugem_start_blue_3_joint";
 const char lbl_802E9F54[] = "!(jobj->flags & JOBJ_USE_QUATERNION)";
 
-#pragma force_active reset

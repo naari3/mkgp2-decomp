@@ -182,10 +182,8 @@ extern char sdata_806CF750_data_80491280[];
 extern char sdata_806CF750_data_804912A8[];
 extern char sdata_806CF750_data_804912D0[];
 
-#pragma force_active on
 
 unsigned char g_weatherSystemInitialized[8] = {
     0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0
 };
 
-#pragma force_active reset

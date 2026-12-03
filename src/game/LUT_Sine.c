@@ -1,5 +1,4 @@
 /* --- owned .rodata 0x802EE580..0x8030E584 (tools/own_data.py) --- */
-#pragma force_active on
 /* cos(i * PI / 0x8000) for i = 0..0x8000 (half period; the lookups mirror the index). */
 const float LUT_Sine_rodata_802EE580[32769] = {
     1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
@@ -4100,7 +4099,6 @@ const float LUT_Sine_rodata_802EE580[32769] = {
     -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f,
     -1.0f
 };
-#pragma force_active reset
 /* LUT_Sine (0x80065928, size 0x68).
  *
  * 16-bit sine LUT lookup. Radians → 65536-step binary angle via scale

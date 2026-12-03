@@ -1,5 +1,4 @@
 /* --- owned .rodata 0x80331BD8..0x80332038 (tools/own_data.py) --- */
-#pragma force_active on
 /* was a byte array; cut into strings, floats and small integers by value and at the offsets this unit uses
  * (tools/autodata_bytes.py). x_ members are bytes that fit
  * none of these and are still in the console's byte order if they are wider than a byte. */
@@ -17,7 +16,6 @@ const lbl_80331BD8_Pool lbl_80331BD8 = {
     "item_light_reg_chn3_joint",
     "item_tail_chn1_joint"
 };
-#pragma force_active reset
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"

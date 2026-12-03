@@ -135,7 +135,6 @@ extern char lbl_806DA108[];
 /* layout as declared in src/game/EnemyItemTable_GetEffectKind.c */
 #include "game/types/TableEntry_8049BC30.h"
 
-#pragma force_active on
 
 char *PlayerData_Construct_data_8049B608[13][2] = {
     (char *)&lbl_806DA080,
@@ -476,4 +475,3 @@ void *lbl_8049B6A0[292] = {
     0
 };
 
-#pragma force_active reset

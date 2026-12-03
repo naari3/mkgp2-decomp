@@ -5,8 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const char lbl_803134B0[] = "exec cleaning\n";
 
-#pragma force_active reset

@@ -1,6 +1,5 @@
 #include "game/ItemSelectChildSprite.h"
 /* Original shared animation curves and child layout pool at 0x803E5878. */
-#pragma force_active on
 extern const float childScales[3] = {1.0f, 0.7f, 0.9f};
 extern const float childCurves[18][7][2] = {
     {{0.0f, 0.0f}, {500.0f, 66.66667175292969f}, {1000.0f, 66.66667175292969f}, {2000.0f, 66.66667175292969f}, {3000.0f, 66.66667175292969f}, {4000.0f, 66.66667175292969f}, {5000.0f, 66.66667175292969f}},
@@ -28,7 +27,6 @@ extern const float childOffsets[4] = {0.0f, 0.0f, 0.0f, 0.0f};
 extern const char childIntCounterName[] = "clIntCounter";
 extern const char childCounterInterfaceName[] = "clCounterInterface";
 extern const char childFloatCounterName[] = "clFloatCounter";
-#pragma force_active reset
 extern "C" {
 void fn_8023D2B8(ItemAliasSprite *);
 int TweenI_GetValue(clCounterInterface *);

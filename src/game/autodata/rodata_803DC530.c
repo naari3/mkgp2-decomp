@@ -2526,7 +2526,6 @@ typedef struct g_itemAssetTable_EN_rodata_803E0F58_Pool {
     char s_000[24];
 } g_itemAssetTable_EN_rodata_803E0F58_Pool;
 
-#pragma force_active on
 
 const ItemDescriptor lbl_803DC530[327] = {
     { { 0x140D, 0x1B8C }, 0, 0 },
@@ -8939,4 +8938,3 @@ const int ItemAliasSprite_rodata_803E57E8[36] = {
     5155, 5157, 5154, 0
 };
 
-#pragma force_active reset

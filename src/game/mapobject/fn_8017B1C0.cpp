@@ -396,12 +396,10 @@ static const ModelDef sDefs_PCA_anim_a[2] = {
     { 0, 0, 0.0f, 359.0f, 0x7, 0, { 0xFF, 0xFF, 0xFF, 0xFF } },
     { 0, -1 },
 };
-#pragma force_active on
 static const ModelDef sUnusedDefs_803733D8[2] = {
     { 0, 0, 0.0f, 359.0f, 0x7, 0, { 0x00, 0x00, 0x00, 0x02 } },
     { 0, -1 },
 };
-#pragma force_active reset
 static const ModelDef sDefs_PCA_anim_sa[2] = {
     { 0, 0, 0.0f, 359.0f, 0x7, 0, { 0xFF, 0xFF, 0xFF, 0xFF } },
     { 0, -1 },
@@ -865,7 +863,6 @@ static const ModelDef sDefs_obj_geso_3[4] = {
     { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_3_4, { 0x00, 0x00, 0x00, 0x0E } },
     { 0, -1 },
 };
-#pragma force_active on
 static const ModelDef sUnusedDefs_8037515C[5] = {
     { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_Unused_8037515C, { 0x00, 0x00, 0x03, 0xFE } },
     { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_Unused_8037515C_2, { 0x00, 0x00, 0x03, 0xFE } },
@@ -873,7 +870,6 @@ static const ModelDef sUnusedDefs_8037515C[5] = {
     { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_Unused_8037515C_4, { 0x00, 0x00, 0x03, 0xFE } },
     { 0, -1 },
 };
-#pragma force_active reset
 static const ModelDef sDefs_obj_geso_4[4] = {
     { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_4, { 0x00, 0x00, 0x03, 0xFE } },
     { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_4_2, { 0x00, 0x00, 0x03, 0xFE } },
@@ -892,13 +888,11 @@ static const ModelDef sDefs_obj_utubo[3] = {
     { sobj_utubo_joint, 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_obj_utubo_2, { 0x00, 0x00, 0x00, 0x0E } },
     { 0, -1 },
 };
-#pragma force_active on
 static const ModelDef sUnusedDefs_8037534C[3] = {
     { sobj_utubo_joint, 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_Unused_8037534C, { 0x00, 0x00, 0x03, 0xFE } },
     { sobj_utubo_joint, 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_Unused_8037534C_2, { 0x00, 0x00, 0x03, 0xFE } },
     { 0, -1 },
 };
-#pragma force_active reset
 static const ModelDef sDefs_obj_utubo_2[3] = {
     { sobj_utubo_joint, 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_obj_utubo_2_2, { 0x00, 0x00, 0x03, 0xFE } },
     { sobj_utubo_joint, 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_obj_utubo_2_3, { 0x00, 0x00, 0x03, 0xFE } },
@@ -1050,22 +1044,18 @@ static const ModelDef sDefs_obj_shark_2[4] = {
     { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_2_4, { 0x00, 0x00, 0x03, 0xFE } },
     { 0, -1 },
 };
-#pragma force_active on
 static const ModelDef sUnusedDefs_803759A8[4] = {
     { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_803759A8, { 0x00, 0x00, 0x00, 0x0E } },
     { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_803759A8_2, { 0x00, 0x00, 0x00, 0x0E } },
     { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_803759A8_3, { 0x00, 0x00, 0x00, 0x0E } },
     { 0, -1 },
 };
-#pragma force_active reset
-#pragma force_active on
 static const ModelDef sUnusedDefs_80375A18[4] = {
     { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_80375A18, { 0x00, 0x00, 0x03, 0xFE } },
     { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_80375A18_2, { 0x00, 0x00, 0x03, 0xFE } },
     { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_80375A18_3, { 0x00, 0x00, 0x03, 0xFE } },
     { 0, -1 },
 };
-#pragma force_active reset
 static const ModelDef sDefs_obj_shark_3[4] = {
     { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_3_2, { 0x00, 0x00, 0x03, 0xFE } },
     { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_3_3, { 0x00, 0x00, 0x03, 0xFE } },

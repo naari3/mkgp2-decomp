@@ -150,7 +150,6 @@ typedef struct sdata_806D09E8_rodata_803F1284_Pool {
     char s_128[12];
 } sdata_806D09E8_rodata_803F1284_Pool;
 
-#pragma force_active on
 
 const char lbl_803F11A0[] = "clTimDisp";
 const char lbl_803F11AC[] = "clCDispInterface";
@@ -161,4 +160,3 @@ const char lbl_803F11E4[] = "clCoinDisp";
 const char lbl_803F11F0[] = "clMrrDisp2";
 const char lbl_803F11FC[] = "clCrsDisp";
 
-#pragma force_active reset

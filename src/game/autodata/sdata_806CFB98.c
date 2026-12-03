@@ -17,11 +17,9 @@ extern char data_80491704_data_80491720[];
 extern char data_80491704_data_8049173C[];
 extern char data_80491704_data_80491874[];
 
-#pragma force_active on
 
 unsigned int g_dbgConsoleCols = 0x32;
 unsigned int g_dbgConsoleRows = 0x1E;
 unsigned char lbl_806CFBA0 = 0x1;
 unsigned char lbl_806CFBA1 = 0x1;
 
-#pragma force_active reset

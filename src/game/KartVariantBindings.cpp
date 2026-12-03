@@ -1,8 +1,6 @@
 /* --- owned .data 0x804EE5D8..0x804EE618 (tools/own_data.py) --- */
-#pragma force_active on
 extern "C" unsigned int KartVariantBindings_data_804EE5D8[8] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x00000000, 0x00000000 };
 extern "C" unsigned int KartVariantBindings_data_804EE5F8[8] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x00000000, 0x00000000 };
-#pragma force_active reset
 extern "C" struct KartVariant;
 extern "C" {
 KartVariant *GetKartSlotKartVariant(int slot);

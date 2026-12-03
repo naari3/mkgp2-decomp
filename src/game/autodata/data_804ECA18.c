@@ -24,10 +24,8 @@ extern char __RTTI__18clMnSystem01Single[];
 extern char data_804EC990_data_806D0328[];
 extern char __RTTI__10clMnSystem[];
 
-#pragma force_active on
 
 int lbl_804ECA18[5] = {
     6936, 6937, 6938, 6939, 7874
 };
 
-#pragma force_active reset

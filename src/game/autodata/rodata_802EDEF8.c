@@ -14,10 +14,8 @@ typedef struct SoundVolumePan_Update_rodata_802EDD30_Pool {
     int i_024;
 } SoundVolumePan_Update_rodata_802EDD30_Pool;
 
-#pragma force_active on
 
 /* 8-aligned in the original: probably the first object of a TU */
 const char lbl_802EDEF8[] __attribute__((aligned(8))) = "before bind is no unbind\n";
 const char lbl_802EDF14[] = "error id\n";
 
-#pragma force_active reset

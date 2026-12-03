@@ -5,7 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const char lbl_80313648[] = "mario_cart_tire_fl_joint";
 const char lbl_80313664[] = "luigi_cart_tire_fl_joint";
@@ -266,4 +265,3 @@ const char lbl_80315318[] = "chara_monster_head_null_joint";
 const char lbl_80315338[] = "chara_waluigi_head_null_joint";
 const char lbl_80315358[] = "chara_mametch_head_null_joint";
 
-#pragma force_active reset

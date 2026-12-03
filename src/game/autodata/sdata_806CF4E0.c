@@ -191,9 +191,7 @@ extern char lbl_806D7318[];
 extern char lbl_806D7378[];
 extern char lbl_806D74C0[];
 
-#pragma force_active on
 
 char *ChallengeDemoObj_data_806CF4E0 = (char *)&lbl_80356070;
 char *ChallengeDemoObj_data_806CF4E4 = (char *)&lbl_80356088;
 
-#pragma force_active reset

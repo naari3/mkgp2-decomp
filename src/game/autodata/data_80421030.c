@@ -14,7 +14,6 @@ typedef struct ScaleKey {
 /* layout as declared in src/game/ItemObject_Tick_Kind2d_ChainShellPair.c */
 #include "game/types/ChainScaleKey.h"
 
-#pragma force_active on
 
 ScaleKey ItemObject_Tick_Kind2c_Horn_data_80421030[6] = {
     { { 0.0f, 9.0f, 15.0f, -1.0f, -1.0f }, { 1.0f, 1.3f, 1.0f, 0.0f, 0.0f } },
@@ -29,4 +28,3 @@ ChainScaleKey ItemObject_Tick_Kind2d_ChainShellPair_data_80421120[2] = {
     { { 0.0f, 12.0f, 18.0f, 28.0f }, { 0.85f, 0.4f, 1.25f, 1.0f } }
 };
 
-#pragma force_active reset

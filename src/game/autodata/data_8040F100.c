@@ -8,7 +8,6 @@
 /* layout as declared in src/game/Terrain_FlagsToTypeId.c */
 #include "game/types/TerrainTypeEntry.h"
 
-#pragma force_active on
 
 TerrainTypeEntry Terrain_FlagsToTypeId_data_8040F100[9] = {
     { 3, 1 },
@@ -22,4 +21,3 @@ TerrainTypeEntry Terrain_FlagsToTypeId_data_8040F100[9] = {
     { 0x1000, 1 }
 };
 
-#pragma force_active reset
