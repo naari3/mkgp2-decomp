@@ -14,11 +14,7 @@
  * calls a weak clCTaskInterface::operator delete the target does not have. */
 #include "game/types/clCSPartsGoal.h"
 
-class clCSPartsResultRank : public clCSParts {
-public:
-    char pad1C[0xC];
-    clCSPartsResultRank();
-};
+#include "game/types/clCSPartsResultRank.h"
 
 struct clCSResultGPEntry {
     int count;
