@@ -5,8 +5,8 @@
 #include "game/InputJumpMode.h"
 void *operator new(size_t);
 void operator delete(void *) throw();
-#include "game/types/SceneBase.h"
-struct MenuModeBase : SceneBase {
+#include "game/types/clSceneInterface.h"
+struct MenuModeBase : clSceneInterface {
     virtual void _key();
     int cup, course, variant, round, startAnim, timer, itemCount, randomItem;
     int role, modeFlag, items[3], character, kart, mode, roundIndex, cc, gate;

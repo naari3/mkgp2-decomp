@@ -8,7 +8,7 @@
 #include "game/FlowScene.h"
 
 /* Scene object with a done flag (base vtable __vt__16clSceneInterface). */
-#include "game/types/SceneBase.h"
+#include "game/types/clSceneInterface.h"
 #include "game/types/clSceneInterface.h"
 
 #include "game/types/clMnSetting.h"
@@ -40,8 +40,8 @@ int TweenI_GetValue(clIntCounter *t);
 void TweenI_Set(clIntCounter *t, int from, int to, short dur);
 clMnSetting *clMnSetting_GetInstance(void);
 void clMnCardInfo_CopyName(clMnSetting *mgr, PlayerData *pd);
-SceneBase *clMnCard_Create(void);
-SceneBase *clEzNamCam2_Create(int chara, int arg);
+clSceneInterface *clMnCard_Create(void);
+clSceneInterface *clEzNamCam2_Create(int chara, int arg);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 unsigned char ServiceEnable_Get(void);
@@ -73,7 +73,7 @@ static inline void CreateInputState() {
 struct clMnSystem01Battle : clSceneInterface {
     VHolder<FlowSceneList> list;
     VHolder<clIntCounter> fade;
-    SceneBase *task;
+    clSceneInterface *task;
     int state;
     bool bgmStarted;
     clMnSystem01Battle();
