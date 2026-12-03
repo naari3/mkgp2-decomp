@@ -9,10 +9,7 @@ struct JObj {
     float ty;
 };
 
-struct clNormal3D {
-    unsigned char _opaque[0x5C];
-    clNormal3D(void *data, int flags);
-};
+#include "game/types/clNormal3D.h"
 
 struct KartTireFX {
     unsigned char _opaque[0xC4];
@@ -20,7 +17,7 @@ struct KartTireFX {
 };
 
 struct KartModelEntry {
-    void *model;
+    const char *model;
 };
 
 #include "game/types/CharacterDataEntry.h"

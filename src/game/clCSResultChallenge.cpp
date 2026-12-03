@@ -72,7 +72,7 @@ extern const float lbl_806D7C6C;
 extern const float lbl_806D7C90;
 void ReleaseResource(int id);
 void ConfettiField_dtor(void *p, int flag);
-extern void fn_801F8E54();
+extern void CardName_ReleaseTexture();
 int Clamp_Int(int v, int lo, int hi);
 int GetCoinCount(void);
 void clCSModel_SetPos(void *m, float x, float y, float z);
@@ -809,7 +809,7 @@ clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int 
 clCSResultChallenge::~clCSResultChallenge() {
     ConfettiField_dtor(confetti, 1);
     counter->Finish();
-    fn_801F8E54();
+    CardName_ReleaseTexture();
     ReleaseResource(0x16D8);
     ReleaseResource(0x14BA);
     ReleaseResource(0x16D1);

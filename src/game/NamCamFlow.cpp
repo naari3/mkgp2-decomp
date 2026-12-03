@@ -232,7 +232,7 @@ clEzNamCam2::~clEzNamCam2() {
         ReleaseResource(kNamCamModes[player][1]);
         ReleaseResource(kNamCamIcons[player][1]);
     }
-    fn_801F8E54();
+    CardName_ReleaseTexture();
 }
 
 extern "C" NamCamFlow *clEzNamCam2_Create(int player, int mode) {

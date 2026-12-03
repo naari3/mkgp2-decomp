@@ -29,7 +29,7 @@ extern "C" {
 extern const float lbl_806DBF18, lbl_806DBF1C, lbl_806DBF20, lbl_806DBF24;
 extern PlayerData g_playerData;
 extern int g_characterId;
-void fn_801F8E54();
+void CardName_ReleaseTexture();
 void MemoryManager_TimedFree(void *);
 int TextRenderer_GetInstance();
 void TexMgr_SetTextureW(TextManager *, const char *, ...);
@@ -304,7 +304,7 @@ clNameDisp::clNameDisp(int layer_)
 
 clNameDisp::~clNameDisp() {
     if (text) MemoryManager_TimedFree(text);
-    fn_801F8E54();
+    CardName_ReleaseTexture();
     context = 0;
 }
 

@@ -294,7 +294,7 @@
     "@95": "@eti_80021974"
   },
   "src/game/clNormal3D_Construct.c": {
-    "__ct__8Normal3DFPvi": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "@5": "@etb_80005BA8",
     "@6": "@eti_8001F7F0"
   },
@@ -319,8 +319,8 @@
     "extabindex_NokoNoko_Render": "@eti_80026DA4"
   },
   "src/game/NokoNoko_Init.c": {
-    "__ct__8Normal3DFPvi": "clNormal3D_Construct",
-    "__dt__8Normal3DFv": "Object_DtorWithGXSync",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__ct__10NokoEntityFPC4Vec3": "NokoNoko_InitEntity",
     "@70": "@etb_80011D54",
     "@71": "@eti_80026DC8"
@@ -513,7 +513,7 @@
   },
   "src/game/Jyugemu_Flag_Ctor.c": {
     "__ct__11JyugemuFlagFi": "Jyugemu_Flag_Ctor",
-    "__ct__10clNormal3DFPUii": "clNormal3D_Construct"
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct"
   },
   "src/game/Jyugemu_ReverseFlag_Tick.c": {
     "extab_Jyugemu_ReverseFlag_Tick": "@etb_80008A3C",
@@ -748,7 +748,7 @@
     "@119": "lbl_8036C960",
     "@129": "lbl_8036C980",
     "@130": "sdata_806CF750_data_80490FF8",
-    "__ct__10clNormal3DFPvi": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -4899,7 +4899,7 @@
     "@825": "@eti_80024A04"
   },
   "src/game/KartPreview_ctor.cpp": {
-    "__ct__10clNormal3DFPvi": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__ct__10KartTireFXFiiP4JObjP4JObjP4JObjP4JObj": "KartTireFX_Ctor"
   },
   "src/game/CGameCoin_8012BF5C.cpp": {
