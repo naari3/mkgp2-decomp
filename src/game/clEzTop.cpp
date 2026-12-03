@@ -72,11 +72,8 @@ extern const float DebugOverlay_RaceConfig_rodata_803BE6C0[255] = {
 };
 }
 
-struct MenuWidget {
-    char pad[0x3c]; float x, y;
-    MenuWidget(int);
-    void SetPosition(float a, float b) { x = a; y = b; }
-};
+#include "game/ItemSelectChildSprite.h"
+static inline void SetWidgetPosition(ItemSelectChildSprite *w, float x, float y) { w->x = x; w->baseY = y; }
 #include "game/CreditHud.h"
 
 extern "C" {
@@ -90,7 +87,7 @@ extern volatile int lbl_806D12C0;
 extern PlayerData g_playerData;
 extern const float lbl_806DA688, lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
 extern const char lbl_806DA68C[3];
-void fn_8023E808(MenuWidget *, int);
+void __dt__21ItemSelectChildSpriteFv(ItemSelectChildSprite *, int);
 void JobRunner_Destroy(); void CupRoundTable_Destroy();
 void DisplayBuffers_Reset(); int GetTableVariant();
 clSceneInterface *clMnSystem_Create();
@@ -109,8 +106,8 @@ int CupRoundTable_GetCourse(void *, int, int);
 int CupRoundTable_GetVariant(void *, int, int);
 int CupRoundTable_GetRound(void *, int, int);
 signed char ItemClass_GetFlagByte0(int);
-void ItemSelectChildSprite_SetItem(MenuWidget *, int, int);
-void ItemSelectChildSprite_Update(MenuWidget *, int);
+void ItemSelectChildSprite_SetItem(ItemSelectChildSprite *, int, unsigned char);
+void ItemSelectChildSprite_Update(ItemSelectChildSprite *, int);
 void OverlayText(int, int, int, const char *, ...);
 const char *DebugOverlay_GetCupLabel(int);
 const char *DebugOverlay_GetLongRoundLabel(int);
@@ -149,7 +146,7 @@ public:
     virtual void Update();
     virtual void Draw();
     int state, state2;
-    MenuWidget *widgets[3];
+    ItemSelectChildSprite *widgets[3];
 };
 
 class clEzTop : public clJobRunner {
@@ -271,9 +268,9 @@ clEzTopInterface::clEzTopInterface() {
 }
 
 clEzTopForText::~clEzTopForText() {
-    fn_8023E808(widgets[2], 1);
-    fn_8023E808(widgets[1], 1);
-    fn_8023E808(widgets[0], 1);
+    __dt__21ItemSelectChildSpriteFv(widgets[2], 1);
+    __dt__21ItemSelectChildSpriteFv(widgets[1], 1);
+    __dt__21ItemSelectChildSpriteFv(widgets[0], 1);
     JobRunner_Destroy();
     CupRoundTable_Destroy();
     g_ccClass = cc;
@@ -283,10 +280,10 @@ clEzTopForText::~clEzTopForText() {
 clEzTopForText::clEzTopForText() {
     state2 = 0;
     CupRoundTable_GetInstance(); JobRunner_GetInstance(); state = 0;
-    widgets[0] = new MenuWidget(0); widgets[1] = new MenuWidget(0); widgets[2] = new MenuWidget(0);
-    widgets[0]->SetPosition(lbl_806DA690, lbl_806DA694);
-    widgets[1]->SetPosition(lbl_806DA698, lbl_806DA694);
-    widgets[2]->SetPosition(lbl_806DA69C, lbl_806DA694);
+    widgets[0] = new ItemSelectChildSprite(0); widgets[1] = new ItemSelectChildSprite(0); widgets[2] = new ItemSelectChildSprite(0);
+    SetWidgetPosition(widgets[0], lbl_806DA690, lbl_806DA694);
+    SetWidgetPosition(widgets[1], lbl_806DA698, lbl_806DA694);
+    SetWidgetPosition(widgets[2], lbl_806DA69C, lbl_806DA694);
     jumpMode = InputCmd_GetGlobalConfig();
 }
 

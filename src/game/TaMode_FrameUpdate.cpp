@@ -321,7 +321,7 @@ static inline void SetCourseScene3D(void * a0) { ((void (*)(void *))&::SetCourse
 #endif
 void MemoryManager_TimedFree(void *p);
 void MemoryManager_Free(void *p);
-void fn_8023E808(void *p, int flag);
+void __dt__21ItemSelectChildSpriteFv(void *p, int flag);
 }
 
 static inline int HsdRef_Dec(HsdRefObj *o)
@@ -483,7 +483,7 @@ clGameTimeAttack::clGameTimeAttack() {
     TaMode_FrameUpdate_bss_806D13AC = 3;
     PreloadItemResources(0x17);
     KartMovement_EquipItem(CarObject_GetRenderObj(g_carObjects[0]), 0x17);
-    g_taSound = new TaSound(0);
+    g_taSound = new ItemSelectChildSprite(0);
     if (g_taSound) ItemSelectChildSprite_SetItem(g_taSound, 0x117, 0);
     StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
     StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
@@ -544,7 +544,7 @@ clGameTimeAttack::~clGameTimeAttack()
     }
     tadtor::ProcessSystemTick("camera jugemu shadow free!");
     delete environment;
-    fn_8023E808(tadtor::g_taSound, 1);
+    __dt__21ItemSelectChildSpriteFv(tadtor::g_taSound, 1);
     tadtor::ProcessSystemTick("map free!");
     if (tadtor::TaMode_FrameUpdate_bss_806D13C8 != 0) {
         HsdRef_Unref(tadtor::TaMode_FrameUpdate_bss_806D13C8);
