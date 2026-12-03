@@ -1,13 +1,13 @@
 /*
  * Round result record @ 0x8024F43C..0x8024F618.
  *
- * A single RoundResult lives in the static buffer lbl_80679E00 (placement
+ * A single RoundResult lives in the static buffer g_roundResultBuffer (placement
  * through a class operator new); g_roundResult points at it while alive.
  */
 
 #include "game/types/size_t.h"
 extern "C" {
-extern unsigned char lbl_80679E00[0x24];
+extern unsigned char g_roundResultBuffer[0x24];
 extern const char lbl_803F0A40[];
 extern const char lbl_803F0A58[];
 extern int g_gameMode;
@@ -27,7 +27,7 @@ unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mode);
 inline void *operator new(size_t, void *p) { return p; }
 
 #define ROUNDRESULT_IMPL \
-    static void operator delete(void *) { memset(lbl_80679E00, 0, 0x24); }
+    static void operator delete(void *) { memset(g_roundResultBuffer, 0, 0x24); }
 #include "game/types/RoundResult.h"
 
 extern "C" RoundResult *g_roundResult;

@@ -139,7 +139,7 @@ extern RaceParams kRaceParamsTable[][3][2];
 
 extern int *HSD_RandSeedPtr;
 extern int g_raceSceneContextSwitch;
-extern int lbl_806D1110;
+extern int g_frameCounter;
 extern int g_gameMode;
 extern unsigned char g_isCommHost;
 extern int g_spawnedKartCount;
@@ -514,7 +514,7 @@ clGameSingle::clGameSingle()
     int i;
 
     HSD_RandSeedPtr = &g_raceSceneContextSwitch;
-    *HSD_RandSeedPtr = lbl_806D1110;
+    *HSD_RandSeedPtr = g_frameCounter;
     g_gameMode = 0;
     SetSyncTarget(0x2A);
     g_isCommHost = 0;

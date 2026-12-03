@@ -3,7 +3,7 @@
 
 /*
  * RoundResult: what the race just finished leaves for the result, ending and
- * next-race scenes. One instance lives in the static buffer lbl_80679E00
+ * next-race scenes. One instance lives in the static buffer g_roundResultBuffer
  * (0x24 bytes); RoundResult_GetInstance builds it on first use and
  * RoundResult_Destroy clears it (game/RoundResult.cpp, RoundResult_nm1.cpp).
  *
