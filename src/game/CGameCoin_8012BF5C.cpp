@@ -150,7 +150,7 @@ extern void fn_801734B0(void *, struct CoinVec *);
 extern void fn_80173500(void *);
 extern void fn_8017351C(void *);
 extern void fn_80182B50(void *, float, float);
-extern void fn_80192688(int, int);
+extern void ClSound_FadeOut(int, int);
 extern unsigned char HudManager_ResultOverlayDone(void *);
 extern void HudManager_ShowChallengeResult(void *, int, int, int);
 extern void HudManager_SetSpeed(void *, float);
@@ -1330,7 +1330,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             self->m7D = 1;
         }
     } else if (self->m7D == 1) {
-        fn_80192688(0x33, 1);
+        ClSound_FadeOut(0x33, 1);
         self->m7D = 0;
     }
     {

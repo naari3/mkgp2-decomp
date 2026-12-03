@@ -2180,7 +2180,7 @@ config.libs = [
             Object(Matching, "game/clsound/clStream_StopAll.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/clsound/clStream_stop.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/clsound/clStream_fade.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/clsound/fn_801913B0.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/clsound/ClSound_Update3DVoice.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/clsound/ClSound_PlayBgmStream.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/clsound/fn_80190D24.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/clsound/fn_801933D0.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),

@@ -135,7 +135,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | hit | loop-in-inline-iv-init-copy | `fn_8021C070` | 8408bc39 | 316/316 | 0 | load:const-vs-copy (1) | load:const-vs-copy: target `mr r28,r29` / ours `li r28,0` |
 | hit | loop-index-shape | `DbgScene_PreloadResourceTree` | 52cfc51a | 203/199 | 63 | saved-regs (1), select:indexed (4), address:materialise (5), stack:offset (1) | saved-regs: target saves 16 GPR / 0 FPR, ours 12 / 0 |
 | hit | merge-pool-owner | `clFlowCourse_Init` | 5d5f466b | 463/465 | 9 | address:pool (3), address:materialise (3), operand-order (1) | address:pool: target has 1 `lis` here, ours 0: ours reuses a base, the target builds the address again |
-| hit | merge-pool-owner | `fn_801913B0` | a4d82de9 | 139/139 | 14 | copy:ours-extra (1), address:materialise (1) | address:materialise: target has addix1 |
+| hit | merge-pool-owner | `ClSound_Update3DVoice` | a4d82de9 | 139/139 | 14 | copy:ours-extra (1), address:materialise (1) | address:materialise: target has addix1 |
 | hit | merge-pool-owner | `fn_80238D9C` | 48630b5d | 464/464 | 27 | select:indexed (6), select:muldiv (2), load:ours-reloads (1), address:materialise (6) | select:indexed: target uses lwzx |
 | hit | offset-after-index | `fn_801BDB60` | f181244f | 213/213 | 1 | select:indexed (2) | select:indexed: target `lhzx` / ours `lhz` |
 | hit | pointer-as-cse-temp-before-split-counter | `__ct__8clKPTrapFv` | 716f5486 | 225/225 | 0 | load:const-vs-copy (1) | load:const-vs-copy: target `mr r30,r29` / ours `li r30,0` |

@@ -73,7 +73,7 @@
 {"obj": "thp/THPDec", "fn": "fn_80299D58", "pct": 99.01266, "size": 1580, "start_tu": null, "start": 142, "best": 142, "moves": [], "secs": 47, "t": "2026-11-09T06:35:44Z"}
 {"obj": "game/Terrain_GetGroundHeight", "fn": "Terrain_GetGroundHeight", "pct": 98.97591, "size": 996, "start_tu": null, "start": 41, "best": 41, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:36:00Z"}
 {"obj": "triforce/amsrv_nm1", "fn": "fn_80291134", "pct": 98.965515, "size": 232, "start_tu": null, "start": 16, "best": 16, "moves": [], "secs": 16, "t": "2026-11-09T06:36:31Z"}
-{"obj": "game/clsound/fn_801913B0", "fn": "fn_801913B0", "pct": 98.94964, "size": 556, "start_tu": null, "start": 30, "best": 30, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:36:47Z"}
+{"obj": "game/clsound/fn_801913B0", "fn": "ClSound_Update3DVoice", "pct": 98.94964, "size": 556, "start_tu": null, "start": 30, "best": 30, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:36:47Z"}
 {"obj": "game/HudFlow20Update", "fn": "Update__8clNoDispFv", "pct": 98.91892, "size": 740, "start_tu": null, "start": 2, "best": 2, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:37:03Z"}
 {"obj": "game/anon_8021BC44_nm1", "fn": "DrawResult__19clCSSceneAccoladeTAFf", "pct": 98.88172, "size": 1488, "start_tu": null, "start": 100, "best": 100, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:37:19Z"}
 {"obj": "game/AnimState_Step", "fn": "AnimState_Init", "pct": 98.867, "size": 812, "start_tu": null, "start": 59, "best": 59, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:37:34Z"}

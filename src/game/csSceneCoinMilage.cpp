@@ -303,7 +303,7 @@ void PreviewModel_Queue(clCSModel *m, int layer);
 void PreviewModel_InitLists(void);
 void SetRumbleOutput(int a, int b);
 void DestroyRumbleController(void);
-void fn_80192688(int id, int a);
+void ClSound_FadeOut(int id, int a);
 unsigned char SpriteAnim_IsPlaying(Sprite *s);
 void SpriteAnim_Sample(Sprite *s, int key, float *out);
 void SpriteAnim_Draw(Sprite *s);
@@ -1908,7 +1908,7 @@ void clCSSceneCoinMilage::StateCoins() {
         end = 1;
     }
     if (end == 1) {
-        fn_80192688(0x72, 1);
+        ClSound_FadeOut(0x72, 1);
         timer = 0;
         sub = 0;
         wait = 0;

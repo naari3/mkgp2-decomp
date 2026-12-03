@@ -128,7 +128,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | fn_801BE170 | 99.49 | 39 remat | multi | body | const | r3->r4 r4->r5 r5->r3 r26->r28 | game/fn_801BAA88.cpp |
 | __ct__9clDNBressFv | 98.78 | 27 | multi | body | global | r4->r6 r5->r4 r6->r5 r26->r27 r27->r26 | game/DNBress_nm3.cpp |
 | fn_801B1D5C | 98.76 | 71 | multi | body | other | r3->r31 r25->r26 r26->r27 r27->r28 r28->r4 r30->r3 | game/fn_801B1D5C.c |
-| fn_801913B0 | 98.47 | 18 remat | multi | after_call | const | r5->r6 r6->r5 r28->r29 r29->r28 | game/clsound/fn_801913B0.c [ours] |
+| ClSound_Update3DVoice | 98.47 | 18 remat | multi | after_call | const | r5->r6 r6->r5 r28->r29 r29->r28 | game/clsound/ClSound_Update3DVoice.c [ours] |
 | PCBCheck_RecvLinkData | 98.3 | 54 | multi | body | address_calc | r3->r7 r28->r30 r29->r28 r30->r29 | game/PCBCheckRecv.c [claimed] |
 | fn_8028C1B8 | 98.24 | 78 | multi | body | global | r3->r8 r8->r3 r24->r25 r25->r26 r26->r28 r27->r29 r28->r30 r29->r27 r30->r31 r31->r24 | triforce/amnet_nm3.c |
 | AI_UpdatePerFrameState | 97.97 | 132 remat | multi | body | global | r3->r4 r4->r5 r24->r25 r25->r24 r26->r30 r30->r26 | game/AI_UpdatePerFrameState.cpp |

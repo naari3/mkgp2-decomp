@@ -6898,7 +6898,7 @@ game/clsound/fn_80190D24.c:
 	extabindex  start:0x800270EC end:0x800270F8
 	.text       start:0x80190D24 end:0x801913B0
 
-game/clsound/fn_801913B0.c:
+game/clsound/ClSound_Update3DVoice.c:
 	extab       start:0x80012254 end:0x800122C4
 	extabindex  start:0x800270F8 end:0x800271A0
 	.text       start:0x801913B0 end:0x801933D0
