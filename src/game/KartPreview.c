@@ -125,9 +125,7 @@ static inline void *HSD_JObjGetMtxPtr(HSD_JObj *jobj)
 
 extern "C" {
 
-typedef struct KPModelName {
-    char *name;
-} KPModelName;
+#include "game/types/KartModelFiles.h"
 
 typedef struct KPCharData {
     int pad0;
@@ -150,7 +148,7 @@ typedef struct KPStrings {
     char hidden[20][0x18];     /* 0x180 */
 } KPStrings;
 
-extern KPModelName *GetKartModelNameEntry(int chara, int kind);
+extern KartModelFiles *GetKartModelNameEntry(int chara, int kind);
 extern HSD_JObj *ResolveJointByName(void *model, const char *name);
 extern void __ct__10clNormal3DFPCci(void *self, const char *name, int flags);
 extern void clNormal3D_SetFlags(void *model, unsigned int flags, int b);
@@ -252,7 +250,7 @@ static inline void KP_SetTranslate(HSD_JObj *j, float x, float y, float z) {
 clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     char buf[0x28];
     CharacterData *cd;
-    KPModelName *km;
+    KartModelFiles *km;
     HSD_JObj *src;
     int i;
 
@@ -280,7 +278,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     {
         km = GetKartModelNameEntry(chara, -1);
         cd = GetCharacterDataEntry(chara);
-        kart = new clNormal3D(km->name, flag);
+        kart = new clNormal3D((char *)km->full, flag);
         driver = new clNormal3D(cd->driver_model, flag);
         obj10 = new clNormal3D(cd->kart_model, 0);
         clNormal3D_SetScale(driver, lbl_806D76E0, 0, lbl_806D76E4, lbl_806D76E0, lbl_806D76E0);
