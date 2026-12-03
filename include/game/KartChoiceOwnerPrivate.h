@@ -83,7 +83,7 @@ void Force__12clFaceEffectFi(ChoiceOther *, int);
 void Request__12clFaceEffectFi(ChoiceOther *, int);
 unsigned char IsIdle__12clFaceEffectFv(ChoiceOther *);
 void FadeOut__12clFaceEffectFv(ChoiceOther *);
-void fn_8023B318(KartChoiceOwner *);
-void fn_8023BEF0(ChoiceChild *);
+void KartChoiceOwner_UpdateChoice(KartChoiceOwner *);
+void ChoiceChild_Draw(ChoiceChild *);
 }
 #endif

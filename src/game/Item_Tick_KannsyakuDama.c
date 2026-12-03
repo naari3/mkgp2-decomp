@@ -10,7 +10,7 @@ extern void SpriteSlot_SetScale(void *slot, float s);
 extern unsigned char *ItemObject_AllocGabyou(void);
 extern void Item_RenderFlyingFromKart(ItemObject *self, void *obj, int a, float x, float y, float z);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
-extern void fn_80108B04(void);
+extern void Item_KannsyakuDama_PieceTick(void);
 extern unsigned char *ItemObject_AllocFromPool(void (*fn)(void));
 extern void Vec3_Copy(void *dst, void *src);
 extern void SpriteSlot_Container_Free(void *self);
@@ -64,7 +64,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
             self->sprite.animated = 1;
             if (w->launch == 1) {
                 for (i = 0; i < 5; i++) {
-                    o = ItemObject_AllocFromPool(fn_80108B04);
+                    o = ItemObject_AllocFromPool(Item_KannsyakuDama_PieceTick);
                     if (o) {
                         *(int *)(o + 0x10) = (signed char)i;
                         o[0x1DC] = w->aliased;

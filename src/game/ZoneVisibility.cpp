@@ -316,12 +316,8 @@ static const char *sRoadLongReverseNames[11] = {
     0,
 };
 
-struct ZoneVolume {
-    ZoneVolume(const ZoneDesc *desc, int closed);
-    ~ZoneVolume();
-    unsigned char Contains(Vec3f *pos);
-    char pad00[0x4];
-};
+#include "game/types/ZoneVolume.h"
+
 
 struct Zone {
     Zone *next;
@@ -335,7 +331,7 @@ struct Zone {
         mask = 0;
         this->id = id;
         if (desc) {
-            vol = new ZoneVolume(desc, 1);
+            vol = new ZoneVolume((const ZoneSrc *)desc, 1);
             mask = desc->mask;
         }
     }
@@ -365,24 +361,13 @@ struct Zone {
     }
 };
 
-struct JObj;
-
-struct ZoneVisibility {
-    Zone *zones;
-    JObj **joints;
-    int count;
-    int cur;
-
-    void Update();
-    ~ZoneVisibility();
-    ZoneVisibility(JObj *root);
-};
+#include "game/types/ZoneVisibility.h"
 
 extern "C" {
 extern int g_cupId;
 extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
-JObj *ResolveJointByName(JObj *, const char *);
+HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 }
 
 
@@ -400,7 +385,7 @@ ZoneVisibility::~ZoneVisibility() {
     }
 }
 
-ZoneVisibility::ZoneVisibility(JObj *root) {
+ZoneVisibility::ZoneVisibility(clNormal3D *root) {
     const ZoneDesc *desc;
     int i;
     int j;
@@ -499,7 +484,7 @@ ZoneVisibility::ZoneVisibility(JObj *root) {
     }
     for (count = 0; names[count]; count++) {
     }
-    joints = new JObj *[count];
+    joints = new HSD_JObj *[count];
     for (j = 0; j < count; j++) {
         joints[j] = ResolveJointByName(root, names[j]);
     }

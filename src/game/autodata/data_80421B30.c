@@ -5,7 +5,7 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-/* layout as declared in src/game/fn_80108484.c */
+/* layout as declared in src/game/Item_KannsyakuDama_PieceFlight.c */
 #include "game/types/ItemBendParam.h"
 
 

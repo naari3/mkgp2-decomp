@@ -17,7 +17,7 @@ typedef struct InputCmdSampleView {
 #ifdef __cplusplus
 extern "C"
 #endif
-InputCmdSampleView *fn_8005B10C(InputCmdSampleView *self);
+InputCmdSampleView *InputCmdSampleView_ctor(InputCmdSampleView *self);
 
 typedef struct InputCmdView {
     unsigned char pad00[0x10];

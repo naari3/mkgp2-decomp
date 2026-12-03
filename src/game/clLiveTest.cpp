@@ -1,11 +1,7 @@
 #include "game/VoiceBrowser_private.h"
 #include "game/types/clJobRunner.h"
 
-struct DisplayContext {
-    char storage[0xD8];
-    DisplayContext();
-    ~DisplayContext();
-};
+#include "game/types/DisplayContext.h"
 extern "C" {
 extern DisplayContext *lbl_806D1880;
 void Frame_SetClearColor(int, int, int, int);

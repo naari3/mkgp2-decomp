@@ -4,14 +4,7 @@ C_REGION_BEGIN
 C_REGION_END
 #pragma cplusplus on
 
-struct clRom {
-    unsigned char unknown00[8];
-    clRom *previous;
-    clRom *next;
-    void *payload;
-    unsigned char directFree;
-    ~clRom();
-};
+#include "game/types/clRom.h"
 
 extern "C" {
 extern clRom *g_romListHead;
@@ -24,9 +17,9 @@ void operator delete(void *);
 
 clRom::~clRom() {
     --g_romActiveCount;
-    if (payload != 0) {
-        if (directFree == 0) HSD_ArchiveFree(payload);
-        else HSD_Free(payload);
+    if (archive != 0) {
+        if (rawBlock == 0) HSD_ArchiveFree(archive);
+        else HSD_Free(archive);
     }
     if (previous == 0) g_romListHead = next;
     else previous->next = next;

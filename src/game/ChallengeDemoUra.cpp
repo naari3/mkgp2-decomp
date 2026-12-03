@@ -36,8 +36,8 @@ struct clCGameDemoRB : clCGameDemo {
     float time;
     clACamera *scene;
     int drawHandle;
-    DemoNormal *normal;
-    DemoNormal *obj;
+    clNormal3D *normal;
+    clNormal3D *obj;
     DemoDriver *driver;
     DemoTornado *tornado;
     Mtx matrix;
@@ -86,7 +86,7 @@ clCGameDemoRB::clCGameDemoRB() {
     CourseObjectManager_Init();
     scene = new clACamera(ChallengeDemoUra_data_806CF520, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
-    normal = new DemoNormal(ChallengeDemoUra_data_806CF520, 0);
+    normal = new clNormal3D(ChallengeDemoUra_data_806CF520, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
@@ -96,9 +96,9 @@ clCGameDemoRB::clCGameDemoRB() {
     joint = ResolveJointByName(normal, ChallengeDemoUra_data_806CF524);
     ProcessSystemTick(0);
     if (IsUraCourseFromSubMode() == 0) {
-        obj = new DemoNormal(ChallengeDemoUra_data_806CF528, 0);
+        obj = new clNormal3D(ChallengeDemoUra_data_806CF528, 0);
     } else {
-        obj = new DemoNormal(ChallengeDemoUra_data_806CF52C, 0);
+        obj = new clNormal3D(ChallengeDemoUra_data_806CF52C, 0);
     }
     clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     g_raceCamera = 0;

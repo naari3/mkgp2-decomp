@@ -10,8 +10,8 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 extern void Item_InitLaunchFromKart(float, float, Item *, Vec3 *);
 extern void *KartDriver_GetJointByIdx(void *, int);
 extern void Mtx44_GetTranslation_RowMajor(Vec3 *, void *);
-extern void fn_80198F84(Item *, State *);
-extern void fn_80198ABC(Item *, State *);
+extern void Item_MameBlock_Seek(Item *, State *);
+extern void Item_MameBlock_HitKart(Item *, State *);
 extern void Item_DecayVelocityScalar(Item *, float);
 extern void GetSpawnPosition(Vec3 *, float, float, float);
 extern void Vec3_Subtract_DestFirst(Vec3 *, Vec3 *, Vec3 *);
@@ -104,14 +104,14 @@ void Item_Tick_MameBlock(Item *self) {
             }
             break;
         case 1:
-            fn_80198F84(self, state);
+            Item_MameBlock_Seek(self, state);
             break;
         }
         break;
     case 2:
         switch (self->reason) {
         case 0:
-            fn_80198ABC(self, state);
+            Item_MameBlock_HitKart(self, state);
             break;
         case 1:
             Fade(self, state);

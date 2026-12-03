@@ -43,9 +43,9 @@ extern void Item_Tick_KartPart(struct ItemObject *);
 extern void Item_Tick_WaraiBukuro(struct ItemObject *);
 extern void Item_Tick_FireBall(struct ItemObject *);
 extern void Item_Tick_RarryX(struct ItemObject *);
-extern void fn_80107B00(struct ItemObject *);
+extern void Item_Tick_BikuuriBallBurst(struct ItemObject *);
 extern void fn_80107C74(struct ItemObject *);
-extern void fn_8010829C(struct ItemObject *);
+extern void Item_Tick_Explosion(struct ItemObject *);
 extern void Item_Tick_KannsyakuDama(struct ItemObject *);
 extern void Item_Tick_PetitMonster(struct ItemObject *);
 extern void Item_Tick_BossGaraga(struct ItemObject *);
@@ -62,7 +62,7 @@ extern void Item_Tick_Bero(struct ItemObject *);
 extern void Item_Tick_Triple(struct ItemObject *);
 extern void Item_Tick_SuperStar(struct ItemObject *);
 extern void Item_Tick_HigeMissile(struct ItemObject *);
-extern void fn_80114400(struct ItemObject *);
+extern void Item_Tick_PumpShot(struct ItemObject *);
 extern void Item_Tick_Pump(struct ItemObject *);
 extern void Item_Tick_UsaMimi(struct ItemObject *);
 extern void Item_Tick_GunyaGummi(struct ItemObject *);
@@ -76,7 +76,7 @@ extern void Item_Tick_OjamaFrame(struct ItemObject *);
 extern void Item_Tick_Kamen(struct ItemObject *);
 extern void Item_Tick_MameDrink(struct ItemObject *);
 extern void Item_Tick_TibikkoGusuri(struct ItemObject *);
-extern void fn_8011CC34(struct ItemObject *);
+extern void Item_Tick_UniboAttached(struct ItemObject *);
 extern void Item_Tick_Unibo(struct ItemObject *);
 extern void Item_Tick_Bagubaguti(struct ItemObject *);
 extern void Item_Tick_MameBlock(struct ItemObject *);
@@ -325,12 +325,12 @@ ItemClassRow g_itemClassTable[278] = {
     { Item_Tick_FireBall, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D724, 3, { 0, 0, 0 } },
     { Item_Tick_RarryX, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A38, 0, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
-    { fn_8010829C, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 0, { 0, 0, 0 } },
-    { fn_8010829C, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 0, { 0, 0, 0 } },
+    { Item_Tick_Explosion, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 0, { 0, 0, 0 } },
+    { Item_Tick_Explosion, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 0, { 0, 0, 0 } },
     { fn_80107C74, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { fn_80107C74, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { fn_80107C74, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
-    { fn_80107B00, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 0, { 0, 0, 0 } },
+    { Item_Tick_BikuuriBallBurst, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 0, { 0, 0, 0 } },
     { Item_Tick_KannsyakuDama, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D734, 2, { 0, 0, 0 } },
     { Item_Tick_PetitMonster, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D744, 3, { 0, 0, 0 } },
     { Item_Tick_BossGaraga, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D754, 2, { 0, 0, 0 } },
@@ -367,7 +367,7 @@ ItemClassRow g_itemClassTable[278] = {
     { Item_Tick_NiseMarioCoin, 1, 7, 0, 0, 2, { 0, 0, 0 }, lbl_8032D900, 3, { 0, 0, 0 } },
     { Item_Tick_EiyoDrink, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_8032D910, 0, { 0, 0, 0 } },
     { Item_Tick_Unibo, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A60, 0, { 0, 0, 0 } },
-    { fn_8011CC34, 0, 1, 0, 0, 0, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
+    { Item_Tick_UniboAttached, 0, 1, 0, 0, 0, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { Item_Tick_MameBlock, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D91C, 2, { 0, 0, 0 } },
     { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, lbl_8032D928, 3, { 0, 0, 0 } },
     { Item_Tick_Bagubaguti, 1, 7, 0, 0, 2, { 0, 0, 0 }, lbl_8032D938, 2, { 0, 0, 0 } },
@@ -384,7 +384,7 @@ ItemClassRow g_itemClassTable[278] = {
     { Item_Tick_BananaTrain, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D9AC, 2, { 0, 0, 0 } },
     { ItemObject_NullTick, 0, 1, 0, 0, 0, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { Item_Tick_Pump, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A78, 0, { 0, 0, 0 } },
-    { fn_80114400, 0, 0, 0, 0, 0, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
+    { Item_Tick_PumpShot, 0, 0, 0, 0, 0, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { 0, 0, -1, 0, 255, -1, { 0, 0, 0 }, lbl_8032D9BC, 0, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, 0, { 0, 0, 0 }, 0, 0, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, 0, { 0, 0, 0 }, 0, 0, { 0, 0, 0 } },

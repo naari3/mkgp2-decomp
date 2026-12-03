@@ -127,7 +127,7 @@ int ResourceSlot_Load(ResourceSlot *slot, int id) {
     return 1;
 }
 
-void fn_8011DF70(ResourceSlot *slot) {
+void ResourceSlot_Clear(ResourceSlot *slot) {
     slot->id = -1;
     slot->group = -1;
     slot->palette = 0;

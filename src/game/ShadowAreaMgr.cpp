@@ -147,7 +147,7 @@ extern "C" int ShadowAreaMgr_BuildFromArchive(ShadowAreaMgr *self, void *archive
         while (node != 0) {
             it = DObjGetPObj(node);
             while (it != 0) {
-                if (fn_80184928(root, it, buf) == 1) {
+                if (DList_GetPObjWorldQuads(root, it, buf) == 1) {
                     ShadowAreaEntry_ComputeEdgeNormals(&self->entries[count], (ShadowAreaSrc *)buf);
                     it = PObjNext(it);
                     count++;

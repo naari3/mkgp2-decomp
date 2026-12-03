@@ -6,7 +6,7 @@
 #include "game/autodata.h"
 #include "game/types/Vec3.h"
 
-extern void fn_8016A26C();
+extern void Enable__16clMapEffectPartsFb();
 extern void Draw__16clMapEffectPartsFv();
 extern void AdjustColorMObj_InitClass();
 extern void Draw__11clMRAirShipFv();

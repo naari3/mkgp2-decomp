@@ -4,10 +4,7 @@
 void *operator new(size_t size);
 #include "game/types/Vec3.h"
 struct W3 { int a, b, c; };
-struct SuikaNormal {
-    unsigned char opaque[0x5C];
-    SuikaNormal(void *res, int flags);
-};
+#include "game/types/clNormal3D.h"
 extern "C" {
 
 #include "game/types/SuikaBallObj.h"
@@ -46,7 +43,7 @@ extern "C" SuikaBallObj *SuikaBallObj_Init(SuikaBallObj *self, void *res)
     self->f64[3] = 0.1f;
     self->f64[4] = 0.98f;
     self->f64[5] = 0.96f;
-    SuikaNormal *p = new SuikaNormal(res, 0);
+    clNormal3D *p = new clNormal3D((const char *)res, 0);
     self->obj = p;
     if (p != 0) {
         *(W3 *)&min = *(const W3 *)&SuikaBallObj_Init_rodata_80355900;

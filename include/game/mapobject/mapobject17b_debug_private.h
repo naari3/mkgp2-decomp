@@ -34,7 +34,7 @@ extern bool lbl_806CFB84;
 extern unsigned char lbl_806CFB85, lbl_806CFBA1;
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
-unsigned char fn_8017E6A8();
+unsigned char MiyazakiConsole_AddPathNode();
 void HSD_CObjSetEyePosition(void *, const Vec3f *);
 void HSD_CObjSetInterest(void *, const Vec3f *);
 extern const float lbl_806D9188, lbl_806D918C, lbl_806D9190;

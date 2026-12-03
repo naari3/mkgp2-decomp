@@ -14,7 +14,7 @@ struct DemoMode {
     float frame;
     clACamera *camera;
     int owner;
-    DemoNormal *world, *extra, *effect;
+    clNormal3D *world, *extra, *effect;
     HSD_JObj *joint;
     HSD_JObj *joints[5];
     DemoDriver *driver;

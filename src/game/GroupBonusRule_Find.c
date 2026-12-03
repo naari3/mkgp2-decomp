@@ -1,16 +1,11 @@
-#include "game/types/PathCond.h"
-
-typedef struct PathVariantEntry {
-    PathCond cond;
-    char pad[0x14 - sizeof(PathCond)];
-} PathVariantEntry;
+#include "game/types/GroupBonusRule.h"
 
 extern int g_gameMode;
 extern int g_cupId;
 extern int g_ccClass;
 extern int g_roundIndex;
 extern int lbl_806CFF0C;
-extern PathVariantEntry lbl_804E3644[];
+extern GroupBonusRule lbl_804E3644[];
 
 static inline unsigned char PathCond_Matches(PathCond c) {
     if (c.mode != -1 && c.mode != g_gameMode) {

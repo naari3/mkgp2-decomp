@@ -11,7 +11,7 @@ unsigned char ServiceValue_Get();
 unsigned char Sci2Card_IsCardInReader();
 void DigitPanel_Update(DigitPanel *);
 struct LapNode { LapNode *prev,*next; float value; };
-void fn_80247C3C(void *, DigitList *, LapNode **,float *);
+void RaceDigitList_Insert(void *, DigitList *, LapNode **,float *);
 }
 struct AdvanceCard : DigitHudBase {
     int layer;

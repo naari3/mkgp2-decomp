@@ -243,7 +243,7 @@ BBox *__ct__4BBoxFP4Vec3P4Vec3P4BBoxi(BBox *box, Vec3 *min, Vec3 *max, int a, in
     return box;
 }
 
-BBox *__ct__9ShadowSetFv(BBox *box) {
+BBox *__ct__4BBoxFv(BBox *box) {
     g_bboxNodeCount++;
     box->min.x = 0.0f;
     box->min.y = 0.0f;

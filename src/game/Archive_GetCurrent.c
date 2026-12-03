@@ -1,5 +1,5 @@
-#include "game/types/FileLoader.h"
+#include "game/types/clRom.h"
 
-void *Archive_GetCurrent(FileLoader *self) {
-    return self->data;
+void *Archive_GetCurrent(clRom *self) {
+    return self->archive;
 }

@@ -1,6 +1,11 @@
 #ifndef GAME_COURSE_ENVIRONMENT_PRIVATE_H
 #define GAME_COURSE_ENVIRONMENT_PRIVATE_H
 #include "game/types/clModelMgr.h"
+#include "game/types/clRom.h"
+#include "game/types/CollisionFile.h"
+#include "game/types/ShadowCaster.h"
+#include "game/types/ZoneVisibility.h"
+struct clNormal3D;
 #include "game/types/SwitchList.h"
 
 #include "sysdolphin/baselib/jobj.h"
@@ -43,18 +48,18 @@ struct CourseEnvironmentView {
     HSD_JObj *joint28, *joint2C, *joint30, *joint34;
     HSD_JObj *joint38, *joint3C, *joint40, *joint44, *joint48;
     CourseObject *objects;
-    void *models[8];
+    clNormal3D *models[8];
     void *secondaryModel;
     float view[3][4];
     float projection[3];
-    void *collision;
+    CollisionFile *collision;
     void *archiveRegistration;
-    void *archive;
+    clRom *archive;
     CourseZone *zones;
     CourseZoneSlot slots[32];
-    void *renderers[8];
-    void *secondaryRenderer;
-    void *animationManager;
+    Caster *renderers[8];
+    Caster *secondaryRenderer;
+    ZoneVisibility *zoneVisibility;
     clModelMgr *effects;
     CourseSubsystem *subsystem;
     SwitchList *objectManager;
@@ -63,11 +68,7 @@ struct CourseEnvironmentView {
 };
 
 /* Each external constructor is bridged to its existing unmangled symbol. */
-struct CEModel { char data[0x5C]; CEModel(const char *, int); };
-struct CEArchive { char data[0x18]; CEArchive(const char *); };
+#include "game/types/clNormal3D.h"
 struct CEZoneManager { char data[0x180]; CEZoneManager(); };
-struct CECollision { char pad[8]; void *collisionData; CECollision(const char *); };
-struct CEAnimation { char data[0x10]; CEAnimation(void *); };
-struct CERenderer { char data[0x48]; CERenderer(void *, int); };
 
 #endif

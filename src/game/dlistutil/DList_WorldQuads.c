@@ -45,7 +45,7 @@ static inline void ShiftWindow(Vec *older, Vec *newer, Vec *head, unsigned char 
     ReadQuadPosition(p, head + 2, g_dlistVtxAttrs);
 }
 
-int fn_80184928(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
+int DList_GetPObjWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
     /* Scalarizing the strip index gives it a lifetime distinct from the quad index. */
     struct { int index; } strip;
     Vec pos[4];

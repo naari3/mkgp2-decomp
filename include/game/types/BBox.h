@@ -21,5 +21,9 @@ typedef struct BBox {
     struct BBox *next, *child;
     ShadowEntry *head;
     int cursor;
+#ifdef __cplusplus
+    BBox();     /* the root of a shadow set (Caster) */
+    ~BBox();
+#endif
 } BBox;
 #endif

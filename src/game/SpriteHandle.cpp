@@ -182,7 +182,7 @@ unsigned char ResourceSlot_Load(ResEntry *e, int id);
 extern void Alloc();
 extern void AllocArray();
 void MemoryManager_TimedFree(void *p);
-void fn_801F6494(void);
+void DisplayBuffers_Reset(void);
 extern unsigned char lbl_806D14FD;
 float LUT_Cosine(float);
 float LUT_Sine(float);
@@ -195,7 +195,7 @@ void DoublyLinkedList_Init(void *);
 extern unsigned int SpriteHandle_bss_80657234[];
 void __construct_array(void *, void *, void *, unsigned long, unsigned long);
 void *__register_global_object(void *, void *, void *);
-extern unsigned int fn_8011DF70[];
+extern unsigned int ResourceSlot_Clear[];
 extern unsigned int SpriteHandle_bss_80657228[];
 /* .bss 0x80657228..0x80677C38 is owned by this unit (definition order). */
 unsigned int SpriteHandle_bss_80657228[3];
@@ -1126,7 +1126,7 @@ extern "C" void SpriteHandle_InitSystem(void) {
     lbl_806D1500 = new SpriteList(500);
     SpriteHandle_ResetAll();
     lbl_806D14FD = 0;
-    fn_801F6494();
+    DisplayBuffers_Reset();
 }
 #pragma use_lmw_stmw reset
 

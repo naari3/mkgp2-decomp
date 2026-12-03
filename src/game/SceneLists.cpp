@@ -212,7 +212,7 @@ void CacheList_Erase(ListIter *ret, List *l, ListIter *it);
 ListPos CacheList_Insert(List *l, const ListPos &pos, const ListValue &value);
 void CacheList_Init(List *l);
 ListPos SetSubList_EraseRange(List *l, ListPos first, ListPos last);
-void fn_80157DE0(void);
+void LList_Insert(void);
 void CardBrowseList_Init(List *l);
 DataBuf *dtor_80157EC0(DataBuf *self, short flag);
 void clCSSceneCardBrowse_Draw(DrawScene *self);

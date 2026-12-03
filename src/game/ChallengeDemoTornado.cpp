@@ -18,7 +18,7 @@ void ItemEffectBus_SnapshotAndFullReset(void *bus);
 void SetAnimSpin(DemoDriver *d);
 void TornadoEffect_SetFlagC0(DemoTornado *t);
 void TornadoEffect_ClearFlagC0AndSetC4(DemoTornado *t, float f);
-void clNormal3D_SetFlags(DemoNormal *n, unsigned int flags, int b);
+void clNormal3D_SetFlags(clNormal3D *n, unsigned int flags, int b);
 extern char lbl_806D6FE8[7];
 extern char lbl_806D6FF0[5];
 }
@@ -28,8 +28,8 @@ struct clCGameDemoPC : clCGameDemo {
     float time;
     clACamera *scene;
     int drawHandle;
-    DemoNormal *normal;
-    DemoNormal *obj;
+    clNormal3D *normal;
+    clNormal3D *obj;
     DemoDriver *driver;
     DemoTornado *tornado;
     Mtx matrix;
@@ -77,7 +77,7 @@ clCGameDemoPC::clCGameDemoPC() {
     CourseObjectManager_Init();
     scene = new clACamera(ChallengeDemoTornado_data_806CF500, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
-    normal = new DemoNormal(ChallengeDemoTornado_data_806CF500, 0);
+    normal = new clNormal3D(ChallengeDemoTornado_data_806CF500, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
@@ -86,7 +86,7 @@ clCGameDemoPC::clCGameDemoPC() {
     TornadoEffect_SetColorPairC8CC(tornado, 1, 1);
     joint = ResolveJointByName(normal, ChallengeDemoTornado_data_806CF504);
     ProcessSystemTick(0);
-    obj = new DemoNormal("PL_challenge_obj.dat", 0);
+    obj = new clNormal3D("PL_challenge_obj.dat", 0);
     clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     clNormal3D_SetFlags(obj, 0x40000000, 0);
     g_raceCamera = 0;

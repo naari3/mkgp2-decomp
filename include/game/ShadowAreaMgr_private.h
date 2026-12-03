@@ -73,7 +73,7 @@ extern "C" {
 #endif
 extern void MemoryManager_TimedFree(void *);
 extern void *Archive_GetRootJObj(void *);
-extern u8 fn_80184928(void *, void *, void *);
+extern u8 DList_GetPObjWorldQuads(void *, void *, void *);
 extern void Object_DtorWithGXSync(void *, int);
 extern int ShadowAreaEntry_ComputeEdgeNormals(ShadowAreaEntry *self, ShadowAreaSrc *src);
 

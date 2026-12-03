@@ -353,9 +353,9 @@ int PseudoRandom_NextIndex();
 void PathFollower_RequestPath(void *, int);
 int RaceSlot_GetDriverId(int);
 int RivalAvoidance_CalcPattern(void *, int, float);
-int fn_801DDADC(int);
-int fn_801DDAB4(int);
-float fn_801DDA8C(int);
+int RivalPattern_GetAvoidMode(int);
+int RivalPattern_GetAvoidTimer(int);
+float RivalPattern_GetMagnitude(int);
 void GetSpawnPosition(PhysicsPlainVec *, float,float,float);
 void *KartDriver_GetKartRootMtx(void *);
 void Mtx44_GetTranslation_RowMajor(PhysicsPlainVec *, const void *);
@@ -496,9 +496,9 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
                 int driver=RaceSlot_GetDriverId(pair->nearestKart);
                 int pattern=RivalAvoidance_CalcPattern(lateral,driver,distance);
                 if (pattern>=0) {
-                    self->avoidanceMode=fn_801DDADC(pattern);
-                    self->avoidanceTimer=fn_801DDAB4(pattern);
-                    magnitude=fn_801DDA8C(pattern);
+                    self->avoidanceMode=RivalPattern_GetAvoidMode(pattern);
+                    self->avoidanceTimer=RivalPattern_GetAvoidTimer(pattern);
+                    magnitude=RivalPattern_GetMagnitude(pattern);
                 }
             }
             switch (self->avoidanceMode) {
@@ -1743,16 +1743,16 @@ void PhysicsState_RenewLine(clEnemyRunInterface *self) {
 /* 0x801EC9AC..0x801ECA14 (was fn_801EC9AC.c) */
 namespace unit_fn_801EC9AC {
 extern "C" {
-extern int fn_801DD934(int);
-extern int fn_801DD90C(int);
-extern float fn_801DD8E4(int);
+extern int EnemyRunChance_Pick(int);
+extern int EnemyRunChance_GetFrames(int);
+extern float EnemyRunChance_GetRate(int);
 extern float lbl_806DA44C;
 void fn_801EC9AC(clEnemyRunInterface *self) {
     float value;
-    int id = fn_801DD934(self->kartId);
+    int id = EnemyRunChance_Pick(self->kartId);
     if (id != -1) {
-        self->field158 = fn_801DD90C(id);
-        value = fn_801DD8E4(id);
+        self->field158 = EnemyRunChance_GetFrames(id);
+        value = EnemyRunChance_GetRate(id);
         self->field154 = ((value / lbl_806DA44C) / lbl_806DA44C) / lbl_806DA44C;
     }
 }

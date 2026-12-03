@@ -1,4 +1,5 @@
 #include "game/types/text_word.h"
+#include "game/types/ZoneVolume.h"
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 
@@ -193,7 +194,6 @@ extern void SetResourceLoadingFlag(unsigned char);
 extern void VfxSlotMgr_Shutdown(void);
 extern void VisualEffectHolder_Dtor(void *, int);
 extern void clRom_PurgeAll(void);
-extern void ZoneList_dtor(void *, int);
 extern void KartPreview_dtor(void *, int);
 extern void DestroyRumbleController(void);
 extern void WeatherSystem_Dtor(void *, int);
@@ -465,17 +465,6 @@ static inline void BossKoopa_Draw(BossKoopa *self) {
 struct ShotVec {
     float x, y, z;
     void Zero() { x = y = z = lbl_806D7150; }
-};
-struct CoinShotTrail { int age; ShotVec pos; };
-struct CoinShot {
-    int active;
-    int x4;
-    int timer;
-    ShotVec pos;
-    ShotVec vel;
-    float rot;
-    float alpha;
-    CoinShotTrail trail[20];
 };
 
 #include "game/types/clCGameCoinBase.h"
@@ -1903,7 +1892,7 @@ static inline void CoinShellSet_Delete(CoinShellSet *set) {
     if (set != 0) {
         __dt__12EffectHandleFv(set->model, 1);
         Object_DtorWithGXSync(set->jobj, 1);
-        ZoneList_dtor(set->shells, 1);
+        delete (ZoneVolume *)set->shells;
         MemoryManager_TimedFree(set);
     }
 }
@@ -1988,9 +1977,8 @@ struct KPRival {
 #include "game/types/HUD.h"
 #include "game/types/WeatherSystem.h"
 struct KPShellPath { char data[0x20]; KPShellPath(); };
-struct KPShellTrack { int data; KPShellTrack(const void *path, int arg); };
 struct DebrisBurst { char data[0x10]; DebrisBurst(); };
-struct DemoVfx { char data[0x898]; DemoVfx(); };
+#include "game/types/DemoVfx.h"
 
 
 inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trailFile, int trails) {
@@ -2032,7 +2020,7 @@ struct KPShell {
     char pad10[0x30];
     float x40;
     int x44;
-    KPShellTrack *track;
+    ZoneVolume *track;
     unsigned char x4C;
     float x50, x54, x58;
     char pad5C[0xC];
@@ -2054,7 +2042,7 @@ struct KPShell {
         clNormal3D_SetFlags(model, 0x40000000, 0);
         x44 = target;
         speed = spd;
-        track = new KPShellTrack(s_shellPathData, 1);
+        track = new ZoneVolume((const ZoneSrc *)s_shellPathData, 1);
     }
 };
 

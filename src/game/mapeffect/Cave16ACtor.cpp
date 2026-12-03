@@ -117,7 +117,6 @@ extern void RainScreen_Update(RainScreen *, void *, float *);
 extern void JObjTree_TranslateTObjs(void *, float, float);
 extern void SoundMgr_Stop(int);
 extern void RainScreen_Dtor(RainScreen *, int);
-extern void ZoneList_dtor(void *, int);
 extern void Object_DtorWithGXSync(void *, int);
 extern void MemoryManager_TimedFree(void *);
 
@@ -129,7 +128,7 @@ clDKRain::clDKRain() {
     DebugPrintf(" CreateMapEffect : clDKRain\n");
     model = new RainScreen;
     model->visible = 1;
-    zone = new Zone16A(lbl_8036D364, 6);
+    zone = new ZoneVolume((const ZoneSrc *)lbl_8036D364, 6);
     hit = 1;
     archive = 0;
     alpha = lbl_806D8A70;
@@ -148,7 +147,7 @@ clDKRain::clDKRain() {
 clDKRain::~clDKRain() {
     SoundMgr_Stop(0x3A);
     RainScreen_Dtor(model, 1);
-    ZoneList_dtor(zone, 1);
+    delete zone;
     if (archive) Object_DtorWithGXSync(archive, 1);
     DebugPrintf(" DeleteMapEffect : clDKRain\n");
 }
@@ -165,7 +164,7 @@ void clDKRain::Update() {
         p.x = 30.0f * view[2] + p.x;
         p.y = 30.0f * view[6] + p.y;
         p.z = 30.0f * view[10] + p.z;
-        hit = Contains__10ZoneVolumeFP4Vec3((Zone16A *)zone, &p);
+        hit = zone->Contains(&p);
         if (hit) {
             if (!SoundMgr_IsActive(0x3A)) {
                 SoundMgr_PlaySE(0x3A);

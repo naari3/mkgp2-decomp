@@ -6,7 +6,7 @@ void operator delete(void *);
 #ifndef __MWERKS__
 InputCmdSampleView::InputCmdSampleView()
 {
-    fn_8005B10C(this);
+    InputCmdSampleView_ctor(this);
 }
 #endif
 

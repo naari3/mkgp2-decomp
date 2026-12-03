@@ -31,7 +31,7 @@ static inline RaceDigitIterator InsertNode(RaceDigitList *self,
     return RaceDigitIterator(node);
 }
 
-extern "C" RaceDigitIterator fn_80247C3C(RaceDigitList *self,
+extern "C" RaceDigitIterator RaceDigitList_Insert(RaceDigitList *self,
         const RaceDigitIterator &position, const RaceDigitFloat &value) {
     RaceDigitNodeGuard guard(&self->last, (RaceDigitNode *)Alloc(sizeof(RaceDigitNode)));
     new (&guard.node->value) RaceDigitFloat(value);
