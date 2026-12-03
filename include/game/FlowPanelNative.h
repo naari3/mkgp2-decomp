@@ -19,7 +19,7 @@ struct FlowPanel {
     char pad45[3];
     PanelSprite *labelB, *labelA;
     ResCtrl *icons[3];
-    GlyphText *texts[3];
+    TextManager *texts[3];
     FlowPanel();
 };
 extern "C" {

@@ -30,11 +30,11 @@ FlowPanel::FlowPanel() {
         spacing = lbl_806DA1BC;
     }
     for (int i = 0; i < 3; i++) {
-        texts[i] = new GlyphText;
-        TexMgr_SetTexture(texts[i]->tm(), lbl_806DA1AC);
-        texts[i]->tm()->advance = scale;
-        texts[i]->tm()->font = 1;
-        TexMgr_SetScale(texts[i]->tm(), spacing, spacing);
+        texts[i] = new TextManager;
+        TexMgr_SetTexture(texts[i], lbl_806DA1AC);
+        texts[i]->advance = scale;
+        texts[i]->font = 1;
+        TexMgr_SetScale(texts[i], spacing, spacing);
     }
     nextLayout = -1;
     queued = 0;

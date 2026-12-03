@@ -22,8 +22,8 @@ static inline void ClosePanel(FlowPanel *self) {
         Sprite_SetAnimTime(self->labelA, lbl_806DA1C4);
         self->labelA->layer = self->layer;
         for (int i = 0; i < 3; i++) {
-            TexMgr_SetTexture(self->texts[i]->tm(), lbl_806DA1AC);
-            self->texts[i]->tm()->color = 0xFFFFFF00;
+            TexMgr_SetTexture(self->texts[i], lbl_806DA1AC);
+            self->texts[i]->color = 0xFFFFFF00;
         }
         ResCtrl_Clear(self->icons[1]);
         ResCtrl_Clear(self->icons[0]);
@@ -43,18 +43,18 @@ extern "C" void FlowPanel_Update(FlowPanel *self, unsigned char pressed) {
             float t = ((float)self->timer - 8.0f) * lbl_806DA1E8;
             if (t > 1.0f) t = 1.0f;
             unsigned int c = __rlwimi(0xFFFFFF00, (int)(lbl_806DA1EC * t), 0, 24, 31);
-            self->texts[0]->tm()->color = c;
-            self->texts[1]->tm()->color = c;
-            self->texts[2]->tm()->color = c;
+            self->texts[0]->color = c;
+            self->texts[1]->color = c;
+            self->texts[2]->color = c;
         }
         if (!SpriteAnim_IsPlaying(self->labelA)) {
             self->state = 2;
             self->timer = 0;
             SpriteAnim_Release(self->labelA);
             self->icons[0]->resId = 0x1E86;
-            self->texts[0]->tm()->color = -1;
-            self->texts[1]->tm()->color = -1;
-            self->texts[2]->tm()->color = -1;
+            self->texts[0]->color = -1;
+            self->texts[1]->color = -1;
+            self->texts[2]->color = -1;
         }
         break;
     case 2:
@@ -68,9 +68,9 @@ extern "C" void FlowPanel_Update(FlowPanel *self, unsigned char pressed) {
             float t = 1.0f - self->timer / lbl_806DA1F0;
             if (t < 0.0f) t = 0.0f;
             unsigned int c = __rlwimi(0xFFFFFF00, (int)(lbl_806DA1EC * t), 0, 24, 31);
-            self->texts[0]->tm()->color = c;
-            self->texts[1]->tm()->color = c;
-            self->texts[2]->tm()->color = c;
+            self->texts[0]->color = c;
+            self->texts[1]->color = c;
+            self->texts[2]->color = c;
         }
         if (!SpriteAnim_IsPlaying(self->labelA) || self->timer >= 20) {
             self->state = 0;

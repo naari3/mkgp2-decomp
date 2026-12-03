@@ -4669,9 +4669,9 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
     "__dt__21VHolder<10FlowFaderF>Fv": "dtor_801F4A80",
-    "__ct__9GlyphTextFv": "TexMgr_Init",
+    "__ct__11TextManagerFv": "TexMgr_Init",
     "__dt__10FlowFaderFFv": "TweenInterp_Dtor",
-    "__dt__9GlyphTextFv": "dtor_800869D0",
+    "__dt__11TextManagerFv": "dtor_800869D0",
     "__RTTI__16clCDispInterface": "data_804EF1F0_data_806D0A20"
   },
   "src/game/HudManager.cpp": {
@@ -7600,7 +7600,7 @@
   "src/game/FlowPanelCtor.cpp": {
     "__ct__9FlowPanelFv": "fn_801DA06C",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__ct__9GlyphTextFv": "TexMgr_Init"
+    "__ct__11TextManagerFv": "TexMgr_Init"
   },
   "src/game/FlowPanelUpdate.cpp": {
     "__ct__11PanelSpriteFiii": "Sprite_InitWithAnim"
