@@ -32,6 +32,7 @@ typedef struct RRRivalAI {
 
 C_REGION_END
 #pragma cplusplus on
+#include "game/types/ChallengeGoalCamera.h"
 #include "game/types/clCamera.h"
 /* scene camera object (self->scene) */
 struct RRScene {
@@ -1614,7 +1615,6 @@ extern void SetPlayerCarObject(void *);
 extern void SetResourceLoadingFlag(int);
 extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
-extern void ChallengeGoalCamera_dtor(void *, int);
 extern void WeatherSystem_Dtor(void *, int);
 extern void CollisionMgr_dtor(void *, int);
 extern void HudManager_dtor(void *, int);
@@ -1695,7 +1695,7 @@ clCGameRB::~clCGameRB()
         CollisionMgr_dtor(collision, 1);
         delete (RRVirtual *)scene;
         LakituStart_Dtor(lakitu, 1);
-        ChallengeGoalCamera_dtor(goalCamera, 1);
+        delete goalCamera;
         SetPlayerCarObject(0);
         delete (RRCarVirtual *)car;
         RRDestroyRival((RRRival *)rival);
@@ -1832,7 +1832,6 @@ struct RIRivalCar : CarObject {
         : CarObject(6, 0, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 0, lod, 0, 0) {}
 };
 #include "game/types/LakituStart.h"
-#include "game/types/ChallengeGoalCamera.h"
 #include "game/types/RaceHud.h"
 #include "game/types/WeatherSystem.h"
 
