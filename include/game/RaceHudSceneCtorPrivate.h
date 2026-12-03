@@ -2,7 +2,7 @@
 #define GAME_RACEHUDSCENECTORPRIVATE_H
 #include "game/types/clButtonLamp.h"
 #include "game/FlowScene.h"
-#include "game/types/SceneBase.h"
+#include "game/types/clSceneInterface.h"
 struct FlowSceneHost {
     virtual ~FlowSceneHost();
     virtual void HostUpdate()=0;
@@ -10,7 +10,7 @@ struct FlowSceneHost {
     VHolder<FlowSceneList> list;
     FlowSceneHost();
 };
-struct RaceHudScene : SceneBase, FlowSceneHost {
+struct RaceHudScene : clSceneInterface, FlowSceneHost {
     int position,state;
     RaceHudScene();
     virtual ~RaceHudScene();

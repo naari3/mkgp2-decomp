@@ -19,7 +19,7 @@ struct clResult : clJobRunner {
     virtual void Draw();
     virtual ~clResult();
     int mode;
-    SceneBase *scene;
+    clSceneInterface *scene;
     CreditHud *display;
     clResult() {
         mode=0; scene=0;
@@ -32,9 +32,9 @@ struct clResult : clJobRunner {
         if(g_gameMode==0) mode=0; else if(g_gameMode==1) mode=1; else mode=2;
         int selected=mode;
         if(!scene) switch(selected) {
-        case 0: scene=(SceneBase *)new clResultType00; break;
-        case 1: scene=(SceneBase *)new clResultType01; break;
-        case 2: scene=(SceneBase *)new clResultType02; break;
+        case 0: scene=(clSceneInterface *)new clResultType00; break;
+        case 1: scene=(clSceneInterface *)new clResultType01; break;
+        case 2: scene=(clSceneInterface *)new clResultType02; break;
         }
     }
 };

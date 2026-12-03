@@ -141,15 +141,8 @@ CourseSelectEntry *GetCourseSelectEntry(int idx) {
 C_REGION_END
 void *operator new(size_t);
 void operator delete(void *) throw();
-struct SceneBase {
-virtual ~SceneBase() {}
-virtual void Destroy();
-virtual void Update();
-virtual void Draw();
-bool done;
-SceneBase() : done(false) {}
-};
-struct MenuModeBase : SceneBase {
+#include "game/types/clSceneInterface.h"
+struct MenuModeBase : clSceneInterface {
 virtual void _key();
 int cup, course, variant, round, startAnim, timer, itemCount, randomItem;
 int role, modeFlag, items[3], character, kart, mode, roundIndex, cc, gate;
@@ -199,8 +192,8 @@ extern const float lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
 void fn_8023E808(MenuWidget *, int);
 void JobRunner_Destroy(); void CupRoundTable_Destroy();
 void fn_801F6494(); int GetTableVariant();
-SceneBase *clMnSystem_Create();
-MenuModeBase *__dynamic_cast(SceneBase *, int, char *, char *, int);
+clSceneInterface *clMnSystem_Create();
+MenuModeBase *__dynamic_cast(clSceneInterface *, int, char *, char *, int);
 void CupRoundTable_GetInstance(); void JobRunner_GetInstance();
 void CreditHud_Draw(CreditHud *); void CreditHud_Update(CreditHud *);
 void CreditHud_dtor(CreditHud *, int);

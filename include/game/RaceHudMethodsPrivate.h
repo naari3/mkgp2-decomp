@@ -2,10 +2,10 @@
 #define GAME_RACEHUDMETHODSPRIVATE_H
 #include "game/RaceHudSceneCtorPrivate.h"
 /* Dispatch view of the scene prefix; secondary host starts at +8. */
-struct HudMethodScene : SceneBase {
+struct HudMethodScene : clSceneInterface {
     virtual void Slot18(); virtual void Slot1C(); virtual void Slot20();
     virtual void Enter(int); virtual void Leave(int);
-    void *host; int hostData; int position; SceneBase *child;
+    void *host; int hostData; int position; clSceneInterface *child;
 };
 extern "C" {
 extern void *g_flashFx;
