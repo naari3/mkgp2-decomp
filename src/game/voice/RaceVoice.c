@@ -1428,15 +1428,6 @@ return dist;
 
 /* ==== game/sprite/fn_801A19FC.c (0x801a19fc) ==== */
 extern const float lbl_806D9800;
-static inline unsigned char HasFlag_p2(KartInfo *info, unsigned long long mask) {
-unsigned char r;
-if ((info->flags & mask) == 0) {
-r = 0;
-} else {
-r = 1;
-}
-return r;
-}
 float fn_801A19FC(KartDrv *self, KartDrv *k) {
 float *m;
 float dist;
@@ -1447,7 +1438,7 @@ Vec3 v;
 if (self == k) {
 return lbl_806D97F0;
 }
-if (HasFlag_p2(k->info, 0x80)) {
+if (HasFlag(k->info, 0x80)) {
 return lbl_806D97F0;
 }
 if ((k->info->flags & 0x8000000000ULL) != 0) {
@@ -1679,93 +1670,30 @@ g_bgmStateId = 0;
 }
 
 /* ==== game/sprite/fn_801A24B8.c (0x801a24b8) ==== */
-static inline unsigned char VoiceQueue_CanPush_p6(short priority, unsigned char flush) {
-VoiceQueueEntry *last;
-int i;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-if (last->priority > priority && flush) {
-for (i = 0; i < 64; i++) {
-g_voiceQueue[i].id = 0;
-g_voiceQueue[i].priority = -1;
-g_voiceQueue[i].flag = 0;
-}
-g_voiceQueueHead = 0;
-g_voiceQueueTail = 0;
-g_voiceLastTime = OSGetTime();
-}
-}
-}
-return 1;
-}
-static inline int SpriteVoice_Push_p6(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p6(priority, flush)) {
-return 0;
-}
-if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
-id >= 0x36 && id <= 0xB7) {
-g_voiceQueue[g_voiceQueueHead].id = 0x1CD;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
 
 
-static inline short SpriteVoice_Select_p6(int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
 extern signed char lbl_806D1775, lbl_806D1776, lbl_806D1777, lbl_806D177C;
 void fn_801A24B8(void) {
 if (g_voiceQueueHead == 0 && g_currentVoiceDispatchId == -1) {
 if (lbl_806D1777 > g_raceEntryArray[lbl_806D1775].player) {
 if ((lbl_806D1777 + g_raceEntryArray[lbl_806D1775].player) % 2 == 0) {
-SpriteVoice_Push_p6(SpriteVoice_Select_p6(g_raceEntryArray[lbl_806D1775].character,
+SpriteVoice_Push(SpriteVoice_Select(g_raceEntryArray[lbl_806D1775].character,
 g_raceEntryArray[lbl_806D1775].id), 14, 1, 1);
-SpriteVoice_Push_p6(0x1E2, 14, 1, 1);
+SpriteVoice_Push(0x1E2, 14, 1, 1);
 } else {
-SpriteVoice_Push_p6(SpriteVoice_Select_p6(g_raceEntryArray[lbl_806D1775].character,
+SpriteVoice_Push(SpriteVoice_Select(g_raceEntryArray[lbl_806D1775].character,
 g_raceEntryArray[lbl_806D1775].id), 14, 1, 1);
-SpriteVoice_Push_p6(0x1D1, 14, 1, 1);
+SpriteVoice_Push(0x1D1, 14, 1, 1);
 }
 } else if (lbl_806D177C < g_raceEntryArray[lbl_806D1776].player) {
 if ((lbl_806D177C + g_raceEntryArray[lbl_806D1775].player) % 2 == 0) {
-SpriteVoice_Push_p6(SpriteVoice_Select_p6(g_raceEntryArray[lbl_806D1776].character,
+SpriteVoice_Push(SpriteVoice_Select(g_raceEntryArray[lbl_806D1776].character,
 g_raceEntryArray[lbl_806D1776].id), 14, 1, 1);
-SpriteVoice_Push_p6(0x1E3, 14, 1, 1);
+SpriteVoice_Push(0x1E3, 14, 1, 1);
 } else {
-SpriteVoice_Push_p6(SpriteVoice_Select_p6(g_raceEntryArray[lbl_806D1776].character,
+SpriteVoice_Push(SpriteVoice_Select(g_raceEntryArray[lbl_806D1776].character,
 g_raceEntryArray[lbl_806D1776].id), 14, 1, 1);
-SpriteVoice_Push_p6(0x1E4, 14, 1, 1);
+SpriteVoice_Push(0x1E4, 14, 1, 1);
 }
 }
 g_bgmStateId = 0;
@@ -1773,71 +1701,8 @@ g_bgmStateId = 0;
 }
 
 /* ==== game/sprite/fn_801A32BC.c (0x801a32bc) ==== */
-static inline unsigned char VoiceQueue_CanPush_p7(short priority, unsigned char flush) {
-VoiceQueueEntry *last;
-int i;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-if (last->priority > priority && flush) {
-for (i = 0; i < 64; i++) {
-g_voiceQueue[i].id = 0;
-g_voiceQueue[i].priority = -1;
-g_voiceQueue[i].flag = 0;
-}
-g_voiceQueueHead = 0;
-g_voiceQueueTail = 0;
-g_voiceLastTime = OSGetTime();
-}
-}
-}
-return 1;
-}
-static inline int SpriteVoice_Push_p7(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p7(priority, flush)) {
-return 0;
-}
-if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
-id >= 0x36 && id <= 0xB7) {
-g_voiceQueue[g_voiceQueueHead].id = 0x1CD;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
 
 
-static inline short SpriteVoice_Select_p7(int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
 extern signed char lbl_806D1775, lbl_806D1776, lbl_806D1777;
 extern int lbl_806D1778;
 extern unsigned int g_voiceTickCounter;
@@ -1847,178 +1712,52 @@ g_bgmStateId = 0;
 current = &g_raceEntryArray[lbl_806D1775];
 if (lbl_806D1776 != -1) {
 if (lbl_806D1777 != 0 && current->player == 0) {
-SpriteVoice_Push_p7(SpriteVoice_Select_p7(current->character, current->id), 11, 1, 1);
-if (g_voiceTickCounter % 2 == 0) SpriteVoice_Push_p7(0x1D0, 11, 1, 1);
-else SpriteVoice_Push_p7(0x1D1, 11, 1, 1);
+SpriteVoice_Push(SpriteVoice_Select(current->character, current->id), 11, 1, 1);
+if (g_voiceTickCounter % 2 == 0) SpriteVoice_Push(0x1D0, 11, 1, 1);
+else SpriteVoice_Push(0x1D1, 11, 1, 1);
 } else if (lbl_806D1777 == 1 && current->player == 1 && current->distance > lbl_806D1778) {
-SpriteVoice_Push_p7(SpriteVoice_Select_p7(current->character, current->id), 11, 1, 1);
-if (g_voiceTickCounter % 2 == 0) SpriteVoice_Push_p7(0x1D2, 11, 1, 1);
-else SpriteVoice_Push_p7(0x1D3, 11, 1, 1);
+SpriteVoice_Push(SpriteVoice_Select(current->character, current->id), 11, 1, 1);
+if (g_voiceTickCounter % 2 == 0) SpriteVoice_Push(0x1D2, 11, 1, 1);
+else SpriteVoice_Push(0x1D3, 11, 1, 1);
 } else if (lbl_806D1777 >= 2 && current->player < g_raceEntryArray[lbl_806D1776].player) {
 if (g_voiceTickCounter % 4 == 0) {
-SpriteVoice_Push_p7(SpriteVoice_Select_p7(current->character, current->id), 11, 1, 1);
-SpriteVoice_Push_p7(0x1E2, 11, 1, 1);
+SpriteVoice_Push(SpriteVoice_Select(current->character, current->id), 11, 1, 1);
+SpriteVoice_Push(0x1E2, 11, 1, 1);
 } else if (g_voiceTickCounter % 4 == 1) {
-SpriteVoice_Push_p7(SpriteVoice_Select_p7(current->character, current->id), 11, 1, 1);
-SpriteVoice_Push_p7(0x1D1, 11, 1, 1);
+SpriteVoice_Push(SpriteVoice_Select(current->character, current->id), 11, 1, 1);
+SpriteVoice_Push(0x1D1, 11, 1, 1);
 } else if (g_voiceTickCounter % 4 == 2) {
-SpriteVoice_Push_p7(SpriteVoice_Select_p7(g_raceEntryArray[lbl_806D1776].character,
+SpriteVoice_Push(SpriteVoice_Select(g_raceEntryArray[lbl_806D1776].character,
 g_raceEntryArray[lbl_806D1776].id), 11, 1, 1);
-SpriteVoice_Push_p7(0x1E3, 11, 1, 1);
+SpriteVoice_Push(0x1E3, 11, 1, 1);
 } else {
-SpriteVoice_Push_p7(SpriteVoice_Select_p7(g_raceEntryArray[lbl_806D1776].character,
+SpriteVoice_Push(SpriteVoice_Select(g_raceEntryArray[lbl_806D1776].character,
 g_raceEntryArray[lbl_806D1776].id), 11, 1, 1);
-SpriteVoice_Push_p7(0x1E4, 11, 1, 1);
+SpriteVoice_Push(0x1E4, 11, 1, 1);
 }
 }
 }
 }
 
 /* ==== game/sprite/fn_801A4A10.c (0x801a4a10) ==== */
-static inline unsigned char VoiceQueue_CanPush_p8(short priority, unsigned char flush) {
-VoiceQueueEntry *last;
-int i;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-if (last->priority > priority && flush) {
-for (i = 0; i < 64; i++) {
-g_voiceQueue[i].id = 0;
-g_voiceQueue[i].priority = -1;
-g_voiceQueue[i].flag = 0;
-}
-g_voiceQueueHead = 0;
-g_voiceQueueTail = 0;
-g_voiceLastTime = OSGetTime();
-}
-}
-}
-return 1;
-}
-static inline int SpriteVoice_Push_p8(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p8(priority, flush)) {
-return 0;
-}
-if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
-id >= 0x36 && id <= 0xB7) {
-g_voiceQueue[g_voiceQueueHead].id = 0x1CD;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
 
 
-static inline short SpriteVoice_Select_p8(int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
 extern OSTime g_bgmStateTimeHi;
 extern const float lbl_806D9804, lbl_806D980C;
 extern signed char lbl_806D1776;
 void fn_801A4A10(void) {
 if ((float)((OSGetTime() - g_bgmStateTimeHi) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804 > lbl_806D980C) {
-SpriteVoice_Push_p8(SpriteVoice_Select_p8(g_raceEntryArray[lbl_806D1776].character,
+SpriteVoice_Push(SpriteVoice_Select(g_raceEntryArray[lbl_806D1776].character,
 g_raceEntryArray[lbl_806D1776].id), 7, 1, 1);
-if ((g_voiceTickCounter % 2) == 0) SpriteVoice_Push_p8(0x1D9, 7, 1, 1);
-else SpriteVoice_Push_p8(0x1DA, 7, 1, 1);
+if ((g_voiceTickCounter % 2) == 0) SpriteVoice_Push(0x1D9, 7, 1, 1);
+else SpriteVoice_Push(0x1DA, 7, 1, 1);
 g_bgmStateId = 0;
 }
 }
 
 /* ==== game/sprite/fn_801A4F38.c (0x801a4f38) ==== */
-static inline unsigned char VoiceQueue_CanPush_p9(short priority, unsigned char flush) {
-VoiceQueueEntry *last;
-int i;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-if (last->priority > priority && flush) {
-for (i = 0; i < 64; i++) {
-g_voiceQueue[i].id = 0;
-g_voiceQueue[i].priority = -1;
-g_voiceQueue[i].flag = 0;
-}
-g_voiceQueueHead = 0;
-g_voiceQueueTail = 0;
-g_voiceLastTime = OSGetTime();
-}
-}
-}
-return 1;
-}
-static inline int SpriteVoice_Push_p9(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p9(priority, flush)) {
-return 0;
-}
-if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
-id >= 0x36 && id <= 0xB7) {
-g_voiceQueue[g_voiceQueueHead].id = 0x1CD;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
 
 
-static inline short SpriteVoice_Select_p9(int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
 typedef struct RaceVoiceTables {
 short f0[14];
 short normal[14];
@@ -2044,7 +1783,7 @@ return 0;
 if (g_voiceQueueMuted && priority != -2) {
 return 0;
 }
-if (!VoiceQueue_CanPush_p9(priority, flush)) {
+if (!VoiceQueue_CanPush(priority, flush)) {
 return 0;
 }
 g_voiceQueue[g_voiceQueueHead].id = id;
@@ -2225,71 +1964,8 @@ VoiceQueue_Push(0x243, -2, 0, 1);
 
 /* ==== game/sprite/fn_801A5DC0.c (0x801a5dc0) ==== */
 #pragma use_lmw_stmw on
-static inline unsigned char VoiceQueue_CanPush_p10(short priority, unsigned char flush) {
-VoiceQueueEntry *last;
-int i;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-if (last->priority > priority && flush) {
-for (i = 0; i < 64; i++) {
-g_voiceQueue[i].id = 0;
-g_voiceQueue[i].priority = -1;
-g_voiceQueue[i].flag = 0;
-}
-g_voiceQueueHead = 0;
-g_voiceQueueTail = 0;
-g_voiceLastTime = OSGetTime();
-}
-}
-}
-return 1;
-}
-static inline int SpriteVoice_Push_p10(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p10(priority, flush)) {
-return 0;
-}
-if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
-id >= 0x36 && id <= 0xB7) {
-g_voiceQueue[g_voiceQueueHead].id = 0x1CD;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
 
 
-static inline short SpriteVoice_Select_p10(int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
 extern int g_currentVoiceStreamHandle, g_goalFanfarePlayerIndex;
 extern signed char lbl_806D17B4;
 extern int lbl_806D17C0;
@@ -2480,15 +2156,6 @@ return 0;
 }
 }
 return 1;
-}
-static inline RaceEntry *RaceVoice_FindByRank_p11(int rank) {
-int i;
-for (i = 0; i < 8; i++) {
-if (g_raceEntryArray[i].id != -1 && g_raceEntryArray[i].player == rank) {
-return &g_raceEntryArray[i];
-}
-}
-return 0;
 }
 typedef struct VoiceList3 { short v[3]; } VoiceList3;
 const float lbl_803810A8[255] = {
@@ -3310,7 +2977,7 @@ if (!RaceVoice_CanQueue(0x12)) {
 return;
 }
 if (!lbl_806D1760) {
-entry = RaceVoice_FindByRank_p11(1);
+entry = RaceVoice_FindByRank(1);
 if (entry->participant &&
 fn_801A1BD0_p11(RaceVoice_GoalLine(lbl_80497BC4),
 entry)) {
@@ -3418,7 +3085,7 @@ return;
 }
 switch (entry->player) {
 case 0:
-first = RaceVoice_FindByRank_p11(1);
+first = RaceVoice_FindByRank(1);
 if (first == 0 || first->distance >= 7) {
 {
 int i;
@@ -3527,71 +3194,8 @@ lbl_806D1750++;
 }
 
 /* ==== game/sprite/fn_801A7D0C.c (0x801a7d0c) ==== */
-static inline unsigned char VoiceQueue_CanPush_p12(short priority, unsigned char flush) {
-VoiceQueueEntry *last;
-int i;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-if (last->priority > priority && flush) {
-for (i = 0; i < 64; i++) {
-g_voiceQueue[i].id = 0;
-g_voiceQueue[i].priority = -1;
-g_voiceQueue[i].flag = 0;
-}
-g_voiceQueueHead = 0;
-g_voiceQueueTail = 0;
-g_voiceLastTime = OSGetTime();
-}
-}
-}
-return 1;
-}
-static inline int SpriteVoice_Push_p12(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p12(priority, flush)) {
-return 0;
-}
-if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
-id >= 0x36 && id <= 0xB7) {
-g_voiceQueue[g_voiceQueueHead].id = 0x1CD;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
 
 
-static inline short SpriteVoice_Select_p12(int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
 typedef struct VoiceSpeakerKart {
 unsigned char pad000[0x1F4];
 int id, character;
@@ -3670,7 +3274,7 @@ return 0;
 if (g_voiceQueueMuted && priority != -2) {
 return 0;
 }
-if (!VoiceQueue_CanPush_p12(priority, flush)) {
+if (!VoiceQueue_CanPush(priority, flush)) {
 return 0;
 }
 if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
@@ -3697,7 +3301,7 @@ static inline struct CarObject *Countdown_Item(int index) {
 void fn_801A7D0C(void) {
 unsigned char available;
 if ((g_currentVoiceSubId == -1 || g_currentVoiceSubId == 2) && IsRaceStarted()) {
-if (VoiceQueue_CanPush_p12(8, 0)) {
+if (VoiceQueue_CanPush(8, 0)) {
 if (g_raceCurrentSpeakerId.countdown == -1 || g_raceCurrentSpeakerId.countdown > 300) {
 if ((int)g_bgmStateId == 8) g_bgmStateId = 0;
 g_currentVoiceSubId = -1;
@@ -3713,7 +3317,7 @@ g_goalFanfareVariant = g_raceCurrentSpeakerId.countdown;
 g_goalFanfareVariant--;
 if (g_goalFanfareVariant == 180) Countdown_Push(0x1DC, 8, 1, 1);
 if (g_goalFanfareVariant == 0) {
-if (Countdown_Push(SpriteVoice_Select_p12(g_raceCurrentSpeakerId.kart->character,
+if (Countdown_Push(SpriteVoice_Select(g_raceCurrentSpeakerId.kart->character,
 g_raceCurrentSpeakerId.kart->id), 8, 1, 1)) {
 available = 1;
 if (g_raceCurrentSpeakerId.disabled) available = 0;
@@ -3735,52 +3339,6 @@ g_currentVoiceSubId = -1;
 /* ==== game/sprite/RaceAnnouncer_TickAndEnqueue.c (0x801a8688) ==== */
 
 extern unsigned char fn_801A1BD0_p13(float *line, RaceEntry *entry);
-static inline short RaceVoice_Character_p13(RaceVoiceData *data, int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
-static inline unsigned char RaceVoice_Queued_p13(short priority) {
-int i;
-for (i = g_voiceQueueTail; i < g_voiceQueueHead; i++) {
-if (g_voiceQueue[i].priority == priority) {
-return 1;
-}
-}
-return 0;
-}
-static inline unsigned char RaceVoice_CanQueue_p13(short priority) {
-VoiceQueueEntry *last;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-}
-}
-return 1;
-}
-static inline RaceEntry *RaceVoice_FindByRank_p13(int rank) {
-int i;
-for (i = 0; i < 8; i++) {
-if (g_raceEntryArray[i].id != -1 && g_raceEntryArray[i].player == rank) {
-return &g_raceEntryArray[i];
-}
-}
-return 0;
-}
 extern unsigned char lbl_806D1770, g_voiceQueueMuted;
 extern int g_currentVoiceSubId, g_lastPlayerIndexCrossingCheckpoint;
 extern int g_lastPlayerCurrentCheckpoint, g_goalTriggerCheckpoint;
@@ -3850,7 +3408,7 @@ remaining = TickRemaining(g_voicePlayCountTable);
 if (remaining < lbl_806D9818) {
 switch (g_raceEntryArray[g_taMinLapPlayerIndex] .player) {
 case 0:
-other = RaceVoice_FindByRank_p13(1);
+other = RaceVoice_FindByRank(1);
 if (other) {
 if (other->distance >= 7) {
 TickPushFirst(0x1BA);
@@ -3888,7 +3446,7 @@ lbl_806D1770 = 1;
 return 0;
 }
 if (g_lastPlayerCurrentCheckpoint != g_goalTriggerCheckpoint) return 0;
-for (i = 0; i < 8; i++) byRank[i] = RaceVoice_FindByRank_p13(i);
+for (i = 0; i < 8; i++) byRank[i] = RaceVoice_FindByRank(i);
 if (byRank[0]->active && byRank[1]->active && byRank[2]->active &&
 byRank[1]->distance + byRank[2]->distance <= 0) {
 TickPush(0x1BA) ;
@@ -3963,113 +3521,10 @@ return 0;
 }
 
 /* ==== game/sprite/fn_801A9D58.c (0x801a9d58) ==== */
-static inline unsigned char VoiceQueue_CanPush_p14(short priority, unsigned char flush) {
-VoiceQueueEntry *last;
-int i;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-if (last->priority > priority && flush) {
-for (i = 0; i < 64; i++) {
-g_voiceQueue[i].id = 0;
-g_voiceQueue[i].priority = -1;
-g_voiceQueue[i].flag = 0;
-}
-g_voiceQueueHead = 0;
-g_voiceQueueTail = 0;
-g_voiceLastTime = OSGetTime();
-}
-}
-}
-return 1;
-}
-static inline int SpriteVoice_Push_p14(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p14(priority, flush)) {
-return 0;
-}
-if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
-id >= 0x36 && id <= 0xB7) {
-g_voiceQueue[g_voiceQueueHead].id = 0x1CD;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
 
 
-static inline short SpriteVoice_Select_p14(int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
 
 extern unsigned char fn_801A1BD0_p14(float *line, RaceEntry *entry);
-static inline int RaceVoice_Push_p14(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p14(priority, flush)) {
-return 0;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead].flag = flag;
-g_voiceQueueHead++;
-return 1;
-}
-static inline int RaceVoice_PushDirect_p14(short id, short priority, unsigned char flag) {
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
-static inline RaceEntry *RaceVoice_FindByRank_p14(int rank) {
-int i;
-for (i = 0; i < 8; i++) {
-if (g_raceEntryArray[i].id != -1 && g_raceEntryArray[i].player == rank) {
-return &g_raceEntryArray[i];
-}
-}
-return 0;
-}
 typedef struct MidRaceTrigger {
 signed char rank;
 unsigned char useLine;
@@ -4418,113 +3873,10 @@ lbl_806D176C++;
 }
 
 /* ==== game/sprite/fn_801AAF64.c (0x801aaf64) ==== */
-static inline unsigned char VoiceQueue_CanPush_p15(short priority, unsigned char flush) {
-VoiceQueueEntry *last;
-int i;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-if (last->priority > priority && flush) {
-for (i = 0; i < 64; i++) {
-g_voiceQueue[i].id = 0;
-g_voiceQueue[i].priority = -1;
-g_voiceQueue[i].flag = 0;
-}
-g_voiceQueueHead = 0;
-g_voiceQueueTail = 0;
-g_voiceLastTime = OSGetTime();
-}
-}
-}
-return 1;
-}
-static inline int SpriteVoice_Push_p15(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p15(priority, flush)) {
-return 0;
-}
-if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
-id >= 0x36 && id <= 0xB7) {
-g_voiceQueue[g_voiceQueueHead].id = 0x1CD;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
 
 
-static inline short SpriteVoice_Select_p15(int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
 
 extern unsigned char fn_801A1BD0_p15(float *line, RaceEntry *entry);
-static inline int RaceVoice_Push_p15(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p15(priority, flush)) {
-return 0;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead].flag = flag;
-g_voiceQueueHead++;
-return 1;
-}
-static inline int RaceVoice_PushDirect_p15(short id, short priority, unsigned char flag) {
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
-static inline RaceEntry *RaceVoice_FindByRank_p15(int rank) {
-int i;
-for (i = 0; i < 8; i++) {
-if (g_raceEntryArray[i].id != -1 && g_raceEntryArray[i].player == rank) {
-return &g_raceEntryArray[i];
-}
-}
-return 0;
-}
 extern unsigned char lbl_806D1768;
 extern int g_voiceFinalLapCheckpoint;
 static inline short SelectCharacter(int character) {
@@ -4546,56 +3898,56 @@ RaceEntry *entry;
 if (!lbl_806D1768 && g_currentVoiceSubId == -1 && IsRaceStarted() && g_voiceFinalLapCheckpoint != -1) {
 if (g_gameMode == 0) {
 if (g_voiceFinalLapCheckpoint == g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint].f32) {
-RaceVoice_PushDirect_p15((0x19B), 4, 0) ;
-RaceVoice_PushDirect_p15((SelectCharacter(g_raceEntryArray[g_taMinLapPlayerIndex].character)), 4, 0) ;
+RaceVoice_PushDirect((0x19B), 4, 0) ;
+RaceVoice_PushDirect((SelectCharacter(g_raceEntryArray[g_taMinLapPlayerIndex].character)), 4, 0) ;
 switch (g_raceEntryArray[g_taMinLapPlayerIndex].player) {
 case 0:
-entry = RaceVoice_FindByRank_p15(1);
+entry = RaceVoice_FindByRank(1);
 if (entry) {
 if (entry->distance <= 0) {
-RaceVoice_PushDirect_p15((0x19C), 4, 0) ;
+RaceVoice_PushDirect((0x19C), 4, 0) ;
 } else if (entry->distance >= 7) {
-RaceVoice_PushDirect_p15((0x1A4), 4, 0) ;
+RaceVoice_PushDirect((0x1A4), 4, 0) ;
 } else {
-RaceVoice_PushDirect_p15((0x1A1), 4, 0) ;
+RaceVoice_PushDirect((0x1A1), 4, 0) ;
 }
 }
 break;
 case 1:
 if (g_raceEntryArray[g_taMinLapPlayerIndex].distance <= 0) {
-RaceVoice_PushDirect_p15((0x19C), 4, 0) ;
+RaceVoice_PushDirect((0x19C), 4, 0) ;
 } else {
-RaceVoice_PushDirect_p15((0x1C3), 4, 0) ;
+RaceVoice_PushDirect((0x1C3), 4, 0) ;
 }
 break;
 default:
-RaceVoice_PushDirect_p15((0x1A3), 4, 0) ;
+RaceVoice_PushDirect((0x1A3), 4, 0) ;
 break;
 }
 lbl_806D1768 = 1;
 }
 } else {
 for (i = 0; i < 8; i++) {
-byRank[i] = RaceVoice_FindByRank_p15(i);
+byRank[i] = RaceVoice_FindByRank(i);
 }
 if (byRank[0]->f32 == g_voiceFinalLapCheckpoint) {
 if (byRank[0]->active && byRank[1]->active && byRank[2]->active &&
 byRank[1]->distance + byRank[2]->distance <= 0) {
-RaceVoice_PushDirect_p15((0x19B), 4, 0) ;
-RaceVoice_PushDirect_p15((SpriteVoice_Select_p15((byRank[0])->character, (byRank[0])->id)), 4, 0) ;
-RaceVoice_PushDirect_p15((SpriteVoice_Select_p15((byRank[1])->character, (byRank[1])->id)), 4, 0) ;
-RaceVoice_PushDirect_p15((SpriteVoice_Select_p15((byRank[2])->character, (byRank[2])->id)), 4, 0) ;
-RaceVoice_PushDirect_p15((0x19E), 4, 0) ;
+RaceVoice_PushDirect((0x19B), 4, 0) ;
+RaceVoice_PushDirect((SpriteVoice_Select((byRank[0])->character, (byRank[0])->id)), 4, 0) ;
+RaceVoice_PushDirect((SpriteVoice_Select((byRank[1])->character, (byRank[1])->id)), 4, 0) ;
+RaceVoice_PushDirect((SpriteVoice_Select((byRank[2])->character, (byRank[2])->id)), 4, 0) ;
+RaceVoice_PushDirect((0x19E), 4, 0) ;
 lbl_806D1768 = 1;
 } else if (byRank[0]->active && byRank[1]->active && byRank[1]->distance <= 0) {
-RaceVoice_PushDirect_p15((0x19B), 4, 0) ;
-RaceVoice_PushDirect_p15((SpriteVoice_Select_p15((byRank[0])->character, (byRank[0])->id)), 4, 0) ;
-RaceVoice_PushDirect_p15((SpriteVoice_Select_p15((byRank[1])->character, (byRank[1])->id)), 4, 0) ;
-RaceVoice_PushDirect_p15((0x19C), 4, 0) ;
+RaceVoice_PushDirect((0x19B), 4, 0) ;
+RaceVoice_PushDirect((SpriteVoice_Select((byRank[0])->character, (byRank[0])->id)), 4, 0) ;
+RaceVoice_PushDirect((SpriteVoice_Select((byRank[1])->character, (byRank[1])->id)), 4, 0) ;
+RaceVoice_PushDirect((0x19C), 4, 0) ;
 lbl_806D1768 = 1;
 } else if (byRank[0]->active && byRank[1]->active && byRank[2]->active && byRank[3]->active &&
 byRank[1]->distance + byRank[2]->distance + byRank[3]->distance < 2) {
-RaceVoice_PushDirect_p15((0x19F), 4, 0) ;
+RaceVoice_PushDirect((0x19F), 4, 0) ;
 lbl_806D1768 = 1;
 } else {
 gap = -1;
@@ -4613,31 +3965,31 @@ first = 1;
 second = 3;
 }
 if (gap != -1 && gap <= 0) {
-RaceVoice_PushDirect_p15((0x19B), 4, 0) ;
-RaceVoice_PushDirect_p15((SpriteVoice_Select_p15((byRank[first])->character, (byRank[first])->id)), 4, 0) ;
-RaceVoice_PushDirect_p15((SpriteVoice_Select_p15((byRank[second])->character, (byRank[second])->id)), 4, 0) ;
-RaceVoice_PushDirect_p15((0x1A0), 4, 0) ;
+RaceVoice_PushDirect((0x19B), 4, 0) ;
+RaceVoice_PushDirect((SpriteVoice_Select((byRank[first])->character, (byRank[first])->id)), 4, 0) ;
+RaceVoice_PushDirect((SpriteVoice_Select((byRank[second])->character, (byRank[second])->id)), 4, 0) ;
+RaceVoice_PushDirect((0x1A0), 4, 0) ;
 lbl_806D1768 = 1;
 } else if ((byRank[0]->active || byRank[1]->active) && byRank[1]->distance > 0 && byRank[1]->distance <= 3) {
-RaceVoice_PushDirect_p15((0x19B), 4, 0) ;
-RaceVoice_PushDirect_p15((0x1B5), 4, 0) ;
-RaceVoice_PushDirect_p15((SpriteVoice_Select_p15((byRank[0])->character, (byRank[0])->id)), 4, 0) ;
-RaceVoice_PushDirect_p15((0x1B7), 4, 0) ;
-RaceVoice_PushDirect_p15((SpriteVoice_Select_p15((byRank[1])->character, (byRank[1])->id)), 4, 0) ;
+RaceVoice_PushDirect((0x19B), 4, 0) ;
+RaceVoice_PushDirect((0x1B5), 4, 0) ;
+RaceVoice_PushDirect((SpriteVoice_Select((byRank[0])->character, (byRank[0])->id)), 4, 0) ;
+RaceVoice_PushDirect((0x1B7), 4, 0) ;
+RaceVoice_PushDirect((SpriteVoice_Select((byRank[1])->character, (byRank[1])->id)), 4, 0) ;
 lbl_806D1768 = 1;
 } else if (byRank[0]->active && byRank[1]->distance >= 7) {
-RaceVoice_PushDirect_p15((0x19B), 4, 0) ;
-RaceVoice_PushDirect_p15((SpriteVoice_Select_p15((byRank[0])->character, (byRank[0])->id)), 4, 0) ;
-RaceVoice_PushDirect_p15((0x1A4), 4, 0) ;
+RaceVoice_PushDirect((0x19B), 4, 0) ;
+RaceVoice_PushDirect((SpriteVoice_Select((byRank[0])->character, (byRank[0])->id)), 4, 0) ;
+RaceVoice_PushDirect((0x1A4), 4, 0) ;
 lbl_806D1768 = 1;
 } else if (byRank[0]->active) {
-RaceVoice_PushDirect_p15((0x19B), 4, 0) ;
-RaceVoice_PushDirect_p15((SpriteVoice_Select_p15((byRank[0])->character, (byRank[0])->id)), 4, 0) ;
-RaceVoice_PushDirect_p15((0x1A1), 4, 0) ;
+RaceVoice_PushDirect((0x19B), 4, 0) ;
+RaceVoice_PushDirect((SpriteVoice_Select((byRank[0])->character, (byRank[0])->id)), 4, 0) ;
+RaceVoice_PushDirect((0x1A1), 4, 0) ;
 lbl_806D1768 = 1;
 } else {
-RaceVoice_PushDirect_p15((0x19B), 4, 0) ;
-RaceVoice_PushDirect_p15((0x1A2), 4, 0) ;
+RaceVoice_PushDirect((0x19B), 4, 0) ;
+RaceVoice_PushDirect((0x1A2), 4, 0) ;
 lbl_806D1768 = 1;
 }
 }
@@ -4647,113 +3999,10 @@ lbl_806D1768 = 1;
 }
 
 /* ==== game/sprite/fn_801AC208.c (0x801ac208) ==== */
-static inline unsigned char VoiceQueue_CanPush_p16(short priority, unsigned char flush) {
-VoiceQueueEntry *last;
-int i;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-if (last->priority > priority && flush) {
-for (i = 0; i < 64; i++) {
-g_voiceQueue[i].id = 0;
-g_voiceQueue[i].priority = -1;
-g_voiceQueue[i].flag = 0;
-}
-g_voiceQueueHead = 0;
-g_voiceQueueTail = 0;
-g_voiceLastTime = OSGetTime();
-}
-}
-}
-return 1;
-}
-static inline int SpriteVoice_Push_p16(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p16(priority, flush)) {
-return 0;
-}
-if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
-id >= 0x36 && id <= 0xB7) {
-g_voiceQueue[g_voiceQueueHead].id = 0x1CD;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
 
 
-static inline short SpriteVoice_Select_p16(int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
 
 extern unsigned char fn_801A1BD0_p16(float *line, RaceEntry *entry);
-static inline int RaceVoice_Push_p16(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p16(priority, flush)) {
-return 0;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead].flag = flag;
-g_voiceQueueHead++;
-return 1;
-}
-static inline int RaceVoice_PushDirect_p16(short id, short priority, unsigned char flag) {
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
-static inline RaceEntry *RaceVoice_FindByRank_p16(int rank) {
-int i;
-for (i = 0; i < 8; i++) {
-if (g_raceEntryArray[i].id != -1 && g_raceEntryArray[i].player == rank) {
-return &g_raceEntryArray[i];
-}
-}
-return 0;
-}
 extern unsigned char lbl_806D175F;
 extern int lbl_806D1764;
 static inline void AdvanceGoalLine(float **line) {
@@ -4761,15 +4010,6 @@ static inline void AdvanceGoalLine(float **line) {
 }
 static inline float *GetGoalLine(void) {
 return &lbl_80497BC4[(g_cupId - 1) * 16 + g_longRoundFlag * 8 + g_reverseRoundFlag * 4];
-}
-static inline short SelectCharacter_p16(int character) {
-short *table = lbl_80496C54;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) voice = table[character];
-else voice = table[character];
-}
-return voice;
 }
 static inline short SelectKartVoice(int character, int id) {
 short *normal = lbl_80496C54;
@@ -4793,15 +4033,15 @@ if (fn_801A1BD0_p16(GetGoalLine() , &g_raceEntryArray[g_taMinLapPlayerIndex])) {
 if (!g_raceEntryArray[g_taMinLapPlayerIndex].silent) {
 switch (g_voiceTickCounter % 3) {
 case 0:
-RaceVoice_Push_p16(SelectCharacter_p16(g_raceEntryArray[g_taMinLapPlayerIndex].character), 1, 0, 0);
-RaceVoice_Push_p16(0x198, 1, 0, 0);
+RaceVoice_Push(SelectCharacter(g_raceEntryArray[g_taMinLapPlayerIndex].character), 1, 0, 0);
+RaceVoice_Push(0x198, 1, 0, 0);
 break;
 case 1:
-RaceVoice_Push_p16(SelectCharacter_p16(g_raceEntryArray[g_taMinLapPlayerIndex].character), 1, 0, 0);
-RaceVoice_Push_p16(0x199, 1, 0, 0);
+RaceVoice_Push(SelectCharacter(g_raceEntryArray[g_taMinLapPlayerIndex].character), 1, 0, 0);
+RaceVoice_Push(0x199, 1, 0, 0);
 break;
 default:
-RaceVoice_Push_p16(0x19A, 1, 0, 0);
+RaceVoice_Push(0x19A, 1, 0, 0);
 break;
 }
 }
@@ -4815,15 +4055,15 @@ count++;
 if (fn_801A1BD0_p16(GetGoalLine() , &g_raceEntryArray[i]) && !g_raceEntryArray[i].silent) {
 switch (g_voiceTickCounter % 3) {
 case 0:
-RaceVoice_Push_p16(SelectKartVoice(g_raceEntryArray[i].character, g_raceEntryArray[i].id), 1, 0, 0);
-RaceVoice_Push_p16(0x198, 1, 0, 0);
+RaceVoice_Push(SelectKartVoice(g_raceEntryArray[i].character, g_raceEntryArray[i].id), 1, 0, 0);
+RaceVoice_Push(0x198, 1, 0, 0);
 break;
 case 1:
-RaceVoice_Push_p16(SelectKartVoice(g_raceEntryArray[i].character, g_raceEntryArray[i].id), 1, 0, 0);
-RaceVoice_Push_p16(0x199, 1, 0, 0);
+RaceVoice_Push(SelectKartVoice(g_raceEntryArray[i].character, g_raceEntryArray[i].id), 1, 0, 0);
+RaceVoice_Push(0x199, 1, 0, 0);
 break;
 default:
-RaceVoice_Push_p16(0x19A, 1, 0, 0);
+RaceVoice_Push(0x19A, 1, 0, 0);
 break;
 }
 lbl_806D175F = 1;
@@ -4837,84 +4077,12 @@ if (count == lbl_806D1764) lbl_806D175F = 1;
 }
 
 /* ==== game/sprite/fn_801ACC18.c (0x801acc18) ==== */
-static inline unsigned char VoiceQueue_CanPush_p17(short priority, unsigned char flush) {
-VoiceQueueEntry *last;
-int i;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-if (last->priority > priority && flush) {
-for (i = 0; i < 64; i++) {
-g_voiceQueue[i].id = 0;
-g_voiceQueue[i].priority = -1;
-g_voiceQueue[i].flag = 0;
-}
-g_voiceQueueHead = 0;
-g_voiceQueueTail = 0;
-g_voiceLastTime = OSGetTime();
-}
-}
-}
-return 1;
-}
-static inline int SpriteVoice_Push_p17(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p17(priority, flush)) {
-return 0;
-}
-if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
-id >= 0x36 && id <= 0xB7) {
-g_voiceQueue[g_voiceQueueHead].id = 0x1CD;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
 
 
-static inline short SpriteVoice_Select_p17(int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
 extern unsigned char lbl_806D175E;
 extern unsigned int lbl_806D17A0, lbl_806D17A4;
 extern const float lbl_806D9804, lbl_806D9814;
 extern int KartItem_AdvanceAnim3c(void *);
-static inline short SelectCharacter_p17(int character) {
-short *table = lbl_80496C54;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) voice = table[character];
-else voice = table[character];
-}
-return voice;
-}
 void fn_801ACC18(void) {
 OSTime now = OSGetTime();
 int count, finished, i;
@@ -4926,22 +4094,22 @@ lbl_806D17A0 = (unsigned long long)now >> 32;
 if ((float)((now - (OSTime)(((unsigned long long)lbl_806D17A0 << 32) | lbl_806D17A4)) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804 < lbl_806D9814) return;
 if (g_gameMode == 0) {
 if (KartItem_AdvanceAnim3c(g_raceEntryArray[g_taMinLapPlayerIndex].item) == 4) {
-SpriteVoice_Push_p17(SelectCharacter_p17(g_raceEntryArray [g_taMinLapPlayerIndex].character), 0, 0, 0);
+SpriteVoice_Push(SelectCharacter(g_raceEntryArray [g_taMinLapPlayerIndex].character), 0, 0, 0);
 switch (g_voiceTickCounter % 3) {
-case 0: SpriteVoice_Push_p17(0x190, 0, 0, 0); break;
-case 1: SpriteVoice_Push_p17(0x191, 0, 0, 0); break;
-default: SpriteVoice_Push_p17(0x192, 0, 0, 0); break;
+case 0: SpriteVoice_Push(0x190, 0, 0, 0); break;
+case 1: SpriteVoice_Push(0x191, 0, 0, 0); break;
+default: SpriteVoice_Push(0x192, 0, 0, 0); break;
 }
 lbl_806D175E = 1;
 } else {
 switch (g_voiceTickCounter % 3) {
 case 0:
-SpriteVoice_Push_p17(SelectCharacter_p17(g_raceEntryArray [g_taMinLapPlayerIndex].character), 0, 0, 0);
-SpriteVoice_Push_p17(0x193, 0, 0, 0); break;
+SpriteVoice_Push(SelectCharacter(g_raceEntryArray [g_taMinLapPlayerIndex].character), 0, 0, 0);
+SpriteVoice_Push(0x193, 0, 0, 0); break;
 case 1:
-SpriteVoice_Push_p17(SelectCharacter_p17(g_raceEntryArray [g_taMinLapPlayerIndex].character), 0, 0, 0);
-SpriteVoice_Push_p17(0x194, 0, 0, 0); break;
-default: SpriteVoice_Push_p17(0x195, 0, 0, 0); break;
+SpriteVoice_Push(SelectCharacter(g_raceEntryArray [g_taMinLapPlayerIndex].character), 0, 0, 0);
+SpriteVoice_Push(0x194, 0, 0, 0); break;
+default: SpriteVoice_Push(0x195, 0, 0, 0); break;
 }
 lbl_806D175E = 1;
 }
@@ -4957,23 +4125,23 @@ if (KartItem_AdvanceAnim3c(g_raceEntryArray[i].item) == 4) finished++;
 if (finished == 1 || finished == 2) {
 for (i = 0; i < 8; i++) {
 if (g_raceEntryArray [i].participant && KartItem_AdvanceAnim3c(g_raceEntryArray[i].item) == 4)
-SpriteVoice_Push_p17(SpriteVoice_Select_p17(g_raceEntryArray [i].character, g_raceEntryArray [i].id), 0, 0, 0);
+SpriteVoice_Push(SpriteVoice_Select(g_raceEntryArray [i].character, g_raceEntryArray [i].id), 0, 0, 0);
 }
 switch (g_voiceTickCounter % 3) {
-case 0: SpriteVoice_Push_p17(0x190, 0, 0, 0); break;
-case 1: SpriteVoice_Push_p17(0x191, 0, 0, 0); break;
-default: SpriteVoice_Push_p17(0x192, 0, 0, 0); break;
+case 0: SpriteVoice_Push(0x190, 0, 0, 0); break;
+case 1: SpriteVoice_Push(0x191, 0, 0, 0); break;
+default: SpriteVoice_Push(0x192, 0, 0, 0); break;
 }
 } else if (count == 4 && finished == 3) {
 for (i = 0; i < 8; i++) {
 if (g_raceEntryArray [i].participant && KartItem_AdvanceAnim3c(g_raceEntryArray[i].item) != 4)
-SpriteVoice_Push_p17(SpriteVoice_Select_p17(g_raceEntryArray [i].character, g_raceEntryArray [i].id), 0, 0, 0);
+SpriteVoice_Push(SpriteVoice_Select(g_raceEntryArray [i].character, g_raceEntryArray [i].id), 0, 0, 0);
 }
-SpriteVoice_Push_p17(0x196, 0, 0, 0);
+SpriteVoice_Push(0x196, 0, 0, 0);
 } else if (count == 4 && finished == 4) {
-SpriteVoice_Push_p17(0x197, 0, 0, 0);
+SpriteVoice_Push(0x197, 0, 0, 0);
 } else {
-SpriteVoice_Push_p17(0x195, 0, 0, 0);
+SpriteVoice_Push(0x195, 0, 0, 0);
 }
 lbl_806D175E = 1;
 }
@@ -4982,71 +4150,8 @@ lbl_806D175E = 1;
 }
 
 /* ==== game/sprite/VoiceEvent_PushRace.c (0x801ad534) ==== */
-static inline unsigned char VoiceQueue_CanPush_p18(short priority, unsigned char flush) {
-VoiceQueueEntry *last;
-int i;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-if (last->priority > priority && flush) {
-for (i = 0; i < 64; i++) {
-g_voiceQueue[i].id = 0;
-g_voiceQueue[i].priority = -1;
-g_voiceQueue[i].flag = 0;
-}
-g_voiceQueueHead = 0;
-g_voiceQueueTail = 0;
-g_voiceLastTime = OSGetTime();
-}
-}
-}
-return 1;
-}
-static inline int SpriteVoice_Push_p18(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p18(priority, flush)) {
-return 0;
-}
-if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
-id >= 0x36 && id <= 0xB7) {
-g_voiceQueue[g_voiceQueueHead].id = 0x1CD;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
 
 
-static inline short SpriteVoice_Select_p18(int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
 typedef struct RaceEventVoiceClip {
 unsigned char playCount, pad1[3];
 float length;
@@ -5068,7 +4173,7 @@ return 0;
 if (g_voiceQueueMuted && priority != -2) {
 return 0;
 }
-if (!VoiceQueue_CanPush_p18(priority, flush)) {
+if (!VoiceQueue_CanPush(priority, flush)) {
 return 0;
 }
 if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
@@ -5195,113 +4300,10 @@ return 1;
 }
 
 /* ==== game/sprite/fn_801AECF4.c (0x801aecf4) ==== */
-static inline unsigned char VoiceQueue_CanPush_p19(short priority, unsigned char flush) {
-VoiceQueueEntry *last;
-int i;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-if (last->priority > priority && flush) {
-for (i = 0; i < 64; i++) {
-g_voiceQueue[i].id = 0;
-g_voiceQueue[i].priority = -1;
-g_voiceQueue[i].flag = 0;
-}
-g_voiceQueueHead = 0;
-g_voiceQueueTail = 0;
-g_voiceLastTime = OSGetTime();
-}
-}
-}
-return 1;
-}
-static inline int SpriteVoice_Push_p19(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p19(priority, flush)) {
-return 0;
-}
-if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
-id >= 0x36 && id <= 0xB7) {
-g_voiceQueue[g_voiceQueueHead].id = 0x1CD;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
 
 
-static inline short SpriteVoice_Select_p19(int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
 
 extern unsigned char fn_801A1BD0_p19(float *line, RaceEntry *entry);
-static inline int RaceVoice_Push_p19(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p19(priority, flush)) {
-return 0;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead].flag = flag;
-g_voiceQueueHead++;
-return 1;
-}
-static inline int RaceVoice_PushDirect_p19(short id, short priority, unsigned char flag) {
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
-static inline RaceEntry *RaceVoice_FindByRank_p19(int rank) {
-int i;
-for (i = 0; i < 8; i++) {
-if (g_raceEntryArray[i].id != -1 && g_raceEntryArray[i].player == rank) {
-return &g_raceEntryArray[i];
-}
-}
-return 0;
-}
 extern unsigned char fn_801A1BD0_p19(float *, RaceEntry *);
 extern unsigned char lbl_806D178D, lbl_806D17B4_p19;
 extern int g_lastPlayerIndexCrossingCheckpoint, g_currentVoiceSubId;
@@ -5369,7 +4371,7 @@ OSTime time = OSGetTime();
 lbl_806D17EC = (unsigned int)time;
 lbl_806D17E8_p19 = (unsigned long long)time >> 32;
 }
-for (rankIndex = 0; rankIndex < 8; rankIndex++) lbl_80679260[rankIndex] = RaceVoice_FindByRank_p19(rankIndex);
+for (rankIndex = 0; rankIndex < 8; rankIndex++) lbl_80679260[rankIndex] = RaceVoice_FindByRank(rankIndex);
 rank = g_raceEntryArray[g_taMinLapPlayerIndex].player;
 switch (rank) {
 case 0: {
@@ -5517,71 +4519,8 @@ return 0;
 }
 
 /* ==== game/fn_801AF850.c (0x801af850) ==== */
-static inline unsigned char VoiceQueue_CanPush_p20(short priority, unsigned char flush) {
-VoiceQueueEntry *last;
-int i;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-if (last->priority > priority && flush) {
-for (i = 0; i < 64; i++) {
-g_voiceQueue[i].id = 0;
-g_voiceQueue[i].priority = -1;
-g_voiceQueue[i].flag = 0;
-}
-g_voiceQueueHead = 0;
-g_voiceQueueTail = 0;
-g_voiceLastTime = OSGetTime();
-}
-}
-}
-return 1;
-}
-static inline int SpriteVoice_Push_p20(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p20(priority, flush)) {
-return 0;
-}
-if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
-id >= 0x36 && id <= 0xB7) {
-g_voiceQueue[g_voiceQueueHead].id = 0x1CD;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
 
 
-static inline short SpriteVoice_Select_p20(int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
 extern int g_cupId, g_longRoundFlag, g_courseVariantIdx;
 extern int g_humanPlayerCount;
 
@@ -5613,30 +4552,30 @@ int longRound = g_longRoundFlag;
 int variant = g_courseVariantIdx;
 int participants;
 int i;
-if (cup == 1) SpriteVoice_Push_p20(0x10 + longRound * 3 + variant % 3, -1, 0, 1);
-if (cup == 2) SpriteVoice_Push_p20(0x16 + longRound * 3 + variant % 3, -1, 0, 1);
-if (cup == 3) SpriteVoice_Push_p20(0x1C + longRound * 3 + variant % 3, -1, 0, 1);
-if (cup == 4) SpriteVoice_Push_p20(0x22 + longRound * 2 + variant % 2, -1, 0, 1);
-if (cup == 5) SpriteVoice_Push_p20(0x26 + longRound * 2 + variant % 2, -1, 0, 1);
+if (cup == 1) SpriteVoice_Push(0x10 + longRound * 3 + variant % 3, -1, 0, 1);
+if (cup == 2) SpriteVoice_Push(0x16 + longRound * 3 + variant % 3, -1, 0, 1);
+if (cup == 3) SpriteVoice_Push(0x1C + longRound * 3 + variant % 3, -1, 0, 1);
+if (cup == 4) SpriteVoice_Push(0x22 + longRound * 2 + variant % 2, -1, 0, 1);
+if (cup == 5) SpriteVoice_Push(0x26 + longRound * 2 + variant % 2, -1, 0, 1);
 if (cup == 6) {
 int voice = CourseVoiceId(0x2B, longRound);
-SpriteVoice_Push_p20(voice, -1, 0, 1);
+SpriteVoice_Push(voice, -1, 0, 1);
 }
 if (cup == 7) {
 int voice = CourseVoiceId(0x2E, longRound);
-SpriteVoice_Push_p20(voice, -1, 0, 1);
+SpriteVoice_Push(voice, -1, 0, 1);
 }
 if (cup == 8) {
 int voice = CourseVoiceId(0x32, longRound);
-SpriteVoice_Push_p20(voice, -1, 0, 1);
+SpriteVoice_Push(voice, -1, 0, 1);
 }
 participants = 0;
 for (i = 0; i < 8; i++) {
 if (g_raceEntryArray[i].participant) participants++;
 }
 if (participants != 4) {
-if (g_voiceTickCounter % 2 == 0) SpriteVoice_Push_p20(0x18A, 0, 0, 0);
-else SpriteVoice_Push_p20(0x16F, 0, 0, 0);
+if (g_voiceTickCounter % 2 == 0) SpriteVoice_Push(0x18A, 0, 0, 0);
+else SpriteVoice_Push(0x16F, 0, 0, 0);
 }
 for (i = 0; i < 8; i++) {
 if (g_raceEntryArray[i].participant) {
@@ -5644,19 +4583,19 @@ PushDriverVoice(SelectStartVoice(g_raceEntryArray[i].character, g_raceEntryArray
 }
 }
 if (participants == 4) {
-if (g_voiceTickCounter % 2 == 0) SpriteVoice_Push_p20(0x18B, 0, 0, 0);
-else SpriteVoice_Push_p20(0x170, 0, 0, 0);
+if (g_voiceTickCounter % 2 == 0) SpriteVoice_Push(0x18B, 0, 0, 0);
+else SpriteVoice_Push(0x170, 0, 0, 0);
 }
 if (g_humanPlayerCount <= 0) {
-if (g_voiceTickCounter % 2 == 0) SpriteVoice_Push_p20(0x18F, 0, 0, 0);
-else SpriteVoice_Push_p20(0x171, 0, 0, 0);
+if (g_voiceTickCounter % 2 == 0) SpriteVoice_Push(0x18F, 0, 0, 0);
+else SpriteVoice_Push(0x171, 0, 0, 0);
 } else {
 switch (g_voiceTickCounter % 5) {
-case 0: SpriteVoice_Push_p20(0x172, 0, 0, 0); break;
-case 1: SpriteVoice_Push_p20(0x173, 0, 0, 0); break;
-case 2: SpriteVoice_Push_p20(0x174, 0, 0, 0); break;
-case 3: SpriteVoice_Push_p20(0x171, 0, 0, 0); break;
-default: SpriteVoice_Push_p20(0x18F, 0, 0, 0); break;
+case 0: SpriteVoice_Push(0x172, 0, 0, 0); break;
+case 1: SpriteVoice_Push(0x173, 0, 0, 0); break;
+case 2: SpriteVoice_Push(0x174, 0, 0, 0); break;
+case 3: SpriteVoice_Push(0x171, 0, 0, 0); break;
+default: SpriteVoice_Push(0x18F, 0, 0, 0); break;
 }
 }
 }
@@ -5666,18 +4605,6 @@ extern int g_cupId, g_longRoundFlag, g_courseVariantIdx, g_roundIndex;
 extern int g_gameMode, g_humanPlayerCount, g_kartStartSlot;
 
 extern int GetKartSlotCharId(int slot);
-static inline short SelectStartVoice_p21(int character, int id) {
-short *normal = g_charRaceStartVoiceTable;
-short *special = lbl_80496D5C;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
 void VoiceIntro_PushForRaceMode(void) {
 int cup = g_cupId;
 int longRound = g_longRoundFlag;
@@ -5746,7 +4673,7 @@ case 6: VoiceQueue_Push(0x34, -1, 0, 1); break;
 case 7: VoiceQueue_Push(0x35, -1, 0, 1); break;
 }
 }
-voice = SelectStartVoice_p21(GetKartSlotCharId(g_kartStartSlot), -1);
+voice = SelectStartVoice(GetKartSlotCharId(g_kartStartSlot), -1);
 if (g_humanPlayerCount <= 0) {
 unsigned int pick = g_voiceTickCounter % 3;
 if (pick == 0) {
@@ -5781,71 +4708,8 @@ break;
 }
 
 /* ==== game/VoiceIntro_PushRaceStart.c (0x801b0af4) ==== */
-static inline unsigned char VoiceQueue_CanPush_p22(short priority, unsigned char flush) {
-VoiceQueueEntry *last;
-int i;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-if (last->priority > priority && flush) {
-for (i = 0; i < 64; i++) {
-g_voiceQueue[i].id = 0;
-g_voiceQueue[i].priority = -1;
-g_voiceQueue[i].flag = 0;
-}
-g_voiceQueueHead = 0;
-g_voiceQueueTail = 0;
-g_voiceLastTime = OSGetTime();
-}
-}
-}
-return 1;
-}
-static inline int SpriteVoice_Push_p22(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p22(priority, flush)) {
-return 0;
-}
-if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
-id >= 0x36 && id <= 0xB7) {
-g_voiceQueue[g_voiceQueueHead].id = 0x1CD;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
 
 
-static inline short SpriteVoice_Select_p22(int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
 extern int g_cupId, g_longRoundFlag;
 extern unsigned char *SyncSlot_GetHostSend(void);
 extern void VoiceIntro_PushForRaceMode(void);
@@ -5858,10 +4722,10 @@ return;
 }
 cup = g_cupId;
 longRound = g_longRoundFlag;
-SpriteVoice_Push_p22(0x280, -1, 0, 0);
-SpriteVoice_Push_p22(0x189, -1, 0, 0);
-SpriteVoice_Push_p22(0x280, -1, 0, 0);
-SpriteVoice_Push_p22(longRound + (cup - 1) * 2, -1, 0, 1);
+SpriteVoice_Push(0x280, -1, 0, 0);
+SpriteVoice_Push(0x189, -1, 0, 0);
+SpriteVoice_Push(0x280, -1, 0, 0);
+SpriteVoice_Push(longRound + (cup - 1) * 2, -1, 0, 1);
 if (g_gameMode == 0) {
 VoiceIntro_PushForRaceMode();
 }
@@ -5934,33 +4798,6 @@ return 1;
 }
 
 /* ==== game/VoiceQueue_Push.c (0x801b0f88) ==== */
-static inline unsigned char VoiceQueue_CanPush_p26(short priority, unsigned char flush) {
-VoiceQueueEntry *last;
-int i;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-if (last->priority > priority && flush) {
-for (i = 0; i < 64; i++) {
-g_voiceQueue[i].id = 0;
-g_voiceQueue[i].priority = -1;
-g_voiceQueue[i].flag = 0;
-}
-g_voiceQueueHead = 0;
-g_voiceQueueTail = 0;
-g_voiceLastTime = OSGetTime();
-}
-}
-}
-return 1;
-}
 unsigned char VoiceQueue_Push(short id, short priority, unsigned char flag, unsigned char flush) {
 if (id == -1) {
 return 0;
@@ -5971,7 +4808,7 @@ return 0;
 if (g_voiceQueueMuted && priority != -2) {
 return 0;
 }
-if (!VoiceQueue_CanPush_p26(priority, flush)) {
+if (!VoiceQueue_CanPush(priority, flush)) {
 return 0;
 }
 if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
@@ -6151,71 +4988,8 @@ return 1;
 }
 
 /* ==== game/fn_801B1660.c (0x801b1660) ==== */
-static inline unsigned char VoiceQueue_CanPush_p33(short priority, unsigned char flush) {
-VoiceQueueEntry *last;
-int i;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-if (last->priority > priority && flush) {
-for (i = 0; i < 64; i++) {
-g_voiceQueue[i].id = 0;
-g_voiceQueue[i].priority = -1;
-g_voiceQueue[i].flag = 0;
-}
-g_voiceQueueHead = 0;
-g_voiceQueueTail = 0;
-g_voiceLastTime = OSGetTime();
-}
-}
-}
-return 1;
-}
-static inline int SpriteVoice_Push_p33(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p33(priority, flush)) {
-return 0;
-}
-if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
-id >= 0x36 && id <= 0xB7) {
-g_voiceQueue[g_voiceQueueHead].id = 0x1CD;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
 
 
-static inline short SpriteVoice_Select_p33(int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
 typedef struct VoicePhaseKart {
 unsigned char pad0[0x248];
 int entryIndex;
@@ -6268,13 +5042,13 @@ selectedEntry = target->entryIndex;
 }
 }
 if (priority != -1) {
-voice = SpriteVoice_Select_p33(g_raceEntryArray[selectedEntry].character,
+voice = SpriteVoice_Select(g_raceEntryArray[selectedEntry].character,
 g_raceEntryArray[selectedEntry].id);
-SpriteVoice_Push_p33(voice, priority, 1, 1);
+SpriteVoice_Push(voice, priority, 1, 1);
 if ((g_voiceTickCounter & 1) == 0) {
-SpriteVoice_Push_p33(0x1CB, priority, 1, 1);
+SpriteVoice_Push(0x1CB, priority, 1, 1);
 } else {
-SpriteVoice_Push_p33(0x1CC, priority, 1, 1);
+SpriteVoice_Push(0x1CC, priority, 1, 1);
 }
 g_raceEntryArray[kart->entryIndex].state = 0;
 g_raceEntryArray[kart->entryIndex].driver = 0;
@@ -6286,52 +5060,6 @@ return 1;
 /* ==== game/fn_801B1D5C.c (0x801b1d5c) ==== */
 
 extern unsigned char fn_801A1BD0_p34(float *line, RaceEntry *entry);
-static inline short RaceVoice_Character_p34(RaceVoiceData *data, int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
-static inline unsigned char RaceVoice_Queued_p34(short priority) {
-int i;
-for (i = g_voiceQueueTail; i < g_voiceQueueHead; i++) {
-if (g_voiceQueue[i].priority == priority) {
-return 1;
-}
-}
-return 0;
-}
-static inline unsigned char RaceVoice_CanQueue_p34(short priority) {
-VoiceQueueEntry *last;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-}
-}
-return 1;
-}
-static inline RaceEntry *RaceVoice_FindByRank_p34(int rank) {
-int i;
-for (i = 0; i < 8; i++) {
-if (g_raceEntryArray[i].id != -1 && g_raceEntryArray[i].player == rank) {
-return &g_raceEntryArray[i];
-}
-}
-return 0;
-}
 typedef struct VoiceItemData {
 short f0[14], normal[14], raceStart[14], f54[52], special[52];
 unsigned char unknown124[0x118C-0x124];
@@ -6445,7 +5173,7 @@ g_raceEntryArray[kart->playerIndex].driver=(RaceVoiceDriver *)target;
 if (g_gameMode==2 && !SyncSlot_GetHostSend_p34()) return 1;
 if (g_goalFanfareTriggered) return 1;
 if ((int)g_bgmStateId==7 && lbl_806D1775==kart->playerIndex && lbl_806D1776==target->playerIndex) {
-VoiceQueue_Push((RaceVoice_Character_p34(0,g_raceEntryArray[lbl_806D1776].character,g_raceEntryArray[lbl_806D1776].id)),(7),1,1) ;
+VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[lbl_806D1776].character,g_raceEntryArray[lbl_806D1776].id)),(7),1,1) ;
 do { if (g_voiceTickCounter % 3 == 0) VoiceQueue_Push((0x1C6),(7),1,1); else if (g_voiceTickCounter % 3 == 1) VoiceQueue_Push((0x1D7),(7),1,1); else VoiceQueue_Push((0x1D8),(7),1,1); } while (0) ;
 g_bgmStateId=0;
 }
@@ -6455,14 +5183,14 @@ if (lbl_806D1775==kart->playerIndex && voice==lbl_806CFD34) {
 voice=EventItemVoice(lbl_80497DC4,voice,1);
 lbl_806D1776=target->playerIndex;
 if (voice!=-1 && g_voicePlayCountTable[voice].playCount==0) {
-VoiceQueue_Push((RaceVoice_Character_p34(0,g_raceEntryArray[lbl_806D1776].character,g_raceEntryArray[lbl_806D1776].id)),(11),1,1) ;
+VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[lbl_806D1776].character,g_raceEntryArray[lbl_806D1776].id)),(11),1,1) ;
 VoiceQueue_Push((voice),(11),1,1) ;
 g_bgmStateId=0;
 } else {
 do { if (g_voiceTickCounter % 3 == 0) VoiceQueue_Push((0x1C8),(11),1,1); else if (g_voiceTickCounter % 3 == 1) VoiceQueue_Push((0x25A),(11),1,1); else VoiceQueue_Push((0x25B),(11),1,1); } while (0) ;
 lbl_806D1774=1;
 if (ClipPlayed(g_voicePlayCountTable, 0x1E5)==0 && g_raceEntryArray[lbl_806D1775].f32>g_raceEntryArray[lbl_806D1776].f32) {
-VoiceQueue_Push((RaceVoice_Character_p34(0,g_raceEntryArray[lbl_806D1775].character,g_raceEntryArray[lbl_806D1775].id)),(11),1,1) ;
+VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[lbl_806D1775].character,g_raceEntryArray[lbl_806D1775].id)),(11),1,1) ;
 VoiceQueue_Push((0x1E5),(11),1,1) ;
 g_bgmStateId=0;
 } else lbl_806D177C=g_raceEntryArray[lbl_806D1776].player;
@@ -6470,7 +5198,7 @@ g_bgmStateId=0;
 }
 } else if (lbl_806D1776==kart->playerIndex) {
 VoiceQueue_Push((0x1CD),(11),1,1) ;
-VoiceQueue_Push((RaceVoice_Character_p34(0,g_raceEntryArray[lbl_806D1776].character,g_raceEntryArray[lbl_806D1776].id)),(11),1,1) ;
+VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[lbl_806D1776].character,g_raceEntryArray[lbl_806D1776].id)),(11),1,1) ;
 do { if ((g_voiceTickCounter & 1) == 0) VoiceQueue_Push((0x1CE),(11),1,1); else VoiceQueue_Push((0x1CF),(11),1,1); } while (0) ;
 g_bgmStateId=0;
 } else if (lbl_806D1776==target->playerIndex) {
@@ -6484,17 +5212,17 @@ if (lbl_806D1776==-1) {
 if (lbl_806D1775==kart->playerIndex && voice==lbl_806CFD34) {
 lbl_806D1776=target->playerIndex;
 if (g_voiceTickCounter%3==0) VoiceQueue_Push((0x1C8),(11),1,1) ;
-else if (g_voiceTickCounter%3==1) { VoiceQueue_Push((RaceVoice_Character_p34(0,g_raceEntryArray[lbl_806D1776].character,g_raceEntryArray[lbl_806D1776].id)),(11),1,1) ; VoiceQueue_Push((0x1C6),(11),1,1) ; }
-else { VoiceQueue_Push((RaceVoice_Character_p34(0,g_raceEntryArray[lbl_806D1776].character,g_raceEntryArray[lbl_806D1776].id)),(11),1,1) ; VoiceQueue_Push((0x1C7),(11),1,1) ; }
+else if (g_voiceTickCounter%3==1) { VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[lbl_806D1776].character,g_raceEntryArray[lbl_806D1776].id)),(11),1,1) ; VoiceQueue_Push((0x1C6),(11),1,1) ; }
+else { VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[lbl_806D1776].character,g_raceEntryArray[lbl_806D1776].id)),(11),1,1) ; VoiceQueue_Push((0x1C7),(11),1,1) ; }
 if (ClipPlayed(g_voicePlayCountTable, 0x1E5)==0 && g_raceEntryArray[lbl_806D1775].f32>g_raceEntryArray[lbl_806D1776].f32) {
-VoiceQueue_Push((RaceVoice_Character_p34(0,g_raceEntryArray[lbl_806D1775].character,g_raceEntryArray[lbl_806D1775].id)),(11),1,1) ;
+VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[lbl_806D1775].character,g_raceEntryArray[lbl_806D1775].id)),(11),1,1) ;
 VoiceQueue_Push((0x1E5),(11),1,1) ;
 g_bgmStateId=0;
 } else lbl_806D177C=g_raceEntryArray[lbl_806D1776].player;
 }
 } else if (lbl_806D1776==kart->playerIndex) {
 VoiceQueue_Push((0x1CD),(11),1,1) ;
-VoiceQueue_Push((RaceVoice_Character_p34(0,g_raceEntryArray[lbl_806D1776].character,g_raceEntryArray[lbl_806D1776].id)),(11),1,1) ;
+VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[lbl_806D1776].character,g_raceEntryArray[lbl_806D1776].id)),(11),1,1) ;
 do { if ((g_voiceTickCounter & 1) == 0) VoiceQueue_Push((0x1CE),(11),1,1); else VoiceQueue_Push((0x1CF),(11),1,1); } while (0) ;
 g_bgmStateId=0;
 } else if (lbl_806D1776==target->playerIndex) {
@@ -6511,31 +5239,31 @@ g_bgmStateId=0;
 }
 return 1;
 }
-if (!RaceVoice_CanQueue_p34(9)) return 1;
+if (!RaceVoice_CanQueue(9)) return 1;
 if (g_raceEntryArray[target->playerIndex].participant) {
 int targetId = g_raceEntryArray[target->playerIndex].id;
 if (targetId>=0 && targetId!=0) {
 if (voice==0x30 || voice==0x31) {
-VoiceQueue_Push(RaceVoice_Character_p34(0,g_raceEntryArray[target->playerIndex].character,targetId) ,9,0,1);
+VoiceQueue_Push(RaceVoice_Character(0,g_raceEntryArray[target->playerIndex].character,targetId) ,9,0,1);
 VoiceQueue_Push(EventItemVoice(lbl_80497DC4,voice,0),9,0,0);
 VoiceQueue_Push(0x1D4,9,0,0);
 VoiceQueue_Push(0x1DE,9,0,0);
 return 1;
 } else if (voice==0x2E || voice==0x2F) {
-VoiceQueue_Push(RaceVoice_Character_p34(0,g_raceEntryArray[target->playerIndex].character,targetId) ,9,0,1);
+VoiceQueue_Push(RaceVoice_Character(0,g_raceEntryArray[target->playerIndex].character,targetId) ,9,0,1);
 VoiceQueue_Push(EventItemVoice(lbl_80497DC4,voice,0),9,0,0);
 VoiceQueue_Push(0x1D4,9,0,0);
 VoiceQueue_Push(0x1DF,9,0,0);
 return 1;
 }
 }
-if (!RaceVoice_CanQueue_p34(13)) return 1;
+if (!RaceVoice_CanQueue(13)) return 1;
 }
 if (g_raceEntryArray[target->playerIndex].participant) {
 VoiceItemMap *maps = lbl_80497DC4;
 int item_p34x = voice;
 if (EventItemVoiceIdx(maps,item_p34x,1)!=-1) {
-VoiceQueue_Push((RaceVoice_Character_p34(0,g_raceEntryArray[target->playerIndex].character,g_raceEntryArray[target->playerIndex].id)),(13),1,1) ;
+VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[target->playerIndex].character,g_raceEntryArray[target->playerIndex].id)),(13),1,1) ;
 VoiceQueue_Push((EventItemVoiceWalk(&maps,item_p34x,1)),(13),1,1) ;
 return 1;
 }
@@ -6547,7 +5275,7 @@ if (g_raceEntryArray[lbl_806D1775].participant || g_raceEntryArray[lbl_806D1776]
 VoiceItemMap *maps = lbl_80497DC4;
 int item_p34x = voice;
 if (EventItemVoice(maps,item_p34x,0)!=-1) {
-if (VoiceQueue_Push((RaceVoice_Character_p34(0,g_raceEntryArray[lbl_806D1776].character,g_raceEntryArray[lbl_806D1776].id)),(14),1,1) ) {
+if (VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[lbl_806D1776].character,g_raceEntryArray[lbl_806D1776].id)),(14),1,1) ) {
 VoiceQueue_Push((EventItemVoiceWalk(&maps,item_p34x,0)),(14),1,1) ;
 do { if ((g_voiceTickCounter & 1) == 0) VoiceQueue_Push((0x1D4),(14),1,1); else VoiceQueue_Push((0x1D5),(14),1,1); } while (0) ;
 g_bgmStateId=14;
@@ -6565,7 +5293,7 @@ if (g_raceEntryArray[lbl_806D1775].participant || g_raceEntryArray[lbl_806D1776]
 VoiceItemMap *maps = lbl_80497DC4;
 int item_p34x = voice;
 if (EventItemVoice(maps,item_p34x,0)!=-1) {
-if (VoiceQueue_Push((RaceVoice_Character_p34(0,g_raceEntryArray[lbl_806D1776].character,g_raceEntryArray[lbl_806D1776].id)),(15),1,1) ) {
+if (VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[lbl_806D1776].character,g_raceEntryArray[lbl_806D1776].id)),(15),1,1) ) {
 VoiceQueue_Push((EventItemVoiceWalk(&maps,item_p34x,0)),(15),1,1) ;
 do { if ((g_voiceTickCounter & 1) == 0) VoiceQueue_Push((0x1ED),(15),1,1); else VoiceQueue_Push((0x1EE),(15),1,1); } while (0) ;
 g_bgmStateId=15;
@@ -6580,71 +5308,8 @@ return 1;
 }
 
 /* ==== game/Voice_TryEnqueueAnnouncerByPhase.c (0x801b3190) ==== */
-static inline unsigned char VoiceQueue_CanPush_p35(short priority, unsigned char flush) {
-VoiceQueueEntry *last;
-int i;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-if (last->priority > priority && flush) {
-for (i = 0; i < 64; i++) {
-g_voiceQueue[i].id = 0;
-g_voiceQueue[i].priority = -1;
-g_voiceQueue[i].flag = 0;
-}
-g_voiceQueueHead = 0;
-g_voiceQueueTail = 0;
-g_voiceLastTime = OSGetTime();
-}
-}
-}
-return 1;
-}
-static inline int SpriteVoice_Push_p35(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p35(priority, flush)) {
-return 0;
-}
-if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
-id >= 0x36 && id <= 0xB7) {
-g_voiceQueue[g_voiceQueueHead].id = 0x1CD;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
 
 
-static inline short SpriteVoice_Select_p35(int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
 extern void *SyncSlot_GetHostSend_p35(void);
 int Voice_TryEnqueueAnnouncerByPhase(VoicePhaseKart *kart) {
 int entryIndex;
@@ -6657,13 +5322,13 @@ if (g_goalFanfareTriggered) return 1;
 if ((int)g_bgmStateId == 0x6E && lbl_806D177C == -1 && lbl_806D1774 == 0) {
 if (entryIndex == lbl_806D1775) {
 if ((g_voiceTickCounter & 3) == 0) {
-SpriteVoice_Push_p35(0x1C9, 11, 1, 1);
+SpriteVoice_Push(0x1C9, 11, 1, 1);
 } else if ((g_voiceTickCounter & 3) == 1) {
-SpriteVoice_Push_p35(0x1CA, 11, 1, 1);
+SpriteVoice_Push(0x1CA, 11, 1, 1);
 } else if ((g_voiceTickCounter & 3) == 2) {
-SpriteVoice_Push_p35(0x179, 11, 1, 1);
+SpriteVoice_Push(0x179, 11, 1, 1);
 } else {
-SpriteVoice_Push_p35(0x17A, 11, 1, 1);
+SpriteVoice_Push(0x17A, 11, 1, 1);
 }
 g_bgmStateId = 0;
 }
@@ -6856,71 +5521,8 @@ return 1;
 }
 
 /* ==== game/fn_801B3D40.c (0x801b3d40) ==== */
-static inline unsigned char VoiceQueue_CanPush_p46(short priority, unsigned char flush) {
-VoiceQueueEntry *last;
-int i;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-if (last->priority > priority && flush) {
-for (i = 0; i < 64; i++) {
-g_voiceQueue[i].id = 0;
-g_voiceQueue[i].priority = -1;
-g_voiceQueue[i].flag = 0;
-}
-g_voiceQueueHead = 0;
-g_voiceQueueTail = 0;
-g_voiceLastTime = OSGetTime();
-}
-}
-}
-return 1;
-}
-static inline int SpriteVoice_Push_p46(short id, short priority, unsigned char flag, unsigned char flush) {
-if (id == -1) {
-return 0;
-}
-if (g_voiceQueueHead >= 0x40) {
-return 0;
-}
-if (g_voiceQueueMuted && priority != -2) {
-return 0;
-}
-if (!VoiceQueue_CanPush_p46(priority, flush)) {
-return 0;
-}
-if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
-id >= 0x36 && id <= 0xB7) {
-g_voiceQueue[g_voiceQueueHead].id = 0x1CD;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-}
-g_voiceQueue[g_voiceQueueHead].id = id;
-g_voiceQueue[g_voiceQueueHead].priority = priority;
-g_voiceQueue[g_voiceQueueHead++].flag = flag;
-return 1;
-}
 
 
-static inline short SpriteVoice_Select_p46(int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
 extern int g_currentRaceEventPlayer_p46[2];
 extern unsigned int lbl_806D17C8_p46, lbl_806D17CC;
 extern unsigned int lbl_806D17D0_p46, lbl_806D17D4;
@@ -6935,8 +5537,8 @@ int player;
 if (!g_voiceSystemInitDone) return 0;
 if (kart < 0 || kart >= 8) return 0;
 if (g_goalFanfareTriggered) {
-SpriteVoice_Push_p46(SpriteVoice_Select_p46(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), -1, 0, 1);
-SpriteVoice_Push_p46(0x245, -1, 0, 1);
+SpriteVoice_Push(SpriteVoice_Select(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), -1, 0, 1);
+SpriteVoice_Push(0x245, -1, 0, 1);
 return 1;
 }
 g_currentRaceEventPlayer_p46[0] = kart;
@@ -6950,19 +5552,19 @@ if (g_gameMode == 2 && SyncSlot_GetHostSend_p46() == 0) return 1;
 player = g_raceEntryArray[kart].player;
 switch (player) {
 case 0:
-SpriteVoice_Push_p46(0x246, -1, 0, 1);
-SpriteVoice_Push_p46(SpriteVoice_Select_p46(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), -1, 0, 1);
-SpriteVoice_Push_p46(0x247, -1, 0, 1);
+SpriteVoice_Push(0x246, -1, 0, 1);
+SpriteVoice_Push(SpriteVoice_Select(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), -1, 0, 1);
+SpriteVoice_Push(0x247, -1, 0, 1);
 break;
 case 1:
-SpriteVoice_Push_p46(SpriteVoice_Select_p46(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), -1, 0, 1);
-SpriteVoice_Push_p46(0x248, -1, 0, 1);
+SpriteVoice_Push(SpriteVoice_Select(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), -1, 0, 1);
+SpriteVoice_Push(0x248, -1, 0, 1);
 break;
 default:
-SpriteVoice_Push_p46(SpriteVoice_Select_p46(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), -1, 0, 1);
-SpriteVoice_Push_p46(0x249, -1, 0, 1);
-SpriteVoice_Push_p46(SelectPlayerVoice(player), -1, 0, 1);
-SpriteVoice_Push_p46(0x24A, -1, 0, 1);
+SpriteVoice_Push(SpriteVoice_Select(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), -1, 0, 1);
+SpriteVoice_Push(0x249, -1, 0, 1);
+SpriteVoice_Push(SelectPlayerVoice(player), -1, 0, 1);
+SpriteVoice_Push(0x24A, -1, 0, 1);
 break;
 }
 return 1;
@@ -6971,67 +5573,7 @@ return 1;
 /* ==== game/fn_801B4548.c (0x801b4548) ==== */
 
 extern unsigned char fn_801A1BD0_p47(float *line, RaceEntry *entry);
-static inline short RaceVoice_Character_p47(RaceVoiceData *data, int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
-static inline unsigned char RaceVoice_Queued_p47(short priority) {
-int i;
-for (i = g_voiceQueueTail; i < g_voiceQueueHead; i++) {
-if (g_voiceQueue[i].priority == priority) {
-return 1;
-}
-}
-return 0;
-}
-static inline unsigned char RaceVoice_CanQueue_p47(short priority) {
-VoiceQueueEntry *last;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-}
-}
-return 1;
-}
-static inline RaceEntry *RaceVoice_FindByRank_p47(int rank) {
-int i;
-for (i = 0; i < 8; i++) {
-if (g_raceEntryArray[i].id != -1 && g_raceEntryArray[i].player == rank) {
-return &g_raceEntryArray[i];
-}
-}
-return 0;
-}
 extern void *SyncSlot_GetHostSend_p47(void);
-static inline short ItemVoice_p47(VoiceItemData *data, int item, int response) {
-VoiceItemMap *map = lbl_80497DC4;
-int i = 0;
-while (map->item != -1) {
-if (item == map->item) {
-VoiceItemMap *base = lbl_80497DC4;
-if (response) return base[i].response;
-return base[i].attack;
-}
-map++;
-i++;
-}
-return -1;
-}
 #include "game/ItemClassTable.h"
 extern unsigned char ItemClass_GetFlagByte1(int);
 extern int fn_801B3D40(int);
@@ -7094,7 +5636,7 @@ static inline float ItemVoiceLength801B(VoiceItemData *data, short voice) {
 return lbl_806D9838 + (g_voicePlayCountTable[0x1C5].length + g_voicePlayCountTable[voice].length);
 }
 static inline short ItemVoiceCharacterForEntry(RaceVoiceData *data, const RaceEntry *entry) {
-return RaceVoice_Character_p47(data, entry->character, entry->id);
+return RaceVoice_Character(data, entry->character, entry->id);
 }
 static inline RaceEntry *MarkItemEntry(int kart, int item) {
 RaceEntry *active;
@@ -7155,13 +5697,13 @@ if (item == 0x99) fn_801B3D40(kart);
 if (g_gameMode == 2 && SyncSlot_GetHostSend_p47() == 0) return 1;
 if (g_goalFanfareTriggered) return 1;
 if ((signed char)g_bgmStateId != 0) return 1;
-if (!RaceVoice_CanQueue_p47(11)) return 1;
+if (!RaceVoice_CanQueue(11)) return 1;
 if (kart == g_taMinLapPlayerIndex && (signed char)ItemClass_GetFlagByte1(item) == 7) {
 FindNearestVoiceKart801B(&nearest);
 if (nearest != -1) {
 maps = lbl_80497DC4;
 if (ItemVoiceAttack801B(maps, item) != -1) {
-if (VoiceQueue_Push(RaceVoice_Character_p47((RaceVoiceData *)data, (&g_raceEntryArray[g_taMinLapPlayerIndex])->character, (&g_raceEntryArray[g_taMinLapPlayerIndex])->id) , 7, 1, 1)) {
+if (VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[g_taMinLapPlayerIndex])->character, (&g_raceEntryArray[g_taMinLapPlayerIndex])->id) , 7, 1, 1)) {
 VoiceQueue_Push(ItemVoiceAttackRef801B(&maps, item), 7, 1, 1);
 VoiceQueue_Push(0x1D6, 7, 1, 1);
 g_bgmStateId = 7;
@@ -7209,7 +5751,7 @@ return;
 }
 if (kart == g_taMinLapPlayerIndex) {
 if (item == 0x24) {
-if (VoiceQueue_Push(RaceVoice_Character_p47((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
+if (VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
 variant = g_voiceTickCounter % 3;
 if (variant == 0) VoiceQueue_Push(0x201, 11, 1, 1);
 else if (variant == 1) VoiceQueue_Push(0x202, 11, 1, 1);
@@ -7217,7 +5759,7 @@ else VoiceQueue_Push(0x203, 11, 1, 1);
 g_bgmStateId = 0x6F;
 }
 } else if (g_raceEntryArray[kart].rank == 3) {
-if (VoiceQueue_Push(RaceVoice_Character_p47((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
+if (VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
 variant = g_voiceTickCounter % 3;
 if (variant == 0) {
 VoiceQueue_Push(ItemVoiceAttack801B(lbl_80497DC4, item), 11, 1, 1);
@@ -7227,17 +5769,17 @@ else VoiceQueue_Push(0x206, 11, 1, 1);
 g_bgmStateId = 0x6F;
 }
 } else if (item == 0x12) {
-if (VoiceQueue_Push(RaceVoice_Character_p47((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
+if (VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
 VoiceQueue_Push(0x208, 11, 1, 1);
 g_bgmStateId = 0x6F;
 }
 } else if (item == 0xB) {
-if (VoiceQueue_Push(RaceVoice_Character_p47((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
+if (VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
 VoiceQueue_Push(0x209, 11, 1, 1);
 g_bgmStateId = 0x6F;
 }
 } else if (item == 0x1D) {
-if (VoiceQueue_Push(RaceVoice_Character_p47((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
+if (VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
 VoiceQueue_Push(0x20A, 11, 1, 1);
 g_bgmStateId = 0x6F;
 }
@@ -7255,17 +5797,17 @@ lbl_806D177C = -1;
 return;
 }
 }
-if (!RaceVoice_CanQueue_p47(21)) return 1;
+if (!RaceVoice_CanQueue(21)) return 1;
 if (g_raceEntryArray[kart].id == 6 && item == 0x24) {
-VoiceQueue_Push(RaceVoice_Character_p47((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 21, 0, 1);
+VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 21, 0, 1);
 variant = g_voiceTickCounter % 3;
 if (variant == 0) VoiceQueue_Push(0x201, 21, 0, 0);
 else if (variant == 1) VoiceQueue_Push(0x202, 21, 0, 0);
 else VoiceQueue_Push(0x203, 21, 0, 0);
 return 1;
 }
-if (!RaceVoice_Queued_p47(22) && g_raceEntryArray[kart].id == 6 && g_raceEntryArray[kart].rank == 3) {
-VoiceQueue_Push(RaceVoice_Character_p47((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 22, 0, 1);
+if (!RaceVoice_Queued(22) && g_raceEntryArray[kart].id == 6 && g_raceEntryArray[kart].rank == 3) {
+VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 22, 0, 1);
 variant = g_voiceTickCounter % 3;
 if (variant == 0) {
 VoiceQueue_Push(ItemVoiceAttack801B(lbl_80497DC4, item), 22, 0, 0);
@@ -7276,34 +5818,34 @@ return 1;
 }
 if (item == 0x7A && g_voiceTickCounter % 10 < 3) {
 VoiceQueue_Push(0x1CD, 23, 0, 1);
-VoiceQueue_Push(RaceVoice_Character_p47((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 23, 0, 0);
+VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 23, 0, 0);
 VoiceQueue_Push(0x207, 23, 0, 0);
 return 1;
 }
 if (g_raceEntryArray[kart].id == 6 && item == 0x12) {
-VoiceQueue_Push(RaceVoice_Character_p47((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 24, 0, 1);
+VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 24, 0, 1);
 VoiceQueue_Push(0x208, 24, 0, 0);
 return 1;
 }
 if (g_raceEntryArray[kart].id == 6 && item == 0xB) {
-VoiceQueue_Push(RaceVoice_Character_p47((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 25, 0, 1);
+VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 25, 0, 1);
 VoiceQueue_Push(0x209, 25, 0, 0);
 return 1;
 }
 if (g_raceEntryArray[kart].id == 6 && item == 0x1D) {
-VoiceQueue_Push(RaceVoice_Character_p47((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 26, 0, 1);
+VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 26, 0, 1);
 VoiceQueue_Push(0x20A, 26, 0, 0);
 return 1;
 }
 if (item == 0x19 && g_voiceTickCounter % 10 < 3) {
 VoiceQueue_Push(0x1CD, 27, 0, 1);
-VoiceQueue_Push(RaceVoice_Character_p47((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 27, 0, 0);
+VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 27, 0, 0);
 VoiceQueue_Push(0x20B, 27, 0, 0);
 return 1;
 }
 if (item == 0x1C && g_voiceTickCounter % 10 < 3) {
 VoiceQueue_Push(0x1CD, 28, 0, 1);
-VoiceQueue_Push(RaceVoice_Character_p47((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 28, 0, 0);
+VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 28, 0, 0);
 VoiceQueue_Push(0x20C, 28, 0, 0);
 return 1;
 }
@@ -7442,43 +5984,6 @@ float line[4];
 } RaceVoiceCourseLine_p50;
 extern RaceVoiceCourseLine_p50 *g_voiceCupLongRoundTable_p50;
 extern unsigned char fn_801A1BD0_p50(float *line, RaceEntry *entry);
-static inline short RaceVoice_Character_p50(RaceVoiceData_p50 *data, int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
-static inline unsigned char RaceVoice_Queued_p50(short priority) {
-int i;
-for (i = g_voiceQueueTail; i < g_voiceQueueHead; i++) {
-if (g_voiceQueue[i].priority == priority) {
-return 1;
-}
-}
-return 0;
-}
-static inline unsigned char RaceVoice_CanQueue_p50(short priority) {
-VoiceQueueEntry *last;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-}
-}
-return 1;
-}
 typedef struct TickSyncSlot { unsigned char pad00[0x18]; short voiceId; } TickSyncSlot;
 extern unsigned char g_voiceRaceStartLatched, g_voiceSystemInitDone;
 extern unsigned char g_voiceQueueMuted, g_bgmStateId, g_goalFanfareTriggered, g_goalFanfareSubState;
@@ -7766,52 +6271,6 @@ return 0;
 /* ==== game/VoiceSystem_Init.c (0x801b6c94) ==== */
 
 extern unsigned char fn_801A1BD0_p52(float *line, RaceEntry *entry);
-static inline short RaceVoice_Character_p52(RaceVoiceData *data, int character, int id) {
-short *normal = lbl_80496C54;
-short *special = lbl_80496CF4;
-short voice = 0x43;
-if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
-if (id >= 0 && id <= 3) voice = special[character + id * 13];
-else voice = normal[character];
-} else voice = normal[character];
-}
-return voice;
-}
-static inline unsigned char RaceVoice_Queued_p52(short priority) {
-int i;
-for (i = g_voiceQueueTail; i < g_voiceQueueHead; i++) {
-if (g_voiceQueue[i].priority == priority) {
-return 1;
-}
-}
-return 0;
-}
-static inline unsigned char RaceVoice_CanQueue_p52(short priority) {
-VoiceQueueEntry *last;
-if (priority > 0 && g_voiceQueueHead != 0) {
-last = &g_voiceQueue[g_voiceQueueHead - 1];
-if (last->flag) {
-if (last->priority != priority) {
-return 0;
-}
-} else {
-if (last->priority < priority) {
-return 0;
-}
-}
-}
-return 1;
-}
-static inline RaceEntry *RaceVoice_FindByRank_p52(int rank) {
-int i;
-for (i = 0; i < 8; i++) {
-if (g_raceEntryArray[i].id != -1 && g_raceEntryArray[i].player == rank) {
-return &g_raceEntryArray[i];
-}
-}
-return 0;
-}
 typedef struct VoiceInitBss {
 VoiceQueueEntry queue[64];
 int speaker[4];

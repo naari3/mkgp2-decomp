@@ -268,9 +268,9 @@ void clCpopSuccess::Intro() {
     ResCtrl_Clear(&rc);
     rc.resId = PromptRes();
     rc.SetScaleXY(gs, gs);
-    rc.tail[0] = 1;
-    rc.tail[1] = 1;
-    rc.tail[2] = 1;
+    rc.blendMode = 1;
+    rc.blendSrc = 1;
+    rc.blendDst = 1;
     rc.Show(lbl_803C4B90[0], lbl_803C4B90[1], lbl_806DAED8);
     rc.SetColor(PackGray(g, g, g, 0xFF));
     SpriteHandle_DrawOnce(&rc, layer);
@@ -340,9 +340,9 @@ void clCpopSuccess::Hold() {
     ResCtrl_Clear(&rc);
     rc.resId = PromptRes();
     rc.SetScaleXY(gx, gy);
-    rc.tail[0] = 1;
-    rc.tail[1] = 1;
-    rc.tail[2] = 1;
+    rc.blendMode = 1;
+    rc.blendSrc = 1;
+    rc.blendDst = 1;
     rc.Show(lbl_803C4B90[0] + off, lbl_803C4B90[1], lbl_806DAED8);
     rc.SetColor(PackGray(g, g, g, 0xFF));
     SpriteHandle_DrawOnce(&rc, layer);

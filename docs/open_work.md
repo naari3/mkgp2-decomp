@@ -1525,10 +1525,11 @@ piece of the port's C++ ABI bridge) and from typed members.
     and of the clCSSceneNextRaceBT units (NetJoin_private.h: its delete
     calls a weak empty destructor that the target keeps apart from
     dtor_800869D0, so a class of its own there).
-  - csSceneCoinMilage keeps a spelled-out ResCtrl (inline destructor in its
-    main .text; struct copies with `tail0..3`, not an array); so does
-    clFlowCard (KeyLabel_MakeResCtrl returns one by value). CreditMgr's has
-    an out-of-line destructor, ResultFx's is 4 bytes longer.
+  - ResCtrl's last four words are blendMode / blendSrc / blendDst / blendOp
+    (separate members, so struct copies stay member-wise; clFlowCard now
+    uses the header). csSceneCoinMilage keeps a spelled-out ResCtrl (inline
+    destructor in its main .text). CreditMgr's has an out-of-line
+    destructor, ResultFx's is 4 bytes longer.
   - CountText in RaceHudResultTA/clCSResultGP is clCSPartsGoal, but those
     units' `new` must not see a class operator delete (the EH cleanup
     would call a weak clCTaskInterface::operator delete).
@@ -1568,6 +1569,17 @@ piece of the port's C++ ABI bridge) and from typed members.
     earlier. `y` first, x in a local before or after `y`, a local for
     slide.p, a (float) cast, a SetUniformScale inline, one Value() into a
     local: 96.8-98.9%. A reference or pointer to the table entry: 81%.
+  - clCSScenePlayDemo PrintClassName ("clSceneInterface" pool string):
+    an uncalled `CheckType(clSceneInterface *)` doing
+    `dynamic_cast<clCSScenePlayDemo *>` (the ASSUMED shape) emits the RTTI
+    names in the wrong order (derived name first) and moves the base list
+    in front of the jump table in .data, at the old place or at the end of
+    the file. The cast needs the base name first, which no downcast from
+    clSceneInterface gives. Kept as the marked print function.
+  - clCSSceneCardBrowse "clCSPartsInerface": the string is the last 0x12
+    bytes of .rodata (symbols.txt calls it optionText67C) with no RTTI
+    record in .sdata, so it is a name string whose class data the linker
+    dropped; not tried.
 
 - Eighth round (n3 thread B, 12-02):
   - Constructors have one argument order per target now

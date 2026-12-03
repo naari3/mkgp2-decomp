@@ -159,7 +159,7 @@ public:
     virtual ~clCSPartsYNWindow();
     virtual void Update();
     virtual void Draw();
-    virtual void m1C();
+    virtual void Render();
     virtual bool IsReady();
     virtual void DrawExtra();
 };
@@ -201,7 +201,7 @@ bool clCSPartsYNWindow::IsReady()
     return 0;
 }
 
-void clCSPartsYNWindow::m1C()
+void clCSPartsYNWindow::Render()
 {
     clCSPartsYNWindow *self = this;
     fn_801674AC(self->text);
@@ -455,7 +455,7 @@ void clCSPartsYNWindow::Update()
         if ((self->modeTimer += 1.0f) >= 30.0f) {
             self->mode = 5;
             self->modeTimer = 0.0f;
-            self->active = 1;
+            self->finished = 1;
         }
         break;
     }

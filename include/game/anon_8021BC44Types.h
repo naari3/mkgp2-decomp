@@ -118,18 +118,8 @@ struct CreditHud {
     ~CreditHud();
 };
 
-struct clCSPartsInerface {
-    int obj;
-    unsigned char active;
-    float x, y;
-    float alpha;
-    void SetPos(float px, float py) { x = px; y = py; }
-    virtual ~clCSPartsInerface();
-    virtual void m0C();
-    virtual void m10();
-    virtual void Update();
-    virtual void Draw();
-};
+#define CLCSPARTS_EXTERN_DTOR
+#include "game/types/clCSPartsInerface.h"
 
 struct clCSPartsResultTimeNum : clCSPartsInerface {
     char pad18[0x1C - 0x18];
@@ -336,17 +326,17 @@ void Draw2D_SpriteScaledAlpha(int a, float x, float y, float z, float s, float a
 void Draw2D_SpriteAlpha(int a, float x, float y, float alpha, int res, int c);
 void SetRumbleOutput(int a, int b);
 unsigned char fn_80169DF0(void);
-float fn_8018A8D4(void);
-int fn_8018AD70(void);
-int fn_8018AE34(void);
-int fn_8018AEF8(void);
-int fn_8018AFC0(void);
-int fn_8018B088(void);
-void fn_8018B14C(unsigned short *buf);
-void fn_8018B248(void);
-const char *fn_8018B300(void);
-void fn_8018B31C(PlayerData *pd, int chara, int kart, int cc, int cup, int lng, int rev, int coins, int a, int b, int c, int d, float time);
-void fn_8018CC64(void);
+float TaPassword_GetRecord(void);
+int TaPassword_GetDir(void);
+int TaPassword_GetType(void);
+int TaPassword_GetStage(void);
+int TaPassword_GetClass(void);
+int TaPassword_GetChara(void);
+void TaPassword_GetName(unsigned short *buf);
+void TaPassword_ClearSavedText(void);
+const char *TaPassword_GetText(void);
+void TaPassword_Build(PlayerData *pd, int chara, int kart, int cc, int cup, int lng, int rev, int coins, int a, int b, int c, int d, float time);
+void TaPassword_Clear(void);
 unsigned char SpriteAnim_IsPlaying(Sprite *s);
 void SpriteAnim_Draw(Sprite *s);
 void SpriteAnim_Preload(Sprite *s);
@@ -529,32 +519,9 @@ struct Blink {
     }
 };
 
-struct FadeTrack {
-    unsigned char active;
-    float from;
-    float to;
-    float speed;
-    float t;
-    float value;
-    FadeTrack() : speed(lbl_806DB074), t(lbl_806DB074) {}
-    void Set(float f, float e, float s) {
-        from = f;
-        to = e;
-        speed = s;
-        t = lbl_806DB074;
-        value = f;
-        active = 1;
-    }
-    void Step() {
-        if (active == 1) {
-            value = from * (lbl_806DB07C - t) + to * t;
-            t += speed;
-            if (t > lbl_806DB07C) {
-                t = lbl_806DB07C;
-            }
-        }
-    }
-};
+#define FADETRACK_ZERO lbl_806DB074
+#define FADETRACK_ONE lbl_806DB07C
+#include "game/types/FadeTrack.h"
 
 struct FadeObj {
     virtual ~FadeObj();

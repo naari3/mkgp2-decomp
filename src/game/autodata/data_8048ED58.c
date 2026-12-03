@@ -6,11 +6,11 @@
 #include "game/autodata.h"
 
 extern void __dt__16clCTaskInterfaceFv();
-extern void clCSPartsInerface_Start();
-extern void fn_8013EB48();
-extern void clCSPartsInerface_Draw();
-extern void fn_8013EB9C();
-extern void Animate__16clCSPartsConquerFv();
+extern void Start__17clCSPartsInerfaceFv();
+extern void Close__17clCSPartsInerfaceFv();
+extern void Render__17clCSPartsInerfaceFv();
+extern void Draw__17clCSPartsInerfaceFv();
+extern void Draw__16clCSPartsConquerFv();
 extern void Update__16clCSPartsConquerFv();
 extern void __dt__16clCSPartsConquerFv();
 extern void Draw__13clCSPartsGoalFv();

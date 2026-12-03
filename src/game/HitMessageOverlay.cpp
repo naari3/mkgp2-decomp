@@ -196,9 +196,9 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
 
     ResCtrl_Clear(&c);
     c.resId = 0xC6E;
-    c.tail[0] = 1;
-    c.tail[1] = 4;
-    c.tail[2] = 1;
+    c.blendMode = 1;
+    c.blendSrc = 4;
+    c.blendDst = 1;
     c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - Tween_GetValue(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
     c.SetScaleXY(lbl_806D4EB4, lbl_806D4EB8);
     c.rotation = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;

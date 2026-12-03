@@ -290,7 +290,7 @@ void clCSResultTA::Update() {
             }
         } else {
             ((VObj14 *)self->ghostMsg)->v14();
-            if (self->ghostMsg->active) {
+            if (self->ghostMsg->finished) {
                 delete (VObj14 *)self->ghostMsg;
                 self->ghostMsg = 0;
                 self->timer = 0.0f;

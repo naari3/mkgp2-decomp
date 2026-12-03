@@ -49,7 +49,7 @@ static inline void TA_makeDigits(clCSSceneAccoladeTA *self, int &res) {
         res = Time_GetClockDigit(8 - i, self->time) + 0x1531;
         self->digits[i] = new clCSPartsResultTimeNum(res);
         self->digits[i]->obj = 1;
-        self->digits[i]->m0C();
+        self->digits[i]->Start();
     }
 }
 
@@ -109,7 +109,7 @@ CoinContinue::CoinContinue()
     ((FadeText *)o)->scale = lbl_806DB11C;
     ((FadeText *)o)->SetSpacing(lbl_806DB120);
     PtrVec_InsertFill(&objs, objs.end(), 1, &o);
-    o = new FadeText((const char *)fn_8018B300(), lbl_806DB124);
+    o = new FadeText((const char *)TaPassword_GetText(), lbl_806DB124);
     o->tracks[0].Set(lbl_806DB074, lbl_806DB07C, lbl_806DB0F4);
     ((FadeText *)o)->layer = 5;
     ((FadeText *)o)->scale = lbl_806DB11C;
@@ -119,7 +119,7 @@ CoinContinue::CoinContinue()
     tmp.visible = 1;
     TexMgr_SetTexture(&tmp, (const char *)GetTextureByIdAndLang(0x75, -1));
     TexMgr_Apply(&tmp);
-    TexMgr_SetTexture(&tmp, (const char *)fn_8018B300());
+    TexMgr_SetTexture(&tmp, (const char *)TaPassword_GetText());
     TexMgr_Apply(&tmp);
 }
 void CoinContinue::Select() {
@@ -136,7 +136,7 @@ void CoinContinue::Select() {
         state = 2;
     }
     if (detail.p->Choice() == 1) {
-        fn_8018B248();
+        TaPassword_ClearSavedText();
         state = 2;
     } else if (detail.p->Choice() == 0) {
         *(TaEntry *)&g_playerData.raceTime = lbl_80679C88;
@@ -205,7 +205,7 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
     DrawResultSprite(1, 173.0f, 132.0f, alpha, 0x1530, 0);
     for (int i = 0; i < 9; i++) {
         if (0.0f == k) {
-            digits[i]->m0C();
+            digits[i]->Start();
         }
         digits[i]->SetPos(s_partX[i], 177.0f);
         digits[i]->alpha = alpha;
@@ -541,7 +541,7 @@ void clCSSceneAccoladeTA::Update() {
     case 11:
         record->Update();
         if (timer >= lbl_806DB0D8 || (timer >= lbl_806DB0DC && pressed)) {
-            record->m10();
+            record->Close();
             timer = lbl_806DB074;
             state = 12;
         }
@@ -619,7 +619,7 @@ void clCSSceneAccoladeTA::Update() {
         break;
     case 19:
         if (coin == 0) {
-            fn_8018CC64();
+            TaPassword_Clear();
             /* inline getters: these six are coloured before the loop temps
              * (regalloc_patterns 89) */
             int rev = TA_rev();
@@ -628,9 +628,9 @@ void clCSSceneAccoladeTA::Update() {
             int cc = TA_cc();
             int kart = TA_kart();
             int chara = TA_chara();
-            fn_8018B31C(&g_playerData, chara, kart, cc, cup, lng, rev, GetCoinMilage(&g_playerData) + GetEarnedCoins(),
+            TaPassword_Build(&g_playerData, chara, kart, cc, cup, lng, rev, GetCoinMilage(&g_playerData) + GetEarnedCoins(),
                         g_playerData.title, g_playerData.titleParam, g_playerData.titleName, 1, g_totalRaceTime);
-            DebugPrintf("password : %s\n", fn_8018B300());
+            DebugPrintf("password : %s\n", TaPassword_GetText());
             coin = new CoinContinue;
         }
         if (fade > lbl_806DB074) {
@@ -743,19 +743,19 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     name.c[5] = 0;
     best = time;
     lbl_80679C88.Set(g_kartVariant, g_characterId, g_ccClass, TA_isReverse(), g_longRoundFlag, g_cupId, lbl_806DB084 * g_totalRaceTime);
-    if (fn_8018B300() != 0) {
-        DebugPrintf(lbl_806DB088, fn_8018B300());
+    if (TaPassword_GetText() != 0) {
+        DebugPrintf(lbl_806DB088, TaPassword_GetText());
         unsigned short buf[5];
-        fn_8018B14C(buf);
+        TaPassword_GetName(buf);
         for (int i = 0; i < 5; i++) {
             DebugPrintf("name%d :%d \n", i, buf[i]);
         }
-        DebugPrintf("chara :%d \n", fn_8018B088());
-        DebugPrintf("class :%d \n", fn_8018AFC0());
-        DebugPrintf("stage :%d \n", fn_8018AEF8());
-        DebugPrintf("type  :%d \n", fn_8018AE34());
-        DebugPrintf("dir   :%d \n", fn_8018AD70());
-        DebugPrintf("record:%f \n", fn_8018A8D4());
+        DebugPrintf("chara :%d \n", TaPassword_GetChara());
+        DebugPrintf("class :%d \n", TaPassword_GetClass());
+        DebugPrintf("stage :%d \n", TaPassword_GetStage());
+        DebugPrintf("type  :%d \n", TaPassword_GetType());
+        DebugPrintf("dir   :%d \n", TaPassword_GetDir());
+        DebugPrintf("record:%f \n", TaPassword_GetRecord());
     }
     if (noRecord == 0) {
         *(TaEntry *)&g_playerData.raceTime = lbl_80679C88;
@@ -764,7 +764,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     TA_makeDigits(this, res);
     record = new clCSPartsResultRecord;
     record->obj = 1;
-    record->m0C();
+    record->Start();
     title = dynamic_cast<clCSSceneGetTitle *>(clCSSceneGetTitle_Create());
     showBanner = RoundResult_GetInstance()->flag;
     SpritePairOwner_Reset(prompt.p);

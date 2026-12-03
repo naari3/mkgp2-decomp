@@ -1,20 +1,20 @@
-extern unsigned char lbl_806D1698;
-extern const unsigned char lbl_80377BE0[];
-extern const unsigned char lbl_80377C00[];
-extern unsigned char lbl_80677EE8[];
+extern unsigned char g_taPasswordValid;
+extern const unsigned char g_taPasswordFieldBits[];
+extern const unsigned char g_taPasswordFieldStart[];
+extern unsigned char g_taPasswordBits[];
 
 static inline unsigned char ReadBits(int start, int n) {
     unsigned char result = 0;
     int i;
     for (i = 0; i < n && i + start < 125; i++) {
-        result |= ((lbl_80677EE8[(start + i) / 5] >> (4 - (start + i) % 5)) & 1) << (n - (i + 1));
+        result |= ((g_taPasswordBits[(start + i) / 5] >> (4 - (start + i) % 5)) & 1) << (n - (i + 1));
     }
     return result;
 }
 
-int fn_8018AE34(void) {
-    if (lbl_806D1698) {
-        return ReadBits(lbl_80377C00[9], lbl_80377BE0[9]);
+int TaPassword_GetType(void) {
+    if (g_taPasswordValid) {
+        return ReadBits(g_taPasswordFieldStart[9], g_taPasswordFieldBits[9]);
     }
     return -1;
 }

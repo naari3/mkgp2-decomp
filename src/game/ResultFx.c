@@ -140,27 +140,15 @@ int ResultFx_data_806CF690 = 335;
 /* The result-screen parts base. Its non-inline virtuals are defined in
  * clCSPartsPedal.cpp (they are the key), so only its inline members are
  * emitted here, as weak copies that mwld drops. */
-class clCSPartsInerface {
-public:
-    int obj;
-    unsigned char active;
-    float x;
-    float y;
-    float alpha;
-    clCSPartsInerface() {
-        obj = 0;
-        active = 0;
-        x = lbl_806D77B0;
-        y = lbl_806D77B0;
-        alpha = lbl_806D77AC;
-    }
-    virtual ~clCSPartsInerface() {}
-    virtual void Start();
-    virtual void M2();
-    virtual void Update();
-    virtual void Animate();
-    virtual void Draw();
-};
+#define CLCSPARTS_NO_CTOR
+#include "game/types/clCSPartsInerface.h"
+inline clCSPartsInerface::clCSPartsInerface() {
+    obj = 0;
+    finished = 0;
+    x = lbl_806D77B0;
+    y = lbl_806D77B0;
+    alpha = lbl_806D77AC;
+}
 
 #include "game/types/Handle.h"
 
@@ -188,8 +176,8 @@ public:
     clCSPartsChallenge();
     virtual ~clCSPartsChallenge();
     virtual void Update();
-    virtual void Animate();
     virtual void Draw();
+    virtual void Render();
     void DrawCaption(float a);
     void DrawTitle(float a);
 };
@@ -361,7 +349,7 @@ void clCSPartsChallenge::Update() {
             }
             state++;
             t = 0.0f;
-            active = 1;
+            finished = 1;
         }
         break;
     }
@@ -574,7 +562,7 @@ void clCSPartsChallenge::DrawCaption(float a) {
     TextRenderer_Draw(ctx, &t2, 5);
 }
 
-void clCSPartsChallenge::Animate() {
+void clCSPartsChallenge::Draw() {
     switch (state) {
     case 0:
         DrawTitle(t / 15.0f);
@@ -604,7 +592,7 @@ void clCSPartsChallenge::Animate() {
     }
 }
 
-void clCSPartsChallenge::Draw() {
+void clCSPartsChallenge::Render() {
     int i;
     for (i = 0; i < 3; i++) {
         if (anims[i]) {

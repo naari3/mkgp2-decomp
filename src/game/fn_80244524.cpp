@@ -19,7 +19,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     c.Show(x,y,lbl_806DBE90);
     c.SetScale(scale);
     c.rotation=this->size.p->Value();
-    c.tail[0]=1; c.tail[1]=1; c.tail[2]=1;
+    c.blendMode=1; c.blendSrc=1; c.blendDst=1;
     unsigned int color=(unsigned char)this->alpha.p->Value();
     c.SetColor((color<<24)|(color<<16)|(color<<8)|255);
     if (draw) SpriteHandle_DrawOnce(&c,layer);

@@ -98,7 +98,7 @@ public:
     virtual void Draw();
     RankingSprite *sprite;
     int delay;
-    RankingTween tracks[5];
+    FadeTrack tracks[5];
     unsigned char active, mode;
     char pad86[2];
 };
@@ -107,18 +107,8 @@ public:
 class clStringNode : public clMenuNode {
 public:
     clStringNode(const char *str) : clMenuNode(0, 20), text() {
-        tracks[3].from = lbl_806D9FC8;
-        tracks[3].to = lbl_806D9FC8;
-        tracks[3].speed = lbl_806D9FAC;
-        tracks[3].time = lbl_806D9FA8;
-        tracks[3].value = lbl_806D9FC8;
-        tracks[3].active = 1;
-        tracks[4].from = lbl_806D9FD0;
-        tracks[4].to = lbl_806D9FD0;
-        tracks[4].speed = lbl_806D9FAC;
-        tracks[4].time = lbl_806D9FA8;
-        tracks[4].value = lbl_806D9FD0;
-        tracks[4].active = 1;
+        tracks[3].SetAll(lbl_806D9FC8, lbl_806D9FC8, lbl_806D9FAC, lbl_806D9FA8, lbl_806D9FC8);
+        tracks[4].SetAll(lbl_806D9FD0, lbl_806D9FD0, lbl_806D9FAC, lbl_806D9FA8, lbl_806D9FD0);
         text.font = 1;
         TexMgr_SetAlign(&text, 1);
         TexMgr_SetTextureW(&text, str);
@@ -140,18 +130,8 @@ public:
 class clSpriteNode : public clMenuNode {
 public:
     clSpriteNode(short id, float y) : clMenuNode(0, 20), resource(id), layer(7), flag(0) {
-        tracks[3].from = lbl_806D9FC8;
-        tracks[3].to = lbl_806D9FC8;
-        tracks[3].speed = lbl_806D9FAC;
-        tracks[3].time = lbl_806D9FA8;
-        tracks[3].value = lbl_806D9FC8;
-        tracks[3].active = 1;
-        tracks[4].from = y;
-        tracks[4].to = y;
-        tracks[4].speed = lbl_806D9FAC;
-        tracks[4].time = lbl_806D9FA8;
-        tracks[4].value = y;
-        tracks[4].active = 1;
+        tracks[3].SetAll(lbl_806D9FC8, lbl_806D9FC8, lbl_806D9FAC, lbl_806D9FA8, lbl_806D9FC8);
+        tracks[4].SetAll(y, y, lbl_806D9FAC, lbl_806D9FA8, y);
     }
     virtual ~clSpriteNode();
     virtual void Draw();
@@ -380,16 +360,11 @@ static inline RankingFlowIter &operator++(RankingFlowIter &it) {
     it.node = it.node->next;
     return it;
 }
-static inline void SetTrack(RankingTween *t, float from, float to, float speed) {
-    t->from = from; t->to = to; t->speed = speed; t->time = lbl_806D9FA8; t->value = from; t->active = 1;
+static inline void SetTrack(FadeTrack *t, float from, float to, float speed) {
+    t->SetAll(from, to, speed, lbl_806D9FA8, from);
 }
 static inline void RankingStartFade(nsMenuUtil::clMenuNode *p) {
-    p->tracks[0].from = lbl_806D9FA8;
-    p->tracks[0].to = lbl_806D9FAC;
-    p->tracks[0].speed = lbl_806D9FB0;
-    p->tracks[0].time = lbl_806D9FA8;
-    p->tracks[0].value = lbl_806D9FA8;
-    p->tracks[0].active = 1;
+    p->tracks[0].SetAll(lbl_806D9FA8, lbl_806D9FAC, lbl_806D9FB0, lbl_806D9FA8, lbl_806D9FA8);
 }
 static inline void *RankingTitleSource() {
     return SINGLETON_INSTANCE(g_rankLog);
@@ -410,11 +385,11 @@ static inline RankingFlowIter RankingAdvanceFlow(RankingFlowList *list) {
         } else {
             if (entry->delay <= 0) entry->active = 1;
             for (int j = 0; j < 5; ++j) {
-                RankingTween *track = &entry->tracks[j];
+                FadeTrack *track = &entry->tracks[j];
                 if (track->active == 1) {
-                    track->value = track->from * (lbl_806D9FAC - track->time) + track->to * track->time;
-                    track->time += track->speed;
-                    if (track->time > lbl_806D9FAC) track->time = lbl_806D9FAC;
+                    track->value = track->from * (lbl_806D9FAC - track->t) + track->to * track->t;
+                    track->t += track->speed;
+                    if (track->t > lbl_806D9FAC) track->t = lbl_806D9FAC;
                 }
             }
             entry->Update();
@@ -454,7 +429,7 @@ static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
  * destructor is implicit), so its __vt__9clCGameKP is emitted where the constructor
  * first uses it and the three virtuals are generated right after it. The
  * implicit destructor goes to the .text of RankingSpriteOwner_private.h
- * (-sym on), after RankingTween's constructor (0x801D3354, 0x801D3364). */
+ * (-sym on), after FadeTrack's constructor (0x801D3354, 0x801D3364). */
 
 inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     clPlayerPlate *self = this;
@@ -530,12 +505,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
       speed(lbl_806D9FA8), time(lbl_806D9FA8), scene(scene_), lights(lights_), y(panelY), hideMark(0) {
     alternate = 0;
     labelVariant = 0;
-    tracks[3].from = fromX;
-    tracks[3].to = toX;
-    tracks[3].speed = lbl_806D9FF0;
-    tracks[3].time = lbl_806D9FA8;
-    tracks[3].value = fromX;
-    tracks[3].active = 1;
+    tracks[3].SetAll(fromX, toX, lbl_806D9FF0, lbl_806D9FA8, fromX);
     SpriteAnim_SetFlag(mark.p, 1);
     mark.p->layer = 7;
     front.p->SetPos(lbl_806D9FA8, lbl_806D9FA8);

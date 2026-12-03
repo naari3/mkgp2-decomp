@@ -887,7 +887,7 @@ ItemSelectState::ItemSelectState() {
  }
  }
  ResCtrl_Clear(&res);
- res.tail[0]=1;res.tail[1]=1;res.tail[2]=1;
+ res.blendMode=1;res.blendSrc=1;res.blendDst=1;
  res.resId=0x1e3d;res.flag=1;res.x=lbl_806DB8DC;res.y=lbl_806DB934;res.z=1.0f;
  res.scaleX=lbl_806DB938;res.scaleY=1.0f;
  sprites[3]=SpriteHandle_CreateDefault(&res,6);

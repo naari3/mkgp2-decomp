@@ -12,7 +12,14 @@ struct ResCtrl {
     unsigned int colors[4];
     bool flipX;
     bool flipY; /* 0x46..0x47 padding: no pad arrays, so a struct copy stays member-wise */
-    int tail[4];
+    /* Blending (SpriteHandle_CreateEx): blendMode 1 blends with
+     * blendSrc / blendDst (GX blend factors, e.g. 4, 1 = additive), else
+     * blendOp is the logic op. Separate members, not an array, for the same
+     * member-wise copy. */
+    int blendMode;
+    int blendSrc;
+    int blendDst;
+    int blendOp;
     ResCtrl();
     ~ResCtrl() {}
     void Show(float px, float py, float pz) {

@@ -42,8 +42,7 @@ struct ResCtrl {
     unsigned int colors[4];
     bool flipX;
     bool flipY;
-    int tail0, tail1, tail2, tail3; /* not tail[4]: the unit copies a ResCtrl,
-                                     * and an array member would go through __copy */
+    int blendMode, blendSrc, blendDst, blendOp;
     ResCtrl();
     ~ResCtrl() {}
     void Show(float px, float py, float pz) {

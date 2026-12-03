@@ -91,7 +91,7 @@ struct clCSPartsYNWindow : clCSPartsInerface {
     virtual ~clCSPartsYNWindow();
     virtual void Update();
     virtual void Draw();
-    virtual void m1C();
+    virtual void Render();
     virtual int Poll();
     virtual void SetLabels();
     char pad18[0x84 - 0x18];
@@ -350,7 +350,7 @@ void clCSSceneNextRace::Update() {
         Draw2D_Sprite(0, 284.0f, 46.0f, 0x8a9, 0);
         if (s->panel) {
             s->panel->Update();
-            if (s->panel->active) { s->phase = 3; s->timer = 0.0f; }
+            if (s->panel->finished) { s->phase = 3; s->timer = 0.0f; }
         } else { s->phase = 3; s->timer = 0.0f; }
         break;
     case 3: {
@@ -374,7 +374,7 @@ void clCSSceneNextRace::Draw() {
             SpriteHandle_DrawSingleLayer(i);
         }
         if (self->panel) {
-            self->panel->m1C();
+            self->panel->Render();
         }
         HSD_StateInvalidate(-1);
     }

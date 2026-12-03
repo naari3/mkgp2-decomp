@@ -3,9 +3,8 @@
 #include "game/types/size_t.h"
 
 /*
- * Result-screen model parts (clCSParts family). clCSPartsInerface is the
- * effect base whose __vt__9clCGameKP (__vt__17clCSPartsInerface) and dtor live in SpriteEffects.c;
- * clCSParts owns a chain of clCSModel instances and forwards its virtuals to
+ * Result-screen model parts (clCSParts family), built on clCSPartsInerface
+ * (types/clCSPartsInerface.h). clCSParts owns a chain of clCSModel instances and forwards its virtuals to
  * the head model. Built with RTTI on: every TU carries its own type-info
  * names in .rodata and records in .sdata.
  */
@@ -26,26 +25,7 @@ extern void PreloadResource(int id);
 extern void CSAnim_Append(clCSModel *head, clCSModel *next);
 }
 
-struct clCSPartsInerface {
-    int obj;
-    unsigned char active;
-    float x, y;
-    float alpha;
-
-    clCSPartsInerface() {
-        obj = 0;
-        active = 0;
-        x = 0.0f;
-        y = 0.0f;
-        alpha = 1.0f;
-    }
-    virtual ~clCSPartsInerface() {}
-    virtual void m0C();
-    virtual void m10();
-    virtual void Update();
-    virtual void Draw();
-    virtual void m1C();
-};
+#include "game/types/clCSPartsInerface.h"
 
 /*
  * CSPartsResultRank.c (CSPARTS_MEMBERS) has every member in the class body:
@@ -77,13 +57,13 @@ struct clCSParts : clCSPartsInerface {
     virtual ~clCSParts();
 #endif
 #ifdef CSPARTS_MEMBERS
-    virtual void m0C() { CSAnim_PlayTrack(model, -1); }
-    virtual void m10() { CSAnim_ResetTrack(model, -1); }
+    virtual void Start() { CSAnim_PlayTrack(model, -1); }
+    virtual void Close() { CSAnim_ResetTrack(model, -1); }
     virtual void Update() { clCSAnim_update(model, x, y, alpha); }
     virtual void Draw() { CSAnim_DrawTrack(model, obj, -1); }
 #else
-    virtual void m0C();
-    virtual void m10();
+    virtual void Start();
+    virtual void Close();
     virtual void Update();
     virtual void Draw();
 #endif

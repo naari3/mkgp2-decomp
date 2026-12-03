@@ -178,7 +178,7 @@ void clCSPartsMsgWindow::Update()
         if (self->t >= 15.0f) {
             self->state = 3;
             self->t = 0.0f;
-            self->active = 1;
+            self->finished = 1;
         }
         break;
     }
@@ -196,7 +196,7 @@ void clCSPartsMsgWindow::Draw() {
     }
 }
 
-void clCSPartsMsgWindow::m1C() {
+void clCSPartsMsgWindow::Render() {
     fn_801674AC(anim);
 }
 
