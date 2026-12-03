@@ -6,7 +6,7 @@ MediaConfig acLib_tail_bss_80679E28;
 unsigned int acLib_nm1_bss_80679E34[8];
 unsigned int acLib_nm1_bss_80679E54[32];
 MediaRequestSlot acLib_tail_bss_80679ED4;
-int acLib_tail_bss_806D1AD0;
+int g_acLibCoinInputDisabled;
 int acLib_tail_bss_806D1AD4;
 }
 
@@ -21,16 +21,16 @@ static inline void CopyMediaRequest(struct MediaRequest *dst, const struct Media
 C_REGION_END
 #pragma cplusplus reset
 
-extern "C" int fn_802554DC(void) {
+extern "C" int AcLib_Update(void) {
     if (AmSys_IsReady()) {
         AmJvs_Update();
         if (acLib_tail_bss_80679E28.busy == 0) {
             int boards = AmJvs_GetNodeCount();
             if (boards) {
-                fn_80255154(boards, 1);
+                AcLib_PollBoardCoins(boards, 1);
                 int second = boards - 1;
                 if (second > 0) {
-                    fn_80255154((unsigned char)second, 2);
+                    AcLib_PollBoardCoins((unsigned char)second, 2);
                 }
             }
             if (acLib_tail_bss_80679ED4.req.state == 0) {
@@ -74,11 +74,11 @@ extern "C" void AcLib_Shutdown(void) {
     AmSys_Shutdown();
 }
 
-extern "C" int fn_80255640(int a, int b, int c) {
+extern "C" int AcLib_Init(int a, int b, int c) {
     int i;
     int boards;
     int ret;
-    acLib_tail_bss_806D1AD0 = 0;
+    g_acLibCoinInputDisabled = 0;
     for (i = 0; i < 8; i++) {
         acLib_nm1_bss_80679E34[i] = 0;
         acLib_nm1_bss_80679E54[i] = 0;
@@ -116,6 +116,6 @@ extern "C" int fn_80255640(int a, int b, int c) {
     return 0;
 }
 
-extern "C" void fn_802557B4(void) {
-    acLib_tail_bss_806D1AD0 = 1;
+extern "C" void AcLib_DisableCoinInput(void) {
+    g_acLibCoinInputDisabled = 1;
 }

@@ -16,13 +16,13 @@ void BootStateStruct_RefreshIfDue();
 unsigned int PPCMfhid0();
 void PPCMthid0(unsigned int);
 void AmBoot_GetSavedRegion(void *);
-int fn_80255640(int, int, BootError *);
+int AcLib_Init(int, int, BootError *);
 unsigned int AmJvs_GetBaseStatus();
 void *AmBoot_GetRenderMode(int);
 void AmCoin_SetCreditMax(int);
 BootState *AmSys_GetInfo();
 int AmSys_IsStarted();
-void fn_802554DC();
+void AcLib_Update();
 void SceneFlow_InitCleanupList();
 void SceneFlow_SetCleanupTag(int);
 void *OSGetArenaHi();
@@ -261,7 +261,7 @@ extern "C" BootTextBuffer *lbl_806D0FD8;
 struct BootShutdownObject { virtual void Destroy(int); };
 
 static inline void RefreshBootState() {
-    fn_802554DC();
+    AcLib_Update();
     BootState *src=AmSys_GetInfo();
     BootTimer *timer=g_bootTimer;
     g_bootState=*src;
@@ -373,7 +373,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     error.code[2] = mode;
     error.enabled = mode;
     if (isService) mode=2;
-    if (fn_80255640(serviceArg, mode, &error) == 0) {
+    if (AcLib_Init(serviceArg, mode, &error) == 0) {
         component=AmBoot_GetRenderMode((~AmJvs_GetBaseStatus()>>5)&1);
         BootState *state=AmSys_GetInfo();
         AmCoin_SetCreditMax(255);

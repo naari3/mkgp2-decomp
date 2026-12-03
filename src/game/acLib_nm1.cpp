@@ -13,7 +13,7 @@ static inline void ReadCoinPulse(unsigned int service, unsigned int *counts, int
     }
 }
 
-extern "C" int fn_80255154(int board, int id) {
+extern "C" int AcLib_PollBoardCoins(int board, int id) {
     int a;
     unsigned char *data;
     unsigned char b;
@@ -82,7 +82,7 @@ extern "C" int fn_80255154(int board, int id) {
     }
 
     pressed = 0;
-    if (acLib_tail_bss_806D1AD0 == 0) {
+    if (g_acLibCoinInputDisabled == 0) {
         for (int channel = 0; channel < 32; channel++) {
             ReadCoinPulse(service, acLib_nm1_bss_80679E54, channel, pressed);
         }
