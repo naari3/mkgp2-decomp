@@ -34,7 +34,7 @@ s32 acInetAddr(const char* str) {
     memcpy(buf, str, strlen(str));
     Net_DevWrite(Buf, k->bufAddr + State.bufOff, 0x40);
     k->cmd = 6;
-    k->result = fn_80290060(State.devBase + off, strlen(str));
+    k->result = NetSock_InetAddr(State.devBase + off, strlen(str));
     OSWaitSemaphore(sem);
     k->ready = 1;
     OSSignalSemaphore(sem);

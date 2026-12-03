@@ -1,5 +1,13 @@
 /* Triforce media board socket commands: each call sends a request packet on
- * a fresh channel and waits for the board's reply. */
+ * a fresh channel and waits for the board's reply.
+ *
+ * Names: the request code is (command << 8) | 4, and the command is the
+ * number the acXxx wrapper stores in its socket's `cmd` (acBind 2, acSocket
+ * 11, acModifyMyIPaddr 21, ...), so NetSock_Xxx is what acXxx calls.
+ * NetSock_XxxRequest only sends and returns the channel id; NetSock_Xxx also
+ * waits for the reply. NetSys_* are the board queries AmSys makes: 0x101
+ * version and 0x301 serial, of the media board (device mask 0) or the
+ * network board (0x80000000), and 0x100, whose reply AmSys stores as its IP. */
 #include <dolphin.h>
 #include <string.h>
 
@@ -95,11 +103,11 @@ s32 fn_8028F45C(void) {
     return NetReply(id);
 }
 
-u8 fn_8028F72C(s32 mask, u32 a0, u32 a1, u32 a2);
+u8 NetSock_SocketRequest(s32 mask, u32 a0, u32 a1, u32 a2);
 
-s32 fn_8028F590(u32 a0, u32 a1, u32 a2) {
+s32 NetSock_Socket(u32 a0, u32 a1, u32 a2) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = fn_8028F72C(8, a0, a1, a2);
+    u8 id = NetSock_SocketRequest(8, a0, a1, a2);
 
     if (id == 0) {
         return -2;
@@ -113,7 +121,7 @@ s32 fn_8028F590(u32 a0, u32 a1, u32 a2) {
     return NetReply(id);
 }
 
-s32 fn_8028F69C(u8 id) {
+s32 NetSock_PollReply(u8 id) {
     NetPacket* p;
     s32 ret;
 
@@ -130,7 +138,7 @@ s32 fn_8028F69C(u8 id) {
     return ret;
 }
 
-u8 fn_8028F72C(s32 mask, u32 a0, u32 a1, u32 a2) {
+u8 NetSock_SocketRequest(s32 mask, u32 a0, u32 a1, u32 a2) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -155,11 +163,11 @@ u8 fn_8028F72C(s32 mask, u32 a0, u32 a1, u32 a2) {
     return id;
 }
 
-u8 fn_8028F908(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3);
+u8 NetSock_SetTimeOutsRequest(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3);
 
-s32 fn_8028F7EC(u32 a0, u32 a1, u32 a2, u32 a3) {
+s32 NetSock_SetTimeOuts(u32 a0, u32 a1, u32 a2, u32 a3) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = fn_8028F908(8, a0, a1, a2, a3);
+    u8 id = NetSock_SetTimeOutsRequest(8, a0, a1, a2, a3);
 
     if (id == 0) {
         return -2;
@@ -173,7 +181,7 @@ s32 fn_8028F7EC(u32 a0, u32 a1, u32 a2, u32 a3) {
     return NetReply(id);
 }
 
-u8 fn_8028F908(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3) {
+u8 NetSock_SetTimeOutsRequest(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -199,7 +207,7 @@ u8 fn_8028F908(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3) {
     return id;
 }
 
-u8 fn_8028F9BC(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3) {
+u8 NetSock_SendRequest(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -225,11 +233,11 @@ u8 fn_8028F9BC(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3) {
     return id;
 }
 
-u8 fn_8028FB7C(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
+u8 NetSock_SelectRequest(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
 
-s32 fn_8028FA70(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
+s32 NetSock_Select(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = fn_8028FB7C(8, a0, a1, a2, a3, a4);
+    u8 id = NetSock_SelectRequest(8, a0, a1, a2, a3, a4);
 
     if (id == 0) {
         return -2;
@@ -243,7 +251,7 @@ s32 fn_8028FA70(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     return NetReply(id);
 }
 
-u8 fn_8028FB7C(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
+u8 NetSock_SelectRequest(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -270,7 +278,7 @@ u8 fn_8028FB7C(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     return id;
 }
 
-u8 fn_8028FC3C(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3) {
+u8 NetSock_RecvRequest(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -296,11 +304,11 @@ u8 fn_8028FC3C(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3) {
     return id;
 }
 
-u8 fn_8028FDFC(s32 mask, u32 a0, u32 a1, u32 a2);
+u8 NetSock_ModifyMyIPaddrRequest(s32 mask, u32 a0, u32 a1, u32 a2);
 
-s32 fn_8028FCF0(u32 a0, u32 a1, u32 a2) {
+s32 NetSock_ModifyMyIPaddr(u32 a0, u32 a1, u32 a2) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = fn_8028FDFC(8, a0, a1, a2);
+    u8 id = NetSock_ModifyMyIPaddrRequest(8, a0, a1, a2);
 
     if (id == 0) {
         return -2;
@@ -314,7 +322,7 @@ s32 fn_8028FCF0(u32 a0, u32 a1, u32 a2) {
     return NetReply(id);
 }
 
-u8 fn_8028FDFC(s32 mask, u32 a0, u32 a1, u32 a2) {
+u8 NetSock_ModifyMyIPaddrRequest(s32 mask, u32 a0, u32 a1, u32 a2) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -339,11 +347,11 @@ u8 fn_8028FDFC(s32 mask, u32 a0, u32 a1, u32 a2) {
     return id;
 }
 
-u8 fn_8028FFB4(s32 mask, u32 a0, u32 a1);
+u8 NetSock_ListenRequest(s32 mask, u32 a0, u32 a1);
 
-s32 fn_8028FEB8(u32 a0, u32 a1) {
+s32 NetSock_Listen(u32 a0, u32 a1) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = fn_8028FFB4(8, a0, a1);
+    u8 id = NetSock_ListenRequest(8, a0, a1);
 
     if (id == 0) {
         return -2;
@@ -357,7 +365,7 @@ s32 fn_8028FEB8(u32 a0, u32 a1) {
     return NetReply(id);
 }
 
-u8 fn_8028FFB4(s32 mask, u32 a0, u32 a1) {
+u8 NetSock_ListenRequest(s32 mask, u32 a0, u32 a1) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -381,11 +389,11 @@ u8 fn_8028FFB4(s32 mask, u32 a0, u32 a1) {
     return id;
 }
 
-u8 fn_8029014C(s32 mask, u32 a0, u32 a1);
+u8 NetSock_InetAddrRequest(s32 mask, u32 a0, u32 a1);
 
-s32 fn_80290060(u32 a0, u32 a1) {
+s32 NetSock_InetAddr(u32 a0, u32 a1) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = fn_8029014C(8, a0, a1);
+    u8 id = NetSock_InetAddrRequest(8, a0, a1);
 
     if (id == 0) {
         return -2;
@@ -399,7 +407,7 @@ s32 fn_80290060(u32 a0, u32 a1) {
     return NetReplyRaw(id);
 }
 
-u8 fn_8029014C(s32 mask, u32 a0, u32 a1) {
+u8 NetSock_InetAddrRequest(s32 mask, u32 a0, u32 a1) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -423,7 +431,7 @@ u8 fn_8029014C(s32 mask, u32 a0, u32 a1) {
     return id;
 }
 
-s32 fn_802901F8(u8 id) {
+s32 NetSock_PollReplyRaw(u8 id) {
     NetPacket* p;
     s32 ret;
 
@@ -440,11 +448,11 @@ s32 fn_802901F8(u8 id) {
     return ret;
 }
 
-u8 fn_80290368(s32 mask, u32 a0);
+u8 NetSock_GetLastErrorRequest(s32 mask, u32 a0);
 
-s32 fn_8029027C(u32 a0) {
+s32 NetSock_GetLastError(u32 a0) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = fn_80290368(8, a0);
+    u8 id = NetSock_GetLastErrorRequest(8, a0);
 
     if (id == 0) {
         return -2;
@@ -458,7 +466,7 @@ s32 fn_8029027C(u32 a0) {
     return NetReply(id);
 }
 
-u8 fn_80290368(s32 mask, u32 a0) {
+u8 NetSock_GetLastErrorRequest(s32 mask, u32 a0) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -481,7 +489,7 @@ u8 fn_80290368(s32 mask, u32 a0) {
     return id;
 }
 
-u8 fn_80290400(s32 mask, u32 a0, u32 a1, u32 a2) {
+u8 NetSock_ConnectRequest(s32 mask, u32 a0, u32 a1, u32 a2) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -506,11 +514,11 @@ u8 fn_80290400(s32 mask, u32 a0, u32 a1, u32 a2) {
     return id;
 }
 
-u8 fn_802905AC(s32 mask, u32 a0);
+u8 NetSock_ClosesocketRequest(s32 mask, u32 a0);
 
-s32 fn_802904C0(u32 a0) {
+s32 NetSock_Closesocket(u32 a0) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = fn_802905AC(8, a0);
+    u8 id = NetSock_ClosesocketRequest(8, a0);
 
     if (id == 0) {
         return -2;
@@ -524,7 +532,7 @@ s32 fn_802904C0(u32 a0) {
     return NetReply(id);
 }
 
-u8 fn_802905AC(s32 mask, u32 a0) {
+u8 NetSock_ClosesocketRequest(s32 mask, u32 a0) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -547,11 +555,11 @@ u8 fn_802905AC(s32 mask, u32 a0) {
     return id;
 }
 
-u8 fn_80290750(s32 mask, u32 a0, u32 a1, u32 a2);
+u8 NetSock_BindRequest(s32 mask, u32 a0, u32 a1, u32 a2);
 
-s32 fn_80290644(u32 a0, u32 a1, u32 a2) {
+s32 NetSock_Bind(u32 a0, u32 a1, u32 a2) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = fn_80290750(8, a0, a1, a2);
+    u8 id = NetSock_BindRequest(8, a0, a1, a2);
 
     if (id == 0) {
         return -2;
@@ -565,7 +573,7 @@ s32 fn_80290644(u32 a0, u32 a1, u32 a2) {
     return NetReply(id);
 }
 
-u8 fn_80290750(s32 mask, u32 a0, u32 a1, u32 a2) {
+u8 NetSock_BindRequest(s32 mask, u32 a0, u32 a1, u32 a2) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -590,7 +598,7 @@ u8 fn_80290750(s32 mask, u32 a0, u32 a1, u32 a2) {
     return id;
 }
 
-u8 fn_80290810(s32 mask, u32 a0, u32 a1, u32 a2) {
+u8 NetSock_AcceptRequest(s32 mask, u32 a0, u32 a1, u32 a2) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -615,7 +623,7 @@ u8 fn_80290810(s32 mask, u32 a0, u32 a1, u32 a2) {
     return id;
 }
 
-s32 fn_802908D0(char* out) {
+s32 NetSys_GetNetSerial(char* out) {
     u8 id = NetRequest0(0x80000000, 0x301);
     NetPacket* p;
 
@@ -641,7 +649,7 @@ s32 fn_802908D0(char* out) {
     return 0;
 }
 
-s32 fn_802909FC(char* out) {
+s32 NetSys_GetMediaSerial(char* out) {
     u8 id = NetRequest0(0, 0x301);
     NetPacket* p;
 
@@ -667,7 +675,7 @@ s32 fn_802909FC(char* out) {
     return 0;
 }
 
-s32 fn_80290B28(u16* a, u16* b) {
+s32 NetSys_GetNetVersion(u16* a, u16* b) {
     u8 id = NetRequest0(0x80000000, 0x101);
     NetPacket* p;
 
@@ -697,7 +705,7 @@ s32 fn_80290B28(u16* a, u16* b) {
     return 0;
 }
 
-s32 fn_80290C6C(u16* a, u16* b) {
+s32 NetSys_GetMediaVersion(u16* a, u16* b) {
     u8 id = NetRequest0(0, 0x101);
     NetPacket* p;
 
@@ -727,7 +735,7 @@ s32 fn_80290C6C(u16* a, u16* b) {
     return 0;
 }
 
-s32 fn_80290DB0(u8 id, u32* out) {
+s32 NetSys_PollIpReply(u8 id, u32* out) {
     NetPacket* p;
 
     if (!NetChan_HasReply(id)) {
@@ -745,7 +753,7 @@ s32 fn_80290DB0(u8 id, u32* out) {
     return 0;
 }
 
-u8 fn_80290E44(s32 mask, u32 a0) {
+u8 NetSys_RequestIp(s32 mask, u32 a0) {
     u8 dev;
     u8 id;
     NetPacket* p;

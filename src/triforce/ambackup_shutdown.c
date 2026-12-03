@@ -1,6 +1,6 @@
 #include <triforce/ambackup_private.h>
 
-s32 fn_80288B80(void) {
+s32 AmBackup_Shutdown(void) {
     if (!AmSys_ExiRelease(0)) {
         return 1;
     }

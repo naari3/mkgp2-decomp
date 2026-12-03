@@ -15,7 +15,7 @@ s32 acGetLastError(s32 s) {
     memset(&k->addrOff, 0, 0x10);
     OSSignalSemaphore(sem);
     k->cmd = 17;
-    k->result = fn_8029027C(s);
+    k->result = NetSock_GetLastError(s);
     OSWaitSemaphore(sem);
     k->ready = 1;
     OSSignalSemaphore(sem);

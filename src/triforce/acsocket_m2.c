@@ -19,7 +19,7 @@ s32 acRecv(s32 s, u32 off, s32 len, s32 flags) {
     OSSignalSemaphore(sem);
     off = State.rxOff + off;
     k->cmd = 9;
-    k->id = fn_8028FC3C(8, s, State.devBase + off, len, flags);
+    k->id = NetSock_RecvRequest(8, s, State.devBase + off, len, flags);
     if (k->id == 0) {
         k->result = -2;
         OSWaitSemaphore(sem);
