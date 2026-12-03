@@ -84,7 +84,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
                     break;
                 }
                 s = *ps;
-                rc.resId = TitleNameHud_nm1_data_804EF1F0[code].resId;
+                rc.resId = g_titleNameGlyphs[code].resId;
                 rc.scaleX = s;
                 rc.scaleY = s;
                 xs[j] = x;

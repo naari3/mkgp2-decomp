@@ -31,7 +31,7 @@ extern const float lbl_806DC15C;
 extern const float lbl_806DC160;
 extern const float lbl_806DC164;
 extern const float lbl_806DC168;
-extern const GlyphInfo TitleNameHud_nm1_data_804EF1F0[];
+extern const GlyphInfo g_titleNameGlyphs[];
 extern PlayerData g_playerData;
 extern RankLog *g_rankLog;
 extern int g_countdownPhase;

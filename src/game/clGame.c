@@ -4293,7 +4293,7 @@ typedef struct CourseData {
     void *variantTable[4];      /* 0x104 */
 } CourseData;
 
-CourseData SetCourseParams_data_8040B90C[17][2] = {
+CourseData g_courseParamTable[17][2] = {
     {
         { /* [0][0] */
             (void *)lbl_8031CE38,
@@ -5422,7 +5422,7 @@ void *g_debugDaytimeLabels[163] = {
     (void *)0x3F
 };
 /* Race/course data accessors (0x8009BEF4..0x8009CBFC): display buffers,
- * race result ranking, the per-course data table (SetCourseParams_data_8040B90C, indexed
+ * race result ranking, the per-course data table (g_courseParamTable, indexed
  * [cup][longRound], with per-reverse and per-variant sub-arrays), kart
  * slots and debug overlay labels. */
 
@@ -5479,7 +5479,7 @@ static inline Vec3f *GetStartPositionPtr(int i)
     if (g_longRoundFlag < 0) {
         return 0;
     }
-    return &SetCourseParams_data_8040B90C[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].startPos[i];
+    return &g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].startPos[i];
 }
 
 
@@ -5703,7 +5703,7 @@ float GetCourseStartYaw(void)
     if (g_longRoundFlag < 0) {
         return lbl_806D4790;
     }
-    return SetCourseParams_data_8040B90C[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].startYaw;
+    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].startYaw;
 }
 
 void *GetCollisionBinFilename(void)
@@ -5717,7 +5717,7 @@ void *GetCollisionBinFilename(void)
     if (g_courseVariantIdx < 0) {
         return 0;
     }
-    return SetCourseParams_data_8040B90C[g_cupId][g_longRoundFlag].collisionBin[g_courseVariantIdx];
+    return g_courseParamTable[g_cupId][g_longRoundFlag].collisionBin[g_courseVariantIdx];
 }
 
 void *GetJointNameTable(void)
@@ -5728,7 +5728,7 @@ void *GetJointNameTable(void)
     if (g_longRoundFlag < 0) {
         return 0;
     }
-    return SetCourseParams_data_8040B90C[g_cupId][g_longRoundFlag].jointNames[g_courseVariantIdx];
+    return g_courseParamTable[g_cupId][g_longRoundFlag].jointNames[g_courseVariantIdx];
 }
 
 void *GetCollisionFilename(void)
@@ -5739,7 +5739,7 @@ void *GetCollisionFilename(void)
     if (g_longRoundFlag < 0) {
         return 0;
     }
-    return SetCourseParams_data_8040B90C[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].collision[g_courseVariantIdx];
+    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].collision[g_courseVariantIdx];
 }
 
 void *GetCourseObjectTable(void)
@@ -5750,7 +5750,7 @@ void *GetCourseObjectTable(void)
     if (g_longRoundFlag < 0) {
         return 0;
     }
-    return SetCourseParams_data_8040B90C[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].objectTable[g_courseVariantIdx];
+    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].objectTable[g_courseVariantIdx];
 }
 
 void *GetCourseModelFilename(void)
@@ -5762,9 +5762,9 @@ void *GetCourseModelFilename(void)
         return 0;
     }
     if (g_timerModeEnabled == 0) {
-        return SetCourseParams_data_8040B90C[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].model[g_courseVariantIdx];
+        return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].model[g_courseVariantIdx];
     }
-    return SetCourseParams_data_8040B90C[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].modelTimer[g_courseVariantIdx];
+    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].modelTimer[g_courseVariantIdx];
 }
 
 void *GetFinishLineSegment(void)
@@ -5775,7 +5775,7 @@ void *GetFinishLineSegment(void)
     if (g_longRoundFlag < 0) {
         return 0;
     }
-    return SetCourseParams_data_8040B90C[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].finishLine;
+    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].finishLine;
 }
 
 void *CourseVariantTableLookup(void)
@@ -5789,7 +5789,7 @@ void *CourseVariantTableLookup(void)
     if (g_courseVariantIdx < 0) {
         return 0;
     }
-    return SetCourseParams_data_8040B90C[g_cupId][g_longRoundFlag].variantTable[g_courseVariantIdx];
+    return g_courseParamTable[g_cupId][g_longRoundFlag].variantTable[g_courseVariantIdx];
 }
 
 void *GetCourseBgmEntry(void)
@@ -5803,7 +5803,7 @@ void *GetCourseBgmEntry(void)
     if (g_courseVariantIdx < 0) {
         return 0;
     }
-    return SetCourseParams_data_8040B90C[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].bgm[g_courseVariantIdx];
+    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].bgm[g_courseVariantIdx];
 }
 
 void *GetCoinSpawnTable(void)
@@ -5842,7 +5842,7 @@ void *GetCourseBgmFilePath(void)
     if (g_courseVariantIdx < 0) {
         return 0;
     }
-    return SetCourseParams_data_8040B90C[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].bgmPath;
+    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].bgmPath;
 }
 
 int IsRaceStarted(void)
@@ -9412,7 +9412,7 @@ extern char lbl_806D4730[];
 extern char lbl_806D4734[];
 extern char lbl_806D4738[];
 extern char lbl_806D473C[];
-NameDelimiterPair NameCheck_ScanBannedWords_data_8040E450[12] = {
+NameDelimiterPair g_nameDelimiterPairs[12] = {
     { (char *)lbl_806D46E4, (char *)lbl_806D46E8 },
     { (char *)lbl_806D46EC, (char *)lbl_806D46F0 },
     { (char *)lbl_806D46E8, (char *)lbl_806D46F0 },
@@ -9617,17 +9617,17 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
         if ((int)group >= 11) { boundary_set = lower; boundary_count = 26; }
         else if ((int)group >= 10) { boundary_set = upper; boundary_count = 26; }
         else if ((int)group >= 5) { boundary_set = hiragana; boundary_count = 81; }
-        next = find_code(buf, NameCheck_ScanBannedWords_data_8040E450[group].open);
+        next = find_code(buf, g_nameDelimiterPairs[group].open);
         open = next;
         if (next) {
             while (next) {
-                next = find_code(open + 1, NameCheck_ScanBannedWords_data_8040E450[group].open);
+                next = find_code(open + 1, g_nameDelimiterPairs[group].open);
                 if (next) open = next;
             }
             DebugPrintf("checkHaed\n");
             if (open != buf && contains_at(open - 1, boundary_set, boundary_count) == 1) break;
             DebugPrintf("checkBack\n");
-            close = find_code(open, NameCheck_ScanBannedWords_data_8040E450[group].close);
+            close = find_code(open, g_nameDelimiterPairs[group].close);
             if (close) {
                 /* The original guard tests byte-address + 1, then reads a code unit. */
                 if ((char *)close + 1 && contains_at(close + 1, boundary_set, boundary_count) == 1) break;

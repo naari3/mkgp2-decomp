@@ -10,7 +10,7 @@ extern int g_roundIndex;
 #include "game/types/clEnemyParam.h"
 
 extern int clEnemyParam_FillItemListIds_data_806CFF1C;
-extern EnemyItemListEntry clEnemyParam_FillItemListIds_data_804E40A8[];
+extern EnemyItemListEntry g_enemyItemListTable[];
 extern clEnemyParam *g_clEnemyParam;
 extern int PseudoRandom_NextIndex(void);
 
@@ -37,8 +37,8 @@ static inline int EnemyItemList_Pick(int kart) {
     int i;
 
     for (i = 0; i < clEnemyParam_FillItemListIds_data_806CFF1C; i++) {
-        if (KartCond_Matches(clEnemyParam_FillItemListIds_data_804E40A8[i].cond, kart)) {
-            EnemyItemListEntry *e = &clEnemyParam_FillItemListIds_data_804E40A8[i];
+        if (KartCond_Matches(g_enemyItemListTable[i].cond, kart)) {
+            EnemyItemListEntry *e = &g_enemyItemListTable[i];
             int count = 0;
             int j;
             for (j = 0; j < 8; j++) {
