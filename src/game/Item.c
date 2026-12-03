@@ -1909,11 +1909,7 @@ return e;
 }
 
 /* ==== game/FindNearestDriverWithinConeAndRadius.c (0x800dc4c8) ==== */
-typedef struct RaceContextSlot {
-unsigned int kind;
-unsigned char pad04[0xB4 - 0x04];
-void *driver;
-} RaceContextSlot;
+#include "game/types/RaceContextSlot.h"
 void *FindNearestDriverWithinConeAndRadius(const Vec *pos, void *exclude, int byDistance,
 float yaw, float cone, float radius)
 {
@@ -1924,8 +1920,8 @@ Vec p;
 int i;
 for (i = 0; i < 0x80; i++) {
 RaceContextSlot *slot = (RaceContextSlot *)RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
-if (slot != 0 && (slot->kind <= 3 || (int)slot->kind == 6)) {
-void *driver = slot->driver;
+if (slot != 0 && ((unsigned int)slot->type <= 3 || slot->type == 6)) {
+void *driver = slot->ownerKart;
 float angle;
 float dist;
 if (exclude != 0 && exclude == driver) {
