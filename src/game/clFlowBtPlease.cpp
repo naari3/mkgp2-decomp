@@ -85,23 +85,10 @@ struct RankingLights {
     ~RankingLights();
 };
 
+#define MENUNODE_SPRITE RankingSprite
+#include "game/types/clMenuNode.h"
+inline nsMenuUtil::clMenuNode::~clMenuNode() { Sprite_Destroy(sprite, 1); }
 namespace nsMenuUtil {
-/* Defined in game/clCSPartsTARanking.cpp (key function Update). */
-class clMenuNode {
-public:
-    clMenuNode(RankingSprite *p, int frames) : sprite(p), delay(frames), active(0), mode(0) {
-        tracks[0].active = 0; tracks[1].active = 0; tracks[2].active = 0;
-        tracks[3].active = 0; tracks[4].active = 0;
-    }
-    virtual ~clMenuNode() { Sprite_Destroy(sprite, 1); }
-    virtual void Update();
-    virtual void Draw();
-    RankingSprite *sprite;
-    int delay;
-    FadeTrack tracks[5];
-    unsigned char active, mode;
-    char pad86[2];
-};
 
 /* One line of text. */
 class clStringNode : public clMenuNode {
@@ -750,7 +737,7 @@ void clFlowBtPlease::Draw() {
         if (e->active) {
             if (e->sprite != 0) SpriteAnim_Draw(e->sprite);
             e->Draw();
-            if (e->mode == 1) SpriteHandle_DrawAllLayersThunk2();
+            if (e->flush == 1) SpriteHandle_DrawAllLayersThunk2();
         }
     }
 }

@@ -2,9 +2,7 @@
 #define GAME_TYPES_NSMENUUTIL_H
 /* nsMenuUtil menu rows as RankPanel_80144430.cpp sees them. The inline
  * ~clMenuNode and clSpriteNode::Draw are this header's .text under -sym on
- * (0x80145DB0, 0x80145E14). The other users (clFlowBtPlease, clFlowCard,
- * clFlowGpPlease, clCSSceneAccoladeTA, csSceneCoinMilage) still carry their
- * own copies of these classes. */
+ * (0x80145DB0, 0x80145E14). */
 extern "C" void Sprite_Destroy(void *s, int flag);
 extern "C" void SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
 #include "game/types/ResCtrl.h"
@@ -16,50 +14,35 @@ struct SpriteObj {
 };
 #define FADETRACK_EXTERN_CTOR
 #include "game/types/FadeTrack.h"
+#define MENUNODE_SPRITE SpriteObj
+#include "game/types/clMenuNode.h"
+inline nsMenuUtil::clMenuNode::~clMenuNode() { Sprite_Destroy(sprite, 1); }
 namespace nsMenuUtil {
-class clMenuNode {
-public:
-    clMenuNode(SpriteObj *s, int d) : sprite(s), delay(d) {
-        active = 0;
-        flag85 = 0;
-        for (int i = 0; i < 5; i++)
-            tw[i].active = 0;
-    }
-    virtual ~clMenuNode() { Sprite_Destroy(sprite, 1); }
-    virtual void Update();
-    virtual void Draw();
-    SpriteObj *sprite;
-    int delay;
-    FadeTrack tw[5];
-    unsigned char active;
-    unsigned char flag85;
-    unsigned char pad86[2]; /* tail padding, named so a derived class cannot use it */
-};
 
 /* one resource label */
 class clSpriteNode : public clMenuNode {
 public:
     clSpriteNode(float x, float y, short id, int layer_, int delay = 0, unsigned char flip_ = 0)
         : clMenuNode(0, delay), resId(id), layer(layer_), flip(flip_) {
-        tw[3].Set(x, x, 1.0f);
-        tw[4].Set(y, y, 1.0f);
+        tracks[3].Set(x, x, 1.0f);
+        tracks[4].Set(y, y, 1.0f);
     }
     virtual ~clSpriteNode();
     virtual void Draw()
     {
         ResCtrl rc;
         rc.resId = resId;
-        rc.Show(tw[3].Get(), tw[4].Get(), 1.0f);
-        if (tw[0].active == 1) {
-            rc.SetColor(0xFFFFFF00 | ((int)(255.0f * tw[0].Get()) & 0xFF));
+        rc.Show(tracks[3].Get(), tracks[4].Get(), 1.0f);
+        if (tracks[0].active == 1) {
+            rc.SetColor(0xFFFFFF00 | ((int)(255.0f * tracks[0].Get()) & 0xFF));
         }
         float sx = 1.0f;
         float sy = 1.0f;
-        if (tw[1].active == 1) {
-            sx = tw[1].Get();
+        if (tracks[1].active == 1) {
+            sx = tracks[1].Get();
         }
-        if (tw[2].active == 1) {
-            sy = tw[2].Get();
+        if (tracks[2].active == 1) {
+            sy = tracks[2].Get();
         }
         rc.scaleX = sx;
         rc.scaleY = sy;
