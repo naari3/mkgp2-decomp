@@ -1416,23 +1416,6 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/JumpDistanceMode_PredictLanding.c": {
-    "extab_JumpDistanceMode_PredictLanding": "@etb_80019ECC",
-    "extabindex_JumpDistanceMode_PredictLanding": "@eti_80029F30"
-  },
-  "src/game/JumpDistanceMode_InitTimerDisplay.c": {
-    "__ct__12TimerDisplayFi": "JumpDistanceMode_InitTimerDisplay",
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__dt__7ResCtrlFv": "dtor_80082960"
-  },
-  "src/game/JumpDistanceMode_HandlePhysics.c": {
-    "extab_JumpDistanceMode_HandlePhysics": "@etb_80019EDC",
-    "extabindex_JumpDistanceMode_HandlePhysics": "@eti_80029F48"
-  },
-  "src/game/JumpDistanceMode_UpdateGameplay.c": {
-    "extab_JumpDistanceMode_UpdateGameplay": "@etb_80019ED4",
-    "extabindex_JumpDistanceMode_UpdateGameplay": "@eti_80029F3C"
-  },
   "src/game/BombItem_DropAndSpawnExplosionTick.c": {
     "extab_BombItem_DropAndSpawnExplosionTick": "@etb_8000B75C",
     "extabindex_BombItem_DropAndSpawnExplosionTick": "@eti_80024020"
@@ -3248,24 +3231,13 @@
     "@275": "@eti_80029F24"
   },
   "src/game/clCGameDN.cpp": {
-    "@422": "@etb_80019EE4",
-    "@423": "@eti_80029F54",
-    "@535": "@etb_80019EEC",
-    "@536": "@eti_80029F60",
-    "@594": "@etb_80019EF4",
-    "@595": "@eti_80029F6C",
-    "@665": "@etb_80019EFC",
-    "@666": "@eti_80029F78",
-    "@745": "@etb_80019F14",
-    "@746": "@eti_80029F84",
-    "@815": "@etb_80019F1C",
-    "@342": "lbl_803C3D8C",
-    "@344": "JumpDistanceMode_Init_rodata_803C3D98",
-    "@345": "lbl_806DAD68",
-    "@346": "sdata_806D0358_data_804ECBE8",
-    "@343": "sdata_806D0358_data_804ECBF4",
-    "@811": "lbl_803C3DA4",
-    "@812": "lbl_803C3DB8",
+    "@533": "lbl_803C3D8C",
+    "@535": "JumpDistanceMode_Init_rodata_803C3D98",
+    "@536": "lbl_806DAD68",
+    "@537": "sdata_806D0358_data_804ECBE8",
+    "@534": "sdata_806D0358_data_804ECBF4",
+    "@1352": "lbl_803C3DA4",
+    "@1354": "lbl_803C3DB8",
     "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "__ct__7CtorCarFiifffiiiiii": "CarObject_Init",
     "__nw__FUl": "Alloc",
@@ -3280,6 +3252,8 @@
     "__ct__12KartMovementFRC12KartMovement": "JumpDistanceMode_CopyKartMovement",
     "__ct__3HUDFi": "HUD_Init",
     "__ct__12TimerDisplayFi": "JumpDistanceMode_InitTimerDisplay",
+    "__ct__7ResCtrlFv": "ResCtrl_Init",
+    "__dt__7ResCtrlFv": "dtor_80082960",
     "__ct__13WeatherSystemFUc": "WeatherSystem_Init",
     "__RTTI__7clCGame": "data_804ECA88_data_806D03E8",
     "__RTTI__11clJobRunner": "lbl_806D03E0"
