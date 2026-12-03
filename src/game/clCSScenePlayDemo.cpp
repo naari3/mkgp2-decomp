@@ -441,18 +441,18 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     float x, z;
     GetStartPosition(s->slot, &x, 0, &z);
     if (s->recording == 1)
-        g_carObjects[0] = new Car163 (0, GetKartSlotCharId(s->slot), x, z, GetCourseStartYaw(), 0, 0, 1, -1, 0, 0);
+        g_carObjects[0] = new CarObject (0, GetKartSlotCharId(s->slot), x, z, GetCourseStartYaw(), 0, 0, 1, -1, 0, 0);
     else
-        g_carObjects[0] = new Car163 (0, GetKartSlotCharId(s->slot), x, z, GetCourseStartYaw(), 0, 0, 0, -1, 0, 1);
+        g_carObjects[0] = new CarObject (0, GetKartSlotCharId(s->slot), x, z, GetCourseStartYaw(), 0, 0, 0, -1, 0, 1);
     char *render = (char *)CarObject_GetRenderObj(g_carObjects[0]);
     *(int *)(render + 0x238) = 1;
     KartItem_SetShortArray34a(CarObject_GetRenderObj(g_carObjects[0]), &g_playerData);
     g_playerRenderObj = CarObject_GetRenderObj(g_carObjects[0]);
     SetPlayerCarObject(g_carObjects[0]);
     ProcessSystemTick(0);
-    char *matrix = CarObject_GetTransformMatrix(g_carObjects[0]);
+    float *matrix = CarObject_GetTransformMatrix(g_carObjects[0]);
     SceneFlow_SetFlag1048(1);
-    s->paths = new Path163(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0], CarObject_GetRenderObj(g_carObjects[0]), matrix + 0x30, matrix + 0x34, matrix + 0x38);
+    s->paths = new PathManager(CourseData_GetDefaultPathKey_Safe(), (CarObject *)g_carObjects[0], CarObject_GetRenderObj(g_carObjects[0]), matrix + 12, matrix + 13, matrix + 14);
     s->scene = (DemoSceneBase *)new Scene163(*GetKartModelNameEntry(GetKartSlotCharId(s->slot), -1));
     float nearPlane, farPlane;
     Scene3D_GetCameraPos(s->scene, &nearPlane, &farPlane);
@@ -460,7 +460,7 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     CObj_UpdatePerspParam(s->scene, RaceScene_GetPerspFovyForCup());
     SetCourseScene3D(s->scene);
     ProcessSystemTick(0);
-    s->lakitu = new Lakitu163(demoLakituName, s->slot, lbl_806D88F0, lbl_806D88F0, lbl_806D88F0);
+    s->lakitu = new LakituStart(demoLakituName, s->slot, lbl_806D88F0, lbl_806D88F0, lbl_806D88F0);
     LakituStart_SetCountdownHoldFrames(s->lakitu, 320);
     s->flag = new Flag163(s->scene);
     s->reverseFlag = new Reverse163(CarObject_GetRenderObj(g_carObjects[0]));

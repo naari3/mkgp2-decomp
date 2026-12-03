@@ -4,10 +4,10 @@
 #include "game/Scene_80163EF4Private.h"
 struct HSD_LObj;
 struct Env163 { char opaque[0x37c]; Env163(); };
-struct Car163 { char opaque[0x118]; Car163 (int, int, float, float, float, int, int, int, int, int, int); };
-struct Path163 { char opaque[0x4e8]; Path163(void *, void *, void *, void *, void *, void *); };
+#include "game/types/CarObject.h"
+#include "game/types/PathManager.h"
 struct Scene163 { char opaque[0x3084]; Scene163(const char *); };
-struct Lakitu163 { char opaque[0x58]; Lakitu163(const char *, int, float, float, float); };
+#include "game/types/LakituStart.h"
 struct Flag163 { char opaque[0xc]; Flag163(DemoSceneBase *); };
 struct Reverse163 { char opaque[0x14]; Reverse163(void *); };
 struct Banner163 { char opaque[0x10]; Banner163(void *); };
@@ -76,7 +76,7 @@ int GetKartStartSlot(int);
 void GetStartPosition(int, float *, int, float *);
 float GetCourseStartYaw();
 void KartItem_SetShortArray34a(void *, PlayerData *);
-char *CarObject_GetTransformMatrix(void *);
+float *CarObject_GetTransformMatrix(void *);
 void SceneFlow_SetFlag1048(unsigned char);
 void *CourseData_GetDefaultPathKey_Safe();
 const char **GetKartModelNameEntry(int, int);
