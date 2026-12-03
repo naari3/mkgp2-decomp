@@ -4,17 +4,17 @@ static inline float InterpolateFigurePosition(float start, float delta, int tick
     return start + delta * (float)ticks / 12.0f;
 }
 
-extern "C" unsigned char FigureSlot_Tick(FigureSlotView* self,int index) {
-    FigureSlot* slot=&self->slots[index];
+extern "C" unsigned char FigureSlot_Tick(clFlowCup* self,int index) {
+    CupSlot* slot=&self->slots[index];
     if(!slot->sprite) return 0;
     if(Sprite_AdvanceAnim(slot->sprite,lbl_806D9C7C) == 1) return 1;
     switch(slot->state) {
     case 1:
         if(!slot->sprite) slot->sprite=new Sprite(0x182,0,0);
         else Sprite_SetupAnim(slot->sprite,0x182,0,0);
-        if(self->second == 0 && index == 7 && !self->unlock0)
+        if(self->mode == 0 && index == 7 && !self->lastCupOpen)
             Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index+1].label);
-        else if(self->second == 1 && index == 7 && !self->unlock1)
+        else if(self->mode == 1 && index == 7 && !self->lastCupOpenSecond)
             Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index+1].label);
         else Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index].label);
         Sprite_SetAnimParam(slot->sprite,0x1780,g_cupIconIds[index].sub);
@@ -29,9 +29,9 @@ extern "C" unsigned char FigureSlot_Tick(FigureSlotView* self,int index) {
         if(slot->phase == 0) {
             if(!slot->sprite) slot->sprite=new Sprite(0x181,0,0);
             else Sprite_SetupAnim(slot->sprite,0x181,0,0);
-            if(self->second == 0 && index == 7 && !self->unlock0)
+            if(self->mode == 0 && index == 7 && !self->lastCupOpen)
                 Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index+1].label);
-            else if(self->second == 1 && index == 7 && !self->unlock1)
+            else if(self->mode == 1 && index == 7 && !self->lastCupOpenSecond)
                 Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index+1].label);
             else Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index].label);
             Sprite_SetAnimParam(slot->sprite,0x1780,g_cupIconIds[index].sub);
