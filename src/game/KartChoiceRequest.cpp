@@ -27,7 +27,7 @@ clFRnkDisp::clFRnkDisp(int layer_)
 
 clFRnkDisp::~clFRnkDisp() {
     if (other) { delete other; other = 0; }
-    /* The child __vt__9clCGameKP is owned elsewhere; deletion uses its virtual root view. */
+    /* The child vtable is owned elsewhere; deletion uses its virtual root view. */
     if (child) { delete (VObject *)child; child = 0; }
 }
 

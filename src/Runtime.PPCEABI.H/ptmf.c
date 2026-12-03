@@ -4,10 +4,10 @@
 
 typedef struct PTMF {
 	s32 this_delta; // self-explanatory
-	s32 v_offset;   // __vt__9clCGameKP offset
+	s32 v_offset;   // vtable offset
 	union {
 		void* f_addr;  // function address
-		s32 ve_offset; // virtual function entry offset (of __vt__9clCGameKP)
+		s32 ve_offset; // virtual function entry offset (of vtable)
 	} f_data;
 } PTMF;
 

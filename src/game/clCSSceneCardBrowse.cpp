@@ -281,7 +281,7 @@ static inline RankLog *GetRankLog() { RankLog **pp = (RankLog **)&g_rankLog; ret
 /* ---- formerly game/Scene_8015AE3C.cpp ---- */
 /*
  * 0x8015AE3C..0x8015AFCC: deleting destructor of the scene object built by
- * clCSSceneCardBrowse_ctor (__vt__9clCGameKP __vt__19clCSSceneCardBrowse, base __vt__9clCGameKP __vt__16clSceneInterface).
+ * clCSSceneCardBrowse_ctor (vtable __vt__19clCSSceneCardBrowse, base vtable __vt__16clSceneInterface).
  */
 
 

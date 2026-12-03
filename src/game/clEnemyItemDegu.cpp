@@ -1,6 +1,6 @@
 /* clEnemyItemDegu's original file, 0x801E8CB8..0x801E93AC.
  * Deferred generation requires reverse method definitions. The item-selection
- * table precedes the compiler-emitted base list and __vt__9clCGameKP in .data. */
+ * table precedes the compiler-emitted base list and vtable in .data. */
 #include "game/types/clEnemyItemInterface.h"
 #include "game/types/Vec3.h"
 #include "game/types/RaceSlot.h"

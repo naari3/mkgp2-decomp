@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLMNTIMESPRTASK_H
 #include "game/FlowCountdown.h"
 #include "game/types/clMnTaskInterface.h"
-/* One of the fifteen blinking timer dots (__vt__9clCGameKP __vt__17clMnTimeLightsSpr). */
+/* One of the fifteen blinking timer dots (vtable __vt__17clMnTimeLightsSpr). */
 struct clMnTimeLightsSpr : clMnTaskInterface {
     int active;
     int index;
@@ -33,7 +33,7 @@ struct clMnTimeLightsSpr : clMnTaskInterface {
     virtual void Draw();
 };
 
-/* Big seconds numeral (__vt__9clCGameKP __vt__14clMnTimeNumSpr). */
+/* Big seconds numeral (vtable __vt__14clMnTimeNumSpr). */
 struct clMnTimeNumSpr : clMnTaskInterface {
     int layer;
     float x;
@@ -65,7 +65,7 @@ struct clMnTimeNumSpr : clMnTaskInterface {
     virtual void Draw();
 };
 
-/* clMnTimeSprTask host (__vt__9clCGameKP __vt__15clMnTimeSprTask). */
+/* clMnTimeSprTask host (vtable __vt__15clMnTimeSprTask). */
 struct clMnTimeSprTask : clMnTaskInterface {
     VHolder<FlowSceneList> list;
     int layer;

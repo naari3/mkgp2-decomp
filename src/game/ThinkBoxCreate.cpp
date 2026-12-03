@@ -402,7 +402,7 @@ extern "C" AISystemOwner *AI_SystemDtor(AISystemOwner *self, short deleting)
 #pragma use_lmw_stmw on
 extern "C"{
 typedef struct AISpeedOwner {
-void *__vt__9clCGameKP;
+void *vtable;
 void *car;
 void *partnerCar;
 int frame;
@@ -1201,7 +1201,7 @@ int itemTimer;
 int hitTimer;
 };
 struct AIItemOwner {
-void *__vt__9clCGameKP;
+void *vtable;
 void *car;
 };
 struct AIItemRender {
@@ -1660,7 +1660,7 @@ AIItemSlot_SetItemTarget(kart, ((PairItemRender *)target)->kartId);
 #pragma use_lmw_stmw on
 extern "C" {
 typedef struct AISystemState {
-void *__vt__9clCGameKP;
+void *vtable;
 void *car;
 int field08;
 int frame;

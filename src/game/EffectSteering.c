@@ -1,7 +1,7 @@
 /* nsEffectSteering action family, 0x8005B288..0x8005D954.
  *
  * Nondeferred code generation preserves address-order function definitions.
- * Each derived destructor is the first non-inline virtual (the __vt__9clCGameKP key).
+ * Each derived destructor is the first non-inline virtual (the vtable key).
  * The base destructor becomes inline before the derived destructors are
  * generated: its first vptr reference is therefore lazy. The class-action
  * stack emits Delay/Scale/InputViscosity/Shake/Split/Viscosity/Vibrate/base/Lock.
@@ -261,7 +261,7 @@ typedef struct EffectSteeringResetState {
 } EffectSteeringResetState;
 
 typedef struct EffectActionResetState {
-    void *__vt__9clCGameKP;
+    void *vtable;
     EffectSteeringResetState *owner;
     unsigned char pad8[8];
     int pad_10;
@@ -484,7 +484,7 @@ done:
 
 /* Exact asm_fn bridges for the contiguous partial-matching range. */
 typedef struct ActionShakeResetState {
-    void *__vt__9clCGameKP;
+    void *vtable;
     EffectSteeringResetState *owner;
     float amp;
     int period;
@@ -563,7 +563,7 @@ selected_split:
 }
 
 typedef struct ActionSplitResetState {
-    void *__vt__9clCGameKP;
+    void *vtable;
     EffectSteeringResetState *owner;
     unsigned char pad8[4];
     int pad_C;

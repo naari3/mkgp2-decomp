@@ -1027,7 +1027,7 @@ struct KPCourseData {
     unsigned char loseShellOnHit; /* 0x10 */
 };
 
-/* same __vt__9clCGameKP as CoinInputPlayer, with the slot at 0x28 typed */
+/* same vtable as CoinInputPlayer, with the slot at 0x28 typed */
 struct CoinUpdatePad {
     virtual void v08();
     virtual void v0C();
@@ -2024,9 +2024,9 @@ static inline void CreateInputState(void)
 {
     InputState *p = (InputState *)Alloc(0x28);
     if (p != 0) {
-        p->__vt__9clCGameKP = lbl_803FDF28;
+        p->vtable = lbl_803FDF28;
         g_pInputState = p;
-        p->__vt__9clCGameKP = lbl_803FDF40;
+        p->vtable = lbl_803FDF40;
         p->enabled = 0;
         p->flag5 = 1;
         p->flag6 = 1;

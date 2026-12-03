@@ -7,6 +7,6 @@ struct ViewerInput {
     virtual unsigned char pressed(int); virtual unsigned char held(int);
 };
 struct ModelEntry { const char *res; float scale; int icon; float iconScale; float field10, field14, field18, pad_1C; float iconY; };
-struct CameraOwner { void *__vt__9clCGameKP; void *camera; };
+struct CameraOwner { void *vtable; void *camera; };
 #include "game/types/ViewerVec.h"
 #endif

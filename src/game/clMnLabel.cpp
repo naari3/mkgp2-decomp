@@ -35,7 +35,7 @@ extern int g_ccClass;
 void ReleaseResource(int id);
 }
 
-/* Character-class selector (__vt__9clCGameKP __vt__9clMnLabel). */
+/* Character-class selector (vtable __vt__9clMnLabel). */
 struct clMnLabel : clMnTaskInterface {
     VHolder<FlowSceneList> list;
     int cur;

@@ -4,7 +4,7 @@
 #include "game/os_time.h"
 #include "game/types/VoiceClip.h"
 struct VoiceBrowser {
-    void *__vt__9clCGameKP;
+    void *vtable;
     void *context;
     int selection;
     float fraction;

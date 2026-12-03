@@ -35,7 +35,7 @@ extern char data_803F7690_data_806CEE40[];
 extern char data_803F7690_data_806CEE48[];
 
 
-/* 0x14 zero bytes behind clDamage's __vt__9clCGameKP (CarBodyDamage.cpp). */
+/* 0x14 zero bytes behind clDamage's vtable (CarBodyDamage.cpp). */
 unsigned int lbl_803F776C[5] = {
     0, 0, 0, 0, 0
 };

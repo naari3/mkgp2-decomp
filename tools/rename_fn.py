@@ -27,6 +27,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--file')
+    ap.add_argument('--allow-word', action='store_true')
     ap.add_argument('pairs', nargs='*')
     a = ap.parse_args()
     pairs = [p.split('=', 1) for p in a.pairs]
@@ -47,6 +48,13 @@ def main():
             sys.exit('%s already exists in symbols.txt' % new)
         if not re.match(r'^[A-Za-z_]\w*$', new):
             sys.exit('%s is not an identifier' % new)
+        # A plain word (vtable, data, buffer...) is also spelled in comments
+        # and member names: renaming it everywhere once turned every "vtable"
+        # in src/ into __vt__9clCGameKP (12-02). Rename such a symbol in
+        # symbols.txt and its real users by hand.
+        if re.match(r'^[A-Za-z]+$', old) and not a.allow_word:
+            sys.exit('%s is a plain word; pass --allow-word only if every '
+                     'whole-word use in src/ is this symbol' % old)
     pat = re.compile(r'(?<![\w/])(%s)(?!\w|\.c\b|\.cpp\b)' % '|'.join(map(re.escape, m)))
     files = subprocess.check_output(
         ['git', 'grep', '-lwE', '|'.join(map(re.escape, m)), '--', 'src', 'include',

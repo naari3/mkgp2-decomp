@@ -4,8 +4,8 @@
  * GameMode_DispatchSceneInit.c, CarObjects_FindByEventType.c,
  * RaceScene_PlayerSlots.c, CourseData_GetDefaultPathKey_Safe.c and
  * CourseData.c, in address order (normal mode). It owns the built-in light
- * GetCourseDataPtr() returns, the clGameMain __vt__9clCGameKP and the per-player slot
- * tables. kRaceParamsTable comes right after the __vt__9clCGameKP in .data, so it is
+ * GetCourseDataPtr() returns, the clGameMain vtable and the per-player slot
+ * tables. kRaceParamsTable comes right after the vtable in .data, so it is
  * not this unit's (RaceScene_RenderPass.cpp, the next unit, reads it). */
 #include "game/types/size_t.h"
 #include "game/singleton.h"

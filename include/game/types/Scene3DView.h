@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_SCENE3DVIEW_H
 #define GAME_TYPES_SCENE3DVIEW_H
 
-/* The members of a Scene3D (0x3084 bytes, C++ class with a __vt__9clCGameKP at 0)
+/* The members of a Scene3D (0x3084 bytes, C++ class with a vtable at 0)
  * that the C helpers read through a plain pointer. */
 typedef struct Scene3DView {
     unsigned char pad_0000[4];

@@ -10,14 +10,14 @@ struct HudByteTween {
     short limit, frame;
 };
 struct HudSprite2454 {
-    void *__vt__9clCGameKP;
+    void *vtable;
     int layer;
     float x, y, scale;
     HudTween *size, *rotation;
     HudByteTween *color;
 };
 struct HudSprite2457 {
-    void *__vt__9clCGameKP;
+    void *vtable;
     unsigned char visible;
     char pad[3];
     float x,y;

@@ -10,7 +10,7 @@ struct GameModeBase {
     GameModeBase() {}
     virtual ~GameModeBase() {}
 #ifdef __MWERKS__
-    /* The base __vt__9clCGameKP is owned by the VS mode unit. A key function declared
+    /* The base vtable is owned by the VS mode unit. A key function declared
      * out of line prevents CodeWarrior from appending a weak copy here. */
     virtual int FrameUpdate();
 #else

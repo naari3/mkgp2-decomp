@@ -1,7 +1,7 @@
 /*
  * 0x80125948..0x80126CC4: clCGameDemoKP, the Koopa challenge demo. A real
  * class like clCGameDemoRB (ChallengeDemoUra.cpp): the unit emits its base
- * lists, __vt__9clCGameKP, RTTI and names. -inline deferred, so the members are in
+ * lists, vtable, RTTI and names. -inline deferred, so the members are in
  * reverse address order.
  */
 /* The scene classes under their real names; the inline clACamera dtor makes
