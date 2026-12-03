@@ -1,11 +1,9 @@
 /* Frees the global model bank and every model pair it holds. */
-struct GXObject {
-    ~GXObject();
-};
+#include "game/types/clNormal3D.h"
 
 struct ModelPair {
     int id;
-    GXObject *obj[2];
+    clNormal3D *obj[2];
 
     ~ModelPair() {
         int i;
