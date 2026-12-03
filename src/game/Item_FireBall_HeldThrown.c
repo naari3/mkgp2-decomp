@@ -20,15 +20,15 @@ static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, void *n
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void fn_801B129C(void *pos);
+extern void RaceVoice_OnItemMove(void *pos);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
-extern void fn_801B1D5C(void *kart, void *target, int alias, int flag);
-extern void fn_801B1660(void *kart, void *target);
-extern void fn_801B158C(void *kart, void *target);
-extern void fn_801B14B8(void *kart, void *target);
+extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, int flag);
+extern void RaceVoice_OnItemBlocked(void *kart, void *target);
+extern void RaceVoice_OnItemResult3(void *kart, void *target);
+extern void RaceVoice_OnItemResult4(void *kart, void *target);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern float Vec3_ToYaw(void *v);
 #ifdef __MWERKS__
@@ -144,7 +144,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             self->velocity.y += -0.5f;
             Item_AccelClampVelocity(self, g_ccClass == 0 ? 17.0f : 22.0f,
                                     g_ccClass == 0 ? 1.0f : 2.0f);
-            fn_801B129C(&self->position);
+            RaceVoice_OnItemMove(&self->position);
             break;
         case 2:
             if (w->timers[1] == 0) {
@@ -157,7 +157,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
         hit = ItemCollision_Check(self);
         switch (hit) {
         case 1:
-            fn_801B1D5C(w->driver, ItemTracker_GetTargetKart(self),
+            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
@@ -172,7 +172,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             self->mode = 0;
             return;
         case 2:
-            fn_801B1660(w->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
@@ -181,14 +181,14 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             self->mode = 1;
             return;
         case 3:
-            fn_801B158C(w->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                             self->position, self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             w->timers[3] = 5;
             break;
         case 4:
-            fn_801B14B8(w->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;

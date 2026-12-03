@@ -11,9 +11,9 @@ extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int t, int a);
 extern void Item_DecayVelocityScalar(void *self, float k);
 extern int ItemCollision_Check(void *self);
 extern short ItemAlias_HitRemapLookup(int itemId);
-extern void fn_801B1D5C(void *driver, void *target, int remap, int flag);
-extern void fn_801B1660(void *driver, void *target);
-extern void fn_801B158C(void *driver, void *target);
+extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
+extern void RaceVoice_OnItemBlocked(void *driver, void *target);
+extern void RaceVoice_OnItemResult3(void *driver, void *target);
 extern void GetSpawnPosition(float *out, float x, float y, float z);
 extern int Item_CheckWallCollision(void *self, void *out, void *out2);
 extern int Item_AdvanceFallingDrop(void *self, float f, void *a, float *out);
@@ -62,7 +62,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
     case 1:
         lastHit = self->subStep == 2;
         alias = ItemAlias_HitRemapLookup(self->kind);
-        fn_801B1D5C(sub->driver, ItemTracker_GetTargetKart(self), alias, !!lastHit);
+        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, !!lastHit);
         sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
@@ -72,7 +72,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
         self->mode = 0;
         return;
     case 2:
-        fn_801B1660(sub->driver, ItemTracker_GetTargetKart(self));
+        RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
@@ -81,7 +81,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
         self->mode = 1;
         return;
     case 3:
-        fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
+        RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;
         break;

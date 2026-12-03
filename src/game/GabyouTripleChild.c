@@ -124,7 +124,7 @@ extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mo
 extern void Item_HomingScanAndSteer(void *self, float *yaw, int mode);
 extern int ItemCollision_Check(void *self);
 extern short ItemAlias_HitRemapLookup(unsigned int itemId);
-extern void fn_801B1D5C(void *a, void *kart, int remapId, int flag);
+extern void RaceVoice_OnItemHitKart(void *a, void *kart, int remapId, int flag);
 extern void Item_ComputeYawRelativeApproach(Vec3 *vel, void *kart, Vec3 *pos, Vec3 *prevVel);
 extern void ItemHit_Dispatch(void *self, int a, Vec3 *pos, int b);
 extern int Item_CheckWallCollision(void *self, Vec3 *outNormal, int mode);
@@ -310,7 +310,7 @@ void GabyouTripleChild_TickActive(GabyouTripleChild *self, GabyouTripleChildSub 
     hit = ItemCollision_Check(self);
     switch (hit) {
     case 1:
-        fn_801B1D5C(sub->f_98, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind),
+        RaceVoice_OnItemHitKart(sub->f_98, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind),
                     !!(self->state_ca == 3 ? 1 : 0));
         /* fall through */
     case 2:

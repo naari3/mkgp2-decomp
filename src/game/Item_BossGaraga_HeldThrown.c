@@ -17,10 +17,10 @@ extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
-extern void fn_801B1D5C(void *kart, void *target, int alias, int flag);
-extern void fn_801B1660(void *kart, void *target);
-extern void fn_801B158C(void *kart, void *target);
-extern void fn_801B14B8(void *kart, void *target);
+extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, int flag);
+extern void RaceVoice_OnItemBlocked(void *kart, void *target);
+extern void RaceVoice_OnItemResult3(void *kart, void *target);
+extern void RaceVoice_OnItemResult4(void *kart, void *target);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
@@ -33,7 +33,7 @@ extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *n, int
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 
 extern void Item_RenderHandheldByCharacter(ItemObject *self, Vec *a, Vec *b, int n, float k);
-extern void fn_801B129C(void *pos);
+extern void RaceVoice_OnItemMove(void *pos);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern float Vec3_ToYaw(void *v);
 extern const Vec lbl_80331668;
@@ -115,11 +115,11 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         range = (g_ccClass == 0) ? 1.0f : 2.0f;
         speedCap = (g_ccClass == 0) ? 17.0f : 22.0f;
         Item_AccelClampVelocity(self, speedCap, range);
-        fn_801B129C(&self->position);
+        RaceVoice_OnItemMove(&self->position);
         Item_DecayVelocityScalar(self, 3.0f);
         switch (ItemCollision_Check(self)) {
         case 1:
-            fn_801B1D5C(sub->driver, ItemTracker_GetTargetKart(self),
+            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
             ItemHit_Dispatch(self, 0, 0, 0);
             sub->target = ItemTracker_GetTargetKart(self);
@@ -130,7 +130,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             self->mode = 0;
             return;
         case 2:
-            fn_801B1660(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
@@ -143,7 +143,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             self->mode = 1;
             return;
         case 3:
-            fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             apVel = self->velocity;
             apPos = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);
@@ -152,7 +152,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             sub->timers[1] = 5;
             break;
         case 4:
-            fn_801B14B8(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;

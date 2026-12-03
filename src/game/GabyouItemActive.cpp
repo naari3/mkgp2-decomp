@@ -53,10 +53,10 @@ int JointByName_GetWorldPosition(Vec3 *, void *, const char *);
 void Item_DecayVelocityScalar(GabyouActiveView *, float);
 int ItemCollision_Check(GabyouActiveView *);
 short ItemAlias_HitRemapLookup(int);
-void fn_801B1D5C(void *, void *, int, int);
-void fn_801B1660(void *, void *);
-void fn_801B158C(void *, void *);
-void fn_801B14B8(void *, void *);
+void RaceVoice_OnItemHitKart(void *, void *, int, int);
+void RaceVoice_OnItemBlocked(void *, void *);
+void RaceVoice_OnItemResult3(void *, void *);
+void RaceVoice_OnItemResult4(void *, void *);
 #ifdef __MWERKS__
 void Item_ComputeYawRelativeApproach(Vec3 *, void *, Vec3, Vec3);
 #else
@@ -182,15 +182,15 @@ void GabyouItem_TickActive(GabyouActiveView *item, GabyouActiveContext *context)
         collision = ItemCollision_Check(item);
         switch (collision) {
         case 1: {
-            fn_801B1D5C(context->ownerKart, ItemTracker_GetTargetKart(item),
+            RaceVoice_OnItemHitKart(context->ownerKart, ItemTracker_GetTargetKart(item),
                 (short)ItemAlias_HitRemapLookup(item->alias), 0);
         }
         case 2:
             if (collision == 2)
-                fn_801B1660(context->ownerKart, ItemTracker_GetTargetKart(item));
+                RaceVoice_OnItemBlocked(context->ownerKart, ItemTracker_GetTargetKart(item));
         case 3:
             if (collision == 3)
-                fn_801B158C(context->ownerKart, ItemTracker_GetTargetKart(item));
+                RaceVoice_OnItemResult3(context->ownerKart, ItemTracker_GetTargetKart(item));
             if ((int)(unsigned char)item->flightPhase == 1 && collision == 3) {
                 context->approachCounter = 0;
                 Item_ComputeYawRelativeApproach(&item->velocity,
@@ -211,7 +211,7 @@ void GabyouItem_TickActive(GabyouActiveView *item, GabyouActiveContext *context)
                 return;
             }
         case 4:
-            fn_801B14B8(context->ownerKart, ItemTracker_GetTargetKart(item));
+            RaceVoice_OnItemResult4(context->ownerKart, ItemTracker_GetTargetKart(item));
             context->hitKart = ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
             item->renderFlags = 0;

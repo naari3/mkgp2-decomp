@@ -72,7 +72,7 @@ extern const float lbl_806D25B4;
 unsigned char HomingMarker_IsLockedOn(void *p);
 ItemKart **ItemEffectMgr_GetPickedSlot(void *state);
 void ISESlot_TickIfActiveNotBattle6(void *slot, ItemKart *target, ItemKart *kart);
-void fn_801B3CE0(void *a, void *b);
+void RaceVoice_SetEntryItemSlot(void *a, void *b);
 void ISESlot_StartCleanup(void *slot, void *arg);
 
 int RenderObj_CleanupItem(ItemKart *kart, void *arg)
@@ -86,7 +86,7 @@ int RenderObj_CleanupItem(ItemKart *kart, void *arg)
                 ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
                 ISESlot_TickIfActiveNotBattle6(kart->iseSlots[kart->currentISESlot],
                                                *ItemEffectMgr_GetPickedSlot(kart->effectState), kart);
-                fn_801B3CE0(kart->raceSlot, (*ItemEffectMgr_GetPickedSlot(kart->effectState))->raceSlot);
+                RaceVoice_SetEntryItemSlot(kart->raceSlot, (*ItemEffectMgr_GetPickedSlot(kart->effectState))->raceSlot);
             }
             ISESlot_StartCleanup(kart->iseSlots[kart->currentISESlot], arg);
         }

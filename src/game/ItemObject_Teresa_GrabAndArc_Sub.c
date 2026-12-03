@@ -25,16 +25,16 @@ extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int mode);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void fn_801B129C(Vec *pos);
+extern void RaceVoice_OnItemMove(Vec *pos);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *yaw, int mode);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(unsigned int itemId);
-extern void fn_801B1D5C(void *a, void *kart, int remapId, int flag);
+extern void RaceVoice_OnItemHitKart(void *a, void *kart, int remapId, int flag);
 extern void ItemHit_Dispatch(ItemObject *self, int a, Vec *pos, int b);
-extern void fn_801B1660(void *driver, void *target);
-extern void fn_801B158C(void *driver, void *target);
-extern void fn_801B14B8(void *driver, void *target);
+extern void RaceVoice_OnItemBlocked(void *driver, void *target);
+extern void RaceVoice_OnItemResult3(void *driver, void *target);
+extern void RaceVoice_OnItemResult4(void *driver, void *target);
 extern void Item_ComputeYawRelativeApproach(Vec *vel, void *kart, Vec *pos, Vec *prevVel);
 extern void GetSpawnPosition(Vec *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *outNormal, int mode);
@@ -123,7 +123,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             break;
         case 2:
             Item_AccelClampVelocity(self, (g_ccClass == 0) ? 17.0f : 22.0f, (g_ccClass == 0) ? 1.0f : 2.0f);
-            fn_801B129C(&self->position);
+            RaceVoice_OnItemMove(&self->position);
             break;
         }
 
@@ -132,7 +132,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
         switch (ItemCollision_Check(self)) {
         case 1:
             alias = ItemAlias_HitRemapLookup(self->kind);
-            fn_801B1D5C(sub->driver, ItemTracker_GetTargetKart(self), alias, 0);
+            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, 0);
             sub->target = ItemTracker_GetTargetKart(self);
             ItemHit_Dispatch(self, 0, 0, 0);
             ItemTracker_ReleaseLock(self);
@@ -142,7 +142,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             self->mode = 0;
             return;
         case 2:
-            fn_801B1660(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
@@ -151,7 +151,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             self->mode = 1;
             return;
         case 3:
-            fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             sub->approach = 0;
             prevVel = self->velocity;
             pos = self->position;
@@ -161,7 +161,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             sub->timers[1] = 5;
             break;
         case 4:
-            fn_801B14B8(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;

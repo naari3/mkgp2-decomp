@@ -57,11 +57,11 @@ extern void SoundMgr_PlaySE_Positional(int se, float *pos, int ch);
 extern void SoundMgr_PlaySE_WithChannel(int se, float *pos, int ch);
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
-extern void fn_801B129C(float *pos);
-extern void fn_801B14B8(void *driver, void *target);
-extern void fn_801B158C(void *driver, void *target);
-extern void fn_801B1660(void *driver, void *target);
-extern void fn_801B1D5C(void *driver, void *target, int remap, int flag);
+extern void RaceVoice_OnItemMove(float *pos);
+extern void RaceVoice_OnItemResult4(void *driver, void *target);
+extern void RaceVoice_OnItemResult3(void *driver, void *target);
+extern void RaceVoice_OnItemBlocked(void *driver, void *target);
+extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
 extern void ItemHit_Dispatch(ItemObject *self, int a, float *pos, void *target);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, void *self, float *state);
@@ -253,7 +253,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
         range = (g_ccClass == 0) ? lbl_806D5E40 : lbl_806D5E44;
         speedCap = (g_ccClass == 0) ? lbl_806D5E48 : lbl_806D5E4C;
         Item_AccelClampVelocity(self, speedCap, range);
-        fn_801B129C(&self->position.x);
+        RaceVoice_OnItemMove(&self->position.x);
         self->rotation.x = BuildOrientationFromYaw(lbl_806D5E34 + self->rotation.x);
         self->rotation.y =
             AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity.x), lbl_806D5E50);
@@ -261,12 +261,12 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
         collision = ItemCollision_Check(self);
         switch (collision) {
         case 1:
-            fn_801B1D5C(sub->driver, ItemTracker_GetTargetKart(self),
+            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                         (short)ItemAlias_HitRemapLookup(self->kind), 0);
             /* fallthrough */
         case 2:
             if (collision == 2) {
-                fn_801B1660(sub->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
@@ -282,7 +282,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             self->mode = 0;
             return;
         case 3:
-            fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             localVel = self->velocity;
             localPos = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
@@ -292,7 +292,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             sub->timers[2] = 5;
             break;
         case 4:
-            fn_801B14B8(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;

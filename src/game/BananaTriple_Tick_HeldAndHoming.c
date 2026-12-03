@@ -107,10 +107,10 @@ extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern float Vec3_ToPitch(void *v);
 extern float Vec3_ToYaw(void *v);
-extern void fn_801B14B8(void *kart, void *target);
-extern void fn_801B158C(void *kart, void *target);
-extern void fn_801B1660(void *kart, void *target);
-extern void fn_801B1D5C(void *kart, void *target, int alias, bool flag);
+extern void RaceVoice_OnItemResult4(void *kart, void *target);
+extern void RaceVoice_OnItemResult3(void *kart, void *target);
+extern void RaceVoice_OnItemBlocked(void *kart, void *target);
+extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, bool flag);
 
 extern int g_ccClass;
 extern unsigned char BananaTriple_Tick_HeldAndHoming_32to36_rodata_8032EFF0[];
@@ -278,19 +278,19 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
         result = ItemCollision_Check(self);
         switch (result) {
         case 1:
-            fn_801B1D5C(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind),
+            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind),
                         self->subStep == 3 ? 1 : 0);
             /* fallthrough */
         case 2:
             if (result == 2) {
-                fn_801B1660(w->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             }
             /* fallthrough */
         case 3:
             if (result == 3) {
-                fn_801B158C(w->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
             }
-            fn_801B14B8(w->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             if (self->subStep != 3 && result == 3) {
                 w->approach = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
@@ -319,7 +319,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             self->mode = 0;
             return;
         case 4:
-            fn_801B14B8(w->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;

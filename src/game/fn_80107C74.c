@@ -24,9 +24,9 @@ extern double sin(double);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
-extern void fn_801B1D5C(void *kart, void *target, int alias, int flag);
-extern void fn_801B1660(void *kart, void *target);
-extern void fn_801B158C(void *kart, void *target);
+extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, int flag);
+extern void RaceVoice_OnItemBlocked(void *kart, void *target);
+extern void RaceVoice_OnItemResult3(void *kart, void *target);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
@@ -104,15 +104,15 @@ void fn_80107C74(ItemObject *self)
         hit = ItemCollision_Check(self);
         switch (hit) {
         case 1:
-            fn_801B1D5C(w->driver, ItemTracker_GetTargetKart(self),
+            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
         case 2:
             if (hit == 2) {
-                fn_801B1660(w->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             }
         case 3:
             if (hit == 3) {
-                fn_801B158C(w->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
             }
         case 4:
             if (hit == 1) {

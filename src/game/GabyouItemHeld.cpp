@@ -81,15 +81,15 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec3 a0, float *a1,
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
 void Item_AccelClampVelocity(HeldItem *, float, float);
-void fn_801B129C(const Vec3 *);
+void RaceVoice_OnItemMove(const Vec3 *);
 void Item_HomingScanAndSteer(HeldItem *, float *, int);
 void Item_DecayVelocityScalar(HeldItem *, float);
 int ItemCollision_Check(HeldItem *);
 int ItemAlias_HitRemapLookup(int);
-int fn_801B1D5C(HeldKart *, HeldKart *, short, int);
-void fn_801B1660(HeldKart *, HeldKart *);
-void fn_801B14B8(HeldKart *, HeldKart *);
-void fn_801B158C(HeldKart *, HeldKart *);
+int RaceVoice_OnItemHitKart(HeldKart *, HeldKart *, short, int);
+void RaceVoice_OnItemBlocked(HeldKart *, HeldKart *);
+void RaceVoice_OnItemResult4(HeldKart *, HeldKart *);
+void RaceVoice_OnItemResult3(HeldKart *, HeldKart *);
 #ifdef __MWERKS__
 void Item_ComputeYawRelativeApproach(Vec3 *, HeldKart *, Vec3, Vec3);
 #else
@@ -199,7 +199,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(HeldItem *item, HeldContext *context)
         }
         Item_AccelClampVelocity(item, g_ccClass == 0 ? 17.0f : 22.0f,
             g_ccClass == 0 ? 1.0f : 2.0f);
-        fn_801B129C(&item->position);
+        RaceVoice_OnItemMove(&item->position);
         Item_HomingScanAndSteer(item, &item->rotation.y, 0);
         Item_DecayVelocityScalar(item, 1.0f);
         switch (item->type) {
@@ -211,13 +211,13 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(HeldItem *item, HeldContext *context)
         collision = ItemCollision_Check(item);
         switch (collision) {
         case 1: {
-            fn_801B1D5C(context->owner, ItemTracker_GetTargetKart(item),
+            RaceVoice_OnItemHitKart(context->owner, ItemTracker_GetTargetKart(item),
                 (short)ItemAlias_HitRemapLookup(item->type), 0);
         }
         case 2:
-            if (collision == 2) fn_801B1660(context->owner, ItemTracker_GetTargetKart(item));
+            if (collision == 2) RaceVoice_OnItemBlocked(context->owner, ItemTracker_GetTargetKart(item));
         case 4:
-            if (collision == 4) fn_801B14B8(context->owner, ItemTracker_GetTargetKart(item));
+            if (collision == 4) RaceVoice_OnItemResult4(context->owner, ItemTracker_GetTargetKart(item));
             context->target = ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
             item->trackPhase = 0;
@@ -226,7 +226,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(HeldItem *item, HeldContext *context)
             Recover(item, 3);
             return;
         case 3: {
-            fn_801B158C(context->owner, ItemTracker_GetTargetKart(item));
+            RaceVoice_OnItemResult3(context->owner, ItemTracker_GetTargetKart(item));
             context->homing = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
             item->rotation.y = Vec3_ToYaw(&item->velocity);

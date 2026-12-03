@@ -7,18 +7,13 @@
 #include "game/types/clNormal3D.h"
 #include "game/types/clMapEffectParts.h"
 
-struct MarkerSource {
-    char pad00[0x10];
-    HSD_JObj *chain;
-};
-
 struct clKPCandle : clMapEffectParts {
     virtual ~clKPCandle();
     virtual void Update();
     virtual void Draw();
     clNormal3D *model;
     HSD_JObj *chain;
-    clKPCandle(MarkerSource *src);
+    clKPCandle(HSD_JObj *src);
 };
 
 extern "C" {
@@ -46,7 +41,7 @@ static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec3f *out) {
     out->z = jobj->translate.z;
 }
 
-clKPCandle::clKPCandle(MarkerSource *src) {
+clKPCandle::clKPCandle(HSD_JObj *src) {
     DebugPrintf(" CreateMapEffect : clKPCandle\n");
     model = 0;
     chain = 0;
@@ -58,7 +53,7 @@ clKPCandle::clKPCandle(MarkerSource *src) {
     HSD_JObjSetFlagsAll(Archive_GetRootJObj(model), 0x400);
     clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjScaleXYZ(model, 1.5f, 1.5f, 1.5f);
-    chain = src == 0 ? 0 : src->chain;
+    chain = src == 0 ? 0 : src->child;
 }
 
 

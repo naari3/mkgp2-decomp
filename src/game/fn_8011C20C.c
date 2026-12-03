@@ -12,9 +12,9 @@ extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern int ItemAlias_HitRemapLookup(int itemId);
-extern void fn_801B1D5C(void *driver, void *target, int remap, int flag);
-extern void fn_801B1660(void *driver, void *target);
-extern void fn_801B158C(void *driver, void *target);
+extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
+extern void RaceVoice_OnItemBlocked(void *driver, void *target);
+extern void RaceVoice_OnItemResult3(void *driver, void *target);
 extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
 extern float Vec3_ToYaw(float *v);
 extern void GetSpawnPosition(float *out, float x, float y, float z);
@@ -55,11 +55,11 @@ void fn_8011C20C(ItemObject *self, ItemWorkCommon *sub)
     collision = ItemCollision_Check(self);
     switch (collision) {
     case 1:
-        fn_801B1D5C(sub->driver, ItemTracker_GetTargetKart(self),
+        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                     (short)ItemAlias_HitRemapLookup(self->kind), 0);
     case 2:
         if (collision == 2) {
-            fn_801B1660(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         }
         sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
@@ -74,7 +74,7 @@ void fn_8011C20C(ItemObject *self, ItemWorkCommon *sub)
         self->mode = 0;
         return;
     case 3:
-        fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
+        RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
         localVel = self->velocity;
         localPos = self->position;

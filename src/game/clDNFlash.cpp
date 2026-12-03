@@ -134,7 +134,7 @@ void FlashPart::Tick() {
     }
 }
 
-clDNFlash::clDNFlash() {
+clDNFlash::clDNFlash(HSD_JObj *) {
     fx = 0;
     timer = 0;
     inside = 0;

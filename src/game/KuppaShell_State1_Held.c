@@ -21,15 +21,15 @@ extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void fn_801B129C(void *pos);
+extern void RaceVoice_OnItemMove(void *pos);
 extern float BuildOrientationFromYaw(float yaw);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(unsigned int itemId);
-extern void fn_801B1D5C(void *a, void *kart, int remapId, int flag);
-extern void fn_801B1660(void *driver, void *target);
-extern void fn_801B158C(void *driver, void *target);
-extern void fn_801B14B8(void *driver, void *target);
+extern void RaceVoice_OnItemHitKart(void *a, void *kart, int remapId, int flag);
+extern void RaceVoice_OnItemBlocked(void *driver, void *target);
+extern void RaceVoice_OnItemResult3(void *driver, void *target);
+extern void RaceVoice_OnItemResult4(void *driver, void *target);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);
@@ -155,16 +155,16 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
         }
         self->velocity.y += -0.2f;
         Item_AccelClampVelocity(self, g_ccClass == 0 ? 12.0f : 17.0f, g_ccClass == 0 ? 1.0f : 2.0f);
-        fn_801B129C(&self->position);
+        RaceVoice_OnItemMove(&self->position);
         self->rotation.y = BuildOrientationFromYaw(0.26179934f + self->rotation.y);
         Item_DecayVelocityScalar(self, 8.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
         case 1:
-            fn_801B1D5C(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
         case 2:
             if (hit == 2) {
-                fn_801B1660(w->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             }
             if (hit == 1) {
                 ItemHit_Dispatch(self, 0, 0, 0);
@@ -172,13 +172,13 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             ItemTracker_SetTrackPhase(self, 1);
             break;
         case 3:
-            fn_801B158C(w->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             w->timers[2] = 5;
             break;
         case 4:
-            fn_801B14B8(w->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
