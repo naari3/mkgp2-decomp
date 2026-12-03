@@ -39,7 +39,7 @@ extern int g_gameMode;
 extern int GetDisplayBufferIndex(void);
 
 extern int RankLog_bss_806D13EC;
-extern int RankLog_bss_806D13F0;
+extern int g_rankLogPrevSection;
 extern int g_technicalTitleGrade;
 extern int g_raceResult;
 extern int g_totalScore;
@@ -84,12 +84,12 @@ extern int g_rankingPosition;
 extern unsigned char RankLog_bss_806D1448;
 extern unsigned char RankLog_bss_806D1449;
 extern unsigned char RankLog_InitStartRace_bss_806D144A;
-extern int RankLog_data_806CF1F4;
+extern int g_rankLogPrevAir;
 extern int g_airStateFrames;
 extern int RankLog_bss_806D1424;
-extern int RankLog_data_806CF21C;
+extern int g_rankLogPrevZone;
 extern int g_hazardPassCount;
-extern int RankLog_data_806CF20C;
+extern int g_rankLogStandstillFrames;
 extern int g_maxCoins;
 extern const float lbl_806D4DD4;
 
@@ -509,13 +509,13 @@ static inline int TargetScore(void)
 extern const float lbl_806D4DC8; /* 0.0 */
 extern const float lbl_806D4DCC; /* 0.5 */
 extern unsigned char g_raceEnded;
-extern int RankLog_data_806CF1F4;  /* previous air state */
+extern int g_rankLogPrevAir;  /* previous air state */
 extern int g_airStateFrames;  /* frames since air-state change, -1 = unset */
-extern int RankLog_data_806CF20C;  /* current standstill frames */
+extern int g_rankLogStandstillFrames;  /* current standstill frames */
 extern int g_maxCoins;    /* longest standstill frames */
-extern int RankLog_bss_806D13F0;  /* previous section */
+extern int g_rankLogPrevSection;  /* previous section */
 extern unsigned int g_hazardZonesTouched; /* hazard zones touched */
-extern int RankLog_data_806CF21C;  /* previous hazard zone */
+extern int g_rankLogPrevZone;  /* previous hazard zone */
 extern void *GetPlayerCarObject(void);
 extern unsigned char IsRaceStarted(void);
 extern KartDriver *CarObject_GetRenderObj(void *car);
@@ -748,12 +748,12 @@ void RankLog_InitStartRace(void *self)
     g_raceResult = -1;
     g_totalScore = 0;
     g_playCount = -1;
-    RankLog_data_806CF1F4 = -1;
+    g_rankLogPrevAir = -1;
     g_airStateFrames = -1;
     g_totalRaces = 0;
     g_allCoursesCleared = 0;
     RankLog_bss_806D13EC = 0;
-    RankLog_bss_806D13F0 = 0;
+    g_rankLogPrevSection = 0;
     g_technicalTitleGrade = -1;
     g_totalDistance = 0;
     g_matchCount = 0;
@@ -775,10 +775,10 @@ void RankLog_InitStartRace(void *self)
     g_gpLossCount = 0;
     g_specificDefeatCount = 0;
     g_ghostDefeatCount = 0;
-    RankLog_data_806CF21C = -1;
+    g_rankLogPrevZone = -1;
     g_hazardZonesTouched = 0;
     g_hazardPassCount = 0;
-    RankLog_data_806CF20C = -1;
+    g_rankLogStandstillFrames = -1;
     g_maxCoins = -1;
     g_scoreThreshold = -1;
     RankLog_InitStartRace_bss_806D144A = 0;
@@ -1015,7 +1015,7 @@ void TitleTracker_ResetPerRound(void *self, int slot, int newRound)
 void RankLog_SetRaceResult(void *self, int slot, void *result, int score)
 {
     if (IsLocalSlot(slot) == 1) {
-        if (RankLog_bss_806D13EC > 0 && RankLog_bss_806D13EC == RankLog_bss_806D13F0) {
+        if (RankLog_bss_806D13EC > 0 && RankLog_bss_806D13EC == g_rankLogPrevSection) {
             g_technicalTitleGrade = 1;
         }
         g_raceResult = (int)result;
@@ -1183,32 +1183,32 @@ void RankLog_UpdatePerFrame(void)
     speed = KartItem_GetCurrentSpeedWithBonus(car);
     maxSpeed = KartItem_GetMaxSpeedWithBonus(car);
     if (g_airStateFrames == -1) {
-        RankLog_data_806CF1F4 = air;
+        g_rankLogPrevAir = air;
         g_airStateFrames = 0;
         return;
     }
-    if (RankLog_data_806CF1F4 != air) {
-        if ((RankLog_data_806CF1F4 != 0 && air == 0) || (RankLog_data_806CF1F4 == 0 && air != 0)) {
+    if (g_rankLogPrevAir != air) {
+        if ((g_rankLogPrevAir != 0 && air == 0) || (g_rankLogPrevAir == 0 && air != 0)) {
             g_airStateFrames = 0;
         }
     }
     if (lbl_806D4DC8 == KartMovement_GetVelocityMagnitude(CarObject_GetRenderObj(car)) && air == 0) {
-        RankLog_data_806CF20C++;
-        if (RankLog_data_806CF20C > g_maxCoins) {
-            g_maxCoins = RankLog_data_806CF20C;
+        g_rankLogStandstillFrames++;
+        if (g_rankLogStandstillFrames > g_maxCoins) {
+            g_maxCoins = g_rankLogStandstillFrames;
         }
     } else {
-        RankLog_data_806CF20C = 0;
+        g_rankLogStandstillFrames = 0;
     }
-    RankLog_data_806CF1F4 = air;
+    g_rankLogPrevAir = air;
     if (g_airStateFrames < 60) {
         g_airStateFrames++;
     }
-    if (RankLog_bss_806D13F0 != section) {
+    if (g_rankLogPrevSection != section) {
         if (g_technicalTitleGrade == 2) {
             g_technicalTitleGrade = -1;
         }
-        RankLog_bss_806D13F0 = section;
+        g_rankLogPrevSection = section;
     }
     zones = ZoneTable_Get();
     if (zones != 0) {
@@ -1217,11 +1217,11 @@ void RankLog_UpdatePerFrame(void)
             if (speed < lbl_806D4DCC * maxSpeed) {
                 g_hazardZonesTouched |= 1 << idx;
             }
-        } else if (RankLog_data_806CF21C >= 0 && !(g_hazardZonesTouched & (1 << RankLog_data_806CF21C))) {
-            g_hazardZonesTouched |= 1 << RankLog_data_806CF21C;
+        } else if (g_rankLogPrevZone >= 0 && !(g_hazardZonesTouched & (1 << g_rankLogPrevZone))) {
+            g_hazardZonesTouched |= 1 << g_rankLogPrevZone;
             g_hazardPassCount++;
         }
-        RankLog_data_806CF21C = idx;
+        g_rankLogPrevZone = idx;
     }
     zones = clItemboxCheck_Get();
     if (zones != 0 && g_itemboxHitPending != 0) {

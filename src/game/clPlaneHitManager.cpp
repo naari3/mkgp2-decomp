@@ -183,16 +183,13 @@ extern "C" unsigned char SpecialFace_RaycastSegment(SpecialFaceNative *self,
 
     float ny, nx, nz;
     float dy, dx, dz;
-    /* fakematch: the plane dot samples each direction component separately
-     * from the displacement below, interleaved with the normal reads.
-     * natural: dot the normal with ray->delta using ordinary float loads. */
-    const volatile SpecialFaceVec &planeNormal = self->normal;
-    const volatile Vec3f &direction = ray->delta;
+    const SpecialFaceVec &planeNormal = self->normal;
+    const Vec3f &direction = ray->delta;
     nx = planeNormal.x;
-    dx = direction.x;
     ny = planeNormal.y;
+    nz = planeNormal.z;
+    dx = direction.x;
     dy = direction.y;
-    nz = self->normal.z;
     dz = direction.z;
     float xx = nx * dx, yy = ny * dy, zz = nz * dz;
     float denom = zz + (xx + yy);

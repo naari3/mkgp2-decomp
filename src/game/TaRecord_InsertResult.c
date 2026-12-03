@@ -9,7 +9,7 @@ extern int g_ccClass;
 extern int g_cupId;
 extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
-extern int TaRecord_bss_806D112C; /* last inserted rank */
+extern int g_taLastInsertedRank; /* last inserted rank */
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 
@@ -28,7 +28,7 @@ int TaRecord_InsertResult(wchar *name, unsigned char e0, unsigned char e1, unsig
     int k;
     int n;
 
-    TaRecord_bss_806D112C = -1;
+    g_taLastInsertedRank = -1;
     if (cc == 0) return -1;
     if (cls < 0 || cls >= 2) return -1;
     if (cup < 0 || cup >= 9) return -1;
@@ -39,17 +39,17 @@ int TaRecord_InsertResult(wchar *name, unsigned char e0, unsigned char e1, unsig
     times = g_backupData.times[cls][cup][longRound][reverse];
     for (i = 0; i < 50; i++) {
         if (time < times[i]) {
-            TaRecord_bss_806D112C = i;
+            g_taLastInsertedRank = i;
             break;
         }
     }
-    if (TaRecord_bss_806D112C >= 0) {
-        for (j = 49; j > TaRecord_bss_806D112C; j--) {
+    if (g_taLastInsertedRank >= 0) {
+        for (j = 49; j > g_taLastInsertedRank; j--) {
             times[j] = times[j - 1];
         }
-        times[TaRecord_bss_806D112C] = time;
-        if (TaRecord_bss_806D112C < 10) {
-            for (k = 9; k > TaRecord_bss_806D112C; k--) {
+        times[g_taLastInsertedRank] = time;
+        if (g_taLastInsertedRank < 10) {
+            for (k = 9; k > g_taLastInsertedRank; k--) {
                 for (n = 0; n < 6; n++) {
                     names[k].name[n] = names[k - 1].name[n];
                 }
@@ -59,13 +59,13 @@ int TaRecord_InsertResult(wchar *name, unsigned char e0, unsigned char e1, unsig
                 names[k].extra[2] = names[k - 1].extra[2];
             }
             for (n = 0; n < 6; n++) {
-                names[TaRecord_bss_806D112C].name[n] = name[n];
+                names[g_taLastInsertedRank].name[n] = name[n];
             }
-            names[TaRecord_bss_806D112C].kart = kart;
-            names[TaRecord_bss_806D112C].extra[0] = e0;
-            names[TaRecord_bss_806D112C].extra[1] = e1;
-            names[TaRecord_bss_806D112C].extra[2] = e2;
+            names[g_taLastInsertedRank].kart = kart;
+            names[g_taLastInsertedRank].extra[0] = e0;
+            names[g_taLastInsertedRank].extra[1] = e1;
+            names[g_taLastInsertedRank].extra[2] = e2;
         }
     }
-    return TaRecord_bss_806D112C;
+    return g_taLastInsertedRank;
 }

@@ -33,8 +33,8 @@ extern char lbl_806D46C4[];
 extern char lbl_806D4748[];
 
 
-unsigned char PlayStats_data_806CF008 = 0x1;
-int PlayStats_data_806CF00C = -1;
+unsigned char g_playStatsEnabled = 0x1;
+int g_playStatsFinishRank = -1;
 /* decl: OSHeapHandle / int / s32 / void * */
 void *__OSCurrHeap[2] = {
     (void *)0xFFFFFFFF,

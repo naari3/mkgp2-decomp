@@ -196,6 +196,29 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
 - Terrain_GetGroundHeightWithPenetration head: four plain orders of the
   height store, x/z reads and grid read (no volatile, no helpers) are
   133-326 lines off.
+- REMOVED (40ba943e1): SpecialFace_RaycastSegment plane dot. The volatile
+  references were stale: plain const references to self->normal and
+  ray->delta, read x, y, z, match (reading through self/ray directly does
+  not: 69 lines). The two other clPlaneHitManager marks (Raycast endpoint
+  copy, firstX double) still need theirs: dropping the volatiles is 88
+  lines off, a float firstX 63.
+- KartMovement_CollisionUpdate hit normal: plain reads in the same order
+  (16 lines), struct copy or x, y, z stores (14). KartMovement_PhysicsStep
+  ProjectOntoGround: dropping the volatile on supportNormal.z swaps FPRs.
+  A sweep that drops one `volatile` at a time near every mark (object
+  rebuilt each time) found only three where the cast without volatile still
+  matches: KartItem_OnKartHit `*(OnHitBusView **)&drv2->itemBus`, PhysicsStep
+  `*(const float *)&supportNormal.z`, CollisionUpdate `*static_cast<const
+  float *>(&hitNormal.z)`. So in those the reload comes from reading through
+  a pointer of another type, not from volatility, but a plain member read
+  still differs. KartItem_OnKartHit with OnHit_Test(bus, mask) for all four
+  tests, or for the owner's two, is 45-108 lines off.
+  A second sweep dropped each non-push/pop `#pragma` line within 25 lines
+  of every mark, one at a time (code compared, object rebuilt): every one
+  still changes the code (clMnPopup, ONKARTHIT, RaceHudResultTA,
+  CardCreate_Page, PCBCheckProcess, Sprite, clFlowRound, WarpZone,
+  VolumeCalibration, CardSaveData_Parser, clGame, carobject, ApplyYaw,
+  clFlowCourse, PlayerData_ReadCardVersion, clFlowCard, amsrv, acsocket).
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
