@@ -6,7 +6,7 @@ unsigned int lbl_8042200C[6] = { 0x00000000, 0x00000001, 0x0000000F, 0x00000028,
 unsigned int lbl_80422024[5] = { 0x3F4CCCCD, 0x3F5C28F6, 0x3F947AE1, 0x3ECCCCCD, 0x3F4CCCCD };
 unsigned int lbl_80422038[6] = { 0x00000000, 0x00000001, 0x00000015, 0x0000002F, 0x0000003C, 0xFFFFFFFE };
 unsigned int lbl_80422050[5] = { 0x3F0F5C29, 0x3F0F5C29, 0x3F6147AE, 0x3EB851EC, 0x3F0F5C29 };
-AnimEntry lbl_80422064[7] = {
+AnimEntry g_gunyaGummiHeldAnim[7] = {
     { 0, { 0, 0, 0 }, &lbl_80421FE0 },
     { 8, { 0, 0, 0 }, &lbl_80421FF8 },
     { 0, { 0, 0, 0 }, &lbl_8042200C },
@@ -53,7 +53,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
     case 0:
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        w->anim = AnimStatePool_Alloc(lbl_80422064);
+        w->anim = AnimStatePool_Alloc(g_gunyaGummiHeldAnim);
         AnimState_SetGlobalScale(w->anim, 1.5f);
         self->sprite.animated = 1;
         self->sprite.alpha = 0.0f;

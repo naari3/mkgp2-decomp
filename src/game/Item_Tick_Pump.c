@@ -8,7 +8,7 @@ unsigned int lbl_80421DE4[5] = { 0x00000000, 0x00000004, 0x0000000A, 0x0000000F,
 unsigned int lbl_80421DF8[4] = { 0x3F800000, 0x40000000, 0x3F800000, 0x3F800000 };
 unsigned int lbl_80421E08[6] = { 0x00000000, 0x00000006, 0x0000000A, 0x0000000D, 0x0000000F, 0xFFFFFFFE };
 unsigned int lbl_80421E20[5] = { 0x3F800000, 0x40000000, 0x3F99999A, 0x3F800000, 0x3F800000 };
-AnimEntry lbl_80421E34[7] = {
+AnimEntry g_pumpAnimA[7] = {
     { 0, { 0, 0, 0 }, &lbl_80421DC8 },
     { 8, { 0, 0, 0 }, &lbl_80421DD8 },
     { 0, { 0, 0, 0 }, &lbl_80421DE4 },
@@ -23,7 +23,7 @@ unsigned int lbl_80421E90[6] = { 0x00000000, 0x00000005, 0x0000000A, 0x0000000C,
 unsigned int lbl_80421EA8[5] = { 0x3F800000, 0x3E800000, 0x3FD00000, 0x3F570A3D, 0x3F800000 };
 unsigned int lbl_80421EBC[6] = { 0x00000000, 0x00000005, 0x0000000A, 0x0000000C, 0x0000000F, 0xFFFFFFFE };
 unsigned int lbl_80421ED4[5] = { 0x3F800000, 0x3EB851EC, 0x3FAA3D71, 0x3F800000, 0x3F800000 };
-AnimEntry lbl_80421EE8[7] = {
+AnimEntry g_pumpAnimB[7] = {
     { 0, { 0, 0, 0 }, &lbl_80421E6C },
     { 8, { 0, 0, 0 }, &lbl_80421E80 },
     { 0, { 0, 0, 0 }, &lbl_80421E90 },
@@ -65,8 +65,8 @@ void Item_Tick_Pump(ItemObject *self)
             SpriteSlot_InitNonLoop(&sub->child->sprite, (unsigned char)g_pumpChildSpriteClass);
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&sub->child->sprite, 1);
         }
-        sub->animA = AnimStatePool_Alloc(lbl_80421E34);
-        sub->animB = AnimStatePool_Alloc(lbl_80421EE8);
+        sub->animA = AnimStatePool_Alloc(g_pumpAnimA);
+        sub->animB = AnimStatePool_Alloc(g_pumpAnimB);
         self->state = 1;
         self->step = 0;
         self->subStep = 0;

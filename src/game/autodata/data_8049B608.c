@@ -165,7 +165,7 @@ char *PlayerData_Construct_data_8049B608[13][2] = {
     (char *)&data_8049B530_rodata_8039D98C
 };
 /* decl: u8 */
-void *lbl_8049B670[12] = {
+void *g_cardVersionBitFields[12] = {
     (void *)&lbl_8039D9A4,
     (void *)0x8,
     (void *)0x3,
