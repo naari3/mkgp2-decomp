@@ -4,7 +4,7 @@ C_REGION_BEGIN
 #include "game/types/size_t.h"
 extern void AnimState_Init(void*, void*);
 extern void MemoryManager_TimedFree(void*);
-extern unsigned int AnimStatePool_bss_805DF350[];
+extern unsigned int g_animStatePool[];
 extern const float lbl_806D4FC8;
 extern const float lbl_806D4FCC;
 
@@ -47,9 +47,9 @@ C_REGION_BEGIN
 void AnimStatePool_Free(void* state) {
     int i;
     for (i = 0; i < 32; ++i) {
-        if ((void*)AnimStatePool_bss_805DF350[i] == state) {
-            MemoryManager_TimedFree((void*)AnimStatePool_bss_805DF350[i]);
-            AnimStatePool_bss_805DF350[i] = 0;
+        if ((void*)g_animStatePool[i] == state) {
+            MemoryManager_TimedFree((void*)g_animStatePool[i]);
+            g_animStatePool[i] = 0;
             break;
         }
     }
@@ -59,9 +59,9 @@ C_REGION_END
 #pragma cplusplus on
 extern "C" void* AnimStatePool_Alloc(void* data) {
     for (int i = 0; i < 32; ++i) {
-        if (AnimStatePool_bss_805DF350[i] == 0) {
-            AnimStatePool_bss_805DF350[i] = (unsigned int)new PoolAnimState(data);
-            return (void*)AnimStatePool_bss_805DF350[i];
+        if (g_animStatePool[i] == 0) {
+            g_animStatePool[i] = (unsigned int)new PoolAnimState(data);
+            return (void*)g_animStatePool[i];
         }
     }
     return 0;
@@ -69,9 +69,9 @@ extern "C" void* AnimStatePool_Alloc(void* data) {
 
 extern "C" void AnimStatePool_FreeAll(void) {
     for (int i = 0; i < 32; ++i) {
-        if (AnimStatePool_bss_805DF350[i] != 0) {
-            MemoryManager_TimedFree((void*)AnimStatePool_bss_805DF350[i]);
-            AnimStatePool_bss_805DF350[i] = 0;
+        if (g_animStatePool[i] != 0) {
+            MemoryManager_TimedFree((void*)g_animStatePool[i]);
+            g_animStatePool[i] = 0;
         }
     }
 }
@@ -79,37 +79,37 @@ extern "C" void AnimStatePool_FreeAll(void) {
 C_REGION_BEGIN
 
 void AnimStatePool_ZeroInit(void) {
-    AnimStatePool_bss_805DF350[0] = 0;
-    AnimStatePool_bss_805DF350[1] = 0;
-    AnimStatePool_bss_805DF350[2] = 0;
-    AnimStatePool_bss_805DF350[3] = 0;
-    AnimStatePool_bss_805DF350[4] = 0;
-    AnimStatePool_bss_805DF350[5] = 0;
-    AnimStatePool_bss_805DF350[6] = 0;
-    AnimStatePool_bss_805DF350[7] = 0;
-    AnimStatePool_bss_805DF350[8] = 0;
-    AnimStatePool_bss_805DF350[9] = 0;
-    AnimStatePool_bss_805DF350[10] = 0;
-    AnimStatePool_bss_805DF350[11] = 0;
-    AnimStatePool_bss_805DF350[12] = 0;
-    AnimStatePool_bss_805DF350[13] = 0;
-    AnimStatePool_bss_805DF350[14] = 0;
-    AnimStatePool_bss_805DF350[15] = 0;
-    AnimStatePool_bss_805DF350[16] = 0;
-    AnimStatePool_bss_805DF350[17] = 0;
-    AnimStatePool_bss_805DF350[18] = 0;
-    AnimStatePool_bss_805DF350[19] = 0;
-    AnimStatePool_bss_805DF350[20] = 0;
-    AnimStatePool_bss_805DF350[21] = 0;
-    AnimStatePool_bss_805DF350[22] = 0;
-    AnimStatePool_bss_805DF350[23] = 0;
-    AnimStatePool_bss_805DF350[24] = 0;
-    AnimStatePool_bss_805DF350[25] = 0;
-    AnimStatePool_bss_805DF350[26] = 0;
-    AnimStatePool_bss_805DF350[27] = 0;
-    AnimStatePool_bss_805DF350[28] = 0;
-    AnimStatePool_bss_805DF350[29] = 0;
-    AnimStatePool_bss_805DF350[30] = 0;
-    AnimStatePool_bss_805DF350[31] = 0;
+    g_animStatePool[0] = 0;
+    g_animStatePool[1] = 0;
+    g_animStatePool[2] = 0;
+    g_animStatePool[3] = 0;
+    g_animStatePool[4] = 0;
+    g_animStatePool[5] = 0;
+    g_animStatePool[6] = 0;
+    g_animStatePool[7] = 0;
+    g_animStatePool[8] = 0;
+    g_animStatePool[9] = 0;
+    g_animStatePool[10] = 0;
+    g_animStatePool[11] = 0;
+    g_animStatePool[12] = 0;
+    g_animStatePool[13] = 0;
+    g_animStatePool[14] = 0;
+    g_animStatePool[15] = 0;
+    g_animStatePool[16] = 0;
+    g_animStatePool[17] = 0;
+    g_animStatePool[18] = 0;
+    g_animStatePool[19] = 0;
+    g_animStatePool[20] = 0;
+    g_animStatePool[21] = 0;
+    g_animStatePool[22] = 0;
+    g_animStatePool[23] = 0;
+    g_animStatePool[24] = 0;
+    g_animStatePool[25] = 0;
+    g_animStatePool[26] = 0;
+    g_animStatePool[27] = 0;
+    g_animStatePool[28] = 0;
+    g_animStatePool[29] = 0;
+    g_animStatePool[30] = 0;
+    g_animStatePool[31] = 0;
 }
 C_REGION_END

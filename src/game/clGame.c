@@ -4777,7 +4777,7 @@ struct RaceContextArray {
 extern "C" {
 RaceContextArray g_raceContexts;
 RankEntry g_raceResultRankEntries[2][5];          /* best five per round length */
-volatile LatestResult RaceResult_StoreLatest_bss_805B256C;
+volatile LatestResult g_latestRaceResult;
 unsigned char g_displayContextBanks[0x20000]; /* four 0x8000 banks */
 #include "game/types/PlayerData.h"
 PlayerData g_playerData;
@@ -5188,10 +5188,10 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
             lap[i].score = zero;
             lap[i].time = limit;
         }
-        RaceResult_StoreLatest_bss_805B256C.entry.a = 0;
-        RaceResult_StoreLatest_bss_805B256C.entry.b = 0;
-        RaceResult_StoreLatest_bss_805B256C.entry.score = zero;
-        RaceResult_StoreLatest_bss_805B256C.entry.time = limit;
+        g_latestRaceResult.entry.a = 0;
+        g_latestRaceResult.entry.b = 0;
+        g_latestRaceResult.entry.score = zero;
+        g_latestRaceResult.entry.time = limit;
         g_raceResultLatest = (void *)4;
         SetCourseParams_bss_806D1258 = enabled;
         ResetCourseRanks(rank, zero, enabled);
@@ -5234,7 +5234,7 @@ static inline void SetDefaultCourseParameters(void)
         for (i = 5; i < 10; i++) {
             ResetDefaultLap(&lap[i], enabled, zero, limit);
         }
-        ResetDefaultLap(&RaceResult_StoreLatest_bss_805B256C.entry, 0, zero, limit);
+        ResetDefaultLap(&g_latestRaceResult.entry, 0, zero, limit);
         g_raceResultLatest = (void *)4;
         SetCourseParams_bss_806D1258 = enabled;
         ResetCourseRanks(rank, zero, 1);
@@ -5942,10 +5942,10 @@ RankEntry *RaceResult_GetRankEntry(int i)
 
 void RaceResult_StoreLatest(int a, int b, float score, float time)
 {
-    RaceResult_StoreLatest_bss_805B256C.entry.a = a;
-    RaceResult_StoreLatest_bss_805B256C.entry.b = b;
-    RaceResult_StoreLatest_bss_805B256C.entry.score = score;
-    RaceResult_StoreLatest_bss_805B256C.entry.time = time;
+    g_latestRaceResult.entry.a = a;
+    g_latestRaceResult.entry.b = b;
+    g_latestRaceResult.entry.score = score;
+    g_latestRaceResult.entry.time = time;
 }
 
 void SetRaceResultLatestPtr(void *p)
