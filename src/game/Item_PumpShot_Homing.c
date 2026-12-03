@@ -30,7 +30,7 @@ extern int Item_CheckWallCollision(ItemObject *self, void *out, void *out2);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, float *anchor);
 extern int g_ccClass;
 
-void fn_80113F30(ItemObject *self, ItemWorkCommon *sub)
+void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallN;
     Vec wallPos;

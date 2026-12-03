@@ -23,7 +23,7 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
-void fn_8010829C(ItemObject *self)
+void Item_Tick_Explosion(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     Vec pos;
