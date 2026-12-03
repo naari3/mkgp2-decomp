@@ -9,7 +9,6 @@ extern unsigned char lbl_806D7CC0[4];
 #include "game/types/VObj.h"
 #include "game/types/PlayerData.h"
 
-#include "game/types/VObjC.h"
 
 #include "game/types/Pad14.h"
 
@@ -233,6 +232,7 @@ class clCSModel : public VObj {
 public:
     char pad4[0x1C];
     clCSModel(const char *file, int flag);
+    virtual void Draw();
 };
 
 #include "game/types/ConfettiField.h"
@@ -525,11 +525,11 @@ inline void Record_DrawSparks(clCSResultChallenge *self) {
     for (i = 0; i < 5; i++) {
         if (self->sparks[i].life >= 0) {
             float a = lbl_806D7C38 - self->sparks[i].life / lbl_806D7C88;
-            clCSModel_SetScreenPos(((VObjC *)self->sparkModel.p), self->sparks[i].x, self->sparks[i].y);
-            clCSModel_SetAlpha(((VObjC *)self->sparkModel.p), a);
+            clCSModel_SetScreenPos((self->sparkModel.p), self->sparks[i].x, self->sparks[i].y);
+            clCSModel_SetAlpha((self->sparkModel.p), a);
             float sc = lbl_806D7C8C * a;
-            clCSModel_SetScale(((VObjC *)self->sparkModel.p), sc, sc, sc);
-            ((VObjC *)self->sparkModel.p)->vC();
+            clCSModel_SetScale((self->sparkModel.p), sc, sc, sc);
+            ((clCSModel *)self->sparkModel.p)->Draw();
         }
     }
 }
@@ -550,9 +550,9 @@ void clCSResultChallenge::Draw() {
         ConfettiField_Draw(this->confetti);
     }
     HudResSet_Draw(this->step.p);
-    clCSModel_SetScreenPos(((VObjC *)this->coinModel.p), this->cx, this->cy);
-    clCSModel_SetRotationY(((VObjC *)this->coinModel.p), lbl_806D7C84 * this->rot);
-    ((VObjC *)this->coinModel.p)->vC();
+    clCSModel_SetScreenPos((this->coinModel.p), this->cx, this->cy);
+    clCSModel_SetRotationY((this->coinModel.p), lbl_806D7C84 * this->rot);
+    ((clCSModel *)this->coinModel.p)->Draw();
     Record_DrawSparks(this);
 }
 #pragma use_lmw_stmw reset
@@ -813,7 +813,7 @@ clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int 
 
 clCSResultChallenge::~clCSResultChallenge() {
     ConfettiField_dtor(confetti, 1);
-    ((VObjC *)counter)->vC();
+    counter->Finish();
     fn_801F8E54();
     ReleaseResource(0x16D8);
     ReleaseResource(0x14BA);
