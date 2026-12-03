@@ -286,7 +286,7 @@ void SceneFog_Apply();
 HSD_JObj *LinkedNode_GetField10_OrFallback(void *, HSD_JObj *);
 void ObjectChain_RenderInZRange(CourseEnvironmentView *, int, HSD_JObj *, void *, float, float);
 void TaskBucket_DrawGroup(void *, int);
-void fn_8017AA80(void *);
+void clModelMgr_Draw(clModelMgr *);
 void *GetCourseScene3D();
 void *CObj_GetViewMatrix_Cached(void *);
 void PSMTXCopy(void *, void *);
@@ -294,14 +294,14 @@ void CObj_LoadProjMatrix(void *, void *);
 void Object_DriveAnimMatrix(void *);
 void clNormal3D_Exec(void *);
 void ZoneVisibility_Update(void *);
-void fn_8017AC54(void *);
+void clModelMgr_Update(clModelMgr *);
 unsigned char TaskBucket_UpdateGroup(void *, int);
 void JObj_Show(void *, HSD_JObj *, int);
 void JObj_Hide(void *, HSD_JObj *, int);
 void Occluder_FreeAll();
 void __dt__6CasterFv(void *, int);
 void __dt__14ZoneVisibilityFv(void *, int);
-void fn_8017ACF4(void *, int);
+void clModelMgr_Delete(clModelMgr *, int);
 void DistanceSwitchList_Destroy(void *, int);
 void fn_802406A4(void *, int);
 void Object_DtorWithGXSync(void *, int);
@@ -405,7 +405,7 @@ void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
             }
         }
     }
-    if (self->effects) fn_8017AA80(self->effects);
+    if (self->effects) clModelMgr_Draw(self->effects);
 }
 
 void CourseEnvironment_RenderObjects_Timed(CourseEnvironmentView *self) {
@@ -438,7 +438,7 @@ void CourseEnvironment_UpdateAndCullZones(CourseEnvironmentView *self) {
         }
     }
     if (self->animationManager) ZoneVisibility_Update(self->animationManager);
-    if (self->effects) fn_8017AC54(self->effects);
+    if (self->effects) clModelMgr_Update(self->effects);
     if (self->subsystem) self->subsystem->Update();
     if (self->zones) {
         float camera[3];
@@ -678,8 +678,8 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     Collision_RegisterSpecialFaces();
     ProcessSystemTick(0);
     self->animationManager = new CEAnimation(self->models[0]);
-    self->effects = new CEEffects(self->models[0]);
-    if (self->effects) *(void **)self->effects = self->animationManager;
+    self->effects = new clModelMgr(self->models[0]);
+    if (self->effects) self->effects->cam = (Cam *)self->animationManager;
     ProcessSystemTick(0);
     self->subsystem = (CourseSubsystem *)clMapEffect_CreateForCup(self->models[0], self->animationManager);
     ProcessSystemTick(0);
@@ -739,7 +739,7 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
         self->secondaryRenderer = 0;
         if (self->animationManager) __dt__14ZoneVisibilityFv(self->animationManager, 1);
         self->animationManager = 0;
-        if (self->effects) fn_8017ACF4(self->effects, 1);
+        if (self->effects) clModelMgr_Delete(self->effects, 1);
         self->effects = 0;
         ProcessSystemTick(0);
         if (self->subsystem) { if (self->subsystem) self->subsystem->Destroy(1); }
