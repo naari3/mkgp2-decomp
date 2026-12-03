@@ -17,7 +17,10 @@ Usage (repo root, after configure.py):
   python3 tools/at_label_remap.py apply src/game/Foo.cpp [more TUs]      # dry run
   python3 tools/at_label_remap.py apply --write src/game/Foo.cpp ...
 Snapshots live in build/at_label_snapshots/. `apply` refuses a TU whose
-remapped key has no symbol at the same place (the edit changed the bytes).
+remapped key has no symbol at the same place (the edit changed the bytes),
+unless the TU keeps the same number of anonymous symbols per section; then a
+key whose place moved (a dropped weak vtable shifted the section) is matched
+by its rank in the section. Always rebuild main.dol afterwards.
 """
 from __future__ import annotations
 
@@ -100,6 +103,21 @@ def apply(srcs: list[str], write: bool) -> int:
         with tempfile.TemporaryDirectory() as d:
             new = anon_places(compile_raw(src, d))
         at = {v: k for k, v in new.items()}
+        # Fallback: a weak object the linker drops anyway (an inline class's
+        # vtable another unit emits) can vanish and shift the offsets after
+        # it; match those by their rank among the section's anonymous symbols.
+        def ranks(places):
+            out = {}
+            for sec in {v[0] for v in places.values()}:
+                ks = sorted((v[1], k) for k, v in places.items() if v[0] == sec)
+                out.update({k: (sec, i) for i, (_, k) in enumerate(ks)})
+            return out
+        old_rank, new_rank = ranks(old), ranks(new)
+        by_rank = {v: k for k, v in new_rank.items()}
+        if len(old_rank) == len(new_rank):
+            for k, place in old.items():
+                if place not in at and old_rank[k] in by_rank:
+                    at[place] = by_rank[old_rank[k]]
         key = '"%s": {' % tu_key(src)
         if key not in text:
             print(f"{src}: no section in the rename json")

@@ -34,7 +34,7 @@ struct clYTaskInterface {
     virtual void Finish() CLYTASK_SLOT;
     virtual void Update() CLYTASK_SLOT;
     virtual void Draw() CLYTASK_SLOT;
-    int id;
+    unsigned int id; /* sort key: clCTaskManager compares it unsigned */
     int wait;
     int finishState;
     clYTaskInterface(int id_) : id(id_), wait(0), finishState(0) {}
