@@ -1,4 +1,4 @@
-extern char PlayStats_bss_805AC2E0[];
+extern char g_playStats[];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern char g_operationClock[];
@@ -10,7 +10,7 @@ extern void PlayStats_CopyStatsBlock(void *dst, void *src);
 extern unsigned char ServiceButtonExtra_Get(void);
 
 void PlayStats_LoadOrInitForBoot(void) {
-    PlayStats_CopyStatsBlock(PlayStats_bss_805AC2E0, g_backupData.stats);
+    PlayStats_CopyStatsBlock(g_playStats, g_backupData.stats);
     if (ServiceButtonExtra_Get() == 1) {
         g_playStatsEnabled = 0;
     } else {

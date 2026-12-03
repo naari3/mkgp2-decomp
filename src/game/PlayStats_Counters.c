@@ -5,23 +5,9 @@
 
 #define PLAYSTATS_MAX 99999999u
 
-typedef struct PlayStats {
-    unsigned int totalPlaySeconds; /* 0x00 */
-    unsigned int pad04;
-    unsigned int singlePlayJoins; /* 0x08 */
-    unsigned int coinsInserted; /* 0x0C */
-    unsigned int creditsAdded; /* 0x10 */
-    unsigned int pad14[2];
-    unsigned int vs2PJoins; /* 0x1C */
-    unsigned int vs2PlusJoins; /* 0x20 */
-    unsigned int vs3PlusJoins; /* 0x24 */
-    unsigned int vs4PJoins; /* 0x28 */
-    unsigned int pad2C[10];
-    unsigned int allCups3rd[3]; /* 0x54, per cc class */
-    unsigned int allCupsFinal[3]; /* 0x60, per cc class */
-} PlayStats;
+#include "game/types/PlayStats.h"
 
-extern PlayStats PlayStats_bss_805AC2E0;
+extern PlayStats g_playStats;
 extern unsigned char g_playStatsEnabled; /* stats enabled */
 extern int g_playStatsFinishRank;
 extern int g_playStatsSinglePlayJoins;
@@ -36,8 +22,8 @@ extern int g_roundIndex;
 
 #define PLAYSTATS_INC(field)                       \
     do {                                           \
-        if (++PlayStats_bss_805AC2E0.field > PLAYSTATS_MAX) { \
-            PlayStats_bss_805AC2E0.field = PLAYSTATS_MAX;    \
+        if (++g_playStats.field > PLAYSTATS_MAX) { \
+            g_playStats.field = PLAYSTATS_MAX;    \
         }                                          \
     } while (0)
 
@@ -194,7 +180,7 @@ void PlayStats_IncCoinInserted(void)
 
 void PlayStats_AddTotalPlaySeconds(unsigned int seconds)
 {
-    if ((PlayStats_bss_805AC2E0.totalPlaySeconds += seconds) > PLAYSTATS_MAX) {
-        PlayStats_bss_805AC2E0.totalPlaySeconds = PLAYSTATS_MAX;
+    if ((g_playStats.totalPlaySeconds += seconds) > PLAYSTATS_MAX) {
+        g_playStats.totalPlaySeconds = PLAYSTATS_MAX;
     }
 }

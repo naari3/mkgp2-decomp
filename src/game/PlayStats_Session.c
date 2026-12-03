@@ -3,15 +3,7 @@
  * 0x8008DC70..0x8008DE60.
  */
 
-typedef struct PlayStatsTimes {
-    unsigned int totalPlaySeconds; /* 0x00 */
-    unsigned int sessionSeconds; /* 0x04 */
-    unsigned int pad08;
-    unsigned int coinsInserted; /* 0x0C */
-    unsigned int creditsAdded; /* 0x10 */
-    unsigned int pad14[14];
-    unsigned int grandPrixSeconds; /* 0x4C */
-} PlayStatsTimes;
+#include "game/types/PlayStats.h"
 
 typedef struct BackupShadow {
     unsigned char pad000[0x280];
@@ -19,7 +11,7 @@ typedef struct BackupShadow {
     unsigned int creditsAdded;
 } BackupShadow;
 
-extern PlayStatsTimes PlayStats_bss_805AC2E0;
+extern PlayStats g_playStats;
 extern BackupShadow g_backupData;
 extern void *g_playStatsClock; /* daily clock */
 extern unsigned char g_playSessionActive; /* session active */
@@ -51,9 +43,9 @@ int PlayStats_TickActiveSessionSeconds(void)
         return 0;
     }
     delta = DailyClock_GetCurrentSeconds(g_playStatsClock) - g_playSessionStartSeconds;
-    PlayStats_bss_805AC2E0.sessionSeconds += delta;
+    g_playStats.sessionSeconds += delta;
     if (g_gameMode == 0) {
-        PlayStats_bss_805AC2E0.grandPrixSeconds += delta;
+        g_playStats.grandPrixSeconds += delta;
     }
     OperationClock_Commit();
     return g_playSessionStartSeconds = DailyClock_GetCurrentSeconds(g_playStatsClock);
@@ -68,9 +60,9 @@ int PlayStats_EndPlaySession(void)
     }
     PlayStats_AccumulateFinishByRank();
     delta = DailyClock_GetCurrentSeconds(g_playStatsClock) - g_playSessionStartSeconds;
-    PlayStats_bss_805AC2E0.sessionSeconds += delta;
+    g_playStats.sessionSeconds += delta;
     if (g_gameMode == 0) {
-        PlayStats_bss_805AC2E0.grandPrixSeconds += delta;
+        g_playStats.grandPrixSeconds += delta;
     }
     OperationClock_Commit();
     g_playStatsSinglePlayJoins = 0;
@@ -99,14 +91,14 @@ int PlayStats_BeginPlaySession(void)
 
 void PlayStats_PublishCoinCreditShadow(void)
 {
-    g_backupData.coinsInserted = PlayStats_bss_805AC2E0.coinsInserted;
-    g_backupData.creditsAdded = PlayStats_bss_805AC2E0.creditsAdded;
+    g_backupData.coinsInserted = g_playStats.coinsInserted;
+    g_backupData.creditsAdded = g_playStats.creditsAdded;
     Backup_PublishShadowCopy_Inline();
 }
 
 int PlayStats_PublishStatsBlockShadow(void)
 {
-    PlayStats_CopyStatsBlock((char *)&g_backupData + 0x274, &PlayStats_bss_805AC2E0);
+    PlayStats_CopyStatsBlock((char *)&g_backupData + 0x274, &g_playStats);
     Backup_PublishShadowCopy_Inline();
     return 1;
 }
