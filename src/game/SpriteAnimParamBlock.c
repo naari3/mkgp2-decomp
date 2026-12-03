@@ -20,7 +20,7 @@
  * on). In Reload the flush and template-copy loops are inline helpers; the
  * copy loop is a flat 50-element loop that CW unrolls 5x (ctr=10), which
  * leaves the dead `li r4,0` / `addi r4,r4,4` index update seen in the
- * target (the same fragment appears in fn_8023F320 /
+ * target (the same fragment appears in SpriteAnimHandle_Create /
  * SpriteGroup_CreateOrInit). Inlining the flush loop also gives the
  * target's i=r31 / cursor=r30 register assignment.
  */

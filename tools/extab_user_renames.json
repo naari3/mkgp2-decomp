@@ -194,25 +194,25 @@
     "__dt__16AIOwn<8AIDriver>Fv": "dtor_80052C48"
   },
   "src/game/clFlowRoulette.cpp": {
-    "@318": "@etb_80014720",
-    "@319": "@eti_80027E6C",
-    "@390": "@etb_80014728",
-    "@391": "@eti_80027E78",
-    "@414": "@etb_80014730",
-    "@415": "@eti_80027E84",
-    "@470": "@etb_80014738",
-    "@471": "@eti_80027E90",
-    "@538": "@etb_80014740",
-    "@539": "@eti_80027E9C",
-    "@719": "@etb_80014768",
-    "@720": "@eti_80027EA8",
-    "@727": "@etb_80014804",
-    "@728": "@eti_80027EB4",
+    "@329": "@etb_80014720",
+    "@330": "@eti_80027E6C",
+    "@401": "@etb_80014728",
+    "@402": "@eti_80027E78",
+    "@425": "@etb_80014730",
+    "@426": "@eti_80027E84",
+    "@481": "@etb_80014738",
+    "@482": "@eti_80027E90",
+    "@549": "@etb_80014740",
+    "@550": "@eti_80027E9C",
+    "@730": "@etb_80014768",
+    "@731": "@eti_80027EA8",
+    "@738": "@etb_80014804",
+    "@739": "@eti_80027EB4",
     "CommitSlotAnim__14clFlowRouletteFii": "clFlowItemSelect_CommitSlotAnim",
     "__RTTI__13clFlowProcess": "clFlowItemSelect_data_806CFE1C",
-    "@293": "clFlowItemSelect_data_8049B13C",
-    "@292": "clFlowRoulette",
-    "@294": "lbl_8039B3E4",
+    "@304": "clFlowItemSelect_data_8049B13C",
+    "@303": "clFlowRoulette",
+    "@305": "lbl_8039B3E4",
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
     "__dt__15SpritePairOwnerFv": "SpritePairOwner_dtor",
@@ -4201,8 +4201,8 @@
   "src/game/clCSPartsContPlayerBT.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__10SpriteAnimFi": "fn_8023F320",
-    "__dt__10SpriteAnimFv": "SpriteAnimHandle_Destroy"
+    "__ct__16SpriteAnimHandleFi": "SpriteAnimHandle_Create",
+    "__dt__16SpriteAnimHandleFv": "SpriteAnimHandle_Destroy"
   },
   "src/game/clCSSceneAccoladeTA.cpp": {
     "DrawResultSprite__Fifffii": "Draw2D_SpriteAlpha",
@@ -7277,8 +7277,7 @@
     "@177": "@etb_8000F2F8",
     "@178": "@eti_80025A00"
   },
-  "src/game/mapeffect/EffectFA_Ctor.cpp": {
-    "__ct__11MapEffectFAFv": "fn_8016FA50",
+  "src/game/mapeffect/MapEffectFA.cpp": {
     "__ct__10clNormal3DFPCvi": "clNormal3D_Construct",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
@@ -7778,7 +7777,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
-    "__ct__16SpriteAnimHandleFi": "fn_8023F320"
+    "__ct__16SpriteAnimHandleFi": "SpriteAnimHandle_Create"
   },
   "src/game/SpriteGroupCreate.cpp": {
     "__nw__FUl": "Alloc",
@@ -9228,7 +9227,7 @@
     "__RTTI__16clMapEffectParts": "data_804911C4_data_806CFA98",
     "__ct__10clNormal3DFPvi": "clNormal3D_Construct",
     "__ct__8GrowAnimFP13DListQuadInfoi": "ZoneList_ctor",
-    "__ct__7GrowSubFv": "fn_8016FA50",
+    "__ct__7GrowSubFv": "__ct__11MapEffectFAFv",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },

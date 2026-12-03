@@ -10,10 +10,15 @@ void Sprite_Destroy(Sprite *, int);
 void MemoryManager_TimedFree(void *);
 void SpriteAnim_SetFlag(Sprite *, int);
 }
+/* A Sprite with a cached copy of its animation parameters (0xCC bytes):
+ * keys are the values to show, params what the sprite has now; Flush pushes
+ * the changed ones. Constructor SpriteAnimHandle_Create, deleting destructor
+ * SpriteAnimHandle_Destroy. */
 struct SpriteAnimHandle {
     Sprite *sprite;
     short keys[50];
     short params[50];
+    ~SpriteAnimHandle();
 #ifndef SPRITE_HANDLE_OUTLINE
     SpriteAnimHandle(int resource) : sprite(0) {
         sprite = new Sprite(resource, 1, 0);
