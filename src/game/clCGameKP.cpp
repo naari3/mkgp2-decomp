@@ -195,7 +195,6 @@ extern void VisualEffectHolder_Dtor(void *, int);
 extern void clRom_PurgeAll(void);
 extern void KartPreview_dtor(void *, int);
 extern void DestroyRumbleController(void);
-extern void DebrisBurst_Destroy(void *, int);
 extern void __dt__12EffectHandleFv(void *, int);
 extern void HudManager_dtor(void *, int);
 extern void *g_raceCamera;
@@ -474,7 +473,7 @@ struct ShotVec {
 #include "game/types/clJobRunner.h"
 struct InputCmd; struct TornadoEffect; struct KPRival; struct KPShell;
 struct LakituStart; struct CourseEnvironment; struct ChallengeGoalCamera;
-struct HUD; struct DebrisBurst; struct DemoVfx; struct KPCourseData; struct clCGameKPCoin;
+struct HUD; struct CastleDebris; struct DemoVfx; struct KPCourseData; struct clCGameKPCoin;
 struct KartAudioChannel;
 struct KartDriver {
     char pad0[0x238];
@@ -1918,7 +1917,7 @@ struct KPRival {
 #include "game/types/HUD.h"
 #include "game/types/WeatherSystem.h"
 #include "game/types/EffectHandle.h"
-struct DebrisBurst { char data[0x10]; DebrisBurst(); };
+#include "game/types/CastleDebris.h"
 #include "game/types/DemoVfx.h"
 
 
@@ -2038,7 +2037,7 @@ clCGameKP::clCGameKP() {
     }
     shellSet = (CoinShellSet *)new KPShell(rival->x164, course->speed);
     koopa = new BossKoopa(course->koopaA, course->koopaB);
-    debris = new DebrisBurst;
+    debris = new CastleDebris;
     demoVfx = new DemoVfx;
     defeatDemo = new DefeatDemo;
     lavaJointA = CourseEnvironment_ResolveJointInSlot0(env, s_lavaJoint1);
@@ -2319,7 +2318,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     HudManager_dtor(hud, 1);
     CoinShellSet_Delete(shellSet);
     delete koopa;
-    DebrisBurst_Destroy(debris, 1);
+    delete debris;
     delete demoVfx;
     delete defeatDemo;
     ItemObjectManager_Reset();

@@ -695,7 +695,8 @@
   },
   "src/game/DebrisBurst.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
-    "__ct__11DebrisBurstFv": "DebrisBurst_ctor"
+    "__ct__12CastleDebrisFv": "DebrisBurst_ctor",
+    "__dt__12CastleDebrisFv": "DebrisBurst_Destroy"
   },
   "src/game/LavaSplash.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -4664,7 +4665,8 @@
     "__ct__16KartAudioChannelFiiiii": "KartAudioChannel_Init",
     "__ct__7KPRivalFiPv": "KartPreview_ctor",
     "__ct__3HUDFi": "HUD_Init",
-    "__ct__11DebrisBurstFv": "DebrisBurst_ctor",
+    "__ct__12CastleDebrisFv": "DebrisBurst_ctor",
+    "__dt__12CastleDebrisFv": "DebrisBurst_Destroy",
     "__ct__13WeatherSystemFUc": "WeatherSystem_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"

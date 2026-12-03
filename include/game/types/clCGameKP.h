@@ -3,7 +3,7 @@
 
 #include "game/types/clCGame.h"
 
-struct BossKoopa; struct ChallengeGoalCamera; struct CoinHsdObj; struct CoinJObj; struct CoinShellSet; struct CoinVObj; struct CourseEnvironment; struct DebrisBurst; struct DefeatDemo; struct DemoVfx; struct HUD; struct InputCmd; struct KPCourseData; struct KPRival; struct KartAudioChannel; struct KartDriver; struct LakituStart; struct TornadoEffect; struct clCGameCoinBase; struct clCGameKPCoin; struct clCamera; struct clJobRunner;
+struct BossKoopa; struct ChallengeGoalCamera; struct CoinHsdObj; struct CoinJObj; struct CoinShellSet; struct CoinVObj; struct CourseEnvironment; struct CastleDebris; struct DefeatDemo; struct DemoVfx; struct HUD; struct InputCmd; struct KPCourseData; struct KPRival; struct KartAudioChannel; struct KartDriver; struct LakituStart; struct TornadoEffect; struct clCGameCoinBase; struct clCGameKPCoin; struct clCamera; struct clJobRunner;
 
 /* The Koopa coin challenge (src/game/clCGameKP.cpp). The destructor is declared first, so it is the key function. */
 struct clCGameKP : clCGame {
@@ -25,7 +25,7 @@ struct clCGameKP : clCGame {
     CoinHsdObj *lights;         /* 0x64 */
     HUD *hud;                   /* 0x68 */
     BossKoopa *koopa;           /* 0x6C */
-    DebrisBurst *debris;        /* 0x70 */
+    CastleDebris *debris;        /* 0x70 */
     DemoVfx *demoVfx;           /* 0x74 */
     DefeatDemo *defeatDemo;     /* 0x78 */
     unsigned char active;       /* 0x7C */
