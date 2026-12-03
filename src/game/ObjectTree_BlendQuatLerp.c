@@ -2,52 +2,43 @@
  * third one.  Position and scale are linearly interpolated; the rotation is
  * lerped along the shorter arc (src's quaternion is compared against dst's
  * and dst's is negated when the sum is shorter than the difference). */
-typedef struct Quaternion {
-    float x, y, z, w;
-} Quaternion;
-
-typedef struct HSD_JObj {
-    unsigned char pad00[0x1C];
-    Quaternion rotation; /* 0x1C */
-    float scale[3];      /* 0x2C */
-    float position[3];   /* 0x38 */
-} HSD_JObj;
+#include "game/types/HSD_JObj.h"
 
 extern const float lbl_806D2344; /* 1.0f */
 extern const char lbl_806D2348[7];
 extern const char lbl_806D2350[5];
 extern void __assert(const char *file, int line, const char *expression);
-extern void PSQUATAdd(const Quaternion *p, const Quaternion *q, Quaternion *r);
-extern void PSQUATSubtract(const Quaternion *p, const Quaternion *q, Quaternion *r);
-extern float PSQUATDotProduct(const Quaternion *p, const Quaternion *q);
-extern void C_QUATLerp(const Quaternion *p, const Quaternion *q, Quaternion *r, float t);
+extern void PSQUATAdd(const Quat *p, const Quat *q, Quat *r);
+extern void PSQUATSubtract(const Quat *p, const Quat *q, Quat *r);
+extern float PSQUATDotProduct(const Quat *p, const Quat *q);
+extern void C_QUATLerp(const Quat *p, const Quat *q, Quat *r, float t);
 
-static inline void HSD_JObjGetRotation(HSD_JObj *jobj, Quaternion *quat)
+static inline void HSD_JObjGetRotation(HSD_JObj *jobj, Quat *quat)
 {
     if (jobj == 0) {
         __assert(lbl_806D2348, 0x2DD, lbl_806D2350);
     }
-    quat->x = jobj->rotation.x;
-    quat->y = jobj->rotation.y;
-    quat->z = jobj->rotation.z;
-    quat->w = jobj->rotation.w;
+    quat->x = jobj->rotate.x;
+    quat->y = jobj->rotate.y;
+    quat->z = jobj->rotate.z;
+    quat->w = jobj->rotate.w;
 }
 
 #pragma exceptions on
 void ObjectTree_BlendQuatLerp(void *object, HSD_JObj *src, HSD_JObj *dst,
                               HSD_JObj *blend, float weight)
 {
-    Quaternion q0;
-    Quaternion q1;
-    Quaternion tmp;
+    Quat q0;
+    Quat q1;
+    Quat tmp;
     float diff;
 
-    blend->position[0] = src->position[0] * (lbl_806D2344 - weight) + dst->position[0] * weight;
-    blend->position[1] = src->position[1] * (lbl_806D2344 - weight) + dst->position[1] * weight;
-    blend->position[2] = src->position[2] * (lbl_806D2344 - weight) + dst->position[2] * weight;
-    blend->scale[0] = src->scale[0] * (lbl_806D2344 - weight) + dst->scale[0] * weight;
-    blend->scale[1] = src->scale[1] * (lbl_806D2344 - weight) + dst->scale[1] * weight;
-    blend->scale[2] = src->scale[2] * (lbl_806D2344 - weight) + dst->scale[2] * weight;
+    blend->translate.x = src->translate.x * (lbl_806D2344 - weight) + dst->translate.x * weight;
+    blend->translate.y = src->translate.y * (lbl_806D2344 - weight) + dst->translate.y * weight;
+    blend->translate.z = src->translate.z * (lbl_806D2344 - weight) + dst->translate.z * weight;
+    blend->scale.x = src->scale.x * (lbl_806D2344 - weight) + dst->scale.x * weight;
+    blend->scale.y = src->scale.y * (lbl_806D2344 - weight) + dst->scale.y * weight;
+    blend->scale.z = src->scale.z * (lbl_806D2344 - weight) + dst->scale.z * weight;
 
     HSD_JObjGetRotation(src, &q0);
     HSD_JObjGetRotation(dst, &q1);
@@ -60,5 +51,5 @@ void ObjectTree_BlendQuatLerp(void *object, HSD_JObj *src, HSD_JObj *dst,
         q1.z = -q1.z;
         q1.w = -q1.w;
     }
-    C_QUATLerp(&q0, &q1, &blend->rotation, weight);
+    C_QUATLerp(&q0, &q1, &blend->rotate, weight);
 }
