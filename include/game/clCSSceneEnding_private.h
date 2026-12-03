@@ -2,37 +2,15 @@
 #define CLCSSCENEENDING_PRIVATE_H
 #include "game/FlowScene.h"
 #include "game/PlayerDataProgressPrivate.h"
-struct ResultPart {
-    virtual ~ResultPart();
-    virtual void Update(); virtual void Draw(); virtual unsigned char IsFinished();
-};
-struct ResultDialog : ResultPart { char data[0xe8-4]; ResultDialog(int); };
+#include "game/types/clCSSceneEnding.h"
+/* The message task's sprite (resource 0x99). */
 struct ResultParamsSprite {
     char data[0x30];
     ResultParamsSprite();
 };
-#include "game/types/SpriteHolder.h"
-struct ResultInnerModel { char data[0x48]; ResultInnerModel(int); };
-#include "game/types/ConfettiField.h"
-struct ResultAward : ResultPart {
-    virtual void key();
-    int idx, timer, phase;
-    unsigned char done; char pad11[3];
-    ResCtrl resource;
-    SpriteHolder sprite;
-    ResultAward(int);
-};
-struct ResultIntro : ResultPart {
-    virtual void key();
-    int idx, sound; unsigned char soundStarted; char padd[3];
-    int stage; float timer; unsigned char on; char pad19[3];
-    ConfettiField *confetti; ResultInnerModel *model; void *sprite;
-    ResCtrl inner,fade;
-    ResultIntro(int);
-};
-struct ResultSequence {
-    void *__vt__9clCGameKP;
-    unsigned char done; char pad5[3]; int idx,state;
-    ResultPart *part;
+/* The podium of the accolade task (a clCSPartsPlatform, 0x48 bytes). */
+struct ResultInnerModel : clCSPartsInerface {
+    char data[0x48 - 0x18];
+    ResultInnerModel(int);
 };
 #endif

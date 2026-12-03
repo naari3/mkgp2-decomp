@@ -151,15 +151,15 @@ extern s32 AmUart_Update(void);
 extern void AmUart_CloseAll(void);
 extern void AmUart_Init(void);
 
-extern JvsMgr amjvs_bss_806910B8;
-#define Mgr amjvs_bss_806910B8
+extern JvsMgr g_amJvs;
+#define Mgr g_amJvs
 
-extern s16 amjvs_nm3_bss_806D1E30[4];
-extern u32 amjvs_nm7_bss_806D1E38;
-extern u32 amjvs_nm7_bss_806D1E3C;
-#define CoinBuf amjvs_nm3_bss_806D1E30
-#define InitNode amjvs_nm7_bss_806D1E38
-#define InitTimer amjvs_nm7_bss_806D1E3C
+extern s16 g_amJvsCoinBuf[4];
+extern u32 g_amJvsInitNode;
+extern u32 g_amJvsInitTimer;
+#define CoinBuf g_amJvsCoinBuf
+#define InitNode g_amJvsInitNode
+#define InitTimer g_amJvsInitTimer
 
 s32 AmJvs_SetGpOut(s32 node, u8 n, u8* data);
 s32 AmJvs_SetGpOutNoLock(s32 node, u8 n, u8* data);
