@@ -18,7 +18,8 @@ extern void Mtx44_Translate(float *m, float *src, Vec *v);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float *src);
 extern void TripleBladeRing_SetWorldYaw(unsigned char *e, void *mtx, float yaw);
 extern void SpriteSlot_Container_Free(ItemObject *self);
-extern unsigned char lbl_805DF3D0[];
+#include "game/types/CameraView.h"
+extern CameraView lbl_805DF3D0;
 extern float lbl_806D6BF0;
 extern float lbl_806D6BF4;
 
@@ -27,7 +28,7 @@ void Item_Tick_Magnet(ItemObject *self)
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     Vec pos;
     float m[16];
-    unsigned char *cam;
+    Vec *cam;
 
     switch (self->state) {
     case 0:
@@ -39,7 +40,7 @@ void Item_Tick_Magnet(ItemObject *self)
         self->state = 1;
     case 1:
         GabyouItem_BuildLocalTransformFromHandJoint(lbl_806D6BF4, lbl_806D6BF0, lbl_806D6BF4, self, 1);
-        cam = lbl_805DF3D0 + 0x80;
+        cam = &lbl_805DF3D0.eye;
         self->rotation.x = Vec3_PitchTo(cam, &self->position);
         self->rotation.y = Vec3_HorizontalYawTo(cam, &self->position);
         Matrix4_Identity(m);

@@ -35,7 +35,8 @@ extern void Vec3_Subtract_DestFirst(Vec *dst, Vec *a, Vec *b);
 
 extern void KartFx_BoostChargeIconTick(DrawEffect *e);
 extern void KartFx_DriftSparkParticleTick(DrawEffect *e);
-extern unsigned char lbl_805DF3D0[];
+#include "game/types/CameraView.h"
+extern CameraView lbl_805DF3D0;
 
 #pragma exceptions on
 #pragma use_lmw_stmw on
@@ -59,7 +60,7 @@ void KartFx_MasterTick(DrawEffect *self)
     case 1:
         bus = fx->kart->itemBus;
         Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetKartRootMtx(fx->kart));
-        Mtx44_Inverse_GaussJordan(mtx, lbl_805DF3D0);
+        Mtx44_Inverse_GaussJordan(mtx, lbl_805DF3D0.world);
         Mtx44_TransformVec3(&fx->viewPos, mtx, self->pos);
         fx->viewDist = Vec3_Magnitude_Wrapper(&fx->viewPos);
         Vec3_Subtract_DestFirst(&fx->travel, &self->pos, &fx->prevRoot);

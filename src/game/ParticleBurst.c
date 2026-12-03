@@ -157,12 +157,13 @@ extern void clDrawMan_AddSorted_NoDepthBias(void *mgr, void (*fn)(DrawEffect *),
                                             float x, float y, float z, float bias);
 extern void *g_drawManager;
 extern PBVec3 ParticleBurst_DrawCb_rodata_803292C8;
-extern float lbl_805DF3D0[];
+#include "game/types/CameraView.h"
+extern CameraView lbl_805DF3D0;
 
 
 void ParticleBurst_DrawCb(DrawEffect *self) {
     PBVec3 p = ParticleBurst_DrawCb_rodata_803292C8;
-    p = Mtx44_TransformVec3(lbl_805DF3D0, p);
+    p = Mtx44_TransformVec3(&lbl_805DF3D0.world[0][0], p);
     clDrawMan_AddSorted_NoDepthBias(g_drawManager == 0 ? 0 : g_drawManager,
                                     ParticleBurst_Draw, self, p.x, p.y, p.z,
                                     lbl_806D5034);
