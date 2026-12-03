@@ -423,26 +423,7 @@ extern "C" const Vec3 SuikaBall_Render_rodata_803579F4[4][2] = {
 
 #include "game/singleton.h"
 
-union GXFifoPipe {
-    unsigned char u8;
-    unsigned short u16;
-    unsigned int u32;
-    float f32;
-};
-#include "game/types/at_address.h"
-volatile GXFifoPipe GXWGFifo AT_ADDRESS(0xCC008000);
-
-static inline void GXPosition3f32(float x, float y, float z)
-{
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y;
-    GXWGFifo.f32 = z;
-}
-
-static inline void GXColor1u32(unsigned int c)
-{
-    GXWGFifo.u32 = c;
-}
+#include <dolphin/gx/GXVert.h>
 
 static inline int HSD_JObjMtxIsDirty(HSD_JObj *jobj)
 {
