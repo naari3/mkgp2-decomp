@@ -6849,86 +6849,19 @@ game/clsound/ClSound_InitSoundSystem.c:
 	.text       start:0x8019397C end:0x80194108
 	.bss        start:0x80677F40 end:0x80678718
 
-game/clstream/SoundHeap_Free.c:
-	extab       start:0x80012304 end:0x8001230C
-	extabindex  start:0x80027200 end:0x8002720C
-	.text       start:0x80194108 end:0x80194130
+game/clstream/SoundHeap.c:
+	extab       start:0x80012304 end:0x80012314
+	extabindex  start:0x80027200 end:0x80027218
+	.text       start:0x80194108 end:0x80194184
 
-game/clstream/SoundHeap_Alloc.c:
-	extab       start:0x8001230C end:0x80012314
-	extabindex  start:0x8002720C end:0x80027218
-	.text       start:0x80194130 end:0x80194158
-
-game/clstream/ClampU8.c:
-	.text       start:0x80194158 end:0x80194184
-
-game/clstream/ClStream_FillCallback.c:
-	.text       start:0x80194184 end:0x80194214
-
-game/clstream/ClStream_UpdateAll.c:
-	extab       start:0x80012314 end:0x8001231C
-	extabindex  start:0x80027218 end:0x80027224
-	.text       start:0x80194214 end:0x801948C0
+game/clstream/ClStream.c:
+	extab       start:0x80012314 end:0x80012354
+	extabindex  start:0x80027218 end:0x80027278
+	.text       start:0x80194184 end:0x801954F4
 	.rodata     start:0x8037D178 end:0x8037D1CC
 
 game/autodata/rodata_8037D1CC.c:
 	.rodata     start:0x8037D1CC end:0x8037D21C
-
-game/clstream/ClStream_FillChunk.c:
-	extab       start:0x8001231C end:0x80012324
-	extabindex  start:0x80027224 end:0x80027230
-	.text       start:0x801948C0 end:0x80194A9C
-
-game/clstream/ClStream_IsActive.c:
-	.text       start:0x80194A9C end:0x80194AE0
-
-game/clstream/ClStream_SetVolume.c:
-	.text       start:0x80194AE0 end:0x80194B8C
-
-game/clstream/ClStream_Stop.c:
-	extab       start:0x80012324 end:0x8001232C
-	extabindex  start:0x80027230 end:0x8002723C
-	.text       start:0x80194B8C end:0x80194CEC
-
-game/clstream/ClStream_FadeOut.c:
-	extab       start:0x8001232C end:0x80012334
-	extabindex  start:0x8002723C end:0x80027248
-	.text       start:0x80194CEC end:0x80194DD8
-
-game/clstream/ClStream_PlayStereo.c:
-	extab       start:0x80012334 end:0x8001233C
-	extabindex  start:0x80027248 end:0x80027254
-	.text       start:0x80194DD8 end:0x80195050
-
-game/clstream/ClStream_PlayMono.c:
-	extab       start:0x8001233C end:0x80012344
-	extabindex  start:0x80027254 end:0x80027260
-	.text       start:0x80195050 end:0x801951B4
-
-game/clstream/ClStream_SetAttractMode.c:
-	.text       start:0x801951B4 end:0x801951CC
-
-game/clstream/ClStream_SetBus1Volume.c:
-	.text       start:0x801951CC end:0x801951E4
-
-game/clstream/ClStream_SetBus0Volume.c:
-	.text       start:0x801951E4 end:0x801951FC
-
-game/clstream/ClStream_SetAttractVolume.c:
-	.text       start:0x801951FC end:0x80195214
-
-game/clstream/ClStream_SetGameVolume.c:
-	.text       start:0x80195214 end:0x8019522C
-
-game/clstream/ClStream_Shutdown.c:
-	extab       start:0x80012344 end:0x8001234C
-	extabindex  start:0x80027260 end:0x8002726C
-	.text       start:0x8019522C end:0x801952EC
-
-game/clstream/ClStream_Init.c:
-	extab       start:0x8001234C end:0x80012354
-	extabindex  start:0x8002726C end:0x80027278
-	.text       start:0x801952EC end:0x801954F4
 
 game/objview/clWater.cpp:
 	extab       start:0x80012354 end:0x800123E8

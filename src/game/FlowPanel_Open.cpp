@@ -66,6 +66,6 @@ extern "C" unsigned char FlowPanel_Open(FlowPanel *self, const FlowPanelEntry *e
         FKSetSpritePos(self->labelB,lbl_8039FC60[0]+lbl_8039FC60[7]);
     }
     if (self->layout==13) self->icons[1]->SetScale(lbl_806DA1B0);
-    fn_801FE1D4();
+    UiSE_PanelOpen();
     return 1;
 }

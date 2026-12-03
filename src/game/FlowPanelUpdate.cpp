@@ -8,7 +8,7 @@ void SpriteAnim_Release(Sprite *);
 void Sprite_SetupAnim(Sprite *, int, int, int);
 void Sprite_SetAnimTime(Sprite *, float);
 unsigned char Sprite_AdvanceAnim(Sprite *, float);
-void fn_801FE1D0();
+void UiSE_PanelClose();
 unsigned char FlowPanel_Open(FlowPanel *, const FlowPanelEntry *);
 }
 static inline void ClosePanel(FlowPanel *self) {
@@ -29,7 +29,7 @@ static inline void ClosePanel(FlowPanel *self) {
         ResCtrl_Clear(self->icons[0]);
         ResCtrl_Clear(self->icons[2]);
         if (self->labelB) SpriteAnim_Release(self->labelB);
-        fn_801FE1D0();
+        UiSE_PanelClose();
     }
 }
 extern "C" void FlowPanel_Update(FlowPanel *self, unsigned char pressed) {

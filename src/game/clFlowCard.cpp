@@ -1299,11 +1299,11 @@ unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, siz
 #undef CARD_SYMBOL_TEXT_
 #endif
 unsigned char NameCheck_CardName(const unsigned short *name);
-void fn_801FE2B8(void);
+void UiSE_NameRejected(void);
 void PlayNameDecideSE(void);
 }
 
-extern "C" void fn_801FE2DC(void);
+extern "C" void UiSE_Backspace(void);
 
 /* fakematch (hand, regalloc_patterns 98): the key-move block is an inline member
  * whose only locals are dx and btn, so that both are frontend temps numbered
@@ -2250,7 +2250,7 @@ void NameEntry::Commit() {
         for (int i = 0; i < 6; i++) {
             name.Back();
         }
-        fn_801FE2B8();
+        UiSE_NameRejected();
         return;
     }
     if (n >= 5) {
@@ -2316,7 +2316,7 @@ void NameEntry::Update() {
                 break;
             case 4:
                 name.Back();
-                fn_801FE2DC();
+                UiSE_Backspace();
                 break;
             case 5:
                 Commit();
@@ -2329,7 +2329,7 @@ void NameEntry::Update() {
     if (state == 1 || state == 3) {
         if (GetInput()->held == 2) {
             name.Back();
-            fn_801FE2DC();
+            UiSE_Backspace();
         }
     }
     timeLeft -= 0.016666668f;
