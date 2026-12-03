@@ -105,7 +105,7 @@ int VSMode_SeedRandomItemSequence(int, int, int);
 int GetDisplayBufferIndex();
 int RaceSlot_InitSlot(int, int, int, int, int);
 int RaceSlot_SetItemSlotByte(int, int, unsigned char);
-void SetKartVariant(int); void fn_801DC870(int);
+void SetKartVariant(int); void SetTableVariant(int);
 void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 int WrapInRange(int, int, int);
 int CupRoundTable_GetCourse(void *, int, int);
@@ -200,9 +200,9 @@ clEzTop::~clEzTop() {
     g_rendererGateFlag = gate != 0;
     SetKartVariant(kart);
     g_namCamFlag = 1;
-    if (selection == 0) { lbl_806D12C0 = 0; lbl_806D12C0 = 1; fn_801DC870(1); }
-    else if (selection == 1) { lbl_806D12C0 = 0; fn_801DC870(0); }
-    else { lbl_806D12C0 = 0; lbl_806D12C0 = 1; fn_801DC870(2); }
+    if (selection == 0) { lbl_806D12C0 = 0; lbl_806D12C0 = 1; SetTableVariant(1); }
+    else if (selection == 1) { lbl_806D12C0 = 0; SetTableVariant(0); }
+    else { lbl_806D12C0 = 0; lbl_806D12C0 = 1; SetTableVariant(2); }
     g_playerData.variant = character;
     SpriteHandle_ResetAll(); clRom_PurgeAll();
 }

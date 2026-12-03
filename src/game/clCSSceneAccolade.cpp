@@ -88,7 +88,7 @@ extern const float lbl_806D6DE4;
 extern const float lbl_806D6DE8;
 extern int g_gameMode;
 void RumbleUpdate(void);
-void fn_801678FC(int layer, float r, float g, float b, float a);
+void DrawScreenFill(int layer, float r, float g, float b, float a);
 void SpritePairOwner_dtor(void *p, int flag);
 unsigned char *RoundResult_GetInstance(void);
 extern void HSD_StateInvalidate(int n);
@@ -179,7 +179,7 @@ void SpriteAnim_SetFlag(void *sprite, int flag);
 int PlayerData_GetCupRank(void *pd, int cc, int cup);
 void PlayerData_AllCupsCleared3rd(PlayerData *pd, int cc);
 unsigned char PlayerData_HasItem(PlayerData *pd, int item, int flag);
-void fn_801DC870(int mode);
+void SetTableVariant(int mode);
 int CardReward_GetItem(void);
 unsigned char VsBonus_IsEnabled(void);
 unsigned char has_title_changed(void);
@@ -876,7 +876,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
                     titleEarned = 1;
                 }
             } else {
-                fn_801DC870(1);
+                SetTableVariant(1);
             }
             break;
         case 2:
@@ -902,7 +902,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         ((GtFlowInfo *)RoundResult_GetInstance())->SetNext(g_cupId, g_roundIndex + 1);
         g_continueChosen = 1;
         lbl_806D17F2 = 1;
-        fn_801DC870(2);
+        SetTableVariant(2);
     }
     if (cupCleared) {
         coinPanel = (VObj14F *)new clCSPartsChallenge;
@@ -1127,7 +1127,7 @@ void clCSSceneAccolade::Update() {
             SoundMgr_Play(0x1F);
             self->fanfareOn = 1;
         }
-        fn_801678FC(6, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, lbl_806D7E2C - self->t / lbl_806D7E40);
+        DrawScreenFill(6, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, lbl_806D7E2C - self->t / lbl_806D7E40);
         if (self->t >= lbl_806D7E40) {
             self->state = 1;
             self->t = lbl_806D7E30;
@@ -1239,7 +1239,7 @@ void clCSSceneAccolade::Update() {
         self->titleScene->v10();
         self->titleScene->v14();
         if (self->titleScene->f4 == 1) {
-            fn_801678FC(7, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, lbl_806D7E2C);
+            DrawScreenFill(7, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, lbl_806D7E2C);
             self->state = 18;
             self->done = 1;
             self->t = lbl_806D7E30;
@@ -1309,7 +1309,7 @@ void clCSSceneAccolade::Update() {
         self->resultStage->Update();
         self->resultStage->Draw();
         self->coinPanel->v14();
-        fn_801678FC(7, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, self->t / lbl_806D7E40);
+        DrawScreenFill(7, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, self->t / lbl_806D7E40);
         self->titleFade = self->t / lbl_806D7E40;
         if (self->t >= lbl_806D7E40) {
             self->state = 18;
@@ -1328,7 +1328,7 @@ void clCSSceneAccolade::Update() {
             self->titleScene->v10();
             self->titleScene->v14();
         }
-        fn_801678FC(7, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, self->t / lbl_806D7E40);
+        DrawScreenFill(7, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, self->t / lbl_806D7E40);
         if (self->t >= lbl_806D7E40) {
             self->state = 18;
             self->done = 1;
@@ -1419,7 +1419,7 @@ void clCSSceneAccolade::Draw()
             }
         }
     }
-    fn_801678FC(0, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, self->titleFade);
+    DrawScreenFill(0, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, self->titleFade);
     if (self->updated == 1) {
         self->platform->Render();
         ConfettiField_Draw(self->confetti);

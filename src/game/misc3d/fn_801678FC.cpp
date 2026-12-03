@@ -2,7 +2,7 @@
 extern "C" {
 extern const float lbl_806D89E8, lbl_806D89EC, lbl_806D8A04, lbl_806D8A08, lbl_806D8A0C, lbl_806D8A10;
 void SpriteHandle_DrawOnce(ResCtrl *, void *);
-void fn_801678FC(void *dst, float red, float green, float blue, float alpha) {
+void DrawScreenFill(void *dst, float red, float green, float blue, float alpha) {
     ResCtrl r;
     r.mode = 2;
     r.SetSize(lbl_806D89E8, lbl_806D89EC);

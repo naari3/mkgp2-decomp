@@ -728,5 +728,5 @@ void clCSPartsGetTitle::Draw() {
         for (j = 0; j < 2; j++) TextRenderer_Draw(mgr, texts[j], 6);
     }
     if (detail) ChoicePanel_Draw(detail);
-    fn_801678FC(7, 0.0f, 0.0f, 0.0f, alpha);
+    DrawScreenFill(7, 0.0f, 0.0f, 0.0f, alpha);
 }

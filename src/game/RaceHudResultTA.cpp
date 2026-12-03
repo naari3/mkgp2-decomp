@@ -238,7 +238,7 @@ void clCSResultTA::Update() {
     case 1:
         a = 1.0f - self->timer / 30.0f;
         clCSResultTA_DrawRank(self, a);
-        fn_801678FC(self->layer, 0.0f, 0.0f, 0.0f, 0.5f * (1.0f - a));
+        DrawScreenFill(self->layer, 0.0f, 0.0f, 0.0f, 0.5f * (1.0f - a));
         if ((self->timer += 1.0f) >= 30.0f) {
             self->timer = 0.0f;
             if (self->ghostAppeared == 1) {
@@ -251,7 +251,7 @@ void clCSResultTA::Update() {
         }
         break;
     case 2:
-        fn_801678FC(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
+        DrawScreenFill(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
         if (self->ghostMsg == 0) {
             clCSPartsAppearGhost *m = new clCSPartsAppearGhost;
             self->ghostMsg = m;
@@ -281,7 +281,7 @@ void clCSResultTA::Update() {
         TaEntry *e;
         void *p;
         self->timer += 1.0f;
-        fn_801678FC(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
+        DrawScreenFill(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
         t = self->timer;
         x = 284.0f;
         if (t < 10.0f) {
@@ -310,7 +310,7 @@ void clCSResultTA::Update() {
     }
     case 4:
         self->timer += 1.0f;
-        fn_801678FC(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
+        DrawScreenFill(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
         t = self->timer;
         if (t < 7.0f) {
             x = 50.0f * (t / 7.0f) + 284.0f;
@@ -333,7 +333,7 @@ void clCSResultTA::Update() {
         if (0.0f == self->timer) {
             ReleaseResource(0x8AE);
         }
-        fn_801678FC(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
+        DrawScreenFill(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
         if ((self->timer += 1.0f) >= 600.0f || clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)) {
             self->finishState = 1;
             self->timer = 0.0f;

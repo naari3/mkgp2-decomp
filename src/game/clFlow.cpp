@@ -211,7 +211,7 @@ int VSMode_SeedRandomItemSequence(int,int,int);
 int GetDisplayBufferIndex();
 int RaceSlot_InitSlot(int, int, int, int, int);
 int RaceSlot_SetItemSlotByte(int, int, unsigned char);
-void SetKartVariant(int); void fn_801DC870(int);
+void SetKartVariant(int); void SetTableVariant(int);
 void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void MemoryManager_TimedFree(void *);
 void __dt__11clJobRunnerFv(void *, int);
