@@ -242,11 +242,11 @@ extern "C" int DemoRace_Tick(DemoRace *s) {
         s->heldItemFrames++;
     else s->heldItemFrames = 0;
     if (s->recording == 1) {
-        RecordedPlayer163 *p = (RecordedPlayer163 *)InputMgr_GetPlayer(GetInputManager(), 0);
-        s->inputs[s->inputIndex].steer = p->Steering();
-        s->inputs[s->inputIndex].pedal = p->Pedal();
-        s->inputs[s->inputIndex].brake = p->Brake();
-        s->inputs[s->inputIndex].buttons = p->Buttons(0xe3ff);
+        InputPlayer *p = InputMgr_GetPlayer(GetInputManager(), 0);
+        s->inputs[s->inputIndex].steer = p->GetSteering();
+        s->inputs[s->inputIndex].pedal = p->GetAccelerator();
+        s->inputs[s->inputIndex].brake = p->GetBrake();
+        s->inputs[s->inputIndex].buttons = p->GetPressed(0xe3ff);
     }
     float steer = s->inputs[s->inputIndex].steer;
     pedal = s->inputs[s->inputIndex].pedal;
