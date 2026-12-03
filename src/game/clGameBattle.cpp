@@ -41,7 +41,6 @@ static VsVec s_vsProj;
 static VsVec s_vsScissor;
 
 /* ==== clGameBattle::clGameBattle ==== */
-#define ProcessSystemTick ProcessSystemTick_p3
 #define g_gameMode g_gameMode_p3
 #define lbl_806D1050 lbl_806D1050_p3
 extern "C" {
@@ -80,7 +79,6 @@ clGameBattle::clGameBattle()
     BtMode_Init_data_806CF14C = -1;
     BtMode_Init_bss_806D130C = 0;
 }
-#undef ProcessSystemTick
 #undef g_gameMode
 #undef lbl_806D1050
 
@@ -577,14 +575,8 @@ clGameBattle::~clGameBattle() {
     }
 }
 /* ==== VSMode_FrameUpdate ==== */
-#define CObj_ApplyScissor CObj_ApplyScissor_p0
-#define CObj_LoadProjMatrix CObj_LoadProjMatrix_p0
-#define HSD_RandSeedPtr HSD_RandSeedPtr_p0
-#define InputMgr_GetPlayer InputMgr_GetPlayer_p0
-#define VfxSlotMgr_Update VfxSlotMgr_Update_p0
 #define g_carObjects g_carObjects_p0
 #define g_itemSelects g_itemSelects_p0
-#define g_playerRenderObj g_playerRenderObj_p0
 #define lbl_806D109C lbl_806D109C_p0
 #define g_itemBoxManager lbl_806D10D0_p0
 
@@ -1346,14 +1338,9 @@ int clGameBattle::Update()
     return -2;
 }
 #undef self
-#undef CObj_ApplyScissor
-#undef CObj_LoadProjMatrix
-#undef HSD_RandSeedPtr
-#undef InputMgr_GetPlayer
 #undef VfxSlotMgr_Update
 #undef g_carObjects
 #undef g_itemSelects
-#undef g_playerRenderObj
 #undef lbl_806D109C
 #undef g_itemBoxManager
 
