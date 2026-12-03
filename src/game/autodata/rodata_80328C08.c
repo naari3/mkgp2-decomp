@@ -12,7 +12,7 @@ extern void GameMode_StageSelect_Ctor();
 extern void GameMode_Title_Ctor();
 extern void MiniGame_CreateByCourseid();
 extern void OpenFullServiceMenu();
-extern void TrampolineTo_801ba110();
+extern void YamanaScene_Create();
 extern void VSModeIntro_Ctor();
 extern void VolumeCalibration_Ctor();
 extern void clMiyoshiCardCreate_Ctor();
@@ -76,7 +76,7 @@ void * const main_rodata_80328C94[63] = {
     (void *)clMiyoshiCardCreate_Ctor,
     (void *)&lbl_80328C20,
     (void *)0x10000,
-    (void *)TrampolineTo_801ba110,
+    (void *)YamanaScene_Create,
     (void *)&lbl_806D4F0C,
     0,
     (void *)DbgScene00_SpriteViewer_Ctor,

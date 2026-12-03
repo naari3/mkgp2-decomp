@@ -496,7 +496,7 @@
     "extabindex_Mtx34_Orthonormalize": "@eti_80020E64",
     "__ct__12clPlayCameraFPviPvPvUcUcUcf": "PlayCamera_Init",
     "__dt__6PCVec3Fv": "dtor_80036E40",
-    "__dt__8PCMtxBufFv": "dtor_80064CD4",
+    "__dt__8PCMtxBufFv": "PCMtxBuf_Dtor",
     "__dt__6PCSpinFv": "dtor_800617C8",
     "__dt__7PCShakeFv": "dtor_8006178C"
   },
@@ -647,6 +647,7 @@
     "__ct__19clCSSceneCardBrowseFv": "clCSSceneCardBrowse_ctor"
   },
   "src/game/CourseMarker.cpp": {
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "sModelName": "CourseMarker_data_806CF9D8",
     "sPaths": "CourseMarker_rodata_8036C8C0",
     "@1": "lbl_8036C8B0",
@@ -3735,6 +3736,7 @@
     "__RTTI__13clFlowProcess": "clFlowProcess_RTTI_806D0348"
   },
   "src/game/clCGameDemoDN.cpp": {
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__14DemoDriverBaseFiiPA4_fiii": "KartDriver_New_Full",
@@ -3766,6 +3768,7 @@
     "@426": "@eti_80029EF4"
   },
   "src/game/clCGameDemoYI.cpp": {
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__14DemoDriverBaseFiiPA4_fiii": "KartDriver_New_Full",
@@ -4172,6 +4175,7 @@
     "__nw__FUl": "Alloc"
   },
   "src/game/ChallengeDemoShell.cpp": {
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__14DemoDriverBaseFiiPA4_fiii": "KartDriver_New_Full",
@@ -4247,6 +4251,7 @@
     "@111": "sdata_806CF1C0_data_8048E2B4"
   },
   "src/game/ChallengeDemoUra.cpp": {
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__14DemoDriverBaseFiiPA4_fiii": "KartDriver_New_Full",
@@ -4745,6 +4750,7 @@
     "extabindex_SuikaBallObj_UpdatePhysics": "@eti_80024878"
   },
   "src/game/clCGameDemoKP.cpp": {
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "Ready__8clCameraFv": "CObj_RenderPass_Execute",
@@ -7716,7 +7722,7 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/RoundResult_nm1.cpp": {
-    "__dl__11RoundResultFPv": "dtor_8024F40C"
+    "__dl__11RoundResultFPv": "RoundResult_Delete"
   },
   "src/game/clFlowChara.cpp": {
     "partialThresholds": "global:g_frameUnlockThresholds_Partial",

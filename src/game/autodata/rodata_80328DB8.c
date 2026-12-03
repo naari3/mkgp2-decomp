@@ -12,7 +12,7 @@ extern void GameMode_StageSelect_Ctor();
 extern void GameMode_Title_Ctor();
 extern void MiniGame_CreateByCourseid();
 extern void OpenFullServiceMenu();
-extern void TrampolineTo_801ba110();
+extern void YamanaScene_Create();
 extern void VSModeIntro_Ctor();
 extern void VolumeCalibration_Ctor();
 extern void clMiyoshiCardCreate_Ctor();
