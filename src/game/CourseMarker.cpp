@@ -43,7 +43,6 @@ extern void Vec3_Subtract(const Vec3f *, Vec3f *, Vec3f *);
 extern float PSVECSquareMag(Vec3f *);
 extern void Curve_SinArcPoint(const Vec3f *, const Vec3f *, const Vec3f *, Vec3f *, float);
 extern double atan2(double, double);
-extern void Object_DtorWithGXSync(clNormal3D *, int);
 extern void MemoryManager_Free(void *);
 extern void MemoryManager_TimedFree(void *);
 extern void DebugPrintf(const char *, ...);
@@ -89,7 +88,7 @@ clDKBirdB::clDKBirdB() {
 }
 
 clDKBirdB::~clDKBirdB() {
-    Object_DtorWithGXSync(model, 1);
+    delete model;
     MemoryManager_Free(markers);
     DebugPrintf(" DeleteMapEffect : clDKBirdB\n");
 }

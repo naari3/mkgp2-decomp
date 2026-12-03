@@ -168,10 +168,10 @@ clCGameDemoDN::~clCGameDemoDN() {
         delete *o;
     }
     for (clNormal3D **m = models.begin(); m != models.end(); m++) {
-        Object_DtorWithGXSync(*m, 1);
+        delete *m;
     }
     delete scene;
-    Object_DtorWithGXSync(normal, 1);
+    delete normal;
     VisualEffectHolder_Dtor(tornado, 1);
     KartDriver_Dtor(driver, 1);
     ItemObjectManager_Reset();
