@@ -1,6 +1,6 @@
 /* The course's model groups (mapobject.h): updates each group's models. */
 #include "game/mapobject/mapobject.h"
-#include "game/types/Cam.h"
+#include "game/types/ZoneVisibility.h"
 
 static inline void GroupUpdate(clModelGroup *g) {
     for (clModel *o = g->models; o != 0; o = o->next) {

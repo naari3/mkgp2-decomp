@@ -1251,7 +1251,7 @@ extern const char lbl_803761F8[] = "@unnamed@mapobject_cpp@::clModelP";
 clModelMgr::clModelMgr(void *arg) {
     const ModelEntry *e;
     float scale;
-    cam = 0;
+    zones = 0;
     groups = 0;
     if (arg == 0) {
         return;

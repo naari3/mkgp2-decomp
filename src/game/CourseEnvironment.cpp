@@ -437,7 +437,7 @@ void CourseEnvironment_UpdateAndCullZones(CourseEnvironmentView *self) {
             if (self->objects[j].model) clNormal3D_Exec(self->objects[j].model);
         }
     }
-    if (self->animationManager) ZoneVisibility_Update(self->animationManager);
+    if (self->zoneVisibility) ZoneVisibility_Update(self->zoneVisibility);
     if (self->effects) clModelMgr_Update(self->effects);
     if (self->subsystem) self->subsystem->Update();
     if (self->zones) {
@@ -511,7 +511,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     int k;
     if (course < 0 || course >= 17) return 0;
     names = GetJointNameTable();
-    if (GetCourseModelFilename()) self->models[0] = new CEModel(GetCourseModelFilename(), 0);
+    if (GetCourseModelFilename()) self->models[0] = new clNormal3D(GetCourseModelFilename(), 0);
     ProcessSystemTick(0);
     self->archive = new CEArchive(GetCollisionBinFilename());
     self->archiveRegistration = SceneDrawList_RegisterArchive(self->archive, 4);
@@ -522,7 +522,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     if (self->objects) {
         for (int i = 0; self->objects[i].filename; ++i) {
             ProcessSystemTick(0);
-            self->objects[i].model = new CEModel(self->objects[i].filename, 0);
+            self->objects[i].model = new clNormal3D(self->objects[i].filename, 0);
             self->objects[i].joint = (HSD_JObj *)ResolveJointByName(self->models[0], self->objects[i].jointName);
             if (self->objects[i].model && g_gameMode != 2)
                 clNormal3D_SetScale(self->objects[i].model, lbl_806D2680, 0, lbl_806D2694, lbl_806D2680, lbl_806D2680);
@@ -579,7 +579,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
                     if (o->kind == 0) {
                         slot->filename = o->filename;
                         slot->jointName = o->jointName;
-                        slot->model = new CEModel(slot->filename, 0);
+                        slot->model = new clNormal3D(slot->filename, 0);
                         slot->joint = (HSD_JObj *)ResolveJointByName(self->models[0], slot->jointName);
                         slot->references = 0;
                         if (slot->model)
@@ -677,11 +677,11 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     FUN_8007c56c(CourseScene_Load_rodata_80324B10[g_cupId][g_longRoundFlag], 0);
     Collision_RegisterSpecialFaces();
     ProcessSystemTick(0);
-    self->animationManager = new CEAnimation(self->models[0]);
+    self->zoneVisibility = new ZoneVisibility(self->models[0]);
     self->effects = new clModelMgr(self->models[0]);
-    if (self->effects) self->effects->cam = (Cam *)self->animationManager;
+    if (self->effects) self->effects->zones = self->zoneVisibility;
     ProcessSystemTick(0);
-    self->subsystem = (CourseSubsystem *)clMapEffect_CreateForCup(self->models[0], self->animationManager);
+    self->subsystem = (CourseSubsystem *)clMapEffect_CreateForCup(self->models[0], self->zoneVisibility);
     ProcessSystemTick(0);
     self->objectManager = new SwitchList(self->models[0]);
     if (self->models[0]) {
@@ -713,7 +713,7 @@ void CourseEnvironment_ZeroInit(CourseEnvironmentView *self) {
     self->objects = 0; self->secondaryModel = 0;
     self->joint0 = 0; self->joint4 = 0; self->joint8 = 0;
     self->joint18 = 0; self->joint1C = 0; self->joint20 = 0; self->joint24 = 0;
-    self->secondaryRenderer = 0; self->animationManager = 0; self->effects = 0;
+    self->secondaryRenderer = 0; self->zoneVisibility = 0; self->effects = 0;
     self->subsystem = 0; self->objectManager = 0;
     self->joint28 = 0; self->joint2C = 0; self->joint48 = 0;
     self->field378 = 0;
@@ -737,8 +737,8 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
         }
         if (self->secondaryRenderer) __dt__6CasterFv(self->secondaryRenderer, 1);
         self->secondaryRenderer = 0;
-        if (self->animationManager) __dt__14ZoneVisibilityFv(self->animationManager, 1);
-        self->animationManager = 0;
+        if (self->zoneVisibility) __dt__14ZoneVisibilityFv(self->zoneVisibility, 1);
+        self->zoneVisibility = 0;
         if (self->effects) clModelMgr_Delete(self->effects, 1);
         self->effects = 0;
         ProcessSystemTick(0);

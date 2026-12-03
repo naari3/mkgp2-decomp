@@ -3220,7 +3220,6 @@
     "@323": "@eti_80029C18"
   },
   "src/game/ZoneVisibility.cpp": {
-    "__ct__14ZoneVisibilityFP4JObj": "fn_801742FC",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nwa__FUl": "AllocArray",
@@ -7147,11 +7146,10 @@
   "src/game/CourseEnvironment.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__7CEModelFPCci": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__ct__9CEArchiveFPCc": "FileLoader_LoadBin",
     "__ct__13CEZoneManagerFv": "fn_802407C8",
     "__ct__11CECollisionFPCc": "CollisionFile_Load",
-    "__ct__11CEAnimationFPv": "fn_801742FC",
     "__ct__10clModelMgrFPv": "clModelMgr_Ctor",
     "__ct__10CERendererFPvi": "fn_80174C8C",
     "__RTTI__11clMapEffect": "data_803F60B4_data_806CEDF0",
