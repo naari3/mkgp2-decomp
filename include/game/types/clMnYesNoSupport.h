@@ -42,9 +42,6 @@ extern "C" {
 int isJapanese(void);
 void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
 void TexMgr_SetPos(TextManager *tm, float x, float y);
-void TexMgr_SetAlign(TextManager *tm, int mode);
-void TexMgr_ApplyAlign(TextManager *tm);
-void CreditMgr_SetActiveSlot(int slot);
 int CreditMgr_GetCoinCount(int slot, int mode);
 }
 

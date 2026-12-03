@@ -173,7 +173,6 @@ void *GetInputManager();
 NamCamPlayerInput *InputMgr_GetPlayer(void *, int);
 void UiSE_TimeVoice(int);
 void fn_801FE1D8();
-void *__dynamic_cast(void *, int, const void *, const void *, int);
 extern const float lbl_806DA5CC, lbl_806DA5D0, lbl_806DA5D4;
 extern const int lbl_806DA858;
 void ReleaseResource(int);

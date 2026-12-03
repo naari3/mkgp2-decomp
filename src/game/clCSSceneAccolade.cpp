@@ -40,11 +40,9 @@ extern unsigned char lbl_806D7E8C[7];
 
 #include "game/types/CountList.h"
 
-#include "game/types/HudPanel.h"
 
 #include "game/types/CdHolder.h"
 
-#include "game/types/CdHolder2.h"
 
 inline bool Countdown_Tick(Countdown *c) {
     if (c->delay > 0) {
@@ -309,7 +307,6 @@ struct ResultFader {
 
 #include "game/types/HudModel.h"
 
-#include "game/types/CountListFull.h"
 
 struct GtVec {
     float x, y, z;

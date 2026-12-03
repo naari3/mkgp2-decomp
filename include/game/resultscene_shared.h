@@ -112,12 +112,6 @@ extern const char lbl_80368C50[];
 extern const char lbl_80368C60[];
 extern const char lbl_80368C74[];
 extern const int EndingIntroSpriteIds[6];
-extern const char lbl_80368C9C[];
-extern const char lbl_80368CAC[];
-extern const char lbl_80368D28[];
-extern const char lbl_80368D38[];
-extern const char lbl_80368D5C[];
-extern const char lbl_80368D6C[];
 extern const PopupAnim resultscene_nm1_rodata_80368D80[4] __attribute__((aligned(8)));
 extern const unsigned char resultscene_rodata_80368DF0[0xC];
 extern const unsigned char resultscene_rodata_80368DFC[0x10];
@@ -138,11 +132,6 @@ extern const char lbl_8036902C[];
 extern const char lbl_80369038[];
 extern const char lbl_80369048[];
 extern const void *const sdata_806CF750_rodata_80369054[96];
-extern const char lbl_803691D4[];
-extern const char lbl_803691E8[];
-extern const char lbl_803691FC[];
-extern const char lbl_80369210[];
-extern const char lbl_80369224[];
 
 }
 
@@ -155,7 +144,6 @@ extern const char lbl_80369224[];
 
 
 extern "C" {
-extern void *Alloc(unsigned long size);
 extern void HSD_StateInvalidate(int state);
 }
 
@@ -735,12 +723,8 @@ void ResultFlakes_Update(ResultFlakes *p) ;
 extern "C" {
 extern unsigned long strlen(const char *text);
 extern ResultMessageRecord lbl_80490080[98];
-extern const char lbl_806D8650[4];
-extern const char lbl_806D8654[4];
-extern const char lbl_806D865C[4];
 
 /* Initialize cached lengths for the existing result-message records. */
-void fn_8015E928(void) ;
 }
 
 extern "C" {

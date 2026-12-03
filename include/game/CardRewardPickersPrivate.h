@@ -14,10 +14,7 @@ struct ItemList {
 };
 
 extern "C" {
-extern PlayerData g_playerData;
 extern int g_roundIndex;
-extern int lbl_806D02E4;
-extern const int lbl_804EC5E8[];
 extern const ItemList g_rewardItemLists[2];
 unsigned char PlayerData_HasItem(PlayerData *pd, int item, int mode);
 void PlayerData_Reset(PlayerData *pd, int a);
@@ -26,19 +23,9 @@ unsigned char IsCardValid(void);
 int Rand15(void);
 int WrapInRange(int v, int lo, int hi);
 
-extern int g_ccClass;
-extern int lbl_806D02D8;
-extern int g_cardRewardRandomItem;
 extern int g_cardRewardItem;
-extern const int lbl_804EC568[];
-unsigned char PlayerData_HasReachedRound(PlayerData *pd, int cc, int a, int b);
-void card_pack(PlayerData *pd, void *buf, int a);
 
-int CardReward_GetPicked(void);
 int CardReward_GetItem(void);
-int CardReward_Pick(int a, int b);
-void CardReward_RollRandomItem(void);
-int CardReward_PickForCategory(int cat);
 int CardSnapshot_ResolveCommonItems(void **cards);
 }
 

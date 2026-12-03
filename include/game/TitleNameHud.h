@@ -22,36 +22,10 @@
 struct RankLog;
 
 extern "C" {
-extern const Vec2 lbl_806DC140;
-extern const float lbl_806DC148[2];
-extern const float lbl_806DC150[2];
-extern const float lbl_806DC158;
-extern const float lbl_806DC15C;
-extern const float lbl_806DC160;
-extern const float lbl_806DC164;
-extern const float lbl_806DC168;
-extern const char lbl_803F1194[];
-extern const GlyphInfo TitleNameHud_nm1_data_804EF1F0[];
-extern PlayerData g_playerData;
 extern RankLog *g_rankLog;
-extern int g_countdownPhase;
-extern int g_gameMode;
-const char *get_title_name_global(RankLog *log);
-char *strncpy(char *dst, const char *src, unsigned long n);
-int GetDisplayBufferIndex(void);
-int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
-void SpriteHandle_Destroy(int sprite);
-void SpriteHandle_SetActiveFlag(int sprite, int active);
-void SpriteHandle_RecomputeCull(int sprite);
-void SpriteHandle_SetPos(int sprite, float x, float y);
-void SpriteHandle_SetScale(int sprite, float sx, float sy);
 void ResCtrl_Clear(ResCtrl *ctrl);
 #include "game/types/tween_set_order.h"
 void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
-float Tween_GetValue(clCounterInterface *fader);
-void PreloadResource(int id);
-void ReleaseResource(int id);
-void DebugPrintf(const char *fmt, ...);
 }
 
 static inline RankLog *GetRankLog() {
