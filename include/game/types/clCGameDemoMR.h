@@ -16,8 +16,8 @@ struct clCGameDemoMR : clCGameDemo {
     float time;
     clACamera *scene;
     int drawHandle;
-    DemoNormal *normal;
-    DemoNormal *obj;
+    clNormal3D *normal;
+    clNormal3D *obj;
     DemoDriver *driver;
     DemoTornado *tornado;
     Mtx matrix;

@@ -83,13 +83,13 @@ struct clCGameDemoDN : clCGameDemo {
     float time;
     clACamera *scene;
     int drawHandle;
-    DemoNormal *normal;
+    clNormal3D *normal;
     DemoDriver *driver;
     DemoTornado *tornado;
     Mtx matrix;
     HSD_JObj *joint;
     PtrVec<DemoObj *> objs;
-    PtrVec<DemoNormal *> models;
+    PtrVec<clNormal3D *> models;
     clCGameDemoDN();
     virtual int Update();
     virtual void Draw();
@@ -133,7 +133,7 @@ clCGameDemoDN::clCGameDemoDN() {
     CourseObjectManager_Init();
     scene = new clACamera(lbl_806D0398, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
-    normal = new DemoNormal(lbl_806D0398, 0);
+    normal = new clNormal3D(lbl_806D0398, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
@@ -144,9 +144,9 @@ clCGameDemoDN::clCGameDemoDN() {
     objs.push_back(new clDNLensflare);
     objs.push_back(new clDNStartCamera(ResolveJointByName(normal, "DN_stadium_DNA_all_joint")));
     ProcessSystemTick(0);
-    DemoNormal *m = 0;
+    clNormal3D *m = 0;
     for (int i = 0; i < 3; i++) {
-        m = new DemoNormal(lbl_804ECB58[i], 0);
+        m = new clNormal3D(lbl_804ECB58[i], 0);
         clNormal3D_SetScale(m, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         models.push_back(m);
     }
@@ -167,7 +167,7 @@ clCGameDemoDN::~clCGameDemoDN() {
     for (DemoObj **o = objs.begin(); o != objs.end(); o++) {
         delete *o;
     }
-    for (DemoNormal **m = models.begin(); m != models.end(); m++) {
+    for (clNormal3D **m = models.begin(); m != models.end(); m++) {
         Object_DtorWithGXSync(*m, 1);
     }
     delete scene;
@@ -238,7 +238,7 @@ int clCGameDemoDN::Update() {
     CObj_ApplyScissor(scene, &target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    for (DemoNormal **m = models.begin(); m != models.end(); m++) {
+    for (clNormal3D **m = models.begin(); m != models.end(); m++) {
         clNormal3D_Exec(*m);
         Object_DriveAnimMatrix(*m);
     }
@@ -255,7 +255,7 @@ void clCGameDemoDN::Draw() {
         CObj_DebugVizPathFlush(scene);
         SceneFog_Apply();
         Object_RenderJObjTree(normal, 7);
-        for (DemoNormal **m = models.begin(); m != models.end(); m++) {
+        for (clNormal3D **m = models.begin(); m != models.end(); m++) {
             Object_RenderJObjTree(*m, 7);
         }
         for (DemoObj **o = objs.begin(); o != objs.end(); o++) {
