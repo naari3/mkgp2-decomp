@@ -1,5 +1,6 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
+#include "game/types/KartModelFiles.h"
 #include "game/types/PlayerData.h"
 #include "game/types/LakituStart.h"
 /* clGameSingle::clGameSingle (0x800A1D80): constructor of the race scene. Builds the
@@ -203,7 +204,7 @@ void SetPlayerCarObject(CarObject *car);
 float *CarObject_GetTransformMatrix(CarObject *car);
 void *CourseData_GetDefaultPathKey_Safe(void);
 void LakituStart_SetCountdownHoldFrames(LakituStart *lakitu, int frames);
-const char **GetKartModelNameEntry(int charId, int variant);
+KartModelFiles *GetKartModelNameEntry(int charId, int variant);
 void Scene3D_GetCameraPos(clCamera *scene, float *x, float *y);
 void Scene3D_SetupProjection(clCamera *scene, float x, float y);
 float RaceScene_GetPerspFovyForCup(void);
@@ -551,7 +552,7 @@ clGameSingle::clGameSingle()
     heap = HeapStats_DumpForTag(lbl_806D481C, heap);
     lakitu = new LakituStart("jyugemu_start.dat", g_playerKartSlot, lbl_806D47EC, lbl_806D47EC, lbl_806D47EC);
     LakituStart_SetCountdownHoldFrames(lakitu, 10000);
-    scene = new clCamera(*GetKartModelNameEntry(GetKartSlotCharId(g_playerKartSlot), -1));
+    scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_playerKartSlot), -1)->full);
     jyugemuFlag = new JyugemuFlag(scene);
     jyugemuReverse = new JyugemuReverseFlag(CarObject_GetRenderObj(g_carObjects[0]));
     lapBanner = new FinalLapBanner(CarObject_GetRenderObj(g_carObjects[0]));
