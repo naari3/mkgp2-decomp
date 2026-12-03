@@ -391,7 +391,7 @@
     "extab_LookupCos": "@etb_80011C18",
     "extabindex_LookupCos": "@eti_80026CB4"
   },
-  "src/game/LUT_Cosine.c": {
+  "src/game/LUT_Trig.c": {
     "@12": "@etb_800080A0"
   },
   "src/game/ItemSelect.c": {
@@ -1320,7 +1320,7 @@
     "extab_EggItem_Dispatch_3B3C": "@etb_8000B5EC",
     "extabindex_EggItem_Dispatch_3B3C": "@eti_80023DF8"
   },
-  "src/game/GabyouTripleChild.c": {
+  "src/game/GabyouTriple.c": {
     "@34": "@etb_8000B6A4",
     "@35": "@eti_80023F0C",
     "@99": "@etb_8000B6AC",
@@ -1466,7 +1466,7 @@
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
   },
-  "src/game/AnimStatePool.c": {
+  "src/game/AnimState.c": {
     "@19": "@etb_8000A488",
     "@42": "@etb_8000A490",
     "@57": "@etb_8000A4A8",

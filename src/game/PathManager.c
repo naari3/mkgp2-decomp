@@ -1,4 +1,205 @@
+#include "game/types/PathSlot.h"
 #include "game/PathManager_UpdateAllPrivate.h"
+#include "game/types/PathParticipant.h"
+#include "game/types/PathCursor.h"
+#include "game/types/PathEntry.h"
+
+unsigned char Math_Segment2DIntersect(float ax, float ay, float bx, float by, float cx, float cy, float dx, float dy, float *outT, float *outPos) {
+    float abx = bx - ax;
+    float aby = by - ay;
+    float cdx = dx - cx;
+    float cdy = dy - cy;
+    float denom;
+    float s;
+    float t;
+    float acx;
+    float acy;
+
+    if (ax == bx && ay == by) {
+        return 0;
+    }
+    if (cx == dx && cy == dy) {
+        return 0;
+    }
+    denom = abx * cdy - cdx * aby;
+    if (0.0f == denom) {
+        return 0;
+    }
+    acx = ax - cx;
+    acy = ay - cy;
+    s = abx * acy - aby * acx;
+    t = cdx * acy - cdy * acx;
+    if ((denom > 0.0f && 0.0f <= t && t <= denom) || (denom < 0.0f && denom <= t && t <= 0.0f)) {
+        if ((denom > 0.0f && 0.0f <= s && s <= denom) ||
+            (denom < 0.0f && denom <= s && s <= 0.0f)) {
+            t /= denom;
+            if (outT != 0) {
+                *outT = t;
+            }
+            if (outPos != 0) {
+                outPos[0] = abx * t + ax;
+                outPos[1] = 0.0f;
+                outPos[2] = aby * t + ay;
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/*
+ * PathManager_Lookups @ 0x8003B454 - 0x8003B668 (3 fns, 1 TU bundle).
+ *
+ *   0x8003B454 Path_LookupCheckpointOffset  (size 0xD0)
+ *   0x8003B524 Path_LookupMaxProgressOffset (size 0xD0)
+ *   0x8003B5F4 PathManager_GetEntrySubStruct (size 0x74)
+ *
+ * Each takes a PathManager-like base pointer and a 0..7 slot index.
+ * Per-slot stride is 0x98 bytes. The two Lookup* fns wrap a delta walk
+ * around Path_GetTotalCount/Path_GetWaypointPtr starting from a per-slot
+ * "current" field (offset 0x14 / 0x80). The Get* fn returns a pointer
+ * into the per-slot substructure at offset 0x10.
+ *
+ * All three carry a Large-Frame extab/extabindex entry; we let CW auto-emit
+ * them by wrapping each body with #pragma exceptions on/reset, same pattern
+ * as PathManager_RefreshFinishPositions / AI_GetYaw / GetCourseSectionType.
+ *
+ * Matching tricks (CW 1.3.2):
+ *  - To get `mulli r0; cmpwi; add r3, base, r0; lwz r0, off(r3); add iv, r0, delta`
+ *    (instead of `mulli r3; addi r0, r3, off; lwzx r0, base, r0`), use
+ *    explicit pointer arithmetic via a long-lived `PathSlot *slot` that is
+ *    INCREMENTED in two steps:
+ *       PathSlot *slot = (PathSlot *)self;
+ *       slot += kartIndex;
+ *       iv = slot->field + offsetDelta;
+ *    Splitting the index addition from the cast and into a separate stmt
+ *    forces CW to materialize slot in a register before the load. Inline
+ *    forms (`((PathSlot*)self)[ki].field`, `((PathSlot*)self + ki)->field`,
+ *    or `*(int*)(self + ki*0x98 + off)`) all collapse into addi+lwzx.
+ *  - The negative-offset loop uses a `do { if (iv >= 0) goto done; ... } while(1)`
+ *    pattern, NOT `while (iv < 0) { ... }`. The latter produces a do/while
+ *    backward-test layout (`b test; loop:body; test:cmpwi/blt loop`), but
+ *    target wants a top-tested forward-exit layout (`loop:cmpwi/bge exit;
+ *    body; b loop`).
+ */
+
+extern void *Path_GetWaypointPtr(void *self, int waypointIndex);
+
+void *Path_LookupCheckpointOffset(void *self, int kartIndex, int offsetDelta) {
+    int iv;
+    int total;
+
+    if (PathManager_HasPathLoaded(self) == 0) {
+        return 0;
+    }
+    if (kartIndex < 0) {
+        return 0;
+    }
+    if (kartIndex >= 8) {
+        return 0;
+    }
+    {
+        PathSlot *slot = (PathSlot *)self;
+        slot += kartIndex;
+        iv = slot->ids[0] + offsetDelta;
+    }
+    if (offsetDelta < 0) goto neg_loop;
+    do {
+        total = Path_GetTotalCount(self);
+        if (iv < total) goto done;
+        total = Path_GetTotalCount(self);
+        iv -= total;
+    } while (1);
+neg_loop:
+    do {
+        if (iv >= 0) goto done;
+        total = Path_GetTotalCount(self);
+        iv += total;
+    } while (1);
+done:
+    return Path_GetWaypointPtr(self, iv);
+}
+
+void *Path_LookupMaxProgressOffset(void *self, int kartIndex, int offsetDelta) {
+    int iv;
+    int total;
+
+    if (PathManager_HasPathLoaded(self) == 0) {
+        return 0;
+    }
+    if (kartIndex < 0) {
+        return 0;
+    }
+    if (kartIndex >= 8) {
+        return 0;
+    }
+    {
+        PathSlot *slot = (PathSlot *)self;
+        slot += kartIndex;
+        iv = slot->maxProgress + offsetDelta;
+    }
+    if (offsetDelta < 0) goto neg_loop;
+    do {
+        total = Path_GetTotalCount(self);
+        if (iv < total) goto done;
+        total = Path_GetTotalCount(self);
+        iv -= total;
+    } while (1);
+neg_loop:
+    do {
+        if (iv >= 0) goto done;
+        total = Path_GetTotalCount(self);
+        iv += total;
+    } while (1);
+done:
+    return Path_GetWaypointPtr(self, iv);
+}
+
+void *PathManager_GetEntrySubStruct(void *self, int kartIndex) {
+    if (PathManager_HasPathLoaded(self) == 0) {
+        return 0;
+    }
+    if (kartIndex < 0) {
+        return 0;
+    }
+    if (kartIndex >= 8) {
+        return 0;
+    }
+    return (char *)self + kartIndex * 0x98 + 0x10;
+}
+
+/*
+ * PathManager_RefreshFinishPositions @ 0x8003B668 (size 0x5C).
+ *
+ * 1-fn loop over the 8 player slots of a PathManager (per-slot stride 0x98).
+ * For each slot whose field 0x14 (active flag, signed) is >= 0, fetches an
+ * id from the KartItem at field 0xA0 via KartItem_GetOrAssignId (still named
+ * KartItem_GetOrAssignId in symbols.txt) and stores it into field 0x68.
+ *
+ * Singleton dtk reversed-extab group `auto_PathManager_RefreshF_text` — the
+ * function has an extab/extabindex entry (Large Frame: Yes / Saved GPR
+ * r30-r31, body 0x10080000 / 0x00000000). #pragma exceptions on/reset wraps
+ * the function so CW auto-emits the matching extab/extabindex layout
+ * (same pattern as AI_GetYaw.c, GetCourseSectionType.c).
+ */
+
+extern int KartItem_GetOrAssignId(void *kartItem);
+
+void PathManager_RefreshFinishPositions(int self) {
+    int cursor;
+    int playerIdx;
+
+    cursor = self;
+    playerIdx = 0;
+    do {
+        if (*(int *)(cursor + 0x14) >= 0) {
+            *(int *)(cursor + 0x68) =
+                KartItem_GetOrAssignId(*(void **)(cursor + 0xA0));
+        }
+        playerIdx++;
+        cursor += 0x98;
+    } while (playerIdx < 8);
+}
 
 #define FIND(start, from, to) Waypoint_FindBestAhead(self, start, from, to, *e->px, *e->py, *e->pz, &e->distance)
 #define NORMAL() do { if (e->lap >= 0) node = FIND(e->node, -2, 4); else node = FIND(e->node, 0, 4); } while (0)
@@ -299,3 +500,125 @@ int PathManager_UpdateAll(UpdateManager *self)
     UpdateRankFeedback(self, own);
     return count;
 }
+
+extern int abs(int x);
+
+/* 0x8003CDD8: progress of kart a minus kart b, in path nodes. */
+int Race_CompareKartProgress(PathParticipant *karts, int a, int b)
+{
+    int lapA;
+    int lapB;
+    int nodeA;
+    int nodeB;
+
+    if (a == b) {
+        return -1;
+    }
+    lapA = karts[a].lap + 1;
+    nodeA = karts[a].node;
+    lapB = karts[b].lap + 1;
+    nodeB = karts[b].node;
+    if (lapA == 0) {
+        lapA = 0;
+        nodeA = 0;
+    }
+    if (lapB == 0) {
+        lapB = 0;
+        nodeB = 0;
+    }
+    if (karts[a].segment > Path_GetTotalCount(karts) - 10 && nodeA < 10) {
+        nodeA += Path_GetTotalCount(karts);
+    }
+    if (karts[b].segment > Path_GetTotalCount(karts) - 10 && nodeB < 10) {
+        nodeB += Path_GetTotalCount(karts);
+    }
+    return abs(nodeA + lapA * Path_GetTotalCount(karts)) - abs(nodeB + lapB * Path_GetTotalCount(karts));
+}
+
+/* 0x8003CEE4: forget the path node of kart `kart` (0..7). */
+void Path_ResetCursorForKart(PathCursor *cursors, int kart)
+{
+    if (PathManager_HasPathLoaded(cursors) && kart >= 0 && kart < 8) {
+        cursors[kart].node = -1;
+    }
+}
+
+/* PathManager_RegisterCarObject @ 0x8003CF44: claim a path participant slot
+ * (first free one when slot == -1) for a car and reset its progress.
+ * The free-slot search is a plain loop; mwcc fully unrolls it. */
+
+typedef struct PathMgr {
+    unsigned char pad0[0x10];
+    PathEntry entries[8];
+    int bonusLap;  /* laps that already gave the timer bonus (PathManager_UpdateAll) */
+} PathMgr;
+
+extern const float lbl_806D24E8;
+void KartItem_SetField2ac(void *kart, int slot);
+
+#pragma exceptions on
+
+int PathManager_RegisterCarObject(PathMgr *self, float *px, float *py, float *pz, void *obj,
+                                  void *kart, int slot)
+{
+    PathEntry *e;
+
+    if (PathManager_HasPathLoaded(self) == 0) {
+        return -1;
+    }
+    if (slot == -1) {
+        int i;
+        for (i = 0; i < 8; i++) {
+            if (self->entries[i].node < 0) {
+                slot = i;
+                break;
+            }
+        }
+    }
+    if (slot == -1) {
+        return -1;
+    }
+    e = &self->entries[slot];
+    self->bonusLap = 0;
+    e->node = Waypoint_FindBestAhead(self, 0, 0, 3, *px, *py, *pz, &e->distance);
+    e->field8 = 0;
+    e->px = px;
+    e->py = py;
+    e->pz = pz;
+    e->previous[0] = *px;
+    e->previous[1] = *py;
+    e->previous[2] = *pz;
+    e->maxNode = 0;
+    e->field74 = 0;
+    e->field94 = 0;
+    e->field44 = 0;
+    e->crossedEnd = 1;
+    e->progress = 0;
+    e->maxProgress = Path_GetTotalCount(self);
+    e->lap = -1;
+    e->rank = -1;
+    e->field5C = -1;
+    e->field60 = 1;
+    e->bestLap = lbl_806D24E8;
+    e->rankImproved = 0;
+    e->totalTime = lbl_806D24E8;
+    e->field78 = 0;
+    e->pathVariant = 0;
+    e->item = obj;
+    e->kart = kart;
+    e->lapTimes[0] = lbl_806D24E8;
+    e->lapTimes[1] = lbl_806D24E8;
+    e->lapTimes[2] = lbl_806D24E8;
+    e->lapTimes[3] = lbl_806D24E8;
+    e->lapTimes[4] = lbl_806D24E8;
+    e->lapTimes[5] = lbl_806D24E8;
+    e->lapTimes[6] = lbl_806D24E8;
+    e->lapTimes[7] = lbl_806D24E8;
+    e->lapTimes[8] = lbl_806D24E8;
+    e->lapTimes[9] = lbl_806D24E8;
+    if (kart != 0) {
+        KartItem_SetField2ac(kart, slot);
+    }
+    return slot;
+}
+

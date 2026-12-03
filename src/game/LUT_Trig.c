@@ -1,5 +1,10 @@
-/* --- owned .rodata 0x802EE580..0x8030E584 (tools/own_data.py) --- */
-/* cos(i * PI / 0x8000) for i = 0..0x8000 (half period; the lookups mirror the index). */
+/* Cosine of an angle in degrees via the 16-bit sine LUT (quarter-turn
+ * phase shift). */
+extern const float lbl_806D2C54;
+extern const float lbl_806D2C58;
+extern const float lbl_806D2C5C;
+extern const float lbl_806D2C50;
+extern unsigned short g_sineLutIndexMask;
 const float LUT_Sine_rodata_802EE580[32769] = {
     1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
     1.0f, 1.0f, 1.0f, 0.999998987f, 0.999998987f, 0.999998987f, 0.999998987f, 0.999998987f,
@@ -4099,6 +4104,60 @@ const float LUT_Sine_rodata_802EE580[32769] = {
     -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f,
     -1.0f
 };
+
+#pragma exceptions on
+float Cosf_LUT_Wrap(float angle)
+{
+    float scale = lbl_806D2C50;
+    float bias = (angle > lbl_806D2C5C) ? lbl_806D2C54 : lbl_806D2C58;
+    unsigned int idx = (int)(scale * angle + bias);
+    unsigned int mask = g_sineLutIndexMask;
+    idx &= mask;
+    idx = (unsigned short)(idx - 0x4000);
+    idx &= mask;
+    if ((unsigned short)idx > 0x7FFF) {
+        idx = (0x10000 - idx) & 0xFFFF;
+    }
+    return LUT_Sine_rodata_802EE580[(unsigned short)idx];
+}
+
+/* Sinf_LUT_Wrap (0x8006584C, size 0x68): sine of an angle in degrees via
+ * the 16-bit LUT at LUT_Sine_rodata_802EE580. Same as LUT_Sine with the degree scale
+ * lbl_806D2C50 (65536 / 360). */
+
+#pragma exceptions on
+float Sinf_LUT_Wrap(float angle) {
+    float scale = lbl_806D2C50;
+    float bias = (angle > lbl_806D2C5C) ? lbl_806D2C54 : lbl_806D2C58;
+    unsigned int idx = (int)(scale * angle + bias);
+    idx &= g_sineLutIndexMask;
+    if ((unsigned short)idx > 0x7FFF) {
+        idx = (0x10000 - idx) & 0xFFFF;
+    }
+    return LUT_Sine_rodata_802EE580[(unsigned short)idx];
+}
+
+/* Cosine of an angle in radians via the 16-bit sine LUT (quarter-turn
+ * phase shift). */
+extern const float lbl_806D2C60;
+
+float LUT_Cosine(float angle)
+{
+    float scale = lbl_806D2C60;
+    float bias = (angle > lbl_806D2C5C) ? lbl_806D2C54 : lbl_806D2C58;
+    unsigned int idx = (int)(scale * angle + bias);
+    unsigned int mask = g_sineLutIndexMask;
+    idx &= mask;
+    idx = (unsigned short)(idx - 0x4000);
+    idx &= mask;
+    if ((unsigned short)idx > 0x7FFF) {
+        idx = (0x10000 - idx) & 0xFFFF;
+    }
+    return LUT_Sine_rodata_802EE580[(unsigned short)idx];
+}
+
+/* --- owned .rodata 0x802EE580..0x8030E584 (tools/own_data.py) --- */
+/* cos(i * PI / 0x8000) for i = 0..0x8000 (half period; the lookups mirror the index). */
 /* LUT_Sine (0x80065928, size 0x68).
  *
  * 16-bit sine LUT lookup. Radians → 65536-step binary angle via scale
@@ -4121,12 +4180,6 @@ const float LUT_Sine_rodata_802EE580[32769] = {
  * different reg allocation).
  */
 
-extern const float lbl_806D2C54;
-extern const float lbl_806D2C58;
-extern const float lbl_806D2C5C;
-extern const float lbl_806D2C60;
-extern unsigned short g_sineLutIndexMask;
-
 #pragma exceptions on
 float LUT_Sine(float angle) {
     float scale = lbl_806D2C60;
@@ -4138,3 +4191,4 @@ float LUT_Sine(float angle) {
     }
     return LUT_Sine_rodata_802EE580[(unsigned short)idx];
 }
+
