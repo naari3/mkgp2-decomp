@@ -2,6 +2,83 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
+extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
+extern void Vec3_AddNormalizedXZ(ItemObject *self, void *a, Vec *b);
+extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
+#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
+#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
+#endif
+extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
+extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
+extern void *KartDriver_GetKartRootMtx(void *kart);
+extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
+extern float BuildOrientationFromYaw(float a);
+extern void Item_DecayVelocityScalar(ItemObject *self, float k);
+extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
+extern const float lbl_806D6888;
+extern const float lbl_806D688C;
+extern const float lbl_806D6890;
+extern const float lbl_806D6894;
+extern const float lbl_806D6878;
+extern const float lbl_806D687C;
+
+void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub)
+{
+    Vec t;
+    Vec dir;
+    Vec pos;
+
+    switch (self->step) {
+    case 0:
+        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
+        self->step++;
+    case 1:
+        dir = sub->anchor;
+        Vec3_AddNormalizedXZ(self, &sub->vel, &dir);
+        if (sub->timers[0] == 0) {
+            if (sub->u00.directHit) {
+                ItemHit_Dispatch(self, 0, &self->position, sub->target);
+            }
+            pos = self->position;
+            SoundMgr_PlaySE_Positional(0x9A, &pos, 0);
+            self->step = 2;
+            self->subStep = 0;
+        }
+        break;
+    case 2:
+        switch (self->subStep) {
+        case 0:
+            sub->anchor.y = lbl_806D6888;
+            sub->anchor.x *= lbl_806D688C;
+            sub->anchor.z *= lbl_806D688C;
+            sub->timers[0] = 10;
+            self->subStep++;
+        case 1:
+            break;
+        }
+        sub->anchor.y += lbl_806D6890;
+        Vec3_Add_DestFirst(&sub->vel, &sub->vel, &sub->anchor);
+        if (sub->timers[0] == 0) {
+            self->sprite.alpha = self->sprite.alpha - lbl_806D6894;
+            if (self->sprite.alpha < lbl_806D6878) {
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
+                return;
+            }
+        }
+        break;
+    }
+    Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
+    Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
+    Item_DecayVelocityScalar(self, lbl_806D687C);
+    if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
+        self->sprite.animated = 0;
+    } else {
+        self->sprite.animated = 1;
+    }
+}
+
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
@@ -13,7 +90,6 @@ extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void RaceVoice_OnItemMove(void *pos);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
@@ -25,9 +101,7 @@ extern void RaceVoice_OnItemResult4(void *kart, void *target);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
 extern float Vec3_ToYaw(void *v);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
@@ -205,3 +279,149 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
 }
+
+extern void SpriteSlot_InitNonLoop(void *slot, int animId);
+extern void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub);
+extern void GetSpawnPosition(void *out, float x, float y, float z);
+extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
+extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
+extern void SpriteSlot_Container_Free(ItemObject *self);
+extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
+
+static inline void ItemObject_TickTimer(unsigned int *t)
+{
+    if (*t != 0) {
+        (*t)--;
+    }
+}
+
+static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
+{
+    Vec g1;
+    Vec g2;
+    float gy;
+
+    switch (self->step) {
+    case 0:
+        g1 = self->position;
+        ItemObject_GetGroundTypeAt(&g1, &sub->u18.tetherScale, 0);
+        if (self->mode != 5) {
+            sub->timers[0] = 10;
+        } else {
+            sub->timers[0] = 0;
+        }
+        if (self->mode == 5) {
+            self->velocity.y = 0.0f;
+        }
+        self->step++;
+    case 1:
+        break;
+    }
+    if (sub->timers[0] == 0) {
+        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
+            return;
+        }
+    }
+    if (self->mode != 5) {
+        self->velocity.y += -0.1f;
+    }
+    g2 = self->position;
+    if (ItemObject_GetGroundTypeAt(&g2, &gy, 0)) {
+        self->position.y = self->position.y + (gy - sub->u18.tetherScale);
+        sub->u18.tetherScale = gy;
+    }
+    Item_DecayVelocityScalar(self, 0.6f);
+}
+
+void Item_Tick_ItemFuuinMisile(ItemObject *self)
+{
+    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    Vec pos;
+    Vec rot;
+
+    switch (self->state) {
+    case 0:
+        SpriteSlot_InitNonLoop(&self->sprite, 0x6F);
+        self->hitPriority = 2;
+        self->hitState = 0;
+        self->state = 1;
+        self->step = 0;
+    case 1:
+        Item_ItemFuuinMisile_HeldThrown(self, sub);
+        break;
+    case 2:
+        switch (self->mode) {
+        case 0:
+            Item_ItemFuuinMisile_HitRebound(self, sub);
+            break;
+        case 3:
+            switch (self->step) {
+            case 0:
+                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                self->sprite.castShadow = 0;
+                sub->u14.tether = 0.0f;
+                sub->u18.tetherScale = self->scale;
+                self->step++;
+            case 1:
+                break;
+            }
+            if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether)) {
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
+            }
+            break;
+        case 4:
+            Item_TickFallFade(self, sub);
+            break;
+        case 6:
+            switch (self->step) {
+            case 0:
+                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                self->sprite.castShadow = 0;
+                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+                sub->timers[0] = 30;
+                self->step++;
+            case 1:
+                break;
+            }
+            Item_DecayVelocityScalar(self, 0.6f);
+            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
+            }
+            break;
+        case 7:
+            Item_TickFallFade(self, sub);
+            break;
+        case 9:
+            Item_TickFallFade(self, sub);
+            break;
+        case 5:
+            Item_TickFallFade(self, sub);
+            break;
+        }
+        break;
+    case 3:
+        ItemObject_DecrementCategoryBudget(self);
+        SpriteSlot_Container_Free(self);
+        return;
+    }
+    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    rot = self->rotation;
+    pos = self->position;
+    SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
+    ItemObject_TickTimer(&sub->timers[0]);
+    ItemObject_TickTimer(&sub->timers[1]);
+    ItemObject_TickTimer(&sub->timers[2]);
+    ItemObject_TickTimer(&sub->timers[3]);
+}
+

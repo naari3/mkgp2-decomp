@@ -2,6 +2,95 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
+extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
+extern void SpriteSlot_SetScale(void *slot, float s);
+extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
+extern void Vec3_AddNormalizedXZ(ItemObject *self, void *a, Vec *b);
+extern void *KartDriver_GetKartRootMtx(void *kart);
+extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
+extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
+extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
+extern void Vec3_Copy(void *dst, void *src);
+extern void EffectVfx88_DustHelix_Tick(void);
+extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
+#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
+#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
+#endif
+extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
+extern void Item_DecayVelocityScalar(ItemObject *self, float k);
+extern const float lbl_806D6948;
+extern const float lbl_806D694C;
+extern const float lbl_806D6958;
+extern const float lbl_806D695C;
+extern const float lbl_806D6950;
+
+void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
+{
+    Vec t;
+    Vec dir;
+    Vec pos;
+    int i;
+    unsigned char *e;
+
+    switch (self->step) {
+    case 0:
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, lbl_806D6948);
+        SpriteSlot_SetScale(&self->sprite, lbl_806D694C);
+        if (sub->target) {
+            Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
+            self->step = 1;
+            self->subStep = 0;
+        } else {
+            self->step = 2;
+            self->subStep = 0;
+        }
+        break;
+    case 1:
+        dir = sub->anchor;
+        Vec3_AddNormalizedXZ(self, &sub->vel, &dir);
+        Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
+        Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
+        if (sub->timers[0] == 0) {
+            if (sub->u00.directHit) {
+                ItemHit_Dispatch(self, 0, 0, sub->target);
+            }
+            Vec3_Copy(&self->velocity, &sub->anchor);
+            self->step = 2;
+            self->subStep = 0;
+        }
+        break;
+    case 2:
+        switch (self->subStep) {
+        case 0:
+            for (i = 0; i < 6; i++) {
+                e = DrawEffect_SpawnDirect(EffectVfx88_DustHelix_Tick);
+                if (e) {
+                    Vec3_Copy(e + 0x8C, &self->position);
+                    *(void **)(e + 0x11C) = sub->target;
+                }
+            }
+            pos = self->position;
+            SoundMgr_PlaySE_Positional(0xAE, &pos, 0);
+            sub->timers[0] = 60;
+            self->subStep++;
+        case 1:
+            break;
+        }
+        if (sub->timers[0] == 0) {
+            self->sprite.alpha = self->sprite.alpha - lbl_806D6958;
+            if (self->sprite.alpha < lbl_806D6948) {
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
+                return;
+            }
+        }
+        self->velocity.y += lbl_806D695C;
+        break;
+    }
+    Item_DecayVelocityScalar(self, lbl_806D6950);
+}
+
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
@@ -13,7 +102,6 @@ extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void RaceVoice_OnItemMove(void *pos);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
@@ -28,9 +116,7 @@ extern void RaceVoice_OnItemResult4(void *kart, void *target);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
 extern float Vec3_ToYaw(void *v);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
@@ -224,3 +310,114 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
 }
+
+extern void SpriteSlot_InitNonLoop(void *slot, int animId);
+extern void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub);
+extern void GetSpawnPosition(void *out, float x, float y, float z);
+extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
+extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
+extern void SpriteSlot_Container_Free(ItemObject *self);
+extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
+extern const float lbl_806D6954;
+
+static inline void ItemObject_TickTimer(unsigned int *t)
+{
+    if (*t != 0) {
+        (*t)--;
+    }
+}
+
+void Item_Tick_PrincessBird(ItemObject *self)
+{
+    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    Vec pos;
+    Vec rot;
+
+    switch (self->state) {
+    case 0:
+        SpriteSlot_InitNonLoop(&self->sprite, 0x73);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_80332470, 0x10, 0);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_80332484, 0x10, 1);
+        self->hitPriority = 3;
+        self->hitState = 0;
+        self->state = 1;
+        self->step = 0;
+    case 1:
+        Item_PrincessBird_HeldThrown(self, sub);
+        break;
+    case 2:
+        switch (self->mode) {
+        case 0:
+            Item_PrincessBird_HitRebound(self, sub);
+            break;
+        case 3:
+            switch (self->step) {
+            case 0:
+                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, lbl_806D6948);
+                SpriteSlot_SetScale(&self->sprite, lbl_806D694C);
+                GetSpawnPosition(&self->velocity, lbl_806D6948, lbl_806D6948, lbl_806D6948);
+                self->sprite.castShadow = 0;
+                sub->u14.tether = lbl_806D6948;
+                sub->u18.tetherScale = self->scale;
+                self->step++;
+            case 1:
+                break;
+            }
+            if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, lbl_806D6954, lbl_806D6954, self, &sub->u14.tether)) {
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
+            }
+            break;
+        case 4:
+            Item_PrincessBird_HitRebound(self, sub);
+            break;
+        case 6:
+            switch (self->step) {
+            case 0:
+                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, lbl_806D6948);
+                SpriteSlot_SetScale(&self->sprite, lbl_806D694C);
+                GetSpawnPosition(&self->velocity, lbl_806D6948, lbl_806D6948, lbl_806D6948);
+                self->sprite.castShadow = 0;
+                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+                sub->timers[0] = 30;
+                self->step++;
+            case 1:
+                break;
+            }
+            Item_DecayVelocityScalar(self, lbl_806D6950);
+            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], lbl_806D6954, lbl_806D6954)) {
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
+            }
+            break;
+        case 7:
+            Item_PrincessBird_HitRebound(self, sub);
+            break;
+        case 9:
+            Item_PrincessBird_HitRebound(self, sub);
+            break;
+        case 5:
+            Item_PrincessBird_HitRebound(self, sub);
+            break;
+        }
+        break;
+    case 3:
+        ItemObject_DecrementCategoryBudget(self);
+        SpriteSlot_Container_Free(self);
+        return;
+    }
+    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    rot = self->rotation;
+    pos = self->position;
+    SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
+    ItemObject_TickTimer(&sub->timers[0]);
+    ItemObject_TickTimer(&sub->timers[1]);
+    ItemObject_TickTimer(&sub->timers[2]);
+    ItemObject_TickTimer(&sub->timers[3]);
+}
+
