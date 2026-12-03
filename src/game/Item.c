@@ -39,7 +39,7 @@ extern void Vec2_RotateY(Vec *out, const Vec *in, float angle);
 extern void Vec2_RotateZ(Vec *out, const Vec *in, float angle);
 extern void GetSpawnPosition(Vec *out, float x, float y, float z);
 extern void *KartDriver_GetJointByIdx(void *driver, int idx);
-static inline void DrawEffect_TickTimer_p28(unsigned int *t)
+static inline void DrawEffect_TickTimer(unsigned int *t)
 {
 if (*t != 0) {
 (*t)--;
@@ -255,12 +255,6 @@ return 0;
 /* ==== game/Item_OrbitAnchorKart.c (0x800d9340) ==== */
 #pragma cplusplus off
 extern unsigned char FinalLapCoinJump_CheckActiveForObject_p2(void *driver);
-static inline void DrawEffect_TickTimer_p2(unsigned int *t)
-{
-if (*t != 0) {
-(*t)--;
-}
-}
 extern float FAbs_FloatAsDouble(float x);
 extern void Vec3_ScaleXZ(Vec *out, const Vec *in, float s);
 int Item_OrbitAnchorKart(unsigned char *self, Vec *off, void *keep, float dYaw, float dPitch)

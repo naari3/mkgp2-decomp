@@ -2074,18 +2074,6 @@ result = 1;
 }
 return result;
 }
-static inline void HSD_JObjSetTranslateY_p11(HSD_JObj *jobj, float y)
-{
-if (!jobj) {
-__assert(lbl_806D2548, 0x3c6, lbl_806D2550);
-}
-jobj->translate.y = y;
-if (!(jobj->flags & 0x02000000)) {
-if (jobj != 0 && !HSD_JObjMtxIsDirty_p11(jobj)) {
-HSD_JObjSetMtxDirtySub(jobj);
-}
-}
-}
 int KartDriver_SetJointPosY_Slot3c(KartDriver_p11 *self, float y)
 {
 HSD_JObj *jobj;
@@ -2094,7 +2082,7 @@ return 0;
 }
 jobj = self->wheel[2];
 if (jobj != 0) {
-HSD_JObjSetTranslateY_p11(jobj, y);
+HSD_JObjSetTranslateY(jobj, y);
 }
 return 1;
 }
@@ -2220,18 +2208,6 @@ result = 1;
 }
 return result;
 }
-static inline void HSD_JObjSetTranslateY_p12(HSD_JObj *jobj, float y)
-{
-if (!jobj) {
-__assert(lbl_806D2548, 0x3c6, lbl_806D2550);
-}
-jobj->translate.y = y;
-if (!(jobj->flags & 0x02000000)) {
-if (jobj != 0 && !HSD_JObjMtxIsDirty_p12(jobj)) {
-HSD_JObjSetMtxDirtySub(jobj);
-}
-}
-}
 int KartDriver_SetJointPosY_Slot3b(KartDriver_p12 *self, float y)
 {
 HSD_JObj *jobj;
@@ -2240,7 +2216,7 @@ return 0;
 }
 jobj = self->wheel[1];
 if (jobj != 0) {
-HSD_JObjSetTranslateY_p12(jobj, y);
+HSD_JObjSetTranslateY(jobj, y);
 }
 return 1;
 }
@@ -2366,18 +2342,6 @@ result = 1;
 }
 return result;
 }
-static inline void HSD_JObjSetTranslateY_p13(HSD_JObj *jobj, float y)
-{
-if (!jobj) {
-__assert(lbl_806D2548, 0x3c6, lbl_806D2550);
-}
-jobj->translate.y = y;
-if (!(jobj->flags & 0x02000000)) {
-if (jobj != 0 && !HSD_JObjMtxIsDirty_p13(jobj)) {
-HSD_JObjSetMtxDirtySub(jobj);
-}
-}
-}
 int KartDriver_SetJointPosY_Slot3a(KartDriver_p13 *self, float y)
 {
 HSD_JObj *jobj;
@@ -2386,7 +2350,7 @@ return 0;
 }
 jobj = self->wheel[0];
 if (jobj != 0) {
-HSD_JObjSetTranslateY_p13(jobj, y);
+HSD_JObjSetTranslateY(jobj, y);
 }
 return 1;
 }
