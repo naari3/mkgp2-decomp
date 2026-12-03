@@ -590,39 +590,6 @@ static inline void DrawCardWalls(void)
 
 
 
-static inline void Fireworks_Launch(ShotSet *fw, Vec3 *pos, float kx, float kz, float spread)
-{
-    if (IsCardValid()) {
-        int i;
-        float heading;
-        float angle;
-        DebugPrintf("Start to MRCoin.  %s - %d\n", "CGameCoin.hpp", 0x2d8);
-        if (SoundMgr_IsActive(0xab) == 1) {
-            SoundMgr_Stop(0xab);
-        }
-        SoundMgr_PlaySE(0xab);
-        i = 0;
-        for (int k = 0; k < 6; k++) {
-            if (fw->shots[k].active == 0) {
-                i = k;
-                break;
-            }
-        }
-        heading = atan2(kx - pos->x, kz - pos->z);
-        angle = heading + spread;
-        fw->shots[i].active = 1;
-        fw->shots[i].timer = 0;
-        fw->shots[i].alpha = 0.0f;
-        fw->shots[i].rot = 0.0f;
-        fw->shots[i].pos.x = pos->x;
-        fw->shots[i].pos.y = pos->y;
-        fw->shots[i].pos.z = pos->z;
-        fw->shots[i].vel.x = 0.7f * LUT_Cosine(angle);
-        fw->shots[i].vel.z = 0.7f * LUT_Sine(angle);
-        fw->shots[i].vel.y = 1.8199999f;
-    }
-}
-
 static inline float Gate_Side(Gate *gate, Vec3 *pos)
 {
     Vec3 rel;
@@ -826,6 +793,39 @@ void clCGameMR::PrintTypeNames() {
 }
 
 /* Deferred code generation emits these in target address order. */
+static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec3 *pos, float kx, float kz, float spread)
+{
+    if (IsCardValid()) {
+        int i;
+        float heading;
+        float angle;
+        DebugPrintf("Start to MRCoin.  %s - %d\n", "CGameCoin.hpp", 0x2d8);
+        if (SoundMgr_IsActive(0xab) == 1) {
+            SoundMgr_Stop(0xab);
+        }
+        SoundMgr_PlaySE(0xab);
+        i = 0;
+        for (int k = 0; k < 6; k++) {
+            if (fw->shots[k].active == 0) {
+                i = k;
+                break;
+            }
+        }
+        heading = atan2(kx - pos->x, kz - pos->z);
+        angle = heading + spread;
+        fw->shots[i].active = 1;
+        fw->shots[i].timer = 0;
+        fw->shots[i].alpha = 0.0f;
+        fw->shots[i].rot = 0.0f;
+        fw->shots[i].pos.x = pos->x;
+        fw->shots[i].pos.y = pos->y;
+        fw->shots[i].pos.z = pos->z;
+        fw->shots[i].vel.x = 0.7f * LUT_Cosine(angle);
+        fw->shots[i].vel.z = 0.7f * LUT_Sine(angle);
+        fw->shots[i].vel.y = 1.8199999f;
+    }
+}
+
 clCGameMRCoin::~clCGameMRCoin() {}
 
 void clCGameMRCoin::Update()
@@ -1161,22 +1161,22 @@ int clCGameMR::Update()
             self->finished = 1;
             self->state = -50;
             self->coins += 5;
-            Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, 0.0f);
-            Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, 0.5235987f);
-            Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, -0.5235987f);
-            Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, 1.570796f);
-            Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, -1.570796f);
+            Fireworks_Launch(self->m60, &pos, kx, kz, 0.0f);
+            Fireworks_Launch(self->m60, &pos, kx, kz, 0.5235987f);
+            Fireworks_Launch(self->m60, &pos, kx, kz, -0.5235987f);
+            Fireworks_Launch(self->m60, &pos, kx, kz, 1.570796f);
+            Fireworks_Launch(self->m60, &pos, kx, kz, -1.570796f);
         }
         if (GateList_Update(self->bufs, &pos) == true) {
             if (self->bufs->next <= 3) {
-                Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, 0.5235987f);
-                Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, -0.5235987f);
+                Fireworks_Launch(self->m60, &pos, kx, kz, 0.5235987f);
+                Fireworks_Launch(self->m60, &pos, kx, kz, -0.5235987f);
                 self->coins += 2;
             } else {
-                Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, 0.5235987f);
-                Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, -0.5235987f);
-                Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, 1.570796f);
-                Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, -1.570796f);
+                Fireworks_Launch(self->m60, &pos, kx, kz, 0.5235987f);
+                Fireworks_Launch(self->m60, &pos, kx, kz, -0.5235987f);
+                Fireworks_Launch(self->m60, &pos, kx, kz, 1.570796f);
+                Fireworks_Launch(self->m60, &pos, kx, kz, -1.570796f);
                 self->coins += 4;
             }
         }
