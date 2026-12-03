@@ -31,14 +31,7 @@ struct SpriteAnimHandle {
     Sprite *sprite;
     ~SpriteAnimHandle();
 };
-struct ResCtrl {
-    int resource, pad_4, pad_8, pad_C;
-    unsigned char enabled, pad11[3];
-    float x, y, z;
-    unsigned char tail[0x38];
-    ResCtrl();
-    ~ResCtrl() {}
-};
+#include "game/types/ResCtrl.h"
 /* Text label: color at 0x20, fade at 0x22C. */
 struct TexMgr {
     unsigned char pad0[0x20];
@@ -286,8 +279,8 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
     }
     ResCtrl local;
     ResCtrl_Clear(&local);
-    local.resource = 0x17AB;
-    local.enabled = 1;
+    local.resId = 0x17AB;
+    local.flag = 1;
     local.x = lbl_806D9DE4;
     local.y = lbl_806D9E0C;
     local.z = lbl_806D9DC0;
@@ -301,7 +294,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
     SpritePairOwner_SetFrontPos(child.payload, lbl_806D9E10, lbl_806D9E14);
     SpritePairOwner_SetFrontHandlePos(child.payload, lbl_806D9E18, lbl_806D9E1C);
     ResCtrl_Clear(&resource);
-    resource.resource = 0x17A3;
+    resource.resId = 0x17A3;
     Rand_SetSeedDebug((unsigned char)OSGetTick());
     for (i = 0; i < 3; ++i) {
         random[i] = new RandomState(g_itemSelectWeights[i], g_itemReelSizes[i], unlocked);
