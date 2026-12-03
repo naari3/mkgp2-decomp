@@ -9,6 +9,8 @@ void operator delete(void *p) throw();
 #include "game/types/Vec2.h"
 
 #include "game/types/Sprite.h"
+#define SPRITE_HANDLE_OUTLINE
+#include "game/SpriteAnimHandle_private.h"
 
 #include "game/types/TextManager.h"
 
@@ -81,9 +83,9 @@ void SpriteHandle_DrawAllLayersThunk2(void);
 void SprSlot_ClearAll(void);
 void SpriteHandle_RecomputeCull(int h);
 void SpriteHandle_SetPos(int h, float x, float y);
-void SpriteGroup_CreateOrInit(Sprite ***slot, const int *ids, int flag, float x, float y);
-void SpriteAnimHandle_Destroy(Sprite **h, int flag);
-void SpriteAnimParamBlock_SetAnimParamCached(Sprite **h, int oldParam, int newParam);
+void SpriteGroup_CreateOrInit(SpriteAnimHandle **slot, const int *ids, int flag, float x, float y);
+void SpriteAnimHandle_Destroy(SpriteAnimHandle *h, int flag);
+void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *h, int oldParam, int newParam);
 }
 
 
@@ -98,7 +100,7 @@ extern "C" const char lbl_806DB7F8[4];
 extern "C" const char lbl_806DB818[5];
 extern "C" {
 void ResCtrl_Clear(ResCtrl *ctrl);
-void SpriteAnimParamBlock_Reload(Sprite **group, int id);
+void SpriteAnimParamBlock_Reload(SpriteAnimHandle *group, int id);
 void SpritePairOwner_Reset(SpritePairOwner *ind);
 void SpritePairOwner_FadeIn(SpritePairOwner *ind);
 void TexMgr_SetTextureW(TextManager *text, const void *data, ...);
@@ -144,7 +146,7 @@ class clFlowCCBattle : public clFlowCCInterface {
 public:
     int blink;
     float grid[101];
-    Sprite **grp[3];
+    SpriteAnimHandle *grp[3];
     TextManager *text[7];
 
     clFlowCCBattle();
@@ -160,7 +162,7 @@ class clFlowCCGP : public clFlowCCInterface {
 public:
     int cc;
     unsigned char first;
-    Sprite **grp[9];
+    SpriteAnimHandle *grp[9];
     TextManager *text[4];
     int handles[2];
 
@@ -178,7 +180,7 @@ public:
     int which, unlockedCount, cursorGroup, cursorSlot;
     float slots[2][5];
     unsigned char first;
-    Sprite **grp[11];
+    SpriteAnimHandle *grp[11];
     TextManager *text[8];
     int resId, paramId;
 
@@ -198,7 +200,7 @@ public:
     int resId, paramId;
     unsigned char first;
     SpritePairOwner *indicator;
-    Sprite **grp[7];
+    SpriteAnimHandle *grp[7];
     TextManager *text[8];
     int handle;
     int handles[60];
@@ -221,7 +223,7 @@ public:
     unsigned char datePage, dateMode, leverLatched;
     int flashTimer;
     SpritePairOwner *indicator;
-    Sprite **grp[6];
+    SpriteAnimHandle *grp[6];
     TextManager *text[12];
 
     clFlowCCDate();

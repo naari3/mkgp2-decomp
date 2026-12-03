@@ -286,8 +286,8 @@ void clCSResultTA::Update() {
             int ra;
             int rb;
             if (get_title_result(p, &ra, &rb, 0)) {
-                e->titleA = ra;
-                e->titleB = rb;
+                e->title = ra;
+                e->titleCount = rb;
             }
         }
         self->state = 4;

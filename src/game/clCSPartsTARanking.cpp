@@ -298,12 +298,12 @@ extern "C" void clCSPartsTARanking_Show(RankPanel *self)
         self->vec.push_back(new PanelIcon(lbl_806D7B14 + self->xs[0], y, 0x1cde + row, 7));
         self->vec.push_back(new PanelIcon(lbl_806D7B14 + self->xs[1], y, Chara_GetIconId(entry->chara), 7));
         for (int part = 0; part < 5; part++) {
-            res = Glyph_GetLargeResource(entry->parts[part]);
+            res = Glyph_GetLargeResource(entry->name[part]);
             self->vec.push_back(new PanelIcon(lbl_806D7B14 + self->xs[2 + part], y, res, 7));
             PreloadResource(res);
         }
         if (mgr)
-            title = get_title_name(mgr, entry->titleA, entry->titleB, entry->chara, entry->titleC);
+            title = get_title_name(mgr, entry->title, entry->titleCount, entry->chara, entry->titleName);
         if (!IsCardValid())
             title = (const char *)lbl_806D7B0C;
         /* title: one label per character (2-byte SJIS or 1-byte ASCII), padded with blanks */

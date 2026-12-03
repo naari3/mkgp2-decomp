@@ -120,11 +120,7 @@ struct Int5 {
     int v[5];
 };
 
-struct ItemDisplay {
-    int x0;
-    int state;
-    int mode;
-};
+#include "game/ItemDisplay.h"
 
 extern "C" {
 extern InputState *g_pInputState;
@@ -662,12 +658,12 @@ struct clCSSceneCoinMilage : SceneBase {
     Coin coins[30];
     int numCoins;
     clCSModel *model;
-    int x3d0;
+    int startMilage;
     int milage;
     int earned;
     int bonus1;
     int bonus2;
-    int x3e4;
+    int pad3E4;
     int perfectCoins;
     unsigned char hasPerfect;
     unsigned char hasBonus1;
@@ -949,7 +945,7 @@ NextWnd::NextWnd() : value(0), state(0), timer(0) {
     label.SetColor(0xFFFFFF00);
 }
 clCSSceneCoinMilage::clCSSceneCoinMilage()
-    : numCoins(0), model(new clCSModel((void *)"mario_coin.dat", 1)), x3d0(0), perfectCoins(0), hasPerfect(0), hasBonus1(0),
+    : numCoins(0), model(new clCSModel((void *)"mario_coin.dat", 1)), startMilage(0), perfectCoins(0), hasPerfect(0), hasBonus1(0),
       hasBonus2(0), counter(0), itemIndex(-1), state(0), sub(0), timer(0), wait(0), sum(0), wnd(0), next(0) {
     if (!IsCardValid()) {
         state = 8;
@@ -967,7 +963,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     ItemDisplay_GetOrCreate();
     {
         ItemDisplay *d = ItemDisplay_GetOrCreate();
-        d->mode = 2;
+        d->styleId = 2;
     }
     PreviewModel_InitLists();
     lines[0] = 0;
@@ -993,7 +989,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     }
     int c = GetCoinMilageBeforeRace();
     counter = c;
-    x3d0 = c;
+    startMilage = c;
     milage = GetCoinMilage(&g_playerData);
     perfectCoins = GetWinBonus();
     earned = GetBaseCoins();
@@ -1023,7 +1019,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     FadeObj *fill = new FilterNode;
     fill->tracks[0].Set(lbl_806DB194, lbl_806DB190, lbl_806DB198);
     nodes.push_back(fill);
-    itemIndex = CoinMilestone_FindIndex(x3d0);
+    itemIndex = CoinMilestone_FindIndex(startMilage);
     wnd = new ItemWnd;
     next = new NextWnd;
     TextSprite tmp;

@@ -8,27 +8,7 @@
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 
-/* Menu text table entry, in 14x24 character cells; ends at text == 0. */
-struct MenuItem {
-    int x;
-    int y;
-    const char *text;
-};
-
-struct TestPage {
-    unsigned char pad_0[8];
-    int blink;              /* 0x08: frames left of the selection blink */
-    unsigned char pad_C[4];
-    int next;               /* 0x10: page to switch to */
-    unsigned char pad_14[4];
-    int cursor;             /* 0x18 */
-    int sub;                /* 0x1C */
-    unsigned char pad_20[0x14];
-    int variant;            /* 0x34 */
-    unsigned char pad_38[0x238];
-    void *text;             /* 0x270 */
-    void *data;             /* 0x274 */
-};
+#include "game/types/TestPage.h"
 
 extern "C" {
 /* Shared test-menu string pool in .rodata. */

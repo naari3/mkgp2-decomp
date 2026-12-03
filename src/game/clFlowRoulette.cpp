@@ -20,22 +20,10 @@
 void *operator new(size_t);
 void operator delete(void *) throw();
 
-#include "game/types/Sprite.h"
-/* Sprite group handle; deleting it is SpriteAnimHandle_Destroy(p, 1). */
-struct SpriteAnimHandle {
-    Sprite *sprite;
-    ~SpriteAnimHandle();
-};
+#define SPRITE_HANDLE_OUTLINE
+#include "game/SpriteAnimHandle_private.h"
 #include "game/types/ResCtrl.h"
-/* Text label: color at 0x20, fade at 0x22C. */
-struct TexMgr {
-    unsigned char pad0[0x20];
-    unsigned int color;
-    unsigned char pad24[0x208];
-    float fade;
-    TexMgr();
-    ~TexMgr() {}
-};
+#include "game/types/TexMgr.h"
 #include "game/types/SpritePairOwner.h"
 struct FlowChildOwner {
     SpritePairOwner *payload;
@@ -231,9 +219,9 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
             textures[i][j] = new TexMgr;
             TexMgr_SetTexture(textures[i][j], lbl_806D9DFC);
         }
-        textures[i][1]->fade = lbl_806D9DF8;
-        textures[i][2]->fade = lbl_806D9DF8;
-        textures[i][3]->fade = lbl_806D9DF8;
+        textures[i][1]->spacing = lbl_806D9DF8;
+        textures[i][2]->spacing = lbl_806D9DF8;
+        textures[i][3]->spacing = lbl_806D9DF8;
     }
     if (input_state()) {
         InputState* input = input_state();

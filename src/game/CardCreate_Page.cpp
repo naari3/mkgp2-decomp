@@ -3,11 +3,9 @@
  * Each section is the preprocessed original TU with its names suffixed _pN
  * (tools/extab_user_renames.json maps the symbols back). */
 /* ==== pool (tools/data2c.py) ==== */
-struct TestPage;
-struct CardCreateState;
+#include "game/types/TestPage.h"
 #include "game/types/PlayerData.h"
 struct ReadWritePage;
-typedef unsigned char (*CardRWStepFn)(void);
 #pragma cplusplus off
 #include "game/types/c_region.h"
 C_REGION_BEGIN
@@ -258,11 +256,6 @@ static int lbl_803FBFD8[16] = {
     (int)0x63,
 };
 
-struct MenuItem {
-    int x;
-    int y;
-    const char *text;
-};
 
 struct MenuItem g_gameTestItems[16] = {
     {3, 1, lbl_8030EA38},
@@ -1090,42 +1083,6 @@ C_REGION_END
 
 /* ==== game/UI_PageDispatcher.c (0x800668fc) ==== */
 C_REGION_BEGIN
-/* The clTestMode object (0x28C, see the class at the end of this file) as
- * the page handlers see it: every page gets the same object and keeps its
- * own state in the fields after 0x20. Merged from the per-page views. */
-typedef struct TestPage {
-    void *vtbl; /* 0x00 */
-    int isJapanese; /* 0x04 */
-    int blink; /* 0x08 */
-    int ticks; /* 0x0C */
-    int next; /* 0x10 */
-    int pageCursor; /* 0x14 */
-    int cursor; /* 0x18 */
-    int sub; /* 0x1C */
-    int timer; /* 0x20 */
-    unsigned char pad24[0x4];
-    int coins; /* 0x28 */
-    int step; /* 0x2C */
-    int initError; /* 0x30 */
-    int variant; /* 0x34 */
-    int state; /* 0x38 */
-    int flash; /* 0x3C */
-    unsigned int lastCoin; /* 0x40 */
-    int steer; /* 0x44 */
-    int brake; /* 0x48 */
-    int accel; /* 0x4C */
-    unsigned char pad50[0xB];
-    unsigned char failed; /* 0x5B */
-    unsigned char ready; /* 0x5C */
-    unsigned char pad5D[0x213];
-    void *text; /* 0x270 */
-    void *data; /* 0x274 */
-    void *lampTester; /* 0x278 */
-    CardRWStepFn tick; /* 0x27C */
-    struct CardCreateState *createState; /* 0x280 */
-    int error; /* 0x284 */
-    int status; /* 0x288 */
-} TestPage;
 int BackupMemoryInitialize_Page(TestPage *, int, int);
 int CabinetSetting_Page(TestPage *, int, int);
 int CameraTest_Page(TestPage *, int, int);
