@@ -2,7 +2,6 @@
 
 #include "game/types/TerrainVertex.h"
 
-#include "game/types/TerrainTriangle.h"
 
 #include "game/types/TerrainSegment.h"
 
@@ -20,7 +19,7 @@ extern const TerrainSegment Terrain_WallEdgeTest_rodata_802E9828;
 
 extern unsigned char Math_SegmentIntersection2D(void *self, float ax, float az, float bx, float bz, float cx,
                                                 float cz, float dx, float dz, float *out);
-extern unsigned char Terrain_WallSegmentTest(TerrainStepper *stepper, void *walls, TerrainSegment *seg);
+extern unsigned char Terrain_WallSegmentTest(TerrainStepper *stepper, TerrainCell *cell, TerrainSegment *seg);
 extern unsigned char Terrain_FindTriangleAtPosition(TerrainStepper *stepper, float x, float y, float z);
 
 static inline float Terrain_sqrtf(float x)
@@ -55,8 +54,8 @@ unsigned char Terrain_StepAndResolve(TerrainStepper *stepper)
     unsigned char hit;
 
     if (lenSq <= 0.0f) {
-        stepper->x = 0.0f;
-        stepper->z = 0.0f;
+        stepper->pos.x = 0.0f;
+        stepper->pos.z = 0.0f;
         stepper->delta[0] = 0.0f;
         stepper->delta[1] = 0.0f;
         stepper->delta[2] = 0.0f;
@@ -65,13 +64,13 @@ unsigned char Terrain_StepAndResolve(TerrainStepper *stepper)
     inv = lbl_806D2388 / Terrain_sqrtf(lenSq);
     dx *= inv;
     dz *= inv;
-    stepper->x += lbl_806D2380 * dx;
-    stepper->z += lbl_806D2380 * dz;
-    stepper->delta[0] = stepper->x - stepper->samples[stepper->index].x;
+    stepper->pos.x += lbl_806D2380 * dx;
+    stepper->pos.z += lbl_806D2380 * dz;
+    stepper->delta[0] = stepper->pos.x - stepper->samples[stepper->index].x;
     stepper->delta[1] = 0.0f;
-    stepper->delta[2] = stepper->z - stepper->samples[stepper->index].z;
-    stepper->samples[stepper->index].x = stepper->x;
-    stepper->samples[stepper->index].z = stepper->z;
+    stepper->delta[2] = stepper->pos.z - stepper->samples[stepper->index].z;
+    stepper->samples[stepper->index].x = stepper->pos.x;
+    stepper->samples[stepper->index].z = stepper->pos.z;
     hit = Terrain_FindTriangleAtPosition(stepper, stepper->samples[stepper->index].x,
                                          stepper->samples[stepper->index].y, stepper->samples[stepper->index].z);
     if (!hit) {

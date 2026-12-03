@@ -2,19 +2,49 @@
 #define GAME_TYPES_TERRAINSTEPPER_H
 
 #include "game/types/TerrainSample.h"
+#include "game/types/Vec3.h"
 
-/* Merged from 3 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* Walks a position across the collision grid (Terrain_RaycastWall):
+ * two samples, the current one at index. A wall hit leaves the wall's
+ * normal and the hit point in normal / pos (Terrain_WallSegmentTest). */
 typedef struct TerrainStepper TerrainStepper;
+#ifdef __cplusplus
+extern "C" unsigned char Terrain_FindTriangleAtPosition(TerrainStepper *, float, float, float);
+#endif
 struct TerrainStepper {
-    /* 0x000 */ TerrainSample samples[2];
-    /* 0x030 */ float normal[3];
-    /* 0x03C */ float x;
-    /* 0x040 */ unsigned char pad_040[0x4];
-    /* 0x044 */ float z;
-    /* 0x048 */ int index;
-    /* 0x04C */ unsigned char pad_04C[0x4];
-    /* 0x050 */ float delta[3];
+    TerrainSample samples[2];
+    Vec3 normal;
+    Vec3 pos;
+    int index;
+    unsigned char pad_4C[4];
+    float delta[3];
+#ifdef __cplusplus
+
+    TerrainStepper(float x, float y, float z)
+    {
+        index = 0;
+        for (int i = 0; i < 2; i++) {
+            samples[i].x = x;
+            samples[i].y = y;
+            samples[i].z = z;
+            samples[i].cell = 0;
+            samples[i].triangle = 0;
+        }
+        samples[index].onTriangle = Terrain_FindTriangleAtPosition(this, x, y, z);
+    }
+
+    void Advance(float x, float y, float z)
+    {
+        index++;
+        index &= 1;
+        samples[index].x = x;
+        samples[index].y = y;
+        samples[index].z = z;
+        samples[index].onTriangle = Terrain_FindTriangleAtPosition(this, x, y, z);
+    }
+
+    ~TerrainStepper() {} /* out of line: dtor_80036988 */
+#endif
 };
 
 #endif /* GAME_TYPES_TERRAINSTEPPER_H */

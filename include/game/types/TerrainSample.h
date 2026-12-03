@@ -1,11 +1,13 @@
 #ifndef GAME_TYPES_TERRAINSAMPLE_H
 #define GAME_TYPES_TERRAINSAMPLE_H
 
-#include "game/types/TerrainTriangle.h"
+#include "game/types/TerrainCell.h"
 
+/* A position on the collision grid and what Terrain_FindTriangleAtPosition
+ * found there. */
 typedef struct TerrainSample {
-    void *walls;
-    TerrainTriangle *triangle;
+    TerrainCell *cell;
+    TerrainTri *triangle;
     float x;
     float y;
     float z;

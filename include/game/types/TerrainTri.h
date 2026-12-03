@@ -1,12 +1,16 @@
 #ifndef GAME_TYPES_TERRAINTRI_H
 #define GAME_TYPES_TERRAINTRI_H
 
+#include "game/types/TerrainVertex.h"
+
+/* One course collision triangle (0x6C bytes): its XZ bounds, corners, edge
+ * normals, which edges are walls and its plane. */
 typedef struct TerrainTri {
     float minX;
     float minZ;
     float maxX;
     float maxZ;
-    float v[3][3];
+    TerrainVertex verts[3];
     float edgeNormal[3][3];
     unsigned int wallEdges;
     unsigned char pad_5C[4];
