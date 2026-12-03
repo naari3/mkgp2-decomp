@@ -84,7 +84,7 @@ struct CourseFlow : CourseBase {
 };
 
 extern "C" int FlowCourse_GetCup(int);
-extern "C" void fn_801D1684(CourseBanner *);
+extern "C" void CourseBanner_Update(CourseBanner *);
 
 typedef char CourseSpriteSizeCheck[sizeof(void *) != 4 || sizeof(CourseSprite) == 0x30 ? 1 : -1];
 typedef char CourseIconSizeCheck[sizeof(CourseIcon) == 0x60 ? 1 : -1];

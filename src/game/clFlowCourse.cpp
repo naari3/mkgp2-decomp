@@ -898,7 +898,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
     if (g_gameMode == 2) {
         float pageX;
         UpdateRemoteIcons(self, pageX);
-        if (self->banner) fn_801D1684(self->banner);
+        if (self->banner) CourseBanner_Update(self->banner);
     }
     return -1;
 }
