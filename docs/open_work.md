@@ -1489,8 +1489,23 @@ piece of the port's C++ ABI bridge) and from typed members.
   FlowRoot/FlowTask/FlowScene are one header, game/types/clYTaskInterface.h
   (clMnCardT0Interface stays in FlowScene.h); a unit whose tables keep the
   slots pure defines CLYTASK_EMIT_VTABLES. Header edits renumber `@N`
-  keys: run tools/at_label_remap.py snapshot/apply around them. Still open
-  in lane 2: FlowFaderI/FlowFaderF are clIntCounter/clFloatCounter.
+  keys: run tools/at_label_remap.py snapshot/apply around them.
+  RecordCounter, PopupRoot/PopupTask and HudTask were the same interfaces
+  and are gone; clYTaskManager<T> is one std::list template (clMnPopup and
+  clCTaskManager use it). Still open in lane 2:
+  - FlowSceneList / SceneListImpl / DoublyLinkedList (FlowScene.h, ~40
+    files) are a hand-written clYTaskManager<clMnTaskInterface>. The real
+    type needs the MSL headers in every FlowScene.h unit (~120, which then
+    drop out of the build without build/msl_cw25), so it waits for a
+    decision on making MSL a hard requirement.
+  - FlowFader/FlowFaderI/FlowFaderF are clCounterInterface/clIntCounter/
+    clFloatCounter (NamCamCounters.h, types/clFloatCounter.h and
+    types/clIntCounter801F.h define them again). clNameDisp.cpp has its own
+    clCounterInterface with ten pure slots for a weak table at 0x804EE898;
+    work out that table before merging.
+  - CountText in RaceHudResultTA/clCSResultGP is clCSPartsGoal, but those
+    units' `new` must not see a class operator delete (the EH cleanup
+    would call a weak clCTaskInterface::operator delete).
   RaceHudResultTA/clCSResultGP still use CountText (=
   clCSPartsGoal) etc. through types/clCSResultTA.h. fn_80149214 is the
   inline ctor of an unnamed TextManager subclass (NamCamText, BdText).
