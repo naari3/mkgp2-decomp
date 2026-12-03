@@ -14,9 +14,9 @@ extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 extern const float lbl_806D6A20;
 extern const float lbl_806D6A18;
 extern const float lbl_806D6A60;
-extern const float lbl_806CF404;
-extern const float lbl_806CF408;
-extern const float lbl_806CF40C;
+extern const float g_pumpHandHeight;
+extern const float g_pumpHandYaw;
+extern const float g_pumpHandScale;
 
 void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
 {
@@ -30,7 +30,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
         self->sprite.alpha = lbl_806D6A20;
         self->subStep++;
     case 1:
-        GabyouItem_BuildLocalTransformFromHandJoint(lbl_806CF404, lbl_806CF408, lbl_806CF40C, self, 1);
+        GabyouItem_BuildLocalTransformFromHandJoint(g_pumpHandHeight, g_pumpHandYaw, g_pumpHandScale, self, 1);
         switch (sub->launch) {
         case 1:
             sub->launch = 0;

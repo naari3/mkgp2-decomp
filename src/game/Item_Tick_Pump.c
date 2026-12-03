@@ -41,8 +41,8 @@ extern void AnimStatePool_Free(void *p);
 extern void SpriteSlot_Container_Free(void *self);
 extern void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub);
 extern void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub);
-extern int lbl_806CF400;
-extern int lbl_806CF420;
+extern int g_pumpSpriteClass;
+extern int g_pumpChildSpriteClass;
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
@@ -57,12 +57,12 @@ void Item_Tick_Pump(ItemObject *self)
 
     switch (self->state) {
     case 0:
-        SpriteSlot_InitNonLoop(&self->sprite, (unsigned char)lbl_806CF400);
+        SpriteSlot_InitNonLoop(&self->sprite, (unsigned char)g_pumpSpriteClass);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->sprite.flags = 4;
         sub->child = ItemObject_AllocFromPool(ItemObject_NullTick);
         if (sub->child) {
-            SpriteSlot_InitNonLoop(&sub->child->sprite, (unsigned char)lbl_806CF420);
+            SpriteSlot_InitNonLoop(&sub->child->sprite, (unsigned char)g_pumpChildSpriteClass);
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&sub->child->sprite, 1);
         }
         sub->animA = AnimStatePool_Alloc(lbl_80421E34);

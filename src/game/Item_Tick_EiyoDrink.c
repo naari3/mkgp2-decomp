@@ -27,13 +27,13 @@ static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *e, Vec
 #define Effect_BuildYawPitchScaleMtx_48 Effect_BuildYawPitchScaleMtx_48_ByValue
 #endif
 extern void SpriteSlot_Container_Free(ItemObject *self);
-extern int lbl_806CF428;
+extern int g_eiyoDrinkSpriteClass;
 extern float lbl_806D6B30;
-extern float lbl_806CF42C;
-extern float lbl_806CF430;
-extern float lbl_806CF434;
-extern float lbl_806CF438;
-extern float lbl_806CF43C;
+extern float g_eiyoDrinkHandHeight;
+extern float g_eiyoDrinkHandYaw;
+extern float g_eiyoDrinkHandScale;
+extern float g_eiyoDrinkFxHeight;
+extern float g_eiyoDrinkFxScale;
 
 void Item_Tick_EiyoDrink(ItemObject *self)
 {
@@ -43,7 +43,7 @@ void Item_Tick_EiyoDrink(ItemObject *self)
 
     switch (self->state) {
     case 0:
-        SpriteSlot_InitNonLoop(&self->sprite, (unsigned char)lbl_806CF428);
+        SpriteSlot_InitNonLoop(&self->sprite, (unsigned char)g_eiyoDrinkSpriteClass);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->sprite.alpha = lbl_806D6B30;
         w->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
@@ -51,22 +51,22 @@ void Item_Tick_EiyoDrink(ItemObject *self)
     case 1:
         break;
     }
-    GabyouItem_BuildLocalTransformFromHandJoint(lbl_806CF42C, lbl_806CF430, lbl_806CF434, self, 1);
+    GabyouItem_BuildLocalTransformFromHandJoint(g_eiyoDrinkHandHeight, g_eiyoDrinkHandYaw, g_eiyoDrinkHandScale, self, 1);
     if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
     }
     if (w->fx) {
-        GetSpawnPosition(&pos, lbl_806D6B30, lbl_806CF438, lbl_806D6B30);
+        GetSpawnPosition(&pos, lbl_806D6B30, g_eiyoDrinkFxHeight, lbl_806D6B30);
         Mtx_TransposeToMtx44(m, self->sprite.matrix);
         Mtx44_TransformVec3(&pos, m, pos);
         if (self->sprite.animated) {
             Effect_BuildYawPitchScaleMtx_48(w->fx, pos,
-                self->scale * lbl_806CF43C, self->sprite.alpha);
+                self->scale * g_eiyoDrinkFxScale, self->sprite.alpha);
         } else {
             Effect_BuildYawPitchScaleMtx_48(w->fx, pos,
-                self->scale * lbl_806CF43C, lbl_806D6B30);
+                self->scale * g_eiyoDrinkFxScale, lbl_806D6B30);
         }
     }
     if (w->launch) {
