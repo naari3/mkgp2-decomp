@@ -3,7 +3,7 @@
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_80108484(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -29,7 +29,7 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
-void fn_80108B04(ItemObject *self)
+void Item_KannsyakuDama_PieceTick(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Vec pos;
@@ -49,7 +49,7 @@ void fn_80108B04(ItemObject *self)
         self->state = 1;
         self->step = 0;
     case 1:
-        fn_80108484(self, sub);
+        Item_KannsyakuDama_PieceFlight(self, sub);
         break;
     case 2:
         switch (cb = (signed char)self->mode) {

@@ -41,7 +41,7 @@ extern void SpriteSlot_Container_Free(ItemObject *self);
 
 extern ItemBendParam lbl_80421B30[7];
 
-void fn_80108484(ItemObject *self, ItemWorkCommon *sub)
+void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec n;
     Vec local;
