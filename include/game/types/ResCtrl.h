@@ -7,12 +7,11 @@
 struct ResCtrl {
     int resId;
     int pad_4, mode, textMode;
-    unsigned char flag, pad11[3];
+    unsigned char flag; /* 0x11..0x13 padding */
     float x, y, z, width, height, rotation, scaleX, scaleY;
     unsigned int colors[4];
     bool flipX;
-    bool flipY;
-    char pad46[2];
+    bool flipY; /* 0x46..0x47 padding: no pad arrays, so a struct copy stays member-wise */
     int tail[4];
     ResCtrl();
     ~ResCtrl() {}
