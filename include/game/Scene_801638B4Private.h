@@ -59,7 +59,6 @@ void MemoryManager_TimedFree(void *);
 void AI_SystemDtor(void *, int);
 void CollisionMgr_dtor(void *, int);
 void ItemSelect_Dtor(void *, int);
-void LakituStart_Dtor(void *, int);
 void Jyugemu_Flag_Dtor(void *, int);
 void Jyugemu_ReverseFlag_Dtor(void *, int);
 void LapBannerScene_Dtor(void *, int);

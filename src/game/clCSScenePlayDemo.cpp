@@ -1,4 +1,5 @@
 #include "game/Scene_80164614Private.h"
+#include "game/types/LakituStart.h"
 #include "game/types/KartDriver.h"
 #include "game/types/CarObjectView.h"
 #include "game/types/DemoRace.h"
@@ -122,7 +123,7 @@ extern "C" DemoRace *DemoRace_Destroy(DemoRace *s, short flag) {
         ItemSelect_Dtor(g_itemSelects[0], 1);
         SetCourseScene3D(0);
         delete s->scene;
-        LakituStart_Dtor(s->lakitu, 1);
+        delete (LakituStart *)s->lakitu;
         Jyugemu_Flag_Dtor(s->flag, 1);
         Jyugemu_ReverseFlag_Dtor(s->reverseFlag, 1);
         LapBannerScene_Dtor(s->banner, 1);

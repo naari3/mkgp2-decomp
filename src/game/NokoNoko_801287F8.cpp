@@ -1,5 +1,6 @@
 
 #include "game/types/size_t.h"
+#include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/singleton.h"
 /* sdata symbols referenced from asm */
@@ -161,7 +162,6 @@ extern void dtor_80036E40();
 void ClRomTable_PurgeAll(void);
 void CourseEnvironment_Dtor(void *env, int del);
 void ItemObjectManager_Reset(void);
-void LakituStart_Dtor(void *l, int del);
 void MemoryManager_TimedFree(void *p);
 void SceneDrawList_Reset(void);
 void VfxSlotMgr_Shutdown(void);
@@ -567,7 +567,6 @@ struct PlayerCar : CarObject {
     PlayerCar(const float *x, const float *z, int chara)
         : CarObject(GetDisplayBufferIndex(), chara, *x, *z, GetCourseStartYaw(), 0, 0, 1, 1, 0, 0) {}
 };
-#include "game/types/LakituStart.h"
 #include "game/types/clCamera.h"
 #include "game/types/clMapEffectParts.h"
 struct clWater : clMapEffectParts { virtual ~clWater(); char data[0xC]; clWater(); };
@@ -826,7 +825,7 @@ clCGameDK::~clCGameDK()
         SetActiveCamera(0, 0);
         delete shots;
         delete scene;
-        LakituStart_Dtor(lakitu, 1);
+        delete lakitu;
         delete goalCam;
         delete water;
         SetPlayerCarObject(0);

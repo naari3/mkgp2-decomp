@@ -1266,7 +1266,7 @@ config.libs = [
             Object(Matching, "game/PathManager_Init.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/dtor_8006178C.c"),
             Object(Matching, "game/dtor_80064CD4.c"),
-            Object(Matching, "game/LakituStart_Dtor.c"),
+            Object(Matching, "game/LakituStart_Dtor.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/JObj_IsForwardDotBelowThreshold.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/JObj_SetExpressionByIndex.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/AnimState_UpdateEquipped.c", extra_cflags=["-Cpp_exceptions on"]),

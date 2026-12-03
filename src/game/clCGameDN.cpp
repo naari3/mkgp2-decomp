@@ -156,7 +156,6 @@ struct PlayerCar : CtorCar {
         : CtorCar(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 1, 7, 0, 0) {}
 };
 struct ItemSlot { char data[0x44]; ItemSlot(int arg); ~ItemSlot(); };
-#define LAKITUSTART_DTOR
 #include "game/types/LakituStart.h"
 #include "game/types/clCamera.h"
 struct ChallengeGoalCamera { char data[8]; ChallengeGoalCamera(); ~ChallengeGoalCamera(); };

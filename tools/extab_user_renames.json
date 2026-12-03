@@ -3880,7 +3880,6 @@
     "__dt__7KartPosFv": "dtor_80036E40",
     "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
     "__dt__12KartMovementFv": "CarObject_Dtor",
-    "__dt__11LakituStartFv": "LakituStart_Dtor",
     "__dt__8ItemSlotFv": "fn_8023E808",
     "__dt__3HUDFv": "HudManager_dtor",
     "__ct__12InputManagerFv": "InputManager_Init",
@@ -6670,6 +6669,10 @@
     "Update__9CreditHudFv": "CreditHud_Update",
     "@90": "@etb_80005618"
   },
+  "src/game/LakituStart_Dtor.c": {
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync"
+  },
   "src/game/LakituStart_Init.cpp": {
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__nw__FUl": "Alloc",
@@ -8715,7 +8718,6 @@
     "__ct__9CoinIconsFi": "ScoreDisplay_Init",
     "__ct__13WeatherSystemFUc": "WeatherSystem_Init",
     "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
-    "__dt__11LakituStartFv": "LakituStart_Dtor",
     "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "__dt__3HUDFv": "HudManager_dtor",
     "__nw__FUl": "Alloc",
