@@ -9,7 +9,7 @@ extern "C" int CupTile_StateChange(CupTileOwner *self, int index, int state) {
     slot->frame = 0;
     switch (state) {
     case 1:
-        if (!slot->sprite) slot->sprite = new TileSprite(52, 0, 0);
+        if (!slot->sprite) slot->sprite = new Sprite(52, 0, 0);
         else Sprite_SetupAnim(slot->sprite, 52, 0, 0);
         if (self->mode == 0 && index == 7 && self->unlock154 == 0)
             Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].id);
@@ -18,11 +18,11 @@ extern "C" int CupTile_StateChange(CupTileOwner *self, int index, int state) {
         else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].id);
         Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
         SpriteAnim_Preload(slot->sprite);
-        slot->sprite->Position(g_cupIconIds[index].x, lbl_806D9C80 + g_cupIconIds[index].y);
-        slot->sprite->Scale(lbl_806D9C70);
+        slot->sprite->SetPos(g_cupIconIds[index].x, lbl_806D9C80 + g_cupIconIds[index].y);
+        slot->sprite->SetScale(lbl_806D9C70);
         break;
     case 2:
-        if (!slot->sprite) slot->sprite = new TileSprite(384, 0, 0);
+        if (!slot->sprite) slot->sprite = new Sprite(384, 0, 0);
         else Sprite_SetupAnim(slot->sprite, 384, 0, 0);
         if (self->mode == 0 && index == 7 && self->unlock154 == 0)
             Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].id);
@@ -31,12 +31,12 @@ extern "C" int CupTile_StateChange(CupTileOwner *self, int index, int state) {
         else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].id);
         Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
         SpriteAnim_Preload(slot->sprite);
-        slot->sprite->Position(g_cupIconIds[index].x, lbl_806D9C80 + g_cupIconIds[index].y);
-        slot->sprite->Scale(lbl_806D9C70);
+        slot->sprite->SetPos(g_cupIconIds[index].x, lbl_806D9C80 + g_cupIconIds[index].y);
+        slot->sprite->SetScale(lbl_806D9C70);
         SpriteAnim_SetFlag(slot->sprite, 1);
         break;
     case 3:
-        if (!slot->sprite) slot->sprite = new TileSprite(49, 0, 0);
+        if (!slot->sprite) slot->sprite = new Sprite(49, 0, 0);
         else Sprite_SetupAnim(slot->sprite, 49, 0, 0);
         if (self->mode == 0 && index == 7 && self->unlock154 == 0)
             Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].id);
@@ -45,11 +45,11 @@ extern "C" int CupTile_StateChange(CupTileOwner *self, int index, int state) {
         else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].id);
         Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
         SpriteAnim_Preload(slot->sprite);
-        slot->sprite->Position(g_cupIconIds[index].x, lbl_806D9C80 + g_cupIconIds[index].y);
-        slot->sprite->Scale(lbl_806D9C70);
+        slot->sprite->SetPos(g_cupIconIds[index].x, lbl_806D9C80 + g_cupIconIds[index].y);
+        slot->sprite->SetScale(lbl_806D9C70);
         break;
     case 4:
-        if (!slot->sprite) slot->sprite = new TileSprite(50, 0, 0);
+        if (!slot->sprite) slot->sprite = new Sprite(50, 0, 0);
         else Sprite_SetupAnim(slot->sprite, 50, 0, 0);
         if (self->mode == 0 && index == 7 && self->unlock154 == 0)
             Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].id);
@@ -58,12 +58,12 @@ extern "C" int CupTile_StateChange(CupTileOwner *self, int index, int state) {
         else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].id);
         Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
         SpriteAnim_Preload(slot->sprite);
-        slot->sprite->Position(g_cupIconIds[index].x, lbl_806D9C84 + g_cupIconIds[index].y);
-        slot->sprite->Scale(lbl_806D9C88);
+        slot->sprite->SetPos(g_cupIconIds[index].x, lbl_806D9C84 + g_cupIconIds[index].y);
+        slot->sprite->SetScale(lbl_806D9C88);
         SpriteAnim_SetFlag(slot->sprite, 1);
         break;
     case 5:
-        if (!slot->sprite) slot->sprite = new TileSprite(51, 0, 0);
+        if (!slot->sprite) slot->sprite = new Sprite(51, 0, 0);
         else Sprite_SetupAnim(slot->sprite, 51, 0, 0);
         if (self->mode == 0 && index == 7 && self->unlock154 == 0)
             Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].id);
@@ -72,8 +72,8 @@ extern "C" int CupTile_StateChange(CupTileOwner *self, int index, int state) {
         else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].id);
         Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
         SpriteAnim_Preload(slot->sprite);
-        slot->sprite->Position(g_cupIconIds[index].x, lbl_806D9C84 + g_cupIconIds[index].y);
-        slot->sprite->Scale(lbl_806D9C88);
+        slot->sprite->SetPos(g_cupIconIds[index].x, lbl_806D9C84 + g_cupIconIds[index].y);
+        slot->sprite->SetScale(lbl_806D9C88);
         break;
     case 6: SpriteAnim_SetFlag(slot->sprite, 0); break;
     }

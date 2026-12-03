@@ -7674,7 +7674,7 @@
     "@176": "@eti_8002B358"
   },
   "src/game/CupTile_StateChange.cpp": {
-    "__ct__10TileSpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@139": "@etb_80014234",

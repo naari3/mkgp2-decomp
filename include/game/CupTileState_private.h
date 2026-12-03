@@ -1,20 +1,13 @@
 #ifndef CUP_TILE_STATE_PRIVATE_H
 #define CUP_TILE_STATE_PRIVATE_H
 
-struct TileSprite {
-    char opaque[0xC];
-    float x, y, sx, sy;
-    char tail[0x14];
-    TileSprite(int, int, int);
-    void Position(float px, float py) { x = px; y = py; }
-    void Scale(float s) { sx = s; sy = s; }
-};
+#include "game/types/Sprite.h"
 
 extern "C" {
-void Sprite_SetupAnim(TileSprite *, int, int, int);
-void Sprite_SetAnimParam(TileSprite *, int, int);
-void SpriteAnim_Preload(TileSprite *);
-void SpriteAnim_SetFlag(TileSprite *, int);
+void Sprite_SetupAnim(Sprite *, int, int, int);
+void Sprite_SetAnimParam(Sprite *, int, int);
+void SpriteAnim_Preload(Sprite *);
+void SpriteAnim_SetFlag(Sprite *, int);
 extern const float lbl_806D9C70, lbl_806D9C80, lbl_806D9C84, lbl_806D9C88;
 extern const float lbl_806D9D28, lbl_806D9D38, lbl_806D9D3C, lbl_806D9D40;
 extern int g_cupId;
@@ -22,7 +15,7 @@ extern int g_cupId;
 
 struct CupTileSlot {
     int state, timer, frame;
-    TileSprite *sprite;
+    Sprite *sprite;
 };
 struct CupTileOwner {
     char opaque[0x20];
@@ -37,7 +30,7 @@ extern "C" CupTileInfo g_cupIconIds[];
 
 struct RoundTileSlot {
     int state, variant, timer, frame;
-    TileSprite *sprite;
+    Sprite *sprite;
 };
 struct RoundTileOwner { char opaque[0x2C]; RoundTileSlot slots[5]; };
 struct RoundTileParams { short id, alternate; };
