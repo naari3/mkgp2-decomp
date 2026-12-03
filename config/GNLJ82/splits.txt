@@ -1519,16 +1519,10 @@ game/KartItem_FindRearTarget.cpp:
 	extabindex  start:0x80021494 end:0x800214B8
 	.text       start:0x8007ADC0 end:0x8007B44C
 
-game/ItemEffectState_Init.c:
-	.text       start:0x8007B44C end:0x8007B534
-
-game/ItemEffectMgr_TickPickLowestTimer.cpp:
+game/ItemEffectState.c:
 	extab       start:0x80008638 end:0x80008640
 	extabindex  start:0x800214B8 end:0x800214C4
-	.text       start:0x8007B534 end:0x8007B74C
-
-game/ItemEffectState_DefaultInit.c:
-	.text       start:0x8007B74C end:0x8007B798
+	.text       start:0x8007B44C end:0x8007B798
 
 game/clPlaneHitManager.cpp:
 	extab       start:0x80008640 end:0x80008798
