@@ -104,9 +104,8 @@ RaceContext_InitDefaults (75 %), CarObject_MainUpdate (86 %),
 CardSave_Tick_CaptureAndStart (83 %), Tachometer_RenderDigits (84 %),
 SoundMgr_Play (89 %), card_read_state_machine (93 %); the rest are 90 % or more.
 
-CGameCoin_Update notes: fields of CGameCoin past 0x80 are named in the local
-`CGameCoinTail` view (lane, laneTarget, jump/hit timers, wheel joints); the names
-are guesses from use. The three camera calls keep their current symbol names
+CGameCoin_Update notes: clCGameKP's fields past 0x80 (lane, laneTarget, jump/hit
+timers, the lava joints and the rotating sky dome/cloud) are named from use. The three camera calls keep their current symbol names
 (`CObj_LoadIntoGX(scene, &eye)`, `CObj_ApplyViewport(scene, &at)`,
 `CObj_ApplyScissor(scene, &pos)` used as a position getter) although they look
 like eye/interest setters and getters.
