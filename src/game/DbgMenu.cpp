@@ -112,29 +112,7 @@ typedef struct SceneItem {
     int flags;
 } SceneItem;
 
-/* Sprite request block. The ctor is out of line (ResCtrl_Init); the empty
- * inline dtor (weak copy = dtor_80082960) only shows up as destroy-local
- * actions in the exception tables. */
-typedef struct ResCtrl {
-    ResCtrl();
-    ~ResCtrl() {}
-    int id;
-    int pad_4;
-    int mode;
-    int pad_C;
-    unsigned char flag10;
-    unsigned char pad11[3];
-    float x;
-    float y;
-    float z;
-    float width;
-    float height;
-    float w28;
-    unsigned char pad2C[4];
-    float w;
-    int colors[4];
-    unsigned char pad44[0x14];
-} ResCtrl;
+#include "game/types/ResCtrl.h"
 
 #include "game/types/ScrollEntry.h"
 
@@ -348,8 +326,6 @@ typedef struct TexPalEntry {
     TexHeader *tex;
     void *ci;
 } TexPalEntry;
-
-typedef ResCtrl ResCtrlFull;
 
 extern "C" {
 extern void GXSetBlendMode(int a, int b, int c, int d);
@@ -691,8 +667,8 @@ public:
     clHidaka_test06() {
         ResCtrl r;
         ResCtrl_Clear(&r);
-        r.id = 0x868;
-        r.flag10 = 1;
+        r.resId = 0x868;
+        r.flag = 1;
         r.x = 320.0f;
         r.y = 240.0f;
         r.z = 1.0f;
@@ -924,7 +900,7 @@ static inline void Particle_UpdatePool(void)
             if (e->handle == 0 && e->id != -1) {
                 ResCtrl r;
                 ResCtrl_Clear(&r);
-                r.id = e->id;
+                r.resId = e->id;
                 e->handle = (int)SpriteHandle_CreateDefault(&r, e->type);
             }
             if (*state == 2 && e->done) {
@@ -1175,8 +1151,8 @@ unsigned char clHidaka_test00::Update()
     }
     ResCtrl r;
     ResCtrl_Clear(&r);
-    r.id = DbgMenu_bss_806D14C4;
-    r.flag10 = 1;
+    r.resId = DbgMenu_bss_806D14C4;
+    r.flag = 1;
     r.x = 320.0f;
     r.y = 240.0f;
     r.z = 1.0f;
@@ -1201,15 +1177,15 @@ unsigned char clHidaka_test01::Update()
     }
     ResCtrl r;
     ResCtrl_Clear(&r);
-    r.id = 0xBFF;
-    r.flag10 = 1;
+    r.resId = 0xBFF;
+    r.flag = 1;
     r.x = 150.0f;
     r.y = 240.0f;
     r.z = 1.0f;
     SpriteHandle_DrawOnce(&r, 0);
     ResCtrl_Clear(&r);
-    r.id = 0x1E91;
-    r.flag10 = 1;
+    r.resId = 0x1E91;
+    r.flag = 1;
     r.x = 300.0f;
     r.y = 240.0f;
     r.z = 1.0f;
@@ -1666,7 +1642,7 @@ void clHidaka_test03::Draw()
         ResCtrl r;
         ResCtrl_Clear(&r);
         r.mode = 2;
-        r.flag10 = 0;
+        r.flag = 0;
         r.x = 0.0f;
         r.y = 0.0f;
         r.z = 1.0f;
@@ -1782,7 +1758,7 @@ void clHidaka_test05::Draw()
     DbgScene_Setup2D();
     ResCtrl r;
     ResCtrl_Clear(&r);
-    r.flag10 = 1;
+    r.flag = 1;
     r.x = 0.0f;
     r.y = 0.0f;
     r.z = 1.0f;
@@ -1950,12 +1926,12 @@ unsigned char clHidaka_test11::Update()
         for (i = 0; i < TestMenuScrollList_Update_data_806CF32C; i++) {
             ResCtrl r;
             ResCtrl_Clear(&r);
-            r.id = TestMenuScrollList_Update_data_8041C8C0[i].id;
-            r.flag10 = 1;
+            r.resId = TestMenuScrollList_Update_data_8041C8C0[i].id;
+            r.flag = 1;
             r.x = TestMenuScrollList_Update_data_8041C8C0[i].x;
             r.y = TestMenuScrollList_Update_bss_806D14C8 + TestMenuScrollList_Update_data_8041C8C0[i].y;
             r.z = 1.0f;
-            r.w28 = TestMenuScrollList_Update_data_8041C8C0[i].w;
+            r.rotation = TestMenuScrollList_Update_data_8041C8C0[i].w;
             SpriteHandle_DrawOnce(&r, 7);
         }
     }
