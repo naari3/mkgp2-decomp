@@ -3,6 +3,8 @@
 
 #include "game/types/HSD_JObj.h"
 
+struct clNormal3D;
+
 /* The demo's screen-space particle layer (0x898 bytes): three model
  * layers and 60 particles placed in view space from normalized screen
  * coordinates (DemoVfx.cpp). */
@@ -20,7 +22,7 @@ struct ScreenParticle {
 };
 
 struct DemoVfx {
-    void *model;
+    clNormal3D *model;
     HSD_JObj *roots[3];
     ScreenParticle parts[60];
     int spawnTimer;
