@@ -15,12 +15,12 @@ extern PlayStats g_playStats;
 extern BackupShadow g_backupData;
 extern void *g_playStatsClock; /* daily clock */
 extern unsigned char g_playSessionActive; /* session active */
-extern unsigned char PlayStats_bss_806D11E5;
-extern unsigned char PlayStats_bss_806D11E6;
-extern unsigned char PlayStats_bss_806D11E7;
-extern unsigned char PlayStats_bss_806D11E8;
-extern unsigned char PlayStats_bss_806D11E9;
-extern unsigned char PlayStats_bss_806D11EA;
+extern unsigned char g_allCups3rdCounted0;
+extern unsigned char g_allCupsFinalCounted0;
+extern unsigned char g_allCups3rdCounted1;
+extern unsigned char g_allCupsFinalCounted1;
+extern unsigned char g_allCups3rdCounted2;
+extern unsigned char g_allCupsFinalCounted2;
 extern int g_playStatsSinglePlayJoins;
 extern int g_playSessionStartSeconds; /* session start seconds */
 extern int g_playStatsFinishRank;
@@ -80,12 +80,12 @@ int PlayStats_BeginPlaySession(void)
     g_playStatsSinglePlayJoins = 0;
     g_playSessionActive = 1;
     g_playStatsFinishRank = -1;
-    PlayStats_bss_806D11E5 = 0;
-    PlayStats_bss_806D11E6 = 0;
-    PlayStats_bss_806D11E7 = 0;
-    PlayStats_bss_806D11E8 = 0;
-    PlayStats_bss_806D11E9 = 0;
-    PlayStats_bss_806D11EA = 0;
+    g_allCups3rdCounted0 = 0;
+    g_allCupsFinalCounted0 = 0;
+    g_allCups3rdCounted1 = 0;
+    g_allCupsFinalCounted1 = 0;
+    g_allCups3rdCounted2 = 0;
+    g_allCupsFinalCounted2 = 0;
     return 1;
 }
 
