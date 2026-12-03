@@ -102,8 +102,8 @@ extern u8 g_serviceValue;
 extern u32 *g_bootTimer;
 extern FrameIOSnapshot g_bootState;
 extern DrawCtx HSD_VIData;
-extern FrameHookPair lbl_806CED28;
-extern u8 lbl_806CED30;
+extern FrameHookPair g_frameHooks;
+extern u8 g_backupBufferCopyEnabled;
 extern u32 g_frameClearColor;
 extern unsigned char g_backupBufferTexture[0x1F748]; /* backup framebuffer */
 extern const char lbl_802E950C[]; /* "not aligned" debug string */
@@ -181,11 +181,11 @@ void Frame_PostDraw_BackupBuffer(void) { /* 0x8002DA3C size:0x200 */
 
     fn_802D47E8();
     SpriteHandlePool_GC();
-    hook = lbl_806CED28.post;
+    hook = g_frameHooks.post;
     if (hook != 0) {
         hook->vf0c();
     }
-    if (lbl_806CED30 == 1) {
+    if (g_backupBufferCopyEnabled == 1) {
         ScopedTimer tm(0x15);
         if (((u32)g_backupBufferTexture & 0x1F) != 0) {
             DebugPrintf(lbl_802E950C);
@@ -204,7 +204,7 @@ void Frame_PostDraw_BackupBuffer(void) { /* 0x8002DA3C size:0x200 */
 void Frame_Begin(void) { /* 0x8002DC3C size:0x40 */
     FrameHook *hook;
 
-    hook = lbl_806CED28.begin;
+    hook = g_frameHooks.begin;
     if (hook != 0) {
         hook->vf0c();
     }

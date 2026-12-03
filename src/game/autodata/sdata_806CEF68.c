@@ -95,8 +95,8 @@ extern char lbl_806D2C90[];
 extern char lbl_806D2C94[];
 
 
-unsigned char lbl_806CEF68 = 0x1;
-unsigned char lbl_806CEF69 = 0x1;
+unsigned char g_scheduleGateReload = 0x1;
+unsigned char g_scheduleGateValue = 0x1;
 /* 8-aligned in the original: probably the first object of a TU */
 float data_803FDF28_data_806CEF70 __attribute__((aligned(8))) = 16.0f;
 float data_803FDF28_data_806CEF74 = 16.0f;

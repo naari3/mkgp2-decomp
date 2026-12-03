@@ -1,7 +1,7 @@
-extern void *lbl_806CED28[2];
+extern void *g_frameHooks[2];
 
 void *SetActiveCamera(int idx, void *cam) {
-    void *old = lbl_806CED28[idx];
-    lbl_806CED28[idx] = cam;
+    void *old = g_frameHooks[idx];
+    g_frameHooks[idx] = cam;
     return old;
 }
