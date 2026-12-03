@@ -5185,8 +5185,6 @@
     "__ct__15SceneCacheModelFPCci": "SceneModel_Init",
     "insert__14SceneCacheListFRC14SceneCacheIterRC15SceneCacheEntry": "ObjList_Insert",
     "__ct__10RaceCameraFffiiPv": "Camera_Create",
-    "__ct__10RaceDriverFv": "KartDriver_New_Empty",
-    "__ct__11RaceTornadoFiP10RaceDriverffiif": "TornadoEffect_Ctor",
     "__ct__16RaceInputManagerFv": "InputManager_Init",
     "__ct__18clItemBoxResponderFPf": "clItemBoxResponder_Ctor",
     "__ct__7DemoCamFPv": "HomingMarker_ctor",
