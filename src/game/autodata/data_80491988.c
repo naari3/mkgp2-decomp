@@ -8,7 +8,7 @@
 
 extern void fn_8016A26C();
 extern void Draw__16clMapEffectPartsFv();
-extern void fn_8018219C();
+extern void AdjustColorMObj_InitClass();
 extern void Draw__11clMRAirShipFv();
 extern void Update__11clMRAirShipFv();
 extern void __dt__11clMRAirShipFv();
@@ -629,8 +629,8 @@ float lbl_80495A94[49] = {
     0.0f
 };
 /* decl: MObjClassView / unsigned char */
-void *lbl_80495B58[22] = {
-    (void *)fn_8018219C,
+void *g_adjustColorMObjClass[22] = {
+    (void *)AdjustColorMObj_InitClass,
     0,
     0,
     0,

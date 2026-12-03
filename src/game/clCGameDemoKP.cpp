@@ -115,8 +115,8 @@ void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
 void HSD_JObjClearFlagsAll(HSD_JObj *jobj, unsigned int flags);
 float Saturate_Double(float v, float lo, float hi);
 void SoundMgr_Play(int id);
-void fn_80182204(HSD_JObj *jobj, unsigned char alpha);
-void fn_80182B50(HSD_JObj *jobj, float u, float v);
+void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char alpha);
+void JObjTree_TranslateTObjs(HSD_JObj *jobj, float u, float v);
 void fn_8016EC80(DemoVfx *vfx);
 }
 
@@ -348,7 +348,7 @@ int clCGameDemoKP::Update() {
             DemoJObjSetScaleX(effectJoints[0], 1.2f * k + 1.0f);
             DemoJObjSetScaleY(effectJoints[0], 0.5f * k + 1.0f);
             DemoJObjSetScaleZ(effectJoints[0], 1.2f * k + 1.0f);
-            fn_80182204(effectJoints[0], 255 - (int)(255.0f * k));
+            JObjTree_SetAdjustColorAlpha(effectJoints[0], 255 - (int)(255.0f * k));
         }
     }
     if (effectJoints[1]) {
@@ -360,7 +360,7 @@ int clCGameDemoKP::Update() {
             DemoJObjSetScaleX(effectJoints[1], 1.2f * k + 1.0f);
             DemoJObjSetScaleY(effectJoints[1], 0.5f * k + 1.0f);
             DemoJObjSetScaleZ(effectJoints[1], 1.2f * k + 1.0f);
-            fn_80182204(effectJoints[1], 255 - (int)(255.0f * k));
+            JObjTree_SetAdjustColorAlpha(effectJoints[1], 255 - (int)(255.0f * k));
         }
     }
     if (effectJoints[2] && joint) {
@@ -380,20 +380,20 @@ int clCGameDemoKP::Update() {
                 DemoJObjSetScaleX(effectJoints[2], 0.8f * k + 1.0f);
                 DemoJObjSetScaleY(effectJoints[2], 1.0f - 0.9f * k);
             }
-            fn_80182B50(effectJoints[2], lbl_806CF4C0, lbl_806D1508);
+            JObjTree_TranslateTObjs(effectJoints[2], lbl_806CF4C0, lbl_806D1508);
         }
     }
     if (effectJoints[3] && effectJoints[4]) {
         if (time >= 90.0f || time <= 125.0f) {
             float k = Saturate_Double((time - 120.0f) / 5.0f, 0.0f, 1.0f);
             unsigned char level = 255.0f * k;
-            fn_80182204(effectJoints[3], 255 - level);
-            fn_80182204(effectJoints[4], 255 - level);
+            JObjTree_SetAdjustColorAlpha(effectJoints[3], 255 - level);
+            JObjTree_SetAdjustColorAlpha(effectJoints[4], 255 - level);
         }
     }
-    fn_80182B50(bones[0], 0.0f, 0.002f);
-    fn_80182B50(bones[1], 0.0f, -0.002f);
-    fn_80182B50(bones[2], 0.0f, -0.002f);
+    JObjTree_TranslateTObjs(bones[0], 0.0f, 0.002f);
+    JObjTree_TranslateTObjs(bones[1], 0.0f, -0.002f);
+    JObjTree_TranslateTObjs(bones[2], 0.0f, -0.002f);
     boneFrame += 0.00087266444f;
     if (boneFrame >= 6.283184f) {
         boneFrame -= 6.283184f;

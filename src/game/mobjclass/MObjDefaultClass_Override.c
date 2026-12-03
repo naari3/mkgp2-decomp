@@ -1,5 +1,5 @@
 extern void *lbl_806D167C;
-extern unsigned char lbl_80495B58[];
+extern unsigned char g_adjustColorMObjClass[];
 extern void *HSD_MObjGetDefaultClass(void);
 extern void HSD_MObjSetDefaultClass(void *info);
 
@@ -8,6 +8,6 @@ int MObjDefaultClass_Override(void) {
         return 0;
     }
     lbl_806D167C = HSD_MObjGetDefaultClass();
-    HSD_MObjSetDefaultClass(lbl_80495B58);
+    HSD_MObjSetDefaultClass(g_adjustColorMObjClass);
     return 1;
 }

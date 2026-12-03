@@ -1483,7 +1483,7 @@
   "src/game/miyazakiconsole/DbgMenu_Pop.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/mobjclass/fn_80182204.cpp": {
+  "src/game/mobjclass/JObjTree_SetAdjustColorAlpha.cpp": {
     "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
     "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj",
     "SetMObjFlag__FP8HSD_MObjUc": "SetMObjFlag",
@@ -1493,7 +1493,7 @@
     "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
     "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj"
   },
-  "src/game/mobjclass/fn_80182B50.cpp": {
+  "src/game/mobjclass/JObjTree_TranslateTObjs.cpp": {
     "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj",
     "TObjTranslate__FP8HSD_TObjff": "TObjTranslate",
     "DObjsTranslate__FP8HSD_DObjff": "DObjsTranslate",

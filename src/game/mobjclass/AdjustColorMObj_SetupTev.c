@@ -17,7 +17,7 @@ extern void HSD_TExpColorIn(void *tev, int a, void *b, int c, void *d, int e, vo
 extern void HSD_TExpAlphaOp(void *tev, int a, int b, int c, int d);
 extern void HSD_TExpAlphaIn(void *tev, int a, void *b, int c, void *d, int e, void *f, int g, void *h);
 
-void *fn_8018201C(MObjView *mobj, void *arg, void **list) {
+void *AdjustColorMObj_SetupTev(MObjView *mobj, void *arg, void **list) {
     void *t = hsdMObj.setupTev(mobj, arg, list);
     void *c1 = HSD_TExpCnst(&mobj->color[0], 1, 0, list);
     void *c2 = HSD_TExpCnst(&mobj->color[3], 6, 0, list);
