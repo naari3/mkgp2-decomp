@@ -15,7 +15,7 @@ extern "C" {
 
 extern MObjClassView hsdMObj;
 extern MObjClassView g_adjustColorMObjClass;
-extern void *lbl_806D167C;
+extern void *g_savedMObjDefaultClass;
 extern const char lbl_80376FC4[];
 extern const char lbl_80376FD8[];
 
@@ -64,18 +64,18 @@ extern "C" void MObj_SetRenderModeFlags(FlagObj *obj, unsigned int flags) {
 }
 
 extern "C" int MObjDefaultClass_Override(void) {
-    if (lbl_806D167C != 0) {
+    if (g_savedMObjDefaultClass != 0) {
         return 0;
     }
-    lbl_806D167C = HSD_MObjGetDefaultClass();
+    g_savedMObjDefaultClass = HSD_MObjGetDefaultClass();
     HSD_MObjSetDefaultClass(&g_adjustColorMObjClass);
     return 1;
 }
 
 extern "C" void MObjDefaultClass_Restore(void) {
-    if (lbl_806D167C != 0) {
-        HSD_MObjSetDefaultClass(lbl_806D167C);
-        lbl_806D167C = 0;
+    if (g_savedMObjDefaultClass != 0) {
+        HSD_MObjSetDefaultClass(g_savedMObjDefaultClass);
+        g_savedMObjDefaultClass = 0;
     }
 }
 
