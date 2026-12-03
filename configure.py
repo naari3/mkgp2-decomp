@@ -929,11 +929,7 @@ config.libs = [
             Object(Matching, "game/VSModeIntro.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),  #g2
             Object(Matching, "game/AnimState_Reset.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/AnimState_New.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/DrawEffect_SetFlagsByte.c"),  #g2
-            Object(Matching, "game/DrawEffect_Free.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/DrawEffect_SpawnWithDescriptor.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
-            Object(Matching, "game/DrawEffect_SpawnByType.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/DrawEffect_SpawnDirect.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
+            Object(Matching, "game/DrawEffectPool.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/VfxLaughInner_Tick.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/CharaPop12_SpawnAll.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/KartShellRibbon_DrawCb.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
@@ -961,7 +957,6 @@ config.libs = [
             Object(Matching, "game/ItemObject_GetGroundTypeAt.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/KartItem_QueryEffectStateFromIse.c"),  #g2
             Object(Matching, "game/ItemObject_Tick_AwaitInitThenFree.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/DrawEffect_SpawnWithMatrix.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
             Object(Matching, "game/DrawEffect_KartWheel_TripleChildSpawn.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
             Object(Matching, "game/KartFadeInEffect_Update.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/DrawEffect_Cb_BurstSpawner_Bind6Then4or5.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
@@ -970,7 +965,6 @@ config.libs = [
             Object(Matching, "game/Mtx44_GetYawOfPosZ_Padded.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/CourseInteractMover_Update.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ItemRes_LookupDatPathByKey.c"),  #g2
-            Object(Matching, "game/DrawEffect_TickAndCull.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Mtx44_GetPitchOfNegX_Lean.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Mtx44_GetPitchOfPosZ.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/AngleStepForward_OrSnap.c"),  #g2

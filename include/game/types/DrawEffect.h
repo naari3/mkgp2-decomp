@@ -27,7 +27,10 @@ struct DrawEffect {
     /* 0x0B0 */ float scale;
     /* 0x0B4 */ signed char state;
     /* 0x0B5 */ signed char step;
-    /* 0x0B6 */ unsigned char pad_0B6[0x13];
+    /* 0x0B6 */ unsigned char pad_0B6[0x2];
+    /* 0x0B8 */ Vec cullCenter;  /* bounding sphere tested each frame */
+    /* 0x0C4 */ float cullRadius;
+    /* 0x0C8 */ signed char inView;  /* result of the test */
     /* 0x0C9 */ signed char finished;  /* set by the owner to end the effect */
     /* 0x0CA */ unsigned char pad_0CA[0x2];
     /* 0x0CC */ union {

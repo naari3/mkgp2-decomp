@@ -2514,38 +2514,10 @@ game/AnimStatePool.c:
 	extabindex  start:0x80022910 end:0x80022934
 	.text       start:0x800AF240 end:0x800AF4F8
 
-game/DrawEffect_SetFlagsByte.c:
-	.text       start:0x800AF4F8 end:0x800AF510
-
-game/DrawEffect_Free.c:
-	extab       start:0x8000A4B0 end:0x8000A4B8
-	extabindex  start:0x80022934 end:0x80022940
-	.text       start:0x800AF510 end:0x800AF54C
-
-game/DrawEffect_SpawnWithMatrix.c:
-	extab       start:0x8000A4B8 end:0x8000A4C0
-	extabindex  start:0x80022940 end:0x8002294C
-	.text       start:0x800AF54C end:0x800AF65C
-
-game/DrawEffect_SpawnWithDescriptor.c:
-	extab       start:0x8000A4C0 end:0x8000A4C8
-	extabindex  start:0x8002294C end:0x80022958
-	.text       start:0x800AF65C end:0x800AF750
-
-game/DrawEffect_SpawnByType.c:
-	extab       start:0x8000A4C8 end:0x8000A4D0
-	extabindex  start:0x80022958 end:0x80022964
-	.text       start:0x800AF750 end:0x800AF840
-
-game/DrawEffect_SpawnDirect.c:
-	extab       start:0x8000A4D0 end:0x8000A4D8
-	extabindex  start:0x80022964 end:0x80022970
-	.text       start:0x800AF840 end:0x800AF904
-
-game/DrawEffect_TickAndCull.c:
-	extab       start:0x8000A4D8 end:0x8000A4F0
-	extabindex  start:0x80022970 end:0x8002297C
-	.text       start:0x800AF904 end:0x800AFA5C
+game/DrawEffectPool.cpp:
+	extab       start:0x8000A4B0 end:0x8000A4F0
+	extabindex  start:0x80022934 end:0x8002297C
+	.text       start:0x800AF4F8 end:0x800AFA5C
 
 game/VfxSlotMgrShutdown.cpp:
 	extab       start:0x8000A4F0 end:0x8000A4F8
