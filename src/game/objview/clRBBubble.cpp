@@ -23,27 +23,14 @@ typedef float Mtx[3][4];
 #pragma cplusplus off
 #include "game/types/c_region.h"
 C_REGION_BEGIN
-typedef struct Vec3 {
-    float x;
-    float y;
-    float z;
-} Vec3;
+#include "game/types/Vec3.h"
 C_REGION_END
 #pragma cplusplus on
 struct HSD_JObj;
 struct HSD_MObj;
 struct HSD_CObj;
 
-/* The model joints as this unit reads them (HSD_JObj). */
-struct BubbleJoint {
-    char pad0[8];
-    BubbleJoint *next;
-    BubbleJoint *parent;
-    BubbleJoint *child;
-    unsigned int flags;
-    char pad18[0x20];
-    Vec3 pos;
-};
+#include "game/types/HSD_JObj.h"
 
 #include "game/types/GXChannel.h"
 
@@ -107,7 +94,7 @@ static const char *sBubbleModels[3] = { sSmallModel, sMiddleModel, sLargeModel }
 static const char *sJointName = sJointNameText;
 
 struct BubbleEmitter {
-    BubbleJoint *joint;
+    HSD_JObj *joint;
     unsigned char delay, burst;
     char pad[2];
 };
@@ -121,8 +108,8 @@ struct BubbleParticle {
 
 #include "game/types/clRBBubble.h"
 
-static inline BubbleJoint *child(BubbleJoint *p) { if (p == 0) return 0; return p->child; }
-static inline BubbleJoint *next(BubbleJoint *p) { if (p == 0) return 0; return p->next; }
+static inline HSD_JObj *child(HSD_JObj *p) { if (p == 0) return 0; return p->child; }
+static inline HSD_JObj *next(HSD_JObj *p) { if (p == 0) return 0; return p->next; }
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 
@@ -130,9 +117,9 @@ clRBBubble::clRBBubble(clNormal3D *root) {
     DebugPrintf(" CreateMapEffect : clRBBubble\n");
     emitters = 0; count = 0; models = 0; parts = 0; rand64 = 0; rand48 = 0;
     if (root == 0) return;
-    BubbleJoint *joint = (BubbleJoint *)ResolveJointByName(root, sJointName);
+    HSD_JObj *joint = (HSD_JObj *)ResolveJointByName(root, sJointName);
     if (joint == 0) return;
-    BubbleJoint *j;
+    HSD_JObj *j;
     for (j = child(joint); j; j = next(j)) count++;
     if (count == 0) return;
     emitters = (BubbleEmitter *)AllocArray(count * sizeof(BubbleEmitter));
@@ -188,16 +175,16 @@ static inline void UpdateParticles(clRBBubble *o) {
         if(age>=fadeEnd[p->type]) p->type=3; }
     }
 }
-static inline BubbleJoint *GetJoint(BubbleEmitter *e) {
-    BubbleJoint *joint=e->joint;
+static inline HSD_JObj *GetJoint(BubbleEmitter *e) {
+    HSD_JObj *joint=e->joint;
     if(!joint) __assert(lbl_806D93FC,0x3e4,lbl_806D9404);
     return joint;
 }
 /* The joint is read through two inline levels: its temp is then created
  * after UpdateParticles' locals (inlines expand level by level), so it is
  * coloured just before the final loop's offset IV and frees r26 for it. */
-static inline void CopyPos(Vec3 *pos, BubbleJoint *joint) {
-    pos->x=joint->pos.x; pos->y=joint->pos.y; pos->z=joint->pos.z;
+static inline void CopyPos(Vec3 *pos, HSD_JObj *joint) {
+    pos->x=joint->translate.x; pos->y=joint->translate.y; pos->z=joint->translate.z;
 }
 void clRBBubble::Update() {
     clRBBubble *o = this;
