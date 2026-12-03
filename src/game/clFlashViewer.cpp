@@ -49,42 +49,42 @@ void Sprite_AdvanceAnim(BrowserSprite *, float);
 int clFlashViewer::Update() {
     float dt = lbl_806DA040;
     unsigned char changed = 0;
-    BrowserInput *in = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (in->right() > lbl_806DA030) {
-        if (in->pressed(0x2000)) {
+    clInputInterface *in = InputMgr_GetPlayer(GetInputManager(), 0);
+    if (in->GetAccelerator() > lbl_806DA030) {
+        if (in->IsPressed(0x2000)) {
             if ((animation += 10) >= 0x1EC) animation -= 0x1EC;
             changed = 1;
         }
-        if (in->pressed(0x400)) {
+        if (in->IsPressed(0x400)) {
             if ((animation -= 10) < 0) animation += 0x1EC;
             changed = 1;
         }
         if (repeat <= 0) {
-            if (in->axis() >= lbl_806DA048) {
+            if (in->GetSteering() >= lbl_806DA048) {
                 if ((animation += 10) >= 0x1EC) animation -= 0x1EC;
                 changed = 1;
                 repeat = 10;
-            } else if (in->axis() <= lbl_806DA050) {
+            } else if (in->GetSteering() <= lbl_806DA050) {
                 if ((animation -= 10) < 0) animation += 0x1EC;
                 changed = 1;
                 repeat = 10;
             }
         }
     } else {
-        if (in->pressed(0x2000)) {
+        if (in->IsPressed(0x2000)) {
             if ((++animation) >= 0x1EC) animation = 0;
             changed = 1;
         }
-        if (in->pressed(0x400)) {
+        if (in->IsPressed(0x400)) {
             if ((--animation) < 0) animation = 0x1EB;
             changed = 1;
         }
         if (repeat <= 0) {
-            if (in->axis() >= lbl_806DA048) {
+            if (in->GetSteering() >= lbl_806DA048) {
                 if ((++animation) >= 0x1EC) animation -= 0x1EC;
                 changed = 1;
                 repeat = 10;
-            } else if (in->axis() <= lbl_806DA050) {
+            } else if (in->GetSteering() <= lbl_806DA050) {
                 if ((--animation) < 0) animation += 0x1EC;
                 changed = 1;
                 repeat = 10;
@@ -97,7 +97,7 @@ int clFlashViewer::Update() {
         dt = lbl_806DA03C;
     }
     if (repeat > 0) repeat--;
-    if (in->pressed(0x800)) {
+    if (in->IsPressed(0x800)) {
         if (SpriteAnim_IsLooping(sprite)) SpriteAnim_SetFlag(sprite, 0);
         else SpriteAnim_SetFlag(sprite, 1);
     }
@@ -111,7 +111,7 @@ extern const char *const lbl_806DA028;
 extern const char *const lbl_806DA02C;
 extern const float lbl_806DA030, lbl_806DA034, lbl_806DA038, lbl_806DA03C;
 void *GetInputManager();
-BrowserInput *InputMgr_GetPlayer(void *, int);
+clInputInterface *InputMgr_GetPlayer(void *, int);
 void OverlayText(int, int, int, const char *, ...);
 int SpriteAnim_GetName(BrowserSprite *);
 float SpriteAnim_GetLength(BrowserSprite *);
@@ -124,7 +124,7 @@ void clFlashViewer::Draw() {
     const char *states[2];
     states[0] = lbl_806DA028;
     states[1] = lbl_806DA02C;
-    if (InputMgr_GetPlayer(GetInputManager(), 0)->left() <= lbl_806DA030) {
+    if (InputMgr_GetPlayer(GetInputManager(), 0)->GetBrake() <= lbl_806DA030) {
         OverlayText(2, 0, 0, "[FLASH TEST MODE]");
         OverlayText(2, 0, 1, " NAME-%03d : %s", animation, SpriteAnim_GetName(sprite));
         OverlayText(2, 0, 2, " FRAME    : %f (MAX %f)", SpriteAnim_GetTime(sprite), SpriteAnim_GetLength(sprite));

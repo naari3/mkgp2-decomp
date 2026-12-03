@@ -22,11 +22,6 @@ struct ClassUpdate {
     int ticks; float startX,startY;
 };
 struct ClassInputState { char pad[0x14]; int delta; };
-struct ClassPlayer {
-    virtual void s0(); virtual void s1(); virtual void s2();
-    virtual void s3(); virtual void s4(); virtual void s5();
-    virtual void s6(); virtual void s7(); virtual void s8();
-    virtual unsigned int Check(int);
-};
+#include "game/types/clInputInterface.h"
 struct ClassAnims { int ids[3]; };
 #endif

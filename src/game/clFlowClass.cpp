@@ -61,7 +61,7 @@ void Sprite_Destroy(ClassSprite*,short);
 void FlowTimer_Set(float);
 void SetRumbleOutput(int,int);
 void *GetInputManager();
-ClassPlayer *InputMgr_GetPlayer(void*,int);
+clInputInterface *InputMgr_GetPlayer(void*,int);
 void SetRumbleMode(int,int,int);
 void FlowGuide_SetText(int);
 void FlowModeBanner_SetAnim(int);
@@ -255,9 +255,9 @@ int clFlowClass::Update() {
         break;
     }
     case 1: {
-        ClassPlayer *player = InputMgr_GetPlayer(GetInputManager(),0);
+        clInputInterface *player = InputMgr_GetPlayer(GetInputManager(),0);
         if (g_gameMode != 2) {
-            if (player->Check(0x400)) {
+            if (player->GetHeld(0x400)) {
                 SetRumbleMode(1,1,1);
                 if (!self->mode) {
                     self->sprites[1]->pos(lbl_806D9B40,lbl_806D9B14);
