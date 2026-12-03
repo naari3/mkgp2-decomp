@@ -4,10 +4,7 @@
  * names are bridged in tools/extab_user_renames.json.
  */
 
-struct clCSSceneCardBrowse {
-    char _opaque[0x104];
-    clCSSceneCardBrowse();
-};
+#include "game/types/clCSSceneCardBrowse.h"
 
 
 extern "C" clCSSceneCardBrowse *clCSSceneCardBrowse_Create(void) {
