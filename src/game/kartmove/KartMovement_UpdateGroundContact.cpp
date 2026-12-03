@@ -31,7 +31,7 @@ extern "C" void KartMovement_UpdateGroundContact(MovementInit *k) {
     float zero, uy, ux, uz;
     zero = lbl_806D96D0;
     lift = zero;
-    k->v1a0.x = zero; k->v1a0.y = zero; k->v1a0.z = zero;
+    k->groundNormal.x = zero; k->groundNormal.y = zero; k->groundNormal.z = zero;
     uy = k->orientation.m[1][1]; uz = k->orientation.m[1][2]; ux = k->orientation.m[1][0];
     up.x = ux; up.y = uy; up.z = uz;
     unsigned char inverted;
@@ -75,9 +75,9 @@ extern "C" void KartMovement_UpdateGroundContact(MovementInit *k) {
                     } else {
                         contact = 1;
                         if (n.y > 0.0f) {
-                            k->v1a0.x += n.x;
-                            k->v1a0.y += n.y;
-                            k->v1a0.z += n.z;
+                            k->groundNormal.x += n.x;
+                            k->groundNormal.y += n.y;
+                            k->groundNormal.z += n.z;
                         }
                     }
                 } else { compression = 0.0f; contact = 1; }
@@ -102,23 +102,23 @@ extern "C" void KartMovement_UpdateGroundContact(MovementInit *k) {
     }
     for (int j = 0; j < 4; j++) ((Vec3 *)&k->elems[j])->y += lift;
     if (contact == 1) {
-        k->v194.y += lbl_806D96D4;
-        if (k->v194.y > 0.0f) k->v194.y = 0.0f;
+        k->fallVelocity.y += lbl_806D96D4;
+        if (k->fallVelocity.y > 0.0f) k->fallVelocity.y = 0.0f;
     }
-    float len = k->v1a0.z*k->v1a0.z + (k->v1a0.x*k->v1a0.x + k->v1a0.y*k->v1a0.y);
+    float len = k->groundNormal.z*k->groundNormal.z + (k->groundNormal.x*k->groundNormal.x + k->groundNormal.y*k->groundNormal.y);
     KART_SPEED_ROOT(len);
     if (len > lbl_806D96D0) {
-        len = k->v1a0.z*k->v1a0.z + (k->v1a0.x*k->v1a0.x + k->v1a0.y*k->v1a0.y);
+        len = k->groundNormal.z*k->groundNormal.z + (k->groundNormal.x*k->groundNormal.x + k->groundNormal.y*k->groundNormal.y);
         KART_SPEED_ROOT(len);
         if (len <= lbl_806D96D0) {
-            k->v1a0.z = lbl_806D96D0; k->v1a0.y = lbl_806D96D0; k->v1a0.x = lbl_806D96D0;
+            k->groundNormal.z = lbl_806D96D0; k->groundNormal.y = lbl_806D96D0; k->groundNormal.x = lbl_806D96D0;
         } else {
             float scale = lbl_806D96D4 / len;
-            k->v1a0.x *= scale; k->v1a0.y *= scale; k->v1a0.z *= scale;
+            k->groundNormal.x *= scale; k->groundNormal.y *= scale; k->groundNormal.z *= scale;
         }
     } else {
         float x, y, z;
         z = k->orientation.m[1][2]; y = k->orientation.m[1][1]; x = k->orientation.m[1][0];
-        k->v1a0.x = x; k->v1a0.y = y; k->v1a0.z = z;
+        k->groundNormal.x = x; k->groundNormal.y = y; k->groundNormal.z = z;
     }
 }

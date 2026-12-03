@@ -10,11 +10,5 @@ struct ConsoleInput {
     virtual bool IsTriggered(int);
     virtual bool IsHeld(int);
 };
-struct ConsolePage {
-    virtual void slot08();
-    virtual void Release();
-    virtual void Update();
-    unsigned char closed;
-};
 
 #endif

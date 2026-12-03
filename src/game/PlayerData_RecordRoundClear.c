@@ -53,8 +53,8 @@ void PlayerData_RecordRoundClear(PlayerData *self, int cup, int round, unsigned 
             if (self->cupRank[cc][cup] < round + 2) self->cupRank[cc][cup] = round + 2;
         }
         if (old.cupRank[cc][cup] != self->cupRank[cc][cup]) {
-            unsigned char *status = RoundResult_GetInstance();
-            *status = 1;
+            RoundResult *status = RoundResult_GetInstance();
+            status->rankImproved = 1;
             if (cc == 1) award = 2;
             else if (cc == 2) award = 4;
             else award = 0;
@@ -76,7 +76,7 @@ void PlayerData_RecordRoundClear(PlayerData *self, int cup, int round, unsigned 
         }
         if (award >= 0) {
             lbl_806D09C8 = award;
-            *(int *)(RoundResult_GetInstance() + 0x10) = award;
+            RoundResult_GetInstance()->ending = award;
         }
         if (AllCupsComplete(self, cc) == 1) lbl_806D12E4[cc] = 1;
         self->lastClearCupClass = cc;

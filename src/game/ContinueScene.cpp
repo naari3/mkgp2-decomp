@@ -155,9 +155,7 @@ confirmed:
             }
             if (clear == 1 && !lbl_806D17F2) {
                 int round = g_roundIndex;
-                res->pending = 1;
-                res->cup = cup;
-                res->round = round;
+                res->SetNext(cup, round);
             }
         } else if (g_gameMode == 2) {
             lbl_806D17F1 = 1;

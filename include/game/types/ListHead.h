@@ -3,13 +3,13 @@
 
 struct LNode;
 
-/* Merged from 1 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* An MSL std::list as clCSSceneAttract sees it: the element count, then the
+ * sentinel node {last, first}; end() is (LNode *)&last. */
 typedef struct ListHead ListHead;
 struct ListHead {
     /* 0x000 */ int count;
-    /* 0x004 */ struct LNode *f4;
-    /* 0x008 */ struct LNode *head;
+    /* 0x004 */ struct LNode *last;
+    /* 0x008 */ struct LNode *first;
 };
 
 #endif /* GAME_TYPES_LISTHEAD_H */

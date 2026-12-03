@@ -36,7 +36,7 @@ struct CoinRow {
     int field6c;
     CoinColumn columns[5];
 };
-struct CoinProgress { unsigned char opaque[0x18]; int coins, coinGoal; };
+#include "game/types/RoundResult.h"
 extern "C" {
 extern CoinNormal *g_itemCoinModel, *g_marioCoinModel, *g_coinSparkleModel;
 extern CoinRow *g_coinRows;
@@ -55,7 +55,6 @@ void *Archive_GetRootJObj(CoinNormal *);
 void HSD_JObjSetFlags(void *, unsigned int);
 void RankLog_UpdateTechnicalFlag(void *, int);
 unsigned char Terrain_GetGroundHeight(float *, float *, float *, unsigned int *);
-CoinProgress *RoundResult_GetInstance(void);
 }
 static inline void CoinCleanup()
 {
@@ -136,7 +135,7 @@ extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
     CoinFill(table, mode);
     g_coinSparkDelay = 0; g_coinSparkAngleIdx = 0; g_coinSparkYIdx = 0;
     {
-        CoinProgress *progress = RoundResult_GetInstance();
+        RoundResult *progress = RoundResult_GetInstance();
         progress->coinGoal = 0;
         progress->coins = 0;
         int count = g_coinRowCount;

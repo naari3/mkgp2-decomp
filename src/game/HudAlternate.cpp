@@ -3,7 +3,7 @@
 #include "game/types/clResultType02.h"
 extern "C" {
 extern unsigned char lbl_806D17F1, lbl_806D17F2;
-HudChild *clRsContinueBT_Create();
+clSceneInterface *clRsContinueBT_Create();
 }
 void clResultType02::Destroy() { delete this; }
 clResultType02::clResultType02() {
@@ -28,7 +28,7 @@ void clResultType02::Enter(unsigned int state) {
             this->child=clRsContinueBT_Create(); break;
         case 6:
             if (clStream_IsPlaying(1)) clStream_stop(1);
-            RoundResult_Destroy(); this->child=(HudChild *)new clGameOver; break;
+            RoundResult_Destroy(); this->child=new clGameOver; break;
         default: this->child=0; break;
         }
     }
@@ -49,6 +49,6 @@ void clResultType02::Leave(unsigned int state) {
             g_continueChosen=0; lbl_806D17F1=0; lbl_806D17F2=0;
             this->state=-1; break;
         }
-        if (this->child) { this->child->Stop(); this->child=0; }
+        if (this->child) { this->child->Destroy(); this->child=0; }
     }
 }

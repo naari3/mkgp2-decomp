@@ -1265,10 +1265,10 @@ void *handNull;
 void *teresa;
 void *info;
 void *head;
-void *a12C;
+void *fireJoint;
 void *handGoo;
 void *handPa;
-void *a138;
+void *handFinJoint;
 void *joint13C;
 void *joint140;
 void *joint144;
@@ -2664,7 +2664,7 @@ self->teresa=ResolveJointByName(self->model,mario_cart_teresa_null_joint[charact
 self->info=ResolveJointByName(self->driver,mario_cart_info_null_joint[characterId]);
 self->head=ResolveJointByName(self->driver,chara_mario_head_null_joint[characterId]);
 self->handNull=ResolveJointByName(self->driver,chara_mario_r_hand_null_joint[characterId]);
-self->a138=0; self->a12C=0; self->positionJoint=0; self->suspensionJoint=0; self->propellerJoint=0;
+self->handFinJoint=0; self->fireJoint=0; self->positionJoint=0; self->suspensionJoint=0; self->propellerJoint=0;
 self->baseRotZ=lbl_806D2540; self->wingJoint=0; self->barJoint=0; self->a318=lbl_806D2540;
 if (self->chara==12) {
 self->handGoo=0; self->handPa=0;
@@ -2797,17 +2797,17 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
         self->info=ResolveJointByName(self->driver,KartDriver_InitFull_data_806CEDD8);
         self->head=ResolveJointByName(self->driver,KartDriver_InitFull_data_806CEDE8);
         self->handNull=ResolveJointByName(self->driver,KartDriver_InitFull_data_806CEDDC);
-        self->a138=0;
+        self->handFinJoint=0;
         self->handGoo=ResolveJointByName(self->driver,KartDriver_InitFull_data_806CEDE0);
         self->handPa=ResolveJointByName(self->driver,KartDriver_InitFull_data_806CEDE4);
-        self->a12C=0; self->headHappyJoint=0; self->headNormalJoint=0; self->headSadJoint=0;
+        self->fireJoint=0; self->headHappyJoint=0; self->headNormalJoint=0; self->headSadJoint=0;
     } else {
         self->info=ResolveJointByName(self->driver,mario_cart_info_null_joint[characterId]);
         self->head=ResolveJointByName(self->driver,chara_mario_head_null_joint[characterId]);
         self->handNull=ResolveJointByName(self->driver,chara_mario_r_hand_null_joint[characterId]);
-        self->a138=ResolveJointByName(self->driver,chara_mario_hand_fin_joint[characterId]);
-        if (self->chara==4) self->a12C=ResolveJointByName(self->driver,lbl_802EAEE0);
-        else self->a12C=0;
+        self->handFinJoint=ResolveJointByName(self->driver,chara_mario_hand_fin_joint[characterId]);
+        if (self->chara==4) self->fireJoint=ResolveJointByName(self->driver,lbl_802EAEE0);
+        else self->fireJoint=0;
         if (self->chara==12) {
             self->handGoo=0; self->handPa=0;
             self->headHappyJoint=ResolveJointByName(self->driver,sMametchiHappyHeadJoint);

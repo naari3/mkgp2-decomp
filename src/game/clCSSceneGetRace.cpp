@@ -83,10 +83,10 @@ clCSSceneGetRace::clCSSceneGetRace() {
     spr[0] = 0;
     obj = new SceneObj(-1, -1, -1, -1, 5);
     bool show = false;
-    if (g_gameMode == 0 && RoundResult_GetInstance()->flag == 1 && g_roundIndex != 3 && g_roundIndex != 7) {
+    if (g_gameMode == 0 && RoundResult_GetInstance()->rankImproved == 1 && g_roundIndex != 3 && g_roundIndex != 7) {
         show = true;
     }
-    if (RoundResult_GetInstance()->x10 >= 0) {
+    if (RoundResult_GetInstance()->ending >= 0) {
         done = 1;
         state = 4;
     }
@@ -96,7 +96,7 @@ clCSSceneGetRace::clCSSceneGetRace() {
         state = 4;
         done = 1;
     }
-    fn_8023F5B4(&spr[0], &sBannerSprite, 1, lbl_806DB340, lbl_806DB344);
+    Sprite_CreateOnce(&spr[0], &sBannerSprite, 1, lbl_806DB340, lbl_806DB344);
     spr[0]->alpha = lbl_806DB330;
     ResCtrl rc;
     rc.mode = 2;

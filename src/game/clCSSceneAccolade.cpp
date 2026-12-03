@@ -1,5 +1,6 @@
 #include "game/types/text_word.h"
 #include "game/types/PlayerData.h"
+#include "game/types/RoundResult.h"
 /*
  * 0x8014ADB4..0x8014CE74: clCSSceneGetTitle (rank board / prize panel) result-screen
  * controller. Split out of RaceHud_80147470.cpp because this TU owns the pooled
@@ -88,7 +89,6 @@ extern int g_gameMode;
 void RumbleUpdate(void);
 void DrawScreenFill(int layer, float r, float g, float b, float a);
 void SpritePairOwner_dtor(void *p, int flag);
-unsigned char *RoundResult_GetInstance(void);
 extern void HSD_StateInvalidate(int n);
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void PreviewModel_RenderLayer(int i);
@@ -473,20 +473,6 @@ extern "C" const unsigned int data_8048EEE8_rodata_80363CD4[7] = {
 #include "game/types/ConfettiField.h"
 #include "game/types/clCSPartsChallenge.h"
 #include "game/types/clCSPartsConquer.h"
-struct GtFlowInfo {
-    unsigned char f0;
-    char pad1;
-    unsigned char f2;
-    char pad3;
-    int cup;
-    int round;
-    unsigned char fC;
-    void SetNext(int c, int r) {
-        f2 = 1;
-        cup = c;
-        round = r;
-    }
-};
 struct GtItemPose {
     float pos[3];
     float rot[3];
@@ -634,7 +620,7 @@ public:
     /* 0x024 */ int state;
     /* 0x028 */ float t;
     unsigned char pad2C;
-    unsigned char f2D;
+    unsigned char service;  /* service mode on (ServiceEnable_Get, value != 1) */
     unsigned char pad2E[2];
     int kart;
     /* 0x034 */ unsigned char playerActive;
@@ -776,9 +762,9 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     PreviewModel_InitLists();
     InitRumbleController(1);
     platform = new clCSPartsPlatform(1);
-    f2D = 1;
+    service = 1;
     if (!ServiceEnable_Get() || ServiceValue_Get() == 1) {
-        f2D = 0;
+        service = 0;
     }
     for (i = 0; i < 6; i++) {
         HudRankSlot *s = RankSlot_GetByIndex(i);
@@ -844,7 +830,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
                     cupCleared = 1;
                     clearedCupLabel = cup + 8;
                 }
-                if (done == 1 && *RoundResult_GetInstance() == 1) {
+                if (done == 1 && RoundResult_GetInstance()->rankImproved == 1) {
                     titleEarned = 1;
                 }
             } else {
@@ -871,15 +857,15 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         CalcEarnedCoins();
     }
     if (sync == 1) {
-        ((GtFlowInfo *)RoundResult_GetInstance())->SetNext(g_cupId, g_roundIndex + 1);
+        RoundResult_GetInstance()->SetNext(g_cupId, g_roundIndex + 1);
         g_continueChosen = 1;
         lbl_806D17F2 = 1;
         SetTableVariant(2);
     }
     if (cupCleared) {
         coinPanel = new clCSPartsChallenge;
-        GtFlowInfo *info = (GtFlowInfo *)RoundResult_GetInstance();
-        info->fC = 1;
+        RoundResult *info = RoundResult_GetInstance();
+        info->challengeShown = 1;
     }
     if (item != 0 && playerActive == 1) {
         pose = Item_GetDisplayXform(item);

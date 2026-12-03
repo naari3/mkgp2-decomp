@@ -20,7 +20,7 @@ extern unsigned char RoundCupIsCompleted(void *, int, int, int);
 extern void PlayerData_RecordCupClear(void *, int, int, int);
 extern void PlayStats_OnMissionResult_Stub(void);
 extern void Empty_NokoNokoHook(int, int, int);
-extern unsigned char *RoundResult_GetInstance(void);
+#include "game/types/RoundResult.h"
 
 #include "game/singleton.h"
 #include "game/types/PlayerData.h"
@@ -96,6 +96,6 @@ int NokoNokoChallenge_CalcResultText(void *self, unsigned char goal, int text) {
             Empty_NokoNokoHook((int)hook, -1, text);
         }
     }
-    RoundResult_GetInstance()[0x20] = goal;
+    RoundResult_GetInstance()->challengeGoal = goal;
     return result;
 }

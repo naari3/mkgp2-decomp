@@ -15,11 +15,7 @@ void operator delete(void *p) throw();
 
 #include "game/types/SceneObj.h"
 
-struct RoundInfo {
-    unsigned char flag;
-    char pad01[0xF];
-    int x10;
-};
+#include "game/types/RoundResult.h"
 
 extern "C" {
 extern InputState *g_pInputState;
@@ -36,12 +32,11 @@ extern const float lbl_806DB344;
 extern const float lbl_806DB348;
 extern const float lbl_806DB34C;
 extern const float lbl_806DB350;
-RoundInfo *RoundResult_GetInstance(void);
 void DestroyRumbleController(void);
 void CreditMgr_SetActiveSlot(int slot);
 int InitRumbleController(int deviceId);
 #include "game/types/SpriteResourceId.h"
-void fn_8023F5B4(Sprite **out, const SpriteResourceId *resource, int enabled, float x, float y);
+void Sprite_CreateOnce(Sprite **out, const SpriteResourceId *resource, int enabled, float x, float y);
 void SpriteAnim_Draw(Sprite *spr);
 unsigned char Sprite_AdvanceAnim(Sprite *spr, float dt);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);

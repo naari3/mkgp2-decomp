@@ -65,7 +65,7 @@ struct MovementInit {
     float gripLimit, field3c;
     InitVec pos, prev;
     Matrix44 orientation, previous, matrixD8, matrix118;
-    InitVec v158, v164, v170, velocity, v188, v194, v1a0;
+    InitVec heading, velocityDelta, desiredVelocity, velocity, v188, fallVelocity, groundNormal;
     CarTrivial v1ac;
     float field1b8, field1bc, field1c0, steerTurn, yaw;
     float yawDelta, prevYaw, pad1d4;
@@ -78,7 +78,7 @@ struct MovementInit {
     unsigned char flags[4];
     CarElem elems[4];
     float wheelValues[4];
-    InitVec v298, v2a4, v2b0;
+    InitVec supportPoint, liftVelocity, supportNormal;
     unsigned char jumping, airborne, landed, pad2bf;
     int field2c0, flagsL, flagsR, pad2cc, pad2d0;
     float maxFallSpeed, speedScale;

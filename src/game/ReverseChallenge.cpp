@@ -32,7 +32,7 @@ extern void clRom_PurgeAll();
 extern void __dt__7clCGameFv(void *, int);
 extern void ChallengeGoalCamera_dtor(void *, int);
 extern void WeatherSystem_Dtor(void *, int);
-extern void fn_80254134(void *, int);
+extern void HudManager_dtor(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
 extern clShadow *g_raceCamera;
@@ -700,7 +700,7 @@ clCGameWC::~clCGameWC()
         if (lights)
             RCLightUnref(lights);
         CourseEnvironment_Dtor(environment, 1);
-        fn_80254134(hud, 1);
+        HudManager_dtor(hud, 1);
         if (dirLine)
             MemoryManager_TimedFree(dirLine);
         ItemObjectManager_Reset();

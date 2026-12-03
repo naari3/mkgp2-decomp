@@ -30,10 +30,7 @@ typedef struct CoinKart {
     CoinFlags *flags;      /* 0x304 */
 } CoinKart;
 
-typedef struct CoinStats {
-    unsigned char pad00[0x18];
-    int coinsGot;          /* 0x18 */
-} CoinStats;
+#include "game/types/RoundResult.h"
 
 typedef struct Coin {
     int mode;              /* 0x00 */
@@ -67,7 +64,6 @@ extern Vec *KartMovement_GetVelocityPtr(CoinKart *kart);
 extern float KartMovement_GetVelocityMagnitude(CoinKart *kart);
 extern float LUT_Sin12Bit(float deg);
 extern float LUT_CosineDeg(float deg);
-extern CoinStats *RoundResult_GetInstance(void);
 extern void VoiceSystem_CountCoinStreak(void);
 extern unsigned char SoundMgr_IsActive(int se);
 extern void SoundMgr_Stop(int se);
@@ -203,7 +199,7 @@ void CoinSystem_UpdateAll(void)
                 if (c->mode == 2) {
                     g_coinsCollectedBySlot[c->owner->slot]++;
                     if (c->owner->human == 1 && !g_raceEnded) {
-                        RoundResult_GetInstance()->coinsGot++;
+                        RoundResult_GetInstance()->coins++;
                     }
                 }
                 c->count = c->owner->coins;

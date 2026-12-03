@@ -1,10 +1,12 @@
-typedef struct Obj {
+/* clCSOrgKartModel's frustum shift (viewX, viewY at 0x5C), see
+ * game/clCSOrgKartModel.cpp. */
+typedef struct OrgKartView {
     unsigned char pad_0[0x5C];
-    float f_5C;
-    float f_60;
-} Obj;
+    float viewX;
+    float viewY;
+} OrgKartView;
 
-void fn_8021A7BC(Obj *obj, float a, float b) {
-    obj->f_5C = a;
-    obj->f_60 = b;
+void clCSOrgKartModel_SetViewOffset(OrgKartView *m, float x, float y) {
+    m->viewX = x;
+    m->viewY = y;
 }

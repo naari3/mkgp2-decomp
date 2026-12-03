@@ -2,6 +2,7 @@
 #define GAME_TYPES_RACEHUD_SUPPORT_H
 
 #include "game/types/PlayerData.h"
+#include "game/types/RoundResult.h"
 /* sdata symbols referenced from asm */
 /*
  * 0x80147470..0x8014CE74: race HUD controllers (lap/record panels,
@@ -104,7 +105,6 @@ unsigned char fn_80169DF0(void);
 void SpritePairOwner_SetFrontHandlePos(struct SpritePairOwner *p, float x, float y);
 void SpritePairOwner_SetFrontPos(struct SpritePairOwner *p, float x, float y);
 void SpritePairOwner_Reset(struct SpritePairOwner *p);
-unsigned char *RoundResult_GetInstance(void);
 extern float g_totalRaceTime;
 extern const float lbl_806D7E00;
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);

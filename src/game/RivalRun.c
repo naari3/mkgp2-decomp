@@ -1623,7 +1623,7 @@ extern void clRom_PurgeAll();
 extern void ChallengeGoalCamera_dtor(void *, int);
 extern void WeatherSystem_Dtor(void *, int);
 extern void CollisionMgr_dtor(void *, int);
-extern void fn_80254134(void *, int);
+extern void HudManager_dtor(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_courseData;
@@ -1710,7 +1710,7 @@ clCGameRB::~clCGameRB()
         if (lights)
             RRLightUnref(lights);
         CourseEnvironment_Dtor(environment, 1);
-        fn_80254134(hud, 1);
+        HudManager_dtor(hud, 1);
         PathParticipantArray_Dtor(participants, 1);
         ItemObjectManager_Reset();
         VfxSlotMgr_Shutdown();

@@ -32,14 +32,13 @@ extern "C" JobRunner lbl_806D1A20;
 
 extern "C" InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 
-#include "game/types/JobTask.h"
+#include "game/types/clResultType00.h"
 
+/* The scenes the mode select menu starts. */
 extern "C" {
-JobTask *clMnSystem_Create(void);
-JobTask *clItemViewer_Create(void);
+clSceneInterface *clMnSystem_Create(void);
+clSceneInterface *clItemViewer_Create(void);
 }
-
-#include "game/types/JobTask15.h"
 
 #include "game/types/JobEntry.h"
 
@@ -60,7 +59,7 @@ extern const char lbl_806DABCC[8];
 
 class clYokome : public clJobRunner {
 public:
-    JobTask *task;
+    clSceneInterface *task; /* the running scene */
     unsigned int updateStart;
     unsigned int updateEnd;
     unsigned int drawStart;
@@ -72,7 +71,7 @@ public:
     virtual ~clYokome();
 };
 
-static inline JobTask *CreateJob(int type) {
+static inline clSceneInterface *CreateJob(int type) {
     switch (type) {
     case 6:
         return clItemViewer_Create();
@@ -92,7 +91,7 @@ static inline JobTask *CreateJob(int type) {
     case 14:
         return clMnSystem_Create();
     case 15:
-        return new JobTask15;
+        return new clResultType00;
     default:
         return 0;
     }
@@ -294,7 +293,7 @@ int clYokome::Update() {
     } else {
         if (task != 0) {
             if (task != 0) {
-                task->Kill();
+                task->Destroy();
                 task = 0;
             }
         }

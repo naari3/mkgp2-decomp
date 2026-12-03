@@ -1,7 +1,6 @@
 #ifndef GAME_TYPES_CLRESULTTYPE01_H
 #define GAME_TYPES_CLRESULTTYPE01_H
 #include "game/types/clSceneInterface.h"
-struct HudChild;
 /* The secondary list owner is a private base and is absent from public RTTI. */
 struct ResultListOwner {
     virtual ~ResultListOwner();
@@ -17,7 +16,7 @@ struct clResultInterface : clSceneInterface, private ResultListOwner {
     virtual void Enter(unsigned int) = 0;
     virtual void Leave(unsigned int) = 0;
     int state;
-    HudChild *child;
+    clSceneInterface *child;  /* the running result scene */
 };
 struct clResultType01 : clResultInterface {
     clResultType01();

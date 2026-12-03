@@ -30,7 +30,7 @@ void clResultInterface::Update() {
             else this->Enter(this->state);
         }
         if(this->child) {
-            if(!((SceneBase *)this->child)->done) ((SceneBase *)this->child)->Update();
+            if(!this->child->done) this->child->Update();
             else this->Leave(this->state);
         }
         if(FlowSceneHost_HasEjectTask(&static_cast<ResultListOwner &>(*this))) {
@@ -44,7 +44,7 @@ void clResultInterface::Update() {
 void clResultInterface::Draw() {
     if (!this->done) {
         FlashFx_Draw(g_flashFx);
-        if (this->child && !((SceneBase *)this->child)->done) ((SceneBase *)this->child)->Draw();
+        if (this->child && !this->child->done) this->child->Draw();
         ItemDisplay_Draw(ItemDisplay_GetOrCreate());
         clTimerDisp *msg=g_flowCardFader ? g_flowCardFader : (g_flowCardFader=new clTimerDisp);
         clTimerDisp_Draw(msg);

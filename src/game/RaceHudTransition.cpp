@@ -37,7 +37,7 @@ int clResult::Update() {
         clRom_PurgeAll();
         SpriteSystem_End(1);
         fn_801F8E54();
-        if (RoundResult_GetInstance()->flag) {
+        if (RoundResult_GetInstance()->challengeShown) {
             g_cupId+=8;
             return 4;
         }

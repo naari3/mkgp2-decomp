@@ -581,7 +581,7 @@ extern void clRom_PurgeAll();
 extern void __dt__7clCGameFv(void *, int);
 extern void ChallengeGoalCamera_dtor(void *, int);
 extern void WeatherSystem_Dtor(void *, int);
-extern void fn_80254134(void *, int);
+extern void HudManager_dtor(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_raceCamera;
@@ -663,7 +663,7 @@ clCGamePC::~clCGamePC()
         if (self->lights)
             BiribiriLightUnref(self->lights);
         CourseEnvironment_Dtor(self->environment, 1);
-        fn_80254134(self->hud, 1);
+        HudManager_dtor(self->hud, 1);
         BiribiriDestroyObstacles(self->obstacles);
         if (self->goal)
             MemoryManager_TimedFree(self->goal);

@@ -318,7 +318,7 @@ void CollisionMgr_dtor(void *p, int flag);
 void ItemSelect_Dtor(void *p, int flag);
 void Tachometer_Destroy(void);
 void HitMessageOverlay_Destroy(void);
-void fn_80254134(void *p, int flag);
+void HudManager_dtor(void *p, int flag);
 void LakituStart_Dtor(void *p, int flag);
 void Jyugemu_Flag_Dtor(void *p, int flag);
 void Jyugemu_ReverseFlag_Dtor(void *p, int flag);
@@ -555,7 +555,7 @@ TaMode::~TaMode()
     tadtor::TaMode_FrameUpdate_bss_806D1390 = 0;
     tadtor::ProcessSystemTick("OK ghost!");
     Tachometer_Destroy();
-    fn_80254134(hud, 1);
+    HudManager_dtor(hud, 1);
     delete scene;
     LakituStart_Dtor(lakitu, 1);
     Jyugemu_Flag_Dtor(jyugemuFlag, 1);

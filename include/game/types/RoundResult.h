@@ -1,0 +1,70 @@
+#ifndef GAME_TYPES_ROUNDRESULT_H
+#define GAME_TYPES_ROUNDRESULT_H
+
+/*
+ * RoundResult: what the race just finished leaves for the result, ending and
+ * next-race scenes. One instance lives in the static buffer lbl_80679E00
+ * (0x24 bytes); RoundResult_GetInstance builds it on first use and
+ * RoundResult_Destroy clears it (game/RoundResult.cpp, RoundResult_nm1.cpp).
+ *
+ * ROUNDRESULT_IMPL: the constructor, destructor and the buffer's operator
+ * new / delete, for the two units that define them.
+ */
+typedef struct RoundResult RoundResult;
+struct RoundResult {
+    unsigned char rankImproved; /* 0x00 the cup rank went up (PlayerData_Record*Clear) */
+    unsigned char firstClear;   /* 0x01 this course was completed for the first time */
+    unsigned char hasNext;      /* 0x02 nextCup / nextRound are set */
+    int nextCup;                /* 0x04 */
+    int nextRound;              /* 0x08 */
+    unsigned char challengeShown; /* 0x0C the accolade offered the coin challenge;
+                                   RaceHudTransition then moves to cup + 8 */
+    unsigned char showResult;   /* 0x0D RoundResult_UpdateShowResult */
+    unsigned char flagE;        /* 0x0E read by clMnSystem (card mode) */
+    unsigned char flagF;        /* 0x0F read by clMnSystem (card mode) */
+    int ending;                 /* 0x10 clCSSceneEnding index, -1 for none */
+    unsigned char done;         /* 0x14 */
+    int coins;                  /* 0x18 coins collected this round */
+    int coinGoal;               /* 0x1C coins placed on the course */
+    unsigned char challengeGoal; /* 0x20 NokoNokoChallenge's result; not reset */
+#if defined(__cplusplus) && defined(ROUNDRESULT_IMPL)
+    RoundResult() {
+        rankImproved = 0;
+        firstClear = 0;
+        hasNext = 0;
+        nextCup = -1;
+        nextRound = -1;
+        challengeShown = 0;
+        showResult = 0;
+        flagE = 0;
+        flagF = 0;
+        ending = -1;
+        done = 0;
+        coins = 0;
+        coinGoal = 0;
+        DebugPrintf(lbl_803F0A58);
+    }
+    ~RoundResult() { DebugPrintf(lbl_803F0A40); }
+    ROUNDRESULT_IMPL
+#endif
+#ifdef __cplusplus
+    /* Set by the accolade when the next race is known. */
+    void SetNext(int cup, int round) {
+        hasNext = 1;
+        nextCup = cup;
+        nextRound = round;
+    }
+#endif
+};
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+RoundResult *RoundResult_GetInstance(void);
+void RoundResult_UpdateShowResult(RoundResult *r);
+void RoundResult_Destroy(void);
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* GAME_TYPES_ROUNDRESULT_H */

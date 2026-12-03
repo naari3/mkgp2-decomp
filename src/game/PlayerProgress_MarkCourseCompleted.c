@@ -6,8 +6,8 @@ void PlayerProgress_MarkCourseCompleted(PlayerProgress *self) {
     self = (PlayerProgress *)((unsigned char *)self + (cc - 1) * 32);
     self = (PlayerProgress *)((unsigned char *)self + index);
     if (self->completed[0][0] == 0) {
-        unsigned char *flags = RoundResult_GetInstance();
-        flags[1] = 1;
+        RoundResult *result = RoundResult_GetInstance();
+        result->firstClear = 1;
         self->completed[0][0] = 1;
     }
 }

@@ -1,7 +1,9 @@
 #ifndef SPRITE_ANIM_TRAVERSAL_PRIVATE_H
 #define SPRITE_ANIM_TRAVERSAL_PRIVATE_H
 
-/* Private views of the animation records consumed by the traversal routines. */
+/* Animation records consumed by the traversal routines. */
+#include "game/types/SpriteAnimData.h"
+#include "game/types/SpriteAnim.h"
 typedef struct SpriteAnimFrame {
     unsigned char flags;
     signed char layer;
@@ -17,23 +19,6 @@ typedef struct SpriteAnimFrame {
     float matrix[6];
 } SpriteAnimFrame;
 
-typedef struct SpriteAnimData {
-    unsigned char reserved[0x14];
-    float length;
-    SpriteAnimFrame *frames;
-    short *resources;
-} SpriteAnimData;
-
-typedef struct SpriteAnim {
-    unsigned char flags;
-    unsigned char reserved1[3];
-    void *resourceContext;
-    float time;
-    float x, y, scaleX, scaleY, rotation, alpha;
-    const char *name;
-    SpriteAnimData *data;
-} SpriteAnim;
-
 typedef struct SpriteAnimSample {
     float x, y, scaleX, scaleY, rotation;
     float red, green, blue, alpha;
@@ -42,8 +27,8 @@ typedef struct SpriteAnimSample {
 
 extern double cos(double);
 extern double sin(double);
-extern float lbl_806D97D8;
-extern float lbl_806D97DC;
+extern const float lbl_806D97D8;
+extern const float lbl_806D97DC;
 extern unsigned char SpriteAnim_SampleTree(SpriteAnim *, SpriteAnimFrame *, short, short, short, short, int, SpriteAnimSample *, float, float, float, float, float, float);
 extern void SpriteAnim_DrawFrames(SpriteAnim *, SpriteAnimFrame *, float *, int, int, int, int, float);
 
