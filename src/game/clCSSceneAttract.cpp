@@ -1720,7 +1720,7 @@ static inline void ModelsDtor1(ListHead *l) {
         LIter r;
         LIter b;
         LIter e;
-        LNode **a = &l->f4;
+        LNode **a = &l->last;
         e.n = (LNode *)a;
         b.n = a[1];
         CacheList_EraseRange(&r, l, &b, &e);
@@ -1733,8 +1733,8 @@ static inline void ObjsDtor1(ListHead *l) {
         LIter r;
         LIter b;
         LIter e;
-        e.n = (LNode *)&l->f4;
-        b.n = l->head;
+        e.n = (LNode *)&l->last;
+        b.n = l->first;
         ObjList_EraseRange(&r, l, &b, &e);
     }
 }
@@ -1916,8 +1916,8 @@ extern "C" ListHead *dtor_801578C8(ListHead *self, short flag) {
                 LIter e;
                 LIter b;
                 LIter r;
-                e.n = (LNode *)&self->f4;
-                b.n = self->head;
+                e.n = (LNode *)&self->last;
+                b.n = self->first;
                 ObjList_EraseRange(&r, self, &b, &e);
             }
         }
@@ -1934,8 +1934,8 @@ extern "C" ListHead *dtor_80157850(ListHead *self, short flag) {
                 LIter e;
                 LIter b;
                 LIter r;
-                e.n = (LNode *)&self->f4;
-                b.n = self->head;
+                e.n = (LNode *)&self->last;
+                b.n = self->first;
                 CacheList_EraseRange(&r, self, &b, &e);
             }
         }
@@ -2710,19 +2710,19 @@ extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag)
             c = (ObjListSetFull *)((char *)c + sizeof(SetSubList));
         }
         while ((unsigned int)o->models.count != 0) {
-            ObjNode *n = (ObjNode *)o->models.head;
+            ObjNode *n = (ObjNode *)o->models.first;
             if (n->obj != 0) {
                 TPLHolder_dtor(n->obj, 1);
             }
             {
                 LIter p;
                 LIter r;
-                p.n = o->models.head;
+                p.n = o->models.first;
                 CacheList_Erase(&r, &o->models, &p);
             }
         }
         while ((unsigned int)o->objs.count != 0) {
-            ObjNode *n = (ObjNode *)o->objs.head;
+            ObjNode *n = (ObjNode *)o->objs.first;
             void *obj = n->obj;
             if (obj != 0) {
                 switch (n->flags >> 29) {
@@ -2746,7 +2746,7 @@ extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag)
             {
                 LIter p;
                 LIter r;
-                p.n = o->objs.head;
+                p.n = o->objs.first;
                 ObjList_Erase(&r, &o->objs, &p);
             }
         }
