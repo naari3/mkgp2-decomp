@@ -51,7 +51,7 @@ extern void __assert(char *, int, char *);
 extern unsigned char SoundMgr_IsActive(int);
 extern unsigned char SoundMgr_PlaySE(int);
 extern void SoundMgr_SetPos(int, Vec3f *);
-extern float lbl_80495A94[], lbl_80495994[];
+extern float g_randTable48[], g_randTable64[];
 extern const float lbl_806D9654, lbl_806D9658, lbl_806D965C, lbl_806D9660, lbl_806D9664;
 extern const float lbl_806D9678, lbl_806D967C, lbl_806D9680, lbl_806D9684, lbl_806D9688, lbl_806D968C;
 extern char lbl_806D9668[7], lbl_806D9670[5];
@@ -151,15 +151,15 @@ clWCYukinko::~clWCYukinko() {
 
 static inline float NextScale(Owner *o) {
     if (o->scaleIndex >= 48) o->scaleIndex = 0;
-    return lbl_80495A94[o->scaleIndex++];
+    return g_randTable48[o->scaleIndex++];
 }
 static inline float NextVelocity(Owner *o) {
     if (o->velocityIndex >= 64) o->velocityIndex = 0;
-    return lbl_80495994[o->velocityIndex++];
+    return g_randTable64[o->velocityIndex++];
 }
 static inline float NextDelay(Owner *o) {
     if (o->delayIndex >= 64) o->delayIndex = 0;
-    return lbl_80495994[o->delayIndex++];
+    return g_randTable64[o->delayIndex++];
 }
 static inline YukinkoParticle *FindFree(Owner *o) {
     int i;

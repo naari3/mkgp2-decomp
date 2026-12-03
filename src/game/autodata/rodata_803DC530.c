@@ -8911,7 +8911,7 @@ char * const g_itemAssetTable_JP[316][3] = {
     (char *)&lbl_806DBB28,
     (char *)&lbl_806DBB28
 };
-const int lbl_803E56B0[13][6] = {
+const int g_itemUnlockGrid[13][6] = {
     { 60, 67, 61, 63, 65, 69 },
     { 60, 68, 62, 64, 66, 69 },
     { 60, 73, 70, 71, 72, 74 },

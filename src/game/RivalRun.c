@@ -1246,7 +1246,7 @@ extern const float lbl_806D73C8;
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern unsigned int lbl_80495994[];
+extern unsigned int g_randTable64[];
 
 /* --- function index (1 fns, .text 0x80136148..0x801367F4) ---
  * [  0] 0x80136148 size:0x6AC   global RivalRun_RivalTactics
@@ -1300,7 +1300,7 @@ static inline void RivalRun_SetLane(void *follower, int lane) {
 #define RR_MILLISECONDS() (OSGetTick() / (*(unsigned long *)0x800000F8 / 4 / 1000))
 
 static inline float RivalRun_RandF(void) {
-    return ((float *)lbl_80495994)[RR_MILLISECONDS() % 64];
+    return ((float *)g_randTable64)[RR_MILLISECONDS() % 64];
 }
 
 void RivalRun_RivalTactics(RRRivalAI *self) {

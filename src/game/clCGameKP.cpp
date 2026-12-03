@@ -166,8 +166,8 @@ extern float Saturate_Double(float, float, float);
 extern void clNormal3D_Exec(void *);
 extern int g_characterId;
 extern const char DefeatDemo_Update_rodata_80356C58[];
-extern float lbl_80495994[];
-extern float lbl_80495A94[];
+extern float g_randTable64[];
+extern float g_randTable48[];
 extern void PSMTXMultVec(float (*)[4], Vec3 *, Vec3 *);
 extern float Vec3_Dot(Vec3 *, Vec3 *);
 extern float KoopaFireball_Update_data_806CF578;
@@ -1483,14 +1483,14 @@ static inline float BossKoopa_Rand64(BossKoopa *self) {
     if (self->waitRndIdx >= 64) {
         self->waitRndIdx = 0;
     }
-    return lbl_80495994[self->waitRndIdx++];
+    return g_randTable64[self->waitRndIdx++];
 }
 
 static inline float BossKoopa_Rand48(BossKoopa *self) {
     if (self->attackRndIdx >= 48) {
         self->attackRndIdx = 0;
     }
-    return lbl_80495A94[self->attackRndIdx++];
+    return g_randTable48[self->attackRndIdx++];
 }
 
 extern "C" void BossKoopa_UpdateAnim(BossKoopa *self) { /* 0x8012EC44 size:0x438 */
@@ -1605,14 +1605,14 @@ static inline float KoopaFireball_Rand64(KoopaFireball *self) {
     if (self->rnd64 >= 64) {
         self->rnd64 = 0;
     }
-    return lbl_80495994[self->rnd64++];
+    return g_randTable64[self->rnd64++];
 }
 
 static inline float KoopaFireball_Rand48(KoopaFireball *self) {
     if (self->rnd48 >= 48) {
         self->rnd48 = 0;
     }
-    return lbl_80495A94[self->rnd48++];
+    return g_randTable48[self->rnd48++];
 }
 
 extern "C" void KoopaFireball_Update(KoopaFireball *self) { /* 0x8012F07C size:0x3E0 */
@@ -2172,7 +2172,7 @@ void clCGameKPCoin::Update() { /* 0x80130D2C size:0x2B0 */
             }
             if ((shots[i].timer & 3) == 0) {
                 for (j = 0; j < trailCount; j++) {
-                    if (CoinTrail_Spawn(&trail[j], lbl_80495994[xC], lbl_80495A94[x10]) == 1) {
+                    if (CoinTrail_Spawn(&trail[j], g_randTable64[xC], g_randTable48[x10]) == 1) {
                         trail[j].pos.x += shots[i].pos.x;
                         trail[j].pos.y += shots[i].pos.y;
                         trail[j].pos.z += shots[i].pos.z;

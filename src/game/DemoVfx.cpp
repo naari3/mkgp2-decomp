@@ -30,8 +30,8 @@ float LookupSin(float);
 float LookupCos(float);
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_TimedFree(void *);
-extern float lbl_80495994[64];
-extern float lbl_80495A94[48];
+extern float g_randTable64[64];
+extern float g_randTable48[48];
 HSD_JObj *Archive_GetRootJObj(void *);
 void JObjTree_SetMObjBufferPreset(void *, int);
 HSD_JObj *ResolveJointByName(void *, const char *);
@@ -41,14 +41,14 @@ static inline float Rand64(int *idx) {
     if (*idx >= 64) {
         *idx = 0;
     }
-    return lbl_80495994[(*idx)++];
+    return g_randTable64[(*idx)++];
 }
 
 static inline float Rand48(int *idx) {
     if (*idx >= 48) {
         *idx = 0;
     }
-    return lbl_80495A94[(*idx)++];
+    return g_randTable48[(*idx)++];
 }
 
 extern "C" {

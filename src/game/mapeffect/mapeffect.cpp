@@ -57,8 +57,8 @@ void ClSound_SetReverb(unsigned char on);
 void JObjTranslateDObjs(HSD_JObj *joint, float u, float v);
 float LUT_Sin12Bit(float);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
-extern const float lbl_80495994[];
-extern const float lbl_80495A94[];
+extern const float g_randTable64[];
+extern const float g_randTable48[];
 }
 
 extern const unsigned int mapeffect_rodata_80370870[0x102] = {
@@ -960,9 +960,9 @@ inline void clMapEffectDK::Update() {
         unsigned char vol;
         int pan;
 
-        x08 = (int)(1000.0f * lbl_80495994[x0c]) + 60;
-        vol = (int)(64.0f * lbl_80495994[x0c]) + 64;
-        pan = (int)(127.0f * lbl_80495A94[x10]);
+        x08 = (int)(1000.0f * g_randTable64[x0c]) + 60;
+        vol = (int)(64.0f * g_randTable64[x0c]) + 64;
+        pan = (int)(127.0f * g_randTable48[x10]);
         SoundMgr_PlaySE(0x27);
         SoundMgr_SetVolume(0x27, vol);
         SoundMgr_SetPan(0x27, pan);
@@ -1418,9 +1418,9 @@ inline void clMapEffectDKC::Update() {
             unsigned char vol;
             int pan;
 
-            wait = (int)(1000.0f * lbl_80495994[volIdx]) + 60;
-            vol = (int)(64.0f * lbl_80495994[volIdx]) + 64;
-            pan = (int)(127.0f * lbl_80495A94[panIdx]);
+            wait = (int)(1000.0f * g_randTable64[volIdx]) + 60;
+            vol = (int)(64.0f * g_randTable64[volIdx]) + 64;
+            pan = (int)(127.0f * g_randTable48[panIdx]);
             SoundMgr_PlaySE(0x27);
             SoundMgr_SetVolume(0x27, vol);
             SoundMgr_SetPan(0x27, pan);
