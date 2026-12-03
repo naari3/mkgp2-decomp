@@ -2810,15 +2810,10 @@ game/HeartCompoundItem.c:
 	extabindex  start:0x80023EC4 end:0x80023EE8
 	.text       start:0x800F2620 end:0x800F2D60
 
-game/GabyouItemActive.cpp:
-	extab       start:0x8000B68C end:0x8000B694
-	extabindex  start:0x80023EE8 end:0x80023EF4
-	.text       start:0x800F2D60 end:0x800F33DC
-
 game/GabyouItemUpdate.cpp:
-	extab       start:0x8000B694 end:0x8000B69C
-	extabindex  start:0x80023EF4 end:0x80023F00
-	.text       start:0x800F33DC end:0x800F38F8
+	extab       start:0x8000B68C end:0x8000B69C
+	extabindex  start:0x80023EE8 end:0x80023F00
+	.text       start:0x800F2D60 end:0x800F38F8
 	.rodata     start:0x8032F598 end:0x8032F994
 	.data       start:0x80421710 end:0x80421738
 
@@ -4042,26 +4037,16 @@ game/HomingTarget_Draw.c:
 	extabindex  start:0x80026498 end:0x800264A4
 	.text       start:0x8017218C end:0x801721B0
 
-game/HomingTargetRef_Draw.cpp:
-	extab       start:0x80010954 end:0x8001095C
-	extabindex  start:0x800264A4 end:0x800264B0
-	.text       start:0x801721B0 end:0x80172844
-
 game/HomingTarget_Update.cpp:
-	extab       start:0x8001095C end:0x80010964
-	extabindex  start:0x800264B0 end:0x800264BC
-	.text       start:0x80172844 end:0x80172948
+	extab       start:0x80010954 end:0x80010964
+	extabindex  start:0x800264A4 end:0x800264BC
+	.text       start:0x801721B0 end:0x80172948
 	.rodata     start:0x8036E8B0 end:0x8036E978
 
-game/HomingMarkerUpdate.cpp:
-	extab       start:0x80010964 end:0x8001096C
-	extabindex  start:0x800264BC end:0x800264C8
-	.text       start:0x80172948 end:0x801734B0
-
 game/HomingMarker.cpp:
-	extab       start:0x8001096C end:0x80010A4C
-	extabindex  start:0x800264C8 end:0x8002651C
-	.text       start:0x801734B0 end:0x80173F5C
+	extab       start:0x80010964 end:0x80010A4C
+	extabindex  start:0x800264BC end:0x8002651C
+	.text       start:0x80172948 end:0x80173F5C
 
 game/FloatClampWrap.cpp:
 	.text       start:0x80173F5C end:0x80173FA4
@@ -4468,25 +4453,10 @@ game/autodata/data_80495FC0.c:
 game/autodata/rodata_8037D9E0.c:
 	.rodata     start:0x8037D9E0 end:0x8037DA90
 
-game/BananaField_Render.c:
-	extab       start:0x800124B0 end:0x800124B8
-	extabindex  start:0x80027314 end:0x80027320
-	.text       start:0x80196AA0 end:0x80196C5C
-
-game/BananaField_CheckCollision.c:
-	extab       start:0x800124B8 end:0x800124C0
-	extabindex  start:0x80027320 end:0x8002732C
-	.text       start:0x80196C5C end:0x80196D9C
-
-game/BananaPositionData_Init.cpp:
-	extab       start:0x800124C0 end:0x800124D8
-	extabindex  start:0x8002732C end:0x80027338
-	.text       start:0x80196D9C end:0x80196F60
-
-game/BananaField_TestHitBox.c:
-	extab       start:0x800124D8 end:0x800124E0
-	extabindex  start:0x80027338 end:0x80027344
-	.text       start:0x80196F60 end:0x80197130
+game/BananaField.c:
+	extab       start:0x800124B0 end:0x800124E0
+	extabindex  start:0x80027314 end:0x80027344
+	.text       start:0x80196AA0 end:0x80197130
 
 game/objview/clWCSnow.cpp:
 	extab       start:0x800124E0 end:0x80012560

@@ -33,9 +33,9 @@ void *operator new(size_t);
 void operator delete(void *);
 
 extern "C" {
-extern const char *PodiumPose_data_8048ED58[6];
-extern const char *PodiumPose_data_8048ED70[13];
-extern const char *PodiumPose_data_8048EDA4[13];
+extern const char *g_ceremonyJointNames[6];
+extern const char *g_podiumSetModelFiles[13];
+extern const char *g_podiumCharacterNames[13];
 extern clNormal3D *PodiumPose_bss_806D1568;
 extern clNormal3D *PodiumPose_bss_806D156C;
 extern HSD_JObj *PodiumPose_bss_806D1570;
@@ -440,9 +440,9 @@ unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
     } else {
         mode = -1;
     }
-    joint = ResolveJointByName(stage, PodiumPose_data_8048ED58[slot]);
+    joint = ResolveJointByName(stage, g_ceremonyJointNames[slot]);
     JObjGetTranslation(joint, &pos);
-    joint = ResolveJointByName(stage, PodiumPose_data_8048ED58[slot]);
+    joint = ResolveJointByName(stage, g_ceremonyJointNames[slot]);
     rot.x = 0.0f;
     rot.y = 0.0f;
     rot.z = 0.0f;
@@ -624,13 +624,13 @@ PoseChar::PoseChar(int kind, int mode, const Vec3 *pos, Vec3 *rot, float *scale)
         return;
     }
     s = *scale * sPoseScale[this->kind];
-    model = new clNormal3D(PodiumPose_data_8048ED70[this->kind], 0);
+    model = new clNormal3D(g_podiumSetModelFiles[this->kind], 0);
     Object_SetJObjScaleXYZ(model, s, s, s);
     clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    sprintf(nameA, sPoseJointFmt[0], PodiumPose_data_8048EDA4[kind]);
-    sprintf(nameB, sPoseJointFmt[2], PodiumPose_data_8048EDA4[kind]);
-    sprintf(nameC, sPoseJointFmt[1], PodiumPose_data_8048EDA4[kind]);
-    sprintf(nameD, sPoseJointFmt[3], PodiumPose_data_8048EDA4[kind]);
+    sprintf(nameA, sPoseJointFmt[0], g_podiumCharacterNames[kind]);
+    sprintf(nameB, sPoseJointFmt[2], g_podiumCharacterNames[kind]);
+    sprintf(nameC, sPoseJointFmt[1], g_podiumCharacterNames[kind]);
+    sprintf(nameD, sPoseJointFmt[3], g_podiumCharacterNames[kind]);
     if (this->mode == 0) {
         head = ResolveJointByName(model, nameA);
         propJointB = ResolveJointByName(model, sPoseJointFmt[4]);

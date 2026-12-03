@@ -333,18 +333,6 @@
     "@5": "@etb_80006880",
     "@6": "@eti_8002012C"
   },
-  "src/game/BananaField_Render.c": {
-    "extab_BananaField_Render": "@etb_800124B0",
-    "extabindex_BananaField_Render": "@eti_80027314"
-  },
-  "src/game/BananaField_CheckCollision.c": {
-    "extab_BananaField_CheckCollision": "@etb_800124B8",
-    "extabindex_BananaField_CheckCollision": "@eti_80027320"
-  },
-  "src/game/BananaField_TestHitBox.c": {
-    "extab_BananaField_TestHitBox": "@etb_800124D8",
-    "extabindex_BananaField_TestHitBox": "@eti_80027338"
-  },
   "src/game/ItemSelect_Pending.c": {
     "@22": "global:@etb_80007DC0",
     "@54": "@etb_80007DC8",
@@ -2254,9 +2242,6 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "@36": "@etb_80009388",
     "@37": "@eti_80021EA8"
-  },
-  "src/game/BananaPositionData_Init.cpp": {
-    "__ct__11BananaFieldFi": "BananaPositionData_Init"
   },
   "src/game/Camera_Create.cpp": {
     "@58": "global:lbl_802E9D38",
@@ -11148,5 +11133,14 @@
     "@277": "@eti_80026E28",
     "@283": "@etb_80011DFC",
     "@284": "@eti_80026E34"
+  },
+  "src/game/BananaField.c": {
+    "__ct__11BananaFieldFi": "BananaPositionData_Init",
+    "@26": "@etb_800124B0",
+    "@27": "@eti_80027314",
+    "@53": "@etb_800124B8",
+    "@54": "@eti_80027320",
+    "@106": "@etb_800124D8",
+    "@107": "@eti_80027338"
   }
 }
