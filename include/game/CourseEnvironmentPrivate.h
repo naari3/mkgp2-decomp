@@ -1,6 +1,7 @@
 #ifndef GAME_COURSE_ENVIRONMENT_PRIVATE_H
 #define GAME_COURSE_ENVIRONMENT_PRIVATE_H
 #include "game/types/clModelMgr.h"
+#include "game/types/SwitchList.h"
 
 #include "sysdolphin/baselib/jobj.h"
 
@@ -56,7 +57,7 @@ struct CourseEnvironmentView {
     void *animationManager;
     clModelMgr *effects;
     CourseSubsystem *subsystem;
-    void *objectManager;
+    SwitchList *objectManager;
     void *zoneManager;
     unsigned char field378;
 };
@@ -67,7 +68,6 @@ struct CEArchive { char data[0x18]; CEArchive(const char *); };
 struct CEZoneManager { char data[0x180]; CEZoneManager(); };
 struct CECollision { char pad[8]; void *collisionData; CECollision(const char *); };
 struct CEAnimation { char data[0x10]; CEAnimation(void *); };
-struct CEObjectManager { char data[4]; CEObjectManager(void *); };
 struct CERenderer { char data[0x48]; CERenderer(void *, int); };
 
 #endif

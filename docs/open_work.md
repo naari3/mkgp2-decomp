@@ -1613,6 +1613,21 @@ piece of the port's C++ ABI bridge) and from typed members.
   opt_common_subs region (whole-unit setting changes 397 lines), clEzMenu's
   FlowFader spelling (clCounters.h's clCounterInterface has an out-of-line
   destructor and the `_key2` slot, the unit's own copy has neither).
+  Pragma / extab_order review (lane 2, 12-03): prune_pragmas.py over the
+  88 card / flow / menu / scene / result / sound units with pragmas plus
+  src/sound, src/ui and the triforce units (acsocket left out): only
+  ClSound's three use_lmw_stmw regions (now one line) and a clFlow
+  cplusplus pair were redundant (2ba0cf3a3); every other line changes the
+  object. The setting pairs left in amjvs (opt_unroll_instr_count),
+  amnet (opt_dead_assignments) and amsrv (opt_common_subs) cover one or
+  two functions each. extab_order entries in scope (clFlowCard,
+  SpriteHandle, clCSSceneAttract, clCSSceneAccoladeTA, HudFlow /
+  HudResultFlow / HudAlternate, resultscene, resultscene_nm1) were all
+  retested by lane 1 the same day and are needed; reasons above (destructor
+  thunk placement for the three result types, ~clTaskInterface for
+  resultscene, -sym on alone not enough for the other three). Retried
+  HudResultFlow with an in-class Destroy and no entry: .text comes out in
+  extab order (Destroy, Leave, Enter, dtor, ctor), main.dol differs.
 - Tenth round (n3 lane 1, 12-03), C++ marks, one compile each unless noted:
   - All data_order.json entries (10) retested one by one: all still needed;
     extab_order (17) and text_order (4) again all needed.

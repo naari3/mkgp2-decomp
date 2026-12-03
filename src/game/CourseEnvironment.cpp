@@ -276,7 +276,7 @@ extern const float lbl_806D2680, lbl_806D2694, lbl_806D269C, lbl_806D26A8;
 extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
 extern int lbl_806CF128;
 void Caster_Cull(void *);
-void DistanceSwitchList_Update(void *);
+void DistanceSwitchList_Update(SwitchList *);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 void Object_RenderJObjEx(void *, HSD_JObj *, int);
@@ -683,7 +683,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     ProcessSystemTick(0);
     self->subsystem = (CourseSubsystem *)clMapEffect_CreateForCup(self->models[0], self->animationManager);
     ProcessSystemTick(0);
-    self->objectManager = new CEObjectManager(self->models[0]);
+    self->objectManager = new SwitchList(self->models[0]);
     if (self->models[0]) {
         if (!g_longRoundFlag) Occluder_CollectFromJObj(shortJoint); else Occluder_CollectFromJObj(longJoint);
         JObj_Hide(self->models[0], shortJoint, 0x10);
