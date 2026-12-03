@@ -83,7 +83,7 @@ extern const char lbl_80357F48[] = "obj_UFO.dat";
 extern const char lbl_80357F54[] = "packland_biribiri.dat";
 
 /* Obstacle gates: two posts, gate yaw, post model, electric pole flag. */
-extern const BiribiriObstacleDesc BiribiriLand_rodata_80357F6C[9] = {
+extern const BiribiriObstacleDesc g_biribiriObstacles[9] = {
     {{113.0f, 0.0f, -1700.0f}, {-113.0f, 0.0f, -1700.0f}, 0.0f, 0, 0},
     {{113.0f, 0.0f, -3900.0f}, {-113.0f, 0.0f, -3900.0f}, 0.0f, 1, 0},
     {{113.0f, 0.0f, -5800.0f}, {-113.0f, 0.0f, -5800.0f}, 0.0f, 2, 0},
@@ -117,15 +117,15 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
     unsigned int i;
 
     for (i = 0; i < 9; i++) {
-        int model = BiribiriLand_rodata_80357F6C[i].model;
-        float yaw = BiribiriLand_rodata_80357F6C[i].yaw;
+        int model = g_biribiriObstacles[i].model;
+        float yaw = g_biribiriObstacles[i].yaw;
         if (model != 0) {
             yaw += lbl_806D7320;
         }
         Object_SetJObjPositionVec(obs->model[model], &obs->obstacles[i].a);
         Object_SetJObjRotationY(obs->model[model], yaw);
         Object_RenderJObjTree(obs->model[model], 7);
-        if (BiribiriLand_rodata_80357F6C[i].glow) {
+        if (g_biribiriObstacles[i].glow) {
             Object_SetJObjPositionX(obs->model[5], obs->obstacles[i].a.x);
             Object_SetJObjPositionY(obs->model[5], obs->obstacles[i].a.y + BiribiriLand_Render_data_806CF5F0);
             Object_SetJObjField40(obs->model[5], obs->obstacles[i].a.z);
@@ -135,7 +135,7 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
         Object_SetJObjPositionVec(obs->model[model], &obs->obstacles[i].b);
         Object_SetJObjRotationY(obs->model[model], yaw);
         Object_RenderJObjTree(obs->model[model], 7);
-        if (BiribiriLand_rodata_80357F6C[i].glow) {
+        if (g_biribiriObstacles[i].glow) {
             Object_SetJObjPositionX(obs->model[5], obs->obstacles[i].b.x);
             Object_SetJObjPositionY(obs->model[5], obs->obstacles[i].b.y + BiribiriLand_Render_data_806CF5F0);
             Object_SetJObjField40(obs->model[5], obs->obstacles[i].b.z);
@@ -483,15 +483,15 @@ void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
             obs->obstacles[i].phase = lbl_806D7330;
         }
         lift = lbl_806D7330;
-        if (BiribiriLand_rodata_80357F6C[i].glow) {
+        if (g_biribiriObstacles[i].glow) {
             lift = 5.0f * LUT_Sin12Bit(lbl_806D735C * obs->obstacles[i].phase) + 5.0f;
         }
-        obs->obstacles[i].a.x = BiribiriLand_rodata_80357F6C[i].a.x;
-        obs->obstacles[i].a.y = BiribiriLand_rodata_80357F6C[i].a.y;
-        obs->obstacles[i].a.z = BiribiriLand_rodata_80357F6C[i].a.z;
-        obs->obstacles[i].b.x = BiribiriLand_rodata_80357F6C[i].b.x;
-        obs->obstacles[i].b.y = BiribiriLand_rodata_80357F6C[i].b.y;
-        obs->obstacles[i].b.z = BiribiriLand_rodata_80357F6C[i].b.z;
+        obs->obstacles[i].a.x = g_biribiriObstacles[i].a.x;
+        obs->obstacles[i].a.y = g_biribiriObstacles[i].a.y;
+        obs->obstacles[i].a.z = g_biribiriObstacles[i].a.z;
+        obs->obstacles[i].b.x = g_biribiriObstacles[i].b.x;
+        obs->obstacles[i].b.y = g_biribiriObstacles[i].b.y;
+        obs->obstacles[i].b.z = g_biribiriObstacles[i].b.z;
         obs->obstacles[i].a.y += lift;
         obs->obstacles[i].b.y += lift;
         obs->obstacles[i].center.x = lbl_806D7334 * (obs->obstacles[i].a.x + obs->obstacles[i].b.x);
@@ -731,12 +731,12 @@ struct BLObstacles {
         clNormal3D_SetScale(model[6], 0.0f, 0, 1.0f, 0.0f, 0.0f);
         for (j = 0; j < 9; j++) {
             Vec d;
-            obstacles[j].a.x = BiribiriLand_rodata_80357F6C[j].a.x;
-            obstacles[j].a.y = BiribiriLand_rodata_80357F6C[j].a.y;
-            obstacles[j].a.z = BiribiriLand_rodata_80357F6C[j].a.z;
-            obstacles[j].b.x = BiribiriLand_rodata_80357F6C[j].b.x;
-            obstacles[j].b.y = BiribiriLand_rodata_80357F6C[j].b.y;
-            obstacles[j].b.z = BiribiriLand_rodata_80357F6C[j].b.z;
+            obstacles[j].a.x = g_biribiriObstacles[j].a.x;
+            obstacles[j].a.y = g_biribiriObstacles[j].a.y;
+            obstacles[j].a.z = g_biribiriObstacles[j].a.z;
+            obstacles[j].b.x = g_biribiriObstacles[j].b.x;
+            obstacles[j].b.y = g_biribiriObstacles[j].b.y;
+            obstacles[j].b.z = g_biribiriObstacles[j].b.z;
             obstacles[j].center.x = 0.5f * (obstacles[j].a.x + obstacles[j].b.x);
             obstacles[j].center.y = 0.5f * (obstacles[j].a.y + obstacles[j].b.y) + 5.8f;
             obstacles[j].center.z = 0.5f * (obstacles[j].a.z + obstacles[j].b.z);

@@ -111,7 +111,7 @@ SpawnRow g_nokoNokoSpawnTable[16] = {
     { 0.0f, 0.0f, 0.0f, 2 }
 };
 /* decl: NokoKind * */
-void *NokoNoko_data_80495D28[3] = {
+void *g_nokoNokoKindTables[3] = {
     (void *)&NokoNoko_rodata_8037754C,
     (void *)&NokoNoko_rodata_80377588,
     (void *)&NokoNoko_rodata_803775C4

@@ -54,7 +54,7 @@ extern char lbl_806D9880[];
 
 
 /* decl: SpawnEntry * */
-void *BananaPositionData_Init_data_806CFCD0[2] = {
+void *g_bananaSpawnTables[2] = {
     (void *)&BananaPositionData_Init_data_80495FC0,
     (void *)&BananaPositionData_Init_data_80496100
 };
