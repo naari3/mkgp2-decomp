@@ -43,7 +43,7 @@ struct RRScene {
 /* The mini-game classes (RTTI names "clCGameRB", "clCGame", "clJobRunner"). */
 #include "game/types/clJobRunner.h"
 struct RICarObject; struct RILakituStart; struct RIInputManager; 
-struct RIGoalCamera; struct RICamera; struct RIPathManager; struct RIHUD;
+struct RIGoalCamera; struct clShadow; struct HSD_LObj; struct RIPathManager; struct RIHUD;
 struct RICollChecker; struct RIRival;
 struct clCGame : clJobRunner {
     float x4;
@@ -57,19 +57,22 @@ struct clCGameRB : clCGame {
     virtual int Update();
     virtual void Draw();
     virtual ~clCGameRB();
-    RICarObject *car;
-    RILakituStart *lakitu;
-    RIInputManager *input;
-    clCamera *scene;
-    RIGoalCamera *goalCam;
-    RICamera *camera;
-    int renderTarget;
-    RIPathManager *path;
-    RIHUD *hud;
-    RICollChecker *collChecker;
-    RIRival *rival;
-    unsigned char x34, x35, x36, x37;
-    int x38;
+    RICarObject *car;           /* 0x08 */
+    RILakituStart *lakitu;      /* 0x0C */
+    RIInputManager *environment; /* 0x10 */
+    clCamera *scene;            /* 0x14 */
+    RIGoalCamera *goalCamera;   /* 0x18 */
+    clShadow *shadow;           /* 0x1C */
+    HSD_LObj *lights;           /* 0x20 */
+    RIPathManager *participants; /* 0x24 */
+    RIHUD *hud;                 /* 0x28 */
+    RICollChecker *collision;   /* 0x2C */
+    RIRival *rival;             /* 0x30 */
+    unsigned char active;       /* 0x34 */
+    unsigned char x35;
+    unsigned char finished;     /* 0x36 */
+    unsigned char won;          /* 0x37 */
+    int resultFrames;           /* 0x38 */
     clCGameRB();
     static clCGameRB *CheckType(clJobRunner *);
 };
@@ -80,6 +83,7 @@ typedef struct RRLight {
     struct RRLightInfo *info; /* 0x00 */
     unsigned short references; /* 0x04 */
 } RRLight;
+struct HSD_LObj : RRLight {};
 
 typedef struct RRLightInfo {
     unsigned char pad0[0x30];
@@ -98,26 +102,6 @@ typedef struct RRRival {
     void *buffer;         /* 0x20 */
 } RRRival;
 
-typedef struct RivalRunState {
-    void *__vt__9clCGameKP;         /* 0x00 */
-    unsigned char pad4[4];
-    void *car;            /* 0x08 */
-    void *lakitu;         /* 0x0C */
-    void *environment;    /* 0x10 */
-    struct RRScene *scene; /* 0x14 */
-    void *goalCamera;     /* 0x18 */
-    void *camera;         /* 0x1C */
-    RRLight *lights;      /* 0x20 */
-    void *participants;   /* 0x24 */
-    void *hud;            /* 0x28 */
-    void *collision;      /* 0x2C */
-    RRRival *rival;       /* 0x30 */
-    unsigned char active;  /* 0x34 */
-    unsigned char pad35;
-    unsigned char finished; /* 0x36 */
-    unsigned char won;     /* 0x37 */
-    int resultFrames;      /* 0x38 */
-} RivalRunState;
 
 #include "game/singleton.h"
 /* --- owned .rodata 0x803580F8..0x8035C23E (tools/own_data.py) --- */
@@ -734,40 +718,37 @@ C_REGION_END
 
 #pragma exceptions on
 
-/* Draw, Update and the dtor read the members through the RivalRunState view. */
-#define self ((RivalRunState *)this)
 void clCGameRB::Draw() {
-    if (self->active) {
-        if (self->scene->BeginDraw() == 1) {
+    if (active) {
+        if (scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
             TransparentDraw_SortAndDispatch();
-            CObj_DebugVizPathFlush(self->scene);
+            CObj_DebugVizPathFlush(scene);
             SceneFog_Apply();
-            KartItem_RenderPipelinedWithEffects(self->car, 0);
-            Object_RenderJObjIfWithinRange(self->lakitu);
-            CourseEnvironment_RenderObjects_Timed(self->environment);
-            Subsystem36c_DispatchPass2_Timed(self->environment);
-            KartItem_RenderPipelinedWithEffects(self->rival->car, 0);
+            KartItem_RenderPipelinedWithEffects(car, 0);
+            Object_RenderJObjIfWithinRange(lakitu);
+            CourseEnvironment_RenderObjects_Timed(environment);
+            Subsystem36c_DispatchPass2_Timed(environment);
+            KartItem_RenderPipelinedWithEffects(((RRRival *)rival)->car, 0);
             ItemObjectManager_Render();
             clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
-            HudManager_DrawMasked(self->hud, lbl_806DC190);
+            HudManager_DrawMasked(hud, lbl_806DC190);
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-            Subsystem36c_DispatchPass4_Timed(self->environment);
+            Subsystem36c_DispatchPass4_Timed(environment);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 6);
-            HudManager_DrawMasked(self->hud, lbl_806DC1B0 | lbl_806DC190);
-            self->scene->EndDraw();
+            HudManager_DrawMasked(hud, lbl_806DC1B0 | lbl_806DC190);
+            scene->Render();
         }
-        HudManager_DrawMasked(self->hud, lbl_806DC1B8);
-        HudManager_DrawAll(self->hud);
+        HudManager_DrawMasked(hud, lbl_806DC1B8);
+        HudManager_DrawAll(hud);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 1);
         HSD_StateInvalidate(0x7F);
     }
 }
-#undef self
 
 #pragma cplusplus reset
 C_REGION_BEGIN
@@ -860,16 +841,14 @@ struct RRInput {
     virtual float brake();
 };
 
-/* Draw, Update and the dtor read the members through the RivalRunState view. */
-#define self ((RivalRunState *)this)
 int clCGameRB::Update()
 {
 
     int mine;
     int rival;
 
-    if (self->active == 0) {
-        self->active = 1;
+    if (active == 0) {
+        active = 1;
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     {
@@ -888,69 +867,69 @@ int clCGameRB::Update()
         if (accelerator < 0.1f && brake < 0.1f && IsRaceStarted()) {
             flag = 1;
         }
-        if (NokoNokoChallenge_HandleBrakeInput(self, flag) == 1) {
+        if (NokoNokoChallenge_HandleBrakeInput(this, flag) == 1) {
             accelerator = lbl_806D7384;
         }
-        CarObject_ApplyInput(self->car, input->steering(), accelerator, brake, IsRaceStarted());
-        CarObject_FrameUpdate(self->car, 0);
-        KartItem_UpdateShadowBillboardAndViewport(self->car, self->scene, 0);
+        CarObject_ApplyInput(car, input->steering(), accelerator, brake, IsRaceStarted());
+        CarObject_FrameUpdate(car, 0);
+        KartItem_UpdateShadowBillboardAndViewport(car, scene, 0);
     } else {
-        CarObject_ApplyInput(self->car, 0.0f, 0.0f, 0.0f, 1);
-        KartMovement_SetSpeedScale(self->car, 0.5f);
-        CarObject_FrameUpdate(self->car, 0);
-        ChallengeGoalCamera_Update(self->goalCamera, self->scene, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car)));
+        CarObject_ApplyInput(car, 0.0f, 0.0f, 0.0f, 1);
+        KartMovement_SetSpeedScale(car, 0.5f);
+        CarObject_FrameUpdate(car, 0);
+        ChallengeGoalCamera_Update(goalCamera, scene, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car)));
     }
     }
-    RivalRun_RivalAIUpdate((RRRivalAI *)self->rival);
+    RivalRun_RivalAIUpdate((RRRivalAI *)this->rival);
     Fog_UpdateFromCourseScene3D();
-    PathManager_UpdateAll(self->participants);
-    LakituStart_UpdateCountdown(self->lakitu);
-    CourseEnvironment_UpdateAndCullZones_Timed(self->environment);
-    CObj_LoadProjMatrix(self->scene, RivalRun_Update_bss_80677CA0);
-    CObj_ApplyScissor(self->scene, RivalRun_Update_bss_80677CAC);
+    PathManager_UpdateAll(participants);
+    LakituStart_UpdateCountdown(lakitu);
+    CourseEnvironment_UpdateAndCullZones_Timed(environment);
+    CObj_LoadProjMatrix(scene, RivalRun_Update_bss_80677CA0);
+    CObj_ApplyScissor(scene, RivalRun_Update_bss_80677CAC);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(*(RRVec3 *)RivalRun_Update_bss_80677CA0, *(RRVec3 *)RivalRun_Update_bss_80677CAC);
-    if (IsRaceStarted() && self->finished == 0 && *(float *)&g_raceTimeRemaining >= 0.0f) {
-        mine = ((KartDriver *)CarObject_GetRenderObj(self->car))->lap;
-        rival = ((KartDriver *)CarObject_GetRenderObj(self->rival->car))->lap;
+    if (IsRaceStarted() && finished == 0 && *(float *)&g_raceTimeRemaining >= 0.0f) {
+        mine = ((KartDriver *)CarObject_GetRenderObj(car))->lap;
+        rival = ((KartDriver *)CarObject_GetRenderObj(((RRRival *)this->rival)->car))->lap;
         if (mine <= 0) {
-            self->finished = 1;
-            self->won = 1;
-            KartMovement_ResetOnGoal(CarObject_GetRenderObj(self->car));
+            finished = 1;
+            won = 1;
+            KartMovement_ResetOnGoal(CarObject_GetRenderObj(car));
         } else if (rival <= 0) {
-            self->finished = 1;
-            KartMovement_ResetOnTimeout(CarObject_GetRenderObj(self->car));
+            finished = 1;
+            KartMovement_ResetOnTimeout(CarObject_GetRenderObj(car));
         } else {
             *(float *)&g_raceTimeRemaining -= 0.016666668f;
             if (*(float *)&g_raceTimeRemaining < 0.0f) {
                 *(float *)&g_raceTimeRemaining = 0.0f;
-                self->finished = 1;
-                KartMovement_ResetOnTimeout(CarObject_GetRenderObj(self->car));
+                finished = 1;
+                KartMovement_ResetOnTimeout(CarObject_GetRenderObj(car));
             }
         }
     }
     SprSlot_ClearAll();
-    HudManager_SetSpeed(self->hud, *(float *)&g_raceTimeRemaining);
-    HUD_FrameUpdate(self->hud);
+    HudManager_SetSpeed(hud, *(float *)&g_raceTimeRemaining);
+    HUD_FrameUpdate(hud);
     TransitionEffect_Tick(SINGLETON_INSTANCE(lbl_806D109C));
-    if (self->finished) {
-        if (self->resultFrames == 0) {
-            if (self->won) {
+    if (finished) {
+        if (resultFrames == 0) {
+            if (won) {
                 SetCoinCount(*NokoNokoChallenge_GetCoinDivisor());
-                HudManager_ShowChallengeResult(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), 15);
+                HudManager_ShowChallengeResult(hud, 1, NokoNokoChallenge_CalcResultText(this, 1, 0), 15);
                 WeatherSystem_OnFinish(1);
             } else {
                 SetCoinCount(0);
-                HudManager_ShowChallengeResult(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), 0);
+                HudManager_ShowChallengeResult(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, 0), 0);
                 WeatherSystem_OnFinish(0);
             }
-            NokoNokoChallenge_SaveResult(self, self->won ? 15 : 0, self->won);
+            NokoNokoChallenge_SaveResult(this, won ? 15 : 0, won);
             *(unsigned char *)&g_raceEnded = 1;
             *(unsigned char *)&g_lakituStartAnimDone = 0;
-        } else if (HudManager_ResultOverlayDone(self->hud)) {
-            return NokoNokoChallenge_TransitionToResult(self);
+        } else if (HudManager_ResultOverlayDone(hud)) {
+            return NokoNokoChallenge_TransitionToResult(this);
         }
-        self->resultFrames++;
+        resultFrames++;
     }
     clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
     if (g_weatherSystem) {
@@ -958,7 +937,6 @@ int clCGameRB::Update()
     }
     return -2;
 }
-#undef self
 #pragma cplusplus reset
 C_REGION_BEGIN
 
@@ -1650,7 +1628,7 @@ extern void fn_80254134(void *, int);
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_courseData;
 extern unsigned int g_objCollChecker;
-extern unsigned int g_raceCamera;
+extern struct clShadow *g_raceCamera;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -1711,8 +1689,6 @@ static inline void RRDestroyRival(RRRival *rival)
     }
 }
 
-/* Draw, Update and the dtor read the members through the RivalRunState view. */
-#define self ((RivalRunState *)this)
 clCGameRB::~clCGameRB()
 {
     {
@@ -1722,20 +1698,20 @@ clCGameRB::~clCGameRB()
         }
         SetActiveCamera(0, 0);
         g_objCollChecker = 0;
-        CollisionMgr_dtor(self->collision, 1);
-        delete (RRVirtual *)self->scene;
-        LakituStart_Dtor(self->lakitu, 1);
-        ChallengeGoalCamera_dtor(self->goalCamera, 1);
+        CollisionMgr_dtor(collision, 1);
+        delete (RRVirtual *)scene;
+        LakituStart_Dtor(lakitu, 1);
+        ChallengeGoalCamera_dtor(goalCamera, 1);
         SetPlayerCarObject(0);
-        delete (RRCarVirtual *)self->car;
-        RRDestroyRival(self->rival);
+        delete (RRCarVirtual *)car;
+        RRDestroyRival((RRRival *)rival);
         g_raceCamera = 0;
-        RRCameraRelease((RRVirtual *)self->camera);
-        if (self->lights)
-            RRLightUnref(self->lights);
-        CourseEnvironment_Dtor(self->environment, 1);
-        fn_80254134(self->hud, 1);
-        PathParticipantArray_Dtor(self->participants, 1);
+        RRCameraRelease((RRVirtual *)shadow);
+        if (lights)
+            RRLightUnref(lights);
+        CourseEnvironment_Dtor(environment, 1);
+        fn_80254134(hud, 1);
+        PathParticipantArray_Dtor(participants, 1);
         ItemObjectManager_Reset();
         VfxSlotMgr_Shutdown();
         ClRomTable_PurgeAll();
@@ -1753,7 +1729,6 @@ clCGameRB::~clCGameRB()
         g_drawManager = 0;
     }
 }
-#undef self
 #pragma cplusplus reset
 C_REGION_BEGIN
 
@@ -1783,7 +1758,7 @@ extern int MiniGame_GetTimerValue(void);
 extern void PreloadEffectResources(int id);
 extern void PreloadItemResources(int id);
 extern void ProcessSystemTick(int arg);
-extern int HSD_LObjLoadDesc(void *desc);
+extern struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 extern void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 extern void Scene3D_SetupProjection(void *scene, float a, float b);
 extern void SetCourseScene3D(void *scene);
@@ -1816,7 +1791,7 @@ void operator delete(void *p);
 
 typedef struct RIVec { float x, y, z; } RIVec;
 struct RIInputManager { char data[0x37C]; RIInputManager(); };
-struct RICamera { char data[0x2C]; RICamera (float a, float b, int w, int h, int target); };
+#include "game/types/clShadow.h"
 struct RICarObject {
     char data[0x118];
     RICarObject(int disp, int chara, float x, float z, float yaw, int cc, int a, int b, int c, int d, int e);
@@ -1884,20 +1859,20 @@ clCGameRB::clCGameRB() {
 
     car = 0;
     lakitu = 0;
-    input = 0;
+    environment = 0;
     scene = 0;
-    goalCam = 0;
-    camera = 0;
-    renderTarget = 0;
-    path = 0;
+    goalCamera = 0;
+    shadow = 0;
+    lights = 0;
+    participants = 0;
     hud = 0;
-    collChecker = 0;
+    collision = 0;
     rival = 0;
-    x34 = 0;
+    active = 0;
     x35 = 0;
-    x36 = 0;
-    x37 = 0;
-    x38 = 0;
+    finished = 0;
+    won = 0;
+    resultFrames = 0;
     course = MiniGame_GetCourseData();
     DrawManager_GetOrCreate();
     SetResourceLoadingFlag(0);
@@ -1907,12 +1882,12 @@ clCGameRB::clCGameRB() {
     ItemObjectManager_Init();
     CourseObjectManager_Init();
     SetReverseRoundFlag(0);
-    input = new RIInputManager;
+    environment = new RIInputManager;
     CourseData_GetOrCreate(6, 0, 0);
-    renderTarget = HSD_LObjLoadDesc(GetCourseDataPtr());
-    camera = new RICamera (1000.0f, 0.1f, 0x100, 0x100, renderTarget);
-    SetActiveCamera(0, camera);
-    *(RICamera **)&g_raceCamera = camera;
+    lights = HSD_LObjLoadDesc(GetCourseDataPtr());
+    shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
+    SetActiveCamera(0, shadow);
+    g_raceCamera = shadow;
     ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr());
     lbl_806D12BC = 0;
@@ -1928,19 +1903,19 @@ clCGameRB::clCGameRB() {
     *(void **)&g_playerRenderObj = CarObject_GetRenderObj(car);
     SetPlayerCarObject(car);
     mtx = CarObject_GetTransformMatrix(car);
-    path = new RIPathManager(CourseData_GetDefaultPathKey_Safe(), car, CarObject_GetRenderObj(car), &mtx[12], &mtx[13], &mtx[14]);
-    collChecker = new RICollChecker;
-    *(RICollChecker **)&g_objCollChecker = collChecker;
-    rival = new RIRival(path, 1, course);
+    participants = new RIPathManager(CourseData_GetDefaultPathKey_Safe(), car, CarObject_GetRenderObj(car), &mtx[12], &mtx[13], &mtx[14]);
+    collision = new RICollChecker;
+    *(RICollChecker **)&g_objCollChecker = collision;
+    rival = new RIRival(participants, 1, course);
     rival->render = CarObject_GetRenderObj(car);
     lakitu = new RILakituStart(lbl_8035C22C, 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry((int)g_characterId, -1));
-    goalCam = new RIGoalCamera;
+    goalCamera = new RIGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);
     camA += 10.0f;
     Scene3D_SetupProjection(scene, camA, camB);
-    hud = new RIHUD(path);
+    hud = new RIHUD(participants);
     HUD_RegisterOverlay(hud, 6, 0);
     HUD_RegisterOverlay(hud, 0xA, 0);
     HUD_RegisterOverlay(hud, 0xC, 0);

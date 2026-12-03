@@ -1607,7 +1607,7 @@
     "__ct__9clCGameRBFv": "RivalRun_Init",
     "__ct__11clJobRunnerFv": "GameMode_BaseInit",
     "__ct__14RIInputManagerFv": "InputManager_Init",
-    "__ct__8RICameraFffiii": "Camera_Create",
+    "__ct__8clShadowFffiiP8HSD_LObj": "Camera_Create",
     "__ct__11RICarObjectFiifffiiiiii": "CarObject_Init",
     "__ct__13RIPathManagerFiPvPvPfPfPf": "PathManager_Init",
     "__ct__13RICollCheckerFv": "fn_802090A8",
