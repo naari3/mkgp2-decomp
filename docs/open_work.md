@@ -155,6 +155,9 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
   an `(int)` index and a two-step `t += ` are all 26-36 lines off.
 - MsgPopup_GetCurrent: plain read, ternary, if/else with the read first,
   and a `MsgPopupState *` local all merge the `li r3,-1` exit (8 lines).
+- WarpAutoRun_Init without `scheduling 601`: plain stores, a `zero` local
+  (const or not) and chained vel stores all put both `li r0` first (9-15
+  lines).
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
