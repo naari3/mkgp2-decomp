@@ -81,6 +81,6 @@ unsigned char *PlayerData_Reset(PlayerData *self, unsigned char updateVolume) {
     self->playCount = 0;
     self->allItems = 0;
     self->special = 0;
-    self->b1A0 = 0;
+    self->legacyCard = 0;
     return p;
 }

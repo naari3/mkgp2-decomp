@@ -1,4 +1,7 @@
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 /* Item pool rendering, frame updates and explicit resource cleanup. */
+C_REGION_END
 #pragma cplusplus on
 #include "game/ItemObjectPool.h"
 #include "game/os_time.h"

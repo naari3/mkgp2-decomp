@@ -251,7 +251,7 @@ void clMnCardT02::Update() {
     switch (state) {
     case 0:
         if (this->arg2C == 1) {
-            if (!g_playerData.b1A0) {
+            if (!g_playerData.legacyCard) {
                 this->slot = 3;
                 MsgPopup_Open(6);
             } else {
@@ -259,7 +259,7 @@ void clMnCardT02::Update() {
                 MsgPopup_Open(27);
             }
         } else {
-            if (!g_playerData.b1A0) {
+            if (!g_playerData.legacyCard) {
                 this->slot = 3;
                 MsgPopup_Open(7);
             } else {

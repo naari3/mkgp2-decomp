@@ -54,7 +54,7 @@ extern void Item_BounceOffWall(float x, float y, ItemObject *self, Vec n, int a,
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
-static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int a, int b, float x, float y) { Item_BounceOffWall(x, y, self, &n, a, b); }
+static inline void Item_BounceOffWall_ByValue(float x, float y, ItemObject *self, Vec n, int a, int b) { Item_BounceOffWall(x, y, self, &n, a, b); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
 extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *landed, int *hit);

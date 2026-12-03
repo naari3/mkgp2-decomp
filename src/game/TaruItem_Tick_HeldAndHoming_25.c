@@ -35,7 +35,14 @@ extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float gravity, int *landed, float *groundY);
+#ifdef __MWERKS__
 extern void Item_BounceOffWall(float k1, float k2, void *self, Vec normal, int se, int flag);
+#else
+/* The definition takes these structs by address; see docs/notes/port_abi.md. */
+extern void Item_BounceOffWall(float, float, void *, Vec *, int, int);
+static inline void Item_BounceOffWall_ByValue(float a4, float a5, void *a0, Vec a1, int a2, int a3) { Item_BounceOffWall(a4, a5, a0, &a1, a2, a3); }
+#define Item_BounceOffWall Item_BounceOffWall_ByValue
+#endif
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(float *vel, void *target, Vec pos, Vec curVel);

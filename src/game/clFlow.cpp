@@ -337,12 +337,9 @@ FlowCoinDisplay_Show(0);
 CourseSetFlag(PcbLink_GetInstance_p17());
 CourseSetFlag(PcbLink_GetInstance_p17()+0x12);
 }
-C_REGION_BEGIN
-C_REGION_END
 
 
 /* ==== game/fn_801B9740.cpp (0x801b9740) ==== */
-C_REGION_END
 extern "C"{
 extern void *__vt__6clFlow[];
 extern unsigned char g_flowBgmStarted;
@@ -782,7 +779,7 @@ if (sprite == 0) {
 return 0;
 }
 if (flag) {
-Sprite_SetupAnim(sprite, 0x1E2, 1, 0);
+Sprite_SetupAnim((struct Sprite *)sprite, 0x1E2, 1, 0);
 } else {
 switch (g_gameMode) {
 case 1:
@@ -998,7 +995,7 @@ return 0;
 g_flowCaptionTimer = 0;
 g_flowCaptionState = 2;
 if (g_flowCaptionKind == 0xD) {
-Sprite_SetupAnim(sprite, 0x1A, 0, 0);
+Sprite_SetupAnim((struct Sprite *)sprite, 0x1A, 0, 0);
 Sprite_SetAnimParam_p6(g_flowCaptionSprite, 0x1D3E, value);
 SpriteAnim_Preload(g_flowCaptionSprite);
 }
@@ -1022,7 +1019,7 @@ return 0;
 if (g_flowCaptionState != 1) {
 return 0;
 }
-Sprite_SetupAnim(sprite, 0x167, 0, 0);
+Sprite_SetupAnim((struct Sprite *)sprite, 0x167, 0, 0);
 Sprite_SetAnimParam_p5(g_flowCaptionSprite, 0x1D3E, value);
 SpriteAnim_Preload(g_flowCaptionSprite);
 SpriteAnim_SetFlag(g_flowCaptionSprite, 1);
@@ -1047,9 +1044,9 @@ if (g_flowCaptionState != 3) {
 return 0;
 }
 if (g_flowCaptionAlt) {
-Sprite_SetupAnim(sprite, 0x39, 1, 0);
+Sprite_SetupAnim((struct Sprite *)sprite, 0x39, 1, 0);
 } else {
-Sprite_SetupAnim(sprite, 0x37, 1, 0);
+Sprite_SetupAnim((struct Sprite *)sprite, 0x37, 1, 0);
 }
 g_flowCaptionState = 4;
 return 1;
@@ -1070,11 +1067,11 @@ if (sprite == 0) {
 return 0;
 }
 if (g_flowCaptionState <= 1) {
-Sprite_SetupAnim(sprite, 0x1B, 0, 0);
+Sprite_SetupAnim((struct Sprite *)sprite, 0x1B, 0, 0);
 Sprite_SetAnimParam_p3(g_flowCaptionSprite, 0x1D3E, value);
 SpriteAnim_Preload(g_flowCaptionSprite);
 } else {
-Sprite_SetupAnim(sprite, 0x13, 1, 0);
+Sprite_SetupAnim((struct Sprite *)sprite, 0x13, 1, 0);
 }
 g_flowCaptionState = 4;
 return 1;

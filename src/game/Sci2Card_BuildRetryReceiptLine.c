@@ -987,7 +987,7 @@ static inline unsigned char CardSM_WritePoll(void)
 
 static inline void CardSM_SaveWrittenPlayer(BackupData *backup, PlayerData *player)
 {
-    player->b1A0 = 0;
+    player->legacyCard = 0;
     player->update = 0;
     player->playsLeft = 50;
     backup->captured = 1;

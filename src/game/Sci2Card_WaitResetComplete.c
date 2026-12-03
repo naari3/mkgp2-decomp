@@ -76,12 +76,12 @@ unsigned char Sci2Card_WaitResetComplete(void)
         g_cardPrintErrorCode = 1;
         g_cardReceiptRetry = 0;
         g_cardReceiptTestFlag = 0;
-        g_backupData.b270 = 0;
+        g_backupData.receiptTest = 0;
         Backup_PublishShadowCopy_Inline(&g_backupData);
         return 1;
     }
     g_cardReceiptTestFlag = 1;
-    g_backupData.b270 = 1;
+    g_backupData.receiptTest = 1;
     Backup_PublishShadowCopy_Inline(&g_backupData);
     Sci2Card_SetFailCode();
     return 1;

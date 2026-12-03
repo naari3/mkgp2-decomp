@@ -11,6 +11,12 @@ typedef struct CoinMilestone {
 #endif
 } CoinMilestone;
 
+#ifdef __cplusplus
+extern "C" {
+#endif
 extern CoinMilestone g_coinMilestones[93];
+#ifdef __cplusplus
+}
+#endif
 
 #endif

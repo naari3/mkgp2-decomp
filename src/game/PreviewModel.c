@@ -1,3 +1,5 @@
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 /* clCSModel and the eight preview layers (0x8013D4B0..0x8013DD38).
  * -inline deferred: the definitions are in reverse address order. The key
  * function clCSModelInterface::Draw is defined in
@@ -10,6 +12,7 @@
  * path as the C entry points.
  */
 #include "game/types/size_t.h"
+C_REGION_END
 #pragma cplusplus on
 
 struct Normal3D {
