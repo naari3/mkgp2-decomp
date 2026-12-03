@@ -781,8 +781,8 @@ struct JointSet {
     void **jb;
     int count;
 };
-struct SuikaUnk44 { char data[0xC]; SuikaUnk44(); };
-struct SuikaUnk48 { char data[0x10]; SuikaUnk48(); };
+#include "game/types/clSea.h"
+#include "game/types/clRipple.h"
 
 /*
  * clCGameMR::clCGameMR: the mode's constructor. The goal-line constructor takes
@@ -970,8 +970,8 @@ clCGameMR::clCGameMR() {
             m3C->SetParams(courseData[0], courseData[1], courseData[2], courseData[3], courseData[4], courseData[5]);
         }
     }
-    m44 = (Deletable *)new SuikaUnk44;
-    m48 = (Deletable *)new SuikaUnk48;
+    sea = new clSea;
+    ripple = new clRipple;
     m40 = (Gate *)new GoalLine(MkVec(lbl_806D7308, lbl_806D7300, lbl_806D730C), MkVec(lbl_806D7310, lbl_806D7300, lbl_806D7314));
     slots = (SuikaSlot *)AllocArray(sizeof(JointSet) * 3);
     for (unsigned int i = 0; i < 3; i++) {
@@ -1028,8 +1028,8 @@ clCGameMR::~clCGameMR()
         if (self->m40 != 0) {
             MemoryManager_TimedFree(self->m40);
         }
-        delete self->m44;
-        delete self->m48;
+        delete self->sea;
+        delete self->ripple;
         if (self->slots != 0) {
             for (unsigned int i = 0; i < 3; i++) {
                 if (self->slots[i].bufA != 0) {
@@ -1142,8 +1142,8 @@ int clCGameMR::Update()
         }
     }
     KartMovement_SetSpeedScale(self->car, self->speedScale);
-    self->m44->Begin();
-    self->m48->Begin();
+    self->sea->Update();
+    self->ripple->Update();
 
     if (self->finished == 0) {
         float kx;
@@ -1249,8 +1249,8 @@ void clCGameMR::Draw()
         Subsystem36c_DispatchPass2_Timed(self->environment);
         ItemObjectManager_Render();
         SuikaBallObj_Render(self->m3C);
-        self->m44->End();
-        self->m48->End();
+        self->sea->Draw();
+        self->ripple->Draw();
         for (unsigned int i = 0; i < 3; i++) {
             SuikaSlot *slot = &self->slots[i];
             for (int j = 0; j < slot->count; j++) {

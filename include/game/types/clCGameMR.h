@@ -3,7 +3,7 @@
 
 #include "game/types/clCGame.h"
 #include "game/types/Vec3.h"
-struct ChallengeGoalCamera; struct CourseEnvironment; struct Deletable; struct Destroyable; struct Gate; struct GateList; struct HSD_LObj; struct LakituStart; struct SuikaBallObj; struct SuikaSlot; struct clCGameMRCoin; struct clCamera; struct clShadow;
+struct ChallengeGoalCamera; struct CourseEnvironment; class clSea; class clRipple; struct Destroyable; struct Gate; struct GateList; struct HSD_LObj; struct LakituStart; struct SuikaBallObj; struct SuikaSlot; struct clCGameMRCoin; struct clCamera; struct clShadow;
 
 /* The Suika (watermelon ball) coin challenge (src/game/clCGameMR.cpp). */
 struct clCGameMR : clCGame {
@@ -24,7 +24,8 @@ struct clCGameMR : clCGame {
     int state, x38;
     SuikaBallObj *m3C;
     Gate *m40;
-    Deletable *m44, *m48;
+    clSea *sea;       /* 0x44 */
+    clRipple *ripple; /* 0x48 */
     float speedScale;
     Vec3 prevPos;
     SuikaSlot *slots;
