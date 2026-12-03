@@ -859,38 +859,10 @@ game/NamCam_Init.c:
 	extabindex  start:0x8002012C end:0x80020138
 	.text       start:0x80049860 end:0x80049940
 
-game/ItemSpawner_TimedRemapAndSpawn.c:
-	extab       start:0x80006888 end:0x80006890
-	extabindex  start:0x80020138 end:0x80020144
-	.text       start:0x80049940 end:0x80049A90
-
-game/ISESlot_TickIfActiveNotBattle6.c:
-	extab       start:0x80006890 end:0x80006898
-	extabindex  start:0x80020144 end:0x80020150
-	.text       start:0x80049A90 end:0x80049AFC
-
-sound/ISESlot_StopEffect.c:
-	extab       start:0x80006898 end:0x800068A0
-	extabindex  start:0x80020150 end:0x8002015C
-	.text       start:0x80049AFC end:0x80049B40
-
-sound/ISESlot.c:
-	.text       start:0x80049B40 end:0x80049B70
-
-game/ISESlot_Update.c:
-	extab       start:0x800068A0 end:0x800068B0
-	extabindex  start:0x8002015C end:0x80020174
-	.text       start:0x80049B70 end:0x80049D0C
-
-game/ISESlot_Deactivate.c:
-	extab       start:0x800068B0 end:0x800068B8
-	extabindex  start:0x80020174 end:0x80020180
-	.text       start:0x80049D0C end:0x80049D78
-
-game/ISESlot_Lifecycle.c:
-	extab       start:0x800068B8 end:0x800068D0
-	extabindex  start:0x80020180 end:0x800201A4
-	.text       start:0x80049D78 end:0x80049F3C
+game/ISESlot.c:
+	extab       start:0x80006888 end:0x800068D0
+	extabindex  start:0x80020138 end:0x800201A4
+	.text       start:0x80049940 end:0x80049F3C
 
 game/CarObject_SetReverse.c:
 	extab       start:0x800068D0 end:0x800068D8
