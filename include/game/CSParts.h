@@ -4,7 +4,7 @@
 
 /*
  * Result-screen model parts (clCSParts family), built on clCSPartsInerface
- * (types/clCSPartsInerface.h). clCSParts owns a chain of clCSModel instances and forwards its virtuals to
+ * (types/clCSPartsInerface.h). clCSParts owns a chain of clCSAnim instances and forwards its virtuals to
  * the head model. Built with RTTI on: every TU carries its own type-info
  * names in .rodata and records in .sdata.
  */
@@ -12,17 +12,17 @@
 void *operator new(size_t);
 void operator delete(void *);
 
-struct clCSModel {
+struct clCSAnim {
     char pad[0x70];
-    clCSModel(int res, int a, int b, const void *params, int c);
-    ~clCSModel();
+    clCSAnim(int res, int a, int b, const void *params, int c);
+    ~clCSAnim();
 };
 
 extern "C" {
 extern int g_cupId;
 extern int g_gameMode;
 extern void PreloadResource(int id);
-extern void CSAnim_Append(clCSModel *head, clCSModel *next);
+extern void CSAnim_Append(clCSAnim *head, clCSAnim *next);
 }
 
 #include "game/types/clCSPartsInerface.h"
@@ -37,14 +37,14 @@ extern void CSAnim_Append(clCSModel *head, clCSModel *next);
  */
 #ifdef CSPARTS_MEMBERS
 extern "C" {
-extern void CSAnim_PlayTrack(clCSModel *m, int n);
-extern void CSAnim_ResetTrack(clCSModel *m, int n);
-extern void clCSAnim_update(clCSModel *m, float x, float y, float a);
-extern void CSAnim_DrawTrack(clCSModel *m, int obj, int n);
+extern void CSAnim_PlayTrack(clCSAnim *m, int n);
+extern void CSAnim_ResetTrack(clCSAnim *m, int n);
+extern void clCSAnim_update(clCSAnim *m, float x, float y, float a);
+extern void CSAnim_DrawTrack(clCSAnim *m, int obj, int n);
 }
 #endif
 struct clCSParts : clCSPartsInerface {
-    clCSModel *model;
+    clCSAnim *model;
 
     clCSParts() { model = 0; }
 #if defined(CSPARTS_INLINE_DTOR) || defined(CSPARTS_MEMBERS)
@@ -67,7 +67,7 @@ struct clCSParts : clCSPartsInerface {
     virtual void Update();
     virtual void Draw();
 #endif
-    void Add(clCSModel *m) {
+    void Add(clCSAnim *m) {
         if (model) {
             CSAnim_Append(model, m);
         } else {
