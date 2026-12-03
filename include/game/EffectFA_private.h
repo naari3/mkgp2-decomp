@@ -18,6 +18,7 @@ struct MapEffectFA {
     char pad29[3];
     MapEffectPart parts[6];
     MapEffectFA();
+    ~MapEffectFA();
 };
 struct MapEffectDef {
     int model;

@@ -88,18 +88,18 @@ static inline Vec3f *GetPosition(HSD_JObj *j) {
 extern "C" {
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void HSD_JObjDispAll(HSD_JObj *, int, int, int);
-void fn_8016F158(void *);
+void MapEffectFA_Draw(void *);
 extern int g_totalLaps;
 extern void *lbl_806D1138;
 KartDriver *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(KartDriver *);
 unsigned char Contains__10ZoneVolumeFP5Vec3f(void *, Vec3f *);
-void fn_8016F584(GrowSub *);
+void MapEffectFA_Update(GrowSub *);
 void SpecialFaceMesh_AddFace(void *, GrowFace *);
 float LUT_Sin12Bit(float);
 void Object_DtorWithGXSync(void *, int);
 void ZoneList_dtor(void *, int);
-void *MapEffectFA_Dtor(void *, short);
+void *__dt__11MapEffectFAFv(void *, short);
 void MemoryManager_Free(void *);
 }
 static inline HSD_JObj *HSD_JObjGetChild(HSD_JObj *jobj) {
@@ -231,7 +231,7 @@ clKPTrap::~clKPTrap() {
                 entries[i].trigger = 0;
             }
             if (entries[i].sub) {
-                MapEffectFA_Dtor(entries[i].sub, 1);
+                __dt__11MapEffectFAFv(entries[i].sub, 1);
                 entries[i].sub = 0;
             }
         }
@@ -263,7 +263,7 @@ void clKPTrap::Update() {
                 }
             }
         }
-        fn_8016F584(e->sub);
+        MapEffectFA_Update(e->sub);
         switch (e->state) {
         case 1: {
             unsigned char done = e->sub->done;
@@ -311,7 +311,7 @@ void clKPTrap::Draw() {
             }
             HSD_JObjDispAll(e->jobj, 0, 7, 0);
         }
-        fn_8016F158(e->sub);
+        MapEffectFA_Draw(e->sub);
     }
 }
 

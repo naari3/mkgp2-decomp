@@ -7277,8 +7277,7 @@
     "@177": "@etb_8000F2F8",
     "@178": "@eti_80025A00"
   },
-  "src/game/mapeffect/EffectFA_Ctor.cpp": {
-    "__ct__11MapEffectFAFv": "fn_8016FA50",
+  "src/game/mapeffect/MapEffectFA.cpp": {
     "__ct__10clNormal3DFPCvi": "clNormal3D_Construct",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
@@ -9228,7 +9227,7 @@
     "__RTTI__16clMapEffectParts": "data_804911C4_data_806CFA98",
     "__ct__10clNormal3DFPvi": "clNormal3D_Construct",
     "__ct__8GrowAnimFP13DListQuadInfoi": "ZoneList_ctor",
-    "__ct__7GrowSubFv": "fn_8016FA50",
+    "__ct__7GrowSubFv": "__ct__11MapEffectFAFv",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
