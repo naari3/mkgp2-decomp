@@ -2827,63 +2827,13 @@ game/KartFxBurnout.cpp:
 	.text       start:0x800BC26C end:0x800BD1BC
 
 game/DrawEffectItemFx.c:
-	extab       start:0x8000A868 end:0x8000A910
-	extabindex  start:0x80022E08 end:0x80022F04
-	.text       start:0x800BD1BC end:0x800C26EC
+	extab       start:0x8000A868 end:0x8000A968
+	extabindex  start:0x80022E08 end:0x80022F88
+	.text       start:0x800BD1BC end:0x800C3EBC
 	.rodata     start:0x80329E20 end:0x8032A430
 
 game/autodata/rodata_8032A430.c:
 	.rodata     start:0x8032A430 end:0x8032A7E0
-
-game/EffectVfxRenderHook.cpp:
-	extab       start:0x8000A910 end:0x8000A918
-	extabindex  start:0x80022F04 end:0x80022F10
-	.text       start:0x800C26EC end:0x800C2788
-
-game/EffectVfx.cpp:
-	extab       start:0x8000A918 end:0x8000A920
-	extabindex  start:0x80022F10 end:0x80022F1C
-	.text       start:0x800C2788 end:0x800C27D4
-
-game/EffectVfx88_DustHelix_Tick.c:
-	extab       start:0x8000A920 end:0x8000A928
-	extabindex  start:0x80022F1C end:0x80022F28
-	.text       start:0x800C27D4 end:0x800C2AAC
-
-game/DrawEffect_KartWheel_TripleChildUpdate.c:
-	extab       start:0x8000A928 end:0x8000A930
-	extabindex  start:0x80022F28 end:0x80022F34
-	.text       start:0x800C2AAC end:0x800C2E30
-
-game/DrawEffect_KartWheel_TripleChildSpawn.c:
-	extab       start:0x8000A930 end:0x8000A938
-	extabindex  start:0x80022F34 end:0x80022F40
-	.text       start:0x800C2E30 end:0x800C2F48
-
-game/EffectVfx82_FieldItemDropPuff_Tick.c:
-	extab       start:0x8000A938 end:0x8000A940
-	extabindex  start:0x80022F40 end:0x80022F4C
-	.text       start:0x800C2F48 end:0x800C3124
-
-game/EffectVfx4E_TextSplash_Tick.c:
-	extab       start:0x8000A940 end:0x8000A948
-	extabindex  start:0x80022F4C end:0x80022F58
-	.text       start:0x800C3124 end:0x800C34F8
-
-game/EffectVfx7F_PulseFan_Tick.c:
-	extab       start:0x8000A948 end:0x8000A950
-	extabindex  start:0x80022F58 end:0x80022F64
-	.text       start:0x800C34F8 end:0x800C37C8
-
-game/Effect.c:
-	extab       start:0x8000A950 end:0x8000A960
-	extabindex  start:0x80022F64 end:0x80022F7C
-	.text       start:0x800C37C8 end:0x800C3CC8
-
-game/Effect_KartGlow_Update.c:
-	extab       start:0x8000A960 end:0x8000A968
-	extabindex  start:0x80022F7C end:0x80022F88
-	.text       start:0x800C3CC8 end:0x800C3EBC
 
 game/EffectCompoundRing.cpp:
 	extab       start:0x8000A968 end:0x8000A970
