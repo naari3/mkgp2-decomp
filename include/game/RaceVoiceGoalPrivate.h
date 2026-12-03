@@ -10,10 +10,10 @@
  * here as one block. */
 typedef struct RaceVoiceTables {
     short f0[14];                  /* 0x000 lbl_80496C38 */
-    short normal[14];              /* 0x01C lbl_80496C54 */
+    short normal[14];              /* 0x01C g_characterVoices */
     short raceStart[14];           /* 0x038 g_charRaceStartVoiceTable */
     short f54[52];                 /* 0x054 lbl_80496C8C */
-    short special[52];             /* 0x0BC lbl_80496CF4 */
+    short special[52];             /* 0x0BC g_characterModeVoices */
     short f124[52];                /* 0x124 lbl_80496D5C */
     unsigned char pad18C[0xF8C - 0x18C];
     float goalLines[8 * 2 * 2 * 4]; /* 0xF8C: [cup][long round][reverse] x1,z1,x2,z2 */

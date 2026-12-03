@@ -7,7 +7,7 @@ static inline unsigned char CardReady() {
 static inline void ServiceFrame() {
     Timer_Decrement();
     PCBComm_Process(1,1);
-    if (lbl_806D0F8E==1) {
+    if (g_bootStatsOverlay==1) {
         OverlayText(1,12,28,lbl_802E9568,g_bootState.v18);
         OverlayText(1,12,29,lbl_802E9578,g_bootState.v2C);
     }
