@@ -81,7 +81,6 @@ extern "C" FlowDispatcher *FlowDispatcher_Create_bss_806D0F80;
 
 #include "game/FlowScopedTimer.h"
 
-#pragma exceptions on
 extern "C" FlowDispatcher *FlowDispatcher_Create(FlowEntry *table, int start) {
     if (FlowDispatcher_Create_bss_806D0F80 == 0) {
         FlowDispatcher_Create_bss_806D0F80 = new FlowDispatcher(table, start);

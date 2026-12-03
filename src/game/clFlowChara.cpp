@@ -306,7 +306,7 @@ struct CharaJoint {
 };
 struct CharaOwner { virtual void Destroy(short); };
 struct CharaView {
-    unsigned int unknown;
+    unsigned int vtbl;
     int selection, state;
     unsigned char pending, padD[3];
     int frame;
@@ -317,7 +317,7 @@ struct CharaView {
     CharaSprite* header;
     int result;
     unsigned char complete, display, pad66[2];
-    int unknown68;
+    int cursor;
     float timeLeft;
     CharaOwner* owner;
     void* lightList;
@@ -348,7 +348,7 @@ public:
     unsigned char complete;         /* 0x064 */
     unsigned char display;          /* 0x065 */
     unsigned char pad66[2];
-    int unknown68;                  /* 0x068 */
+    int cursor;                  /* 0x068 */
     float timeLeft;               /* 0x06C */
     CharaOwner* owner;              /* 0x070 */
     void* lightList;                /* 0x074 */
@@ -428,22 +428,24 @@ static inline CharaMatrix* CharaJointMatrix(CharaJoint* joint)
 /* clFlowChara_Destructor (0x801C4CA4): character select flow teardown. */
 
 #include "game/types/VObj.h"
+/* clFlowChara as its destructor sees it: arrowsAndStats are leftArrow,
+ * rightArrow and stats[3]. */
 struct DtorView {
     void *vt;
     char pad04[0x14 - 0x4];
-    void *icons[13];
-    void *x48[5];
-    void *x5C;
+    void *sprites[13];
+    void *arrowsAndStats[5];
+    void *header;
     char pad60[0x65 - 0x60];
-    unsigned char x65;
+    unsigned char display;
     char pad66[0x70 - 0x66];
-    VObj *x70;
-    void *x74;
+    VObj *owner;
+    void *lightList;
     char pad78[0xDC - 0x78];
-    void *modelA[13];
-    void *modelB[13];
-    VObj *holders[13];
-    void *x178;
+    void *normals[13];
+    void *alternateNormals[13];
+    VObj *models[13];
+    void *texMgr;
 };
 
 extern "C" {
@@ -610,25 +612,25 @@ clFlowChara::~clFlowChara() {
     }
     FlowTimer_Set(FLOAT_BRIGHTNESS_DARK);
     DestroyRumbleController();
-    Sprite_Destroy(self->x48[0], 1);
-    Sprite_Destroy(self->x48[1], 1);
-    Sprite_Destroy(self->x48[2], 1);
-    Sprite_Destroy(self->x48[3], 1);
-    Sprite_Destroy(self->x48[4], 1);
-    if (self->x178 != 0) {
-        MemoryManager_TimedFree(self->x178);
+    Sprite_Destroy(self->arrowsAndStats[0], 1);
+    Sprite_Destroy(self->arrowsAndStats[1], 1);
+    Sprite_Destroy(self->arrowsAndStats[2], 1);
+    Sprite_Destroy(self->arrowsAndStats[3], 1);
+    Sprite_Destroy(self->arrowsAndStats[4], 1);
+    if (self->texMgr != 0) {
+        MemoryManager_TimedFree(self->texMgr);
     }
     for (i = 0; i < 13; i++) {
-        Object_DtorWithGXSync(self->modelA[i], 1);
-        Object_DtorWithGXSync(self->modelB[i], 1);
-        delete self->holders[i];
+        Object_DtorWithGXSync(self->normals[i], 1);
+        Object_DtorWithGXSync(self->alternateNormals[i], 1);
+        delete self->models[i];
     }
     clRom_PurgeAll();
-    delete self->x70;
-    LObjList_Destroy(self->x74, 1);
-    self->x70 = 0;
-    self->x74 = 0;
-    self->x65 = 0;
+    delete self->owner;
+    LObjList_Destroy(self->lightList, 1);
+    self->owner = 0;
+    self->lightList = 0;
+    self->display = 0;
     ReleaseResource(0x167F);
     ReleaseResource(0x169B);
     ReleaseResource(0x16AC);
@@ -639,10 +641,10 @@ clFlowChara::~clFlowChara() {
     {
         DtorView *v = self;
         for (i = 0; i < 13; i++) {
-            Sprite_Destroy(v->icons[i], 1);
+            Sprite_Destroy(v->sprites[i], 1);
         }
     }
-    Sprite_Destroy(self->x5C, 1);
+    Sprite_Destroy(self->header, 1);
     SpriteSystem_ReleaseResources();
 }
 #undef self
@@ -903,7 +905,7 @@ void clFlowChara::Draw() {
         SprSlot_Create(0x16ad,5,0,0,0);
         SprSlot_SetPos(lbl_806D9BA8,lbl_806D9BAC); SprSlot_Commit();
         TextRenderer_Draw(TextRenderer_GetInstance(),self->extra,6);
-        if(self->variants[self->cursor] == 2) SpriteHandle_DrawOnce((char*)self+0x17c,5);
+        if(self->variants[self->cursor] == 2) SpriteHandle_DrawOnce(&resCtrl,5);
     }
 }
 
