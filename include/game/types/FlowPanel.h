@@ -14,7 +14,8 @@ struct FlowPanelEntry {
     int state; /* icon mode */
 };
 
-/* The 0x68-byte message panel of the flow screens: ctor FlowPanel::FlowPanel
+/* The 0x68-byte message panel of the flow screens (also the coin window,
+ * the card texts and the print messages): ctor FlowPanel::FlowPanel
  * (FlowPanelCtor.cpp), FlowPanel_Open / _Update / _Close / _Draw. */
 struct FlowPanel {
     /* 0x00 */ int state;  /* 0 closed, 1 opening, ..., 3 closing */
@@ -35,6 +36,7 @@ struct FlowPanel {
     /* 0x50 */ ResCtrl *icons[3];
     /* 0x5C */ TextManager *texts[3];
     FlowPanel();
+    ~FlowPanel(); /* FlowPanel_Destroy */
 };
 
 #endif /* GAME_TYPES_FLOWPANEL_H */

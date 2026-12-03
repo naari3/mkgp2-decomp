@@ -77,7 +77,7 @@ static inline unsigned char IsCreditOnly() {
 
 clMnCardT01::clMnCardT01(int arg)
     : clMnCardT0Interface(arg), kind(2), creditOnly(0), retries(0), coins(CreditMgr_GetCoinCount(0, -1)),
-      creditOnlyShown(0), lightTimer(0), counter(0), window(new CoinWindow),
+      creditOnlyShown(0), lightTimer(0), counter(0), window(new FlowPanel),
       prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 4)) {
     InputState *in;
     int jp;

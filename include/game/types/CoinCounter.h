@@ -7,13 +7,13 @@
  * game/ContinueScene*.cpp (CoinCounter_Update, _Draw, _Show, _dtor; the
  * constructor is fn_8024E2A4).
  */
-struct CoinWindow;
+struct FlowPanel;
 
 struct CoinCounter {
     int slot;           /* CreditMgr slot */
     int timer;
     unsigned char done; /* the window has finished its animation */
-    CoinWindow *window;
+    FlowPanel *window;
     CoinCounter(int s);
     ~CoinCounter();
     void Update();

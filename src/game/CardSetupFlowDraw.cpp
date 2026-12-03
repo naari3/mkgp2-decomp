@@ -3,10 +3,10 @@
 struct SetupReceipt;
 
 #include "game/types/clRsCardT1.h"
-extern "C" void FlowPanel_Destroy(PrintKart *, short);
+extern "C" void FlowPanel_Destroy(FlowPanel *, short);
 struct PrintKartHolder {
-    PrintKart *p;
-    PrintKartHolder(PrintKart *q) : p(q) {}
+    FlowPanel *p;
+    PrintKartHolder(FlowPanel *q) : p(q) {}
     ~PrintKartHolder() throw() { FlowPanel_Destroy(p, 1); }
 };
 struct PrintSprite { ~PrintSprite(); };
@@ -44,9 +44,9 @@ struct SetupName {
     ~SetupName();
     unsigned char Done() { return phase == 5 ? true : false; }
 };
-struct PrintMessage { ~PrintMessage(); };
+#include "game/types/clTimerDisp.h"
 extern "C" {
-extern PrintMessage *g_flowCardFader;
+extern clTimerDisp *g_flowCardFader;
 extern const int g_cardFadeFrames;
 void SetRumbleOutput(int, int);
 }
@@ -103,7 +103,7 @@ void ItemDisplay_Start(void *, int);
 void ItemDisplay_Hide(void *);
 void NameEntry_Draw(SetupName *);
 void NameEntry_Update(SetupName *);
-void FlowPanel_Draw(PrintKart *);
+void FlowPanel_Draw(FlowPanel *);
 void HSD_StateInvalidate(int);
 void CardSession_AbortForService();
 void CardSession_Start(int);
@@ -112,9 +112,9 @@ void card_force_backup_now();
 void PreloadResource(int);
 }
 extern "C" {
-void FlowPanel_Close(PrintKart *);
-void clFlowKart_SetupTextLayout(PrintKart *, int);
-void FlowPanel_Update(PrintKart *, int);
+void FlowPanel_Close(FlowPanel *);
+void clFlowKart_SetupTextLayout(FlowPanel *, int);
+void FlowPanel_Update(FlowPanel *, int);
 unsigned char CardSession_IsFinished();
 unsigned char CardSession_IsRwDone();
 unsigned char CardSession_IsRwStarted();
@@ -128,15 +128,15 @@ void DebugPrintf(const char *, ...);
    non-const declaration); const lets GC/2.6 hoist its load over member stores. */
 extern const int g_cardFadeFrames;
 }
-inline clRsCardT1::clRsCardT1() : clMnTaskInterface(3), list(new SceneListImpl), fader(new clIntCounter), kart(new PrintKart), phase(0) {
+inline clRsCardT1::clRsCardT1() : clMnTaskInterface(3), list(new SceneListImpl), fader(new clIntCounter), kart(new FlowPanel), phase(0) {
     PreloadResource(0x1ECD);
     PreloadResource(0x72F);
     PreloadResource(0x734);
     fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
-    kart.p->visible = 1;
-    kart.p->active = 0;
-    if (CardSession_IsRwDone() == 1) clFlowKart_SetupTextLayout((PrintKart *)kart.p, 2);
-    else clFlowKart_SetupTextLayout((PrintKart *)kart.p, 5);
+    kart.p->showBg = 1;
+    kart.p->autoClose = 0;
+    if (CardSession_IsRwDone() == 1) clFlowKart_SetupTextLayout((FlowPanel *)kart.p, 2);
+    else clFlowKart_SetupTextLayout((FlowPanel *)kart.p, 5);
     CardSession_AbortForService();
     CardSession_Start(1);
     CardSession_RequestEject();
@@ -188,7 +188,7 @@ void clRsCard::Update() {
             break;
         }
         case 14:
-            if (this->list.p->entries.count <= 0 && this->kart.p->busy == 0) {
+            if (this->list.p->entries.count <= 0 && this->kart.p->state == 0) {
                 this->done = 1;
                 this->state = -1;
             }
@@ -352,12 +352,12 @@ clRsCard::~clRsCard() {
     MnTaskManager_KillAll(list.p);
 }
 clRsCard::clRsCard() : list(new SceneListImpl), fader(new clIntCounter),
-    state(0), selection(0), name(0), kart(new PrintKart), receipt(0) {
+    state(0), selection(0), name(0), kart(new FlowPanel), receipt(0) {
     if (GetInput()) SetInput(1);
     fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
     name = new SetupName(!isJapanese());
-    kart.p->visible = 1;
-    kart.p->active = 0;
+    kart.p->showBg = 1;
+    kart.p->autoClose = 0;
 }
 
 void clRsCardT1::Draw() {
@@ -389,7 +389,7 @@ void clRsCardT1::Update() {
         }
         break;
     case 10:
-        if (this->kart.p->busy == 0) {
+        if (this->kart.p->state == 0) {
             if (g_playerData.playsLeft <= 0) {
                 clFlowKart_SetupTextLayout(this->kart.p, 8);
                 this->fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
@@ -405,7 +405,7 @@ void clRsCardT1::Update() {
         }
         break;
     case 14:
-        if (this->kart.p->busy == 0) { this->finishState = 1; this->phase = -1; }
+        if (this->kart.p->state == 0) { this->finishState = 1; this->phase = -1; }
         break;
     case -1: DrawError(); break;
     }

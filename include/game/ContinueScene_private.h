@@ -11,13 +11,7 @@
 #include "game/FlowScene.h"
 #include "game/types/PlayerData.h"
 
-struct CoinWindow {
-    int state;
-    char pad04[0x1C];
-    unsigned char visible;
-    char pad21[0x47];
-    CoinWindow();
-};
+#include "game/types/FlowPanel.h"
 
 #include "game/types/SpritePairOwner.h"
 
@@ -78,12 +72,12 @@ extern const float lbl_806DC00C;
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
 bool CreditMgr_TryConfirmPlay(int slot);
-void FlowPanel_Destroy(CoinWindow *p, int flag);
-void FlowPanel_Draw(CoinWindow *p);
-void FlowPanel_Update(CoinWindow *p, bool on);
-void FlowPanel_SetText(CoinWindow *p, const char *text, int line);
-void FlowPanel_Close(CoinWindow *p);
-void FlowPanel_Open(CoinWindow *p, MsgParam *param);
+void FlowPanel_Destroy(FlowPanel *p, int flag);
+void FlowPanel_Draw(FlowPanel *p);
+void FlowPanel_Update(FlowPanel *p, bool on);
+void FlowPanel_SetText(FlowPanel *p, const char *text, int line);
+void FlowPanel_Close(FlowPanel *p);
+void FlowPanel_Open(FlowPanel *p, MsgParam *param);
 void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
 void SpritePairOwner_Reset(SpritePairOwner *p);
 void SpritePairOwner_SetFrontPos(SpritePairOwner *p, float a, float b);

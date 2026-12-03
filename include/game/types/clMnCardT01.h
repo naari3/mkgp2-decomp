@@ -6,10 +6,7 @@
 
 #include "game/types/CoinCounter.h"
 
-struct CoinWindow {
-    char body[0x68];
-    CoinWindow();
-};
+#include "game/types/FlowPanel.h"
 
 #include "game/types/SpritePairOwner.h"
 
@@ -40,7 +37,7 @@ void CoinCounter_dtor(CoinCounter *p, int flag);
 void CreditHud_SetActiveSlot(int mode);
 
 void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
-void FlowPanel_Destroy(CoinWindow *p, int flag);
+void FlowPanel_Destroy(FlowPanel *p, int flag);
 void SpritePairOwner_Reset(SpritePairOwner *p);
 void SpritePairOwner_SetFrontPos(SpritePairOwner *p, float a, float b);
 void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *p, float a, float b);
@@ -51,8 +48,8 @@ void SpritePairOwner_FadeIn(SpritePairOwner *p);
 }
 
 struct CoinWindowHolder {
-    CoinWindow *p;
-    CoinWindowHolder(CoinWindow *q) : p(q) {}
+    FlowPanel *p;
+    CoinWindowHolder(FlowPanel *q) : p(q) {}
     ~CoinWindowHolder() throw() { FlowPanel_Destroy(p, 1); }
 };
 

@@ -4,7 +4,7 @@ clMnCardRenew::clMnCardRenew(int mode_,int id) : clMnCardT0Interface(id) {
     first=1; slot=3; changing=0; unavailable=0; inputDelay=0; choice=0; text=0; mark=0;
     state=0; subState=0; timer=1201;
     CreditMgr_SetActiveSlot(slot); CreditHud_SetActiveSlot(slot);
-    prompt=new CoinCounter(slot); text=new CardText; mark=new SpritePairOwner(0x74,0x4a,0x1874,0x1875,3);
+    prompt=new CoinCounter(slot); text=new FlowPanel; mark=new SpritePairOwner(0x74,0x4a,0x1874,0x1875,3);
     SpritePairOwner_SetFrontPos(mark,lbl_806DBE4C,lbl_806DBE50); SpritePairOwner_SetFrontHandlePos(mark,lbl_806DBE3C,lbl_806DBE38);
     SpritePairOwner_SetBackPos(mark,lbl_806DBE48,lbl_806DBE38); SpritePairOwner_SetBackHandlePos(mark,lbl_806DBE34,lbl_806DBE38); SpritePairOwner_Reset(mark);
 }
@@ -82,7 +82,7 @@ void clMnCardRenew::Eject() {
     switch(this->subState) {
     case 0:
         if((unsigned char)(this->text->state==0)==1) {
-            this->text->flag21=0; this->subState=1; this->fader.p->Set(0,lbl_806D1A98,(short)lbl_806D1A98);
+            this->text->autoClose=0; this->subState=1; this->fader.p->Set(0,lbl_806D1A98,(short)lbl_806D1A98);
             if(g_cardRenewSaving==1) clFlowKart_SetupTextLayout(this->text,3); else clFlowKart_SetupTextLayout(this->text,2);
             card_eject_init(); PlayerData_Reset(&g_playerData,1);
         } break;
@@ -105,7 +105,7 @@ void clMnCardRenew::Create() {
     case 4:
         if(this->text->state==0) {
             card_save_trigger(1); FlowPanel_Close(this->text); clFlowKart_SetupTextLayout(this->text,10);
-            this->text->flag21=0; this->subState=5; g_cardRenewSaving=1; g_cardRenewWriteStep=0;
+            this->text->autoClose=0; this->subState=5; g_cardRenewSaving=1; g_cardRenewWriteStep=0;
         } break;
     case 5:
         if(CardSave_Tick()) {
