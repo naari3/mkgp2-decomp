@@ -11,7 +11,7 @@ extern void what__Q23std11logic_errorCFv();
 extern void Start__17clCSPartsInerfaceFv();
 extern void Close__17clCSPartsInerfaceFv();
 extern void Render__17clCSPartsInerfaceFv();
-extern void fn_80141A70();
+extern void Render__18clCSPartsMsgWindowFv();
 extern void Draw__18clCSPartsMsgWindowFv();
 extern void Update__18clCSPartsMsgWindowFv();
 extern void Start__9clCSPartsFv();
