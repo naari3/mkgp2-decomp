@@ -151,17 +151,7 @@ float g_tierCursorPosTable[13][2] = {
 
 /* ------------------------------------------------------------------ */
 /* FrameSet_SetSprite (0x801C37E8): (re)create one frame sprite. */
-struct Sprite {
-    char pad00[0xC];
-    float x;
-    float y;
-    float scaleX;
-    float scaleY;
-    char pad1C[0x14];
-    Sprite(int anim, int loop, int flags);
-    void SetPos(float px, float py) { x = px; y = py; }
-    void SetScale(float s) { scaleX = s; scaleY = s; }
-};
+#include "game/types/Sprite.h"
 
 struct FrameSet {
     char pad00[0x14];
