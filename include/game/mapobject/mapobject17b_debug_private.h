@@ -14,11 +14,31 @@ struct MapDebugCamera : VObject {
     virtual void End();
 };
 
+/* One node of the map debug path editor (0x38 bytes): four control points,
+ * the selected one, and the next node. */
 struct clPathNode {
     Vec3f points[4];
     int index;
     clPathNode *next;
+
+    clPathNode() {
+        next = 0;
+        points[0].x = 0.0f;
+        points[0].y = 0.0f;
+        points[0].z = 0.0f;
+        points[1].x = 0.0f;
+        points[1].y = 0.0f;
+        points[1].z = 0.0f;
+        points[2].x = 0.0f;
+        points[2].y = 0.0f;
+        points[2].z = 0.0f;
+        points[3].x = 0.0f;
+        points[3].y = 0.0f;
+        points[3].z = 0.0f;
+        index = 0;
+    }
     ~clPathNode() {}
+    void Append(clPathNode *n); /* clPathNode_Append */
 };
 
 extern "C" {

@@ -748,21 +748,6 @@ int MiyazakiConsole_OnNumberMenu(int msg, int a1, int arg, int a3, int sub) {
 namespace view5 {
 
 
-class clNormal3D {
-public:
-    char pad00[0x24];
-    void *archive;
-    char pad28[0x34];
-    clNormal3D(const char *desc, int flags);
-    ~clNormal3D();
-};
-
-struct clPathNode {
-    char pad[0x34];
-    clPathNode *next;
-    ~clPathNode() {}
-};
-
 extern "C++" {
 extern clPathNode *lbl_806D163C;
 extern clPathNode *lbl_806D1640;
@@ -783,7 +768,6 @@ void GXDrawDone(void);
 void SetCourseScene3D(clCamera *scene);
 void TransparentDraw_RemoveByOwner(int owner);
 void clNormal3D_SetFlags(clNormal3D *obj, unsigned int flags, int arg);
-void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
 int SceneDrawList_RegisterArchive(void *archive, int layer);
 void HSD_CObjSetEyePosition(HSDObj *cobj, Vec3f *pos);
 void HSD_CObjSetInterest(HSDObj *cobj, Vec3f *pos);
@@ -893,13 +877,6 @@ extern "C++" void MiyazakiConsole_LoadCamera(const char *name) {
 
 }
 
-namespace view4 {
-struct clPathNode {
-    char pad[0x34];
-    clPathNode *next;
-    void Append(clPathNode *n);
-};
-
 void clPathNode::Append(clPathNode *n) {
     if (next == 0) {
         next = n;
@@ -908,36 +885,7 @@ void clPathNode::Append(clPathNode *n) {
     }
 }
 
-}
-
 namespace view3 {
-
-struct clPathNode {
-    Vec3f a;
-    Vec3f b;
-    Vec3f c;
-    Vec3f d;
-    int x30;
-    clPathNode *next;
-
-    clPathNode() {
-        next = 0;
-        a.x = 0.0f;
-        a.y = 0.0f;
-        a.z = 0.0f;
-        b.x = 0.0f;
-        b.y = 0.0f;
-        b.z = 0.0f;
-        c.x = 0.0f;
-        c.y = 0.0f;
-        c.z = 0.0f;
-        d.x = 0.0f;
-        d.y = 0.0f;
-        d.z = 0.0f;
-        x30 = 0;
-    }
-    void Append(clPathNode *n);
-};
 
 extern "C++" {
 extern clPathNode *lbl_806D163C;

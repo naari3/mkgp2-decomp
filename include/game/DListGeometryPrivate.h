@@ -7,19 +7,9 @@ typedef struct DListJObjMatrix { char pad[0x44]; float mtx[3][4]; } DListJObjMat
 
 #include "game/types/DListVec.h"
 typedef struct DListFace { DListVec v[4]; int count; } DListFace;
-typedef struct DListVtxDesc {
-    int attr, type, count, format;
-    unsigned char frac, pad11;
-    unsigned short stride;
-    float *array;
-} DListVtxDesc;
+#include "game/types/DListVtxDesc.h"
 typedef struct DListAttrEntry { DListVtxDesc *desc; unsigned int offset; } DListAttrEntry;
-typedef struct DListPObj {
-    char pad00[8];
-    DListVtxDesc *verts;
-    unsigned short flags, n_display;
-    unsigned char *display;
-} DListPObj;
+#include "game/types/DListPObj.h"
 
 extern DListAttrEntry g_dlistVtxAttrs[22];
 extern unsigned int g_dlistVtxSize;

@@ -3,25 +3,21 @@ extern "C" const char lbl_803BFB30[96] = { 68, 101, 115, 116, 114, 111, 121, 32,
 extern "C" /* Item box model set owned by g_itemModelSet; deleted through its inline dtor. */
 struct HSD_Obj;
 #include "game/types/ObjEntry.h"
+#include "game/types/ItemModelSet.h"
 extern "C" {
 extern ObjEntry *lbl_804EBD50[3];
 extern ObjEntry *lbl_804EBD5C[3];
-void Object_DtorWithGXSync(HSD_Obj *obj, int del);
+void Object_DtorWithGXSync(clNormal3D *obj, int del);
 unsigned char ServiceEnable_Get(void);
 unsigned char ServiceValue_Get(void);
 void DebugPrintf(const char *fmt, ...);
 }
 
-struct ItemModelSet {
-    HSD_Obj *objs[3][30];
-    HSD_Obj *extra[3];
-    ~ItemModelSet();
-};
 
 inline ItemModelSet::~ItemModelSet()
 {
     ObjEntry *e;
-    HSD_Obj **o;
+    clNormal3D **o;
     int i;
     for (i = 0; i < 3; i++) {
         Object_DtorWithGXSync(extra[i], 1);

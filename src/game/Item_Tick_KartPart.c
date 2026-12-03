@@ -10,10 +10,10 @@ typedef struct BurstPos {
     Vec v[6];
 } BurstPos;
 
-typedef struct ScaleKey {
+typedef struct KartPartScaleKeys {
     float t[12];
     float v[12];
-} ScaleKey;
+} KartPartScaleKeys;
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
@@ -85,7 +85,7 @@ static inline void DrawEffect_KartWheel_TripleChildUpdate_ByValue(void *child, V
 extern void DrawEffect_ApplyScaleAndIntensity(void *e, Vec pos, float scale, float alpha);
 
 extern unsigned char lbl_80330D10[];
-extern ScaleKey lbl_804218E0[3];
+extern KartPartScaleKeys g_kartPartScaleKeys[3];
 
 
 static inline void Item8010376C_Burst(ItemObject *self, ThrownItemWork *w, unsigned char *base)
@@ -231,7 +231,7 @@ void Item_Tick_KartPart(ItemObject *self)
     float mB[4][4];
     Vec scale;
     Vec jp;
-    ScaleKey *key;
+    KartPartScaleKeys *key;
     float *out;
     int j;
     int k;
@@ -352,7 +352,7 @@ void Item_Tick_KartPart(ItemObject *self)
         }
         scale = *(Vec *)(base + 0x3FC);
         for (j = 0; j < 3; j++) {
-            key = &lbl_804218E0[j];
+            key = &g_kartPartScaleKeys[j];
             out = &(&scale.x)[j];
             for (k = 0; k < 11; k++) {
                 if (key->t[k] <= w->frame && w->frame <= key->t[k + 1]) {

@@ -105,7 +105,7 @@ static const float kParTime[8][2] = {
 };
 extern const int lbl_803C4440[13] = { 0, 3, 6, 9, 11, 7, 4, 12, 8, 10, 2, 5, 1 };
 extern const int lbl_803C4474[10] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
-extern const int lbl_803C449C[10] = { 3140, 3136, 3135, 3137, 3138, 3141, 3143, 3139, 3144, 3142 };
+extern const int g_coinTicketAnimIds[10] = { 3140, 3136, 3135, 3137, 3138, 3141, 3143, 3139, 3144, 3142 };
 extern const int lbl_803C44C4[3] = { TEXT_WORD(0x82, 0xBF, 0x82, 0xE5), TEXT_WORD(0x82, 0xF1, 0x82, 0xDC), TEXT_WORD(0x82, 0xB0, 0, 0) };
 extern const int lbl_803C44D0[4] = { TEXT_WORD(0x83, 'E', 0x83, 'H'), TEXT_WORD(0x83, 0x93, 0x83, 'e'), TEXT_WORD(0x83, 'b', 0x83, 'h'), 0 };
 extern const int lbl_803C44E0[3] = { TEXT_WORD(0x82, 0xB0, 0x82, 0xA2), TEXT_WORD(0x82, 0xB5, 0x82, 0xE1), 0 };
@@ -197,7 +197,7 @@ extern "C" {
 
 extern const int lbl_803C4440[13];
 extern const int lbl_803C4474[10];
-extern const int lbl_803C449C[10];
+extern const int g_coinTicketAnimIds[10];
 
 extern PlayerData g_playerData;
 extern int g_extraCoinsToAdd;

@@ -8,7 +8,6 @@
 #include "game/types/TextManager.h"
 
 extern "C" {
-void PtrVec_InsertFill(void *v, void *pos, int n, const void *val);
 void TexMgr_SetScale(TextManager *t, float sx, float sy);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *list, TextManager *t, int layer);
@@ -30,30 +29,7 @@ static inline void SetAlign(TextManager *t, int mode) {
     TexMgr_SetAlign((TextManager *)t, mode);
 }
 
-template <class T> struct PtrVecData {
-    int cap;
-    int count;
-    T *data;
-    PtrVecData() : cap(0), count(0), data(0) {}
-    ~PtrVecData() {
-        if (data) {
-            operator delete(data);
-        }
-    }
-};
-
-template <class T> struct PtrVecBase : PtrVecData<T> {
-    PtrVecBase() {}
-    ~PtrVecBase() {}
-};
-
-template <class T> struct PtrVec : PtrVecBase<T> {
-    PtrVec() {}
-    ~PtrVec() {}
-    T *begin() { return this->data; }
-    T *end() { return this->data + this->count; }
-    void push_back(const T &v) { PtrVec_InsertFill(this, end(), 1, &v); }
-};
+#include "game/types/PtrVec.h"
 
 static inline unsigned int PackColor(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
     return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);

@@ -5401,102 +5401,25 @@ game/mapeffect/mapeffect.cpp:
 	.data       start:0x804914B8 end:0x804916C8
 	.sdata      start:0x806CFAD0 end:0x806CFB50
 
-game/autodata/sdata_806CFB50.c:
-	.sdata      start:0x806CFB50 end:0x806CFB88
-
-game/mapobject/DistanceSwitchUpdate.cpp:
-	extab       start:0x80011878 end:0x80011880
-	extabindex  start:0x800268B8 end:0x800268C4
-	.text       start:0x8017A52C end:0x8017A614
-
-game/mapobject/DistanceSwitchList_Destroy.c:
-	extab       start:0x80011880 end:0x80011888
-	extabindex  start:0x800268C4 end:0x800268D0
-	.text       start:0x8017A614 end:0x8017A68C
-
-game/mapobject/SwitchList_Ctor.cpp:
-	extab       start:0x80011888 end:0x800118B0
-	extabindex  start:0x800268D0 end:0x800268DC
-	.text       start:0x8017A68C end:0x8017AA80
+game/mapobject/DistanceSwitch.cpp:
+	extab       start:0x80011878 end:0x800118B0
+	extabindex  start:0x800268B8 end:0x800268DC
+	.text       start:0x8017A52C end:0x8017AA80
 	.rodata     start:0x80371E98 end:0x80371F28
 
-game/mapobject/clModelMgr_Draw.cpp:
-	extab       start:0x800118B0 end:0x800118B8
-	extabindex  start:0x800268DC end:0x800268E8
-	.text       start:0x8017AA80 end:0x8017AB28
-
-game/mapobject/clModel_Draw.cpp:
-	extab       start:0x800118B8 end:0x800118C0
-	extabindex  start:0x800268E8 end:0x800268F4
-	.text       start:0x8017AB28 end:0x8017AC54
-
-game/mapobject/clModelMgr_Update.cpp:
-	extab       start:0x800118C0 end:0x800118C8
-	extabindex  start:0x800268F4 end:0x80026900
-	.text       start:0x8017AC54 end:0x8017ACBC
-
-game/mapobject/clModel_Update.c:
-	.text       start:0x8017ACBC end:0x8017ACF4
-
-game/mapobject/clModelMgr_Delete.c:
-	extab       start:0x800118C8 end:0x800118D0
-	extabindex  start:0x80026900 end:0x8002690C
-	.text       start:0x8017ACF4 end:0x8017AD54
-
-game/mapobject/clModelGroup_Dtor.cpp:
-	extab       start:0x800118D0 end:0x800118E0
-	extabindex  start:0x8002690C end:0x80026924
-	.text       start:0x8017AD54 end:0x8017B1C0
-
-game/mapobject/clModelMgr_Ctor.cpp:
-	extab       start:0x800118E0 end:0x800118F8
-	extabindex  start:0x80026924 end:0x80026930
-	.text       start:0x8017B1C0 end:0x8017B688
+game/mapobject/mapobject.cpp:
+	extab       start:0x800118B0 end:0x8001199C
+	extabindex  start:0x800268DC end:0x80026990
+	.text       start:0x8017AA80 end:0x8017CE1C
 	.rodata     start:0x80371F28 end:0x8037621C
-	.data       start:0x804916C8 end:0x80491704
+	.data       start:0x804916C8 end:0x80491768
+	.sdata      start:0x806CFB50 end:0x806CFB70
 
-game/autodata/data_80491704.c:
-	.data       start:0x80491704 end:0x80491874
+game/autodata/sdata_806CFB70.c:
+	.sdata      start:0x806CFB70 end:0x806CFB88
 
-game/mapobject/clModelGroup_Append.cpp:
-	extab       start:0x800118F8 end:0x80011900
-	extabindex  start:0x80026930 end:0x8002693C
-	.text       start:0x8017B688 end:0x8017B75C
-
-game/mapobject/clModelGroup_Ctor.cpp:
-	extab       start:0x80011900 end:0x8001196C
-	extabindex  start:0x8002693C end:0x80026948
-	.text       start:0x8017B75C end:0x8017BC24
-
-game/mapobject/clModel_ListAppend.c:
-	extab       start:0x8001196C end:0x80011974
-	extabindex  start:0x80026948 end:0x80026954
-	.text       start:0x8017BC24 end:0x8017BCF8
-
-game/mapobject/clModelM_Ctor.cpp:
-	extab       start:0x80011974 end:0x8001197C
-	extabindex  start:0x80026954 end:0x80026960
-	.text       start:0x8017BCF8 end:0x8017BF90
-
-game/mapobject/clModelM_Update.cpp:
-	extab       start:0x8001197C end:0x80011984
-	extabindex  start:0x80026960 end:0x8002696C
-	.text       start:0x8017BF90 end:0x8017C1F4
-
-game/mapobject/clModelM_Draw.cpp:
-	extab       start:0x80011984 end:0x8001198C
-	extabindex  start:0x8002696C end:0x80026978
-	.text       start:0x8017C1F4 end:0x8017C58C
-
-game/mapobject/clModelPR_Draw.cpp:
-	extab       start:0x8001198C end:0x80011994
-	extabindex  start:0x80026978 end:0x80026984
-	.text       start:0x8017C58C end:0x8017CBB0
-
-game/mapobject/clModelP_Draw.cpp:
-	extab       start:0x80011994 end:0x8001199C
-	extabindex  start:0x80026984 end:0x80026990
-	.text       start:0x8017CBB0 end:0x8017CE1C
+game/autodata/data_80491768.c:
+	.data       start:0x80491768 end:0x80491874
 
 game/mapobject/clMiyazaki.cpp:
 	extab       start:0x8001199C end:0x80011A58

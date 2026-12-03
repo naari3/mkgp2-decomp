@@ -46,36 +46,7 @@ template <class T> struct Own {
     ~Own() throw() { delete p; }
 };
 
-template <class T> struct PtrVecData {
-    int cap;
-    int count;
-    T *data;
-    PtrVecData() : cap(0), count(0), data(0) {}
-    ~PtrVecData() {
-        if (data) {
-            operator delete(data);
-        }
-    }
-};
-
-template <class T> struct PtrVecBase : PtrVecData<T> {
-    PtrVecBase() {}
-    ~PtrVecBase() {}
-};
-
-extern "C" {
-void PtrVec_InsertFill(void *v, void *pos, int n, const void *val);
-void **PtrVec_At(void *vec, int index);
-}
-
-template <class T> struct PtrVec : PtrVecBase<T> {
-    PtrVec() {}
-    ~PtrVec() {}
-    T *begin() { return this->data; }
-    T *end() { return this->data + this->count; }
-    void push_back(const T &v) { PtrVec_InsertFill(this, end(), 1, &v); }
-    T &at(int i) { return *(T *)PtrVec_At(this, i); }
-};
+#include "game/types/PtrVec.h"
 
 /* 0x230-byte text sprite (ctor TexMgr_Init). */
 struct TextSprite {
@@ -641,7 +612,7 @@ struct NextWnd {
     }
 };
 
-struct Coin {
+struct MilageCoin {
     float x;
     float y;
     float z;
@@ -656,7 +627,7 @@ struct Coin {
 typedef clSceneInterface SceneBase;
 
 struct clCSSceneCoinMilage : SceneBase {
-    Coin coins[30];
+    MilageCoin coins[30];
     int numCoins;
     clCSModel *model;
     int startMilage;
@@ -1746,7 +1717,7 @@ void clCSSceneCoinMilage::StateCoins() {
     }
     int landed = 0;
     for (int i = 0; i < numCoins; i++) {
-        Coin *c = &coins[i];
+        MilageCoin *c = &coins[i];
         if (c->y >= lbl_806DB224) {
             landed++;
         } else {

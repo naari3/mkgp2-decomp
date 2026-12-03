@@ -395,7 +395,7 @@ s32 AmJvs_DispatchVendorReply(u8 node, u8 idx) {
     u32 resp;
     JvsHandler fn;
 
-    resp = c->req[cur][node].resp[idx];
+    resp = (u32)c->req[cur][node].reply[idx];
     idx = c->req[cur][node].cmd[idx];
     if ((s32)idx < 0x60 || (s32)idx > 0x7F) {
         return 0;
@@ -439,7 +439,7 @@ s32 AmJvs_QueueNodeRequests(s32 node) {
         ok = ok && JvsReq_AnalogInput(nodes[node].analogCh);
     }
     if (m->flags & 8) {
-        ok = ok && JvsReq_RotaryInput(nodes[node].rotary);
+        ok = ok && JvsReq_RotaryInput(nodes[node].rotaryCh);
     }
     if (m->flags & 0x10) {
         ok = ok && JvsReq_KeycodeInput();

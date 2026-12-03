@@ -481,9 +481,8 @@ struct PlayerCar : CarObject {
 
 
 
-struct ShotVec : Vec3 {
-    void Zero() { x = y = z = lbl_806D7070; }
-};
+#include "game/types/ShotVec.h"
+inline void ShotVec::Zero() { x = y = z = lbl_806D7070; }
 
 #include "game/types/clCGameCoinBase.h"
 

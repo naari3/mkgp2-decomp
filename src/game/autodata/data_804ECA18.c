@@ -25,7 +25,7 @@ extern char data_804EC990_data_806D0328[];
 extern char __RTTI__10clMnSystem[];
 
 
-int lbl_804ECA18[5] = {
+int g_figureBTPeerCountFrames[5] = {
     6936, 6937, 6938, 6939, 7874
 };
 

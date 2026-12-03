@@ -688,9 +688,8 @@ struct PlayerCar : CarObject {
 #include "game/types/WeatherSystem.h"
 #include "game/types/clNormal3D.h"
 
-struct ShotVec : Vec3 {
-    void Zero() { x = y = z = lbl_806D72B8; }
-};
+#include "game/types/ShotVec.h"
+inline void ShotVec::Zero() { x = y = z = lbl_806D72B8; }
 
 #include "game/types/clCGameCoinBase.h"
 

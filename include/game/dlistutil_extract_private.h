@@ -11,29 +11,14 @@ typedef float (*MtxPtr)[4];
 extern void PSMTXMultVec(MtxPtr, const Vec *, Vec *);
 
 /* Private views of the display-list descriptors used by these extractors. */
-typedef struct DListVtxDesc {
-    int attr;
-    int type;
-    int count;
-    int format;
-    unsigned char frac;
-    unsigned char unused;
-    unsigned short stride;
-    float *array;
-} DListVtxDesc;
+#include "game/types/DListVtxDesc.h"
 
 typedef struct DListVtxEntry {
     DListVtxDesc *desc;
     unsigned int offset;
 } DListVtxEntry;
 
-typedef struct DListPObj {
-    unsigned char pad[8];
-    DListVtxDesc *verts;
-    unsigned short flags;
-    unsigned short n_display;
-    unsigned char *display;
-} DListPObj;
+#include "game/types/DListPObj.h"
 
 typedef struct DListQuad {
     Vec vertex[4];

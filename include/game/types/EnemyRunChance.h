@@ -3,7 +3,7 @@
 
 #include "game/types/KartCond.h"
 
-/* One row of lbl_804E2404: the first row whose race/kart condition
+/* One row of g_enemyRunChances: the first row whose race/kart condition
  * matches is taken with probability `chance` (EnemyRunChance_Pick).
  * clEnemyRunInterface then stores `frames` (180 or 300) and `rate`
  * divided by 60 three times. */

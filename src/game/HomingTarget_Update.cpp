@@ -28,18 +28,13 @@ extern const Vec2f Scene_801734B0_rodata_8036E954[3] = {
     {4.0f, 4.0f},
 };
 
-struct SharedRef {
-    int id;
-    float t;
-    unsigned char active;
-    Vec3f pos;
+#include "game/types/SharedRef.h"
 
-    void SetPos(float x, float y, float z) {
-        pos.x = x;
-        pos.y = y;
-        pos.z = z;
-    }
-};
+inline void SharedRef::SetPos(float x, float y, float z) {
+    pos.x = x;
+    pos.y = y;
+    pos.z = z;
+}
 
 #include "game/types/EffectHandle.h"
 

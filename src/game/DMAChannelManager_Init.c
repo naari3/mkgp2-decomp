@@ -15,10 +15,7 @@
  *   __dl__FPv            -> MemoryManager_TimedFree (shared mapping)
  */
 
-struct TDrawEntry {
-    char _opaque[0x84];
-    TDrawEntry();
-};
+#include "game/types/TDrawEntry.h"
 
 #include "game/types/TDrawSlot.h"
  /* stride 0x14 */

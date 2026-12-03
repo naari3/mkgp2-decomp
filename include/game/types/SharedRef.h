@@ -1,19 +1,26 @@
 #ifndef GAME_TYPES_SHAREDREF_H
 #define GAME_TYPES_SHAREDREF_H
 
-#include "game/types/RefSub.h"
 #include "game/types/Vec3f.h"
+#include "game/types/RefSub.h"
 
-/* Merged from 1 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
-typedef struct SharedRef SharedRef;
+/* A homing marker's reference to the shared homing effect
+ * (g_homingSharedEffect, counted by g_homingSharedEffectRefs): state id,
+ * timer, active flag, target position and five sub-markers. The inline
+ * members are defined in the units that use them (HomingMarker.cpp,
+ * HomingTarget_Update.cpp). */
 struct SharedRef {
-    /* 0x000 */ int id;
-    /* 0x004 */ float t;
-    /* 0x008 */ unsigned char active;
-    /* 0x009 */ unsigned char pad_009[0x3];
-    /* 0x00C */ Vec3f pos;
-    /* 0x018 */ RefSub subs[5];
+    int id;
+    float t;
+    unsigned char active;
+    Vec3f pos;
+    RefSub subs[5];
+
+    inline void SetActive(unsigned char on);
+    inline void SetPos(float x, float y, float z);
+    inline void Arm();
+    inline SharedRef();
+    inline ~SharedRef();
 };
 
 #endif /* GAME_TYPES_SHAREDREF_H */

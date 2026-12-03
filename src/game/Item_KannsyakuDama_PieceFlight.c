@@ -39,7 +39,7 @@ extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int f
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
-extern ItemBendParam lbl_80421B30[7];
+extern ItemBendParam g_kannsyakuDamaPieceBends[7];
 
 void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -74,8 +74,8 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         KartDriver_TransformWorldToLocalY0(&self->position, &local, sub->driver);
         bend = self->position;
         Item_BendVelocityByGroundProbe(&self->velocity, &bend, Vec3_ToYaw(&sub->dir), 5.0f,
-                                       lbl_80421B30[self->variant].a);
-        Vec2_RotateY(&self->velocity, &self->velocity, lbl_80421B30[self->variant].b);
+                                       g_kannsyakuDamaPieceBends[self->variant].a);
+        Vec2_RotateY(&self->velocity, &self->velocity, g_kannsyakuDamaPieceBends[self->variant].b);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);

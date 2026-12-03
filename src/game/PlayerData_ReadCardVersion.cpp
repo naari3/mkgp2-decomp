@@ -5,7 +5,7 @@ void bitpack_read_field_by_name(void *, const char *, unsigned int *, int);
 void bitpack_write_field(void *, unsigned int, const char *, int);
 void DebugPrintf(const char *, ...);
 extern const char lbl_8039C718[];
-extern u8 lbl_8049B670[];
+extern u8 g_cardVersionBitFields[];
 extern signed char lbl_806DA110[4];
 extern char lbl_806DA114[4], lbl_806DA118[4], lbl_806DA0C0[8];
 }
@@ -25,7 +25,7 @@ extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
     int j;
     int i;
     const signed char *expected;
-    bitpack_init(pack, lbl_8049B670, 3, raw, 0);
+    bitpack_init(pack, g_cardVersionBitFields, 3, raw, 0);
     checksum = 0;
     sum = 0;
     bitpack_read_field_by_name(pack, messages + 0x1298, &checksum, 0);

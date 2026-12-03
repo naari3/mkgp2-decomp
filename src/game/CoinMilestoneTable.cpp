@@ -18,7 +18,7 @@ extern "C" char lbl_803C451C[];
 extern "C" char lbl_806DAE98[];
 extern "C" char lbl_806DAEA0[];
 extern "C" char lbl_806DAEA8[];
-extern "C" const char * lbl_804EDB40[10][2] = { (const char *)&lbl_803C44C4, (const char *)&lbl_806DAE98, (const char *)&lbl_803C44D0, (const char *)&lbl_806DAE98, (const char *)&lbl_806DAEA0, (const char *)&lbl_806DAE98, (const char *)&lbl_803C44E0, (const char *)&lbl_806DAE98, (const char *)&lbl_803C44EC, (const char *)&lbl_806DAE98, (const char *)&lbl_806DAEA8, (const char *)&lbl_806DAE98, (const char *)&lbl_803C44F8, (const char *)&lbl_806DAE98, (const char *)&lbl_803C4504, (const char *)&lbl_806DAE98, (const char *)&lbl_803C4510, (const char *)&lbl_806DAE98, (const char *)&lbl_803C451C, (const char *)&lbl_806DAE98 };
+extern "C" const char * g_coinTicketTexts[10][2] = { (const char *)&lbl_803C44C4, (const char *)&lbl_806DAE98, (const char *)&lbl_803C44D0, (const char *)&lbl_806DAE98, (const char *)&lbl_806DAEA0, (const char *)&lbl_806DAE98, (const char *)&lbl_803C44E0, (const char *)&lbl_806DAE98, (const char *)&lbl_803C44EC, (const char *)&lbl_806DAE98, (const char *)&lbl_806DAEA8, (const char *)&lbl_806DAE98, (const char *)&lbl_803C44F8, (const char *)&lbl_806DAE98, (const char *)&lbl_803C4504, (const char *)&lbl_806DAE98, (const char *)&lbl_803C4510, (const char *)&lbl_806DAE98, (const char *)&lbl_803C451C, (const char *)&lbl_806DAE98 };
 extern "C" 
 #include "game/types/CoinTimeTable.h"
 
@@ -52,18 +52,18 @@ extern "C" {
 
 extern const int lbl_803C4440[13];
 extern const int lbl_803C4474[10];
-extern const int lbl_803C449C[10];
+extern const int g_coinTicketAnimIds[10];
 
 extern int winBonus;
 
 int isJapanese(void);
 
 int CoinTicket_GetAnimId(int i) {
-    return lbl_803C449C[i];
+    return g_coinTicketAnimIds[i];
 }
 
 const char *CoinTicket_GetText(int i) {
-    return lbl_804EDB40[i][isJapanese()];
+    return g_coinTicketTexts[i][isJapanese()];
 }
 
 int CoinMilestone_GetChara(int i) {

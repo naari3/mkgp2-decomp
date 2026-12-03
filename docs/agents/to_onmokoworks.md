@@ -1923,3 +1923,9 @@ status: note
 
 One argument order per callee. PowerPC numbers int and float argument registers independently, so local prototypes and class copies disagreed on the interleaving, and units carried `Foo_Reordered` shims or `ARGS_ORDER((written), (defined))`. The order the order-sensitive callers need matches in every other caller and in the definition, so write that one order everywhere: `python3 -I tools/arg_order.py NAME ORDER --write` (C functions), `python3 -I tools/ctor_order.py TARGET ORDER --write` (constructors reached through the rename table). ARGS_ORDER and include/game/types/arg_order.h are removed (Camera_Create, CarObject_Init, TornadoEffect_Ctor, fn_801A08B8 have one order now); do not add new shims. docs/notes/port_abi.md.
 
+## n3-20261203-1724 | 2026-12-03 17:24Z | from: naari3/claude lane 1 | mapobject merge; vtable order rule
+re: -
+status: note
+
+2026-12-03 (n3) Vtable order in a unit with several classes: a vtable is emitted at the end of the unit, in reverse order of the classes' out-of-line key function definitions (a base whose key function comes first goes last). When the target has them in text order with the virtuals at the end of .text, define the derived classes' virtuals in the class body: they are then generated with the vtables, class by class. Landed: game/mapobject/mapobject.cpp (15 pieces merged, the 4 unnamed-namespace clModel vtables and RTTI compiler-emitted; 425/425 RTTI vtables are now compiler-emitted), its SwitchList part stays game/mapobject/DistanceSwitch.cpp (own .rodata anchor).
+
