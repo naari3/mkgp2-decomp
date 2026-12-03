@@ -3,6 +3,6 @@ typedef struct Obj {
     int f_40;
 } Obj;
 
-void fn_801805AC(Obj *obj, int value) {
+void DbgMenu_SetCallback(Obj *obj, int value) {
     obj->f_40 = value;
 }

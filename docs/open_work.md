@@ -1767,6 +1767,19 @@ piece of the port's C++ ABI bridge) and from typed members.
     clsound/fn_801913B0.c (changed upstream meanwhile), and the three
     units claimed at the time (clEnemyThink, clEnemyHitPosture,
     ThinkBoxCreate). Run it on a unit after merging fragments into it.
+    The first runs could remove only the `pop` / `reset` of a
+    per-function setting and leave the setting open to the end of the
+    file (same object, misleading source); `tools/pragma_scopes.py` put
+    34 closing lines back in 31 files, and prune_pragmas.py now calls it.
+  - Tried without a match and left as they are (details in the marks):
+    AI_CalcLapSpeedBonus (common table: plain, `&t[0]`, `[1][5]`, `[]`,
+    in a struct, local pointer, const pointer, getter, own search inline;
+    4 bytes off at best), RoundTiles_SetState in clFlowRound.c (target
+    loads the 0.0f / 10.0f offset twice, `lfs; ...; lfs; fneg`; the pool
+    has real negative literals elsewhere, so it is a named constant read
+    twice; non-const declaration, ternary, if/else all CSE or reshape),
+    clMiyoshi::Update's last return (switch forms are one branch off:
+    `beq; b` for the target's `bne`).
 
 ### Who is on what (2026-12-01 15:12Z)
 

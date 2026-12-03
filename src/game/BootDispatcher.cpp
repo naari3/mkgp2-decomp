@@ -534,3 +534,4 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         }
     }
 }
+#pragma pop

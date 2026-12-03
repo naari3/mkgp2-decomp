@@ -38,9 +38,9 @@ extern int lbl_806D15F8, lbl_806D1600, lbl_806D166C, lbl_806D1670;
 extern VObject *lbl_806D15FC;
 void DbgConsole_Init();
 Menu *DbgMenu_Push(const char *);
-void fn_801805AC(Menu *, void *);
+void DbgMenu_SetCallback(Menu *, void *);
 void DbgMenu_AddItem(Menu *, const char *);
-void fn_8017F538();
+void clMiyazaki_MenuCallback();
 ConsoleDisplay *PcbLink_GetInstance();
 }
 struct ConsoleInputData {
@@ -59,7 +59,7 @@ struct ConsoleInputData {
 };
 
 }
-extern "C++" clMiyazaki *fn_8017FD68() {
+extern "C++" clMiyazaki *clMiyazaki_Create() {
     const char *s=create_view::lbl_80376220;
     return new clMiyazaki(s);
 }
@@ -72,7 +72,7 @@ clMiyazaki::clMiyazaki(const char *s) {
         create_view::lbl_806D166C=0;
         create_view::lbl_806D1670=5;
         Menu *menu=create_view::DbgMenu_Push(s+0xb68);
-        create_view::fn_801805AC(menu,(void *)create_view::fn_8017F538);
+        create_view::DbgMenu_SetCallback(menu,(void *)create_view::clMiyazaki_MenuCallback);
         create_view::DbgMenu_AddItem(menu,s+0xb74);
         create_view::DbgMenu_AddItem(menu,s+0xb84);
         create_view::DbgMenu_AddItem(menu,s+0xb94);
@@ -233,7 +233,7 @@ Menu *DbgMenu_OpenPopup(const char *,unsigned char);
 Menu *DbgMenu_Push(const char *);
 void DbgMenu_AddItem(Menu *,const char *);
 void Clear__4MenuFv(Menu *);
-void fn_801805AC(Menu *,void *);
+void DbgMenu_SetCallback(Menu *,void *);
 void fn_8017EB58();
 void fn_8017F1E8();
 void fn_8017D660();
@@ -247,7 +247,7 @@ void PlayerData_Reset(void *,int);
  * below the loop temps and swapped r29/r30/r31 (regfix diag, 11-09). */
 static inline void CreateNumberMenu(const char *name) {
     Menu *m=DbgMenu_Push(name);
-    fn_801805AC(m,(void *)fn_8017EB58);
+    DbgMenu_SetCallback(m,(void *)fn_8017EB58);
     char text[16];
     for (int i=0;i<21;i++) {
         sprintf(text,lbl_806D91CC,i);
@@ -280,7 +280,7 @@ static inline void CreateSoundKindMenu(const char *s) {
 static inline bool ListStreamFiles(Menu *&m,const char *s) {
     m=DbgMenu_Push(s+0x7d0);
     if (m==0) return false;
-    fn_801805AC(m,(void *)fn_8017D660);
+    DbgMenu_SetCallback(m,(void *)fn_8017D660);
     Clear__4MenuFv(m);
     DVDDir dir;
     DVDDirEntry entry;
@@ -304,7 +304,7 @@ static inline bool ListStreamFiles(Menu *&m,const char *s) {
     DVDCloseDir(&dir);
     return true;
 }
-extern "C++" int fn_8017F538(unsigned int msg,void *,int cursor,int,unsigned int sub) {
+extern "C++" int clMiyazaki_MenuCallback(unsigned int msg,void *,int cursor,int,unsigned int sub) {
     const char *s=lbl_80376220;
     unsigned int id;
     Menu *menu;
@@ -354,7 +354,7 @@ extern "C++" int fn_8017F538(unsigned int msg,void *,int cursor,int,unsigned int
                 lbl_806D1604=0;
                 sprintf(title,s+0xb30,lbl_80491768[sub]);
                 menu=DbgMenu_Push(title);
-                fn_801805AC(menu,(void *)fn_8017F1E8);
+                DbgMenu_SetCallback(menu,(void *)fn_8017F1E8);
                 if (menu!=0) {
                     const unsigned int *range=(const unsigned int *)(s+0x4c8);
                     for (id=range[lbl_806D1608*2];id<=range[lbl_806D1608*2+1];id++) {
@@ -388,7 +388,7 @@ extern "C++" int fn_8017F538(unsigned int msg,void *,int cursor,int,unsigned int
         case 4: {
             g_characterId=sub;
             Menu *m=DbgMenu_Push(lbl_806D9154);
-            fn_801805AC(m,(void *)fn_8017CE1C);
+            DbgMenu_SetCallback(m,(void *)fn_8017CE1C);
             DbgMenu_AddItem(m,s+0x738);
             DbgMenu_AddItem(m,s+0x744);
             DbgMenu_AddItem(m,lbl_806D915C);
@@ -533,7 +533,7 @@ extern "C++" {
 extern const char *lbl_8049178C[21];
 int sprintf(char *, const char *, ...);
 Menu *DbgMenu_Push(const char *);
-void fn_801805AC(Menu *, void *);
+void DbgMenu_SetCallback(Menu *, void *);
 void DbgMenu_AddItem(Menu *, const char *);
 }
 
@@ -614,7 +614,7 @@ extern "C++" void fn_8017EFFC(unsigned int kind) {
     case 12: sprintf(title, "Voice player : MAMETCH"); break;
     }
     Menu *menu = DbgMenu_Push(title);
-    fn_801805AC(menu, (void *)fn_8017EC90);
+    DbgMenu_SetCallback(menu, (void *)fn_8017EC90);
     for (unsigned int i=0; i<21; i++) DbgMenu_AddItem(menu, lbl_8049178C[i]);
     if (lbl_806D1610==4) DbgMenu_AddItem(menu, "LAUGHING");
     lbl_806CFB78 = (fn_801915DC(consoleData_57C[lbl_806D1610]) >> 1) & 0x7f;
@@ -1128,7 +1128,7 @@ void *DbgMenu_OpenPopup(const char *, int);
 void *DbgMenu_Push(const char *);
 void DbgMenu_AddItem(void *, const char *);
 void Clear__4MenuFv(void *);
-void fn_801805AC(void *, int (*)(int,int,unsigned int,int,unsigned int));
+void DbgMenu_SetCallback(void *, int (*)(int,int,unsigned int,int,unsigned int));
 void DbgMenu_Pop();
 void fn_8017E824(const char *);
 void fn_8017DF00();
@@ -1155,7 +1155,7 @@ static inline void MapDebugListFiles(const char *base) {
                 if (menu == 0) {
                     menu = DbgMenu_Push(base + 0x7D0);
                     if (menu == 0) return;
-                    fn_801805AC(menu, fn_8017D660);
+                    DbgMenu_SetCallback(menu, fn_8017D660);
                 }
                 Clear__4MenuFv(menu);
                 DVDDir dir;

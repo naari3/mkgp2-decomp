@@ -61,7 +61,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | fn_8023D2B8 | 97.93 | 42 | multi | body | param | r30->r31 r31->r29 | game/ItemAliasSpriteDraw.cpp |
 | PCBCheck_ProcessLinks | 99.96 | 2 | swap | body | global | r27->r28 r28->r27 | game/PCBCheckProcess.c |
 | ItemObject_Tick_Kind2d_ChainShellPair | 99.89 | 12 | swap | after_call | const | r30->r31 r31->r30 | game/ItemObject_Tick_Kind2d_ChainShellPair.c |
-| fn_8017F538 | 99.89 | 7 | swap | after_call | other | r29->r30 r30->r29 | game/miyazakiconsole/fn_8017F538.cpp |
+| clMiyazaki_MenuCallback | 99.89 | 7 | swap | after_call | other | r29->r30 r30->r29 | game/miyazakiconsole/fn_8017F538.cpp |
 | Update__16clRsContinueTaskFv | 99.87 | 6 | swap | after_call | call_result | r28->r29 r29->r28 | game/ContinueSceneTick.cpp |
 | Update__20clEnemyThinkBoxVScliFv | 99.85 | 2 | swap | body | global | r28->r29 r29->r28 | game/fn_801E96BC.c |
 | ClRomTable_PurgeAll | 99.7 | 2 | swap | body | global | r27->r29 r29->r27 | game/ClRomTable_PurgeAll.c |

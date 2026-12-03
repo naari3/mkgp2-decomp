@@ -285,4 +285,4 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | not reproducible | merge-pool-owner | `G2DSprite_Draw` | 9207fff2 | 284/284 | 0 | same |  |
 | not reproducible | new-expression-vs-alloc-ctor | `clFlowRound_Update` | 3f6d3c78 | 964/964 | 0 | same |  |
 | not reproducible | repeated-copies-are-unrolled-loop | `__ct__8clModelMFP10clNormal3DP8ModelDef` | 12361380 | / |  | no_source | the fix commit changes no source file that existed before (asm -> C in a new file, or data/splits only) |
-| not reproducible | shared-local-into-inline | `fn_8017F538` | 4dc831b | / |  | no_fn | function not in today's report.json (renamed since) |
+| not reproducible | shared-local-into-inline | `clMiyazaki_MenuCallback` | 4dc831b | / |  | no_fn | function not in today's report.json (renamed since) |

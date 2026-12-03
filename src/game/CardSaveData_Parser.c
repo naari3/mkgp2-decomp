@@ -217,6 +217,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     if (publish == 1) g_characterId = dest->chara;
     return 1;
 }
+#pragma opt_propagation reset
 
 /* Assembly-grounded v1 unpack view; unknown player fields stay opaque. */
 
@@ -361,3 +362,4 @@ int Card_VerifyChecksum(void *unused, u8 *raw)
     DebugPrintf(lbl_80317594, version);
     return version;
 }
+#pragma pop

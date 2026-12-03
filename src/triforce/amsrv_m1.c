@@ -27,3 +27,4 @@ s32 fn_8029121C(u8 ch) {
     NetChan_Reply(ch);
     return 1;
 }
+#pragma opt_common_subs reset

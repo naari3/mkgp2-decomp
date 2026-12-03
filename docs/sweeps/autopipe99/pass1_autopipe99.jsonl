@@ -7,7 +7,7 @@
 {"obj": "game/objview/fn_8018DAD0", "fn": "Update__10clRBBubbleFv", "pct": 99.936905, "outcome": "held", "t": "2026-11-09T04:07:57+00:00"}
 {"stage12_best": 10, "cc": "2.6", "pragmas": [], "order": null, "own_cc": "2.6", "base": 10, "stmt": [99.90323], "outcome": "nomatch", "obj": "game/resultscene/resultscene_nm1", "fn": "result_screen_update", "pct": 99.92742, "qid": "N155e0e", "t": "2026-11-09T04:09:24+00:00"}
 {"stage12_best": 50, "cc": "2.6", "pragmas": [], "order": null, "own_cc": "2.6", "base": 50, "stmt": [99.92248], "outcome": "nomatch", "obj": "game/FAllDisp", "fn": "Draw__10clFAllDispFv", "pct": 99.92248, "qid": "Nef9e98", "t": "2026-11-09T04:10:11+00:00"}
-{"stage12_best": 8, "cc": "1.3.2", "pragmas": [], "order": null, "own_cc": "1.3.2", "base": 8, "stmt": [99.9187], "outcome": "nomatch", "obj": "game/miyazakiconsole/fn_8017F538", "fn": "fn_8017F538", "pct": 99.9187, "qid": "N0d6c5f", "t": "2026-11-09T04:11:14+00:00"}
+{"stage12_best": 8, "cc": "1.3.2", "pragmas": [], "order": null, "own_cc": "1.3.2", "base": 8, "stmt": [99.9187], "outcome": "nomatch", "obj": "game/miyazakiconsole/fn_8017F538", "fn": "clMiyazaki_MenuCallback", "pct": 99.9187, "qid": "N0d6c5f", "t": "2026-11-09T04:11:14+00:00"}
 {"stage12_best": 8, "cc": "1.3.2", "pragmas": [], "order": null, "own_cc": "1.3.2", "base": 8, "stmt": [99.917435], "outcome": "nomatch", "obj": "game/CardData_InitDefaults", "fn": "CardData_InitDefaults", "pct": 99.917435, "qid": "N350d93", "t": "2026-11-09T04:11:47+00:00"}
 {"obj": "game/fn_801EE36C", "fn": "fn_801EE36C", "pct": 99.9135, "outcome": "held", "t": "2026-11-09T04:12:03+00:00"}
 {"obj": "game/SwitchTest_Page", "fn": "SwitchTest_Page", "pct": 99.90991, "outcome": "held", "t": "2026-11-09T04:14:34+00:00"}

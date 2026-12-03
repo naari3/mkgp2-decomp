@@ -76,9 +76,9 @@ void order_dag(int num, u32* dep, u32* full_dep, HSD_TExpDag* list, int depth,
                int idx, u32 done_set, u32 ready_set, int* order, int* min,
                int* min_order)
 {
-    int* sp8;
-    int* spC;
-    int* sp10;
+    int* order_arg;
+    int* min_arg;
+    int* min_order_arg;
     HSD_TExpDag* dag;
     u32 dep_bits;
     u32 blocked;
@@ -113,19 +113,19 @@ void order_dag(int num, u32* dep, u32* full_dep, HSD_TExpDag* list, int depth,
         ready_set = blocked & ~full_bits;
         dep_bits = dep[idx];
         if (dag->nb_dep == 1 && (ready_set & dep_bits)) {
-            sp8 = order;
-            spC = min;
-            sp10 = min_order;
+            order_arg = order;
+            min_arg = min;
+            min_order_arg = min_order;
             order_dag(num, dep, full_dep, list, depth, dag->depend[0]->idx,
-                      done_set, ready_set, sp8, spC, sp10);
+                      done_set, ready_set, order_arg, min_arg, min_order_arg);
         } else {
             for (i = 0; i < num; i++) {
                 if (ready_set & (1 << i)) {
-                    sp8 = order;
-                    spC = min;
-                    sp10 = min_order;
+                    order_arg = order;
+                    min_arg = min;
+                    min_order_arg = min_order;
                     order_dag(num, dep, full_dep, list, depth, i, done_set,
-                              ready_set, sp8, spC, sp10);
+                              ready_set, order_arg, min_arg, min_order_arg);
                 }
             }
         }

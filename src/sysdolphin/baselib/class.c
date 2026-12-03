@@ -258,32 +258,32 @@ static inline HSD_ClassInfo* HSD_PushClassInfo(HSD_ClassInfo* class_info)
 static inline bool hsdChangeClass_inline(HSD_Obj* object,
                                          HSD_ClassInfo* class_info)
 {
-    HSD_ClassInfo* var_r29;
-    HSD_ClassInfo* var_r28;
+    HSD_ClassInfo* oldBase;
+    HSD_ClassInfo* newBase;
 
     HSD_ASSERT(0x249, object);
     HSD_ASSERT(0x24A, class_info);
-    var_r29 = HSD_GetClassInfo(object);
-    !var_r29;
-    var_r28 = HSD_PushClassInfo(class_info);
-    if (!(var_r28->head.flags & 1)) {
-        var_r28->head.info_init();
+    oldBase = HSD_GetClassInfo(object);
+    !oldBase;
+    newBase = HSD_PushClassInfo(class_info);
+    if (!(newBase->head.flags & 1)) {
+        newBase->head.info_init();
     }
-    if (var_r29->head.obj_size != var_r28->head.obj_size) {
+    if (oldBase->head.obj_size != newBase->head.obj_size) {
         return false;
     }
-    while (var_r29->head.parent != NULL &&
-           var_r29->head.parent->head.obj_size == var_r29->head.obj_size)
+    while (oldBase->head.parent != NULL &&
+           oldBase->head.parent->head.obj_size == oldBase->head.obj_size)
     {
-        var_r29 = var_r29->head.parent;
+        oldBase = oldBase->head.parent;
     }
-    while (var_r28->head.parent != NULL &&
-           var_r28->head.parent->head.obj_size == var_r28->head.obj_size)
+    while (newBase->head.parent != NULL &&
+           newBase->head.parent->head.obj_size == newBase->head.obj_size)
     {
-        var_r28 = var_r28->head.parent;
+        newBase = newBase->head.parent;
     }
-    if (var_r29 == var_r28) {
-        var_r29->head.nb_exist--;
+    if (oldBase == newBase) {
+        oldBase->head.nb_exist--;
         class_info->head.nb_exist++;
         if (class_info->head.nb_exist > class_info->head.nb_peak) {
             class_info->head.nb_peak = class_info->head.nb_exist;
@@ -301,30 +301,30 @@ bool hsdChangeClass(void* object, void* class_info)
 
 bool hsdIsDescendantOf(void* info, void* p)
 {
-    HSD_ClassInfo* var_r31;
+    HSD_ClassInfo* walk;
     HSD_ClassInfo* cls = (HSD_ClassInfo*) p;
 
     if (info == NULL || p == NULL) {
         return false;
     }
 
-    var_r31 =
+    walk =
 #ifdef MUST_MATCH
-        var_r31 =
+        walk =
 #endif
             info;
 
     if (!(HSD_CLASS_INFO(info)->head.flags & 1)) {
-        var_r31->head.info_init();
+        walk->head.info_init();
     }
     if (!(cls->head.flags & 1)) {
         cls->head.info_init();
     }
-    while (var_r31 != NULL) {
-        if (var_r31 == cls) {
+    while (walk != NULL) {
+        if (walk == cls) {
             return true;
         }
-        var_r31 = var_r31->head.parent;
+        walk = walk->head.parent;
     }
     return false;
 }

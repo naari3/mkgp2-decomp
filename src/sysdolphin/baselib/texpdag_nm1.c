@@ -48,8 +48,8 @@ void CalcDistance(HSD_TExp** tevs, int* dist, HSD_TExp* tev, int num,
 
 int HSD_TExpMakeDag(HSD_TExp* root, HSD_TExpDag* list)
 {
-    HSD_TExp* sp94[HSD_TEXP_MAX_NUM];
-    int sp14[32];
+    HSD_TExp* tevs[HSD_TEXP_MAX_NUM];
+    int dist[32];
     int n;
     int j;
     int i;
@@ -62,20 +62,20 @@ int HSD_TExpMakeDag(HSD_TExp* root, HSD_TExpDag* list)
     HSD_ASSERT_S(0xEE, HSD_TExpGetType(root) == HSD_TE_TEV, texpdag_root_assert);
 
     n = 0;
-    sp94[n++] = root;
+    tevs[n++] = root;
     for (j = 0; j < n; j++) {
         HSD_TExp* tmp;
         HSD_ASSERT_S(0xF6, j<HSD_TEXP_MAX_NUM, texpdag_max_assert);
-        tmp = sp94[j];
+        tmp = tevs[j];
         for (i = 0; i < 4; i++) {
             if (tmp->tev.c_in[i].type == HSD_TE_TEV) {
                 for (k = 0; k < n; k++) {
-                    if (sp94[k] == tmp->tev.c_in[i].exp) {
+                    if (tevs[k] == tmp->tev.c_in[i].exp) {
                         break;
                     }
                 }
                 if (k >= n) {
-                    sp94[n++] = tmp->tev.c_in[i].exp;
+                    tevs[n++] = tmp->tev.c_in[i].exp;
                 }
             }
         }
@@ -83,12 +83,12 @@ int HSD_TExpMakeDag(HSD_TExp* root, HSD_TExpDag* list)
         for (i = 0; i < 4; i++) {
             if (tmp->tev.a_in[i].type == HSD_TE_TEV) {
                 for (k = 0; k < n; k++) {
-                    if (sp94[k] == tmp->tev.a_in[i].exp) {
+                    if (tevs[k] == tmp->tev.a_in[i].exp) {
                         break;
                     }
                 }
                 if (k >= n) {
-                    sp94[n++] = tmp->tev.a_in[i].exp;
+                    tevs[n++] = tmp->tev.a_in[i].exp;
                 }
             }
         }
@@ -96,24 +96,24 @@ int HSD_TExpMakeDag(HSD_TExp* root, HSD_TExpDag* list)
 
     num = n;
     for (n = 0; n < num; n++) {
-        sp14[n] = -1;
+        dist[n] = -1;
     }
 
-    CalcDistance(&sp94[0], &sp14[0], sp94[0], num, 0);
+    CalcDistance(&tevs[0], &dist[0], tevs[0], num, 0);
     for (idx = 0; idx < num; idx++) {
         int m;
         for (m = idx + 1; m < num; m++) {
-            if (sp14[m - 1] > sp14[m]) {
+            if (dist[m - 1] > dist[m]) {
                 {
-                    HSD_TExp* tmp = sp94[m - 1];
-                    sp94[m - 1] = sp94[m];
-                    sp94[m] = tmp;
+                    HSD_TExp* tmp = tevs[m - 1];
+                    tevs[m - 1] = tevs[m];
+                    tevs[m] = tmp;
                 }
 
                 {
-                    int tmp = sp14[m - 1];
-                    sp14[m - 1] = sp14[m];
-                    sp14[m] = tmp;
+                    int tmp = dist[m - 1];
+                    dist[m - 1] = dist[m];
+                    dist[m] = tmp;
                 }
             }
         }
@@ -122,7 +122,7 @@ int HSD_TExpMakeDag(HSD_TExp* root, HSD_TExpDag* list)
     for (j = num - 1; j >= 0; j--) {
         HSD_TExp* tmp;
         dag = &list[j];
-        tmp = sp94[j];
+        tmp = tevs[j];
         dag->idx = (u8) j;
         dag->nb_ref = 0;
         dag->nb_dep = 0;
@@ -130,7 +130,7 @@ int HSD_TExpMakeDag(HSD_TExp* root, HSD_TExpDag* list)
         for (idx = 0; idx < 4; idx++) {
             if (tmp->tev.c_in[idx].type == HSD_TE_TEV) {
                 for (l = j; l < num; l++) {
-                    if (tmp->tev.c_in[idx].exp == sp94[l]) {
+                    if (tmp->tev.c_in[idx].exp == tevs[l]) {
                         HSD_TExpDag* dep_entry = &list[l];
                         for (l = 0; l < dag->nb_dep; l++) {
                             if (dag->depend[l] == dep_entry) {
@@ -151,7 +151,7 @@ int HSD_TExpMakeDag(HSD_TExp* root, HSD_TExpDag* list)
         for (idx = 0; idx < 4; idx++) {
             if (tmp->tev.a_in[idx].type == HSD_TE_TEV) {
                 for (l = j; l < num; l++) {
-                    if (tmp->tev.a_in[idx].exp == sp94[l]) {
+                    if (tmp->tev.a_in[idx].exp == tevs[l]) {
                         u8 dep_count2 = dag->nb_dep;
                         HSD_TExpDag* dep_entry2 = &list[l];
                         for (l = 0; l < (int) dep_count2; l++) {

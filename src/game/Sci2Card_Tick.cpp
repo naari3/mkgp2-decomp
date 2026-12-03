@@ -326,5 +326,6 @@ extern "C" void Sci2Card_Tick(Sci2Card *card)
         break;
     }
 }
+#pragma pop
 #ifdef __MWERKS__
 #endif

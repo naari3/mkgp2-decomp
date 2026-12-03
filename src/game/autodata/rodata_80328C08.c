@@ -17,7 +17,7 @@ extern void VSModeIntro_Ctor();
 extern void VolumeCalibration_Ctor();
 extern void clMiyoshiCardCreate_Ctor();
 extern void fn_80124DF8();
-extern void fn_8017FD68();
+extern void clMiyazaki_Create();
 extern void clLiveTest_Create();
 extern void clFlow_Create();
 extern void clFlashViewer_Create();
@@ -86,7 +86,7 @@ void * const main_rodata_80328C94[63] = {
     (void *)clYokome_Create,
     (void *)&lbl_806D4F1C,
     0,
-    (void *)fn_8017FD68,
+    (void *)clMiyazaki_Create,
     (void *)&lbl_80328C30,
     0,
     (void *)OpenFullServiceMenu,

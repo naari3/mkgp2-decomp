@@ -385,7 +385,7 @@ one-step graph edits that would (drop/add a live-range overlap, keep a
 machine register busy, swap creation order) and a solved declaration order.
 `fix` adds a focused move search with the solver run on every variant.
 
-## 19. A shared caller local across switch cases: one inline helper per case (fn_8017F538, 11-09)
+## 19. A shared caller local across switch cases: one inline helper per case (clMiyazaki_MenuCallback, 11-09)
 
 `regfix diag` said "'menu' is a named local, numbered below every temp: turn
 it into a temp". The function used ONE function-scope `Menu *menu` for three

@@ -78,7 +78,7 @@ Q077|Draw__11clMRAirShipFv | game/objview/fn_801869F8 | 99.89 | onmokoworks Code
 Q078|ItemObject_Tick_Kind2d_ChainShellPair | game/ItemObject_Tick_Kind2d_ChainShellPair | 99.89 | onmokoworks Codex near misses (>= 99%)
 Q079|AI_CalcGPTargetSpeed | game/AI_CalcGPTargetSpeed | 99.89 | onmokoworks Codex near misses (>= 99%)
 Q080|fn_801C0568 | game/fn_801BAA88 | 99.86 | onmokoworks Codex near misses (>= 99%)
-Q081|fn_8017F538 | game/miyazakiconsole/fn_8017F538 | 99.85 | onmokoworks Codex near misses (>= 99%)
+Q081|clMiyazaki_MenuCallback | game/miyazakiconsole/fn_8017F538 | 99.85 | onmokoworks Codex near misses (>= 99%)
 Q082|fn_8017DF00 | game/mapobject/fn_8017DF00 | 99.85 | onmokoworks Codex near misses (>= 99%)
 Q083|clFlowGpPlease_Init (R2 05:35: same r0 coloring quirk as clFlowCourse/fn_801BDEB4: Fade() const 1 should get r0, End() iterator r7; flag sweep (-O4,s, -O3, cse/lifetimes/peephole off) no help) | game/GpPleaseInit | 99.84 | onmokoworks Codex near misses (>= 99%)
 Q084|DrawEffect_Cb_KartWheel_DualSpawn | game/DrawEffect_Cb_KartWheel_DualSpawn | 99.83 | onmokoworks Codex near misses (>= 99%)
