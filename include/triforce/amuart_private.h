@@ -36,7 +36,7 @@ typedef struct UartState {
     /* 0x48 */ OSSemaphore sem;
 } UartState;
 
-extern u8 amuart_bss_806A1CE0[0x80];
+extern u8 g_amUartRxBuffer[0x80];
 extern UartState g_amUart;
 
 #endif

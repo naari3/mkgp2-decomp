@@ -2,8 +2,8 @@
 #ifndef __MWERKS__ /* the names other units use (tools/alias_census.py) */
 /* In front of the headers on purpose: JvsReq has a member called `cmd`, and
  * the macro has to rename it in its declaration as well as in its uses. */
-#define cmd jvsio_bss_8067E2A0
-#define tx jvsio_bss_80683280
+#define cmd g_jvsCmd
+#define tx g_jvsTx
 #endif
 #include <triforce/jvsio_private.h>
 #include <triforce/jvsio_packet_private.h>

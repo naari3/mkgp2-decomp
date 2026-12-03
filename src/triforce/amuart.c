@@ -195,12 +195,12 @@ s32 AmUart_Update(void) {
         if (active != 0) {
             OSWaitSemaphore(sem);
             len = c->maxRead;
-            if (UartRead(ch, amuart_bss_806A1CE0, &len)) {
+            if (UartRead(ch, g_amUartRxBuffer, &len)) {
                 len = 0;
                 err |= 4 << ch;
             }
             OSSignalSemaphore(sem);
-            if (fn_8029345C(ch, amuart_bss_806A1CE0, len)) {
+            if (fn_8029345C(ch, g_amUartRxBuffer, len)) {
                 err |= 4 << ch;
             }
         }
