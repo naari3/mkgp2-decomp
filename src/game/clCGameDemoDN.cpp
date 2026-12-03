@@ -3,7 +3,8 @@
  * three background models.
  */
 
-#include "game/types/clCGameDemoMR.h"
+#include "game/DemoKartScene.h"
+#include "game/types/clCGameDemo.h"
 
 extern "C" void PtrVec_InsertFill(void *v, void *pos, int n, const void *val);
 

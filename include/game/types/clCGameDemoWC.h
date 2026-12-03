@@ -1,0 +1,33 @@
+#ifndef GAME_TYPES_CLCGAMEDEMOWC_H
+#define GAME_TYPES_CLCGAMEDEMOWC_H
+
+#include "game/types/clCGameDemo.h"
+
+struct clACamera;
+struct clNormal3D;
+struct DemoDriver;
+struct DemoTornado;
+struct HSD_JObj;
+struct DemoWCAux;
+typedef float Mtx[3][4];
+
+/* The WC challenge cup's opening demo (clCGameDemoWC/). */
+struct clCGameDemoWC : clCGameDemo {
+    unsigned char first, pad5[3];
+    float frame;
+    clACamera *scene;
+    int drawHandle;
+    clNormal3D *normal;
+    DemoDriver *driver;
+    DemoTornado *tornado;
+    Mtx matrix;
+    HSD_JObj *joint;
+    int event;
+    DemoWCAux *aux;
+    clCGameDemoWC();
+    virtual int Update();
+    virtual void Draw();
+    virtual ~clCGameDemoWC();
+};
+
+#endif /* GAME_TYPES_CLCGAMEDEMOWC_H */

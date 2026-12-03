@@ -15,23 +15,7 @@ struct DemoWCAux {
     unsigned char opaque[0x20];
     DemoWCAux();
 };
-struct clCGameDemoWC : clCGameDemo {
-    unsigned char first, pad5[3];
-    float frame;
-    clACamera *scene;
-    int drawHandle;
-    clNormal3D *normal;
-    DemoDriver *driver;
-    DemoTornado *tornado;
-    Mtx matrix;
-    HSD_JObj *joint;
-    int event;
-    DemoWCAux *aux;
-    clCGameDemoWC();
-    virtual int Update();
-    virtual void Draw();
-    virtual ~clCGameDemoWC();
-};
+#include "game/types/clCGameDemoWC.h"
 float clCGameDemoWC_Tick_data_80419E88[6] = {0.0f,30.0f,120.0f,130.0f,220.0f,-1.0f};
 int clCGameDemoWC_Tick_data_80419EA0[6] = {0,2,0,1,2,0};
 void clCGameDemo::Draw() {}

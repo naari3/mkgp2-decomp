@@ -7,34 +7,13 @@ void *operator new(size_t size);
 
 /* The opening demos of the eight challenge cups; only their sizes and
  * constructors are needed here. */
-struct clCGameDemoMR : clCGameDemo {
-    unsigned char opaque[0x54];
-    clCGameDemoMR();
-};
-struct clCGameDemoDK : clCGameDemo {
-    unsigned char opaque[0x54];
-    clCGameDemoDK();
-};
-struct clCGameDemoWC : clCGameDemo {
-    unsigned char opaque[0x58];
-    clCGameDemoWC();
-};
-struct clCGameDemoPC : clCGameDemo {
-    unsigned char opaque[0x54];
-    clCGameDemoPC();
-};
-struct clCGameDemoKP : clCGameDemo {
-    unsigned char opaque[0x90];
-    clCGameDemoKP();
-};
-struct clCGameDemoRB : clCGameDemo {
-    unsigned char opaque[0x54];
-    clCGameDemoRB();
-};
-struct clCGameDemoYI : clCGameDemo {
-    unsigned char opaque[0x384];
-    clCGameDemoYI();
-};
+#include "game/types/clCGameDemoMR.h"
+#include "game/types/clCGameDemoDK.h"
+#include "game/types/clCGameDemoWC.h"
+#include "game/types/clCGameDemoPC.h"
+#include "game/types/clCGameDemoKP.h"
+#include "game/types/clCGameDemoRB.h"
+#include "game/types/clCGameDemoYI.h"
 struct clCGameDemoDN : clCGameDemo {
     unsigned char opaque[0x68];
     clCGameDemoDN();

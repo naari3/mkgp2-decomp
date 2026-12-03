@@ -23,22 +23,7 @@ extern char lbl_806D6FE8[7];
 extern char lbl_806D6FF0[5];
 }
 
-struct clCGameDemoPC : clCGameDemo {
-    unsigned char first;
-    float time;
-    clACamera *scene;
-    int drawHandle;
-    clNormal3D *normal;
-    clNormal3D *obj;
-    DemoDriver *driver;
-    DemoTornado *tornado;
-    Mtx matrix;
-    HSD_JObj *joint;
-    clCGameDemoPC();
-    virtual int Update();
-    virtual void Draw();
-    virtual ~clCGameDemoPC();
-};
+#include "game/types/clCGameDemoPC.h"
 
 static inline void SetupJointMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {
