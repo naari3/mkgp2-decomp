@@ -442,12 +442,13 @@ struct clCamera {
     unsigned char pad8[0x24];
     CoinAnimDesc *animDesc;
     unsigned char pad30[0x3054];
+};
+
+/* A clCamera that plays its camera animation. */
+struct clACamera : clCamera {
     unsigned char animFirst;
     float animSpeed;
     float animFrame;
-};
-
-struct clACamera : clCamera {
     clACamera(const char *path) : clCamera(path) {
         animSpeed = -1.0f;
         animFrame = 0.0f;
@@ -469,7 +470,7 @@ struct DefeatDemo {
     void *body;
     void *hand;
     void *effect;
-    clCamera *scene;
+    clACamera *scene;
     float frame;
     unsigned char first;
     void *spinA;
@@ -646,7 +647,7 @@ struct CoinShot {
  * "clCGameKPCoin", "clCGameCoinBase"). */
 #include "game/types/clJobRunner.h"
 struct InputCmd; struct TornadoEffect; struct KPRival; struct KPShell;
-struct LakituStart; struct InputManager; struct Scene3D; struct ChallengeGoalCamera;
+struct LakituStart; struct InputManager; struct ChallengeGoalCamera;
 struct HUD; struct KPUnk70; struct KPUnk74; struct KPCourseData; struct clCGameKPCoin;
 struct KartAudioChannel;
 struct KartDriver {
@@ -679,7 +680,7 @@ struct clCGameKP : clCGame {
     KPShell *shell;
     LakituStart *lakitu;
     InputManager *env;
-    Scene3D *scene;
+    clCamera *scene;
     ChallengeGoalCamera *goalCam;
     int x60;
     int x64;
@@ -994,7 +995,7 @@ static inline void CoinJObj_SetScaleZ(CoinJObj *jobj, float z) {
     }
 }
 
-static inline void CoinScene3D_SetAnimFrame(clCamera *scene, float frame) {
+static inline void CoinScene3D_SetAnimFrame(clACamera *scene, float frame) {
     if (scene->animFrame < 0.0f || frame < 0.0f) {
         return;
     }
@@ -1002,7 +1003,7 @@ static inline void CoinScene3D_SetAnimFrame(clCamera *scene, float frame) {
     scene->animFrame = frame;
 }
 
-static inline void CoinScene3D_UpdateAnim(clCamera *scene) {
+static inline void CoinScene3D_UpdateAnim(clACamera *scene) {
     if (scene->animSpeed == -1.0f) {
         return;
     }
@@ -2156,7 +2157,6 @@ struct KPRival {
     KPRival(int chara, void *start);
 };
 #include "game/types/LakituStart.h"
-#include "game/types/Scene3D.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/types/HUD.h"
 #include "game/types/WeatherSystem.h"
@@ -2275,7 +2275,7 @@ clCGameKP::clCGameKP() {
     KartAudioChannel_ResetSEsAndSetFlag(audio, 1);
     rival = new KPRival(g_characterId, start);
     lakitu = new LakituStart(s_lakituFile, 0, lbl_806D7150, lbl_806D7150, lbl_806D7150);
-    scene = new Scene3D(*GetKartModelNameEntry(g_characterId, -1));
+    scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     goalCam = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     hud = new HUD(0);
@@ -2352,7 +2352,7 @@ DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
     clNormal3D_SetScale(hand, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     clNormal3D_SetScale(effect, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     scene = new clACamera(pool + 0x630);
-    ((clACamera *)scene)->Start();
+    scene->Start();
     spinA = ResolveJointByName(body, pool + 0x688);
     spinB = ResolveJointByName(body, pool + 0x6A4);
     spinC = ResolveJointByName(body, pool + 0x6C0);

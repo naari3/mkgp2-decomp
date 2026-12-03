@@ -741,7 +741,7 @@ struct PlayerCar : CarObject {
         : CarObject(GetDisplayBufferIndex(), chara, *x, *z, GetCourseStartYaw(), 0, 0, 1, 0, 0, 0) {}
 };
 #include "game/types/LakituStart.h"
-#include "game/types/Scene3D.h"
+#include "game/types/clCamera.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/types/HUD.h"
 #include "game/types/WeatherSystem.h"
@@ -988,7 +988,7 @@ clCGameMR::clCGameMR() {
     }
     SetPlayerCarObject(car);
     lakitu = new LakituStart("jyugemu_start.dat", 0, lbl_806D72B8, lbl_806D72B8, lbl_806D72B8);
-    m18 = (Deletable *)new Scene3D(*GetKartModelNameEntry(g_characterId, -1));
+    m18 = (Deletable *)new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     m1C = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(m18, &camA, &camB);
