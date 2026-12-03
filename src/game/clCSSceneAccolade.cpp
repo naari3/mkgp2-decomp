@@ -295,7 +295,6 @@ struct ResultFader {
 
 #include "game/types/VObj14F.h"
 
-#include "game/types/VObjCF.h"
 
 #include "game/types/clInputInterface.h"
 
@@ -629,7 +628,7 @@ public:
     /* 0x04C */ unsigned char titleEarned;
     /* 0x04D */ unsigned char pad_04D[0x3];
     /* 0x050 */ clCSPartsConquer *titlePanel;
-    /* 0x054 */ struct VObjCF *titleScene;
+    /* 0x054 */ clCSSceneGetTitle *titleScene;
     /* 0x058 */ unsigned char titleSceneStarted;
     /* 0x059 */ unsigned char pad_059[0x3];
     /* 0x05C */ float titleFade;
@@ -785,7 +784,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     clearedCupLabel = -1;
     titleEarned = 0;
     titlePanel = 0;
-    titleScene = (VObjCF *)GetTitleScene();
+    titleScene = GetTitleScene();
     titleSceneStarted = 0;
     titleFade = 0.0f;
     portraitAlpha = 0.0f;
@@ -947,7 +946,7 @@ clCSSceneAccolade::~clCSSceneAccolade() {
             delete self->titlePanel;
         }
         if (self->titleScene != 0) {
-            self->titleScene->vC();
+            self->titleScene->Destroy();
         }
         DestroyRumbleController();
         SpriteHandle_ResetAll();
@@ -1179,8 +1178,8 @@ void clCSSceneAccolade::Update() {
         self->resultStage->Update();
         self->resultStage->Draw();
         self->titleFade = lbl_806D7E4C * self->t / lbl_806D7E40;
-        self->titleScene->v10();
-        self->titleScene->v14();
+        self->titleScene->Update();
+        self->titleScene->Draw();
         if (self->t >= lbl_806D7E40) {
             self->state = 9;
             self->t = lbl_806D7E30;
@@ -1189,9 +1188,9 @@ void clCSSceneAccolade::Update() {
     case 9:
         self->resultStage->Update();
         self->resultStage->Draw();
-        self->titleScene->v10();
-        self->titleScene->v14();
-        if (self->titleScene->f4 == 1) {
+        self->titleScene->Update();
+        self->titleScene->Draw();
+        if (self->titleScene->done == 1) {
             DrawScreenFill(7, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, lbl_806D7E2C);
             self->state = 18;
             self->done = 1;
@@ -1201,8 +1200,8 @@ void clCSSceneAccolade::Update() {
     case 10:
         self->resultStage->Update();
         self->resultStage->Draw();
-        self->titleScene->v10();
-        self->titleScene->v14();
+        self->titleScene->Update();
+        self->titleScene->Draw();
         if (self->t >= lbl_806D7E50) {
             self->state = 18;
             self->done = 1;
@@ -1278,8 +1277,8 @@ void clCSSceneAccolade::Update() {
         self->resultStage->Update();
         self->resultStage->Draw();
         if (self->titleSceneStarted != 0) {
-            self->titleScene->v10();
-            self->titleScene->v14();
+            self->titleScene->Update();
+            self->titleScene->Draw();
         }
         DrawScreenFill(7, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, self->t / lbl_806D7E40);
         if (self->t >= lbl_806D7E40) {
