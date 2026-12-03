@@ -4838,7 +4838,7 @@ extern "C" {
 void ItemTable_PopulateAliasedSlots(void);
 int CreditMgr_GetCreditCount(int);
 void *TitleTracker_GetOrCreateSingleton(void);
-void fn_8018CC64(void);
+void TaPassword_Clear(void);
 void PlayerData_Reset(void *, int);
 void *memset(void *, int, unsigned long);
 extern int g_ccClass, g_consecutiveWinsTier;
@@ -4917,7 +4917,7 @@ clGame::clGame() {
     lbl_806CF12C = -1;
     memset(&g_playerData, 0, 0x1DC);
     PlayerData_Reset(&g_playerData, 1);
-    fn_8018CC64();
+    TaPassword_Clear();
     TitleTracker_GetOrCreateSingleton();
     noCredit = CreditMgr_GetCreditCount(0) <= 0;
     lbl_806D12E1 = 0;
@@ -5017,7 +5017,7 @@ extern int g_ccClass;
 
 extern void *memset(void *, int, unsigned long);
 extern void PlayerData_Reset(void *playerData, int enabled);
-extern void fn_8018CC64(void);
+extern void TaPassword_Clear(void);
 
 static inline void ResetRankSlot(RankSlot *slot, float zero, int enabled)
 {
@@ -5052,7 +5052,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     memset(&g_playerData, 0, 0x1DC);
     PlayerData_Reset(&g_playerData, 1);
     ResetCourseRanks(SetCourseParams_bss_805D2948, lbl_806D4790, 1);
-    fn_8018CC64();
+    TaPassword_Clear();
 
     g_cardUse = 0;
     lbl_806D12AE = 0;

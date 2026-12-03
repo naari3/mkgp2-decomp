@@ -8,7 +8,7 @@ extern void *g_flowCardFader;
 void CupRoundTable_Destroy(); void JobRunner_Destroy(); void PreviewModel_FreeLists();
 void clMnSetting_Destroy(); void clMnLabelManager_Free(); void clMnPopupManager_Free(); void clMnYesNoManager_Free();
 void ItemDisplay_Destroy(); void clTimerDisp_dtor(void *,int);
-void FlashFx_Destroy(); void PreviewLight_Release(); void fn_801F8E54(); void fn_8018B248();
+void FlashFx_Destroy(); void PreviewLight_Release(); void fn_801F8E54(); void TaPassword_ClearSavedText();
 void PlayStats_TickActiveSessionSeconds();
 void __dt__11clJobRunnerFv(void *,int);
 }
@@ -20,7 +20,7 @@ clResult::~clResult() {
         FlashFx_Destroy(); RoundResult_Destroy(); PreviewLight_Release(); fn_801F8E54();
         if(g_pInputState) g_pInputState->Destroy(1);
         g_pInputState=0;
-        fn_8018B248(); CreditHud_dtor((MenuDisplay *)display,1);
+        TaPassword_ClearSavedText(); CreditHud_dtor((MenuDisplay *)display,1);
         if(g_continueChosen==1) PlayStats_TickActiveSessionSeconds();
 }
 int clResult::Update() {

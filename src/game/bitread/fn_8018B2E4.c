@@ -1,9 +1,9 @@
-extern unsigned char lbl_806D1699;
-extern char lbl_80677F20[];
+extern unsigned char g_taPasswordSaved;
+extern char g_taPasswordSavedText[];
 
-void *fn_8018B2E4(void) {
-    void *p = lbl_80677F20;
-    if (lbl_806D1699) {
+void *TaPassword_GetSavedText(void) {
+    void *p = g_taPasswordSavedText;
+    if (g_taPasswordSaved) {
         return p;
     }
     return 0;

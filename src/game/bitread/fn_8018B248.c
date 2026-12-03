@@ -1,5 +1,5 @@
-extern unsigned char lbl_80677F20[0x1a];
-extern unsigned char lbl_806D1699;
+extern unsigned char g_taPasswordSavedText[0x1a];
+extern unsigned char g_taPasswordSaved;
 
 static inline void Clear(unsigned char *p, int n) {
     int i;
@@ -8,7 +8,7 @@ static inline void Clear(unsigned char *p, int n) {
     }
 }
 
-void fn_8018B248(void) {
-    Clear(lbl_80677F20, 0x1a);
-    lbl_806D1699 = 0;
+void TaPassword_ClearSavedText(void) {
+    Clear(g_taPasswordSavedText, 0x1a);
+    g_taPasswordSaved = 0;
 }
