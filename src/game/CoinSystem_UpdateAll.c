@@ -196,7 +196,7 @@ void CoinSystem_UpdateAll(void)
             c->scale = 1.0f - b;
             for (i = 0; i < 5; i++) {
                 if (c->sparks[i].life >= 0.0f) {
-                    c->sparks[i].y -= 2.0f;
+                    c->sparks[i].offset.y -= 2.0f;
                     if ((c->sparks[i].life += 1.0f) > 10.0f) {
                         c->sparks[i].life = -1.0f;
                     }
@@ -206,9 +206,9 @@ void CoinSystem_UpdateAll(void)
                 for (i = 0; i < 5; i++) {
                     if (c->sparks[i].life < 0.0f) {
                         c->sparks[i].life = 0.0f;
-                        c->sparks[i].x = 5.0f * LUT_Sin12Bit(360.0f * g_randTable64[g_coinSparkAngleIdx]);
-                        c->sparks[i].y = 10.0f * g_randTable48[g_coinSparkYIdx];
-                        c->sparks[i].z = 5.0f * LUT_CosineDeg(360.0f * g_randTable64[g_coinSparkAngleIdx]);
+                        c->sparks[i].offset.x = 5.0f * LUT_Sin12Bit(360.0f * g_randTable64[g_coinSparkAngleIdx]);
+                        c->sparks[i].offset.y = 10.0f * g_randTable48[g_coinSparkYIdx];
+                        c->sparks[i].offset.z = 5.0f * LUT_CosineDeg(360.0f * g_randTable64[g_coinSparkAngleIdx]);
                         if (++g_coinSparkAngleIdx >= 64) {
                             g_coinSparkAngleIdx = 0;
                         }
