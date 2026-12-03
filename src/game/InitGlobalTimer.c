@@ -6,7 +6,7 @@ typedef struct MediaRange {
 } MediaRange;
 
 extern MediaBuffer g_mediaBuffers[6];
-extern MediaRange lbl_805AC2C0[4];
+extern MediaRange g_channelAddrRanges[4];
 
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
@@ -27,11 +27,11 @@ void InitGlobalTimer(void) {
     skip = g_backupData.cabinet - 1;
     for (j = 0; j < 4; j++) {
         if (j == skip) {
-            lbl_805AC2C0[j].start = 0;
-            lbl_805AC2C0[j].end = 0;
+            g_channelAddrRanges[j].start = 0;
+            g_channelAddrRanges[j].end = 0;
         } else {
-            lbl_805AC2C0[j].start = addr;
-            lbl_805AC2C0[j].end = addr + 0xE000;
+            g_channelAddrRanges[j].start = addr;
+            g_channelAddrRanges[j].end = addr + 0xE000;
             addr += 0x1C000;
         }
     }

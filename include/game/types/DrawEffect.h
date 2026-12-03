@@ -17,7 +17,7 @@ struct DrawEffect {
     /* 0x000 */ signed char active;
     /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ void *callback;  /* void (*)(DrawEffect *) */
-    /* 0x008 */ int type;        /* index into the spawn table, lbl_80419FB8 */
+    /* 0x008 */ int type;        /* index into the spawn table, g_drawEffectTypeCallbacks */
     /* 0x00C */ unsigned char pad_00C[0x4];
     /* 0x010 */ int variant;     /* which joint / colour / part */
     /* 0x014 */ VfxSlot slot;

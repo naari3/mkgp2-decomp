@@ -4,7 +4,7 @@
 extern "C" {
 #include "game/DrawEffectPool.h"
 
-extern void *lbl_80419FB8[];  /* DrawEffect callback table by type */
+extern void *g_drawEffectTypeCallbacks[];  /* DrawEffect callback table by type */
 extern const float lbl_806D4FD8; /* -1000.0 */
 void VfxSlot_Release(VfxSlot *slot);
 void VfxSlot_TickAnim(VfxSlot *slot, int visible);
@@ -37,7 +37,7 @@ void DrawEffect_Free(DrawEffect *self)
 DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, const void *mtx)
 {
     float m[4][4];
-    DrawEffect *e = DrawEffect_SpawnInline(lbl_80419FB8[type]);
+    DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);
     if (e != 0) {
         e->type = type;
     }
@@ -51,7 +51,7 @@ DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, const void *mtx)
 
 DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, const Vec *pos)
 {
-    DrawEffect *e = DrawEffect_SpawnInline(lbl_80419FB8[type]);
+    DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);
     if (e != 0) {
         e->type = type;
     }
@@ -63,7 +63,7 @@ DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, const Vec *pos)
 
 DrawEffect *DrawEffect_SpawnByType(unsigned char type)
 {
-    DrawEffect *e = DrawEffect_SpawnInline(lbl_80419FB8[type]);
+    DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);
     if (e != 0) {
         e->type = type;
     }

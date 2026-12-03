@@ -1,7 +1,7 @@
 /* External tables remain owned by their original data units. */
 extern const char lbl_803123A0[14];
 extern const char* PcbConnStateIdToName_data_803FE400[12];
-extern int lbl_805AC2C0[4][2];
+extern int g_channelAddrRanges[4][2];
 
 typedef struct MediaBufferRow {
     unsigned char active;
@@ -23,7 +23,7 @@ int TCPConn_GetChannelDest(int channel, int index)
     if (channel <= 0 || channel >= 5) {
         return 0;
     }
-    return lbl_805AC2C0[channel - 1][index];
+    return g_channelAddrRanges[channel - 1][index];
 }
 
 int TCPConn_FreeTxBuffer(void* buffer)
