@@ -2,7 +2,7 @@
 #define GAME_NSWAKEUP_TEXMGRTEXT_H
 /* Text helpers of the nsWakeup checkers. */
 extern "C" void TexMgr_DrawText_Format_Variant2(int font,float x,float y,const char *format,...) {
-    CardStackText text;
+    TextManager text;
     char buffer[0x200];
     va_list args;
     text.font=font; text.color=0xFFFFFFFF;
@@ -16,7 +16,7 @@ extern "C" void TexMgr_DrawText_Format_Variant2(int font,float x,float y,const c
 #pragma use_lmw_stmw on
 extern "C" void TexMgr_DrawText_Format(float x, float y, int font,
     int r, int g, int b, int a, const char *format, ...) {
-    CardStackText text;
+    TextManager text;
     char buffer[0x200];
     va_list args;
     text.font=font; text.color=(r<<24)|(g<<16)|(b<<8)|a;
