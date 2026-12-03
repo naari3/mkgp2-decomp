@@ -12,7 +12,6 @@ C_REGION_BEGIN
 
 #include "game/types/CharacterData.h"
 
-#include "game/types/KartPreview.h"
 
 extern unsigned int RenderTargetSingleton_bss_806D1558;
 extern RenderTargetHolder *RenderTargetSingleton_bss_806D155C;
