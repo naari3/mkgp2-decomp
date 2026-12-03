@@ -7,8 +7,6 @@
 #include "game/types/VObjC.h"
 #include "game/types/Countdown.h"
 #include "game/types/SelSlot.h"
-#include "game/types/LapSel.h"
-#include "game/types/TripleObj.h"
 
 /* TOP-END */
 

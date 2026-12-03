@@ -8,7 +8,6 @@
 #include "game/types/VObjC.h"
 #include "game/types/Countdown.h"
 #include "game/types/SelSlot.h"
-#include "game/types/TripleObj.h"
 
 struct XfSlot {
     float ox, oy, scx, scy;

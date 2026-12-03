@@ -411,7 +411,6 @@ struct StrPanel *__dt__12clCSResultTAFv(struct StrPanel *self, short flag);
 void fn_8014AC48(void *self);
 void Delete__12clCSResultTAFv(VObj *p);
 void Draw__17clCSSceneAccoladeFv(void);
-struct ResultPanel *__dt__17clCSSceneAccoladeFv(struct ResultPanel *self, short flag);
 
 }
 
@@ -515,7 +514,6 @@ struct ObjPair {
 
 #include "game/types/HudInput.h"
 
-#include "game/types/ResultPanel.h"
 
 #include "game/types/HudRankSlot.h"
 

@@ -61,7 +61,6 @@ public:
 struct ObjListSet;
 
 
-#include "game/types/NamCamObj.h"
 
 
 struct VfxVec;
