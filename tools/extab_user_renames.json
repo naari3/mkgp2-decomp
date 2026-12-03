@@ -1,4 +1,12 @@
 {
+  "src/game/DrawEffectSpriteFx.c": {
+    "__ct__7ResCtrlFv": "ResCtrl_Init",
+    "__dt__7ResCtrlFv": "dtor_80082960",
+    "__dt__15DebrisResponderFv": "clItemBoxResponder_DebrisArray_Dtor",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__ct__15DebrisResponderF9DebrisVec9DebrisVec": "clItemBoxResponder_SpawnDebris"
+  },
   "src/game/CoinSystem_Shutdown.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync"
   },
@@ -515,14 +523,6 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960"
   },
-  "src/game/ParticleBurst.c": {
-    "extab_ParticleBurst_Draw": "@etb_8000A6C0",
-    "extab_ParticleBurst_DrawCb": "@etb_8000A6C8",
-    "extab_ParticleBurst_Update": "@etb_8000A6D0",
-    "extabindex_ParticleBurst_Draw": "@eti_80022BA4",
-    "extabindex_ParticleBurst_DrawCb": "@eti_80022BB0",
-    "extabindex_ParticleBurst_Update": "@eti_80022BBC"
-  },
   "src/game/KartTireFX.cpp": {
     "@546": "@etb_80008430",
     "@547": "@eti_800213C8",
@@ -553,26 +553,6 @@
     "extabindex_HeartCompoundItem_TickReleasePhase": "@eti_80023EC4",
     "extabindex_HeartCompoundItem_TickCarryPhase": "@eti_80023ED0",
     "extabindex_HeartCompoundItem_Update": "@eti_80023EDC"
-  },
-  "src/game/CarrotItemEffect_Update.c": {
-    "extab_CarrotItemEffect_Update": "@etb_8000A668",
-    "extabindex_CarrotItemEffect_Update": "@eti_80022B20"
-  },
-  "src/game/CarrotItemEffect_Render.c": {
-    "extab_CarrotItemEffect_Render": "@etb_8000A670",
-    "extabindex_CarrotItemEffect_Render": "@eti_80022B2C"
-  },
-  "src/game/CarrotItemEffect_AddDraw.c": {
-    "extab_CarrotItemEffect_AddDraw": "@etb_8000A678",
-    "extabindex_CarrotItemEffect_AddDraw": "@eti_80022B38"
-  },
-  "src/game/TwinSpriteOverlay.c": {
-    "extab_TwinSpriteOverlay_Render": "@etb_8000A638",
-    "extabindex_TwinSpriteOverlay_Render": "@eti_80022AD8",
-    "extab_TwinSpriteOverlay_AddDraw": "@etb_8000A640",
-    "extabindex_TwinSpriteOverlay_AddDraw": "@eti_80022AE4",
-    "extab_TwinSpriteOverlay_Update": "@etb_8000A648",
-    "extabindex_TwinSpriteOverlay_Update": "@eti_80022AF0"
   },
   "src/game/TransparentDraw.c": {
     "extab_TransparentDraw_DestroyEntry": "@etb_800080B8",
@@ -2286,16 +2266,6 @@
     "@36": "@etb_80009388",
     "@37": "@eti_80021EA8"
   },
-  "src/game/VfxSpritePopup.cpp": {
-    "__ct__12PopupResCtrlFv": "ResCtrl_Init",
-    "__dt__12PopupResCtrlFv": "dtor_80082960"
-  },
-  "src/game/DebrisArray.cpp": {
-    "__dt__15DebrisResponderFv": "clItemBoxResponder_DebrisArray_Dtor",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__15DebrisResponderF9DebrisVec9DebrisVec": "clItemBoxResponder_SpawnDebris"
-  },
   "src/game/BananaPositionData_Init.cpp": {
     "__ct__11BananaFieldFi": "BananaPositionData_Init"
   },
@@ -2965,10 +2935,6 @@
   },
   "src/game/PcbConn_Close.cpp": {
     "__dt__7PcbConnFv": "PcbConn_Close"
-  },
-  "src/game/VfxBannerSequence_Tick.cpp": {
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__dt__7ResCtrlFv": "dtor_80082960"
   },
   "src/game/LogoAnim.c": {
     "extab_fn_80141990": "@etb_8000D7AC",

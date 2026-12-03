@@ -2375,157 +2375,20 @@ game/VfxLaugh_Tick.c:
 	.rodata     start:0x80328EA0 end:0x80328EB8
 	.sdata2     start:0x806D5010 end:0x806D5018
 
-game/autodata/sdata2_806D5018.c:
-	.sdata2     start:0x806D5018 end:0x806D51A0
-
 game/VfxLaughInner_Tick.c:
 	extab       start:0x8000A5A8 end:0x8000A5B0
 	extabindex  start:0x80022A60 end:0x80022A6C
 	.text       start:0x800B05E0 end:0x800B0654
 
-game/VfxSpritePopup.cpp:
-	extab       start:0x8000A5B0 end:0x8000A5E0
-	extabindex  start:0x80022A6C end:0x80022A84
-	.text       start:0x800B0654 end:0x800B08FC
-
-game/VfxBannerSequence_Tick.cpp:
-	extab       start:0x8000A5E0 end:0x8000A608
-	extabindex  start:0x80022A84 end:0x80022A90
-	.text       start:0x800B08FC end:0x800B0B94
-
-game/CelebPop17Spawn.cpp:
-	extab       start:0x8000A608 end:0x8000A610
-	extabindex  start:0x80022A90 end:0x80022A9C
-	.text       start:0x800B0B94 end:0x800B0C0C
-
-game/CelebPop17Update.cpp:
-	extab       start:0x8000A610 end:0x8000A618
-	extabindex  start:0x80022A9C end:0x80022AA8
-	.text       start:0x800B0C0C end:0x800B0FA4
+game/DrawEffectSpriteFx.c:
+	extab       start:0x8000A5B0 end:0x8000A710
+	extabindex  start:0x80022A6C end:0x80022C04
+	.text       start:0x800B0654 end:0x800B4C28
 	.rodata     start:0x80328EB8 end:0x80329908
+	.sdata2     start:0x806D5018 end:0x806D5168
 
-game/CharaPop12_SpawnAll.c:
-	extab       start:0x8000A618 end:0x8000A620
-	extabindex  start:0x80022AA8 end:0x80022AB4
-	.text       start:0x800B0FA4 end:0x800B1014
-
-game/CharaPop12_Update.c:
-	extab       start:0x8000A620 end:0x8000A628
-	extabindex  start:0x80022AB4 end:0x80022AC0
-	.text       start:0x800B1014 end:0x800B1300
-
-game/CourseInteractMover_Update.c:
-	extab       start:0x8000A628 end:0x8000A630
-	extabindex  start:0x80022AC0 end:0x80022ACC
-	.text       start:0x800B1300 end:0x800B1444
-
-game/KartAttachedSpin_Update.c:
-	extab       start:0x8000A630 end:0x8000A638
-	extabindex  start:0x80022ACC end:0x80022AD8
-	.text       start:0x800B1444 end:0x800B1670
-
-game/TwinSpriteOverlay.c:
-	extab       start:0x8000A638 end:0x8000A650
-	extabindex  start:0x80022AD8 end:0x80022AFC
-	.text       start:0x800B1670 end:0x800B1C88
-
-game/KartFadeInEffect_Update.c:
-	extab       start:0x8000A650 end:0x8000A658
-	extabindex  start:0x80022AFC end:0x80022B08
-	.text       start:0x800B1C88 end:0x800B1DB0
-
-game/KartBurstShard_Update.c:
-	extab       start:0x8000A658 end:0x8000A660
-	extabindex  start:0x80022B08 end:0x80022B14
-	.text       start:0x800B1DB0 end:0x800B1FBC
-
-game/KartBurstShard_SpawnSet.c:
-	extab       start:0x8000A660 end:0x8000A668
-	extabindex  start:0x80022B14 end:0x80022B20
-	.text       start:0x800B1FBC end:0x800B2164
-
-game/CarrotItemEffect_Update.c:
-	extab       start:0x8000A668 end:0x8000A670
-	extabindex  start:0x80022B20 end:0x80022B2C
-	.text       start:0x800B2164 end:0x800B23CC
-
-game/CarrotItemEffect_Render.c:
-	extab       start:0x8000A670 end:0x8000A678
-	extabindex  start:0x80022B2C end:0x80022B38
-	.text       start:0x800B23CC end:0x800B2A64
-
-game/CarrotItemEffect_AddDraw.c:
-	extab       start:0x8000A678 end:0x8000A680
-	extabindex  start:0x80022B38 end:0x80022B44
-	.text       start:0x800B2A64 end:0x800B2AF8
-
-game/KartPair3ArmUpdate.c:
-	extab       start:0x8000A680 end:0x8000A688
-	extabindex  start:0x80022B44 end:0x80022B50
-	.text       start:0x800B2AF8 end:0x800B3244
-
-game/EffectActor_BindKartTargetPair.c:
-	.text       start:0x800B3244 end:0x800B3250
-
-game/KartShellRibbonDraw.c:
-	extab       start:0x8000A688 end:0x8000A690
-	extabindex  start:0x80022B50 end:0x80022B5C
-	.text       start:0x800B3250 end:0x800B3A0C
-
-game/KartShellRibbon_DrawCb.c:
-	extab       start:0x8000A690 end:0x8000A698
-	extabindex  start:0x80022B5C end:0x80022B68
-	.text       start:0x800B3A0C end:0x800B3AA8
-
-game/KartShellRibbon_Update.c:
-	extab       start:0x8000A698 end:0x8000A6A0
-	extabindex  start:0x80022B68 end:0x80022B74
-	.text       start:0x800B3AA8 end:0x800B3C8C
-
-game/TripleBladeRing.c:
-	extab       start:0x8000A6A0 end:0x8000A6B0
-	extabindex  start:0x80022B74 end:0x80022B8C
-	.text       start:0x800B3C8C end:0x800B3ED4
-
-game/TripleBladeRing_SetWorldYaw.c:
-	extab       start:0x8000A6B0 end:0x8000A6B8
-	extabindex  start:0x80022B8C end:0x80022B98
-	.text       start:0x800B3ED4 end:0x800B4094
-
-game/TripleBladeRing_Update.c:
-	extab       start:0x8000A6B8 end:0x8000A6C0
-	extabindex  start:0x80022B98 end:0x80022BA4
-	.text       start:0x800B4094 end:0x800B4164
-
-game/ParticleBurst.c:
-	extab       start:0x8000A6C0 end:0x8000A6D8
-	extabindex  start:0x80022BA4 end:0x80022BC8
-	.text       start:0x800B4164 end:0x800B4804
-
-game/RisingTextSprite_Update.c:
-	extab       start:0x8000A6D8 end:0x8000A6E0
-	extabindex  start:0x80022BC8 end:0x80022BD4
-	.text       start:0x800B4804 end:0x800B4A58
-
-game/SpawnRisingTextAndBurst.c:
-	extab       start:0x8000A6E0 end:0x8000A6E8
-	extabindex  start:0x80022BD4 end:0x80022BE0
-	.text       start:0x800B4A58 end:0x800B4AAC
-
-game/DebrisArray_DrawForward.c:
-	extab       start:0x8000A6E8 end:0x8000A6F0
-	extabindex  start:0x80022BE0 end:0x80022BEC
-	.text       start:0x800B4AAC end:0x800B4AD0
-
-game/DebrisArrayDraw.cpp:
-	extab       start:0x8000A6F0 end:0x8000A6F8
-	extabindex  start:0x80022BEC end:0x80022BF8
-	.text       start:0x800B4AD0 end:0x800B4B20
-
-game/DebrisArray.cpp:
-	extab       start:0x8000A6F8 end:0x8000A710
-	extabindex  start:0x80022BF8 end:0x80022C04
-	.text       start:0x800B4B20 end:0x800B4C28
+game/autodata/sdata2_806D5168.c:
+	.sdata2     start:0x806D5168 end:0x806D51A0
 
 game/KartFootEffect.c:
 	extab       start:0x8000A710 end:0x8000A720
