@@ -37,10 +37,7 @@ struct SprFlag {
     inline SprFlag();
 };
 
-struct clFlowProcess {
-    clFlowProcess();
-    virtual ~clFlowProcess();
-};
+#include "game/types/clFlowProcess.h"
 
 struct clFlowRound : clFlowProcess {
     int round;

@@ -98,7 +98,7 @@ void fn_8016F584(GrowSub *);
 void SpecialFaceMesh_AddFace(void *, GrowFace *);
 float LUT_Sin12Bit(float);
 void Object_DtorWithGXSync(void *, int);
-void fn_80123B48(void *, int);
+void ZoneList_dtor(void *, int);
 void *MapEffectFA_Dtor(void *, short);
 void MemoryManager_Free(void *);
 }
@@ -227,7 +227,7 @@ clKPTrap::~clKPTrap() {
                 entries[i].faceCount = 0;
             }
             if (entries[i].trigger) {
-                fn_80123B48(entries[i].trigger, 1);
+                ZoneList_dtor(entries[i].trigger, 1);
                 entries[i].trigger = 0;
             }
             if (entries[i].sub) {

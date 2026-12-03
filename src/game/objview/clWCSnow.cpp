@@ -36,7 +36,7 @@ float LUT_Sin12Bit(float);
 extern float lbl_80495994[];
 extern float lbl_80495A94[];
 void Object_DtorWithGXSync(void *, int);
-void fn_80123B48(void *, int);
+void ZoneList_dtor(void *, int);
 void MemoryManager_Free(void *);
 extern const float lbl_806D95F0;
 void clNormal3D_SetFlags(clNormal3D *, unsigned int, int);
@@ -87,7 +87,7 @@ clWCSnow::clWCSnow() {
 }
 clWCSnow::~clWCSnow() {
     Object_DtorWithGXSync(model, 1);
-    fn_80123B48(table, 1);
+    ZoneList_dtor(table, 1);
     MemoryManager_Free(particles);
     DebugPrintf(lbl_8037DB28);
 }
