@@ -93,7 +93,7 @@ void Sprite_Destroy(void*, int);
 void Sprite_SetAnimParam(void*, int, int);
 void *GetTextureByIdAndLang(int, int);
 void TexMgr_SetTexture(void*, void*, ...);
-void TexMgr_SetPos(struct TexMgr*, float, float);
+void TexMgr_SetPos(struct TextManager*, float, float);
 int isJapanese();
 }
 /* Declaration order below is load-bearing: it decides the register colouring of the three stat loops. */
@@ -210,7 +210,8 @@ static inline InputState *GetInput(void) {
 
 #include "game/types/ResCtrl.h"
 
-#include "game/types/TexMgr.h"
+#define TEXTMANAGER_EXTERN_CTOR
+#include "game/types/TextManager.h"
 
 #include "game/types/clCamera.h"
 
@@ -229,7 +230,7 @@ void SpriteAnim_Draw(void*);
 void SpriteHandle_DrawAllLayersThunk2(); void SprSlot_ClearAll();
 void LObjList_ApplyForCObj(void*); void CObj_DebugVizPathFlush(void*);
 void Object_RenderJObjTree(void*,int);
-void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,TexMgr*,int); void SpriteHandle_DrawOnce(void*,int);
+void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,TextManager*,int); void SpriteHandle_DrawOnce(void*,int);
 }
 
 /* ------------------------------------------------------------------ */
@@ -274,7 +275,7 @@ public:
     clNormal3D* normals[13];       /* 0x0DC */
     clNormal3D* alternateNormals[13]; /* 0x110 */
     clCSOrgKartModel* models[13];         /* 0x144 */
-    TexMgr* texMgr;                 /* 0x178 */
+    TextManager* texMgr;                 /* 0x178 */
     ResCtrl resCtrl;                /* 0x17C */
     CharaJoint* joint;              /* 0x1D4 */
 
@@ -420,7 +421,7 @@ clFlowChara::clFlowChara() {
     stats[0] = 0;
     stats[1] = 0;
     stats[2] = 0;
-    texMgr = new TexMgr;
+    texMgr = new TextManager;
     for (i = 0; i < 0xd; i++) {
         int f = GetFrameIdxFromVisualIdx(this, i);
         if (f == (signed char)g_playerData.variant) {
@@ -465,7 +466,7 @@ clFlowChara::clFlowChara() {
     }
     owner = new clCamera(modelName13);
     lightList = new LObjList(modelName13, 1);
-    TexMgr tm;
+    TextManager tm;
 
     TexMgr_SetTexture(&tm, GetTextureByIdAndLang(
                                textureIds[GetFrameIdxFromVisualIdx(this, selection)] + 0x95, -1));
@@ -942,5 +943,5 @@ extern "C" void CharaSelect_SetupCharacterDisplay(clFlowChara *self, int charact
     TexMgr_SetTexture(self->texMgr, GetTextureByIdAndLang(textureIds[character] + 0x95, -1));
     TexMgr_SetPos(self->texMgr, FLOAT_ARROW_RIGHT_OFFSET, lbl_806D9B74);
     float spacing = isJapanese() == 0 ? lbl_806D9B78 : lbl_806D9B7C;
-    self->texMgr->spacing = spacing;
+    self->texMgr->advance = spacing;
 }

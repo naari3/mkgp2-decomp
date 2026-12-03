@@ -22,7 +22,7 @@ const char *const g_printerErrorLabels[6][2][2] = { (const char *)&CardPrinterCh
  * Formatted text helpers and CardPrinterChecker status drawing,
  * 0x8008F5D4..0x8008FA2C.
  *
- * C++ with exceptions: the TexMgr local has an empty inline destructor, so the
+ * C++ with exceptions: the TextManager local has an empty inline destructor, so the
  * normal path calls nothing and only the unwind action names it (the kept copy
  * is dtor_800869D0 in an earlier unit; this unit's weak copy is dropped at
  * link together with its extab entry). Plain source order gives the extab.
@@ -48,7 +48,8 @@ typedef __va_list va_list;
 #include <stdarg.h>
 #endif
 
-#include "game/types/TexMgr.h"
+#define TEXTMANAGER_EXTERN_CTOR
+#include "game/types/TextManager.h"
 
 extern "C" {
 extern const char *const g_printerErrorLabels[][2][2]; /* status error labels [code - 1][isJapanese][line] */
@@ -78,10 +79,10 @@ extern "C" void TexMgr_DrawText_Format_Variant3(int mode, const char *fmt, float
 {
     va_list args;
     char buf[0x200];
-    TexMgr tm;
+    TextManager tm;
     int enabled;
 
-    tm.mode = mode;
+    tm.font = mode;
     tm.color = -1;
     TexMgr_SetPos(&tm, x, y);
     enabled = OSDisableInterrupts();
@@ -138,10 +139,10 @@ extern "C" void TexMgr_DrawText_Format_Variant4(int mode, const char *fmt, float
 {
     va_list args;
     char buf[0x200];
-    TexMgr tm;
+    TextManager tm;
     int enabled;
 
-    tm.mode = mode;
+    tm.font = mode;
     tm.color = -1;
     TexMgr_SetPos(&tm, x, y);
     enabled = OSDisableInterrupts();

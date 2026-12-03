@@ -13,7 +13,8 @@ C_REGION_END
 
 typedef float Mtx[3][4];
 #include "game/types/Vec3f.h"
-#include "game/types/TexMgr.h"
+#define TEXTMANAGER_EXTERN_CTOR
+#include "game/types/TextManager.h"
 
 extern "C" {
 extern int g_cupId;
@@ -155,7 +156,7 @@ clCSPartsChallenge::clCSPartsChallenge() {
     PreloadResource(0x14E5);
     PreloadResource(0x1CDA);
     {
-        TexMgr tm;
+        TextManager tm;
         TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x55, -1), Cup_GetName(cup, -1));
         TexMgr_Apply(&tm);
         TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x56, -1));
@@ -325,10 +326,10 @@ void clCSPartsChallenge::DrawTitle(float a) {
     }
     Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, k, 0x1CDA, 2);
     ctx = TextRenderer_GetInstance();
-    TexMgr tm;
+    TextManager tm;
     TexMgr_SetAlign(&tm, 1);
     TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x55, -1), Cup_GetName(cup, -1));
-    tm.spacing = -2.0f;
+    tm.advance = -2.0f;
     TexMgr_SetPos(&tm, 320.0f, 340.0f);
     alpha = (int)(255.0f * a);
     color = alpha | 0xFFFFFF00;
@@ -337,8 +338,8 @@ void clCSPartsChallenge::DrawTitle(float a) {
     TextRenderer_Draw(ctx, &tm, obj);
     TexMgr_SetAlign(&tm, 0);
     TexMgr_ApplyAlign(&tm);
-    tm.mode = 1;
-    tm.spacing = -3.0f;
+    tm.font = 1;
+    tm.advance = -3.0f;
     if (isJapanese() == 0) {
         sprintf(buf, lbl_806D780C, GetTextureByIdAndLang(0x56, -1), GetTextureByIdAndLang(0x57, -1),
                 GetTextureByIdAndLang(0x58, -1));
@@ -401,9 +402,9 @@ void clCSPartsChallenge::DrawCaption(float a) {
     rc.z = 1.0f;
     rc.SetColor((unsigned char)alpha | 0xFFFFFF00);
     SpriteHandle_DrawOnce(&rc, 5);
-    TexMgr t0;
-    TexMgr t1;
-    TexMgr t2;
+    TextManager t0;
+    TextManager t1;
+    TextManager t2;
     s = 0.1f * (1.0f - a) + 1.0f;
     if (g_backupData.region == 0) {
         TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
@@ -412,9 +413,9 @@ void clCSPartsChallenge::DrawCaption(float a) {
         TexMgr_SetPos(&t0, 330.0f, 340.0f);
         TexMgr_SetPos(&t1, 330.0f, 374.0f);
         TexMgr_SetPos(&t2, 0.0f, 0.0f);
-        t0.spacing = -4.0f;
-        t1.spacing = -4.0f;
-        t2.spacing = -2.0f;
+        t0.advance = -4.0f;
+        t1.advance = -4.0f;
+        t2.advance = -2.0f;
     } else if (IsCardValid() == 1) {
         TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
         TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1));
@@ -488,7 +489,7 @@ void clCSPartsChallenge::DrawCaption(float a) {
     TexMgr_SetAlign(&t0, 1);
     TexMgr_SetScale(&t0, s, s);
     t0.color = (alpha & 0xFF) | 0xFFFFFF00;
-    t0.mode = 1;
+    t0.font = 1;
     TexMgr_ApplyAlign(&t0);
     TextRenderer_Draw(ctx, &t0, 5);
     TexMgr_SetAlign(&t1, 1);

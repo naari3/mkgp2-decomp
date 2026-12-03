@@ -11,7 +11,8 @@ void* operator new(size_t);
 void operator delete(void*);
 #include "game/types/clCamera.h"
 struct FKDriver;
-#include "game/types/TexMgr.h"
+#define TEXTMANAGER_EXTERN_CTOR
+#include "game/types/TextManager.h"
 #include "game/types/LObjList.h"
 struct FKVec { float x, y, z; };
 /* .rodata 0x8039E508..0x8039E9F8 */
@@ -120,7 +121,7 @@ public:
     float matrix[12];
     FKVec position;
     Sprite* sprites[6];
-    TexMgr* texture;
+    TextManager* texture;
     FKResource resource;
     clFlowKart();
     void UpdateDisplay(int);
@@ -146,8 +147,8 @@ unsigned char RenderObj_ItemStateMachine_Timed(FKDriver*, int, float, float);
 unsigned char FlowTimer_Set(float);
 unsigned char FlowGuide_Open(int);
 const char* GetTextureByIdAndLang(unsigned int, int);
-void TexMgr_SetTexture(TexMgr*, const char*, ...);
-void TexMgr_SetPos(TexMgr*, float, float);
+void TexMgr_SetTexture(TextManager*, const char*, ...);
+void TexMgr_SetPos(TextManager*, float, float);
 int isJapanese();
 int GetCoinMilage(PlayerData *);
 unsigned char InitRumbleController(unsigned char);
@@ -242,10 +243,10 @@ clFlowKart::clFlowKart() {
     }
     FlowTimer_Set(lbl_806DA144);
     FlowGuide_Open(0x1ae2);
-    texture = new TexMgr;
+    texture = new TextManager;
     TexMgr_SetTexture(texture, GetTextureByIdAndLang(indexed_value(lbl_8039E96C, g_characterId) + 0x95, -1));
     TexMgr_SetPos(texture, lbl_806DA17C, lbl_806DA14C);
-    texture->spacing = !isJapanese() ? lbl_806DA180 : lbl_806DA184;
+    texture->advance = !isJapanese() ? lbl_806DA180 : lbl_806DA184;
     resource.id = 0x1d5c;
     resource.width = lbl_806DA188;
     resource.height = lbl_806DA188;
