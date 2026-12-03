@@ -38,17 +38,6 @@ extern unsigned char lbl_806D813C[5];
 
 #include "game/types/ResCtrl.h"
 
-class VObjD {
-public:
-    virtual void v8();
-    virtual ~VObjD();
-    char pad4[8];
-    void *robj;
-    void *effect;
-    float mtx[3][4];
-    float pos[3];
-};
-
 class SceneCam {
 public:
     virtual void _keySceneCam();
@@ -69,10 +58,13 @@ struct GXColorB {
 
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
-struct AttractEntry {
-    int f0;
-    int f4;
-    unsigned char on;
+/* One step of the attract loop (g_attractStatusEntries): kind picks the
+ * part (the switch in clCSSceneAttract::Update), arg its parameter;
+ * showCredits draws the coin/credit banner during the step. */
+struct AttractStep {
+    unsigned int kind;
+    unsigned int arg;
+    unsigned char showCredits;
 };
 
 struct LNode;
@@ -558,10 +550,12 @@ struct SprEntry {
     float h;
 };
 
-struct RaceScriptEntry {
-    int start;
-    int f4;
-    int type;
+/* One step of the attract script, run when the scene index (mode) and its
+ * frame counter (timer) reach scene and frame; the table is sorted by both. */
+struct AttractScriptEntry {
+    int scene;
+    int frame;
+    int type;               /* the action: see the switch in Update */
     int arg;
     const char *joint;
 };
@@ -610,7 +604,7 @@ static const char *g_opDemoJointNames[6] = {
     lbl_80364B28, lbl_80364B3C, lbl_80364B50, lbl_80364B64, lbl_80364B78, lbl_80364B90,
 };
 
-static RaceScriptEntry g_attractScriptJp[51] = {
+static AttractScriptEntry g_attractScriptJp[51] = {
     {1, 0, 2, 0, 0},
     {4, 0, 8, 0, 0},
     {4, 0x78, 0, 0, 0},
@@ -664,7 +658,7 @@ static RaceScriptEntry g_attractScriptJp[51] = {
     {0x14, 0x78, 0, 0x17, 0},
 };
 
-static RaceScriptEntry g_attractScriptExport[51] = {
+static AttractScriptEntry g_attractScriptExport[51] = {
     {1, 0, 2, 0, 0},
     {4, 0, 8, 0x18, 0},
     {4, 0x78, 0, 0x18, 0},
@@ -718,7 +712,7 @@ static RaceScriptEntry g_attractScriptExport[51] = {
     {0x14, 0x78, 0, 0x2F, 0},
 };
 
-static RaceScriptEntry g_attractScriptNoCard[46] = {
+static AttractScriptEntry g_attractScriptNoCard[46] = {
     {1, 0, 2, 0, 0},
     {4, 0, 8, 0x18, 0},
     {4, 0x78, 0, 0x18, 0},
@@ -1291,13 +1285,6 @@ public:
     }
 };
 
-struct StatusEntry {
-    unsigned int kind;
-    unsigned int arg;
-    int pad;
-};
-
-#define STATUS_TABLE ((const StatusEntry *)g_attractStatusEntries)
 
 struct NamCamTexture {
     NamCamTexture() { NamCamTexture_ctor(this); }
@@ -1662,7 +1649,7 @@ public:
     int spriteOn[48];
     unsigned int stream;
     clCSModel *coin;
-    RaceScriptEntry *script;
+    AttractScriptEntry *script;
     int scriptCount;
 };
 
@@ -3338,10 +3325,10 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     FileLoader_Open(lbl_8041BC00[ToonSmoke].archive);
     FileLoader_Open(lbl_8041BC00[ToonSmokeS].archive);
     for (i = 0; i < scriptCount; i++) {
-        RaceScriptEntry *e = &script[i];
+        AttractScriptEntry *e = &script[i];
         int type = e->type;
         if (type == 4 || (unsigned int)(type - 5) <= 2 || type == 8) {
-            if (e->start < this->mode) {
+            if (e->scene < this->mode) {
                 RaceScene_ReleasePart(this, type, e->arg);
             }
         }
@@ -3430,18 +3417,18 @@ void clCSPartsSales2::Update() {
         }
     }
     while (this->scriptIdx < this->scriptCount) {
-        if (this->script[this->scriptIdx].start < this->mode) {
+        if (this->script[this->scriptIdx].scene < this->mode) {
             this->scriptIdx++;
             continue;
         }
-        if (this->mode < this->script[this->scriptIdx].start) {
+        if (this->mode < this->script[this->scriptIdx].scene) {
             break;
         }
-        if (this->script[this->scriptIdx].f4 < this->timer) {
+        if (this->script[this->scriptIdx].frame < this->timer) {
             this->scriptIdx++;
             continue;
         }
-        if (this->timer < this->script[this->scriptIdx].f4) {
+        if (this->timer < this->script[this->scriptIdx].frame) {
             break;
         }
         switch (this->script[this->scriptIdx].type) {
@@ -4300,9 +4287,9 @@ void clCSSceneAttract::Update() {
     int prev = credits;
     credits = CreditMgr_GetCreditCount(0);
     if (credits != prev) {
-        const StatusEntry *e;
+        const AttractStep *e;
         creditChanged = 1;
-        e = STATUS_TABLE;
+        e = g_attractStatusEntries;
         if (e[index].kind != 6) {
             int i = 0;
             while (1) {
@@ -4333,13 +4320,13 @@ void clCSSceneAttract::Update() {
         }
         do {
             index++;
-            if (STATUS_TABLE[index].kind == 13) {
+            if (g_attractStatusEntries[index].kind == 13) {
                 if (lbl_806D12E1 == 1) {
                     index = index + 1;
                 }
                 lbl_806D12E1 = 1;
             }
-            if (STATUS_TABLE[index].kind >= 15) {
+            if (g_attractStatusEntries[index].kind >= 15) {
                 index = 1;
                 firstLoop = 0;
                 TitleDB *db = SINGLETON_INSTANCE(g_rankLog);
@@ -4347,10 +4334,10 @@ void clCSSceneAttract::Update() {
                     TitleTracker_OnAttract_Stub(db);
                 }
             }
-        } while (STATUS_TABLE[index].kind == 6);
+        } while (g_attractStatusEntries[index].kind == 6);
     }
     if (scene == 0) {
-        const StatusEntry *table = STATUS_TABLE;
+        const AttractStep *table = g_attractStatusEntries;
         kind = table[index].kind;
         switch (kind) {
         case 0:
@@ -4480,7 +4467,7 @@ void clCSSceneAttract::Draw() {
             }
         }
         SpriteHandle_DrawSingleLayer(0);
-        if (g_attractStatusEntries[index].on) {
+        if (g_attractStatusEntries[index].showCredits) {
             float s = LUT_Sin12Bit(Saturate_Double(1.5f * bannerT, 0.0f, 180.0f));
             int n = PcbSync_CountJoinedPcbsAdvancedKarts();
             CreditMgr_DrawCoinCreditBanner(0, 0xFFFFFF00 | ((unsigned int)(255.0f * s) & 0xFF), n);
