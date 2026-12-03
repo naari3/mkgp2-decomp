@@ -614,10 +614,7 @@ config.libs = [
             Object(Matching, "game/clItemBoxResponder_TickDebris.c"),
             Object(Matching, "game/clItemBoxResponder_SpawnDebris.c", mw_version="GC/2.6", extab_padding=b"\x00\x00"),
             Object(Matching, "game/clItemBoxResponder.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
-            Object(Matching, "game/KartAudioChannel.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/SoundVolumePan_Update.c"),
-            Object(Matching, "game/KartAudioChannel_Set24WithSeStop.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
-            Object(Matching, "game/KartAudioChannel_PlayColorMatchSE.c", extab_padding=b"\x00\x00"),
+            Object(Matching, "game/KartAudioChannel.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/KartAudioChannel_StopSE8a.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
             Object(Matching, "game/KartAudioChannel_PlayJumpSE.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
             Object(Matching, "game/Backup_Shutdown.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
@@ -1862,10 +1859,7 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "game",
         "objects": [
-            Object(Matching, "sound/SoundCtrl_SetVolume.c"),
-            Object(Matching, "sound/MediaBoard_PollCompletion.c"),
             Object(Matching, "sound/SoundChannels.c"),
-            Object(Matching, "sound/SoundObj_PlaySE_Direct.c"),
         ],
     },
     SdkLib(

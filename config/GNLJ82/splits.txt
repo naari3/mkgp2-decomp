@@ -1025,39 +1025,9 @@ game/AudioChannel_DtorWithSeStop.c:
 	.text       start:0x80058DE8 end:0x80058EA4
 
 game/KartAudioChannel.c:
-	extab       start:0x800076B8 end:0x800076C0
-	extabindex  start:0x800208AC end:0x800208B8
-	.text       start:0x80058EA4 end:0x80058F5C
-
-game/SoundVolumePan_Update.c:
-	extab       start:0x800076C0 end:0x800076C8
-	extabindex  start:0x800208B8 end:0x800208C4
-	.text       start:0x80058F5C end:0x800594D4
-
-sound/SoundObj_PlaySE_Direct.c:
-	extab       start:0x800076C8 end:0x800076D0
-	extabindex  start:0x800208C4 end:0x800208D0
-	.text       start:0x800594D4 end:0x8005957C
-
-sound/SoundCtrl_SetVolume.c:
-	extab       start:0x800076D0 end:0x800076D8
-	extabindex  start:0x800208D0 end:0x800208DC
-	.text       start:0x8005957C end:0x800595B4
-
-game/KartAudioChannel_Set24WithSeStop.c:
-	extab       start:0x800076D8 end:0x800076E0
-	extabindex  start:0x800208DC end:0x800208E8
-	.text       start:0x800595B4 end:0x80059644
-
-sound/MediaBoard_PollCompletion.c:
-	extab       start:0x800076E0 end:0x800076E8
-	extabindex  start:0x800208E8 end:0x800208F4
-	.text       start:0x80059644 end:0x8005967C
-
-game/KartAudioChannel_PlayColorMatchSE.c:
-	extab       start:0x800076E8 end:0x800076F0
-	extabindex  start:0x800208F4 end:0x80020900
-	.text       start:0x8005967C end:0x8005982C
+	extab       start:0x800076B8 end:0x800076F0
+	extabindex  start:0x800208AC end:0x80020900
+	.text       start:0x80058EA4 end:0x8005982C
 
 game/KartItemAudio_PlaySEByItemId.c:
 	extab       start:0x800076F0 end:0x800076F8
