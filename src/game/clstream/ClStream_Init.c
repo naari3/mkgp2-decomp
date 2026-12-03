@@ -2,7 +2,7 @@
 
 extern unsigned char g_ClStream_Initialized;
 extern ClStream g_ClStreams[];
-extern void *lbl_806D16DC;
+extern void *g_clStreamReadBuffer;
 extern void *__OSCurrHeap;
 extern void OSFreeToHeap(void *heap, void *ptr);
 extern void sndStreamFree(unsigned int handle);
@@ -24,8 +24,8 @@ void ClStream_Init(void) {
         g_ClStreams[i].handle = -1;
         g_ClStreams[i].base = 0;
     }
-    lbl_806D16DC = OSAllocFromHeap(__OSCurrHeap, 0x35c0);
-    if (lbl_806D16DC == 0) goto fail;
+    g_clStreamReadBuffer = OSAllocFromHeap(__OSCurrHeap, 0x35c0);
+    if (g_clStreamReadBuffer == 0) goto fail;
     for (i = 0; i < 5; i++) {
         g_ClStreams[i].info = OSAllocFromHeap(__OSCurrHeap, 0x60);
         if (g_ClStreams[i].info == 0) goto fail;
@@ -42,9 +42,9 @@ void ClStream_Init(void) {
     g_ClStream_Initialized = 1;
     return;
 fail:
-    if (lbl_806D16DC != 0) {
-        OSFreeToHeap(__OSCurrHeap, lbl_806D16DC);
-        lbl_806D16DC = 0;
+    if (g_clStreamReadBuffer != 0) {
+        OSFreeToHeap(__OSCurrHeap, g_clStreamReadBuffer);
+        g_clStreamReadBuffer = 0;
     }
     for (i = 0; i < 5; i++) {
         if (g_ClStreams[i].info != 0) OSFreeToHeap(__OSCurrHeap, g_ClStreams[i].info);

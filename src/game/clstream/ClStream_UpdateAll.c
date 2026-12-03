@@ -26,7 +26,7 @@ extern ClStream g_ClStreams[5];
 extern unsigned int g_ClStream_LockDepth;
 extern int g_ClStream_SavedInterruptLevel;
 extern unsigned char g_clStreamAttractMode, g_clStreamBus1Volume, g_clStreamBus0Volume, g_clStreamAttractVolume, g_clStreamGameVolume;
-extern unsigned char *lbl_806D16DC;
+extern unsigned char *g_clStreamReadBuffer;
 extern const float lbl_806D9538, lbl_806D953C, lbl_806D9540;
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int);
@@ -76,8 +76,8 @@ void ClStream_UpdateAll(void) {
             if (!s->state) continue;
             switch (s->state) {
             case 1:
-                if ((unsigned int)DVDReadPrio(&s->file, lbl_806D16DC, 0x60, 0, 2) != 0x60) break;
-                memcpy(s->info, lbl_806D16DC, 0x60);
+                if ((unsigned int)DVDReadPrio(&s->file, g_clStreamReadBuffer, 0x60, 0, 2) != 0x60) break;
+                memcpy(s->info, g_clStreamReadBuffer, 0x60);
                 s->size = s->info->byteLength >> 1;
                 if (s->info->loop) {
                     loopEnd = s->info->loopEnd;

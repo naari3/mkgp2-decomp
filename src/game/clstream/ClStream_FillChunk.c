@@ -8,7 +8,7 @@ extern int DVDReadPrio(DVDFileInfo *f, void *buf, int len, int off, int prio);
 extern void *memset(void *, int, unsigned long);
 extern void *memcpy(void *, const void *, unsigned long);
 extern void DebugPrintf(const char *, ...);
-extern unsigned char *lbl_806D16DC;
+extern unsigned char *g_clStreamReadBuffer;
 extern const char lbl_8037D1CC[];
 
 void ClStream_FillChunk(ClStream *s) {
@@ -24,16 +24,16 @@ void ClStream_FillChunk(ClStream *s) {
     if (n != 0) {
         aligned = s->pos & ~3;
         len = (s->pos + n - aligned + 0x1f) & ~0x1f;
-        r = DVDReadPrio(&s->file, lbl_806D16DC, len, aligned + 0x60, 2);
+        r = DVDReadPrio(&s->file, g_clStreamReadBuffer, len, aligned + 0x60, 2);
         if (r < len) {
             if (r < 0) {
-                memset(lbl_806D16DC, 0, len);
+                memset(g_clStreamReadBuffer, 0, len);
             } else {
-                memset(lbl_806D16DC + r, 0, len - r);
+                memset(g_clStreamReadBuffer + r, 0, len - r);
             }
             DebugPrintf(lbl_8037D1CC, len, r);
         }
-        memcpy((void *)((unsigned int)s->base + s->head * 0x35a0 + s->fill), lbl_806D16DC + (s->pos - aligned), n);
+        memcpy((void *)((unsigned int)s->base + s->head * 0x35a0 + s->fill), g_clStreamReadBuffer + (s->pos - aligned), n);
         s->pos += n;
         s->fill += n;
         if (s->fill >= 0x35a0) {
