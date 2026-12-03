@@ -489,18 +489,14 @@ void clFlowRound::Draw() {
 
 
 
-struct CourseParams {
-    int a;
-    int b;
-    int c;
-};
+#include "game/types/CupCourseEntry.h"
 
 extern "C" {
 void RumbleUpdate(void);
 void *GetInputManager(void);
 void InputMgr_GetPlayer(void *mgr, int idx);
 unsigned char IsItemSelectAllowed(void);
-void SetCourseParams(int cup, int a, int b, int c);
+void SetCourseParams(int cup, int longRound, int variant, int reverse);
 void SetRumbleMode(int a, int b, int c);
 unsigned char Sprite_AdvanceAnim(void *spr, float dt);
 void Sprite_Destroy(void *spr, int flag);
@@ -509,7 +505,7 @@ void PlayDecideSE(void);
 void PlaySelectChangeSE(void);
 void FlowCaption_Exit(void);
 void FlowGuide_Close(void);
-CourseParams *CupCourse_GetRoundEntry(int round);
+CupCourseEntry *CupCourse_GetRoundEntry(int round);
 extern signed char g_flowHintFade;
 extern signed char g_flowHintVariant;
 extern const double lbl_806D9D08;
@@ -691,7 +687,7 @@ int clFlowRound::Update() {
                 {
                     int base = 0;
                     int r = self->round;
-                    CourseParams *p;
+                    CupCourseEntry *p;
 
                     if (self->mode == 1) {
                         base = 4;
@@ -699,7 +695,7 @@ int clFlowRound::Update() {
                     round = r + base;
                     p = CupCourse_GetRoundEntry(round);
                     g_roundIndex = round;
-                    SetCourseParams(g_cupId, p->a, p->b, p->c);
+                    SetCourseParams(g_cupId, p->longRound, p->variant, p->reverse);
                 }
                 if (IsItemSelectAllowed()) {
                     self->nextScene = 0x21;

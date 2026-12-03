@@ -114,7 +114,7 @@ namespace course_update {
 
 typedef course_rows::RowLayout CourseLayout;
 struct ArrowLayout { float x, y, angle, x2, y2, angle2; };
-struct CourseParams { int cup, round, variant; };
+#include "game/types/CourseSelectEntry.h"
 #include "game/types/clInputInterface.h"
 /* Shared constant pool, 8039B990..8039BF3C. The leading three scales and
  * eighteen seven-key XY curves are also read by the course slot helpers.
@@ -231,7 +231,7 @@ void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
 void FlowTimer_Set(float);
 void SetRumbleMode(int, int, int);
-CourseParams *GetCourseSelectEntry(int);
+CourseSelectEntry *GetCourseSelectEntry(int);
 int SetCourseParams(int, int, int, int);
 void SetSyncTarget(int);
 unsigned char IsSyncReached();
@@ -647,9 +647,9 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
                     InputState *input = CourseInput();
                     input->enabled = 0; input->held = 0; input->edge = 0;
                 }
-                CourseParams *params = GetCourseSelectEntry(self->selection);
+                CourseSelectEntry *params = GetCourseSelectEntry(self->selection);
                 lbl_806CF12C = self->selection;
-                SetCourseParams(params->cup, params->round, params->variant, self->reverse);
+                SetCourseParams(params->cup, params->longRound, params->variant, self->reverse);
                 int zero = 0;
                 g_roundIndex = self->selection % 2 + (self->reverse ? 4 : zero);
                 if (g_gameMode == 1) self->nextFlow = 0x26; else self->decided = 1;
