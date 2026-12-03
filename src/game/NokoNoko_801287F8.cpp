@@ -37,17 +37,7 @@ struct VObj {
 };
 
 
-struct HsdClassInfo {
-    char pad[0x30];
-    void (*release)(struct HsdObj *o);
-    void (*destroy)(struct HsdObj *o);
-};
-
-struct HsdObj {
-    HsdClassInfo *info;
-    unsigned short ref;
-};
-struct HSD_LObj : HsdObj {};
+#include "game/types/HsdObj.h"
 
 
 
@@ -564,27 +554,6 @@ static const char s_lakituFile[20] = "jyugemu_start.dat";
 static const char s_coinFile[16] = "mario_coin.dat";
 static const char s_kiraFile[16] = "k_kira13.dat";
 
-static inline int RefDec(HsdObj *o)
-{
-    int ret = o->ref == (unsigned short)-1;
-    if (ret) {
-        return ret;
-    }
-    return o->ref-- == 0;
-}
-
-static inline void ObjUnref(HsdObj *o)
-{
-    if (o == 0) {
-        return;
-    }
-    if (RefDec(o)) {
-        if (o != 0) {
-            o->info->release(o);
-            o->info->destroy(o);
-        }
-    }
-}
 
 
 
