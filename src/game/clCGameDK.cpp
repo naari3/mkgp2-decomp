@@ -10,7 +10,7 @@ extern unsigned char lbl_806D708C[5];
  * 0x801287F8..0x8012A5AC: Noko Noko challenge and time trial scene.
  */
 
-typedef struct { float x, y, z; } Vec;
+#include "game/types/Vec.h"
 void *operator new(size_t size);
 void operator delete(void *p);
 

@@ -4,7 +4,7 @@
 /* Layout consumed by SuikaBallObj_UpdatePhysics (0x801240E4).
  * Vec/Mtx mirror dolphin/mtx.h; that header currently requires unavailable
  * standard headers through dolphin/types.h in this TU flag recipe. */
-typedef struct { float x, y, z; } Vec;
+#include "game/types/Vec.h"
 typedef float Mtx[3][4];
 extern void PSMTXRotRad(Mtx, char, float);
 extern void PSMTXRotAxisRad(Mtx, const Vec *, float);
