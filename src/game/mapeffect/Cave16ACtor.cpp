@@ -102,7 +102,11 @@ extern const unsigned char lbl_8036D364[0x168] = {
 }
 
 extern "C" {
-extern void Object_SetColorAlphaOnly(void *, int MORE_REG_ARGS1(float a));
+#ifdef __MWERKS__
+extern void Object_SetColorAlphaOnly(void *, int);
+#else /* the definition's order (src/game/Object_Color.c) */
+extern void Object_SetColorAlphaOnly(void *, float a, int);
+#endif
 extern void Object_RenderJObjTree(void *, int);
 extern void fn_8018D64C(void *);
 extern unsigned char SoundMgr_IsActive(int);
@@ -187,7 +191,11 @@ void clDKRain::Update() {
 
 void clDKRain::Draw() {
     if (archive && alpha > 0.0f) {
-        Object_SetColorAlphaOnly(archive, 0 MORE_REG_ARGS1(alpha)); /* f1 still holds the alpha just compared */
+#ifdef __MWERKS__
+        Object_SetColorAlphaOnly(archive, 0); /* f1 still holds the alpha just compared */
+#else
+        Object_SetColorAlphaOnly(archive, alpha, 0);
+#endif
         Object_RenderJObjTree(archive, 7);
     }
     if (!hit) {
