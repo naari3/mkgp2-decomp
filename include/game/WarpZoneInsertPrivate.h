@@ -21,6 +21,12 @@ inline void operator delete(void *, void *) {}
 #include "game/types/WarpErrorString.h"
 struct WarpString {
     WarpErrorString storage;
+#ifdef WARPZONE_INSERT_UNIT
+    /* WarpZoneVector_Insert (WARPZONE_INSERT_UNIT) declares the destructor,
+     * so it calls it instead of expanding it inline; that unit also owns the
+     * out-of-line ~WarpZoneVectorStorage below. */
+    ~WarpString();
+#endif
     WarpString(const char *s) : storage(AllocArray(strlen(s) + 1)) { strcpy(storage.ptr, s); }
 };
 namespace std {
@@ -42,9 +48,11 @@ void WarpZoneVector_Clear(WarpZoneVectorStorage *);
 void WarpZoneArray_UninitFillN(WarpZoneValue *, unsigned long, const WarpZoneValue *);
 WarpZoneValue *WarpZoneArray_CopyBackward(WarpZoneValue *, WarpZoneValue *, WarpZoneValue *);
 }
+#ifndef WARPZONE_INSERT_UNIT
 inline WarpZoneVectorStorage::~WarpZoneVectorStorage() {
     WarpZoneVector_Clear(this);
     if (data) MemoryManager_TimedFree(data);
 }
+#endif
 
 #endif
