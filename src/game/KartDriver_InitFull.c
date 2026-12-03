@@ -2018,11 +2018,7 @@ KartDriver_Render_p26(driver, mode, context);
 
 /* ==== game/RenderObj_ItemStateMachine.cpp (0x800426c8) ==== */
 void HSD_JObjReqAnimByFlags(HSD_JObj* jobj, unsigned int flags, float frame);
-typedef struct Vec3f {
-float x;
-float y;
-float z;
-} Vec3f;
+#include "game/types/Vec3f.h"
 struct RenderFlags { char pad[0x10]; unsigned long long bits; };
 struct RenderVisibility { char pad[0x14]; unsigned char a, b; };
 struct RenderOverlay { char pad[4]; unsigned char active; char pad5[3]; float x, y; };
