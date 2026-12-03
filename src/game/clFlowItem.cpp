@@ -40,12 +40,7 @@ struct ItemGridState {
     ItemGridState();
     ~ItemGridState();
 };
-struct ResCtrl {
-    int resId; int pad_4, mode, pad_c; unsigned char flag, pad11[3];
-    float x, y, z, width, height, rotation, scaleX, scaleY;
-    unsigned int colors[4]; int tail[5];
-    ResCtrl(); ~ResCtrl() {}
-};
+#include "game/types/ResCtrl.h"
 #include "game/types/PlayerData.h"
 #include "game/types/InputState.h"
 struct RefillSingleton { int state; char opaque[0x58]; RefillSingleton(); };
@@ -892,7 +887,7 @@ ItemSelectState::ItemSelectState() {
  }
  }
  ResCtrl_Clear(&res);
- res.tail[1]=1;res.tail[2]=1;res.tail[3]=1;
+ res.tail[0]=1;res.tail[1]=1;res.tail[2]=1;
  res.resId=0x1e3d;res.flag=1;res.x=lbl_806DB8DC;res.y=lbl_806DB934;res.z=1.0f;
  res.scaleX=lbl_806DB938;res.scaleY=1.0f;
  sprites[3]=SpriteHandle_CreateDefault(&res,6);
