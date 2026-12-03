@@ -1827,22 +1827,6 @@
     "@14": "@etb_80007708",
     "@15": "@eti_80020924"
   },
-  "src/game/VfxEffect_InitVariantAndResetPos.c": {
-    "@7": "@etb_8000A9D8",
-    "@8": "@eti_80023030"
-  },
-  "src/game/VfxEffect_UpdateTwoChildSpinAndSound_Helper.c": {
-    "extab_VfxEffect_UpdateTwoChildSpinAndSound_Helper": "@etb_8000AA00",
-    "extabindex_VfxEffect_UpdateTwoChildSpinAndSound_Helper": "@eti_8002306C"
-  },
-  "src/game/VfxEffect_UpdateChildVisScale_Helper.c": {
-    "extab_VfxEffect_UpdateChildVisScale_Helper": "@etb_8000AA50",
-    "extabindex_VfxEffect_UpdateChildVisScale_Helper": "@eti_800230E4"
-  },
-  "src/game/VfxEffect_UpdateChildSpinMatrix_Helper.c": {
-    "extab_VfxEffect_UpdateChildSpinMatrix_Helper": "@etb_8000AA60",
-    "extabindex_VfxEffect_UpdateChildSpinMatrix_Helper": "@eti_800230FC"
-  },
   "src/game/Backup_Shutdown.c": {
     "@7": "@etb_80008350",
     "@8": "@eti_800212A8"

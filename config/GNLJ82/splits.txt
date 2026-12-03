@@ -2827,117 +2827,17 @@ game/KartFxBurnout.cpp:
 	.text       start:0x800BC26C end:0x800BD1BC
 
 game/DrawEffectItemFx.c:
-	extab       start:0x8000A868 end:0x8000A9D0
-	extabindex  start:0x80022E08 end:0x80023024
-	.text       start:0x800BD1BC end:0x800C5FBC
+	extab       start:0x8000A868 end:0x8000AA70
+	extabindex  start:0x80022E08 end:0x80023114
+	.text       start:0x800BD1BC end:0x800C80C0
 	.rodata     start:0x80329E20 end:0x8032A430
-
-game/autodata/rodata_8032A430.c:
-	.rodata     start:0x8032A430 end:0x8032A7E0
-
-game/DrawEffect_ApplyScaleAndIntensity.c:
-	extab       start:0x8000A9D0 end:0x8000A9D8
-	extabindex  start:0x80023024 end:0x80023030
-	.text       start:0x800C5FBC end:0x800C6040
-
-game/VfxEffect_InitVariantAndResetPos.c:
-	extab       start:0x8000A9D8 end:0x8000A9E0
-	extabindex  start:0x80023030 end:0x8002303C
-	.text       start:0x800C6040 end:0x800C6074
-
-game/EffectCluster16.cpp:
-	extab       start:0x8000A9E0 end:0x8000A9E8
-	extabindex  start:0x8002303C end:0x80023048
-	.text       start:0x800C6074 end:0x800C64A8
-
-game/EffectKartJoint15.c:
-	extab       start:0x8000A9E8 end:0x8000A9F0
-	extabindex  start:0x80023048 end:0x80023054
-	.text       start:0x800C64A8 end:0x800C66BC
-
-game/EffectKartAttach59.c:
-	extab       start:0x8000A9F0 end:0x8000A9F8
-	extabindex  start:0x80023054 end:0x80023060
-	.text       start:0x800C66BC end:0x800C68A8
-
-game/EffectBurst8F.cpp:
-	extab       start:0x8000A9F8 end:0x8000AA00
-	extabindex  start:0x80023060 end:0x8002306C
-	.text       start:0x800C68A8 end:0x800C6A40
-
-game/VfxEffect_UpdateTwoChildSpinAndSound_Helper.c:
-	extab       start:0x8000AA00 end:0x8000AA08
-	extabindex  start:0x8002306C end:0x80023078
-	.text       start:0x800C6A40 end:0x800C6CB0
-
-game/EffectTwoChild8F.cpp:
-	extab       start:0x8000AA08 end:0x8000AA10
-	extabindex  start:0x80023078 end:0x80023084
-	.text       start:0x800C6CB0 end:0x800C6DB4
-
-game/EffectSpark72.cpp:
-	extab       start:0x8000AA10 end:0x8000AA18
-	extabindex  start:0x80023084 end:0x80023090
-	.text       start:0x800C6DB4 end:0x800C6F94
-
-game/EffectDrift7A.cpp:
-	extab       start:0x8000AA18 end:0x8000AA20
-	extabindex  start:0x80023090 end:0x8002309C
-	.text       start:0x800C6F94 end:0x800C7230
-
-game/EffectDrift79.cpp:
-	extab       start:0x8000AA20 end:0x8000AA28
-	extabindex  start:0x8002309C end:0x800230A8
-	.text       start:0x800C7230 end:0x800C746C
-
-game/EffectVariant77.cpp:
-	extab       start:0x8000AA28 end:0x8000AA30
-	extabindex  start:0x800230A8 end:0x800230B4
-	.text       start:0x800C746C end:0x800C7658
-
-game/EffectExplosionCompound.cpp:
-	extab       start:0x8000AA30 end:0x8000AA38
-	extabindex  start:0x800230B4 end:0x800230C0
-	.text       start:0x800C7658 end:0x800C7918
-
-game/EffectKartJoint12.cpp:
-	extab       start:0x8000AA38 end:0x8000AA40
-	extabindex  start:0x800230C0 end:0x800230CC
-	.text       start:0x800C7918 end:0x800C7C0C
 	.data       start:0x8041A428 end:0x8041A494
 
 game/autodata/data_8041A494.c:
 	.data       start:0x8041A494 end:0x8041A4D0
 
-game/VfxEffect_UpdateChildPosScaleAlpha_Helper.c:
-	extab       start:0x8000AA40 end:0x8000AA48
-	extabindex  start:0x800230CC end:0x800230D8
-	.text       start:0x800C7C0C end:0x800C7D14
-
-game/EffectInit5F.cpp:
-	extab       start:0x8000AA48 end:0x8000AA50
-	extabindex  start:0x800230D8 end:0x800230E4
-	.text       start:0x800C7D14 end:0x800C7D80
-
-game/VfxEffect_UpdateChildVisScale_Helper.c:
-	extab       start:0x8000AA50 end:0x8000AA58
-	extabindex  start:0x800230E4 end:0x800230F0
-	.text       start:0x800C7D80 end:0x800C7E8C
-
-game/EffectInit7E.cpp:
-	extab       start:0x8000AA58 end:0x8000AA60
-	extabindex  start:0x800230F0 end:0x800230FC
-	.text       start:0x800C7E8C end:0x800C7F38
-
-game/VfxEffect_UpdateChildSpinMatrix_Helper.c:
-	extab       start:0x8000AA60 end:0x8000AA68
-	extabindex  start:0x800230FC end:0x80023108
-	.text       start:0x800C7F38 end:0x800C8038
-
-game/EffectInit76.cpp:
-	extab       start:0x8000AA68 end:0x8000AA70
-	extabindex  start:0x80023108 end:0x80023114
-	.text       start:0x800C8038 end:0x800C80C0
+game/autodata/rodata_8032A430.c:
+	.rodata     start:0x8032A430 end:0x8032A7E0
 
 game/DrawEffectCallbacks.c:
 	extab       start:0x8000AA70 end:0x8000AB78
