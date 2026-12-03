@@ -942,9 +942,9 @@ extern "C" void CharaSelect_SetupCharacterDisplay(CharaDisplay *self, int charac
     Sprite_Destroy(self->stats[0], 1);
     Sprite_Destroy(self->stats[1], 1);
     Sprite_Destroy(self->stats[2], 1);
-    self->stats[0] = new DisplaySprite(0x16B, lbl_806D9B60, lbl_806D9B64, 1);
-    self->stats[1] = new DisplaySprite(0x16B, lbl_806D9B60, lbl_806D9B68, 1);
-    self->stats[2] = new DisplaySprite(0x16B, lbl_806D9B60, lbl_806D9B6C, 1);
+    self->stats[0] = new Sprite(0x16B, 1, lbl_806D9B60, lbl_806D9B64);
+    self->stats[1] = new Sprite(0x16B, 1, lbl_806D9B60, lbl_806D9B68);
+    self->stats[2] = new Sprite(0x16B, 1, lbl_806D9B60, lbl_806D9B6C);
     anims = statAnims;
     cursor = anims;
     stat = g_charaStatTable[self->variants[self->character]][character];
