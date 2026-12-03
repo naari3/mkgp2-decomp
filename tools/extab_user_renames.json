@@ -4142,9 +4142,6 @@
     "@stringBase0": "global:lbl_803F1C78"
   },
   "src/game/CSPartsResultRank.c": {
-    "Start__9clCSPartsFv": "fn_80143E58",
-    "Close__9clCSPartsFv": "fn_80143E80",
-    "fn_80143DB0__Fv": "fn_80143DB0",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__9clCSModelFiiiPCvi": "clCSModel_ctor",
@@ -4154,17 +4151,13 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__9clCSModelFiiiPCvi": "clCSModel_ctor",
-    "__dt__9clCSModelFv": "clCSModel_dtor",
-    "Start__9clCSPartsFv": "fn_80143E58",
-    "Close__9clCSPartsFv": "fn_80143E80"
+    "__dt__9clCSModelFv": "clCSModel_dtor"
   },
   "src/game/CSPartsResultTimeNum.c": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__9clCSModelFiiiPCvi": "clCSModel_ctor",
-    "__dt__9clCSModelFv": "clCSModel_dtor",
-    "Start__9clCSPartsFv": "fn_80143E58",
-    "Close__9clCSPartsFv": "fn_80143E80"
+    "__dt__9clCSModelFv": "clCSModel_dtor"
   },
   "src/game/SpriteHandlePool.c": {
     "__dt__11ScopedAccumFv": "dtor_80122068",
@@ -5421,8 +5414,6 @@
     "__ct__9clCSModelFiiiPCvi": "clCSModel_ctor",
     "__RTTI__17clCSPartsInerface": "lbl_806CF788",
     "__dt__9clCSModelFv": "clCSModel_dtor",
-    "Start__9clCSPartsFv": "fn_80143E58",
-    "Close__9clCSPartsFv": "fn_80143E80",
     "@31": "global:lbl_803625E4",
     "@33": "global:lbl_803625FC",
     "@34": "global:lbl_80362610",
