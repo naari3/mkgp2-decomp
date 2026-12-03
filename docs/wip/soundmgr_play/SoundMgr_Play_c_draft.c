@@ -28,7 +28,7 @@ typedef struct SndQueue {
 } SndQueue;
 
 extern unsigned char ClSound_Initialized;
-extern SndDef lbl_80379554[];
+extern SndDef g_soundDefs[];
 extern SndSlot g_soundVoices[32];
 extern SndQueue g_soundQueue[37];
 
@@ -128,8 +128,8 @@ int SoundMgr_Play(unsigned int id) {
         SndQueue_Stop(g_soundVoices[i].id);
         g_soundVoices[i].flags = (g_soundVoices[i].flags & ~6) | 4;
     }
-    if (lbl_80379554[index].mode == 2) {
-        unsigned char *group = &lbl_80379554[index].group;
+    if (g_soundDefs[index].mode == 2) {
+        unsigned char *group = &g_soundDefs[index].group;
         s = slots;
         for (i = 0; i < 32; i++, s++) {
             if (s->id != 0xFFFFFFFF && s->group == *group &&
@@ -145,7 +145,7 @@ int SoundMgr_Play(unsigned int id) {
     }
     if (i >= 32) return 0;
     {
-        SndDef *def = &lbl_80379554[index];
+        SndDef *def = &g_soundDefs[index];
         g_soundVoices[i].flags = ((def->attributes & 2) ? 0 : 0x200) | 0x11;
         SlotSetup(&g_soundVoices[i], id, def);
         if (g_soundVoices[i].pitch != 0x2000) g_soundVoices[i].flags |= 0x80;

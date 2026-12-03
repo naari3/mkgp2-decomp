@@ -5,17 +5,8 @@
 #include "game/types/size_t.h"
 #include "game/ItemModelTables.h"
 #include "game/types/clNormal3D.h"
-class InputPlayer {
-public:
-    virtual void v8();
-    virtual void vC();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual unsigned char IsHeld(int mask);
-    virtual unsigned char IsPressed(int mask);
-};
+#include "game/types/clInputInterface.h"
+typedef clInputInterface InputPlayer;
 
 #include "game/types/clHidaka_base.h"
 
@@ -1156,19 +1147,19 @@ unsigned char clHidaka_test00::Update()
     InputPlayer *pad = Pad0();
     int prev;
 
-    if (pad->IsHeld(0x400) == 1) {
+    if (pad->IsPressed(0x400) == 1) {
         return 1;
     }
     prev = DbgMenu_bss_806D14C4;
-    if (pad->IsHeld(0x20) || (pad->IsPressed(0x20) && pad->IsPressed(1))) {
+    if (pad->IsPressed(0x20) || (pad->IsHeld(0x20) && pad->IsHeld(1))) {
         if (++DbgMenu_bss_806D14C4 >= 0x2B00) {
             DbgMenu_bss_806D14C4 = 0;
         }
-    } else if (pad->IsHeld(0x10) || (pad->IsPressed(0x10) && pad->IsPressed(1))) {
+    } else if (pad->IsPressed(0x10) || (pad->IsHeld(0x10) && pad->IsHeld(1))) {
         if (--DbgMenu_bss_806D14C4 <= -1) {
             DbgMenu_bss_806D14C4 = 0x2AFF;
         }
-    } else if (pad->IsHeld(4) || pad->IsHeld(2)) {
+    } else if (pad->IsPressed(4) || pad->IsPressed(2)) {
         int i;
 
         for (i = 0; i < DbgScene01_SprMng2Test_InputCheck_data_806CF320; i++) {
@@ -1180,7 +1171,7 @@ unsigned char clHidaka_test00::Update()
                 break;
             }
         }
-        if (pad->IsHeld(4)) {
+        if (pad->IsPressed(4)) {
             i++;
         } else {
             i--;
@@ -1220,7 +1211,7 @@ clHidaka_test00::~clHidaka_test00()
 
 unsigned char clHidaka_test01::Update()
 {
-    if (Pad0()->IsHeld(0x400) == 1) {
+    if (Pad0()->IsPressed(0x400) == 1) {
         return 1;
     }
     ResCtrl r;
@@ -1333,41 +1324,41 @@ extern "C" void DbgScene03_TplTest_PollInput(TplScene *self)
         vp = 1.25f * (pos - 0.2f);
     }
     if (useZ) {
-        if (pad->IsHeld(0x10) == 1) {
+        if (pad->IsPressed(0x10) == 1) {
             self->b13 = 1;
         }
-        if (pad->IsHeld(0x20) == 1) {
+        if (pad->IsPressed(0x20) == 1) {
             self->b14 = 1;
         }
         self->zoomP = vn;
         self->zoomN = vp;
     } else if (useY) {
-        if (pad->IsHeld(0x10) == 1) {
+        if (pad->IsPressed(0x10) == 1) {
             self->b11 = 1;
         }
-        if (pad->IsHeld(0x20) == 1) {
+        if (pad->IsPressed(0x20) == 1) {
             self->b12 = 1;
         }
         self->pitchP = vn;
         self->pitchN = vp;
     } else {
-        if (pad->IsHeld(0x10) == 1) {
+        if (pad->IsPressed(0x10) == 1) {
             self->inc = 1;
         }
-        if (pad->IsHeld(0x20) == 1) {
+        if (pad->IsPressed(0x20) == 1) {
             self->dec = 1;
         }
         self->yawP = vn;
         self->yawN = vp;
     }
-    if (pad->IsHeld(0x2000) == 1) {
-        if (pad->IsPressed(0x100) == 1 && pad->IsPressed(0x200) == 1) {
+    if (pad->IsPressed(0x2000) == 1) {
+        if (pad->IsHeld(0x100) == 1 && pad->IsHeld(0x200) == 1) {
             self->save = 1;
         } else {
             self->next = 1;
         }
     }
-    if (pad->IsHeld(0x400) == 1) {
+    if (pad->IsPressed(0x400) == 1) {
         self->quit = 1;
     }
 }
@@ -1603,7 +1594,7 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(TplScene *self)
     OverlayText(2, 0, row++, STR(0x5BC), self->c.x, self->c.y, self->c.z);
     OverlayText(2, 0, row++, STR(0x5D0), self->a.x, self->a.y, self->a.z);
     OverlayText(2, 0, row, STR(0x5E4), self->b.x, self->b.y, self->b.z);
-    if (Pad0()->IsHeld(0x800)) {
+    if (Pad0()->IsPressed(0x800)) {
         DebugPrintf(STR(0x5F8), self->c.x, self->c.z, self->a.x, self->a.z);
     }
     CObj_LoadIntoGX(self->scene, &self->pos);
@@ -1672,7 +1663,7 @@ clHidaka_test02::~clHidaka_test02()
 
 unsigned char clHidaka_test03::Update()
 {
-    return Pad0()->IsHeld(0x400) == 1;
+    return Pad0()->IsPressed(0x400) == 1;
 }
 
 void clHidaka_test03::Draw()
@@ -1776,7 +1767,7 @@ unsigned char clHidaka_test04::Update()
 {
     int h;
 
-    if (Pad0()->IsHeld(0x400) == 1) {
+    if (Pad0()->IsPressed(0x400) == 1) {
         return 1;
     }
     h = Particle_Spawn(DbgMenu_data_8041C8A0);
@@ -1798,7 +1789,7 @@ clHidaka_test04::~clHidaka_test04()
 
 unsigned char clHidaka_test05::Update()
 {
-    return Pad0()->IsHeld(0x400) == 1;
+    return Pad0()->IsPressed(0x400) == 1;
 }
 
 void clHidaka_test05::Draw()
@@ -1820,7 +1811,7 @@ clHidaka_test05::~clHidaka_test05()
 
 unsigned char clHidaka_test06::Update()
 {
-    if (Pad0()->IsHeld(0x400) == 1) {
+    if (Pad0()->IsPressed(0x400) == 1) {
         return 1;
     }
     OverlayText(1, 0, 1, lbl_806D58CC, 0xF8);
@@ -1839,7 +1830,7 @@ clHidaka_test06::~clHidaka_test06()
 
 unsigned char clHidaka_test07::Update()
 {
-    return Pad0()->IsHeld(0x400) == 1;
+    return Pad0()->IsPressed(0x400) == 1;
 }
 
 void clHidaka_test07::Draw()
@@ -1864,24 +1855,24 @@ unsigned char clHidaka_test08::Update()
     clHidaka_test08 *self = this;
     InputPlayer *pad = Pad0();
 
-    if (pad->IsHeld(0x400) == 1) {
+    if (pad->IsPressed(0x400) == 1) {
         return 1;
     }
     if (!self->view) {
         JointTable t = TestMenuJointBrowser_Update_rodata_8032CC64;
 
-        if (pad->IsHeld(2)) {
+        if (pad->IsPressed(2)) {
             self->sel++;
         }
-        if (pad->IsHeld(4)) {
+        if (pad->IsPressed(4)) {
             self->sel--;
         }
-        if (pad->IsHeld(0x80)) {
+        if (pad->IsPressed(0x80)) {
             self->sel++;
         }
         self->sel = (self->sel + 0x22) % 0x22;
         OverlayText(2, 0, 0, lbl_806D5874, t.e[self->sel].name);
-        if (pad->IsHeld(1)) {
+        if (pad->IsPressed(1)) {
             self->view = (DbgModel *)new MenuJointView(t.e[self->sel].a, t.e[self->sel].b);
         }
     } else if (ModelView_UpdateDone(self->view)) {
@@ -1913,7 +1904,7 @@ unsigned char clHidaka_test09::Update()
     clHidaka_test09 *self = this;
     int i;
 
-    if (Pad0()->IsHeld(0x400) == 1) {
+    if (Pad0()->IsPressed(0x400) == 1) {
         return 1;
     }
     SprSlot_ClearAll();
@@ -1944,7 +1935,7 @@ clHidaka_test09::~clHidaka_test09()
 
 unsigned char clHidaka_test10::Update()
 {
-    return Pad0()->IsHeld(0x400) == 1;
+    return Pad0()->IsPressed(0x400) == 1;
 }
 
 void clHidaka_test10::Draw()
@@ -1967,10 +1958,10 @@ unsigned char clHidaka_test11::Update()
         TestMenuScrollList_Update_bss_806D14C8 = -0.2f;
     }
     pad = Pad0();
-    if (pad->IsHeld(0x400) == 1) {
+    if (pad->IsPressed(0x400) == 1) {
         return 1;
     }
-    if (pad->IsPressed(1) == 1) {
+    if (pad->IsHeld(1) == 1) {
         for (i = 0; i < TestMenuScrollList_Update_data_806CF32C; i++) {
             ResCtrl r;
             ResCtrl_Clear(&r);
@@ -2002,7 +1993,7 @@ clHidaka_test11::~clHidaka_test11()
 unsigned char clHidaka_test12::Update()
 {
     clHidaka_test12 *self = this;
-    if (Pad0()->IsHeld(1) == 1) {
+    if (Pad0()->IsPressed(1) == 1) {
         return 1;
     }
     if (self->flags & 1) {
@@ -2045,7 +2036,7 @@ clHidaka_test12::~clHidaka_test12()
 
 unsigned char clHidaka_test13::Update()
 {
-    if (Pad0()->IsHeld(1) == 1) {
+    if (Pad0()->IsPressed(1) == 1) {
         return 1;
     }
     if (obj != 0 && ItemShowcase_Update(obj)) {
@@ -2152,16 +2143,16 @@ int clHidaka::Update()
         InputPlayer *pad = Pad0();
         int i;
 
-        if (pad->IsHeld(0x400) == 1) {
+        if (pad->IsPressed(0x400) == 1) {
             return -4;
         }
-        if (pad->IsHeld(0x40) == 1) {
+        if (pad->IsPressed(0x40) == 1) {
             self->sel = (self->sel + DbgMenu_HandleInput_data_806CF330 - 1) % DbgMenu_HandleInput_data_806CF330;
         }
-        if (pad->IsHeld(0x80) == 1) {
+        if (pad->IsPressed(0x80) == 1) {
             self->sel = (self->sel + DbgMenu_HandleInput_data_806CF330 + 1) % DbgMenu_HandleInput_data_806CF330;
         }
-        if (pad->IsHeld(1) == 1) {
+        if (pad->IsPressed(1) == 1) {
             self->sub = DbgMenu_HandleInput_data_8041C920[self->sel].ctor();
         }
         OverlayText(2, 0, self->sel, lbl_806D5870);

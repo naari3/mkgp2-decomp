@@ -6,8 +6,8 @@ s32 BackupInit(BackupConfig* cfg) {
     u32 alignment;
     u32 chan;
 
-    memset(&ambackup_nm1_bss_80690DE0, 0, 0x3C);
-    OSInitSemaphore(&ambackup_nm1_bss_80690DE0.sem, 1);
+    memset(&g_amBackupState, 0, 0x3C);
+    OSInitSemaphore(&g_amBackupState.sem, 1);
     if (!AmSys_ExiAcquire(0, 2)) {
         return 1;
     }
@@ -19,8 +19,8 @@ s32 BackupInit(BackupConfig* cfg) {
         }
     } else {
         for (chan = 0; chan < 1; chan++) {
-            e = &ambackup_nm1_bss_80690DE0.entry[chan][0];
-            info = &lbl_806DC918[chan];
+            e = &g_amBackupState.entry[chan][0];
+            info = &g_amBackupInfo[chan];
             e->addr = 0;
             e->cfg = *cfg;
             alignment = info->align;

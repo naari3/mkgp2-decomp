@@ -41,10 +41,10 @@ extern void AmExi_WaitIdle(s32 chan);
 extern BOOL AmSys_ExiRelease(s32);
 extern BOOL AmSys_ExiAcquire(s32, s32);
 
-extern u8 ambackup_nm1_bss_806835E0[0xD800];
-extern BackupState ambackup_nm1_bss_80690DE0;
+extern u8 g_amBackupBuffer[0xD800];
+extern BackupState g_amBackupState;
 
-extern const BackupInfo lbl_806DC918[1];
+extern const BackupInfo g_amBackupInfo[1];
 
 static inline u16 Checksum(u8* p, u32 n) {
     u16 sum = 0;

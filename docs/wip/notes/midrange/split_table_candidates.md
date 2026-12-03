@@ -10,7 +10,7 @@ target uses (see TIPS.md, "`addi rX, rBase, 0x0` from one big const table").
 | --- | --- | --- | --- |
 | 99.93 | G2DSprite_Draw | lbl_803BEDC0 (rodata, 0x20) | game/fn_801F7604 |
 | 97.44 | Setup__Q29nsG2DLoad6clTileFv | lbl_803BEDC0 (rodata, 0x20) | game/fn_801F894C |
-| 98.47 | ClSound_Update3DVoice | lbl_80495F20 (data, 0x18) | game/clsound/fn_801913B0 |
+| 98.47 | ClSound_Update3DVoice | s_listenerRight (data, 0x18) | game/clsound/fn_801913B0 |
 | 98.22 | clFlowCourse_Init | clFlowCourse_data_8049B1E0 (data, 0x168) | game/clFlowCourse |
 | 98.13 | fn_801A4F38 | lbl_80496C38 (data, 0x1c) | game/sprite/fn_801A4F38 |
 | 96.91 | DrawEffect_ItemHitBurst_Spawn | DrawEffect_KartDustRing_Update_data_8041A4D0 (data, 0xc) | game/DrawEffect_ItemHitBurst_Spawn |

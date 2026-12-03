@@ -214,7 +214,7 @@ void clEzMenu::TickLevel() {
     int offset;
     int i;
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-    float v = input->v2();
+    float v = input->GetSteering();
     if (v >= lbl_806DA550 && v <= lbl_806DA554) self->level = 0;
     else if (v > lbl_806DA554 && v <= lbl_806DA558) self->level = 1;
     else if (v > lbl_806DA558 && v <= lbl_806DA55C) self->level = 2;
@@ -224,13 +224,13 @@ void clEzMenu::TickLevel() {
     SpriteTex_SetRect(&self->sprites[32], &menuLevelLabel[self->level], 0, 0);
     ScrollState_SetPos(&self->sprites[33], &menuLevelGauge[self->level], lbl_806DA568);
     SpriteTex_SetRect(&self->sprites[34], &menuLevelIcon[self->level], 0, 0);
-    if (input->Pressed(2) == 1) {
+    if (input->IsPressed(2) == 1) {
         TweenI_Set(self->fade.p, 0, 255, 22);
         SetColorRange(self, 6, 12, 0xFFFFFF00);
         SetColorRange(self, 19, 26, 0xFFFFFF00);
         self->state = 10;
     }
-    if (input->Pressed(0x100) == 1) {
+    if (input->IsPressed(0x100) == 1) {
         TweenI_Set(self->fade.p, 255, 0, 22);
         self->state = 12;
     }
@@ -339,15 +339,15 @@ void clEzMenu::TickOption() {
     int i;
     int offset;
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (input->Pressed(0x10) == 1) self->option = 0;
-    else if (input->Pressed(0x20) == 1) self->option = 1;
+    if (input->IsPressed(0x10) == 1) self->option = 0;
+    else if (input->IsPressed(0x20) == 1) self->option = 1;
     SetOption(self);
-    if (input->Pressed(2) == 1) {
+    if (input->IsPressed(2) == 1) {
         TweenI_Set(self->fade.p, 0, 255, 22);
         SetColorRange(self, 12, 19, 0xFFFFFF00);
         self->state = 7;
     }
-    if (input->Pressed(0x100) == 1) {
+    if (input->IsPressed(0x100) == 1) {
         TweenI_Set(self->fade.p, 0, 255, 22);
         SetColorRange(self, 26, 32, 0xFFFFFF00);
         SetColorRange(self, 32, 35, 0xFFFFFF00);
@@ -403,15 +403,15 @@ void clEzMenu::TickSelect() {
     int offset;
     int i;
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (input->Pressed(0x10) == 1) self->selection = 0;
-    else if (input->Pressed(0x20) == 1) self->selection = 1;
+    if (input->IsPressed(0x10) == 1) self->selection = 0;
+    else if (input->IsPressed(0x20) == 1) self->selection = 1;
     fn_801F6F7C(&self->sprites[18], &menuSelectRects[self->selection], lbl_806DA568);
-    if (input->Pressed(2) == 1) {
+    if (input->IsPressed(2) == 1) {
         TweenI_Set(self->fade.p, 255, 0, 22);
         SetColorRange(self, 0, 6, 0xFFFFFF00);
         self->state = 3;
     }
-    if (input->Pressed(0x100) == 1) {
+    if (input->IsPressed(0x100) == 1) {
         TweenI_Set(self->fade.p, 0, 255, 22);
         SetColorRange(self, 19, 26, 0xFFFFFF00);
         SetOption(self);
@@ -497,7 +497,7 @@ void clEzMenu::DrawTitle() {
 
 void clEzMenu::TickTitleWait() {
     clEzMenu *self = this;
-    if (InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x400)) {
+    if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400)) {
         TweenI_Set(self->fade.p, 255, 0, 22);
         fn_801F6F7C(&self->sprites[18], &menuSelectRects[self->selection], lbl_806DA568);
         self->state = 2;

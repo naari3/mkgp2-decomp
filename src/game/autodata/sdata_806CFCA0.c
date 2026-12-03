@@ -56,7 +56,7 @@ extern char lbl_806D94C0[];
 
 #pragma force_active on
 
-unsigned char lbl_806CFCA0 = 0x80;
+unsigned char g_soundSystemVolume = 0x80;
 unsigned char g_soundGameVolume = 0x80;
 unsigned char g_soundAttractVolume = 0x80;
 /* 8-aligned in the original: probably the first object of a TU */

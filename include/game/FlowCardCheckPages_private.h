@@ -30,17 +30,8 @@ struct TextMgr {
 
 #include "game/types/PlayerData.h"
 
-struct InputPlayer {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual float Stick();
-    virtual float v5();
-    virtual void v6();
-    virtual void v7();
-    virtual unsigned int Held(int mask);
-};
+#include "game/types/clInputInterface.h"
+typedef clInputInterface InputPlayer;
 
 #include "game/types/InputState.h"
 

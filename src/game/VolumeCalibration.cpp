@@ -135,11 +135,11 @@ int clCab::Update()
         }
     }
     pad = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (pad->Pressed(0x401) == 1) {
+    if (pad->IsPressed(0x401) == 1) {
         return -4;
     }
     posData = StrPcb_GetReceivedPosData(StrPcb_GetInstance());
-    if (pad->Pressed(0x40) == 1) {
+    if (pad->IsPressed(0x40) == 1) {
         StrPcb_SetStatusBits(StrPcb_GetInstance(), 0xC, 0);
     }
     return -2;

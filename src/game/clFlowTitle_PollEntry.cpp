@@ -1,14 +1,5 @@
-class InputPlayer {
-public:
-    virtual void v8();
-    virtual void vC();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual unsigned char IsHeld(int mask);
-    virtual unsigned char IsPressed(int mask);
-};
+#include "game/types/clInputInterface.h"
+typedef clInputInterface InputPlayer;
 
 extern "C" unsigned char CreditMgr_TryConfirmPlay(int);
 extern "C" void *GetInputManager(void);
@@ -46,7 +37,7 @@ extern "C" int clFlowTitle_PollEntry(EntryWait *self) {
     player = InputMgr_GetPlayer(GetInputManager(), 0);
     confirmed = 0;
     if (g_noCreditAtTitle == 1) {
-        if (player->IsHeld(0x2100) && CreditMgr_TryConfirmPlay(0)) {
+        if (player->IsPressed(0x2100) && CreditMgr_TryConfirmPlay(0)) {
             confirmed = 1;
         }
     } else if (CreditMgr_TryConfirmPlay(0)) {
@@ -54,7 +45,7 @@ extern "C" int clFlowTitle_PollEntry(EntryWait *self) {
     }
     if (confirmed) {
         g_playConfirmed = 1;
-        if (player->IsPressed(0x400) || PcbSync_CountJoinedPcbsAdvancedKarts() == 1) {
+        if (player->IsHeld(0x400) || PcbSync_CountJoinedPcbsAdvancedKarts() == 1) {
             g_gameMode = 0;
             SetTimerModeEnabled(0);
             self->next = 9;

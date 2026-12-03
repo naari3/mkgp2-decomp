@@ -92,7 +92,6 @@ typedef struct AmBackupDesc {
     u32 flags;
 } AmBackupDesc;
 
-extern s32 lbl_806CF010;
 
 extern s32 exi_disconnect(s32 a0);
 extern s32 exi_connect2(s32 a0, s32 a1);
@@ -251,7 +250,7 @@ s32 fn_80293DD4(void) {
         amsys_bss_806A469C.numCoin = fn_8028D870();
         if (amsys_bss_806A469C.ownFirm != 0 && firm->size != 0 && firm->buf != NULL) {
             firm->size = 0;
-            OSFreeToHeap(lbl_806CF010, firm->buf);
+            OSFreeToHeap(__OSCurrHeap, firm->buf);
             firm->buf = NULL;
         }
         s->state = 3;
@@ -454,13 +453,13 @@ s32 AmSys_LoadFirmware(u8 id) {
         DVDFastOpen(entry, &fi);
         memset(&firm, 0, sizeof(firm));
         firm.size = fi.length;
-        firm.buf = OSAllocFromHeap(lbl_806CF010, fi.length);
+        firm.buf = OSAllocFromHeap(__OSCurrHeap, fi.length);
         if (firm.buf == NULL) {
             DVDClose(&fi);
             return 1;
         }
         if (DVDReadPrio(&fi, firm.buf, firm.size, 0, 2) < firm.size) {
-            OSFreeToHeap(lbl_806CF010, firm.buf);
+            OSFreeToHeap(__OSCurrHeap, firm.buf);
             DVDClose(&fi);
             return 1;
         }

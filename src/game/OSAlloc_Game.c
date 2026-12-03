@@ -52,7 +52,7 @@ extern HeapDesc *OSAlloc_Game_bss_806D1200; /* HeapArray */
 extern int OSAlloc_Game_bss_806D1204; /* NumHeaps */
 extern void *OSAlloc_Game_bss_806D1208; /* ArenaStart */
 extern void *OSAlloc_Game_bss_806D120C; /* ArenaEnd */
-extern volatile int lbl_806CF010; /* __OSCurrHeap */
+extern volatile int __OSCurrHeap;
 
 void DebugPrintf(const char *fmt, ...);
 
@@ -60,7 +60,7 @@ void DebugPrintf(const char *fmt, ...);
 #define NumHeaps OSAlloc_Game_bss_806D1204
 #define ArenaStart OSAlloc_Game_bss_806D1208
 #define ArenaEnd OSAlloc_Game_bss_806D120C
-#define __OSCurrHeap lbl_806CF010
+#define __OSCurrHeap __OSCurrHeap
 
 #define InRange(cell, arenaStart, arenaEnd) \
     ((size_t)arenaStart <= (size_t)cell) && ((size_t)cell < (size_t)arenaEnd)

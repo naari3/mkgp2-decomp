@@ -188,17 +188,8 @@ struct NamCam {
     }
 };
 
-struct InputPlayer {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual unsigned int vf8(int);
-};
+#include "game/types/clInputInterface.h"
+typedef clInputInterface InputPlayer;
 
 static inline InputState *GetInput(void) {
     return SINGLETON_INSTANCE(g_pInputState);
@@ -543,7 +534,7 @@ static inline int ConfirmTick(clFlowNamcam *self) {
         }
     }
     if (self->namcam->ready != 0) {
-        if (player->vf8(0x2000) != 0) {
+        if (player->GetPressed(0x2000) != 0) {
             confirmed = 1;
         }
     }

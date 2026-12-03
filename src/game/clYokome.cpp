@@ -280,13 +280,13 @@ int clYokome::Update() {
     updateStart = OSGetTick();
     in = InputMgr_GetPlayer(GetInputManager(), 0);
     if (task == 0) {
-        if (in->Pressed(1) == 1) {
+        if (in->IsPressed(1) == 1) {
             task = CreateJob(lbl_803C2D20[sel].type);
-        } else if (in->Pressed(0x400) == 1) {
+        } else if (in->IsPressed(0x400) == 1) {
             return -4;
-        } else if (in->Pressed(0x80) == 1) {
+        } else if (in->IsPressed(0x80) == 1) {
             sel = (sel + 1) % 14;
-        } else if (in->Pressed(0x40) == 1) {
+        } else if (in->IsPressed(0x40) == 1) {
             sel = sel > 0 ? sel - 1 : 13;
         }
     } else if (!task->done) {

@@ -20,18 +20,18 @@ s32 BackupLoadHeader(u32 chan) {
     if (chan > 1) {
         return 1;
     }
-    info = &lbl_806DC918[chan];
-    if (BackupReadBytes(chan, 0, 0, ambackup_nm1_bss_806835E0, info->words * 4)) {
+    info = &g_amBackupInfo[chan];
+    if (BackupReadBytes(chan, 0, 0, g_amBackupBuffer, info->words * 4)) {
         return 1;
     }
-    hdr = (BackupHeader*)ambackup_nm1_bss_806835E0;
+    hdr = (BackupHeader*)g_amBackupBuffer;
     recSize = (hdr->words + 0xC + info->align - 1) & -info->align;
     sum = ChecksumFrom(hdr->data, 0, hdr->words - 0xC);
     if ((recSize > info->words >> 1 || hdr->sum != sum) &&
         hdr == NULL) {
         return 1;
     }
-    e = &ambackup_nm1_bss_80690DE0.entry[chan][0];
+    e = &g_amBackupState.entry[chan][0];
     e->addr = 0;
     e->cfg.flags = 0x83;
     mirror = e + 1;

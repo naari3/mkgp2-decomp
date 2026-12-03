@@ -190,11 +190,11 @@ bool clCSPartsYNWindow::IsReady()
         return 1;
     }
     if (self->cur == 0) {
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x20)) {
+        if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x20)) {
             Select(self, 1);
         }
     } else {
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x10)) {
+        if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x10)) {
             Select(self, 0);
         }
     }

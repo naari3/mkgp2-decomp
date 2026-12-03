@@ -5,10 +5,10 @@
 extern unsigned char ClSound_Initialized;
 extern SndSlot g_soundVoices[32];
 extern ClStreamSlot ClSound_ActiveStreams[4];
-extern int lbl_806CF010;
-extern void *lbl_806D16B4;
-extern void *lbl_806D16B8;
-extern void *lbl_806D16BC;
+extern int __OSCurrHeap;
+extern void *g_sndPoolData;
+extern void *g_sndProjectData;
+extern void *g_sndSampleDir;
 extern void ClStream_Shutdown(void);
 extern void sndQuit(void);
 extern void ARReset(void);
@@ -22,18 +22,18 @@ void ClSound_Shutdown(void) {
         sndQuit();
         ARReset();
         AIReset();
-        if (lbl_806D16B4) {
-            OSFreeToHeap(lbl_806CF010, lbl_806D16B4);
+        if (g_sndPoolData) {
+            OSFreeToHeap(__OSCurrHeap, g_sndPoolData);
         }
-        if (lbl_806D16B8) {
-            OSFreeToHeap(lbl_806CF010, lbl_806D16B8);
+        if (g_sndProjectData) {
+            OSFreeToHeap(__OSCurrHeap, g_sndProjectData);
         }
-        if (lbl_806D16BC) {
-            OSFreeToHeap(lbl_806CF010, lbl_806D16BC);
+        if (g_sndSampleDir) {
+            OSFreeToHeap(__OSCurrHeap, g_sndSampleDir);
         }
-        lbl_806D16B4 = 0;
-        lbl_806D16B8 = 0;
-        lbl_806D16BC = 0;
+        g_sndPoolData = 0;
+        g_sndProjectData = 0;
+        g_sndSampleDir = 0;
         for (i = 0; i < 32; i++) {
             g_soundVoices[i].id = -1;
             g_soundVoices[i].group = 0xff;

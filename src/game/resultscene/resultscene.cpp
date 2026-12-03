@@ -212,7 +212,7 @@ void clMessageTask::Update() {
         break;
     }
     case 1:
-        if (o->timer >= 600 || pl->Pressed(0x2000) || pl->Stick() >= lbl_806D8790) {
+        if (o->timer >= 600 || pl->GetPressed(0x2000) || pl->GetAccelerator() >= lbl_806D8790) {
             o->timer = 0;
             o->phase++;
         }
@@ -495,7 +495,7 @@ void clStaffrollTask::Update() {
             Draw2D_SpriteScaledAlpha(5, lbl_806D874C, lbl_806D8750 + a, lbl_806D8754, 1.0f, 1.0f, 0x2afc, 0);
         }
     }
-    if ((InputMgr_GetPlayer(GetInputManager(), 0)->Held(0x2000) || InputMgr_GetPlayer(GetInputManager(), 0)->Held(0x100)) &&
+    if ((InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x2000) || InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x100)) &&
         fade < lbl_806D8678) {
         if (clStream_IsPlaying(2)) clStream_fade(2, 1);
         fade = lbl_806D8678;

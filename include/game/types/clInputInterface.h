@@ -8,8 +8,8 @@ public:
     virtual float GetDefaultFloat();
     virtual float GetAccelerator();
     virtual float GetBrake();
-    virtual int IsPressed(unsigned int mask);
-    virtual int IsHeld(unsigned int mask);
+    virtual unsigned char IsPressed(unsigned int mask);
+    virtual unsigned char IsHeld(unsigned int mask);
     virtual unsigned int GetPressed(unsigned int mask);
     virtual unsigned int GetHeld(unsigned int mask);
     virtual void Read();

@@ -1,8 +1,8 @@
 #include <triforce/ambackup_private.h>
 
-u8 ambackup_nm1_bss_806835E0[0xD800];
-BackupState ambackup_nm1_bss_80690DE0;
-const BackupInfo lbl_806DC918[1] = {{0x2000, 0x20}};
+u8 g_amBackupBuffer[0xD800];
+BackupState g_amBackupState;
+const BackupInfo g_amBackupInfo[1] = {{0x2000, 0x20}};
 
 /* Running-sum checksum: the sum is a parameter so it takes r4 between the
  * pointer (r3) and the count (r5), as in the target. */
@@ -28,16 +28,16 @@ s32 BackupWriteRecord(u32 chan, void* data, BackupEntry* e) {
     if (e->cfg.id[0] == 0) {
         return 1;
     }
-    info = &lbl_806DC918[chan];
+    info = &g_amBackupInfo[chan];
     size = (e->cfg.size + 3) & ~3;
-    hdr = (BackupHeader*)ambackup_nm1_bss_806835E0;
+    hdr = (BackupHeader*)g_amBackupBuffer;
     recSize = (size + 0xC + info->align - 1) & -info->align;
     total = (e->cfg.flags & 2) ? recSize * 2 : recSize;
     if (e->reset && e->addr != 0) {
         total = info->words * 4 - e->addr;
         e->reset = FALSE;
     }
-    memset(ambackup_nm1_bss_806835E0, 0, recSize);
+    memset(g_amBackupBuffer, 0, recSize);
     memcpy(hdr->data, data, e->cfg.size);
     memcpy(hdr->id, e->cfg.id, 8);
     hdr->words = size >> 2;
@@ -47,9 +47,9 @@ s32 BackupWriteRecord(u32 chan, void* data, BackupEntry* e) {
         hdr->sum = 0;
     }
     if (e->cfg.flags & 2) {
-        memcpy(ambackup_nm1_bss_806835E0 + recSize, ambackup_nm1_bss_806835E0, recSize);
+        memcpy(g_amBackupBuffer + recSize, g_amBackupBuffer, recSize);
     }
-    if (BackupWriteBytes(chan, (e->cfg.flags >> 4) & 1, ambackup_nm1_bss_806835E0, e->addr, total)) {
+    if (BackupWriteBytes(chan, (e->cfg.flags >> 4) & 1, g_amBackupBuffer, e->addr, total)) {
         return 1;
     }
     return 0;
