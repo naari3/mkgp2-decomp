@@ -61,7 +61,7 @@ def find_dol():
     return None
 
 
-NAME = re.compile(r'^[A-Za-z_][\w:<>, *&]*$')
+NAME = re.compile(r'^[A-Za-z_@][\w:<>, *&@]*$')   # @unnamed@unit@:: for anonymous namespaces
 
 
 TSV = os.path.join(ROOT, 'docs', 'notes', 'rtti_classes.tsv')
