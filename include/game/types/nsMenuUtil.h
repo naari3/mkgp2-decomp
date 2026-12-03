@@ -14,30 +14,8 @@ struct SpriteObj {
     char pad8[4];
     float x, y, scaleX, scaleY, f1C, alpha;
 };
-struct Tween {
-    unsigned char on;
-    char pad1[3];
-    float from, to, speed, t, value;
-    Tween();
-    float Get() { return value; }
-    void Start(float a, float b, float s) {
-        from = a;
-        to = b;
-        speed = s;
-        t = 0.0f;
-        value = a;
-        on = 1;
-    }
-    void Update() {
-        if (on == 1) {
-            value = from * (1.0f - t) + to * t;
-            t += speed;
-            if (t > 1.0f) {
-                t = 1.0f;
-            }
-        }
-    }
-};
+#define FADETRACK_EXTERN_CTOR
+#include "game/types/FadeTrack.h"
 namespace nsMenuUtil {
 class clMenuNode {
 public:
@@ -45,14 +23,14 @@ public:
         active = 0;
         flag85 = 0;
         for (int i = 0; i < 5; i++)
-            tw[i].on = 0;
+            tw[i].active = 0;
     }
     virtual ~clMenuNode() { Sprite_Destroy(sprite, 1); }
     virtual void Update();
     virtual void Draw();
     SpriteObj *sprite;
     int delay;
-    Tween tw[5];
+    FadeTrack tw[5];
     unsigned char active;
     unsigned char flag85;
     unsigned char pad86[2]; /* tail padding, named so a derived class cannot use it */
@@ -63,8 +41,8 @@ class clSpriteNode : public clMenuNode {
 public:
     clSpriteNode(float x, float y, short id, int layer_, int delay = 0, unsigned char flip_ = 0)
         : clMenuNode(0, delay), resId(id), layer(layer_), flip(flip_) {
-        tw[3].Start(x, x, 1.0f);
-        tw[4].Start(y, y, 1.0f);
+        tw[3].Set(x, x, 1.0f);
+        tw[4].Set(y, y, 1.0f);
     }
     virtual ~clSpriteNode();
     virtual void Draw()
@@ -72,15 +50,15 @@ public:
         ResCtrl rc;
         rc.resId = resId;
         rc.Show(tw[3].Get(), tw[4].Get(), 1.0f);
-        if (tw[0].on == 1) {
+        if (tw[0].active == 1) {
             rc.SetColor(0xFFFFFF00 | ((int)(255.0f * tw[0].Get()) & 0xFF));
         }
         float sx = 1.0f;
         float sy = 1.0f;
-        if (tw[1].on == 1) {
+        if (tw[1].active == 1) {
             sx = tw[1].Get();
         }
-        if (tw[2].on == 1) {
+        if (tw[2].active == 1) {
             sy = tw[2].Get();
         }
         rc.scaleX = sx;

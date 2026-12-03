@@ -1056,7 +1056,6 @@ extern "C" void ResEntry_ReleaseAll(void) {
  * PreloadResource (0x80120D80) is the same pattern. Both are ordinary
  * functions that -inline auto expands into themselves.
  */
-#pragma exceptions off
 #pragma use_lmw_stmw on
 extern "C" inline int Stub_NoOp_80121c34(int x) { return x; }
 extern "C" inline void ResEntry_Release(ResEntry *r) {
@@ -1069,7 +1068,6 @@ extern "C" inline void ResEntry_Release(ResEntry *r) {
     r->id = 0; r->prev = -1; r->palette = 0; r->fC = 0;
     r->data0 = 0; r->data1 = 0; r->data2 = 0;
 }
-#pragma exceptions reset
 extern "C" int ReleaseResource(int id) {
     int a = Stub_NoOp_80121c34(id);
     int n = ResourceTable_GetChainNextId(a);

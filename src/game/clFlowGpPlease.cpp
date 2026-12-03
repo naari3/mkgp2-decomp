@@ -60,7 +60,7 @@ void RaceSlot_SetItemSlotByte(int, int, unsigned char);
 #include "game/FlowGpPleaseItemInfo.h"
 
 inline void nsFlowGpPlease::clItemInfoNode::Draw() {
-    FKDrawView_SetAlpha(holder.p, tween[0].v);
+    FKDrawView_SetAlpha(holder.p, tween[0].value);
     KartInfoPanel_Draw(holder.p);
 }
 
@@ -117,20 +117,20 @@ clFlowGpPlease::clFlowGpPlease() {
     panel = new nsMenuUtil::clMenuNode(sprite, 20);
     list.push_back(panel);
     panel = new nsMenuUtil::clSpriteNode(0x17ae, lbl_806D9E30, lbl_806D9E50);
-    panel->tween[1].Set(lbl_806D9E20, lbl_806D9E4C, lbl_806D9E54, lbl_806D9E20, lbl_806D9E20);
+    panel->tween[1].SetAll(lbl_806D9E20, lbl_806D9E4C, lbl_806D9E54, lbl_806D9E20, lbl_806D9E20);
     panel->Fade();
     list.push_back(panel);
     panel = new nsMenuUtil::clSpriteNode(Cup_GetPanelSpriteId(g_cupId), lbl_806D9E30, lbl_806D9E58);
     panel->Fade();
     list.push_back(panel);
     if (g_roundIndex >= 4) {
-        panel->tween[3].Set(lbl_806D9E5C, lbl_806D9E5C, lbl_806D9E60, lbl_806D9E20, lbl_806D9E5C);
+        panel->tween[3].SetAll(lbl_806D9E5C, lbl_806D9E5C, lbl_806D9E60, lbl_806D9E20, lbl_806D9E5C);
         panel = new nsMenuUtil::clSpriteNode(0x15f4, lbl_806D9E64, lbl_806D9E58);
         panel->Fade();
         list.push_back(panel);
     }
     panel = new nsMenuUtil::clFilterNode(15, 60, 40, 10, 1);
-    panel->tween[0].Set(lbl_806D9E20, lbl_806D9E68, lbl_806D9E3C, lbl_806D9E20, lbl_806D9E20);
+    panel->tween[0].SetAll(lbl_806D9E20, lbl_806D9E68, lbl_806D9E3C, lbl_806D9E20, lbl_806D9E20);
     list.push_back(panel);
     CardReward_RollRandomItem();
     CardReward_Pick(g_cupId, g_roundIndex);
@@ -155,18 +155,18 @@ static inline void TickNodes(GpNodeList::iterator it, GpNodeList::iterator end) 
             if (entry->delay <= 0) entry->active = 1;
             for (int i = 0; i < 5; ++i) {
                 if (entry->tween[i].active == 1) {
-                    entry->tween[i].v = entry->tween[i].x * (lbl_806D9E24 - entry->tween[i].w) + entry->tween[i].y * entry->tween[i].w;
-                    entry->tween[i].w += entry->tween[i].z;
-                    if (entry->tween[i].w > lbl_806D9E24) entry->tween[i].w = lbl_806D9E24;
+                    entry->tween[i].value = entry->tween[i].from * (lbl_806D9E24 - entry->tween[i].t) + entry->tween[i].to * entry->tween[i].t;
+                    entry->tween[i].t += entry->tween[i].speed;
+                    if (entry->tween[i].t > lbl_806D9E24) entry->tween[i].t = lbl_806D9E24;
                 }
             }
             entry->Update();
             if (entry->sprite) {
-                if (entry->tween[0].active == 1) entry->sprite->alpha = entry->tween[0].v;
-                if (entry->tween[1].active == 1) entry->sprite->scaleX = entry->tween[1].v;
-                if (entry->tween[2].active == 1) entry->sprite->scaleY = entry->tween[2].v;
-                if (entry->tween[3].active == 1) entry->sprite->x = entry->tween[3].v;
-                if (entry->tween[4].active == 1) entry->sprite->y = entry->tween[4].v;
+                if (entry->tween[0].active == 1) entry->sprite->alpha = entry->tween[0].value;
+                if (entry->tween[1].active == 1) entry->sprite->scaleX = entry->tween[1].value;
+                if (entry->tween[2].active == 1) entry->sprite->scaleY = entry->tween[2].value;
+                if (entry->tween[3].active == 1) entry->sprite->x = entry->tween[3].value;
+                if (entry->tween[4].active == 1) entry->sprite->y = entry->tween[4].value;
                 Sprite_AdvanceAnim(entry->sprite, lbl_806D9E2C);
             }
         }
@@ -206,7 +206,7 @@ int clFlowGpPlease::Poll() {
     if ((timer >= 300 || (pressed == 1 && timer >= 180)) && active == 0) {
         active = 1; timer = 0;
         nsMenuUtil::clMenuNode *p = new nsMenuUtil::clFilterNode(0, 0, 0, 0, 7);
-        p->tween[0].Set(lbl_806D9E20, lbl_806D9E24, lbl_806D9E28, lbl_806D9E20, lbl_806D9E20);
+        p->tween[0].SetAll(lbl_806D9E20, lbl_806D9E24, lbl_806D9E28, lbl_806D9E20, lbl_806D9E20);
         list.push_back(p);
     }
     if (active == 1 && timer > 31) {

@@ -1568,6 +1568,17 @@ piece of the port's C++ ABI bridge) and from typed members.
     earlier. `y` first, x in a local before or after `y`, a local for
     slide.p, a (float) cast, a SetUniformScale inline, one Value() into a
     local: 96.8-98.9%. A reference or pointer to the table entry: 81%.
+  - clCSScenePlayDemo PrintClassName ("clSceneInterface" pool string):
+    an uncalled `CheckType(clSceneInterface *)` doing
+    `dynamic_cast<clCSScenePlayDemo *>` (the ASSUMED shape) emits the RTTI
+    names in the wrong order (derived name first) and moves the base list
+    in front of the jump table in .data, at the old place or at the end of
+    the file. The cast needs the base name first, which no downcast from
+    clSceneInterface gives. Kept as the marked print function.
+  - clCSSceneCardBrowse "clCSPartsInerface": the string is the last 0x12
+    bytes of .rodata (symbols.txt calls it optionText67C) with no RTTI
+    record in .sdata, so it is a name string whose class data the linker
+    dropped; not tried.
 
 - Eighth round (n3 thread B, 12-02):
   - Constructors have one argument order per target now

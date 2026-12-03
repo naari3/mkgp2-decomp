@@ -2387,4 +2387,3 @@ extern "C" int PCBComm_Init(void)
 #undef g_ring
 #undef g_slots
 #undef g_snaps
-#pragma cplusplus off
