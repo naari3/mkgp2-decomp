@@ -360,7 +360,6 @@
     "@322": "jumptable_803FF968"
   },
   "src/game/InputMgr.c": {
-    "__ct__11InputObjectFi": "InputObj_Ctor_Internal",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -9376,14 +9375,10 @@
     "@458": "@eti_80029240"
   },
   "src/game/clInputJAMMA.cpp": {
-    "__ct__16clInputInterfaceFv": "JvsInput_SetVtable",
-    "__dt__16clInputInterfaceFv": "JvsInput_DtorAndFree",
     "Update__16clInputInterfaceFv": "InputObj_Update_Stub",
     "GetDefaultFloat__16clInputInterfaceFv": "InputObj_GetDefaultFloat",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__16clInputInterface": "data_803F5698_data_806CED78",
-    "__ct__12clInputJAMMAFi": "InputObj_Ctor_Internal",
-    "__dt__12clInputJAMMAFv": "InputObj_Ctor",
     "GetSteering__12clInputJAMMAFv": "InputObj_GetSteering",
     "GetAccelerator__12clInputJAMMAFv": "InputObj_GetAccelerator",
     "GetBrake__12clInputJAMMAFv": "InputObj_GetBrake",
@@ -9428,8 +9423,6 @@
     "@365": "@eti_8001FAE4"
   },
   "src/game/JvsInputStubs.c": {
-    "__ct__16clInputInterfaceFv": "JvsInput_SetVtable",
-    "__dt__16clInputInterfaceFv": "JvsInput_DtorAndFree",
     "__RTTI__16clInputInterface": "JvsInput_data_806CED88",
     "Update__16clInputInterfaceFv": "InputObj_Update_Stub",
     "GetDefaultFloat__16clInputInterfaceFv": "InputObj_GetDefaultFloat",
