@@ -30,7 +30,7 @@ struct CoinCounter {
 
 #include "game/types/ChoicePanel.h"
 
-#include "game/types/ItemMsgWnd.h"
+#include "game/types/clTimerDisp.h"
 
 #include "game/types/SyncWaiter.h"
 
@@ -54,7 +54,7 @@ struct ItemDisplay;
 struct RankLog;
 
 extern "C" {
-extern ItemMsgWnd *g_flowCardFader;
+extern clTimerDisp *g_flowCardFader;
 extern unsigned char g_continueChosen;
 extern unsigned char lbl_806D17F1;
 extern int lbl_806D11A8;
@@ -93,8 +93,8 @@ void SpritePairOwner_Draw(CoinPrompt *p);
 void SpritePairOwner_Tick(CoinPrompt *p);
 void SpritePairOwner_FadeIn(CoinPrompt *p);
 void SpritePairOwner_FadeOut(CoinPrompt *p);
-void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
-void fn_802321D4(ItemMsgWnd *wnd);
+void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
+void fn_802321D4(clTimerDisp *wnd);
 void ChoicePanel_Choose(ChoicePanel *p, int a, int b);
 void ChoicePanel_Close(ChoicePanel *p);
 void ChoicePanel_dtor(ChoicePanel *p, int flag);
@@ -127,8 +127,8 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 }
 
-static inline ItemMsgWnd *ItemMsg_Get() {
-    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new ItemMsgWnd);
+static inline clTimerDisp *ItemMsg_Get() {
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
 }
 
 static inline RankLog *GetRankLog() {

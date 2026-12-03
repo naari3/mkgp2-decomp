@@ -379,10 +379,7 @@ struct clStaffrollTask : clCSSceneEnding::clTaskInterface {
 
 
 
-struct ItemMsgWnd {
-    ItemMsgWnd();
-    char body[0x5c];
-};
+#include "game/types/clTimerDisp.h"
 
 struct CoinPrompt {
     CoinPrompt(int a, int b, int c, int d, int e);
@@ -413,8 +410,8 @@ struct PtrVec : PtrVecMid {
 
 
 extern "C" {
-extern ItemMsgWnd *g_flowCardFader;
-extern void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
+extern clTimerDisp *g_flowCardFader;
+extern void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 extern void SpriteAnimHandle_Destroy(void *h, int flag);
 extern void SpriteHandle_Destroy(void *h);
 extern void SetRumbleOutput(int a, int b);
@@ -422,8 +419,8 @@ extern void DestroyRumbleController(void);
 extern void ReleaseResource(int id);
 }
 
-static inline ItemMsgWnd *ItemMsg_Get() {
-    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new ItemMsgWnd);
+static inline clTimerDisp *ItemMsg_Get() {
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
 }
 
 /* clYTaskInterface, clCTaskInterface: their tables stay in the interface unit. */

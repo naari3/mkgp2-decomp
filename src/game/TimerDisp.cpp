@@ -18,27 +18,7 @@ void Sprite_SetAnimTime(Sprite *s, float t);
 void SoundMgr_Play(int id);
 }
 
-class clTimerDisp {
-public:
-    int prio;
-    int digitSet;
-    int ring;
-    int markSec;
-    int sec;
-    int prevSec;
-    float time;
-    float x, y;
-    unsigned char visible;
-    Sprite *rings[4];
-    Sprite *digitSpr[3];
-    short *digits[3][2];
-
-    clTimerDisp();
-    ~clTimerDisp();
-    void Reset();
-    void Draw();
-    void SetTime(float t);
-};
+#include "game/types/clTimerDisp.h"
 
 void clTimerDisp::Reset() {
     SetTime(-1.0f);

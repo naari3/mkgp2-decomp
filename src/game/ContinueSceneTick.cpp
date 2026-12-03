@@ -5,7 +5,7 @@ ContinueMode *PcbLink_GetInstance();
 void SpritePairOwner_FadeIn(CoinPrompt *);
 void SpritePairOwner_FadeOut(CoinPrompt *);
 void SpritePairOwner_Tick(CoinPrompt *);
-void fn_802321D4(ItemMsgWnd *);
+void fn_802321D4(clTimerDisp *);
 void ChoicePanel_Update(ChoicePanel *, int, int);
 static inline void CounterDraw(CoinCounter *c, const char *base) {
     char buf[0x80];

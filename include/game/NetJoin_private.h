@@ -45,7 +45,7 @@ struct TextSprite {
 
 #include "game/types/ChoicePanel.h"
 
-#include "game/types/ItemMsgWnd.h"
+#include "game/types/clTimerDisp.h"
 
 struct PcbMode {
     char pad00[8];
@@ -56,7 +56,7 @@ struct PcbMode {
 struct RankLog;
 
 extern "C" {
-extern ItemMsgWnd *g_flowCardFader;
+extern clTimerDisp *g_flowCardFader;
 extern RankLog *g_rankLog;
 extern unsigned char g_continueChosen;
 extern unsigned char lbl_806D17F1;
@@ -116,7 +116,7 @@ void SpritePairOwner_SetBackPos(SceneObj *p, float a, float b);
 void SpritePairOwner_SetBackHandlePos(SceneObj *p, float a, float b);
 void SpritePairOwner_Reset(SceneObj *p);
 void SpritePairOwner_FadeIn(SceneObj *p);
-void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
+void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 void UiSE_CountdownTick(int t);
 void UiSE_Decide2(void);
 void TitleStats_ResetRaceStagingState(RankLog *log);
@@ -165,8 +165,8 @@ inline void SpriteBox::SetAlpha(int a) {
     }
 }
 
-static inline ItemMsgWnd *ItemMsg_Get() {
-    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new ItemMsgWnd);
+static inline clTimerDisp *ItemMsg_Get() {
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
 }
 
 static inline RankLog *GetRankLog() {

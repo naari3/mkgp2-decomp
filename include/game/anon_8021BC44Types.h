@@ -142,11 +142,7 @@ struct clCSPartsResultRecord : clCSPartsInerface {
 struct clCSSceneGetTitle : clSceneInterface {
 };
 
-struct ItemMsgWnd {
-    char body[0x5C];
-    ItemMsgWnd();
-    ~ItemMsgWnd();
-};
+#include "game/types/clTimerDisp.h"
 
 #include "game/types/ChoicePanel.h"
 
@@ -270,7 +266,7 @@ extern char lbl_806DB088[4];
 extern char lbl_806DB138[8];
 extern TaEntry lbl_80679C88;
 extern PlayerData g_playerData;
-extern ItemMsgWnd *g_flowCardFader;
+extern clTimerDisp *g_flowCardFader;
 extern void *g_flashFx;
 extern float g_totalRaceTime;
 extern int g_reverseRoundFlag;
@@ -340,7 +336,7 @@ void TextRow_AddText(TextRow *row, const char *text, unsigned char r, unsigned c
 void TextRow_Draw(TextRow *row);
 void FlashFx_Hide(void *fx);
 void FlashFx_Show(void *fx);
-void clTimerDisp_SetTime(ItemMsgWnd *w, float t);
+void clTimerDisp_SetTime(clTimerDisp *w, float t);
 void SpritePairOwner_SetBackHandlePos(CoinPrompt *p, float a, float b);
 void SpritePairOwner_SetFrontHandlePos(CoinPrompt *p, float a, float b);
 void SpritePairOwner_SetBackPos(CoinPrompt *p, float a, float b);
@@ -386,8 +382,8 @@ static inline void SetInput(unsigned char en) {
     in->edge = 0;
 }
 
-static inline ItemMsgWnd *ItemMsg_Get() {
-    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new ItemMsgWnd);
+static inline clTimerDisp *ItemMsg_Get() {
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
 }
 
 static inline void SetXY(Sprite *s, float x, float y) {

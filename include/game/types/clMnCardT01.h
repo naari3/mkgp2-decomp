@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLMNCARDT01_H
 #include "game/types/clMnCardClasses.h"
 #include "game/singleton.h"
-#include "game/types/ItemMsgWnd.h"
+#include "game/types/clTimerDisp.h"
 
 struct CoinCounter {
     char body[0x10];
@@ -20,7 +20,7 @@ struct ChoicePanel;
 
 extern "C" {
 extern InputState *g_pInputState;
-extern ItemMsgWnd *g_flowCardFader;
+extern clTimerDisp *g_flowCardFader;
 extern int lbl_803BFF40[];
 extern const char *g_noCardWarningText[][3];
 extern const float lbl_806DA800;
@@ -37,7 +37,7 @@ extern const float lbl_806DA7E4;
 int isJapanese(void);
 void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
 void TexMgr_SetPos(TextManager *tm, float x, float y);
-void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
+void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 void ChoicePanel_dtor(ChoicePanel *p, int flag);
 void CoinCounter_dtor(CoinCounter *p, int flag);
 void CreditHud_SetActiveSlot(int mode);
@@ -63,8 +63,8 @@ struct CoinWindowHolder {
 
 #include "game/types/ChoicePanel.h"
 
-static inline ItemMsgWnd *ItemMsg_Get() {
-    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new ItemMsgWnd);
+static inline clTimerDisp *ItemMsg_Get() {
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
 }
 
 
