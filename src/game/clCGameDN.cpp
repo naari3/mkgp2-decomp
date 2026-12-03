@@ -1,6 +1,6 @@
 #include "game/singleton.h"
 extern "C" { unsigned char SoundMgr_IsActive(int); void SoundMgr_Stop(int); }
-/* JumpDistanceMode_Init (0x80213210): constructor of the jump-distance
+/* clCGameDN::clCGameDN (0x80213210): constructor of the jump-distance
  * minigame mode. Builds the player kart, camera, HUD, goal lines and
  * landing-grid objects. */
 

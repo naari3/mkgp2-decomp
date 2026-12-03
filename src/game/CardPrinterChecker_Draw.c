@@ -45,15 +45,7 @@ typedef __va_list va_list;
 #include <stdarg.h>
 #endif
 
-struct TexMgr {
-    TexMgr();
-    ~TexMgr() {}
-    unsigned char pad00[0x18];
-    int mode; /* 0x18 */
-    unsigned char pad1C[0x20 - 0x1C];
-    int texId; /* 0x20 */
-    unsigned char pad24[0x234 - 0x24];
-};
+#include "game/types/TexMgr.h"
 
 extern "C" {
 extern const char *const g_printerErrorLabels[][2][2]; /* status error labels [code - 1][isJapanese][line] */
@@ -87,7 +79,7 @@ extern "C" void TexMgr_DrawText_Format_Variant3(int mode, const char *fmt, float
     int enabled;
 
     tm.mode = mode;
-    tm.texId = -1;
+    tm.color = -1;
     TexMgr_SetPos(&tm, x, y);
     enabled = OSDisableInterrupts();
     va_start(args, fmt);
@@ -147,7 +139,7 @@ extern "C" void TexMgr_DrawText_Format_Variant4(int mode, const char *fmt, float
     int enabled;
 
     tm.mode = mode;
-    tm.texId = -1;
+    tm.color = -1;
     TexMgr_SetPos(&tm, x, y);
     enabled = OSDisableInterrupts();
     va_start(args, fmt);

@@ -1777,7 +1777,7 @@ extern unsigned int lbl_806D73D8;
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 extern unsigned int __vt__7clCGame[];
 
-/* --- native C++ ctor (same shape as ReverseChallenge_Init / JumpDistanceMode_Init) --- */
+/* --- native C++ ctor (same shape as clCGameWC::clCGameWC / clCGameDN::clCGameDN) --- */
 C_REGION_END
 #pragma cplusplus on
 void *operator new(size_t size);

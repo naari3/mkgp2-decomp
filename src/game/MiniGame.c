@@ -276,52 +276,52 @@ static inline int round_half(void) {
  * destructor is the key function; Update and Draw are empty. */
 #include "game/types/clCGame.h"
 
-class SuikaBall {
+class clCGameMR {
     char data[0x6c];
 public:
-    SuikaBall();
+    clCGameMR();
 };
 
-class NokoNokoChallenge {
+class clCGameDK {
     char data[0x48];
 public:
-    NokoNokoChallenge();
+    clCGameDK();
 };
 
-class ReverseChallenge {
+class clCGameWC {
     char data[0x4c];
 public:
-    ReverseChallenge();
+    clCGameWC();
 };
 
-class BiribiriLand {
+class clCGamePC {
     char data[0x44];
 public:
-    BiribiriLand();
+    clCGamePC();
 };
 
-class CGameCoin {
+class clCGameKP {
     char data[0xc4];
 public:
-    CGameCoin();
+    clCGameKP();
 };
 
-class RivalRun {
+class clCGameRB {
     char data[0x3c];
 public:
-    RivalRun();
+    clCGameRB();
 };
 
-class MiniGame_CoinChallenge {
+class clCGameYI {
     char data[0x48];
 public:
-    MiniGame_CoinChallenge();
+    clCGameYI();
 };
 
-class JumpDistanceMode {
+class clCGameDN {
     char data[0x8c];
 public:
-    JumpDistanceMode();
+    clCGameDN();
 };
 
 static inline int CupIndex(void) {
@@ -376,21 +376,21 @@ void *MiniGame_CreateByCourseid(void) {
 
     switch (g_cupId) {
     case 9:
-        return new SuikaBall;
+        return new clCGameMR;
     case 10:
-        return new NokoNokoChallenge;
+        return new clCGameDK;
     case 11:
-        return new ReverseChallenge;
+        return new clCGameWC;
     case 12:
-        return new BiribiriLand;
+        return new clCGamePC;
     case 13:
-        return new CGameCoin;
+        return new clCGameKP;
     case 14:
-        return new RivalRun;
+        return new clCGameRB;
     case 15:
-        return new MiniGame_CoinChallenge;
+        return new clCGameYI;
     case 16:
-        return new JumpDistanceMode;
+        return new clCGameDN;
     default:
         return 0;
     }
