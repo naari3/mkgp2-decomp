@@ -237,8 +237,8 @@ extern int g_currentSceneState;
 extern void *g_rankLog;
 extern Deletable *g_screenEffect;
 extern Deletable *g_itemBoxManager;
-extern Vec RaceScene_FrameUpdate_bss_805D2B10;
-extern Vec RaceScene_FrameUpdate_bss_805D2B1C;
+extern Vec g_raceCamEye;
+extern Vec g_raceCamInterest;
 extern unsigned char g_rendererGateFlag;
 extern unsigned char g_nonFirstFinishFlag;
 extern unsigned char g_hitMessageEnabled;
@@ -919,10 +919,10 @@ int clGameSingle::Update()
     Jyugemu_ReverseFlag_Tick(this->jyugemuReverse);
     LapBannerScene_UpdateAndDriveAnim(this->lapBanner);
     CourseEnvironment_UpdateAndCullZones_Timed(this->environment);
-    CObj_LoadProjMatrix(this->scene, &RaceScene_FrameUpdate_bss_805D2B10);
-    CObj_ApplyScissor(this->scene, &RaceScene_FrameUpdate_bss_805D2B1C);
+    CObj_LoadProjMatrix(this->scene, &g_raceCamEye);
+    CObj_ApplyScissor(this->scene, &g_raceCamInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(RaceScene_FrameUpdate_bss_805D2B10, RaceScene_FrameUpdate_bss_805D2B1C);
+    VfxSlotMgr_Update(g_raceCamEye, g_raceCamInterest);
 
     if (g_currentSceneState != 0x2D && g_rendererGateFlag == 1 && IsRaceStarted() == 1 &&
         g_raceTimeRemaining > 0.0f) {

@@ -314,7 +314,7 @@ extern "C" {
 extern unsigned char lbl_806D1290;
 extern const float lbl_806D7074, lbl_806D7078, lbl_806D707C, lbl_806D7080, lbl_806D7094;
 extern const float lbl_806D7098, lbl_806D709C, lbl_806D70A0, lbl_806D70A4, lbl_806D70A8;
-extern Vec3 NokoNokoChallenge_Update_bss_80677C58, NokoNokoChallenge_Update_bss_80677C64;
+extern Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
 void ItemObjectManager_PerFrameUpdate(void *);
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
@@ -914,10 +914,10 @@ int clCGameDK::Update()
         }
     }
     shots->Update();
-    CObj_LoadProjMatrix(scene, &NokoNokoChallenge_Update_bss_80677C58);
-    CObj_ApplyScissor(scene, &NokoNokoChallenge_Update_bss_80677C64);
+    CObj_LoadProjMatrix(scene, &g_nokoNokoCamEye);
+    CObj_ApplyScissor(scene, &g_nokoNokoCamInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(NokoNokoChallenge_Update_bss_80677C58, NokoNokoChallenge_Update_bss_80677C64);
+    VfxSlotMgr_Update(g_nokoNokoCamEye, g_nokoNokoCamInterest);
     if (IsRaceStarted() == 1 && g_raceEnded != 1) {
         if (g_raceTimeRemaining >= 0.0f) {
             g_raceTimeRemaining -= lbl_806D70A0;

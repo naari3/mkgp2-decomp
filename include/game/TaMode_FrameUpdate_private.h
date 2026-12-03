@@ -148,7 +148,7 @@ static inline float QuantizeInput(float v)
 struct TaBookend { Vec eye, target; };
 extern "C" {
 struct TaRecord { int character; const char *name; int score; float time; };
-extern Vec TaMode_FrameUpdate_bss_805D2B28, TaMode_FrameUpdate_bss_805D2B34;
+extern Vec g_taCamEye, g_taCamInterest;
 #ifdef __MWERKS__
 extern void *g_taSound, *g_taPathManager, *g_taGhostCar;
 #else /* this namespace sees them with another type: views of the same objects */
