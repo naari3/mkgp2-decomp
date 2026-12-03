@@ -93,7 +93,7 @@ extern void SoundChannels_ClearAll();
 void TexMgr_SetTexture(void *t, const char *fmt, ...);
 void TornadoEffect_SetFlagC0(void *e);
 extern void __construct_array();
-extern void clNormal3D_Construct();
+extern void __ct__10clNormal3DFPCci();
 void clNormal3D_SetScale(void *o, float x, int a, float y, float z, float w);
 void SpriteHandle_ResetAll(void);
 void *SceneCache_AcquireNormal(void *spr, int phase);

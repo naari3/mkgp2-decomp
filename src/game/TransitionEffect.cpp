@@ -25,7 +25,7 @@ extern const float lbl_806D2FE8, lbl_806D2FEC, lbl_806D2FF0, lbl_806D2FF4;
 
 extern "C" {
 void *Alloc(unsigned long);
-void clNormal3D_Construct(void *, const char *, int);
+void __ct__10clNormal3DFPCci(void *, const char *, int);
 void Object_JObjUpdate_870(void *, int);
 void Object_SetByte48(void *, int);
 void NamCamTexture_ctor(void *);
@@ -56,7 +56,7 @@ struct TransitionQuadInit : TransitionQuad {
 };
 struct TransitionModelInit {
     unsigned char opaque[0x5C];
-    TransitionModelInit() { clNormal3D_Construct(this, "warp.dat", 1); }
+    TransitionModelInit() { __ct__10clNormal3DFPCci(this, "warp.dat", 1); }
 };
 #include "game/TransitionEffectMembers.h"
 typedef TransitionModelOwnerT<TransitionModelInit> TransitionModelOwner;

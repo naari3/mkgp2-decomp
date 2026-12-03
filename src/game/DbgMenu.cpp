@@ -145,7 +145,7 @@ extern void *AllocArray(unsigned long size);
 extern void ResCtrl_Clear(ResCtrl *r);
 extern int SpriteHandle_CreateDefault(ResCtrl *r, int type);
 extern void SpriteHandle_DrawOnce(ResCtrl *r, int type);
-extern void clNormal3D_Construct(void *p, char *name, int a);
+extern void __ct__10clNormal3DFPCci(void *p, char *name, int a);
 extern void Sprite_InitWithAnim(void *p, int id, int a, int b);
 extern void Sprite_AdvanceAnim(Sprite *s, float t);
 extern void SpriteAnim_Draw(Sprite *s);

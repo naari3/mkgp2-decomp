@@ -180,7 +180,7 @@ extern void HUD_Init();
 extern void InputManager_Init();
 extern void WeatherSystem_Init();
 extern void __construct_array();
-extern void clNormal3D_Construct();
+extern void __ct__10clNormal3DFPCci();
 extern unsigned int lbl_806D7060;
 extern unsigned int ResCtrl_Init[];
 extern unsigned int __vt__7clCGame[];
