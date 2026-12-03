@@ -11178,12 +11178,7 @@
     "__RTTI__11clGameWorld": "extern:GameModeBase_RTTI_806CF1A0"
   },
   "src/game/clsound/ClSound_Update3DVoice.c": {
-    "lbl_80379554_p1": "lbl_80379554",
-    "Vec3_Subtract_p7": "Vec3_Subtract",
-    "fn_80194158_p16": "ClampU8",
-    "ClSound_Update3DVoice_ext1": "ClSound_Update3DVoice",
-    "ClSound_Update3DVoice_ext2": "ClSound_Update3DVoice",
-    "ClSound_Update3DVoice_ext3": "ClSound_Update3DVoice"
+    "fn_80194158_p16": "ClampU8"
   },
   "src/game/PCBCheckRecv.c": {
     "@72": "@etb_80008D1C",
@@ -13540,7 +13535,7 @@
     "ClSound_SetVolume__5view7FUiUc": "ClSound_SetVolume",
     "ClSound_SetPitch__5view7FUiUs": "ClSound_SetPitch",
     "DbgMenu_Pop__5view7Fv": "DbgMenu_Pop",
-    "fn_801915DC__5view7Fi": "fn_801915DC",
+    "ClSound_GetDefaultVolume__5view7Fi": "ClSound_GetDefaultVolume",
     "DbgConsole_Printf__5view7FiiPCce": "DbgConsole_Printf",
     "ClSound_StopAll__5view7Fv": "ClSound_StopAll",
     "fn_8017EC90__5view7FiPviiUi": "fn_8017EC90",
