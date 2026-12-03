@@ -14,7 +14,7 @@ int SpriteAnim_Load(Sprite *, int, int, short *);
 void SprSlot_ClearAll();
 void Sprite_AdvanceAnim(Sprite *, float);
 const char *ResourceTable_GetFilePathPtr(int entry);
-const char *fn_801228D4(int entry);
+const char *ResourceTable_GetName(int entry);
 extern const float lbl_806DA058, lbl_806DA068, lbl_806DA06C, lbl_806DA070, lbl_806DA074, lbl_806DA078, lbl_806DA07C;
 extern const double lbl_806DA060;
 }
@@ -122,8 +122,8 @@ void clSpriteViewer::Draw() {
         if (ResourceTable_GetFilePathPtr(resource) != 0) {
             OverlayText(2, 0, 2, "FILE : %s", ResourceTable_GetFilePathPtr(resource));
         }
-        if (fn_801228D4(resource) != 0) {
-            OverlayText(2, 0, 3, "NAME : %s", fn_801228D4(resource));
+        if (ResourceTable_GetName(resource) != 0) {
+            OverlayText(2, 0, 3, "NAME : %s", ResourceTable_GetName(resource));
         }
     }
     SpriteAnim_Draw(sprite);

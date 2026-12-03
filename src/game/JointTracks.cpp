@@ -4236,12 +4236,12 @@ void clMapAnim::Seek(int frame) {
 extern "C" {
 static void AddTracks(TaskBucket *self, const TrackGroup *entry, int group, void *model);
 static void AddAnimated(TaskBucket *self, const char **animated, int group, void *model);
-void *fn_802407C8(TaskBucket *self) {
-    __construct_array(self, (void *)TaskBucket_Init, (void *)fn_80240764, 12, 32);
+void *clMapAnimManager_Ctor(TaskBucket *self) {
+    __construct_array(self, (void *)TaskBucket_Init, (void *)TaskBucket_Dtor, 12, 32);
     return self;
 }
 
-void *fn_80240764(TaskBucket *self, short destroy) {
+void *TaskBucket_Dtor(TaskBucket *self, short destroy) {
     if (self) {
         if (self) {
             if (self) {
@@ -4253,7 +4253,7 @@ void *fn_80240764(TaskBucket *self, short destroy) {
     return self;
 }
 
-void *fn_802406A4(TaskBucket *self, short destroy) {
+void *clMapAnimManager_Dtor(TaskBucket *self, short destroy) {
     TaskBucket *bucket;
     int i;
     DispatchTask **it;
@@ -4266,13 +4266,13 @@ void *fn_802406A4(TaskBucket *self, short destroy) {
             ++bucket;
             ++i;
         } while (i < 32);
-        __destroy_arr(self, (void *)fn_80240764, 12, 32);
+        __destroy_arr(self, (void *)TaskBucket_Dtor, 12, 32);
         if (destroy > 0) MemoryManager_TimedFree(self);
     }
     return self;
 }
 
-int fn_80240618(TaskBucket *self, const char *name, int group, void *model) {
+int MapAnim_LoadCupGroup(TaskBucket *self, const char *name, int group, void *model) {
     const TrackGroup *groups;
     switch (g_cupId) {
     case 7: case 15: groups = (const TrackGroup *)JointTracks_rodata_803EA5D4; break;
