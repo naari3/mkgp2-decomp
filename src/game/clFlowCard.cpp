@@ -69,16 +69,7 @@ typedef std::auto_ptr<Sprite> OwnedSprite;
 typedef std::unique_ptr<Sprite> OwnedSprite;
 #endif
 
-struct TextSprite {
-    char pad000[0x18];
-    int visible;
-    char pad01C[4];
-    unsigned int color;
-    char pad024[0x22C - 0x24];
-    float spacing;
-    TextSprite();
-    ~TextSprite() {}
-};
+#include "game/types/TextManager.h"
 
 template <class T> struct Own {
     T *p;
@@ -121,7 +112,7 @@ struct ChoicePanel {
     int result;
     float ax, ay, bx, by;
     char pad2C[0x50 - 0x2C];
-    std::vector<TextSprite *> labels;
+    std::vector<TextManager *> labels;
     int x5C;
     Sprite *cursor;
     int x64;
@@ -391,7 +382,7 @@ struct clMenuNode {
 
 /* A caption line: a fade node drawing one text sprite. */
 struct clStringNode : clMenuNode {
-    TextSprite text;
+    TextManager text;
     int layer;
     unsigned char r;
     unsigned char g;
@@ -400,7 +391,7 @@ struct clStringNode : clMenuNode {
     clStringNode(float x, float y, const char *s) {
         tracks[3].Set(x, x, lbl_806D9A34);
         tracks[4].Set(y, y, lbl_806D9A34);
-        text.visible = 1;
+        text.font = 1;
         TexMgr_SetAlign(&text, 1);
         TexMgr_SetTextureW(&text, s);
         TexMgr_ApplyAlign(&text);
@@ -411,7 +402,7 @@ struct clStringNode : clMenuNode {
         layer = 7;
     }
     void SetSpacing(int spacing) {
-        text.spacing = spacing;
+        text.advance = spacing;
         TexMgr_ApplyAlign(&text);
     }
     ~clStringNode();
@@ -431,10 +422,10 @@ typedef nsMenuUtil::clStringNode TextNode;
         rc.Show(lbl_806D9A2C, lbl_806D9A30, lbl_806D9A34);              \
         rc.SetColor(0xFF);                                              \
         SpriteHandle_DrawOnce(&rc, 6);                                            \
-        TextSprite t;                                                   \
+        TextManager t;                                                  \
         TexMgr_SetAlign(&t, 1);                                             \
-        t.visible = 1;                                                  \
-        t.spacing = lbl_806D9A38;                                       \
+        t.font = 1;                                                     \
+        t.advance = lbl_806D9A38;                                       \
         t.color = 0xFFFFFFFF;                                           \
         TexMgr_SetPos(&t, lbl_806D9A2C, lbl_806D9A30);                    \
         TexMgr_SetTexture(&t, GetTextureByIdAndLang(0x99, -1));         \

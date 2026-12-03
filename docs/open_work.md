@@ -1498,11 +1498,13 @@ piece of the port's C++ ABI bridge) and from typed members.
     type needs the MSL headers in every FlowScene.h unit (~120, which then
     drop out of the build without build/msl_cw25), so it waits for a
     decision on making MSL a hard requirement.
-  - FlowFader/FlowFaderI/FlowFaderF are clCounterInterface/clIntCounter/
-    clFloatCounter (NamCamCounters.h, types/clFloatCounter.h and
-    types/clIntCounter801F.h define them again). clNameDisp.cpp has its own
-    clCounterInterface with ten pure slots for a weak table at 0x804EE898;
-    work out that table before merging.
+  - The counters are named clCounterInterface/clIntCounter/clFloatCounter
+    in FlowScene.h now (12-03). Still defined again: NamCamCounters.h
+    (NamCamFlow takes FLOWSCENE_NO_COUNTERS), types/clFloatCounter.h,
+    types/clIntCounter801F.h (clEzMenu aliases FlowScene.h's copy back to
+    FlowFader/FlowFaderI). clNameDisp.cpp has its own clCounterInterface
+    with ten pure slots for a weak table at 0x804EE898 (it aliases the
+    header's base to FlowFader); work out that table to merge them.
   - ChoicePanel (implemented in resultscene_nm1.cpp, views in 6 more
     files) holds two std::vector members; resultscene_shared.h spells them
     as hand-written ResultBuf1/2, so one header waits for the same MSL
@@ -1516,7 +1518,16 @@ piece of the port's C++ ABI bridge) and from typed members.
     TEXTMANAGER_EXTERN_DTOR; a unit that needs the inline destructor
     defines `inline TextManager::~TextManager() {}` after them.
   - csSceneCoinMilage keeps a spelled-out ResCtrl (inline destructor in its
-    main .text; struct copies with `tail0..3`, not an array).
+    main .text; struct copies with `tail0..3`, not an array); so does
+    clFlowCard (KeyLabel_MakeResCtrl returns one by value). CreditMgr's has
+    an out-of-line destructor, ResultFx's is 4 bytes longer.
+  - TextSprite: clFlowCard's is TextManager now. Where a unit maps both
+    __ct__10TextSpriteFv (TexMgr_Init) and __ct__11TextManagerFv
+    (fn_80149214) in tools/extab_user_renames.json (TextRow_*,
+    clCSSceneAccoladeTA, the clCSSceneNextRaceBT units, csSceneCoinMilage),
+    "TextSprite" is the real TextManager and their "TextManager" is the
+    unnamed subclass whose inline ctor is fn_80149214: name that subclass
+    first, then merge.
   - CountText in RaceHudResultTA/clCSResultGP is clCSPartsGoal, but those
     units' `new` must not see a class operator delete (the EH cleanup
     would call a weak clCTaskInterface::operator delete).
