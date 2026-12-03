@@ -5,7 +5,7 @@ u8* Jvs_GetNodeCountPtr(void) {
 }
 
 u8* Jvs_GetBaseStatusPtr(void) {
-    return &g_jvsTx.unk12A;
+    return &g_jvsTx.statusHi;
 }
 
 JvsRing* Jvs_GetRings(void) {

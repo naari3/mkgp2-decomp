@@ -60,7 +60,7 @@ typedef struct NetState {
     /* 0xB4 */ u32 txCount;
     /* 0xB8 */ NetSendHook sendHook;
     /* 0xBC */ OSSemaphore sem;
-    /* 0xC8 */ u32 unkC8;
+    /* 0xC8 */ u32 timeout;
     /* 0xCC */ OSSemaphore irqSem;
 } NetState;
 
