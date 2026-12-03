@@ -27,10 +27,11 @@ void *operator new(size_t);
 void operator delete(void *) throw();
 
 #include "game/types/Sprite.h"
-#include "game/types/RefillGroup.h"
+#define SPRITE_HANDLE_OUTLINE
+#include "game/SpriteAnimHandle_private.h"
 #include "game/types/RefillChoice.h"
 struct ItemGridState {
-    RefillGroup *groups[7];
+    SpriteAnimHandle *groups[7];
     int handle;
     TextManager *texts[3][4];
     int selected, timer, phase;
@@ -185,7 +186,7 @@ inline ItemGridState::~ItemGridState() {
 }
 
 static inline int ChoiceColumn(const RefillChoice *choice) { return choice->column; }
-static inline Sprite *GroupSprite(void *group) { return ((RefillGroup *)group)->sprite; }
+static inline Sprite *GroupSprite(void *group) { return ((SpriteAnimHandle *)group)->sprite; }
 static inline int RefillItem(int column, int row) {
     int character = g_characterId;
     if (character < 0) character = 0;
@@ -571,7 +572,7 @@ extern "C" void RefillChoice_Update(RefillChoice *self) {
                 // `group` (named, low vreg) and the named row/column locals are pushed
                 // before `player` in the first simplify sweep, so `player` is coloured
                 // after ChoiceAdvanceRow's `resource` and resource keeps r28.
-                RefillGroup *group;
+                SpriteAnimHandle *group;
                 SpriteAnim_Sample(self->groups[0]->sprite, 0x1ecd, &pos);
                 TexMgr_SetPos(self->text[0], pos.x, pos.y);
                 group = self->groups[0];
@@ -1114,7 +1115,7 @@ extern "C" void ItemSelect_FillRemainingSlots(ItemSelectState *self) {
         int row, item;
         int column = RecordRefill(self, playerData, choice, row, item);
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[self->slotIndex + 3], 0x13b9, item);
-        SetRefillPosition(((RefillGroup *)self->groups[self->slotIndex + 3])->sprite,
+        SetRefillPosition(((SpriteAnimHandle *)self->groups[self->slotIndex + 3])->sprite,
             choiceX[column], choiceY[row]);
         SpriteHandle_SetActiveFlag(self->itemSprites[row * 11 + column], 0);
         int oldResource = 0x1424;
