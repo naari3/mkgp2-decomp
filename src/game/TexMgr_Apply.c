@@ -8,12 +8,7 @@
 
 extern void PreloadResource(void *res);
 
-typedef struct TexEntry {
-    void *pad_0;
-    void *resB;
-    void *resA;
-    void *pad_C;
-} TexEntry;
+#include "game/types/CharEntry.h"
 
 typedef struct TexMgr {
     unsigned char pad0[0x18];
@@ -22,7 +17,7 @@ typedef struct TexMgr {
     unsigned short ids[256];
 } TexMgr;
 
-extern TexEntry g_glyphTable[];
+extern CharEntry g_glyphTable[];
 
 #pragma exceptions on
 void TexMgr_Apply(void *arg)
@@ -35,9 +30,9 @@ void TexMgr_Apply(void *arg)
             break;
         }
         if (self->mode == 1) {
-            PreloadResource(g_glyphTable[self->ids[i]].resA);
+            PreloadResource((void *)g_glyphTable[self->ids[i]].largeResource);
         } else {
-            PreloadResource(g_glyphTable[self->ids[i]].resB);
+            PreloadResource((void *)g_glyphTable[self->ids[i]].normalResource);
         }
     }
 }

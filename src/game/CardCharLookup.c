@@ -1,5 +1,5 @@
-#include "game/types/CardCharEntry.h"
-extern CardCharEntry g_glyphTable[];
+#include "game/types/CharEntry.h"
+extern CharEntry g_glyphTable[];
 unsigned short wchar_to_card_char(const unsigned short *text) {
     unsigned short result = 0;
     int i;
