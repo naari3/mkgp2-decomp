@@ -748,15 +748,6 @@ int MiyazakiConsole_OnNumberMenu(int msg, int a1, int arg, int a3, int sub) {
 namespace view5 {
 
 
-class clNormal3D {
-public:
-    char pad00[0x24];
-    void *archive;
-    char pad28[0x34];
-    clNormal3D(const char *desc, int flags);
-    ~clNormal3D();
-};
-
 struct clPathNode {
     char pad[0x34];
     clPathNode *next;
@@ -783,7 +774,6 @@ void GXDrawDone(void);
 void SetCourseScene3D(clCamera *scene);
 void TransparentDraw_RemoveByOwner(int owner);
 void clNormal3D_SetFlags(clNormal3D *obj, unsigned int flags, int arg);
-void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
 int SceneDrawList_RegisterArchive(void *archive, int layer);
 void HSD_CObjSetEyePosition(HSDObj *cobj, Vec3f *pos);
 void HSD_CObjSetInterest(HSDObj *cobj, Vec3f *pos);
