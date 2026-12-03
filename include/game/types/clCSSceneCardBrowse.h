@@ -2,7 +2,8 @@
 #define GAME_TYPES_CLCSCENECARDBROWSE_H
 #include "game/PlayerDataProgressPrivate.h"
 #include "game/types/clSceneInterface.h"
-struct SelectPanel { char prefix[0x1c]; float x,y; void SetPos(float a,float b) { x=a; y=b; } };
+#include "game/types/clMnTimeSprTask.h"
+#include "game/types/clMnPedalTasks.h"
 #define CLCSPARTS_EXTERN_DTOR
 #include "game/types/clCSPartsPedal.h"
 /* View of the kart model the browser shows (game/KartPreview.c). */
@@ -20,8 +21,8 @@ struct clCSSceneCardBrowse : clSceneInterface {
     PlayerData *player;
     clCSKartModel *driver;
     int timeout;             /* frames left (0x708 = 30 s) */
-    void *timeSpr;           /* clMnTimeSprTask: the countdown */
-    SelectPanel *pedalSpr;   /* clMnPedalSprTask */
+    clMnTimeSprTask *timeSpr;   /* the countdown */
+    clMnPedalSprTask *pedalSpr; /* the pedal prompt */
     clCSPartsPageChange *badge; clCSPartsPedal *prompt; clCSPartsHandle *item, *extraItem;
     float blink;
     int character;           /* the driver shown (PlayerData::variant) */
