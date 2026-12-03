@@ -1952,38 +1952,10 @@ game/autodata/data_8040F100.c:
 game/RaceContextSlotGet.c:
 	.text       start:0x800A4578 end:0x800A45B8
 
-game/ItemObjectManager_PerFrameUpdate.c:
-	extab       start:0x80009C5C end:0x80009C64
-	extabindex  start:0x80022340 end:0x8002234C
-	.text       start:0x800A45B8 end:0x800A4A30
-
-game/RaceContextSlot.c:
-	extab       start:0x80009C64 end:0x80009C6C
-	extabindex  start:0x8002234C end:0x80022358
-	.text       start:0x800A4A30 end:0x800A4B7C
-
-game/RaceContextSlotDriver.c:
-	.text       start:0x800A4B7C end:0x800A4CD4
-
-game/RaceContextArray.cpp:
-	extab       start:0x80009C6C end:0x80009C74
-	extabindex  start:0x80022358 end:0x80022364
-	.text       start:0x800A4CD4 end:0x800A4D34
-
-game/RaceContextArrayInit.cpp:
-	extab       start:0x80009C74 end:0x80009C7C
-	extabindex  start:0x80022364 end:0x80022370
-	.text       start:0x800A4D34 end:0x800A4ED8
-
-game/ISE_ScaleColumnDirectionByMagnitude.c:
-	extab       start:0x80009C7C end:0x80009C84
-	extabindex  start:0x80022370 end:0x8002237C
-	.text       start:0x800A4ED8 end:0x800A4F64
-
-game/ItemObject_TryAcquireTarget.c:
-	extab       start:0x80009C84 end:0x80009C8C
-	extabindex  start:0x8002237C end:0x80022388
-	.text       start:0x800A4F64 end:0x800A5188
+game/RaceContext.c:
+	extab       start:0x80009C5C end:0x80009C8C
+	extabindex  start:0x80022340 end:0x80022388
+	.text       start:0x800A45B8 end:0x800A5188
 
 game/RaceContextSlot_Dtor.c:
 	extab       start:0x80009C8C end:0x80009C94
