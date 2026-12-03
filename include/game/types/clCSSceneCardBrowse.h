@@ -6,8 +6,7 @@
 #include "game/types/clMnPedalTasks.h"
 #define CLCSPARTS_EXTERN_DTOR
 #include "game/types/clCSPartsPedal.h"
-/* View of the kart model the browser shows (game/KartPreview.c). */
-struct clCSKartModel { char data[0x90]; clCSKartModel(int, unsigned char); };
+#include "game/types/clCSKartModel.h"
 struct clCSSceneCardBrowse : clSceneInterface {
     virtual ~clCSSceneCardBrowse();
     virtual void Destroy();

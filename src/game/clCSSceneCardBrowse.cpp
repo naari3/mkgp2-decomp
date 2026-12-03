@@ -290,16 +290,6 @@ static inline RankLog *GetRankLog() { RankLog **pp = (RankLog **)&g_rankLog; ret
  * clCSSceneCardBrowse_ctor (__vt__9clCGameKP __vt__19clCSSceneCardBrowse, base __vt__9clCGameKP __vt__16clSceneInterface).
  */
 
-struct VObj {
-    virtual ~VObj();
-    virtual void Update();
-};
-
-#include "game/types/VObjPad.h"
-
-struct VObj14 : VObjPad {
-    virtual ~VObj14();
-};
 
 extern "C" {
 extern void MemoryManager_TimedFree(void *);
@@ -433,7 +423,7 @@ clCSSceneCardBrowse::~clCSSceneCardBrowse() {
         delete extraItem;
     }
     if (driver) {
-        delete (VObj *)driver;
+        delete driver;
     }
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
