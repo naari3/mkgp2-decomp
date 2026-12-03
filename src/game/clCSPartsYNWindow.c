@@ -1,6 +1,9 @@
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 /*
  * 0x80146410..0x80147468: clCSPartsYNWindow, the yes/no (continue) window.
  */
+C_REGION_END
 #pragma cplusplus on
 #include "libc/stdarg.h"
 
@@ -31,7 +34,7 @@ struct XfSlot {
 class LapItem;
 extern "C" {
 void **GetInputManager(void);
-class InputPlayer *InputMgr_GetPlayer(void **mgr, int idx);
+InputPlayer *InputMgr_GetPlayer(void **mgr, int idx);
 void UiSE_CountdownTick(int n);
 void UiSE_SelectChange(void);
 extern const float lbl_806D7B58;

@@ -1021,10 +1021,12 @@ extern unsigned int g_pcbListener;  // .sbss size 0x4: PCB listener handle
 /* --- forward decl --- */
 int BootPCBCheck_Init(void);
 
+C_REGION_END
 #pragma cplusplus on
 /* The 0xD8-byte boot-check display context; new-expression cleanup frees
  * it (operator delete = MemoryManager_TimedFree) if the constructor throws. */
-void *operator new(unsigned long size);
+#include "game/types/size_t.h"
+void *operator new(size_t size);
 void operator delete(void *p);
 struct DisplayContext {
     DisplayContext();
@@ -1048,6 +1050,7 @@ extern "C" int BootPCBCheck_Init(void) {
     return 1;
 }
 #pragma cplusplus off
+C_REGION_BEGIN
 #undef g_pcbListener
 #undef PCBCheckRecv_bss_806D11B8
 #undef PCBCheckRecv_bss_806D11BC

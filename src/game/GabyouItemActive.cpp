@@ -74,7 +74,7 @@ void Item_BounceOffWall(float, float, GabyouActiveView *, Vec3, unsigned int, si
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_BounceOffWall(float, float, GabyouActiveView *, Vec3 *, unsigned int, signed char);
-static inline void Item_BounceOffWall_ByValue(GabyouActiveView *a0, Vec3 a1, unsigned int a2, signed char a3, float a4, float a5) { Item_BounceOffWall(a4, a5, a0, &a1, a2, a3); }
+static inline void Item_BounceOffWall_ByValue(float a4, float a5, GabyouActiveView *a0, Vec3 a1, unsigned int a2, signed char a3) { Item_BounceOffWall(a4, a5, a0, &a1, a2, a3); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
 int Item_AdvanceFallingDrop(GabyouActiveView *, float, int *, float *);

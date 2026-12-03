@@ -21,11 +21,14 @@ typedef float Mtx[3][4];
 /* A C aggregate, as in the old C units: `nearest = origin` is then a word
  * copy (lwz/stw), not a float member copy. */
 #pragma cplusplus off
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 typedef struct Vec3 {
     float x;
     float y;
     float z;
 } Vec3;
+C_REGION_END
 #pragma cplusplus on
 struct HSD_JObj;
 struct HSD_MObj;

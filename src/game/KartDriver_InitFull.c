@@ -1,3 +1,5 @@
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 /* 31 TUs merged by tools/merge_tus.py, .text 0x8003f77c..0x80045950.
  * Each section is the preprocessed original TU with its names suffixed _pN
  * (tools/extab_user_renames.json maps the symbols back). */
@@ -2026,6 +2028,7 @@ return 1;
 
 
 /* ==== game/KartDriver_RenderTimed.c (0x80042610) ==== */
+C_REGION_END
 #pragma cplusplus on
 
 extern "C"{

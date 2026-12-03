@@ -1338,7 +1338,7 @@ static inline void RivalRun_CopyVec(RRVec3 *dst, RRVec3 *src) {
  * so a caller that has already read f->lane reads it again here (as the
  * target does in RivalRun_RivalTactics). */
 static inline void RivalRun_SetLane(void *follower, int lane) {
-    RRPathFollower *f = follower;
+    RRPathFollower *f = (RRPathFollower *)follower;
     if (lane >= 0 && lane < 3 && f->lane != lane) {
         f->lane = lane;
         f->needsSearch = 1;

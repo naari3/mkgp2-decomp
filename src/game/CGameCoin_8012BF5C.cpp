@@ -1106,9 +1106,12 @@ static inline int CoinHitIsNear(int hit) {
 
 /* Copy the SDK vector as an aggregate, preserving its component bits. */
 #pragma cplusplus off
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 static inline void CoinVec_Copy(struct CoinVec *dst, const struct CoinVec *src) {
     *dst = *src;
 }
+C_REGION_END
 #pragma cplusplus on
 
 static inline void CoinShell_Aim(CoinShell *ss, const float *target) {
