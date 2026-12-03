@@ -8,24 +8,13 @@ C_REGION_END
 #include "game/types/clNormal3D.h"
 
 extern "C" {
-unsigned int OSGetTick(void);
+unsigned long OSGetTick(void);
 void Profiler_RecordFrame(int slot, float value);
 void AnimStatePool_FreeAll(void);
 extern const float lbl_806D5A94;
 }
-class ScopedTimer {
-public:
-    inline ScopedTimer(int slot) { m_slot = slot; m_startTick = OSGetTick(); }
-    inline ~ScopedTimer()
-    {
-        Profiler_RecordFrame(m_slot,
-            (float)(((OSGetTick() - m_startTick) * 8) /
-                (OS_TIMER_CLOCK / 125000)) / lbl_806D5A94);
-    }
-private:
-    unsigned int m_startTick;
-    volatile int m_slot;
-};
+#define SCOPEDTIMER_DIVISOR lbl_806D5A94
+#include "game/types/ScopedTimer.h"
 static inline void DestroySlots(ItemObject *first)
 {
     ItemObject *slot = first;

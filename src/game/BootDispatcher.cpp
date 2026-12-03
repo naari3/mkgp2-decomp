@@ -4,7 +4,7 @@
 #include "game/TestMenuPage.h"
 
 extern "C" {
-unsigned int OSGetTick();
+unsigned long OSGetTick(void);
 void Profiler_RecordFrame(int, float);
 void *Alloc(unsigned long);
 void MemoryManager_TimedFree(void *);
@@ -197,16 +197,8 @@ inline void *operator new(size_t n) { return Alloc(n); }
 inline void operator delete(void *p) { MemoryManager_TimedFree(p); }
 #endif
 
-class ScopedTimer {
-    unsigned int start;
-    int slot;
-public:
-    ScopedTimer(int id) { slot=id; start=OSGetTick(); }
-    ~ScopedTimer() {
-        Profiler_RecordFrame(slot, (float)(((OSGetTick()-start)*8)/
-            ((*(unsigned int *)0x800000F8/4)/125000))/lbl_806D2294);
-    }
-};
+#define SCOPEDTIMER_DIVISOR lbl_806D2294
+#include "game/types/ScopedTimer.h"
 class BootWait {
     unsigned int start;
 public:
