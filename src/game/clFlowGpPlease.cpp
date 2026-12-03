@@ -60,7 +60,7 @@ void RaceSlot_SetItemSlotByte(int, int, unsigned char);
 #include "game/FlowGpPleaseItemInfo.h"
 
 inline void nsFlowGpPlease::clItemInfoNode::Draw() {
-    FKDrawView_SetAlpha(holder.p, tween[0].value);
+    FKDrawView_SetAlpha(holder.p, tracks[0].value);
     KartInfoPanel_Draw(holder.p);
 }
 
@@ -97,11 +97,11 @@ clFlowGpPlease::clFlowGpPlease() {
     sprite = new CourseSprite(0x193, 1, 0);
     sprite->x = lbl_806D9E30; sprite->y = lbl_806D9E38;
     panel = new nsMenuUtil::clMenuNode(sprite, 10);
-    panel->Fade();
+    FadeNodeIn(panel);
     list.push_back(panel);
     for (int i = 0; i < 3; i++) {
         panel = new nsFlowGpPlease::clItemInfoNode(g_roundItemChoices[i], 118 + i * 202);
-        panel->Fade();
+        FadeNodeIn(panel);
         FKDrawView_SetLayerAndSprite(((nsFlowGpPlease::clItemInfoNode *)panel)->holder.p, 5);
         FKDrawView_SetLayer(((nsFlowGpPlease::clItemInfoNode *)panel)->holder.p, 6);
         list.push_back(panel);
@@ -117,20 +117,20 @@ clFlowGpPlease::clFlowGpPlease() {
     panel = new nsMenuUtil::clMenuNode(sprite, 20);
     list.push_back(panel);
     panel = new nsMenuUtil::clSpriteNode(0x17ae, lbl_806D9E30, lbl_806D9E50);
-    panel->tween[1].SetAll(lbl_806D9E20, lbl_806D9E4C, lbl_806D9E54, lbl_806D9E20, lbl_806D9E20);
-    panel->Fade();
+    panel->tracks[1].SetAll(lbl_806D9E20, lbl_806D9E4C, lbl_806D9E54, lbl_806D9E20, lbl_806D9E20);
+    FadeNodeIn(panel);
     list.push_back(panel);
     panel = new nsMenuUtil::clSpriteNode(Cup_GetPanelSpriteId(g_cupId), lbl_806D9E30, lbl_806D9E58);
-    panel->Fade();
+    FadeNodeIn(panel);
     list.push_back(panel);
     if (g_roundIndex >= 4) {
-        panel->tween[3].SetAll(lbl_806D9E5C, lbl_806D9E5C, lbl_806D9E60, lbl_806D9E20, lbl_806D9E5C);
+        panel->tracks[3].SetAll(lbl_806D9E5C, lbl_806D9E5C, lbl_806D9E60, lbl_806D9E20, lbl_806D9E5C);
         panel = new nsMenuUtil::clSpriteNode(0x15f4, lbl_806D9E64, lbl_806D9E58);
-        panel->Fade();
+        FadeNodeIn(panel);
         list.push_back(panel);
     }
     panel = new nsMenuUtil::clFilterNode(15, 60, 40, 10, 1);
-    panel->tween[0].SetAll(lbl_806D9E20, lbl_806D9E68, lbl_806D9E3C, lbl_806D9E20, lbl_806D9E20);
+    panel->tracks[0].SetAll(lbl_806D9E20, lbl_806D9E68, lbl_806D9E3C, lbl_806D9E20, lbl_806D9E20);
     list.push_back(panel);
     CardReward_RollRandomItem();
     CardReward_Pick(g_cupId, g_roundIndex);
@@ -154,19 +154,19 @@ static inline void TickNodes(GpNodeList::iterator it, GpNodeList::iterator end) 
         else {
             if (entry->delay <= 0) entry->active = 1;
             for (int i = 0; i < 5; ++i) {
-                if (entry->tween[i].active == 1) {
-                    entry->tween[i].value = entry->tween[i].from * (lbl_806D9E24 - entry->tween[i].t) + entry->tween[i].to * entry->tween[i].t;
-                    entry->tween[i].t += entry->tween[i].speed;
-                    if (entry->tween[i].t > lbl_806D9E24) entry->tween[i].t = lbl_806D9E24;
+                if (entry->tracks[i].active == 1) {
+                    entry->tracks[i].value = entry->tracks[i].from * (lbl_806D9E24 - entry->tracks[i].t) + entry->tracks[i].to * entry->tracks[i].t;
+                    entry->tracks[i].t += entry->tracks[i].speed;
+                    if (entry->tracks[i].t > lbl_806D9E24) entry->tracks[i].t = lbl_806D9E24;
                 }
             }
             entry->Update();
             if (entry->sprite) {
-                if (entry->tween[0].active == 1) entry->sprite->alpha = entry->tween[0].value;
-                if (entry->tween[1].active == 1) entry->sprite->scaleX = entry->tween[1].value;
-                if (entry->tween[2].active == 1) entry->sprite->scaleY = entry->tween[2].value;
-                if (entry->tween[3].active == 1) entry->sprite->x = entry->tween[3].value;
-                if (entry->tween[4].active == 1) entry->sprite->y = entry->tween[4].value;
+                if (entry->tracks[0].active == 1) entry->sprite->alpha = entry->tracks[0].value;
+                if (entry->tracks[1].active == 1) entry->sprite->scaleX = entry->tracks[1].value;
+                if (entry->tracks[2].active == 1) entry->sprite->scaleY = entry->tracks[2].value;
+                if (entry->tracks[3].active == 1) entry->sprite->x = entry->tracks[3].value;
+                if (entry->tracks[4].active == 1) entry->sprite->y = entry->tracks[4].value;
                 Sprite_AdvanceAnim(entry->sprite, lbl_806D9E2C);
             }
         }
@@ -186,7 +186,7 @@ static inline void DrawNodes(GpNodeList::iterator it, GpNodeList::iterator end) 
                 SpriteAnim_Draw(e->sprite);
             }
             e->Draw();
-            if (e->flag == 1) {
+            if (e->flush == 1) {
                 SpriteHandle_DrawAllLayersThunk2();
             }
         }
@@ -206,7 +206,7 @@ int clFlowGpPlease::Poll() {
     if ((timer >= 300 || (pressed == 1 && timer >= 180)) && active == 0) {
         active = 1; timer = 0;
         nsMenuUtil::clMenuNode *p = new nsMenuUtil::clFilterNode(0, 0, 0, 0, 7);
-        p->tween[0].SetAll(lbl_806D9E20, lbl_806D9E24, lbl_806D9E28, lbl_806D9E20, lbl_806D9E20);
+        p->tracks[0].SetAll(lbl_806D9E20, lbl_806D9E24, lbl_806D9E28, lbl_806D9E20, lbl_806D9E20);
         list.push_back(p);
     }
     if (active == 1 && timer > 31) {

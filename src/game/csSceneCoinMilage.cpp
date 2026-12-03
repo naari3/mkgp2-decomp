@@ -443,71 +443,9 @@ static inline unsigned int PackColor(int r, int g, int b, int a) {
 
 #include "game/CoinMilageFadeTrack.h"
 
-/* nsMenuUtil::clMenuNode */
-namespace nsMenuUtil {
-struct clMenuNode {
-    virtual ~clMenuNode() { delete sprite; }
-    virtual void Update();
-    virtual void Draw();
-    Sprite *sprite;
-    int delay;
-    FadeTrack tracks[5];
-    unsigned char shown;
-    unsigned char flush;
-    unsigned char pad86[2]; /* tail padding, named so a derived class cannot use it */
-    clMenuNode() : sprite(0), delay(0) {
-        shown = 0;
-        flush = 0;
-        tracks[0].active = 0;
-        tracks[1].active = 0;
-        tracks[2].active = 0;
-        tracks[3].active = 0;
-        tracks[4].active = 0;
-    }
-    void Tick() {
-        if (delay > 0) {
-            delay--;
-        } else {
-            if (delay <= 0) {
-                shown = 1;
-            }
-            for (int i = 0; i < 5; i++) {
-                tracks[i].Step();
-            }
-            Update();
-            if (sprite != 0) {
-                if (tracks[0].active == 1) {
-                    sprite->alpha = tracks[0].value;
-                }
-                if (tracks[1].active == 1) {
-                    sprite->scaleX = tracks[1].value;
-                }
-                if (tracks[2].active == 1) {
-                    sprite->scaleY = tracks[2].value;
-                }
-                if (tracks[3].active == 1) {
-                    sprite->x = tracks[3].value;
-                }
-                if (tracks[4].active == 1) {
-                    sprite->y = tracks[4].value;
-                }
-                Sprite_AdvanceAnim(sprite, lbl_806DB280);
-            }
-        }
-    }
-    void Render() {
-        if (shown) {
-            if (sprite != 0) {
-                SpriteAnim_Draw(sprite);
-            }
-            Draw();
-            if (flush == 1) {
-                SpriteHandle_DrawAllLayersThunk2();
-            }
-        }
-    }
-};
-}
+#define MENUNODE_FRAME_DT lbl_806DB280
+#include "game/types/clMenuNode.h"
+inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
 typedef nsMenuUtil::clMenuNode FadeObj;
 
 /* nsMenuUtil::clFilterNode: a full screen colour fill (__vt__9clCGameKP __vt__Q210nsMenuUtil12clFilterNode). */

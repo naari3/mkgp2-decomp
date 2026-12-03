@@ -470,10 +470,10 @@ extern int GetCoinMilage(PlayerData *);
 extern char *get_title_name_global(void *);
 extern char *Sci2Card_BuildItemGetReceiptLine(void);
 extern void Sci2Card_PopulateRankRowByMode(int *, unsigned char *, unsigned char *);
-extern void fn_8018CC64(void);
-extern char *fn_8018B2E4(void);
-extern char *fn_8018B300(void);
-extern void fn_8018B31C(PlayerData *, int, int, int, int, int, int, int, int, int, int, int, float);
+extern void TaPassword_Clear(void);
+extern char *TaPassword_GetSavedText(void);
+extern char *TaPassword_GetText(void);
+extern void TaPassword_Build(PlayerData *, int, int, int, int, int, int, int, int, int, int, int, float);
 static inline void *Receipt_TitleTracker(void)
 {
 void *tracker = g_rankLog;
@@ -653,13 +653,13 @@ char *record;
 memset(row, 0, sizeof(row));
 if (g_receiptHighlightLine == line) highlight = 1;
 player = &g_playerData;
-fn_8018CC64();
-record = fn_8018B2E4();
+TaPassword_Clear();
+record = TaPassword_GetSavedText();
 if (record == 0) {
-fn_8018B31C(player, player->character, player->kart, player->ccClass,
+TaPassword_Build(player, player->character, player->kart, player->ccClass,
 player->cup, player->longRound, player->reverse, GetCoinMilage(player),
 player->title, player->titleParam, player->titleName, 0, player->raceTime / lbl_806D35F0);
-record = fn_8018B300();
+record = TaPassword_GetText();
 }
 if (record != 0) {
 sprintf(row, lbl_806D3580_p1, record);
