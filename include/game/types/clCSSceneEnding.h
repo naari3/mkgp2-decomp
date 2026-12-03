@@ -24,8 +24,9 @@
 #include "game/types/ResCtrl.h"
 #include "game/types/SpriteHolder.h"
 
-struct ResultKarts;
-struct ResultPair;
+struct ResultKartSet;
+struct ResultFade;
+struct ResultFlakes;
 
 struct clCSSceneEnding : clSceneInterface {
     struct clTaskInterface;
@@ -78,28 +79,30 @@ struct clAccoladeTask : clCSSceneEnding::clTaskInterface {
     ResCtrl fade;           /* black quad of the fades */
 };
 
-/* The staff roll over the karts. */
+/* The staff roll: the names scroll up over the karts driving past, the
+ * crossfading pictures and the shooting stars. A button or the pedal fades
+ * it out early. */
 struct clStaffrollTask : clCSSceneEnding::clTaskInterface {
     clStaffrollTask(int idx);
     virtual ~clStaffrollTask();
     virtual void Update();
     virtual void Draw();
     virtual unsigned char IsFinished();
-    int mode;
-    int half;
+    int region;             /* Backup_GetRegion: picks the logo sprites */
+    int half;               /* idx / 2: picks the picture set */
     int idx;
     float timer;
-    unsigned char started;
-    int x18;
-    float wait;
+    unsigned char drawPending; /* set by Update, cleared by Draw */
+    int x18;                /* x18, x20, x24: set by the constructor only */
+    float wait;             /* frames since the last picture change */
     int x20;
     float x24;
-    float fade;
-    ResultKarts *karts;
-    char *buf;
-    ResultPair *pair;
-    ResCtrl r38;
-    ResCtrl r90;
+    float fade;             /* frames of the fade out, negative before it */
+    ResultKartSet *karts;
+    ResultFade *slides;
+    ResultFlakes *flakes;
+    ResCtrl backdrop;       /* full-screen quad; recoloured, but Draw never draws it */
+    ResCtrl fadeQuad;       /* black quad of the fade out */
 };
 
 /* The closing message card, held until a button or the pedal. */
