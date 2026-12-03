@@ -5944,7 +5944,7 @@ game/mapeffect/WeatherSystem_Update.c:
 	extabindex  start:0x800260E4 end:0x800260F0
 	.text       start:0x8016B32C end:0x8016BF20
 
-game/mapeffect/fn_8016BF20.c:
+game/mapeffect/WeatherSystem_Command.c:
 	extab       start:0x80010394 end:0x8001039C
 	extabindex  start:0x800260F0 end:0x800260FC
 	.text       start:0x8016BF20 end:0x8016C0A4
@@ -6142,7 +6142,7 @@ game/ZoneVisibility.cpp:
 game/autodata/rodata_80370858.c:
 	.rodata     start:0x80370858 end:0x80370870
 
-game/fn_80174698.c:
+game/ShadowTree_Counts.c:
 	.text       start:0x80174698 end:0x801746A8
 
 game/ShadowCaster.cpp:
@@ -6160,7 +6160,7 @@ game/ShadowTreeClone.c:
 	extabindex  start:0x800265D0 end:0x800265DC
 	.text       start:0x80175048 end:0x801752A8
 
-game/mapobject/fn_801752A8.c:
+game/mapobject/HSD_DObjGetNext.c:
 	.text       start:0x801752A8 end:0x801752C0
 
 game/mapeffect/mapeffect.cpp:
@@ -6179,7 +6179,7 @@ game/mapobject/DistanceSwitchUpdate.cpp:
 	extabindex  start:0x800268B8 end:0x800268C4
 	.text       start:0x8017A52C end:0x8017A614
 
-game/mapobject/fn_8017A614.c:
+game/mapobject/DistanceSwitchList_Destroy.c:
 	extab       start:0x80011880 end:0x80011888
 	extabindex  start:0x800268C4 end:0x800268D0
 	.text       start:0x8017A614 end:0x8017A68C
@@ -6238,7 +6238,7 @@ game/mapobject/clModelGroup_Ctor.cpp:
 	extabindex  start:0x8002693C end:0x80026948
 	.text       start:0x8017B75C end:0x8017BC24
 
-game/mapobject/fn_8017BC24.c:
+game/mapobject/clModel_ListAppend.c:
 	extab       start:0x8001196C end:0x80011974
 	extabindex  start:0x80026948 end:0x80026954
 	.text       start:0x8017BC24 end:0x8017BCF8
@@ -6626,7 +6626,7 @@ game/NokoNoko_Init.c:
 	extabindex  start:0x80026DC8 end:0x80026DD4
 	.text       start:0x80188E9C end:0x801891C4
 
-game/nokonoko/fn_801891C4.c:
+game/nokonoko/BBox_HideAll.c:
 	extab       start:0x80011DAC end:0x80011DBC
 	extabindex  start:0x80026DD4 end:0x80026DEC
 	.text       start:0x801891C4 end:0x80189808
@@ -6677,58 +6677,58 @@ game/bbox/clPacnflower.cpp:
 	.data       start:0x80495DA8 end:0x80495DD0
 	.sdata      start:0x806CFBE8 end:0x806CFBF8
 
-game/bitread/fn_8018A8D4.c:
+game/bitread/TaPassword_GetRecord.c:
 	extab       start:0x80011E50 end:0x80011E58
 	extabindex  start:0x80026E70 end:0x80026E7C
 	.text       start:0x8018A8D4 end:0x8018AD70
 
-game/bitread/fn_8018AD70.c:
+game/bitread/TaPassword_GetDir.c:
 	extab       start:0x80011E58 end:0x80011E60
 	extabindex  start:0x80026E7C end:0x80026E88
 	.text       start:0x8018AD70 end:0x8018AE34
 
-game/bitread/fn_8018AE34.c:
+game/bitread/TaPassword_GetType.c:
 	extab       start:0x80011E60 end:0x80011E68
 	extabindex  start:0x80026E88 end:0x80026E94
 	.text       start:0x8018AE34 end:0x8018AEF8
 
-game/bitread/fn_8018AEF8.c:
+game/bitread/TaPassword_GetStage.c:
 	extab       start:0x80011E68 end:0x80011E70
 	extabindex  start:0x80026E94 end:0x80026EA0
 	.text       start:0x8018AEF8 end:0x8018AFC0
 
-game/bitread/fn_8018AFC0.c:
+game/bitread/TaPassword_GetClass.c:
 	extab       start:0x80011E70 end:0x80011E78
 	extabindex  start:0x80026EA0 end:0x80026EAC
 	.text       start:0x8018AFC0 end:0x8018B088
 
-game/bitread/fn_8018B088.c:
+game/bitread/TaPassword_GetChara.c:
 	extab       start:0x80011E78 end:0x80011E80
 	extabindex  start:0x80026EAC end:0x80026EB8
 	.text       start:0x8018B088 end:0x8018B14C
 
-game/bitread/fn_8018B14C.c:
+game/bitread/TaPassword_GetName.c:
 	extab       start:0x80011E80 end:0x80011E88
 	extabindex  start:0x80026EB8 end:0x80026EC4
 	.text       start:0x8018B14C end:0x8018B248
 
-game/bitread/fn_8018B248.c:
+game/bitread/TaPassword_ClearSavedText.c:
 	.text       start:0x8018B248 end:0x8018B2E4
 
-game/bitread/fn_8018B2E4.c:
+game/bitread/TaPassword_GetSavedText.c:
 	.text       start:0x8018B2E4 end:0x8018B300
 
-game/bitread/fn_8018B300.c:
+game/bitread/TaPassword_GetText.c:
 	.text       start:0x8018B300 end:0x8018B31C
 
-game/bitread/fn_8018B31C.c:
+game/bitread/TaPassword_Build.c:
 	extab       start:0x80011E88 end:0x80011E90
 	extabindex  start:0x80026EC4 end:0x80026ED0
 	.text       start:0x8018B31C end:0x8018CC64
 	.rodata     start:0x80377BC0 end:0x80377E60
 	.bss        start:0x80677EE8 end:0x80677F3C
 
-game/bitread/fn_8018CC64.c:
+game/bitread/TaPassword_Clear.c:
 	.text       start:0x8018CC64 end:0x8018CD68
 
 game/objview/clPCFruit.cpp:

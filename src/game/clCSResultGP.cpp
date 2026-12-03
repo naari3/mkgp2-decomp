@@ -5,21 +5,8 @@
  */
 #include "game/types/RaceHud_support.h"
 #include "game/types/clResultTask.h"
-struct HudGaugeData {
-    int kind;
-    char pad4[0x10];
-};
+#include "game/CSParts.h"
 
-class HudGauge : public HudGaugeData {
-public:
-    virtual ~HudGauge();
-    virtual void Start();
-    void SetKind(int v) {
-        if (v >= 0 && v < 8) {
-            kind = v;
-        }
-    }
-};
 
 /* clCSPartsGoal (types/clCSPartsGoal.h) under another name: this unit's
  * `new` must see no class operator delete, or the constructor's EH cleanup
@@ -29,9 +16,9 @@ struct CountText {
     CountText(int layer, int flag);
 };
 
-class clCSPartsResultRank : public HudGauge {
+class clCSPartsResultRank : public clCSParts {
 public:
-    char pad18[0x10];
+    char pad1C[0xC];
     clCSPartsResultRank();
 };
 
@@ -190,8 +177,8 @@ void clCSResultGP::Update() {
             }
         }
     }
-    this->gauge->v14();
-    this->gauge->v18();
+    this->gauge->Update();
+    this->gauge->Draw();
     if (this->countText != 0 && this->countText->CanUpdate()) {
         this->countText->Update();
     }
@@ -213,9 +200,9 @@ clCSResultGP::clCSResultGP(int ly, int id) : clCTaskInterface(id) {
     layer = ly;
     t = lbl_806D7CE8;
     countText = (clCTaskInterface *)new CountText(ly, 0);
-    gauge = (VObj14 *)new clCSPartsResultRank;
-    ((clCSPartsResultRank *)gauge)->SetKind(ly);
-    ((clCSPartsResultRank *)gauge)->Start();
+    gauge = new clCSPartsResultRank;
+    gauge->SetLayer(ly);
+    gauge->Start();
     f28 = 0;
     for (i = 0; i < 6; i++) {
         e[i].count = 0;

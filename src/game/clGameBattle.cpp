@@ -909,7 +909,7 @@ void TitleTracker_ResetPerRound(void *stats, int display, int lap);
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
 void CoinSystem_TimedUpdate(void);
-void fn_8016B32C(void *weather);
+void WeatherSystem_Update(void *weather);
 }
 
 
@@ -1445,7 +1445,7 @@ int clGameBattle::Update()
     clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
     CoinSystem_TimedUpdate();
     if (g_weatherSystem != 0) {
-        fn_8016B32C(g_weatherSystem);
+        WeatherSystem_Update(g_weatherSystem);
     }
     if (g_isCommHost) {
         /* host: publish each kart's next roulette value */

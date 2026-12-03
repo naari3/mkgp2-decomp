@@ -51,7 +51,7 @@ static inline void KartPosition(Kart16B *k, Vec16B *p) {
     p->y=KartDriver_GetKartRootMtx(k)[7];
     p->z=KartDriver_GetKartRootMtx(k)[11];
 }
-void fn_8016B32C(WeatherSystem *w) {
+void WeatherSystem_Update(WeatherSystem *w) {
     if (g_weatherSystemInitialized) {
         int i;
         g_weatherSystemInitialized=0;

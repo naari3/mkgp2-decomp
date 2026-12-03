@@ -334,7 +334,7 @@ extern "C" int DemoRace_Tick(LoaderTick163 *s) {
     }
     clItemBoxManager_Update(BoxManager());
     CoinSystem_TimedUpdate();
-    if (g_weatherSystem) fn_8016B32C(g_weatherSystem);
+    if (g_weatherSystem) WeatherSystem_Update(g_weatherSystem);
     if (s->time > 0.0f) s->time -= 1.0f;
     float duration = lbl_806D8060;
     float threshold = lbl_806D8904 - duration;

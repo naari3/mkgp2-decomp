@@ -18,7 +18,7 @@ void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 extern const float lbl_806D8E98;
 
-void fn_8017A52C(DistanceSwitchList *self) {
+void DistanceSwitchList_Update(DistanceSwitchList *self) {
     for (DistanceSwitch *entry = self->head; entry; entry = entry->next) {
         if (lbl_806D8E98 != entry->radius) {
             if (Cull_SphereInFrustum(&entry->position, entry->radius)) {

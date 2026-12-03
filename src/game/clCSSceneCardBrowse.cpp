@@ -260,7 +260,6 @@ extern unsigned int lbl_806D85CC;
 
 }
 
-#pragma push
 /* ---- formerly OptionMenuDraw.cpp: the TU .rodata 0x803678D8..0x80367F68 ---- */
 // Shared curve, color and layout tables, followed by the scene text pool.
 extern "C" const float clCSSceneCardBrowse_rodata_803678D8[255] = {
@@ -325,7 +324,6 @@ static const int optionThresholds[17] = {
     100,
 };
 
-#pragma pop
 
 extern "C" void DebugPrintf(const char *, ...);
 

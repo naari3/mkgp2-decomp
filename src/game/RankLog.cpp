@@ -515,13 +515,8 @@ extern int lbl_806CF1F8;  /* frames since air-state change, -1 = unset */
 extern int RankLog_data_806CF20C;  /* current standstill frames */
 extern int g_maxCoins;    /* longest standstill frames */
 extern int RankLog_bss_806D13F0;  /* previous section */
-extern int g_technicalTitleGrade;
 extern unsigned int lbl_806D1450; /* hazard zones touched */
 extern int RankLog_data_806CF21C;  /* previous hazard zone */
-extern int g_hazardPassCount;
-extern unsigned char lbl_806D1420;
-extern unsigned int lbl_806D1428;
-extern int RankLog_bss_806D1424;
 extern void *GetPlayerCarObject(void);
 extern unsigned char IsRaceStarted(void);
 extern KartDriver *CarObject_GetRenderObj(void *car);

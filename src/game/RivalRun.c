@@ -817,7 +817,7 @@ static inline void VfxSlotMgr_Update_ByValue(RRVec3 a, RRVec3 b) { VfxSlotMgr_Up
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 extern void clItemBoxManager_Update(void *);
-extern void fn_8016B32C(void *);
+extern void WeatherSystem_Update(void *);
 extern void WeatherSystem_OnFinish(int);
 extern void SprSlot_ClearAll();
 extern unsigned char HudManager_ResultOverlayDone(void *hud);
@@ -953,7 +953,7 @@ int clCGameRB::Update()
     }
     clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
     if (g_weatherSystem) {
-        fn_8016B32C((void *)g_weatherSystem);
+        WeatherSystem_Update((void *)g_weatherSystem);
     }
     return -2;
 }

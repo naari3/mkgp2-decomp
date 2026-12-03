@@ -222,14 +222,12 @@ extern "C" void clMrrDisp2_SetPath(clMrrDisp2 *self, RivalPath *path) {
     }
 }
 
-#pragma push
 static inline void SetPosition(clMrrFace *p, float x, float y) { p->x = x; p->y = y; }
 
 static inline float AddOffset(float value, float offset) {
     value = value + offset;
     return value;
 }
-#pragma pop
 
 static inline float Complement(float value) {
     value = 1.0f - value;
@@ -354,7 +352,6 @@ static inline float RotatedAngle(float ax, float az, float bx, float bz, double 
     return (float)atan2(x*c-z*s, x*s+z*c);
 }
 static inline RivalPath *PathOf(clMrrDisp2 *self) { return self->path; }
-#pragma push
 extern "C" float clMrrDisp2_CalcCenter(clMrrDisp2 *self, int index, const RivalPosition *position) {
     RivalPath *path = PathOf(self);
     int total = Path_GetTotalCount(path);
@@ -384,7 +381,6 @@ extern "C" float clMrrDisp2_CalcCenter(clMrrDisp2 *self, int index, const RivalP
     if (side < 0.0f) distance = -distance;
     return distance;
 }
-#pragma pop
 
 static inline void LoadRivalResources() {
     ReleaseResource(0xc2e);

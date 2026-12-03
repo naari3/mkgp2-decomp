@@ -1929,7 +1929,6 @@ KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * max), 10.0f * (1000.0f * 
 void clEnemyThinkBoxVScli::CalcTargetSpeed(int kart) {
 Speed(this, kart);
 }
-#pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
 
