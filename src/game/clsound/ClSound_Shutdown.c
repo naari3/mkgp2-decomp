@@ -5,7 +5,7 @@
 extern unsigned char ClSound_Initialized;
 extern SndSlot g_soundVoices[32];
 extern ClStreamSlot ClSound_ActiveStreams[4];
-extern int lbl_806CF010;
+extern int __OSCurrHeap;
 extern void *lbl_806D16B4;
 extern void *lbl_806D16B8;
 extern void *lbl_806D16BC;
@@ -23,13 +23,13 @@ void ClSound_Shutdown(void) {
         ARReset();
         AIReset();
         if (lbl_806D16B4) {
-            OSFreeToHeap(lbl_806CF010, lbl_806D16B4);
+            OSFreeToHeap(__OSCurrHeap, lbl_806D16B4);
         }
         if (lbl_806D16B8) {
-            OSFreeToHeap(lbl_806CF010, lbl_806D16B8);
+            OSFreeToHeap(__OSCurrHeap, lbl_806D16B8);
         }
         if (lbl_806D16BC) {
-            OSFreeToHeap(lbl_806CF010, lbl_806D16BC);
+            OSFreeToHeap(__OSCurrHeap, lbl_806D16BC);
         }
         lbl_806D16B4 = 0;
         lbl_806D16B8 = 0;

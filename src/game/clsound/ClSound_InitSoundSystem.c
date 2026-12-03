@@ -15,7 +15,7 @@ extern const float lbl_806D9524, lbl_806D9528, lbl_806D952C, lbl_806D9530, lbl_8
 extern unsigned char ClSound_Initialized, g_soundGameVolume, g_soundAttractVolume, g_soundAttractMode;
 extern void *lbl_806D16B4, *lbl_806D16B8, *lbl_806D16BC;
 extern unsigned int ClSound_InitSoundSystem_bss_806D16C4[2];
-extern int lbl_806CF010;
+extern int __OSCurrHeap;
 extern void DebugPrintf(const char *, ...);
 extern void *OSAllocFromHeap(int, unsigned long);
 extern void OSFreeToHeap(int, void *);
@@ -42,7 +42,7 @@ static inline void LoadSoundFile(const char *strings, unsigned int offset, void 
         DebugPrintf(strings + 0x3fd8, strings + offset);
     } else {
         size = (file.length + 31) & ~31;
-        data = OSAllocFromHeap(lbl_806CF010, size);
+        data = OSAllocFromHeap(__OSCurrHeap, size);
         if (!data) {
             DebugPrintf(strings + 0x3ff8);
         } else {
@@ -53,7 +53,7 @@ static inline void LoadSoundFile(const char *strings, unsigned int offset, void 
             DVDLoad_RecordOpStart(end);
             if (result <= 0) {
                 DebugPrintf(strings + 0x401c, strings + offset);
-                OSFreeToHeap(lbl_806CF010, data);
+                OSFreeToHeap(__OSCurrHeap, data);
                 data = 0;
             } else DVDClose(&file);
         }
@@ -112,7 +112,7 @@ void ClSound_InitSoundSystem(void) {
             int group = ((const int *)(strings + 0x3fc))[i];
             if (group >= 0) sndPushGroup(lbl_806D16B8, (unsigned short)group, samples, lbl_806D16BC, lbl_806D16B4);
         }
-        OSFreeToHeap(lbl_806CF010, samples);
+        OSFreeToHeap(__OSCurrHeap, samples);
         PrepareEffects(&ClSound_ReverbHI, &ClSound_Chorus);
         sndSetAuxProcessingCallbacks(0, sndAuxCallbackReverbHI, &ClSound_ReverbHI, 255, 0, sndAuxCallbackChorus, &ClSound_Chorus, 255, 0);
         sndVolume(127, 0, 255);
@@ -130,10 +130,10 @@ void ClSound_InitSoundSystem(void) {
         ClSound_Initialized = 1;
         return;
 fail:
-        if (lbl_806D16B4) OSFreeToHeap(lbl_806CF010, lbl_806D16B4);
-        if (lbl_806D16B8) OSFreeToHeap(lbl_806CF010, lbl_806D16B8);
-        if (lbl_806D16BC) OSFreeToHeap(lbl_806CF010, lbl_806D16BC);
-        if (samples) OSFreeToHeap(lbl_806CF010, samples);
+        if (lbl_806D16B4) OSFreeToHeap(__OSCurrHeap, lbl_806D16B4);
+        if (lbl_806D16B8) OSFreeToHeap(__OSCurrHeap, lbl_806D16B8);
+        if (lbl_806D16BC) OSFreeToHeap(__OSCurrHeap, lbl_806D16BC);
+        if (samples) OSFreeToHeap(__OSCurrHeap, samples);
         lbl_806D16B4 = 0;
         lbl_806D16B8 = 0;
         lbl_806D16BC = 0;

@@ -8,7 +8,7 @@ struct TPLClut { unsigned short entries; u8 unpacked, pad; u32 format; void* dat
 #include "game/types/TPLDescriptor.h"
 #include "game/types/TPLPalette.h"
 extern "C" {
-extern int g_texPaletteHeap[2], lbl_806CF010;
+extern int g_texPaletteHeap[2], __OSCurrHeap;
 extern u32 g_texPaletteTotalLoadedSize[2];
 extern const u8 lbl_806D2FB0;
 extern const char lbl_80313008[], lbl_80313018[];
@@ -49,31 +49,31 @@ void TEXLoadPalette(TPLPalette** out, const char* path) {
     int heap;
     u32 diskSize = (file.length + 31) & ~31;
     heap = g_texPaletteHeap[0];
-    u32* header = (u32*)OSAllocFromHeap(lbl_806CF010, 0x41);
+    u32* header = (u32*)OSAllocFromHeap(__OSCurrHeap, 0x41);
     if (!FUN_8007dfe4(path, header, 0x20, 0, 9)) {
-        *out = 0; OSFreeToHeap(lbl_806CF010, header); return;
+        *out = 0; OSFreeToHeap(__OSCurrHeap, header); return;
     }
     u32 x = *header;
     int size = LE32(x); /* uncompressed size, little-endian in the file */
-    OSFreeToHeap(lbl_806CF010, header);
+    OSFreeToHeap(__OSCurrHeap, header);
     if (size <= 0) { DVDClose(&file); return; }
-    if (heap == -1) *out = (TPLPalette*)OSAllocFromHeap(lbl_806CF010, size);
+    if (heap == -1) *out = (TPLPalette*)OSAllocFromHeap(__OSCurrHeap, size);
     else *out = (TPLPalette*)OSAllocFromHeap(heap, size);
     if (!*out) { DVDClose(&file); return; }
-    void* compressed = OSAllocFromHeap(lbl_806CF010, diskSize);
+    void* compressed = OSAllocFromHeap(__OSCurrHeap, diskSize);
     if (lbl_806D2FB0 == 1) DVDClose(&file);
     g_texPaletteTotalLoadedSize[0] += size;
     if (lbl_806D2FB0 == 0) {
         if (!DVDLoad_ReadChunkHandle(&file, *out, size, 0, 9)) {
-            OSFreeToHeap(lbl_806CF010, *out); *out = 0; DVDClose(&file); return;
+            OSFreeToHeap(__OSCurrHeap, *out); *out = 0; DVDClose(&file); return;
         }
     } else {
         if (!FUN_8007dfe4(path, compressed, diskSize, 0, 9)) {
-            OSFreeToHeap(lbl_806CF010, *out); OSFreeToHeap(lbl_806CF010, compressed); *out = 0; return;
+            OSFreeToHeap(__OSCurrHeap, *out); OSFreeToHeap(__OSCurrHeap, compressed); *out = 0; return;
         }
         ZlibInflate_BufferToBuffer(compressed, *out, diskSize);
         DCFlushRange(*out, size);
-        OSFreeToHeap(lbl_806CF010, compressed);
+        OSFreeToHeap(__OSCurrHeap, compressed);
     }
     if (lbl_806D2FB0 == 0) DVDClose(&file);
     RelocatePalette(*out);

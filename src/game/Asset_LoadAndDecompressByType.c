@@ -11,7 +11,7 @@ typedef struct THPDecHandle {
 extern const char lbl_802EB4E0[]; /* string pool */
 extern const char lbl_806D26B8[8]; /* "[%02X]\n" */
 extern unsigned char *g_namCam;
-extern volatile int lbl_806CF010; /* __OSCurrHeap */
+extern volatile int __OSCurrHeap;
 
 void DebugPrintf(const char *fmt, ...);
 long THPDecGetInfo(unsigned char *data, void *desc);
@@ -50,13 +50,13 @@ int Asset_LoadAndDecompressByType(unsigned char *data, void *desc, void *dst, vo
         DebugPrintf(strings + 0x3C4);
         return 0;
     }
-    work = OSAllocFromHeap(lbl_806CF010, THPDecGetWorkSize(desc));
+    work = OSAllocFromHeap(__OSCurrHeap, THPDecGetWorkSize(desc));
     if (work == 0) {
         DebugPrintf(strings + 0x3EC);
         return 0;
     }
     if (THPVideoDecode(&handle, &status, work, data, desc) == 0) {
-        OSFreeToHeap(lbl_806CF010, work);
+        OSFreeToHeap(__OSCurrHeap, work);
         DebugPrintf(strings + 0x410, status);
         return 0;
     }
@@ -74,7 +74,7 @@ int Asset_LoadAndDecompressByType(unsigned char *data, void *desc, void *dst, vo
         fn_8029BCF0(&handle, dst, alpha);
         break;
     }
-    OSFreeToHeap(lbl_806CF010, work);
+    OSFreeToHeap(__OSCurrHeap, work);
     return 1;
 }
 

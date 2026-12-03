@@ -74,7 +74,7 @@ void fn_802554DC(void);
 BootState *AmSys_GetInfo(void);
 
 extern const float SAFE;
-extern void *lbl_806CF010;
+extern void *__OSCurrHeap;
 extern BootTimer *g_bootTimer;
 extern int BootStateStruct_RefreshIfDue_bss_806D0FA4;
 extern signed char BootStateStruct_RefreshIfDue_bss_806D0FA8;
@@ -121,7 +121,7 @@ extern "C" int HeapStats_DumpForTag(const char *tag)
     int count;
 
     DebugPrintf(&str[0x6ac]);
-    MemoryHeap_GetStats(lbl_806CF010, &total, &used, &count);
+    MemoryHeap_GetStats(__OSCurrHeap, &total, &used, &count);
     total /= 1024;
     used /= 1024;
     DebugPrintf(str + 0x6d4, total, tag, (float)total * lbl_806D22B4);

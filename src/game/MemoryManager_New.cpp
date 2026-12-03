@@ -11,7 +11,7 @@ extern "C" void *OSAllocFromHeap(void *heap, unsigned int size);
 extern "C" int snprintf(char *, unsigned long, const char *, ...);
 
 extern "C" unsigned char lbl_806D0FA1;
-extern "C" void *lbl_806CF010;
+extern "C" void *__OSCurrHeap;
 extern "C" const char lbl_802E9D90[]; /* MemoryManager message pool */
 
 #define MM_STR_STOP_REQUEST 0x20
@@ -54,7 +54,7 @@ extern "C" void *FUN_8003b120(unsigned int size)
         size += 1;
     }
 
-    ptr = OSAllocFromHeap(lbl_806CF010, size);
+    ptr = OSAllocFromHeap(__OSCurrHeap, size);
     if (ptr == 0) {
         DebugPrintf(strings + MM_STR_MEMORY_EMPTY);
         DebugPrintf(strings + MM_STR_OPERATOR_NEW);
@@ -83,7 +83,7 @@ extern "C" void *Alloc(unsigned int size)
         size += 1;
     }
 
-    ptr = OSAllocFromHeap(lbl_806CF010, size);
+    ptr = OSAllocFromHeap(__OSCurrHeap, size);
     if (ptr == 0) {
         DebugPrintf(strings + MM_STR_MEMORY_EMPTY);
         DebugPrintf(strings + MM_STR_OPERATOR_NEW_ARRAY);

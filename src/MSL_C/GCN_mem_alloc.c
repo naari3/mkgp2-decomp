@@ -5,9 +5,7 @@
 
 typedef int OSHeapHandle;
 
-/* __OSCurrHeap */
-extern volatile OSHeapHandle lbl_806CF010;
-#define __OSCurrHeap lbl_806CF010
+extern volatile OSHeapHandle __OSCurrHeap;
 
 /* OSReport */
 void OSReport(const char* msg, ...);
