@@ -1,7 +1,7 @@
 #ifndef GAME_RIVAL_AVOIDANCE_UNLOCK_PRIVATE_H
 #define GAME_RIVAL_AVOIDANCE_UNLOCK_PRIVATE_H
 #include "game/PhysicsCollisionPrivate.h"
-#include "game/AIPairPrivate.h"
+#include "game/types/AIPairRecord.h"
 #include "game/types/RivalAvoidanceState.h"
 #include "game/types/RivalPathEntry.h"
 #include "game/types/RivalWaypoint.h"

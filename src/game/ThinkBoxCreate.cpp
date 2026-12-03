@@ -63,22 +63,7 @@ C_REGION_END
 
 /* ==== game/ThinkBoxCreate.cpp (0x801ebf48) ==== */
 #include "game/types/size_t.h"
-typedef struct AIPairRecord {
-int kartId;
-void *driver;
-void *field08;
-int waypoint;
-int nearestKart;
-void *nearestDriver;
-float distanceSquared;
-int catchupTimer;
-float catchupDistanceSq;
-int avoidState;
-int avoidTimer;
-int playerDistance;
-int inSpeedRange;
-float speedBonus;
-} AIPairRecord;
+#include "game/types/AIPairRecord.h"
 void *operator new(size_t);
 void operator delete(void *) throw();
 extern "C"{
