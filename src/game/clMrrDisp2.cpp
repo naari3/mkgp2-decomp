@@ -4,7 +4,7 @@ extern "C" {
 extern void PreloadResource(int);
 extern void *GetEnemyParam(void);
 extern int *AI_GetItemList(void *, int, int, int, int);
-extern int fn_8023DBEC(int);
+extern int Item_GetResourceId(int);
 extern int g_gameMode, g_cupId, g_roundIndex;
 
 }
@@ -196,7 +196,7 @@ extern "C" void clMrrDisp2_Load(void) {
             mode = g_gameMode;
             items = AI_GetItemList(GetEnemyParam(), mode, cup, round, i);
             while (*items != -1) {
-                PreloadResource(fn_8023DBEC(*items));
+                PreloadResource(Item_GetResourceId(*items));
                 ++items;
             }
         }
@@ -397,7 +397,7 @@ static inline void LoadRivalResources() {
             mode = g_gameMode;
             p = AI_GetItemList(GetEnemyParam(), mode, cup, round, i);
             while (*p != -1) {
-                ReleaseResource(fn_8023DBEC(*p));
+                ReleaseResource(Item_GetResourceId(*p));
                 ++p;
             }
         }

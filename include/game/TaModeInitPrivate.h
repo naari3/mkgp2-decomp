@@ -195,7 +195,7 @@ void CourseBgm_Load(void);
 void PreloadEffectResources(int set);
 unsigned char ItemSelect_GetSlotItemId(ItemSelect *sel, int slot);
 void PreloadItemResources(int item);
-int fn_8023DBEC(int item);
+int Item_GetResourceId(int item);
 void PreloadResource(int id);
 void *GetEnemyParam(void);
 void clEnemyParam_FillItemListIds(void *param, int mode, int cup, int round);

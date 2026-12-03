@@ -5,11 +5,11 @@ extern "C" struct KartVariant;
 extern "C" {
 KartVariant *GetKartSlotKartVariant(int slot);
 void EnemyFace_Request(KartVariant *variant, int resource, int value);
-int fn_8023D1B4(KartVariant *variant) {
+int KartSlot_GetHitFaceVariant(KartVariant *variant) {
     for (int i=0; i<8; ++i) if (GetKartSlotKartVariant(i)==variant) return KartVariantBindings_data_804EE5F8[i];
     return 0;
 }
-void fn_8023D21C(KartVariant *variant, int resource, int value) {
+void KartSlot_RecordItemHit(KartVariant *variant, int resource, int value) {
     EnemyFace_Request(variant,resource,value);
     for (int i=0; i<8; ++i) {
         if (GetKartSlotKartVariant(i)==variant) {

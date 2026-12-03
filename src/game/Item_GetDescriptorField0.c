@@ -19,7 +19,7 @@
  * Returns ItemDescriptor[descriptorIdx].nameMsgId (field_0).
  *
  * This TU is intentionally separate from Item_GetDescriptor.c (which
- * holds FieldC + Field8) because excluded fn_8023DBEC sits between
+ * holds FieldC + Field8) because excluded Item_GetResourceId sits between
  * them in the original .text layout.  Lives in the `game` lib
  * (CW 1.3.2); `#pragma exceptions on` lets CW auto-emit the
  * extab/extabindex entries.

@@ -37,7 +37,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
 
 
 clMrrItem::clMrrItem(ItemUseOwner *o, int id, void *c)
- : owner(o), context(c), state(0), item(fn_8023DBEC(id)),
+ : owner(o), context(c), state(0), item(Item_GetResourceId(id)),
  cat568(ItemUseStats_GetCountCat5_6_8(owner->stats)),
  cat79(ItemUseStats_GetCountCat7_9(owner->stats)),
  bananas(ItemUseStats_GetCountBanana(owner->stats)),

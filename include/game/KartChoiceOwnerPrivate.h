@@ -76,7 +76,7 @@ unsigned char FaceEffect_GetRes(int *, int *, int *, int, int, unsigned char);
 unsigned char FaceEffect_IsEmblemId__Fi(int);
 int FaceEffect_GetEmblemRes(int);
 int FaceEffect_GetNameRes(int, int, int);
-int fn_8023D1B4(ChoiceRender *);
+int KartSlot_GetHitFaceVariant(ChoiceRender *);
 void Hide__12clFaceEffectFv(ChoiceOther *);
 void SetMode__12clFaceEffectFi(ChoiceOther *, int);
 void Force__12clFaceEffectFi(ChoiceOther *, int);

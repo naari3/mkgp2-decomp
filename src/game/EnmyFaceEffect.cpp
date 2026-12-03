@@ -77,7 +77,7 @@ struct KartRender {
     KartStatus *status;
 };
 
-int fn_8023D1B4(KartRender *kart);
+int KartSlot_GetHitFaceVariant(KartRender *kart);
 unsigned char FaceEffect_IsEmblemId__Fi(int id);
 int FaceEffect_EmblemIndex__Fi(int id);
 
@@ -443,7 +443,7 @@ void clEFacePolyEffect::Start(int item) {
         break;
     case 0x93: {
         type = 13;
-        int n = fn_8023D1B4(owner);
+        int n = KartSlot_GetHitFaceVariant(owner);
         if (n < 0) {
             anim = 4;
         } else {

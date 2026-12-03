@@ -5076,7 +5076,7 @@
     "sPalettes": "lbl_80679D40",
     "sPalSlots": "lbl_80679D70",
     "sLoaded": "EnmyFaceEffect_bss_806D1A80",
-    "fn_8023D1B4__FP10KartRender": "fn_8023D1B4",
+    "KartSlot_GetHitFaceVariant__FP10KartRender": "KartSlot_GetHitFaceVariant",
     "FaceEffect_IsEmblemId__Fi__Fi": "FaceEffect_IsEmblemId__Fi",
     "FaceEffect_EmblemIndex__Fi__Fi": "FaceEffect_EmblemIndex__Fi"
   },
@@ -5208,17 +5208,12 @@
     "__dt__7ResCtrlFv": "dtor_80082960"
   },
   "src/game/ItemAliasSprite.cpp": {
-    "__ct__15ItemAliasSpriteFii": "fn_8023D5D8",
-    "__dt__15ItemAliasSpriteFv": "fn_8023D55C",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960"
   },
   "src/game/SpritePairOwnerTick.cpp": {
     "Tick__15SpritePairOwnerFv": "SpritePairOwner_Tick",
     "Reset__15SpritePairOwnerFv": "SpritePairOwner_Reset"
-  },
-  "src/game/ItemAliasSpriteDraw.cpp": {
-    "Draw__15ItemAliasSpriteFv": "fn_8023D2B8"
   },
   "src/game/CardPrintFlowErrors.cpp": {
     "CheckErrors__10clRsCardT1Fv": "clRsCardT1_CheckErrors"
@@ -5416,7 +5411,6 @@
   },
   "src/game/ItemSelectChildSpriteCtor.cpp": {
     "__ct__21ItemSelectChildSpriteFi": "fn_8023EA80",
-    "__ct__15ItemAliasSpriteFii": "fn_8023D5D8",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
     "__dt__23VHolder<12clIntCounter>Fv": "dtor_801F2724",
@@ -5425,7 +5419,6 @@
   },
   "src/game/ItemSelectChildSpriteDtor.cpp": {
     "__dt__21ItemSelectChildSpriteFv": "fn_8023E808",
-    "__dt__15ItemAliasSpriteFv": "fn_8023D55C",
     "__dt__14clFloatCounterFv": "TweenInterp_Dtor"
   },
   "src/game/objtable/ZoneTable.cpp": {

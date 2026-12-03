@@ -22,7 +22,7 @@ extern short ItemAlias_HitRemapLookup(int id);
 extern int ItemAlias_SourceToDest(unsigned char id);
 extern void *memcpy(void *dst, const void *src, size_t n);
 extern void HitMessageOverlay_Show(void *owner, void *kart, int flag);
-extern void fn_8023D21C(void *kart, int kind, unsigned char cls);
+extern void KartSlot_RecordItemHit(void *kart, int kind, unsigned char cls);
 extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(Vec *dst, void *mtx);
@@ -136,7 +136,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
             flag = 0;
         }
         HitMessageOverlay_Show(w->driver, target, flag);
-        fn_8023D21C(target, self->kind, self->sprite.cls);
+        KartSlot_RecordItemHit(target, self->kind, self->sprite.cls);
     }
     if (pos == 0) {
         Mtx44_GetTranslation_RowMajor(&kp, KartDriver_GetKartRootMtx(target));

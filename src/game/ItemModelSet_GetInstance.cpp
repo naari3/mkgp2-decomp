@@ -8,7 +8,7 @@ extern ObjEntry *lbl_804EBD5C[3];
 extern const float lbl_806DA7D8;
 unsigned char ServiceEnable_Get();
 unsigned char ServiceValue_Get();
-const void *fn_8023D8F8(int);
+const void *ItemRes_GetDatPathByKey(int);
 void Object_SetColorAlphaOnly(clNormal3D *, float, int);
 void JObj_Hide(clNormal3D *, HSD_JObj *, int);
 }
@@ -23,7 +23,7 @@ struct ItemModelSet {
             else e = lbl_804EBD5C[i];
             o = objs[i];
             for (; e->id != -1; e++, o++) {
-                const void *desc = fn_8023D8F8(e->id);
+                const void *desc = ItemRes_GetDatPathByKey(e->id);
                 if (desc) *o = new clNormal3D((const char *)desc, 1);
                 else *o = 0;
                 if (*o) Object_SetColorAlphaOnly(*o, lbl_806DA7D8, 0);
