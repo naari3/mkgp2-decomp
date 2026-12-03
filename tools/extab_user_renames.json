@@ -4207,7 +4207,7 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "Update__9CreditHudFv": "CreditHud_Update",
     "__dt__9CreditHudFv": "CreditHud_dtor",
-    "__ct__9CreditHudFi": "fn_80218E24",
+    "__ct__9CreditHudFi": "CreditHud_ctor",
     "__ct__10AnimSpriteFiii": "Sprite_InitWithAnim",
     "__dt__10AnimSpriteFv": "Sprite_Destroy",
     "__dt__20OwnPtr<10AnimSprite>Fv": "dtor_8015E8AC"
@@ -7143,7 +7143,7 @@
   "src/game/MainGameLoop.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__9CreditHudFi": "fn_80218E24",
+    "__ct__9CreditHudFi": "CreditHud_ctor",
     "__dt__9CreditHudFv": "CreditHud_dtor",
     "Update__9CreditHudFv": "CreditHud_Update",
     "@89": "@etb_80005618",
@@ -7475,7 +7475,7 @@
   "src/game/clEzTop.cpp": {
     "Draw__14clEzTopForTextFv": "DebugOverlay_RaceConfig",
     "__ct__11clJobRunnerFv": "GameMode_BaseInit",
-    "__ct__11MenuDisplayFi": "fn_80218E24",
+    "__ct__9CreditHudFi": "CreditHud_ctor",
     "__ct__10MenuWidgetFi": "fn_8023EA80",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -9807,16 +9807,10 @@
   },
   "src/game/RaceHudTransition.cpp": {
     "__ct__11clJobRunnerFv": "GameMode_BaseInit",
-    "__ct__14HudModeDisplayFi": "fn_80218E24",
-    "__ct__7HudFlowFv": "__ct__14clResultType00Fv",
-    "__ct__12HudModeOtherFv": "__ct__14clResultType01Fv",
-    "__ct__11HudModeLastFv": "__ct__14clResultType02Fv",
+    "__ct__9CreditHudFi": "CreditHud_ctor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__RTTI__11clJobRunner": "lbl_806D0878",
-    "@57": "lbl_803EF848",
-    "@59": "lbl_803EF854",
-    "@58": "lbl_804EEAE0"
+    "__RTTI__11clJobRunner": "lbl_806D0878"
   },
   "src/game/LapDispControls.cpp": {
     "@214": "@etb_8001CE24",

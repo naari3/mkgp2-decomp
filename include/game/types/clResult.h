@@ -3,9 +3,12 @@
 #include "game/types/clJobRunner.h"
 #include "game/MenuModeLane_private.h"
 #include "game/HudFlowPrivate.h"
-struct HudModeDisplay { char opaque[0x1c]; HudModeDisplay(int); };
-struct HudModeOther { char opaque[0x18]; HudModeOther(); };
-struct HudModeLast { char opaque[0x18]; HudModeLast(); };
+/* The three result flows (types/clResultType0N.h). Seen opaque here: the
+ * full headers give clResultInterface two different private bases and cannot
+ * be included together. */
+struct clResultType00 { char opaque[0x18]; clResultType00(); };
+struct clResultType01 { char opaque[0x18]; clResultType01(); };
+struct clResultType02 { char opaque[0x18]; clResultType02(); };
 extern "C" {
 extern unsigned char lbl_806D17F1, lbl_806D17F2;
 void CupRoundTable_GetInstance(); void CardSession_Reset();
@@ -17,10 +20,10 @@ struct clResult : clJobRunner {
     virtual ~clResult();
     int mode;
     SceneBase *scene;
-    HudModeDisplay *display;
+    CreditHud *display;
     clResult() {
         mode=0; scene=0;
-        display=new HudModeDisplay(0);
+        display=new CreditHud(0);
         CupRoundTable_GetInstance(); CardSession_Reset();
         PlayerData_SetVariant(&g_playerData,g_characterId);
         SetKartVariantOnPlayer(&g_playerData,g_kartVariant);
@@ -29,9 +32,9 @@ struct clResult : clJobRunner {
         if(g_gameMode==0) mode=0; else if(g_gameMode==1) mode=1; else mode=2;
         int selected=mode;
         if(!scene) switch(selected) {
-        case 0: scene=(SceneBase *)new HudFlow; break;
-        case 1: scene=(SceneBase *)new HudModeOther; break;
-        case 2: scene=(SceneBase *)new HudModeLast; break;
+        case 0: scene=(SceneBase *)new clResultType00; break;
+        case 1: scene=(SceneBase *)new clResultType01; break;
+        case 2: scene=(SceneBase *)new clResultType02; break;
         }
     }
 };

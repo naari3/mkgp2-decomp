@@ -77,10 +77,7 @@ struct MenuWidget {
     MenuWidget(int);
     void SetPosition(float a, float b) { x = a; y = b; }
 };
-struct MenuDisplay {
-    char opaque[0x1c];
-    MenuDisplay(int);
-};
+#include "game/CreditHud.h"
 
 extern "C" {
 extern int g_cupId, g_localPcbRole, g_characterId, g_gameMode, g_roundIndex;
@@ -98,8 +95,8 @@ void JobRunner_Destroy(); void CupRoundTable_Destroy();
 void fn_801F6494(); int GetTableVariant();
 clSceneInterface *clMnSystem_Create();
 void *CupRoundTable_GetInstance(); void JobRunner_GetInstance();
-void CreditHud_Draw(MenuDisplay *); void CreditHud_Update(MenuDisplay *);
-void CreditHud_dtor(MenuDisplay *, int);
+void CreditHud_Draw(CreditHud *); void CreditHud_Update(CreditHud *);
+void CreditHud_dtor(CreditHud *, int);
 void SetTimerModeEnabled(int); void SetCourseParams(int, int, int, int);
 int VSMode_SeedRandomItemSequence(int, int, int);
 int GetDisplayBufferIndex();
@@ -164,7 +161,7 @@ public:
     clEzTopInterface *scene;
     int cup, course, variant, round, startAnim, timer, itemCount, randomItem;
     int role, modeFlag, character, kart, menuId, mode, roundIndex, gate, selection;
-    MenuDisplay *display;
+    CreditHud *display;
 };
 
 extern "C" {
@@ -252,7 +249,7 @@ clEzTop::clEzTop() {
     case 2: selection = 2; break;
     default: selection = 1; break;
     }
-    display = new MenuDisplay(0);
+    display = new CreditHud(0);
     if (g_ezTopUseMenuSystem) scene = dynamic_cast<clEzTopInterface *>(clMnSystem_Create());
     else scene = dynamic_cast<clEzTopInterface *>((clSceneInterface *)new clEzTopForText);
     if (scene) {
