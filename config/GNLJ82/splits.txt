@@ -5390,9 +5390,9 @@ game/JumpDistanceMode_CopyKartMovement.c:
 	.text       start:0x80213D58 end:0x802143E4
 
 game/CoinChallenge.cpp:
-	extab       start:0x8001A194 end:0x8001A300
-	extabindex  start:0x80029FA8 end:0x80029FD8
-	.text       start:0x802143E4 end:0x802151C8
+	extab       start:0x8001A194 end:0x8001A318
+	extabindex  start:0x80029FA8 end:0x80029FE4
+	.text       start:0x802143E4 end:0x80215508
 	.rodata     start:0x803C3DD8 end:0x803C3E50
 	.data       start:0x804ECC20 end:0x804EDAB0
 	.sdata      start:0x806D03F8 end:0x806D0410
@@ -5400,11 +5400,6 @@ game/CoinChallenge.cpp:
 
 game/autodata/sdata2_806DAE20.c:
 	.sdata2     start:0x806DAE20 end:0x806DB358
-
-game/ScoreDisplay.cpp:
-	extab       start:0x8001A300 end:0x8001A318
-	extabindex  start:0x80029FD8 end:0x80029FE4
-	.text       start:0x802151C8 end:0x80215508
 
 game/clRaceCountNum.cpp:
 	extab       start:0x8001A318 end:0x8001A3DC

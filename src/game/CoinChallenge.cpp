@@ -8,7 +8,12 @@
  * the target pool has 1.0f before 0.1f while Update loads 0.1f first, so
  * .sdata2 is only owned up to the "clCGame" RTTI name (splits.txt).
  * Merged 2026-11-09 from CoinChallengeRender.cpp, CoinChallengeUpdate.cpp,
- * anon_80214B3C.cpp and CoinChallengeInit.cpp.
+ * anon_80214B3C.cpp and CoinChallengeInit.cpp; 2026-12-03 ScoreDisplay.cpp
+ * (CoinIcons::CoinIcons, last in .text, 0x802151C8..0x80215508).
+ * Open (still): the pool keeps 1.0f before 0.1f in the target; with
+ * 0.1f -> 0.3f in Update the order follows the loads, so Update's IR must
+ * meet 1.0f before the idle test. A float local, an inline helper for the
+ * test and a ternary for the NokoNoko result did not change it.
  */
 #include "game/types/size_t.h"
 #include "game/singleton.h"
@@ -210,6 +215,62 @@ extern const float CoinChallenge_rodata_803C3DD8[18] = {
     345.0f, 69.25f, 365.0f, 76.25f, 380.0f, 83.25f, 398.0f, 83.25f
 };
 
+#include "game/FlowScene.h"
+extern "C" {
+void PreloadResource(int res);
+int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
+void ResCtrl_Clear(ResCtrl *ctrl);
+}
+
+/* Last in .text (0x802151C8), so first under -inline deferred. */
+CoinIcons::CoinIcons(int n) {
+    PreloadResource(0x14B9);
+    PreloadResource(0x14C4);
+    PreloadResource(0x14C6);
+    ResCtrl rc;
+    rc.resId = 0x14B9;
+    rc.Show(CoinChallenge_rodata_803C3DD8[0], CoinChallenge_rodata_803C3DD8[1], 1.0f);
+    icons[0] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    ResCtrl_Clear(&rc);
+    rc.resId = 0x14C6;
+    rc.Show(CoinChallenge_rodata_803C3DD8[2], CoinChallenge_rodata_803C3DD8[3], 1.0f);
+    icons[1] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    ResCtrl_Clear(&rc);
+    rc.resId = 0x14C8;
+    rc.Show(CoinChallenge_rodata_803C3DD8[4], CoinChallenge_rodata_803C3DD8[5], 1.0f);
+    icons[2] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    ResCtrl_Clear(&rc);
+    rc.resId = 0x14C5;
+    rc.Show(CoinChallenge_rodata_803C3DD8[6], CoinChallenge_rodata_803C3DD8[7], 1.0f);
+    icons[3] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    ResCtrl_Clear(&rc);
+    rc.resId = 0x14BA;
+    rc.Show(CoinChallenge_rodata_803C3DD8[8], CoinChallenge_rodata_803C3DD8[9], 1.0f);
+    icons[4] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    ResCtrl_Clear(&rc);
+    rc.resId = 0x14BA;
+    rc.Show(CoinChallenge_rodata_803C3DD8[10], CoinChallenge_rodata_803C3DD8[11], 1.0f);
+    icons[5] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    ResCtrl_Clear(&rc);
+    rc.resId = 0x14C4;
+    float s = 0.8f;
+    rc.Show(CoinChallenge_rodata_803C3DD8[12], CoinChallenge_rodata_803C3DD8[13], 1.0f);
+    rc.SetScale(s);
+    icons[6] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    ResCtrl_Clear(&rc);
+    rc.resId = n / 10 + 0x14BA;
+    rc.Show(CoinChallenge_rodata_803C3DD8[14], CoinChallenge_rodata_803C3DD8[15], 1.0f);
+    rc.SetScale(0.6f);
+    icons[7] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    ResCtrl_Clear(&rc);
+    rc.resId = n % 10 + 0x14BA;
+    rc.Show(CoinChallenge_rodata_803C3DD8[16], CoinChallenge_rodata_803C3DD8[17], 1.0f);
+    rc.SetScale(0.6f);
+    icons[8] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    exiting = 0;
+    slide = 0.0f;
+}
+
 static inline void* PresentOrNull(void* p) {
     if (!p) p = 0;
     return p;
@@ -253,7 +314,6 @@ clCGameYI::clCGameYI() {
     if(!g_weatherSystem) g_weatherSystem=new WeatherSystem(1);
     SetResourceLoadingFlag(1);
 }
-
 
 clCGameYI::~clCGameYI() {
     if (g_weatherSystem != 0) {

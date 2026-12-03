@@ -283,6 +283,14 @@ rename sections). What it showed:
   definition: a joined piece that follows in the binary goes before the
   unit's own functions, its functions in reverse order; data definitions
   stay in data order.
+- clTPLLoad + NamCamTexture_ctor + GXSavedState_Restore + OverlayViewSetup
+  (-inline deferred): all six functions match joined, but the unit then emits
+  its own signed int-to-float constant in .sdata2, which the target has at
+  0x806DA6F8 inside game/autodata/sdata2_806DA6A8.c. Moving Overlay's floats
+  0x806DA6B0..0x806DA6F0 into the unit as literals gives the pool order
+  0, 640, 480, 1, 2048, ... while the target is 640, 480, 2048, 1024, 0, 1,
+  512, ...; int arguments for the viewport did not change it. Left as four
+  units.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
