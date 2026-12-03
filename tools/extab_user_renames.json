@@ -1282,19 +1282,13 @@
     "extab_OnchiSpeaker_State2_Flight": "@etb_8000B62C",
     "extabindex_OnchiSpeaker_State2_Flight": "@eti_80023E58"
   },
-  "src/game/BananaTriple_StuckOnDriverTick.c": {
+  "src/game/BananaTriple.c": {
     "extab_BananaTriple_StuckOnDriverTick_32to36": "@etb_8000B5A4",
-    "extabindex_BananaTriple_StuckOnDriverTick_32to36": "@eti_80023D8C"
-  },
-  "src/game/BananaTriple_OnImpactTick.c": {
+    "extabindex_BananaTriple_StuckOnDriverTick_32to36": "@eti_80023D8C",
     "extab_BananaTriple_OnImpactTick_32to36": "@etb_8000B5AC",
-    "extabindex_BananaTriple_OnImpactTick_32to36": "@eti_80023D98"
-  },
-  "src/game/BananaTriple_Tick_HeldAndHoming.c": {
+    "extabindex_BananaTriple_OnImpactTick_32to36": "@eti_80023D98",
     "extab_BananaTriple_Tick_HeldAndHoming_32to36": "@etb_8000B5B4",
-    "extabindex_BananaTriple_Tick_HeldAndHoming_32to36": "@eti_80023DA4"
-  },
-  "src/game/BananaTriple_Dispatch.c": {
+    "extabindex_BananaTriple_Tick_HeldAndHoming_32to36": "@eti_80023DA4",
     "extab_BananaTriple_Dispatch_32to36": "@etb_8000B5BC",
     "extabindex_BananaTriple_Dispatch_32to36": "@eti_80023DB0"
   },
@@ -3545,10 +3539,19 @@
     "__ct__12NetJoinPopupFv": "NetJoinPopup_ctor",
     "__dt__15SpritePairOwnerFv": "SpritePairOwner_dtor",
     "Tick__15SpritePairOwnerFv": "SpritePairOwner_Tick",
+    "__dt__7ResCtrlFv": "dtor_80082960",
+    "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
+    "__ct__7ResCtrlFv": "ResCtrl_Init",
+    "__vt__13FlowSceneList": "lbl_804E533C",
+    "__ct__10TextSpriteFv": "TexMgr_Init",
+    "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
+    "__ct__11ChoicePanelFiii": "ChoicePanel_ctor",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
+    "__dt__6SpriteFv": "Sprite_Destroy",
     "Draw__15SpritePairOwnerFv": "SpritePairOwner_Draw",
-    "@258": "lbl_803C6E80",
-    "@260": "lbl_803C6E94",
-    "@259": "lbl_804EDF30",
+    "@585": "lbl_803C6E80",
+    "@587": "lbl_803C6E94",
+    "@586": "lbl_804EDF30",
     "__RTTI__16clSceneInterface": "clSceneInterface_RTTI_806D0520"
   },
   "src/game/clCSSceneNextRaceGP.cpp": {
@@ -5050,29 +5053,6 @@
   "src/game/ContinueScene_tail.cpp": {
     "__dt__11CoinCounterFv": "CoinCounter_dtor",
     "Show__11CoinCounterFv": "CoinCounter_Show"
-  },
-  "src/game/clCSSceneNextRaceBT_nm1.cpp": {
-    "__dt__7ResCtrlFv": "dtor_80082960",
-    "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__vt__13FlowSceneList": "lbl_804E533C",
-    "__ct__10TextSpriteFv": "TexMgr_Init",
-    "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor"
-  },
-  "src/game/clCSSceneNextRaceBT_tail.cpp": {
-    "__dt__7ResCtrlFv": "dtor_80082960",
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "Draw__12NetJoinPopupFv": "NetJoinPopup_Draw",
-    "Update__12NetJoinPopupFv": "NetJoinPopup_Update",
-    "__dt__12NetJoinPopupFv": "NetJoinPopup_dtor",
-    "__ct__12NetJoinPopupFv": "NetJoinPopup_ctor",
-    "__ct__11ChoicePanelFiii": "ChoicePanel_ctor",
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
-    "__dt__6SpriteFv": "Sprite_Destroy"
   },
   "src/game/ItemDisplay_m1.cpp": {
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",

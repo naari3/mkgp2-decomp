@@ -2519,25 +2519,10 @@ game/autodata/rodata_8032EEAC.c:
 game/autodata/rodata_8032F548.c:
 	.rodata     start:0x8032F548 end:0x8032F598
 
-game/BananaTriple_StuckOnDriverTick.c:
-	extab       start:0x8000B5A4 end:0x8000B5AC
-	extabindex  start:0x80023D8C end:0x80023D98
-	.text       start:0x800E8818 end:0x800E8ACC
-
-game/BananaTriple_OnImpactTick.c:
-	extab       start:0x8000B5AC end:0x8000B5B4
-	extabindex  start:0x80023D98 end:0x80023DA4
-	.text       start:0x800E8ACC end:0x800E8CAC
-
-game/BananaTriple_Tick_HeldAndHoming.c:
-	extab       start:0x8000B5B4 end:0x8000B5BC
-	extabindex  start:0x80023DA4 end:0x80023DB0
-	.text       start:0x800E8CAC end:0x800E9934
-
-game/BananaTriple_Dispatch.c:
-	extab       start:0x8000B5BC end:0x8000B5C4
-	extabindex  start:0x80023DB0 end:0x80023DBC
-	.text       start:0x800E9934 end:0x800E9E94
+game/BananaTriple.c:
+	extab       start:0x8000B5A4 end:0x8000B5C4
+	extabindex  start:0x80023D8C end:0x80023DBC
+	.text       start:0x800E8818 end:0x800E9E94
 	.data       start:0x80421570 end:0x80421598
 
 game/TaruItem.c:
@@ -5447,7 +5432,7 @@ game/CoinChallenge.cpp:
 	.sdata2     start:0x806DAE18 end:0x806DAE20
 
 game/autodata/sdata2_806DAE20.c:
-	.sdata2     start:0x806DAE20 end:0x806DB6D4
+	.sdata2     start:0x806DAE20 end:0x806DB358
 
 game/ScoreDisplay.cpp:
 	extab       start:0x8001A300 end:0x8001A318
@@ -5610,22 +5595,16 @@ game/clCSSceneGetRace.cpp:
 	.sdata      start:0x806D0508 end:0x806D0520
 
 game/clCSSceneNextRaceBT.cpp:
-	extab       start:0x8001B840 end:0x8001B87C
-	extabindex  start:0x8002A608 end:0x8002A62C
-	.text       start:0x802253EC end:0x80225C2C
+	extab       start:0x8001B840 end:0x8001BA2C
+	extabindex  start:0x8002A608 end:0x8002A680
+	.text       start:0x802253EC end:0x80226640
 	.rodata     start:0x803C6E80 end:0x803C6EA8
 	.data       start:0x804EDF30 end:0x804EDF54
 	.sdata      start:0x806D0520 end:0x806D0530
+	.sdata2     start:0x806DB358 end:0x806DB3D0
 
-game/clCSSceneNextRaceBT_nm1.cpp:
-	extab       start:0x8001B87C end:0x8001B964
-	extabindex  start:0x8002A62C end:0x8002A638
-	.text       start:0x80225C2C end:0x80225F34
-
-game/clCSSceneNextRaceBT_tail.cpp:
-	extab       start:0x8001B964 end:0x8001BA2C
-	extabindex  start:0x8002A638 end:0x8002A680
-	.text       start:0x80225F34 end:0x80226640
+game/autodata/sdata2_806DB3D0.c:
+	.sdata2     start:0x806DB3D0 end:0x806DB6D4
 
 game/clCSSceneNextRaceBTTimer.cpp:
 	.text       start:0x80226640 end:0x8022664C
