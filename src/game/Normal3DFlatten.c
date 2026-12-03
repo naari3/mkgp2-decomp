@@ -1,4 +1,3 @@
-/* Observed HSD_JObj links; no complete SDK layout is implied. */
 #include "game/types/HSD_JObj.h"
 
 int clNormal3D_FlattenJObjTree(HSD_JObj* jobj, HSD_JObj** table, int index)
