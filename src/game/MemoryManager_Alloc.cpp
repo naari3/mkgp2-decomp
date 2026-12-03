@@ -30,7 +30,7 @@ extern "C" void *OSAllocFromHeap(void *heap, unsigned int size);
 extern "C" void OSFreeToHeap(void *heap, void *ptr);
 extern "C" int snprintf(char *, unsigned long, const char *, ...);
 
-extern "C" unsigned char lbl_806D0FA1;
+extern "C" unsigned char g_memoryManagerReady;
 extern "C" void *__OSCurrHeap;
 /*
  * Message string pool at 0x802E9D90, owned by this TU (the original
@@ -57,7 +57,7 @@ extern "C" void *MemoryManager_AllocTagged(unsigned int size, char *tag)
     char buf[0x200];
     void *ptr;
 
-    if (lbl_806D0FA1 == 0) {
+    if (g_memoryManagerReady == 0) {
         snprintf(buf, 0x200, lbl_802E9D90, tag);
         DebugPrintf(buf);
         DebugPrintf(lbl_802E9DB0);
@@ -84,7 +84,7 @@ extern "C" void MemoryManager_Free(void *ptr) throw()
     ScopedTimer timer(0x13);
     char buf[0x200];
 
-    if (lbl_806D0FA1 == 0) {
+    if (g_memoryManagerReady == 0) {
         snprintf(buf, 0x200, lbl_802E9DD0);
         DebugPrintf(buf);
         DebugPrintf(lbl_802E9DB0);

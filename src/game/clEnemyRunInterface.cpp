@@ -343,7 +343,7 @@ namespace unit_KartPhysics_GroundedMovement {
 /* Grounded AI movement, reconstructed from 0x801EED14..0x801EFFA4. */
 
 extern "C" {
-extern AIPairRecord lbl_806793D8[8];
+extern AIPairRecord g_aiPairRecords[8];
 extern void *g_courseData;
 extern const float lbl_806DA4FC;
 extern float lbl_806D1930, lbl_806D193C;
@@ -487,7 +487,7 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
     case -1: default:
         if (self->avoidanceTimer<=0) {
             void *lateral;
-            AIPairRecord *pair=&lbl_806793D8[self->kartId];
+            AIPairRecord *pair=&g_aiPairRecords[self->kartId];
             float magnitude=1.0f;
             if (pair->nearestKart>=0) {
                 float distance=pair->distanceSquared;
@@ -718,7 +718,7 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
     }
     float steering=heading;
     if (self->avoidanceEnabled) {
-        AIPairRecord *pair=lbl_806793D8+self->kartId;
+        AIPairRecord *pair=g_aiPairRecords+self->kartId;
         if (pair->avoidState!=2) steering=heading+AI_CalcRivalAvoidance((RivalAvoidanceState *)self);
     }
     if (self->steeringLock<=0) steering+=self->SteeringCorrection(steering);
@@ -787,7 +787,7 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
 namespace unit_AI_CalcRivalAvoidance {
 extern "C" {
 extern void *g_pathSystem;
-extern AIPairRecord lbl_806793D8[8];
+extern AIPairRecord g_aiPairRecords[8];
 extern const float lbl_806DA4E0,lbl_806DA4E8,lbl_806DA4EC,lbl_806DA4F0;
 extern const float lbl_806DA4E4;
 extern float lbl_806DA4F4,lbl_806DA4F8,lbl_806DA448;
@@ -819,7 +819,7 @@ static inline float normalizeRivalAngle(float angle) {
     return raiseRivalAngle(angle,-3.1415927f,6.2831855f);
 }
 static inline unsigned char findRival(RivalAvoidanceState *self,RivalAvoidanceCandidate &candidate) {
-    AIPairRecord *tracking=&lbl_806793D8[self->kartId];
+    AIPairRecord *tracking=&g_aiPairRecords[self->kartId];
     if(tracking->nearestKart<0) return 0;
     {
         RivalPathEntry *rival=PathManager_GetEntrySubStruct(g_pathSystem,tracking->nearestKart);

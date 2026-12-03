@@ -8,7 +8,7 @@ struct FollowerInput {
 extern "C" {
 extern int g_gameMode, g_totalLaps;
 extern const int g_pathFollowerCooldown;
-extern FollowerInput lbl_806793D8[];
+extern FollowerInput g_aiPairRecords[];
 int PathRule_FindNext(int, int);
 int PathRule_GetKind(int);
 int PathRule_GetPath(int);
@@ -41,7 +41,7 @@ extern "C" void PathFollower_Update(PathFollower *self)
         self->requested = -1;
         self->cooldown = g_pathFollowerCooldown;
     }
-    FollowerInput *input = &lbl_806793D8[self->index];
+    FollowerInput *input = &g_aiPairRecords[self->index];
     switch (self->mode) {
     case 0:
         if (input->steering < 0) {

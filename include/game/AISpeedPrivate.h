@@ -15,7 +15,7 @@ typedef struct AISpeedRender {
     int lap;
 } AISpeedRender;
 extern void *Read_U32[8];
-extern AIPairRecord lbl_806793D8[8];
+extern AIPairRecord g_aiPairRecords[8];
 extern int lbl_806D1920;
 extern int g_cupId, g_roundIndex, g_totalLaps;
 extern const float lbl_806DA3E0, lbl_806DA3E4;

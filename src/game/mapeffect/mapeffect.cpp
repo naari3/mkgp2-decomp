@@ -480,25 +480,25 @@ PART1C(clRBSatellite, 0xC)
 PART0C(clLavaSplash, 0x2974)
 PART1C(clKPSekizou, 0x8)
 PART1C(clKPCandle, 0xC)
-PART1C(clKPThunder, 0x68)
+#include "game/types/clKPThunder.h"
 PART0C(clKPChara, 0x14)
-PART0C(clKPTrap, 0x10)
+#include "game/types/clKPTrap.h"
 PART0C(clPCGrass, 0x10)
 PART0C(clPCFruit, 0xC)
 PART0C(clWCYukinko, 0x20)
 PART0C(clWCBlossom, 0x24)
 PART0C(clWCSnow, 0x34)
-PART0C(clPacnflower, 0x20)
+#include "game/types/clPacnflower.h"
 PART0C(clDKOstrich, 0x10)
 PART0C(clDKBirdB, 0xC)
 PART1C(clDKFallSound, 0x10)
-PART0C(clWater, 0x10)
-PART0C(clDKRain, 0x18)
+#include "game/types/clWater.h"
+#include "game/types/clDKRain.h"
 PART0C(clMRLightHouse, 0xC)
 PART0C(clSea, 0xC)
 PART0C(clRipple, 0x10)
 PART0C(clMRAirShip, 0x18)
-PART0C(clMRPukupuku, 0xC)
+#include "game/types/clMRPukupuku.h"
 PART1C(clDNFlash, 0x1300)
 PART1C(clDNStartDino, 0x528)
 PART0C(clDNLensflare, 0x14)
@@ -511,12 +511,7 @@ struct clKPBubble : clMapEffectParts {
 
     clKPBubble(HSD_JObj *);
 };
-
-struct clLensFlare : clMapEffectParts {
-    char pad[0x78];
-
-    clLensFlare(const char *file, HSD_JObj *joint, float a, float b);
-};
+#include "game/types/clLensFlare.h"
 
 #include "game/types/PartsNode.h"
 

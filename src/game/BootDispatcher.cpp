@@ -112,9 +112,9 @@ extern void (*g_dvdLoadCallback)();
 extern BootState g_bootState;
 extern BackupData g_backupData;
 extern BootHooks lbl_806CED28;
-extern unsigned char lbl_806D0FA1, g_serviceEnable, vblank_flag;
+extern unsigned char g_memoryManagerReady, g_serviceEnable, vblank_flag;
 extern unsigned char g_vblankValue, g_serviceValue, lbl_806D0F96, lbl_806D0F97;
-extern unsigned char Boot_bss_806D0FA0, lbl_806D0F8E, lbl_806CED30;
+extern unsigned char Boot_bss_806D0FA0, g_bootStatsOverlay, lbl_806CED30;
 extern BootTimer *g_bootTimer;
 extern const float lbl_806D2294, SAFE, lbl_806D22A8;
 extern const char lbl_806D22AC[4];
@@ -287,7 +287,7 @@ static inline void SetBootColor(BootColor color) {
     HSD_VIData.color=color;
 }
 static inline void FinishFrame() {
-    if (lbl_806D0F8E==1) {
+    if (g_bootStatsOverlay==1) {
         OverlayText(1,12,28,lbl_802E9568,&g_bootState.f18);
         OverlayText(1,12,29,lbl_802E9578,&g_bootState.f2C);
     }
@@ -385,7 +385,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     lbl_806CED28.end=0;
     void *hi=OSGetArenaHi();
     OSSetArenaLo(OSInitAlloc(OSGetArenaLo(),hi,2));
-    lbl_806D0FA1=1;
+    g_memoryManagerReady=1;
     HSD_SetInitParameter(0,0x40000);
     HSD_SetInitParameter(1,2);
     g_serviceEnable=0;

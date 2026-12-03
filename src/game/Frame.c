@@ -96,7 +96,7 @@ extern void GXCopyTex(unsigned char *buf, int arg);
 extern void Profiler_RecordFrame(int slot, float ms);
 extern void HSD_StartRender(int arg);
 
-extern u8 lbl_806D0F8E;
+extern u8 g_bootStatsOverlay;
 extern u8 g_serviceEnable;
 extern u8 g_serviceValue;
 extern u32 *g_bootTimer;
@@ -155,7 +155,7 @@ void Frame_UpdatePerFrameState(void) { /* 0x8002D7DC size:0x19C */
 }
 
 void Frame_PostDrawOverlay(void) { /* 0x8002D978 size:0xC4 */
-    if (lbl_806D0F8E == 1) {
+    if (g_bootStatsOverlay == 1) {
         OverlayText(1, 12, 0x1C, lbl_802E9568, &g_bootState.statA);
         OverlayText(1, 12, 0x1D, lbl_802E9578, &g_bootState.statB);
     }

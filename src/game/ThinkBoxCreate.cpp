@@ -86,7 +86,7 @@ extern int g_gameMode;
 extern unsigned char g_isCommHost;
 extern void *g_pathSystem;
 extern const float lbl_806DA3F4;
-extern AIPairRecord lbl_806793D8[8];
+extern AIPairRecord g_aiPairRecords[8];
 int GetKartSlotCharId(int);
 int Path_GetTotalCount(void *);
 void AIItemSlot_ResetAll();
@@ -111,7 +111,7 @@ field28 = lbl_806DA3F4;
 selectedKart = -1;
 for (int i = 0; i < 8; ++i) {
 struct DriverView { char opaque[0x1F4]; int type; };
-DriverView *driver = (DriverView *)lbl_806793D8[i].driver;
+DriverView *driver = (DriverView *)g_aiPairRecords[i].driver;
 if (driver && driver->type >= 0 && driver->type <= 3) {
 selectedKart = i;
 break;
@@ -293,8 +293,8 @@ int character = GetKartSlotCharId(i);
 if (g_pathSystem && !Read_U32[i]) {
 AIKart *ctrl = new AIKart((void *)character, i, flag, i);
 Read_U32[i] = ctrl;
-lbl_806793D8[i].kartId = AI_GetPathId(ctrl);
-lbl_806793D8[i].driver = KartController_GetRenderObj_p16(ctrl);
+g_aiPairRecords[i].kartId = AI_GetPathId(ctrl);
+g_aiPairRecords[i].driver = KartController_GetRenderObj_p16(ctrl);
 if (g_gameMode == 0) {
 SlotTuning *tuning = GetSlotTuning(i);
 if (tuning->mode == 1) AI_SetAvoidance(ctrl, 0);
@@ -303,15 +303,15 @@ else AI_SetAvoidance(ctrl, 1);
 fn_801E6E20(ctrl);
 }
 } else if (driver >= 0 && driver <= 3) {
-lbl_806793D8[i].driver = CarObjects_FindByEventType(driver, &lbl_806793D8[i].kartId);
+g_aiPairRecords[i].driver = CarObjects_FindByEventType(driver, &g_aiPairRecords[i].kartId);
 }
-lbl_806793D8[i].avoidState = 0;
-lbl_806793D8[i].avoidTimer = -1;
+g_aiPairRecords[i].avoidState = 0;
+g_aiPairRecords[i].avoidTimer = -1;
 }
 AISystemInitOwner::AISystemInitOwner(void *path, void *coll, int flag) {
 g_pseudoRandomCounter = 0;
 g_pathSystem = path;
-for (int i = 0; i < 8; ++i) ResetRecord(&lbl_806793D8[i]);
+for (int i = 0; i < 8; ++i) ResetRecord(&g_aiPairRecords[i]);
 if (g_gameMode != 1) {
 lbl_806D1928 = coll;
 GetEnemyParam();
@@ -352,7 +352,7 @@ void MemoryManager_TimedFree(void *);
 #pragma opt_propagation off
 /* fakematch (permuter): propagation off, the 0 held in a local and both
  * loops stepped by byte offset. natural: indexed loops over Read_U32 and
- * lbl_806793D8 with propagation on; that swaps the registers of the 0 and
+ * g_aiPairRecords with propagation on; that swaps the registers of the 0 and
  * -1 constants in the unrolled record reset. */
 static inline void ResetRecordSlot(AIPairRecord *p)
 {
@@ -381,8 +381,8 @@ extern "C" AISystemOwner *AI_SystemDtor(AISystemOwner *self, short deleting)
                 *slot = 0;
             }
         }
-        for (unsigned int offset = 0; offset < sizeof(lbl_806793D8); offset += sizeof(AIPairRecord)) {
-            ResetRecordSlot((AIPairRecord *)((char *)&lbl_806793D8 + offset));
+        for (unsigned int offset = 0; offset < sizeof(g_aiPairRecords); offset += sizeof(AIPairRecord)) {
+            ResetRecordSlot((AIPairRecord *)((char *)&g_aiPairRecords + offset));
         }
         fn_801DE7DC();
         fn_801DB928();
@@ -646,7 +646,7 @@ unsigned char opaque31[3];
 float speedBonus;
 };
 static inline FramePairRecord *FramePairs() {
-return reinterpret_cast<FramePairRecord *>(lbl_806793D8);
+return reinterpret_cast<FramePairRecord *>(g_aiPairRecords);
 }
 static inline void FrameVecSubtract(Vec *v, const Vec *p) {
 v->x -= p->x; v->y -= p->y; v->z -= p->z;
@@ -731,7 +731,7 @@ int pairIndex;
 FrameUpdatePairs(pairIndex, player, px, py, pz);
 int waypoint;
 if (self->selectedKart < 0) waypoint=Waypoint_FindNearest(g_pathSystem,0,px,py,pz,lbl_806DA3E8);
-else waypoint=lbl_806793D8[self->selectedKart].waypoint;
+else waypoint=g_aiPairRecords[self->selectedKart].waypoint;
 {
 int nearest=-1;
 AIFramePosition pos(mtx[3],mtx[7],mtx[11]);
@@ -997,7 +997,7 @@ return bonus;
 }
 #define self ((GPOwner *)this)
 void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
-AIPairRecord *record = &lbl_806793D8[kart];
+AIPairRecord *record = &g_aiPairRecords[kart];
 if (self->common.frame < lbl_806D1920) {
 GPInitialSpeed(kart);
 record->avoidState = 2;
@@ -1023,7 +1023,7 @@ if (rank > 0) {
 AIPairRecord *other = 0;
 distance = 1;
 i = 0;
-base = lbl_806793D8;
+base = g_aiPairRecords;
 while (i < 8) {
 other = &base[i];
 driver = (GPDriver *)other->driver;
@@ -1391,7 +1391,7 @@ position.x = KartDriver_GetKartRootMtx(player)[3];
 position.z = KartDriver_GetKartRootMtx(player)[11];
 position.y = lbl_806DA3F4;
 }
-base = lbl_806793D8;
+base = g_aiPairRecords;
 pz = position.z;
 zero = lbl_806DA3F4;
 for (i = 0; i < 8; ++i) {
@@ -1553,7 +1553,7 @@ imin *= scale;
 PairSetSpeed(ictrl, imax, imin);
 } else {
 ctrl = Read_U32[kart];
-record = &lbl_806793D8[kart];
+record = &g_aiPairRecords[kart];
 param = GetEnemyParam();
 cup = (long)g_cupId;
 round = (long)g_roundIndex;
@@ -1615,7 +1615,7 @@ if (timer > 0) result = timer - 1;
 }
 void AI_DecideAndUseItem_PairTracking(AISpeedOwner *self, int kart) {
 PairItemController *ctrl = (PairItemController *)Read_U32[kart];
-AIPairRecord *record = &lbl_806793D8[kart];
+AIPairRecord *record = &g_aiPairRecords[kart];
 int decisionValue;
 Decrement(ctrl->hitTimer, decisionValue);
 ctrl->hitTimer = decisionValue;
@@ -1717,7 +1717,7 @@ AIVec pos;
 base = (AIPairRecord *)lbl_806D1920;
 self->frame++;
 if ((int)base < self->frame) self->frame = (int)base;
-base = lbl_806793D8;
+base = g_aiPairRecords;
 for (i = 0; i < 8; ++i) {
 record = &base[i];
 if (record && record->driver) {
@@ -1813,7 +1813,7 @@ imin *= scale;
 VSSetSpeed(ictrl, imax, imin);
 } else {
 ctrl = Read_U32[kart];
-record = &lbl_806793D8[kart];
+record = &g_aiPairRecords[kart];
 param = GetEnemyParam();
 max = GetBaseSpeedMax(param, cup = g_cupId, round = g_roundIndex);
 min = GetBaseSpeedMin(param, cup, round);
