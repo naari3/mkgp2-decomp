@@ -94,7 +94,6 @@ static inline void DrawEffect_ApplyScaleAndIntensity_ByValue(void *e, Vec pos, f
 extern unsigned char lbl_80330D10[];
 extern ScaleKey lbl_804218E0[3];
 
-#define WB(o) (*(unsigned char **)(w + (o)))
 
 static inline void Item8010376C_Burst(ItemObject *self, ThrownItemWork *w, unsigned char *base)
 {

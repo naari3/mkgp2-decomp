@@ -63,7 +63,6 @@ extern const char lbl_80331698[]; /* item .rodata pool */
 extern unsigned char lbl_805DF3D0[];
 
 #define I(p, o) (*(int *)((p) + (o)))
-#define P(p, o) (*(unsigned char **)((p) + (o)))
 
 static inline unsigned char ItemBus_Has(ItemEffectBus *bus, ItemEffectMask bits)
 {

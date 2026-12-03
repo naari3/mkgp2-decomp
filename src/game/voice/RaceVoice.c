@@ -1334,7 +1334,7 @@ lbl_80499F98_Row lbl_8049A038[2] = {
 };
 
 
-/* ==== game/sprite/fn_801A1798.c (0x801a1798) ==== */
+/* ==== game/voice/RaceVoice.c (0x801a1798) ==== */
 short fn_801A1798(short id) {
 switch (id) {
 case 0x7b: return 0x3d;

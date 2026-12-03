@@ -91,7 +91,6 @@ static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, i
 #endif
 extern int Item_AdvanceProjectileGravity(ItemObject *self, float *groundY, float a, float b, float c);
 
-#define C8(o) (*(char *)(self + (o)))
 
 static inline float sinf(float x)
 {

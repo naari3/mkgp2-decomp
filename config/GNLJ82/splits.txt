@@ -7400,7 +7400,7 @@ game/sprite/SprMgr_global.cpp:
 	.ctors      start:0x802E8914 end:0x802E8918
 	.bss        start:0x80678970 end:0x80678A0C
 
-game/sprite/fn_801A1798.c:
+game/voice/RaceVoice.c:
 	extab       start:0x80012A60 end:0x80012BA8
 	extabindex  start:0x80027638 end:0x80027824
 	.text       start:0x801A1798 end:0x801B70EC

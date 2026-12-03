@@ -11,8 +11,8 @@ the mechanical part.
 
     python3 tools/merge_tus.py plan  --first 0x801A1798 --last 0x801B6C94
     python3 tools/merge_tus.py apply --first 0x801A1798 --last 0x801B6C94 \
-        [--into game/sprite/fn_801A1798.c] [--pool pool.c --pool-sec .data:LO:HI]
-    ninja; python3 tools/merge_tus.py prune-renames --tu game/sprite/fn_801A1798.c
+        [--into game/voice/RaceVoice.c] [--pool pool.c --pool-sec .data:LO:HI]
+    ninja; python3 tools/merge_tus.py prune-renames --tu game/voice/RaceVoice.c
 
 `first`/`last` are the .text start addresses of the first and last TU
 (config/GNLJ82/splits.txt). C TUs only, and all must share the same flags

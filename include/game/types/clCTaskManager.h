@@ -7,7 +7,7 @@
  * (clTimeupDisp.cpp); the CoinReward* / clCpop units still use the hand-written
  * TaskListBase/TaskListImpl view of the same object (game/FadeLogo.h). */
 
-#include "game/types/clCpopTasks.h"
+#include "game/types/clYTaskInterface.h"
 #ifdef CLCTASKMANAGER_MEMBERS
 #define CLYTASKMANAGER_MEMBERS
 #endif

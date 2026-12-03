@@ -55,7 +55,6 @@ extern void Matrix4_Multiply(float dst[4][4], float a[4][4], float b[4][4]);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 extern void Vec3_Copy(void *dst, void *src);
 
-#define WB(o) (*(unsigned char **)(w + (o)))
 
 static inline void Timer_Tick(unsigned int *t)
 {

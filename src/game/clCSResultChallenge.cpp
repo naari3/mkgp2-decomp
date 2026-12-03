@@ -25,7 +25,7 @@ extern unsigned char lbl_806D7E8C[7];
 
 #include "game/types/LapCtrl.h"
 
-#include "game/types/RecordCounter.h"
+#include "game/types/clYTaskInterface.h"
 
 #include "game/types/Spark.h"
 
@@ -212,7 +212,7 @@ extern const float lbl_806D7D4C;
 extern const float lbl_806D7D50;
 extern const float clCSResultChallenge_rodata_80362858[6];
 extern unsigned int __vt__12clCSResultGP[];
-extern void __ct__13clCSPartsGoalFPvi();
+extern void __ct__13clCSPartsGoalFii();
 extern void __ct__19clCSPartsResultRankFv();
 struct KartVariant *GetKartSlotKartVariant(int slot);
 void clCSPartsGoal_Load(void);
@@ -582,20 +582,20 @@ struct RecFx {
     RecFx();
 };
 
-class clCpopSuccess : public RecordCounter {
+class clCpopSuccess : public clCTaskInterface {
 public:
     char pad10[0x10];
     clCpopSuccess(int layer, int flag);
-    static RecordCounter *Create(int layer) {
+    static clCTaskInterface *Create(int layer) {
         return new clCpopSuccess(layer, 0);
     }
 };
 
-class clCpopFail : public RecordCounter {
+class clCpopFail : public clCTaskInterface {
 public:
     char pad10[0x4];
     clCpopFail(int layer, int flag);
-    static RecordCounter *Create(int layer) {
+    static clCTaskInterface *Create(int layer) {
         return new clCpopFail(layer, 0);
     }
 };
@@ -616,7 +616,7 @@ public:
     float rotSpeed;
     Spark sparks[5];
     RecFx *f90;
-    RecordCounter *counter;
+    clCTaskInterface *counter;
     HudResHolder step;
     unsigned char glow;
     clCSResultChallenge(int layer, unsigned char active, int mode, int id);
@@ -957,8 +957,8 @@ void clCSResultChallenge::Draw() {
     rc.Show(lbl_806D7C7C, lbl_806D7C80, lbl_806D7C38);
     SpriteHandle_DrawOnce(&rc, this->layer);
     SpriteHandle_DrawSingleLayer(this->layer);
-    if (this->state == 0 && this->counter->Tick() == 1) {
-        this->counter->v14();
+    if (this->state == 0 && this->counter->CanDraw() == 1) {
+        this->counter->Draw();
     }
     if (IsCardValid() == 1 && this->active == 1) {
         ConfettiField_Draw(this->f90);
@@ -988,10 +988,10 @@ void clCSResultChallenge::Update() {
     int i;
     switch (this->state) {
     case 0:
-        if (this->counter->Idle() == 1) {
-            this->counter->Start();
+        if (this->counter->CanUpdate() == 1) {
+            this->counter->Update();
         }
-        if (this->counter->count >= 2) {
+        if (this->counter->finishState >= 2) {
             this->t = lbl_806D7C2C;
             this->state = 1;
             if (g_cupId == 13 && this->active == 1) {

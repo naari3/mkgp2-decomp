@@ -70,7 +70,6 @@ extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
-#define C8(o) (*(char *)(self + (o)))
 
 void BombItem_TickActive(ItemObject *self, BombWork *w)
 {

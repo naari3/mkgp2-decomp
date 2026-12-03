@@ -77,7 +77,6 @@ extern void ItemObject_DispatchVtable18_GetState(void *kart);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
 extern void SpriteSlot_Container_Free(void *self);
 
-#define C8(o) (*(char *)(self + (o)))
 
 static inline void PaceKey_Eval(PaceKey *k, float x, float *out)
 {
