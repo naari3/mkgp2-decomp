@@ -18,13 +18,7 @@ extern "C" OSTime OSGetTime(void);
 
 #include "game/types/SpritePairOwner.h"
 
-struct CoinCounter {
-    int slot;
-    int timer;
-    unsigned char done;
-    void *window;
-    CoinCounter(int s);
-};
+#include "game/types/CoinCounter.h"
 
 #include "game/types/Sprite.h"
 

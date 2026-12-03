@@ -64,8 +64,8 @@ template <class T> OwnX<T>::~OwnX() throw() {
 
 struct SpritePair;
 template <> Own<SpritePair>::~Own() throw();
-struct CreditView;
-template <> Own<CreditView>::~Own() throw();
+struct CoinCounter;
+template <> Own<CoinCounter>::~Own() throw();
 struct MsgWindow;
 template <> Own<MsgWindow>::~Own() throw();
 struct ChoicePanel;
@@ -87,26 +87,13 @@ struct MsgWindow {
     ~MsgWindow();
 };
 
-/* 0x10-byte credit counter (ctor fn_8024E2A4, dtor CoinCounter_dtor). */
-struct CreditView {
-    int x0;
-    int x4;
-    unsigned char ready;
-    char pad09[7];
-    CreditView(int mode);
-    ~CreditView();
-};
+#include "game/types/CoinCounter.h"
 
-/* 0x5C-byte screen fader (ctor fn_802325FC, dtor clTimerDisp_dtor). */
-struct Fader {
-    char pad[0x5C];
-    Fader();
-    ~Fader();
-};
+#include "game/types/clTimerDisp.h"
 
 extern "C" {
 extern InputState *g_pInputState;
-extern Fader *g_flowCardFader;
+extern clTimerDisp *g_flowCardFader;
 extern const float lbl_806D9A24;
 extern const float lbl_806D9A28;
 extern const float lbl_806D9A2C;
@@ -165,11 +152,11 @@ void clFlowKart_SetupTextLayout(MsgWindow *w, int kind);
 void FlowPanel_Close(MsgWindow *w);
 void FlowPanel_Draw(MsgWindow *w);
 void FlowPanel_Update(MsgWindow *w, bool held);
-void CoinCounter_Update(CreditView *v);
-void CoinCounter_Draw(CreditView *v);
-void CoinCounter_Show(CreditView *v);
-void clTimerDisp_Draw(Fader *f);
-void clTimerDisp_SetTime(Fader *f, float b);
+void CoinCounter_Update(CoinCounter *v);
+void CoinCounter_Draw(CoinCounter *v);
+void CoinCounter_Show(CoinCounter *v);
+void clTimerDisp_Draw(clTimerDisp *f);
+void clTimerDisp_SetTime(clTimerDisp *f, float b);
 void *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Hide(void *d);
 void ItemDisplay_Draw(void *d);
@@ -212,8 +199,8 @@ static inline unsigned int PackColor(int r, int g, int b, int a) {
     return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
 }
 
-static inline Fader *GetFader() {
-    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new Fader);
+static inline clTimerDisp *GetFader() {
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
 }
 
 #define FADETRACK_ZERO lbl_806D9A74
@@ -295,7 +282,7 @@ struct CardEntry {
     float timeLeft;
     Own<MsgWindow> msg;
     OwnX<ChoicePanel> panel;
-    Own<CreditView> credit;
+    Own<CoinCounter> credit;
     std::vector<FadeObj *> nodes;
     unsigned char ok;
     unsigned char withItems;
@@ -343,7 +330,7 @@ struct CardBuy {
     float timeLeft;
     Own<MsgWindow> msg;
     OwnX<ChoicePanel> panel;
-    Own<CreditView> credit;
+    Own<CoinCounter> credit;
     const char *errTex;
     int errCode;
     unsigned char skip;
@@ -426,7 +413,7 @@ struct CoinWait {
     int coins;
     const char *errTex;
     int errCode;
-    Own<CreditView> credit;
+    Own<CoinCounter> credit;
     Own<MsgWindow> msg;
     CoinWait();
     ~CoinWait();
@@ -1785,7 +1772,7 @@ template <> Own<SpritePair>::~Own() throw() { delete p; }
 #pragma pop
 #pragma push
 #pragma auto_inline on
-template <> Own<CreditView>::~Own() throw() { delete p; }
+template <> Own<CoinCounter>::~Own() throw() { delete p; }
 #pragma pop
 #pragma push
 #pragma auto_inline on
@@ -2209,7 +2196,7 @@ extern "C" void CardRead_Draw(CardRead *self) {
 
 CoinWait::CoinWait()
     : panel(new ChoicePanel(1, 0, 4)), state(1), timeLeft(lbl_806D9AB8), coins(CreditMgr_GetCoinCount(0, -1)),
-      errTex(lbl_806D9AB4), errCode(0), credit(new CreditView(2)), msg(new MsgWindow()) {
+      errTex(lbl_806D9AB4), errCode(0), credit(new CoinCounter(2)), msg(new MsgWindow()) {
     msg->open = 1;
     FlowPanel_SetLayer(msg.p, 5);
     CreditMgr_SetActiveSlot(2);
@@ -2369,7 +2356,7 @@ extern "C" void CoinWait_Update(CoinWait *self) {
         }
         break;
     case 6:
-        if (self->credit->ready == 1) {
+        if (self->credit->done == 1) {
             self->state = 1;
         }
         break;
@@ -2812,7 +2799,7 @@ void NameEntry::Draw() {
 
 CardBuy::CardBuy(unsigned char rw)
     : coins(CreditMgr_GetCoinCount(0, -1)), state(0), timeLeft(lbl_806D9AB8), msg(new MsgWindow()),
-      panel(new ChoicePanel(0, 0, 5)), credit(new CreditView(3)), errTex(lbl_806D9AB4), errCode(0) {
+      panel(new ChoicePanel(0, 0, 5)), credit(new CoinCounter(3)), errTex(lbl_806D9AB4), errCode(0) {
     skip = 0;
     rewrite = rw;
     kicked = 0;
@@ -2845,7 +2832,7 @@ extern "C" void CardBuy_TickChoice(CardBuy *self) {
     if (press == 1) {
         SetRumbleMode(0, 1, 1);
     }
-    if (self->credit->ready == 1) {
+    if (self->credit->done == 1) {
         ChoicePanel_Update(self->panel.p, dir, press);
         self->timeLeft -= 0.016666668f;
         if (self->timeLeft < 0.0f) {
@@ -3019,7 +3006,7 @@ extern "C" void CardBuy_Update(CardBuy *self) {
         CardBuy_TickEject(self);
         break;
     case 5:
-        if (self->skip != 0 || (self->credit->ready != 0 && self->panel->state == 6)) {
+        if (self->skip != 0 || (self->credit->done != 0 && self->panel->state == 6)) {
             if (self->msg->busy == 0) {
                 self->state = 6;
             }
@@ -3102,7 +3089,7 @@ static inline void SetButtonPos(ChoicePanel *p, int i, float x, float y) {
 
 CardEntry::CardEntry(unsigned char items)
     : state(0), timeLeft(lbl_806D9AB8), msg(new MsgWindow()), panel(new ChoicePanel(0, 0, 10)),
-      credit(new CreditView(3)) {
+      credit(new CoinCounter(3)) {
     withItems = items;
     x2C = 0;
     ChoicePanel *p = panel.p;
@@ -3208,7 +3195,7 @@ extern "C" void CardEntry_TickChoice(CardEntry *self) {
     if (press == 1) {
         SetRumbleMode(0, 1, 1);
     }
-    if (self->credit->ready == 1) {
+    if (self->credit->done == 1) {
         ChoicePanel_Update(self->panel.p, dir, press);
         self->timeLeft -= lbl_806D9A78;
         if (self->timeLeft < lbl_806D9A74) {
@@ -3309,7 +3296,7 @@ extern "C" void CardEntry_Update(CardEntry *self) {
         CardEntry_TickEject(self);
         break;
     case 4:
-        if (self->credit->ready != 0 && self->panel->state == 6 && self->msg->busy == 0) {
+        if (self->credit->done != 0 && self->panel->state == 6 && self->msg->busy == 0) {
             self->state = 5;
         }
         break;

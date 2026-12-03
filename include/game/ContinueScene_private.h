@@ -127,17 +127,7 @@ static inline bool IsNoCredit() {
 
 #include "game/types/CoinPromptHolder.h"
 
-struct CoinCounter {
-    int slot;
-    int timer;
-    unsigned char done;
-    CoinWindow *window;
-    CoinCounter(int s);
-    ~CoinCounter();
-    void Update();
-    void Draw();
-    void Show();
-};
+#include "game/types/CoinCounter.h"
 
 struct ContinueScene : clMnCardT0Interface {
     int retries;
