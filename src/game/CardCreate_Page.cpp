@@ -8084,6 +8084,8 @@ DisplayContext();
 struct InputState {
 virtual void vShutdown(int mode);
 };
+/* The page handlers see this object as TestPage (above); the fields from
+ * 0x1C on take the names they have there. */
 class clTestMode : public clJobRunner {
 public:
 int isJapaneseFlag;
@@ -8092,19 +8094,19 @@ int clockTimer;
 int pageId;
 int pageState;
 int subCursor;
-int field_0x1C;
+int sub;
 char pad_0x20[0x34 - 0x20];
 int cabinetType;
-int field_0x38;
+int state;
 char pad_0x3C[0x50 - 0x3C];
 unsigned char openedByExtra;
 char pad_0x51[0x5C - 0x51];
-unsigned char field_0x5C;
+unsigned char ready;
 char pad_0x5D[0x270 - 0x5D];
 DisplayContext *displayCtx;
 void *cfg;
 char pad_0x278[0x288 - 0x278];
-int field_0x288;
+int status;
 clTestMode(int pageId);
 virtual int Update();
 virtual void Draw();
@@ -8172,14 +8174,14 @@ this->displayCtx = lbl_806D1880;
 this->blinkTimer = 0;
 this->clockTimer = 0;
 this->subCursor = 0;
-this->field_0x1C = 0;
+this->sub = 0;
 this->cfg = g_backupData;
 this->cabinetType = g_backupData[0x20];
-this->field_0x38 = -2;
-this->field_0x5C = 0;
-this->field_0x288 = 1;
+this->state = -2;
+this->ready = 0;
+this->status = 1;
 if ((~AmJvs_GetBaseStatus() & 1) != 0) {
-this->field_0x5C = 1;
+this->ready = 1;
 }
 if (pageId_ == -1) {
 this->pageState = 10;
