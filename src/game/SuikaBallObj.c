@@ -129,3 +129,82 @@ collision_done:
  }
  ball->velocity.y-=ball->gravity; ball->spin*=0.98f;
 }
+
+extern void Object_DtorWithGXSync(void *obj, int flag);
+extern void MemoryManager_TimedFree(void *p);
+
+void *SuikaBallObj_Dtor(void **self, short flag)
+{
+    if (self != 0) {
+        if (*self != 0) {
+            Object_DtorWithGXSync(*self, 1);
+        }
+        *self = 0;
+        if (flag > 0) {
+            MemoryManager_TimedFree(self);
+        }
+    }
+    return self;
+}
+
+#pragma cplusplus on
+/* SuikaBallObj_Init (0x80124984): loads the suika ball model and sizes it
+ * from its bounding box. The bounds are copied as words like the target. */
+#include "game/types/size_t.h"
+void *operator new(size_t size);
+#include "game/types/Vec3.h"
+struct W3 { int a, b, c; };
+#include "game/types/clNormal3D.h"
+extern "C" {
+
+#include "game/types/SuikaBallObj.h"
+
+extern void *Archive_GetRootJObj(void *obj);
+extern unsigned char JObjTree_GetBounds(void *jobj, Vec3 *min, Vec3 *max);
+extern void PSMTXIdentity(float m[3][4]);
+extern void Object_BindMatrixSource(void *obj, float m[3][4], int flag);
+
+extern const Vec3 SuikaBallObj_Init_rodata_80355900;
+extern const Vec3 SuikaBallObj_Init_rodata_8035590C;
+}
+
+extern "C" SuikaBallObj *SuikaBallObj_Init(SuikaBallObj *self, void *res)
+{
+    Vec3 min;
+    Vec3 max;
+
+    self->obj = 0;
+    self->f38[0] = 0.0f;
+    self->f38[1] = 0.0f;
+    self->f38[2] = 0.0f;
+    self->f38[3] = 0.0f;
+    self->f38[4] = 0.0f;
+    self->f38[5] = 0.0f;
+    self->f38[7] = 0.0f;
+    self->f38[8] = 0.0f;
+    self->f38[9] = 0.0f;
+    self->scale = 5.0f;
+    self->f38[6] = 0.0f;
+    self->b60 = 0;
+    self->b61 = 0;
+    self->f64[0] = 0.3f;
+    self->f64[1] = 0.4f;
+    self->f64[2] = 0.8f;
+    self->f64[3] = 0.1f;
+    self->f64[4] = 0.98f;
+    self->f64[5] = 0.96f;
+    clNormal3D *p = new clNormal3D((const char *)res, 0);
+    self->obj = p;
+    if (p != 0) {
+        *(W3 *)&min = *(const W3 *)&SuikaBallObj_Init_rodata_80355900;
+        *(W3 *)&max = *(const W3 *)&SuikaBallObj_Init_rodata_8035590C;
+        if (JObjTree_GetBounds(Archive_GetRootJObj(self->obj), &min, &max)) {
+            self->scale = 0.5f * (max.x - min.x);
+        }
+        PSMTXIdentity(self->mtx);
+        Object_BindMatrixSource(self->obj, self->mtx, 0);
+    }
+    return self;
+}
+#pragma cplusplus reset
+

@@ -1,3 +1,8 @@
+/* clCamera is a C++ class: declare it before the C part names it. */
+#pragma cplusplus on
+#include "game/types/clCamera.h"
+#pragma cplusplus reset
+
 /* ChallengeGoalCamera_Update (0x80124AE8): advances the challenge goal
  * camera animation and loads its projection into GX. */
 #include "game/types/Vec.h"
@@ -12,24 +17,24 @@ typedef struct GoalCamAnim {
     float frame;
 } GoalCamAnim;
 
-typedef struct ChallengeGoalCamera {
+typedef struct ChallengeGoalCameraView {
     GoalCamAnim *anim;
     float t;
-} ChallengeGoalCamera;
+} ChallengeGoalCameraView;
 
 extern void PSMTXCopy(const float src[3][4], float dst[3][4]);
 extern void PSMTXMultVec(const float m[3][4], const Vec *src, Vec *dst);
-extern void Vec3_Normalize(Vec *src, Vec *dst);
+extern void Vec3_Normalize(const Vec *src, Vec *dst);
 extern void HSD_CObjReqAnim(void *cobj, float frame);
 extern void HSD_CObjAnim(void *cobj);
-extern void CObj_LoadProjMatrix(GoalCamAnim *anim, Vec *out);
-extern void CObj_ApplyScissor(GoalCamAnim *anim, Vec *out);
+extern void CObj_LoadProjMatrix(struct clCamera *anim, Vec *out);
+extern void CObj_ApplyScissor(struct clCamera *anim, Vec *out);
 extern void CObj_LoadIntoGX(void *cam, Vec *v);
 extern void CObj_ApplyViewport(void *cam, Vec *v);
 extern void SceneRender_SetViewportRect(void *rc, float a, float b, float c, float d, float e, float f);
 extern void *g_raceCamera;
 
-void ChallengeGoalCamera_Update(ChallengeGoalCamera *self, void *cam, float (*mtx)[4])
+void ChallengeGoalCamera_Update(ChallengeGoalCameraView *self, void *cam, float (*mtx)[4])
 {
     Vec scissor;
     Vec proj;
@@ -62,8 +67,8 @@ void ChallengeGoalCamera_Update(ChallengeGoalCamera *self, void *cam, float (*mt
         HSD_CObjReqAnim(a->cobj, a->frame);
         HSD_CObjAnim(a->cobj);
     }
-    CObj_LoadProjMatrix(self->anim, &proj);
-    CObj_ApplyScissor(self->anim, &scissor);
+    CObj_LoadProjMatrix((struct clCamera *)self->anim, &proj);
+    CObj_ApplyScissor((struct clCamera *)self->anim, &scissor);
     PSMTXMultVec(m, &proj, &proj);
     PSMTXMultVec(m, &scissor, &scissor);
     CObj_LoadIntoGX(cam, &proj);
@@ -75,3 +80,51 @@ void ChallengeGoalCamera_Update(ChallengeGoalCamera *self, void *cam, float (*mt
         self->t = 298.0f;
     }
 }
+
+#pragma cplusplus on
+
+/* ChallengeGoalCamera::~ChallengeGoalCamera (0x80124C84): deletes the goal
+ * camera's clACamera. */
+#define CLACAMERA_EXTERN_DTOR
+#include "game/types/clACamera.h"
+#include "game/types/ChallengeGoalCamera.h"
+
+void operator delete(void *p);
+
+ChallengeGoalCamera::~ChallengeGoalCamera()
+{
+    if (scene != 0) {
+        delete scene;
+    }
+}
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif
+
+#pragma cplusplus on
+/* ChallengeGoalCamera::ChallengeGoalCamera (0x80124CF4): creates the challenge goal
+ * camera scene and starts its camera animation. */
+#include "game/DemoKartScene.h"
+
+extern "C" {
+extern const float lbl_806D6EA8;
+extern const float lbl_806D6EAC;
+extern const float lbl_806D6EB0;
+extern const char lbl_80355978[];
+}
+
+ChallengeGoalCamera::ChallengeGoalCamera()
+{
+    ChallengeGoalCamera *self = this;
+    self->scene = new clACamera(lbl_80355978, lbl_806D6EAC, lbl_806D6EA8);
+    clACamera *s = self->scene;
+    if (s != 0) {
+        s->Start(lbl_806D6EA8, lbl_806D6EB0);
+    }
+    self->t = lbl_806D6EA8;
+}
+#pragma cplusplus reset
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif
+

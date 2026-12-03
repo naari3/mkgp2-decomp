@@ -7,7 +7,7 @@ extern "C" const char clItemBox_Ctor_GroundSnap_rodata_802EDF20[184] = { 99, 108
  * The parts below were separate split TUs. The .data at 0x803F9C60 holds the
  * compiler's member-function-pointer constants (&clItemBox::PopOut, ...): two
  * from the constructors, four from the step table initializer, which the
- * __sinit (clItemBoxManager_InitStateTable) copies into clItemBox_data_803F9CA8.
+ * __sinit (clItemBoxManager_InitStateTable) copies into g_itemBoxStepTable.
  * Built with -inline deferred, which emits functions in reverse source order,
  * so the source runs from the asset functions down to TransitionToDebris.
  * The PMF temporaries are created at parse time, which puts the GroundSnap
@@ -27,7 +27,7 @@ public:
     unsigned char data[0x14];
 };
 
-extern "C" clItemBoxStep clItemBox_data_803F9CA8[4];
+extern "C" clItemBoxStep g_itemBoxStepTable[4];
 
 /*
  * clItemBoxManager channel binding and asset lifetime, 0x8005F194..0x8005F53C.
@@ -189,7 +189,7 @@ clItemBox::~clItemBox()
 int clItemBox::Tick()
 {
     state = PMF_CALL(this, step)();
-    step = clItemBox_data_803F9CA8[state];
+    step = g_itemBoxStepTable[state];
     if (state == 1 || state == 0 || state == 3) {
         return 1;
     }
@@ -291,13 +291,13 @@ static inline void DebrisBurst_Burst(DebrisBurst *debris, const Vec3f *pos, floa
 void clItemBox::TransitionToDebris(float hx, float hy, float hz)
 {
     state = 2;
-    step = clItemBox_data_803F9CA8[state];
+    step = g_itemBoxStepTable[state];
     timer = 0.0f;
     DebrisBurst_Burst(debris, &position, hx, hy, hz);
 }
 
 extern "C" {
-clItemBoxStep clItemBox_data_803F9CA8[4] = {
+clItemBoxStep g_itemBoxStepTable[4] = {
     PMF_OF(&clItemBox::PopOut),
     PMF_OF(&clItemBox::Bobbing),
     PMF_OF(&clItemBox::Debris),

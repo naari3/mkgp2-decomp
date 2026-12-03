@@ -47,7 +47,7 @@ extern char lbl_806D2EA8[];
 
 
 /* decl: ItemEffectCallback */
-void *ItemEffectState_Init_data_803FE078[10] = {
+void *g_itemEffectTickTable[10] = {
     0,
     (void *)0xFFFFFFFF,
     (void *)KartItem_FindRearTarget_v3,

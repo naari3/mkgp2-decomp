@@ -3242,35 +3242,15 @@ game/SuikaBallObj_Render.c:
 	extabindex  start:0x8002486C end:0x80024878
 	.text       start:0x801240B4 end:0x801240E4
 
-game/SuikaBallObj_UpdatePhysics.c:
-	extab       start:0x8000BE90 end:0x8000BE98
-	extabindex  start:0x80024878 end:0x80024884
-	.text       start:0x801240E4 end:0x8012491C
+game/SuikaBallObj.c:
+	extab       start:0x8000BE90 end:0x8000BEB8
+	extabindex  start:0x80024878 end:0x8002489C
+	.text       start:0x801240E4 end:0x80124AE8
 
-game/SuikaBallObj_Dtor.c:
-	extab       start:0x8000BE98 end:0x8000BEA0
-	extabindex  start:0x80024884 end:0x80024890
-	.text       start:0x8012491C end:0x80124984
-
-game/SuikaBallObj_Init.cpp:
-	extab       start:0x8000BEA0 end:0x8000BEB8
-	extabindex  start:0x80024890 end:0x8002489C
-	.text       start:0x80124984 end:0x80124AE8
-
-game/ChallengeGoalCamera_Update.c:
-	extab       start:0x8000BEB8 end:0x8000BEC0
-	extabindex  start:0x8002489C end:0x800248A8
-	.text       start:0x80124AE8 end:0x80124C84
-
-game/ChallengeGoalCamera_dtor.c:
-	extab       start:0x8000BEC0 end:0x8000BEC8
-	extabindex  start:0x800248A8 end:0x800248B4
-	.text       start:0x80124C84 end:0x80124CF4
-
-game/ChallengeGoalCamera_Init.cpp:
-	extab       start:0x8000BEC8 end:0x8000BEE0
-	extabindex  start:0x800248B4 end:0x800248C0
-	.text       start:0x80124CF4 end:0x80124DF8
+game/ChallengeGoalCamera.c:
+	extab       start:0x8000BEB8 end:0x8000BEE0
+	extabindex  start:0x8002489C end:0x800248C0
+	.text       start:0x80124AE8 end:0x80124DF8
 
 game/ChallengeDemo_Create.cpp:
 	extab       start:0x8000BEE0 end:0x8000BF68

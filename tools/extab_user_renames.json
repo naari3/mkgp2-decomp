@@ -3898,15 +3898,6 @@
     "@103": "lbl_803C6EBC",
     "@102": "lbl_804EDF58"
   },
-  "src/game/ChallengeGoalCamera_dtor.c": {
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/ChallengeGoalCamera_Init.cpp": {
-    "__nw__FUl": "Alloc"
-  },
-  "src/game/SuikaBallObj_Init.cpp": {
-    "__nw__FUl": "Alloc"
-  },
   "src/game/ChallengeDemoShell.cpp": {
     "__dt__11DemoTornadoFv": "VisualEffectHolder_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -4488,10 +4479,6 @@
     "extabindex_fn_80119AB4": "@eti_800244C4",
     "extab_fn_80119D44": "@etb_8000BA7C",
     "extabindex_fn_80119D44": "@eti_800244D0"
-  },
-  "src/game/SuikaBallObj_UpdatePhysics.c": {
-    "extab_SuikaBallObj_UpdatePhysics": "@etb_8000BE90",
-    "extabindex_SuikaBallObj_UpdatePhysics": "@eti_80024878"
   },
   "src/game/clCGameDemoKP.cpp": {
     "__dt__11DemoTornadoFv": "VisualEffectHolder_Dtor",
@@ -11113,5 +11100,24 @@
     "@378": "@eti_80024008",
     "@452": "@etb_8000B754",
     "@453": "@eti_80024014"
+  },
+  "src/game/SuikaBallObj.c": {
+    "__nw__FUl": "Alloc",
+    "@97": "@etb_8000BE90",
+    "@98": "@eti_80024878",
+    "@110": "@etb_8000BE98",
+    "@111": "@eti_80024884",
+    "@136": "@etb_8000BEA0",
+    "@137": "@eti_80024890"
+  },
+  "src/game/ChallengeGoalCamera.c": {
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@30": "@etb_8000BEB8",
+    "@31": "@eti_8002489C",
+    "@67": "@etb_8000BEC0",
+    "@68": "@eti_800248A8",
+    "@105": "@etb_8000BEC8",
+    "@106": "@eti_800248B4"
   }
 }
