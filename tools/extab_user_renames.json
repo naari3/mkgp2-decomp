@@ -9684,7 +9684,8 @@
     "@429": "@eti_80025C70"
   },
   "src/game/clCSPartsPlayDemo.cpp": {
-    "__ct__12CourseLoaderFPvi": "DemoRace_Init",
+    "__ct__8DemoRaceFPvi": "DemoRace_Init",
+    "__dt__8DemoRaceFv": "DemoRace_Destroy",
     "@41": "extern:lbl_80369C5C",
     "@43": "extern:lbl_80369C70",
     "@42": "sdata_806CF750_data_80490DA0",
@@ -9740,7 +9741,7 @@
     "__ct__16clObjCollCheckerFv": "CollisionMgr_ctor",
     "__ct__8AISystemFP11PathManagerP16clObjCollCheckeri": "AI_SystemInit",
     "__ct__10ItemSelectFii": "ItemSelect_Init",
-    "__ct__8DemoRaceFPvPv": "DemoRace_Init",
+    "__ct__8DemoRaceFPvi": "DemoRace_Init",
     "__RTTI__16clSceneInterface": "data_80490DEC_data_806CF980"
   },
   "src/game/clEnemyItemDegu.cpp": {

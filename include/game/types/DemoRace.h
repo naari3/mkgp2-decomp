@@ -55,7 +55,8 @@ struct DemoRace {
     int heldItemFrames;       /* 0x54 */
     int pad58;
 #ifdef __cplusplus
-    DemoRace(void *index, void *record);
+    DemoRace(void *desc, int record); /* DemoRace_Init */
+    ~DemoRace();                      /* DemoRace_Destroy */
 #endif
 };
 
@@ -63,7 +64,7 @@ struct DemoRace {
 extern "C" {
 #endif
 DemoRace *DemoRace_Destroy(DemoRace *self, short flag);
-int DemoRace_Tick(DemoRace *self);
+unsigned char DemoRace_Tick(DemoRace *self);
 void DemoRace_Draw(DemoRace *self);
 #ifdef __cplusplus
 }

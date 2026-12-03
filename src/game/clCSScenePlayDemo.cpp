@@ -89,7 +89,7 @@ void clCSScenePlayDemo::Draw() {
 
 void clCSScenePlayDemo::Update() {
     if (!done && loader) {
-        if ((unsigned char)DemoRace_Tick(loader) == 1) done = 1;
+        if (DemoRace_Tick(loader) == 1) done = 1;
     }
 }
 
@@ -229,7 +229,7 @@ extern "C" void DemoRace_Draw(DemoRace *s) {
     }
 }
 
-extern "C" int DemoRace_Tick(DemoRace *s) {
+extern "C" unsigned char DemoRace_Tick(DemoRace *s) {
     if (s->done || s->time <= 0.0f) {
         s->done = 1;
         return 1;

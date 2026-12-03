@@ -1,9 +1,6 @@
 /* Deferred generation: definitions are in reverse target order.
  * RTTI names remain in the original replay configuration pool. */
 #include "game/types/clCSPartsPlayDemo.h"
-extern "C" void DemoRace_Draw(void *);
-extern "C" unsigned char DemoRace_Tick(void *);
-extern "C" void DemoRace_Destroy(void *, int);
 
 extern "C" clCSPartsPlayDemo *clCSPartsPlayDemo_Create(void *desc) {
     return new clCSPartsPlayDemo(desc);
@@ -11,7 +8,7 @@ extern "C" clCSPartsPlayDemo *clCSPartsPlayDemo_Create(void *desc) {
 void clCSPartsPlayDemo::Destroy() { delete this; }
 unsigned char clCSPartsPlayDemo::Done() { return done; }
 clCSPartsPlayDemo::~clCSPartsPlayDemo() {
-    if (loader) DemoRace_Destroy(loader, 1);
+    if (loader) delete loader;
 }
 void clCSPartsPlayDemo::Update() {
     if (!done && loader) {
