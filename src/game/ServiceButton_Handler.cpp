@@ -52,7 +52,7 @@ extern "C" int ServiceButton_Handler() {
             lbl_806D0FD8=0;
             MemoryManager_Free(lbl_806D0FC8); lbl_806D0FC8=0;
             PlayStats_ShutdownStub(); Backup_Shutdown();
-            delete lbl_806D12DC; lbl_806D12DC=0;
+            delete g_clGameInstance; g_clGameInstance=0;
             AcLib_Shutdown();
             unsigned int *arena=(unsigned int *)((char *)OSGetArenaHi()-0x100);
             memset(arena,0,0x100); *arena=1; AmBoot_Reboot(0,arena);

@@ -8,6 +8,6 @@ struct StrPcbTick {
 };
 
 extern "C" {
-StrPcbTick StrPcb_bss_806D1008;
-StrPcbTick StrPcb_bss_806D100C;
+StrPcbTick g_strPcbLastOutputTick;
+StrPcbTick g_strPcbLastResponseTick;
 }

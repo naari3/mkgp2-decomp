@@ -6,7 +6,7 @@ extern "C" {
 u8 StrPcb_Init_bss_80598100[0x200];
 u8 lbl_80598300[0x200];
 u8 StrPcb_OutputTick_bss_80598500[0xC];
-u8 StrPcb_InputTick_bss_8059850C[0x24];
+u8 g_strPcbRxLog[0x24];
 }
 
 static inline void StrPcb_SetPositionTargetInline(StrPcb *pcb, int target)
@@ -27,10 +27,10 @@ StrPcb::StrPcb(int target) : buffer(new int)
     counter14 = 0;
     receivedPosData = 0x1FF;
     memset(&StrPcb_OutputTick_bss_80598500[0], 0, 4);
-    memset(&StrPcb_InputTick_bss_8059850C[0], 0, 4);
+    memset(&g_strPcbRxLog[0], 0, 4);
     memset(lbl_80598300, 0, 4);
     memset(StrPcb_Init_bss_80598100, 0, 4);
-    memset(StrPcb_bss_806D1000, 0, 3);
+    memset(g_strPcbRespBuf, 0, 3);
     memset(this, 0, 3);
     flags.bit40 = 0;
     flags.bit20 = 0;
@@ -39,7 +39,7 @@ StrPcb::StrPcb(int target) : buffer(new int)
     flags.low = 0;
     flags.id = 0x35;
     flags.bit01 = 0;
-    StrPcb_bss_806D1004 = 0;
+    g_strPcbRespLen = 0;
     StrPcb_OutputTick_bss_80598500[0] = 0xFF;
     StrPcb_OutputTick_bss_80598500[1] = 0xFF;
     StrPcb_OutputTick_bss_80598500[5] = 0;

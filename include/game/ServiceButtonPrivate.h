@@ -24,7 +24,7 @@ extern "C" {
 extern int g_currentSceneState;
 extern unsigned char g_serviceButtonExtra,g_bootStatsOverlay,g_serviceEnable,g_serviceValue;
 extern void *g_cardTaskManager,*lbl_806D0FD8,*lbl_806D0FC8;
-extern ServiceOwned *lbl_806D12DC;
+extern ServiceOwned *g_clGameInstance;
 extern unsigned int *g_bootTimer;
 extern ServiceMode g_bootState;
 extern ServiceVI HSD_VIData;

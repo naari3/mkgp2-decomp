@@ -218,7 +218,7 @@ struct ThinkBoxBase;
 extern "C"{
 void MemoryManager_TimedFree(void *);
 extern int g_gameMode, g_roundIndex, g_cupId, g_pseudoRandomCounter;
-extern void *g_pathSystem, *lbl_806D1928;
+extern void *g_pathSystem, *g_aiCollisionMgr;
 extern void *Read_U32[8];
 void *GetEnemyParam();
 void fn_801DE1B0_p16();
@@ -298,7 +298,7 @@ g_pseudoRandomCounter = 0;
 g_pathSystem = path;
 for (int i = 0; i < 8; ++i) ResetRecord(&g_aiPairRecords[i]);
 if (g_gameMode != 1) {
-lbl_806D1928 = coll;
+g_aiCollisionMgr = coll;
 GetEnemyParam();
 fn_801DE1B0_p16();
 PathFollower_EnsureGlobalAlloc();
@@ -308,7 +308,7 @@ fn_801DE810();
 for (int i = 0; i < 8; ++i) InitializeSlot(i, flag);
 box.reset(ThinkBox_Create_p16());
 } else {
-lbl_806D1928 = 0;
+g_aiCollisionMgr = 0;
 if (box.p) { MemoryManager_TimedFree(box.p); box.p = 0; }
 }
 }
@@ -323,7 +323,7 @@ public:
 };
 struct AISystemOwner { void *storage; };
 extern "C" {
-extern void *lbl_806D1928;
+extern void *g_aiCollisionMgr;
 void fn_801DE7DC();
 void fn_801DB928();
 void fn_801DC630();
@@ -376,7 +376,7 @@ extern "C" AISystemOwner *AI_SystemDtor(AISystemOwner *self, short deleting)
         clEnemyParam4Player_Release();
         clEnemyParam_Release();
         EnemyItemTable_Release();
-        lbl_806D1928 = 0;
+        g_aiCollisionMgr = 0;
         g_pathSystem = 0;
         if (self) MemoryManager_TimedFree(self->storage);
         if (deleting > 0) MemoryManager_TimedFree(self);
@@ -474,7 +474,7 @@ if (rank < best || first == 0) { best = rank; first = car; }
 return first;
 }
 static inline void Notify(void *ctrl) {
-void *coll = lbl_806D1928;
+void *coll = g_aiCollisionMgr;
 if (coll) CollisionMgr_Add(coll, AI_GetCollidedObject(ctrl), 0);
 }
 static inline void UpdateKart(RankingManager *self, int i) {
