@@ -29,8 +29,8 @@ struct PObj {
 /* TOP-END */
 
 extern "C" {
-extern float (*CourseObjects_801375D8_bss_806D1518)[4];
-extern float *CourseObjects_801375D8_bss_806D151C;
+extern float (*g_cullViewMtx)[4];
+extern float *g_cullFrustum;
 extern Vec3f g_cullViewCenter;
 extern Occluder *g_activeOccluders;
 extern Occluder *g_occluders;
@@ -61,25 +61,25 @@ Occluder *Occluder_Init(Occluder *o, const Vec3f *a, const Vec3f *b, const Vec3f
 
 static inline unsigned char SphereInViewFrustum(const Vec3f *p, Vec3f *v, float r)
 {
-    v->z = CourseObjects_801375D8_bss_806D1518[2][0] * p->x + CourseObjects_801375D8_bss_806D1518[2][1] * p->y + CourseObjects_801375D8_bss_806D1518[2][2] * p->z + CourseObjects_801375D8_bss_806D1518[2][3];
-    if (v->z - r > CourseObjects_801375D8_bss_806D151C[16]) {
+    v->z = g_cullViewMtx[2][0] * p->x + g_cullViewMtx[2][1] * p->y + g_cullViewMtx[2][2] * p->z + g_cullViewMtx[2][3];
+    if (v->z - r > g_cullFrustum[16]) {
         return 0;
     }
-    if (v->z + r < CourseObjects_801375D8_bss_806D151C[17]) {
+    if (v->z + r < g_cullFrustum[17]) {
         return 0;
     }
-    v->x = CourseObjects_801375D8_bss_806D1518[0][0] * p->x + CourseObjects_801375D8_bss_806D1518[0][1] * p->y + CourseObjects_801375D8_bss_806D1518[0][2] * p->z + CourseObjects_801375D8_bss_806D1518[0][3];
-    if (v->x * CourseObjects_801375D8_bss_806D151C[0] + v->z * CourseObjects_801375D8_bss_806D151C[2] > r) {
+    v->x = g_cullViewMtx[0][0] * p->x + g_cullViewMtx[0][1] * p->y + g_cullViewMtx[0][2] * p->z + g_cullViewMtx[0][3];
+    if (v->x * g_cullFrustum[0] + v->z * g_cullFrustum[2] > r) {
         return 0;
     }
-    if (v->x * CourseObjects_801375D8_bss_806D151C[4] + v->z * CourseObjects_801375D8_bss_806D151C[6] > r) {
+    if (v->x * g_cullFrustum[4] + v->z * g_cullFrustum[6] > r) {
         return 0;
     }
-    v->y = CourseObjects_801375D8_bss_806D1518[1][0] * p->x + CourseObjects_801375D8_bss_806D1518[1][1] * p->y + CourseObjects_801375D8_bss_806D1518[1][2] * p->z + CourseObjects_801375D8_bss_806D1518[1][3];
-    if (v->y * CourseObjects_801375D8_bss_806D151C[9] + v->z * CourseObjects_801375D8_bss_806D151C[10] > r) {
+    v->y = g_cullViewMtx[1][0] * p->x + g_cullViewMtx[1][1] * p->y + g_cullViewMtx[1][2] * p->z + g_cullViewMtx[1][3];
+    if (v->y * g_cullFrustum[9] + v->z * g_cullFrustum[10] > r) {
         return 0;
     }
-    if (v->y * CourseObjects_801375D8_bss_806D151C[13] + v->z * CourseObjects_801375D8_bss_806D151C[14] > r) {
+    if (v->y * g_cullFrustum[13] + v->z * g_cullFrustum[14] > r) {
         return 0;
     }
     return 1;
@@ -111,26 +111,26 @@ static inline unsigned char SphereNotOccluded(const Occluder *o, const Vec3f *v,
 /* Same frustum test as SphereInViewFrustum, writing the view-space centre to g_cullViewCenter. */
 static inline unsigned char SphereInViewFrustumGlobal(const Vec3f *p, float r)
 {
-    g_cullViewCenter.z = CourseObjects_801375D8_bss_806D1518[2][0] * p->x + CourseObjects_801375D8_bss_806D1518[2][1] * p->y + CourseObjects_801375D8_bss_806D1518[2][2] * p->z + CourseObjects_801375D8_bss_806D1518[2][3];
-    if (g_cullViewCenter.z - r > CourseObjects_801375D8_bss_806D151C[16]) {
+    g_cullViewCenter.z = g_cullViewMtx[2][0] * p->x + g_cullViewMtx[2][1] * p->y + g_cullViewMtx[2][2] * p->z + g_cullViewMtx[2][3];
+    if (g_cullViewCenter.z - r > g_cullFrustum[16]) {
         return 0;
     }
-    if (g_cullViewCenter.z + r < CourseObjects_801375D8_bss_806D151C[17]) {
+    if (g_cullViewCenter.z + r < g_cullFrustum[17]) {
         return 0;
     }
-    float x = CourseObjects_801375D8_bss_806D1518[0][0] * p->x + CourseObjects_801375D8_bss_806D1518[0][1] * p->y + CourseObjects_801375D8_bss_806D1518[0][2] * p->z + CourseObjects_801375D8_bss_806D1518[0][3];
+    float x = g_cullViewMtx[0][0] * p->x + g_cullViewMtx[0][1] * p->y + g_cullViewMtx[0][2] * p->z + g_cullViewMtx[0][3];
     g_cullViewCenter.x = x;
-    if (x * CourseObjects_801375D8_bss_806D151C[0] + g_cullViewCenter.z * CourseObjects_801375D8_bss_806D151C[2] > r) {
+    if (x * g_cullFrustum[0] + g_cullViewCenter.z * g_cullFrustum[2] > r) {
         return 0;
     }
-    if (x * CourseObjects_801375D8_bss_806D151C[4] + g_cullViewCenter.z * CourseObjects_801375D8_bss_806D151C[6] > r) {
+    if (x * g_cullFrustum[4] + g_cullViewCenter.z * g_cullFrustum[6] > r) {
         return 0;
     }
-    g_cullViewCenter.y = CourseObjects_801375D8_bss_806D1518[1][0] * p->x + CourseObjects_801375D8_bss_806D1518[1][1] * p->y + CourseObjects_801375D8_bss_806D1518[1][2] * p->z + CourseObjects_801375D8_bss_806D1518[1][3];
-    if (g_cullViewCenter.y * CourseObjects_801375D8_bss_806D151C[9] + g_cullViewCenter.z * CourseObjects_801375D8_bss_806D151C[10] > r) {
+    g_cullViewCenter.y = g_cullViewMtx[1][0] * p->x + g_cullViewMtx[1][1] * p->y + g_cullViewMtx[1][2] * p->z + g_cullViewMtx[1][3];
+    if (g_cullViewCenter.y * g_cullFrustum[9] + g_cullViewCenter.z * g_cullFrustum[10] > r) {
         return 0;
     }
-    if (g_cullViewCenter.y * CourseObjects_801375D8_bss_806D151C[13] + g_cullViewCenter.z * CourseObjects_801375D8_bss_806D151C[14] > r) {
+    if (g_cullViewCenter.y * g_cullFrustum[13] + g_cullViewCenter.z * g_cullFrustum[14] > r) {
         return 0;
     }
     return 1;
@@ -174,8 +174,8 @@ extern "C" void Cull_BeginFrame(float (*m)[4], float *frustum)
 {
     Occluder *o;
     Occluder *tail;
-    CourseObjects_801375D8_bss_806D1518 = m;
-    CourseObjects_801375D8_bss_806D151C = frustum;
+    g_cullViewMtx = m;
+    g_cullFrustum = frustum;
     g_activeOccluders = 0;
     tail = 0;
     for (o = g_occluders; o != 0; o = o->next) {
@@ -219,13 +219,13 @@ extern "C" unsigned char Occluder_ProjectToView(OccluderShape *s)
     Vec3f v1;
     Vec3f v2;
     Vec3f v3;
-    if (CourseObjects_801375D8_bss_806D1518 == 0 || s == 0) {
+    if (g_cullViewMtx == 0 || s == 0) {
         return 0;
     }
-    PSMTXMultVec(CourseObjects_801375D8_bss_806D1518, &s->pts[0], &v0);
-    PSMTXMultVec(CourseObjects_801375D8_bss_806D1518, &s->pts[1], &v1);
-    PSMTXMultVec(CourseObjects_801375D8_bss_806D1518, &s->pts[2], &v2);
-    PSMTXMultVec(CourseObjects_801375D8_bss_806D1518, &s->pts[3], &v3);
+    PSMTXMultVec(g_cullViewMtx, &s->pts[0], &v0);
+    PSMTXMultVec(g_cullViewMtx, &s->pts[1], &v1);
+    PSMTXMultVec(g_cullViewMtx, &s->pts[2], &v2);
+    PSMTXMultVec(g_cullViewMtx, &s->pts[3], &v3);
     s->zmax = v0.z;
     if (v1.z > s->zmax) {
         s->zmax = v1.z;
