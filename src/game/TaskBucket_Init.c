@@ -1,12 +1,10 @@
-typedef struct Obj {
-    int f_0;
-    int f_4;
-    int f_8;
-} Obj;
+#pragma cplusplus on
+#include "game/types/TaskBucket.h"
 
-Obj *TaskBucket_Init(Obj *obj) {
-    obj->f_0 = 0;
-    obj->f_4 = 0;
-    obj->f_8 = 0;
-    return obj;
+/* Element ctor clMapAnimManager_Ctor passes to __construct_array: an empty bucket. */
+extern "C" TaskBucket *TaskBucket_Init(TaskBucket *bucket) {
+    bucket->allocation = 0;
+    bucket->count = 0;
+    bucket->start = 0;
+    return bucket;
 }

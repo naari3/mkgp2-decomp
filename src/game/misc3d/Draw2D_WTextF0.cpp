@@ -1,9 +1,5 @@
-#include "game/types/bitfields.h"
 #include "game/types/va_list.h"
 
-struct GXColor {
-    BITFIELDS4(unsigned int r:8, unsigned int g:8, unsigned int b:8, unsigned int a:8)
-};
 
 #include "game/types/Buf256.h"
 
