@@ -294,18 +294,8 @@ extern const float lbl_806D8790;
 
 }
 
-struct clCSSceneGetTitle : clSceneInterface {
-    clCSSceneGetTitle() {
-        started = 0;
-        sub = new clCSPartsGetTitle(0, 0);
-    }
-    virtual ~clCSSceneGetTitle();
-    virtual void Destroy();
-    virtual void Update();
-    virtual void Draw();
-    unsigned char started;
-    clCSPartsGetTitle *sub;
-};
+#define CLCSSCENEGETTITLE_INLINE_CTOR
+#include "game/types/clCSSceneGetTitle.h"
 
 extern "C" {
 

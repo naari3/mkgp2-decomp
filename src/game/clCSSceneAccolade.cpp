@@ -169,7 +169,8 @@ struct GtItemPose *Item_GetDisplayXform(int id);
 void clCSModel_SetRotation(void *m, float x, float y, float z);
 void PreviewModel_InitLists(void);
 void clCSPartsPlatform_Spawn(void *self, int idx, int kart);
-void *clCSSceneGetTitle_Create(void);
+struct clSceneInterface;
+clSceneInterface *clCSSceneGetTitle_Create(void);
 void clStream_stop(int slot);
 void SpriteAnim_SetFlag(void *sprite, int flag);
 int PlayerData_GetCupRank(void *pd, int cc, int cup);
@@ -433,17 +434,11 @@ static const GtVec sPumpPairPos[2] = {
 };
 extern "C" const float lbl_80363C78[3] = {0.0f, 0.0f, 0.0f};
 static const GtVec sPumpPairRot = {0.0f, 39.5f, 1.0f};
-/* Private mirror of clSceneInterface; explicit tail padding preserves MWCC layout
- * under the port ABI too. Its virtual methods follow the canonical interface. */
-#include "game/types/clSceneInterface.h"
-
-/* The title scene is another controller obtained through the scene interface.
- * This cast also places its RTTI names before the prize text pool. */
-struct clCSSceneGetTitle : public clSceneInterface {
-    virtual ~clCSSceneGetTitle();
-};
+/* The title scene, reached through dynamic_cast from the scene factory. The
+ * cast also places its RTTI names before the prize text pool. */
+#include "game/types/clCSSceneGetTitle.h"
 static inline clCSSceneGetTitle *GetTitleScene() {
-    return dynamic_cast<clCSSceneGetTitle *>((clSceneInterface *)clCSSceneGetTitle_Create());
+    return dynamic_cast<clCSSceneGetTitle *>(clCSSceneGetTitle_Create());
 }
 extern "C" const unsigned int lbl_80363CB8[4] = {
     TEXT_WORD(' ', 'g', 'o', 't'), TEXT_WORD(' ', 'a', ' ', 'p'), TEXT_WORD('r', 'i', 'z', 'e'), TEXT_WORD(' ', '!', 0, 0),
