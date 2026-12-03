@@ -718,16 +718,13 @@ extern char __vt__7clCGame[];
 }
 
 struct BLInputManager { char data[0x37C]; BLInputManager(); };
-struct BLCarObject {
-    char data[0x118];
-    BLCarObject(int disp, int chara, float x, float z, float yaw, int cc, int a, int b, int c, int d, int e);
-};
-struct BLPlayerCar : BLCarObject {
+#include "game/types/CarObject.h"
+struct BLPlayerCar : CarObject {
     BLPlayerCar(Vec *pos, int chara)
-        : BLCarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), 0, 0, 1, 3, 0, 0) {}
+        : CarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), 0, 0, 1, 3, 0, 0) {}
 };
 struct BLRenderObj { char pad0[0x238]; int x238; };
-struct BLLakituStart { char data[0x58]; BLLakituStart(const void *data, int arg, float x, float y, float z); };
+#include "game/types/LakituStart.h"
 struct BLGoalCamera { char data[8]; BLGoalCamera(); };
 struct BLHUD { char data[0x80]; BLHUD(int arg); };
 struct BLWeatherSystem { char data[0x1B4]; BLWeatherSystem(int arg); };
@@ -837,7 +834,7 @@ clCGamePC::clCGamePC() {
         r->x238 = 1;
     }
     SetPlayerCarObject(car);
-    lakitu = new BLLakituStart(lbl_803580E0, 0, 0.0f, 0.0f, 0.0f);
+    lakitu = new LakituStart(lbl_803580E0, 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     goalCamera = new BLGoalCamera;
     ProcessSystemTick(0);

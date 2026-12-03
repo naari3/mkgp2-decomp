@@ -340,16 +340,13 @@ void operator delete(void *p);
 
 typedef struct RCVec { float x, y, z; } RCVec;
 struct RCInputManager { char data[0x37C]; RCInputManager(); };
-struct RCCarObject {
-    char data[0x118];
-    RCCarObject(int disp, int chara, float x, float z, float yaw, int a, int b, int c, int d, int e, int f);
-};
-struct RCPlayerCar : RCCarObject {
+#include "game/types/CarObject.h"
+struct RCPlayerCar : CarObject {
     RCPlayerCar(RCVec *pos, int chara)
-        : RCCarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, BuildOrientationFromYaw(GetCourseStartYaw() + 3.141592f), 0, 0, 1, 0, 0, 0) {}
+        : CarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, BuildOrientationFromYaw(GetCourseStartYaw() + 3.141592f), 0, 0, 1, 0, 0, 0) {}
 };
 struct RCRenderObj { char pad0[0x238]; int x238; };
-struct RCLakituStart { char data[0x58]; RCLakituStart(const void *data, int arg, float x, float y, float z); };
+#include "game/types/LakituStart.h"
 struct RCGoalCamera { char data[8]; RCGoalCamera(); };
 struct RCHUD { char data[0x80]; RCHUD(int arg); };
 struct RCBananaData { char data[0x10]; RCBananaData(int ura); };
@@ -398,8 +395,8 @@ struct clCGameWC : clCGame {
     RCInputManager *environment;
     clShadow *shadow;
     HSD_LObj *lights;
-    RCCarObject *car;
-    RCLakituStart *lakitu;
+    CarObject *car;
+    LakituStart *lakitu;
     clCamera *scene;
     RCGoalCamera *goalCam;
     RCHUD *hud;
@@ -441,7 +438,7 @@ clCGameWC::clCGameWC() {
         r->x238 = 1;
     }
     SetPlayerCarObject(car);
-    lakitu = new RCLakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
+    lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     goalCam = new RCGoalCamera;
     ProcessSystemTick(0);
