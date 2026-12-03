@@ -125,7 +125,7 @@ typedef struct TitleEntry {
 #include "game/types/TitleName.h"
 
 
-extern TitleName RankLog_data_80411B18[38];
+extern TitleName g_titleNames[38];
 
 typedef unsigned char (*TitleCheckFn)(void);
 extern TitleCheckFn RankLog_GpTitleChecks[32];
@@ -146,7 +146,7 @@ typedef struct TitleTarget {
 
 typedef TitleTarget TargetCup[3][2];
 
-TargetCup RankLog_data_80411458[8] = {
+TargetCup g_targetCups[8] = {
     {
         { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
         { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
@@ -347,9 +347,9 @@ static inline char *NameStr(int name)
         return RankLog_data_806CF1E8;
     }
     if (isJapanese() == 0) {
-        return RankLog_data_80411B18[name].en;
+        return g_titleNames[name].en;
     }
-    return RankLog_data_80411B18[name].jp;
+    return g_titleNames[name].jp;
 }
 
 
@@ -457,7 +457,7 @@ static inline int TargetScore(void)
     int n;
 
     if (g_gameMode == 0) {
-        t = LookupTarget((TargetCup *)RankLog_data_80411458);
+        t = LookupTarget((TargetCup *)g_targetCups);
     } else if (g_gameMode == 1) {
         t = LookupTarget((TargetCup *)sBattleTargets);
     } else if (g_gameMode == 2) {
@@ -1075,7 +1075,7 @@ extern char lbl_806D4A24[];
 extern char lbl_806D4A2C[];
 extern char lbl_806D4A34[];
 extern char lbl_806D4A3C[];
-TitleName RankLog_data_80411B18[38] = {
+TitleName g_titleNames[38] = {
     { (char *)&data_80411B18_rodata_80324F94, (char *)&lbl_806D4910 },
     { (char *)&data_80411B18_rodata_80324FA0, (char *)&lbl_80324FAC },
     { (char *)&data_80411B18_rodata_80324FB8, (char *)&lbl_806D4918 },

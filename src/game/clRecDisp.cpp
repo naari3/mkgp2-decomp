@@ -58,11 +58,11 @@ DigitPosition g_recDigitPanelPositions[2][10] = {
         { 32.0f, 0.0f }
     }
 };
-const DigitPosition RaceDigitUpdate_rodata_803EF7C0[2][4] = {
+const DigitPosition g_raceDigitPositions[2][4] = {
     { { 62.0f, 146.0f }, { 62.0f, 99.0f }, { 80.0f, 155.0f }, { 80.0f, 107.0f } },
     { { 62.0f, 106.0f }, { 75.0f, 30.0f }, { 80.0f, 115.0f }, { 105.0f, 50.0f } }
 };
-const DigitMap RaceDigits_rodata_803EF800 = { { 0, 1, -1, 2, 3, -1, -1, 4, 5, 6 } };
+const DigitMap g_raceDigitMap = { { 0, 1, -1, 2, 3, -1, -1, 4, 5, 6 } };
 int RaceDigits_data_806D0860[1] = { 0 };
 }
 
@@ -134,7 +134,7 @@ void DigitPanel::Update() {
         break;
     default: return;
     }
-    DigitMap map=RaceDigits_rodata_803EF800;
+    DigitMap map=g_raceDigitMap;
     int style=0;
     if(g_gameMode==1) {
         style=1;
@@ -260,8 +260,8 @@ static inline void ShowHudSprites(clRecDisp &hud, int variant) {
     for(int renderIndex=0;renderIndex<4;renderIndex++) {
         float x;
         float y;
-        y=RaceDigitUpdate_rodata_803EF7C0[variant][renderIndex].y;
-        x=RaceDigitUpdate_rodata_803EF7C0[variant][renderIndex].x-hud.offset;
+        y=g_raceDigitPositions[variant][renderIndex].y;
+        x=g_raceDigitPositions[variant][renderIndex].x-hud.offset;
         SpriteHandle_SetScale(hud.sprites[renderIndex],hud.scale,hud.scale);
         SpriteHandle_SetActiveFlag(hud.sprites[renderIndex],1);
         SpriteHandle_SetPos(hud.sprites[renderIndex],x,y);
