@@ -27,7 +27,7 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec in) 
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
 extern float Vec3_Magnitude_Wrapper(Vec *v);
-extern void fn_8016C444(int);
+extern void WeatherSystem_CountDuckLoopBF(int);
 extern void SoundMgr_SetVolume(u32 se, int volume);
 extern void SoundMgr_SetPan(u32 se, int pan);
 extern void SoundMgr_SetSurround(u32 se, int pan);
@@ -43,7 +43,7 @@ void SoundMgr_PlaySE_Positional(u32 se, Vec pos, int ch)
         return;
     }
     if (se == 0xBF) {
-        fn_8016C444(1);
+        WeatherSystem_CountDuckLoopBF(1);
         return;
     }
     if (ch > 0) {

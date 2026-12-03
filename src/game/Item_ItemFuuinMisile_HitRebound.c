@@ -15,15 +15,14 @@ extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 extern float BuildOrientationFromYaw(float a);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
-extern const float lbl_806D6754;
-extern const float lbl_806D6758;
-extern const float lbl_806D675C;
-extern const float lbl_806D6760;
-extern const float lbl_806D6748;
-extern const float lbl_806D6750;
-extern const float lbl_806D674C;
+extern const float lbl_806D6888;
+extern const float lbl_806D688C;
+extern const float lbl_806D6890;
+extern const float lbl_806D6894;
+extern const float lbl_806D6878;
+extern const float lbl_806D687C;
 
-void fn_801092B0(ItemObject *self, ItemWorkCommon *sub)
+void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec t;
     Vec dir;
@@ -31,37 +30,37 @@ void fn_801092B0(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case 0:
-        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[1]);
+        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
         self->step++;
     case 1:
         dir = sub->anchor;
         Vec3_AddNormalizedXZ(self, &sub->vel, &dir);
-        if (sub->timers[1] == 0) {
-            if (sub->directHit) {
-                ItemHit_Dispatch(self, 0, 0, sub->target);
+        if (sub->timers[0] == 0) {
+            if (sub->u00.directHit) {
+                ItemHit_Dispatch(self, 0, &self->position, sub->target);
             }
             pos = self->position;
-            SoundMgr_PlaySE_Positional(0xCB, &pos, 0);
-            self->step++;
+            SoundMgr_PlaySE_Positional(0x9A, &pos, 0);
+            self->step = 2;
             self->subStep = 0;
         }
         break;
     case 2:
         switch (self->subStep) {
         case 0:
-            sub->anchor.y = lbl_806D6754;
-            sub->anchor.x *= lbl_806D6758;
-            sub->anchor.z *= lbl_806D6758;
-            sub->timers[1] = 10;
+            sub->anchor.y = lbl_806D6888;
+            sub->anchor.x *= lbl_806D688C;
+            sub->anchor.z *= lbl_806D688C;
+            sub->timers[0] = 10;
             self->subStep++;
         case 1:
             break;
         }
-        sub->anchor.y += lbl_806D675C;
+        sub->anchor.y += lbl_806D6890;
         Vec3_Add_DestFirst(&sub->vel, &sub->vel, &sub->anchor);
-        if (sub->timers[1] == 0) {
-            self->sprite.alpha = self->sprite.alpha - lbl_806D6760;
-            if (self->sprite.alpha < lbl_806D6748) {
+        if (sub->timers[0] == 0) {
+            self->sprite.alpha = self->sprite.alpha - lbl_806D6894;
+            if (self->sprite.alpha < lbl_806D6878) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -72,8 +71,7 @@ void fn_801092B0(ItemObject *self, ItemWorkCommon *sub)
     }
     Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
-    self->rotation.y = BuildOrientationFromYaw(lbl_806D6750 + self->rotation.y);
-    Item_DecayVelocityScalar(self, lbl_806D674C);
+    Item_DecayVelocityScalar(self, lbl_806D687C);
     if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
         self->sprite.animated = 0;
     } else {

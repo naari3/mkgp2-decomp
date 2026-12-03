@@ -54,7 +54,7 @@
   ],
   "src/game/CGameCoin_8012BF5C.cpp": [
     "CoinParticle_Draw",
-    "fn_8012BF5C",
+    "clCGameKP_DrawRace",
     "CGameCoin_Draw",
     "CGameCoin_Update",
     "DefeatDemo_Update",

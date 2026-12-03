@@ -12,8 +12,8 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
-extern void fn_8011A184(ItemObject *self, ItemWorkCommon *sub);
-extern void fn_80119F80(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
@@ -127,14 +127,14 @@ void Item_Tick_OjamaFrame(ItemObject *self)
             }
             break;
         case 1:
-            fn_8011A184(self, sub);
+            Item_OjamaFrame_Homing(self, sub);
             break;
         }
         break;
     case 2:
         switch (self->mode) {
         case 0:
-            fn_80119F80(self, sub);
+            Item_OjamaFrame_OrbitKart(self, sub);
             break;
         case 1:
             Item_TickSpinFall(self, sub);

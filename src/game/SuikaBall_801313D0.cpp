@@ -27,14 +27,8 @@ struct Destroyable {
     virtual void Destroy(int flag);
 };
 
-struct HsdClass {
-    unsigned char pad0[0x30];
-    void (*release)(void *obj);
-    void (*destroy)(void *obj);
-};
 
-#include "game/types/HsdRefObj.h"
-struct HSD_LObj : HsdRefObj {};
+#include "game/types/HSD_LObj.h"
 
 #include "game/types/Quat.h"
 
@@ -214,8 +208,8 @@ void SoundMgr_Stop(int n);
 extern void ClSound_FadeOut(int id, int mode);
 extern unsigned char HudManager_ResultOverlayDone(void *hud);
 extern void HudManager_ShowChallengeResult(void *hud, int goal, int text, int flag);
-extern void fn_80253EBC(void *hud, float v);
-extern void fn_80253EC0(void *hud, float v);
+extern void HudManager_SetSpeedPercent(void *hud, float v);
+extern void HudManager_SetKartSpeed(void *hud, float v);
 extern void HudManager_SetSpeed(void *hud, float t);
 extern unsigned char g_lakituStartAnimDone;
 extern unsigned char g_raceEnded;
@@ -1247,8 +1241,8 @@ int clCGameMR::Update()
         }
     }
     HudManager_SetSpeed(self->hud, g_raceTimeRemaining);
-    fn_80253EBC(self->hud, 100.0f * CarObject_CalcSpeedRatio(self->car));
-    fn_80253EC0(self->hud, KartItem_GetCurrentSpeedWithBonus(self->car));
+    HudManager_SetSpeedPercent(self->hud, 100.0f * CarObject_CalcSpeedRatio(self->car));
+    HudManager_SetKartSpeed(self->hud, KartItem_GetCurrentSpeedWithBonus(self->car));
     HUD_FrameUpdate(self->hud);
     TransitionEffect_Tick(SINGLETON_INSTANCE(lbl_806D109C));
     if (self->finished != 0) {

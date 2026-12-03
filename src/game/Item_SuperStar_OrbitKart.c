@@ -27,7 +27,7 @@ extern const float lbl_806D69B4;
 extern float lbl_806CF3FC;
 extern const float lbl_806D69B8;
 
-void fn_80112BE4(ItemObject *self, ItemWorkCommon *sub)
+void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
 {
     float m[16];
     Vec v;

@@ -52,7 +52,7 @@ HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
 HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
 void HSD_JObjSetFlags(HSD_JObj *jobj, unsigned int flags);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
-void fn_80182644(HSD_MObj *mobj, unsigned int flags);
+void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags);
 HSD_TObj *HSD_MObjGetTObj(HSD_MObj *mobj);
 void HSD_DObjSetFlags(HSD_DObj *dobj, unsigned int flags);
 void HSD_DObjClearFlags(HSD_DObj *dobj, unsigned int flags);

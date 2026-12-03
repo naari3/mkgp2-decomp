@@ -1,43 +1,43 @@
-/* fn_80124DF8: creates the challenge demo scene for the current challenge
+/* ChallengeDemo_Create: creates the challenge demo scene for the current challenge
  * cup (cups 9..16). */
 #include "game/types/size_t.h"
+#include "game/types/clCGameDemo.h"
 
 void *operator new(size_t size);
 
-struct ChallengeDemo {
-    virtual int Update();
-};
-struct ChallengeDemoObj : ChallengeDemo {
+/* The opening demos of the eight challenge cups; only their sizes and
+ * constructors are needed here. */
+struct clCGameDemoMR : clCGameDemo {
     unsigned char opaque[0x54];
-    ChallengeDemoObj();
+    clCGameDemoMR();
 };
-struct ChallengeDemoShell : ChallengeDemo {
+struct clCGameDemoDK : clCGameDemo {
     unsigned char opaque[0x54];
-    ChallengeDemoShell();
+    clCGameDemoDK();
 };
-struct ChallengeDemoWC : ChallengeDemo {
+struct clCGameDemoWC : clCGameDemo {
     unsigned char opaque[0x58];
-    ChallengeDemoWC();
+    clCGameDemoWC();
 };
-struct ChallengeDemoTornado : ChallengeDemo {
+struct clCGameDemoPC : clCGameDemo {
     unsigned char opaque[0x54];
-    ChallengeDemoTornado();
+    clCGameDemoPC();
 };
-struct ChallengeDemoBlock : ChallengeDemo {
+struct clCGameDemoKP : clCGameDemo {
     unsigned char opaque[0x90];
-    ChallengeDemoBlock();
+    clCGameDemoKP();
 };
-struct ChallengeDemoUra : ChallengeDemo {
+struct clCGameDemoRB : clCGameDemo {
     unsigned char opaque[0x54];
-    ChallengeDemoUra();
+    clCGameDemoRB();
 };
-struct ChallengeDemoCoin : ChallengeDemo {
+struct clCGameDemoYI : clCGameDemo {
     unsigned char opaque[0x384];
-    ChallengeDemoCoin();
+    clCGameDemoYI();
 };
-struct ChallengeDemoExtra : ChallengeDemo {
+struct clCGameDemoDN : clCGameDemo {
     unsigned char opaque[0x68];
-    ChallengeDemoExtra();
+    clCGameDemoDN();
 };
 
 extern "C" {
@@ -45,26 +45,26 @@ extern int g_cupId;
 void PlayStats_OnMissionSceneInit_Stub(void);
 }
 
-extern "C" ChallengeDemo *fn_80124DF8(void)
+extern "C" clCGameDemo *ChallengeDemo_Create(void)
 {
     PlayStats_OnMissionSceneInit_Stub();
     switch (g_cupId) {
     case 9:
-        return new ChallengeDemoObj;
+        return new clCGameDemoMR;
     case 10:
-        return new ChallengeDemoShell;
+        return new clCGameDemoDK;
     case 11:
-        return new ChallengeDemoWC;
+        return new clCGameDemoWC;
     case 12:
-        return new ChallengeDemoTornado;
+        return new clCGameDemoPC;
     case 13:
-        return new ChallengeDemoBlock;
+        return new clCGameDemoKP;
     case 14:
-        return new ChallengeDemoUra;
+        return new clCGameDemoRB;
     case 15:
-        return new ChallengeDemoCoin;
+        return new clCGameDemoYI;
     case 16:
-        return new ChallengeDemoExtra;
+        return new clCGameDemoDN;
     }
     return 0;
 }

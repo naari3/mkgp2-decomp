@@ -40,7 +40,7 @@ extern int g_gameMode;
 extern int lbl_806D134C;
 extern int lbl_806D1350;
 #include "game/types/RoundResult.h"
-extern void *fn_80124DF8(void);
+extern void *ChallengeDemo_Create(void);
 extern void RankLog_InitStartRace(GMPlayerRecord *rec);
 extern void PlayerData_RefreshDerivedStats(GMPlayerRecord *rec);
 extern void card_force_backup_now(void);
@@ -169,7 +169,7 @@ extern "C" void *GameMode_DispatchSceneInit(void) {
     case 14:
     case 15:
     case 16:
-        return fn_80124DF8();
+        return ChallengeDemo_Create();
     }
     rec = SINGLETON_INSTANCE((GMPlayerRecord *)g_rankLog);
     if (rec != 0) {

@@ -108,15 +108,15 @@ extern void Object_SetColorAlphaOnly(void *, int);
 extern void Object_SetColorAlphaOnly(void *, float a, int);
 #endif
 extern void Object_RenderJObjTree(void *, int);
-extern void fn_8018D64C(void *);
+extern void RainScreen_Draw(RainScreen *);
 extern unsigned char SoundMgr_IsActive(int);
 extern unsigned char SoundMgr_PlaySE(int);
 extern void SoundMgr_SetVolume(int, int);
 extern void *CObj_GetLineBufferPtr(void *);
-extern void fn_8018D6F0(void *, void *, float *);
+extern void RainScreen_Update(RainScreen *, void *, float *);
 extern void JObjTree_TranslateTObjs(void *, float, float);
 extern void SoundMgr_Stop(int);
-extern void fn_8018D7CC(void *, int);
+extern void RainScreen_Dtor(RainScreen *, int);
 extern void ZoneList_dtor(void *, int);
 extern void Object_DtorWithGXSync(void *, int);
 extern void MemoryManager_TimedFree(void *);
@@ -127,8 +127,8 @@ extern void MemoryManager_TimedFree(void *);
 static inline DObj16A *NextDObj(DObj16A *d) { return d ? d->next : 0; }
 clDKRain::clDKRain() {
     DebugPrintf(" CreateMapEffect : clDKRain\n");
-    model = new Obj16A;
-    model->flag = 1;
+    model = new RainScreen;
+    model->visible = 1;
     zone = new Zone16A(lbl_8036D364, 6);
     hit = 1;
     archive = 0;
@@ -147,7 +147,7 @@ clDKRain::clDKRain() {
 
 clDKRain::~clDKRain() {
     SoundMgr_Stop(0x3A);
-    fn_8018D7CC(model, 1);
+    RainScreen_Dtor(model, 1);
     ZoneList_dtor(zone, 1);
     if (archive) Object_DtorWithGXSync(archive, 1);
     DebugPrintf(" DeleteMapEffect : clDKRain\n");
@@ -176,7 +176,7 @@ void clDKRain::Update() {
                 SoundMgr_PlaySE(0x3A);
             }
             SoundMgr_SetVolume(0x3A, 0x64);
-            fn_8018D6F0(model, CObj_GetLineBufferPtr(cam), view);
+            RainScreen_Update(model, CObj_GetLineBufferPtr(cam), view);
         }
     }
     if (archive) {
@@ -199,6 +199,6 @@ void clDKRain::Draw() {
         Object_RenderJObjTree(archive, 7);
     }
     if (!hit) {
-        fn_8018D64C(model);
+        RainScreen_Draw(model);
     }
 }

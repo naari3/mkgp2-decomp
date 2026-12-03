@@ -13,7 +13,7 @@ extern const float lbl_806D6A7C;
 extern const float lbl_806D6A80;
 extern const float lbl_806D6A6C;
 
-void fn_80115474(ItemObject *self, ItemWorkCommon *sub)
+void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec pos;
     float groundY;

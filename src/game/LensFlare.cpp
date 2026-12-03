@@ -47,7 +47,7 @@ void *Archive_GetRootJObj(void *);
 HSD_DObj *HSD_JObjGetDObj(void *);
 void MObjDefaultClass_Override(void);
 void MObjDefaultClass_Restore(void);
-void fn_80182644(void *, unsigned int);
+void MObj_SetRenderModeFlags(void *, unsigned int);
 void SetMObjFlag(void *, int);
 void HSD_DObjSetFlags(HSD_DObj *, int);
 void HSD_DObjClearFlags(HSD_DObj *, int);
@@ -126,7 +126,7 @@ clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale
         Object_SetJObjScaleXYZ(model, 0.01f, 0.01f, 0.01f);
         for (dobj = HSD_JObjGetDObj(Archive_GetRootJObj(model)); dobj; dobj = HSD_DObjGetNext(dobj)) {
             if (dobjCount < 10) {
-                fn_80182644(HSD_DObjGetMObj(dobj), 0x28000000);
+                MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x28000000);
                 dobjs[dobjCount] = dobj;
                 dobjCount++;
             } else {
@@ -177,7 +177,7 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
             Object_SetJObjScaleXYZ(model, 0.01f, 0.01f, 0.01f);
             for (dobj = HSD_JObjGetDObj(Archive_GetRootJObj(model)); dobj; dobj = HSD_DObjGetNext(dobj)) {
                 if (dobjCount < 10) {
-                    fn_80182644(HSD_DObjGetMObj(dobj), 0x28000000);
+                    MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x28000000);
                     dobjs[dobjCount] = dobj;
                     dobjCount++;
                 } else {

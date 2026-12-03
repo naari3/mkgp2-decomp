@@ -30,8 +30,8 @@ extern int SoundMgr_PlaySE(int soundId);
 extern void KartItemAudio_PlaySEByItemId(); /* 0x8005982C: play the item's main SE */
 extern void SoundMgr_SetPos();                  /* positional SE update (id, Vec3 *pos) */
 extern void SoundMgr_Stop();                  /* stop SE by id */
-extern void fn_8016C488();                  /* global SE stop (mode) */
-extern void fn_8016C4CC();                  /* global SE stop / reset (mode) */
+extern void WeatherSystem_SetDuckLoopCA();
+extern void WeatherSystem_SetDuckLoopA8();
 
 #include "game/types/Vec3.h"
 
@@ -79,7 +79,7 @@ void KartItemAudio_StopSEByItemId(KartItemAudio *self, int itemId) {
     case 0x24:
     case 0x28:
         if (self->playerType == 1) {
-            fn_8016C488(0);
+            WeatherSystem_SetDuckLoopCA(0);
         }
         break;
     case 0x21:
@@ -89,7 +89,7 @@ void KartItemAudio_StopSEByItemId(KartItemAudio *self, int itemId) {
         break;
     case 0x3C:
         if (self->playerType == 1) {
-            fn_8016C4CC(0);
+            WeatherSystem_SetDuckLoopA8(0);
         }
         break;
     case 0x19:
@@ -132,7 +132,7 @@ void KartItemAudio_PlayHitConfirmSE(KartItemAudio *self, int itemId) {
         break;
     case 0x3C:
         if (self->playerType == 1) {
-            fn_8016C4CC(1);
+            WeatherSystem_SetDuckLoopA8(1);
         }
         break;
     case 0x98:
@@ -161,7 +161,7 @@ void KartItemAudio_PlayThrowConfirmSE(KartItemAudio *self, int itemId) {
     case 0x24:
     case 0x28:
         if (self->playerType == 1) {
-            fn_8016C488(1);
+            WeatherSystem_SetDuckLoopCA(1);
         }
         break;
     case 0x1D:

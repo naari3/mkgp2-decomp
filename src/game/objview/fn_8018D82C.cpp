@@ -13,7 +13,7 @@ extern TexWrap lbl_80495E30[];
 HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
 void HSD_JObjSetFlags(HSD_JObj *jobj, unsigned int flags);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
-void fn_80182644(HSD_MObj *mobj, unsigned int flags);
+void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags);
 HSD_TObj *HSD_MObjGetTObj(HSD_MObj *mobj);
 void HSD_DObjSetFlags(HSD_DObj *dobj, unsigned int flags);
 }
@@ -26,21 +26,15 @@ static inline HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
     return dobj ? dobj->next : 0;
 }
 
-struct Obj8018D82C {
-    clNormal3D *model;
-    int pad4[4];
-    HSD_DObj *dobjs[1];
-    unsigned char flag;
-    Obj8018D82C();
-};
+#include "game/types/RainScreen.h"
 
-Obj8018D82C::Obj8018D82C() {
+RainScreen::RainScreen() {
     HSD_JObj *jobj;
     HSD_DObj *dobj;
     int i;
     model = 0;
     dobjs[0] = 0;
-    flag = 0;
+    visible = 0;
     clNormal3D *m = new clNormal3D(lbl_80377F60, 0);
     model = m;
     if (m != 0) {
@@ -50,7 +44,7 @@ Obj8018D82C::Obj8018D82C() {
         for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
             if (i < 1) {
                 HSD_TObj *tobj;
-                fn_80182644(HSD_DObjGetMObj(dobj), 0x20000000);
+                MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x20000000);
                 tobj = HSD_MObjGetTObj(HSD_DObjGetMObj(dobj));
                 if (tobj != 0) {
                     tobj->wrap_s = 1;

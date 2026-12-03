@@ -50,7 +50,7 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 extern void Vec3_Add_DestFirst(Vec *dst, void *a, void *b);
-extern void fn_80112BE4(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 extern unsigned int lbl_806CF3E8;
 extern float lbl_806CF3EC;
 extern float lbl_806CF3F0;
@@ -100,7 +100,7 @@ void Item_Tick_SuperStar(ItemObject *self)
         HeldTick(self, sub, offsets);
         break;
     case 2:
-        fn_80112BE4(self, sub);
+        Item_SuperStar_OrbitKart(self, sub);
         break;
     case 3:
         if (sub->fx) {

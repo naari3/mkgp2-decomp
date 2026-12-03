@@ -64,7 +64,7 @@ static inline void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub)
     Mtx44_TransformVec3(&self->position, m2, sub->anchor);
 }
 
-void fn_8011AD98(ItemObject *self, ItemWorkCommon *sub)
+void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec tgt = lbl_80332508;
     float m[4][4];

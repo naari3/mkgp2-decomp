@@ -697,9 +697,9 @@ unsigned char IsRaceStarted();
 
 void HudManager_SetSpeed(void *, float);
 float CarObject_CalcSpeedRatio(void *);
-void fn_80253EBC(void *, float);
+void HudManager_SetSpeedPercent(void *, float);
 float KartItem_GetCurrentSpeedWithBonus(void *);
-void fn_80253EC0(void *, float);
+void HudManager_SetKartSpeed(void *, float);
 void HUD_FrameUpdate(void *);
 void SpriteHandle_SetPos(void *, float, float);
 void SpriteLayer_SetResource(void *, int);
@@ -864,8 +864,8 @@ int clCGameDN::Update() {
     }
     LandingGrid_Update(grid);
     HudManager_SetSpeed(hud, g_raceTimeRemaining);
-    fn_80253EBC(hud, lbl_806DADA4 * CarObject_CalcSpeedRatio(car));
-    fn_80253EC0(hud, KartItem_GetCurrentSpeedWithBonus(car));
+    HudManager_SetSpeedPercent(hud, lbl_806DADA4 * CarObject_CalcSpeedRatio(car));
+    HudManager_SetKartSpeed(hud, KartItem_GetCurrentSpeedWithBonus(car));
     HUD_FrameUpdate(hud);
     UpdateTimer(timer);
     RumbleUpdate();

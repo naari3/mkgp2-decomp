@@ -9,8 +9,8 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
-extern void fn_8011C20C(ItemObject *self, ItemWorkCommon *sub);
-extern void fn_8011C008(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 extern void Effect_ExplosionPiece_Update(void *e);
 extern unsigned char *DrawEffect_SpawnDirect(void (*cb)(void *));
 extern void Vec3_Copy(void *dst, void *src);
@@ -145,14 +145,14 @@ void Item_Tick_TibikkoGusuri(ItemObject *self)
             }
             break;
         case 1:
-            fn_8011C20C(self, sub);
+            Item_TibikkoGusuri_Homing(self, sub);
             break;
         }
         break;
     case 2:
         switch (self->mode) {
         case 0:
-            fn_8011C008(self, sub);
+            Item_TibikkoGusuri_HitRebound(self, sub);
             break;
         case 4:
             Item_Explode(self);

@@ -30,7 +30,7 @@ extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, int flag);
 
-void fn_80100284(ItemObject *self, ItemWorkCommon *sub)
+void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec apPos;
     Vec apVel;

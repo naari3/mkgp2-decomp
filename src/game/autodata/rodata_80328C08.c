@@ -16,7 +16,7 @@ extern void TrampolineTo_801ba110();
 extern void VSModeIntro_Ctor();
 extern void VolumeCalibration_Ctor();
 extern void clMiyoshiCardCreate_Ctor();
-extern void fn_80124DF8();
+extern void ChallengeDemo_Create();
 extern void clMiyazaki_Create();
 extern void clLiveTest_Create();
 extern void clFlow_Create();
@@ -94,7 +94,7 @@ void * const main_rodata_80328C94[63] = {
     (void *)clResult_Create,
     (void *)&lbl_806D4F24,
     (void *)0x10000,
-    (void *)fn_80124DF8,
+    (void *)ChallengeDemo_Create,
     (void *)&lbl_80328C48,
     (void *)0x10000,
     (void *)MiniGame_CreateByCourseid,

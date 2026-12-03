@@ -1,8 +1,10 @@
-typedef struct Obj {
+/* Lamp test screen: the selected lamp; LampTester_Update indexes its
+ * resource table with the int at 0x08. */
+typedef struct LampTester {
     unsigned char pad_0[0x8];
-    int f_8;
-} Obj;
+    int selection; /* 0x08 */
+} LampTester;
 
-void LampTester_Select(Obj *obj, int value) {
-    obj->f_8 = value;
+void LampTester_Select(LampTester *self, int value) {
+    self->selection = value;
 }

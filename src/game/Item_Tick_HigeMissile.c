@@ -5,8 +5,8 @@
 typedef struct Mtx34 { float m[3][4]; } Mtx34;
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_80113500(ItemObject *self, ItemWorkCommon *sub);
-extern void fn_80113114(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 extern void Vec3_AddNormalizedXZ(ItemObject *self, void *a, Vec *b);
@@ -129,10 +129,10 @@ void Item_Tick_HigeMissile(ItemObject *self)
     case 1:
         switch (self->step) {
         case 0:
-            fn_80113500(self, sub);
+            Item_HigeMissile_Launch(self, sub);
             break;
         case 1:
-            fn_80113114(self, sub);
+            Item_HigeMissile_Homing(self, sub);
             break;
         }
         break;

@@ -26,7 +26,7 @@ extern void RaceVoice_OnItemMove(float *pos);
 extern int g_ccClass;
 
 
-void fn_80113114(ItemObject *self, ItemWorkCommon *sub)
+void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec posCopy;
     Vec localPos;

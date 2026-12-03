@@ -29,12 +29,12 @@ typedef struct NetLinkA {
 typedef struct NetLinkB {
     /* 0x00 */ u32 cfg0;
     /* 0x04 */ u32 cfg1;
-    /* 0x08 */ u32 unk08;
+    /* 0x08 */ u32 pad08;
     /* 0x0C */ u32 cfg2;
     /* 0x10 */ u32 cfg3;
     /* 0x14 */ OSSemaphore sem;
     /* 0x20 */ s32 ready;
-    /* 0x24 */ u32 unk24[2];
+    /* 0x24 */ u32 pad24[2];
     /* 0x2C */ u32 cfg0b;
     /* 0x30 */ u8 pad30[0x10];
 } NetLinkB;

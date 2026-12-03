@@ -55,7 +55,7 @@ extern void Vec3_Lerp(void *, Vec *, Vec *, float);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
-extern void fn_8010BF20(ItemObject *self, CloudItemWork *sub);
+extern void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub);
 extern void Effect_Res5F_Init(unsigned char *effect);
 extern void Effect_Res7Eor62_Variant_Init(unsigned char *effect);
 
@@ -202,7 +202,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
 
     if (1.0f == sub->u14.grow && (bus = sub->target->itemBus) != 0) {
         if (ItemBus_Has(bus, 0x10000ULL)) {
-            fn_8010BF20(self, sub);
+            Item_Kumo_Burst(self, sub);
             DrawEffect_Free(sub->fx);
             sub->fx = 0;
             if (self->kind == 0x71) {

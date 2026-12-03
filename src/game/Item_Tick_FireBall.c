@@ -6,7 +6,7 @@ extern void SpriteSlot_InitLoop(void *slot, int id);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w);
-extern void fn_80105CC4(ItemObject *self, ThrownItemWork *w, signed char type, float yaw);
+extern void Item_FireBall_SpawnHitFlash(ItemObject *self, ThrownItemWork *w, signed char type, float yaw);
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
 #ifdef __MWERKS__
@@ -67,13 +67,13 @@ static inline void Item8010670C_Finish(ItemObject *self, ThrownItemWork *w)
 {
     switch (self->mode) {
     case 1:
-        fn_80105CC4(self, w, 3, 0.0f);
+        Item_FireBall_SpawnHitFlash(self, w, 3, 0.0f);
         break;
     case 4:
-        fn_80105CC4(self, w, 4, 0.0f);
+        Item_FireBall_SpawnHitFlash(self, w, 4, 0.0f);
         break;
     case 7:
-        fn_80105CC4(self, w, 5, self->rotation.y);
+        Item_FireBall_SpawnHitFlash(self, w, 5, self->rotation.y);
         break;
     }
     self->sprite.animated = 0;
@@ -138,7 +138,7 @@ static inline void Item8010670C_Rebound(ItemObject *self, ThrownItemWork *w)
         if (w->bounces) {
             ItemHit_Dispatch(self, 0, 0, w->target);
         }
-        fn_80105CC4(self, w, 3, 0.0f);
+        Item_FireBall_SpawnHitFlash(self, w, 3, 0.0f);
         self->sprite.animated = 0;
         self->state = 3;
         self->step = 0;
@@ -209,7 +209,7 @@ void Item_Tick_FireBall(ItemObject *self)
                 self->sprite.castShadow = 0;
                 Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
                 w->timers[0] = 30;
-                fn_80105CC4(self, w, 6, 0.0f);
+                Item_FireBall_SpawnHitFlash(self, w, 6, 0.0f);
                 self->step++;
             case 1:
                 break;

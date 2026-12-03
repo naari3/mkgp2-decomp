@@ -225,21 +225,7 @@ struct CarObject {
     virtual void Destroy(int flag);
 };
 
-struct HsdClass {
-    unsigned char pad0[0x30];
-    void (*release)(void *obj);
-    void (*destroy)(void *obj);
-};
-
-struct HsdObj {
-    HsdClass *klass;
-    unsigned short pad4;
-};
-
-struct HsdRefObj {
-    HsdClass *klass;
-    unsigned short ref;
-};
+#include "game/types/HsdRefObj.h"
 
 extern "C" {
 #ifdef __MWERKS__
@@ -777,16 +763,16 @@ int clGameTimeAttack::Update()
     Tachometer_RenderDigits();
     HUD_SetCurrentLap(hud, tafu::g_currentLap);
     HudManager_SetSpeed(hud, tafu::g_raceTimeRemaining);
-    fn_80253EBC(hud, 100.0f * CarObject_CalcSpeedRatio(tafu::g_carObjects[0]));
-    fn_80253EC0(hud, KartItem_GetCurrentSpeedWithBonus(tafu::g_carObjects[0]));
+    HudManager_SetSpeedPercent(hud, 100.0f * CarObject_CalcSpeedRatio(tafu::g_carObjects[0]));
+    HudManager_SetKartSpeed(hud, KartItem_GetCurrentSpeedWithBonus(tafu::g_carObjects[0]));
     HudManager_SetLapScale(hud, tafu::g_currentLapTime);
-    fn_80253F2C(hud, tafu::g_bestLapTime);
+    HudManager_SetBestLapTime(hud, tafu::g_bestLapTime);
     HUD_SetRacePosition(hud, tafu::g_finalRacePosition);
     HudManager_SetCoinCount(hud, CarObject_GetRenderObj(tafu::g_carObjects[0])->coins);
     TransitionEffect_Tick(Transition());
     if (!tafu::g_finalLapBannerShown && tafu::g_currentLap >= tafu::g_totalLaps) {
         tafu::g_finalLapBannerShown = 1;
-        fn_80253DF0(hud);
+        HudManager_ShowFinalLap(hud);
     }
     if (0.0f != tafu::g_raceTimeRemaining && tafu::g_raceResultCode == -2) {
         if (tafu::g_currentLap >= tafu::g_totalLaps + 1) {

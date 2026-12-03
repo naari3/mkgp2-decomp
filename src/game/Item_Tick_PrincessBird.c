@@ -4,7 +4,7 @@
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
-extern void fn_80111124(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
@@ -52,7 +52,7 @@ void Item_Tick_PrincessBird(ItemObject *self)
     case 2:
         switch (self->mode) {
         case 0:
-            fn_80111124(self, sub);
+            Item_PrincessBird_HitRebound(self, sub);
             break;
         case 3:
             switch (self->step) {
@@ -74,7 +74,7 @@ void Item_Tick_PrincessBird(ItemObject *self)
             }
             break;
         case 4:
-            fn_80111124(self, sub);
+            Item_PrincessBird_HitRebound(self, sub);
             break;
         case 6:
             switch (self->step) {
@@ -97,13 +97,13 @@ void Item_Tick_PrincessBird(ItemObject *self)
             }
             break;
         case 7:
-            fn_80111124(self, sub);
+            Item_PrincessBird_HitRebound(self, sub);
             break;
         case 9:
-            fn_80111124(self, sub);
+            Item_PrincessBird_HitRebound(self, sub);
             break;
         case 5:
-            fn_80111124(self, sub);
+            Item_PrincessBird_HitRebound(self, sub);
             break;
         }
         break;

@@ -1,8 +1,8 @@
-typedef struct Obj { void *vt; void *a; void *b; } Obj;
+#include "game/types/HSD_DObj.h"
 
-void *DObjGetMObj(Obj *o) {
-    if (o != 0) {
-        return o->b;
+struct HSD_MObj *DObjGetMObj(HSD_DObj *dobj) {
+    if (dobj != 0) {
+        return dobj->mobj;
     }
     return 0;
 }

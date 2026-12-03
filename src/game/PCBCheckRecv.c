@@ -1660,7 +1660,7 @@ typedef union PcbLinkFlags {
 
 typedef struct PcbConnView {
     unsigned char pad_00[0x20];
-    int field20;
+    int recvRetries; /* TCPConn 0x20, the retry count TCPConnRecv uses */
     unsigned char pad_24[0x10];
     int portCycle;
     int closeCount;
@@ -1690,9 +1690,9 @@ typedef struct PcbListenerView {
 
 typedef struct FKTex {
     unsigned char pad_00[0x18];
-    int field18;
+    int pad_18;
     int pad_1C;
-    int field20;
+    int pad_20;
     unsigned char pad_24[0x200];
 } FKTex;
 
@@ -1769,7 +1769,7 @@ void DebugOverlay_DumpPcbState(void)
                 OverlayText(1, 0, i + 2, lbl_803122A8, PCB_FLAGS_ID(PCBCheckRecv_bss_805A6154[i].flags, half),
                             PcbConn_GetStateName(PCBCheckRecv_bss_805A6154[i].primary), portCycle, closeCount,
                             secondaryName, PCBCheckRecv_bss_805A6154[i].hdr.bits.team,
-                            PCB_CHAR_ID(&PCBCheckRecv_bss_805A6154[i]), pending, secondary->field20);
+                            PCB_CHAR_ID(&PCBCheckRecv_bss_805A6154[i]), pending, secondary->recvRetries);
             } else {
                 OverlayText(1, 0, i + 2, lbl_803122DC, PCB_FLAGS_ID(PCBCheckRecv_bss_805A6154[i].flags, half),
                             PcbConn_GetStateName(primary), primary->portCycle,
