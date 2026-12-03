@@ -39,16 +39,16 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
         ResCtrl banner;
 
         ResCtrl_Clear(&banner);
-        banner.resId = VfxBannerSequence_Tick_rodata_803297E0[0];
+        banner.resId = (int)VfxBannerSequence_Tick_rodata_803297E0[0];
         banner.flag = 1;
         banner.x = lbl_806D5020;
         banner.y = lbl_806D5024;
         banner.z = lbl_806D5028;
         banner.scaleX = 2.0f;
         banner.scaleY = 2.0f;
-        banner.tail[1] = 1;
-        banner.tail[2] = 4;
-        banner.tail[3] = 1;
+        banner.tail[0] = 1;
+        banner.tail[1] = 4;
+        banner.tail[2] = 1;
         self->handle[0].ptr = SpriteHandle_CreateDefault(&banner, 6);
         SpriteHandle_SetActiveFlag(self->handle[0].ptr, 0);
         }
