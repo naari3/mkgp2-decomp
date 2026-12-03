@@ -1,14 +1,6 @@
 #include "game/mapobject/mapobject.h"
 
 struct ZoneVolume;
-struct Zone {
-    Zone *next;
-    ZoneVolume *vol;
-    unsigned int mask;
-    int id;
-
-    unsigned int GetMask() const { return mask; }
-};
 #include "game/types/ZoneVisibility.h"
 extern "C" {
 void *GetCourseScene3D();

@@ -319,49 +319,43 @@ static const char *sRoadLongReverseNames[11] = {
 #include "game/types/ZoneVolume.h"
 
 
-struct Zone {
-    Zone *next;
-    ZoneVolume *vol;
-    unsigned int mask;
-    int id;
-
-    Zone(const ZoneDesc *desc, int id) {
-        next = 0;
-        vol = 0;
-        mask = 0;
-        this->id = id;
-        if (desc) {
-            vol = new ZoneVolume((const ZoneSrc *)desc, 1);
-            mask = desc->mask;
-        }
-    }
-
-    ~Zone() {
-        if (next) {
-            delete next;
-        }
-        if (vol) {
-            delete vol;
-        }
-    }
-
-    unsigned char Contains(Vec3f *pos) {
-        if (vol) {
-            return vol->Contains(pos);
-        }
-        return 0;
-    }
-
-    void Append(Zone *zone) {
-        if (next) {
-            next->Append(zone);
-        } else {
-            next = zone;
-        }
-    }
-};
-
 #include "game/types/ZoneVisibility.h"
+
+inline Zone::Zone(const ZoneDesc *desc, int id) {
+    next = 0;
+    vol = 0;
+    mask = 0;
+    this->id = id;
+    if (desc) {
+        vol = new ZoneVolume((const ZoneSrc *)desc, 1);
+        mask = desc->mask;
+    }
+}
+
+inline Zone::~Zone() {
+    if (next) {
+        delete next;
+    }
+    if (vol) {
+        delete vol;
+    }
+}
+
+inline unsigned char Zone::Contains(Vec3f *pos) {
+    if (vol) {
+        return vol->Contains(pos);
+    }
+    return 0;
+}
+
+inline void Zone::Append(Zone *zone) {
+    if (next) {
+        next->Append(zone);
+    } else {
+        next = zone;
+    }
+}
+
 
 extern "C" {
 extern int g_cupId;
