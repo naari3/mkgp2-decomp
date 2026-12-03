@@ -96,7 +96,6 @@ extern int g_reverseRoundFlag;
 extern struct WeatherSystem *g_weatherSystem;
 extern int lbl_806D12BC;
 extern const float lbl_806DAD70;
-extern const float lbl_806DAD7C;
 extern const float lbl_806DAD88;
 extern const float lbl_806DADA4;
 extern const float lbl_806DADDC;
@@ -169,89 +168,46 @@ struct KartMovement {
 struct HUD { char data[0x80]; HUD(int); ~HUD(); };
 struct SpriteHandle;
 extern "C" void SpriteHandle_Destroy(SpriteHandle *);
-struct TimerDisplay { char pad00[0x10]; SpriteHandle *digits[7]; TimerDisplay(int); ~TimerDisplay() { for (int i=0;i<7;i++) SpriteHandle_Destroy(digits[i]); } };
+#include "game/types/clCGameDN.h"
+inline TimerDisplay::~TimerDisplay() { for (int i=0;i<7;i++) SpriteHandle_Destroy(digits[i]); }
 struct WeatherSystem { char data[0x1B4]; WeatherSystem(int); ~WeatherSystem(); };
 struct LandingMarker { virtual ~LandingMarker(); virtual void Draw(); char data[0x1C]; LandingMarker(const void *, int); };
 
-struct ScenePos {
-    int x0;
-    void *scene;
-    Vec a;
-    Vec b;
-    float x20;
-    ScenePos(void *s) {
-        x0 = 0;
-        scene = s;
-        a.x = a.y = a.z = x20 = lbl_806DAD7C;
-        b.x = b.y = b.z = lbl_806DAD7C;
-    }
-};
+inline JDCamera::JDCamera(void *s) {
+    state = 0;
+    cobj = s;
+    pos.x = pos.y = pos.z = t = 0.0f;
+    vel.x = vel.y = vel.z = 0.0f;
+}
 
-struct GoalLinePair {
-    Vec fwd[2];
-    Vec rev[2];
-};
-
-struct GoalLine {
-    const Vec *pts;
-    Vec normal;
-    Vec dir;
-    GoalLine(const GoalLinePair *pair) {
+inline GoalLine::GoalLine(const GoalLinePair *pair) {
         pts = g_reverseRoundFlag == 0 ? pair->fwd : pair->rev;
         Vec3_Subtract(&pts[1], &pts[0], &dir);
         Vec3_Normalize(&dir, &dir);
         normal.x = -dir.z;
         normal.y = dir.y;
         normal.z = dir.x;
-    }
-};
+}
 
-struct JumpGauge {
-    unsigned char start, running, landed;
-    int count;
-    int div;
-    float step;
-    float spin;
-    float lift;
-    float delta[16];
-    float mtx[16];
-    ~JumpGauge() { if (SoundMgr_IsActive(0x42)) SoundMgr_Stop(0x42); }
-    void Set(int n) {
+inline JumpGauge::~JumpGauge() { if (SoundMgr_IsActive(0x42)) SoundMgr_Stop(0x42); }
+inline void JumpGauge::Set(int n) {
         count = n;
         div = n;
         step = lbl_806DAD70 / div;
-    }
-    JumpGauge() {
+}
+inline JumpGauge::JumpGauge() {
         start = 0;
         running = 0;
         landed = 0;
         count = 0;
         div = 1;
         step = lbl_806DAD70;
-        spin = lbl_806DAD7C;
-        lift = lbl_806DAD7C;
+        spin = 0.0f;
+        lift = 0.0f;
         Set(3);
-    }
-};
+}
 
-struct GridSlot { int age; float x,y; int pad; };
-
-struct GridCell {
-    float x,y,rot,alpha;
-    int frame,visible;
-    GridSlot slots[5];
-};
-
-struct LandingGrid {
-    LandingMarker *markers[2];
-    int next,pending,delay;
-    float spin;
-    int sparkle;
-    ~LandingGrid() { delete markers[0]; delete markers[1]; }
-    GridCell cells[15];
-    GridCell cells2[15];
-    LandingGrid(const char *m0, const char *m1, const Vec *pos, const float *xs, const float *ys);
-};
+inline LandingGrid::~LandingGrid() { delete markers[0]; delete markers[1]; }
 
 inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, const float *xs, const float *ys) {
     int i;
@@ -260,21 +216,21 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
     next = 0;
     pending = 0;
     delay = 0;
-    spin = lbl_806DAD7C;
+    spin = 0.0f;
     sparkle = 0;
     markers[0] = new LandingMarker(m0, 1);
-    clCSModel_SetScreenScale(markers[0], lbl_806DAD7C, lbl_806DAD70);
+    clCSModel_SetScreenScale(markers[0], 0.0f, lbl_806DAD70);
     clCSModel_SetScale(markers[0], lbl_806DAE0C, lbl_806DAE0C, lbl_806DAE0C);
     clCSModel_SetPos(markers[0], pos->x, pos->y, pos->z);
     markers[1] = new LandingMarker(m1, 1);
-    clCSModel_SetScreenScale(markers[1], lbl_806DAD7C, lbl_806DAD70);
+    clCSModel_SetScreenScale(markers[1], 0.0f, lbl_806DAD70);
     clCSModel_SetScale(markers[1], lbl_806DAE0C, lbl_806DAE0C, lbl_806DAE0C);
     clCSModel_SetPos(markers[1], pos->x, pos->y, pos->z);
     for (i = 0; i < 15; i++) {
         cells[i].x = cells2[i].x = xs[i % 5];
         cells[i].y = cells2[i].y = ys[i / 5];
-        cells[i].rot = cells2[i].rot = lbl_806DAD7C;
-        cells[i].alpha = cells2[i].alpha = lbl_806DAD7C;
+        cells[i].rot = cells2[i].rot = 0.0f;
+        cells[i].alpha = cells2[i].alpha = 0.0f;
         cells[i].frame = cells2[i].frame = 0;
         cells[i].visible = cells2[i].visible = 0;
         cells[i].slots[0].age = cells2[i].slots[0].age = -1;
@@ -289,42 +245,6 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
 #include "game/types/VObj.h"
 struct HsdObj;
 
-#include "game/types/clJobRunner.h"
-struct clCGame : clJobRunner {
-    float x4;
-    clCGame() { x4 = lbl_806DAD7C; }
-    virtual ~clCGame();
-};
-struct clCGameDN : clCGame {
-    CarObject *car;
-    LakituStart *lakitu;
-    InputManager *env;
-    clCamera *scene;
-    ChallengeGoalCamera *goalCam;
-    ItemSlot *itemSlot;
-    clShadow *shadow;
-    HSD_LObj *lights;
-    HUD *hud;
-    TimerDisplay *timer;
-    GoalLine *lines[3];
-    JumpGauge *gauge;
-    ScenePos *scenePos;
-    unsigned char ready;
-    unsigned char x45;
-    int x48, x4C, x50;
-    float x54, x58, x5C, x60, x64, x68;
-    unsigned char x6C, x6D;
-    KartMovement *movement;
-    float x74;
-    unsigned char x78;
-    LandingGrid *grid;
-    int x80, x84;
-    unsigned char x88;
-    virtual int Update();
-    clCGameDN();
-    virtual void Draw();
-    virtual ~clCGameDN();
-};
 
 
 struct HsdClassInfo {
@@ -401,21 +321,21 @@ clCGameDN::clCGameDN() {
     lines[1] = 0;
     lines[2] = 0;
     gauge = 0;
-    scenePos = 0;
+    introCam = 0;
     ready = 0;
-    x45 = 0;
-    x48 = 0;
-    x4C = 0;
-    x50 = 0;
-    x54 = lbl_806DADA4;
-    x58 = lbl_806DAD7C;
-    x68 = lbl_806DAD7C;
+    reached = 0;
+    endDelay = 0;
+    resultFrames = 0;
+    state = 0;
+    target = lbl_806DADA4;
+    distance = 0.0f;
+    speed = 0.0f;
     x6C = 0;
     x6D = 0;
-    movement = 0;
-    x74 = lbl_806DAD7C;
+    sim = 0;
+    launchTimer = 0.0f;
     x78 = 0;
-    x88 = 0;
+    pastGoal = 0;
     DrawManager_GetOrCreate();
     SetResourceLoadingFlag(0);
     DMAChannelManager_Init();
@@ -449,11 +369,11 @@ clCGameDN::clCGameDN() {
     fn_8023E1E4(itemSlot, 0x17, 0);
     SetPlayerCarObject(car);
     g_playerRenderObj = CarObject_GetRenderObj(car);
-    lakitu = new LakituStart("jyugemu_start.dat", 0, lbl_806DAD7C, lbl_806DAD7C, lbl_806DAD7C);
+    lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     goalCam = new ChallengeGoalCamera;
-    movement = new KartMovement(*(KartMovement *)CarObject_GetKartMovementPtr(car));
-    scenePos = new ScenePos(scene);
+    sim = new KartMovement(*(KartMovement *)CarObject_GetKartMovementPtr(car));
+    introCam = new JDCamera(scene);
     lines[0] = new GoalLine((const GoalLinePair *)lbl_803C3C60);
     lines[1] = new GoalLine((const GoalLinePair *)lbl_803C3C90);
     lines[2] = new GoalLine((const GoalLinePair *)lbl_803C3CC0);
@@ -470,19 +390,19 @@ clCGameDN::clCGameDN() {
     SetCourseScene3D(scene);
     g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
-    x5C = x60 = x64 = lbl_806DAD7C;
+    last.x = last.y = last.z = 0.0f;
     PreloadEffectResources(1);
     PreloadEffectResources(9);
     PreloadEffectResources(0xA);
     course = MiniGame_GetCourseData();
     if (course != 0) {
-        x54 = *course;
+        target = *course;
     }
-    timer = new TimerDisplay(x54);
+    timer = new TimerDisplay(target);
     gauge = new JumpGauge;
     grid = new LandingGrid("mario_coin.dat", "k_kira13.dat", &s_markerScale, s_gridX, s_gridY);
-    x80 = 0;
-    x84 = 0;
+    coinIdx = 0;
+    coinCount = 0;
     if (g_weatherSystem == 0) {
         g_weatherSystem = new WeatherSystem(1);
     }
@@ -502,9 +422,9 @@ clCGameDN::~clCGameDN() {
     }
     SetActiveCamera(0, 0);
     delete grid;
-    delete movement;
-    if (scenePos != 0) {
-        delete scenePos;
+    delete sim;
+    if (introCam != 0) {
+        delete introCam;
     }
     delete scene;
     delete lakitu;
@@ -772,44 +692,22 @@ extern "C" void fn_802124FC(LandingGrid *g) {
     }
 }
 
-#include "game/types/Vec3.h"
 
-struct JDCamera {
-    int state;
-    void *cobj;
-    Vec3 pos;
-    Vec3 vel;
-    float t;
-};
-
-struct JDTimer {
-    int value;
-    int pad4;
-    unsigned char exiting;
-    char pad9[3];
-    float slide;
-    void *sprite[7];
-};
-
-#include "game/types/JDLanding.h"
-#include "game/types/JDCoins.h"
-
-#include "game/types/JDMode.h"
 
 extern "C" {
 extern unsigned char g_raceEnded, g_lakituStartAnimDone;
 extern float g_raceTimeRemaining;
 extern WeatherSystem *g_weatherSystem;
 extern VObj *lbl_806D109C;
-extern const float lbl_806DAD70, lbl_806DAD74, lbl_806DAD7C, lbl_806DAD88, lbl_806DADA4;
+extern const float lbl_806DAD70, lbl_806DAD74, lbl_806DAD88, lbl_806DADA4;
 extern const float lbl_806DADB0, lbl_806DADD8, lbl_806DADE8, lbl_806DADEC, lbl_806DADF4;
 extern const float JumpDistanceMode_rodata_803C3CF0[14];
 void *GetRaceContextPtr();
 void ItemObjectManager_PerFrameUpdate(void *);
 
 void fn_8023E324(void *, unsigned char);
-void JumpDistanceMode_HandlePhysics(JDMode *);
-void JumpDistanceMode_UpdateGameplay(JDMode *);
+void JumpDistanceMode_HandlePhysics(clCGameDN *);
+void JumpDistanceMode_UpdateGameplay(clCGameDN *);
 void Fog_UpdateFromCourseScene3D();
 int CObj_ApplyScissor(void *, Vec3 *);
 int CObj_LoadProjMatrix(void *, Vec3 *);
@@ -927,7 +825,7 @@ static inline void UpdateIntroCamera(JDCamera *cam) {
     }
 }
 
-static inline void UpdateTimer(JDTimer *timer) {
+static inline void UpdateTimer(TimerDisplay *timer) {
     int i;
     if (timer->exiting == 1) {
         float k;
@@ -936,7 +834,7 @@ static inline void UpdateTimer(JDTimer *timer) {
         k = lbl_806DADF4;
         timer->slide += lbl_806DAD88;
         for (i = 0; i < 7; i++) {
-            SpriteHandle_SetPos(timer->sprite[i], k * timer->slide + JumpDistanceMode_rodata_803C3CF0[i * 2], JumpDistanceMode_rodata_803C3CF0[i * 2 + 1]);
+            SpriteHandle_SetPos(timer->digits[i], k * timer->slide + JumpDistanceMode_rodata_803C3CF0[i * 2], JumpDistanceMode_rodata_803C3CF0[i * 2 + 1]);
         }
     }
     {
@@ -953,14 +851,14 @@ static inline void UpdateTimer(JDTimer *timer) {
         } else if (tens != 0) {
             tensRes = tens + 0x1B73;
         }
-        SpriteLayer_SetResource(timer->sprite[1], hundredsRes);
-        SpriteLayer_SetResource(timer->sprite[2], tensRes);
-        SpriteLayer_SetResource(timer->sprite[3], ones + 0x1B73);
+        SpriteLayer_SetResource(timer->digits[1], hundredsRes);
+        SpriteLayer_SetResource(timer->digits[2], tensRes);
+        SpriteLayer_SetResource(timer->digits[3], ones + 0x1B73);
     }
     {
         int j;
-        for (j = 0; j < 7; j++, timer = (JDTimer *)((char *)timer + 4)) {
-            SpriteHandle_RecomputeCull(timer->sprite[0]);
+        for (j = 0; j < 7; j++, timer = (TimerDisplay *)((char *)timer + 4)) {
+            SpriteHandle_RecomputeCull(timer->digits[0]);
         }
     }
 }
@@ -973,66 +871,66 @@ int clCGameDN::Update() {
         ready = 1;
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
-    fn_802128F4((JumpGauge *)((JDLanding *)gauge), car);
+    fn_802128F4(gauge, car);
     fn_8023E324(itemSlot, ready);
-    JumpDistanceMode_HandlePhysics((JDMode *)this);
+    JumpDistanceMode_HandlePhysics(this);
     Fog_UpdateFromCourseScene3D();
-    UpdateIntroCamera(((JDCamera *)scenePos));
+    UpdateIntroCamera(introCam);
     LakituStart_UpdateCountdown(lakitu);
     CourseEnvironment_UpdateAndCullZones_Timed(env);
     if (g_raceEnded == 0) {
-        JumpDistanceMode_UpdateGameplay((JDMode *)this);
+        JumpDistanceMode_UpdateGameplay(this);
     }
     CObj_LoadProjMatrix(scene, &projection);
     CObj_ApplyScissor(scene, &scissor);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(projection, scissor);
-    if (IsRaceStarted() == 1 && g_raceEnded != 1 && x50 < 2 && g_raceTimeRemaining >= 0.0f) {
-        if (((JDLanding *)gauge)->slowed == 0) {
+    if (IsRaceStarted() == 1 && g_raceEnded != 1 && state < 2 && g_raceTimeRemaining >= 0.0f) {
+        if (gauge->running == 0) {
             g_raceTimeRemaining = g_raceTimeRemaining - lbl_806DAD74;
         } else {
-            g_raceTimeRemaining = g_raceTimeRemaining - lbl_806DAD74 * ((JDLanding *)gauge)->scale;
+            g_raceTimeRemaining = g_raceTimeRemaining - lbl_806DAD74 * gauge->step;
         }
         if (g_raceTimeRemaining < 0.0f) {
             g_raceTimeRemaining = 0.0f;
             g_raceEnded = 1;
         }
     }
-    fn_802124FC((LandingGrid *)((JDCoins *)grid));
+    fn_802124FC(grid);
     HudManager_SetSpeed(hud, g_raceTimeRemaining);
     fn_80253EBC(hud, lbl_806DADA4 * CarObject_CalcSpeedRatio(car));
     fn_80253EC0(hud, KartItem_GetCurrentSpeedWithBonus(car));
     HUD_FrameUpdate(hud);
-    UpdateTimer(((JDTimer *)timer));
+    UpdateTimer(timer);
     RumbleUpdate();
     TransitionEffect_Tick(getTransition());
     if (g_raceEnded == 1) {
-        if (x48 > 0) {
-            x48--;
+        if (endDelay > 0) {
+            endDelay--;
         } else {
-            if (x4C == 0) {
+            if (resultFrames == 0) {
                 float distance;
                 int ok;
 
-                if (x84 > 15) {
-                    x84 = 15;
+                if (coinCount > 15) {
+                    coinCount = 15;
                 }
-                ((JDCoins *)grid)->earned = x84 - ((JDCoins *)grid)->base;
-                SetCoinCount(x84);
+                grid->pending = coinCount - grid->next;
+                SetCoinCount(coinCount);
                 ok = fn_801231AC();
-                distance = x58;
+                distance = this->distance;
                 ok = distance >= (float)ok;
-                if (x45 != 0) {
+                if (reached != 0) {
                     HudManager_ShowChallengeResult(hud, 1, NokoNokoChallenge_CalcResultText(this, 1, ok), (int)distance);
                     KartMovement_ResetOnGoal(CarObject_GetRenderObj(car));
                 } else {
                     HudManager_ShowChallengeResult(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, ok), (int)distance);
                     KartMovement_ResetOnTimeout(CarObject_GetRenderObj(car));
                 }
-                NokoNokoChallenge_SaveResult(this, x84, x45);
+                NokoNokoChallenge_SaveResult(this, coinCount, reached);
                 {
-                    JDTimer *t = ((JDTimer *)timer);
-                    t->slide = lbl_806DAD7C;
+                    TimerDisplay *t = timer;
+                    t->slide = 0.0f;
                     t->exiting = 1;
                 }
                 Object_SetByte10_Return1(scene, 1);
@@ -1040,7 +938,7 @@ int clCGameDN::Update() {
             } else if (HudManager_ResultOverlayDone(hud)) {
                 return NokoNokoChallenge_TransitionToResult(this);
             }
-            x4C++;
+            resultFrames++;
         }
     }
     if (g_weatherSystem) {

@@ -107,13 +107,7 @@ struct BiribiriScene {
 #include "game/types/clJobRunner.h"
 
 /* The mini-game base; its key function and table live in MiniGame.c. */
-struct clCGame : clJobRunner {
-    float x4;
-    clCGame() {
-        x4 = 0.0f;
-    }
-    virtual ~clCGame();
-};
+#include "game/types/clCGame.h"
 
 /* The Biribiri land (electric gates) mini-game. */
 class clCGamePC : public clCGame {

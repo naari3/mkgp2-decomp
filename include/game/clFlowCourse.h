@@ -2,20 +2,10 @@
 #define GAME_CLFLOWCOURSE_H
 #include "game/FlowScene.h"
 
-struct CourseSprite {
-    void *vt;
-    int layer;
-    int pad_08;
-    float x, y;
-    float scaleX, scaleY, rotation, alpha;
-    char pad24[0xC];
-    CourseSprite(int, int, int);
-    CourseSprite(int, int, float, float, float, float, float, float);
-    ~CourseSprite();
-};
+#include "game/types/Sprite.h"
 
 struct CoursePulse {
-    CourseSprite *sprite;
+    Sprite *sprite;
     unsigned char active, flag;
     char pad06[2];
     int timer;
@@ -45,22 +35,22 @@ struct CourseBase {
 #endif
 };
 
-struct CourseSlot { CourseSprite *sprite; int state; };  /* same layout as CourseRow */
+struct CourseSlot { Sprite *sprite; int state; };  /* same layout as CourseRow */
 struct CourseFlow : CourseBase {
     unsigned char decided, advance, exiting, pad07;  /* decided: leave to the default next flow */
     int selection, state, timer;
     float scrollX, timeLeft;
     int reverse, nextFlow;
     CourseSlot slots[18];
-    CourseSprite *left, *right;
-    CourseSprite *pageHintA, *pageHintB;  /* hidden when only the first page (0..7) is selectable */
-    CourseSprite *cupName;                /* anim param = cup of the selection (selection / 2) */
-    CourseSprite *map;
+    Sprite *left, *right;
+    Sprite *pageHintA, *pageHintB;  /* hidden when only the first page (0..7) is selectable */
+    Sprite *cupName;                /* anim param = cup of the selection (selection / 2) */
+    Sprite *map;
     short *mapIdA, *mapIdB;
     ResCtrl preview;
-    CourseSprite *leftFrame, *rightFrame;
+    Sprite *leftFrame, *rightFrame;
     CoursePulse *pulse;
-    CourseSprite *prevArrow, *nextArrow;
+    Sprite *prevArrow, *nextArrow;
     unsigned char prevArrowShown, nextArrowShown, pad142[2];
     CourseIcon *icons[4];
     CourseBanner *banner;
@@ -81,7 +71,7 @@ struct CourseFlow : CourseBase {
 extern "C" int FlowCourse_GetCup(int);
 extern "C" void CourseBanner_Update(CourseBanner *);
 
-typedef char CourseSpriteSizeCheck[sizeof(void *) != 4 || sizeof(CourseSprite) == 0x30 ? 1 : -1];
+typedef char CourseSpriteSizeCheck[sizeof(void *) != 4 || sizeof(Sprite) == 0x30 ? 1 : -1];
 typedef char CourseIconSizeCheck[sizeof(CourseIcon) == 0x60 ? 1 : -1];
 typedef char CourseBannerSizeCheck[sizeof(CourseBanner) == 0x110 ? 1 : -1];
 typedef char CourseFlowSizeCheck[sizeof(void *) != 4 || sizeof(CourseFlow) == 0x160 ? 1 : -1];

@@ -6031,25 +6031,10 @@ game/Scene_8016EACC.cpp:
 	.text       start:0x8016EACC end:0x8016F158
 	.rodata     start:0x8036D920 end:0x8036D960
 
-game/mapeffect/EffectFA_Draw.cpp:
-	extab       start:0x80010668 end:0x80010670
-	extabindex  start:0x8002636C end:0x80026378
-	.text       start:0x8016F158 end:0x8016F584
-
-game/mapeffect/EffectFA_Update.cpp:
-	extab       start:0x80010670 end:0x80010678
-	extabindex  start:0x80026378 end:0x80026384
-	.text       start:0x8016F584 end:0x8016F9A0
-
-game/mapeffect/MapEffectFA_Dtor.c:
-	extab       start:0x80010678 end:0x80010680
-	extabindex  start:0x80026384 end:0x80026390
-	.text       start:0x8016F9A0 end:0x8016FA50
-
-game/mapeffect/EffectFA_Ctor.cpp:
-	extab       start:0x80010680 end:0x800106A8
-	extabindex  start:0x80026390 end:0x8002639C
-	.text       start:0x8016FA50 end:0x8016FC14
+game/mapeffect/MapEffectFA.cpp:
+	extab       start:0x80010668 end:0x800106A8
+	extabindex  start:0x8002636C end:0x8002639C
+	.text       start:0x8016F158 end:0x8016FC14
 	.rodata     start:0x8036D960 end:0x8036DD8C
 
 game/autodata/rodata_8036DD8C.c:

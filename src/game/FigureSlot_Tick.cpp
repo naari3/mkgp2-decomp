@@ -10,7 +10,7 @@ extern "C" unsigned char FigureSlot_Tick(FigureSlotView* self,int index) {
     if(Sprite_AdvanceAnim(slot->sprite,lbl_806D9C7C) == 1) return 1;
     switch(slot->state) {
     case 1:
-        if(!slot->sprite) slot->sprite=new FigureSprite(0x182,0,0);
+        if(!slot->sprite) slot->sprite=new Sprite(0x182,0,0);
         else Sprite_SetupAnim(slot->sprite,0x182,0,0);
         if(self->second == 0 && index == 7 && !self->unlock0)
             Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index+1].label);
@@ -27,7 +27,7 @@ extern "C" unsigned char FigureSlot_Tick(FigureSlotView* self,int index) {
         Sprite_Destroy(slot->sprite,1); slot->state=0; slot->sprite=0; return 0;
     case 5:
         if(slot->phase == 0) {
-            if(!slot->sprite) slot->sprite=new FigureSprite(0x181,0,0);
+            if(!slot->sprite) slot->sprite=new Sprite(0x181,0,0);
             else Sprite_SetupAnim(slot->sprite,0x181,0,0);
             if(self->second == 0 && index == 7 && !self->unlock0)
                 Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index+1].label);

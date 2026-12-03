@@ -238,12 +238,12 @@ static inline void SetTrackLabels(clFlowTaPlease *self, unsigned int round, int 
     Sprite_SetAnimParam(self->sprite,0x1E5B,(short)taRounds[cup][round]);
     Sprite_SetAnimParam(self->sprite,0x1AB4,(short)taSymbols[cup][round]);
 }
-inline void C8SetDigit(AnimSprite *s, int value, short *digit) { Sprite_SetAnimParam(s,*digit,(short)(value+0x1A9A)); }
+inline void C8SetDigit(Sprite *s, int value, short *digit) { Sprite_SetAnimParam(s,*digit,(short)(value+0x1A9A)); }
 clFlowTaPlease::clFlowTaPlease() : prompt(new SpritePairOwner(0x74,-1,0x1872,-1,5)), box(new C8SpriteBox) {
     SetSyncTarget(0x26);
     C8Input *input=C8GetInput();
     input->enabled=1; input->held=0; input->edge=0;
-    sprite=new AnimSprite(0x9F,0,0);
+    sprite=new Sprite(0x9F,0,0);
     flag=0; state=0; selection=-1;
     SetupBgSprites(0);
     text=new C8Text;
@@ -370,7 +370,7 @@ int clFlowTaPlease::Update() {
             float scale;
             if (badge->mode == 0) scale = badge->timer * lbl_806D9EB4;
             else scale = lbl_806D9EA8 - badge->timer * lbl_806D9EB4;
-            badge->sprite->scale = scale;
+            badge->sprite->alpha = scale;
             if (badge->timer++ == 8 && badge->mode) {
                 badge->enabled = 0;
                 badge->mode = 0;

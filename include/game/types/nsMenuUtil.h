@@ -6,15 +6,8 @@
 extern "C" void Sprite_Destroy(void *s, int flag);
 extern "C" void SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
 #include "game/types/ResCtrl.h"
-struct SpriteObj {
-    char pad0[4];
-    int mode;
-    char pad8[4];
-    float x, y, scaleX, scaleY, f1C, alpha;
-};
 #define FADETRACK_EXTERN_CTOR
 #include "game/types/FadeTrack.h"
-#define MENUNODE_SPRITE SpriteObj
 #include "game/types/clMenuNode.h"
 inline nsMenuUtil::clMenuNode::~clMenuNode() { Sprite_Destroy(sprite, 1); }
 namespace nsMenuUtil {

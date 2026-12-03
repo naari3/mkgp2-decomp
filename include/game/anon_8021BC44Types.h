@@ -137,8 +137,7 @@ struct clCSPartsTARanking : clCSPartsInerface {
 
 /* The result-screen title scene (resultscene_nm1.cpp), reached through
  * dynamic_cast from the scene factory's current scene. */
-struct clCSSceneGetTitle : clSceneInterface {
-};
+#include "game/types/clCSSceneGetTitle.h"
 
 #include "game/types/clTimerDisp.h"
 

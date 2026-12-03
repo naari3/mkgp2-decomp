@@ -294,18 +294,8 @@ extern const float lbl_806D8790;
 
 }
 
-struct clCSSceneGetTitle : clSceneInterface {
-    clCSSceneGetTitle() {
-        started = 0;
-        sub = new clCSPartsGetTitle(0, 0);
-    }
-    virtual ~clCSSceneGetTitle();
-    virtual void Destroy();
-    virtual void Update();
-    virtual void Draw();
-    unsigned char started;
-    clCSPartsGetTitle *sub;
-};
+#define CLCSSCENEGETTITLE_INLINE_CTOR
+#include "game/types/clCSSceneGetTitle.h"
 
 extern "C" {
 
@@ -385,21 +375,21 @@ extern void Sprite_SetAnimParam(void *spr, short from, short to);
 extern unsigned char g_backupData[0x2a];
 extern void ChoicePanel_PlaceTexts(ChoicePanel *o);
 
-static inline void PopupSprite_SetPos(ResultPopupSprite *s, float x, float y) {
+static inline void PopupSprite_SetPos(Sprite *s, float x, float y) {
     s->x = x;
     s->y = y;
 }
 
-static inline void PopupSprite_SetScale(ResultPopupSprite *s, float k) {
-    s->sx = k;
-    s->sy = k;
+static inline void PopupSprite_SetScale(Sprite *s, float k) {
+    s->scaleX = k;
+    s->scaleY = k;
 }
 
 static inline void PopupText_SetCol(ResultPopupText *t, unsigned int c) {
     t->color = c;
 }
 
-#define POPUP_SPR(o, i) ((ResultPopupSprite *)*PtrVec_At(&(o)->sprites, (i)))
+#define POPUP_SPR(o, i) ((Sprite *)*PtrVec_At(&(o)->sprites, (i)))
 #define POPUP_TXT(o, i) ((ResultPopupText *)*PtrVec_At(&(o)->labels, (i)))
 
 void ChoicePanel_RefreshLayout(ChoicePanel *o) ;
@@ -631,7 +621,7 @@ static inline void RSDetail_Layout(ChoicePanel *d) {
     TexMgr_SetPos(*PtrVec_At(&d->labels, 3), d->bx + d->offs[3][0], d->by + d->offs[3][1]);
     {
         float k = lbl_806D8820;
-        PopupSprite_SetPos((ResultPopupSprite *)d->cursor.s, k * (d->bx - d->ax) + d->ax, k * (d->by - d->ay) + d->ay);
+        PopupSprite_SetPos((Sprite *)d->cursor.s, k * (d->bx - d->ax) + d->ax, k * (d->by - d->ay) + d->ay);
     }
 }
 

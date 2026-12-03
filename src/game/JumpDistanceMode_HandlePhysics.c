@@ -22,9 +22,8 @@ struct Pad {
 
 #include "game/types/KartMove.h"
 struct CarObject { char pad[0x28]; KartMove *move; };
-#include "game/types/GoalPlane.h"
 
-#include "game/types/JumpDistanceMode.h"
+#include "game/types/clCGameDN.h"
 
 extern "C" {
 extern unsigned char g_raceEnded;
@@ -40,7 +39,7 @@ extern const Vec3 JumpDistanceMode_rodata_803C3D80;
 void *GetInputManager(void);
 Pad *InputMgr_GetPlayer(void *mgr, int idx);
 unsigned char IsRaceStarted(void);
-unsigned char NokoNokoChallenge_HandleBrakeInput(JumpDistanceMode *self, int brake);
+unsigned char NokoNokoChallenge_HandleBrakeInput(clCGameDN *self, int brake);
 void CarObject_ApplyInput(CarObject *car, float steer, float brake, float accel, unsigned char started);
 void CarObject_FrameUpdate(CarObject *car, int buttons);
 void *CarObject_GetRenderObj(CarObject *car);
@@ -68,13 +67,13 @@ static inline float WrapAngle(float a) {
     return a;
 }
 
-static inline unsigned char IsInFront(GoalPlane *goal, float *mtx) {
+static inline unsigned char IsInFront(GoalLine *goal, float *mtx) {
     Vec3 pos = JumpDistanceMode_rodata_803C3D80;
     Vec3 d;
 
     pos.x = mtx[3];
     pos.z = mtx[11];
-    Vec3_Subtract(&pos, goal->point, &d);
+    Vec3_Subtract(&pos, goal->pts, &d);
     return Vec3_Dot(&d, &goal->normal) > lbl_806DAD7C ? 1 : 0;
 }
 
@@ -94,10 +93,10 @@ static inline unsigned char InRect(const Rect *r, const XZ &p) {
     return 1;
 }
 
-extern "C" void JumpDistanceMode_HandlePhysics(JumpDistanceMode *self) {
+extern "C" void JumpDistanceMode_HandlePhysics(clCGameDN *self) {
     int braking;
     int buttons;
-    GoalPlane *goal;
+    GoalLine *goal;
     Pad *pad;
     float steer;
     float accel;
@@ -127,17 +126,17 @@ extern "C" void JumpDistanceMode_HandlePhysics(JumpDistanceMode *self) {
             buttons = pad->GetButton(0xE7FF);
             if (Input_IsItemButtonPressed(pad->GetButton(0xE3FF)) && RenderObj_UseItem(CarObject_GetRenderObj(self->car), 0, 0)) {
                 CarObject_ApplyDriftBoost(self->car, 5, lbl_806DADB0);
-                fn_8023E1E4(self->x1C, -1, 0);
+                fn_8023E1E4(self->itemSlot, -1, 0);
                 SetRumbleOutput(0, 0);
                 SetRumbleOutput(1, 0);
             }
         }
         CarObject_FrameUpdate(self->car, buttons);
-        KartItem_UpdateShadowBillboardAndViewport(self->car, self->x14, 0);
+        KartItem_UpdateShadowBillboardAndViewport(self->car, self->scene, 0);
     } else if (self->state == 1 || self->state == 2) {
         CarObject_ApplyInput(self->car, lbl_806DAD7C, lbl_806DAD7C, lbl_806DAD7C, 1);
         CarObject_FrameUpdate(self->car, 0);
-        KartItem_UpdateShadowBillboardAndViewport(self->car, self->x14, 0);
+        KartItem_UpdateShadowBillboardAndViewport(self->car, self->scene, 0);
     } else if (self->state == 3) {
         float heading;
 
@@ -162,7 +161,7 @@ extern "C" void JumpDistanceMode_HandlePhysics(JumpDistanceMode *self) {
         }
         CarObject_ApplyInput(self->car, steer, self->speed, lbl_806DAD7C, 1);
         CarObject_FrameUpdate(self->car, 0);
-        KartItem_UpdateShadowBillboardAndViewport(self->car, self->x14, 0);
+        KartItem_UpdateShadowBillboardAndViewport(self->car, self->scene, 0);
         if (self->speed < lbl_806DADAC) {
             self->speed += lbl_806DADCC;
         }
@@ -171,7 +170,7 @@ extern "C" void JumpDistanceMode_HandlePhysics(JumpDistanceMode *self) {
 
         goalSteer = 0.0f;
         ro = CarObject_GetRenderObj(self->car);
-        goal = self->goal;
+        goal = self->lines[2];
         if (IsInFront(goal, KartDriver_GetKartRootMtx(ro)) == 1) {
             if (g_reverseRoundFlag == 0) {
                 goalSteer = 0.0f;
@@ -187,14 +186,14 @@ extern "C" void JumpDistanceMode_HandlePhysics(JumpDistanceMode *self) {
         }
         CarObject_ApplyInput(self->car, goalSteer, self->speed > lbl_806DADAC ? lbl_806DADAC : self->speed, lbl_806DAD7C, 1);
         CarObject_FrameUpdate(self->car, 0);
-        KartItem_UpdateShadowBillboardAndViewport(self->car, self->x14, 0);
+        KartItem_UpdateShadowBillboardAndViewport(self->car, self->scene, 0);
         if (self->speed > lbl_806DAD7C) {
             self->speed -= lbl_806DADCC;
         }
     } else {
         CarObject_ApplyInput(self->car, lbl_806DAD7C, lbl_806DAD7C, lbl_806DAD7C, 1);
         CarObject_FrameUpdate(self->car, 0);
-        ChallengeGoalCamera_Update(self->camera, self->x14, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car)));
+        ChallengeGoalCamera_Update(self->goalCam, self->scene, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car)));
     }
     mtx = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car));
     {
@@ -203,7 +202,7 @@ extern "C" void JumpDistanceMode_HandlePhysics(JumpDistanceMode *self) {
         p.x = mtx[3];
         p.z = mtx[11];
         if (InRect(&JumpDistanceMode_HandlePhysics_rodata_803C3D64, p) == 1) {
-            self->reached = 1;
+            self->pastGoal = 1;
         }
     }
 }

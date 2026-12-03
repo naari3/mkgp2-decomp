@@ -2,12 +2,7 @@
 #define GAME_RESULTSCENE_PRIVATE_H
 
 /* Private ABI views for resultscene.cpp constructor-owned objects. */
-struct ResultPopupSprite {
-    int field0, layer, pad_8;
-    float x, y, sx, sy, angle, alpha;
-    char pad24[0x30 - 0x24];
-    ResultPopupSprite(int resource, int mode, int flags);
-};
+#include "game/types/Sprite.h"
 struct ResultPopupText {
     float x, y, cursorX, scaleX, scaleY, angle;
     int font;

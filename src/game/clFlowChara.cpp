@@ -5,7 +5,6 @@
 #include "game/singleton.h"
 #include "game/types/PlayerData.h"
 
-#include "game/CharaDisplayPrivate.h"
 /* Character selection constant pool, 8039AA40..8039B1F4. */
 static const float motionCurves[255] = {
     1.0f, 0.699999988079071f, 0.8999999761581421f, 0.0f, 0.0f, 500.0f, 66.66667175292969f,
@@ -94,7 +93,7 @@ void Sprite_Destroy(void*, int);
 void Sprite_SetAnimParam(void*, int, int);
 void *GetTextureByIdAndLang(int, int);
 void TexMgr_SetTexture(void*, void*, ...);
-void TexMgr_SetPos(DisplayTexture*, float, float);
+void TexMgr_SetPos(struct TexMgr*, float, float);
 int isJapanese();
 }
 /* Declaration order below is load-bearing: it decides the register colouring of the three stat loops. */
@@ -251,30 +250,8 @@ class CharaNormal {
 public:
     CharaNormal(const char*, int);
 };
-class clCSOrgKartModel {
-public:
-    virtual ~clCSOrgKartModel();
-    virtual void Draw();
-    unsigned char beforeMatrix[0x58 - 4];
-    CharaMatrix* matrix;
-    unsigned char tail[8];
-    clCSOrgKartModel(int, int, unsigned char, unsigned char);
-    void Update();
-};
-class CharaSprite {
-public:
-    int x00;
-    int layer;
-    unsigned char pad08[4];
-    float x, y;
-    float sx, sy;
-    unsigned char pad1C[4];
-    float alpha;
-    unsigned char pad24[0xC];
-    void SetPos(float px, float py) { x = px; y = py; }
-    CharaSprite(int, unsigned char, int);
-    CharaSprite(int id, int flag, float x, float y, float sx, float sy, float t, float a);
-};
+#include "game/types/clCSOrgKartModel.h"
+#include "game/types/Sprite.h"
 struct CharaInput { unsigned char pad[0x14]; int delta; };
 struct CharaJoint {
     unsigned char pad[0x14]; unsigned int flags;
@@ -296,11 +273,11 @@ public:
     unsigned char pending;          /* 0x00C */
     unsigned char padD[3];
     int frame;                      /* 0x010 */
-    CharaSprite* sprites[13];       /* 0x014 */
-    CharaSprite* leftArrow;         /* 0x048 */
-    CharaSprite* rightArrow;        /* 0x04C */
-    CharaSprite* stats[3];          /* 0x050 */
-    CharaSprite* header;            /* 0x05C */
+    Sprite* sprites[13];       /* 0x014 */
+    Sprite* leftArrow;         /* 0x048 */
+    Sprite* rightArrow;        /* 0x04C */
+    Sprite* stats[3];          /* 0x050 */
+    Sprite* header;            /* 0x05C */
     int result;                     /* 0x060 */
     unsigned char complete;         /* 0x064 */
     unsigned char display;          /* 0x065 */
@@ -340,12 +317,12 @@ void PSMTXRotRad(CharaMatrix*, int, float);
 void PSMTXTrans(CharaMatrix*, float, float, float);
 void PSMTXIdentity(CharaMatrix*);
 void PSMTXConcat(CharaMatrix*, CharaMatrix*, CharaMatrix*);
-int Sprite_AdvanceAnim(CharaSprite*, float);
-int SpriteAnim_SetFlag(CharaSprite*, unsigned char);
+int Sprite_AdvanceAnim(Sprite*, float);
+int SpriteAnim_SetFlag(Sprite*, unsigned char);
 void SetRumbleOutput(unsigned int, unsigned char);
 int FlowCaption_SetValue(int);
 void PlaySelectChangeSE();
-int SpriteAnim_IsPlaying2(CharaSprite*);
+int SpriteAnim_IsPlaying2(Sprite*);
 int FlowGuide_Close();
 int FlowCaption_Decide(int);
 int FlowCaption_Close(int);
@@ -403,7 +380,7 @@ extern void SpriteSystem_ReleaseResources(void);
 /* ------------------------------------------------------------------ */
 /* -inline deferred: the definitions below come in reverse address order. */
 extern "C" {
-void CharaSelect_SetupCharacterDisplay(CharaDisplay *self, int character);
+void CharaSelect_SetupCharacterDisplay(clFlowChara *self, int character);
 int GetFrameIdxFromVisualIdx(void *self, int visualIdx);
 void FrameSet_SetSprite(FrameSet *self, int slot, int anim, int index, float scale);
 int clFlowChara_HandleConfirm(clFlowChara *self);
@@ -451,10 +428,10 @@ clFlowChara::clFlowChara() {
     timeLeft = FLOAT_INIT_Z_DEPTH;
     complete = 0;
     display = 0;
-    leftArrow = new CharaSprite(0x9c, 1, FLOAT_ARROW_LEFT_X, FLOAT_ARROW_Y,
+    leftArrow = new Sprite(0x9c, 1, FLOAT_ARROW_LEFT_X, FLOAT_ARROW_Y,
                          FLOAT_ARROW_LEFT_SCALE_X, FLOAT_ARROW_SCALE,
                          FLOAT_SPRITE_INIT_TIME, FLOAT_FULL_ALPHA);
-    rightArrow = new CharaSprite(0x9c, 1, FLOAT_ARROW_RIGHT_X, FLOAT_ARROW_Y,
+    rightArrow = new Sprite(0x9c, 1, FLOAT_ARROW_RIGHT_X, FLOAT_ARROW_Y,
                          FLOAT_ARROW_SCALE, FLOAT_ARROW_SCALE,
                          FLOAT_SPRITE_INIT_TIME, FLOAT_FULL_ALPHA);
     stats[0] = 0;
@@ -469,7 +446,7 @@ clFlowChara::clFlowChara() {
         }
     }
     if (leftArrow != 0) {
-        CharaSprite *spr = leftArrow;
+        Sprite *spr = leftArrow;
         float x = g_tierCursorPosTable[selection][0];
         float y = g_tierCursorPosTable[selection][1];
 
@@ -478,7 +455,7 @@ clFlowChara::clFlowChara() {
         leftArrow->layer = 5;
     }
     if (rightArrow != 0) {
-        CharaSprite *spr = rightArrow;
+        Sprite *spr = rightArrow;
         float x = FLOAT_ARROW_RIGHT_OFFSET + g_tierCursorPosTable[selection][0];
         float y = g_tierCursorPosTable[selection][1];
 
@@ -648,7 +625,7 @@ int clFlowChara::Update()
             FlowCaption_Open(13, 0, soundCopy.ids[self->selection]);
         }
         if (self->frame == 22) {
-            self->header = new CharaSprite(0x16A, 1, 0);
+            self->header = new Sprite(0x16A, 1, 0);
             self->header->SetPos(lbl_806D9BA8, lbl_806D9BBC);
             g_flowHintFade = 1; g_flowHintVariant = 0;
         }
@@ -670,7 +647,7 @@ int clFlowChara::Update()
             PSMTXConcat(&scale, &self->matrix, &self->matrix);
             PSMTXConcat(&rotation, &self->matrix, &self->matrix);
             PSMTXConcat(&translation, &self->matrix, &self->matrix);
-            CharaSelect_SetupCharacterDisplay((CharaDisplay*)self, GetFrameIdxFromVisualIdx(self, self->selection));
+            CharaSelect_SetupCharacterDisplay(self, GetFrameIdxFromVisualIdx(self, self->selection));
             self->display = 1; self->pending = 1;
         }
         break;
@@ -699,7 +676,7 @@ int clFlowChara::Update()
             if (previous != self->selection) {
                 FrameSet_SetSprite((FrameSet*)self, previous, 0x168, -1, FLOAT_ARROW_SCALE);
                 FrameSet_SetSprite((FrameSet*)self, self->selection, 0x1E, -1, FLOAT_FULL_ALPHA);
-                CharaSelect_SetupCharacterDisplay((CharaDisplay*)self, GetFrameIdxFromVisualIdx(self, self->selection));
+                CharaSelect_SetupCharacterDisplay(self, GetFrameIdxFromVisualIdx(self, self->selection));
                 FlowCaption_SetValue(soundCopy.ids[self->selection]); PlaySelectChangeSE();
             if (self->leftArrow) {
                 self->leftArrow->SetPos(g_tierCursorPosTable[self->selection][0], g_tierCursorPosTable[self->selection][1]);
@@ -800,7 +777,7 @@ int clFlowChara::Update()
             Object_DriveAnimMatrix(self->alternateNormals[self->selection]);
         } else if (self->models[self->selection] && self->joint) {
             CharaMatrix* matrix = CharaJointMatrix(self->joint);
-            self->models[self->selection]->matrix = matrix;
+            self->models[self->selection]->kartMtx = matrix;
             self->models[self->selection]->Update();
         }
     }
@@ -941,7 +918,7 @@ extern "C" int GetFrameIdxFromVisualIdx(void *self, int visualIdx) {
     return frame;
 }
 
-extern "C" void CharaSelect_SetupCharacterDisplay(CharaDisplay *self, int character) {
+extern "C" void CharaSelect_SetupCharacterDisplay(clFlowChara *self, int character) {
     signed char *stat2;
     const int *cursor;
     signed char *stat3;
@@ -951,8 +928,8 @@ extern "C" void CharaSelect_SetupCharacterDisplay(CharaDisplay *self, int charac
     const int *anims;
     int i;
     int k;
-    if (character <= -1 || character >= 13) self->character = 0;
-    else self->character = character;
+    if (character <= -1 || character >= 13) self->cursor = 0;
+    else self->cursor = character;
     const float *scale = displayScale;
     clNormal3D_SetScale(self->normals[self->selection], scale[0], 0, FLOAT_FULL_ALPHA, scale[0], scale[1]);
     if (self->alternateNormals[self->selection]) {
@@ -960,16 +937,16 @@ extern "C" void CharaSelect_SetupCharacterDisplay(CharaDisplay *self, int charac
         float initialTime = FLOAT_SPRITE_INIT_TIME;
         clNormal3D_SetScale(self->alternateNormals[self->selection], fullAlpha, 0, fullAlpha, initialTime, initialTime);
     }
-    self->joint = ResolveJointByName(self->normals[self->selection], "demo_chara_kart_null_joint");
+    self->joint = (CharaJoint *)ResolveJointByName(self->normals[self->selection], "demo_chara_kart_null_joint");
     Sprite_Destroy(self->stats[0], 1);
     Sprite_Destroy(self->stats[1], 1);
     Sprite_Destroy(self->stats[2], 1);
-    self->stats[0] = new DisplaySprite(0x16B, lbl_806D9B60, lbl_806D9B64, 1);
-    self->stats[1] = new DisplaySprite(0x16B, lbl_806D9B60, lbl_806D9B68, 1);
-    self->stats[2] = new DisplaySprite(0x16B, lbl_806D9B60, lbl_806D9B6C, 1);
+    self->stats[0] = new Sprite(0x16B, 1, lbl_806D9B60, lbl_806D9B64);
+    self->stats[1] = new Sprite(0x16B, 1, lbl_806D9B60, lbl_806D9B68);
+    self->stats[2] = new Sprite(0x16B, 1, lbl_806D9B60, lbl_806D9B6C);
     anims = statAnims;
     cursor = anims;
-    stat = g_charaStatTable[self->variants[self->character]][character];
+    stat = g_charaStatTable[self->variants[self->cursor]][character];
     i = 0;
     while (i < 5 - stat[0]) { Sprite_SetAnimParam(self->stats[0], (short)*cursor, -1); ++cursor; ++i; }
     cursor2 = anims;
@@ -979,8 +956,8 @@ extern "C" void CharaSelect_SetupCharacterDisplay(CharaDisplay *self, int charac
     k = 0;
     stat3 = stat + 2;
     while (k < 5 - *stat3) { Sprite_SetAnimParam(self->stats[2], (short)*anims, -1); ++anims; ++k; }
-    TexMgr_SetTexture(self->texture, GetTextureByIdAndLang(textureIds[character] + 0x95, -1));
-    TexMgr_SetPos(self->texture, FLOAT_ARROW_RIGHT_OFFSET, lbl_806D9B74);
-    float width = isJapanese() == 0 ? lbl_806D9B78 : lbl_806D9B7C;
-    self->texture->width = width;
+    TexMgr_SetTexture(self->texMgr, GetTextureByIdAndLang(textureIds[character] + 0x95, -1));
+    TexMgr_SetPos(self->texMgr, FLOAT_ARROW_RIGHT_OFFSET, lbl_806D9B74);
+    float spacing = isJapanese() == 0 ? lbl_806D9B78 : lbl_806D9B7C;
+    self->texMgr->spacing = spacing;
 }

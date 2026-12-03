@@ -18,13 +18,11 @@ extern unsigned char lbl_806D7E8C[7];
 #include "game/types/VObj.h"
 #include "game/types/clCSModel.h"
 
-#include "game/types/VObjC.h"
 
 #include "game/types/Pad14.h"
 
 #include "game/types/VObj14.h"
 
-#include "game/types/Countdown.h"
 
 #include "game/types/LapSlot.h"
 
@@ -41,19 +39,8 @@ extern unsigned char lbl_806D7E8C[7];
 
 
 
-#include "game/types/CdHolder.h"
 
 
-inline bool Countdown_Tick(Countdown *c) {
-    if (c->delay > 0) {
-        c->delay--;
-        return 0;
-    }
-    if (c->state == 1) {
-        c->state = 2;
-    }
-    return c->state <= 0;
-}
 
 /* TOP-END */
 
@@ -169,7 +156,8 @@ struct GtItemPose *Item_GetDisplayXform(int id);
 void clCSModel_SetRotation(void *m, float x, float y, float z);
 void PreviewModel_InitLists(void);
 void clCSPartsPlatform_Spawn(void *self, int idx, int kart);
-void *clCSSceneGetTitle_Create(void);
+struct clSceneInterface;
+clSceneInterface *clCSSceneGetTitle_Create(void);
 void clStream_stop(int slot);
 void SpriteAnim_SetFlag(void *sprite, int flag);
 int PlayerData_GetCupRank(void *pd, int cc, int cup);
@@ -276,25 +264,12 @@ struct ObjPair {
     }
 };
 
-struct ResultFader {
-    char pad0[0xC];
-    float x;
-    float y;
-    char pad14[0xC];
-    float alpha;
-    char pad24[0xC];
-    ResultFader(int id, int a, int b);
-    void SetPos(float px, float py) {
-        x = px;
-        y = py;
-    }
-};
+#include "game/types/Sprite.h"
 
 #include "game/types/Pad14F.h"
 
 #include "game/types/VObj14F.h"
 
-#include "game/types/VObjCF.h"
 
 #include "game/types/clInputInterface.h"
 
@@ -433,17 +408,11 @@ static const GtVec sPumpPairPos[2] = {
 };
 extern "C" const float lbl_80363C78[3] = {0.0f, 0.0f, 0.0f};
 static const GtVec sPumpPairRot = {0.0f, 39.5f, 1.0f};
-/* Private mirror of clSceneInterface; explicit tail padding preserves MWCC layout
- * under the port ABI too. Its virtual methods follow the canonical interface. */
-#include "game/types/clSceneInterface.h"
-
-/* The title scene is another controller obtained through the scene interface.
- * This cast also places its RTTI names before the prize text pool. */
-struct clCSSceneGetTitle : public clSceneInterface {
-    virtual ~clCSSceneGetTitle();
-};
+/* The title scene, reached through dynamic_cast from the scene factory. The
+ * cast also places its RTTI names before the prize text pool. */
+#include "game/types/clCSSceneGetTitle.h"
 static inline clCSSceneGetTitle *GetTitleScene() {
-    return dynamic_cast<clCSSceneGetTitle *>((clSceneInterface *)clCSSceneGetTitle_Create());
+    return dynamic_cast<clCSSceneGetTitle *>(clCSSceneGetTitle_Create());
 }
 extern "C" const unsigned int lbl_80363CB8[4] = {
     TEXT_WORD(' ', 'g', 'o', 't'), TEXT_WORD(' ', 'a', ' ', 'p'), TEXT_WORD('r', 'i', 'z', 'e'), TEXT_WORD(' ', '!', 0, 0),
@@ -634,12 +603,12 @@ public:
     /* 0x04C */ unsigned char titleEarned;
     /* 0x04D */ unsigned char pad_04D[0x3];
     /* 0x050 */ clCSPartsConquer *titlePanel;
-    /* 0x054 */ struct VObjCF *titleScene;
+    /* 0x054 */ clCSSceneGetTitle *titleScene;
     /* 0x058 */ unsigned char titleSceneStarted;
     /* 0x059 */ unsigned char pad_059[0x3];
     /* 0x05C */ float titleFade;
     float portraitAlpha;
-    /* 0x064 */ struct ResultFader *itemFader;
+    /* 0x064 */ Sprite *itemFader;      /* the item name sprite */
     /* 0x068 */ struct ObjTrio *itemTrio;
     /* 0x06C */ struct ObjPair *pumpPair;
     /* 0x070 */ unsigned char titleChanged;
@@ -790,7 +759,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     clearedCupLabel = -1;
     titleEarned = 0;
     titlePanel = 0;
-    titleScene = (VObjCF *)GetTitleScene();
+    titleScene = GetTitleScene();
     titleSceneStarted = 0;
     titleFade = 0.0f;
     portraitAlpha = 0.0f;
@@ -893,10 +862,10 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     itemFader = 0;
     if (item != 0) {
         if (playerActive == 1) {
-            itemFader = new ResultFader(0x40, 1, 0);
+            itemFader = new Sprite(0x40, 1, 0);
             itemFader->SetPos(113.0f, 374.0f);
         } else {
-            itemFader = new ResultFader(0x41, 1, 0);
+            itemFader = new Sprite(0x41, 1, 0);
             itemFader->SetPos(320.0f, 373.0f);
         }
         itemFader->alpha = 0.0f;
@@ -952,7 +921,7 @@ clCSSceneAccolade::~clCSSceneAccolade() {
             delete self->titlePanel;
         }
         if (self->titleScene != 0) {
-            self->titleScene->vC();
+            self->titleScene->Destroy();
         }
         DestroyRumbleController();
         SpriteHandle_ResetAll();
@@ -1184,8 +1153,8 @@ void clCSSceneAccolade::Update() {
         self->resultStage->Update();
         self->resultStage->Draw();
         self->titleFade = lbl_806D7E4C * self->t / lbl_806D7E40;
-        self->titleScene->v10();
-        self->titleScene->v14();
+        self->titleScene->Update();
+        self->titleScene->Draw();
         if (self->t >= lbl_806D7E40) {
             self->state = 9;
             self->t = lbl_806D7E30;
@@ -1194,9 +1163,9 @@ void clCSSceneAccolade::Update() {
     case 9:
         self->resultStage->Update();
         self->resultStage->Draw();
-        self->titleScene->v10();
-        self->titleScene->v14();
-        if (self->titleScene->f4 == 1) {
+        self->titleScene->Update();
+        self->titleScene->Draw();
+        if (self->titleScene->done == 1) {
             DrawScreenFill(7, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, lbl_806D7E2C);
             self->state = 18;
             self->done = 1;
@@ -1206,8 +1175,8 @@ void clCSSceneAccolade::Update() {
     case 10:
         self->resultStage->Update();
         self->resultStage->Draw();
-        self->titleScene->v10();
-        self->titleScene->v14();
+        self->titleScene->Update();
+        self->titleScene->Draw();
         if (self->t >= lbl_806D7E50) {
             self->state = 18;
             self->done = 1;
@@ -1283,8 +1252,8 @@ void clCSSceneAccolade::Update() {
         self->resultStage->Update();
         self->resultStage->Draw();
         if (self->titleSceneStarted != 0) {
-            self->titleScene->v10();
-            self->titleScene->v14();
+            self->titleScene->Update();
+            self->titleScene->Draw();
         }
         DrawScreenFill(7, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, self->t / lbl_806D7E40);
         if (self->t >= lbl_806D7E40) {

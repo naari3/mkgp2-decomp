@@ -7,40 +7,7 @@
 #include "game/types/XZ.h"
 #include "game/types/Rect.h"
 
-struct CarObject;
-#include "game/types/GoalPlane.h"
-#include "game/types/JDLanding.h"
-#include "game/types/JDCoins.h"
-
-struct JDMode {
-    void *vtbl;
-    int x4;
-    CarObject *car;
-    char padC[0x20];
-    int *display;
-    GoalPlane *goal;
-    GoalPlane *goal2;
-    int x38;
-    JDLanding *landing;
-    int *camState;
-    unsigned char active;
-    unsigned char reached;
-    char pad46[2];
-    int endDelay;
-    int x4C;
-    int state;
-    float target;
-    float distance;
-    Vec3 last;
-    float speed;
-    char pad6C[8];
-    float x74;
-    int x78;
-    JDCoins *coins;
-    int coinIdx;
-    int coinCount;
-    unsigned char pastGoal;
-};
+#include "game/types/clCGameDN.h"
 
 extern "C" {
 extern unsigned char g_raceEnded;
@@ -60,7 +27,7 @@ unsigned char Terrain_GetGroundHeight(Vec3 *pos, float *height, int a, int b);
 unsigned char SoundMgr_IsActive(int id);
 void SoundMgr_PlaySE(int id);
 void SoundMgr_SetVolumeScale(int id, float v);
-void JumpDistanceMode_PredictLanding(JDMode *self);
+void JumpDistanceMode_PredictLanding(clCGameDN *self);
 struct CoinStep { int threshold; int coins; };
 struct CoinTable { CoinStep *steps; };
 CoinTable *NokoNokoChallenge_GetCoinDivisor(void);
@@ -80,13 +47,13 @@ static inline float JD_sqrtf(float x) {
     return x;
 }
 
-static inline unsigned char IsInFront(GoalPlane *goal, float *mtx) {
+static inline unsigned char IsInFront(GoalLine *goal, float *mtx) {
     Vec3 pos = JumpDistanceMode_rodata_803C3D80;
     Vec3 d;
 
     pos.x = mtx[3];
     pos.z = mtx[11];
-    Vec3_Subtract(&pos, goal->point, &d);
+    Vec3_Subtract(&pos, goal->pts, &d);
     return Vec3_Dot(&d, &goal->normal) > lbl_806DAD7C ? 1 : 0;
 }
 
@@ -114,25 +81,25 @@ static inline unsigned char InStartZone(float *mtx) {
     return InRect(&JumpDistanceMode_UpdateGameplay_rodata_803C3D54, p);
 }
 
-static inline unsigned char IsLeaving(JDMode *self) {
+static inline unsigned char IsLeaving(clCGameDN *self) {
     void *ro = CarObject_GetRenderObj(self->car);
-    GoalPlane *goal = self->goal;
+    GoalLine *goal = self->lines[0];
 
     return InStartZone(KartDriver_GetKartRootMtx(ro)) == 0 ? 1 : (Vec3_Dot(KartMovement_GetVelocityPtr(ro), &goal->normal) < lbl_806DAD7C ? 1 : 0);
 }
 
-static inline void CheckTakeoff(JDMode *self) {
+static inline void CheckTakeoff(clCGameDN *self) {
     void *ro;
-    GoalPlane *goal;
+    GoalLine *goal;
 
     if (self->pastGoal == 0) {
         ro = CarObject_GetRenderObj(self->car);
-        goal = self->goal;
+        goal = self->lines[0];
         if (IsInFront(goal, KartDriver_GetKartRootMtx(ro)) == 1) {
             if (InStartZone(KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car))) == 1) {
                 self->speed = KartMovement_GetVelocityMagnitude(CarObject_GetRenderObj(self->car));
                 JumpDistanceMode_PredictLanding(self);
-                *self->camState = 2;
+                self->introCam->state = 2;
                 self->state = 2;
             }
         }
@@ -143,12 +110,12 @@ static inline float DistXZ(const Vec3 *a, const Vec3 *b) {
     return JD_sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
 }
 
-static inline unsigned char AddDistance(JDMode *self) {
+static inline unsigned char AddDistance(clCGameDN *self) {
     float *mtx = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car));
     Vec3 pos;
     float len;
     int shown;
-    int *display;
+    TimerDisplay *display;
     CoinTable *tbl;
 
     pos.x = mtx[3];
@@ -157,23 +124,23 @@ static inline unsigned char AddDistance(JDMode *self) {
     len = DistXZ(&pos, &self->last);
     self->distance += lbl_806DADA0 * len / lbl_806DADA4;
     self->last = pos;
-    display = self->display;
+    display = self->timer;
     shown = (int)self->distance;
-    if (*display != shown) {
+    if (display->value != shown) {
         SoundMgr_PlaySE(0x1B);
     }
-    *display = shown;
+    display->value = shown;
     tbl = NokoNokoChallenge_GetCoinDivisor();
     if ((int)self->distance >= tbl->steps[self->coinIdx].threshold && tbl->steps[self->coinIdx].coins > 0) {
         self->coinCount = tbl->steps[self->coinIdx].coins;
-        self->coins->earned = self->coinCount - self->coins->base;
+        self->grid->pending = self->coinCount - self->grid->next;
         self->coinIdx++;
         return 1;
     }
     return 0;
 }
 
-extern "C" void JumpDistanceMode_UpdateGameplay(JDMode *self) {
+extern "C" void JumpDistanceMode_UpdateGameplay(clCGameDN *self) {
     switch (self->state) {
     case 0:
         if (CarObject_IsAirborne(self->car) == 1) {
@@ -188,34 +155,34 @@ extern "C" void JumpDistanceMode_UpdateGameplay(JDMode *self) {
                 ground = lbl_806DAD7C;
                 Terrain_GetGroundHeight(&pos, &ground, 0, 0);
                 if (pos.y - ground >= lbl_806DADA8) {
-                    JDLanding *landing;
+                    JumpGauge *landing;
 
                     self->last = pos;
-                    landing = self->landing;
+                    landing = self->gauge;
                     if (SoundMgr_IsActive(0x42) == 0) {
                         SoundMgr_PlaySE(0x42);
                         SoundMgr_SetVolumeScale(0x42, lbl_806DADAC);
                     }
-                    landing->active = 1;
-                    landing->x4 = landing->x8;
-                    *self->camState = 1;
+                    landing->start = 1;
+                    landing->count = landing->div;
+                    self->introCam->state = 1;
                     self->state = 1;
-                    self->x74 = lbl_806DAD74;
+                    self->launchTimer = lbl_806DAD74;
                 }
             }
         } else {
             {
             void *ro;
-            GoalPlane *goal;
+            GoalLine *goal;
         
             if (self->pastGoal == 0) {
                 ro = CarObject_GetRenderObj(self->car);
-                goal = self->goal;
+                goal = self->lines[0];
                 if (IsInFront(goal, KartDriver_GetKartRootMtx(ro)) == 1) {
                     if (InStartZone(KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car))) == 1) {
                         self->speed = KartMovement_GetVelocityMagnitude(CarObject_GetRenderObj(self->car));
                         JumpDistanceMode_PredictLanding(self);
-                        *self->camState = 2;
+                        self->introCam->state = 2;
                         self->state = 2;
                     }
                 }
@@ -225,24 +192,24 @@ extern "C" void JumpDistanceMode_UpdateGameplay(JDMode *self) {
         break;
     case 1:
         AddDistance(self);
-        self->x74 += lbl_806DAD74;
-        if (self->landing->slowed == 0) {
-            *self->camState = 0;
-            self->x74 = lbl_806DAD7C;
+        self->launchTimer += lbl_806DAD74;
+        if (self->gauge->running == 0) {
+            self->introCam->state = 0;
+            self->launchTimer = lbl_806DAD7C;
             self->state = 0;
         }
         {
     void *ro;
-    GoalPlane *goal;
+    GoalLine *goal;
 
     if (self->pastGoal == 0) {
         ro = CarObject_GetRenderObj(self->car);
-        goal = self->goal;
+        goal = self->lines[0];
         if (IsInFront(goal, KartDriver_GetKartRootMtx(ro)) == 1) {
             if (InStartZone(KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car))) == 1) {
                 self->speed = KartMovement_GetVelocityMagnitude(CarObject_GetRenderObj(self->car));
                 JumpDistanceMode_PredictLanding(self);
-                *self->camState = 2;
+                self->introCam->state = 2;
                 self->state = 2;
             }
         }
@@ -252,14 +219,14 @@ extern "C" void JumpDistanceMode_UpdateGameplay(JDMode *self) {
     case 2:
         if (CarObject_IsAirborne(self->car) == 0) {
             self->state = 3;
-            *self->camState = 4;
+            self->introCam->state = 4;
             break;
         }
         AddDistance(self);
         break;
     case 3: {
         void *ro = CarObject_GetRenderObj(self->car);
-        GoalPlane *goal = self->goal2;
+        GoalLine *goal = self->lines[1];
 
         if (IsInFront(goal, KartDriver_GetKartRootMtx(ro)) == 1) {
             self->state = 4;
@@ -268,7 +235,7 @@ extern "C" void JumpDistanceMode_UpdateGameplay(JDMode *self) {
     }
     case 4:
         if (lbl_806DAD7C == KartMovement_GetVelocityMagnitude(CarObject_GetRenderObj(self->car))) {
-            *self->camState = 0;
+            self->introCam->state = 0;
             g_raceEnded = 1;
             self->reached = 1;
             if (IsCardValid() == 0) {

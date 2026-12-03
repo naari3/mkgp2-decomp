@@ -69,12 +69,6 @@ struct clCSPartsAppearGhost : clCSPartsMsgWindow {
 
 
 
-inline bool Countdown_IsDone(Countdown *c) {
-    if (c->delay > 0) {
-        return 0;
-    }
-    return c->state <= 0;
-}
 
 #include "game/types/TaEntry.h"
 
@@ -179,7 +173,7 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
         digits[i]->SetLayer(ly);
         digits[i]->Start();
     }
-    text = new CountText(ly, 0);
+    text = (clCTaskInterface *)new CountText(ly, 0);
     gauge = new clCSPartsResultStage;
     f64 = 0;
     gauge->SetLayer(ly);
@@ -196,7 +190,7 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
 clCSResultTA::~clCSResultTA() {
     int i;
     StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
-    if (text != 0) ((VObjC *)text)->vC();
+    if (text != 0) text->Finish();
     delete gauge;
     SpritePairOwner_dtor(box, 1);
     if (ghostMsg != 0) delete ghostMsg;
@@ -335,8 +329,8 @@ void clCSResultTA::Update() {
     }
     SpritePairOwner_Tick(self->box);
     if (self->text != 0) {
-        if (Countdown_IsDone((Countdown *)self->text)) {
-            ((VObjC *)self->text)->v10();
+        if (self->text->CanUpdate()) {
+            self->text->Update();
         }
     }
     if (self->ghostMsg != 0) {
@@ -348,8 +342,8 @@ void clCSResultTA::Update() {
 void clCSResultTA::Draw() {
     SpritePairOwner_Draw(box);
     if (text != 0) {
-        if (Countdown_Tick((Countdown *)text)) {
-            ((VObjC *)text)->v14();
+        if (text->CanDraw()) {
+            text->Draw();
         }
     }
     if (ghostMsg != 0) {

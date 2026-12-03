@@ -1,10 +1,10 @@
 #ifndef GAME_TYPES_REFILLGROUP_H
 #define GAME_TYPES_REFILLGROUP_H
 
-#include "game/types/RefillSprite.h"
+#include "game/types/Sprite.h"
 
 typedef struct RefillGroup {
-    RefillSprite *sprite;
+    Sprite *sprite;
 } RefillGroup;
 
 #endif /* GAME_TYPES_REFILLGROUP_H */

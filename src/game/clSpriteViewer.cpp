@@ -7,12 +7,12 @@
 
 extern "C" {
 void Frame_SetClearColor(int, int, int, int);
-void SpriteAnim_SetFlag(BrowserSprite *, int);
-void Sprite_Destroy(BrowserSprite *, int);
-int SpriteAnim_Release(BrowserSprite *);
-int SpriteAnim_Load(BrowserSprite *, int, int, short *);
+void SpriteAnim_SetFlag(Sprite *, int);
+void Sprite_Destroy(Sprite *, int);
+int SpriteAnim_Release(Sprite *);
+int SpriteAnim_Load(Sprite *, int, int, short *);
 void SprSlot_ClearAll();
-void Sprite_AdvanceAnim(BrowserSprite *, float);
+void Sprite_AdvanceAnim(Sprite *, float);
 const char *ResourceTable_GetFilePathPtr(int entry);
 const char *fn_801228D4(int entry);
 extern const float lbl_806DA058, lbl_806DA068, lbl_806DA06C, lbl_806DA070, lbl_806DA074, lbl_806DA078, lbl_806DA07C;
@@ -23,21 +23,12 @@ extern const double lbl_806DA060;
  * the factory write the value. */
 short lbl_806CFEA8[2] = {0, -1};
 
-struct ViewerSprite {
-    char pad0[0xC];
-    float x;
-    float y;
-    char pad14[0x1C];
-
-    ViewerSprite(int anim, int loop, short *arg);
-};
-
 struct clSpriteViewer : clJobRunner {
     virtual int Update();
     virtual void Draw();
     virtual ~clSpriteViewer();
     int resource;
-    BrowserSprite *sprite;
+    Sprite *sprite;
     int repeat;
 
     clSpriteViewer() {
@@ -45,7 +36,7 @@ struct clSpriteViewer : clJobRunner {
         resource = 0;
         repeat = 0;
         lbl_806CFEA8[0] = resource;
-        sprite = (BrowserSprite *)new ViewerSprite(0x1EB, 1, lbl_806CFEA8);
+        sprite = new Sprite(0x1EB, 1, lbl_806CFEA8);
         sprite->SetPos(lbl_806DA07C, lbl_806DA07C);
         SpriteAnim_SetFlag(sprite, 1);
     }

@@ -74,12 +74,7 @@ struct SuikaSlot {
 };
 
 #include "game/types/clJobRunner.h"
-extern "C" const float lbl_806D72B8;
-struct clCGame : clJobRunner {
-    float phase;
-    clCGame() { phase = lbl_806D72B8; }
-    virtual ~clCGame();
-};
+#include "game/types/clCGame.h"
 struct clCamera; struct clShadow;
 struct clCGameMR : clCGame {
     virtual int Update();

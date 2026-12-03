@@ -563,13 +563,7 @@ struct KartDriver {
     char pad308[0x384 - 0x308];
     KartDriver(int disp, int chara, void *start, int a, int b, int c);
 };
-struct clCGame : clJobRunner {
-    float x4;
-    clCGame() {
-        x4 = lbl_806D7150;
-    }
-    virtual ~clCGame();
-};
+#include "game/types/clCGame.h"
 /* Koopa coin challenge (MiniGame). The destructor is declared first, so it
  * is the key function: see the note at its definition. */
 /* The coins shot out of a hit (seven trail points each). */

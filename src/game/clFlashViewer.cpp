@@ -1,12 +1,11 @@
 /* clFlashViewer: sprite animation browser, original deferred translation unit. */
 #include "game/SpriteBrowser_private.h"
-#include "game/types/SpriteObj.h"
 #include "game/types/clJobRunner.h"
 
 extern "C" {
 void Frame_SetClearColor(int, int, int, int);
-void SpriteAnim_SetFlag(BrowserSprite *, int);
-void Sprite_Destroy(BrowserSprite *, int);
+void SpriteAnim_SetFlag(Sprite *, int);
+void Sprite_Destroy(Sprite *, int);
 extern const float lbl_806DA034, lbl_806DA038;
 }
 
@@ -17,13 +16,13 @@ struct clFlashViewer : clJobRunner {
     int animation;
     int repeat;
     int pad_C;
-    BrowserSprite *sprite;
+    Sprite *sprite;
 
     clFlashViewer() {
         Frame_SetClearColor(0, 0x8F, 0, 0);
         animation = 0;
         repeat = 0;
-        sprite = (BrowserSprite *)new SpriteObj(0, 1, 0);
+        sprite = new Sprite(0, 1, 0);
         SpriteAnim_SetFlag(sprite, 1);
         sprite->SetPos(lbl_806DA034, lbl_806DA038);
     }
@@ -40,10 +39,10 @@ clFlashViewer::~clFlashViewer() {
 extern "C" {
 extern const float lbl_806DA030, lbl_806DA03C, lbl_806DA040, lbl_806DA050;
 extern const double lbl_806DA048;
-void Sprite_SetupAnim(BrowserSprite *, int, int, int);
-void SpriteAnim_SetFlag(BrowserSprite *, int);
+void Sprite_SetupAnim(Sprite *, int, int, int);
+void SpriteAnim_SetFlag(Sprite *, int);
 void SprSlot_ClearAll();
-void Sprite_AdvanceAnim(BrowserSprite *, float);
+void Sprite_AdvanceAnim(Sprite *, float);
 }
 
 int clFlashViewer::Update() {
@@ -113,11 +112,11 @@ extern const float lbl_806DA030, lbl_806DA034, lbl_806DA038, lbl_806DA03C;
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
 void OverlayText(int, int, int, const char *, ...);
-int SpriteAnim_GetName(BrowserSprite *);
-float SpriteAnim_GetLength(BrowserSprite *);
-float SpriteAnim_GetTime(BrowserSprite *);
-unsigned char SpriteAnim_IsLooping(BrowserSprite *);
-void SpriteAnim_Draw(BrowserSprite *);
+int SpriteAnim_GetName(Sprite *);
+float SpriteAnim_GetLength(Sprite *);
+float SpriteAnim_GetTime(Sprite *);
+unsigned char SpriteAnim_IsLooping(Sprite *);
+void SpriteAnim_Draw(Sprite *);
 void SpriteHandle_DrawAllLayersThunk1();
 }
 void clFlashViewer::Draw() {

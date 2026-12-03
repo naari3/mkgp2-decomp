@@ -327,7 +327,7 @@ void clCSPartsChallenge::DrawTitle(float a) {
     TexMgr tm;
     TexMgr_SetAlign(&tm, 1);
     TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x55, -1), Cup_GetName(cup, -1));
-    tm.fade = -2.0f;
+    tm.spacing = -2.0f;
     TexMgr_SetPos(&tm, 320.0f, 340.0f);
     alpha = (int)(255.0f * a);
     color = alpha | 0xFFFFFF00;
@@ -337,7 +337,7 @@ void clCSPartsChallenge::DrawTitle(float a) {
     TexMgr_SetAlign(&tm, 0);
     TexMgr_ApplyAlign(&tm);
     tm.mode = 1;
-    tm.fade = -3.0f;
+    tm.spacing = -3.0f;
     if (isJapanese() == 0) {
         sprintf(buf, lbl_806D780C, GetTextureByIdAndLang(0x56, -1), GetTextureByIdAndLang(0x57, -1),
                 GetTextureByIdAndLang(0x58, -1));
@@ -411,9 +411,9 @@ void clCSPartsChallenge::DrawCaption(float a) {
         TexMgr_SetPos(&t0, 330.0f, 340.0f);
         TexMgr_SetPos(&t1, 330.0f, 374.0f);
         TexMgr_SetPos(&t2, 0.0f, 0.0f);
-        t0.fade = -4.0f;
-        t1.fade = -4.0f;
-        t2.fade = -2.0f;
+        t0.spacing = -4.0f;
+        t1.spacing = -4.0f;
+        t2.spacing = -2.0f;
     } else if (IsCardValid() == 1) {
         TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
         TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1));

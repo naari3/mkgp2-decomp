@@ -17,7 +17,7 @@ public:
     unsigned char ghostAppeared;
     float time;
     float f30;
-    CountText *text;
+    clCTaskInterface *text; /* the goal logo, clCSPartsGoal */
     clCSParts *gauge;      /* clCSPartsResultStage */
     clCSParts *digits[9];  /* clCSPartsResultTimeNum */
     clCSPartsAppearGhost *ghostMsg;

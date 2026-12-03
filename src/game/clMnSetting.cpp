@@ -25,7 +25,7 @@ extern "C" int MenuInput_GetDir(void) {
 }
 void clMnCardInfo::Init() {
     int i, j;
-    x4 = 0;
+    checkCount = 0;
     x8 = 0;
     xc = 0;
     for (i = 0; i < 6; i++) {
@@ -67,9 +67,9 @@ void clMnCardInfo::Init() {
     chara = 0;
 }
 void clMnCardInfo::IncCardCheckCount() {
-    int prev = x4;
-    x4 = prev + 1;
-    DebugPrintf("clMnCardInfo::incCardCheckCount() %d->%d\n", prev, x4);
+    int prev = checkCount;
+    checkCount = prev + 1;
+    DebugPrintf("clMnCardInfo::incCardCheckCount() %d->%d\n", prev, checkCount);
 }
 void clMnCardInfo::Reset() {}
 void clMnCardInfo::CopyName(void *dst) { wcsncpy(dst, name, 5); }

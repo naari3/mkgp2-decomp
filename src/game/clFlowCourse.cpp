@@ -104,7 +104,7 @@ short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 }
 extern "C" {
 extern int g_gameMode;
-void SpriteAnim_Draw(CourseSprite *s);
+void SpriteAnim_Draw(Sprite *s);
 void SpriteHandle_DrawOnce(void *ctrl, int layer);
 }
 #include "game/clFlowCourse_Update_private.h"
@@ -194,29 +194,29 @@ static inline void CourseRows_SetState(CourseFlow *a0, int a1, int a2) { ((void 
 static inline void CourseRows_Advance(CourseFlow *a0, int a1) { ((void (*)(CourseFlow *, int))&course_rows::CourseRows_Advance)(a0, a1); }
 #endif
 #ifdef __MWERKS__
-void Sprite_SetAnimParam(CourseSprite *, int, short);
+void Sprite_SetAnimParam(Sprite *, int, short);
 #else /* this namespace declares Sprite_SetAnimParam with other types: a view of the same object */
-static inline void Sprite_SetAnimParam(CourseSprite * a0, int a1, short a2) { ((void (*)(CourseSprite *, int, short))&course_rows::Sprite_SetAnimParam)(a0, a1, a2); }
+static inline void Sprite_SetAnimParam(Sprite * a0, int a1, short a2) { ((void (*)(Sprite *, int, short))&course_rows::Sprite_SetAnimParam)(a0, a1, a2); }
 #endif
 #ifdef __MWERKS__
-void Sprite_SetupAnim(CourseSprite *, int, int, int);
+void Sprite_SetupAnim(Sprite *, int, int, int);
 #else /* this namespace declares Sprite_SetupAnim with other types: a view of the same object */
-static inline void Sprite_SetupAnim(CourseSprite * a0, int a1, int a2, int a3) { ((void (*)(CourseSprite *, int, int, int))&course_rows::Sprite_SetupAnim)(a0, a1, a2, a3); }
+static inline void Sprite_SetupAnim(Sprite * a0, int a1, int a2, int a3) { ((void (*)(Sprite *, int, int, int))&course_rows::Sprite_SetupAnim)(a0, a1, a2, a3); }
 #endif
 #ifdef __MWERKS__
-unsigned char Sprite_AdvanceAnim(CourseSprite *, float);
+unsigned char Sprite_AdvanceAnim(Sprite *, float);
 #else /* this namespace declares Sprite_AdvanceAnim with other types: a view of the same object */
-static inline unsigned char Sprite_AdvanceAnim(CourseSprite * a0, float a1) { return (unsigned char)((unsigned char (*)(CourseSprite *, float))&course_rows::Sprite_AdvanceAnim)(a0, a1); }
+static inline unsigned char Sprite_AdvanceAnim(Sprite * a0, float a1) { return (unsigned char)((unsigned char (*)(Sprite *, float))&course_rows::Sprite_AdvanceAnim)(a0, a1); }
 #endif
 #ifdef __MWERKS__
-void SpriteAnim_Preload(CourseSprite *);
+void SpriteAnim_Preload(Sprite *);
 #else /* this namespace declares SpriteAnim_Preload with other types: a view of the same object */
-static inline void SpriteAnim_Preload(CourseSprite * a0) { ((void (*)(CourseSprite *))&course_rows::SpriteAnim_Preload)(a0); }
+static inline void SpriteAnim_Preload(Sprite * a0) { ((void (*)(Sprite *))&course_rows::SpriteAnim_Preload)(a0); }
 #endif
 #ifdef __MWERKS__
-void SpriteAnim_SetFlag(CourseSprite *, int);
+void SpriteAnim_SetFlag(Sprite *, int);
 #else /* this namespace declares SpriteAnim_SetFlag with other types: a view of the same object */
-static inline void SpriteAnim_SetFlag(CourseSprite * a0, int a1) { ((void (*)(CourseSprite *, int))&course_rows::SpriteAnim_SetFlag)(a0, a1); }
+static inline void SpriteAnim_SetFlag(Sprite * a0, int a1) { ((void (*)(Sprite *, int))&course_rows::SpriteAnim_SetFlag)(a0, a1); }
 #endif
 #ifdef __MWERKS__
 void ResCtrl_Clear(ResCtrl *);
@@ -244,7 +244,7 @@ static inline InputState *CourseInput() {
     return SINGLETON_INSTANCE(g_pInputState);
 }
 
-static inline void SetSpritePosition(CourseSprite *sprite, float x, float y) {
+static inline void SetSpritePosition(Sprite *sprite, float x, float y) {
     sprite->x = x;
     sprite->y = y;
 }
@@ -277,7 +277,7 @@ static inline void UpdateArrows(CourseFlow *self, const ArrowLayout *arrows) {
         float x = arrows[self->selection].x;
         y = arrows[self->selection].y;
         SetSpritePosition(self->prevArrow, x, y);
-        self->prevArrow->rotation = arrows[self->selection].angle;
+        self->prevArrow->rot = arrows[self->selection].angle;
         if (self->selection != 0) self->prevArrowShown = 1;
     }
     self->nextArrowShown = 0;
@@ -286,7 +286,7 @@ static inline void UpdateArrows(CourseFlow *self, const ArrowLayout *arrows) {
         float x = arrows[self->selection].x2;
         y = arrows[self->selection].y2;
         SetSpritePosition(self->nextArrow, x, y);
-        self->nextArrow->rotation = arrows[self->selection].angle2;
+        self->nextArrow->rot = arrows[self->selection].angle2;
         if (self->selection != 15) self->nextArrowShown = 1;
         if (self->firstHalfOnly == 1 && self->selection == 7) self->nextArrowShown = 0;
     }
@@ -334,7 +334,7 @@ unsigned char PCBComm_PackAndTriggerCardSnapshot();
 void DebugPrintf(const char *, ...);
 void PreloadResource(int);
 void SetSyncTarget(int);
-short *SpriteAnim_FindParam(CourseSprite *, int);
+short *SpriteAnim_FindParam(Sprite *, int);
 #ifdef __MWERKS__
 void ResCtrl_Clear(ResCtrl *);
 #else /* declared above as ResCtrl_Clear(void *): a view of the same function */
@@ -347,7 +347,7 @@ int SetupBgSprites(unsigned char);
 void InitRumbleController(int);
 }
 
-static inline void FlowSetSpritePosition(CourseSprite *sprite, float x, float y) {
+static inline void FlowSetSpritePosition(Sprite *sprite, float x, float y) {
     sprite->x = x;
     sprite->y = y;
 }
@@ -368,7 +368,7 @@ static inline int FlowCourseCup(int i) {
 
 inline CoursePulse::CoursePulse() {
     active = 0; flag = 0; timer = 0;
-    sprite = new CourseSprite(0x9E, 1, (394.0f), (394.0f),
+    sprite = new Sprite(0x9E, 1, (394.0f), (394.0f),
         (CourseOne), (CourseOne), (CourseZero), (CourseZero));
 }
 inline CourseIcon::CourseIcon(int n) {
@@ -429,13 +429,13 @@ CourseFlow::CourseFlow() {
     for (int i = 0; i < 18; i++) { slots[i].sprite = 0; slots[i].state = 0; }
     decided = 0; selection = 0; reverse = 0; nextFlow = -1;
     state = 0; advance = 0; timer = 0; scrollX = (CourseZero);
-    left = new CourseSprite(0x24, 1, 0);
-    right = new CourseSprite(0x27, 1, 0);
+    left = new Sprite(0x24, 1, 0);
+    right = new Sprite(0x27, 1, 0);
     cupName = 0; exiting = 0; pageHintA = 0; pageHintB = 0;
     selected = 0; centerSelected = 0; firstHalfOnly = 0; timeLeft = (2e+01f);
     FlowSetSpritePosition(left, (3.2e+02f), (213.0f));
     FlowSetSpritePosition(right, (9.6e+02f), (213.0f));
-    map = new CourseSprite(0x17F, 1, (92.0f), (383.0f),
+    map = new Sprite(0x17F, 1, (92.0f), (383.0f),
         (0.6f), (0.6f), (CourseZero), (CourseZero));
     mapIdA = SpriteAnim_FindParam(map, 0x1777);
     mapIdB = SpriteAnim_FindParam(map, 0x1780);
@@ -448,16 +448,16 @@ CourseFlow::CourseFlow() {
     preview.resId = GetCourseShortIdByCupAndMirror(FlowCourseCup(cup), sel % 2);
     preview.Show((CoursePreviewX), (CoursePreviewY), (CourseOne));
     preview.SetColor(0xFFFFFF00);
-    leftFrame = new CourseSprite(0x16E, 1, (3.1e+02f), (215.0f),
+    leftFrame = new Sprite(0x16E, 1, (3.1e+02f), (215.0f),
         (CourseOne), (CourseOne), (CourseZero), (CourseZero));
-    rightFrame = new CourseSprite(0x170, 1, (9.6e+02f), (215.0f),
+    rightFrame = new Sprite(0x170, 1, (9.6e+02f), (215.0f),
         (CourseOne), (CourseOne), (CourseZero), (CourseOne));
     pulse = new CoursePulse;
     pulse->sprite->x = (418.0f);
     pulse->sprite->layer = 5;
-    prevArrow = new CourseSprite(0x9C, 1, (CourseZero), (CourseZero),
+    prevArrow = new Sprite(0x9C, 1, (CourseZero), (CourseZero),
         (0.7f), (0.7f), (CourseZero), (CourseOne));
-    nextArrow = new CourseSprite(0x9C, 1, (CourseZero), (CourseZero),
+    nextArrow = new Sprite(0x9C, 1, (CourseZero), (CourseZero),
         (0.7f), (0.7f), (CourseZero), (CourseOne));
     prevArrowShown = 0; nextArrowShown = 0;
     for (int i = 0; i < 4; i++) icons[i] = new CourseIcon(i);
@@ -573,7 +573,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
         if (self->timer == 26) CourseRows_SetState(self, 6, 1);
         if (self->timer == 30) CourseRows_SetState(self, 7, 1);
         if (self->timer == 25) {
-            self->cupName = new CourseSprite(0x84, 0, (3.2e+02f), (386.0f),
+            self->cupName = new Sprite(0x84, 0, (3.2e+02f), (386.0f),
                 (CourseOne), (CourseOne), (CourseZero), (CourseOne));
             Sprite_SetAnimParam(self->cupName, 0x1970, 0x196F);
         }
@@ -589,9 +589,9 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
             CourseRows_SetState(self, 0, 2);
             for (int i = 1; i < 8; i++) CourseRows_SetState(self, i, 6);
             for (int i = 8; i < 16; i++) CourseRows_SetState(self, i, 5);
-            self->pageHintA = new CourseSprite(0x25, 1, (585.0f), (2.8e+02f),
+            self->pageHintA = new Sprite(0x25, 1, (585.0f), (2.8e+02f),
                 (CourseOne), (CourseOne), (CourseZero), (CourseOne));
-            self->pageHintB = new CourseSprite(0x28, 1, (704.0f), (2.8e+02f),
+            self->pageHintB = new Sprite(0x28, 1, (704.0f), (2.8e+02f),
                 (CourseOne), (CourseOne), (CourseZero), (CourseOne));
             self->advance = 1;
             SetRumbleOutput(0, 1); SetRumbleOutput(1, 1);
@@ -625,7 +625,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
             }
             if (self->cupName) {
                 delete self->cupName;
-                self->cupName = new CourseSprite(0x1BF, 0, 0);
+                self->cupName = new Sprite(0x1BF, 0, 0);
                 Sprite_SetAnimParam(self->cupName, 0x1970, animIds[self->selection / 2]);
                 SpriteAnim_Preload(self->cupName);
                 SetSpritePosition(self->cupName, (3.2e+02f), (386.0f));
@@ -757,7 +757,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
     case 98:
         self->scrollX = -((32.0f) * (float)self->timer);
         {
-            CourseSprite *sprite;
+            Sprite *sprite;
             CourseLayout *row;
             int i, slotOffset, rowOffset;
             for (i = 0, slotOffset = 0, rowOffset = 0; i < 18;
@@ -776,7 +776,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
     case 99:
         self->scrollX = (32.0f) * (float)self->timer + (-6.4e+02f);
         {
-            CourseSprite *sprite;
+            Sprite *sprite;
             CourseLayout *row;
             int i, slotOffset, rowOffset;
             for (i = 0, slotOffset = 0, rowOffset = 0; i < 18;
@@ -916,7 +916,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
     case 1: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) row->sprite = new AnimSprite(animations[1].resource,0,0);
+        if (!row->sprite) row->sprite = new Sprite(animations[1].resource,0,0);
         else Sprite_SetupAnim(row->sprite, animations[1].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
@@ -929,7 +929,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
     case 2: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) row->sprite = new AnimSprite(animations[2].resource,0,0);
+        if (!row->sprite) row->sprite = new Sprite(animations[2].resource,0,0);
         else Sprite_SetupAnim(row->sprite, animations[2].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
@@ -943,7 +943,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
     case 3: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) row->sprite = new AnimSprite(animations[3].resource,0,0);
+        if (!row->sprite) row->sprite = new Sprite(animations[3].resource,0,0);
         else Sprite_SetupAnim(row->sprite, animations[3].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
@@ -956,7 +956,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
     case 4: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) row->sprite = new AnimSprite(animations[4].resource,0,0);
+        if (!row->sprite) row->sprite = new Sprite(animations[4].resource,0,0);
         else Sprite_SetupAnim(row->sprite, animations[4].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
@@ -969,7 +969,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
     case 5: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) row->sprite = new AnimSprite(animations[5].resource,0,0);
+        if (!row->sprite) row->sprite = new Sprite(animations[5].resource,0,0);
         else Sprite_SetupAnim(row->sprite, animations[5].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
@@ -983,7 +983,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
     case 6: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) row->sprite = new AnimSprite(animations[6].resource,0,0);
+        if (!row->sprite) row->sprite = new Sprite(animations[6].resource,0,0);
         else Sprite_SetupAnim(row->sprite, animations[6].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
@@ -997,7 +997,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
     case 7: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) row->sprite = new AnimSprite(animations[7].resource,0,0);
+        if (!row->sprite) row->sprite = new Sprite(animations[7].resource,0,0);
         else Sprite_SetupAnim(row->sprite, animations[7].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
@@ -1019,7 +1019,7 @@ extern "C" int CourseRows_Advance(CourseRows *self, int index) {
     case 1: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) row->sprite = new AnimSprite(animations[5].resource,0,0);
+        if (!row->sprite) row->sprite = new Sprite(animations[5].resource,0,0);
         else Sprite_SetupAnim(row->sprite, animations[5].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
@@ -1034,7 +1034,7 @@ extern "C" int CourseRows_Advance(CourseRows *self, int index) {
     case 3: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) row->sprite = new AnimSprite(animations[2].resource,0,0);
+        if (!row->sprite) row->sprite = new Sprite(animations[2].resource,0,0);
         else Sprite_SetupAnim(row->sprite, animations[2].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);

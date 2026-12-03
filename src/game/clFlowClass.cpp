@@ -14,9 +14,9 @@ public:
     int count, selection, unknown10, state, selectedSpecial, indicatorStarted;
     float timeLeft, elapsed;
     int result;
-    ClassSprite *indicator, *sprites[3], *extra;
+    Sprite *indicator, *sprites[3], *extra;
     int unknown40;
-    ClassSprite *left, *right;
+    Sprite *left, *right;
     int ticks; float startX,startY;
 };
 
@@ -54,10 +54,10 @@ extern const float lbl_806D9B08,lbl_806D9B0C,lbl_806D9B10,lbl_806D9B14,lbl_806D9
 extern const float lbl_806D9B24,lbl_806D9B28,lbl_806D9B2C,lbl_806D9B30,lbl_806D9B34,lbl_806D9B38,lbl_806D9B3C;
 extern const float lbl_806D9B40,lbl_806D9B44,lbl_806D9B48,lbl_806D9B4C;
 void RumbleUpdate();
-unsigned char Sprite_AdvanceAnim(ClassSprite*,float);
-void Sprite_SetupAnim(ClassSprite*,int,int,int);
-void SpriteAnim_SetFlag(ClassSprite*,int);
-void Sprite_Destroy(ClassSprite*,short);
+unsigned char Sprite_AdvanceAnim(Sprite*,float);
+void Sprite_SetupAnim(Sprite*,int,int,int);
+void SpriteAnim_SetFlag(Sprite*,int);
+void Sprite_Destroy(Sprite*,short);
 void FlowTimer_Set(float);
 void SetRumbleOutput(int,int);
 void *GetInputManager();
@@ -81,7 +81,7 @@ static inline float interpolate(float start, float end, int frame, float duratio
     return step * frame + start;
 }
 static inline int selection(const clFlowClass *self) { return self->selection; }
-static inline void SetPos(ClassSprite *s, float x, float y) { s->x=x; s->y=y; }
+static inline void SetPos(Sprite *s, float x, float y) { s->x=x; s->y=y; }
 extern "C" {
 extern InputState *g_pInputState;
 extern int g_gameMode;
@@ -114,7 +114,7 @@ clFlowClass::clFlowClass() {
     PreloadResource(0x1ADF);
     PreloadResource(0x1AE0);
     PreloadResource(0x166F);
-    sprites[0] = new ClassSprite(0xE, 1, 0);
+    sprites[0] = new Sprite(0xE, 1, 0);
     if (g_gameMode == 2) {
         SetPos(sprites[0], lbl_806D9B48, lbl_806D9B10);
     } else {
@@ -140,7 +140,7 @@ clFlowClass::clFlowClass() {
     startY = lbl_806D9AF4;
     fading = 0;
     if (g_gameMode != 2) {
-        extra = new ClassSprite(0x47, 1, 0);
+        extra = new Sprite(0x47, 1, 0);
         count = 4;
     } else {
         extra = 0;
@@ -220,18 +220,18 @@ int clFlowClass::Update() {
     switch (self->state) {
     case 0: {
         if (!self->sprites[1] && self->elapsed > lbl_806D9B0C) {
-            self->sprites[1] = new ClassSprite(4,1,0);
-            if (g_gameMode == 2) self->sprites[1]->pos(lbl_806D9AFC,lbl_806D9B10);
-            else self->sprites[1]->pos(lbl_806D9AFC,lbl_806D9B14);
+            self->sprites[1] = new Sprite(4,1,0);
+            if (g_gameMode == 2) self->sprites[1]->SetPos(lbl_806D9AFC,lbl_806D9B10);
+            else self->sprites[1]->SetPos(lbl_806D9AFC,lbl_806D9B14);
         }
         if (!self->sprites[2] && self->elapsed > lbl_806D9B18) {
-            self->sprites[2] = new ClassSprite(9,1,0);
-            if (g_gameMode == 2) self->sprites[2]->pos(lbl_806D9B1C,lbl_806D9B10);
-            else self->sprites[2]->pos(lbl_806D9B1C,lbl_806D9B14);
+            self->sprites[2] = new Sprite(9,1,0);
+            if (g_gameMode == 2) self->sprites[2]->SetPos(lbl_806D9B1C,lbl_806D9B10);
+            else self->sprites[2]->SetPos(lbl_806D9B1C,lbl_806D9B14);
         }
         if (g_gameMode != 2 && !self->indicatorStarted && self->elapsed > lbl_806D9B20) {
             self->indicatorStarted=1;
-            self->indicator = new ClassSprite(0x14, lbl_806D9B24, lbl_806D9B28, (unsigned char)1);
+            self->indicator = new Sprite(0x14, 1, lbl_806D9B24, lbl_806D9B28);
         }
         for (int i=0;i<3;++i) {
             ClassAnims anims = *(const ClassAnims*)(data+0x3FC);
@@ -247,8 +247,8 @@ int clFlowClass::Update() {
         if (self->count==0 && self->elapsed > lbl_806D9B30) {
             g_flowHintFade=1; g_flowHintVariant=0;
             FlowTimer_Set(self->timeLeft);
-            self->left = new ClassSprite(0x9C, lbl_806D9B34, lbl_806D9B38, (unsigned char)1);
-            self->right = new ClassSprite(0x9C, lbl_806D9B3C, lbl_806D9B38, (unsigned char)1);
+            self->left = new Sprite(0x9C, 1, lbl_806D9B34, lbl_806D9B38);
+            self->right = new Sprite(0x9C, 1, lbl_806D9B3C, lbl_806D9B38);
             SetRumbleOutput(0,1); if (g_gameMode != 2) SetRumbleOutput(1,1);
             self->advance=1;
         }
@@ -260,8 +260,8 @@ int clFlowClass::Update() {
             if (player->GetHeld(0x400)) {
                 SetRumbleMode(1,1,1);
                 if (!self->mode) {
-                    self->sprites[1]->pos(lbl_806D9B40,lbl_806D9B14);
-                    self->sprites[2]->pos(lbl_806D9B44,lbl_806D9B14);
+                    self->sprites[1]->SetPos(lbl_806D9B40,lbl_806D9B14);
+                    self->sprites[2]->SetPos(lbl_806D9B44,lbl_806D9B14);
                     g_gameMode=1; FlowGuide_SetText(0x1AE0); FlowModeBanner_SetAnim(0); self->mode=1;
                     if (self->selection==0) {
                         Sprite_SetupAnim(self->sprites[0],0x14D,1,0); SpriteAnim_SetFlag(self->sprites[0],1);
@@ -270,9 +270,9 @@ int clFlowClass::Update() {
                     }
                 }
             } else if (self->mode==1) {
-                self->sprites[0]->pos(lbl_806D9B48,lbl_806D9B14);
-                self->sprites[1]->pos(lbl_806D9AFC,lbl_806D9B14);
-                self->sprites[2]->pos(lbl_806D9B1C,lbl_806D9B14);
+                self->sprites[0]->SetPos(lbl_806D9B48,lbl_806D9B14);
+                self->sprites[1]->SetPos(lbl_806D9AFC,lbl_806D9B14);
+                self->sprites[2]->SetPos(lbl_806D9B1C,lbl_806D9B14);
                 g_gameMode=0; FlowGuide_SetText(0x1ADF); FlowModeBanner_SetAnim(0); self->mode=0;
             }
         }
@@ -297,22 +297,22 @@ int clFlowClass::Update() {
             }
         }
         if (!self->mode) {
-            self->left->pos(lbl_806D9B34,lbl_806D9B38);
+            self->left->SetPos(lbl_806D9B34,lbl_806D9B38);
             if (self->selection==0) {
-                if (self->left) self->left->scale(lbl_806D9B08,lbl_806D9B08);
-                if (self->right) self->right->scale(lbl_806D9AF4,lbl_806D9B08);
+                if (self->left) self->left->SetScale(lbl_806D9B08,lbl_806D9B08);
+                if (self->right) self->right->SetScale(lbl_806D9AF4,lbl_806D9B08);
             } else if (self->selection==1) {
-                if (self->left) self->left->scale(lbl_806D9AF8,lbl_806D9B08);
-                if (self->right) self->right->scale(lbl_806D9B08,lbl_806D9B08);
+                if (self->left) self->left->SetScale(lbl_806D9AF8,lbl_806D9B08);
+                if (self->right) self->right->SetScale(lbl_806D9B08,lbl_806D9B08);
             } else if (self->selection==2) {
-                if (self->left) self->left->scale(lbl_806D9AF4,lbl_806D9B08);
-                if (self->right) self->right->scale(lbl_806D9AF8,lbl_806D9B08);
+                if (self->left) self->left->SetScale(lbl_806D9AF4,lbl_806D9B08);
+                if (self->right) self->right->SetScale(lbl_806D9AF8,lbl_806D9B08);
             }
         } else {
-            self->left->pos(lbl_806D9AFC,lbl_806D9B38);
-            self->right->scale(lbl_806D9AF4,lbl_806D9AF4);
-            if (self->selection==1) { if (self->left) self->left->scale(lbl_806D9B08,lbl_806D9B08); }
-            else if (self->selection==2) { if (self->left) self->left->scale(lbl_806D9AF8,lbl_806D9B08); }
+            self->left->SetPos(lbl_806D9AFC,lbl_806D9B38);
+            self->right->SetScale(lbl_806D9AF4,lbl_806D9AF4);
+            if (self->selection==1) { if (self->left) self->left->SetScale(lbl_806D9B08,lbl_806D9B08); }
+            else if (self->selection==2) { if (self->left) self->left->SetScale(lbl_806D9AF8,lbl_806D9B08); }
         }
         if (self->left) Sprite_AdvanceAnim(self->left,lbl_806D9B2C);
         if (self->right) Sprite_AdvanceAnim(self->right,lbl_806D9B2C);
@@ -405,7 +405,7 @@ int clFlowClass::Update() {
 
 
 extern "C" {
-extern void SpriteAnim_Draw(ClassSprite *label);
+extern void SpriteAnim_Draw(Sprite *label);
 extern void SprSlot_Create(int id, int a, int b, int c, int d);
 extern void SprSlot_SetPos(float x, float y);
 extern void SprSlot_Commit(void);
