@@ -3,13 +3,13 @@
 // Shared reward tables: 0x804EC568..0x804EC754.
 // The category table is also read by the preceding picker TU.
 extern "C" {
-int lbl_804EC568[32] = {
+int g_cardRewardRoundItems[32] = {
     115, 113, 60, 44, 62, 34, 155, 29,
     105, 64, 108, 82, 49, 150, 25, 48,
     114, 109, 28, 89, 116, 110, 35, 85,
     148, 147, 149, 153, 152, 157, 151, 154
 };
-int lbl_804EC5E8[65] = {
+int g_cardRewardCategoryItems[65] = {
     2, 68, 38, 95, 77, 1, 67, 37,
     96, 77, 11, 81, 13, 117, 76, 10,
     86, 12, 120, 66, 18, 111, 20, 65,
@@ -52,7 +52,7 @@ void CardReward_RollRandomItem(void) {
             tbl = data_804EC754_data_804EC71C;
             n = 14;
         } else {
-            tbl = lbl_804EC568;
+            tbl = g_cardRewardRoundItems;
             n = 32;
         }
     } else if (round >= 4) {

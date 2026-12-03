@@ -15,13 +15,7 @@ typedef struct CoinStatus {
     unsigned char pad0C[0x34];
 } CoinStatus;
 
-typedef struct CoinConfig {
-    unsigned char pad00[0x08];
-    unsigned char mode; /* 0x08 */
-    unsigned char pad09[0x02];
-    unsigned char divisor; /* 0x0B */
-    unsigned char perSlot[0x14]; /* 0x0C */
-} CoinConfig;
+#include "triforce/coin_config.h"
 
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
@@ -116,7 +110,7 @@ static inline int BannerCoinCount(void) {
         return 99;
     }
     AmCoin_GetConfig(&cfg);
-    if (cfg.mode > 1) {
+    if (cfg.coinMul[0] > 1) {
         n = st.credits;
     } else {
         n = st.coins + st.credits * st.coinsPerCredit;
@@ -386,20 +380,20 @@ int CreditMgr_GetCreditCount(int slot) {
         slot = g_creditActiveSlot;
     }
     g_creditQueriedSlot = slot;
-    if ((unsigned int)st.credits >= cfg.perSlot[slot]) {
+    if ((unsigned int)st.credits >= cfg.startCost[slot]) {
         return 0;
     }
     n = st.credits;
     count = 0;
-    while (n < cfg.perSlot[slot]) {
-        n += cfg.mode;
+    while (n < cfg.startCost[slot]) {
+        n += cfg.coinMul[0];
         count++;
     }
     if (st.coinsPerCredit == 1) {
-        if (fmod(count, cfg.divisor) == 0.0) {
-            r = count / cfg.divisor;
+        if (fmod(count, cfg.coinsPerCredit) == 0.0) {
+            r = count / cfg.coinsPerCredit;
         } else {
-            r = count / cfg.divisor + 1;
+            r = count / cfg.coinsPerCredit + 1;
         }
     } else {
         r = st.coinsPerCredit * count - st.coins;
@@ -435,10 +429,10 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
         slot = g_creditActiveSlot;
     }
     g_creditQueriedSlot = slot;
-    if (cfg.mode > 1) {
-        n = cfg.perSlot[slot];
+    if (cfg.coinMul[0] > 1) {
+        n = cfg.startCost[slot];
     } else {
-        n = st.coinsPerCredit * cfg.perSlot[slot];
+        n = st.coinsPerCredit * cfg.startCost[slot];
     }
     if (n > 99) {
         n = 99;
@@ -458,7 +452,7 @@ int CreditMgr_GetCoinCount(unsigned char noClamp) {
         return 99;
     }
     AmCoin_GetConfig(&cfg);
-    if (cfg.mode > 1) {
+    if (cfg.coinMul[0] > 1) {
         n = st.credits;
     } else {
         n = st.coins + st.credits * st.coinsPerCredit;

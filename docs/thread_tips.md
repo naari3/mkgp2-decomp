@@ -818,7 +818,11 @@ trees take about 10 GB with `--keep`.
   unnamed parameters, typedef the struct tags, then merge. Done so far:
   DrawEffectKartFx.c (0x800B53BC..0x800B8054), DrawEffectItemFx.c
   (0x800BD1BC..0x800C80C0), DrawEffectCallbacks.c (0x800C80C0..0x800CC130);
-  DrawEffectKartFx.c now runs to 0x800BD1BC (the 19 KartFx*.cpp pieces are in).
+  DrawEffectKartFx.c now holds 0x800B53BC..0x800C80C0 (the 19 KartFx*.cpp
+  pieces and the former DrawEffectItemFx.c); only DrawEffectCallbacks.c is
+  still apart, for the reason below. The float pool of the TU
+  (autodata/sdata2_806D51BC.c, sdata2_806D52E0.c: the `lbl_806D5xxx` the
+  code names are its literals) can only come home after that join.
 - Converting those pieces: C++ `bool` helpers become `int`; `const Vec3 &t =
   f(m, v)` becomes a block-local `Vec t` filled through the by-value wrapper;
   an inline by-value wrapper changes the order arguments are evaluated in
@@ -833,11 +837,11 @@ trees take about 10 GB with `--keep`.
   off that register, where a visible `const` definition gives `lwzu`), and
   locals take their stack slots in order of declaration, block-locals and
   by-value temporaries included. What blocks the last join
-  (DrawEffectItemFx.c + DrawEffectCallbacks.c, 2026-12-03): the table of
+  (with DrawEffectCallbacks.c, 2026-12-03): the table of
   DrawEffect_Cb_KartItemTrail_4Phase lies at 0x8032A7D0, before the tables
   of the function in front of it (RalySmokeVariant, 0x8032A7E0), so as a
   local initialiser it lands 0x30 too late, and as a `const` defined above
-  it the copy changes. It stays defined in DrawEffectItemFx.c and declared
+  it the copy changes. It stays defined in DrawEffectKartFx.c and declared
   non-const `extern` in DrawEffectCallbacks.c until the order MWCC emits
   these tables in is understood (the block 0x8032A430..0x8032A7E0 is not in
   function order either). The strings 0x8032A890..0x8032A9F8 in

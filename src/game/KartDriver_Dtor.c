@@ -9,10 +9,7 @@ C_REGION_BEGIN
 C_REGION_END
 #pragma cplusplus on
 
-class KartHelper {
-public:
-    virtual ~KartHelper();
-};
+#include "game/types/KartHelper.h"
 
 #include "game/types/KartDriver.h"
 

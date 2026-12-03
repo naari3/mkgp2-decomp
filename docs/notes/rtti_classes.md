@@ -1296,8 +1296,9 @@ three autodata pieces) are one unit again, `game/clCSSceneNextRace.cpp`
 - The credit window of the next-race screen is `clCSPartsYNWindowNR :
   clCSPartsYNWindow` (both had hand-written vtables, `CreditChild162` and
   friends). Its only out-of-line member is the destructor (the key
-  function); `Poll` (was the `Tick` at 0x80162D90) and `SetLabels` (was
-  `SetLabels__19clCSPartsYNWindowNRFv`) are inline virtuals defined in the class. They are
+  function); `IsReady` (0x80162D90) and `DrawExtra` (0x8016303C), the
+  overrides of the base's last two slots (types/clCSPartsYNWindow.h), are
+  inline virtuals defined in the class. They are
   emitted at the class action at end of file, which is why they sat after
   every other function of the unit and looked like two more units.
 - `Scene_8016303C` had been matched under GC/2.7 alone, but it matches under

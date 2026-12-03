@@ -1,9 +1,9 @@
 /* ItemHandler_Shell @ 0x8003E8BC: shell hit handler; waits out the initial
  * spin, then runs the stage timer like KartItem_TickEffectStage_a. */
 
-#include "game/types/ItemKartFlag.h"
 
-#include "game/types/ItemKart.h"
+#include "game/types/KartDriver.h"
+#include "game/types/KartHelper.h"
 
 void ISESlot_Deactivate(void *slot);
 void ISESlot_StopEffect(void *slot, int a, int b);
@@ -11,10 +11,10 @@ void ItemEffectState_Init(void *state, int id);
 void HomingMarker_SetTarget(void *p, int v);
 void HomingMarker_Stop(void *p);
 
-static inline void ClearCurrentItem(ItemKart *kart)
+static inline void ClearCurrentItem(KartDriver *kart)
 {
     if (kart->iseActive == 1) {
-        ISESlot_Deactivate(kart->iseSlots[kart->currentISESlot]);
+        ISESlot_Deactivate(kart->seSlots[kart->currentISESlot]);
     }
     kart->refusesItems = 0;
     kart->iseActive = 0;
@@ -26,15 +26,15 @@ static inline void ClearCurrentItem(ItemKart *kart)
         ItemEffectState_Init(kart->effectState, -1);
     }
     kart->showAccessory = 0;
-    HomingMarker_SetTarget(kart->accessory, 0);
-    HomingMarker_Stop(kart->accessory);
+    HomingMarker_SetTarget(kart->driver_29C, 0);
+    HomingMarker_Stop(kart->driver_29C);
     if (kart->fAllDisp != 0) {
         kart->fAllDisp->active = 0;
     }
     if (kart->mslDisp != 0) {
         kart->mslDisp->active = 0;
     }
-    HomingMarker_Stop(kart->accessory);
+    HomingMarker_Stop(kart->driver_29C);
 }
 
 #include "game/types/ItemPick.h"
@@ -45,11 +45,11 @@ extern const float lbl_806D2598;
 extern const float lbl_806D257C;
 ItemPick *ItemEffectMgr_GetPickedSlot(void *state);
 
-int ItemHandler_Shell(ItemKart *kart)
+int ItemHandler_Shell(KartDriver *kart)
 {
-    if (kart->stunTime < lbl_806D2590) {
-        kart->stunTime = kart->stunTime + kart->dt;
-        if (kart->stunTime >= lbl_806D2590) {
+    if (kart->animFrame < lbl_806D2590) {
+        kart->animFrame = kart->animFrame + kart->dt;
+        if (kart->animFrame >= lbl_806D2590) {
             kart->timer2A0 = 0.0f;
         }
         return 1;
@@ -71,18 +71,18 @@ int ItemHandler_Shell(ItemKart *kart)
         } else {
             scale = kart->stageLength;
         }
-        kart->stunTime = 20.0f * scale + 10.0f + kart->dt;
-        ISESlot_StopEffect(kart->iseSlots[kart->currentISESlot], 0, 1);
+        kart->animFrame = 20.0f * scale + 10.0f + kart->dt;
+        ISESlot_StopEffect(kart->seSlots[kart->currentISESlot], 0, 1);
     }
     kart->timer2A0 = kart->timer2A0 + kart->dt;
     if (kart->timer2A0 >= lbl_806D2594 && kart->stageArmed == 1) {
         kart->stageArmed = 0;
-        if (kart->counter290 > 0 && --kart->counter290 == 0) {
+        if (kart->itemResult > 0 && --kart->itemResult == 0) {
             ClearCurrentItem(kart);
-            kart->field1E4 = lbl_806D257C + kart->stunTime;
+            kart->a1E4 = lbl_806D257C + kart->animFrame;
         }
     }
-    if (kart->timer2A0 >= lbl_806D2598 && kart->counter290 != 0) {
+    if (kart->timer2A0 >= lbl_806D2598 && kart->itemResult != 0) {
         kart->stageArmed = 1;
         kart->timer2A0 = 0.0f;
     }

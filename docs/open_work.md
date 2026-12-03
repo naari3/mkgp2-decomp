@@ -1660,6 +1660,24 @@ piece of the port's C++ ABI bridge) and from typed members.
   is the fix, not one header. Globals left unnamed on purpose: the screen
   transition object lbl_806D109C (TransitionEffect_*, CameraEffect_Apply)
   is used in claimed auto_ONKARTHIT_block.c.
+  C++ class duplicates, lane 1 (12-03). Merged: clNormal3D and clPathNode
+  (clMiyazaki), ShotVec, clInputJAMMA, clRankLog, clCSPartsYNWindow (the
+  credit panel's Poll/SetLabels are the IsReady/DrawExtra slots),
+  NamCamCapture (three copies). Left, with the reason:
+  - clTimeupDisp: the full class needs clCTaskManager.h, i.e. the MSL
+    std::list template, in HUD_Init.c and HudManagerModes.cpp (plain
+    Objects); under -sym on its inline ctor must also stay in the unit.
+  - nsMenuUtil::clSpriteNode / clFilterNode (clFlowBtPlease, FlowGpPlease,
+    csSceneCoinMilage, clFlowCard, nsMenuUtil.h): each unit has its own
+    inline ctor signature and its own .sdata2 constants, and Draw is inline
+    (emitted weak) in some units and out of line in others. One header needs
+    the per-unit constructors turned into one real ctor first.
+  - clHitReaction (auto_ONKARTHIT_block.c, clEnemyThink.cpp,
+    WarpZone_Dtor.cpp): the overrides disagree on signatures (Collide returns
+    unsigned char for clCarObject and int for clEnemyThink, ApplyIncomingItem
+    takes (item, id) vs (item), GrantItem unsigned char vs unsigned int).
+    An override must match its base, so one declaration changes the return
+    code of one side; find which is right from the callers' compares first.
   Second pass (lane 2, 12-03), what is left and why: the 137 dtor_8xxxxxxx
   symbols are trivial dtors the json maps from mangled names, but most of
   those classes are decomp-chosen (Holder8005278C, ESOwn1..7) and many

@@ -49,7 +49,7 @@ extern char lbl_8032A714[];
 
 
 /* decl: unsigned int / void * */
-void *lbl_80419FB8[18] = {
+void *g_drawEffectTypeCallbacks[18] = {
     0,
     (void *)KartFx_MasterTick,
     (void *)KartFootEffect_Spawn,

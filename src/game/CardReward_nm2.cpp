@@ -1,6 +1,6 @@
 #include "game/CardRewardSelectionPrivate.h"
 
-extern "C" int lbl_804EC568[32];
+extern "C" int g_cardRewardRoundItems[32];
 
 int CardReward_Pick(int a, int b) {
     if (!CardOK()) {
@@ -22,7 +22,7 @@ int CardReward_Pick(int a, int b) {
         if (PlayerData_HasReachedRound(&g_playerData, cls, a, b) == 1) {
             result = g_cardRewardRandomItem;
         } else {
-            result = (lbl_804EC568 + row * 4)[b];
+            result = (g_cardRewardRoundItems + row * 4)[b];
             if (PlayerData_HasItem(&g_playerData, result, 0) == 1) {
                 result = g_cardRewardRandomItem;
             }

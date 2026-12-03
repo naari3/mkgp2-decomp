@@ -2,21 +2,7 @@
 #define TRIFORCE_AMCOIN_PRIVATE_H
 #include <dolphin.h>
 
-typedef struct CoinConfig {
-    /* 0x00 */ u8 creditMax;
-    /* 0x01 */ u8 serviceMax;
-    /* 0x02 */ u8 numPlayers;
-    /* 0x03 */ u8 separate;
-    /* 0x04 */ u8 commonService;
-    /* 0x05 */ u8 serviceSplit;
-    /* 0x06 */ u8 coinSetting;
-    /* 0x07 */ u8 freePlay;
-    /* 0x08 */ u8 coinMul[2];
-    /* 0x0A */ u8 bonusDiv;
-    /* 0x0B */ u8 coinsPerCredit;
-    /* 0x0C */ u8 startCost[8];
-    /* 0x14 */ u8 pad[0xC];
-} CoinConfig;
+#include "triforce/coin_config.h"
 
 typedef struct CoinSlot {
     /* 0x00 */ u32 credit;
