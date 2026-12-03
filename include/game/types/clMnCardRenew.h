@@ -4,10 +4,7 @@
 #include "game/types/PlayerData.h"
 #pragma auto_inline off
 #include "game/types/ChoicePanel.h"
-struct CardText {
-    int state,layout; char pad8[0x19]; unsigned char flag21; char tail[0x46];
-    CardText();
-};
+#include "game/types/FlowPanel.h"
 #include "game/types/CoinCounter.h"
 #include "game/types/SpritePairOwner.h"
 #include "game/types/clTimerDisp.h"
@@ -15,7 +12,7 @@ struct clMnCardRenew : clMnCardT0Interface {
     int resumeState,mode,delay,coins;
     unsigned char first; char pad39[3]; int slot;
     unsigned char changing,unavailable; char pad42[2]; int inputDelay;
-    CoinCounter *prompt; ChoicePanel *choice; CardText *text; SpritePairOwner *mark;
+    CoinCounter *prompt; ChoicePanel *choice; FlowPanel *text; SpritePairOwner *mark;
     clMnCardRenew(int mode,int id);
     virtual ~clMnCardRenew();
     virtual void Finish() { delete this; }
@@ -36,15 +33,15 @@ extern clTimerDisp *g_flowCardFader;
 extern char CardCreditFlow_rodata_803EEF00[];
 extern void *__vt__13clMnCardRenew[];
 extern const float lbl_806DBE34,lbl_806DBE38,lbl_806DBE3C,lbl_806DBE48,lbl_806DBE4C,lbl_806DBE50,lbl_806DBE54,lbl_806DBE58;
-void ChoicePanel_Draw(ChoicePanel*); void FlowPanel_Draw(CardText*); void CoinCounter_Update(CoinCounter*); void SpritePairOwner_Draw(SpritePairOwner*);
-void FlowPanel_Update(CardText*,int); void FlowPanel_Close(CardText*); void clFlowKart_SetupTextLayout(CardText*,int);
+void ChoicePanel_Draw(ChoicePanel*); void FlowPanel_Draw(FlowPanel*); void CoinCounter_Update(CoinCounter*); void SpritePairOwner_Draw(SpritePairOwner*);
+void FlowPanel_Update(FlowPanel*,int); void FlowPanel_Close(FlowPanel*); void clFlowKart_SetupTextLayout(FlowPanel*,int);
 void ChoicePanel_Close(ChoicePanel*); void ChoicePanel_Choose(ChoicePanel*,int,int); void ChoicePanel_Update(ChoicePanel*,int,bool);
 void UiSE_Decide2(); void clMnSetting_Destroy(); void UiSE_SelectChange(); void UiSE_CountdownTick(int);
 void PlayerData_ResetForFlow(); void PlayerData_Reset(PlayerData *,int);
 CreditDisplay *PcbLink_GetInstance();
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
 void CreditHud_SetActiveSlot(int); void CoinCounter_Draw(CoinCounter*); void CoinCounter_Show(CoinCounter*);
-void CoinCounter_dtor(CoinCounter*,int); void FlowPanel_Destroy(CardText*,int); void ChoicePanel_dtor(ChoicePanel*,int); void SpritePairOwner_dtor(SpritePairOwner*,int);
+void CoinCounter_dtor(CoinCounter*,int); void FlowPanel_Destroy(FlowPanel*,int); void ChoicePanel_dtor(ChoicePanel*,int); void SpritePairOwner_dtor(SpritePairOwner*,int);
 void MemoryManager_TimedFree(void*);
 void SpritePairOwner_FadeOut(SpritePairOwner*); void SpritePairOwner_FadeIn(SpritePairOwner*); void SpritePairOwner_Tick(SpritePairOwner*);
 void SpritePairOwner_SetFrontPos(SpritePairOwner*,float,float); void SpritePairOwner_SetFrontHandlePos(SpritePairOwner*,float,float); void SpritePairOwner_SetBackPos(SpritePairOwner*,float,float); void SpritePairOwner_SetBackHandlePos(SpritePairOwner*,float,float); void SpritePairOwner_Reset(SpritePairOwner*);

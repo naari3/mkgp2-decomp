@@ -1,9 +1,9 @@
 #include "game/FlowScene.h"
 #include "game/types/clRsCardT1.h"
 extern "C" {
-void FlowPanel_Close(PrintKart *);
-void clFlowKart_SetupTextLayout(PrintKart *, int);
-void FlowPanel_Update(PrintKart *, int);
+void FlowPanel_Close(FlowPanel *);
+void clFlowKart_SetupTextLayout(FlowPanel *, int);
+void FlowPanel_Update(FlowPanel *, int);
 unsigned char CardSession_IsFinished();
 unsigned char CardSession_IsRwDone();
 unsigned char CardSession_IsRwStarted();

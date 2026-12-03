@@ -4,8 +4,8 @@ extern "C" const char ContinueScene_rodata_803F0860[84] = { 71, 80, 67, 111, 110
 extern "C" 
 inline CoinCounter::CoinCounter(int s) : slot(s), timer(0), done(1), window(0) {
     InputState *in;
-    window = new CoinWindow;
-    window->visible = 1;
+    window = new FlowPanel;
+    window->showBg = 1;
     in = GetInput();
     in->enabled = 1;
     in->held = 0;

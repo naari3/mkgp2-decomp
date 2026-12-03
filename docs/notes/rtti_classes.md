@@ -2368,10 +2368,15 @@ compiler emits all six tables, base lists, RTTI records and names.
   and clDamage. Same stack-order effect as clIntCounter.
 - `autodata/data_803F776C.c` (the zero tail + KartItem_FlushRender's image
   descriptor) starts on a 4-byte boundary: added to `DATA_ALIGN4_TUS`.
-- Still views: the Init bodies read the object through their old C
-  structs (cast of `this`); the arming helpers (BossGrab, the TryArm
-  functions, ExplosionTumble_Init, TornadoLift, TryArmInit) keep their own
-  views of the action objects. One layout per action is the next step.
+- Layouts (2026-12-03, lane 1): the Init bodies and the arming helpers
+  (BossGrab, the TryArm functions, ExplosionTumble_Init, TornadoLift,
+  TryArmInit) use the classes; their C views are gone. Every action but
+  clSlipDamage holds a start pose matrix (FxMatrix at 0x14/0x1C/0x24) whose
+  translation is the action's position, then the current matrix; the
+  arming helpers take C7ItemOwners, whose last word is the running action
+  (`active`). Any change to the unit's declarations renumbers its `@`
+  objects: compile without the postprocess, read the new numbers and
+  shift the "@N" keys of tools/extab_user_renames.json by line.
 
 ### clCGame in MiniGameBase.cpp (GC/1.3.2, 2026-12-01, lane 3)
 

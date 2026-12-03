@@ -8,17 +8,6 @@ extern const double lbl_806D2808, lbl_806D2810;
 extern double sin(double);
 extern double cos(double);
 }
-struct ImpactArmMatrix { float m[4][4]; };
-struct ImpactArmState {
-    virtual void Reset();
-    void* owner;
-    C7Vec pos;
-    ImpactArmMatrix start, current, rotation;
-    int timer;
-    C7Vec axis;
-    float elapsed;
-    int flags;
-};
 struct ImpactArmQuat { float x,y,z,w; ~ImpactArmQuat() {} };
 static inline float Root(float x) {
     volatile float y;

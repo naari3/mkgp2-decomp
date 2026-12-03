@@ -1,14 +1,7 @@
 #ifndef GAME_TYPES_CLRSCARDT1_H
 #define GAME_TYPES_CLRSCARDT1_H
 #include "game/types/clMnCardClasses.h"
-struct PrintKart {
-    int busy, layout;
-    char pad08[0x18];
-    unsigned char visible, active;
-    char pad22[0x68 - 0x22];
-    PrintKart();
-    ~PrintKart();
-};
+#include "game/types/FlowPanel.h"
 
 struct clRsCardT1 : clMnTaskInterface {
     // Finish is the __vt__9clCGameKP key in SceneRoleTransitions.cpp. The setup and
@@ -19,7 +12,7 @@ struct clRsCardT1 : clMnTaskInterface {
     virtual void Draw();
     VHolder<FlowSceneList> list;
     VHolder<clIntCounter> fader;
-    VHolder<PrintKart> kart;
+    VHolder<FlowPanel> kart;
     int phase, error;
     clRsCardT1();
     void DrawError();
