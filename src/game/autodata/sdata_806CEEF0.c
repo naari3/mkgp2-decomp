@@ -98,6 +98,6 @@ extern char lbl_806D2C94[];
 unsigned int PlayCamera_Init_data_806CEEF0[2] = {
     0x42, 0x0
 };
-int lbl_806CEEF8 = 6;
-int lbl_806CEEFC = -1;
+int g_soundDirLookahead = 6;
+int g_soundDirLastSegment = -1;
 

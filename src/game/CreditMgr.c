@@ -28,7 +28,7 @@ extern BackupData g_backupData;
 extern int g_creditActiveSlot; /* active slot */
 extern int g_creditQueriedSlot; /* last queried slot */
 extern unsigned char g_noCreditAtTitle;
-extern unsigned char lbl_806D117D; /* polling disabled */
+extern unsigned char g_testModeActive; /* polling disabled */
 
 unsigned int AmCoin_GetCreditString(int ch);
 int AmCoin_StartGame(int ch, int kind);
@@ -260,7 +260,7 @@ C_REGION_BEGIN
 
 int CreditMgr_ResetState(void) {
     g_noCreditAtTitle = 0;
-    lbl_806D117D = 0;
+    g_testModeActive = 0;
     g_creditActiveSlot = 0;
     g_creditQueriedSlot = 0;
     CreditMgr_PollInsertAndPlay(1);
@@ -275,7 +275,7 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
     int coins;
     int per;
 
-    if (lbl_806D117D == 1) {
+    if (g_testModeActive == 1) {
         return;
     }
     if (AmCoin_GetCreditString(0) == 0) {

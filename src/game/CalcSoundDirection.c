@@ -7,9 +7,9 @@ typedef struct PathPoint {
     float z;
 } PathPoint;
 
-extern int lbl_806CEEF8;
-extern int lbl_806CEEFC;
-extern PathPoint *lbl_806D10E4;
+extern int g_soundDirLookahead;
+extern int g_soundDirLastSegment;
+extern PathPoint *g_soundDirPoint;
 extern PathEntry *PathManager_GetEntrySubStruct(void *path, int index);
 extern PathPoint *Path_LookupMaxProgressOffset(void *path, int index, int depth);
 extern float (*KartDriver_GetKartRootMtx(void *kart))[4];
@@ -31,12 +31,12 @@ float CalcSoundDirection(void *kart, void *path, float *outVolume, int index) {
     }
     entry = PathManager_GetEntrySubStruct(path, index);
     segment = entry->maxNode;
-    if (lbl_806CEEFC != -1 && segment != lbl_806CEEFC && lbl_806CEEF8 > 3) {
-        lbl_806CEEF8--;
+    if (g_soundDirLastSegment != -1 && segment != g_soundDirLastSegment && g_soundDirLookahead > 3) {
+        g_soundDirLookahead--;
     }
-    lbl_806CEEFC = segment;
-    point = Path_LookupMaxProgressOffset(path, index, lbl_806CEEF8);
-    lbl_806D10E4 = point;
+    g_soundDirLastSegment = segment;
+    point = Path_LookupMaxProgressOffset(path, index, g_soundDirLookahead);
+    g_soundDirPoint = point;
     vec[0] = point->x;
     vec[1] = 0.0f;
     vec[2] = point->z;
