@@ -12,30 +12,18 @@ extern unsigned char lbl_806D12E4[1];
  */
 #include "game/types/InputState.h"
 
-struct CupSpr {
-    unsigned char pad_00[0xC];
-    float x;
-    float y;
-    float sx;
-    float sy;
-    float rot;
-    float alpha;
-    unsigned char pad_24[0xC];
-
-    CupSpr(int id, int loop, float x, float y, float sx, float sy, float rot, float a);
-    CupSpr(int id, int loop, int c);
-};
+#include "game/types/Sprite.h"
 
 struct CupSlot {
     int state;
     int timer;
     int frame;
-    CupSpr *sprite;
+    Sprite *sprite;
 };
 
 struct CupPair {
-    CupSpr *a;
-    CupSpr *b;
+    Sprite *a;
+    Sprite *b;
 };
 
 #include "game/types/CupSide.h"
@@ -50,10 +38,10 @@ public:
     int state;
     unsigned char advance;
     int timer;
-    CupSpr *sprite18;
-    CupSpr *sprite1C;
+    Sprite *sprite18;
+    Sprite *sprite1C;
     CupSlot slots[9];
-    CupSpr *music;
+    Sprite *music;
     int musicState;
     int musicB8;
     int musicSel;
@@ -61,22 +49,22 @@ public:
     int pairSel[4];
     float timeLeft;
     CupPair pairs[4];
-    CupSpr *spriteF8;
-    CupSpr *spriteFC;
+    Sprite *spriteF8;
+    Sprite *spriteFC;
     int handle100;
     int handle104;
-    CupSpr *sprite108;
-    CupSpr *sprite10C;
+    Sprite *sprite108;
+    Sprite *sprite10C;
     unsigned char show110;
     unsigned char show111;
     float alpha114;
     unsigned char mode;
     float frameSlideX;
     float cupSlideX;
-    CupSpr *icons[9];
-    CupSpr *sprite148;
-    CupSpr *sprite14C;
-    CupSpr *sprite150;
+    Sprite *icons[9];
+    Sprite *sprite148;
+    Sprite *sprite14C;
+    Sprite *sprite150;
     unsigned char unlock154;
     unsigned char unlock155;
 
@@ -214,7 +202,7 @@ extern void PreloadResource(int);
 extern void SetSyncTarget(int);
 extern void SetupBgSprites(int);
 extern void SpriteSystem_EnsureInit(void);
-extern int SpriteAnim_FindParam(CupSpr *spr, int id);
+extern int SpriteAnim_FindParam(Sprite *spr, int id);
 extern unsigned char PlayerData_HasReachedRound(void *data, int cc, int idx, int n);
 
 extern const float lbl_806D9C78;
@@ -247,12 +235,12 @@ extern void *InputMgr_GetPlayer(void *mgr, int idx);
 extern void RumbleUpdate(void);
 extern void SetCourseParams(int course, int a, int b, int c);
 extern void SetRumbleMode(int a, int b, int c);
-extern unsigned char Sprite_AdvanceAnim(CupSpr *spr, float step);
-extern void Sprite_SetAnimParam(CupSpr *spr, int a, int b);
-extern void Sprite_SetupAnim(CupSpr *spr, int id, int loop, int c);
+extern unsigned char Sprite_AdvanceAnim(Sprite *spr, float step);
+extern void Sprite_SetAnimParam(Sprite *spr, int a, int b);
+extern void Sprite_SetupAnim(Sprite *spr, int id, int loop, int c);
 extern void SetRumbleOutput(int a, int b);
-extern void SpriteAnim_SetFlag(CupSpr *spr, int v);
-extern void SpriteAnim_Preload(CupSpr *spr);
+extern void SpriteAnim_SetFlag(Sprite *spr, int v);
+extern void SpriteAnim_Preload(Sprite *spr);
 extern void PlayDecideSE(void);
 extern void PlaySelectChangeSE(void);
 extern void FlowCaption_Open(int a, int b, int c);
@@ -324,22 +312,22 @@ static inline void PlayCupMusic(clFlowCup *self, int sel) {
     }
 }
 
-static inline void SetX(CupSpr *spr, float x) {
+static inline void SetX(Sprite *spr, float x) {
     spr->x = x;
 }
 
-static inline void SetPos(CupSpr *spr, float x, float y) {
+static inline void SetPos(Sprite *spr, float x, float y) {
     spr->x = x;
     spr->y = y;
 }
 
-static inline void SetScale(CupSpr *spr, float sx, float sy) {
-    spr->sx = sx;
-    spr->sy = sy;
+static inline void SetScale(Sprite *spr, float sx, float sy) {
+    spr->scaleX = sx;
+    spr->scaleY = sy;
 }
 
 static inline void UpdateSides(clFlowCup *self) {
-    CupSpr *spr;
+    Sprite *spr;
 
     FigureUnlocks_Refresh(self, self->round);
     self->show110 = 0;
@@ -419,14 +407,14 @@ static inline int GetRound(clFlowCup *self) {
 
 
 
-static inline void SetXY(CupSpr *s, float x, float y) {
+static inline void SetXY(Sprite *s, float x, float y) {
     s->x = x;
     s->y = y;
 }
 
-static inline void SetScale(CupSpr *s, float v) {
-    s->sx = v;
-    s->sy = v;
+static inline void SetScale(Sprite *s, float v) {
+    s->scaleX = v;
+    s->scaleY = v;
 }
 
 
@@ -506,37 +494,37 @@ clFlowCup::clFlowCup() {
     if (!IsCardValid()) {
         unlock154 = unlock155 = 1;
     }
-    pairs[0].a = new CupSpr(0x186, 1, lbl_806D9CE4, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[1].a = new CupSpr(0x187, 1, lbl_806D9CC8, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[2].a = new CupSpr(0x188, 1, lbl_806D9CEC, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[3].a = new CupSpr(0x189, 1, lbl_806D9CF0, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[0].b = new CupSpr(0x18A, 1, lbl_806D9CE4, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[1].b = new CupSpr(0x18B, 1, lbl_806D9CC8, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[2].b = new CupSpr(0x18C, 1, lbl_806D9CEC, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[3].b = new CupSpr(0x18D, 1, lbl_806D9CF0, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[0].a = new Sprite(0x186, 1, lbl_806D9CE4, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[1].a = new Sprite(0x187, 1, lbl_806D9CC8, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[2].a = new Sprite(0x188, 1, lbl_806D9CEC, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[3].a = new Sprite(0x189, 1, lbl_806D9CF0, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[0].b = new Sprite(0x18A, 1, lbl_806D9CE4, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[1].b = new Sprite(0x18B, 1, lbl_806D9CC8, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[2].b = new Sprite(0x18C, 1, lbl_806D9CEC, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[3].b = new Sprite(0x18D, 1, lbl_806D9CF0, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
     pairSel[0] = -1;
     pairSel[1] = -1;
     pairSel[2] = -1;
     pairSel[3] = -1;
-    sprite1C = new CupSpr(0x1DE, 1, lbl_806D9CF4, lbl_806D9C78, 1.0f, 1.0f, 0.0f, 0.0f);
+    sprite1C = new Sprite(0x1DE, 1, lbl_806D9CF4, lbl_806D9C78, 1.0f, 1.0f, 0.0f, 0.0f);
     handle100 = SpriteAnim_FindParam(sprite1C, 0x175B);
     handle104 = SpriteAnim_FindParam(sprite1C, 0x1EA3);
     FigureUnlocks_Refresh(this, round);
     for (int k = 0; k < 9; k++) {
-        icons[k] = new CupSpr(0x180, 1, 0);
+        icons[k] = new Sprite(0x180, 1, 0);
         Sprite_SetAnimParam(icons[k], 0x1777, g_cupIconIds[k].x0);
         SetXY(icons[k], lbl_806D9C94 + g_cupIconIds[k].x, g_cupIconIds[k].y);
         SetScale(icons[k], lbl_806D9C70);
     }
-    sprite148 = new CupSpr(0x18F, 1, lbl_806D9CF8, lbl_806D9CC8, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
-    sprite14C = new CupSpr(0x18E, 1, lbl_806D9CFC, lbl_806D9D00, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
-    sprite150 = new CupSpr(0x1C7, 0, lbl_806D9CDC, lbl_806D9D04, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
+    sprite148 = new Sprite(0x18F, 1, lbl_806D9CF8, lbl_806D9CC8, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
+    sprite14C = new Sprite(0x18E, 1, lbl_806D9CFC, lbl_806D9D00, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
+    sprite150 = new Sprite(0x1C7, 0, lbl_806D9CDC, lbl_806D9D04, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
     if (mode == 1) {
-        spriteF8 = new CupSpr(0x3A, 0, lbl_806D9C74, lbl_806D9D00, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
-        spriteFC = new CupSpr(0x1C7, 0, lbl_806D9CE0, lbl_806D9D04, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
+        spriteF8 = new Sprite(0x3A, 0, lbl_806D9C74, lbl_806D9D00, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
+        spriteFC = new Sprite(0x1C7, 0, lbl_806D9CE0, lbl_806D9D04, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
     } else {
-        spriteF8 = new CupSpr(0x38, 0, lbl_806D9C74, lbl_806D9D00, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
-        spriteFC = new CupSpr(0xC8, 0, lbl_806D9CE0, lbl_806D9D04, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
+        spriteF8 = new Sprite(0x38, 0, lbl_806D9C74, lbl_806D9D00, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
+        spriteFC = new Sprite(0xC8, 0, lbl_806D9CE0, lbl_806D9D04, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
         Sprite_SetAnimParam(spriteFC, 0x1AD4, 0x1AE3);
     }
     if (input_state() != 0) {
@@ -551,7 +539,7 @@ clFlowCup::clFlowCup() {
     if (music == 0) {
         musicState = 0;
         musicSel = 0;
-        music = new CupSpr(0x36, 0, 0);
+        music = new Sprite(0x36, 0, 0);
         Sprite_SetAnimParam(music, 0x1744, g_cupMusicIds[0]);
         SpriteAnim_Preload(music);
         SetXY(music, lbl_806D9C74, lbl_806D9C78);
@@ -648,15 +636,15 @@ int clFlowCup::Update() {
         }
         if (self->timer == 40) {
             if (self->mode == 1) {
-                self->sprite18 = new CupSpr(0x18F, 1, lbl_806D9CC4, lbl_806D9CC8, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
+                self->sprite18 = new Sprite(0x18F, 1, lbl_806D9CC4, lbl_806D9CC8, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
             } else {
-                self->sprite18 = new CupSpr(0x185, 1, lbl_806D9CC4, lbl_806D9CC8, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
+                self->sprite18 = new Sprite(0x185, 1, lbl_806D9CC4, lbl_806D9CC8, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
             }
             self->showC0 = 1;
         }
         if (self->timer == 60) {
-            self->sprite108 = new CupSpr(0x9C, 1, 0);
-            self->sprite10C = new CupSpr(0x9C, 1, 0);
+            self->sprite108 = new Sprite(0x9C, 1, 0);
+            self->sprite10C = new Sprite(0x9C, 1, 0);
             SpriteAnim_SetFlag(self->sprite108, 1);
             SpriteAnim_SetFlag(self->sprite10C, 1);
             CupTile_StateChange(self, self->round, 4);
