@@ -34,7 +34,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     box = new SpriteBox(&rc, 1);
     box->Cull();
     text = new TextSprite;
-    text->visible = 1;
+    text->font = 1;
     TexMgr_SetTexture((TextManager *)text, GetTextureByIdAndLang(0x74, -1));
     TexMgr_SetPos(text->tm(), scroll, lbl_806DB374);
     prompt = new SpritePairOwner(0x73, 0x14, 0x1B1F, 0x1B1E, 1);
@@ -46,7 +46,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     SpritePairOwner_FadeIn(prompt);
     TexMgr_SetAlign(text->tm(), 2);
     TexMgr_ApplyAlign(text->tm());
-    scrollMin = -text->width;
+    scrollMin = -text->cursorX;
     TexMgr_SetAlign(text->tm(), 0);
     TexMgr_ApplyAlign(text->tm());
     SetSyncTarget(0x31);
