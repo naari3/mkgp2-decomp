@@ -1646,7 +1646,7 @@
     "extabindex_JumpDistanceMode_PredictLanding": "@eti_80029F30"
   },
   "src/game/JumpDistanceMode_InitTimerDisplay.c": {
-    "__ct__9JumpTimerFi": "JumpDistanceMode_InitTimerDisplay",
+    "__ct__12TimerDisplayFi": "JumpDistanceMode_InitTimerDisplay",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960"
   },
