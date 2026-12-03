@@ -63,7 +63,7 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
     }
 
     if (work->timers[1] == 0) {
-        spark = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
+        spark = (unsigned char *)DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
         if (spark != 0) {
             Vec3_Copy(V_(spark, 0x8C), &self->position);
             *(void **)(spark + 0x11C) = work->driver;

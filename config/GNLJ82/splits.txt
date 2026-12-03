@@ -2714,58 +2714,10 @@ game/KartFx.c:
 	extabindex  start:0x80022C1C end:0x80022C28
 	.text       start:0x800B510C end:0x800B53BC
 
-game/DrawEffect_SetFloat110.c:
-	.text       start:0x800B53BC end:0x800B542C
-
-game/DrawEffect_ReleaseCallbackResources.c:
-	extab       start:0x8000A728 end:0x8000A730
-	extabindex  start:0x80022C28 end:0x80022C34
-	.text       start:0x800B542C end:0x800B5694
-
-game/FinalLapCoinJump_Tick.c:
-	extab       start:0x8000A730 end:0x8000A738
-	extabindex  start:0x80022C34 end:0x80022C40
-	.text       start:0x800B5694 end:0x800B5930
-
-game/DrawEffect_Cb_KartVfx_Bind6_YawZ.c:
-	extab       start:0x8000A738 end:0x8000A740
-	extabindex  start:0x80022C40 end:0x80022C4C
-	.text       start:0x800B5930 end:0x800B5B00
-
-game/DrawEffect_Cb_KartVfx_Bind4or5_Variant.c:
-	extab       start:0x8000A740 end:0x8000A748
-	extabindex  start:0x80022C4C end:0x80022C58
-	.text       start:0x800B5B00 end:0x800B5D40
-
-game/DrawEffect_Cb_BurstSpawner_Bind6Then4or5.c:
-	extab       start:0x8000A748 end:0x8000A750
-	extabindex  start:0x80022C58 end:0x80022C64
-	.text       start:0x800B5D40 end:0x800B5E68
-
-game/DrawEffect_Cb_MutekiStar_VfxA.c:
-	extab       start:0x8000A750 end:0x8000A758
-	extabindex  start:0x80022C64 end:0x80022C70
-	.text       start:0x800B5E68 end:0x800B61D4
-
-game/DrawEffect_Cb_MutekiStar_VfxB.c:
-	extab       start:0x8000A758 end:0x8000A760
-	extabindex  start:0x80022C70 end:0x80022C7C
-	.text       start:0x800B61D4 end:0x800B6534
-
-game/DrawEffect_Cb_KartVfx_Bind1_Damage.c:
-	extab       start:0x8000A760 end:0x8000A768
-	extabindex  start:0x80022C7C end:0x80022C88
-	.text       start:0x800B6534 end:0x800B6700
-
-game/KartFx_DispatchByStateBits.c:
-	extab       start:0x8000A768 end:0x8000A770
-	extabindex  start:0x80022C88 end:0x80022C94
-	.text       start:0x800B6700 end:0x800B69C4
-
-game/DrawEffectKartCallbacks.c:
-	extab       start:0x8000A770 end:0x8000A7B8
-	extabindex  start:0x80022C94 end:0x80022D00
-	.text       start:0x800B69C4 end:0x800B8054
+game/DrawEffectKartFx.c:
+	extab       start:0x8000A728 end:0x8000A7B8
+	extabindex  start:0x80022C28 end:0x80022D00
+	.text       start:0x800B53BC end:0x800B8054
 	.data       start:0x8041A340 end:0x8041A36C
 	.sdata2     start:0x806D51B4 end:0x806D51BC
 
