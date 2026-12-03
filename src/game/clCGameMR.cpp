@@ -9,7 +9,6 @@ extern unsigned char lbl_806D7288[5];
 #include "game/types/Vec3.h"
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
-#include "game/types/LNode.h"
 #include "game/types/Trail.h"
 #include "game/types/Shot.h"
 #include "game/types/ShotSet.h"
@@ -258,7 +257,7 @@ void Vec3_Normalize(Vec3 *src, Vec3 *dst);
 extern const float lbl_806D729C;
 extern void *__vt__15clCGameCoinBase[];
 extern void *__vt__13clCGameMRCoin[];
-struct LNode *LinkedNode_GetField10_OrFallback(void *o, int idx);
+struct HSD_JObj *LinkedNode_GetField10_OrFallback(void *o, struct HSD_JObj *target);
 void Object_RenderJObjTree(void *o, int mask);
 void Object_SetColorAlphaOnly(void *o, float a, int idx);
 void Object_SetJObjPositionVec(void *o, struct Vec3 *v);
@@ -864,8 +863,8 @@ void clCGameMRCoin::Draw()
             Object_SetJObjRotationY(model, lbl_806D7298 * ((ShotSet *)this)->shots[i].rot);
             Object_SetColorAlphaOnly(model, ((ShotSet *)this)->shots[i].alpha, 0);
             Object_RenderJObjEx(model, LinkedNode_GetField10_OrFallback(model, 0), 7);
-            LNode *n = LinkedNode_GetField10_OrFallback(model, 0);
-            Object_RenderJObjEx(model, n == 0 ? 0 : n->f8, 7);
+            HSD_JObj *n = LinkedNode_GetField10_OrFallback(model, 0);
+            Object_RenderJObjEx(model, n == 0 ? 0 : n->next, 7);
             for (int j = 0; j < trailCount; j++) {
                 float f = ((ShotSet *)this)->shots[i].trail[j].age / lbl_806D729C;
                 float sc = lbl_806D72A0 - f;
