@@ -360,7 +360,6 @@ struct BossKoopa {
     ~BossKoopa();
 };
 
-struct CoinHsdObj;
 
 /* The shell Koopa throws: its homing target effect, model, flight state and
  * the zone it must stay in. */
@@ -1782,36 +1781,7 @@ extern "C" void Shell_UpdateState(CoinShell *self) { /* 0x8012F45C size:0x458 */
     HomingTarget_Update(self->effect);
 }
 
-struct CoinHsdClassInfo {
-    unsigned char pad0[0x30];
-    void (*release)(struct CoinHsdObj *o);
-    void (*destroy)(struct CoinHsdObj *o);
-};
-
-struct CoinHsdObj {
-    CoinHsdClassInfo *info;
-    unsigned short ref;
-};
-
-static inline int CoinHsdObj_RefDec(CoinHsdObj *o) {
-    int ret = o->ref == (unsigned short)-1;
-    if (ret) {
-        return ret;
-    }
-    return o->ref-- == 0;
-}
-
-static inline void CoinHsdObj_Unref(CoinHsdObj *o) {
-    if (o == 0) {
-        return;
-    }
-    if (CoinHsdObj_RefDec(o)) {
-        if (o != 0) {
-            o->info->release(o);
-            o->info->destroy(o);
-        }
-    }
-}
+#include "game/types/HsdObj.h"
 
 
 inline BossKoopa::~BossKoopa() {
@@ -2268,7 +2238,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
         delete m60;
     }
     if (lights != 0) {
-        CoinHsdObj_Unref(lights);
+        ObjUnref(lights);
     }
     delete env;
     HudManager_dtor(hud, 1);
