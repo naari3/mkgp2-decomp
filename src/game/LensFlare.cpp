@@ -36,40 +36,8 @@ struct ProjParams {
 
 #include "game/types/clNormal3D.h"
 
-struct FlareState {
-    unsigned char visible;
-    char pad01;
-    short x;
-    short y;
-    char pad06[0x2];
-    unsigned int frame;
 
-    FlareState();
-    ~FlareState();
-};
-
-#include "game/types/clMapEffectParts.h"
-
-struct clLensFlare : clMapEffectParts {
-    float screenW;
-    float screenH;
-    Vec3f pos;
-    Vec3f edge;
-    Vec3f edgeNeg;
-    clNormal3D *model;
-    HSD_DObj *dobjs[10];
-    int dobjCount;
-    int alpha;
-    float scale;
-    float spread;
-    FlareState state;
-
-    clLensFlare(const char *res, HSD_JObj *at, float scale, float spread);
-    clLensFlare(const char *res, float x, float y, float z, float scale, float spread);
-    virtual ~clLensFlare();
-    virtual void Update();
-    virtual void Draw();
-};
+#include "game/types/clLensFlare.h"
 
 extern "C" {
 extern char lbl_806D8D80[7];

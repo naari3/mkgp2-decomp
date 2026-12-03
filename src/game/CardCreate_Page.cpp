@@ -3023,7 +3023,7 @@ extern char lbl_806D2DBC[8];
 }
 static inline RepairBackup *Repair_GetBackup(TestPage *self)
 {
-return *(RepairBackup **)((char *)self + 0x274);
+return (RepairBackup *)self->data;
 }
 extern "C"int CardRW_DataRepair_Page(TestPage *self, int phase, int arg)
 {
