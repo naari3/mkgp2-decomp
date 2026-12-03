@@ -21,7 +21,7 @@ extern "C" void fn_8023B318(KartChoiceOwner *self) {
     else if (status->bits & 0x4000000000000ULL) choice = 5;
     else if (status->bits & 0x8000000000000ULL) choice = 6;
     else if (status->bits & 0x10000000000000ULL) {
-        int n = fn_8023D1B4(self->render);
+        int n = KartSlot_GetHitFaceVariant(self->render);
         if (n < 0) choice = 7;
         else choice = n + 7;
     } else if (status->bits & 0x100000ULL) choice = -2;

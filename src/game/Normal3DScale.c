@@ -12,7 +12,6 @@ void HSD_AObjInterpretAnim(void *, HSD_JObj *, AnimCallback);
 void HSD_DObjAnimAll(void *);
 void HSD_JObjCheckDepend(HSD_JObj *);
 extern const float lbl_806D2340;
-extern const float lbl_806D2360;
 }
 #include "game/types/ScopedTimer.h"
 static inline void *First(void **list) { if (list == 0) return 0; return list[0]; }

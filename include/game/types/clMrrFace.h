@@ -53,7 +53,7 @@ extern const float lbl_806DBE60, lbl_806DBE64;
 void Tween_Set(clCounterInterface *, int, float, float);
 float Tween_GetValue(clCounterInterface *);
 void ReleaseResource(int);
-int fn_8023DBEC(int);
+int Item_GetResourceId(int);
 void *GetEnemyParam();
 int *AI_GetItemList(void *, int, int, int, int);
 }

@@ -25,10 +25,7 @@ struct CarObject {
 
 #include "game/types/PathManager.h"
 
-struct LakituStart {
-    unsigned char data[0x58];
-    LakituStart(const char *name, int slot, float x, float y, float z);
-};
+#include "game/types/LakituStart.h"
 
 #include "game/types/clCamera.h"
 
@@ -248,7 +245,7 @@ void CourseBgm_Load(void);
 void PreloadEffectResources(int set);
 int ItemSelect_GetSlotItemId(ItemSelect *sel, int slot);
 void PreloadItemResources(int item);
-int fn_8023DBEC(int item);
+int Item_GetResourceId(int item);
 void PreloadResource(int id);
 void *GetEnemyParam(void);
 void clEnemyParam_FillItemListIds(void *param, int mode, int cup, int round);
@@ -511,7 +508,7 @@ static inline int RoundIndex_Get(void)
 static inline void PreloadItem(int item)
 {
     PreloadItemResources(item);
-    PreloadResource(fn_8023DBEC(item));
+    PreloadResource(Item_GetResourceId(item));
 }
 
 static inline void KartRender_SetItemSelect(void *render, ItemSelect *sel)
@@ -698,7 +695,7 @@ clGameSingle::clGameSingle()
         unsigned char item = ItemSelect_GetSlotItemId(g_itemSelects[0], i);
         if (item != 0) {
             PreloadItemResources(item);
-            PreloadResource(fn_8023DBEC(item));
+            PreloadResource(Item_GetResourceId(item));
         }
     }
     ProcessSystemTick("OK Player Item Model load!");
@@ -707,7 +704,7 @@ clGameSingle::clGameSingle()
         int *list = AI_GetItemList(GetEnemyParam(), GameMode_Get(), CupId_Get(), RoundIndex_Get(), i);
         while (*list != -1) {
             PreloadItemResources(*list);
-            PreloadResource(fn_8023DBEC(*list));
+            PreloadResource(Item_GetResourceId(*list));
             list++;
         }
     }

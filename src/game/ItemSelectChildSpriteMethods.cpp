@@ -33,6 +33,6 @@ extern "C" void ItemSelectChildSprite_SetItem(ItemSelectChildSprite *self, int i
     }
 }
 extern "C" void ItemSelectChildSprite_Draw(ItemSelectChildSprite *self) {
-    fn_8023D2B4(self->item);
+    ItemAliasSprite_Render(self->item);
     SpriteHandle_DrawSingleLayer(3);
 }

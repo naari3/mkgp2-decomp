@@ -28,7 +28,6 @@ extern const char childIntCounterName[] = "clIntCounter";
 extern const char childCounterInterfaceName[] = "clCounterInterface";
 extern const char childFloatCounterName[] = "clFloatCounter";
 extern "C" {
-void fn_8023D2B8(ItemAliasSprite *);
 int TweenI_GetValue(clCounterInterface *);
 }
 static inline void DrawEffect(ItemSelectChildSprite *self, int active) {
@@ -85,7 +84,7 @@ template <class T> static inline void SetPartPos(T *part, float y, float x) {
     px = x; py = y;
     part->x=px; part->y=py;
 }
-extern "C" void fn_8023DCEC(ItemSelectChildSprite *self, int active) {
+extern "C" void ItemSelectChildSprite_ApplyLayout(ItemSelectChildSprite *self, int active) {
     ResCtrl rc;
     float scale;
     float x;
@@ -99,7 +98,7 @@ extern "C" void fn_8023DCEC(ItemSelectChildSprite *self, int active) {
     SetItemScale(self->item, scale);
     self->item->color = self->color;
     self->item->active = active;
-    if ((unsigned char)active) fn_8023D2B8(self->item);
+    if ((unsigned char)active) self->item->Draw();
     SetPartPos(self->effect, y + (childOffsets[1] + childOrigins[self->variant][1]),
         x + (childOffsets[0] + childOrigins[self->variant][0]));
     self->effect->scale = scale;

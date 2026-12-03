@@ -6,7 +6,7 @@
 struct ItemUseStats;
 struct ItemUseOwner { char pad[0x344]; ItemUseStats *stats; };
 extern "C" {
-int fn_8023DBEC(int);
+int Item_GetResourceId(int);
 int ItemUseStats_GetItemIdIfFlag14(ItemUseStats *);
 int ItemUseStats_GetCountCat5_6_8(ItemUseStats *);
 int ItemUseStats_GetCountCat7_9(ItemUseStats *);

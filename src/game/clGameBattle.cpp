@@ -256,7 +256,7 @@ void HUD_SetTotalLaps(RaceHud*, int);
 void CourseBgm_Load();
 void PreloadEffectResources(int);
 void PreloadItemResources(int);
-int fn_8023DBEC(int);
+int Item_GetResourceId(int);
 void PreloadResource(int);
 void* GetEnemyParam();
 void clEnemyParam_FillItemListIds(void*, int, int, int);
@@ -499,7 +499,7 @@ void VSMode_Init(void* self_)
                 unsigned int item = ItemSelect_GetSlotItemId(g_itemSelects[i], slot);
                 if (item) {
                     PreloadItemResources(item);
-                    PreloadResource(fn_8023DBEC(item));
+                    PreloadResource(Item_GetResourceId(item));
                 }
             }
     }
@@ -512,7 +512,7 @@ void VSMode_Init(void* self_)
         int* list = AI_GetItemList(GetEnemyParam(), mode, cup, round, i);
         while (*list != -1) {
             PreloadItemResources(*list);
-            PreloadResource(fn_8023DBEC(*list));
+            PreloadResource(Item_GetResourceId(*list));
             ++list;
         }
     }
