@@ -2737,12 +2737,12 @@ game/DrawEffectItemFx.c:
 	extab       start:0x8000A9E8 end:0x8000AAE8
 	extabindex  start:0x80023048 end:0x800231C8
 	.text       start:0x800C64A8 end:0x800C9BE8
-	.rodata     start:0x8032A7D0 end:0x8032A890
+	.rodata     start:0x8032A7D0 end:0x8032A9F8
 	.data       start:0x8041A428 end:0x8041A4D0
 	.sdata2     start:0x806D5550 end:0x806D5640
 
-game/autodata/rodata_8032A890.c:
-	.rodata     start:0x8032A890 end:0x8032D04C
+game/autodata/rodata_8032A9F8.c:
+	.rodata     start:0x8032A9F8 end:0x8032D04C
 
 game/DrawEffectBurstFx.c:
 	extab       start:0x8000AAE8 end:0x8000AB38

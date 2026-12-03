@@ -239,7 +239,6 @@ float FAbs_FloatAsDouble(float);
 extern double sin(double);
 
 /* joints of the shock ring (Effect_DriftExplosion_Res7A_JointChain_Update), in order */
-extern const char lbl_8032A890[];
 
 extern void Mtx_TransposeToMtx44(float (*)[4], const void *);
 

@@ -2,6 +2,8 @@
 #include "game/types/CameraView.h"
 #include "game/types/PeriodTable.h"
 
+#pragma readonly_strings on
+
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
 
 extern signed char SoundMgr_CountActiveSEInstances(int se);
@@ -235,7 +237,6 @@ float Rand_RangeFloatMax(float max);
 
 extern double sin(double);
 
-extern const char *Effect_DriftExplosion_Res7A_JointChain_Update_data_8041A494[15];
 
 extern void Effect_Res77or78_Variant_Update(DrawEffect *effect);
 
@@ -247,55 +248,6 @@ extern void Effect_Spark_Res72_Update(DrawEffect *effect);
 
 /* per child: three times, three scales, three alphas */
 float Effect_KartJoint12_3Stage_Update_data_8041A428[3][9] = { 0.0f, 2.0f, 4.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 2.0f, 3.0f, 4.0f, 0.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 4.0f, 5.5f, 7.0f, 1.0f, 1.5f, 2.0f, 1.0f, 0.5f, 0.0f };
-
-/* joints of the shock ring (Effect_DriftExplosion_Res7A_JointChain_Update), in order */
-extern const char lbl_8032A890[];
-
-extern const char lbl_8032A8A8[];
-
-extern const char lbl_8032A8C0[];
-
-extern const char lbl_8032A8D8[];
-
-extern const char lbl_8032A8F0[];
-
-extern const char lbl_8032A908[];
-
-extern const char lbl_8032A920[];
-
-extern const char lbl_8032A938[];
-
-extern const char lbl_8032A950[];
-
-extern const char lbl_8032A968[];
-
-extern const char lbl_8032A980[];
-
-extern const char lbl_8032A998[];
-
-extern const char lbl_8032A9B0[];
-
-extern const char lbl_8032A9C8[];
-
-extern const char lbl_8032A9E0[];
-
-const char *Effect_DriftExplosion_Res7A_JointChain_Update_data_8041A494[15] = {
-    lbl_8032A890,
-    lbl_8032A8A8,
-    lbl_8032A8C0,
-    lbl_8032A8D8,
-    lbl_8032A8F0,
-    lbl_8032A908,
-    lbl_8032A920,
-    lbl_8032A938,
-    lbl_8032A950,
-    lbl_8032A968,
-    lbl_8032A980,
-    lbl_8032A998,
-    lbl_8032A9B0,
-    lbl_8032A9C8,
-    lbl_8032A9E0
-};
 
 extern void Mtx_TransposeToMtx44(float (*)[4], const void *);
 
@@ -1072,12 +1024,12 @@ void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self)
         {0.196f, -0.20100003f, 0.0f},
     }};
     Vec v;
-    static const char lbl_8032A810[0x1C] = "raly_x_smoke__T_T_2_1_joint";
-    static const char lbl_8032A82C[0x1C] = "raly_x_smoke__T_T_1_1_joint";
-    static const char lbl_8032A848[0x1A] = "raly_x_smoke__T_T_4_joint";
-    static const char lbl_8032A864[0x1A] = "raly_x_smoke__T_T_3_joint";
-
-    JointTable joints = {{lbl_8032A810, lbl_8032A82C, lbl_8032A848, lbl_8032A864}};
+    JointTable joints = {{
+        "raly_x_smoke__T_T_2_1_joint",
+        "raly_x_smoke__T_T_1_1_joint",
+        "raly_x_smoke__T_T_4_joint",
+        "raly_x_smoke__T_T_3_joint",
+    }};
     Vec cur;
     Vec delta;
     Vec local;
@@ -1463,6 +1415,25 @@ void Effect_DriftExplosion_Res79_Update(DrawEffect *effect) {
 /* ---- Effect_DriftExplosion_Res7A_JointChain_Update (0x800C6F94) ---- */
 /* Ground shock ring of an explosion (resource 0x7A); it steps through a
  * chain of 15 joints while it grows, then fades. */
+
+/* joints of the shock ring (Effect_DriftExplosion_Res7A_JointChain_Update), in order */
+const char *Effect_DriftExplosion_Res7A_JointChain_Update_data_8041A494[15] = {
+    "ef_explosion_dr1_joint",
+    "ef_explosion_dr2_joint",
+    "ef_explosion_dr3_joint",
+    "ef_explosion_dr4_joint",
+    "ef_explosion_dr5_joint",
+    "ef_explosion_dr6_joint",
+    "ef_explosion_dr7_joint",
+    "ef_explosion_dr8_joint",
+    "ef_explosion_dr9_joint",
+    "ef_explosion_dr10_joint",
+    "ef_explosion_dr11_joint",
+    "ef_explosion_dr12_joint",
+    "ef_explosion_dr13_joint",
+    "ef_explosion_dr14_joint",
+    "ef_explosion_dr15_joint"
+};
 
 void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect) {
     float maximum;
