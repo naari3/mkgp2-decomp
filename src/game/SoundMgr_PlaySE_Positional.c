@@ -10,12 +10,9 @@
 typedef unsigned int u32;
 #include "game/types/Vec.h"
 
-typedef struct CameraMatrices {
-    float proj[4][4]; /* 0x00 */
-    float view[4][4]; /* 0x40 */
-} CameraMatrices;
+#include "game/types/CameraView.h"
 
-extern CameraMatrices lbl_805DF3D0;
+extern CameraView lbl_805DF3D0;
 
 extern void SoundMgr_PlaySE(u32 se);
 #ifdef __MWERKS__
