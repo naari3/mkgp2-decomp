@@ -83,11 +83,11 @@ clDNStartCamera::clDNStartCamera(HSD_JObj *at) {
 
 clDNStartCamera::~clDNStartCamera() {
     if (cam) {
-        Object_DtorWithGXSync(cam, 1);
+        delete cam;
         cam = 0;
     }
     if (flash) {
-        Object_DtorWithGXSync(flash, 1);
+        delete flash;
         flash = 0;
     }
 }

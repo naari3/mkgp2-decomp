@@ -56,12 +56,12 @@ void MemoryManager_TimedFree(void *p);
 static inline void Release(void) {
     int i;
     if (lbl_806D15D0 != 0) {
-        Object_DtorWithGXSync(lbl_806D15D0, 1);
+        delete lbl_806D15D0;
         lbl_806D15D0 = 0;
     }
     for (i = 0; i < 3; i++) {
         if (g_mapEffectFAModels[i] != 0) {
-            Object_DtorWithGXSync(g_mapEffectFAModels[i], 1);
+            delete g_mapEffectFAModels[i];
             g_mapEffectFAModels[i] = 0;
         }
     }

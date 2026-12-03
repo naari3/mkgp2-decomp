@@ -198,7 +198,6 @@ extern void KartPreview_dtor(void *, int);
 extern void DestroyRumbleController(void);
 extern void WeatherSystem_Dtor(void *, int);
 extern void DebrisBurst_Destroy(void *, int);
-extern void __dt__7DemoVfxFv(void *, int);
 extern void __dt__12EffectHandleFv(void *, int);
 extern void HudManager_dtor(void *, int);
 extern void *g_raceCamera;
@@ -305,9 +304,9 @@ struct CoinJObj {
 #include "game/types/clACamera.h"
 
 struct DefeatDemo {
-    void *body;
-    void *hand;
-    void *effect;
+    clNormal3D *body;
+    clNormal3D *hand;
+    clNormal3D *effect;
     clACamera *scene;
     float frame;
     unsigned char first;
@@ -321,6 +320,7 @@ struct DefeatDemo {
     CoinJObj *flash;
 
     DefeatDemo();
+    ~DefeatDemo();
 };
 
 struct KoopaFlame {
@@ -333,7 +333,7 @@ struct KoopaFlame {
 };
 
 struct KoopaFireball {
-    void *model;
+    clNormal3D *model;
     CoinJObj *jobj;
     float angle;
     int cooldown;
@@ -363,10 +363,11 @@ struct KoopaFireball {
         }
         model = new clNormal3D(modelPath, 1);
     }
+    ~KoopaFireball() { delete model; }
 };
 
 struct BossKoopa {
-    void *anims[4];
+    clNormal3D *anims[4];
     int state;
     int reqState;
     float frame;
@@ -381,6 +382,7 @@ struct BossKoopa {
     int attackRndIdx;
 
     BossKoopa(int waitMin, int waitMax);
+    ~BossKoopa();
 };
 
 struct CoinHsdObj;
@@ -1897,36 +1899,23 @@ static inline void CoinShellSet_Delete(CoinShellSet *set) {
     }
 }
 
-static inline void KoopaFireball_Delete(KoopaFireball *fireball) {
-    if (fireball != 0) {
-        Object_DtorWithGXSync(fireball->model, 1);
-        MemoryManager_TimedFree(fireball);
-    }
-}
-
-static inline void BossKoopa_Delete(BossKoopa *koopa) {
+inline BossKoopa::~BossKoopa() {
     int i;
 
-    if (koopa != 0) {
-        KoopaFireball_Delete(koopa->fireball);
-        for (i = 0; i < 4; i++) {
-            Object_DtorWithGXSync(koopa->anims[i], 1);
-        }
-        if (SoundMgr_IsActive(0x37) == 1) {
-            SoundMgr_Stop(0x37);
-        }
-        MemoryManager_TimedFree(koopa);
+    delete fireball;
+    for (i = 0; i < 4; i++) {
+        delete anims[i];
+    }
+    if (SoundMgr_IsActive(0x37) == 1) {
+        SoundMgr_Stop(0x37);
     }
 }
 
-static inline void DefeatDemo_Delete(DefeatDemo *demo) {
-    if (demo != 0) {
-        Object_DtorWithGXSync(demo->body, 1);
-        Object_DtorWithGXSync(demo->hand, 1);
-        Object_DtorWithGXSync(demo->effect, 1);
-        delete demo->scene;
-        MemoryManager_TimedFree(demo);
-    }
+inline DefeatDemo::~DefeatDemo() {
+    delete body;
+    delete hand;
+    delete effect;
+    delete scene;
 }
 
 
@@ -2007,8 +1996,8 @@ inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trail
 }
 
 inline clCGameCoinBase::~clCGameCoinBase() {
-    Object_DtorWithGXSync(model, 1);
-    Object_DtorWithGXSync(trailModel, 1);
+    delete model;
+    delete trailModel;
 }
 
 
@@ -2377,10 +2366,10 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     CourseEnvironment_Dtor(env, 1);
     HudManager_dtor(hud, 1);
     CoinShellSet_Delete(shellSet);
-    BossKoopa_Delete(koopa);
+    delete koopa;
     DebrisBurst_Destroy(debris, 1);
-    __dt__7DemoVfxFv(demoVfx, 1);
-    DefeatDemo_Delete(defeatDemo);
+    delete demoVfx;
+    delete defeatDemo;
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();

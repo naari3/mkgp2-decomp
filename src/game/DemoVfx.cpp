@@ -152,7 +152,7 @@ void DemoVfx_Update(DemoVfx *self) {
 
 DemoVfx::~DemoVfx() {
     if (model) {
-        Object_DtorWithGXSync(model, 1);
+        delete model;
     }
     model = 0;
 }

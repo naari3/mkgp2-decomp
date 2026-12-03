@@ -121,7 +121,7 @@ JyugemuReverseFlag::JyugemuReverseFlag(void *driver_) {
 }
 
 JyugemuReverseFlag::~JyugemuReverseFlag() {
-    Object_DtorWithGXSync(this->model, 1);
+    delete this->model;
     this->model = 0;
 }
 

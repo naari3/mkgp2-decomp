@@ -15,7 +15,7 @@ struct CourseObject {
     unsigned char mode;
     char reserved[3];
     float nearZ, farZ;
-    void *model;
+    clNormal3D *model;
     HSD_JObj *joint;
     const char *filename, *jointName;
 };
@@ -32,7 +32,7 @@ struct CourseZone {
 struct CourseZoneSlot {
     int references;
     const char *filename, *jointName;
-    void *model;
+    clNormal3D *model;
     HSD_JObj *joint;
 };
 class CourseSubsystem {
@@ -49,7 +49,7 @@ struct CourseEnvironmentView {
     HSD_JObj *joint38, *joint3C, *joint40, *joint44, *joint48;
     CourseObject *objects;
     clNormal3D *models[8];
-    void *secondaryModel;
+    clNormal3D *secondaryModel;
     float view[3][4];
     float projection[3];
     CollisionFile *collision;

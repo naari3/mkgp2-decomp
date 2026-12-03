@@ -43,10 +43,10 @@ struct CarObject {
 };
 #include "game/types/clShadow.h"
 #include "game/types/WeatherSystem.h"
-struct LakituStart { unsigned char opaque[0x58]; LakituStart(const char *, int, float, float, float); ~LakituStart(); };
+#include "game/types/LakituStart.h"
 struct CourseEnvironment { unsigned char opaque[0x37C]; CourseEnvironment(); ~CourseEnvironment(); };
 #include "game/types/ChallengeGoalCamera.h"
-struct HUD { unsigned char opaque[0x80]; HUD(int); ~HUD(); };
+#include "game/types/HUD.h"
 
 extern "C" {
 extern VObj *g_drawManager;

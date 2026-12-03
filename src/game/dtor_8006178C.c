@@ -5,7 +5,7 @@
  * vtable instance. Each dispatches to `MemoryManager_TimedFree` when the second
  * argument (the delete-flag) is positive, otherwise it just returns
  * `this`. Same pattern as dtor_80036988 / dtor_80036E40 (commit fb9a2cf)
- * and dtor_8024F40C (commit dd3a581).
+ * and RoundResult_Delete (commit dd3a581).
  *
  * The two functions are immediately adjacent (0x8006178C + 0x3C =
  * 0x800617C8) with no wedge in between, so a single TU with one

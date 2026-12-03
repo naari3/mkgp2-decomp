@@ -53,7 +53,7 @@ clPCGrass::clPCGrass() {
 clPCGrass::~clPCGrass() {
     int i;
     if (count > 0) {
-        for (i=0; i<count; i++) Object_DtorWithGXSync(models[i],1);
+        for (i=0; i<count; i++) delete models[i];
         MemoryManager_Free(models);
     }
 }

@@ -58,7 +58,7 @@ clMRPukupuku::clMRPukupuku() {
 }
 
 clMRPukupuku::~clMRPukupuku() {
-    if (model != 0) Object_DtorWithGXSync(model, 1);
+    if (model != 0) delete model;
     if (slots != 0) MemoryManager_Free(slots);
     DebugPrintf(" DeleteMapEffect : clMRPukupuku\n");
 }

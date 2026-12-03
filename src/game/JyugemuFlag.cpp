@@ -94,7 +94,7 @@ JyugemuFlag::JyugemuFlag(FlagDesc *desc_) {
 }
 
 JyugemuFlag::~JyugemuFlag() {
-    Object_DtorWithGXSync(this->model, 1);
+    delete this->model;
     this->model = 0;
 }
 

@@ -905,7 +905,7 @@ game/autodata/sdata_806CEDF8.c:
 game/autodata/rodata_802EB4E0.c:
 	.rodata     start:0x802EB4E0 end:0x802EBA14
 
-game/TrampolineTo_801ba110.c:
+game/YamanaScene_Create.c:
 	extab       start:0x80006848 end:0x80006850
 	extabindex  start:0x800200D8 end:0x800200E4
 	.text       start:0x8004893C end:0x8004895C
@@ -1397,7 +1397,7 @@ game/ShadowBillboard.c:
 	.text       start:0x80061954 end:0x80064CD4
 	.rodata     start:0x802EE320 end:0x802EE510
 
-game/dtor_80064CD4.c:
+game/PCMtxBuf_Dtor.c:
 	extab       start:0x80007F1C end:0x80007F24
 	extabindex  start:0x80020E70 end:0x80020E7C
 	.text       start:0x80064CD4 end:0x80064D28
@@ -2308,7 +2308,7 @@ game/ItemObject_TryAcquireTarget.c:
 	extabindex  start:0x8002237C end:0x80022388
 	.text       start:0x800A4F64 end:0x800A5188
 
-game/Unknown_DeleteIfFlag_800a5188.c:
+game/RaceContextSlot_Dtor.c:
 	extab       start:0x80009C8C end:0x80009C94
 	extabindex  start:0x80022388 end:0x80022394
 	.text       start:0x800A5188 end:0x800A51C4
@@ -2826,64 +2826,14 @@ game/KartFxBurnout.cpp:
 	extabindex  start:0x80022DFC end:0x80022E08
 	.text       start:0x800BC26C end:0x800BD1BC
 
-game/KartFxExhaustRay.c:
-	extab       start:0x8000A868 end:0x8000A878
-	extabindex  start:0x80022E08 end:0x80022E20
-	.text       start:0x800BD1BC end:0x800BDD74
+game/DrawEffectItemFx.c:
+	extab       start:0x8000A868 end:0x8000A8C8
+	extabindex  start:0x80022E08 end:0x80022E98
+	.text       start:0x800BD1BC end:0x800C0398
 	.rodata     start:0x80329E20 end:0x8032A430
 
 game/autodata/rodata_8032A430.c:
 	.rodata     start:0x8032A430 end:0x8032A7E0
-
-game/EffectVfx9_DriftSpark_Tick.c:
-	extab       start:0x8000A878 end:0x8000A880
-	extabindex  start:0x80022E20 end:0x80022E2C
-	.text       start:0x800BDD74 end:0x800BE21C
-
-game/EffectVfx16_StarItemBurst_Tick.c:
-	extab       start:0x8000A880 end:0x8000A888
-	extabindex  start:0x80022E2C end:0x80022E38
-	.text       start:0x800BE21C end:0x800BE3A0
-
-game/EffectVfx15_StarItemAura_Tick.c:
-	extab       start:0x8000A888 end:0x8000A890
-	extabindex  start:0x80022E38 end:0x80022E44
-	.text       start:0x800BE3A0 end:0x800BE5A0
-
-game/EffectVfx13or14_MushroomDust_Tick.c:
-	extab       start:0x8000A890 end:0x8000A898
-	extabindex  start:0x80022E44 end:0x80022E50
-	.text       start:0x800BE5A0 end:0x800BE8E4
-
-game/EffectVfx13_14_84_85_BoostSpark_Tick.c:
-	extab       start:0x8000A898 end:0x8000A8A0
-	extabindex  start:0x80022E50 end:0x80022E5C
-	.text       start:0x800BE8E4 end:0x800BEF18
-
-game/EffectVfx134_KartHitBurst_Tick.c:
-	extab       start:0x8000A8A0 end:0x8000A8A8
-	extabindex  start:0x80022E5C end:0x80022E68
-	.text       start:0x800BEF18 end:0x800BF174
-
-game/EffectVfx29_30_Item4SubFlame_Tick.c:
-	extab       start:0x8000A8A8 end:0x8000A8B0
-	extabindex  start:0x80022E68 end:0x80022E74
-	.text       start:0x800BF174 end:0x800BF4D4
-
-game/EffectItem4SpawnSubFlamePair_Tick.c:
-	extab       start:0x8000A8B0 end:0x8000A8B8
-	extabindex  start:0x80022E74 end:0x80022E80
-	.text       start:0x800BF4D4 end:0x800BF5B0
-
-game/EffectItemChainIndicator_Tick.c:
-	extab       start:0x8000A8B8 end:0x8000A8C0
-	extabindex  start:0x80022E80 end:0x80022E8C
-	.text       start:0x800BF5B0 end:0x800C0004
-
-game/EffectVfx6D_KartSmokeSpark_Tick.c:
-	extab       start:0x8000A8C0 end:0x8000A8C8
-	extabindex  start:0x80022E8C end:0x80022E98
-	.text       start:0x800C0004 end:0x800C0398
 
 game/KartFxDispatchE.cpp:
 	extab       start:0x8000A8C8 end:0x8000A8D0
@@ -8605,7 +8555,7 @@ game/BattleContinueSceneTimer.cpp:
 	.ctors      start:0x802E896C end:0x802E8970
 	.sbss       start:0x806D1AC0 end:0x806D1AC8
 
-game/dtor_8024F40C.c:
+game/RoundResult_Delete.c:
 	extab       start:0x8001E958 end:0x8001E960
 	extabindex  start:0x8002B778 end:0x8002B784
 	.text       start:0x8024F40C end:0x8024F43C
