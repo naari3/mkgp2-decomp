@@ -118,8 +118,8 @@ extern u32 amnet_nm3_bss_80693940[0x1000];
 extern NetChan g_amNetChans[64];
 extern NetState g_amNet;
 extern u32 amnet_nm3_bss_806D1E40;
-extern u32 amnet_nm3_bss_806D1E44;
-extern void (*amnet_nm3_data_804F5800[5])(void);
+extern u32 g_amNetTraceSeq;
+extern void (*g_amNetRecvHandlers[5])(void);
 extern void (*amnet_nm3_data_804F5814[5])(void);
 extern const u32 amnet_setup_nm_rodata_803F2798[10];
 extern const NetHandler amnet_setup_nm_rodata_803F2828[12];
@@ -135,7 +135,7 @@ extern const char lbl_806DC934[5];
 
 static inline void TraceAdd(u8 op, u8 dir, void* buf, u32 addr, u32 size) {
     NetTrace* t;
-    u32 n = amnet_nm3_bss_806D1E44++;
+    u32 n = g_amNetTraceSeq++;
     /* fakematch (hand): natural code is `t = &g_amNetTrace[n & 7];`. The integer
      * accumulate form computes the scaled index into t's register and the table
      * address into a scratch (`add r8, r3, r8` instead of `add r8, r8, r3`). */

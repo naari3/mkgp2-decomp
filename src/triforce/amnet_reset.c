@@ -3,7 +3,7 @@
 /* ---- amnet_nm2_rest.c ---- */
 
 static inline void ProbeTraceAdd(u8 op, u8 dir, void* buf, u32 addr, u32 size) {
-    u32 n = amnet_nm3_bss_806D1E44++;
+    u32 n = g_amNetTraceSeq++;
     u32 i = n & 7;
     g_amNetTrace[i].seq = n;
     g_amNetTrace[i].op = op;

@@ -134,13 +134,13 @@ extern u8* Jvs_GetTxResultPtr(void);
 
 extern AmThread g_amSendThread;
 extern AmThread g_amIrqThread;
-extern AmBackup amsys_bss_806A44A8;
+extern AmBackup g_amBackup;
 extern AmSys g_amSys;
 
-extern u32 amsys_bss_806D1E48;
-extern u32 amsys_bss_806D1E4C;
-extern u8 amsys_bss_806D1E50;
-extern s32 amsys_bss_806D1E54;
+extern u32 g_amSysNetRetries;
+extern u32 g_amSysNetWaitTicks;
+extern u8 g_amSysNetChan;
+extern s32 g_amSysExiRefCount;
 
 static const AmBackupDesc BackupDesc = {"ACBU0001", 0x1F4, 0x83};
 static const AmNetCfg DefaultNetCfg = {0x20, 0x0E, 0x1A, 0xFF, 0xFF, 0xFF};
@@ -254,32 +254,32 @@ s32 fn_80293DD4(void) {
             firm->buf = NULL;
         }
         s->state = 3;
-        amsys_bss_806D1E4C = 0;
-        amsys_bss_806D1E48 = 0;
-        amsys_bss_806D1E50 = 0;
+        g_amSysNetWaitTicks = 0;
+        g_amSysNetRetries = 0;
+        g_amSysNetChan = 0;
     case 3:
-        if (amsys_bss_806D1E4C == 0) {
-            amsys_bss_806D1E50 = fn_80290E44(0, 1);
-            if (amsys_bss_806D1E50 == 0) {
+        if (g_amSysNetWaitTicks == 0) {
+            g_amSysNetChan = fn_80290E44(0, 1);
+            if (g_amSysNetChan == 0) {
                 s->state = 0;
                 break;
             }
         }
         ip = 0;
-        if (fn_80290DB0(amsys_bss_806D1E50, &ip) != 0) {
-            if (++amsys_bss_806D1E4C < 60) {
+        if (fn_80290DB0(g_amSysNetChan, &ip) != 0) {
+            if (++g_amSysNetWaitTicks < 60) {
                 break;
             }
-            if (++amsys_bss_806D1E48 >= 10) {
+            if (++g_amSysNetRetries >= 10) {
                 s->state = 0;
             }
-            amsys_bss_806D1E4C = 0;
-            NetChan_Free(amsys_bss_806D1E50);
-            amsys_bss_806D1E50 = 0;
+            g_amSysNetWaitTicks = 0;
+            NetChan_Free(g_amSysNetChan);
+            g_amSysNetChan = 0;
             fn_8028EAA8(g_amSys.mbId);
             break;
         }
-        amsys_bss_806D1E50 = 0;
+        g_amSysNetChan = 0;
         Net_SetBase(0, ip);
         info = &g_amSys.info;
         ver = 0;
@@ -305,33 +305,33 @@ s32 fn_80293DD4(void) {
             break;
         }
         s->state = 6;
-        amsys_bss_806D1E4C = 0;
-        amsys_bss_806D1E48 = 0;
-        amsys_bss_806D1E50 = 0;
+        g_amSysNetWaitTicks = 0;
+        g_amSysNetRetries = 0;
+        g_amSysNetChan = 0;
     case 6:
-        if (amsys_bss_806D1E4C == 0) {
-            amsys_bss_806D1E50 = fn_80290E44(0x80000000, 1);
-            if (amsys_bss_806D1E50 == 0) {
+        if (g_amSysNetWaitTicks == 0) {
+            g_amSysNetChan = fn_80290E44(0x80000000, 1);
+            if (g_amSysNetChan == 0) {
                 s->state = 0;
                 break;
             }
         }
         ip = 0;
-        if (fn_80290DB0(amsys_bss_806D1E50, &ip) != 0) {
-            if (++amsys_bss_806D1E4C < 60) {
+        if (fn_80290DB0(g_amSysNetChan, &ip) != 0) {
+            if (++g_amSysNetWaitTicks < 60) {
                 break;
             }
-            if (++amsys_bss_806D1E48 >= 10) {
+            if (++g_amSysNetRetries >= 10) {
                 s->state = 4;
                 g_amSys.netId = 0;
             }
-            amsys_bss_806D1E4C = 0;
-            NetChan_Free(amsys_bss_806D1E50);
-            amsys_bss_806D1E50 = 0;
+            g_amSysNetWaitTicks = 0;
+            NetChan_Free(g_amSysNetChan);
+            g_amSysNetChan = 0;
             fn_8028EAA8(g_amSys.netId);
             break;
         }
-        amsys_bss_806D1E50 = 0;
+        g_amSysNetChan = 0;
         info = &g_amSys.info;
         unused = 0;
         fn_80290B28(&unused, NULL);
@@ -352,7 +352,7 @@ s32 fn_80293DD4(void) {
 
 s32 AmSys_SaveCoinBackup(void) {
     s32 ret = 0;
-    AmBackup* bk = &amsys_bss_806A44A8;
+    AmBackup* bk = &g_amBackup;
     s32 r;
 
     if (AmCoin_TakeDirty(1)) {
@@ -497,13 +497,13 @@ static inline void GetDate(u8* out) {
 }
 
 s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
-    AmBackup* bk = &amsys_bss_806A44A8;
+    AmBackup* bk = &g_amBackup;
     AmOptions opt;
     AmInfo* info;
     s32 i;
     u32 r;
 
-    amsys_bss_806D1E54 = 0;
+    g_amSysExiRefCount = 0;
     memset(&g_amSys, 0, sizeof(AmSys));
     g_amSys.ready = 0;
     g_amSys.mode = mode;
@@ -622,25 +622,25 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
 }
 
 s32 AmSys_ExiRelease(s32 a0) {
-    if (--amsys_bss_806D1E54 == 0) {
+    if (--g_amSysExiRefCount == 0) {
         return exi_disconnect(a0);
     }
     return 1;
 }
 
 s32 AmSys_ExiAcquire(s32 a0, s32 a1) {
-    if (amsys_bss_806D1E54++ == 0) {
+    if (g_amSysExiRefCount++ == 0) {
         return exi_connect2(a0, a1);
     }
     return 1;
 }
 
 /* CW allocates these deferred zero-initialized definitions in reverse order. */
-s32 amsys_bss_806D1E54;
-u8 amsys_bss_806D1E50;
-u32 amsys_bss_806D1E4C;
-u32 amsys_bss_806D1E48;
+s32 g_amSysExiRefCount;
+u8 g_amSysNetChan;
+u32 g_amSysNetWaitTicks;
+u32 g_amSysNetRetries;
 AmSys g_amSys;
-AmBackup amsys_bss_806A44A8;
+AmBackup g_amBackup;
 AmThread g_amIrqThread;
 AmThread g_amSendThread;

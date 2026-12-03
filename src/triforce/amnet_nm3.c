@@ -13,15 +13,15 @@ void NetResetTrace(void) {
     g_amNet.numDev = 0;
 }
 
-u32 amnet_nm3_bss_806D1E44;
+u32 g_amNetTraceSeq;
 u32 amnet_nm3_bss_806D1E40;
 
-void (*amnet_nm3_data_804F5800[5])(void) = {NULL, fn_8028F430, fn_8028F3D8, fn_8028F31C, fn_8028F25C};
+void (*g_amNetRecvHandlers[5])(void) = {NULL, fn_8028F430, fn_8028F3D8, fn_8028F31C, fn_8028F25C};
 void (*amnet_nm3_data_804F5814[5])(void) = {NULL, fn_8028F404, fn_8028F348, fn_8028F298, NULL};
 
 static inline void TracePacket(u8 op, u8 dir, void* buf, u32 addr, u32 size) {
     NetTrace* t;
-    u32 n = amnet_nm3_bss_806D1E44++;
+    u32 n = g_amNetTraceSeq++;
     /* fakematch (hand): natural code is `t = &g_amNetTrace[n & 7];`. The integer
      * accumulate form computes the scaled index into t's register and the table
      * address into a scratch (`add r8, r3, r8` instead of `add r8, r8, r3`). */
@@ -238,8 +238,8 @@ s32 Net_WaitIrq(u8* out) {
     } while (kind == 0);
     OSSignalSemaphore(sem);
     index = kind;
-    if (index <= 4 && amnet_nm3_data_804F5800[index] != NULL) {
-        amnet_nm3_data_804F5800[index]();
+    if (index <= 4 && g_amNetRecvHandlers[index] != NULL) {
+        g_amNetRecvHandlers[index]();
     }
     *out = kind;
     g_amNet.rxCount++;

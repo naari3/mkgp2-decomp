@@ -27,8 +27,8 @@ const char lbl_806DC934[] = "GCAM";
 /* ---- amnet_nm2_rest.c ---- */
 
 static inline void ProbeTraceAdd(u8 op, u8 dir, void* buf, u32 addr, u32 size) {
-    u32 i = amnet_nm3_bss_806D1E44 & 7;
-    g_amNetTrace[i].seq = amnet_nm3_bss_806D1E44++;
+    u32 i = g_amNetTraceSeq & 7;
+    g_amNetTrace[i].seq = g_amNetTraceSeq++;
     g_amNetTrace[i].op = op;
     g_amNetTrace[i].dir = dir;
     g_amNetTrace[i].buf = buf;

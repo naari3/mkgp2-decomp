@@ -60,8 +60,8 @@ s32 Net_Init(u32 param) {
         return 1;
     }
     OSInitSemaphore(&g_amNet.irqSem, 0);
-    if (amnet_nm3_data_804F5800[4] != NULL) {
-        amnet_nm3_data_804F5800[4]();
+    if (g_amNetRecvHandlers[4] != NULL) {
+        g_amNetRecvHandlers[4]();
     }
     AmExi_SetExiCallback(2, (EXICallback)Net_OnExiIrq);
     AmExi_ReadIrqMask(0, 2, &v);
