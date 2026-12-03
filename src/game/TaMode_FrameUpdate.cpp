@@ -795,7 +795,7 @@ int TaMode::FrameUpdate()
             tafu::g_raceTimeRemaining = 0.0f;
             HudManager_ShowTimeUp(self->hud);
             tafu::g_sceneTransitionTimer = 180;
-            fn_8016C554(0);
+            WeatherSystem_OnFinish(0);
         }
     }
     Tachometer_RenderDigits();
@@ -842,16 +842,16 @@ int TaMode::FrameUpdate()
             }
             HudManager_ShowFinish(self->hud);
             Object_SetByte10_Return1(self->scene, 1);
-            fn_8016C554(1);
+            WeatherSystem_OnFinish(1);
             tafu::g_raceEnded = 1;
             tafu::g_lakituStartAnimDone = 0;
             ++self->finishFrames;
             tafu::TaMode_FrameUpdate_data_806CF19C = tafu::g_totalRaceTime;
         } else if (tafu::g_lapChangePending) {
             if (tafu::g_finalLapBannerShown) {
-                fn_8016C598();
+                WeatherSystem_OnFinalLap();
                 LapBannerScene_TriggerBannerAnim(self->lapBanner);
-            } else fn_8016C5CC();
+            } else WeatherSystem_OnLap();
             void *stats = TitleStats();
             if (stats) TitleTracker_ResetPerRound(stats, tafu::GetDisplayBufferIndex(), tafu::g_currentLap - 1);
             tafu::g_lapChangePending = 0;

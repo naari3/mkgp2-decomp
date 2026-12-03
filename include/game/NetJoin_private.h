@@ -107,7 +107,7 @@ void SetPcbScratchFlag_806d11a4(void);
 unsigned char PCBComm_ConfirmHostBattle(void);
 void PlayStats_IncSinglePlayJoin(void);
 int CountFlagged__21clCSPartsContPlayerBTFv(SyncWaiter *w);
-void Close__21clCSPartsContPlayerBTFv(SyncWaiter *w);
+void BeginClose__21clCSPartsContPlayerBTFv(SyncWaiter *w);
 void SetLayer__21clCSPartsContPlayerBTFi(SyncWaiter *w, int a);
 void FlowPanel_Draw(FlowPanel *p);
 void FlowPanel_Update(FlowPanel *p, int pressed);

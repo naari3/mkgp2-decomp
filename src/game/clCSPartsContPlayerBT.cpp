@@ -81,7 +81,7 @@ struct clCSPartsContPlayerBT : clCSPartsInerface {
     virtual ~clCSPartsContPlayerBT();
     virtual void Draw();
     int CountFlagged();
-    void Close();
+    void BeginClose(); /* starts the closing animation */
     void SetLayer(int layer);
 };
 
@@ -95,7 +95,7 @@ int clCSPartsContPlayerBT::CountFlagged() {
     return n;
 }
 
-void clCSPartsContPlayerBT::Close() {
+void clCSPartsContPlayerBT::BeginClose() {
     if (closing != 1) {
         closing = 1;
         state = 2;

@@ -199,10 +199,10 @@ public:
     }
     virtual ~clCSPartsInerface() {}
     virtual void Start();
-    virtual void M2();
+    virtual void Close();
     virtual void Update();
-    virtual void Animate();
     virtual void Draw();
+    virtual void Render();
 };
 
 #include "game/types/SpriteRef.h"
@@ -226,7 +226,7 @@ public:
     void *anims[5];
 
     void Stop();
-    virtual void Animate();
+    virtual void Draw();
     virtual void Update();
     unsigned char IsDone();
     virtual ~clCSPartsConquer();
@@ -244,7 +244,7 @@ void clCSPartsConquer::Stop() {
     }
 }
 
-void clCSPartsConquer::Animate() {
+void clCSPartsConquer::Draw() {
     int i;
 
     handle->Stop();

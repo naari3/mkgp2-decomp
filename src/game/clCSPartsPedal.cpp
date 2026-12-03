@@ -44,7 +44,7 @@ void clCSPartsPageChange::Update() {
     }
 }
 
-void clCSPartsPageChange::Animate() {
+void clCSPartsPageChange::Draw() {
     float t;
     float u;
     float dx;
@@ -123,7 +123,7 @@ void clCSPartsHandle::Update() {
     }
 }
 
-void clCSPartsHandle::Animate() {
+void clCSPartsHandle::Draw() {
     float t;
     float u;
     float dx;
@@ -238,7 +238,7 @@ void clCSPartsPedal::Update() {
     }
 }
 
-void clCSPartsPedal::Animate() {
+void clCSPartsPedal::Draw() {
     float s;
     float t;
     float sx;

@@ -6034,7 +6034,7 @@ g_voiceQueue[g_voiceQueueHead].flag = 0;
 g_voiceQueueHead++;
 return 1;
 }
-void fn_801B12A0(void)
+void VoiceSystem_StartGoalFanfare(void)
 {
 int i;
 if (g_voiceSystemInitDone) {
@@ -6066,7 +6066,7 @@ int entryIndex;
 } KartObj;
 extern Speaker g_raceCurrentSpeakerId_p30;
 extern RaceEntry g_raceEntryArray[];
-int fn_801B13B0(void *kart, int priority, unsigned char flag) {
+int RaceVoice_SetSpeaker(void *kart, int priority, unsigned char flag) {
 if (!g_voiceSystemInitDone) {
 return 0;
 }
@@ -6081,7 +6081,7 @@ g_raceCurrentSpeakerId_p30.priority = priority;
 g_raceCurrentSpeakerId_p30.flag = flag;
 return 1;
 }
-int fn_801B1410(KartObj *kart) {
+int RaceVoice_MarkAnnounced(KartObj *kart) {
 if (!g_voiceSystemInitDone) {
 return 0;
 }
@@ -6091,7 +6091,7 @@ return 0;
 g_raceEntryArray[kart->entryIndex].announced = 1;
 return 1;
 }
-int fn_801B1458(KartObj *a, KartObj *b) {
+int RaceVoice_SetRivalPair(KartObj *a, KartObj *b) {
 if (!g_voiceSystemInitDone) {
 return 0;
 }
@@ -6674,7 +6674,7 @@ return 1;
 
 /* ==== game/fn_801B377C.c (0x801b377c) ==== */
 extern OSTime lbl_806D1798;
-void fn_801B377C(void) {
+void VoiceSystem_CountCoinStreak(void) {
 OSTime now;
 if (g_voiceSystemInitDone) {
 now = OSGetTime();
@@ -6741,7 +6741,7 @@ g_currentVoiceStreamHandle = -1;
 g_voiceStreamStartTime = 0;
 g_voiceStreamLastPollTime = 0;
 }
-int fn_801B3980(int id) {
+int VoiceStream_Play(int id) {
 OSTime now;
 if (g_currentVoiceStreamHandle != -1) {
 StopCurrentVoice();
@@ -6762,7 +6762,7 @@ return 1;
 
 void fn_801B3A4C(void) {
 }
-VoiceClip *fn_801B3A50(int id) {
+VoiceClip *VoiceClip_Get(int id) {
 if (id < 0) {
 do {
 id += 0x282;
@@ -6775,7 +6775,7 @@ id -= 0x282;
 }
 return &g_voicePlayCountTable[id];
 }
-int fn_801B3A88(int id) {
+int VoiceClip_WrapId(int id) {
 if (id < 0) {
 do {
 id += 0x282;

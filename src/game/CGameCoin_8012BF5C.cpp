@@ -140,7 +140,7 @@ extern void SetRumbleOutput(int, int);
 extern void fn_8016B32C(void *);
 extern unsigned char SoundMgr_IsActive(int);
 extern void SoundMgr_Stop(int);
-extern void fn_8016C554(int);
+extern void WeatherSystem_OnFinish(int);
 extern void DebrisBurst_Update(void *);
 extern int DebrisBurst_TriggerNear(void *, struct CoinVec *, float);
 extern int DebrisBurst_CountActive(void *);
@@ -1655,7 +1655,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 KartPreview_StartPose(self->m48);
                 HudManager_ShowChallengeResult(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), DebrisBurst_CountActive(self->m70));
                 Object_SetByte10_Return1(self->scene, 1);
-                fn_8016C554(0);
+                WeatherSystem_OnFinish(0);
                 g_lakituStartAnimDone = 0;
             }
             NokoNokoChallenge_SaveResult(self, coins, self->defeated);

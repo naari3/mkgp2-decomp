@@ -9,7 +9,7 @@ void Vec3_Normalize(const Vec3f *, Vec3f *);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 float Object_GetField8(clNormal3D *);
 unsigned char *SyncSlot_GetHostSend();
-void fn_8016C600();
+void WeatherSystem_StartRace();
 void JObj_Hide(clNormal3D *, HSD_JObj *, int);
 void JObj_Show(clNormal3D *, HSD_JObj *, int);
 void SoundMgr_PlaySE(int);
@@ -93,7 +93,7 @@ extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
         SetRaceStartFlag(1);
         if (SyncSlot_GetHostSend()) {
             ((SyncFlags *)SyncSlot_GetHostSend())->countdown = 3;
-        } else fn_8016C600();
+        } else WeatherSystem_StartRace();
     }
     if (self->frame < lbl_806D2528) {
         if (self->phase < 1) {

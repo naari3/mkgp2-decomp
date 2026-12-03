@@ -23,7 +23,7 @@ struct clCSPartsMsgWindow : clCSPartsInerface {
     virtual ~clCSPartsMsgWindow();
     virtual void Update();
     virtual void Draw();
-    virtual void m1C();
+    virtual void Render();
     virtual void m20();
     void Print(float x, float y, float w, float h, float r, float g, float b, float a, const char *fmt, ...);
     void Put(int id, int flag, float x, float y, float w, float h, float r, float g, float b, float a);

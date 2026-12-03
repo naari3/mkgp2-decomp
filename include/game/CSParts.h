@@ -40,11 +40,11 @@ struct clCSPartsInerface {
         alpha = 1.0f;
     }
     virtual ~clCSPartsInerface() {}
-    virtual void m0C();
-    virtual void m10();
+    virtual void Start();
+    virtual void Close();
     virtual void Update();
     virtual void Draw();
-    virtual void m1C();
+    virtual void Render();
 };
 
 /*
@@ -77,13 +77,13 @@ struct clCSParts : clCSPartsInerface {
     virtual ~clCSParts();
 #endif
 #ifdef CSPARTS_MEMBERS
-    virtual void m0C() { CSAnim_PlayTrack(model, -1); }
-    virtual void m10() { CSAnim_ResetTrack(model, -1); }
+    virtual void Start() { CSAnim_PlayTrack(model, -1); }
+    virtual void Close() { CSAnim_ResetTrack(model, -1); }
     virtual void Update() { clCSAnim_update(model, x, y, alpha); }
     virtual void Draw() { CSAnim_DrawTrack(model, obj, -1); }
 #else
-    virtual void m0C();
-    virtual void m10();
+    virtual void Start();
+    virtual void Close();
     virtual void Update();
     virtual void Draw();
 #endif

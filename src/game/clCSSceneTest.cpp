@@ -100,10 +100,10 @@ struct clCSPartsInerface {
     char pad5[0xF];
     virtual ~clCSPartsInerface() {}
     virtual void Start() {}
-    virtual void M2() {}
+    virtual void Close() {}
     virtual void Update() {}
-    virtual void Animate() {}
     virtual void Draw() {}
+    virtual void Render() {}
 };
 struct clCSResultGP : clCTaskInterface { char bytes[0x78 - 0x10]; clCSResultGP(int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
 struct clCSResultTA : clCTaskInterface { char bytes[0x7c - 0x10]; clCSResultTA(int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
@@ -507,14 +507,14 @@ public:
     virtual void Update() {
         if (model) {
             model->Update();
-            model->Animate();
+            model->Draw();
             if (model->finished) {
                 finishState = 1;
             }
         }
     }
     virtual void Draw() {
-        model->Draw();
+        model->Render();
     }
 };
 

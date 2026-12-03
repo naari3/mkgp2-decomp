@@ -61,7 +61,7 @@ void clCSSceneNextRaceBT::Update() {
         if (CountFlagged__21clCSPartsContPlayerBTFv(waiter) == 0 && timing == 0) {
             timing = 1;
             t0 = OSGetTime();
-            Close__21clCSPartsContPlayerBTFv(waiter);
+            BeginClose__21clCSPartsContPlayerBTFv(waiter);
         }
         if (timing == 1 && (float)OSTicksToMilliseconds(OSGetTime() - t0) / lbl_806DB364 >= lbl_806DB368 && PCBComm_ConfirmHostBattle() == 1) {
             t0 = OSGetTime();
@@ -127,7 +127,7 @@ void clCSSceneNextRaceBT::Update() {
                 SetLocalPcbRole(0);
                 lbl_806D17F1 = 0;
             }
-            Close__21clCSPartsContPlayerBTFv(waiter);
+            BeginClose__21clCSPartsContPlayerBTFv(waiter);
             RankLog *log = GetRankLog();
             if (log) {
                 RankLog_OnRoundComplete(log);

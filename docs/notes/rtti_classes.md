@@ -1131,7 +1131,7 @@ clCSPartsSpriteTest::Draw). What it took:
 - Their weak vtables and inline members come out as extra copies; they are
   renamed to the existing symbols (`__vt__16clSceneInterface`, `__vt__16clYTaskInterface`,
   `__vt__16clCTaskInterface`, `__vt__17clCSPartsInerface`, `__dt__16clSceneInterfaceFv`, `__dt__16clCTaskInterfaceFv`,
-  `__dt__16clYTaskInterfaceFv`, `__dt__17clCSPartsInerfaceFv`, `clCSPartsInerface_Start`..) and mwld drops them.
+  `__dt__16clYTaskInterfaceFv`, `__dt__17clCSPartsInerfaceFv`, `Start__17clCSPartsInerfaceFv`..) and mwld drops them.
   That only works while the object keeps its `.comment` section: MWLD reads
   the weak flag from there, not from the ELF binding. The `DATA_ALIGN4_TUS`
   rule (`postprocess_data_alignment.py`) removes `.comment`, and then every
@@ -1144,7 +1144,7 @@ clCSPartsSpriteTest::Draw). What it took:
 ### clCSPartsPedal, clCSPartsHandle, clCSPartsPageChange (2026-12-01)
 
 `src/game/clCSPartsPedal.cpp` replaces `SpriteEffects.c` (C with hand-set
-vptrs) and three autodata pieces. `Draw__18clCSPartsChallengeFv` at the end of the old unit
+vptrs) and three autodata pieces. `Render__18clCSPartsChallengeFv` at the end of the old unit
 is clCSPartsChallenge's Draw: the RTTI shows clCSPartsChallenge has its own
 clCSPartsInerface record and name, so it is another unit (ResultFx.c,
 GC/2.6); it sits in `clCSPartsChallenge_Draw.cpp` until that unit is done.

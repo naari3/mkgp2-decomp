@@ -3,7 +3,7 @@
 #pragma opt_common_subs off
 /* Matches with opt_common_subs off; the reply header is spelled out so the
  * flag word still goes through one byte-reversed store. */
-s32 fn_8029121C(u8 ch) {
+s32 AmSrv_ReadMemBlock(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
     u32* base = Net_GetResetState();

@@ -8,9 +8,9 @@
 extern void __dt__Q210nsMenuUtil10clMenuNodeFv();
 extern void __dt__17clCSPartsYNWindowFv();
 extern void what__Q23std11logic_errorCFv();
-extern void clCSPartsInerface_Start();
-extern void fn_8013EB48();
-extern void clCSPartsInerface_Draw();
+extern void Start__17clCSPartsInerfaceFv();
+extern void Close__17clCSPartsInerfaceFv();
+extern void Render__17clCSPartsInerfaceFv();
 extern void fn_80141A70();
 extern void Draw__18clCSPartsMsgWindowFv();
 extern void Update__18clCSPartsMsgWindowFv();

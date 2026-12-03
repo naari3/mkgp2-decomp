@@ -49,7 +49,7 @@ static inline void TA_makeDigits(clCSSceneAccoladeTA *self, int &res) {
         res = Time_GetClockDigit(8 - i, self->time) + 0x1531;
         self->digits[i] = new clCSPartsResultTimeNum(res);
         self->digits[i]->obj = 1;
-        self->digits[i]->m0C();
+        self->digits[i]->Start();
     }
 }
 
@@ -205,7 +205,7 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
     DrawResultSprite(1, 173.0f, 132.0f, alpha, 0x1530, 0);
     for (int i = 0; i < 9; i++) {
         if (0.0f == k) {
-            digits[i]->m0C();
+            digits[i]->Start();
         }
         digits[i]->SetPos(s_partX[i], 177.0f);
         digits[i]->alpha = alpha;
@@ -541,7 +541,7 @@ void clCSSceneAccoladeTA::Update() {
     case 11:
         record->Update();
         if (timer >= lbl_806DB0D8 || (timer >= lbl_806DB0DC && pressed)) {
-            record->m10();
+            record->Close();
             timer = lbl_806DB074;
             state = 12;
         }
@@ -764,7 +764,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     TA_makeDigits(this, res);
     record = new clCSPartsResultRecord;
     record->obj = 1;
-    record->m0C();
+    record->Start();
     title = dynamic_cast<clCSSceneGetTitle *>(clCSSceneGetTitle_Create());
     showBanner = RoundResult_GetInstance()->flag;
     SpritePairOwner_Reset(prompt.p);

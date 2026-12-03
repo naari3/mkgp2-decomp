@@ -91,7 +91,7 @@ struct clCSPartsYNWindow : clCSPartsInerface {
     virtual ~clCSPartsYNWindow();
     virtual void Update();
     virtual void Draw();
-    virtual void m1C();
+    virtual void Render();
     virtual int Poll();
     virtual void SetLabels();
     char pad18[0x84 - 0x18];
@@ -374,7 +374,7 @@ void clCSSceneNextRace::Draw() {
             SpriteHandle_DrawSingleLayer(i);
         }
         if (self->panel) {
-            self->panel->m1C();
+            self->panel->Render();
         }
         HSD_StateInvalidate(-1);
     }

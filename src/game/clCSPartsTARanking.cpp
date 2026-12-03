@@ -136,8 +136,8 @@ struct clCSPartsTARanking : clCSPartsInerface {
     EntryVec vec;
     CursorPtr cursor;
     virtual ~clCSPartsTARanking();
-    virtual void m0C();
-    virtual void m10();
+    virtual void Start();
+    virtual void Close();
     virtual void Update();
     virtual void Draw();
     clCSPartsTARanking();
@@ -384,13 +384,13 @@ extern "C++" clCSPartsTARanking::~clCSPartsTARanking() {
     for (PanelItem **it = vec.begin(); it != vec.end(); it++) { delete *it; }
 }
 
-extern "C++" void clCSPartsTARanking::m0C() {
+extern "C++" void clCSPartsTARanking::Start() {
     RankPanel *self = this;
     self->state = 1;
     self->timer = lbl_806D7AE4;
 }
 
-extern "C++" void clCSPartsTARanking::m10() {
+extern "C++" void clCSPartsTARanking::Close() {
     RankPanel *self = this;
     self->state = 3;
     self->timer = lbl_806D7AE4;

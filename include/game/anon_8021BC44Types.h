@@ -125,8 +125,8 @@ struct clCSPartsInerface {
     float alpha;
     void SetPos(float px, float py) { x = px; y = py; }
     virtual ~clCSPartsInerface();
-    virtual void m0C();
-    virtual void m10();
+    virtual void Start();
+    virtual void Close();
     virtual void Update();
     virtual void Draw();
 };

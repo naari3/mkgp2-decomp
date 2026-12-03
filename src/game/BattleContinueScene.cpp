@@ -137,7 +137,7 @@ float PcbSyncTable_LookupValueByState(int state);
 void SetPcbScratchFlag_806d11a4(void);
 unsigned char PCBComm_ConfirmHostBattle(void);
 int CountFlagged__21clCSPartsContPlayerBTFv(SyncWaiter *w);
-void Close__21clCSPartsContPlayerBTFv(SyncWaiter *w);
+void BeginClose__21clCSPartsContPlayerBTFv(SyncWaiter *w);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 }
@@ -450,7 +450,7 @@ void clRsContinueTaskBT::Update() {
             waiting = 1;
             field38 = 0;
             waitStart = OSGetTime();
-            Close__21clCSPartsContPlayerBTFv(waiter);
+            BeginClose__21clCSPartsContPlayerBTFv(waiter);
         }
         if (waiting > 0) {
             if ((float)OSTicksToMilliseconds(OSGetTime() - waitStart) / lbl_806DC058 >= lbl_806DC05C) {
@@ -490,7 +490,7 @@ void clRsContinueTaskBT::Update() {
         break;
     case 8:
         if ((float)OSTicksToMilliseconds(OSGetTime() - waitStart) / lbl_806DC058 >= lbl_806DC060) {
-            Close__21clCSPartsContPlayerBTFv(waiter);
+            BeginClose__21clCSPartsContPlayerBTFv(waiter);
             state = 9;
         }
         break;
