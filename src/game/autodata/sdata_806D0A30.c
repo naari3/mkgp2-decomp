@@ -40,7 +40,6 @@ extern char sdata_806D09E8_data_804F20A8[];
 extern char sdata_806D09E8_data_804F2110[];
 
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
-#pragma force_active on
 
 /* decl: char / int / unsigned int / void * */
 const char *s_clCDispInterface[2] = {
@@ -85,4 +84,3 @@ float ItemViewer_data_806D0A70 = 0.0f;
 float ItemViewer_data_806D0A74 = 0.0f;
 float ItemViewer_data_806D0A78 = 0.0f;
 
-#pragma force_active reset

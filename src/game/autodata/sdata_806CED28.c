@@ -26,7 +26,6 @@ extern char lbl_806D22C0[];
 /* layout as declared in src/game/BootDispatcher.cpp */
 #include "game/types/BootColor.h"
 
-#pragma force_active on
 
 BootHooks lbl_806CED28[1] = {
     { 0, 0 }
@@ -37,4 +36,3 @@ BootColor lbl_806CED34[1] = {
     { 0, 0, 0, 0xFF }
 };
 
-#pragma force_active reset

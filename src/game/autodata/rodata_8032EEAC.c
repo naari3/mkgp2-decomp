@@ -63,7 +63,6 @@ typedef struct BananaTriple_Tick_HeldAndHoming_32to36_rodata_8032EFF0_Pool {
     float f_428;
 } BananaTriple_Tick_HeldAndHoming_32to36_rodata_8032EFF0_Pool;
 
-#pragma force_active on
 
 /* decl: HeldRadii */
 const GabyouItem_Tick_HeldAndHoming_2Eto31_rodata_8032EEAC_Pool GabyouItem_Tick_HeldAndHoming_2Eto31_rodata_8032EEAC = {
@@ -148,4 +147,3 @@ const Vec Enraku_State1_Held_rodata_8032F524[1] = {
 };
 const char lbl_8032F530[] = "enmaku_effect_joint";
 
-#pragma force_active reset

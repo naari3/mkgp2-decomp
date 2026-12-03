@@ -11,7 +11,6 @@
 /* layout as declared in src/game/KartFxDispatchE.cpp */
 #include "game/types/StatePair.h"
 
-#pragma force_active on
 
 const TwinYaws lbl_806D5018[1] = {
     { { 0.0f, 3.141592f } }
@@ -126,4 +125,3 @@ const StatePair lbl_806D51A8[1] = {
 const int lbl_806D51AC = 2;
 const int lbl_806D51B0 = 3;
 
-#pragma force_active reset

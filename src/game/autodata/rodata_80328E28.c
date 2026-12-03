@@ -42,10 +42,8 @@ extern char lbl_806D4F2C[];
 /* layout as declared in src/game/ReverseChallenge.c */
 #include "game/types/RCQuadPtsC.h"
 
-#pragma force_active on
 
 /* 8-aligned in the original: probably the first object of a TU */
 const char lbl_80328E28[] __attribute__((aligned(8))) = "WC_challenge_map.dat";
 const char lbl_80328E40[] = "challenge_demo_player_set_joint";
 
-#pragma force_active reset

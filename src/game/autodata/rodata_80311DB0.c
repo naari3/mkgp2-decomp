@@ -6,7 +6,6 @@
 #include "game/autodata.h"
 #include "game/types/Vec.h"
 
-#pragma force_active on
 
 const char lbl_80311DB0[] = "!(jobj->flags & JOBJ_USE_QUATERNION)";
 /* decl: unsigned int */
@@ -19,4 +18,3 @@ const float Jyugemu_ReverseFlag_Ctor_rodata_80311DF0[3] __attribute__((aligned(8
 const char lbl_80311DFC[] = "!(jobj->flags & JOBJ_USE_QUATERNION)";
 const unsigned char lbl_80311E24[] = "jyugemu_reverse.dat";
 
-#pragma force_active reset

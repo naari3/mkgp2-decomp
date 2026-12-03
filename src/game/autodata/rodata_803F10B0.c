@@ -150,7 +150,6 @@ typedef struct sdata_806D09E8_rodata_803F1284_Pool {
     char s_128[12];
 } sdata_806D09E8_rodata_803F1284_Pool;
 
-#pragma force_active on
 
 const Vec2 SpeedHud_rodata_803F10B0[2] = {
     { 64.0f, 27.0f },
@@ -177,4 +176,3 @@ const Vec2 SpeedHud_rodata_803F10C0[18] = {
     { -1.0f, 42.0f }
 };
 
-#pragma force_active reset

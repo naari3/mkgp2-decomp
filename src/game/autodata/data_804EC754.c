@@ -8,7 +8,6 @@
 extern char data_804EC754_data_804EC71C[];
 extern char data_804EC754_data_806D02E8[];
 
-#pragma force_active on
 
 /* element type read off the values (all small integers), not from code */
 int data_804EC754_data_804EC754[32] = {
@@ -26,4 +25,3 @@ void *g_rewardItemLists[5] = {
     0
 };
 
-#pragma force_active reset

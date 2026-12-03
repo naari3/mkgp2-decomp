@@ -239,7 +239,6 @@ extern char lbl_806DA6A0[];
 /* layout as declared in src/game/anon_8020314C_nm2.cpp */
 #include "game/types/MsgPopupState.h"
 
-#pragma force_active on
 const char *lbl_806D00C0[2] = {
     (const char *)&lbl_803BFBA0, 0
 };
@@ -283,4 +282,3 @@ void *lbl_806D0100[2] = {
     (void *)&lbl_804EBDFC
 };
 
-#pragma force_active reset

@@ -239,11 +239,9 @@ extern char lbl_806DA6A0[];
 /* layout as declared in src/game/anon_8020314C_nm2.cpp */
 #include "game/types/MsgPopupState.h"
 
-#pragma force_active on
 
 int lbl_806D02D8 = -1;
 int g_cardRewardRandomItem = -1;
 int g_cardRewardItem = -1;
 int lbl_806D02E4 = -1;
 
-#pragma force_active reset

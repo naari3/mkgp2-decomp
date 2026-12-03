@@ -32,7 +32,6 @@ extern char lbl_806D46BC[];
 extern char lbl_806D46C4[];
 extern char lbl_806D4748[];
 
-#pragma force_active on
 
 /* decl: int / unsigned int */
 int lbl_806CF140 = -1;
@@ -43,4 +42,3 @@ unk8 VSMode_FrameUpdate_data_806CF148[1] = {
 };
 int BtMode_Init_data_806CF14C = -1;
 
-#pragma force_active reset

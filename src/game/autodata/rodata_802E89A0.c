@@ -5,7 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 /* element type read off the values (all floats), not from code */
 const float lbl_802E89A0[255] = {
@@ -78,4 +77,3 @@ const char FlowDispatcher_Create_rodata_802E8DBC[380] = {
     32, 109, 111, 100, 101, 10, 0, 0
 };
 
-#pragma force_active reset

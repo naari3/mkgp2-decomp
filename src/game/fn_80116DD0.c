@@ -1,6 +1,5 @@
 #include "game/types/AnimEntry.h"
 /* --- owned .data 0x80421FE0..0x8042209C (tools/own_data.py) --- */
-#pragma force_active on
 unsigned int lbl_80421FE0[6] = { 0x00000000, 0x00000001, 0x0000000C, 0x0000002A, 0x0000003C, 0xFFFFFFFE };
 unsigned int lbl_80421FF8[5] = { 0x3F19999A, 0x3F0CCCCD, 0x3EA8F5C3, 0x3F933333, 0x3F19999A };
 unsigned int lbl_8042200C[6] = { 0x00000000, 0x00000001, 0x0000000F, 0x00000028, 0x0000003C, 0xFFFFFFFE };
@@ -16,7 +15,6 @@ AnimEntry lbl_80422064[7] = {
     { 10, { 0, 0, 0 }, &lbl_80422050 },
     { 13, { 0, 0, 0 }, 0 }
 };
-#pragma force_active reset
 #include "game/types/ItemObject.h"
 #include "game/types/BounceItemWork.h"
 /* fn_80116DD0 (0x80116DD0): item held in the driver's hand: spawn its

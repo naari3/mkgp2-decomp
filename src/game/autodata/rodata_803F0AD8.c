@@ -150,7 +150,6 @@ typedef struct sdata_806D09E8_rodata_803F1284_Pool {
     char s_128[12];
 } sdata_806D09E8_rodata_803F1284_Pool;
 
-#pragma force_active on
 
 /* element type read off the values (all floats), not from code */
 const float KartAlertPanel_rodata_803F0AD8[258] = {
@@ -266,4 +265,3 @@ const char KartAlertPanel_rodata_803F1034[60] = {
     111, 117, 110, 116, 101, 114, 0, 0, 0, 0, 0, 0
 };
 
-#pragma force_active reset

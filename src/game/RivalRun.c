@@ -120,7 +120,6 @@ typedef struct RivalRunState {
 
 #include "game/singleton.h"
 /* --- owned .rodata 0x803580F8..0x8035C23E (tools/own_data.py) --- */
-#pragma force_active on
 /* element type read off the values (all floats), not from code */
 extern const float RivalRun_rodata_803580F8[621] = {
     4090.0376f, 301.0f, -1079.1754f, 4086.0151f, 301.0f, -1035.2985f, 4083.388f, 301.0f,
@@ -681,7 +680,6 @@ float RivalRun_RivalAIUpdate_data_806CF614 = 0.4f;
 float RivalRun_RivalAIUpdate_data_806CF618 = 100.0f;
 float RivalRun_RivalAIUpdate_data_806CF61C = 100.0f;
 float RivalRun_RivalAIUpdate_data_806CF620 = 1.0f;
-#pragma force_active reset
 C_REGION_END
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): an uncalled
  * type check puts the RTTI names "clCGameRB",
@@ -690,9 +688,7 @@ C_REGION_END
 clCGameRB *clCGameRB::CheckType(clJobRunner *p) { return dynamic_cast<clCGameRB *>(p); }
 #pragma cplusplus reset
 C_REGION_BEGIN
-#pragma force_active on
 extern const char lbl_8035C22C[] = "jyugemu_start.dat";
-#pragma force_active reset
 
 /* === extracted from auto_RivalRun_Draw_text === */
 /* Copy into the TU between forward decls and function bodies; */

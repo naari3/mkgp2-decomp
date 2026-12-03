@@ -51,9 +51,7 @@ typedef struct sdata_806CEFE0_rodata_803215FC_Pool {
     int i_380;
 } sdata_806CEFE0_rodata_803215FC_Pool;
 
-#pragma force_active on
 
 const char lbl_80321178[] = "***** RandSeed( %d ) *****\n";
 const char lbl_80321194[] = "***** SetRandSeedEnable( %d ) *****\n";
 
-#pragma force_active reset

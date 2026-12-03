@@ -6,7 +6,6 @@
 #include "game/autodata.h"
 #include "game/types/CountdownResStep.h"
 
-#pragma force_active on
 
 /* 8-aligned in the original: probably the first object of a TU */
 const char lbl_803C0020[] __attribute__((aligned(8))) = "select_bg.dat";
@@ -80,4 +79,3 @@ const float lbl_803C0228[2][2] = {
     { 14.0f, 2.0f }
 };
 
-#pragma force_active reset

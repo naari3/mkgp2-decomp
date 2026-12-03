@@ -10,7 +10,6 @@
 /* layout as declared in src/game/SuikaBallObj_UpdatePhysics.c */
 #include "game/types/BallProbes.h"
 
-#pragma force_active on
 
 const Vec3 SuikaBallObj_Init_rodata_80355900[1] = {
     { 0.0f, 0.0f, 0.0f }
@@ -28,4 +27,3 @@ const char lbl_80355978[] = "cam_challenge_goal.dat";
 const char lbl_80355990[] = "challenge_demo_DK.dat";
 const char lbl_803559A8[] = "DK_challenge_demo_player_set_joint";
 
-#pragma force_active reset

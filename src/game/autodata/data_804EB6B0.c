@@ -15,7 +15,6 @@ extern char lbl_806D00E8[];
 extern char data_804EB6B0_data_806D0110[];
 extern char data_804EB6B0_data_806D0118[];
 
-#pragma force_active on
 
 /* decl: int / unsigned int */
 unsigned int g_itemIdToIndexTable[328] = {
@@ -167,4 +166,3 @@ void *lbl_804EBDFC[7] = {
     0
 };
 
-#pragma force_active reset

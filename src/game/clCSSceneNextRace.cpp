@@ -18,7 +18,6 @@
 
 /* The 255-float table every unit including this header family starts its
  * .rodata with (the section anchor; see clYokome in docs/notes/rtti_classes.md). */
-#pragma force_active on
 static const float sHeaderFloats[255] = {
     1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
     66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
@@ -54,7 +53,6 @@ static const float sHeaderFloats[255] = {
     83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f
 };
 
-#pragma force_active reset
 
 #include "game/types/InputState.h"
 

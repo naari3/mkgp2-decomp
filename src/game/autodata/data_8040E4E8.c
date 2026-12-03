@@ -43,7 +43,6 @@ typedef struct VS_MODE_Row {
     float f_08;
 } VS_MODE_Row;
 
-#pragma force_active on
 
 VS_MODE_Row VS_MODE[48] = {
     { 6, { 0, 0, 0 }, 120.0f, 15.0f },
@@ -96,4 +95,3 @@ VS_MODE_Row VS_MODE[48] = {
     { 5, { 0, 0, 0 }, 100.0f, 30.0f }
 };
 
-#pragma force_active reset

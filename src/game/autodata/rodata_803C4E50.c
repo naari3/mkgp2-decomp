@@ -5,10 +5,8 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const int lbl_803C4E50[4] = {
     407, 409, 408, 0
 };
 
-#pragma force_active reset

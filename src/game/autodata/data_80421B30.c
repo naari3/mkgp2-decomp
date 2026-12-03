@@ -8,7 +8,6 @@
 /* layout as declared in src/game/fn_80108484.c */
 #include "game/types/ItemBendParam.h"
 
-#pragma force_active on
 
 ItemBendParam lbl_80421B30[7] = {
     { -0.12217302f, 0.20943946f, 0.0f },
@@ -20,4 +19,3 @@ ItemBendParam lbl_80421B30[7] = {
     { -0.043633223f, -0.20943946f, 0.0f }
 };
 
-#pragma force_active reset

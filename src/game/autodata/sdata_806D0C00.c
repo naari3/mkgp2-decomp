@@ -5,8 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 int __OSIsGcam = 1;
 
-#pragma force_active reset

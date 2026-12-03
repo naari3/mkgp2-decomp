@@ -83,7 +83,6 @@ extern char lbl_806CF810[];
 extern char __RTTI__17clCSSceneAccolade[];
 extern char lbl_806D7E20[];
 
-#pragma force_active on
 
 void *sdata_806CF750_data_8048F0F0[3] = {
     (void *)&lbl_806CF810,
@@ -98,4 +97,3 @@ void *g_accoladeWinnerText[4] = {
     (void *)&data_8048EEE8_rodata_80363CD4
 };
 
-#pragma force_active reset

@@ -5,11 +5,9 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const char lbl_803BD08C[] = "clEnemyParam4Player _dt\n";
 const char lbl_803BD0A8[] = "clEnemyParam4Player _ct\n";
 const char lbl_803BD0C4[] = "clEnemyParam _dt\n";
 const char lbl_803BD0D8[] = "clEnemyParam _ct\n";
 
-#pragma force_active reset

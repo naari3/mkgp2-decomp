@@ -191,7 +191,6 @@ extern char lbl_806D7318[];
 extern char lbl_806D7378[];
 extern char lbl_806D74C0[];
 
-#pragma force_active on
 
 unsigned char lbl_806CF3C0[] = "7897:";
 int HeartCompoundItem_Update_data_806CF3C8 = 70;
@@ -237,4 +236,3 @@ float lbl_806CF450[2] = {
 unsigned int gResTableCacheKey = 0xFFFFFFFF;
 unsigned int gResTableCacheIdx = 0xFFFFFFFF;
 
-#pragma force_active reset

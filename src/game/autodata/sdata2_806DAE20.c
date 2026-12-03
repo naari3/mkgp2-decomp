@@ -16,7 +16,6 @@ extern char lbl_803C5DA8[];
 extern char lbl_803C9BD0[];
 extern char lbl_803D3AB0[];
 
-#pragma force_active on
 
 const float lbl_806DAE20 = 2e+03f;
 const float lbl_806DAE24 = 0.8f;
@@ -612,4 +611,3 @@ const float lbl_806DB6C8 = 0.875f;
 const float lbl_806DB6CC = 0.0f;
 const float lbl_806DB6D0 = 1.0f;
 
-#pragma force_active reset

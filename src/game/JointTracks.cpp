@@ -2,7 +2,6 @@
 #include "game/types/clMapAnim.h"
 /* --- owned .rodata 0x803E5D38..0x803EEE30 (tools/own_data.py) --- */
 extern "C" char lbl_806DBDD8[];
-#pragma force_active on
 extern "C" const unsigned int JointTracks_rodata_803E5D38[3] = { 0x00000000, 0x00000000, 0x00000000 };
 extern "C" const unsigned int JointTracks_rodata_803E5D44[9] = { 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000 };
 extern "C" const TrackKey JointTracks_rodata_803E5D68[6] = { { 0, 0, 0.0f }, { 60, 0, -209.85f }, { 120, 0, 0.0f }, { 180, 0, 227.01f }, { 240, 0, 1.87f }, { -1, 0, 0.0f } };
@@ -4084,7 +4083,6 @@ extern "C" const void *const lbl_803EEC78[13] = {
     (void *)0x0,
     (void *)0x0
 };
-#pragma force_active reset
 
 // -inline deferred: functions are emitted in reverse source order.
 clMapAnimBase::~clMapAnimBase() {}

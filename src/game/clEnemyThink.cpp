@@ -452,7 +452,6 @@ extern "C" void KartController_TimedUpdate(clEnemyThink *self) {
 }
 
 /* 0x801E6ED4: per-frame update */
-#pragma force_active on
 extern "C" {
 // Shared AI tuning curves, followed by kart bounds and attachment offsets.
 static const float KartController_Update_rodata_803BD320[255] = {
@@ -505,7 +504,6 @@ static const KCVec lbl_803BD758 = {0.0f, 4.8f, 2.4f};
 static const KCVec lbl_803BD764 = {0.0f, 12.0f, 0.0f};
 extern const int KartController_Update_rodata_803BD770[3] = {73,43,62};
 }
-#pragma force_active reset
 
 #pragma inline_max_size(10000)
 #pragma inline_max_total_size(100000)

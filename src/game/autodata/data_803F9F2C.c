@@ -23,7 +23,6 @@ extern char data_803F9F2C_data_806CEF10[];
 /* layout as declared in src/game/ShadowBillboard.c */
 #include "game/types/PCCourseCamEntry.h"
 
-#pragma force_active on
 
 static unk32 lbl_803F9F2C[1] = {
     0x00000000
@@ -97,4 +96,3 @@ PCCourseCamEntry ShadowBillboard_data_803F9F30[66] = {
     { -1, -1, -1, -1, { { { 0.0f, 1000.0f, 0.0f }, { 1000.0f, 1000.0f, 0.0f }, { 500.0f, 0.0f, 500.0f } }, { { 0.0f, 1000.0f, 0.0f }, { 1000.0f, 1000.0f, 0.0f }, { 500.0f, 0.0f, 500.0f } }, { { 0.0f, 1000.0f, 0.0f }, { 1000.0f, 1000.0f, 0.0f }, { 500.0f, 0.0f, 500.0f } } } }
 };
 
-#pragma force_active reset

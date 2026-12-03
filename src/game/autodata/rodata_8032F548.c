@@ -5,11 +5,9 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const char lbl_8032F548[] = "it_n_01_k_koura_null_joint";
 const char lbl_8032F564[] = "it_n_01_koware_joint";
 /* 8-aligned in the original: probably the first object of a TU */
 const char lbl_8032F580[] __attribute__((aligned(8))) = "heart_k_center_joint";
 
-#pragma force_active reset

@@ -33,7 +33,6 @@ extern char lbl_8032D03C[];
 extern char data_8041A4F8_data_806CF324[];
 extern char lbl_806D5868[];
 
-#pragma force_active on
 
 int DbgMenu_data_8041C7E0[16] = {
     0, 1, 2, 3, 4, 5, 6, 7,
@@ -97,4 +96,3 @@ DbgMenuEntry DbgMenu_HandleInput_data_8041C920[14] = {
     { (void *)TestMenuRaceStart_Ctor, (void *)&lbl_8032D03C }
 };
 
-#pragma force_active reset

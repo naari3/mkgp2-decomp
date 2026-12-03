@@ -19,7 +19,6 @@ typedef struct YesNoButtonR_rodata_803C26E4_Pool {
     char s_070[16];
 } YesNoButtonR_rodata_803C26E4_Pool;
 
-#pragma force_active on
 
 /* 8-aligned in the original: probably the first object of a TU */
 const Vec lbl_803C2808[1] __attribute__((aligned(8))) = {
@@ -29,4 +28,3 @@ const Vec lbl_803C2814[1] = {
     { 0.0f, 0.0f, 0.0f }
 };
 
-#pragma force_active reset

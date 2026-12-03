@@ -8,7 +8,6 @@
 /* layout as declared in src/game/FlowPanel_SetPos.cpp */
 #include "game/types/FKPosition.h"
 
-#pragma force_active on
 
 const FKPosition lbl_8039FC60[10] = {
     { 320.0f, 230.0f },
@@ -23,4 +22,3 @@ const FKPosition lbl_8039FC60[10] = {
     { 0.0f, 0.0f }
 };
 
-#pragma force_active reset

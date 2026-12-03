@@ -94,7 +94,6 @@ extern char lbl_806D2C8C[];
 extern char lbl_806D2C90[];
 extern char lbl_806D2C94[];
 
-#pragma force_active on
 
 float LakituStart_UpdateCountdown_data_806CEDB8 = 301.0f;
 float lbl_806CEDBC = 3.3e+02f;
@@ -127,4 +126,3 @@ void *KartDriver_InitFull_data_806CEDE8[2] = {
     0
 };
 
-#pragma force_active reset

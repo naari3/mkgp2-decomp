@@ -385,7 +385,6 @@ extern char lbl_806D5850[];
 extern char lbl_806D5858[];
 extern char lbl_806D5860[];
 
-#pragma force_active on
 
 SpriteAnimEntry g_itemDescriptorTable_data_8041A4F8[11] = {
     { 1, 0.0f, 0.0f },
@@ -1003,4 +1002,3 @@ EffectModelRow lbl_8041BC00[152] = {
     { lbl_8032BB3C, 0, { 0, 0, 0 }, 0, 0, { 0, 0, 0 }, 0 }
 };
 
-#pragma force_active reset

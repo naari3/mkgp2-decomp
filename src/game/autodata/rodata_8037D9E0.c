@@ -6,7 +6,6 @@
 #include "game/autodata.h"
 #include "game/types/Vec.h"
 
-#pragma force_active on
 
 const Vec BananaField_TestHitBox_rodata_8037D9E0[13] = {
     { 10.0f, 10.0f, 6.0f },
@@ -25,4 +24,3 @@ const Vec BananaField_TestHitBox_rodata_8037D9E0[13] = {
 };
 const char lbl_8037DA7C[] = "it_a_01_banana.dat";
 
-#pragma force_active reset

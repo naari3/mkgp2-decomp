@@ -37,10 +37,8 @@ typedef struct TexWrap {
     float v;
 } TexWrap;
 
-#pragma force_active on
 
 TexWrap lbl_80495E30[2] = {
     { -1.0f, 2, 1, { 0, 0 }, 0.0f, -0.1f },
     { -150.0f, 3, 3, { 0, 0 }, 0.0f, -0.1f }
 };
-#pragma force_active reset

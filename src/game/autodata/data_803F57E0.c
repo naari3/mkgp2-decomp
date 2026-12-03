@@ -120,7 +120,6 @@ extern char data_803F57E0_data_806CEDA0[];
 extern char data_803F57E0_data_806CEDA8[];
 extern char __RTTI__8clShadow[];
 
-#pragma force_active on
 
 /* decl: HSD_ClassInfo / char / unsigned int */
 void *g_mjobjClassInfo[21] = {
@@ -196,4 +195,3 @@ void *g_mobj1ClassInfo[22] = {
     0
 };
 
-#pragma force_active reset

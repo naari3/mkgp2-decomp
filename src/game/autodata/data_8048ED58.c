@@ -69,7 +69,6 @@ extern char lbl_806D7A60[];
 extern char lbl_806D7A68[];
 extern char lbl_806D7A70[];
 
-#pragma force_active on
 
 char *PodiumPose_data_8048ED58[6] = {
     (char *)&lbl_803608D0,
@@ -110,4 +109,3 @@ char *PodiumPose_data_8048EDA4[13] = {
     (char *)&lbl_806D7A70
 };
 
-#pragma force_active reset

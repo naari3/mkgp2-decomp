@@ -1510,24 +1510,25 @@ piece of the port's C++ ABI bridge) and from typed members.
     as hand-written ResultBuf1/2, so one header waits for the same MSL
     decision.
   - TextManager (types/TextManager.h, full layout from TextRenderer_Draw)
-    absorbed GlyphText, CardStackText and TextDraw801F. Still separate:
-    TexMgr, TextSprite (TextRow, clCpop: deleted without a destructor
-    call, so that class has none), csSceneCoinMilage's TextSprite (an
-    extra weak destructor) and the ...Text classes. FlowScene.h,
-    clMnYesNoSupport.h and anon_8021BC44Types.h define
-    TEXTMANAGER_EXTERN_DTOR; a unit that needs the inline destructor
-    defines `inline TextManager::~TextManager() {}` after them.
+    absorbed GlyphText, CardStackText, TextDraw801F and the TextSprite of
+    clFlowCard, TextRow and clCpop (clCpop frees the lines with operator
+    delete: the target runs no destructor there). Its constructor is
+    inline and calls TexMgr_Init (a plain function, it does not return
+    this); fn_80149214 is the constructor's out-of-line weak copy. Seven
+    units define TEXTMANAGER_EXTERN_CTOR (inlining it changes their code);
+    FlowScene.h, clMnYesNoSupport.h and anon_8021BC44Types.h define
+    TEXTMANAGER_EXTERN_DTOR, and a unit that needs the inline destructor
+    defines `inline TextManager::~TextManager() {}` after them. Still
+    separate: TexMgr, the ...Text classes, the TextSprite of
+    clCSSceneAccoladeTA and csSceneCoinMilage (they take
+    TEXTMANAGER_EXTERN_CTOR, but their TextSprite's constructor is inlined)
+    and of the clCSSceneNextRaceBT units (NetJoin_private.h: its delete
+    calls a weak empty destructor that the target keeps apart from
+    dtor_800869D0, so a class of its own there).
   - csSceneCoinMilage keeps a spelled-out ResCtrl (inline destructor in its
     main .text; struct copies with `tail0..3`, not an array); so does
     clFlowCard (KeyLabel_MakeResCtrl returns one by value). CreditMgr's has
     an out-of-line destructor, ResultFx's is 4 bytes longer.
-  - TextSprite: clFlowCard's is TextManager now. Where a unit maps both
-    __ct__10TextSpriteFv (TexMgr_Init) and __ct__11TextManagerFv
-    (fn_80149214) in tools/extab_user_renames.json (TextRow_*,
-    clCSSceneAccoladeTA, the clCSSceneNextRaceBT units, csSceneCoinMilage),
-    "TextSprite" is the real TextManager and their "TextManager" is the
-    unnamed subclass whose inline ctor is fn_80149214: name that subclass
-    first, then merge.
   - CountText in RaceHudResultTA/clCSResultGP is clCSPartsGoal, but those
     units' `new` must not see a class operator delete (the EH cleanup
     would call a weak clCTaskInterface::operator delete).
@@ -1910,6 +1911,13 @@ piece of the port's C++ ABI bridge) and from typed members.
     four lines, all in auto_ONKARTHIT_block.c; the other units lose
     their records without the pragma and do not link the same. Not run
     on the C++ files (lane 1's side).
+    Second pass with every pragma kind over 516 C files: six more
+    exceptions lines in the same unit. Its other proposals were not
+    taken: in SDK sources and clGame.c they leave `push` without `pop`
+    or widen a setting to the next function, and the one in
+    sysdolphin/baselib/class.c does not link to the same main.dol. The
+    comparison has to keep the symbol table (a first version without it
+    proposed a removal that dropped AnimStatePool_Free).
   - Tried without a match (12-03), all kept as they are:
     - dlistutil fn_80184928 ShiftWindow: every spelling of
       `head->x = head[1].x` (inline or in the body, any definition of

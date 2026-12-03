@@ -188,9 +188,7 @@ extern char lbl_806D7318[];
 extern char lbl_806D7378[];
 extern char lbl_806D74C0[];
 
-#pragma force_active on
 
 unsigned int g_tachometer_maxDisplaySpeed = 0x3F800000;
 unsigned int FLOAT_806cf25c = 0x3F800000;
 
-#pragma force_active reset

@@ -13,7 +13,6 @@ extern void __dt__12clTitleDisp2Fv();
 extern char data_804EF1F0_data_806D0A20[];
 extern char __RTTI__12clTitleDisp2[];
 
-#pragma force_active on
 
 GlyphInfo TitleNameHud_nm1_data_804EF1F0[739] = {
     { { 32, 7885 }, 9189, 10497 },
@@ -757,4 +756,3 @@ GlyphInfo TitleNameHud_nm1_data_804EF1F0[739] = {
     { { 48365632, 8351 }, 9655, 10577 }
 };
 
-#pragma force_active reset

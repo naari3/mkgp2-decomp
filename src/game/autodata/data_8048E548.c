@@ -345,7 +345,6 @@ extern char lbl_806D76B8[];
 extern char lbl_806D76C0[];
 extern char lbl_806D76C8[];
 
-#pragma force_active on
 
 void *lbl_8048E548[160][2] = {
     (void *)&lbl_8035C6E0,
@@ -701,4 +700,3 @@ char *KartPreview_data_8048EA98[13] = {
     (char *)&lbl_806D76C8
 };
 
-#pragma force_active reset

@@ -4,24 +4,13 @@
 #include "game/FadeLogo.h"
 /* ---- text sprite row ---- */
 
-/* 0x230-byte text sprite (ctor TexMgr_Init). */
-struct TextSprite {
-    char pad000[0x8];
-    float width;
-    char pad00C[0x18 - 0xC];
-    int visible;
-    char pad01C[0x20 - 0x1C];
-    unsigned int color;
-    char pad024[0x22C - 0x24];
-    float spacing;
-    TextSprite();
-};
+#include "game/types/TextManager.h"
 
 extern "C" {
 void PtrVec_InsertFill(void *v, void *pos, int n, const void *val);
-void TexMgr_SetScale(TextSprite *t, float sx, float sy);
+void TexMgr_SetScale(TextManager *t, float sx, float sy);
 void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *list, TextSprite *t, int layer);
+void TextRenderer_Draw(void *list, TextManager *t, int layer);
 extern const float lbl_806DAEC0;
 extern const float lbl_806DAEC4;
 extern const float lbl_806DAEC8;
@@ -29,15 +18,14 @@ extern const float lbl_806DAECC;
 extern const float lbl_806DAED0;
 }
 
-/* FlowScene.h declares these on TextManager; same object. */
-static inline void SetText(TextSprite *t, const char *s) {
-    TexMgr_SetTexture((TextManager *)t, s);
+static inline void SetText(TextManager *t, const char *s) {
+    TexMgr_SetTexture(t, s);
 }
-static inline void SetPos(TextSprite *t, float x, float y) {
-    TexMgr_SetPos((TextManager *)t, x, y);
+static inline void SetPos(TextManager *t, float x, float y) {
+    TexMgr_SetPos(t, x, y);
 }
-static inline void SetAlign(TextSprite *t, int mode) {
-    TexMgr_SetAlign((TextManager *)t, mode);
+static inline void SetAlign(TextManager *t, int mode) {
+    TexMgr_SetAlign(t, mode);
 }
 
 template <class T> struct PtrVecData {
@@ -402,7 +390,7 @@ extern "C" TextRow *TextRow_ctor(TextRow *row) {
     row->sprites.data = 0;
     row->layer = 6;
     row->align = 0;
-    row->visible = 1;
+    row->font = 1;
     row->alpha = 0xFF;
     row->dirty = 0;
     row->x = row->y = lbl_806DAEC0;
@@ -413,9 +401,11 @@ extern "C" TextRow *TextRow_ctor(TextRow *row) {
 #include "src/game/clCpop_successfinish.inc"
 
 TextRow::~TextRow() {
-    for (TextSprite **it = sprites.begin(); it != sprites.end(); it++) {
+    for (TextManager **it = sprites.begin(); it != sprites.end(); it++) {
+        /* FAKEMATCH: frees without running ~TextManager (the target calls
+         * no destructor here, the inline empty one would be called). */
         if (*it != 0) {
-            delete *it;
+            operator delete(*it);
         }
     }
 }

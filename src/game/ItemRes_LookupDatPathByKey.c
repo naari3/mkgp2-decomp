@@ -8,7 +8,6 @@ typedef struct ItemResPath {
     const char *pad;
 } ItemResPath;
 
-#pragma force_active on
 static const char lbl_80322200[] = "item_box.dat";
 static const char lbl_80322210[] = "it_a_00_green_shell.dat";
 static const char lbl_80322228[] = "it_a_01_banana_get.dat";
@@ -569,7 +568,6 @@ const int ItemRes_LookupDatPathByKey_rodata_80324364[0x1EB] = {
 154,0,155,0,156,0,157,0,
 158,0,0
 };
-#pragma force_active reset
 
 static inline int ItemRes_FindKey(int key)
 {

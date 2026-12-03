@@ -239,7 +239,6 @@ extern char lbl_806DA6A0[];
 /* layout as declared in src/game/anon_8020314C_nm2.cpp */
 #include "game/types/MsgPopupState.h"
 
-#pragma force_active on
 
 int LateralOffset_GetMagnitude_data_806CFEF0 = 1;
 int RivalAvoidance_CalcPattern_data_806CFEF4 = 18;
@@ -254,4 +253,3 @@ int lbl_806CFF14 = 12;
 int AI_GetHitCooldown_data_806CFF18 = 5;
 int clEnemyParam_FillItemListIds_data_806CFF1C = 48;
 
-#pragma force_active reset

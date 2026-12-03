@@ -5,7 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 /* decl: NamCamPool / char */
 const char lbl_802EB4E0[1284] = {
@@ -121,4 +120,3 @@ const char lbl_802EB9E4[] = "waring no init end\n";
 const char lbl_802EB9F8[] = "namcam end\n";
 const char lbl_802EBA04[] = "namcam init\n";
 
-#pragma force_active reset

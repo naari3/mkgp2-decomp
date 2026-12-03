@@ -1,3 +1,5 @@
+/* TextManager's out-of-line constructor (fn_80149214) is not emitted here. */
+#define TEXTMANAGER_EXTERN_CTOR
 /*
  * 0x8014D540..0x80157940: clCSSceneAttract, the attract (demo loop) scene,
  * and the pages it steps through: clCSPartsTitle, Ranking, Namco, Nintendo,
@@ -881,7 +883,6 @@ extern const char lbl_806D8050[];
 extern const char lbl_806D8058[];
 
 #pragma push
-#pragma force_active on
 static const char *g_attractSpriteFiles[12] = {
     lbl_803643DC, lbl_803643F0, lbl_80364404, lbl_80364418, lbl_8036442C, lbl_80364440, lbl_80364454, lbl_80364468, lbl_8036447C, lbl_80364490, lbl_803644A8, lbl_803644BC,
 };

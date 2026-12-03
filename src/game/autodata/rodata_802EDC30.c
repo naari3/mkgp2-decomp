@@ -9,7 +9,6 @@
 /* layout as declared in src/game/TornadoEffect.c */
 #include "game/types/TEPtr3.h"
 
-#pragma force_active on
 
 const unsigned int TornadoEffect_rodata_802EDC30[3] = {
     0x0, 0x0, 0x0
@@ -27,4 +26,3 @@ const unsigned int lbl_802EDC60[3] = {
     TEXT_WORD('t', 'o', 'r', 'n'), TEXT_WORD('a', 'd', 'o', '.'), TEXT_WORD('d', 'a', 't', 0)
 };
 
-#pragma force_active reset

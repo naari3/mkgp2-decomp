@@ -191,7 +191,6 @@ extern char lbl_806D7318[];
 extern char lbl_806D7378[];
 extern char lbl_806D74C0[];
 
-#pragma force_active on
 
 /* decl: WarpDashMgr * */
 void *g_warpDashMgrs[2] = {
@@ -199,4 +198,3 @@ void *g_warpDashMgrs[2] = {
     0
 };
 
-#pragma force_active reset

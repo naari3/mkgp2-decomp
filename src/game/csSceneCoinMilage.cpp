@@ -1,3 +1,5 @@
+/* TextManager's out-of-line constructor (fn_80149214) is not emitted here. */
+#define TEXTMANAGER_EXTERN_CTOR
 /*
  * csSceneCoinMilage.cpp (0x8021F088..0x80224ECC): clCSSceneCoinMilage, the
  * coin mileage scene after a race, and the menu nodes it draws.

@@ -35,7 +35,6 @@ typedef struct BananaPositionData_Init_data_80496100_Row {
     int i_04;
 } BananaPositionData_Init_data_80496100_Row;
 
-#pragma force_active on
 
 BananaPositionData_Init_data_80495FC0_Row BananaPositionData_Init_data_80495FC0[40] = {
     { -46.62106f, 0 },
@@ -160,4 +159,3 @@ BananaPositionData_Init_data_80496100_Row BananaPositionData_Init_data_80496100[
     { 0.0f, 2 }
 };
 
-#pragma force_active reset

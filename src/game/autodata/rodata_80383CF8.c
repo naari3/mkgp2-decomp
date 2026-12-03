@@ -31,7 +31,6 @@ typedef struct rodata_803175A0_rodata_80383F28_Row {
     float f_4C;
 } rodata_803175A0_rodata_80383F28_Row;
 
-#pragma force_active on
 
 const float lbl_80383CF8[14] = {
     0.0f, 0.0f, 5e+02f, 66.66667f, 1e+03f, 66.66667f, 2e+03f, 66.66667f,
@@ -17565,4 +17564,3 @@ void *const rodata_803175A0_rodata_803992A8[62] = {
     (void *)0x7
 };
 
-#pragma force_active reset

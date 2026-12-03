@@ -867,7 +867,6 @@ typedef struct lbl_8035DB5C_Pool {
     char s_000[36];
 } lbl_8035DB5C_Pool;
 
-#pragma force_active on
 
 /* decl: CourseTexTables */
 /* element type read off the values (all small integers), not from code */
@@ -1788,7 +1787,6 @@ const int CourseTables_rodata_803600AC[13] = {
     7461, 7467, 7465, 7462, 7466
 };
 
-#pragma force_active reset
 
 
 extern void *lbl_806CF640;

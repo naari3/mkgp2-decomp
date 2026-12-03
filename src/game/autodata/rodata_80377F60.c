@@ -5,8 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const char lbl_80377F60[] = "rain_l.dat";
 
-#pragma force_active reset

@@ -12,7 +12,6 @@ extern char lbl_806D2460[];
 extern char lbl_806D2468[];
 extern char lbl_806D2470[];
 
-#pragma force_active on
 
 /* 8-aligned in the original: probably the first object of a TU */
 const char lbl_802E9968[] __attribute__((aligned(8))) = "SYSTEM  ";
@@ -109,4 +108,3 @@ char * const Profiler_DrawBar_rodata_802E9B7C[48] = {
 };
 const char lbl_802E9C3C[] = "%16s -> %2.5f";
 
-#pragma force_active reset

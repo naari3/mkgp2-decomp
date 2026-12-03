@@ -501,7 +501,6 @@ extern char lbl_8038108C[];
 /* layout as declared in src/game/kartmove/KartMovement_UpdateSuspension.c */
 #include "game/types/SuspParam.h"
 
-#pragma force_active on
 
 SuspParam lbl_804963F8[2] = {
     { 2.0f, 1.0f, 0.4f, 0.3f, { 0, 0, 0, 0, 0, 0, 0, 0 } },
@@ -1007,4 +1006,3 @@ int lbl_80496BD8[24] = {
     6419, 7659, 5254, 5255, 5256, 5257, 5258, 7660
 };
 
-#pragma force_active reset

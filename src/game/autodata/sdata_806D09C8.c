@@ -120,10 +120,8 @@ extern char lbl_804EF018[];
 extern char sdata_806D0728_data_804EF024[];
 extern char sdata_806D0728_data_804EF038[];
 
-#pragma force_active on
 
 int lbl_806D09C8[2] = {
     -1, 0
 };
 
-#pragma force_active reset

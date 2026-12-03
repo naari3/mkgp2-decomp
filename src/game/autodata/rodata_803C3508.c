@@ -5,9 +5,7 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const char lbl_803C3508[] = "clEzTopInterface";
 const char lbl_803C351C[] = "clSceneInterface";
 
-#pragma force_active reset

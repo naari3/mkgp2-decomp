@@ -19,7 +19,6 @@ extern char __RTTI__10clGameMain[];
 extern char data_8040E780_data_806CF188[];
 extern char __RTTI__12clGameSingle[];
 
-#pragma force_active on
 
 /* The built-in light GetCourseDataPtr() returns and HSD_LObjLoadDesc() reads:
  * an HSD_WObjDesc for its position and an HSD_LightDesc (layouts as in
@@ -76,4 +75,3 @@ RaceParams kRaceParamsTable[48] = {
     { 5, 100.0f, 30.0f }
 };
 
-#pragma force_active reset

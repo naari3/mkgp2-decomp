@@ -298,7 +298,6 @@ typedef struct lbl_803EFEA0_Pool {
     int i_408[70];
 } lbl_803EFEA0_Pool;
 
-#pragma force_active on
 
 const lbl_803EEE58_Pool lbl_803EEE68 = {
     "vector::insert length error",
@@ -569,4 +568,3 @@ void *const lbl_803EF270[102] = {
     0
 };
 
-#pragma force_active reset

@@ -1671,7 +1671,6 @@ void JObjAmnesia(HSD_ClassInfo* info)
 
 #ifdef MUST_MATCH
 #pragma push
-#pragma force_active on
 static char unused3[] = "jobj[%d,%d]";
 static char unused4[] = "SKELETON_ROOT ";
 static char unused5[] = "SKELETON ";
@@ -1704,7 +1703,6 @@ void JObjInfoInit(void)
 
 #ifdef MUST_MATCH
 #pragma push
-#pragma force_active on
 static u32 unused14[6] = { 0 };
 #pragma pop
 #endif

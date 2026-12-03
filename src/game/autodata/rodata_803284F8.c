@@ -5,7 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const char WarpZoneVector_Reserve_rodata_803284F8[104] = {
     118, 101, 99, 116, 111, 114, 58, 58, 114, 101, 115, 101,
@@ -19,4 +18,3 @@ const char WarpZoneVector_Reserve_rodata_803284F8[104] = {
     110, 0, 0, 0, 0, 0, 0, 0
 };
 
-#pragma force_active reset

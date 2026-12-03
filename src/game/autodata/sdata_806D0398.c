@@ -36,9 +36,7 @@ extern char sdata_806D0358_data_804ECBE8[];
 extern char sdata_806D0358_data_804ECBF4[];
 extern char lbl_806DAD68[];
 
-#pragma force_active on
 
 char *lbl_806D0398 = (char *)&lbl_803C36A8;
 char *lbl_806D039C = (char *)&lbl_803C36C0;
 
-#pragma force_active reset
