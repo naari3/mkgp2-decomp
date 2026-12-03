@@ -11,8 +11,8 @@ extern "C" FlowDispatcher *FlowDispatcher_Dtor(FlowDispatcher *self, short flag)
         if (self->current != 0) {
             delete self->current;
         }
-        if (self->next != 0) {
-            delete self->next;
+        if (self->menu != 0) {
+            delete self->menu;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
