@@ -381,11 +381,7 @@ struct clStaffrollTask : clCSSceneEnding::clTaskInterface {
 
 #include "game/types/clTimerDisp.h"
 
-struct CoinPrompt {
-    CoinPrompt(int a, int b, int c, int d, int e);
-    char body[0x20];
-    ~CoinPrompt();
-};
+#include "game/types/SpritePairOwner.h"
 
 struct PtrVecBase {
     int cap;
@@ -447,7 +443,7 @@ struct clCSPartsGetTitle : clCTaskInterface {
     void *sprite;
     ResultPopupText *texts[2];
     void *anims[3];
-    CoinPrompt *prompt;
+    SpritePairOwner *prompt;
     ChoicePanel *detail;
     float alpha;
 };
@@ -895,9 +891,9 @@ extern void *SpriteHandle_CreateDefault(ResCtrlR *, int);
 extern void SpriteHandle_SetActiveFlag(void *, int);
 extern void SpriteHandle_SetPos(void *, float, float);
 extern void SpriteHandle_RecomputeCull(void *);
-extern void SpritePairOwner_SetFrontPos(CoinPrompt *, float, float);
-extern void SpritePairOwner_SetFrontHandlePos(CoinPrompt *, float, float);
-extern void SpritePairOwner_SetFrontHandleActive(CoinPrompt *, int);
+extern void SpritePairOwner_SetFrontPos(SpritePairOwner *, float, float);
+extern void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *, float, float);
+extern void SpritePairOwner_SetFrontHandleActive(SpritePairOwner *, int);
 }
 
 
@@ -907,9 +903,9 @@ extern void SetRumbleMode(int a, int b, int c);
 extern void RumbleUpdate(void);
 extern void SpriteAnimParamBlock_Reload(void *, int);
 extern void SpriteHandle_SetCornerAlpha(void *, int);
-extern void SpritePairOwner_SetBackPos(CoinPrompt *, float, float);
-extern void SpritePairOwner_SetBackHandlePos(CoinPrompt *, float, float);
-extern void SpritePairOwner_Tick(CoinPrompt *);
+extern void SpritePairOwner_SetBackPos(SpritePairOwner *, float, float);
+extern void SpritePairOwner_SetBackHandlePos(SpritePairOwner *, float, float);
+extern void SpritePairOwner_Tick(SpritePairOwner *);
 extern void FlashFx_Hide(void *);
 extern void *g_flashFx;
 extern const float lbl_806D87F8, lbl_806D8808, lbl_806D8810, lbl_806D8814;

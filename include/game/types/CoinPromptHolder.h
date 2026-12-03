@@ -1,11 +1,11 @@
 #ifndef GAME_TYPES_COINPROMPTHOLDER_H
 #define GAME_TYPES_COINPROMPTHOLDER_H
 
-#include "game/types/CoinPrompt.h"
+#include "game/types/SpritePairOwner.h"
 
 struct CoinPromptHolder {
-    CoinPrompt *p;
-    CoinPromptHolder(CoinPrompt *q) : p(q) {}
+    SpritePairOwner *p;
+    CoinPromptHolder(SpritePairOwner *q) : p(q) {}
     ~CoinPromptHolder() throw() { SpritePairOwner_dtor(p, 1); }
 };
 

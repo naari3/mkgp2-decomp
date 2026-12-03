@@ -16,7 +16,7 @@ extern "C" OSTime OSGetTime(void);
 #define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
 #define OSTicksToMilliseconds(ticks) ((ticks) / (OS_TIMER_CLOCK / 1000))
 
-#include "game/types/CoinPrompt.h"
+#include "game/types/SpritePairOwner.h"
 
 struct CoinCounter {
     int slot;
@@ -83,16 +83,16 @@ int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
 int CreditMgr_GetCoinsPerCredit(int slot);
 bool CreditMgr_TryConfirmPlay(int slot);
-void SpritePairOwner_dtor(CoinPrompt *p, int flag);
-void SpritePairOwner_Reset(CoinPrompt *p);
-void SpritePairOwner_SetFrontPos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_SetFrontHandlePos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_SetBackPos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_SetBackHandlePos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_Draw(CoinPrompt *p);
-void SpritePairOwner_Tick(CoinPrompt *p);
-void SpritePairOwner_FadeIn(CoinPrompt *p);
-void SpritePairOwner_FadeOut(CoinPrompt *p);
+void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
+void SpritePairOwner_Reset(SpritePairOwner *p);
+void SpritePairOwner_SetFrontPos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetBackPos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetBackHandlePos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_Draw(SpritePairOwner *p);
+void SpritePairOwner_Tick(SpritePairOwner *p);
+void SpritePairOwner_FadeIn(SpritePairOwner *p);
+void SpritePairOwner_FadeOut(SpritePairOwner *p);
 void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 void fn_802321D4(clTimerDisp *wnd);
 void ChoicePanel_Choose(ChoicePanel *p, int a, int b);
@@ -221,7 +221,7 @@ struct clRsContinueTaskBT : clMnCardT0Interface {
 clRsContinueTaskBT::clRsContinueTaskBT(int id)
     : clMnCardT0Interface(id), field2C(0), coins(CreditMgr_GetCoinCount(0, -1)), noCredit(0), started(0),
       field38(0), waiting(0), autoQuit(0), confirmed(0), waiter(0), counter(0), detail(0),
-      prompt(new CoinPrompt(0x74, 0x4A, 0x1874, 0x1875, 3)), panel(new Panel) {
+      prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 3)), panel(new Panel) {
     SetLocalPcbRole(5);
     cursor = 0;
     state = 0;

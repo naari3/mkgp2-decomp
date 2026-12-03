@@ -19,7 +19,7 @@ struct CoinWindow {
     CoinWindow();
 };
 
-#include "game/types/CoinPrompt.h"
+#include "game/types/SpritePairOwner.h"
 
 #include "game/types/ChoicePanel.h"
 
@@ -84,12 +84,12 @@ void FlowPanel_Update(CoinWindow *p, bool on);
 void FlowPanel_SetText(CoinWindow *p, const char *text, int line);
 void FlowPanel_Close(CoinWindow *p);
 void FlowPanel_Open(CoinWindow *p, MsgParam *param);
-void SpritePairOwner_dtor(CoinPrompt *p, int flag);
-void SpritePairOwner_Reset(CoinPrompt *p);
-void SpritePairOwner_SetFrontPos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_SetFrontHandlePos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_SetBackPos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_SetBackHandlePos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
+void SpritePairOwner_Reset(SpritePairOwner *p);
+void SpritePairOwner_SetFrontPos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetBackPos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetBackHandlePos(SpritePairOwner *p, float a, float b);
 void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 void ChoicePanel_Choose(ChoicePanel *p, int a, int b);
 void ChoicePanel_dtor(ChoicePanel *p, int flag);

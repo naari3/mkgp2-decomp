@@ -14,7 +14,7 @@ struct CoinWindow {
     CoinWindow();
 };
 
-#include "game/types/CoinPrompt.h"
+#include "game/types/SpritePairOwner.h"
 
 struct ChoicePanel;
 
@@ -42,15 +42,15 @@ void ChoicePanel_dtor(ChoicePanel *p, int flag);
 void CoinCounter_dtor(CoinCounter *p, int flag);
 void CreditHud_SetActiveSlot(int mode);
 
-void SpritePairOwner_dtor(CoinPrompt *p, int flag);
+void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
 void FlowPanel_Destroy(CoinWindow *p, int flag);
-void SpritePairOwner_Reset(CoinPrompt *p);
-void SpritePairOwner_SetFrontPos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_SetFrontHandlePos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_SetBackPos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_SetBackHandlePos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_Tick(CoinPrompt *p);
-void SpritePairOwner_FadeIn(CoinPrompt *p);
+void SpritePairOwner_Reset(SpritePairOwner *p);
+void SpritePairOwner_SetFrontPos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetBackPos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetBackHandlePos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_Tick(SpritePairOwner *p);
+void SpritePairOwner_FadeIn(SpritePairOwner *p);
 }
 
 struct CoinWindowHolder {

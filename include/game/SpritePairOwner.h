@@ -2,16 +2,7 @@
 #define GAME_SPRITEPAIROWNER_H
 #include "game/FlowScene.h"
 #include "game/types/Sprite.h"
-struct SpritePairOwner {
-    Sprite *sprites[2];
-    int handles[2];
-    int resources[2];
-    float alpha, speed;
-    SpritePairOwner(int back, int front, int backHandle, int frontHandle, int layer);
-    ~SpritePairOwner();
-    void Tick();
-    void Reset();
-};
+#include "game/types/SpritePairOwner.h"
 extern "C" {
 void SpriteHandle_SetActiveFlag(int, int);
 void SpriteHandle_SetPos(int, float, float);
