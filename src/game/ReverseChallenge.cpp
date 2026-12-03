@@ -126,7 +126,7 @@ void HSD_StateInvalidate(int);
  * reach the goal plane before the timer runs out). Same frame as
  * MiniGame_CoinChallenge_Update. */
 
-typedef struct RCVec3 { float x, y, z; } RCVec3;
+#include "game/types/Vec3.h"
 #include "game/types/RCQuadPtsC.h"
 
 struct RCInput {
@@ -142,19 +142,18 @@ extern "C" {
 
 typedef struct RCCarData { char pad0[0x1c8]; float yaw; } RCCarData;
 typedef struct RCCar { char pad0[0x28]; RCCarData *data; } RCCar;
-typedef struct RCGoal { RCVec3 pos; char padC[0x18]; RCVec3 normal; } RCGoal;
 typedef struct RCHitInfo {
     char pad0[8];
     int kind;
     char padC[0x94];
-    RCVec3 pos;
+    Vec3 pos;
     char padAC[0x1ec - 0xac];
 } RCHitInfo;
 typedef struct RCCoinTier { int limit; int coins; } RCCoinTier;
 
 
 extern void *CarObject_GetRenderObj(void *car);
-extern void BananaField_CheckCollision(BananaField *field, void *mtx, RCVec3 *delta);
+extern void BananaField_CheckCollision(BananaField *field, void *mtx, Vec3 *delta);
 extern void CObj_ApplyScissor(void *cam, void *out);
 extern void CObj_ApplyViewport(void *cam, void *in);
 extern void CObj_LoadIntoGX(void *cam, void *in);
@@ -180,7 +179,7 @@ extern void KartMovement_ResetOnTimeout(void *obj);
 extern void KartMovement_SetSpeedScale(RCCar *car, float scale);
 extern void LakituStart_UpdateCountdown(void *lakitu);
 extern int MiniGame_GetTimerValue(void);
-extern void Mtx44_GetTranslation_RowMajor(RCVec3 *out, void *mtx);
+extern void Mtx44_GetTranslation_RowMajor(Vec3 *out, void *mtx);
 extern int NokoNokoChallenge_CalcResultText(void *self, int won, int arg);
 extern RCCoinTier **NokoNokoChallenge_GetCoinDivisor(void);
 extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, int holding);
@@ -189,17 +188,17 @@ extern int NokoNokoChallenge_TransitionToResult(void *self);
 extern int Object_SetByte10_Return1(void *obj, int value);
 extern void SetCoinCount(int coins);
 extern void TransitionEffect_Tick(void *fx);
-extern void Vec2_RotateY(RCVec3 *out, RCVec3 *in, float angle);
-extern void Vec3_Add_DestFirst(RCVec3 *out, RCVec3 *a, RCVec3 *b);
-extern float Vec3_Dot(RCVec3 *a, RCVec3 *b);
+extern void Vec2_RotateY(Vec3 *out, Vec3 *in, float angle);
+extern void Vec3_Add_DestFirst(Vec3 *out, Vec3 *a, Vec3 *b);
+extern float Vec3_Dot(Vec3 *a, Vec3 *b);
 extern void Vec3_Subtract(void *a, void *b, void *out);
-extern void Vec3_Subtract_DestFirst(RCVec3 *out, RCVec3 *a, RCVec3 *b);
+extern void Vec3_Subtract_DestFirst(Vec3 *out, Vec3 *a, Vec3 *b);
 #ifdef __MWERKS__
-extern void VfxSlotMgr_Update(RCVec3 proj, RCVec3 scissor);
+extern void VfxSlotMgr_Update(Vec3 proj, Vec3 scissor);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void VfxSlotMgr_Update(RCVec3 *, RCVec3 *);
-static inline void VfxSlotMgr_Update_ByValue(RCVec3 proj, RCVec3 scissor) { VfxSlotMgr_Update(&proj, &scissor); }
+extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
+static inline void VfxSlotMgr_Update_ByValue(Vec3 proj, Vec3 scissor) { VfxSlotMgr_Update(&proj, &scissor); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 extern void WeatherSystem_Update(void *weather);
@@ -227,14 +226,14 @@ extern unsigned int lbl_806D4F68;
 extern const RCQuadPtsC ReverseChallenge_rodata_80328DD8 = {
     { {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f} }
 };
-extern RCVec3 ReverseChallenge_Update_bss_805DF338;
-extern RCVec3 ReverseChallenge_Update_bss_805DF344;
+extern Vec3 ReverseChallenge_Update_bss_805DF338;
+extern Vec3 ReverseChallenge_Update_bss_805DF344;
 
 #define RCF(x) (*(const float *)&(x))
 #define RC_ENDED (*(unsigned char *)&g_raceEnded)
 #define RC_TIME (*(float *)&g_raceTimeRemaining)
 
-static inline unsigned char RC_InsideStartQuad(RCVec3 *p, float *n)
+static inline unsigned char RC_InsideStartQuad(Vec3 *p, float *n)
 {
     float dx = p->x - ReverseChallenge_rodata_80328DD8.p[1][0];
     float dz = -(p->z - ReverseChallenge_rodata_80328DD8.p[1][1]);
@@ -256,12 +255,6 @@ static inline unsigned char RC_InsideStartQuad(RCVec3 *p, float *n)
     return 1;
 }
 
-static inline int RC_PastGoal(RCVec3 *p, RCGoal *goal)
-{
-    RCVec3 v;
-    Vec3_Subtract(p, goal, &v);
-    return Vec3_Dot(&v, &goal->normal) > RCF(lbl_806D4F54);
-}
 
 /* --- function index (1 fns, .text 0x800AD134..0x800AD910) ---
  * [  0] 0x800AD134 size:0x7DC   global ReverseChallenge_Update
@@ -326,11 +319,10 @@ extern unsigned int __vt__7clCGame[];
 void *operator new(size_t size);
 void operator delete(void *p);
 
-typedef struct RCVec { float x, y, z; } RCVec;
 #include "game/types/CourseEnvironment.h"
 #include "game/types/CarObject.h"
 struct RCPlayerCar : CarObject {
-    RCPlayerCar(RCVec *pos, int chara)
+    RCPlayerCar(Vec3 *pos, int chara)
         : CarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, BuildOrientationFromYaw(GetCourseStartYaw() + 3.141592f), 0, 0, 1, 0, 0, 0) {}
 };
 struct RCRenderObj { char pad0[0x238]; int x238; };
@@ -338,10 +330,10 @@ struct RCRenderObj { char pad0[0x238]; int x238; };
 #include "game/types/WeatherSystem.h"
 
 struct RCDirLine {
-    RCVec a;
-    RCVec b;
-    RCVec dir;
-    RCVec normal;
+    Vec3 a;
+    Vec3 b;
+    Vec3 dir;
+    Vec3 normal;
     RCDirLine() {
         a.x = 150.0f;
         a.y = 0.0f;
@@ -356,6 +348,13 @@ struct RCDirLine {
         normal.z = dir.x;
     }
 };
+
+static inline int RC_PastGoal(Vec3 *p, RCDirLine *goal)
+{
+    Vec3 v;
+    Vec3_Subtract(p, &goal->a, &v);
+    return Vec3_Dot(&v, &goal->normal) > RCF(lbl_806D4F54);
+}
 
 struct RCQuadPts { float p[4][2]; };
 struct RCQuadEdges {
@@ -376,7 +375,7 @@ struct RCQuadEdges {
 #include "game/types/clCGameWC.h"
 
 clCGameWC::clCGameWC() {
-    RCVec pos;
+    Vec3 pos;
     float camA, camB;
 
     DrawManager_GetOrCreate();
@@ -443,15 +442,15 @@ clCGameWC::clCGameWC() {
 int clCGameWC::Update()
 {
     RCHitInfo info;
-    RCVec3 pos;
-    RCVec3 eye;
-    RCVec3 at;
-    RCVec3 dir;
-    RCVec3 kartPos;
-    RCVec3 off;
-    RCVec3 delta;
-    RCVec3 cur;
-    RCVec3 p;
+    Vec3 pos;
+    Vec3 eye;
+    Vec3 at;
+    Vec3 dir;
+    Vec3 kartPos;
+    Vec3 off;
+    Vec3 delta;
+    Vec3 cur;
+    Vec3 p;
     RCInput *input;
     float accel;
     float brake;
@@ -525,10 +524,10 @@ int clCGameWC::Update()
         cur.x = m[0][3];
         cur.y = m[1][3];
         cur.z = m[2][3];
-        Vec3_Subtract(&cur, &(*(RCVec3 *)&x34), &delta);
-        (*(RCVec3 *)&x34).x = cur.x;
-        (*(RCVec3 *)&x34).y = cur.y;
-        (*(RCVec3 *)&x34).z = cur.z;
+        Vec3_Subtract(&cur, &(*(Vec3 *)&x34), &delta);
+        (*(Vec3 *)&x34).x = cur.x;
+        (*(Vec3 *)&x34).y = cur.y;
+        (*(Vec3 *)&x34).z = cur.z;
         BananaField_CheckCollision(banana, m, &delta);
         if (banana->hit) {
             memset(&info, 0, sizeof(info));
@@ -540,9 +539,9 @@ int clCGameWC::Update()
         }
     }
     if (x41 == 0) {
-        RCGoal *goal;
+        RCDirLine *goal;
         Mtx44_GetTranslation_RowMajor(&p, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(((RCCar *)car))));
-        goal = ((RCGoal *)dirLine);
+        goal = dirLine;
         if (RC_PastGoal(&p, goal)) {
             x42 = 1;
             x41 = 1;
