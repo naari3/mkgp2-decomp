@@ -114,12 +114,7 @@ struct TextSprite {
 #include "game/types/TextManager.h"
 
 /* 0x20-byte 3D model (ctor __ct__9clCSModelFPvUc). */
-struct clCSModel {
-    virtual ~clCSModel();
-    virtual void Draw();
-    char pad04[0x1C];
-    clCSModel(const void *res, int flag);
-};
+#include "game/types/clCSModel.h"
 
 /* 0x64-byte item model group (ctor __ct__16clCSOrgKartModelFiiUcUc). */
 struct clCSOrgKartModel {
@@ -1044,7 +1039,7 @@ NextWnd::NextWnd() : value(0), state(0), timer(0) {
     label.SetColor(0xFFFFFF00);
 }
 clCSSceneCoinMilage::clCSSceneCoinMilage()
-    : numCoins(0), model(new clCSModel("mario_coin.dat", 1)), x3d0(0), perfectCoins(0), hasPerfect(0), hasBonus1(0),
+    : numCoins(0), model(new clCSModel((void *)"mario_coin.dat", 1)), x3d0(0), perfectCoins(0), hasPerfect(0), hasBonus1(0),
       hasBonus2(0), counter(0), itemIndex(-1), state(0), sub(0), timer(0), wait(0), sum(0), wnd(0), next(0) {
     if (!IsCardValid()) {
         state = 8;
@@ -2215,7 +2210,7 @@ void ItemWnd::Setup(int n, MilageItem *e) {
                 delete kart;
                 kart = 0;
             }
-            kart = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);
+            kart = new clCSModel((void *)ItemRes_LookupByKey_Thunk(itemId), 1);
             clCSModel_SetScreenScale(kart, lbl_806DB190, lbl_806DB194);
             clCSModel_SetScreenPos(kart, lbl_806DB1CC, lbl_806DB1D0);
             clCSModel_SetPos(kart, lbl_806DB1D4 * pose->pos[0], lbl_806DB1D4 * pose->pos[1], lbl_806DB1D4 * pose->pos[2]);
