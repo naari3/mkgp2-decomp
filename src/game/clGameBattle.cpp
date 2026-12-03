@@ -90,18 +90,10 @@ clGameBattle::clGameBattle()
 #define HSD_RandSeedPtr HSD_RandSeedPtr_p2
 #define LakituStart_SetCountdownHoldFrames LakituStart_SetCountdownHoldFrames_p2
 #define OSGetTime OSGetTime_p2
-#define ProcessSystemTick ProcessSystemTick_p2
-#define SetActiveCamera SetActiveCamera_p2
-#define SetCourseScene3D SetCourseScene3D_p2
-#define SetPlayerCarObject SetPlayerCarObject_p2
-#define SetResourceLoadingFlag SetResourceLoadingFlag_p2
 #define g_carObjects g_carObjects_p2
 #define g_itemSelects g_itemSelects_p2
 #define g_playerRenderObj g_playerRenderObj_p2
-#define g_raceCamera g_raceCamera_p2
-#define g_weatherSystem g_weatherSystem_p2
 #define VSMode_FrameUpdate_bss_806D12F0 lbl_806D12F0_p2
-#define VSMode_FrameUpdate_bss_806D12F4 lbl_806D12F4_p2
 #define VSMode_FrameUpdate_bss_806D12F8 lbl_806D12F8_p2
 #define VSMode_FrameUpdate_bss_806D131C lbl_806D131C_p2
 /* VSMode_Init in C++. Layouts describe only the bytes this caller touches. */
@@ -498,19 +490,11 @@ void VSMode_Init(void* self_)
 #undef HSD_RandSeedPtr
 #undef LakituStart_SetCountdownHoldFrames
 #undef OSGetTime
-#undef ProcessSystemTick
-#undef SetActiveCamera
-#undef SetCourseScene3D
-#undef SetPlayerCarObject
-#undef SetResourceLoadingFlag
 #undef delete
 #undef g_carObjects
 #undef g_itemSelects
 #undef g_playerRenderObj
-#undef g_raceCamera
-#undef g_weatherSystem
 #undef VSMode_FrameUpdate_bss_806D12F0
-#undef VSMode_FrameUpdate_bss_806D12F4
 #undef VSMode_FrameUpdate_bss_806D12F8
 #undef VSMode_FrameUpdate_bss_806D131C
 #undef new
@@ -528,6 +512,11 @@ void WeatherSystem_Dtor(void *, int);
 void ItemShowcase_dtor(void *, int);
 void HudManager_dtor(void *, int);
 
+void ItemObjectManager_Reset(void);
+void VfxSlotMgr_Shutdown(void);
+void ClRomTable_PurgeAll(void);
+void SceneDrawList_Reset(void);
+void clRom_PurgeAll(void);
 void Tachometer_Destroy();
 void HitMessageOverlay_Destroy();
 
@@ -549,17 +538,17 @@ clGameBattle::~clGameBattle() {
             ItemShowcase_dtor(this->finalObject, 1);
             this->finalObject = 0;
         }
-        ProcessSystemTick((int)"OK Prize free!");
+        ProcessSystemTick("OK Prize free!");
         AI_SystemDtor(this->ai, 1);
         delete this->collision;
-        ProcessSystemTick((int)"coll free!");
+        ProcessSystemTick("coll free!");
         for (int i=0; i<4; ++i) {
             if (g_itemSelects[i]) ItemSelect_Dtor(g_itemSelects[i], 1);
             g_itemSelects[i] = 0;
         }
         Tachometer_Destroy();
         HitMessageOverlay_Destroy();
-        ProcessSystemTick((int)"citemsel tachometer hitface free!");
+        ProcessSystemTick("citemsel tachometer hitface free!");
         HudManager_dtor(this->hud, 1);
         delete this->scene;
         delete this->lakitu;
@@ -567,14 +556,14 @@ clGameBattle::~clGameBattle() {
         delete this->reverseFlag;
         delete this->lapBanner;
         delete VSMode_FrameUpdate_bss_806D12F4;
-        ProcessSystemTick((int)"cdisp camera jugemu center free!");
+        ProcessSystemTick("cdisp camera jugemu center free!");
         for (int i=0; i<4; ++i) {
             if (g_carObjects[i]) delete g_carObjects[i];
             g_carObjects[i] = 0;
         }
         if (this->camera) delete this->camera;
         CourseEnvironment_Dtor(this->environment, 1);
-        ProcessSystemTick((int)"car shadow free!");
+        ProcessSystemTick("car shadow free!");
         if (VSMode_FrameUpdate_bss_806D12F8) {
             Release(VSMode_FrameUpdate_bss_806D12F8);
             VSMode_FrameUpdate_bss_806D12F8 = 0;
@@ -599,13 +588,13 @@ clGameBattle::~clGameBattle() {
         lbl_806D109C = 0;
         CourseBgm_Free();
         SceneDrawList_Reset();
-        ProcessSystemTick((int)"effect autorun light free!");
+        ProcessSystemTick("effect autorun light free!");
         delete g_courseData[0];
         g_courseData[0] = 0;
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
         SetCourseScene3D(0);
-        ProcessSystemTick((int)"all rom free!");
+        ProcessSystemTick("all rom free!");
     }
 }
 /* ==== VSMode_FrameUpdate ==== */

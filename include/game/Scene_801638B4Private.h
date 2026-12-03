@@ -1,7 +1,6 @@
 #ifndef GAME_SCENE_801638B4_PRIVATE_H
 #define GAME_SCENE_801638B4_PRIVATE_H
 
-#include "game/DemoKartScene.h"
 
 struct DeleteObject162 { virtual ~DeleteObject162(); };
 struct DeleteCar162 {
