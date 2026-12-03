@@ -112,18 +112,6 @@ typedef struct OptSprite {
     unsigned char visible;
 } OptSprite;
 
-typedef struct LayeredCtrl {
-    char pad0[0x58];
-    int layer;
-} LayeredCtrl;
-
-typedef struct LinkBanner {
-    int state;
-    int pad4;
-    char ctrl0[0x58];
-    char ctrl1[0x58];
-    char ctrl2[0x58];
-} LinkBanner;
 
 typedef struct ItemSlot {
     Sprite *sprite;
@@ -151,8 +139,8 @@ typedef struct ItemSelectView {
     unsigned char showExtra0;
     unsigned char showExtra1;
     char pad142[2];
-    LayeredCtrl *players[4];
-    LinkBanner *banner;
+    CourseIcon *players[4];
+    CourseBanner *banner;
 } ItemSelectView;
 
 extern int g_gameMode;
@@ -909,7 +897,7 @@ namespace course_draw {
 extern "C" {
 void Draw__12clFlowCourseFv(ItemSelectView *self)
 {
-    LinkBanner *b;
+    CourseBanner *b;
     int i;
     int j;
 
@@ -961,9 +949,9 @@ void Draw__12clFlowCourseFv(ItemSelectView *self)
         }
         b = self->banner;
         if (b != 0 && b->state != 3) {
-            SpriteHandle_DrawOnce(b->ctrl0, 6);
-            SpriteHandle_DrawOnce(b->ctrl1, 6);
-            SpriteHandle_DrawOnce(b->ctrl2, 6);
+            SpriteHandle_DrawOnce(&b->main, 6);
+            SpriteHandle_DrawOnce(&b->labels[0], 6);
+            SpriteHandle_DrawOnce(&b->labels[1], 6);
         }
     }
 }

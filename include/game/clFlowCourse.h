@@ -30,12 +30,7 @@ struct CourseIcon {
     CourseIcon(int);
 };
 
-struct CourseBanner {
-    int state, timer;
-    ResCtrl main;
-    ResCtrl labels[2];
-    CourseBanner();
-};
+#include "game/types/CourseBanner.h"
 
 struct CourseBase {
 #ifdef CLFLOWCOURSE_REAL_VTABLE
