@@ -1607,8 +1607,7 @@ piece of the port's C++ ABI bridge) and from typed members.
   fn_ names (lane 2, 12-03): card, flow, menu, result, sound and triforce
   functions named from callers (LList, clCpop, KeyGroup, RaceVoice,
   amsrv/amsock/jvsio, TaskBucket, Card_IsCardInReader). Left in RaceVoice.c:
-  the event handlers run by g_bgmStateId 7/14/15/110 (fn_801A4A10,
-  fn_801A24B8, fn_801A1D98, fn_801A32BC), the hit/block reaction ticks
+  the hit/block reaction ticks
   (fn_801A5DC0, fn_801A6538), the kart distance helpers (fn_801A1828,
   fn_801A19FC), fn_801B3D40 (item 0x99) and the two KartDriver_InitFull
   callees (fn_801B4548 item-use voice, fn_801B5BF4 entry setup) while that
