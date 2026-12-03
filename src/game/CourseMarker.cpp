@@ -2,16 +2,16 @@
  * 0x80169E34..0x8016A2C0: the flock of birds on the DK course (three markers
  * that fly along a curve when a kart comes close), clDKBirdB, and the weak
  * copy of its base clMapEffectParts that mwld kept for every map effect
- * (other units' tables point at its Unk14 / Draw). One TU with its .rodata
+ * (other units' tables point at its Enable / Draw). One TU with its .rodata
  * (model name, paths, names, the two DebugPrintf texts), .data (base table,
  * base list, clDKBirdB table) and .sdata (model name pointer, two records).
  *
  * -inline deferred, so the definitions below are in reverse address order.
- * clMapEffectParts is declared in game/clMapEffectParts.h (inline dtor) and
+ * clMapEffectParts is declared in game/types/clMapEffectParts.h (inline dtor) and
  * its Update and Draw are defined in game/clMapEffectParts_impl.h, included
  * last: the key function Update is then seen last, its inline destructor is
  * generated first, and under -sym on the two headers' .text follows the
- * file's (Unk14, defined here first, is the file's last function).
+ * file's (Enable, defined here first, is the file's last function).
  */
 
 #include "game/types/Vec3f.h"
@@ -62,7 +62,7 @@ static const MarkerPath sPaths[3] = {
     { { -386.827f, 219.7291f, -1117.14f }, { -44.8578f, 86.7647f, -1117.32f }, { 297.111f, 219.7291f, -1117.49f } }
 };
 
-#include "game/clMapEffectParts.h"
+#include "game/types/clMapEffectParts.h"
 
 /* The flock of birds on the DK course: three markers that fly along a curve
  * when a kart comes close. */
@@ -76,7 +76,7 @@ public:
     Marker *markers;
 };
 
-void clMapEffectParts::Unk14() {}
+void clMapEffectParts::Enable(bool) {}
 
 clDKBirdB::clDKBirdB() {
     DebugPrintf(" CreateMapEffect : clDKBirdB\n");

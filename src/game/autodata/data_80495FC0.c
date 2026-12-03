@@ -6,7 +6,7 @@
 #include "game/autodata.h"
 #include "game/types/Vec3.h"
 
-extern void fn_8016A26C();
+extern void Enable__16clMapEffectPartsFb();
 extern void Draw__11clWCBlossomFv();
 extern void Update__11clWCBlossomFv();
 extern void __dt__11clWCBlossomFv();
