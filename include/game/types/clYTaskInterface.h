@@ -14,6 +14,11 @@
  * here: Finish() then is the key function (defined nowhere) and the unit
  * emits neither table. A unit that must emit them defines
  * CLYTASK_EMIT_VTABLES before including this header.
+ *
+ * The result-scene units (types/clResultTask.h, clCSPartsGoal.h) see
+ * clCTaskInterface with a class operator delete that frees through
+ * MemoryManager_TimedFree; they define CLYTASK_CLASS_DELETE. The other
+ * units delete through the global operator.
  */
 
 extern "C" void MemoryManager_TimedFree(void *p);
@@ -60,7 +65,9 @@ struct clCTaskInterface : clYTaskInterface {
     virtual void Finish() CLYTASK_SLOT;
     virtual void Update() CLYTASK_SLOT;
     virtual void Draw() CLYTASK_SLOT;
+#ifdef CLYTASK_CLASS_DELETE
     static void operator delete(void *p) { MemoryManager_TimedFree(p); }
+#endif
 };
 
 #undef CLYTASK_SLOT

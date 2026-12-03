@@ -8,7 +8,7 @@ C_REGION_BEGIN
  *
  * Built with `-inline deferred` and `-sym on` like the original, so the
  * definitions below are in reverse address order, and the inline members
- * from clCSPartsGoal.h (Delete, generated first, and the two base
+ * from clCSPartsGoal.h (Finish, generated first, and the two base
  * destructors, generated after the constructor) go to that header's .text
  * after this file's.
  *
@@ -52,7 +52,7 @@ extern "C++" void clCSPartsGoal::Update() {
     float splitY, splitT, splitSy, splitSx, outSx, outSy, outT;
 
     if (self->done) {
-        self->fC = 1;
+        self->finishState = 1;
         return;
     }
     t = self->t;
