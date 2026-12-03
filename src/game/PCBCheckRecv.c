@@ -208,7 +208,7 @@ extern unsigned char g_pcbSyncReady;
 extern int g_currentSceneState;
 extern int g_localPcbRole;
 extern int g_myPcbId;
-extern unsigned char *PCBCheckRecv_bss_806D11B0;
+extern unsigned char *g_localDisplayContext;
 extern void PCBComm_BuildBroadcastSlot(void);
 extern int PcbConn_TryReceiveAck(void *connection);
 extern int TCPConn_EnqueueMessage(void *connection, unsigned short type,
@@ -261,7 +261,7 @@ int PCBComm_SendToAllPeers(void)
         if (peer->flags.byte.blocks != 0) {
             int index = peer->flags.byte.blocks - 1;
             *(int *)g_pcbBlockMessage = index;
-            memcpy(block, PCBCheckRecv_bss_806D11B0 + index * 0x200, 0x200);
+            memcpy(block, g_localDisplayContext + index * 0x200, 0x200);
             TCPConn_EnqueueMessage(peer->primary, 3, 0x204, g_pcbBlockMessage);
             peer->flags.byte.blocks = peer->flags.byte.blocks - 1;
         }
@@ -985,12 +985,12 @@ int PCBComm_PackAndTriggerCardSnapshot(void)
 
 /* ==== ResetIOPorts.c ==== */
 #define GetDisplayContext GetDisplayContext_p9
-#define PCBCheckRecv_bss_806D11B0 lbl_806D11B0_p9
+#define g_localDisplayContext lbl_806D11B0_p9
 /* ResetIOPorts @ 0x80084FF0, 192 bytes. */
 
 extern int g_localPcbRole;
 extern int g_myPcbId;
-extern void *PCBCheckRecv_bss_806D11B0;
+extern void *g_localDisplayContext;
 extern void *GetDisplayContext(int pcbIndex);
 
 int ResetIOPorts(void) {
@@ -1001,7 +1001,7 @@ int ResetIOPorts(void) {
     if (g_localPcbRole == 0) {
         return 0;
     }
-    PCBCheckRecv_bss_806D11B0 = GetDisplayContext(g_myPcbId - 1);
+    g_localDisplayContext = GetDisplayContext(g_myPcbId - 1);
     role = g_localPcbRole;
     port = g_pcbLinkSlots;
     for (i = 0; i < 4; i++, port++) {
@@ -1012,7 +1012,7 @@ int ResetIOPorts(void) {
     return 1;
 }
 #undef GetDisplayContext
-#undef PCBCheckRecv_bss_806D11B0
+#undef g_localDisplayContext
 
 /* ==== PcbSyncTable_Ptr.c ==== */
 void *PcbSyncTable_Ptr(void)
@@ -1740,7 +1740,7 @@ extern "C" int DrawLinkErrorOverlay(void)
 #define lbl_806D11A4 lbl_806D11A4
 #define lbl_806D11A8 lbl_806D11A8
 #define PCBComm_Init_bss_806D11AC lbl_806D11AC_p23
-#define PCBCheckRecv_bss_806D11B0 lbl_806D11B0_p23
+#define g_localDisplayContext lbl_806D11B0_p23
 #define PCBCheckRecv_bss_806D11C0 lbl_806D11C0_p23
 #define PCBCheckRecv_bss_806D11C8 lbl_806D11C8_p23
 #define lbl_806D3168 lbl_806D3168
@@ -1780,7 +1780,7 @@ extern u8 PCBCheckRecv_data_806CEFC8, g_flowTitleActive, g_confirmFlag, PCBComm_
 extern u8 g_isCommHost;
 extern int g_gameMode, g_myPcbId, g_ringReadIdx, g_ringWriteIdx;
 extern u32 PCBCheckRecv_bss_806D1188, lbl_806D11A4, lbl_806D11A8;
-extern void *PCBCheckRecv_bss_806D11B0;
+extern void *g_localDisplayContext;
 extern LifecycleListener *g_pcbListener;
 extern float PCBCheckRecv_bss_806D11C0[2];
 extern long long PCBCheckRecv_bss_806D11C8;
@@ -1881,7 +1881,7 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 #undef lbl_806D11A4
 #undef lbl_806D11A8
 #undef PCBComm_Init_bss_806D11AC
-#undef PCBCheckRecv_bss_806D11B0
+#undef g_localDisplayContext
 #undef PCBCheckRecv_bss_806D11C0
 #undef PCBCheckRecv_bss_806D11C8
 #undef lbl_806D3168
@@ -1924,7 +1924,7 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 #define lbl_806D11A4 lbl_806D11A4
 #define lbl_806D11A8 lbl_806D11A8
 #define PCBComm_Init_bss_806D11AC lbl_806D11AC_p23
-#define PCBCheckRecv_bss_806D11B0 lbl_806D11B0_p23
+#define g_localDisplayContext lbl_806D11B0_p23
 #define PCBCheckRecv_bss_806D11C0 lbl_806D11C0_p23
 #define PCBCheckRecv_bss_806D11C8 lbl_806D11C8_p23
 #define lbl_806D3168 lbl_806D3168
@@ -2061,7 +2061,7 @@ extern "C" int PCBComm_Init(void)
     g_confirmFlag = 0;
     g_myPcbId = myId;
     g_pcbListener = new LifecycleListener;
-    PCBCheckRecv_bss_806D11B0 = 0;
+    g_localDisplayContext = 0;
     lbl_806D11A4 = 0;
     lbl_806D11A8 = 0;
     PCBComm_Init_bss_806D11AC = 0;
@@ -2138,7 +2138,7 @@ extern "C" int PCBComm_Init(void)
 #undef lbl_806D11A4
 #undef lbl_806D11A8
 #undef PCBComm_Init_bss_806D11AC
-#undef PCBCheckRecv_bss_806D11B0
+#undef g_localDisplayContext
 #undef PCBCheckRecv_bss_806D11C0
 #undef PCBCheckRecv_bss_806D11C8
 #undef lbl_806D3168

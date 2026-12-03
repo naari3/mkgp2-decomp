@@ -187,7 +187,7 @@ extern "C" void *GameMode_DispatchSceneInit(void) {
 extern "C" {
 void *g_carObjects[4];
 void *g_itemSelects[4];
-int RaceScene_PlayerSlots_bss_805D2B00[4];
+int g_carPathIds[4];
 }
 
 extern "C" KartDriver *CarObjects_FindByEventType(int type, int *outIndex) {
@@ -199,7 +199,7 @@ extern "C" KartDriver *CarObjects_FindByEventType(int type, int *outIndex) {
 
             if (type == render->slot) {
                 if (outIndex != 0) {
-                    *outIndex = RaceScene_PlayerSlots_bss_805D2B00[i];
+                    *outIndex = g_carPathIds[i];
                 }
                 return render;
             }
@@ -224,7 +224,7 @@ extern "C" void RaceScene_ClearPlayerSlotPointers(void) {
     for (i = 0; i < 4; i++) {
         g_carObjects[i] = 0;
         g_itemSelects[i] = 0;
-        RaceScene_PlayerSlots_bss_805D2B00[i] = 0;
+        g_carPathIds[i] = 0;
     }
 }
 

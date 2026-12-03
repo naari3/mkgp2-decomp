@@ -47,7 +47,7 @@ extern clNormal3D *g_miyazakiViewerModel;
 extern unsigned int g_miyazakiViewerMode;
 extern int lbl_806D1628, lbl_806D162C, lbl_806D1630;
 extern int lbl_806D1634, lbl_806D1638;
-extern clPathNode *lbl_806D163C, *lbl_806D1640;
+extern clPathNode *g_miyazakiPathHead, *g_miyazakiPathCurrent;
 extern Vec3f g_miyazakiViewerEye, g_miyazakiViewerDir;
 extern const char lbl_80376220[];
 extern bool lbl_806CFB84;
@@ -64,11 +64,11 @@ extern const char lbl_806D9194[5], lbl_806D919C[6], lbl_806D91A4[4];
 
 static inline void MapDebugRemoveNode(clPathNode *node) {
     if (node == 0) return;
-    clPathNode *prev = lbl_806D163C;
+    clPathNode *prev = g_miyazakiPathHead;
     if (node == prev) {
-        lbl_806D163C = node->next;
+        g_miyazakiPathHead = node->next;
         delete node;
-        lbl_806D1640 = lbl_806D163C;
+        g_miyazakiPathCurrent = g_miyazakiPathHead;
         return;
     }
     while (prev->next) {
@@ -77,7 +77,7 @@ static inline void MapDebugRemoveNode(clPathNode *node) {
             clPathNode *next = p->next;
             delete p;
             prev->next = next;
-            lbl_806D1640 = prev;
+            g_miyazakiPathCurrent = prev;
             return;
         }
         prev = p;
@@ -85,7 +85,7 @@ static inline void MapDebugRemoveNode(clPathNode *node) {
 }
 
 static inline void MapDebugSelectStart() {
-    clPathNode *node = lbl_806D1640;
+    clPathNode *node = g_miyazakiPathCurrent;
     if (node) {
         node->index = 0;
         g_miyazakiViewerEye.x = node->points[0].x;

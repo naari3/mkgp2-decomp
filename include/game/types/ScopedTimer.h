@@ -26,7 +26,8 @@ public:
         m_startTick = OSGetTick();
     }
 #ifdef SCOPEDTIMER_OUTOFLINE_DTOR
-    /* Defined once, in FlowDispatcher_ScopedTimer.c (game/FlowScopedTimer.h). */
+    /* Defined once out of line in game/FlowScopedTimer.h; game/FlowDispatcher.cpp
+     * keeps it inline and emits the copy itself. */
     ~ScopedTimer();
     static void operator delete(void *ptr) { MemoryManager_TimedFree(ptr); }
 #else

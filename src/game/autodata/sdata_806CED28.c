@@ -27,11 +27,11 @@ extern char lbl_806D22C0[];
 #include "game/types/BootColor.h"
 
 
-BootHooks lbl_806CED28[1] = {
+BootHooks g_frameHooks[1] = {
     { 0, 0 }
 };
 /* decl: u8 / unsigned char */
-unsigned char lbl_806CED30 = 0x1;
+unsigned char g_backupBufferCopyEnabled = 0x1;
 BootColor g_frameClearColor[1] = {
     { 0, 0, 0, 0xFF }
 };

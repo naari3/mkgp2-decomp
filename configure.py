@@ -575,17 +575,12 @@ config.libs = [
             # kwarg routes this TU through the mwcc_sjis_extab build rule so
             # the postprocess hook runs.
             Object(Matching, "game/Flow_TransitionTo.cpp"),
-            Object(Matching, "game/DebugOverlay_Dispatch.cpp", extab_padding=b""),
-            Object(Matching, "game/MainGameLoop.cpp", extab_padding=b"", extra_cflags=["-use_lmw_stmw on"]),
-            Object(Matching, "game/FlowDispatcher_Dtor.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/FlowDispatcher_ScopedTimer.c", extab_padding=b"\x00\x00", extra_cflags=["-lang=c++", "-sym on"]),
+            Object(Matching, "game/FlowDispatcher.cpp", extab_padding=b"\x00\x00", extra_cflags=["-lang=c++", "-sym on"]),
             Object(Matching, "game/HeapStats.c", extra_cflags=["-Cpp_exceptions on", "-sym on"], extab_padding=b""),
             Object(Matching, "game/AnimStatePool.c", extab_padding=b""),
             Object(Matching, "game/CoinSystem_UpdateAll.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/CoinSystem_Init.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/CardTaskManager_RenderOverlay.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on"]),
-            Object(Matching, "game/Rand_RangeFloat.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
-            Object(Matching, "game/Rand_RangeFloatMax.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
             Object(Matching, "game/ItemObjectManager_RenderImpl.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/ItemObjectManager_PerFrameUpdate.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/RaceContextSlotGet.c"),
@@ -656,10 +651,8 @@ config.libs = [
             Object(Matching, "game/CObjLineBuffer.c"),
             Object(Matching, "game/CObjProject.c", extra_cflags=["-use_lmw_stmw on", "-Cpp_exceptions on"]),
             Object(Matching, "game/CObjProjectPoint.c", extra_cflags=["-use_lmw_stmw on", "-Cpp_exceptions on"]),
-            Object(Matching, "game/CObj_GlobalProjPushFrame.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/CObjViewport.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/CObjLinePath.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/CObjCached.c", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/clCamera.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/CObjUnproject.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/KartDriver_BuildJoint12EulerTransform.c", extab_padding=b"\x00\x00"),
         ],
@@ -761,15 +754,12 @@ config.libs = [
             Object(Matching, "game/DebugTextOutput.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemUse_Gateway.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/JObj_SetScale.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/Vec3_Normalize_SafeXZY.c"),
-            Object(Matching, "game/Vec3_ToYawPitch.c", mw_version="GC/2.7"),
             Object(Matching, "game/CalcSoundDirection.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/InitGlobalTimer.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ServiceMode_UpdateScheduleGate.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/DVDFile_LoadSync.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/FileLoader_LoadBin.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Math_Segment2DIntersect.c"),
-            Object(Matching, "game/Vec3_ToPitch.c", mw_version="GC/2.7"),
             Object(Matching, "game/EffectSpeed_TickAndGet.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/JObj_SetRotationQuat.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/clModelM_Construct.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
@@ -786,7 +776,6 @@ config.libs = [
             Object(Matching, "game/KartItem_RenderCb_Mode7_Post.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Mtx4x4_TransposeTo4x3.c", mw_version="GC/2.6", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemObject_GetByteAt0xEC.c"),
-            Object(Matching, "game/Vec3_Subtract_DestFirst.c", mw_version="GC/2.6"),
             Object(Matching, "game/IsAudioMutedItem.c"),
             Object(Matching, "game/KartItem_RenderCb_Mode6_Post.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/KartItem_RenderCb_Mode5_Post.c", extra_cflags=["-Cpp_exceptions on"]),
@@ -807,11 +796,6 @@ config.libs = [
             Object(Matching, "game/SpriteSlot_SetScaleXYZ.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/SpriteSlot_SetRotationQuat.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/SpriteSlot_Render.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/Vec3_Magnitude_Wrapper.c"),
-            Object(Matching, "game/Mtx_Copy.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/Vec3_ToYaw.c", mw_version="GC/2.7", extab_padding=b""),
-            Object(Matching, "game/Vec3_Scale.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/Vec2.c", mw_version="GC/2.6", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/JointByName.c"),
             Object(Matching, "game/TaRecord.c"),
             Object(Matching, "game/TaRecord_InsertResult.c", extab_padding=b"\x00\x00"),
@@ -880,7 +864,6 @@ config.libs = [
             Object(Matching, "game/TripleBladeRing.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/TripleBladeRing_SetWorldYaw.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/TripleBladeRing_Update.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/Vec3_ScaleXZ.c", mw_version="GC/2.6"),
             Object(Matching, "game/TornadoEffect.c", mw_version="GC/2.6", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-i src/game"]),
             Object(Matching, "game/ItemStateGuard_IsActive.c"),
             Object(Matching, "game/CarBodyDamage.cpp", mw_version="GC/2.0", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"]),
@@ -931,17 +914,6 @@ config.libs = [
             Object(Matching, "game/DbgScene_InitAnimSlotArray.cpp", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),  #g2
             Object(Matching, "game/DbgScene_CopyMatrix3x4Transpose.c"),  #g2
             Object(Matching, "game/Mtx_TransposeToMtx44.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/Vec3_HorizontalYawTo.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/Vec3_PitchTo.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/Vec3_HorizontalDistance.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/Vec3_DistanceSqrt.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/Mtx44_TransformVec3.c"),  #g2
-            Object(Matching, "game/Mtx44_GetZAxisScale.c", extra_cflags=["-Cpp_exceptions on"], mw_version="GC/1.3"),
-            Object(Matching, "game/Mtx44_FromEulerXYZTrans.c", extra_cflags=["-Cpp_exceptions on"], mw_version="GC/2.0"),
-            Object(Matching, "game/BuildOrientationFromYaw.c"),  #g2
-            Object(Matching, "game/Mtx44_GetTranslation_RowMajor.c"),  #g2
-            Object(Matching, "game/Mtx44_GetYawOfPosZ.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/Mtx44_GetTranslation_ColMajor.c"),  #g2
             Object(Matching, "game/ItemClassTable.c"),
             Object(Matching, "game/ItemModelTables.c"),
             Object(Matching, "game/ItemAliasTable_LookupSlotIndex.c"),  #g2
@@ -951,21 +923,13 @@ config.libs = [
             Object(Matching, "game/KartFadeInEffect_Update.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/AnimState_GetTotalWeight.c"),  #g2
             Object(Matching, "game/HandOverItem_Tick.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/Mtx44_GetYawOfPosZ_Padded.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/CourseInteractMover_Update.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ItemRes_LookupDatPathByKey.c"),  #g2
-            Object(Matching, "game/Mtx44_GetPitchOfNegX_Lean.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/Mtx44_GetPitchOfPosZ.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/AngleStepForward_OrSnap.c"),  #g2
-            Object(Matching, "game/Mtx44_Scale_Uniform.c"),  #g2
-            Object(Matching, "game/Vec3_OrthoProjectThenScaleByLen.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
+            Object(Matching, "game/MathLib.c", mw_version="GC/2.0", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/VfxLaugh_Tick.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/KartItem_ApplyEffectToTarget.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ZlibInflate_BufferToBuffer.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-i src/zlib"]),  #g2
             Object(Matching, "game/KartBurstShard_SpawnSet.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
-            Object(Matching, "game/Mtx44_GetPitchOfNegX.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/Mtx44_GetPitchOfPosZ_Padded.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/Mtx44_GetYawPitchOfPosZ.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ItemObject_Tick_Kind2426_FastDrop.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
             Object(Matching, "game/Terrain_FlagsToTypeId.c"),  #g2
             Object(Matching, "game/Terrain_FlagsToTypeId_nm1.c"),  #g2
@@ -975,7 +939,6 @@ config.libs = [
             Object(Matching, "game/KartShellRibbon_Update.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Item_FireBall.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/Terrain_FlagsToDebugString.c", extra_cflags=["-Cpp_exceptions on", "-str reuse,readonly"]),  #g2
-            Object(Matching, "game/Mtx44_Translate.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/KartBurstShard_Update.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ItemTable_PopulateAliasedSlots.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ItemObject_TryAcquireTarget.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
@@ -985,7 +948,6 @@ config.libs = [
             Object(Matching, "game/RisingTextSprite_Update.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ItemObject_ChainShellPair.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/HitMessageOverlay.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"], mw_version="GC/2.6"),  #g2
-            Object(Matching, "game/Mtx44_Inverse_GaussJordan.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/VfxBannerSequence_Tick.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ItemObject_Tick_Kind28_BananaTrioSpawner.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/CharaPop12_Update.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
@@ -1247,7 +1209,6 @@ config.libs = [
             Object(Matching, "game/Object_RenderJObjIfWithinRange.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/GlobalTimer.c"),
             Object(Matching, "game/Rand.c"),
-            Object(Matching, "game/Rand_RangeInt.c"),
             Object(Matching, "game/ItemObjectManager_Controls.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/JumpDistanceMode_PredictLanding.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/JumpDistanceMode_CopyKartMovement.c"),
@@ -1258,7 +1219,6 @@ config.libs = [
             Object(Matching, "game/SpriteSlot_Container_Free.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
             Object(Matching, "game/SpriteSlot_InitNonLoop.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b"\x00\x00"),
             Object(Matching, "game/clItemBoxResponder_CmdGroup.c"),
-            Object(Matching, "game/Rand_RangeIntMax.c"),
             Object(Matching, "game/RivalRun_PathFollowerInit.c"),
             Object(Matching, "game/RivalRun.c", mw_version="GC/2.6", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/EggItem.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
@@ -1281,11 +1241,6 @@ config.libs = [
             Object(Matching, "game/BananaTriple_Tick_HeldAndHoming.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/BananaTriple_Dispatch.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/VBlank.c"),
-            Object(Matching, "game/Matrix4Translation.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/Matrix4RotZ.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/Matrix4Leaf.c"),
-            Object(Matching, "game/Matrix4RotXY.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/Matrix4Multiply.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/PCBCommBroadcast.c", extra_cflags=["-lang=c++", "-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/CardCreate_Page.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-i include/libc"]),
             Object(Matching, "game/CoinSystem_RemoveCoins.c"),

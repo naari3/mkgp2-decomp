@@ -24,26 +24,11 @@ game/Flow_TransitionTo.cpp:
 	extabindex  start:0x8001F3A0 end:0x8001F3AC
 	.text       start:0x8002BCA0 end:0x8002BE18
 
-game/DebugOverlay_Dispatch.cpp:
-	extab       start:0x80005608 end:0x80005610
-	extabindex  start:0x8001F3AC end:0x8001F3B8
-	.text       start:0x8002BE18 end:0x8002C554
+game/FlowDispatcher.cpp:
+	extab       start:0x80005608 end:0x800056F0
+	extabindex  start:0x8001F3AC end:0x8001F3E8
+	.text       start:0x8002BE18 end:0x8002CD7C
 	.data       start:0x803F5620 end:0x803F5658
-
-game/FlowDispatcher_Dtor.cpp:
-	extab       start:0x80005610 end:0x80005618
-	extabindex  start:0x8001F3B8 end:0x8001F3C4
-	.text       start:0x8002C554 end:0x8002C5E8
-
-game/MainGameLoop.cpp:
-	extab       start:0x80005618 end:0x800056B8
-	extabindex  start:0x8001F3C4 end:0x8001F3D0
-	.text       start:0x8002C5E8 end:0x8002CB80
-
-game/FlowDispatcher_ScopedTimer.c:
-	extab       start:0x800056B8 end:0x800056F0
-	extabindex  start:0x8001F3D0 end:0x8001F3E8
-	.text       start:0x8002CB80 end:0x8002CD7C
 
 game/WrapInRange.c:
 	.text       start:0x8002CD7C end:0x8002CD9C
@@ -177,20 +162,10 @@ game/CObjViewport.c:
 	extabindex  start:0x8001F568 end:0x8001F58C
 	.text       start:0x800303E8 end:0x800304E0
 
-game/CObjLinePath.c:
-	extab       start:0x80005900 end:0x80005908
-	extabindex  start:0x8001F58C end:0x8001F598
-	.text       start:0x800304E0 end:0x80030960
-
-game/CObjCached.c:
-	extab       start:0x80005908 end:0x80005928
-	extabindex  start:0x8001F598 end:0x8001F5C8
-	.text       start:0x80030960 end:0x80030A48
-
-game/CObj_GlobalProjPushFrame.c:
-	extab       start:0x80005928 end:0x80005950
-	extabindex  start:0x8001F5C8 end:0x8001F604
-	.text       start:0x80030A48 end:0x80030D24
+game/clCamera.c:
+	extab       start:0x80005900 end:0x80005950
+	extabindex  start:0x8001F58C end:0x8001F604
+	.text       start:0x800304E0 end:0x80030D24
 	.rodata     start:0x802E96B8 end:0x802E9780
 	.data       start:0x803F56B8 end:0x803F56D0
 	.sdata      start:0x806CED50 end:0x806CED58
@@ -2770,7 +2745,7 @@ game/DrawEffectCoinFx.c:
 	.sdata2     start:0x806D5770 end:0x806D5850
 
 game/autodata/sdata2_806D5850.c:
-	.sdata2     start:0x806D5850 end:0x806D5AB8
+	.sdata2     start:0x806D5850 end:0x806D5920
 
 game/DbgMenu.cpp:
 	extab       start:0x8000AC10 end:0x8000B0BC
@@ -2804,194 +2779,14 @@ game/Mtx_TransposeToMtx44.c:
 	extabindex  start:0x800236B4 end:0x800236C0
 	.text       start:0x800D2C8C end:0x800D2D24
 
-game/Vec3_OrthoProjectThenScaleByLen.c:
-	extab       start:0x8000B0CC end:0x8000B0D4
-	extabindex  start:0x800236C0 end:0x800236CC
-	.text       start:0x800D2D24 end:0x800D2EA0
+game/MathLib.c:
+	extab       start:0x8000B0CC end:0x8000B1FC
+	extabindex  start:0x800236C0 end:0x80023888
+	.text       start:0x800D2D24 end:0x800D6568
+	.sdata2     start:0x806D5920 end:0x806D5960
 
-game/AngleStepForward_OrSnap.c:
-	.text       start:0x800D2EA0 end:0x800D3008
-
-game/Vec3_HorizontalYawTo.c:
-	extab       start:0x8000B0D4 end:0x8000B0DC
-	extabindex  start:0x800236CC end:0x800236D8
-	.text       start:0x800D3008 end:0x800D3048
-
-game/Vec3_PitchTo.c:
-	extab       start:0x8000B0DC end:0x8000B0E4
-	extabindex  start:0x800236D8 end:0x800236E4
-	.text       start:0x800D3048 end:0x800D30F4
-
-game/Vec3_HorizontalDistance.c:
-	extab       start:0x8000B0E4 end:0x8000B0EC
-	extabindex  start:0x800236E4 end:0x800236F0
-	.text       start:0x800D30F4 end:0x800D3184
-
-game/Vec3_DistanceSqrt.c:
-	extab       start:0x8000B0EC end:0x8000B0F4
-	extabindex  start:0x800236F0 end:0x800236FC
-	.text       start:0x800D3184 end:0x800D31FC
-
-game/Mtx44_TransformVec3.c:
-	.text       start:0x800D31FC end:0x800D3278
-
-game/Mtx44_FromEulerXYZTrans.c:
-	extab       start:0x8000B0F4 end:0x8000B0FC
-	extabindex  start:0x800236FC end:0x80023708
-	.text       start:0x800D3278 end:0x800D3BD4
-
-game/BuildOrientationFromYaw.c:
-	.text       start:0x800D3BD4 end:0x800D3C20
-
-game/Mtx44_GetPitchOfNegX.c:
-	extab       start:0x8000B0FC end:0x8000B104
-	extabindex  start:0x80023708 end:0x80023714
-	.text       start:0x800D3C20 end:0x800D3DCC
-
-game/Mtx44_GetYawOfPosZ_Padded.c:
-	extab       start:0x8000B104 end:0x8000B10C
-	extabindex  start:0x80023714 end:0x80023720
-	.text       start:0x800D3DCC end:0x800D3F0C
-
-game/Mtx44_GetPitchOfPosZ_Padded.c:
-	extab       start:0x8000B10C end:0x8000B114
-	extabindex  start:0x80023720 end:0x8002372C
-	.text       start:0x800D3F0C end:0x800D40B8
-
-game/Mtx44_GetTranslation_RowMajor.c:
-	.text       start:0x800D40B8 end:0x800D4148
-
-game/Mtx_Copy.c:
-	extab       start:0x8000B114 end:0x8000B11C
-	extabindex  start:0x8002372C end:0x80023738
-	.text       start:0x800D4148 end:0x800D4174
-
-game/Mtx44_GetZAxisScale.c:
-	extab       start:0x8000B11C end:0x8000B124
-	extabindex  start:0x80023738 end:0x80023744
-	.text       start:0x800D4174 end:0x800D44E0
-
-game/Mtx44_GetYawPitchOfPosZ.c:
-	extab       start:0x8000B124 end:0x8000B12C
-	extabindex  start:0x80023744 end:0x80023750
-	.text       start:0x800D44E0 end:0x800D4690
-
-game/Mtx44_GetPitchOfNegX_Lean.c:
-	extab       start:0x8000B12C end:0x8000B134
-	extabindex  start:0x80023750 end:0x8002375C
-	.text       start:0x800D4690 end:0x800D47E8
-
-game/Mtx44_GetYawOfPosZ.c:
-	extab       start:0x8000B134 end:0x8000B13C
-	extabindex  start:0x8002375C end:0x80023768
-	.text       start:0x800D47E8 end:0x800D48D4
-
-game/Mtx44_GetPitchOfPosZ.c:
-	extab       start:0x8000B13C end:0x8000B144
-	extabindex  start:0x80023768 end:0x80023774
-	.text       start:0x800D48D4 end:0x800D4A2C
-
-game/Mtx44_GetTranslation_ColMajor.c:
-	.text       start:0x800D4A2C end:0x800D4B0C
-
-game/Mtx44_Inverse_GaussJordan.c:
-	extab       start:0x8000B144 end:0x8000B14C
-	extabindex  start:0x80023774 end:0x80023780
-	.text       start:0x800D4B0C end:0x800D4D9C
-
-game/Mtx44_Scale_Uniform.c:
-	.text       start:0x800D4D9C end:0x800D4F04
-
-game/Mtx44_Translate.c:
-	extab       start:0x8000B14C end:0x8000B154
-	extabindex  start:0x80023780 end:0x8002378C
-	.text       start:0x800D4F04 end:0x800D50FC
-
-game/Matrix4Translation.c:
-	extab       start:0x8000B154 end:0x8000B15C
-	extabindex  start:0x8002378C end:0x80023798
-	.text       start:0x800D50FC end:0x800D52E8
-
-game/Matrix4RotZ.c:
-	extab       start:0x8000B15C end:0x8000B164
-	extabindex  start:0x80023798 end:0x800237A4
-	.text       start:0x800D52E8 end:0x800D55F4
-
-game/Matrix4RotXY.c:
-	extab       start:0x8000B164 end:0x8000B174
-	extabindex  start:0x800237A4 end:0x800237BC
-	.text       start:0x800D55F4 end:0x800D5C0C
-
-game/Matrix4Multiply.c:
-	extab       start:0x8000B174 end:0x8000B17C
-	extabindex  start:0x800237BC end:0x800237C8
-	.text       start:0x800D5C0C end:0x800D5D50
-
-game/Matrix4Leaf.c:
-	.text       start:0x800D5D50 end:0x800D5E68
-
-game/Vec3_Normalize_SafeXZY.c:
-	extab       start:0x8000B17C end:0x8000B184
-	extabindex  start:0x800237C8 end:0x800237D4
-	.text       start:0x800D5E68 end:0x800D5EEC
-
-game/Vec3_ToYawPitch.c:
-	extab       start:0x8000B184 end:0x8000B18C
-	extabindex  start:0x800237D4 end:0x800237E0
-	.text       start:0x800D5EEC end:0x800D5FDC
-
-game/Vec3_ToYaw.c:
-	extab       start:0x8000B18C end:0x8000B194
-	extabindex  start:0x800237E0 end:0x800237EC
-	.text       start:0x800D5FDC end:0x800D6008
-
-game/Vec3_ToPitch.c:
-	extab       start:0x8000B194 end:0x8000B1A4
-	extabindex  start:0x800237EC end:0x80023804
-	.text       start:0x800D6008 end:0x800D6118
-
-game/Vec3_Magnitude_Wrapper.c:
-	extab       start:0x8000B1A4 end:0x8000B1AC
-	extabindex  start:0x80023804 end:0x80023810
-	.text       start:0x800D6118 end:0x800D6138
-
-game/Vec3_ScaleXZ.c:
-	.text       start:0x800D6138 end:0x800D615C
-
-game/Vec3_Scale.c:
-	extab       start:0x8000B1AC end:0x8000B1B4
-	extabindex  start:0x80023810 end:0x8002381C
-	.text       start:0x800D615C end:0x800D6188
-
-game/Vec2.c:
-	extab       start:0x8000B1B4 end:0x8000B1CC
-	extabindex  start:0x8002381C end:0x80023840
-	.text       start:0x800D6188 end:0x800D6338
-
-game/Vec3_Subtract_DestFirst.c:
-	extab       start:0x8000B1CC end:0x8000B1DC
-	extabindex  start:0x80023840 end:0x80023858
-	.text       start:0x800D6338 end:0x800D63CC
-
-game/Rand_RangeInt.c:
-	extab       start:0x8000B1DC end:0x8000B1E4
-	extabindex  start:0x80023858 end:0x80023864
-	.text       start:0x800D63CC end:0x800D643C
-
-game/Rand_RangeIntMax.c:
-	extab       start:0x8000B1E4 end:0x8000B1EC
-	extabindex  start:0x80023864 end:0x80023870
-	.text       start:0x800D643C end:0x800D6498
-
-game/Rand_RangeFloat.c:
-	extab       start:0x8000B1EC end:0x8000B1F4
-	extabindex  start:0x80023870 end:0x8002387C
-	.text       start:0x800D6498 end:0x800D650C
-
-game/Rand_RangeFloatMax.c:
-	extab       start:0x8000B1F4 end:0x8000B1FC
-	extabindex  start:0x8002387C end:0x80023888
-	.text       start:0x800D650C end:0x800D6568
+game/autodata/sdata2_806D5960.c:
+	.sdata2     start:0x806D5960 end:0x806D5AB8
 
 game/SpriteSlot_SetScale.c:
 	.text       start:0x800D6568 end:0x800D657C

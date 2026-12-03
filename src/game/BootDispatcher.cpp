@@ -111,17 +111,17 @@ extern void (*g_dvdLoadCallback)();
 
 extern BootState g_bootState;
 extern BackupData g_backupData;
-extern BootHooks lbl_806CED28;
+extern BootHooks g_frameHooks;
 extern unsigned char g_memoryManagerReady, g_serviceEnable, vblank_flag;
 extern unsigned char g_vblankValue, g_serviceValue, lbl_806D0F96, lbl_806D0F97;
-extern unsigned char Boot_bss_806D0FA0, g_bootStatsOverlay, lbl_806CED30;
+extern unsigned char Boot_bss_806D0FA0, g_bootStatsOverlay, g_backupBufferCopyEnabled;
 extern BootTimer *g_bootTimer;
 extern const float lbl_806D2294, SAFE, lbl_806D22A8;
 extern const char lbl_806D22AC[4];
 extern char g_backupBufferTexture[];
 extern BootVI HSD_VIData;
 extern BootColor g_frameClearColor;
-extern void *g_cardTaskManager, *g_displayContext, *lbl_806D12DC;
+extern void *g_cardTaskManager, *g_displayContext, *g_clGameInstance;
 extern char *lbl_806D0FC8;
 extern unsigned int BootDispatcher_bss_806D0FCC, BootDispatcher_bss_806D0FD0, BootDispatcher_bss_806D0FD4;
 extern const char lbl_806D2290[4];
@@ -268,7 +268,7 @@ static inline void RefreshBootState() {
     timer->lastTick=OSGetTick();
 }
 static inline void CopyFrame() {
-    if (lbl_806CED30==1) {
+    if (g_backupBufferCopyEnabled==1) {
         ScopedTimer timer(21);
         if ((unsigned int)g_backupBufferTexture & 31) {
             DebugPrintf(lbl_802E950C);
@@ -331,8 +331,8 @@ static inline void Shutdown() {
     lbl_806D0FC8=0;
     PlayStats_ShutdownStub();
     Backup_Shutdown();
-    if (lbl_806D12DC) ((BootShutdownObject *)lbl_806D12DC)->Destroy(1);
-    lbl_806D12DC=0;
+    if (g_clGameInstance) ((BootShutdownObject *)g_clGameInstance)->Destroy(1);
+    g_clGameInstance=0;
     AcLib_Shutdown();
     char *tail=(char *)OSGetArenaHi()-256;
     memset(tail,0,256);
@@ -381,8 +381,8 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     }
     SceneFlow_InitCleanupList();
     SceneFlow_SetCleanupTag(0);
-    lbl_806CED28.begin=0;
-    lbl_806CED28.end=0;
+    g_frameHooks.begin=0;
+    g_frameHooks.end=0;
     void *hi=OSGetArenaHi();
     OSSetArenaLo(OSInitAlloc(OSGetArenaLo(),hi,2));
     g_memoryManagerReady=1;
@@ -465,11 +465,11 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         g_cardTaskManager=new BootCardManager(g_backupData.steeringPower!=0,card,other);
         int state=CardTaskManager_Tick(g_cardTaskManager);
         while (state==2) {
-            if (lbl_806CED28.begin) lbl_806CED28.begin->Tick();
+            if (g_frameHooks.begin) g_frameHooks.begin->Tick();
             HSD_StartRender(0);
             CardTaskManager_RenderOverlay(g_cardTaskManager);
             fn_802D47E8(); SpriteHandlePool_GC();
-            if (lbl_806CED28.end) lbl_806CED28.end->Tick();
+            if (g_frameHooks.end) g_frameHooks.end->Tick();
             CopyFrame();
             FinishFrame();
             state=CardTaskManager_Tick(g_cardTaskManager);
@@ -496,11 +496,11 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     SetBootColor(g_frameClearColor);
     BootPCBCheck_Init();
     while (BootPCBCheck_Poll()) {
-        if (lbl_806CED28.begin) lbl_806CED28.begin->Tick();
+        if (g_frameHooks.begin) g_frameHooks.begin->Tick();
         HSD_StartRender(0);
         BootPCBCheck_Display();
         fn_802D47E8(); SpriteHandlePool_GC();
-        if (lbl_806CED28.end) lbl_806CED28.end->Tick();
+        if (g_frameHooks.end) g_frameHooks.end->Tick();
         CopyFrame();
         Timer_Decrement(); PCBComm_Process(1,1);
         FinishFrame();
@@ -511,12 +511,12 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         SetSyncTarget(55);
         BootNotice notice;
         while (!notice.Done()) {
-            if (lbl_806CED28.begin) lbl_806CED28.begin->Tick();
+            if (g_frameHooks.begin) g_frameHooks.begin->Tick();
             HSD_StartRender(0);
             notice.Draw();
             for (int i=0;i<8;++i) SpriteHandle_DrawSingleLayer(i);
             fn_802D47E8(); SpriteHandlePool_GC();
-            if (lbl_806CED28.end) lbl_806CED28.end->Tick();
+            if (g_frameHooks.end) g_frameHooks.end->Tick();
             CopyFrame();
             Timer_Decrement(); PCBComm_Process(1,1);
             FinishFrame();

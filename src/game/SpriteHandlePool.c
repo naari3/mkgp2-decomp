@@ -86,7 +86,7 @@ typedef struct SpriteHandle {
 
 extern "C" {
 extern SpriteHandle g_SpriteHandlePool[];
-extern int SpriteHandlePool_bss_80677C38[];
+extern int g_spriteHandleTypeCounts[];
 }
 
 #include "game/types/SpriteNode.h"
@@ -146,7 +146,7 @@ extern "C" void SpriteHandle_Draw(SpriteHandle *h) {
         h->released = 1;
         if (!h->keep) {
             h->active = 0;
-            SpriteHandlePool_bss_80677C38[h->type]--;
+            g_spriteHandleTypeCounts[h->type]--;
         }
         if (h->next != -1) {
             SpriteHandle_Draw(&g_SpriteHandlePool[h->next]);

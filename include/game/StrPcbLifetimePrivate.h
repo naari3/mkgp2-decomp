@@ -21,8 +21,8 @@ extern const float lbl_806D23E0;
 extern const float lbl_806D23E4;
 extern const float lbl_806D2400;
 extern const float lbl_806D2410;
-extern u8 StrPcb_bss_806D1000[3];
-extern int StrPcb_bss_806D1004;
+extern u8 g_strPcbRespBuf[3];
+extern int g_strPcbRespLen;
 }
 
 void *operator new(size_t size);

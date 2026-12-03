@@ -749,8 +749,8 @@ namespace view5 {
 
 
 extern "C++" {
-extern clPathNode *lbl_806D163C;
-extern clPathNode *lbl_806D1640;
+extern clPathNode *g_miyazakiPathHead;
+extern clPathNode *g_miyazakiPathCurrent;
 extern unsigned int g_miyazakiViewerMode;
 extern clCamera *g_miyazakiViewerCamera;
 extern float g_miyazakiViewerRoll;
@@ -783,11 +783,11 @@ static inline void RemoveNode(clPathNode *n) {
     if (n == 0) {
         return;
     }
-    p = lbl_806D163C;
+    p = g_miyazakiPathHead;
     if (n == p) {
-        lbl_806D163C = n->next;
+        g_miyazakiPathHead = n->next;
         delete n;
-        lbl_806D1640 = lbl_806D163C;
+        g_miyazakiPathCurrent = g_miyazakiPathHead;
         return;
     }
     for (; (q = p->next) != 0; p = q) {
@@ -795,7 +795,7 @@ static inline void RemoveNode(clPathNode *n) {
             clPathNode *next = q->next;
             delete q;
             p->next = next;
-            lbl_806D1640 = p;
+            g_miyazakiPathCurrent = p;
             return;
         }
     }
@@ -803,8 +803,8 @@ static inline void RemoveNode(clPathNode *n) {
 
 extern "C++" void MiyazakiConsole_LoadCamera(const char *name) {
     GXDrawDone();
-    while (lbl_806D1640 != 0) {
-        RemoveNode(lbl_806D1640);
+    while (g_miyazakiPathCurrent != 0) {
+        RemoveNode(g_miyazakiPathCurrent);
     }
     if (g_miyazakiViewerCamera != 0) {
         delete g_miyazakiViewerCamera;
@@ -888,19 +888,19 @@ void clPathNode::Append(clPathNode *n) {
 namespace view3 {
 
 extern "C++" {
-extern clPathNode *lbl_806D163C;
-extern clPathNode *lbl_806D1640;
+extern clPathNode *g_miyazakiPathHead;
+extern clPathNode *g_miyazakiPathCurrent;
 }
 
 extern "C++" int MiyazakiConsole_AddPathNode(void) {
     clPathNode *n = new clPathNode;
     if (n != 0) {
-        if (lbl_806D163C == 0) {
-            lbl_806D163C = n;
+        if (g_miyazakiPathHead == 0) {
+            g_miyazakiPathHead = n;
         } else {
-            lbl_806D163C->Append(n);
+            g_miyazakiPathHead->Append(n);
         }
-        lbl_806D1640 = n;
+        g_miyazakiPathCurrent = n;
         return 1;
     }
     return 0;
@@ -916,10 +916,10 @@ static inline void MapDebugEditOrPrint(const char *base, clInputInterface *input
     clPathNode *node;
     int i;
     if (left) {
-        if (lbl_806D163C) {
+        if (g_miyazakiPathHead) {
                 DebugPrintf(base + 0x8C0);
                 DebugPrintf(base + 0x8F8);
-                node = lbl_806D163C;
+                node = g_miyazakiPathHead;
                 while (node) {
                     DebugPrintf(lbl_806D9194);
                     for (i = 0, point = node->points; i < 4; i++, point++) {
@@ -933,7 +933,7 @@ static inline void MapDebugEditOrPrint(const char *base, clInputInterface *input
                 DebugPrintf(base + 0x8C0);
         }
     } else {
-            sel = lbl_806D1640;
+            sel = g_miyazakiPathCurrent;
             if (input->IsPressed(2)) {
                 if (sel) {
                     sel->index++;
@@ -999,7 +999,7 @@ extern "C++" void MapDebug_UpdateEdit() {
     } else if (lbl_806D1628 == 2) {
         if (input->IsPressed(8)) {
             if (MiyazakiConsole_AddPathNode()) {
-                clPathNode *node = lbl_806D1640;
+                clPathNode *node = g_miyazakiPathCurrent;
                 node->points[0].x = g_miyazakiViewerEye.x;
                 node->points[0].z = g_miyazakiViewerEye.z;
                 node->points[1].x = g_miyazakiViewerEye.x;
@@ -1010,12 +1010,12 @@ extern "C++" void MapDebug_UpdateEdit() {
                 node->points[3].z = g_miyazakiViewerEye.z;
             }
         } else if (input->IsPressed(4)) {
-            MapDebugRemoveNode(lbl_806D1640);
+            MapDebugRemoveNode(g_miyazakiPathCurrent);
             MapDebugSelectStart();
         } else if (right) {
-            if (lbl_806D1640) {
-                if (lbl_806D1640->next == 0) lbl_806D1640 = lbl_806D163C;
-                else lbl_806D1640 = lbl_806D1640->next;
+            if (g_miyazakiPathCurrent) {
+                if (g_miyazakiPathCurrent->next == 0) g_miyazakiPathCurrent = g_miyazakiPathHead;
+                else g_miyazakiPathCurrent = g_miyazakiPathCurrent->next;
             }
             MapDebugSelectStart();
         } else {
@@ -1142,9 +1142,9 @@ static inline unsigned char MapDebugFindFile(char *dst, unsigned int index) {
 }
 
 static inline void MapDebugDrawPath() {
-                clPathNode *node = lbl_806D163C;
+                clPathNode *node = g_miyazakiPathHead;
                 while (node) {
-                    if (node == lbl_806D1640) {
+                    if (node == g_miyazakiPathCurrent) {
                         DebugDraw_Quad(&node->points[0],&node->points[1],&node->points[2],&node->points[3],255,255,255,63,1);
                         DebugDraw_Line(&node->points[0],&node->points[1],255,255,255,127,1);
                         DebugDraw_Line(&node->points[1],&node->points[2],255,255,255,127,1);
@@ -1262,7 +1262,7 @@ extern "C++" int MapDebug_OnFileMenu(int event, int unused, unsigned int item, i
         return 0;
     case 2:
         GXDrawDone();
-        while (lbl_806D1640) MapDebugRemoveNode(lbl_806D1640);
+        while (g_miyazakiPathCurrent) MapDebugRemoveNode(g_miyazakiPathCurrent);
         if (g_miyazakiViewerModel) {
             delete g_miyazakiViewerModel;
             g_miyazakiViewerModel = 0;

@@ -375,11 +375,6 @@
     "@21": "@etb_80005860",
     "@22": "@eti_8001F4C0"
   },
-  "src/game/FlowDispatcher_ScopedTimer.c": {
-    "__ct__12SeqMenuSceneFP9FlowEntry": "SeqMenuScene_Init",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
   "src/game/LookupSin.c": {
     "extab_LookupSin": "@etb_80011C20",
     "extabindex_LookupSin": "@eti_80026CC0"
@@ -1515,14 +1510,6 @@
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/Rand_RangeFloat.c": {
-    "@7": "@etb_8000B1EC",
-    "@8": "@eti_80023870"
-  },
-  "src/game/Rand_RangeFloatMax.c": {
-    "@7": "@etb_8000B1F4",
-    "@8": "@eti_8002387C"
   },
   "src/game/ItemObjectManager_Controls.c": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -6339,14 +6326,6 @@
   "src/game/ServiceButton_Handler.cpp": {
     "__ct__11ServiceMenuFi": "ServiceMenu_Init"
   },
-  "src/game/MainGameLoop.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__9CreditHudFi": "CreditHud_ctor",
-    "__dt__9CreditHudFv": "CreditHud_dtor",
-    "Update__9CreditHudFv": "CreditHud_Update",
-    "@90": "@etb_80005618"
-  },
   "src/game/LakituStart_Dtor.c": {
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync"
@@ -8018,7 +7997,7 @@
     "lbl_806D11B8_p6": "g_bootPcbCheckDisplay",
     "lbl_806D11BC_p6": "PCBCheckRecv_bss_806D11BC",
     "g_pcbListener_p6": "g_pcbListener",
-    "lbl_806D11B0_p9": "PCBCheckRecv_bss_806D11B0",
+    "lbl_806D11B0_p9": "g_localDisplayContext",
     "GetDisplayContext_p9": "GetDisplayContext",
     "lbl_806D3160_p15": "lbl_806D3160",
     "TexMgr_SetTexture_p22": "TexMgr_SetTexture",
@@ -8028,7 +8007,7 @@
     "lbl_806D11AC_p23": "PCBComm_Init_bss_806D11AC",
     "lbl_806D11A0_p23": "g_ringWriteIdx",
     "lbl_806D1188_p23": "PCBCheckRecv_bss_806D1188",
-    "lbl_806D11B0_p23": "PCBCheckRecv_bss_806D11B0",
+    "lbl_806D11B0_p23": "g_localDisplayContext",
     "g_pcbListener_p23": "g_pcbListener",
     "lbl_806D11C0_p23": "PCBCheckRecv_bss_806D11C0",
     "lbl_806D11C8_p23": "PCBCheckRecv_bss_806D11C8",
@@ -9697,12 +9676,12 @@
     "SceneDrawList_Reset__5view1Fv": "SceneDrawList_Reset",
     "SetCourseScene3D__5view1Fi": "SetCourseScene3D",
     "MapDebug_UpdateEdit__5view2Fv": "MapDebug_UpdateEdit",
-    "lbl_806D163C__5view3": "lbl_806D163C",
-    "lbl_806D1640__5view3": "lbl_806D1640",
+    "g_miyazakiPathHead__5view3": "g_miyazakiPathHead",
+    "g_miyazakiPathCurrent__5view3": "g_miyazakiPathCurrent",
     "Append__10clPathNodeFP10clPathNode": "clPathNode_Append",
     "MiyazakiConsole_AddPathNode__5view3Fv": "MiyazakiConsole_AddPathNode",
-    "lbl_806D163C__5view5": "lbl_806D163C",
-    "lbl_806D1640__5view5": "lbl_806D1640",
+    "g_miyazakiPathHead__5view5": "g_miyazakiPathHead",
+    "g_miyazakiPathCurrent__5view5": "g_miyazakiPathCurrent",
     "g_miyazakiViewerCamera__5view5": "g_miyazakiViewerCamera",
     "g_miyazakiViewerModel__5view5": "g_miyazakiViewerModel",
     "g_miyazakiViewerDrawId__5view5": "g_miyazakiViewerDrawId",
@@ -10144,25 +10123,6 @@
     "@43": "global:lbl_803558E8",
     "@44": "global:sdata_806CF1C0_data_8048E1C0",
     "@45": "global:lbl_803558F4"
-  },
-  "src/game/CObj_GlobalProjPushFrame.c": {
-    "Render__8clCameraFv": "CObj_GlobalProjPushFrame",
-    "DebugFlush__8clCameraFv": "CObj_DebugVizPathFlush",
-    "Ready__8clCameraFv": "CObj_RenderPass_Execute",
-    "__RTTI__8clCamera": "global:data_803F5698_data_806CED50",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "cameraOrigin": "global:lbl_802E96B8",
-    "@67": "global:lbl_802E96C4",
-    "@22": "@etb_80005928",
-    "@23": "@eti_8001F5C8",
-    "@28": "@etb_80005930",
-    "@29": "@eti_8001F5D4",
-    "@36": "@etb_80005938",
-    "@37": "@eti_8001F5E0",
-    "@61": "@etb_80005940",
-    "@62": "@eti_8001F5EC",
-    "@84": "@etb_80005948",
-    "@85": "@eti_8001F5F8"
   },
   "src/game/ContinueSceneDraw.cpp": {
     "@52": "@etb_8001E614",
@@ -10867,7 +10827,6 @@
   },
   "src/game/Item.c": {
     "@36": "jumptable_8041E8B0",
-    "@487": "jumptable_8041E8E4",
     "@37": "@etb_8000B35C",
     "@38": "@eti_80023A20",
     "@54": "@etb_8000B364",
@@ -10941,10 +10900,6 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "@10": "@etb_800159D0",
     "@11": "@eti_80028490"
-  },
-  "src/game/DebugOverlay_Dispatch.cpp": {
-    "@28": "@etb_80005608",
-    "@29": "@eti_8001F3AC"
   },
   "src/game/CardSession.cpp": {
     "@24": "@etb_80019C98",
@@ -11044,5 +10999,52 @@
   "src/game/CoinMilestoneTable.cpp": {
     "@44": "@etb_8001A52C",
     "@45": "@eti_8002A098"
+  },
+  "src/game/FlowDispatcher.cpp": {
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__ct__9CreditHudFi": "CreditHud_ctor",
+    "__dt__9CreditHudFv": "CreditHud_dtor",
+    "Update__9CreditHudFv": "CreditHud_Update",
+    "__ct__12SeqMenuSceneFP9FlowEntry": "SeqMenuScene_Init",
+    "@28": "@etb_80005608",
+    "@29": "@eti_8001F3AC",
+    "@52": "@etb_80005610",
+    "@53": "@eti_8001F3B8",
+    "@142": "@etb_80005618",
+    "@143": "@eti_8001F3C4",
+    "@147": "@etb_800056B8",
+    "@148": "@eti_8001F3D0",
+    "@174": "@etb_800056C0",
+    "@175": "@eti_8001F3DC"
+  },
+  "src/game/clCamera.c": {
+    "Render__8clCameraFv": "CObj_GlobalProjPushFrame",
+    "DebugFlush__8clCameraFv": "CObj_DebugVizPathFlush",
+    "Ready__8clCameraFv": "CObj_RenderPass_Execute",
+    "__RTTI__8clCamera": "global:data_803F5698_data_806CED50",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "cameraOrigin": "global:lbl_802E96B8",
+    "@188": "global:lbl_802E96C4",
+    "@88": "@etb_80005900",
+    "@89": "@eti_8001F58C",
+    "@96": "@etb_80005908",
+    "@97": "@eti_8001F598",
+    "@104": "@etb_80005910",
+    "@105": "@eti_8001F5A4",
+    "@112": "@etb_80005918",
+    "@113": "@eti_8001F5B0",
+    "@120": "@etb_80005920",
+    "@121": "@eti_8001F5BC",
+    "@143": "@etb_80005928",
+    "@144": "@eti_8001F5C8",
+    "@149": "@etb_80005930",
+    "@150": "@eti_8001F5D4",
+    "@157": "@etb_80005938",
+    "@158": "@eti_8001F5E0",
+    "@182": "@etb_80005940",
+    "@183": "@eti_8001F5EC",
+    "@205": "@etb_80005948",
+    "@206": "@eti_8001F5F8"
   }
 }
