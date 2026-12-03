@@ -24,7 +24,9 @@ struct Sprite {
     Sprite(int anim, int loop, float x, float y, float scaleX, float scaleY, float rot, float alpha);
     ~Sprite();
     void SetPos(float px, float py) { x = px; y = py; }
+    void SetScale(float s) { scaleX = s; scaleY = s; }
     void SetScaleY(float sy) { scaleY = sy; }
+    void SetAnimParam(int key, short value);
 };
 
 #endif /* GAME_TYPES_SPRITE_H */
