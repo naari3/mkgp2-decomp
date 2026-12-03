@@ -166,7 +166,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
     if (throttle > 0.0f) k->throttle = throttle;
     Copy(k->v170, k->v158);
     if (wheelsOff != 4 && k->v2a4.y <= lbl_806D96D0) {
-        float speed = k->speedScale * (k->reverse == 0 ? k->field10 : -k->field10);
+        float speed = k->speedScale * (k->reverse == 0 ? k->driveSpeed : -k->driveSpeed);
         Scale(k->v170, speed);
         float resistance = lbl_806D9764 * (lbl_806D96D4-grip);
         float normal = k->v1a0.z*k->v170.z + (k->v1a0.x*k->v170.x + k->v1a0.y*k->v170.y);
@@ -237,8 +237,8 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
     if (wheelsOff != 4 && k->v2a4.y <= lbl_806D96D0) {
         float current = Car_Vec3Length(&k->velocity);
         float desiredSpeed = Car_Vec3Length(&k->v170);
-        k->field2fe = 1;
-        if (current < desiredSpeed) k->field2fe = 0;
+        k->atTargetSpeed = 1;
+        if (current < desiredSpeed) k->atTargetSpeed = 0;
         if (k->field2fc == 1 && current < k->boostSpeed + (desiredSpeed+Param(k, 0x84))) {
             InitVec velocity(k->velocity.x, k->velocity.y, k->velocity.z);
             InitVec desired(k->v170.x, k->v170.y, k->v170.z);
@@ -288,7 +288,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
     if (wheelsOff != 0 && k->v2a4.y <= lbl_806D96D0) {
         k->v194.y += lbl_806D978C;
         float magnitude = Abs(k->v194.y);
-        if (magnitude > k->field2d4) k->v194.y *= k->field2d4 / magnitude;
+        if (magnitude > k->maxFallSpeed) k->v194.y *= k->maxFallSpeed / magnitude;
     }
     {
         float dx = k->velocity.x;
@@ -360,7 +360,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
         float invX = lbl_806D96D4/Param(k, 0x88);
         float invY = lbl_806D96D4/Param(k, 0x8c);
         k->field1e4 += sign*(lbl_806D9780*(invX*Car_Vec3Length(&k->velocity)));
-        float rotation = k->speedScale*(invY*(k->reverse == 0 ? k->field10 : -k->field10));
+        float rotation = k->speedScale*(invY*(k->reverse == 0 ? k->driveSpeed : -k->driveSpeed));
         float minimum = invY*Car_Vec3Length(&k->velocity);
         if (Abs(rotation) < Abs(minimum)) rotation = minimum;
         if (active == 1) k->field1e8 += lbl_806D9780*rotation;

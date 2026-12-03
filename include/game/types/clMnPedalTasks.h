@@ -158,4 +158,33 @@ struct clMnPedalSprTask : clMnTaskInterface {
     virtual void Draw();
 };
 
+/* The steering-wheel prompt (vtable __vt__14clMnHandleTask); built by
+ * clMnHandleTask_Create, faded out by clMnHandleTask_Close. */
+struct clMnHandleTask : clMnTaskInterface {
+    int layer;
+    int state;
+    VHolder<clMnHandleFont> part;
+    VHolder<FlowSceneList> list;
+    VHolder<clFloatCounter> scale;
+    float x;
+    float y;
+    int counter;
+    void SetPos(float px, float py) {
+        x = px;
+        y = py;
+    }
+    clMnHandleTask(int layer_, int id);
+    ~clMnHandleTask();
+    virtual void Finish();
+    virtual void Update();
+    virtual void Draw();
+};
+
+extern "C" {
+clMnHandleTask *clMnHandleTask_Create(int layer, int id);
+void clMnHandleTask_Close(clMnHandleTask *self);
+clMnPedalSprTask *clMnPedalSprTask_Create(int type, int layer, int id);
+void clMnPedalSprTask_Close(clMnPedalSprTask *self);
+}
+
 #endif
