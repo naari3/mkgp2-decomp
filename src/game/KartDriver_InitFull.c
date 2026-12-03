@@ -284,7 +284,7 @@ static char *mario_shadow_dat[13] = {
     (char *)&lbl_802EA458,
     (char *)&lbl_802EA46C
 };
-static char *lbl_803F59D4[13] = {
+static char *mario_sp_shadow_dat[13] = {
     (char *)&lbl_802EA480,
     (char *)&lbl_802EA494,
     (char *)&lbl_802EA4A8,
@@ -299,7 +299,7 @@ static char *lbl_803F59D4[13] = {
     (char *)&lbl_802EA570,
     (char *)&lbl_802EA588
 };
-static char *lbl_803F5A08[13][4] = {
+static char *mario_b_handle_dat[13][4] = {
     (char *)&lbl_802EA5A0,
     (char *)&lbl_802EA5B4,
     (char *)&lbl_802EA5CC,
@@ -353,7 +353,7 @@ static char *lbl_803F5A08[13][4] = {
     (char *)&lbl_802EA9F0,
     (char *)&lbl_802EAA08
 };
-static void *lbl_803F5AD8[49] = {
+static void *robo_mario_handle_dat[49] = {
     (void *)&lbl_802EAA20,
     (void *)&lbl_802EAA38,
     (void *)&lbl_802EAA38,
@@ -404,14 +404,14 @@ static void *lbl_803F5AD8[49] = {
     0,
     0
 };
-static void *lbl_803F5B9C[22] = {
+static void *s_specialCharacterEntries[22] = {
     0,
     (void *)&lbl_802EAC00,
     (void *)&lbl_802EAC18,
     (void *)&lbl_802EAC30,
     0,
     0,
-    (void *)&lbl_803F5AD8,
+    (void *)&robo_mario_handle_dat,
     0,
     0,
     0,
@@ -422,7 +422,7 @@ static void *lbl_803F5B9C[22] = {
     (void *)&lbl_802EAC30,
     0,
     0,
-    (void *)&lbl_803F5AD8,
+    (void *)&robo_mario_handle_dat,
     0,
     0,
     0,
@@ -2714,9 +2714,9 @@ return 1;
 
 /* ==== game/KartDriver_InitFull.c (0x80044d50) ==== */
 #define shadowNear ((const char **)mario_shadow_dat)
-#define shadowFar ((const char **)lbl_803F59D4)
-#define overrideTbl ((const char *(*)[4])lbl_803F5A08)
-#define specialEntries ((CharacterEntry *)lbl_803F5B9C)
+#define shadowFar ((const char **)mario_sp_shadow_dat)
+#define overrideTbl ((const char *(*)[4])mario_b_handle_dat)
+#define specialEntries ((CharacterEntry *)s_specialCharacterEntries)
 static inline Normal3D *LoadNormal(const char **resource) { return new Normal3D((void *)*resource,0); }
 static inline void BlendRoots(KartDriver *self, HSD_JObj *to) {
     ObjectTree_BlendOrCopy_Timed(self->driver, Archive_GetRootJObj(self->animation), to, lbl_806D2540, 0);
