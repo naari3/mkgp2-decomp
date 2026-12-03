@@ -15,19 +15,7 @@ C_REGION_BEGIN
  * clCSAnim_update (clCSAnim::update) is C++ with exceptions on.
  */
 
-typedef struct CSAnimKey {
-    int type;
-    int count;
-    float x;
-    float y;
-    float u10;
-    float u14;
-    float u18;
-    float r;
-    float g;
-    float b;
-    float a;
-} CSAnimKey;
+#include "game/types/CSAnimKey.h"
 
 C_REGION_END
 #pragma cplusplus on
@@ -174,8 +162,8 @@ extern "C" void clCSAnim_update(CSAnim *n, float x, float y, float alpha) {
                 n->x = px;
                 n->y = py;
                 n->z = 1.0f;
-                u10 = k->u10;
-                u14 = k->u14;
+                u10 = k->scaleX;
+                u14 = k->scaleY;
                 n->u44 = u10;
                 n->u48 = u14;
                 c = CSAnim_Pack2(k->r, k->g, k->b, 255.0f * k->a * alpha);
@@ -217,9 +205,9 @@ extern "C" void clCSAnim_update(CSAnim *n, float x, float y, float alpha) {
             g0 = k->g;
             b0 = k->b;
             a0 = k->a;
-            s10 = k->u10 + t * (k2->u10 - k->u10);
-            s14 = k->u14 + t * (k2->u14 - k->u14);
-            s18 = k->u18 + t * (k2->u18 - k->u18);
+            s10 = k->scaleX + t * (k2->scaleX - k->scaleX);
+            s14 = k->scaleY + t * (k2->scaleY - k->scaleY);
+            s18 = k->rotation + t * (k2->rotation - k->rotation);
             ir = (int)(255.0f * (r0 + t * (k2->r - r0)));
             ig = (int)(255.0f * (g0 + t * (k2->g - g0)));
             ib = (int)(255.0f * (b0 + t * (k2->b - b0)));

@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/types/CSAnimKey.h"
 C_REGION_BEGIN
 /*
  * 0x80144258..0x80144430: clCSPartsResultTimeNum, a two-model digit part on
@@ -10,31 +11,15 @@ C_REGION_END
 #define CSPARTS_INLINE_DTOR
 #include "game/CSParts.h"
 
-static const unsigned int CSPartsResultTimeNum_rodata_80361C48[11] = {
-    0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x3F800000, 0x3F800000,
-    0x00000000, 0x3F800000, 0x3F800000, 0x3F800000, 0x3F800000,
+static const CSAnimKey CSPartsResultTimeNum_rodata_80361C48[1] = {
+    { CSANIM_HOLD, 0, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f }
 };
 
-/* row layout read off the values (per column: all floats, all small integers, one byte, or
- * two 16-bit values), not from code */
-typedef struct CSPartsResultTimeNum_rodata_80361C74_Row {
-    int i_00;
-    int i_04;
-    int i_08;
-    int i_0C;
-    float f_10;
-    float f_14;
-    float f_18;
-    float f_1C;
-    float f_20;
-    float f_24;
-    float f_28;
-} CSPartsResultTimeNum_rodata_80361C74_Row;
-static const CSPartsResultTimeNum_rodata_80361C74_Row CSPartsResultTimeNum_rodata_80361C74[4] = {
-    { 0, 0, 0, 0, 0.0f, 0.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 0.5f },
-    { 2, 20, 0, 0, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f },
-    { 2, 20, 0, 0, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.8f },
-    { 3, 0, 0, 0, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f }
+static const CSAnimKey CSPartsResultTimeNum_rodata_80361C74[4] = {
+    { CSANIM_LABEL, 0, 0, 0, 0.0f, 0.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 0.5f },
+    { CSANIM_TWEEN, 20, 0, 0, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f },
+    { CSANIM_TWEEN, 20, 0, 0, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.8f },
+    { CSANIM_GOTO, 0, 0, 0, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f }
 };
 
 struct clCSPartsResultTimeNum : clCSParts {
