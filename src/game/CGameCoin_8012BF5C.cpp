@@ -205,7 +205,7 @@ extern void WeatherSystem_Dtor(void *, int);
 extern void DebrisBurst_Destroy(void *, int);
 extern void __dt__7DemoVfxFv(void *, int);
 extern void __dt__12EffectHandleFv(void *, int);
-extern void fn_80254134(void *, int);
+extern void HudManager_dtor(void *, int);
 extern void *g_raceCamera;
 extern CoinVObj *g_itemBoxManager;
 void *Alloc(unsigned long size);
@@ -2460,7 +2460,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
         CoinHsdObj_Unref(lights);
     }
     CourseEnvironment_Dtor(env, 1);
-    fn_80254134(hud, 1);
+    HudManager_dtor(hud, 1);
     CoinShellSet_Delete(shellSet);
     BossKoopa_Delete(koopa);
     DebrisBurst_Destroy(debris, 1);

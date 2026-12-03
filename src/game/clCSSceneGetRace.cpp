@@ -96,7 +96,7 @@ clCSSceneGetRace::clCSSceneGetRace() {
         state = 4;
         done = 1;
     }
-    fn_8023F5B4(&spr[0], &sBannerSprite, 1, lbl_806DB340, lbl_806DB344);
+    Sprite_CreateOnce(&spr[0], &sBannerSprite, 1, lbl_806DB340, lbl_806DB344);
     spr[0]->alpha = lbl_806DB330;
     ResCtrl rc;
     rc.mode = 2;

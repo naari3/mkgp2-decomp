@@ -131,8 +131,8 @@ struct clCSOrgKartModel : clCSModelInterface {
     float animTime;
     float animEnd;
     void *kartAnim;
-    float camA;
-    float camB;
+    float viewX;            /* frustum shift (clCSOrgKartModel_SetViewOffset) */
+    float viewY;
     clCSOrgKartModel(int character_, int variant, unsigned char withDriver, unsigned char flag);
     virtual ~clCSOrgKartModel();
     virtual void Draw();
@@ -194,8 +194,8 @@ static const char *tireFiles[13] = {pool_803C4E7C, pool_803C4E94, pool_803C4EAC,
 clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char withDriver, unsigned char flag) {
     OrthoCam_Acquire();
     PreviewLight_Acquire();
-    camA = lbl_806DAFE8;
-    camB = lbl_806DAFE8;
+    viewX = lbl_806DAFE8;
+    viewY = lbl_806DAFE8;
     character = character_;
     animSel = 0;
     animTime = lbl_806DAFE8;
@@ -366,7 +366,7 @@ void clCSOrgKartModel::Draw() {
             }
             DrawPony();
         } else {
-            CamView_ShiftFrustum(OrthoCam_GetView(), camA, camB);
+            CamView_ShiftFrustum(OrthoCam_GetView(), viewX, viewY);
             if (CamView_Begin(OrthoCam_GetView())) {
                 PreviewLight_Apply(PreviewLight_Get());
                 CamView_SetupLights(OrthoCam_GetView());

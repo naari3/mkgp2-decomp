@@ -4,7 +4,7 @@ extern PlayerData g_playerData;
 extern int PlayerData_ResolveUnlockedIdByIndex(PlayerData *playerData, int index);
 extern const int lbl_803E56B0[13][6];
 
-int fn_8023D710(int id)
+int ItemUnlockGrid_FindRow(int id)
 {
     PlayerData *playerData;
     int row, column;

@@ -299,8 +299,8 @@ void ObjGroup_SetAlpha(clCSOrgKartModel *m, float a);
 void ObjGroup_SetColor(clCSOrgKartModel *m, float r, float g, float b, float a);
 void ObjGroup_SetRotation(clCSOrgKartModel *m, float x, float y, float z);
 void ObjGroup_SetScale(clCSOrgKartModel *m, float x, float y, float z);
-void fn_8021A7BC(clCSOrgKartModel *m, float x, float y);
-int fn_8023D710(int id);
+void clCSOrgKartModel_SetViewOffset(clCSOrgKartModel *m, float x, float y);
+int ItemUnlockGrid_FindRow(int id);
 const char *Item_GetLocalizedVariantText(int id, int idx);
 const char *Item_GetLocalizedName(int id);
 const void *ItemRes_LookupByKey_Thunk(int id);
@@ -1185,7 +1185,7 @@ void ItemWnd::ShowItem() {
         TexMgr_SetTexture(&texts[6], Item_GetLocalizedVariantText(itemId, 2));
         struct Buf40 { char c[0x40]; };
         *(struct Buf40 *)buf = *(const struct Buf40 *)kWork;
-        int kind = fn_8023D710(itemId);
+        int kind = ItemUnlockGrid_FindRow(itemId);
         switch (kind) {
         case -1:
             break;
@@ -2149,7 +2149,7 @@ void ItemWnd::Setup(int n, MilageItem *e) {
                 item = 0;
             }
             item = new clCSOrgKartModel(k, 2, 0, 1);
-            fn_8021A7BC(item, kItemPoses[k].x, kItemPoses[k].y);
+            clCSOrgKartModel_SetViewOffset(item, kItemPoses[k].x, kItemPoses[k].y);
             ObjGroup_SetRotation(item, lbl_806DB1D8 * kItemPoses[k].rot[0], lbl_806DB1D8 * kItemPoses[k].rot[1],
                         lbl_806DB1D8 * kItemPoses[k].rot[2]);
             ObjGroup_SetScale(item, kItemPoses[k].scale, kItemPoses[k].scale, kItemPoses[k].scale);

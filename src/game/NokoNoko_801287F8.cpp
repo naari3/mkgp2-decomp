@@ -186,7 +186,7 @@ void SpriteHandle_ResetAll(void);
 void ChallengeGoalCamera_dtor(void *cam, int del);
 void WeatherSystem_Dtor(void *w, int del);
 void NokoNoko_Shutdown(void);
-void fn_80254134(void *hud, int del);
+void HudManager_dtor(void *hud, int del);
 void dtor_80082960(void);
 extern void *__vt__9clCGameDK[];
 extern void Alloc();
@@ -917,7 +917,7 @@ clCGameDK::~clCGameDK()
             __destroy_arr(icons, (void *)dtor_80082960, 0x58, 8);
             MemoryManager_TimedFree(icons);
         }
-        fn_80254134(hud, 1);
+        HudManager_dtor(hud, 1);
         NokoNoko_Shutdown();
         ItemObjectManager_Reset();
         VfxSlotMgr_Shutdown();
