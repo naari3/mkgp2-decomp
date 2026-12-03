@@ -495,11 +495,11 @@ NamCamImage::NamCamImage() : ready(0),
     display((unsigned char *)new NamCamTexture), scratch(new unsigned char) {}
 
 NamCamBuffers::NamCamBuffers() : size(0x4B000), pixels(0) {
-    pixels = FUN_8003b120(size);
+    pixels = AllocArray(size);
 }
 
 NamCamCapture::NamCamCapture() : image(new NamCamImage), buffers(new NamCamBuffers),
-    ready(0), pixels(FUN_8003b120(0x4B000)) { NamCam_Init(); }
+    ready(0), pixels(AllocArray(0x4B000)) { NamCam_Init(); }
 
 clNamcamMenuInterface::clNamcamMenuInterface(int whichPlayer) : capture(new NamCamCapture),
     player(whichPlayer), fade(new clIntCounter), color(0) {

@@ -83,7 +83,7 @@ static const TableFace903D0 lbl_803790C0[1] = {
 
 extern "C" {
 extern int g_cupId, g_longRoundFlag;
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 }
 struct Entry { void *data; Entry(const void *, int); };
 struct Table903D0 { Entry **items; int count; Table903D0(); };
@@ -94,14 +94,14 @@ Table903D0::Table903D0() {
     case 2:
         if (g_longRoundFlag == 1) {
             count = 1;
-            items = (Entry **)FUN_8003b120(4);
+            items = (Entry **)AllocArray(4);
             items[0] = new Entry(lbl_803785F8, 7);
         }
         break;
     case 4:
         if (g_longRoundFlag == 1) {
             count = 6;
-            items = (Entry **)FUN_8003b120(24);
+            items = (Entry **)AllocArray(24);
             items[0] = new Entry(lbl_8037879C, 10);
             items[1] = new Entry(lbl_803789F4, 10);
             items[2] = new Entry(lbl_80378C4C, 4);
@@ -113,14 +113,14 @@ Table903D0::Table903D0() {
     case 5:
         if (g_longRoundFlag == 1) {
             count = 2;
-            items = (Entry **)FUN_8003b120(8);
+            items = (Entry **)AllocArray(8);
             items[0] = new Entry(lbl_8037900C, 1);
             items[1] = new Entry(lbl_80379048, 1);
         }
         break;
     case 6:
         count = 2;
-        items = (Entry **)FUN_8003b120(8);
+        items = (Entry **)AllocArray(8);
         items[0] = new Entry(lbl_80379084, 1);
         items[1] = new Entry(lbl_803790C0, 1);
         break;

@@ -30,7 +30,7 @@ extern void clModelM_Construct(AssetRow*, void**, JObj**);
 extern void clNormal3D_SetFlags(Normal3DLoadView*, unsigned int, JObj*);
 extern JObj* HSD_JObjLoadJoint(void*);
 extern int clNormal3D_CountJObjs(Normal3DLoadView*, JObj*, int);
-extern void* FUN_8003b120(unsigned int);
+extern void* AllocArray(unsigned int);
 extern int clNormal3D_FlattenJObjTree(JObj*, JObj**, int);
 extern void DebugPrintf(const char*, ...);
 extern const char lbl_802E97C4[];
@@ -67,7 +67,7 @@ int clNormal3D_Load(Normal3DLoadView* self, const char* path,
         self->root = HSD_JObjLoadJoint(self->selected->descriptor);
     }
     self->count = clNormal3D_CountJObjs(self, self->root, 0);
-    self->table = (JObj**)FUN_8003b120(self->count * 4);
+    self->table = (JObj**)AllocArray(self->count * 4);
     flattened = clNormal3D_FlattenJObjTree(self->root, self->table, 0);
     if (flattened != self->count) {
         DebugPrintf(lbl_802E97D0);

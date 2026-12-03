@@ -3,7 +3,7 @@
 void *operator new(size_t);
 void operator delete(void *);
 extern "C" {
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 void *memcpy(void *, const void *, unsigned long);
 void DebugPrintf(const char *, ...);
 int Path_CountWaypointsAndSnapGround(void *);
@@ -165,7 +165,7 @@ static inline void LoadFileTable(clLineManager *self, int course, int variant, i
 static inline void LoadFileData(clLineManager *self, const char *file, unsigned long &size) {
     if (file) {
         size = (FUN_8007e344(file) + 31) & ~31;
-        self->keys = FUN_8003b120(size);
+        self->keys = AllocArray(size);
         DebugPrintf("line data load file is %s size %d\n", file, size);
         FUN_8007dfe4(file, self->keys, size, 0, 0);
         self->SetupLines();
@@ -189,7 +189,7 @@ static inline unsigned char LoadMemoryTable(clLineManager *self, int course, int
 
 inline unsigned char clLineManager::LoadMemory(const void *source, unsigned long size, const char *pool) {
     if (!source) return 0;
-    keys = FUN_8003b120(size);
+    keys = AllocArray(size);
     memcpy(keys, source, size);
     DebugPrintf("line data raw is %s size %d\n", source, size);
     SetupLines();
@@ -204,7 +204,7 @@ inline void clLineManager::SetupLines() {
         ++count;
     }
     DebugPrintf("------------------------------------------- line data member %d\n", count);
-    values = (int *)FUN_8003b120(count * sizeof(int));
+    values = (int *)AllocArray(count * sizeof(int));
     for (int i = 0; i < count; ++i) {
         base[i] = (unsigned long)base + base[i];
         values[i] = Path_CountWaypointsAndSnapGround((void *)base[i]);

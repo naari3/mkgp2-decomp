@@ -40,7 +40,7 @@ static inline void PrepareRotations(Normal3D *self) {
         JObj *joint;
         int index;
         self->jointCount=clNormal3D_CountJObjs(self,self->root,0);
-        self->savedRotation=(Quat *)FUN_8003b120(self->jointCount * sizeof(Quat));
+        self->savedRotation=(Quat *)AllocArray(self->jointCount * sizeof(Quat));
         SaveRotations(self, joint, index);
     } else {
         int clearIndex;

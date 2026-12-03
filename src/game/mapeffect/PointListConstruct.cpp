@@ -12,7 +12,7 @@ extern const float lbl_806D8B00, lbl_806D8B04;
 extern float PSVECSquareMag(const Vec *);
 extern unsigned char IsSpawnTableTerminator(const SpawnPoint *);
 extern void DebugPrintf(const char *, ...);
-extern void *FUN_8003b120(int);
+extern void *AllocArray(int);
 }
 PointList::PointList(const SpawnPoint *spawn) {
     PointList *l = this;
@@ -45,7 +45,7 @@ PointList::PointList(const SpawnPoint *spawn) {
     if (n <= 0) return;
     DebugPrintf(lbl_8036D540, n);
     l->count = n;
-    l->pts = (Vec *)FUN_8003b120(l->count * sizeof(Vec));
+    l->pts = (Vec *)AllocArray(l->count * sizeof(Vec));
     if (!l->pts) {
         l->count = 0;
         l->pts = 0;

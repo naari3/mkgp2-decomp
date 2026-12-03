@@ -62,7 +62,7 @@ void HSD_JObjSetFlags(HSD_JObj *, int);
 void MemoryManager_Free(void *);
 void MemoryManager_TimedFree(void *);
 void Object_DtorWithGXSync(void *, int);
-void *FUN_8003b120(int);
+void *AllocArray(int);
 int sprintf(char *, const char *, ...);
 HSD_JObj *ResolveJointByName(void *, char *);
 void HSD_JObjSetFlagsAll(HSD_JObj *, int);
@@ -241,12 +241,12 @@ DebrisBurst::DebrisBurst() {
     char name[0x100];
 
     model = new clNormal3D(sDebrisModel, 0);
-    groups = (DebrisGroup *)FUN_8003b120(sizeof(DebrisGroup) * 4);
+    groups = (DebrisGroup *)AllocArray(sizeof(DebrisGroup) * 4);
     for (g = 0; g < 4; g++) {
         sprintf(name, sDebrisGroupJoint, g + 1);
         groups[g].root = ResolveJointByName(model, name);
         groups[g].active = 0;
-        groups[g].items = (Debris *)FUN_8003b120(sDebrisSpawn[g].count * sizeof(Debris));
+        groups[g].items = (Debris *)AllocArray(sDebrisSpawn[g].count * sizeof(Debris));
         for (i = 0; i < sDebrisSpawn[g].count; i++) {
             sprintf(name, sDebrisItemJoint, g + 1, i);
             groups[g].items[i].jobj = ResolveJointByName(model, name);

@@ -301,7 +301,7 @@ extern const float lbl_806D7310;
 extern const float lbl_806D7314;
 void CarObject_SetPosition(void *car, Vec3 *pos);
 void clNormal3D_SetScale(void *obj, float a, int arg, float b, float c, float d);
-void *FUN_8003b120(unsigned long size);
+void *AllocArray(unsigned long size);
 void *ResolveJointByName(void *obj, const char *name);
 void SceneRender_CmdB_8aa20(void *cam, void *jobj);
 void Vec3_Normalize(Vec3 *src, Vec3 *dst);
@@ -1027,7 +1027,7 @@ clCGameMR::clCGameMR() {
     m44 = (Deletable *)new SuikaUnk44;
     m48 = (Deletable *)new SuikaUnk48;
     m40 = (Gate *)new GoalLine(MkVec(lbl_806D7308, lbl_806D7300, lbl_806D730C), MkVec(lbl_806D7310, lbl_806D7300, lbl_806D7314));
-    slots = (SuikaSlot *)FUN_8003b120(sizeof(JointSet) * 3);
+    slots = (SuikaSlot *)AllocArray(sizeof(JointSet) * 3);
     for (unsigned int i = 0; i < 3; i++) {
         JointSet *s = (JointSet *)&slots[i];
         s->a = new clNormal3D(s_jointSets[i].model, 0);
@@ -1035,8 +1035,8 @@ clCGameMR::clCGameMR() {
         s->b = new clNormal3D(s_jointSets[i].setModel, 0);
         clNormal3D_SetScale(s->b, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         s->count = s_jointSets[i].count;
-        s->ja = (void **)FUN_8003b120(s->count * 4);
-        s->jb = (void **)FUN_8003b120(s->count * 4);
+        s->ja = (void **)AllocArray(s->count * 4);
+        s->jb = (void **)AllocArray(s->count * 4);
         for (int j = 0; j < s->count; j++) {
             s->ja[j] = ResolveJointByName(s->a, s_jointSets[i].joints[j * 2]);
             s->jb[j] = ResolveJointByName(s->b, s_jointSets[i].joints[j * 2 + 1]);

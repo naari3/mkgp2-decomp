@@ -11,7 +11,7 @@ extern unsigned char Sci2Card_BuildPacket(Sci2Card *card, unsigned char *outBuf,
 extern void *memset(void *dst, int val, unsigned int n);
 extern void *memcpy(void *dst, const void *src, unsigned int n);
 extern unsigned int strlen(const char *s);
-extern void *FUN_8003b120(unsigned int size);
+extern void *AllocArray(unsigned int size);
 extern void MemoryManager_Free(void *ptr);
 
 #pragma exceptions on
@@ -40,7 +40,7 @@ unsigned char Sci2Card_SendCmdPrint(Sci2Card *card, int len, const void *text)
     if (len < 1 || len > 150) {
         return 0;
     }
-    buf = (unsigned char *)FUN_8003b120(0x49);
+    buf = (unsigned char *)AllocArray(0x49);
     memset(buf, 0, 0x49);
     buf[0] = len;
     memcpy(buf + 1, text, 0x48);
@@ -119,7 +119,7 @@ unsigned char Sci2Card_SendCmdRegister(Sci2Card *card, const char *name, unsigne
     if (len > 0xF6) {
         return 0;
     }
-    buf = (unsigned char *)FUN_8003b120(len + 1);
+    buf = (unsigned char *)AllocArray(len + 1);
     memset(buf, 0, len + 1);
     if (flagA == 1) {
         buf[0] = '0';

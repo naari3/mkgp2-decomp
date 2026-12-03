@@ -1,8 +1,11 @@
 /*
  * The two timed heap allocators after MemoryManager_TimedFree,
- * 0x8003B120..0x8003B2D8: FUN_8003b120 ("operator new") and Alloc
- * ("operator new[]"). Same shape as MemoryManager_AllocTagged without the
- * tag; both call the out-of-line ScopedTimer destructor.
+ * 0x8003B120..0x8003B2D8: AllocArray and Alloc. Same shape as
+ * MemoryManager_AllocTagged without the tag; both call the out-of-line
+ * ScopedTimer destructor. The game's `new` calls Alloc and `new[]` calls
+ * AllocArray (the units' json maps __nw__FUl / __nwa__FUl to them), although
+ * their out-of-memory messages say the opposite: AllocArray prints
+ * "operator new", Alloc "operator new[]".
  */
 
 extern "C" unsigned int OSGetTick(void);
@@ -36,7 +39,7 @@ private:
     int m_slot;
 };
 
-extern "C" void *FUN_8003b120(unsigned int size)
+extern "C" void *AllocArray(unsigned int size)
 {
     const char *strings = lbl_802E9D90;
     ScopedTimer timer(0x13);

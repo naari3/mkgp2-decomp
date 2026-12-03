@@ -56,7 +56,7 @@ extern void EffectSteering_InitForVibrate_Sub(void *, float, float);
 extern void EffectSteering_InitForViscosity(void *, float, float, float, float, float, float);
 extern void EffectSteering_InitForViscosity_Uniform(void *, float, float, float);
 extern void EffectSteering_InputViscosity_SetFieldC(void *steer, float v);
-extern void *FUN_8003b120(unsigned long);
+extern void *AllocArray(unsigned long);
 extern unsigned char Field4NotMinusOne(void *ctx);
 extern void Free_IfOwnedShort();
 extern void *GetCourseScene3D(void);
@@ -6038,7 +6038,7 @@ struct exception {
 namespace std {
 struct BitsetString {
     ClStr value;
-    BitsetString(const char *s) : value(FUN_8003b120(strlen(s) + 1)) {
+    BitsetString(const char *s) : value(AllocArray(strlen(s) + 1)) {
         strcpy(value.ptr, s);
     }
     ~BitsetString();

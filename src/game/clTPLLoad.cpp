@@ -20,7 +20,7 @@ struct PaletteTextureView {
 extern "C" {
 void TEXLoadPalette_Retry(PaletteView **,const char *);
 void TEXReleasePalette(void **palette);
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 PaletteEntryView *TEXGetPaletteEntry(PaletteView *,int);
 void TEXBindPaletteEntry_CI(PaletteView *,void *,void *,int,int);
 void TEXBindPaletteEntry_RGB(PaletteView *,void *,int);
@@ -59,7 +59,7 @@ clTPLLoad::clTPLLoad(const char *name) : clTPLexp(name) {
     PaletteView *pal=palette;
     int num=count;
     PaletteTextureView *out;
-    data=(PaletteTextureView *)FUN_8003b120(num*sizeof(PaletteTextureView));
+    data=(PaletteTextureView *)AllocArray(num*sizeof(PaletteTextureView));
     out=data;
     for(i=0;i<num;i++,out++) {
         PaletteEntryView *entry=TEXGetPaletteEntry(pal,i);

@@ -27,7 +27,7 @@ void clTitleDisp2_Load(void);
 void clTitleDisp2_Unload(void);
 void PreviewModel_InitLists(void);
 void PreviewModel_FreeLists(void);
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 void MemoryManager_Free(void *);
 void DebugPrintf(const char *, ...);
 extern PlayerData g_playerData;
@@ -267,7 +267,7 @@ public:
     clCSPartsGetItemTest() : clCTaskInterface(0) {
         PreviewModel_InitLists();
         quit = 0; text = 0; item = 1; model = 0;
-        table = (ParamEntry *)FUN_8003b120(0x1e4c);
+        table = (ParamEntry *)AllocArray(0x1e4c);
         cursor = 0; editRepeat = 0;
         for (int i = 0; i < 277; i++) table[i] = *Item_GetDisplayXform(i);
     }

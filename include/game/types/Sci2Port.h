@@ -15,10 +15,10 @@ public:
         m_b4 = lbl_806D2EC0;
         m_b5 = lbl_806D2EC8;
         m_txSize = 0x400;
-        m_txBuf = (unsigned char *)FUN_8003b120(m_txSize);
+        m_txBuf = (unsigned char *)AllocArray(m_txSize);
         memset(m_txBuf, 0, m_txSize);
         m_rxSize = 0x400;
-        m_rxBuf = (unsigned char *)FUN_8003b120(m_rxSize);
+        m_rxBuf = (unsigned char *)AllocArray(m_rxSize);
         memset(m_rxBuf, 0, m_rxSize);
         DebugPrintf(lbl_803114D0);
         DebugPrintf(lbl_803114E4, m_dataBits + 5);

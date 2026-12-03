@@ -7,7 +7,7 @@
  * header's own .text after the .cpp's, while extab keeps generation order. */
 extern "C" {
 void MemoryManager_TimedFree(void *p);
-void *FUN_8003b120(unsigned long n);
+void *AllocArray(unsigned long n);
 void SharedPtr_Init(void *sp, void *p);
 unsigned long strlen(const char *s);
 char *strcpy(char *d, const char *s);
@@ -20,7 +20,7 @@ struct ExcStrRef {
 };
 struct ExcStr {
     ExcStrRef value;
-    ExcStr(const char *s) : value(FUN_8003b120(strlen(s) + 1)) {
+    ExcStr(const char *s) : value(AllocArray(strlen(s) + 1)) {
         strcpy(value.ptr, s);
     }
 };

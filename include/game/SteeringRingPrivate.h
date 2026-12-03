@@ -4,7 +4,7 @@
 extern "C" {
 unsigned long strlen(const char *);
 char *strcpy(char *, const char *);
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 void MemoryManager_Free(void *);
 void MemoryManager_TimedFree(void *);
 void *Alloc(unsigned long);
@@ -18,7 +18,7 @@ namespace std {
 struct exception { exception() {} virtual ~exception(); };
 struct logic_error : exception {
     RingShared message;
-    logic_error(const char *s) : message(FUN_8003b120(strlen(s)+1)) { strcpy(message.ptr,s); }
+    logic_error(const char *s) : message(AllocArray(strlen(s)+1)) { strcpy(message.ptr,s); }
     virtual ~logic_error();
 };
 struct length_error : logic_error {

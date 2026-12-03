@@ -16,7 +16,7 @@ public:
 extern "C" {
 void MemoryManager_Free(void *);
 void Object_DtorWithGXSync(void *, int);
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 }
 const char lbl_803780C8[]  = "shooting_star.dat";
 const char lbl_803780DC[] = "star_dust.dat";
@@ -50,14 +50,14 @@ clRBShootingStar::clRBShootingStar(clNormal3D *root) {
     model = new clNormal3D(lbl_806CFC40, 0);
     clNormal3D_SetScale(model, lbl_806D9440, 0, lbl_806D9460, lbl_806D9440, lbl_806D9440);
     billboard = new clNormal3D(lbl_806CFC44, 1);
-    matrices = (ViewMatrixParticle *)FUN_8003b120(count * sizeof(ViewMatrixParticle));
+    matrices = (ViewMatrixParticle *)AllocArray(count * sizeof(ViewMatrixParticle));
     int i;
     for (i = 0, j = child(joint); i < count && j; i++, j = next(j)) {
         matrices[i].age = lbl_806D944C;
         matrices[i].joint = j;
     }
     for (i = 0; i < count; i++) matrices[i].age = lbl_806D944C;
-    particles = (ViewBillboardParticle *)FUN_8003b120(60 * sizeof(ViewBillboardParticle));
+    particles = (ViewBillboardParticle *)AllocArray(60 * sizeof(ViewBillboardParticle));
     for (i = 0; i < 60; i++) particles[i].age = lbl_806D944C;
 }
 

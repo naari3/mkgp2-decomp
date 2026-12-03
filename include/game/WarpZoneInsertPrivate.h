@@ -5,7 +5,7 @@
 extern "C" {
 unsigned long strlen(const char *);
 char *strcpy(char *, const char *);
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 void *Alloc(unsigned long);
 void MemoryManager_TimedFree(void *);
 extern const char lbl_803284A4[];
@@ -21,7 +21,7 @@ inline void operator delete(void *, void *) {}
 #include "game/types/WarpErrorString.h"
 struct WarpString {
     WarpErrorString storage;
-    WarpString(const char *s) : storage(FUN_8003b120(strlen(s) + 1)) { strcpy(storage.ptr, s); }
+    WarpString(const char *s) : storage(AllocArray(strlen(s) + 1)) { strcpy(storage.ptr, s); }
 };
 namespace std {
 struct exception { exception() {} virtual ~exception(); };

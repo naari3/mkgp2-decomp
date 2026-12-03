@@ -18,7 +18,7 @@ void SoundMgr_SetPosNearest(int, void *, int);
 void SoundMgr_Stop(int);
 void MemoryManager_Free(void *);
 void DebugPrintf(const char *, ...);
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 }
 
 struct KiriJoint16A {
@@ -55,7 +55,7 @@ clDKFallSound::clDKFallSound(KiriJoint16A *root) {
     KiriJoint16A *j;
     for (j=(root == 0 ? 0 : root->child); j; j=(j == 0 ? 0 : j->next)) count++;
     if (count) {
-        positions=(Vec3f *)FUN_8003b120(count * sizeof(Vec3f));
+        positions=(Vec3f *)AllocArray(count * sizeof(Vec3f));
         int i=0;
         for (j=(root == 0 ? 0 : root->child); j; j=(j == 0 ? 0 : j->next)) {
             if (i >= count) break;

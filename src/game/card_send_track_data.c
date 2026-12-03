@@ -13,7 +13,7 @@ typedef struct CardRW {
     int retries;              /* 0x1C */
 } CardRW;
 
-extern unsigned char *FUN_8003b120(unsigned long size);
+extern unsigned char *AllocArray(unsigned long size);
 extern void MemoryManager_Free(void *p);
 extern void *memset(void *dst, int c, unsigned long n);
 extern void *memcpy(void *dst, const void *src, unsigned long n);
@@ -33,7 +33,7 @@ int card_send_track_data(CardRW *self, const void *data, int len, unsigned char 
     if (data == 0) {
         return 0;
     }
-    pkt = FUN_8003b120(0x48);
+    pkt = AllocArray(0x48);
     memset(pkt, 0, 0x48);
     pkt[0] = '0';
     if (track == 1) {

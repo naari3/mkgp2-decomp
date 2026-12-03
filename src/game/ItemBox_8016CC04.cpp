@@ -51,7 +51,7 @@ clKPBubble::clKPBubble(BoxJoint *root) {
     for (d = nodes; d; d = d->next) HSD_DObjSetFlags(d,1);
     for (BoxJoint *j = (root == 0 ? 0 : root->child); j; j = j->next) ++count;
     if (count == 0) return;
-    slots = (BoxSlot *)FUN_8003b120(count * sizeof(BoxSlot));
+    slots = (BoxSlot *)AllocArray(count * sizeof(BoxSlot));
     if (!slots) { count = 0; return; }
     i = 0;
     j = (root == 0 ? 0 : root->child);

@@ -49,7 +49,7 @@ unsigned char IsCardValid(void);
 CoinSpawn *GetCoinSpawnTable(void);
 unsigned char IsSpawnTableTerminator(const CoinSpawn *);
 void MemoryManager_Free(void *);
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 void clNormal3D_SetFlags(CoinNormal *, unsigned int, void *);
 void *Archive_GetRootJObj(CoinNormal *);
 void HSD_JObjSetFlags(void *, unsigned int);
@@ -131,7 +131,7 @@ extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
         void *log = CoinRankLog();
         if (log) RankLog_UpdateTechnicalFlag(log, g_coinRowCount);
     }
-    g_coinRows = (CoinRow *)FUN_8003b120(g_coinRowCount * sizeof(CoinRow));
+    g_coinRows = (CoinRow *)AllocArray(g_coinRowCount * sizeof(CoinRow));
     if (!g_coinRows) goto fail;
     CoinFill(table, mode);
     g_coinSparkDelay = 0; g_coinSparkAngleIdx = 0; g_coinSparkYIdx = 0;

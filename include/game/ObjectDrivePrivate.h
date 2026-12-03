@@ -88,7 +88,7 @@ static inline void Animate(JObj **table, int count) {
 }
 extern "C" {
 int clNormal3D_CountJObjs(Normal3D *, JObj *, int);
-void *FUN_8003b120(unsigned int);
+void *AllocArray(unsigned int);
 void HSD_JObjClearFlags(JObj *, unsigned int);
 void HSD_JObjSetFlags(JObj *, unsigned int);
 void HSD_JObjSetMtxDirtySub(JObj *);

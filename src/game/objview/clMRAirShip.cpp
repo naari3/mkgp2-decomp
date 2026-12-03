@@ -8,7 +8,7 @@ extern "C" {
 extern int g_courseVariantIdx;
 float LUT_Sin12Bit(float);
 unsigned char Cull_SphereVisible(Vec3f *, float);
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
 }
@@ -93,7 +93,7 @@ clMRAirShip::clMRAirShip() {
     }
     if (!name) return;
     object = new clNormal3D(name, 0);
-    paths = (AirShipPathState *)FUN_8003b120(2 * sizeof(*paths));
+    paths = (AirShipPathState *)AllocArray(2 * sizeof(*paths));
     for (i = 0; i < 2; i++) {
         const Path186Def *def = &lbl_803771DC[i];
         paths[i].joint[0] = ResolveJointByName(object, def->joint[0]);

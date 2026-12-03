@@ -81,7 +81,7 @@ unsigned char SoundMgr_IsActive(int);
 void SoundMgr_Stop(int);
 void SoundMgr_PlaySE(int);
 void SoundMgr_SetPos(int, const Vec3 *);
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 void MemoryManager_Free(void *p);
 void DebugPrintf(const char *fmt, ...);
 extern const float lbl_806D93E8, lbl_806D93EC;
@@ -149,14 +149,14 @@ clRBBubble::clRBBubble(clNormal3D *root) {
     BubbleJoint *j;
     for (j = child(joint); j; j = next(j)) count++;
     if (count == 0) return;
-    emitters = (Emitter *)FUN_8003b120(count * sizeof(Emitter));
+    emitters = (Emitter *)AllocArray(count * sizeof(Emitter));
     int i;
     for (i = 0, j = child(joint); j && i < count; j = next(j), i++) {
         emitters[i].joint = j; emitters[i].delay = 0; emitters[i].burst = 0;
     }
-    models = (clNormal3D **)FUN_8003b120(3 * sizeof(clNormal3D *));
+    models = (clNormal3D **)AllocArray(3 * sizeof(clNormal3D *));
     for (i = 0; i < 3; i++) models[i] = new clNormal3D(sBubbleModels[i], 1);
-    parts = (Particle *)FUN_8003b120(60 * sizeof(Particle));
+    parts = (Particle *)AllocArray(60 * sizeof(Particle));
     for (i = 0; i < 60; i++) parts[i].type = 3;
 }
 

@@ -67,7 +67,7 @@ void PreloadResource(int);
 int GetCoinMilage(void *playerData);
 int rand(void);
 u8 IsCardValid(void);
-void *FUN_8003b120(int);
+void *AllocArray(int);
 void MemoryManager_Free(void *p);
 void SetupBgSprites(int);
 void InitRumbleController(int);
@@ -133,7 +133,7 @@ struct NamCam {
     u8 ready;  /* 0x01 */
     void *tex; /* 0x04 */
 
-    NamCam() { active = 0; ready = 0; tex = 0; tex = FUN_8003b120(0x4b000); }
+    NamCam() { active = 0; ready = 0; tex = 0; tex = AllocArray(0x4b000); }
     ~NamCam() {
         MemoryManager_Free(tex);
         if (GetVBlankFlag()) {

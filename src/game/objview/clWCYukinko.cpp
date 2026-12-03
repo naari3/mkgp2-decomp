@@ -98,7 +98,7 @@ extern "C" const Vec3f lbl_8037DBD8 = {0.0f, 0.0f, 0.0f};
 #define lbl_8037DD38 "ef_snowmark.dat"
 extern "C" {
 extern int g_longRoundFlag, g_courseVariantIdx;
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 void Object_SetJObjPositionVec(clNormal3D *, const Vec3f *);
 void Object_SetJObjRotationY(clNormal3D *, float);
 }
@@ -134,7 +134,7 @@ clWCYukinko::clWCYukinko() {
         count = 4;
     }
     if (resource == 0 || positions == 0 || count <= 0) return;
-    items = (Entry *)FUN_8003b120(count * sizeof(Entry));
+    items = (Entry *)AllocArray(count * sizeof(Entry));
     for (i = 0; i < count; i++) {
         items[i].model = new clNormal3D(resource, 0);
         clNormal3D_SetScale(items[i].model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
@@ -145,7 +145,7 @@ clWCYukinko::clWCYukinko() {
         items[i].delay = 0;
     }
     model = new clNormal3D(lbl_8037DD38, 1);
-    particles = (Particle *)FUN_8003b120(60 * sizeof(Particle));
+    particles = (Particle *)AllocArray(60 * sizeof(Particle));
     for (i = 0; i < 60; i++) particles[i].alpha = -1.0f;
 }
 
