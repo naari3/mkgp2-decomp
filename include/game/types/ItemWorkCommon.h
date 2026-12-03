@@ -50,7 +50,7 @@ struct ItemWorkCommon {
     /* 0x040 */ Vec vel;
     /* 0x04C */ unsigned char *fx;  /* DrawEffect following the item */
     /* 0x050 */ unsigned char pad_050[0xC];
-    /* 0x05C */ unsigned char *child;  /* second item object */
+    /* 0x05C */ struct ItemObject *child;  /* second item object (bomb: its explosion) */
     /* 0x060 */ unsigned char pad_060[0x1C];
     /* 0x07C */ KartDriver *homing;  /* kart the item homes on, 0 = none (ItemObject_SetField168) */
     /* 0x080 */ unsigned char pad_080[0x4];

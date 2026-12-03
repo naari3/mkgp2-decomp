@@ -16,16 +16,7 @@ typedef struct SpriteView {
     char pad2C[0x30 - 0x2C];
 } SpriteView;
 
-typedef struct ResCtrl {
-    int id;
-    int pad4;
-    int mode;
-    unsigned char padc[0x48 - 0xc];
-    int a;
-    int b;
-    int c;
-    unsigned char pad54[0x58 - 0x54];
-} ResCtrl;
+#include "game/types/ResCtrl.h"
 
 /* The sprite being built by the SprSlot_ calls. */
 typedef struct SprSlotState {
@@ -832,21 +823,21 @@ void SprSlot_Create(int id, void *dst, short a, short b, short c) {
         g_sprSlotState.id = id;
         rc = &g_sprSlotState.rc;
         ResCtrl_Clear(rc);
-        rc->id = id;
+        rc->resId = id;
         if (a > 0 || b > 0 || c > 0) {
             g_sprSlotState.rc.mode = 4;
         }
         for (i = 0; i < 24; i++) {
             if (id == g_sprSlotSpecialIds[i]) {
-                g_sprSlotState.rc.a = 1;
-                g_sprSlotState.rc.b = 4;
-                g_sprSlotState.rc.c = 1;
+                g_sprSlotState.rc.blendMode = 1;
+                g_sprSlotState.rc.blendSrc = 4;
+                g_sprSlotState.rc.blendDst = 1;
                 goto done;
             }
         }
-        g_sprSlotState.rc.a = 1;
-        g_sprSlotState.rc.b = 4;
-        g_sprSlotState.rc.c = 5;
+        g_sprSlotState.rc.blendMode = 1;
+        g_sprSlotState.rc.blendSrc = 4;
+        g_sprSlotState.rc.blendDst = 5;
     done:
         g_sprSlotHandles[g_sprSlotCount] = SpriteHandle_CreateDefault(rc, dst);
     }

@@ -8,46 +8,19 @@
 #include "game/types/Vec.h"
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
+#include "game/types/ItemObject.h"
 
 typedef float Mtx44[4][4];
 typedef float Mtx34[3][4];
 
-typedef struct BombItem {
-    unsigned char pad000[0x14];
-    unsigned char slot[0x28 - 0x14]; /* 0x014 */
-    unsigned char visible;    /* 0x028 */
-    unsigned char pad029[0x2C - 0x29];
-    float alpha;              /* 0x02C */
-    unsigned char pad030[0x48 - 0x30];
-    Mtx34 mtx;                /* 0x048 */
-    unsigned char pad078[0xA0 - 0x78];
-    Vec pos;                  /* 0x0A0 */
-    unsigned char pad0AC[0xC4 - 0xAC];
-    float scale;              /* 0x0C4 */
-    signed char state;        /* 0x0C8 */
-    signed char sub;          /* 0x0C9 */
-    signed char phase;        /* 0x0CA */
-    unsigned char pad0CB[0xF0 - 0xCB];
-    unsigned int timers[4];   /* 0x0F0 */
-    float grow;               /* 0x100 */
-    unsigned char pad104[0x148 - 0x104];
-    struct BombItem *blast;   /* 0x148 */
-    unsigned char pad14C[0x180 - 0x14C];
-    void *owner;              /* 0x180 */
-    KartDriver *driver;       /* 0x184 */
-    unsigned char pad188[0x18C - 0x188];
-    signed char armed;        /* 0x18C */
-    unsigned char pad18D[0x1DC - 0x18D];
-    signed char team;         /* 0x1DC */
-} BombItem;
 
-extern void BombExplosion_InitOrDestroy(BombItem *self);
-extern void BombExplosion_UpdateShockwaveVfx(BombItem *blast, Mtx34 *mtx);
+extern void BombExplosion_InitOrDestroy(ItemObject *self);
+extern void BombExplosion_UpdateShockwaveVfx(ItemObject *blast, Mtx34 *mtx);
 extern void DbgScene_CopyMatrix3x4Transpose(Mtx34 *dst, Mtx44 *src);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, BombItem *self, int flag);
-extern BombItem *ItemObject_AllocFromPool(void (*fn)(BombItem *));
-extern void ItemObject_DecrementCategoryBudget(BombItem *self);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
+extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
+extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void *KartDriver_GetKartRootMtx(void *driver);
 extern float KartFxParam_GetConst1p5(void *driver);
 extern void Matrix4_Identity(Mtx44 *m);
@@ -59,11 +32,11 @@ extern void Mtx44_Scale_Uniform(float s, Mtx44 *dst, Mtx44 *src);
 extern void Mtx_Lerp(Mtx34 *dst, Mtx34 *a, Mtx34 *b, float t);
 extern void Mtx_TransposeToMtx44(Mtx44 *dst, void *src);
 extern void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch);
-extern void SpriteSlot_Container_Free(BombItem *self);
+extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void SpriteSlot_InitNonLoop(void *slot, int id);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 
-void BombItem_Tick(BombItem *self)
+void BombItem_Tick(ItemObject *self)
 {
     Mtx44 m;
     Mtx44 root;
@@ -72,90 +45,90 @@ void BombItem_Tick(BombItem *self)
 
     switch (self->state) {
     case 0:
-        SpriteSlot_InitNonLoop(self->slot, 0x52);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(self->slot, 1);
+        SpriteSlot_InitNonLoop(&self->sprite, 0x52);
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->state = 1;
-        self->sub = 0;
+        self->step = 0;
     case 1:
-        switch (self->sub) {
+        switch (self->step) {
         case 0:
-            self->alpha = 0.0f;
-            self->sub++;
+            self->sprite.alpha = 0.0f;
+            self->step++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(2.0f, 2.356194f, 1.2f, self, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
-                self->visible = 0;
+            if (FinalLapCoinJump_CheckActiveForObject(self->common.driver)) {
+                self->sprite.animated = 0;
             } else {
-                self->visible = 1;
+                self->sprite.animated = 1;
             }
-            switch (self->armed) {
+            switch (self->common.launch) {
             case 1:
-                self->visible = 1;
-                self->armed = 0;
-                self->alpha = 1.0f;
-                self->sub++;
-                self->phase = 0;
+                self->sprite.animated = 1;
+                self->common.launch = 0;
+                self->sprite.alpha = 1.0f;
+                self->step++;
+                self->subStep = 0;
                 break;
             case 2:
-                self->armed = 0;
-                self->visible = 0;
+                self->common.launch = 0;
+                self->sprite.animated = 0;
                 self->state = 3;
-                self->sub = 0;
+                self->step = 0;
                 break;
             }
             break;
         case 2:
-            switch (self->phase) {
+            switch (self->subStep) {
             case 0:
-                self->grow = 0.0f;
-                if (self->team) {
-                    self->timers[0] = 900;
+                self->common.u14.tether = 0.0f;
+                if (self->common.aliased) {
+                    self->common.timers[0] = 900;
                 } else {
-                    self->timers[0] = 600;
+                    self->common.timers[0] = 600;
                 }
-                SoundMgr_PlaySE_Positional(0x83, self->pos, 0);
-                self->phase++;
+                SoundMgr_PlaySE_Positional(0x83, self->position, 0);
+                self->subStep++;
             case 1:
-                self->grow += 0.1f;
-                if (1.0f < self->grow) {
-                    self->grow = 1.0f;
-                    self->blast = ItemObject_AllocFromPool(BombExplosion_InitOrDestroy);
-                    if (self->blast != 0) {
-                        self->blast->team = self->team;
-                        self->blast->driver = self->driver;
-                        self->blast->owner = self->owner;
+                self->common.u14.tether += 0.1f;
+                if (1.0f < self->common.u14.tether) {
+                    self->common.u14.tether = 1.0f;
+                    self->common.child = ItemObject_AllocFromPool(BombExplosion_InitOrDestroy);
+                    if (self->common.child != 0) {
+                        self->common.child->common.aliased = self->common.aliased;
+                        self->common.child->common.driver = self->common.driver;
+                        self->common.child->common.owner = self->common.owner;
                     }
-                    self->phase++;
+                    self->subStep++;
                 }
                 break;
             case 2:
-                if ((self->driver->itemBus->mask & 0x4000000) == 0) {
-                    self->timers[0] = 0;
+                if ((self->common.driver->itemBus->mask & 0x4000000) == 0) {
+                    self->common.timers[0] = 0;
                 }
-                if (self->timers[0] == 0) {
-                    if (self->blast != 0) {
-                        self->blast->armed = 1;
-                        BombExplosion_InitOrDestroy(self->blast);
-                        self->blast = 0;
+                if (self->common.timers[0] == 0) {
+                    if (self->common.child != 0) {
+                        self->common.child->common.launch = 1;
+                        BombExplosion_InitOrDestroy(self->common.child);
+                        self->common.child = 0;
                     }
-                    self->phase++;
+                    self->subStep++;
                 }
                 break;
             case 3:
-                self->alpha -= 0.1f;
-                if (self->alpha < 0.0f) {
-                    self->visible = 0;
+                self->sprite.alpha -= 0.1f;
+                if (self->sprite.alpha < 0.0f) {
+                    self->sprite.animated = 0;
                     self->state = 3;
-                    self->sub = 0;
+                    self->step = 0;
                 }
                 break;
             }
-            if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
-                self->visible = 0;
+            if (FinalLapCoinJump_CheckActiveForObject(self->common.driver)) {
+                self->sprite.animated = 0;
             } else {
-                self->visible = 1;
+                self->sprite.animated = 1;
             }
-            Mtx_TransposeToMtx44(&root, KartDriver_GetKartRootMtx(self->driver));
+            Mtx_TransposeToMtx44(&root, KartDriver_GetKartRootMtx(self->common.driver));
             Matrix4_Identity(&local);
             Matrix4_PreMultiplyRotX(0.087266445f, &local, &local);
             Matrix4_PreMultiplyTranslation(0.0f, 3.0f, 10.0f, &local, &local);
@@ -164,10 +137,10 @@ void BombItem_Tick(BombItem *self)
             Mtx44_Scale_Uniform(1.5f, &local, &local);
             Matrix4_Multiply(&m, &local, &m);
             DbgScene_CopyMatrix3x4Transpose(&m34, &m);
-            Mtx_Lerp(&self->mtx, &m34, &self->mtx, self->grow);
-            Mtx44_GetTranslation_RowMajor(&self->pos, &self->mtx);
-            self->scale = 1.5f * KartFxParam_GetConst1p5(self->driver);
-            BombExplosion_UpdateShockwaveVfx(self->blast, &self->mtx);
+            Mtx_Lerp((Mtx34 *)self->sprite.matrix, &m34, (Mtx34 *)self->sprite.matrix, self->common.u14.tether);
+            Mtx44_GetTranslation_RowMajor(&self->position, (Mtx34 *)self->sprite.matrix);
+            self->scale = 1.5f * KartFxParam_GetConst1p5(self->common.driver);
+            BombExplosion_UpdateShockwaveVfx(self->common.child, (Mtx34 *)self->sprite.matrix);
             break;
         }
         break;
@@ -178,16 +151,16 @@ void BombItem_Tick(BombItem *self)
         SpriteSlot_Container_Free(self);
         return;
     }
-    if (self->timers[0] != 0) {
-        self->timers[0]--;
+    if (self->common.timers[0] != 0) {
+        self->common.timers[0]--;
     }
-    if (self->timers[1] != 0) {
-        self->timers[1]--;
+    if (self->common.timers[1] != 0) {
+        self->common.timers[1]--;
     }
-    if (self->timers[2] != 0) {
-        self->timers[2]--;
+    if (self->common.timers[2] != 0) {
+        self->common.timers[2]--;
     }
-    if (self->timers[3] != 0) {
-        self->timers[3]--;
+    if (self->common.timers[3] != 0) {
+        self->common.timers[3]--;
     }
 }
