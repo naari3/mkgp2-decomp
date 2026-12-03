@@ -2153,7 +2153,7 @@
     "__ct__5VSHudFP6VSPath": "HUD_Init",
     "__ct__7VSItemsFiUc": "ItemSelect_Init",
     "__ct__9VSWeatherFUc": "WeatherSystem_Init",
-    "__ct__12ItemShowcaseFi": "fn_8020B234"
+    "__ct__12ItemShowcaseFi": "ItemShowcase_ctor"
   },
   "src/game/clFlowKart_Init.c": {
     "__ct__10FKResourceFv": "ResCtrl_Init",
@@ -6170,7 +6170,7 @@
     "sparkleC": "lbl_803C3320",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__12ItemShowcaseFi": "fn_8020B234",
+    "__ct__12ItemShowcaseFi": "ItemShowcase_ctor",
     "__ct__9ShowModelFPvi": "__ct__9clCSModelFPvUc",
     "__ct__10ShowShellAFifff": "ItemTrio_Init",
     "__ct__10ShowShellBFifff": "PumpPair_Init",
@@ -6752,7 +6752,7 @@
     "__vt__14RaceStartScene": "__vt__15clHidaka_test13",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
-    "__ct__12ItemShowcaseFi": "fn_8020B234",
+    "__ct__12ItemShowcaseFi": "ItemShowcase_ctor",
     "__ct__13MenuItemModelFPvi": "__ct__9clCSModelFPvUc",
     "__ct__17ParticleTestSceneFv": "DbgScene05_TplTest2_Reset",
     "__vt__17ParticleTestScene": "__vt__15clHidaka_test04",
@@ -9913,7 +9913,7 @@
     "__ct__10ItemSelectFii": "ItemSelect_Init",
     "__ct__13WeatherSystemFi": "WeatherSystem_Init",
     "__ct__7RaceHudFP11PathManager": "HUD_Init",
-    "__ct__12ItemShowcaseFi": "fn_8020B234",
+    "__ct__12ItemShowcaseFi": "ItemShowcase_ctor",
     "__dt__12clGameSingleFv": "RaceScene_Dtor",
     "Update__12clGameSingleFv": "RaceScene_FrameUpdate",
     "Draw__12clGameSingleFv": "RaceScene_RenderPass",

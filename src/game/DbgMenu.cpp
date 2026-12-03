@@ -195,7 +195,7 @@ extern void PreviewModel_Queue(DbgModel *p, int a);
 extern void PreviewModel_RenderLayer(int a);
 extern int Item_GetDescriptorField0(int item, int a);
 extern void Draw2D_SpriteAlpha(int a, float x, float y, float z, int id, int b);
-extern void fn_8020B234(void *p, int a);
+extern void ItemShowcase_ctor(void *p, int a);
 extern void ItemShowcase_dtor(void *p, int flag);
 extern void ItemShowcase_Draw(void *p);
 extern unsigned char ItemShowcase_Update(void *p);
