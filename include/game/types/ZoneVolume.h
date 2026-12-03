@@ -1,16 +1,28 @@
 #ifndef GAME_TYPES_ZONEVOLUME_H
 #define GAME_TYPES_ZONEVOLUME_H
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec3.h"
 
-/* Declare before including (each user already does): ZoneDesc */
+/* One trigger zone as stored in the course tables: four corners, the zone
+ * flags (4 = exact quad, else a box) and its vertical extent. */
+struct ZoneSrc {
+    Vec3 p[4];
+    unsigned int flags;
+    float top;
+    float bottom;
+};
 
+struct clAreaData;
+
+/* A trigger volume: a chain of clAreaData zones built from `count`
+ * ZoneSrc records (ZoneList.c). Contains/Draw are defined there under
+ * their mangled names. */
 struct ZoneVolume {
-    ZoneVolume(const ZoneDesc *desc, int closed);
+    clAreaData *head;
+    ZoneVolume(const ZoneSrc *src, int count);
     ~ZoneVolume();
-    unsigned char Contains(Vec3f *pos);
+    unsigned char Contains(Vec3 *pos);
     void Draw();
-    char pad00[0x4];
 };
 
 #endif /* GAME_TYPES_ZONEVOLUME_H */

@@ -4,7 +4,7 @@
 #include "game/types/size_t.h"
 void *operator new(size_t);
 void operator delete(void *) throw();
-struct PartTable { void *data; PartTable(const void *, int); };
+#include "game/types/ZoneVolume.h"
 struct ViewParticle {
     unsigned char active;
     unsigned char pad[3];
@@ -13,7 +13,7 @@ struct ViewParticle {
 };
 struct clWCSnow : clMapEffectParts {
     clNormal3D *model;
-    PartTable *table;
+    ZoneVolume *table;
     ViewParticle *particles;
     int delay;
     unsigned char reset, enabled;
@@ -28,7 +28,6 @@ struct clWCSnow : clMapEffectParts {
 extern "C" {
 void CObj_LoadProjMatrix(void *, Vec3f *);
 void CObj_ApplyScissor(void *, Vec3f *);
-unsigned char Contains__10ZoneVolumeFP4Vec3(void *, Vec3f *);
 void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
@@ -36,7 +35,6 @@ float LUT_Sin12Bit(float);
 extern float lbl_80495994[];
 extern float lbl_80495A94[];
 void Object_DtorWithGXSync(void *, int);
-void ZoneList_dtor(void *, int);
 void MemoryManager_Free(void *);
 extern const float lbl_806D95F0;
 void clNormal3D_SetFlags(clNormal3D *, unsigned int, int);
@@ -79,7 +77,7 @@ clWCSnow::clWCSnow() {
     randomDelay = 0;
     model = new clNormal3D(lbl_8037DB68, 1);
     clNormal3D_SetFlags(model, 0x40000000, 0);
-    table = new PartTable(lbl_8037DA90, 2);
+    table = new ZoneVolume((const ZoneSrc *)lbl_8037DA90, 2);
     particles = (ViewParticle *)AllocArray(50 * sizeof(ViewParticle));
     for (i = 0; i < 50; i++) {
         particles[i].active = 0;
@@ -87,7 +85,7 @@ clWCSnow::clWCSnow() {
 }
 clWCSnow::~clWCSnow() {
     Object_DtorWithGXSync(model, 1);
-    ZoneList_dtor(table, 1);
+    delete table;
     MemoryManager_Free(particles);
     DebugPrintf(lbl_8037DB28);
 }
@@ -170,7 +168,7 @@ void clWCSnow::Update() {
         Vec3f eye;
         Vec3f delta;
         Vec3f direction;
-        o->enabled = Contains__10ZoneVolumeFP4Vec3(o->table, &o->position);
+        o->enabled = o->table->Contains(&o->position);
         oldPosition.x = o->position.x;
         oldPosition.y = o->position.y;
         oldPosition.z = o->position.z;

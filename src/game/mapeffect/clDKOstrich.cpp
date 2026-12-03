@@ -17,12 +17,7 @@
 /* The part of HSD_JObj this unit touches. */
 #include "game/types/HSD_JObj.h"
 
-/* An area of the course given by corner points (zone.c). */
-struct Zone16A {
-    void *data;
-    Zone16A(const void *corners, int count);
-    ~Zone16A();
-};
+#include "game/types/ZoneVolume.h"
 
 extern "C" {
 void __assert(char *file, int line, char *expr);
@@ -33,7 +28,6 @@ unsigned char Cull_SphereVisibleEx(Vec3f *pos, Vec3f *view, float radius);
 void Object_RenderJObjEx(clNormal3D *, HSD_JObj *, int);
 void *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(void *);
-unsigned char Contains__10ZoneVolumeFP4Vec3(Zone16A *, Vec3f *);
 float LUT_CosineDeg(float);
 void *GetCourseScene3D();
 void CObj_LoadProjMatrix(void *, Vec3f *);
@@ -90,7 +84,7 @@ struct Ostrich {
 class clDKOstrich : public clMapEffectParts {
 public:
     clNormal3D *model;
-    Zone16A *zone;
+    ZoneVolume *zone;
     Ostrich *birds;
 
     clDKOstrich();
@@ -119,7 +113,7 @@ clDKOstrich::clDKOstrich() {
     DebugPrintf(" CreateMapEffect : clDKOstrich\n");
     model = new clNormal3D(sModel, 0);
     clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    zone = new Zone16A(sZone, 1);
+    zone = new ZoneVolume((const ZoneSrc *)sZone, 1);
     birds = (Ostrich *)AllocArray(0x40);
     const OstrichDesc *desc = sDescs;
     for (int i = 0; i < 2; ++i) {
@@ -151,7 +145,7 @@ void clDKOstrich::Update() {
             p.x = KartDriver_GetKartRootMtx(kart)[3];
             p.y = KartDriver_GetKartRootMtx(kart)[7];
             p.z = KartDriver_GetKartRootMtx(kart)[11];
-            if (Contains__10ZoneVolumeFP4Vec3(zone, &p)) hit = 1;
+            if (zone->Contains(&p)) hit = 1;
         }
     }
     for (i=0; i<2; ++i) {

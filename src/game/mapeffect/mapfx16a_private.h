@@ -9,10 +9,7 @@ struct MapPart16A {
     virtual void Draw();
     virtual void Enable(int);
 };
-struct Zone16A {
-    void *data;
-    Zone16A(const void *, int);
-};
+#include "game/types/ZoneVolume.h"
 struct DObj16A {
     void *parent;
     DObj16A *next;
@@ -22,7 +19,7 @@ struct TObj16A { char pad[0x48]; unsigned char s, t; };
 #include "game/types/RainScreen.h"
 struct Cave16A : MapPart16A {
     RainScreen *model;
-    Zone16A *zone;
+    ZoneVolume *zone;
     unsigned char hit;
     clNormal3D *archive;
     float alpha;
@@ -38,7 +35,6 @@ TObj16A *HSD_MObjGetTObj(void *);
 void Object_RenderJObjEx(clNormal3D *, HSD_JObj *, int);
 void *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(void *);
-unsigned char Contains__10ZoneVolumeFP4Vec3(Zone16A *, Vec3f *);
 float LUT_CosineDeg(float);
 void *GetCourseScene3D();
 void CObj_LoadProjMatrix(void *, Vec3f *);

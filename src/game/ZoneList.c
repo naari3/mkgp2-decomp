@@ -15,6 +15,7 @@ C_REGION_END
 #pragma cplusplus on
 
 #include "game/types/Vec3.h"
+#include "game/types/ZoneVolume.h"
 
 extern "C" {
 extern const float lbl_806D6E50;
@@ -33,12 +34,6 @@ void operator delete(void *p);
 extern "C" void Draw__10ZoneVolumeFv(void) {
 }
 
-struct ZoneSrc {
-    Vec3 p[4];
-    unsigned int flags;
-    float top;
-    float bottom;
-};
 
 struct clAreaData {
     clAreaData *next;
@@ -82,13 +77,8 @@ struct clAreaDataExact : clAreaData {
     virtual ~clAreaDataExact();
 };
 
-struct ZoneList {
-    clAreaData *head;
-    ZoneList(const ZoneSrc *src, int count);
-    ~ZoneList();
-};
 
-extern "C" int Contains__10ZoneVolumeFP4Vec3(ZoneList *l, Vec3 *pos) {
+extern "C" int Contains__10ZoneVolumeFP4Vec3(ZoneVolume *l, Vec3 *pos) {
     clAreaData *z;
     for (z = l->head; z; z = z->next) {
         if (z->Contains(pos)) {
@@ -104,7 +94,7 @@ unsigned char clAreaData::Contains(Vec3 *pos) {
 
 extern "C" void clAreaData_Append(clAreaData *z, clAreaData *add);
 
-extern "C" void ZoneList_Build(ZoneList *l, const ZoneSrc *src, int count) {
+extern "C" void ZoneList_Build(ZoneVolume *l, const ZoneSrc *src, int count) {
     int i;
     for (i = 0; i < count; i++) {
         clAreaData *z;
@@ -219,11 +209,11 @@ clAreaDataExact::clAreaDataExact(const ZoneSrc *src) {
     }
 }
 
-ZoneList::~ZoneList() {
+ZoneVolume::~ZoneVolume() {
     delete head;
 }
 
-ZoneList::ZoneList(const ZoneSrc *src, int count) {
+ZoneVolume::ZoneVolume(const ZoneSrc *src, int count) {
     head = 0;
     ZoneList_Build(this, src, count);
 }

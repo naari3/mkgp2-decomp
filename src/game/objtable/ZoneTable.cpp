@@ -7,28 +7,25 @@ struct ZoneFace {
     int reserved[2];
 };
 
-struct ZoneList {
-    void *data;
-    ZoneList(const void *faces, int count);
-};
+#include "game/types/ZoneVolume.h"
 
 extern "C" {
 extern int g_cupId, g_longRoundFlag;
 void *AllocArray(unsigned long);
-void ZoneList_dtor(void *item, int flag);
+void __dt__10ZoneVolumeFv(void *item, int flag);
 void MemoryManager_Free(void *p);
 unsigned char Contains__10ZoneVolumeFP4Vec3(void *item, void *key);
 }
 
 struct ZoneTable {
-    ZoneList **items;
+    ZoneVolume **items;
     int count;
     ZoneTable();
     ~ZoneTable() {
         if (count > 0) {
             for (int i = 0; i < count; i++) {
                 if (items[i] != 0) {
-                    ZoneList_dtor(items[i], 1);
+                    __dt__10ZoneVolumeFv(items[i], 1);
                     items[i] = 0;
                 }
             }
@@ -142,35 +139,35 @@ ZoneTable::ZoneTable() {
     case 2:
         if (g_longRoundFlag == 1) {
             count = 1;
-            items = (ZoneList **)AllocArray(4);
-            items[0] = new ZoneList(lbl_803785F8, 7);
+            items = (ZoneVolume **)AllocArray(4);
+            items[0] = new ZoneVolume((const ZoneSrc *)lbl_803785F8, 7);
         }
         break;
     case 4:
         if (g_longRoundFlag == 1) {
             count = 6;
-            items = (ZoneList **)AllocArray(24);
-            items[0] = new ZoneList(lbl_8037879C, 10);
-            items[1] = new ZoneList(lbl_803789F4, 10);
-            items[2] = new ZoneList(lbl_80378C4C, 4);
-            items[3] = new ZoneList(lbl_80378D3C, 4);
-            items[4] = new ZoneList(lbl_80378E2C, 4);
-            items[5] = new ZoneList(lbl_80378F1C, 4);
+            items = (ZoneVolume **)AllocArray(24);
+            items[0] = new ZoneVolume((const ZoneSrc *)lbl_8037879C, 10);
+            items[1] = new ZoneVolume((const ZoneSrc *)lbl_803789F4, 10);
+            items[2] = new ZoneVolume((const ZoneSrc *)lbl_80378C4C, 4);
+            items[3] = new ZoneVolume((const ZoneSrc *)lbl_80378D3C, 4);
+            items[4] = new ZoneVolume((const ZoneSrc *)lbl_80378E2C, 4);
+            items[5] = new ZoneVolume((const ZoneSrc *)lbl_80378F1C, 4);
         }
         break;
     case 5:
         if (g_longRoundFlag == 1) {
             count = 2;
-            items = (ZoneList **)AllocArray(8);
-            items[0] = new ZoneList(lbl_8037900C, 1);
-            items[1] = new ZoneList(lbl_80379048, 1);
+            items = (ZoneVolume **)AllocArray(8);
+            items[0] = new ZoneVolume((const ZoneSrc *)lbl_8037900C, 1);
+            items[1] = new ZoneVolume((const ZoneSrc *)lbl_80379048, 1);
         }
         break;
     case 6:
         count = 2;
-        items = (ZoneList **)AllocArray(8);
-        items[0] = new ZoneList(lbl_80379084, 1);
-        items[1] = new ZoneList(lbl_803790C0, 1);
+        items = (ZoneVolume **)AllocArray(8);
+        items[0] = new ZoneVolume((const ZoneSrc *)lbl_80379084, 1);
+        items[1] = new ZoneVolume((const ZoneSrc *)lbl_803790C0, 1);
         break;
     }
 }

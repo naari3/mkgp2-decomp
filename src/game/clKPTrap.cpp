@@ -98,7 +98,7 @@ void MapEffectFA_Update(GrowSub *);
 void SpecialFaceMesh_AddFace(void *, GrowFace *);
 float LUT_Sin12Bit(float);
 void Object_DtorWithGXSync(void *, int);
-void ZoneList_dtor(void *, int);
+void __dt__10ZoneVolumeFv(void *, int);
 void *__dt__11MapEffectFAFv(void *, short);
 void MemoryManager_Free(void *);
 }
@@ -189,7 +189,7 @@ clKPTrap::clKPTrap() {
             if (!e->jobj || !a || !b) continue;
             DListQuadInfo face;
             if (DList_GetWorldQuads(b,GetJointPObj(b),&face,1)) {
-                e->trigger=new GrowAnim(&face,1);
+                e->trigger=new ZoneVolume((const ZoneSrc *)&face,1);
             }
             void *pobj=GetJointPObj(a);
             e->faceCount=DList_CountFaces(pobj);
@@ -227,7 +227,7 @@ clKPTrap::~clKPTrap() {
                 entries[i].faceCount = 0;
             }
             if (entries[i].trigger) {
-                ZoneList_dtor(entries[i].trigger, 1);
+                __dt__10ZoneVolumeFv(entries[i].trigger, 1);
                 entries[i].trigger = 0;
             }
             if (entries[i].sub) {
