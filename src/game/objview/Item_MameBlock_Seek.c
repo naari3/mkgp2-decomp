@@ -35,7 +35,7 @@ static inline void Item_BounceOffWall_ByValue(float a4, float a5, Item *a0, Vec3
 #endif
 extern int Item_AdvanceProjectileSimple(float, float, Item *, float *);
 
-void fn_80198F84(Item *self, State *state) {
+void Item_MameBlock_Seek(Item *self, State *state) {
     Vec3 wall;
     float maxv;
     float accel;

@@ -31,7 +31,7 @@ extern void Vec3_Add_DestFirst(Vec3 *, Vec3 *, Vec3 *);
 extern void Item_DecayVelocityScalar(Item *, float);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 
-void fn_80198ABC(Item *self, State *state) {
+void Item_MameBlock_HitKart(Item *self, State *state) {
     Vec3 root;
     Vec3 joint;
     int result;

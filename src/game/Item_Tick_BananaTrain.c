@@ -76,7 +76,7 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float sc
 
 #pragma use_lmw_stmw on
 
-void fn_801193F4(ItemObject *self, GabyouTripleWork *sub)
+void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
 {
     int landed;
     Vec tgt;
@@ -253,7 +253,7 @@ void fn_801193F4(ItemObject *self, GabyouTripleWork *sub)
     }
 }
 
-void fn_80119AB4(ItemObject *self, GabyouTripleWork *sub)
+void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub)
 {
     Mtx44 m;
     int i;
@@ -348,10 +348,10 @@ void Item_Tick_BananaTrain(ItemObject *self)
     case 1:
         switch (self->step) {
         case 0:
-            fn_80119AB4(self, sub);
+            Item_BananaTrain_Held(self, sub);
             break;
         case 1:
-            fn_801193F4(self, sub);
+            Item_BananaTrain_Thrown(self, sub);
             break;
         }
         break;

@@ -4776,7 +4776,7 @@
     "@1036": "suikaTrailName",
     "...rodata.0": "SuikaBall_Init_rodata_80357008"
   },
-  "src/game/fn_801193F4.c": {
+  "src/game/Item_Tick_BananaTrain.c": {
     "extab_fn_801193F4": "@etb_8000BA6C",
     "extabindex_fn_801193F4": "@eti_800244B8",
     "extab_fn_80119AB4": "@etb_8000BA74",
