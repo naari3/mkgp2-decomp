@@ -717,7 +717,7 @@ extern const char *BiribiriLand_Init_data_8048E430[];
 extern char __vt__7clCGame[];
 }
 
-struct BLInputManager { char data[0x37C]; BLInputManager(); };
+#include "game/types/InputManager.h"
 #include "game/types/CarObject.h"
 struct BLPlayerCar : CarObject {
     BLPlayerCar(Vec *pos, int chara)
@@ -725,9 +725,9 @@ struct BLPlayerCar : CarObject {
 };
 struct BLRenderObj { char pad0[0x238]; int x238; };
 #include "game/types/LakituStart.h"
-struct BLGoalCamera { char data[8]; BLGoalCamera(); };
-struct BLHUD { char data[0x80]; BLHUD(int arg); };
-struct BLWeatherSystem { char data[0x1B4]; BLWeatherSystem(int arg); };
+#include "game/types/ChallengeGoalCamera.h"
+#include "game/types/HUD.h"
+#include "game/types/WeatherSystem.h"
 struct BLNormal3D { char data[0x5C]; BLNormal3D(const char *name, int arg); };
 
 struct BLObstacles {
@@ -817,7 +817,7 @@ clCGamePC::clCGamePC() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    environment = new BLInputManager;
+    environment = new InputManager;
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);
@@ -836,12 +836,12 @@ clCGamePC::clCGamePC() {
     SetPlayerCarObject(car);
     lakitu = new LakituStart(lbl_803580E0, 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
-    goalCamera = new BLGoalCamera;
+    goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);
     camA += 10.0f;
     Scene3D_SetupProjection(scene, camA, camB);
-    hud = new BLHUD(0);
+    hud = new HUD(0);
     HUD_RegisterOverlay(hud, 6, 0);
     HUD_RegisterOverlay(hud, 0x11, 0);
     HUD_RegisterOverlay(hud, 0x12, 0);
@@ -856,7 +856,7 @@ clCGamePC::clCGamePC() {
     obstacles = (BiribiriObstacles *)new BLObstacles;
     goal = new BLGoalLine;
     if ((void *)g_weatherSystem == 0) {
-        *(void **)&g_weatherSystem = new BLWeatherSystem(1);
+        *(void **)&g_weatherSystem = new WeatherSystem(1);
     }
     SetResourceLoadingFlag(1);
 }

@@ -339,7 +339,7 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 typedef struct RCVec { float x, y, z; } RCVec;
-struct RCInputManager { char data[0x37C]; RCInputManager(); };
+#include "game/types/InputManager.h"
 #include "game/types/CarObject.h"
 struct RCPlayerCar : CarObject {
     RCPlayerCar(RCVec *pos, int chara)
@@ -347,10 +347,10 @@ struct RCPlayerCar : CarObject {
 };
 struct RCRenderObj { char pad0[0x238]; int x238; };
 #include "game/types/LakituStart.h"
-struct RCGoalCamera { char data[8]; RCGoalCamera(); };
-struct RCHUD { char data[0x80]; RCHUD(int arg); };
+#include "game/types/ChallengeGoalCamera.h"
+#include "game/types/HUD.h"
 struct RCBananaData { char data[0x10]; RCBananaData(int ura); };
-struct RCWeatherSystem { char data[0x1B4]; RCWeatherSystem(int arg); };
+#include "game/types/WeatherSystem.h"
 
 struct RCDirLine {
     RCVec a;
@@ -392,14 +392,14 @@ struct clCGameWC : clCGame {
     virtual int Update();
     virtual void Draw();
     virtual ~clCGameWC();
-    RCInputManager *environment;
+    InputManager *environment;
     clShadow *shadow;
     HSD_LObj *lights;
     CarObject *car;
     LakituStart *lakitu;
     clCamera *scene;
-    RCGoalCamera *goalCam;
-    RCHUD *hud;
+    ChallengeGoalCamera *goalCam;
+    HUD *hud;
     RCDirLine *dirLine;
     RCQuadEdges *edges;
     RCBananaData *banana;
@@ -421,7 +421,7 @@ clCGameWC::clCGameWC() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    environment = new RCInputManager;
+    environment = new InputManager;
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);
@@ -440,12 +440,12 @@ clCGameWC::clCGameWC() {
     SetPlayerCarObject(car);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
-    goalCam = new RCGoalCamera;
+    goalCam = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);
     camA += 10.0f;
     Scene3D_SetupProjection(scene, camA, camB);
-    hud = new RCHUD(0);
+    hud = new HUD(0);
     HUD_RegisterOverlay(hud, 6, 0);
     HUD_RegisterOverlay(hud, 0x11, 0);
     HUD_RegisterOverlay(hud, 0x12, 0);
@@ -470,7 +470,7 @@ clCGameWC::clCGameWC() {
     dirLine = new RCDirLine;
     edges = new RCQuadEdges;
     if (*(void **)&g_weatherSystem == 0) {
-        *(void **)&g_weatherSystem = new RCWeatherSystem(1);
+        *(void **)&g_weatherSystem = new WeatherSystem(1);
     }
     SetResourceLoadingFlag(1);
 }
