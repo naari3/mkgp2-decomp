@@ -8,7 +8,7 @@ C_REGION_BEGIN
  * out-of-line copy CW emits is superseded by the strong definition in
  * csAnim_Reset.c, which sits at the address following this TU.
  *
- * clCSModel_dtor is the CSAnim destructor: deleting `next` inlines the dtor
+ * clCSAnim_dtor is the clCSAnim destructor: deleting `next` inlines the dtor
  * recursively up to the inline depth limit, and only the innermost level
  * calls the ResCtrl member dtor out of line (weak copy dtor_80082960).
  *
@@ -27,9 +27,9 @@ struct ResCtrl {
     ~ResCtrl() {}
 };
 
-struct CSAnim {
+struct clCSAnim {
     int id;
-    CSAnim *next;
+    clCSAnim *next;
     int flags;
     int frame;
     int index;
@@ -50,11 +50,11 @@ struct CSAnim {
     int u60;
     int u64;
     int u68;
-    ~CSAnim();
+    ~clCSAnim();
 };
 #pragma cplusplus off
 C_REGION_BEGIN
-typedef struct CSAnim CSAnim;
+typedef struct clCSAnim clCSAnim;
 
 /* .sdata2 0x806D7480..0x806D74A0 (owned): this flag word, the literals of
  * clCSAnim_update (1.0f, 255.0f, the int -> float conversion constant), then the
@@ -69,15 +69,15 @@ extern void SpriteHandle_DrawOnce(void *res, void *arg);
 extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern void ResCtrl_Init(void *res);
 
-void clCSAnim_update(CSAnim *n, float x, float y, float alpha);
+void clCSAnim_update(clCSAnim *n, float x, float y, float alpha);
 
-inline void CSAnim_Reset(CSAnim *n) {
+inline void CSAnim_Reset(clCSAnim *n) {
     n->flags = 2;
     n->frame = 0;
     n->index = 0;
 }
 
-void CSAnim_DrawTrack(CSAnim *n, void *arg, int id) {
+void CSAnim_DrawTrack(clCSAnim *n, void *arg, int id) {
     if ((id < 0 || n->id == id) && n->keys && (n->flags & 4)) {
         SpriteHandle_DrawOnce(&n->res, arg);
     }
@@ -94,7 +94,7 @@ static inline unsigned int CSAnim_Pack2(float r, float g, float b, float a) {
            ((unsigned char)(int)(255.0f * b) << 8) | (unsigned char)(int)a;
 }
 
-extern "C" void clCSAnim_update(CSAnim *n, float x, float y, float alpha) {
+extern "C" void clCSAnim_update(clCSAnim *n, float x, float y, float alpha) {
     CSAnimKey *k;
     CSAnimKey *k2;
     int i;
@@ -232,7 +232,7 @@ C_REGION_BEGIN
 
 const int lbl_806D7498 = 1;
 
-void CSAnim_ResetTrack(CSAnim *n, int id) {
+void CSAnim_ResetTrack(clCSAnim *n, int id) {
     if (id < 0 || n->id == id) {
         CSAnim_Reset(n);
     }
@@ -241,7 +241,7 @@ void CSAnim_ResetTrack(CSAnim *n, int id) {
     }
 }
 
-void CSAnim_PlayTrack(CSAnim *n, int id) {
+void CSAnim_PlayTrack(clCSAnim *n, int id) {
     if ((id < 0 || n->id == id) && n->keys && !(n->flags & 1)) {
         CSAnim_Reset(n);
         n->flags |= lbl_806D7498;
@@ -251,7 +251,7 @@ void CSAnim_PlayTrack(CSAnim *n, int id) {
     }
 }
 
-void CSAnim_Append(CSAnim *n, CSAnim *add) {
+void CSAnim_Append(clCSAnim *n, clCSAnim *add) {
     if (n->next) {
         CSAnim_Append(n->next, add);
         return;
@@ -263,7 +263,7 @@ C_REGION_END
 #pragma cplusplus on
 void operator delete(void *p);
 
-CSAnim::~CSAnim() {
+clCSAnim::~clCSAnim() {
     if (next) {
         delete next;
     }
@@ -271,7 +271,7 @@ CSAnim::~CSAnim() {
 #pragma cplusplus off
 C_REGION_BEGIN
 
-CSAnim *clCSModel_ctor(CSAnim *n, int res, int res20, int mode, CSAnimKey *keys, int id) {
+clCSAnim *clCSAnim_ctor(clCSAnim *n, int res, int res20, int mode, CSAnimKey *keys, int id) {
     n->id = id;
     n->keys = 0;
     ResCtrl_Init(&n->res);

@@ -87,10 +87,10 @@ struct clCSPartsWindowArrow : clCSParts {
 
 clCSPartsWindowArrow::clCSPartsWindowArrow() {
     PreloadResource(0x8CD);
-    Add(new clCSModel(0x8CD, 0, 0, lbl_803622CC, 1));
-    Add(new clCSModel(0x8CD, 0, 0, lbl_8036237C, 1));
-    Add(new clCSModel(0x8CD, 0, 0, lbl_80362458, 0));
-    Add(new clCSModel(0x8CD, 0, 0, lbl_80362508, 0));
+    Add(new clCSAnim(0x8CD, 0, 0, lbl_803622CC, 1));
+    Add(new clCSAnim(0x8CD, 0, 0, lbl_8036237C, 1));
+    Add(new clCSAnim(0x8CD, 0, 0, lbl_80362458, 0));
+    Add(new clCSAnim(0x8CD, 0, 0, lbl_80362508, 0));
 }
 
 clCSPartsWindowArrow::~clCSPartsWindowArrow() {

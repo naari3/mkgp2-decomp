@@ -93,12 +93,12 @@ clCSPartsResultStage::clCSPartsResultStage() {
     cup = g_cupId;
     longRound = g_longRoundFlag;
     PreloadResource(lbl_80361AFC[cup][mode]);
-    Add(new clCSModel(lbl_80361AFC[cup][mode], 0, 0, lbl_803619F4, 0));
+    Add(new clCSAnim(lbl_80361AFC[cup][mode], 0, 0, lbl_803619F4, 0));
     PreloadResource(lbl_80361B84[cup][longRound]);
-    Add(new clCSModel(lbl_80361B84[cup][longRound], 0, 0, lbl_80361A78, 0));
+    Add(new clCSAnim(lbl_80361B84[cup][longRound], 0, 0, lbl_80361A78, 0));
     if (g_roundIndex >= 4 && g_gameMode == 0) {
         PreloadResource(0x15F4);
-        Add(new clCSModel(0x15F4, 0, 0, CSPartsResultStage_rodata_80361970, 0));
+        Add(new clCSAnim(0x15F4, 0, 0, CSPartsResultStage_rodata_80361970, 0));
     }
 }
 

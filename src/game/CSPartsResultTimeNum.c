@@ -29,8 +29,8 @@ struct clCSPartsResultTimeNum : clCSParts {
 
 clCSPartsResultTimeNum::clCSPartsResultTimeNum(int res) {
     PreloadResource(res);
-    Add(new clCSModel(res, 0, 0, CSPartsResultTimeNum_rodata_80361C48, 0));
-    Add(new clCSModel(res, 3, 0, CSPartsResultTimeNum_rodata_80361C74, 0));
+    Add(new clCSAnim(res, 0, 0, CSPartsResultTimeNum_rodata_80361C48, 0));
+    Add(new clCSAnim(res, 3, 0, CSPartsResultTimeNum_rodata_80361C74, 0));
 }
 
 clCSPartsResultTimeNum::~clCSPartsResultTimeNum() {

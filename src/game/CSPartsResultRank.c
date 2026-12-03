@@ -177,26 +177,26 @@ clCSPartsResultRank::clCSPartsResultRank() {
     }
     if (slot == 0) {
         PreloadResource(0x1E91);
-        Add(new clCSModel(0x1E91, 0, 0, lbl_80360D78, 0));
-        Add(new clCSModel(0x1E91, 3, 0, lbl_80360DFC, 0));
+        Add(new clCSAnim(0x1E91, 0, 0, lbl_80360D78, 0));
+        Add(new clCSAnim(0x1E91, 3, 0, lbl_80360DFC, 0));
         if (Cup_GetModelResource(cup, mode) != -1) {
             PreloadResource(Cup_GetModelResource(cup, mode));
-            Add(new clCSModel(Cup_GetModelResource(cup, mode), 0, 0, lbl_80360EAC, 0));
-            Add(new clCSModel(Cup_GetModelResource(cup, mode), 3, 0, lbl_80360F30, 0));
+            Add(new clCSAnim(Cup_GetModelResource(cup, mode), 0, 0, lbl_80360EAC, 0));
+            Add(new clCSAnim(Cup_GetModelResource(cup, mode), 3, 0, lbl_80360F30, 0));
         }
         PreloadResource(0x1E90);
-        Add(new clCSModel(0x1E90, 0, 0, lbl_80360FE0, 0));
-        Add(new clCSModel(0x1E90, 3, 0, lbl_803610E8, 0));
-        Add(new clCSModel(0x1E90, 0, 1, lbl_803611F0, 0));
+        Add(new clCSAnim(0x1E90, 0, 0, lbl_80360FE0, 0));
+        Add(new clCSAnim(0x1E90, 3, 0, lbl_803610E8, 0));
+        Add(new clCSAnim(0x1E90, 0, 1, lbl_803611F0, 0));
         if (g_gameMode != 2) {
             PreloadResource(0x96A);
-            Add(new clCSModel(0x96A, 0, 1, lbl_80361274, 0));
-            Add(new clCSModel(0x96A, 0, 1, lbl_80361400, 0));
-            Add(new clCSModel(0x96A, 0, 1, lbl_80361744, 0));
+            Add(new clCSAnim(0x96A, 0, 1, lbl_80361274, 0));
+            Add(new clCSAnim(0x96A, 0, 1, lbl_80361400, 0));
+            Add(new clCSAnim(0x96A, 0, 1, lbl_80361744, 0));
         }
     } else {
         PreloadResource(CSPartsResultRank_rodata_80361928[slot - 1]);
-        Add(new clCSModel(CSPartsResultRank_rodata_80361928[slot - 1], 0, 0, CSPartsResultRank_rodata_80360C70, 0));
+        Add(new clCSAnim(CSPartsResultRank_rodata_80361928[slot - 1], 0, 0, CSPartsResultRank_rodata_80360C70, 0));
     }
 }
 
