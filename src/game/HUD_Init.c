@@ -17,7 +17,7 @@ void clRaceCountNum_Load(void);
 void clCoinDisp_Load(void);
 void fn_80217E9C(void);
 void fn_8021819C(void);
-void fn_8022B9B0(void);
+void EnemyFace_Preload(void);
 void clMrrDisp2_Load(void);
 void clStartNum_Load(void);
 void clStartGo_Load(void);
@@ -77,7 +77,7 @@ HUDInitView::HUDInitView(int value) : owner(new HUDList)
         clStartGo_Load();
         clRaceCountNum_Load();
         Preload__12clTimeupDispFv();
-        fn_8022B9B0();
+        EnemyFace_Preload();
         clTitleDisp2_Load();
         clMrrDisp2_Load();
         clCoinDisp_Load();

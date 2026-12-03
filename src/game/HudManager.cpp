@@ -10,7 +10,7 @@
 
 extern "C" {
 extern int g_gameMode;
-HudPart *fn_8022B9FC(int mode, int layer);
+HudPart *EnemyFace_Create(int mode, int layer);
 HudPart *clLapDisp_Create(int mode, int layer);
 HudPart *clRnkDisp_Create(int layer);
 HudPart *clRecDisp_Create(int mode, int layer);
@@ -37,10 +37,10 @@ HudPart *HudManager::CreatePart(int idx, unsigned char force) {
     switch (idx) {
     case 0:
         if (force) {
-            return fn_8022B9FC(mode, 0);
+            return EnemyFace_Create(mode, 0);
         }
         if (gm == 2) {
-            return fn_8022B9FC(mode, 0);
+            return EnemyFace_Create(mode, 0);
         }
         return 0;
     case 6:
