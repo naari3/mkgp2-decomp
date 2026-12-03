@@ -329,7 +329,7 @@ void FUN_8007c56c(void *, int);
 void Collision_RegisterSpecialFaces();
 void *clMapEffect_CreateForCup(void *, void *);
 void Occluder_CollectFromJObj(HSD_JObj *);
-void *Archive_GetRootJObj(void *);
+struct HSD_JObj *Archive_GetRootJObj(void *);
 unsigned long long OSGetTime();
 void DebugPrintf(const char *, ...);
 int ShadowTree_GetJObjCount(void *);
@@ -691,8 +691,8 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     }
     ProcessSystemTick(0);
     OSGetTime();
-    if (self->models[0]) self->renderers[0] = new CERenderer(Archive_GetRootJObj(self->models[0]), 1);
-    if (self->secondaryModel) self->secondaryRenderer = new CERenderer(Archive_GetRootJObj(self->secondaryModel), 1);
+    if (self->models[0]) self->renderers[0] = new Caster(Archive_GetRootJObj(self->models[0]), 1);
+    if (self->secondaryModel) self->secondaryRenderer = new Caster(Archive_GetRootJObj(self->secondaryModel), 1);
     OSGetTime();
     DebugPrintf(lbl_806D26AC);
     DebugPrintf(strings + 0x540, g_bboxNodeCount, g_bboxNodeCount * 64);

@@ -34,7 +34,7 @@ extern int sprintf(char *buf, const char *fmt, ...);
 extern int AmUart_GetRxCount(int chan, int *count);
 extern u8 AmUart_GetByte(int chan);
 extern int AmUart_PutByte(int chan, u8 data);
-extern int fn_80038798(int value, int min, int max);
+extern int Saturate_Int(int value, int min, int max);
 extern float Saturate_Double(float value, float min, float max);
 extern void *memcpy(void *dst, const void *src, unsigned long n);
 extern void *memmove(void *dst, const void *src, unsigned long n);
@@ -288,8 +288,8 @@ void StrPcb_OutputTick(StrPcbCmd *pcb)
     }
     pcb->positionAck27 = 0;
     StrPcb_bss_806D1008 = OSGetTick();
-    delta = fn_80038798(pcb->positionTarget + pcb->counter14, 0, 0x3FF);
-    delta = fn_80038798(delta - pcb->position10, lbl_806D23F8 * pcb->value48, lbl_806D23FC * pcb->value48);
+    delta = Saturate_Int(pcb->positionTarget + pcb->counter14, 0, 0x3FF);
+    delta = Saturate_Int(delta - pcb->position10, lbl_806D23F8 * pcb->value48, lbl_806D23FC * pcb->value48);
     if (pcb->state20 == 1) {
         delta = 0;
     }

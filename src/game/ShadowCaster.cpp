@@ -9,43 +9,33 @@
  * tools/extab_user_renames.json.
  */
 
-struct DObj {
-    char pad00[0x4];
-    DObj *next;
-};
+#include "game/types/HSD_JObj.h"
+#include "game/types/HSD_DObj.h"
 
-struct JObj {
-    char pad00[0x8];
-    JObj *next;
-    JObj *parent;
-    JObj *child;
-    unsigned int flags;
-};
-
-struct ShadowSet;
 
 #include "game/types/Vec3f.h"
+#include "game/types/BBox.h"
 
 extern "C" {
-unsigned int HSD_JObjGetFlags(JObj *);
-DObj *HSD_JObjGetDObj(JObj *);
-unsigned char DObj_GetBoundingSphere(JObj *, DObj *, Vec3f *, float *);
-void BBox_Insert(ShadowSet *, JObj *, DObj *, Vec3f *, float);
-void BBox_Cull(ShadowSet *);
-void HSD_JObjClearFlags(JObj *, unsigned int);
-JObj *HSD_JObjAlloc(void);
-void ShadowTree_CloneJoint(JObj *, JObj *, JObj *, unsigned char);
+unsigned int HSD_JObjGetFlags(HSD_JObj *);
+HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
+unsigned char DObj_GetBoundingSphere(HSD_JObj *, HSD_DObj *, Vec3f *, float *);
+void BBox_Insert(BBox *, HSD_JObj *, HSD_DObj *, Vec3f *, float);
+void BBox_Cull(BBox *);
+void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
+HSD_JObj *HSD_JObjAlloc(void);
+void ShadowTree_CloneJoint(HSD_JObj *, HSD_JObj *, HSD_JObj *, unsigned char);
 extern int g_shadowJObjCount;
 }
 
 struct Proxy {
     ~Proxy();
     Proxy *next;
-    JObj *jobj;
-    JObj *orig;
+    HSD_JObj *jobj;
+    HSD_JObj *orig;
     unsigned int origFlags;
 
-    Proxy(JObj *jobj) {
+    Proxy(HSD_JObj *jobj) {
         next = 0;
         this->jobj = jobj;
         orig = 0;
@@ -73,48 +63,36 @@ struct Proxy {
 };
 
 
-static inline DObj *DObjNext(DObj *d) {
+static inline HSD_DObj *DObjNext(HSD_DObj *d) {
     if (d) {
         return d->next;
     }
     return 0;
 }
 
-static inline JObj *JObjChild(JObj *j) {
+static inline HSD_JObj *JObjChild(HSD_JObj *j) {
     return j == 0 ? 0 : j->child;
 }
 
-static inline JObj *JObjNext(JObj *j) {
+static inline HSD_JObj *JObjNext(HSD_JObj *j) {
     return j == 0 ? 0 : j->next;
 }
 
-static inline JObj *JObjParent(JObj *j) {
+static inline HSD_JObj *JObjParent(HSD_JObj *j) {
     return j == 0 ? 0 : j->parent;
 }
 
-struct ShadowSet {
-    ShadowSet();
-    ~ShadowSet();
-    char pad00[0x40];
-};
 
-struct Caster {
-    JObj *root;
-    ShadowSet sub;
-    Proxy *proxies;
-
-    Caster(JObj *root, unsigned char proxy);
-    ~Caster();
-};
+#include "game/types/ShadowCaster.h"
 
 extern "C" {
 extern const Vec3f ShadowCaster_rodata_80370858;
 extern const Vec3f ShadowCaster_rodata_80370864;
-void BBox_Clear(ShadowSet *);
-unsigned char JObjTree_GetBounds(JObj *, Vec3f *, Vec3f *);
-void BBox_SetBounds(ShadowSet *, Vec3f *, Vec3f *);
-void ShadowTree_Free(JObj *, unsigned char);
-void HSD_JObjUnref(JObj *);
+void BBox_Clear(BBox *);
+unsigned char JObjTree_GetBounds(HSD_JObj *, Vec3f *, Vec3f *);
+void BBox_SetBounds(BBox *, Vec3f *, Vec3f *);
+void ShadowTree_Free(HSD_JObj *, unsigned char);
+void HSD_JObjUnref(HSD_JObj *);
 }
 
 #pragma auto_inline off
@@ -127,10 +105,10 @@ void Caster_Cull(Caster *self) {
 
 void Caster_InsertDObjs(Caster *self) {
     if (self->root) {
-        DObj *dobj;
-        JObj *jobj = self->root;
+        HSD_DObj *dobj;
+        HSD_JObj *jobj = self->root;
         int depth = 0;
-        JObj *next;
+        HSD_JObj *next;
 
         while (jobj) {
             if (!(HSD_JObjGetFlags(jobj) & 0x10)) {
@@ -190,9 +168,9 @@ void Caster_FreeProxies(Caster *self) {
 
 void Caster_CollectProxies(Caster *self) {
     if (self->root) {
-        JObj *jobj = self->root;
+        HSD_JObj *jobj = self->root;
         int depth = 0;
-        JObj *next;
+        HSD_JObj *next;
 
         while (jobj) {
             if (depth < 0) {
@@ -239,7 +217,7 @@ void Caster_Clear(Caster *self) {
     self->root = 0;
 }
 
-int Caster_Setup(Caster *self, JObj *root, unsigned char proxy) {
+int Caster_Setup(Caster *self, HSD_JObj *root, unsigned char proxy) {
     Caster_Clear(self);
     if (!root) {
         return 0;
@@ -267,7 +245,7 @@ Caster::~Caster() {
     Caster_Clear(this);
 }
 
-Caster::Caster(JObj *root, unsigned char proxy) {
+Caster::Caster(HSD_JObj *root, unsigned char proxy) {
     this->root = 0;
     proxies = 0;
     Caster_Setup(this, root, proxy);
