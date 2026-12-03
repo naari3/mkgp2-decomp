@@ -11,7 +11,6 @@ extern unsigned char lbl_806D7288[5];
 #include "game/types/Trail.h"
 #include "game/types/Shot.h"
 #include "game/types/ShotSet.h"
-#include "game/types/ShotOwner.h"
 
 #include "game/types/ModelPair.h"
 
@@ -326,8 +325,6 @@ extern float lbl_80495A94[];
 
 
 
-void Draw__13clCGameMRCoinFv(ShotOwner *self);
-void Update__13clCGameMRCoinFv(ShotOwner *self);
 ModelPair *fn_80134164(ModelPair *self, short flag);
 
 #pragma section R ".extab_user"
@@ -750,8 +747,7 @@ struct PlayerCar : CarObject {
 #include "game/types/WeatherSystem.h"
 #include "game/types/clNormal3D.h"
 
-struct ShotVec {
-    float x, y, z;
+struct ShotVec : Vec3 {
     void Zero() { x = y = z = lbl_806D72B8; }
 };
 struct CoinShotTrail { int age; ShotVec pos; };
@@ -856,7 +852,7 @@ inline void clCGameMR::AddBallToCamera(void *cam) {
 
 
 
-static inline bool Trail_Spawn(Trail *t, float c, float s)
+static inline bool Trail_Spawn(CoinShotTrail *t, float c, float s)
 {
     if (t->age >= 0) {
         return false;
@@ -886,10 +882,10 @@ clCGameMRCoin::~clCGameMRCoin() {}
 
 void clCGameMRCoin::Update()
 {
-    Trail *tr;
+    CoinShotTrail *tr;
     int i;
     for (i = 0; i < 6; i++) {
-        Shot *s = &((ShotSet *)((ShotOwner *)this))->shots[i];
+        CoinShot *s = &shots[i];
         if (s->active) {
             tr = s->trail;
             s->pos.x += s->vel.x;
@@ -906,8 +902,8 @@ void clCGameMRCoin::Update()
             }
             s->alpha = 1.0f - s->timer / 70.0f;
             int j;
-            for (j = 0; j < ((ShotOwner *)this)->trailCount; j++) {
-                Trail *t = &tr[j];
+            for (j = 0; j < trailCount; j++) {
+                CoinShotTrail *t = &tr[j];
                 if (t->age >= 0) {
                     t->pos.y -= 2.0f;
                     if (++t->age > 10) {
@@ -916,19 +912,19 @@ void clCGameMRCoin::Update()
                 }
             }
             if ((s->timer & 3) == 0) {
-                for (j = 0; j < ((ShotOwner *)this)->trailCount; j++) {
-                    if (Trail_Spawn(&tr[j], lbl_80495994[((ShotOwner *)this)->sinIdx], lbl_80495A94[((ShotOwner *)this)->cosIdx]) == true) {
+                for (j = 0; j < trailCount; j++) {
+                    if (Trail_Spawn(&tr[j], lbl_80495994[xC], lbl_80495A94[x10]) == true) {
                         tr[j].pos.x += s->pos.x;
                         tr[j].pos.y += s->pos.y;
                         tr[j].pos.z += s->pos.z;
                         break;
                     }
                 }
-                if (++((ShotOwner *)this)->sinIdx >= 0x40) {
-                    ((ShotOwner *)this)->sinIdx = 0;
+                if (++xC >= 0x40) {
+                    xC = 0;
                 }
-                if (++((ShotOwner *)this)->cosIdx >= 0x30) {
-                    ((ShotOwner *)this)->cosIdx = 0;
+                if (++x10 >= 0x30) {
+                    x10 = 0;
                 }
             }
             if (++s->timer >= 0x46) {
@@ -938,23 +934,25 @@ void clCGameMRCoin::Update()
     }
 }
 
+/* The shots still go through the ShotSet view: with shots[i] (or a CoinShot
+ * pointer) the trail alpha's fsubs and lfs swap f0/f1 (99.91%). */
 void clCGameMRCoin::Draw()
 {
     for (int i = 0; i < 6; i++) {
-        if (((ShotSet *)((ShotOwner *)this))->shots[i].active) {
-            Object_SetJObjPositionVec(((ShotOwner *)this)->model, &((ShotSet *)((ShotOwner *)this))->shots[i].pos);
-            Object_SetJObjRotationY(((ShotOwner *)this)->model, lbl_806D7298 * ((ShotSet *)((ShotOwner *)this))->shots[i].rot);
-            Object_SetColorAlphaOnly(((ShotOwner *)this)->model, ((ShotSet *)((ShotOwner *)this))->shots[i].alpha, 0);
-            Object_RenderJObjEx(((ShotOwner *)this)->model, LinkedNode_GetField10_OrFallback(((ShotOwner *)this)->model, 0), 7);
-            LNode *n = LinkedNode_GetField10_OrFallback(((ShotOwner *)this)->model, 0);
-            Object_RenderJObjEx(((ShotOwner *)this)->model, n == 0 ? 0 : n->f8, 7);
-            for (int j = 0; j < ((ShotOwner *)this)->trailCount; j++) {
-                float f = ((ShotSet *)((ShotOwner *)this))->shots[i].trail[j].age / lbl_806D729C;
+        if (((ShotSet *)this)->shots[i].active) {
+            Object_SetJObjPositionVec(model, &((ShotSet *)this)->shots[i].pos);
+            Object_SetJObjRotationY(model, lbl_806D7298 * ((ShotSet *)this)->shots[i].rot);
+            Object_SetColorAlphaOnly(model, ((ShotSet *)this)->shots[i].alpha, 0);
+            Object_RenderJObjEx(model, LinkedNode_GetField10_OrFallback(model, 0), 7);
+            LNode *n = LinkedNode_GetField10_OrFallback(model, 0);
+            Object_RenderJObjEx(model, n == 0 ? 0 : n->f8, 7);
+            for (int j = 0; j < trailCount; j++) {
+                float f = ((ShotSet *)this)->shots[i].trail[j].age / lbl_806D729C;
                 float sc = lbl_806D72A0 - f;
-                Object_SetJObjPositionVec(((ShotOwner *)this)->trailModel, &((ShotSet *)((ShotOwner *)this))->shots[i].trail[j].pos);
-                Object_SetJObjScaleXYZ(((ShotOwner *)this)->trailModel, sc, sc, sc);
-                Object_SetColorAlphaOnly(((ShotOwner *)this)->trailModel, (lbl_806D72A4 - f) * ((ShotSet *)((ShotOwner *)this))->shots[i].alpha, 0);
-                Object_RenderJObjTree(((ShotOwner *)this)->trailModel, 7);
+                Object_SetJObjPositionVec(trailModel, &((ShotSet *)this)->shots[i].trail[j].pos);
+                Object_SetJObjScaleXYZ(trailModel, sc, sc, sc);
+                Object_SetColorAlphaOnly(trailModel, (lbl_806D72A4 - f) * ((ShotSet *)this)->shots[i].alpha, 0);
+                Object_RenderJObjTree(trailModel, 7);
             }
         }
     }

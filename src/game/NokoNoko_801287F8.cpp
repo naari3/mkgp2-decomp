@@ -17,7 +17,6 @@ void operator delete(void *p);
 #include "game/types/Trail.h"
 #include "game/types/Shot.h"
 #include "game/types/ShotSet.h"
-#include "game/types/ShotOwner.h"
 
 #include "game/types/ModelPair.h"
 
@@ -240,8 +239,6 @@ extern float lbl_80495A94[];
 void Object_DtorWithGXSync(void *o, int flag);
 void TimeTrial_Render(TimeTrialMode *self);
 TimeTrialMode *TimeTrial_Destroy(TimeTrialMode *self, short flag);
-void Draw__13clCGameDKCoinFv(ShotOwner *self);
-void Update__13clCGameDKCoinFv(ShotOwner *self);
 ModelPair *fn_8012A52C(ModelPair *self, short flag);
 
 #pragma section R ".extab_user"
@@ -682,8 +679,7 @@ struct IconSet {
     }
 };
 
-struct ShotVec {
-    float x, y, z;
+struct ShotVec : Vec3 {
     void Zero() { x = y = z = lbl_806D7070; }
 };
 struct CoinShotTrail { int age; ShotVec pos; };
@@ -751,7 +747,7 @@ struct clCGameDKCoin : clCGameCoinBase {
 
 
 
-static inline bool Trail_Spawn(Trail *t, float a, float b)
+static inline bool Trail_Spawn(CoinShotTrail *t, float a, float b)
 {
     if (t->age >= 0) {
         return false;
@@ -772,13 +768,13 @@ clCGameDKCoin::~clCGameDKCoin() {}
 
 void clCGameDKCoin::Update()
 {
-    Shot *s;
-    Trail *trails;
+    CoinShot *s;
+    CoinShotTrail *trails;
     int i;
     int j;
 
     for (i = 0; i < 6; i++) {
-        s = &((ShotSet *)this)->shots[i];
+        s = &shots[i];
         if (s->active) {
             trails = s->trail;
             s->pos.x += s->vel.x;
@@ -825,6 +821,8 @@ void clCGameDKCoin::Update()
     }
 }
 
+/* The shots still go through the ShotSet view: with shots[i] (or a CoinShot
+ * pointer) the trail alpha's fsubs and lfs swap f0/f1 (99.91%). */
 void clCGameDKCoin::Draw()
 {
     for (int i = 0; i < 6; i++) {
