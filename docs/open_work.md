@@ -158,6 +158,10 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
 - WarpAutoRun_Init without `scheduling 601`: plain stores, a `zero` local
   (const or not) and chained vel stores all put both `li r0` first (9-15
   lines).
+- ItemTrio_Init (clCSSceneAccolade): `h->parts[i]`, a `clCSModel *m`
+  local (assigned in the declaration or after) are 66 lines off; a
+  `clCSModel **p = h->parts` cursor is closest (32 lines: it starts at
+  h+4 and uses offset 0, the target keeps `h` and offset 4).
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
