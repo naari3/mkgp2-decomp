@@ -5,14 +5,13 @@
 
 /* ---- text sprite row ---- */
 
-/* 0x230-byte text sprite (ctor TexMgr_Init). */
-#include "game/types/TextSprite.h"
+#include "game/types/TextManager.h"
 
 extern "C" {
 void PtrVec_InsertFill(void *v, void *pos, int n, const void *val);
-void TexMgr_SetScale(TextSprite *t, float sx, float sy);
+void TexMgr_SetScale(TextManager *t, float sx, float sy);
 void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *list, TextSprite *t, int layer);
+void TextRenderer_Draw(void *list, TextManager *t, int layer);
 extern const float lbl_806DAEC0;
 extern const float lbl_806DAEC4;
 extern const float lbl_806DAEC8;
@@ -21,13 +20,13 @@ extern const float lbl_806DAED0;
 }
 
 /* FlowScene.h declares these on TextManager; same object. */
-static inline void SetText(TextSprite *t, const char *s) {
+static inline void SetText(TextManager *t, const char *s) {
     TexMgr_SetTexture((TextManager *)t, s);
 }
-static inline void SetPos(TextSprite *t, float x, float y) {
+static inline void SetPos(TextManager *t, float x, float y) {
     TexMgr_SetPos((TextManager *)t, x, y);
 }
-static inline void SetAlign(TextSprite *t, int mode) {
+static inline void SetAlign(TextManager *t, int mode) {
     TexMgr_SetAlign((TextManager *)t, mode);
 }
 
@@ -63,9 +62,9 @@ static inline unsigned int PackColor(unsigned char r, unsigned char g, unsigned 
 #include "game/types/TextRow.h"
 
 extern "C" void TextRow_SetAlpha(TextRow *row, unsigned char alpha) {
-    TextSprite *sprite;
+    TextManager *sprite;
     row->alpha = alpha;
-    for (TextSprite **it = row->sprites.begin(); it != row->sprites.end(); it++) {
+    for (TextManager **it = row->sprites.begin(); it != row->sprites.end(); it++) {
         unsigned char a;
         unsigned int color;
         sprite = *it;

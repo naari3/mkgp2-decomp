@@ -1,13 +1,13 @@
 #ifndef GAME_TYPES_TEXTROW_H
 #define GAME_TYPES_TEXTROW_H
 
-/* Declare before including (each user already does): PtrVec, TextSprite */
+/* Declare before including (each user already does): PtrVec, TextManager */
 
 struct TextRow {
-    PtrVec<TextSprite *> sprites;
+    PtrVec<TextManager *> sprites;
     int layer;
     int align;
-    int visible;
+    int font;  /* copied to each TextManager::font */
     unsigned char alpha;
     float x;
     float y;
