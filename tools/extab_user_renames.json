@@ -3898,12 +3898,6 @@
     "@103": "lbl_803C6EBC",
     "@102": "lbl_804EDF58"
   },
-  "src/game/ChallengeGoalCamera_dtor.c": {
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/ChallengeGoalCamera_Init.cpp": {
-    "__nw__FUl": "Alloc"
-  },
   "src/game/ChallengeDemoShell.cpp": {
     "__dt__11DemoTornadoFv": "VisualEffectHolder_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -11115,5 +11109,15 @@
     "@111": "@eti_80024884",
     "@136": "@etb_8000BEA0",
     "@137": "@eti_80024890"
+  },
+  "src/game/ChallengeGoalCamera.c": {
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@30": "@etb_8000BEB8",
+    "@31": "@eti_8002489C",
+    "@67": "@etb_8000BEC0",
+    "@68": "@eti_800248A8",
+    "@105": "@etb_8000BEC8",
+    "@106": "@eti_800248B4"
   }
 }
