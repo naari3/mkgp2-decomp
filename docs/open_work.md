@@ -227,6 +227,9 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
 - TireSprite_Draw vertices: `s->vx[i]` indexing with the two texcoords as
   named locals, as inline sums, through `uv[i * 2]`, or with the mark's own
   uOffset/vOffset order are 40-69 lines off.
+- AI_CalcLapSpeedBonus common table: the plain array, `&table[0]`,
+  `table + 0`, and a `[1][5]` declaration passed as `table[0]` all keep the
+  member offset as the load displacement (6 lines off).
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
