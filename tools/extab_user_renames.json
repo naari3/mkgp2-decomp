@@ -139,7 +139,7 @@
     "__dt__19PhysicsCollisionVecFv": "dtor_80036E40",
     "__dt__12CollisionVecFv": "dtor_80036E40",
     "__dt__23RivalAvoidanceCandidateFv": "dtor_801EECD8",
-    "__ct__21PhysicsCollisionShapeFii": "fn_802091BC",
+    "__ct__21PhysicsCollisionShapeFii": "__ct__15CollisionObjectFii",
     "__dt__21PhysicsCollisionShapeFv": "dtor_80209180",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
@@ -172,7 +172,7 @@
     "__dt__9AITornadoFv": "VisualEffectHolder_Dtor",
     "__ct__7AIAudioFPvUcUciPf": "KartAudioChannel_Init",
     "__dt__7AIAudioFv": "AudioChannel_DtorWithSeStop",
-    "__ct__7AIExtraFii": "fn_802091BC",
+    "__ct__7AIExtraFii": "__ct__15CollisionObjectFii",
     "__dt__7AIExtraFv": "dtor_80209180",
     "__ct__10AISteeringFP8AIDriverP9AITornado": "SteeringMgr_Init",
     "__dt__10AISteeringFv": "SteerMgr_dtor",
@@ -658,7 +658,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/ItemBox_8016CC04.cpp": {
+  "src/game/clKPBubble.cpp": {
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
     "PushTransform__9GXChannelFPA4_f": "GXChannel_PushTransform",
     "__dt__9GXChannelFv": "GXChannel_Dtor",
@@ -1177,7 +1177,7 @@
     "__ct__13Owned80052C48FiiPfiii": "KartDriver_New_Full",
     "__ct__13Owned80052CC4FiPvP13Owned80052D40fff": "KartMovement_Init",
     "__ct__13Owned80052D40FiUcUciPf": "KartAudioChannel_Init",
-    "__ct__8CarProbeFii": "fn_802091BC",
+    "__ct__8CarProbeFii": "__ct__15CollisionObjectFii",
     "__dt__12CarSubHolderFv": "dtor_800529A8",
     "__dt__16CarBlend4cHolderFv": "dtor_8005285C",
     "__dt__16CarState50HolderFv": "dtor_80052808",
@@ -1407,7 +1407,7 @@
     "__ct__12InputManagerFv": "InputManager_Init",
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
     "__ct__11PathManagerFPvP9CarObjectPvPfPfPf": "PathManager_Init",
-    "__ct__14ObjCollCheckerFv": "fn_802090A8",
+    "__ct__14ObjCollCheckerFv": "CollisionMgr_ctor",
     "__ct__7RIRivalFP11PathManageriPv": "RivalRun_RivalInit",
     "__ct__7RaceHudFP11PathManager": "HUD_Init",
     "__ct__13WeatherSystemFUc": "WeatherSystem_Init",
@@ -1720,6 +1720,7 @@
     "@248": "lbl_80328BF4"
   },
   "src/game/ShadowAreaMgr.cpp": {
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__dt__15ShadowAreaEntryFv": "dtor_800AA980",
     "__dt__14ShadowAreaEdgeFv": "ShadowAreaEdge_Dtor",
     "__ct__15ShadowAreaEntryFv": "ShadowAreaEntry_Ctor",
@@ -1727,7 +1728,7 @@
     "ms_instance__30teSingleton<15clShadowManager>": "g_shadowAreaMgr",
     "__vt__30teSingleton<15clShadowManager>": "ShadowAreaBase_vtable_80411E10",
     "__RTTI__30teSingleton<15clShadowManager>": "lbl_806CF248",
-    "__dt__14SAArchiveOwnerFv": "dtor_80080444",
+    "__dt__21VHolder<10clNormal3D>Fv": "dtor_80080444",
     "@125": "lbl_80328570",
     "@124": "lbl_80328580",
     "@149": "lbl_803285A0",
@@ -1938,7 +1939,7 @@
     "__ct__11JyugemuFlagFP8clCamera": "Jyugemu_Flag_Ctor",
     "__ct__18JyugemuReverseFlagFPv": "Jyugemu_ReverseFlag_Ctor",
     "__ct__14FinalLapBannerFPv": "FinalLapBanner_Init",
-    "__ct__14ObjCollCheckerFv": "fn_802090A8",
+    "__ct__14ObjCollCheckerFv": "CollisionMgr_ctor",
     "__ct__8AISystemFP11PathManagerP14ObjCollCheckeri": "AI_SystemInit",
     "__ct__7RaceHudFP11PathManager": "HUD_Init",
     "__ct__10ItemSelectFii": "ItemSelect_Init",
@@ -3119,7 +3120,7 @@
     "Add__12CollisionMgrFP15CollisionObjecti": "CollisionMgr_Add",
     "__dt__12CollisionMgrFv": "CollisionMgr_dtor",
     "__dt__6PtrVecFv": "PtrVec_dtor",
-    "__ct__12CollisionMgrFv": "fn_802090A8",
+    "__ct__12CollisionMgrFv": "CollisionMgr_ctor",
     "__ct__6PtrVecFv": "PtrVec_ctor",
     "__dl__FPv": "MemoryManager_TimedFree",
     "erase__6PtrVecFPP15CollisionObject": "PtrVec_erase",
@@ -4597,7 +4598,7 @@
     "@80": "@eti_800252A4",
     "@79": "@etb_8000DE74"
   },
-  "src/game/NokoNoko_801287F8.cpp": {
+  "src/game/clCGameDK.cpp": {
     "s_iconPos": "NkIconPositions",
     "s_lakituFile": "NkLakituFilename",
     "s_coinFile": "NkCoinFilename",
@@ -4616,7 +4617,7 @@
     "__ct__13WeatherSystemFUc": "WeatherSystem_Init",
     "__nw__FUl": "Alloc",
     "__dt__8NkVelVecFv": "dtor_80036E40",
-    "__dt__15clCGameCoinBaseFv": "dtor_8012A5AC",
+    "__dt__15clCGameCoinBaseFv": "__dt__15clCGameCoinBaseFv",
     "__RTTI__15clCGameCoinBase": "lbl_806CF560",
     "__RTTI__13clCGameDKCoin": "data_8048E200_data_806CF568",
     "CheckType__9clCGameDKFP11clJobRunner": "PrintTypeNames__9clCGameDKFv",
@@ -4641,7 +4642,7 @@
   "src/game/KartPreview_ctor.cpp": {
     "__ct__10KartTireFXFiiP4JObjP4JObjP4JObjP4JObj": "KartTireFX_Ctor"
   },
-  "src/game/CGameCoin_8012BF5C.cpp": {
+  "src/game/clCGameKP.cpp": {
     "@118": "@etb_8000C730",
     "@119": "@eti_80024A58",
     "@180": "@etb_8000C748",
@@ -4672,7 +4673,7 @@
     "__dt__9GXChannelFv": "GXChannel_Dtor",
     "Update__9clCGameKPFv": "CGameCoin_Update",
     "Draw__9clCGameKPFv": "CGameCoin_Draw",
-    "__dt__15clCGameCoinBaseFv": "dtor_8012A5AC",
+    "__dt__15clCGameCoinBaseFv": "__dt__15clCGameCoinBaseFv",
     "Update__13clCGameKPCoinFv": "CoinParticle_Update",
     "Draw__13clCGameKPCoinFv": "CoinParticle_Draw",
     "__ct__12InputManagerFv": "InputManager_Init",
@@ -4688,7 +4689,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/SuikaBall_801313D0.cpp": {
+  "src/game/clCGameMR.cpp": {
     "__ct__12InputManagerFv": "InputManager_Init",
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
     "__ct__3HUDFi": "HUD_Init",
@@ -4706,7 +4707,7 @@
     "__vt__15clCGameCoinBase": "extern:__vt__15clCGameCoinBase",
     "__RTTI__15clCGameCoinBase": "data_8048E200_data_806CF5E0",
     "__RTTI__13clCGameMRCoin": "data_8048E200_data_806CF5E8",
-    "__dt__15clCGameCoinBaseFv": "dtor_8012A5AC",
+    "__dt__15clCGameCoinBaseFv": "__dt__15clCGameCoinBaseFv",
     "@428": "lbl_80357A54",
     "@430": "lbl_80357A60",
     "@431": "extern:lbl_806D7278",
@@ -6583,7 +6584,7 @@
     "@138": "@etb_800084A0",
     "@139": "@eti_80021440"
   },
-  "src/game/TwoSubDtor_Pending_80064f58.cpp": {
+  "src/game/C7SpeedOwners_Dtor.cpp": {
     "__dt__13C7SpeedOwnersFv": "TwoSubDtor_Pending_80064f58",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@42": "@etb_80007F3C",
@@ -7065,7 +7066,7 @@
   "src/game/kartmove/KartMovement_CollisionUpdate.cpp": {
     "__dt__12CollisionVecFv": "dtor_80036E40"
   },
-  "src/game/mapobject/fn_8017A68C.cpp": {
+  "src/game/mapobject/SwitchList_Ctor.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@4": "global:lbl_80371E98",
@@ -7291,7 +7292,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/fn_80244524.cpp": {
+  "src/game/clMrrItem.cpp": {
     "Set__14clFloatCounterFffs": "Tween_Set",
     "Value__14clFloatCounterFv": "Tween_GetValue",
     "Value__12clIntCounterFv": "TweenI_GetValue",
@@ -7441,7 +7442,7 @@
     "__ct__10MetricSlotFv": "MetricsTable_DefaultSlotInit",
     "@5": "global:MetricsTable_Init_bss_805985A8"
   },
-  "src/game/auto_800A8F4C_block.c": {
+  "src/game/WarpZone_FindContainingOBB.c": {
     "__dt__12WarpZoneListFv": "dtor_800AA69C",
     "__ct__11WarpDashMgrFiUcUcUc": "WarpDashMgr_Init",
     "__ct__8WarpZoneFP8WarpNode": "WarpZone_CalcEdgeVectors",
@@ -7542,11 +7543,11 @@
     "@440": "@etb_80017B24",
     "@441": "@eti_800292B8"
   },
-  "src/game/CourseObjects_80138CE4.cpp": {
+  "src/game/CourseObjects_Activate.cpp": {
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
     "__dt__9GXChannelFv": "GXChannel_Dtor"
   },
-  "src/game/objview/fn_8018D82C.cpp": {
+  "src/game/objview/RainScreen_Ctor.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -9209,7 +9210,7 @@
     "@7": "@etb_80005F18",
     "@8": "@eti_8001FBC8"
   },
-  "src/game/dtor_80060024.cpp": {
+  "src/game/clItemBoxResponder_Dtor.cpp": {
     "__ct__18clItemBoxResponderFPf": "clItemBoxResponder_Ctor",
     "__RTTI__18clItemBoxResponder": "clItemBoxResponder_data_806CEEB8",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -9287,7 +9288,7 @@
     "__ct__11JyugemuFlagFP8clCamera": "Jyugemu_Flag_Ctor",
     "__ct__18JyugemuReverseFlagFPv": "Jyugemu_ReverseFlag_Ctor",
     "__ct__14FinalLapBannerFPv": "FinalLapBanner_Init",
-    "__ct__14ObjCollCheckerFv": "fn_802090A8",
+    "__ct__14ObjCollCheckerFv": "CollisionMgr_ctor",
     "__ct__8AISystemFP11PathManagerP14ObjCollCheckeri": "AI_SystemInit",
     "__ct__10ItemSelectFii": "ItemSelect_Init",
     "__ct__13WeatherSystemFUc": "WeatherSystem_Init",
@@ -9725,7 +9726,7 @@
     "__ct__11JyugemuFlagFP8clCamera": "Jyugemu_Flag_Ctor",
     "__ct__18JyugemuReverseFlagFPv": "Jyugemu_ReverseFlag_Ctor",
     "__ct__14FinalLapBannerFPv": "FinalLapBanner_Init",
-    "__ct__14ObjCollCheckerFv": "fn_802090A8",
+    "__ct__14ObjCollCheckerFv": "CollisionMgr_ctor",
     "__ct__5AI163FPvPvi": "AI_SystemInit",
     "__ct__10ItemSelectFii": "ItemSelect_Init",
     "__ct__8DemoRaceFPvPv": "DemoRace_Init",

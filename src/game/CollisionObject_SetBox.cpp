@@ -6,7 +6,7 @@ static inline void SetVector(Vec *dst, float x, float y, float z) {
     dst->z = z;
 }
 
-extern "C" void fn_802090F0(CollisionObject *o, const Vec *pos, const Vec *rot, float hx, float hy, float hz) {
+extern "C" void CollisionObject_SetBox(CollisionObject *o, const Vec *pos, const Vec *rot, float hx, float hy, float hz) {
     o->type = 1;
     o->half.x = hx;
     o->half.y = hy;

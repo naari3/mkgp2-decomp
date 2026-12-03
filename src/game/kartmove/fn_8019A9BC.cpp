@@ -77,7 +77,7 @@ static inline void SetAxisAngle(MovementQuat *q, const float *axis) {
     q->x = x*s; q->y = y*s; q->z = z*s;
 }
 
-extern "C" void fn_8019A9BC(MovementInit *k) {
+extern "C" void KartMovement_PitchUpAndLift(MovementInit *k) {
     Matrix44 rotation;
     MovementQuat q;
     Identity(&rotation);

@@ -27,7 +27,7 @@ extern char data_80491988_data_806CFBF8[];
 /* layout as declared in src/game/NokoNoko_Init.c */
 #include "game/types/SpawnRow.h"
 
-/* layout as declared in src/game/objview/fn_8018D82C.cpp */
+/* layout as declared in src/game/objview/RainScreen_Ctor.cpp */
 typedef struct TexWrap {
     float depth;            /* RainScreen_Update reads the object as float[4] */
     unsigned char s;

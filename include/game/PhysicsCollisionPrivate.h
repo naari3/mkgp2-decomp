@@ -68,7 +68,7 @@ float *CarObject_GetTransformMatrix(void *);
 void *CarObject_GetRenderObj(void *);
 void Mtx4x4_TransposeTo4x3(const void *, void *);
 void HSD_MtxGetRotation(const void *, void *);
-void fn_802090F0(PhysicsCollisionShape *, PhysicsPlainVec *, PhysicsPlainVec *, float, float, float);
+void CollisionObject_SetBox(PhysicsCollisionShape *, PhysicsPlainVec *, PhysicsPlainVec *, float, float, float);
 float CollisionTest_CalcPenetration(void *, PhysicsCollisionShape *, void *);
 void Vec3_Subtract(const void *, const void *, void *);
 void Vec3_Normalize(const void *, void *);

@@ -7,7 +7,7 @@ extern "C" {
 float CollisionTest_CalcPenetration(void *self, CollisionObject *a, CollisionObject *b);
 float Col_SphereBox(void *self, CollisionObject *a, CollisionObject *b);
 void CollisionTest_TestPair(void *self, CollisionObject *a, CollisionObject *b);
-void fn_80208E2C(void);
+void CollisionMgr_Render(void);
 }
 
 static inline float Col_sqrtf(float x) {

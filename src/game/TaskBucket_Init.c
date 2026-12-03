@@ -4,7 +4,7 @@ typedef struct Obj {
     int f_8;
 } Obj;
 
-Obj *fn_80241C08(Obj *obj) {
+Obj *TaskBucket_Init(Obj *obj) {
     obj->f_0 = 0;
     obj->f_4 = 0;
     obj->f_8 = 0;

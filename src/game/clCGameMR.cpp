@@ -248,7 +248,7 @@ void SetResourceLoadingFlag(int flag);
 extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
 void __dt__7clCGameFv(void *p, int flag);
-void fn_8012491C(void *p, int flag);
+void SuikaBallObj_Dtor(void *p, int flag);
 void WeatherSystem_Dtor(void *p, int flag);
 void HudManager_dtor(void *p, int flag);
 extern void *g_raceCamera;
@@ -1053,7 +1053,7 @@ clCGameMR::~clCGameMR()
         }
         CourseEnvironment_Dtor(self->environment, 1);
         HudManager_dtor(self->hud, 1);
-        fn_8012491C(self->m3C, 1);
+        SuikaBallObj_Dtor(self->m3C, 1);
         if (self->m40 != 0) {
             MemoryManager_TimedFree(self->m40);
         }

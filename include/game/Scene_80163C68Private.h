@@ -23,7 +23,7 @@ void CourseEnvironment_RenderObjects_Timed(void *);
 void Subsystem36c_DispatchPass2_Timed(void *);
 void Subsystem36c_DispatchPass4_Timed(void *);
 void AISystem_RenderAll(void *, int);
-void fn_80208E2C(void *);
+void CollisionMgr_Render(void *);
 void NoopRenderHook_Pending_80064d28();
 void *GetKartSlotKartVariant(int);
 void KartItem_TriggerStateAction(void *);
