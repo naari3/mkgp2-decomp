@@ -130,7 +130,7 @@ int g_spawnedKartCount = 8;
 unsigned char g_rendererGateFlag = 0x1;
 /* decl: u8 / unsigned char */
 unsigned char g_namCamFlag = 0x1;
-int lbl_806CF128 = -1;
+int g_courseObjectLap = -1;
 /* decl: int / unsigned int */
-int lbl_806CF12C = -1;
+int g_syncCupId = -1;
 

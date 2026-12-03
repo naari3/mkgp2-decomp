@@ -15,7 +15,7 @@ extern const Quad NokoNoko_Update_rodata_80377664;
 extern const Quad NokoNoko_Update_rodata_80377694;
 extern NokoKind *g_nokoNokoKindTables[];
 extern Vec g_nokonokoHitPos;
-extern const float NokoNoko_data_806CFBD8;
+extern const float g_nokoNokoSpeedScale;
 extern float g_nokonokoHitRadius;
 extern const float lbl_806D931C;
 extern const float lbl_806D9320;
@@ -83,9 +83,9 @@ void NokoNoko_Update(NokoNoko *self) {
         if (f >= lbl_806D9328) {
             self->yaw = f - lbl_806D9328;
         }
-        self->pos.x += NokoNoko_data_806CFBD8 * (self->speed * LookupSin(self->yaw));
+        self->pos.x += g_nokoNokoSpeedScale * (self->speed * LookupSin(self->yaw));
         self->pos.y -= lbl_806D931C;
-        self->pos.z += NokoNoko_data_806CFBD8 * (self->speed * LookupCos(self->yaw));
+        self->pos.z += g_nokoNokoSpeedScale * (self->speed * LookupCos(self->yaw));
         if (self->timer > 0) {
             self->timer--;
         }

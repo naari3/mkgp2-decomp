@@ -14,7 +14,7 @@ extern const float lbl_806D4E80;
 extern BackupData g_backupData;
 #define TACH_IDX (*(unsigned char *)&Tachometer_bss_806D1459)
 typedef struct TachResTable { int body[4]; int needle[4]; char pad20[0xE0 - 0x20]; int digit[4]; } TachResTable;
-#define TACH_RES (*(TachResTable *)Tachometer_data_80411E20)
+#define TACH_RES (*(TachResTable *)g_tachGlyphRes)
 #define TACH_ZERO (*(const float *)&lbl_806D4E68)
 
 C_REGION_END

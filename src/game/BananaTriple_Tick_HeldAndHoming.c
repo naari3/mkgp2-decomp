@@ -114,7 +114,7 @@ extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, bool fl
 
 extern int g_ccClass;
 extern unsigned char BananaTriple_Tick_HeldAndHoming_32to36_rodata_8032EFF0[];
-extern char BananaTriple_data_804211B0[][0xC0];
+extern char g_bananaTripleJointNames[][0xC0];
 extern const float lbl_806D5D90;
 extern const float lbl_806D5D94;
 extern const float lbl_806D5D98;
@@ -229,8 +229,8 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             ItemTracker_SetTrackPhase(self, 1);
             self->hitState = 1;
             self->sprite.castShadow = 1;
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, BananaTriple_data_804211B0[w->variant], 0x10, 0);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, BananaTriple_data_804211B0[w->variant] + 0x40, 0x10,
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant], 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant] + 0x40, 0x10,
                                                 1);
             ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
             w->u18.groundY = self->position.y - w->u18.groundY;

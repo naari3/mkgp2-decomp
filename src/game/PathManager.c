@@ -496,7 +496,7 @@ int PathManager_UpdateAll(UpdateManager *self)
     g_finalRacePosition = own->rank;
     g_bestLapTime = own->bestLap;
     g_totalRaceTime = own->totalTime;
-    lbl_806CF128 = node+1;
+    g_courseObjectLap = node+1;
     UpdateRankFeedback(self, own);
     return count;
 }

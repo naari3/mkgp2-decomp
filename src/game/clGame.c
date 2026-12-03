@@ -4842,7 +4842,7 @@ void PlayerData_Reset(void *, int);
 void *memset(void *, int, unsigned long);
 extern int g_ccClass, g_consecutiveWinsTier;
 extern int g_currentSceneState, g_gameMode, g_humanPlayerCount, g_kartVariant;
-extern int g_localPcbRole, g_timerModeEnabled, g_itemChoiceMode, lbl_806CF12C;
+extern int g_localPcbRole, g_timerModeEnabled, g_itemChoiceMode, g_syncCupId;
 extern unsigned char g_isCommHost, g_lakituStartAnimDone;
 extern signed char g_isPcbHost;
 extern unsigned char g_noCreditAtTitle, RaceContext_InitDefaults_bss_806D1259, lbl_806D1290;
@@ -4913,7 +4913,7 @@ clGame::clGame() {
     g_kartVariant = -1;
     g_humanPlayerCount = -1;
     g_consecutiveWinsTier = 0;
-    lbl_806CF12C = -1;
+    g_syncCupId = -1;
     memset(&g_playerData, 0, 0x1DC);
     PlayerData_Reset(&g_playerData, 1);
     TaPassword_Clear();
