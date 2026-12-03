@@ -32,25 +32,28 @@ template <class T> struct PtrVec : PtrVecBase<T> {
     void push_back(const T &v) { PtrVec_InsertFill(this, end(), 1, &v); }
 };
 
+/* The stadium effects the demo runs (sizes only; defined in clDNFlash.cpp,
+ * clDNLensflare.cpp, clDNStartCamera.cpp). Their base is clMapEffectParts,
+ * seen here without its inline destructor so the unit emits no copy. */
 struct DemoObj {
     virtual ~DemoObj();
     virtual void Update();
     virtual void Draw();
 };
 
-struct DemoObjA : DemoObj {
+struct clDNFlash : DemoObj {
     char pad[0x1300 - 4];
-    DemoObjA(HSD_JObj *joint);
+    clDNFlash(HSD_JObj *joint);
 };
 
-struct DemoObjB : DemoObj {
+struct clDNLensflare : DemoObj {
     char pad[0x14 - 4];
-    DemoObjB();
+    clDNLensflare();
 };
 
-struct DemoObjC : DemoObj {
+struct clDNStartCamera : DemoObj {
     char pad[0x158 - 4];
-    DemoObjC(HSD_JObj *joint);
+    clDNStartCamera(HSD_JObj *joint);
 };
 
 extern "C" {
@@ -137,9 +140,9 @@ clCGameDemoDN::clCGameDemoDN() {
     tornado = new DemoTornado(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
     joint = ResolveJointByName(normal, lbl_806D039C);
     g_playerRenderObj = driver;
-    objs.push_back(new DemoObjA(ResolveJointByName(normal, "DN_stadium_DNA_all_joint")));
-    objs.push_back(new DemoObjB);
-    objs.push_back(new DemoObjC(ResolveJointByName(normal, "DN_stadium_DNA_all_joint")));
+    objs.push_back(new clDNFlash(ResolveJointByName(normal, "DN_stadium_DNA_all_joint")));
+    objs.push_back(new clDNLensflare);
+    objs.push_back(new clDNStartCamera(ResolveJointByName(normal, "DN_stadium_DNA_all_joint")));
     ProcessSystemTick(0);
     DemoNormal *m = 0;
     for (int i = 0; i < 3; i++) {
