@@ -7603,7 +7603,7 @@
     "__ct__11TextManagerFv": "TexMgr_Init"
   },
   "src/game/FlowPanelUpdate.cpp": {
-    "__ct__11PanelSpriteFiii": "Sprite_InitWithAnim"
+    "__ct__6SpriteFiii": "Sprite_InitWithAnim"
   },
   "src/game/misc3d/Draw2D_SpriteAlpha.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -9993,7 +9993,7 @@
     "__dt__11TextManagerFv": "dtor_800869D0"
   },
   "src/game/FlowPanel_Open.cpp": {
-    "__ct__13FKPanelSpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },

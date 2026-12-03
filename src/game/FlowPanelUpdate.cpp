@@ -3,13 +3,13 @@ extern "C" {
 extern const float lbl_806DA1C0, lbl_806DA1C4, lbl_806DA1C8;
 extern const float lbl_806DA1E0, lbl_806DA1E4, lbl_806DA1E8, lbl_806DA1EC;
 extern const float lbl_806DA1F0, lbl_806DA1F4;
-unsigned char SpriteAnim_IsPlaying(PanelSprite *);
-void SpriteAnim_Release(PanelSprite *);
-void Sprite_SetupAnim(PanelSprite *, int, int, int);
-void Sprite_SetAnimTime(PanelSprite *, float);
-unsigned char Sprite_AdvanceAnim(PanelSprite *, float);
+unsigned char SpriteAnim_IsPlaying(Sprite *);
+void SpriteAnim_Release(Sprite *);
+void Sprite_SetupAnim(Sprite *, int, int, int);
+void Sprite_SetAnimTime(Sprite *, float);
+unsigned char Sprite_AdvanceAnim(Sprite *, float);
 void fn_801FE1D0();
-void FlowPanel_Open(FlowPanel *, int *);
+unsigned char FlowPanel_Open(FlowPanel *, const FlowPanelEntry *);
 }
 static inline void ClosePanel(FlowPanel *self) {
     if (self->state != 0 && self->state != 3) {
@@ -18,7 +18,7 @@ static inline void ClosePanel(FlowPanel *self) {
         self->alpha = 128;
         self->layout = -1;
         if (self->labelA) Sprite_SetupAnim(self->labelA, 15, 1, 0);
-        else self->labelA = new PanelSprite(15, 1, 0);
+        else self->labelA = new Sprite(15, 1, 0);
         Sprite_SetAnimTime(self->labelA, lbl_806DA1C4);
         self->labelA->layer = self->layer;
         for (int i = 0; i < 3; i++) {
@@ -77,17 +77,17 @@ extern "C" void FlowPanel_Update(FlowPanel *self, unsigned char pressed) {
             self->timer = 0;
             SpriteAnim_Release(self->labelA);
             if (self->queued == 1) {
-                FlowPanel_Open(self, &self->pendingResource0);
+                FlowPanel_Open(self, &self->pending);
                 self->layout = self->nextLayout;
                 self->nextLayout = -1;
                 self->queued = 0;
-                self->pendingResource0 = 0;
-                self->pendingResource1 = 0;
-                self->strings[0] = lbl_806DA1AC;
-                self->strings[1] = lbl_806DA1AC;
-                self->strings[2] = lbl_806DA1AC;
-                self->pendingMode = 0;
-                self->pendingState = -1;
+                self->pending.resource[0] = 0;
+                self->pending.resource[1] = 0;
+                self->pending.text[0] = lbl_806DA1AC;
+                self->pending.text[1] = lbl_806DA1AC;
+                self->pending.text[2] = lbl_806DA1AC;
+                self->pending.mode = 0;
+                self->pending.state = -1;
             }
         }
         break;

@@ -38,11 +38,11 @@ FlowPanel::FlowPanel() {
     }
     nextLayout = -1;
     queued = 0;
-    pendingResource0 = 0;
-    pendingResource1 = 0;
-    strings[0] = lbl_806DA1AC;
-    strings[1] = lbl_806DA1AC;
-    strings[2] = lbl_806DA1AC;
-    pendingMode = 0;
-    pendingState = -1;
+    pending.resource[0] = 0;
+    pending.resource[1] = 0;
+    pending.text[0] = lbl_806DA1AC;
+    pending.text[1] = lbl_806DA1AC;
+    pending.text[2] = lbl_806DA1AC;
+    pending.mode = 0;
+    pending.state = -1;
 }

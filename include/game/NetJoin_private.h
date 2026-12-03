@@ -56,14 +56,7 @@ struct TextSprite {
 
 #include "game/types/SyncWaiter.h"
 
-struct FlowPanel {
-    int state;
-    char pad04[0x1C];
-    unsigned char showBg;
-    unsigned char x21;
-    char pad22[0x46];
-    FlowPanel();
-};
+#include "game/types/FlowPanel.h"
 
 struct ChoicePanel {
     char pad00[0x10];

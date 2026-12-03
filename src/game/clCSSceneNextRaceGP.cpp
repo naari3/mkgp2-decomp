@@ -12,11 +12,7 @@ void operator delete(void *p) throw();
 
 #include "game/types/InputState.h"
 
-struct FlowPanel {
-    int state;
-    char pad04[0x64];
-    FlowPanel();
-};
+#include "game/types/FlowPanel.h"
 
 struct RankLog;
 
