@@ -171,71 +171,68 @@ SpriteHolder::~SpriteHolder() throw() {
 
 clCSSceneEnding::clTaskInterface::~clTaskInterface() {}
 
-int clCSSceneEnding::clTaskInterface::IsFinished() { return 1; }
+unsigned char clCSSceneEnding::clTaskInterface::IsFinished() { return 1; }
 
 void clCSSceneEnding::clTaskInterface::Update() {}
 
 void clCSSceneEnding::clTaskInterface::Draw() {}
 
-int clMessageTask::IsFinished() {
-    Obj8015E804 *o = reinterpret_cast<Obj8015E804 *>(this);
-    return o->mode;
+unsigned char clMessageTask::IsFinished() {
+    return done;
 }
 
 void clMessageTask::Draw() {
-    Obj8015E804 *o = reinterpret_cast<Obj8015E804 *>(this);
-    if (o->mode != 1) {
-        SpriteHandle_DrawOnce(o->sub, 3);
-        SpriteAnim_Draw(o->p6c);
+    if (done != 1) {
+        SpriteHandle_DrawOnce(&message, 3);
+        SpriteAnim_Draw(sprite.s);
     }
 }
 
 void clMessageTask::Update() {
-    ResultPartE608 *o = reinterpret_cast<ResultPartE608 *>(this);
     InputPlayer *pl;
-    if (o->done == 1) return;
+    if (done == 1) return;
     pl = InputMgr_GetPlayer(GetInputManager(), 0);
-    switch (o->phase) {
+    switch (phase) {
     case 0: {
-        float t = (float)o->timer / lbl_806D86A4;
+        float t = (float)timer / lbl_806D86A4;
         unsigned int c;
-        o->spr->alpha = t;
+        ((ResultPopupSprite *)sprite.s)->alpha = t;
         c = (0xFFFFFF00 | (unsigned char)((int)(lbl_806D86E8 * t)));
-        o->col[0] = c;
-        o->col[1] = c;
-        o->col[2] = c;
-        o->col[3] = c;
-        if (o->timer >= 30) {
-            o->timer = 0;
-            o->phase++;
+        message.colors[0] = c;
+        message.colors[1] = c;
+        message.colors[2] = c;
+        message.colors[3] = c;
+        if (timer >= 30) {
+            timer = 0;
+            phase++;
         }
         break;
     }
     case 1:
-        if (o->timer >= 600 || pl->GetPressed(0x2000) || pl->GetAccelerator() >= lbl_806D8790) {
-            o->timer = 0;
-            o->phase++;
+        if (timer >= 600 || pl->GetPressed(0x2000) || pl->GetAccelerator() >= lbl_806D8790) {
+            timer = 0;
+            phase++;
         }
         break;
     case 2: {
-        float t = lbl_806D8674 - (float)o->timer / lbl_806D86A4;
+        float t = lbl_806D8674 - (float)timer / lbl_806D86A4;
         unsigned int c;
-        o->spr->alpha = t;
+        ((ResultPopupSprite *)sprite.s)->alpha = t;
         c = (0xFFFFFF00 | (unsigned char)((int)(lbl_806D86E8 * t)));
-        o->col[0] = c;
-        o->col[1] = c;
-        o->col[2] = c;
-        o->col[3] = c;
-        if (o->timer >= 30) {
-            o->timer = 0;
-            o->done = 1;
-            o->phase++;
+        message.colors[0] = c;
+        message.colors[1] = c;
+        message.colors[2] = c;
+        message.colors[3] = c;
+        if (timer >= 30) {
+            timer = 0;
+            done = 1;
+            phase++;
         }
         break;
     }
     }
-    o->timer++;
-    Sprite_AdvanceAnim(o->spr, lbl_806D878C);
+    timer++;
+    Sprite_AdvanceAnim(sprite.s, lbl_806D878C);
 }
 
 clMessageTask::~clMessageTask() {
@@ -247,122 +244,118 @@ clMessageTask::~clMessageTask() {
 }
 
 void clAccoladeTask::Draw() {
-    Obj8015E48C *o = reinterpret_cast<Obj8015E48C *>(this);
     int i;
-    if (o->on) {
-        o->inner->v1C();
-        ConfettiField_Draw(o->p1c);
-        SpriteHandle_DrawOnce(o->res28, 0);
-        SpriteHandle_DrawOnce(o->res80, 7);
-        if (o->stage >= 3) SpriteAnim_Draw(o->p24);
+    if (drawPending) {
+        platform->Render();
+        ConfettiField_Draw(confetti);
+        SpriteHandle_DrawOnce(&dim, 0);
+        SpriteHandle_DrawOnce(&fade, 7);
+        if (stage >= 3) SpriteAnim_Draw(sprite);
         for (i = 0; i < 8; i++) SpriteHandle_DrawSingleLayer(i);
         HSD_StateInvalidate(-1);
-        o->on = 0;
+        drawPending = 0;
     }
 }
 
 void clAccoladeTask::Update() {
-    ResultPartBUpdate *o = reinterpret_cast<ResultPartBUpdate *>(this);
-    if (o->stage == 6) return;
-    if (!o->soundStarted) {
-        if (SoundMgr_Play(o->sound)) o->soundStarted = 1;
+    if (stage == 6) return;
+    if (!soundStarted) {
+        if (SoundMgr_Play(sound)) soundStarted = 1;
     }
     bool pressed = PopupInput_Get()->held == 1;
-    switch (o->stage) {
+    switch (stage) {
     case 0: {
-        unsigned int c = (unsigned char)(int)(lbl_806D86E8 * (lbl_806D8674 - o->timer / lbl_806D86A4));
-        o->fadeCol[0] = c;
-        o->fadeCol[1] = c;
-        o->fadeCol[2] = c;
-        o->fadeCol[3] = c;
-        if (o->timer >= lbl_806D86A4) {
-            o->timer = lbl_806D8678;
-            o->stage = 1;
+        unsigned int c = (unsigned char)(int)(lbl_806D86E8 * (lbl_806D8674 - timer / lbl_806D86A4));
+        fade.colors[0] = c;
+        fade.colors[1] = c;
+        fade.colors[2] = c;
+        fade.colors[3] = c;
+        if (timer >= lbl_806D86A4) {
+            timer = lbl_806D8678;
+            stage = 1;
         }
         break;
     }
     case 1:
-        if (o->timer >= lbl_806D8784 || (unsigned char)pressed) {
-            o->timer = lbl_806D8678;
-            o->stage = 2;
+        if (timer >= lbl_806D8784 || (unsigned char)pressed) {
+            timer = lbl_806D8678;
+            stage = 2;
         }
         break;
     case 2: {
-        unsigned int c = (unsigned char)(int)(lbl_806D8784 * (o->timer / lbl_806D86A4));
-        o->innerCol[0] = c;
-        o->innerCol[1] = c;
-        o->innerCol[2] = c;
-        o->innerCol[3] = c;
-        if (o->timer >= lbl_806D86A4) {
-            o->timer = lbl_806D8678;
-            o->stage = 3;
-            Sprite_SetAnimTime(o->sprite, lbl_806D8678);
+        unsigned int c = (unsigned char)(int)(lbl_806D8784 * (timer / lbl_806D86A4));
+        dim.colors[0] = c;
+        dim.colors[1] = c;
+        dim.colors[2] = c;
+        dim.colors[3] = c;
+        if (timer >= lbl_806D86A4) {
+            timer = lbl_806D8678;
+            stage = 3;
+            Sprite_SetAnimTime(sprite, lbl_806D8678);
         }
         break;
     }
     case 3:
-        if (!SpriteAnim_IsPlaying(o->sprite)) {
-            o->timer = lbl_806D8678;
-            o->stage = 4;
+        if (!SpriteAnim_IsPlaying(sprite)) {
+            timer = lbl_806D8678;
+            stage = 4;
         }
         break;
     case 4:
-        if (o->timer >= lbl_806D86F0 || (unsigned char)pressed == 1) {
-            o->timer = lbl_806D8678;
-            o->stage = 5;
+        if (timer >= lbl_806D86F0 || (unsigned char)pressed == 1) {
+            timer = lbl_806D8678;
+            stage = 5;
         }
         break;
     case 5: {
-        unsigned int c = (unsigned char)(int)(lbl_806D86E8 * (o->timer / lbl_806D8788));
-        o->fadeCol[0] = c;
-        o->fadeCol[1] = c;
-        o->fadeCol[2] = c;
-        o->fadeCol[3] = c;
-        if (o->timer >= lbl_806D8788) {
-            o->timer = lbl_806D8678;
-            o->stage = 6;
+        unsigned int c = (unsigned char)(int)(lbl_806D86E8 * (timer / lbl_806D8788));
+        fade.colors[0] = c;
+        fade.colors[1] = c;
+        fade.colors[2] = c;
+        fade.colors[3] = c;
+        if (timer >= lbl_806D8788) {
+            timer = lbl_806D8678;
+            stage = 6;
         }
         break;
     }
     }
-    o->timer += lbl_806D8674;
-    o->inner->v14();
-    ConfettiField_Update(o->p1c);
-    if (o->stage >= 3) Sprite_AdvanceAnim(o->sprite, lbl_806D878C);
-    if (!o->on) o->on = 1;
+    timer += lbl_806D8674;
+    platform->Update();
+    ConfettiField_Update(confetti);
+    if (stage >= 3) Sprite_AdvanceAnim(sprite, lbl_806D878C);
+    if (!drawPending) drawPending = 1;
 }
 
-int clAccoladeTask::IsFinished() {
-    Obj8015E1D4 *o = reinterpret_cast<Obj8015E1D4 *>(this);
-    return o->state == 6;
+unsigned char clAccoladeTask::IsFinished() {
+    return stage == 6;
 }
 
 clAccoladeTask::~clAccoladeTask() {
     Sprite_Destroy(sprite, 1);
-    ConfettiField_dtor(p1c, 1);
-    delete inner;
+    ConfettiField_dtor(confetti, 1);
+    delete platform;
     SpriteHandle_ResetAll();
 }
 
 void clStaffrollTask::Draw() {
-    ResultPartYD *o = reinterpret_cast<ResultPartYD *>(this);
-    if (o->active) {
-        RYBuf_Draw(o->buf);
+    if (drawPending) {
+        Fade_Draw(slides);
         SpriteHandle_DrawSingleLayer(0);
-        RYPair_Draw(o->pair);
+        ResultFlakes_Draw(flakes);
         SpriteHandle_DrawAllLayersThunk2();
-        RYKarts_Draw(o->karts);
-        SpriteHandle_DrawOnce(o->res90, 7);
+        KartSet_Draw(karts);
+        SpriteHandle_DrawOnce(&fadeQuad, 7);
         HSD_StateInvalidate(-1);
-        o->active = 0;
+        drawPending = 0;
     }
 }
 
 extern "C" {
-void RYPair_Update(RYPair *p) {
+void ResultFlakes_Update(ResultFlakes *p) {
     if (!p->stopped) {
         if (++p->timer >= p->interval) {
-            RYPair_Spawn(p);
+            ResultFlakes_Spawn(p);
             p->timer = 0;
             p->interval = rand() % 100 + 60;
         }
@@ -374,9 +367,9 @@ void RYPair_Update(RYPair *p) {
             p->e[i].y += p->e[i].vy;
             p->e[i].on++;
             if ((p->e[i].on & 3) == 0) {
-                RYEntry *entry = &p->e[i];
+                ResultStar *entry = &p->e[i];
                 for (int j = 0; j < 10; ++j) {
-                    RYSub *sub = &entry->subs[j];
+                    ResultSparkle *sub = &entry->subs[j];
                     if (sub->n < 0) {
                         sub->n = 0;
                         sub->x = (lbl_806D86EC * (float)(rand() % 70) + p->e[i].x) + lbl_806D8778;
@@ -386,8 +379,8 @@ void RYPair_Update(RYPair *p) {
                     }
                 }
             }
-            RYEntry_AdvanceSubs(&p->e[i]);
-            if (p->e[i].y >= lbl_806D8780) RYEntry_Reset(&p->e[i]);
+            ResultStar_AdvanceSparkles(&p->e[i]);
+            if (p->e[i].y >= lbl_806D8780) ResultStar_Reset(&p->e[i]);
         }
     }
 }
@@ -451,16 +444,16 @@ void clStaffrollTask::Update() {
             lim = lbl_806D86E4;
         }
         if ((wait += lbl_806D8674) > lim) {
-            Fade_Next(reinterpret_cast<ResultFadeV *>(buf));
+            Fade_Next(slides);
             wait = lbl_806D8678;
         }
-        Fade_Update(reinterpret_cast<ResultFadeV *>(buf));
+        Fade_Update(slides);
     }
-    if (lbl_806D86F0 == timer) reinterpret_cast<ResultKartSet *>(karts)->on = 1;
-    if (lbl_806D86F4 == timer) reinterpret_cast<ResultKartSet *>(karts)->on2 = 1;
-    KartSet_Update(reinterpret_cast<ResultKartSet *>(karts));
-    if (lbl_806D8710 == timer) reinterpret_cast<RYPair *>(pair)->stopped = 1;
-    RYPair_Update(reinterpret_cast<RYPair *>(pair));
+    if (lbl_806D86F0 == timer) karts->on = 1;
+    if (lbl_806D86F4 == timer) karts->on2 = 1;
+    KartSet_Update(karts);
+    if (lbl_806D8710 == timer) flakes->stopped = 1;
+    ResultFlakes_Update(flakes);
     {
         float base = lbl_806D8718 * (timer - lbl_806D871C) + lbl_806D8714;
         for (i = 0;; i++) {
@@ -475,17 +468,17 @@ void clStaffrollTask::Update() {
         }
     }
     if (lbl_806D8730 == timer) {
-        r38.c0 = -0x100;
-        r38.c1 = -0x100;
-        r38.c2 = -0x100;
-        r38.c3 = -0x100;
+        backdrop.colors[0] = -0x100;
+        backdrop.colors[1] = -0x100;
+        backdrop.colors[2] = -0x100;
+        backdrop.colors[3] = -0x100;
     }
     if (timer > lbl_806D8730) {
         a = lbl_806D8680 - Saturate_Double(lbl_806D8734 * (timer - lbl_806D8730), lbl_806D8678, lbl_806D8680);
         if (fade < lbl_806D8678 && timer - lbl_806D8730 - lbl_806D8738 >= lbl_806D8678) {
             fade = lbl_806D8678;
         }
-        if (mode != 0) {
+        if (region != 0) {
             Draw2D_SpriteAlpha(5, lbl_806D866C, lbl_806D873C + a, lbl_806D8674, 0xfc1, 0);
             Draw2D_SpriteAlpha(5, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674, 0xfc2, 0);
             Draw2D_SpriteAlpha(5, lbl_806D8744, lbl_806D8748 + a, lbl_806D8674, 0x2afc, 0);
@@ -506,24 +499,23 @@ void clStaffrollTask::Update() {
         if ((fade = fd + lbl_806D8674) > 30.0f) fade = 30.0f;
         fn_801678FC(0, lbl_806D8678, lbl_806D8678, lbl_806D8678, fade / lbl_806D86A4);
         c = (unsigned char)(int)(lbl_806D86E8 * (fade / lbl_806D86A4));
-        r90.c0 = c;
-        r90.c1 = c;
-        r90.c2 = c;
-        r90.c3 = c;
+        fadeQuad.colors[0] = c;
+        fadeQuad.colors[1] = c;
+        fadeQuad.colors[2] = c;
+        fadeQuad.colors[3] = c;
     }
-    if (!started) started = 1;
+    if (!drawPending) drawPending = 1;
 }
 #pragma pop
 
-int clStaffrollTask::IsFinished() {
-    Obj8015CD40 *o = reinterpret_cast<Obj8015CD40 *>(this);
-    if (o->a > lbl_806D86D8 || o->b >= lbl_806D86A4) return 1;
+unsigned char clStaffrollTask::IsFinished() {
+    if (timer > lbl_806D86D8 || fade >= lbl_806D86A4) return 1;
     return 0;
 }
 
 clStaffrollTask::~clStaffrollTask() {
-    delete pair;
-    if (buf) delete buf;
+    delete flakes;
+    delete slides;
     delete karts;
     SpriteHandle_ResetAll();
 }
@@ -540,51 +532,51 @@ void clCSSceneEnding::Destroy() {
 }
 
 clCSSceneEnding::~clCSSceneEnding() {
-    if (obj) delete obj;
+    if (task) delete task;
     if (clStream_IsPlaying(2)) clStream_stop(2);
 }
 
 clStaffrollTask::clStaffrollTask(int n) {
     SpriteHandle_ResetAll();
-    mode = Backup_GetRegion();
+    region = Backup_GetRegion();
     half = n / 2;
     idx = n;
     timer = lbl_806D8678;
-    started = 0;
+    drawPending = 0;
     x18 = 0;
     wait = lbl_806D8678;
     x20 = -1;
     x24 = lbl_806D8678;
     fade = lbl_806D8684;
-    karts = (ResultKarts *)new ResultKartSet;
-    buf = (char *)new ResultFade(half);
-    pair = (ResultPair *)new ResultFlakes;
-    r38.mode = 2;
-    r38.u = lbl_806D86BC;
-    r38.v = lbl_806D86C0;
-    r38.enable = 1;
-    r38.x = lbl_806D86C4;
-    r38.y = lbl_806D86C8;
-    r38.z = lbl_806D8674;
-    r38.c1 = 0;
-    r38.c2 = 0;
-    r38.c0 = 0xff;
-    r38.c3 = 0xff;
-    r90.mode = 2;
-    r90.u = lbl_806D867C;
-    r90.v = lbl_806D8680;
-    r90.enable = 1;
-    r90.x = lbl_806D866C;
-    r90.y = lbl_806D8670;
-    r90.z = lbl_806D8674;
-    r90.c0 = 0;
-    r90.c1 = 0;
-    r90.c2 = 0;
-    r90.c3 = 0;
+    karts = new ResultKartSet;
+    slides = new ResultFade(half);
+    flakes = new ResultFlakes;
+    backdrop.mode = 2;
+    backdrop.width = lbl_806D86BC;
+    backdrop.height = lbl_806D86C0;
+    backdrop.flag = 1;
+    backdrop.x = lbl_806D86C4;
+    backdrop.y = lbl_806D86C8;
+    backdrop.z = lbl_806D8674;
+    backdrop.colors[1] = 0;
+    backdrop.colors[2] = 0;
+    backdrop.colors[0] = 0xff;
+    backdrop.colors[3] = 0xff;
+    fadeQuad.mode = 2;
+    fadeQuad.width = lbl_806D867C;
+    fadeQuad.height = lbl_806D8680;
+    fadeQuad.flag = 1;
+    fadeQuad.x = lbl_806D866C;
+    fadeQuad.y = lbl_806D8670;
+    fadeQuad.z = lbl_806D8674;
+    fadeQuad.colors[0] = 0;
+    fadeQuad.colors[1] = 0;
+    fadeQuad.colors[2] = 0;
+    fadeQuad.colors[3] = 0;
     int i;
     for (i = 0; i < 13; i++) PreloadResource(lbl_806D8664[half] + i);
     for (i = 0x1da1; i <= 0x1de9; i++) PreloadResource(i);
-    if (mode == 2) {
+    if (region == 2) {
         PreloadResource(0x358);
         PreloadResource(0x359);
         PreloadResource(0x8d9);

@@ -180,26 +180,8 @@ extern void ConfettiField_Draw(void *p);
 extern void SpriteHandle_DrawSingleLayer(int i);
 }
 
-struct clCSSceneEnding : clSceneInterface {
-    struct clTaskInterface;
-    clCSSceneEnding(int c) {
-        cup = c;
-        xc = 0;
-        obj = 0;
-        g_cupId = 0;
-        if (cup < 0 || cup > 5) {
-            DebugPrintf("ERROR:csSceneEndeing  EndeingID is outside the range!!\n");
-            cup = 0;
-        }
-    }
-    virtual ~clCSSceneEnding();
-    virtual void Destroy();
-    virtual void Update();
-    virtual void Draw();
-    int cup;
-    int xc;
-    VObj *obj;
-};
+#define CLCSSCENEENDING_INLINE_CTOR
+#include "game/types/clCSSceneEnding.h"
 
 
 
@@ -238,18 +220,9 @@ struct ResultBuf2 : ResultBufMid {
 
 
 
-struct ResultInnerBase {
-    char pad[0x14];
-};
 
-struct ResultInner : ResultInnerBase {
-    virtual ~ResultInner();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-};
+
+
 
 extern "C" {
 extern void Sprite_Destroy(void *s, int flag);
@@ -257,23 +230,9 @@ extern void ConfettiField_dtor(void *p, int flag);
 extern void SpriteHandle_ResetAll(void);
 }
 
-struct clCSSceneEnding::clTaskInterface {
-    virtual ~clTaskInterface();
-    virtual void Update();
-    virtual void Draw();
-    virtual int IsFinished();
-};
 
-struct clAccoladeTask : clCSSceneEnding::clTaskInterface {
-    virtual ~clAccoladeTask();
-    virtual void Update();
-    virtual void Draw();
-    virtual int IsFinished();
-    char pad4[0x1c - 4];
-    void *p1c;
-    ResultInner *inner;
-    void *sprite;
-};
+
+
 
 
 
@@ -283,15 +242,7 @@ extern "C" void ClSound_Stop(int id);
 
 
 
-struct clMessageTask : clCSSceneEnding::clTaskInterface {
-    virtual ~clMessageTask();
-    virtual void Update();
-    virtual void Draw();
-    virtual int IsFinished();
-    int idx;
-    char pad8[0x6c - 8];
-    SpriteHolder spr;
-};
+
 
 
 
@@ -300,78 +251,15 @@ extern void LObjList_Destroy(void *l, int flag);
 extern void KartDriver_Dtor(void *k, int flag);
 }
 
-struct ResultPair {
-    char pad[0xc];
-    clCSModel *a;
-    clCSModel *b;
-    ~ResultPair() {
-        delete a;
-        delete b;
-    }
-};
 
-struct ResultKart {
-    void *driver;
-    ~ResultKart() { KartDriver_Dtor(driver, 1); }
-};
 
-struct ResultKarts {
-    VObj *obj;
-    void *lobj;
-    ResultKart *karts[13];
-    ~ResultKarts() {
-        int i;
-        delete obj;
-        LObjList_Destroy(lobj, 1);
-        for (i = 0; i < 13; i++) delete karts[i];
-    }
-};
 
-struct ResCtrlR {
-    ResCtrlR();
-    ~ResCtrlR() {}
-    int id;
-    int pad4;
-    int mode;
-    int padc;
-    unsigned char enable;
-    unsigned char pad11[3];
-    float x;
-    float y;
-    float z;
-    float u;
-    float v;
-    char pad28[0x34 - 0x28];
-    int c0;
-    int c1;
-    int c2;
-    int c3;
-    char pad44[0x58 - 0x44];
-};
 
-struct clStaffrollTask : clCSSceneEnding::clTaskInterface {
-    clStaffrollTask(int idx);
-    virtual ~clStaffrollTask();
-    virtual void Update();
-    virtual void Draw();
-    virtual int IsFinished();
-    int mode;
-    int half;
-    int idx;
-    float timer;
-    unsigned char started;
-    char pad15[3];
-    int x18;
-    float wait;
-    int x20;
-    float x24;
-    float fade;
-    ResultKarts *karts;
-    char *buf;
-    ResultPair *pair;
-    ResCtrlR r38;
-    ResCtrlR r90;
-};
+
+
+#include "game/types/ResCtrl.h"
+
+
 
 
 
@@ -452,22 +340,9 @@ struct clCSPartsGetTitle : clCTaskInterface {
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 
-struct ResultPartE608Sprite {
-    char pad[0x20];
-    float alpha;
-};
 
-struct ResultPartE608 {
-    void *vt;
-    int idx;
-    int timer;
-    int phase;
-    unsigned char done;
-    char pad11[0x48 - 0x11];
-    unsigned int col[4];
-    char pad58[0x6c - 0x58];
-    ResultPartE608Sprite *spr;
-};
+
+
 
 extern "C" {
 extern void *GetInputManager(void);
@@ -505,27 +380,13 @@ extern const float lbl_806D86A4;
 extern const float lbl_806D86D8;
 
 
-typedef struct {
-    char pad0[0x10];
-    float a;
-    char pad14[0x28 - 0x14];
-    float b;
-} Obj8015CD40;
 
 
-typedef struct {
-    char pad0[0x10];
-    int state;
-} Obj8015E1D4;
 
 
-typedef struct {
-    char pad0[0x10];
-    unsigned char mode;
-    char pad11[3];
-    char sub[0x6c - 0x14];
-    void *p6c;
-} Obj8015E804;
+
+
+
 
 
 
@@ -540,18 +401,7 @@ clSceneInterface *clCSSceneGetTitle_Create(void) ;
 
 clSceneInterface *clCSSceneEnding_Create(int cup) ;
 
-typedef struct {
-    char pad0[0x10];
-    int stage;
-    char pad14[4];
-    unsigned char on;
-    char pad19[3];
-    void *p1c;
-    ResultInner *inner;
-    void *p24;
-    char res28[0x80 - 0x28];
-    char res80[4];
-} Obj8015E48C;
+
 
 
 extern void SpritePairOwner_Draw(void *p);
@@ -565,8 +415,8 @@ extern void fn_801678FC(int mode, float r, float g, float b, float a);
 
 
 
-extern void ResCtrl_Clear(ResCtrlR *r);
-extern void SpriteHandle_DrawOnce_r(ResCtrlR *r, int n);
+extern void ResCtrl_Clear(ResCtrl *r);
+extern void SpriteHandle_DrawOnce_r(ResCtrl *r, int n);
 extern const float lbl_806D87CC;
 extern const float lbl_806D87D0;
 extern const float lbl_806D87D4;
@@ -653,33 +503,24 @@ void ChoicePanel_RefreshLayout(ChoicePanel *o) ;
 
 }
 
-struct RYScene {
-    virtual ~RYScene();
+struct ResultScene3D {
+    virtual ~ResultScene3D();
     virtual unsigned char v0C();
     virtual void v10();
 };
 
-struct RYKart {
-    void *driver;
-    int x4;
-    float z;
-};
 
-struct RYKarts {
-    RYScene *scene;
-    void *lobj;
-    RYKart *karts[13];
-    unsigned char on;
-};
 
-struct RYSub {
+
+
+struct ResultSparkle {
     int n;
     float x;
     float y;
     float z;
 };
 
-struct RYEntry {
+struct ResultStar {
     int on;
     float x;
     float y;
@@ -689,30 +530,26 @@ struct RYEntry {
     float rz;
     float scale;
     float vx, vy, vz;
-    RYSub subs[10];
+    ResultSparkle subs[10];
 };
 
-struct RYPair {
-    unsigned char stopped;
-    char pad1[3];
+/* The shooting stars of the staff roll: up to three stars (model a), each
+ * trailing sparkles (model b). */
+struct ResultFlakes {
+    unsigned char stopped;  /* no new stars */
     int timer;
-    int interval;
+    int interval;           /* frames until the next star */
     clCSModel *a;
     clCSModel *b;
-    RYEntry e[3];
+    ResultStar e[3];
+    ResultFlakes();
+    ~ResultFlakes() {
+        delete a;
+        delete b;
+    }
 };
 
-struct ResultPartYD {
-    void *vt;
-    char pad4[0x14 - 4];
-    unsigned char active;
-    char pad15[0x2c - 0x15];
-    RYKarts *karts;
-    char *buf;
-    RYPair *pair;
-    char pad38[0x90 - 0x38];
-    char res90[1];
-};
+
 
 extern "C" {
 extern void clCSModel_SetScreenPos(clCSModel *p, float x, float y);
@@ -721,12 +558,12 @@ extern void clCSModel_SetAlpha(clCSModel *p, float a);
 extern void clCSModel_SetScale(clCSModel *p, float x, float y, float z);
 extern void clCSModel_SetRotation(clCSModel *p, float x, float y, float z);
 extern void SpriteHandle_DrawAllLayersThunk2(void);
-extern void SetCourseScene3D(RYScene *s);
+extern void SetCourseScene3D(ResultScene3D *s);
 extern void LObjList_ApplyForCObj(void *l);
-extern void CObj_DebugVizPathFlush(RYScene *s);
+extern void CObj_DebugVizPathFlush(ResultScene3D *s);
 extern void KartDriver_RenderTimed(void *d, int a, int b);
 
-static inline void RYEntry_Draw(RYPair *p, RYEntry *e) {
+static inline void ResultStar_Draw(ResultFlakes *p, ResultStar *e) {
         if (e->on >= 0) {
             int j;
             float sc;
@@ -749,34 +586,13 @@ static inline void RYEntry_Draw(RYPair *p, RYEntry *e) {
         }
 }
 
-static inline void RYPair_Draw(RYPair *p) {
+static inline void ResultFlakes_Draw(ResultFlakes *p) {
     int i;
-    for (i = 0; i < 3; i++) RYEntry_Draw(p, &p->e[i]);
+    for (i = 0; i < 3; i++) ResultStar_Draw(p, &p->e[i]);
 }
 
-static inline void RYKarts_Draw(RYKarts *k) {
-    if (k->on) {
-        SetCourseScene3D(k->scene);
-        if (k->scene->v0C()) {
-            int i;
-            LObjList_ApplyForCObj(k->lobj);
-            CObj_DebugVizPathFlush(k->scene);
-            for (i = 0; i < 13; i++) {
-                RYKart *kt = k->karts[i];
-                if (!(kt->z < -70.0f || kt->z > 70.0f)) {
-                    KartDriver_RenderTimed(kt->driver, 0, 1);
-                }
-            }
-            k->scene->v10();
-        }
-        SetCourseScene3D(0);
-    }
-}
 
-static inline void RYBuf_Draw(char *buf) {
-    SpriteHandle_DrawOnce(buf + 0x58, 0);
-    SpriteHandle_DrawOnce(buf, 0);
-}
+
 
 
 }
@@ -881,7 +697,7 @@ extern const char *get_title_name(void *, int, unsigned char, int, int);
 extern const char *get_title_name_global(void *);
 extern void SpriteGroup_CreateOrInit(void **, const char *, int, float, float);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *, int, int);
-extern void *SpriteHandle_CreateDefault(ResCtrlR *, int);
+extern void *SpriteHandle_CreateDefault(ResCtrl *, int);
 extern void SpriteHandle_SetActiveFlag(void *, int);
 extern void SpriteHandle_SetPos(void *, float, float);
 extern void SpriteHandle_RecomputeCull(void *);
@@ -980,30 +796,30 @@ extern "C" {
 extern int rand(void);
 extern const float lbl_806D86EC, lbl_806D8770, lbl_806D8774, lbl_806D8778, lbl_806D877C, lbl_806D8780;
 
-static inline void RYSub_Reset(RYSub *sub) {
+static inline void ResultSparkle_Reset(ResultSparkle *sub) {
     sub->n = -1;
     sub->x = sub->y = sub->z = lbl_806D8678;
 }
 
-static inline void RYEntry_Reset(RYEntry *entry) {
+static inline void ResultStar_Reset(ResultStar *entry) {
     entry->on = -1;
     entry->x = entry->y = entry->z = lbl_806D8678;
     entry->rx = entry->ry = entry->rz = lbl_806D8678;
     entry->vx = entry->vy = entry->vz = lbl_806D8678;
     entry->scale = lbl_806D8674;
-    for (int j = 0; j < 10; ++j) RYSub_Reset(&entry->subs[j]);
+    for (int j = 0; j < 10; ++j) ResultSparkle_Reset(&entry->subs[j]);
 }
 
-static inline void RYEntry_AdvanceSubs(RYEntry *entry) {
+static inline void ResultStar_AdvanceSparkles(ResultStar *entry) {
     for (int j = 0; j < 10; ++j) {
-        RYSub *sub = &entry->subs[j];
+        ResultSparkle *sub = &entry->subs[j];
         if (sub->n >= 0) {
-            if (++sub->n >= 15) RYSub_Reset(sub);
+            if (++sub->n >= 15) ResultSparkle_Reset(sub);
         }
     }
 }
 
-static inline void RYPair_Spawn(RYPair *p) {
+static inline void ResultFlakes_Spawn(ResultFlakes *p) {
     for (int i = 0; i < 3; ++i) {
         if (p->e[i].on < 0) {
             p->e[i].on = 0;
@@ -1017,7 +833,7 @@ static inline void RYPair_Spawn(RYPair *p) {
     }
 }
 
-void RYPair_Update(RYPair *p) ;
+void ResultFlakes_Update(ResultFlakes *p) ;
 }
 
 extern "C" {
@@ -1050,8 +866,8 @@ extern void PSMTXIdentity(float m[3][4]);
 extern void PSMTXConcat(float a[3][4], float b[3][4], float ab[3][4]);
 extern void PSMTXRotRad(float m[3][4], char axis, float rad);
 extern void PSMTXTrans(float m[3][4], float x, float y, float z);
-extern void CObj_LoadIntoGX(VObj *cam, ResultVec *v);
-extern void CObj_ApplyViewport(VObj *cam, ResultVec *v);
+extern void CObj_LoadIntoGX(ResultScene3D *cam, ResultVec *v);
+extern void CObj_ApplyViewport(ResultScene3D *cam, ResultVec *v);
 extern void ProcessSystemTick(int);
 extern int Backup_GetRegion(void);
 extern void clCSModel_SetScreenScale(clCSModel *f, float a, float b);
@@ -1090,6 +906,7 @@ struct ResultKartSlot {
         PSMTXTrans(t, lbl_806D8698, lbl_806D8698, lbl_806D869C);
         PSMTXConcat(t, m, out);
     }
+    ~ResultKartSlot() { KartDriver_Dtor(driver, 1); }
     ResultDriver *driver;
     int id;
     float x;
@@ -1125,7 +942,7 @@ struct ResultKartSet {
     ResultKartSet() {
         int i;
         ResultVec v;
-        cam = (VObj *)new ResultCam("cone.dat");
+        cam = (ResultScene3D *)new ResultCam("cone.dat");
         model = new ResultModel("cone.dat", 0);
         on = 0;
         on2 = 0;
@@ -1140,41 +957,73 @@ struct ResultKartSet {
             ProcessSystemTick(0);
         }
     }
-    VObj *cam;
+    ~ResultKartSet() {
+        int i;
+        delete cam;
+        LObjList_Destroy(model, 1);
+        for (i = 0; i < 13; i++) delete karts[i];
+    }
+    ResultScene3D *cam;
     void *model;
     ResultKartSlot *karts[13];
-    unsigned char on;
-    unsigned char on2;
+    unsigned char on;   /* draw the karts */
+    unsigned char on2;  /* stop wrapping them round */
 };
+static inline void KartSet_Draw(ResultKartSet *k) {
+    if (k->on) {
+        SetCourseScene3D(k->cam);
+        if (k->cam->v0C()) {
+            int i;
+            LObjList_ApplyForCObj(k->model);
+            CObj_DebugVizPathFlush(k->cam);
+            for (i = 0; i < 13; i++) {
+                ResultKartSlot *kt = k->karts[i];
+                if (!(kt->x < -70.0f || kt->x > 70.0f)) {
+                    KartDriver_RenderTimed(kt->driver, 0, 1);
+                }
+            }
+            k->cam->v10();
+        }
+        SetCourseScene3D(0);
+    }
+}
+
 
 struct ResultFade {
     ResultFade(int h) {
-        xb0 = 0;
-        xb4 = 0;
-        xb8 = 0;
+        timer = 0;
+        state = 0;
+        step = 0;
         half = h;
-        a.enable = 1;
+        a.flag = 1;
         a.x = lbl_806D86AC;
         a.y = lbl_806D86B0;
         a.z = lbl_806D8674;
-        a.c0 = -0x100;
-        a.c1 = -0x100;
-        a.c2 = -0x100;
-        a.c3 = -0x100;
-        b.enable = 1;
+        a.colors[0] = -0x100;
+        a.colors[1] = -0x100;
+        a.colors[2] = -0x100;
+        a.colors[3] = -0x100;
+        b.flag = 1;
         b.x = lbl_806D86AC;
         b.y = lbl_806D86B0;
         b.z = lbl_806D8674;
-        b.c0 = -0x100;
-        b.c1 = -0x100;
-        b.c2 = -0x100;
-        b.c3 = -0x100;
+        b.colors[0] = -0x100;
+        b.colors[1] = -0x100;
+        b.colors[2] = -0x100;
+        b.colors[3] = -0x100;
     }
-    ResCtrlR a;
-    ResCtrlR b;
-    int xb0, xb4, xb8;
+    ResCtrl a;  /* the picture fading in */
+    ResCtrl b;  /* the one fading out */
+    int timer;
+    int state;  /* 1 while crossfading */
+    int step;   /* next picture */
     int half;
 };
+
+static inline void Fade_Draw(ResultFade *f) {
+    SpriteHandle_DrawOnce(&f->b, 0);
+    SpriteHandle_DrawOnce(&f->a, 0);
+}
 
 
 static inline void Flake_SetPos(clCSModel *f, const ResultVec &v) {
@@ -1182,63 +1031,27 @@ static inline void Flake_SetPos(clCSModel *f, const ResultVec &v) {
 }
 
 
-struct ResultFlakes : RYPair {
-    ResultFlakes() {
-        int i;
-        stopped = 0;
-        timer = 0;
-        interval = 0x78;
-        a = new clCSModel((void *)"it_l_00_star.dat", 1);
-        b = new clCSModel((void *)"k_kira13.dat", 1);
-        clCSModel_SetScreenScale(a, lbl_806D8678, lbl_806D8674);
-        { const ResultVec *v = (const ResultVec *)lbl_803686EC; clCSModel_SetPos(a, lbl_803686EC[0], v->y, v->z); }
-        clCSModel_SetScale(a, lbl_806D86B4, lbl_806D86B4, lbl_806D86B4);
-        clCSModel_SetScreenScale(b, lbl_806D8678, lbl_806D8674);
-        { const ResultVec *v = (const ResultVec *)lbl_803686F8; clCSModel_SetPos(b, lbl_803686F8[0], v->y, v->z); }
-        clCSModel_SetScale(b, lbl_806D86B8, lbl_806D86B8, lbl_806D86B8);
-        for (i = 0; i < 3; i++) RYEntry_Reset(&e[i]);
-    }
-};
+inline ResultFlakes::ResultFlakes() {
+    int i;
+    stopped = 0;
+    timer = 0;
+    interval = 0x78;
+    a = new clCSModel((void *)"it_l_00_star.dat", 1);
+    b = new clCSModel((void *)"k_kira13.dat", 1);
+    clCSModel_SetScreenScale(a, lbl_806D8678, lbl_806D8674);
+    { const ResultVec *v = (const ResultVec *)lbl_803686EC; clCSModel_SetPos(a, lbl_803686EC[0], v->y, v->z); }
+    clCSModel_SetScale(a, lbl_806D86B4, lbl_806D86B4, lbl_806D86B4);
+    clCSModel_SetScreenScale(b, lbl_806D8678, lbl_806D8674);
+    { const ResultVec *v = (const ResultVec *)lbl_803686F8; clCSModel_SetPos(b, lbl_803686F8[0], v->y, v->z); }
+    clCSModel_SetScale(b, lbl_806D86B8, lbl_806D86B8, lbl_806D86B8);
+    for (i = 0; i < 3; i++) ResultStar_Reset(&e[i]);
+}
 
 
 
-struct ResultFadeV {
-    int idA;
-    char pad04[0x2c - 0x04];
-    float sx, sy;
-    unsigned int colA[4];
-    char pad44[0x58 - 0x44];
-    int idB;
-    char pad5c[0x8c - 0x5c];
-    unsigned int colB[4];
-    char pad9c[0xb0 - 0x9c];
-    int timer;
-    int state;
-    int step;
-    int half;
-};
 
-struct ResultPartYU {
-    void *vt;
-    int mode;
-    int half;
-    int idx;
-    float timer;
-    unsigned char started;
-    char pad15[3];
-    int x18;
-    float wait;
-    int x20;
-    float x24;
-    float fade;
-    ResultKartSet *karts;
-    ResultFadeV *fadeObj;
-    RYPair *pair;
-    char pad38[0x6c - 0x38];
-    unsigned int colA[4];
-    char pad7c[0xc4 - 0x7c];
-    unsigned int colB[4];
-};
+
+
 
 extern "C" {
 extern void KartDriver_TriggerSlotC3Action(ResultDriver *d, float t);
@@ -1314,23 +1127,23 @@ static inline void KartSet_Update(ResultKartSet *ks) {
     }
 }
 
-static inline void Fade_Next(ResultFadeV *f) {
+static inline void Fade_Next(ResultFade *f) {
     if (f->half == 0 && f->step == 1) f->step++;
     f->timer = 0;
     f->state = 1;
-    f->idB = f->idA;
-    f->colB[0] = -1;
-    f->colB[1] = -1;
-    f->colB[2] = -1;
-    f->colB[3] = -1;
-    f->colA[0] = -0x100;
-    f->colA[1] = -0x100;
-    f->colA[2] = -0x100;
-    f->colA[3] = -0x100;
+    f->b.resId = f->a.resId;
+    f->b.colors[0] = -1;
+    f->b.colors[1] = -1;
+    f->b.colors[2] = -1;
+    f->b.colors[3] = -1;
+    f->a.colors[0] = -0x100;
+    f->a.colors[1] = -0x100;
+    f->a.colors[2] = -0x100;
+    f->a.colors[3] = -0x100;
     if (f->step >= 13) {
-        f->idA = 0x1ecd;
+        f->a.resId = 0x1ecd;
     } else {
-        f->idA = f->step++ + lbl_806D8664[f->half];
+        f->a.resId = f->step++ + lbl_806D8664[f->half];
     }
 }
 
@@ -1342,15 +1155,15 @@ static inline void Col_SetAlpha(unsigned int *col, int a) {
     col[3] = c;
 }
 
-static inline void Fade_Update(ResultFadeV *f) {
+static inline void Fade_Update(ResultFade *f) {
     if (f->state == 1) {
         float t = (float)f->timer / lbl_806D86A4;
         int a = (int)(lbl_806D86E8 * t);
         float sc = lbl_806D86EC * (lbl_806D8674 - t) + lbl_806D8674;
-        f->sx = sc;
-        f->sy = sc;
-        Col_SetAlpha(f->colA, a);
-        Col_SetAlpha(f->colB, 0xff - a);
+        f->a.scaleX = sc;
+        f->a.scaleY = sc;
+        Col_SetAlpha(f->a.colors, a);
+        Col_SetAlpha(f->b.colors, 0xff - a);
         if ((float)f->timer >= lbl_806D86A4) f->state = 2;
         f->timer++;
     }

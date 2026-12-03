@@ -10470,14 +10470,11 @@ triforce/jvsio_access.c:
 	.text       start:0x80285778 end:0x802857E0
 
 triforce/dvdlow.c:
-	.text       start:0x802857E0 end:0x8028625C
+	.text       start:0x802857E0 end:0x80286314
 	.data       start:0x804F56E8 end:0x804F5718
 	.bss        start:0x806834F0 end:0x806835C0
 	.sdata      start:0x806D0C08 end:0x806D0C10
 	.sbss       start:0x806D1DB0 end:0x806D1E08
-
-triforce/dvdlow_nm1.c:
-	.text       start:0x8028625C end:0x80286314
 
 triforce/dikey.c:
 	.text       start:0x80286314 end:0x802867B0
@@ -10486,10 +10483,7 @@ triforce/dikey.c:
 	.sbss       start:0x806D1E08 end:0x806D1E28
 
 triforce/random.c:
-	.text       start:0x802867B0 end:0x802867B8
-
-triforce/random_nm1.c:
-	.text       start:0x802867B8 end:0x80286934
+	.text       start:0x802867B0 end:0x80286934
 	.sdata      start:0x806D0C18 end:0x806D0C20
 
 triforce/dvdcmd.c:
@@ -10537,16 +10531,7 @@ triforce/ambackup_nm3.c:
 	.text       start:0x80288BCC end:0x80288CC8
 
 triforce/amcoin.c:
-	.text       start:0x80288CC8 end:0x802895E4
-
-triforce/amcoin_nm1.c:
-	.text       start:0x802895E4 end:0x80289A90
-
-triforce/amcoin_tail.c:
-	.text       start:0x80289A90 end:0x8028A3EC
-
-triforce/amcoin_nm2.c:
-	.text       start:0x8028A3EC end:0x8028A598
+	.text       start:0x80288CC8 end:0x8028A598
 
 triforce/amjvs.c:
 	.text       start:0x8028A598 end:0x8028C158
@@ -10556,27 +10541,12 @@ triforce/amjvs.c:
 	.sbss       start:0x806D1E30 end:0x806D1E40
 
 triforce/amnet.c:
-	.text       start:0x8028C158 end:0x8028C1B8
-
-triforce/amnet_nm3.c:
-	.text       start:0x8028C1B8 end:0x8028D3E4
+	.text       start:0x8028C158 end:0x8028F45C
+	.rodata     start:0x803F2798 end:0x803F2880
 	.data       start:0x804F5800 end:0x804F5828
 	.bss        start:0x806937C0 end:0x80699218
 	.sbss       start:0x806D1E40 end:0x806D1E48
-
-triforce/amnet_io_exact.c:
-	.text       start:0x8028D3E4 end:0x8028D8CC
-
-triforce/amnet_setup_nm.c:
-	.text       start:0x8028D8CC end:0x8028EAA8
-	.rodata     start:0x803F2798 end:0x803F2880
 	.sdata2     start:0x806DC930 end:0x806DC940
-
-triforce/amnet_reset.c:
-	.text       start:0x8028EAA8 end:0x8028EF74
-
-triforce/amnet_init.c:
-	.text       start:0x8028EF74 end:0x8028F45C
 
 triforce/amsock.c:
 	.text       start:0x8028F45C end:0x80290ED8

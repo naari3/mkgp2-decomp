@@ -1210,9 +1210,6 @@ return 1;
 /* ==== game/KartReaction.c (0x80040c24) ==== */
 typedef unsigned char u8;
 typedef int s32;
-struct Accessory_p5;
-struct DriverTail_p5;
-struct EffectState_p5;
 typedef struct Quat {
 float x;
 float y;
@@ -1246,19 +1243,22 @@ void *desc;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p5;
 typedef struct KartDriverView KartDriverView;
+/* The C view of KartDriver (game/types/KartDriver.h). Its Normal3D, Accessory,
+ * EffectState, DriverTail and TireFX pointers are void * here: those are C++
+ * types the later C++ part defines, and a tag first declared in C mode cannot
+ * be defined there. */
 struct KartDriverView {
-struct Normal3D_p5 *model;
-struct Normal3D_p5 *lodMid;
-struct Normal3D_p5 *lodFar;
-struct Normal3D_p5 *driver;
-struct Normal3D_p5 *animation;
-struct Normal3D_p5 *other;
-struct Normal3D_p5 *obj18;
-struct Normal3D_p5 *accessory;
-struct Normal3D_p5 *extra;
-struct Normal3D_p5 *parts[49];
+void *model;
+void *lodMid;
+void *lodFar;
+void *driver;
+void *animation;
+void *other;
+void *obj18;
+void *accessory;
+void *extra;
+void *parts[49];
 struct HSD_JObj *wheel[4];
 void *ground[4];
 void *joint108;
@@ -1312,7 +1312,7 @@ unsigned char pad_244[0x4];
 void *raceSlot;
 int a24C;
 unsigned char pad_250[0x4C];
-struct Accessory_p5 *driver_29C;
+void *driver_29C;
 unsigned char pad_2A0[0x11];
 unsigned char noItems;
 unsigned char pad_2B2[0xE];
@@ -1324,17 +1324,17 @@ unsigned char pad_2D1[0xB];
 void *seSlots[10];
 struct ItemEffectBus *itemBus;
 unsigned char pad_308[0x4];
-void *tireFX; /* a TireFX (game/types/TireFX.h), a C++ type this C part cannot name */
+void *tireFX;
 unsigned char pad_310[0x8];
 float a318;
 float a31C;
 float a320;
 float a324;
 float a328;
-struct EffectState_p5 *a32C;
+void *a32C;
 unsigned char pad_330[0x8];
 float velocity[3];
-struct DriverTail_p5 *tail;
+void *tail;
 unsigned char pad_348[0x14];
 struct KartHelper *helper35C;
 struct KartHelper *helper360;
@@ -1401,13 +1401,9 @@ return 1;
 
 
 /* ==== game/KartDriver_GetJointPosition.c (0x80040d84) ==== */
-struct Accessory_p6;
-struct DriverTail_p6;
-struct EffectState_p6;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p6;
 typedef float Mtx[3][4];
 extern float (*Object_GetJObjLocalMatrix(void *model))[4];
 extern float (*KartDriver_GetJointByIdx_p6(KartDriverView *self, int idx))[4];
@@ -1561,13 +1557,9 @@ return 0;
 
 
 /* ==== game/KartDriver_GetKartRootMtx.c (0x80041748) ==== */
-struct Accessory_p9;
-struct DriverTail_p9;
-struct EffectState_p9;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p9;
 extern void *Object_GetJObjLocalMatrix_p9(void *model);
 void *KartDriver_GetKartRootMtx(KartDriverView *self)
 {
@@ -1578,13 +1570,9 @@ return Object_GetJObjLocalMatrix_p9(self->model);
 }
 
 /* ==== game/KartDriver_SetJointPosY_Slot3d.c (0x8004178c) ==== */
-struct Accessory_p10;
-struct DriverTail_p10;
-struct EffectState_p10;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p10;
 extern char lbl_806D2548[7];
 extern char lbl_806D2550[5];
 extern void __assert(const char *file, int line, const char *cond);
@@ -1628,13 +1616,9 @@ return 1;
 
 /* ==== game/KartDriver_SetJointPosY_Slot3c.c (0x80041858) ==== */
 struct Vec3;
-struct Accessory_p11;
-struct DriverTail_p11;
-struct EffectState_p11;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p11;
 static inline int HSD_JObjMtxIsDirty_p11(HSD_JObj *jobj)
 {
 unsigned char result;
@@ -1662,13 +1646,9 @@ return 1;
 
 /* ==== game/KartDriver_SetJointPosY_Slot3b.c (0x80041924) ==== */
 struct Vec3;
-struct Accessory_p12;
-struct DriverTail_p12;
-struct EffectState_p12;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p12;
 static inline int HSD_JObjMtxIsDirty_p12(HSD_JObj *jobj)
 {
 unsigned char result;
@@ -1696,13 +1676,9 @@ return 1;
 
 /* ==== game/KartDriver_SetJointPosY_Slot3a.c (0x800419f0) ==== */
 struct Vec3;
-struct Accessory_p13;
-struct DriverTail_p13;
-struct EffectState_p13;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p13;
 static inline int HSD_JObjMtxIsDirty_p13(HSD_JObj *jobj)
 {
 unsigned char result;
@@ -1730,13 +1706,9 @@ return 1;
 
 /* ==== game/KartDriver_SetEulerY_4Joints_LastMirrored.c (0x80041abc) ==== */
 struct Vec3;
-struct Accessory_p14;
-struct DriverTail_p14;
-struct EffectState_p14;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p14;
 extern char KartDriver_InitFull_rodata_802EADBC_p14[];
 static inline int HSD_JObjMtxIsDirty_p14(HSD_JObj *jobj)
 {
@@ -1790,13 +1762,9 @@ return 1;
 
 /* ==== game/KartDriver_SetUniformScale_4Wheels.c (0x80041d80) ==== */
 struct Vec3;
-struct Accessory_p15;
-struct DriverTail_p15;
-struct EffectState_p15;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p15;
 static inline int HSD_JObjMtxIsDirty_p15(HSD_JObj *jobj)
 {
 unsigned char result;
@@ -1844,13 +1812,9 @@ return 1;
 }
 
 /* ==== game/KartDriver_TriggerSlotC3Action.c (0x80041fe0) ==== */
-struct Accessory_p16;
-struct DriverTail_p16;
-struct EffectState_p16;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p16;
 extern void KartTireFX_AddYaw(void *tireFX, float value);
 int KartDriver_TriggerSlotC3Action(KartDriverView *self, float value)
 {
@@ -1864,13 +1828,9 @@ return 1;
 }
 
 /* ==== game/KartDriver_TickAction_79234.c (0x80042030) ==== */
-struct Accessory_p17;
-struct DriverTail_p17;
-struct EffectState_p17;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p17;
 extern void KartTireFX_AddPitch(void *tireFX, float value);
 int KartDriver_TickAction_79234(KartDriverView *self, float value)
 {
@@ -1884,13 +1844,9 @@ return 1;
 }
 
 /* ==== game/KartDriver_TickAction_79244.c (0x80042080) ==== */
-struct Accessory_p18;
-struct DriverTail_p18;
-struct EffectState_p18;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p18;
 extern void KartTireFX_AddSpinBoth(void *tireFX, float value);
 int KartDriver_TickAction_79244(KartDriverView *self, float value)
 {
@@ -1904,13 +1860,9 @@ return 1;
 }
 
 /* ==== game/KartDriver_TickAction_79260.c (0x800420d0) ==== */
-struct Accessory_p19;
-struct DriverTail_p19;
-struct EffectState_p19;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p19;
 extern void KartTireFX_SetYaw(void *tireFX, float value);
 int KartDriver_TickAction_79260(KartDriverView *self, float value)
 {
@@ -1925,13 +1877,9 @@ return 1;
 
 /* ==== game/KartDriver_TickAction_79268_AndSetSlot5aEulerZ.c (0x80042120) ==== */
 struct Vec3;
-struct Accessory_p20;
-struct DriverTail_p20;
-struct EffectState_p20;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p20;
 extern char KartDriver_InitFull_rodata_802EADBC_p20[];
 extern void KartTireFX_SetPitch(void *fx, float pitch);
 static inline int HSD_JObjMtxIsDirty_p20(HSD_JObj *jobj)
@@ -1978,13 +1926,9 @@ return 1;
 }
 
 /* ==== game/KartDriver_TickAction_78778.c (0x80042238) ==== */
-struct Accessory_p21;
-struct DriverTail_p21;
-struct EffectState_p21;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p21;
 extern void KartTireFX_SetRollPair_Joints88_90(void *tireFX, int value);
 int KartDriver_TickAction_78778(KartDriverView *self, int value)
 {
@@ -1998,13 +1942,9 @@ return 1;
 }
 
 /* ==== game/KartDriver_TickAction_78a3c.c (0x80042288) ==== */
-struct Accessory_p22;
-struct DriverTail_p22;
-struct EffectState_p22;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p22;
 extern void KartTireFX_SetRollPair_Joints84_8c(void *tireFX, int value);
 int KartDriver_TickAction_78a3c(KartDriverView *self, int value)
 {
@@ -2018,13 +1958,9 @@ return 1;
 }
 
 /* ==== game/KartDriver_TickAction_78d00.c (0x800422d8) ==== */
-struct Accessory_p23;
-struct DriverTail_p23;
-struct EffectState_p23;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p23;
 extern void KartTireFX_SetVisibleAll4Wheels_p23(void *tireFX, int value);
 int KartDriver_TickAction_78d00(KartDriverView *self, int value)
 {
@@ -2078,13 +2014,9 @@ float timer48;
 int pad4C;
 int tornadoCooldown;
 } ItemEffectBus;
-struct Accessory_p25;
-struct DriverTail_p25;
-struct EffectState_p25;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p25;
 extern void *GetCourseScene3D(void);
 extern void CObj_LoadProjMatrix(void *scene, Vec *out);
 extern void Object_GetJObjPositionVec(void *obj, Vec *out);
@@ -2712,186 +2644,6 @@ return RenderObj_ItemStateMachine_p28(obj, arg, a, b);
 
 #pragma use_lmw_stmw on
 
-struct Driver_p29;
-struct Normal3D_p29 { unsigned char opaque[92]; Normal3D_p29(const char *, int); };
-struct EffectBus_p29 { unsigned char opaque[88]; EffectBus_p29(Driver_p29 *); };
-#include "game/types/TireFX.h"
-struct DriverTail_p29 {
-Driver_p29 *owner; int a04, a08, a0C, a10;
-unsigned char a14,a15,pad16[2]; int a18;
-DriverTail_p29(Driver_p29 *p) { owner=p; a04=0; a0C=0; a10=0; a14=0; a15=0; a18=-1; }
-};
-struct Driver_p29 {
-Normal3D_p29 *kart; unsigned char pad04[8];
-Normal3D_p29 *character,*animation,*other,*shadow;
-void *a1C; Normal3D_p29 *extra,*slots[49];
-void *tires[4],*ground[4],*joint108,*engine,*body,*mufflerL,*mufflerR,*handNull,*teresa,*info,*head,*a12C,*handGoo,*handPa,*a138;
-unsigned char pad13C[20]; void *joint150,*joint154,*joint158,*joint15C,*joint160,*joint164,*joint168,*joint16C;
-float a170; unsigned char pad174[8]; void *matrix;
-unsigned char pad180[116]; int id,characterId;
-unsigned char pad1FC[28]; int contextSlot;
-unsigned char pad21C[32]; int slot;
-unsigned char pad240[8]; int raceSlot;
-unsigned char pad24C[132]; unsigned char startSlot;
-unsigned char pad2D1[51]; EffectBus_p29 *effects;
-unsigned char pad308[4]; TireFX *tireFX;
-unsigned char pad310[8]; float a318,a31C,a320,a324,a328;
-void *a32C; unsigned char pad330[20]; DriverTail_p29 *tail;
-unsigned char pad348[20]; void *a35C,*a360;
-unsigned char pad364[4]; unsigned char a368;
-unsigned char pad369[11]; int a374,a378; unsigned char pad37C[4]; int a380;
-};
-struct ModelEntry_p29 { const char *file; unsigned char pad04[8]; };
-typedef struct JointMatrix_p29 {
-unsigned char pad00[28];
-float value;
-} JointMatrix_p29;
-extern "C"{
-extern int g_kartStartSlot; extern void *g_raceCamera;
-extern const float lbl_806D2540,lbl_806D2570,lbl_806D2574;
-extern const char lbl_806D263C_p29[7],lbl_806D2644_p29[6];
-int HeapStats_DumpForTag(const char *,int);
-ModelEntry_p29 *GetKartModelNameEntry_p29(int,int);
-CharacterEntry *GetCharacterDataEntry(int);
-void *GetRaceContextPtr(void);
-int RaceContextSlot_AllocDriver_p29(void *,int,int,void*,Driver_p29*,int);
-int RaceSlot_SetDriverPtr_p29(int,Driver_p29*);
-int Object_BindMatrixSource_p29(Normal3D_p29*,void*,void*);
-int Object_DriveAnimAndSkin_p29(Normal3D_p29*,Normal3D_p29*,float,float);
-void *Archive_GetRootJObj_p29(Normal3D_p29*);
-void ObjectTree_BlendOrCopy_Timed_p29(Normal3D_p29*,void*,void*,void*,float);
-void *ResolveJointByName_p29(Normal3D_p29*,const char*);
-void JObj_Hide_p29(Normal3D_p29*,void*,unsigned int);
-void JObj_Show_p29(Normal3D_p29*,void*,unsigned int);
-JointMatrix_p29 *KartDriver_GetJointByIdx_p29(Driver_p29*,int);
-void SceneRender_CmdB_8aa20(void*,void*);
-void KartTireFX_SetVisibleAll4Wheels_p29(TireFX*,int);
-int clNormal3D_SetScale_p29(Normal3D_p29*,Normal3D_p29*,float,float,float,float);
-extern const char *chara_mario_hand_goo_joint[];
-extern const char *chara_mario_hand_pa_joint[];
-extern const char *chara_mario_head_null_joint[];
-extern const char *chara_mario_r_hand_null_joint[];
-extern const char *mario_cart_body_joint[];
-extern const char *mario_cart_engine_joint[];
-extern const char *mario_cart_ground_fl_joint[];
-extern const char *mario_cart_ground_fr_joint[];
-extern const char *mario_cart_ground_rl_joint[];
-extern const char *mario_cart_ground_rr_joint[];
-extern const char *mario_cart_info_null_joint[];
-extern const char *mario_cart_muffler_l_joint[];
-extern const char *mario_cart_muffler_r_joint[];
-extern const char *mario_cart_position_joint[];
-extern const char *mario_cart_teresa_null_joint[];
-extern const char *mario_cart_tire_fl_joint[];
-extern const char *mario_cart_tire_fr_joint[];
-extern const char *mario_cart_tire_rl_joint[];
-extern const char *mario_cart_tire_rr_joint[];
-
-}
-extern "C"int KartDriver_Init(Driver_p29 *self,int id,int characterId,void *matrix,int slot,int unused,int mode) {
-int heap=HeapStats_DumpForTag(lbl_806D263C_p29,0);
-ModelEntry_p29 *model=GetKartModelNameEntry_p29(characterId,mode);
-CharacterEntry *character=GetCharacterDataEntry(characterId);
-self->id=id; self->characterId=characterId;
-self->kart=new Normal3D_p29(model->file,0);
-self->character=new Normal3D_p29(character->file,0);
-self->animation=new Normal3D_p29(character->anim,0);
-self->other=new Normal3D_p29(character->other,0);
-self->slot=slot; self->raceSlot=slot;
-if (!self->kart || !self->character || !self->animation || !self->other) return 0;
-RaceSlot_SetDriverPtr_p29(self->raceSlot,self);
-if (self->raceSlot==g_kartStartSlot) self->startSlot=1; else self->startSlot=0;
-self->matrix=matrix;
-self->contextSlot=RaceContextSlot_AllocDriver_p29(GetRaceContextPtr(),id,characterId,matrix,self,slot);
-Object_BindMatrixSource_p29(self->kart,matrix,0);
-Object_BindMatrixSource_p29(self->character,matrix,0);
-Object_DriveAnimAndSkin_p29(self->character,0,lbl_806D2540,lbl_806D2570);
-for (int i=0;i<49;++i) {
-if (i==0) self->slots[i]=new Normal3D_p29(character->motion[i],0);
-else self->slots[i]=0;
-}
-self->a368=1;
-Object_DriveAnimAndSkin_p29(self->animation,self->slots[0],lbl_806D2574,lbl_806D2540);
-ObjectTree_BlendOrCopy_Timed_p29(self->character,Archive_GetRootJObj_p29(self->animation),Archive_GetRootJObj_p29(self->character),0,lbl_806D2540);
-HeapStats_DumpForTag(lbl_806D2644_p29,heap);
-self->tires[0]=ResolveJointByName_p29(self->kart,mario_cart_tire_fl_joint[characterId]);
-self->tires[1]=ResolveJointByName_p29(self->kart,mario_cart_tire_fr_joint[characterId]);
-self->tires[2]=ResolveJointByName_p29(self->kart,mario_cart_tire_rl_joint[characterId]);
-self->tires[3]=ResolveJointByName_p29(self->kart,mario_cart_tire_rr_joint[characterId]);
-self->ground[0]=ResolveJointByName_p29(self->kart,mario_cart_ground_fl_joint[characterId]);
-self->ground[1]=ResolveJointByName_p29(self->kart,mario_cart_ground_fr_joint[characterId]);
-self->ground[2]=ResolveJointByName_p29(self->kart,mario_cart_ground_rl_joint[characterId]);
-self->ground[3]=ResolveJointByName_p29(self->kart,mario_cart_ground_rr_joint[characterId]);
-self->engine=ResolveJointByName_p29(self->kart,mario_cart_engine_joint[characterId]);
-self->body=ResolveJointByName_p29(self->kart,mario_cart_body_joint[characterId]);
-self->mufflerL=ResolveJointByName_p29(self->kart,mario_cart_muffler_l_joint[characterId]);
-self->mufflerR=ResolveJointByName_p29(self->kart,mario_cart_muffler_r_joint[characterId]);
-self->teresa=ResolveJointByName_p29(self->kart,mario_cart_teresa_null_joint[characterId]);
-self->info=ResolveJointByName_p29(self->character,mario_cart_info_null_joint[characterId]);
-self->head=ResolveJointByName_p29(self->character,chara_mario_head_null_joint[characterId]);
-self->handNull=ResolveJointByName_p29(self->character,chara_mario_r_hand_null_joint[characterId]);
-self->a138=0; self->a12C=0; self->joint154=0; self->joint164=0; self->joint168=0;
-self->a170=lbl_806D2540; self->joint16C=0; self->joint108=0; self->a318=lbl_806D2540;
-if (self->characterId==12) {
-self->handGoo=0; self->handPa=0;
-self->joint158=ResolveJointByName_p29(self->character,sMametchiHappyHeadJoint);
-self->joint15C=ResolveJointByName_p29(self->character,sMametchiNormalHeadJoint);
-self->joint160=ResolveJointByName_p29(self->character,sMametchiSadHeadJoint);
-} else {
-self->handGoo=ResolveJointByName_p29(self->character,chara_mario_hand_goo_joint[characterId]);
-self->handPa=ResolveJointByName_p29(self->character,chara_mario_hand_pa_joint[characterId]);
-self->joint158=0; self->joint15C=0; self->joint160=0;
-}
-self->effects=new EffectBus_p29(self);
-if (mode==2 || mode==3) self->joint154=ResolveJointByName_p29(self->kart,mario_cart_position_joint[characterId]);
-else self->joint154=0;
-if (self->characterId==11) {
-if (mode==2 || mode==3) self->joint164=ResolveJointByName_p29(self->kart,sWaluigiSuspensionJoint);
-else self->joint164=0;
-} else self->joint164=0;
-if (self->characterId==10) {
-if (mode==2 || mode==3) {
-self->joint168=ResolveJointByName_p29(self->kart,sMonsterKartPropellerJoint);
-self->joint16C=ResolveJointByName_p29(self->kart,sMonsterKartWingJoint);
-} else { self->joint16C=0; self->joint168=0; }
-} else { self->joint16C=0; self->joint168=0; }
-self->a170=lbl_806D2540;
-if (self->characterId==12) {
-if (mode==2 || mode==3) self->joint108=ResolveJointByName_p29(self->kart,sMametchiKartBarJoint);
-else self->joint108=0;
-} else self->joint108=0;
-self->a318=lbl_806D2540;
-if (self->characterId==3) {
-self->joint150=ResolveJointByName_p29(self->character,sPeachPonytailJoint);
-self->extra=new Normal3D_p29(sPeachPonytailModel,0);
-clNormal3D_SetScale_p29(self->extra,0,lbl_806D2540,lbl_806D2570,lbl_806D2540,lbl_806D2574);
-} else { self->joint150=0; self->extra=0; }
-if (self->joint158) JObj_Hide_p29(self->character,self->joint158,0x10);
-if (self->joint15C) JObj_Show_p29(self->character,self->joint15C,0x10);
-if (self->joint160) JObj_Hide_p29(self->character,self->joint160,0x10);
-self->a324=KartDriver_GetJointByIdx_p29(self,8)->value;
-self->a328=KartDriver_GetJointByIdx_p29(self,9)->value;
-self->a31C=lbl_806D2570; self->a320=lbl_806D2540;
-if (g_raceCamera) {
-self->shadow=new Normal3D_p29((*(const char * (*)[])&mario_shadow_dat)[characterId],0);
-void *camera=g_raceCamera;
-SceneRender_CmdB_8aa20(camera,Archive_GetRootJObj_p29(self->shadow));
-} else self->shadow=0;
-self->a1C=0; self->a35C=0; self->a360=0;
-self->tireFX=new TireFX(characterId,mode,self->tires[0],self->tires[1],self->tires[2],self->tires[3]);
-if (self->tireFX) KartTireFX_SetVisibleAll4Wheels_p29(self->tireFX,0);
-self->a32C=0;
-self->tail=new DriverTail_p29(self);
-self->a378=0; self->a380=0; self->a374=-1;
-return 1;
-}
-
-
-
-
-
-
-/* ==== game/KartDriver_InitFull.c (0x80044d50) ==== */
 extern unsigned char lbl_806D2644[6];
 extern unsigned char lbl_806D263C[7];
 
@@ -2937,6 +2689,134 @@ void SceneRender_CmdB_8aa20(void*,void*);
 void KartTireFX_SetVisibleAll4Wheels(TireFX*,int);
 int clNormal3D_SetScale(Normal3D*,float,Normal3D*,float,float,float);
 }
+extern "C"{
+extern int g_kartStartSlot; extern void *g_raceCamera;
+extern const float lbl_806D2540,lbl_806D2570,lbl_806D2574;
+extern const char *chara_mario_hand_goo_joint[];
+extern const char *chara_mario_hand_pa_joint[];
+extern const char *chara_mario_head_null_joint[];
+extern const char *chara_mario_r_hand_null_joint[];
+extern const char *mario_cart_body_joint[];
+extern const char *mario_cart_engine_joint[];
+extern const char *mario_cart_ground_fl_joint[];
+extern const char *mario_cart_ground_fr_joint[];
+extern const char *mario_cart_ground_rl_joint[];
+extern const char *mario_cart_ground_rr_joint[];
+extern const char *mario_cart_info_null_joint[];
+extern const char *mario_cart_muffler_l_joint[];
+extern const char *mario_cart_muffler_r_joint[];
+extern const char *mario_cart_position_joint[];
+extern const char *mario_cart_teresa_null_joint[];
+extern const char *mario_cart_tire_fl_joint[];
+extern const char *mario_cart_tire_fr_joint[];
+extern const char *mario_cart_tire_rl_joint[];
+extern const char *mario_cart_tire_rr_joint[];
+
+}
+extern "C"int KartDriver_Init(KartDriver *self,int id,int characterId,void *matrix,int slot,int unused,int mode) {
+int heap=HeapStats_DumpForTag((const char *)lbl_806D263C,0);
+ModelEntry *model=GetKartModelNameEntry(characterId,mode);
+CharacterEntry *character=GetCharacterDataEntry(characterId);
+self->slot=id; self->chara=characterId;
+self->model=new Normal3D((void *)model->file,0);
+self->driver=new Normal3D((void *)character->file,0);
+self->animation=new Normal3D((void *)character->anim,0);
+self->other=new Normal3D((void *)character->other,0);
+self->airState=slot; self->raceSlot=(void *)slot;
+if (!self->model || !self->driver || !self->animation || !self->other) return 0;
+RaceSlot_SetDriverPtr((int)(unsigned long)self->raceSlot,self);
+if ((int)(unsigned long)self->raceSlot==g_kartStartSlot) self->forceDraw=1; else self->forceDraw=0;
+self->matrixSource=matrix;
+self->contextSlot=RaceContextSlot_AllocDriver(GetRaceContextPtr(),id,characterId,matrix,self,slot);
+Object_BindMatrixSource(self->model,matrix,0);
+Object_BindMatrixSource(self->driver,matrix,0);
+Object_DriveAnimAndSkin(self->driver,lbl_806D2540,lbl_806D2570,0);
+for (int i=0;i<49;++i) {
+if (i==0) self->parts[i]=new Normal3D((void *)character->motion[i],0);
+else self->parts[i]=0;
+}
+self->a368=1;
+Object_DriveAnimAndSkin(self->animation,lbl_806D2574,lbl_806D2540,self->parts[0]);
+ObjectTree_BlendOrCopy_Timed(self->driver,Archive_GetRootJObj(self->animation),Archive_GetRootJObj(self->driver),lbl_806D2540,0);
+HeapStats_DumpForTag((const char *)lbl_806D2644,heap);
+self->wheel[0]=(struct HSD_JObj *)ResolveJointByName(self->model,mario_cart_tire_fl_joint[characterId]);
+self->wheel[1]=(struct HSD_JObj *)ResolveJointByName(self->model,mario_cart_tire_fr_joint[characterId]);
+self->wheel[2]=(struct HSD_JObj *)ResolveJointByName(self->model,mario_cart_tire_rl_joint[characterId]);
+self->wheel[3]=(struct HSD_JObj *)ResolveJointByName(self->model,mario_cart_tire_rr_joint[characterId]);
+self->ground[0]=ResolveJointByName(self->model,mario_cart_ground_fl_joint[characterId]);
+self->ground[1]=ResolveJointByName(self->model,mario_cart_ground_fr_joint[characterId]);
+self->ground[2]=ResolveJointByName(self->model,mario_cart_ground_rl_joint[characterId]);
+self->ground[3]=ResolveJointByName(self->model,mario_cart_ground_rr_joint[characterId]);
+self->engine=ResolveJointByName(self->model,mario_cart_engine_joint[characterId]);
+self->body=ResolveJointByName(self->model,mario_cart_body_joint[characterId]);
+self->mufflerL=ResolveJointByName(self->model,mario_cart_muffler_l_joint[characterId]);
+self->mufflerR=ResolveJointByName(self->model,mario_cart_muffler_r_joint[characterId]);
+self->teresa=ResolveJointByName(self->model,mario_cart_teresa_null_joint[characterId]);
+self->info=ResolveJointByName(self->driver,mario_cart_info_null_joint[characterId]);
+self->head=ResolveJointByName(self->driver,chara_mario_head_null_joint[characterId]);
+self->handNull=ResolveJointByName(self->driver,chara_mario_r_hand_null_joint[characterId]);
+self->a138=0; self->a12C=0; self->joint154=0; self->joint164=0; self->joint_168=0;
+self->baseRotZ=lbl_806D2540; self->joint16C=0; self->joint108=0; self->a318=lbl_806D2540;
+if (self->chara==12) {
+self->handGoo=0; self->handPa=0;
+self->joint158=ResolveJointByName(self->driver,sMametchiHappyHeadJoint);
+self->joint15C=ResolveJointByName(self->driver,sMametchiNormalHeadJoint);
+self->joint160=ResolveJointByName(self->driver,sMametchiSadHeadJoint);
+} else {
+self->handGoo=ResolveJointByName(self->driver,chara_mario_hand_goo_joint[characterId]);
+self->handPa=ResolveJointByName(self->driver,chara_mario_hand_pa_joint[characterId]);
+self->joint158=0; self->joint15C=0; self->joint160=0;
+}
+self->itemBus=(struct ItemEffectBus *)new EffectBus(self);
+if (mode==2 || mode==3) self->joint154=ResolveJointByName(self->model,mario_cart_position_joint[characterId]);
+else self->joint154=0;
+if (self->chara==11) {
+if (mode==2 || mode==3) self->joint164=(struct HSD_JObj *)ResolveJointByName(self->model,sWaluigiSuspensionJoint);
+else self->joint164=0;
+} else self->joint164=0;
+if (self->chara==10) {
+if (mode==2 || mode==3) {
+self->joint_168=(struct HSD_JObj *)ResolveJointByName(self->model,sMonsterKartPropellerJoint);
+self->joint16C=(struct HSD_JObj *)ResolveJointByName(self->model,sMonsterKartWingJoint);
+} else { self->joint16C=0; self->joint_168=0; }
+} else { self->joint16C=0; self->joint_168=0; }
+self->baseRotZ=lbl_806D2540;
+if (self->chara==12) {
+if (mode==2 || mode==3) self->joint108=ResolveJointByName(self->model,sMametchiKartBarJoint);
+else self->joint108=0;
+} else self->joint108=0;
+self->a318=lbl_806D2540;
+if (self->chara==3) {
+self->extraEnabled=ResolveJointByName(self->driver,sPeachPonytailJoint);
+self->extra=new Normal3D((void *)sPeachPonytailModel,0);
+clNormal3D_SetScale(self->extra,lbl_806D2540,0,lbl_806D2570,lbl_806D2540,lbl_806D2574);
+} else { self->extraEnabled=0; self->extra=0; }
+if (self->joint158) JObj_Hide(self->driver,self->joint158,0x10);
+if (self->joint15C) JObj_Show(self->driver,self->joint15C,0x10);
+if (self->joint160) JObj_Hide(self->driver,self->joint160,0x10);
+self->a324=KartDriver_GetJointByIdx(self,8)->value;
+self->a328=KartDriver_GetJointByIdx(self,9)->value;
+self->a31C=lbl_806D2570; self->a320=lbl_806D2540;
+if (g_raceCamera) {
+self->obj18=new Normal3D((void *)(*(const char * (*)[])&mario_shadow_dat)[characterId],0);
+void *camera=g_raceCamera;
+SceneRender_CmdB_8aa20(camera,Archive_GetRootJObj(self->obj18));
+} else self->obj18=0;
+self->accessory=0; self->helper35C=0; self->helper360=0;
+self->tireFX=new TireFX(characterId,mode,self->wheel[0],self->wheel[1],self->wheel[2],self->wheel[3]);
+if (self->tireFX) KartTireFX_SetVisibleAll4Wheels(self->tireFX,0);
+self->a32C=0;
+self->tail=new DriverTail(self);
+self->helper378=0; self->helper380=0; self->a374=-1;
+return 1;
+}
+
+
+
+
+
+
+/* ==== game/KartDriver_InitFull.c (0x80044d50) ==== */
 #define shadowNear ((const char **)mario_shadow_dat)
 #define shadowFar ((const char **)lbl_803F59D4)
 #define overrideTbl ((const char *(*)[4])lbl_803F5A08)

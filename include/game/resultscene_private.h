@@ -21,7 +21,6 @@ struct ResultPopupText {
     ~ResultPopupText() {}
 };
 
-struct ResultInner;
 
 #include "game/types/InputState.h"
 
@@ -30,24 +29,7 @@ struct PopupCursorSprite {
     float y;
 };
 
-struct ResultPartBUpdate {
-    void *vt;
-    int unused4;
-    int sound;
-    unsigned char soundStarted;
-    char pad0d[3];
-    int stage;
-    float timer;
-    unsigned char on;
-    char pad19[3];
-    void *p1c;
-    ResultInner *inner;
-    void *sprite;
-    char pad28[0x5c - 0x28];
-    unsigned int innerCol[4];
-    char pad6c[0xb4 - 0x6c];
-    unsigned int fadeCol[4];
-};
+
 
 /* 24-byte staff-roll records: text, cached length, scroll y, colour and
  * a "large font" flag. The table ends with a null text. */
