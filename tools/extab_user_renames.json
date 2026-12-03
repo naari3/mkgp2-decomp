@@ -9751,6 +9751,11 @@
     "__RTTI__Q216clCSSceneAttract15clTaskInterface": "data_80490ACC_data_806CF970"
   },
   "src/game/clCSScenePlayDemo.cpp": {
+    "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
+    "__dt__11PathManagerFv": "PathParticipantArray_Dtor",
+    "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
+    "__dt__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Dtor",
+    "__dt__11JyugemuFlagFv": "Jyugemu_Flag_Dtor",
     "@76": "lbl_80369D4C",
     "@460": "lbl_80369D60",
     "@461": "sdata_806CF750_data_80490DEC",
@@ -9778,12 +9783,11 @@
     "__ct__17CourseEnvironmentFv": "CourseEnvironment_Ctor",
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
     "__ct__11PathManagerFPvP9CarObjectPvPfPfPf": "PathManager_Init",
-    "__ct__8Scene163FPCc": "__ct__8clCameraFPCc",
     "__ct__11JyugemuFlagFP8clCamera": "Jyugemu_Flag_Ctor",
     "__ct__18JyugemuReverseFlagFPv": "Jyugemu_ReverseFlag_Ctor",
     "__ct__14FinalLapBannerFPv": "FinalLapBanner_Init",
     "__ct__14ObjCollCheckerFv": "CollisionMgr_ctor",
-    "__ct__5AI163FPvPvi": "AI_SystemInit",
+    "__ct__8AISystemFP11PathManagerP14ObjCollCheckeri": "AI_SystemInit",
     "__ct__10ItemSelectFii": "ItemSelect_Init",
     "__ct__8DemoRaceFPvPv": "DemoRace_Init",
     "__RTTI__16clSceneInterface": "data_80490DEC_data_806CF980"
