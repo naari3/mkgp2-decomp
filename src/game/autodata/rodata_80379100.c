@@ -5,7 +5,7 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-/* layout as declared in src/game/clsound/fn_80190D24.c */
+/* layout as declared in src/game/clsound/ClSound_UpdateVoices.c */
 #include "game/types/ClSoundDef.h"
 
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),

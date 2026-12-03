@@ -198,7 +198,7 @@ void clRom_PurgeAll(void);
 void __dt__7clCGameFv(void *self, int del);
 void SpriteHandle_ResetAll(void);
 void fn_80124C84(void *cam, int del);
-void fn_8016C634(void *w, int del);
+void WeatherSystem_Dtor(void *w, int del);
 void fn_80188DA8(void);
 void fn_80254134(void *hud, int del);
 void dtor_80082960(void);
@@ -925,7 +925,7 @@ clCGameDK::~clCGameDK()
 {
         TimeTrialMode *self = (TimeTrialMode *)this;
         if (g_weatherSystem != 0) {
-            fn_8016C634(g_weatherSystem, 1);
+            WeatherSystem_Dtor(g_weatherSystem, 1);
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);

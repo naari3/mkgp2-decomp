@@ -246,7 +246,7 @@ void CreditMgr_SetActiveSlot(int slot);
 void clRom_PurgeAll(void);
 void ReleaseResource(int id);
 void DestroyRumbleController(void);
-void fn_801933D0(int a);
+void ClSound_SetAttractMode(int a);
 class clCSSceneAttract;
 extern clCSSceneAttract *g_attractScene;
 void InitRumbleController(int on);
@@ -1115,7 +1115,7 @@ void clRom_PurgeAll(void);
 void SpriteHandle_ResetAll(void);
 void *clCSPartsSales_Create(int);
 void *clCSPartsPlayDemo_Create(void *);
-void fn_801933D0(int);
+void ClSound_SetAttractMode(int);
 int isJapanese(void);
 extern bool g_noCreditAtTitle;
 extern unsigned char g_playConfirmed;
@@ -4779,7 +4779,7 @@ clCSSceneAttract::clCSSceneAttract() {
     g_noCreditAtTitle = CreditMgr_GetCreditCount(0) <= 0;
     CreditMgr_SetActiveSlot(0);
     g_attractScene = this;
-    fn_801933D0(1);
+    ClSound_SetAttractMode(1);
     FlowCoinDisplay_Show(0);
     PreloadResource(0x1553);
     PreloadResource(0x1554);
@@ -4795,7 +4795,7 @@ clCSSceneAttract::~clCSSceneAttract() {
     FlowCoinDisplay_Show(0);
     CreditMgr_SetActiveSlot(0);
     g_attractScene = 0;
-    fn_801933D0(0);
+    ClSound_SetAttractMode(0);
     fn_8002CFB8(0, 0, 0, 0xFF);
     SetRumbleOutput(0, 0);
     DestroyRumbleController();
@@ -5313,7 +5313,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
     SetResourceLoadingFlag(0);
     g_noCreditAtTitle = CreditMgr_GetCreditCount(0) <= 0;
     CreditMgr_SetActiveSlot(0);
-    fn_801933D0(1);
+    ClSound_SetAttractMode(1);
     switch (mode) {
     case 0:
         scene = (clTaskInterface *)clCSPartsSales_Create(1);

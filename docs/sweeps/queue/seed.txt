@@ -97,7 +97,7 @@ Q096|CardRegister_Session_Tick | game/CardRegister_Session_Tick | 99.80 | onmoko
 Q097|__ct__11clDKOstrichFv | game/mapeffect/Jungle16ACtor | 99.79 | onmokoworks Codex near misses (>= 99%)
 Q098|TransitionEffect_DrawCarRouletteOverlay | game/TransitionEffect | 99.78 | onmokoworks Codex near misses (>= 99%)
 Q099|Update__8clRippleFv | game/objview/fn_8018F1E0 | 99.77 | onmokoworks Codex near misses (>= 99%)
-Q100|fn_80190D24 | game/clsound/fn_80190D24 | 99.77 | onmokoworks Codex near misses (>= 99%)
+Q100|ClSound_UpdateVoices | game/clsound/fn_80190D24 | 99.77 | onmokoworks Codex near misses (>= 99%)
 Q101|__dynamic_cast | Runtime.PPCEABI.H/MWRTTI | 99.77 | onmokoworks Codex near misses (>= 99%)
 Q102|TransitionEffect_RenderPass | game/TransitionEffect | 99.77 | onmokoworks Codex near misses (>= 99%)
 Q103|clItemBoxManager_Update_Inner | game/clItemBoxManager_nm1 | 99.74 | onmokoworks Codex near misses (>= 99%)

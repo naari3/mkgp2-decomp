@@ -1671,7 +1671,7 @@ extern void SetResourceLoadingFlag(int);
 extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
 extern void fn_80124C84(void *, int);
-extern void fn_8016C634(void *, int);
+extern void WeatherSystem_Dtor(void *, int);
 extern void CollisionMgr_dtor(void *, int);
 extern void fn_80254134(void *, int);
 
@@ -1749,7 +1749,7 @@ clCGameRB::~clCGameRB()
 {
     {
         if (g_weatherSystem) {
-            fn_8016C634((void *)g_weatherSystem, 1);
+            WeatherSystem_Dtor((void *)g_weatherSystem, 1);
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);

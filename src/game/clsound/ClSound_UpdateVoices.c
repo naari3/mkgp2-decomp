@@ -49,7 +49,7 @@ static inline void RemoveQueued(unsigned int id) {
         }
     }
 }
-void fn_80190D24(void) {
+void ClSound_UpdateVoices(void) {
     int interrupts;
     int i;
     ClSoundVoice* voice;

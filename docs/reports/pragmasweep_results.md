@@ -164,7 +164,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `__ct__8clKPTrapFv` | game/Scene_80170B5C | 95.50 | GC/1.3.2: 34 | 34 | GC/1.3.2 | onmokoworks |
 | `Draw2D_TextF1RGBA` | game/misc3d/fn_801685A4 | 97.71 | GC/1.3.2: 39 | 35 | GC/1.3.2 + opt_propagation off | onmokoworks |
 | `fn_8015E608` | game/resultscene/resultscene | 99.21 | GC/1.3.2: 36 | 36 | GC/1.3.2 | naari3 |
-| `fn_80190D24` | game/clsound/fn_80190D24 | 99.77 | GC/1.3.2: 38 | 38 | GC/1.3.2 | onmokoworks |
+| `ClSound_UpdateVoices` | game/clsound/fn_80190D24 | 99.77 | GC/1.3.2: 38 | 38 | GC/1.3.2 | onmokoworks |
 | `Draw__Q29nsG2DLoad8clSpriteFv` | game/fn_801F7F50 | 99.12 | GC/2.6: 42 | 38 | GC/2.6 + opt_common_subs off | onmokoworks |
 | `fn_801F1AC8` | game/Menu801F0CC0 | 97.34 | GC/1.3.2: 38 | 38 | GC/1.3.2 | onmokoworks |
 | `AmRand_Chance` | triforce/random_nm1 | 84.81 | GC/1.2.5n: 38 | 38 | GC/1.2.5n | naari3 |

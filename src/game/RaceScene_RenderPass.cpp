@@ -424,7 +424,7 @@ void HSD_StateInvalidate(int mask);
 extern Deletable *g_courseData;
 
 void VoiceSystem_Shutdown(void);
-void fn_8016C634(void *p, int flag);
+void WeatherSystem_Dtor(void *p, int flag);
 void AI_SystemDtor(void *p, int flag);
 void CollisionMgr_dtor(void *p, int flag);
 void ItemSelect_Dtor(void *p, int flag);
@@ -773,7 +773,7 @@ clGameSingle::~clGameSingle()
 
         VoiceSystem_Shutdown();
         if (g_weatherSystem != 0) {
-            fn_8016C634(g_weatherSystem, 1);
+            WeatherSystem_Dtor(g_weatherSystem, 1);
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);

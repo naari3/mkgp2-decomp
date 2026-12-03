@@ -6893,7 +6893,7 @@ game/clsound/ClSound_PlayBgmStream.c:
 	extabindex  start:0x800270E0 end:0x800270EC
 	.text       start:0x80190B3C end:0x80190D24
 
-game/clsound/fn_80190D24.c:
+game/clsound/ClSound_UpdateVoices.c:
 	extab       start:0x8001224C end:0x80012254
 	extabindex  start:0x800270EC end:0x800270F8
 	.text       start:0x80190D24 end:0x801913B0
@@ -6904,7 +6904,7 @@ game/clsound/ClSound_Update3DVoice.c:
 	.text       start:0x801913B0 end:0x801933D0
 	.data       start:0x80495F20 end:0x80495F48
 
-game/clsound/fn_801933D0.c:
+game/clsound/ClSound_SetAttractMode.c:
 	extab       start:0x800122C4 end:0x800122CC
 	extabindex  start:0x800271A0 end:0x800271AC
 	.text       start:0x801933D0 end:0x80193404
@@ -6914,7 +6914,7 @@ game/clsound/clSound_setAttractVolume.c:
 	extabindex  start:0x800271AC end:0x800271B8
 	.text       start:0x80193404 end:0x8019345C
 
-game/clsound/fn_8019345C.c:
+game/clsound/ClSound_SetGameVolume.c:
 	extab       start:0x800122D4 end:0x800122DC
 	extabindex  start:0x800271B8 end:0x800271C4
 	.text       start:0x8019345C end:0x801934A0
@@ -7002,19 +7002,19 @@ game/clstream/ClStream_PlayMono.c:
 	extabindex  start:0x80027254 end:0x80027260
 	.text       start:0x80195050 end:0x801951B4
 
-game/clstream/fn_801951B4.c:
+game/clstream/ClStream_SetAttractMode.c:
 	.text       start:0x801951B4 end:0x801951CC
 
-game/clstream/fn_801951CC.c:
+game/clstream/ClStream_SetBus1Volume.c:
 	.text       start:0x801951CC end:0x801951E4
 
-game/clstream/fn_801951E4.c:
+game/clstream/ClStream_SetBus0Volume.c:
 	.text       start:0x801951E4 end:0x801951FC
 
-game/clstream/fn_801951FC.c:
+game/clstream/ClStream_SetAttractVolume.c:
 	.text       start:0x801951FC end:0x80195214
 
-game/clstream/fn_80195214.c:
+game/clstream/ClStream_SetGameVolume.c:
 	.text       start:0x80195214 end:0x8019522C
 
 game/clstream/ClStream_Shutdown.c:

@@ -714,7 +714,7 @@ unsigned char WeatherSystem_PickVariant(int forcedId) {
     }
 }
 
-int fn_801932F8(void) {
+int ClSound_GetBgmVolume(void) {
     return 90;
 }
 

@@ -295,7 +295,7 @@ void SetRumbleOutput(int a, int b);
 unsigned char clStream_IsPlaying(int slot);
 unsigned char ClSound_IsActive(int id);
 void ClSound_FadeOut(int id, int a);
-int fn_801932F8(void);
+int ClSound_GetBgmVolume(void);
 extern const float lbl_806D7E40;
 extern const float lbl_806D7E44;
 extern const float lbl_806D7E48;

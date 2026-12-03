@@ -89,7 +89,7 @@ void CardBrowse_DrawBasicData(OptionMenu *self, int layer, float x, float y, flo
 void fn_801678FC(int layer, float r, float g, float b, float a);
 void Draw2D_Sprite(int layer, float x, float y, int id, int flag);
 unsigned char clStream_IsPlaying(int ch);
-int fn_801932F8(void);
+int ClSound_GetBgmVolume(void);
 void UiSE_CountdownTick(int t);
 void UiSE_Decide2(void);
 void UiSE_SelectChange(void);
@@ -471,7 +471,7 @@ extern void MemoryManager_TimedFree(void *);
 extern void SpriteHandle_ResetAll(void);
 extern void PreviewModel_FreeLists(void);
 extern unsigned char clStream_IsPlaying(int);
-extern int fn_801932F8(void);
+extern int ClSound_GetBgmVolume(void);
 extern void clStream_setVolume(int, int);
 extern void SetRumbleOutput(int, int);
 extern void DestroyRumbleController(void);
@@ -495,7 +495,7 @@ SelectPanel *clMnPedalSprTask_Create(int,int,int);
 void InitRumbleController(int); void SetRumbleOutput(int,int); void SetRumbleMode(int,int,int);
 void PreloadResource(int); int Item_GetDescriptorField0(int,int); int Item_GetDescriptorFieldC(int);
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
-unsigned char clStream_IsPlaying(int); int WeatherSystem_PickVariant(int); int fn_801932F8();
+unsigned char clStream_IsPlaying(int); int WeatherSystem_PickVariant(int); int ClSound_GetBgmVolume();
 void clStream_setVolume(int,int);
 }
 
@@ -569,7 +569,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
         for(;i<60;++i) {
             if(player->unlockFlags[i]) { ++count; if(first<0) first=i; }
         }
-        if(clStream_IsPlaying(1)) clStream_setVolume(1,fn_801932F8());
+        if(clStream_IsPlaying(1)) clStream_setVolume(1,ClSound_GetBgmVolume());
         break;
     case 3: index=-1; other=0; break;
     case 2: case 4: break;
@@ -580,7 +580,7 @@ clCSSceneCardBrowse::~clCSSceneCardBrowse() {
     SpriteHandle_ResetAll();
     PreviewModel_FreeLists();
     if (clStream_IsPlaying(1)) {
-        clStream_setVolume(1, fn_801932F8());
+        clStream_setVolume(1, ClSound_GetBgmVolume());
     }
     if (panel) {
         ((VObj *)panel)->Update();
@@ -1192,7 +1192,7 @@ void clCSSceneCardBrowse::Update()
                     }
                 }
                 if (clStream_IsPlaying(1)) {
-                    clStream_setVolume(1, fn_801932F8());
+                    clStream_setVolume(1, ClSound_GetBgmVolume());
                 }
                 break;
             case 2:

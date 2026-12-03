@@ -1098,7 +1098,7 @@ return 1;
 extern unsigned char g_flowBgmStarted;
 extern void clStream_StopAll(void);
 extern void ClSound_PlayBgmStream(int stream, int flag);
-extern unsigned char fn_801932F8(void);
+extern unsigned char ClSound_GetBgmVolume(void);
 extern void clStream_setVolume(int stream, unsigned char vol);
 
 
@@ -1108,7 +1108,7 @@ return 0;
 }
 clStream_StopAll();
 ClSound_PlayBgmStream(1, 0);
-clStream_setVolume(1, fn_801932F8());
+clStream_setVolume(1, ClSound_GetBgmVolume());
 g_flowBgmStarted = 1;
 return 1;
 }

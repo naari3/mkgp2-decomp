@@ -609,7 +609,7 @@ extern void *VSMode_FrameUpdate_bss_806D12F4;
 extern RefObject162 *VSMode_FrameUpdate_bss_806D12F8;
 
 void VoiceSystem_Shutdown();
-void fn_8016C634(void *, int);
+void WeatherSystem_Dtor(void *, int);
 void ItemShowcase_dtor(void *, int);
 void fn_80254134(void *, int);
 
@@ -627,7 +627,7 @@ clGameBattle::~clGameBattle() {
     lbl_806D129C = 0;
     if (g_currentSceneState != 0x2a) {
         if (g_weatherSystem) {
-            fn_8016C634(g_weatherSystem, 1);
+            WeatherSystem_Dtor(g_weatherSystem, 1);
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);

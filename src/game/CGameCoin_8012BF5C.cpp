@@ -268,7 +268,7 @@ extern void fn_80123B48(void *, int);
 extern void fn_80124C84(void *, int);
 extern void fn_8012B394(void *, int);
 extern void DestroyRumbleController(void);
-extern void fn_8016C634(void *, int);
+extern void WeatherSystem_Dtor(void *, int);
 extern void fn_8016DFAC(void *, int);
 extern void __dt__7DemoVfxFv(void *, int);
 extern void __dt__12EffectHandleFv(void *, int);
@@ -2590,7 +2590,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete self->particles;
     DestroyRumbleController();
     if (g_weatherSystem != 0) {
-        fn_8016C634(g_weatherSystem, 1);
+        WeatherSystem_Dtor(g_weatherSystem, 1);
         g_weatherSystem = 0;
     }
     SetActiveCamera(0, 0);

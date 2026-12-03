@@ -443,7 +443,7 @@ void CreditMgr_SetActiveSlot(int slot);
 void clRom_PurgeAll(void);
 void fn_80120A08(int id);
 void fn_80169C44(void);
-void fn_801933D0(int a);
+void ClSound_SetAttractMode(int a);
 extern struct StatusInfo *Scene_8014E0C4_bss_806D1580;
 extern unsigned int __vt__16clSceneInterface[];
 void InitRumbleController(int on);
@@ -1577,7 +1577,7 @@ extern void __ct__16clCSPartsNamcam2Fv();
 extern void __ct__14clCSPartsRogo2Fii();
 extern void __ct__15clCSPartsSales2FUci();
 void *fn_80163614(void *);
-void fn_801933D0(int);
+void ClSound_SetAttractMode(int);
 int isJapanese(void);
 extern bool lbl_806D117C;
 extern unsigned char lbl_806D12B0;
@@ -1754,7 +1754,7 @@ SceneFactory::SceneFactory(int mode, void *arg)
     SetResourceLoadingFlag(0);
     lbl_806D117C = CreditMgr_GetCreditCount(0) <= 0;
     CreditMgr_SetActiveSlot(0);
-    fn_801933D0(1);
+    ClSound_SetAttractMode(1);
     switch (mode) {
     case 0:
         scene = fn_8014E0C4(1);
@@ -3456,7 +3456,7 @@ extern "C" DemoPanel *__dt__16clCSSceneAttractFv(DemoPanel *self, short flag) {
         fn_801B7CD0(0);
         CreditMgr_SetActiveSlot(0);
         Scene_8014E0C4_bss_806D1580 = 0;
-        fn_801933D0(0);
+        ClSound_SetAttractMode(0);
         fn_8002CFB8(0, 0, 0, 0xFF);
         fn_801699D8(0, 0);
         fn_80169C44();
@@ -3548,7 +3548,7 @@ StatusScene::StatusScene() {
     lbl_806D117C = CreditMgr_GetCreditCount(0) <= 0;
     CreditMgr_SetActiveSlot(0);
     Scene_8014E0C4_bss_806D1580 = (StatusInfo *)this;
-    fn_801933D0(1);
+    ClSound_SetAttractMode(1);
     fn_801B7CD0(0);
     PreloadResource(0x1553);
     PreloadResource(0x1554);

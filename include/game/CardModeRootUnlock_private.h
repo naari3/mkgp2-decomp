@@ -94,7 +94,7 @@ void clRom_DumpListOverlay(void);
 unsigned char clStream_IsPlaying(int slot);
 void clStream_stop(int slot);
 void ClSound_PlayBgmStream(int slot, int id);
-int fn_801932F8(void);
+int ClSound_GetBgmVolume(void);
 void clStream_setVolume(int slot, int vol);
 }
 

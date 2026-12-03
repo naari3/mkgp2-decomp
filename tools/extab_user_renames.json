@@ -5174,7 +5174,7 @@
     "__dt__8ModeBaseFv": "__dt__7clCGameFv",
     "__vt__16JumpDistanceMode": "__vt__9clCGameDN",
     "__dt__7KartPosFv": "dtor_80036E40",
-    "__dt__13WeatherSystemFv": "fn_8016C634",
+    "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
     "__dt__12KartMovementFv": "CarObject_Dtor",
     "__dt__11LakituStartFv": "LakituStart_Dtor",
     "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
@@ -11837,7 +11837,7 @@
     "__ct__3HUDFi": "HUD_Init",
     "__ct__9CoinIconsFi": "ScoreDisplay_Init",
     "__ct__13WeatherSystemFUc": "WeatherSystem_Init",
-    "__dt__13WeatherSystemFv": "fn_8016C634",
+    "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
     "__dt__11LakituStartFv": "LakituStart_Dtor",
     "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "__dt__19ChallengeGoalCameraFv": "fn_80124C84",
@@ -15131,7 +15131,7 @@
     "@157": "@etb_80005D10",
     "@158": "@eti_8001F994"
   },
-  "src/game/clsound/fn_80190D24.c": {
+  "src/game/clsound/ClSound_UpdateVoices.c": {
     "@151": "@etb_8001224C",
     "@152": "@eti_800270EC"
   },

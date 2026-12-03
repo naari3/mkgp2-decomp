@@ -64,7 +64,7 @@ extern void CardBrowse_DrawBasicData();
 extern void fn_801678FC();
 extern void Draw2D_Sprite();
 unsigned char clStream_IsPlaying(int ch);
-extern void fn_801932F8();
+extern void ClSound_GetBgmVolume();
 extern void UiSE_CountdownTick();
 extern void UiSE_Decide2();
 extern void UiSE_SelectChange();

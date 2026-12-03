@@ -34,7 +34,7 @@ void DebugPrintf(const char *fmt, ...);
 SyncSlot *SyncSlot_GetRecv(void);
 SyncSlot *SyncSlot_GetHostSend(void);
 void ClSound_PlayBgmStream(int slot, int id);
-int fn_801932F8(void);
+int ClSound_GetBgmVolume(void);
 void clStream_setVolume(int slot, int vol);
 void clMnLabelManager_Update(void);
 void clMnLabelManager_Free(void);

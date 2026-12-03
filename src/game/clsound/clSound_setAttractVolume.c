@@ -1,15 +1,15 @@
-extern unsigned char lbl_806CFCA2;
+extern unsigned char g_soundAttractVolume;
 extern const char lbl_8037D014[];
-extern void fn_801951FC(unsigned char v);
+extern void ClStream_SetAttractVolume(unsigned char v);
 extern void DebugPrintf(const char *fmt, ...);
 
 void clSound_setAttractVolume(unsigned char v) {
     if (v > 0x80) {
         v = 0x80;
     }
-    if (lbl_806CFCA2 != v) {
-        lbl_806CFCA2 = v;
-        fn_801951FC(v);
+    if (g_soundAttractVolume != v) {
+        g_soundAttractVolume = v;
+        ClStream_SetAttractVolume(v);
     }
-    DebugPrintf(lbl_8037D014, lbl_806CFCA2);
+    DebugPrintf(lbl_8037D014, g_soundAttractVolume);
 }

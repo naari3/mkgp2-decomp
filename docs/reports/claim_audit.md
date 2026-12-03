@@ -240,7 +240,7 @@ None.
 | #2218 | game/dlistutil/DList_GetWorldQuads.c | 0.2 | 2026-11-07 96bd5d8 | 0.1 | 100.00 | 0 / 1 |
 | #2225 | sysdolphin/baselib/texp_nm1.c | 0.2 | 2026-11-07 b3c110d | 0.1 | 97.94 | 2 / 2 |
 | #2265 | game/anon_8021F088_nm_80220A54.cpp | 0.2 | 2026-11-07 2bca5fd | 0.1 | 100.00 | 0 / 1 |
-| #2226 | game/clsound/fn_80190D24.c | 0.2 | 2026-11-07 eacb220 | 0.1 | 99.77 | 1 / 1 |
+| #2226 | game/clsound/ClSound_UpdateVoices.c | 0.2 | 2026-11-07 eacb220 | 0.1 | 99.77 | 1 / 1 |
 | #2227 | game/fn_8023A148.cpp | 0.2 | 2026-11-07 387a45a | 0.1 | 99.79 | 1 / 1 |
 | #2232 | game/anon_802124FC_nm1.cpp | 0.2 | 2026-11-07 4f389ea | 0.1 | 100.00 | 0 / 1 |
 | #2234 | game/clsound/ClSound_InitSoundSystem.c | 0.2 | 2026-11-07 6258474 | 0.1 | 97.35 | 1 / 1 |

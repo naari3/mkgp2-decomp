@@ -57,12 +57,12 @@ extern char lbl_806D94C0[];
 #pragma force_active on
 
 unsigned char lbl_806CFCA0 = 0x80;
-unsigned char lbl_806CFCA1 = 0x80;
-unsigned char lbl_806CFCA2 = 0x80;
+unsigned char g_soundGameVolume = 0x80;
+unsigned char g_soundAttractVolume = 0x80;
 /* 8-aligned in the original: probably the first object of a TU */
-unsigned char lbl_806CFCA8 __attribute__((aligned(8))) = 0x80;
-unsigned char lbl_806CFCA9 = 0x80;
-unsigned char lbl_806CFCAA = 0x80;
-unsigned char lbl_806CFCAB = 0x80;
+unsigned char g_clStreamGameVolume __attribute__((aligned(8))) = 0x80;
+unsigned char g_clStreamAttractVolume = 0x80;
+unsigned char g_clStreamBus0Volume = 0x80;
+unsigned char g_clStreamBus1Volume = 0x80;
 
 #pragma force_active reset

@@ -117,7 +117,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [done auto: cb290b1] Q097 __ct__11clDKOstrichFv | game/mapeffect/Jungle16ACtor | 99.79 | onmokoworks Codex near misses (>= 99%)
 - [parked autopipe: autopipe: pragma/decl best 18 (base 18, GC/1.3.2 -), perm best 16] Q098 TransitionEffect_DrawCarRouletteOverlay | game/TransitionEffect | 99.78 | onmokoworks Codex near misses (>= 99%)
 - [parked R2: MorphBlend a/dst ptr regs r4/r5 swapped; decl perms, inline param perms, index forms fail] Q099 Update__8clRippleFv | game/objview/fn_8018F1E0 | 99.77 | onmokoworks Codex near misses (>= 99%)
-- [done R4: already Matching on main (onmokoworks)] Q100 fn_80190D24 | game/clsound/fn_80190D24 | 99.77 | onmokoworks Codex near misses (>= 99%)
+- [done R4: already Matching on main (onmokoworks)] Q100 ClSound_UpdateVoices | game/clsound/fn_80190D24 | 99.77 | onmokoworks Codex near misses (>= 99%)
 - [parked migrated: midrange 05:55: __dynamic_cast; `offset` local r31 vs target r12 swapped with the inlined strcmp char; 9 decl/loop forms + psweep k2 (all ccs) no gain] Q101 __dynamic_cast | Runtime.PPCEABI.H/MWRTTI | 99.77 | onmokoworks Codex near misses (>= 99%)
 - [parked R4: R4 11-08: RenderPass payload regs/stack regions are from the hoisted Mtx block; DrawCarRouletteOverlay f5/f6 swap survived 5 more ScreenTablePosition forms. No gain.] Q102 TransitionEffect_RenderPass | game/TransitionEffect | 99.77 | onmokoworks Codex near misses (>= 99%)
 - [done migrated: already 100% in report (R5 check 05:35)] Q103 clItemBoxManager_Update_Inner | game/clItemBoxManager_nm1 | 99.74 | onmokoworks Codex near misses (>= 99%)

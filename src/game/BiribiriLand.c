@@ -580,7 +580,7 @@ extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
 extern void __dt__7clCGameFv(void *, int);
 extern void fn_80124C84(void *, int);
-extern void fn_8016C634(void *, int);
+extern void WeatherSystem_Dtor(void *, int);
 extern void fn_80254134(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
@@ -648,7 +648,7 @@ clCGamePC::~clCGamePC()
     clCGamePC *self = this;
     {
         if (g_weatherSystem) {
-            fn_8016C634((void *)g_weatherSystem, 1);
+            WeatherSystem_Dtor((void *)g_weatherSystem, 1);
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);
