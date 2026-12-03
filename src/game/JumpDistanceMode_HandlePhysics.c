@@ -8,17 +8,7 @@
 #include "game/types/XZ.h"
 #include "game/types/Rect.h"
 
-struct Pad {
-    virtual void v0();
-    virtual void v1();
-    virtual float GetSteer();
-    virtual void v3();
-    virtual float GetBrake();
-    virtual float GetAccel();
-    virtual void v6();
-    virtual void v7();
-    virtual int GetButton(int mask);
-};
+#include "game/types/clInputInterface.h"
 
 #include "game/types/KartMove.h"
 struct CarObject { char pad[0x28]; KartMove *move; };
@@ -37,10 +27,10 @@ extern const Rect JumpDistanceMode_HandlePhysics_rodata_803C3D64;
 extern const Vec3 JumpDistanceMode_rodata_803C3D80;
 
 void *GetInputManager(void);
-Pad *InputMgr_GetPlayer(void *mgr, int idx);
+clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 unsigned char IsRaceStarted(void);
 unsigned char NokoNokoChallenge_HandleBrakeInput(clCGameDN *self, int brake);
-void CarObject_ApplyInput(CarObject *car, float steer, float brake, float accel, unsigned char started);
+void CarObject_ApplyInput(CarObject *car, float steer, float accel, float brake, unsigned char started);
 void CarObject_FrameUpdate(CarObject *car, int buttons);
 void *CarObject_GetRenderObj(CarObject *car);
 unsigned char Input_IsItemButtonPressed(int buttons);
@@ -97,34 +87,34 @@ extern "C" void JumpDistanceMode_HandlePhysics(clCGameDN *self) {
     int braking;
     int buttons;
     GoalLine *goal;
-    Pad *pad;
+    clInputInterface *pad;
     float steer;
-    float accel;
     float brake;
+    float accel;
     float goalSteer;
     float *mtx;
 
     pad = InputMgr_GetPlayer(GetInputManager(), 0);
     if (g_raceEnded != 1 && self->state < 1) {
-        steer = pad->GetSteer();
-        accel = pad->GetAccel();
+        steer = pad->GetSteering();
+        brake = pad->GetBrake();
         if (lbl_806D1290 == 0) {
-            brake = pad->GetBrake();
+            accel = pad->GetAccelerator();
         } else {
-            brake = lbl_806DADAC;
+            accel = lbl_806DADAC;
         }
         braking = 0;
-        if (brake < lbl_806DAD88 && accel < lbl_806DAD88 && IsRaceStarted()) {
+        if (accel < lbl_806DAD88 && brake < lbl_806DAD88 && IsRaceStarted()) {
             braking = 1;
         }
         if (NokoNokoChallenge_HandleBrakeInput(self, braking) == 1) {
-            brake = lbl_806DAD70;
+            accel = lbl_806DAD70;
         }
-        CarObject_ApplyInput(self->car, steer, brake, accel, IsRaceStarted());
+        CarObject_ApplyInput(self->car, steer, accel, brake, IsRaceStarted());
         buttons = 0;
         if (IsRaceStarted() == 1) {
-            buttons = pad->GetButton(0xE7FF);
-            if (Input_IsItemButtonPressed(pad->GetButton(0xE3FF)) && RenderObj_UseItem(CarObject_GetRenderObj(self->car), 0, 0)) {
+            buttons = pad->GetPressed(0xE7FF);
+            if (Input_IsItemButtonPressed(pad->GetPressed(0xE3FF)) && RenderObj_UseItem(CarObject_GetRenderObj(self->car), 0, 0)) {
                 CarObject_ApplyDriftBoost(self->car, 5, lbl_806DADB0);
                 ItemSelectChildSprite_SetItem(self->itemSlot, -1, 0);
                 SetRumbleOutput(0, 0);
