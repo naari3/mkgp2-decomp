@@ -154,6 +154,8 @@ extern const char lbl_80369224[];
  * NonMatching result-scene groups. The independent message-length initializer
  * occupies 0x8015E928..0x8015F0FC between those groups. */
 
+#include "game/types/clCSModel.h"
+
 struct VObj {
     virtual ~VObj();
     virtual void v0C();
@@ -304,8 +306,8 @@ extern void KartDriver_Dtor(void *k, int flag);
 
 struct ResultPair {
     char pad[0xc];
-    VObj *a;
-    VObj *b;
+    clCSModel *a;
+    clCSModel *b;
     ~ResultPair() {
         delete a;
         delete b;
@@ -744,8 +746,8 @@ struct RYPair {
     char pad1[3];
     int timer;
     int interval;
-    VObj *a;
-    VObj *b;
+    clCSModel *a;
+    clCSModel *b;
     RYEntry e[3];
 };
 
@@ -762,11 +764,11 @@ struct ResultPartYD {
 };
 
 extern "C" {
-extern void clCSModel_SetScreenPos(VObj *p, float x, float y);
+extern void clCSModel_SetScreenPos(clCSModel *p, float x, float y);
 extern const float lbl_806D8760, lbl_806D86B8, lbl_806D86B4;
-extern void clCSModel_SetAlpha(VObj *p, float a);
-extern void clCSModel_SetScale(VObj *p, float x, float y, float z);
-extern void clCSModel_SetRotation(VObj *p, float x, float y, float z);
+extern void clCSModel_SetAlpha(clCSModel *p, float a);
+extern void clCSModel_SetScale(clCSModel *p, float x, float y, float z);
+extern void clCSModel_SetRotation(clCSModel *p, float x, float y, float z);
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void SetCourseScene3D(RYScene *s);
 extern void LObjList_ApplyForCObj(void *l);
@@ -781,18 +783,18 @@ static inline void RYEntry_Draw(RYPair *p, RYEntry *e) {
                 if (e->subs[j].n >= 0) {
                     float t;
                     float ssc = 0.035f * (t = 1.0f - (float)e->subs[j].n / 15.0f);
-                    VObj *b = p->b;
+                    clCSModel *b = p->b;
                     clCSModel_SetScreenPos(b, e->subs[j].x, e->subs[j].y);
                     clCSModel_SetAlpha(p->b, t);
                     clCSModel_SetScale(p->b, ssc, ssc, ssc);
-                    p->b->v0C();
+                    p->b->Draw();
                 }
             }
             sc = 0.05f * e->scale;
             clCSModel_SetScreenPos(p->a, e->x, e->y);
             clCSModel_SetRotation(p->a, 0.017453292f * e->rx, 0.017453292f * e->ry, 0.017453292f * e->rz);
             clCSModel_SetScale(p->a, sc, sc, sc);
-            p->a->v0C();
+            p->a->Draw();
         }
 }
 
@@ -1089,7 +1091,6 @@ extern void Draw2D_SpriteRGBA(int mode, float x, float y, float r, float g, floa
 void EndingText_Draw(void *unused, float x, float y, int color, const char *text) ;
 }
 
-struct ResultFlake;
 struct ResultVec { float x, y, z; };
 extern "C" {
 extern void KartMovement_ResetOnGoal(void *drv);
@@ -1102,8 +1103,8 @@ extern void CObj_LoadIntoGX(VObj *cam, ResultVec *v);
 extern void CObj_ApplyViewport(VObj *cam, ResultVec *v);
 extern void ProcessSystemTick(int);
 extern int Backup_GetRegion(void);
-extern void clCSModel_SetScreenScale(VObj *f, float a, float b);
-extern void clCSModel_SetPos(VObj *f, float x, float y, float z);
+extern void clCSModel_SetScreenScale(clCSModel *f, float a, float b);
+extern void clCSModel_SetPos(clCSModel *f, float x, float y, float z);
 extern void ClSound_PlayBgmStream(int ch, int n);
 extern unsigned char ClSound_GetBgmVolume(void);
 extern void clStream_setVolume(int ch, unsigned char vol);
@@ -1117,7 +1118,6 @@ extern const float lbl_806D86C0, lbl_806D86C4, lbl_806D86C8;
 struct ResultCam { char d[0x3084]; ResultCam(const char *path); };
 struct ResultModel { char d[0x28]; ResultModel(const char *path, unsigned char flag); };
 struct ResultDriver { char d[0x384]; ResultDriver(int a, int id, float *mtx, int b, int c, int d); };
-struct ResultFlake { char d[0x20]; ResultFlake(const char *path, int flag); };
 
 
 struct ResultKartSlot {
@@ -1226,7 +1226,7 @@ struct ResultFade {
 };
 
 
-static inline void Flake_SetPos(VObj *f, const ResultVec &v) {
+static inline void Flake_SetPos(clCSModel *f, const ResultVec &v) {
     clCSModel_SetPos(f, v.x, v.y, v.z);
 }
 
@@ -1237,8 +1237,8 @@ struct ResultFlakes : RYPair {
         stopped = 0;
         timer = 0;
         interval = 0x78;
-        a = (VObj *)new ResultFlake("it_l_00_star.dat", 1);
-        b = (VObj *)new ResultFlake("k_kira13.dat", 1);
+        a = new clCSModel((void *)"it_l_00_star.dat", 1);
+        b = new clCSModel((void *)"k_kira13.dat", 1);
         clCSModel_SetScreenScale(a, lbl_806D8678, lbl_806D8674);
         { const ResultVec *v = (const ResultVec *)lbl_803686EC; clCSModel_SetPos(a, lbl_803686EC[0], v->y, v->z); }
         clCSModel_SetScale(a, lbl_806D86B4, lbl_806D86B4, lbl_806D86B4);

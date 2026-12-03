@@ -115,11 +115,7 @@ struct clCSPartsYNWindow : clCSPartsInerface { char bytes[0x84 - 0x18]; clCSPart
 struct clCSPartsMsgWindow : clCSPartsInerface { char bytes[0x48 - 0x18]; clCSPartsMsgWindow(); };
 struct clCSPartsTARanking : clCSPartsInerface { char bytes[0xd0 - 0x18]; clCSPartsTARanking(int, int, int); };
 
-struct clCSModel {
-    virtual ~clCSModel();
-    char pad04[0x1c];
-    clCSModel(void *, int);
-};
+#include "game/types/clCSModel.h"
 struct ParamValues { float v[7]; };
 struct ParamPair {
     int a, b;

@@ -48,16 +48,7 @@ extern void PreviewLight_Release(void);
 void *operator new(size_t size);
 void operator delete(void *p);
 
-#include "game/types/clCSModelInterface.h"
-
-struct clCSModel : clCSModelInterface {
-    Normal3D *model;
-    float x, y;
-    float r, g, b, a;
-    clCSModel(void *resource, unsigned char flag);
-    virtual ~clCSModel();
-    virtual void Draw();
-};
+#include "game/types/clCSModel.h"
 
 extern "C" {
 extern void DoublyLinkedList_EraseRange();

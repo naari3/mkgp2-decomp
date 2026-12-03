@@ -925,10 +925,7 @@ TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float y, float s)
 
 }
 
-struct clCSModel {
-    char pad[0x20];
-    clCSModel(void *resource, unsigned char flag);
-};
+#include "game/types/clCSModel.h"
 struct PartVec { float x, y, z; };
 
 /* Three-model holder ctor body: one preview model per slot, placed from
