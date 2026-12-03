@@ -11770,16 +11770,8 @@
     "KartDriver_GetJointByIdx_p6": "KartDriver_GetJointByIdx",
     "KartDriver_GetJointByIdx_p7": "KartDriver_GetJointByIdx",
     "KartDriver_GetJointByIdx_p8": "KartDriver_GetJointByIdx",
-    "Object_GetJObjLocalMatrix_p9": "Object_GetJObjLocalMatrix",
-    "KartDriver_InitFull_rodata_802EADBC_p14": "KartDriver_InitFull_rodata_802EADBC",
-    "KartDriver_InitFull_rodata_802EADBC_p20": "KartDriver_InitFull_rodata_802EADBC",
-    "KartTireFX_SetVisibleAll4Wheels_p23": "KartTireFX_SetVisibleAll4Wheels",
-    "Object_BindMatrixSource_p25": "Object_BindMatrixSource",
     "KartDriver_Render_p26": "KartDriver_Render",
-    "Object_BindMatrixSource_p27": "Object_BindMatrixSource",
     "KartDriver_SetEulerY_4Joints_LastMirrored_p27": "KartDriver_SetEulerY_4Joints_LastMirrored",
-    "Object_GetJObjLocalMatrix_p27": "Object_GetJObjLocalMatrix",
-    "KartDriver_InitFull_rodata_802EADBC_p27": "KartDriver_InitFull_rodata_802EADBC",
     "RenderObj_ItemStateMachine_p28": "RenderObj_ItemStateMachine"
   },
   "src/game/Item.c": {
