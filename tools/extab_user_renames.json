@@ -8079,20 +8079,19 @@
   },
   "src/game/ResultFxScene.c": {
     "__RTTI__17clCSPartsInerface": "data_8048EC90_data_806CF6BC",
-    "@254": "lbl_80360744",
-    "@255": "sdata_806CF1C0_data_8048EC90",
+    "@256": "lbl_80360744",
+    "@257": "sdata_806CF1C0_data_8048EC90",
     "__dt__6TexMgrFv": "dtor_800869D0",
     "__ct__6TexMgrFv": "TexMgr_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__ct__9clCSModelFPCci": "__ct__9clCSModelFPvUc",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "@40": "@etb_8000D734",
-    "@55": "@etb_8000D73C",
-    "@143": "@etb_8000D744",
-    "@190": "@etb_8000D75C",
-    "@244": "@etb_8000D764"
+    "@42": "@etb_8000D734",
+    "@57": "@etb_8000D73C",
+    "@145": "@etb_8000D744",
+    "@192": "@etb_8000D75C",
+    "@246": "@etb_8000D764"
   },
   "src/game/ItemSelectChildSpriteDraw.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
