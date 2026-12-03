@@ -4637,15 +4637,10 @@ game/FlowPanelCtor.cpp:
 	extabindex  start:0x800281FC end:0x80028208
 	.text       start:0x801DA06C end:0x801DA1C4
 
-game/AttractJoinInput.cpp:
-	extab       start:0x80015588 end:0x80015590
-	extabindex  start:0x80028208 end:0x80028214
-	.text       start:0x801DA1C4 end:0x801DA46C
-
 game/clFlowFigure.cpp:
-	extab       start:0x80015590 end:0x8001566C
-	extabindex  start:0x80028214 end:0x80028244
-	.text       start:0x801DA46C end:0x801DAA84
+	extab       start:0x80015588 end:0x8001566C
+	extabindex  start:0x80028208 end:0x80028244
+	.text       start:0x801DA1C4 end:0x801DAA84
 	.rodata     start:0x8039FCB0 end:0x8039FCD0
 	.data       start:0x8049BBE8 end:0x8049BC1C
 	.sdata      start:0x806CFED8 end:0x806CFEE8

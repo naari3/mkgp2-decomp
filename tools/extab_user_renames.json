@@ -8283,15 +8283,6 @@
     "@373": "@eti_8002B460",
     "__RTTI__16clCDispInterface": "data_804EEC98_data_806D08E0"
   },
-  "src/game/clFlowFigure.cpp": {
-    "@60": "clFlowFigure",
-    "@62": "lbl_8039FCC0",
-    "@61": "lbl_8049BBFC",
-    "__ct__13clFlowProcessFv": "InitializeFrameSelection",
-    "__RTTI__13clFlowProcess": "lbl_806CFED8",
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
-    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams"
-  },
   "src/game/clMnCardT01.cpp": {
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
     "__nwa__FUl": "AllocArray",
@@ -10983,5 +10974,24 @@
     "@1135": "@eti_80027E18",
     "@1221": "@etb_800142E4",
     "@1222": "@eti_80027E24"
+  },
+  "src/game/clFlowFigure.cpp": {
+    "__ct__13clFlowProcessFv": "InitializeFrameSelection",
+    "__RTTI__13clFlowProcess": "lbl_806CFED8",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
+    "@131": "clFlowFigure",
+    "@133": "lbl_8039FCC0",
+    "@132": "lbl_8049BBFC",
+    "@179": "@etb_80015588",
+    "@180": "@eti_80028208",
+    "@192": "@etb_80015590",
+    "@193": "@eti_80028214",
+    "@213": "@etb_80015598",
+    "@214": "@eti_80028220",
+    "@226": "@etb_800155A0",
+    "@227": "@eti_8002822C",
+    "@250": "@etb_800155A8",
+    "@251": "@eti_80028238"
   }
 }
