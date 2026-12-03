@@ -6,11 +6,11 @@
  * Card / continue / result flow scene hierarchy (0x801FC1E0..0x80207324).
  *
  *   clYTaskInterface, clMnTaskInterface (game/types/clYTaskInterface.h)
- *     FlowScene (ctor __ct__19clMnCardT0InterfaceFi, dtor __dt__19clMnCardT0InterfaceFv, __vt__9clCGameKP __vt__19clMnCardT0Interface)
+ *     clMnCardT0Interface (ctor __ct__19clMnCardT0InterfaceFi, dtor __dt__19clMnCardT0InterfaceFv, __vt__9clCGameKP __vt__19clMnCardT0Interface)
  *
- * FlowScene and the faders carry an undefined `_key` virtual so CW never
- * emits their vtables here; the vptr stores resolve to the real lbl_*
- * tables through tools/extab_user_renames.json.
+ * The faders carry an undefined `_key` virtual so CW never emits their
+ * vtables here; the vptr stores resolve to the real lbl_* tables through
+ * tools/extab_user_renames.json.
  */
 
 void *operator new(size_t size);
@@ -70,7 +70,7 @@ void CreditMgr_SetActiveSlot(int slot);
 int CreditMgr_GetCoinCount(int slot, int mode);
 }
 
-/* Scene list owned by FlowScene+0x10 (dtor dtor_801F4B10). */
+/* Scene list owned by clMnCardT0Interface+0x10 (dtor dtor_801F4B10). */
 struct ListNode {
     ListNode *prev;
     ListNode *next;
@@ -126,7 +126,7 @@ void MnTaskManager_Add(FlowSceneList *list, clMnTaskInterface *task, int mode);
 void MnTaskManager_KillAll(FlowSceneList *list);
 }
 
-/* Fade helper owned by FlowScene+0x14 (dtor dtor_801F2724). */
+/* Fade helper owned by clMnCardT0Interface+0x14 (dtor dtor_801F2724). */
 struct FlowFader {
     virtual ~FlowFader();
     short a;
@@ -186,7 +186,6 @@ struct clMnCardT0Interface : clMnTaskInterface {
     int cursor;
     clMnCardT0Interface(int id);
 };
-typedef clMnCardT0Interface FlowScene;
 
 struct ResCtrl {
     int resId;
