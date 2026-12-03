@@ -9,11 +9,7 @@ void *operator new(size_t);
 void operator delete(void *) throw();
 typedef float Mtx[3][4];
 struct HSD_DObj;
-struct GXChannel {
-    GXChannel(HSD_JObj *, HSD_DObj *, unsigned int, int);
-    ~GXChannel();
-    unsigned char storage[0x14];
-};
+#include "game/types/GXChannel.h"
 struct Entry {
     clNormal3D *model;
     HSD_JObj *scrollJoint, *sourceJoint;

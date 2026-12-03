@@ -132,7 +132,7 @@ HSD_JObj *LinkedNode_GetField10_OrFallback(clNormal3D *m, int idx);
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void Object_RenderJObjTree(clNormal3D *m, int mask);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *m);
-void *HSD_JObjGetDObj(HSD_JObj *jobj);
+HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXMultVecSR(Mtx m, Vec3f *src, Vec3f *dst);

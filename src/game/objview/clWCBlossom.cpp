@@ -171,11 +171,7 @@ void clWCBlossom::Update() {
 
 typedef struct HSD_DObj HSD_DObj;
 
-struct GXChannel {
-    GXChannel(HSD_JObj *jobj, HSD_DObj *dobj, unsigned int flags, int n);
-    ~GXChannel();
-    unsigned char pad[0x14];
-};
+#include "game/types/GXChannel.h"
 
 struct Effect {
     float active;

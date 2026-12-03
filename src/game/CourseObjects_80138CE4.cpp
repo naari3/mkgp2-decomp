@@ -8,13 +8,7 @@
  */
 
 #include "game/types/Vec3f.h"
-struct DObj;
-struct JObj {
-    char pad0[8];
-    JObj *next;
-    JObj *parent;
-    JObj *child;
-};
+#include "game/types/HSD_JObj.h"
 struct CourseObjTrail {
     float time;
     Vec3f offset;
@@ -45,9 +39,9 @@ extern void *g_marioCoinModel;
 extern void *g_coinSparkleModel;
 extern const float lbl_806D7404;
 
-DObj *HSD_JObjGetDObj(JObj *jobj);
-JObj *Archive_GetRootJObj(void *model);
-JObj *LinkedNode_GetField10_OrFallback(void *model, int idx);
+HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
+HSD_JObj *Archive_GetRootJObj(void *model);
+HSD_JObj *LinkedNode_GetField10_OrFallback(void *model, int idx);
 void Mtx4x4_TransposeTo4x3(const void *src, void *dst);
 void Object_SetColorAlphaOnly(void *model, float alpha, int idx);
 void PSVECAdd(const Vec3f *a, const Vec3f *b, Vec3f *ab);
@@ -62,15 +56,11 @@ void CoinRows_DrawTimed(void);
 
 #include "game/types/ScopedTimer.h"
 
-struct GXChannel {
-    GXChannel(JObj *jobj, DObj *dobj, unsigned int flags, int n);
-    ~GXChannel();
-    unsigned char pad[0x14];
-};
+#include "game/types/GXChannel.h"
 
 extern "C" int GXChannel_PushTransform(GXChannel *ch, float (*m)[4]);
 
-static inline JObj *JObjNext(JObj *j)
+static inline HSD_JObj *JObjNext(HSD_JObj *j)
 {
     return j == 0 ? 0 : j->next;
 }
@@ -215,7 +205,7 @@ extern "C" void CoinRows_Draw(void)
         }
     }
     {
-        JObj *jobj = JObjNext(LinkedNode_GetField10_OrFallback(g_marioCoinModel, 0));
+        HSD_JObj *jobj = JObjNext(LinkedNode_GetField10_OrFallback(g_marioCoinModel, 0));
         GXChannel ch(jobj, HSD_JObjGetDObj(JObjNext(LinkedNode_GetField10_OrFallback(g_marioCoinModel, 0))), 0x40000000, 1);
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->type == 2) {
