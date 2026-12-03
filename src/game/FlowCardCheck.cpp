@@ -379,7 +379,7 @@ static inline void PositionOffsetText(TextManager *text, const Vec2 &position, f
 
 clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashTimer(0), indicator(0) {
     int i;
-    indicator = new clIndicator(0x75, 0x4A, 0x1875, 0x1875, 6);
+    indicator = new SpritePairOwner(0x75, 0x4A, 0x1875, 0x1875, 6);
     SpritePairOwner_SetFrontPos(indicator, lbl_806DB85C, lbl_806DB860);
     SpritePairOwner_SetBackPos(indicator, lbl_806DB85C, lbl_806DB864);
     SpritePairOwner_SetFrontHandlePos(indicator, lbl_806DB868, lbl_806DB86C);
@@ -569,7 +569,7 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
     PlayerData *pd = &g_playerData;
     grp[0] = 0; grp[1] = 0; grp[2] = 0; grp[3] = 0;
     grp[4] = 0; grp[5] = 0; grp[6] = 0;
-    indicator = new clIndicator(-1, 0x4A, -1, 0x1875, 4);
+    indicator = new SpritePairOwner(-1, 0x4A, -1, 0x1875, 4);
     SpritePairOwner_SetBackPos(indicator, lbl_806DB840 + slide, lbl_806DB844);
     SpritePairOwner_SetBackHandlePos(indicator, lbl_806DB840 + slide, lbl_806DB848);
     SpriteGroup_CreateOrInit(&grp[0], kItemGrp0, 0, kItemGrpPos[0].x, kItemGrpPos[0].y);
@@ -1385,7 +1385,7 @@ clFlowCardCheck::clFlowCardCheck()
     for (int i = 0; i < 60; i++) {
         PreloadResource(CardRes(pd, i));
     }
-    indicator = new clIndicator(0x74, 0x14, 0x186F, 0x1871, 5);
+    indicator = new SpritePairOwner(0x74, 0x14, 0x186F, 0x1871, 5);
     SpritePairOwner_SetFrontPos(indicator, 383.0f, 450.0f);
     SpritePairOwner_SetBackPos(indicator, 193.0f, 454.0f);
     SpritePairOwner_SetFrontHandlePos(indicator, 451.0f, 450.0f);

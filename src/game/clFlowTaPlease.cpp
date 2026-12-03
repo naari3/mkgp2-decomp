@@ -239,7 +239,7 @@ static inline void SetTrackLabels(clFlowTaPlease *self, unsigned int round, int 
     Sprite_SetAnimParam(self->sprite,0x1AB4,(short)taSymbols[cup][round]);
 }
 inline void C8SetDigit(AnimSprite *s, int value, short *digit) { Sprite_SetAnimParam(s,*digit,(short)(value+0x1A9A)); }
-clFlowTaPlease::clFlowTaPlease() : prompt(new C8Prompt(0x74,-1,0x1872,-1,5)), box(new C8SpriteBox) {
+clFlowTaPlease::clFlowTaPlease() : prompt(new SpritePairOwner(0x74,-1,0x1872,-1,5)), box(new C8SpriteBox) {
     SetSyncTarget(0x26);
     C8Input *input=C8GetInput();
     input->enabled=1; input->held=0; input->edge=0;

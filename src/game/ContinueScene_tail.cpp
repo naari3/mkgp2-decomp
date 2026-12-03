@@ -22,8 +22,8 @@ CoinCounter::~CoinCounter() {
 
 CoinCounter::CoinCounter(int s) : slot(s), timer(0), done(1), window(0) {
     InputState *in;
-    window = new CoinWindow;
-    window->visible = 1;
+    window = new FlowPanel;
+    window->showBg = 1;
     in = GetInput();
     in->enabled = 1;
     in->held = 0;

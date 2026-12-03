@@ -3,7 +3,7 @@
 
 #include "game/types/clFlowProcess.h"
 
-/* Declare before including (each user already does): clFlowCCInterface, clIndicator */
+/* Declare before including (each user already does): clFlowCCInterface, SpritePairOwner */
 
 class clFlowCardCheck : public clFlowProcess {
 public:
@@ -14,7 +14,7 @@ public:
     int state;
     float timeLeft;
     int result;
-    clIndicator *indicator;
+    SpritePairOwner *indicator;
     clFlowCCInterface *pages[8];
 
     clFlowCardCheck();

@@ -2027,3 +2027,4 @@ when a side starts or leaves a row.
 - Asm that is asm in the original sources (Dolphin OS/mtx, TRK, MusyX
   runtime, `HSD_SaveContext`): `docs/agents/asm_fn_split_20261109.md`.
 - PC-only behaviour, renderer or platform code: that is mkgp2-pc.
+- **TaPassword (game/bitread), 12 units merged into 2 by hand (12-03).** One TU for all twelve functions is 4 bytes off: MWCC lays out uninitialised globals in the order the TU first uses them, and the readers touch the saved text before the text, so the two swap places in .bss (declaration order, `static` and unused inlines change nothing; `= {0}` moves them to .data). So the readers (0x8018A8D4..0x8018B31C) are `TaPassword_Read.c` and the builder with the data is `TaPassword_Build.c`. The same test (does a hand merge keep the .bss order?) tells where other over-split runs really end.

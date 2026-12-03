@@ -19,10 +19,10 @@ void ChoicePanel_Choose(void *, int, int); void ChoicePanel_Close(void *);
 unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSaveAlt(int);
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
 void FlowPanel_Close(void *); int MsgPopup_GetCurrent();
-void SpritePairOwner_FadeOut(void *); void clTimerDisp_SetTime(ItemMsgWnd *, float);
+void SpritePairOwner_FadeOut(void *); void clTimerDisp_SetTime(clTimerDisp *, float);
 void *TextRenderer_GetInstance(); void TextRenderer_Draw(void *, void *, int);
 void ChoicePanel_Update(void *, int, int); void CoinCounter_Draw(void *);
-void FlowPanel_Update(void *, unsigned char); void SpritePairOwner_Tick(CoinPrompt *);
+void FlowPanel_Update(void *, unsigned char); void SpritePairOwner_Tick(SpritePairOwner *);
 }
 static inline void SetSpritePos(Sprite *s, float x, float y) {
     s->x = x;
@@ -62,7 +62,7 @@ extern PlayerData g_playerData;
 int CreditMgr_GetCoinCount(int, int); int CreditMgr_GetPlayState(int);
 int CreditMgr_GetCreditCount(int);
 void CoinCounter_Show(void *); void ChoicePanel_Choose(void *, int, int);
-void ChoicePanel_Close(void *); void clTimerDisp_SetTime(ItemMsgWnd *, float);
+void ChoicePanel_Close(void *); void clTimerDisp_SetTime(clTimerDisp *, float);
 void UiSE_CountdownTick(int); void UiSE_SelectChange(); void UiSE_Decide2();
 void *ItemDisplay_GetOrCreate(); void ItemDisplay_Hide(void *);
 void SpritePairOwner_FadeOut(void *); void card_save_trigger(int);
@@ -77,8 +77,8 @@ static inline unsigned char IsCreditOnly() {
 
 clMnCardT01::clMnCardT01(int arg)
     : clMnCardT0Interface(arg), kind(2), creditOnly(0), retries(0), coins(CreditMgr_GetCoinCount(0, -1)),
-      creditOnlyShown(0), lightTimer(0), counter(0), window(new CoinWindow),
-      prompt(new CoinPrompt(0x74, 0x4A, 0x1874, 0x1875, 4)) {
+      creditOnlyShown(0), lightTimer(0), counter(0), window(new FlowPanel),
+      prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 4)) {
     InputState *in;
     int jp;
     in = GetInput();

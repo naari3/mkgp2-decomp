@@ -92,7 +92,7 @@ void AccoladeTA_PoolTail() {
 }
 
 CoinContinue::CoinContinue()
-    : state(0), timer(lbl_806DB0FC), detail(new ChoicePanel(0, 1, 0xB)), prompt(new CoinPrompt(0x74, 0x4A, 0x1874, 0x1875, 5)) {
+    : state(0), timer(lbl_806DB0FC), detail(new ChoicePanel(0, 1, 0xB)), prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 5)) {
     SetInput(1);
     ChoicePanel *popup = detail.p;
     popup->SetRect(lbl_806DB100, lbl_806DB104, lbl_806DB108, lbl_806DB104);
@@ -729,7 +729,7 @@ void clCSSceneAccoladeTA::Draw() {
 }
 clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     : state(0), timer(lbl_806DB074), x18(0), noRecord(0), rank(-1), showBanner(0), time(lbl_806DB074), best(lbl_806DB078), fade(lbl_806DB07C),
-      credit(0), record(0), banner(0), title(0), coin(0), entry(0), prompt(new CoinPrompt(0x74, -1, 0x1872, -1, 4)),
+      credit(0), record(0), banner(0), title(0), coin(0), entry(0), prompt(new SpritePairOwner(0x74, -1, 0x1872, -1, 4)),
       course(new Sprite(0x14F, 0, 0)), blink(new Blink) {
     rank = TaRecord_GetLastInsertedRank();
     noRecord = fn_80169DF0();

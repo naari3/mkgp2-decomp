@@ -108,11 +108,7 @@ struct SpriteBox {
     ~SpriteBox();
 };
 
-struct CoinPrompt {
-    char body[0x20];
-    CoinPrompt(int a, int b, int c, int d, int e);
-    ~CoinPrompt();
-};
+#include "game/types/SpritePairOwner.h"
 
 struct CreditHud {
     ~CreditHud();
@@ -142,11 +138,7 @@ struct clCSPartsResultRecord : clCSPartsInerface {
 struct clCSSceneGetTitle : clSceneInterface {
 };
 
-struct ItemMsgWnd {
-    char body[0x5C];
-    ItemMsgWnd();
-    ~ItemMsgWnd();
-};
+#include "game/types/clTimerDisp.h"
 
 #include "game/types/ChoicePanel.h"
 
@@ -270,7 +262,7 @@ extern char lbl_806DB088[4];
 extern char lbl_806DB138[8];
 extern TaEntry lbl_80679C88;
 extern PlayerData g_playerData;
-extern ItemMsgWnd *g_flowCardFader;
+extern clTimerDisp *g_flowCardFader;
 extern void *g_flashFx;
 extern float g_totalRaceTime;
 extern int g_reverseRoundFlag;
@@ -340,16 +332,16 @@ void TextRow_AddText(TextRow *row, const char *text, unsigned char r, unsigned c
 void TextRow_Draw(TextRow *row);
 void FlashFx_Hide(void *fx);
 void FlashFx_Show(void *fx);
-void clTimerDisp_SetTime(ItemMsgWnd *w, float t);
-void SpritePairOwner_SetBackHandlePos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_SetFrontHandlePos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_SetBackPos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_SetFrontPos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_Draw(CoinPrompt *p);
-void SpritePairOwner_Tick(CoinPrompt *p);
-void SpritePairOwner_Reset(CoinPrompt *p);
-void SpritePairOwner_FadeOut(CoinPrompt *p);
-void SpritePairOwner_FadeIn(CoinPrompt *p);
+void clTimerDisp_SetTime(clTimerDisp *w, float t);
+void SpritePairOwner_SetBackHandlePos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetBackPos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetFrontPos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_Draw(SpritePairOwner *p);
+void SpritePairOwner_Tick(SpritePairOwner *p);
+void SpritePairOwner_Reset(SpritePairOwner *p);
+void SpritePairOwner_FadeOut(SpritePairOwner *p);
+void SpritePairOwner_FadeIn(SpritePairOwner *p);
 ModeInfo *RoundResult_GetInstance(void);
 void *GetTextureByIdAndLang(int id, int lang);
 const char *GetTextureByIdAndLang_s(int id, int lang);
@@ -386,8 +378,8 @@ static inline void SetInput(unsigned char en) {
     in->edge = 0;
 }
 
-static inline ItemMsgWnd *ItemMsg_Get() {
-    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new ItemMsgWnd);
+static inline clTimerDisp *ItemMsg_Get() {
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
 }
 
 static inline void SetXY(Sprite *s, float x, float y) {
@@ -611,7 +603,7 @@ struct CoinContinue {
     int state;
     float timer;
     DetailHolder detail;
-    Own<CoinPrompt> prompt;
+    Own<SpritePairOwner> prompt;
     PtrVec<FadeObj *> objs;
     CoinContinue();
     ~CoinContinue();
@@ -644,7 +636,7 @@ struct clCSSceneAccoladeTA : clSceneInterface {
     CoinContinue *coin;
     RecName name;
     NameEntry *entry;
-    Own<CoinPrompt> prompt;
+    Own<SpritePairOwner> prompt;
     Own<Sprite> course;
     Own<Blink> blink;
     clCSSceneAccoladeTA();

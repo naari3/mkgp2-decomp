@@ -4,8 +4,8 @@ extern "C" const char ContinueScene_rodata_803F0860[84] = { 71, 80, 67, 111, 110
 extern "C" 
 inline CoinCounter::CoinCounter(int s) : slot(s), timer(0), done(1), window(0) {
     InputState *in;
-    window = new CoinWindow;
-    window->visible = 1;
+    window = new FlowPanel;
+    window->showBg = 1;
     in = GetInput();
     in->enabled = 1;
     in->held = 0;
@@ -192,7 +192,7 @@ clRsContinueTask::~clRsContinueTask() {
 
 clRsContinueTask::clRsContinueTask(int id)
     : clMnCardT0Interface(id), retries(0), coins(CreditMgr_GetCoinCount(0, -1)), noCredit(0), started(0),
-      counter(0), detail(0), prompt(new CoinPrompt(0x74, 0x4A, 0x1874, 0x1875, 3)) {
+      counter(0), detail(0), prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 3)) {
     state = 0;
     timer = lbl_806D1AB8 + 1;
     detail = new ChoicePanel(0, 0, 7);

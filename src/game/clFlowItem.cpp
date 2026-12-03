@@ -43,7 +43,7 @@ struct ItemGridState {
 #include "game/types/ResCtrl.h"
 #include "game/types/PlayerData.h"
 #include "game/types/InputState.h"
-struct RefillSingleton { int state; char opaque[0x58]; RefillSingleton(); };
+#include "game/types/clTimerDisp.h"
 
 extern "C" {
 // Shared item-selection palette and default item IDs.
@@ -85,7 +85,7 @@ extern PlayerData g_playerData;
 extern long g_characterId;
 extern unsigned char g_roundItemChoices[3];
 extern InputState *g_pInputState;
-extern RefillSingleton *g_flowCardFader;
+extern clTimerDisp *g_flowCardFader;
 void RefillChoice_MoveCursor(RefillChoice *, int);
 void RefillChoice_Update(RefillChoice *);
 int ItemUnlock_Get(int, int);
@@ -123,7 +123,7 @@ void UiSE_KeyPress();
 void UiSE_Decide2();
 void UiSE_CursorMove();
 void UiSE_SelectChange();
-void clTimerDisp_SetTime(RefillSingleton *, float);
+void clTimerDisp_SetTime(clTimerDisp *, float);
 void SpriteAnimHandle_Flush(void *);
 // Sprite-group descriptors (.sdata 0x806D0728..0x806D0784), in address order.
 int ItemSelectState_data_806D0728 = 81;
@@ -267,8 +267,8 @@ static inline float SlideX(int offset, float x) {
     float slide = lbl_806DB8D4 * (offset * lbl_806DB918);
     return slide + x;
 }
-static inline RefillSingleton *GetRefillSingleton() {
-    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new RefillSingleton);
+static inline clTimerDisp *GetTimerDisp() {
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
 }
 static inline void ApplyFade(ItemSelectState *self, float fade) {
     int alpha = 255.0f * fade;
@@ -419,8 +419,8 @@ extern void ItemDisplay_Draw(void *);
 extern void ItemDisplay_Update(void *disp);
 extern void ItemDisplay_Start(void *disp, int id);
 extern void ItemDisplay_Destroy(void);
-extern void clTimerDisp_Draw(RefillSingleton *wnd);
-extern void clTimerDisp_dtor(RefillSingleton *wnd, int flag);
+extern void clTimerDisp_Draw(clTimerDisp *wnd);
+extern void clTimerDisp_dtor(clTimerDisp *wnd, int flag);
 extern void SpriteHandle_ResetAll(void);
 extern void DestroyRumbleController(void);
 extern void SetRumbleOutput(int a, int b);
@@ -1024,7 +1024,7 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
         break;
     }
     case 6:
-        clTimerDisp_SetTime(GetRefillSingleton(), lbl_806DB8A0);
+        clTimerDisp_SetTime(GetTimerDisp(), lbl_806DB8A0);
         if (self->resultCode == 90) self->doneFlag = 1;
         break;
     }
@@ -1197,8 +1197,8 @@ clFlowItem::clFlowItem() {
         this->hudSpr[3] = SpriteHandle_CreateDefault(&desc, 7);
         SpriteHandle_SetActiveFlag(this->hudSpr[3], 0);
         SpriteHandle_RecomputeCull(this->hudSpr[3]);
-        GetRefillSingleton();
-        GetRefillSingleton()->state = 6;
+        GetTimerDisp();
+        GetTimerDisp()->prio = 6;
         ItemDisplay_GetOrCreate();
         ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1AE6);
         InitRumbleController(1);
@@ -1213,7 +1213,7 @@ clFlowItem::~clFlowItem() {
     int i;
 
     DestroyRumbleController();
-    GetRefillSingleton()->state = 4;
+    GetTimerDisp()->prio = 4;
     ItemMsg_Destroy();
     ItemDisplay_Destroy();
     for (i = 0; i < 2; i++) {
@@ -1332,7 +1332,7 @@ int clFlowItem::Update() {
         SetRumbleOutput(0, 0);
         SetRumbleOutput(1, 0);
         this->fadeAlpha = lbl_806DB8A0;
-        clTimerDisp_SetTime(GetRefillSingleton(), lbl_806DB8A0);
+        clTimerDisp_SetTime(GetTimerDisp(), lbl_806DB8A0);
         SpriteHandle_SetCornerAlpha(this->hudSpr[3],
                                     (int)(lbl_806DB894 * ((float)this->frameCounter / lbl_806DB8A4)));
         if (this->frameCounter >= 0x28) {
@@ -1364,7 +1364,7 @@ int clFlowItem::Update() {
         if (this->fadeAlpha < lbl_806DB888) {
             this->fadeAlpha = lbl_806DB8A0;
         }
-        clTimerDisp_SetTime(GetRefillSingleton(), this->fadeAlpha);
+        clTimerDisp_SetTime(GetTimerDisp(), this->fadeAlpha);
     }
     ItemDisplay_Update(ItemDisplay_GetOrCreate());
     return this->nextSceneId;
@@ -1386,5 +1386,5 @@ void clFlowItem::Draw() {
         ItemGrid_Draw(this->itemGrid);
     }
     ItemDisplay_Draw(ItemDisplay_GetOrCreate());
-    clTimerDisp_Draw(GetRefillSingleton());
+    clTimerDisp_Draw(GetTimerDisp());
 }

@@ -11,19 +11,13 @@
 #include "game/FlowScene.h"
 #include "game/types/PlayerData.h"
 
-struct CoinWindow {
-    int state;
-    char pad04[0x1C];
-    unsigned char visible;
-    char pad21[0x47];
-    CoinWindow();
-};
+#include "game/types/FlowPanel.h"
 
-#include "game/types/CoinPrompt.h"
+#include "game/types/SpritePairOwner.h"
 
 #include "game/types/ChoicePanel.h"
 
-#include "game/types/ItemMsgWnd.h"
+#include "game/types/clTimerDisp.h"
 
 struct MsgParam {
     int a;
@@ -49,7 +43,7 @@ struct ItemDisplay;
 struct RankLog;
 
 extern "C" {
-extern ItemMsgWnd *g_flowCardFader;
+extern clTimerDisp *g_flowCardFader;
 extern const int lbl_806D1AB8;
 extern unsigned char g_continueChosen;
 extern unsigned char lbl_806D17F1;
@@ -78,19 +72,19 @@ extern const float lbl_806DC00C;
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
 bool CreditMgr_TryConfirmPlay(int slot);
-void FlowPanel_Destroy(CoinWindow *p, int flag);
-void FlowPanel_Draw(CoinWindow *p);
-void FlowPanel_Update(CoinWindow *p, bool on);
-void FlowPanel_SetText(CoinWindow *p, const char *text, int line);
-void FlowPanel_Close(CoinWindow *p);
-void FlowPanel_Open(CoinWindow *p, MsgParam *param);
-void SpritePairOwner_dtor(CoinPrompt *p, int flag);
-void SpritePairOwner_Reset(CoinPrompt *p);
-void SpritePairOwner_SetFrontPos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_SetFrontHandlePos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_SetBackPos(CoinPrompt *p, float a, float b);
-void SpritePairOwner_SetBackHandlePos(CoinPrompt *p, float a, float b);
-void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
+void FlowPanel_Destroy(FlowPanel *p, int flag);
+void FlowPanel_Draw(FlowPanel *p);
+void FlowPanel_Update(FlowPanel *p, bool on);
+void FlowPanel_SetText(FlowPanel *p, const char *text, int line);
+void FlowPanel_Close(FlowPanel *p);
+void FlowPanel_Open(FlowPanel *p, MsgParam *param);
+void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
+void SpritePairOwner_Reset(SpritePairOwner *p);
+void SpritePairOwner_SetFrontPos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetBackPos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetBackHandlePos(SpritePairOwner *p, float a, float b);
+void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 void ChoicePanel_Choose(ChoicePanel *p, int a, int b);
 void ChoicePanel_dtor(ChoicePanel *p, int flag);
 void ChoicePanel_Close(ChoicePanel *p);
@@ -107,8 +101,8 @@ unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 unsigned char PlayerData_HasReachedRound(void *data, int cc, int cup, int mode);
 }
 
-static inline ItemMsgWnd *ItemMsg_Get() {
-    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new ItemMsgWnd);
+static inline clTimerDisp *ItemMsg_Get() {
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
 }
 
 static inline RankLog *GetRankLog() {
@@ -127,17 +121,7 @@ static inline bool IsNoCredit() {
 
 #include "game/types/CoinPromptHolder.h"
 
-struct CoinCounter {
-    int slot;
-    int timer;
-    unsigned char done;
-    CoinWindow *window;
-    CoinCounter(int s);
-    ~CoinCounter();
-    void Update();
-    void Draw();
-    void Show();
-};
+#include "game/types/CoinCounter.h"
 
 struct ContinueScene : clMnCardT0Interface {
     int retries;

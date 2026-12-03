@@ -6677,59 +6677,17 @@ game/bbox/clPacnflower.cpp:
 	.data       start:0x80495DA8 end:0x80495DD0
 	.sdata      start:0x806CFBE8 end:0x806CFBF8
 
-game/bitread/TaPassword_GetRecord.c:
-	extab       start:0x80011E50 end:0x80011E58
-	extabindex  start:0x80026E70 end:0x80026E7C
-	.text       start:0x8018A8D4 end:0x8018AD70
-
-game/bitread/TaPassword_GetDir.c:
-	extab       start:0x80011E58 end:0x80011E60
-	extabindex  start:0x80026E7C end:0x80026E88
-	.text       start:0x8018AD70 end:0x8018AE34
-
-game/bitread/TaPassword_GetType.c:
-	extab       start:0x80011E60 end:0x80011E68
-	extabindex  start:0x80026E88 end:0x80026E94
-	.text       start:0x8018AE34 end:0x8018AEF8
-
-game/bitread/TaPassword_GetStage.c:
-	extab       start:0x80011E68 end:0x80011E70
-	extabindex  start:0x80026E94 end:0x80026EA0
-	.text       start:0x8018AEF8 end:0x8018AFC0
-
-game/bitread/TaPassword_GetClass.c:
-	extab       start:0x80011E70 end:0x80011E78
-	extabindex  start:0x80026EA0 end:0x80026EAC
-	.text       start:0x8018AFC0 end:0x8018B088
-
-game/bitread/TaPassword_GetChara.c:
-	extab       start:0x80011E78 end:0x80011E80
-	extabindex  start:0x80026EAC end:0x80026EB8
-	.text       start:0x8018B088 end:0x8018B14C
-
-game/bitread/TaPassword_GetName.c:
-	extab       start:0x80011E80 end:0x80011E88
-	extabindex  start:0x80026EB8 end:0x80026EC4
-	.text       start:0x8018B14C end:0x8018B248
-
-game/bitread/TaPassword_ClearSavedText.c:
-	.text       start:0x8018B248 end:0x8018B2E4
-
-game/bitread/TaPassword_GetSavedText.c:
-	.text       start:0x8018B2E4 end:0x8018B300
-
-game/bitread/TaPassword_GetText.c:
-	.text       start:0x8018B300 end:0x8018B31C
+game/bitread/TaPassword_Read.c:
+	extab       start:0x80011E50 end:0x80011E88
+	extabindex  start:0x80026E70 end:0x80026EC4
+	.text       start:0x8018A8D4 end:0x8018B31C
 
 game/bitread/TaPassword_Build.c:
 	extab       start:0x80011E88 end:0x80011E90
 	extabindex  start:0x80026EC4 end:0x80026ED0
-	.text       start:0x8018B31C end:0x8018CC64
+	.text       start:0x8018B31C end:0x8018CD68
 	.rodata     start:0x80377BC0 end:0x80377E60
 	.bss        start:0x80677EE8 end:0x80677F3C
-
-game/bitread/TaPassword_Clear.c:
-	.text       start:0x8018CC64 end:0x8018CD68
 
 game/objview/clPCFruit.cpp:
 	extab       start:0x80011E90 end:0x80011EDC
