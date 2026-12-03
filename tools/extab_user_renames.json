@@ -423,10 +423,6 @@
     "@19": "@etb_80008E9C",
     "@20": "@eti_800219B0"
   },
-  "src/game/Terrain_WallEdgeTest.c": {
-    "emptyWallSegment": "extern:Terrain_WallEdgeTest_rodata_802E9828",
-    "@54": "@eti_8001F8C8"
-  },
   "src/game/Object_Color.c": {
     "extab_Object_SetColorRGBA": "@etb_80005960",
     "extab_Object_SetColorAlphaOnly": "@etb_80005968",
@@ -2348,9 +2344,6 @@
     "@115": "@eti_8001FBF8",
     "@137": "@etb_80005F50",
     "@138": "@eti_8001FC04"
-  },
-  "src/game/Terrain_RaycastWall.c": {
-    "__dt__14TerrainStepperFv": "dtor_80036988"
   },
   "src/game/QuadFrame_FromCornerPtrs.c": {
     "@173": "@etb_80005CA0",
@@ -11046,5 +11039,23 @@
     "@183": "@eti_8001F5EC",
     "@205": "@etb_80005948",
     "@206": "@eti_8001F5F8"
+  },
+  "src/game/Terrain.c": {
+    "__dt__14TerrainStepperFv": "dtor_80036988",
+    "emptyWallSegment": "extern:Terrain_WallEdgeTest_rodata_802E9828",
+    "@114": "@etb_80005C18",
+    "@115": "@eti_8001F880",
+    "@181": "@etb_80005C20",
+    "@182": "@eti_8001F88C",
+    "@282": "@etb_80005C28",
+    "@283": "@eti_8001F898",
+    "@331": "@etb_80005C70",
+    "@332": "@eti_8001F8A4",
+    "@400": "@etb_80005C78",
+    "@401": "@eti_8001F8B0",
+    "@436": "@etb_80005C80",
+    "@437": "@eti_8001F8BC",
+    "@491": "@etb_80005C88",
+    "@492": "@eti_8001F8C8"
   }
 }
