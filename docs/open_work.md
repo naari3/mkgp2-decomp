@@ -1503,6 +1503,20 @@ piece of the port's C++ ABI bridge) and from typed members.
     types/clIntCounter801F.h define them again). clNameDisp.cpp has its own
     clCounterInterface with ten pure slots for a weak table at 0x804EE898;
     work out that table before merging.
+  - ChoicePanel (implemented in resultscene_nm1.cpp, views in 6 more
+    files) holds two std::vector members; resultscene_shared.h spells them
+    as hand-written ResultBuf1/2, so one header waits for the same MSL
+    decision.
+  - TextManager (types/TextManager.h, full layout from TextRenderer_Draw)
+    absorbed GlyphText, CardStackText and TextDraw801F. Still separate:
+    TexMgr, TextSprite (TextRow, clCpop: deleted without a destructor
+    call, so that class has none), csSceneCoinMilage's TextSprite (an
+    extra weak destructor) and the ...Text classes. FlowScene.h,
+    clMnYesNoSupport.h and anon_8021BC44Types.h define
+    TEXTMANAGER_EXTERN_DTOR; a unit that needs the inline destructor
+    defines `inline TextManager::~TextManager() {}` after them.
+  - csSceneCoinMilage keeps a spelled-out ResCtrl (inline destructor in its
+    main .text; struct copies with `tail0..3`, not an array).
   - CountText in RaceHudResultTA/clCSResultGP is clCSPartsGoal, but those
     units' `new` must not see a class operator delete (the EH cleanup
     would call a weak clCTaskInterface::operator delete).
