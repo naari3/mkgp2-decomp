@@ -280,8 +280,8 @@ extern const float lbl_806D7338;
 extern const float lbl_806D733C;
 extern const float lbl_806D7340;
 extern const float lbl_806D7344;
-extern Vec BiribiriLand_Update_bss_80677C88;
-extern Vec BiribiriLand_Update_bss_80677C94;
+extern Vec g_biribiriCamEye;
+extern Vec g_biribiriCamInterest;
 }
 
 static inline unsigned char BiribiriCheckObstacleHit(BiribiriObstacles *obs, Vec *pos)
@@ -391,10 +391,10 @@ int clCGamePC::Update()
             KartMovement_ResetOnGoal(CarObject_GetRenderObj(self->car));
         }
     }
-    CObj_LoadProjMatrix(self->scene, &BiribiriLand_Update_bss_80677C88);
-    CObj_ApplyScissor(self->scene, &BiribiriLand_Update_bss_80677C94);
+    CObj_LoadProjMatrix(self->scene, &g_biribiriCamEye);
+    CObj_ApplyScissor(self->scene, &g_biribiriCamInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(BiribiriLand_Update_bss_80677C88, BiribiriLand_Update_bss_80677C94);
+    VfxSlotMgr_Update(g_biribiriCamEye, g_biribiriCamInterest);
     if (IsRaceStarted() && self->finished == 0 && g_raceTimeRemaining >= 0.0f) {
         g_raceTimeRemaining -= 0.016666668f;
         if (g_raceTimeRemaining < 0.0f) {

@@ -194,8 +194,8 @@ extern unsigned int lbl_806D72DC;
 extern unsigned int lbl_806D72E0;
 extern unsigned int lbl_806D72E4;
 extern unsigned int lbl_806D72E8;
-extern Vec3 SuikaBall_Update_bss_80677C70;
-extern Vec3 SuikaBall_Update_bss_80677C7C;
+extern Vec3 g_suikaCamEye;
+extern Vec3 g_suikaCamInterest;
 extern void ClRomTable_PurgeAll();
 extern void ItemObjectManager_Reset();
 void MemoryManager_Free(void *p);
@@ -1159,10 +1159,10 @@ int clCGameMR::Update()
         clNormal3D_Exec(slot->objB);
     }
     self->m60->Update();
-    CObj_LoadProjMatrix(self->scene, &SuikaBall_Update_bss_80677C70);
-    CObj_ApplyScissor(self->scene, &SuikaBall_Update_bss_80677C7C);
+    CObj_LoadProjMatrix(self->scene, &g_suikaCamEye);
+    CObj_ApplyScissor(self->scene, &g_suikaCamInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(SuikaBall_Update_bss_80677C70, SuikaBall_Update_bss_80677C7C);
+    VfxSlotMgr_Update(g_suikaCamEye, g_suikaCamInterest);
     if (IsRaceStarted() && self->finished == 0 && g_raceTimeRemaining >= 0.0f) {
         g_raceTimeRemaining -= 0.016666668f;
         if (g_raceTimeRemaining < 0.0f) {
