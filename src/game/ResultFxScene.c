@@ -21,64 +21,27 @@ struct SpritePos {
 #include "game/types/TexMgr.h"
 
 extern "C" {
-extern char __vt__17clCSPartsInerface[];
-extern char __vt__18clCSPartsChallenge[];
-extern char __vt__16clCSPartsConquer[];
-extern int ResultFx_rodata_803604D8[];
-extern int ResultFx_rodata_80360498[][2];
-extern unsigned int ConfettiField_rodata_80360520[];
-extern char ResultFx_data_806CF688[4];
-extern char ResultFx_data_806CF68C[4];
 extern int g_cupId;
 extern const float lbl_806D77AC, lbl_806D77B0, lbl_806D77B8, lbl_806D7840, lbl_806D7860;
-extern const float lbl_806D7868;
 extern const float lbl_806D788C, lbl_806D7890, lbl_806D7894, lbl_806D7898;
-extern void PreloadResource(int resId);
 extern void ReleaseResource(int resId);
 extern void SpriteAnimHandle_Destroy(void *h, int flag);
-extern void SpriteHandle_Destroy(int h);
 extern void SpriteGroup_CreateOrInit(void *out, const char *name, int mode, float a, float b);
-extern void TexMgr_Init(void *self);
 extern void TexMgr_SetTexture(void *self, const char *fmt, ...);
-extern void TexMgr_Apply(void *self);
 extern const char *GetTextureByIdAndLang(int id, int lang);
 extern int Cup_GetName(int id, int lang);
-extern void *OrthoCam_GetView(void);
-extern void *PreviewLight_Get(void);
-extern unsigned char CamView_Begin(void *rt);
-extern void PreviewLight_Apply(void *rt);
-extern void CamView_SetupLights(void *rt);
-extern void PreviewLight_Deactivate(void *rt);
-extern void CamView_End(void *rt);
-extern void OrthoCam_Release(void);
-extern void PreviewLight_Release(void);
-extern int OrthoCam_Acquire(void);
-extern int PreviewLight_Acquire(void);
-extern void HSD_StateSetCullMode(int mode);
-extern void HSD_StateInitDirect(int a, int b);
-extern void *HSD_CObjGetCurrent(void);
-extern void HSD_CObjGetViewingMtx(void *cam, Mtx m);
-extern void GXSetCurrentMtx(int id);
-extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
-extern void GXLoadPosMtxImm(Mtx m, int id);
-extern void GXBegin(int prim, int fmt, int n);
-extern void *FUN_8003b120(unsigned long size);
-extern void MemoryManager_Free(void *p);
 extern void SpriteAnim_Draw(void *p);
 extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *p, void *tm, int n);
-extern void MemoryManager_TimedFree(void *p);
 }
 
 extern "C" {
-extern void ResCtrl_Init();
 extern void clCSModel_SetRotationY(void *h, float rot);
 extern void clCSModel_SetScale(void *h, float sx, float sy, float sz);
 extern void clCSModel_SetScreenPos(void *h, float x, float y);
 extern void ClSound_FadeOut(int id, int on);
 extern unsigned char SpriteAnim_IsPlaying(void *spr);
 extern void SpriteAnim_Sample(void *spr, short id, struct SpritePos *out);
-extern void dtor_80082960();
 
 
 extern unsigned char PlayerData_AllCupsCleared3rd(void *data, int cc);
@@ -117,45 +80,15 @@ static const int s_cupParam[8][3] = {
 #include "game/types/ResCtrl.h"
 
 extern "C" {
-extern void fn_801678FC(int layer, float r, float g, float b, float a);
-extern void Draw2D_SpriteAlpha(int obj, float x, float y, float a, int id, int flag);
-extern void Draw2D_SpriteScaledRGBA(int obj, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int flag);
-extern void SpriteHandle_DrawOnce(void *res, int n);
-extern const char *Course_GetTexture(int cup, int line, int lang);
-extern unsigned char IsCardValid(void);
-extern int MiniGame_GetTimerValue(void);
-extern const float *MiniGame_GetCourseData(void);
 extern void TexMgr_SetPos(void *tm, float x, float y);
 extern void TexMgr_SetAlign(void *tm, int on);
-extern void TexMgr_SetScale(void *tm, float sx, float sy);
 extern void TexMgr_ApplyAlign(void *tm);
-extern int isJapanese(void);
-extern int sprintf(char *buf, const char *fmt, ...);
-extern unsigned long strlen(const char *s);
 extern unsigned char ClSound_IsActive(int id);
-extern unsigned char clStream_IsPlaying(int id);
-extern void ClSound_PlayBgmStream(int a, int b);
-extern int ClSound_GetBgmVolume(void);
-extern void clStream_setVolume(int a, int v);
-extern void SpriteAnimParamBlock_Reload(void *p, int id);
-extern void clMnPedalSprTask_Close(void *h);
 extern void SpriteAnimHandle_Flush(void *p);
 extern void SoundMgr_Play(int id);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *p, int id, int v);
-extern void SpriteHandle_SetScale(int h, float sx, float sy);
-extern void SpriteHandle_SetCornerAlpha(int h, int a);
-extern void SpriteHandle_SetActiveFlag(int h, int f);
-extern void clStream_fade(int a, int b);
 extern unsigned char Sprite_AdvanceAnim(void *spr, float dt);
-extern void SpriteHandle_RecomputeCull(int h);
-extern void *GetInputManager(void);
-extern InputPlayer *InputMgr_GetPlayer(void *, int);
-extern void SetRumbleMode(unsigned int ch, unsigned int mode, int duration);
 extern struct { char pad[0x20]; signed char f20; } g_backupData;
-extern char ResultFx_data_806CF690[4];
-extern const char lbl_806D77C4[4];
-extern const char lbl_806D780C[7];
-extern const char lbl_806D7824[5];
 extern const float lbl_806D77A8, lbl_806D77B4, lbl_806D77BC, lbl_806D77C0, lbl_806D77C8, lbl_806D77CC;
 extern const float lbl_806D77D0, lbl_806D77D4, lbl_806D77D8, lbl_806D77DC, lbl_806D77E0, lbl_806D77E4;
 extern const float lbl_806D77E8, lbl_806D77EC, lbl_806D77F0, lbl_806D77F4, lbl_806D77F8, lbl_806D77FC;
@@ -172,7 +105,6 @@ extern const float lbl_806DA870, lbl_806DA874;
 
 #include "game/types/HandleF.h"
 
-extern "C" HandleF *clMnPedalSprTask_Create(int a, int obj, int b);
 
 /* Four-byte sprite-group names kept as ints (the original data is a word). */
 extern "C" {

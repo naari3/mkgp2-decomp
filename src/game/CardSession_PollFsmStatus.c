@@ -1,6 +1,4 @@
 extern void *Sci2Card_Singleton_Get(void);
-extern unsigned char Sci2Card_IsIdleOrExhausted(void *card);
-extern unsigned char Sci2Card_IsStatusOkNonTerm(void *card);
 extern unsigned char Sci2Card_IsStatus3Five(void *card);
 extern unsigned char Sci2Card_IsRetryExhausted(void *card);
 extern unsigned char Sci2Card_IsStatus2Two(void *card);

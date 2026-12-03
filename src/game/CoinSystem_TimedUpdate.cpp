@@ -11,8 +11,6 @@ void CoinSystem_UpdateAll(void);
 unsigned long OSGetTick(void);
 void Profiler_RecordFrame(int id, float ms);
 extern const float lbl_806D7404;
-extern unsigned int lbl_806D7408;
-extern void __dt__11ScopedTimerFv();
 void CoinSystem_TimedUpdate(void);
 
 }

@@ -81,11 +81,9 @@ extern int AttractJoin_Poll(void *self);
 extern int lbl_8049BBE8[];
 
 extern const float lbl_806DA234;
-extern void MemoryManager_TimedFree(void *p);
 extern void FlowTimer_Set(float level);
 extern void Sprite_Destroy(void *sprite, int flag);
 
-extern void __dt__13clFlowProcessFv(void *self, int flag);
 extern void ReleaseResource(int id);
 extern void SetRumbleOutput(int a, int b);
 extern void DestroyRumbleController(void);

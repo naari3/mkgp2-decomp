@@ -6,8 +6,6 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
 
-extern const float lbl_806D51C0; /* 0.0 */
-extern const float lbl_806D51C4; /* 1.0 */
 extern const float lbl_806D51D8; /* 0.05 */
 extern const float lbl_806D51EC; /* 0.6 */
 extern void CoinJumpFx_SpawnSlots(unsigned char *e);

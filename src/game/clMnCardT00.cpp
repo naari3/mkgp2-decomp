@@ -52,7 +52,6 @@ unsigned char YesNo_IsOpen();
 int Sci2Card_PollResponseStatusTri();
 void UiSE_CountdownTick(int);
 extern const int lbl_806DA860;
-extern const char lbl_803BFCB8[];
 extern const int lbl_803BFF54[];
 extern PlayerData g_playerData;
 void *GetInputManager(void);

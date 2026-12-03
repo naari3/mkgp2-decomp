@@ -16,49 +16,21 @@ typedef float Mtx[3][4];
 #include "game/types/TexMgr.h"
 
 extern "C" {
-extern unsigned int ConfettiField_rodata_80360520[];
-extern int ResultFxScene_rodata_803606C4[];
-extern int ResultFxScene_rodata_803606E4[][3];
 extern int g_cupId;
 extern const float lbl_806D77AC, lbl_806D77B0, lbl_806D77B8, lbl_806D7840, lbl_806D7860;
-extern const float lbl_806D7868;
 extern const float lbl_806D788C, lbl_806D7890, lbl_806D7894, lbl_806D7898;
 extern void PreloadResource(int resId);
 extern void ReleaseResource(int resId);
 extern void SpriteAnimHandle_Destroy(void *h, int flag);
 extern void SpriteHandle_Destroy(int h);
 extern void SpriteGroup_CreateOrInit(void *out, const char *name, int mode, float a, float b);
-extern void TexMgr_Init(void *self);
 extern void TexMgr_SetTexture(void *self, const char *fmt, ...);
 extern void TexMgr_Apply(void *self);
 extern const char *GetTextureByIdAndLang(int id, int lang);
 extern int Cup_GetName(int id, int lang);
-extern void *OrthoCam_GetView(void);
-extern void *PreviewLight_Get(void);
-extern unsigned char CamView_Begin(void *rt);
-extern void PreviewLight_Apply(void *rt);
-extern void CamView_SetupLights(void *rt);
-extern void PreviewLight_Deactivate(void *rt);
-extern void CamView_End(void *rt);
-extern void OrthoCam_Release(void);
-extern void PreviewLight_Release(void);
-extern int OrthoCam_Acquire(void);
-extern int PreviewLight_Acquire(void);
-extern void HSD_StateSetCullMode(int mode);
-extern void HSD_StateInitDirect(int a, int b);
-extern void *HSD_CObjGetCurrent(void);
-extern void HSD_CObjGetViewingMtx(void *cam, Mtx m);
-extern void GXSetCurrentMtx(int id);
-extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
-extern void GXLoadPosMtxImm(Mtx m, int id);
-extern void GXBegin(int prim, int fmt, int n);
-extern void *FUN_8003b120(unsigned long size);
-extern void MemoryManager_Free(void *p);
 extern void SpriteAnim_Draw(void *p);
 extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *p, void *tm, int n);
-extern void MemoryManager_TimedFree(void *p);
-extern void dtor_800869D0();
 }
 
 
