@@ -268,7 +268,7 @@ unsigned char TitleCheck_UndefeatedStreak15(void)
 
 unsigned char fn_800A8438(void)
 {
-    if (lbl_806CF1F8 >= 0 && lbl_806CF1F8 < 60) {
+    if (g_airStateFrames >= 0 && g_airStateFrames < 60) {
         if (g_raceResult > 0) {
             SetTitle(0x47, 0);
             return 1;
