@@ -30,10 +30,10 @@ extern const float lbl_806D9E78, lbl_806D9E7C, lbl_806D9E80;
 void SetSyncTarget(int);
 void SetupBgSprites(int);
 int Course_GetPreviewAnimId(int, int, int);
-void Sprite_SetAnimParam(CourseSprite *, int, int);
-void Sprite_AdvanceAnim(CourseSprite *, float);
+void Sprite_SetAnimParam(Sprite *, int, int);
+void Sprite_AdvanceAnim(Sprite *, float);
 void Sprite_Destroy(void *, int);
-void SpriteAnim_Preload(CourseSprite *);
+void SpriteAnim_Preload(Sprite *);
 void SpriteAnim_Draw(void *);
 int Round_GetLabelAnimId(int);
 int Cup_GetPanelSpriteId(int);
@@ -86,7 +86,7 @@ clFlowGpPlease::clFlowGpPlease() {
     SetupBgSprites(0);
     InputState *input = SINGLETON_INSTANCE(g_pInputState);
     input->enabled = 1; input->held = 0; input->edge = 0;
-    CourseSprite *sprite = new CourseSprite(0x14f, 0, 0);
+    Sprite *sprite = new Sprite(0x14f, 0, 0);
     sprite->x = lbl_806D9E30; sprite->y = lbl_806D9E34;
     Sprite_SetAnimParam(sprite, 0xa9c, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 0));
     Sprite_SetAnimParam(sprite, 0xa9d, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 1));
@@ -94,7 +94,7 @@ clFlowGpPlease::clFlowGpPlease() {
     sprite->layer = 0;
     nsMenuUtil::clMenuNode *panel = new nsMenuUtil::clMenuNode(sprite, 0);
     list.push_back(panel);
-    sprite = new CourseSprite(0x193, 1, 0);
+    sprite = new Sprite(0x193, 1, 0);
     sprite->x = lbl_806D9E30; sprite->y = lbl_806D9E38;
     panel = new nsMenuUtil::clMenuNode(sprite, 10);
     FadeNodeIn(panel);
@@ -106,12 +106,12 @@ clFlowGpPlease::clFlowGpPlease() {
         FKDrawView_SetLayer(((nsFlowGpPlease::clItemInfoNode *)panel)->holder.p, 6);
         list.push_back(panel);
     }
-    sprite = new CourseSprite(0x195, 1, 0);
+    sprite = new Sprite(0x195, 1, 0);
     sprite->x = lbl_806D9E30; sprite->y = lbl_806D9E44;
     Sprite_SetAnimParam(sprite, 0x1732, Round_GetLabelAnimId(g_roundIndex));
     panel = new nsMenuUtil::clMenuNode(sprite, 20);
     list.push_back(panel);
-    sprite = new CourseSprite(0x194, 1, 0);
+    sprite = new Sprite(0x194, 1, 0);
     sprite->x = lbl_806D9E30; sprite->y = lbl_806D9E48;
     sprite->scaleX = lbl_806D9E4C; sprite->scaleY = lbl_806D9E24;
     panel = new nsMenuUtil::clMenuNode(sprite, 20);
