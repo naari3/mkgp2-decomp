@@ -297,9 +297,7 @@ void CardEntry_TickChoice(CardEntry *self);
 void CardEntry_TickPanelOpen(CardEntry *self);
 }
 
-
 extern "C" void CardEntry_Update(CardEntry *self);
-
 
 extern "C" void CardEntry_TickEject(CardEntry *self);
 
@@ -310,7 +308,6 @@ extern "C" void CardEntry_TickAccepted(CardEntry *self);
 extern "C" void CardEntry_TickChoice(CardEntry *self);
 
 extern "C" void CardEntry_TickPanelOpen(CardEntry *self);
-
 
 /* 0x24: "buy a new card" step (main flow +0x20). */
 struct CardBuy {
@@ -355,7 +352,6 @@ void CardBuy_TickCreate(CardBuy *self);
 void CardBuy_TickChoice(CardBuy *self);
 }
 
-
 extern "C" void CardBuy_Update(CardBuy *self);
 
 extern "C" void CardBuy_TickEject(CardBuy *self);
@@ -393,7 +389,6 @@ extern "C" void CardBuy_TickCreate(CardBuy *self);
 
 extern "C" void CardBuy_TickChoice(CardBuy *self);
 
-
 /* 0x20: "insert coins" step (main flow +0x10). */
 struct CoinWait {
     OwnX<ChoicePanel> panel;
@@ -425,11 +420,9 @@ void CoinWait_TickPanelOpen(CoinWait *self);
 void CoinWait_ShowReceiptTest(CoinWait *self);
 }
 
-
 extern "C" void CoinWait_TickFinish(CoinWait *self);
 
 extern "C" void CoinWait_Update(CoinWait *self);
-
 
 extern "C" void CoinWait_Finish(CoinWait *self);
 
@@ -440,7 +433,6 @@ extern "C" void CoinWait_TickChoice(CoinWait *self);
 extern "C" void CoinWait_TickPanelOpen(CoinWait *self);
 
 extern "C" void CoinWait_ShowReceiptTest(CoinWait *self);
-
 
 /* 0x30: card check / cleaning / read step (main flow +0x0C). */
 struct CardRead {
@@ -500,7 +492,6 @@ void CardRead_TickRead(CardRead *self);
 void CardRead_TickCleaning(CardRead *self);
 }
 
-
 extern "C" void CardRead_Update(CardRead *self);
 
 extern "C" void CardRead_TickRetryOut(CardRead *self);
@@ -518,7 +509,6 @@ extern "C" void CardRead_TickPing(CardRead *self);
 extern "C" void CardRead_TickRead(CardRead *self);
 
 extern "C" void CardRead_TickCleaning(CardRead *self);
-
 
 extern "C" {
 extern const float lbl_806D9A48;
@@ -626,258 +616,6 @@ extern char lbl_806D999C[];
 extern char lbl_806D99A4[];
 extern char lbl_806D99AC[];
 }
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399994_Pool {
-    char s_000[12];
-} lbl_80399994_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_803999A0_Pool {
-    char s_000[16];
-} lbl_803999A0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_803999B0_Pool {
-    char s_000[16];
-} lbl_803999B0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_803999C0_Pool {
-    char s_000[16];
-} lbl_803999C0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_803999D0_Pool {
-    char s_000[12];
-} lbl_803999D0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_803999DC_Pool {
-    char s_000[12];
-} lbl_803999DC_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_803999E8_Pool {
-    char s_000[12];
-} lbl_803999E8_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_803999F4_Pool {
-    char s_000[12];
-} lbl_803999F4_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399A00_Pool {
-    char s_000[16];
-} lbl_80399A00_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399A10_Pool {
-    char s_000[16];
-} lbl_80399A10_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399A20_Pool {
-    char s_000[12];
-} lbl_80399A20_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399A2C_Pool {
-    char s_000[12];
-} lbl_80399A2C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399A38_Pool {
-    char s_000[12];
-} lbl_80399A38_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399D78_Pool {
-    char s_000[12];
-} lbl_80399D78_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399D84_Pool {
-    char s_000[12];
-} lbl_80399D84_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399D90_Pool {
-    char s_000[12];
-} lbl_80399D90_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399D9C_Pool {
-    char s_000[12];
-} lbl_80399D9C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399DA8_Pool {
-    char s_000[12];
-} lbl_80399DA8_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399DB4_Pool {
-    char s_000[12];
-} lbl_80399DB4_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399DC0_Pool {
-    char s_000[12];
-} lbl_80399DC0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399DCC_Pool {
-    char s_000[12];
-} lbl_80399DCC_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399DD8_Pool {
-    char s_000[12];
-} lbl_80399DD8_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399DE4_Pool {
-    char s_000[12];
-} lbl_80399DE4_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399DF0_Pool {
-    char s_000[12];
-} lbl_80399DF0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399DFC_Pool {
-    char s_000[12];
-} lbl_80399DFC_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399E08_Pool {
-    char s_000[12];
-} lbl_80399E08_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399E14_Pool {
-    char s_000[12];
-} lbl_80399E14_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399E20_Pool {
-    char s_000[12];
-} lbl_80399E20_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399E2C_Pool {
-    char s_000[12];
-} lbl_80399E2C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399E38_Pool {
-    char s_000[12];
-} lbl_80399E38_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399E44_Pool {
-    char s_000[12];
-} lbl_80399E44_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399E50_Pool {
-    char s_000[12];
-} lbl_80399E50_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399F28_Pool {
-    char s_000[120];
-} lbl_80399F28_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_80399FA0_Pool {
-    char s_000[120];
-} lbl_80399FA0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8039A018_Pool {
-    char s_000[120];
-} lbl_8039A018_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8039A090_Pool {
-    char s_000[120];
-} lbl_8039A090_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8039A108_Pool {
-    char s_000[120];
-} lbl_8039A108_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8039A180_Pool {
-    char s_000[120];
-} lbl_8039A180_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8039A1F8_Pool {
-    char s_000[120];
-} lbl_8039A1F8_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8039A270_Pool {
-    char s_000[120];
-} lbl_8039A270_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8039A50C_Pool {
-    char s_000[56];
-    char s_038[20];
-    char s_04C[16];
-    char s_05C[20];
-    char s_070[20];
-    char s_084[12];
-    int i_090;
-} lbl_8039A50C_Pool;
-
 
 /* 8-aligned in the original: probably the first object of a TU */
 /* element type read off the values (all small integers), not from code */
@@ -893,45 +631,19 @@ extern "C" const int lbl_80399870[73] __attribute__((aligned(8))) = {
     438, 109, 149, 147, 146, 148, 112, 439,
     111
 };
-extern "C" const lbl_80399994_Pool lbl_80399994 = {
-    "\203J\201[\203h\202\360"
-};
-extern "C" const lbl_803999A0_Pool lbl_803999A0 = {
-    "\223\374\202\352\202\304\202\255\202\276\202\263\202\242"
-};
-extern "C" const lbl_803999B0_Pool lbl_803999B0 = {
-    "\216\235\202\301\202\304\202\242\202\310\202\242"
-};
-extern "C" const lbl_803999C0_Pool lbl_803999C0 = {
-    "\203R\203C\203\223\202\360%d\226\207"
-};
-extern "C" const lbl_803999D0_Pool lbl_803999D0 = {
-    "\215\354\202\347\202\310\202\242"
-};
-extern "C" const lbl_803999DC_Pool lbl_803999DC = {
-    "\215X\220V\202\267\202\351"
-};
-extern "C" const lbl_803999E8_Pool lbl_803999E8 = {
-    "\215X\220V\202\265\202\310\202\242"
-};
-extern "C" const lbl_803999F4_Pool lbl_803999F4 = {
-    "\217\221\202\253\202\251\202\246\202\351"
-};
-extern "C" const lbl_80399A00_Pool lbl_80399A00 = {
-    "\217\221\202\253\202\251\202\246\202\310\202\242"
-};
-extern "C" const lbl_80399A10_Pool lbl_80399A10 = {
-    "\203R\203\223\203e\203B\203j\203\205\201["
-};
-extern "C" const lbl_80399A20_Pool lbl_80399A20 = {
-    "\221\316\220\355\202\267\202\351"
-};
-extern "C" const lbl_80399A2C_Pool lbl_80399A2C = {
-    "\221\316\220\355\202\265\202\310\202\242"
-};
-extern "C" const lbl_80399A38_Pool lbl_80399A38 = {
-    "\213L\230^\202\267\202\351"
-};
+extern "C" const char lbl_80399994[12] = "カードを";
+extern "C" const char lbl_803999A0[16] = "入れてください";
+extern "C" const char lbl_803999B0[16] = "持っていない";
+extern "C" const char lbl_803999C0[16] = "コインを%d枚";
+extern "C" const char lbl_803999D0[12] = "作らない";
+extern "C" const char lbl_803999DC[12] = "更新する";
+extern "C" const char lbl_803999E8[12] = "更新しない";
+extern "C" const char lbl_803999F4[12] = "書きかえる";
+extern "C" const char lbl_80399A00[16] = "書きかえない";
+extern "C" const char lbl_80399A10[16] = "コンティニュー";
+extern "C" const char lbl_80399A20[12] = "対戦する";
+extern "C" const char lbl_80399A2C[12] = "対戦しない";
+extern "C" const char lbl_80399A38[12] = "記録する";
 /* pointers mixed with values */
 extern "C" void *const lbl_80399A44[99] = {
     (void *)TEXT_WORD(0x8B, 'L', 0x98, '^'),
@@ -1138,63 +850,25 @@ extern "C" void *const lbl_80399BEC[99] = {
     (void *)&lbl_806D9988,
     (void *)&lbl_806D9988
 };
-extern "C" const lbl_80399D78_Pool lbl_80399D78 = {
-    "\203\213\203C\201[\203W"
-};
-extern "C" const lbl_80399D84_Pool lbl_80399D84 = {
-    "\203L\203m\203s\203I"
-};
-extern "C" const lbl_80399D90_Pool lbl_80399D90 = {
-    "\203h\203\223\203L\201["
-};
-extern "C" const lbl_80399D9C_Pool lbl_80399D9C = {
-    "\203\210\203b\203V\201["
-};
-extern "C" const lbl_80399DA8_Pool lbl_80399DA8 = {
-    "\203p\203b\203N\203}\203\223"
-};
-extern "C" const lbl_80399DB4_Pool lbl_80399DB4 = {
-    "\203~\203Y\203p\203b\203N"
-};
-extern "C" const lbl_80399DC0_Pool lbl_80399DC0 = {
-    "\203A\203J\203x\203C"
-};
-extern "C" const lbl_80399DCC_Pool lbl_80399DCC = {
-    "\203\217\203\213\203C\201[\203W"
-};
-extern "C" const lbl_80399DD8_Pool lbl_80399DD8 = {
-    "\202\334\202\337\202\301\202\277"
-};
-extern "C" const lbl_80399DE4_Pool lbl_80399DE4 = {
-    "\202l\202`\202q\202h\202n"
-};
-extern "C" const lbl_80399DF0_Pool lbl_80399DF0 = {
-    "\202k\202t\202h\202f\202h"
-};
-extern "C" const lbl_80399DFC_Pool lbl_80399DFC = {
-    "\202v\202`\202q\202h\202n"
-};
-extern "C" const lbl_80399E08_Pool lbl_80399E08 = {
-    "\202o\202d\202`\202b\202g"
-};
-extern "C" const lbl_80399E14_Pool lbl_80399E14 = {
-    "\202j\202h\202m\202f"
-};
-extern "C" const lbl_80399E20_Pool lbl_80399E20 = {
-    "\202s\202n\202`\202c"
-};
-extern "C" const lbl_80399E2C_Pool lbl_80399E2C = {
-    "\202x\202n\202r\202g\202h"
-};
-extern "C" const lbl_80399E38_Pool lbl_80399E38 = {
-    "\202l\202\223\201D\202o"
-};
-extern "C" const lbl_80399E44_Pool lbl_80399E44 = {
-    "\202v\202`\202k\202t"
-};
-extern "C" const lbl_80399E50_Pool lbl_80399E50 = {
-    "\202l\202`\202l\202d"
-};
+extern "C" const char lbl_80399D78[12] = "ルイージ";
+extern "C" const char lbl_80399D84[12] = "キノピオ";
+extern "C" const char lbl_80399D90[12] = "ドンキー";
+extern "C" const char lbl_80399D9C[12] = "ヨッシー";
+extern "C" const char lbl_80399DA8[12] = "パックマン";
+extern "C" const char lbl_80399DB4[12] = "ミズパック";
+extern "C" const char lbl_80399DC0[12] = "アカベイ";
+extern "C" const char lbl_80399DCC[12] = "ワルイージ";
+extern "C" const char lbl_80399DD8[12] = "まめっち";
+extern "C" const char lbl_80399DE4[12] = "ＭＡＲＩＯ";
+extern "C" const char lbl_80399DF0[12] = "ＬＵＩＧＩ";
+extern "C" const char lbl_80399DFC[12] = "ＷＡＲＩＯ";
+extern "C" const char lbl_80399E08[12] = "ＰＥＡＣＨ";
+extern "C" const char lbl_80399E14[12] = "ＫＩＮＧ";
+extern "C" const char lbl_80399E20[12] = "ＴＯＡＤ";
+extern "C" const char lbl_80399E2C[12] = "ＹＯＳＨＩ";
+extern "C" const char lbl_80399E38[12] = "Ｍｓ．Ｐ";
+extern "C" const char lbl_80399E44[12] = "ＷＡＬＵ";
+extern "C" const char lbl_80399E50[12] = "ＭＡＭＥ";
 extern "C" const int lbl_80399E5C[4] = {
     6421, 6413, 6415, 6414
 };
@@ -1213,30 +887,14 @@ extern "C" const KeyGroup lbl_80399E9C[5] = {
     { { { 395, 388, 0x1909 }, { 395, 388, 0x190A } }, { 395, 388 }, 0x1910, { 8, 9, 10, 100 } },
     { { { 521, 388, 0x190B }, { 521, 388, 0x190C } }, { 521, 388 }, 0x1911, { 11, 12, 13, 14 } }
 };
-extern "C" const lbl_80399F28_Pool lbl_80399F28 = {
-    "\202\240\202\242\202\244\202\246\202\250\202\251\202\253\202\255\202\257\202\261\202\263\202\265\202\267\202\271\202\273\202\275\202\277\202\302\202\304\202\306\202\310\202\311\202\312\202\313\202\314\202\315\202\320\202\323\202\326\202\331\202\334\202\335\202\336\202\337\202\340\202\342\202\344\202\346\201J\201\213\202\347\202\350\202\351\202\352\202\353\202\355\202\360\202\361\202\301\201@\202\237\202\241\202\243\202\245\202\247\202\341\202\343\202\345\201["
-};
-extern "C" const lbl_80399FA0_Pool lbl_80399FA0 = {
-    "\201@\201@\201@\201@\201@\202\252\202\254\202\256\202\260\202\262\202\264\202\266\202\270\202\272\202\274\202\276\202\300\202\303\202\305\202\307\201@\201@\201@\201@\201@\202\316\202\321\202\324\202\327\202\332\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@"
-};
-extern "C" const lbl_8039A018_Pool lbl_8039A018 = {
-    "\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\202\317\202\322\202\325\202\330\202\333\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@"
-};
-extern "C" const lbl_8039A090_Pool lbl_8039A090 = {
-    "\203A\203C\203E\203G\203I\203J\203L\203N\203P\203R\203T\203V\203X\203Z\203\\\203^\203`\203c\203e\203g\203i\203j\203k\203l\203m\203n\203q\203t\203w\203z\203}\203~\203\200\203\201\203\202\203\204\203\206\203\210\201J\201\213\203\211\203\212\203\213\203\214\203\215\203\217\203\222\203\223\203b\201@\203@\203B\203D\203F\203H\203\203\203\205\203\207\201["
-};
-extern "C" const lbl_8039A108_Pool lbl_8039A108 = {
-    "\201@\201@\201@\201@\201@\203K\203M\203O\203Q\203S\203U\203W\203Y\203[\203]\203_\203a\203d\203f\203h\201@\201@\201@\201@\201@\203o\203r\203u\203x\203{\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@"
-};
-extern "C" const lbl_8039A180_Pool lbl_8039A180 = {
-    "\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\203p\203s\203v\203y\203|\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@"
-};
-extern "C" const lbl_8039A1F8_Pool lbl_8039A1F8 = {
-    "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w\202x\202y\201I\201H\201\225\201\227\202P\202Q\202R\202S\202T\202U\202V\202W\202X\202O\201i\201j\201\203\201\204\201O\201{\201[\201~\201\200\201\201\201^\201_\201Q\201D\201E\201G\201F\201\226\201\236"
-};
-extern "C" const lbl_8039A270_Pool lbl_8039A270 = {
-    "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\201I\201H\201\225\201\227\202P\202Q\202R\202S\202T\202U\202V\202W\202X\202O\201i\201j\201\203\201\204\201O\201{\201[\201~\201\200\201\201\201^\201_\201Q\201D\201E\201G\201F\201\226\201\236"
-};
+extern "C" const char lbl_80399F28[120] = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよ゛°らりるれろわをんっ　ぁぃぅぇぉゃゅょー";
+extern "C" const char lbl_80399FA0[120] = "　　　　　がぎぐげござじずぜぞだぢづでど　　　　　ばびぶべぼ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
+extern "C" const char lbl_8039A018[120] = "　　　　　　　　　　　　　　　　　　　　　　　　　ぱぴぷぺぽ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
+extern "C" const char lbl_8039A090[120] = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨ゛°ラリルレロワヲンッ　ァィゥェォャュョー";
+extern "C" const char lbl_8039A108[120] = "　　　　　ガギグゲゴザジズゼゾダヂヅデド　　　　　バビブベボ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
+extern "C" const char lbl_8039A180[120] = "　　　　　　　　　　　　　　　　　　　　　　　　　パピプペポ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
+extern "C" const char lbl_8039A1F8[120] = "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
+extern "C" const char lbl_8039A270[120] = "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
 /* element type read off the values (all small integers), not from code */
 extern "C" const int lbl_8039A2E8[6] = {
     6261, 244, 450, 6260, 400, 450
@@ -1435,7 +1093,6 @@ struct NameEntry {
     bool IsDone() { return state == 5 ? true : false; }
 };
 
-
 struct SpritePair {
     OwnedSprite a;
     OwnedSprite b;
@@ -1483,9 +1140,7 @@ static inline int IsAsciiKeyboard() {
     return isJapanese() == 0 ? 1 : 0;
 }
 
-
 extern "C" ResCtrl KeyLabel_MakeResCtrl(const KeyLabel *k);
-
 
 extern "C" {
 extern const float lbl_806D9A7C;
@@ -1502,12 +1157,10 @@ extern const float lbl_806D9AA8;
 extern const float lbl_806D9AAC;
 }
 
-
 extern "C" {
 void PlayCursorMoveSE(void);
 void PlayKeyPressSE(void);
 }
-
 
 struct KanaOut {
     unsigned short c;
@@ -1540,7 +1193,6 @@ static inline int ConvertKana(unsigned short prev, unsigned short ch, void *out)
     return -1;
 }
 
-
 extern "C" {
 extern const float lbl_806D9A4C;
 int Glyph_GetAltResource(unsigned short ch);
@@ -1551,7 +1203,6 @@ double sin(double x);
 static inline float CardSinF(float x) {
     return sin(x);
 }
-
 
 static inline void DrawKeyGroup(KeyBoard &board, int g) {
     int res;
@@ -1586,7 +1237,6 @@ static inline void DrawKeyGroups(KeyBoard &board) {
         DrawKeyGroup(board, g);
     }
 }
-
 
 extern "C" {
 extern int g_characterId;
@@ -1652,7 +1302,6 @@ unsigned char NameCheck_CardName(const unsigned short *name);
 void fn_801FE2B8(void);
 void PlayNameDecideSE(void);
 }
-
 
 extern "C" void fn_801FE2DC(void);
 
@@ -1729,7 +1378,6 @@ inline void NameEntry::MoveKeys(int &vert, int &c, int &r, bool &wrap) {
     row = r;
 }
 
-
 /* Initialize the shared keyboard tables before the card flow starts. */
 extern "C" {
 extern const unsigned short *const lbl_806D99EC;
@@ -1745,9 +1393,7 @@ extern const unsigned short *lbl_806D1864;
 extern const unsigned short *lbl_806D1868;
 extern const unsigned short *lbl_806D186C;
 
-
 }
-
 
 #pragma push
 #pragma auto_inline on
@@ -1771,7 +1417,6 @@ KeyboardGroups::~KeyboardGroups() {}
 #pragma auto_inline on
 KeyBoard::~KeyBoard() {}
 #pragma pop
-
 
 extern "C" void KanaMarkTables_Init() {
     lbl_806D1860 = lbl_806D9A04;
@@ -1813,7 +1458,6 @@ template <> inline void __vector_imp<KeyGroup, allocator<KeyGroup>, false>::assi
 template class __vector_imp<KeyGroup, allocator<KeyGroup>, false>;
 }
 #endif
-
 
 CardRead::CardRead(unsigned char m)
     : mode(m), panel(new ChoicePanel(1, 0, 1)), state(0), retries(g_gameMode == 2 ? 2 : 3), timeLeft(lbl_806D9AB8),
