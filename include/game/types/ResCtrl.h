@@ -9,6 +9,7 @@
  * defines it where its copy must be placed: inline in the unit's own file
  * (csSceneCoinMilage.cpp, ResultFx.c), or out of line in
  * game/ResCtrlDtor.h (CreditMgr.c). */
+typedef struct ResCtrl ResCtrl;
 struct ResCtrl {
     int resId;
     int chainId;        /* resolved animation chain id, -1 until looked up */
@@ -17,8 +18,13 @@ struct ResCtrl {
     unsigned char flag; /* 1: x, y is the centre; 0: the top-left corner */
     float x, y, z, width, height, rotation, scaleX, scaleY;
     unsigned int colors[4];
+#ifdef __cplusplus
     bool flipX;
-    bool flipY; /* 0x46..0x47 padding: no pad arrays, so a struct copy stays member-wise */
+    bool flipY;
+#else
+    unsigned char flipX;
+    unsigned char flipY;
+#endif /* 0x46..0x47 padding: no pad arrays, so a struct copy stays member-wise */
     /* Blending (SpriteHandle_CreateEx): blendMode 1 blends with
      * blendSrc / blendDst (GX blend factors, e.g. 4, 1 = additive), else
      * blendOp is the logic op. Separate members, not an array, for the same
@@ -27,6 +33,7 @@ struct ResCtrl {
     int blendSrc;
     int blendDst;
     int blendOp;
+#ifdef __cplusplus
     ResCtrl();
 #ifdef RESCTRL_EXTERN_DTOR
     ~ResCtrl();
@@ -62,6 +69,7 @@ struct ResCtrl {
         y = py;
         z = pz;
     }
+#endif
 };
 
 #endif /* GAME_TYPES_RESCTRL_H */
