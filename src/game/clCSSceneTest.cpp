@@ -92,7 +92,7 @@ extern "C" const unsigned int Scene_801661FC_rodata_80369D78[255] = { 0x3F800000
 #include "game/types/clCSResultTA.h"
 #include "game/types/clCSResultChallenge.h"
 #include "game/types/clCSPartsChallenge.h"
-struct clCSPartsYNWindow : clCSPartsInerface { char bytes[0x84 - 0x18]; clCSPartsYNWindow(int); };
+#include "game/types/clCSPartsYNWindow.h"
 #include "game/types/clCSPartsMsgWindow.h"
 struct clCSPartsTARanking : clCSPartsInerface { char bytes[0xd0 - 0x18]; clCSPartsTARanking(int, int, int); };
 

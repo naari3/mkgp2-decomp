@@ -2715,10 +2715,10 @@ game/KartFx.c:
 	.text       start:0x800B510C end:0x800B53BC
 
 game/DrawEffectKartFx.c:
-	extab       start:0x8000A728 end:0x8000A7B8
-	extabindex  start:0x80022C28 end:0x80022D00
-	.text       start:0x800B53BC end:0x800B8054
-	.data       start:0x8041A340 end:0x8041A36C
+	extab       start:0x8000A728 end:0x8000A868
+	extabindex  start:0x80022C28 end:0x80022E08
+	.text       start:0x800B53BC end:0x800BD1BC
+	.data       start:0x8041A340 end:0x8041A398
 	.sdata2     start:0x806D51B4 end:0x806D51BC
 
 game/autodata/sdata2_806D51BC.c:
@@ -2727,104 +2727,8 @@ game/autodata/sdata2_806D51BC.c:
 game/autodata/sdata2_806D52E0.c:
 	.sdata2     start:0x806D52E0 end:0x806D5640
 
-game/KartFxAuxAccel.cpp:
-	extab       start:0x8000A7B8 end:0x8000A7C0
-	extabindex  start:0x80022D00 end:0x80022D0C
-	.text       start:0x800B8054 end:0x800B8498
-
-game/KartFxSlot60.cpp:
-	extab       start:0x8000A7C0 end:0x8000A7C8
-	extabindex  start:0x80022D0C end:0x80022D18
-	.text       start:0x800B8498 end:0x800B8C30
-
-game/KartFxDustPiece.cpp:
-	extab       start:0x8000A7C8 end:0x8000A7D0
-	extabindex  start:0x80022D18 end:0x80022D24
-	.text       start:0x800B8C30 end:0x800B90F8
-
-game/KartFxDust.cpp:
-	extab       start:0x8000A7D0 end:0x8000A7D8
-	extabindex  start:0x80022D24 end:0x80022D30
-	.text       start:0x800B90F8 end:0x800B9170
-
-game/KartFxJump.cpp:
-	extab       start:0x8000A7D8 end:0x8000A7E8
-	extabindex  start:0x80022D30 end:0x80022D48
-	.text       start:0x800B9170 end:0x800B94B8
-
-game/KartFxJumpSpawner.cpp:
-	extab       start:0x8000A7E8 end:0x8000A7F0
-	extabindex  start:0x80022D48 end:0x80022D54
-	.text       start:0x800B94B8 end:0x800B9570
-
-game/KartFxRingRay.cpp:
-	extab       start:0x8000A7F0 end:0x8000A7F8
-	extabindex  start:0x80022D54 end:0x80022D60
-	.text       start:0x800B9570 end:0x800B9758
-
-game/KartFxRing.cpp:
-	extab       start:0x8000A7F8 end:0x8000A808
-	extabindex  start:0x80022D60 end:0x80022D78
-	.text       start:0x800B9758 end:0x800B9CB0
-
-game/KartFxBoost.cpp:
-	extab       start:0x8000A808 end:0x8000A810
-	extabindex  start:0x80022D78 end:0x80022D84
-	.text       start:0x800B9CB0 end:0x800BA09C
-
-game/KartFxBoostFlame.cpp:
-	extab       start:0x8000A810 end:0x8000A818
-	extabindex  start:0x80022D84 end:0x80022D90
-	.text       start:0x800BA09C end:0x800BA288
-
-game/KartFxLand.cpp:
-	extab       start:0x8000A818 end:0x8000A828
-	extabindex  start:0x80022D90 end:0x80022DA8
-	.text       start:0x800BA288 end:0x800BA6CC
-
-game/KartFxFlash.cpp:
-	extab       start:0x8000A828 end:0x8000A830
-	extabindex  start:0x80022DA8 end:0x80022DB4
-	.text       start:0x800BA6CC end:0x800BA988
-
-game/KartFxDriftParticle.cpp:
-	extab       start:0x8000A830 end:0x8000A838
-	extabindex  start:0x80022DB4 end:0x80022DC0
-	.text       start:0x800BA988 end:0x800BABDC
-
-game/KartFxDrift.cpp:
-	extab       start:0x8000A838 end:0x8000A840
-	extabindex  start:0x80022DC0 end:0x80022DCC
-	.text       start:0x800BABDC end:0x800BAF24
-
-game/KartFxHorn.cpp:
-	extab       start:0x8000A840 end:0x8000A848
-	extabindex  start:0x80022DCC end:0x80022DD8
-	.text       start:0x800BAF24 end:0x800BB1FC
-
-game/KartFxDispatchA.cpp:
-	extab       start:0x8000A848 end:0x8000A850
-	extabindex  start:0x80022DD8 end:0x80022DE4
-	.text       start:0x800BB1FC end:0x800BBBB8
-
-game/KartFxDriftSparkParticle.cpp:
-	extab       start:0x8000A850 end:0x8000A858
-	extabindex  start:0x80022DE4 end:0x80022DF0
-	.text       start:0x800BBBB8 end:0x800BC028
-
-game/KartFxChargeIcon.cpp:
-	extab       start:0x8000A858 end:0x8000A860
-	extabindex  start:0x80022DF0 end:0x80022DFC
-	.text       start:0x800BC028 end:0x800BC26C
-	.data       start:0x8041A36C end:0x8041A398
-
 game/autodata/data_8041A398.c:
 	.data       start:0x8041A398 end:0x8041A428
-
-game/KartFxBurnout.cpp:
-	extab       start:0x8000A860 end:0x8000A868
-	extabindex  start:0x80022DFC end:0x80022E08
-	.text       start:0x800BC26C end:0x800BD1BC
 
 game/DrawEffectItemFx.c:
 	extab       start:0x8000A868 end:0x8000AA70

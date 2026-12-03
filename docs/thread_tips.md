@@ -818,7 +818,15 @@ trees take about 10 GB with `--keep`.
   unnamed parameters, typedef the struct tags, then merge. Done so far:
   DrawEffectKartFx.c (0x800B53BC..0x800B8054), DrawEffectItemFx.c
   (0x800BD1BC..0x800C80C0), DrawEffectCallbacks.c (0x800C80C0..0x800CC130);
-  the 19 KartFx*.cpp pieces between the first two are still separate.
+  DrawEffectKartFx.c now runs to 0x800BD1BC (the 19 KartFx*.cpp pieces are in).
+- Converting those pieces: C++ `bool` helpers become `int`; `const Vec3 &t =
+  f(m, v)` becomes a block-local `Vec t` filled through the by-value wrapper;
+  an inline by-value wrapper changes the order arguments are evaluated in
+  when the call has more arguments after the struct (Vec3_Lerp: declare it
+  by value instead); a named pool constant passed inside a loop gets hoisted
+  into a saved FP register where the literal (`0.0f`) is reloaded each time,
+  so a piece that needed a non-const `extern float lbl_...` wants the
+  literal; FAbs_FloatAsDouble returns float for this TU.
 - The tables of that TU that look like named constants are local aggregate
   initialisers (`float periods[4] = { 30, 45, 60, 75 };` inside the case
   that uses it): written that way the copy matches (`lis/addi` and loads

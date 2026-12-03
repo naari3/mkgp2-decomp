@@ -1223,26 +1223,7 @@ config.libs = [
             Object(Matching, "game/DisplayBuffer_GetByIndex.c"),
             Object(Matching, "game/TexMgr_Apply.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/KartFx.c", extab_padding=b"\x00\x00"),
-            Object(Matching, "game/KartFxDustPiece.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/KartFxDust.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/KartFxBoost.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/KartFxBoostFlame.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-i src/game"]),
-            Object(Matching, "game/KartFxJump.cpp", extra_cflags=["-Cpp_exceptions on", "-i src/game"]),
-            Object(Matching, "game/KartFxJumpSpawner.cpp", extra_cflags=["-Cpp_exceptions on", "-i src/game"]),
-            Object(Matching, "game/KartFxLand.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/KartFxFlash.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/KartFxAuxAccel.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/KartFxSlot60.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/KartFxDriftParticle.cpp", extra_cflags=["-Cpp_exceptions on", "-i src/game"]),
-            Object(Matching, "game/KartFxDrift.cpp", extra_cflags=["-Cpp_exceptions on", "-i src/game"]),
-            Object(Matching, "game/KartFxHorn.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/KartFxDriftSparkParticle.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/KartFxChargeIcon.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/KartFxDispatchA.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/KartFxRingRay.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/DrawEffectItemFx.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/KartFxBurnout.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/KartFxRing.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/EffectChild35.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/EffectFourSpark.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/EffectChild3C.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
@@ -2602,31 +2583,6 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
     build_ninja.write_text(text, encoding="utf-8")
 
 
-def _inject_kartfx_chargeicon_data_alignment() -> None:
-    """Preserve the original four-byte alignment of this owned jump table.
-
-    The TU has only native text, one jump table and plain EH8/index12, with
-    no common/BSS or weak lifetime objects. MWLD's .comment alignment would
-    otherwise round the table to eight bytes. No code/data/EH bytes change.
-    """
-    build_ninja = Path("build.ninja")
-    text = build_ninja.read_text(encoding="utf-8")
-    target = "build build\\GNLJ82\\src\\game\\KartFxChargeIcon.o: mwcc_sjis_extab"
-    if sys.platform != "win32":
-        target = "build build/GNLJ82/src/game/KartFxChargeIcon.o: mwcc_sjis_extab"
-    if target not in text:
-        return
-    start = text.index("rule mwcc_sjis_extab\n")
-    end = text.index("\nrule ", start + 1)
-    rule = text[start:end].replace("rule mwcc_sjis_extab\n", "rule mwcc_sjis_chargeicon\n", 1)
-    hook = " && $python tools/postprocess_sdata2.py $out $out"
-    assert hook in rule
-    rule = rule.replace(hook, hook + " && $python tools/postprocess_data_alignment.py $out", 1)
-    text = text.replace(target, target.replace("mwcc_sjis_extab", "mwcc_sjis_chargeicon"), 1)
-    text = text[:start] + rule + "\n" + text[start:]
-    build_ninja.write_text(text, encoding="utf-8")
-
-
 # TUs whose owned .data (switch jump tables) sits at a four-byte boundary in
 # the target. MWLD's .comment alignment would round it to eight bytes, so the
 # .comment section is dropped and .data alignment pinned to 4. Text/data bytes
@@ -2860,7 +2816,6 @@ if args.mode == "configure":
     generate_build(config)
     _inject_sdata2_postprocess(config)
     _inject_jvs_metrics_ctor_bridge()
-    _inject_kartfx_chargeicon_data_alignment()
     _inject_data_align4_tus()
     _inject_data_align4_weak_tus()
     _inject_sdata2_align4_tus()

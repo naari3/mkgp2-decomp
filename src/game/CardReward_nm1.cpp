@@ -47,7 +47,7 @@ int CardReward_PickForCategory(int cat) {
     }
     if (result < 0) {
         int *ids = new int[5];
-        Shuffle(ids, lbl_804EC5E8 + cat * 5, 5);
+        Shuffle(ids, g_cardRewardCategoryItems + cat * 5, 5);
         for (int i = 0; i < 5; i++) {
             if (!PlayerData_HasItem(pd, ids[i], 0)) {
                 result = ids[i];
@@ -57,7 +57,7 @@ int CardReward_PickForCategory(int cat) {
         delete[] ids;
     }
     if (result < 0) {
-        int *ids = MakeShuffledItems(lbl_804EC5E8, 65);
+        int *ids = MakeShuffledItems(g_cardRewardCategoryItems, 65);
         for (int i = 0; i < 65; i++) {
             if (!PlayerData_HasItem(pd, ids[i], 0)) {
                 result = ids[i];

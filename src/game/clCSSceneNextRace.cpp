@@ -5,7 +5,7 @@
  * `-inline deferred`: ordinary definitions in reverse address order. The
  * scene's key function (its destructor) is defined last, so its class action
  * comes first (base list, table, names), then all ordinary code, then the
- * panel's class action. The panel's Poll and SetLabels are inline in the
+ * panel's class action. The panel's IsReady and DrawExtra are inline in the
  * class: they are only generated for its table, i.e. after its names, which
  * is why the label strings follow "clCSPartsYNWindow" in `.rodata` and the
  * two functions are the last code of the unit (0x80162D90, 0x8016303C).
@@ -84,18 +84,9 @@ static inline void *TitleTracker() { return SINGLETON_INSTANCE(g_rankLog); }
 #define COUNT_LABEL(p, text, y) clCSPartsYNWindow_DrawText(p, 0, text, lbl_806D88D4, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, p->credits)
 #define TEXTURE(p, slot, text, x) clCSPartsYNWindow_DrawText(p, slot, text, x, lbl_806D8890, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
 
-/* Yes/no window (clCSPartsYNWindow.c, table 0x8048EFD4). Poll and SetLabels are
- * its last two slots, overridden by the credit panel. */
-struct clCSPartsYNWindow : clCSPartsInerface {
-    clCSPartsYNWindow(int mode);
-    virtual ~clCSPartsYNWindow();
-    virtual void Update();
-    virtual void Draw();
-    virtual void Render();
-    virtual int Poll();
-    virtual void SetLabels();
-    char pad18[0x84 - 0x18];
-};
+/* Yes/no window (table 0x8048EFD4). IsReady and DrawExtra are its last two
+ * slots, overridden by the credit panel. */
+#include "game/types/clCSPartsYNWindow.h"
 
 struct clCSPartsYNWindowNR;
 static inline unsigned char HasNoCredits(const clCSPartsYNWindowNR *panel);
@@ -116,7 +107,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
         CreditMgr_SetActiveSlot(1);
     }
     virtual ~clCSPartsYNWindowNR();
-    virtual int Poll() {
+    virtual bool IsReady() {
         clCSPartsYNWindowNR *s = this;
     int oldCredits = s->credits;
     s->credits = CreditMgr_GetCreditCount(1);
@@ -178,7 +169,7 @@ finish:
     }
     return 1;
 }
-    virtual void SetLabels() {
+    virtual void DrawExtra() {
         clCSPartsYNWindowNR *s = this;
     clCSPartsYNWindow_DrawSprite(s, 0, 0x737, 0, lbl_806D88CC, lbl_806D88D0, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
     if (s->credits > 0) {

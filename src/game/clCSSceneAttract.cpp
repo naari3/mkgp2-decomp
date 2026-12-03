@@ -283,7 +283,7 @@ void ClStream_SetVolume(int h, int vol);
 VoiceClip *VoiceClip_Get(int id);
 extern unsigned int g_pcbSyncReady;
 extern const float lbl_806D8180;
-extern unsigned int lbl_80419FB8[];
+extern unsigned int g_drawEffectTypeCallbacks[];
 extern void DMAChannelManager_Init();
 struct clRom;
 extern clRom *FileLoader_Open(const char *path);
@@ -3413,7 +3413,7 @@ void clCSPartsSales2::Update() {
                         Vec3_Copy(&((DrawEffect *)eff)->pos, &pos);
                     }
                 }
-                ((void (**)(void *))lbl_80419FB8)[this->script[this->scriptIdx].arg](eff);
+                ((void (**)(void *))g_drawEffectTypeCallbacks)[this->script[this->scriptIdx].arg](eff);
             }
             break;
         }
