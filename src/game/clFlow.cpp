@@ -905,11 +905,9 @@ SpriteAnim_SetFlag(g_flowGuideSprite, 0);
 g_flowGuideState = 2;
 return 1;
 }
-#pragma cplusplus reset
 
 
 /* ==== game/FlowGuide_IsActive.c (0x801b87b0) ==== */
-#pragma cplusplus off
 extern struct Sprite *g_flowGuideSprite;
 extern int g_flowGuideState;
 int FlowGuide_IsActive(void) {
