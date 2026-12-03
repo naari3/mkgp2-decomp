@@ -347,12 +347,7 @@ extern void GXLoadTlut(void *obj, int id);
 extern void GXBegin(int prim, int fmt, int n);
 }
 
-class Scene3D {
-public:
-    virtual ~Scene3D();
-    virtual unsigned char Begin();
-    virtual void End();
-};
+#include "game/types/clCamera.h"
 
 class InputAxes {
 public:
@@ -364,47 +359,7 @@ public:
     virtual float StickY();
 };
 
-typedef struct TplScene {
-    void *vt;
-    int state;
-    int inited;
-    unsigned char quit;
-    unsigned char next;
-    unsigned char save;
-    unsigned char inc;
-    unsigned char dec;
-    unsigned char b11;
-    unsigned char b12;
-    unsigned char b13;
-    unsigned char b14;
-    unsigned char pad15[3];
-    float yawP;
-    float yawN;
-    float pitchP;
-    float pitchN;
-    float zoomP;
-    float zoomN;
-    int sel;
-    int cup;
-    int lr;
-    int rev;
-    int variant;
-    Vec3 pos;
-    Vec3 target;
-    float yaw;
-    float pitch;
-    float dist;
-    int mode;
-    int savedMode;
-    Vec3 saved;
-    float t;
-    Vec3 a;
-    Vec3 b;
-    Vec3 c;
-    void *env;
-    Scene3D *scene;
-    void *obj;
-} TplScene;
+class clHidaka_test02;
 
 typedef struct NameEntry {
     char *name;
@@ -425,7 +380,6 @@ extern void SceneDrawList_Reset(void);
 extern void clDrawMan_Buckets_Reset(DbgModel *m);
 extern void clDrawMan_EndFrame_NoOp(DbgModel *m);
 extern void clDrawMan_Buckets_Dispatch(DbgModel *m);
-extern void CObj_DebugVizPathFlush(Scene3D *s);
 extern void CourseEnvironment_RenderObjects_Timed(void *e);
 extern void Subsystem36c_DispatchPass2_Timed(void *e);
 extern void clItemBoxManager_Draw(DbgModel *m);
@@ -434,7 +388,6 @@ extern void Object_JObjUpdate_870(void *o, int flags);
 extern void Object_SetJObjPositionVec(void *o, Vec3 *v);
 extern void InputManager_Init(void *p);
 extern NameEntry *GetKartModelNameEntry(int a, int b);
-extern void Scene3D_Init(void *p, char *name);
 extern void GetStartPosition(int a, float *x, float *y, float *z);
 extern float GetCourseStartYaw(void);
 extern void GetSpawnPosition(Vec3 *out, float x, float y, float z);
@@ -451,14 +404,14 @@ extern float BuildOrientationFromYaw(float a);
 extern void *GetCourseBgmEntry(void);
 extern void SoundDriver_GetOrCreate(void *table);
 extern void DebugPrintf(char *fmt, ...);
-extern void CObj_LoadIntoGX(Scene3D *s, Vec3 *v);
-extern void CObj_ApplyViewport(Scene3D *s, Vec3 *v);
-extern void SetCourseScene3D(Scene3D *s);
+extern void CObj_LoadIntoGX(clCamera *s, Vec3 *v);
+extern void CObj_ApplyViewport(clCamera *s, Vec3 *v);
+extern void SetCourseScene3D(clCamera *s);
 extern void CourseEnvironment_UpdateAndCullZones_Timed(void *e);
 extern float FAbs_FloatAsDouble(float x);
-extern void DbgScene03_TplTest_PollInput(TplScene *s);
-extern void DbgScene03_TplTest_SelectStage(TplScene *s);
-extern void DbgScene03_TplTest_UpdateCamera(TplScene *s);
+extern void DbgScene03_TplTest_PollInput(clHidaka_test02 *s);
+extern void DbgScene03_TplTest_SelectStage(clHidaka_test02 *s);
+extern void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *s);
 }
 
 #define STR(off) (str + (off))
@@ -494,11 +447,6 @@ class MenuInputManager {
     char opaque[0x37C];
 public:
     MenuInputManager();
-};
-class MenuScene3D {
-    char opaque[0x3084];
-public:
-    MenuScene3D(char *);
 };
 class MenuItemModel {
     char opaque[0x20];
@@ -574,7 +522,7 @@ public:
     Vec3 b;
     Vec3 c;
     void *env;
-    Scene3D *scene;
+    clCamera *scene;
     void *obj;
 public:
     clHidaka_test02() {
@@ -949,14 +897,14 @@ static inline DbgModel *ItemBoxMan(void)
     return m == 0 ? 0 : m;
 }
 
-static inline void OrbitOffset(Vec3 *v, TplScene *self, float d)
+static inline void OrbitOffset(Vec3 *v, clHidaka_test02 *self, float d)
 {
     GetSpawnPosition(v, 0.0f, 0.0f, d);
     Vec2_RotateX(v, v, self->pitch);
     Vec2_RotateY(v, v, self->yaw);
 }
 
-static inline int TurnYawPitch(TplScene *self)
+static inline int TurnYawPitch(clHidaka_test02 *self)
 {
     int changed = 0;
 
@@ -973,7 +921,7 @@ static inline int TurnYawPitch(TplScene *self)
     return changed;
 }
 
-static inline int Zoom(TplScene *self, int changed)
+static inline int Zoom(clHidaka_test02 *self, int changed)
 {
     if (lbl_806D58E8 < self->zoomP || lbl_806D58E8 < self->zoomN) {
         self->dist = lbl_806D58EC * self->zoomP + self->dist;
@@ -983,7 +931,7 @@ static inline int Zoom(TplScene *self, int changed)
     return changed;
 }
 
-static inline void LerpPos(TplScene *self, Vec3 b, Vec3 a)
+static inline void LerpPos(clHidaka_test02 *self, Vec3 b, Vec3 a)
 {
     Vec3_Lerp(&self->pos, &b, &a, self->t);
 }
@@ -1206,19 +1154,19 @@ clHidaka_test01::~clHidaka_test01()
 unsigned char clHidaka_test02::Update()
 {
     clHidaka_test02 *self = this;
-    DbgScene03_TplTest_PollInput((TplScene *)self);
+    DbgScene03_TplTest_PollInput(self);
     switch (self->state) {
     case 0:
-        DbgScene03_TplTest_SelectStage((TplScene *)self);
+        DbgScene03_TplTest_SelectStage(self);
         break;
     case 1:
-        DbgScene03_TplTest_UpdateCamera((TplScene *)self);
+        DbgScene03_TplTest_UpdateCamera(self);
         break;
     }
     return 0;
 }
 
-extern "C" void DbgScene03_TplTest_PollInput(TplScene *self)
+extern "C" void DbgScene03_TplTest_PollInput(clHidaka_test02 *self)
 {
     InputPlayer *pad;
     float x;
@@ -1324,7 +1272,7 @@ extern "C" void DbgScene03_TplTest_PollInput(TplScene *self)
     }
 }
 
-extern "C" void DbgScene03_TplTest_SelectStage(TplScene *self)
+extern "C" void DbgScene03_TplTest_SelectStage(clHidaka_test02 *self)
 {
     char *str = DbgMenu_rodata_8032CB38;
     int row;
@@ -1431,7 +1379,7 @@ extern "C" void DbgScene03_TplTest_SelectStage(TplScene *self)
     }
 }
 
-extern "C" void DbgScene03_TplTest_UpdateCamera(TplScene *self)
+extern "C" void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *self)
 {
     char *str = DbgMenu_rodata_8032CB38;
     int row;
@@ -1442,7 +1390,7 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(TplScene *self)
         SetReverseRoundFlag(self->rev);
         g_courseVariantIdx = self->variant;
         self->env = new MenuInputManager;
-        self->scene = (Scene3D *)new MenuScene3D(GetKartModelNameEntry(0, -1)->name);
+        self->scene = new clCamera(GetKartModelNameEntry(0, -1)->name);
         GetStartPosition(0, &self->pos.x, &self->pos.y, &self->pos.z);
         self->pos.y += lbl_806D58E0;
         self->yaw = lbl_806D58E4 * GetCourseStartYaw();
@@ -1580,9 +1528,9 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(TplScene *self)
 void clHidaka_test02::Draw()
 {
     clHidaka_test02 *self = this;
-    if (self->scene != 0 && self->env != 0 && self->scene->Begin()) {
+    if (self->scene != 0 && self->env != 0 && self->scene->Ready()) {
         clDrawMan_Buckets_Reset(DrawMan());
-        CObj_DebugVizPathFlush(self->scene);
+        self->scene->DebugFlush();
         CourseEnvironment_RenderObjects_Timed(self->env);
         Subsystem36c_DispatchPass2_Timed(self->env);
         clItemBoxManager_Draw(ItemBoxMan());
@@ -1595,7 +1543,7 @@ void clHidaka_test02::Draw()
         Object_RenderJObjTree(self->obj, 7);
         clDrawMan_EndFrame_NoOp(DrawMan());
         clDrawMan_Buckets_Dispatch(DrawMan());
-        self->scene->End();
+        self->scene->Render();
     }
 }
 
