@@ -1034,3 +1034,9 @@ trees take about 10 GB with `--keep`.
 - It owns .sdata2 0x806D29A8..0x806D2A10 from plain literals with no extra work (autodata file renamed sdata2_806D2A10.c).
 - `clItemBox_IsPickedUp` returns `bool`: as C++ an `int` return of `state == 3` adds an 8-bit extract, the C piece did not have it.
 - `"@NNN": "global:@etb_80007BBC"` in the rename file is the third extab entry of the old class file; after the merge it is the entry at extab offset 0x70 (find it with `objdump -t` on the object compiled alone, the extab symbols are the `.hidden @NNN` rows of size 8).
+
+## Battle next-race scene TU: game/clCSSceneNextRaceBT.cpp, 0x802253EC..0x80226640 (2026-12-04)
+- The `_nm1` (constructor) and `_tail` (Destroy, Create, NetJoinPopup) units are appended in text order; the unit owns .sdata2 0x806DB358..0x806DB3D0 (autodata cut into sdata2_806DAE20.c and sdata2_806DB3D0.c). clCSSceneNextRaceBTTimer.cpp (the static initializer behind it) stays its own unit, see docs/open_work.md.
+- Third pool solved by dropped static functions: 480, 240, 130 sit before NetJoinPopup::Update's values and the 250 of the constructor after them. The dimmer box and the title box of the constructor are `static SpriteBox *MakeDim(ResCtrl *rc)` and `MakeTitle(ResCtrl *rc)` written before Update; the middle box (the one at 250) is built in the constructor itself.
+- A first attempt with one helper for all three boxes matched code and pool but left one byte wrong in extab: the unused upper half of a pc-range entry (`0018 0058` in the target) is not padding that `extab clean` rewrites, it follows how the function was expanded (0x18 without helper and with the two helpers, 0 or 7 with the single helper). A one-byte extab difference after a merge means the inline structure is still not the original one.
+- When cutting an autodata file in two, the second half needs the `#include` lines and those `extern` declarations of the first half that its own definitions use.
