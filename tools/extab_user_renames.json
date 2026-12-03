@@ -360,7 +360,6 @@
     "@322": "jumptable_803FF968"
   },
   "src/game/InputMgr.c": {
-    "__ct__11InputObjectFi": "InputObj_Ctor_Internal",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -2643,7 +2642,7 @@
   "src/game/sprite/SprMgr_global.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
-    "__dt__6SprMgrFv": "fn_801A175C",
+    "__dt__6SprMgrFv": "SprMgr_dtor",
     "@3": "lbl_80678970",
     "@10": "@etb_80012A50",
     "@11": "@eti_80027620",
@@ -3216,8 +3215,8 @@
     "__dt__12ItemShowcaseFv": "ItemShowcase_dtor",
     "Draw__12ItemShowcaseFv": "ItemShowcase_Draw",
     "Update__12ItemShowcaseFv": "ItemShowcase_Update",
-    "__dt__10ShowShellAFv": "fn_8014D2B0",
-    "__dt__10ShowShellBFv": "fn_8014CFA4",
+    "__dt__10ShowShellAFv": "TripleHolder_dtor",
+    "__dt__10ShowShellBFv": "PairHolder_dtor",
     "__dt__8ShowAnimFv": "clCSAnim_dtor"
   },
   "src/game/clMnSystem01Battle.cpp": {
@@ -4032,7 +4031,7 @@
     "__ct__12RecordBannerFv": "RecordBanner_ctor",
     "Select__12CoinContinueFv": "CoinContinue_Select",
     "__ct__12CoinContinueFv": "CoinContinue_ctor",
-    "__ct__9FadeTrackFv": "fn_8021ED0C",
+    "__ct__9FadeTrackFv": "AccoladeTATween_ctor",
     "__vt__7FadeObj": "__vt__Q210nsMenuUtil10clMenuNode",
     "__vt__8FadeText": "__vt__Q210nsMenuUtil12clStringNode",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
@@ -8003,8 +8002,8 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__11TextManagerFv": "dtor_800869D0",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
-    "__dt__10PairHolderFv": "fn_8014CFA4",
-    "__dt__12TripleHolderFv": "fn_8014D2B0",
+    "__dt__10PairHolderFv": "PairHolder_dtor",
+    "__dt__12TripleHolderFv": "TripleHolder_dtor",
     "__RTTI__16clSceneInterface": "extern:lbl_806CF810",
     "__RTTI__17clCSSceneGetTitle": "extern:clCSSceneAccolade_data_806CF818",
     "...rodata.0": "clCSSceneAccolade_rodata_80362D90",
@@ -9376,14 +9375,10 @@
     "@458": "@eti_80029240"
   },
   "src/game/clInputJAMMA.cpp": {
-    "__ct__16clInputInterfaceFv": "JvsInput_SetVtable",
-    "__dt__16clInputInterfaceFv": "JvsInput_DtorAndFree",
     "Update__16clInputInterfaceFv": "InputObj_Update_Stub",
     "GetDefaultFloat__16clInputInterfaceFv": "InputObj_GetDefaultFloat",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__16clInputInterface": "data_803F5698_data_806CED78",
-    "__ct__12clInputJAMMAFi": "InputObj_Ctor_Internal",
-    "__dt__12clInputJAMMAFv": "InputObj_Ctor",
     "GetSteering__12clInputJAMMAFv": "InputObj_GetSteering",
     "GetAccelerator__12clInputJAMMAFv": "InputObj_GetAccelerator",
     "GetBrake__12clInputJAMMAFv": "InputObj_GetBrake",
@@ -9428,8 +9423,6 @@
     "@365": "@eti_8001FAE4"
   },
   "src/game/JvsInputStubs.c": {
-    "__ct__16clInputInterfaceFv": "JvsInput_SetVtable",
-    "__dt__16clInputInterfaceFv": "JvsInput_DtorAndFree",
     "__RTTI__16clInputInterface": "JvsInput_data_806CED88",
     "Update__16clInputInterfaceFv": "InputObj_Update_Stub",
     "GetDefaultFloat__16clInputInterfaceFv": "InputObj_GetDefaultFloat",

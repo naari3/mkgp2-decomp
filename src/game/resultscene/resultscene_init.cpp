@@ -7,7 +7,7 @@ extern const char lbl_806D8650[4];
 extern const char lbl_806D8654[4];
 extern const char lbl_806D865C[4];
 
-void fn_8015E928(void) {
+void ResultMessage_InitLengths(void) {
     const char *pool = (const char *)resultscene_rodata_803682B0;
     lbl_80490080[0].length = strlen(pool + 0x484);
     lbl_80490080[1].length = strlen(pool + 0x498);
@@ -110,4 +110,4 @@ void fn_8015E928(void) {
 }
 }
 
-__declspec(section ".ctors") static void (*const resultMessageInit)(void) = fn_8015E928;
+__declspec(section ".ctors") static void (*const resultMessageInit)(void) = ResultMessage_InitLengths;
