@@ -242,7 +242,7 @@ void clMnHandleFont::Draw() {
 }
 
 clMnHandleTask::clMnHandleTask(int layer_, int id)
-    : clMnTaskInterface(id), layer(layer_), state(0), part(new clMnHandleFont(layer_)), list(new SceneListImpl),
+    : clMnTaskInterface(id), layer(layer_), state(0), part(new clMnHandleFont(layer_)), list(new clMnTaskManager),
       scale(new clFloatCounter(lbl_806DA880)), x(lbl_806DA8B4), y(lbl_806DA8B8), counter(0) {
     PreloadResource(0x89B);
     PreloadResource(0x89C);
@@ -770,7 +770,7 @@ void clMnTimeLightsSpr::Draw() {
 }
 
 clMnTimeSprTask::clMnTimeSprTask(int layer_, int id)
-    : clMnTaskInterface(id), list(new SceneListImpl), layer(layer_), x(lbl_806DA884), y(lbl_806DA888),
+    : clMnTaskInterface(id), list(new clMnTaskManager), layer(layer_), x(lbl_806DA884), y(lbl_806DA888),
       fade(new clIntCounter), timer(0), field28(0) {
     FlowSceneList *l;
     int lay;

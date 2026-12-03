@@ -148,7 +148,7 @@ clMnLabel::~clMnLabel() {
 }
 
 clMnLabel::clMnLabel(int cur_, int layer_, int id)
-    : clMnTaskInterface(id), list(new SceneListImpl), cur(cur_), prev(cur_), layer(layer_),
+    : clMnTaskInterface(id), list(new clMnTaskManager), cur(cur_), prev(cur_), layer(layer_),
       fade(new clFloatCounter(lbl_806DA8CC)), slideOut(new clFloatCounter(lbl_806DA8CC)),
       slideIn(new clFloatCounter(lbl_806DA8CC)), scale(new clFloatCounter(lbl_806DA8CC)) {
     if (g_ccClass != 0) {

@@ -123,7 +123,7 @@ void DebugPrintf(const char *, ...);
    non-const declaration); const lets GC/2.6 hoist its load over member stores. */
 extern const int g_cardFadeFrames;
 }
-inline clRsCardT1::clRsCardT1() : clMnTaskInterface(3), list(new SceneListImpl), fader(new clIntCounter), kart(new FlowPanel), phase(0) {
+inline clRsCardT1::clRsCardT1() : clMnTaskInterface(3), list(new clMnTaskManager), fader(new clIntCounter), kart(new FlowPanel), phase(0) {
     PreloadResource(0x1ECD);
     PreloadResource(0x72F);
     PreloadResource(0x734);
@@ -344,7 +344,7 @@ clRsCard::~clRsCard() {
     delete name;
     MnTaskManager_KillAll(list.p);
 }
-clRsCard::clRsCard() : list(new SceneListImpl), fader(new clIntCounter),
+clRsCard::clRsCard() : list(new clMnTaskManager), fader(new clIntCounter),
     state(0), selection(0), name(0), kart(new FlowPanel), receipt(0) {
     if (GetInput()) SetInput(1);
     fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);

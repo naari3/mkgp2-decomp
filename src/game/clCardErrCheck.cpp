@@ -31,7 +31,7 @@ clCardErrCheck::~clCardErrCheck() {
     MnTaskManager_KillAll(list.p);
 }
 
-clCardErrCheck::clCardErrCheck() : list(new SceneListImpl) {
+clCardErrCheck::clCardErrCheck() : list(new clMnTaskManager) {
 }
 
 static inline int MapCommonCardError(int code) {
