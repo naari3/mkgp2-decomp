@@ -2317,10 +2317,10 @@ unsigned char extra;
 extern "C"{
 
 extern const float lbl_806D2D44;
-extern const char *CardCreate_Page_data_806CEF28[2];
-extern const char *CardCreate_Page_data_806CEF30[2];
-extern const char *CardCreate_Page_data_806CEF38[2];
-extern const char *CardCreate_Page_data_806CEF40[2];
+extern const char *g_cardCreateUsedNames[2];
+extern const char *g_cardCreateGoldNames[2];
+extern const char *g_cardCreateLocTestNames[2];
+extern const char *g_cardCreateItemModeNames[2];
 extern const char lbl_806D2D68[5];
 extern const char lbl_806D2DB0[2];
 extern PlayerData g_playerData;
@@ -2453,9 +2453,9 @@ DrawText(text, 0x1C, 0x48, 7, lbl_806D2D44, pool + 0x1F5C, s_cardCreateCharacter
 DrawText(text, 0x1C, 0x60, 7, lbl_806D2D44, pool + 0x1F70, s_cardCreateCc0Names[st->cc[0]]);
 DrawText(text, 0x1C, 0x78, 7, lbl_806D2D44, pool + 0x1F84, s_cardCreateCc1Names[st->cc[1]]);
 DrawText(text, 0x1C, 0x90, 7, lbl_806D2D44, pool + 0x1F98, s_cardCreateCc2Names[st->cc[2]]);
-DrawText(text, 0x1C, 0xA8, 7, lbl_806D2D44, pool + 0x1FAC, CardCreate_Page_data_806CEF28[st->flag[0] != 0]);
-DrawText(text, 0x1C, 0xC0, 7, lbl_806D2D44, pool + 0x1FC0, CardCreate_Page_data_806CEF30[st->flag[1] != 0]);
-DrawText(text, 0x1C, 0xD8, 7, lbl_806D2D44, pool + 0x1FD4, CardCreate_Page_data_806CEF38[st->flag[2] != 0]);
+DrawText(text, 0x1C, 0xA8, 7, lbl_806D2D44, pool + 0x1FAC, g_cardCreateUsedNames[st->flag[0] != 0]);
+DrawText(text, 0x1C, 0xC0, 7, lbl_806D2D44, pool + 0x1FC0, g_cardCreateGoldNames[st->flag[1] != 0]);
+DrawText(text, 0x1C, 0xD8, 7, lbl_806D2D44, pool + 0x1FD4, g_cardCreateLocTestNames[st->flag[2] != 0]);
 DrawText(text, 0x1C, 0xF0, 7, lbl_806D2D44, pool + 0x1FE8, s_cardCreateWins[st->rank]);
 if (st->coins <= 0) {
 coins = 0;
@@ -2463,7 +2463,7 @@ coins = 0;
 coins = st->coins * 100 - 1;
 }
 DrawText(text, 0x1C, 0x108, 7, lbl_806D2D44, pool + 0x1FFC, coins);
-DrawText(text, 0x1C, 0x120, 7, lbl_806D2D44, pool + 0x2010, CardCreate_Page_data_806CEF40[st->extra != 0]);
+DrawText(text, 0x1C, 0x120, 7, lbl_806D2D44, pool + 0x2010, g_cardCreateItemModeNames[st->extra != 0]);
 DrawText(text, 0x1C, 0x138, 7, lbl_806D2D44, lbl_806D2D68);
 if (st->cursor == 10) {
 y = 0x138;

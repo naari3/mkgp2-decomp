@@ -23,6 +23,7 @@ typedef struct BBox {
     int cursor;
 #ifdef __cplusplus
     BBox();     /* the root of a shadow set (Caster) */
+    BBox(Vec3 *min, Vec3 *max, BBox *parent, int oct); /* an octant child (BBox_EnsureChild) */
     ~BBox();
 #endif
 } BBox;

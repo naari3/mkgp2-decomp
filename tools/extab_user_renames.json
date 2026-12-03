@@ -994,9 +994,6 @@
   "src/game/kartmove/KartMovement_OrientFromCorners.cpp": {
     "__dt__3VecFv": "dtor_80036E40"
   },
-  "src/game/bbox/BBox_EnsureChild.cpp": {
-    "__nw__FUl": "Alloc"
-  },
   "src/game/auto_ONKARTHIT_block.c": {
     "@2576": "jumptable_803F7640",
     "@3190": "lbl_802EDAA4",
@@ -11134,5 +11131,22 @@
     "@617": "@eti_80024C98",
     "@711": "@etb_8000D2F0",
     "@712": "@eti_80024CA4"
+  },
+  "src/game/bbox/BBox.c": {
+    "__nw__FUl": "Alloc",
+    "@27": "@etb_80011DBC",
+    "@28": "@eti_80026DEC",
+    "@39": "@etb_80011DD4",
+    "@40": "@eti_80026DF8",
+    "@109": "@etb_80011DDC",
+    "@110": "@eti_80026E04",
+    "@218": "@etb_80011DE4",
+    "@219": "@eti_80026E10",
+    "@225": "@etb_80011DEC",
+    "@226": "@eti_80026E1C",
+    "@276": "@etb_80011DF4",
+    "@277": "@eti_80026E28",
+    "@283": "@etb_80011DFC",
+    "@284": "@eti_80026E34"
   }
 }

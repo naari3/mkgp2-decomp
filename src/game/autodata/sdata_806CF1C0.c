@@ -216,7 +216,7 @@ void *rodata_80324B10_data_806CF1D8[2] = {
 int rodata_80324B10_data_806CF1E0[2] = {
     0, 0
 };
-char *RankLog_data_806CF1E8 = (char *)&lbl_806D4A44;
+char *g_rankLogEmptyText = (char *)&lbl_806D4A44;
 int g_rankingPosition = -1;
 int g_raceResult = -1;
 int g_rankLogPrevAir = -1;
