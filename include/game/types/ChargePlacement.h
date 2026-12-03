@@ -1,11 +1,12 @@
 #ifndef GAME_TYPES_CHARGEPLACEMENT_H
 #define GAME_TYPES_CHARGEPLACEMENT_H
 
-#include "game/types/ChargeVec3.h"
+#include "game/types/Vec.h"
 
+/* Where the boost charge icon sits on a character's kart, and its size. */
 typedef struct ChargePlacement {
-    ChargeVec3 offset;
-    ChargeVec3 scale;
+    Vec offset;
+    Vec scale;
 } ChargePlacement;
 
 #endif /* GAME_TYPES_CHARGEPLACEMENT_H */

@@ -10,7 +10,6 @@
 #include "game/types/HornBlastCurve.h"
 #include "game/types/CameraView.h"
 #include "game/types/SparkVec3.h"
-#include "game/types/ChargeVec3.h"
 #include "game/types/ChargePlacement.h"
 #include "game/types/PhaseTable.h"
 #include "game/types/SmokeVec.h"
