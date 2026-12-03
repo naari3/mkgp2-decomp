@@ -1594,8 +1594,16 @@ piece of the port's C++ ABI bridge) and from typed members.
   (anon_8021BC44Types.h has its own Own / PtrVecBase / KeyVec templates):
   clCSPartsTARanking (its EntryVec is MenuNodeVector.h's PtrVector, whose
   PtrVecBase collides) and KeyBoard / KeyGroup / NameEntry (clFlowCard.cpp
-  has the methods and KeyboardGroups). Sharing them means giving the
-  templates distinct names first.
+  has the methods and KeyboardGroups). Renaming the anon templates does not
+  work: clCSSceneAccoladeTA emits the weak ~PtrVecBase<FadeObj *> /
+  ~PtrVecData<FadeObj *> (not mapped in extab_user_renames.json) and any
+  other name, even one of the same length and sort position
+  (PtrVecBasf / PtrVecDatb), reorders the unit's extab (243 lines differ),
+  so the order follows the names some other way (a hash?). Note also that
+  the anon views are the real classes under other names: FadeObj /
+  FadeText = nsMenuUtil::clMenuNode / clStringNode, PtrVec<FadeObj *> =
+  PtrVector<clMenuNode *> (both dtor_80145F9C), Blink = the ranking
+  board's Cursor (Own<Blink> = ScopedPtr<Cursor>, dtor_80145F04).
 - Tenth round (n3 lane 1, 12-03), C++ marks, one compile each unless noted:
   - All data_order.json entries (10) retested one by one: all still needed;
     extab_order (17) and text_order (4) again all needed.
