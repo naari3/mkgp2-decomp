@@ -198,7 +198,6 @@ extern void KartPreview_dtor(void *, int);
 extern void DestroyRumbleController(void);
 extern void WeatherSystem_Dtor(void *, int);
 extern void DebrisBurst_Destroy(void *, int);
-extern void __dt__7DemoVfxFv(void *, int);
 extern void __dt__12EffectHandleFv(void *, int);
 extern void HudManager_dtor(void *, int);
 extern void *g_raceCamera;
@@ -2369,7 +2368,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     CoinShellSet_Delete(shellSet);
     delete koopa;
     DebrisBurst_Destroy(debris, 1);
-    __dt__7DemoVfxFv(demoVfx, 1);
+    delete demoVfx;
     delete defeatDemo;
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
