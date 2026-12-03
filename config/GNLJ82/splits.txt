@@ -2505,96 +2505,10 @@ game/MathLib.c:
 game/autodata/sdata2_806D5960.c:
 	.sdata2     start:0x806D5960 end:0x806D5AB8
 
-game/SpriteSlot_SetScale.c:
-	.text       start:0x800D6568 end:0x800D657C
-
-game/SpriteSlot_SetAnimFrameAndApplyScale.c:
-	extab       start:0x8000B1FC end:0x8000B204
-	extabindex  start:0x80023888 end:0x80023894
-	.text       start:0x800D657C end:0x800D6670
-
-game/JointByName.c:
-	extab       start:0x8000B204 end:0x8000B21C
-	extabindex  start:0x80023894 end:0x800238B8
-	.text       start:0x800D6670 end:0x800D68D4
-
-game/KartDriver_BuildJoint12EulerTransform.c:
-	extab       start:0x8000B21C end:0x8000B224
-	extabindex  start:0x800238B8 end:0x800238C4
-	.text       start:0x800D68D4 end:0x800D6A00
-
-game/SpriteSlot_SetMatrixSourceEnabled_WithReseed.c:
-	extab       start:0x8000B224 end:0x8000B22C
-	extabindex  start:0x800238C4 end:0x800238D0
-	.text       start:0x800D6A00 end:0x800D6B20
-
-game/SpriteSlot_SetTranslateDxDy.c:
-	.text       start:0x800D6B20 end:0x800D6B34
-
-game/SpriteSlot_SetJointScaleByName.c:
-	extab       start:0x8000B22C end:0x8000B234
-	extabindex  start:0x800238D0 end:0x800238DC
-	.text       start:0x800D6B34 end:0x800D6BA8
-
-game/SpriteSlot_SetJointVisibilityByName.c:
-	extab       start:0x8000B234 end:0x8000B23C
-	extabindex  start:0x800238DC end:0x800238E8
-	.text       start:0x800D6BA8 end:0x800D6C20
-
-game/SpriteSlot_SetTransform.c:
-	extab       start:0x8000B23C end:0x8000B244
-	extabindex  start:0x800238E8 end:0x800238F4
-	.text       start:0x800D6C20 end:0x800D6CEC
-
-game/SpriteSlot_SetScaleXYZ.c:
-	extab       start:0x8000B244 end:0x8000B254
-	extabindex  start:0x800238F4 end:0x8002390C
-	.text       start:0x800D6CEC end:0x800D6D4C
-
-game/SpriteSlot_SetRotationQuatFromVec.c:
-	extab       start:0x8000B254 end:0x8000B25C
-	extabindex  start:0x8002390C end:0x80023918
-	.text       start:0x800D6D4C end:0x800D6D84
-
-game/SpriteSlot_SetRotationQuat.c:
-	extab       start:0x8000B25C end:0x8000B264
-	extabindex  start:0x80023918 end:0x80023924
-	.text       start:0x800D6D84 end:0x800D6DB0
-
-game/SpriteSlot_SetPositionFromVec.c:
-	extab       start:0x8000B264 end:0x8000B26C
-	extabindex  start:0x80023924 end:0x80023930
-	.text       start:0x800D6DB0 end:0x800D6DE8
-
-game/SpriteSlot_Destroy.c:
-	extab       start:0x8000B26C end:0x8000B274
-	extabindex  start:0x80023930 end:0x8002393C
-	.text       start:0x800D6DE8 end:0x800D6E2C
-
-game/SpriteSlot_RegisterDraw.c:
-	extab       start:0x8000B274 end:0x8000B27C
-	extabindex  start:0x8002393C end:0x80023948
-	.text       start:0x800D6E2C end:0x800D6F40
-
-game/SpriteSlot_Render.c:
-	extab       start:0x8000B27C end:0x8000B284
-	extabindex  start:0x80023948 end:0x80023954
-	.text       start:0x800D6F40 end:0x800D6F64
-
-game/SpriteSlot_TickAnim.c:
-	extab       start:0x8000B284 end:0x8000B28C
-	extabindex  start:0x80023954 end:0x80023960
-	.text       start:0x800D6F64 end:0x800D717C
-
-game/SpriteSlot_InitLoop.c:
-	extab       start:0x8000B28C end:0x8000B2A4
-	extabindex  start:0x80023960 end:0x8002396C
-	.text       start:0x800D717C end:0x800D7308
-
-game/SpriteSlot_InitNonLoop.c:
-	extab       start:0x8000B2A4 end:0x8000B2BC
-	extabindex  start:0x8002396C end:0x80023978
-	.text       start:0x800D7308 end:0x800D748C
+game/SpriteSlot.c:
+	extab       start:0x8000B1FC end:0x8000B2BC
+	extabindex  start:0x80023888 end:0x80023978
+	.text       start:0x800D6568 end:0x800D748C
 
 game/ItemObject_NullTick.c:
 	.text       start:0x800D748C end:0x800D7490
