@@ -282,7 +282,7 @@ void SoundDriver_GetOrCreate(int arg);
 int GetDisplayBufferIndex(void);
 void GetStartPosition(int idx, float *x, float *y, float *z);
 float GetCourseStartYaw(void);
-int *GetKartModelNameEntry(int chara, int arg);
+const char **GetKartModelNameEntry(int chara, int arg);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);

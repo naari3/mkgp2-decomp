@@ -139,7 +139,7 @@ float GetCourseStartYaw(void);
 struct KartDriver *CarObject_GetRenderObj(void *car);
 void KartMovement_EquipItem(void *obj, int item);
 void SetPlayerCarObject(void *car);
-int *GetKartModelNameEntry(int chara, int arg);
+const char **GetKartModelNameEntry(int chara, int arg);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);

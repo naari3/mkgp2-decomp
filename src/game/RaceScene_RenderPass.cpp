@@ -30,10 +30,7 @@ struct LakituStart {
     LakituStart(const char *name, int slot, float x, float y, float z);
 };
 
-struct Scene3D {
-    unsigned char data[0x3084];
-    Scene3D(const char *modelName);
-};
+#include "game/types/Scene3D.h"
 
 struct JyugemuFlag {
     unsigned char data[0xC];
@@ -388,10 +385,10 @@ extern unsigned int lbl_806DC1B8;
 
 void clDrawMan_Buckets_Reset(void *mgr);
 void TransparentDraw_SortAndDispatch(void);
-void CObj_DebugVizPathFlush(SceneCamera *cam);
+void CObj_DebugVizPathFlush(Scene3D *scene);
 void SceneFog_Apply(void);
 void IsTimerModeEnabled(void);
-void Stub_NoOp_80030aec(SceneCamera *cam);
+void Stub_NoOp_80030aec(Scene3D *scene);
 void Object_RenderJObjIfWithinRange(void *obj);
 void Jyugemu_Flag_Render(void *p);
 void Jyugemu_ReverseFlag_Render(void *p);
@@ -786,7 +783,7 @@ clGameSingle::~clGameSingle()
         HitMessageOverlay_Destroy();
         ProcessSystemTick("citemsel tachometer hitface free!");
         fn_80254134(this->hud, 1);
-        delete (Deletable *)this->scene;
+        delete this->scene;
         LakituStart_Dtor(this->lakitu, 1);
         Jyugemu_Flag_Dtor(this->jyugemuFlag, 1);
         Jyugemu_ReverseFlag_Dtor(this->jyugemuReverse, 1);
@@ -1081,15 +1078,15 @@ void clGameSingle::Draw()
     if (g_rendererActivated != 1) {
         return;
     }
-    if (((SceneCamera *)this->scene)->Begin() == 1) {
+    if (this->scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(DrawMan());
         TransparentDraw_SortAndDispatch();
-        CObj_DebugVizPathFlush(((SceneCamera *)this->scene));
+        CObj_DebugVizPathFlush(this->scene);
         SceneFog_Apply();
         if (g_cupId == 0) {
             IsTimerModeEnabled();
         }
-        Stub_NoOp_80030aec(((SceneCamera *)this->scene));
+        Stub_NoOp_80030aec(this->scene);
         if (this->lakitu != 0) {
             Object_RenderJObjIfWithinRange(this->lakitu);
         }
@@ -1131,7 +1128,7 @@ void clGameSingle::Draw()
         TransitionEffect_RenderPass(Transition(), 2);
         TransitionEffect_RenderPass(Transition(), 4);
         TransitionEffect_RenderPass(Transition(), 6);
-        ((SceneCamera *)this->scene)->End();
+        this->scene->Render();
     }
     HudManager_DrawMasked(this->hud, lbl_806DC1B8);
     TransitionEffect_RenderPass(Transition(), 1);

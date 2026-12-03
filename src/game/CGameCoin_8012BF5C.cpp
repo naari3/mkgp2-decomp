@@ -282,7 +282,7 @@ void CourseObjectManager_Init(void);
 void DMAChannelManager_Init(void);
 void DrawManager_GetOrCreate(void);
 extern void GameMode_BaseInit();
-int *GetKartModelNameEntry(int chara, int arg);
+const char **GetKartModelNameEntry(int chara, int arg);
 void GetStartPosition(int idx, float *x, float *y, float *z);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 extern void HUD_Init();
