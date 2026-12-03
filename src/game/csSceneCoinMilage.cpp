@@ -765,15 +765,7 @@ struct Coin {
     unsigned char bounced;
 };
 
-struct clSceneInterface {
-    virtual ~clSceneInterface() {}
-    virtual void Destroy();
-    virtual void Update();
-    virtual void Draw();
-    unsigned char done;
-    unsigned char pad5[3]; /* tail padding, named so a derived class cannot use it */
-    clSceneInterface() : done(false) {}
-};
+#include "game/types/clSceneInterface.h"
 typedef clSceneInterface SceneBase;
 
 struct clCSSceneCoinMilage : SceneBase {
