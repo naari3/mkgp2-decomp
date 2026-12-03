@@ -13,7 +13,7 @@ static inline void ServiceFrame() {
     }
     GXDrawDone();
     ZProbe_SampleAll();
-    ServiceColor color=lbl_806CED34;
+    ServiceColor color=g_frameClearColor;
     HSD_VIData.r=color.r; HSD_VIData.g=color.g;
     HSD_VIData.b=color.b; HSD_VIData.a=color.a;
     HSD_VICopyXFBAsync(0); HSD_VIDrawDoneXFBAll();

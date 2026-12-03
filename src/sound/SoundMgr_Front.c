@@ -16,7 +16,7 @@ extern int ClSound_SetVolumeScale(int MORE_REG_ARGS1(float));
 extern int ClSound_SetPosNearest(int, int, int);
 extern int ClSound_SetPos(int, int);
 extern int ClSound_SetPosXYZ(int MORE_REG_ARGS3(float, float, float));
-extern int fn_80191F1C(int);
+extern int ClSound_IsReady(int);
 extern int ClSound_IsActive(int);
 extern int ClSound_Stop(int);
 extern int ClSound_FadeOut(int MORE_REG_ARGS1(int));
@@ -112,14 +112,14 @@ int SoundMgr_SetPosXYZ(int a0 MORE_REG_ARGS3(float x, float y, float z)) {
     return ClSound_SetPosXYZ(a0 MORE_REG_ARGS3(x, y, z));
 }
 
-int fn_8016C318(int a0) {
+int SoundMgr_IsReady(int a0) {
     if (g_weatherSystem == 0) {
         return 0;
     }
     if (g_weatherSystem->muted) {
         return 0;
     }
-    return fn_80191F1C(a0);
+    return ClSound_IsReady(a0);
 }
 
 int SoundMgr_IsActive(int a0) {
@@ -136,7 +136,7 @@ int SoundMgr_Stop(int a0) {
     return ClSound_Stop(a0);
 }
 
-int fn_8016C3C8(int a0 MORE_REG_ARGS1(int v)) {
+int SoundMgr_FadeOut(int a0 MORE_REG_ARGS1(int v)) {
     if (g_weatherSystem == 0) {
         return 0;
     }

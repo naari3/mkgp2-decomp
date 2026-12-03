@@ -8,13 +8,13 @@ struct DisplayContext {
 };
 extern "C" {
 extern DisplayContext *lbl_806D1880;
-void fn_8002CFB8(int, int, int, int);
+void Frame_SetClearColor(int, int, int, int);
 void VoiceSystem_Init();
 int VoiceSystem_Shutdown();
 }
 struct clLiveTest : clJobRunner {
     clLiveTest() {
-        fn_8002CFB8(0,0,0,0);
+        Frame_SetClearColor(0,0,0,0);
         VoiceSystem_Init();
         if (lbl_806D1880 == 0) lbl_806D1880 = new DisplayContext;
         context = lbl_806D1880;

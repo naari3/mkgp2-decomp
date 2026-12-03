@@ -32,7 +32,7 @@ BootHooks lbl_806CED28[1] = {
 };
 /* decl: u8 / unsigned char */
 unsigned char lbl_806CED30 = 0x1;
-BootColor lbl_806CED34[1] = {
+BootColor g_frameClearColor[1] = {
     { 0, 0, 0, 0xFF }
 };
 

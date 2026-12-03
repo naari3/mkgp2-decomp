@@ -104,7 +104,7 @@ extern FrameIOSnapshot g_bootState;
 extern DrawCtx HSD_VIData;
 extern FrameHookPair lbl_806CED28;
 extern u8 lbl_806CED30;
-extern u32 lbl_806CED34;
+extern u32 g_frameClearColor;
 extern unsigned char g_backupBufferTexture[0x1F748]; /* backup framebuffer */
 extern const char lbl_802E950C[]; /* "not aligned" debug string */
 extern const char lbl_802E9538[]; /* "too large" debug string */
@@ -162,7 +162,7 @@ void Frame_PostDrawOverlay(void) { /* 0x8002D978 size:0xC4 */
     GXDrawDone();
     ZProbe_SampleAll();
     {
-        u32 v = lbl_806CED34;
+        u32 v = g_frameClearColor;
         HSD_VIData.color48 = *(Color4 *)&v;
     }
     HSD_VICopyXFBAsync(0);

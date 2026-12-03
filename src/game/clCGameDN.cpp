@@ -585,7 +585,7 @@ void Object_SetField14_IfValid(void *jobj, float v);
 }
 
 
-extern "C" { void *memcpy(void *,const void *,unsigned long); int fn_8016C3C8(int,int); extern const float lbl_806DAE04; }
+extern "C" { void *memcpy(void *,const void *,unsigned long); int SoundMgr_FadeOut(int,int); extern const float lbl_806DAE04; }
 static inline float MultiplySpeed(float factor, float speed) {
     return factor * speed;
 }
@@ -641,7 +641,7 @@ extern "C" void fn_802128F4(JumpGauge *g, CarObject *car) {
             car->stepping = 0;
             if (!CarObject_IsAirborne(car)) {
                 if (SoundMgr_IsActive(0x42) == 1) {
-                    fn_8016C3C8(0x42, 1);
+                    SoundMgr_FadeOut(0x42, 1);
                 }
                 g->landed = 1;
             }
@@ -686,7 +686,7 @@ void *memcpy(void *dst, const void *src, unsigned long n);
 unsigned char IsCardValid(void);
 float Cosf_LUT_Wrap(float x);
 float LUT_Sin12Bit(float x);
-int fn_8016C3C8(int se, int a);
+int SoundMgr_FadeOut(int se, int a);
 void SoundMgr_PlaySE(int se);
 extern const float lbl_80495994[64];
 extern const float lbl_806DAD70;

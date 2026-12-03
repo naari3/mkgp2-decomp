@@ -159,7 +159,7 @@ extern void *GetKartSlotKartVariant(int);
 extern float *KartDriver_GetKartRootMtx(void *);
 extern void Vec3_Subtract(Vec *, Vec *, Vec *);
 extern float PSVECSquareMag(Vec *);
-extern unsigned char fn_8016C318(int);
+extern unsigned char SoundMgr_IsReady(int);
 extern unsigned char SoundMgr_Calc3DParams(int, Vec *, unsigned char *, unsigned char *, unsigned char *);
 extern void SoundMgr_SetVolume(int, unsigned char);
 extern void SoundMgr_SetPan(int, unsigned char);
@@ -207,7 +207,7 @@ void clPacnflower::Update() {
             }
         }
     }
-    if (triggered && fn_8016C318(41)) {
+    if (triggered && SoundMgr_IsReady(41)) {
         unsigned char best=0, pan, pitch;
         int k;
         for (k=0; k<count; k++) {

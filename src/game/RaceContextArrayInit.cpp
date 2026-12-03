@@ -3,7 +3,7 @@
 
 extern "C" {
 void Unknown_DeleteIfFlag_800a5188(void*, short);
-void fn_800A51C4(void*);
+void RaceContextSlot_Init(void*);
 void __construct_array(void*, void (*)(void*), void (*)(void*, short), unsigned long, unsigned long);
 }
 
@@ -23,7 +23,7 @@ static inline void InitializeSlots(RaceContextSlot* self)
 
 extern "C" RaceContextSlot* RaceContextArray_Init(RaceContextSlot* self)
 {
-    __construct_array(self, fn_800A51C4, Unknown_DeleteIfFlag_800a5188, sizeof(RaceContextSlot), 128);
+    __construct_array(self, RaceContextSlot_Init, Unknown_DeleteIfFlag_800a5188, sizeof(RaceContextSlot), 128);
     InitializeSlots(self);
     return self;
 }
