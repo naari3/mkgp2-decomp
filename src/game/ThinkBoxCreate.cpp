@@ -1182,11 +1182,7 @@ C_REGION_END
 
 /* ==== game/AI_UpdateItemUseLogic.cpp (0x801ea2fc) ==== */
 #pragma use_lmw_stmw on
-typedef struct Vec3 {
-float x;
-float y;
-float z;
-} Vec3;
+#include "game/types/Vec3.h"
 typedef struct KartMovement {
 unsigned char _pad00[0x40];
 Vec3 posXYZ;
