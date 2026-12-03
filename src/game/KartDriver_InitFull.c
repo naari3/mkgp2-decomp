@@ -1553,13 +1553,12 @@ return 0;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-extern void *Object_GetJObjLocalMatrix_p9(void *model);
 void *KartDriver_GetKartRootMtx(KartDriverView *self)
 {
 if (self->model == 0 || self->driver == 0) {
 return 0;
 }
-return Object_GetJObjLocalMatrix_p9(self->model);
+return Object_GetJObjLocalMatrix(self->model);
 }
 
 /* ==== game/KartDriver_SetJointPosY_Slot3d.c (0x8004178c) ==== */
@@ -1664,14 +1663,13 @@ struct Vec3;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-extern char KartDriver_InitFull_rodata_802EADBC_p14[];
 static inline void HSD_JObjSetRotationY(HSD_JObj *jobj, float y)
 {
 if (!jobj) {
 __assert(lbl_806D2548, 0x2b8, lbl_806D2550);
 }
 if (jobj->flags & 0x20000) {
-__assert(lbl_806D2548, 0x2b9, KartDriver_InitFull_rodata_802EADBC_p14);
+__assert(lbl_806D2548, 0x2b9, KartDriver_InitFull_rodata_802EADBC);
 }
 jobj->rotate.y = y;
 if (!(jobj->flags & 0x02000000)) {
@@ -1811,7 +1809,6 @@ struct Vec3;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-extern char KartDriver_InitFull_rodata_802EADBC_p20[];
 extern void KartTireFX_SetPitch(void *fx, float pitch);
 static inline void HSD_JObjSetRotationZ(HSD_JObj *jobj, float z)
 {
@@ -1819,7 +1816,7 @@ if (!jobj) {
 __assert(lbl_806D2548, 0x2cc, lbl_806D2550);
 }
 if (jobj->flags & 0x20000) {
-__assert(lbl_806D2548, 0x2cd, KartDriver_InitFull_rodata_802EADBC_p20);
+__assert(lbl_806D2548, 0x2cd, KartDriver_InitFull_rodata_802EADBC);
 }
 jobj->rotate.z = z;
 if (!(jobj->flags & 0x02000000)) {
@@ -1880,14 +1877,14 @@ return 1;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-extern void KartTireFX_SetVisibleAll4Wheels_p23(void *tireFX, int value);
+extern void KartTireFX_SetVisibleAll4Wheels(void *tireFX, int value);
 int KartDriver_TickAction_78d00(KartDriverView *self, int value)
 {
 if (self->model == 0 || self->driver == 0) {
 return 0;
 }
 if (self->tireFX != 0) {
-KartTireFX_SetVisibleAll4Wheels_p23(self->tireFX, value);
+KartTireFX_SetVisibleAll4Wheels(self->tireFX, value);
 }
 return 1;
 }
@@ -1944,7 +1941,7 @@ extern unsigned char Cull_SphereInFrustum(Vec *pos, float radius);
 extern unsigned char IsRaceStarted(void);
 extern void Object_RenderJObjTree(void *obj, int flags);
 extern void KartTireFX_ApplyAndRender(void *fx);
-extern void Object_BindMatrixSource_p25(void *obj, void *source, int mode);
+extern void Object_BindMatrixSource(void *obj, void *source, int mode);
 extern void Object_DriveAnimMatrix(void *obj);
 extern void Update__10clFAllDispFv(void *obj);
 extern void fn_80245700(void *obj);
@@ -1986,13 +1983,13 @@ KartTireFX_ApplyAndRender(self->tireFX);
 }
 } else if (self->lodFar != 0 && dist >= 78400.0f) {
 if (mode == 0 || mode == 1 || mode == 4) {
-Object_BindMatrixSource_p25(self->lodFar, self->matrixSource, 0);
+Object_BindMatrixSource(self->lodFar, self->matrixSource, 0);
 Object_DriveAnimMatrix(self->lodFar);
 Object_RenderJObjTree(self->lodFar, 7);
 }
 } else if (self->lodMid != 0 && dist >= 40000.0f) {
 if (mode == 0 || mode == 1 || mode == 4) {
-Object_BindMatrixSource_p25(self->lodMid, self->matrixSource, 0);
+Object_BindMatrixSource(self->lodMid, self->matrixSource, 0);
 Object_DriveAnimMatrix(self->lodMid);
 Object_RenderJObjTree(self->lodMid, 7);
 }
@@ -2171,7 +2168,6 @@ void ObjectTree_BlendOrCopy_Timed(void *, HSD_JObj *, HSD_JObj *, float, HSD_JOb
 CharacterEntry *GetCharacterDataEntry(int);
 void clNormal3D_Exec(void *);
 void Object_SetAnimBinding(void *, const Mtx, int);
-void Object_BindMatrixSource_p27(void *, const Mtx, int);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void __assert(const char *, int, const char *);
@@ -2179,6 +2175,9 @@ void JObj_Hide(void *, void *, unsigned int);
 void JObj_Show(void *, void *, unsigned int);
 float LUT_Sin12Bit(float);
 void KartTireFX_AddSpinBoth(void *, float);
+/* _p27/_p28 below: both are defined in this merged unit; called by their own
+ * names the compiler would inline them, which the original separate TUs
+ * could not. tools/extab_user_renames.json links them to the real symbols. */
 void KartDriver_SetEulerY_4Joints_LastMirrored_p27(RenderItemState *, float);
 void ItemEffectMgr_TickPickLowestTimer(void *);
 int *ItemEffectMgr_GetPickedSlot(void *);
@@ -2199,7 +2198,6 @@ float Vec3_Magnitude(const Vec3f *);
 void Object_SetField8_10_14(void *, float, float, float);
 void AnimState_UpdateEquipped(RenderItemState *);
 void Draw__10clFAllDispFv(void *);
-float (*Object_GetJObjLocalMatrix_p27(void *))[4];
 void *GetCourseScene3D(void);
 float (*CObj_GetViewMatrix_Cached(void *))[4];
 void Vec3_Normalize(Vec3f *, Vec3f *);
@@ -2208,7 +2206,6 @@ void fn_80245704(void *);
 void Update__9clRubDispFv(void *);
 void clRubStar_Update(void *);
 extern unsigned char g_finalLapCoinJumpEnabled;
-extern const char KartDriver_InitFull_rodata_802EADBC_p27[];
 extern float lbl_806CF018;
 extern const float lbl_806D2540, lbl_806D256C, lbl_806D2570;
 extern const float lbl_806D2574, lbl_806D257C, lbl_806D2590;
@@ -2475,7 +2472,7 @@ if (ISESlot_IsActive(obj->slots[i]) == 1) ISESlot_FrameUpdate(obj->slots[i]);
 if (obj->accessory) {
 if (!(obj->flags->bits & 0x8000000000ULL) &&
 (!obj->hasSecondary || !g_finalLapCoinJumpEnabled)) {
-Object_BindMatrixSource_p27(obj->accessory, obj->worldMatrix, 0);
+Object_BindMatrixSource(obj->accessory, obj->worldMatrix, 0);
 } else {
 Mtx matrix;
 PSMTXCopy(obj->worldMatrix, matrix);
@@ -2490,7 +2487,7 @@ double bounce = __fabs(lbl_806D2618 * LUT_Sin12Bit(obj->bouncePhase));
 steering = (float)bounce;
 HSD_JObj *joint = obj->bounceJoint;
 if (!joint) __assert(lbl_806D2548, 0x2A4, lbl_806D2550);
-if (joint->flags & 0x20000) __assert(lbl_806D2548, 0x2A5, KartDriver_InitFull_rodata_802EADBC_p27);
+if (joint->flags & 0x20000) __assert(lbl_806D2548, 0x2A5, KartDriver_InitFull_rodata_802EADBC);
 joint->rotate.x = (float)(lbl_806D2620 * steering);
 if (!(joint->flags & 0x02000000) && joint && !MatrixDirty(joint)) HSD_JObjSetMtxDirtySub(joint);
 }
@@ -2515,7 +2512,7 @@ if (obj->overlay) {
 if (obj->overlay->active == 1) {
 float (*matrix)[4];
 if (!obj->root || !obj->output) matrix = 0;
-else matrix = Object_GetJObjLocalMatrix_p27(obj->root);
+else matrix = Object_GetJObjLocalMatrix(obj->root);
 Vec3f forward;
 forward.x = matrix[0][0];
 forward.y = lbl_806D2540;
@@ -2596,11 +2593,9 @@ CharacterEntry *GetCharacterDataEntry(int);
 void *GetRaceContextPtr(void);
 int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int);
 int RaceSlot_SetDriverPtr(int,KartDriver*);
-int Object_BindMatrixSource(Normal3D*,void*,void*);
 void *ResolveJointByName(Normal3D*,const char*);
 JointMatrix *KartDriver_GetJointByIdx(KartDriver*,int);
 void SceneRender_CmdB_8aa20(void*,void*);
-void KartTireFX_SetVisibleAll4Wheels(TireFX*,int);
 int clNormal3D_SetScale(Normal3D*,float,Normal3D*,float,float,float);
 }
 extern "C"{

@@ -1,4 +1,4 @@
-/* TextManager's out-of-line constructor (fn_80149214) is not emitted here. */
+/* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
 #define TEXTMANAGER_EXTERN_CTOR
 /*
  * Message popups (0x80202BCC..0x802043EC): the message tables, clMnPopup and

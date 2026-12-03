@@ -1,4 +1,4 @@
-/* TextManager's out-of-line constructor (fn_80149214) is not emitted here. */
+/* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
 #define TEXTMANAGER_EXTERN_CTOR
 /*
  * clMnCardT0Interface base and the card-eject result task @ 0x801FD320..0x801FD924.
