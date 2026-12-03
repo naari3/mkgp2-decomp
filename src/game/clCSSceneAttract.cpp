@@ -802,15 +802,8 @@ void *clCSPartsExplain_Create(void);
 
 }
 
-class clSceneInterface {
-public:
-    virtual ~clSceneInterface() {}
-    virtual void Release() = 0;
-    virtual void Update() = 0;
-    virtual void Draw() = 0;
-    unsigned char done;
-    clSceneInterface() { done = 0; }
-};
+#define CLSCENEINTERFACE_WEAK_TABLE
+#include "game/types/clSceneInterface.h"
 
 /* The attract scene. Its two constructors build the sequence of parts
  * (clTaskInterface pages) it then steps through. */
@@ -845,12 +838,10 @@ public:
     clCSSceneAttract(int mode, void *arg);
     clCSSceneAttract();
     virtual ~clCSSceneAttract();
-    virtual void Release();
+    virtual void Destroy();
     virtual void Update();
     virtual void Draw();
 };
-
-typedef clCSSceneAttract::clTaskInterface LoaderBase;
 
 struct NamCam {
     unsigned char active;
@@ -876,7 +867,7 @@ struct NamCam {
     }
 };
 
-struct clCSPartsNamcam : LoaderBase {
+struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
     virtual ~clCSPartsNamcam();
     virtual void Release();
     virtual void Update();
@@ -908,7 +899,6 @@ struct clCSPartsNamcam : LoaderBase {
     }
 };
 
-typedef clCSSceneAttract::clTaskInterface SceneBase;
 
 class KartDrv {
 public:
@@ -1062,7 +1052,7 @@ public:
     }
 };
 
-class clCSPartsExplain : public SceneBase {
+class clCSPartsExplain : public clCSSceneAttract::clTaskInterface {
 public:
     virtual ~clCSPartsExplain();
     virtual void Release();
@@ -1229,7 +1219,7 @@ public:
 #define TEXTMANAGER_EXTERN_DTOR
 #include "game/types/TextManager.h"
 
-class clCSPartsSales : public SceneBase {
+class clCSPartsSales : public clCSSceneAttract::clTaskInterface {
 public:
     virtual ~clCSPartsSales();
     virtual void Release();
@@ -1292,7 +1282,7 @@ struct NamCamTexture {
     char pad[0x4C];
 };
 
-class clCSPartsNintendo : public LoaderBase {
+class clCSPartsNintendo : public clCSSceneAttract::clTaskInterface {
 public:
     virtual ~clCSPartsNintendo();
     virtual void Release();
@@ -1323,7 +1313,7 @@ public:
     NamCamTexture tex;
 };
 
-class clCSPartsNamco : public LoaderBase {
+class clCSPartsNamco : public clCSSceneAttract::clTaskInterface {
 public:
     virtual ~clCSPartsNamco();
     virtual void Release();
@@ -1350,7 +1340,7 @@ public:
     NamCamTexture tex;
 };
 
-class clCSPartsRanking : public LoaderBase {
+class clCSPartsRanking : public clCSSceneAttract::clTaskInterface {
 public:
     virtual ~clCSPartsRanking();
     virtual void Release();
@@ -1372,7 +1362,7 @@ public:
     int cup;
 };
 
-class clCSPartsTitle : public LoaderBase {
+class clCSPartsTitle : public clCSSceneAttract::clTaskInterface {
 public:
     virtual ~clCSPartsTitle();
     virtual void Release();
@@ -1439,7 +1429,7 @@ public:
     }
 };
 
-class clCSPartsNamcam2 : public SceneBase {
+class clCSPartsNamcam2 : public clCSSceneAttract::clTaskInterface {
 public:
     virtual ~clCSPartsNamcam2();
     virtual void Release();
@@ -1459,7 +1449,7 @@ public:
     float width;
 };
 
-class clCSPartsRogo2 : public SceneBase {
+class clCSPartsRogo2 : public clCSSceneAttract::clTaskInterface {
 public:
     virtual ~clCSPartsRogo2();
     virtual void Release();
@@ -1617,7 +1607,7 @@ public:
     RaceCamera (float a, float b, int w, int h, void *lights);
 };
 
-class clCSPartsSales2 : public SceneBase {
+class clCSPartsSales2 : public clCSSceneAttract::clTaskInterface {
 public:
     virtual ~clCSPartsSales2();
     virtual void Release();
@@ -4176,7 +4166,7 @@ extern "C" void clCSSceneAttract_DebugPrint(void) {
         OverlayText(1, 1, 5, lbl_80367658, g_attractKindNames[g_attractScene->kind]);
     }
 }
-void clCSSceneAttract::Release() {
+void clCSSceneAttract::Destroy() {
     delete this;
 }
 clCSSceneAttract::clCSSceneAttract() {
