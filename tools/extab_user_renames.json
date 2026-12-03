@@ -6869,7 +6869,6 @@
     "__dt__8ENo3DPosFv": "dtor_80036E40"
   },
   "src/game/FaceEffect.cpp": {
-    "@177": "jumptable_804EE374",
     "__ct__12clFaceEffectFP10KartRenderi": "fn_8023147C",
     "FaceEffect_IsSlotActive__Fi": "FaceEffect_IsSlotActive",
     "FaceEffect_GetSlotRes__FPiPiPiii": "FaceEffect_GetSlotRes",
@@ -6898,9 +6897,6 @@
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "kFlagRes": "lbl_803DB470",
-    "@324": "lbl_803DB60C",
-    "@576": "lbl_803DB61C",
-    "@459": "jumptable_804EE374",
     "@456": "@etb_8001C1DC",
     "@457": "@eti_8002A9D4",
     "@492": "@etb_8001C1F4",

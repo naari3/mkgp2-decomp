@@ -27,15 +27,18 @@ void operator delete(void *p) throw();
 
 #include "game/types/InputState.h"
 
+/* types/ResCtrl.h, spelled out here: KeyLabel_MakeResCtrl returns one by
+ * value, and the header's `int tail[4]` would make that copy go through
+ * __copy. Keep the fields in step with the header. */
 struct ResCtrl {
     int resId;
-    int field4, mode, pad_c;
+    int pad_4, mode, textMode;
     unsigned char flag;
-    float x, y, z, width, height, field28, scaleX, scaleY;
+    float x, y, z, width, height, rotation, scaleX, scaleY;
     unsigned int colors[4];
     bool flipX;
     bool flipY;
-    int t0, t1, t2, t3;
+    int tail0, tail1, tail2, tail3;
     ResCtrl();
     ~ResCtrl() {}
     void SetSize(float w, float h) {
@@ -2935,9 +2938,9 @@ void NameEntry::DrawKeys() {
                 rc.resId = 0x1913;
                 rc.Show(k->x, k->y, 1.0f);
                 float a = k->blink == 1 ? 1.0f : CardSinF(3.141592653589793 * k->t2);
-                rc.t0 = 1;
-                rc.t1 = 4;
-                rc.t2 = 1;
+                rc.tail0 = 1;
+                rc.tail1 = 4;
+                rc.tail2 = 1;
                 unsigned char al = (int)(255.0f * a);
                 rc.SetColor(0xFFFFFF00 | al);
                 SpriteHandle_DrawOnce(&rc, 7);
