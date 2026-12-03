@@ -64,9 +64,9 @@ public:
         rc.scaleX = sx;
         rc.scaleY = sy;
         if (flip) {
-            rc.tail[0] = 1;
-            rc.tail[1] = 4;
-            rc.tail[2] = 1;
+            rc.blendMode = 1;
+            rc.blendSrc = 4;
+            rc.blendDst = 1;
         }
         SpriteHandle_DrawOnce(&rc, layer);
     }

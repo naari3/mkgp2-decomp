@@ -46,9 +46,9 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
         banner.z = lbl_806D5028;
         banner.scaleX = 2.0f;
         banner.scaleY = 2.0f;
-        banner.tail[0] = 1;
-        banner.tail[1] = 4;
-        banner.tail[2] = 1;
+        banner.blendMode = 1;
+        banner.blendSrc = 4;
+        banner.blendDst = 1;
         self->handle[0].ptr = SpriteHandle_CreateDefault(&banner, 6);
         SpriteHandle_SetActiveFlag(self->handle[0].ptr, 0);
         }

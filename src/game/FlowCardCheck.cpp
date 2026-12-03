@@ -597,7 +597,7 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
         }
     }
     ResCtrl rc;
-    rc.tail[0] = 1; rc.tail[1] = 1; rc.tail[2] = 1;
+    rc.blendMode = 1; rc.blendSrc = 1; rc.blendDst = 1;
     rc.resId = 0x1E3D;
     rc.Show(lbl_806DB834, lbl_806DB838, 1.0f);
     rc.scaleX = lbl_806DB83C; rc.scaleY = 1.0f;
@@ -673,7 +673,7 @@ int clFlowCCItem::Update() {
                 }
             }
             ResCtrl_Clear(&rc);
-            rc.tail[0] = 1; rc.tail[1] = 1; rc.tail[2] = 1;
+            rc.blendMode = 1; rc.blendSrc = 1; rc.blendDst = 1;
             rc.resId = 0x1E3D;
             rc.Show(lbl_806DB834, lbl_806DB838, 1.0f);
             rc.scaleX = lbl_806DB83C; rc.scaleY = 1.0f;

@@ -27,37 +27,7 @@ void operator delete(void *p) throw();
 
 #include "game/types/InputState.h"
 
-/* types/ResCtrl.h, spelled out here: KeyLabel_MakeResCtrl returns one by
- * value, and the header's `int tail[4]` would make that copy go through
- * __copy. Keep the fields in step with the header. */
-struct ResCtrl {
-    int resId;
-    int pad_4, mode, textMode;
-    unsigned char flag;
-    float x, y, z, width, height, rotation, scaleX, scaleY;
-    unsigned int colors[4];
-    bool flipX;
-    bool flipY;
-    int tail0, tail1, tail2, tail3;
-    ResCtrl();
-    ~ResCtrl() {}
-    void SetSize(float w, float h) {
-        width = w;
-        height = h;
-    }
-    void Show(float px, float py, float pz) {
-        flag = 1;
-        x = px;
-        y = py;
-        z = pz;
-    }
-    void SetColor(unsigned int c) {
-        colors[0] = c;
-        colors[1] = c;
-        colors[2] = c;
-        colors[3] = c;
-    }
-};
+#include "game/types/ResCtrl.h"
 
 /* 0x30-byte animated sprite (dtor Sprite_Destroy). */
 #include "game/types/Sprite.h"
@@ -2894,9 +2864,9 @@ void NameEntry::DrawKeys() {
                 rc.resId = 0x1913;
                 rc.Show(k->x, k->y, 1.0f);
                 float a = k->blink == 1 ? 1.0f : CardSinF(3.141592653589793 * k->t2);
-                rc.tail0 = 1;
-                rc.tail1 = 4;
-                rc.tail2 = 1;
+                rc.blendMode = 1;
+                rc.blendSrc = 4;
+                rc.blendDst = 1;
                 unsigned char al = (int)(255.0f * a);
                 rc.SetColor(0xFFFFFF00 | al);
                 SpriteHandle_DrawOnce(&rc, 7);
