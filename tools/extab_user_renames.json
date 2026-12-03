@@ -12667,8 +12667,8 @@
     "@332": "global:LapSelect_80146410_rodata_80362650"
   },
   "src/game/clCSResultChallenge.cpp": {
-    "@75": "@etb_8000DFAC",
-    "@76": "@eti_800253AC",
+    "@77": "@etb_8000DFAC",
+    "@78": "@eti_800253AC",
     "@101": "@etb_8000DFB4",
     "@102": "@eti_80025328",
     "@109": "lbl_803627F8",
@@ -12701,8 +12701,6 @@
     "@102": "sdata_806CF750_data_8048F00C",
     "__ct__4HResFv": "ResCtrl_Init",
     "__dt__4HResFv": "dtor_80082960",
-    "__ct__5HTextFv": "fn_80149214",
-    "__dt__5HTextFv": "dtor_800869D0",
     "__dt__7ResTrioFv": "dtor_8014917C",
     "__RTTI__16clYTaskInterface": "lbl_806CF7B0",
     "__RTTI__16clCTaskInterface": "data_8048EEE8_data_806CF7B8",
@@ -12784,7 +12782,7 @@
     "__ct__8StrDigitFPc": "__ct__22clCSPartsResultTimeNumFi",
     "__ct__8StrGaugeFv": "__ct__20clCSPartsResultStageFv",
     "__ct__6StrBoxFiiiii": "SpritePairOwner_ctor",
-    "__ct__11TextManagerFv": "TexMgr_Init",
+    "__ct__11TextManagerFv": "fn_80149214",
     "__dt__11TextManagerFv": "dtor_800869D0",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
