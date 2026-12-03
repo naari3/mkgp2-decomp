@@ -18,7 +18,7 @@ typedef struct {
 
 extern const char ItemObject_Tick_rodata_8032E060[];
 extern unsigned char lbl_805DF3D0[];
-extern void fn_800D748C(ItemObject *self);
+extern void ItemObject_NullTick(ItemObject *self);
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
@@ -165,7 +165,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
         case 0x1B:
             SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x544, 0x10, 0);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x558, 0x10, 1);
-            w->child = ItemObject_AllocFromPool(fn_800D748C);
+            w->child = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (w->child != 0) {
                 SpriteSlot_InitNonLoop(&w->child->sprite, 0x1B);
                 SpriteSlot_SetTranslateDxDy(&w->child->sprite, 0.0f, -0.008333334f);

@@ -36,7 +36,7 @@ void TornadoItem_HoldTick(ItemObject *self)
     switch (self->state) {
     case 0:
         for (i = 0; i < 3; i++) {
-            sub->children[i] = ItemObject_AllocFromPool(fn_800D748C);
+            sub->children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (sub->children[i] != 0) {
                 SpriteSlot_InitNonLoop(&sub->children[i]->sprite, 0x4f);
                 sub->children[i]->sprite.flags = 4;

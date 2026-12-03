@@ -14,7 +14,7 @@ extern const float lbl_806D6120;
 extern const float lbl_806D60E8;
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 extern ItemObject *ItemObject_AllocGabyou(void);
-extern void fn_800D748C(void);
+extern void ItemObject_NullTick(void);
 extern void GabyouTripleChild_Update(void);
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
@@ -44,7 +44,7 @@ void GabyouTripleParent_Update(ItemObject *self)
         self->scale = lbl_806D611C;
         self->sprite.alpha = lbl_806D60D0;
         for (i = 0; i < 3; i++) {
-            sub->items[i] = ItemObject_AllocFromPool(fn_800D748C);
+            sub->items[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (sub->items[i] != 0) {
                 SpriteSlot_InitNonLoop(&sub->items[i]->sprite, 0x49);
                 sub->items[i]->sprite.flags = 4;
