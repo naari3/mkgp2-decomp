@@ -50,8 +50,8 @@ clEnemyFace::clEnemyFace(void *path, int p) : state(1), param(p), holder(0) {
         dist[i] = 0.0f;
         order[i] = i;
         iconScale[i] = 1.0f;
-        lbl_80679CA0[i].kart = 0;
-        lbl_80679CA0[i].arg = 0;
+        g_enemyFaceRequests[i].kart = 0;
+        g_enemyFaceRequests[i].arg = 0;
     }
 }
 
@@ -160,14 +160,14 @@ void clEnemyFace::Update() {
     }
     int i;
     for (i = 0; i < 4; i++) {
-        if (lbl_80679CA0[i].kart) {
+        if (g_enemyFaceRequests[i].kart) {
             for (int k = 0; k < 4; k++) {
-                if (faces[k] && karts[k] == lbl_80679CA0[i].kart) {
-                    faces[k]->model->Trigger(lbl_80679CA0[i].arg);
+                if (faces[k] && karts[k] == g_enemyFaceRequests[i].kart) {
+                    faces[k]->model->Trigger(g_enemyFaceRequests[i].arg);
                     break;
                 }
             }
-            lbl_80679CA0[i].kart = 0;
+            g_enemyFaceRequests[i].kart = 0;
         }
     }
     for (i = 0; i < 4; i++) {
@@ -232,9 +232,9 @@ void EnemyFace_Request(KartRender *kart, int arg) {
         return;
     }
     for (int i = 0; i < 4; i++) {
-        if (lbl_80679CA0[i].kart == 0) {
-            lbl_80679CA0[i].kart = kart;
-            lbl_80679CA0[i].arg = arg;
+        if (g_enemyFaceRequests[i].kart == 0) {
+            g_enemyFaceRequests[i].kart = kart;
+            g_enemyFaceRequests[i].arg = arg;
             return;
         }
     }
