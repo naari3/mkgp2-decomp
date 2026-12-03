@@ -3,7 +3,6 @@
 game/autodata/data_803F60B4
 game/autodata/data_803F9F2C
 game/autodata/data_8040DE94
-game/autodata/data_8041A494
 game/autodata/data_8041C9D4
 game/autodata/data_80490ACC
 game/autodata/data_80490DEC
