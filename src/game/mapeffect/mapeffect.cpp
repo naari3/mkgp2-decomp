@@ -471,7 +471,7 @@ struct clMoveTex : clMapEffectParts {
 #include "game/types/clRBShootingStar.h"
 #include "game/types/clRBBubble.h"
 #include "game/types/clRBSatellite.h"
-PART0C(clLavaSplash, 0x2974)
+#include "game/types/clLavaSplash.h"
 #include "game/types/clKPSekizou.h"
 #include "game/types/clKPCandle.h"
 #include "game/types/clKPThunder.h"
