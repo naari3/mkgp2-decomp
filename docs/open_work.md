@@ -183,6 +183,13 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
   move independent computations around before reaching for named temps.
 - clGetCoinLine::Layout: computing `s` before or after `v`, and `a` after `s`,
   are 24-65 lines off.
+- Hinoko::Spawn SetEmberPosition: a plain (non-volatile) reference or a
+  `Vec3f *` to ember->vel is 44 lines off.
+- RIRival ctor (RivalRun_RivalInit) tail: eight orders of the hold copy,
+  cooldown copy and speed test (speed read first, before the `if (info)`,
+  between the hold load and store, `fast = speed > 0`, ternary) are 10-18
+  lines off; the target reads speed before the hold store and the zero
+  constant after it.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
