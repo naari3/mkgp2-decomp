@@ -1589,7 +1589,7 @@ piece of the port's C++ ABI bridge) and from typed members.
   clCSResultGP / TA / Challenge views in HudManagerModes.cpp and
   clCSSceneTest.cpp (their headers define out-of-line members), ObjTrio /
   ObjPair (VObj* with operator delete in the result, clCSModel* in
-  Accolade), CreditHud in anon_8021BC44Types.h (OwnPtr clash).
+  Accolade).
 - Tenth round (n3 lane 1, 12-03), C++ marks, one compile each unless noted:
   - All data_order.json entries (10) retested one by one: all still needed;
     extab_order (17) and text_order (4) again all needed.
