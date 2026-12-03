@@ -456,6 +456,11 @@ struct clMoveTex : clMapEffectParts {
         char pad[size - 4];                                                  \
         cls(JObj *);                                                         \
     };
+#define PART0C(cls, size)                                                    \
+    struct cls : clMapEffectParts {                                          \
+        char pad[size - 4];                                                  \
+        cls();                                                               \
+    };
 #define PART1(sym, size)                                                     \
     struct P_##sym : clMapEffectParts {                                      \
         char pad[size - 4];                                                  \
@@ -464,43 +469,47 @@ struct clMoveTex : clMapEffectParts {
 
 PART1C(clRBShootingStar, 0x24)
 PART1C(clRBBubble, 0x1C)
-PART1(fn_8018E510, 0xC)
-PART0(fn_801715A0, 0x2974)
-PART1(fn_8016FD0C, 0x8)
+PART1C(clRBSatellite, 0xC)
+PART0C(clLavaSplash, 0x2974)
+PART1C(clKPSekizou, 0x8)
 PART1C(clKPCandle, 0xC)
 PART1C(clKPThunder, 0x68)
-PART0(fn_8016E568, 0x14)
-PART0(fn_80170B5C, 0x10)
-PART0(fn_8018D3E0, 0x10)
-PART0(fn_8018CFC4, 0xC)
-PART0(fn_801987C4, 0x20)
-PART0(fn_801967F0, 0x24)
-PART0(fn_80197D20, 0x34)
-PART0(fn_8018A70C, 0x20)
-PART0(fn_8016AB58, 0x10)
-PART0(fn_8016A1AC, 0xC)
+PART0C(clKPChara, 0x14)
+PART0C(clKPTrap, 0x10)
+PART0C(clPCGrass, 0x10)
+PART0C(clPCFruit, 0xC)
+PART0C(clWCYukinko, 0x20)
+PART0C(clWCBlossom, 0x24)
+PART0C(clWCSnow, 0x34)
+PART0C(clPacnflower, 0x20)
+PART0C(clDKOstrich, 0x10)
+PART0C(clDKBirdB, 0xC)
 PART1C(clDKFallSound, 0x10)
 PART0(MapWaterEffect_Init, 0x10)
-PART0(fn_8016AF3C, 0x18)
-PART0(fn_80187878, 0xC)
-PART0(fn_8018FEAC, 0xC)
-PART0(fn_8018F614, 0x10)
-PART0(fn_80187410, 0x18)
-PART0(fn_80187BF4, 0xC)
-PART1(fn_80228884, 0x1300)
-PART1(fn_8022A890, 0x528)
-PART0(fn_80229180, 0x14)
-PART1(fn_80229768, 0x158)
-PART1(fn_80227B98, 0x748)
+PART0C(clDKRain, 0x18)
+PART0C(clMRLightHouse, 0xC)
+PART0C(clSea, 0xC)
+PART0C(clRipple, 0x10)
+PART0C(clMRAirShip, 0x18)
+PART0C(clMRPukupuku, 0xC)
+PART1C(clDNFlash, 0x1300)
+PART1C(clDNStartDino, 0x528)
+PART0C(clDNLensflare, 0x14)
+PART1C(clDNStartCamera, 0x158)
+PART1C(clDNBress, 0x748)
 
-struct P_fn_8016D2D0 : clMapEffectParts {
+struct clKPBubble : clMapEffectParts {
     clMapEffectParts *link;
     char pad08[0x1C];
 
-    P_fn_8016D2D0(JObj *);
+    clKPBubble(JObj *);
 };
 
-#include "game/types/P_fn_80171CD0.h"
+struct clLensFlare : clMapEffectParts {
+    char pad[0x78];
+
+    clLensFlare(const char *file, JObj *joint, float a, float b);
+};
 
 #include "game/types/PartsNode.h"
 
@@ -556,7 +565,7 @@ inline clMapEffectWCC::clMapEffectWCC(JObj *root, int arg) {
     done = 0;
     parts = new PartsList();
     if (parts) {
-        parts->Add(4, 2, new P_fn_801967F0());
+        parts->Add(4, 2, new clWCBlossom());
         parts->Add(0, 0, new clMoveTex(root, mapeffect_rodata_80370E58));
     }
 }
@@ -600,14 +609,14 @@ inline clMapEffectDN::clMapEffectDN(JObj *root, int arg) {
     parts = new PartsList();
     if (parts) {
         parts->Add(0, 0, new clMoveTex(root, lbl_803710A4));
-        parts->Add(2, 2, new P_fn_80228884(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
-        parts->Add(4, 2, new P_fn_8022A890(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
+        parts->Add(2, 2, new clDNFlash(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
+        parts->Add(4, 2, new clDNStartDino(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
         if (g_gameMode != 2) {
-            parts->Add(0x10, 0x24, new P_fn_80229180());
-            parts->Add(0x20, 2, new P_fn_80229768(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
+            parts->Add(0x10, 0x24, new clDNLensflare());
+            parts->Add(0x20, 2, new clDNStartCamera(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
         }
         if (g_longRoundFlag == 1 && g_cupId != 0x10) {
-            parts->Add(1, 2, new P_fn_80227B98(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
+            parts->Add(1, 2, new clDNBress(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
             parts->Add(0x10, 2, new P_MapWaterEffect_Init());
             parts->Add(0, 0, new clReverbCtrl(lbl_803719F8, 1));
         } else {
@@ -645,7 +654,7 @@ inline clMapEffectRB::clMapEffectRB(JObj *root, int arg) {
     if (parts) {
         parts->Add(1, 1, new clRBShootingStar(root));
         parts->Add(2, 2, new clRBBubble(root));
-        parts->Add(4, 0, new P_fn_8018E510(ResolveJointByName(root, "RB_road_eisei_joint")));
+        parts->Add(4, 0, new clRBSatellite(ResolveJointByName(root, "RB_road_eisei_joint")));
         parts->Add(0, 0, new clMoveTex(root, lbl_80370FD0));
         if (!g_longRoundFlag && g_courseVariantIdx == 2) {
             parts->Add(0, 0, new clReverbCtrl(lbl_803717DC, 3));
@@ -672,12 +681,12 @@ inline clMapEffectKP::clMapEffectKP(JObj *root, int arg) {
         clMapEffectParts *a;
         clMapEffectParts *b;
 
-        parts->Add(1, 2, new P_fn_801715A0());
-        parts->Add(2, 2, new P_fn_8016FD0C(ResolveJointByName(root, "KP_castle_KP_sekizou_null_joint")));
+        parts->Add(1, 2, new clLavaSplash());
+        parts->Add(2, 2, new clKPSekizou(ResolveJointByName(root, "KP_castle_KP_sekizou_null_joint")));
         parts->Add(4, 2, new clKPCandle(ResolveJointByName(root, "KP_castle_kp04_candle_joint")));
         parts->Add(8, 0x22, new clKPThunder(ResolveJointByName(root, "KP_castle_kp021_thunder_joint")));
-        parts->Add(0x10, 2, new P_fn_8016D2D0(ResolveJointByName(root, "KP_castle_KP_fb_null_joint")));
-        parts->Add(0x20, 2, new P_fn_8016E568());
+        parts->Add(0x10, 2, new clKPBubble(ResolveJointByName(root, "KP_castle_KP_fb_null_joint")));
+        parts->Add(0x20, 2, new clKPChara());
         switch (g_courseVariantIdx) {
         case 0:
             if (g_longRoundFlag) {
@@ -687,13 +696,13 @@ inline clMapEffectKP::clMapEffectKP(JObj *root, int arg) {
             }
             break;
         case 1:
-            parts->Add(0x100, 2, new P_fn_80170B5C());
+            parts->Add(0x100, 2, new clKPTrap());
             break;
         case 2:
             if (!g_longRoundFlag) {
-                parts->Add(0x100, 2, new P_fn_80170B5C());
+                parts->Add(0x100, 2, new clKPTrap());
             } else {
-                parts->Add(0x100, 2, new P_fn_80170B5C());
+                parts->Add(0x100, 2, new clKPTrap());
             }
             break;
         }
@@ -706,7 +715,7 @@ inline clMapEffectKP::clMapEffectKP(JObj *root, int arg) {
         a = parts->Find(1);
         b = parts->Find(0x10);
         if (a && b) {
-            ((P_fn_8016D2D0 *)b)->link = a;
+            ((clKPBubble *)b)->link = a;
         }
     }
     x10 = ResolveJointByName(root, "KP_castle_kp_frag_joint");
@@ -748,11 +757,11 @@ inline clMapEffectPC::clMapEffectPC(JObj *root, int arg) {
     ctx = (PartsCtx *)arg;
     done = 0;
     if (parts) {
-        parts->Add(4, 2, new P_fn_8018D3E0());
+        parts->Add(4, 2, new clPCGrass());
         if (!g_longRoundFlag) {
             parts->Add(0, 0, new clReverbCtrl(mapeffect_rodata_8037141C, 2));
         } else {
-            parts->Add(8, 1, new P_fn_8018CFC4());
+            parts->Add(8, 1, new clPCFruit());
             parts->Add(0, 0, new clReverbCtrl(mapeffect_rodata_80371494, 2));
         }
     }
@@ -763,10 +772,10 @@ inline clMapEffectWC::clMapEffectWC(JObj *root, int arg) {
     done = 0;
     parts = new PartsList();
     if (parts) {
-        parts->Add(1, 2, new P_fn_801987C4());
-        parts->Add(4, 2, new P_fn_801967F0());
+        parts->Add(1, 2, new clWCYukinko());
+        parts->Add(4, 2, new clWCBlossom());
         if (g_longRoundFlag == 1) {
-            parts->Add(2, 4, new P_fn_80197D20());
+            parts->Add(2, 4, new clWCSnow());
         }
         parts->Add(0, 0, new clMoveTex(root, lbl_80370E04));
         if (!g_longRoundFlag) {
@@ -786,16 +795,16 @@ inline clMapEffectDK::clMapEffectDK(JObj *root, int arg) {
     parts = new PartsList();
     if (parts) {
         if (!g_longRoundFlag) {
-            parts->Add(1, 2, new P_fn_8018A70C());
-            parts->Add(2, 2, new P_fn_8016AB58());
-            parts->Add(4, 2, new P_fn_8016A1AC());
+            parts->Add(1, 2, new clPacnflower());
+            parts->Add(2, 2, new clDKOstrich());
+            parts->Add(4, 2, new clDKBirdB());
         } else {
             parts->Add(0x100, 0, new clDKFallSound(ResolveJointByName(root, "DK_jungle_Ef_M2_02_kiri_joint")));
             parts->Add(0, 0, new clReverbCtrl(lbl_8037114C, 4));
         }
         parts->Add(0x10, 2, new P_MapWaterEffect_Init());
         if (g_courseVariantIdx == 1) {
-            parts->Add(0x20, 4, new P_fn_8016AF3C());
+            parts->Add(0x20, 4, new clDKRain());
         }
     }
     switch (g_courseVariantIdx) {
@@ -855,21 +864,21 @@ inline clMapEffectMR::clMapEffectMR(JObj *root, int arg) {
     if (parts) {
         switch (g_courseVariantIdx) {
         case 0:
-            parts->Add(4, 4, new P_fn_80171CD0("halation.dat", ResolveJointByName(root, "MR_highway_sun_joint"), 1.0f, 1.0f));
+            parts->Add(4, 4, new clLensFlare("halation.dat", ResolveJointByName(root, "MR_highway_sun_joint"), 1.0f, 1.0f));
             break;
         case 1:
-            parts->Add(4, 4, new P_fn_80171CD0("halation_tw.dat", ResolveJointByName(root, "MR_highway_sun_joint"), 1.0f, 1.0f));
+            parts->Add(4, 4, new clLensFlare("halation_tw.dat", ResolveJointByName(root, "MR_highway_sun_joint"), 1.0f, 1.0f));
             break;
         case 2:
-            parts->Add(0x40, 2, new P_fn_80187878());
+            parts->Add(0x40, 2, new clMRLightHouse());
             break;
         }
-        parts->Add(1, 2, new P_fn_8018FEAC());
-        parts->Add(2, 2, new P_fn_8018F614());
-        parts->Add(0x20, 2, new P_fn_80187410());
+        parts->Add(1, 2, new clSea());
+        parts->Add(2, 2, new clRipple());
+        parts->Add(0x20, 2, new clMRAirShip());
         if (g_longRoundFlag == 1) {
-            parts->Add(8, 2, new P_fn_8018A70C());
-            parts->Add(0x10, 2, new P_fn_80187BF4());
+            parts->Add(8, 2, new clPacnflower());
+            parts->Add(0x10, 2, new clMRPukupuku());
         }
         parts->Add(0, 0, new clMoveTex(root, lbl_80370D2C));
         parts->Add(0, 0, new clReverbCtrl(lbl_803710D4, 2));

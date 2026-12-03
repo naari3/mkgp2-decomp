@@ -62,7 +62,6 @@ void PlayerData_ResetForFlow(void);
 void SetCardVolumeFlagByte(int arg);
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
-void *StrPcb_GetInstance(void);
 void StrPcb_ResetCommands_NeutralDefault(void *pcb);
 void StrPcb_ResetCommands_Zero(void *pcb, int arg);
 int clAttract_Create(void);
