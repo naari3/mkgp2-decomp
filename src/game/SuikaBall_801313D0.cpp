@@ -261,7 +261,7 @@ void __dt__7clCGameFv(void *p, int flag);
 void fn_8012491C(void *p, int flag);
 void ChallengeGoalCamera_dtor(void *p, int flag);
 void WeatherSystem_Dtor(void *p, int flag);
-void fn_80254134(void *p, int flag);
+void HudManager_dtor(void *p, int flag);
 extern void *g_raceCamera;
 extern Deletable *g_itemBoxManager;
 extern char __vt__9clCGameMR[];
@@ -1077,7 +1077,7 @@ clCGameMR::~clCGameMR()
             HsdRef_Unref(self->lights);
         }
         CourseEnvironment_Dtor(self->environment, 1);
-        fn_80254134(self->hud, 1);
+        HudManager_dtor(self->hud, 1);
         fn_8012491C(self->m3C, 1);
         if (self->m40 != 0) {
             MemoryManager_TimedFree(self->m40);

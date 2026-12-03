@@ -424,7 +424,7 @@ void CollisionMgr_dtor(void *p, int flag);
 void ItemSelect_Dtor(void *p, int flag);
 void Tachometer_Destroy(void);
 void HitMessageOverlay_Destroy(void);
-void fn_80254134(void *p, int flag);
+void HudManager_dtor(void *p, int flag);
 void Jyugemu_Flag_Dtor(void *p, int flag);
 void Jyugemu_ReverseFlag_Dtor(void *p, int flag);
 void LapBannerScene_Dtor(void *p, int flag);
@@ -783,7 +783,7 @@ clGameSingle::~clGameSingle()
         Tachometer_Destroy();
         HitMessageOverlay_Destroy();
         ProcessSystemTick("citemsel tachometer hitface free!");
-        fn_80254134(this->hud, 1);
+        HudManager_dtor(this->hud, 1);
         delete this->scene;
         LakituStart_Dtor(this->lakitu, 1);
         Jyugemu_Flag_Dtor(this->jyugemuFlag, 1);

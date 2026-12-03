@@ -1027,6 +1027,17 @@
     "__ct__10clModelMgrFPv": "fn_8017B1C0",
     "__nw__FUl": "Alloc"
   },
+  "src/game/mobjclass/MObjBuffer.cpp": {
+    "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
+    "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj"
+  },
+  "src/game/mobjclass/TObjTranslate.cpp": {
+    "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj"
+  },
+  "src/game/mobjclass/AdjustColorMObj.cpp": {
+    "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
+    "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj"
+  },
   "src/game/objtable/fn_80190660.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -1279,22 +1290,6 @@
   },
   "src/game/bbox/BBox_EnsureChild.cpp": {
     "__nw__FUl": "Alloc"
-  },
-  "src/game/mobjclass/JObjTree_SetAdjustColorAlpha.cpp": {
-    "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
-    "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj",
-    "SetMObjFlag__FP8HSD_MObjUc": "SetMObjFlag",
-    "SetJObjDObjsFlag__FP8HSD_JObjUc": "SetJObjDObjsFlag"
-  },
-  "src/game/mobjclass/MObjBuffer.cpp": {
-    "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
-    "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj"
-  },
-  "src/game/mobjclass/JObjTree_TranslateTObjs.cpp": {
-    "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj",
-    "TObjTranslate__FP8HSD_TObjff": "TObjTranslate",
-    "DObjsTranslate__FP8HSD_DObjff": "DObjsTranslate",
-    "JObjTranslateDObjs__FP8HSD_JObjff": "JObjTranslateDObjs"
   },
   "src/game/auto_ONKARTHIT_block.c": {
     "@2576": "jumptable_803F7640",
@@ -3824,7 +3819,7 @@
   },
   "src/game/HudManagerLife.cpp": {
     "SetSpeed__10HudManagerFf": "HudManager_SetSpeed",
-    "__dt__10HudManagerFv": "fn_80254134"
+    "__dt__10HudManagerFv": "HudManager_dtor"
   },
   "src/game/ItemViewer.cpp": {
     "#align4": ".sdata",
@@ -4099,7 +4094,7 @@
     "__dt__11LakituStartFv": "LakituStart_Dtor",
     "__dt__19ChallengeGoalCameraFv": "ChallengeGoalCamera_dtor",
     "__dt__8ItemSlotFv": "fn_8023E808",
-    "__dt__3HUDFv": "fn_80254134",
+    "__dt__3HUDFv": "HudManager_dtor",
     "__ct__12InputManagerFv": "InputManager_Init",
     "__ct__8clShadowFffiiP8HSD_LObj": "Camera_Create",
     "__ct__8ItemSlotFi": "fn_8023EA80",
@@ -9232,7 +9227,7 @@
     "__dt__11LakituStartFv": "LakituStart_Dtor",
     "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "__dt__19ChallengeGoalCameraFv": "ChallengeGoalCamera_dtor",
-    "__dt__3HUDFv": "fn_80254134",
+    "__dt__3HUDFv": "HudManager_dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },

@@ -581,7 +581,7 @@ extern RefObject162 *VSMode_FrameUpdate_bss_806D12F8;
 void VoiceSystem_Shutdown();
 void WeatherSystem_Dtor(void *, int);
 void ItemShowcase_dtor(void *, int);
-void fn_80254134(void *, int);
+void HudManager_dtor(void *, int);
 
 void Tachometer_Destroy();
 void HitMessageOverlay_Destroy();
@@ -616,7 +616,7 @@ clGameBattle::~clGameBattle() {
         Tachometer_Destroy();
         HitMessageOverlay_Destroy();
         ProcessSystemTick((int)"citemsel tachometer hitface free!");
-        fn_80254134(self->field24, 1);
+        HudManager_dtor(self->field24, 1);
         delete self->child;
         LakituStart_Dtor(self->start, 1);
         Jyugemu_Flag_Dtor(self->flag, 1);
