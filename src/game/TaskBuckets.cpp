@@ -16,7 +16,7 @@ int TaskBucket_UpdateGroup(TaskBucket *self, int group) {
     for (BucketTask **it = bucket->start; it != bucket->End(); ++it) (*it)->Update();
     return 1;
 }
-void Update__8GateAnimFv(TaskBucket *self) {
+void Update__16clMapAnimManagerFv(TaskBucket *self) {
     BucketTask **it;
     TaskBucket *bucket = self;
     int i = 0;
