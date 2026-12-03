@@ -2855,27 +2855,27 @@ game/EffectSmokeRing3.c:
 	extabindex  start:0x80022FB8 end:0x80022FC4
 	.text       start:0x800C46AC end:0x800C48D8
 
-game/EffectDustBurst4.cpp:
+game/EffectDustBurst4.c:
 	extab       start:0x8000A990 end:0x8000A998
 	extabindex  start:0x80022FC4 end:0x80022FD0
 	.text       start:0x800C48D8 end:0x800C4C30
 
-game/EffectHitFlash.cpp:
+game/EffectHitFlash.c:
 	extab       start:0x8000A998 end:0x8000A9A0
 	extabindex  start:0x80022FD0 end:0x80022FDC
 	.text       start:0x800C4C30 end:0x800C508C
 
-game/EffectExplosionPiece.cpp:
+game/EffectExplosionPiece.c:
 	extab       start:0x8000A9A0 end:0x8000A9A8
 	extabindex  start:0x80022FDC end:0x80022FE8
 	.text       start:0x800C508C end:0x800C55C0
 
-game/EffectKartOrbitSpark.cpp:
+game/EffectKartOrbitSpark.c:
 	extab       start:0x8000A9A8 end:0x8000A9B0
 	extabindex  start:0x80022FE8 end:0x80022FF4
 	.text       start:0x800C55C0 end:0x800C57E4
 
-game/EffectSparkPlain.cpp:
+game/EffectSparkPlain.c:
 	extab       start:0x8000A9B0 end:0x8000A9B8
 	extabindex  start:0x80022FF4 end:0x80023000
 	.text       start:0x800C57E4 end:0x800C59E0
@@ -2885,12 +2885,12 @@ game/EffectStarBurst.c:
 	extabindex  start:0x80023000 end:0x8002300C
 	.text       start:0x800C59E0 end:0x800C5C80
 
-game/EffectSparkSprayPlace.cpp:
+game/EffectSparkSprayPlace.c:
 	extab       start:0x8000A9C0 end:0x8000A9C8
 	extabindex  start:0x8002300C end:0x80023018
 	.text       start:0x800C5C80 end:0x800C5DAC
 
-game/EffectSparkSprayCompound.cpp:
+game/EffectSparkSprayCompound.c:
 	extab       start:0x8000A9C8 end:0x8000A9D0
 	extabindex  start:0x80023018 end:0x80023024
 	.text       start:0x800C5DAC end:0x800C5FBC

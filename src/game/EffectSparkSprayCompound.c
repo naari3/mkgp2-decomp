@@ -1,27 +1,11 @@
-/* Narrow target-observed local views; no canonical Ghidra type lookup performed. */
-struct SprayVec3 { float x, y, z; };
-struct SprayEffect;
-#include "game/types/SprayGroup.h"
-struct SprayEffect {
-    unsigned char pad00[0x10];
-    int kind;
-    unsigned char pad14[0x78];
-    SprayVec3 position;
-    unsigned char pad98[0x1C];
-    signed char state;
-    unsigned char padB5[0x14];
-    signed char cleanup;
-    unsigned char padCA[2];
-    SprayGroup group;
-};
-extern "C" {
-void DrawEffect_Free(SprayEffect *);
-SprayEffect *DrawEffect_SpawnDirect(void (*)(SprayEffect *));
-void Effect_StarBurst_Update(SprayEffect *);
-void Effect_SparkPlain_Update(SprayEffect *);
-void Vec3_Copy(SprayVec3 *, const SprayVec3 *);
+/* Spark spray: keeps up to eight sparks alive, one new one every few frames. */
+#include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
-static inline void ReleaseSprayChildren(SprayEffect *effect, SprayGroup *group) {
+extern void Effect_StarBurst_Update(DrawEffect *self);
+extern void Effect_SparkPlain_Update(DrawEffect *self);
+
+static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectLinks *group) {
     int index;
     for (index = 0; index < 8; ++index) {
         DrawEffect_Free(group->children[index]);
@@ -30,9 +14,9 @@ static inline void ReleaseSprayChildren(SprayEffect *effect, SprayGroup *group) 
     DrawEffect_Free(effect);
 }
 
-void Effect_SparkSprayCompound_Update(SprayEffect *effect) {
+void Effect_SparkSprayCompound_Update(DrawEffect *effect) {
     int freeIndex;
-    SprayGroup *group = &effect->group;
+    DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
     switch (effect->state) {
     case 0:
         group->timers[0] = 0;
@@ -40,24 +24,24 @@ void Effect_SparkSprayCompound_Update(SprayEffect *effect) {
         break;
     case 1: break;
     }
-    for (int i = 0; i < 8; ++i) {
-        if (group->children[i] && group->children[i]->cleanup) {
+    { int i; for (i = 0; i < 8; ++i) {
+        if (group->children[i] && group->children[i]->finished) {
             DrawEffect_Free(group->children[i]);
             group->children[i] = 0;
         }
-    }
+    } }
     if (group->timers[0] == 0) {
         for (freeIndex = 0; freeIndex < 8; ++freeIndex) {
             if (group->children[freeIndex] == 0) {
-                switch (effect->kind) {
+                switch (effect->variant) {
                 case 0: group->children[freeIndex] = DrawEffect_SpawnDirect(Effect_StarBurst_Update); break;
                 case 1: group->children[freeIndex] = DrawEffect_SpawnDirect(Effect_SparkPlain_Update); break;
                 }
                 if (group->children[freeIndex]) {
-                    Vec3_Copy(&group->children[freeIndex]->position, &effect->position);
-                    group->children[freeIndex]->group.variant = group->variant;
+                    Vec3_Copy(&group->children[freeIndex]->pos, &effect->pos);
+                    group->children[freeIndex]->flags[0] = group->flags[0];
                 }
-                switch (effect->kind) {
+                switch (effect->variant) {
                 case 0: group->timers[0] = 15; break;
                 case 1: group->timers[0] = 10; break;
                 }
@@ -65,7 +49,7 @@ void Effect_SparkSprayCompound_Update(SprayEffect *effect) {
             }
         }
     }
-    if (effect->cleanup) {
+    if (effect->finished) {
         ReleaseSprayChildren(effect, group);
     } else {
         if (group->timers[0]) --group->timers[0];
@@ -73,5 +57,4 @@ void Effect_SparkSprayCompound_Update(SprayEffect *effect) {
         if (group->timers[2]) --group->timers[2];
         if (group->timers[3]) --group->timers[3];
     }
-}
 }
