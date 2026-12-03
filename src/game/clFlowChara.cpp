@@ -166,17 +166,6 @@ void SpriteAnim_Preload(Sprite *sprite);
 
 /* ------------------------------------------------------------------ */
 /* clFlowChara_HandleConfirm (0x801C393C): character select confirm; picks the next flow state. */
-typedef struct {
-    char pad00[0x4];
-    int visualIdx;
-    char pad08[0x60 - 0x8];
-    int next;
-    char pad64[0x68 - 0x64];
-    int cursor;
-    float timer;
-    char pad70[0xA8 - 0x70];
-    int locked[1];
-} ConfirmView;
 
 extern "C" {
 extern const float lbl_806D9B90;
@@ -236,22 +225,6 @@ struct SceneModel {
 
 
 /* ------------------------------------------------------------------ */
-/* Draw__11clFlowCharaFv (0x801C3AA4): character selection draw pass. */
-struct CharaDrawable { virtual void unused(); virtual unsigned char Draw(); virtual void Finish(); };
-
-struct CharaDrawView {
-    int v, selection, state, pending, frame;
-    void* sprites[13];
-    void *left, *right, *stats[3], *header;
-    int result;
-    unsigned char complete, display, pad[2];
-    int cursor; float timeLeft;
-    CharaDrawable* camera; void* lights;
-    char matrix[0x30];
-    int variants[13];
-    void* normals[13]; void* alternate[13]; void* models[13];
-    int extra; char tail[0x24];
-};
 extern "C" {
 
 extern const float lbl_806D9B98, lbl_806D9B9C, lbl_806D9BA0, FLOAT_TEX_POS_X;
@@ -263,7 +236,7 @@ void SpriteAnim_Draw(void*);
 void SpriteHandle_DrawAllLayersThunk2(); void SprSlot_ClearAll();
 void LObjList_ApplyForCObj(void*); void CObj_DebugVizPathFlush(void*);
 void Object_RenderJObjTree(void*,int);
-void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,int,int); void SpriteHandle_DrawOnce(void*,int);
+void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,TexMgr*,int); void SpriteHandle_DrawOnce(void*,int);
 }
 
 /* ------------------------------------------------------------------ */
@@ -280,7 +253,9 @@ public:
 };
 class clCSOrgKartModel {
 public:
-    unsigned char beforeMatrix[0x58];
+    virtual ~clCSOrgKartModel();
+    virtual void Draw();
+    unsigned char beforeMatrix[0x58 - 4];
     CharaMatrix* matrix;
     unsigned char tail[8];
     clCSOrgKartModel(int, int, unsigned char, unsigned char);
@@ -305,34 +280,15 @@ struct CharaJoint {
     unsigned char pad[0x14]; unsigned int flags;
     unsigned char pad18[0x2C]; CharaMatrix matrix;
 };
-struct CharaOwner { virtual void Destroy(short); };
-struct CharaView {
-    unsigned int vtbl;
-    int selection, state;
-    unsigned char pending, padD[3];
-    int frame;
-    CharaSprite* sprites[13];
-    CharaSprite* leftArrow;
-    CharaSprite* rightArrow;
-    CharaSprite* stats[3];
-    CharaSprite* header;
-    int result;
-    unsigned char complete, display, pad66[2];
-    int cursor;
-    float timeLeft;
-    CharaOwner* owner;
-    void* lightList;
-    CharaMatrix matrix;
-    int variants[13];
-    CharaNormal* normals[13];
-    CharaNormal* alternateNormals[13];
-    clCSOrgKartModel* models[13];
-    unsigned char pad178[0x5C];
-    CharaJoint* joint;
+/* The character select's 3D scene (camera): Begin returns whether the
+ * frame may draw, End closes it. */
+struct CharaOwner {
+    virtual void Destroy(short); /* deleting destructor */
+    virtual unsigned char Begin();
+    virtual void End();
 };
 
-/* clFlowChara, the character select flow. Draw still reads the object
- * through CharaDrawView and the destructor through DtorView. */
+/* clFlowChara, the character select flow. */
 class clFlowChara : public clFlowProcess {
 public:
     int selection;                  /* 0x004 */
@@ -406,7 +362,7 @@ static inline CharaInput* CurrentCharaInput()
 {
     return SINGLETON_INSTANCE((CharaInput*)g_pInputState);
 }
-static inline int ApplyCharaInput(CharaView* self, CharaInput* input)
+static inline int ApplyCharaInput(clFlowChara* self, CharaInput* input)
 {
     int previous = self->selection;
     self->selection += input->delta;
@@ -430,23 +386,6 @@ static inline CharaMatrix* CharaJointMatrix(CharaJoint* joint)
 #include "game/types/VObj.h"
 /* clFlowChara as its destructor sees it: arrowsAndStats are leftArrow,
  * rightArrow and stats[3]. */
-struct DtorView {
-    void *vt;
-    char pad04[0x14 - 0x4];
-    void *sprites[13];
-    void *arrowsAndStats[5];
-    void *header;
-    char pad60[0x65 - 0x60];
-    unsigned char display;
-    char pad66[0x70 - 0x66];
-    VObj *owner;
-    void *lightList;
-    char pad78[0xDC - 0x78];
-    void *normals[13];
-    void *alternateNormals[13];
-    VObj *models[13];
-    void *texMgr;
-};
 
 extern "C" {
 extern void DestroyRumbleController(void);
@@ -467,7 +406,7 @@ extern "C" {
 void CharaSelect_SetupCharacterDisplay(CharaDisplay *self, int character);
 int GetFrameIdxFromVisualIdx(void *self, int visualIdx);
 void FrameSet_SetSprite(FrameSet *self, int slot, int anim, int index, float scale);
-int clFlowChara_HandleConfirm(ConfirmView *self);
+int clFlowChara_HandleConfirm(clFlowChara *self);
 }
 
 #pragma use_lmw_stmw on
@@ -594,7 +533,6 @@ clFlowChara::clFlowChara() {
     InitRumbleController(1);
 }
 
-#define self ((DtorView *)this)
 clFlowChara::~clFlowChara() {
     int i;
 
@@ -609,25 +547,25 @@ clFlowChara::~clFlowChara() {
     }
     FlowTimer_Set(FLOAT_BRIGHTNESS_DARK);
     DestroyRumbleController();
-    Sprite_Destroy(self->arrowsAndStats[0], 1);
-    Sprite_Destroy(self->arrowsAndStats[1], 1);
-    Sprite_Destroy(self->arrowsAndStats[2], 1);
-    Sprite_Destroy(self->arrowsAndStats[3], 1);
-    Sprite_Destroy(self->arrowsAndStats[4], 1);
-    if (self->texMgr != 0) {
-        MemoryManager_TimedFree(self->texMgr);
+    Sprite_Destroy(leftArrow, 1);
+    Sprite_Destroy(rightArrow, 1);
+    Sprite_Destroy(stats[0], 1);
+    Sprite_Destroy(stats[1], 1);
+    Sprite_Destroy(stats[2], 1);
+    if (texMgr != 0) {
+        MemoryManager_TimedFree(texMgr);
     }
     for (i = 0; i < 13; i++) {
-        Object_DtorWithGXSync(self->normals[i], 1);
-        Object_DtorWithGXSync(self->alternateNormals[i], 1);
-        delete self->models[i];
+        Object_DtorWithGXSync(normals[i], 1);
+        Object_DtorWithGXSync(alternateNormals[i], 1);
+        delete models[i];
     }
     clRom_PurgeAll();
-    delete self->owner;
-    LObjList_Destroy(self->lightList, 1);
-    self->owner = 0;
-    self->lightList = 0;
-    self->display = 0;
+    if (owner) owner->Destroy(1);
+    LObjList_Destroy(lightList, 1);
+    owner = 0;
+    lightList = 0;
+    display = 0;
     ReleaseResource(0x167F);
     ReleaseResource(0x169B);
     ReleaseResource(0x16AC);
@@ -636,15 +574,14 @@ clFlowChara::~clFlowChara() {
     ReleaseResource(0x16AF);
     ReleaseResource(0x16A8);
     {
-        DtorView *v = self;
+        clFlowChara *v = this;
         for (i = 0; i < 13; i++) {
             Sprite_Destroy(v->sprites[i], 1);
         }
     }
-    Sprite_Destroy(self->header, 1);
+    Sprite_Destroy(header, 1);
     SpriteSystem_ReleaseResources();
 }
-#undef self
 
 #define self this
 int clFlowChara::Update()
@@ -772,7 +709,7 @@ int clFlowChara::Update()
             }
             }
         }
-        if (clFlowChara_HandleConfirm((ConfirmView*)self) != -1) {
+        if (clFlowChara_HandleConfirm(self) != -1) {
             FrameSet_SetSprite((FrameSet*)self, self->selection, 0x1F, -1, FLOAT_FULL_ALPHA);
             const float* range = displayScale;
             clNormal3D_SetScale(self->normals[self->selection], range[2], 0, FLOAT_FULL_ALPHA, range[2], range[3]);
@@ -872,60 +809,59 @@ int clFlowChara::Update()
 #undef self
 
 void clFlowChara::Draw() {
-    CharaDrawView* self = (CharaDrawView*)this;
     int i;
-    if (self->state == 1 || self->state == 2 || self->state == 3) {
+    if (state == 1 || state == 2 || state == 3) {
         SprSlot_Create(0x16ac,4,0,0,0);
         SprSlot_SetPos(lbl_806D9B98,lbl_806D9B9C); SprSlot_Commit();
-        SprSlot_Create(FrameParam_ARRAY_8049aad0[self->selection].icon,5,0,0,0);
+        SprSlot_Create(FrameParam_ARRAY_8049aad0[selection].icon,5,0,0,0);
         SprSlot_SetPos(lbl_806D9BA0,FLOAT_TEX_POS_X); SprSlot_Commit();
     }
-    for (i=0;i<13;i++) if(i != self->selection && self->sprites[i]) SpriteAnim_Draw(self->sprites[i]);
-    if (self->sprites[self->selection]) SpriteAnim_Draw(self->sprites[self->selection]);
-    if(self->header) SpriteAnim_Draw(self->header);
+    for (i=0;i<13;i++) if(i != selection && sprites[i]) SpriteAnim_Draw(sprites[i]);
+    if (sprites[selection]) SpriteAnim_Draw(sprites[selection]);
+    if(header) SpriteAnim_Draw(header);
     SpriteHandle_DrawAllLayersThunk2(); SprSlot_ClearAll();
-    if(self->display) {
-        if(self->left) SpriteAnim_Draw(self->left);
-        if(self->right) SpriteAnim_Draw(self->right);
-        if(self->stats[0]) SpriteAnim_Draw(self->stats[0]);
-        if(self->stats[1]) SpriteAnim_Draw(self->stats[1]);
-        if(self->stats[2]) SpriteAnim_Draw(self->stats[2]);
-        if(self->camera && self->camera->Draw()) {
-            LObjList_ApplyForCObj(self->lights); CObj_DebugVizPathFlush(self->camera);
-            if(self->alternate[self->selection]) Object_RenderJObjTree(self->alternate[self->selection],7);
-            if(self->models[self->selection]) ((CharaDrawable*)self->models[self->selection])->Draw();
-            if(self->normals[self->selection]) Object_RenderJObjTree(self->normals[self->selection],7);
-            self->camera->Finish();
+    if(display) {
+        if(leftArrow) SpriteAnim_Draw(leftArrow);
+        if(rightArrow) SpriteAnim_Draw(rightArrow);
+        if(stats[0]) SpriteAnim_Draw(stats[0]);
+        if(stats[1]) SpriteAnim_Draw(stats[1]);
+        if(stats[2]) SpriteAnim_Draw(stats[2]);
+        if(owner && owner->Begin()) {
+            LObjList_ApplyForCObj(lightList); CObj_DebugVizPathFlush(owner);
+            if(alternateNormals[selection]) Object_RenderJObjTree(alternateNormals[selection],7);
+            if(models[selection]) models[selection]->Draw();
+            if(normals[selection]) Object_RenderJObjTree(normals[selection],7);
+            owner->End();
         }
     }
-    if(self->state == 1 || self->state == 2 || self->state == 3) {
+    if(state == 1 || state == 2 || state == 3) {
         SprSlot_Create(0x16ad,5,0,0,0);
         SprSlot_SetPos(lbl_806D9BA8,lbl_806D9BAC); SprSlot_Commit();
-        TextRenderer_Draw(TextRenderer_GetInstance(),self->extra,6);
-        if(self->variants[self->cursor] == 2) SpriteHandle_DrawOnce(&resCtrl,5);
+        TextRenderer_Draw(TextRenderer_GetInstance(),texMgr,6);
+        if(variants[cursor] == 2) SpriteHandle_DrawOnce(&resCtrl,5);
     }
 }
 
-extern "C" int clFlowChara_HandleConfirm(ConfirmView *self) {
+extern "C" int clFlowChara_HandleConfirm(clFlowChara *self) {
     char *input;
     PlayerData *pd;
     unsigned char flag;
 
-    if (self->next != -1) {
-        return self->next;
+    if (self->result != -1) {
+        return self->result;
     }
-    self->timer -= lbl_806D9B90;
+    self->timeLeft -= lbl_806D9B90;
     InputMgr_GetPlayer(GetInputManager(), 0);
     if ((input = g_pInputState) == 0) {
         input = 0;
     }
-    if (*(int *)(input + 0x18) == 1 || self->timer < FLOAT_SPRITE_INIT_TIME) {
+    if (*(int *)(input + 0x18) == 1 || self->timeLeft < FLOAT_SPRITE_INIT_TIME) {
         SetRumbleMode(0, 1, 1);
         pd = &g_playerData;
-        g_characterId = GetFrameIdxFromVisualIdx(self, self->visualIdx);
-        if (self->locked[self->cursor] >= 1) {
+        g_characterId = GetFrameIdxFromVisualIdx(self, self->selection);
+        if (self->variants[self->cursor] >= 1) {
             SetKartVariant(2);
-            self->next = 0xF;
+            self->result = 0xF;
         } else {
             SetKartVariant(0);
             flag = 0;
@@ -941,19 +877,19 @@ extern "C" int clFlowChara_HandleConfirm(ConfirmView *self) {
             }
             if (!flag) {
                 if (g_gameMode == 0) {
-                    self->next = 0x15;
+                    self->result = 0x15;
                 } else {
-                    self->next = 0x17;
+                    self->result = 0x17;
                 }
             } else {
-                self->next = 0x13;
+                self->result = 0x13;
             }
         }
-        self->timer = FLOAT_BRIGHTNESS_DARK;
+        self->timeLeft = FLOAT_BRIGHTNESS_DARK;
         PlayCourseNameVoice(g_characterId);
     }
-    FlowTimer_Set(self->timer);
-    return self->next;
+    FlowTimer_Set(self->timeLeft);
+    return self->result;
 }
 
 extern "C" void FrameSet_SetSprite(FrameSet *self, int slot, int anim, int index, float scale) {
