@@ -114,14 +114,7 @@ void Tween_ctor(Pair *p);
 void *operator new(size_t size);
 void operator delete(void *p);
 
-struct Sprite {
-    char pad0[0xc];
-    float x, y;
-    char pad14[0x1c];
-    Sprite(int id, int a, int b);
-    Sprite(int id, int a, float x, float y, float sx, float sy, float r, float rot);
-    ~Sprite();
-};
+#include "game/types/Sprite.h"
 extern "C" {
 extern const float lbl_806D7B40;
 extern const float lbl_806D7B44;
