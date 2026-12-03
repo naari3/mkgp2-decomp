@@ -293,11 +293,7 @@ public:
     clCGamePC();
 };
 
-class clCGameKP {
-    char data[0xc4];
-public:
-    clCGameKP();
-};
+#include "game/types/clCGameKP.h"
 
 class clCGameRB {
     char data[0x3c];
