@@ -1051,8 +1051,8 @@ void ItemEffectState_Init(void *state, int id);
 void HomingMarker_SetTarget(void *p, int v);
 void HomingMarker_Stop(void *p);
 CharacterEntry *GetCharacterDataEntry(int id);
-void JObj_Hide_p4(void *character, void *joint, unsigned int flags);
-void JObj_Show_p4(void *character, void *joint, unsigned int flags);
+void JObj_Hide(void *character, void *joint, unsigned int flags);
+void JObj_Show(void *character, void *joint, unsigned int flags);
 void SetAnimState_p4(ResetKart *self, int anim_id, int unk_zero, int trigger_flag,
 float f1, float f2, float f3, float f4);
 
@@ -1086,13 +1086,13 @@ kart->dt = lbl_806D2570;
 kart->finished = 1;
 kart->face = GetCharacterDataEntry(kart->characterId)->timeoutAnim;
 if (kart->joint158 != 0) {
-JObj_Hide_p4(kart->character, kart->joint158, 0x10);
+JObj_Hide(kart->character, kart->joint158, 0x10);
 }
 if (kart->joint15C != 0) {
-JObj_Hide_p4(kart->character, kart->joint15C, 0x10);
+JObj_Hide(kart->character, kart->joint15C, 0x10);
 }
 if (kart->joint160 != 0) {
-JObj_Show_p4(kart->character, kart->joint160, 0x10);
+JObj_Show(kart->character, kart->joint160, 0x10);
 }
 }
 void KartMovement_ResetOnGoal(ResetKart *kart) {
@@ -1125,13 +1125,13 @@ kart->dt = lbl_806D2570;
 kart->finished = 1;
 kart->face = GetCharacterDataEntry(kart->characterId)->goalAnim;
 if (kart->joint158 != 0) {
-JObj_Show_p4(kart->character, kart->joint158, 0x10);
+JObj_Show(kart->character, kart->joint158, 0x10);
 }
 if (kart->joint15C != 0) {
-JObj_Hide_p4(kart->character, kart->joint15C, 0x10);
+JObj_Hide(kart->character, kart->joint15C, 0x10);
 }
 if (kart->joint160 != 0) {
-JObj_Hide_p4(kart->character, kart->joint160, 0x10);
+JObj_Hide(kart->character, kart->joint160, 0x10);
 }
 }
 int ItemHit_CommonKnockdown(ResetKart *kart) {
@@ -2246,9 +2246,9 @@ void C_MTXTrans(Mtx, float, float, float);
 void C_MTXConcat(const Mtx, const Mtx, Mtx);
 void PSMTXCopy(const Mtx, Mtx);
 void Object_DriveAnimMatrix(void *);
-void Object_DriveAnimAndSkin_p27(void *, float, float, void *);
-HSD_JObj *Archive_GetRootJObj_p27(void *);
-void ObjectTree_BlendOrCopy_Timed_p27(void *, HSD_JObj *, HSD_JObj *, HSD_JObj *, float);
+void Object_DriveAnimAndSkin(void *, float, float, void *);
+HSD_JObj *Archive_GetRootJObj(void *);
+void ObjectTree_BlendOrCopy_Timed(void *, HSD_JObj *, HSD_JObj *, float, HSD_JObj *);
 CharacterEntry *GetCharacterDataEntry(int);
 void clNormal3D_Exec(void *);
 void Object_SetAnimBinding(void *, const Mtx, int);
@@ -2256,8 +2256,8 @@ void Object_BindMatrixSource_p27(void *, const Mtx, int);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void __assert(const char *, int, const char *);
-void JObj_Hide_p27(void *, HSD_JObj *, int);
-void JObj_Show_p27(void *, HSD_JObj *, int);
+void JObj_Hide(void *, void *, unsigned int);
+void JObj_Show(void *, void *, unsigned int);
 float LUT_Sin12Bit(float);
 void KartTireFX_AddSpinBoth(void *, float);
 void KartDriver_SetEulerY_4Joints_LastMirrored_p27(RenderItemState *, float);
@@ -2370,36 +2370,36 @@ if (!obj->freezeAnim) {
 if (obj->state == 42 || obj->state == 43) {
 void *anim = obj->animations[obj->state];
 ScopedTimer timer(24);
-Object_DriveAnimAndSkin_p27(obj->primary, obj->frame, lbl_806D2540, anim);
-{ ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); } ;
+Object_DriveAnimAndSkin(obj->primary, obj->frame, lbl_806D2540, anim);
+{ ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->primary), Archive_GetRootJObj(obj->output), lbl_806D2540, 0); } ;
 float end;
 if (obj->state == 42) end = GetCharacterDataEntry(obj->character)->endFrame42;
 else end = GetCharacterDataEntry(obj->character)->endFrame43;
 if ((obj->frame += obj->frameStep) >= end) obj->frame = lbl_806D2540;
 } else if (obj->state == 1) {
 ScopedTimer timer(24);
-Object_DriveAnimAndSkin_p27(obj->primary, neutralFrame, lbl_806D2540, obj->animations[obj->animIndex]);
-if (obj->hasSecondary) { Object_DriveAnimAndSkin_p27(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[0]); { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->secondary), Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), obj->returnBlend); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); }; } ;
+Object_DriveAnimAndSkin(obj->primary, neutralFrame, lbl_806D2540, obj->animations[obj->animIndex]);
+if (obj->hasSecondary) { Object_DriveAnimAndSkin(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[0]); { ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->secondary), Archive_GetRootJObj(obj->primary), obj->returnBlend, Archive_GetRootJObj(obj->output)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->primary), Archive_GetRootJObj(obj->output), lbl_806D2540, 0); }; } ;
 if ((obj->returnBlend += obj->returnBlendStep) >= lbl_806D2570) { obj->state = 0; obj->stateDone = 1; }
 } else if (obj->state != 0) {
 if (obj->state != -1 && obj->frame < obj->frameEnd) {
 ScopedTimer timer(24);
-Object_DriveAnimAndSkin_p27(obj->primary, obj->frame, lbl_806D2540, obj->animations[obj->state]);
+Object_DriveAnimAndSkin(obj->primary, obj->frame, lbl_806D2540, obj->animations[obj->state]);
 obj->frame += obj->frameStep;
 if (obj->stateBlend < lbl_806D2570) {
 ScopedTimer blendTimer(24);
-if (obj->hasSecondary) { Object_DriveAnimAndSkin_p27(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[obj->previousState]); { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->secondary), Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), obj->stateBlend); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); }; } ;
+if (obj->hasSecondary) { Object_DriveAnimAndSkin(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[obj->previousState]); { ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->secondary), Archive_GetRootJObj(obj->primary), obj->stateBlend, Archive_GetRootJObj(obj->output)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->primary), Archive_GetRootJObj(obj->output), lbl_806D2540, 0); }; } ;
 obj->stateBlend += obj->blendStep;
 } else {
 ScopedTimer copyTimer(24);
 clNormal3D_Exec(obj->animations[obj->state]);
-Object_DriveAnimAndSkin_p27(obj->secondary, obj->frame, lbl_806D2540, obj->animations[obj->state]);
-{ ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->secondary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); } ;
+Object_DriveAnimAndSkin(obj->secondary, obj->frame, lbl_806D2540, obj->animations[obj->state]);
+{ ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->secondary), Archive_GetRootJObj(obj->output), lbl_806D2540, 0); } ;
 }
 } else {
 ScopedTimer timer(24);
-Object_DriveAnimAndSkin_p27(obj->primary, neutralFrame, lbl_806D2540, obj->animations[obj->turnBank + obj->animIndex]);
-if (obj->hasSecondary) { Object_DriveAnimAndSkin_p27(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[obj->state]); { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->secondary), Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), obj->returnBlend); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); }; } ;
+Object_DriveAnimAndSkin(obj->primary, neutralFrame, lbl_806D2540, obj->animations[obj->turnBank + obj->animIndex]);
+if (obj->hasSecondary) { Object_DriveAnimAndSkin(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[obj->state]); { ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->secondary), Archive_GetRootJObj(obj->primary), obj->returnBlend, Archive_GetRootJObj(obj->output)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->primary), Archive_GetRootJObj(obj->output), lbl_806D2540, 0); }; } ;
 obj->returnBlend += obj->returnBlendStep;
 if (obj->returnBlend >= lbl_806D2570) { obj->state = 0; obj->stateDone = 1; }
 }
@@ -2408,59 +2408,59 @@ if (-0.26f < obj->turnBlend && obj->turnBlend < 0.26f && -0.26f < steering && st
 obj->turnBank = 5;
 if ((obj->frame += obj->idleFrameStep) > lbl_806D25CC) obj->frame = lbl_806D2540;
 ScopedTimer timer(24);
-Object_DriveAnimAndSkin_p27(obj->primary, obj->frame, lbl_806D2540, obj->animations[5 + obj->animIndex]);
+Object_DriveAnimAndSkin(obj->primary, obj->frame, lbl_806D2540, obj->animations[5 + obj->animIndex]);
 if (obj->turnTransition < lbl_806D2570) {
 ScopedTimer blendTimer(24);
-if (obj->hasSecondary) { Object_DriveAnimAndSkin_p27(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[obj->animIndex]); { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->secondary), Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), obj->turnTransition); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); }; } ;
+if (obj->hasSecondary) { Object_DriveAnimAndSkin(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[obj->animIndex]); { ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->secondary), Archive_GetRootJObj(obj->primary), obj->turnTransition, Archive_GetRootJObj(obj->output)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->primary), Archive_GetRootJObj(obj->output), lbl_806D2540, 0); }; } ;
 float limit = 1.0f;
 float value = obj->turnTransition + lbl_806D25B8;
 obj->turnTransition = value;
 if (value >= limit) obj->turnTransition = 1.0f;
 } else {
 ScopedTimer copyTimer(24);
-{ ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); } ;
+{ ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->primary), Archive_GetRootJObj(obj->output), lbl_806D2540, 0); } ;
 }
 }
 else if (lbl_806D25FC < obj->turnBlend) {
 obj->turnBank = 10;
 if ((obj->frame += obj->idleFrameStep) > lbl_806D25CC) obj->frame = lbl_806D2540;
 ScopedTimer timer(24);
-Object_DriveAnimAndSkin_p27(obj->primary, obj->frame, lbl_806D2540, obj->animations[10 + obj->animIndex]);
+Object_DriveAnimAndSkin(obj->primary, obj->frame, lbl_806D2540, obj->animations[10 + obj->animIndex]);
 if (obj->turnTransition < lbl_806D2570) {
 ScopedTimer blendTimer(24);
-if (obj->hasSecondary) { Object_DriveAnimAndSkin_p27(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[obj->animIndex]); { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->secondary), Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), obj->turnTransition); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); }; } ;
+if (obj->hasSecondary) { Object_DriveAnimAndSkin(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[obj->animIndex]); { ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->secondary), Archive_GetRootJObj(obj->primary), obj->turnTransition, Archive_GetRootJObj(obj->output)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->primary), Archive_GetRootJObj(obj->output), lbl_806D2540, 0); }; } ;
 float limit = 1.0f;
 float value = obj->turnTransition + lbl_806D25B8;
 obj->turnTransition = value;
 if (value >= limit) obj->turnTransition = 1.0f;
 } else {
 ScopedTimer copyTimer(24);
-{ ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); } ;
+{ ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->primary), Archive_GetRootJObj(obj->output), lbl_806D2540, 0); } ;
 }
 }
 else if (obj->turnBlend < lbl_806D2600) {
 obj->turnBank = 15;
 if ((obj->frame += obj->idleFrameStep) > lbl_806D25CC) obj->frame = lbl_806D2540;
 ScopedTimer timer(24);
-Object_DriveAnimAndSkin_p27(obj->primary, obj->frame, lbl_806D2540, obj->animations[15 + obj->animIndex]);
+Object_DriveAnimAndSkin(obj->primary, obj->frame, lbl_806D2540, obj->animations[15 + obj->animIndex]);
 if (obj->turnTransition < lbl_806D2570) {
 ScopedTimer blendTimer(24);
-if (obj->hasSecondary) { Object_DriveAnimAndSkin_p27(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[obj->animIndex]); { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->secondary), Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), obj->turnTransition); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); }; } ;
+if (obj->hasSecondary) { Object_DriveAnimAndSkin(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[obj->animIndex]); { ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->secondary), Archive_GetRootJObj(obj->primary), obj->turnTransition, Archive_GetRootJObj(obj->output)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->primary), Archive_GetRootJObj(obj->output), lbl_806D2540, 0); }; } ;
 float limit = 1.0f;
 float value = obj->turnTransition + lbl_806D25B8;
 obj->turnTransition = value;
 if (value >= limit) obj->turnTransition = 1.0f;
 } else {
 ScopedTimer copyTimer(24);
-{ ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); } ;
+{ ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->primary), Archive_GetRootJObj(obj->output), lbl_806D2540, 0); } ;
 }
 }
 else {
 ScopedTimer timer(24);
-Object_DriveAnimAndSkin_p27(obj->primary, neutralFrame, lbl_806D2540, obj->animations[obj->animIndex]);
+Object_DriveAnimAndSkin(obj->primary, neutralFrame, lbl_806D2540, obj->animations[obj->animIndex]);
 if (obj->turnTransition > lbl_806D2540) {
 ScopedTimer blendTimer(24);
-if (obj->hasSecondary) { Object_DriveAnimAndSkin_p27(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[obj->turnBank + obj->animIndex]); { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->secondary), Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), lbl_806D2570 - obj->turnTransition); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); }; } ;
+if (obj->hasSecondary) { Object_DriveAnimAndSkin(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[obj->turnBank + obj->animIndex]); { ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->secondary), Archive_GetRootJObj(obj->primary), lbl_806D2570 - obj->turnTransition, Archive_GetRootJObj(obj->output)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->primary), Archive_GetRootJObj(obj->output), lbl_806D2540, 0); }; } ;
 float limit = 0.0f;
 float value = obj->turnTransition - lbl_806D25B8;
 obj->turnTransition = value;
@@ -2470,7 +2470,7 @@ obj->turnBank = 0;
 }
 } else {
 ScopedTimer copyTimer(24);
-{ ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); } ;
+{ ObjectTree_BlendOrCopy_Timed(obj->output, Archive_GetRootJObj(obj->primary), Archive_GetRootJObj(obj->output), lbl_806D2540, 0); } ;
 }
 }
 }
@@ -2484,19 +2484,19 @@ Object_SetAnimBinding(obj->output, matrix, 0);
 Object_DriveAnimMatrix(obj->output);
 if (obj->lastFace != obj->face) {
 if (obj->face == 2) {
-if (obj->face0) JObj_Hide_p27(obj->output, obj->face0, 16);
-if (obj->face1) JObj_Hide_p27(obj->output, obj->face1, 16);
-if (obj->face2) JObj_Show_p27(obj->output, obj->face2, 16);
+if (obj->face0) JObj_Hide(obj->output, obj->face0, 16);
+if (obj->face1) JObj_Hide(obj->output, obj->face1, 16);
+if (obj->face2) JObj_Show(obj->output, obj->face2, 16);
 }
 else if (obj->face == 1) {
-if (obj->face0) JObj_Hide_p27(obj->output, obj->face0, 16);
-if (obj->face1) JObj_Show_p27(obj->output, obj->face1, 16);
-if (obj->face2) JObj_Hide_p27(obj->output, obj->face2, 16);
+if (obj->face0) JObj_Hide(obj->output, obj->face0, 16);
+if (obj->face1) JObj_Show(obj->output, obj->face1, 16);
+if (obj->face2) JObj_Hide(obj->output, obj->face2, 16);
 }
 else {
-if (obj->face0) JObj_Show_p27(obj->output, obj->face0, 16);
-if (obj->face1) JObj_Hide_p27(obj->output, obj->face1, 16);
-if (obj->face2) JObj_Hide_p27(obj->output, obj->face2, 16);
+if (obj->face0) JObj_Show(obj->output, obj->face0, 16);
+if (obj->face1) JObj_Hide(obj->output, obj->face1, 16);
+if (obj->face2) JObj_Hide(obj->output, obj->face2, 16);
 }
 obj->lastFace = obj->face;
 }
@@ -2678,12 +2678,7 @@ void *GetRaceContextPtr(void);
 int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int);
 int RaceSlot_SetDriverPtr(int,KartDriver*);
 int Object_BindMatrixSource(Normal3D*,void*,void*);
-int Object_DriveAnimAndSkin(Normal3D*, float, float, Normal3D*);
-void *Archive_GetRootJObj(Normal3D*);
-void ObjectTree_BlendOrCopy_Timed(Normal3D*, void*, void*, float, void*);
 void *ResolveJointByName(Normal3D*,const char*);
-void JObj_Hide(Normal3D*,void*,unsigned int);
-void JObj_Show(Normal3D*,void*,unsigned int);
 JointMatrix *KartDriver_GetJointByIdx(KartDriver*,int);
 void SceneRender_CmdB_8aa20(void*,void*);
 void KartTireFX_SetVisibleAll4Wheels(TireFX*,int);
@@ -2822,7 +2817,7 @@ return 1;
 #define overrideTbl ((const char *(*)[4])lbl_803F5A08)
 #define specialEntries ((CharacterEntry *)lbl_803F5B9C)
 static inline Normal3D *LoadNormal(const char **resource) { return new Normal3D((void *)*resource,0); }
-static inline void BlendRoots(KartDriver *self, void *to) {
+static inline void BlendRoots(KartDriver *self, HSD_JObj *to) {
     ObjectTree_BlendOrCopy_Timed(self->driver, Archive_GetRootJObj(self->animation), to, lbl_806D2540, 0);
 }
 extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void *matrix,int slot,int a8,int mode) {
