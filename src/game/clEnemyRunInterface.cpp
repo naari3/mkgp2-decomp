@@ -353,9 +353,9 @@ int PseudoRandom_NextIndex();
 void PathFollower_RequestPath(void *, int);
 int RaceSlot_GetDriverId(int);
 int RivalAvoidance_CalcPattern(void *, int, float);
-int fn_801DDADC(int);
-int fn_801DDAB4(int);
-float fn_801DDA8C(int);
+int RivalPattern_GetAvoidMode(int);
+int RivalPattern_GetAvoidTimer(int);
+float RivalPattern_GetMagnitude(int);
 void GetSpawnPosition(PhysicsPlainVec *, float,float,float);
 void *KartDriver_GetKartRootMtx(void *);
 void Mtx44_GetTranslation_RowMajor(PhysicsPlainVec *, const void *);
@@ -496,9 +496,9 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
                 int driver=RaceSlot_GetDriverId(pair->nearestKart);
                 int pattern=RivalAvoidance_CalcPattern(lateral,driver,distance);
                 if (pattern>=0) {
-                    self->avoidanceMode=fn_801DDADC(pattern);
-                    self->avoidanceTimer=fn_801DDAB4(pattern);
-                    magnitude=fn_801DDA8C(pattern);
+                    self->avoidanceMode=RivalPattern_GetAvoidMode(pattern);
+                    self->avoidanceTimer=RivalPattern_GetAvoidTimer(pattern);
+                    magnitude=RivalPattern_GetMagnitude(pattern);
                 }
             }
             switch (self->avoidanceMode) {

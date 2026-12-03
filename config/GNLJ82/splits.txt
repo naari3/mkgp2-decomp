@@ -7105,7 +7105,7 @@ game/fn_801DD934.c:
 	extabindex  start:0x8002843C end:0x80028448
 	.text       start:0x801DD934 end:0x801DDA8C
 
-game/fn_801DDA8C.c:
+game/RivalPattern_GetMagnitude.c:
 	.text       start:0x801DDA8C end:0x801DDB04
 
 game/RivalAvoidance_CalcPattern.c:

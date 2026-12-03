@@ -1801,7 +1801,7 @@ config.libs = [
             Object(Matching, "game/PathRule.c"),
             Object(Matching, "game/GroupBonusRule.c"),
             Object(Matching, "game/fn_801DD8E4.c"),
-            Object(Matching, "game/fn_801DDA8C.c"),
+            Object(Matching, "game/RivalPattern_GetMagnitude.c"),
             Object(Matching, "game/fn_801DE7B0.c"),
             Object(Matching, "game/fn_801DE7DC.c"),
             Object(Matching, "game/fn_801DE810.c"),
