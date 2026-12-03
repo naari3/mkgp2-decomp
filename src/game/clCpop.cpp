@@ -178,7 +178,7 @@ clCpopFail::clCpopFail(int layer_, int id_) : clCTaskInterface(id_), list(new Ta
 clCpopFail::~clCpopFail() {
 }
 
-extern "C" void fn_8021819C(void) {
+extern "C" void clCpopFail_Preload(void) {
     if (g_cupId == 14) {
         PreloadResource(0x14B6);
     } else if (IsCardValid() == 1) {
@@ -218,7 +218,7 @@ clCpopSuccess::~clCpopSuccess() {
     delete[] alpha;
 }
 
-extern "C" void fn_80217E9C(void) {
+extern "C" void clCpopSuccess_Preload(void) {
     if (IsCardValid() == 1) {
         PreloadResource(0xB1A);
     } else {

@@ -27,7 +27,7 @@ extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void DrawEffect_Cb_KartShadow_TwoSlot(unsigned char *self);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(unsigned int itemId);
-extern void fn_801B1D5C(void *a, void *kart, int remapId, int flag);
+extern void RaceVoice_OnItemHitKart(void *a, void *kart, int remapId, int flag);
 extern void ItemHit_Dispatch(ItemObject *self, int a, Vec *pos, int b);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
@@ -165,7 +165,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
     }
 
     if (ItemCollision_Check(self) == 1) {
-        fn_801B1D5C(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+        RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
         if (w->driver != ItemTracker_GetTargetKart(self)) {
             ItemHit_Dispatch(self, 0, 0, 0);
             se = self->position;

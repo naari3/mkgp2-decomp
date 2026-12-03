@@ -42,7 +42,7 @@ struct VObj {
 
 
 #include "game/types/clJobRunner.h"
-struct CarObject; struct LakituStart; struct InputManager; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HUD; struct IconSet; struct MapWaterEffect; struct clCGameDKCoin;
+struct CarObject; struct LakituStart; struct InputManager; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HUD; struct IconSet; struct clWater; struct clCGameDKCoin;
 #include "game/types/clCGame.h"
 
 
@@ -60,7 +60,7 @@ struct clCGameDK : clCGame {
     int x24;
     HUD *hud;
     IconSet *icons;
-    MapWaterEffect *water;
+    clWater *water;
     unsigned char x34, x35, x36;
     int x38, x3C;
     int count;
@@ -180,7 +180,6 @@ extern void ChallengeGoalCamera_Init();
 extern void GameMode_BaseInit();
 extern void HUD_Init();
 extern void InputManager_Init();
-extern void MapWaterEffect_Init();
 extern void Scene3D_Init();
 extern void WeatherSystem_Init();
 extern void __construct_array();
@@ -576,7 +575,7 @@ struct PlayerCar : CarObject {
 #include "game/types/clCamera.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/types/clMapEffectParts.h"
-struct MapWaterEffect : clMapEffectParts { virtual ~MapWaterEffect(); char data[0xC]; MapWaterEffect(); };
+struct clWater : clMapEffectParts { virtual ~clWater(); char data[0xC]; clWater(); };
 #include "game/types/HUD.h"
 #include "game/types/WeatherSystem.h"
 #include "game/types/clNormal3D.h"
@@ -786,7 +785,7 @@ clCGameDK::clCGameDK() {
     lakitu = new LakituStart(s_lakituFile, 0, lbl_806D70B0, lbl_806D7070, lbl_806D7070);
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     goalCam = new ChallengeGoalCamera;
-    water = new MapWaterEffect;
+    water = new clWater;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);
     camA += lbl_806D7050;

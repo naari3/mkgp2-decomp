@@ -77,10 +77,10 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 extern float FAbs_FloatAsDouble(float x);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(unsigned int itemId);
-extern void fn_801B1D5C(void *a, void *kart, int remapId, int flag);
-extern void fn_801B1660(void *driver, void *target);
-extern void fn_801B158C(void *driver, void *target);
-extern void fn_801B14B8(void *driver, void *target);
+extern void RaceVoice_OnItemHitKart(void *a, void *kart, int remapId, int flag);
+extern void RaceVoice_OnItemBlocked(void *driver, void *target);
+extern void RaceVoice_OnItemResult3(void *driver, void *target);
+extern void RaceVoice_OnItemResult4(void *driver, void *target);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
 
 
@@ -312,7 +312,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
         }
         switch (ItemCollision_Check(self)) {
         case 1:
-            fn_801B1D5C(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
             if (w->landed == 0) {
                 ItemHit_Dispatch(self, 0, &self->position, 0);
                 ItemTracker_ReleaseLock(self);
@@ -324,10 +324,10 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
             }
             break;
         case 2:
-            fn_801B1660(w->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
         case 3:
             if (ItemCollision_Check(self) == 3) {
-                fn_801B158C(w->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
             }
             ItemTracker_SetTrackPhase(self, 1);
             if (w->landed == 0) {
@@ -336,7 +336,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
             }
             break;
         case 4:
-            fn_801B14B8(w->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;

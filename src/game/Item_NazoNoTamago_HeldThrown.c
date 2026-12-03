@@ -15,10 +15,10 @@ extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
-extern void fn_801B1D5C(void *kart, void *target, int alias, int flag);
-extern void fn_801B1660(void *kart, void *target);
-extern void fn_801B158C(void *kart, void *target);
-extern void fn_801B14B8(void *kart, void *target);
+extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, int flag);
+extern void RaceVoice_OnItemBlocked(void *kart, void *target);
+extern void RaceVoice_OnItemResult3(void *kart, void *target);
+extern void RaceVoice_OnItemResult4(void *kart, void *target);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
@@ -106,19 +106,19 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             int last;
             last = self->subStep == 2;
             alias = ItemAlias_HitRemapLookup(self->kind);
-            fn_801B1D5C(sub->driver, ItemTracker_GetTargetKart(self), alias, !!last);
+            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, !!last);
         }
         case 2:
             if (hit == 2) {
-                fn_801B1660(sub->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
         case 3:
             if (hit == 3) {
-                fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             }
         case 4:
             if (hit == 4) {
-                fn_801B14B8(sub->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             }
             if (hit == 3 && self->subStep == 1) {
                 sub->homing = 0;

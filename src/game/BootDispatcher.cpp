@@ -94,7 +94,7 @@ void AmBoot_Reboot(int,void *);
 void SpriteHandle_ResetAll();
 void *DVDGetFSTLocation();
 void AcSock_CloseAll();
-void fn_80290ED8();
+void AmSrv_LinkARequest106();
 void InitGlobalTimer();
 void PCBComm_Init();
 void BootPCBCheck_Init();
@@ -500,7 +500,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         while (wait.Done() == 0) {}
         RefreshBootState();
     }
-    AcSock_CloseAll(); fn_80290ED8(); InitGlobalTimer(); PCBComm_Init();
+    AcSock_CloseAll(); AmSrv_LinkARequest106(); InitGlobalTimer(); PCBComm_Init();
     SetBootColor(g_frameClearColor);
     BootPCBCheck_Init();
     while (BootPCBCheck_Poll()) {

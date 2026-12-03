@@ -43,7 +43,7 @@ extern NetPacket* NetChan_TxPacketByIndex(u8 ch);
 extern NetPacket* NetChan_RxPacketByIndex(u8 ch);
 extern s32 NetChan_Reply(u8 ch);
 extern u32* Net_GetResetState(void);
-extern s32 fn_8028F45C(void);
+extern s32 NetSys_Request106(void);
 
 #define BSWAP16(v) ((((v) << 8) & 0xFF00) | (((v) >> 8) & 0xFF))
 #define BSWAP32(v) (((v) << 24) | (((v) << 8) & 0xFF0000) | (((v) >> 8) & 0xFF00) | ((v) >> 24))

@@ -9,12 +9,12 @@ extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern signed char ItemObject_GetGroundTypeAt(float *pos, float *outGroundY, int flag);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void fn_801B129C(float *pos);
+extern void RaceVoice_OnItemMove(float *pos);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
-extern void fn_801B1D5C(void *driver, void *target, int remap, int flag);
-extern void fn_801B1660(void *driver, void *target);
-extern void fn_801B158C(void *driver, void *target);
+extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
+extern void RaceVoice_OnItemBlocked(void *driver, void *target);
+extern void RaceVoice_OnItemResult3(void *driver, void *target);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern void *ItemObject_AllocFromPool(void (*fn)(void));
 extern void KartPair3ArmUpdate(void);
@@ -64,11 +64,11 @@ void fn_8011A184(ItemObject *self, ItemWorkCommon *sub)
     range = (g_ccClass == 0) ? 1.0f : 2.0f;
     speedCap = (g_ccClass == 0) ? 17.0f : 22.0f;
     Item_AccelClampVelocity(self, speedCap, range);
-    fn_801B129C(&self->position.x);
+    RaceVoice_OnItemMove(&self->position.x);
     Item_DecayVelocityScalar(self, 2.0f);
     switch (ItemCollision_Check(self)) {
     case 1:
-        fn_801B1D5C(sub->driver, ItemTracker_GetTargetKart(self), 0x94, 0);
+        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), 0x94, 0);
         sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
@@ -88,7 +88,7 @@ void fn_8011A184(ItemObject *self, ItemWorkCommon *sub)
         self->step = 0;
         return;
     case 2:
-        fn_801B1660(sub->driver, ItemTracker_GetTargetKart(self));
+        RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         self->velocity.x *= 0.2f;
@@ -99,7 +99,7 @@ void fn_8011A184(ItemObject *self, ItemWorkCommon *sub)
         self->mode = 1;
         return;
     case 3:
-        fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
+        RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
         localVel = self->velocity;
         localPos = self->position;

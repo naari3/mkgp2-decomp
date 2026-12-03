@@ -5,9 +5,9 @@
 #include "game/types/Vec3f.h"
 typedef Vec3f BoxVec;
 #include "game/types/clMapEffectParts.h"
-struct BoxJoint { char pad[8]; BoxJoint *next; BoxJoint *parent; BoxJoint *child; char pad14[0x24]; BoxVec pos; };
-struct BoxDObj { void *vptr; BoxDObj *next; };
-struct BoxModel { char opaque[0x5c]; BoxModel(const char *, int); };
+#include "game/types/HSD_JObj.h"
+#include "game/types/HSD_DObj.h"
+#include "game/types/clNormal3D.h"
 struct BoxSlot {
     BoxVec points[3]; BoxVec pos; float rx, ry, unknown, t; int delay;
     unsigned char visible; char pad[3];
@@ -19,12 +19,12 @@ struct clKPBubble : clMapEffectParts {
     virtual void Update();
     virtual void Draw();
     void *sound;
-    BoxModel *modelA, *modelB, *archive;
-    BoxDObj *nodes;
+    clNormal3D *modelA, *modelB, *archive;
+    HSD_DObj *nodes;
     int selected;
     BoxSlot *slots;
     int count;
-    clKPBubble(BoxJoint *);
+    clKPBubble(HSD_JObj *);
 };
 extern "C" {
 extern char lbl_806D8B34[7], lbl_806D8B3C[5];
@@ -32,10 +32,10 @@ extern const float lbl_806D8B30, lbl_806D8B0C;
 void DebugPrintf(const char *, ...);
 void *AllocArray(int);
 void Object_SetJObjScaleXYZ(void *,float,float,float);
-BoxJoint *Archive_GetRootJObj(void *);
-void HSD_JObjSetFlags(BoxJoint *,unsigned int);
-BoxDObj *HSD_JObjGetDObj(BoxJoint *);
-void HSD_DObjSetFlags(BoxDObj *,int);
+HSD_JObj *Archive_GetRootJObj(void *);
+void HSD_JObjSetFlags(HSD_JObj *,unsigned int);
+HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
+void HSD_DObjSetFlags(HSD_DObj *,int);
 void __assert(char *,int,char *);
 }
 void *operator new(size_t);

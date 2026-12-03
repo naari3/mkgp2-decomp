@@ -16,7 +16,7 @@ int DVDOpen(const char*, DVDFileInfo*);
 void DVDClose(DVDFileInfo*);
 void* OSAllocFromHeap(int, u32);
 void OSFreeToHeap(int, void*);
-u8 FUN_8007dfe4(const char*, void*, u32, u32, int);
+u8 DVDLoad_ReadFileTimed(const char*, void*, u32, u32, int);
 u8 DVDLoad_ReadChunkHandle(DVDFileInfo*, void*, u32, u32, int);
 void ZlibInflate_BufferToBuffer(void*, void*, u32);
 void DCFlushRange(void*, u32);
@@ -50,7 +50,7 @@ void TEXLoadPalette(TPLPalette** out, const char* path) {
     u32 diskSize = (file.length + 31) & ~31;
     heap = g_texPaletteHeap[0];
     u32* header = (u32*)OSAllocFromHeap(__OSCurrHeap, 0x41);
-    if (!FUN_8007dfe4(path, header, 0x20, 0, 9)) {
+    if (!DVDLoad_ReadFileTimed(path, header, 0x20, 0, 9)) {
         *out = 0; OSFreeToHeap(__OSCurrHeap, header); return;
     }
     u32 x = *header;
@@ -68,7 +68,7 @@ void TEXLoadPalette(TPLPalette** out, const char* path) {
             OSFreeToHeap(__OSCurrHeap, *out); *out = 0; DVDClose(&file); return;
         }
     } else {
-        if (!FUN_8007dfe4(path, compressed, diskSize, 0, 9)) {
+        if (!DVDLoad_ReadFileTimed(path, compressed, diskSize, 0, 9)) {
             OSFreeToHeap(__OSCurrHeap, *out); OSFreeToHeap(__OSCurrHeap, compressed); *out = 0; return;
         }
         ZlibInflate_BufferToBuffer(compressed, *out, diskSize);

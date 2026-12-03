@@ -12,11 +12,11 @@ extern int Item_AdvanceFallingDrop(void *, float, void *, void *);
 extern int Item_CheckWallCollision();
 extern void Item_ComputeYawRelativeApproach();
 extern void Item_DecayVelocityScalar(void *, float);
-extern void fn_801B129C();
-extern void fn_801B14B8();
-extern void fn_801B158C();
-extern void fn_801B1660();
-extern void fn_801B1D5C();
+extern void RaceVoice_OnItemMove();
+extern void RaceVoice_OnItemResult4();
+extern void RaceVoice_OnItemResult3();
+extern void RaceVoice_OnItemBlocked();
+extern void RaceVoice_OnItemHitKart();
 
 extern unsigned int g_ccClass;
 extern const float lbl_806D6260;
@@ -64,7 +64,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
             Item_DecayVelocityScalar(self, lbl_806D6260);
             Item_AccelClampVelocity(self, (int)g_ccClass == 0 ? lbl_806D6284 : lbl_806D6288,
                                     (int)g_ccClass == 0 ? lbl_806D6260 : lbl_806D6280);
-            fn_801B129C(&self->position);
+            RaceVoice_OnItemMove(&self->position);
             break;
         }
         self->sprite.alpha += lbl_806D627C;
@@ -73,7 +73,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
         }
         switch (ItemCollision_Check(self)) {
         case 1:
-            fn_801B1D5C(work->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+            RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
             ItemHit_Dispatch(self, 0, 0, 0);
             child = ItemObject_AllocFromPool(Tornado_HomingChildTick);
             if (child != 0) {
@@ -83,7 +83,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
             ItemTracker_SetTrackPhase(self, 1);
             break;
         case 3:
-            fn_801B158C(work->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult3(work->driver, ItemTracker_GetTargetKart(self));
             vel = self->velocity;
             pos = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &pos, &vel);
@@ -91,7 +91,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
             work->timers[2] = 5;
             break;
         case 4:
-            fn_801B14B8(work->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult4(work->driver, ItemTracker_GetTargetKart(self));
             work->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
@@ -100,7 +100,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
             self->mode = 3;
             return;
         case 2:
-            fn_801B1660(work->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemBlocked(work->driver, ItemTracker_GetTargetKart(self));
             /* fall through */
         case 5:
             ItemTracker_SetTrackPhase(self, 1);

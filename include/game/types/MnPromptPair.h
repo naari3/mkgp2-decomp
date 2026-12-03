@@ -3,8 +3,8 @@
 
 /*
  * The pedal and steering-wheel prompts of a yes/no or message window, as
- * one 0xC-byte object of plain functions (game/Sound_80167310.cpp,
- * game/Sound_801674AC.cpp). Users: clCSPartsYNWindow.c, PushPrompt.c.
+ * one 0xC-byte object of plain functions (game/MnPromptPair_Prompts.cpp,
+ * game/MnPromptPair.cpp). Users: clCSPartsYNWindow.c, PushPrompt.c.
  * The constructor is MnPromptPair_ctor (json-renamed).
  */
 struct clMnPedalSprTask;

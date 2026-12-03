@@ -7,15 +7,15 @@ void DebugPrintf(const char *, ...);
 void MObjDefaultClass_Override();
 void MObjDefaultClass_Restore();
 void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
-RenderJoint *ResolveJointByName(clNormal3D *, const char *);
+HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 }
 
-static inline RenderJoint *GetChild(RenderJoint *j) {
+static inline HSD_JObj *GetChild(HSD_JObj *j) {
     if (j == 0) return 0;
     return j->child;
 }
 
-clKPThunder::clKPThunder(RenderJoint *at) {
+clKPThunder::clKPThunder(HSD_JObj *at) {
     DebugPrintf(" CreateMapEffect : clKPThunder\n");
     modelA = 0;
     modelB = 0;
@@ -32,7 +32,7 @@ clKPThunder::clKPThunder(RenderJoint *at) {
     randomIndex = 0;
     root = at;
     count = 0;
-    for (RenderJoint *j = GetChild(root); j; j = j->next) {
+    for (HSD_JObj *j = GetChild(root); j; j = j->next) {
         count++;
     }
     MObjDefaultClass_Override();
@@ -92,9 +92,9 @@ extern "C" {
 extern char lbl_806D8C98[7], lbl_806D8CA0[5];
 void __assert(char *, int, char *);
 unsigned char Cull_SphereVisible(float *, float);
-void HSD_JObjSetFlags(RenderJoint *, unsigned int);
-void HSD_JObjClearFlags(RenderJoint *, unsigned int);
-void SetJObjDObjsFlag(RenderJoint *, unsigned int);
+void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
+void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
+void SetJObjDObjsFlag(HSD_JObj *, unsigned int);
 void Object_SetJObjPositionX(clNormal3D *, float);
 void Object_SetJObjPositionY(clNormal3D *, float);
 void Object_SetJObjField40(clNormal3D *, float);
@@ -104,47 +104,47 @@ void Object_SetJObjRotationZ(clNormal3D *, float);
 void Object_RenderJObjTree(clNormal3D *, int);
 void Object_SetColorAlphaOnly(clNormal3D *, float, int);
 }
-static inline RenderJoint *Child(RenderJoint *j) {
+static inline HSD_JObj *Child(HSD_JObj *j) {
     if (j == 0) {
         return 0;
     }
     return j->child;
 }
-static inline RenderJoint *Next(RenderJoint *j) {
+static inline HSD_JObj *Next(HSD_JObj *j) {
     if (j == 0) {
         return 0;
     }
     return j->next;
 }
-static inline void Check(RenderJoint *j, int line) {
+static inline void Check(HSD_JObj *j, int line) {
     if (!j) __assert(lbl_806D8C98, line, lbl_806D8CA0);
 }
 #define Clamp01(value) ((value) < 0.0f ? 0.0f : ((value) > 1.0f ? 1.0f : (value)))
-static inline void ApplyTransform(clKPThunder *s, RenderJoint *j) {
+static inline void ApplyTransform(clKPThunder *s, HSD_JObj *j) {
     Check(j, 0x3F1);
-    Object_SetJObjPositionX(s->modelB, j->x);
+    Object_SetJObjPositionX(s->modelB, j->translate.x);
     Check(j, 0x3FD);
-    Object_SetJObjPositionY(s->modelB, j->y);
+    Object_SetJObjPositionY(s->modelB, j->translate.y);
     Check(j, 0x409);
-    Object_SetJObjField40(s->modelB, j->z);
+    Object_SetJObjField40(s->modelB, j->translate.z);
     Check(j, 0x2EC);
-    Object_SetJObjRotationX(s->modelB, j->rx);
+    Object_SetJObjRotationX(s->modelB, j->rotate.x);
     Check(j, 0x2FA);
-    Object_SetJObjRotationY(s->modelB, j->ry);
+    Object_SetJObjRotationY(s->modelB, j->rotate.y);
     Check(j, 0x308);
-    Object_SetJObjRotationZ(s->modelB, j->rz);
+    Object_SetJObjRotationZ(s->modelB, j->rotate.z);
     Check(j, 0x3F1);
-    Object_SetJObjPositionX(s->modelA, j->x);
+    Object_SetJObjPositionX(s->modelA, j->translate.x);
     Check(j, 0x3FD);
-    Object_SetJObjPositionY(s->modelA, j->y);
+    Object_SetJObjPositionY(s->modelA, j->translate.y);
     Check(j, 0x409);
-    Object_SetJObjField40(s->modelA, j->z);
+    Object_SetJObjField40(s->modelA, j->translate.z);
     Check(j, 0x2EC);
-    Object_SetJObjRotationX(s->modelA, j->rx);
+    Object_SetJObjRotationX(s->modelA, j->rotate.x);
     Check(j, 0x2FA);
-    Object_SetJObjRotationY(s->modelA, j->ry);
+    Object_SetJObjRotationY(s->modelA, j->rotate.y);
     Check(j, 0x308);
-    Object_SetJObjRotationZ(s->modelA, j->rz);
+    Object_SetJObjRotationZ(s->modelA, j->rotate.z);
 }
 static inline void SetAlpha(clNormal3D *m, unsigned char alpha) {
     Object_SetColorAlphaOnly(m, (float)alpha / 255.0f, 0);
@@ -154,15 +154,15 @@ void clKPThunder::Draw() {
     for (int i=0; i<5; i++) {
         CourseSpark *spark = &this->sparks[i];
         if (spark->active) {
-            RenderJoint *j = Child(this->root);
+            HSD_JObj *j = Child(this->root);
             for (int n=0; n<spark->index; n++) j=Next(j);
             Check(j, 0x3E4);
             float pos[3];
-            pos[0]=j->x; pos[1]=j->y; pos[2]=j->z;
+            pos[0]=j->translate.x; pos[1]=j->translate.y; pos[2]=j->translate.z;
             if (Cull_SphereVisible(pos, 2200.0f)) {
                 for (int k=0; k<4; k++) HSD_JObjSetFlags(this->joints[k], 0x10);
                 int alphaA, alphaB;
-                RenderJoint *a, *b;
+                HSD_JObj *a, *b;
                 switch (spark->index & 3) {
                 case 0: a=this->joints[0]; b=this->joints[1]; break;
                 case 1: a=this->joints[2]; b=this->joints[3]; break;

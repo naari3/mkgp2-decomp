@@ -15,8 +15,8 @@ void clCSResultChallenge_Load(void);
 void clCSResultGP_Load(void);
 void clRaceCountNum_Load(void);
 void clCoinDisp_Load(void);
-void fn_80217E9C(void);
-void fn_8021819C(void);
+void clCpopSuccess_Preload(void);
+void clCpopFail_Preload(void);
 void EnemyFace_Preload(void);
 void clMrrDisp2_Load(void);
 void clStartNum_Load(void);
@@ -69,8 +69,8 @@ HUDInitView::HUDInitView(int value) : owner(new HUDList)
     memset(entries, 0, sizeof(entries));
     if (g_cupId >= 9 && g_cupId <= 16) {
         clStartGo_Load();
-        fn_80217E9C();
-        fn_8021819C();
+        clCpopSuccess_Preload();
+        clCpopFail_Preload();
         clCSResultChallenge_Load();
     } else {
         clStartNum_Load();

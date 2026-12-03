@@ -6,7 +6,7 @@
  * abstract Update/Draw pair. Two instances exist:
  *
  *   clYTaskManager<clMnTaskInterface> (RTTI record 0x806D0040, table
- *     0x804E533C): base of clMnTaskManager. Its destructor (fn_801F4C7C) and
+ *     0x804E533C): base of clMnTaskManager. Its destructor (clYTaskManager_Dtor) and
  *     KillAll/Find/Add (MnTaskManager_KillAll/Find/Add, 0x801F4D3C..
  *     0x801F4E78) are generated in game/NamCamFlow.cpp, the first unit that
  *     uses them.

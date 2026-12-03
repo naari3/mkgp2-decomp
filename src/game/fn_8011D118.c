@@ -23,9 +23,9 @@ extern void SoundMgr_PlaySE_WithChannel(int se, Vec *pos, int ch);
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
 extern int ItemCollision_Check(ItemObject *self);
 extern int ItemAlias_HitRemapLookup(int itemId);
-extern void fn_801B1D5C(void *driver, void *target, int remap, int flag);
-extern void fn_801B1660(void *driver, void *target);
-extern void fn_801B158C(void *driver, void *target);
+extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
+extern void RaceVoice_OnItemBlocked(void *driver, void *target);
+extern void RaceVoice_OnItemResult3(void *driver, void *target);
 extern void ItemObject_DispatchVtable18_GetState(ItemObject *obj);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern int Item_CheckWallCollision(ItemObject *self, void *out, void *out2);
@@ -107,11 +107,11 @@ void fn_8011D118(ItemObject *self, ItemWorkCommon *sub)
     collision = ItemCollision_Check(self);
     switch (collision) {
     case 1:
-        fn_801B1D5C(sub->driver, ItemTracker_GetTargetKart(self),
+        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                     (short)ItemAlias_HitRemapLookup(self->kind), 0);
     case 2:
         if (collision == 2) {
-            fn_801B1660(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         }
         if (collision == 1) {
             ItemObject_DispatchVtable18_GetState(ItemTracker_GetTargetKart(self));
@@ -122,7 +122,7 @@ void fn_8011D118(ItemObject *self, ItemWorkCommon *sub)
         sub->timers[1] = 30;
         break;
     case 3:
-        fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
+        RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         sub->u14.f = BuildOrientationFromYaw(3.141592f + sub->u14.f);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;

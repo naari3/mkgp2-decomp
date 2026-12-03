@@ -798,7 +798,7 @@ s32 AmJvs_Init(void) {
         } while (res[0] != 0);
         JvsTx_Begin();
         BaseReq_SetDefaultOutputs();
-        fn_80282C68(1);
+        BaseReq_Cmd12(1);
         JvsTx_Finish();
         JvsTx_Send();
         Delay();

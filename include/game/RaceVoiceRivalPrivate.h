@@ -85,7 +85,7 @@ extern RaceVoiceCourseLine *g_voiceCupLongRoundTable;
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag;
 extern int g_taMinLapPlayerIndex;
 extern unsigned int g_voiceTickCounter;
-extern unsigned char fn_801A1BD0(float *line, RaceVoiceEntry *entry);
+extern unsigned char RaceVoice_EntryCrossedSegment(float *line, RaceVoiceEntry *entry);
 extern unsigned char KartItem_GetByte_f4(void *item);
 extern unsigned char KartItem_GetBoostArmedAndTimer(void *item, float *timer);
 

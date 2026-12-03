@@ -66,16 +66,16 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(FlightVec a0, float
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
 void Item_AccelClampVelocity(FlightItem *,float,float);
-void fn_801B129C(FlightVec *);
+void RaceVoice_OnItemMove(FlightVec *);
 void Item_HomingScanAndSteer(FlightItem *,float *,int);
 void Item_DecayVelocityScalar(FlightItem *,float);
 int ItemCollision_Check(FlightItem *);
 short ItemAlias_HitRemapLookup(int);
 void *ItemTracker_GetTargetKart(FlightItem *);
-void fn_801B1D5C(void *,void *,int,int);
-void fn_801B1660(void *,void *);
-void fn_801B158C(void *,void *);
-void fn_801B14B8(void *,void *);
+void RaceVoice_OnItemHitKart(void *,void *,int,int);
+void RaceVoice_OnItemBlocked(void *,void *);
+void RaceVoice_OnItemResult3(void *,void *);
+void RaceVoice_OnItemResult4(void *,void *);
 void ItemHit_Dispatch(FlightItem *,int,int,int);
 void ItemTracker_ReleaseLock(FlightItem *);
 void SoundMgr_PlaySE_Positional(int,FlightVec,int);
@@ -200,7 +200,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(FlightItem *item,FlightContext *c
             context->timer=30; context->effectTimer=0; context->trackTimer=0; ++item->flightPhase;
         case 1:
             Item_AccelClampVelocity(item,g_ccClass==0?lbl_806D631C:lbl_806D631C,g_ccClass==0?lbl_806D62C4:lbl_806D6300);
-            fn_801B129C(&item->position);
+            RaceVoice_OnItemMove(&item->position);
             Item_HomingScanAndSteer(item,&item->yaw,1);
             if(context->timer==0) ++item->flightPhase;
             break;
@@ -211,7 +211,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(FlightItem *item,FlightContext *c
         Item_DecayVelocityScalar(item,lbl_806D6300);
         switch(ItemCollision_Check(item)) {
         case 1: {
-            fn_801B1D5C(context->kart,ItemTracker_GetTargetKart(item),(short)ItemAlias_HitRemapLookup(item->alias),0);
+            RaceVoice_OnItemHitKart(context->kart,ItemTracker_GetTargetKart(item),(short)ItemAlias_HitRemapLookup(item->alias),0);
             ItemHit_Dispatch(item,0,0,0); context->target=ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item); item->lockState=0;
             SoundMgr_PlaySE_Positional(0x84,item->position,0);
@@ -222,17 +222,17 @@ extern "C" void GabyouItem_FlightAndLockOnTick(FlightItem *item,FlightContext *c
             SET_REASON(1); return;
         }
         case 2:
-            fn_801B1660(context->kart,ItemTracker_GetTargetKart(item));
+            RaceVoice_OnItemBlocked(context->kart,ItemTracker_GetTargetKart(item));
             context->target=ItemTracker_GetTargetKart(item); ItemTracker_ReleaseLock(item); item->lockState=0;
             SoundMgr_PlaySE_Positional(0x84,item->position,0);
             item->velocity.y=lbl_806D6300; item->velocity.x*=lbl_806D6328; item->velocity.z*=lbl_806D6328;
             SET_REASON(1); return;
         case 3:
-            fn_801B158C(context->kart,ItemTracker_GetTargetKart(item)); context->homing=0;
+            RaceVoice_OnItemResult3(context->kart,ItemTracker_GetTargetKart(item)); context->homing=0;
             Item_ComputeYawRelativeApproach(&item->velocity,ItemTracker_GetTargetKart(item),item->position,item->velocity);
             item->yaw=Vec3_ToYaw(&item->velocity); ItemTracker_SetTrackPhase(item,0); context->trackTimer=5; break;
         case 4:
-            fn_801B14B8(context->kart,ItemTracker_GetTargetKart(item));
+            RaceVoice_OnItemResult4(context->kart,ItemTracker_GetTargetKart(item));
             context->target=ItemTracker_GetTargetKart(item); ItemTracker_ReleaseLock(item); item->lockState=0;
             SET_REASON(3); return;
         case 5: ItemTracker_SetTrackPhase(item,1); break;

@@ -28,11 +28,11 @@ extern void Vec3_Lerp(void *, void *, void *, float);
 extern float Vec3_Magnitude_Wrapper();
 extern float Vec3_ToPitch();
 extern float Vec3_ToYaw();
-extern void fn_801B129C();
-extern void fn_801B14B8();
-extern void fn_801B158C();
-extern void fn_801B1660();
-extern void fn_801B1D5C();
+extern void RaceVoice_OnItemMove();
+extern void RaceVoice_OnItemResult4();
+extern void RaceVoice_OnItemResult3();
+extern void RaceVoice_OnItemBlocked();
+extern void RaceVoice_OnItemHitKart();
 
 extern unsigned int g_ccClass;
 extern const float lbl_806D61F0;
@@ -176,7 +176,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
         self->velocity.y = self->velocity.y + lbl_806D61FC;
         Item_AccelClampVelocity(self, (int)g_ccClass == 0 ? lbl_806D6224 : lbl_806D6228,
                                 (int)g_ccClass == 0 ? lbl_806D6208 : lbl_806D6220);
-        fn_801B129C(&self->position);
+        RaceVoice_OnItemMove(&self->position);
         self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, work->u14.angle, lbl_806D61F4);
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), lbl_806D61F4);
         Item_DecayVelocityScalar(self, lbl_806D6204);
@@ -253,11 +253,11 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
         hit = ItemCollision_Check(self);
         switch (hit) {
         case 1:
-            fn_801B1D5C(work->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+            RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
             /* fall through */
         case 2:
             if (hit == 2) {
-                fn_801B1660(work->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemBlocked(work->driver, ItemTracker_GetTargetKart(self));
             }
             if (hit == 1) {
                 ItemHit_Dispatch(self, 0, 0, 0);
@@ -269,7 +269,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
             }
             break;
         case 3:
-            fn_801B158C(work->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult3(work->driver, ItemTracker_GetTargetKart(self));
             work->homing = 0;
             vel = self->velocity;
             pos = self->position;
@@ -281,7 +281,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
             work->timers[2] = 5;
             break;
         case 4:
-            fn_801B14B8(work->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult4(work->driver, ItemTracker_GetTargetKart(self));
             work->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;

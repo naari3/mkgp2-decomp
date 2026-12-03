@@ -19,6 +19,7 @@
 struct ZoneDesc;
 
 #include "game/types/HSD_JObj.h"
+struct clNormal3D;
 
 #include "game/types/MoveTexDesc.h"
 
@@ -30,7 +31,7 @@ extern int g_courseVariantIdx;
 extern int g_gameMode;
 extern int g_cupId;
 void DebugPrintf(const char *, ...);
-HSD_JObj *ResolveJointByName(HSD_JObj *, const char *);
+HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 void __assert(const char *, int, const char *);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
 DrawEffect *DrawEffect_SpawnWithMatrix(int id, float (*mtx)[4]);
@@ -420,7 +421,7 @@ struct clMoveTex : clMapEffectParts {
     virtual ~clMoveTex();
     virtual void Update();
 
-    clMoveTex(HSD_JObj *root, const MoveTexDesc *t) {
+    clMoveTex(clNormal3D *root, const MoveTexDesc *t) {
         DebugPrintf(" CreateMapEffect : clMoveTex\n");
         table = t;
         joints = 0;
@@ -467,8 +468,15 @@ struct clMoveTex : clMapEffectParts {
         P_##sym(HSD_JObj *);                                                     \
     };
 
-PART1C(clRBShootingStar, 0x24)
-PART1C(clRBBubble, 0x1C)
+/* These two take the course model itself, not one of its joints. */
+struct clRBShootingStar : clMapEffectParts {
+    char pad[0x24 - 4];
+    clRBShootingStar(clNormal3D *);
+};
+struct clRBBubble : clMapEffectParts {
+    char pad[0x1C - 4];
+    clRBBubble(clNormal3D *);
+};
 PART1C(clRBSatellite, 0xC)
 PART0C(clLavaSplash, 0x2974)
 PART1C(clKPSekizou, 0x8)
@@ -485,7 +493,7 @@ PART0C(clPacnflower, 0x20)
 PART0C(clDKOstrich, 0x10)
 PART0C(clDKBirdB, 0xC)
 PART1C(clDKFallSound, 0x10)
-PART0(MapWaterEffect_Init, 0x10)
+PART0C(clWater, 0x10)
 PART0C(clDKRain, 0x18)
 PART0C(clMRLightHouse, 0xC)
 PART0C(clSea, 0xC)
@@ -560,7 +568,7 @@ inline ZoneVolume *NewKPZone() {
 }
 
 
-inline clMapEffectWCC::clMapEffectWCC(HSD_JObj *root, int arg) {
+inline clMapEffectWCC::clMapEffectWCC(clNormal3D *root, int arg) {
     parts = 0;
     done = 0;
     parts = new PartsList();
@@ -603,7 +611,7 @@ inline int PartsList::Add(int kind, int prio, clMapEffectParts *parts) {
 }
 
 
-inline clMapEffectDN::clMapEffectDN(HSD_JObj *root, int arg) {
+inline clMapEffectDN::clMapEffectDN(clNormal3D *root, int arg) {
     parts = 0;
     done = 0;
     parts = new PartsList();
@@ -617,7 +625,7 @@ inline clMapEffectDN::clMapEffectDN(HSD_JObj *root, int arg) {
         }
         if (g_longRoundFlag == 1 && g_cupId != 0x10) {
             parts->Add(1, 2, new clDNBress(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
-            parts->Add(0x10, 2, new P_MapWaterEffect_Init());
+            parts->Add(0x10, 2, new clWater());
             parts->Add(0, 0, new clReverbCtrl(lbl_803719F8, 1));
         } else {
             parts->Add(0, 0, new clReverbCtrl(lbl_803719BC, 1));
@@ -630,7 +638,7 @@ inline clMapEffectDN::clMapEffectDN(HSD_JObj *root, int arg) {
     SceneFog_SetColor(0xB9, 0xFF, 0xFF);
 }
 
-inline clMapEffectYI::clMapEffectYI(HSD_JObj *root, int arg) {
+inline clMapEffectYI::clMapEffectYI(clNormal3D *root, int arg) {
     parts = 0;
     state = 0;
     parts = new PartsList();
@@ -645,7 +653,7 @@ inline clMapEffectYI::clMapEffectYI(HSD_JObj *root, int arg) {
     state = new YIState();
 }
 
-inline clMapEffectRB::clMapEffectRB(HSD_JObj *root, int arg) {
+inline clMapEffectRB::clMapEffectRB(clNormal3D *root, int arg) {
     parts = 0;
     ctx = 0;
     done = 0;
@@ -664,7 +672,7 @@ inline clMapEffectRB::clMapEffectRB(HSD_JObj *root, int arg) {
     }
 }
 
-inline clMapEffectKP::clMapEffectKP(HSD_JObj *root, int arg) {
+inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int arg) {
     parts = 0;
     zone = 0;
     x0c = 0.0f;
@@ -750,7 +758,7 @@ inline clMapEffectParts *PartsNode::Find(unsigned int kind) {
     return next ? next->Find(kind) : 0;
 }
 
-inline clMapEffectPC::clMapEffectPC(HSD_JObj *root, int arg) {
+inline clMapEffectPC::clMapEffectPC(clNormal3D *root, int arg) {
     parts = 0;
     ctx = 0;
     parts = new PartsList();
@@ -767,7 +775,7 @@ inline clMapEffectPC::clMapEffectPC(HSD_JObj *root, int arg) {
     }
 }
 
-inline clMapEffectWC::clMapEffectWC(HSD_JObj *root, int arg) {
+inline clMapEffectWC::clMapEffectWC(clNormal3D *root, int arg) {
     parts = 0;
     done = 0;
     parts = new PartsList();
@@ -786,7 +794,7 @@ inline clMapEffectWC::clMapEffectWC(HSD_JObj *root, int arg) {
     }
 }
 
-inline clMapEffectDK::clMapEffectDK(HSD_JObj *root, int arg) {
+inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int arg) {
     parts = 0;
     x08 = 0;
     x0c = 0;
@@ -802,7 +810,7 @@ inline clMapEffectDK::clMapEffectDK(HSD_JObj *root, int arg) {
             parts->Add(0x100, 0, new clDKFallSound(ResolveJointByName(root, "DK_jungle_Ef_M2_02_kiri_joint")));
             parts->Add(0, 0, new clReverbCtrl(lbl_8037114C, 4));
         }
-        parts->Add(0x10, 2, new P_MapWaterEffect_Init());
+        parts->Add(0x10, 2, new clWater());
         if (g_courseVariantIdx == 1) {
             parts->Add(0x20, 4, new clDKRain());
         }
@@ -855,7 +863,7 @@ inline clMapEffectDK::clMapEffectDK(HSD_JObj *root, int arg) {
     }
 }
 
-inline clMapEffectMR::clMapEffectMR(HSD_JObj *root, int arg) {
+inline clMapEffectMR::clMapEffectMR(clNormal3D *root, int arg) {
     HSD_JObj *j;
 
     parts = 0;
@@ -1473,7 +1481,7 @@ inline void clMapEffectDKC::Update() {
 
 
 
-extern "C" clMapEffect *clMapEffect_CreateForCup(HSD_JObj *root, int arg) {
+extern "C" clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int arg) {
     if (!root) {
         return 0;
     }

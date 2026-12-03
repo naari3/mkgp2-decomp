@@ -73,7 +73,7 @@ int clLiveTest::Update() {
     if (input->IsPressed(0x2000))
         VoiceStream_Play(VoiceClip_WrapId(selection));
     if (input->IsPressed(0x400))
-        fn_801B3A4C();
+        RaceVoice_LiveTestButton();
     return -2;
 }
 
