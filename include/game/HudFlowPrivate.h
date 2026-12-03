@@ -1,11 +1,11 @@
 #ifndef GAME_HUDFLOWPRIVATE_H
 #define GAME_HUDFLOWPRIVATE_H
 struct HudDeleteView { virtual ~HudDeleteView(); };
-struct HudChild { virtual void Destroy(); virtual void Stop(); };
+#include "game/types/clSceneInterface.h"
 struct HudRoot {
     HudRoot(); ~HudRoot();
     void *vptr; int pad_4; void *hostVptr; int pad_C;
-    int state; HudChild *child;
+    int state; clSceneInterface *child;
 };
 struct HudEnterView {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
@@ -24,7 +24,7 @@ int ClSound_GetBgmVolume();
 void clStream_setVolume(int,int);
 void FlashFx_FadeOut(void *); void FlashFx_Show(void *); void FlashFx_Hide(void *); void FlashFx_Restart(void *);
 void *ItemDisplay_GetOrCreate(); void ItemDisplay_Stop(void *);
-HudChild *clCSSceneAccolade_Create(); HudChild *clCSSceneGetTitle_Create(); HudChild *clCSSceneCoinMilage_Create(); HudChild *clCSSceneGetRace_Create(); HudChild *clRsContinueGP_Create(); HudChild *clCSSceneEnding_Create(int);
+clSceneInterface *clCSSceneAccolade_Create(); clSceneInterface *clCSSceneGetTitle_Create(); clSceneInterface *clCSSceneCoinMilage_Create(); clSceneInterface *clCSSceneGetRace_Create(); clSceneInterface *clRsContinueGP_Create(); clSceneInterface *clCSSceneEnding_Create(int);
 void SetTableVariant(int); unsigned char has_title_changed();
 void MemoryManager_TimedFree(void *);
 }

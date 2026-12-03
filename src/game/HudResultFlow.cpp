@@ -3,8 +3,8 @@
 #include "game/HudFlowPrivate.h"
 #include "game/types/clResultType01.h"
 extern "C" {
-HudChild *clCSSceneAccoladeTA_Create();
-HudChild *clRsContinueTA_Create();
+clSceneInterface *clCSSceneAccoladeTA_Create();
+clSceneInterface *clRsContinueTA_Create();
 void CalcEarnedCoins();
 }
 void clResultType01::Destroy() { delete this; }
@@ -37,7 +37,7 @@ void clResultType01::Enter(unsigned int state) {
             this->child=clRsContinueTA_Create(); break;
         case 6:
             if (clStream_IsPlaying(1)) clStream_stop(1);
-            RoundResult_Destroy(); this->child=(HudChild *)new clGameOver; break;
+            RoundResult_Destroy(); this->child=new clGameOver; break;
         default: this->child=0; break;
         }
     }
@@ -54,6 +54,6 @@ void clResultType01::Leave(unsigned int state) {
         case 6: this->state=-1; break;
         }
         if (this->state == -1 && clStream_IsPlaying(1)) clStream_stop(1);
-        if (this->child) { this->child->Stop(); this->child=0; }
+        if (this->child) { this->child->Destroy(); this->child=0; }
     }
 }
