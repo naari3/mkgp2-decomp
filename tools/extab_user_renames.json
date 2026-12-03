@@ -1496,45 +1496,9 @@
     "extab_BombItem_Update": "@etb_8000B704",
     "extabindex_BombItem_Update": "@eti_80023F9C"
   },
-  "src/game/SpriteSlot_SetRotationQuatFromVec.c": {
-    "@17": "@etb_8000B254",
-    "@18": "@eti_8002390C"
-  },
-  "src/game/SpriteSlot_SetPositionFromVec.c": {
-    "@17": "@etb_8000B264",
-    "@18": "@eti_80023924"
-  },
-  "src/game/SpriteSlot_Destroy.c": {
-    "@8": "@etb_8000B26C",
-    "@9": "@eti_80023930"
-  },
-  "src/game/SpriteSlot_SetJointScaleByName.c": {
-    "@10": "@etb_8000B22C",
-    "@11": "@eti_800238D0"
-  },
-  "src/game/SpriteSlot_SetJointVisibilityByName.c": {
-    "@13": "@etb_8000B234",
-    "@14": "@eti_800238DC"
-  },
-  "src/game/SpriteSlot_SetTransform.c": {
-    "extab_SpriteSlot_SetTransform": "@etb_8000B23C",
-    "extabindex_SpriteSlot_SetTransform": "@eti_800238E8"
-  },
-  "src/game/SpriteSlot_SetAnimFrameAndApplyScale.c": {
-    "extab_SpriteSlot_SetAnimFrameAndApplyScale": "@etb_8000B1FC",
-    "extabindex_SpriteSlot_SetAnimFrameAndApplyScale": "@eti_80023888"
-  },
   "src/game/SpriteSlot_Container_Free.c": {
     "@9": "@etb_8000B2EC",
     "@10": "@eti_800239C0"
-  },
-  "src/game/SpriteSlot_RegisterDraw.c": {
-    "@31": "@etb_8000B274",
-    "@32": "@eti_8002393C"
-  },
-  "src/game/SpriteSlot_SetMatrixSourceEnabled_WithReseed.c": {
-    "extab_SpriteSlot_SetMatrixSourceEnabled_WithReseed": "@etb_8000B224",
-    "extabindex_SpriteSlot_SetMatrixSourceEnabled_WithReseed": "@eti_800238C4"
   },
   "src/game/VSModeIntro.cpp": {
     "__RTTI__11clJobRunner": "clJobRunner_RTTI_806CF1B0",
@@ -1564,10 +1528,6 @@
     "@141": "@etb_80009F98",
     "@142": "@eti_800226C4",
     "@262": "@etb_8000A03C"
-  },
-  "src/game/SpriteSlot_TickAnim.c": {
-    "extab_SpriteSlot_TickAnim": "@etb_8000B284",
-    "extabindex_SpriteSlot_TickAnim": "@eti_80023954"
   },
   "src/game/BtMode_RenderFrame.c": {
     "extab_BtMode_RenderFrame": "@etb_80009A60",
