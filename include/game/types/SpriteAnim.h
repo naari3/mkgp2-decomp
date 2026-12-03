@@ -11,7 +11,7 @@ struct SpriteAnim {
     /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ int mode;
     /* 0x008 */ float time;
-    /* 0x00C */ float c[6];
+    /* 0x00C */ float c[6];  /* x, y, scaleX, scaleY, rotation, alpha */
     /* 0x024 */ const char *name;
     /* 0x028 */ struct SpriteAnimData *data;
 };
