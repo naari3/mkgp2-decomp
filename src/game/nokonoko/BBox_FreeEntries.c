@@ -7,15 +7,15 @@ typedef struct Owner {
     Link *head;
 } Owner;
 
-extern int lbl_806D1690;
+extern int g_bboxEntryCount;
 extern void MemoryManager_TimedFree(void *p);
 
-void fn_80189950(Owner *o) {
+void BBox_FreeEntries(Owner *o) {
     Link *l = o->head;
     while (l != 0) {
         Link *next = l->next;
         if (l != 0) {
-            lbl_806D1690--;
+            g_bboxEntryCount--;
             MemoryManager_TimedFree(l);
         }
         l = next;

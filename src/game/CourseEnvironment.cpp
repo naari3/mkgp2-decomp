@@ -340,7 +340,7 @@ void WarpDashMgr_GetOrCreate(int, unsigned char, bool, int);
 void *CourseVariantTableLookup();
 void ShadowAreaMgr_GetOrCreate(void *);
 extern void *CourseScene_Load_rodata_80324B10[][2];
-extern int lbl_806D1694, lbl_806D1690;
+extern int g_bboxNodeCount, g_bboxEntryCount;
 extern const char lbl_806D26AC[4];
 }
 void *operator new(size_t);
@@ -707,8 +707,8 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     if (self->secondaryModel) self->secondaryRenderer = new CERenderer(Archive_GetRootJObj(self->secondaryModel), 1);
     OSGetTime();
     DebugPrintf(lbl_806D26AC);
-    DebugPrintf(strings + 0x540, lbl_806D1694, lbl_806D1694 * 64);
-    DebugPrintf(strings + 0x55C, lbl_806D1690, lbl_806D1690 * 28);
+    DebugPrintf(strings + 0x540, g_bboxNodeCount, g_bboxNodeCount * 64);
+    DebugPrintf(strings + 0x55C, g_bboxEntryCount, g_bboxEntryCount * 28);
     DebugPrintf(strings + 0x578);
     PrintRendererStatistics(strings + 0x588, self, ShadowTree_GetJObjCount, 0x88);
     PrintRendererStatistics(strings + 0x5A4, self, ShadowTree_GetDObjCount, 0x18);

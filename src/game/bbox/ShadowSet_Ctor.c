@@ -2,10 +2,10 @@
 
 #include "game/types/BBox.h"
 
-extern int lbl_806D1694;
+extern int g_bboxNodeCount;
 
 BBox *__ct__9ShadowSetFv(BBox *box) {
-    lbl_806D1694++;
+    g_bboxNodeCount++;
     box->min.x = 0.0f;
     box->min.y = 0.0f;
     box->min.z = 0.0f;

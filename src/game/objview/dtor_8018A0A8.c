@@ -13,9 +13,9 @@ typedef struct OctNode {
 } OctNode;
 
 extern const float lbl_806D935C;
-extern int lbl_806D1690;
-extern int lbl_806D1694;
-extern void fn_80189950(OctNode *n);
+extern int g_bboxEntryCount;
+extern int g_bboxNodeCount;
+extern void BBox_FreeEntries(OctNode *n);
 extern void MemoryManager_TimedFree(void *p);
 extern OctNode *dtor_8018A0A8(OctNode *n, short flag);
 
@@ -27,7 +27,7 @@ static inline void Base_Dtor(OctNode *n) {
     n->f10 = lbl_806D935C;
     n->f14 = lbl_806D935C;
     n->f24 = lbl_806D935C;
-    lbl_806D1694--;
+    g_bboxNodeCount--;
 }
 
 static inline void Inner_Delete(OctNode *c) {
@@ -40,7 +40,7 @@ static inline void Inner_Delete(OctNode *c) {
             dtor_8018A0A8(c->c1, 1);
             c->c1 = 0;
         }
-        fn_80189950(c);
+        BBox_FreeEntries(c);
         Base_Dtor(c);
         MemoryManager_TimedFree(c);
     }
@@ -63,7 +63,7 @@ OctNode *dtor_8018A0A8(OctNode *n, short flag) {
         while (l != 0) {
             next = l->next;
             if (l != 0) {
-                lbl_806D1690--;
+                g_bboxEntryCount--;
                 MemoryManager_TimedFree(l);
             }
             l = next;

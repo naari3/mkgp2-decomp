@@ -2,13 +2,13 @@
 #include "src/game/bbox/nokobbox_private.h"
 extern Vec3 lbl_80495D48[8];
 extern const float lbl_806D9358;
-extern int lbl_806D1690;
+extern int g_bboxEntryCount;
 extern void *Alloc(unsigned int);
 extern void BBox_EnsureChild(BBox *, int);
 static inline ShadowEntry *NewEntry(FlagObject *jobj, FlagObject *dobj, Vec3 *pos, float radius) {
     ShadowEntry *l = (ShadowEntry *)Alloc(sizeof(ShadowEntry));
     if (l) {
-        lbl_806D1690++;
+        g_bboxEntryCount++;
         l->next = 0;
         l->dobj = dobj;
         l->pos.x = pos->x;
