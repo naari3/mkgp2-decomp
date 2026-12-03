@@ -382,7 +382,7 @@ void CourseEnvironment_RenderObjects_Timed(void *p);
 void Subsystem36c_DispatchPass2_Timed(void *p);
 void Subsystem36c_DispatchPass4_Timed(void *p);
 void AISystem_RenderAll(void *p, int flag);
-void fn_80208E2C(void *p);
+void CollisionMgr_Render(void *p);
 void NoopRenderHook_Pending_80064d28(void);
 void ItemObjectManager_Render(void);
 void DrawEffect_TickAndCull(void);
@@ -1081,7 +1081,7 @@ void clGameSingle::Draw()
         CourseEnvironment_RenderObjects_Timed(this->environment);
         Subsystem36c_DispatchPass2_Timed(this->environment);
         AISystem_RenderAll(this->ai, 1);
-        fn_80208E2C(this->coll);
+        CollisionMgr_Render(this->coll);
         NoopRenderHook_Pending_80064d28();
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();

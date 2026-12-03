@@ -195,7 +195,7 @@ extern "C" void DemoRace_Draw(DemoRace *s) {
             CourseEnvironment_RenderObjects_Timed(s->environment);
             Subsystem36c_DispatchPass2_Timed(s->environment);
             AISystem_RenderAll(s->ai, 1);
-            fn_80208E2C(s->collision);
+            CollisionMgr_Render(s->collision);
             NoopRenderHook_Pending_80064d28();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();

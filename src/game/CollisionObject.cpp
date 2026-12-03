@@ -2,26 +2,26 @@
 
 CollisionObject::~CollisionObject() {}
 
-extern "C" void fn_802091BC(CollisionObject *o, int type, int field2C) {
-    o->next = 0;
-    o->type = type;
-    o->field2C = field2C;
-    o->pos.x = 0.0f;
-    o->pos.y = 0.0f;
-    o->pos.z = 0.0f;
-    o->radius = 0.0f;
-    o->half.x = 0.0f;
-    o->half.y = 0.0f;
-    o->half.z = 0.0f;
-    o->rot.x = 0.0f;
-    o->rot.y = 0.0f;
-    o->rot.z = 0.0f;
+CollisionObject::CollisionObject(int type, int field2C) {
+    next = 0;
+    this->type = type;
+    this->field2C = field2C;
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    radius = 0.0f;
+    half.x = 0.0f;
+    half.y = 0.0f;
+    half.z = 0.0f;
+    rot.x = 0.0f;
+    rot.y = 0.0f;
+    rot.z = 0.0f;
     Vec zero = lbl_803C2808;
-    o->hit = 0;
-    o->depth = 0.0f;
-    o->normal = zero;
-    o->contact = zero;
-    o->other = 0;
+    hit = 0;
+    depth = 0.0f;
+    normal = zero;
+    contact = zero;
+    other = 0;
 }
 
 static inline CollisionObject **PtrCopy(CollisionObject **first, CollisionObject **last, CollisionObject **out) {
