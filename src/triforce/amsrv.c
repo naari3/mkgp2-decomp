@@ -3,7 +3,7 @@
 static NetLinkA LinkA;
 static NetLinkB LinkB;
 
-s32 fn_80290ED8(void) {
+s32 AmSrv_LinkARequest106(void) {
     NetLinkA* l = &LinkA;
     OSSemaphore* sem;
 
@@ -17,7 +17,7 @@ s32 fn_80290ED8(void) {
     l->result = 0;
     OSSignalSemaphore(sem);
     l->busy = 1;
-    l->result = fn_8028F45C();
+    l->result = NetSys_Request106();
     OSWaitSemaphore(sem);
     l->ready = 1;
     OSSignalSemaphore(sem);
@@ -52,7 +52,7 @@ s32 AmSrv_InitLinkB(u32* cfg) {
     return 0;
 }
 
-s32 fn_80291098(u8 ch) {
+s32 AmSrv_SetStateWords9And10(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
     u32* base = Net_GetResetState();
@@ -143,7 +143,7 @@ s32 AmSrv_ReadStateWord(u8 ch) {
     return 1;
 }
 
-s32 fn_802913CC(u8 ch) {
+s32 AmSrv_SetStateWord7(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
     u32* base = Net_GetResetState();
@@ -201,7 +201,7 @@ s32 AmSrv_SetMemBase(u8 ch) {
     return 1;
 }
 
-s32 fn_80291690(u8 ch) {
+s32 AmSrv_SetStateFlags_Cmd3(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
     u32* base = Net_GetResetState();
@@ -210,7 +210,7 @@ s32 fn_80291690(u8 ch) {
     return 1;
 }
 
-s32 fn_802916E4(u8 ch) {
+s32 AmSrv_SetStateFlags_Cmd2(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
     u32* base = Net_GetResetState();
