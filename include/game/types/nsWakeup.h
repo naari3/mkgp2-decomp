@@ -39,11 +39,7 @@ struct CardFrameTimer {
     CardFrameTimer() {}
     ~CardFrameTimer() {}
 };
-struct CardTextLine {
-    float x, y;
-    const char *format;
-    int font, r, g, b, a;
-};
+#include "game/types/CardTextLine.h"
 #include "game/types/BackupData.h"
 extern "C" {
 extern void *CardTaskObject_vtable_803FE8B8[], *__vt__Q28nsWakeup15clButtonChecker[];

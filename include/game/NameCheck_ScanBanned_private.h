@@ -9,9 +9,6 @@ typedef struct NameCharacterSets {
     const NameCode *second;
     int second_count;
 } NameCharacterSets;
-typedef struct NameDelimiterPair {
-    const char *open;
-    const char *close;
-} NameDelimiterPair;
+#include "game/types/NameDelimiterPair.h"
 
 #endif
