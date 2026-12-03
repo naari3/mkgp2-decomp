@@ -1780,6 +1780,12 @@ piece of the port's C++ ABI bridge) and from typed members.
     twice; non-const declaration, ternary, if/else all CSE or reshape),
     clMiyoshi::Update's last return (switch forms are one branch off:
     `beq; b` for the target's `bne`).
+  - Unused macros: `tools/prune_macros.py` removes `#define`s whose name
+    appears nowhere else in the unit's source and whose removal leaves the
+    object identical (a macro used from an included .inc stays; that is
+    how TornadoEffect.c's TE_PTR was kept). 34 macros in 16 sources went,
+    plus the nine unused byte-offset accessors of DrawEffectAccess.h
+    (F, I, U32, P, V, S8, U8, STATE, FINISHED; V_ and SLOT are still used).
 
 ### Who is on what (2026-12-01 15:12Z)
 

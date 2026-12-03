@@ -83,7 +83,6 @@ extern void fn_801B158C(void *driver, void *target);
 extern void fn_801B14B8(void *driver, void *target);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
 
-#define C8(o) (*(char *)(self + (o)))
 
 static inline void Dossun_Kick(ItemObject *self, DossunWork *w)
 {

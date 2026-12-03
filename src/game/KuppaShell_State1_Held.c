@@ -81,7 +81,6 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 extern float FAbs_FloatAsDouble(float x);
 extern void Vec2_RotateY(void *dst, void *src, float a);
 
-#define C8(o) (*(char *)(self + (o)))
 
 static inline void KuppaShell_StopRollSE(KuppaShellWork *w)
 {

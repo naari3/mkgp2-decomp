@@ -72,11 +72,8 @@ extern const float lbl_806D8D90;
 extern const float lbl_806D8D94;
 #define C8D94 1.0f
 extern const float lbl_806D8D98;
-#define C8D98 255.0f
 extern const float lbl_806D8D9C;
-#define C8D9C -1.0f
 extern const float lbl_806D8DA0;
-#define C8DA0 0.0333333351f
 extern const float lbl_806D8DA4;
 #define C8DA4 10.0f
 extern const float lbl_806D8DA8;

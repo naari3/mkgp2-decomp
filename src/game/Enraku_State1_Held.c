@@ -45,7 +45,6 @@ extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, int a);
 
-#define C8(o) (*(char *)(self + (o)))
 
 void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
 {

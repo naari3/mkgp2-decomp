@@ -39,9 +39,6 @@ extern const char lbl_806D2EEC[8];
 #define lbl_80311584 (lbl_803114D0 + 0xB4)
 #define lbl_80311598 (lbl_803114D0 + 0xC8)
 #define lbl_803115A4 (lbl_803114D0 + 0xD4)
-#define lbl_803115B0 (lbl_803114D0 + 0xE0)
-#define lbl_803115C0 (lbl_803114D0 + 0xF0)
-#define lbl_803115D8 (lbl_803114D0 + 0x108)
 
 #include "game/types/Sci2Port.h"
 
