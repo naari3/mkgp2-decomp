@@ -43,16 +43,7 @@ struct TextSprite {
 
 #include "game/types/FlowPanel.h"
 
-struct ChoicePanel {
-    char pad00[0x10];
-    int state;
-    int pad14;
-    int mode;
-    char pad1C[0x8C - 0x1C];
-    ChoicePanel(int a, int b, int c);
-    int Mode() { return state < 2 ? 2 : mode; }
-    unsigned char Closed() { return state == 6; }
-};
+#include "game/types/ChoicePanel.h"
 
 #include "game/types/ItemMsgWnd.h"
 

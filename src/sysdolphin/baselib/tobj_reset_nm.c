@@ -15,12 +15,12 @@
 
 #define FLT_EPSILON 1.00000001335e-10F
 
-extern f32 tobj_unk_f0;
-extern f32 tobj_unk_f1;
-extern int tobj_unk_flag;
-void fn_802BD6C0(void)
+extern f32 tobj_reflection_offset_u;
+extern f32 tobj_reflection_offset_v;
+extern int tobj_reflection_offset_on;
+void HSD_TObjClearReflectionOffset(void)
 {
-    tobj_unk_flag = 0;
-    tobj_unk_f1 = tobj_unk_f0 = 0.0F;
+    tobj_reflection_offset_on = 0;
+    tobj_reflection_offset_v = tobj_reflection_offset_u = 0.0F;
 }
 

@@ -10,7 +10,7 @@ extern const float lbl_806D48B8;
 extern const float lbl_806D48BC;
 extern const float lbl_806D48C0;
 
-void fn_800A51C4(RaceContextSlot *slot)
+void RaceContextSlot_Init(RaceContextSlot *slot)
 {
     slot->type = -1;
     slot->id = -1;

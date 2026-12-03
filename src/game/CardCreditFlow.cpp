@@ -174,7 +174,7 @@ void clMnCardRenew::Update() {
         } break;
     case 3:
         if(this->text->state==0) {
-            if(!this->choice) this->choice=new CardChoice(0,0,5);
+            if(!this->choice) this->choice=new ChoicePanel(0,0,5);
             this->fader.p->Set(0,30,30); this->state=4;
         } break;
     case 4:
@@ -187,7 +187,7 @@ void clMnCardRenew::Update() {
             if(CreditMgr_GetPlayState(0)==3) noCredit=1;
             else if(CreditMgr_GetCreditCount(this->slot)==0) noCredit=1; else noCredit=0;
             this->unavailable=noCredit; this->state=5;
-            if(!this->choice) this->choice=new CardChoice(0,0,5);
+            if(!this->choice) this->choice=new ChoicePanel(0,0,5);
             SpritePairOwner_FadeIn(this->mark);
         }
         DebugPrintf(strings+0x554,strings+0x564); break;
@@ -204,7 +204,7 @@ void clMnCardRenew::Update() {
         unsigned char done=0;
         if(this->list.p->entries.count<=0) done=1;
         if(this->choice) {
-            if((unsigned char)(this->choice->state==6)==1 && done==1) done=1; else done=0;
+            if(this->choice->Closed()==1 && done==1) done=1; else done=0;
         }
         if(done==1) { this->finishState=1; this->state=-1; }
         break;

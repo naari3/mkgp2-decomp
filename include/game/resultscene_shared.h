@@ -405,39 +405,10 @@ struct PtrVec : PtrVecMid {
     ~PtrVec() {}
 };
 
-struct ChoicePanel {
-    ChoicePanel(int mode, int active, int index);
-    ~ChoicePanel();
-    unsigned char active;
-    char pad1[3];
-    ResultBuf2 sprites;
-    int state;
-    int pad14;
-    int mode;
-    float ax;
-    float ay;
-    float bx;
-    float by;
-    int idxA;
-    int idxB;
-    int credits;
-    unsigned char creditOn;
-    unsigned char on;
-    unsigned char extra;
-    char pad3b;
-    int nextIdx;
-    int x40;
-    int x44;
-    int creditMgr;
-    unsigned char changed;
-    char pad4d[3];
-    ResultBuf1 bufs;
-    SpriteHolder h5c;
-    SpriteHolder h60;
-    SpriteHolder h64;
-    SpriteHolder h68;
-    float offs[4][2];
-};
+#define CHOICEPANEL_SPRITE_LIST ResultBuf2
+#define CHOICEPANEL_TEXT_LIST ResultBuf1
+#define CHOICEPANEL_PART SpriteHolder
+#include "game/types/ChoicePanel.h"
 
 
 
@@ -573,17 +544,10 @@ typedef struct {
 
 
 
-typedef struct {
-    unsigned char active;
-    char pad1[0x10 - 1];
-    int ready;
-    int cur;
-    int next;
-} Obj80161888;
 
-int ChoicePanel_Choose(Obj80161888 *o, int v, bool unused);
+int ChoicePanel_Choose(ChoicePanel *o, int v, bool unused);
 
-void ChoicePanel_Close(Obj80161888 *o);
+void ChoicePanel_Close(ChoicePanel *o);
 
 clSceneInterface *clCSSceneGetTitle_Create(void) ;
 
@@ -696,7 +660,7 @@ static inline void PopupText_SetCol(PopupText *t, unsigned int c) {
 }
 
 #define POPUP_SPR(o, i) ((PopupSprite *)*PtrVec_At(&(o)->sprites, (i)))
-#define POPUP_TXT(o, i) ((PopupText *)*PtrVec_At(&(o)->bufs, (i)))
+#define POPUP_TXT(o, i) ((PopupText *)*PtrVec_At(&(o)->labels, (i)))
 
 void ChoicePanel_RefreshLayout(ChoicePanel *o) ;
 
@@ -959,7 +923,7 @@ static inline bool RSInput_Pressed(InputState *in) {
 }
 
 static inline void *RSDetail_GetLabel(ChoicePanel *d, int index) {
-    return *PtrVec_At(&d->bufs, index);
+    return *PtrVec_At(&d->labels, index);
 }
 
 static inline void RSDetail_Layout(ChoicePanel *d) {
@@ -975,12 +939,12 @@ static inline void RSDetail_Layout(ChoicePanel *d) {
         float dy = (const volatile float &)d->offs[0][1];
         TexMgr_SetPos(label, x + dx, y + dy);
     }
-    TexMgr_SetPos(*PtrVec_At(&d->bufs, 1), d->ax + d->offs[1][0], d->ay + d->offs[1][1]);
-    TexMgr_SetPos(*PtrVec_At(&d->bufs, 2), d->bx + d->offs[2][0], d->by + d->offs[2][1]);
-    TexMgr_SetPos(*PtrVec_At(&d->bufs, 3), d->bx + d->offs[3][0], d->by + d->offs[3][1]);
+    TexMgr_SetPos(*PtrVec_At(&d->labels, 1), d->ax + d->offs[1][0], d->ay + d->offs[1][1]);
+    TexMgr_SetPos(*PtrVec_At(&d->labels, 2), d->bx + d->offs[2][0], d->by + d->offs[2][1]);
+    TexMgr_SetPos(*PtrVec_At(&d->labels, 3), d->bx + d->offs[3][0], d->by + d->offs[3][1]);
     {
         float k = lbl_806D8820;
-        PopupSprite_SetPos((PopupSprite *)d->h60.s, k * (d->bx - d->ax) + d->ax, k * (d->by - d->ay) + d->ay);
+        PopupSprite_SetPos((PopupSprite *)d->cursor.s, k * (d->bx - d->ax) + d->ax, k * (d->by - d->ay) + d->ay);
     }
 }
 
@@ -1020,9 +984,9 @@ static inline void RSSub_DeletePrompt(clCSPartsGetTitle *s) {
     }
 }
 
-void ChoicePanel_Close(Obj80161888 *o) ;
+void ChoicePanel_Close(ChoicePanel *o) ;
 
-int ChoicePanel_Choose(Obj80161888 *o, int v, bool unused) ;
+int ChoicePanel_Choose(ChoicePanel *o, int v, bool unused) ;
 }
 
 extern "C" {

@@ -54,17 +54,17 @@ extern void __DVDSetDmaCommand(u32 cmd);
 extern void AmRand_Seed(REG_ARGS1(u32 seed));
 extern void DIKey_Save(void);
 extern u32 AmRand_Range(u32, u32);
-extern void fn_80286314(u32, u32, u32);
-extern BOOL fn_80286570(void);
+extern void DIKey_Begin(u32, u32, u32);
+extern BOOL DIKey_SendStep(void);
 
 static void CommandChecker(DVDCommandBlock* block, DVDLowCallback cb);
 BOOL DI_DMA_Write_LowLevel(void* addr, u32 length, u32 offset, DVDLowCallback callback);
-static BOOL fn_80285EAC(DVDLowCallback callback);
-static BOOL fn_80285F48(u32 arg, DVDLowCallback callback);
-static BOOL fn_8028607C(u32, u32, u32, DVDLowCallback callback);
-static BOOL fn_80285FE8(void);
+static BOOL DI_SendInquiry(DVDLowCallback callback);
+static BOOL DI_SendCommandAB(u32 arg, DVDLowCallback callback);
+static BOOL DI_StartKeyExchange(u32, u32, u32, DVDLowCallback callback);
+static BOOL DI_ContinueKeyExchange(void);
 
-void fn_802857E0(REG_ARGS1(u32 seed)) { /* initialize.c passes 0; it stays in r3 */
+void DI_InitMediaBoardCommands(REG_ARGS1(u32 seed)) { /* initialize.c passes 0; it stays in r3 */
     AmRand_Seed(REG_ARGS1(seed));
     __DVDSetOptionalCommandChecker(CommandChecker);
     __DVDSetImmCommand(0x65);
@@ -86,13 +86,13 @@ static void CommandChecker(DVDCommandBlock* block, DVDLowCallback cb) {
                               block->offset + block->transferredSize, cb);
         break;
     case 0x67:
-        fn_80285F48(block->length, cb);
+        DI_SendCommandAB(block->length, cb);
         break;
     case 0x65:
-        fn_80285EAC(cb);
+        DI_SendInquiry(cb);
         break;
     case 0x68:
-        fn_8028607C(block->offset, block->length, block->currTransferSize, cb);
+        DI_StartKeyExchange(block->offset, block->length, block->currTransferSize, cb);
         break;
     }
 }
@@ -180,7 +180,7 @@ void __DVDInterruptHandler(__OSInterrupt interrupt, OSContext* context) {
     }
 
     if ((cause & 1)) {
-        if (fn_80285FE8()) {
+        if (DI_ContinueKeyExchange()) {
             return;
         }
     }
@@ -232,7 +232,7 @@ void DI_DMA_Read_LowLevel(void* addr, u32 length, u32 offset, DVDLowCallback cal
     LastCommandWasRead = TRUE;
     LastReadIssued = __OSGetSystemTime();
 
-    fn_8028625C(0xa8, offset / 4, length);
+    DI_WriteEncodedCommand(0xa8, offset / 4, length);
     __DIRegs[5] = (u32)addr;
     __DIRegs[6] = length;
     LastLength = length;
@@ -276,7 +276,7 @@ BOOL DVDLowInquiry(DVDDriveInfo* info, DVDLowCallback callback) {
 BOOL DI_DMA_Write_LowLevel(void* addr, u32 length, u32 offset, DVDLowCallback callback) {
     Callback = callback;
     StopAtNextInt = FALSE;
-    fn_8028625C(0xaa, offset / 4, length);
+    DI_WriteEncodedCommand(0xaa, offset / 4, length);
     __DIRegs[5] = (u32)addr;
     __DIRegs[6] = length;
     LastLength = length;
@@ -285,26 +285,26 @@ BOOL DI_DMA_Write_LowLevel(void* addr, u32 length, u32 offset, DVDLowCallback ca
     return TRUE;
 }
 
-static BOOL fn_80285EAC(DVDLowCallback callback) {
+static BOOL DI_SendInquiry(DVDLowCallback callback) {
     Callback = callback;
     StopAtNextInt = FALSE;
-    fn_8028625C(0x12, 0, 4);
+    DI_WriteEncodedCommand(0x12, 0, 4);
     __DIRegs[7] = 1;
     SetTimeoutAlarm(OSSecondsToTicks(30));
     return TRUE;
 }
 
-static BOOL fn_80285F48(u32 arg, DVDLowCallback callback) {
+static BOOL DI_SendCommandAB(u32 arg, DVDLowCallback callback) {
     Callback = callback;
     StopAtNextInt = FALSE;
-    fn_8028625C((arg << 8) | 0xab, 0, 4);
+    DI_WriteEncodedCommand((arg << 8) | 0xab, 0, 4);
     __DIRegs[7] = 1;
     SetTimeoutAlarm(OSSecondsToTicks(30));
     return TRUE;
 }
 
-static BOOL fn_80285FE8(void) {
-    if (!fn_80286570()) {
+static BOOL DI_ContinueKeyExchange(void) {
+    if (!DIKey_SendStep()) {
         return FALSE;
     }
     __DIRegs[7] = 1;
@@ -312,11 +312,11 @@ static BOOL fn_80285FE8(void) {
     return TRUE;
 }
 
-static BOOL fn_8028607C(u32 a, u32 b, u32 c, DVDLowCallback callback) {
+static BOOL DI_StartKeyExchange(u32 a, u32 b, u32 c, DVDLowCallback callback) {
     Callback = callback;
     StopAtNextInt = FALSE;
-    fn_80286314(a, b, c);
-    if (fn_80286570()) {
+    DIKey_Begin(a, b, c);
+    if (DIKey_SendStep()) {
         __DIRegs[7] = 1;
         SetTimeoutAlarm(OSSecondsToTicks(30));
     }

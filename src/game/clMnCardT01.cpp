@@ -2,16 +2,18 @@
 #define TEXTMANAGER_EXTERN_CTOR
 #include "game/types/clMnCardT01.h"
 #include "game/types/PlayerData.h"
+#include "game/types/Sprite.h"
 extern "C" void TweenI_Set(void *, int, int, int);
 
 #include "game/singleton.h"
-struct PanelText { TextManager *p; };
+/* One slot of a ChoicePanel list, as PtrVec_At returns it. */
+union PanelSlot { Sprite *sprite; TextManager *text; };
 struct BuyMode { int pad[2]; int light; };
 extern "C" {
 extern const float lbl_806DA7F0, lbl_806DA7F4, lbl_806DA7F8, lbl_806DA7FC;
 extern const int lbl_806DA848;
 BuyMode *PcbLink_GetInstance();
-PanelText *PtrVec_At(void *, int);
+PanelSlot *PtrVec_At(void *, int);
 
 void ChoicePanel_Choose(void *, int, int); void ChoicePanel_Close(void *);
 unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSaveAlt(int);
@@ -22,21 +24,21 @@ void *TextRenderer_GetInstance(); void TextRenderer_Draw(void *, void *, int);
 void ChoicePanel_Update(void *, int, int); void CoinCounter_Draw(void *);
 void FlowPanel_Update(void *, unsigned char); void SpritePairOwner_Tick(CoinPrompt *);
 }
-static inline void SetPanelTextPosition(TextManager *tm, float x, float y) {
-    tm->scaleX = x;
-    tm->scaleY = y;
+static inline void SetSpritePos(Sprite *s, float x, float y) {
+    s->x = x;
+    s->y = y;
 }
-static inline void PanelPosition(CardChoicePanel *p, float px, float py, float px2, float py2) {
-    p->x = px; p->y = py; p->x2 = px2; p->y2 = py2;
-    SetPanelTextPosition(PtrVec_At(p->pad + 4, 0)->p, p->x, p->y);
-    SetPanelTextPosition(PtrVec_At(p->pad + 4, 1)->p, p->x2, p->y2);
-    TexMgr_SetPos(PtrVec_At(p->group50, 0)->p, p->x + p->offset[0], p->y + p->offset[1]);
-    TexMgr_SetPos(PtrVec_At(p->group50, 1)->p, p->x + p->offset[2], p->y + p->offset[3]);
-    TexMgr_SetPos(PtrVec_At(p->group50, 2)->p, p->x2 + p->offset[4], p->y2 + p->offset[5]);
-    TexMgr_SetPos(PtrVec_At(p->group50, 3)->p, p->x2 + p->offset[6], p->y2 + p->offset[7]);
-    SetPanelTextPosition(p->center,
-        p->x + 0.5f * (p->x2 - p->x),
-        p->y + 0.5f * (p->y2 - p->y));
+static inline void PanelPosition(ChoicePanel *p, float px, float py, float px2, float py2) {
+    p->ax = px; p->ay = py; p->bx = px2; p->by = py2;
+    SetSpritePos(PtrVec_At(&p->sprites, 0)->sprite, p->ax, p->ay);
+    SetSpritePos(PtrVec_At(&p->sprites, 1)->sprite, p->bx, p->by);
+    TexMgr_SetPos(PtrVec_At(&p->labels, 0)->text, p->ax + p->offs[0][0], p->ay + p->offs[0][1]);
+    TexMgr_SetPos(PtrVec_At(&p->labels, 1)->text, p->ax + p->offs[1][0], p->ay + p->offs[1][1]);
+    TexMgr_SetPos(PtrVec_At(&p->labels, 2)->text, p->bx + p->offs[2][0], p->by + p->offs[2][1]);
+    TexMgr_SetPos(PtrVec_At(&p->labels, 3)->text, p->bx + p->offs[3][0], p->by + p->offs[3][1]);
+    SetSpritePos(p->cursor,
+        p->ax + 0.5f * (p->bx - p->ax),
+        p->ay + 0.5f * (p->by - p->ay));
 }
 static inline void BuyFadeTick(clIntCounter *f) { f->Step(); }
 static inline void StepSaveFade(clMnCardT01 *self, InputState *input) {
@@ -144,9 +146,7 @@ void clMnCardT01::Select() {
     InputState *input;
     unsigned char creditOnly;
     input = GetInput();
-    int result;
-    if (self->detail->state < 2) result = 2;
-    else result = self->detail->result;
+    int result = self->detail->Choice();
     bool ready = result == 0;
     int old = self->cursor;
     self->cursor += input->dir;
@@ -222,7 +222,7 @@ void clMnCardT01::Update() {
     switch (self->state) {
     case -1: break;
     case 0:
-        self->detail = new CardChoicePanel(0, 0, 4);
+        self->detail = new ChoicePanel(0, 0, 4);
         PanelPosition(self->detail, lbl_806DA7F0, lbl_806DA7F4, lbl_806DA7F8, lbl_806DA7F4);
         TweenI_Set(self->fader.p, 0, 30, 30); self->state = 1;
         break;

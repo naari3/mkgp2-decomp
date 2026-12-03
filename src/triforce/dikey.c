@@ -24,7 +24,11 @@ static u32 KeyPhase;
 
 static DIKey SavedKey;
 
-void fn_80286314(u32 cmd, u32 offset, u32 length) {
+/* Names follow the behaviour: DVD command 0x68 stores a new three-word key
+ * (DIKey_Begin) and DIKey_SendStep feeds it to the media board over several
+ * DI transfers mixed with random decoy words; DI_WriteEncodedCommand xors
+ * every command with the current key (0xA8 read, 0xAA write, 0x12 inquiry). */
+void DIKey_Begin(u32 cmd, u32 offset, u32 length) {
     NewKey0 = cmd;
     KeyDone0 = FALSE;
     KeyDone1 = FALSE;
@@ -64,7 +68,7 @@ static inline u16 DiffParity(int shift) {
     return (a << 8) + b;
 }
 
-static BOOL fn_80286340(BOOL done, u32 key, u16* check, u32* value) {
+static BOOL DIKey_NextWord(BOOL done, u32 key, u16* check, u32* value) {
     BOOL ret;
 
     if (done) {
@@ -87,7 +91,7 @@ static BOOL fn_80286340(BOOL done, u32 key, u16* check, u32* value) {
     return ret;
 }
 
-BOOL fn_80286570(void) {
+BOOL DIKey_SendStep(void) {
     u16 check0;
     u16 check1;
     u16 check2;
@@ -101,16 +105,16 @@ BOOL fn_80286570(void) {
     }
     if (KeyPhase) {
         KeyPhase ^= 1;
-        ret = fn_80286340(KeyDone0, NewKey0, &check0, &value0);
+        ret = DIKey_NextWord(KeyDone0, NewKey0, &check0, &value0);
         KeyDone0 = KeyDone0 || ret;
         __DIRegs[2] = (check0 << 16) | (value0 >> 16);
-        ret = fn_80286340(KeyDone1, NewKey1, &check1, &value1);
+        ret = DIKey_NextWord(KeyDone1, NewKey1, &check1, &value1);
         KeyDone1 = KeyDone1 || ret;
         __DIRegs[3] = (value0 << 16) | check1;
         __DIRegs[4] = value1;
     } else {
         KeyPhase ^= 1;
-        ret = fn_80286340(KeyDone2, NewKey2, &check2, &value2);
+        ret = DIKey_NextWord(KeyDone2, NewKey2, &check2, &value2);
         KeyDone2 = KeyDone2 || ret;
         __DIRegs[2] = (check2 << 16) | (value2 >> 16);
         __DIRegs[3] = value2 << 16;

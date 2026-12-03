@@ -69,7 +69,7 @@ void clRsContinueTask::Update() {
         break;
     case 8:
         if (this->list.p->entries.count <= 0) {
-            if ((unsigned char)(this->detail->state == 6) == 1) {
+            if (detail->Closed() == 1) {
                 this->finishState = 1;
                 this->state = -1;
             }

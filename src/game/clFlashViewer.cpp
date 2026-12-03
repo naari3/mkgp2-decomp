@@ -4,7 +4,7 @@
 #include "game/types/clJobRunner.h"
 
 extern "C" {
-void fn_8002CFB8(int, int, int, int);
+void Frame_SetClearColor(int, int, int, int);
 void SpriteAnim_SetFlag(BrowserSprite *, int);
 void Sprite_Destroy(BrowserSprite *, int);
 extern const float lbl_806DA034, lbl_806DA038;
@@ -20,7 +20,7 @@ struct clFlashViewer : clJobRunner {
     BrowserSprite *sprite;
 
     clFlashViewer() {
-        fn_8002CFB8(0, 0x8F, 0, 0);
+        Frame_SetClearColor(0, 0x8F, 0, 0);
         animation = 0;
         repeat = 0;
         sprite = (BrowserSprite *)new SpriteObj(0, 1, 0);

@@ -10,18 +10,7 @@
 
 #include "game/types/Sprite.h"
 
-/* Yes / no dialog (0x8C bytes, ctor ChoicePanel_ctor). */
-struct Dialog {
-    char pad00[0x10];
-    int phase;
-    int pad14;
-    int result;
-    char pad1C[0x39 - 0x1C];
-    unsigned char f39;
-    char pad3A[0x8C - 0x3A];
-    Dialog(int a, int b, int c);
-    int Result() { return phase < 2 ? 2 : result; }
-};
+#include "game/types/ChoicePanel.h"
 
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
@@ -73,11 +62,11 @@ unsigned char Sprite_AdvanceAnim(Sprite *sprite, float dt);
 void Sprite_SetAnimParam(Sprite *sprite, short id, short value);
 void Sprite_SetAnimTime(Sprite *sprite, float t);
 void Sprite_Destroy(Sprite *sprite, int del);
-void ChoicePanel_dtor(Dialog *dlg, int del);
-void ChoicePanel_Choose(Dialog *dlg, int a, int b);
-void ChoicePanel_Close(Dialog *dlg);
-void ChoicePanel_Update(Dialog *dlg, int dir, unsigned char edge);
-void ChoicePanel_Draw(Dialog *dlg);
+void ChoicePanel_dtor(ChoicePanel *dlg, int del);
+void ChoicePanel_Choose(ChoicePanel *dlg, int a, int b);
+void ChoicePanel_Close(ChoicePanel *dlg);
+void ChoicePanel_Update(ChoicePanel *dlg, int dir, unsigned char edge);
+void ChoicePanel_Draw(ChoicePanel *dlg);
 }
 
 struct clFlowEntryBT : clFlowProcess {
@@ -91,7 +80,7 @@ struct clFlowEntryBT : clFlowProcess {
     int state;
     Sprite *icon;
     Sprite *fade;
-    Dialog *dialog;
+    ChoicePanel *dialog;
     clFlowEntryBT();
     virtual ~clFlowEntryBT();
     virtual int Update();
@@ -178,7 +167,7 @@ int clFlowEntryBT::Update() {
                 int dir = 0;
                 unsigned char edge = 0;
                 if (finished) {
-                    if (dialog != 0 && dialog->phase == 6) {
+                    if (dialog != 0 && dialog->state == 6) {
                         ChoicePanel_dtor(dialog, 1);
                         dialog = 0;
                         active = 0;
@@ -203,10 +192,10 @@ int clFlowEntryBT::Update() {
                 if (dialog != 0) {
                     ChoicePanel_Update(dialog, dir, edge);
                     if (!finished) {
-                        if (dialog->Result() == 1) {
+                        if (dialog->Choice() == 1) {
                             ChoicePanel_Close(dialog);
                             finished = 1;
-                        } else if (dialog->Result() == 0) {
+                        } else if (dialog->Choice() == 0) {
                             ChoicePanel_Close(dialog);
                             finished = 1;
                             g_gameMode = 0;
@@ -220,11 +209,11 @@ int clFlowEntryBT::Update() {
                 SetRumbleMode(1, 1, 1);
                 active = 1;
                 finished = 0;
-                dialog = new Dialog(1, 0, 9);
-                dialog->f39 = 1;
+                dialog = new ChoicePanel(1, 0, 9);
+                dialog->showFrame = 1;
             }
         } else if (dialog != 0) {
-            if (dialog->phase == 6) {
+            if (dialog->state == 6) {
                 return st;
             }
             ChoicePanel_Update(dialog, 0, 0);

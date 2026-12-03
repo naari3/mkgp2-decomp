@@ -9,7 +9,7 @@ typedef struct JointOwner {
 
 extern void *Archive_GetCurrent(void *);
 extern void *HSD_ArchiveGetPublicAddress(void *archive, char *name);
-extern void *fn_802CFB68(void *symbol, void *root, void *jobj);
+extern void *HSD_JObjFindByJoint(void *symbol, void *root, void *jobj);
 
 void *ResolveJointByName(JointOwner *owner, char *name) {
     void *jobj;
@@ -26,7 +26,7 @@ void *ResolveJointByName(JointOwner *owner, char *name) {
     if (jobj == 0) {
         jobj = 0;
     }
-    result = fn_802CFB68(HSD_ArchiveGetPublicAddress(archive, name), **model->jobjDesc, jobj);
+    result = HSD_JObjFindByJoint(HSD_ArchiveGetPublicAddress(archive, name), **model->jobjDesc, jobj);
     if (result == owner->jobj) {
         return 0;
     }

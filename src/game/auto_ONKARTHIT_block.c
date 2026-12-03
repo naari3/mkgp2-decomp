@@ -244,8 +244,8 @@ extern void __throw();
 extern char *strcpy(char *, const char *);
 extern double cos(double x);
 extern double sin(double x);
-extern void fn_802BD6AC(float x, float y);
-extern void fn_802BD6C0();
+extern void HSD_TObjSetReflectionOffset(float x, float y);
+extern void HSD_TObjClearReflectionOffset();
 extern void HSD_FObjForceLinearInterp(int);
 extern void HSD_MtxGetRotation(void *, void *);
 extern float HSD_Randf(void);
@@ -2600,12 +2600,12 @@ void KartItem_RenderPipelinedWithEffects(KartItemRenderView *self) { /* 0x8004B9
         KartItem_DispatchEffectRenderByState(self->effectObj);
         KartDriver_RenderTimed(self->ownerDriver, 3, 1);
         if (self->effectStrength > 1) {
-            fn_802BD6AC(self->postFxParamU, self->postFxParamV);
+            HSD_TObjSetReflectionOffset(self->postFxParamU, self->postFxParamV);
         }
         KartDriver_RenderTimed(self->ownerDriver, 4, 1);
         KartItem_FlushPendingRender_v2(self->effectObj);
         if (self->effectStrength > 1) {
-            fn_802BD6C0();
+            HSD_TObjClearReflectionOffset();
         }
         KartItem_FlushRenderIfReady(self->effectObj);
         KartDriver_RenderTimed(self->ownerDriver, 2, 1);

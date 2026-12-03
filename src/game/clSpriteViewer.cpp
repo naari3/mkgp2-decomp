@@ -6,7 +6,7 @@
 #include "game/types/clJobRunner.h"
 
 extern "C" {
-void fn_8002CFB8(int, int, int, int);
+void Frame_SetClearColor(int, int, int, int);
 void SpriteAnim_SetFlag(BrowserSprite *, int);
 void Sprite_Destroy(BrowserSprite *, int);
 int SpriteAnim_Release(BrowserSprite *);
@@ -41,7 +41,7 @@ struct clSpriteViewer : clJobRunner {
     int repeat;
 
     clSpriteViewer() {
-        fn_8002CFB8(0x20, 0x60, 0x60, 0);
+        Frame_SetClearColor(0x20, 0x60, 0x60, 0);
         resource = 0;
         repeat = 0;
         lbl_806CFEA8[0] = resource;

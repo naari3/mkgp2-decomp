@@ -192,24 +192,10 @@ void StarItem_BoundToVictimTick(Item *item, StarWork *work)
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern float BuildOrientationFromYaw(float);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject();
-extern void GetSpawnPosition(Vec3 *, float, float, float);
 extern signed char ItemObject_GetGroundTypeAt();
-extern void Item_DecayVelocityScalar(Item *, float);
-extern void * KartDriver_GetKartRootMtx();
-extern void Mtx44_GetTranslation_RowMajor();
-extern void Vec3_Add_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
-extern void Vec3_Copy(Vec3 *, const Vec3 *);
-extern void Vec3_Subtract_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
 extern float Vec3_ToPitch();
 
 /* --- extern decls: sda21-referenced data --- */
-extern const float lbl_806D63F8;
-extern const float lbl_806D6430;
-extern const float lbl_806D6440;
-extern const float lbl_806D644C;
-extern const float lbl_806D6458;
 
 /* --- function index (1 fns, .text 0x800FDF24..0x800FE1EC) ---
  * [  0] 0x800FDF24 size:0x2C8   global StarItem_FallRecoveryTick
@@ -281,12 +267,9 @@ void StarItem_FallRecoveryTick(Item *item, StarWork *work)
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 unsigned char *DrawEffect_SpawnDirect();
-extern unsigned char FinalLapCoinJump_CheckActiveForObject();
-extern void GetSpawnPosition(Vec3 *, float, float, float);
 int ItemAlias_HitRemapLookup();
 int ItemCollision_Check();
 extern void ItemHit_Dispatch();
-extern signed char ItemObject_GetGroundTypeAt();
 extern void ItemTracker_AcquireLock();
 void *ItemTracker_GetTargetKart();
 extern void ItemTracker_ReleaseLock();
@@ -295,7 +278,6 @@ extern void Item_AccelClampVelocity(void *, float, float);
 int Item_AdvanceProjectileSimple(float, float, void *, void *);
 int Item_CheckWallCollision();
 extern void Item_ComputeYawRelativeApproach();
-extern void Item_DecayVelocityScalar(Item *, float);
 extern void Item_HomingScanAndSteer();
 extern void Item_InitLaunchFromKart(float, float, void *, void *);
 #ifdef __MWERKS__
@@ -304,23 +286,15 @@ extern void Item_RenderCharacterScaledFromJoint12();
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
 extern void Item_RenderCharacterScaledFromJoint12(void *item, const void *offset, const void *euler, int mode, float scale);
 #endif
-extern void Item_SpawnHitBurstParticles(void *, void *, int, float);
 extern void JointByName_GetWorldPosition();
 void *KartDriver_GetJointByIdx();
-extern void Mtx44_GetTranslation_RowMajor();
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional();
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, int, float);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();
-extern void SpriteSlot_SetScale(void *, float);
-extern void Vec3_Add_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
-extern void Vec3_Copy(Vec3 *, const Vec3 *);
 float Vec3_HorizontalMagnitude();
 extern void Vec3_Scale(float, void *, void *);
-extern void Vec3_Subtract_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
-extern float Vec3_ToPitch();
 float Vec3_ToYaw();
 extern void fn_801B129C();
 extern void fn_801B14B8();
@@ -330,11 +304,7 @@ extern void fn_801B1D5C();
 
 /* --- extern decls: sda21-referenced data --- */
 extern int g_ccClass;
-extern const float lbl_806D63F8;
 extern const float lbl_806D6424;
-extern const float lbl_806D6430;
-extern const float lbl_806D6450;
-extern const float lbl_806D6454;
 extern const float lbl_806D645C;
 extern const float lbl_806D6460;
 extern const float lbl_806D6464;
@@ -551,25 +521,17 @@ void StarItem_FlightAndLockOnTick(Item *item, StarWork *work)
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern float AngleStepTowards_Shortest(float, float, float);
-extern float BuildOrientationFromYaw(float);
-extern void GetSpawnPosition(Vec3 *, float, float, float);
 extern void ItemObject_DecrementCategoryBudget(Item *);
 extern int Item_AdvanceTetherToJoint13(float, float, float, Item *, float *);
-extern void Item_DecayVelocityScalar(Item *, float);
 extern int Item_OrbitAnchorKart(Item *, Vec3 *, unsigned int, float, float);
 extern void SpriteSlot_Container_Free(Item *);
 extern void SpriteSlot_InitNonLoop(void *, int);
 extern void SpriteSlot_SetTransform(void *, Vec3 *, Vec3 *, float);
-extern void Vec3_Add_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
-extern void Vec3_Subtract_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
 
 /* --- extern decls: sda21-referenced data --- */
-extern const float lbl_806D63F8;
 extern const float lbl_806D6420;
-extern const float lbl_806D6424;
 extern const float lbl_806D6428;
 extern const float lbl_806D642C;
-extern const float lbl_806D6430;
 extern const float lbl_806D6434;
 extern const float lbl_806D6438;
 extern const float lbl_806D643C;

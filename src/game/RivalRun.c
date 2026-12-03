@@ -829,8 +829,6 @@ extern unsigned int g_lakituStartAnimDone;
 extern unsigned int g_raceEnded;
 extern unsigned int g_raceTimeRemaining;
 extern unsigned int g_weatherSystem;
-extern void *lbl_806D109C;
-extern void *g_itemBoxManager;
 extern unsigned int lbl_806D1290;
 extern unsigned int lbl_806D7380;
 extern const float lbl_806D7384;
@@ -971,16 +969,11 @@ C_REGION_BEGIN
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 #ifdef __MWERKS__
-extern void CarObject_ApplyInput(void *car, float steer, float accel, float brake, unsigned char started);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
 #endif
-extern void CarObject_FrameUpdate(void *car, int flag);
-extern void *CarObject_GetRenderObj(void *car);
 extern unsigned char CarObject_IsAirborne(void *car);
-extern unsigned char IsRaceStarted(void);
 extern void ItemEffectBus_OrMask(void *bus, unsigned long long mask);
-extern float *KartDriver_GetKartRootMtx(void *render);
 extern float KartItem_GetCurrentSpeedWithBonus(void *car);
 extern void KartItem_TryArmBoostOnLanding(void *, int);
 extern void RivalRun_RivalTactics(RRRivalAI *self);
@@ -998,8 +991,6 @@ extern float RivalRun_RivalAIUpdate_data_806CF614;
 extern float RivalRun_RivalAIUpdate_data_806CF618;
 extern float RivalRun_RivalAIUpdate_data_806CF61C;
 extern float RivalRun_RivalAIUpdate_data_806CF620;
-extern const float lbl_806D7384;
-extern const float lbl_806D738C;
 extern const float lbl_806D7398;
 extern const float lbl_806D739C;
 
@@ -1111,12 +1102,9 @@ void RivalRun_RivalAIUpdate(RRRivalAI *self) {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern float Vec3_Dot(const RRVec3 *a, const RRVec3 *b);
-extern void Vec3_Normalize(const RRVec3 *v, RRVec3 *out);
 extern float PSVECSquareMag(const RRVec3 *v);
 
 /* --- extern decls: sda21-referenced data --- */
-extern const float lbl_806D738C;
 extern unsigned int lbl_806D73A0;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
@@ -1302,10 +1290,7 @@ void RivalRun_UpdatePathFollower(RRPathFollower *pf, const RRVec3 *pos) {
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern unsigned char CarObject_ApplyDriftBoost(void *car, int kind, float amount);
-extern void *CarObject_GetRenderObj(void *car);
 extern void *GetRaceContextPtr(void);
-extern unsigned char IsRaceStarted(void);
-extern float *KartDriver_GetKartRootMtx(void *render);
 extern void KartItem_CancelAndQueueDefault(void *render);
 extern void KartItem_CancelIfNotForced(void *render);
 extern unsigned char KartMovement_EquipItem(void *render, int item);
@@ -1314,13 +1299,8 @@ extern char *RaceContextSlot_GetIfAlive(void *ctx, int slot);
 extern unsigned char RenderObj_UseItem(void *render, int a, int b);
 float RivalRun_CalcPathDistance(RRPathFollower *f, RRVec3 *a, RRVec3 *b);
 extern unsigned char Terrain_RaycastWall(RRVec3 *from, RRVec3 *to, RRVec3 *hit, RRVec3 *nrm);
-extern float Vec3_Dot(const RRVec3 *a, const RRVec3 *b);
-extern void Vec3_Normalize(const RRVec3 *v, RRVec3 *out);
-extern void Vec3_Subtract(const RRVec3 *a, const RRVec3 *b, RRVec3 *out);
 
 /* --- extern decls: sda21-referenced data --- */
-extern unsigned int g_raceEnded;
-extern const float lbl_806D738C;
 extern const float lbl_806D73A4;
 extern const float lbl_806D73A8;
 extern const float lbl_806D73AC;
@@ -1561,14 +1541,9 @@ void RivalRun_RivalTactics(RRRivalAI *self) {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern float Vec3_Dot(const RRVec3 *a, const RRVec3 *b);
 extern float Vec3_Magnitude(const RRVec3 *v);
-extern void Vec3_Normalize(const RRVec3 *v, RRVec3 *out);
-extern void Vec3_Subtract(const RRVec3 *a, const RRVec3 *b, RRVec3 *out);
-extern float PSVECSquareMag(const RRVec3 *v);
 
 /* --- extern decls: sda21-referenced data --- */
-extern const float lbl_806D738C;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -1675,10 +1650,6 @@ extern void fn_80254134(void *, int);
 extern unsigned int g_courseData;
 extern unsigned int g_objCollChecker;
 extern unsigned int g_raceCamera;
-extern unsigned int g_weatherSystem;
-extern void *lbl_806D109C;
-extern void *g_drawManager;
-extern void *g_itemBoxManager;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -1792,7 +1763,6 @@ C_REGION_BEGIN
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void *CarObject_GetRenderObj(void *car);
 extern float *CarObject_GetTransformMatrix(void *car);
 extern void CarObject_SetPosition(void *car, void *pos);
 extern int CourseData_GetDefaultPathKey_Safe(void);
@@ -1812,14 +1782,10 @@ extern int MiniGame_GetTimerValue(void);
 extern void PreloadEffectResources(int id);
 extern void PreloadItemResources(int id);
 extern void ProcessSystemTick(int arg);
-extern void RankingTable_Init(void *);
 extern int HSD_LObjLoadDesc(void *desc);
 extern void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 extern void Scene3D_SetupProjection(void *scene, float a, float b);
-extern void SetActiveCamera(int, void *);
 extern void SetCourseScene3D(void *scene);
-extern void SetPlayerCarObject(void *);
-extern void SetResourceLoadingFlag(int);
 extern void SetReverseRoundFlag(int flag);
 extern void SoundChannels_ClearAll();
 extern void SoundDriver_GetOrCreate(int arg);
@@ -1829,17 +1795,9 @@ extern void TransitionEffect_GetOrCreate();
 extern unsigned int g_ccClass;
 extern unsigned int g_characterId;
 extern unsigned int g_kartStartSlot;
-extern unsigned int g_lakituStartAnimDone;
-extern unsigned int g_objCollChecker;
 extern unsigned int g_playerRenderObj;
-extern unsigned int g_raceCamera;
-extern unsigned int g_raceEnded;
-extern unsigned int g_raceTimeRemaining;
 extern unsigned int g_totalLaps;
-extern unsigned int g_weatherSystem;
 extern unsigned int lbl_806D12BC;
-extern unsigned int lbl_806D7388;
-extern const float lbl_806D738C;
 extern unsigned int lbl_806D73CC;
 extern unsigned int lbl_806D73D0;
 extern unsigned int lbl_806D73D8;

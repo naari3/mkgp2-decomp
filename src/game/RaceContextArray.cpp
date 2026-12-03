@@ -3,7 +3,7 @@
 
 extern "C" {
 void Unknown_DeleteIfFlag_800a5188(void*, short);
-void fn_800A51C4(void*);
+void RaceContextSlot_Init(void*);
 void __destroy_arr(void*, void (*)(void*, short), unsigned long, unsigned long);
 void __construct_array(void*, void (*)(void*), void (*)(void*, short), unsigned long, unsigned long);
 void MemoryManager_TimedFree(void*);

@@ -34,8 +34,8 @@ void BBox_Insert(ShadowSet *, JObj *, DObj *, Vec3f *, float);
 void BBox_Cull(ShadowSet *);
 void HSD_JObjClearFlags(JObj *, unsigned int);
 JObj *HSD_JObjAlloc(void);
-void fn_80175048(JObj *, JObj *, JObj *, unsigned char);
-extern int lbl_806D15E8;
+void ShadowTree_CloneJoint(JObj *, JObj *, JObj *, unsigned char);
+extern int g_shadowJObjCount;
 }
 
 struct Proxy {
@@ -66,8 +66,8 @@ struct Proxy {
                 this->jobj->flags &= ~0x100000;
             }
             this->jobj->child = HSD_JObjAlloc();
-            lbl_806D15E8++;
-            fn_80175048(orig, this->jobj->child, this->jobj, 1);
+            g_shadowJObjCount++;
+            ShadowTree_CloneJoint(orig, this->jobj->child, this->jobj, 1);
         }
     }
 };
@@ -277,7 +277,7 @@ Proxy::~Proxy() {
     if (orig) {
         ShadowTree_Free(jobj->child, 1);
         HSD_JObjUnref(jobj->child);
-        lbl_806D15E8--;
+        g_shadowJObjCount--;
         jobj->child = orig;
         jobj->flags = origFlags;
         orig = 0;

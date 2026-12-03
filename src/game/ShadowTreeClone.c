@@ -1,5 +1,5 @@
 #include "game/ShadowTree_private.h"
-void fn_80175048(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsigned char root) {
+void ShadowTree_CloneJoint(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsigned char root) {
     ShadowJointFields *s = (ShadowJointFields *)src;
     ShadowJointFields *d = (ShadowJointFields *)dst;
     if (!src || !dst || !parent) return;
@@ -17,7 +17,7 @@ void fn_80175048(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsigned char r
         HSD_DObj *prev = 0;
         while (p) {
             HSD_DObj *copy = HSD_DObjAlloc();
-            lbl_806D15EC++;
+            g_shadowDObjCount++;
             if (!prev) HSD_JObjAddDObj(dst, copy);
             else HSD_DObjInsertNext(prev, copy);
             copy->flags = p->flags;
@@ -32,13 +32,13 @@ void fn_80175048(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsigned char r
     if (src->flags & 0x1000) dst->child = src->child;
     else if (src->child) {
         dst->child = HSD_JObjAlloc();
-        lbl_806D15E8++;
-        fn_80175048(src->child, dst->child, dst, 0);
+        g_shadowJObjCount++;
+        ShadowTree_CloneJoint(src->child, dst->child, dst, 0);
     } else dst->child = 0;
     if (!root && src->next) {
         dst->next = HSD_JObjAlloc();
-        lbl_806D15E8++;
-        fn_80175048(src->next, dst->next, parent, 0);
+        g_shadowJObjCount++;
+        ShadowTree_CloneJoint(src->next, dst->next, parent, 0);
     } else dst->next = 0;
 }
 
