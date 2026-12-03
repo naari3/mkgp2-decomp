@@ -303,8 +303,8 @@ void clMnCardT01::Draw() {
 
 extern "C" {
 /* 8-aligned in the original: probably the first object of a TU */
-extern const char lbl_803BFCD8[36] = "\215\354\202\347\202\310\202\242\217\352\215\207\201A\215\241\211\361\203\214\201[\203X\202\305\212l\223\276\202\265\202\275";
-extern const char lbl_803BFCFC[36] = "\203}\203\212\203I\203R\203C\203\223\202\315\202\267\202\327\202\304\202\310\202\255\202\310\202\350\202\334\202\267\201B";
+extern const char lbl_803BFCD8[36] = "作らない場合、今回レースで獲得した";
+extern const char lbl_803BFCFC[36] = "マリオコインはすべてなくなります。";
 extern const char lbl_803BFD20[] = "If you do not have a card,";
 extern const char lbl_803BFD3C[] = "you will lose all MARIO COIN";
 extern const char lbl_803BFD5C[] = "received in this race.";

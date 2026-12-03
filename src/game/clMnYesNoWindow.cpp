@@ -1089,13 +1089,13 @@ void clMnYesNoWindow::Draw() {
 /* Uncalled pool-order member, as clLineManager::PrintLines (layout fakematch).
  * These are the original selector formats and inline helper RTTI names. */
 void clMnYesNoWindow::PrintPoolStrings() {
-    DebugPrintf("\201@\203R\203C\203\223\202\360%d\226\207");
-    DebugPrintf("\201@\203R\203C\203\223\202\360\202\240\202\306%d\226\207");
-    DebugPrintf("\201@%d00\211~");
-    DebugPrintf("\201@\202\240\202\306%d00\211~");
-    DebugPrintf("\201@ \223\374\202\352\202\304\202\255\202\276\202\263\202\242");
-    DebugPrintf("\201@Please insert");
-    DebugPrintf("\201@ %d coin(s)");
+    DebugPrintf("　コインを%d枚");
+    DebugPrintf("　コインをあと%d枚");
+    DebugPrintf("　%d00円");
+    DebugPrintf("　あと%d00円");
+    DebugPrintf("　 入れてください");
+    DebugPrintf("　Please insert");
+    DebugPrintf("　 %d coin(s)");
     DebugPrintf("clMnYesNoManager::free()\n");
     DebugPrintf("clMnYesNoManager::load()\n");
     DebugPrintf("clFloatCounter");

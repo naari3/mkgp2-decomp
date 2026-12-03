@@ -185,33 +185,33 @@ finish:
         if (isJapanese() == 1) {
             if (s->changed) {
                 LABEL(s, 0, "Please insert", lbl_806D8890);
-                COUNT_LABEL(s, "\201@\201@more %d coin(s)", lbl_806D88D8);
+                COUNT_LABEL(s, "　　more %d coin(s)", lbl_806D88D8);
             } else {
                 LABEL(s, 0, "Please insert", lbl_806D8890);
-                COUNT_LABEL(s, "\201@\201@\201@\201@\201@\201@ %d coin(s)", lbl_806D88D8);
+                COUNT_LABEL(s, "　　　　　　 %d coin(s)", lbl_806D88D8);
             }
         } else if (s->multiple) {
             if (s->changed) {
-                COUNT_LABEL(s, "\202\240\202\306%d00\211~", lbl_806D8890);
-                LABEL(s, 0, "\201@\201@\223\374\202\352\202\304\202\255\202\276\202\263\202\242", lbl_806D88D8);
+                COUNT_LABEL(s, "あと%d00円", lbl_806D8890);
+                LABEL(s, 0, "　　入れてください", lbl_806D88D8);
             } else {
                 COUNT_LABEL(s, lbl_806D88DC, lbl_806D8890);
-                LABEL(s, 0, "\201@\201@\223\374\202\352\202\304\202\255\202\276\202\263\202\242", lbl_806D88D8);
+                LABEL(s, 0, "　　入れてください", lbl_806D88D8);
             }
         } else {
             if (s->changed) {
-                COUNT_LABEL(s, "\203R\203C\203\223\202\360\202\240\202\306%d\226\207", lbl_806D8890);
-                LABEL(s, 0, "\201@\201@\223\374\202\352\202\304\202\255\202\276\202\263\202\242", lbl_806D88D8);
+                COUNT_LABEL(s, "コインをあと%d枚", lbl_806D8890);
+                LABEL(s, 0, "　　入れてください", lbl_806D88D8);
             } else {
-                COUNT_LABEL(s, "\203R\203C\203\223\202\360%d\226\207", lbl_806D8890);
-                LABEL(s, 0, "\201@\201@\223\374\202\352\202\304\202\255\202\276\202\263\202\242", lbl_806D88D8);
+                COUNT_LABEL(s, "コインを%d枚", lbl_806D8890);
+                LABEL(s, 0, "　　入れてください", lbl_806D88D8);
             }
         }
     } else {
         if (isJapanese() == 1) {
             if (s->credits < 0) {
                 LABEL(s, 0, "Step on gas pedal", lbl_806D8890);
-                LABEL(s, 0, "\201@\201@\201@\201@\201@\201@to start", lbl_806D88D8);
+                LABEL(s, 0, "　　　　　　to start", lbl_806D88D8);
             }
         } else {
             TEXTURE(s, 0, (const char *)GetTextureByIdAndLang(0x4f, -1), lbl_806D88E4);

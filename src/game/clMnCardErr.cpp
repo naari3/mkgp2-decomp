@@ -28,7 +28,7 @@ clMnCardErr::clMnCardErr(int id) : clMnTaskInterface(id) {
     texts[0].font = 1;
     if (isJapanese() == 0) {
         x = lbl_806DA830;
-        TexMgr_SetTexture(&texts[0], "\214W\210\365\202\360\214\304\202\361\202\305\202\255\202\276\202\263\202\242");
+        TexMgr_SetTexture(&texts[0], "係員を呼んでください");
     } else {
         x = lbl_806DA834;
         TexMgr_SetAlign(&texts[0], 1);
@@ -40,7 +40,7 @@ clMnCardErr::clMnCardErr(int id) : clMnTaskInterface(id) {
     if (g_cardErrorAction == 5) {
         if (isJapanese() == 0) {
             x = lbl_806DA838;
-            TexMgr_SetTexture(&texts[1], "\203J\201[\203h\202\252\202\240\202\350\202\334\202\271\202\361");
+            TexMgr_SetTexture(&texts[1], "カードがありません");
         } else {
             x = lbl_806DA834;
             TexMgr_SetAlign(&texts[1], 1);
@@ -51,11 +51,11 @@ clMnCardErr::clMnCardErr(int id) : clMnTaskInterface(id) {
     } else {
         if (isJapanese() == 0) {
             x = lbl_806DA830;
-            TexMgr_SetTexture(&texts[1], "\203G\203\211\201[\203R\201[\203h\201FE%02d", g_cardErrorCode);
+            TexMgr_SetTexture(&texts[1], "エラーコード：E%02d", g_cardErrorCode);
         } else {
             x = lbl_806DA834;
             TexMgr_SetAlign(&texts[1], 1);
-            TexMgr_SetTexture(&texts[1], "ERROR CODE\201FE%02d", g_cardErrorCode);
+            TexMgr_SetTexture(&texts[1], "ERROR CODE：E%02d", g_cardErrorCode);
             TexMgr_ApplyAlign(&texts[1]);
         }
         TexMgr_SetPos(&texts[1], x, lbl_806DA83C);
