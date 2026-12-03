@@ -17,6 +17,9 @@
 void *operator new(size_t);
 void operator delete(void *);
 
+/* The race world (clGameWorld) seen through its vtable: Destroy is the
+ * deleting destructor. A delete on a clGameWorld * here emits clGameWorld's
+ * weak destructor and a second null test, which the target does not have. */
 struct Scene {
     virtual void Destroy(int);
     virtual int Update();
