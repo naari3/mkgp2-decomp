@@ -21,7 +21,7 @@
     "PreloadResource",
     "SpriteHandle_ResetAll",
     "SpriteHandle_InitSystem",
-    "fn_801217E8",
+    "SpriteHandle_UpdateClipFlags",
     "dtor_80122120",
     "ResCtrl_IsOnScreen",
     "ResCtrl_Clear",

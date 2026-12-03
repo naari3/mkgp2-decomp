@@ -220,7 +220,7 @@ unsigned char PreloadResource(int id);
 void SpriteHandlePool_GC(void);
 void SpriteHandle_ResetAll(void);
 void SpriteHandle_InitSystem(void);
-void fn_801217E8(SpriteHandle *s);
+void SpriteHandle_UpdateClipFlags(SpriteHandle *s);
 int Stub_NoOp_80121c34(int x);
 unsigned char ResCtrl_IsOnScreen(ResCtrl *r);
 void ResCtrl_Clear(ResCtrl *r);
@@ -425,7 +425,7 @@ extern "C" void SpriteHandle_RecomputeCull(int h) {
         if (s->dirty) {
             int i;
             float maxY, maxX, minX, minY;
-            fn_801217E8(s);
+            SpriteHandle_UpdateClipFlags(s);
             minX = s->corner[0][0];
             minY = s->corner[0][1];
             maxX = minX;
@@ -849,7 +849,7 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
         h->blendType = 2;
         h->blendOp = a->blendOp;
     }
-    fn_801217E8(h);
+    SpriteHandle_UpdateClipFlags(h);
     if (h->tevMode != 2) {
         int slot0 = ResourceTable_GetSlotIndex(baseId);
         TEXDescriptor *d0 = TEXGetPaletteEntry(e->palette, slot0);
@@ -1130,7 +1130,7 @@ extern "C" void SpriteHandle_InitSystem(void) {
 }
 #pragma use_lmw_stmw reset
 
-extern "C" void fn_801217E8(SpriteHandle *s) {
+extern "C" void SpriteHandle_UpdateClipFlags(SpriteHandle *s) {
     float sx;
     float sy;
     int i;

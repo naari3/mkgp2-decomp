@@ -285,7 +285,7 @@ void SceneFog_Disable();
 void SceneFog_Apply();
 HSD_JObj *LinkedNode_GetField10_OrFallback(void *, HSD_JObj *);
 void ObjectChain_RenderInZRange(CourseEnvironmentView *, int, HSD_JObj *, void *, float, float);
-void fn_8023FF18(void *, int);
+void TaskBucket_DrawGroup(void *, int);
 void fn_8017AA80(void *);
 void *GetCourseScene3D();
 void *CObj_GetViewMatrix_Cached(void *);
@@ -295,7 +295,7 @@ void Object_DriveAnimMatrix(void *);
 void clNormal3D_Exec(void *);
 void ZoneVisibility_Update(void *);
 void fn_8017AC54(void *);
-unsigned char fn_8023FF90(void *, int);
+unsigned char TaskBucket_UpdateGroup(void *, int);
 void JObj_Show(void *, HSD_JObj *, int);
 void JObj_Hide(void *, HSD_JObj *, int);
 void Occluder_FreeAll();
@@ -401,7 +401,7 @@ void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
             if (s->references && s->model) {
                 HSD_JObj *joint = LinkedNode_GetField10_OrFallback(s->model, s->joint);
                 if (joint) ObjectChain_RenderInZRange(self, 0, joint, s->model, lbl_806D26A8, lbl_806D26A8);
-                fn_8023FF18(self->zoneManager, i);
+                TaskBucket_DrawGroup(self->zoneManager, i);
             }
         }
     }
@@ -475,7 +475,7 @@ void CourseEnvironment_UpdateAndCullZones(CourseEnvironmentView *self) {
             CourseZoneSlot *s = &self->slots[i];
             if (s->references) {
                 if (s->filename) {
-                    if (s->model && !fn_8023FF90(self->zoneManager, i)) clNormal3D_Exec(s->model);
+                    if (s->model && !TaskBucket_UpdateGroup(self->zoneManager, i)) clNormal3D_Exec(s->model);
                 } else if (s->joint) {
                     if (s->references == 100) JObj_Hide(self->models[0], s->joint, 0x10);
                     else if (s->references < 100) JObj_Show(self->models[0], s->joint, 0x10);
