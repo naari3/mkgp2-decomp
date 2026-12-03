@@ -447,10 +447,8 @@ static inline void BossKoopa_Draw(BossKoopa *self) {
     KoopaFireball_Draw(self->fireball);
 }
 
-struct ShotVec {
-    float x, y, z;
-    void Zero() { x = y = z = lbl_806D7150; }
-};
+#include "game/types/ShotVec.h"
+inline void ShotVec::Zero() { x = y = z = lbl_806D7150; }
 
 #include "game/types/clCGameCoinBase.h"
 
