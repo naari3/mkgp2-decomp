@@ -10,7 +10,7 @@
 extern "C" const unsigned int lbl_803C0300[22] = { 0x000008A9, 0x000008A9, 0x000008AA, 0x000008AB, 0x000008AC, 0x000008AD, 0x000008AE, 0x000008AF, 0x000008B0, 0x000008B1, 0x000008B2, 0x000008B3, 0x000008B4, 0x000008B5, 0x000008B6, 0x000008B7, 0x000008B8, 0x000008B9, 0x000008BA, 0x000008BB, 0x000008BC, 0x00001ADB };
 #pragma force_active reset
 extern "C" 
-FlowFaderF::FlowFaderF() : x(lbl_806DA880), y(lbl_806DA880), z(lbl_806DA880) {}
+clFloatCounter::clFloatCounter() : x(lbl_806DA880), y(lbl_806DA880), z(lbl_806DA880) {}
 
 extern "C" {
 extern const float lbl_806DA8C8;
@@ -43,11 +43,11 @@ struct clMnLabel : clMnTaskInterface {
     int cur;
     int prev;
     int layer;
-    VHolder<FlowFaderF> fade;
-    VHolder<FlowFaderF> slideOut;
-    VHolder<FlowFaderF> slideIn;
-    VHolder<FlowFaderF> scale;
-    FlowFaderF *bg;
+    VHolder<clFloatCounter> fade;
+    VHolder<clFloatCounter> slideOut;
+    VHolder<clFloatCounter> slideIn;
+    VHolder<clFloatCounter> scale;
+    clFloatCounter *bg;
     clMnLabel(int cur_, int layer_, int id);
     ~clMnLabel();
     virtual void Finish();
@@ -151,12 +151,12 @@ clMnLabel::~clMnLabel() {
 
 clMnLabel::clMnLabel(int cur_, int layer_, int id)
     : clMnTaskInterface(id), list(new SceneListImpl), cur(cur_), prev(cur_), layer(layer_),
-      fade(new FlowFaderF(lbl_806DA8CC)), slideOut(new FlowFaderF(lbl_806DA8CC)),
-      slideIn(new FlowFaderF(lbl_806DA8CC)), scale(new FlowFaderF(lbl_806DA8CC)) {
+      fade(new clFloatCounter(lbl_806DA8CC)), slideOut(new clFloatCounter(lbl_806DA8CC)),
+      slideIn(new clFloatCounter(lbl_806DA8CC)), scale(new clFloatCounter(lbl_806DA8CC)) {
     if (g_ccClass != 0) {
         PreloadResource(0x8C5);
     }
-    bg = new FlowFaderF[2];
+    bg = new clFloatCounter[2];
     Tween_Set(bg, 0x1E0, lbl_806DA904, lbl_806DA908);
     Tween_Set(bg + 1, 0x1E0, lbl_806DA90C, lbl_806DA904);
     Tween_Set(fade.p, 0x3C, lbl_806DA8C8, lbl_806DA900);

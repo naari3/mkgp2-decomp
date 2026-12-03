@@ -12,7 +12,7 @@ struct clFRnkDisp : clCDispInterface {
     int layer, phase, choice;
     ChoiceChild *child;
     ChoiceOther *other;
-    VHolder<FlowFaderF> fade, scale;
+    VHolder<clFloatCounter> fade, scale;
     ChoiceRender *render;
     int state, selected;
     float x, y, vx, vy;

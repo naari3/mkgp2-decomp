@@ -7,7 +7,7 @@ extern "C" void MemoryManager_TimedFree(void *p);
  * table, which mwld drops (zeros at 0x804E5290). */
 #include "game/types/clCounterInterface.h"
 
-/* Integer counter (FlowFaderI of game/FlowScene.h); its destructor is the
+/* Integer counter (clIntCounter of game/FlowScene.h); its destructor is the
  * key function, so this unit emits its table. FAKEMATCH: the base list,
  * table, record and name come out before clEzMenu's (class actions are a
  * stack); tools/data_order.json puts them after, as in the target. */

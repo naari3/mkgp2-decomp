@@ -7,8 +7,8 @@ struct GaugePulse {
     ~GaugePulse();
     int field04, layer;
     float x, y, scale;
-    VHolder<FlowFaderI> fade;
-    GaugePulse(int a, int b) : field04(a), layer(b), x(0.0f), y(0.0f), scale(1.0f), fade(new FlowFaderI) {
+    VHolder<clIntCounter> fade;
+    GaugePulse(int a, int b) : field04(a), layer(b), x(0.0f), y(0.0f), scale(1.0f), fade(new clIntCounter) {
         fade.p->Set(0, 255, 5);
     }
     void SetPosition(float px,float py) { x=px; y=py; }

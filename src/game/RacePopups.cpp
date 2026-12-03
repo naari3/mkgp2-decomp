@@ -18,8 +18,8 @@ void SpriteHandle_RecomputeCull(int sprite);
 void SpriteHandle_SetCornerAlpha(int sprite, unsigned char alpha);
 void SpriteHandle_SetPos(int sprite, float x, float y);
 void SpriteHandle_SetScale(int sprite, float sx, float sy);
-void TweenI_Set(FlowFader *fader, int a, int b, int c);
-int TweenI_GetValue(FlowFader *fader);
+void TweenI_Set(clCounterInterface *fader, int a, int b, int c);
+int TweenI_GetValue(clCounterInterface *fader);
 void PreloadResource(int id);
 void ReleaseResource(int id);
 }
@@ -28,8 +28,8 @@ void ReleaseResource(int id);
 
 #include "game/types/clStartNum.h"
 clStartGo::clStartGo(int layer_, int id_)
-    : clCTaskInterface(id_), layer(layer_), state(0), scale(new FlowFaderI), fade1(new FlowFaderI),
-      fade2(new FlowFaderI) {
+    : clCTaskInterface(id_), layer(layer_), state(0), scale(new clIntCounter), fade1(new clIntCounter),
+      fade2(new clIntCounter) {
     PreloadResource(0x13A6);
     TweenI_Set(scale.p, 0x1900, 0x6400, 10);
     {

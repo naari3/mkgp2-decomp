@@ -64,8 +64,8 @@ public:
     int sprites[6];
     int state;
     int value;
-    VHolder<FlowFaderF> slide;
-    VHolder<FlowFaderF> zoom;
+    VHolder<clFloatCounter> slide;
+    VHolder<clFloatCounter> zoom;
     clCoinDisp(int layer_);
     virtual ~clCoinDisp();
     virtual void Update();
@@ -76,8 +76,8 @@ public:
 
 /* Deferred code generation: definitions are in reverse address order. */
 clCoinDisp::clCoinDisp(int layer_)
-    : layer(layer_), state(-1), value(0), slide(new FlowFaderF(lbl_806DAE90)),
-      zoom(new FlowFaderF(lbl_806DAE90)) {
+    : layer(layer_), state(-1), value(0), slide(new clFloatCounter(lbl_806DAE90)),
+      zoom(new clFloatCounter(lbl_806DAE90)) {
     PreloadResource(0xB74);
     PreloadResource(0xB73);
     PreloadResource(0xBD4);

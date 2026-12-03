@@ -28,9 +28,9 @@ struct DigitPanel {
     void *sprites[10];
     int state;
     unsigned char variant;
-    VHolder<FlowFaderF> slide;
-    VHolder<FlowFaderI> reveal;
-    FlowFaderF *tweens;
+    VHolder<clFloatCounter> slide;
+    VHolder<clIntCounter> reveal;
+    clFloatCounter *tweens;
     float offset, scale, number;
     DigitPosition position;
     DigitPanel(int);
@@ -77,7 +77,7 @@ struct DigitHud : DigitHudBase {
     void *sprites[4];
     int state, mode;
     float offset,scale;
-    VHolder<FlowFaderF> slide;
+    VHolder<clFloatCounter> slide;
     int field30;
     DigitList list;
     DigitOwner main, others[5];

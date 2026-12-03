@@ -115,12 +115,20 @@ void MnTaskManager_Add(FlowSceneList *list, clMnTaskInterface *task, int mode);
 void MnTaskManager_KillAll(FlowSceneList *list);
 }
 
+/* The counters: clCounterInterface and its float / int children. A unit
+ * that sees another declaration of them (game/NamCamCounters.h) defines
+ * FLOWSCENE_NO_COUNTERS and gets only the names here. */
+#ifdef FLOWSCENE_NO_COUNTERS
+class clCounterInterface;
+class clFloatCounter;
+class clIntCounter;
+#else
 /* Fade helper owned by clMnCardT0Interface+0x14 (dtor dtor_801F2724). */
-struct FlowFader {
-    virtual ~FlowFader();
+struct clCounterInterface {
+    virtual ~clCounterInterface();
     short a;
     short b;
-    FlowFader() : a(0), b(0) {}
+    clCounterInterface() : a(0), b(0) {}
     void Step() {
         b++;
         short lim = a;
@@ -134,41 +142,42 @@ struct FlowFader {
 extern "C" const float lbl_806DA880;
 
 /* Fade helper variant with three floats (__vt__9clCGameKP __vt__14clFloatCounter). */
-struct FlowFaderF : FlowFader {
+struct clFloatCounter : clCounterInterface {
     float x;
     float y;
     float z;
-    FlowFaderF(float v) : x(v), y(v), z(v) {}
+    clFloatCounter(float v) : x(v), y(v), z(v) {}
 #ifdef GAME_FLOWFADERF_DEFAULT_CTOR_OUT_OF_LINE
-    FlowFaderF();
+    clFloatCounter();
 #else
-    FlowFaderF() : x(lbl_806DA880), y(lbl_806DA880), z(lbl_806DA880) {}
+    clFloatCounter() : x(lbl_806DA880), y(lbl_806DA880), z(lbl_806DA880) {}
 #endif
     virtual void _key2();
     float Value();                       /* Tween_GetValue */
     void Set(float from, float to, short dur); /* Tween_Set */
 };
 
-struct FlowFaderI : FlowFader {
+struct clIntCounter : clCounterInterface {
     int x;
     int y;
     int z;
 #ifdef GAME_FLOWFADERI_CTOR_OUT_OF_LINE
-    FlowFaderI();                        /* FlowFaderI_ctor */
+    clIntCounter();                        /* FlowFaderI_ctor */
 #else
-    FlowFaderI() : x(0), y(0), z(0) {}
+    clIntCounter() : x(0), y(0), z(0) {}
 #endif
     virtual void _key2();
     int Value();                         /* TweenI_GetValue */
     void Set(int from, int to, short dur); /* TweenI_Set */
 };
+#endif /* FLOWSCENE_NO_COUNTERS */
 
 /* Base of the card / continue flow scenes; ctor and the key destructor are
  * in game/clMnCardT0Interface.cpp. */
 struct clMnCardT0Interface : clMnTaskInterface {
     virtual ~clMnCardT0Interface();
     VHolder<FlowSceneList> list;
-    VHolder<FlowFaderI> fader;
+    VHolder<clIntCounter> fader;
     int state;
     int subState;
     int timer;

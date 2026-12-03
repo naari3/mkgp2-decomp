@@ -1,9 +1,9 @@
 #ifndef GAME_TYPES_TWEENI_H
 #define GAME_TYPES_TWEENI_H
 
-/* Declare before including (each user already does): FlowFader */
+/* Declare before including (each user already does): clCounterInterface */
 
-struct TweenI : FlowFader {
+struct TweenI : clCounterInterface {
     int from;
     int to;
     int rate;

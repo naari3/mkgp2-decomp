@@ -25,9 +25,9 @@ public:
     virtual void _pure() = 0;
     unsigned char visible;
     float x, y;
-    VHolder<FlowFaderI> fade;
-    VHolder<FlowFaderF> slide;
-    VHolder<FlowFaderF> scale;
+    VHolder<clIntCounter> fade;
+    VHolder<clFloatCounter> slide;
+    VHolder<clFloatCounter> scale;
 
     clFAllDisp();
     void Update();
@@ -74,7 +74,7 @@ clFAllDisp::~clFAllDisp() {
     ReleaseResource(0xC6F);
 }
 
-clFAllDisp::clFAllDisp() : visible(0), x(0.0f), y(0.0f), fade(new FlowFaderI), slide(new FlowFaderF(0.0f)), scale(new FlowFaderF(0.0f)) {
+clFAllDisp::clFAllDisp() : visible(0), x(0.0f), y(0.0f), fade(new clIntCounter), slide(new clFloatCounter(0.0f)), scale(new clFloatCounter(0.0f)) {
     PreloadResource(0xC6F);
     fade.p->Set(0, 0xFF, 15);
     slide.p->Set(0.0f, 32.0f, 15);

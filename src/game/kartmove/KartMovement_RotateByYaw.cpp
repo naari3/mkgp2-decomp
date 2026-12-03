@@ -63,8 +63,8 @@ extern "C" void KartMovement_RotateByYaw(MovementInit *k, float angle) {
     k->yaw += angle;
     Identity(&transform);
     RotateYaw(&transform, angle);
-    TransformVector(&k->v17c, &transform);
-    TransformVector(&k->v1f8, &transform);
+    TransformVector(&k->velocity, &transform);
+    TransformVector(&k->impulse, &transform);
     Multiply(&k->orientation, &transform);
     Multiply(&k->matrixD8, &transform);
 }

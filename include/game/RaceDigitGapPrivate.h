@@ -17,7 +17,7 @@ struct AdvanceCard : DigitHudBase {
     int layer;
     void *sprite;
     int state,enabled;
-    VHolder<FlowFaderF> slide,scale;
+    VHolder<clFloatCounter> slide,scale;
     AdvanceCard(int);
     virtual void Key();
 };

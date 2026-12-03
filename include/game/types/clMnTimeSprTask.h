@@ -9,15 +9,15 @@ struct clMnTimeLightsSpr : clMnTaskInterface {
     int layer;
     float x;
     float y;
-    VHolder<FlowFaderF> scale;
-    VHolder<FlowFaderI> fade;
+    VHolder<clFloatCounter> scale;
+    VHolder<clIntCounter> fade;
     void SetPos(float px, float py) {
         x = px;
         y = py;
     }
     clMnTimeLightsSpr(int idx, int layer_)
         : clMnTaskInterface(idx), active(0), layer(layer_), x(lbl_806DA880), y(lbl_806DA880),
-          scale(new FlowFaderF(lbl_806DA880)), fade(new FlowFaderI) {
+          scale(new clFloatCounter(lbl_806DA880)), fade(new clIntCounter) {
         if (idx < 0 || idx > 14) {
             index = 0;
         } else {
@@ -39,15 +39,15 @@ struct clMnTimeNumSpr : clMnTaskInterface {
     float x;
     float y;
     int seconds;
-    VHolder<FlowFaderF> scale;
-    VHolder<FlowFaderI> fade;
+    VHolder<clFloatCounter> scale;
+    VHolder<clIntCounter> fade;
     void SetPos(float px, float py) {
         x = px;
         y = py;
     }
     clMnTimeNumSpr(int id, int layer_, int secs)
         : clMnTaskInterface(id), layer(layer_), x(lbl_806DA880), y(lbl_806DA880), seconds(secs),
-          scale(new FlowFaderF(lbl_806DA880)), fade(new FlowFaderI) {
+          scale(new clFloatCounter(lbl_806DA880)), fade(new clIntCounter) {
         int i;
         int *res;
         if (secs < 0 || secs > 99) {
@@ -71,7 +71,7 @@ struct clMnTimeSprTask : clMnTaskInterface {
     int layer;
     float x;
     float y;
-    VHolder<FlowFaderI> fade;
+    VHolder<clIntCounter> fade;
     int timer;
     int field28;
     clMnTimeSprTask(int layer_, int id);

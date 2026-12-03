@@ -2,7 +2,7 @@
  * The "hit" message overlay of a race (0x800ABF58..0x800AC884), one unit:
  * HitMessageOverlay_Show / _FrameUpdate / _Destroy / _Init and the two
  * counters it fades with, clFloatCounter : clCounterInterface (the
- * FlowFaderF / FlowFader of game/FlowScene.h). Both destructors are inline,
+ * clFloatCounter / clCounterInterface of game/FlowScene.h). Both destructors are inline,
  * so their tables, records and names are weak/local data of this unit; the
  * other units that use the counters only reference them.
  *

@@ -5,9 +5,9 @@ struct clStartGo : clCTaskInterface {
     int layer;
     int state;
     int sprites[2];
-    VHolder<FlowFaderI> scale;
-    VHolder<FlowFaderI> fade1;
-    VHolder<FlowFaderI> fade2;
+    VHolder<clIntCounter> scale;
+    VHolder<clIntCounter> fade1;
+    VHolder<clIntCounter> fade2;
     clStartGo(int layer_, int id_);
     ~clStartGo();
     void Finish() { delete this; }
@@ -20,11 +20,11 @@ struct clStartNum : clCTaskInterface {
     int state;
     int sprites[3];
     int kind;
-    VHolder<FlowFaderI> fade;
-    VHolder<FlowFaderI> scale;
+    VHolder<clIntCounter> fade;
+    VHolder<clIntCounter> scale;
     clStartNum(int kind_, int layer_, int id_)
-        : clCTaskInterface(id_), layer(layer_), state(0), kind(kind_), fade(new FlowFaderI),
-          scale(new FlowFaderI) {
+        : clCTaskInterface(id_), layer(layer_), state(0), kind(kind_), fade(new clIntCounter),
+          scale(new clIntCounter) {
         if (kind > 3 && kind < 1) {
             kind = 3;
         }

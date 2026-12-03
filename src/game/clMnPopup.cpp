@@ -39,10 +39,10 @@ const char *MsgPopup_GetText(int msg, int line);
 int MsgPopup_GetBadge(int msg);
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 #include "game/types/tween_set_order.h"
-void Tween_Set(FlowFader *fader, int frames, float from, float to);
-void TweenI_Set(FlowFader *fader, int a, int b, int c);
-float Tween_GetValue(FlowFader *fader);
-int TweenI_GetValue(FlowFader *fader);
+void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
+void TweenI_Set(clCounterInterface *fader, int a, int b, int c);
+float Tween_GetValue(clCounterInterface *fader);
+int TweenI_GetValue(clCounterInterface *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
@@ -88,10 +88,10 @@ public:
     int msgId;
     int layer;
     int counter;
-    VHolder<FlowFaderI> fade;
-    VHolder<FlowFaderF> scaleX;
-    VHolder<FlowFaderF> scaleY;
-    VHolder<FlowFaderF> scale;
+    VHolder<clIntCounter> fade;
+    VHolder<clFloatCounter> scaleX;
+    VHolder<clFloatCounter> scaleY;
+    VHolder<clFloatCounter> scale;
     ResCtrl *ctrls;
     int state;
     float x;
@@ -1548,9 +1548,9 @@ extern "C" void clMnPopupManager_Draw(void) {
 }
 
 clMnPopup::clMnPopup(int msg, int layer_, int id)
-    : clMnTaskInterface(id), msgId(msg), layer(layer_), counter(0), fade(new FlowFaderI),
-      scaleX(new FlowFaderF(lbl_806DAADC)), scaleY(new FlowFaderF(lbl_806DAADC)),
-      scale(new FlowFaderF(lbl_806DAADC)), state(0), x(lbl_806DAADC), y(lbl_806DAADC),
+    : clMnTaskInterface(id), msgId(msg), layer(layer_), counter(0), fade(new clIntCounter),
+      scaleX(new clFloatCounter(lbl_806DAADC)), scaleY(new clFloatCounter(lbl_806DAADC)),
+      scale(new clFloatCounter(lbl_806DAADC)), state(0), x(lbl_806DAADC), y(lbl_806DAADC),
       badge(MsgPopup_GetBadge(msg)) {
     int i;
     TweenI_Set(fade.p, 0, 0x7F, 0xA);

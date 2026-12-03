@@ -3,8 +3,8 @@
 
 clCrsDisp::clCrsDisp(int unused, int layer_)
     : state(-1), layer(layer_), variant(0), resId(0), order(0), path(0), self(0), x(lbl_806DAF44),
-      y(lbl_806DAF44), scale(lbl_806DAF44), blink(new FlowFaderI), slide(new FlowFaderF(lbl_806DAF44)),
-      zoom(new FlowFaderF(lbl_806DAF44)) {
+      y(lbl_806DAF44), scale(lbl_806DAF44), blink(new clIntCounter), slide(new clFloatCounter(lbl_806DAF44)),
+      zoom(new clFloatCounter(lbl_806DAF44)) {
     zoom.p->Set(lbl_806DAF48, lbl_806DAF48, 1);
     order = new int[8];
     resId = 0xC0C;

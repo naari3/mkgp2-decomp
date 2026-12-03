@@ -111,7 +111,7 @@ static inline void SpawnSpark(FlowSceneList *l, int id, int layer, float x, floa
 extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void ResCtrl_Clear(ResCtrl *ctrl);
-float Tween_GetValue(FlowFader *fader);
+float Tween_GetValue(clCounterInterface *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
@@ -144,7 +144,7 @@ extern const float lbl_803C26AC[3];
 extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void ResCtrl_Clear(ResCtrl *ctrl);
-float Tween_GetValue(FlowFader *fader);
+float Tween_GetValue(clCounterInterface *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
@@ -235,7 +235,7 @@ static inline float TextRow(float row, float origin) {
 extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void ResCtrl_Clear(ResCtrl *ctrl);
-float Tween_GetValue(FlowFader *fader);
+float Tween_GetValue(clCounterInterface *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
@@ -262,7 +262,7 @@ extern const float lbl_803C26AC[3];
  */
 
 extern "C" {
-float Tween_GetValue(FlowFader *fader);
+float Tween_GetValue(clCounterInterface *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
@@ -336,7 +336,7 @@ static inline void DrawBackground(clMnSelYes *button) {
  */
 
 extern "C" {
-float Tween_GetValue(FlowFader *fader);
+float Tween_GetValue(clCounterInterface *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
@@ -377,7 +377,7 @@ extern const float lbl_803C2694[3];
  */
 
 extern "C" {
-float Tween_GetValue(FlowFader *fader);
+float Tween_GetValue(clCounterInterface *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
@@ -421,7 +421,7 @@ extern const float lbl_803C2694[3];
  */
 
 extern "C" {
-float Tween_GetValue(FlowFader *fader);
+float Tween_GetValue(clCounterInterface *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
@@ -464,7 +464,7 @@ extern const float lbl_803C2694[3];
  */
 
 extern "C" {
-float Tween_GetValue(FlowFader *fader);
+float Tween_GetValue(clCounterInterface *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
@@ -616,11 +616,11 @@ static inline void CloseButton(clMnYesNoInterface *b) {
 
 
 clMnYesNoInterface::clMnYesNoInterface(int kind_, bool flag, int layer_, int id)
-    : clMnTaskInterface(id), layer(layer_), kind(kind_), state(0), fade(new FlowFaderF(lbl_806DAB10)), x(lbl_806DAB10),
+    : clMnTaskInterface(id), layer(layer_), kind(kind_), state(0), fade(new clFloatCounter(lbl_806DAB10)), x(lbl_806DAB10),
       y(lbl_806DABA4), slideX(lbl_806DAB10), slideY(lbl_806DAB10), scale(lbl_806DAB20), scaleX(lbl_806DAB20),
-      scaleY(lbl_806DAB20), alpha(0xFF), selected(0), appear(new FlowFaderF(lbl_806DAB10)),
-      offX(new FlowFaderF(lbl_806DAB10)), offY(new FlowFaderF(lbl_806DAB10)), alphaF(new FlowFaderI),
-      pulse(new FlowFaderF(lbl_806DAB10)), zoomX(new FlowFaderF(lbl_806DAB10)), zoomY(new FlowFaderF(lbl_806DAB10)) {
+      scaleY(lbl_806DAB20), alpha(0xFF), selected(0), appear(new clFloatCounter(lbl_806DAB10)),
+      offX(new clFloatCounter(lbl_806DAB10)), offY(new clFloatCounter(lbl_806DAB10)), alphaF(new clIntCounter),
+      pulse(new clFloatCounter(lbl_806DAB10)), zoomX(new clFloatCounter(lbl_806DAB10)), zoomY(new clFloatCounter(lbl_806DAB10)) {
     PreloadResource(0x72F);
     PreloadResource(0x72E);
     if (flag) {
@@ -656,7 +656,7 @@ void clMnYesNoInterface::Animate() {
     bool sel = selected;
     slideX = Tween_GetValue(offX.p);
     slideY = Tween_GetValue(offY.p);
-    FlowFaderF *ap = appear.p;
+    clFloatCounter *ap = appear.p;
     float p = Tween_GetValue(pulse.p);
     float a = Tween_GetValue(ap);
     a *= p;

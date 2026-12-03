@@ -49,10 +49,10 @@ extern int lbl_803C01C4[15];
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void PreloadResource(int id);
 #include "game/types/tween_set_order.h"
-void Tween_Set(FlowFader *fader, int frames, float from, float to);
-void TweenI_Set(FlowFader *fader, int a, int b, int c);
-float Tween_GetValue(FlowFader *fader);
-int TweenI_GetValue(FlowFader *fader);
+void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
+void TweenI_Set(clCounterInterface *fader, int a, int b, int c);
+float Tween_GetValue(clCounterInterface *fader);
+int TweenI_GetValue(clCounterInterface *fader);
 extern float lbl_803C014C[15][2];
 extern float lbl_803C0228[2][2];
 void ResCtrl_Clear(ResCtrl *ctrl);
@@ -70,11 +70,11 @@ struct clMnPedalFontRight {
     float y;
     float mul;
     int counter;
-    VHolder<FlowFaderF> scale;
-    VHolder<FlowFaderI> fade;
+    VHolder<clFloatCounter> scale;
+    VHolder<clIntCounter> fade;
     clMnPedalFontRight(int type_, int layer_)
         : layer(layer_), field0C(0), x(lbl_806DA880), y(lbl_806DA880), counter(0),
-          scale(new FlowFaderF(lbl_806DA880)), fade(new FlowFaderI) {
+          scale(new clFloatCounter(lbl_806DA880)), fade(new clIntCounter) {
         if (type_ <= -1 || type_ >= 6) {
             type = 0;
         } else {
@@ -103,11 +103,11 @@ struct clMnPedalFontLeft {
     float y;
     float mul;
     int counter;
-    VHolder<FlowFaderF> scale;
-    VHolder<FlowFaderI> fade;
+    VHolder<clFloatCounter> scale;
+    VHolder<clIntCounter> fade;
     clMnPedalFontLeft(int type_, int layer_)
         : layer(layer_), field0C(0), x(lbl_806DA880), y(lbl_806DA880), counter(0),
-          scale(new FlowFaderF(lbl_806DA880)), fade(new FlowFaderI) {
+          scale(new clFloatCounter(lbl_806DA880)), fade(new clIntCounter) {
         if (type_ <= -1 || type_ >= 6) {
             type = 0;
         } else {
@@ -144,8 +144,8 @@ struct clMnPedalSprTask : clMnTaskInterface {
     int counter;
     VHolder<clMnPedalFontRight> partA;
     VHolder<clMnPedalFontLeft> partB;
-    VHolder<FlowFaderF> scale;
-    VHolder<FlowFaderI> fade;
+    VHolder<clFloatCounter> scale;
+    VHolder<clIntCounter> fade;
     int resId;
     clMnPedalSprTask(int type_, int layer_, int id);
     ~clMnPedalSprTask();

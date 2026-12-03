@@ -36,11 +36,11 @@ static inline void PanelPosition(CardChoicePanel *p, float px, float py, float p
         p->x + 0.5f * (p->x2 - p->x),
         p->y + 0.5f * (p->y2 - p->y));
 }
-static inline void BuyFadeTick(FlowFaderI *f) { f->Step(); }
+static inline void BuyFadeTick(clIntCounter *f) { f->Step(); }
 static inline void StepSaveFade(clMnCardT01 *self, InputState *input) {
-    FlowFaderI *f = (FlowFaderI *)self->fader.p;
+    clIntCounter *f = (clIntCounter *)self->fader.p;
     BuyFadeTick(f);
-    if (input->held == 1 || ((FlowFaderI *)self->fader.p)->Done()) {
+    if (input->held == 1 || ((clIntCounter *)self->fader.p)->Done()) {
         FlowPanel_Close(self->window.p);
         self->subState = 3;
     }
@@ -225,9 +225,9 @@ void clMnCardT01::Update() {
         TweenI_Set(self->fader.p, 0, 30, 30); self->state = 1;
         break;
     case 1: {
-        FlowFaderI *f = (FlowFaderI *)self->fader.p;
+        clIntCounter *f = (clIntCounter *)self->fader.p;
         BuyFadeTick(f);
-        if (((FlowFaderI *)self->fader.p)->Done()) {
+        if (((clIntCounter *)self->fader.p)->Done()) {
             int coins = CreditMgr_GetCoinCount(0, -1);
             if (self->coins != coins) self->timer = lbl_803BFF54[1] + 1;
             self->coins = coins;

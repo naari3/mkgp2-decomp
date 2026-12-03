@@ -3,7 +3,7 @@
 
 #include "game/types/HudPart.h"
 
-/* Declare before including (each user already does): FlowFaderF, VHolder, name */
+/* Declare before including (each user already does): clFloatCounter, VHolder, name */
 
 struct TitleNameHud : HudPart {
     int layer;
@@ -13,8 +13,8 @@ struct TitleNameHud : HudPart {
     int title;
     int pad_78;
     int pad_7C;
-    VHolder<FlowFaderF> slide;
-    VHolder<FlowFaderF> scale;
+    VHolder<clFloatCounter> slide;
+    VHolder<clFloatCounter> scale;
     char name[0x200];
     float xs[22];
     TitleNameHud(int layer_);
