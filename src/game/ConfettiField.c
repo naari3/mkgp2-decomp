@@ -42,7 +42,7 @@ extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 extern void PSMTXRotRad(Mtx m, char axis, float rad);
 extern float Vec3_Dot(const Vec3f *a, const Vec3f *b);
 extern double tan(double x);
-extern void *FUN_8003b120(unsigned long size);
+extern void *AllocArray(unsigned long size);
 extern void MemoryManager_Free(void *p);
 }
 
@@ -235,7 +235,7 @@ ConfettiField::ConfettiField() {
     spinSpeed = lbl_806D7890;
     swaySpeed = lbl_806D7894;
     fallSpeed = lbl_806D7898;
-    pieces = (Confetti *)FUN_8003b120(72 * sizeof(Confetti));
+    pieces = (Confetti *)AllocArray(72 * sizeof(Confetti));
     for (i = 0; i < 72; i++) {
         pieces[i].active = 0;
     }

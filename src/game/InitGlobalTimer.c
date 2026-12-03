@@ -11,7 +11,7 @@ extern MediaRange lbl_805AC2C0[4];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern int g_globalTimer;
-extern void *FUN_8003b120(int size);
+extern void *AllocArray(int size);
 
 void InitGlobalTimer(void) {
     int i;
@@ -21,7 +21,7 @@ void InitGlobalTimer(void) {
 
     for (i = 0; i < 6; i++) {
         g_mediaBuffers[i].busy = 0;
-        g_mediaBuffers[i].data = FUN_8003b120(0xA000);
+        g_mediaBuffers[i].data = AllocArray(0xA000);
     }
     addr = 0xE000;
     skip = g_backupData.cabinet - 1;

@@ -16,7 +16,7 @@
 #include "game/types/size_t.h"
 
 extern "C" {
-void *FUN_8003b120(unsigned int size);
+void *AllocArray(unsigned int size);
 void *memset(void *dst, int val, size_t n);
 void PSMTXIdentity(float m[3][4]);
 void AssocTree_FreeAll(void *tree, void *node);

@@ -13,7 +13,7 @@ public:
     float blinkT;
     int state;
     int rank;
-    unsigned char f28;
+    unsigned char noRecord;   /* fn_80169DF0 (card flag): skip the name entry */
     unsigned char ghostAppeared;
     float time;
     float f30;

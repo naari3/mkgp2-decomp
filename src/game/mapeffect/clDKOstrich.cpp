@@ -53,7 +53,7 @@ void DebugPrintf(const char *fmt, ...);
 void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 void MemoryManager_Free(void *);
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 }
 
 /* jobj.h inlines */
@@ -129,7 +129,7 @@ clDKOstrich::clDKOstrich() {
     model = new clNormal3D(sModel, 0);
     clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     zone = new Zone16A(sZone, 1);
-    birds = (Ostrich *)FUN_8003b120(0x40);
+    birds = (Ostrich *)AllocArray(0x40);
     const OstrichDesc *desc = sDescs;
     for (int i = 0; i < 2; ++i) {
         birds[i].joint = ResolveJointByName(model, desc[i].joint);

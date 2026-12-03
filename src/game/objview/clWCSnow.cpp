@@ -40,7 +40,7 @@ void ZoneList_dtor(void *, int);
 void MemoryManager_Free(void *);
 extern const float lbl_806D95F0;
 void clNormal3D_SetFlags(clNormal3D *, unsigned int, int);
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 }
 extern "C" const Vec3f lbl_8037DA90[2][5] = {
   {
@@ -80,7 +80,7 @@ clWCSnow::clWCSnow() {
     model = new clNormal3D(lbl_8037DB68, 1);
     clNormal3D_SetFlags(model, 0x40000000, 0);
     table = new PartTable(lbl_8037DA90, 2);
-    particles = (ViewParticle *)FUN_8003b120(50 * sizeof(ViewParticle));
+    particles = (ViewParticle *)AllocArray(50 * sizeof(ViewParticle));
     for (i = 0; i < 50; i++) {
         particles[i].active = 0;
     }

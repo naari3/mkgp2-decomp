@@ -31,8 +31,8 @@ void TireSprite_Load() {
             return;
         }
         n = (*palettes)->count;
-        *textures = FUN_8003b120(n << 5);
-        *tluts = FUN_8003b120(n * 0xC);
+        *textures = AllocArray(n << 5);
+        *tluts = AllocArray(n * 0xC);
         for (k = 0; k < n; k++) {
             if (TEXGetPaletteEntry(*palettes, k)->clut) {
                 TEXBindPaletteEntry_CI(*palettes, *textures, *tluts, 0, k);

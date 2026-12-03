@@ -51,7 +51,7 @@ extern void MemoryManager_Free(void *);
 extern void MemoryManager_TimedFree(void *);
 extern void DebugPrintf(const char *, ...);
 extern void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
-extern void *FUN_8003b120(int);
+extern void *AllocArray(int);
 }
 
 #include "game/types/size_t.h"
@@ -85,7 +85,7 @@ clDKBirdB::clDKBirdB() {
     DebugPrintf(" CreateMapEffect : clDKBirdB\n");
     model = new clNormal3D((void *)sModelName, 0);
     clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    markers = (Marker *)FUN_8003b120(sizeof(Marker) * 3);
+    markers = (Marker *)AllocArray(sizeof(Marker) * 3);
     markers[0].state = 0;
     markers[1].state = 0;
     markers[2].state = 0;

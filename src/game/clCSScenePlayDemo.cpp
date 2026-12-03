@@ -374,7 +374,7 @@ extern "C" LoaderInit163 *DemoRace_Init(LoaderInit163 *s, int index, int record)
     s->recording = record;
     ProcessSystemTick(0);
     DebugPrintf(demoSizeFormat, 43200);
-    s->inputs = (TraceInput163 *)FUN_8003b120(43200);
+    s->inputs = (TraceInput163 *)AllocArray(43200);
     memset(s->inputs, 0, 43200);
     if (!s->recording) {
         DVDFile163 file;

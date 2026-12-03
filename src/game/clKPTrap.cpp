@@ -9,7 +9,7 @@ extern char lbl_806D8CD8[7], lbl_806D8CE0[5];
 extern const float lbl_806D8D0C; /* 2.0f */
 void DebugPrintf(const char *, ...);
 int HSD_GetNbBits(unsigned int);
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 int sprintf(char *, const char *, ...);
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 GrowDObj *HSD_JObjGetDObj(HSD_JObj *);
@@ -162,7 +162,7 @@ clKPTrap::clKPTrap() {
     count=HSD_GetNbBits(mask);
     if (count==0) return;
     used=0;
-    entries=(GrowEntry *)FUN_8003b120(count*sizeof(GrowEntry));
+    entries=(GrowEntry *)AllocArray(count*sizeof(GrowEntry));
     /* The clear loop shares `bit` with the bit loop below: only a multi-def
      * counter keeps `li r29,0; mr r30,r29` for the entry offset
      * (regalloc_patterns 73). */
@@ -194,7 +194,7 @@ clKPTrap::clKPTrap() {
             void *pobj=GetJointPObj(a);
             e->faceCount=DList_CountFaces(pobj);
             if (e->faceCount) {
-                e->faces=(GrowFace *)FUN_8003b120(e->faceCount*0x34);
+                e->faces=(GrowFace *)AllocArray(e->faceCount*0x34);
                 int n=DList_GetWorldFaces(a,pobj,e->faces,e->faceCount);
                 if (n<e->faceCount) e->faceCount=n;
             }

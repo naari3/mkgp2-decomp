@@ -5,7 +5,7 @@
 
 extern "C" {
 extern const char lbl_803114D0[];
-void *FUN_8003b120(unsigned int size);
+void *AllocArray(unsigned int size);
 void MemoryManager_Free(void *ptr);
 void *memset(void *dst, int val, unsigned int n);
 void DebugPrintf(const char *fmt, ...);

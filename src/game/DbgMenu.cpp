@@ -170,7 +170,7 @@ extern void TEXLoadPalette_Retry(PaletteSet *set, char *name);
 extern PaletteEntry *TEXGetPaletteEntry(void *pal, int i);
 extern void TEXBindPaletteEntry_CI(void *pal, void *rgb, void *ci, int color, int i);
 extern void TEXBindPaletteEntry_RGB(void *pal, void *rgb, int i);
-extern void *FUN_8003b120(unsigned long size);
+extern void *AllocArray(unsigned long size);
 extern void ResCtrl_Clear(ResCtrl *r);
 extern int SpriteHandle_CreateDefault(ResCtrl *r, int type);
 extern void SpriteHandle_DrawOnce(ResCtrl *r, int type);
@@ -651,8 +651,8 @@ inline void PaletteSet::NextColor(void)
     if (set.pal != 0) {                                                                       \
         int i, rgbOffset, ciOffset;                                                           \
         set.count = set.pal->numDescriptors;                                                  \
-        set.rgb = (unsigned char *)FUN_8003b120(set.count << 5);                              \
-        set.ci = (unsigned char *)FUN_8003b120(set.count * 0xC);                              \
+        set.rgb = (unsigned char *)AllocArray(set.count << 5);                              \
+        set.ci = (unsigned char *)AllocArray(set.count * 0xC);                              \
         for (i = 0, ciOffset = 0, rgbOffset = 0; i < set.count;                               \
              ciOffset += 0xC, rgbOffset += 0x20, i++) {                                       \
             if (TEXGetPaletteEntry(set.pal, i)->ci != 0) {                                    \

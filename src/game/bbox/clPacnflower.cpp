@@ -5,7 +5,7 @@ extern int g_cupId;
 extern void *lbl_806CFBE0, *lbl_806CFBE4;
 void DebugPrintf(const char *, ...);
 void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
-void *FUN_8003b120(unsigned long);
+void *AllocArray(unsigned long);
 }
 /* This TU owns its rodata pool (0x803776C8..0x80377BC0); the ctor reaches
  * it through the section anchor, which is what puts the pool `lis` ahead of
@@ -133,7 +133,7 @@ clPacnflower::clPacnflower() {
     if (!resource || !pos || !rot || count == 0) return;
     model = new clNormal3D(resource,0);
     clNormal3D_SetScale(model,0.0f,0,1.0f,0.0f,0.0f);
-    frames = (ObjViewFrame *)FUN_8003b120(count * sizeof(ObjViewFrame));
+    frames = (ObjViewFrame *)AllocArray(count * sizeof(ObjViewFrame));
     for (int i=0; i<count; i++) {
         frames[i].active = 0;
         frames[i].time = 0.0f;

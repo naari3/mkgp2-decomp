@@ -1,5 +1,5 @@
 extern "C" {
-void *FUN_8003b120(int size);
+void *AllocArray(int size);
 void Object_SetJObjScaleXYZ(void *, float, float, float);
 void Object_SetJObjRotationY(void *, float);
 void clNormal3D_SetScale(void *, float, int, float, float, float);
@@ -61,7 +61,7 @@ BananaPositionData::BananaPositionData(int course) {
         count = 0;
         return;
     }
-    positions = (BananaPosition *)FUN_8003b120(count * sizeof(BananaPosition));
+    positions = (BananaPosition *)AllocArray(count * sizeof(BananaPosition));
     for (i = 0; i < count; i++) {
         positions[i].flags = 0;
         positions[i].pos[0] = spawn[i].pos[0];

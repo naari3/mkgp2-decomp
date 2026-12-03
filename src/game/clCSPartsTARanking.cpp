@@ -73,7 +73,7 @@ extern const float lbl_806D7B38;
 extern const float lbl_806D7B3C;
 extern const short RankPanel_80144430_rodata_80361D60[][2];
 void SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
-void *FUN_8003b120(unsigned long n);
+void *AllocArray(unsigned long n);
 void SharedPtr_Init(void *sp, void *p);
 void clCSPartsTARanking_Show(RankPanel *self);
 void Tween_ctor(Pair *p);

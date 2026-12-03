@@ -89,7 +89,7 @@ void Frame_UpdatePerFrameState(void);
 void MemoryManager_TimedFree(void *p);
 extern void CourseObjectManager_Init();
 extern void DrawManager_GetOrCreate();
-void *FUN_8003b120(int size);
+void *AllocArray(int size);
 extern void ItemObjectManager_Init();
 extern void KartDriver_Init(void *drv, int a, int kart, float (*mtx)[4], int slot, int b, int c);
 extern void KartDriver_New_Empty();
@@ -789,7 +789,7 @@ extern "C" List *LayerList_dtor(List *self, short flag);
 extern "C" {
 int CreditMgr_GetCreditCount(int);
 void CreditMgr_SetActiveSlot(int);
-void *FUN_8003b120(int);
+void *AllocArray(int);
 void SetLocalPcbRole(int);
 void SetResourceLoadingFlag(int);
 void SetSyncTarget(int);
@@ -863,7 +863,7 @@ struct NamCam {
     unsigned char loaded;
     void *buf;
 
-    NamCam() : active(0), loaded(0), buf(0) { buf = FUN_8003b120(0x4B000); }
+    NamCam() : active(0), loaded(0), buf(0) { buf = AllocArray(0x4B000); }
     void Stop() {
         if (GetVBlankFlag() && active) {
             active = 0;
@@ -1432,7 +1432,7 @@ public:
         active = 0;
         loaded = 0;
         buf = 0;
-        buf = FUN_8003b120(0x4B000);
+        buf = AllocArray(0x4B000);
     }
     void Stop() {
         if (GetVBlankFlag() && active) {

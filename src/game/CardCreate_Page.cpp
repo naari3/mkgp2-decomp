@@ -4595,7 +4595,7 @@ extern void *g_testModeSprite;
 void *Alloc(unsigned long size);
 void MemoryManager_Free(void *p);
 void MemoryManager_TimedFree(void *p);
-void *FUN_8003b120(int size);
+void *AllocArray(int size);
 unsigned char GetVBlankFlag(void);
 void NamCam_Init(void);
 void NamCam_End(void);
@@ -4618,7 +4618,7 @@ CameraImage()
 active = 0;
 loaded = 0;
 buf = 0;
-buf = FUN_8003b120(0x4B000);
+buf = AllocArray(0x4B000);
 }
 ~CameraImage()
 {

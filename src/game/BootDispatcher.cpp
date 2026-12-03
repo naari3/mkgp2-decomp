@@ -52,7 +52,7 @@ void ClStream_SetBus0Volume(unsigned char);
 void ClStream_SetBus1Volume(unsigned char);
 void Sci2Card_Singleton_GetOrCreate(int);
 void HSD_VISetBlack(int);
-void *FUN_8003b120(unsigned int);
+void *AllocArray(unsigned int);
 void TextRenderer_GetInstance();
 void StrPcb_BeginEffect(void *, int);
 void StrPcb_DrainInputBuffer(void *);
@@ -444,7 +444,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         BootDispatcher_bss_806D0FCC=640/lbl_806D0FD8->width+1;
         BootDispatcher_bss_806D0FD0=480/lbl_806D0FD8->height;
         BootDispatcher_bss_806D0FD4=BootDispatcher_bss_806D0FCC*BootDispatcher_bss_806D0FD0;
-        lbl_806D0FC8=(char *)FUN_8003b120(BootDispatcher_bss_806D0FD4);
+        lbl_806D0FC8=(char *)AllocArray(BootDispatcher_bss_806D0FD4);
         memset(lbl_806D0FC8,0,BootDispatcher_bss_806D0FD4);
     }
     TextRenderer_GetInstance();

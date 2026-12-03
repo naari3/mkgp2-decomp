@@ -56,7 +56,7 @@ extern void Matrix4_PreMultiplyRotZ(float a, Mtx44 *dst, Mtx44 *src);
 extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, Mtx44 *dst, Mtx44 *src);
 extern float BuildOrientationFromYaw(float yaw);
 extern void DrawEffect_Free(void *eff);
-extern Particle *FUN_8003b120(unsigned long size);
+extern Particle *AllocArray(unsigned long size);
 extern void MemoryManager_Free(void *p);
 extern float Rand_RangeFloat(float lo, float hi);
 extern float Rand_RangeFloatMax(float max);
@@ -193,7 +193,7 @@ void ParticleBurst_Update(DrawEffect *self)
     switch (self->state) {
     case 0:
         self->slot.active = 1;
-        self->target = (unsigned char *)FUN_8003b120(NUM_PARTICLES * sizeof(Particle));
+        self->target = (unsigned char *)AllocArray(NUM_PARTICLES * sizeof(Particle));
         for (i = 0; i < NUM_PARTICLES; i++) {
             late = i >= NUM_PARTICLES / 2;
             PARTICLES(self)[i].x = 320.0f;

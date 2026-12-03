@@ -20,16 +20,20 @@ void operator delete(void *p);
 
 #include "game/types/ModelPair.h"
 
+/* The kart object's vtable as the destructor uses it (slot 0x0C deletes);
+ * CarObject itself is declared without virtuals so that the PlayerCar
+ * constructor helper does not emit a vtable. */
+struct VObjSub {
+    virtual void Update();
+    virtual ~VObjSub();
+};
+
 struct VObj {
     virtual ~VObj();
     virtual unsigned char IsReady();
     virtual void Draw();
 };
 
-struct VObjSub {
-    virtual void Update();
-    virtual ~VObjSub();
-};
 
 struct HsdClassInfo {
     char pad[0x30];
@@ -41,30 +45,13 @@ struct HsdObj {
     HsdClassInfo *info;
     unsigned short ref;
 };
+struct HSD_LObj : HsdObj {};
 
-struct TimeTrialMode {
-    void **vt;
-    char pad4[4];
-    VObjSub *car;
-    void *lakitu;
-    void *env;
-    VObj *scene;
-    void *goalCam;
-    VObj *camera;
-    HsdObj *lights;
-    char pad24[4];
-    void *hud;
-    void *icons;
-    VObj *x30;
-    unsigned char x34;
-    char pad35[0x44 - 0x35];
-    VObj *x44;
-};
 
 
 #include "game/types/clJobRunner.h"
 extern "C" const float lbl_806D7070;
-struct CarObject; struct LakituStart; struct InputManager; struct clCamera; struct ChallengeGoalCamera; struct Camera; struct HUD; struct IconSet; struct MapWaterEffect; struct clCGameDKCoin;
+struct CarObject; struct LakituStart; struct InputManager; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HUD; struct IconSet; struct MapWaterEffect; struct clCGameDKCoin;
 struct clCGame : clJobRunner {
     float x4;
     clCGame() {
@@ -83,8 +70,8 @@ struct clCGameDK : clCGame {
     void *input;
     clCamera *scene;
     ChallengeGoalCamera *goalCam;
-    Camera *camera;
-    int renderTarget;
+    clShadow *shadow;
+    HSD_LObj *lights;
     int x24;
     HUD *hud;
     IconSet *icons;
@@ -127,7 +114,7 @@ void SoundChannels_ClearAll(void);
 void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
-int HSD_LObjLoadDesc(void *desc);
+HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void SetActiveCamera(int idx, void *camera);
 void ProcessSystemTick(int arg);
 void *GetRaceContextPtr(void);
@@ -237,8 +224,6 @@ extern const float lbl_806D70B8;
 extern float lbl_80495994[];
 extern float lbl_80495A94[];
 void Object_DtorWithGXSync(void *o, int flag);
-void TimeTrial_Render(TimeTrialMode *self);
-TimeTrialMode *TimeTrial_Destroy(TimeTrialMode *self, short flag);
 ModelPair *clCGameDKCoin_dtor(ModelPair *self, short flag);
 
 #pragma section R ".extab_user"
@@ -603,7 +588,7 @@ static inline void ObjUnref(HsdObj *o)
 #include "game/types/KartDriver.h"
 
 #include "game/types/InputManager.h"
-#include "game/types/Camera.h"
+#include "game/types/clShadow.h"
 #include "game/types/CarObject.h"
 static inline int GetChara() { return g_characterId; }
 struct PlayerCar : CarObject {
@@ -613,7 +598,8 @@ struct PlayerCar : CarObject {
 #include "game/types/LakituStart.h"
 #include "game/types/clCamera.h"
 #include "game/types/ChallengeGoalCamera.h"
-struct MapWaterEffect { char data[0x10]; MapWaterEffect(); };
+#include "game/types/clMapEffectParts.h"
+struct MapWaterEffect : clMapEffectParts { virtual ~MapWaterEffect(); char data[0xC]; MapWaterEffect(); };
 #include "game/types/HUD.h"
 #include "game/types/WeatherSystem.h"
 #include "game/types/clNormal3D.h"
@@ -843,10 +829,10 @@ clCGameDK::clCGameDK() {
     ItemObjectManager_Init();
     CourseObjectManager_Init();
     input = new InputManager;
-    renderTarget = HSD_LObjLoadDesc(GetCourseDataPtr());
-    camera = new Camera (lbl_806D70BC, lbl_806D706C, 0x100, 0x100, renderTarget);
-    SetActiveCamera(0, camera);
-    g_raceCamera = camera;
+    lights = HSD_LObjLoadDesc(GetCourseDataPtr());
+    shadow = new clShadow(lbl_806D70BC, lbl_806D706C, 0x100, 0x100, lights);
+    SetActiveCamera(0, shadow);
+    g_raceCamera = shadow;
     ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr());
     lbl_806D12BC = 0;
@@ -905,34 +891,33 @@ clCGameDK::clCGameDK() {
 
 clCGameDK::~clCGameDK()
 {
-        TimeTrialMode *self = (TimeTrialMode *)this;
         if (g_weatherSystem != 0) {
             WeatherSystem_Dtor(g_weatherSystem, 1);
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);
-        delete self->x44;
-        delete self->scene;
-        LakituStart_Dtor(self->lakitu, 1);
-        ChallengeGoalCamera_dtor(self->goalCam, 1);
-        delete self->x30;
+        delete shots;
+        delete scene;
+        LakituStart_Dtor(lakitu, 1);
+        ChallengeGoalCamera_dtor(goalCam, 1);
+        delete water;
         SetPlayerCarObject(0);
-        delete self->car;
+        delete (VObjSub *)car;
         g_raceCamera = 0;
-        if (self->camera != 0) {
-            delete self->camera;
+        if (shadow != 0) {
+            delete shadow;
         }
-        if (self->lights != 0) {
-            ObjUnref(self->lights);
+        if (lights != 0) {
+            ObjUnref(lights);
         }
-        CourseEnvironment_Dtor(self->env, 1);
-        void *icons = self->icons;
+        CourseEnvironment_Dtor(input, 1);
+        void *icons = this->icons;
         if (icons != 0) {
             SpriteHandle_ResetAll();
             __destroy_arr(icons, (void *)dtor_80082960, 0x58, 8);
             MemoryManager_TimedFree(icons);
         }
-        fn_80254134(self->hud, 1);
+        fn_80254134(hud, 1);
         NokoNoko_Shutdown();
         ItemObjectManager_Reset();
         VfxSlotMgr_Shutdown();
@@ -995,7 +980,7 @@ int clCGameDK::Update()
     Fog_UpdateFromCourseScene3D();
     LakituStart_UpdateCountdown(lakitu);
     CourseEnvironment_UpdateAndCullZones_Timed(this->input);
-    ((NkVObj *)water)->Update();
+    water->Update();
 
     mtx = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car));
     pos.x = mtx[0][3];
@@ -1124,37 +1109,36 @@ int clCGameDK::Update()
 
 void clCGameDK::Draw()
 {
-    TimeTrialMode *self = (TimeTrialMode *)this;
-    if (self->x34 == 0) {
+    if (x34 == 0) {
         return;
     }
-    if (self->scene->IsReady() == 1) {
+    if (scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_SetMaxClipZ(SINGLETON_INSTANCE(g_drawManager), lbl_806D7048);
         TransparentDraw_SortAndDispatch();
-        CObj_DebugVizPathFlush(self->scene);
+        CObj_DebugVizPathFlush(scene);
         SceneFog_Apply();
-        KartItem_RenderPipelinedWithEffects(self->car, 0);
-        Object_RenderJObjIfWithinRange(self->lakitu);
-        CourseEnvironment_RenderObjects_Timed(self->env);
+        KartItem_RenderPipelinedWithEffects(car, 0);
+        Object_RenderJObjIfWithinRange(lakitu);
+        CourseEnvironment_RenderObjects_Timed(input);
         NokoNoko_Render();
-        self->x44->Draw();
+        shots->Draw();
         clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
-        Subsystem36c_DispatchPass2_Timed(self->env);
+        Subsystem36c_DispatchPass2_Timed(input);
         ItemObjectManager_Render();
-        self->x30->Draw();
+        water->Draw();
         DrawEffect_TickAndCull();
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-        Subsystem36c_DispatchPass4_Timed(self->env);
+        Subsystem36c_DispatchPass4_Timed(input);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
-        HudManager_DrawMasked(self->hud, lbl_806DC1B0 | lbl_806DC190);
+        HudManager_DrawMasked(hud, lbl_806DC1B0 | lbl_806DC190);
         SpriteHandle_DrawSingleLayer(1);
-        self->scene->Draw();
+        scene->Render();
     }
-    HudManager_DrawMasked(self->hud, lbl_806DC1B8);
-    HudManager_DrawAll(self->hud);
+    HudManager_DrawMasked(hud, lbl_806DC1B8);
+    HudManager_DrawAll(hud);
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 1);
     HSD_StateInvalidate(0x7f);
 }

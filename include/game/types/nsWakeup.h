@@ -96,7 +96,7 @@ void NamCam_End();
 int NamCam_GetImageHandle(void **, int);
 int NamCam_LoadImage(void *, void *, void *);
 int NamCam_TickShutdownCountdown();
-void *FUN_8003b120(unsigned int);
+void *AllocArray(unsigned int);
 void TexMgr_Init(void *);
 void *TextRenderer_GetInstance();
 void TextRenderer_Draw(void *, TextManager *, int);

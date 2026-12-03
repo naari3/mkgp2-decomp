@@ -5,7 +5,7 @@
  */
 
 extern "C" {
-void *FUN_8003b120(unsigned int size);
+void *AllocArray(unsigned int size);
 void MemoryManager_Free(void *ptr);
 void *memset(void *dst, int val, unsigned int n);
 void *memcpy(void *dst, const void *src, unsigned int n);
@@ -251,10 +251,10 @@ Sci2Card::Sci2Card()
     m_rxBuf = 0;
     m_retry = 8;
     MemoryManager_Free(m_txBuf);
-    m_txBuf = (unsigned char *)FUN_8003b120(0x102);
+    m_txBuf = (unsigned char *)AllocArray(0x102);
     memset(m_txBuf, 0, 0x102);
     MemoryManager_Free(m_rxBuf);
-    m_rxBuf = (unsigned char *)FUN_8003b120(0x102);
+    m_rxBuf = (unsigned char *)AllocArray(0x102);
     memset(m_rxBuf, 0, 0x102);
     m_rxLen = 0;
     m_state = 0;
