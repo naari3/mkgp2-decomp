@@ -6308,48 +6308,20 @@ game/curveutil/Curve_SinArcPoint.c:
 	extabindex  start:0x80026B4C end:0x80026B58
 	.text       start:0x80181F18 end:0x8018201C
 
-game/mobjclass/AdjustColorMObj.c:
-	extab       start:0x80011B30 end:0x80011B48
-	extabindex  start:0x80026B58 end:0x80026B7C
-	.text       start:0x8018201C end:0x80182204
-
-game/mobjclass/JObjTree_SetAdjustColorAlpha.cpp:
-	extab       start:0x80011B48 end:0x80011B60
-	extabindex  start:0x80026B7C end:0x80026BA0
-	.text       start:0x80182204 end:0x801825C8
-
-game/mobjclass/MObjDefaultClass_Restore.c:
-	extab       start:0x80011B60 end:0x80011B68
-	extabindex  start:0x80026BA0 end:0x80026BAC
-	.text       start:0x801825C8 end:0x801825FC
-
-game/mobjclass/MObjDefaultClass_Override.c:
-	extab       start:0x80011B68 end:0x80011B70
-	extabindex  start:0x80026BAC end:0x80026BB8
-	.text       start:0x801825FC end:0x80182644
-
-game/mobjclass/fn_80182644.c:
-	.text       start:0x80182644 end:0x80182684
+game/mobjclass/AdjustColorMObj.cpp:
+	extab       start:0x80011B30 end:0x80011B70
+	extabindex  start:0x80026B58 end:0x80026BB8
+	.text       start:0x8018201C end:0x80182684
 
 game/mobjclass/MObjBuffer.cpp:
 	extab       start:0x80011B70 end:0x80011B90
 	extabindex  start:0x80026BB8 end:0x80026BE8
 	.text       start:0x80182684 end:0x80182A5C
 
-game/mobjclass/TObjTranslate.c:
-	extab       start:0x80011B90 end:0x80011B98
-	extabindex  start:0x80026BE8 end:0x80026BF4
-	.text       start:0x80182A5C end:0x80182AA4
-
-game/mobjclass/DObjsTranslate.c:
-	extab       start:0x80011B98 end:0x80011BA0
-	extabindex  start:0x80026BF4 end:0x80026C00
-	.text       start:0x80182AA4 end:0x80182B50
-
-game/mobjclass/JObjTree_TranslateTObjs.cpp:
-	extab       start:0x80011BA0 end:0x80011BB0
-	extabindex  start:0x80026C00 end:0x80026C18
-	.text       start:0x80182B50 end:0x80182ED0
+game/mobjclass/TObjTranslate.cpp:
+	extab       start:0x80011B90 end:0x80011BB0
+	extabindex  start:0x80026BE8 end:0x80026C18
+	.text       start:0x80182A5C end:0x80182ED0
 
 game/dlistutil/DList_Indices.c:
 	extab       start:0x80011BB0 end:0x80011BD8

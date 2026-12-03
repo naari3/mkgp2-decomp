@@ -1027,6 +1027,17 @@
     "__ct__10clModelMgrFPv": "fn_8017B1C0",
     "__nw__FUl": "Alloc"
   },
+  "src/game/mobjclass/MObjBuffer.cpp": {
+    "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
+    "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj"
+  },
+  "src/game/mobjclass/TObjTranslate.cpp": {
+    "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj"
+  },
+  "src/game/mobjclass/AdjustColorMObj.cpp": {
+    "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
+    "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj"
+  },
   "src/game/objtable/fn_80190660.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -1279,22 +1290,6 @@
   },
   "src/game/bbox/BBox_EnsureChild.cpp": {
     "__nw__FUl": "Alloc"
-  },
-  "src/game/mobjclass/JObjTree_SetAdjustColorAlpha.cpp": {
-    "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
-    "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj",
-    "SetMObjFlag__FP8HSD_MObjUc": "SetMObjFlag",
-    "SetJObjDObjsFlag__FP8HSD_JObjUc": "SetJObjDObjsFlag"
-  },
-  "src/game/mobjclass/MObjBuffer.cpp": {
-    "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
-    "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj"
-  },
-  "src/game/mobjclass/JObjTree_TranslateTObjs.cpp": {
-    "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj",
-    "TObjTranslate__FP8HSD_TObjff": "TObjTranslate",
-    "DObjsTranslate__FP8HSD_DObjff": "DObjsTranslate",
-    "JObjTranslateDObjs__FP8HSD_JObjff": "JObjTranslateDObjs"
   },
   "src/game/auto_ONKARTHIT_block.c": {
     "@2576": "jumptable_803F7640",

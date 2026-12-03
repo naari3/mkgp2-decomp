@@ -767,3 +767,14 @@ trees take about 10 GB with `--keep`.
   `Menu::Clear` and `Menu::~Menu` became ordinary non-inline definitions at
   their place in that order. `ga.py` compares by name and does not see a
   wrong function order: check `powerpc-eabi-nm -n` on the object.
+- mobjclass is three deferred-inlining files, not one: AdjustColorMObj.cpp,
+  MObjBuffer.cpp and TObjTranslate.cpp. Joined into one unit, 15 of the 17
+  functions match, but MObjBuffer needs `inline_depth(3)` and the two tree
+  walkers on either side need the default depth; with deferred inlining the
+  depth in force at the end of the file applies to every function, so a
+  push/pop around part of the file does nothing. A depth conflict like this
+  is a TU boundary.
+- When C++ pieces are joined, their `tools/extab_user_renames.json` entries
+  for inline helpers shared with other files (`DObjGetNext__FP8HSD_DObj` ->
+  `DObjGetNext`) have to be carried over to the new unit's path; entries
+  that only bridged names between the pieces can go.
