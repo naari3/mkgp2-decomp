@@ -30,7 +30,7 @@ extern const float lbl_806D930C;
 extern const float lbl_806D9310;
 }
 
-extern const Path lbl_80377368[3] = {
+extern const Path g_pukupukuArcs[3] = {
     { { 340.1803f, -408.622f, -3607.14f }, { 105.9669f, 12.6597f, -4003.29f }, { -79.0158f, -389.73f, -4383.93f } },
     { { 354.5148f, -408.463f, -4526.88f }, { 403.1689f, -49.6883f, -4071.17f }, { 442.1717f, -392.301f, -3610.22f } },
     { { 620.166f, -408.762f, -4532.42f }, { 723.8622f, -74.7206f, -4075.58f }, { 808.1324f, -393.497f, -3685.97f } }
@@ -78,13 +78,13 @@ void clMRPukupuku::Update() {
         s = &slots[i];
         if (s->timer > 0 && --s->timer == 0) {
             s->t = lbl_806D92F4;
-            Vec3Copy(&s->pos, &lbl_80377368[i].p0);
+            Vec3Copy(&s->pos, &g_pukupukuArcs[i].p0);
         }
         if (s->timer == 0) {
             s->t += lbl_806D92F8;
             ox = s->pos.x;
             oz = s->pos.z;
-            Curve_SinArcPoint(&lbl_80377368[i].p0, &lbl_80377368[i].p1, &lbl_80377368[i].p2, &s->pos, s->t);
+            Curve_SinArcPoint(&g_pukupukuArcs[i].p0, &g_pukupukuArcs[i].p1, &g_pukupukuArcs[i].p2, &s->pos, s->t);
             s->yaw = atan2(s->pos.x - ox, s->pos.z - oz);
             s->bob = lbl_806D92FC * LookupSin(lbl_806D9300 * s->t) - lbl_806D9300;
             s->yaw = lbl_806D9304 * LookupSin(lbl_806D9308 * (lbl_806D930C * s->t)) + s->yaw;

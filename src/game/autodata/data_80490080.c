@@ -102,7 +102,7 @@ typedef struct ResultMessageRecord {
 } ResultMessageRecord;
 
 
-ResultMessageRecord lbl_80490080[99] = {
+ResultMessageRecord g_resultMessageRecords[99] = {
     { (void *)&lbl_80368734, 0, 24.0f, -1, 0, 1, { 0, 0, 0 } },
     { (void *)&lbl_80368748, 0, 48.0f, -1, 0, 1, { 0, 0, 0 } },
     { (void *)&lbl_8036875C, 0, 96.0f, -1, 0, 1, { 0, 0, 0 } },

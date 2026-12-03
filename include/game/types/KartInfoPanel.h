@@ -23,7 +23,7 @@ typedef wchar_t KartInfoChar;
 typedef unsigned short KartInfoChar;
 #endif
 
-/* lbl_8039E9F8[kind]: the sprite and the anim nodes of the panel. */
+/* g_kartInfoPanelEntries[kind]: the sprite and the anim nodes of the panel. */
 typedef struct KartInfoEntry {
     int res;
     short v[3];     /* initial anim parameters */
@@ -46,7 +46,7 @@ typedef struct KartInfoLabel {
 #endif
 
 typedef struct KartInfoPanel {
-    int kind;                     /* 0x000 index into lbl_8039E9F8 */
+    int kind;                     /* 0x000 index into g_kartInfoPanelEntries */
     KARTINFOPANEL_SPRITE sprite;  /* 0x004 */
     int layer;                    /* 0x008 */
     float x;                      /* 0x00C */

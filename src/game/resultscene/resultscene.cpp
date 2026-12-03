@@ -457,13 +457,13 @@ void clStaffrollTask::Update() {
     {
         float base = lbl_806D8718 * (timer - lbl_806D871C) + lbl_806D8714;
         for (i = 0;; i++) {
-            const char *text = lbl_80490080[i].text;
+            const char *text = g_resultMessageRecords[i].text;
             float y;
             if (!text) break;
-            y = lbl_80490080[i].y - base;
+            y = g_resultMessageRecords[i].y - base;
             if (y > lbl_806D8720 && y < lbl_806D8724) {
-                float x = lbl_80490080[i].big == 1 ? lbl_806D8728 : lbl_806D872C;
-                EndingText_Draw(this, x, y, lbl_80490080[i].color, text);
+                float x = g_resultMessageRecords[i].big == 1 ? lbl_806D8728 : lbl_806D872C;
+                EndingText_Draw(this, x, y, g_resultMessageRecords[i].color, text);
             }
         }
     }
