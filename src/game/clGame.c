@@ -4934,12 +4934,8 @@ C_REGION_BEGIN
 
 /* ==== RaceContext_Dtor.c ==== */
 C_REGION_END
-/* The title tracker singleton (clRankLog, game/RankLog.cpp); only its
- * virtual destructor is used here. */
-class clRankLog {
-public:
-    virtual ~clRankLog();
-};
+/* The title tracker singleton; only its virtual destructor is used here. */
+#include "game/types/clRankLog.h"
 extern "C" clRankLog *g_rankLog;
 
 clGame::~clGame()
