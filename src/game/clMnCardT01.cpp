@@ -87,9 +87,9 @@ clMnCardT01::clMnCardT01(int arg)
     cursor = 0;
     state = 0;
     texts = new TextManager[3];
-    texts[0].visible = 1;
-    texts[1].visible = 1;
-    texts[2].visible = 1;
+    texts[0].font = 1;
+    texts[1].font = 1;
+    texts[2].font = 1;
     TexMgr_SetPos(&texts[0], lbl_806DA820, lbl_806DA824);
     TexMgr_SetPos(&texts[1], lbl_806DA820, lbl_806DA820);
     TexMgr_SetPos(&texts[2], lbl_806DA820, lbl_806DA828);
@@ -98,9 +98,9 @@ clMnCardT01::clMnCardT01(int arg)
     TexMgr_SetTexture(&texts[1], g_noCardWarningText[jp][1]);
     TexMgr_SetTexture(&texts[2], g_noCardWarningText[jp][2]);
     if (jp == 1) {
-        texts[0].scale = lbl_806DA82C;
-        texts[1].scale = lbl_806DA82C;
-        texts[2].scale = lbl_806DA82C;
+        texts[0].advance = lbl_806DA82C;
+        texts[1].advance = lbl_806DA82C;
+        texts[2].advance = lbl_806DA82C;
     }
     CreditMgr_SetActiveSlot(2);
     CreditHud_SetActiveSlot(2);

@@ -43,12 +43,12 @@ static const float &lbl_806DA42C = ::lbl_806DA42C;
  * different views. */
 extern "C" {
 void KartPhysics_GroundedMovement(GroundedMovementState *);
-void fn_801EE36C(PhysicsGroundState *);
+void KartPhysics_ApplyMovementForce(PhysicsGroundState *);
 float AI_CalcRivalAvoidance(RivalAvoidanceState *);
 void KartPhysics_ApplyCollisionForce(CollisionForceState *);
 void PhysicsState_WallCollisionCheck(class clEnemyRunInterface *);
 int PhysicsState_KartCollisionCheck(class clEnemyRunInterface *);
-void fn_801ED798(PhysicsGroundState *, Vec3 *, PhysicsGroundMatrix *, float);
+void KartPhysics_AlignToGround(PhysicsGroundState *, Vec3 *, PhysicsGroundMatrix *, float);
 void *Path_GetWaypointPtr(void *, int);
 char *PathFollower_GetWaypointAhead(void *, int);
 }
@@ -288,7 +288,7 @@ extern "C" void KartPhysics_UpdateSmoothing(SmoothingState *self) {
     self->previousZ=self->positionZ;
     if(!self->airborne) {
         KartPhysics_GroundedMovement((GroundedMovementState *)self);
-        fn_801EE36C((PhysicsGroundState *)self);
+        KartPhysics_ApplyMovementForce((PhysicsGroundState *)self);
     } else {
         float divided=self->speed/lbl_806DA44C;
         divided/=lbl_806DA44C;
@@ -307,7 +307,7 @@ extern "C" void KartPhysics_UpdateSmoothing(SmoothingState *self) {
     self->world.identity();
     PhysicsState_WallCollisionCheck((clEnemyRunInterface *)self);
     if((unsigned char)PhysicsState_KartCollisionCheck((clEnemyRunInterface *)self)==1) PhysicsState_WallCollisionCheck((clEnemyRunInterface *)self);
-    fn_801ED798((PhysicsGroundState *)self,(Vec3 *)&self->positionX,(PhysicsGroundMatrix *)&self->world,self->matrixYaw);
+    KartPhysics_AlignToGround((PhysicsGroundState *)self,(Vec3 *)&self->positionX,(PhysicsGroundMatrix *)&self->world,self->matrixYaw);
     SmoothingMatrix scale;
     smoothingIdentity(scale);
     scale.m[0]=self->scale;
@@ -911,7 +911,7 @@ extern "C" float AI_CalcRivalAvoidance(RivalAvoidanceState *self) {
 
 /* 0x801EE36C..0x801EE7F0 (was fn_801EE36C.cpp) */
 namespace unit_fn_801EE36C {
-/* fn_801EE36C matches. The transit block computes the scale before delta and
+/* KartPhysics_ApplyMovementForce matches. The transit block computes the scale before delta and
  * reads previous.x for the position through a float pointer: that keeps the
  * IR optimiser from CSE-ing previous.x into a frontend @temp (numbered before
  * every backend temp), so the backend load is numbered after the 0.0125f
@@ -948,7 +948,7 @@ static inline void ScaleTransit(CollisionVec &v, float scale)
     v.z *= scale;
 }
 
-extern "C" void fn_801EE36C(PhysicsGroundState *self)
+extern "C" void KartPhysics_ApplyMovementForce(PhysicsGroundState *self)
 {
     if (self->forceTimer > 0) {
         CollisionVec delta(self->position.x, self->position.y, self->position.z);
@@ -1234,7 +1234,7 @@ static inline void ScaleGroundCorner(CollisionVec &corner, float scale)
     corner.z *= scale;
 }
 
-extern "C" void fn_801ED798(PhysicsGroundState *self, Vec3 *position,
+extern "C" void KartPhysics_AlignToGround(PhysicsGroundState *self, Vec3 *position,
                            PhysicsGroundMatrix *orientation, float yaw)
 {
     self->aboveGround = 0;

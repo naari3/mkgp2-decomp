@@ -8,7 +8,7 @@ static inline void ReleaseGlyph(unsigned short id) {
 }
 
 extern "C" void TextDraw_ReleaseNormalGlyphs(void *object) {
-    TextDraw801F *self = (TextDraw801F *)object;
+    TextManager *self = (TextManager *)object;
     for (int i = 0; i < 256; ++i) {
         unsigned short id = self->glyphs[i];
         if (id == 0xFFFF) break;

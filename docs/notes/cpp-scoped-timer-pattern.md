@@ -146,7 +146,7 @@ void MemoryManager_TimedFree(void *ptr) throw()
     }
 
     if (ptr != 0) {
-        OSFreeToHeap(lbl_806CF010, ptr);
+        OSFreeToHeap(__OSCurrHeap, ptr);
     }
 }
 ```

@@ -31,7 +31,7 @@ extern "C" void OSFreeToHeap(void *heap, void *ptr);
 extern "C" int snprintf(char *, unsigned long, const char *, ...);
 
 extern "C" unsigned char lbl_806D0FA1;
-extern "C" void *lbl_806CF010;
+extern "C" void *__OSCurrHeap;
 /*
  * Message string pool at 0x802E9D90, owned by this TU (the original
  * MemoryManager TU defined these literals; CW addresses them
@@ -81,7 +81,7 @@ extern "C" void *MemoryManager_AllocTagged(unsigned int size, char *tag)
         size += 1;
     }
 
-    ptr = OSAllocFromHeap(lbl_806CF010, size);
+    ptr = OSAllocFromHeap(__OSCurrHeap, size);
     if (ptr == 0) {
         DebugPrintf(lbl_802E9DC0);
         DebugPrintf(lbl_802E9DE8);
@@ -108,5 +108,5 @@ extern "C" void MemoryManager_Free(void *ptr) throw()
         return;
     }
 
-    OSFreeToHeap(lbl_806CF010, ptr);
+    OSFreeToHeap(__OSCurrHeap, ptr);
 }

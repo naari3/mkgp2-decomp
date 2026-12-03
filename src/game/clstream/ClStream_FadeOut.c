@@ -4,7 +4,7 @@ extern unsigned char g_ClStream_Initialized;
 extern ClStream g_ClStreams[];
 extern unsigned char ClampU8(unsigned char v, unsigned char lo, unsigned char hi);
 
-int fn_80194CEC(unsigned int i, unsigned char v) {
+int ClStream_FadeOut(unsigned int i, unsigned char v) {
     unsigned int bits;
     ClStream *p;
     if (!g_ClStream_Initialized) {

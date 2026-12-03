@@ -383,7 +383,7 @@ extern "C" LoaderInit163 *DemoRace_Init(LoaderInit163 *s, int index, int record)
             DebugPrintf(demoFileSizeFormat, size);
             if (size > 0) {
                 size = (size + 31) & ~31;
-                void *buffer = OSAllocFromHeap(lbl_806CF010, size);
+                void *buffer = OSAllocFromHeap(__OSCurrHeap, size);
                 if (buffer) {
                     int end = file.start + file.length - 1;
                     DVDLoad_WaitIfSamePage(file.start);
@@ -393,7 +393,7 @@ extern "C" LoaderInit163 *DemoRace_Init(LoaderInit163 *s, int index, int record)
                     if (count > 43200) count = 43200;
                     count -= (unsigned int)count % 16;
                     if (count > 0) memcpy(s->inputs, buffer, count);
-                    OSFreeToHeap(lbl_806CF010, buffer);
+                    OSFreeToHeap(__OSCurrHeap, buffer);
                 }
             }
             DVDClose(&file);

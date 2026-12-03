@@ -101,7 +101,7 @@ void SpecialFaceMesh_AddFace(void *, GrowFace *);
 float LUT_Sin12Bit(float);
 void Object_DtorWithGXSync(void *, int);
 void fn_80123B48(void *, int);
-void *fn_8016F9A0(void *, short);
+void *MapEffectFA_Dtor(void *, short);
 void MemoryManager_Free(void *);
 }
 static inline HSD_JObj *HSD_JObjGetChild(HSD_JObj *jobj) {
@@ -233,7 +233,7 @@ clKPTrap::~clKPTrap() {
                 entries[i].trigger = 0;
             }
             if (entries[i].sub) {
-                fn_8016F9A0(entries[i].sub, 1);
+                MapEffectFA_Dtor(entries[i].sub, 1);
                 entries[i].sub = 0;
             }
         }

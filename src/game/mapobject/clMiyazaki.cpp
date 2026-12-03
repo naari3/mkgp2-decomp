@@ -429,7 +429,7 @@ void ClSound_Stop(unsigned int);
 void SoundMgr_Play(unsigned int);
 void ClSound_SetVolume(unsigned int, unsigned char);
 void ClSound_SetPitch(unsigned int, unsigned short);
-unsigned char fn_801915DC(int);
+unsigned char ClSound_GetDefaultVolume(int);
 void DbgMenu_Pop();
 void ClSound_StopAll();
 void DbgConsole_Printf(int, int, const char *, ...);
@@ -617,7 +617,7 @@ extern "C++" void fn_8017EFFC(unsigned int kind) {
     DbgMenu_SetCallback(menu, (void *)fn_8017EC90);
     for (unsigned int i=0; i<21; i++) DbgMenu_AddItem(menu, lbl_8049178C[i]);
     if (lbl_806D1610==4) DbgMenu_AddItem(menu, "LAUGHING");
-    lbl_806CFB78 = (fn_801915DC(consoleData_57C[lbl_806D1610]) >> 1) & 0x7f;
+    lbl_806CFB78 = (ClSound_GetDefaultVolume(consoleData_57C[lbl_806D1610]) >> 1) & 0x7f;
     lbl_806CFB7A = 0x2000;
     lbl_806D160C = 0;
 }
@@ -662,7 +662,7 @@ extern "C++" int fn_8017EC90(int msg, void *, int arg, int, unsigned int sub) {
                 ClSound_Stop(lbl_806CFB70);
                 lbl_806CFB70=-1;
             }
-            lbl_806CFB78=(fn_801915DC(arg+consoleData_57C[lbl_806D1610])>>1)&0x7f;
+            lbl_806CFB78=(ClSound_GetDefaultVolume(arg+consoleData_57C[lbl_806D1610])>>1)&0x7f;
             lbl_806CFB7A=0x2000;
             break;
         }

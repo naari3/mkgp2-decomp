@@ -545,7 +545,6 @@ inline ZoneVolume *NewKPZone() {
     return new ZoneVolume((const ZoneDesc *)mapeffect_rodata_80371A34, 3);
 }
 
-#pragma exceptions on
 
 inline clMapEffectWCC::clMapEffectWCC(JObj *root, int arg) {
     parts = 0;

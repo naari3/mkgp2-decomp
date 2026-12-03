@@ -1277,16 +1277,8 @@ C_REGION_END
 
 /* ==== game/SystemInfo_UI.cpp (0x80066b74) ==== */
 #pragma cplusplus on
-struct InputPlayer {
-virtual void v0();
-virtual void v1();
-virtual float v2();
-virtual void v3();
-virtual float StickRight();
-virtual float StickLeft();
-virtual unsigned char Pressed(int mask);
-virtual unsigned char Held(int mask);
-};
+#include "game/types/clInputInterface.h"
+typedef clInputInterface InputPlayer;
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -1343,7 +1335,7 @@ VariantNames variants;
 OSCalendarTime t;
 void *boot;
 if (phase == 1) {
-if (InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x1000)) {
+if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x1000)) {
 self->next = 0;
 }
 }
@@ -1401,13 +1393,13 @@ self->sub = 0;
 if (phase == 1) {
 pl = InputMgr_GetPlayer(GetInputManager(), 0);
 if (self->sub == 0) {
-if (pl->Pressed(0x800)) {
+if (pl->IsPressed(0x800)) {
 self->blink = 0x1F;
 if (++self->cursor > 3) {
 self->cursor = 0;
 }
 }
-if (pl->Pressed(0x1000)) {
+if (pl->IsPressed(0x1000)) {
 self->blink = 0x1F;
 if (self->cursor == 3) {
 self->next = 0;
@@ -1416,13 +1408,13 @@ self->sub = 1;
 }
 }
 } else if (self->sub == 1 || self->sub == 2) {
-if (pl->Pressed(0x800)) {
+if (pl->IsPressed(0x800)) {
 self->blink = 0x1F;
 if (++self->sub > 2) {
 self->sub = 1;
 }
 }
-if (pl->Pressed(0x1000)) {
+if (pl->IsPressed(0x1000)) {
 self->blink = 0x1F;
 if (self->sub == 1) {
 self->sub = 0;
@@ -1548,11 +1540,11 @@ char *tables = (*(char (*)[])&CardCreate_Page_data_803FBF80);
 if (phase == 0) self->cursor = 0;
 if (phase == 1) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-if (input->Pressed(0x800)) {
+if (input->IsPressed(0x800)) {
 self->blink = 31;
 if (++self->cursor > 1) self->cursor = 0;
 }
-if (input->Pressed(0x1000)) {
+if (input->IsPressed(0x1000)) {
 if (self->cursor == 0) {
 self->next = 8;
 OperationTime_Page(self, 0, -1);
@@ -1665,13 +1657,13 @@ self->cursor = 0;
 }
 if (mode == 1) {
 InputPlayer *player = InputMgr_GetPlayer(GetInputManager(), 0);
-if (player->Pressed(0x800)) {
+if (player->IsPressed(0x800)) {
 self->blink = 0x1F;
 if (++self->cursor > 1) {
 self->cursor = 0;
 }
 }
-if (player->Pressed(0x1000)) {
+if (player->IsPressed(0x1000)) {
 if (self->cursor == 0) {
 self->next = 0x1F;
 NetDiag_QualityPage((TestPage *)self, 0, -1);
@@ -1729,11 +1721,11 @@ char *tables = (*(char (*)[])&CardCreate_Page_data_803FBF80);
 if (phase == 0) self->cursor = 0;
 if (phase == 1) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-if (input->Pressed(0x800)) {
+if (input->IsPressed(0x800)) {
 self->blink = 31;
 if (++self->cursor > 1) self->cursor = 0;
 }
-if (input->Pressed(0x1000)) {
+if (input->IsPressed(0x1000)) {
 if (self->cursor == 0) {
 self->next = 30;
 NetDiag_CounterPage(self, 0, -1);
@@ -1835,11 +1827,11 @@ char *tables = (*(char (*)[])&CardCreate_Page_data_803FBF80);
 if (phase == 0) self->cursor = 0;
 if (phase == 1) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-if (input->Pressed(0x800)) {
+if (input->IsPressed(0x800)) {
 self->blink = 31;
 if (++self->cursor > 1) self->cursor = 0;
 }
-if (input->Pressed(0x1000)) {
+if (input->IsPressed(0x1000)) {
 if (self->cursor == 0) {
 self->next = 29;
 Stats_PacketStats_UI(self, 0, -1);
@@ -1945,13 +1937,13 @@ self->cursor = 0;
 }
 if (phase == 1) {
 pl = InputMgr_GetPlayer(GetInputManager(), 0);
-if (pl->Pressed(0x800)) {
+if (pl->IsPressed(0x800)) {
 self->blink = 0x1F;
 if (++self->cursor > 1) {
 self->cursor = 0;
 }
 }
-if (pl->Pressed(0x1000)) {
+if (pl->IsPressed(0x1000)) {
 if (self->cursor == 0) {
 self->next = 0x1C;
 NetDiag_PacketPage((TestPage *)self, 0, -1);
@@ -2007,11 +1999,11 @@ int NetDiag_PacketRatioPage(TestPage *self, int phase, int arg)
 if (phase == 0) self->cursor = 0;
 if (phase == 1) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-if (input->Pressed(0x800)) {
+if (input->IsPressed(0x800)) {
 self->blink = 31;
 if (++self->cursor > 1) self->cursor = 0;
 }
-if (input->Pressed(0x1000)) {
+if (input->IsPressed(0x1000)) {
 if (self->cursor == 0) {
 self->next = 27;
 Stats_Display_UI(self, 0, -1);
@@ -2101,13 +2093,13 @@ self->cursor = 0;
 }
 if (phase == 1) {
 pl = InputMgr_GetPlayer(GetInputManager(), 0);
-if (pl->Pressed(0x800)) {
+if (pl->IsPressed(0x800)) {
 self->blink = 0x1F;
 if (++self->cursor > 1) {
 self->cursor = 0;
 }
 }
-if (pl->Pressed(0x1000)) {
+if (pl->IsPressed(0x1000)) {
 OperationClock_Commit();
 if (self->cursor == 0) {
 self->next = 0x1A;
@@ -2193,13 +2185,13 @@ self->sub = 0;
 if (phase == 1) {
 pl = InputMgr_GetPlayer(GetInputManager(), 0);
 if (self->sub == 0) {
-if (pl->Pressed(0x800)) {
+if (pl->IsPressed(0x800)) {
 self->blink = 0x1F;
 if (++self->cursor > 7) {
 self->cursor = 0;
 }
 }
-if (pl->Pressed(0x1000)) {
+if (pl->IsPressed(0x1000)) {
 if (self->cursor != 7) {
 self->sub = 1;
 } else {
@@ -2208,7 +2200,7 @@ self->next = 0;
 }
 }
 } else {
-if (pl->Pressed(0x800)) {
+if (pl->IsPressed(0x800)) {
 if (self->sub == 1) {
 if (++(((ClockEntry *)((char *)(self)->data + 0x53))[self->cursor]) .hour > 0x18) {
 (((ClockEntry *)((char *)(self)->data + 0x53))[self->cursor]) .hour = 0;
@@ -2217,7 +2209,7 @@ if (++(((ClockEntry *)((char *)(self)->data + 0x53))[self->cursor]) .hour > 0x18
 (((ClockEntry *)((char *)(self)->data + 0x53))[self->cursor]) .min = 0;
 }
 }
-if (pl->Pressed(0x1000)) {
+if (pl->IsPressed(0x1000)) {
 if (self->sub == 1 && (((ClockEntry *)((char *)(self)->data + 0x53))[self->cursor]) .hour == 0) {
 self->sub = 0;
 } else {
@@ -2312,13 +2304,13 @@ self->cursor = 2;
 }
 if (phase == 1) {
 pl = InputMgr_GetPlayer(GetInputManager(), 0);
-if (pl->Pressed(0x800)) {
+if (pl->IsPressed(0x800)) {
 self->blink = 0x1F;
 if (++self->cursor > 2) {
 self->cursor = 0;
 }
 }
-if (pl->Pressed(0x1000)) {
+if (pl->IsPressed(0x1000)) {
 if (self->cursor == 0) {
 cs = (CabinetSettings *)self->data;
 if (cs->flagA != 0) {
@@ -2437,10 +2429,10 @@ if (phase == 1) {
 up = 0;
 ok = 0;
 pl = InputMgr_GetPlayer(GetInputManager(), 0);
-if (pl->Pressed(0x800)) {
+if (pl->IsPressed(0x800)) {
 up = 1;
 }
-if (pl->Pressed(0x1000)) {
+if (pl->IsPressed(0x1000)) {
 ok = 1;
 }
 st = self->createState;
@@ -2630,11 +2622,11 @@ self->failed = 0;
 if (phase == 1) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
 if (self->step == 0) {
-if (self->error == 1 && input->Pressed(0x800)) {
+if (self->error == 1 && input->IsPressed(0x800)) {
 self->blink = 31;
 if (++self->sub > 1) self->sub = 0;
 }
-if (input->Pressed(0x1000)) {
+if (input->IsPressed(0x1000)) {
 if (self->sub == 0) {
 self->sub = 100;
 self->step = 1;
@@ -2678,7 +2670,7 @@ self->tick = g_renewSteps[self->step].tick;
 if (self->failed && Renew_HasFatalError(self)) self->blink = 31;
 } else {
 unsigned char leave = 1;
-if (CardRW_ErrorDisplay(self, 0, 1, 0) && !input->Pressed(0x1000)) leave = 0;
+if (CardRW_ErrorDisplay(self, 0, 1, 0) && !input->IsPressed(0x1000)) leave = 0;
 if (!Renew_HasFatalError(self) || leave) {
 self->next = 5;
 CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 9);
@@ -2779,11 +2771,11 @@ self->tick = 0;
 if (phase == 1) {
 if (self->step == 0) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-if (input->Pressed(0x800)) {
+if (input->IsPressed(0x800)) {
 self->blink = 31;
 if (++self->sub > 1) self->sub = 0;
 }
-if (input->Pressed(0x1000)) {
+if (input->IsPressed(0x1000)) {
 if (self->sub == 0) {
 self->sub = 100;
 self->step = 1;
@@ -2795,7 +2787,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 8);
 }
 } else if (self->initError != 0) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-if (input->Pressed(0x1000)) {
+if (input->IsPressed(0x1000)) {
 self->next = 5;
 CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 8);
 }
@@ -2945,11 +2937,11 @@ self->failed = 0;
 if (phase == 1) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
 if (self->step == 0) {
-if (self->error == 1 && input->Pressed(0x800)) {
+if (self->error == 1 && input->IsPressed(0x800)) {
 self->blink = 31;
 if (++self->sub > 1) self->sub = 0;
 }
-if (input->Pressed(0x1000)) {
+if (input->IsPressed(0x1000)) {
 if (self->sub == 0) {
 self->sub = 100;
 self->step = 1;
@@ -2988,7 +2980,7 @@ self->tick = g_reprintSteps[self->step].tick;
 if (self->failed && Reprint_HasFatalError(self)) self->blink = 31;
 } else {
 unsigned char leave = 1;
-if (CardRW_ErrorDisplay(self, 0, 1, 0) && !input->Pressed(0x1000)) leave = 0;
+if (CardRW_ErrorDisplay(self, 0, 1, 0) && !input->IsPressed(0x1000)) leave = 0;
 if (!Reprint_HasFatalError(self) || leave) {
 self->next = 5;
 CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 7);
@@ -3089,11 +3081,11 @@ self->failed = 0;
 if (phase == 1) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
 if (self->step == 0) {
-if (self->error == 1 && input->Pressed(0x800)) {
+if (self->error == 1 && input->IsPressed(0x800)) {
 self->blink = 31;
 if (++self->sub > 1) self->sub = 0;
 }
-if (input->Pressed(0x1000)) {
+if (input->IsPressed(0x1000)) {
 if (self->sub == 0) {
 if (Repair_GetBackup(self)->captured == 1) {
 self->sub = 100;
@@ -3143,7 +3135,7 @@ self->tick = g_dataRepairSteps[self->step].tick;
 if (self->failed && Reprint_HasFatalError(self)) self->blink = 31;
 } else {
 unsigned char leave = 1;
-if (CardRW_ErrorDisplay(self, 0, 1, 0) && !input->Pressed(0x1000)) leave = 0;
+if (CardRW_ErrorDisplay(self, 0, 1, 0) && !input->IsPressed(0x1000)) leave = 0;
 if (!Reprint_HasFatalError(self) || leave) {
 self->next = 5;
 CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 6);
@@ -3319,13 +3311,13 @@ PlayerData_ResetForFlow();
 if (phase == 1) {
 pl = InputMgr_GetPlayer(GetInputManager(), 0);
 if (self->step == 0) {
-if (self->error == 1 && pl->Pressed(0x800)) {
+if (self->error == 1 && pl->IsPressed(0x800)) {
 self->blink = 0x1F;
 if (++self->sub > 1) {
 self->sub = 0;
 }
 }
-if (pl->Pressed(0x1000)) {
+if (pl->IsPressed(0x1000)) {
 if (self->sub == 0) {
 int st;
 st = CardDataTransfer_Begin(self, 1);
@@ -3373,7 +3365,7 @@ self->blink = 0x1F;
 }
 } else {
 unsigned char done = 1;
-if (CardRW_ErrorDisplay(self, 0, 1, 0) && !pl->Pressed(0x1000)) {
+if (CardRW_ErrorDisplay(self, 0, 1, 0) && !pl->IsPressed(0x1000)) {
 done = 0;
 }
 if (!CardDataTransfer_IsError(self) || done) {
@@ -3568,13 +3560,13 @@ page->flag = backup->flag;
 if (phase == 1) {
 pl = InputMgr_GetPlayer(GetInputManager(), 0);
 if (self->step == 0) {
-if (self->error == 1 && pl->Pressed(0x800)) {
+if (self->error == 1 && pl->IsPressed(0x800)) {
 self->blink = 0x1F;
 if (++self->sub > 1) {
 self->sub = 0;
 }
 }
-if (pl->Pressed(0x1000)) {
+if (pl->IsPressed(0x1000)) {
 if (self->sub == 0) {
 int st;
 void *card;
@@ -3623,7 +3615,7 @@ self->tick = g_cardCheckSteps[self->step ].fn;
 }
 } else {
 unsigned char done = 1;
-if (CardRW_ErrorDisplay(self, 0, 1, 0) && !pl->Pressed(0x1000)) {
+if (CardRW_ErrorDisplay(self, 0, 1, 0) && !pl->IsPressed(0x1000)) {
 done = 0;
 }
 if (!CardDataCheck_IsError(self) || done) {
@@ -3744,11 +3736,11 @@ self->error = 1;
 if (phase == 1) {
 if (self->step == 0) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-if (self->error == 1 && input->Pressed(0x800)) {
+if (self->error == 1 && input->IsPressed(0x800)) {
 self->blink = 31;
 if (++self->sub > 1) self->sub = 0;
 }
-if (input->Pressed(0x1000)) {
+if (input->IsPressed(0x1000)) {
 if (self->sub == 0) {
 self->sub = 100;
 self->step = 1;
@@ -3873,11 +3865,11 @@ self->error = 1;
 if (phase == 1) {
 if (self->step == 0) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-if (self->error == 1 && input->Pressed(0x800)) {
+if (self->error == 1 && input->IsPressed(0x800)) {
 self->blink = 31;
 if (++self->sub > 1) self->sub = 0;
 }
-if (input->Pressed(0x1000)) {
+if (input->IsPressed(0x1000)) {
 if (self->sub == 0) {
 self->sub = 100;
 self->step = 1;
@@ -4024,11 +4016,11 @@ page->flag = backup->flag;
 if (phase == 1) {
 if (self->step == 0) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-if (self->error == 1 && input->Pressed(0x800)) {
+if (self->error == 1 && input->IsPressed(0x800)) {
 self->blink = 31;
 if (++self->selection > 1) self->selection = 0;
 }
-if (input->Pressed(0x1000)) {
+if (input->IsPressed(0x1000)) {
 if (self->selection == 0) {
 self->selection = 100;
 self->step = 1;
@@ -4144,11 +4136,11 @@ self->error = 1;
 if (phase == 1) {
 if (self->step == 0) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-if (self->error == 1 && input->Pressed(0x800)) {
+if (self->error == 1 && input->IsPressed(0x800)) {
 self->blink = 31;
 if (++self->sub > 1) self->sub = 0;
 }
-if (input->Pressed(0x1000)) {
+if (input->IsPressed(0x1000)) {
 if (self->sub == 0) {
 self->sub = 100;
 self->step = 1;
@@ -4251,7 +4243,7 @@ if (g_printFontSent == 0) CardPrintJob_KickFontTransfer();
 if (phase == 1) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
 if (self->error != 1) {
-if (input->Pressed(0x1000)) self->next = 0;
+if (input->IsPressed(0x1000)) self->next = 0;
 return 1;
 }
 if (g_printFontSent == 0) {
@@ -4293,11 +4285,11 @@ if (self->tick == 0) self->state = -2;
 }
 return 1;
 }
-if (input->Pressed(0x800)) {
+if (input->IsPressed(0x800)) {
 self->blink = 31;
 if (++self->cursor > 9) self->cursor = 0;
 }
-if (input->Pressed(0x1000)) {
+if (input->IsPressed(0x1000)) {
 if (self->cursor == 9) self->next = 0;
 else {
 self->step = 0;
@@ -4370,7 +4362,7 @@ self->timer = -1;
 if (phase == 1) {
 pl = InputMgr_GetPlayer(GetInputManager(), 0);
 if (self->timer == -1) {
-if (pl->Pressed(0x800)) {
+if (pl->IsPressed(0x800)) {
 self->blink = 0x1F;
 if (++self->cursor > 7) {
 self->cursor = 0;
@@ -4379,7 +4371,7 @@ if (self->cursor == 2) {
 self->cursor = 6;
 }
 }
-if (pl->Pressed(0x1000)) {
+if (pl->IsPressed(0x1000)) {
 if (self->cursor == 0) {
 if (++((unsigned char *)(self)->data) [0x2C] > 15) {
 ((unsigned char *)(self)->data) [0x2C] = 0;
@@ -4400,12 +4392,12 @@ self->next = 0;
 }
 }
 } else if (self->timer == 0) {
-if (pl->Pressed(0x800)) {
+if (pl->IsPressed(0x800)) {
 if (++self->sub > 3) {
 self->sub = 0;
 }
 }
-if (pl->Pressed(0x1000)) {
+if (pl->IsPressed(0x1000)) {
 if (self->sub != 0) {
 clSound_setSystemVolume((((unsigned char *)(self)->data) [0x2C] << 7) / 15);
 ClSound_SetGameVolume((((unsigned char *)(self)->data) [0x2C] << 7) / 15);
@@ -4431,7 +4423,7 @@ self->timer = 0x258;
 } else {
 self->blink = 0;
 self->timer --;
-if (self->timer <= 0 || pl->Pressed(0x1000)) {
+if (self->timer <= 0 || pl->IsPressed(0x1000)) {
 self->blink = 0x1F;
 self->timer = -1;
 if (self->sub != 0) {
@@ -4542,13 +4534,13 @@ SpriteHandle_ResetAll();
 }
 if (phase == 1) {
 pl = InputMgr_GetPlayer(GetInputManager(), 0);
-if (self->sub == -1 && pl->Pressed(0x800)) {
+if (self->sub == -1 && pl->IsPressed(0x800)) {
 self->blink = 0x1F;
 if (++self->cursor > 4) {
 self->cursor = 0;
 }
 }
-if (pl->Pressed(0x1000)) {
+if (pl->IsPressed(0x1000)) {
 if (self->cursor == 4) {
 delete (clAdjustment *)self->lampTester;
 self->lampTester = 0;
@@ -4708,7 +4700,7 @@ NamCam_GetImageHandle(&handle, 0);
 }
 }
 pl = InputMgr_GetPlayer(GetInputManager(), 0);
-if (pl->Pressed(0x2000)) {
+if (pl->IsPressed(0x2000)) {
 if (self->sub == 0) {
 self->sub = 1;
 } else {
@@ -4716,13 +4708,13 @@ self->sub = 0;
 }
 }
 if (self->timer == -1) {
-if (pl->Pressed(0x800)) {
+if (pl->IsPressed(0x800)) {
 self->blink = 0x1F;
 if (++self->cursor > 2) {
 self->cursor = 0;
 }
 }
-if (pl->Pressed(0x1000)) {
+if (pl->IsPressed(0x1000)) {
 if (self->cursor == 0 || self->cursor == 1) {
 self->timer = 0;
 }
@@ -4734,13 +4726,13 @@ MonitorTest_Page(self, 0, 3);
 }
 }
 } else {
-if (pl->Pressed(0x1000)) {
+if (pl->IsPressed(0x1000)) {
 self->blink = 0x1F;
 if (++self->timer >= 2) {
 self->timer = -1;
 }
 }
-if (pl->Pressed(0x800)) {
+if (pl->IsPressed(0x800)) {
 if (self->cursor == 0) {
 if (self->timer == 0) {
 if (--((CameraAdjust *)self->data)->adjustX < -12) {
@@ -7100,13 +7092,13 @@ StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
 }
 if (phase == 1) {
 pl = InputMgr_GetPlayer(GetInputManager(), 0);
-if (pl->Pressed(0x800)) {
+if (pl->IsPressed(0x800)) {
 self->blink = 0x1F;
 if (++self->cursor > 2) {
 self->cursor = 0;
 }
 }
-if (pl->Pressed(0x1000)) {
+if (pl->IsPressed(0x1000)) {
 if (self->cursor == 0) {
 if ((((unsigned char *)(self))[0x51]) == 0) {
 (((unsigned char *)(self))[0x51]) = 1;
@@ -7222,7 +7214,7 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
         if (self->flash > 0) {
             self->flash--;
         }
-        if (pl->Held(0x1000) && pl->Held(0x800)) {
+        if (pl->IsHeld(0x1000) && pl->IsHeld(0x800)) {
             self->next = 2;
             MonitorTest_Page((TestPage *)self, 0, 1);
         }
@@ -7248,12 +7240,12 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
             } else {
                 DrawText(self->text, 0x15E, 0x78, 7, 1.0f, lbl_806D2DCC, self->coins);
             }
-            if (pl->Held(0x800)) {
+            if (pl->IsHeld(0x800)) {
                 DrawText(self->text, 0x15E, 0x90, 4, 1.0f, lbl_806D2DAC);
             } else {
                 DrawText(self->text, 0x15E, 0x90, 7, 1.0f, lbl_806D2D94);
             }
-            if (pl->Held(0x1000)) {
+            if (pl->IsHeld(0x1000)) {
                 DrawText(self->text, 0x15E, 0xA8, 4, 1.0f, lbl_806D2DAC);
             } else {
                 DrawText(self->text, 0x15E, 0xA8, 7, 1.0f, lbl_806D2D94);
@@ -7273,12 +7265,12 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
             if (brake >= 0x140) {
                 DrawText(self->text, 0x1B2, 0xF0, 2, 1.0f, lbl_806D2E5C);
             }
-            if (pl->Held(0x2000)) {
+            if (pl->IsHeld(0x2000)) {
                 DrawText(self->text, 0x15E, 0x108, 4, 1.0f, lbl_806D2DAC);
             } else {
                 DrawText(self->text, 0x15E, 0x108, 7, 1.0f, lbl_806D2D94);
             }
-            if (pl->Held(0x400)) {
+            if (pl->IsHeld(0x400)) {
                 DrawText(self->text, 0x15E, 0x120, 4, 1.0f, lbl_806D2DAC);
             } else {
                 DrawText(self->text, 0x15E, 0x120, 7, 1.0f, lbl_806D2D94);
@@ -7342,7 +7334,7 @@ return 1;
 steer = g_jvsOperatorBits[4];
 accel = g_jvsOperatorBits[5];
 brake = g_jvsOperatorBits[6];
-if (InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x800)) {
+if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x800)) {
 ((HandleCalib *)self->data)->steer = steer;
 self->steer = steer;
 ((HandleCalib *)self->data)->accel = accel;
@@ -7426,7 +7418,7 @@ self->cursor = arg;
 }
 if (phase == 1) {
 pl = InputMgr_GetPlayer(GetInputManager(), 0);
-if (pl->Pressed(0x800)) {
+if (pl->IsPressed(0x800)) {
 self->blink = 0x1F;
 self->cursor++;
 if (lbl_806D1114 != 0 && self->cursor == 3) {
@@ -7436,7 +7428,7 @@ if (self->cursor > 4) {
 self->cursor = 0;
 }
 }
-if (pl->Pressed(0x1000)) {
+if (pl->IsPressed(0x1000)) {
 if (self->cursor == 4) {
 self->next = 0;
 } else {
@@ -7503,7 +7495,7 @@ void ServiceValue_Set(int);
 }
 static inline unsigned char GameSetting_Pressed(InputPlayer *pl, int mask)
 {
-return pl->Pressed(mask);
+return pl->IsPressed(mask);
 }
 typedef struct InputPlayer InputPlayer;
 typedef struct TestPage TestPage;
@@ -8010,7 +8002,7 @@ InputPlayer *player;
 int selected;
 if (mode == 1) {
 player = InputMgr_GetPlayer(GetInputManager(), 0);
-if (player->Pressed(0x800)) {
+if (player->IsPressed(0x800)) {
 signed char coinA = (signed char)((unsigned char *)self->data)[0x23];
 signed char coinB = (signed char)((unsigned char *)self->data)[0x24];
 self->blink = 0x1F;
@@ -8027,7 +8019,7 @@ if (coinB == 0 && self->pageCursor == 4) {
 self->pageCursor = 5;
 }
 }
-if (player->Pressed(0x1000)) {
+if (player->IsPressed(0x1000)) {
 if (self->pageCursor == 10) {
 Game_Shutdown();
 return 0;
@@ -8088,10 +8080,7 @@ struct DisplayContext {
 char _opaque[0xD8];
 DisplayContext();
 };
-struct Sprite {
-char _opaque[0x30];
-Sprite(int id, float a, float b, int flag);
-};
+#include "game/types/Sprite.h"
 struct InputState {
 virtual void vShutdown(int mode);
 };
@@ -8211,7 +8200,7 @@ StrPcb_ResetCommands_NeutralDefault(StrPcb_GetInstance());
 }
 SpriteSystem_EnsureInit();
 SpriteSystem_Begin();
-spr = new Sprite(0x1AE, lbl_806D2E24, lbl_806D2E9C, 1);
+spr = new Sprite(0x1AE, 1, lbl_806D2E24, lbl_806D2E9C);
 g_testModeSprite = spr;
 }
 

@@ -463,7 +463,7 @@ int clFlowCCDate::Update() {
     UpdateSlide();
     if (IsIdle() == 1) {
         unsigned char changed = 0;
-        if (pl->v5() >= lbl_806DB7A0 && leverLatched == 0) {
+        if (pl->GetBrake() >= lbl_806DB7A0 && leverLatched == 0) {
             leverLatched = 1;
             if (datePage == 0) {
                 datePage = 1;
@@ -478,7 +478,7 @@ int clFlowCCDate::Update() {
             }
         }
         if (changed) UiSE_SelectChange();
-        if (pl->v5() <= lbl_806DB854) leverLatched = 0;
+        if (pl->GetBrake() <= lbl_806DB854) leverLatched = 0;
         int delta = input_state()->dir;
         unsigned char pageChanged = 0;
         if (delta < 0 && dateMode == 0) {
@@ -661,9 +661,9 @@ int clFlowCCItem::Update() {
     if (IsIdle() == 1) {
         if (first == 0) {
             first = 1;
-            (*grp[4])->prio = 6;
-            (*grp[5])->prio = 6;
-            (*grp[6])->prio = 6;
+            (*grp[4])->layer = 6;
+            (*grp[5])->layer = 6;
+            (*grp[6])->layer = 6;
             ResCtrl rc;
             for (int row = 0; row < 5; row++) {
                 for (int col = 0; col < 12; col++) {
@@ -1433,7 +1433,7 @@ int clFlowCardCheck::Update() {
         state = 2;
         SetRumbleOutput(0, 1);
         SetRumbleOutput(1, 1);
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->Stick() >= lbl_806DB7A0) {
+        if (InputMgr_GetPlayer(GetInputManager(), 0)->GetAccelerator() >= lbl_806DB7A0) {
             stickLatch = 1;
         }
         break;
@@ -1492,11 +1492,11 @@ int clFlowCardCheck::Update() {
         }
         {
             void *mgr = GetInputManager();
-            if (InputMgr_GetPlayer(mgr, 0)->Stick() < lbl_806DB7A0) {
+            if (InputMgr_GetPlayer(mgr, 0)->GetAccelerator() < lbl_806DB7A0) {
                 stickLatch = 0;
             }
-            if (InputMgr_GetPlayer(mgr, 0)->Held(0x2000) ||
-                (InputMgr_GetPlayer(mgr, 0)->Stick() >= lbl_806DB7A0 && stickLatch == 0) || timeLeft <= 0.0f) {
+            if (InputMgr_GetPlayer(mgr, 0)->GetPressed(0x2000) ||
+                (InputMgr_GetPlayer(mgr, 0)->GetAccelerator() >= lbl_806DB7A0 && stickLatch == 0) || timeLeft <= 0.0f) {
                 timeLeft = -1.0f;
                 UiSE_Decide2();
                 state = 3;

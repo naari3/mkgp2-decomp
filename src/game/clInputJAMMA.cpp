@@ -42,8 +42,8 @@ public:
     virtual float GetSteering();
     virtual float GetAccelerator();
     virtual float GetBrake();
-    virtual int IsPressed(unsigned int mask);
-    virtual int IsHeld(unsigned int mask);
+    virtual unsigned char IsPressed(unsigned int mask);
+    virtual unsigned char IsHeld(unsigned int mask);
     virtual unsigned int GetPressed(unsigned int mask);
     virtual unsigned int GetHeld(unsigned int mask);
     virtual void Read();
@@ -345,7 +345,7 @@ void clInputJAMMA::Read()
 float clInputJAMMA::GetSteering() { return mSteering; }
 float clInputJAMMA::GetAccelerator() { return mAccelerator; }
 float clInputJAMMA::GetBrake() { return mBrake; }
-int clInputJAMMA::IsPressed(unsigned int mask) { return (mask & mPressed) != 0; }
-int clInputJAMMA::IsHeld(unsigned int mask) { return (mask & mHeld) != 0; }
+unsigned char clInputJAMMA::IsPressed(unsigned int mask) { return (mask & mPressed) != 0; }
+unsigned char clInputJAMMA::IsHeld(unsigned int mask) { return (mask & mHeld) != 0; }
 unsigned int clInputJAMMA::GetPressed(unsigned int mask) { return mPressed & mask; }
 unsigned int clInputJAMMA::GetHeld(unsigned int mask) { return mHeld & mask; }

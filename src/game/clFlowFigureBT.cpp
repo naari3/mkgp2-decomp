@@ -7,24 +7,10 @@
 #include "game/os_time.h"
 
 
-struct Sprite {
-    char pad[0x30];
-    Sprite(int anim, int loop, int arg);
-    Sprite(int anim, int loop, float x, float y, float sx, float sy, float a, float b);
-};
+#include "game/types/Sprite.h"
 
-struct InputPlayer {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual unsigned char Trigger(int mask);
-    virtual unsigned int Pressed(int mask);
-    virtual unsigned int Held(int mask);
-};
+#include "game/types/clInputInterface.h"
+typedef clInputInterface InputPlayer;
 
 /* Flow base (ctor InitializeFrameSelection, dtor __dt__13clFlowProcessFv). */
 struct clFlowProcess {
@@ -120,7 +106,7 @@ int clFlowFigureBT::Step() {
         return state;
     }
     in = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (in->Trigger(0x400)) {
+    if (in->IsHeld(0x400)) {
         SetRumbleMode(1, 1, 1);
     }
     go = 0;
@@ -149,7 +135,7 @@ int clFlowFigureBT::Step() {
         }
         if (ok) {
             SetRumbleMode(0, 1, 1);
-            if (sync <= lbl_806DAC5C || in->Held(0x400)) {
+            if (sync <= lbl_806DAC5C || in->GetHeld(0x400)) {
                 SetLocalPcbRole(0);
                 g_gameMode = 0;
                 SetTimerModeEnabled(0);

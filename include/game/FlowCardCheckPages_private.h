@@ -8,13 +8,7 @@ void operator delete(void *p) throw();
 
 #include "game/types/Vec2.h"
 
-struct Sprite {
-    int id;
-    int prio;
-    int i8;
-    float x, y;
-    float sx, sy;
-};
+#include "game/types/Sprite.h"
 
 struct TextMgr {
     float x, y;
@@ -30,39 +24,12 @@ struct TextMgr {
 
 #include "game/types/PlayerData.h"
 
-struct InputPlayer {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual float Stick();
-    virtual float v5();
-    virtual void v6();
-    virtual void v7();
-    virtual unsigned int Held(int mask);
-};
+#include "game/types/clInputInterface.h"
+typedef clInputInterface InputPlayer;
 
 #include "game/types/InputState.h"
 
-struct ResCtrl {
-    int resId;
-    int pad_004, mode, pad_00C;
-    unsigned char flag, pad11[3];
-    float x, y, z, width, height, pad_028, scaleX, scaleY;
-    unsigned int colors[4];
-    bool flipX;
-    bool flipY;
-    char pad46[2];
-    int tail[4];
-    ResCtrl();
-    ~ResCtrl() {}
-    void Show(float px, float py, float pz) {
-        flag = 1;
-        x = px;
-        y = py;
-        z = pz;
-    }
-};
+#include "game/types/ResCtrl.h"
 
 class clIndicator {
 public:

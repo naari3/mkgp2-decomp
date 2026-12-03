@@ -3,7 +3,7 @@ typedef struct ClSoundQueue { unsigned int id; int state, delay; } ClSoundQueue;
 extern ClSoundQueue g_soundQueue[37];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern unsigned char lbl_806CFCA0, g_soundReverbOn;
+extern unsigned char g_soundSystemVolume, g_soundReverbOn;
 extern const float lbl_806D94F8;
 extern const char lbl_8037CFF4[];
 extern void DebugPrintf(const char*, ...);
@@ -91,21 +91,21 @@ void ClSound_UpdateVoices(void) {
             if (voice->handle == -1) {
                 if (voice->id != 1 && voice->id != 2) {
                     if (voice->category == 0 || voice->category == 1) {
-                        voice->handle=sndFXStartEx(lbl_80379554[id].effect,(int)((float)lbl_80379554[id].volume*((float)g_backupData.b2F*lbl_806D94F8)),255,0);
+                        voice->handle=sndFXStartEx(g_soundDefs[id].effect,(int)((float)g_soundDefs[id].volume*((float)g_backupData.b2F*lbl_806D94F8)),255,0);
                     } else {
-                        voice->handle=sndFXStartEx(lbl_80379554[id].effect,lbl_80379554[id].volume,255,0);
+                        voice->handle=sndFXStartEx(g_soundDefs[id].effect,g_soundDefs[id].volume,255,0);
                     }
                 } else {
-                    voice->handle=sndFXStartEx(lbl_80379554[id].effect,lbl_80379554[id].volume,255,0);
+                    voice->handle=sndFXStartEx(g_soundDefs[id].effect,g_soundDefs[id].volume,255,0);
                 }
                 if (voice->handle == -1) {
-                    DebugPrintf(lbl_8037CFF4,lbl_80379554[id].effect);
+                    DebugPrintf(lbl_8037CFF4,g_soundDefs[id].effect);
                     continue;
                 }
             } else if (sndFXCheck(voice->handle)==-1) {
                 voice->handle=-1;
-                if ((lbl_80379554[id].attributes&1) && !(voice->flags&0x400)) {
-                    voice->flags |= ((lbl_80379554[id].attributes&2)?0:0x200)|0x410;
+                if ((g_soundDefs[id].attributes&1) && !(voice->flags&0x400)) {
+                    voice->flags |= ((g_soundDefs[id].attributes&2)?0:0x200)|0x410;
                     if (voice->pan != 64) voice->flags |= 0x20;
                     if (voice->surround != 64) voice->flags |= 0x40;
                     if (voice->pitch != 0x2000) voice->flags |= 0x80;
@@ -120,8 +120,8 @@ void ClSound_UpdateVoices(void) {
         if (voice->flags & 0x3f0) {
             if (voice->flags & 0x10) {
                 unsigned int volume;
-                unsigned char scaled=(lbl_806CFCA0*(voice->volume*voice->scale)) >> 14;
-                if (lbl_80379554[id].mode==0) volume=(unsigned char)Clamp_Int(scaled,0,127);
+                unsigned char scaled=(g_soundSystemVolume*(voice->volume*voice->scale)) >> 14;
+                if (g_soundDefs[id].mode==0) volume=(unsigned char)Clamp_Int(scaled,0,127);
                 else volume=(unsigned char)Clamp_Int(scaled,0,127);
                 if (voice->id != 1 && voice->id != 2 && (voice->category==0 || voice->category==1)) {
                     float gain, level, setting, product;

@@ -8,10 +8,6 @@ static inline u16 ChecksumFrom(u8* p, u16 sum, u32 n) {
     return sum;
 }
 
-/* fakematch (compiler setting): keep the same common-subexpression setting
- * as BackupWriteRecord. natural: build both record operations with that flag. */
-#pragma push
-#pragma opt_common_subs off
 s32 BackupReadRecord(u32 chan, void* data, BackupEntry* e) {
     u8* buffer;
     BOOL* valid;
@@ -32,10 +28,11 @@ s32 BackupReadRecord(u32 chan, void* data, BackupEntry* e) {
         return 1;
     }
     size = (e->cfg.size + 3) & ~3;
-    info = &lbl_806DC918[chan];
+    info = g_amBackupInfo;
+    info += chan;
     mode = (e->cfg.flags >> 4) & 1;
     recSize = (size + 0xC + info->align - 1) & -info->align;
-    if (BackupReadBytes(chan, mode, e->addr, ambackup_nm1_bss_806835E0,
+    if (BackupReadBytes(chan, mode, e->addr, g_amBackupBuffer,
                       (e->cfg.flags & 2) ? recSize * 2 : recSize)) {
         return 1;
     }
@@ -43,7 +40,7 @@ s32 BackupReadRecord(u32 chan, void* data, BackupEntry* e) {
     ok[1] = e->cfg.flags & 2;
     valid = ok;
     words = size >> 2;
-    buffer = ambackup_nm1_bss_806835E0;
+    buffer = g_amBackupBuffer;
     for (i = 0, off = 0; i < 2; i++, off += recSize, valid++) {
         if (!*valid) {
             break;
@@ -69,7 +66,7 @@ s32 BackupReadRecord(u32 chan, void* data, BackupEntry* e) {
             k = 1 - j;
         }
         if (ok[k]) {
-            memcpy(data, ambackup_nm1_bss_806835E0 + k * recSize + 0xC, e->cfg.size);
+            memcpy(data, g_amBackupBuffer + k * recSize + 0xC, e->cfg.size);
             break;
         }
     }
@@ -85,4 +82,3 @@ s32 BackupReadRecord(u32 chan, void* data, BackupEntry* e) {
     }
     return !ok[0];
 }
-#pragma pop

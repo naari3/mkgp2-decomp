@@ -1,16 +1,6 @@
 #include "game/types/reg_args.h"
-class InputPlayer {
-public:
-    virtual ~InputPlayer();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void *IsPressed(int mask);
-};
+#include "game/types/clInputInterface.h"
+typedef clInputInterface InputPlayer;
 
 struct CardReader {
     char pad00[0x10];
@@ -76,7 +66,7 @@ extern "C" int clFlowEntry_Poll(EntryScene *self) {
             SetLocalPcbRole(0);
             self->next = 9;
         }
-    } else if (pad->IsPressed(0x2000) != 0) {
+    } else if (pad->GetPressed(0x2000) != 0) {
         SetRumbleMode(0, 1, 1);
         SetPcbScratchFlag_806d11a4();
     }

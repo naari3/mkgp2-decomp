@@ -5,7 +5,7 @@ typedef struct TEXPaletteEntry {
 } TEXPaletteEntry;
 
 extern int g_texPaletteHeap;
-extern void *lbl_806CF010;
+extern void *__OSCurrHeap;
 extern char lbl_80312FE8[];
 
 extern int sprintf(char *dst, const char *fmt, ...);
@@ -17,7 +17,7 @@ void TEXReleasePalette(TEXPalette *palette)
 
     sprintf(buf, lbl_80312FE8, palette, palette->data);
     if (g_texPaletteHeap == -1) {
-        OSFreeToHeap(lbl_806CF010, palette->data);
+        OSFreeToHeap(__OSCurrHeap, palette->data);
     } else {
         OSFreeToHeap((void *)g_texPaletteHeap, palette->data);
     }

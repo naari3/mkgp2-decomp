@@ -45,7 +45,7 @@ typedef struct SoundQueue {
 } SoundQueue;
 
 extern u8 ClSound_Initialized;
-extern SoundDef lbl_80379554[];
+extern SoundDef g_soundDefs[];
 extern SoundQueue g_soundQueue[];
 extern SoundSlot g_soundVoices[];
 
@@ -165,8 +165,8 @@ int SoundMgr_Play(u32 id) {
         SoundQueue_Stop(g_soundVoices[slot].info.id);
         g_soundVoices[slot].flags = (g_soundVoices[slot].flags & ~6) | 4;
     }
-    if (lbl_80379554[index].info.type == 2) {
-        info = &lbl_80379554[index].info;
+    if (g_soundDefs[index].info.type == 2) {
+        info = &g_soundDefs[index].info;
         s = slots;
         for (j = 0; j < 32; j++, s++) {
             if (s->info.id != 0xFFFFFFFF && s->info.group == info->group &&
@@ -184,18 +184,18 @@ int SoundMgr_Play(u32 id) {
     if (i >= 32) {
         return 0;
     }
-    g_soundVoices[i].flags = (((lbl_80379554[index].info.x18 >> 1) & 1) ? 0 : 0x200) | 0x11;
+    g_soundVoices[i].flags = (((g_soundDefs[index].info.x18 >> 1) & 1) ? 0 : 0x200) | 0x11;
     g_soundVoices[i].info.id = id;
-    g_soundVoices[i].info.group = lbl_80379554[index].info.group;
-    g_soundVoices[i].info.x18 = lbl_80379554[index].info.x15;
+    g_soundVoices[i].info.group = g_soundDefs[index].info.group;
+    g_soundVoices[i].info.x18 = g_soundDefs[index].info.x15;
     g_soundVoices[i].info.xC = -1;
     g_soundVoices[i].info.x10 = 0x80;
     g_soundVoices[i].info.x11 = 0x7F;
     g_soundVoices[i].info.x12 = 0x40;
     g_soundVoices[i].info.x13 = 0x40;
-    g_soundVoices[i].info.x14 = lbl_80379554[index].info.x12;
+    g_soundVoices[i].info.x14 = g_soundDefs[index].info.x12;
     g_soundVoices[i].info.x16 = 0x2000;
-    g_soundVoices[i].info.x19 = lbl_80379554[index].info.x14;
+    g_soundVoices[i].info.x19 = g_soundDefs[index].info.x14;
     if (g_soundVoices[i].info.x14 != 0x2000) {
         g_soundVoices[i].flags |= 0x80;
     }

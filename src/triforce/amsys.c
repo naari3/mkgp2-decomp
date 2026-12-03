@@ -92,7 +92,6 @@ typedef struct AmBackupDesc {
     u32 flags;
 } AmBackupDesc;
 
-extern s32 lbl_806CF010;
 
 extern s32 exi_disconnect(s32 a0);
 extern s32 exi_connect2(s32 a0, s32 a1);
@@ -135,13 +134,13 @@ extern u8* Jvs_GetTxResultPtr(void);
 
 extern AmThread g_amSendThread;
 extern AmThread g_amIrqThread;
-extern AmBackup amsys_bss_806A44A8;
-extern AmSys amsys_bss_806A469C;
+extern AmBackup g_amBackup;
+extern AmSys g_amSys;
 
-extern u32 amsys_bss_806D1E48;
-extern u32 amsys_bss_806D1E4C;
-extern u8 amsys_bss_806D1E50;
-extern s32 amsys_bss_806D1E54;
+extern u32 g_amSysNetRetries;
+extern u32 g_amSysNetWaitTicks;
+extern u8 g_amSysNetChan;
+extern s32 g_amSysExiRefCount;
 
 static const AmBackupDesc BackupDesc = {"ACBU0001", 0x1F4, 0x83};
 static const AmNetCfg DefaultNetCfg = {0x20, 0x0E, 0x1A, 0xFF, 0xFF, 0xFF};
@@ -161,15 +160,15 @@ static inline void InsertDash(char* s) {
 }
 
 AmInfo* AmSys_GetInfo(void) {
-    return &amsys_bss_806A469C.info;
+    return &g_amSys.info;
 }
 
 BOOL fn_80293BCC(void) {
-    return amsys_bss_806A469C.state >= 4;
+    return g_amSys.state >= 4;
 }
 
 u32 AmSys_IsReady(void) {
-    return amsys_bss_806A469C.ready;
+    return g_amSys.ready;
 }
 
 BOOL AmSys_ValidateNetCfg(AmNetCfg* cfg) {
@@ -223,7 +222,7 @@ BOOL AmSys_ValidateNetCfg(AmNetCfg* cfg) {
 s32 AmSys_LoadFirmware(u8 id);
 
 s32 fn_80293DD4(void) {
-    AmSys* s = &amsys_bss_806A469C;
+    AmSys* s = &g_amSys;
     AmFirm* firm;
     AmInfo* info;
     s32 i;
@@ -236,53 +235,53 @@ s32 fn_80293DD4(void) {
     case 4:
         break;
     case 1:
-        amsys_bss_806A469C.mbId = Net_DetectMediaBoard();
-        if (amsys_bss_806A469C.mbId == 0) {
+        g_amSys.mbId = Net_DetectMediaBoard();
+        if (g_amSys.mbId == 0) {
             s->state = 0;
             break;
         }
         s->state = 2;
-        AmSys_LoadFirmware(amsys_bss_806A469C.mbId);
+        AmSys_LoadFirmware(g_amSys.mbId);
     case 2:
-        firm = &amsys_bss_806A469C.firm;
-        if (fn_8028D8CC(amsys_bss_806A469C.mbId, &firm->size) != 0) {
+        firm = &g_amSys.firm;
+        if (fn_8028D8CC(g_amSys.mbId, &firm->size) != 0) {
             break;
         }
-        amsys_bss_806A469C.numCoin = fn_8028D870();
-        if (amsys_bss_806A469C.ownFirm != 0 && firm->size != 0 && firm->buf != NULL) {
+        g_amSys.numCoin = fn_8028D870();
+        if (g_amSys.ownFirm != 0 && firm->size != 0 && firm->buf != NULL) {
             firm->size = 0;
-            OSFreeToHeap(lbl_806CF010, firm->buf);
+            OSFreeToHeap(__OSCurrHeap, firm->buf);
             firm->buf = NULL;
         }
         s->state = 3;
-        amsys_bss_806D1E4C = 0;
-        amsys_bss_806D1E48 = 0;
-        amsys_bss_806D1E50 = 0;
+        g_amSysNetWaitTicks = 0;
+        g_amSysNetRetries = 0;
+        g_amSysNetChan = 0;
     case 3:
-        if (amsys_bss_806D1E4C == 0) {
-            amsys_bss_806D1E50 = fn_80290E44(0, 1);
-            if (amsys_bss_806D1E50 == 0) {
+        if (g_amSysNetWaitTicks == 0) {
+            g_amSysNetChan = fn_80290E44(0, 1);
+            if (g_amSysNetChan == 0) {
                 s->state = 0;
                 break;
             }
         }
         ip = 0;
-        if (fn_80290DB0(amsys_bss_806D1E50, &ip) != 0) {
-            if (++amsys_bss_806D1E4C < 60) {
+        if (fn_80290DB0(g_amSysNetChan, &ip) != 0) {
+            if (++g_amSysNetWaitTicks < 60) {
                 break;
             }
-            if (++amsys_bss_806D1E48 >= 10) {
+            if (++g_amSysNetRetries >= 10) {
                 s->state = 0;
             }
-            amsys_bss_806D1E4C = 0;
-            NetChan_Free(amsys_bss_806D1E50);
-            amsys_bss_806D1E50 = 0;
-            fn_8028EAA8(amsys_bss_806A469C.mbId);
+            g_amSysNetWaitTicks = 0;
+            NetChan_Free(g_amSysNetChan);
+            g_amSysNetChan = 0;
+            fn_8028EAA8(g_amSys.mbId);
             break;
         }
-        amsys_bss_806D1E50 = 0;
+        g_amSysNetChan = 0;
         Net_SetBase(0, ip);
-        info = &amsys_bss_806A469C.info;
+        info = &g_amSys.info;
         ver = 0;
         fn_80290C6C(&ver, NULL);
         info->mbVer[1] = ver;
@@ -294,46 +293,46 @@ s32 fn_80293DD4(void) {
             }
             info->mbSerial[i] = '-';
         }
-        amsys_bss_806A469C.ip = ip;
-        amsys_bss_806A469C.netId = Net_AddDevice(amsys_bss_806A469C.mbId);
-        if (amsys_bss_806A469C.netId == 0) {
+        g_amSys.ip = ip;
+        g_amSys.netId = Net_AddDevice(g_amSys.mbId);
+        if (g_amSys.netId == 0) {
             s->state = 4;
             break;
         }
         s->state = 5;
     case 5:
-        if (fn_8028D8CC(amsys_bss_806A469C.netId, NULL) != 0) {
+        if (fn_8028D8CC(g_amSys.netId, NULL) != 0) {
             break;
         }
         s->state = 6;
-        amsys_bss_806D1E4C = 0;
-        amsys_bss_806D1E48 = 0;
-        amsys_bss_806D1E50 = 0;
+        g_amSysNetWaitTicks = 0;
+        g_amSysNetRetries = 0;
+        g_amSysNetChan = 0;
     case 6:
-        if (amsys_bss_806D1E4C == 0) {
-            amsys_bss_806D1E50 = fn_80290E44(0x80000000, 1);
-            if (amsys_bss_806D1E50 == 0) {
+        if (g_amSysNetWaitTicks == 0) {
+            g_amSysNetChan = fn_80290E44(0x80000000, 1);
+            if (g_amSysNetChan == 0) {
                 s->state = 0;
                 break;
             }
         }
         ip = 0;
-        if (fn_80290DB0(amsys_bss_806D1E50, &ip) != 0) {
-            if (++amsys_bss_806D1E4C < 60) {
+        if (fn_80290DB0(g_amSysNetChan, &ip) != 0) {
+            if (++g_amSysNetWaitTicks < 60) {
                 break;
             }
-            if (++amsys_bss_806D1E48 >= 10) {
+            if (++g_amSysNetRetries >= 10) {
                 s->state = 4;
-                amsys_bss_806A469C.netId = 0;
+                g_amSys.netId = 0;
             }
-            amsys_bss_806D1E4C = 0;
-            NetChan_Free(amsys_bss_806D1E50);
-            amsys_bss_806D1E50 = 0;
-            fn_8028EAA8(amsys_bss_806A469C.netId);
+            g_amSysNetWaitTicks = 0;
+            NetChan_Free(g_amSysNetChan);
+            g_amSysNetChan = 0;
+            fn_8028EAA8(g_amSys.netId);
             break;
         }
-        amsys_bss_806D1E50 = 0;
-        info = &amsys_bss_806A469C.info;
+        g_amSysNetChan = 0;
+        info = &g_amSys.info;
         unused = 0;
         fn_80290B28(&unused, NULL);
         info->netVer[1] = unused;
@@ -353,18 +352,18 @@ s32 fn_80293DD4(void) {
 
 s32 AmSys_SaveCoinBackup(void) {
     s32 ret = 0;
-    AmBackup* bk = &amsys_bss_806A44A8;
+    AmBackup* bk = &g_amBackup;
     s32 r;
 
     if (AmCoin_TakeDirty(1)) {
         AmCoin_GetSlots(bk->slot);
-        amsys_bss_806A469C.dirty = 1;
+        g_amSys.dirty = 1;
     }
     if (AmCoin_TakeDirty(2)) {
         AmCoin_GetStats(bk->jvsCfg);
-        amsys_bss_806A469C.dirty = 1;
+        g_amSys.dirty = 1;
     }
-    if (amsys_bss_806A469C.dirty != 0) {
+    if (g_amSys.dirty != 0) {
         r = BackupWriteSlot0(0, bk);
         if (r == 5) {
             ret = 6;
@@ -372,7 +371,7 @@ s32 AmSys_SaveCoinBackup(void) {
             ret = 1;
         }
         if (r != 5) {
-            amsys_bss_806A469C.dirty = 0;
+            g_amSys.dirty = 0;
         }
     }
     return ret;
@@ -442,7 +441,7 @@ s32 AmSys_LoadFirmware(u8 id) {
     AmFirm firm;
     s32 entry;
 
-    if (amsys_bss_806A469C.firm.size != 0 && amsys_bss_806A469C.firm.buf != NULL) {
+    if (g_amSys.firm.size != 0 && g_amSys.firm.buf != NULL) {
         return 0;
     }
     switch (id) {
@@ -454,19 +453,19 @@ s32 AmSys_LoadFirmware(u8 id) {
         DVDFastOpen(entry, &fi);
         memset(&firm, 0, sizeof(firm));
         firm.size = fi.length;
-        firm.buf = OSAllocFromHeap(lbl_806CF010, fi.length);
+        firm.buf = OSAllocFromHeap(__OSCurrHeap, fi.length);
         if (firm.buf == NULL) {
             DVDClose(&fi);
             return 1;
         }
         if (DVDReadPrio(&fi, firm.buf, firm.size, 0, 2) < firm.size) {
-            OSFreeToHeap(lbl_806CF010, firm.buf);
+            OSFreeToHeap(__OSCurrHeap, firm.buf);
             DVDClose(&fi);
             return 1;
         }
         DVDClose(&fi);
-        amsys_bss_806A469C.firm = firm;
-        amsys_bss_806A469C.ownFirm = 1;
+        g_amSys.firm = firm;
+        g_amSys.ownFirm = 1;
         break;
     }
     return 0;
@@ -477,7 +476,7 @@ s32 AmSys_Shutdown(void) {
     Net_Shutdown();
     AmCoin_Clear();
     fn_80288B80();
-    memset(&amsys_bss_806A469C, 0, sizeof(AmSys));
+    memset(&g_amSys, 0, sizeof(AmSys));
     return 0;
 }
 
@@ -498,29 +497,29 @@ static inline void GetDate(u8* out) {
 }
 
 s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
-    AmBackup* bk = &amsys_bss_806A44A8;
+    AmBackup* bk = &g_amBackup;
     AmOptions opt;
     AmInfo* info;
     s32 i;
     u32 r;
 
-    amsys_bss_806D1E54 = 0;
-    memset(&amsys_bss_806A469C, 0, sizeof(AmSys));
-    amsys_bss_806A469C.ready = 0;
-    amsys_bss_806A469C.mode = mode;
-    amsys_bss_806A469C.dirty = 0;
-    amsys_bss_806A469C.state = 1;
-    amsys_bss_806A469C.mbId = 0;
-    amsys_bss_806A469C.netId = 0;
-    amsys_bss_806A469C.numCoin = 8;
+    g_amSysExiRefCount = 0;
+    memset(&g_amSys, 0, sizeof(AmSys));
+    g_amSys.ready = 0;
+    g_amSys.mode = mode;
+    g_amSys.dirty = 0;
+    g_amSys.state = 1;
+    g_amSys.mbId = 0;
+    g_amSys.netId = 0;
+    g_amSys.numCoin = 8;
     if (optIn != NULL) {
         memcpy(&opt, optIn, sizeof(AmOptions));
     } else {
         memset(&opt, 0, sizeof(AmOptions));
     }
     if (opt.firm.size != 0 && opt.firm.buf != NULL) {
-        amsys_bss_806A469C.firm = opt.firm;
-        amsys_bss_806A469C.ownFirm = 0;
+        g_amSys.firm = opt.firm;
+        g_amSys.ownFirm = 0;
     }
     if (BackupInit(&BackupDesc) != 0) {
         return 2;
@@ -530,13 +529,13 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
         memset(bk, 0, sizeof(AmBackup));
         bk->version = 1;
         bk->netCfg = DefaultNetCfg;
-        amsys_bss_806A469C.dirty = 1;
+        g_amSys.dirty = 1;
     } else if (r != 0) {
-        amsys_bss_806A469C.dirty = 1;
+        g_amSys.dirty = 1;
     }
     if (bk->version < 1) {
         bk->version = 1;
-        amsys_bss_806A469C.dirty = 1;
+        g_amSys.dirty = 1;
     }
     if (opt.coinA != 0) {
         bk->coinCfg[0] = opt.coinA;
@@ -552,59 +551,59 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
     }
     if (opt.clearCoin != 0) {
         memset(bk->slot, 0, sizeof(bk->slot));
-        amsys_bss_806A469C.dirty = 1;
+        g_amSys.dirty = 1;
     } else {
         for (i = 0; i < bk->coinCfg[2]; i++) {
             if (opt.keep & 1) {
                 bk->slot[i].credits = 0;
-                amsys_bss_806A469C.dirty = 1;
+                g_amSys.dirty = 1;
             }
             if (~opt.keep & 2) {
                 bk->slot[i].bonus = 0;
-                amsys_bss_806A469C.dirty = 1;
+                g_amSys.dirty = 1;
             }
             if (~opt.keep & 4) {
                 bk->slot[i].total = 0;
-                amsys_bss_806A469C.dirty = 1;
+                g_amSys.dirty = 1;
             }
             if (~opt.keep & 8) {
                 bk->slot[i].service = 0;
-                amsys_bss_806A469C.dirty = 1;
+                g_amSys.dirty = 1;
             }
         }
     }
     AmCoin_Init(bk->coinCfg, bk->slot, bk->jvsCfg);
     if (AmCoin_TakeDirty(0)) {
         AmCoin_GetConfig(bk->coinCfg);
-        amsys_bss_806A469C.dirty = 1;
+        g_amSys.dirty = 1;
     }
     if (AmCoin_TakeDirty(1)) {
         AmCoin_GetSlots(bk->slot);
-        amsys_bss_806A469C.dirty = 1;
+        g_amSys.dirty = 1;
     }
     if (AmCoin_TakeDirty(2)) {
         AmCoin_GetStats(bk->jvsCfg);
-        amsys_bss_806A469C.dirty = 1;
+        g_amSys.dirty = 1;
     }
     if (!AmSys_ValidateNetCfg(&bk->netCfg)) {
-        amsys_bss_806A469C.dirty = 1;
+        g_amSys.dirty = 1;
     }
-    if (amsys_bss_806A469C.dirty != 0) {
+    if (g_amSys.dirty != 0) {
         BackupWriteSlot0(0, bk);
-        amsys_bss_806A469C.dirty = 0;
+        g_amSys.dirty = 0;
     }
     if (Net_Init(netArg) != 0) {
         return 3;
     }
     Net_SetCallback(0, bk->jvsCfg);
-    info = &amsys_bss_806A469C.info;
+    info = &g_amSys.info;
     Net_SetCallback(1, info);
     AmSys_StartNetThreads();
     if (AmJvs_Init() != 0) {
         return 4;
     }
     AmJvs_SetBaseOutput(&bk->netCfg);
-    amsys_bss_806A469C.ready = 1;
+    g_amSys.ready = 1;
     memcpy(info->region, bk->region, 2);
     memcpy(info->jvsVer, Jvs_GetTxResultPtr() + 0x20, 2);
     memcpy(info->jvsCmdVer, Jvs_GetTxResultPtr() + 0x22, 2);
@@ -623,25 +622,25 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
 }
 
 s32 AmSys_ExiRelease(s32 a0) {
-    if (--amsys_bss_806D1E54 == 0) {
+    if (--g_amSysExiRefCount == 0) {
         return exi_disconnect(a0);
     }
     return 1;
 }
 
 s32 AmSys_ExiAcquire(s32 a0, s32 a1) {
-    if (amsys_bss_806D1E54++ == 0) {
+    if (g_amSysExiRefCount++ == 0) {
         return exi_connect2(a0, a1);
     }
     return 1;
 }
 
 /* CW allocates these deferred zero-initialized definitions in reverse order. */
-s32 amsys_bss_806D1E54;
-u8 amsys_bss_806D1E50;
-u32 amsys_bss_806D1E4C;
-u32 amsys_bss_806D1E48;
-AmSys amsys_bss_806A469C;
-AmBackup amsys_bss_806A44A8;
+s32 g_amSysExiRefCount;
+u8 g_amSysNetChan;
+u32 g_amSysNetWaitTicks;
+u32 g_amSysNetRetries;
+AmSys g_amSys;
+AmBackup g_amBackup;
 AmThread g_amIrqThread;
 AmThread g_amSendThread;

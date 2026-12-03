@@ -1,22 +1,8 @@
 /* Weather ambience, music ducking, and BGM transitions. */
 typedef struct Vec16B { float x,y,z; } Vec16B;
 typedef struct Kart16B { char pad[0x2d0]; unsigned char player; } Kart16B;
-typedef struct Weather16B {
-    unsigned char kind, volume;
-    unsigned char pad2[2];
-    const int *bgm;
-    int mode, phase;
-    unsigned char flag10;
-    float fade14;
-    unsigned char flag18;
-    float fade1c;
-    int level;
-    float fade24, duck;
-    unsigned char muted;
-    int player;
-    float matrix[8][3][4];
-} Weather16B;
-extern Weather16B *g_weatherSystem;
+#include "game/types/WeatherSystem.h"
+extern WeatherSystem *g_weatherSystem;
 extern unsigned char g_weatherSystemInitialized;
 extern const float lbl_806D8AD0, kWeatherInitFloatA, kWeatherInitFloatB;
 extern const float lbl_806D8ADC, lbl_806D8AE0, lbl_806D8AE4, lbl_806D8AE8;
@@ -65,7 +51,7 @@ static inline void KartPosition(Kart16B *k, Vec16B *p) {
     p->y=KartDriver_GetKartRootMtx(k)[7];
     p->z=KartDriver_GetKartRootMtx(k)[11];
 }
-void fn_8016B32C(Weather16B *w) {
+void fn_8016B32C(WeatherSystem *w) {
     if (g_weatherSystemInitialized) {
         int i;
         g_weatherSystemInitialized=0;

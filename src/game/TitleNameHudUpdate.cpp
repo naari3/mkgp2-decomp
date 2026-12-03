@@ -72,9 +72,9 @@ clTitleDisp2::clTitleDisp2(int layer_)
         float span = lbl_806DC168 * (float)(count - 1);
         float x = (lbl_806DC140.x - span * w) + lbl_806DC168 * w;
         {
-            GlyphText text;
+            TextManager text;
             int j;
-            TexMgr_SetTexture(text.tm(), name);
+            TexMgr_SetTexture(&text, name);
             for (i = 1, j = 0; i < count; i++, j++) {
                 int code;
                 float s;

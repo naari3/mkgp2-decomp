@@ -5971,7 +5971,7 @@ game/mapeffect/WeatherSystem_Init.c:
 	.text       start:0x8016C730 end:0x8016C850
 	.data       start:0x804910BC end:0x80491100
 
-game/mapeffect/fn_8016C850.c:
+game/mapeffect/PointList_FindWithinRadiusXZ.c:
 	extab       start:0x8001045C end:0x80010464
 	extabindex  start:0x8002621C end:0x80026228
 	.text       start:0x8016C850 end:0x8016C94C
@@ -6041,7 +6041,7 @@ game/mapeffect/EffectFA_Update.cpp:
 	extabindex  start:0x80026378 end:0x80026384
 	.text       start:0x8016F584 end:0x8016F9A0
 
-game/mapeffect/fn_8016F9A0.c:
+game/mapeffect/MapEffectFA_Dtor.c:
 	extab       start:0x80010678 end:0x80010680
 	extabindex  start:0x80026384 end:0x80026390
 	.text       start:0x8016F9A0 end:0x8016FA50
@@ -6753,7 +6753,7 @@ game/autodata/data_80495E30.c:
 game/autodata/rodata_80377F60.c:
 	.rodata     start:0x80377F60 end:0x80377F6C
 
-game/misc3d/fn_8018D638.c:
+game/misc3d/Float_Abs.c:
 	.text       start:0x8018D638 end:0x8018D64C
 
 game/misc3d/fn_8018D64C.c:
@@ -6987,7 +6987,7 @@ game/clstream/ClStream_Stop.c:
 	extabindex  start:0x80027230 end:0x8002723C
 	.text       start:0x80194B8C end:0x80194CEC
 
-game/clstream/fn_80194CEC.c:
+game/clstream/ClStream_FadeOut.c:
 	extab       start:0x8001232C end:0x80012334
 	extabindex  start:0x8002723C end:0x80027248
 	.text       start:0x80194CEC end:0x80194DD8
@@ -7400,7 +7400,7 @@ game/sprite/SprMgr_global.cpp:
 	.ctors      start:0x802E8914 end:0x802E8918
 	.bss        start:0x80678970 end:0x80678A0C
 
-game/sprite/fn_801A1798.c:
+game/voice/RaceVoice.c:
 	extab       start:0x80012A60 end:0x80012BA8
 	extabindex  start:0x80027638 end:0x80027824
 	.text       start:0x801A1798 end:0x801B70EC

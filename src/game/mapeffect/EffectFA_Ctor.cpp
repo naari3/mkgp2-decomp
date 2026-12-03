@@ -8,15 +8,15 @@ extern "C" const char lbl_8036DD7C[] = "magic_white.dat";
 #pragma force_active reset
 static inline void InitModels() {
     for (int i = 0; i < 3; i++) {
-        lbl_80491224[i] = new clNormal3D(EffectFA_Ctor_data_80491218[i], 0);
-        HSD_JObjSetFlagsAll(Archive_GetRootJObj(lbl_80491224[i]), 0x200);
-        JObjTree_SetMObjBuffers(Archive_GetRootJObj(lbl_80491224[i]), lbl_80495988);
+        g_mapEffectFAModels[i] = new clNormal3D(EffectFA_Ctor_data_80491218[i], 0);
+        HSD_JObjSetFlagsAll(Archive_GetRootJObj(g_mapEffectFAModels[i]), 0x200);
+        JObjTree_SetMObjBuffers(Archive_GetRootJObj(g_mapEffectFAModels[i]), lbl_80495988);
     }
 }
 
 MapEffectFA::MapEffectFA() {
     const char *data = EffectFA_Ctor_rodata_8036D960;
-    if (lbl_806D15D8 == 0) {
+    if (g_mapEffectFARefCount == 0) {
         lbl_806D15D0 = new clNormal3D(data + 0x71c, 1);
         clNormal3D_SetScale(lbl_806D15D0, lbl_806D8C28, 0, lbl_806D8C30, lbl_806D8C28, lbl_806D8C28);
         lbl_806D15D4 = ResolveJointByName(lbl_806D15D0, data + 0x72c);
@@ -24,7 +24,7 @@ MapEffectFA::MapEffectFA() {
         InitModels();
         MObjDefaultClass_Restore();
     }
-    lbl_806D15D8++;
+    g_mapEffectFARefCount++;
     position.x = lbl_806D8C28;
     position.y = lbl_806D8C28;
     position.z = lbl_806D8C28;
@@ -37,7 +37,7 @@ MapEffectFA::MapEffectFA() {
     int i;
     MapEffectDef *defs = (MapEffectDef *)(data + 0x6a0);
     for (i = 0; i < 6; i++) {
-        parts[i].joint = ResolveJointByName(lbl_80491224[defs[i].model], defs[i].joint);
+        parts[i].joint = ResolveJointByName(g_mapEffectFAModels[defs[i].model], defs[i].joint);
         parts[i].frame = -1;
         parts[i].time = lbl_806D8C28;
         parts[i].x = lbl_806D8C28;

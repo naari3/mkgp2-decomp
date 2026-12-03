@@ -4,8 +4,8 @@
 
 s32 NetChan_Reply(u8 ch) {
     s32 ret = 0;
-    if (amnet_nm3_bss_80699140.sendHook != NULL) {
-        amnet_nm3_bss_80699140.sendHook(ch);
+    if (g_amNet.sendHook != NULL) {
+        g_amNet.sendHook(ch);
     } else {
         ret = LockedSend(ch);
     }
@@ -20,7 +20,7 @@ s32 NetChan_Send(u8 id) {
     if (id == 0) {
         return 1;
     }
-    c = amnet_nm3_bss_80697940;
+    c = g_amNetChans;
     i = 0;
     for (n = 64; n != 0; n--) {
         if (!(c->tx.flags & 0x80) && c->tx.id == id) {
@@ -41,30 +41,30 @@ void Net_DevRead(u32 addr, void* buf, u32 len) {
 }
 
 u32 Net_GetTimeout(void) {
-    return amnet_nm3_bss_80699140.unkC8;
+    return g_amNet.unkC8;
 }
 
 u32* Net_GetResetState(void) {
-    return &amnet_nm3_bss_80699140.param;
+    return &g_amNet.param;
 }
 
 s32 Net_SetCallback(u32 idx, void* cb) {
     if (idx > 3) {
         return 1;
     }
-    amnet_nm3_bss_80699140.cb[idx] = cb;
+    g_amNet.cb[idx] = cb;
     return 0;
 }
 
 NetSendHook Net_SetSendHook(NetSendHook hook) {
-    NetSendHook old = amnet_nm3_bss_80699140.sendHook;
-    amnet_nm3_bss_80699140.sendHook = hook;
+    NetSendHook old = g_amNet.sendHook;
+    g_amNet.sendHook = hook;
     return old;
 }
 
 void* fn_8028D704(void* hook) {
-    void* old = amnet_nm3_bss_80699140.hookB0;
-    amnet_nm3_bss_80699140.hookB0 = hook;
+    void* old = g_amNet.hookB0;
+    g_amNet.hookB0 = hook;
     return old;
 }
 
@@ -72,7 +72,7 @@ s32 Net_SetBase(s32 idx, u32 base) {
     if (idx < 0 || idx > 1) {
         return 1;
     }
-    amnet_nm3_bss_80699140.base[idx] = base;
+    g_amNet.base[idx] = base;
     return 0;
 }
 
@@ -86,11 +86,11 @@ s32 Net_FindDeviceOfKind(s32 mask, u8 kind, u8* out) {
     NetDev* dev;
     u32 i;
 
-    for (i = 0; i < amnet_nm3_bss_80699140.numDev; i++) {
+    for (i = 0; i < g_amNet.numDev; i++) {
         if (rev) {
-            dev = &amnet_nm3_bss_80699140.dev[amnet_nm3_bss_80699140.numDev - 1 - i];
+            dev = &g_amNet.dev[g_amNet.numDev - 1 - i];
         } else {
-            dev = &amnet_nm3_bss_80699140.dev[i];
+            dev = &g_amNet.dev[i];
         }
         if (dev->kind == kind && NET_WANT(mask) == (NET_WANT(mask) & dev->flags)) {
             if (out != NULL) {
@@ -110,11 +110,11 @@ s32 Net_FindDevice(s32 mask, u8* out) {
     NetDev* dev;
     u32 i;
 
-    for (i = 0; i < amnet_nm3_bss_80699140.numDev; i++) {
+    for (i = 0; i < g_amNet.numDev; i++) {
         if (rev) {
-            dev = &amnet_nm3_bss_80699140.dev[amnet_nm3_bss_80699140.numDev - 1 - i];
+            dev = &g_amNet.dev[g_amNet.numDev - 1 - i];
         } else {
-            dev = &amnet_nm3_bss_80699140.dev[i];
+            dev = &g_amNet.dev[i];
         }
         if (want == (want & dev->flags)) {
             if (out != NULL) {
@@ -130,8 +130,8 @@ s32 Net_FindDevice(s32 mask, u8* out) {
 
 u32 fn_8028D870(void) {
     u32 ret = 8;
-    if (amnet_nm3_bss_80699140.numDev != 0 && FindDev(0x29) != NULL) {
-        ret = (u8)(amnet_nm3_bss_80699140.hwFlags & 7);
+    if (g_amNet.numDev != 0 && FindDev(0x29) != NULL) {
+        ret = (u8)(g_amNet.hwFlags & 7);
     }
     return ret;
 }

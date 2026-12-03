@@ -7,34 +7,7 @@
  * own copies of these classes. */
 extern "C" void Sprite_Destroy(void *s, int flag);
 extern "C" void SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
-struct ResCtrl {
-    int resId;
-    int pad_4;
-    int mode;
-    int pad_c;
-    unsigned char flag;
-    char pad11[3];
-    float x, y, z, width, height, field28, scaleX, scaleY;
-    unsigned int colors[4];
-    bool flipX;
-    bool flipY;
-    char pad46[2];
-    int tail[4];
-    ResCtrl();
-    ~ResCtrl() {}
-    void Show(float px, float py, float pz) {
-        flag = 1;
-        x = px;
-        y = py;
-        z = pz;
-    }
-    void SetColor(unsigned int c) {
-        colors[0] = c;
-        colors[1] = c;
-        colors[2] = c;
-        colors[3] = c;
-    }
-};
+#include "game/types/ResCtrl.h"
 struct SpriteObj {
     char pad0[4];
     int mode;

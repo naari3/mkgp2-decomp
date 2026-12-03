@@ -25,10 +25,10 @@ HudPart *clNoDisp_Create(int layer);
 unsigned char ServiceEnable_Get(void);
 unsigned char ServiceValue_Get(void);
 unsigned char Sci2Card_GetByteFlag1224(void);
-HudTask *FlowSceneList_Find(FlowSceneList *list, int id);
+clMnTaskInterface *FlowSceneList_Find(FlowSceneList *list, int id);
 void SpriteHandle_DrawLayerMask(int flags);
 void SpriteHandle_DrawSingleLayer(int mode);
-void clCSResultGP_DrawModels(HudTask *task);
+void clCSResultGP_DrawModels(clMnTaskInterface *task);
 void SpriteHandle_DrawAllLayersThunk2(void);
 }
 
@@ -115,8 +115,8 @@ void HudManager::DrawMasked(unsigned int mask) {
     }
     SpriteHandle_DrawLayerMask(flags);
     if (mask & 0x10000) {
-        HudTask *t = FlowSceneList_Find(list.p, 0x10);
-        if (t && t->Ready()) {
+        clMnTaskInterface *t = FlowSceneList_Find(list.p, 0x10);
+        if (t && t->CanDraw()) {
             t->Draw();
             switch (style) {
             case 0:

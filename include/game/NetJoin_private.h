@@ -15,22 +15,7 @@ extern "C" OSTime OSGetTime(void);
 #define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
 #define OSTicksToMilliseconds(ticks) ((ticks) / (OS_TIMER_CLOCK / 1000))
 
-struct Sprite {
-    int x0;
-    int layer;
-    int x8;
-    float x;
-    float y;
-    char pad14[0x20 - 0x14];
-    float alpha;
-    char pad24[0x30 - 0x24];
-    Sprite(int res, int a, int b);
-    ~Sprite();
-    void SetPos(float px, float py) {
-        x = px;
-        y = py;
-    }
-};
+#include "game/types/Sprite.h"
 
 struct SpriteBox {
     int h;
@@ -56,14 +41,7 @@ struct TextSprite {
 
 #include "game/types/SyncWaiter.h"
 
-struct FlowPanel {
-    int state;
-    char pad04[0x1C];
-    unsigned char showBg;
-    unsigned char x21;
-    char pad22[0x46];
-    FlowPanel();
-};
+#include "game/types/FlowPanel.h"
 
 struct ChoicePanel {
     char pad00[0x10];

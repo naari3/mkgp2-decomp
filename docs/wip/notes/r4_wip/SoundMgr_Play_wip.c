@@ -48,7 +48,7 @@ typedef struct SoundQueue {
 } SoundQueue;
 
 extern u8 ClSound_Initialized;
-extern SoundDef lbl_80379554[];
+extern SoundDef g_soundDefs[];
 extern SoundQueue g_soundQueue[];
 extern SoundSlot g_soundVoices[];
 
@@ -175,8 +175,8 @@ int SoundMgr_Play(u32 id) {
         SoundQueue_Stop(g_soundVoices[slot].info.id);
         g_soundVoices[slot].flags = (g_soundVoices[slot].flags & ~6) | 4;
     }
-    if (lbl_80379554[index].info.type == 2) {
-        info = &lbl_80379554[index].info;
+    if (g_soundDefs[index].info.type == 2) {
+        info = &g_soundDefs[index].info;
         s = slots;
         for (i = 0; i < 32; i++, s++) {
             if (s->info.id != 0xFFFFFFFF && s->info.group == info->group &&
@@ -194,7 +194,7 @@ int SoundMgr_Play(u32 id) {
     if (i >= 32) {
         return 0;
     }
-    def = &lbl_80379554[index];
+    def = &g_soundDefs[index];
     g_soundVoices[i].flags = (((def->info.x18 >> 1) & 1) ? 0 : 0x200) | 0x11;
     g_soundVoices[i].info.id = id;
     g_soundVoices[i].info.group = def->info.group;

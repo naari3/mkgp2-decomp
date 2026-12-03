@@ -1,5 +1,5 @@
 /* Deferred emission follows reverse target address order. The secondary
- * FlowSceneHost is a private base, so its RTTI is absent from the public
+ * clCardErrCheck is a private base, so its RTTI is absent from the public
  * base list while MWCC still emits its deleting-destructor adjustment. */
 #include "game/singleton.h"
 #include "game/types/clMnSystem.h"

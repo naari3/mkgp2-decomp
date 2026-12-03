@@ -115,23 +115,7 @@ extern const f32 lbl_806D9C60;
 extern const f32 lbl_806D9C64;
 }
 
-struct Sprite {
-    int pad_00; /* 0x00 */
-    int pad_04; /* 0x04 */
-    int pad_08; /* 0x08 */
-    f32 posX;       /* 0x0C */
-    f32 posY;       /* 0x10 */
-    f32 scaleX;     /* 0x14 */
-    f32 scaleY;     /* 0x18 */
-    f32 rotation;   /* 0x1C */
-    f32 alpha;      /* 0x20 */
-    char tail[12];
-    Sprite(int id, int flag, int anim);
-    Sprite(int id, f32 x, f32 y, int flag);
-    ~Sprite();
-    void SetScale(f32 scale) { scaleX = scale; scaleY = scale; }
-    void SetPos(f32 x, f32 y) { posX = x; posY = y; }
-};
+#include "game/types/Sprite.h"
 
 extern "C" {
 u8 Sprite_AdvanceAnim(Sprite *spr, f32 dt);
@@ -188,17 +172,8 @@ struct NamCam {
     }
 };
 
-struct InputPlayer {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual unsigned int vf8(int);
-};
+#include "game/types/clInputInterface.h"
+typedef clInputInterface InputPlayer;
 
 static inline InputState *GetInput(void) {
     return SINGLETON_INSTANCE(g_pInputState);
@@ -288,12 +263,12 @@ clFlowNamcam::clFlowNamcam() {
         labels[i]->SetPos(lbl_806D9C20,lbl_806D9C60);
         SpriteAnim_SetFlag(labels[i],1);
     }
-    background=new Sprite(0x1ad, lbl_806D9C20, lbl_806D9C38, 0);
-    title=new Sprite(0x5e, FLOAT_TITLE_BASE_X, FLOAT_TITLE_POS_Y, 1);
-    frameA=new Sprite(0x5f, lbl_806D9C20, lbl_806D9C38, 1);
-    frameB=new Sprite(0x63, lbl_806D9C20, lbl_806D9C38, 1);
-    slots[0]=new Sprite(0x60, lbl_806D9C20, lbl_806D9C64, 0);
-    slots[1]=new Sprite(0x61, lbl_806D9C20, lbl_806D9C64, 0);
+    background=new Sprite(0x1ad, 0, lbl_806D9C20, lbl_806D9C38);
+    title=new Sprite(0x5e, 1, FLOAT_TITLE_BASE_X, FLOAT_TITLE_POS_Y);
+    frameA=new Sprite(0x5f, 1, lbl_806D9C20, lbl_806D9C38);
+    frameB=new Sprite(0x63, 1, lbl_806D9C20, lbl_806D9C38);
+    slots[0]=new Sprite(0x60, 0, lbl_806D9C20, lbl_806D9C64);
+    slots[1]=new Sprite(0x61, 0, lbl_806D9C20, lbl_806D9C64);
     complete=0; captured=0; slot=0; selection=0; counter=0; cursorL=0; cursorR=0; syncWait=0;
     namcam=new NamCam;
     next=-1;
@@ -308,7 +283,7 @@ clFlowNamcam::clFlowNamcam() {
         skip=1; prompt=0; ticks=0xd2;
     } else {
         skip=0;
-        prompt=new Sprite(0xcd, FLOAT_ANIM_RESET, FLOAT_ANIM_RESET, 0);
+        prompt=new Sprite(0xcd, 0, FLOAT_ANIM_RESET, FLOAT_ANIM_RESET);
         ticks=0; PlaySoundDSP(0x272); InitRumbleController(1); SetRumbleOutput(0,1);
     }
     EndScreenFade(0);
@@ -424,8 +399,8 @@ int clFlowNamcam::Update() {
             spr->scaleX = FLOAT_FOCUSED_SCALE;
             spr->scaleY = FLOAT_FOCUSED_SCALE;
             spr = title;
-            spr->posX = FLOAT_TITLE_STEP_X * (f32)selection + FLOAT_TITLE_BASE_X;
-            spr->posY = FLOAT_TITLE_POS_Y;
+            spr->x = FLOAT_TITLE_STEP_X * (f32)selection + FLOAT_TITLE_BASE_X;
+            spr->y = FLOAT_TITLE_POS_Y;
             PlayCursorMoveSE();
         }
     }
@@ -520,11 +495,11 @@ static inline int ConfirmTick(clFlowNamcam *self) {
         self->cursorL = new Sprite(0x5b, 1, 0);
         self->cursorR = new Sprite(0x5b, 1, 0);
         spr = self->cursorL;
-        spr->posX = FLOAT_CURSOR_LEFT_X;
-        spr->posY = FLOAT_CURSOR_Y;
+        spr->x = FLOAT_CURSOR_LEFT_X;
+        spr->y = FLOAT_CURSOR_Y;
         spr = self->cursorR;
-        spr->posX = FLOAT_CURSOR_RIGHT_X;
-        spr->posY = FLOAT_CURSOR_Y;
+        spr->x = FLOAT_CURSOR_RIGHT_X;
+        spr->y = FLOAT_CURSOR_Y;
     }
     if (self->counter == 0x1e0) {
         PlaySoundDSP(0x276);
@@ -543,7 +518,7 @@ static inline int ConfirmTick(clFlowNamcam *self) {
         }
     }
     if (self->namcam->ready != 0) {
-        if (player->vf8(0x2000) != 0) {
+        if (player->GetPressed(0x2000) != 0) {
             confirmed = 1;
         }
     }

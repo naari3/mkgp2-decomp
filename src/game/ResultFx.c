@@ -273,8 +273,8 @@ void clCSPartsChallenge::Update() {
     }
     pressed = 0;
     if (state == 1 || state == 6) {
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x100) ||
-            InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x2000)) {
+        if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x100) ||
+            InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x2000)) {
             SetRumbleMode(0, 1, 1);
             pressed = 1;
         }

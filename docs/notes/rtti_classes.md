@@ -665,9 +665,9 @@ the clCDispInterface table; the base destructor is the last function.
 
 `game/clMrrDisp2.cpp` (the rival faces over the course bar) replaces six
 units: `fn_80242DEC.c` and `fn_80242E04.c` (slots 3 and 2, written as C over
-a `SelectionSlots` view), `fn_80242E80.cpp` (slot 1), `fn_80243074.cpp`
-(`calcCenter`, named by its own error string), `fn_80243464.cpp`, and
-`fn_802437AC.cpp`, which already emitted clMrrFace and clMrrCaution. The
+a `SelectionSlots` view), `fn_80242E80.cpp` (slot 1), `clMrrDisp2_CalcCenter.cpp`
+(`calcCenter`, named by its own error string), `clMrrDisp2_UpdateFaces.cpp`, and
+`clMrrDisp2_SetPath.cpp`, which already emitted clMrrFace and clMrrCaution. The
 three private headers (`RivalMarkerPrivate.h`, `SelectionSlotsPrivate.h`,
 `ItemListHudPrivate.h`) were four views of the same object and are gone;
 `ItemListHud : HudPart` with its dummy `_keyH` slot is the class now.
@@ -679,8 +679,8 @@ three private headers (`RivalMarkerPrivate.h`, `SelectionSlotsPrivate.h`,
   already was `-inline deferred,noauto`, so the merged file only needed the
   new functions appended in reverse address order.
 - Flags that differed between the merged units are per function now:
-  `#pragma fp_contract off` around `fn_80243464`, `#pragma use_lmw_stmw off`
-  from `fn_80243074` to the end. Under deferred generation the pragma state
+  `#pragma fp_contract off` around `clMrrDisp2_UpdateFaces`, `#pragma use_lmw_stmw off`
+  from `clMrrDisp2_CalcCenter` to the end. Under deferred generation the pragma state
   of each definition is kept.
 - The leaf `Start` has no exception table entry in the target and gets none
   from the compiler either; `extab_renumber.py` mapped the 12 entries.

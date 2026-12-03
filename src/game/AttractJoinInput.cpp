@@ -1,9 +1,5 @@
 #include "game/FlowScene.h"
 #include "game/TestMenuPage.h"
-struct AttractInputPlayer : InputPlayer {
-    virtual void v8();
-    virtual unsigned int v9(int mask);
-};
 struct AttractJoinState {
     char pad00[6];
     signed char inputDelay;
@@ -26,8 +22,8 @@ void SetLocalPcbRole(int);
 void SetSyncTarget(int);
 int AttractJoin_Poll(AttractJoinState *self) {
     if (self->next != -1) return self->next;
-    AttractInputPlayer *player = (AttractInputPlayer *)InputMgr_GetPlayer(GetInputManager(), 0);
-    if (player->Held(0x400)) SetRumbleMode(1, 1, 1);
+    InputPlayer *player = InputMgr_GetPlayer(GetInputManager(), 0);
+    if (player->IsHeld(0x400)) SetRumbleMode(1, 1, 1);
     unsigned char pressed = 0;
     if (self->inputDelay != 0) self->inputDelay--;
     else if (GetInput()->held == 1) pressed = 1;
@@ -45,7 +41,7 @@ int AttractJoin_Poll(AttractJoinState *self) {
         } else if (CreditMgr_TryConfirmPlay(0)) confirmed = 1;
         if (confirmed) {
             SetRumbleMode(0, 1, 1);
-            if (self->brightness <= lbl_806DA204 || player->v9(0x400) != 0) {
+            if (self->brightness <= lbl_806DA204 || player->GetHeld(0x400) != 0) {
                 g_gameMode = 0;
                 SetTimerModeEnabled(0);
                 self->next = 9;

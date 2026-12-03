@@ -3,13 +3,12 @@
 /* clsound voice/listener unit, .text 0x801913B0..0x801933D0, merged from the
  * over-split per-function files (ClSound_Update3DVoice needs the listener pool that
  * ClSound_Calc3DParams owns: .data 0x80495F20..0x80495F48). */
-#define lbl_80495F20 lbl_80495F20_hdr
 #include "game/clsound_spatial_private.h"
-#undef lbl_80495F20
-static ClSoundVec lbl_80495F20 = {0.0f, 0.0f, 0.0f};
-static ClSoundVec lbl_80495F2C = {0.0f, 0.0f, 0.0f};
-typedef struct FogEye { ClSoundVec pos; float w; } FogEye;
-static FogEye lbl_80495F38 = {{0.0f, 0.0f, 0.0f}, 0.0f};
+/* the listener: camera right and forward axes, and the eye pushed 50 units forward */
+static ClSoundVec s_listenerRight = {0.0f, 0.0f, 0.0f};
+static ClSoundVec s_listenerForward = {0.0f, 0.0f, 0.0f};
+typedef struct ListenerPos { ClSoundVec pos; float w; } ListenerPos;
+static ListenerPos s_listenerPos = {{0.0f, 0.0f, 0.0f}, 0.0f};
 
 /* ==== game/clsound/ClSound_Update3DVoice.c (0x801913B0) ==== */
 int ClSound_Update3DVoice(int index, const ClSoundVec* position) {
@@ -19,20 +18,20 @@ int ClSound_Update3DVoice(int index, const ClSoundVec* position) {
     float near_distance, far_distance, distance;
     int volume, pan, surround;
     sound_id = g_soundVoices[index].id & ~0x78000000;
-    definition = &lbl_80379554[sound_id];
+    definition = &g_soundDefs[sound_id];
     near_distance = definition->near_distance;
     far_distance = definition->far_distance;
-    Vec3_Subtract(position, &lbl_80495F38.pos, &delta);
+    Vec3_Subtract(position, &s_listenerPos.pos, &delta);
     distance = Vec3_Magnitude(&delta);
     if (distance >= far_distance) { volume=0; surround=pan=64; }
     else {
         if (distance <= near_distance) volume=127;
         else volume=(int)(lbl_806D9514-lbl_806D9514*((distance-near_distance)/(far_distance-near_distance)));
-        distance=Vec3_Dot(&delta, &lbl_80495F20);
+        distance=Vec3_Dot(&delta, &s_listenerRight);
         if (distance >= near_distance) pan=0;
         else if (distance <= -near_distance) pan=127;
         else pan=(int)(lbl_806D9518-lbl_806D951C*(distance/near_distance));
-        distance=Vec3_Dot(&delta, &lbl_80495F2C);
+        distance=Vec3_Dot(&delta, &s_listenerForward);
         if (distance >= near_distance) surround=127;
         else if (distance <= -near_distance) surround=0;
         else surround=(int)(lbl_806D9518+lbl_806D951C*(distance/near_distance));
@@ -45,18 +44,9 @@ int ClSound_Update3DVoice(int index, const ClSoundVec* position) {
 
 
 /* ==== game/clsound/fn_801915DC.c (0x801915DC) ==== */
-#define lbl_80379554 lbl_80379554_p1
-typedef struct Entry {
-    unsigned char pad[0x10];
-    unsigned char val;
-    unsigned char pad2[0xb];
-} Entry;
-extern Entry lbl_80379554[];
-
-unsigned char fn_801915DC(int i) {
-    return lbl_80379554[i].val;
+unsigned char ClSound_GetDefaultVolume(int i) {
+    return g_soundDefs[i].volume;
 }
-#undef lbl_80379554
 
 /* ==== game/clsound/fn_801915F4.c (0x801915F4) ==== */
 /* The slot of a playing sound id, or -1 (stopped or stopping slots skipped). */
@@ -173,25 +163,17 @@ int ClSound_SetVolumeScale(unsigned int id, float f) {
 }
 
 /* ==== game/clsound/fn_80191B5C.c (0x80191B5C) ==== */
-#define Vec3_Subtract Vec3_Subtract_p7
-#define lbl_80495F38 (*(Vec3 *)&lbl_80495F38)
-#define ClSound_Update3DVoice ClSound_Update3DVoice_ext1
-extern int ClSound_Update3DVoice(int slot, void *pos);
 #pragma use_lmw_stmw on
-typedef struct Vec3 { float x, y, z; } Vec3;
-extern unsigned char ClSound_Initialized;
-
-extern void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);
-extern float PSVECSquareMag(Vec3 *v);
+extern float PSVECSquareMag(ClSoundVec *v);
 
 
-int ClSound_SetPosNearest(unsigned int id, Vec3 *pts, int n) {
+int ClSound_SetPosNearest(unsigned int id, ClSoundVec *pts, int n) {
     int slot;
     int best;
     int i;
     float bestD;
     float d;
-    Vec3 diff;
+    ClSoundVec diff;
 
     if (!ClSound_Initialized) {
         return 1;
@@ -206,7 +188,7 @@ int ClSound_SetPosNearest(unsigned int id, Vec3 *pts, int n) {
     if (slot >= 0) {
         best = -1;
         for (i = 0; i < n; i++) {
-            Vec3_Subtract(&pts[i], &lbl_80495F38, &diff);
+            Vec3_Subtract(&pts[i], &s_listenerPos.pos, &diff);
             d = PSVECSquareMag(&diff);
             if (best < 0) {
                 bestD = d;
@@ -220,19 +202,10 @@ int ClSound_SetPosNearest(unsigned int id, Vec3 *pts, int n) {
     }
     return 1;
 }
-#undef Vec3_Subtract
-#undef lbl_80495F38
-#undef ClSound_Update3DVoice
 
 /* ==== game/clsound/fn_80191CF4.c (0x80191CF4) ==== */
-#define Vec3 Vec3_p8
-#define ClSound_Update3DVoice ClSound_Update3DVoice_ext2
-extern int ClSound_Update3DVoice(int slot, void *pos);
-typedef struct Vec3 { float x, y, z; } Vec3;
-extern unsigned char ClSound_Initialized;
 
-
-int ClSound_SetPos(unsigned int id, Vec3 *pos) {
+int ClSound_SetPos(unsigned int id, ClSoundVec *pos) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -246,21 +219,14 @@ int ClSound_SetPos(unsigned int id, Vec3 *pos) {
     }
     return 1;
 }
-#undef Vec3
-#undef ClSound_Update3DVoice
 
 /* ==== game/clsound/fn_80191DF8.c (0x80191DF8) ==== */
-#define Vec3 Vec3_p9
-#define ClSound_Update3DVoice ClSound_Update3DVoice_ext3
-extern int ClSound_Update3DVoice(int slot, void *pos);
-typedef struct Vec3 { float x, y, z; } Vec3;
-extern unsigned char ClSound_Initialized;
-extern const Vec3 lbl_8037CEC4;
+extern const ClSoundVec lbl_8037CEC4;
 
 
 int ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
     int i;
-    Vec3 v;
+    ClSoundVec v;
     if (!ClSound_Initialized) {
         return 1;
     }
@@ -274,8 +240,6 @@ int ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
     }
     return 1;
 }
-#undef Vec3
-#undef ClSound_Update3DVoice
 
 /* ==== game/clsound/fn_80191F1C.c (0x80191F1C) ==== */
 extern unsigned char ClSound_Initialized;
@@ -456,7 +420,7 @@ int ClSound_FadeOut(unsigned int id, unsigned char v) {
 
 extern SoundQueueEntry g_soundQueue[37];
 
-#define SP_DEFS lbl_80379554
+#define SP_DEFS g_soundDefs
 #define SP_QUEUE g_soundQueue
 #define SP_SLOTS g_soundVoices
 
@@ -643,9 +607,9 @@ int ClSound_Calc3DParams(unsigned int id, const ClSoundVec* position, unsigned c
     if (!position) return 0;
     id &= ~0x78000000;
     if (id >= 490) return 0;
-    near_distance = lbl_80379554[id].near_distance;
-    far_distance = lbl_80379554[id].far_distance;
-    Vec3_Subtract(position, &lbl_80495F38.pos, &delta);
+    near_distance = g_soundDefs[id].near_distance;
+    far_distance = g_soundDefs[id].far_distance;
+    Vec3_Subtract(position, &s_listenerPos.pos, &delta);
     distance = Vec3_Magnitude(&delta);
     if (distance >= far_distance) {
         if (volume) *volume = 0;
@@ -657,13 +621,13 @@ int ClSound_Calc3DParams(unsigned int id, const ClSoundVec* position, unsigned c
             else *volume = (int)(lbl_806D9514 - lbl_806D9514 * ((distance-near_distance)/(far_distance-near_distance)));
         }
         if (pan) {
-            distance = Vec3_Dot(&delta, &lbl_80495F20);
+            distance = Vec3_Dot(&delta, &s_listenerRight);
             if (distance >= near_distance) *pan = 0;
             else if (distance <= -near_distance) *pan = 127;
             else *pan = (int)(lbl_806D9518 - lbl_806D951C*(distance/near_distance));
         }
         if (surround) {
-            distance = Vec3_Dot(&delta, &lbl_80495F2C);
+            distance = Vec3_Dot(&delta, &s_listenerForward);
             if (distance >= near_distance) *surround = 127;
             else if (distance <= -near_distance) *surround = 0;
             else *surround = (int)(lbl_806D9518 + lbl_806D951C*(distance/near_distance));
@@ -682,7 +646,7 @@ void ClSound_SetReverb(unsigned char v) {
     g_soundReverbOn = v;
     for (i = 0; i < 32; i++) {
         if (g_soundVoices[i].id != -1) {
-            g_soundVoices[i].flags |= (lbl_80379554[g_soundVoices[i].id & ~0x78000000].attributes & 2) ? 0 : 0x200;
+            g_soundVoices[i].flags |= (g_soundDefs[g_soundVoices[i].id & ~0x78000000].attributes & 2) ? 0 : 0x200;
         }
     }
 }
@@ -724,16 +688,16 @@ extern void CObj_LoadProjMatrix(void *cobj, ClSoundVec *pos);
 void Fog_UpdateFromCourseScene3D(void) {
     if (GetCourseScene3D()) {
         float *m = CObj_GetViewMatrix_Cached(GetCourseScene3D());
-        lbl_80495F20.x = m[0];
-        lbl_80495F20.y = m[4];
-        lbl_80495F20.z = m[8];
-        lbl_80495F2C.x = m[2];
-        lbl_80495F2C.y = m[6];
-        lbl_80495F2C.z = m[10];
-        CObj_LoadProjMatrix(GetCourseScene3D(), &lbl_80495F38.pos);
-        lbl_80495F38.pos.x += 50.0f * lbl_80495F2C.x;
-        lbl_80495F38.pos.y += 50.0f * lbl_80495F2C.y;
-        lbl_80495F38.pos.z += 50.0f * lbl_80495F2C.z;
+        s_listenerRight.x = m[0];
+        s_listenerRight.y = m[4];
+        s_listenerRight.z = m[8];
+        s_listenerForward.x = m[2];
+        s_listenerForward.y = m[6];
+        s_listenerForward.z = m[10];
+        CObj_LoadProjMatrix(GetCourseScene3D(), &s_listenerPos.pos);
+        s_listenerPos.pos.x += 50.0f * s_listenerForward.x;
+        s_listenerPos.pos.y += 50.0f * s_listenerForward.y;
+        s_listenerPos.pos.z += 50.0f * s_listenerForward.z;
     }
 }
 

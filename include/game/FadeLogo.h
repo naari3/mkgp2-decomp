@@ -4,7 +4,7 @@
 /*
  * Fading logo task (0x8020E2D8..0x8020F220).
  *
- *   PopupRoot (__vt__9clCGameKP __vt__16clYTaskInterface, inline) -> PopupTask (__vt__9clCGameKP __vt__16clCTaskInterface, inline)
+ *   clYTaskInterface (__vt__9clCGameKP __vt__16clYTaskInterface, inline) -> clCTaskInterface (__vt__9clCGameKP __vt__16clCTaskInterface, inline)
  *     FadeLogoScene (__vt__9clCGameKP __vt__12clTimeupDisp): owns a task list holding one FadeLogo.
  *     FadeTaskBase (__vt__9clCGameKP __vt__17clTimeupInterface) -> FadeLogo (__vt__9clCGameKP __vt__12clTimeupTime).
  *   TaskListBase (__vt__9clCGameKP lbl_804ECAC0) -> TaskListImpl (__vt__9clCGameKP __vt__14clCTaskManager).
@@ -12,9 +12,8 @@
 
 #include "game/FlowScene.h"
 
-#include "game/types/PopupRoot.h"
+#include "game/types/clYTaskInterface.h"
 
-#include "game/types/PopupTask.h"
 
 #include "game/types/TaskNode.h"
 
@@ -36,7 +35,7 @@ struct TaskEntriesBase {
 struct TaskEntries : TaskEntriesMid {
     TaskEntries();
     ~TaskEntries() {}
-    TaskIter Insert(const TaskIter &pos, PopupTask *const &task);
+    TaskIter Insert(const TaskIter &pos, clCTaskInterface *const &task);
     TaskIter Erase(TaskIter it);
 };
 
@@ -53,7 +52,7 @@ struct TaskListBase {
     TaskEntries entries;
     TaskListBase() {}
     void KillAll();
-    bool Add(PopupTask *task, int delay);
+    bool Add(clCTaskInterface *task, int delay);
 };
 
 struct TaskListImpl : TaskListBase {
@@ -66,7 +65,7 @@ struct TaskListImpl : TaskListBase {
     TaskIter Remove(TaskIter it) { return entries.Erase(it); }
 };
 
-struct FadeLogoScene : PopupTask {
+struct FadeLogoScene : clCTaskInterface {
     virtual void _key();
     int layer;
     VHolder<TaskListImpl> list;

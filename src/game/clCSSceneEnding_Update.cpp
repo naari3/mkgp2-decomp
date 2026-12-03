@@ -56,8 +56,8 @@ extern "C" void Update__15clCSSceneEndingFv(ResultSequence *self) {
             }
         }
     } else {
-        if(self->part->v14()) {
+        if(self->part->IsFinished()) {
             GXDrawDone(); delete self->part; self->part=0; ++self->state;
-        } else self->part->v0C();
+        } else self->part->Update();
     }
 }

@@ -10,19 +10,7 @@
 #include "game/types/size_t.h"
 #include "game/types/InputState.h"
 
-struct ResCtrl {
-    int resId;
-    int pad_4, mode, pad_c;
-    unsigned char flag, pad11[3];
-    float x, y, z, width, height, rotation, scaleX, scaleY;
-    unsigned int colors[4];
-    unsigned char flipX;
-    unsigned char flipY;
-    char pad46[2];
-    int tail[4];
-    ResCtrl();
-    ~ResCtrl() {}
-};
+#include "game/types/ResCtrl.h"
 
 struct Sprite {
     char pad0[0xC];
@@ -58,17 +46,17 @@ struct clFlowRound : clFlowProcess {
     int round;
     int unlocked;
     char padC[0x1C - 0xC];
-    int x1C;
-    unsigned char x20;
-    int x24;
+    int phase;           /* 0x1C */
+    unsigned char nextPhase; /* 0x20: advance the phase next frame */
+    int phaseTimer;      /* 0x24: frames in this phase */
     RoundSlot slots[4];
     Sprite *spr78;
-    int x7C;
-    int x80;
-    int x84;
+    int nextScene;
+    int titleState;
+    int titleIndex;
     Sprite *spr88;
-    unsigned char x8C;
-    float x90;
+    unsigned char timerOn;
+    float timeLeft;
     ResCtrl layer94;
     Sprite *sprEC;
     Sprite *sprF0;
@@ -611,17 +599,17 @@ struct clFlowRound {
     int round;
     int unlocked;
     char padC[0x1C - 0xC];
-    int x1C;
-    unsigned char x20;
-    int x24;
+    int phase;           /* 0x1C */
+    unsigned char nextPhase; /* 0x20: advance the phase next frame */
+    int phaseTimer;      /* 0x24: frames in this phase */
     Sprite *spr28;
     RoundSlot slots[4];
-    int x7C;
-    int x80;
-    int x84;
+    int nextScene;
+    int titleState;
+    int titleIndex;
     Sprite *spr88;
-    unsigned char x8C;
-    float x90;
+    unsigned char timerOn;
+    float timeLeft;
     ResCtrl layer94;
     Sprite *sprEC;
     Sprite *sprF0;
@@ -720,8 +708,8 @@ static inline void PlaceArrows(clFlowRound *self) {
 }
 
 static inline void SetTitle(clFlowRound *self, int idx) {
-    if (self->spr88 != 0 && self->x80 == 1) {
-        self->x84 = idx;
+    if (self->spr88 != 0 && self->titleState == 1) {
+        self->titleIndex = idx;
         Sprite_SetupAnim(self->spr88, 0x1BF, 0, 0);
         Sprite_SetAnimParam(self->spr88, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
         SpriteAnim_Preload(self->spr88);
@@ -758,46 +746,46 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
     SprFlag *flag;
 
     RumbleUpdate();
-    if (self->x20 != 0) {
-        self->x1C++;
-        self->x20 = 0;
+    if (self->nextPhase != 0) {
+        self->phase++;
+        self->nextPhase = 0;
     }
-    self->x24++;
-    switch (self->x1C) {
+    self->phaseTimer++;
+    switch (self->phase) {
     case 0:
-        if (self->x24 <= 12) {
-            t = (lbl_806D9D1C * (float)self->x24) / lbl_806D9D20;
+        if (self->phaseTimer <= 12) {
+            t = (lbl_806D9D1C * (float)self->phaseTimer) / lbl_806D9D20;
             self->layer94.Show(lbl_806D9D68 - t, lbl_806D9D6C, lbl_806D9D28);
             if (self->sprF0 != 0) {
                 self->sprF0->x = lbl_806D9D70 + t;
             }
             self->layerF4.Show(lbl_806D9D74 + t, lbl_806D9D78, lbl_806D9D28);
         }
-        if (self->x24 >= 3 && self->x24 <= 8) {
-            self->alpha150 = (float)(self->x24 - 3) / lbl_806D9D7C;
+        if (self->phaseTimer >= 3 && self->phaseTimer <= 8) {
+            self->alpha150 = (float)(self->phaseTimer - 3) / lbl_806D9D7C;
         }
-        if (self->x24 >= 20 && self->x24 <= 25) {
-            t = ((float)self->x24 - lbl_806D9D80) / lbl_806D9D7C;
+        if (self->phaseTimer >= 20 && self->phaseTimer <= 25) {
+            t = ((float)self->phaseTimer - lbl_806D9D80) / lbl_806D9D7C;
             if (self->spr28 != 0) {
                 self->spr28->alpha = t;
             }
         }
-        if (self->x24 >= 25) {
-            t = (float)(self->x24 - 25) / lbl_806D9D7C;
+        if (self->phaseTimer >= 25) {
+            t = (float)(self->phaseTimer - 25) / lbl_806D9D7C;
             if (self->sprEC != 0) {
                 self->sprEC->alpha = t;
             }
             self->alpha154 = t;
             self->alpha158 = t;
         }
-        if (self->x24 == 30) {
+        if (self->phaseTimer == 30) {
             RoundTiles_SetState((::clFlowRound *)self, self->round, 4);
-            FlowTimer_Set(self->x90);
+            FlowTimer_Set(self->timeLeft);
             g_flowHintFade = 1;
             g_flowHintVariant = 0;
             PlaceArrows(self);
-            self->x8C = 1;
-            self->x20 = 1;
+            self->timerOn = 1;
+            self->nextPhase = 1;
             SetRumbleOutput(0, 1);
             if (self->mode == 1 && self->round <= 1) {
                 flag = self->flag168;
@@ -835,12 +823,12 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
                 }
             }
         }
-        next = self->x7C;
+        next = self->nextScene;
         switch (next) {
         case -1:
-            self->x90 -= lbl_806D9D44;
+            self->timeLeft -= lbl_806D9D44;
             InputMgr_GetPlayer(GetInputManager(), 0);
-            if (input_state()->held == 1 || self->x90 < lbl_806D9D38) {
+            if (input_state()->held == 1 || self->timeLeft < lbl_806D9D38) {
                 if (input_state() != 0) {
                     InputState *state = input_state();
 
@@ -863,17 +851,17 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
                     SetCourseParams(g_cupId, p->a, p->b, p->c);
                 }
                 if (IsItemSelectAllowed()) {
-                    self->x7C = 0x21;
+                    self->nextScene = 0x21;
                 } else {
-                    self->x7C = 0x25;
+                    self->nextScene = 0x25;
                 }
-                self->x90 = lbl_806D9D48;
+                self->timeLeft = lbl_806D9D48;
                 PlayDecideSE();
                 self->show164 = 0;
                 self->show165 = 0;
             }
-            FlowTimer_Set(self->x90);
-            next = self->x7C;
+            FlowTimer_Set(self->timeLeft);
+            next = self->nextScene;
             break;
         }
         if (next != -1) {
@@ -888,14 +876,14 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
             FlowGuide_Close();
             g_flowHintFade = -1;
             self->spr28 = 0;
-            self->x24 = 0;
-            self->x8C = 0;
-            self->x20 = 1;
+            self->phaseTimer = 0;
+            self->timerOn = 0;
+            self->nextPhase = 1;
         }
         break;
     case 2:
-        if (self->x24 <= 5) {
-            t = lbl_806D9D28 - (float)self->x24 / lbl_806D9D7C;
+        if (self->phaseTimer <= 5) {
+            t = lbl_806D9D28 - (float)self->phaseTimer / lbl_806D9D7C;
             if (self->sprEC != 0) {
                 self->sprEC->alpha = t;
             }
@@ -909,8 +897,8 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
                 self->layer94.SetColor(c);
             }
         }
-        if (self->x24 >= 40) {
-            t = lbl_806D9D28 - (float)(self->x24 - 40) / lbl_806D9D7C;
+        if (self->phaseTimer >= 40) {
+            t = lbl_806D9D28 - (float)(self->phaseTimer - 40) / lbl_806D9D7C;
             {
                 unsigned char al = (int)(lbl_806D9D84 * t);
                 unsigned int c = 0xFFFFFF00 | al;
@@ -918,19 +906,19 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
                 self->layerF4.SetColor(c);
             }
         }
-        if (self->x24 == 45) {
+        if (self->phaseTimer == 45) {
             Sprite_SetupAnim(self->sprF0, 0xC7, 1, 0);
             Sprite_SetAnimParam(self->sprF0, 0x1AD4, 0x1AE4);
             RoundTiles_SetState((::clFlowRound *)self, self->round, 6);
             FlowCaption_Exit();
-            if (self->spr88 != 0 && self->x80 == 1) {
-                self->x80 = 2;
+            if (self->spr88 != 0 && self->titleState == 1) {
+                self->titleState = 2;
                 Sprite_SetupAnim(self->spr88, 0x83, 0, 0);
                 Sprite_SetAnimParam(self->spr88, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
                 SpriteAnim_Preload(self->spr88);
             }
-            self->x24 = 0;
-            self->x20 = 1;
+            self->phaseTimer = 0;
+            self->nextPhase = 1;
             flag = self->flag168;
             if (flag != 0) {
                 HideFlag(flag);
@@ -939,20 +927,20 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
         }
         break;
     case 3:
-        if (self->x24 <= 5) {
-            self->alpha154 = lbl_806D9D28 - (float)self->x24 / lbl_806D9D7C;
+        if (self->phaseTimer <= 5) {
+            self->alpha154 = lbl_806D9D28 - (float)self->phaseTimer / lbl_806D9D7C;
         }
-        if (self->x24 <= 6) {
-            self->alpha150 = lbl_806D9D28 - (float)self->x24 / lbl_806D9D88;
+        if (self->phaseTimer <= 6) {
+            self->alpha150 = lbl_806D9D28 - (float)self->phaseTimer / lbl_806D9D88;
         }
-        if (self->x24 <= 7) {
-            self->alpha158 = lbl_806D9D28 - (float)self->x24 / lbl_806D9D8C;
+        if (self->phaseTimer <= 7) {
+            self->alpha158 = lbl_806D9D28 - (float)self->phaseTimer / lbl_806D9D8C;
         }
-        if (self->x24 == 15) {
+        if (self->phaseTimer == 15) {
             self->sprF0->x = lbl_806D9D90;
         }
-        if (self->x24 == 45) {
-            return self->x7C;
+        if (self->phaseTimer == 45) {
+            return self->nextScene;
         }
         break;
     }
@@ -1045,14 +1033,14 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
         }
     }
     if (self->spr88 != 0 && Sprite_AdvanceAnim(self->spr88, lbl_806D9D18) == 0) {
-        if (self->x80 == 0) {
-            self->x80++;
-            SetTitle(self, self->x84);
+        if (self->titleState == 0) {
+            self->titleState++;
+            SetTitle(self, self->titleIndex);
         }
-        if (self->x80 == 2) {
+        if (self->titleState == 2) {
             Sprite_Destroy(self->spr88, 1);
             self->spr88 = 0;
-            self->x80++;
+            self->titleState++;
         }
     }
     return -1;
@@ -1129,17 +1117,17 @@ clFlowRound::clFlowRound() {
         RoundTiles_SetState((::clFlowRound *)self, i, 1);
     }
     self->round = 0;
-    self->x7C = -1;
-    self->x1C = 0;
-    self->x20 = 0;
-    self->x24 = 0;
+    self->nextScene = -1;
+    self->phase = 0;
+    self->nextPhase = 0;
+    self->phaseTimer = 0;
     self->slots[0].spr = 0;
     self->sprEC = 0;
     self->flag168 = 0;
     self->spr88 = 0;
-    self->x80 = 0;
-    self->x8C = 0;
-    self->x90 = lbl_806D9D80;
+    self->titleState = 0;
+    self->timerOn = 0;
+    self->timeLeft = lbl_806D9D80;
     self->alpha150 = lbl_806D9D38;
     self->alpha154 = lbl_806D9D38;
     self->alpha158 = lbl_806D9D38;
@@ -1205,8 +1193,8 @@ clFlowRound::clFlowRound() {
     InitBGM();
     SetupBgSprites(1);
     if (self->spr88 == 0) {
-        self->x80 = 0;
-        self->x84 = 0;
+        self->titleState = 0;
+        self->titleIndex = 0;
         self->spr88 = new Sprite(0x84, 0, 0);
         Sprite_SetAnimParam(self->spr88, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
         SpriteAnim_Preload(self->spr88);

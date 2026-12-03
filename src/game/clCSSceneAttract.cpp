@@ -38,35 +38,7 @@ extern unsigned char lbl_806D813C[5];
 
 
 
-struct ResCtrl {
-    int resId;
-    int pad_4;
-    int mode;
-    int pad_c;
-    unsigned char flag;
-    char pad11[3];
-    float x, y, z, width, height, rotation, scaleX, scaleY;
-    unsigned int colors[4];
-    char pad44[0x14];
-    ResCtrl();
-    ~ResCtrl() {}
-    inline void SetSize(float w, float h) {
-        width = w;
-        height = h;
-    }
-    inline void SetColor(unsigned int c) {
-        colors[0] = c;
-        colors[1] = c;
-        colors[2] = c;
-        colors[3] = c;
-    }
-    inline void Show(float px, float py, float pz) {
-        flag = 1;
-        x = px;
-        y = py;
-        z = pz;
-    }
-};
+#include "game/types/ResCtrl.h"
 
 class VObjD {
 public:
@@ -1879,15 +1851,8 @@ public:
 };
 
 
-struct TextManager {
-    char pad0[0x18];
-    int visible;
-    char pad1C[4];
-    unsigned int color;
-    char pad24[0x230 - 0x24];
-    TextManager();
-    ~TextManager();
-};
+#define TEXTMANAGER_EXTERN_DTOR
+#include "game/types/TextManager.h"
 
 
 
@@ -4472,8 +4437,8 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
     }
     fn_8002CFB8(0xFF, 0xFF, 0xFF, 0);
     text = new TextManager[2];
-    text[0].visible = 0;
-    text[1].visible = 0;
+    text[0].font = 0;
+    text[1].font = 0;
     info = AmSys_GetInfo();
     TexMgr_SetTexture(&text[0], (const char *)lbl_803675B4, info + 0x18);
     TexMgr_SetTexture(&text[1], (const char *)lbl_803675C4, info + 0x2C);

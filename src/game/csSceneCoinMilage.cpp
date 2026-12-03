@@ -28,16 +28,20 @@ void operator delete(void *p) throw();
 
 #include "game/types/InputState.h"
 
-/* Layout copies only real fields; opt in without changing older TUs. */
+/* types/ResCtrl.h, spelled out here: this unit emits ResCtrl's inline
+ * destructor inside its main .text, which CW only does for a class defined
+ * in the source file itself (included from the header it gets its own
+ * section), and copies the struct. Keep the fields in step with the header. */
 struct ResCtrl {
     int resId;
-    int field4, mode, pad_c;
+    int pad_4, mode, textMode;
     unsigned char flag;
-    float x, y, z, width, height, field28, scaleX, scaleY;
+    float x, y, z, width, height, rotation, scaleX, scaleY;
     unsigned int colors[4];
     bool flipX;
     bool flipY;
-    int tail0, tail1, tail2, tail3;
+    int tail0, tail1, tail2, tail3; /* not tail[4]: the unit copies a ResCtrl,
+                                     * and an array member would go through __copy */
     ResCtrl();
     ~ResCtrl() {}
     void Show(float px, float py, float pz) {
@@ -55,22 +59,7 @@ struct ResCtrl {
 };
 
 /* 0x30-byte animated sprite (dtor Sprite_Destroy). */
-struct Sprite {
-    int x0;
-    int layer;
-    int x8;
-    float x;
-    float y;
-    float sx;
-    float sy;
-    char pad1C[4];
-    float alpha;
-    char pad24[0x30 - 0x24];
-    Sprite(int res, int a, int b);
-    ~Sprite();
-    void SetAnimParam(int key, short value);
-    void SetPos(float px, float py) { x = px; y = py; }
-};
+#include "game/types/Sprite.h"
 
 template <class T> struct Own {
     T *p;
@@ -122,24 +111,10 @@ struct TextSprite {
 };
 
 /* 0x230-byte text manager (ctor fn_80149214, dtor dtor_800869D0). */
-struct TextManager {
-    char pad000[0x18];
-    int visible;
-    char pad01C[0x4];
-    unsigned int color;  /* RGBA */
-    char pad024[0x22C - 0x24];
-    float spacing;
-    TextManager();
-    ~TextManager();
-};
+#include "game/types/TextManager.h"
 
 /* 0x20-byte 3D model (ctor __ct__9clCSModelFPvUc). */
-struct clCSModel {
-    virtual ~clCSModel();
-    virtual void Draw();
-    char pad04[0x1C];
-    clCSModel(const void *res, int flag);
-};
+#include "game/types/clCSModel.h"
 
 /* 0x64-byte item model group (ctor __ct__16clCSOrgKartModelFiiUcUc). */
 struct clCSOrgKartModel {
@@ -504,10 +479,10 @@ struct clMenuNode {
                     sprite->alpha = tracks[0].value;
                 }
                 if (tracks[1].active == 1) {
-                    sprite->sx = tracks[1].value;
+                    sprite->scaleX = tracks[1].value;
                 }
                 if (tracks[2].active == 1) {
-                    sprite->sy = tracks[2].value;
+                    sprite->scaleY = tracks[2].value;
                 }
                 if (tracks[3].active == 1) {
                     sprite->x = tracks[3].value;
@@ -770,15 +745,7 @@ struct Coin {
     unsigned char bounced;
 };
 
-struct clSceneInterface {
-    virtual ~clSceneInterface() {}
-    virtual void Destroy();
-    virtual void Update();
-    virtual void Draw();
-    unsigned char done;
-    unsigned char pad5[3]; /* tail padding, named so a derived class cannot use it */
-    clSceneInterface() : done(false) {}
-};
+#include "game/types/clSceneInterface.h"
 typedef clSceneInterface SceneBase;
 
 struct clCSSceneCoinMilage : SceneBase {
@@ -1031,8 +998,8 @@ ItemWnd::ItemWnd()
     fade.Show(lbl_806DB1E8, lbl_806DB2AC, lbl_806DB194);
     fade.SetColor(0);
     for (int i = 0; i < 3; i++) {
-        texts[i].spacing = lbl_806DB2A8;
-        texts[i].visible = 1;
+        texts[i].advance = lbl_806DB2A8;
+        texts[i].font = 1;
         TexMgr_SetAlign(&texts[i], 1);
     }
     if (isJapanese() == 0) {
@@ -1044,10 +1011,10 @@ ItemWnd::ItemWnd()
         TexMgr_SetPos(&texts[1], lbl_806DB2D4, lbl_806DB2CC);
         TexMgr_SetPos(&texts[2], lbl_806DB2D4, lbl_806DB2D0);
     }
-    texts[3].spacing = lbl_806DB2D8;
-    texts[4].spacing = lbl_806DB2D8;
-    texts[5].spacing = lbl_806DB2D8;
-    texts[6].spacing = lbl_806DB2D8;
+    texts[3].advance = lbl_806DB2D8;
+    texts[4].advance = lbl_806DB2D8;
+    texts[5].advance = lbl_806DB2D8;
+    texts[6].advance = lbl_806DB2D8;
 }
 NextWnd::NextWnd() : value(0), state(0), timer(0) {
     spr[0] = 0;
@@ -1072,7 +1039,7 @@ NextWnd::NextWnd() : value(0), state(0), timer(0) {
     label.SetColor(0xFFFFFF00);
 }
 clCSSceneCoinMilage::clCSSceneCoinMilage()
-    : numCoins(0), model(new clCSModel("mario_coin.dat", 1)), x3d0(0), perfectCoins(0), hasPerfect(0), hasBonus1(0),
+    : numCoins(0), model(new clCSModel((void *)"mario_coin.dat", 1)), x3d0(0), perfectCoins(0), hasPerfect(0), hasBonus1(0),
       hasBonus2(0), counter(0), itemIndex(-1), state(0), sub(0), timer(0), wait(0), sum(0), wnd(0), next(0) {
     if (!IsCardValid()) {
         state = 8;
@@ -1199,8 +1166,8 @@ void ItemWnd::Open() {
             sub++;
             timer = 0;
             spr[0]->alpha = lbl_806DB194;
-            spr[0]->sx = lbl_806DB190;
-            spr[0]->sy = lbl_806DB190;
+            spr[0]->scaleX = lbl_806DB190;
+            spr[0]->scaleY = lbl_806DB190;
         }
         return;
     }
@@ -1208,8 +1175,8 @@ void ItemWnd::Open() {
         float f = timer / lbl_806DB294;
         float c = lbl_806DB194 - (float)cos(lbl_806DB1D8 * (lbl_806DB28C * f));
         c = c * c;
-        spr[0]->sx = c;
-        spr[0]->sy = c;
+        spr[0]->scaleX = c;
+        spr[0]->scaleY = c;
         spr[0]->alpha = f * f;
         if (timer >= 15) {
             sub = 0;
@@ -1315,7 +1282,7 @@ void ItemWnd::ShowItem() {
         case 8:
         case 9: {
             FormatItemNames(buf, 8, 9);
-            texts[1].spacing = lbl_806DB1F4;
+            texts[1].advance = lbl_806DB1F4;
             break;
         }
         default:
@@ -1399,7 +1366,7 @@ void ItemWnd::ShowItem() {
             TexMgr_SetTexture(&texts[0], lbl_806DB220);
             TexMgr_SetTexture(&texts[1], lbl_806DB220);
             TexMgr_SetTexture(&texts[2], lbl_806DB220);
-            texts[1].spacing = lbl_806DB2A8;
+            texts[1].advance = lbl_806DB2A8;
         }
         break;
     }
@@ -1682,8 +1649,8 @@ void ItemWnd::Update() {
             spr[0]->alpha = f;
             float c = lbl_806DB194 - (float)cos(lbl_806DB1D8 * (lbl_806DB28C * f));
             c = c * c;
-            spr[0]->sx = c;
-            spr[0]->sy = c;
+            spr[0]->scaleX = c;
+            spr[0]->scaleY = c;
             if (timer >= 20) {
                 sub = 0;
                 timer = 0;
@@ -2243,7 +2210,7 @@ void ItemWnd::Setup(int n, MilageItem *e) {
                 delete kart;
                 kart = 0;
             }
-            kart = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);
+            kart = new clCSModel((void *)ItemRes_LookupByKey_Thunk(itemId), 1);
             clCSModel_SetScreenScale(kart, lbl_806DB190, lbl_806DB194);
             clCSModel_SetScreenPos(kart, lbl_806DB1CC, lbl_806DB1D0);
             clCSModel_SetPos(kart, lbl_806DB1D4 * pose->pos[0], lbl_806DB1D4 * pose->pos[1], lbl_806DB1D4 * pose->pos[2]);

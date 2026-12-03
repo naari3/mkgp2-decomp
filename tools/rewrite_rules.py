@@ -520,16 +520,26 @@ def resolve_commit(fn: str, commit: str | None, ref="origin/main") -> str | None
         return _git("rev-parse", "--short=8", commit) or commit
     subj = _git("log", "-1", "--format=%s", commit) if commit and re.fullmatch(r"[0-9a-f]{7,40}", commit) else ""
     if subj:
-        for l in _git("log", ref, "--since=30.days", "--format=%h\t%s", "--", "src").splitlines():
-            h, _, s2 = l.partition("\t")
+        for h, s2 in _recent_src_log(ref):
             if s2 == subj:
                 return h
     if fn:
-        for l in _git("log", ref, "--since=30.days", "--format=%h\t%s", "-F", f"--grep={fn}", "--", "src").splitlines():
-            h, _, s2 = l.partition("\t")
+        for h, s2 in _recent_src_log(ref):
             if fn in s2:
                 return h
     return None
+
+
+_RECENT_LOG = {}
+
+
+def _recent_src_log(ref):
+    """(short id, subject) of the last 30 days of src/ commits on ref, newest
+    first; read once per run (check resolves hundreds of hits against it)."""
+    if ref not in _RECENT_LOG:
+        _RECENT_LOG[ref] = [tuple(l.partition("\t")[::2]) for l in
+                            _git("log", ref, "--since=30.days", "--format=%h\t%s", "--", "src").splitlines()]
+    return _RECENT_LOG[ref]
 
 
 SECTION = re.compile(r"^## (\d+)\. ", re.M)

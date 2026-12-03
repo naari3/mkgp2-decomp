@@ -222,9 +222,9 @@ int HSD_TexCoordID2Num(int);
 
 void HSD_StateRegisterTexGen(int coord)
 {
-    int temp_r3 = HSD_TexCoordID2Num(coord);
-    if (temp_r3 > num_tex_gens) {
-        num_tex_gens = temp_r3;
+    int num = HSD_TexCoordID2Num(coord);
+    if (num > num_tex_gens) {
+        num_tex_gens = num;
     }
 }
 

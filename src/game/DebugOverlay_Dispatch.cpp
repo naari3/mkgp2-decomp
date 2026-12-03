@@ -7,7 +7,7 @@ void OverlayText(int, int, int, const char *, ...);
 int clRom_GetActiveCount();
 int cLNormal3DWrap_Mgr_GetPeakActiveCount();
 void MemoryHeap_GetStats(void *, int *, int *, int *);
-extern void *lbl_806CF010;
+extern void *__OSCurrHeap;
 extern float lbl_806D2268, lbl_806D226C, lbl_806D2270;
 extern const char *lbl_806D2260;
 extern PlayerData g_playerData;
@@ -92,7 +92,7 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
         Profiler_DrawBar(2, 4, 35);
         break;
     case 7:
-        MemoryHeap_GetStats(lbl_806CF010, &total, &used, &count);
+        MemoryHeap_GetStats(__OSCurrHeap, &total, &used, &count);
         total /= 1024;
         used /= 1024;
         OverlayText(1, 0, 2, text + 0x4f0, total);

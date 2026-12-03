@@ -8,11 +8,7 @@
 
 #pragma auto_inline off
 
-struct Sprite {
-    char pad[0x30];
-    Sprite(int anim, float x, float y, int loop);
-    Sprite(int anim, int loop, float x, float y, float sx, float sy, float a, float b);
-};
+#include "game/types/Sprite.h"
 
 /* Yes / no dialog (0x8C bytes, ctor ChoicePanel_ctor). */
 struct Dialog {
@@ -27,18 +23,8 @@ struct Dialog {
     int Result() { return phase < 2 ? 2 : result; }
 };
 
-struct InputPlayer {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual unsigned char Trigger(int mask);
-    virtual unsigned int Pressed(int mask);
-    virtual unsigned int Held(int mask);
-};
+#include "game/types/clInputInterface.h"
+typedef clInputInterface InputPlayer;
 
 /* Flow base (ctor InitializeFrameSelection, dtor __dt__13clFlowProcessFv). */
 struct clFlowProcess {
@@ -235,7 +221,7 @@ int clFlowEntryBT::Update() {
                         }
                     }
                 }
-            } else if (sync > lbl_806DACC8 && in->Pressed(0x400)) {
+            } else if (sync > lbl_806DACC8 && in->GetPressed(0x400)) {
                 SetRumbleMode(1, 1, 1);
                 active = 1;
                 finished = 0;
@@ -251,7 +237,7 @@ int clFlowEntryBT::Update() {
             return st;
         }
     }
-    if (sync > lbl_806DACCC && in->Pressed(0x2000)) {
+    if (sync > lbl_806DACCC && in->GetPressed(0x2000)) {
         SetRumbleMode(0, 1, 1);
         SetPcbScratchFlag_806d11a4();
     }
@@ -287,7 +273,7 @@ clFlowEntryBT::clFlowEntryBT() {
     dialog = 0;
     sync = PcbSyncTable_GetMyValue();
     peerCount = CountPeersInBattleWithRole(g_localPcbRole);
-    icon = new Sprite(0x1E5, lbl_806DACCC, lbl_806DACCC, 1);
+    icon = new Sprite(0x1E5, 1, lbl_806DACCC, lbl_806DACCC);
     fade = new Sprite(0x5B, 0, lbl_806DACB4, lbl_806DACB8, lbl_806DACBC, lbl_806DACBC, lbl_806DACCC, lbl_806DACBC);
     state = -1;
     cleaning = 1;

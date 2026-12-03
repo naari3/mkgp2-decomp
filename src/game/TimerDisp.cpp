@@ -8,22 +8,7 @@
 void *operator new(size_t size);
 void operator delete(void *p) throw();
 
-struct Sprite {
-    int id;
-    int prio;
-    int i8;
-    float x, y;
-    float sx, sy;
-    float f1C;
-    float alpha;
-    char pad24[0xC];
-    Sprite(int id, int a, int b);
-    ~Sprite();
-    void SetPos(float px, float py) {
-        x = px;
-        y = py;
-    }
-};
+#include "game/types/Sprite.h"
 
 extern "C" {
 void SpriteAnim_Draw(Sprite *s);
@@ -61,9 +46,9 @@ void clTimerDisp::Reset() {
 
 void clTimerDisp::Draw() {
     if (sec >= 0) {
-        rings[ring]->prio = prio;
+        rings[ring]->layer = prio;
         SpriteAnim_Draw(rings[ring]);
-        digitSpr[digitSet]->prio = prio;
+        digitSpr[digitSet]->layer = prio;
         SpriteAnim_Draw(digitSpr[digitSet]);
     }
 }

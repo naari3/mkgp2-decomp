@@ -114,7 +114,7 @@ void clMnCardT00::CleanCard() {
     }
     YesNo_SetChoice(this->active);
     done = card_cleaning_state_machine();
-    if (input->Pressed(lbl_806DA860)) {
+    if (input->IsPressed(lbl_806DA860)) {
         if (this->active == 1) {
             this->state = 3;
             done = 0;
@@ -233,7 +233,7 @@ void clMnCardT00::PrintCard() {
         break;
     case 2:
         FaderTick(this->fader);
-        if (input->Pressed(lbl_806DA860) || FaderDone(this->fader)) {
+        if (input->IsPressed(lbl_806DA860) || FaderDone(this->fader)) {
             card_eject_init();
             PlayerData_Reset(&g_playerData, 1);
             MsgPopup_Open(1);
@@ -264,7 +264,7 @@ void clMnCardT00::PrintCard() {
         break;
     case 4:
         FaderTick(this->fader);
-        if (input->Pressed(lbl_806DA860) || FaderDone(this->fader)) {
+        if (input->IsPressed(lbl_806DA860) || FaderDone(this->fader)) {
             MsgPopup_Close();
             Sci2Card_ResetRetryAndStatus();
             if (clMnSetting_GetInstance()->printCount < 3 && this->timeout > 1) {
@@ -298,7 +298,7 @@ void clMnCardT00::Update() {
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
     int state = this->state;
     if (state != 7 && state != 8) {
-        if (input->Pressed(lbl_806DA860)) this->flash = 10;
+        if (input->IsPressed(lbl_806DA860)) this->flash = 10;
         if (this->flash > 0) {
             this->flash--;
             PcbMode *m = PcbLink_GetInstance(); m->light = 4;

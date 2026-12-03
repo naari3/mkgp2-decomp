@@ -11,13 +11,7 @@ void operator delete(void *p) throw();
 
 #include "game/types/InputState.h"
 
-struct FlowPanel {
-    int state;
-    char pad04[0x1C];
-    unsigned char showBg;
-    char pad21[0x47];
-    FlowPanel();
-};
+#include "game/types/FlowPanel.h"
 
 extern "C" {
 void FlowPanel_Draw(FlowPanel *self);

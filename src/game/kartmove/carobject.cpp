@@ -74,7 +74,7 @@ inline MovementSettings::MovementSettings(int a, int b, bool special) {
     clamp = special;
     speedTable = a;
     field28 = b;
-    field0c = 0.0f;
+    progress = 0.0f;
     throttle = 0.0f;
     field10 = 0.0f;
     speedClass = 0;
@@ -91,7 +91,7 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
       state(1.5f, 0.95f)
 {
     field320 = context;
-    field38 = *(float *)(config + 0x28);
+    gripLimit = *(float *)(config + 0x28);
     field3c = *(float *)(config + 0x40);
     pos.Set(x, 0.0f, z);
     prev.Set(pos.x, pos.y, pos.z);
@@ -111,13 +111,13 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
     v158.Set(0.0f, 0.0f, 0.0f);
     v164.Set(0.0f, 0.0f, 0.0f);
     v170.Set(0.0f, 0.0f, 0.0f);
-    v17c.Set(0.0f, 0.0f, 0.0f);
+    velocity.Set(0.0f, 0.0f, 0.0f);
     v188.Set(0.0f, 0.0f, 0.0f);
     v194.Set(0.0f, 0.0f, 0.0f);
     yawDelta = 0.0f; prevYaw = yaw;
     response = 0.0f; damping = 0.0f; currentSpeed = 0.0f; field1e4 = 0.0f; field1e8 = 0.0f;
     v1ec.Set(0.0f, 0.0f, 0.0f);
-    v1f8.Set(0.0f, 0.0f, 0.0f);
+    impulse.Set(0.0f, 0.0f, 0.0f);
     MatrixIdentity(&matrix204);
     hit = 0; frontHit = 0; rearHit = 0; hitTimer = 0; field24c = 1.0f; field250 = 0.0f;
     field1c0 = 0.0f; landed = 0;
@@ -130,17 +130,17 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
     v2a4.Set(0.0f, 0.0f, 0.0f);
     jumping = 0; airborne = 0;
     field2c0 = 1; flagsL = 1; flagsR = 1;
-    field2d4 = 35.0f; field2d8 = 1.0f; field2dc = 0;
+    field2d4 = 35.0f; speedScale = 1.0f; field2dc = 0;
     coinBonus = 0.0f; spdScale = 1.0f; mueScale = 1.0f;
     field2fc = 0; field2fd = 0; field2fe = 0;
-    field2e4 = 0.0f; field2e8 = 0.0f; field2ec = 0.0f;
+    boostSpeed = 0.0f; boostAccel = 0.0f; boostGrip = 0.0f;
     field2f8 = 1.0f; scale = 1.0f;
     v310.Set(0.0f, 0.0f, 0.0f);
     GroundHeight ground;
     if (Terrain_GetGroundHeightWithPenetration(&pos, &ground.value, 0, 0, 10.0f) == 1) {
         pos.y = ground.value; prev.y = ground.value;
     }
-    wallDamping = 0.7f; field30 = 0;
+    wallDamping = 0.7f; reverseSteer = 0;
 }
 
 struct SpeedCurveTbl {

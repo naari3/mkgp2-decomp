@@ -7,12 +7,7 @@
 typedef unsigned long u32;
 typedef long long s64;
 
-typedef struct DVDFileInfo {
-    unsigned char cb[0x30];
-    u32 startAddr; /* 0x30 */
-    u32 length;    /* 0x34 */
-    unsigned char pad38[0x3C - 0x38];
-} DVDFileInfo;
+#include "game/types/DVDFileInfo.h"
 
 #define OS_BUS_CLOCK (*(u32 *)0x800000F8)
 #define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)

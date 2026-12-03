@@ -2,8 +2,8 @@
 
 extern unsigned char g_ClStream_Initialized;
 extern ClStream g_ClStreams[];
-extern void *lbl_806D16DC;
-extern void *lbl_806CF010;
+extern void *g_clStreamReadBuffer;
+extern void *__OSCurrHeap;
 extern void OSFreeToHeap(void *heap, void *ptr);
 extern void sndStreamFree(unsigned int handle);
 
@@ -24,12 +24,12 @@ void ClStream_Init(void) {
         g_ClStreams[i].handle = -1;
         g_ClStreams[i].base = 0;
     }
-    lbl_806D16DC = OSAllocFromHeap(lbl_806CF010, 0x35c0);
-    if (lbl_806D16DC == 0) goto fail;
+    g_clStreamReadBuffer = OSAllocFromHeap(__OSCurrHeap, 0x35c0);
+    if (g_clStreamReadBuffer == 0) goto fail;
     for (i = 0; i < 5; i++) {
-        g_ClStreams[i].info = OSAllocFromHeap(lbl_806CF010, 0x60);
+        g_ClStreams[i].info = OSAllocFromHeap(__OSCurrHeap, 0x60);
         if (g_ClStreams[i].info == 0) goto fail;
-        g_ClStreams[i].base = OSAllocFromHeap(lbl_806CF010, 0xd680);
+        g_ClStreams[i].base = OSAllocFromHeap(__OSCurrHeap, 0xd680);
         if (g_ClStreams[i].base == 0) goto fail;
         g_ClStreams[i].handle = sndStreamAllocEx(0xff, g_ClStreams[i].base,
             0x17760, 0xbb80, 0x7f, 0x40, 0x40, 0, 0, 0, 0x30001,
@@ -42,13 +42,13 @@ void ClStream_Init(void) {
     g_ClStream_Initialized = 1;
     return;
 fail:
-    if (lbl_806D16DC != 0) {
-        OSFreeToHeap(lbl_806CF010, lbl_806D16DC);
-        lbl_806D16DC = 0;
+    if (g_clStreamReadBuffer != 0) {
+        OSFreeToHeap(__OSCurrHeap, g_clStreamReadBuffer);
+        g_clStreamReadBuffer = 0;
     }
     for (i = 0; i < 5; i++) {
-        if (g_ClStreams[i].info != 0) OSFreeToHeap(lbl_806CF010, g_ClStreams[i].info);
-        if (g_ClStreams[i].base != 0) OSFreeToHeap(lbl_806CF010, g_ClStreams[i].base);
+        if (g_ClStreams[i].info != 0) OSFreeToHeap(__OSCurrHeap, g_ClStreams[i].info);
+        if (g_ClStreams[i].base != 0) OSFreeToHeap(__OSCurrHeap, g_ClStreams[i].base);
         g_ClStreams[i].state = 0;
         g_ClStreams[i].info = 0;
         if (g_ClStreams[i].handle != -1) sndStreamFree(g_ClStreams[i].handle);

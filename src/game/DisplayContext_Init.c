@@ -1,6 +1,6 @@
 #include "game/types/DisplayContext.h"
 
-extern void *lbl_806CF010;
+extern void *__OSCurrHeap;
 extern const float lbl_806DA288;
 extern void *memset(void *dst, int c, unsigned long n);
 extern unsigned short OSGetFontEncode(void);
@@ -18,16 +18,16 @@ DisplayContext *DisplayContext_Init(DisplayContext *self) {
     self->count = 0;
     if (self->fifo == 0) {
         if (OSGetFontEncode() == 1) {
-            self->fifo = OSAllocFromHeap(lbl_806CF010, 0x120F00);
+            self->fifo = OSAllocFromHeap(__OSCurrHeap, 0x120F00);
         } else {
-            self->fifo = OSAllocFromHeap(lbl_806CF010, 0x20120);
+            self->fifo = OSAllocFromHeap(__OSCurrHeap, 0x20120);
         }
         if (OSInitFont(self->fifo) == 0) {
-            OSFreeToHeap(lbl_806CF010, self->fifo);
+            OSFreeToHeap(__OSCurrHeap, self->fifo);
             self->fifo = 0;
         }
     }
     memset(&self->f4, 0, 0x84);
-    self->entries = OSAllocFromHeap(lbl_806CF010, 0x4200);
+    self->entries = OSAllocFromHeap(__OSCurrHeap, 0x4200);
     return self;
 }

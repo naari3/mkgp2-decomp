@@ -6,7 +6,7 @@ extern void SpriteSlot_InitLoop(void *slot, int id);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void fn_80105EB4(ItemObject *self, ThrownItemWork *w);
-extern void fn_80105CC4(ItemObject *self, ThrownItemWork *w, int type, float yaw);
+extern void fn_80105CC4(ItemObject *self, ThrownItemWork *w, signed char type, float yaw);
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
 #ifdef __MWERKS__

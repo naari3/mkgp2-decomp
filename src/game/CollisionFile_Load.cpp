@@ -24,7 +24,7 @@ typedef struct CollisionTypeEntry {
 
 extern CollisionTypeEntry CollisionFile_Load_rodata_803BF3D0[];
 extern int CollisionFile_Load_bss_806D19A8;
-extern void *lbl_806CF010;
+extern void *__OSCurrHeap;
 extern void OSFreeToHeap(void *, void *);
 extern void *OSAllocFromHeap(void *, u32);
 extern void DVDLoad_WaitIfSamePage(u32);
@@ -50,11 +50,11 @@ CECollision::CECollision(const char *path) : size(0), data(0), collision(0) {
     if (DVDOpen(path, &file)) {
         length = (file.length + 31) & ~31;
         if (self->data) {
-            OSFreeToHeap(lbl_806CF010, self->data);
+            OSFreeToHeap(__OSCurrHeap, self->data);
             self->data = 0;
         }
         if (!self->data) {
-            self->data = OSAllocFromHeap(lbl_806CF010, length);
+            self->data = OSAllocFromHeap(__OSCurrHeap, length);
             self->size = length;
         }
         last = file.startAddr + file.length - 1;
@@ -67,7 +67,7 @@ CECollision::CECollision(const char *path) : size(0), data(0), collision(0) {
         }
     }
     if (self->data) {
-        OSFreeToHeap(lbl_806CF010, self->data);
+        OSFreeToHeap(__OSCurrHeap, self->data);
         self->data = 0;
         self->size = 0;
     }

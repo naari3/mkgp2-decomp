@@ -50,26 +50,7 @@ struct ResCtrl {
 };
 
 /* 0x30-byte animated sprite (dtor Sprite_Destroy). */
-struct Sprite {
-    int x0;
-    int layer;
-    int x8;
-    float x;
-    float y;
-    float sx;
-    float sy;
-    char pad1C[4];
-    float alpha;
-    char pad24[0x30 - 0x24];
-    Sprite(int res, int a, int b);
-    Sprite(int res, int a, float x0, float x1, float y0, float y1, float z0, float z1);
-    ~Sprite();
-    void SetAnimParam(int key, short value);
-    void SetPos(float px, float py) {
-        x = px;
-        y = py;
-    }
-};
+#include "game/types/Sprite.h"
 
 template <class T> struct Own {
     T *p;
@@ -117,11 +98,8 @@ struct TextSprite {
 };
 
 /* 0x230-byte text manager (ctor fn_80149214, dtor dtor_800869D0). */
-struct TextManager {
-    char pad[0x230];
-    TextManager();
-    ~TextManager();
-};
+#define TEXTMANAGER_EXTERN_DTOR
+#include "game/types/TextManager.h"
 
 /* Row of text sprites (ctor TextRow_ctor, dtor dtor_80217404). */
 struct TextRow {
@@ -642,10 +620,10 @@ struct FadeObj {
                     sprite->alpha = tracks[0].value;
                 }
                 if (tracks[1].active == 1) {
-                    sprite->sx = tracks[1].value;
+                    sprite->scaleX = tracks[1].value;
                 }
                 if (tracks[2].active == 1) {
-                    sprite->sy = tracks[2].value;
+                    sprite->scaleY = tracks[2].value;
                 }
                 if (tracks[3].active == 1) {
                     sprite->x = tracks[3].value;

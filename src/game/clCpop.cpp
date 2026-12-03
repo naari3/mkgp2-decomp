@@ -1,6 +1,6 @@
 /* Deferred generation: out-of-line definitions follow reverse target order. */
 #include "game/CoinMilestone.h"
-#include "game/types/clCpopTasks.h"
+#include "game/types/clYTaskInterface.h"
 #include "game/FadeLogo.h"
 /* ---- text sprite row ---- */
 

@@ -71,12 +71,8 @@ struct HsdClass {
     void (*destroy)(void *obj);
 };
 #include "game/types/HsdRefObj.h"
-struct InputPlayer {
-    virtual void v0(); virtual void v1(); virtual float Accel();
-    virtual void v3(); virtual float Steer(); virtual float Brake();
-    virtual unsigned char Pressed(int mask); virtual void v7();
-    virtual unsigned int Held(int mask);
-};
+#include "game/types/clInputInterface.h"
+typedef clInputInterface InputPlayer;
 extern "C" {
 extern const float RaceScene_rodata_803211D8[255] = {
     1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
@@ -887,8 +883,8 @@ int clGameSingle::Update()
     if (g_raceEnded != 1) {
         unsigned long long now = OSGetTime();
 
-        steer = QuantizeInput(pad->Steer());
-        brake = QuantizeInput(pad->Brake());
+        steer = QuantizeInput(pad->GetAccelerator());
+        brake = QuantizeInput(pad->GetBrake());
         if (g_ccClass != 2) {
             if (!IsRaceStarted()) {
                 g_prevFrameTimestampLo = (unsigned int)now;
@@ -910,9 +906,9 @@ int clGameSingle::Update()
                 g_prevFrameTimestampHi = (unsigned int)(now >> 32);
             }
         }
-        accel = QuantizeInput(pad->Accel());
+        accel = QuantizeInput(pad->GetSteering());
         started = IsRaceStarted();
-        held = pad->Held(0xE7FF);
+        held = pad->GetPressed(0xE7FF);
     } else {
         accel = CalcSoundDirection(CarObject_GetRenderObj(g_carObjects[0]), g_pathManager, &steer, 0);
         brake = 0.0f;
@@ -922,7 +918,7 @@ int clGameSingle::Update()
     CarObject_ApplyInput(g_carObjects[0], accel, steer, brake, started);
     CarObject_FrameUpdate(g_carObjects[0], held);
     ItemBox_ProcessPickup(g_itemSelects[0], g_carObjects[0], 0, held, 1, steer);
-    if (!g_raceEnded && pad->Held(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
+    if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
         CoinJumpFlasher_Toggle(g_carObjects[0]);
     }
     RankingMgr_UpdatePositions(this->ai);
@@ -1072,7 +1068,7 @@ int clGameSingle::Update()
     if (g_weatherSystem != 0) {
         fn_8016B32C(g_weatherSystem);
     }
-    if (!g_ezTopUseMenuSystem && pad->Pressed(0x400) == 1) {
+    if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) {
         return 2;
     }
     return -2;

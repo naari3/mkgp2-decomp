@@ -556,7 +556,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   `d.Sub(p, entry->edges[i].point)` with `entry->edges[i].normal`, per
   component, an edge-pointer cursor and a reference to the edge are 0x8-0x10
   shorter than the target (0x150).
-- clMrrDisp2.cpp fn_80243464 (lane 2, 2026-12-02): `x += 46.0f`,
+- clMrrDisp2.cpp clMrrDisp2_UpdateFaces (lane 2, 2026-12-02): `x += 46.0f`,
   `x = x + 46.0f` and `46.0f + x` instead of the named value/offset pair
   only change the float registers of the marker block (register
   allocation, regalloc_patterns 38).
@@ -1489,14 +1489,73 @@ piece of the port's C++ ABI bridge) and from typed members.
   FlowRoot/FlowTask/FlowScene are one header, game/types/clYTaskInterface.h
   (clMnCardT0Interface stays in FlowScene.h); a unit whose tables keep the
   slots pure defines CLYTASK_EMIT_VTABLES. Header edits renumber `@N`
-  keys: run tools/at_label_remap.py snapshot/apply around them. Still open
-  in lane 2: FlowFaderI/FlowFaderF are clIntCounter/clFloatCounter.
+  keys: run tools/at_label_remap.py snapshot/apply around them.
+  RecordCounter, PopupRoot/PopupTask and HudTask were the same interfaces
+  and are gone; clYTaskManager<T> is one std::list template (clMnPopup and
+  clCTaskManager use it). Still open in lane 2:
+  - FlowSceneList / SceneListImpl / DoublyLinkedList (FlowScene.h, ~40
+    files) are a hand-written clYTaskManager<clMnTaskInterface>. The real
+    type needs the MSL headers in every FlowScene.h unit (~120, which then
+    drop out of the build without build/msl_cw25), so it waits for a
+    decision on making MSL a hard requirement.
+  - FlowFader/FlowFaderI/FlowFaderF are clCounterInterface/clIntCounter/
+    clFloatCounter (NamCamCounters.h, types/clFloatCounter.h and
+    types/clIntCounter801F.h define them again). clNameDisp.cpp has its own
+    clCounterInterface with ten pure slots for a weak table at 0x804EE898;
+    work out that table before merging.
+  - ChoicePanel (implemented in resultscene_nm1.cpp, views in 6 more
+    files) holds two std::vector members; resultscene_shared.h spells them
+    as hand-written ResultBuf1/2, so one header waits for the same MSL
+    decision.
+  - TextManager (types/TextManager.h, full layout from TextRenderer_Draw)
+    absorbed GlyphText, CardStackText and TextDraw801F. Still separate:
+    TexMgr, TextSprite (TextRow, clCpop: deleted without a destructor
+    call, so that class has none), csSceneCoinMilage's TextSprite (an
+    extra weak destructor) and the ...Text classes. FlowScene.h,
+    clMnYesNoSupport.h and anon_8021BC44Types.h define
+    TEXTMANAGER_EXTERN_DTOR; a unit that needs the inline destructor
+    defines `inline TextManager::~TextManager() {}` after them.
+  - csSceneCoinMilage keeps a spelled-out ResCtrl (inline destructor in its
+    main .text; struct copies with `tail0..3`, not an array).
+  - CountText in RaceHudResultTA/clCSResultGP is clCSPartsGoal, but those
+    units' `new` must not see a class operator delete (the EH cleanup
+    would call a weak clCTaskInterface::operator delete).
   RaceHudResultTA/clCSResultGP still use CountText (=
   clCSPartsGoal) etc. through types/clCSResultTA.h. fn_80149214 is the
   inline ctor of an unnamed TextManager subclass (NamCamText, BdText).
   Two lanes once picked the same new name (Time_GetDigit) minutes apart and
   main stopped linking: after the rebase, `grep -c "^NAME = "
   config/GNLJ82/symbols.txt` must print 1 for every name you add.
+- Tenth round (n3 lane 1, 12-03), C++ marks, one compile each unless noted:
+  - All data_order.json entries (10) retested one by one: all still needed;
+    extab_order (17) and text_order (4) again all needed.
+  - clPlaneHitManager SpecialFaceMesh_Raycast: the target constructs the
+    segment with `__construct_array` (3 vectors with ctor/dtor), loads `to`
+    once and `from` twice. Member-wise copies of from/to and `delta -=
+    *from` (also through a SpecialFaceVec view) read `from` once: 92.7%.
+    The X bound without the `(double)` temporary is 99.49% (min/max
+    registers); every order of the bound locals, a SortPair inline (by
+    reference, into the bounds struct or locals) 91.7-99.65%.
+  - PlayerData_ReadCardVersion: without the unroll pragmas the natural
+    `for (i = 0; i < 0x45; i++) sum += *raw++;` is unrolled by 16 on its
+    own and only swaps raw/sum (r29/r30), 96.4%. A pointer local for the
+    loop gets sum right but copies raw (98.2%). Moving the sum/i
+    declarations, int/u8 sum, init at declaration, while/count-down loops,
+    a void* parameter: 74-96.5%. Same picture likely for
+    Card_VerifyChecksum (C side).
+  - csSceneCoinMilage clGetCoinLine::Layout: the plain
+    `float f = ...; int v = (int)(k * f);` is 99.79% (FPR numbering only),
+    also with a temporary for the product or the quotient, an int `t`, a
+    negated sum, a Ratio inline, or a FlashAlpha inline shared with the
+    12..19 branch.
+  - clMnPopup MsgPopup_GetCurrent: every natural form (if, ternary,
+    inverted if, pointer, local result) hoists the `lwz` of cur above the
+    test and ends in `beqlr` (56%).
+  - clNoDisp::Update (clNameDisp.cpp): plain `table[index].x` is 98.92%,
+    the only difference is that `scale.p` (r30) is loaded one slot
+    earlier. `y` first, x in a local before or after `y`, a local for
+    slide.p, a (float) cast, a SetUniformScale inline, one Value() into a
+    local: 96.8-98.9%. A reference or pointer to the table entry: 81%.
 
 - Eighth round (n3 thread B, 12-02):
   - Constructors have one argument order per target now
@@ -1793,6 +1852,76 @@ piece of the port's C++ ABI bridge) and from typed members.
     Item.c's entry was stale and is removed (17 left). Bytes off without
     the entry, as a size hint: clGame.c 23, HudFlow / HudResultFlow /
     HudAlternate 46-47, JointTracks 65, clItemBoxManager 126.
+  - `#pragma inline_max_size(N)` (KartMovement_ApplyYaw and ten more
+    units): not a project-wide setting of the original. Every src/game
+    unit was compiled with `-pragma "inline_max_size(N)"` added and its
+    own pragmas removed: 42 units without a pragma change at 100000, most
+    of them already at 1000 (they need the default, roughly 400 to 600),
+    while clFlowCard, Sci2Card_BuildRetryReceiptLine and ApplyYaw need
+    1000 or more. No single value fits, so the big inline of each of
+    those units has to become smaller pieces. For ApplyYaw's Turn, moving
+    the matrix build or the normalize step into a helper inline does not
+    help (Turn still stays out of line).
+  - clCSSceneCourceAdj (table entry through a named offset): `&t[i]`,
+    `t + i`, a local index, a local table pointer, a reference, an inline
+    getter, direct `t[i].field` reads: all 8 bytes off.
+  - fn_80105CC4 (`kind++; kind--;` removed): the type parameter is a
+    `signed char`, not an int. With that, `switch (type)` and
+    `type == 3 || type == 4` give the extsb before the range check with
+    no extra locals. Both callers' extern declarations now say
+    `signed char` too. Tried and rejected: int parameter with a char
+    local (2 bytes off), range check on the local (18), `3 <= type &&
+    type <= 4` (44).
+  - Three triforce ones removed (12-03). Net_WaitIrq (amnet_nm3): there
+    is no `sem` local; `&g_amNet.irqSem` is written at both semaphore
+    calls and the compiler keeps the address in a saved register by
+    itself, so the `(s16)status` cast is not needed. ReadDeviceWordImpl
+    (amnet_setup_nm): the buffer is a typed pointer,
+    `u32* buf = (u32*)ALIGN32(raw); v = *buf;`. BackupReadRecord
+    (ambackup_nm2): `info = g_amBackupInfo; info += chan;` without the
+    `opt_common_subs off` pragma. Lesson: before a cast or a pragma, try
+    dropping a pointer local, or giving it its real type.
+  - CardSaveData_Parser ReadCardName inline removed (12-03): the name
+    loop is in the body as the note said, and the pointer gets r29 when
+    `u16 *cardName;` is declared before `nameIndex` (anywhere among the
+    first eight declarations); declared after it, it gets r23.
+    Declaration order decides, so sweep it before reaching for an inline
+    that takes the counter by address. The same sweep does not solve
+    EffectItemChainIndicator_Tick: the loop in the body is 2 bytes off
+    (`mr r31, r28` before `addi r30, r1, 0x9c`), a `right` local in the
+    body is 143 lines off, and an inline with its own or a by-value
+    index is 22.
+  - Tried without a match (12-03), all kept as they are:
+    - dlistutil fn_80184928 ShiftWindow: every spelling of
+      `head->x = head[1].x` (inline or in the body, any definition of
+      `older`) reads through `older`'s register instead of the stack
+      slot (2 bytes). Float views of `pos` read the slot but swap
+      r24/r25.
+    - bitread fn_8018B31C ShufflePacked: 30 forms of
+      `swap = lbl_80377C20[schedule]` (local table pointer, flat and
+      struct views, int arithmetic in one expression, other loop shapes)
+      all give the same 10 lines; only a separate integer variable with
+      `+=` gives the target's `add r6, r3, r4`. Same picture for
+      TracePacket in amnet_nm3 (`t = g_amNetTrace; t += n & 7;` too).
+    - PowItem_TickActive: `sub->child = 0;` with `j = 0;` as a statement
+      of its own puts `li r26, 0` in the right place but the store uses
+      a second `li r0, 0` (3 lines).
+    - PCBCheck_ProcessLinks without the dead `base = 0;`: base and slot
+      swap r27/r28 for every declaration order, loop-scoped slot, inline
+      accessor or walking pointer.
+    - PCBCheckRecv phase reset: one loop from slot zero is 4 lines off
+      (`li r29, phases` lands before the first header load) wherever the
+      `phases` assignment is placed.
+    - Card_VerifyChecksum: a single 0x45-byte loop under eight
+      combinations of the unroll pragmas (48 lines or more).
+    - AmCoin_ApplyConfigBytes: `&CoinTable[tmp.coinSetting]` with other
+      conditions, an index local, `src[3]`, pointer `+=` (17 or more).
+    - acModifyMyIPaddr (acsocket_nm2) without `opt_lifetimes off`:
+      `off += k->bufAddr` is 2 bytes off (`add r29, r29, r0`); plain
+      offset inlines without the member pointer are 7 or more.
+    - fn_80291134 (amsrv_nm1) without `opt_common_subs off`: 60 lines.
+    - fn_8019ADF4 ApplyHorizontalForce written plainly changes the whole
+      function (236 lines); it depends on the volatile locals around it.
 
 ### Who is on what (2026-12-01 15:12Z)
 

@@ -38,26 +38,39 @@ struct GroundHeight {
     ~GroundHeight() {}
 };
 
+/* Where the member names come from:
+ *   progress      KartMovement_SetTravelProgress writes it (KartMove.progress)
+ *   reverseSteer  KartMovement_SetReverse writes it together with `reverse`;
+ *                 PhysicsStep flips the turn sign with it
+ *   steerTurn     the quantized steering input PhysicsStep stores each step
+ *   speedScale    KartMovement_SetSpeedScale writes it
+ *   boostSpeed, boostAccel, boostGrip
+ *                 added to the target speed, the acceleration factor and the
+ *                 grip limit in PhysicsStep
+ *   gripLimit     config + 0x28, the force limit before the kart slides
+ *   velocity, impulse
+ *                 KartSpeedState.velocity and KartForceState.impulse
+ *                 (speed_private.h) */
 struct MovementInit {
     void *owner;
     unsigned char *config;
     int speedClass;
-    float field0c, field10, throttle, field18, field1c;
+    float progress, field10, throttle, field18, field1c;
     unsigned char capped, reverse;
     bool clamp;
     unsigned char field23;
     int speedTable, field28;
     float wallDamping;
-    unsigned char field30, pad31[7];
-    float field38, field3c;
+    unsigned char reverseSteer, pad31[7];
+    float gripLimit, field3c;
     InitVec pos, prev;
     Matrix44 orientation, previous, matrixD8, matrix118;
-    InitVec v158, v164, v170, v17c, v188, v194, v1a0;
+    InitVec v158, v164, v170, velocity, v188, v194, v1a0;
     CarTrivial v1ac;
-    float field1b8, field1bc, field1c0, pad1c4, yaw;
+    float field1b8, field1bc, field1c0, steerTurn, yaw;
     float yawDelta, prevYaw, pad1d4;
     float response, damping, currentSpeed, field1e4, field1e8;
-    InitVec v1ec, v1f8;
+    InitVec v1ec, impulse;
     Matrix44 matrix204;
     unsigned char hit, frontHit, rearHit, pad247;
     int hitTimer;
@@ -68,9 +81,9 @@ struct MovementInit {
     InitVec v298, v2a4, v2b0;
     unsigned char jumping, airborne, landed, pad2bf;
     int field2c0, flagsL, flagsR, pad2cc, pad2d0;
-    float field2d4, field2d8;
+    float field2d4, speedScale;
     unsigned char field2dc, pad2dd[3];
-    float coinBonus, field2e4, field2e8, field2ec, mueScale, spdScale, field2f8;
+    float coinBonus, boostSpeed, boostAccel, boostGrip, mueScale, spdScale, field2f8;
     unsigned char field2fc, field2fd, field2fe, pad2ff;
     float scale;
     InitVec v304, v310;

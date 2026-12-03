@@ -9,7 +9,7 @@ public:
     int layer;
     float t;
     unsigned char on;
-    RecordCounter *countText;
+    clCTaskInterface *countText;
     int f20;
     VObj14 *gauge;
     int f28;

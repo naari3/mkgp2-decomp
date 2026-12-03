@@ -42,15 +42,8 @@ struct MenuTarget {
     unsigned char flag;
 };
 
-struct InputPlayer {
-    virtual void v8();
-    virtual void vC();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual float Stick();
-    virtual unsigned char Pressed(int mask);
-};
+#include "game/types/clInputInterface.h"
+typedef clInputInterface InputPlayer;
 
 struct WidgetBase {
     char pad0[0x14];
@@ -1144,7 +1137,7 @@ void clCSSceneCardBrowse::Update()
     if (resource != 0) {
         resource--;
     }
-    if (player0()->Stick() > lbl_806D8390) {
+    if (player0()->GetBrake() > lbl_806D8390) {
         if (flag1c == 0) {
             flag1c = 1;
             flag1d = 1;
@@ -1156,12 +1149,12 @@ void clCSSceneCardBrowse::Update()
         flag1d = 0;
     }
     if (state == 1) {
-        if (resource == 0 || player0()->Pressed(0x100) || player0()->Pressed(0x2000)) {
+        if (resource == 0 || player0()->IsPressed(0x100) || player0()->IsPressed(0x2000)) {
             SetRumbleMode(0, 4, 10);
             UiSE_Decide2();
             SetSyncTarget(14);
             state = 8;
-        } else if (player0()->Pressed(0x400)) {
+        } else if (player0()->IsPressed(0x400)) {
             UiSE_SelectChange();
             nextPage = mode + 1;
             if (nextPage >= 5) {
