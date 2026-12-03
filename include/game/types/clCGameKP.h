@@ -3,7 +3,7 @@
 
 #include "game/types/clCGame.h"
 
-struct BossKoopa; struct ChallengeGoalCamera; struct CoinHsdObj; struct CoinJObj; struct CoinShellSet; struct CoinVObj; struct CourseEnvironment; struct CastleDebris; struct DefeatDemo; struct DemoVfx; struct HUD; struct InputCmd; struct KPCourseData; struct KPRival; struct KartAudioChannel; struct KartDriver; struct LakituStart; struct TornadoEffect; struct clCGameCoinBase; struct clCGameKPCoin; struct clCamera; struct clJobRunner;
+struct BossKoopa; struct ChallengeGoalCamera; struct CoinHsdObj; struct CoinJObj; struct CoinShell; struct CoinVObj; struct CourseEnvironment; struct CastleDebris; struct DefeatDemo; struct DemoVfx; struct HUD; struct InputCmd; struct KPCourseData; struct KPRival; struct KartAudioChannel; struct KartDriver; struct LakituStart; struct TornadoEffect; struct clCGameCoinBase; struct clCGameKPCoin; struct clCamera; struct clJobRunner;
 
 /* The Koopa coin challenge (src/game/clCGameKP.cpp). The destructor is declared first, so it is the key function. */
 struct clCGameKP : clCGame {
@@ -16,7 +16,7 @@ struct clCGameKP : clCGame {
     KartAudioChannel *audio;    /* 0x14 */
     float kartMtx[3][4];        /* 0x18 */
     KPRival *rival;             /* 0x48: the kart preview model */
-    CoinShellSet *shellSet;     /* 0x4C */
+    CoinShell *shellSet;     /* 0x4C */
     LakituStart *lakitu;        /* 0x50 */
     CourseEnvironment *env;          /* 0x54 */
     clCamera *scene;            /* 0x58 */

@@ -195,7 +195,6 @@ extern void VisualEffectHolder_Dtor(void *, int);
 extern void clRom_PurgeAll(void);
 extern void KartPreview_dtor(void *, int);
 extern void DestroyRumbleController(void);
-extern void __dt__12EffectHandleFv(void *, int);
 extern void HudManager_dtor(void *, int);
 extern void *g_raceCamera;
 extern CoinVObj *g_itemBoxManager;
@@ -384,30 +383,39 @@ struct BossKoopa {
 
 struct CoinHsdObj;
 
-struct CoinShellSet {
-    void *model;
-    void *jobj;
-    int visible;
-    float mC;
-    unsigned char anim[0x30];
+/* The shell Koopa throws: its homing target effect, model, flight state and
+ * the zone it must stay in. */
+struct EffectHandle;
+struct CoinShell {
+    EffectHandle *effect;
+    clNormal3D *model;
+    int state;
+    float t;
+    float mtx[3][4];
     float alpha;
-    void *kartJoint;
-    void *shells;
+    CoinJObj *joint;
+    ZoneVolume *ground;
+    unsigned char landed;
+    unsigned char pad4D[3];
+    CoinVec aim;
+    CoinVec vel;
+    float speed;
+    CoinShell(int target, float spd);
+    ~CoinShell();
 };
 
-
-static inline void CoinShellSet_Draw(CoinShellSet *self) {
-    if (self->visible == 0) {
+static inline void CoinShell_Draw(CoinShell *self) {
+    if (self->state == 0) {
         return;
     }
     if (self->alpha <= 0.0f) {
         return;
     }
-    Object_SetAnimBinding(self->jobj, self->anim, 0);
-    Object_DriveAnimMatrix(self->jobj);
-    Object_SetColorAlphaOnly(self->jobj, self->alpha, 0);
-    Object_RenderJObjTree(self->jobj, 7);
-    HomingTarget_Draw(self->model);
+    Object_SetAnimBinding(self->model, self->mtx, 0);
+    Object_DriveAnimMatrix(self->model);
+    Object_SetColorAlphaOnly(self->model, self->alpha, 0);
+    Object_RenderJObjTree(self->model, 7);
+    HomingTarget_Draw(self->effect);
 }
 
 static inline void KoopaFireball_Draw(KoopaFireball *self) {
@@ -471,7 +479,7 @@ struct ShotVec {
 /* The coin game classes (RTTI names "clCGameKP", "clCGame", "clJobRunner",
  * "clCGameKPCoin", "clCGameCoinBase"). */
 #include "game/types/clJobRunner.h"
-struct InputCmd; struct TornadoEffect; struct KPRival; struct KPShell;
+struct InputCmd; struct TornadoEffect; struct KPRival;
 struct LakituStart; struct CourseEnvironment; struct ChallengeGoalCamera;
 struct HUD; struct CastleDebris; struct DemoVfx; struct KPCourseData; struct clCGameKPCoin;
 struct KartAudioChannel;
@@ -510,7 +518,7 @@ extern "C" void clCGameKP_DrawRace(clCGameKP *self) { /* 0x8012BF5C size:0x370 *
         DebrisBurst_Draw(self->debris);
         Subsystem36c_DispatchPass2_Timed(self->env);
         self->particles->Draw();
-        CoinShellSet_Draw(self->shellSet);
+        CoinShell_Draw(self->shellSet);
         ItemObjectManager_Render();
         BossKoopa_Draw(self->koopa);
         DrawEffect_TickAndCull();
@@ -807,21 +815,6 @@ static inline void CoinScene3D_UpdateAnim(clACamera *scene) {
     HSD_CObjAnim(scene->cobj);
 }
 
-struct CoinShell {
-    void *effect;
-    int m4;
-    int state;
-    float t;
-    float mtx[3][4];
-    float alpha;
-    CoinJObj *joint;
-    void *ground;
-    unsigned char landed;
-    unsigned char pad4D[3];
-    CoinVec aim;
-    CoinVec vel;
-    float speed;
-};
 
 
 
@@ -1128,7 +1121,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             steer2 = pad->Steer();
             InputCmd_PushSample(cmd, 0, CoinQuantize(steer2), CoinQuantize(accel), CoinQuantize(brake));
             InputCmd_TickAndDetectAndClear(cmd);
-            Shell_UpdateState((CoinShell *)shellSet);
+            Shell_UpdateState(shellSet);
 
             struct ShellUpdate {
                 CoinShell *active;
@@ -1177,7 +1170,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                         SetRumbleOutput(1, 0);
                         SetRumbleMode(0, 4, 0x1E);
                         SoundMgr_PlaySE(0x68);
-                        CoinShell_Launch((CoinShell *)shellSet);
+                        CoinShell_Launch(shellSet);
                         busy = 1;
                     }
                 }
@@ -1841,14 +1834,6 @@ static inline void CoinHsdObj_Unref(CoinHsdObj *o) {
     }
 }
 
-static inline void CoinShellSet_Delete(CoinShellSet *set) {
-    if (set != 0) {
-        __dt__12EffectHandleFv(set->model, 1);
-        Object_DtorWithGXSync(set->jobj, 1);
-        delete (ZoneVolume *)set->shells;
-        MemoryManager_TimedFree(set);
-    }
-}
 
 inline BossKoopa::~BossKoopa() {
     int i;
@@ -1952,39 +1937,31 @@ inline clCGameCoinBase::~clCGameCoinBase() {
 }
 
 
-struct KPShell {
-    EffectHandle *path;
-    clNormal3D *model;
-    int x8;
-    float xC;
-    char pad10[0x30];
-    float x40;
-    int x44;
-    ZoneVolume *track;
-    unsigned char x4C;
-    float x50, x54, x58;
-    char pad5C[0xC];
-    float speed;
-    KPShell(int target, float spd) {
-        path = 0;
-        model = 0;
-        x8 = 0;
-        xC = lbl_806D7150;
-        x40 = lbl_806D7150;
-        x44 = 0;
-        track = 0;
-        x4C = 0;
-        x50 = lbl_806D7150;
-        x54 = lbl_806D7150;
-        x58 = lbl_806D7150;
-        path = new EffectHandle;
-        model = new clNormal3D(s_shellFile, 1);
-        clNormal3D_SetFlags(model, 0x40000000, 0);
-        x44 = target;
-        speed = spd;
-        track = new ZoneVolume((const ZoneSrc *)s_shellPathData, 1);
-    }
-};
+inline CoinShell::CoinShell(int target, float spd) {
+    effect = 0;
+    model = 0;
+    state = 0;
+    t = lbl_806D7150;
+    alpha = lbl_806D7150;
+    joint = 0;
+    ground = 0;
+    landed = 0;
+    aim.x = lbl_806D7150;
+    aim.y = lbl_806D7150;
+    aim.z = lbl_806D7150;
+    effect = new EffectHandle;
+    model = new clNormal3D(s_shellFile, 1);
+    clNormal3D_SetFlags(model, 0x40000000, 0);
+    joint = (CoinJObj *)target;
+    speed = spd;
+    ground = new ZoneVolume((const ZoneSrc *)s_shellPathData, 1);
+}
+
+inline CoinShell::~CoinShell() {
+    delete effect;
+    delete model;
+    delete ground;
+}
 
 clCGameKP::clCGameKP() {
     float x, y, z;
@@ -2035,7 +2012,7 @@ clCGameKP::clCGameKP() {
     if (course == 0) {
         course = (KPCourseData *)&s_defaultCourse;
     }
-    shellSet = (CoinShellSet *)new KPShell(rival->x164, course->speed);
+    shellSet = new CoinShell(rival->x164, course->speed);
     koopa = new BossKoopa(course->koopaA, course->koopaB);
     debris = new CastleDebris;
     demoVfx = new DemoVfx;
@@ -2316,7 +2293,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     }
     delete env;
     HudManager_dtor(hud, 1);
-    CoinShellSet_Delete(shellSet);
+    delete shellSet;
     delete koopa;
     delete debris;
     delete demoVfx;
