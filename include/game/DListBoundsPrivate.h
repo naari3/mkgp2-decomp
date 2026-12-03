@@ -18,12 +18,12 @@ struct HSD_PObj {
     unsigned short flags, n_display;
     unsigned char *display;
 };
-extern VtxAttrEntry lbl_80677E18[22];
-extern unsigned int lbl_806D1678;
+extern VtxAttrEntry g_dlistVtxAttrs[22];
+extern unsigned int g_dlistVtxSize;
 extern const char lbl_80376F60[];
 extern const char lbl_806D9280[8], lbl_806D9288[8];
 extern const float lbl_806D927C, lbl_806D9264;
-extern void fn_801866DC(VtxDesc *);
+extern void DList_SetupVtxLayout(VtxDesc *);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void __assert(const char *, int, const char *);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
@@ -68,9 +68,9 @@ static inline unsigned int CmdSize(unsigned char *p, const char *messages) {
 static inline unsigned char ReadPosition(unsigned char *p, BoundsVec *out) {
     int i;
     for (i=0;i<22;++i) {
-        if (!lbl_80677E18[i].desc || lbl_80677E18[i].desc->attr==255) break;
-        if (lbl_80677E18[i].desc->attr==9) {
-            VtxAttrEntry *entry=&lbl_80677E18[i];
+        if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr==255) break;
+        if (g_dlistVtxAttrs[i].desc->attr==9) {
+            VtxAttrEntry *entry=&g_dlistVtxAttrs[i];
             VtxDesc *d=entry->desc;
             unsigned int index;
             float *v;

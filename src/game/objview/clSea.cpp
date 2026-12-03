@@ -41,10 +41,10 @@ DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 void *HSD_MemAlloc(unsigned int size);
 void HSD_Free(void *p);
 void *memcpy(void *dst, const void *src, unsigned int n);
-int fn_8018387C(VtxHandle *h);
-unsigned char fn_80183538(VtxHandle *h, int attr, void *out, int count);
-unsigned char fn_80182ED0(VtxHandle *h, int attr);
-void fn_801831F8(VtxHandle *h, int attr, void *indices, int count);
+int DList_CountVertices(VtxHandle *h);
+unsigned char DList_GetIndices(VtxHandle *h, int attr, void *out, int count);
+unsigned char DList_SetSequentialIndices(VtxHandle *h, int attr);
+void DList_SetIndices(VtxHandle *h, int attr, void *indices, int count);
 void *HSD_MObjGetTObj(void *mobj);
 void TObjTranslate(void *tobj, float u, float v);
 float LUT_CosineDeg(float a);
@@ -76,7 +76,7 @@ struct WaveTex {
     WaveTex(HSD_JObj *joint);
     ~WaveTex() {
         if (handle != 0) {
-            fn_801831F8(handle, 13, indices, count);
+            DList_SetIndices(handle, 13, indices, count);
             handle->attrs = original;
         }
         if (copy != 0) HSD_Free(copy);
@@ -161,14 +161,14 @@ WaveTex::WaveTex(HSD_JObj *joint) {
     copy = (VtxAttr *)HSD_MemAlloc(bytes);
     if (!copy) goto fail;
     memcpy(copy, original, bytes);
-    count = fn_8018387C(handle);
+    count = DList_CountVertices(handle);
     if (count <= 0) goto fail;
     indices = (unsigned short *)HSD_MemAlloc(count * 2);
     if (!indices) goto fail;
     output = (UV *)HSD_MemAlloc(count * original[attrIndex].stride);
     if (!output) goto fail;
-    if (!fn_80183538(handle, 13, indices, count)) goto fail;
-    if (!fn_80182ED0(handle, 13)) goto fail;
+    if (!DList_GetIndices(handle, 13, indices, count)) goto fail;
+    if (!DList_SetSequentialIndices(handle, 13)) goto fail;
     handle->attrs = copy;
     copy[attrIndex].data = output;
     return;

@@ -3,9 +3,9 @@
 static inline unsigned char ReadBoundsPosition(unsigned char *p, BoundsVec *out) {
     int i;
     for (i=0;i<22;++i) {
-        if (!lbl_80677E18[i].desc || lbl_80677E18[i].desc->attr==255) break;
-        if (lbl_80677E18[i].desc->attr==9) {
-            VtxAttrEntry *entry=&lbl_80677E18[i];
+        if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr==255) break;
+        if (g_dlistVtxAttrs[i].desc->attr==9) {
+            VtxAttrEntry *entry=&g_dlistVtxAttrs[i];
             VtxDesc *d=entry->desc;
             unsigned int index;
             float *v;
@@ -33,8 +33,8 @@ int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi) {
     for (; pobj; pobj=pobj->next) {
         p=pobj->display;
         end=p+pobj->n_display*32;
-        fn_801866DC(pobj->verts);
-        if (!lbl_806D1678) return 0;
+        DList_SetupVtxLayout(pobj->verts);
+        if (!g_dlistVtxSize) return 0;
         while (p<end) {
             size=CmdSize(p,messages);
             if (size) { p+=size; continue; }
@@ -48,7 +48,7 @@ int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi) {
                     }
                     Extend(lo,hi,&v);
                 }
-                p+=lbl_806D1678;
+                p+=g_dlistVtxSize;
             }
         }
     }

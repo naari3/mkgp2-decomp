@@ -205,7 +205,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register-only (right) | codex:types | `dtor_8005F778` | 3832c94e | 30/30 | 2 | repro |  |
 | register-only (right) | codex:types | `dtor_8005F7F0` | 3832c94e | 30/30 | 2 | repro |  |
 | register-only (right) | codex:types | `fn_8016C94C` | 9f025c5c | 126/126 | 2 | reg_only |  |
-| register-only (right) | codex:types | `fn_80184F24` | 96bd5d83 | 451/451 | 52 | reg_only |  |
+| register-only (right) | codex:types | `DList_GetWorldQuads` | 96bd5d83 | 451/451 | 52 | reg_only |  |
 | register-only (right) | codex:types | `Update__14clEzTopForTextFv` | f7657d3f | 495/495 | 37 | reg_only |  |
 | register-only (right) | codex:types | `fn_80204F68` | 359f90e4 | 146/146 | 4 | repro |  |
 | register-only (right) | codex:types | `fn_8024A2F0` | fe646cad | 479/479 | 31 | repro |  |

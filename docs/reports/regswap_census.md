@@ -46,7 +46,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | TitleCheck_NewClearedRecord_Race | 99.88 | 6 | chain | body | const | r28->r24 | game/RankLog.c [claimed] |
 | fn_8017DF00 | 99.85 | 15 | chain | after_call | load | r29->r28 | game/mapobject/fn_8017DF00.cpp |
 | CardRegister_Session_Tick | 99.8 | 12 | chain | after_call | call_result | r31->r30 | game/CardRegister_Session_Tick.c |
-| fn_80185630 | 99.7 | 34 | cycle | body | param | r23->r25 r24->r26 r25->r24 r26->r23 | game/dlistutil/fn_80185630.c [ours] |
+| DList_GetWorldFaces | 99.7 | 34 | cycle | body | param | r23->r25 r24->r26 r25->r24 r26->r23 | game/dlistutil/DList_GetWorldFaces.c [ours] |
 | ItemGridState_Init | 99.47 | 11 | cycle | after_call | param | r24->r28 r26->r29 r28->r26 r29->r24 | game/ItemGridState_Init.cpp |
 | Object_DriveAnimAndSkin | 99.44 | 40 | cycle | after_call | load | r26->r28 r27->r26 r28->r29 r29->r27 | game/Object_DriveAnimAndSkin.cpp |
 | CoinJumpFx_UpdateParticleGrid | 99.31 | 34 | cycle | body | const | r26->r28 r27->r26 r28->r27 | game/CoinJumpFx.cpp |
