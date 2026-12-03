@@ -9,24 +9,7 @@
 
 #include "game/types/Vec3.h"
 
-typedef struct KartAudioChannel {
-    unsigned char pad_0[4];
-    unsigned char playerType; /* 0x04 */
-    unsigned char enabled;    /* 0x05 */
-    unsigned char pad_6[2];
-    unsigned int channel;     /* 0x08 */
-    float *mtx;               /* 0x0C */
-    float targetVol;          /* 0x10 */
-    float vol;                /* 0x14 */
-    unsigned char playing;    /* 0x18 */
-    unsigned char pad_19[3];
-    float targetPitch;        /* 0x1C */
-    float pitch;              /* 0x20 */
-    int mode;                 /* 0x24 */
-    int pendingStopSE;        /* 0x28 */
-    int stopTimer;            /* 0x2C */
-    int skidState;            /* 0x30 */
-} KartAudioChannel;
+#include "game/types/KartAudioChannel.h"
 
 extern const Vec3 KartItemAudio_PlaySEByItemId_rodata_802EDD24;
 extern const Vec3 SoundVolumePan_Update_rodata_802EDD30;
@@ -41,8 +24,8 @@ extern int Clamp_Int(int v, int lo, int hi);
 
 #define KAC_PLAY_POSITIONAL(self, base)                     \
     SoundMgr_PlaySE(KAC_SE_ID(self, base));                 \
-    if (self->playerType == 0) {                            \
-        float *mtx = self->mtx;                             \
+    if (self->muted == 0) {                            \
+        float *mtx = (float *)self->source;                             \
         if (mtx != 0) {                                     \
             Vec3 pos = KartItemAudio_PlaySEByItemId_rodata_802EDD24;                        \
             pos.x = mtx[3];                                 \
@@ -153,8 +136,8 @@ void SoundVolumePan_Update(KartAudioChannel *self)
                 self->skidState = 2;
                 KAC_PlaySkid(self);
             }
-            if (self->mtx != 0) {
-                float *mtx = self->mtx;
+            if (self->source != 0) {
+                float *mtx = (float *)self->source;
                 Vec3 pos = SoundVolumePan_Update_rodata_802EDD30;
                 pos.x = mtx[3];
                 pos.y = mtx[7];

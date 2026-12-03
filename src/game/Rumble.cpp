@@ -3,15 +3,7 @@
  * buffer lives in g_rumble and is allocated by InitRumbleController.
  */
 
-struct RumbleState {
-    unsigned char useJvs;
-    bool base[2];
-    bool out[2];
-    char pad05[3];
-    unsigned int mode[2];
-    int duration[2];
-    int timer[2];
-};
+#include "game/types/RumbleState.h"
 
 extern "C" {
 extern RumbleState *g_rumble;
