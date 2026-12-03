@@ -6,11 +6,11 @@
 
 typedef struct UartCfg {
     /* 0x0 */ u8 mode;
-    /* 0x1 */ BITFIELDS3(u8 enable:1, u8 parity:2, u8 unk1:5)
-    BITFIELDS2(u8 unk2:1, u8 baud:7) /* 0x2 */
+    /* 0x1 */ BITFIELDS3(u8 enable:1, u8 parity:2, u8 pad1:5)
+    BITFIELDS2(u8 pad2:1, u8 baud:7) /* 0x2 */
     /* 0x3 */ u8 stop;
-    /* 0x4 */ u8 unk4;
-    /* 0x5 */ u8 unk5;
+    /* 0x4 */ u8 pad4;
+    /* 0x5 */ u8 pad5;
 } UartCfg;
 
 typedef struct UartChan {
@@ -27,7 +27,7 @@ typedef struct UartChan {
 } UartChan;
 
 typedef struct JvsPort {
-    /* 0x0 */ u8 unk0[0xF];
+    /* 0x0 */ u8 pad0[0xF];
     /* 0xF */ u8 flags;
 } JvsPort;
 
