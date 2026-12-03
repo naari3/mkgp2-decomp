@@ -1,7 +1,7 @@
 #include "game/types/BucketTask.h"
 #include "game/types/TaskBucket.h"
 extern "C" {
-extern char lbl_806D07D8[8], lbl_806D07D0[8];
+extern char __RTTI__9clMapAnim[8], __RTTI__13clMapAnimBase[8];
 void *__dynamic_cast(void *, int, void *, void *, int);
 void Seek__9clMapAnimFi(void *, int);
 void TaskBucket_DrawGroup(TaskBucket *self, int group) {
