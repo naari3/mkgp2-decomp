@@ -1894,6 +1894,7 @@
     "extabindex_SoundMgr_PlaySE_Positional": "@eti_80023C60"
   },
   "src/game/clGameBattle.cpp": {
+    "__dt__14ObjCollCheckerFv": "CollisionMgr_dtor",
     "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
     "__dt__11PathManagerFv": "PathParticipantArray_Dtor",
     "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
@@ -9321,6 +9322,7 @@
     "@26": "@eti_800226A0"
   },
   "src/game/RaceScene_RenderPass.cpp": {
+    "__dt__14ObjCollCheckerFv": "CollisionMgr_dtor",
     "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
     "__dt__11PathManagerFv": "PathParticipantArray_Dtor",
     "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
@@ -9744,6 +9746,7 @@
     "__RTTI__Q216clCSSceneAttract15clTaskInterface": "data_80490ACC_data_806CF970"
   },
   "src/game/clCSScenePlayDemo.cpp": {
+    "__dt__14ObjCollCheckerFv": "CollisionMgr_dtor",
     "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "__dt__11PathManagerFv": "PathParticipantArray_Dtor",
     "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",

@@ -734,7 +734,7 @@ clGameSingle::~clGameSingle()
         }
         ProcessSystemTick("OK Prize free!");
         AI_SystemDtor(this->ai, 1);
-        CollisionMgr_dtor(this->coll, 1);
+        delete this->coll;
         ProcessSystemTick("coll free!");
         ItemSelect_Dtor(g_itemSelects[0], 1);
         Tachometer_Destroy();

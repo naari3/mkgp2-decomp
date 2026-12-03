@@ -551,7 +551,7 @@ clGameBattle::~clGameBattle() {
         }
         ProcessSystemTick((int)"OK Prize free!");
         AI_SystemDtor(this->ai, 1);
-        CollisionMgr_dtor(this->collision, 1);
+        delete this->collision;
         ProcessSystemTick((int)"coll free!");
         for (int i=0; i<4; ++i) {
             if (g_itemSelects[i]) ItemSelect_Dtor(g_itemSelects[i], 1);

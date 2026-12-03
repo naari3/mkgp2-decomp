@@ -119,7 +119,7 @@ extern "C" DemoRace *DemoRace_Destroy(DemoRace *s, short flag) {
         ProcessSystemTick(0);
         SetActiveCamera(0, 0);
         AI_SystemDtor(s->ai, 1);
-        CollisionMgr_dtor(s->collision, 1);
+        delete s->collision;
         ItemSelect_Dtor(g_itemSelects[0], 1);
         SetCourseScene3D(0);
         delete s->scene;

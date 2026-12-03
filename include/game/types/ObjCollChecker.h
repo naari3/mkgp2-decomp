@@ -3,7 +3,8 @@
 
 struct ObjCollChecker {
     unsigned char data[0x18];
-    ObjCollChecker();
+    ObjCollChecker();  /* CollisionMgr_ctor */
+    ~ObjCollChecker(); /* CollisionMgr_dtor */
 };
 
 #endif /* GAME_TYPES_OBJCOLLCHECKER_H */
