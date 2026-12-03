@@ -14,7 +14,7 @@ extern void *g_rankLog[2];
 
 extern unsigned char IsCardValid(void);
 extern void SoundMgr_PlaySE(int);
-extern void fn_8016C554(int);
+extern void WeatherSystem_OnFinish(int);
 extern void ClSound_StopGroup(int);
 extern unsigned char RoundCupIsCompleted(void *, int, int, int);
 extern void PlayerData_RecordCupClear(void *, int, int, int);
@@ -33,13 +33,13 @@ void NokoNokoChallenge_SaveResult(void *param_1, int param_2, unsigned int param
         param_3 = ((unsigned int)(-param_2 & ~param_2)) >> 31;
     }
     if ((param_3 & 0xff) == 1) {
-        fn_8016C554(1);
+        WeatherSystem_OnFinish(1);
         if (g_cupId == 0xe) {
             ClSound_StopGroup(g_characterId + 9);
         }
         SoundMgr_PlaySE(NokoNokoChallenge_SaveResult_rodata_80355840[characterId][0]);
     } else {
-        fn_8016C554(0);
+        WeatherSystem_OnFinish(0);
         if (g_cupId == 0xe) {
             ClSound_StopGroup(g_characterId + 9);
         }

@@ -4,7 +4,7 @@ extern WeatherSystem *g_weatherSystem;
 extern void SoundMgr_Play(int id);
 extern void ClSound_Stop(int id);
 
-void fn_8016BF20(WeatherSystem *c, unsigned int cmd, int arg) {
+void WeatherSystem_Command(WeatherSystem *c, unsigned int cmd, int arg) {
     if (c->bgm == 0) return;
     switch (cmd) {
     case 0:

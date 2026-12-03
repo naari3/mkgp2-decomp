@@ -10,7 +10,7 @@ const u32 lbl_803F2810[6] = {0x00080000, 0x00080000, 0x0007F000, 0x00000000, 0x0
 
 const NetHandler amnet_setup_nm_rodata_803F2828[12] = {
     AmSrv_Ack, AmSrv_Ack, fn_802916E4, fn_80291690, AmSrv_SetMemBase, AmSrv_ReadMem32,
-    AmSrv_WriteMem32, fn_802913CC, fn_80291314, AmSrv_Ack, fn_8029121C, fn_80291134,
+    AmSrv_WriteMem32, fn_802913CC, AmSrv_ReadStateWord, AmSrv_Ack, AmSrv_ReadMemBlock, AmSrv_WriteMemBlock,
 };
 
 const NetHandler amnet_setup_nm_rodata_803F2858[4] = {AmSrv_Ack, AmSrv_Ack, fn_80291098, AmSrv_Ack};

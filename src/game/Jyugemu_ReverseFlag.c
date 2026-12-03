@@ -9,7 +9,7 @@ typedef struct JyugemuReverseFlag {
     float field_10;
 } JyugemuReverseFlag;
 
-extern void fn_8016C510(int state);
+extern void WeatherSystem_SetReverseWarning(int state);
 extern int Object_RenderJObjTree(void *jobj, int flags);
 extern u8 Jyugemu_ReverseFlag_data_806CEFC0[8];
 extern const float lbl_806D3078;
@@ -27,9 +27,9 @@ void Jyugemu_ReverseFlag_SetState(JyugemuReverseFlag *self, u8 state) {
     }
 
     if (state == 1) {
-        fn_8016C510(1);
+        WeatherSystem_SetReverseWarning(1);
     } else {
-        fn_8016C510(0);
+        WeatherSystem_SetReverseWarning(0);
     }
     self->state = state;
 }

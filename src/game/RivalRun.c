@@ -818,7 +818,7 @@ static inline void VfxSlotMgr_Update_ByValue(RRVec3 a, RRVec3 b) { VfxSlotMgr_Up
 #endif
 extern void clItemBoxManager_Update(void *);
 extern void fn_8016B32C(void *);
-extern void fn_8016C554(int);
+extern void WeatherSystem_OnFinish(int);
 extern void SprSlot_ClearAll();
 extern unsigned char HudManager_ResultOverlayDone(void *hud);
 extern void HudManager_ShowChallengeResult(void *, int, int, int);
@@ -939,11 +939,11 @@ int clCGameRB::Update()
             if (self->won) {
                 SetCoinCount(*NokoNokoChallenge_GetCoinDivisor());
                 HudManager_ShowChallengeResult(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), 15);
-                fn_8016C554(1);
+                WeatherSystem_OnFinish(1);
             } else {
                 SetCoinCount(0);
                 HudManager_ShowChallengeResult(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), 0);
-                fn_8016C554(0);
+                WeatherSystem_OnFinish(0);
             }
             NokoNokoChallenge_SaveResult(self, self->won ? 15 : 0, self->won);
             *(unsigned char *)&g_raceEnded = 1;

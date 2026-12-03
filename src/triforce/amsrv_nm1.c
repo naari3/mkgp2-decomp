@@ -12,7 +12,7 @@ static inline void StoreSwappedWord(u32* dest, u32 value) {
     *dest = BSWAP32(value);
 }
 
-s32 fn_80291134(u8 ch) {
+s32 AmSrv_WriteMemBlock(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
     u32* base = Net_GetResetState();

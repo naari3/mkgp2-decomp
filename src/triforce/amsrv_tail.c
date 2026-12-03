@@ -1,6 +1,6 @@
 #include <triforce/amsrv_private.h>
 
-s32 fn_80291314(u8 ch) {
+s32 AmSrv_ReadStateWord(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
     u32* base = Net_GetResetState();

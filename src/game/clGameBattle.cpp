@@ -822,8 +822,8 @@ void race_result_handler(void *stats, int pos, int running);
 void PathManager_RefreshFinishPositions(void *path);
 int CountPeersWithRole(int role);
 KartDriver *CarObject_GetRenderObj(void *car);
-void fn_8016C600(void);
-void fn_8016C598(void);
+void WeatherSystem_StartRace(void);
+void WeatherSystem_OnFinalLap(void);
 int RaceSlot_GetDriverId(int slot);
 CommCpuSlot *RingBuffer_GetRankSlot(int n);
 void AIItemSlot_SetPosition(int slot, void *pos);
@@ -879,7 +879,7 @@ static inline void VfxSlotMgr_Update_ByValue(VsVec a, VsVec b) { VfxSlotMgr_Upda
 #endif
 CommRingEntry *RingBuffer_GetEntryHead(void);
 void HudManager_ShowTimeUp(void *hud);
-void fn_8016C554(int flag);
+void WeatherSystem_OnFinish(int flag);
 void VoiceSystem_StartGoalFanfare(void);
 void Tachometer_RenderDigits(void);
 void HitMessageOverlay_FrameUpdate(void);
@@ -908,7 +908,7 @@ void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void CoinEvent_PlayResultSE(void *car, int pos);
 void RankLog_SetRaceResult(void *stats, int display, int pos, int time);
 void LapBannerScene_TriggerBannerAnim(void *banner);
-void fn_8016C5CC(void);
+void WeatherSystem_OnLap(void);
 void TitleTracker_ResetPerRound(void *stats, int display, int lap);
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
@@ -1111,10 +1111,10 @@ int clGameBattle::Update()
     if (n != VSMode_FrameUpdate_bss_806D12FC) {
         VSMode_FrameUpdate_bss_806D12FC = n;
         if (n == 3) {
-            fn_8016C600();
+            WeatherSystem_StartRace();
         }
         if (n == 4) {
-            fn_8016C598();
+            WeatherSystem_OnFinalLap();
         }
     }
 
@@ -1374,7 +1374,7 @@ int clGameBattle::Update()
             }
             g_sceneTransitionTimer = 0xB4;
             g_raceTimeRemaining = 0.0f;
-            fn_8016C554(0);
+            WeatherSystem_OnFinish(0);
             VoiceSystem_StartGoalFanfare();
         }
     }
@@ -1417,9 +1417,9 @@ int clGameBattle::Update()
             Object_SetByte10_Return1(scene, 1);
             if (g_finalRacePosition == 0) {
                 Jyugemu_Flag_SetKartDriver(goalFlag, g_playerRenderObj);
-                fn_8016C554(1);
+                WeatherSystem_OnFinish(1);
             } else {
-                fn_8016C554(0);
+                WeatherSystem_OnFinish(0);
             }
             CoinEvent_PlayResultSE(g_carObjects[lbl_806CF140], g_finalRacePosition);
             g_raceEnded = 1;
@@ -1433,7 +1433,7 @@ int clGameBattle::Update()
             if (g_finalLapBannerShown) {
                 LapBannerScene_TriggerBannerAnim(lapBanner);
             } else {
-                fn_8016C5CC();
+                WeatherSystem_OnLap();
             }
             stats = VsTitleStats();
             if (stats != 0) {
