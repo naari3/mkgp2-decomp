@@ -396,11 +396,8 @@ void ChoicePanel_RefreshLayout(ChoicePanel *o) ;
 
 }
 
-struct ResultScene3D {
-    virtual ~ResultScene3D();
-    virtual unsigned char v0C();
-    virtual void v10();
-};
+#include "game/types/clCamera.h"
+#include "game/types/LObjList.h"
 
 struct ResultSparkle {
     int n;
@@ -445,9 +442,9 @@ extern void clCSModel_SetAlpha(clCSModel *p, float a);
 extern void clCSModel_SetScale(clCSModel *p, float x, float y, float z);
 extern void clCSModel_SetRotation(clCSModel *p, float x, float y, float z);
 extern void SpriteHandle_DrawAllLayersThunk2(void);
-extern void SetCourseScene3D(ResultScene3D *s);
+extern void SetCourseScene3D(clCamera *s);
 extern void LObjList_ApplyForCObj(void *l);
-extern void CObj_DebugVizPathFlush(ResultScene3D *s);
+extern void CObj_DebugVizPathFlush(clCamera *s);
 extern void KartDriver_RenderTimed(void *d, int a, int b);
 
 static inline void ResultStar_Draw(ResultFlakes *p, ResultStar *e) {
@@ -733,8 +730,8 @@ extern void PSMTXIdentity(float m[3][4]);
 extern void PSMTXConcat(float a[3][4], float b[3][4], float ab[3][4]);
 extern void PSMTXRotRad(float m[3][4], char axis, float rad);
 extern void PSMTXTrans(float m[3][4], float x, float y, float z);
-extern void CObj_LoadIntoGX(ResultScene3D *cam, ResultVec *v);
-extern void CObj_ApplyViewport(ResultScene3D *cam, ResultVec *v);
+extern void CObj_LoadIntoGX(clCamera *cam, ResultVec *v);
+extern void CObj_ApplyViewport(clCamera *cam, ResultVec *v);
 extern void ProcessSystemTick(int);
 extern int Backup_GetRegion(void);
 extern void clCSModel_SetScreenScale(clCSModel *f, float a, float b);
@@ -749,8 +746,6 @@ extern const float lbl_806D86A8, lbl_806D86AC, lbl_806D86B0, lbl_806D86B4, lbl_8
 extern const float lbl_806D86C0, lbl_806D86C4, lbl_806D86C8;
 }
 
-struct ResultCam { char d[0x3084]; ResultCam(const char *path); };
-struct ResultModel { char d[0x28]; ResultModel(const char *path, unsigned char flag); };
 struct ResultDriver { char d[0x384]; ResultDriver(int a, int id, float *mtx, int b, int c, int d); };
 
 struct ResultKartSlot {
@@ -808,8 +803,8 @@ struct ResultKartSet {
     ResultKartSet() {
         int i;
         ResultVec v;
-        cam = (ResultScene3D *)new ResultCam("cone.dat");
-        model = new ResultModel("cone.dat", 0);
+        cam = new clCamera("cone.dat");
+        model = new LObjList("cone.dat", 0);
         on = 0;
         on2 = 0;
         v.x = lbl_806D8678;
@@ -829,8 +824,8 @@ struct ResultKartSet {
         LObjList_Destroy(model, 1);
         for (i = 0; i < 13; i++) delete karts[i];
     }
-    ResultScene3D *cam;
-    void *model;
+    clCamera *cam;
+    LObjList *model;
     ResultKartSlot *karts[13];
     unsigned char on;   /* draw the karts */
     unsigned char on2;  /* stop wrapping them round */
@@ -838,7 +833,7 @@ struct ResultKartSet {
 static inline void KartSet_Draw(ResultKartSet *k) {
     if (k->on) {
         SetCourseScene3D(k->cam);
-        if (k->cam->v0C()) {
+        if (k->cam->Ready()) {
             int i;
             LObjList_ApplyForCObj(k->model);
             CObj_DebugVizPathFlush(k->cam);
@@ -848,7 +843,7 @@ static inline void KartSet_Draw(ResultKartSet *k) {
                     KartDriver_RenderTimed(kt->driver, 0, 1);
                 }
             }
-            k->cam->v10();
+            k->cam->Render();
         }
         SetCourseScene3D(0);
     }
