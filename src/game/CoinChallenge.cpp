@@ -201,24 +201,7 @@ struct CoinIcons {
 
 #include "game/types/clJobRunner.h"
 #include "game/types/clCGame.h"
-struct clCGameYI : clCGame {
-    /* 0x08 */ CarObject *car;
-    /* 0x0C */ LakituStart *lakitu;
-    /* 0x10 */ CourseEnvironment *env;
-    /* 0x14 */ clCamera *scene;
-    /* 0x18 */ ChallengeGoalCamera *goalCam;
-    /* 0x1C */ clShadow *shadow;
-    /* 0x20 */ HSD_LObj *lights;
-    /* 0x24 */ int x24;
-    /* 0x28 */ HUD *hud;
-    /* 0x2C */ CoinIcons *icons;
-    /* 0x30 */ unsigned char active, won;
-    /* 0x34 */ int endDelay, resultFrames, targetCoins, awards, divisor;
-    clCGameYI();
-    virtual void Draw();
-    virtual int Update();
-    virtual ~clCGameYI();
-};
+#include "game/types/clCGameYI.h"
 
 /* Also read by ScoreDisplay_Init (ScoreDisplay.cpp). */
 extern "C" extern const float CoinChallenge_rodata_803C3DD8[18];

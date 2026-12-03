@@ -49,29 +49,7 @@ struct ChallengeGoalCamera; struct clShadow; struct HSD_LObj; struct PathManager
 struct ObjCollChecker; struct RIRival;
 #include "game/types/clCGame.h"
 /* Race a rival kart (MiniGame mode 3). */
-struct clCGameRB : clCGame {
-    virtual int Update();
-    virtual void Draw();
-    virtual ~clCGameRB();
-    CarObject *car;           /* 0x08 */
-    LakituStart *lakitu;      /* 0x0C */
-    CourseEnvironment *environment; /* 0x10 */
-    clCamera *scene;            /* 0x14 */
-    ChallengeGoalCamera *goalCamera;   /* 0x18 */
-    clShadow *shadow;           /* 0x1C */
-    HSD_LObj *lights;           /* 0x20 */
-    PathManager *participants; /* 0x24 */
-    RaceHud *hud;                 /* 0x28 */
-    ObjCollChecker *collision;   /* 0x2C */
-    RIRival *rival;             /* 0x30 */
-    unsigned char active;       /* 0x34 */
-    unsigned char x35;
-    unsigned char finished;     /* 0x36 */
-    unsigned char won;          /* 0x37 */
-    int resultFrames;           /* 0x38 */
-    clCGameRB();
-    static clCGameRB *CheckType(clJobRunner *);
-};
+#include "game/types/clCGameRB.h"
 
 C_REGION_BEGIN
 

@@ -112,25 +112,7 @@ struct BiribiriScene {
 #include "game/types/clCGame.h"
 
 /* The Biribiri land (electric gates) mini-game. */
-class clCGamePC : public clCGame {
-public:
-    virtual int Update();
-    virtual void Draw();
-    virtual ~clCGamePC();
-    void *car;
-    LakituStart *lakitu;
-    void *environment, *scene;
-    ChallengeGoalCamera *goalCamera;
-    clShadow *shadow;
-    HSD_LObj *lights;
-    void *hud;
-    unsigned char visible, brake, finished, success;
-    int resultTimer;
-    BiribiriObstacles *obstacles;
-    void *goal;
-    Vec unused;
-    clCGamePC();
-};
+#include "game/types/clCGamePC.h"
 C_REGION_BEGIN
 
 static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
