@@ -37,14 +37,14 @@ extern "C" clItemBoxStep clItemBox_data_803F9CA8[4];
 
 extern "C" {
 extern int g_itemBoxBoundChannel;
-extern GXChannel *clItemBox_bss_806D10B0;
-extern GXChannel *clItemBox_bss_806D10B4;
-extern GXChannel *clItemBox_bss_806D10B8;
-extern Normal3D *clItemBox_bss_806D10BC;
-extern void *clItemBox_bss_806D10C0;
-extern void *clItemBox_bss_806D10C4;
-extern Normal3D *clItemBox_bss_806D10C8;
-extern void *clItemBox_bss_806D10CC;
+extern GXChannel *g_itemBoxChannelB;
+extern GXChannel *g_itemBoxChannelA;
+extern GXChannel *g_itemBoxDebrisChannel;
+extern Normal3D *g_itemBoxModel;
+extern void *g_itemBoxJointB;
+extern void *g_itemBoxJointA;
+extern Normal3D *g_itemBoxDebrisModel;
+extern void *g_itemBoxDebrisJoint;
 extern char lbl_802EDEF8[];
 extern char lbl_802EDF14[];
 
@@ -67,13 +67,13 @@ static inline void clItemBoxManager_UnbindInline(void)
 {
     switch (g_itemBoxBoundChannel) {
     case 0:
-        GXChannel_Unbind(clItemBox_bss_806D10B4);
+        GXChannel_Unbind(g_itemBoxChannelA);
         break;
     case 1:
-        GXChannel_Unbind(clItemBox_bss_806D10B0);
+        GXChannel_Unbind(g_itemBoxChannelB);
         break;
     case 2:
-        GXChannel_Unbind(clItemBox_bss_806D10B8);
+        GXChannel_Unbind(g_itemBoxDebrisChannel);
         break;
     default:
         DebugPrintf(lbl_802EDF14);
@@ -86,38 +86,38 @@ void clItemBoxManager_LoadAssets(void)
 {
     char *strings = lbl_802EDEF8;
 
-    if (clItemBox_bss_806D10BC == 0) {
-        clItemBox_bss_806D10BC = new Normal3D(strings + 0x64, 1);
-        JObj_Hide(clItemBox_bss_806D10BC, ResolveJointByName(clItemBox_bss_806D10BC, strings + 0x74), 0x10);
-        clItemBox_bss_806D10C0 = ResolveJointByName(clItemBox_bss_806D10BC, strings + 0x90);
-        clItemBox_bss_806D10C4 = ResolveJointByName(clItemBox_bss_806D10BC, strings + 0xA8);
-        HSD_JObjSetFlags(clItemBox_bss_806D10C4, 0x400);
+    if (g_itemBoxModel == 0) {
+        g_itemBoxModel = new Normal3D(strings + 0x64, 1);
+        JObj_Hide(g_itemBoxModel, ResolveJointByName(g_itemBoxModel, strings + 0x74), 0x10);
+        g_itemBoxJointB = ResolveJointByName(g_itemBoxModel, strings + 0x90);
+        g_itemBoxJointA = ResolveJointByName(g_itemBoxModel, strings + 0xA8);
+        HSD_JObjSetFlags(g_itemBoxJointA, 0x400);
     }
-    if (clItemBox_bss_806D10C8 == 0) {
-        clItemBox_bss_806D10C8 = new Normal3D(strings + 0x64, 0);
-        JObj_Hide(clItemBox_bss_806D10C8, ResolveJointByName(clItemBox_bss_806D10C8, strings + 0xC0), 0x10);
-        clItemBox_bss_806D10CC = ResolveJointByName(clItemBox_bss_806D10C8, strings + 0x74);
+    if (g_itemBoxDebrisModel == 0) {
+        g_itemBoxDebrisModel = new Normal3D(strings + 0x64, 0);
+        JObj_Hide(g_itemBoxDebrisModel, ResolveJointByName(g_itemBoxDebrisModel, strings + 0xC0), 0x10);
+        g_itemBoxDebrisJoint = ResolveJointByName(g_itemBoxDebrisModel, strings + 0x74);
     }
-    clItemBox_bss_806D10B0 = new GXChannel(clItemBox_bss_806D10C0, HSD_JObjGetDObj(clItemBox_bss_806D10C0), 1, 0);
-    clItemBox_bss_806D10B4 = new GXChannel(clItemBox_bss_806D10C4, HSD_JObjGetDObj(clItemBox_bss_806D10C4), 1, 0);
-    clItemBox_bss_806D10B8 = new GXChannel(clItemBox_bss_806D10CC, HSD_JObjGetDObj(clItemBox_bss_806D10CC), 1, 0);
+    g_itemBoxChannelB = new GXChannel(g_itemBoxJointB, HSD_JObjGetDObj(g_itemBoxJointB), 1, 0);
+    g_itemBoxChannelA = new GXChannel(g_itemBoxJointA, HSD_JObjGetDObj(g_itemBoxJointA), 1, 0);
+    g_itemBoxDebrisChannel = new GXChannel(g_itemBoxDebrisJoint, HSD_JObjGetDObj(g_itemBoxDebrisJoint), 1, 0);
 }
 
 void clItemBoxManager_TeardownAssets(void)
 {
-    GXChannel_Dtor(clItemBox_bss_806D10B0, 1);
-    clItemBox_bss_806D10B0 = 0;
-    GXChannel_Dtor(clItemBox_bss_806D10B4, 1);
-    clItemBox_bss_806D10B4 = 0;
-    GXChannel_Dtor(clItemBox_bss_806D10B8, 1);
-    clItemBox_bss_806D10B8 = 0;
-    Object_DtorWithGXSync(clItemBox_bss_806D10BC, 1);
-    clItemBox_bss_806D10BC = 0;
-    clItemBox_bss_806D10C0 = 0;
-    clItemBox_bss_806D10C4 = 0;
-    Object_DtorWithGXSync(clItemBox_bss_806D10C8, 1);
-    clItemBox_bss_806D10C8 = 0;
-    clItemBox_bss_806D10CC = 0;
+    GXChannel_Dtor(g_itemBoxChannelB, 1);
+    g_itemBoxChannelB = 0;
+    GXChannel_Dtor(g_itemBoxChannelA, 1);
+    g_itemBoxChannelA = 0;
+    GXChannel_Dtor(g_itemBoxDebrisChannel, 1);
+    g_itemBoxDebrisChannel = 0;
+    Object_DtorWithGXSync(g_itemBoxModel, 1);
+    g_itemBoxModel = 0;
+    g_itemBoxJointB = 0;
+    g_itemBoxJointA = 0;
+    Object_DtorWithGXSync(g_itemBoxDebrisModel, 1);
+    g_itemBoxDebrisModel = 0;
+    g_itemBoxDebrisJoint = 0;
 }
 
 void clItemBoxManager_Bind(int index)
@@ -128,13 +128,13 @@ void clItemBoxManager_Bind(int index)
     }
     switch (index) {
     case 0:
-        GXChannel_Bind(clItemBox_bss_806D10B4);
+        GXChannel_Bind(g_itemBoxChannelA);
         break;
     case 1:
-        GXChannel_Bind(clItemBox_bss_806D10B0);
+        GXChannel_Bind(g_itemBoxChannelB);
         break;
     case 2:
-        GXChannel_Bind(clItemBox_bss_806D10B8);
+        GXChannel_Bind(g_itemBoxDebrisChannel);
         break;
     default:
         DebugPrintf(lbl_802EDF14);
@@ -216,13 +216,13 @@ extern void GXChannel_PushTransform(GXChannel *ch, void *mtx);
 
 static inline void clItemBox_DrawModel(clItemBox *self)
 {
-    Object_SetColorAlphaOnly(clItemBox_bss_806D10BC, self->scale, 0);
-    Object_SetJObjPositionXYZ(clItemBox_bss_806D10BC, self->position.x, lbl_806D2A0C + self->position.y, self->position.z);
-    Object_SetJObjRotationY(clItemBox_bss_806D10BC, lbl_806D29F0 * (lbl_806D29E0 * self->rotation));
+    Object_SetColorAlphaOnly(g_itemBoxModel, self->scale, 0);
+    Object_SetJObjPositionXYZ(g_itemBoxModel, self->position.x, lbl_806D2A0C + self->position.y, self->position.z);
+    Object_SetJObjRotationY(g_itemBoxModel, lbl_806D29F0 * (lbl_806D29E0 * self->rotation));
     if (g_itemBoxBoundChannel == 0) {
-        GXChannel_PushTransform(clItemBox_bss_806D10B4, Object_GetJObjLocalMatrix(clItemBox_bss_806D10BC));
+        GXChannel_PushTransform(g_itemBoxChannelA, Object_GetJObjLocalMatrix(g_itemBoxModel));
     } else {
-        GXChannel_PushTransform(clItemBox_bss_806D10B0, Object_GetJObjLocalMatrix(clItemBox_bss_806D10BC));
+        GXChannel_PushTransform(g_itemBoxChannelB, Object_GetJObjLocalMatrix(g_itemBoxModel));
     }
 }
 

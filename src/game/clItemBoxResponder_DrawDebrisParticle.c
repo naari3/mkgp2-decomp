@@ -3,7 +3,7 @@ extern double cos(double);
 extern double sin(double);
 extern void Mtx4x4_TransposeTo4x3(const void *, void *);
 extern void GXChannel_PushTransform(void *, const void *);
-extern void *clItemBox_bss_806D10B8;
+extern void *g_itemBoxDebrisChannel;
 
 #include "game/types/DebrisParticle.h"
 #include "game/types/Matrix.h"
@@ -83,5 +83,5 @@ void clItemBoxResponder_DrawDebrisParticle(DebrisParticle *particle)
     m.v[1] *= particle->scale; m.v[5] *= particle->scale; m.v[9] *= particle->scale;
     m.v[2] *= particle->scale; m.v[6] *= particle->scale; m.v[10] *= particle->scale;
     Mtx4x4_TransposeTo4x3(&m, transform);
-    GXChannel_PushTransform(clItemBox_bss_806D10B8, transform);
+    GXChannel_PushTransform(g_itemBoxDebrisChannel, transform);
 }
