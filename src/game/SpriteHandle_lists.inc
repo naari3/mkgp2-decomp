@@ -26,7 +26,7 @@ extern "C" void *dtor_80122120(void *self, short flag) {
 
 #elif SH_LIST_PART == 2
 
-extern "C" void fn_8012215C(LIter *ret, LListImp *l, LIter *it) {
+extern "C" void LListImp_Erase(LIter *ret, LListImp *l, LIter *it) {
     LNode *p = it->n;
     LNode *next = p->next;
     LNode *prev = p->prev;
@@ -42,16 +42,16 @@ extern "C" void fn_8012215C(LIter *ret, LListImp *l, LIter *it) {
 
 #else
 
-extern "C" LListImp *fn_801221D4(LListImp *l) {
+extern "C" LListImp *LListImp_Init(LListImp *l) {
     DoublyLinkedList_Init(l);
     return l;
 }
 
-extern "C" void fn_80122204(void) {
-    __destroy_arr(SpriteHandle_bss_80657234, (void *)fn_8012223C, 0xC, 8);
+extern "C" void LListArray8_Destroy(void) {
+    __destroy_arr(SpriteHandle_bss_80657234, (void *)LList_Delete, 0xC, 8);
 }
 
-extern "C" LList *fn_8012223C(LList *l, short flag) {
+extern "C" LList *LList_Delete(LList *l, short flag) {
     if (l != 0) {
         l->~LList();
         if (flag > 0) {
@@ -61,12 +61,12 @@ extern "C" LList *fn_8012223C(LList *l, short flag) {
     return l;
 }
 
-extern "C" LListImp *fn_801222F0(LListImp *l) {
-    fn_80122320(l);
+extern "C" LListImp *LList_Init(LListImp *l) {
+    LListImp_Reset(l);
     return l;
 }
 
-extern "C" void fn_80122320(LListImp *l) {
+extern "C" void LListImp_Reset(LListImp *l) {
     LNode *e;
     l->count = 0;
     e = &l->end;

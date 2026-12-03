@@ -17,7 +17,7 @@ extern void Draw__10clMnSystemFv();
 extern void Update__10clMnSystemFv();
 extern void Destroy__10clMnSystemFv();
 extern void __dt__10clMnSystemFv();
-extern void fn_8020D1B8();
+extern void clMnSystem_DtorThunk();
 extern char SceneBase_RTTI_806D0308[];
 extern char CardMenuRoot_RTTI_806D0310[];
 extern char __RTTI__18clMnSystem01Single[];

@@ -225,17 +225,17 @@ int Stub_NoOp_80121c34(int x);
 unsigned char ResCtrl_IsOnScreen(ResCtrl *r);
 void ResCtrl_Clear(ResCtrl *r);
 ResCtrl *ResCtrl_Init(ResCtrl *r);
-void *fn_80121F54(void *self, short flag);
-LList *fn_80121FB4(LList *l, short flag);
+void *LListImpArray16_Destroy(void *self, short flag);
+LList *LListImp_Delete(LList *l, short flag);
 struct LIter;
 struct LListImp;
-void fn_8012215C(LIter *ret, LListImp *l, LIter *it);
-LListImp *fn_801221D4(LListImp *l);
-void fn_80122204(void);
-LList *fn_8012223C(LList *l, short flag);
-LListImp *fn_801222F0(LListImp *l);
-void fn_80122320(LListImp *l);
-void fn_80122338(void);
+void LListImp_Erase(LIter *ret, LListImp *l, LIter *it);
+LListImp *LListImp_Init(LListImp *l);
+void LListArray8_Destroy(void);
+LList *LList_Delete(LList *l, short flag);
+LListImp *LList_Init(LListImp *l);
+void LListImp_Reset(LListImp *l);
+void __sinit_SpriteHandle_cpp(void);
 ProfTimer *dtor_80122068(ProfTimer *t, short flag);
 
 #pragma section R ".extab_user"
@@ -1282,9 +1282,9 @@ extern "C" ResCtrl *ResCtrl_Init(ResCtrl *r) {
 
 #include "src/game/SpriteHandle_sinit.inc"
 
-extern "C" void *fn_80121F54(void *self, short flag) {
+extern "C" void *LListImpArray16_Destroy(void *self, short flag) {
     if (self != 0) {
-        __destroy_arr(self, (void *)fn_80121FB4, 0xC, 0x10);
+        __destroy_arr(self, (void *)LListImp_Delete, 0xC, 0x10);
         if (flag > 0) {
             MemoryManager_TimedFree(self);
         }
@@ -1292,7 +1292,7 @@ extern "C" void *fn_80121F54(void *self, short flag) {
     return self;
 }
 
-extern "C" LList *fn_80121FB4(LList *l, short flag) {
+extern "C" LList *LListImp_Delete(LList *l, short flag) {
     if (l != 0) {
         l->~LList();
         if (flag > 0) {
@@ -1306,4 +1306,4 @@ extern "C" LList *fn_80121FB4(LList *l, short flag) {
 #include "src/game/SpriteHandle_lists.inc"
 #undef SH_LIST_PART
 
-__declspec(section ".ctors") static void *const fn_80122338_ctor_ref = (void *)fn_80122338;
+__declspec(section ".ctors") static void *const __sinit_SpriteHandle_cpp_ref = (void *)__sinit_SpriteHandle_cpp;
