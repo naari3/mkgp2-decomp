@@ -128,7 +128,7 @@ void GXSetZCompLoc(int);
 void GXSetZMode(int, int, int);
 void HSD_StateInvalidate(int);
 void SpriteHandle_DrawLayer(int type);
-extern unsigned char lbl_806D14F0;
+extern unsigned char g_spriteCachedPosMode;
 extern SavedGXState SpriteHandle_bss_806573A0;
 void C_MTXLookAt(float (*)[4], const Vec3 *, const Vec3 *, const Vec3 *);
 void C_MTXOrtho(float (*)[4], float, float, float, float, float, float);
@@ -142,10 +142,10 @@ void GXSetProjection(float (*)[4], int);
 extern float g_glyphClipMaxX;
 extern float g_glyphClipMaxY;
 extern const float g_glyphClipMinXY;
-extern unsigned char lbl_806D14F1;
-extern unsigned int lbl_806D14F4;
-extern unsigned int lbl_806D14F8;
-extern unsigned char lbl_806D14FC;
+extern unsigned char g_spriteCachedTevMode;
+extern unsigned int g_spriteCachedTexObj;
+extern unsigned int g_spriteCachedTexObj2;
+extern unsigned char g_spriteCachedUseTex2;
 extern const float lbl_806D6D8C;
 extern const float lbl_806D6DAC;
 extern const float lbl_806D6DB0;
@@ -169,10 +169,10 @@ TEXDescriptor *TEXGetPaletteEntry(void *pal, unsigned int idx);
 extern const float lbl_806D6D88;
 extern unsigned int lbl_806D6D90;
 extern ResEntry SpriteHandle_bss_806573E8[600];
-extern SpriteList *lbl_806D1500;
+extern SpriteList *g_spriteList;
 extern const float lbl_806D6D98;
 extern const float lbl_806D6D9C;
-extern float lbl_80657208[];
+extern float g_spriteProfileTimes[];
 extern void __dt__11ScopedTimerFv();
 void MemoryManager_Free(void *p);
 void TEXReleasePalette(void **pal);
@@ -183,7 +183,7 @@ extern void Alloc();
 extern void AllocArray();
 void MemoryManager_TimedFree(void *p);
 void DisplayBuffers_Reset(void);
-extern unsigned char lbl_806D14FD;
+extern unsigned char g_nextTlutName;
 float LUT_Cosine(float);
 float LUT_Sine(float);
 signed char ResourceTable_GetFlagsByte(int id);
@@ -257,7 +257,7 @@ public:
         m_startTick = OSGetTick();
     }
     inline ~AccumTimer() {
-        lbl_80657208[m_slot] += (float)(((OSGetTick() - m_startTick) * 8) /
+        g_spriteProfileTimes[m_slot] += (float)(((OSGetTick() - m_startTick) * 8) /
             ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D6D9C;
     }
 
@@ -338,7 +338,7 @@ static inline SpriteHandle *GetHandle(int h) {
 
 extern "C" void SpriteHandle_DrawAllLayers(void) {
     int i;
-    SpriteHandle_Begin2D(lbl_806D14F0);
+    SpriteHandle_Begin2D(g_spriteCachedPosMode);
     for (i = 0; i < 8; i++) {
         SpriteHandle_DrawLayer(i);
     }
@@ -364,7 +364,7 @@ extern "C" void SpriteHandle_Begin2D(unsigned char a) {
     float f;
     int i;
 
-    lbl_806D14F0 = a;
+    g_spriteCachedPosMode = a;
     GXSetZCompLoc(0);
     if (a == 1) {
         GXSetZMode(1, 3, 1);
@@ -401,13 +401,13 @@ extern "C" void SpriteHandle_Begin2D(unsigned char a) {
     GXSetCurrentMtx(0);
     GXSetAlphaCompare(4, 0, 1, 4, 0);
     GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
-    lbl_806D14F1 = 5;
+    g_spriteCachedTevMode = 5;
     for (i = 0; i < 15; i++) {
         SpriteHandle_bss_80657360[i] = 0;
     }
-    lbl_806D14F4 = 0;
-    lbl_806D14F8 = 0;
-    lbl_806D14FC = 0;
+    g_spriteCachedTexObj = 0;
+    g_spriteCachedTexObj2 = 0;
+    g_spriteCachedUseTex2 = 0;
     SpriteHandle_bss_80657360[15] = 0;
 }
 
@@ -664,7 +664,7 @@ extern "C" void SpriteHandle_DrawLayerMask(unsigned int mask) {
     if (mask == 0) {
         return;
     }
-    SpriteHandle_Begin2D(lbl_806D14F0);
+    SpriteHandle_Begin2D(g_spriteCachedPosMode);
     for (i = 0; i < 8; i++) {
         if (mask & (1 << i)) {
             SpriteHandle_DrawLayer(i);
@@ -686,7 +686,7 @@ extern "C" void SpriteHandle_DrawSingleLayer(int type) {
     if (type < 0 || type >= 8) {
         t = 0;
     }
-    SpriteHandle_Begin2D(lbl_806D14F0);
+    SpriteHandle_Begin2D(g_spriteCachedPosMode);
     SpriteHandle_DrawLayer(t);
     GXSetChanCtrl(4, 1, 1, 1, 1, 2, 2);
     GXSetAlphaCompare(7, 0, 0, 7, 0);
@@ -761,7 +761,7 @@ static inline int MakeHandleId(int type, int idx) {
 extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
     AccumTimer total(0);
     ScopedTimer timer(0xD);
-    if (lbl_806D1500->count >= lbl_806D1500->capacity) {
+    if (g_spriteList->count >= g_spriteList->capacity) {
         return 0;
     }
     if (a == 0) {
@@ -788,7 +788,7 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
         }
         e = FindResEntry(resId);
     }
-    SpriteNode *node = SpriteList_Alloc(lbl_806D1500);
+    SpriteNode *node = SpriteList_Alloc(g_spriteList);
     int index = node->index;
     SpriteHandle *h = &g_SpriteHandlePool[index];
     h->active = 1;
@@ -1079,14 +1079,14 @@ extern "C" unsigned char PreloadResource(int id) {
 #pragma use_lmw_stmw reset
 
 extern "C" void SpriteHandlePool_GC(void) {
-    SpriteNode *n = lbl_806D1500->head;
+    SpriteNode *n = g_spriteList->head;
     while (n != 0) {
         SpriteNode *next = n->next;
         g_SpriteHandlePool[n->index].released = 0;
         SpriteHandle *h = &g_SpriteHandlePool[n->index];
         if (!h->keep) {
             h->active = 0;
-            SpriteList *l = lbl_806D1500;
+            SpriteList *l = g_spriteList;
             if (n->prev != 0) {
                 n->prev->next = n->next;
             }
@@ -1118,14 +1118,14 @@ extern "C" void SpriteHandlePool_GC(void) {
 extern "C" void SpriteHandle_ResetAll(void) {
     ScopedTimer timer(0xD);
     ResEntry_ReleaseAll();
-    SpriteList_Clear(lbl_806D1500);
+    SpriteList_Clear(g_spriteList);
 }
 
 #pragma use_lmw_stmw on
 extern "C" void SpriteHandle_InitSystem(void) {
-    lbl_806D1500 = new SpriteList(500);
+    g_spriteList = new SpriteList(500);
     SpriteHandle_ResetAll();
-    lbl_806D14FD = 0;
+    g_nextTlutName = 0;
     DisplayBuffers_Reset();
 }
 #pragma use_lmw_stmw reset

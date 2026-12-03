@@ -65,13 +65,13 @@ extern void SpriteSlot_SetJointScaleByName(void *slot, char *name, float x, floa
 extern void SpriteSlot_TickAnim(void *slot);
 extern float Mtx44_GetZAxisScale(float m[4][4]);
 
-extern float lbl_806CF410; /* swing speed */
-extern float lbl_806CF414; /* swing limit */
-extern float lbl_806CF418; /* aim radius */
-extern float lbl_806CF41C; /* aim cone */
+extern float g_pumpSwingStep; /* swing speed */
+extern float g_pumpSwingMax; /* swing limit */
+extern float g_pumpAimRadius; /* aim radius */
+extern float g_pumpAimCone; /* aim cone */
 extern char lbl_80332498[];
 extern char lbl_803324AC[];
-extern Vec lbl_80421F20[];
+extern Vec g_pumpMountOffsets[];
 
 #define KART_FLAGS(k) ((k)->itemBus->mask)
 
@@ -137,15 +137,15 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
         self->subStep++;
     case 3:
         if (sub->swingRight) {
-            sub->swing += lbl_806CF410;
-            if (lbl_806CF414 < sub->swing) {
-                sub->swing = lbl_806CF414;
+            sub->swing += g_pumpSwingStep;
+            if (g_pumpSwingMax < sub->swing) {
+                sub->swing = g_pumpSwingMax;
                 sub->swingRight = 0;
             }
         } else {
-            sub->swing -= lbl_806CF410;
-            if (sub->swing < -lbl_806CF414) {
-                sub->swing = -lbl_806CF414;
+            sub->swing -= g_pumpSwingStep;
+            if (sub->swing < -g_pumpSwingMax) {
+                sub->swing = -g_pumpSwingMax;
                 sub->swingRight = 1;
             }
         }
@@ -153,7 +153,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
             yaw = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
             yaw = BuildOrientationFromYaw(yaw + sub->swing);
             Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetKartRootMtx(sub->driver));
-            sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, yaw, lbl_806CF41C, lbl_806CF418);
+            sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, yaw, g_pumpAimCone, g_pumpAimRadius);
             if (sub->target != 0 && (KART_FLAGS(sub->target) & 0x0080000000000000ULL) != 0) {
                 sub->target = 0;
             }
@@ -192,7 +192,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
     Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(sub->driver, 15));
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotY(1.570796f, m, m);
-    Mtx44_Translate(m, m, lbl_80421F20[KartCharacterParam_GetIdentityIndex(sub->driver)]);
+    Mtx44_Translate(m, m, g_pumpMountOffsets[KartCharacterParam_GetIdentityIndex(sub->driver)]);
     Matrix4_Multiply(m, m, joint);
     if (self->subStep == 1) {
         if (sub->child != 0) {

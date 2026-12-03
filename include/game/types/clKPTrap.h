@@ -13,12 +13,7 @@ void operator delete(void *);
 struct GrowDObj { char pad00[0xC]; void *pobj; };
 struct GrowFace { char data[0x34]; };
 #include "game/types/ZoneVolume.h"
-struct GrowSub {
-    Vec3f pos; float scale;
-    unsigned char started, done;
-    char rest[0xAA];
-    GrowSub();
-};
+#include "game/types/MapEffectFA.h"
 struct clKPTrap : clMapEffectParts {
     virtual ~clKPTrap();
     virtual void Update();

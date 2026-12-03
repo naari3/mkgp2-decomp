@@ -4,7 +4,7 @@
 #if SH_LIST_PART == 0
 extern "C" ProfTimer *dtor_80122068(ProfTimer *t, short flag) {
     if (t != 0) {
-        lbl_80657208[t->slot] += (float)(((OSGetTick() - t->start) * 8) /
+        g_spriteProfileTimes[t->slot] += (float)(((OSGetTick() - t->start) * 8) /
             ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D6D9C;
         if (flag > 0) {
             MemoryManager_TimedFree(t);

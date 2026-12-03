@@ -990,8 +990,9 @@ extern const char lbl_8031DC04[];
 extern const char lbl_8031DC18[];
 extern const char lbl_8031DC30[];
 extern const char lbl_8031DC4C[];
-/* RaceScene_GetPerspFovyForCup (0x8009B9D0): per-cup perspective fovy table
- * lookup. The original TU owned the race/course data .data block
+/* RaceScene_GetPerspFovyForCup (0x8009B9D0): per-cup far-plane table
+ * lookup; the callers pass the value to CObj_UpdatePerspParam, which stores it
+ * as the culling frustum's far plane (not a fovy). The original TU owned the race/course data .data block
  * (0x80401118..0x8040DE94); the function touches five of its per-cup tables,
  * so the compiler addresses them off the pooled section base. The data below
  * is emitted from the target in order (pointers kept as relocations). */
@@ -4668,31 +4669,31 @@ CourseData SetCourseParams_data_8040B90C[17][2] = {
         },
     },
 };
-float lbl_8040DDB4[2][4] = {
+float g_cupFarPlanes2[2][4] = {
     {65535.0f, 3000.0f, 65535.0f, 65535.0f},
     {65535.0f, 3000.0f, 65535.0f, 65535.0f},
 };
-float lbl_8040DDD4[2][4] = {
+float g_cupFarPlanes3[2][4] = {
     {5000.0f, 5000.0f, 5000.0f, 5000.0f},
     {5000.0f, 5000.0f, 5000.0f, 5000.0f},
 };
-float lbl_8040DDF4[2][4] = {
+float g_cupFarPlanes4[2][4] = {
     {65535.0f, 65535.0f, 65535.0f, 65535.0f},
     {65535.0f, 65535.0f, 65535.0f, 65535.0f},
 };
-float lbl_8040DE14[2][4] = {
+float g_cupFarPlanes5[2][4] = {
     {65535.0f, 65535.0f, 65535.0f, 65535.0f},
     {65535.0f, 65535.0f, 65535.0f, 65535.0f},
 };
-float lbl_8040DE34[2][4] = {
+float g_cupFarPlanes6[2][4] = {
     {65535.0f, 65535.0f, 65535.0f, 65535.0f},
     {65535.0f, 65535.0f, 65535.0f, 65535.0f},
 };
-float lbl_8040DE54[2][4] = {
+float g_cupFarPlanes7[2][4] = {
     {65535.0f, 65535.0f, 65535.0f, 65535.0f},
     {65535.0f, 65535.0f, 65535.0f, 65535.0f},
 };
-float lbl_8040DE74[2][4] = {
+float g_cupFarPlanes8[2][4] = {
     {65535.0f, 65535.0f, 65535.0f, 65535.0f},
     {65535.0f, 65535.0f, 65535.0f, 65535.0f},
 };
@@ -6166,15 +6167,15 @@ float RaceScene_GetPerspFovyForCup(void)
     }
     switch (g_cupId) {
     case 2:
-        return lbl_8040DDB4[g_longRoundFlag][g_courseVariantIdx];
+        return g_cupFarPlanes2[g_longRoundFlag][g_courseVariantIdx];
     case 3:
-        return lbl_8040DDD4[g_longRoundFlag][g_courseVariantIdx];
+        return g_cupFarPlanes3[g_longRoundFlag][g_courseVariantIdx];
     case 4:
-        return lbl_8040DDF4[g_longRoundFlag][g_courseVariantIdx];
+        return g_cupFarPlanes4[g_longRoundFlag][g_courseVariantIdx];
     case 5:
-        return lbl_8040DE14[g_longRoundFlag][g_courseVariantIdx];
+        return g_cupFarPlanes5[g_longRoundFlag][g_courseVariantIdx];
     case 6:
-        return lbl_8040DE34[g_longRoundFlag][g_courseVariantIdx];
+        return g_cupFarPlanes6[g_longRoundFlag][g_courseVariantIdx];
     }
     return lbl_806D4794;
 }

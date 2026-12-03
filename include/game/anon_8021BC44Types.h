@@ -235,7 +235,7 @@ extern const float lbl_806DB158;
 extern InputState *g_pInputState;
 extern char lbl_806DB088[4];
 extern char lbl_806DB138[8];
-extern TaEntry lbl_80679C88;
+extern TaEntry g_taRaceRecord;
 extern PlayerData g_playerData;
 extern clTimerDisp *g_flowCardFader;
 extern void *g_flashFx;

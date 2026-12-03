@@ -15,7 +15,6 @@ extern "C" {
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern void ClRomTable_PurgeAll();
-extern void CourseEnvironment_Dtor(void *, int);
 extern void *GetRaceContextPtr();
 extern void ItemObjectManager_Reset();
 extern void MemoryManager_TimedFree(void *);
@@ -27,12 +26,11 @@ extern void SetResourceLoadingFlag(int);
 extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
 extern void __dt__7clCGameFv(void *, int);
-extern void WeatherSystem_Dtor(void *, int);
 extern void HudManager_dtor(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
 extern clShadow *g_raceCamera;
-extern unsigned int g_weatherSystem;
+struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 extern unsigned int lbl_806D109C;
 extern unsigned int g_drawManager;
 extern unsigned int g_itemBoxManager;
@@ -457,8 +455,8 @@ clCGameWC::clCGameWC() {
     CarObject_SetReverse(car, 1);
     dirLine = new RCDirLine;
     edges = new RCQuadEdges;
-    if (*(void **)&g_weatherSystem == 0) {
-        *(void **)&g_weatherSystem = new WeatherSystem(1);
+    if (g_weatherSystem == 0) {
+        g_weatherSystem = new WeatherSystem(1);
     }
     SetResourceLoadingFlag(1);
 }
@@ -627,8 +625,8 @@ int clCGameWC::Update()
         }
         x44++;
     }
-    if (*(void **)&g_weatherSystem != 0) {
-        WeatherSystem_Update(*(void **)&g_weatherSystem);
+    if (g_weatherSystem != 0) {
+        WeatherSystem_Update(g_weatherSystem);
     }
     return -2;
 }
@@ -667,7 +665,7 @@ void clCGameWC::Draw()
 clCGameWC::~clCGameWC()
 {
         if (g_weatherSystem) {
-            WeatherSystem_Dtor((void *)g_weatherSystem, 1);
+            delete g_weatherSystem;
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);
@@ -680,7 +678,7 @@ clCGameWC::~clCGameWC()
         RCCameraRelease(shadow);
         if (lights)
             RCLightUnref(lights);
-        CourseEnvironment_Dtor(environment, 1);
+        delete environment;
         HudManager_dtor(hud, 1);
         if (dirLine)
             MemoryManager_TimedFree(dirLine);

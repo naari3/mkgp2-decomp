@@ -56,7 +56,7 @@ extern char lbl_806D9880[];
 float lbl_806CFCF8[2] = {
     2.0f, 0.0f
 };
-Remap lbl_806CFD00[1] = {
+Remap g_spriteAnimRegionRemap[1] = {
     { -1, -1 }
 };
 int g_spriteSystemInited[2] = {

@@ -7,7 +7,7 @@
 
 
 /* decl: Vec */
-float lbl_80421F20[40] = {
+float g_pumpMountOffsets[40] = {
     0.0f, 3.0f, 0.0f, 0.0f, 4.0f, 0.0f, 0.0f, 2.0f,
     0.0f, 0.0f, 2.5f, 0.0f, 0.0f, 1.0f, -2.5f, 0.0f,
     3.0f, 0.0f, 0.0f, 1.5f, -0.5f, 0.0f, 3.0f, 0.0f,

@@ -10,7 +10,7 @@ typedef struct Cam {
     float b;
 } Cam;
 
-extern float lbl_80495E30[4];
+extern float g_rainScreenParams[4];
 extern const float lbl_806D93E8;
 extern const float lbl_806D93EC;
 extern void PSMTXInverse(float (*src)[4], float (*dst)[4]);
@@ -26,7 +26,7 @@ static inline void *GetMObj(HSD_DObj *h) {
 }
 
 /* RainScreen_Update: puts the overlay on the camera's view axis at the
- * distance lbl_80495E30[0], sizes it to the view and scrolls the drops. */
+ * distance g_rainScreenParams[0], sizes it to the view and scrolls the drops. */
 void RainScreen_Update(RainScreen *o, Cam *cam, float (*m)[4]) {
     float inv[3][4];
     float *R;
@@ -34,7 +34,7 @@ void RainScreen_Update(RainScreen *o, Cam *cam, float (*m)[4]) {
         return;
     }
     PSMTXInverse(m, inv);
-    R = lbl_80495E30;
+    R = g_rainScreenParams;
     if (o->dobjs[0] == 0) {
         return;
     }

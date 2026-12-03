@@ -12,6 +12,7 @@ struct clModelMgr {
     ZoneVisibility *zones;
     clModelGroup *groups;
     clModelMgr(void *model);
+    ~clModelMgr(); /* clModelMgr_Delete */
 };
 
 #endif /* GAME_TYPES_CLMODELMGR_H */

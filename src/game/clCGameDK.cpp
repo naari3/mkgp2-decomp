@@ -54,7 +54,7 @@ struct clCGameDK : clCGame {
     virtual ~clCGameDK();
     CarObject *car;
     LakituStart *lakitu;
-    void *input;
+    CourseEnvironment *input;
     clCamera *scene;
     ChallengeGoalCamera *goalCam;
     clShadow *shadow;
@@ -90,7 +90,7 @@ extern unsigned char g_lakituStartAnimDone;
 extern void *g_raceCamera;
 extern unsigned char g_raceEnded;
 extern float g_raceTimeRemaining;
-extern void *g_weatherSystem;
+struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 extern int lbl_806D12BC;
 
 void DrawManager_GetOrCreate(void);
@@ -160,7 +160,6 @@ extern const float lbl_806D7054;
 extern const unsigned int NokoNoko_801287F8_rodata_803561E8[0x10C];
 extern void dtor_80036E40();
 void ClRomTable_PurgeAll(void);
-void CourseEnvironment_Dtor(void *env, int del);
 void ItemObjectManager_Reset(void);
 void MemoryManager_TimedFree(void *p);
 void SceneDrawList_Reset(void);
@@ -169,7 +168,6 @@ void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long co
 void clRom_PurgeAll(void);
 void __dt__7clCGameFv(void *self, int del);
 void SpriteHandle_ResetAll(void);
-void WeatherSystem_Dtor(void *w, int del);
 void NokoNoko_Shutdown(void);
 void HudManager_dtor(void *hud, int del);
 void dtor_80082960(void);
@@ -808,7 +806,7 @@ clCGameDK::clCGameDK() {
 clCGameDK::~clCGameDK()
 {
         if (g_weatherSystem != 0) {
-            WeatherSystem_Dtor(g_weatherSystem, 1);
+            delete g_weatherSystem;
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);
@@ -826,7 +824,7 @@ clCGameDK::~clCGameDK()
         if (lights != 0) {
             ObjUnref(lights);
         }
-        CourseEnvironment_Dtor(input, 1);
+        delete input;
         void *icons = this->icons;
         if (icons != 0) {
             SpriteHandle_ResetAll();

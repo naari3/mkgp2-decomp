@@ -39,7 +39,7 @@ extern TEXPalette *DisplayBuffer_GetByIndex(int index);
 extern void *AllocArray(unsigned int size);
 extern void MemoryManager_Free(void *p);
 
-extern signed char lbl_806D14FD;
+extern signed char g_nextTlutName;
 
 void ResEntry_Release(ResourceSlot *slot) {
     if (slot->palette && slot->id < 0x2B00) {
@@ -114,10 +114,10 @@ int ResourceSlot_Load(ResourceSlot *slot, int id) {
     slot->tlutNames = AllocArray(slot->count);
     for (i = 0; i < slot->count; i++) {
         if (TEXGetPaletteEntry(slot->palette, i)->clut) {
-            slot->tlutNames[i] = lbl_806D14FD;
-            lbl_806D14FD++;
-            if (lbl_806D14FD >= 0x10) {
-                lbl_806D14FD = 0;
+            slot->tlutNames[i] = g_nextTlutName;
+            g_nextTlutName++;
+            if (g_nextTlutName >= 0x10) {
+                g_nextTlutName = 0;
             }
             TEXGetGXTexObjFromPaletteCI(slot->palette, &slot->texObjs[i], &slot->tlutObjs[i], 0, i);
         } else {

@@ -123,16 +123,16 @@ extern "C" DemoRace *DemoRace_Destroy(DemoRace *s, short flag) {
         ItemSelect_Dtor(g_itemSelects[0], 1);
         SetCourseScene3D(0);
         delete s->scene;
-        delete (LakituStart *)s->lakitu;
-        Jyugemu_Flag_Dtor(s->flag, 1);
-        Jyugemu_ReverseFlag_Dtor(s->reverseFlag, 1);
-        LapBannerScene_Dtor(s->banner, 1);
-        PathParticipantArray_Dtor(s->paths, 1);
+        delete s->lakitu;
+        delete s->flag;
+        delete s->reverseFlag;
+        delete s->banner;
+        delete s->paths;
         SceneFlow_SetFlag1048(0);
         ProcessSystemTick(0);
         delete (DeleteCar162 *)g_carObjects[0];
         if (s->shadow) delete s->shadow;
-        CourseEnvironment_Dtor(s->environment, 1);
+        delete s->environment;
         ProcessSystemTick(0);
         if (s->lights) {
             Release((RefObject162 *)s->lights);
@@ -454,7 +454,7 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     float *matrix = CarObject_GetTransformMatrix(g_carObjects[0]);
     SceneFlow_SetFlag1048(1);
     s->paths = new PathManager(CourseData_GetDefaultPathKey_Safe(), (CarObject *)g_carObjects[0], CarObject_GetRenderObj(g_carObjects[0]), matrix + 12, matrix + 13, matrix + 14);
-    s->scene = (clCamera *)new Scene163(*GetKartModelNameEntry(GetKartSlotCharId(s->slot), -1));
+    s->scene = new clCamera((const char *)*GetKartModelNameEntry(GetKartSlotCharId(s->slot), -1));
     float nearPlane, farPlane;
     Scene3D_GetCameraPos(s->scene, &nearPlane, &farPlane);
     Scene3D_SetupProjection(s->scene, lbl_806D8910 + nearPlane, farPlane);
@@ -471,7 +471,7 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     s->collision = new ObjCollChecker;
     g_objCollChecker = s->collision;
     ProcessSystemTick(0);
-    s->ai = new AI163(s->paths, s->collision, 0);
+    s->ai = new AISystem(s->paths, s->collision, 0);
     ProcessSystemTick(0);
     g_sceneTransitionTimer = -1;
     g_itemSelects[0] = 0;

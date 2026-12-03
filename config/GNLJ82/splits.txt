@@ -2827,78 +2827,13 @@ game/KartFxBurnout.cpp:
 	.text       start:0x800BC26C end:0x800BD1BC
 
 game/DrawEffectItemFx.c:
-	extab       start:0x8000A868 end:0x8000A968
-	extabindex  start:0x80022E08 end:0x80022F88
-	.text       start:0x800BD1BC end:0x800C3EBC
+	extab       start:0x8000A868 end:0x8000A9D0
+	extabindex  start:0x80022E08 end:0x80023024
+	.text       start:0x800BD1BC end:0x800C5FBC
 	.rodata     start:0x80329E20 end:0x8032A430
 
 game/autodata/rodata_8032A430.c:
 	.rodata     start:0x8032A430 end:0x8032A7E0
-
-game/EffectCompoundRing.cpp:
-	extab       start:0x8000A968 end:0x8000A970
-	extabindex  start:0x80022F88 end:0x80022F94
-	.text       start:0x800C3EBC end:0x800C4204
-
-game/EffectKartAura.cpp:
-	extab       start:0x8000A970 end:0x8000A978
-	extabindex  start:0x80022F94 end:0x80022FA0
-	.text       start:0x800C4204 end:0x800C439C
-
-game/EffectKartAuraCompound.cpp:
-	extab       start:0x8000A978 end:0x8000A980
-	extabindex  start:0x80022FA0 end:0x80022FAC
-	.text       start:0x800C439C end:0x800C4570
-
-game/EffectKartWaveGlow.cpp:
-	extab       start:0x8000A980 end:0x8000A988
-	extabindex  start:0x80022FAC end:0x80022FB8
-	.text       start:0x800C4570 end:0x800C46AC
-
-game/EffectSmokeRing3.cpp:
-	extab       start:0x8000A988 end:0x8000A990
-	extabindex  start:0x80022FB8 end:0x80022FC4
-	.text       start:0x800C46AC end:0x800C48D8
-
-game/EffectDustBurst4.cpp:
-	extab       start:0x8000A990 end:0x8000A998
-	extabindex  start:0x80022FC4 end:0x80022FD0
-	.text       start:0x800C48D8 end:0x800C4C30
-
-game/EffectHitFlash.cpp:
-	extab       start:0x8000A998 end:0x8000A9A0
-	extabindex  start:0x80022FD0 end:0x80022FDC
-	.text       start:0x800C4C30 end:0x800C508C
-
-game/EffectExplosionPiece.cpp:
-	extab       start:0x8000A9A0 end:0x8000A9A8
-	extabindex  start:0x80022FDC end:0x80022FE8
-	.text       start:0x800C508C end:0x800C55C0
-
-game/EffectKartOrbitSpark.cpp:
-	extab       start:0x8000A9A8 end:0x8000A9B0
-	extabindex  start:0x80022FE8 end:0x80022FF4
-	.text       start:0x800C55C0 end:0x800C57E4
-
-game/EffectSparkPlain.cpp:
-	extab       start:0x8000A9B0 end:0x8000A9B8
-	extabindex  start:0x80022FF4 end:0x80023000
-	.text       start:0x800C57E4 end:0x800C59E0
-
-game/EffectStarBurst.c:
-	extab       start:0x8000A9B8 end:0x8000A9C0
-	extabindex  start:0x80023000 end:0x8002300C
-	.text       start:0x800C59E0 end:0x800C5C80
-
-game/EffectSparkSprayPlace.cpp:
-	extab       start:0x8000A9C0 end:0x8000A9C8
-	extabindex  start:0x8002300C end:0x80023018
-	.text       start:0x800C5C80 end:0x800C5DAC
-
-game/EffectSparkSprayCompound.cpp:
-	extab       start:0x8000A9C8 end:0x8000A9D0
-	extabindex  start:0x80023018 end:0x80023024
-	.text       start:0x800C5DAC end:0x800C5FBC
 
 game/DrawEffect_ApplyScaleAndIntensity.c:
 	extab       start:0x8000A9D0 end:0x8000A9D8

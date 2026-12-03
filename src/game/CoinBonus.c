@@ -16,8 +16,8 @@ extern int baseCoins;
 extern int g_earnedCoins;
 extern int g_characterId;
 
-extern int lbl_80679BA4[57];
-extern int lbl_806D1A48;
+extern int g_coinMilestoneRewards[57];
+extern int g_coinMilestoneRewardPos;
 extern const char lbl_803C4B4C[];
 
 int GetCoinMilage(void *playerData);
@@ -63,10 +63,10 @@ int GetEarnedCoins(void) {
 }
 
 int CoinMilestone_PopUnlocked(void) {
-    if (lbl_806D1A48 >= 56) {
+    if (g_coinMilestoneRewardPos >= 56) {
         return -1;
     }
-    return lbl_80679BA4[lbl_806D1A48++];
+    return g_coinMilestoneRewards[g_coinMilestoneRewardPos++];
 }
 
 static inline CoinMilestone *GetMilestone(int i) {
@@ -98,9 +98,9 @@ void CheckCoinMilestones(void *playerData, int add) {
     int mileage;
 
     for (i = 0; i < 57; i++) {
-        lbl_80679BA4[i] = -1;
+        g_coinMilestoneRewards[i] = -1;
     }
-    lbl_806D1A48 = 0;
+    g_coinMilestoneRewardPos = 0;
     count = 0;
     end = add + GetCoinMilage(playerData);
     index = FindMilestone(GetCoinMilage(playerData));
@@ -120,7 +120,7 @@ void CheckCoinMilestones(void *playerData, int add) {
                 } else {
                     PlayerData_GrantItem(playerData, id, 1);
                 }
-                lbl_80679BA4[count++] = id;
+                g_coinMilestoneRewards[count++] = id;
             }
             m = GetMilestone(++index);
             if (m == 0) {
@@ -128,7 +128,7 @@ void CheckCoinMilestones(void *playerData, int add) {
             }
         }
     }
-    lbl_80679BA4[count] = -1;
+    g_coinMilestoneRewards[count] = -1;
 }
 
 void CheckEarnedCoinMilestones(void *playerData) {

@@ -1894,6 +1894,11 @@
     "extabindex_SoundMgr_PlaySE_Positional": "@eti_80023C60"
   },
   "src/game/clGameBattle.cpp": {
+    "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
+    "__dt__11PathManagerFv": "PathParticipantArray_Dtor",
+    "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
+    "__dt__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Dtor",
+    "__dt__11JyugemuFlagFv": "Jyugemu_Flag_Dtor",
     "Update__12clGameBattleFv": "VSMode_FrameUpdate",
     "Draw__12clGameBattleFv": "RaceScene_RenderFrame",
     "__RTTI__11clGameWorld": "VSMode_FrameUpdate_data_806CF150",
@@ -1941,10 +1946,8 @@
     "@1315": "@etb_80009760",
     "@1316": "@eti_80022268",
     "__ct__17CourseEnvironmentFv": "CourseEnvironment_Ctor",
-    "__ct__8VSCameraFffiiPv": "__ct__8clShadowFffiiP8HSD_LObj",
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
     "__ct__11PathManagerFPvP9CarObjectPvPfPfPf": "PathManager_Init",
-    "__ct__7VSSceneFPv": "__ct__8clCameraFPCc",
     "__ct__11JyugemuFlagFP8clCamera": "Jyugemu_Flag_Ctor",
     "__ct__18JyugemuReverseFlagFPv": "Jyugemu_ReverseFlag_Ctor",
     "__ct__14FinalLapBannerFPv": "FinalLapBanner_Init",
@@ -2516,9 +2519,6 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__15DebrisResponderF9DebrisVec9DebrisVec": "clItemBoxResponder_SpawnDebris"
   },
-  "src/game/CourseObjectManager_Init.cpp": {
-    "__ct__18cLNormal3DWrap_MgrFv": "__ct__21clNormal3DNodeManagerFv"
-  },
   "src/game/BananaPositionData_Init.cpp": {
     "__ct__8Normal3DFPvi": "__ct__10clNormal3DFPCci",
     "__ct__18BananaPositionDataFi": "BananaPositionData_Init"
@@ -2526,7 +2526,6 @@
   "src/game/FinalLapBanner_Init.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__8Normal3DFPvi": "__ct__10clNormal3DFPCci",
     "__ct__14FinalLapBannerFPv": "FinalLapBanner_Init"
   },
   "src/game/Camera_Create.cpp": {
@@ -4616,6 +4615,8 @@
     "@79": "@etb_8000DE74"
   },
   "src/game/clCGameDK.cpp": {
+    "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
+    "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "s_iconPos": "NkIconPositions",
     "s_lakituFile": "NkLakituFilename",
@@ -4660,6 +4661,8 @@
     "__ct__10KartTireFXFiiP4JObjP4JObjP4JObjP4JObj": "KartTireFX_Ctor"
   },
   "src/game/clCGameKP.cpp": {
+    "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
+    "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@120": "@etb_8000C730",
     "@121": "@eti_80024A58",
@@ -4707,6 +4710,8 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCGameMR.cpp": {
+    "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
+    "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__ct__17CourseEnvironmentFv": "CourseEnvironment_Ctor",
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
@@ -5246,6 +5251,7 @@
     "sZone": "lbl_8036CE0C"
   },
   "src/game/mapeffect/Cave16ACtor.cpp": {
+    "__dt__10RainScreenFv": "RainScreen_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__RTTI__16clMapEffectParts": "data_80490FE0_data_806CFA18",
     "@174": "global:lbl_8036D4CC",
@@ -7100,10 +7106,14 @@
     "seahouseLow": "lbl_80371F08"
   },
   "src/game/CourseEnvironment.cpp": {
+    "__dt__13CollisionFileFv": "CollisionFile_Destroy",
+    "__dt__10SwitchListFv": "DistanceSwitchList_Destroy",
+    "__dt__10clModelMgrFv": "clModelMgr_Delete",
+    "__dt__16clMapAnimManagerFv": "clMapAnimManager_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__13CEZoneManagerFv": "clMapAnimManager_Ctor",
+    "__ct__16clMapAnimManagerFv": "clMapAnimManager_Ctor",
     "__ct__13CollisionFileFPCc": "CollisionFile_Load",
     "__RTTI__11clMapEffect": "data_803F60B4_data_806CEDF0",
     "@767": "@eti_800200CC"
@@ -8123,6 +8133,12 @@
     "__dla__FPv": "MemoryManager_Free"
   },
   "src/game/TaMode_FrameUpdate.cpp": {
+    "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
+    "__dt__11PathManagerFv": "PathParticipantArray_Dtor",
+    "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
+    "__dt__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Dtor",
+    "__dt__11JyugemuFlagFv": "Jyugemu_Flag_Dtor",
+    "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "@496": "@etb_80009A68",
     "@549": "@etb_80009A70",
     "@631": "@etb_80009A78",
@@ -8655,7 +8671,6 @@
     "@163": "sdata_806CF750_data_80491280",
     "@265": "lbl_8036E674",
     "__RTTI__16clMapEffectParts": "data_804911C4_data_806CFA98",
-    "__ct__7GrowSubFv": "__ct__11MapEffectFAFv",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -9307,6 +9322,12 @@
     "@26": "@eti_800226A0"
   },
   "src/game/RaceScene_RenderPass.cpp": {
+    "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
+    "__dt__11PathManagerFv": "PathParticipantArray_Dtor",
+    "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
+    "__dt__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Dtor",
+    "__dt__11JyugemuFlagFv": "Jyugemu_Flag_Dtor",
+    "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__17CourseEnvironmentFv": "CourseEnvironment_Ctor",
@@ -9376,6 +9397,8 @@
     "@704": "@eti_80022304"
   },
   "src/game/ReverseChallenge.cpp": {
+    "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
+    "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "@160": "lbl_80328DF8",
     "@162": "lbl_80328E04",
     "@367": "lbl_80328E10",
@@ -9408,37 +9431,36 @@
     "Render__8clCameraFv": "CObj_GlobalProjPushFrame",
     "__ct__14DemoDriverBaseFiiPA4_fiii": "KartDriver_New_Full",
     "__ct__11DemoTornadoFUcP10DemoDriverffiUcf": "TornadoEffect_Ctor",
-    "__ct__9DemoWCAuxFv": "__ct__11clWCBlossomFv",
     "__RTTI__11clJobRunner": "lbl_806CF2D0",
     "__RTTI__8clCamera": "lbl_806CF2E8",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nw__FUl": "Alloc",
-    "@130": "lbl_80328E60",
-    "@132": "lbl_80328E70",
-    "@133": "lbl_80328E7C",
-    "@134": "lbl_80419EB8",
-    "@131": "sdata_806CF1C0_data_80419EC4",
-    "@272": "lbl_80328E88",
-    "@274": "lbl_80328E94",
-    "@273": "lbl_80419EEC",
-    "@151": "@etb_8000A37C",
-    "@152": "@eti_80022898",
-    "@155": "@etb_8000A384",
-    "@156": "@eti_800228A4",
-    "@191": "@etb_8000A38C",
-    "@192": "@eti_800228B0",
-    "@231": "@etb_8000A394",
-    "@232": "@eti_800228BC",
-    "@264": "@etb_8000A39C",
-    "@265": "@eti_800228C8",
-    "@268": "@etb_8000A460",
-    "@269": "@eti_800228D4",
-    "@184": "extern:lbl_806D4F90",
-    "@185": "extern:lbl_806D4F94",
-    "@186": "extern:lbl_806D4F98",
-    "@187": "extern:lbl_806D4F9C",
-    "@188": "extern:lbl_806D4FA0",
-    "@189": "extern:lbl_806D4FA4"
+    "@132": "lbl_80328E60",
+    "@134": "lbl_80328E70",
+    "@135": "lbl_80328E7C",
+    "@136": "lbl_80419EB8",
+    "@133": "sdata_806CF1C0_data_80419EC4",
+    "@274": "lbl_80328E88",
+    "@276": "lbl_80328E94",
+    "@275": "lbl_80419EEC",
+    "@153": "@etb_8000A37C",
+    "@154": "@eti_80022898",
+    "@157": "@etb_8000A384",
+    "@158": "@eti_800228A4",
+    "@193": "@etb_8000A38C",
+    "@194": "@eti_800228B0",
+    "@233": "@etb_8000A394",
+    "@234": "@eti_800228BC",
+    "@266": "@etb_8000A39C",
+    "@267": "@eti_800228C8",
+    "@270": "@etb_8000A460",
+    "@271": "@eti_800228D4",
+    "@186": "extern:lbl_806D4F90",
+    "@187": "extern:lbl_806D4F94",
+    "@188": "extern:lbl_806D4F98",
+    "@189": "extern:lbl_806D4F9C",
+    "@190": "extern:lbl_806D4FA0",
+    "@191": "extern:lbl_806D4FA4"
   },
   "src/game/clCSSceneCourceAdj.cpp": {
     "@134": "@etb_8000F284",
@@ -9723,6 +9745,11 @@
     "__RTTI__Q216clCSSceneAttract15clTaskInterface": "data_80490ACC_data_806CF970"
   },
   "src/game/clCSScenePlayDemo.cpp": {
+    "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
+    "__dt__11PathManagerFv": "PathParticipantArray_Dtor",
+    "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
+    "__dt__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Dtor",
+    "__dt__11JyugemuFlagFv": "Jyugemu_Flag_Dtor",
     "@76": "lbl_80369D4C",
     "@460": "lbl_80369D60",
     "@461": "sdata_806CF750_data_80490DEC",
@@ -9750,12 +9777,11 @@
     "__ct__17CourseEnvironmentFv": "CourseEnvironment_Ctor",
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
     "__ct__11PathManagerFPvP9CarObjectPvPfPfPf": "PathManager_Init",
-    "__ct__8Scene163FPCc": "__ct__8clCameraFPCc",
     "__ct__11JyugemuFlagFP8clCamera": "Jyugemu_Flag_Ctor",
     "__ct__18JyugemuReverseFlagFPv": "Jyugemu_ReverseFlag_Ctor",
     "__ct__14FinalLapBannerFPv": "FinalLapBanner_Init",
     "__ct__14ObjCollCheckerFv": "CollisionMgr_ctor",
-    "__ct__5AI163FPvPvi": "AI_SystemInit",
+    "__ct__8AISystemFP11PathManagerP14ObjCollCheckeri": "AI_SystemInit",
     "__ct__10ItemSelectFii": "ItemSelect_Init",
     "__ct__8DemoRaceFPvPv": "DemoRace_Init",
     "__RTTI__16clSceneInterface": "data_80490DEC_data_806CF980"

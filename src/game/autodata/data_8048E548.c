@@ -346,7 +346,7 @@ extern char lbl_806D76C0[];
 extern char lbl_806D76C8[];
 
 
-void *lbl_8048E548[160][2] = {
+void *g_courseLangTextures[160][2] = {
     (void *)&lbl_8035C6E0,
     (void *)&lbl_806D74C4,
     (void *)&lbl_8035C6EC,

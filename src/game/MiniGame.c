@@ -355,7 +355,9 @@ extern "C" int MiniGame_GetTimerValue(void) {
     return MiniGame_GetTimerValue_rodata_80355078[cup][cc][ura];
 }
 
-extern "C" int fn_801231AC(void) {
+/* The distance the jump-distance game (clCGameDN) must reach; the table
+ * lookup is gone in this build, so it is always 0. */
+extern "C" int MiniGame_GetTargetDistance(void) {
     int cup = CupIndex();
     if (cup < 0 || IsUraCourseFromSubMode() < 0) {
         return 0;

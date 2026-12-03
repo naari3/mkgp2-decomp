@@ -203,34 +203,34 @@ float HeartCompoundItem_TickCarryPhase_data_806CF3D8[2] = {
 unsigned char lbl_806CF3E0[7] = {
     0x63, 0x64, 0x65, 0x66, 0x67, 0x68, 0x0
 };
-unsigned int lbl_806CF3E8 = 0x93;
-float lbl_806CF3EC = 1.5f;
-float lbl_806CF3F0 = 1.5f;
+unsigned int g_superStarSpriteClass = 0x93;
+float g_superStarHandScale = 1.5f;
+float g_superStarSparkScale = 1.5f;
 float lbl_806CF3F4 = 0.02f;
 float lbl_806CF3F8 = 1e+01f;
 float lbl_806CF3FC = 1.8000001f;
-int lbl_806CF400 = 151;
-float lbl_806CF404 = 1.0f;
-float lbl_806CF408 = -2.6179934f;
-float lbl_806CF40C = 0.8f;
-float lbl_806CF410 = 0.069813155f;
-float lbl_806CF414 = 1.0471973f;
-float lbl_806CF418 = 1e+02f;
-float lbl_806CF41C = 0.26179934f;
-int lbl_806CF420[2] = {
+int g_pumpSpriteClass = 151;
+float g_pumpHandHeight = 1.0f;
+float g_pumpHandYaw = -2.6179934f;
+float g_pumpHandScale = 0.8f;
+float g_pumpSwingStep = 0.069813155f;
+float g_pumpSwingMax = 1.0471973f;
+float g_pumpAimRadius = 1e+02f;
+float g_pumpAimCone = 0.26179934f;
+int g_pumpChildSpriteClass[2] = {
     152, 0
 };
-int lbl_806CF428 = 131;
-float lbl_806CF42C = 5.0f;
-float lbl_806CF430 = 2.7925262f;
-float lbl_806CF434 = 1.0f;
-float lbl_806CF438 = -2.0f;
-float lbl_806CF43C = 2.0f;
-int lbl_806CF440 = 136;
-float lbl_806CF444 = 2.7925262f;
-float lbl_806CF448 = 0.8f;
-float lbl_806CF44C = 2.0f;
-float lbl_806CF450[2] = {
+int g_eiyoDrinkSpriteClass = 131;
+float g_eiyoDrinkHandHeight = 5.0f;
+float g_eiyoDrinkHandYaw = 2.7925262f;
+float g_eiyoDrinkHandScale = 1.0f;
+float g_eiyoDrinkFxHeight = -2.0f;
+float g_eiyoDrinkFxScale = 2.0f;
+int g_mameDrinkSpriteClass = 136;
+float g_mameDrinkHandYaw = 2.7925262f;
+float g_mameDrinkHandScale = 0.8f;
+float g_mameDrinkFxHeight = 2.0f;
+float g_mameDrinkFxScale[2] = {
     2.0f, 0.0f
 };
 unsigned int gResTableCacheKey = 0xFFFFFFFF;

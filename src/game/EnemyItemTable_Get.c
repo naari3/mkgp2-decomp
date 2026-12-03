@@ -1,9 +1,9 @@
 extern void *Alloc(int size);
-extern void *lbl_806D1888;
+extern void *g_enemyItemTableInstance;
 
 void *EnemyItemTable_Get(void) {
-    if (lbl_806D1888 == 0) {
-        lbl_806D1888 = Alloc(1);
+    if (g_enemyItemTableInstance == 0) {
+        g_enemyItemTableInstance = Alloc(1);
     }
-    return lbl_806D1888;
+    return g_enemyItemTableInstance;
 }
