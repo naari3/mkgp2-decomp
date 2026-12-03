@@ -810,3 +810,12 @@ trees take about 10 GB with `--keep`.
   JyugemuReverseFlag.cpp) follow the MapEffectFA pattern; when a member
   only matches as "wrapper calling an inline member", keep the inline member
   (JyugemuFlag::Update) rather than a C-linkage wrapper.
+- The effect code 0x800B53BC..0x800CC130 is one C translation unit (shared
+  .rodata block, C struct copies by word; compiled as C++ the same copies go
+  through the FPU). Its `.cpp` pieces are C written in C++ syntax: convert
+  them with `for (int i ...) {}` -> `{ int i; for (i ...) {} }` (a block per
+  loop keeps the register allocation; one shared counter does not), name the
+  unnamed parameters, typedef the struct tags, then merge. Done so far:
+  DrawEffectKartFx.c, DrawEffectItemFx.c, DrawEffectCallbacks.c; the pieces
+  between them are still separate.
+
