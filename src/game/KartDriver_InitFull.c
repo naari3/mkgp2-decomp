@@ -1226,6 +1226,36 @@ typedef int s32;
 struct Accessory_p5;
 struct DriverTail_p5;
 struct EffectState_p5;
+typedef struct Quat {
+float x;
+float y;
+float z;
+float w;
+} Quat;
+typedef struct Vec3 {
+float x;
+float y;
+float z;
+} Vec3;
+struct Vec3;
+typedef struct HSD_JObj HSD_JObj;
+struct HSD_JObj {
+unsigned char pad_000[0x8];
+struct HSD_JObj *next;
+struct HSD_JObj *parent;
+struct HSD_JObj *child;
+unsigned int flags;
+void *dobj;
+Quat rotate;
+Vec3 scale;
+Vec3 translate;
+float mtx[3][4];
+struct Vec3 *scl;
+void *envelopemtx;
+void *aobj;
+void *robj;
+void *desc;
+};
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
@@ -1441,31 +1471,19 @@ out[3][2] = m[2][3];
 typedef struct HSD_AObj HSD_AObj;
 typedef struct HSD_DObj HSD_DObj;
 typedef struct HSD_RObj HSD_RObj;
-typedef struct HSD_JObj_p8 {
-char _pad_00[0x08];
-struct HSD_JObj_p8* next;
-char _pad_0c[0x04];
-struct HSD_JObj_p8* child;
-unsigned int flags;
-HSD_DObj* dobj;
-char _pad_1c[0x60];
-HSD_AObj* aobj;
-HSD_RObj* robj;
-char _pad_84[0x4];
-} HSD_JObj_p8;
 extern void HSD_AObjReqAnim(HSD_AObj* aobj, float frame);
 extern void HSD_DObjReqAnimAllByFlags(HSD_DObj* dobj, float frame, unsigned int flags);
 extern void HSD_RObjReqAnimAllByFlags(HSD_RObj* robj, float frame, unsigned int flags);
-void HSD_JObjReqAnimByFlags(HSD_JObj_p8* jobj, unsigned int flags, float frame);
+void HSD_JObjReqAnimByFlags(HSD_JObj* jobj, unsigned int flags, float frame);
 typedef struct KartDriverJoints {
 unsigned char pad000[0xE8];
-HSD_JObj_p8 *joints[18];
+HSD_JObj *joints[18];
 } KartDriverJoints;
 extern char lbl_806D2548_p8[7];
 extern char lbl_806D2550_p8[5];
 extern void __assert(const char *file, int line, const char *expr);
-extern void HSD_JObjSetupMatrixSub_p8(HSD_JObj_p8 *jobj);
-static inline unsigned char HSD_JObjMtxIsDirty_p8(HSD_JObj_p8 *jobj)
+extern void HSD_JObjSetupMatrixSub_p8(HSD_JObj *jobj);
+static inline unsigned char HSD_JObjMtxIsDirty_p8(HSD_JObj *jobj)
 {
 unsigned char result;
 if (jobj == 0) {
@@ -1477,7 +1495,7 @@ result = 1;
 }
 return result;
 }
-static inline void HSD_JObjSetupMatrix(HSD_JObj_p8 *jobj)
+static inline void HSD_JObjSetupMatrix(HSD_JObj *jobj)
 {
 if (jobj == 0) {
 return;
@@ -1486,7 +1504,7 @@ if (HSD_JObjMtxIsDirty_p8(jobj)) {
 HSD_JObjSetupMatrixSub_p8(jobj);
 }
 }
-static inline float (*HSD_JObjGetMtxPtr(HSD_JObj_p8 *jobj))[4]
+static inline float (*HSD_JObjGetMtxPtr(HSD_JObj *jobj))[4]
 {
 if (jobj == 0) {
 __assert(lbl_806D2548_p8, 0x47C, lbl_806D2550_p8);
@@ -1494,7 +1512,7 @@ __assert(lbl_806D2548_p8, 0x47C, lbl_806D2550_p8);
 HSD_JObjSetupMatrix(jobj);
 return (float (*)[4])((char *)jobj + 0x44);
 }
-static inline float (*JointMatrix_p8(HSD_JObj_p8 *jobj))[4]
+static inline float (*JointMatrix_p8(HSD_JObj *jobj))[4]
 {
 return jobj == 0 ? 0 : HSD_JObjGetMtxPtr(jobj);
 }
@@ -1576,36 +1594,6 @@ return Object_GetJObjLocalMatrix_p9(self->model);
 }
 
 /* ==== game/KartDriver_SetJointPosY_Slot3d.c (0x8004178c) ==== */
-typedef struct Quat {
-float x;
-float y;
-float z;
-float w;
-} Quat;
-typedef struct Vec3 {
-float x;
-float y;
-float z;
-} Vec3;
-struct Vec3;
-typedef struct HSD_JObj HSD_JObj;
-struct HSD_JObj {
-unsigned char pad_000[0x8];
-struct HSD_JObj *next;
-struct HSD_JObj *parent;
-struct HSD_JObj *child;
-unsigned int flags;
-void *dobj;
-Quat rotate;
-Vec3 scale;
-Vec3 translate;
-float mtx[3][4];
-struct Vec3 *scl;
-void *envelopemtx;
-void *aobj;
-void *robj;
-void *desc;
-};
 struct Accessory_p10;
 struct DriverTail_p10;
 struct EffectState_p10;
@@ -2251,24 +2239,7 @@ KartDriver_Render_p26(driver, mode, context);
 
 
 /* ==== game/RenderObj_ItemStateMachine.cpp (0x800426c8) ==== */
-typedef struct HSD_JObj_p27 {
-char _pad_00[0x08];
-struct HSD_JObj_p27* next;
-char _pad_0c[0x04];
-struct HSD_JObj_p27* child;
-unsigned int flags;
-HSD_DObj* dobj;
-float rotateX;
-char _pad_20[0x1C];
-float translateY;
-char _pad_40[0x4];
-float mtx[3][4];
-char _pad_74[0x8];
-HSD_AObj* aobj;
-HSD_RObj* robj;
-char _pad_84[0x4];
-} HSD_JObj_p27;
-void HSD_JObjReqAnimByFlags(HSD_JObj_p27* jobj, unsigned int flags, float frame);
+void HSD_JObjReqAnimByFlags(HSD_JObj* jobj, unsigned int flags, float frame);
 typedef struct Vec3f {
 float x;
 float y;
@@ -2288,16 +2259,16 @@ char pad01c[0x4];
 void * effect;
 void * animations[49];
 char pad0e8[0x20];
-HSD_JObj_p27 * bounceJoint;
-HSD_JObj_p27 * leftJoint;
-HSD_JObj_p27 * rightJoint;
+HSD_JObj * bounceJoint;
+HSD_JObj * leftJoint;
+HSD_JObj * rightJoint;
 char pad114[0x1C];
-HSD_JObj_p27 * face0;
-HSD_JObj_p27 * face1;
-HSD_JObj_p27 * face2;
+HSD_JObj * face0;
+HSD_JObj * face1;
+HSD_JObj * face2;
 char pad13c[0x14];
-HSD_JObj_p27 * effectJoint;
-HSD_JObj_p27 * bindingJoint;
+HSD_JObj * effectJoint;
+HSD_JObj * bindingJoint;
 char pad158[0x10];
 void * joint_168;
 char pad16c[0x4];
@@ -2375,8 +2346,8 @@ void C_MTXConcat(const Mtx, const Mtx, Mtx);
 void PSMTXCopy(const Mtx, Mtx);
 void Object_DriveAnimMatrix(void *);
 void Object_DriveAnimAndSkin_p27(void *, float, float, void *);
-HSD_JObj_p27 *Archive_GetRootJObj_p27(void *);
-void ObjectTree_BlendOrCopy_Timed_p27(void *, HSD_JObj_p27 *, HSD_JObj_p27 *, HSD_JObj_p27 *, float);
+HSD_JObj *Archive_GetRootJObj_p27(void *);
+void ObjectTree_BlendOrCopy_Timed_p27(void *, HSD_JObj *, HSD_JObj *, HSD_JObj *, float);
 /* The character table row (as CharacterEntry_p4): the end frames of the
  * state 42 and 43 animations. */
 typedef struct CharacterEntry_p27 {
@@ -2389,11 +2360,11 @@ CharacterEntry_p27 *GetCharacterDataEntry_p27(int);
 void clNormal3D_Exec(void *);
 void Object_SetAnimBinding(void *, const Mtx, int);
 void Object_BindMatrixSource_p27(void *, const Mtx, int);
-void HSD_JObjSetupMatrixSub_p27(HSD_JObj_p27 *);
-void HSD_JObjSetMtxDirtySub_p27(HSD_JObj_p27 *);
+void HSD_JObjSetupMatrixSub_p27(HSD_JObj *);
+void HSD_JObjSetMtxDirtySub_p27(HSD_JObj *);
 void __assert(const char *, int, const char *);
-void JObj_Hide_p27(void *, HSD_JObj_p27 *, int);
-void JObj_Show_p27(void *, HSD_JObj_p27 *, int);
+void JObj_Hide_p27(void *, HSD_JObj *, int);
+void JObj_Show_p27(void *, HSD_JObj *, int);
 float LUT_Sin12Bit(float);
 void KartTireFX_AddSpinBoth(void *, float);
 void KartDriver_SetEulerY_4Joints_LastMirrored_p27(RenderItemState *, float);
@@ -2438,7 +2409,7 @@ extern const float lbl_806D2628, lbl_806D262C, lbl_806D2630;
 extern const float lbl_806D2634, lbl_806D2638;
 }
 /* ScopedTimer: the class of the KartDriver_RenderTimed section (one weak destructor per unit) */
-static inline unsigned char MatrixDirty(HSD_JObj_p27 *joint) {
+static inline unsigned char MatrixDirty(HSD_JObj *joint) {
 unsigned int flags;
 unsigned char dirty;
 if (!joint) __assert(lbl_806D2548_p27, 0x25D, lbl_806D2550_p27);
@@ -2447,14 +2418,14 @@ dirty = 0;
 if (!(flags & 0x00800000) && (flags & 0x40)) dirty = 1;
 return dirty;
 }
-static inline float (*JointMatrix_p27(HSD_JObj_p27 *joint))[4] {
+static inline float (*JointMatrix_p27(HSD_JObj *joint))[4] {
 if (!joint) __assert(lbl_806D2548_p27, 0x47C, lbl_806D2550_p27);
 if (joint && MatrixDirty(joint)) HSD_JObjSetupMatrixSub_p27(joint);
 return joint->mtx;
 }
-static inline void SetJointY(HSD_JObj_p27 *joint, float value) {
+static inline void SetJointY(HSD_JObj *joint, float value) {
 if (!joint) __assert(lbl_806D2548_p27, 0x3C6, lbl_806D2550_p27);
-joint->translateY = value;
+joint->translate.y = value;
 if (!(joint->flags & 0x02000000) && joint && !MatrixDirty(joint))
 HSD_JObjSetMtxDirtySub_p27(joint);
 }
@@ -2705,10 +2676,10 @@ if (obj->bounceJoint) {
 obj->bouncePhase += lbl_806D2590;
 double bounce = __fabs(lbl_806D2618 * LUT_Sin12Bit(obj->bouncePhase));
 steering = (float)bounce;
-HSD_JObj_p27 *joint = obj->bounceJoint;
+HSD_JObj *joint = obj->bounceJoint;
 if (!joint) __assert(lbl_806D2548_p27, 0x2A4, lbl_806D2550_p27);
 if (joint->flags & 0x20000) __assert(lbl_806D2548_p27, 0x2A5, KartDriver_InitFull_rodata_802EADBC_p27);
-joint->rotateX = (float)(lbl_806D2620 * steering);
+joint->rotate.x = (float)(lbl_806D2620 * steering);
 if (!(joint->flags & 0x02000000) && joint && !MatrixDirty(joint)) HSD_JObjSetMtxDirtySub_p27(joint);
 }
 if (obj->joint_168) obj->baseRotZ += lbl_806D25B8;

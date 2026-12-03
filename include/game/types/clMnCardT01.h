@@ -4,10 +4,7 @@
 #include "game/singleton.h"
 #include "game/types/clTimerDisp.h"
 
-struct CoinCounter {
-    char body[0x10];
-    CoinCounter(int slot);
-};
+#include "game/types/CoinCounter.h"
 
 struct CoinWindow {
     char body[0x68];

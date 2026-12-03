@@ -36,14 +36,10 @@ struct TexMgr {
     TexMgr();
     ~TexMgr() {}
 };
-struct FlowChild {
-    unsigned char storage[0x20];
-    FlowChild(int, int, int, int, int);
-    ~FlowChild();
-};
+#include "game/types/SpritePairOwner.h"
 struct FlowChildOwner {
-    FlowChild *payload;
-    FlowChildOwner() : payload(new FlowChild(0x74, -1, 0x1875, -1, 5)) {}
+    SpritePairOwner *payload;
+    FlowChildOwner() : payload(new SpritePairOwner(0x74, -1, 0x1875, -1, 5)) {}
     ~FlowChildOwner() throw() { delete payload; }
 };
 struct WeightedEntry { int id, weight; };
@@ -95,10 +91,10 @@ void *TextRenderer_GetInstance(void);
 void ItemDisplay_Draw(void *);
 int ItemUnlock_Get(int, int);
 int PlayerData_ResolveUnlockedIdByIndex(void *, int);
-void SpritePairOwner_SetFrontPos(FlowChild *, float, float);
-void SpritePairOwner_SetFrontHandlePos(FlowChild *, float, float);
-void SpritePairOwner_Draw(FlowChild *);
-void SpritePairOwner_Tick(FlowChild *);
+void SpritePairOwner_SetFrontPos(SpritePairOwner *, float, float);
+void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *, float, float);
+void SpritePairOwner_Draw(SpritePairOwner *);
+void SpritePairOwner_Tick(SpritePairOwner *);
 unsigned int OSGetTick();
 void Rand_SetSeedDebug(unsigned int);
 int Rand15();
