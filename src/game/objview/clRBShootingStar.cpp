@@ -24,7 +24,7 @@ const Vec3f lbl_803780EC[12] = {
     { -650.0f, -724.0f, 0.0f }
 };
 
-extern "C" { const char *lbl_806CFC40 = lbl_803780C8; const char *lbl_806CFC44 = lbl_803780DC; }
+extern "C" { const char *g_shootingStarModelName = lbl_803780C8; const char *g_starDustModelName = lbl_803780DC; }
 static inline ViewJoint *child(ViewJoint *p) { if (p == 0) return 0; return p->child; }
 static inline ViewJoint *next(ViewJoint *p) { if (p == 0) return 0; return p->next; }
 clRBShootingStar::clRBShootingStar(clNormal3D *root) {
@@ -36,9 +36,9 @@ clRBShootingStar::clRBShootingStar(clNormal3D *root) {
     ViewJoint *j;
     for (j = child(joint); j; j = next(j)) count++;
     if (count == 0) return;
-    model = new clNormal3D(lbl_806CFC40, 0);
+    model = new clNormal3D(g_shootingStarModelName, 0);
     clNormal3D_SetScale(model, lbl_806D9440, 0, lbl_806D9460, lbl_806D9440, lbl_806D9440);
-    billboard = new clNormal3D(lbl_806CFC44, 1);
+    billboard = new clNormal3D(g_starDustModelName, 1);
     matrices = (ViewMatrixParticle *)AllocArray(count * sizeof(ViewMatrixParticle));
     int i;
     for (i = 0, j = child(joint); i < count && j; i++, j = next(j)) {

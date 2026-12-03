@@ -10,8 +10,8 @@ struct MapEffectDef {
 };
 extern "C" {
 extern int g_mapEffectFARefCount;
-extern clNormal3D *lbl_806D15D0;
-extern HSD_JObj *lbl_806D15D4;
+extern clNormal3D *g_mapEffectFASharedModel;
+extern HSD_JObj *g_mapEffectFASharedJoint;
 extern clNormal3D *g_mapEffectFAModels[3];
 extern const char *EffectFA_Ctor_data_80491218[3];
 extern const char EffectFA_Ctor_rodata_8036D960[];

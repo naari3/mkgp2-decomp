@@ -2019,7 +2019,6 @@
     "@6": "@eti_8001FFA0"
   },
   "src/game/MiniGame.c": {
-    "@31": "jumptable_8048E158",
     "MiniGame_CreateByCourseid__Fv": "MiniGame_CreateByCourseid",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@121": "@etb_8000BCF4",
