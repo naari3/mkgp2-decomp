@@ -17,7 +17,7 @@ AnimEntry lbl_80422064[7] = {
 };
 #include "game/types/ItemObject.h"
 #include "game/types/BounceItemWork.h"
-/* fn_80116DD0 (0x80116DD0): item held in the driver's hand: spawn its
+/* Item_GunyaGummi_Held (0x80116DD0): item held in the driver's hand: spawn its
  * scaling anim state, follow the hand joint while held, and either launch
  * it (phase 1) or drop it (phase 2). */
 
@@ -44,7 +44,7 @@ extern void Mtx_TransposeToMtx44(Mtx44 dst, void *src);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *sprite, int anim, float frame);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *sprite, int enable);
 
-void fn_80116DD0(ItemObject *self, BounceItemWork *w)
+void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
 {
     Mtx44 scale;
     Mtx44 m;

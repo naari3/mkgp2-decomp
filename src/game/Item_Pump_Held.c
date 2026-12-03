@@ -18,7 +18,7 @@ extern const float lbl_806CF404;
 extern const float lbl_806CF408;
 extern const float lbl_806CF40C;
 
-void fn_80115118(ItemObject *self, LauncherItemWork *sub)
+void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
 {
     float m0[16];
     float m1[16];

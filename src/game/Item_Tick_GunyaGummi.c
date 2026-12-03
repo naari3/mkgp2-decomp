@@ -3,11 +3,11 @@
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_80116DD0(ItemObject *self, BounceItemWork *w);
-extern void fn_80116960(ItemObject *self, BounceItemWork *w);
-extern void fn_80116640(ItemObject *self, BounceItemWork *w);
-extern void fn_801163C8(ItemObject *self, BounceItemWork *w);
-extern void fn_80116120(ItemObject *self, BounceItemWork *w);
+extern void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w);
+extern void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *w);
+extern void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w);
+extern void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *w);
+extern void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *w);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
@@ -44,23 +44,23 @@ void Item_Tick_GunyaGummi(ItemObject *self)
     case 1:
         switch (self->step) {
         case 0:
-            fn_80116DD0(self, sub);
+            Item_GunyaGummi_Held(self, sub);
             break;
         case 1:
-            fn_80116960(self, sub);
+            Item_GunyaGummi_Thrown(self, sub);
             break;
         case 2:
-            fn_80116640(self, sub);
+            Item_GunyaGummi_BounceInPlace(self, sub);
             break;
         }
         break;
     case 2:
         switch (self->mode) {
         case 0:
-            fn_801163C8(self, sub);
+            Item_GunyaGummi_ReboundOffKart(self, sub);
             break;
         case 4:
-            fn_80116120(self, sub);
+            Item_GunyaGummi_SquashOnLanding(self, sub);
             break;
         case 6:
             switch (self->step) {
@@ -81,16 +81,16 @@ void Item_Tick_GunyaGummi(ItemObject *self)
             }
             break;
         case 9:
-            fn_80116120(self, sub);
+            Item_GunyaGummi_SquashOnLanding(self, sub);
             break;
         case 5:
-            fn_80116120(self, sub);
+            Item_GunyaGummi_SquashOnLanding(self, sub);
             break;
         case 7:
-            fn_80116120(self, sub);
+            Item_GunyaGummi_SquashOnLanding(self, sub);
             break;
         case 8:
-            fn_80116120(self, sub);
+            Item_GunyaGummi_SquashOnLanding(self, sub);
             break;
         }
         break;

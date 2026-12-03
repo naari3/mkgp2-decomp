@@ -22,7 +22,7 @@ extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 
-void fn_801163C8(ItemObject *self, BounceItemWork *sub)
+void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
 {
     Vec root;
     Vec kpos;

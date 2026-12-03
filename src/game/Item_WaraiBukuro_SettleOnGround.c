@@ -1,4 +1,4 @@
-/* fn_80104ED4 (0x80104ED4): bounce-off/settle motion of a dropped item.
+/* Item_WaraiBukuro_SettleOnGround (0x80104ED4): bounce-off/settle motion of a dropped item.
  * Bound to a kart it keeps its offset and falls; free it settles on the
  * ground. It fades out after 10 frames (immediately for kind 5) and spins
  * by kind. */
@@ -23,7 +23,7 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *out
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(void *slot, float scale);
 
-void fn_80104ED4(ItemObject *self, StickyItemWork *w)
+void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
 {
     switch (self->step) {
     case 0:

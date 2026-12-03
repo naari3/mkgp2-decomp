@@ -2,7 +2,7 @@
 #include "game/types/OrbitItemWork.h"
 #include "game/types/c_region.h"
 C_REGION_BEGIN
-/* fn_80117494: state tick of an item that circles a fixed anchor point on
+/* Item_NezumiBakudan_CircleOnGround: state tick of an item that circles a fixed anchor point on
  * the ground: it orbits with a wobbling yaw, is pulled back onto a 100-unit
  * radius around the anchor, and leaves the tracking state on a kart hit, a
  * kart-held drop or when its hit-registry lifetime expires. A two-child
@@ -57,7 +57,7 @@ static inline void PullToRadius(Vec *p, Vec *c, float d, float r)
 
 #pragma use_lmw_stmw on
 
-extern "C" void fn_80117494(ItemObject *self, OrbitItemWork *w)
+extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w)
 {
     int landed;
     Vec normal;

@@ -104,7 +104,7 @@ static inline void ScaleJointsByAnim(ItemObject *self, void *a, void *b)
                                    AnimState_GetTotalScaleY(b), AnimState_GetTotalScaleZ(b));
 }
 
-void fn_80114990(ItemObject *self, LauncherItemWork *sub)
+void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
 {
     float joint[4][4];
     float m[4][4];

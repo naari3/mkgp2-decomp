@@ -8,7 +8,7 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void fn_80117494(ItemObject *self, OrbitItemWork *w);
+extern void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
 extern void SpriteSlot_TickAnim(void *slot);
 extern void JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
 #ifdef __MWERKS__
@@ -96,7 +96,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
             }
             break;
         case 1:
-            fn_80117494(self, sub);
+            Item_NezumiBakudan_CircleOnGround(self, sub);
             break;
         }
         break;

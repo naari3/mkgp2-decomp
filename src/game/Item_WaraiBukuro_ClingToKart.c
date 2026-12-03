@@ -59,7 +59,7 @@ static inline float LerpF(float a, float b, float t)
     return t;
 }
 
-void fn_801046C4(ItemObject *self, StickyItemWork *w)
+void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
 {
     Vec home = lbl_803315D8;
     float m[4][4];

@@ -457,16 +457,8 @@ struct HRes {
     }
 };
 
-struct HText {
-    HText();
-    ~HText();
-    char pad0[0x18];
-    int x18;
-    int x1c;
-    unsigned int color;
-    char pad24[0x22C - 0x24];
-    float y;
-};
+#define TEXTMANAGER_EXTERN_CTOR /* defined in clCSResultChallenge_text.inc */
+#include "game/types/TextManager.h"
 
 struct ResTrio {
     HRes res[3];
@@ -476,15 +468,15 @@ struct ResTrio {
 struct HudResState {
     int state;
     int layer;
-    int field8;
-    unsigned char flagC;
-    HudResState(int ly) : state(0), layer(ly), field8(0), flagC(0) {}
+    int timer;
+    unsigned char skipCheck;
+    HudResState(int ly) : state(0), layer(ly), timer(0), skipCheck(0) {}
 };
 
 struct HudResSet : HudResState {
     HudResSet(int coins, int param, int ly);
     HRes res[11];
-    HText texts[3];
+    TextManager texts[3];
     ResTrio tail;
     ~HudResSet() {}
 };
@@ -630,8 +622,6 @@ public:
 
 #include "src/game/clCSResultChallenge_text.inc"
 
-#include "game/types/TextManager.h"
-
 struct TexIdPair {
     int a;
     int b;
@@ -692,52 +682,28 @@ static inline unsigned int HudColor_SetAlpha(unsigned int c, int a) {
 static inline int HudColor_SetAlpha(int c, int a) {
     return (c & ~0xFF) | (unsigned char)a;
 }
-struct HudResCtrlView {
-    char pad0[0x2C];
-    float scaleX;
-    float scaleY;
-    unsigned int colors[4];
-    char pad44[0x58 - 0x44];
-};
-
-struct HudTextView {
-    char pad0[0x20];
-    unsigned int color;
-    char pad24[0x230 - 0x24];
-};
-
-struct HudResSetView {
-    int state;
-    int layer;
-    int timer;
-    unsigned char skipCheck;
-    char padD[3];
-    HudResCtrlView res[11];
-    HudTextView texts[3];
-    HudResCtrlView tail[3];
-};
-static inline void HudTexts_SetColor(HudResSetView *o, int c, int a) {
+static inline void HudTexts_SetColor(HudResSet *o, int c, int a) {
     c = (c & ~0xFF) | (a & 0xFF);
     for (int i = 0; i < 3; i++) {
         o->texts[i].color = c;
     }
 }
-static inline void HudRes_SetColor(HudResCtrlView *r, unsigned int c) {
+static inline void HudRes_SetColor(HRes *r, unsigned int c) {
     r->colors[0] = c;
     r->colors[1] = c;
     r->colors[2] = c;
     r->colors[3] = c;
 }
 
-static inline void HudTail_SetScale(HudResSetView *o, float sx, float sy) {
+static inline void HudTail_SetScale(HudResSet *o, float sx, float sy) {
     for (int i = 0; i < 3; i++) {
-        o->tail[i].scaleX = sx;
-        o->tail[i].scaleY = sy;
+        o->tail.res[i].scaleX = sx;
+        o->tail.res[i].scaleY = sy;
     }
 }
 
 extern "C" void ChallengeResultHud_Update(HudResSet *set) {
-    HudResSetView *o = (HudResSetView *)set;
+    HudResSet *o = set;
 
     switch (o->state) {
     case 0:
@@ -789,7 +755,7 @@ extern "C" void ChallengeResultHud_Update(HudResSet *set) {
 }
 
 extern "C" void ChallengeResultHud_AnimResult(HudResSet *set) {
-    HudResSetView *o = (HudResSetView *)set;
+    HudResSet *o = set;
 
     if (1 == o->timer) {
         SoundMgr_Play(0x71);
@@ -834,7 +800,7 @@ extern "C" void ChallengeResultHud_AnimResult(HudResSet *set) {
 }
 
 extern "C" void ChallengeResultHud_AnimExtra(HudResSet *set) {
-    HudResSetView *o = (HudResSetView *)set;
+    HudResSet *o = set;
 
     if (o->timer < 20) {
         float t = o->timer / 20.0f;
@@ -1024,7 +990,7 @@ void clCSResultChallenge::Update() {
 /* The last functions of the unit are generated deferred: every definition
  * below is queued and the queue is emptied last in, first out, so they are
  * written in reverse address order. This puts the ResTrio destructor and the
- * inline HText constructor (both needed out of line by the HudResSet
+ * inline TextManager constructor (both needed out of line by the HudResSet
  * constructor) directly after that constructor, and the inline HudResHolder
  * destructor right after the clCSResultChallenge constructor. The same order
  * is what -inline deferred gives for a whole unit (docs/notes/rtti_classes.md),
@@ -1093,12 +1059,12 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
     for (i = 0; i < 11; i++) {
         res[i].SetColors(0xFFFFFF00);
     }
-    TexMgr_SetTexture((TextManager *)&texts[0], GetTextureByIdAndLang(0x8A, -1));
+    TexMgr_SetTexture(&texts[0], GetTextureByIdAndLang(0x8A, -1));
     TexMgr_SetPos(&texts[0], lbl_806D7CBC, lbl_806D7CAC);
     if (idx == 1 || idx == 6) {
-        flagC = 0;
-        TexMgr_SetTexture((TextManager *)&texts[1], (const char *)lbl_806D7CC0);
-        TexMgr_SetTexture((TextManager *)&texts[2], (const char *)lbl_806D7CC0);
+        skipCheck = 0;
+        TexMgr_SetTexture(&texts[1], (const char *)lbl_806D7CC0);
+        TexMgr_SetTexture(&texts[2], (const char *)lbl_806D7CC0);
         res[5].resId = 0x1ECD;
         res[6].resId = 0x1ECD;
         res[7].resId = 0x1ECD;
@@ -1115,7 +1081,7 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
         float w = isJapanese() == 0 ? lbl_806D7CC8 : lbl_806D7C40;
         int len1, len2, n, m, total;
         float x0, x;
-        flagC = 1;
+        skipCheck = 1;
         len1 = strlen(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].a, -1));
         len2 = strlen(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
         n = 1;
@@ -1141,15 +1107,15 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
             x += (float)m * w / (float)n;
         }
         TexMgr_SetPos(&texts[2], x, lbl_806D7CD0);
-        TexMgr_SetTexture((TextManager *)&texts[1], GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].a, -1));
-        TexMgr_SetTexture((TextManager *)&texts[2], GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
+        TexMgr_SetTexture(&texts[1], GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].a, -1));
+        TexMgr_SetTexture(&texts[2], GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
     }
     if (isJapanese() == 1) {
-        texts[0].y = lbl_806D7CD4;
+        texts[0].advance = lbl_806D7CD4;
     }
     for (i = 0; i < 3; i++) {
         texts[i].color = 0xFFFFFF00;
-        texts[i].x18 = 1;
+        texts[i].font = 1;
         TexMgr_ApplyAlign(&texts[i]);
     }
 }

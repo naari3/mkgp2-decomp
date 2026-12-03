@@ -3,8 +3,8 @@
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_80118230(ItemObject *self, BobItemWork *sub);
-extern void fn_80117E08(ItemObject *self, BobItemWork *sub);
+extern void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub);
+extern void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *sub);
 extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
 extern void Vec3_Copy(void *dst, void *src);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
@@ -43,10 +43,10 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
     case 1:
         switch (self->step) {
         case 0:
-            fn_80118230(self, sub);
+            Item_NiseMarioCoin_Held(self, sub);
             break;
         case 1:
-            fn_80117E08(self, sub);
+            Item_NiseMarioCoin_FloatSine(self, sub);
             break;
         }
         break;

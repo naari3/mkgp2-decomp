@@ -22,7 +22,7 @@ extern void SpriteSlot_Container_Free(void *self);
 extern double sin(double);
 extern const double lbl_806D6BD8;
 
-void fn_80118858(ItemObject *self, BobItemWork *sub)
+void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
 {
     float groundY;
     Vec wallN;
