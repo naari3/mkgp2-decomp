@@ -907,8 +907,6 @@
     "@1835": "lbl_804915BC"
   },
   "src/game/mapobject/clModelGroup_Dtor.cpp": {
-    "__dt__7clModelFv": "dtor_8017B07C",
-    "__vt__7clModel": "clModel_vtable_80491758",
     "__dt__6ObjectFv": "Object_DtorWithGXSync",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -5523,13 +5521,10 @@
     "@92": "@eti_8002906C"
   },
   "src/game/mapobject/clModelM_Ctor.cpp": {
-    "__vt__7clModel": "clModel_vtable_80491758",
     "__vt__8clModelM": "clModelM_vtable_80491710"
   },
   "src/game/mapobject/clModelGroup_Ctor.cpp": {
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
-    "__dt__7clModelFv": "dtor_8017B07C",
-    "__vt__7clModel": "clModel_vtable_80491758",
     "__vt__8clModelP": "clModelP_vtable_80491748",
     "__vt__9clModelPR": "clModelPR_vtable_8049172C",
     "__nw__FUl": "Alloc",
