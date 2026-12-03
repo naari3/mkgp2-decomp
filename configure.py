@@ -761,7 +761,7 @@ config.libs = [
             Object(Matching, "game/PathFollower_RequestPath.c"),
             Object(Matching, "game/LampTester_Select.c"),
             Object(Matching, "game/fn_80190658.c"),
-            Object(Matching, "game/fn_801805AC.c"),
+            Object(Matching, "game/miyazakiconsole/DbgMenu_SetCallback.c"),
             Object(Matching, "game/fn_80245700.c"),
             Object(Matching, "game/fn_8023D2B4.c"),
             Object(Matching, "game/fn_80230400.c"),

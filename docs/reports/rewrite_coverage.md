@@ -54,7 +54,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_801D7610 (game/fn_801D7610) | 99.94 | r0/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | Update__10clRBBubbleFv (game/objview/fn_8018DAD0) | 99.94 | saved/reg_only/const | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `literal-vs-extern` |
 | result_screen_update (game/resultscene/resultscene_nm1) | 99.93 | saved/reg+other/load | create_after temp | `lifetime-block-reuse`*, `real-definition-type`, `temp-to-local`* |
-| fn_8017F538 (game/miyazakiconsole/fn_8017F538) | 99.92 | saved/reg_only/other | create_after temp | `lifetime-block-reuse`*, `decl-order`*, `inline-boundary` |
+| clMiyazaki_MenuCallback (game/miyazakiconsole/fn_8017F538) | 99.92 | saved/reg_only/other | create_after temp | `lifetime-block-reuse`*, `decl-order`*, `inline-boundary` |
 | CardData_InitDefaults (game/CardData_InitDefaults) | 99.92 | r0/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | clFlowCourse_Update (game/clFlowCourse_Update) | 99.91 | volatile/reg_only/load | - | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | fn_801EE36C (game/fn_801EE36C) | 99.91 | fpr/reg_only/load | create_before ? | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |

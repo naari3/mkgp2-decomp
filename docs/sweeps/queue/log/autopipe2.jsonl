@@ -27,7 +27,7 @@
 {"t": "2026-11-08T07:26:06.053757Z", "who": "autopipe2", "op": "add", "id": "N85f6b9", "text": "fn_801F43F8 | game/NamCamFlow | 99.75 | autopipe"}
 {"t": "2026-11-08T07:26:06.054679Z", "who": "autopipe2", "op": "take", "id": "N85f6b9"}
 {"t": "2026-11-08T07:33:12.982030Z", "who": "autopipe2", "op": "park", "id": "N85f6b9", "note": "autopipe: pragma/decl best 38 (base 38, GC/1.3.2 -), perm best 12"}
-{"t": "2026-11-08T07:34:51.536078Z", "who": "autopipe2", "op": "add", "id": "Ndaa7d7", "text": "fn_8017F538 | game/miyazakiconsole/fn_8017F538 | 99.89 | autopipe"}
+{"t": "2026-11-08T07:34:51.536078Z", "who": "autopipe2", "op": "add", "id": "Ndaa7d7", "text": "clMiyazaki_MenuCallback | game/miyazakiconsole/fn_8017F538 | 99.89 | autopipe"}
 {"t": "2026-11-08T07:34:51.536907Z", "who": "autopipe2", "op": "take", "id": "Ndaa7d7"}
 {"t": "2026-11-08T07:41:31.206489Z", "who": "autopipe2", "op": "park", "id": "Ndaa7d7", "note": "autopipe: pragma/decl best 11 (base 11, GC/1.3.2 -), perm best 7"}
 {"t": "2026-11-08T07:43:09.239796Z", "who": "autopipe2", "op": "take", "id": "Q205"}
