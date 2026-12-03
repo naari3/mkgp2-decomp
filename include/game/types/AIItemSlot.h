@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_AIITEMSLOT_H
 #define GAME_TYPES_AIITEMSLOT_H
 
-/* One CPU kart's shared state (lbl_806792D8[8]): where the AI put it, and
+/* One CPU kart's shared state (g_aiItemSlots[8]): where the AI put it, and
  * the item it was handed / uses on whom. The VS host copies it into the
  * ring buffer (CommCpuSlot) and the clients copy it back. */
 typedef struct AIItemSlot AIItemSlot;

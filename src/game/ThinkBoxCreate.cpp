@@ -846,7 +846,7 @@ virtual void Think(int kart);
 extern "C"{
 extern int g_cupId;
 extern int g_roundIndex;
-extern AIItemSlot lbl_806792D8[8];
+extern AIItemSlot g_aiItemSlots[8];
 extern const float lbl_806DA3E0;
 extern const float lbl_806DA3E4;
 void *GetEnemyParam(void);
@@ -1480,8 +1480,8 @@ KartController_SetTargetSpeed(ctrl, speed, speed);
 self->Think(kart);
 }
 AIItemSlot_SetPosition(kart, AI_GetPosition(ctrl));
-lbl_806792D8[kart].speed = fn_801E6CFC(ctrl);
-lbl_806792D8[kart].accel = AI_GetMatrixYaw(ctrl);
+g_aiItemSlots[kart].speed = fn_801E6CFC(ctrl);
+g_aiItemSlots[kart].accel = AI_GetMatrixYaw(ctrl);
 KartController_TimedUpdate(ctrl);
 int item = -1;
 if (AI_HasItemBoxHit(ctrl)) {
@@ -1762,8 +1762,8 @@ KartController_SetTargetSpeed(ctrl, speed, speed);
 self->Think(kart);
 }
 AI_SetPosition(ctrl, AIItemSlot_GetEntry(kart));
-AI_SetYaw(ctrl, lbl_806792D8[kart].speed);
-AI_SetMatrixYaw(ctrl, lbl_806792D8[kart].accel);
+AI_SetYaw(ctrl, g_aiItemSlots[kart].speed);
+AI_SetMatrixYaw(ctrl, g_aiItemSlots[kart].accel);
 KartController_TimedUpdate(ctrl);
 target = AIItemSlot_GetGrantedItem(kart);
 if (target != -1) {

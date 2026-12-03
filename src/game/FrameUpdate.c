@@ -82,7 +82,7 @@ void FrameUpdate(void)
         }
     }
     if (lbl_806D1114 > 0) --lbl_806D1114;
-    ++lbl_806D1110;
+    ++g_frameCounter;
 }
 #pragma pop
 

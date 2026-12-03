@@ -41,7 +41,7 @@ extern "C" void GameBoot_Init() {
     OperationClockState_StartTick(&g_operationClock);
     lbl_806CEF68 = 1; lbl_806CEF69 = 0;
     lbl_806D1124 = 0; g_backupAvailable = 1;
-    lbl_806D1114 = 0x708; lbl_806D1110 = 0;
+    lbl_806D1114 = 0x708; g_frameCounter = 0;
     Backup_LoadFromMemoryOrInit();
     if (g_backupAvailable && g_backupBusy == 0) ClearBootStats();
     SnapshotBootBackup();
