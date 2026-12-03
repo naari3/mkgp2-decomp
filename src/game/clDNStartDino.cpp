@@ -95,7 +95,7 @@ void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXMultVecSR(Mtx m, Vec3f *src, Vec3f *dst);
 unsigned char IsRaceStarted(void);
 void *GetCourseScene3D(void);
-void CObj_LoadProjMatrix(void *cobj, Vec3f *pos);
+void CObj_GetEyePosition(void *cobj, Vec3f *pos);
 unsigned char Cull_SphereVisible(Vec3f *pos, float radius);
 int SoundMgr_SetPos(int id, Vec3f *pos);
 int SoundMgr_Stop(int id);
@@ -2246,7 +2246,7 @@ void clDNStartDino::Update() {
     hideFire = 1;
     hideGate = 1;
     if (g_cupId >= 9) {
-        CObj_LoadProjMatrix(GetCourseScene3D(), &eye9);
+        CObj_GetEyePosition(GetCourseScene3D(), &eye9);
         float z = eye9.z;
         hideGate = 0;
         hideFire = 0;
@@ -2260,7 +2260,7 @@ void clDNStartDino::Update() {
             fireR = ResolveJointByName(gate, "DNA_FIRE_R_1_joint");
         }
     } else {
-        CObj_LoadProjMatrix(GetCourseScene3D(), &eye);
+        CObj_GetEyePosition(GetCourseScene3D(), &eye);
         if (eye.x >= lbl_803DA13C[0] && eye.x <= lbl_803DA13C[2]) {
             if (eye.z >= lbl_803DA13C[1] && eye.z <= lbl_803DA13C[3]) {
                 hideFire = 0;

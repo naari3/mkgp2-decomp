@@ -58,7 +58,7 @@ void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 void Object_SetColorAlphaOnly(clNormal3D *model, float alpha, int idx);
 void GXChannel_PushTransform(GXChannel *ch, Mtx m);
 void *GetCourseScene3D(void);
-void CObj_LoadProjMatrix(void *, Vec3 *);
+void CObj_GetEyePosition(void *, Vec3 *);
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 float PSVECSquareMag(const Vec3 *);
 float LUT_Sin12Bit(float);
@@ -197,7 +197,7 @@ void clRBBubble::Update() {
     if (!o->count) return;
     camera=GetCourseScene3D();
     if (!camera) return;
-    CObj_LoadProjMatrix(camera,&eye);
+    CObj_GetEyePosition(camera,&eye);
     nearest=origin;
     best=lbl_806D93F8;
     zero=lbl_806D93F0;

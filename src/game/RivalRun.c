@@ -719,8 +719,8 @@ C_REGION_BEGIN
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void CObj_ApplyScissor(void *, void *);
-extern void CObj_LoadProjMatrix(void *, void *);
+extern void CObj_GetInterest(void *, void *);
+extern void CObj_GetEyePosition(void *, void *);
 extern void CarObject_ApplyInput(void *car, float steer, float accel, float brake, unsigned char started);
 extern void CarObject_FrameUpdate(void *car, int flag);
 extern void *CarObject_GetRenderObj(void *car);
@@ -837,8 +837,8 @@ int clCGameRB::Update()
     PathManager_UpdateAll(participants);
     LakituStart_UpdateCountdown(lakitu);
     CourseEnvironment_UpdateAndCullZones_Timed(environment);
-    CObj_LoadProjMatrix(scene, RivalRun_Update_bss_80677CA0);
-    CObj_ApplyScissor(scene, RivalRun_Update_bss_80677CAC);
+    CObj_GetEyePosition(scene, RivalRun_Update_bss_80677CA0);
+    CObj_GetInterest(scene, RivalRun_Update_bss_80677CAC);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(*(RRVec3 *)RivalRun_Update_bss_80677CA0, *(RRVec3 *)RivalRun_Update_bss_80677CAC);
     if (IsRaceStarted() && finished == 0 && *(float *)&g_raceTimeRemaining >= 0.0f) {

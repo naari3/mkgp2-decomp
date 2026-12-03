@@ -704,8 +704,8 @@ void Jyugemu_ReverseFlag_Tick(void *flag);
 void LapBannerScene_UpdateAndDriveAnim(void *banner);
 void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
 int Race_CompareKartProgress(void *path, int a, int b);
-void CObj_LoadProjMatrix(void *scene, VsVec *v);
-void CObj_ApplyScissor(void *scene, VsVec *v);
+void CObj_GetEyePosition(void *scene, VsVec *v);
+void CObj_GetInterest(void *scene, VsVec *v);
 void ItemObjectManager_Update(void);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(VsVec a, VsVec b);
@@ -1196,8 +1196,8 @@ int clGameBattle::Update()
         }
     }
 
-    CObj_LoadProjMatrix(scene, &s_vsProj);
-    CObj_ApplyScissor(scene, &s_vsScissor);
+    CObj_GetEyePosition(scene, &s_vsProj);
+    CObj_GetInterest(scene, &s_vsScissor);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(s_vsProj, s_vsScissor);
 

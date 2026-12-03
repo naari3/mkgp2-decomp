@@ -87,7 +87,7 @@ extern const float lbl_806D8C54, lbl_806D8C58, lbl_806D8C5C, lbl_806D8C60;
 extern const float lbl_806D8C64, lbl_806D8C68, lbl_806D8C6C, lbl_806D8C70;
 float LUT_Sin12Bit(float);
 void *GetCourseScene3D();
-void CObj_LoadProjMatrix(void *, Vec3f *);
+void CObj_GetEyePosition(void *, Vec3f *);
 unsigned char SoundMgr_PlaySE(int);
 
 void MapEffectFA_Update(MapEffectFA *self) {
@@ -145,7 +145,7 @@ void MapEffectFA_Update(MapEffectFA *self) {
     Vec3f delta = EffectFA_Update_rodata_8036E048;
     if (scene) {
         Vec3f camera;
-        CObj_LoadProjMatrix(scene, &camera);
+        CObj_GetEyePosition(scene, &camera);
         Vec3_Subtract(&camera, &self->position, &delta);
         self->yaw = atan2(delta.x, delta.z);
     }

@@ -7,7 +7,7 @@
 #include "game/types/SwitchList.h"
 extern "C" {
 void *GetCourseScene3D();
-void CObj_LoadProjMatrix(void *, Vec3f *);
+void CObj_GetEyePosition(void *, Vec3f *);
 unsigned char Cull_SphereInFrustum(Vec3f *, float);
 float PSVECSquareMag(const Vec3f *);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
@@ -19,7 +19,7 @@ void DistanceSwitchList_Update(SwitchList *self) {
         if (lbl_806D8E98 != entry->radius) {
             if (Cull_SphereInFrustum(&entry->center, entry->radius)) {
                 Vec3f pos;
-                CObj_LoadProjMatrix(GetCourseScene3D(), &pos);
+                CObj_GetEyePosition(GetCourseScene3D(), &pos);
                 Vec3_Subtract(&entry->center, &pos, &pos);
                 if (PSVECSquareMag(&pos) > entry->distanceSquared) {
                     HSD_JObjClearFlags(entry->lowDetail, 0x10);

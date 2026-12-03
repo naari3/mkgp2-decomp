@@ -175,8 +175,8 @@ int clCGameDemoDK::Update() {
         RenderObj_UseItem(driver, 0, 0);
         ((KartDriver *)driver)->itemResult = -1;
     }
-    CObj_LoadProjMatrix(scene, &eye);
-    CObj_ApplyScissor(scene, &target);
+    CObj_GetEyePosition(scene, &eye);
+    CObj_GetInterest(scene, &target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
     if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400)) {

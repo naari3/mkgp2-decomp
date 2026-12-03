@@ -144,13 +144,13 @@ extern void HSD_CObjGetEyePosition(CObjSDKCameraView *, void *output);
 extern float *HSD_CObjGetInvViewingMtxPtr(CObjSDKCameraView *);
 extern float *HSD_CObjGetViewingMtxPtr(CObjSDKCameraView *);
 
-int CObj_ApplyScissor(CObjCachedView *self, void *output) {
+int CObj_GetInterest(CObjCachedView *self, void *output) {
     if (self->ready == 0) return 0;
     HSD_CObjGetInterest(self->camera, output);
     return 1;
 }
 
-int CObj_LoadProjMatrix(CObjCachedView *self, void *output) {
+int CObj_GetEyePosition(CObjCachedView *self, void *output) {
     if (self->ready == 0) return 0;
     HSD_CObjGetEyePosition(self->camera, output);
     return 1;

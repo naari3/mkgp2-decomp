@@ -16,7 +16,7 @@ extern const float ShadowBillboard_LerpMtx4x4_rodata_802EE4CC[];
 float Saturate_Double(float v, float lo, float hi);
 void Mtx34_Orthonormalize(float *mtx);
 void *GetCourseScene3D(void);
-void CObj_LoadProjMatrix(void *scene, Vec3f *out);
+void CObj_GetEyePosition(void *scene, Vec3f *out);
 
 void ShadowBillboard_SetField0xA4(ShadowBillboard *sb, float value)
 {

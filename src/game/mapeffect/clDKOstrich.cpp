@@ -30,7 +30,7 @@ void *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(void *);
 float LUT_CosineDeg(float);
 void *GetCourseScene3D();
-void CObj_LoadProjMatrix(void *, Vec3f *);
+void CObj_GetEyePosition(void *, Vec3f *);
 float *CObj_GetViewMatrix_Cached(void *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
@@ -160,7 +160,7 @@ void clDKOstrich::Update() {
                 void *cam = GetCourseScene3D();
                 if (cam) {
                     Vec3f p, dir;
-                    CObj_LoadProjMatrix(cam, &p);
+                    CObj_GetEyePosition(cam, &p);
                     Vec3_Subtract(&d->start, &p, &p);
                     dir.x = CObj_GetViewMatrix_Cached(cam)[2];
                     dir.y = CObj_GetViewMatrix_Cached(cam)[6];

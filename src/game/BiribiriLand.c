@@ -211,8 +211,8 @@ typedef struct BiribiriCoinRank {
 typedef float BiribiriMtx[3][4];
 
 extern "C" {
-void CObj_ApplyScissor(void *scene, Vec *v);
-void CObj_LoadProjMatrix(void *scene, Vec *v);
+void CObj_GetInterest(void *scene, Vec *v);
+void CObj_GetEyePosition(void *scene, Vec *v);
 void CarObject_ApplyInput(void *car, float steering, float accelerator, float brake, unsigned char started);
 float CarObject_CalcSpeedRatio(void *car);
 void CarObject_FrameUpdate(void *car, int arg);
@@ -391,8 +391,8 @@ int clCGamePC::Update()
             KartMovement_ResetOnGoal(CarObject_GetRenderObj(self->car));
         }
     }
-    CObj_LoadProjMatrix(self->scene, &g_biribiriCamEye);
-    CObj_ApplyScissor(self->scene, &g_biribiriCamInterest);
+    CObj_GetEyePosition(self->scene, &g_biribiriCamEye);
+    CObj_GetInterest(self->scene, &g_biribiriCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_biribiriCamEye, g_biribiriCamInterest);
     if (IsRaceStarted() && self->finished == 0 && g_raceTimeRemaining >= 0.0f) {
@@ -474,7 +474,7 @@ void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
     unsigned int i;
 
     if (GetCourseScene3D() != 0) {
-        CObj_LoadProjMatrix(GetCourseScene3D(), &camera);
+        CObj_GetEyePosition(GetCourseScene3D(), &camera);
     }
     for (i = 0; i < 9; i++) {
         float lift;

@@ -234,8 +234,8 @@ void HSD_TObjSetReflectionOffset(float u, float v);
 void HSD_TObjClearReflectionOffset(void);
 extern const float lbl_806D7F58[2];
 float BuildOrientationFromYaw(float yaw);
-void CObj_ApplyScissor(void *cam, void *out);
-void CObj_LoadProjMatrix(void *cam, void *out);
+void CObj_GetInterest(void *cam, void *out);
+void CObj_GetEyePosition(void *cam, void *out);
 unsigned char ClSound_PlayBgmStream(int id, int a);
 unsigned char ClStream_IsActive(int h);
 int ClStream_PlayMono(void *path, int a, int b);
@@ -2180,8 +2180,8 @@ inline void clCSPartsExplain::Update() {
     {
         VfxVec eye;
         VfxVec target;
-        CObj_LoadProjMatrix(this->cam, &eye);
-        CObj_ApplyScissor(this->cam, &target);
+        CObj_GetEyePosition(this->cam, &eye);
+        CObj_GetInterest(this->cam, &target);
         ItemObjectManager_Update();
         VfxSlotMgr_Update(eye, target);
     }
@@ -2523,8 +2523,8 @@ inline void clCSPartsSales::Update() {
     {
         VfxVec eye;
         VfxVec target;
-        CObj_LoadProjMatrix(this->cam, &eye);
-        CObj_ApplyScissor(this->cam, &target);
+        CObj_GetEyePosition(this->cam, &eye);
+        CObj_GetInterest(this->cam, &target);
         ItemObjectManager_Update();
         VfxSlotMgr_Update(eye, target);
     }
@@ -3255,7 +3255,7 @@ void clCSPartsSales2::Update() {
         }
         SetCourseScene3D(this->objs[this->mode]);
         if (this->objs[this->mode] != 0 && this->camera != 0) {
-            CObj_ApplyScissor(this->objs[this->mode], &scissor);
+            CObj_GetInterest(this->objs[this->mode], &scissor);
             SceneRender_SetViewportRect(this->camera, scissor.x, scissor.y, scissor.z, 0.0f, 1.0f, 0.0f);
         }
     }
@@ -3410,8 +3410,8 @@ void clCSPartsSales2::Update() {
         VfxVec eye = *(const VfxVec *)&lbl_80367350;
         VfxVec target = *(const VfxVec *)&lbl_8036735C;
         if (this->objs[this->mode] != 0) {
-            CObj_LoadProjMatrix(this->objs[this->mode], &eye);
-            CObj_ApplyScissor(this->objs[this->mode], &target);
+            CObj_GetEyePosition(this->objs[this->mode], &eye);
+            CObj_GetInterest(this->objs[this->mode], &target);
         }
         ItemObjectManager_Update();
         VfxSlotMgr_Update(eye, target);

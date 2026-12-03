@@ -18,8 +18,8 @@ void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void clNormal3D_Exec(void *);
 void Object_DriveAnimMatrix(void *);
 void *GetCourseScene3D(void);
-void CObj_LoadProjMatrix(void *, Vec3 *);
-void CObj_ApplyScissor(void *, Vec3 *);
+void CObj_GetEyePosition(void *, Vec3 *);
+void CObj_GetInterest(void *, Vec3 *);
 void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 void Vec3_Normalize(Vec3 *, Vec3 *);
 double sin(double);
@@ -140,8 +140,8 @@ int JyugemuReverseFlag::Tick() {
     SetZ(Archive_GetRootJObj(this->model), matrix[2][3]);
     camera = GetCourseScene3D();
     if (camera) {
-        CObj_LoadProjMatrix(camera, &eye);
-        CObj_ApplyScissor(camera, &target);
+        CObj_GetEyePosition(camera, &eye);
+        CObj_GetInterest(camera, &target);
         Vec3_Subtract(&target, &eye, &direction);
         direction.y = lbl_806D307C;
         Vec3_Normalize(&direction, &direction);

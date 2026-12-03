@@ -47,8 +47,8 @@ extern void Object_RenderJObjTree(void *, int);
 extern void *KartDriver_GetKartRootMtx(void *);
 extern void *Archive_GetRootJObj(void *);
 extern void *GetCourseScene3D(void);
-extern void CObj_LoadProjMatrix(void *, Vec3 *);
-extern void CObj_ApplyScissor(void *, Vec3 *);
+extern void CObj_GetEyePosition(void *, Vec3 *);
+extern void CObj_GetInterest(void *, Vec3 *);
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern double atan2(double, double);
@@ -183,8 +183,8 @@ int LapBannerScene_UpdateAndDriveAnim(LapBannerScene *self) {
 
     cobj = GetCourseScene3D();
     if (cobj != 0) {
-        CObj_LoadProjMatrix(cobj, &eye);
-        CObj_ApplyScissor(cobj, &at);
+        CObj_GetEyePosition(cobj, &eye);
+        CObj_GetInterest(cobj, &at);
         Vec3_Subtract(&at, &eye, &dir);
         dir.y = lbl_806D3250;
         Vec3_Normalize(&dir, &dir);

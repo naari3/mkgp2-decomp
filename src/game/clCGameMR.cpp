@@ -115,8 +115,8 @@ extern const unsigned int lbl_806DC190;
 extern const unsigned int lbl_806DC1B0;
 extern const unsigned int lbl_806DC1B8;
 extern const Vec3 SuikaBall_Render_rodata_803579F4[4][2];
-extern void CObj_ApplyScissor(void *cobj, Vec3 *v);
-extern void CObj_LoadProjMatrix(void *cobj, Vec3 *v);
+extern void CObj_GetInterest(void *cobj, Vec3 *v);
+extern void CObj_GetEyePosition(void *cobj, Vec3 *v);
 extern void CarObject_ApplyInput(void *car, float steer, float accel, float brake, unsigned char started);
 extern float CarObject_CalcSpeedRatio(void *car);
 extern void CarObject_FrameUpdate(void *car, int flag);
@@ -1159,8 +1159,8 @@ int clCGameMR::Update()
         clNormal3D_Exec(slot->objB);
     }
     self->m60->Update();
-    CObj_LoadProjMatrix(self->scene, &g_suikaCamEye);
-    CObj_ApplyScissor(self->scene, &g_suikaCamInterest);
+    CObj_GetEyePosition(self->scene, &g_suikaCamEye);
+    CObj_GetInterest(self->scene, &g_suikaCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_suikaCamEye, g_suikaCamInterest);
     if (IsRaceStarted() && self->finished == 0 && g_raceTimeRemaining >= 0.0f) {
