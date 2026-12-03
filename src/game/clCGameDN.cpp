@@ -243,41 +243,8 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
 
 
 #include "game/types/VObj.h"
-struct HsdObj;
+#include "game/types/HsdObj.h"
 
-
-
-struct HsdClassInfo {
-    char pad[0x30];
-    void (*release)(struct HsdObj *o);
-    void (*destroy)(struct HsdObj *o);
-};
-
-struct HsdObj {
-    HsdClassInfo *info;
-    unsigned short ref;
-};
-struct HSD_LObj : HsdObj {};
-
-static inline int RefDec(HsdObj *o) {
-    int ret = o->ref == (unsigned short)-1;
-    if (ret) {
-        return ret;
-    }
-    return o->ref-- == 0;
-}
-
-static inline void ObjUnref(HsdObj *o) {
-    if (o == 0) {
-        return;
-    }
-    if (RefDec(o)) {
-        if (o != 0) {
-            o->info->release(o);
-            o->info->destroy(o);
-        }
-    }
-}
 
 extern "C" {
 extern void *g_raceCamera;

@@ -13,6 +13,8 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 #include "game/types/Vec3.h"
+#define RESCTRL_EXTERN_DTOR
+#include "game/types/ResCtrl.h"
 #include "game/types/LNode.h"
 #include "game/types/Trail.h"
 #include "game/types/Shot.h"
@@ -35,17 +37,7 @@ struct VObj {
 };
 
 
-struct HsdClassInfo {
-    char pad[0x30];
-    void (*release)(struct HsdObj *o);
-    void (*destroy)(struct HsdObj *o);
-};
-
-struct HsdObj {
-    HsdClassInfo *info;
-    unsigned short ref;
-};
-struct HSD_LObj : HsdObj {};
+#include "game/types/HsdObj.h"
 
 
 
@@ -329,19 +321,34 @@ struct NkRender { char pad[0x290]; int x290; float x294; };
 struct NkJObj { char pad[0x14]; unsigned int flags; char pad18[0x2C]; float mtx[3][4]; };
 struct NkModel { char pad[0x18]; void *model; };
 struct NkSlot { char pad[0x18]; NkModel *obj; };
-struct NkIcon {
-    int id;
-    char pad4[0xC];
-    unsigned char x10;
-    char pad11[3];
-    float x14, x18, x1C;
-    char pad20[0x38];
-    void Set(float x, float y) { x10 = 1; x14 = x; x18 = y; x1C = lbl_806D7058; }
-};
-struct NkIcons {
-    NkIcon icons[8];
+struct IconSet {
+    ResCtrl icons[8];
     unsigned char exiting;
     float slide;
+    IconSet(int count, const IconPos *pos) {
+        PreloadResource(0x14B9);
+        PreloadResource(0x14C4);
+        PreloadResource(0x14BA);
+        icons[0].resId = 0x14B9;
+        icons[1].resId = 0x14C7;
+        icons[2].resId = 0x14C5;
+        icons[3].resId = 0x1ECD;
+        icons[4].resId = 0x14BA;
+        icons[5].resId = 0x14C4;
+        icons[6].resId = count / 10 + 0x14BA;
+        icons[7].resId = count % 10 + 0x14BA;
+        icons[5].scaleX = lbl_806D7068;
+        icons[5].scaleY = lbl_806D7068;
+        icons[6].scaleX = lbl_806D70C0;
+        icons[6].scaleY = lbl_806D70C0;
+        icons[7].scaleX = lbl_806D70C0;
+        icons[7].scaleY = lbl_806D70C0;
+        for (int i = 0; i < 8; i++) {
+            icons[i].Show(pos[i].x, pos[i].y, lbl_806D7058);
+        }
+        exiting = 0;
+        slide = lbl_806D7070;
+    }
 };
 struct NkShot {
     int active;
@@ -394,7 +401,7 @@ void HSD_JObjSetupMatrixSub(NkJObj *);
 void NokoNoko_UpdateAll();
 int NokoNoko_CountDefeated();
 int Clamp_Int(int, int, int);
-void ResCtrl_Clear(NkIcon *);
+void ResCtrl_Clear(ResCtrl *);
 void NokoNoko_StopAllAlive();
 unsigned char NokoNoko_FindNearest(NkVec *pos, NkVec *out);
 void Vec3_Subtract(NkVec *a, NkVec *b, NkVec *out);
@@ -416,7 +423,7 @@ void fn_80253EBC(void *, float);
 float KartItem_GetCurrentSpeedWithBonus(void *);
 void fn_80253EC0(void *, float);
 void HUD_FrameUpdate(void *);
-void SpriteHandle_DrawOnce(NkIcon *, int);
+void SpriteHandle_DrawOnce(ResCtrl *, int);
 void TransitionEffect_Tick(void *);
 int *NokoNokoChallenge_GetCoinDivisor();
 void SetCoinCount(int);
@@ -506,25 +513,25 @@ static inline void NkCheckHit(clCGameDK *self, NkVec *pos, float radius, NkVec &
     }
 }
 
-static inline void NkSetCounter(NkIcons *icons, int shown) {
+static inline void NkSetCounter(IconSet *icons, int shown) {
     if (shown > 99) shown = 99;
     int ones = shown % 10;
     int tens = (shown - ones) / 10;
     ResCtrl_Clear(&icons->icons[3]);
     ResCtrl_Clear(&icons->icons[4]);
-    icons->icons[3].id = tens != 0 ? tens + 0x14BA : 0x1ECD;
-    icons->icons[4].id = ones + 0x14BA;
-    icons->icons[3].Set(s_iconPos[3].x, s_iconPos[3].y);
-    icons->icons[4].Set(s_iconPos[4].x, s_iconPos[4].y);
+    icons->icons[3].resId = tens != 0 ? tens + 0x14BA : 0x1ECD;
+    icons->icons[4].resId = ones + 0x14BA;
+    icons->icons[3].Show(s_iconPos[3].x, s_iconPos[3].y, lbl_806D7058);
+    icons->icons[4].Show(s_iconPos[4].x, s_iconPos[4].y, lbl_806D7058);
 }
 
-static inline void NkUpdateIcons(NkIcons *icons) {
+static inline void NkUpdateIcons(IconSet *icons) {
     int i;
     if (icons->exiting != 0) {
         if (icons->slide >= lbl_806D7058) goto done;
         icons->slide += lbl_806D706C;
         for (i = 0; i < 8; i++) {
-            icons->icons[i].Set(lbl_806D70A8 * icons->slide + s_iconPos[i].x, s_iconPos[i].y);
+            icons->icons[i].Show(lbl_806D70A8 * icons->slide + s_iconPos[i].x, s_iconPos[i].y, lbl_806D7058);
         }
     }
     for (i = 0; i < 8; i++) {
@@ -547,27 +554,6 @@ static const char s_lakituFile[20] = "jyugemu_start.dat";
 static const char s_coinFile[16] = "mario_coin.dat";
 static const char s_kiraFile[16] = "k_kira13.dat";
 
-static inline int RefDec(HsdObj *o)
-{
-    int ret = o->ref == (unsigned short)-1;
-    if (ret) {
-        return ret;
-    }
-    return o->ref-- == 0;
-}
-
-static inline void ObjUnref(HsdObj *o)
-{
-    if (o == 0) {
-        return;
-    }
-    if (RefDec(o)) {
-        if (o != 0) {
-            o->info->release(o);
-            o->info->destroy(o);
-        }
-    }
-}
 
 
 
@@ -596,50 +582,7 @@ struct MapWaterEffect : clMapEffectParts { virtual ~MapWaterEffect(); char data[
 #include "game/types/WeatherSystem.h"
 #include "game/types/clNormal3D.h"
 
-struct ResCtrl {
-    int id;
-    char pad4[0xC];
-    unsigned char x10;
-    char pad11[3];
-    float x14, x18, x1C;
-    char pad20[0xC];
-    float x2C, x30;
-    char pad34[0x24];
-    ResCtrl();
-    void Set(float x, float y) { x10 = 1; x14 = x; x18 = y; x1C = lbl_806D7058; }
-    ~ResCtrl();
-};
 
-
-struct IconSet {
-    ResCtrl icons[8];
-    unsigned char x2C0;
-    float x2C4;
-    IconSet(int count, const IconPos *pos) {
-        PreloadResource(0x14B9);
-        PreloadResource(0x14C4);
-        PreloadResource(0x14BA);
-        icons[0].id = 0x14B9;
-        icons[1].id = 0x14C7;
-        icons[2].id = 0x14C5;
-        icons[3].id = 0x1ECD;
-        icons[4].id = 0x14BA;
-        icons[5].id = 0x14C4;
-        icons[6].id = count / 10 + 0x14BA;
-        icons[7].id = count % 10 + 0x14BA;
-        icons[5].x2C = lbl_806D7068;
-        icons[5].x30 = lbl_806D7068;
-        icons[6].x2C = lbl_806D70C0;
-        icons[6].x30 = lbl_806D70C0;
-        icons[7].x2C = lbl_806D70C0;
-        icons[7].x30 = lbl_806D70C0;
-        for (int i = 0; i < 8; i++) {
-            icons[i].Set(pos[i].x, pos[i].y);
-        }
-        x2C0 = 0;
-        x2C4 = lbl_806D7070;
-    }
-};
 
 struct ShotVec : Vec3 {
     void Zero() { x = y = z = lbl_806D7070; }
@@ -1000,7 +943,7 @@ int clCGameDK::Update()
     NokoNoko_UpdateAll();
     if (g_raceEnded != 1) {
         defeated = NokoNoko_CountDefeated();
-        NkSetCounter(((NkIcons *)icons), Clamp_Int(defeated, 0, count));
+        NkSetCounter(((IconSet *)icons), Clamp_Int(defeated, 0, count));
         if (defeated >= count) {
             NokoNoko_StopAllAlive();
             x36 = 1;
@@ -1058,7 +1001,7 @@ int clCGameDK::Update()
     fn_80253EBC(hud, lbl_806D70A4 * CarObject_CalcSpeedRatio(car));
     fn_80253EC0(hud, KartItem_GetCurrentSpeedWithBonus(car));
     HUD_FrameUpdate(hud);
-    NkUpdateIcons(((NkIcons *)icons));
+    NkUpdateIcons(((IconSet *)icons));
     TransitionEffect_Tick(SINGLETON_INSTANCE(lbl_806D109C));
     if (g_raceEnded == 1) {
         if (x38 > 0) {
@@ -1077,11 +1020,11 @@ int clCGameDK::Update()
                 }
                 if (x36 != 0) {
                     HudManager_ShowChallengeResult(hud, 1, NokoNokoChallenge_CalcResultText(this, 1, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
-                    ((NkIcons *)icons)->exiting = 1;
+                    ((IconSet *)icons)->exiting = 1;
                     KartMovement_ResetOnGoal(CarObject_GetRenderObj(car));
                 } else {
                     HudManager_ShowChallengeResult(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
-                    ((NkIcons *)icons)->exiting = 1;
+                    ((IconSet *)icons)->exiting = 1;
                     KartMovement_ResetOnTimeout(CarObject_GetRenderObj(car));
                 }
                 NokoNokoChallenge_SaveResult(this, coins, x36);

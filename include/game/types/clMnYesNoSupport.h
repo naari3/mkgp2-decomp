@@ -20,18 +20,7 @@ static inline InputState *GetInput() {
 }
 
 
-template <class T> struct VHolder {
-    T *p;
-    VHolder() : p(0) {}
-    VHolder(T *q) : p(q) {}
-    ~VHolder() throw() { delete p; }
-    void Reset(T *q) throw() {
-        if (p != q) {
-            delete p;
-            p = q;
-        }
-    }
-};
+#include "game/types/VHolder.h"
 
 #include "game/types/clMnTaskInterface.h"
 
@@ -46,60 +35,9 @@ int CreditMgr_GetCoinCount(int slot, int mode);
 }
 
 
-struct ListNode {
-    ListNode *prev;
-    ListNode *next;
-    clMnTaskInterface *task;
-};
+#include "game/types/FlowSceneList.h"
 
-struct ListIter {
-    ListNode *node;
-    ListIter() {}
-    ListIter(ListNode *n) : node(n) {}
-    ListIter &operator=(const ListIter &o) {
-        node = o.node;
-        return *this;
-    }
-};
-
-
-struct DoublyLinkedList {
-    int count;
-    ListNode *last;
-    ListNode *first;
-    DoublyLinkedList();
-    ListIter Erase(ListIter it);
-    ListNode *End() { return (ListNode *)&last; }
-};
-
-struct FlowSceneList {
-    virtual ~FlowSceneList();
-    virtual void Update();
-    virtual void Draw();
-    DoublyLinkedList entries;
-    FlowSceneList() {}
-};
-
-struct clMnTaskManager : FlowSceneList {
-    clMnTaskManager() {}
-#ifdef CLMNTASKMANAGER_EXTERNAL_VTABLE
-    virtual void _key2();
-#endif
-    virtual void Update();
-    virtual void Draw();
-#ifndef CLMNTASKMANAGER_EXTERNAL_VTABLE
-    virtual void _key2();
-#endif
-    void Sort();
-    void Kill(unsigned int id);
-    ListIter Remove(ListIter it) { return entries.Erase(it); }
-};
-
-extern "C" {
-clMnTaskInterface *MnTaskManager_Find(FlowSceneList *list, int id);
-void MnTaskManager_Add(FlowSceneList *list, clMnTaskInterface *task, int mode);
-void MnTaskManager_KillAll(FlowSceneList *list);
-}
+#include "game/types/clMnTaskManager.h"
 
 
 #include "game/types/clCounters.h"
