@@ -154,15 +154,7 @@ struct DrawMan {
     virtual ~DrawMan();
 };
 
-struct InputPlayer {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual unsigned char Pressed(int mask);
-};
+#include "game/types/InputPlayer.h"
 
 extern "C" {
 extern DrawMan *g_drawManager;

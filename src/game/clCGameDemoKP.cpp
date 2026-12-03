@@ -438,7 +438,7 @@ int clCGameDemoKP::Update() {
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
     DemoVfx_Update(vfx);
-    if (InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x400)) {
+    if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400)) {
         return 0xF;
     }
     return -2;

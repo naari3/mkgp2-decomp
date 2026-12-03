@@ -128,8 +128,8 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     int state = 0;
     unsigned char pressed = 0;
     if (GetInputState()) state = GetInputState()->dir;
-    if (InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x100) ||
-        InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x2000)) pressed = 1;
+    if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x100) ||
+        InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x2000)) pressed = 1;
     if (!clCSPartsYNWindow_TickTimer(s)) {
         clCSPartsYNWindow_SetCursor(s, 1);
     } else {

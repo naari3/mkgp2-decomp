@@ -4,17 +4,6 @@
 
 #include "game/Scene_80163C68Private.h"
 
-struct RecordedPlayer163 {
-    virtual void V08();
-    virtual void V0C();
-    virtual float Steering();
-    virtual void V14();
-    virtual float Pedal();
-    virtual float Brake();
-    virtual void V20();
-    virtual void V24();
-    virtual int Buttons(int);
-};
 struct Checkpoint163 { int pad0; float x, y, z; };
 struct ResultKart163 { char pad0[0x23c]; int position; };
 
