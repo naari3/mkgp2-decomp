@@ -248,16 +248,7 @@ typedef struct SceneJoint {
 
 #include "game/types/Vec3.h"
 
-typedef struct Particle {
-    float x;
-    float y;
-    int id;
-    int type;
-    unsigned char done;
-    unsigned char pad11[3];
-    unsigned char anim[0xE8];
-    int handle;
-} Particle;
+#include "game/types/DbgParticle.h"
 
 extern "C" {
 extern void ModelView_Draw(DbgModel *p);
@@ -1011,12 +1002,11 @@ extern "C" void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx)
     QuadVtx(x, y + h, lbl_806D5884, lbl_806D5880);
 }
 
-extern "C" Particle *DbgScene_AnimSlot_Init(Particle *e)
+Particle::Particle()
 {
-    AnimState_New(e->anim, 0);
-    Particle_Reset(e, 0);
-    e->handle = 0;
-    return e;
+    AnimState_New(anim, 0);
+    Particle_Reset(this, 0);
+    handle = 0;
 }
 
 extern "C" void DbgScene_PreloadResourceTree(ResNode *tree)

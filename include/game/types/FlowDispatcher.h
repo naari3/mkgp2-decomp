@@ -1,16 +1,30 @@
 #ifndef GAME_TYPES_FLOWDISPATCHER_H
 #define GAME_TYPES_FLOWDISPATCHER_H
 
-struct FlowObject;
+/*
+ * FlowDispatcher (0x38 bytes): runs the flow table, one FlowObject at a
+ * time, with the sequence menu as the fallback scene.
+ *
+ *   FlowDispatcher_Create   game/FlowDispatcher_ScopedTimer.c (ctor inline there)
+ *   FlowDispatcher_Dtor     game/FlowDispatcher_Dtor.cpp
+ *   Flow_TransitionTo, DebugOverlay_Dispatch, MainGameLoop
+ */
+#include "game/types/FlowEntry.h"
+#include "game/types/FlowObject.h"
 
-/* Merged from 1 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct FlowDispatcher FlowDispatcher;
 struct FlowDispatcher {
-    /* 0x000 */ unsigned char pad_000[0x8];
-    /* 0x008 */ struct FlowObject *current;
-    /* 0x00C */ unsigned char pad_00C[0x4];
-    /* 0x010 */ struct FlowObject *next;
+    FlowEntry *entries;     /* 0x00 */
+    int currentIndex;       /* 0x04 -4: the sequence menu */
+    FlowObject *current;    /* 0x08 */
+    int count;              /* 0x0C rows in entries */
+    FlowObject *menu;       /* 0x10 the sequence menu (clMenu, game/SeqMenuScene.c) */
+    int overlay;            /* 0x14 */
+    float average[3];       /* 0x18 */
+    float total[3];         /* 0x24 */
+    int frames;             /* 0x30 */
+    int cleanupTag;         /* 0x34 */
+    inline FlowDispatcher(FlowEntry *table, int start);
 };
 
 #endif /* GAME_TYPES_FLOWDISPATCHER_H */

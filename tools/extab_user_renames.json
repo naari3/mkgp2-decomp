@@ -2748,7 +2748,6 @@
     "@10": "@eti_8001F520"
   },
   "src/game/DbgScene_InitAnimSlotArray.cpp": {
-    "__ct__8ParticleFv": "DbgScene_AnimSlot_Init",
     "@2": "@etb_8000B0BC",
     "@3": "@eti_800236A8"
   },
