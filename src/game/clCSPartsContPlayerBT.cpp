@@ -9,15 +9,10 @@
  */
 #include "game/CSParts.h"
 
-struct AnimObj {
-    int x0;
-    int layer;
-    int pad_8;
-    float x, y;
-};
+#include "game/types/Sprite.h"
 
 struct SpriteAnim {
-    AnimObj *obj;
+    Sprite *obj;
     char pad04[0xCC - 0x4];
     SpriteAnim(int res);
     ~SpriteAnim();
@@ -29,9 +24,9 @@ unsigned char *PcbSyncTable_Ptr(void);
 int PcbSlot_GetCharIdByte(int slot);
 void SpriteAnimParamBlock_SetKey(SpriteAnim *s, int key, int value);
 void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnim *s, int key, int value);
-void SpriteAnim_SetFlag(AnimObj *o, int loop);
-void SpriteAnim_Draw(AnimObj *o);
-void Sprite_AdvanceAnim(AnimObj *o, float step);
+void SpriteAnim_SetFlag(Sprite *o, int loop);
+void SpriteAnim_Draw(Sprite *o);
+void Sprite_AdvanceAnim(Sprite *o, float step);
 void ReleaseResource(int res);
 int GetDisplayBufferIndex(void);
 }
@@ -226,7 +221,7 @@ clCSPartsContPlayerBT::clCSPartsContPlayerBT() {
     PreloadResource(0x1575);
     for (int i = 0; i < 4; i++) {
         icons[i] = new TeamIcon(i);
-        AnimObj *o = icons[i]->anim->obj;
+        Sprite *o = icons[i]->anim->obj;
         o->x = 143.0f * i + 105.0f;
         o->y = 387.0f;
     }

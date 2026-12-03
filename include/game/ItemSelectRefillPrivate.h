@@ -2,7 +2,7 @@
 #define GAME_ITEMSELECTREFILLPRIVATE_H
 #include "game/ItemSelectState.h"
 #include "game/types/PlayerData.h"
-#include "game/types/RefillSprite.h"
+#include "game/types/Sprite.h"
 #include "game/types/RefillGroup.h"
 struct RefillChoice {
     RefillGroup *groups[4];

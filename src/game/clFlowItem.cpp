@@ -26,7 +26,7 @@
 void *operator new(size_t);
 void operator delete(void *) throw();
 
-#include "game/types/RefillSprite.h"
+#include "game/types/Sprite.h"
 #include "game/types/RefillGroup.h"
 #include "game/types/RefillChoice.h"
 struct ItemGridState {
@@ -108,11 +108,11 @@ void SpriteHandle_SetActiveFlag(int, int);
 void SpriteHandle_SetCornerAlpha(int, int);
 void SpriteHandle_RecomputeCull(int);
 void SpriteHandle_Destroy(unsigned int);
-int Sprite_AdvanceAnim(RefillSprite *, float);
+int Sprite_AdvanceAnim(Sprite *, float);
 void SpriteHandle_SetPos(int, float, float);
 void ReleaseResource(int);
-void SpriteAnim_SetFlag(RefillSprite *, int);
-unsigned char SpriteAnim_Sample(RefillSprite *, int, void *);
+void SpriteAnim_SetFlag(Sprite *, int);
+unsigned char SpriteAnim_Sample(Sprite *, int, void *);
 unsigned char PlayerData_HasItem(PlayerData *, int, int);
 int isJapanese();
 void TexMgr_SetTexture(TextManager *, const char *, ...);
@@ -185,7 +185,7 @@ inline ItemGridState::~ItemGridState() {
 }
 
 static inline int ChoiceColumn(const RefillChoice *choice) { return choice->column; }
-static inline RefillSprite *GroupSprite(void *group) { return ((RefillGroup *)group)->sprite; }
+static inline Sprite *GroupSprite(void *group) { return ((RefillGroup *)group)->sprite; }
 static inline int RefillItem(int column, int row) {
     int character = g_characterId;
     if (character < 0) character = 0;
@@ -225,7 +225,7 @@ static inline void WaitChoice(RefillChoice *choice) {
         RefillChoice_MoveCursor(choice, 1);
     }
 }
-static inline void SetRefillPosition(RefillSprite *sprite, float x, float y) {
+static inline void SetRefillPosition(Sprite *sprite, float x, float y) {
     sprite->x = x;
     sprite->y = y;
 }
@@ -306,9 +306,9 @@ static inline unsigned int MakeCell(unsigned int resource,const float *y) {
  cell.scaleX=lbl_806DB910;cell.scaleY=lbl_806DB910;
  return SpriteHandle_CreateDefault(&cell,6);
 }
-static inline void PresentationScale(RefillSprite *sprite, float scale) {
-    sprite->sx = scale;
-    sprite->sy = scale;
+static inline void PresentationScale(Sprite *sprite, float scale) {
+    sprite->scaleX = scale;
+    sprite->scaleY = scale;
 }
 static inline void PresentationParams(ItemGridState *self) {
     if (self->groups[2]) {
@@ -625,7 +625,7 @@ extern "C" void RefillChoice_Update(RefillChoice *self) {
     xs = choiceX;
     for (i = 0; i < 4; ++i, cursor = (RefillChoice *)((char *)cursor + 4)) {
         if (cursor->groups[0]) {
-            RefillSprite *sprite = cursor->groups[0]->sprite;
+            Sprite *sprite = cursor->groups[0]->sprite;
             float y = ys[self->row];
             float x = xs[self->column];
             sprite->x = x;
@@ -735,8 +735,8 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
             PresentationScale(self->groups[self->selected + 1]->sprite, 1.0f);
             PresentationScale(self->groups[other + 1]->sprite, lbl_806DB964);
             PresentationParams(self);
-            if (self->selected == 0) self->groups[6]->sprite->field1c = 0.0f;
-            else self->groups[6]->sprite->field1c = lbl_806DB968 * ItemSelectState_data_806D0738;
+            if (self->selected == 0) self->groups[6]->sprite->rot = 0.0f;
+            else self->groups[6]->sprite->rot = lbl_806DB968 * ItemSelectState_data_806D0738;
         }
         if (self->selected == 0) {
             alpha -= 0.1f;
@@ -1004,7 +1004,7 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
                 int item = Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(playerData,
                     view->slots[self->slotIndex][2]), 0);
                 SpriteAnimParamBlock_SetAnimParamCached(self->groups[self->slotIndex + 3], 0x13b9, item);
-                RefillSprite *sprite = GroupSprite(self->groups[self->slotIndex + 3]);
+                Sprite *sprite = GroupSprite(self->groups[self->slotIndex + 3]);
                 sprite->x = choiceX[i];
                 sprite->y = choiceY[row];
                 SpriteHandle_SetActiveFlag(self->itemSprites[row * 11 + i], 0);
@@ -1096,12 +1096,12 @@ extern "C" void ItemSelect_InitSprites(ItemSelectState *self) {
     GroupSprite(self->groups[3])->layer = 5;
     GroupSprite(self->groups[4])->layer = 5;
     GroupSprite(self->groups[5])->layer = 5;
-    RefillSprite *sprite = GroupSprite(self->groups[3]);
-    sprite->sx = lbl_806DB910; sprite->sy = lbl_806DB910;
+    Sprite *sprite = GroupSprite(self->groups[3]);
+    sprite->scaleX = lbl_806DB910; sprite->scaleY = lbl_806DB910;
     sprite = GroupSprite(self->groups[4]);
-    sprite->sx = lbl_806DB910; sprite->sy = lbl_806DB910;
+    sprite->scaleX = lbl_806DB910; sprite->scaleY = lbl_806DB910;
     sprite = GroupSprite(self->groups[5]);
-    sprite->sx = lbl_806DB910; sprite->sy = lbl_806DB910;
+    sprite->scaleX = lbl_806DB910; sprite->scaleY = lbl_806DB910;
 }
 
 extern "C" void ItemSelect_FillRemainingSlots(ItemSelectState *self) {
