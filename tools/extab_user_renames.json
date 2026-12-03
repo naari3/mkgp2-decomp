@@ -5800,11 +5800,11 @@
     "@118": "@etb_800126F8",
     "@119": "@eti_80027440"
   },
-  "src/game/kartmove/fn_8019ADF4.c": {
+  "src/game/kartmove/KartMovement_AddHorizontalImpulse.c": {
     "@83": "@etb_80012660",
     "@84": "@eti_8002741C"
   },
-  "src/game/kartmove/fn_8019A9BC.cpp": {
+  "src/game/kartmove/KartMovement_PitchUpAndLift.cpp": {
     "__dt__12MovementQuatFv": "dtor_800524CC"
   },
   "src/game/kartmove/KartMovement_ApplyYaw.cpp": {
@@ -6586,7 +6586,7 @@
     "@560": "lbl_803EF648",
     "#align4": ".rodata"
   },
-  "src/game/fn_80245704.cpp": {
+  "src/game/RenderOverlay_Draw.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960"
   },
