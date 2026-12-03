@@ -196,6 +196,15 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
 - Terrain_GetGroundHeightWithPenetration head: four plain orders of the
   height store, x/z reads and grid read (no volatile, no helpers) are
   133-326 lines off.
+- REMOVED (40ba943e1): SpecialFace_RaycastSegment plane dot. The volatile
+  references were stale: plain const references to self->normal and
+  ray->delta, read x, y, z, match (reading through self/ray directly does
+  not: 69 lines). The two other clPlaneHitManager marks (Raycast endpoint
+  copy, firstX double) still need theirs: dropping the volatiles is 88
+  lines off, a float firstX 63.
+- KartMovement_CollisionUpdate hit normal: plain reads in the same order
+  (16 lines), struct copy or x, y, z stores (14). KartMovement_PhysicsStep
+  ProjectOntoGround: dropping the volatile on supportNormal.z swaps FPRs.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
