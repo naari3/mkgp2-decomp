@@ -30,34 +30,12 @@ void operator delete(void *p) throw();
 
 #include "game/types/InputState.h"
 
-/* types/ResCtrl.h, spelled out here: this unit emits ResCtrl's inline
- * destructor inside its main .text, which CW only does for a class defined
- * in the source file itself (included from the header it gets its own
- * section), and copies the struct. Keep the fields in step with the header. */
-struct ResCtrl {
-    int resId;
-    int pad_4, mode, textMode;
-    unsigned char flag;
-    float x, y, z, width, height, rotation, scaleX, scaleY;
-    unsigned int colors[4];
-    bool flipX;
-    bool flipY;
-    int blendMode, blendSrc, blendDst, blendOp;
-    ResCtrl();
-    ~ResCtrl() {}
-    void Show(float px, float py, float pz) {
-        flag = 1;
-        x = px;
-        y = py;
-        z = pz;
-    }
-    void SetColor(unsigned int c) {
-        colors[0] = c;
-        colors[1] = c;
-        colors[2] = c;
-        colors[3] = c;
-    }
-};
+/* This unit emits ResCtrl's empty destructor inside its own .text (-sym on
+ * places an inline function in the file that defines it), so it is defined
+ * here rather than in the header. */
+#define RESCTRL_EXTERN_DTOR
+#include "game/types/ResCtrl.h"
+inline ResCtrl::~ResCtrl() {}
 
 /* 0x30-byte animated sprite (dtor Sprite_Destroy). */
 #include "game/types/Sprite.h"

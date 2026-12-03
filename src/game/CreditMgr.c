@@ -60,41 +60,8 @@ C_REGION_END
 #pragma cplusplus on
 
 /* Sprite draw request (ResCtrl_Init / dtor_80082960). */
-struct ResCtrl {
-    ResCtrl();
-    ~ResCtrl();
-    int resId;
-    int pad_4;
-    int mode;
-    int pad_c;
-    unsigned char flag;
-    unsigned char pad11[3];
-    float x;
-    float y;
-    float z;
-    float width;
-    float height;
-    float rot;
-    float scaleX;
-    float scaleY;
-    unsigned int colors[4];
-    unsigned char flipX;
-    unsigned char flipY;
-    unsigned char pad46[2];
-    int tail[4];
-    void Show(float px, float py, float pz) {
-        flag = 1;
-        x = px;
-        y = py;
-        z = pz;
-    }
-    void SetColor(unsigned int col) {
-        colors[0] = col;
-        colors[1] = col;
-        colors[2] = col;
-        colors[3] = col;
-    }
-};
+#define RESCTRL_EXTERN_DTOR
+#include "game/types/ResCtrl.h"
 #include "game/ResCtrlDtor.h"
 
 extern "C" void ResCtrl_Clear(ResCtrl *ctrl);

@@ -3,11 +3,18 @@
 
 /* A 2D sprite draw request: resource id, position, size, scale, corner
  * colours. The constructor (ResCtrl_Clear) is out of line; the empty
- * destructor is inline. */
+ * destructor is inline.
+ *
+ * RESCTRL_EXTERN_DTOR: only declare the destructor. A -sym on unit then
+ * defines it where its copy must be placed: inline in the unit's own file
+ * (csSceneCoinMilage.cpp, ResultFx.c), or out of line in
+ * game/ResCtrlDtor.h (CreditMgr.c). */
 struct ResCtrl {
     int resId;
-    int pad_4, mode, textMode;
-    unsigned char flag; /* 0x11..0x13 padding */
+    int chainId;        /* resolved animation chain id, -1 until looked up */
+    int mode;           /* 2: plain quad (resource 0x1B8C), sized by width/height */
+    int textMode;
+    unsigned char flag; /* 1: x, y is the centre; 0: the top-left corner */
     float x, y, z, width, height, rotation, scaleX, scaleY;
     unsigned int colors[4];
     bool flipX;
@@ -21,7 +28,11 @@ struct ResCtrl {
     int blendDst;
     int blendOp;
     ResCtrl();
+#ifdef RESCTRL_EXTERN_DTOR
+    ~ResCtrl();
+#else
     ~ResCtrl() {}
+#endif
     void Show(float px, float py, float pz) {
         flag = 1;
         x = px;

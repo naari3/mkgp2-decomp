@@ -111,30 +111,7 @@ struct SpriteList {
 };
 
 
-struct ResCtrl {
-    int id;
-    int prev;
-    int f8;
-    int fC;
-    unsigned char f10;
-    char pad11[3];
-    float f14;
-    float f18;
-    float f1C;
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
-    float f30;
-    unsigned char slots[0x10];
-    unsigned char f44;
-    unsigned char f45;
-    char pad46[2];
-    int f48;
-    int f4C;
-    int f50;
-    int f54;
-};
+#include "game/types/ResCtrl.h"
 
 
 #include "game/types/SpriteHandle.h"
@@ -344,26 +321,26 @@ inline void SpriteList_Clear(SpriteList *l) {
 }
 
 static inline void ResCtrl_Reset(ResCtrl *r) {
-    r->id = -1;
-    r->prev = -1;
-    r->f8 = 0;
-    r->fC = 0;
-    r->f10 = 1;
-    r->f1C = 0.0f;
-    r->f18 = 0.0f;
-    r->f14 = 0.0f;
-    r->f24 = 1.0f;
-    r->f20 = 1.0f;
-    r->f28 = 0.0f;
-    r->f30 = 1.0f;
-    r->f2C = 1.0f;
-    r->f45 = 0;
-    r->f44 = 0;
-    r->f48 = 1;
-    r->f4C = 4;
-    r->f50 = 5;
-    r->f54 = 0xF;
-    memset(r->slots, -1, 0x10);
+    r->resId = -1;
+    r->chainId = -1;
+    r->mode = 0;
+    r->textMode = 0;
+    r->flag = 1;
+    r->z = 0.0f;
+    r->y = 0.0f;
+    r->x = 0.0f;
+    r->height = 1.0f;
+    r->width = 1.0f;
+    r->rotation = 0.0f;
+    r->scaleY = 1.0f;
+    r->scaleX = 1.0f;
+    r->flipY = 0;
+    r->flipX = 0;
+    r->blendMode = 1;
+    r->blendSrc = 4;
+    r->blendDst = 5;
+    r->blendOp = 0xF;
+    memset(r->colors, -1, 0x10);
 }
 
 static inline SpriteHandle *GetHandle(int h) {
@@ -810,10 +787,10 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
     if (!c && !ResCtrl_IsOnScreen(a)) {
         return 0;
     }
-    int id = a->id;
+    int id = a->resId;
     int resId = id;
     int baseId = id;
-    if (a->f8 == 2) {
+    if (a->mode == 2) {
         resId = 0x1B8C;
         baseId = 0x1B8C;
     }
@@ -848,30 +825,30 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
         h->tlut = 0;
     }
     h->texFmt = e->data2[slot];
-    h->tevMode = a->f8;
-    h->posMode = a->fC != 0;
-    h->posMode_026 = a->f10;
-    h->x = a->f14;
-    h->y = a->f18;
-    *(float *)h->z = a->f1C;
-    h->rot = a->f28;
+    h->tevMode = a->mode;
+    h->posMode = a->textMode != 0;
+    h->posMode_026 = a->flag;
+    h->x = a->x;
+    h->y = a->y;
+    *(float *)h->z = a->z;
+    h->rot = a->rotation;
     if (h->tevMode == 2) {
-        h->texW = a->f20;
-        h->texH = a->f24;
+        h->texW = a->width;
+        h->texH = a->height;
     } else {
         ResourceTable_GetSizeXY(baseId, &h->texW, &h->texH);
     }
-    h->scaleX = a->f2C;
-    h->scaleY = a->f30;
-    h->color[0] = ((unsigned int *)a->slots)[0];
-    h->color[1] = ((unsigned int *)a->slots)[1];
-    h->color[2] = ((unsigned int *)a->slots)[2];
-    h->color[3] = ((unsigned int *)a->slots)[3];
+    h->scaleX = a->scaleX;
+    h->scaleY = a->scaleY;
+    h->color[0] = a->colors[0];
+    h->color[1] = a->colors[1];
+    h->color[2] = a->colors[2];
+    h->color[3] = a->colors[3];
     h->flip = 0;
-    if (a->f44) {
+    if (a->flipX) {
         h->flip |= 1;
     }
-    if (a->f45) {
+    if (a->flipY) {
         h->flip |= 2;
     }
     h->hasUV = 0;
@@ -881,13 +858,13 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
     h->uv[3] = g_glyphClipMinXY;
     h->uv[4] = lbl_806D6D8C;
     h->uv[5] = g_glyphClipMinXY;
-    if (a->f48 == 1) {
+    if (a->blendMode == 1) {
         h->blendType = 1;
-        h->blendSrc = a->f4C;
-        h->blendDst = a->f50;
+        h->blendSrc = a->blendSrc;
+        h->blendDst = a->blendDst;
     } else {
         h->blendType = 2;
-        h->blendOp = a->f54;
+        h->blendOp = a->blendOp;
     }
     fn_801217E8(h);
     if (h->tevMode != 2) {
@@ -915,12 +892,12 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
             h->texUV[1][1] = t;
         }
     }
-    if (a->prev == -1) {
-        a->prev = ResourceTable_GetChainNextId(baseId);
+    if (a->chainId == -1) {
+        a->chainId = ResourceTable_GetChainNextId(baseId);
     }
     h->hasTex2 = 0;
     if (h->tevMode != 2) {
-        resId = a->prev;
+        resId = a->chainId;
         if (resId != -1) {
             ResEntry *e2 = FindResEntry(resId);
             if (e2 == 0) {
@@ -953,12 +930,12 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
                 uv[0][1] = ih2 * uv[0][1];
                 uv[1][0] = iw2 * (w2 - lbl_806D6D8C) + uv[0][0];
                 uv[1][1] = ih2 * (h2 - lbl_806D6D8C) + uv[0][1];
-                if (a->f44) {
+                if (a->flipX) {
                     float t = uv[0][0];
                     uv[0][0] = uv[1][0];
                     uv[1][0] = t;
                 }
-                if (a->f45) {
+                if (a->flipY) {
                     float t = uv[0][1];
                     uv[0][1] = uv[1][1];
                     uv[1][1] = t;
@@ -1262,29 +1239,29 @@ extern "C" unsigned char ResCtrl_IsOnScreen(ResCtrl *r) {
     float y;
 
     id = 0x1B8C;
-    if (r->f8 != 2) {
-        id = r->id;
+    if (r->mode != 2) {
+        id = r->resId;
     }
-    sx = r->f2C;
-    sy = r->f30;
-    w = r->f20;
-    h = r->f24;
-    if (r->id != 2) {
+    sx = r->scaleX;
+    sy = r->scaleY;
+    w = r->width;
+    h = r->height;
+    if (r->resId != 2) {
         ResourceTable_GetSizeXY(id, &w, &h);
     }
-    x = r->f14;
-    y = r->f18;
+    x = r->x;
+    y = r->y;
     minX = x;
     maxX = x;
     minY = y;
     maxY = y;
-    c = LUT_Cosine(r->f28);
-    sn = LUT_Sine(r->f28);
+    c = LUT_Cosine(r->rotation);
+    sn = LUT_Sine(r->rotation);
     hw = w * sx;
     hh = h * sy;
     ex = 0.5f * (sn * hw - c * hh);
     ey = 0.5f * (c * hw + sn * hh);
-    if (!r->f10) {
+    if (!r->flag) {
         minX += 0.5f * hw;
         minY += 0.5f * hh;
         maxX += 0.5f * hw;
