@@ -32,7 +32,7 @@ extern void RankLog_UpdatePerFrame(void *);
 extern void *g_rankLog;
 extern int g_objCollChecker;
 extern void Backup_PublishShadowCopy_Inline(void);
-extern void fn_80190660(void);
+extern void ZoneTable_Destroy(void);
 extern void HSD_FObjForceLinearInterp(int);
 extern GameModePlayerData g_playerData;
 extern int g_cupId;
@@ -47,7 +47,7 @@ extern void card_force_backup_now(void);
 extern void *DrawManager_GetOrCreate(void);
 extern void PlayStats_AccumulateCcClassPlay(void);
 extern void PlayStats_AccumulatePlayTime(int);
-extern void fn_80190720(void);
+extern void ZoneTable_Create(void);
 extern KartDriver *CarObject_GetRenderObj(void *);
 extern void *g_courseData;
 extern void *CourseData_GetDefaultPathKey(void *);
@@ -91,7 +91,7 @@ public:
         PlayStats_AccumulateCcClassPlay();
         PlayStats_AccumulatePlayTime(0);
         Backup_PublishShadowCopy_Inline();
-        fn_80190720();
+        ZoneTable_Create();
         lbl_806D134C = 0;
         lbl_806D1350 = 0;
         if (g_gameMode == 2) {
@@ -140,7 +140,7 @@ clGameMain::~clGameMain() {
     }
     scene = 0;
     g_objCollChecker = 0;
-    fn_80190660();
+    ZoneTable_Destroy();
     Backup_PublishShadowCopy_Inline();
     if (g_drawManager != 0) {
         g_drawManager->Destroy(1);
