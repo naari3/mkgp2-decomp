@@ -1,7 +1,8 @@
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /*
- * ShadowBillboard update/flash and the play camera, 0x80061954..0x80064CD4.
+ * ShadowBillboard (matrix blend, setters, update/flash) and the play camera,
+ * 0x8006181C..0x80064CD4.
  * Tick uses native matrix and camera updates. PlayCamera_Init is the C++
  * constructor of clPlayCamera; its mangled name and the member dtors are
  * bridged to the C symbols via tools/extab_user_renames.json.
@@ -12,6 +13,98 @@ C_REGION_BEGIN
  * .text after this file's.
  */
 
+/* .rodata 0x802EE320..0x802EE50B: play camera tables */
+extern const float ShadowBillboard_rodata_802EE320[13][2][4] = {
+    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
+    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
+    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
+    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
+    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
+    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
+    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
+    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
+    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
+    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
+    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
+    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 60.0f, 10.0f}},
+    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 55.0f, 10.0f}},
+};
+extern const float lbl_802EE4C0[3] = {1.0f, 0.7f, 0.9f};
+extern const float ShadowBillboard_LerpMtx4x4_rodata_802EE4CC[3] = {0.075f, 0.075f, 0.075f};
+#define sCamTable ShadowBillboard_rodata_802EE320
+
+/* Matrix blend toward a target, 0x8006181C..0x80061918. */
+
+#include "game/MathInline.h"
+
+#include "game/types/ShadowBillboard.h"
+
+extern const float lbl_806D2B88;
+extern const float lbl_806D2B8C;
+extern const float lbl_806D2B6C;
+
+float Saturate_Double(float v, float lo, float hi);
+void Mtx34_Orthonormalize(float (*m)[4]);
+
+static inline void CopyPosition(Vec3f *dst, const Vec3f *src)
+{
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
+
+static inline void LerpRow(ShadowBillboard *sb, const float *target, float t, float scale, int row)
+{
+    int j;
+    for (j = 0; j < 3; j++) {
+        int k = row + j;
+        sb->camMtx[k] += t * (scale * (target[k] - sb->camMtx[k]));
+    }
+}
+
+#pragma exceptions on
+
+void ShadowBillboard_LerpMtx4x4(ShadowBillboard *sb, const float *target, float t)
+{
+    int i;
+
+    t = Saturate_Double(lbl_806D2B88 * t, lbl_806D2B8C, lbl_806D2B6C);
+    for (i = 0; i < 3; i++) {
+        int row = i * 4;
+        LerpRow(sb, target, t, ShadowBillboard_LerpMtx4x4_rodata_802EE4CC[i], row);
+    }
+    Mtx34_Orthonormalize((float (*)[4])sb->camMtx);
+    CopyPosition((Vec3f *)(sb->camMtx + 12), (const Vec3f *)(target + 12));
+}
+
+#pragma exceptions reset
+
+/* Small setters, 0x80061918..0x80061954. */
+
+#include "game/types/ShadowBillboardSrc.h"
+
+float Saturate_Double(float v, float lo, float hi);
+void *GetCourseScene3D(void);
+void CObj_GetEyePosition(void *scene, Vec3f *out);
+
+void ShadowBillboard_SetField0xA4(ShadowBillboard *sb, float value)
+{
+    sb->heightA4 = value;
+}
+
+int ShadowBillboard_IsRenderReady(ShadowBillboard *sb)
+{
+    return sb->introFade > 0.0f;
+}
+
+void ShadowBillboard_SetVec3At0x70(ShadowBillboard *sb, const Vec3f *v)
+{
+    sb->vec70.x = v->x;
+    sb->vec70.y = v->y;
+    sb->vec70.z = v->z;
+}
+
+
 #include "game/ShadowBillboardPrivate.h"
 #include "game/singleton.h"
 
@@ -19,16 +112,11 @@ C_REGION_BEGIN
 extern char lbl_806D2BCC[7];
 extern char lbl_806D2BD4[5];
 
-#include "game/types/ShadowBillboardSrc.h"
-
-#include "game/types/ShadowBillboard.h"
-
 typedef struct PlayCamera {
     unsigned char pad00[0x5C];
     void *buffer; /* 0x5C */
 } PlayCamera;
 
-extern const float lbl_806D2B6C;
 extern const float lbl_806D2B74;
 extern const float lbl_806D2B78;
 extern const float lbl_806D2C0C;
@@ -74,7 +162,6 @@ extern unsigned int PlayCamera_Init_data_806CEEF0;
 extern unsigned int lbl_806D2B68;
 extern unsigned int lbl_806D2B70;
 extern unsigned int lbl_806D2B80;
-extern unsigned int lbl_806D2B88;
 extern unsigned int lbl_806D2B90;
 extern unsigned int lbl_806D2B98;
 extern unsigned int lbl_806D2BA0;
@@ -101,29 +188,8 @@ extern unsigned int lbl_806D2C08;
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-/* .rodata 0x802EE320..0x802EE50B: play camera tables */
-extern const float ShadowBillboard_rodata_802EE320[13][2][4] = {
-    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
-    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
-    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
-    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
-    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
-    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
-    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
-    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
-    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
-    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
-    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
-    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 60.0f, 10.0f}},
-    {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 55.0f, 10.0f}},
-};
-extern const float lbl_802EE4C0[3] = {1.0f, 0.7f, 0.9f};
-extern const float ShadowBillboard_LerpMtx4x4_rodata_802EE4CC[3] = {0.075f, 0.075f, 0.075f};
-#define sCamTable ShadowBillboard_rodata_802EE320
 
-
-
-/* --- function index (11 fns, .text 0x80061954..0x80064CD4) ---
+/* --- function index (from 0x80061954; 14 fns in the unit) ---
  * [  0] 0x80061954 size:0x134   global ShadowBillboard_SetField0x6CAndComputeAxis
  * [  1] 0x80061A88 size:0x1E14  global ShadowBillboard_Tick
  * [  2] 0x8006389C size:0x5B4   global ShadowBillboard_StepSimple
@@ -136,7 +202,6 @@ extern const float ShadowBillboard_LerpMtx4x4_rodata_802EE4CC[3] = {0.075f, 0.07
  * [  9] 0x8006430C size:0x614   global PlayCamera_Init
  * [ 10] 0x80064920 size:0x3B4   global Mtx34_Orthonormalize
  */
-
 
 /* per-course play camera overrides (0x7C-byte entries) */
 #include "game/types/PCCourseCamEntry.h"
@@ -276,9 +341,6 @@ static inline void Mtx44S_Mul(Mtx44S *out, const Mtx44S *a, const Mtx44S *b) {
         }
     }
 }
-
-
-
 
 static inline void LineCamCObj_ClearFlag2(LineCamCObj *cobj) {
     if (cobj == 0) {
@@ -598,7 +660,6 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
 #pragma pop
 #pragma exceptions reset
 
-
 #pragma exceptions on
 
 void ShadowBillboard_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldObj) {
@@ -783,7 +844,6 @@ PlayCamera *PlayCamera_Dtor(PlayCamera *cam, short flags) {
 
 #pragma exceptions reset
 
-
 #pragma exceptions on
 C_REGION_END
 #pragma cplusplus on
@@ -936,8 +996,10 @@ clPlayCamera::clPlayCamera(void *owner_, int viewIndex_, void *scene_, void *src
     }
 }
 
-
 #pragma cplusplus reset
 C_REGION_BEGIN
 C_REGION_END
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif
 

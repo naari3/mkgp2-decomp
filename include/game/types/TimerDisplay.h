@@ -4,7 +4,7 @@
 struct SpriteHandle;
 
 /* The jump-distance game's distance readout (clCGameDN): seven digit and
- * label sprites. The constructor is JumpDistanceMode_InitTimerDisplay.c;
+ * label sprites. The constructor is at the top of clCGameDN.cpp;
  * once the run is over the readout slides off screen. */
 struct TimerDisplay {
     int value;              /* 0x00 the distance shown */
