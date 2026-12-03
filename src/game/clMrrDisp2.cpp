@@ -93,8 +93,8 @@ extern "C" const float lbl_806DBEBC;
 clMrrCaution::~clMrrCaution() {}
 
 clMrrFace::~clMrrFace() {
-    if (field38) { delete (VObject *)field38; field38 = 0; }
-    if (other) { delete (VObject *)other; other = 0; }
+    if (item) { delete (VObject *)item; item = 0; }
+    if (mark) { delete (VObject *)mark; mark = 0; }
     if (field34) { delete (VObject *)field34; field34 = 0; }
     if (field30) { delete (VObject *)field30; field30 = 0; }
 }
@@ -450,7 +450,7 @@ void clMrrDisp2::Draw() {
     for (i = 0; i < 8; ++i) {
         clMrrFace *face = markers[order[i]];
         if (face) {
-            void *display = face->other;
+            void *display = face->mark;
             unsigned char enabled = face->active;
             if (display) Dummy__12clFaceEffectFv(display, enabled);
         }

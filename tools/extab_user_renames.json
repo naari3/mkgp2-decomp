@@ -6555,7 +6555,6 @@
     "__dt__8ENo3DPosFv": "dtor_80036E40"
   },
   "src/game/FaceEffect.cpp": {
-    "__ct__12clFaceEffectFP10KartRenderi": "fn_8023147C",
     "FaceEffect_IsSlotActive__Fi": "FaceEffect_IsSlotActive",
     "FaceEffect_GetSlotRes__FPiPiPiii": "FaceEffect_GetSlotRes",
     "FaceEffect_GetRes__FPiPiPiiiUc": "FaceEffect_GetRes",
@@ -6847,7 +6846,7 @@
     "__ct__11ChoiceChildFP12ChoiceRenderi": "fn_8023C160",
     "__dt__11ChoiceChildFv": "__dt__10clFaceRankFv",
     "__vt__11ChoiceChild": "__vt__10clFaceRank",
-    "__ct__11ChoiceOtherFP12ChoiceRenderi": "fn_8023147C"
+    "__ct__11ChoiceOtherFP12ChoiceRenderi": "__ct__12clFaceEffectFP10KartRenderi"
   },
   "src/game/KartChoiceRequest.cpp": {
     "__nw__FUl": "Alloc",
@@ -6866,7 +6865,7 @@
     "__ct__11ChoiceChildFP12ChoiceRenderi": "fn_8023C160",
     "__dt__11ChoiceChildFv": "__dt__10clFaceRankFv",
     "__vt__11ChoiceChild": "__vt__10clFaceRank",
-    "__ct__11ChoiceOtherFP12ChoiceRenderi": "fn_8023147C",
+    "__ct__11ChoiceOtherFP12ChoiceRenderi": "__ct__12clFaceEffectFP10KartRenderi",
     "__RTTI__16clCDispInterface": "global:data_804EE560_data_806D0798",
     "__RTTI__10clFRnkDisp": "global:data_804EE560_data_806D07A0",
     "@126": "global:lbl_803DC328",
@@ -6901,7 +6900,7 @@
     "__ct__11ChoiceChildFP12ChoiceRenderi": "fn_8023C160",
     "__dt__11ChoiceChildFv": "__dt__10clFaceRankFv",
     "__vt__11ChoiceChild": "__vt__10clFaceRank",
-    "__ct__11ChoiceOtherFP12ChoiceRenderi": "fn_8023147C",
+    "__ct__11ChoiceOtherFP12ChoiceRenderi": "__ct__12clFaceEffectFP10KartRenderi",
     "@45": "@etb_8001CA14",
     "@46": "@eti_8002AD10"
   },
@@ -6923,7 +6922,7 @@
     "__dt__11ChoiceChildFv": "__dt__10clFaceRankFv",
     "__vt__11ChoiceChild": "__vt__10clFaceRank",
     "__ct__10clFaceRankFP12ChoiceRenderi": "fn_8023C160",
-    "__ct__11ChoiceOtherFP12ChoiceRenderi": "fn_8023147C",
+    "__ct__11ChoiceOtherFP12ChoiceRenderi": "__ct__12clFaceEffectFP10KartRenderi",
     "@66": "global:lbl_803DC348",
     "@34": "@etb_8001CA1C",
     "@35": "@eti_8002AD1C",
@@ -9475,7 +9474,7 @@
     "@558": "lbl_803EF600",
     "@977": "lbl_803EF620",
     "@978": "lbl_803EF62C",
-    "__ct__10RivalOtherFP11RivalRenderi": "fn_8023147C",
+    "__ct__12clFaceEffectFP11RivalRenderi": "__ct__12clFaceEffectFP10KartRenderi",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__16clCDispInterface": "data_804EE760_data_806D0808",
