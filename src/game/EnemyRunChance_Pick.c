@@ -6,7 +6,7 @@ extern int g_ccClass;
 extern int g_roundIndex;
 
 extern int lbl_806CFEF8;
-extern EnemyRunChance lbl_804E2404[];
+extern EnemyRunChance g_enemyRunChances[];
 extern float PseudoRandom_Next(void);
 
 static inline unsigned char KartCond_Matches(KartCond c, int kart) {
@@ -32,8 +32,8 @@ int EnemyRunChance_Pick(int kart) {
     int i;
 
     for (i = 0; i < lbl_806CFEF8; i++) {
-        if (KartCond_Matches(lbl_804E2404[i].cond, kart)) {
-            if (PseudoRandom_Next() <= lbl_804E2404[i].chance) {
+        if (KartCond_Matches(g_enemyRunChances[i].cond, kart)) {
+            if (PseudoRandom_Next() <= g_enemyRunChances[i].chance) {
                 return i;
             }
             return -1;

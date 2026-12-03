@@ -748,12 +748,6 @@ int MiyazakiConsole_OnNumberMenu(int msg, int a1, int arg, int a3, int sub) {
 namespace view5 {
 
 
-struct clPathNode {
-    char pad[0x34];
-    clPathNode *next;
-    ~clPathNode() {}
-};
-
 extern "C++" {
 extern clPathNode *lbl_806D163C;
 extern clPathNode *lbl_806D1640;
@@ -883,13 +877,6 @@ extern "C++" void MiyazakiConsole_LoadCamera(const char *name) {
 
 }
 
-namespace view4 {
-struct clPathNode {
-    char pad[0x34];
-    clPathNode *next;
-    void Append(clPathNode *n);
-};
-
 void clPathNode::Append(clPathNode *n) {
     if (next == 0) {
         next = n;
@@ -898,36 +885,7 @@ void clPathNode::Append(clPathNode *n) {
     }
 }
 
-}
-
 namespace view3 {
-
-struct clPathNode {
-    Vec3f a;
-    Vec3f b;
-    Vec3f c;
-    Vec3f d;
-    int x30;
-    clPathNode *next;
-
-    clPathNode() {
-        next = 0;
-        a.x = 0.0f;
-        a.y = 0.0f;
-        a.z = 0.0f;
-        b.x = 0.0f;
-        b.y = 0.0f;
-        b.z = 0.0f;
-        c.x = 0.0f;
-        c.y = 0.0f;
-        c.z = 0.0f;
-        d.x = 0.0f;
-        d.y = 0.0f;
-        d.z = 0.0f;
-        x30 = 0;
-    }
-    void Append(clPathNode *n);
-};
 
 extern "C++" {
 extern clPathNode *lbl_806D163C;

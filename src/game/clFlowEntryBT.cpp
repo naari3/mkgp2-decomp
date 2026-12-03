@@ -24,7 +24,7 @@ extern int g_localPcbRole;
 extern int g_gameMode;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern const int lbl_804ECA50[5];
+extern const int g_entryBTPeerAnimIds[5];
 extern const float lbl_806DACA8;
 extern const float lbl_806DACAC;
 extern const float lbl_806DACB0;
@@ -138,7 +138,7 @@ int clFlowEntryBT::Update() {
     n = CountPeersInBattleWithRole(g_localPcbRole);
     if (peerCount != n) {
         if (icon != 0) {
-            Sprite_SetAnimParam(icon, lbl_804ECA50[peerCount], lbl_804ECA50[n]);
+            Sprite_SetAnimParam(icon, g_entryBTPeerAnimIds[peerCount], g_entryBTPeerAnimIds[n]);
         }
         peerCount = n;
     }
@@ -239,7 +239,7 @@ clFlowEntryBT::~clFlowEntryBT() {
         in->edge = 0;
     }
     if (icon != 0) {
-        Sprite_SetAnimParam(icon, lbl_804ECA50[peerCount], 0x1B18);
+        Sprite_SetAnimParam(icon, g_entryBTPeerAnimIds[peerCount], 0x1B18);
     }
     ChoicePanel_dtor(dialog, 1);
     Sprite_Destroy(icon, 1);
@@ -261,7 +261,7 @@ clFlowEntryBT::clFlowEntryBT() {
     fade = new Sprite(0x5B, 0, lbl_806DACB4, lbl_806DACB8, lbl_806DACBC, lbl_806DACBC, lbl_806DACCC, lbl_806DACBC);
     state = -1;
     cleaning = 1;
-    Sprite_SetAnimParam(icon, 0x1B18, lbl_804ECA50[peerCount]);
+    Sprite_SetAnimParam(icon, 0x1B18, g_entryBTPeerAnimIds[peerCount]);
     if (!ServiceEnable_Get() || ServiceValue_Get()) {
         cleaning = 0;
     } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {

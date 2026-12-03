@@ -1,18 +1,18 @@
 #include "game/types/EnemyRunChance.h"
 
-extern EnemyRunChance lbl_804E2404[];
+extern EnemyRunChance g_enemyRunChances[];
 extern const float FLOAT_defaultBonus;
 
 float EnemyRunChance_GetRate(int idx) {
     if (idx < 0) {
         return FLOAT_defaultBonus;
     }
-    return lbl_804E2404[idx].rate;
+    return g_enemyRunChances[idx].rate;
 }
 
 int EnemyRunChance_GetFrames(int idx) {
     if (idx < 0) {
         return 0;
     }
-    return lbl_804E2404[idx].frames;
+    return g_enemyRunChances[idx].frames;
 }

@@ -21,7 +21,7 @@ public:
     ChoicePanel *card;
 };
 extern "C" {
-extern int lbl_8049A858[];
+extern int g_entryPeerAnimIds[];
 extern const float lbl_806D9968, lbl_806D996C, lbl_806D9978, lbl_806D997C;
 extern int g_gameMode, g_localPcbRole;
 void RumbleUpdate(); void card_cleaning_state_machine(); int CountPeersWithRole(int);
@@ -60,7 +60,7 @@ clFlowEntry::clFlowEntry() {
     fade = new Sprite(0x5B, 0, lbl_806D9970, lbl_806D9974, lbl_806D9964, lbl_806D9964, lbl_806D9960, lbl_806D9964);
     next = -1;
     clean = 1;
-    Sprite_SetAnimParam(sprite, 0x1B18, (short)lbl_8049A858[peers]);
+    Sprite_SetAnimParam(sprite, 0x1B18, (short)g_entryPeerAnimIds[peers]);
     if (!ServiceEnable_Get() || ServiceValue_Get()) {
         clean = 0;
     } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
@@ -91,7 +91,7 @@ clFlowEntry::~clFlowEntry() {
         InputState *input = input_state();
         input->enabled = 0; input->held = 0; input->edge = 0;
     }
-    if (sprite) Sprite_SetAnimParam(sprite, (short)lbl_8049A858[peers], 0x1B18);
+    if (sprite) Sprite_SetAnimParam(sprite, (short)g_entryPeerAnimIds[peers], 0x1B18);
     ChoicePanel_dtor(card, 1);
     Sprite_Destroy(sprite, 1);
     Sprite_Destroy(fade, 1);
@@ -103,7 +103,7 @@ int clFlowEntry::Update() {
     if (this->clean) card_cleaning_state_machine();
     int peers = CountPeersWithRole(1);
     if (this->peers != peers) {
-        if (this->sprite) Sprite_SetAnimParam(this->sprite, (short)lbl_8049A858[this->peers], (short)lbl_8049A858[peers]);
+        if (this->sprite) Sprite_SetAnimParam(this->sprite, (short)g_entryPeerAnimIds[this->peers], (short)g_entryPeerAnimIds[peers]);
         this->peers = peers;
     }
     this->timeLeft = PcbSyncTable_GetMyValue();

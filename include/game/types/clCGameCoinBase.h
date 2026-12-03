@@ -1,8 +1,8 @@
 #ifndef GAME_TYPES_CLGAMECOINBASE_H
 #define GAME_TYPES_CLGAMECOINBASE_H
 
-/* The owning unit declares ShotVec (a Vec3 whose Zero() uses the unit's own
- * 0.0f constant) and clNormal3D before this header. */
+/* The owning unit includes types/ShotVec.h (and defines ShotVec::Zero) and
+ * declares clNormal3D before this header. */
 struct clJobRunner;
 
 /* One coin shot and its 20-point trail. */
