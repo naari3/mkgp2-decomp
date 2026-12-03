@@ -195,7 +195,7 @@ extern void FlowTimer_Set(float b);
 
 
 /* ------------------------------------------------------------------ */
-/* FrameSelection_Init (0x801C4EA8) = clFlowChara ctor. */
+/* 0x801C4EA8: the clFlowChara constructor. */
 extern "C" {
 extern const float FLOAT_ARROW_LEFT_SCALE_X, FLOAT_ARROW_LEFT_X, FLOAT_ARROW_RIGHT_X, FLOAT_ARROW_Y;
 extern const float FLOAT_INIT_Z_DEPTH, FLOAT_TEX_POS_X, FLOAT_TEX_POS_Y, FLOAT_TEX_SCALE;
