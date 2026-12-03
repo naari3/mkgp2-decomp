@@ -271,7 +271,6 @@ void KoopaFireball_Update(KoopaFireball *self);
 struct CoinShell;
 void Shell_UpdateState(CoinShell *self);
 void CGameCoin_InitFields(clCGameKP *self);
-struct CoinParticleManager;
 struct CoinInput;
 void CGameCoin_ProcessInput(CoinInput *s);
 
@@ -956,31 +955,8 @@ struct CoinShell {
     float speed;
 };
 
-struct CoinTrail {
-    int t;
-    float pos[3];
-};
 
-struct CoinParticle {
-    int active;
-    int m4;
-    int timer;
-    float pos[3];
-    float vel[3];
-    float rotY;
-    float alpha;
-    CoinTrail trail[20];
-};
 
-struct CoinParticleManager {
-    void *vtbl;
-    void *jobj;
-    void *trailJobj;
-    int sinIdx;
-    int heightIdx;
-    CoinParticle particles[6];
-    int trailCount;
-};
 
 struct CoinInput {
     char pad0[4];
@@ -1065,7 +1041,7 @@ struct CoinUpdatePad {
 };
 
 
-static inline void CoinParticleManager_Spawn(clCGameCoinBase *pm, int kind, const CoinVec &pos, float angle) {
+static inline void CoinShot_Spawn(clCGameCoinBase *pm, int kind, const CoinVec &pos, float angle) {
     int idx;
 
     if (!IsCardValid()) {
@@ -1359,9 +1335,9 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     if (DebrisBurst_CountActive(m70) < 4) {
                         DebugPrintf(s_hitNo, hit);
                         shell.particleKind = CoinHitIsNear(hit);
-                        CoinParticleManager_Spawn(particles, shell.particleKind, shellPos, 30.0f);
-                        CoinParticleManager_Spawn(particles, shell.particleKind, shellPos, 0.0f);
-                        CoinParticleManager_Spawn(particles, shell.particleKind, shellPos, -30.0f);
+                        CoinShot_Spawn(particles, shell.particleKind, shellPos, 30.0f);
+                        CoinShot_Spawn(particles, shell.particleKind, shellPos, 0.0f);
+                        CoinShot_Spawn(particles, shell.particleKind, shellPos, -30.0f);
                     }
                 }
                 break;
@@ -1589,12 +1565,12 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         demoFrame++;
         if (demoFrame == 200 && defeated == 1) {
             CObj_ApplyScissor(defeatDemo->scene, &coinPos);
-            CoinParticleManager_Spawn(particles, 2, coinPos, 10.0f);
-            CoinParticleManager_Spawn(particles, 2, coinPos, 25.0f);
-            CoinParticleManager_Spawn(particles, 2, coinPos, 50.0f);
-            CoinParticleManager_Spawn(particles, 2, coinPos, -10.0f);
-            CoinParticleManager_Spawn(particles, 2, coinPos, -25.0f);
-            CoinParticleManager_Spawn(particles, 2, coinPos, -50.0f);
+            CoinShot_Spawn(particles, 2, coinPos, 10.0f);
+            CoinShot_Spawn(particles, 2, coinPos, 25.0f);
+            CoinShot_Spawn(particles, 2, coinPos, 50.0f);
+            CoinShot_Spawn(particles, 2, coinPos, -10.0f);
+            CoinShot_Spawn(particles, 2, coinPos, -25.0f);
+            CoinShot_Spawn(particles, 2, coinPos, -50.0f);
         }
         if (HudManager_ResultOverlayDone(hud)) {
             return NokoNokoChallenge_TransitionToResult(this);
@@ -2361,7 +2337,6 @@ extern "C" void CGameCoin_InitFields(clCGameKP *self) { /* 0x80130A88 size:0xD4 
     self->skycloudAngle = 0.0f;
 }
 
-#define self ((CoinParticleManager *)this)
 void clCGameKPCoin::Draw() { /* 0x80130B5C size:0x1D0 */
     int i;
     int j;
@@ -2370,88 +2345,85 @@ void clCGameKPCoin::Draw() { /* 0x80130B5C size:0x1D0 */
     float scale;
 
     for (i = 0; i < 6; i++) {
-        if (self->particles[i].active != 0) {
-            Object_SetJObjPositionVec(self->jobj, self->particles[i].pos);
-            Object_SetJObjRotationY(self->jobj, 0.017453289f * self->particles[i].rotY);
-            Object_SetJObjScaleXYZ(self->jobj, 1.2f, 1.2f, 1.2f);
-            Object_SetColorAlphaOnly(self->jobj, self->particles[i].alpha, 0);
-            Object_RenderJObjEx(self->jobj, LinkedNode_GetField10_OrFallback(self->jobj, 0), 7);
-            node = LinkedNode_GetField10_OrFallback(self->jobj, 0);
-            Object_RenderJObjEx(self->jobj, node == 0 ? 0 : ((CoinJObj *)node)->next, 7);
-            for (j = 0; j < self->trailCount; j++) {
-                t = self->particles[i].trail[j].t / 10.0f;
+        if (shots[i].active != 0) {
+            Object_SetJObjPositionVec(model, &shots[i].pos);
+            Object_SetJObjRotationY(model, 0.017453289f * shots[i].rot);
+            Object_SetJObjScaleXYZ(model, 1.2f, 1.2f, 1.2f);
+            Object_SetColorAlphaOnly(model, shots[i].alpha, 0);
+            Object_RenderJObjEx(model, LinkedNode_GetField10_OrFallback(model, 0), 7);
+            node = LinkedNode_GetField10_OrFallback(model, 0);
+            Object_RenderJObjEx(model, node == 0 ? 0 : ((CoinJObj *)node)->next, 7);
+            for (j = 0; j < trailCount; j++) {
+                t = shots[i].trail[j].age / 10.0f;
                 scale = 2.0f - t;
-                Object_SetJObjPositionVec(self->trailJobj, self->particles[i].trail[j].pos);
-                Object_SetJObjScaleXYZ(self->trailJobj, scale, scale, scale);
-                Object_SetColorAlphaOnly(self->trailJobj, (1.0f - t) * self->particles[i].alpha, 0);
-                Object_RenderJObjTree(self->trailJobj, 7);
+                Object_SetJObjPositionVec(trailModel, &shots[i].trail[j].pos);
+                Object_SetJObjScaleXYZ(trailModel, scale, scale, scale);
+                Object_SetColorAlphaOnly(trailModel, (1.0f - t) * shots[i].alpha, 0);
+                Object_RenderJObjTree(trailModel, 7);
             }
         }
     }
 }
-#undef self
 
-static inline unsigned char CoinTrail_Spawn(CoinTrail *tr, float angle, float height) {
-    if (tr->t >= 0) {
+static inline unsigned char CoinTrail_Spawn(CoinShotTrail *tr, float angle, float height) {
+    if (tr->age >= 0) {
         return 0;
     }
-    tr->t = 0;
+    tr->age = 0;
     angle = 360.0f * angle;
-    tr->pos[0] = 5.0f * LUT_Sin12Bit(angle);
-    tr->pos[1] = 10.0f * height;
-    tr->pos[2] = 5.0f * LUT_CosineDeg(angle);
+    tr->pos.x = 5.0f * LUT_Sin12Bit(angle);
+    tr->pos.y = 10.0f * height;
+    tr->pos.z = 5.0f * LUT_CosineDeg(angle);
     return 1;
 }
 
-#define self ((CoinParticleManager *)this)
 void clCGameKPCoin::Update() { /* 0x80130D2C size:0x2B0 */
-    CoinTrail *trail;
+    CoinShotTrail *trail;
     int i;
     int j;
 
     for (i = 0; i < 6; i++) {
-        if (self->particles[i].active != 0) {
-            trail = self->particles[i].trail;
-            self->particles[i].pos[0] += self->particles[i].vel[0];
-            self->particles[i].pos[1] += self->particles[i].vel[1];
-            self->particles[i].pos[2] += self->particles[i].vel[2];
-            self->particles[i].vel[1] -= 0.1f;
-            self->particles[i].rotY += 5.0f;
-            if (self->particles[i].rotY > 360.0f) {
-                self->particles[i].rotY -= 360.0f;
+        if (shots[i].active != 0) {
+            trail = shots[i].trail;
+            shots[i].pos.x += shots[i].vel.x;
+            shots[i].pos.y += shots[i].vel.y;
+            shots[i].pos.z += shots[i].vel.z;
+            shots[i].vel.y -= 0.1f;
+            shots[i].rot += 5.0f;
+            if (shots[i].rot > 360.0f) {
+                shots[i].rot -= 360.0f;
             }
-            self->particles[i].alpha = 1.0f - self->particles[i].timer / 100.0f;
-            for (j = 0; j < self->trailCount; j++) {
-                if (trail[j].t >= 0) {
-                    trail[j].pos[1] -= 2.0f;
-                    if (++trail[j].t > 10) {
-                        trail[j].t = -1;
+            shots[i].alpha = 1.0f - shots[i].timer / 100.0f;
+            for (j = 0; j < trailCount; j++) {
+                if (trail[j].age >= 0) {
+                    trail[j].pos.y -= 2.0f;
+                    if (++trail[j].age > 10) {
+                        trail[j].age = -1;
                     }
                 }
             }
-            if ((self->particles[i].timer & 3) == 0) {
-                for (j = 0; j < self->trailCount; j++) {
-                    if (CoinTrail_Spawn(&trail[j], lbl_80495994[self->sinIdx], lbl_80495A94[self->heightIdx]) == 1) {
-                        trail[j].pos[0] += self->particles[i].pos[0];
-                        trail[j].pos[1] += self->particles[i].pos[1];
-                        trail[j].pos[2] += self->particles[i].pos[2];
+            if ((shots[i].timer & 3) == 0) {
+                for (j = 0; j < trailCount; j++) {
+                    if (CoinTrail_Spawn(&trail[j], lbl_80495994[xC], lbl_80495A94[x10]) == 1) {
+                        trail[j].pos.x += shots[i].pos.x;
+                        trail[j].pos.y += shots[i].pos.y;
+                        trail[j].pos.z += shots[i].pos.z;
                         break;
                     }
                 }
-                if (++self->sinIdx >= 64) {
-                    self->sinIdx = 0;
+                if (++xC >= 64) {
+                    xC = 0;
                 }
-                if (++self->heightIdx >= 48) {
-                    self->heightIdx = 0;
+                if (++x10 >= 48) {
+                    x10 = 0;
                 }
             }
-            if (++self->particles[i].timer >= 100) {
-                self->particles[i].active = 0;
+            if (++shots[i].timer >= 100) {
+                shots[i].active = 0;
             }
         }
     }
 }
-#undef self
 
 clCGameKPCoin::~clCGameKPCoin() { /* 0x80130FDC size:0x80 */
 }
