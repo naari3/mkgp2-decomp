@@ -24,8 +24,8 @@ void AssocTree_FreeAll(void *tree, void *node);
 extern const float lbl_806D3280; /* 1.0f */
 extern const float lbl_806D3284; /* 0.0f */
 extern const float lbl_806D3288; /* -1.0f */
-extern int cLNormal3DWrap_bss_806D11D8; /* active slot count */
-extern int cLNormal3DWrap_Mgr_bss_806D11DC; /* peak active slot count */
+extern int g_normal3DWrapActiveCount; /* active slot count */
+extern int g_normal3DWrapPeakCount; /* peak active slot count */
 
 void *ResolveJointByName(void *obj, const char *name);
 void HSD_MtxGetTranslate(void *src, float *out);
@@ -103,16 +103,16 @@ public:
     inline void Deactivate()
     {
         if (active) {
-            cLNormal3DWrap_bss_806D11D8--;
+            g_normal3DWrapActiveCount--;
             active = 0;
         }
     }
 
     inline void Activate(ModelHandle *h, int index)
     {
-        cLNormal3DWrap_bss_806D11D8++;
-        if (cLNormal3DWrap_bss_806D11D8 > cLNormal3DWrap_Mgr_bss_806D11DC) {
-            cLNormal3DWrap_Mgr_bss_806D11DC = cLNormal3DWrap_bss_806D11D8;
+        g_normal3DWrapActiveCount++;
+        if (g_normal3DWrapActiveCount > g_normal3DWrapPeakCount) {
+            g_normal3DWrapPeakCount = g_normal3DWrapActiveCount;
         }
         active = 1;
         uvMtxValid = 0;
@@ -377,7 +377,7 @@ clNormal3DNodeManager::~clNormal3DNodeManager()
     int i;
     clNormal3D *obj;
 
-    cLNormal3DWrap_bss_806D11D8 = 0;
+    g_normal3DWrapActiveCount = 0;
     for (i = 0; i < 0x99; i++) {
         if (m_handles[i] != 0) {
             obj = ModelHandle_GetInstance(m_handles[i]);

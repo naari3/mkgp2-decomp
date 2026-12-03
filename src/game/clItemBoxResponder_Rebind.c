@@ -6,7 +6,7 @@ typedef struct clItemBoxResponder {
     void *debris; /* 0x00 */
 } clItemBoxResponder;
 
-extern int clItemBox_data_806CEEA0; /* bound channel index, -1 = none */
+extern int g_itemBoxBoundChannel; /* bound channel index, -1 = none */
 extern GXChannel *clItemBox_bss_806D10B0;
 extern GXChannel *clItemBox_bss_806D10B4;
 extern GXChannel *clItemBox_bss_806D10B8;
@@ -19,7 +19,7 @@ extern void clItemBoxResponder_DrawDebris(void *debris);
 
 static inline void GXChannel_UnbindCurrent(void)
 {
-    switch (clItemBox_data_806CEEA0) {
+    switch (g_itemBoxBoundChannel) {
     case 0:
         GXChannel_Unbind(clItemBox_bss_806D10B4);
         break;
@@ -33,17 +33,17 @@ static inline void GXChannel_UnbindCurrent(void)
         DebugPrintf(lbl_802EDF14);
         break;
     }
-    clItemBox_data_806CEEA0 = -1;
+    g_itemBoxBoundChannel = -1;
 }
 
 void clItemBoxResponder_Rebind(clItemBoxResponder *self)
 {
-    if (clItemBox_data_806CEEA0 != -1) {
+    if (g_itemBoxBoundChannel != -1) {
         DebugPrintf(lbl_802EDEF8);
         GXChannel_UnbindCurrent();
     }
     GXChannel_Bind(clItemBox_bss_806D10B8);
-    clItemBox_data_806CEEA0 = 2;
+    g_itemBoxBoundChannel = 2;
     clItemBoxResponder_DrawDebris(self->debris);
     GXChannel_UnbindCurrent();
 }

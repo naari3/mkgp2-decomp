@@ -36,7 +36,7 @@ extern "C" clItemBoxStep clItemBox_data_803F9CA8[4];
 #include "game/types/Normal3D.h"
 
 extern "C" {
-extern int clItemBox_data_806CEEA0;
+extern int g_itemBoxBoundChannel;
 extern GXChannel *clItemBox_bss_806D10B0;
 extern GXChannel *clItemBox_bss_806D10B4;
 extern GXChannel *clItemBox_bss_806D10B8;
@@ -65,7 +65,7 @@ void clItemBoxManager_LoadAssets(void);
 
 static inline void clItemBoxManager_UnbindInline(void)
 {
-    switch (clItemBox_data_806CEEA0) {
+    switch (g_itemBoxBoundChannel) {
     case 0:
         GXChannel_Unbind(clItemBox_bss_806D10B4);
         break;
@@ -79,7 +79,7 @@ static inline void clItemBoxManager_UnbindInline(void)
         DebugPrintf(lbl_802EDF14);
         break;
     }
-    clItemBox_data_806CEEA0 = -1;
+    g_itemBoxBoundChannel = -1;
 }
 
 void clItemBoxManager_LoadAssets(void)
@@ -122,7 +122,7 @@ void clItemBoxManager_TeardownAssets(void)
 
 void clItemBoxManager_Bind(int index)
 {
-    if (clItemBox_data_806CEEA0 != -1) {
+    if (g_itemBoxBoundChannel != -1) {
         DebugPrintf(lbl_802EDEF8);
         clItemBoxManager_UnbindInline();
     }
@@ -140,7 +140,7 @@ void clItemBoxManager_Bind(int index)
         DebugPrintf(lbl_802EDF14);
         break;
     }
-    clItemBox_data_806CEEA0 = index;
+    g_itemBoxBoundChannel = index;
 }
 
 void clItemBoxManager_UnbindCurrent(void)
@@ -219,7 +219,7 @@ static inline void clItemBox_DrawModel(clItemBox *self)
     Object_SetColorAlphaOnly(clItemBox_bss_806D10BC, self->scale, 0);
     Object_SetJObjPositionXYZ(clItemBox_bss_806D10BC, self->position.x, lbl_806D2A0C + self->position.y, self->position.z);
     Object_SetJObjRotationY(clItemBox_bss_806D10BC, lbl_806D29F0 * (lbl_806D29E0 * self->rotation));
-    if (clItemBox_data_806CEEA0 == 0) {
+    if (g_itemBoxBoundChannel == 0) {
         GXChannel_PushTransform(clItemBox_bss_806D10B4, Object_GetJObjLocalMatrix(clItemBox_bss_806D10BC));
     } else {
         GXChannel_PushTransform(clItemBox_bss_806D10B0, Object_GetJObjLocalMatrix(clItemBox_bss_806D10BC));
@@ -233,7 +233,7 @@ void clItemBox::Draw()
     if (state == 3) {
         return;
     }
-    if (clItemBox_data_806CEEA0 == 2) {
+    if (g_itemBoxBoundChannel == 2) {
         clItemBoxResponder_DrawDebris(debris);
         return;
     }

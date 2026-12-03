@@ -22,8 +22,8 @@ typedef struct PlayStats {
 } PlayStats;
 
 extern PlayStats PlayStats_bss_805AC2E0;
-extern unsigned char PlayStats_data_806CF008; /* stats enabled */
-extern int PlayStats_data_806CF00C;
+extern unsigned char g_playStatsEnabled; /* stats enabled */
+extern int g_playStatsFinishRank;
 extern int PlayStats_bss_806D11EC;
 extern unsigned char PlayStats_bss_806D11E5;
 extern unsigned char PlayStats_bss_806D11E6;
@@ -43,14 +43,14 @@ extern int g_roundIndex;
 
 void PlayStats_OnAllItemsUnlocked_Stub(void)
 {
-    if (PlayStats_data_806CF008 == 0) {
+    if (g_playStatsEnabled == 0) {
         return;
     }
 }
 
 void PlayStats_IncAllCupsClearedFinalMilestone(void)
 {
-    if (PlayStats_data_806CF008 == 0) {
+    if (g_playStatsEnabled == 0) {
         return;
     }
     if (g_ccClass == 0) {
@@ -73,7 +73,7 @@ void PlayStats_IncAllCupsClearedFinalMilestone(void)
 
 void PlayStats_IncAllCupsCleared3rdMilestone(void)
 {
-    if (PlayStats_data_806CF008 == 0) {
+    if (g_playStatsEnabled == 0) {
         return;
     }
     if (g_ccClass == 0) {
@@ -96,7 +96,7 @@ void PlayStats_IncAllCupsCleared3rdMilestone(void)
 
 void PlayStats_OnMissionResult_Stub(void)
 {
-    if (PlayStats_data_806CF008 == 0) {
+    if (g_playStatsEnabled == 0) {
         return;
     }
     if (g_roundIndex == 4) {
@@ -106,7 +106,7 @@ void PlayStats_OnMissionResult_Stub(void)
 
 void PlayStats_OnMissionSceneInit_Stub(void)
 {
-    if (PlayStats_data_806CF008 == 0) {
+    if (g_playStatsEnabled == 0) {
         return;
     }
     if (g_roundIndex == 4) {
@@ -116,7 +116,7 @@ void PlayStats_OnMissionSceneInit_Stub(void)
 
 void PlayStats_OnRace1stPlace_Stub(void)
 {
-    if (PlayStats_data_806CF008 == 0) {
+    if (g_playStatsEnabled == 0) {
         return;
     }
     if (g_roundIndex == 4) {
@@ -126,7 +126,7 @@ void PlayStats_OnRace1stPlace_Stub(void)
 
 void PlayStats_OnRaceSceneInit_Stub(void)
 {
-    if (PlayStats_data_806CF008 == 0) {
+    if (g_playStatsEnabled == 0) {
         return;
     }
     if (g_roundIndex == 4) {
@@ -136,7 +136,7 @@ void PlayStats_OnRaceSceneInit_Stub(void)
 
 void PlayStats_IncVs3PlusJoin(void)
 {
-    if (PlayStats_data_806CF008 == 0) {
+    if (g_playStatsEnabled == 0) {
         return;
     }
     PLAYSTATS_INC(vs3PlusJoins);
@@ -144,7 +144,7 @@ void PlayStats_IncVs3PlusJoin(void)
 
 void PlayStats_IncVs4PJoin(void)
 {
-    if (PlayStats_data_806CF008 == 0) {
+    if (g_playStatsEnabled == 0) {
         return;
     }
     PLAYSTATS_INC(vs4PJoins);
@@ -152,7 +152,7 @@ void PlayStats_IncVs4PJoin(void)
 
 void PlayStats_IncVs2PlusJoin(void)
 {
-    if (PlayStats_data_806CF008 == 0) {
+    if (g_playStatsEnabled == 0) {
         return;
     }
     PLAYSTATS_INC(vs2PlusJoins);
@@ -160,16 +160,16 @@ void PlayStats_IncVs2PlusJoin(void)
 
 void PlayStats_IncVs2PJoin(void)
 {
-    if (PlayStats_data_806CF008 == 0) {
+    if (g_playStatsEnabled == 0) {
         return;
     }
     PLAYSTATS_INC(vs2PJoins);
-    PlayStats_data_806CF00C = 0;
+    g_playStatsFinishRank = 0;
 }
 
 void PlayStats_IncSinglePlayJoin(void)
 {
-    if (PlayStats_data_806CF008 == 0) {
+    if (g_playStatsEnabled == 0) {
         return;
     }
     PLAYSTATS_INC(singlePlayJoins);
@@ -178,7 +178,7 @@ void PlayStats_IncSinglePlayJoin(void)
 
 void PlayStats_IncCreditAdded(void)
 {
-    if (PlayStats_data_806CF008 == 0) {
+    if (g_playStatsEnabled == 0) {
         return;
     }
     PLAYSTATS_INC(creditsAdded);
@@ -186,7 +186,7 @@ void PlayStats_IncCreditAdded(void)
 
 void PlayStats_IncCoinInserted(void)
 {
-    if (PlayStats_data_806CF008 == 0) {
+    if (g_playStatsEnabled == 0) {
         return;
     }
     PLAYSTATS_INC(coinsInserted);

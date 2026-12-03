@@ -3,42 +3,42 @@
 
 /* A hook on the TEV stage callback: `stage` runs from it with the stage
  * result, `done` runs once when the hook is removed. (The DVDLoad_ names of
- * these three are historical; KartItem_FlushRender is the user.) */
+ * functions are historical; KartItem_FlushRender is the user.) */
 typedef void (*DVDLoadCallback)(int result, void *arg);
 
-extern DVDLoadCallback DVDLoad_bss_806D1150; /* stage */
-extern DVDLoadCallback DVDLoad_bss_806D1154; /* done */
-extern void *DVDLoad_bss_806D1158;           /* arg */
-extern int DVDLoad_bss_806D115C;             /* last stage result */
+extern DVDLoadCallback g_tevStageHook; /* stage */
+extern DVDLoadCallback g_tevStageHookDone; /* done */
+extern void *g_tevStageHookArg;           /* arg */
+extern int g_tevStageHookResult;             /* last stage result */
 extern void HSD_MObjSetTevStageCallback(void *cb);
 extern void HSD_StateInvalidate(int state);
 
 void DVDLoad_DrawDoneCallback(int result)
 {
-    DVDLoad_bss_806D115C = result;
-    DVDLoad_bss_806D1150(result, DVDLoad_bss_806D1158);
+    g_tevStageHookResult = result;
+    g_tevStageHook(result, g_tevStageHookArg);
 }
 
 void DVDLoad_AsyncStop(void)
 {
-    if (DVDLoad_bss_806D1154 != 0) {
-        DVDLoad_bss_806D1154(DVDLoad_bss_806D115C, DVDLoad_bss_806D1158);
+    if (g_tevStageHookDone != 0) {
+        g_tevStageHookDone(g_tevStageHookResult, g_tevStageHookArg);
     }
     HSD_MObjSetTevStageCallback(0);
-    DVDLoad_bss_806D1150 = 0;
-    DVDLoad_bss_806D1154 = 0;
+    g_tevStageHook = 0;
+    g_tevStageHookDone = 0;
     HSD_StateInvalidate(-1);
 }
 
 int DVDLoad_AsyncStart(DVDLoadCallback stage, DVDLoadCallback done, void *arg)
 {
-    if (stage == 0 || DVDLoad_bss_806D1150 != 0) {
+    if (stage == 0 || g_tevStageHook != 0) {
         return 0;
     }
     HSD_MObjSetTevStageCallback(DVDLoad_DrawDoneCallback);
-    DVDLoad_bss_806D1150 = stage;
-    DVDLoad_bss_806D1154 = done;
-    DVDLoad_bss_806D1158 = arg;
+    g_tevStageHook = stage;
+    g_tevStageHookDone = done;
+    g_tevStageHookArg = arg;
     return 1;
 }
 

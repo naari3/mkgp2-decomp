@@ -219,17 +219,17 @@ int rodata_80324B10_data_806CF1E0[2] = {
 char *RankLog_data_806CF1E8 = (char *)&lbl_806D4A44;
 int g_rankingPosition = -1;
 int g_raceResult = -1;
-int RankLog_data_806CF1F4 = -1;
+int g_rankLogPrevAir = -1;
 int g_airStateFrames = -1;
 int g_technicalTitleGrade = -1;
 int g_playCount = -1;
 int RankLog_data_806CF204 = -1;
 float RankLog_data_806CF208 = -1.0f;
-int RankLog_data_806CF20C = -1;
+int g_rankLogStandstillFrames = -1;
 int g_maxCoins = -1;
 int g_prevRaceResult = -1;
 int g_prevPrevRaceResult = -1;
-int RankLog_data_806CF21C = -1;
+int g_rankLogPrevZone = -1;
 /* decl: TitleCheckFn */
 void *DetermineTitle_data_806CF220[1] = {
     (void *)TitleCheck_AlwaysFalse
