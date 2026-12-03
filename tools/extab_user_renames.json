@@ -246,7 +246,7 @@
     "@82": "global:SpriteViewer_file",
     "@83": "global:SpriteViewer_name",
     "__ct__11clJobRunnerFv": "GameMode_BaseInit",
-    "__ct__12ViewerSpriteFiiPs": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__RTTI__11clJobRunner": "lbl_806CFEAC"
   },
   "src/game/clFlowNamcam.cpp": {
@@ -9634,7 +9634,7 @@
     "@74": "global:lbl_8039C668",
     "@73": "global:lbl_8049B5C8",
     "__ct__11clJobRunnerFv": "GameMode_BaseInit",
-    "__ct__9SpriteObjFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__RTTI__11clJobRunner": "lbl_806CFE98"
   },
   "src/game/RaceHudTransition.cpp": {
@@ -9714,8 +9714,8 @@
     "@220": "@etb_80013144",
     "@249": "@etb_8001314C",
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
-    "__ct__9SpriteObjFiffi": "SpriteAnim_Create",
-    "__ct__9SpriteObjFiiffffff": "Sprite_CreateWithParams",
+    "__ct__6SpriteFiiff": "SpriteAnim_Create",
+    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__ct__11ChoicePanelFiii": "ChoicePanel_ctor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
@@ -9738,8 +9738,8 @@
     "@61": "lbl_8049BBFC",
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
     "__RTTI__13clFlowProcess": "lbl_806CFED8",
-    "__ct__9SpriteObjFiii": "Sprite_InitWithAnim",
-    "__ct__9SpriteObjFiiffffff": "Sprite_CreateWithParams"
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams"
   },
   "src/game/clMnCardT01.cpp": {
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",

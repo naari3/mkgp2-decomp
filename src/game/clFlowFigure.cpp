@@ -2,12 +2,7 @@ extern "C" { int lbl_8049BBE8[5] = {6936, 6937, 6938, 6939, 7874}; }
 /* Attract-mode flow constructor. */
 #include "game/os_time.h"
 
-struct SpriteObj {
-    char pad0[0x30];
-
-    SpriteObj(int anim, int loop, int arg);
-    SpriteObj(int anim, int loop, float x, float y, float sx, float sy, float a, float b);
-};
+#include "game/types/Sprite.h"
 
 #include "game/types/InputState.h"
 
@@ -24,7 +19,7 @@ struct clFlowFigure : clFlowProcess {
     int unk10;
     char pad_14[4];
     OSTime startTime;
-    SpriteObj *sprites[5];
+    Sprite *sprites[5];
 
     clFlowFigure();
     virtual ~clFlowFigure();
@@ -97,11 +92,11 @@ clFlowFigure::clFlowFigure() {
     SetLocalPcbRole(0);
     PreloadResource(0x1B4C);
     PreloadResource(0x1E86);
-    sprites[0] = new SpriteObj(0x1E2, 1, 0);
-    sprites[1] = new SpriteObj(0x1E4, 1, lbl_806DA238, lbl_806DA23C, lbl_806DA240, lbl_806DA240, lbl_806DA200, lbl_806DA240);
-    sprites[2] = new SpriteObj(0x5B, 0, lbl_806DA210, lbl_806DA244, lbl_806DA240, lbl_806DA240, lbl_806DA200, lbl_806DA240);
-    sprites[3] = new SpriteObj(0x10, 0, lbl_806DA210, lbl_806DA214, lbl_806DA240, lbl_806DA240, lbl_806DA200, lbl_806DA240);
-    sprites[4] = new SpriteObj(0x14, 1, lbl_806DA248, lbl_806DA24C, lbl_806DA240, lbl_806DA240, lbl_806DA200, lbl_806DA240);
+    sprites[0] = new Sprite(0x1E2, 1, 0);
+    sprites[1] = new Sprite(0x1E4, 1, lbl_806DA238, lbl_806DA23C, lbl_806DA240, lbl_806DA240, lbl_806DA200, lbl_806DA240);
+    sprites[2] = new Sprite(0x5B, 0, lbl_806DA210, lbl_806DA244, lbl_806DA240, lbl_806DA240, lbl_806DA200, lbl_806DA240);
+    sprites[3] = new Sprite(0x10, 0, lbl_806DA210, lbl_806DA214, lbl_806DA240, lbl_806DA240, lbl_806DA200, lbl_806DA240);
+    sprites[4] = new Sprite(0x14, 1, lbl_806DA248, lbl_806DA24C, lbl_806DA240, lbl_806DA240, lbl_806DA200, lbl_806DA240);
     peerCount = CountPeersWithRole(1);
     unk10 = -1;
     syncValue = PcbSyncTable_GetMyValue();

@@ -25,7 +25,7 @@ struct Sprite;
 struct Cursor {
     Cursor();
     ~Cursor() { Sprite_Destroy(sprite, 1); }
-    SpriteObj *sprite;
+    Sprite *sprite;
     unsigned char on;
     unsigned char state;
     char pad6[2];
@@ -42,7 +42,7 @@ extern "C" {
 void SpriteHandle_DrawAllLayersThunk2(void);
 void SpriteAnim_Draw(void *s);
 extern unsigned char IsCardValid(void);
-extern void Sprite_AdvanceAnim(SpriteObj *s, float dt);
+extern void Sprite_AdvanceAnim(Sprite *s, float dt);
 extern void SetRumbleOutput(int a, int b);
 extern int g_reverseRoundFlag;
 extern const float lbl_806D7AE0;
@@ -108,7 +108,7 @@ int isJapanese(void);
 
 inline Cursor::Cursor() {
     on = 0; state = 0; timer = 0;
-    sprite = (SpriteObj *)new Sprite(0x9e, 1, 394.0f, 394.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    sprite = new Sprite(0x9e, 1, 394.0f, 394.0f, 1.0f, 1.0f, 0.0f, 0.0f);
 }
 #include "game/CSParts.h"
 struct clCSPartsTARanking : clCSPartsInerface {
@@ -348,7 +348,7 @@ extern "C" void clCSPartsTARanking_Show(RankPanel *self)
     sprite->x = lbl_806D7B30;
     sprite->y = lbl_806D7B34;
     SpriteAnim_SetFlag(sprite, 1);
-    item = new PanelItem((SpriteObj *)sprite, 0x2d);
+    item = new PanelItem(sprite, 0x2d);
     item->tracks[0].Set(0.0f, 1.0f, lbl_806D7B08);
     self->vec.push_back(item);
 
@@ -356,7 +356,7 @@ extern "C" void clCSPartsTARanking_Show(RankPanel *self)
     item->tracks[0].Set(0.0f, 1.0f, lbl_806D7B08);
     self->vec.push_back(item);
 
-    self->cursor->sprite->mode = 6;
+    self->cursor->sprite->layer = 6;
     float cursorX = Course_GetRecordCursorX(g_cupId, g_longRoundFlag);
     self->cursor->sprite->x = cursorX;
     self->cursor->sprite->y = lbl_806D7B20;
