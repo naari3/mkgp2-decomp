@@ -1,8 +1,8 @@
 /* Octree shadow entries: reconstructed from the target and adjacent box methods. */
 #include "src/game/bbox/nokobbox_private.h"
 extern const float lbl_806D935C;
-extern int lbl_806D1690, lbl_806D1694;
-extern void fn_80189950(BBox *);
+extern int g_bboxEntryCount, g_bboxNodeCount;
+extern void BBox_FreeEntries(BBox *);
 extern void MemoryManager_TimedFree(void *);
 extern BBox *dtor_8018A0A8(BBox *, short);
 static inline void ClearBounds(BBox *box) {
@@ -19,7 +19,7 @@ static inline void ClearEntries(BBox *box) {
     while (l) {
         ShadowEntry *next = l->next;
         if (l) {
-            lbl_806D1690--;
+            g_bboxEntryCount--;
             MemoryManager_TimedFree(l);
         }
         l = next;
@@ -36,9 +36,9 @@ static inline void DeleteInner(BBox *box) {
             dtor_8018A0A8(box->child, 1);
             box->child = 0;
         }
-        fn_80189950(box);
+        BBox_FreeEntries(box);
         ClearBounds(box);
-        lbl_806D1694--;
+        g_bboxNodeCount--;
         MemoryManager_TimedFree(box);
     }
 }
@@ -54,7 +54,7 @@ static inline void DeleteOuter(BBox *box) {
         }
         ClearEntries(box);
         ClearBounds(box);
-        lbl_806D1694--;
+        g_bboxNodeCount--;
         MemoryManager_TimedFree(box);
     }
 }

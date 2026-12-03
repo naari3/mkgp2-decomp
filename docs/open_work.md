@@ -498,6 +498,11 @@ strings). Tried without result, so start elsewhere or with a new idea:
   `C7VecData` and passing `&up, &v, &axis` fixes the tumble block, but
   `*v = *src` in ArmNormalizeCopy then copies by words (lwz/stw) instead of
   floats, so TryArmInit grows 0xC; would need that copy rewritten too.
+  DONE (n3 lane 1, 12-03): C7Vec derives from C7VecData and has a
+  member-wise copy constructor; both CrossCopy casts are gone (the
+  ExplosionTumble_Init mark removed; TryArmInit keeps its z,y,x locals
+  mark). The extra inlines renumber the unit's @ symbols, so
+  extab_user_renames.json got the new numbers.
 - auto_ONKARTHIT_block.c (lane 2, 2026-12-02): KartItem_Tick's two
   wrap-around `VF(x) - 1.0f` are gone (plain `x -= 1.0f` matches). Still
   needed: the sqrtf slot (inline sqrtf: +0x14 with `x = y; return x`, +8
