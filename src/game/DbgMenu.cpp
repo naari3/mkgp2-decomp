@@ -177,7 +177,6 @@ extern void ItemShowcase_ctor(void *p, int a);
 extern void ItemShowcase_dtor(void *p, int flag);
 extern void ItemShowcase_Draw(void *p);
 extern unsigned char ItemShowcase_Update(void *p);
-extern SceneHdr *DbgScene05_TplTest2_Reset(SceneHdr *p);
 
 extern DbgMenuEntry DbgMenu_HandleInput_data_8041C920[];
 extern int DbgMenu_HandleInput_data_806CF330;
