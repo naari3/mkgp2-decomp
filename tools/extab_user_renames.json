@@ -227,9 +227,6 @@
     "@151": "sdata_806CEFE0_data_8040E7B0",
     "@152": "lbl_803211CC",
     "__ct__11clJobRunnerFv": "GameMode_BaseInit",
-    "__ct__8GMBtModeFv": "BtMode_Init",
-    "__ct__8GMTaModeFv": "TaMode_Init",
-    "__ct__11GMRaceSceneFv": "RaceScene_Init",
     "Update__10clGameMainFv": "GameModeBase_FrameUpdate",
     "Draw__10clGameMainFv": "GameModeBase_FrameUpdate2",
     "__RTTI__11clJobRunner": "data_8040E780_data_806CF174"
@@ -1997,7 +1994,6 @@
   "src/game/clGameBattle.cpp": {
     "Update__12clGameBattleFv": "VSMode_FrameUpdate",
     "Draw__12clGameBattleFv": "RaceScene_RenderFrame",
-    "__ct__12clGameBattleFv": "BtMode_Init",
     "__RTTI__11clGameWorld": "VSMode_FrameUpdate_data_806CF150",
     "__dl__FPv": "MemoryManager_TimedFree",
     "g_playerRenderObj_p0": "g_playerRenderObj",
@@ -8386,7 +8382,6 @@
     "__ct__14FinalLapBannerFPv": "FinalLapBanner_Init",
     "__ct__13WeatherSystemFi": "WeatherSystem_Init",
     "__ct__7RaceHudFP11PathManager": "HUD_Init",
-    "__ct__16clGameTimeAttackFv": "TaMode_Init",
     "__ct__7TaSoundFi": "fn_8023EA80",
     "Update__16clGameTimeAttackFv": "TaMode_FrameUpdate",
     "Draw__16clGameTimeAttackFv": "BtMode_RenderFrame",
@@ -9562,7 +9557,6 @@
     "@26": "@eti_800226A0"
   },
   "src/game/RaceScene_RenderPass.cpp": {
-    "__ct__12clGameSingleFv": "RaceScene_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__14EnvironmentMgrFv": "InputManager_Init",

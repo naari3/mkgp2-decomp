@@ -76,9 +76,9 @@ BuiltinLightDesc g_courseDataInstance = {
 int g_raceResultCode = -2;
 int g_sceneTransitionTimer = -1;
 
-struct GMBtMode { unsigned char opaque[0x38]; GMBtMode(); };
-struct GMTaMode { unsigned char opaque[0x40]; GMTaMode(); };
-struct GMRaceScene { unsigned char opaque[0x40]; GMRaceScene(); };
+struct clGameBattle { unsigned char opaque[0x38]; clGameBattle(); };
+struct clGameTimeAttack { unsigned char opaque[0x40]; clGameTimeAttack(); };
+struct clGameSingle { unsigned char opaque[0x40]; clGameSingle(); };
 
 class clGameMain : public clJobRunner {
 public:
@@ -95,11 +95,11 @@ public:
         lbl_806D134C = 0;
         lbl_806D1350 = 0;
         if (g_gameMode == 2) {
-            scene = (Scene *)new GMBtMode;
+            scene = (Scene *)new clGameBattle;
         } else if (g_gameMode == 1) {
-            scene = (Scene *)new GMTaMode;
+            scene = (Scene *)new clGameTimeAttack;
         } else {
-            scene = (Scene *)new GMRaceScene;
+            scene = (Scene *)new clGameSingle;
         }
     }
     virtual int Update();
