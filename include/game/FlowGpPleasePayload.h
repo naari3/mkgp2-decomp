@@ -4,15 +4,11 @@ struct GpSpriteSlot {
     void *sprite;
     ~GpSpriteSlot() throw() { Sprite_Destroy(sprite, 1); }
 };
-struct GpTextPayload {
-    int flags;
-    GpSpriteSlot slot;
-    char opaque[0x160 - 8];
-    GpTextPayload(int);
-};
+#define KARTINFOPANEL_SPRITE GpSpriteSlot
+#include "game/types/KartInfoPanel.h"
 struct GpPayloadHolder {
-    GpTextPayload *p;
-    GpPayloadHolder(GpTextPayload *q) : p(q) {}
+    KartInfoPanel *p;
+    GpPayloadHolder(KartInfoPanel *q) : p(q) {}
     ~GpPayloadHolder() throw() { delete p; }
 };
 

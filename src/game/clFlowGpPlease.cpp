@@ -39,11 +39,11 @@ int Round_GetLabelAnimId(int);
 int Cup_GetPanelSpriteId(int);
 void CardReward_RollRandomItem();
 void CardReward_Pick(int, int);
-void FKDrawView_SetPos(void *, float, float);
+void KartInfoPanel_SetPos(void *, float, float);
 void ItemInfoPanel_SetItem(void *, int, int);
-void FKDrawView_SetLayerAndSprite(void *, int);
-void FKDrawView_SetLayer(void *, int);
-void FKDrawView_SetAlpha(void *, float);
+void KartInfoPanel_SetLayerAndSprite(void *, int);
+void KartInfoPanel_SetLayer(void *, int);
+void KartInfoPanel_SetAlpha(void *, float);
 void KartInfoPanel_Draw(void *);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
 void SpriteHandle_DrawAllLayersThunk2(void);
@@ -60,7 +60,7 @@ void RaceSlot_SetItemSlotByte(int, int, unsigned char);
 #include "game/FlowGpPleaseItemInfo.h"
 
 inline void nsFlowGpPlease::clItemInfoNode::Draw() {
-    FKDrawView_SetAlpha(holder.p, tracks[0].value);
+    KartInfoPanel_SetAlpha(holder.p, tracks[0].value);
     KartInfoPanel_Draw(holder.p);
 }
 
@@ -102,8 +102,8 @@ clFlowGpPlease::clFlowGpPlease() {
     for (int i = 0; i < 3; i++) {
         panel = new nsFlowGpPlease::clItemInfoNode(g_roundItemChoices[i], 118 + i * 202);
         FadeNodeIn(panel);
-        FKDrawView_SetLayerAndSprite(((nsFlowGpPlease::clItemInfoNode *)panel)->holder.p, 5);
-        FKDrawView_SetLayer(((nsFlowGpPlease::clItemInfoNode *)panel)->holder.p, 6);
+        KartInfoPanel_SetLayerAndSprite(((nsFlowGpPlease::clItemInfoNode *)panel)->holder.p, 5);
+        KartInfoPanel_SetLayer(((nsFlowGpPlease::clItemInfoNode *)panel)->holder.p, 6);
         list.push_back(panel);
     }
     sprite = new Sprite(0x195, 1, 0);

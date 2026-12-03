@@ -7690,7 +7690,7 @@
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__13GpTextPayloadFi": "KartInfoPanel_Construct",
+    "__ct__13KartInfoPanelFi": "KartInfoPanel_Construct",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "@584": "lbl_8039B418",
     "__RTTI__13clFlowProcess": "data_8049AFD0_data_806CFE30",
