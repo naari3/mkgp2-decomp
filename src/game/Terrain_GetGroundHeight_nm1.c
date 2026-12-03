@@ -28,8 +28,8 @@ extern const float lbl_806D239C;
 
 static inline int Terrain_EdgeSide(TerrainTri *tri, int e, float x, float z)
 {
-    float a = -tri->edgeNormal[e][2] * (x - tri->v[e][0]);
-    float b = tri->edgeNormal[e][0] * (z - tri->v[e][2]);
+    float a = -tri->edgeNormal[e][2] * (x - tri->verts[e].x);
+    float b = tri->edgeNormal[e][0] * (z - tri->verts[e].z);
 
     return a + b > 0.0f;
 }

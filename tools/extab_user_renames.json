@@ -430,7 +430,6 @@
   },
   "src/game/Terrain_WallEdgeTest.c": {
     "emptyWallSegment": "extern:Terrain_WallEdgeTest_rodata_802E9828",
-    "@53": "@etb_80005C88",
     "@54": "@eti_8001F8C8"
   },
   "src/game/Object_Color.c": {

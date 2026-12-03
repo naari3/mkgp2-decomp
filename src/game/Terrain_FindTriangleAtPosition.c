@@ -11,29 +11,16 @@
 
 #include "game/types/TerrainGrid.h"
 
-typedef struct TerrainSample {
-    TerrainCell *cell;
-    TerrainTri *triangle;
-    float x;
-    float y;
-    float z;
-    unsigned char onTriangle;
-    unsigned char pad_15[3];
-} TerrainSample;
+#include "game/types/TerrainStepper.h"
 
-typedef struct TerrainStepper {
-    TerrainSample samples[2];
-    unsigned char pad_30[0x18];
-    int index;
-} TerrainStepper;
 
 extern TerrainGrid *g_collisionData;
 extern const float lbl_806D2388;
 
 static inline int Terrain_EdgeSide(TerrainTri *tri, int e, float x, float z)
 {
-    float a = -tri->edgeNormal[e][2] * (x - tri->v[e][0]);
-    float b = tri->edgeNormal[e][0] * (z - tri->v[e][2]);
+    float a = -tri->edgeNormal[e][2] * (x - tri->verts[e].x);
+    float b = tri->edgeNormal[e][0] * (z - tri->verts[e].z);
 
     return a + b > 0.0f;
 }
