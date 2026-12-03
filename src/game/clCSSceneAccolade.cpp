@@ -15,6 +15,7 @@ extern unsigned char lbl_806D7E8C[7];
  */
 
 #include "game/types/VObj.h"
+#include "game/types/clCSModel.h"
 
 #include "game/types/VObjC.h"
 
@@ -232,7 +233,7 @@ inline PtrHolder *PtrHolder_Destroy(PtrHolder *self, short flag) throw() {
 
 struct ObjTrio {
     int f0;
-    VObj *objs[3];
+    clCSModel *objs[3];
     ObjTrio();
     void SetColor(float a) {
         int i;
@@ -256,7 +257,7 @@ struct ObjTrio {
 
 struct ObjPair {
     int f0;
-    VObj *objs[2];
+    clCSModel *objs[2];
     ObjPair();
     void SetAlpha(float a) {
         int i;
@@ -509,11 +510,6 @@ struct GtSync {
     int item;
 };
 
-class GtModel : public VObj {
-public:
-    char pad4[0x1C];
-    GtModel(const char *name, int flag);
-};
 
 /* pump trophy (item 0x9B): three stacked models */
 inline unsigned char IsCleared(int count, int round) {
@@ -524,11 +520,11 @@ inline unsigned char IsCleared(int count, int round) {
     return r;
 }
 
-inline void GtSetPos(VObj *o, const GtVec &p, float k) {
+inline void GtSetPos(clCSModel *o, const GtVec &p, float k) {
     clCSModel_SetPos(o, p.x * k, p.y * k, p.z * k);
 }
 
-inline void GtSetScale(VObj *o, float s, float k) {
+inline void GtSetScale(clCSModel *o, float s, float k) {
     float v = s * k;
     clCSModel_SetScale(o, v, v, v);
 }
@@ -543,7 +539,7 @@ inline ObjTrio::ObjTrio() {
     pos = sPumpTrioPos;
     rot = sPumpTrioRot;
     for (i = 0; i < 3; i++) {
-        objs[i] = new GtModel(ItemRes_LookupByKey_Thunk(0x32), 1);
+        objs[i] = new clCSModel((void *)ItemRes_LookupByKey_Thunk(0x32), 1);
         clCSModel_SetScreenScale(objs[i], 0.0f, 1.0f);
         clCSModel_SetScreenPos(objs[i], 114.0f, 358.0f);
         GtSetPos(objs[i], *pos, 0.02f);
@@ -560,8 +556,8 @@ inline ObjTrio::ObjTrio() {
 inline ObjPair::ObjPair() {
     int i;
     f0 = 1;
-    objs[0] = new GtModel("it_w_09_pump.dat", 1);
-    objs[1] = new GtModel("it_w_09_pump_dodai.dat", 1);
+    objs[0] = new clCSModel((void *)"it_w_09_pump.dat", 1);
+    objs[1] = new clCSModel((void *)"it_w_09_pump_dodai.dat", 1);
     for (i = 0; i < 2; i++) {
         const GtVec &p = sPumpPairPos[i];
         clCSModel_SetScreenScale(objs[i], 0.0f, 1.0f);
@@ -581,22 +577,18 @@ inline ObjPair::ObjPair() {
 void *operator new(size_t);
 void operator delete(void *);
 
-struct CSPVObj {
-    virtual ~CSPVObj();
-};
 
-struct Part3D;
 
 
 struct PairHolder {
     int arg;
-    Part3D *parts[2];
+    clCSModel *parts[2];
     ~PairHolder();
 };
 
 struct TripleHolder {
     int arg;
-    Part3D *parts[3];
+    clCSModel *parts[3];
     ~TripleHolder();
 };
 
@@ -624,7 +616,6 @@ TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float y, float s)
 
 }
 
-#include "game/types/clCSModel.h"
 struct PartVec { float x, y, z; };
 
 /* Three-model holder ctor body: one preview model per slot, placed from
@@ -662,7 +653,7 @@ public:
     /* 0x034 */ unsigned char playerActive;
     /* 0x035 */ unsigned char pad_035[0x3];
     /* 0x038 */ int item;
-    /* 0x03C */ struct VObj *itemModel;
+    /* 0x03C */ clCSModel *itemModel;
     /* 0x040 */ unsigned char cupCleared;
     /* 0x041 */ unsigned char pad_041[0x3];
     /* 0x044 */ struct VObj14F *coinPanel;
@@ -702,7 +693,7 @@ extern "C" TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float 
     h->arg = arg;
     k = lbl_806D7EF4;
     for (i = 0; i < 3; i++) {
-        c->parts[0] = (Part3D *)new clCSModel((void *)ItemRes_LookupByKey_Thunk(0x32), 1);
+        c->parts[0] = new clCSModel((void *)ItemRes_LookupByKey_Thunk(0x32), 1);
         clCSModel_SetScreenScale(c->parts[0], lbl_806D7E30, lbl_806D7E2C);
         clCSModel_SetScreenPos(c->parts[0], x, y);
         clCSModel_SetPos(c->parts[0], pos->x * s, pos->y * s, pos->z * s);
@@ -720,7 +711,7 @@ TripleHolder::~TripleHolder() {
     int i;
 
     for (i = 0; i < 3; i++) {
-        delete (CSPVObj *)parts[i];
+        delete parts[i];
     }
 }
 extern "C" void ItemTrio_Update(void) {
@@ -742,8 +733,8 @@ extern "C" void ItemTrio_SetAlpha(TripleHolder *h, float a) {
 extern "C" ObjPair *PumpPair_Init(ObjPair *h, int arg, float x, float y, float s) {
     int i;
     h->f0 = arg;
-    h->objs[0] = new GtModel("it_w_09_pump.dat", 1);
-    h->objs[1] = new GtModel("it_w_09_pump_dodai.dat", 1);
+    h->objs[0] = new clCSModel((void *)"it_w_09_pump.dat", 1);
+    h->objs[1] = new clCSModel((void *)"it_w_09_pump_dodai.dat", 1);
     for (i = 0; i < 2; i++) {
         const GtVec &p = sPumpPairPos[i];
         clCSModel_SetScreenScale(h->objs[i], 0.0f, 1.0f);
@@ -758,7 +749,7 @@ PairHolder::~PairHolder() {
     int i;
 
     for (i = 0; i < 2; i++) {
-        delete (CSPVObj *)parts[i];
+        delete parts[i];
     }
 }
 extern "C" void PumpPair_Update(void) {
@@ -912,7 +903,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
             pumpPair = new ObjPair;
             pumpPair->SetAlpha(0.0f);
         } else {
-            itemModel = new GtModel(ItemRes_LookupByKey_Thunk(item), 1);
+            itemModel = new clCSModel((void *)ItemRes_LookupByKey_Thunk(item), 1);
             clCSModel_SetScreenScale(itemModel, 0.0f, 1.0f);
             clCSModel_SetScreenPos(itemModel, 114.0f, 358.0f);
             clCSModel_SetPos(itemModel, 0.02f * pose->pos[0], 0.02f * pose->pos[1], 0.02f * pose->pos[2]);
