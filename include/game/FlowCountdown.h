@@ -31,7 +31,7 @@ int Fraction_GetDigit(int value, int digit);
 }
 
 /* One of the fifteen blinking timer dots (__vt__9clCGameKP __vt__17clMnTimeLightsSpr). */
-struct CountdownDot : FlowTask {
+struct CountdownDot : clMnTaskInterface {
     int active;
     int index;
     int layer;
@@ -44,7 +44,7 @@ struct CountdownDot : FlowTask {
         y = py;
     }
     CountdownDot(int idx, int layer_)
-        : FlowTask(idx), active(0), layer(layer_), x(lbl_806DA880), y(lbl_806DA880),
+        : clMnTaskInterface(idx), active(0), layer(layer_), x(lbl_806DA880), y(lbl_806DA880),
           scale(new FlowFaderF(lbl_806DA880)), fade(new FlowFaderI) {
         if (idx < 0 || idx > 14) {
             index = 0;
@@ -60,7 +60,7 @@ struct CountdownDot : FlowTask {
 };
 
 /* Big seconds numeral (__vt__9clCGameKP __vt__14clMnTimeNumSpr). */
-struct CountdownDigit : FlowTask {
+struct CountdownDigit : clMnTaskInterface {
     int layer;
     float x;
     float y;
@@ -72,7 +72,7 @@ struct CountdownDigit : FlowTask {
         y = py;
     }
     CountdownDigit(int id, int layer_, int secs)
-        : FlowTask(id), layer(layer_), x(lbl_806DA880), y(lbl_806DA880), seconds(secs),
+        : clMnTaskInterface(id), layer(layer_), x(lbl_806DA880), y(lbl_806DA880), seconds(secs),
           scale(new FlowFaderF(lbl_806DA880)), fade(new FlowFaderI) {
         int i;
         int *res;
@@ -90,7 +90,7 @@ struct CountdownDigit : FlowTask {
 };
 
 /* Countdown host (__vt__9clCGameKP __vt__15clMnTimeSprTask). */
-struct Countdown : FlowTask {
+struct Countdown : clMnTaskInterface {
     VHolder<FlowSceneList> list;
     int layer;
     float x;
@@ -179,7 +179,7 @@ void Draw__17clMnPedalFontLeftFv(BannerPartB *part);
 }
 
 /* Animated "time up"-style banner (0x801FFAC0). */
-struct CountdownBanner : FlowTask {
+struct CountdownBanner : clMnTaskInterface {
     int type;
     int layer;
     int state;

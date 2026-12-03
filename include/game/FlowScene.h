@@ -42,11 +42,8 @@ template <class T> struct VHolder {
     }
 };
 
-/* The menu task bases (game/types/clYTaskInterface.h) under their old
- * flow names. */
+/* The menu task bases. */
 #include "game/types/clYTaskInterface.h"
-typedef clYTaskInterface FlowRoot;
-typedef clMnTaskInterface FlowTask;
 
 /* 0x230-byte text manager (ctor fn_80149214, dtor dtor_800869D0). */
 struct TextManager {
@@ -77,7 +74,7 @@ int CreditMgr_GetCoinCount(int slot, int mode);
 struct ListNode {
     ListNode *prev;
     ListNode *next;
-    FlowTask *task;
+    clMnTaskInterface *task;
 };
 
 struct ListIter {
@@ -124,8 +121,8 @@ struct SceneListImpl : FlowSceneList {
 };
 
 extern "C" {
-FlowTask *MnTaskManager_Find(FlowSceneList *list, int id);
-void MnTaskManager_Add(FlowSceneList *list, FlowTask *task, int mode);
+clMnTaskInterface *MnTaskManager_Find(FlowSceneList *list, int id);
+void MnTaskManager_Add(FlowSceneList *list, clMnTaskInterface *task, int mode);
 void MnTaskManager_KillAll(FlowSceneList *list);
 }
 
@@ -177,7 +174,7 @@ struct FlowFaderI : FlowFader {
     void Set(int from, int to, short dur); /* TweenI_Set */
 };
 
-struct FlowScene : FlowTask {
+struct FlowScene : clMnTaskInterface {
     VHolder<FlowSceneList> list;
     VHolder<FlowFaderI> fader;
     int state;

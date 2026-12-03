@@ -28,7 +28,7 @@ extern "C" bool FlowSceneList_Contains(FlowSceneList *list, unsigned int id) {
     return 0;
 }
 
-extern "C" FlowTask *FlowSceneList_Find(FlowSceneList *list, unsigned int id) {
+extern "C" clMnTaskInterface *FlowSceneList_Find(FlowSceneList *list, unsigned int id) {
     for (It it = Begin(list); it != End(list); ++it) {
         if (id == (unsigned int)it.node->task->id) {
             return it.node->task;
