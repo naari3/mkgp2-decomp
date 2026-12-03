@@ -14,12 +14,11 @@
  * that declares g_cupId and DebugPrintf (resultscene_shared.h).
  */
 #include "game/types/clSceneInterface.h"
-/* The podium is only reached through its base, with the out-of-line
- * destructor, so these units emit no weak copy of it. */
+/* No weak copy of the base destructor in these units. */
 #ifndef GAME_TYPES_CLCSPARTSINERFACE_H
 #define CLCSPARTS_EXTERN_DTOR
 #endif
-#include "game/types/clCSPartsInerface.h"
+#include "game/types/clCSPartsPlatform.h"
 #include "game/types/ConfettiField.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/SpriteHolder.h"
@@ -73,7 +72,7 @@ struct clAccoladeTask : clCSSceneEnding::clTaskInterface {
     float timer;
     unsigned char drawPending; /* set by Update, cleared by Draw */
     ConfettiField *confetti;
-    clCSPartsInerface *platform; /* a clCSPartsPlatform: the podium */
+    clCSPartsPlatform *platform; /* the podium */
     void *sprite;           /* the accolade sprite */
     ResCtrl dim;            /* black quad that darkens the podium */
     ResCtrl fade;           /* black quad of the fades */

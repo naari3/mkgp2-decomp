@@ -25,7 +25,7 @@ inline clAccoladeTask::clAccoladeTask(int i) {
     SpriteHandle_ResetAll(); idx=i; stage=0; timer=lbl_806D8678; drawPending=0;
     sound=0x1f; soundStarted=0;
     confetti=new ConfettiField;
-    platform=new ResultInnerModel(0);
+    platform=new clCSPartsPlatform(0);
     clCSPartsPlatform_Spawn(platform,0,g_characterId);
     sprite=new ResultPopupSprite(EndingIntroSpriteIds[i],1,0);
     dim.mode=2; dim.SetSize(lbl_806D867C,lbl_806D8680);

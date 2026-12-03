@@ -474,10 +474,7 @@ extern "C" const unsigned int data_8048EEE8_rodata_80363CD4[7] = {
 
 
 
-struct clCSPartsPlatform {
-    char data[0x48];
-    clCSPartsPlatform(int flag);
-};
+#include "game/types/clCSPartsPlatform.h"
 struct clCSPartsResultStage {
     char data[0x28];
     clCSPartsResultStage();
