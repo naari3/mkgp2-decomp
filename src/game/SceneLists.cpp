@@ -57,7 +57,6 @@ struct ListNodeGuard {
 
 #include "game/types/MenuTarget.h"
 
-#include "game/types/OptionMenu.h"
 
 /* TOP-END */
 
@@ -219,7 +218,6 @@ void CardBrowseList_Init(List *l);
 DataBuf *dtor_80157EC0(DataBuf *self, short flag);
 void clCSSceneCardBrowse_Draw(DrawScene *self);
 void clCSSceneCardBrowse_Update(void);
-void CardBrowse_UpdatePage(OptionMenu *self, int mode);
 void CardBrowse_DrawTimeAttackData(void);
 void CardBrowse_DrawVersusData(void);
 void CardBrowse_DrawGrandPrixData(void);
