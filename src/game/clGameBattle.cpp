@@ -595,17 +595,7 @@ struct VsCarObject {
     unsigned char pad00[0x28];
     KartMove *move;
 };
-struct VsInputPlayer {
-    virtual void v0();
-    virtual void v1();
-    virtual float Accel();
-    virtual void v3();
-    virtual float Steer();
-    virtual float Brake();
-    virtual unsigned char Pressed(int mask);
-    virtual void v7();
-    virtual unsigned int Held(int mask);
-};
+#include "game/types/clInputInterface.h"
 extern "C" {
 extern int g_currentSceneState;
 extern unsigned char g_isCommHost;
@@ -660,7 +650,7 @@ void PlayStats_IncVsPlay(void);
 void PlayStats_IncVsPeerCount(void);
 void VoiceQueue_Clear(int a);
 void *GetInputManager(void);
-VsInputPlayer *InputMgr_GetPlayer(void *mgr, int index);
+clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
 int GetCoinMilage(PlayerData *playerData);
 void *GetPlayerCarObject(void);
 void CoinJumpFlasher_Toggle(void *car);
@@ -810,7 +800,7 @@ struct VsSyncBits {
 static inline int VsRank(KartDriver *r) { return r->humanRank; }
 int clGameBattle::Update()
 {
-    VsInputPlayer *pad;
+    clInputInterface *pad;
     unsigned int held[4];
     unsigned char *send;
     long long now;
@@ -848,7 +838,7 @@ int clGameBattle::Update()
     }
 
     pad = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (!g_raceEnded && pad->Held(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
+    if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
         CoinJumpFlasher_Toggle(GetPlayerCarObject());
     }
 
@@ -1089,7 +1079,7 @@ int clGameBattle::Update()
         }
 
         if (i == g_vsMyPcb) {
-            CarObject_ApplyInput_AI(g_carObjects[i], started, accel, VsQuantizeInput(pad->Accel()), steer, brake);
+            CarObject_ApplyInput_AI(g_carObjects[i], started, accel, VsQuantizeInput(pad->GetSteering()), steer, brake);
         } else {
             CarObject_ApplyInput_AI(g_carObjects[i], started, accel, accel, steer, brake);
         }
@@ -1321,7 +1311,7 @@ int clGameBattle::Update()
             }
         }
     }
-    if (!g_ezTopUseMenuSystem && pad->Pressed(0x400) == 1) {
+    if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) {
         return 4;
     }
     return -2;
