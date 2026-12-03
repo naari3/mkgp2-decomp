@@ -226,8 +226,6 @@ extern void *memset(void *p, int c, unsigned long n);
 extern unsigned int g_lakituStartAnimDone;
 extern unsigned int g_raceEnded;
 extern unsigned int g_raceTimeRemaining;
-extern unsigned int g_weatherSystem;
-extern unsigned int lbl_806D109C;
 extern unsigned char lbl_806D1290;
 extern unsigned int lbl_806D4F48;
 extern unsigned int lbl_806D4F4C;
@@ -292,7 +290,6 @@ extern "C" {
 /* refine if the real prototype matters for header consumers. */
 #include "game/types/size_t.h"
 extern float BuildOrientationFromYaw(float yaw);
-extern void *CarObject_GetRenderObj(void *car);
 extern void CarObject_SetReverse(void *car, int arg);
 extern void CarObject_SetPosition(void *car, void *pos);
 extern void CourseObjectManager_Init();
@@ -302,39 +299,24 @@ extern void *GetCourseDataPtr(void);
 extern float GetCourseStartYaw(void);
 extern int GetDisplayBufferIndex(void);
 extern int *GetKartModelNameEntry(int chara, int arg);
-extern void *GetRaceContextPtr();
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern int IsUraCourseFromSubMode(void);
 extern void ItemObjectManager_Init();
-extern int MiniGame_GetTimerValue(void);
 extern void PreloadEffectResources(int id);
 extern void ProcessSystemTick(int arg);
-extern void RankingTable_Init(void *);
 extern int HSD_LObjLoadDesc(void *desc);
 extern void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 extern void Scene3D_SetupProjection(void *scene, float a, float b);
-extern void SetActiveCamera(int, void *);
 extern void SetCourseScene3D(void *scene);
-extern void SetPlayerCarObject(void *);
-extern void SetResourceLoadingFlag(int);
 extern void SoundChannels_ClearAll();
 extern void SoundDriver_GetOrCreate(int arg);
 extern void TransitionEffect_GetOrCreate();
 extern void Vec3_Normalize(void *src, void *dst);
-extern void Vec3_Subtract(void *a, void *b, void *out);
 
 /* --- extern decls: sda21-referenced data --- */
 extern int g_characterId;
-extern unsigned int g_lakituStartAnimDone;
-extern unsigned int g_raceCamera;
-extern unsigned int g_raceEnded;
-extern unsigned int g_raceTimeRemaining;
-extern unsigned int g_weatherSystem;
 extern int lbl_806D12BC;
-extern unsigned int lbl_806D4F50;
-extern unsigned int lbl_806D4F54;
-extern unsigned int lbl_806D4F5C;
 extern unsigned int lbl_806D4F70;
 extern unsigned int lbl_806D4F78;
 extern unsigned int lbl_806D4F7C;
@@ -346,7 +328,6 @@ extern unsigned int lbl_806D4F88;
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 
-extern unsigned int __vt__9clCGameWC[];
 extern unsigned int __vt__7clCGame[];
 
 /* --- function index (1 fns, .text 0x800AD910..0x800ADDA0) ---
