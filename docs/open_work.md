@@ -137,6 +137,14 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
   Both marks are a local table (same-unit data base `addi rX,r31,N`) indexed
   by a value scaled with mulli; whatever makes MWCC put the scaled index first
   in the add would fix both.
+  A row pointer variable, a `(const char *)` byte offset and an explicit
+  table-pointer local give the same swap in TaPassword; only the uintptr_t
+  integer sum matches.
+- CardData_InitDefaults tail: with the test removed (or a plain `return;`)
+  the only difference is the epilogue's `lwz r0,20(r1)` scheduled after the
+  r31/r30 restores (4 lines). The target needs the epilogue in its own block.
+  Note the gpResult loop clears 0x30 bytes of a `[6][4]` array, so the
+  field's real type (and the loop the original wrote) is probably different.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
