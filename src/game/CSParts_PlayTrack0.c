@@ -1,10 +1,11 @@
-typedef struct Obj {
+/* The yes/no window's arrow (clCSPartsYNWindow): its animation at 0x18. */
+typedef struct CSPartsArrow {
     unsigned char pad_0[0x18];
-    int f_18;
-} Obj;
+    int anim; /* 0x18 */
+} CSPartsArrow;
 
 extern void CSAnim_PlayTrack(int, int);
 
-void CSParts_PlayTrack0(void *p0) {
-    CSAnim_PlayTrack(((Obj *)p0)->f_18, 0);
+void CSParts_PlayTrack0(CSPartsArrow *self) {
+    CSAnim_PlayTrack(self->anim, 0);
 }
