@@ -323,7 +323,7 @@ extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
         self->state = 2;
         self->fade->Set(255, 0, 8);
         self->color = 0xFFFFFF00;
-        fn_801FE1D8();
+        UiSE_NamCamDone();
         self->list->KillAll();
     }
 }

@@ -9,7 +9,7 @@ void Sprite_SetupAnim(Sprite *,int,int,int);
 void TexMgr_SetScale(TextManager *,float,float);
 void ResCtrl_Clear(ResCtrl *);
 void SpriteAnim_SetFlag(Sprite *,int);
-void fn_801FE1D4();
+void UiSE_PanelOpen();
 }
 static inline void FKShowIcon(ResCtrl *r,FKPosition p) { r->Show(p.x,p.y,lbl_806DA1C0); }
 #endif

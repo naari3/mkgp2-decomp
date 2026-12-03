@@ -6,13 +6,14 @@
 extern void SoundMgr_Play(int id);
 extern int isJapanese(void);
 
-void fn_801FE1D0(void) {
+/* Hooks with no sound left in them. */
+void UiSE_PanelClose(void) {
 }
 
-void fn_801FE1D4(void) {
+void UiSE_PanelOpen(void) {
 }
 
-void fn_801FE1D8(void) {
+void UiSE_NamCamDone(void) {
     SoundMgr_Play(0x16);
 }
 
@@ -38,11 +39,13 @@ void UiSE_CountdownTick(int time) {
     }
 }
 
-void fn_801FE2B8(void) {
+/* The entered card name is not allowed. */
+void UiSE_NameRejected(void) {
     SoundMgr_Play(0xC);
 }
 
-void fn_801FE2DC(void) {
+/* One character erased in the name entry. */
+void UiSE_Backspace(void) {
     SoundMgr_Play(0xB);
 }
 
