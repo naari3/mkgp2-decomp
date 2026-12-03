@@ -278,7 +278,7 @@ static inline void ApplyFade(ItemSelectState *self, float fade) {
     SpriteHandle_SetActiveFlag(self->sprites[2], 1);
     unsigned int color = -256;
     color = (color & ~0xffU) | (alpha & 0xff);
-    *(unsigned int *)(self->auxBuffer->data + 0x20) = color;
+    self->auxBuffer->color = color;
 }
 static inline int characterId() {
  int id=g_characterId; if(id<0) id=0; if(id>=13) id=0; return id;
@@ -323,10 +323,10 @@ static inline void SetTextAlpha(ItemGridState *self, int alpha) {
     unsigned int color = 0xffffff00 | a;
     unsigned int title = 0xe0202000 | a;
     for (int i = 0; i < 3; i++) {
-        *(unsigned int *)(self->texts[i][0]->data + 0x20) = title;
-        *(unsigned int *)(self->texts[i][1]->data + 0x20) = color;
-        *(unsigned int *)(self->texts[i][2]->data + 0x20) = color;
-        *(unsigned int *)(self->texts[i][3]->data + 0x20) = color;
+        self->texts[i][0]->color = title;
+        self->texts[i][1]->color = color;
+        self->texts[i][2]->color = color;
+        self->texts[i][3]->color = color;
     }
 }
 static inline void InitializeGridItem(ItemGridState *self, PlayerData *player, int *ids, int i) {
@@ -599,11 +599,11 @@ extern "C" void RefillChoice_Update(RefillChoice *self) {
             self->groups[0]->sprite->alpha = fade;
             int alpha = lbl_806DB894 * fade;
             unsigned int color = 0xffffff00 | (alpha & 0xff);
-            *(unsigned int *)(self->text[0]->data + 0x20) = color;
-            *(unsigned int *)(self->text[1]->data + 0x20) = color;
-            *(unsigned int *)(self->text[2]->data + 0x20) = color;
-            *(unsigned int *)(self->text[3]->data + 0x20) = color;
-            *(unsigned int *)(self->text[0]->data + 0x20) = 0xe0202000 | (alpha & 0xff);
+            self->text[0]->color = color;
+            self->text[1]->color = color;
+            self->text[2]->color = color;
+            self->text[3]->color = color;
+            self->text[0]->color = 0xe0202000 | (alpha & 0xff);
         }
     }
     if (self->groups[0] && (horizontal != 0 || vertical != 0)) {
@@ -611,10 +611,10 @@ extern "C" void RefillChoice_Update(RefillChoice *self) {
         else SpriteAnimParamBlock_Reload(self->groups[0], 0x1a3);
         self->phase = 0;
         self->groups[0]->sprite->alpha = lbl_806DB888;
-        *(unsigned int *)(self->text[0]->data + 0x20) = 0xffffff00;
-        *(unsigned int *)(self->text[1]->data + 0x20) = 0xffffff00;
-        *(unsigned int *)(self->text[2]->data + 0x20) = 0xffffff00;
-        *(unsigned int *)(self->text[3]->data + 0x20) = 0xffffff00;
+        self->text[0]->color = 0xffffff00;
+        self->text[1]->color = 0xffffff00;
+        self->text[2]->color = 0xffffff00;
+        self->text[3]->color = 0xffffff00;
     }
     RefillChoice *cursor;
     const float *xs;
@@ -681,7 +681,7 @@ ItemGridState::ItemGridState() {
         for (col=0;col<4;++col) {
             this->texts[row][col]=new TextManager;
             TexMgr_SetTexture(this->texts[row][col],lbl_806DB8F8);
-            *(float *)(this->texts[row][col]->data+0x22c)=lbl_806DB8A0;
+            this->texts[row][col]->advance=lbl_806DB8A0;
         }
     }
 
@@ -763,7 +763,7 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
     case 3:
         if (self->timer >= 7 && self->timer <= 15 && self->selected == 1) {
             int alpha = (int)(255.0f * (1.0f - (self->timer - 7) * lbl_806DB918));
-            unsigned char current = *(unsigned int *)(self->texts[0][0]->data + 0x20);
+            unsigned char current = self->texts[0][0]->color;
             if ((unsigned char)alpha > current) alpha = current;
             SetTextAlpha(self, alpha);
         }
@@ -839,10 +839,10 @@ extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[group], 0x1ecf, 0x1ecd);
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[group], 0x1ed1, 0x1ecd);
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[group], 0x1ed3, 0x1ecd);
-        *(unsigned int *)(self->texts[i][0]->data + 0x20) = 0xffffff00;
-        *(unsigned int *)(self->texts[i][1]->data + 0x20) = 0xffffff00;
-        *(unsigned int *)(self->texts[i][2]->data + 0x20) = 0xffffff00;
-        *(unsigned int *)(self->texts[i][3]->data + 0x20) = 0xffffff00;
+        self->texts[i][0]->color = 0xffffff00;
+        self->texts[i][1]->color = 0xffffff00;
+        self->texts[i][2]->color = 0xffffff00;
+        self->texts[i][3]->color = 0xffffff00;
     }
     PresentationParams(self);
     self->timer = 0;
@@ -866,10 +866,10 @@ ItemSelectState::ItemSelectState() {
  for(int i=0;i<5;i++){SpriteHandle_SetActiveFlag(sprites[i],0);SpriteHandle_RecomputeCull(sprites[i]);}
  auxBuffer=new TextManager;
  if(!isJapanese())TexMgr_SetTexture(auxBuffer,"\x83\x41\x83\x43\x83\x65\x83\x80\x82\xf0\x82\x52\x82\xc2\x91\x49\x82\xf1\x82\xc5\x89\xba\x82\xb3\x82\xa2");
- else {*(float *)(auxBuffer->data+0x22c)=lbl_806DB928;TexMgr_SetTexture(auxBuffer,"3 items will be selected");}
- *(int *)(auxBuffer->data+0x18)=1;
+ else {auxBuffer->advance=lbl_806DB928;TexMgr_SetTexture(auxBuffer,"3 items will be selected");}
+ auxBuffer->font=1;
  TexMgr_SetPos(auxBuffer,lbl_806DB92C,lbl_806DB930);TexMgr_ApplyAlign(auxBuffer);
- *(unsigned int *)(auxBuffer->data+0x20)=0xffffff00;
+ auxBuffer->color=0xffffff00;
  unsigned int *table; float *ys; PlayerData *player; int row; int col;
  table=(unsigned int *)g_itemGridIds;
  ys=(float *)choiceY;
@@ -1072,7 +1072,7 @@ extern "C" void ItemSelect_InitSprites(ItemSelectState *self) {
     for (i = 0; i < 4; ++i, cursor = (RefillChoice *)((char *)cursor + 4)) {
         cursor->text[0] = new TextManager;
         TexMgr_SetTexture(cursor->text[0], lbl_806DB8F8);
-        *(float *)(cursor->text[0]->data + 0x22c) = lbl_806DB8A0;
+        cursor->text[0]->advance = lbl_806DB8A0;
         TexMgr_ApplyAlign(cursor->text[0]);
     }
     choice->phase = 0;

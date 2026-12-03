@@ -11,7 +11,7 @@ struct IconPack {
         for(int i=0;i<4;i++) if(values[i]) {delete values[i];values[i]=0;}
     }
 };
-struct TextManager { char data[0x230]; TextManager(); ~TextManager() {} };
+#include "game/types/TextManager.h"
 struct ItemSelectState {
     IconPack *iconArray;
     void *groups[9];
