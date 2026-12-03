@@ -13,7 +13,6 @@ extern "C" {
 void TweenI_Set(clCounterInterface *fader, int a, int b, int c);
 }
 
-#include "game/types/CardEjectTask.h"
 
 clMnCardT0Interface::~clMnCardT0Interface() {
     MnTaskManager_KillAll(list.p);

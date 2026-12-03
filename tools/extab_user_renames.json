@@ -6789,7 +6789,6 @@
     "@95": "@eti_8002930C"
   },
   "src/game/clMnCardT0Interface_m2.cpp": {
-    "__ct__13CardEjectTaskFi": "__ct__11clMnCardErrFi",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@24": "@etb_80017C2C",
