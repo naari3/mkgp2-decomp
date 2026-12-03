@@ -82,7 +82,7 @@ extern void HUD_FrameUpdate(void *);
 extern unsigned char InputCmd_GetDetectedFlag(void *);
 extern void InputCmd_PushSample(void *, int, float, float, float);
 extern void InputCmd_TickAndDetectAndClear(void *);
-extern struct CoinInputPlayer *InputMgr_GetPlayer(void *, int);
+extern class clInputInterface *InputMgr_GetPlayer(void *, int);
 extern unsigned char Input_IsItemButtonPressed(unsigned int);
 extern unsigned char IsCardValid(void);
 extern unsigned char IsRaceStarted(void);
@@ -866,18 +866,7 @@ struct KPCourseData {
     unsigned char loseShellOnHit; /* 0x10 */
 };
 
-/* same vtable as CoinInputPlayer, with the slot at 0x28 typed */
-struct CoinUpdatePad {
-    virtual void v08();
-    virtual void v0C();
-    virtual float Steer();
-    virtual void v14();
-    virtual float Accel();
-    virtual float Brake();
-    virtual unsigned char Pressed(int mask);
-    virtual unsigned char Held(int mask);
-    virtual unsigned int Buttons(int mask);
-};
+#include "game/types/clInputInterface.h"
 
 
 static inline void CoinShot_Spawn(clCGameCoinBase *pm, int kind, const Vec3 &pos, float angle) {
@@ -1034,7 +1023,7 @@ static inline float CoinQuantize(float v) {
 
 int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     void *bus;
-    CoinUpdatePad *pad;
+    clInputInterface *pad;
     CoinShell *ss;
     Vec3 pos;
     Vec3 side;
@@ -1080,13 +1069,13 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         CGameCoin_ProcessInput(SINGLETON_INSTANCE(input));
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
-    pad = (CoinUpdatePad *)InputMgr_GetPlayer(GetInputManager(), 0);
+    pad = InputMgr_GetPlayer(GetInputManager(), 0);
     pos.x = 0.0f;
     pos.y = 0.0f;
     pos.z = 370.0f;
 
     if (demoMode == 0) {
-        steer = pad->Steer();
+        steer = pad->GetSteering();
         bus = driver->itemBus;
         ItemEffectBus_SnapshotAndFullReset(bus);
         if (IsRaceStarted()) {
@@ -1094,9 +1083,9 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             if (jumpT >= 0.0f || hitT >= 0.0f || lane != laneTarget) {
                 busy = 1;
             }
-            brake = pad->Brake();
-            accel = pad->Accel();
-            steer2 = pad->Steer();
+            brake = pad->GetBrake();
+            accel = pad->GetAccelerator();
+            steer2 = pad->GetSteering();
             InputCmd_PushSample(cmd, 0, CoinQuantize(steer2), CoinQuantize(accel), CoinQuantize(brake));
             InputCmd_TickAndDetectAndClear(cmd);
             Shell_UpdateState(shellSet);
@@ -1142,7 +1131,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             case 3:
                 if (!busy) {
                     if (CoinShell_IsReady(shell.active)
-                        && Input_IsItemButtonPressed(pad->Buttons(0xE3FF))
+                        && Input_IsItemButtonPressed(pad->GetPressed(0xE3FF))
                         && KartPreview_AnimThrowShell(rival)) {
                         SetRumbleOutput(0, 0);
                         SetRumbleOutput(1, 0);
@@ -2262,18 +2251,6 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     g_drawManager = 0;
 }
 
-struct CoinInputPlayer {
-    virtual void v08();
-    virtual void v0C();
-    virtual float Steer();
-    virtual void v14();
-    virtual float Accel();
-    virtual float Brake();
-    virtual unsigned char Pressed(int mask);
-    virtual unsigned char Held(int mask);
-    virtual void v28();
-    virtual unsigned int Down(int mask);
-};
 
 /* Steering-wheel coin input: walks the wheel notch position one step at a
  * time towards the clamped stick position and turns notch crossings into
@@ -2286,7 +2263,7 @@ static inline float CoinPcbSpeed(void)
 
 extern "C" void CGameCoin_ProcessInput(CoinInput *s)
 {
-    CoinInputPlayer *pl;
+    clInputInterface *pl;
     int target;
     unsigned char flipped;
     int notch;
@@ -2307,7 +2284,7 @@ extern "C" void CGameCoin_ProcessInput(CoinInput *s)
     }
     pl = InputMgr_GetPlayer(GetInputManager(), 0);
     s->dir = 0;
-    target = Clamp_Int((int)(*(float *)&lbl_806D7194 * pl->Steer()), -3, 3);
+    target = Clamp_Int((int)(*(float *)&lbl_806D7194 * pl->GetSteering()), -3, 3);
     notch = s->notch;
     moved = 0;
     flipped = 0;
@@ -2381,17 +2358,17 @@ extern "C" void CGameCoin_ProcessInput(CoinInput *s)
     }
     s->buttons = 0;
     cmd = 0;
-    if (pl->Down(0x2000)) {
+    if (pl->GetHeld(0x2000)) {
         s->buttons |= lbl_806D7268;
     }
-    if (pl->Accel() > *(float *)&lbl_806D7270) {
+    if (pl->GetAccelerator() > *(float *)&lbl_806D7270) {
         s->buttons |= lbl_806D726C;
     }
     if (s->buttons & ~s->prevButtons) {
         cmd = 1;
-    } else if (pl->Brake() > *(float *)&lbl_806D7270) {
+    } else if (pl->GetBrake() > *(float *)&lbl_806D7270) {
         cmd = 2;
-    } else if (pl->Down(0x400)) {
+    } else if (pl->GetHeld(0x400)) {
         cmd = 3;
     }
     if (cmd == s->lastCmd) {
