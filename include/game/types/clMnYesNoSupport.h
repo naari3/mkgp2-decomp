@@ -35,16 +35,8 @@ template <class T> struct VHolder {
 
 #include "game/types/clMnTaskInterface.h"
 
-struct TextManager {
-    char pad000[0x18];
-    int visible;
-    char pad01C[4];
-    unsigned int color;
-    char pad024[0x22C - 0x24];
-    float scale;
-    TextManager();
-    ~TextManager();
-};
+#define TEXTMANAGER_EXTERN_DTOR
+#include "game/types/TextManager.h"
 
 extern "C" {
 int isJapanese(void);
