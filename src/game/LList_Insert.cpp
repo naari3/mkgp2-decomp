@@ -196,7 +196,7 @@ static inline InputState *input_state(void)
 
 
 
-struct LNode { LNode *prev; LNode *next; };
+#include "game/types/LNode.h"
 struct LList { int size; LNode head; };
 struct LPos { LNode *n; LPos(LNode *p) : n(p) {} LPos(const LPos &p) : n(p.n) {} };
 struct LBuf {

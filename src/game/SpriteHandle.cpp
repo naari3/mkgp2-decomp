@@ -32,10 +32,7 @@ extern "C" void MemoryManager_TimedFree(void *p);
 
 #include "game/types/Vec3.h"
 
-struct LNode {
-    LNode *prev;
-    LNode *next;
-};
+#include "game/types/LNode.h"
 
 class LListImp {
 public:
