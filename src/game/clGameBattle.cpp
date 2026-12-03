@@ -15,6 +15,7 @@
  * Every part uses the real symbol names (no `_pN` aliases left); the frame
  * update reads the karts and item roulettes through the VsCarObject and
  * ItemSelectView layouts. */
+#include "game/types/KartModelFiles.h"
 #include "game/types/text_word.h"
 #include "game/types/LakituStart.h"
 #include "game/types/PlayerData.h"
@@ -166,7 +167,7 @@ void SetPlayerCarObject(CarObject*);
 void* CourseData_GetDefaultPathKey_Safe();
 int PathManager_RegisterCarObject(PathManager*, float*, float*, float*, CarObject*, void*, int);
 void LakituStart_SetCountdownHoldFrames(LakituStart*, int);
-void** GetKartModelNameEntry(int, int);
+KartModelFiles *GetKartModelNameEntry(int, int);
 void Scene3D_GetCameraPos(clCamera*, float*, float*);
 void Scene3D_SetupProjection(clCamera*, float, float);
 float RaceScene_GetPerspFovyForCup();
@@ -303,7 +304,7 @@ void VSMode_Init(void* self_)
     self->lakitu = new LakituStart("jyugemu_start.dat", g_vsKartSlot,
         lbl_806D47A4, lbl_806D47A4, lbl_806D47A4);
     LakituStart_SetCountdownHoldFrames(self->lakitu, 0x4E20);
-    self->scene = new clCamera((const char *)*GetKartModelNameEntry(GetKartSlotCharId(g_vsKartSlot), -1));
+    self->scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_vsKartSlot), -1)->full);
     self->flag = new JyugemuFlag(self->scene);
     self->reverseFlag = new JyugemuReverseFlag(g_playerRenderObj);
     self->lapBanner = new FinalLapBanner(g_playerRenderObj);
