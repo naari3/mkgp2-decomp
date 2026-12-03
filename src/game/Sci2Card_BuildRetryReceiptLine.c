@@ -864,7 +864,6 @@ return 0;
 C_REGION_END
 #pragma push
 #pragma cplusplus on
-#pragma inline_max_size(10000)
 extern "C" {
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
