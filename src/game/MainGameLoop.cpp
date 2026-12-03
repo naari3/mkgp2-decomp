@@ -3,7 +3,7 @@
 #include "game/CreditHud.h"
 extern "C" {
 extern const float lbl_806D2280;
-extern unsigned char lbl_806D1191;
+extern unsigned char g_pcbLinkError;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 void MetricsTable_ResetAll();
@@ -71,7 +71,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
             }
             Timer_Decrement();
             PCBComm_Process(1, 1);
-            error = lbl_806D1191;
+            error = g_pcbLinkError;
         }
         Frame_PostDrawOverlay();
         {
@@ -105,7 +105,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
         CreditHud *hud = new CreditHud(0);
         do {
             Frame_Begin();
-            if (lbl_806D1191) DrawLinkErrorOverlay();
+            if (g_pcbLinkError) DrawLinkErrorOverlay();
             else CardTaskWelcome_DrawStatus(REG_ARGS1(0)); /* the callee ignores its parameter */
             hud->Update();
             CreditHud_Draw(hud);
@@ -113,7 +113,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
             SprSlot_ClearAll();
             SpriteHandlePool_GC();
             Frame_PostDraw_BackupBuffer();
-            if (lbl_806D1191) {
+            if (g_pcbLinkError) {
                 Timer_Decrement();
                 PCBComm_Process(1, 1);
             }

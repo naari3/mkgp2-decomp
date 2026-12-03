@@ -176,6 +176,26 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
   loads, target before); `*(phases + i)` the same; the global indexed
   directly, a byte cursor, a do-while and a peeled first store are 10-160
   lines off.
+- REMOVED (c041f1154): clMrrDisp2_UpdateFaces `x + 46`. The natural cause
+  was statement order: computing `scale` first and then `float x = 261.0f *
+  ratio; x += 46.0f;` keeps the fmuls and fadds apart (with x computed before
+  the scale call, fp_contract fuses them). Worth trying on other float marks:
+  move independent computations around before reaching for named temps.
+- clGetCoinLine::Layout: computing `s` before or after `v`, and `a` after `s`,
+  are 24-65 lines off.
+- Hinoko::Spawn SetEmberPosition: a plain (non-volatile) reference or a
+  `Vec3f *` to ember->vel is 44 lines off.
+- RIRival ctor (RivalRun_RivalInit) tail: eight orders of the hold copy,
+  cooldown copy and speed test (speed read first, before the `if (info)`,
+  between the hold load and store, `fast = speed > 0`, ternary) are 10-18
+  lines off; the target reads speed before the hold store and the zero
+  constant after it.
+- PoseChar ctor (PodiumPose) member init: four plain orders (the
+  `++s_propRef` before or after kind/mode or after the copies, field-wise or
+  struct copies of pos/rot, zeros last) are 31-42 lines off.
+- Terrain_GetGroundHeightWithPenetration head: four plain orders of the
+  height store, x/z reads and grid read (no volatile, no helpers) are
+  133-326 lines off.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,

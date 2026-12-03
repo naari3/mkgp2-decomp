@@ -763,7 +763,7 @@ struct BootInput {
 
 extern "C" {
 
-extern void *PCBCheckRecv_bss_806D11B8;
+extern void *g_bootPcbCheckDisplay;
 extern int PCBCheckRecv_bss_806D11BC;
 extern const float lbl_806D315C;
 
@@ -779,21 +779,21 @@ extern "C" int BootPCBCheck_Display(void)
 {
     int i;
 
-    if (PCBCheckRecv_bss_806D11B8 == 0) {
+    if (g_bootPcbCheckDisplay == 0) {
         return 0;
     }
     for (i = 0; i < 4; i++) {
         if (g_pcbLinkSlots[i].flags.byte.local == 1) {
-            DrawText(PCBCheckRecv_bss_806D11B8, 0x54, (i + 1) * 0x18, 7, lbl_806D315C, lbl_80312244, i + 1);
+            DrawText(g_bootPcbCheckDisplay, 0x54, (i + 1) * 0x18, 7, lbl_806D315C, lbl_80312244, i + 1);
         } else if (g_pcbLinkSlots[i].primary != 0 && g_pcbLinkSlots[i].secondary != 0) {
-            DrawText(PCBCheckRecv_bss_806D11B8, 0x54, (i + 1) * 0x18, 7, lbl_806D315C, lbl_80312244, i + 1);
+            DrawText(g_bootPcbCheckDisplay, 0x54, (i + 1) * 0x18, 7, lbl_806D315C, lbl_80312244, i + 1);
         } else {
-            DrawText(PCBCheckRecv_bss_806D11B8, 0x54, (i + 1) * 0x18, 7, lbl_806D315C, lbl_80312254, i + 1);
+            DrawText(g_bootPcbCheckDisplay, 0x54, (i + 1) * 0x18, 7, lbl_806D315C, lbl_80312254, i + 1);
         }
     }
-    DrawText(PCBCheckRecv_bss_806D11B8, 0xE, 0x18, 7, lbl_806D315C, lbl_806D3170);
-    DrawText(PCBCheckRecv_bss_806D11B8, 0x24C, 0x18, 7, lbl_806D315C, lbl_806D3178, PCBCheckRecv_bss_806D11BC / 60);
-    DisplayContext_Flush(PCBCheckRecv_bss_806D11B8);
+    DrawText(g_bootPcbCheckDisplay, 0xE, 0x18, 7, lbl_806D315C, lbl_806D3170);
+    DrawText(g_bootPcbCheckDisplay, 0x24C, 0x18, 7, lbl_806D315C, lbl_806D3178, PCBCheckRecv_bss_806D11BC / 60);
+    DisplayContext_Flush(g_bootPcbCheckDisplay);
     return 1;
 }
 
@@ -803,7 +803,7 @@ extern "C" int BootPCBCheck_Poll(void)
     int n = 0;
     int i;
 
-    if (PCBCheckRecv_bss_806D11B8 == 0) {
+    if (g_bootPcbCheckDisplay == 0) {
         return 0;
     }
     if (PCBCheckRecv_bss_806D11BC <= 0) {
@@ -829,7 +829,7 @@ extern "C" int BootPCBCheck_Poll(void)
 C_REGION_BEGIN
 
 /* ==== BootNotice_CheckEnterCondition.c ==== */
-#define PCBCheckRecv_bss_806D11B8 lbl_806D11B8_p5
+#define g_bootPcbCheckDisplay lbl_806D11B8_p5
 /*
  * BootNotice_CheckEnterCondition @ 0x80084D98 (size 0x60).
  *
@@ -838,7 +838,7 @@ C_REGION_BEGIN
  * authorize entry, 0 to skip.
  *
  * Behaviour:
- *   - if (g_BootNoticeArm == 0) return 0;            (PCBCheckRecv_bss_806D11B8)
+ *   - if (g_BootNoticeArm == 0) return 0;            (g_bootPcbCheckDisplay)
  *   - if (g_BootNoticeOverlay == 0)                  (g_displayContext)
  *         DisplayContext_Dtor(g_BootNoticeOverlay, 1);       (cleanup, value is 0)
  *         g_BootNoticeOverlay = 0;                   (dead store: emitted)
@@ -851,28 +851,28 @@ C_REGION_BEGIN
  * CW auto-generates them.
  */
 
-extern unsigned int PCBCheckRecv_bss_806D11B8;   // .sbss size 0x4: notice-arm flag
+extern unsigned int g_bootPcbCheckDisplay;   // .sbss size 0x4: notice-arm flag
 extern unsigned int g_displayContext;   // .sbss size 0x8: notice overlay alloc slot
 extern void DisplayContext_Dtor(unsigned int p, int q);
 extern void SetSyncTarget(int target);
 
 int BootNotice_CheckEnterCondition(void) {
-    if (PCBCheckRecv_bss_806D11B8 == 0) {
+    if (g_bootPcbCheckDisplay == 0) {
         return 0;
     }
     if (g_displayContext == 0) {
         DisplayContext_Dtor(g_displayContext, 1);
         g_displayContext = 0;
     }
-    PCBCheckRecv_bss_806D11B8 = 0;
+    g_bootPcbCheckDisplay = 0;
     SetSyncTarget(2);
     return 1;
 }
-#undef PCBCheckRecv_bss_806D11B8
+#undef g_bootPcbCheckDisplay
 
 /* ==== BootPCBCheck_Init.c ==== */
 #define g_pcbListener g_pcbListener_p6
-#define PCBCheckRecv_bss_806D11B8 lbl_806D11B8_p6
+#define g_bootPcbCheckDisplay lbl_806D11B8_p6
 #define PCBCheckRecv_bss_806D11BC lbl_806D11BC_p6
 /*
  * BootPCBCheck_Init @ 0x80084DF8 (size 0x90).
@@ -883,7 +883,7 @@ int BootNotice_CheckEnterCondition(void) {
  * (PCBCheck_StateSet) against g_pcbListener, raises the sync target to 0x36
  * and arms the 0xE10 (3600-frame / 60 s) wait counter.
  *
- *   - if (g_BootPCBCheckArm != 0) return 0;            (PCBCheckRecv_bss_806D11B8 -- gate)
+ *   - if (g_BootPCBCheckArm != 0) return 0;            (g_bootPcbCheckDisplay -- gate)
  *   - if (g_BootPCBCheckBuf == 0) {                    (g_displayContext)
  *         buf = Alloc(0xD8);
  *         if (buf != 0) DisplayContext_Init();
@@ -911,7 +911,7 @@ extern void SetSyncTarget(int target);
 extern void PCBCheck_StateSet(unsigned int listener);
 extern void MemoryManager_TimedFree(void *);
 
-extern unsigned int PCBCheckRecv_bss_806D11B8;   // .sbss size 0x4: gate (init done flag, holds buf ptr)
+extern unsigned int g_bootPcbCheckDisplay;   // .sbss size 0x4: gate (init done flag, holds buf ptr)
 extern unsigned int PCBCheckRecv_bss_806D11BC;   // .sbss size 0x4: 60s wait counter
 extern unsigned int g_displayContext;   // .sbss size 0x8: allocated state buffer ptr
 extern unsigned int g_pcbListener;  // .sbss size 0x4: PCB listener handle
@@ -929,13 +929,13 @@ void operator delete(void *p);
 #include "game/types/DisplayContext.h"
 
 extern "C" int BootPCBCheck_Init(void) {
-    if (PCBCheckRecv_bss_806D11B8 != 0) {
+    if (g_bootPcbCheckDisplay != 0) {
         return 0;
     }
     if (g_displayContext == 0) {
         g_displayContext = (unsigned int)new DisplayContext;
     }
-    PCBCheckRecv_bss_806D11B8 = g_displayContext;
+    g_bootPcbCheckDisplay = g_displayContext;
     if (g_displayContext == 0) {
         return 0;
     }
@@ -947,7 +947,7 @@ extern "C" int BootPCBCheck_Init(void) {
 #pragma cplusplus off
 C_REGION_BEGIN
 #undef g_pcbListener
-#undef PCBCheckRecv_bss_806D11B8
+#undef g_bootPcbCheckDisplay
 #undef PCBCheckRecv_bss_806D11BC
 
 /* ==== SetPcbScratchFlag_806d11a4.c ==== */
@@ -1505,7 +1505,7 @@ typedef struct FKTex {
 } FKTex;
 
 extern unsigned char g_pcbCommEnabled;
-extern unsigned char lbl_806D1191;
+extern unsigned char g_pcbLinkError;
 extern PcbListenerView *g_pcbListener;
 extern int g_myPcbId;
 extern const float lbl_806D3180;
@@ -1604,7 +1604,7 @@ C_REGION_END
 #define TextRenderer_GetInstance TextRenderer_GetInstance
 #define TexMgr_SetPos fn_801F93EC_p22
 #define isJapanese isJapanese
-#define lbl_806D1191 lbl_806D1191
+#define g_pcbLinkError g_pcbLinkError
 #define lbl_806D3180 lbl_806D3180
 #define lbl_806D3184 lbl_806D3184
 #define lbl_806D3188 lbl_806D3188
@@ -1622,7 +1622,7 @@ C_REGION_END
 typedef TexMgr FKTex;
 
 extern "C" {
-extern unsigned char lbl_806D1191;
+extern unsigned char g_pcbLinkError;
 
 extern const float lbl_806D3180;
 extern const float lbl_806D3184;
@@ -1645,7 +1645,7 @@ extern void SpriteHandle_DrawSingleLayer(int arg);
 #undef TextRenderer_GetInstance
 #undef TexMgr_SetPos
 #undef isJapanese
-#undef lbl_806D1191
+#undef g_pcbLinkError
 #undef lbl_806D3180
 #undef lbl_806D3184
 #undef lbl_806D3188
@@ -1660,7 +1660,7 @@ extern void SpriteHandle_DrawSingleLayer(int arg);
 #define TextRenderer_GetInstance TextRenderer_GetInstance
 #define TexMgr_SetPos fn_801F93EC_p22
 #define isJapanese isJapanese
-#define lbl_806D1191 lbl_806D1191
+#define g_pcbLinkError g_pcbLinkError
 #define lbl_806D3180 lbl_806D3180
 #define lbl_806D3184 lbl_806D3184
 #define lbl_806D3188 lbl_806D3188
@@ -1670,7 +1670,7 @@ extern void SpriteHandle_DrawSingleLayer(int arg);
 #define PCBCheckRecv_rodata_80311E38 ((const unsigned int *)PCBCheckRecv_rodata_80311E38)
 extern "C" int DrawLinkErrorOverlay(void)
 {
-    if (lbl_806D1191 == 0) {
+    if (g_pcbLinkError == 0) {
         return 0;
     }
     FKTex tex;
@@ -1701,7 +1701,7 @@ extern "C" int DrawLinkErrorOverlay(void)
 #undef TextRenderer_GetInstance
 #undef TexMgr_SetPos
 #undef isJapanese
-#undef lbl_806D1191
+#undef g_pcbLinkError
 #undef lbl_806D3180
 #undef lbl_806D3184
 #undef lbl_806D3188
@@ -1734,7 +1734,7 @@ extern "C" int DrawLinkErrorOverlay(void)
 #define g_backupData g_backupData
 #define PCBCheckRecv_data_806CEFC8 lbl_806CEFC8_p23
 #define PCBCheckRecv_bss_806D1188 lbl_806D1188_p23
-#define lbl_806D1191 lbl_806D1191
+#define g_pcbLinkError g_pcbLinkError
 #define g_flowTitleActive g_flowTitleActive
 #define g_ringWriteIdx lbl_806D11A0_p23
 #define lbl_806D11A4 lbl_806D11A4
@@ -1775,7 +1775,7 @@ struct Sync {
 extern "C" {
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern u8 g_pcbCommEnabled, lbl_806D1191, g_pcbSyncReady;
+extern u8 g_pcbCommEnabled, g_pcbLinkError, g_pcbSyncReady;
 extern u8 PCBCheckRecv_data_806CEFC8, g_flowTitleActive, g_confirmFlag, PCBComm_Init_bss_806D11AC;
 extern u8 g_isCommHost;
 extern int g_gameMode, g_myPcbId, g_ringReadIdx, g_ringWriteIdx;
@@ -1875,7 +1875,7 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 #undef g_backupData
 #undef PCBCheckRecv_data_806CEFC8
 #undef PCBCheckRecv_bss_806D1188
-#undef lbl_806D1191
+#undef g_pcbLinkError
 #undef g_flowTitleActive
 #undef g_ringWriteIdx
 #undef lbl_806D11A4
@@ -1918,7 +1918,7 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 #define g_backupData g_backupData
 #define PCBCheckRecv_data_806CEFC8 lbl_806CEFC8_p23
 #define PCBCheckRecv_bss_806D1188 lbl_806D1188_p23
-#define lbl_806D1191 lbl_806D1191
+#define g_pcbLinkError g_pcbLinkError
 #define g_flowTitleActive g_flowTitleActive
 #define g_ringWriteIdx lbl_806D11A0_p23
 #define lbl_806D11A4 lbl_806D11A4
@@ -1939,7 +1939,7 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 extern "C" int PCBComm_Process(u8 receive, u8 send)
 {
     if (g_pcbCommEnabled == 0) return 0;
-    if (lbl_806D1191 == 1) return 0;
+    if (g_pcbLinkError == 1) return 0;
     PcbLinkSlot *slots;
     signed char *phases;
     Sync *sync;
@@ -2054,7 +2054,7 @@ extern "C" int PCBComm_Init(void)
     if (g_pcbCommEnabled == 1) return 0;
     int myId = (signed char)g_backupData.cabinet;
     g_pcbCommEnabled = 1;
-    lbl_806D1191 = 0;
+    g_pcbLinkError = 0;
     g_pcbSyncReady = 0;
     PCBCheckRecv_data_806CEFC8 = 1;
     g_flowTitleActive = 0;
@@ -2132,7 +2132,7 @@ extern "C" int PCBComm_Init(void)
 #undef g_backupData
 #undef PCBCheckRecv_data_806CEFC8
 #undef PCBCheckRecv_bss_806D1188
-#undef lbl_806D1191
+#undef g_pcbLinkError
 #undef g_flowTitleActive
 #undef g_ringWriteIdx
 #undef lbl_806D11A4

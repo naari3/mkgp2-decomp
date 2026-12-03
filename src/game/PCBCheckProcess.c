@@ -3,7 +3,7 @@
 /* Observed link-slot storage only; no foreign data is owned by this TU. */
 #include "game/types/PcbLinkSlot.h"
 extern TCPConn* g_pcbOutgoingConns[];
-extern unsigned char g_pcbCommEnabled, lbl_806D1191, g_pcbSyncReady, g_flowTitleActive;
+extern unsigned char g_pcbCommEnabled, g_pcbLinkError, g_pcbSyncReady, g_flowTitleActive;
 extern int g_localPcbRole, g_myPcbId;
 extern void* g_pcbListener;
 extern unsigned char TCPConn_Poll(TCPConn*, unsigned char);
@@ -143,7 +143,7 @@ int PCBCheck_ProcessLinks(void)
             if (g_localPcbRole != 0 && slot->hdr.bytes.head.role == g_localPcbRole) {
                 PCBCheck_ResetAll(base);
                 PCBCheck_StateSet(g_pcbListener);
-                lbl_806D1191 = 1;
+                g_pcbLinkError = 1;
                 g_pcbSyncReady = 0;
                 return 1;
             } else {
