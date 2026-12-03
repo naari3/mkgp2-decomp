@@ -20,7 +20,7 @@ void KartItem_BroadcastParamToCarAndISE(KartItemBroadcast *item, int param)
     void *target;
 
     if (car != 0) {
-        target = CarObject_GetRenderObj(car)->helper380;
+        target = CarObject_GetRenderObj(car)->rubStar;
         if (target != 0) {
             clRubStar_OnItem(target, param, item);
         }

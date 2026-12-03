@@ -5662,7 +5662,7 @@ best = distance;
 }
 }
 }
-int fn_801B4548(int kart, int item) {
+int RaceVoice_OnItemUse(int kart, int item) {
 VoiceItemData *data = (VoiceItemData *)&(*(RaceVoiceData *)&g_charGoalVoices);
 RaceEntry *active;
 VoiceItemMap *maps;
@@ -5873,7 +5873,7 @@ return 0;
 g_raceEntryArray[kart].item = carObject;
 return 1;
 }
-int fn_801B5BF4(int kart, int playerType, int character, KartDriver *driver) {
+int VoiceSystem_BindKartDriver(int kart, int playerType, int character, KartDriver *driver) {
 if (!g_voiceSystemInitDone) {
 return 0;
 }

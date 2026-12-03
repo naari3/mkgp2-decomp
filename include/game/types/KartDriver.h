@@ -40,11 +40,11 @@ struct KartDriver {
     /* 0x130 */ void *handGoo;
     /* 0x134 */ void *handPa;
     /* 0x138 */ void *handFinJoint;  /* chara_mario_hand_fin_joint (none for the special karts) */
-    /* 0x13C */ void *joint13C;
-    /* 0x140 */ void *joint140;
-    /* 0x144 */ void *joint144;
-    /* 0x148 */ void *joint148;
-    /* 0x14C */ void *joint14C;
+    /* 0x13C */ void *bazookaItemJoint;  /* joints of the accessory model item_bazooka.dat */
+    /* 0x140 */ void *bazookaBananaJoint;
+    /* 0x144 */ void *bazookaPoisonBananaJoint;
+    /* 0x148 */ void *bazookaDashMushroomJoint;
+    /* 0x14C */ void *bazookaKillerJoint;
     /* 0x150 */ void *ponytailJoint;  /* Peach only; nonzero also enables drawing ponytail */
     /* 0x154 */ void *positionJoint;  /* mario_cart_position_joint (modes 2/3) */
     /* 0x158 */ void *headHappyJoint;  /* Mametchi head variants, shown/hidden by face */
@@ -64,7 +64,7 @@ struct KartDriver {
     /* 0x1B8 */ int wallHitTimer;
     /* 0x1BC */ int humanRank;  /* place among the human karts (VS) */
     /* 0x1C0 */ unsigned char pad_1C0[0x20];
-    /* 0x1E0 */ float a1E0;  /* GabyouItem takes it as the hand animation frame (60 per cycle) */
+    /* 0x1E0 */ float animFrame;  /* GabyouItem takes it as the hand animation frame (60 per cycle) */
     /* 0x1E4 */ unsigned char pad_1E4[0x4];
     /* 0x1E8 */ int visible;
     /* 0x1EC */ unsigned char pad_1EC[0x4];
@@ -90,7 +90,7 @@ struct KartDriver {
     /* 0x29C */ struct Accessory *driver_29C;  /* also: accessory, driver */
     /* 0x2A0 */ unsigned char pad_2A0[0xC];
     /* 0x2AC */ int participantIndex;
-    /* 0x2B0 */ unsigned char a2B0;  /* 1: KartMovement_CanReceiveItem refuses every item */
+    /* 0x2B0 */ unsigned char refusesItems;  /* 1: KartMovement_CanReceiveItem refuses every item */
     /* 0x2B1 */ unsigned char noItems;
     /* 0x2B2 */ unsigned char pad_2B2[0x6];
     /* 0x2B8 */ unsigned char goalReached;
@@ -105,9 +105,9 @@ struct KartDriver {
     /* 0x308 */ struct ItemBehavior *itemBehavior;
     /* 0x30C */ struct TireFX *tireFX;
     /* 0x310 */ unsigned char pad_310[0x8];
-    /* 0x318 */ float a318;
-    /* 0x31C */ float a31C;
-    /* 0x320 */ float a320;
+    /* 0x318 */ float bouncePhase;
+    /* 0x31C */ float sway;
+    /* 0x320 */ float swayPhase;
     /* 0x324 */ float engineRestY;  /* the engine joint's Y translation after Init (joint 8) */
     /* 0x328 */ float bodyRestY;  /* the body joint's Y translation after Init (joint 9) */
     /* 0x32C */ struct EffectState *effectState;
@@ -116,15 +116,15 @@ struct KartDriver {
     /* 0x344 */ struct DriverTail *tail;
     /* 0x348 */ unsigned char chargeIconPending;  /* KartFx_MasterTick pops the boost charge icon and clears it */
     /* 0x349 */ unsigned char pad_349[0x13];
-    /* 0x35C */ struct KartHelper *helper35C;
-    /* 0x360 */ struct KartHelper *helper360;
+    /* 0x35C */ struct KartHelper *fAllDisp;  /* clFAllDisp (forceDraw == 1 only) */
+    /* 0x360 */ struct KartHelper *mslDisp;  /* clMslDisp (forceDraw == 1 only) */
     /* 0x364 */ void *itemSelect;  /* the kart's ItemSelect */
-    /* 0x368 */ unsigned char a368;
+    /* 0x368 */ unsigned char freezeAnim;
     /* 0x369 */ unsigned char pad_369[0xB];
-    /* 0x374 */ int a374;
-    /* 0x378 */ struct KartHelper *helper378;
+    /* 0x374 */ int rubDispId;
+    /* 0x378 */ struct KartHelper *rubDisp;  /* clRubDisp, drawn while rubDispId != -1 */
     /* 0x37C */ unsigned char pad_37C[0x4];
-    /* 0x380 */ struct KartHelper *helper380;
+    /* 0x380 */ struct KartHelper *rubStar;  /* clRubStar */
 };
 
 #endif /* GAME_TYPES_KARTDRIVER_H */
