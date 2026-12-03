@@ -14,7 +14,7 @@ C_REGION_BEGIN
 
 
 extern unsigned int RenderTargetSingleton_bss_806D1558;
-extern RenderTargetHolder *RenderTargetSingleton_bss_806D155C;
+extern RenderTargetHolder *g_previewLight;
 extern char RenderTargetSingleton_data_8048EA78[];
 extern char lbl_806D76D0[];
 extern char lbl_806D76D8[];
@@ -74,7 +74,7 @@ int PreviewLight_Apply(RenderTargetHolder *h) {
 }
 
 RenderTargetHolder *PreviewLight_Get(void) {
-    return RenderTargetSingleton_bss_806D155C;
+    return g_previewLight;
 }
 
 static inline void RenderTargetHolder_Free(RenderTargetHolder *h) {
@@ -89,8 +89,8 @@ static inline void RenderTargetHolder_Free(RenderTargetHolder *h) {
 void PreviewLight_Release(void) {
     if (RenderTargetSingleton_bss_806D1558 != 0) {
         if (--RenderTargetSingleton_bss_806D1558 == 0) {
-            RenderTargetHolder_Free(RenderTargetSingleton_bss_806D155C);
-            RenderTargetSingleton_bss_806D155C = 0;
+            RenderTargetHolder_Free(g_previewLight);
+            g_previewLight = 0;
         }
     }
 }
@@ -111,7 +111,7 @@ struct RenderTargetObj {
 extern "C" int PreviewLight_Acquire(void) {
     if (RenderTargetSingleton_bss_806D1558 == 0) {
         RenderTargetObj *h = new RenderTargetObj;
-        RenderTargetSingleton_bss_806D155C = (RenderTargetHolder *)h;
+        g_previewLight = (RenderTargetHolder *)h;
         if (h == 0) {
             return 0;
         }

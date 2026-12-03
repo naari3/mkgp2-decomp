@@ -1,6 +1,6 @@
 extern unsigned char g_frameClearColor[4];
 extern unsigned char Boot_bss_806D0FA0;
-extern unsigned char ServiceButton_bss_806D0F8D;
+extern unsigned char g_serviceButtonExtra;
 extern unsigned char g_serviceEnable;
 extern unsigned char vblank_flag;
 extern unsigned char lbl_806D0F96;
@@ -86,9 +86,9 @@ void *BootStateStruct_Get(void) {
 }
 
 unsigned char ServiceButtonExtra_Get(void) {
-    return ServiceButton_bss_806D0F8D;
+    return g_serviceButtonExtra;
 }
 
 void ServiceButtonExtra_Set(unsigned char value) {
-    ServiceButton_bss_806D0F8D = value;
+    g_serviceButtonExtra = value;
 }

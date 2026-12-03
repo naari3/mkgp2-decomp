@@ -4,8 +4,8 @@
 
 extern "C" void StrPcb_EnsureInstance(void)
 {
-    if (StrPcb_bss_806D1010 == 0) {
-        StrPcb_bss_806D1010 = new StrPcb(0x1FF);
+    if (g_strPcbInstance == 0) {
+        g_strPcbInstance = new StrPcb(0x1FF);
     }
 }
 
@@ -45,8 +45,8 @@ inline StrPcb::~StrPcb()
 
 extern "C" void StrPcb_Shutdown(void)
 {
-    delete StrPcb_bss_806D1010;
-    StrPcb_bss_806D1010 = 0;
+    delete g_strPcbInstance;
+    g_strPcbInstance = 0;
 }
 
 #include "game/StrPcbBufferDtor.h"

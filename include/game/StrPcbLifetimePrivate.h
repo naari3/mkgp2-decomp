@@ -102,7 +102,7 @@ public:
 
 };
 
-extern "C" StrPcb *StrPcb_bss_806D1010;
+extern "C" StrPcb *g_strPcbInstance;
 
 static inline void StrPcb_ClearTransient(StrPcb *pcb)
 {

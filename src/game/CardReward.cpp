@@ -1,7 +1,7 @@
 extern "C" {
-extern int lbl_806D02E4;
+extern int g_cardRewardPicked;
 
 int CardReward_GetPicked(void) {
-    return lbl_806D02E4;
+    return g_cardRewardPicked;
 }
 }
