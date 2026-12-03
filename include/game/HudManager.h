@@ -15,27 +15,6 @@ struct HudPart {
     virtual void SetDelay(int n);
 };
 
-/* clMnTaskInterface as seen through the manager's list (Draw at __vt__9clCGameKP +0x14). */
-struct HudTask {
-    virtual void _key();
-    virtual void Finish();
-    virtual void Update();
-    virtual void Draw();
-    int id;
-    int wait;
-    int state;
-    bool Ready() {
-        if (wait > 0) {
-            wait--;
-            return 0;
-        }
-        if (state == 1) {
-            state = 2;
-        }
-        return state <= 0;
-    }
-};
-
 struct HudManager {
     VHolder<FlowSceneList> list;
     int phase;

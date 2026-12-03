@@ -4702,7 +4702,7 @@
     "CreatePart__10HudManagerFiUc": "HudManager_CreatePart",
     "DrawMasked__10HudManagerFUi": "HudManager_DrawMasked",
     "DrawAll__10HudManagerFv": "HudManager_DrawAll",
-    "@65": "jumptable_804F20B4"
+    "@61": "jumptable_804F20B4"
   },
   "src/game/HudManagerHide.cpp": {
     "HideAll__10HudManagerFv": "HudManager_HideAll"
@@ -5244,8 +5244,8 @@
     "__dt__10FlowFaderIFv": "__dt__12clIntCounterFv",
     "__dt__10FlowFaderFFv": "TweenInterp_Dtor",
     "countPos": "lbl_803C3EA0",
-    "@155": "lbl_803C3F3C",
-    "@228": "jumptable_804EDB0C"
+    "@145": "lbl_803C3F3C",
+    "@218": "jumptable_804EDB0C"
   },
   "src/game/CoinReward.cpp": {
     "__dt__20VHolder<10FlowFaderI>Fv": "dtor_801F2724",
@@ -5311,8 +5311,8 @@
     "__vt__12TaskListBase": "lbl_804ECAC0",
     "__vt__12TaskListImpl": "__vt__14clCTaskManager",
     "Add__12TaskListBaseFP9PopupTaski": "TaskList_Add",
-    "@133": "@etb_8001A524",
-    "@134": "@eti_8002A08C"
+    "@123": "@etb_8001A524",
+    "@124": "@eti_8002A08C"
   },
   "src/game/CreditHud_Update.cpp": {
     "__nwa__FUl": "FUN_8003b120",
@@ -14990,7 +14990,7 @@
     "@9": "@eti_80021DA0"
   },
   "src/game/CoinMilestoneTable.cpp": {
-    "@54": "@etb_8001A52C",
-    "@55": "@eti_8002A098"
+    "@44": "@etb_8001A52C",
+    "@45": "@eti_8002A098"
   }
 }
