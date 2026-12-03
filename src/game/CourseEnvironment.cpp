@@ -299,11 +299,7 @@ unsigned char TaskBucket_UpdateGroup(void *, int);
 void JObj_Show(void *, HSD_JObj *, int);
 void JObj_Hide(void *, HSD_JObj *, int);
 void Occluder_FreeAll();
-void clModelMgr_Delete(clModelMgr *, int);
-void DistanceSwitchList_Destroy(void *, int);
-void clMapAnimManager_Dtor(void *, int);
 void Object_DtorWithGXSync(void *, int);
-void CollisionFile_Destroy(void *, int);
 void ProcessSystemTick(int);
 void TransparentDraw_RemoveByOwner(void *);
 extern CourseSubsystem *g_specialFaceMesh;
@@ -526,7 +522,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
         }
     }
     ProcessSystemTick(0);
-    self->zoneManager = new CEZoneManager;
+    self->zoneManager = new clMapAnimManager;
     ProcessSystemTick(0);
     if (g_cupId == 7 || g_cupId == 8 || g_cupId == 15) {
         if (g_cupId == 8) {
@@ -736,15 +732,15 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
         self->secondaryRenderer = 0;
         if (self->zoneVisibility) delete self->zoneVisibility;
         self->zoneVisibility = 0;
-        if (self->effects) clModelMgr_Delete(self->effects, 1);
+        if (self->effects) delete self->effects;
         self->effects = 0;
         ProcessSystemTick(0);
         if (self->subsystem) { if (self->subsystem) self->subsystem->Destroy(1); }
         self->subsystem = 0;
-        if (self->objectManager) DistanceSwitchList_Destroy(self->objectManager, 1);
+        if (self->objectManager) delete self->objectManager;
         self->objectManager = 0;
         ProcessSystemTick(0);
-        if (self->zoneManager) clMapAnimManager_Dtor(self->zoneManager, 1);
+        if (self->zoneManager) delete self->zoneManager;
         self->zoneManager = 0;
         for (int j = 0; j < 8; ++j) {
             if (self->models[j]) delete self->models[j];
@@ -752,7 +748,7 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
         }
         if (self->secondaryModel) delete self->secondaryModel;
         self->secondaryModel = 0;
-        CollisionFile_Destroy(self->collision, 1); self->collision = 0;
+        delete self->collision; self->collision = 0;
         ProcessSystemTick(0);
         if (self->objects) {
             for (int k = 0; self->objects[k].filename; ++k) {

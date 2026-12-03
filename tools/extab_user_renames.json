@@ -7107,10 +7107,14 @@
     "seahouseLow": "lbl_80371F08"
   },
   "src/game/CourseEnvironment.cpp": {
+    "__dt__13CollisionFileFv": "CollisionFile_Destroy",
+    "__dt__10SwitchListFv": "DistanceSwitchList_Destroy",
+    "__dt__10clModelMgrFv": "clModelMgr_Delete",
+    "__dt__16clMapAnimManagerFv": "clMapAnimManager_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__13CEZoneManagerFv": "clMapAnimManager_Ctor",
+    "__ct__16clMapAnimManagerFv": "clMapAnimManager_Ctor",
     "__ct__13CollisionFileFPCc": "CollisionFile_Load",
     "__RTTI__11clMapEffect": "data_803F60B4_data_806CEDF0",
     "@767": "@eti_800200CC"

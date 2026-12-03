@@ -11,6 +11,7 @@ typedef struct CollisionFile {
     void *collision;
 #ifdef __cplusplus
     CollisionFile(const char *path);
+    ~CollisionFile(); /* CollisionFile_Destroy */
 #endif
 } CollisionFile;
 
