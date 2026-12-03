@@ -4,8 +4,8 @@ struct DrawArchive { void* a; void* b; DrawRoot** roots; };
 struct DrawSlot { int id; int a; int b; int mode; void* entry; };
 extern "C" {
 extern DrawSlot g_transparentDrawSlots[32];
-extern unsigned char lbl_806D10F0;
-extern int g_sceneDrawListNextId, lbl_806D10F8;
+extern unsigned char g_transparentDrawActive;
+extern int g_sceneDrawListNextId, g_transparentDrawHead;
 extern char lbl_8030E588[];
 void* Archive_GetCurrent(void*);
 DrawArchive* HSD_ArchiveGetPublicAddress(void*, const char*);
@@ -51,7 +51,7 @@ extern "C" int SceneDrawList_RegisterArchive(void* archive, int mode) {
     return g_sceneDrawListNextId++;
 }
 extern "C" void SceneDrawList_Reset() {
-    if (lbl_806D10F0) {
+    if (g_transparentDrawActive) {
         for (int i=0;i<32;i++) {
             DrawSlot* slot=&g_transparentDrawSlots[i];
             if (slot->id!=-1) { slot->id=-1; slot->mode=5; }
@@ -59,7 +59,7 @@ extern "C" void SceneDrawList_Reset() {
             slot->entry=0;
         }
         g_sceneDrawListNextId=0;
-        lbl_806D10F8=0;
-        lbl_806D10F0=0;
+        g_transparentDrawHead=0;
+        g_transparentDrawActive=0;
     }
 }

@@ -6,7 +6,7 @@ C_REGION_BEGIN
  * Transparent-draw entry registration / destruction / sort-and-dispatch.
  * A global slot table (g_transparentDrawSlots, 32 slots of 0x14 bytes in .bss) holds
  * registered entries; SortAndDispatch links their draw objects into a chain
- * (head in lbl_806D10F8) ordered by squared XZ camera distance.
+ * (head in g_transparentDrawHead) ordered by squared XZ camera distance.
  *
  * Functions:
  *   0x80065990 TransparentDraw_InitEntry        (0x1E4)
@@ -115,8 +115,8 @@ typedef struct TDrawCase3 {
 /* slot table row (0x14 bytes) */
 #include "game/types/TDrawSlot.h"
 
-extern unsigned char lbl_806D10F0;  /* .sbss: transparent draw system active */
-extern TDrawObj *lbl_806D10F8;      /* .sbss: draw chain head */
+extern unsigned char g_transparentDrawActive;  /* .sbss: transparent draw system active */
+extern TDrawObj *g_transparentDrawHead;      /* .sbss: draw chain head */
 extern TDrawSlot g_transparentDrawSlots[32];  /* .bss: slot table */
 extern const float lbl_806D2C68;    /* .sdata2: 0.0f */
 
@@ -265,18 +265,18 @@ int TransparentDraw_SortAndDispatch(void) {
     Vec3 cam;
     Vec3 v;
 
-    if (lbl_806D10F0 == 0) {
+    if (g_transparentDrawActive == 0) {
         return 0;
     }
 
-    lbl_806D10F8 = 0;
+    g_transparentDrawHead = 0;
 
     {
         int n;
         for (n = 0; n < 32; n++) {
             if (g_transparentDrawSlots[n].owner != -1 && g_transparentDrawSlots[n].state == 0) {
-                lbl_806D10F8 = g_transparentDrawSlots[n].entry->handle;
-                chain = lbl_806D10F8;
+                g_transparentDrawHead = g_transparentDrawSlots[n].entry->handle;
+                chain = g_transparentDrawHead;
                 break;
             }
         }
@@ -284,7 +284,7 @@ int TransparentDraw_SortAndDispatch(void) {
 
     HSD_LObjDeleteCurrentAll(0);
 
-    if (lbl_806D10F8 == 0) {
+    if (g_transparentDrawHead == 0) {
         return 0;
     }
 
@@ -358,14 +358,14 @@ int TransparentDraw_SortAndDispatch(void) {
     }
 
     chain->next = 0;
-    HSD_LObjAddCurrent(lbl_806D10F8);
+    HSD_LObjAddCurrent(g_transparentDrawHead);
     return 1;
 }
 
 int TransparentDraw_RemoveByOwner(int owner) {
     int i;
 
-    if (lbl_806D10F0 == 0) {
+    if (g_transparentDrawActive == 0) {
         return 0;
     }
     if (owner == -1) {

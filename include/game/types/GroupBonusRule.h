@@ -3,7 +3,7 @@
 
 #include "game/types/PathCond.h"
 
-/* One row of lbl_804E3644: GroupBonusRule_Find takes the first row whose
+/* One row of g_groupBonusRules: GroupBonusRule_Find takes the first row whose
  * race condition matches; the AI reads radius, minCount and bonus through
  * the GroupBonusRule_Get* getters. */
 typedef struct GroupBonusRule {
