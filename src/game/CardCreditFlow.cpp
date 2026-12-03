@@ -4,7 +4,7 @@ clMnCardRenew::clMnCardRenew(int mode_,int id) : clMnCardT0Interface(id) {
     first=1; slot=3; changing=0; unavailable=0; inputDelay=0; choice=0; text=0; mark=0;
     state=0; subState=0; timer=1201;
     CreditMgr_SetActiveSlot(slot); CreditHud_SetActiveSlot(slot);
-    prompt=new CreditPrompt(slot); text=new CardText; mark=new CreditMark(0x74,0x4a,0x1874,0x1875,3);
+    prompt=new CreditPrompt(slot); text=new CardText; mark=new SpritePairOwner(0x74,0x4a,0x1874,0x1875,3);
     SpritePairOwner_SetFrontPos(mark,lbl_806DBE4C,lbl_806DBE50); SpritePairOwner_SetFrontHandlePos(mark,lbl_806DBE3C,lbl_806DBE38);
     SpritePairOwner_SetBackPos(mark,lbl_806DBE48,lbl_806DBE38); SpritePairOwner_SetBackHandlePos(mark,lbl_806DBE34,lbl_806DBE38); SpritePairOwner_Reset(mark);
 }

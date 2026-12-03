@@ -1483,7 +1483,7 @@ struct SpritePair {
 
 #include "game/types/clFlowProcess.h"
 class clFlowCCInterface;
-class clIndicator;
+struct SpritePairOwner;
 #include "game/types/clFlowCardCheck.h"
 
 struct clFlowCard : clFlowProcess {

@@ -4,10 +4,10 @@
 #include "game/FlowScene.h"
 #include "game/types/clFlowProcess.h"
 #include "game/singleton.h"
-struct C8Prompt { char pad[0x20]; C8Prompt(int,int,int,int,int); ~C8Prompt(); };
+#include "game/types/SpritePairOwner.h"
 struct C8PromptHolder {
-    C8Prompt *p;
-    C8PromptHolder(C8Prompt *q):p(q) {}
+    SpritePairOwner *p;
+    C8PromptHolder(SpritePairOwner *q):p(q) {}
     ~C8PromptHolder() throw() { delete p; }
 };
 struct C8ParamSprite {
@@ -57,8 +57,8 @@ void Sprite_SetAnimParam(AnimSprite *,short,short);
 float TaRecord_GetTime_Current(int);
 int Time_GetClockDigit(int,float);
 void SpriteAnim_Preload(AnimSprite *);
-void SpritePairOwner_SetFrontPos(C8Prompt *,float,float);
-void SpritePairOwner_SetFrontHandlePos(C8Prompt *,float,float);
+void SpritePairOwner_SetFrontPos(SpritePairOwner *,float,float);
+void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *,float,float);
 float Course_GetRecordCursorX(int,int);
 void InitRumbleController(int);
 }

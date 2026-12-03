@@ -21,12 +21,7 @@ typedef clInputInterface InputPlayer;
 
 #include "game/types/ResCtrl.h"
 
-class clIndicator {
-public:
-    char pad[0x20];
-    clIndicator(int a, int b, int c, int d, int e);
-    ~clIndicator();
-};
+#include "game/types/SpritePairOwner.h"
 
 extern "C" {
 extern PlayerData g_playerData;
@@ -44,12 +39,12 @@ void UiSE_Decide2(void);
 void UiSE_CursorMove(void);
 void FlowTimer_Set(float b);
 void FlowTimer_UpdateDigits(void);
-void SpritePairOwner_Draw(clIndicator *ind);
-void SpritePairOwner_Tick(clIndicator *ind);
-void SpritePairOwner_SetFrontPos(clIndicator *ind, float x, float y);
-void SpritePairOwner_SetBackPos(clIndicator *ind, float x, float y);
-void SpritePairOwner_SetFrontHandlePos(clIndicator *ind, float x, float y);
-void SpritePairOwner_SetBackHandlePos(clIndicator *ind, float x, float y);
+void SpritePairOwner_Draw(SpritePairOwner *ind);
+void SpritePairOwner_Tick(SpritePairOwner *ind);
+void SpritePairOwner_SetFrontPos(SpritePairOwner *ind, float x, float y);
+void SpritePairOwner_SetBackPos(SpritePairOwner *ind, float x, float y);
+void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *ind, float x, float y);
+void SpritePairOwner_SetBackHandlePos(SpritePairOwner *ind, float x, float y);
 int PlayerData_ResolveUnlockedIdByIndex(PlayerData *pd, int idx);
 int Item_GetDescriptorField0(int item, int a);
 int Item_GetDescriptorFieldC(int item);
@@ -80,8 +75,8 @@ void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int h);
 void SpriteHandle_SetActiveFlag(int h, int flag);
-void SpritePairOwner_SetFrontHandleActive(clIndicator *ind, int on);
-void SpritePairOwner_SetBackHandleActive(clIndicator *ind, int on);
+void SpritePairOwner_SetFrontHandleActive(SpritePairOwner *ind, int on);
+void SpritePairOwner_SetBackHandleActive(SpritePairOwner *ind, int on);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void SprSlot_ClearAll(void);
 void SpriteHandle_RecomputeCull(int h);
@@ -104,8 +99,8 @@ extern "C" const char lbl_806DB818[5];
 extern "C" {
 void ResCtrl_Clear(ResCtrl *ctrl);
 void SpriteAnimParamBlock_Reload(Sprite **group, int id);
-void SpritePairOwner_Reset(clIndicator *ind);
-void SpritePairOwner_FadeIn(clIndicator *ind);
+void SpritePairOwner_Reset(SpritePairOwner *ind);
+void SpritePairOwner_FadeIn(SpritePairOwner *ind);
 void TexMgr_SetTextureW(TextManager *text, const void *data, ...);
 void TexMgr_SetScale(TextManager *text, float sx, float sy);
 int GetCoinMilage(void *pd);
@@ -202,7 +197,7 @@ public:
     int cursorColumn, cursorRow;
     int resId, paramId;
     unsigned char first;
-    clIndicator *indicator;
+    SpritePairOwner *indicator;
     Sprite **grp[7];
     TextManager *text[8];
     int handle;
@@ -225,7 +220,7 @@ class clFlowCCDate : public clFlowCCInterface {
 public:
     unsigned char datePage, dateMode, leverLatched;
     int flashTimer;
-    clIndicator *indicator;
+    SpritePairOwner *indicator;
     Sprite **grp[6];
     TextManager *text[12];
 

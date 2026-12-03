@@ -63,10 +63,7 @@ public:
     StrGauge();
 };
 
-struct StrBox {
-    char pad0[0x20];
-    StrBox(int a, int b, int c, int d, int e);
-};
+#include "game/types/SpritePairOwner.h"
 
 #include "game/types/clCSResultTA.h"
 
@@ -194,7 +191,7 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     gauge = new StrGauge;
     f64 = 0;
     gauge->SetLayer(ly);
-    box = new StrBox(0x74, -1, 0x1872, -1, 4);
+    box = new SpritePairOwner(0x74, -1, 0x1872, -1, 4);
     SpritePairOwner_Reset(box);
     SpritePairOwner_SetFrontPos(box, 286.0f, 454.0f);
     SpritePairOwner_SetFrontHandlePos(box, 345.0f, 450.0f);

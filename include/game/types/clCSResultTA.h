@@ -22,7 +22,7 @@ public:
     clCSParts *digits[9];  /* StrDigit */
     clCSPartsAppearGhost *ghostMsg;
     int f64;
-    StrBox *box;
+    SpritePairOwner *box;
     int f6C;
     short name[6];
     clCSResultTA(int layer, int id);
