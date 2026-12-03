@@ -21,7 +21,7 @@ extern void GXSetTevSwapModeTable(int id, int r, int g, int b, int a);
 extern void GXSetTevSwapMode(int stage, int sel, int swap);
 extern void HSD_MObjSetTevStageCallback(int arg);
 extern void DrawEffect_ReleaseCallbackResources(void *drawEffect);
-extern void fn_802C2238(void);
+extern void HSD_MObjClearOverride(void);
 extern void Object_DtorWithGXSync(void *object, int flag);
 extern void MemoryManager_TimedFree(void *ptr);
 
@@ -76,7 +76,7 @@ VisualEffectHolder *VisualEffectHolder_Dtor(VisualEffectHolder *holder, short fl
 {
     if (holder != 0) {
         DrawEffect_ReleaseCallbackResources(holder->drawEffect);
-        fn_802C2238();
+        HSD_MObjClearOverride();
         Object_DtorWithGXSync(holder->object, 1);
         if (flag > 0) {
             MemoryManager_TimedFree(holder);
