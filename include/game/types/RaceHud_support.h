@@ -218,7 +218,7 @@ extern const float lbl_806D7D4C;
 extern const float lbl_806D7D50;
 extern const float clCSResultChallenge_rodata_80362858[6];
 extern unsigned int __vt__12clCSResultGP[];
-extern void __ct__13clCSPartsGoalFPvi();
+extern void __ct__13clCSPartsGoalFii();
 extern void __ct__19clCSPartsResultRankFv();
 struct KartVariant *GetKartSlotKartVariant(int slot);
 void clCSPartsGoal_Load(void);

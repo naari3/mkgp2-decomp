@@ -21,6 +21,9 @@ public:
     }
 };
 
+/* clCSPartsGoal (types/clCSPartsGoal.h) under another name: this unit's
+ * `new` must see no class operator delete, or the constructor's EH cleanup
+ * calls a weak clCTaskInterface::operator delete the target does not have. */
 struct CountText {
     char pad0[0x1C];
     CountText(int layer, int flag);
