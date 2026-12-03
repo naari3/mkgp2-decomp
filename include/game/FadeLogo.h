@@ -4,10 +4,10 @@
 /*
  * Fading logo task (0x8020E2D8..0x8020F220).
  *
- *   clYTaskInterface (__vt__9clCGameKP __vt__16clYTaskInterface, inline) -> clCTaskInterface (__vt__9clCGameKP __vt__16clCTaskInterface, inline)
- *     FadeLogoScene (__vt__9clCGameKP __vt__12clTimeupDisp): owns a task list holding one FadeLogo.
- *     FadeTaskBase (__vt__9clCGameKP __vt__17clTimeupInterface) -> FadeLogo (__vt__9clCGameKP __vt__12clTimeupTime).
- *   TaskListBase (__vt__9clCGameKP lbl_804ECAC0) -> TaskListImpl (__vt__9clCGameKP __vt__14clCTaskManager).
+ *   clYTaskInterface (vtable __vt__16clYTaskInterface, inline) -> clCTaskInterface (vtable __vt__16clCTaskInterface, inline)
+ *     FadeLogoScene (vtable __vt__12clTimeupDisp): owns a task list holding one FadeLogo.
+ *     FadeTaskBase (vtable __vt__17clTimeupInterface) -> FadeLogo (vtable __vt__12clTimeupTime).
+ *   TaskListBase (vtable lbl_804ECAC0) -> TaskListImpl (vtable __vt__14clCTaskManager).
  */
 
 #include "game/FlowScene.h"

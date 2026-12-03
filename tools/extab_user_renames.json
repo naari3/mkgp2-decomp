@@ -8793,9 +8793,6 @@
     "__RTTI__16clGameTimeAttack": "extern:TaMode_RTTI_806CF1A8",
     "__RTTI__11clGameWorld": "extern:GameModeBase_RTTI_806CF1A0"
   },
-  "src/game/clsound/ClSound_Update3DVoice.c": {
-    "fn_80194158_p16": "ClampU8"
-  },
   "src/game/PCBCheckRecv.c": {
     "@72": "@etb_80008D1C",
     "@73": "@eti_80021800",
@@ -11926,10 +11923,6 @@
     "@136": "@eti_8001F988",
     "@157": "@etb_80005D10",
     "@158": "@eti_8001F994"
-  },
-  "src/game/clsound/ClSound_UpdateVoices.c": {
-    "@151": "@etb_8001224C",
-    "@152": "@eti_800270EC"
   },
   "src/game/PlayerData_RecordRoundClear.c": {
     "@173": "@etb_80015314",

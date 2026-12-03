@@ -10,7 +10,7 @@
  * order. It owns .rodata 0x80378210..0x80378524, .data
  * 0x80495ED0..0x80495EF8, .sdata 0x806CFC58..0x806CFC78 and .sdata2
  * 0x806D9488..0x806D94C0; the compiler emits the class names, RTTI, base
- * list and __vt__9clCGameKP.
+ * list and vtable.
  */
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clNormal3D.h"

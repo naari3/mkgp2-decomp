@@ -1,5 +1,5 @@
 /* clMRPukupuku, 0x8018791C..0x80187D2C. Deferred emission reverses
- * these out-of-line definitions. The compiler owns the __vt__9clCGameKP and RTTI. */
+ * these out-of-line definitions. The compiler owns the vtable and RTTI. */
 #include "game/types/clMRPukupuku.h"
 #include "game/types/Path.h"
 #include "game/types/size_t.h"

@@ -32,7 +32,7 @@ struct clCounterInterface {
 
 extern "C" const float lbl_806DA880;
 
-/* Fade helper variant with three floats (__vt__9clCGameKP __vt__14clFloatCounter). */
+/* Fade helper variant with three floats (vtable __vt__14clFloatCounter). */
 struct clFloatCounter : clCounterInterface {
     float x;
     float y;

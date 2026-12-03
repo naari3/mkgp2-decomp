@@ -5,7 +5,7 @@
 #pragma readonly_strings on
 
 /* This TU owns its rodata pool (0x8036CF68..0x8036D540): the ctor reaches it
- * through the section anchor, which puts the pool lis ahead of the __vt__9clCGameKP
+ * through the section anchor, which puts the pool lis ahead of the vtable
  * stores. */
 extern "C" {
 extern const unsigned char Cave16ACtor_rodata_8036CF68[0x3FC] = {

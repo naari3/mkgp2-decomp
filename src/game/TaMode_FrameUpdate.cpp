@@ -1,8 +1,8 @@
 /* clGameTimeAttack (time-attack mode scene): one TU, 0x800A2B90..0x800A4578.
  * Built with -inline deferred, so functions are written in reverse address
  * order (ctor, dtor, FrameUpdate). Deferred codegen runs the class action
- * (__vt__9clCGameKP + RTTI base list) before the ctor is generated, so the ctor reaches
- * the __vt__9clCGameKP through the .data section anchor (target: anchor+0x658).
+ * (vtable + RTTI base list) before the ctor is generated, so the ctor reaches
+ * the vtable through the .data section anchor (target: anchor+0x658).
  * Render is BtMode_RenderFrame (own TU). */
 #ifdef __MWERKS__
 /* These class names appear in the original RTTI string pool. */

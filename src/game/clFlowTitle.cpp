@@ -33,9 +33,9 @@ static inline InputState *input_state() {
 static inline void CreateInputState() {
     InputState *p = (InputState *)Alloc(0x28);
     if (p != 0) {
-        p->__vt__9clCGameKP = lbl_803FDF28;
+        p->vtable = lbl_803FDF28;
         g_pInputState = p;
-        p->__vt__9clCGameKP = lbl_803FDF40;
+        p->vtable = lbl_803FDF40;
         p->enabled = 0;
         p->flag5 = 1;
         p->flag6 = 1;

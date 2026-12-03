@@ -13,13 +13,13 @@
 #include <memory>
 /*
  * 0x8021F088..0x80224ECC: csSceneCoinMilage.cpp, clCSSceneCoinMilage
- * (__vt__9clCGameKP __vt__19clCSSceneCoinMilage, base clSceneInterface __vt__16clSceneInterface).
+ * (vtable __vt__19clCSSceneCoinMilage, base clSceneInterface __vt__16clSceneInterface).
  *
  * After a race the scene rains coins, adds up the coins earned this game
  * into the coin mileage, then walks through every item the new mileage
  * unlocks and finally shows how many coins are left to the next one.
  *
- * The menu nodes it draws (nsMenuUtil::clMenuNode, __vt__9clCGameKP __vt__Q210nsMenuUtil10clMenuNode):
+ * The menu nodes it draws (nsMenuUtil::clMenuNode, vtable __vt__Q210nsMenuUtil10clMenuNode):
  * clGetCoinLine / clGetSumLine (one line of the coin breakdown),
  * clCoinPerfect (the "perfect" bonus) and clGetCoinSum (the mileage total).
  */
@@ -424,7 +424,7 @@ static inline unsigned int PackColor(int r, int g, int b, int a) {
 inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
 typedef nsMenuUtil::clMenuNode FadeObj;
 
-/* nsMenuUtil::clFilterNode: a full screen colour fill (__vt__9clCGameKP __vt__Q210nsMenuUtil12clFilterNode). */
+/* nsMenuUtil::clFilterNode: a full screen colour fill (vtable __vt__Q210nsMenuUtil12clFilterNode). */
 namespace nsMenuUtil {
 struct clFilterNode : FadeObj {
     unsigned char r;

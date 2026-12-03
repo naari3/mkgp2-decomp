@@ -20,7 +20,7 @@ C_REGION_BEGIN
  *
  * Field offsets in the wider ItemSelect state object (the `self` arg of
  * Reset/Dtor/Init):
- *   +0x00     __vt__9clCGameKP / first slot entry
+ *   +0x00     vtable / first slot entry
  *   +0x04..0x50  SlotEntry[N] (N=4 or 6, see above)
  *   +0x54..0x60  three -1 sentinels + three zero words (init-cleared block)
  *   +0x60     byte_0x60 (init to 0)
@@ -74,7 +74,7 @@ extern void fn_8023EA80(void *child, int mode);   /* child-obj init  */
 extern void MemoryManager_TimedFree(void *self);            /* MemoryManager_TimedFree */
 
 /* Init retains the ordinary three-argument C ABI. */
-void *ItemSelect_Init(void *self, void *__vt__9clCGameKP, int mode);
+void *ItemSelect_Init(void *self, void *vtable, int mode);
 
 
 int ItemSelect_GetSlotItemId(SlotEntry *arr, int idx) {
@@ -157,11 +157,11 @@ public:
     ItemSelectChild(int mode);
 };
 
-extern "C" void *ItemSelect_Init(void *selfArg, void *__vt__9clCGameKP, int mode) {
+extern "C" void *ItemSelect_Init(void *selfArg, void *vtable, int mode) {
     unsigned char *self = (unsigned char *)selfArg;
     SlotEntry *cursor = (SlotEntry *)self;
     int i = 0;
-    *(void **)self = __vt__9clCGameKP;
+    *(void **)self = vtable;
     while (i < ((g_itemChoiceMode == 1) ? 3 : 5) + 1) {
         cursor->itemId = 0;
         cursor++;

@@ -1,10 +1,10 @@
 /*
  * 0x8021A7C8..0x8021B568: clCSOrgKartModel, the kart + driver model shown
- * on the result / course select screens (__vt__9clCGameKP __vt__16clCSOrgKartModel, base
+ * on the result / course select screens (vtable __vt__16clCSOrgKartModel, base
  * __vt__18clCSModelInterface). One TU, built with -inline deferred and -RTTI on, so the
  * functions are written in reverse address order (ctor, dtor, Update, Draw).
- * The class action (RTTI + __vt__9clCGameKP) runs before the deferred ctor is
- * generated, so the ctor reaches the __vt__9clCGameKP through the .data section anchor
+ * The class action (RTTI + vtable) runs before the deferred ctor is
+ * generated, so the ctor reaches the vtable through the .data section anchor
  * (lbl_804EDC88 + 0x74), like TaMode (docs/matching_rules.md section 6).
  */
 

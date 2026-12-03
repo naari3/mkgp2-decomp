@@ -15,7 +15,7 @@ struct BrowserSprite {
     void SetPos(float px, float py) { x = px; y = py; }
 };
 struct SpriteBrowser {
-    void *__vt__9clCGameKP;
+    void *vtable;
     int animation;
     int repeat;
     int pad_C;

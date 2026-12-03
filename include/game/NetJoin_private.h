@@ -2,7 +2,7 @@
 #define NET_JOIN_PRIVATE_H
 #include "game/types/clButtonLamp.h"
 /*
- * 0x802253EC..0x80226640: network single-play join scene (__vt__9clCGameKP
+ * 0x802253EC..0x80226640: network single-play join scene (vtable
  * __vt__19clCSSceneNextRaceBT, base clSceneInterface __vt__16clSceneInterface). Scrolls a "waiting
  * for host" text, waits for the host PCB through a clCSPartsContPlayerBT and lets the
  * player open a coin popup (NetJoinPopup) while waiting.

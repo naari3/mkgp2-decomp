@@ -1,5 +1,5 @@
 /* clKPThunder: deferred emission puts Draw, Update, destructor, constructor
- * in target order. RTTI, base list and __vt__9clCGameKP are compiler-emitted. */
+ * in target order. RTTI, base list and vtable are compiler-emitted. */
 #include "game/types/clKPThunder.h"
 extern "C" {
 extern const float lbl_806D8CD4;

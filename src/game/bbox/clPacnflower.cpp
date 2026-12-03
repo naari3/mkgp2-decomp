@@ -9,7 +9,7 @@ void *AllocArray(unsigned long);
 }
 /* This TU owns its rodata pool (0x803776C8..0x80377BC0); the ctor reaches
  * it through the section anchor, which is what puts the pool `lis` ahead of
- * the __vt__9clCGameKP stores. */
+ * the vtable stores. */
 extern "C" {
 extern const unsigned char lbl_803776C8[0x3FC] = {
     0x3F, 0x80, 0x00, 0x00, 0x3F, 0x33, 0x33, 0x33, 0x3F, 0x66, 0x66, 0x66, 0x00, 0x00, 0x00, 0x00,

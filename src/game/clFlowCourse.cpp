@@ -8,7 +8,7 @@
  * The TU owns .data 0x8049B1E0..0x8049B4A8 (row layouts, row animations,
  * cup map ids, then the compiler's RTTI/vtable and jump tables), .rodata
  * 0x8039B990..0x8039BF88 and the RTTI .sdata. clFlowCourse_Init addresses
- * the row table and the __vt__9clCGameKP off one pooled .data base.
+ * the row table and the vtable off one pooled .data base.
  * Each former file keeps its own declarations in a namespace. */
 #define CourseFlow clFlowCourse
 #define CourseBase clFlowProcess

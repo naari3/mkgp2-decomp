@@ -18,7 +18,7 @@ C_REGION_BEGIN
 
 #include "game/types/Vec3.h"
 
-/* draw object: __vt__9clCGameKP + refcount + intrusive draw chain + position block */
+/* draw object: vtable + refcount + intrusive draw chain + position block */
 typedef struct TDrawObjVtbl TDrawObjVtbl;
 
 typedef struct TDrawPos {

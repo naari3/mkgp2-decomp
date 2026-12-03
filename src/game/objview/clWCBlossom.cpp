@@ -1,5 +1,5 @@
 /* clWCBlossom: deferred generation, definitions in reverse address order.
- * The compiler emits the __vt__9clCGameKP, base list, RTTI records and class names. */
+ * The compiler emits the vtable, base list, RTTI records and class names. */
 #include "game/ObjViewParticles_private.h"
 #include "game/types/clMapEffectParts.h"
 struct clWCBlossom : clMapEffectParts {

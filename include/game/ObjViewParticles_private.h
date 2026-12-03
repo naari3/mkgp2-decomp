@@ -19,7 +19,7 @@ struct ObjParticle {
     float phaseStep;
 };
 struct ObjParticleView {
-    void *__vt__9clCGameKP;
+    void *vtable;
     clNormal3D *model;
     ParticleDirection *directions;
     ObjParticle *particles;

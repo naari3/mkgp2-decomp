@@ -1,5 +1,5 @@
 /*
- * 0x80224ECC..0x802253EC: fade-in/out banner scene (__vt__9clCGameKP __vt__16clCSSceneGetRace,
+ * 0x80224ECC..0x802253EC: fade-in/out banner scene (vtable __vt__16clCSSceneGetRace,
  * base clSceneInterface __vt__16clSceneInterface). Fades the screen in, shows a sprite
  * for up to two seconds (or until the button is pressed) and fades out.
  */

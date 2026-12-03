@@ -1,6 +1,6 @@
 #include "game/types/bitfields.h"
 /*
- * Kart alert panel @ 0x802506F8..0x80250F34 (__vt__9clCGameKP __vt__9clRubStar).
+ * Kart alert panel @ 0x802506F8..0x80250F34 (vtable __vt__9clRubStar).
  *
  * Watches the kart slots for a kart carrying the 0x8000 state flag and
  * shows its driver's name (or character name) with two sprites; OnItem

@@ -5,7 +5,7 @@
 #include "game/types/SceneCamera.h"
 
 struct VsScene {
-    void *__vt__9clCGameKP;
+    void *vtable;
     void *object;          /* 0x04 */
     void *jyugemuFlag;     /* 0x08 */
     void *jyugemuReverse;  /* 0x0C */

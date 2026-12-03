@@ -2,7 +2,7 @@
 #define GAME_AI_SPEED_PRIVATE_H
 #include "game/AIPairPrivate.h"
 typedef struct AISpeedOwner {
-    void *__vt__9clCGameKP;
+    void *vtable;
     void *car;
     void *partnerCar;
     int frame;

@@ -14,7 +14,7 @@ typedef char local_cond_type;
 
 typedef struct CatchInfo {
 	void* location;
-	void* __RTTI__12clGameSingle;
+	void* typeinfo;
 	void* dtor;
 	void* sublocation;
 	s32 pointercopy;

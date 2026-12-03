@@ -13,7 +13,7 @@ struct CourseData {
     /* 0x114 */ unsigned char pad_114[0x94];
     /* 0x1A8 */ short mapIds[9][2];
     /* 0x1CC */ unsigned char pad_1CC[0x8];
-    /* 0x1D4 */ int __vt__9clCGameKP[5];
+    /* 0x1D4 */ int vtable[5];
 };
 
 #endif /* GAME_TYPES_COURSEDATA_H */

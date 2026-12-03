@@ -6,7 +6,7 @@
  * Card / continue / result flow scene hierarchy (0x801FC1E0..0x80207324).
  *
  *   clYTaskInterface, clMnTaskInterface (game/types/clYTaskInterface.h)
- *     clMnCardT0Interface (ctor __ct__19clMnCardT0InterfaceFi, dtor __dt__19clMnCardT0InterfaceFv, __vt__9clCGameKP __vt__19clMnCardT0Interface)
+ *     clMnCardT0Interface (ctor __ct__19clMnCardT0InterfaceFi, dtor __dt__19clMnCardT0InterfaceFv, vtable __vt__19clMnCardT0Interface)
  *
  * The faders carry an undefined `_key` virtual so CW never emits their
  * vtables here; the vptr stores resolve to the real lbl_* tables through
