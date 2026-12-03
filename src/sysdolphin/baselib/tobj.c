@@ -15,18 +15,20 @@
 
 #define FLT_EPSILON 1.00000001335e-10F
 
-int tobj_unk_flag;
-f32 tobj_unk_f1;
-f32 tobj_unk_f0;
-void* tobj_unk_ptr;
-void fn_802BD6A4(void* p)
+int tobj_reflection_offset_on;
+f32 tobj_reflection_offset_v;
+f32 tobj_reflection_offset_u;
+void* tobj_uv_mtx;
+/* mkgp2 additions: an extra matrix concatenated in front of UV texture
+ * matrices, and an offset added to the reflection texture matrix. */
+void HSD_TObjSetUVMtx(void* p)
 {
-    tobj_unk_ptr = p;
+    tobj_uv_mtx = p;
 }
 
-void fn_802BD6AC(f32 a, f32 b)
+void HSD_TObjSetReflectionOffset(f32 a, f32 b)
 {
-    tobj_unk_f0 = a;
-    tobj_unk_f1 = b;
-    tobj_unk_flag = 1;
+    tobj_reflection_offset_u = a;
+    tobj_reflection_offset_v = b;
+    tobj_reflection_offset_on = 1;
 }

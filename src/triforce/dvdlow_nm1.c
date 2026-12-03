@@ -7,7 +7,7 @@ static inline u32 EncodeCommand(u32 command) {
     return command ^ __DIKey->cmd;
 }
 
-void fn_8028625C(u32 cmd, u32 offset, u32 length) {
+void DI_WriteEncodedCommand(u32 cmd, u32 offset, u32 length) {
     u32 v[9]; /* size fixes the 0x50 frame */
     u16 key = AmRand_Range(0, 0x7FFF);
     key = key * 2 + 1;

@@ -182,8 +182,8 @@ static u8 __THPHuffGenerateSizeTable(THPFileInfo* info, u8 tab_index, u8* bits);
 static u8 __THPHuffGenerateCodeTable(THPFileInfo* info, u8 tab_index);
 static u8 __THPHuffGenerateDecoderTables(THPFileInfo* info, u8 tabIndex);
 static u8 __THPSetupMCUs(THPFileInfo* info);
-u8 fn_80299850(THPFileInfo* info);
-u8 fn_80299D58(THPFileInfo* info);
+u8 __THPDecompressRow(THPFileInfo* info);
+u8 __THPDecompressRowPlanar(THPFileInfo* info);
 static void __THPDecodeBlock(THPFileInfo* info, u8 c, THPCoeff* block);
 static s32 __THPReceive(THPFileInfo* info, u8 n);
 static s32 __THPHuffDecode(THPFileInfo* info, u8 tabIndex);
@@ -192,10 +192,10 @@ s32 THPDecGetInfo(u8* data, THPDecDesc* out);
 u32 THPDecGetWorkSize(THPDecDesc* desc);
 s32 THPVideoDecode(THPDecHandle* handle, u8* statusOut, THPFileInfo* work, void* data, THPDecDesc* desc);
 void THPDecDecode(THPDecHandle* handle, void* tileY, void* tileU, void* tileV);
-void fn_8029A6F4(register u8* dst, register u8* y, register u8* u, register u8* v, u32 n);
-void fn_8029AA2C(register u8* dst, register u8* y, register u8* u, register u8* v, register u8* a);
-void fn_8029AAC0(register u8* dst, register u8* y, register u8* u, register u8* v, register u8* a);
-void fn_8029A878(register u8* dst, register u8* y, register u8* u, register u8* v, u32 n);
+void __THPYUV422ToYUYV(register u8* dst, register u8* y, register u8* u, register u8* v, u32 n);
+void __THPYUV422ToRGBA8(register u8* dst, register u8* y, register u8* u, register u8* v, register u8* a);
+void __THPYUV444ToRGBA8(register u8* dst, register u8* y, register u8* u, register u8* v, register u8* a);
+void __THPYUV444ToYUYV(register u8* dst, register u8* y, register u8* u, register u8* v, u32 n);
 static s32 __THPGetBit(THPFileInfo* info);
 
 static void __THPSetupBuffers(THPFileInfo* info)
@@ -579,7 +579,13 @@ static u8 __THPSetupMCUs(THPFileInfo* info)
     return 0;
 }
 
-u8 fn_80299850(THPFileInfo* info)
+/* mkgp2 additions to the THP still decoder, named from what they do:
+ * Asset_LoadAndDecompressByType picks the output by type: 0 THPDecDecode
+ * (texture tiles), 1 THPDecDecodeYUYV (2 bytes per pixel, video-range scale),
+ * 2 THPDecDecodePlanar (plain Y, U, V planes), 3 THPDecDecodeRGBA8 (AR / GB
+ * halves 0x20 apart, the GX RGBA8 block, with a constant alpha).
+ * The YUV444 / YUV422 converters are chosen by the chroma sampling ratio. */
+u8 __THPDecompressRow(THPFileInfo* info)
 {
     register f32 bias, cc2c6a, cc2c6s, cc2, cc4;
     register f32* ws;
@@ -825,7 +831,7 @@ u8 fn_80299850(THPFileInfo* info)
     return info->x7A6 < info->x8D0 ? 0 : 1;
 }
 
-u8 fn_80299D58(THPFileInfo* info)
+u8 __THPDecompressRowPlanar(THPFileInfo* info)
 {
     register f32 bias;
     register f32 cc2c6a;
@@ -1277,7 +1283,7 @@ static s32 __THPHuffDecodeTab(THPFileInfo* info, THPHuffmanTab* h)
     return h->Vij[(s32)(code + h->valPtr[cnt])];
 }
 
-void fn_8029A6F4(register u8* dst, register u8* y, register u8* u, register u8* v, u32 n)
+void __THPYUV422ToYUYV(register u8* dst, register u8* y, register u8* u, register u8* v, u32 n)
 {
     register f32 c0 = 16.5f;
     register f32 c1 = 0.8595f;
@@ -1306,7 +1312,7 @@ void fn_8029A6F4(register u8* dst, register u8* y, register u8* u, register u8* 
     }
 }
 
-void fn_8029A878(register u8* dst, register u8* y, register u8* u, register u8* v, u32 n)
+void __THPYUV444ToYUYV(register u8* dst, register u8* y, register u8* u, register u8* v, u32 n)
 {
     register f32 c0 = 16.5f;
     register f32 c1 = 0.8595f;
@@ -1333,7 +1339,7 @@ void fn_8029A878(register u8* dst, register u8* y, register u8* u, register u8* 
     }
 }
 
-void fn_8029AA2C(register u8* dst, register u8* y, register u8* u, register u8* v, register u8* a)
+void __THPYUV422ToRGBA8(register u8* dst, register u8* y, register u8* u, register u8* v, register u8* a)
 {
     register f32 c0 = 128.0f;
     register f32 c1 = 1.4026f;
@@ -1375,7 +1381,7 @@ void fn_8029AA2C(register u8* dst, register u8* y, register u8* u, register u8* 
     }
 }
 
-void fn_8029AAC0(register u8* dst, register u8* y, register u8* u, register u8* v, register u8* a)
+void __THPYUV444ToRGBA8(register u8* dst, register u8* y, register u8* u, register u8* v, register u8* a)
 {
     register f32 c0 = 128.0f;
     register f32 c1 = 1.4026f;
@@ -1667,7 +1673,7 @@ void THPDecDecode(THPDecHandle* handle, void* tileY, void* tileU, void* tileV)
 
     while (info->x7AC < info->yPixelSize) {
         info->x7AA = 0;
-        fn_80299850(info);
+        __THPDecompressRow(info);
         info->x7AC += info->x8D4;
         for (i = 0; i < info->nComponents; i++) {
             info->components[i].tile += info->components[i].x14 *
@@ -1678,7 +1684,7 @@ void THPDecDecode(THPDecHandle* handle, void* tileY, void* tileU, void* tileV)
     __THPGQRRestore(info);
 }
 
-void fn_8029B54C(THPDecHandle* handle, u8* dst, u32 width, u32 height)
+void THPDecDecodeYUYV(THPDecHandle* handle, u8* dst, u32 width, u32 height)
 {
     u8 hs;
     u8 vs;
@@ -1722,14 +1728,14 @@ void fn_8029B54C(THPDecHandle* handle, u8* dst, u32 width, u32 height)
 
     while (info->x7AC < h) {
         info->x7AA = 0;
-        fn_80299850(info);
+        __THPDecompressRow(info);
         info->x7AC += info->x8D4;
         y = info->components[0].tile - 2;
         u = info->components[1].tile - 2;
         v = info->components[2].tile - 2;
         if (hs == 0) {
             for (j = 0; j < info->x8D4; j++) {
-                fn_8029A878(d, y, u, v, w);
+                __THPYUV444ToYUYV(d, y, u, v, w);
                 d += width * 2;
                 y += ystride;
                 u += uvstride;
@@ -1737,7 +1743,7 @@ void fn_8029B54C(THPDecHandle* handle, u8* dst, u32 width, u32 height)
             }
         } else if (vs == 0) {
             for (j = 0; j < info->x8D4; j++) {
-                fn_8029A6F4(d, y, u, v, w);
+                __THPYUV422ToYUYV(d, y, u, v, w);
                 d += width * 2;
                 y += ystride;
                 u += uvstride;
@@ -1745,10 +1751,10 @@ void fn_8029B54C(THPDecHandle* handle, u8* dst, u32 width, u32 height)
             }
         } else {
             for (j = 0; j < info->x8D4; j += 2) {
-                fn_8029A6F4(d, y, u, v, w);
+                __THPYUV422ToYUYV(d, y, u, v, w);
                 d += width * 2;
                 y += ystride;
-                fn_8029A6F4(d, y, u, v, w);
+                __THPYUV422ToYUYV(d, y, u, v, w);
                 d += width * 2;
                 y += ystride;
                 u += uvstride;
@@ -1764,7 +1770,7 @@ void fn_8029B54C(THPDecHandle* handle, u8* dst, u32 width, u32 height)
     __THPGQRRestore(info);
 }
 
-void fn_8029BA2C(THPDecHandle* handle, u8* tileY, u8* tileU, u8* tileV)
+void THPDecDecodePlanar(THPDecHandle* handle, u8* tileY, u8* tileU, u8* tileV)
 {
     THPFileInfo* info;
     u32 i;
@@ -1794,7 +1800,7 @@ void fn_8029BA2C(THPDecHandle* handle, u8* tileY, u8* tileU, u8* tileV)
 
     while (info->x7AC < info->yPixelSize) {
         info->x7AA = 0;
-        fn_80299D58(info);
+        __THPDecompressRowPlanar(info);
         info->x7AC += info->x8D4;
         for (i = 0; i < info->nComponents; i++) {
             info->components[i].tile += info->components[i].x14 *
@@ -1812,7 +1818,7 @@ void fn_8029BA2C(THPDecHandle* handle, u8* tileY, u8* tileU, u8* tileV)
     __THPGQRRestore(info);
 }
 
-void fn_8029BCF0(THPDecHandle* handle, u8* dst, u8 alpha)
+void THPDecDecodeRGBA8(THPDecHandle* handle, u8* dst, u8 alpha)
 {
     THPFileInfo* info;
     u8 hs;
@@ -1856,7 +1862,7 @@ void fn_8029BCF0(THPDecHandle* handle, u8* dst, u8 alpha)
 
     while (info->x7AC < info->yPixelSize) {
         info->x7AA = 0;
-        fn_80299850(info);
+        __THPDecompressRow(info);
         info->x7AC += info->x8D4;
         y = info->components[0].tile;
         u = info->components[1].tile;
@@ -1868,7 +1874,7 @@ void fn_8029BCF0(THPDecHandle* handle, u8* dst, u8 alpha)
                     uu = u;
                     vv = v;
                     for (k = 0; k < 4; k++) {
-                        fn_8029AAC0(out, yy, uu, vv, &alpha);
+                        __THPYUV444ToRGBA8(out, yy, uu, vv, &alpha);
                         yy += ystride;
                         uu += uvstride;
                         vv += uvstride;
@@ -1890,7 +1896,7 @@ void fn_8029BCF0(THPDecHandle* handle, u8* dst, u8 alpha)
                     uu = u;
                     vv = v;
                     for (k = 0; k < 4; k++) {
-                        fn_8029AA2C(out, yy, uu, vv, &alpha);
+                        __THPYUV422ToRGBA8(out, yy, uu, vv, &alpha);
                         yy += ystride;
                         uu += uvstride;
                         vv += uvstride;
@@ -1912,10 +1918,10 @@ void fn_8029BCF0(THPDecHandle* handle, u8* dst, u8 alpha)
                     uu = u;
                     vv = v;
                     for (k = 0; k < 2; k++) {
-                        fn_8029AA2C(out, yy, uu, vv, &alpha);
+                        __THPYUV422ToRGBA8(out, yy, uu, vv, &alpha);
                         yy += ystride;
                         out += 8;
-                        fn_8029AA2C(out, yy, uu, vv, &alpha);
+                        __THPYUV422ToRGBA8(out, yy, uu, vv, &alpha);
                         yy += ystride;
                         uu += uvstride;
                         vv += uvstride;

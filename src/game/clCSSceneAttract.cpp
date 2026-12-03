@@ -296,8 +296,8 @@ void clDrawMan_Buckets_Reset(VObj *dm);
 void clDrawMan_EndFrame_NoOp(VObj *dm);
 void PreviewModel_RenderLayer(int layer);
 void Draw2D_SpriteAlpha(int layer, float x, float y, float s, int id, int c);
-void fn_802BD6AC(float u, float v);
-void fn_802BD6C0(void);
+void HSD_TObjSetReflectionOffset(float u, float v);
+void HSD_TObjClearReflectionOffset(void);
 extern const float lbl_806D7F58[2];
 extern unsigned int lbl_806D810C;
 extern unsigned int lbl_806D8110;
@@ -4055,13 +4055,13 @@ void clCSPartsSales2::Draw() {
                     KartDriver_RenderTimed(this->drivers[i], 3, 1);
                     KartItem_FlushPendingRender_v2(this->effects[i]);
                     if (wave == 1) {
-                        fn_802BD6AC(this->uv[i].u, this->uv[i].v);
+                        HSD_TObjSetReflectionOffset(this->uv[i].u, this->uv[i].v);
                     }
                     KartItem_DispatchEffectRenderByState(this->effects[i]);
                     KartDriver_RenderTimed(this->drivers[i], 4, 1);
                     KartItem_FlushPendingRender_v2(this->effects[i]);
                     if (wave == 1) {
-                        fn_802BD6C0();
+                        HSD_TObjClearReflectionOffset();
                     }
                     TornadoEffect_SubmitRender(this->effects[i]);
                 }
