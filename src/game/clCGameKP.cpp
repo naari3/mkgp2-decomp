@@ -56,7 +56,7 @@ extern float CGameCoin_8012BF5C_data_806CF58C;
 extern float CGameCoin_8012BF5C_data_806CF590;
 extern float CGameCoin_8012BF5C_data_806CF594;
 extern float CGameCoin_8012BF5C_data_806CF598;
-extern CoinVObj *lbl_806D109C;
+extern CoinVObj *g_screenEffect;
 extern CoinVObj *g_drawManager;
 extern const float lbl_806D7140;
 extern const float lbl_806D7150;
@@ -502,8 +502,8 @@ extern "C" void clCGameKP_DrawRace(clCGameKP *self) { /* 0x8012BF5C size:0x370 *
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
         Subsystem36c_DispatchPass4_Timed(self->env);
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
+        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
+        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
         self->scene->Render();
     }
 }
@@ -530,8 +530,8 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             particles->Draw();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
+            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
+            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
             defeatDemo->scene->Render();
         }
     } else {
@@ -547,14 +547,14 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             DemoVfx_Draw(demoVfx);
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
+            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
+            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
             scene->Render();
         }
     }
     HudManager_DrawMasked(hud, lbl_806DC1B8);
     HudManager_DrawAll(hud);
-    TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 1);
+    TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7F);
 }
 
@@ -1350,7 +1350,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     HudManager_SetSpeed(hud, g_raceTimeRemaining);
     HUD_FrameUpdate(hud);
     {
-        CoinVObj *transition = lbl_806D109C;
+        CoinVObj *transition = g_screenEffect;
         TransitionEffect_Tick(SINGLETON_INSTANCE(transition));
     }
 
@@ -2241,8 +2241,8 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete g_itemBoxManager;
     g_itemBoxManager = 0;
     SceneDrawList_Reset();
-    delete lbl_806D109C;
-    lbl_806D109C = 0;
+    delete g_screenEffect;
+    g_screenEffect = 0;
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
     delete g_drawManager;

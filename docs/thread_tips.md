@@ -968,3 +968,8 @@ trees take about 10 GB with `--keep`.
   list for joining pieces; `--check` (units that span a boundary) is the
   list for cutting. Entries read from both sides of a boundary are left
   out: named constants, or code borrowing another TU's literal.
+
+## Math library TU: game/MathLib.c, 0x800D2D24..0x800D6568 (2026-12-03)
+- 41 single-function units (Vec3_*, Mtx44_*, Matrix4*, Vec2, Rand_Range*) shared one float pool (0x806D5920..0x806D5960), so they are one TU. Their mixed `mw_version` settings (1.3, 1.3.2, 2.0, 2.6, 2.7) were approximations: the whole TU compiles with **GC/2.0** and `-Cpp_exceptions on`, no pragma. When pieces of one TU needed different compilers, try every compiler on the merged file (`tools/pragmasweep.py fn UNIT FN` on a few functions shows the common one quickly).
+- **Pointer to const changes scheduling under GC/2.0**: with `const float *source` the loads are hoisted over the stores (`lfs f1; lfs f0; stfs f1; ...`), with `float *source` each copy stays `lfs f0; stfs f0`. Matrix4_Copy and the matrix parameter of Mtx44_GetZAxisScale are not const. Suspect this before reaching for `#pragma scheduling off`.
+- Merge recipe used: rename every piece's static/inline helpers to `NAME__<piece>` first (pieces carry different helpers under one name), join, compile, then collapse helpers whose bodies are identical. Type clashes between the pieces' private prototypes: keep the first prototype and cast at the few call sites.

@@ -235,7 +235,7 @@ void VoiceQueue_Clear(int flag);
 
 extern int g_currentSceneState;
 extern void *g_rankLog;
-extern Deletable *lbl_806D109C;
+extern Deletable *g_screenEffect;
 extern Deletable *g_itemBoxManager;
 extern Vec RaceScene_FrameUpdate_bss_805D2B10;
 extern Vec RaceScene_FrameUpdate_bss_805D2B1C;
@@ -409,7 +409,7 @@ static inline void *DrawMan() { return SINGLETON_INSTANCE(g_drawManager); }
 
 static inline void *ItemBoxMgr() { return SINGLETON_INSTANCE(g_itemBoxManager); }
 
-static inline void *Transition() { return SINGLETON_INSTANCE(lbl_806D109C); }
+static inline void *Transition() { return SINGLETON_INSTANCE(g_screenEffect); }
 
 static inline void *TitleStats(void)
 {
@@ -779,8 +779,8 @@ clGameSingle::~clGameSingle()
         g_raceCamera = 0;
         CourseBgm_Free();
         SceneDrawList_Reset();
-        delete lbl_806D109C;
-        lbl_806D109C = 0;
+        delete g_screenEffect;
+        g_screenEffect = 0;
         delete g_courseData;
         g_courseData = 0;
         ProcessSystemTick("effect autorun light free!");

@@ -11,7 +11,7 @@ typedef struct SpeedBoost {
     int level;
 } SpeedBoost;
 
-extern void *lbl_806D109C;
+extern void *g_screenEffect;
 extern void KartBody_SetWarpTransitFlag(void *, int);
 extern void ShadowBillboard_BeginBoostScale(void *);
 extern void CameraEffect_Apply(void *, float, int);
@@ -27,7 +27,7 @@ static inline void kart_set_level(BoostKart *kart, int level, float minTimer) {
 }
 
 static inline void *camera_effect(void) {
-    void *mgr = lbl_806D109C;
+    void *mgr = g_screenEffect;
 
     if (mgr == 0) {
         return 0;

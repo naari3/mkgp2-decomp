@@ -23,7 +23,7 @@ struct TaGhostFrame {
 extern "C" {
 extern int g_sceneTransitionTimer;
 extern void *g_rankLog;
-extern void *lbl_806D109C;
+extern void *g_screenEffect;
 extern void *g_itemBoxManager;
 extern unsigned char g_raceEnded;
 extern int g_ccClass;
@@ -131,7 +131,7 @@ static inline void *TitleStats(void)
 
 static inline void *Transition(void)
 {
-    return SINGLETON_INSTANCE(lbl_806D109C);
+    return SINGLETON_INSTANCE(g_screenEffect);
 }
 
 static inline void *ItemBoxMgr(void)
