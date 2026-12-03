@@ -295,8 +295,8 @@ void RankingMgr_UpdatePositions(void *ai);
 float *Path_LookupCheckpointOffset(void *path, int a, int b);
 unsigned char JObj_IsForwardDotBelowThreshold(void *render, Vec *a, Vec *b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
-void fn_801B3BC8(void *p);
-void fn_801B3B7C(void *p);
+void RaceVoice_TickOvertakeTimer(void *p);
+void RaceVoice_ResetOvertakeCountdown(void *p);
 void TitleStats_AccumDistanceCounter(void *stats, int display, int reverse);
 void CollisionMgr_Update(void *coll);
 void KartItem_UpdateShadowBillboardAndViewport(void *car, void *scene, int flag);
@@ -926,14 +926,14 @@ int clGameSingle::Update()
         b.z = cp1[3];
         if (JObj_IsForwardDotBelowThreshold(CarObject_GetRenderObj(g_carObjects[0]), &a, &b) == 1) {
             Jyugemu_ReverseFlag_SetState(this->jyugemuReverse, 1);
-            fn_801B3BC8(((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->raceSlot);
+            RaceVoice_TickOvertakeTimer(((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->raceSlot);
             void *stats = TitleStats();
             if (stats != 0) {
                 TitleStats_AccumDistanceCounter(stats, GetDisplayBufferIndex(), 1);
             }
         } else {
             Jyugemu_ReverseFlag_SetState(this->jyugemuReverse, 0);
-            fn_801B3B7C(((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->raceSlot);
+            RaceVoice_ResetOvertakeCountdown(((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->raceSlot);
             void *stats = TitleStats();
             if (stats != 0) {
                 TitleStats_AccumDistanceCounter(stats, GetDisplayBufferIndex(), 0);

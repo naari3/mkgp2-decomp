@@ -24,10 +24,10 @@ extern void Vec3_Add_DestFirst();
 extern void Vec3_Copy();
 extern void Vec3_Lerp(void *, void *, void *, float);
 extern void Vec3_Subtract_DestFirst();
-extern void fn_801B14B8();
-extern void fn_801B158C();
-extern void fn_801B1660();
-extern void fn_801B1D5C();
+extern void RaceVoice_OnItemResult4();
+extern void RaceVoice_OnItemResult3();
+extern void RaceVoice_OnItemBlocked();
+extern void RaceVoice_OnItemHitKart();
 extern double sin(double);
 extern const float lbl_806D5E78;
 extern const float lbl_806D5E7C;
@@ -64,7 +64,7 @@ extern float KartCharacterParam_GetVfxBindHeightOffset();
 extern void KartDriver_TransformWorldToLocalY0();
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();
 extern float Vec3_ToYaw();
-extern void fn_801B129C();
+extern void RaceVoice_OnItemMove();
 extern int g_ccClass;
 extern const float lbl_806D5EB0;
 extern const float lbl_806D5EB4;
@@ -145,7 +145,7 @@ void MukadeItem_Tick_HeldAndHoming_3839(Item *item, State *state)
             KartItem_ApplyEffectToTarget(item, state->target, effect);
             switch (effect) {
             case 1:
-                fn_801B1D5C(state->owner, state->target, (short)ItemAlias_HitRemapLookup(item->id), 0);
+                RaceVoice_OnItemHitKart(state->owner, state->target, (short)ItemAlias_HitRemapLookup(item->id), 0);
                 ItemHit_Dispatch(item, 0, &item->pos, state->target);
                 {
                     Vec3 pos = item->pos;
@@ -161,16 +161,16 @@ void MukadeItem_Tick_HeldAndHoming_3839(Item *item, State *state)
                 }
                 break;
             case 2:
-                fn_801B1660(state->owner, state->target);
+                RaceVoice_OnItemBlocked(state->owner, state->target);
             case 3:
-                if (effect == 3) fn_801B158C(state->owner, state->target);
+                if (effect == 3) RaceVoice_OnItemResult3(state->owner, state->target);
                 {
                     Vec3 pos = item->pos;
                     SoundMgr_PlaySE_Positional(0x85, &pos, 0);
                 }
                 break;
             case 4:
-                fn_801B14B8(state->owner, state->target);
+                RaceVoice_OnItemResult4(state->owner, state->target);
                 item->subphase = 3;
                 item->step = 0;
                 return;
@@ -322,7 +322,7 @@ void MukadeItem_TickHeldOrSnake_3839(Item *item, State *state)
         Item_HomingScanAndSteer(item, 0, 0);
         Item_AccelClampVelocity(item, g_ccClass == 0 ? lbl_806D5EB0 : lbl_806D5EB4,
             g_ccClass == 0 ? lbl_806D5E9C : lbl_806D5EA0);
-        fn_801B129C(&item->pos);
+        RaceVoice_OnItemMove(&item->pos);
         item->rotation.y = BuildOrientationFromYaw(lbl_806D5E88 + item->rotation.y);
         state->lift = BuildOrientationFromYaw(lbl_806D5E8C + state->lift);
         item->rotation.x = lbl_806D5E80 * (float)sin(state->lift);

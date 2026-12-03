@@ -12,15 +12,15 @@ extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern int ItemAlias_HitRemapLookup(int itemId);
-extern void fn_801B1D5C(void *driver, void *target, int remap, int flag);
-extern void fn_801B1660(void *driver, void *target);
-extern void fn_801B158C(void *driver, void *target);
+extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
+extern void RaceVoice_OnItemBlocked(void *driver, void *target);
+extern void RaceVoice_OnItemResult3(void *driver, void *target);
 extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
 extern float Vec3_ToYaw(float *v);
 extern void GetSpawnPosition(float *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, float *anchor);
-extern void fn_801B129C(float *pos);
+extern void RaceVoice_OnItemMove(float *pos);
 extern void Vec3_Add_DestFirst(float *dst, float *a, float *b);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
@@ -65,12 +65,12 @@ void fn_80115894(ItemObject *self, ItemWorkCommon *sub)
     range = (g_ccClass == 0) ? 1.0f : 2.0f;
     speedCap = (g_ccClass == 0) ? 17.0f : 22.0f;
     Item_AccelClampVelocity(self, speedCap, range);
-    fn_801B129C(&self->position.x);
+    RaceVoice_OnItemMove(&self->position.x);
     Item_DecayVelocityScalar(self, 2.0f);
     collision = ItemCollision_Check(self);
     switch (collision) {
     case 1:
-        fn_801B1D5C(sub->driver, ItemTracker_GetTargetKart(self),
+        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                     (short)ItemAlias_HitRemapLookup(self->kind), 0);
         sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
@@ -85,7 +85,7 @@ void fn_80115894(ItemObject *self, ItemWorkCommon *sub)
         self->mode = 0;
         return;
     case 2:
-        fn_801B1660(sub->driver, ItemTracker_GetTargetKart(self));
+        RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         self->velocity.x *= 0.6f;
@@ -98,7 +98,7 @@ void fn_80115894(ItemObject *self, ItemWorkCommon *sub)
         self->mode = 1;
         return;
     case 3:
-        fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
+        RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
         localVel = self->velocity;
         localPos = self->position;

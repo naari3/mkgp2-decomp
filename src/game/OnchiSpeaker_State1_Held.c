@@ -25,10 +25,10 @@ extern void Item_DecayVelocityScalar(Item *, float);
 extern int ItemCollision_Check(Item *);
 extern int ItemAlias_HitRemapLookup(int);
 extern void *ItemTracker_GetTargetKart(Item *);
-extern void fn_801B1D5C(void *, void *, short, int);
-extern void fn_801B1660(void *, void *);
-extern void fn_801B158C(void *, void *);
-extern void fn_801B14B8(void *, void *);
+extern void RaceVoice_OnItemHitKart(void *, void *, short, int);
+extern void RaceVoice_OnItemBlocked(void *, void *);
+extern void RaceVoice_OnItemResult3(void *, void *);
+extern void RaceVoice_OnItemResult4(void *, void *);
 extern void ItemHit_Dispatch(Item *, int, int, int);
 extern void ItemTracker_ReleaseLock(Item *);
 extern void Item_ComputeYawRelativeApproach(Vec3 *, void *, Vec3 *, Vec3 *);
@@ -55,7 +55,7 @@ static inline void SetLaunchGround(Item *item, State *state)
 static inline void DeflectSpeaker(Item *item, State *state)
 {
     Vec3 vel, pos;
-    fn_801B158C(state->owner, ItemTracker_GetTargetKart(item));
+    RaceVoice_OnItemResult3(state->owner, ItemTracker_GetTargetKart(item));
     state->counter = 0;
     vel = item->velocity;
     pos = item->pos;
@@ -142,7 +142,7 @@ void OnchiSpeaker_State1_Held(Item *item, State *state)
         switch (ItemCollision_Check(item)) {
         case 1: {
             short hit = ItemAlias_HitRemapLookup(item->id);
-            fn_801B1D5C(state->owner, ItemTracker_GetTargetKart(item), hit, 0);
+            RaceVoice_OnItemHitKart(state->owner, ItemTracker_GetTargetKart(item), hit, 0);
             state->target = ItemTracker_GetTargetKart(item);
             ItemHit_Dispatch(item, 0, 0, 0);
             ItemTracker_ReleaseLock(item);
@@ -153,7 +153,7 @@ void OnchiSpeaker_State1_Held(Item *item, State *state)
             return;
         }
         case 2:
-            fn_801B1660(state->owner, ItemTracker_GetTargetKart(item));
+            RaceVoice_OnItemBlocked(state->owner, ItemTracker_GetTargetKart(item));
             state->target = ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
             item->tracking = 0;
@@ -168,7 +168,7 @@ void OnchiSpeaker_State1_Held(Item *item, State *state)
             DeflectSpeaker(item, state);
             break;
         case 4:
-            fn_801B14B8(state->owner, ItemTracker_GetTargetKart(item));
+            RaceVoice_OnItemResult4(state->owner, ItemTracker_GetTargetKart(item));
             state->target = ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
             item->tracking = 0;

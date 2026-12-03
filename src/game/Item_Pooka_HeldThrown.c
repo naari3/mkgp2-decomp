@@ -12,7 +12,7 @@ extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void fn_801B129C(void *pos);
+extern void RaceVoice_OnItemMove(void *pos);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
@@ -20,10 +20,10 @@ extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
-extern void fn_801B1D5C(void *kart, void *target, int alias, int flag);
-extern void fn_801B1660(void *kart, void *target);
-extern void fn_801B158C(void *kart, void *target);
-extern void fn_801B14B8(void *kart, void *target);
+extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, int flag);
+extern void RaceVoice_OnItemBlocked(void *kart, void *target);
+extern void RaceVoice_OnItemResult3(void *kart, void *target);
+extern void RaceVoice_OnItemResult4(void *kart, void *target);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
 extern float Vec3_ToYaw(void *v);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
@@ -110,7 +110,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         case 2:
             Item_AccelClampVelocity(self, g_ccClass == 0 ? 12.0f : 17.0f,
                                     g_ccClass == 0 ? 1.0f : 2.0f);
-            fn_801B129C(&self->position);
+            RaceVoice_OnItemMove(&self->position);
             sub->u14.f += 0.3f;
             if (5.0f < sub->u14.f) {
                 sub->u14.f = 5.0f;
@@ -122,15 +122,15 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         hit = ItemCollision_Check(self);
         switch (hit) {
         case 1:
-            fn_801B1D5C(sub->driver, ItemTracker_GetTargetKart(self),
+            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
         case 2:
             if (hit == 2) {
-                fn_801B1660(sub->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
         case 4:
             if (hit == 4) {
-                fn_801B14B8(sub->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             }
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
@@ -151,7 +151,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             }
             return;
         case 3:
-            fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             apVel = self->velocity;
             apPos = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);

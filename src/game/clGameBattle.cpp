@@ -761,7 +761,7 @@ void Frame_UpdatePerFrameState(void);
 void Timer_Decrement(void);
 void PCBComm_Process(int a, int b);
 unsigned char CommBroadcast_ScanForMySyncMatch(void);
-void fn_801B5C98(void);
+void RaceVoice_PlaySyncRecvVoice(void);
 unsigned char *SyncSlot_GetHostSend(void);
 void Race_PerFrameTickAndAudio(void);
 unsigned char Live_IsConnectReady(void);
@@ -803,8 +803,8 @@ unsigned char JObj_IsForwardDotBelowThreshold(void *render, VsVec *a, VsVec *b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 int GetDisplayBufferIndex(void);
 void TitleStats_AccumDistanceCounter(void *stats, int display, int reverse);
-void fn_801B3BC8(void *p);
-void fn_801B3B7C(void *p);
+void RaceVoice_TickOvertakeTimer(void *p);
+void RaceVoice_ResetOvertakeCountdown(void *p);
 void KartItem_UpdateShadowBillboardAndViewport(void *car, void *scene, int flag);
 void Fog_UpdateFromCourseScene3D(void);
 void PathManager_UpdateAll(void *path);
@@ -994,7 +994,7 @@ int clGameBattle::Update()
         }
     }
 
-    fn_801B5C98();
+    RaceVoice_PlaySyncRecvVoice();
     if (SyncSlot_GetHostSend() != 0) {
         Race_PerFrameTickAndAudio();
     }
@@ -1241,9 +1241,9 @@ int clGameBattle::Update()
                     q.x = c1[1];
                     q.z = c1[3];
                     if (JObj_IsForwardDotBelowThreshold(render, &p, &q) == 1) {
-                        fn_801B3BC8(render->raceSlot);
+                        RaceVoice_TickOvertakeTimer(render->raceSlot);
                     } else {
-                        fn_801B3B7C(render->raceSlot);
+                        RaceVoice_ResetOvertakeCountdown(render->raceSlot);
                     }
                 }
             }

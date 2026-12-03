@@ -24,7 +24,7 @@ extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag;
 extern int g_taMinLapPlayerIndex;
 extern unsigned int g_voiceTickCounter;
 extern unsigned char IsRaceStarted(void);
-extern unsigned char fn_801A1BD0(float *line, SpriteVoiceRaceEntry *entry);
+extern unsigned char RaceVoice_EntryCrossedSegment(float *line, SpriteVoiceRaceEntry *entry);
 
 /* SpriteVoice_Push variant used by these handlers: the entry is filled in
  * place and the head is advanced afterwards. */

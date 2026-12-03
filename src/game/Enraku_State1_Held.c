@@ -27,10 +27,10 @@ extern float BuildOrientationFromYaw(float yaw);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(unsigned int itemId);
-extern void fn_801B1D5C(void *a, void *kart, int remapId, int flag);
-extern void fn_801B1660(void *driver, void *target);
-extern void fn_801B158C(void *driver, void *target);
-extern void fn_801B14B8(void *driver, void *target);
+extern void RaceVoice_OnItemHitKart(void *a, void *kart, int remapId, int flag);
+extern void RaceVoice_OnItemBlocked(void *driver, void *target);
+extern void RaceVoice_OnItemResult3(void *driver, void *target);
+extern void RaceVoice_OnItemResult4(void *driver, void *target);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);
@@ -116,10 +116,10 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
         hit = ItemCollision_Check(self);
         switch (hit) {
         case 1:
-            fn_801B1D5C(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
         case 2:
             if (hit == 2) {
-                fn_801B1660(w->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             }
             if (hit == 1) {
                 ItemHit_Dispatch(self, 0, &self->position, 0);
@@ -131,7 +131,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             self->mode = 0;
             return;
         case 3:
-            fn_801B158C(w->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
             w->approach = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
@@ -139,7 +139,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             w->timers[1] = 5;
             break;
         case 4:
-            fn_801B14B8(w->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;

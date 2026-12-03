@@ -13,7 +13,7 @@ extern "C" {
 VoiceClip *VoiceClip_Get(int);
 int VoiceClip_WrapId(int);
 void VoiceStream_Play(int);
-void fn_801B3A4C();
+void RaceVoice_LiveTestButton();
 int VoiceStream_Poll();
 void DisplayContext_Flush(void *);
 extern const char lbl_803993A0[];

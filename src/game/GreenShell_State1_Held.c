@@ -50,16 +50,16 @@ extern void Effect_Cluster16_Update(unsigned char *self);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void fn_801B129C(void *pos);
+extern void RaceVoice_OnItemMove(void *pos);
 extern float BuildOrientationFromYaw(float yaw);
 extern double sin(double x);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(unsigned int itemId);
-extern void fn_801B1D5C(void *a, void *kart, int remapId, int flag);
-extern void fn_801B1660(void *driver, void *target);
-extern void fn_801B158C(void *driver, void *target);
-extern void fn_801B14B8(void *driver, void *target);
+extern void RaceVoice_OnItemHitKart(void *a, void *kart, int remapId, int flag);
+extern void RaceVoice_OnItemBlocked(void *driver, void *target);
+extern void RaceVoice_OnItemResult3(void *driver, void *target);
+extern void RaceVoice_OnItemResult4(void *driver, void *target);
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);
 #else
@@ -215,7 +215,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             break;
         }
         Item_AccelClampVelocity(self, g_ccClass == 0 ? 17.0f : 22.0f, g_ccClass == 0 ? 1.0f : 2.0f);
-        fn_801B129C(&self->position);
+        RaceVoice_OnItemMove(&self->position);
         w->spin += 0.034906577f;
         if (1.0471973f < w->spin) {
             w->spin = 1.0471973f;
@@ -227,10 +227,10 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
         hit = ItemCollision_Check(self);
         switch (hit) {
         case 1:
-            fn_801B1D5C(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
         case 2:
             if (hit == 2) {
-                fn_801B1660(w->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             }
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
@@ -246,13 +246,13 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             self->mode = 0;
             return;
         case 3:
-            fn_801B158C(w->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             w->timers[1] = 5;
             break;
         case 4:
-            fn_801B14B8(w->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;

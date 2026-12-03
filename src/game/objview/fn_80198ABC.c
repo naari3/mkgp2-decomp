@@ -18,14 +18,14 @@ extern int KartItem_QueryEffectStateFromIse(void *);
 extern void KartItem_ApplyEffectToTarget(Item *, void *, int);
 extern short ItemAlias_HitRemapLookup(int);
 extern void *ItemTracker_GetTargetKart(Item *);
-extern void fn_801B1D5C(void *, void *, int, int);
+extern void RaceVoice_OnItemHitKart(void *, void *, int, int);
 extern void ItemHit_Dispatch(Item *, int, Vec3 *, void *);
 extern void SoundMgr_PlaySE_Positional(int, Vec3, int);
 extern void Effect_KartJoint15_Res7B_Update(HitEffect *);
 extern HitEffect *DrawEffect_SpawnDirect(void (*)(HitEffect *));
 extern void Vec3_Copy(Vec3 *, Vec3 *);
-extern void fn_801B1660(void *, void *);
-extern void fn_801B158C(void *, void *);
+extern void RaceVoice_OnItemBlocked(void *, void *);
+extern void RaceVoice_OnItemResult3(void *, void *);
 extern void Vec3_Subtract_DestFirst(Vec3 *, Vec3 *, Vec3 *);
 extern void Vec3_Add_DestFirst(Vec3 *, Vec3 *, Vec3 *);
 extern void Item_DecayVelocityScalar(Item *, float);
@@ -83,7 +83,7 @@ void fn_80198ABC(Item *self, State *state) {
             switch (result) {
             case 1:
                 result = ItemAlias_HitRemapLookup(self->id);
-                fn_801B1D5C(state->owner, ItemTracker_GetTargetKart(self), result, 0);
+                RaceVoice_OnItemHitKart(state->owner, ItemTracker_GetTargetKart(self), result, 0);
                 ItemHit_Dispatch(self, 0, &self->pos, state->target);
                 SoundMgr_PlaySE_Positional(0xCB, self->pos, 0);
                 effect = DrawEffect_SpawnDirect(Effect_KartJoint15_Res7B_Update);
@@ -94,9 +94,9 @@ void fn_80198ABC(Item *self, State *state) {
                 }
                 break;
             case 2:
-                fn_801B1660(state->owner, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemBlocked(state->owner, ItemTracker_GetTargetKart(self));
             case 3:
-                if (result == 3) fn_801B158C(state->owner, ItemTracker_GetTargetKart(self));
+                if (result == 3) RaceVoice_OnItemResult3(state->owner, ItemTracker_GetTargetKart(self));
                 SoundMgr_PlaySE_Positional(0xCB, self->pos, 0);
                 break;
             case 5:

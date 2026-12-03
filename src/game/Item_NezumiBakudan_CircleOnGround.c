@@ -30,9 +30,9 @@ extern float Vec3_HorizontalDistance(void *a, void *b);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
-extern void fn_801B1D5C(void *kart, void *target, int alias, bool flag);
-extern void fn_801B1660(void *kart, void *target);
-extern void fn_801B158C(void *kart, void *target);
+extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, bool flag);
+extern void RaceVoice_OnItemBlocked(void *kart, void *target);
+extern void RaceVoice_OnItemResult3(void *kart, void *target);
 extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *normal, Vec *pos);
@@ -105,11 +105,11 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     hit = ItemCollision_Check(self);
     switch (hit) {
     case 1:
-        fn_801B1D5C(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind),
+        RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind),
                     self->subStep == 2 ? 1 : 0);
     case 2:
         if (hit == 2) {
-            fn_801B1660(w->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
         }
         if (hit == 1) {
             ItemHit_Dispatch(self, 0, &self->position, 0);
@@ -122,7 +122,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         self->mode = 0;
         return;
     case 3:
-        fn_801B158C(w->driver, ItemTracker_GetTargetKart(self));
+        RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
         w->yaw = BuildOrientationFromYaw(3.141592f + w->yaw);
         ItemTracker_SetTrackPhase(self, 0);
         w->timers[1] = 5;

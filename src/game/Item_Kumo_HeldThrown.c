@@ -17,10 +17,10 @@ extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
-extern void fn_801B1D5C(void *kart, void *target, int alias, int flag);
-extern void fn_801B1660(void *kart, void *target);
-extern void fn_801B158C(void *kart, void *target);
-extern void fn_801B14B8(void *kart, void *target);
+extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, int flag);
+extern void RaceVoice_OnItemBlocked(void *kart, void *target);
+extern void RaceVoice_OnItemResult3(void *kart, void *target);
+extern void RaceVoice_OnItemResult4(void *kart, void *target);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
@@ -29,7 +29,7 @@ extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *n, int a, int b);
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 
-extern void fn_801B129C(void *pos);
+extern void RaceVoice_OnItemMove(void *pos);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern float Vec3_ToYaw(void *v);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
@@ -116,7 +116,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             range = (g_ccClass == 0) ? 1.0f : 2.0f;
             speedCap = (g_ccClass == 0) ? 17.0f : 22.0f;
             Item_AccelClampVelocity(self, speedCap, range);
-            fn_801B129C(&self->position);
+            RaceVoice_OnItemMove(&self->position);
             break;
         }
         Item_HomingScanAndSteer(self, &self->rotation.y, 0);
@@ -124,15 +124,15 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
         hit = ItemCollision_Check(self);
         switch (hit) {
         case 1:
-            fn_801B1D5C(sub->driver, ItemTracker_GetTargetKart(self),
+            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
         case 2:
             if (hit == 2) {
-                fn_801B1660(sub->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
         case 4:
             if (hit == 4) {
-                fn_801B14B8(sub->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             }
             if (hit == 1) {
                 ItemHit_Dispatch(self, 0, 0, 0);
@@ -155,7 +155,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             }
             return;
         case 3:
-            fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             sub->approach = 0;
             apVel = self->velocity;
             apPos = self->position;

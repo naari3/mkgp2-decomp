@@ -43,9 +43,9 @@ extern float Vec3_HorizontalYawTo(void *from, void *to);
 extern float Vec3_Magnitude_Wrapper(Vec *v);
 extern void Vec3_Scale(float s, void *out, void *v);
 extern void Vec3_Subtract_DestFirst(Vec *out, void *a, void *b);
-extern void fn_801B158C(void *kart, void *target);
-extern void fn_801B1660(void *kart, void *target);
-extern void fn_801B1D5C(void *kart, void *target, int alias, int flag);
+extern void RaceVoice_OnItemResult3(void *kart, void *target);
+extern void RaceVoice_OnItemBlocked(void *kart, void *target);
+extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, int flag);
 extern unsigned int CourseInteractMover_Update[];
 extern unsigned int KartAttachedSpin_Update[];
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
@@ -121,11 +121,11 @@ void fn_801193F4(ItemObject *self, GabyouTripleWork *sub)
         hit = ItemCollision_Check(ITEM(sub, i));
         switch (hit) {
         case 1:
-            fn_801B1D5C(sub->driver, ItemTracker_GetTargetKart(self),
+            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
         case 2:
             if (hit == 2) {
-                fn_801B1660(sub->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
             sub->hitKart = ItemTracker_GetTargetKart(ITEM(sub, i));
             ItemHit_Dispatch(ITEM(sub, i), 0, 0, 0);
@@ -147,7 +147,7 @@ void fn_801193F4(ItemObject *self, GabyouTripleWork *sub)
             self->state = 3;
             return;
         case 3:
-            fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             ItemTracker_SetTrackPhase(ITEM(sub, i), 0);
             WORK(ITEM(sub, i))->timers[0] = 5;
             break;

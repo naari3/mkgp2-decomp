@@ -242,7 +242,7 @@ extern void fn_8019A9BC(void *, float, float, float);
 extern void KartMovement_SyncPrevMatrices(void *);
 extern void RaceVoice_MarkAnnounced(void *);
 extern void RaceVoice_SetRivalPair(void *, void *);
-extern void fn_801B5B60(int);
+extern void RaceVoice_SilenceEntry(int);
 extern void fn_802090F0(void *obj, void *center, void *half, float f1, float f2, float f3);
 extern void fn_802091BC(void *, int, int);
 extern void __throw();
@@ -2451,7 +2451,7 @@ int KartItem_ApplyImpactReflectAndDampVelocity(KartItemOpsView *self, float *ox,
             TitleStats_IncCurrentRaceScore(stats, self->raceScore10, 0);
         }
     }
-    fn_801B5B60(GetKartStartSlot(self->raceScore10));
+    RaceVoice_SilenceEntry(GetKartStartSlot(self->raceScore10));
     return 1;
 }
 

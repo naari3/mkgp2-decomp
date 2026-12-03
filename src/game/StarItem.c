@@ -296,11 +296,11 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();
 float Vec3_HorizontalMagnitude();
 extern void Vec3_Scale(float, void *, void *);
 float Vec3_ToYaw();
-extern void fn_801B129C();
-extern void fn_801B14B8();
-extern void fn_801B158C();
-extern void fn_801B1660();
-extern void fn_801B1D5C();
+extern void RaceVoice_OnItemMove();
+extern void RaceVoice_OnItemResult4();
+extern void RaceVoice_OnItemResult3();
+extern void RaceVoice_OnItemBlocked();
+extern void RaceVoice_OnItemHitKart();
 
 /* --- extern decls: sda21-referenced data --- */
 extern int g_ccClass;
@@ -404,7 +404,7 @@ void StarItem_FlightAndLockOnTick(Item *item, StarWork *work)
             break;
         case 2:
             Item_AccelClampVelocity(item, g_ccClass == 0 ? lbl_806D6464 : lbl_806D6468, g_ccClass == 0 ? lbl_806D6430 : lbl_806D6454);
-            fn_801B129C(&item->pos);
+            RaceVoice_OnItemMove(&item->pos);
             break;
         }
         JointByName_GetWorldPosition(&joint, item->sprite, constants->jointName);
@@ -414,7 +414,7 @@ void StarItem_FlightAndLockOnTick(Item *item, StarWork *work)
         switch (ItemCollision_Check(item)) {
         case 1: {
             short alias = ItemAlias_HitRemapLookup(item->id);
-            fn_801B1D5C(work->owner, ItemTracker_GetTargetKart(item), alias, 0);
+            RaceVoice_OnItemHitKart(work->owner, ItemTracker_GetTargetKart(item), alias, 0);
             work->target = ItemTracker_GetTargetKart(item);
             ItemHit_Dispatch(item, 0, 0, 0);
             ItemTracker_ReleaseLock(item);
@@ -422,7 +422,7 @@ void StarItem_FlightAndLockOnTick(Item *item, StarWork *work)
             return;
         }
         case 2:
-            fn_801B1660(work->owner, ItemTracker_GetTargetKart(item));
+            RaceVoice_OnItemBlocked(work->owner, ItemTracker_GetTargetKart(item));
             work->target = ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
             item->tracking = 0;
@@ -437,7 +437,7 @@ void StarItem_FlightAndLockOnTick(Item *item, StarWork *work)
             item->phase = 2; item->subphase = 0; item->reason = 1;
             return;
         case 3:
-            fn_801B158C(work->owner, ItemTracker_GetTargetKart(item));
+            RaceVoice_OnItemResult3(work->owner, ItemTracker_GetTargetKart(item));
             work->contact = 0;
             approachVelocity = item->velocity;
             approachPos = item->pos;
@@ -447,7 +447,7 @@ void StarItem_FlightAndLockOnTick(Item *item, StarWork *work)
             work->timer2 = 5;
             break;
         case 4:
-            fn_801B14B8(work->owner, ItemTracker_GetTargetKart(item));
+            RaceVoice_OnItemResult4(work->owner, ItemTracker_GetTargetKart(item));
             work->target = ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
             item->tracking = 0;
