@@ -1,7 +1,7 @@
 #include "KartFxDrift.h"
 
 extern "C" {
-void KartFx_DriftPuffTick(Effect *effect) {
+void KartFx_DriftPuffTick(DriftPuffFx *effect) {
     KartState *kartState = effect->kart->state;
     float transform[16], base[16];
     switch (effect->state) {
@@ -19,7 +19,7 @@ void KartFx_DriftPuffTick(Effect *effect) {
     if (effect->expired) { DrawEffect_Free(effect); return; }
     if (effect->active) {
         if (effect->delay == 0) {
-            Effect *piece = DrawEffect_SpawnDirect(KartFx_DriftPuffParticleTick);
+            DriftPuffFx *piece = DrawEffect_SpawnDirect(KartFx_DriftPuffParticleTick);
             if (piece) piece->kart = effect->kart;
             effect->delay = Rand_RangeInt(10, 30);
         }

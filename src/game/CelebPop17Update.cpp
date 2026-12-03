@@ -6,7 +6,7 @@
  * self pointer.
  */
 #include "game/types/Vec.h"
-struct Effect { char p0[16]; int index; char slot[20]; char visible; char p29[3]; float alpha; char p30[0x5c]; Vec pos; char p98[12]; Vec velocity; float scale; signed char state; char pb5[0xcb]; unsigned int timer; };
+struct CelebPopFx { char p0[16]; int index; char slot[20]; char visible; char p29[3]; float alpha; char p30[0x5c]; Vec pos; char p98[12]; Vec velocity; float scale; signed char state; char pb5[0xcb]; unsigned int timer; };
 /* .rodata 0x80328EB8..0x80329908: shared effect tables (section anchor of the original effects TU) */
 extern "C" const unsigned int CelebPop17Update_rodata_80328EB8[255] = {
     0x3F800000, 0x3F333333, 0x3F666666, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000,
@@ -126,8 +126,8 @@ static inline void VfxSlot_SetPositionFromVec_ByValue(void*a0, Vec a1) { VfxSlot
 #endif
 void VfxSlot_SetScaleUniform(float, void*);
 void Vec3_Add_DestFirst(Vec*,const Vec*,const Vec*);
-void DrawEffect_Free(Effect*);
-void CelebPop17_Update(Effect *e) {
+void DrawEffect_Free(CelebPopFx*);
+void CelebPop17_Update(CelebPopFx *e) {
     switch(e->state) {
     case 0:
         if(celebAnim[e->index]==0) VfxSlot_BindResourceEx(e->slot,0x95,0);
