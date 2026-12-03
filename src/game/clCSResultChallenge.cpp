@@ -110,9 +110,7 @@ void ChallengeResultHud_AnimExtra(struct HudResSet *o);
 
 /* The record panel's sprite set, as real classes: the constructor
  * (HudResSet_ctor) builds the member arrays itself and its exception table
- * names their destructors. The shared headers game/types/ResTrio.h and
- * HudResSet.h still describe the same objects as raw byte arrays for the
- * units that have not been converted. */
+ * names their destructors (game/types/HudResSet.h). */
 #include "game/types/ResCtrl.h"
 
 /* The same as ResCtrl::SetColor, written as a loop (it compiles differently). */
@@ -126,32 +124,10 @@ static inline void HudRes_FillColors(ResCtrl *r, unsigned int c) {
 #define TEXTMANAGER_EXTERN_CTOR /* defined in clCSResultChallenge_text.inc */
 #include "game/types/TextManager.h"
 
-struct ResTrio {
-    ResCtrl res[3];
-    ~ResTrio() {}
-};
-
-struct HudResState {
-    int state;
-    int layer;
-    int timer;
-    unsigned char skipCheck;
-    HudResState(int ly) : state(0), layer(ly), timer(0), skipCheck(0) {}
-};
-
-struct HudResSet : HudResState {
-    HudResSet(int coins, int param, int ly);
-    ResCtrl res[11];
-    TextManager texts[3];
-    ResTrio tail;
-    ~HudResSet() {}
-};
-
-struct HudResHolder {
-    HudResSet *p;
-    HudResHolder(HudResSet *q) : p(q) {}
-    ~HudResHolder() throw();
-};
+#define RESTRIO_EXTERN_DTOR
+#include "game/types/ResTrio.h"
+inline ResTrio::~ResTrio() {}
+#include "game/types/HudResHolder.h"
 
 #include "game/types/PtrHolder.h"
 

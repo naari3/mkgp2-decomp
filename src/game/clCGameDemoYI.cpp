@@ -56,21 +56,21 @@ static inline float HSD_JObjGetTranslationX(HSD_JObj *jobj) {
     if (jobj == 0) {
         __assert(lbl_806DAD54, 0x3F1, lbl_806DAD5C);
     }
-    return jobj->tx;
+    return jobj->translate.x;
 }
 
 static inline float HSD_JObjGetTranslationY(HSD_JObj *jobj) {
     if (jobj == 0) {
         __assert(lbl_806DAD54, 0x3FD, lbl_806DAD5C);
     }
-    return jobj->ty;
+    return jobj->translate.y;
 }
 
 static inline float HSD_JObjGetTranslationZ(HSD_JObj *jobj) {
     if (jobj == 0) {
         __assert(lbl_806DAD54, 0x409, lbl_806DAD5C);
     }
-    return jobj->tz;
+    return jobj->translate.z;
 }
 
 static inline void SetupJointMatrix(HSD_JObj *jobj) {

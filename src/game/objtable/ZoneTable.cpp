@@ -17,7 +17,7 @@ extern int g_cupId, g_longRoundFlag;
 void *AllocArray(unsigned long);
 void ZoneList_dtor(void *item, int flag);
 void MemoryManager_Free(void *p);
-unsigned char Contains__10ZoneVolumeFP5Vec3f(void *item, void *key);
+unsigned char Contains__10ZoneVolumeFP4Vec3(void *item, void *key);
 }
 
 struct ZoneTable {
@@ -128,7 +128,7 @@ extern "C" int ZoneTable_FindContaining(ZoneTable *t, void *key) {
         return -1;
     }
     for (i = 0; i < t->count; i++) {
-        if (t->items[i] != 0 && Contains__10ZoneVolumeFP5Vec3f(t->items[i], key)) {
+        if (t->items[i] != 0 && Contains__10ZoneVolumeFP4Vec3(t->items[i], key)) {
             return i;
         }
     }

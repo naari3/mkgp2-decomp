@@ -178,7 +178,7 @@ extern float KoopaFireball_Update_data_806CF580;
 extern float KoopaFireball_Update_data_806CF584;
 extern float KoopaFireball_Update_data_806CF588;
 extern int KoopaFireball_Update_bss_806D1510;
-extern unsigned char Contains__10ZoneVolumeFP5Vec3f(void *, struct CoinVec *);
+extern unsigned char Contains__10ZoneVolumeFP4Vec3(void *, struct CoinVec *);
 extern void HomingTarget_Update(void *);
 extern void AudioChannel_DtorWithSeStop(void *, int);
 extern void ClRomTable_PurgeAll(void);
@@ -1881,10 +1881,10 @@ static inline void Shell_UpdateRolling(CoinShell *self) {
     self->mtx[1][3] = pos.y;
     self->mtx[2][3] = pos.z;
     if (!self->landed) {
-        if (Contains__10ZoneVolumeFP5Vec3f(self->ground, &pos) == 1) {
+        if (Contains__10ZoneVolumeFP4Vec3(self->ground, &pos) == 1) {
             self->landed = 1;
         }
-    } else if (pos.y < -110.0f || !Contains__10ZoneVolumeFP5Vec3f(self->ground, &pos)) {
+    } else if (pos.y < -110.0f || !Contains__10ZoneVolumeFP4Vec3(self->ground, &pos)) {
         self->state = 5;
         self->t = 0.0f;
     }

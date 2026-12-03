@@ -52,7 +52,7 @@ void SoundMgr_SetPan(int id, int pan);
 void SoundMgr_SetVolumeScale(int id, float vol);
 unsigned char IsRaceStarted(void);
 void *GetCourseScene3D(void);
-void CObj_LoadProjMatrix(void *cobj, struct Vec3f *pos);
+void CObj_LoadProjMatrix(void *cobj, struct Vec3 *pos);
 void ClSound_SetReverb(unsigned char on);
 void JObjTranslateDObjs(JObj *joint, float u, float v);
 float LUT_Sin12Bit(float);

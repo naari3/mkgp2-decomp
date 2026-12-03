@@ -15,16 +15,7 @@
 #include "game/types/Vec3f.h"
 
 /* The part of HSD_JObj this unit touches. */
-struct HSD_JObj {
-    char pad00[0x14];
-    unsigned int flags;
-    char pad18[0x4];
-    float rotX;
-    float rotY;
-    float rotZ;
-    char pad28[0x10];
-    Vec3f translate;
-};
+#include "game/types/HSD_JObj.h"
 
 /* An area of the course given by corner points (zone.c). */
 struct Zone16A {
@@ -42,7 +33,7 @@ unsigned char Cull_SphereVisibleEx(Vec3f *pos, Vec3f *view, float radius);
 void Object_RenderJObjEx(clNormal3D *, HSD_JObj *, int);
 void *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(void *);
-unsigned char Contains__10ZoneVolumeFP5Vec3f(Zone16A *, Vec3f *);
+unsigned char Contains__10ZoneVolumeFP4Vec3(Zone16A *, Vec3f *);
 float LUT_CosineDeg(float);
 void *GetCourseScene3D();
 void CObj_LoadProjMatrix(void *, Vec3f *);
@@ -75,7 +66,7 @@ static inline void JObjSetTranslate(HSD_JObj *j, const Vec3f *p) {
 static inline void JObjSetRotationY(HSD_JObj *j, float y) {
     if (!j) __assert("jobj.h", 0x2b8, "jobj");
     if (j->flags & 0x20000) __assert("jobj.h", 0x2b9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    j->rotY = y;
+    j->rotate.y = y;
     if (!(j->flags & 0x2000000)) JObjSetMtxDirty(j);
 }
 
@@ -160,7 +151,7 @@ void clDKOstrich::Update() {
             p.x = KartDriver_GetKartRootMtx(kart)[3];
             p.y = KartDriver_GetKartRootMtx(kart)[7];
             p.z = KartDriver_GetKartRootMtx(kart)[11];
-            if (Contains__10ZoneVolumeFP5Vec3f(zone, &p)) hit = 1;
+            if (Contains__10ZoneVolumeFP4Vec3(zone, &p)) hit = 1;
         }
     }
     for (i=0; i<2; ++i) {

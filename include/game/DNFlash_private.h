@@ -20,15 +20,7 @@ typedef float Mtx[3][4];
 
 #include "game/types/Vec3f.h"
 
-struct HSD_JObj {
-    char pad00[8];
-    HSD_JObj *next;
-    HSD_JObj *parent;
-    HSD_JObj *child;
-    unsigned int flags;
-    char pad18[0x38 - 0x18];
-    Vec3f translate;
-};
+#include "game/types/HSD_JObj.h"
 
 #include "game/types/clNormal3D.h"
 
