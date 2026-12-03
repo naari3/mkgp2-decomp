@@ -19,7 +19,7 @@ void fn_801F8FF0(void *tex, int on);
 void TexMgr_ApplyAlign(void *tex);
 void TexMgr_Apply(void *tex);
 void *TextRenderer_GetInstance(void);
-void fn_801F8E54(void);
+void CardName_ReleaseTexture(void);
 void TexMgr_SetPosZ(void *tex, float x, float y, float z);
 void TexMgr_SetScale(void *tex, float sx, float sy);
 void TextRenderer_Draw(void *list, void *tex, int prio);
@@ -138,7 +138,7 @@ clEName3D::~clEName3D() {
     if (tex) {
         operator delete(tex);
     }
-    fn_801F8E54();
+    CardName_ReleaseTexture();
 }
 
 void clEName3D::SetPos(const float *v) {
