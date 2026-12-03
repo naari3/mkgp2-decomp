@@ -80,7 +80,7 @@ extern "C" void fn_8023E324(ItemSelectChildSprite *self, int active) {
             if (self->phase > 3) {
                 self->phase = 0;
                 TweenI_Set(self->timer.p, 0, 0, 1);
-            } else self->timer.p->b = 0;
+            } else self->timer.p->frame = 0;
         }
     }
     if (self->countdown >= 10 && self->countdown <= 20) {

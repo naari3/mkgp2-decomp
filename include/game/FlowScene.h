@@ -123,53 +123,7 @@ class clCounterInterface;
 class clFloatCounter;
 class clIntCounter;
 #else
-/* Fade helper owned by clMnCardT0Interface+0x14 (dtor dtor_801F2724). */
-struct clCounterInterface {
-    virtual ~clCounterInterface();
-    short a;
-    short b;
-    clCounterInterface() : a(0), b(0) {}
-    void Step() {
-        b++;
-        short lim = a;
-        if (b >= lim) {
-            b = lim;
-        }
-    }
-    bool Done() { return b >= a; }
-};
-
-extern "C" const float lbl_806DA880;
-
-/* Fade helper variant with three floats (__vt__9clCGameKP __vt__14clFloatCounter). */
-struct clFloatCounter : clCounterInterface {
-    float x;
-    float y;
-    float z;
-    clFloatCounter(float v) : x(v), y(v), z(v) {}
-#ifdef GAME_FLOWFADERF_DEFAULT_CTOR_OUT_OF_LINE
-    clFloatCounter();
-#else
-    clFloatCounter() : x(lbl_806DA880), y(lbl_806DA880), z(lbl_806DA880) {}
-#endif
-    virtual void _key2();
-    float Value();                       /* Tween_GetValue */
-    void Set(float from, float to, short dur); /* Tween_Set */
-};
-
-struct clIntCounter : clCounterInterface {
-    int x;
-    int y;
-    int z;
-#ifdef GAME_FLOWFADERI_CTOR_OUT_OF_LINE
-    clIntCounter();                        /* FlowFaderI_ctor */
-#else
-    clIntCounter() : x(0), y(0), z(0) {}
-#endif
-    virtual void _key2();
-    int Value();                         /* TweenI_GetValue */
-    void Set(int from, int to, short dur); /* TweenI_Set */
-};
+#include "game/types/clCounters.h"
 #endif /* FLOWSCENE_NO_COUNTERS */
 
 /* Base of the card / continue flow scenes; ctor and the key destructor are
