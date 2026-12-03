@@ -4105,7 +4105,6 @@ const float LUT_Sine_rodata_802EE580[32769] = {
     -1.0f
 };
 
-#pragma exceptions on
 float Cosf_LUT_Wrap(float angle)
 {
     float scale = lbl_806D2C50;
@@ -4125,7 +4124,6 @@ float Cosf_LUT_Wrap(float angle)
  * the 16-bit LUT at LUT_Sine_rodata_802EE580. Same as LUT_Sine with the degree scale
  * lbl_806D2C50 (65536 / 360). */
 
-#pragma exceptions on
 float Sinf_LUT_Wrap(float angle) {
     float scale = lbl_806D2C50;
     float bias = (angle > lbl_806D2C5C) ? lbl_806D2C54 : lbl_806D2C58;
@@ -4180,7 +4178,6 @@ float LUT_Cosine(float angle)
  * different reg allocation).
  */
 
-#pragma exceptions on
 float LUT_Sine(float angle) {
     float scale = lbl_806D2C60;
     float bias = (angle > lbl_806D2C5C) ? lbl_806D2C54 : lbl_806D2C58;

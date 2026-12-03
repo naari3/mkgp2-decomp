@@ -1,6 +1,4 @@
-#pragma cplusplus on
 #pragma push
-#pragma use_lmw_stmw on
 /* clFlowClass: deferred original unit, definitions follow reverse text order. */
 #include "game/types/size_t.h"
 void *operator new(size_t);
@@ -439,15 +437,9 @@ void clFlowClass::Draw() {
     }
 }
 #pragma pop
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
 /* ---- clFlowClass_TickConfirm (first in .text: -inline deferred emits in reverse order) ---- */
-#pragma cplusplus on
 #pragma push
-#pragma use_lmw_stmw on
 #include "game/FlowScene.h"
 extern "C" {
 extern const float lbl_806D9AF0, lbl_806D9AF4, lbl_806D9AF8;
@@ -507,7 +499,3 @@ int clFlowClass_TickConfirm(clFlowClass *self) {
 }
 }
 #pragma pop
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif

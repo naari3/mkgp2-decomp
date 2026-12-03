@@ -556,7 +556,6 @@ typedef struct PathMgr {
 extern const float lbl_806D24E8;
 void KartItem_SetField2ac(void *kart, int slot);
 
-#pragma exceptions on
 
 int PathManager_RegisterCarObject(PathMgr *self, float *px, float *py, float *pz, void *obj,
                                   void *kart, int slot)

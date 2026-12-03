@@ -130,7 +130,6 @@ typedef struct StarDriver {
     StarDriverFlags *flags;
 } StarDriver;
 
-#pragma exceptions on
 void StarItem_BoundToVictimTick(Item *item, StarWork *work)
 {
     float joint[4][4], inverse[4][4], orientation[4][4], spriteMtx[4][4];

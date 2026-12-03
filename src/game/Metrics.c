@@ -1,6 +1,5 @@
 #pragma cplusplus on
 #pragma push
-#pragma exceptions off
 #include "game/ProfilerMetrics.h"
 
 extern "C" {
@@ -25,7 +24,6 @@ float MetricsTable_Get(int index) {
 }
 }
 #pragma pop
-#pragma cplusplus reset
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif
@@ -51,7 +49,6 @@ float Profiler_DrawBar(int x, int y, int index) {
 }
 
 #pragma push
-#pragma exceptions off
 
 void Profiler_RecordFrame(int slot, float value) {
     if (MetricSlot_IsOutOfRange(slot) == 1) {
@@ -62,9 +59,7 @@ void Profiler_RecordFrame(int slot, float value) {
 #pragma pop
 
 #pragma push
-#pragma exceptions off
 #pragma cplusplus on
-#pragma exceptions on
 
 #include "game/types/MetricSlot.h"
 
@@ -72,7 +67,4 @@ extern "C" {
 MetricSlot g_metricsTable[METRIC_SLOT_COUNT];
 }
 #pragma pop
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 

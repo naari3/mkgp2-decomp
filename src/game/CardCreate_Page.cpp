@@ -4792,7 +4792,6 @@ return 1;
 C_REGION_BEGIN
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
-#pragma cplusplus off /* libc/math.h ends with cplusplus reset */
 extern unsigned char GetVBlankFlag(void);
 extern void HSD_StateInvalidate(unsigned int);
 extern double cos(double), sin(double);

@@ -184,7 +184,6 @@ void SoundVolumePan_Update(KartAudioChannel *self)
 }
 
 #pragma push
-#pragma exceptions off
 /*
  * SoundObj_PlaySE_Direct @ 0x800594D4 (size 0xA8).
  *
@@ -215,7 +214,6 @@ void SoundVolumePan_Update(KartAudioChannel *self)
 
 #include "game/types/SoundSource.h"
 
-#pragma exceptions on
 void SoundObj_PlaySE_Direct(KartAudioChannel *self, unsigned int mask) {
     Vec3 local;
 
@@ -236,12 +234,10 @@ void SoundObj_PlaySE_Direct(KartAudioChannel *self, unsigned int mask) {
 #pragma pop
 
 #pragma push
-#pragma exceptions off
 
 extern float Saturate_Double(float v, float lo, float hi);
 extern const float lbl_806D2954;
 
-#pragma exceptions on
 void SoundCtrl_SetVolume(KartAudioChannel *self, float volume) {
     self->targetPitch =
         Saturate_Double(volume, lbl_806D2940, lbl_806D2954);
@@ -272,9 +268,7 @@ void KartAudioChannel_Set24WithSeStop(KartAudioChannel *self, int state)
 }
 
 #pragma push
-#pragma exceptions off
 
-#pragma exceptions on
 void MediaBoard_PollCompletion(KartAudioChannel *self, float value) {
     self->targetVol =
         Saturate_Double(value, lbl_806D2940, lbl_806D2954);
