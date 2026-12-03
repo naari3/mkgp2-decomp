@@ -35,25 +35,7 @@ typedef clInputInterface InputPlayer;
 
 #include "game/types/InputState.h"
 
-struct ResCtrl {
-    int resId;
-    int pad_004, mode, pad_00C;
-    unsigned char flag, pad11[3];
-    float x, y, z, width, height, pad_028, scaleX, scaleY;
-    unsigned int colors[4];
-    bool flipX;
-    bool flipY;
-    char pad46[2];
-    int tail[4];
-    ResCtrl();
-    ~ResCtrl() {}
-    void Show(float px, float py, float pz) {
-        flag = 1;
-        x = px;
-        y = py;
-        z = pz;
-    }
-};
+#include "game/types/ResCtrl.h"
 
 class clIndicator {
 public:
