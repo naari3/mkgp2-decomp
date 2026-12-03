@@ -774,7 +774,7 @@ config.libs = [
             Object(Matching, "game/EffectState_ReleaseAndClear.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/InputObj_TickAndDispatch.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Object_CopyFieldsRotPosScale.c"),
-            Object(Matching, "game/SpriteSlot.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/SpriteSlot.c", mw_version="GC/2.0", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/VfxSlot.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/TaRecord.c"),
             Object(Matching, "game/TaRecord_InsertResult.c", extab_padding=b"\x00\x00"),

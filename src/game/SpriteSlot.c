@@ -28,7 +28,6 @@ void SpriteSlot_SetScale(SpriteSlot *slot, float scale)
  * the resulting frame to the model. The same body is inlined into
  * SpriteSlot_TickAnim (see SpriteSlot_TickAnim.c). */
 
-
 void SpriteSlot_SetAnimFrameAndApplyScale(SpriteSlot *slot, signed char anim, float frame)
 {
     SpriteSlot_SetAnimFrame(slot, anim, frame);
@@ -56,7 +55,6 @@ void SpriteSlot_SetAnimFrameAndApplyScale(SpriteSlot *slot, signed char anim, fl
  */
 
 typedef float Mtx[3][4];
-
 
 typedef struct JointByNameView {
     unsigned char pad00[0x4]; /* +0x000 */
@@ -175,7 +173,6 @@ int JointByName_GetWorldPosition(float *out, JointByNameView *holder, char *name
  * translate by an offset scaled by 1/KartFxParam_GetConst1p5, compose with the
  * joint matrix, then apply a uniform scale. */
 
-
 extern float KartFxParam_GetConst1p5(void *driver);
 extern void KartDriver_GetJointMatrix4x3(void *driver, int joint, float m[4][4]);
 extern void Matrix4_Identity(float m[4][4]);
@@ -282,7 +279,6 @@ void SpriteSlot_SetJointVisibilityByName(SpriteSlot *self, const char *name, int
 /* ---- SpriteSlot_SetTransform.c ---- */
 /* Sprite-slot vector setters pass their vectors by value. */
 
-
 extern void Object_SetJObjPositionXYZ(void *, float, float, float);
 extern void JObj_SetRotationQuat(void *, float, float, float);
 extern void Object_SetJObjScaleXYZ(void *, float, float, float);
@@ -341,7 +337,6 @@ void SpriteSlot_SetScaleXYZ(SpriteSlot *slot, float x, float y, float z)
 
 /* ---- SpriteSlot_SetRotationQuatFromVec.c ---- */
 
-
 extern void JObj_SetRotationQuat(void *object, float x, float y, float z);
 
 static inline void SpriteSlot_SetRotationQuatFromVec_Apply__SpriteSlot_SetRotationQuatFromVec(void *object, float x, float y, float z)
@@ -366,7 +361,6 @@ void SpriteSlot_SetRotationQuat(SpriteSlot *slot, float x, float y, float z)
 }
 
 /* ---- SpriteSlot_SetPositionFromVec.c ---- */
-
 
 extern void Object_SetJObjPositionXYZ(void *object, float x, float y, float z);
 
@@ -399,9 +393,7 @@ void SpriteSlot_Destroy(SpriteSlot *self)
 /* Apply a visible sprite slot's colour and UV offset, then queue its
  * object for sorted drawing. Flag bits: 1 = no depth bias, 2 = hidden. */
 
-
 extern void *g_drawManager;
-extern const float lbl_806D5960;
 extern void SpriteSlot_Render(void *object);
 extern void Object_SetColorRGBA(void *object, int joint, float r, float g, float b, float a);
 extern void JObjTree_TranslateAndMul(void *object, float u, float v, int joint);
@@ -428,7 +420,7 @@ void SpriteSlot_RegisterDraw(SpriteSlot *self)
     if (self->object == 0 || !self->animated || (self->flags & 2)) {
         return;
     }
-    if (self->alpha <= lbl_806D5960) {
+    if (self->alpha <= 0.0f) {
         return;
     }
     Object_SetColorRGBA(self->object, 0, self->r, self->g, self->b, self->alpha);
@@ -436,9 +428,9 @@ void SpriteSlot_RegisterDraw(SpriteSlot *self)
     object = self->object;
     Object_GetJObjPositionVec(object, &pos);
     if (!(self->flags & 1)) {
-        clDrawMan_AddSorted_DepthRange(DrawMan_Get__SpriteSlot_RegisterDraw(), SpriteSlot_Render, object, pos.x, pos.y, pos.z, lbl_806D5960);
+        clDrawMan_AddSorted_DepthRange(DrawMan_Get__SpriteSlot_RegisterDraw(), SpriteSlot_Render, object, pos.x, pos.y, pos.z, 0.0f);
     } else {
-        clDrawMan_AddSorted_NoDepthBias(DrawMan_Get__SpriteSlot_RegisterDraw(), SpriteSlot_Render, object, pos.x, pos.y, pos.z, lbl_806D5960);
+        clDrawMan_AddSorted_NoDepthBias(DrawMan_Get__SpriteSlot_RegisterDraw(), SpriteSlot_Render, object, pos.x, pos.y, pos.z, 0.0f);
     }
 }
 
@@ -529,8 +521,6 @@ struct LoopSpriteSlot {
     Vec position;
 };
 extern "C" {
-extern const float lbl_806D5960;
-extern const float lbl_806D5964;
 void Object_JObjUpdate_870(clNormal3D*, unsigned int);
 int Object_SetField14_IfValid(clNormal3D*, float);
 void GetSpawnPosition(Vec*, float, float, float);
@@ -549,22 +539,22 @@ void SpriteSlot_InitLoop(LoopSpriteSlot* self, unsigned char modelIndex)
     self->modelIndex = modelIndex;
     self->object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
     Object_JObjUpdate_870(self->object, 0x800);
-    Object_SetField14_IfValid(self->object, lbl_806D5960);
-    self->speed = lbl_806D5964;
+    Object_SetField14_IfValid(self->object, 0.0f);
+    self->speed = 1.0f;
     self->looping = 1;
-    self->scale = lbl_806D5964;
-    GetSpawnPosition(&self->position, lbl_806D5964, lbl_806D5964, lbl_806D5964);
+    self->scale = 1.0f;
+    GetSpawnPosition(&self->position, 1.0f, 1.0f, 1.0f);
     if (self->object != 0) {
         self->rowIndex = 0;
-        float frame = lbl_806D5960 + g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].start;
+        float frame = 0.0f + g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].start;
         if (g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].end < frame)
             frame = g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].end;
         self->completed = 0;
         self->frameOffset = frame - g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].start;
         float scaleFrame = SpriteSlot_GetFrame__SpriteSlot_InitLoop(self);
         clNormal3D_SetScale(self->object, scaleFrame, 0,
-            lbl_806D5964, lbl_806D5960, lbl_806D5960);
-        Object_SetField14_IfValid(self->object, lbl_806D5960);
+            1.0f, 0.0f, 0.0f);
+        Object_SetField14_IfValid(self->object, 0.0f);
     }
 }
 }
@@ -593,8 +583,6 @@ struct NonLoopSpriteSlot {
     Vec position;
 };
 extern "C" {
-extern const float lbl_806D5960;
-extern const float lbl_806D5964;
 int Object_SetField14_IfValid(clNormal3D*, float);
 void GetSpawnPosition(Vec*, float, float, float);
 int clNormal3D_SetScale(clNormal3D*, float, clNormal3D*, float, float, float);
@@ -611,22 +599,22 @@ void SpriteSlot_InitNonLoop(NonLoopSpriteSlot* self, unsigned char modelIndex)
     self->state = 1;
     self->modelIndex = modelIndex;
     self->object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
-    Object_SetField14_IfValid(self->object, lbl_806D5960);
-    self->speed = lbl_806D5964;
+    Object_SetField14_IfValid(self->object, 0.0f);
+    self->speed = 1.0f;
     self->looping = 1;
-    self->scale = lbl_806D5964;
-    GetSpawnPosition(&self->position, lbl_806D5964, lbl_806D5964, lbl_806D5964);
+    self->scale = 1.0f;
+    GetSpawnPosition(&self->position, 1.0f, 1.0f, 1.0f);
     if (self->object != 0) {
         self->rowIndex = 0;
-        float frame = lbl_806D5960 + g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].start;
+        float frame = 0.0f + g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].start;
         if (g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].end < frame)
             frame = g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].end;
         self->completed = 0;
         self->frameOffset = frame - g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].start;
         float scaleFrame = SpriteSlot_GetFrame__SpriteSlot_InitNonLoop(self);
         clNormal3D_SetScale(self->object, scaleFrame, 0,
-            lbl_806D5964, lbl_806D5960, lbl_806D5960);
-        Object_SetField14_IfValid(self->object, lbl_806D5960);
+            1.0f, 0.0f, 0.0f);
+        Object_SetField14_IfValid(self->object, 0.0f);
     }
 }
 }
