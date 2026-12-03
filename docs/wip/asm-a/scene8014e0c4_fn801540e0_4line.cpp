@@ -440,7 +440,7 @@ void CreditMgr_SetActiveSlot(int slot);
 void clRom_PurgeAll(void);
 void fn_80120A08(int id);
 void fn_80169C44(void);
-void fn_801933D0(int a);
+void ClSound_SetAttractMode(int a);
 extern struct StatusInfo *Scene_8014E0C4_bss_806D1580;
 extern unsigned int __vt__16clSceneInterface[];
 extern unsigned int __vt__16clCSSceneAttract[];
@@ -2396,7 +2396,7 @@ extern "C" DemoPanel *__dt__16clCSSceneAttractFv(DemoPanel *self, short flag) {
         fn_801B7CD0(0);
         CreditMgr_SetActiveSlot(0);
         Scene_8014E0C4_bss_806D1580 = 0;
-        fn_801933D0(0);
+        ClSound_SetAttractMode(0);
         fn_8002CFB8(0, 0, 0, 0xFF);
         fn_801699D8(0, 0);
         fn_80169C44();
@@ -2488,7 +2488,7 @@ StatusScene::StatusScene() {
     lbl_806D117C = CreditMgr_GetCreditCount(0) <= 0;
     CreditMgr_SetActiveSlot(0);
     Scene_8014E0C4_bss_806D1580 = (StatusInfo *)this;
-    fn_801933D0(1);
+    ClSound_SetAttractMode(1);
     fn_801B7CD0(0);
     PreloadResource(0x1553);
     PreloadResource(0x1554);

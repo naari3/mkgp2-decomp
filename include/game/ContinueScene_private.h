@@ -3,7 +3,7 @@
 /*
  * Continue (insert coin) flow scene @ 0x8024D764..0x8024E338.
  *
- * ContinueScene derives from FlowScene (__vt__9clCGameKP __vt__16clRsContinueTask). CoinCounter
+ * ContinueScene derives from clMnCardT0Interface (__vt__9clCGameKP __vt__16clRsContinueTask). CoinCounter
  * (0x10 bytes) is defined first so CW auto-inlines its methods into the
  * scene; its out-of-line copies are the functions at the end of the range.
  */
@@ -146,7 +146,7 @@ struct CoinCounter {
     void Show();
 };
 
-struct ContinueScene : FlowScene {
+struct ContinueScene : clMnCardT0Interface {
     int retries;
     int coins;
     unsigned char noCredit;

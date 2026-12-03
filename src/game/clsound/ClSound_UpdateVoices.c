@@ -3,7 +3,7 @@ typedef struct ClSoundQueue { unsigned int id; int state, delay; } ClSoundQueue;
 extern ClSoundQueue g_soundQueue[37];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern unsigned char lbl_806CFCA0, lbl_806D16C0;
+extern unsigned char lbl_806CFCA0, g_soundReverbOn;
 extern const float lbl_806D94F8;
 extern const char lbl_8037CFF4[];
 extern void DebugPrintf(const char*, ...);
@@ -49,7 +49,7 @@ static inline void RemoveQueued(unsigned int id) {
         }
     }
 }
-void fn_80190D24(void) {
+void ClSound_UpdateVoices(void) {
     int interrupts;
     int i;
     ClSoundVoice* voice;
@@ -139,7 +139,7 @@ void fn_80190D24(void) {
             if (voice->flags & 0x80) { sndFXCtrl14(voice->handle,0x80,voice->pitch); voice->flags &= ~0x80; }
             if (voice->flags & 0x100) { sndFXCtrl14(voice->handle,0x84,voice->speed); voice->flags &= ~0x100; }
             if (voice->flags & 0x200) {
-                if (lbl_806D16C0) sndFXCtrl(voice->handle,0x5b,127);
+                if (g_soundReverbOn) sndFXCtrl(voice->handle,0x5b,127);
                 else sndFXCtrl(voice->handle,0x5b,0);
                 voice->flags &= ~0x200;
             }

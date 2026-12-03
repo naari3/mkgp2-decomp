@@ -1,9 +1,9 @@
 #ifndef GAME_TYPES_YESNOSPARK_H
 #define GAME_TYPES_YESNOSPARK_H
 
-/* Declare before including (each user already does): FlowFaderF, FlowTask, VHolder */
+/* Declare before including (each user already does): FlowFaderF, clMnTaskInterface, VHolder */
 
-struct YesNoSpark : FlowTask {
+struct YesNoSpark : clMnTaskInterface {
     VHolder<FlowFaderF> offset;
     VHolder<FlowFaderF> scale;
     VHolder<FlowFaderF> alpha;
@@ -12,7 +12,7 @@ struct YesNoSpark : FlowTask {
     float y;
     unsigned char flag;
     YesNoSpark(int id, int layer_, float x_, float y_, unsigned char flag_)
-        : FlowTask(id), offset(new FlowFaderF(lbl_806DAB10)), scale(new FlowFaderF(lbl_806DAB10)), alpha(new FlowFaderF(lbl_806DAB10)),
+        : clMnTaskInterface(id), offset(new FlowFaderF(lbl_806DAB10)), scale(new FlowFaderF(lbl_806DAB10)), alpha(new FlowFaderF(lbl_806DAB10)),
           layer(layer_), x(x_), y(y_), flag(flag_) {
         Tween_Set(offset.p, 0x14, lbl_806DAB10, lbl_806DAB54);
         Tween_Set(scale.p, 0xA, lbl_806DAB18, lbl_806DAB20);

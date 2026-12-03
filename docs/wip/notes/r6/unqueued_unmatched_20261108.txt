@@ -4,7 +4,7 @@
 99.75 0x801f43f8 fn_801F43F8 game/NamCamFlow 1044
 99.53 0x8019397c ClSound_InitSoundSystem game/clsound/ClSound_InitSoundSystem 1932
 99.36 0x801ecb88 PhysicsState_KartCollisionCheck game/PhysicsState_KartCollisionCheck 1376
-98.95 0x80185630 fn_80185630 game/dlistutil/fn_80185630 2488
+98.95 0x80185630 DList_GetWorldFaces game/dlistutil/fn_80185630 2488
 98.91 0x8018f8a8 __ct__9MorphNodeFP8HSD_JObjP8HSD_JObj game/objview/fn_8018F8A8 844
 98.89 0x8018e6fc Update__16clRBShootingStarFv game/objview/fn_8018E6FC 1568
 98.85 0x801e93ac AI_CalcVSTargetSpeed game/AI_CalcVSTargetSpeed 488
@@ -20,7 +20,7 @@
 98.63 0x80164614 fn_80164614 game/Scene_80164614 2616
 98.62 0x801e9e74 Update__20clEnemyThinkBoxVSsvrFv game/fn_801E9E74 1160
 98.53 0x80216568 CalcEarnedCoins game/anon_80216568 928
-98.47 0x801913b0 fn_801913B0 game/clsound/fn_801913B0 556
+98.47 0x801913b0 ClSound_Update3DVoice game/clsound/fn_801913B0 556
 98.43 0x800c48d8 Effect_DustBurst4_Update game/EffectDustBurst4 856
 98.41 0x80035ed4 Terrain_FindTriangleAtPosition game/Terrain_FindTriangleAtPosition 640
 98.40 0x8017a68c fn_8017A68C game/mapobject/fn_8017A68C 1012
@@ -74,7 +74,7 @@
 96.02 0x801f19c8 fn_801F19C8 game/Menu801F0CC0 256
 95.97 0x80035268 Terrain_GetGroundHeightWithPenetration game/Terrain_GetGroundHeight 1176
 95.92 0x802854b0 JvsReq_End triforce/jvsio 392
-95.77 0x8019f5bc fn_8019F5BC game/sprite/fn_8019F5BC 1140
+95.77 0x8019f5bc SpriteAnim_SampleTree game/sprite/fn_8019F5BC 1140
 95.73 0x801eed14 KartPhysics_GroundedMovement game/KartPhysics_GroundedMovement 4752
 95.72 0x8023c8b0 IsItemSelectAllowed game/ItemSelectAllowed 964
 95.68 0x800866f8 PCBComm_Init game/PCBCommLifecycle 728

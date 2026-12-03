@@ -22,7 +22,7 @@ extern int ClSound_SetPosXYZ(int MORE_REG_ARGS3(float, float, float));
 extern int fn_80191F1C(int);
 extern int ClSound_IsActive(int);
 extern int ClSound_Stop(int);
-extern int fn_80192688(int MORE_REG_ARGS1(int));
+extern int ClSound_FadeOut(int MORE_REG_ARGS1(int));
 extern int ClSound_Calc3DParams(int MORE_REG_ARGS4(const void *, unsigned char *, unsigned char *, unsigned char *));
 
 
@@ -143,6 +143,6 @@ int fn_8016C3C8(int a0 MORE_REG_ARGS1(int v)) {
     if (g_weatherSystem == 0) {
         return 0;
     }
-    return fn_80192688(a0 MORE_REG_ARGS1(v));
+    return ClSound_FadeOut(a0 MORE_REG_ARGS1(v));
 }
 

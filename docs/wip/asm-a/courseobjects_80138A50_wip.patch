@@ -12,7 +12,7 @@ index 836e47a..cc4f083 100644
  
  DObj *HSD_JObjGetDObj(JObj *jobj);
  unsigned int HSD_JObjGetFlags(JObj *jobj);
- unsigned char fn_80185FE8(JObj *jobj, PObj *pobj, Vec3f *a, Vec3f *b, Vec3f *c, Vec3f *d);
+ unsigned char DList_GetWorldQuad(JObj *jobj, PObj *pobj, Vec3f *a, Vec3f *b, Vec3f *c, Vec3f *d);
  double tan(double);
 -extern unsigned int lbl_806D73E4;
 +extern const float lbl_806D73E4;

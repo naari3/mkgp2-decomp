@@ -1543,7 +1543,7 @@ extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
 extern void __dt__7clCGameFv();
 extern void fn_80124C84();
-extern void fn_8016C634();
+extern void WeatherSystem_Dtor();
 extern void fn_80208FE4();
 extern void fn_80254134();
 
@@ -1622,7 +1622,7 @@ extern "C" void *RivalRun_Destroy(RivalRunState *self, short freeMemory)
     if (self) {
         self->__vt__9clCGameKP = __vt__9clCGameRB;
         if (g_weatherSystem) {
-            fn_8016C634((void *)g_weatherSystem, 1);
+            WeatherSystem_Dtor((void *)g_weatherSystem, 1);
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);

@@ -1,5 +1,5 @@
 /*
- * FlowScene base and the card-eject result task @ 0x801FD320..0x801FD924.
+ * clMnCardT0Interface base and the card-eject result task @ 0x801FD320..0x801FD924.
  */
 
 #include "game/FlowScene.h"

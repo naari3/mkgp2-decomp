@@ -91,7 +91,7 @@ void HSD_MtxGetTranslate(void *mtx, SRVec3 *out);
 void HSD_ShadowInit(HSD_Shadow *shadow);
 void HSD_ShadowStartRender(HSD_Shadow *shadow);
 void HSD_ShadowEndRender(HSD_Shadow *shadow);
-void fn_802DBB84(HSD_Shadow *shadow, HSD_LObj *lobj, float f);
+void HSD_ShadowSetEyeFromLight(HSD_Shadow *shadow, HSD_LObj *lobj, float f);
 void HSD_ShadowSetViewingRect(HSD_Shadow *shadow, float top, float bottom, float left, float right);
 void HSD_ViewingRectInit(SRViewingRect *rect, SRVec3 *position, SRVec3 *interest, SRVec3 *up, int perspective);
 int HSD_ViewingRectCheck(SRViewingRect *rect);
@@ -188,7 +188,7 @@ void clShadow::Exec() {
     }
     if (m_lobj != 0) {
         HSD_CObjSetInterest(m_shadow->cobj, &interest);
-        fn_802DBB84(m_shadow, m_lobj, lbl_806D24A8);
+        HSD_ShadowSetEyeFromLight(m_shadow, m_lobj, lbl_806D24A8);
         HSD_CObjGetEyePosition(m_shadow->cobj, &pos);
         HSD_CObjGetUpVector(m_shadow->cobj, &up);
         HSD_ViewingRectInit(&rect, &pos, &interest, &up, (m_lobj->flags & 3) != 1);

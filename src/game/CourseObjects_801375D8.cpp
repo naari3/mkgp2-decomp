@@ -52,7 +52,7 @@ void MemoryManager_TimedFree(void *p);
 
 DObj *HSD_JObjGetDObj(JObj *jobj);
 unsigned int HSD_JObjGetFlags(JObj *jobj);
-unsigned char fn_80185FE8(JObj *jobj, PObj *pobj, Vec3f *a, Vec3f *b, Vec3f *c, Vec3f *d);
+unsigned char DList_GetWorldQuad(JObj *jobj, PObj *pobj, Vec3f *a, Vec3f *b, Vec3f *c, Vec3f *d);
 double tan(double);
 extern unsigned int lbl_806D73E4;
 float Vec3_Magnitude(const Vec3f *v);
@@ -330,7 +330,7 @@ extern "C" void Occluder_CollectFromJObj(JObj *root)
         while (jobj) {
             for (DObj *dobj = HSD_JObjGetDObj(jobj); dobj; dobj = DObjNext(dobj)) {
                 for (PObj *pobj = DObjPObj(dobj); pobj; pobj = PObjNext(pobj)) {
-                    if (fn_80185FE8(jobj, pobj, &v[0], &v[1], &v[2], &v[3])) {
+                    if (DList_GetWorldQuad(jobj, pobj, &v[0], &v[1], &v[2], &v[3])) {
                         Occluder *o = new Occluder(&v[0], &v[1], &v[2], &v[3]);
                         Occluder *p;
                         if ((p = CourseObjects_801375D8_bss_806D1520) == 0) {

@@ -4728,6 +4728,7 @@ float TaMode_GetDemoCameraBookend_data_8040DE94[204] = {
     0.0f, 0.0f, -100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
     -100.0f, 0.0f, 0.0f, 0.0f
 };
+#pragma pop
 
 #pragma force_active reset
 /* Race context unit, .text 0x8009BAC4..0x8009DD64: race/rank/kart-slot

@@ -39,7 +39,7 @@ struct MenuModeBase : SceneBase {
     ~MenuModeBase() {}
 };
 
-/* Holds the scene list at +4 (__vt__9clCGameKP FlowSceneHost_vtable_804EC190). */
+/* Holds the scene list at +4 (__vt__9clCGameKP __vt__14clCardErrCheck). */
 struct FlowSceneHost {
     virtual ~FlowSceneHost();
     VHolder<FlowSceneList> list;
@@ -94,7 +94,7 @@ void clRom_DumpListOverlay(void);
 unsigned char clStream_IsPlaying(int slot);
 void clStream_stop(int slot);
 void ClSound_PlayBgmStream(int slot, int id);
-int fn_801932F8(void);
+int ClSound_GetBgmVolume(void);
 void clStream_setVolume(int slot, int vol);
 }
 

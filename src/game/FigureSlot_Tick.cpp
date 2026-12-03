@@ -18,7 +18,7 @@ extern "C" unsigned char FigureSlot_Tick(FigureSlotView* self,int index) {
             Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index+1].label);
         else Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index].label);
         Sprite_SetAnimParam(slot->sprite,0x1780,g_cupIconIds[index].sub);
-        fn_801A0550(slot->sprite);
+        SpriteAnim_Preload(slot->sprite);
         slot->sprite->SetPos(g_cupIconIds[index].x,lbl_806D9C80+g_cupIconIds[index].y);
         slot->sprite->SetScale(lbl_806D9C70);
         SpriteAnim_SetFlag(slot->sprite,1);
@@ -35,7 +35,7 @@ extern "C" unsigned char FigureSlot_Tick(FigureSlotView* self,int index) {
                 Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index+1].label);
             else Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index].label);
             Sprite_SetAnimParam(slot->sprite,0x1780,g_cupIconIds[index].sub);
-            fn_801A0550(slot->sprite);
+            SpriteAnim_Preload(slot->sprite);
             slot->sprite->SetPos(g_cupIconIds[index].x,lbl_806D9C84+g_cupIconIds[index].y);
             slot->sprite->SetScale(lbl_806D9C88);
             slot->phase++;

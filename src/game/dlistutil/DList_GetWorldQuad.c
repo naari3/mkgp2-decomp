@@ -10,14 +10,14 @@ static inline float (*QuadMatrix(HSD_JObj *jobj))[4] {
 static inline void QuadReadPosition(unsigned char *p, DListVec *out) {
     int i;
     for (i = 0; i < 22; ++i) {
-        if (!lbl_80677E18[i].desc || lbl_80677E18[i].desc->attr == 255) break;
-        if (lbl_80677E18[i].desc->attr == 9) {
+        if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr == 255) break;
+        if (g_dlistVtxAttrs[i].desc->attr == 9) {
             DListVtxDesc *desc;
             unsigned int index;
             float *v;
-            if (lbl_80677E18[i].desc->type == 3) index = GXDATA_U16(p + lbl_80677E18[i].offset);
-            else index = *(unsigned char *)(p + lbl_80677E18[i].offset);
-            desc = lbl_80677E18[i].desc;
+            if (g_dlistVtxAttrs[i].desc->type == 3) index = GXDATA_U16(p + g_dlistVtxAttrs[i].offset);
+            else index = *(unsigned char *)(p + g_dlistVtxAttrs[i].offset);
+            desc = g_dlistVtxAttrs[i].desc;
             v = desc->array;
             v += index * (desc->stride / 4);
             out->x = GXDATA_F32(v); out->y = GXDATA_F32(v + 1); out->z = GXDATA_F32(v + 2);
@@ -27,7 +27,7 @@ static inline void QuadReadPosition(unsigned char *p, DListVec *out) {
 }
 
 /* Return the first quad, accepting quads and four vertices of a strip. */
-int fn_80185FE8(HSD_JObj *jobj, DListPObj *pobj,
+int DList_GetWorldQuad(HSD_JObj *jobj, DListPObj *pobj,
                   DListVec *a, DListVec *b, DListVec *c, DListVec *d) {
     DListVec v[4];
     unsigned int collected;
@@ -39,21 +39,21 @@ int fn_80185FE8(HSD_JObj *jobj, DListPObj *pobj,
     end = display + pobj->n_display * 32;
     p = display;
     collected = 0;
-    fn_801866DC(pobj->verts);
-    if (lbl_806D1678 == 0) return 0;
+    DList_SetupVtxLayout(pobj->verts);
+    if (g_dlistVtxSize == 0) return 0;
     while (p < end) {
         size = CmdSize(p);
         if (size) { p += size; continue; }
         n = GXDATA_U16(p + 1);
         primitive = *p & 0xf8;
         p += 3;
-        if (n < 4) { p += lbl_806D1678 * n; continue; }
+        if (n < 4) { p += g_dlistVtxSize * n; continue; }
         for (i = 0; i < n; ++i) {
             if (collected < 4) {
                 QuadReadPosition(p, &v[collected]);
                 ++collected;
             }
-            p += lbl_806D1678;
+            p += g_dlistVtxSize;
         }
         if (collected == 4) {
             switch (primitive) {

@@ -269,6 +269,7 @@ void StrPcb_InputTick(StrPcbCmd *pcb)
         StrPcb_SetCommError(pcb);
     }
 }
+#pragma auto_inline reset
 
 
 void StrPcb_OutputTick(StrPcbCmd *pcb)

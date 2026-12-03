@@ -1484,13 +1484,14 @@ piece of the port's C++ ABI bridge) and from typed members.
   g_cleaning*), the test-mode item tables are typed `struct MenuItem
   g_<page>Items[]`, attract tables g_attractScript{Jp,Export,NoCard},
   g_sales*, DemoCream folded into VObjPair, and the clMnCard*/clMnSystem*
-  fn_ symbols carry their mangled names. Still open in lane 2: the
-  FlowScene.h hierarchy (FlowRoot/FlowTask/FlowScene/FlowFaderI, used by
-  ~90 TUs through `_key` virtuals) is clYTaskInterface/clMnTaskInterface/
-  clMnCardT0Interface/clIntCounter, which clMnCardClasses.h and
-  types/clMnTaskInterface.h define a second time; merging them changes
-  every vptr/ctor symbol those TUs emit, so it needs one TU at a time with
-  a clean build. RaceHudResultTA/clCSResultGP still use CountText (=
+  fn_ symbols carry their mangled names. 12-03: the nine copies of
+  clYTaskInterface/clCTaskInterface/clMnTaskInterface and FlowScene.h's
+  FlowRoot/FlowTask/FlowScene are one header, game/types/clYTaskInterface.h
+  (clMnCardT0Interface stays in FlowScene.h); a unit whose tables keep the
+  slots pure defines CLYTASK_EMIT_VTABLES. Header edits renumber `@N`
+  keys: run tools/at_label_remap.py snapshot/apply around them. Still open
+  in lane 2: FlowFaderI/FlowFaderF are clIntCounter/clFloatCounter.
+  RaceHudResultTA/clCSResultGP still use CountText (=
   clCSPartsGoal) etc. through types/clCSResultTA.h. fn_80149214 is the
   inline ctor of an unnamed TextManager subclass (NamCamText, BdText).
   Two lanes once picked the same new name (Time_GetDigit) minutes apart and
@@ -1766,6 +1767,19 @@ piece of the port's C++ ABI bridge) and from typed members.
     clsound/fn_801913B0.c (changed upstream meanwhile), and the three
     units claimed at the time (clEnemyThink, clEnemyHitPosture,
     ThinkBoxCreate). Run it on a unit after merging fragments into it.
+    The first runs could remove only the `pop` / `reset` of a
+    per-function setting and leave the setting open to the end of the
+    file (same object, misleading source); `tools/pragma_scopes.py` put
+    34 closing lines back in 31 files, and prune_pragmas.py now calls it.
+  - Tried without a match and left as they are (details in the marks):
+    AI_CalcLapSpeedBonus (common table: plain, `&t[0]`, `[1][5]`, `[]`,
+    in a struct, local pointer, const pointer, getter, own search inline;
+    4 bytes off at best), RoundTiles_SetState in clFlowRound.c (target
+    loads the 0.0f / 10.0f offset twice, `lfs; ...; lfs; fneg`; the pool
+    has real negative literals elsewhere, so it is a named constant read
+    twice; non-const declaration, ternary, if/else all CSE or reshape),
+    clMiyoshi::Update's last return (switch forms are one branch off:
+    `beq; b` for the target's `bne`).
 
 ### Who is on what (2026-12-01 15:12Z)
 

@@ -14,7 +14,7 @@ void Sprite_AdvanceAnim(Sprite *sprite, float dt);
 unsigned char SpriteAnim_IsPlaying(Sprite *sprite);
 void SpriteAnim_Draw(Sprite *sprite);
 int SpriteAnim_Release(Sprite *sprite);
-void fn_801A0550(Sprite *sprite);
+void SpriteAnim_Preload(Sprite *sprite);
 extern const float lbl_806DABF8;
 extern const float lbl_806DABFC;
 extern const float lbl_806DAC00;

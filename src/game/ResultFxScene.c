@@ -75,7 +75,7 @@ extern void ResCtrl_Init();
 extern void clCSModel_SetRotationY(void *h, float rot);
 extern void clCSModel_SetScale(void *h, float sx, float sy, float sz);
 extern void clCSModel_SetScreenPos(void *h, float x, float y);
-extern void fn_80192688(int id, int on);
+extern void ClSound_FadeOut(int id, int on);
 extern unsigned char SpriteAnim_IsPlaying(void *spr);
 extern void SpriteAnim_Sample(void *spr, short id, struct SpritePos *out);
 extern void dtor_80082960();
@@ -135,7 +135,7 @@ extern unsigned long strlen(const char *s);
 extern unsigned char ClSound_IsActive(int id);
 extern unsigned char clStream_IsPlaying(int id);
 extern void ClSound_PlayBgmStream(int a, int b);
-extern int fn_801932F8(void);
+extern int ClSound_GetBgmVolume(void);
 extern void clStream_setVolume(int a, int v);
 extern void SpriteAnimParamBlock_Reload(void *p, int id);
 extern void clMnPedalSprTask_Close(void *h);
@@ -334,7 +334,7 @@ void clCSPartsConquer::Update() {
     }
     if (!bgmStarted) {
         if (ClSound_IsActive(0x1F) == 1) {
-            fn_80192688(0x1F, 1);
+            ClSound_FadeOut(0x1F, 1);
         }
         SoundMgr_Play(0x23);
         bgmStarted = 1;

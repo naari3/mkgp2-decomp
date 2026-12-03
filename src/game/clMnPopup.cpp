@@ -78,7 +78,7 @@ static inline clMnTaskInterface *TaskFind(clMnTaskManager *list, int id) {
 }
 
 static inline void TaskInsert(clMnTaskManager *list, clMnTaskInterface *task, int mode) {
-    MnTaskManager_Add((FlowSceneList *)list, (FlowTask *)task, mode);
+    MnTaskManager_Add((FlowSceneList *)list, (clMnTaskInterface *)task, mode);
 }
 
 /* Message popup window. */
@@ -1304,7 +1304,7 @@ static inline int CloseMsgPopupQueued() {
     if (g_popupTasks == 0) {
         return 0;
     }
-    FlowTask *f = MnTaskManager_Find((FlowSceneList *)g_popupTasks, 0);
+    clMnTaskInterface *f = MnTaskManager_Find((FlowSceneList *)g_popupTasks, 0);
     clMnTaskInterface *t = (clMnTaskInterface *)f;
     if (t) {
         clMnPopup *p = dynamic_cast<clMnPopup *>(t);
@@ -1341,7 +1341,7 @@ static inline int OpenMsgPopupQueued(int msg, MsgPopupState *st, bool &open) {
             int layer = g_popupLayer;
             TaskInsert(g_popupTasks, new clMnPopup(msg, layer, 0), 0);
         }
-        FlowTask *f = MnTaskManager_Find((FlowSceneList *)g_popupTasks, 0);
+        clMnTaskInterface *f = MnTaskManager_Find((FlowSceneList *)g_popupTasks, 0);
         clMnTaskInterface *t = (clMnTaskInterface *)f;
         if (t) {
             clMnPopup *p = dynamic_cast<clMnPopup *>(t);
@@ -1360,7 +1360,7 @@ void clMnTaskManager::Kill(unsigned int id) {
     ListIter it;
     it.node = entries.first;
     while (it.node != entries.End()) {
-        FlowTask *t = it.node->task;
+        clMnTaskInterface *t = it.node->task;
         if (id == (unsigned int)t->id) {
             t->finishState = 1;
         }
@@ -1427,8 +1427,8 @@ void clMnTaskManager::Sort() {
         ListIter b;
         b.node = a.node->next;
         while (b.node != entries.End()) {
-            FlowTask *ta;
-            FlowTask *tb;
+            clMnTaskInterface *ta;
+            clMnTaskInterface *tb;
             tb = b.node->task;
             ta = a.node->task;
             if ((unsigned int)ta->id > (unsigned int)tb->id) {

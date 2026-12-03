@@ -229,6 +229,7 @@ static inline float AddOffset(float value, float offset) {
     value = value + offset;
     return value;
 }
+#pragma pop
 
 static inline float Complement(float value) {
     value = 1.0f - value;
@@ -383,6 +384,7 @@ extern "C" float fn_80243074(clMrrDisp2 *self, int index, const RivalPosition *p
     if (side < 0.0f) distance = -distance;
     return distance;
 }
+#pragma pop
 
 static inline void LoadRivalResources() {
     ReleaseResource(0xc2e);

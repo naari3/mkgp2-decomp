@@ -5,35 +5,17 @@
 void operator delete(void *);
 extern "C" void MemoryManager_TimedFree(void *p);
 
-/* clCSPartsGoal (LogoAnim.c). The task interfaces are keyless here: inline
- * destructor, pure task slots, so their vtables and destructors are emitted
- * (weak) by the unit, the first user in link order. */
-class clYTaskInterface {
-public:
-    virtual ~clYTaskInterface() {}
-    virtual void Delete() = 0;
-    virtual void Update() = 0;
-    virtual void Draw() = 0;
-    int id;
-    int f8;
-    int fC;
-    clYTaskInterface(int i) : id(i), f8(0), fC(0) {}
-};
+/* clCSPartsGoal (LogoAnim.c). The unit is the first user of the task
+ * interfaces in link order and emits their weak tables and destructors. */
+#define CLYTASK_EMIT_VTABLES
+#define CLYTASK_CLASS_DELETE
+#include "game/types/clYTaskInterface.h"
 
-class clCTaskInterface : public clYTaskInterface {
-public:
-    clCTaskInterface(int i) : clYTaskInterface(i) {}
-    virtual ~clCTaskInterface() {}
-    virtual void Delete() = 0;
-    virtual void Update() = 0;
-    virtual void Draw() = 0;
-    static void operator delete(void *p) { MemoryManager_TimedFree(p); }
-};
 struct clCSPartsGoal : clCTaskInterface {
     void *obj;
     int done;
     float t;
-    virtual void Delete() { delete this; }
+    virtual void Finish() { delete this; }
     virtual ~clCSPartsGoal();
     virtual void Update();
     virtual void Draw();

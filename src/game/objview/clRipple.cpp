@@ -35,10 +35,10 @@ void *HSD_MemAlloc(unsigned int size);
 void HSD_Free(void *p);
 void *memcpy(void *dst, const void *src, unsigned int n);
 MorphDObj *HSD_JObjGetDObj(HSD_JObj *jobj);
-int fn_8018387C(MorphHandle *h);
-unsigned char fn_80183538(MorphHandle *h, int attr, void *out, int count);
-unsigned char fn_80182ED0(MorphHandle *h, int attr);
-void fn_801831F8(MorphHandle *h, int attr, void *indices, int count);
+int DList_CountVertices(MorphHandle *h);
+unsigned char DList_GetIndices(MorphHandle *h, int attr, void *out, int count);
+unsigned char DList_SetSequentialIndices(MorphHandle *h, int attr);
+void DList_SetIndices(MorphHandle *h, int attr, void *indices, int count);
 float LUT_Sin12Bit(float a);
 void SetMObjFlag(void *material, int alpha);
 void DCFlushRange(void *p, unsigned int n);
@@ -83,9 +83,9 @@ struct MorphNode {
         handles[0]=n->obj[0] ? n->obj[0]->handle : 0;
         handles[1]=n->obj[1] ? n->obj[1]->handle : 0;
         if (!handles[0] || !handles[1]) goto fail;
-        n->count=fn_8018387C(handles[0]);
+        n->count=DList_CountVertices(handles[0]);
         if (n->count<=0) goto fail;
-        if (n->count!=fn_8018387C(handles[1])) goto fail;
+        if (n->count!=DList_CountVertices(handles[1])) goto fail;
         h=handles;
         sz=sizes;
         /* fakematch (permuter): OR has the same scheduling rank as the
@@ -110,13 +110,13 @@ struct MorphNode {
             memcpy(cur->copy[0],cur->original[0],bytes);
             cur->indices[0]=(unsigned short *)HSD_MemAlloc(n->count*2);
             if (!cur->indices[0]) goto fail;
-            if (!fn_80183538(*h,9,cur->indices[0],n->count)) goto fail;
+            if (!DList_GetIndices(*h,9,cur->indices[0],n->count)) goto fail;
             cur->output[0]=(MorphVec *)HSD_MemAlloc(n->count*12);
             if (!cur->output[0]) goto fail;
-            if (!fn_80183538(*h,9,cur->indices[0],n->count)) goto fail;
+            if (!DList_GetIndices(*h,9,cur->indices[0],n->count)) goto fail;
         }
-        if (!fn_80182ED0(handles[0],9)) goto fail;
-        if (!fn_80182ED0(handles[1],9)) goto fail;
+        if (!DList_SetSequentialIndices(handles[0],9)) goto fail;
+        if (!DList_SetSequentialIndices(handles[1],9)) goto fail;
         handles[0]->attrs=n->copy[0];
         n->copy[0][sizes[0]].data=n->output[0];
         handles[1]->attrs=n->copy[1];
@@ -137,7 +137,7 @@ struct MorphNode {
         for (i = 0; i < 2; i++) {
             if (obj[i] != 0) {
                 MorphHandle *t = obj[i] ? obj[i]->handle : 0;
-                fn_801831F8(t, 9, indices[i], count);
+                DList_SetIndices(t, 9, indices[i], count);
                 t->attrs = original[i];
             }
             if (copy[i] != 0) HSD_Free(copy[i]);

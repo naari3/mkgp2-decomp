@@ -165,7 +165,7 @@ void fn_8015A6E4(OptionMenu *self, int layer, float x, float y, float alpha);
 void fn_801678FC(int layer, float r, float g, float b, float a);
 void Draw2D_Sprite(int layer, int id, int flag, float x, float y);
 unsigned char clStream_IsPlaying(int ch);
-int fn_801932F8(void);
+int ClSound_GetBgmVolume(void);
 void fn_801FE27C(int t);
 void fn_801FE348(void);
 void fn_801FE390(void);
@@ -484,7 +484,7 @@ extern "C" void fn_80157FB4(OptionMenu *self)
                     }
                 }
                 if (clStream_IsPlaying(1)) {
-                    clStream_setVolume(1, fn_801932F8());
+                    clStream_setVolume(1, ClSound_GetBgmVolume());
                 }
                 break;
             case 2:

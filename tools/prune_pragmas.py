@@ -27,6 +27,9 @@ import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pragma_scopes  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OBJDUMP = os.path.join(ROOT, 'build/binutils/powerpc-eabi-objdump')
 DEFAULT_KINDS = ('exceptions,use_lmw_stmw,cplusplus,explicit_zero_data,auto_inline,'
@@ -104,6 +107,12 @@ def prune(src, kinds, budget):
         new = '\n'.join(l for i, l in enumerate(lines) if i not in removed)
         if removed and build(cmd, src, new, tmpdir) != base:
             return src, None, 'final check failed'
+        if removed:
+            # Do not leave a per-function setting open because only its
+            # closing line was removable (tools/pragma_scopes.py).
+            closed, n = pragma_scopes.repair(new)
+            if n > pragma_scopes.repair('\n'.join(lines))[1] and build(cmd, src, closed, tmpdir) == base:
+                new = closed
     return src, (new if removed else None), '%d removed, %d compiles' % (len(removed), used[0])
 
 

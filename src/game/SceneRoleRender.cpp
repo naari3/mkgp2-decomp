@@ -35,8 +35,8 @@ extern int g_gameMode;
 void SetSyncTarget(int);
 void PcbRole_PromoteToClientConfirmed(REG_ARGS1(int arg));
 void PCBComm_PromoteToClientConfirmed();
-FlowTask *clRsContinueTaskBT_Create(int);
-FlowTask *clRsContinueTask_Create(int);
+clMnTaskInterface *clRsContinueTaskBT_Create(int);
+clMnTaskInterface *clRsContinueTask_Create(int);
 }
 static inline RankLog *RoleRankLog() { return SINGLETON_INSTANCE(g_rankLog); }
 
@@ -70,7 +70,7 @@ extern "C" clRsContinue00 *clRsContinue00_Create() { return new clRsContinue00; 
 void clRsContinue00::Destroy() { delete this; }
 void clRsContinue00::Update() {
     if (!done) {
-        FlowTask *task = MnTaskManager_Find(list.p, 0);
+        clMnTaskInterface *task = MnTaskManager_Find(list.p, 0);
         if (task) {
             result = __dynamic_cast(task, 0, lbl_806D0988, lbl_806D0980, 0)->value;
         } else {

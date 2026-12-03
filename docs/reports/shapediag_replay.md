@@ -135,7 +135,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | hit | loop-in-inline-iv-init-copy | `fn_8021C070` | 8408bc39 | 316/316 | 0 | load:const-vs-copy (1) | load:const-vs-copy: target `mr r28,r29` / ours `li r28,0` |
 | hit | loop-index-shape | `DbgScene_PreloadResourceTree` | 52cfc51a | 203/199 | 63 | saved-regs (1), select:indexed (4), address:materialise (5), stack:offset (1) | saved-regs: target saves 16 GPR / 0 FPR, ours 12 / 0 |
 | hit | merge-pool-owner | `clFlowCourse_Init` | 5d5f466b | 463/465 | 9 | address:pool (3), address:materialise (3), operand-order (1) | address:pool: target has 1 `lis` here, ours 0: ours reuses a base, the target builds the address again |
-| hit | merge-pool-owner | `fn_801913B0` | a4d82de9 | 139/139 | 14 | copy:ours-extra (1), address:materialise (1) | address:materialise: target has addix1 |
+| hit | merge-pool-owner | `ClSound_Update3DVoice` | a4d82de9 | 139/139 | 14 | copy:ours-extra (1), address:materialise (1) | address:materialise: target has addix1 |
 | hit | merge-pool-owner | `fn_80238D9C` | 48630b5d | 464/464 | 27 | select:indexed (6), select:muldiv (2), load:ours-reloads (1), address:materialise (6) | select:indexed: target uses lwzx |
 | hit | offset-after-index | `fn_801BDB60` | f181244f | 213/213 | 1 | select:indexed (2) | select:indexed: target `lhzx` / ours `lhz` |
 | hit | pointer-as-cse-temp-before-split-counter | `__ct__8clKPTrapFv` | 716f5486 | 225/225 | 0 | load:const-vs-copy (1) | load:const-vs-copy: target `mr r30,r29` / ours `li r30,0` |
@@ -161,7 +161,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register-only (right) | codex:inline-helper | `fn_8016FA50` | 2a9667a6 | 113/113 | 26 | repro |  |
 | register-only (right) | codex:inline-helper | `fn_8017CE1C` | f0eee4e5 | 529/529 | 2 | reg_only |  |
 | register-only (right) | codex:inline-helper | `Update__12clPacnflowerFv` | bc52d53d | 149/149 | 6 | reg_only |  |
-| register-only (right) | codex:inline-helper | `fn_80190D24` | 5ea11949 | 419/419 | 18 | reg_only |  |
+| register-only (right) | codex:inline-helper | `ClSound_UpdateVoices` | 5ea11949 | 419/419 | 18 | reg_only |  |
 | register-only (right) | codex:inline-helper | `fn_801AF850` | 5ebf4a73 | 744/744 | 15 | reg_only |  |
 | register-only (right) | codex:inline-helper | `fn_801E68B4` | 2102b089 | 150/150 | 14 | reg_only |  |
 | register-only (right) | codex:inline-helper | `fn_801FBE14` | fc86b78f | 229/229 | 12 | repro |  |
@@ -205,7 +205,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register-only (right) | codex:types | `dtor_8005F778` | 3832c94e | 30/30 | 2 | repro |  |
 | register-only (right) | codex:types | `dtor_8005F7F0` | 3832c94e | 30/30 | 2 | repro |  |
 | register-only (right) | codex:types | `fn_8016C94C` | 9f025c5c | 126/126 | 2 | reg_only |  |
-| register-only (right) | codex:types | `fn_80184F24` | 96bd5d83 | 451/451 | 52 | reg_only |  |
+| register-only (right) | codex:types | `DList_GetWorldQuads` | 96bd5d83 | 451/451 | 52 | reg_only |  |
 | register-only (right) | codex:types | `Update__14clEzTopForTextFv` | f7657d3f | 495/495 | 37 | reg_only |  |
 | register-only (right) | codex:types | `fn_80204F68` | 359f90e4 | 146/146 | 4 | repro |  |
 | register-only (right) | codex:types | `fn_8024A2F0` | fe646cad | 479/479 | 31 | repro |  |

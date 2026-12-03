@@ -16,7 +16,7 @@ int TweenI_GetValue(FlowFader *fader);
 #include "game/types/YesNoSpark.h"
 
 /* TU-local declaration view: the undefined key keeps the existing __vt__9clCGameKP external. */
-struct YesNoCursor : FlowTask {
+struct YesNoCursor : clMnTaskInterface {
     VHolder<FlowSceneList> list;
     VHolder<FlowFaderI> timer;
     int layer;

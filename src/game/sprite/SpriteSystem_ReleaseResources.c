@@ -1,5 +1,5 @@
 extern int g_spriteSystemInited;
-extern short lbl_80678D2C[];
+extern short g_spritePreloadIds[];
 extern void ReleaseResource(short id);
 
 int SpriteSystem_ReleaseResources(void) {
@@ -8,7 +8,7 @@ int SpriteSystem_ReleaseResources(void) {
         return 0;
     }
     for (i = 0; i < g_spriteSystemInited; i++) {
-        ReleaseResource(lbl_80678D2C[i]);
+        ReleaseResource(g_spritePreloadIds[i]);
     }
     g_spriteSystemInited = -1;
     return 1;

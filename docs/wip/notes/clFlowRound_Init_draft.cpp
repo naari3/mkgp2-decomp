@@ -129,7 +129,7 @@ void SpriteSystem_EnsureInit(void);
 void Sprite_CreateWithParams(void *spr, int id, int flag, float a, float b, float c, float d, float e, float f);
 void Sprite_InitWithAnim(void *spr, int id, int a, int b);
 void Sprite_SetAnimParam(void *spr, int a, int b);
-void fn_801A0550(void *spr);
+void SpriteAnim_Preload(void *spr);
 void fn_801B8540(int);
 void fn_801B85DC(int, int, int);
 void fn_801C9288(clFlowRound *self, int i, int flag);
@@ -346,7 +346,7 @@ extern "C" clFlowRound *clFlowRound_Init(clFlowRound *self) {
         }
         self->spr88 = spr;
         Sprite_SetAnimParam(self->spr88, 0x1970, s_roundTitle[clFlowRound_Draw_data_8049AF8C[g_cupId]]);
-        fn_801A0550(self->spr88);
+        SpriteAnim_Preload(self->spr88);
         spr = self->spr88;
         spr->x = lbl_806D9D10;
         spr->y = lbl_806D9D14;

@@ -17,7 +17,7 @@ extern "C" int CupTile_StateChange(CupTileOwner *self, int index, int state) {
             Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].id);
         else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].id);
         Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
-        fn_801A0550(slot->sprite);
+        SpriteAnim_Preload(slot->sprite);
         slot->sprite->Position(g_cupIconIds[index].x, lbl_806D9C80 + g_cupIconIds[index].y);
         slot->sprite->Scale(lbl_806D9C70);
         break;
@@ -30,7 +30,7 @@ extern "C" int CupTile_StateChange(CupTileOwner *self, int index, int state) {
             Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].id);
         else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].id);
         Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
-        fn_801A0550(slot->sprite);
+        SpriteAnim_Preload(slot->sprite);
         slot->sprite->Position(g_cupIconIds[index].x, lbl_806D9C80 + g_cupIconIds[index].y);
         slot->sprite->Scale(lbl_806D9C70);
         SpriteAnim_SetFlag(slot->sprite, 1);
@@ -44,7 +44,7 @@ extern "C" int CupTile_StateChange(CupTileOwner *self, int index, int state) {
             Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].id);
         else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].id);
         Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
-        fn_801A0550(slot->sprite);
+        SpriteAnim_Preload(slot->sprite);
         slot->sprite->Position(g_cupIconIds[index].x, lbl_806D9C80 + g_cupIconIds[index].y);
         slot->sprite->Scale(lbl_806D9C70);
         break;
@@ -57,7 +57,7 @@ extern "C" int CupTile_StateChange(CupTileOwner *self, int index, int state) {
             Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].id);
         else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].id);
         Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
-        fn_801A0550(slot->sprite);
+        SpriteAnim_Preload(slot->sprite);
         slot->sprite->Position(g_cupIconIds[index].x, lbl_806D9C84 + g_cupIconIds[index].y);
         slot->sprite->Scale(lbl_806D9C88);
         SpriteAnim_SetFlag(slot->sprite, 1);
@@ -71,7 +71,7 @@ extern "C" int CupTile_StateChange(CupTileOwner *self, int index, int state) {
             Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].id);
         else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].id);
         Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
-        fn_801A0550(slot->sprite);
+        SpriteAnim_Preload(slot->sprite);
         slot->sprite->Position(g_cupIconIds[index].x, lbl_806D9C84 + g_cupIconIds[index].y);
         slot->sprite->Scale(lbl_806D9C88);
         break;

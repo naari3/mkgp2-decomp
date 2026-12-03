@@ -278,7 +278,7 @@ extern Deletable *g_courseData;
 extern void *g_raceCamera;
 
 void VoiceSystem_Shutdown(void);
-void fn_8016C634(void *p, int flag);
+void WeatherSystem_Dtor(void *p, int flag);
 void SetActiveCamera(void *cam, int flag);
 void fn_8020AF08(void *p, int flag);
 void ProcessSystemTick(const char *msg);
@@ -507,7 +507,7 @@ TaMode::~TaMode()
     tadtor::RaceScene *self = (tadtor::RaceScene *)this;
 
     if (tadtor::g_weatherSystem != 0) {
-        fn_8016C634(tadtor::g_weatherSystem, 1);
+        WeatherSystem_Dtor(tadtor::g_weatherSystem, 1);
         tadtor::g_weatherSystem = 0;
     }
     tadtor::SetActiveCamera(0, 0);

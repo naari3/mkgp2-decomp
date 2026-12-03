@@ -108,5 +108,6 @@ void SpriteAnim_DrawFrames(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix
         }
     }
 }
+#pragma opt_loop_invariants reset
 #ifdef __MWERKS__
 #endif

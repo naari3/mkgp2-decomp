@@ -456,8 +456,8 @@ unsigned char fn_8014219C(void *p);
 void fn_801699D8(int a, int b);
 unsigned char clStream_IsPlaying(int slot);
 unsigned char ClSound_IsActive(int id);
-void fn_80192688(int id, int a);
-int fn_801932F8(void);
+void ClSound_FadeOut(int id, int a);
+int ClSound_GetBgmVolume(void);
 extern const float lbl_806D7E40;
 extern const float lbl_806D7E44;
 extern const float lbl_806D7E48;
@@ -1509,7 +1509,7 @@ extern "C" void Update__17clCSSceneAccoladeFv(ResultPanel *self) {
         break;
     case 17:
         if (self->f21 != 0) {
-            fn_80192688(0x1F, 5);
+            ClSound_FadeOut(0x1F, 5);
             self->f21 = 0;
         }
         self->fC->v14();
@@ -1535,7 +1535,7 @@ extern "C" void Update__17clCSSceneAccoladeFv(ResultPanel *self) {
     if (self->state <= 10 && self->state >= 5 && self->f70 == 1 && self->f4C == 0 && self->f40 == 0 &&
         !ClSound_IsActive(0x1F) && !clStream_IsPlaying(1)) {
         ClSound_PlayBgmStream(1, 0);
-        clStream_setVolume(1, fn_801932F8());
+        clStream_setVolume(1, ClSound_GetBgmVolume());
     }
     RumbleUpdate();
     self->t += lbl_806D7E2C;

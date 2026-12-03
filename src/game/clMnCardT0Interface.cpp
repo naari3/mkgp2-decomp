@@ -1,7 +1,9 @@
 /*
- * FlowScene base and the card-eject result task @ 0x801FD320..0x801FD924.
+ * clMnCardT0Interface base and the card-eject result task @ 0x801FD320..0x801FD924.
  */
 
+/* Its table leaves Finish/Update/Draw pure (null slots). */
+#define CLYTASK_EMIT_VTABLES
 #include "game/types/clMnCardClasses.h"
 #include "game/types/PlayerData.h"
 

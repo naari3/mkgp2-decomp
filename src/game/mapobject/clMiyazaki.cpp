@@ -431,7 +431,7 @@ void ClSound_SetVolume(unsigned int, unsigned char);
 void ClSound_SetPitch(unsigned int, unsigned short);
 unsigned char fn_801915DC(int);
 void DbgMenu_Pop();
-void fn_801920D4();
+void ClSound_StopAll();
 void DbgConsole_Printf(int, int, const char *, ...);
 }
 // Console parameter tables and menu labels share the original section base.
@@ -588,7 +588,7 @@ extern "C++" int fn_8017F1E8(int msg, void *, int arg, int, unsigned int sub) {
         SoundMenuDraw();
         return 0;
     case 2:
-        fn_801920D4();
+        ClSound_StopAll();
         lbl_806CFB70=-1;
         return 0;
     }
@@ -673,7 +673,7 @@ extern "C++" int fn_8017EC90(int msg, void *, int arg, int, unsigned int sub) {
         SoundMenuDraw();
         return 0;
     case 2:
-        fn_801920D4();
+        ClSound_StopAll();
         lbl_806CFB70=-1;
         return 0;
     }

@@ -213,7 +213,7 @@ extern void clNormal3D_Exec(void *o);
 extern void fn_8016B32C(void *ws);
 extern unsigned char SoundMgr_IsActive(int id);
 void SoundMgr_Stop(int n);
-extern void fn_80192688(int id, int mode);
+extern void ClSound_FadeOut(int id, int mode);
 extern unsigned char HudManager_ResultOverlayDone(void *hud);
 extern void HudManager_ShowChallengeResult(void *hud, int goal, int text, int flag);
 extern void fn_80253EBC(void *hud, float v);
@@ -259,7 +259,7 @@ extern void clRom_PurgeAll();
 void __dt__7clCGameFv(void *p, int flag);
 void fn_8012491C(void *p, int flag);
 void fn_80124C84(void *p, int flag);
-void fn_8016C634(void *p, int flag);
+void WeatherSystem_Dtor(void *p, int flag);
 void fn_80254134(void *p, int flag);
 extern void *g_raceCamera;
 extern Deletable *g_itemBoxManager;
@@ -1058,7 +1058,7 @@ clCGameMR::~clCGameMR()
         FreeBufs(self);
         SoundMgr_Stop(0x24);
         if (g_weatherSystem != 0) {
-            fn_8016C634(g_weatherSystem, 1);
+            WeatherSystem_Dtor(g_weatherSystem, 1);
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);
@@ -1135,8 +1135,8 @@ int clCGameMR::Update()
             self->bgmOn = 1;
         }
     } else if (self->bgmOn == 1) {
-        fn_80192688(0x24, 1);
-        fn_80192688(0xd5, 1);
+        ClSound_FadeOut(0x24, 1);
+        ClSound_FadeOut(0xd5, 1);
         self->bgmOn = 0;
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
@@ -1262,7 +1262,7 @@ int clCGameMR::Update()
     if (self->finished != 0) {
         if (self->state == 0) {
             SetCoinCount(self->coins);
-            fn_80192688(0xd5, 2);
+            ClSound_FadeOut(0xd5, 2);
             if (self->goalReached != 0) {
                 KartMovement_ResetOnGoal(CarObject_GetRenderObj(self->car));
                 HudManager_ShowChallengeResult(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), 0);

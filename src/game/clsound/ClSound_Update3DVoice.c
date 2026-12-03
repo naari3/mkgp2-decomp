@@ -1,7 +1,7 @@
 #include "game/types/bitfields.h"
 #include "game/types/PlayerData.h"
 /* clsound voice/listener unit, .text 0x801913B0..0x801933D0, merged from the
- * over-split per-function files (fn_801913B0 needs the listener pool that
+ * over-split per-function files (ClSound_Update3DVoice needs the listener pool that
  * ClSound_Calc3DParams owns: .data 0x80495F20..0x80495F48). */
 #define lbl_80495F20 lbl_80495F20_hdr
 #include "game/clsound_spatial_private.h"
@@ -11,8 +11,8 @@ static ClSoundVec lbl_80495F2C = {0.0f, 0.0f, 0.0f};
 typedef struct FogEye { ClSoundVec pos; float w; } FogEye;
 static FogEye lbl_80495F38 = {{0.0f, 0.0f, 0.0f}, 0.0f};
 
-/* ==== game/clsound/fn_801913B0.c (0x801913B0) ==== */
-int fn_801913B0(int index, const ClSoundVec* position) {
+/* ==== game/clsound/ClSound_Update3DVoice.c (0x801913B0) ==== */
+int ClSound_Update3DVoice(int index, const ClSoundVec* position) {
     unsigned int sound_id;
     const ClSoundDef* definition;
     ClSoundVec delta;
@@ -175,8 +175,8 @@ int ClSound_SetVolumeScale(unsigned int id, float f) {
 /* ==== game/clsound/fn_80191B5C.c (0x80191B5C) ==== */
 #define Vec3_Subtract Vec3_Subtract_p7
 #define lbl_80495F38 (*(Vec3 *)&lbl_80495F38)
-#define fn_801913B0 fn_801913B0_ext1
-extern int fn_801913B0(int slot, void *pos);
+#define ClSound_Update3DVoice ClSound_Update3DVoice_ext1
+extern int ClSound_Update3DVoice(int slot, void *pos);
 #pragma use_lmw_stmw on
 typedef struct Vec3 { float x, y, z; } Vec3;
 extern unsigned char ClSound_Initialized;
@@ -216,18 +216,18 @@ int ClSound_SetPosNearest(unsigned int id, Vec3 *pts, int n) {
                 bestD = d;
             }
         }
-        return fn_801913B0(slot, &pts[best]);
+        return ClSound_Update3DVoice(slot, &pts[best]);
     }
     return 1;
 }
 #undef Vec3_Subtract
 #undef lbl_80495F38
-#undef fn_801913B0
+#undef ClSound_Update3DVoice
 
 /* ==== game/clsound/fn_80191CF4.c (0x80191CF4) ==== */
 #define Vec3 Vec3_p8
-#define fn_801913B0 fn_801913B0_ext2
-extern int fn_801913B0(int slot, void *pos);
+#define ClSound_Update3DVoice ClSound_Update3DVoice_ext2
+extern int ClSound_Update3DVoice(int slot, void *pos);
 typedef struct Vec3 { float x, y, z; } Vec3;
 extern unsigned char ClSound_Initialized;
 
@@ -242,17 +242,17 @@ int ClSound_SetPos(unsigned int id, Vec3 *pos) {
     }
     i = FindSlot(id);
     if (i >= 0) {
-        return fn_801913B0(i, pos);
+        return ClSound_Update3DVoice(i, pos);
     }
     return 1;
 }
 #undef Vec3
-#undef fn_801913B0
+#undef ClSound_Update3DVoice
 
 /* ==== game/clsound/fn_80191DF8.c (0x80191DF8) ==== */
 #define Vec3 Vec3_p9
-#define fn_801913B0 fn_801913B0_ext3
-extern int fn_801913B0(int slot, void *pos);
+#define ClSound_Update3DVoice ClSound_Update3DVoice_ext3
+extern int ClSound_Update3DVoice(int slot, void *pos);
 typedef struct Vec3 { float x, y, z; } Vec3;
 extern unsigned char ClSound_Initialized;
 extern const Vec3 lbl_8037CEC4;
@@ -270,12 +270,12 @@ int ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
     v.z = z;
     i = FindSlot(id);
     if (i >= 0) {
-        return fn_801913B0(i, &v);
+        return ClSound_Update3DVoice(i, &v);
     }
     return 1;
 }
 #undef Vec3
-#undef fn_801913B0
+#undef ClSound_Update3DVoice
 
 /* ==== game/clsound/fn_80191F1C.c (0x80191F1C) ==== */
 extern unsigned char ClSound_Initialized;
@@ -339,7 +339,7 @@ static inline void SoundQueue_Stop(unsigned int id) {
     }
 }
 
-int fn_801920D4(void) {
+int ClSound_StopAll(void) {
     int i;
     if (!ClSound_Initialized) return 1;
     for (i = 0; i < 32; i++) {
@@ -354,7 +354,7 @@ int fn_801920D4(void) {
 
 /* ==== game/clsound/fn_80192208.c (0x80192208) ==== */
 
-int fn_80192208(unsigned int group) {
+int ClSound_StopGroup(unsigned int group) {
     int i;
     if (!ClSound_Initialized) return 1;
     for (i = 0; i < 32; i++) {
@@ -416,7 +416,7 @@ int ClSound_Stop(unsigned int id) {
 
 extern unsigned char ClampU8(int a, int b, int c);
 
-int fn_80192514(unsigned int group, int a) {
+int ClSound_FadeOutGroup(unsigned int group, int a) {
     int i;
     unsigned int v;
     if (!ClSound_Initialized) return 1;
@@ -436,7 +436,7 @@ int fn_80192514(unsigned int group, int a) {
 
 extern unsigned char ClampU8(unsigned char v, unsigned char lo, unsigned char hi);
 
-int fn_80192688(unsigned int id, unsigned char v) {
+int ClSound_FadeOut(unsigned int id, unsigned char v) {
     int slot;
     unsigned char c;
     if (!ClSound_Initialized) {
@@ -672,14 +672,14 @@ int ClSound_Calc3DParams(unsigned int id, const ClSoundVec* position, unsigned c
     return 1;
 }
 
-extern unsigned char lbl_806D16C0;
+extern unsigned char g_soundReverbOn;
 
-void fn_80193134(unsigned char v) {
+void ClSound_SetReverb(unsigned char v) {
     int i;
-    if (lbl_806D16C0 == v) {
+    if (g_soundReverbOn == v) {
         return;
     }
-    lbl_806D16C0 = v;
+    g_soundReverbOn = v;
     for (i = 0; i < 32; i++) {
         if (g_soundVoices[i].id != -1) {
             g_soundVoices[i].flags |= (lbl_80379554[g_soundVoices[i].id & ~0x78000000].attributes & 2) ? 0 : 0x200;
@@ -714,7 +714,7 @@ unsigned char WeatherSystem_PickVariant(int forcedId) {
     }
 }
 
-int fn_801932F8(void) {
+int ClSound_GetBgmVolume(void) {
     return 90;
 }
 

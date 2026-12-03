@@ -33,7 +33,7 @@
 | `fn_8022ACE4` | game/EnemyFace | 98.61 | 60 | 56 | 98.49 -> 98.48 | inline-to-named-locals | TirePosition@1788 locals front order z,y,x |
 | `fn_801E2FD4` | game/fn_801DEF94 | 71.24 | 69 | 67 | 71.06 -> 72.89 | restrict-input-ptrs | restrict s |
 | `fn_801E435C` | game/fn_801DEF94 | 99.48 | 70 | 68 | 99.48 -> 99.34 | single-expr | [ResizeEnd] single expr: ptr -> (it.ptr) |
-| `fn_8019F5BC` | game/sprite/fn_8019F5BC | 97.67 | 86 | 78 | 97.67 -> 97.74 | inline-to-named-locals | SpriteAnim_ScaleTranslate@1455 subst front |
+| `SpriteAnim_SampleTree` | game/sprite/fn_8019F5BC | 97.67 | 86 | 78 | 97.67 -> 97.74 | inline-to-named-locals | SpriteAnim_ScaleTranslate@1455 subst front |
 | `fn_801D92D0` | game/fn_801D92D0 | 90.39 | 112 | 108 | 90.39 -> 89.83 | single-expr | single expr: mode -> (entry->mode) |
 | `HSD_LObjSetupInit` | sysdolphin/baselib/lobj_nm1 | 99.07 | 128 | 127 | 98.93 -> 98.73 | single-expr | [setup_spot_lightobj] single expr: spot_func -> (lobj->u.spot.spot_func) |
 | `ranking_display` | game/ranking_display | 96.10 | 130 | 128 | 96.09 -> 96.09 | inline-to-named-locals | SetTrack@1198 subst front |

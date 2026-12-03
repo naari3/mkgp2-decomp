@@ -92,39 +92,7 @@ public:
     clSceneInterface() { done = 0; }
 };
 
-struct clYTaskInterface {
-    virtual ~clYTaskInterface() {}
-    virtual void Finish() = 0;
-    virtual void Update() = 0;
-    virtual void Draw() = 0;
-    int id;
-    int wait;
-    int done;
-    clYTaskInterface() { id = 0; wait = 0; done = 0; }
-
-    /* Counts the start delay down; true once the task is idle. */
-    bool Tick() {
-        if (wait > 0) {
-            wait--;
-            return 0;
-        }
-        if (done == 1) {
-            done = 2;
-        }
-        return done <= 0;
-    }
-    bool IsIdle() {
-        if (wait > 0) {
-            return 0;
-        }
-        return done <= 0;
-    }
-};
-
-struct clCTaskInterface : clYTaskInterface {
-    clCTaskInterface() {}
-    virtual ~clCTaskInterface() {}
-};
+#include "game/types/clYTaskInterface.h"
 
 /* The menu parts the scene shows for scene numbers 0..2 and 11 (their own
  * units), and the model page's parts. */
@@ -179,11 +147,11 @@ public:
     void *text;
     int soundId;
     int repeat;
-    clCSPartsSpriteTest() { quit = 0; text = 0; soundId = 0x32e; repeat = 0; SpriteHandle_ResetAll(); }
+    clCSPartsSpriteTest() : clCTaskInterface(0) { quit = 0; text = 0; soundId = 0x32e; repeat = 0; SpriteHandle_ResetAll(); }
     virtual void Finish() { delete this; }
     virtual ~clCSPartsSpriteTest() { SpriteHandle_ResetAll(); }
     virtual void Update() {
-        if (quit == 1) { done = 1; return; }
+        if (quit == 1) { finishState = 1; return; }
         if (InputMgr_GetPlayer(GetInputManager(), 0)->StickRight() > 0.7f) {
             if (repeat < 0) repeat = 0;
             else if (++repeat > 20) repeat = 18;
@@ -221,7 +189,7 @@ public:
     int title;
     int variant;
     TitlePreview *preview;
-    clCSPartsTitleTest() {
+    clCSPartsTitleTest() : clCTaskInterface(0) {
         text = 0; cursor = 0; repeat = 0; character = 0; title = 0; variant = 0; preview = 0;
         SpriteHandle_ResetAll();
         clTitleDisp2_Load();
@@ -311,7 +279,7 @@ public:
     int cursor;
     int editRepeat;
     ParamEntry *table;
-    clCSPartsGetItemTest() {
+    clCSPartsGetItemTest() : clCTaskInterface(0) {
         PreviewModel_InitLists();
         quit = 0; text = 0; item = 1; model = 0;
         table = (ParamEntry *)FUN_8003b120(0x1e4c);
@@ -340,7 +308,7 @@ public:
         int icon8;
         int iconC;
         float *params;
-        if (quit == 1) { done = 1; return; }
+        if (quit == 1) { finishState = 1; return; }
         if (InputMgr_GetPlayer(GetInputManager(), 0)->StickRight() > 0.7f) {
             if (repeat < 0) repeat = 0;
             else if (++repeat > 20) repeat = 18;
@@ -459,14 +427,14 @@ public:
     int titleId;
     int variant;
     int repeat;
-    clCSPartsRankTest() { quit = 0; text = 0; titleId = 0; variant = 0; repeat = 0; SpriteHandle_ResetAll(); }
+    clCSPartsRankTest() : clCTaskInterface(0) { quit = 0; text = 0; titleId = 0; variant = 0; repeat = 0; SpriteHandle_ResetAll(); }
     virtual void Finish() { delete this; }
     virtual ~clCSPartsRankTest() { SpriteHandle_ResetAll(); }
     virtual void Update() {
         void *db;
 
         if (quit == 1) {
-            done = 1;
+            finishState = 1;
             return;
         }
         if (InputMgr_GetPlayer(GetInputManager(), 0)->StickRight() > 0.7f) {
@@ -523,7 +491,7 @@ class clCSPartsTest : public clCTaskInterface {
 public:
     int type;
     clCSPartsInerface *model;
-    clCSPartsTest(int t) {
+    clCSPartsTest(int t) : clCTaskInterface(0) {
         type = t; model = 0;
         switch (t) {
         case 0: model = new clCSPartsChallenge; break;
@@ -534,7 +502,7 @@ public:
             model->Start();
             break;
         }
-        if (!model) done = 1;
+        if (!model) finishState = 1;
     }
     virtual void Finish() { delete this; }
     virtual ~clCSPartsTest() {
@@ -547,7 +515,7 @@ public:
             model->Update();
             model->Animate();
             if (model->finished) {
-                done = 1;
+                finishState = 1;
             }
         }
     }
@@ -632,23 +600,23 @@ void clCSSceneTest::Update() {
     if (kind == 11) {
         if (panel == 0) panel = new clCSResultTA(0, 0);
         if (panel == 0) return;
-        if (panel->done >= 2) {
+        if (panel->finishState >= 2) {
             panel->Finish();
             panel = 0;
             SpriteHandle_ResetAll();
             return;
         }
-        if (panel->IsIdle()) panel->Update();
+        if (panel->CanUpdate()) panel->Update();
     } else {
         if (panel == 0) {
             done = 1;
             return;
         }
-        if (panel->done >= 2) {
+        if (panel->finishState >= 2) {
             done = 1;
             return;
         }
-        if (panel->IsIdle()) panel->Update();
+        if (panel->CanUpdate()) panel->Update();
     }
 }
 
@@ -657,7 +625,7 @@ void clCSSceneTest::Draw() {
     if (active == 0) return;
     switch (kind) {
     case 0:
-        if (panel->Tick()) {
+        if (panel->CanDraw()) {
             panel->Draw();
             SpriteHandle_DrawSingleLayer(0);
             clCSResultGP_DrawModels(panel);
@@ -665,14 +633,14 @@ void clCSSceneTest::Draw() {
         }
         break;
     case 2:
-        if (panel->Tick()) {
+        if (panel->CanDraw()) {
             panel->Draw();
             SpriteHandle_DrawSingleLayer(0);
             SpriteHandle_DrawSingleLayer(1);
         }
         break;
     case 5:
-        if (panel->Tick()) {
+        if (panel->CanDraw()) {
             panel->Draw();
             SpriteHandle_DrawSingleLayer(0);
             PreviewModel_RenderAll();
@@ -680,12 +648,12 @@ void clCSSceneTest::Draw() {
         }
         break;
     case 11:
-        if (panel != 0 && panel->Tick()) {
+        if (panel != 0 && panel->CanDraw()) {
             panel->Draw();
         }
         break;
     default:
-        if (panel->Tick()) {
+        if (panel->CanDraw()) {
             panel->Draw();
         }
         break;

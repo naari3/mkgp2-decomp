@@ -36,14 +36,14 @@ inline void JObjTranslateDObjs(HSD_JObj *jobj, float x, float y) {
     }
 }
 
-extern "C" void fn_80182B50(HSD_JObj *jobj, float x, float y) {
+extern "C" void JObjTree_TranslateTObjs(HSD_JObj *jobj, float x, float y) {
     if (jobj == 0) {
         return;
     }
     JObjTranslateDObjs(jobj, x, y);
     if (!(jobj->flags & 0x1000)) {
         for (jobj = jobj->child; jobj != 0; jobj = jobj->next) {
-            fn_80182B50(jobj, x, y);
+            JObjTree_TranslateTObjs(jobj, x, y);
         }
     }
 }

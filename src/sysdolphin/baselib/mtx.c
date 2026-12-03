@@ -456,7 +456,7 @@ void HSD_MtxScaledAdd(Mtx arg0, Mtx arg1, Mtx arg2, f32 arg3)
     *arr2++ = *arr1++ + (arg3 * *arr0++);
 }
 
-void fn_802D74F0(Vec3* v, Vec3* out)
+void HSD_VecPerpendicular(Vec3* v, Vec3* out)
 {
     Vec3 axis;
 

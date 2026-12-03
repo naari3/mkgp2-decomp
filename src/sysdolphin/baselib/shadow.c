@@ -26,7 +26,7 @@ HSD_ObjAllocData shadow_alloc_data;
 
 static void makeMatrix(HSD_Shadow* shadow);
 // HSD mtx.c helper (unnamed yet): makes a vector perpendicular to src.
-void fn_802D74F0(Vec3* src, Vec3* dst);
+void HSD_VecPerpendicular(Vec3* src, Vec3* dst);
 
 HSD_ObjAllocData* HSD_ShadowGetAllocData(void)
 {
@@ -269,7 +269,7 @@ void HSD_ShadowEndRender(HSD_Shadow* shadow)
 }
 
 
-void fn_802DBB84(HSD_Shadow* shadow, HSD_LObj* lobj, f32 distance)
+void HSD_ShadowSetEyeFromLight(HSD_Shadow* shadow, HSD_LObj* lobj, f32 distance)
 {
     Vec3 eye;
     Vec3 interest;
@@ -493,7 +493,7 @@ void HSD_ViewingRectInit(HSD_ViewingRect* rect, Vec3* position, Vec3* interest,
     }
     VECCrossProduct(&rect->eye_vn, upvector, &rect->right_v);
     if (ViewingRectNormalize(&rect->right_v, &rect->right_v) < 0) {
-        fn_802D74F0(&rect->eye_vn, &rect->right_v);
+        HSD_VecPerpendicular(&rect->eye_vn, &rect->right_v);
         VECNormalize(&rect->right_v, &rect->right_v);
     }
     VECCrossProduct(&rect->right_v, &rect->eye_vn, &rect->up_v);

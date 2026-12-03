@@ -9,12 +9,12 @@ static inline unsigned char ReadQuadPosition(unsigned char *p, Vec *out, DListVt
         if (entries[i].desc->attr == 9) {
             unsigned int index;
             float *src;
-            if (lbl_80677E18[i].desc->type == 3)
-                index = GXDATA_U16(p + lbl_80677E18[i].offset);
+            if (g_dlistVtxAttrs[i].desc->type == 3)
+                index = GXDATA_U16(p + g_dlistVtxAttrs[i].offset);
             else
-                index = *(unsigned char *)(p + lbl_80677E18[i].offset);
-            src = lbl_80677E18[i].desc->array;
-            src += index * (lbl_80677E18[i].desc->stride / 4);
+                index = *(unsigned char *)(p + g_dlistVtxAttrs[i].offset);
+            src = g_dlistVtxAttrs[i].desc->array;
+            src += index * (g_dlistVtxAttrs[i].desc->stride / 4);
             out->x = GXDATA_F32(src);
             out->y = GXDATA_F32(src + 1);
             out->z = GXDATA_F32(src + 2);
@@ -40,7 +40,7 @@ static inline void ShiftWindow(Vec *older, Vec *newer, Vec *head, unsigned char 
     older->x = newer->x;
     older->y = newer->y;
     older->z = newer->z;
-    ReadQuadPosition(p, head + 2, lbl_80677E18);
+    ReadQuadPosition(p, head + 2, g_dlistVtxAttrs);
 }
 
 int fn_80184928(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
@@ -72,8 +72,8 @@ int fn_80184928(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
     end = (unsigned char *)base + pobj->n_display * 32;
     count = 0;
     offset = 0;
-    fn_801866DC(pobj->verts);
-    if (!lbl_806D1678) return 0;
+    DList_SetupVtxLayout(pobj->verts);
+    if (!g_dlistVtxSize) return 0;
     newer = &pos[2];
     older = &pos[1];
     while (p < end) {
@@ -83,7 +83,7 @@ int fn_80184928(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
         n = GXDATA_U16(p + 1);
         p += 3;
         if (primitive != 0x80 && primitive != 0x98) {
-            p += lbl_806D1678 * n;
+            p += g_dlistVtxSize * n;
             continue;
         }
         half = 0;
@@ -91,7 +91,7 @@ int fn_80184928(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
             dst = pos;
             for (strip.index = 0; strip.index < n; ++strip.index) {
                 if (strip.index < 3) {
-                    ReadQuadPosition(p, dst, lbl_80677E18);
+                    ReadQuadPosition(p, dst, g_dlistVtxAttrs);
                 } else {
                     ShiftWindow(older, newer, pos, p);
                 }
@@ -109,14 +109,14 @@ int fn_80184928(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
                         if (count >= 6) return 1;
                     }
                 }
-                p += lbl_806D1678;
+                p += g_dlistVtxSize;
                 /* The stream index keeps advancing after the strip's three initial positions. */
                 dst = (Vec *)((size_t)dst + sizeof(*dst));
             }
         } else {
             dest = QuadAtOffset(out, offset);
             /* Reuse the display-list base after its initial range has ended. */
-            base = lbl_80677E18;
+            base = g_dlistVtxAttrs;
             for (quadIndex = 0; quadIndex < n; ++quadIndex) {
                 half = quadIndex & 3;
                 ReadQuadPosition(p, &pos[half], (DListVtxEntry *)base);
@@ -130,7 +130,7 @@ int fn_80184928(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
                     offset += sizeof(DListQuad);
                     if (count >= 6) return 1;
                 }
-                p += lbl_806D1678;
+                p += g_dlistVtxSize;
             }
         }
     }

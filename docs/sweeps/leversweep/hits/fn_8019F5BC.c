@@ -21,7 +21,7 @@ static inline float SpriteAnim_ScaleTranslate(float value, float scale, float tr
     return value * (float)magnitude + translation;
 }
 
-unsigned char fn_8019F5BC(SpriteAnim *s, SpriteAnimFrame *frames,
+unsigned char SpriteAnim_SampleTree(SpriteAnim *s, SpriteAnimFrame *frames,
                              int r, int g, int b, int a, int wanted, SpriteAnimSample *out,
                              float x, float y, float sx, float sy, float angle, float alpha) {
     float value;
@@ -78,7 +78,7 @@ unsigned char fn_8019F5BC(SpriteAnim *s, SpriteAnimFrame *frames,
             out->redOffset = rr; out->greenOffset = gg;
             out->blueOffset = bb; out->alphaOffset = aa;
             return 1;
-        } else if (fn_8019F5BC(s, frames[child].child, rr, gg, bb, aa, wanted, out,
+        } else if (SpriteAnim_SampleTree(s, frames[child].child, rr, gg, bb, aa, wanted, out,
                                px, py, scaleX, scaleY, rotation, newAlpha)) {
             return 1;
         }

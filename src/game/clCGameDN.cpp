@@ -365,7 +365,7 @@ extern VObj *lbl_806D109C;
 extern VObj *g_drawManager;
 void SetRumbleOutput(int a, int b);
 void DestroyRumbleController(void);
-void fn_8016C634(VObj *w, int del);
+void WeatherSystem_Dtor(VObj *w, int del);
 void SetActiveCamera(int a, void *cam);
 void SetPlayerCarObject(void *car);
 void SpriteHandle_Destroy(SpriteHandle *h);

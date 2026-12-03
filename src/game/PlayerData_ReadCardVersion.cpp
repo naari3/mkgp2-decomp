@@ -59,3 +59,4 @@ extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
     DebugPrintf(messages + 0x19A0, version);
     return version;
 }
+#pragma pop

@@ -5,11 +5,11 @@
 
 #include "game/types/PObjView.h"
 
-extern VtxAttrEntry lbl_80677E18[22];
-extern unsigned int lbl_806D1678;
+extern VtxAttrEntry g_dlistVtxAttrs[22];
+extern unsigned int g_dlistVtxSize;
 extern const char lbl_80376F9C[];
 extern const char lbl_80376FB0[];
-extern void fn_801866DC(VtxDesc *verts);
+extern void DList_SetupVtxLayout(VtxDesc *verts);
 extern void OSPanic(const char *file, int line, const char *msg, ...);
 
 static inline unsigned int CmdSize(unsigned char *p) {
@@ -45,7 +45,7 @@ static inline unsigned int CmdSize(unsigned char *p) {
     return 0;
 }
 
-unsigned int fn_8018387C(PObjView *pobj) {
+unsigned int DList_CountVertices(PObjView *pobj) {
     unsigned int count;
     unsigned char *p;
     unsigned char *end;
@@ -55,8 +55,8 @@ unsigned int fn_8018387C(PObjView *pobj) {
     if (pobj == 0) {
         return 0;
     }
-    fn_801866DC(pobj->verts);
-    if (lbl_806D1678 == 0) {
+    DList_SetupVtxLayout(pobj->verts);
+    if (g_dlistVtxSize == 0) {
         return 0;
     }
     count = 0;
@@ -70,7 +70,7 @@ unsigned int fn_8018387C(PObjView *pobj) {
         }
         n = GXDATA_U16(p + 1);
         count += n;
-        p += lbl_806D1678 * n + 3;
+        p += g_dlistVtxSize * n + 3;
     }
     return count;
 }

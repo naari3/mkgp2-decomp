@@ -174,6 +174,7 @@ int clInputJAMMA::Poll()
     AmUart_Update();
     return 1;
 }
+#pragma pop
 
 /* Default analog calibration values. */
 void clInputJAMMA::Initialize()

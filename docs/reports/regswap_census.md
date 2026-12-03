@@ -46,7 +46,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | TitleCheck_NewClearedRecord_Race | 99.88 | 6 | chain | body | const | r28->r24 | game/RankLog.c [claimed] |
 | fn_8017DF00 | 99.85 | 15 | chain | after_call | load | r29->r28 | game/mapobject/fn_8017DF00.cpp |
 | CardRegister_Session_Tick | 99.8 | 12 | chain | after_call | call_result | r31->r30 | game/CardRegister_Session_Tick.c |
-| fn_80185630 | 99.7 | 34 | cycle | body | param | r23->r25 r24->r26 r25->r24 r26->r23 | game/dlistutil/fn_80185630.c [ours] |
+| DList_GetWorldFaces | 99.7 | 34 | cycle | body | param | r23->r25 r24->r26 r25->r24 r26->r23 | game/dlistutil/DList_GetWorldFaces.c [ours] |
 | ItemGridState_Init | 99.47 | 11 | cycle | after_call | param | r24->r28 r26->r29 r28->r26 r29->r24 | game/ItemGridState_Init.cpp |
 | Object_DriveAnimAndSkin | 99.44 | 40 | cycle | after_call | load | r26->r28 r27->r26 r28->r29 r29->r27 | game/Object_DriveAnimAndSkin.cpp |
 | CoinJumpFx_UpdateParticleGrid | 99.31 | 34 | cycle | body | const | r26->r28 r27->r26 r28->r27 | game/CoinJumpFx.cpp |
@@ -128,7 +128,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | fn_801BE170 | 99.49 | 39 remat | multi | body | const | r3->r4 r4->r5 r5->r3 r26->r28 | game/fn_801BAA88.cpp |
 | __ct__9clDNBressFv | 98.78 | 27 | multi | body | global | r4->r6 r5->r4 r6->r5 r26->r27 r27->r26 | game/DNBress_nm3.cpp |
 | fn_801B1D5C | 98.76 | 71 | multi | body | other | r3->r31 r25->r26 r26->r27 r27->r28 r28->r4 r30->r3 | game/fn_801B1D5C.c |
-| fn_801913B0 | 98.47 | 18 remat | multi | after_call | const | r5->r6 r6->r5 r28->r29 r29->r28 | game/clsound/fn_801913B0.c [ours] |
+| ClSound_Update3DVoice | 98.47 | 18 remat | multi | after_call | const | r5->r6 r6->r5 r28->r29 r29->r28 | game/clsound/ClSound_Update3DVoice.c [ours] |
 | PCBCheck_RecvLinkData | 98.3 | 54 | multi | body | address_calc | r3->r7 r28->r30 r29->r28 r30->r29 | game/PCBCheckRecv.c [claimed] |
 | fn_8028C1B8 | 98.24 | 78 | multi | body | global | r3->r8 r8->r3 r24->r25 r25->r26 r26->r28 r27->r29 r28->r30 r29->r27 r30->r31 r31->r24 | triforce/amnet_nm3.c |
 | AI_UpdatePerFrameState | 97.97 | 132 remat | multi | body | global | r3->r4 r4->r5 r24->r25 r25->r24 r26->r30 r30->r26 | game/AI_UpdatePerFrameState.cpp |

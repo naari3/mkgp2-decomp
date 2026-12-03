@@ -3,7 +3,7 @@
 extern unsigned char ClSound_Initialized;
 extern SoundEvent g_soundQueue[37];
 extern ActiveStream ClSound_ActiveStreams[4];
-extern void fn_80190D24(void);
+extern void ClSound_UpdateVoices(void);
 extern unsigned char ClStream_IsActive(unsigned int);
 extern void ClStream_UpdateAll(void);
 
@@ -46,7 +46,7 @@ static inline void UpdateActiveStreams(void) {
 void ClSound_Update(void) {
     if (ClSound_Initialized) {
         UpdateSoundEvents();
-        fn_80190D24();
+        ClSound_UpdateVoices();
         UpdateActiveStreams();
         ClStream_UpdateAll();
     }

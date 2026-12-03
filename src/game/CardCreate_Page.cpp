@@ -4345,11 +4345,11 @@ extern const char lbl_806D2DE8[6];
 extern const char lbl_806D2DF0[5];
 void Backup_PublishShadowCopy_Inline(void);
 void clSound_setSystemVolume(unsigned char vol);
-void fn_8019345C(unsigned char vol);
+void ClSound_SetGameVolume(unsigned char vol);
 void clSound_setAttractVolume(unsigned char vol);
-void fn_801951E4(unsigned char v);
-void fn_801951CC(unsigned char v);
-void fn_801933D0(int on);
+void ClStream_SetBus0Volume(unsigned char v);
+void ClStream_SetBus1Volume(unsigned char v);
+void ClSound_SetAttractMode(int on);
 void ClSound_Stop(int id);
 void clStream_stop(int id);
 void SoundMgr_Play(int id);
@@ -4408,14 +4408,14 @@ self->sub = 0;
 if (pl->Pressed(0x1000)) {
 if (self->sub != 0) {
 clSound_setSystemVolume((((unsigned char *)(self)->data) [0x2C] << 7) / 15);
-fn_8019345C((((unsigned char *)(self)->data) [0x2C] << 7) / 15);
+ClSound_SetGameVolume((((unsigned char *)(self)->data) [0x2C] << 7) / 15);
 clSound_setAttractVolume((((unsigned char *)(self)->data) [0x2D] << 7) / 15);
-fn_801951E4(((unsigned char *)(self)->data) [0x2E]);
-fn_801951CC(((unsigned char *)(self)->data) [0x30]);
+ClStream_SetBus0Volume(((unsigned char *)(self)->data) [0x2E]);
+ClStream_SetBus1Volume(((unsigned char *)(self)->data) [0x30]);
 if (self->sub == 3) {
-fn_801933D0(1);
+ClSound_SetAttractMode(1);
 } else {
-fn_801933D0(0);
+ClSound_SetAttractMode(0);
 }
 if (self->sub == 1) {
 self->timer = 0xB4;
@@ -4441,7 +4441,7 @@ ClSound_Stop(0);
 clStream_stop(streams[self->sub - 2]);
 }
 }
-fn_801933D0(0);
+ClSound_SetAttractMode(0);
 }
 }
 }
@@ -8067,7 +8067,7 @@ extern void PcbComm_Shutdown(void);
 extern void FreeMediaBuffers(void);
 extern void InitGlobalTimer(void);
 extern void PCBComm_Init(void);
-extern void fn_801920D4(void);
+extern void ClSound_StopAll(void);
 extern void clStream_StopAll(void);
 extern void fn_8002CFB8(int, int, int, int);
 extern int isJapanese(void);
@@ -8172,7 +8172,7 @@ Sprite *spr;
 lbl_806D117D = 1;
 InitGlobalTimer();
 PCBComm_Init();
-fn_801920D4();
+ClSound_StopAll();
 clStream_StopAll();
 fn_8002CFB8(0, 0, 0, 0);
 this->isJapaneseFlag = isJapanese();

@@ -41,7 +41,7 @@ None.
 | #2210 | game/Scene_80164614.cpp | 0.2 | 2026-11-07 cfd6875 | 0.2 | 98.63 | 1 / 1 |
 | #2211 | game/mapobject/fn_8017DF00.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 99.85 | 1 / 1 |
 | #2212 | game/sprite/fn_801AC208.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 98.18 | 1 / 1 |
-| #2215 | game/dlistutil/fn_80185630.c | 0.2 | 2026-11-07 0824c11 | 0.2 | 98.95 | 1 / 1 |
+| #2215 | game/dlistutil/DList_GetWorldFaces.c | 0.2 | 2026-11-07 0824c11 | 0.2 | 98.95 | 1 / 1 |
 | #2217 | game/Object_DriveAnimAndSkin.cpp | 0.2 | 2026-11-07 725169c | 0.2 | 99.44 | 1 / 1 |
 | #2222 | game/Scene_801661FC.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 98.71 | 1 / 1 |
 | #2223 | game/RacePerFrame.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 96.03 | 1 / 1 |
@@ -117,7 +117,7 @@ None.
 | #2346 | triforce/amcoin_nm1.c | 0.2 | 2026-11-07 9b0f2dc | 0.2 | 96.77 | 1 / 1 |
 | #2347 | sysdolphin/baselib/cobj_nm3.c | 0.2 | 2026-11-07 141ccb1 | 0.2 | 97.08 | 1 / 1 |
 | #2348 | game/Scene_8015B790.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 96.16 | 1 / 1 |
-| #2349 | game/sprite/fn_8019F5BC.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 95.77 | 1 / 1 |
+| #2349 | game/sprite/SpriteAnim_SampleTree.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 95.77 | 1 / 1 |
 | #2350 | game/kartmove/KartMovement_RotateByYaw.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 80.06 | 1 / 1 |
 | #2351 | game/AI_CalcTargetSpeed_PairTracking.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 99.47 | 1 / 1 |
 | #2352 | game/ItemSelectChildSpriteDraw.cpp | 0.2 | 2026-11-07 8032cd3 | 0.2 | 95.23 | 1 / 1 |
@@ -206,7 +206,7 @@ None.
 | #2436 | game/HudFlow24Ctor.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 93.91 | 1 / 1 |
 | #2437 | game/fn_801D4DC0.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 92.18 | 1 / 1 |
 | #2438 | game/Card_VerifyChecksum.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 91.97 | 1 / 1 |
-| #2439 | game/clsound/fn_801913B0.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 95.42 | 1 / 1 |
+| #2439 | game/clsound/ClSound_Update3DVoice.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 95.42 | 1 / 1 |
 | #2183 | game/fn_801B1D5C.c | 0.2 | 2026-11-07 f0af40d | 0.2 | 98.12 | 1 / 1 |
 | #2440 | triforce/amjvs_nm3.c | 0.2 | 2026-11-07 1c99bb1 | 0.2 | 97.59 | 1 / 2 |
 | #2441 | game/MenuModeLane.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 98.38 | 1 / 8 |
@@ -237,10 +237,10 @@ None.
 | #2219 | game/fn_801E4AF4.cpp | 0.2 | 2026-11-07 e239e5e | 0.1 | 98.96 | 1 / 1 |
 | #2220 | game/AI_UpdatePerFrameState.cpp | 0.2 | 2026-11-07 fedcc0f | 0.1 | 97.43 | 1 / 1 |
 | #2221 | game/TransitionEffect.cpp | 0.2 | 2026-11-07 2e3e0ba | 0.1 | 99.87 | 2 / 17 |
-| #2218 | game/dlistutil/fn_80184F24.c | 0.2 | 2026-11-07 96bd5d8 | 0.1 | 100.00 | 0 / 1 |
+| #2218 | game/dlistutil/DList_GetWorldQuads.c | 0.2 | 2026-11-07 96bd5d8 | 0.1 | 100.00 | 0 / 1 |
 | #2225 | sysdolphin/baselib/texp_nm1.c | 0.2 | 2026-11-07 b3c110d | 0.1 | 97.94 | 2 / 2 |
 | #2265 | game/anon_8021F088_nm_80220A54.cpp | 0.2 | 2026-11-07 2bca5fd | 0.1 | 100.00 | 0 / 1 |
-| #2226 | game/clsound/fn_80190D24.c | 0.2 | 2026-11-07 eacb220 | 0.1 | 99.77 | 1 / 1 |
+| #2226 | game/clsound/ClSound_UpdateVoices.c | 0.2 | 2026-11-07 eacb220 | 0.1 | 99.77 | 1 / 1 |
 | #2227 | game/fn_8023A148.cpp | 0.2 | 2026-11-07 387a45a | 0.1 | 99.79 | 1 / 1 |
 | #2232 | game/anon_802124FC_nm1.cpp | 0.2 | 2026-11-07 4f389ea | 0.1 | 100.00 | 0 / 1 |
 | #2234 | game/clsound/ClSound_InitSoundSystem.c | 0.2 | 2026-11-07 6258474 | 0.1 | 97.35 | 1 / 1 |

@@ -5,41 +5,41 @@
 
 #include "game/types/PObjView.h"
 
-extern VtxAttrEntry lbl_80677E18[22];
-extern unsigned int lbl_806D1678;
+extern VtxAttrEntry g_dlistVtxAttrs[22];
+extern unsigned int g_dlistVtxSize;
 extern const char lbl_80376F9C[];
 extern const char lbl_80376FB0[];
-extern void fn_801866DC(VtxDesc *verts);
+extern void DList_SetupVtxLayout(VtxDesc *verts);
 extern void OSPanic(const char *file, int line, const char *msg, ...);
 
 static inline unsigned char HasAttr(int attr) {
     int i;
-    if (lbl_806D1678 == 0) {
+    if (g_dlistVtxSize == 0) {
         return 0;
     }
     for (i = 0; i < 22; i++) {
-        if (lbl_80677E18[i].desc == 0 || lbl_80677E18[i].desc->attr == 0xff) {
+        if (g_dlistVtxAttrs[i].desc == 0 || g_dlistVtxAttrs[i].desc->attr == 0xff) {
             break;
         }
-        if (attr == lbl_80677E18[i].desc->attr) {
+        if (attr == g_dlistVtxAttrs[i].desc->attr) {
             return 1;
         }
     }
     return 0;
 }
 
-static inline unsigned char SetIndex(int attr, unsigned char *vtx, int idx) {
+static inline unsigned char GetIndex(int attr, unsigned char *vtx, unsigned short *out) {
     int i;
     for (i = 0; i < 22; i++) {
-        if (lbl_80677E18[i].desc == 0 || lbl_80677E18[i].desc->attr == 0xff) {
+        if (g_dlistVtxAttrs[i].desc == 0 || g_dlistVtxAttrs[i].desc->attr == 0xff) {
             break;
         }
-        if (attr == lbl_80677E18[i].desc->attr) {
-            if (lbl_80677E18[i].desc->type == 3) {
-                GXDATA_SET_U16(vtx + lbl_80677E18[i].offset, idx);
+        if (attr == g_dlistVtxAttrs[i].desc->attr) {
+            if (g_dlistVtxAttrs[i].desc->type == 3) {
+                *out = GXDATA_U16(vtx + g_dlistVtxAttrs[i].offset);
                 return 1;
             } else {
-                *(unsigned char *)(vtx + lbl_80677E18[i].offset) = idx;
+                *out = *(unsigned char *)(vtx + g_dlistVtxAttrs[i].offset);
                 return 1;
             }
         }
@@ -80,19 +80,19 @@ static inline unsigned int CmdSize(unsigned char *p) {
     return 0;
 }
 
-int fn_80182ED0(PObjView *pobj, int attr) {
-    int idx;
+int DList_GetIndices(PObjView *pobj, int attr, unsigned short *indices, int count) {
+    unsigned int idx;
     unsigned char *p;
     unsigned char *end;
     unsigned int size;
     unsigned int n;
     unsigned int j;
 
-    if (pobj == 0) {
+    if (pobj == 0 || indices == 0 || count <= 0) {
         return 0;
     }
-    fn_801866DC(pobj->verts);
-    if (lbl_806D1678 == 0) {
+    DList_SetupVtxLayout(pobj->verts);
+    if (g_dlistVtxSize == 0) {
         return 0;
     }
     if (!HasAttr(attr)) {
@@ -110,12 +110,16 @@ int fn_80182ED0(PObjView *pobj, int attr) {
         n = GXDATA_U16(p + 1);
         p += 3;
         for (j = 0; j < n; j++) {
-            if (SetIndex(attr, p, idx)) {
+            if (idx >= count) {
+                return 0;
+            }
+            if (GetIndex(attr, p, indices)) {
+                indices++;
                 idx++;
             } else {
                 return 0;
             }
-            p += lbl_806D1678;
+            p += g_dlistVtxSize;
         }
     }
     return 1;

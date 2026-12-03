@@ -566,7 +566,7 @@ extern Deletable *g_courseData;
 extern void *g_raceCamera;
 
 void VoiceSystem_Shutdown(void);
-void fn_8016C634(void *p, int flag);
+void WeatherSystem_Dtor(void *p, int flag);
 void SetActiveCamera(int index, struct RaceCamera *cam);
 void fn_8020AF08(void *p, int flag);
 void ProcessSystemTick(const char *msg);
@@ -630,7 +630,7 @@ extern "C" TaDtorScene *TaMode_Dtor(TaDtorScene *self, short flag)
     if (self != 0) {
         self->__vt__9clCGameKP = __vt__16clGameTimeAttack;
         if (g_weatherSystem != 0) {
-            fn_8016C634(g_weatherSystem, 1);
+            WeatherSystem_Dtor(g_weatherSystem, 1);
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);

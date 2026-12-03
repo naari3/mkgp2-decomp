@@ -258,7 +258,7 @@ void clCSResultTA::Update() {
         if ((self->timer += 1.0f) >= 450.0f || (self->timer > 145.0f && (clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)))) {
             SpritePairOwner_FadeOut(self->box);
             self->timer = 0.0f;
-            self->fC = 1;
+            self->finishState = 1;
             self->state = 5;
         }
         break;
@@ -298,7 +298,7 @@ void clCSResultTA::Update() {
                         self->state = 5;
                     }
                 } else {
-                    self->fC = 1;
+                    self->finishState = 1;
                     self->state = 6;
                 }
             }
@@ -362,7 +362,7 @@ void clCSResultTA::Update() {
         }
         fn_801678FC(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
         if ((self->timer += 1.0f) >= 600.0f || clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)) {
-            self->fC = 1;
+            self->finishState = 1;
             self->timer = 0.0f;
             self->state = 6;
         }

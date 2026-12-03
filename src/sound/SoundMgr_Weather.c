@@ -20,7 +20,7 @@ extern void fn_8016BF20(WeatherSystem *, int, int);
 extern void ClSound_Stop(int);
 extern unsigned char clStream_IsPlaying(int);
 extern void clStream_stop(int);
-extern void fn_80192514(int, int);
+extern void ClSound_FadeOutGroup(int, int);
 extern void MemoryManager_TimedFree(void *);
 
 
@@ -72,7 +72,7 @@ void fn_8016C600(void) {
     }
 }
 
-WeatherSystem *fn_8016C634(WeatherSystem *self, short flag) {
+WeatherSystem *WeatherSystem_Dtor(WeatherSystem *self, short flag) {
     if (self) {
         ClSound_Stop(0x40000050);
         ClSound_Stop(0x40000051);
@@ -85,12 +85,12 @@ WeatherSystem *fn_8016C634(WeatherSystem *self, short flag) {
             }
         }
         self->streams = 0;
-        fn_80192514(2, 5);
-        fn_80192514(3, 5);
-        fn_80192514(4, 5);
-        fn_80192514(5, 5);
-        fn_80192514(6, 5);
-        fn_80192514(7, 5);
+        ClSound_FadeOutGroup(2, 5);
+        ClSound_FadeOutGroup(3, 5);
+        ClSound_FadeOutGroup(4, 5);
+        ClSound_FadeOutGroup(5, 5);
+        ClSound_FadeOutGroup(6, 5);
+        ClSound_FadeOutGroup(7, 5);
         if (flag > 0) {
             MemoryManager_TimedFree(self);
         }

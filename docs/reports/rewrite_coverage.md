@@ -145,7 +145,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | __ct__16clCSOrgKartModelFiiUcUc (game/anon_8021A7C8_nm1) | 99.01 | saved+volatile/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_80299D58 (thp/THPDec) | 99.01 | mixed/reg+other/float_const | create_before ? | `lifetime-block-reuse`*, `real-definition-type`, `literal-vs-extern` |
 | fn_80291134 (triforce/amsrv_nm1) | 98.97 | volatile/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_801913B0 (game/clsound/fn_801913B0) | 98.95 | volatile/reg+sched/const | create_after temp | `lifetime-block-reuse`*, `real-definition-type`, `inline-boundary` |
+| ClSound_Update3DVoice (game/clsound/fn_801913B0) | 98.95 | volatile/reg+sched/const | create_after temp | `lifetime-block-reuse`*, `real-definition-type`, `inline-boundary` |
 | Update__8clNoDispFv (game/HudFlow20Update) | 98.92 | -/no_reg/load | no edit | `compiler-version`, `no-cached-pointer` |
 | Terrain_GetGroundHeightWithPenetration (game/Terrain_GetGroundHeight) | 98.91 | -/no_reg/float_const | no edit | `literal-vs-extern`, `expr-operand-order`, `compiler-version` |
 | Draw__19clCSSceneCoinMilageFv (game/anon_8021F088_nm_80220A54_nm1) | 98.90 | saved/reg_only/load | - | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
@@ -188,7 +188,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | acConnect (triforce/acsocket_nm4) | 97.85 | saved/reg+sched/load | no edit | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | KartPhysics_GroundedMovement (game/KartPhysics_GroundedMovement) | 97.73 | r0/reg+other/param | - | `ref-local-across-loop`*, `real-definition-type`, `pragma-opt-off` |
 | DoublyLinkedList_RemoveByKey (game/clItemBoxManager_nm1) | 97.65 | saved/reg_only/load | - | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_8019F5BC (game/sprite/fn_8019F5BC) | 97.49 | mixed/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `loop-index-shape` |
+| SpriteAnim_SampleTree (game/sprite/fn_8019F5BC) | 97.49 | mixed/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `loop-index-shape` |
 | BackupReadRecord (triforce/ambackup_nm2) | 97.40 | r0/reg+sched/global | no edit | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | fn_801C1964 (game/fn_801BAA88) | 97.40 | mixed/reg+other/load | - | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
 | acInetAddr (triforce/acsocket_nm3) | 97.26 | saved/reg+sched/load | no edit | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |

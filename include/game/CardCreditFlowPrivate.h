@@ -14,7 +14,7 @@ struct CardText {
 struct CreditPrompt { char pad0[8]; unsigned char done; char tail[7]; CreditPrompt(int); };
 struct CreditMark { char opaque[0x20]; CreditMark(int,int,int,int,int); };
 struct CreditMessage { char opaque[0x5c]; CreditMessage(); };
-struct CardCreditFlow : FlowScene {
+struct CardCreditFlow : clMnCardT0Interface {
     int resumeState,mode,delay,coins;
     unsigned char first; char pad39[3]; int slot;
     unsigned char changing,unavailable; char pad42[2]; int inputDelay;
@@ -29,7 +29,7 @@ extern unsigned char g_cardRenewSaving;
 extern int g_cardRenewWriteStep; extern const int lbl_806D1A98;
 extern CreditMessage *g_flowCardFader;
 extern char CardCreditFlow_rodata_803EEF00[];
-extern void *CardCreditFlow_vtable_804EE714[];
+extern void *__vt__13clMnCardRenew[];
 extern const float lbl_806DBE34,lbl_806DBE38,lbl_806DBE3C,lbl_806DBE48,lbl_806DBE4C,lbl_806DBE50,lbl_806DBE54,lbl_806DBE58;
 void ChoicePanel_Draw(CardChoice*); void FlowPanel_Draw(CardText*); void CoinCounter_Update(CreditPrompt*); void SpritePairOwner_Draw(CreditMark*);
 void FlowPanel_Update(CardText*,int); void FlowPanel_Close(CardText*); void clFlowKart_SetupTextLayout(CardText*,int);
@@ -40,7 +40,7 @@ CreditDisplay *PcbLink_GetInstance();
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
 void CreditHud_SetActiveSlot(int); void CoinCounter_Draw(CreditPrompt*); void CoinCounter_Show(CreditPrompt*);
 void CoinCounter_dtor(CreditPrompt*,int); void FlowPanel_Destroy(CardText*,int); void ChoicePanel_dtor(CardChoice*,int); void SpritePairOwner_dtor(CreditMark*,int);
-void __dt__19clMnCardT0InterfaceFv(FlowScene*,int); void MemoryManager_TimedFree(void*);
+void __dt__19clMnCardT0InterfaceFv(clMnCardT0Interface*,int); void MemoryManager_TimedFree(void*);
 void SpritePairOwner_FadeOut(CreditMark*); void SpritePairOwner_FadeIn(CreditMark*); void SpritePairOwner_Tick(CreditMark*);
 void SpritePairOwner_SetFrontPos(CreditMark*,float,float); void SpritePairOwner_SetFrontHandlePos(CreditMark*,float,float); void SpritePairOwner_SetBackPos(CreditMark*,float,float); void SpritePairOwner_SetBackHandlePos(CreditMark*,float,float); void SpritePairOwner_Reset(CreditMark*);
 void clTimerDisp_SetTime(CreditMessage*,float);

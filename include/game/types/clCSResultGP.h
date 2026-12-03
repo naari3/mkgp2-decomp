@@ -17,7 +17,7 @@ public:
     int highlight;
     clCSResultGP(int layer, int id);
     virtual ~clCSResultGP();
-    virtual void Delete();
+    virtual void Finish();
     virtual void Update();
     virtual void Draw();
 };
@@ -25,7 +25,7 @@ public:
 /* Defined here, not in the .cpp: built with -sym on (non-deferred), the
  * function is generated first and goes to this header's .text section,
  * after the .cpp's functions, as in the target. */
-void clCSResultGP::Delete() {
+void clCSResultGP::Finish() {
     delete this;
 }
 
