@@ -74,7 +74,6 @@ extern unsigned char YesNoCursor_RTTI_806D02B8[8];
 
 /* Use the original RTTI records through the CW cast runtime. */
 extern "C" {
-void *__dynamic_cast(void *, int, void *, void *, int);
 extern unsigned char FlowTask_RTTI_806D02A0[8];
 extern unsigned char YesNoCursor_RTTI_806D02B8[8];
 }
@@ -143,12 +142,6 @@ extern const float lbl_803C26AC[3];
  */
 
 extern "C" {
-void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
-void ResCtrl_Clear(ResCtrl *ctrl);
-float Tween_GetValue(clCounterInterface *fader);
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *a, TextManager *tm, int layer);
-void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 extern const float lbl_806DAB58;
 extern const float lbl_806DAB5C;
 extern const float lbl_806DAB60;
@@ -234,12 +227,6 @@ static inline float TextRow(float row, float origin) {
  */
 
 extern "C" {
-void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
-void ResCtrl_Clear(ResCtrl *ctrl);
-float Tween_GetValue(clCounterInterface *fader);
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *a, TextManager *tm, int layer);
-void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 extern const float lbl_806DAB58;
 extern const float lbl_806DAB5C;
 extern const float lbl_806DAB60;
@@ -263,10 +250,6 @@ extern const float lbl_803C26AC[3];
  */
 
 extern "C" {
-float Tween_GetValue(clCounterInterface *fader);
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *a, TextManager *tm, int layer);
-void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
 extern unsigned char g_backupData[];
@@ -337,12 +320,6 @@ static inline void DrawBackground(clMnSelYes *button) {
  */
 
 extern "C" {
-float Tween_GetValue(clCounterInterface *fader);
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *a, TextManager *tm, int layer);
-void TexMgr_SetScale(TextManager *tm, float sx, float sy);
-int CreditMgr_GetPlayState(int slot);
-int CreditMgr_GetCreditCount(int slot);
 extern unsigned char g_backupData[];
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
@@ -378,12 +355,6 @@ extern const float lbl_803C2694[3];
  */
 
 extern "C" {
-float Tween_GetValue(clCounterInterface *fader);
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *a, TextManager *tm, int layer);
-void TexMgr_SetScale(TextManager *tm, float sx, float sy);
-int CreditMgr_GetPlayState(int slot);
-int CreditMgr_GetCreditCount(int slot);
 extern unsigned char g_backupData[];
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
@@ -422,12 +393,6 @@ extern const float lbl_803C2694[3];
  */
 
 extern "C" {
-float Tween_GetValue(clCounterInterface *fader);
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *a, TextManager *tm, int layer);
-void TexMgr_SetScale(TextManager *tm, float sx, float sy);
-int CreditMgr_GetPlayState(int slot);
-int CreditMgr_GetCreditCount(int slot);
 extern unsigned char g_backupData[];
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
@@ -465,12 +430,6 @@ extern const float lbl_803C2694[3];
  */
 
 extern "C" {
-float Tween_GetValue(clCounterInterface *fader);
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *a, TextManager *tm, int layer);
-void TexMgr_SetScale(TextManager *tm, float sx, float sy);
-int CreditMgr_GetPlayState(int slot);
-int CreditMgr_GetCreditCount(int slot);
 extern unsigned char g_backupData[];
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
@@ -503,7 +462,6 @@ extern const float lbl_803C2694[3];
 
 /* Reuse the original RTTI records through the CW cast runtime. */
 extern "C" {
-void *__dynamic_cast(void *, int, void *, void *, int);
 extern unsigned char FlowTask_RTTI_806D02A0[8];
 extern unsigned char YesNoButtonL_RTTI_806D02C0[8];
 extern unsigned char YesNoButtonR_RTTI_806D02C8[8];

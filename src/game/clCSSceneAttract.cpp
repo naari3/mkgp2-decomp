@@ -36,7 +36,6 @@ extern unsigned char lbl_806D813C[5];
  * panels and their list helpers).
  */
 
-
 #include "game/types/ResCtrl.h"
 
 class VObjD {
@@ -57,11 +56,7 @@ public:
     virtual void End();
 };
 
-
 struct ObjListSet;
-
-
-
 
 struct VfxVec;
 struct GXColorB {
@@ -70,11 +65,9 @@ struct GXColorB {
 
 #include "game/types/Vec3f.h"
 
-
 #include "game/types/WGPipe.h"
 
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
-
 
 struct AttractEntry {
     int f0;
@@ -82,15 +75,12 @@ struct AttractEntry {
     unsigned char on;
 };
 
-
 struct LNode;
 #include "game/types/LIter.h"
 
 #include "game/types/ListHead.h"
 
-
 #include "game/types/VObj.h"
-
 
 extern "C" {
 void *Alloc(unsigned long size);
@@ -474,7 +464,6 @@ struct CourseItemEvent {
     unsigned char set;
 };
 
-
 struct SetLLink {
     struct SetLNode *prev;
     struct SetLNode *next;
@@ -575,7 +564,6 @@ struct SprEntry {
     float h;
 };
 
-
 struct RaceScriptEntry {
     int start;
     int f4;
@@ -598,7 +586,6 @@ ListHead *dtor_80157850(ListHead *self, short flag);
 ListHead *dtor_801578C8(ListHead *self, short flag);
 
 }
-
 
 struct TextPanelIds {
     int id[4];
@@ -790,7 +777,6 @@ extern const char *g_attractKindNames[15] = {
     lbl_80367438, lbl_806D8020, lbl_806D8028, lbl_806D8030, lbl_806D8038, lbl_806D8040, lbl_806D8048, lbl_806D8050, lbl_80367444, lbl_80367454, lbl_80367464, lbl_80367470, lbl_8036747C, lbl_806D8058, 0,
 };
 
-
 /* ---- formerly SceneFactory_8014D540.cpp ---- */
 
 /* sdata symbols referenced from asm */
@@ -798,7 +784,6 @@ extern const int lbl_806D7F50[2];
 /*
  * 0x8014D540..0x8014DD5C: scene factory and its object.
  */
-
 
 #include "game/types/ListNode.h"
 #include "game/types/ListIter.h"
@@ -808,51 +793,26 @@ extern "C" List *LayerList_dtor(List *self, short flag);
 /* TOP-END */
 
 extern "C" {
-void *Alloc(unsigned long size);
 int CreditMgr_GetCreditCount(int);
 void CreditMgr_SetActiveSlot(int);
 void *FUN_8003b120(int);
-void Frame_PostDrawOverlay(void);
-void Frame_UpdatePerFrameState(void);
-unsigned char GetVBlankFlag(void);
-void NamCam_End(void);
-void NamCam_Init(void);
 void SetLocalPcbRole(int);
 void SetResourceLoadingFlag(int);
 void SetSyncTarget(int);
-unsigned char VBlankValue_Get(void);
-void clRom_PurgeAll(void);
-void SpriteHandle_ResetAll(void);
 void *clCSPartsSales_Create(int);
 void *clCSPartsPlayDemo_Create(void *);
 void ClSound_SetAttractMode(int);
-int isJapanese(void);
 extern bool g_noCreditAtTitle;
 extern unsigned char g_playConfirmed;
 extern const float lbl_806D8064;
-void MemoryManager_TimedFree(void *p);
-extern void __dt__16clSceneInterfaceFv();
 void CoinSystem_Init(const void *tbl, int n);
-extern void CourseObjectManager_Init();
-extern void DrawManager_GetOrCreate();
-extern void ItemObjectManager_Init();
 void KartDriver_InitFull(void *k, int a, int id, void *mtx, int slot, int b, int c);
-extern void KartDriver_New_Empty();
-void PreloadEffectResources(int id);
-extern void SoundChannels_ClearAll();
 void SoundDriver_GetOrCreate(const void *tbl);
-extern void __construct_array();
-extern void clNormal3D_Construct();
-void clNormal3D_SetScale(void *o, float x, int a, float y, float z, float w);
-extern void ObjList_Init();
-extern void CacheList_Init();
-extern void fn_801F7D50();
 extern unsigned int g_kartStartSlot;
 extern const float lbl_806D8068;
 void *clCSPartsExplain_Create(void);
 
 }
-
 
 class clSceneInterface {
 public:
@@ -960,7 +920,6 @@ struct clCSPartsNamcam : LoaderBase {
     }
 };
 
-
 typedef clCSSceneAttract::clTaskInterface SceneBase;
 
 class KartDrv {
@@ -1000,7 +959,6 @@ struct SprScene {
     SprList layers[2];
     void Draw(unsigned int layer, unsigned int id, unsigned int flags, float x, float y, float sx, float sy, float rot, float r, float g, float b, float a);
 };
-
 
 struct SprCacheVal {
     unsigned int key;
@@ -1043,7 +1001,6 @@ static inline void *SprCache_Get(SprList *cache, unsigned int key) {
         return v.res;
     }
 }
-
 
 struct SceneCacheNormal {
     unsigned char opaque[0x5c];
@@ -1147,7 +1104,6 @@ public:
     clCSPartsExplain();
 };
 
-
 struct SceneCacheList;
 extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsigned int type);
 
@@ -1164,7 +1120,6 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
 
 void *operator new(size_t);
 void operator delete(void *);
-
 
 struct SceneCacheAnimLeaf { void *value; };
 struct SceneCacheAnimNode { void *opaque; SceneCacheAnimLeaf *next; };
@@ -1190,10 +1145,7 @@ static inline void *descriptor_value(SceneCacheDescriptor *descriptor)
 
 extern "C" {
 void HSD_CObjAddAnim(void *cobj, void *anim);
-void HSD_CObjReqAnim(void *cobj, float frame);
-void HSD_CObjAnim(void *cobj);
 }
-
 
 /* The 3D scene with a camera; clACamera plays the camera animation. */
 class clCamera {
@@ -1262,24 +1214,19 @@ struct SceneCacheList {
     SceneCacheIter insert(const SceneCacheIter &pos, const SceneCacheEntry &entry);
 };
 
-
 /* ---- formerly SceneCache_AcquireModel.c / SceneCache_AcquireACamera.c ---- */
-
 
 /* ---- formerly LayerList_dtor.cpp ---- */
 /*
  * 0x8014E04C..0x8014E0C4: list holder dtor.
  */
 
-
 /* TOP-END */
 
 extern "C" {
-void MemoryManager_TimedFree(void *p);
 List *LayerList_dtor(List *self, short flag);
 
 }
-
 
 /* ---- Scene_8014E0C4 ---- */
 
@@ -1333,7 +1280,6 @@ public:
     clCSPartsSales(int a);
 };
 
-
 class SceneSprite {
 public:
     char pad0[4];
@@ -1351,7 +1297,6 @@ public:
     }
 };
 
-
 struct StatusEntry {
     unsigned int kind;
     unsigned int arg;
@@ -1359,7 +1304,6 @@ struct StatusEntry {
 };
 
 #define STATUS_TABLE ((const StatusEntry *)g_attractStatusEntries)
-
 
 struct NamCamTexture {
     NamCamTexture() { NamCamTexture_ctor(this); }
@@ -1485,7 +1429,6 @@ public:
     SceneSprite *sprite;
 };
 
-
 class NamCamC {
 public:
     unsigned char active;
@@ -1535,7 +1478,6 @@ public:
     float width;
 };
 
-
 class clCSPartsRogo2 : public SceneBase {
 public:
     virtual ~clCSPartsRogo2();
@@ -1551,7 +1493,6 @@ public:
     int timer;
     float alpha;
 };
-
 
 struct RaceSceneAnimCam : clACamera {
     RaceSceneAnimCam(const char *path) : clACamera(path) {}
@@ -1569,14 +1510,11 @@ struct RaceSceneAnimCam : clACamera {
 };
 typedef void (*JObjHideFn)(void *, void *, int);
 
-
-
 class VObjModel : public VObj {
 public:
     char pad4[0x1C];
     VObjModel(const char *name, int a);
 };
-
 
 static inline int RaceRefDec(HsdObj *o) {
     int ret = o->ref == (unsigned short)-1;
@@ -1598,7 +1536,6 @@ static inline void RaceObjUnref(HsdObj *o) {
     }
 }
 
-
 static inline int RefDec(HsdObj *o) {
     int ret = o->ref == (unsigned short)-1;
     if (ret) {
@@ -1619,7 +1556,6 @@ static inline void ObjUnref(HsdObj *o) {
     }
 }
 
-
 static inline void RaceDrawLogo(float alpha) {
     if (alpha <= 0.0f) {
         return;
@@ -1636,7 +1572,6 @@ static inline void RaceDrawLogo(float alpha) {
         SpriteHandle_DrawOnce(&c, 6);
     }
 }
-
 
 struct CourseCamAnim {
     void *vt;
@@ -1693,7 +1628,6 @@ static inline void CamAnim_Tick(CourseCamAnim *c) {
         HSD_CObjAnim(c->cobj);
     }
 }
-
 
 class RaceInputManager {
 public:
@@ -1757,7 +1691,6 @@ static inline void LoadCam_(clCSPartsSales2 *self, int mode, const char *path) {
     }
 }
 
-
 static inline void GXPosition2f32(float x, float y) {
     GXFIFO.f32 = x;
     GXFIFO.f32 = y;
@@ -1767,7 +1700,6 @@ static inline void GXTexCoord2f32(float s, float t) {
     GXFIFO.f32 = s;
     GXFIFO.f32 = t;
 }
-
 
 struct TaEntry {
     unsigned short name[6];
@@ -1788,7 +1720,6 @@ static inline void TaDrawTitle(void *db, TaEntry *e, float x, float y) {
         }
     }
 }
-
 
 struct ObjNode {
     ObjNode *prev;
@@ -1833,7 +1764,6 @@ static inline void ObjsDtor1(ListHead *l) {
 }
 static inline void ObjsDtor2(ListHead *l) { if (l != 0) ObjsDtor1(l); }
 static inline void ObjsDtor3(ListHead *l) { if (l != 0) ObjsDtor2(l); }
-
 
 inline VObjPair::VObjPair() {
     int k;
@@ -1945,7 +1875,6 @@ static inline void CourseScene_UpdateJoints(clCSPartsSales *self) {
     }
 }
 
-
 struct SprDraw {
     char pad0[0x2C];
     int f2C;
@@ -1962,14 +1891,12 @@ struct SprInst {
     ~SprInst();
 };
 
-
 static inline void SprList_PushBack(SprList *l, SprInst *h) {
     SprIter ret;
     SprIter pos;
     pos.n = &l->end;
     fn_80157DE0(&ret, l, &pos, h);
 }
-
 
 static inline void VObjD_SetMtx(clCSPartsKart *o, void *m) {
     PSMTXCopy(m, o->mtx);
@@ -1984,17 +1911,13 @@ static inline void CourseDraw(clCSPartsExplain *self, unsigned int id, unsigned 
     ((SprScene *)self->cache)->Draw(0, id, flags, x, y, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, a);
 }
 
-
 extern "C" void *clCSPartsExplain_Create(void);
 extern "C" void *SceneCache_AcquireNormal(void *p0, int p1);
-extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsigned int type);
 extern "C" void *SceneCache_AcquireModel(void *p0, int p1);
 extern "C" void *SceneCache_AcquireACamera(void *p0, int p1);
-extern "C" List *LayerList_dtor(List *self, short flag);
 extern "C" void *clCSPartsSales_Create(int a);
 extern "C" void clCSSceneAttract_DebugPrint(void);
 extern "C" void *clCSSceneAttract_Create(void);
-extern "C" void RaceScene_LoadModeModel(clCSPartsSales2 *self, int mode);
 extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg);
 extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
@@ -2002,22 +1925,6 @@ extern "C" void *CardBrowseList_ctor(void *l);
 extern "C" ListHead *dtor_80157850(ListHead *self, short flag);
 extern "C" ListHead *dtor_801578C8(ListHead *self, short flag);
 
-extern "C" ListHead *dtor_801578C8(ListHead *self, short flag);
-extern "C" ListHead *dtor_80157850(ListHead *self, short flag);
-extern "C" void *CardBrowseList_ctor(void *l);
-extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
-extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
-extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg);
-extern "C" void RaceScene_LoadModeModel(clCSPartsSales2 *self, int mode);
-extern "C" void *clCSSceneAttract_Create(void);
-extern "C" void clCSSceneAttract_DebugPrint(void);
-extern "C" void *clCSPartsSales_Create(int a);
-extern "C" List *LayerList_dtor(List *self, short flag);
-extern "C" void *SceneCache_AcquireACamera(void *p0, int p1);
-extern "C" void *SceneCache_AcquireModel(void *p0, int p1);
-extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsigned int type);
-extern "C" void *SceneCache_AcquireNormal(void *p0, int p1);
-extern "C" void *clCSPartsExplain_Create(void);
 inline SprInst::~SprInst() {}
 inline void clCSSceneAttract::clTaskInterface::Draw() {}
 inline unsigned char clCSSceneAttract::clTaskInterface::IsDone() { return 1; }
@@ -2025,23 +1932,6 @@ inline void clCSSceneAttract::clTaskInterface::Update() {}
 inline clCSSceneAttract::clTaskInterface::~clTaskInterface() {}
 inline void clCSSceneAttract::clTaskInterface::Release() {}
 
-
-extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
-extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg);
-extern "C" void RaceScene_LoadModeModel(clCSPartsSales2 *self, int mode);
-extern "C" void *clCSSceneAttract_Create(void);
-extern "C" void clCSSceneAttract_DebugPrint(void);
-extern "C" void *clCSPartsSales_Create(int a);
-extern "C" List *LayerList_dtor(List *self, short flag);
-extern "C" void *SceneCache_AcquireACamera(void *p0, int p1);
-extern "C" void *SceneCache_AcquireModel(void *p0, int p1);
-extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsigned int type);
-extern "C" void *SceneCache_AcquireNormal(void *p0, int p1);
-extern "C" void *clCSPartsExplain_Create(void);
-extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
-extern "C" void *CardBrowseList_ctor(void *l);
-extern "C" ListHead *dtor_80157850(ListHead *self, short flag);
-extern "C" ListHead *dtor_801578C8(ListHead *self, short flag);
 #pragma use_lmw_stmw on
 extern "C" ListHead *dtor_801578C8(ListHead *self, short flag) {
     if (self != 0) {
