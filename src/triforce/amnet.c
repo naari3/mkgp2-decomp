@@ -5,7 +5,7 @@ s32 Net_SendChannel(u8 ch) {
     s32 ret;
 
     OSWaitSemaphore(sem);
-    ret = fn_8028C1B8(ch);
+    ret = Net_SendChannelImpl(ch);
     OSSignalSemaphore(sem);
     return ret;
 }

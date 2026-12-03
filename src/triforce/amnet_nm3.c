@@ -16,8 +16,11 @@ void NetResetTrace(void) {
 u32 g_amNetTraceSeq;
 u32 amnet_nm3_bss_806D1E40;
 
-void (*g_amNetRecvHandlers[5])(void) = {NULL, fn_8028F430, fn_8028F3D8, fn_8028F31C, fn_8028F25C};
-void (*amnet_nm3_data_804F5814[5])(void) = {NULL, fn_8028F404, fn_8028F348, fn_8028F298, NULL};
+/* Net_HandleIrqImpl calls g_amNetIrqHandlers[kind] with the kind it decoded
+ * from the IRQ status bits (and Net_Init calls entry 4 once); Net_SendChannelImpl
+ * calls g_amNetAfterSendHandlers[dev->kind] after it has written the packet. */
+void (*g_amNetIrqHandlers[5])(void) = {NULL, Net_AckIrqKind1, Net_AckIrqKind2, Net_AckIrqKind3, Net_AckIrqKind4};
+void (*g_amNetAfterSendHandlers[5])(void) = {NULL, Net_AfterSendKind1, Net_AfterSendKind2, Net_AfterSendKind3, NULL};
 
 static inline void TracePacket(u8 op, u8 dir, void* buf, u32 addr, u32 size) {
     NetTrace* t;
@@ -77,7 +80,7 @@ static inline NetDev* ChannelDevice(u32 ch, u8* devId) {
 static inline NetPacket* AlignPacket(u8* raw) {
     return ALIGN32(raw);
 }
-s32 fn_8028C1B8(u8 channel) {
+s32 Net_SendChannelImpl(u8 channel) {
     u8 devId;
     NetDev* dev;
     u32 addr;
@@ -99,8 +102,8 @@ s32 fn_8028C1B8(u8 channel) {
     SendPacket(pkt, dev);
     {
         u32 kind = dev->kind;
-        if (kind <= 3 && amnet_nm3_data_804F5814[kind] != NULL) {
-            amnet_nm3_data_804F5814[kind]();
+        if (kind <= 3 && g_amNetAfterSendHandlers[kind] != NULL) {
+            g_amNetAfterSendHandlers[kind]();
         }
     }
     g_amNet.txCount++;
@@ -124,7 +127,7 @@ s32 Net_HandleIrq(u8 kind) {
     s32 ret;
 
     OSWaitSemaphore(sem);
-    ret = fn_8028C644(kind);
+    ret = Net_HandleIrqImpl(kind);
     OSSignalSemaphore(sem);
     return ret;
 }
@@ -161,7 +164,7 @@ static inline NetHandler HandlerFor(NetPacket* pkt) {
     return AmSrv_Ack;
 }
 
-s32 fn_8028C644(u8 kind) {
+s32 Net_HandleIrqImpl(u8 kind) {
     u8 devId;
     NetDev* dev;
     OSSemaphore* sem;
@@ -235,8 +238,8 @@ s32 Net_WaitIrq(u8* out) {
     } while (kind == 0);
     OSSignalSemaphore(&g_amNet.irqSem);
     index = kind;
-    if (index <= 4 && g_amNetRecvHandlers[index] != NULL) {
-        g_amNetRecvHandlers[index]();
+    if (index <= 4 && g_amNetIrqHandlers[index] != NULL) {
+        g_amNetIrqHandlers[index]();
     }
     *out = kind;
     g_amNet.rxCount++;

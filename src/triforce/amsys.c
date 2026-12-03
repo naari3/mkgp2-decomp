@@ -118,7 +118,7 @@ extern void Net_SetSendHook(s32 (*cb)(u8));
 extern void Net_SetIrqHook(s32 (*cb)(u8));
 extern void Net_SetBase(u32 idx, u32 val);
 extern u8 Net_GetCoinSlotCount(void);
-extern s32 fn_8028D8CC(u8 id, void* arg);
+extern s32 Net_SetupDevice(u8 id, void* arg);
 extern void Net_ResetDevice(u8 id);
 extern u8 Net_AddDevice(u8 id);
 extern u8 Net_DetectMediaBoard(void);
@@ -244,7 +244,7 @@ s32 AmSys_Update(void) {
         AmSys_LoadFirmware(g_amSys.mbId);
     case 2:
         firm = &g_amSys.firm;
-        if (fn_8028D8CC(g_amSys.mbId, &firm->size) != 0) {
+        if (Net_SetupDevice(g_amSys.mbId, &firm->size) != 0) {
             break;
         }
         g_amSys.numCoin = Net_GetCoinSlotCount();
@@ -301,7 +301,7 @@ s32 AmSys_Update(void) {
         }
         s->state = 5;
     case 5:
-        if (fn_8028D8CC(g_amSys.netId, NULL) != 0) {
+        if (Net_SetupDevice(g_amSys.netId, NULL) != 0) {
             break;
         }
         s->state = 6;
