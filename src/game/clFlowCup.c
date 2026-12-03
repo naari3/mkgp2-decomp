@@ -46,7 +46,7 @@ struct CupPair {
 class clFlowCup : public clFlowProcess {
 public:
     int round;
-    int x08;
+    int nextScene;
     int state;
     unsigned char advance;
     int timer;
@@ -71,8 +71,8 @@ public:
     unsigned char show111;
     float alpha114;
     unsigned char mode;
-    float x11C;
-    float x120;
+    float frameSlideX;
+    float cupSlideX;
     CupSpr *icons[9];
     CupSpr *sprite148;
     CupSpr *sprite14C;
@@ -470,7 +470,7 @@ clFlowCup::clFlowCup() {
         slots[i].sprite = 0;
     }
     round = 0;
-    x08 = -1;
+    nextScene = -1;
     state = 0;
     advance = 0;
     timer = 0;
@@ -487,8 +487,8 @@ clFlowCup::clFlowCup() {
     spriteFC = 0;
     sprite108 = 0;
     sprite10C = 0;
-    x120 = lbl_806D9C80;
-    x11C = lbl_806D9C80;
+    cupSlideX = lbl_806D9C80;
+    frameSlideX = lbl_806D9C80;
     handle100 = 0;
     handle104 = 0;
     unlock154 = 0;
@@ -723,7 +723,7 @@ int clFlowCup::Update() {
             UpdateSides(self);
             PlaySelectChangeSE();
         }
-        st = self->x08;
+        st = self->nextScene;
         switch (st) {
         case -1:
             self->timeLeft -= lbl_806D9CA0;
@@ -761,12 +761,12 @@ int clFlowCup::Update() {
                 if (self->round == 7) {
                     SetCourseParams(6, 0, 0, 0);
                 }
-                self->x08 = 0x1B;
+                self->nextScene = 0x1B;
                 self->timeLeft = lbl_806D9CA4;
                 PlayDecideSE();
             }
             FlowTimer_Set(self->timeLeft);
-            st = self->x08;
+            st = self->nextScene;
             break;
         }
         if (st != -1) {
@@ -809,10 +809,10 @@ int clFlowCup::Update() {
     case 3:
         if (self->timer <= 10) {
             SetPairAlpha(self, lbl_806D9C88 - (float)self->timer / lbl_806D9CD0);
-            self->x11C = lbl_806D9CD4 * ((float)self->timer / lbl_806D9CD0);
+            self->frameSlideX = lbl_806D9CD4 * ((float)self->timer / lbl_806D9CD0);
         }
         if (self->timer >= 22 && self->music == 0) {
-            return self->x08;
+            return self->nextScene;
         }
         break;
     case 4: {
@@ -820,16 +820,16 @@ int clFlowCup::Update() {
         const CupMark *mark;
 
         if (self->mode == 1) {
-            self->x120 = lbl_806D9CD4 * ((float)self->timer / lbl_806D9CD8);
+            self->cupSlideX = lbl_806D9CD4 * ((float)self->timer / lbl_806D9CD8);
         } else {
-            self->x120 = lbl_806D9C94 * ((float)self->timer / lbl_806D9CD8);
+            self->cupSlideX = lbl_806D9C94 * ((float)self->timer / lbl_806D9CD8);
         }
         if (self->timer <= 10) {
-            self->x11C = lbl_806D9CD4 * ((float)self->timer / lbl_806D9CD0);
+            self->frameSlideX = lbl_806D9CD4 * ((float)self->timer / lbl_806D9CD0);
         }
         if (self->timer >= 20) {
-            self->x120 = lbl_806D9C80;
-            self->x11C = lbl_806D9C80;
+            self->cupSlideX = lbl_806D9C80;
+            self->frameSlideX = lbl_806D9C80;
             self->state = 1;
             self->timer = 0;
             if (self->mode == 0) {
@@ -846,12 +846,12 @@ int clFlowCup::Update() {
                 Sprite_SetupAnim(self->spriteFC, 0x1C7, 1, 0);
             }
         }
-        base = lbl_806D9C94 + self->x120;
+        base = lbl_806D9C94 + self->cupSlideX;
         if (self->mode == 0) {
-            base = lbl_806D9CD4 + self->x120;
+            base = lbl_806D9CD4 + self->cupSlideX;
         }
         for (i = 0; i < 8; i++) {
-            SetX(self->slots[i].sprite, self->x120 + g_cupIconIds[i].x);
+            SetX(self->slots[i].sprite, self->cupSlideX + g_cupIconIds[i].x);
             SetX(self->icons[i], base + g_cupIconIds[i].x);
         }
         {
@@ -869,15 +869,15 @@ int clFlowCup::Update() {
     }
     }
     if (self->spriteFC != 0) {
-        self->spriteFC->x = lbl_806D9CE0 + self->x11C;
+        self->spriteFC->x = lbl_806D9CE0 + self->frameSlideX;
         Sprite_AdvanceAnim(self->spriteFC, lbl_806D9C7C);
     }
     if (self->spriteF8 != 0) {
-        self->spriteF8->x = lbl_806D9C74 + self->x120;
+        self->spriteF8->x = lbl_806D9C74 + self->cupSlideX;
         Sprite_AdvanceAnim(self->spriteF8, lbl_806D9C7C);
     }
     if (self->sprite18 != 0) {
-        SetPos(self->sprite18, lbl_806D9CC4 + self->x120, lbl_806D9CC8);
+        SetPos(self->sprite18, lbl_806D9CC4 + self->cupSlideX, lbl_806D9CC8);
         Sprite_AdvanceAnim(self->sprite18, lbl_806D9C7C);
     }
     for (i = 0; i < 9; i++) {
