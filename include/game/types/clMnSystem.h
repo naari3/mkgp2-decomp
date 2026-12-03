@@ -16,15 +16,7 @@
 
 #include "game/types/clMnSystem01.h"
 
-/* Holds the scene list at +4 (__vt__9clCGameKP __vt__14clCardErrCheck). */
-struct FlowSceneHost {
-    virtual ~FlowSceneHost();
-    VHolder<FlowSceneList> list;
-    FlowSceneHost();
-    void DrawScenes();
-    bool HasEjectTask();
-    void UpdateScenes();
-};
+#include "game/types/clCardErrCheck.h"
 
 #include "game/types/InputImpl.h"
 
@@ -93,7 +85,7 @@ static inline void CreateInputState() {
     }
 }
 
-struct clMnSystem : clEzTopInterface, private FlowSceneHost {
+struct clMnSystem : clEzTopInterface, private clCardErrCheck {
     clSceneInterface *task;
     int state;
     clMnSystem();
