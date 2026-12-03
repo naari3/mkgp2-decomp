@@ -43,11 +43,7 @@ struct HsdObj {
 typedef clInputInterface InputPlayer;
 #include "game/types/KartDriver.h"
 #include "game/types/VObj.h"
-struct Scene3D {
-    virtual ~Scene3D();
-    virtual unsigned char Ready();
-    virtual void Render();
-};
+#include "game/types/clCamera.h"
 struct CarObject {
     virtual void Update();
     virtual ~CarObject();
@@ -180,11 +176,9 @@ int GetDisplayBufferIndex();
 struct CICar;
 void CarObject_Init(CICar*,int,int,int,int,unsigned char,int,int,unsigned char,float,float,float);
 const char** GetKartModelNameEntry(int,int);
-struct CIScene;
-void Scene3D_Init(CIScene*,const char*);
-void Scene3D_GetCameraPos(Scene3D*,float*,float*);
-int Scene3D_SetupProjection(Scene3D*,float,float);
-void HUD_RegisterOverlay(HUD*,int,int); void SetCourseScene3D(Scene3D*);
+void Scene3D_GetCameraPos(clCamera*,float*,float*);
+int Scene3D_SetupProjection(clCamera*,float,float);
+void HUD_RegisterOverlay(HUD*,int,int); void SetCourseScene3D(clCamera*);
 int MiniGame_GetTimerValue(); void PreloadEffectResources(int);
 const float* MiniGame_GetCourseData(); int* NokoNokoChallenge_GetCoinDivisor();
 void CoinSystem_Init(int,int);
@@ -201,10 +195,6 @@ struct CICar {
         int display=GetDisplayBufferIndex();
         CarObject_Init(this,display,character,0,0,1,6,0,0,*x,*z,yaw);
     }
-};
-struct CIScene {
-    unsigned char opaque[0x3084];
-    CIScene() { Scene3D_Init(this,*GetKartModelNameEntry(g_characterId,-1)); }
 };
 
 /* Coin counter sprites: [4] tens digit, [5] ones digit. */
@@ -231,7 +221,7 @@ struct clCGameYI : clCGame {
     /* 0x08 */ CarObject *car;
     /* 0x0C */ LakituStart *lakitu;
     /* 0x10 */ CourseEnvironment *env;
-    /* 0x14 */ Scene3D *scene;
+    /* 0x14 */ clCamera *scene;
     /* 0x18 */ ChallengeGoalCamera *goalCam;
     /* 0x1C */ Camera *camera;
     /* 0x20 */ HsdObj *lights;
@@ -274,7 +264,7 @@ clCGameYI::clCGameYI() {
     {KartDriver*r=CarObject_GetRenderObj(car); r->forceDraw=1;}
     SetPlayerCarObject(car);
     lakitu=new LakituStart("jyugemu_start.dat",0,0.0f,0.0f,0.0f);
-    scene=(Scene3D*)new CIScene; goalCam=new ChallengeGoalCamera; ProcessSystemTick(0);
+    scene=new clCamera(*GetKartModelNameEntry(g_characterId,-1)); goalCam=new ChallengeGoalCamera; ProcessSystemTick(0);
     float projectionX,projectionZ;
     Scene3D_GetCameraPos(scene,&projectionX,&projectionZ);
     projectionX+=10.0f; Scene3D_SetupProjection(scene,projectionX,projectionZ);

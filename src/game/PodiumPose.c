@@ -32,13 +32,7 @@ struct JObj {
 
 #include "game/types/clNormal3D.h"
 
-struct Scene3D {
-    virtual ~Scene3D();
-    virtual unsigned char Begin();
-    virtual void End();
-    char pad[0x3080];
-    Scene3D(const char *res);
-};
+#include "game/types/clCamera.h"
 
 struct SceneModel {
     char pad[0x28];
@@ -81,11 +75,11 @@ extern void clNormal3D_SetFlags(void *model, unsigned int set, unsigned int clea
 extern void clNormal3D_SetScale(void *model, float b, int a, float c, float d, float e);
 extern void LObjList_ApplyForCObj(SceneModel *list);
 extern void LObjList_Destroy(SceneModel *list, int flag);
-extern void CObj_DebugVizPathFlush(Scene3D *cam);
-extern void CObj_LoadProjMatrix(Scene3D *cam, Vec3 *v);
-extern void CObj_ApplyScissor(Scene3D *cam, Vec3 *v);
-extern void CObj_LoadIntoGX(Scene3D *cam, Vec3 *v);
-extern void CObj_ApplyViewport(Scene3D *cam, Vec3 *v);
+extern void CObj_DebugVizPathFlush(clCamera *cam);
+extern void CObj_LoadProjMatrix(clCamera *cam, Vec3 *v);
+extern void CObj_ApplyScissor(clCamera *cam, Vec3 *v);
+extern void CObj_LoadIntoGX(clCamera *cam, Vec3 *v);
+extern void CObj_ApplyViewport(clCamera *cam, Vec3 *v);
 extern void Curve_SinArcPoint(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *out, float t);
 extern float Sinf_LUT_Wrap(float deg);
 extern int sprintf(char *buf, const char *fmt, ...);
@@ -306,7 +300,7 @@ struct PoseChar {
 
 struct clCSPartsPlatform : clCSPartsInerface {
     clNormal3D *stage;
-    Scene3D *cam;
+    clCamera *cam;
     SceneModel *lights;
     PoseChar *chars[6];
     int timer;
@@ -344,7 +338,7 @@ void clCSPartsPlatform::Render() {
     JObj *back;
     int i;
 
-    if (cam->Begin()) {
+    if (cam->Ready()) {
         LObjList_ApplyForCObj(lights);
         CObj_DebugVizPathFlush(cam);
         root = Archive_GetRootJObj(stage);
@@ -358,7 +352,7 @@ void clCSPartsPlatform::Render() {
             }
         }
         Object_RenderJObjEx(stage, front, 6);
-        cam->End();
+        cam->Render();
     }
 }
 
@@ -526,7 +520,7 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
     Object_JObjUpdate_be4(stage, 0x10);
     clNormal3D_SetFlags(stage, 0x40000000, 0);
     clNormal3D_SetScale(stage, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    cam = new Scene3D("ceremony.dat");
+    cam = new clCamera("ceremony.dat");
     lights = new SceneModel("ceremony.dat", 1);
     if (setCam == 1) {
         Vec3 v;

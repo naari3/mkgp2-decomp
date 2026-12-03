@@ -1317,17 +1317,7 @@ public:
     clLensFlare(const char *name, void *joint, float a, float b);
 };
 
-class DemoLight {
-public:
-    char pad0[8];
-    float f08;
-    int f0C;
-    float f10;
-    float f14;
-    float f18;
-    char pad1C[8];
-    DemoLight();
-};
+#include "game/types/ConfettiField.h"
 
 #define TEXTMANAGER_EXTERN_DTOR
 #include "game/types/TextManager.h"
@@ -1361,7 +1351,7 @@ public:
     char pad1A2[2];
     int color;
     CourseFx *obj1A8;
-    DemoLight *obj1AC;
+    ConfettiField *confetti;
     unsigned char on1B0;
     char pad1B1[3];
     VObjPair *pair;
@@ -2627,7 +2617,7 @@ inline void clCSPartsSales::Draw() {
         this->cam->End();
     }
     if (this->on1B0) {
-        ConfettiField_Draw(this->obj1AC);
+        ConfettiField_Draw(this->confetti);
     }
     SpriteHandle_DrawSingleLayer(0);
     this->list->FlushAll();
@@ -2822,7 +2812,7 @@ inline void clCSPartsSales::Update() {
         this->on1B0 = 0;
     }
     if (this->on1B0) {
-        ConfettiField_Update(this->obj1AC);
+        ConfettiField_Update(this->confetti);
     }
     if (this->t >= 1710.0f) {
         if (this->pair == 0) {
@@ -2960,8 +2950,8 @@ inline clCSPartsSales::~clCSPartsSales() {
     if (this->obj1A8 != 0) {
         delete this->obj1A8;
     }
-    if (this->obj1AC != 0) {
-        ConfettiField_dtor(this->obj1AC, 1);
+    if (this->confetti != 0) {
+        ConfettiField_dtor(this->confetti, 1);
     }
     if (this->pair != 0) {
         delete this->pair;
@@ -4688,7 +4678,7 @@ clCSPartsSales::clCSPartsSales(int a)
     tracks = 0;
     obj14 = 0;
     obj1A8 = 0;
-    obj1AC = 0;
+    confetti = 0;
     pair = 0;
     if ((unsigned char)a == 0) {
         bgmOn = 1;
@@ -4724,12 +4714,12 @@ clCSPartsSales::clCSPartsSales(int a)
     obj1A8 = (CourseFx *)new clLensFlare(lbl_80367568, ResolveJointByName(obj14, (char *)lbl_80367578), 1.0f, 1.0f);
     Object_ReleaseAnimResource(obj14);
     on1B0 = 0;
-    obj1AC = new DemoLight;
-    obj1AC->f0C = 3;
-    obj1AC->f08 = lbl_806D8074;
-    obj1AC->f10 = lbl_806D8078;
-    obj1AC->f14 = lbl_806D807C;
-    obj1AC->f18 = lbl_806D8080;
+    confetti = new ConfettiField;
+    confetti->spawnInterval = 3;
+    confetti->size = lbl_806D8074;
+    confetti->spinSpeed = lbl_806D8078;
+    confetti->swaySpeed = lbl_806D807C;
+    confetti->fallSpeed = lbl_806D8080;
     pair = new VObjPair;
     arr = new TextManager[2];
     arr[0].font = 0;

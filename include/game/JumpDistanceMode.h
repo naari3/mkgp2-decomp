@@ -96,11 +96,7 @@ struct JumpGauge {
     }
 };
 
-struct Scene3D {
-    virtual ~Scene3D();
-    virtual unsigned char Ready();
-    virtual void Render();
-};
+#include "game/types/clCamera.h"
 
 #include "game/types/VObj.h"
 
@@ -119,7 +115,7 @@ struct JumpDistanceMode : ModeBase {
     CarObject *car;
     LakituStart *lakitu;
     CourseEnvironment *env;
-    Scene3D *scene;
+    clCamera *scene;
     ChallengeGoalCamera *goalCam;
     ItemSlot *itemSlot;
     VObj *camera;

@@ -62,7 +62,8 @@ void GXLoadPosMtxImm(Mtx m, int id);
 void GXBegin(int prim, int fmt, int n);
 void HSD_StateInvalidate(int state);
 void HSD_CObjGetViewingMtx(void *cobj, Mtx m);
-void *GetCourseScene3D(void);
+struct clCamera;
+clCamera *GetCourseScene3D(void);
 }
 
 #endif

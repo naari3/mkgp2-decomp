@@ -1,5 +1,6 @@
 /* Reverse-run minigame: real clCGameWC and compiler-emitted RTTI. */
 #include "game/singleton.h"
+#include "game/types/clCamera.h"
 #include "game/types/clJobRunner.h"
 struct clCGame : clJobRunner {
     float phase;
@@ -298,7 +299,7 @@ extern void DrawManager_GetOrCreate();
 extern void *GetCourseDataPtr(void);
 extern float GetCourseStartYaw(void);
 extern int GetDisplayBufferIndex(void);
-extern int *GetKartModelNameEntry(int chara, int arg);
+extern const char **GetKartModelNameEntry(int chara, int arg);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern int IsUraCourseFromSubMode(void);
@@ -352,7 +353,6 @@ struct RCPlayerCar : RCCarObject {
 };
 struct RCRenderObj { char pad0[0x238]; int x238; };
 struct RCLakituStart { char data[0x58]; RCLakituStart(const void *data, int arg, float x, float y, float z); };
-struct RCScene3D { char data[0x3084]; RCScene3D(int name); };
 struct RCGoalCamera { char data[8]; RCGoalCamera(); };
 struct RCHUD { char data[0x80]; RCHUD(int arg); };
 struct RCBananaData { char data[0x10]; RCBananaData(int ura); };
@@ -403,7 +403,7 @@ struct clCGameWC : clCGame {
     int renderTarget;
     RCCarObject *car;
     RCLakituStart *lakitu;
-    RCScene3D *scene;
+    clCamera *scene;
     RCGoalCamera *goalCam;
     RCHUD *hud;
     RCDirLine *dirLine;
@@ -445,7 +445,7 @@ clCGameWC::clCGameWC() {
     }
     SetPlayerCarObject(car);
     lakitu = new RCLakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new RCScene3D(*GetKartModelNameEntry(g_characterId, -1));
+    scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     goalCam = new RCGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);

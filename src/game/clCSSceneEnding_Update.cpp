@@ -24,7 +24,7 @@ inline ResultAward::ResultAward(int i) : idx(i), timer(0), phase(0), done(0), sp
 inline ResultIntro::ResultIntro(int i) {
     SpriteHandle_ResetAll(); idx=i; stage=0; timer=lbl_806D8678; on=0;
     sound=0x1f; soundStarted=0;
-    env=new ResultEnvironment;
+    confetti=new ConfettiField;
     model=new ResultInnerModel(0);
     clCSPartsPlatform_Spawn(model,0,g_characterId);
     sprite=new ResultPopupSprite(EndingIntroSpriteIds[i],1,0);

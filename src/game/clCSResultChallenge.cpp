@@ -277,10 +277,7 @@ public:
     clCSModel(const char *file, int flag);
 };
 
-struct RecFx {
-    char pad0[0x24];
-    RecFx();
-};
+#include "game/types/ConfettiField.h"
 
 class clCpopSuccess : public clCTaskInterface {
 public:
@@ -315,7 +312,7 @@ public:
     float rot;
     float rotSpeed;
     Spark sparks[5];
-    RecFx *confetti;
+    ConfettiField *confetti;
     clCTaskInterface *counter;
     HudResHolder step;
     unsigned char glow;
@@ -834,7 +831,7 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
 clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int id)
     : clCTaskInterface(id), active(act), layer(ly), state(0), t(lbl_806D7C2C), mode(md),
       coinModel(new clCSModel(sRecordCoinModel, 0)), sparkModel(new clCSModel(sRecordKiraModel, 1)),
-      confetti(new RecFx), counter(0), step(new HudResSet(Clamp_Int(GetCoinCount(), 0, 15), md, ly)) {
+      confetti(new ConfettiField), counter(0), step(new HudResSet(Clamp_Int(GetCoinCount(), 0, 15), md, ly)) {
     int i;
     glow = 0;
     if (active == 1) {
