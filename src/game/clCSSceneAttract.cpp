@@ -535,8 +535,8 @@ struct CourseModeInfo {
     unsigned char env;
     unsigned char transparent;
     char padA[2];
-    int fC;
-    int f10;
+    int tintUntil;          /* the tornado trails are tinted (0x20) before this frame */
+    int clearColor;         /* row of the background clear colour table lbl_806D7F70 */
     const char *name;
 };
 
@@ -3392,7 +3392,7 @@ void clCSPartsSales2::Update() {
         }
     }
     {
-        int k = g_salesPages[this->mode].f10 * 3;
+        int k = g_salesPages[this->mode].clearColor * 3;
         Frame_SetClearColor(lbl_806D7F70[k], lbl_806D7F70[k + 1], lbl_806D7F70[k + 2], 0);
     }
     {
@@ -3537,7 +3537,7 @@ void clCSPartsSales2::Update() {
                     dist = Vec3_DistanceSqrt(&from, &to);
                     RenderObj_ItemStateMachine_Timed(this->drivers[i], 0, BuildOrientationFromYaw(yaw1 - yaw0) / 0.017453289f / 90.0f, dist);
                     col = 0;
-                    if (this->timer < g_salesPages[this->mode].fC) {
+                    if (this->timer < g_salesPages[this->mode].tintUntil) {
                         col = 0x20;
                     }
                     TornadoEffect_SetScalePairB0BC(this->effects[i], 0.0f, 1.0f);
