@@ -1,18 +1,19 @@
 #ifndef GAME_TYPES_BURSTEFFECT_H
 #define GAME_TYPES_BURSTEFFECT_H
 
-/* Merged from 3 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+#include "game/types/Vec3.h"
+
+/* The star burst effect StarItem.c spawns (an ItemEffect slot). */
 typedef struct BurstEffect BurstEffect;
 struct BurstEffect {
     /* 0x000 */ unsigned char pad_000[0x10];
     /* 0x010 */ int state;
     /* 0x014 */ unsigned char slot[0x78];
-    /* 0x08C */ float position[3];
+    /* 0x08C */ Vec3 position;
     /* 0x098 */ float rotationX;
     /* 0x09C */ float yaw;
     /* 0x0A0 */ float rotationZ;
-    /* 0x0A4 */ unsigned char velocity[12];
+    /* 0x0A4 */ Vec3 velocity;
     /* 0x0B0 */ float scale;
     /* 0x0B4 */ signed char state_0B4;
     /* 0x0B5 */ unsigned char pad_0B5[0x17];
