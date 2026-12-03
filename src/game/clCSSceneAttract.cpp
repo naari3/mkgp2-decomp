@@ -1652,16 +1652,11 @@ static inline void GXTexCoord2f32(float s, float t) {
     GXFIFO.f32 = t;
 }
 
-struct TaEntry {
-    unsigned short name[6];
-    signed char chr;
-    unsigned char title;
-    unsigned char variant;
-};
+#include "game/types/TaEntry.h"
 
 static inline void TaDrawTitle(void *db, TaEntry *e, float x, float y) {
     if (db != 0) {
-        const char *name = get_title_name(db, e->title, e->variant, e->chr, 0);
+        const char *name = get_title_name(db, e->title, e->titleCount, e->chara, 0);
         if (name != 0) {
             if (isJapanese() == 1) {
                 Draw2D_TextF1Scaled(0, name, x, y, 0.9f, 1.0f);
@@ -3048,12 +3043,12 @@ inline void clCSPartsRanking::Update() {
     time = TaRecord_GetTime_Indexed(0, 1, cup, 0, 0);
     e = TaRecord_GetEntry_Indexed(0, 1, cup, 0, 0);
     Draw2D_WTextF1(0, e->name, 68.0f + x1, 180.0f);
-    Draw2D_Sprite(0, 209.0f + x1, 177.0f, Chara_GetIconId(e->chr), 0);
+    Draw2D_Sprite(0, 209.0f + x1, 177.0f, Chara_GetIconId(e->chara), 0);
     for (i = 0; i < 8; i++) {
         Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + x1), 180.0f, Time_GetClockDigit(i, time) + 0x778, 0);
     }
     if (db != 0) {
-        name = get_title_name(db, e->title, e->variant, e->chr, 0);
+        name = get_title_name(db, e->title, e->titleCount, e->chara, 0);
         if (name != 0) {
             if (isJapanese() == 1) {
                 Draw2D_TextF1Scaled(0, name, 422.0f + x1, 184.0f, 0.9f, 1.0f);
@@ -3064,7 +3059,7 @@ inline void clCSPartsRanking::Update() {
     }
 
     Draw2D_WTextF1(0, e->name, 68.0f + x1, 236.0f);
-    Draw2D_Sprite(0, 209.0f + x1, 233.0f, Chara_GetIconId(e->chr), 0);
+    Draw2D_Sprite(0, 209.0f + x1, 233.0f, Chara_GetIconId(e->chara), 0);
     for (i = 0; i < 8; i++) {
         Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + x1), 236.0f, Time_GetClockDigit(i, time) + 0x778, 0);
     }
@@ -3073,7 +3068,7 @@ inline void clCSPartsRanking::Update() {
     time = TaRecord_GetTime_Indexed(0, 1, cup, 1, 0);
     e = TaRecord_GetEntry_Indexed(0, 1, cup, 1, 0);
     Draw2D_WTextF1(0, e->name, 68.0f + x1, 360.0f);
-    Draw2D_Sprite(0, 209.0f + x1, 357.0f, Chara_GetIconId(e->chr), 0);
+    Draw2D_Sprite(0, 209.0f + x1, 357.0f, Chara_GetIconId(e->chara), 0);
     for (i = 0; i < 8; i++) {
         Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + x1), 360.0f, Time_GetClockDigit(i, time) + 0x778, 0);
     }
@@ -3082,7 +3077,7 @@ inline void clCSPartsRanking::Update() {
     time = TaRecord_GetTime_Indexed(0, 1, cup, 1, 1);
     e = TaRecord_GetEntry_Indexed(0, 1, cup, 1, 1);
     Draw2D_WTextF1(0, e->name, 68.0f + x1, 416.0f);
-    Draw2D_Sprite(0, 209.0f + x1, 412.0f, Chara_GetIconId(e->chr), 0);
+    Draw2D_Sprite(0, 209.0f + x1, 412.0f, Chara_GetIconId(e->chara), 0);
     for (i = 0; i < 8; i++) {
         Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + x1), 416.0f, Time_GetClockDigit(i, time) + 0x778, 0);
     }
