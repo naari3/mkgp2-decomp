@@ -145,6 +145,14 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
   r31/r30 restores (4 lines). The target needs the epilogue in its own block.
   Note the gpResult loop clears 0x30 bytes of a `[6][4]` array, so the
   field's real type (and the loop the original wrote) is probably different.
+  Returning `data` or a field address (as PlayerData_Reset's mark does) is
+  118 lines off; `i = 0;` or an empty loop at the end change nothing.
+- REMOVED (c41201901): EName3D and clCpop freed TextManager pointers with
+  `operator delete`; plain `delete` matches with the empty inline
+  `~TextManager`. clCpop sees FlowScene.h's out-of-line declaration, so it
+  defines the inline body itself, as KartAlertPanel does.
+- AmCoin_ApplyConfigBytes: `&CoinTable[tmp.coinSetting]`, `CoinTable +`,
+  an `(int)` index and a two-step `t += ` are all 26-36 lines off.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
