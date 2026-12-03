@@ -44,7 +44,7 @@ struct VObj {
 
 
 #include "game/types/clJobRunner.h"
-struct CarObject; struct LakituStart; struct InputManager; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HUD; struct IconSet; struct clWater; struct clCGameDKCoin;
+struct CarObject; struct LakituStart; struct CourseEnvironment; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HUD; struct IconSet; struct clWater; struct clCGameDKCoin;
 #include "game/types/clCGame.h"
 
 
@@ -177,7 +177,7 @@ extern void *__vt__9clCGameDK[];
 extern void Alloc();
 extern void CarObject_Init();
 extern void HUD_Init();
-extern void InputManager_Init();
+extern void CourseEnvironment_Ctor();
 extern void WeatherSystem_Init();
 extern void __construct_array();
 extern void __ct__10clNormal3DFPCci();
@@ -559,7 +559,7 @@ static const char s_kiraFile[16] = "k_kira13.dat";
 
 #include "game/types/KartDriver.h"
 
-#include "game/types/InputManager.h"
+#include "game/types/CourseEnvironment.h"
 #include "game/types/clShadow.h"
 #include "game/types/CarObject.h"
 static inline int GetChara() { return g_characterId; }
@@ -744,7 +744,7 @@ clCGameDK::clCGameDK() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    input = new InputManager;
+    input = new CourseEnvironment;
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(lbl_806D70BC, lbl_806D706C, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);

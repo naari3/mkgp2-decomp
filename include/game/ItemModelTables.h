@@ -19,7 +19,7 @@ typedef struct EffectModelRow {
     int lastFrame;
     signed char loop;  /* restart at the end of the animation */
     unsigned char pad0D[3];
-    int unk10;
+    int pad10;
 } EffectModelRow;
 
 #ifdef __cplusplus

@@ -7,13 +7,13 @@
 
 struct HSD_JObj;
 struct clNormal3D;
-struct GateAnim;
+struct clMapAnimManager;
 struct Hinoko;
 
 /* The DN course's start gate dinosaur and its fire (clDNStartDino.cpp). */
 struct clDNStartDino : clMapEffectParts {
     clNormal3D *gate;
-    GateAnim *anim;
+    clMapAnimManager *anim;
     clNormal3D *unused;
     clNormal3D *fire;
     HSD_JObj *fireL;

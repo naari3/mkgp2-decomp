@@ -12,7 +12,7 @@
 
 
 
-#include "game/types/EnvironmentMgr.h"
+#include "game/types/CourseEnvironment.h"
 
 #include "game/types/clShadow.h"
 #include "game/types/KartDriver.h"
@@ -54,7 +54,7 @@ struct CarObject {
 #include "game/types/Vec.h"
 #include "game/types/reg_args.h"
 #include "game/singleton.h"
-struct Deletable { virtual ~Deletable(); };
+#include "game/types/Deletable.h"
 struct CarDeletable { virtual void v0(); virtual void Destroy(int); };
 #include "game/types/HSD_LObj.h"
 #include "game/types/clInputInterface.h"
@@ -110,7 +110,7 @@ public:
     JyugemuFlag *jyugemuFlag;
     JyugemuReverseFlag *jyugemuReverse;
     FinalLapBanner *lapBanner;
-    EnvironmentMgr *environment;
+    CourseEnvironment *environment;
     void *pad18;
     clCamera *scene;
     void *pad20[2];
@@ -537,7 +537,7 @@ clGameSingle::clGameSingle()
     heap = HeapStats_DumpForTag("ObjectWorkInit()", heap);
     CourseObjectManager_Init();
     heap = HeapStats_DumpForTag("EffectWorkInit()", heap);
-    environment = new EnvironmentMgr;
+    environment = new CourseEnvironment;
     heap = HeapStats_DumpForTag(lbl_806D4800, heap);
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     heap = HeapStats_DumpForTag("map manager", heap);

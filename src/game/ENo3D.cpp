@@ -1,4 +1,3 @@
-#include "game/types/bitfields.h"
 /*
  * 0x80230404..0x80230644: clENo3D, the player-number badge drawn next to a
  * rival's face icon in network battle mode.
@@ -24,29 +23,9 @@ extern const float lbl_806DB6D0; /* 1.0 */
 
 void SpriteHandle_DrawOnce(ResCtrl *r, int prio);
 
-struct PcbSlot {
-    BITFIELDS2_PAD(unsigned char :4, unsigned char pad:1, unsigned char role:3)
-};
-
 #include "game/ItemEffectBusPrivate.h"
 
-struct ItemEffectBus;
-
-/* Merged from 14 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
-typedef struct KartRender KartRender;
-struct KartRender {
-    /* 0x000 */ unsigned char pad_000[0x1F4];
-    /* 0x1F4 */ int slot;
-    /* 0x1F8 */ int chara;
-    /* 0x1FC */ unsigned char pad_1FC[0x3C];
-    /* 0x238 */ int visible;
-    /* 0x23C */ unsigned char middle[0x90];
-    /* 0x2CC */ int coins;
-    /* 0x2D0 */ unsigned char special;  /* also: active */
-    /* 0x2D1 */ unsigned char pad_2D1[0x33];
-    /* 0x304 */ struct ItemEffectBus *status;
-};
+#include "game/types/KartRender.h"
 
 /* Badge position; its empty inline dtor is the shared dtor_80036E40. */
 struct ENo3DPos {

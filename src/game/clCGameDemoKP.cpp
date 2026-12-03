@@ -73,29 +73,7 @@ extern void MObjDefaultClass_Override();
 
 #include "game/types/DemoVfx.h"
 
-struct clCGameDemoKP : clCGameDemo {
-    unsigned char first;
-    float time;
-    clACamera *scene;
-    int drawHandle;
-    clNormal3D *normal;
-    clNormal3D *extra;
-    clNormal3D *effect;
-    HSD_JObj *joint;
-    HSD_JObj *effectJoints[5];
-    DemoDriver *driver;
-    DemoTornado *tornado;
-    Mtx matrix;
-    HSD_JObj *anchor;
-    DemoVfx *vfx;
-    HSD_JObj *bones[5];
-    float boneFrame;
-    float boneSpeed;
-    clCGameDemoKP();
-    virtual int Update();
-    virtual void Draw();
-    virtual ~clCGameDemoKP();
-};
+#include "game/types/clCGameDemoKP.h"
 
 
 extern "C" {
@@ -292,7 +270,7 @@ clCGameDemoKP::~clCGameDemoKP() {
     delete normal;
     delete extra;
     delete effect;
-    VisualEffectHolder_Dtor(tornado, 1);
+    delete tornado;
     KartDriver_Dtor(driver, 1);
     delete vfx;
     ItemObjectManager_Reset();

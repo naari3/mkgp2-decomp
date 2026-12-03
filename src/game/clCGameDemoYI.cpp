@@ -5,7 +5,8 @@
  * names. -inline deferred, so the members are in reverse address order.
  */
 
-#include "game/types/clCGameDemoMR.h"
+#include "game/DemoKartScene.h"
+#include "game/types/clCGameDemo.h"
 /* The model file, the camera path joint and the coin joint prefix. */
 char *lbl_806D03B8 = "challenge_demo_YI.dat";
 char *lbl_806D03BC = "YI_challengete_player_set_joint";
@@ -17,19 +18,8 @@ struct LineBuffer {
 };
 
 #include "game/types/CollisionFile.h"
+#include "game/types/clCGameDemoYI.h"
 
-struct CoinEntry {
-    float x;
-    float y;
-    float z;
-    int active;
-};
-
-struct CoinSet {
-    CoinEntry entries[50];
-    char pad320[0x32C - 0x320];
-    int mode;
-};
 
 extern "C" {
 extern char lbl_806DAD54[7];
@@ -45,7 +35,7 @@ void CoinRows_CollectAll(void);
 const char *GetCollisionFilename(void);
 void Collision_SetGlobalData(void *data, int arg);
 void CollisionFile_Destroy(CollisionFile *c, int del);
-void CoinSystem_Init(CoinSet *coins, int arg);
+void CoinSystem_Init(DemoCoinSet *coins, int arg);
 }
 
 static inline float HSD_JObjGetTranslationX(HSD_JObj *jobj) {
@@ -88,23 +78,6 @@ static inline void SetupJointMatrix(HSD_JObj *jobj) {
     }
 }
 
-struct clCGameDemoYI : clCGameDemo {
-    unsigned char first;
-    float time;
-    clACamera *scene;
-    int drawHandle;
-    clNormal3D *normal;
-    CollisionFile *collision;
-    DemoDriver *driver;
-    DemoTornado *tornado;
-    Mtx matrix;
-    HSD_JObj *joint;
-    CoinSet coins;
-    clCGameDemoYI();
-    virtual int Update();
-    virtual void Draw();
-    virtual ~clCGameDemoYI();
-};
 
 clCGameDemoYI::clCGameDemoYI() {
     first = 1;
@@ -151,7 +124,7 @@ clCGameDemoYI::clCGameDemoYI() {
             coins.entries[i].y = 0.0f;
             coins.entries[i].z = 0.0f;
         }
-        coins.entries[i].active = 1;
+        coins.entries[i].flags = 1;
     }
     coins.mode = 2;
     CoinSystem_Init(&coins, 1);
@@ -169,7 +142,7 @@ clCGameDemoYI::~clCGameDemoYI() {
     delete scene;
     CollisionFile_Destroy(collision, 1);
     delete normal;
-    VisualEffectHolder_Dtor(tornado, 1);
+    delete tornado;
     KartDriver_Dtor(driver, 1);
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();

@@ -1,4 +1,7 @@
-#include "game/types/clCGameDemoWC_private.h"
+/* This unit emits the weak copy of clACamera's destructor. */
+#define DEMO_SCENE_INLINE_DTOR
+#include "game/DemoKartScene.h"
+#include "game/types/clCGameDemo.h"
 #include "game/singleton.h"
 extern "C" {
 extern const float lbl_806D4F90, lbl_806D4F9C, lbl_806D4FA0, lbl_806D4FA4, lbl_806D4F94, lbl_806D4F98, lbl_806D4FA8, lbl_806D4FAC, lbl_806D4FC0;
@@ -15,23 +18,7 @@ struct DemoWCAux {
     unsigned char opaque[0x20];
     DemoWCAux();
 };
-struct clCGameDemoWC : clCGameDemo {
-    unsigned char first, pad5[3];
-    float frame;
-    clACamera *scene;
-    int drawHandle;
-    clNormal3D *normal;
-    DemoDriver *driver;
-    DemoTornado *tornado;
-    Mtx matrix;
-    HSD_JObj *joint;
-    int event;
-    DemoWCAux *aux;
-    clCGameDemoWC();
-    virtual int Update();
-    virtual void Draw();
-    virtual ~clCGameDemoWC();
-};
+#include "game/types/clCGameDemoWC.h"
 float clCGameDemoWC_Tick_data_80419E88[6] = {0.0f,30.0f,120.0f,130.0f,220.0f,-1.0f};
 int clCGameDemoWC_Tick_data_80419EA0[6] = {0,2,0,1,2,0};
 void clCGameDemo::Draw() {}
@@ -133,7 +120,7 @@ int clCGameDemoWC::Update()
     CObj_ApplyScissor(this->scene, &target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    return InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x400) ? 15 : -2;
+    return InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400) ? 15 : -2;
 }
 
 static inline float Clamp(float v, float lo, float hi)
@@ -181,7 +168,7 @@ clCGameDemoWC::~clCGameDemoWC()
     delete scene;
     Object_DtorWithGXSync(normal, 1);
     delete aux;
-    VisualEffectHolder_Dtor(tornado, 1);
+    delete tornado;
     KartDriver_Dtor(driver, 1);
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();

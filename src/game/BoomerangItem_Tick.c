@@ -28,10 +28,7 @@ const float BoomerangItem_Tick_rodata_80330398[255] = {
     83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f,
 };
 
-typedef struct PaceKey {
-    float t[4];
-    float v[4];
-} PaceKey;
+#include "game/types/PaceKey.h"
 
 const PaceKey Boomerang_LaunchAndTickStateMachine_rodata_80330794 = {
     { 0.0f, 25.0f, 40.0f, 60.0f },

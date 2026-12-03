@@ -28,7 +28,7 @@ typedef float Mtx[3][4];
 
 #include "game/types/GXChannel.h"
 
-#include "game/types/GateAnim.h"
+#include "game/types/clMapAnimManager.h"
 
 #include "game/types/FirePuff.h"
 
@@ -2169,7 +2169,7 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
     timer = 0;
     challenge = 0;
     DebugPrintf(" CreateMapEffect : clDNStartDino\n");
-    anim = new GateAnim;
+    anim = new clMapAnimManager;
     if (g_cupId >= 9) {
         challenge = 1;
         gate = new clNormal3D("DNA_startgate_challenge.dat", 0);

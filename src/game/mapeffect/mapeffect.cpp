@@ -446,28 +446,7 @@ struct clMoveTex : clMapEffectParts {
 
 }
 
-#define PART0(sym, size)                                                     \
-    struct P_##sym : clMapEffectParts {                                      \
-        char pad[size - 4];                                                  \
-        P_##sym();                                                           \
-    };
-#define PART1C(cls, size)                                                    \
-    struct cls : clMapEffectParts {                                          \
-        char pad[size - 4];                                                  \
-        cls(HSD_JObj *);                                                         \
-    };
-#define PART0C(cls, size)                                                    \
-    struct cls : clMapEffectParts {                                          \
-        char pad[size - 4];                                                  \
-        cls();                                                               \
-    };
-#define PART1(sym, size)                                                     \
-    struct P_##sym : clMapEffectParts {                                      \
-        char pad[size - 4];                                                  \
-        P_##sym(HSD_JObj *);                                                     \
-    };
-
-/* These two take the course model itself, not one of its joints. */
+/* The effect classes the factory creates. */
 #include "game/types/clRBShootingStar.h"
 #include "game/types/clRBBubble.h"
 #include "game/types/clRBSatellite.h"

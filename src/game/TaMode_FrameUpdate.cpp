@@ -216,9 +216,7 @@ namespace tadtor {
  * scene; the time-attack counterpart of ~clGameSingle (ghost kart, ghost
  * buffer and TA HUD instead of the AI and item HUD). */
 
-struct Deletable {
-    virtual ~Deletable();
-};
+#include "game/types/Deletable.h"
 
 struct CarObject {
     virtual void v0();
@@ -386,7 +384,7 @@ clGameTimeAttack::clGameTimeAttack() {
     ItemObjectManager_Init();
     CourseObjectManager_Init();
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
-    environment = new EnvironmentMgr;
+    environment = new CourseEnvironment;
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     TaMode_FrameUpdate_bss_806D13C8 = HSD_LObjLoadDesc(GetCourseDataPtr());
     camera = new clShadow(lbl_806D483C, lbl_806D4838, 0x200, 0x200, TaMode_FrameUpdate_bss_806D13C8);

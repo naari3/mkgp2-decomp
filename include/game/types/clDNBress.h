@@ -8,7 +8,7 @@
 
 struct HSD_JObj;
 struct clNormal3D;
-struct AnimCtrl;
+struct clMapAnimManager;
 
 struct clDNBress;
 PMF_TYPE(SpawnFn, clDNBress, void, ());
@@ -19,7 +19,7 @@ struct clDNBress : clMapEffectParts {
     clNormal3D *model;
     int type;
     unsigned char xc;
-    AnimCtrl *anim;
+    clMapAnimManager *anim;
     clNormal3D *x14;
     clNormal3D *fx;
     HSD_JObj *joint;

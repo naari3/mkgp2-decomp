@@ -1,15 +1,16 @@
 #ifndef GAME_TYPES_CLCGAMEDEMOMR_H
 #define GAME_TYPES_CLCGAMEDEMOMR_H
 
-#include "game/DemoKartScene.h"
-#include "game/types/clJobRunner.h"
+#include "game/types/clCGameDemo.h"
 
-struct clCGameDemo : clJobRunner {
-    clCGameDemo() {}
-    virtual int Update();
-    virtual void Draw();
-    virtual ~clCGameDemo() {}
-};
+struct clACamera;
+struct clNormal3D;
+struct DemoDriver;
+struct DemoTornado;
+struct HSD_JObj;
+typedef float Mtx[3][4];
+
+/* The MR challenge cup's opening demo (ChallengeDemoObj.cpp). */
 
 struct clCGameDemoMR : clCGameDemo {
     unsigned char first;
@@ -28,4 +29,4 @@ struct clCGameDemoMR : clCGameDemo {
     virtual ~clCGameDemoMR();
 };
 
-#endif
+#endif /* GAME_TYPES_CLCGAMEDEMOMR_H */

@@ -21,22 +21,7 @@ unsigned char RenderObj_UseItem(DemoDriver *driver, unsigned char a, unsigned ch
 void *DrawEffect_SpawnWithDescriptor(unsigned char type, const Vec *pos);
 }
 
-struct clCGameDemoDK : clCGameDemo {
-    unsigned char first;
-    float time;
-    clACamera *scene;
-    int drawHandle;
-    clNormal3D *normal;
-    clNormal3D *shells;
-    DemoDriver *driver;
-    DemoTornado *tornado;
-    Mtx matrix;
-    HSD_JObj *joint;
-    clCGameDemoDK();
-    virtual int Update();
-    virtual void Draw();
-    virtual ~clCGameDemoDK();
-};
+#include "game/types/clCGameDemoDK.h"
 
 static const float ChallengeDemoShell_rodata_803559CC[10] = {102.0f,120.0f,129.0f,151.0f,167.0f,170.0f,188.0f,210.0f,222.0f,228.0f};
 
@@ -104,7 +89,7 @@ clCGameDemoDK::~clCGameDemoDK() {
     delete scene;
     delete normal;
     delete shells;
-    VisualEffectHolder_Dtor(tornado, 1);
+    delete tornado;
     KartDriver_Dtor(driver, 1);
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();

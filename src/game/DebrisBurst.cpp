@@ -32,18 +32,12 @@ struct DebrisSpawn {
 
 #include "game/types/clNormal3D.h"
 
-struct SoundEmitter {
-    SoundEmitter();
-    virtual ~SoundEmitter();
-    virtual void Update();
-    virtual void Draw();
-    char pad04[0x2970];
-};
+#include "game/types/clLavaSplash.h"
 
 struct DebrisBurst {
     clNormal3D *model;
     DebrisGroup *groups;
-    SoundEmitter *sound;
+    clLavaSplash *splash;
     int randIdx;
 
     DebrisBurst();
@@ -57,7 +51,6 @@ void __assert(char *, int, char *);
 void Object_RenderJObjTree(void *, int);
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
-void Spawn__12clLavaSplashFffff(SoundEmitter *, float, float, float, float);
 void HSD_JObjSetFlags(HSD_JObj *, int);
 void MemoryManager_Free(void *);
 void MemoryManager_TimedFree(void *);
@@ -132,7 +125,7 @@ extern "C" {
 
 void DebrisBurst_Draw(DebrisBurst *self) {
     Object_RenderJObjTree(self->model, 7);
-    self->sound->Draw();
+    self->splash->Draw();
 }
 
 void DebrisBurst_Update(DebrisBurst *self) {
@@ -151,7 +144,7 @@ void DebrisBurst_Update(DebrisBurst *self) {
                     PSVECAdd(&pos, &self->groups[g].items[i].vel, &pos);
                     HSD_JObjSetTranslate(self->groups[g].items[i].jobj, &pos);
                     if (pos.y < -110.0f) {
-                        Spawn__12clLavaSplashFffff(self->sound, pos.x, pos.y, pos.z, 2.5f);
+                        self->splash->Spawn(pos.x, pos.y, pos.z, 2.5f);
                         HSD_JObjSetFlags(self->groups[g].items[i].jobj, 0x10);
                         self->groups[g].items[i].alive = 0;
                     }
@@ -159,7 +152,7 @@ void DebrisBurst_Update(DebrisBurst *self) {
             }
         }
     }
-    self->sound->Update();
+    self->splash->Update();
 }
 
 int DebrisBurst_TriggerNear(DebrisBurst *self, Vec3f *at, float radius) {
@@ -225,7 +218,7 @@ DebrisBurst *DebrisBurst_Destroy(DebrisBurst *self, short flag) {
         }
         MemoryManager_Free(self->groups);
         delete self->model;
-        delete self->sound;
+        delete self->splash;
         if (flag > 0) {
             MemoryManager_TimedFree(self);
         }
@@ -253,6 +246,6 @@ DebrisBurst::DebrisBurst() {
             HSD_JObjSetFlags(groups[g].items[i].jobj, 0x10);
         }
     }
-    sound = new SoundEmitter();
+    splash = new clLavaSplash();
     randIdx = 0;
 }

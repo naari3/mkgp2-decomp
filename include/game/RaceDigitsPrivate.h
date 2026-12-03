@@ -78,7 +78,7 @@ struct DigitHud : DigitHudBase {
     int state, mode;
     float offset,scale;
     VHolder<clFloatCounter> slide;
-    int field30;
+    int pad30;
     DigitList list;
     DigitOwner main, others[5];
     DigitHud(int,int);

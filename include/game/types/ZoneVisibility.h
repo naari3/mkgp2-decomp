@@ -1,9 +1,32 @@
 #ifndef GAME_TYPES_ZONEVISIBILITY_H
 #define GAME_TYPES_ZONEVISIBILITY_H
 
+#include "game/types/Vec3.h"
+
 struct HSD_JObj;
 struct Zone;
 struct clNormal3D;
+
+#ifdef __cplusplus
+struct ZoneVolume;
+struct ZoneDesc;
+
+/* One zone of a ZoneVisibility: a trigger volume and the part mask shown
+ * while the camera is in it; zones form a list (the inline members are
+ * defined in ZoneVisibility.cpp). */
+struct Zone {
+    Zone *next;
+    ZoneVolume *vol;
+    unsigned int mask;
+    int id;
+
+    Zone(const ZoneDesc *desc, int id);
+    ~Zone();
+    unsigned char Contains(Vec3 *pos);
+    void Append(Zone *zone);
+    unsigned int GetMask() const { return mask; }
+};
+#endif
 
 /* Which named parts of the course model are shown, by the zone the camera
  * is in (ZoneVisibility.cpp builds the zones from the course tables;

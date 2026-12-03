@@ -5,41 +5,7 @@
 #include "game/InputJumpMode.h"
 void *operator new(size_t);
 void operator delete(void *) throw();
-#include "game/types/clSceneInterface.h"
-struct MenuModeBase : clSceneInterface {
-    virtual void _key();
-    int cup, course, variant, round, startAnim, timer, itemCount, randomItem;
-    int role, modeFlag, items[3], character, kart, mode, roundIndex, cc, gate;
-    int jumpMode;
-    int selection;
-    MenuModeBase();
-    ~MenuModeBase();
-};
-struct MenuWidget {
-    char pad[0x3c]; float x, y;
-    MenuWidget(int);
-    void SetPosition(float a, float b) { x=a; y=b; }
-};
-struct MenuScene : MenuModeBase {
-    virtual void _key();
-    ~MenuScene();
-    int state, state2;
-    MenuWidget *widgets[3];
-    MenuScene();
-};
-struct GameModeBase {
-    void *vt;
-    GameModeBase();
-    ~GameModeBase();
-};
-#include "game/CreditHud.h"
-struct MenuMode : GameModeBase {
-    MenuMode();
-    MenuModeBase *scene;
-    int cup, course, variant, round, startAnim, timer, itemCount, randomItem;
-    int role, modeFlag, character, kart, menuId, mode, roundIndex, gate, selection;
-    CreditHud *display;
-};
+#include "game/types/MenuMode.h"
 extern "C" {
 extern int g_cupId, g_localPcbRole, g_characterId, g_gameMode, g_roundIndex;
 extern int g_ccClass, g_kartVariant, g_humanPlayerCount;

@@ -138,7 +138,7 @@ struct VSScene { unsigned char bytes[0x3084]; VSScene(void*); };
 #include "game/types/clCamera.h"
 #include "game/types/JyugemuFlag.h"
 #include "game/types/JyugemuReverseFlag.h"
-#include "game/types/InputManager.h"
+#include "game/types/CourseEnvironment.h"
 #include "game/types/FinalLapBanner.h"
 #include "game/types/AISystem.h"
 #include "game/types/RaceHud.h"
@@ -151,7 +151,7 @@ struct VSOwner {
     JyugemuFlag* flag;
     JyugemuReverseFlag* reverse;
     FinalLapBanner* finalLap;
-    InputManager* input;
+    CourseEnvironment* input;
     VSScene* scene;
     void* unseen1C;
     VSCamera* camera;
@@ -282,7 +282,7 @@ void VSMode_Init(void* self_)
     DMAChannelManager_Init();
     TransitionEffect_GetOrCreate();
     ProcessSystemTick("clScreenEffect::create()");
-    self->input = new InputManager;
+    self->input = new CourseEnvironment;
     ProcessSystemTick("OK clMap()");
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     VSMode_FrameUpdate_bss_806D12F8 = HSD_LObjLoadDesc(GetCourseDataPtr());

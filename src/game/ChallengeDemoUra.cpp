@@ -31,22 +31,7 @@ const char *ChallengeDemoUra_data_806CF528 = lbl_80356198;
 const char *ChallengeDemoUra_data_806CF52C = lbl_803561AC;
 }
 
-struct clCGameDemoRB : clCGameDemo {
-    unsigned char first;
-    float time;
-    clACamera *scene;
-    int drawHandle;
-    clNormal3D *normal;
-    clNormal3D *obj;
-    DemoDriver *driver;
-    DemoTornado *tornado;
-    Mtx matrix;
-    HSD_JObj *joint;
-    clCGameDemoRB();
-    virtual int Update();
-    virtual void Draw();
-    virtual ~clCGameDemoRB();
-};
+#include "game/types/clCGameDemoRB.h"
 
 static inline void SetupJointMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {
@@ -118,7 +103,7 @@ clCGameDemoRB::~clCGameDemoRB() {
     delete scene;
     delete normal;
     delete obj;
-    VisualEffectHolder_Dtor(tornado, 1);
+    delete tornado;
     KartDriver_Dtor(driver, 1);
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();

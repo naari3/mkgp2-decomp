@@ -45,6 +45,7 @@ struct DemoDriver : DemoDriverBase {
 struct DemoTornado {
     unsigned char opaque[0x154];
     DemoTornado(unsigned char a, DemoDriver *driver, float x, float y, int character, unsigned char b, float z);
+    ~DemoTornado(); /* VisualEffectHolder_Dtor */
 };
 
 struct DemoRoot {

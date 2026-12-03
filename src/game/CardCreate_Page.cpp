@@ -4154,10 +4154,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-struct CardRWStep {
-CardRWStepFn run;
-const char *name;
-};
 extern "C"{
 extern int g_printFontSent;
 extern const float lbl_806D2D44;

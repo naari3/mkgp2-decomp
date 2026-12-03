@@ -44,7 +44,7 @@ struct CarObject {
 #include "game/types/clShadow.h"
 #include "game/types/WeatherSystem.h"
 #include "game/types/LakituStart.h"
-struct CourseEnvironment { unsigned char opaque[0x37C]; CourseEnvironment(); ~CourseEnvironment(); };
+#include "game/types/CourseEnvironment.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/types/HUD.h"
 

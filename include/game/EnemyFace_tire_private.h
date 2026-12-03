@@ -5,21 +5,9 @@
 // Keep pool declarations in EnemyFace.cpp so string sizes exclude alignment.
 typedef float Mtx[3][4];
 
-struct TPLClut;
-struct TPLDescriptor {
-    void *image;
-    TPLClut *clut;
-};
-struct TPLPalette {
-    unsigned int version;
-    unsigned int count;
-    TPLDescriptor *descriptors;
-};
-
-union WGPipe {
-    float f32;
-    unsigned int u32;
-};
+#include "game/types/TPLDescriptor.h"
+#include "game/types/TPLPalette.h"
+#include "game/types/WGPipe.h"
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
 #include "game/types/TireSprite.h"
