@@ -4,12 +4,6 @@ game/CardCreate_Page.cpp (0x800668FC..0x80073E20) spans a boundary in 0x80067494
 game/JyugemuFlag.cpp (0x800806D4..0x80080B20) spans a boundary in 0x80080A14..0x80080A74 (Jyugemu_Flag_Ctor reads 0x806D3074, same value as 0x806D2FD0)
 game/JyugemuReverseFlag.cpp (0x80080B20..0x80081184) spans a boundary in 0x80080C10..0x80080C10 (Jyugemu_ReverseFlag_Tick reads 0x806D307C, same value as 0x806D3074)
 game/CardTaskManager_RenderOverlay.cpp (0x80089C58..0x8008C930) spans a boundary in 0x80089E6C..0x8008A4C8 (CardTaskWelcome_DrawStatus reads 0x806D3350, same value as 0x806D3280)
-game/DrawEffectKartFx.c (0x800B53BC..0x800C80C0) spans a boundary in 0x800C2788..0x800C27D4 (EffectVfx88_DustHelix_Tick reads 0x806D53E8, same value as 0x806D5208)
-game/DrawEffectKartFx.c (0x800B53BC..0x800C80C0) spans a boundary in 0x800C4C30..0x800C4C30 (Effect_HitFlash_Update reads 0x806D54B0, same value as 0x806D542C)
-game/DrawEffectKartFx.c (0x800B53BC..0x800C80C0) spans a boundary in 0x800C64A8..0x800C64A8 (Effect_KartJoint15_Res7B_Update reads 0x806D555C, same value as 0x806D54E8)
-game/DrawEffectCallbacks.c (0x800C80C0..0x800CE4C4) spans a boundary in 0x800C9BE8..0x800C9BE8 (DrawEffect_Cb_KartSparkleSpray_Tick reads 0x806D5658, same value as 0x806D5584)
-game/DrawEffectCallbacks.c (0x800C80C0..0x800CE4C4) spans a boundary in 0x800CABEC..0x800CABEC (DrawEffect_KartSpark_Update reads 0x806D56F8, same value as 0x806D5658)
-game/DrawEffectCallbacks.c (0x800C80C0..0x800CE4C4) spans a boundary in 0x800CC1DC..0x800CC1DC (Effect_DustScatter_Update reads 0x806D5770, same value as 0x806D571C)
 game/DbgMenu.cpp (0x800CE4C4..0x800D2BEC) spans a boundary in 0x800CE8B8..0x800CEC68 (DbgScene07_ScrEffTest_Ctor reads 0x806D5880, same value as 0x806D5790)
 game/ResourceTable_GetFlagsByte.c (0x801223E8..0x80122C0C) spans a boundary in 0x80122808..0x80122BB0 (NokoNokoChallenge_HandleBrakeInput reads 0x806D6E40, same value as 0x806D6E10)
 game/clCGameDK.cpp (0x801287F8..0x8012A5AC) spans a boundary in 0x801289B8..0x801289B8 (NokoNokoChallenge_Update reads 0x806D7058, same value as 0x806D7010)
@@ -48,4 +42,4 @@ game/SceneRoleTransitions.cpp (0x8024BE64..0x8024CFE8) spans a boundary in 0x802
 game/BattleContinueScene.cpp (0x8024E344..0x8024F400) spans a boundary in 0x8024E8A0..0x8024E9B0 (clRsContinueTaskBT_Select reads 0x806DC064, same value as 0x806DBFC8)
 dolphin/gx/GXTexture.c (0x80267DF0..0x80268DD8) spans a boundary in 0x80268260..0x802682A8 (GXInitTexObjLOD reads 0x806DC318, same value as 0x806DC2F8)
 musyx/runtime/synth_adsr.c (0x802AFE4C..0x802B060C) spans a boundary in 0x802AFEA4..0x802B0138 (adsrStartRelease reads 0x806DCA60, same value as 0x806DCA30)
-50 units span a boundary
+44 units span a boundary

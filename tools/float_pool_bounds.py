@@ -10,6 +10,8 @@ address used since the last boundary, that function starts a new TU.
   python3 -I tools/float_pool_bounds.py LO HI        # only inside a range
   python3 -I tools/float_pool_bounds.py --check      # units of splits.txt
                                                      # that span a boundary
+  python3 -I tools/float_pool_bounds.py --groups     # units that read the same
+                                                     # pool entry: one TU
 
 A boundary is reported as the range of addresses it can lie in: from the
 end of the last function that read the old pool to the function that
@@ -116,11 +118,60 @@ def units():
     return sorted(out)
 
 
+def groups(rd, fns, base, lo, hi):
+    """Units that read the same literal belong to one TU, and so does
+    everything between them.  Prints each such run of units."""
+    us = units()
+    starts = [u[0] for u in us]
+    import bisect
+    bs = [b[1] for b in boundaries(rd, fns, base)]
+    first, last, fa, la = {}, {}, {}, {}
+    for a, size, name in fns:
+        k = bisect.bisect_right(starts, a) - 1
+        if k < 0 or not (us[k][0] <= a < us[k][1]):
+            continue
+        for addr, n in refs_of(rd, base, a, size):
+            first.setdefault(addr, k)
+            fa.setdefault(addr, a)
+            last[addr] = k
+            la[addr] = a
+    # an entry whose readers lie on both sides of a boundary is not a literal
+    # (a named constant, or code that borrows another TU's pool): leave it out
+    spans, odd = [], 0
+    for addr in first:
+        if last[addr] == first[addr]:
+            continue
+        if bisect.bisect_right(bs, la[addr]) != bisect.bisect_right(bs, fa[addr]):
+            odd += 1
+            continue
+        spans.append((first[addr], last[addr]))
+    spans.sort()
+    merged = []
+    for s0, s1 in spans:
+        if merged and s0 <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], s1)
+        else:
+            merged.append([s0, s1])
+    n = total = 0
+    for s0, s1 in merged:
+        if not (lo <= us[s0][0] < hi):
+            continue
+        n += 1
+        total += s1 - s0 + 1
+        print('0x%08X..0x%08X  %d units' % (us[s0][0], us[s1][1], s1 - s0 + 1))
+        for k in range(s0, s1 + 1):
+            print('    0x%08X %s' % (us[k][0], us[k][2]))
+    print('%d groups, %d units; %d entries read across a boundary left out' % (n, total, odd))
+
+
 def main():
     rd, fns, base = load()
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     lo, hi = (int(args[0], 16), int(args[1], 16)) if len(args) == 2 else (0, 1 << 32)
     bs = [b for b in boundaries(rd, fns, base) if lo <= b[1] < hi]
+    if '--groups' in sys.argv:
+        groups(rd, fns, base, lo, hi)
+        return
     if '--check' in sys.argv:
         us = units()
         n = 0
