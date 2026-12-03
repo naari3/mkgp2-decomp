@@ -6,13 +6,13 @@ struct HSD_LObj;
 #include "game/types/CourseEnvironment.h"
 #include "game/types/CarObject.h"
 #include "game/types/PathManager.h"
-struct Scene163 { char opaque[0x3084]; Scene163(const char *); };
+#include "game/types/clCamera.h"
 #include "game/types/LakituStart.h"
 #include "game/types/JyugemuFlag.h"
 #include "game/types/JyugemuReverseFlag.h"
 #include "game/types/FinalLapBanner.h"
 #include "game/types/ObjCollChecker.h"
-struct AI163 { char opaque[0x4]; AI163(void *, void *, int); };
+#include "game/types/AISystem.h"
 #include "game/types/ItemSelect.h"
 struct DVDFile163 { char pad0[0x30]; unsigned int start, length; char pad38[4]; };
 struct DemoEntry163 { int character, cup, round, variant, reverse; const char *file; };
