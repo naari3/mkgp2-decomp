@@ -4713,7 +4713,7 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
-    "__ct__11SceneSpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__6SprResFPc": "TPLHolder_ctor",
     "Draw__8SprSceneFUiUiUifffffffff": "fn_80154FB0",
     "__ct__16SceneCacheNormalFPCci": "clNormal3D_Construct",

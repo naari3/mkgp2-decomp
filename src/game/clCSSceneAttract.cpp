@@ -1258,22 +1258,7 @@ public:
     clCSPartsSales(int a);
 };
 
-class SceneSprite {
-public:
-    char pad0[4];
-    int mode;
-    char pad8[4];
-    float x;
-    float y;
-    char pad14[8];
-    float z;
-    char pad20[0x10];
-    SceneSprite(int id, int a, int b);
-    void SetPos(float px, float py) {
-        x = px;
-        y = py;
-    }
-};
+#include "game/types/Sprite.h"
 
 
 struct NamCamTexture {
@@ -1379,12 +1364,12 @@ public:
         on = 0;
         credits = CreditMgr_GetCreditCount(0);
         if (lang == 0) {
-            sprite = new SceneSprite(0x138, 1, 0);
+            sprite = new Sprite(0x138, 1, 0);
         } else {
-            sprite = new SceneSprite(0x107, 1, 0);
+            sprite = new Sprite(0x107, 1, 0);
         }
         if (sprite != 0) {
-            sprite->mode = 1;
+            sprite->layer = 1;
             SpriteAnim_SeekEnd(sprite);
         }
         Update();
@@ -1397,7 +1382,7 @@ public:
     int duration;
     unsigned char on;
     int credits;
-    SceneSprite *sprite;
+    Sprite *sprite;
 };
 
 class NamCamC {
@@ -1444,8 +1429,8 @@ public:
     float alpha;
     int mode;
     unsigned char logo;
-    SceneSprite *sprA;
-    SceneSprite *sprB;
+    Sprite *sprA;
+    Sprite *sprB;
     float width;
 };
 
@@ -1458,7 +1443,7 @@ public:
     virtual unsigned char IsDone();
     clCSPartsRogo2(int which, int state);
     unsigned char done;
-    SceneSprite *sprite;
+    Sprite *sprite;
     TextManager *text;
     int state;
     int timer;
@@ -3434,7 +3419,7 @@ void clCSPartsSales2::Update() {
             }
             if (this->sprites[idx] == 0) {
                 if (g_salesSpriteIds[idx] != -1) {
-                    this->sprites[idx] = new SceneSprite(g_salesSpriteIds[idx], 1, 0);
+                    this->sprites[idx] = new Sprite(g_salesSpriteIds[idx], 1, 0);
                     this->spriteOn[idx] = 1;
                 }
             }
@@ -3850,7 +3835,7 @@ extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg) 
     case 8:
         if (self->sprites[arg] == 0) {
             if (g_salesSpriteIds[arg] != -1) {
-                self->sprites[arg] = new SceneSprite(g_salesSpriteIds[arg], 1, 0);
+                self->sprites[arg] = new Sprite(g_salesSpriteIds[arg], 1, 0);
                 self->spriteOn[arg] = 1;
             }
         }
@@ -3899,9 +3884,9 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
     SpriteHandle_ResetAll();
     done = 0;
     sprite = 0;
-    sprite = new SceneSprite(ids.id[which], 1, 0);
+    sprite = new Sprite(ids.id[which], 1, 0);
     if (sprite != 0) {
-        sprite->mode = 7;
+        sprite->layer = 7;
     }
     if (sprite == 0) {
         done = 1;
@@ -4012,15 +3997,15 @@ clCSPartsNamcam2::clCSPartsNamcam2() {
         logo = 1;
         cam = 0;
     }
-    sprA = new SceneSprite(0x1AE, 1, 0);
+    sprA = new Sprite(0x1AE, 1, 0);
     if (sprA != 0) {
         sprA->SetPos(320.0f, 137.0f);
     }
     if (Backup_GetRegion() == 0) {
-        sprB = new SceneSprite(0x13D, 1, 0);
+        sprB = new Sprite(0x13D, 1, 0);
         width = 450.0f;
     } else {
-        sprB = new SceneSprite(0x10B, 1, 0);
+        sprB = new Sprite(0x10B, 1, 0);
         width = 790.0f;
     }
 }
@@ -4056,7 +4041,7 @@ void clCSPartsNamcam2::Update() {
             float ofs = 0.0f;
             float left = 640.0f + self->width - self->scroll - self->width;
             self->sprB->SetPos(left + ofs, 409.0f);
-            self->sprB->z = ofs;
+            self->sprB->rot = ofs;
         }
         Sprite_AdvanceAnim(self->sprB, 0.0165f);
         SpriteAnim_Draw(self->sprB);
