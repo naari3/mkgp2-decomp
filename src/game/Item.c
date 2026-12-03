@@ -1530,8 +1530,8 @@ struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D;
 struct TireFX;
-typedef struct KartDriver_p16 KartDriver_p16;
-struct KartDriver_p16 {
+typedef struct KartDriver KartDriver;
+struct KartDriver {
 struct Normal3D *model;
 struct Normal3D *lodMid;
 struct Normal3D *lodFar;
@@ -1645,14 +1645,14 @@ struct KartHelper *helper380;
 extern "C"{
 int ItemAlias_DestToSource(int, int);
 unsigned char ItemAliasTable_LookupSlotIndex(unsigned char);
-void ItemObject_DispatchVtable1C_IfBoundedItem(KartDriver_p16 *kart, int id, int arg) {
+void ItemObject_DispatchVtable1C_IfBoundedItem(KartDriver *kart, int id, int arg) {
 if (kart != 0 && id != -1) {
 if (ItemAliasTable_LookupSlotIndex(ItemAlias_DestToSource(id, 0)) < 0x44) {
 kart->itemBehavior->Dispatch(id, arg);
 }
 }
 }
-int ItemObject_DispatchVtable18_GetState(KartDriver_p16 *kart) {
+int ItemObject_DispatchVtable18_GetState(KartDriver *kart) {
 if (kart != 0) {
 return kart->itemBehavior->GetState();
 }
@@ -1889,118 +1889,6 @@ struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D;
 struct TireFX;
-typedef struct KartDriver_p21 KartDriver_p21;
-struct KartDriver_p21 {
-struct Normal3D *model;
-struct Normal3D *lodMid;
-struct Normal3D *lodFar;
-struct Normal3D *driver;
-struct Normal3D *animation;
-struct Normal3D *other;
-struct Normal3D *obj18;
-struct Normal3D *accessory;
-struct Normal3D *extra;
-struct Normal3D *parts[49];
-struct HSD_JObj *wheel[4];
-void *ground[4];
-void *joint108;
-void *engine;
-void *body;
-void *mufflerL;
-void *mufflerR;
-void *handNull;
-void *teresa;
-void *info;
-void *head;
-void *a12C;
-void *handGoo;
-void *handPa;
-void *a138;
-void *joint13C;
-void *joint140;
-void *joint144;
-void *joint148;
-void *joint14C;
-void *extraEnabled;
-void *joint154;
-void *joint158;
-void *joint15C;
-void *joint160;
-struct HSD_JObj *joint164;
-struct HSD_JObj *joint_168;
-struct HSD_JObj *joint16C;
-float baseRotZ;
-unsigned char showAccessory;
-unsigned char pad_175[0x3];
-int a178;
-void *matrixSource;
-unsigned char pad_180[0x30];
-int gapToNext;
-int gapToLeader;
-int wallHitTimer;
-int humanRank;
-unsigned char pad_1C0[0x20];
-float a1E0;
-unsigned char pad_1E4[0x4];
-int visible;
-unsigned char pad_1EC[0x4];
-long currentState;
-int slot;
-int chara;
-unsigned char pad_1FC[0x8];
-unsigned char flag204;
-unsigned char pad_205[0x13];
-int contextSlot;
-unsigned char pad_21C[0x10];
-int a22C;
-unsigned char pad_230[0x8];
-int visible_238;
-int airState;
-int lap;
-unsigned char pad_244[0x4];
-void *raceSlot;
-int a24C;
-unsigned char pad_250[0x40];
-int itemResult;
-unsigned char pad_294[0x8];
-struct Accessory *driver_29C;
-unsigned char pad_2A0[0x10];
-unsigned char a2B0;
-unsigned char noItems;
-unsigned char pad_2B2[0x6];
-unsigned char goalReached;
-unsigned char pad_2B9[0x7];
-long currentItemId;
-unsigned char pad_2C4[0x8];
-int coins;
-unsigned char forceDraw;
-unsigned char pad_2D1[0xB];
-void *seSlots[10];
-struct ItemEffectBus *itemBus;
-struct ItemBehavior *itemBehavior;
-struct TireFX *tireFX;
-unsigned char pad_310[0x8];
-float a318;
-float a31C;
-float a320;
-float a324;
-float a328;
-struct EffectState *a32C;
-unsigned char pad_330[0x8];
-float velocity[3];
-struct DriverTail *tail;
-unsigned char chargeIconPending;
-unsigned char pad_349[0x13];
-struct KartHelper *helper35C;
-struct KartHelper *helper360;
-void *itemSelect;
-unsigned char a368;
-unsigned char pad_369[0xB];
-int a374;
-struct KartHelper *helper378;
-unsigned char pad_37C[0x4];
-struct KartHelper *helper380;
-};
 typedef struct ItemWorkCommon ItemWorkCommon;
 struct ItemWorkCommon {
 union {
@@ -2043,7 +1931,7 @@ unsigned char *fx;
 unsigned char pad_050[0xC];
 unsigned char *child;
 unsigned char pad_060[0x1C];
-KartDriver_p21 *homing;
+KartDriver *homing;
 unsigned char pad_080[0x4];
 int contactSlot;
 signed char contactState;
@@ -2052,8 +1940,8 @@ unsigned int hitCooldown;
 signed char active;
 unsigned char pad_091[0x3];
 void *owner;
-KartDriver_p21 *driver;
-KartDriver_p21 *target;
+KartDriver *driver;
+KartDriver *target;
 signed char launch;
 unsigned char pad_0A1[0x3];
 Vec dir;
@@ -2069,7 +1957,7 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float sc
 extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void SpriteSlot_TickAnim(void *slot);
 extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], void *slot, const unsigned char *name);
-static inline float Gabyou_HandHeight(KartDriver_p21 *kart)
+static inline float Gabyou_HandHeight(KartDriver *kart)
 {
 switch ((unsigned int)kart->chara) {
 case 0:
@@ -2101,7 +1989,7 @@ return 0.5f;
 }
 return 0.0f;
 }
-static inline float Gabyou_ClassScale(KartDriver_p21 *kart)
+static inline float Gabyou_ClassScale(KartDriver *kart)
 {
 switch ((unsigned int)kart->chara) {
 case 0:
@@ -2133,7 +2021,7 @@ return 1.0f;
 }
 return 0.0f;
 }
-void GabyouItem_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject_p21 *item, KartDriver_p21 *kart)
+void GabyouItem_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject_p21 *item, KartDriver *kart)
 {
 unsigned char *base = GabyouItem_BuildOrUpdateAttachTransform_rodata_8032D9C8;
 float m[4][4];
@@ -2303,120 +2191,8 @@ struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D;
 struct TireFX;
-typedef struct KartDriver_p24 KartDriver_p24;
-struct KartDriver_p24 {
-struct Normal3D *model;
-struct Normal3D *lodMid;
-struct Normal3D *lodFar;
-struct Normal3D *driver;
-struct Normal3D *animation;
-struct Normal3D *other;
-struct Normal3D *obj18;
-struct Normal3D *accessory;
-struct Normal3D *extra;
-struct Normal3D *parts[49];
-struct HSD_JObj *wheel[4];
-void *ground[4];
-void *joint108;
-void *engine;
-void *body;
-void *mufflerL;
-void *mufflerR;
-void *handNull;
-void *teresa;
-void *info;
-void *head;
-void *a12C;
-void *handGoo;
-void *handPa;
-void *a138;
-void *joint13C;
-void *joint140;
-void *joint144;
-void *joint148;
-void *joint14C;
-void *extraEnabled;
-void *joint154;
-void *joint158;
-void *joint15C;
-void *joint160;
-struct HSD_JObj *joint164;
-struct HSD_JObj *joint_168;
-struct HSD_JObj *joint16C;
-float baseRotZ;
-unsigned char showAccessory;
-unsigned char pad_175[0x3];
-int a178;
-void *matrixSource;
-unsigned char pad_180[0x30];
-int gapToNext;
-int gapToLeader;
-int wallHitTimer;
-int humanRank;
-unsigned char pad_1C0[0x20];
-float a1E0;
-unsigned char pad_1E4[0x4];
-int visible;
-unsigned char pad_1EC[0x4];
-long currentState;
-int slot;
-int chara;
-unsigned char pad_1FC[0x8];
-unsigned char flag204;
-unsigned char pad_205[0x13];
-int contextSlot;
-unsigned char pad_21C[0x10];
-int a22C;
-unsigned char pad_230[0x8];
-int visible_238;
-int airState;
-int lap;
-unsigned char pad_244[0x4];
-void *raceSlot;
-int a24C;
-unsigned char pad_250[0x40];
-int itemResult;
-unsigned char pad_294[0x8];
-struct Accessory *driver_29C;
-unsigned char pad_2A0[0x10];
-unsigned char a2B0;
-unsigned char noItems;
-unsigned char pad_2B2[0x6];
-unsigned char goalReached;
-unsigned char pad_2B9[0x7];
-long currentItemId;
-unsigned char pad_2C4[0x8];
-int coins;
-unsigned char forceDraw;
-unsigned char pad_2D1[0xB];
-void *seSlots[10];
-struct ItemEffectBus *itemBus;
-struct ItemBehavior *itemBehavior;
-struct TireFX *tireFX;
-unsigned char pad_310[0x8];
-float a318;
-float a31C;
-float a320;
-float a324;
-float a328;
-struct EffectState *a32C;
-unsigned char pad_330[0x8];
-float velocity[3];
-struct DriverTail *tail;
-unsigned char chargeIconPending;
-unsigned char pad_349[0x13];
-struct KartHelper *helper35C;
-struct KartHelper *helper360;
-void *itemSelect;
-unsigned char a368;
-unsigned char pad_369[0xB];
-int a374;
-struct KartHelper *helper378;
-unsigned char pad_37C[0x4];
-struct KartHelper *helper380;
-};
 extern unsigned char g_finalLapCoinJumpEnabled;
-int FinalLapCoinJump_CheckActiveForObject(KartDriver_p24 *object)
+int FinalLapCoinJump_CheckActiveForObject(KartDriver *object)
 {
 int active;
 if (object == 0) {

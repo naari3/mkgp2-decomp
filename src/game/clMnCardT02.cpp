@@ -171,7 +171,7 @@ void clMnCardT02::Eject() {
         break;
     case 2:
         this->fader.p->Step();
-        if (input->Pressed(lbl_806DA860) || this->fader.p->b >= this->fader.p->a) {
+        if (input->Pressed(lbl_806DA860) || this->fader.p->frame >= this->fader.p->duration) {
             MsgPopup_Close();
             this->subState = 3;
         }
@@ -227,7 +227,7 @@ void clMnCardT02::Save() {
         break;
     case 6:
         this->fader.p->Step();
-        if (input->Pressed(lbl_806DA860) || this->fader.p->b >= this->fader.p->a) {
+        if (input->Pressed(lbl_806DA860) || this->fader.p->frame >= this->fader.p->duration) {
             MsgPopup_Close();
             this->subState = 7;
         }
@@ -280,7 +280,7 @@ void clMnCardT02::Update() {
         if (input->Pressed(lbl_806DA860)) { CardMode *mode = PcbLink_GetInstance(); mode->light = 0; }
         else { CardMode *mode = PcbLink_GetInstance(); mode->light = 1; }
         this->fader.p->Step();
-        if (this->fader.p->b >= this->fader.p->a || input->Pressed(lbl_806DA860)) {
+        if (this->fader.p->frame >= this->fader.p->duration || input->Pressed(lbl_806DA860)) {
             if (Sci2Card_GetReceiptTestFlag()) {
                 MsgPopup_Open(10);
                 TweenI_Set(this->fader.p, 0, lbl_806D19C8, (short)lbl_806D19C8);
@@ -297,7 +297,7 @@ void clMnCardT02::Update() {
         else { CardMode *mode = PcbLink_GetInstance(); mode->light = 1; }
         this->fader.p->Step();
         if (this->waitTimer != 0) --this->waitTimer;
-        else if (this->fader.p->b >= this->fader.p->a || input->Pressed(lbl_806DA860)) {
+        else if (this->fader.p->frame >= this->fader.p->duration || input->Pressed(lbl_806DA860)) {
             MsgPopup_Close();
             PlayerData_ResetForFlow();
             clMnSetting_Destroy();
@@ -322,7 +322,7 @@ void clMnCardT02::Update() {
         break;
     case 4:
         this->fader.p->Step();
-        if (this->fader.p->b >= this->fader.p->a) {
+        if (this->fader.p->frame >= this->fader.p->duration) {
             int coins = CreditMgr_GetCoinCount(0, -1);
             if (this->coins != coins) this->timer = 1201;
             this->coins = coins;
@@ -336,7 +336,7 @@ void clMnCardT02::Update() {
     case 6:
         YesNo_SetChoice(0);
         this->fader.p->Step();
-        if (this->fader.p->b >= this->fader.p->a) {
+        if (this->fader.p->frame >= this->fader.p->duration) {
             this->cursor = 0;
             UiSE_Decide2();
             this->state = this->kind;
@@ -345,7 +345,7 @@ void clMnCardT02::Update() {
     case 7:
         YesNo_SetChoice(1);
         this->fader.p->Step();
-        if (this->fader.p->b >= this->fader.p->a) {
+        if (this->fader.p->frame >= this->fader.p->duration) {
             this->cursor = 1;
             UiSE_Decide2();
             this->state = this->kind;

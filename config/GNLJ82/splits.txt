@@ -6616,7 +6616,7 @@ game/NokoNoko.c:
 	extabindex  start:0x80026DB0 end:0x80026DBC
 	.text       start:0x80188D0C end:0x80188DA8
 
-game/nokonoko/fn_80188DA8.c:
+game/nokonoko/NokoNoko_Shutdown.c:
 	extab       start:0x80011D4C end:0x80011D54
 	extabindex  start:0x80026DBC end:0x80026DC8
 	.text       start:0x80188DA8 end:0x80188E9C
@@ -6636,7 +6636,7 @@ game/bbox/BBox_EnsureChild.cpp:
 	extabindex  start:0x80026DEC end:0x80026DF8
 	.text       start:0x80189808 end:0x80189950
 
-game/nokonoko/fn_80189950.c:
+game/nokonoko/BBox_FreeEntries.c:
 	extab       start:0x80011DD4 end:0x80011DDC
 	extabindex  start:0x80026DF8 end:0x80026E04
 	.text       start:0x80189950 end:0x801899B8

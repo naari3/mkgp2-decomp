@@ -105,52 +105,7 @@ void MnTaskManager_KillAll(FlowSceneList *list);
 }
 
 
-struct clCounterInterface {
-    virtual ~clCounterInterface();
-    short a;
-    short b;
-    clCounterInterface() : a(0), b(0) {}
-    void Step() {
-        b++;
-        short lim = a;
-        if (b >= lim) {
-            b = lim;
-        }
-    }
-    bool Done() { return b >= a; }
-};
-
-extern "C" const float lbl_806DA880;
-
-
-struct clFloatCounter : clCounterInterface {
-    float x;
-    float y;
-    float z;
-    clFloatCounter(float v) : x(v), y(v), z(v) {}
-#ifdef GAME_FLOWFADERF_DEFAULT_CTOR_OUT_OF_LINE
-    clFloatCounter();
-#else
-    clFloatCounter() : x(lbl_806DA880), y(lbl_806DA880), z(lbl_806DA880) {}
-#endif
-    virtual void _key2();
-    float Value();                       
-    void Set(float from, float to, short dur); 
-};
-
-struct clIntCounter : clCounterInterface {
-    int x;
-    int y;
-    int z;
-#ifdef GAME_FLOWFADERI_CTOR_OUT_OF_LINE
-    clIntCounter();                        
-#else
-    clIntCounter() : x(0), y(0), z(0) {}
-#endif
-    virtual void _key2();
-    int Value();                         
-    void Set(int from, int to, short dur); 
-};
+#include "game/types/clCounters.h"
 
 #include "game/types/ResCtrl.h"
 

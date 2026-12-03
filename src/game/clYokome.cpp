@@ -195,14 +195,14 @@ void clFloatCntSchedule::Append(int dur, float to) {
 void TweenI::Set(int f, int t, short d) {
     from = f;
     to = t;
-    a = d;
-    b = 0;
+    duration = d;
+    frame = 0;
     rate = ((t - f) << 16) / d;
 }
 
 extern "C" int TweenI_GetValue(TweenI *self) {
-    short n = self->a;
-    short t = self->b;
+    short n = self->duration;
+    short t = self->frame;
     int result;
 
     if (t <= 0) {
@@ -221,14 +221,14 @@ extern "C" int TweenI_GetValue(TweenI *self) {
 void Tween::Set(float f, float t, short d) {
     from = f;
     to = t;
-    a = d;
-    b = 0;
+    duration = d;
+    frame = 0;
     rate = (lbl_806DABD8 * (t - f)) / d;
 }
 
 extern "C" float Tween_GetValue(const clFloatCounter *self) {
-    int t = self->b;
-    int n = self->a;
+    int t = self->frame;
+    int n = self->duration;
     float value;
     if ((short)t <= 0) {
         value = self->x;

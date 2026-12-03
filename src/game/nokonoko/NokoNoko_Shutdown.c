@@ -12,7 +12,7 @@ extern unsigned int OSGetTick(void);
 extern void MemoryManager_TimedFree(void *p);
 extern void Object_DtorWithGXSync(void *obj, int flag);
 
-void fn_80188DA8(void) {
+void NokoNoko_Shutdown(void) {
     int i;
     unsigned int t;
     if (g_nokonokoEnable) {
