@@ -69,8 +69,13 @@ def without_extab(dump):
             continue
         out.append(re.sub(rb'@\d+', b'@', line))
     # symbol and section tables: order and count change with the tables
-    body = [l for l in out if not re.match(rb'^[0-9a-f]{8} [lgw ]|^\s+\d+ \.|^\s+CONTENTS|^\s+ALLOC', l)]
-    return b'\n'.join(body)
+    sym = rb'^[0-9a-f]{8} [lgw ]'
+    body = [l for l in out if not re.match(sym + rb'|^\s+\d+ \.|^\s+CONTENTS|^\s+ALLOC', l)]
+    # the symbols still count (a function that stops being emitted or changes
+    # scope breaks the link), in any order and without the compiler's own
+    # numbered ones
+    symbols = sorted(l for l in out if re.match(sym, l) and b'@' not in l and b' df ' not in l)
+    return b'\n'.join(body + symbols)
 
 
 def compile_cmd(src):

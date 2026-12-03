@@ -1910,6 +1910,13 @@ piece of the port's C++ ABI bridge) and from typed members.
     four lines, all in auto_ONKARTHIT_block.c; the other units lose
     their records without the pragma and do not link the same. Not run
     on the C++ files (lane 1's side).
+    Second pass with every pragma kind over 516 C files: six more
+    exceptions lines in the same unit. Its other proposals were not
+    taken: in SDK sources and clGame.c they leave `push` without `pop`
+    or widen a setting to the next function, and the one in
+    sysdolphin/baselib/class.c does not link to the same main.dol. The
+    comparison has to keep the symbol table (a first version without it
+    proposed a removal that dropped AnimStatePool_Free).
   - Tried without a match (12-03), all kept as they are:
     - dlistutil fn_80184928 ShiftWindow: every spelling of
       `head->x = head[1].x` (inline or in the body, any definition of
