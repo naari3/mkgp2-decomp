@@ -1355,7 +1355,7 @@ return id;
 }
 
 /* ==== game/sprite/fn_801A1828.c (0x801a1828) ==== */
-typedef struct Vec3 { float x, y, z; } Vec3;
+#include "game/types/Vec3.h"
 typedef struct KartInfo {
 unsigned char pad0[0x10];
 unsigned long long flags;
