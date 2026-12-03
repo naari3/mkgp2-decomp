@@ -496,87 +496,6 @@ void clFlowRound_Draw(clFlowRound *self) {
 }
 /* clFlowRound_Update (0x801C9EAC). The __vt__9clCGameKP reaches it by rename; it works on
  * its own field view of the object. */
-namespace upd {
-
-struct ResCtrl {
-    void Show(float px, float py, float pz) {
-        flag = 1;
-        x = px;
-        y = py;
-        z = pz;
-    }
-    void SetColor(unsigned int c) {
-        colors[0] = c;
-        colors[1] = c;
-        colors[2] = c;
-        colors[3] = c;
-    }
-    int resId;
-    int pad_4, mode, pad_c;
-    unsigned char flag, pad11[3];
-    float x, y, z, width, height, rotation, scaleX, scaleY;
-    unsigned int colors[4];
-    unsigned char flipX;
-    unsigned char flipY;
-    char pad46[2];
-    int tail[4];
-};
-
-struct Sprite {
-    char pad0[0xC];
-    float x;
-    float y;
-    float sx;
-    float sy;
-    float rot;
-    float alpha;
-};
-
-struct RoundSlot {
-    int mode;
-    int state;
-    int step;
-    int count;
-    Sprite *spr;
-};
-
-struct SprFlag {
-    Sprite *spr;
-    unsigned char visible;
-    unsigned char x5;
-    int x8;
-};
-
-struct clFlowRound {
-    void *vtbl;
-    int round;
-    int unlocked;
-    char padC[0x1C - 0xC];
-    int phase;           /* 0x1C */
-    unsigned char nextPhase; /* 0x20: advance the phase next frame */
-    int phaseTimer;      /* 0x24: frames in this phase */
-    Sprite *spr28;
-    RoundSlot slots[4];
-    int nextScene;
-    int titleState;
-    int titleIndex;
-    Sprite *spr88;
-    unsigned char timerOn;
-    float timeLeft;
-    ResCtrl layer94;
-    Sprite *sprEC;
-    Sprite *sprF0;
-    ResCtrl layerF4;
-    unsigned char mode;
-    float alpha150;
-    float alpha154;
-    float alpha158;
-    Sprite *spr15C;
-    Sprite *spr160;
-    unsigned char show164;
-    unsigned char show165;
-    SprFlag *flag168;
-};
 
 extern "C" {
 void *Alloc(unsigned long size);
@@ -621,15 +540,6 @@ extern const float lbl_806D9D94;
 }
 
 
-static inline InputState *input_state(void) {
-    InputState *state = (InputState *)g_pInputState;
-
-    if (state == 0) {
-        return 0;
-    }
-    return state;
-}
-
 
 static inline void SetPos(Sprite *spr, float x, float y) {
     spr->x = x;
@@ -637,8 +547,8 @@ static inline void SetPos(Sprite *spr, float x, float y) {
 }
 
 static inline void SetScale(Sprite *spr, float x, float y) {
-    spr->sx = x;
-    spr->sy = y;
+    spr->scaleX = x;
+    spr->scaleY = y;
 }
 
 static inline void PlaceArrows(clFlowRound *self) {
@@ -931,12 +841,12 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
     ndy = -lbl_806D9D24;
     for (int j = 0; j < 4; j++) {
         if (self->slots[j].spr != 0 && Sprite_AdvanceAnim(self->slots[j].spr, lbl_806D9D18) != 1) {
-            switch (self->slots[j].mode) {
+            switch (self->slots[j].state) {
             case 1:
                 if (self->slots[j].step == 0) {
-                    self->slots[j].count++;
-                    self->slots[j].spr->x = (lbl_806D9D1C + g_roundTilePos[j].x) - (lbl_806D9D1C * (float)self->slots[j].count) / lbl_806D9D20;
-                    if (self->slots[j].count >= 12) {
+                    self->slots[j].frame++;
+                    self->slots[j].spr->x = (lbl_806D9D1C + g_roundTilePos[j].x) - (lbl_806D9D1C * (float)self->slots[j].frame) / lbl_806D9D20;
+                    if (self->slots[j].frame >= 12) {
                         self->slots[j].step++;
                         SpriteAnim_SetFlag(self->slots[j].spr, 1);
                     }
@@ -946,7 +856,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
                 pos = &g_roundTilePos[j];
                 dy = lbl_806D9D24;
                 res = &s_roundRes[g_cupRoundResRow[g_cupId]][j];
-                anim = s_roundAnim[self->slots[j].state];
+                anim = s_roundAnim[self->slots[j].variant];
                 if (j == 2 || j == 4) {
                     dy = ndy;
                 }
@@ -955,7 +865,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
                 } else {
                     Sprite_SetupAnim(self->slots[j].spr, anim, 0, 0);
                 }
-                switch (self->slots[j].state) {
+                switch (self->slots[j].variant) {
                 case 0:
                     Sprite_SetAnimParam(self->slots[j].spr, 0x1951, pos->id0);
                     Sprite_SetAnimParam(self->slots[j].spr, 0x19B0, res->b);
@@ -979,7 +889,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
             case 3:
             case 6:
                 Sprite_Destroy(self->slots[j].spr, 1);
-                self->slots[j].mode = 0;
+                self->slots[j].state = 0;
                 self->slots[j].spr = 0;
                 break;
             }
@@ -999,7 +909,6 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
     return -1;
 }
 
-}
 extern "C" {
 }
 #pragma defer_codegen reset
