@@ -542,10 +542,7 @@ extern "C" void *g_rankLog;
 template <class T> inline teSingleton<T>::teSingleton() { g_rankLog = this; }
 template <> teSingleton<clRankLog>::~teSingleton();
 
-class clRankLog : public teSingleton<clRankLog> {
-public:
-    virtual ~clRankLog();
-};
+#include "game/types/clRankLog.h"
 
 static inline clRankLog *tracker(void)
 {

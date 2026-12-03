@@ -867,7 +867,7 @@ void SprSlot_ClearAll(void) {
 }
 
 extern int g_spriteSystemInited;
-extern int lbl_806D16EC;
+extern int g_spriteAnimDataRefCount;
 extern void ReleaseResource(short id);
 extern void MemoryManager_Free(void *p);
 
@@ -886,7 +886,7 @@ int SpriteAnimData_Free(SpriteAnimData *d) {
     }
     ReleaseParams(d);
     MemoryManager_Free(d);
-    if (--lbl_806D16EC == 0) {
+    if (--g_spriteAnimDataRefCount == 0) {
         int i;
         for (i = 0; i < 200; i++) {
             if (g_sprSlotHandles[i] != -1) {
@@ -959,12 +959,12 @@ static inline void PreloadParams(SpriteAnimData *d) {
 
 SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, short *params) {
     SpriteAnimData *d;
-    if (lbl_806D16EC == 0) {
+    if (g_spriteAnimDataRefCount == 0) {
         int i;
         for (i = 0; i < 200; i++) g_sprSlotHandles[i] = -1;
         g_sprSlotCount = 0;
     }
-    lbl_806D16EC++;
+    g_spriteAnimDataRefCount++;
     if (name == 0) return 0;
     d = DVDFile_LoadSync(name);
     SprFile_Relocate(d, params);

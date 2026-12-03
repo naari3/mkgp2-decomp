@@ -221,7 +221,7 @@ AIPosition previous;
 float matrix[12];
 void *path;
 int pathId, kartId, characterId, arg7;
-float f8c, f90;
+float maxSpeed, minSpeed;
 unsigned char flag94;
 int f98, f9c, fa0;
 float fa4;
@@ -420,8 +420,8 @@ int lap;
 extern int g_cupId, g_roundIndex, g_totalLaps;
 extern const float lbl_806DA3E0, lbl_806DA3E4;
 extern void *GetEnemyParam(void);
-extern float GetBaseSpeedMax(void *, int, int);
 extern float GetBaseSpeedMin(void *, int, int);
+extern float GetBaseSpeedMax(void *, int, int);
 extern float *EnemyParam_GetKartSpeedScales(void);
 extern void KartController_SetTargetSpeed(void *, float, float);
 extern AISpeedRender *KartController_GetRenderObj(void *);
@@ -429,17 +429,17 @@ extern AISpeedRender *CarObject_GetRenderObj(void *);
 extern int AI_GetLapDifference(void *);
 extern float AI_CalcDistanceSpeedBonus(int, int, int);
 extern float AI_CalcLapSpeedBonus(int, int, int, int);
-static inline void SetSpeed(void *ctrl, float max, float min) {
-KartController_SetTargetSpeed(ctrl, lbl_806DA3E0 * (lbl_806DA3E4 * max), lbl_806DA3E0 * (lbl_806DA3E4 * min));
+static inline void SetSpeed(void *ctrl, float min, float max) {
+KartController_SetTargetSpeed(ctrl, lbl_806DA3E0 * (lbl_806DA3E4 * min), lbl_806DA3E0 * (lbl_806DA3E4 * max));
 }
 static inline void SetInitialSpeed(int kart) {
 void *ctrl = Read_U32[kart];
 int cup = g_cupId;
 int round = g_roundIndex;
-float max = GetBaseSpeedMax(GetEnemyParam(), cup, round);
 float min = GetBaseSpeedMin(GetEnemyParam(), cup, round);
+float max = GetBaseSpeedMax(GetEnemyParam(), cup, round);
 float scale = EnemyParam_GetKartSpeedScales()[kart];
-SetSpeed(ctrl, max * scale, min * scale);
+SetSpeed(ctrl, min * scale, max * scale);
 }
 static inline float LapBonus(void *ctrl, int kart) {
 int rank = KartController_GetRenderObj(ctrl)->rank;
@@ -925,19 +925,19 @@ extern GPSpeedParams *GetKartTuningGPSpeedParams(void *, int, int, int);
 extern int abs(int);
 extern float AI_CalcItemSpeedBonus_p9(void *, int, float, float);
 extern void AI_UpdateItemUseLogic_p9(void *, int);
-static inline void GPSetSpeed(void *ctrl, float max, float min) {
-KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * max), 10.0f * (1000.0f * min));
+static inline void GPSetSpeed(void *ctrl, float min, float max) {
+KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * min), 10.0f * (1000.0f * max));
 }
 static inline void GPInitialSpeed(int kart) {
 void *ctrl = Read_U32[kart];
 int cup = g_cupId;
 int round = g_roundIndex;
-float max = GetBaseSpeedMax(GetEnemyParam(), cup, round);
 float min = GetBaseSpeedMin(GetEnemyParam(), cup, round);
+float max = GetBaseSpeedMax(GetEnemyParam(), cup, round);
 float scale = EnemyParam_GetKartSpeedScales()[kart];
-max *= scale;
 min *= scale;
-GPSetSpeed(ctrl, max, min);
+max *= scale;
+GPSetSpeed(ctrl, min, max);
 }
 static inline float GPLapBonus(void *ctrl, int kart) {
 int lap;
@@ -1007,8 +1007,8 @@ void *ctrl = Read_U32[kart];
 void *param = GetEnemyParam();
 int cup;
 int round;
-float max = GetBaseSpeedMax(param, cup = g_cupId, round = g_roundIndex);
-float min = GetBaseSpeedMin(param, cup, round);
+float min = GetBaseSpeedMin(param, cup = g_cupId, round = g_roundIndex);
+float max = GetBaseSpeedMax(param, cup, round);
 float bonus = GPCatchup(record, kart);
 int rank;
 GPDriver *driver;
@@ -1017,7 +1017,7 @@ int targetRank;
 int i;
 int distance;
 AIPairRecord *base;
-max += bonus; min += bonus;
+min += bonus; max += bonus;
 rank = ((GPDriver *)record->driver)->rank;
 if (rank > 0) {
 AIPairRecord *other = 0;
@@ -1031,7 +1031,7 @@ if (driver && (candidateRank = driver->rank, targetRank = rank - distance, targe
 if (driver->state < 0 || driver->state > 3) break;
 if (candidateRank == 0) {
 bonus = FollowBonus(self, record, other, 1);
-max += bonus; min += bonus;
+min += bonus; max += bonus;
 break;
 } else {
 i = 0; other = 0; ++distance;
@@ -1045,11 +1045,11 @@ else if (!HasFlags(((GPDriver *)other->driver)->status, ~(unsigned long long)0))
 int separation = abs(record->waypoint - other->waypoint);
 if (separation < self->followDistance) {
 bonus = FollowBonus(self, record, other, 2);
-max += bonus; min += bonus;
+min += bonus; max += bonus;
 }
 if (self->followDistance < separation) {
 bonus = FollowBonus(self, record, other, 1);
-max += bonus; min += bonus;
+min += bonus; max += bonus;
 }
 } else record->avoidTimer = -1;
 }
@@ -1059,15 +1059,15 @@ if (record->avoidTimer <= 0) { record->avoidState = 0; record->avoidTimer = -1; 
 }
 }
 bonus = GPLapBonus(ctrl, kart);
+max += bonus; min += bonus;
+bonus = AI_CalcItemSpeedBonus_p9(self, kart, min, max);
 min += bonus; max += bonus;
-bonus = AI_CalcItemSpeedBonus_p9(self, kart, max, min);
-max += bonus; min += bonus;
 bonus = GPDistanceBonus(self, ctrl, kart);
-max += bonus; min += bonus;
+min += bonus; max += bonus;
 bonus = record->speedBonus;
-max += bonus; min += bonus;
+min += bonus; max += bonus;
 AI_UpdateItemUseLogic_p9(self, kart);
-GPSetSpeed(ctrl, max, min);
+GPSetSpeed(ctrl, min, max);
 }
 }
 #pragma use_lmw_stmw reset
@@ -1505,8 +1505,8 @@ extern "C" {
  * reads keeps them in their own registers without opt_propagation off. */
 
 
-static inline void PairSetSpeed(void *ctrl, float max, float min) {
-KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * max), 10.0f * (1000.0f * min));
+static inline void PairSetSpeed(void *ctrl, float min, float max) {
+KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * min), 10.0f * (1000.0f * max));
 }
 extern void AI_DecideAndUseItem_PairTracking_p4(clEnemyThinkBoxVSsvr *, int);
 static inline float PairLapBonus(void *ctrl, int kart, int rank, int lap) {
@@ -1529,32 +1529,32 @@ void **p;
 AISpeedRender *reference;
 int lap;
 int rank;
-float min;
 float max;
+float min;
 float bonus;
 void *ictrl;
 int icup;
 int iround;
 if (self->frame < lbl_806D1920) {
-float imax, imin, scale;
+float imin, imax, scale;
 scaleOffset = kart * sizeof(float);
 ictrl = Read_U32[scaleOffset / sizeof(float)];
 icup = (long)g_cupId;
 iround = (long)g_roundIndex;
-imax = GetBaseSpeedMax(GetEnemyParam(), icup, iround);
 imin = GetBaseSpeedMin(GetEnemyParam(), icup, iround);
+imax = GetBaseSpeedMax(GetEnemyParam(), icup, iround);
 scale = *(float *)((char *)EnemyParam_GetKartSpeedScales() + scaleOffset);
-imax *= scale;
 imin *= scale;
-PairSetSpeed(ictrl, imax, imin);
+imax *= scale;
+PairSetSpeed(ictrl, imin, imax);
 } else {
 ctrl = Read_U32[kart];
 record = &g_aiPairRecords[kart];
 param = GetEnemyParam();
 cup = (long)g_cupId;
 round = (long)g_roundIndex;
-max = GetBaseSpeedMax(param, cup, round);
 min = GetBaseSpeedMin(param, cup, round);
+max = GetBaseSpeedMax(param, cup, round);
 drank = KartController_GetRenderObj(ctrl)->rank;
 usePrimary = 1;
 p = Read_U32;
@@ -1569,15 +1569,15 @@ if (drank < KartController_GetRenderObj(ctrl)->rank) usePrimary = 0;
 if (usePrimary) reference = CarObject_GetRenderObj(self->car);
 else reference = CarObject_GetRenderObj(self->partnerCar);
 bonus = AI_CalcDistanceSpeedBonus(kart, reference->rank, drank);
-max += bonus; min += bonus;
+min += bonus; max += bonus;
 rank = KartController_GetRenderObj(ctrl)->rank;
 lap = KartController_GetRenderObj(ctrl)->lap;
 bonus = PairLapBonus(ctrl, kart, rank, lap);
-max += bonus; min += bonus;
+min += bonus; max += bonus;
 AI_DecideAndUseItem_PairTracking_p4(self, kart);
 bonus = record->speedBonus;
-max += bonus; min += bonus;
-PairSetSpeed(ctrl, max, min);
+min += bonus; max += bonus;
+PairSetSpeed(ctrl, min, max);
 }
 }
 }
@@ -1776,12 +1776,12 @@ extern "C" {
 extern int AIItemSlot_GetItemUse(int);
 extern int AIItemSlot_GetItemTarget(int);
 extern void *GetKartSlotKartVariant(int);
-static inline void VSSetSpeed(void *ctrl, float max, float min) {
-KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * max), 10.0f * (1000.0f * min));
+static inline void VSSetSpeed(void *ctrl, float min, float max) {
+KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * min), 10.0f * (1000.0f * max));
 }
 static inline void Speed(clEnemyThinkBoxVScli *self, int kart) {
 int round;
-float min;
+float max;
 AIPairRecord *record;
 void *param;
 float bonus;
@@ -1789,43 +1789,43 @@ void *ctrl;
 unsigned int scaleOffset;
 int lap;
 int rank;
-float max;
+float min;
 int cup;
 int rank1;
 void *ictrl;
 int icup;
 int iround;
 if (self->frame < lbl_806D1920) {
-float imax, imin, scale;
+float imin, imax, scale;
 scaleOffset = kart * sizeof(float);
 ictrl = Read_U32[scaleOffset / sizeof(float)];
 icup = g_cupId;
 iround = g_roundIndex;
-imax = GetBaseSpeedMax(GetEnemyParam(), icup, iround);
 imin = GetBaseSpeedMin(GetEnemyParam(), icup, iround);
+imax = GetBaseSpeedMax(GetEnemyParam(), icup, iround);
 scale = *(float *)((char *)EnemyParam_GetKartSpeedScales() + scaleOffset);
-imax *= scale;
 imin *= scale;
-VSSetSpeed(ictrl, imax, imin);
+imax *= scale;
+VSSetSpeed(ictrl, imin, imax);
 } else {
 ctrl = Read_U32[kart];
 record = &g_aiPairRecords[kart];
 param = GetEnemyParam();
-max = GetBaseSpeedMax(param, cup = g_cupId, round = g_roundIndex);
-min = GetBaseSpeedMin(param, cup, round);
+min = GetBaseSpeedMin(param, cup = g_cupId, round = g_roundIndex);
+max = GetBaseSpeedMax(param, cup, round);
 { rank1 = KartController_GetRenderObj(ctrl)->rank;
 bonus = AI_CalcDistanceSpeedBonus(kart, CarObject_GetRenderObj(self->car)->rank, rank1); }
-max += bonus; min += bonus;
+min += bonus; max += bonus;
 rank = KartController_GetRenderObj(ctrl)->rank;
 lap = KartController_GetRenderObj(ctrl)->lap;
 bonus = AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, AI_GetLapDifference(ctrl), rank);
-max += bonus; min += bonus;
+min += bonus; max += bonus;
 if (AIItemSlot_GetItemUse(kart) != -1) {
 AI_UseItem(Read_U32[kart], GetKartSlotKartVariant(AIItemSlot_GetItemTarget(kart)));
 }
 bonus = record->speedBonus;
-max += bonus; min += bonus;
-KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * max), 10.0f * (1000.0f * min));
+min += bonus; max += bonus;
+KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * min), 10.0f * (1000.0f * max));
 }
 }
 }

@@ -35,38 +35,7 @@ extern int g_brakeCenterRaw;
 extern int g_brakeRange;
 }
 
-class clInputJAMMA : public clInputInterface {
-public:
-    clInputJAMMA(int port);
-    virtual ~clInputJAMMA();
-    virtual float GetSteering();
-    virtual float GetAccelerator();
-    virtual float GetBrake();
-    virtual unsigned char IsPressed(unsigned int mask);
-    virtual unsigned char IsHeld(unsigned int mask);
-    virtual unsigned int GetPressed(unsigned int mask);
-    virtual unsigned int GetHeld(unsigned int mask);
-    virtual void Read();
-
-    static void SetBrakeCalibration(int raw);
-    static void SetAccelCalibration(int raw);
-    static void SetSteeringCalibration(int raw);
-    static void Tick();
-    static void Finalize();
-    static void Initialize();
-    static int Poll();
-    static void ClearBuffers();
-
-    int mPort;
-    unsigned int mPressed;     /* 0x08 */
-    unsigned int mHeld;        /* 0x0C */
-    unsigned int mPrev;        /* 0x10 */
-    int mRepeatA;              /* 0x14 */
-    int mRepeatB;              /* 0x18 */
-    float mSteering;           /* 0x1C */
-    float mAccelerator;        /* 0x20 */
-    float mBrake;              /* 0x24 */
-};
+#include "game/types/clInputJAMMA.h"
 
 RawButtonMap kRawGameMap_Raw0[5] = {
     { 0x200, 0x8400 },

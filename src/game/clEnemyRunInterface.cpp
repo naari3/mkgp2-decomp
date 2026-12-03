@@ -74,7 +74,7 @@ public:
     PhysicsCollisionVec position,previous;
     unsigned char active;
     char reserved65[3];
-    float speed,smoothYaw,targetYaw,smoothPitch,targetPitch,yaw,roll,matrixYaw;
+    float speed,minimumSpeed,targetMinimumSpeed,maximumSpeed,targetMaximumSpeed,yaw,roll,matrixYaw;
     unsigned char enabled;
     char reserved89[3];
     float angularVelocity,yawBias,turnStep,slipStrength;
@@ -149,10 +149,10 @@ clEnemyRunInterface::clEnemyRunInterface(int owner,int driver,int kart,int pathI
     enabled=1;
     collidedObject=0;
     collidedKart=0;
-    smoothPitch=0.0f;
-    smoothYaw=0.0f;
-    targetPitch=0.0f;
-    targetYaw=0.0f;
+    maximumSpeed=0.0f;
+    minimumSpeed=0.0f;
+    targetMaximumSpeed=0.0f;
+    targetMinimumSpeed=0.0f;
     wallHit=0;
     fieldC4=0;
     fieldC8=0;
@@ -315,23 +315,23 @@ extern "C" void KartPhysics_UpdateSmoothing(SmoothingState *self) {
     scale.m[10]=self->scale;
     smoothingMultiply(scale,self->world);
     self->world=scale;
-    float yaw;
-    float pitch=self->targetPitch;
-    yaw=self->targetYaw;
+    float targetMin;
+    float targetMax=self->targetMaximumSpeed;
+    targetMin=self->targetMinimumSpeed;
     int round=g_roundIndex;
     int cup=g_cupId;
     float *tuning=(float *)GetKartTuningEntry(GetEnemyParam(),cup,round,self->kartId);
     float step=lbl_806DA444*(lbl_806DA448*tuning[1]);
-    float delta=yaw-self->smoothYaw;
-    if(step<delta) self->smoothYaw+=step;
-    else if(delta < -step) self->smoothYaw-=step;
-    else self->smoothYaw=yaw;
-    self->targetYaw=yaw;
-    float pitchDelta=pitch-self->smoothPitch;
-    if(step<pitchDelta) self->smoothPitch+=step;
-    else if(pitchDelta < -step) self->smoothPitch-=step;
-    else self->smoothPitch=pitch;
-    self->targetPitch=pitch;
+    float minDelta=targetMin-self->minimumSpeed;
+    if(step<minDelta) self->minimumSpeed+=step;
+    else if(minDelta < -step) self->minimumSpeed-=step;
+    else self->minimumSpeed=targetMin;
+    self->targetMinimumSpeed=targetMin;
+    float maxDelta=targetMax-self->maximumSpeed;
+    if(step<maxDelta) self->maximumSpeed+=step;
+    else if(maxDelta < -step) self->maximumSpeed-=step;
+    else self->maximumSpeed=targetMax;
+    self->targetMaximumSpeed=targetMax;
     PathFollower_Update(self->path);
 }
 
@@ -1799,18 +1799,18 @@ void PhysicsState_AccelInterpolate(clEnemyRunInterface *self, float a, float b) 
     int round = g_roundIndex;
     int cup = g_cupId;
     float step = lbl_806DA444 * AccelRate(GetKartTuningEntry(GetEnemyParam(), cup, round, self->kartId));
-    float d = a - self->smoothYaw;
-    if (step < d) self->smoothYaw += step;
-    else if (d < -step) self->smoothYaw -= step;
-    else self->smoothYaw = a;
-    self->targetYaw = a;
+    float d = a - self->minimumSpeed;
+    if (step < d) self->minimumSpeed += step;
+    else if (d < -step) self->minimumSpeed -= step;
+    else self->minimumSpeed = a;
+    self->targetMinimumSpeed = a;
     {
-        float d = b - self->smoothPitch;
-        if (step < d) self->smoothPitch += step;
-        else if (d < -step) self->smoothPitch -= step;
-        else self->smoothPitch = b;
+        float d = b - self->maximumSpeed;
+        if (step < d) self->maximumSpeed += step;
+        else if (d < -step) self->maximumSpeed -= step;
+        else self->maximumSpeed = b;
     }
-    self->targetPitch = b;
+    self->targetMaximumSpeed = b;
 }
 
 
@@ -1822,10 +1822,10 @@ namespace unit_PhysicsState_GetSpeed {
 extern "C" {
 
 void PhysicsState_SetSpeedImmediate(clEnemyRunInterface *self, float a, float b) {
-    self->smoothYaw = a;
-    self->targetYaw = a;
-    self->smoothPitch = b;
-    self->targetPitch = b;
+    self->minimumSpeed = a;
+    self->targetMinimumSpeed = a;
+    self->maximumSpeed = b;
+    self->targetMaximumSpeed = b;
 }
 void PhysicsState_SetField90(clEnemyRunInterface *self, float v) { self->yawBias = v; }
 void PhysicsState_SetField94(clEnemyRunInterface *self, float v) { self->turnStep = v; }

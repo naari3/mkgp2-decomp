@@ -121,7 +121,7 @@ extern char sdata_806D0728_data_804EF024[];
 extern char sdata_806D0728_data_804EF038[];
 
 
-char *lbl_806D0970[2] = {
+char *g_continueCreditFormats[2] = {
     (char *)&lbl_803F07A4,
     (char *)&lbl_803F07B8
 };

@@ -51,7 +51,7 @@ extern const char lbl_806DC020[4];
 extern const char lbl_803F0848[];
 extern const char ContinueScene_rodata_803F0860[];
 extern const char lbl_803EFEA0[];
-extern const char *lbl_806D0970[2];
+extern const char *g_continueCreditFormats[2];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern const float lbl_806DC024;

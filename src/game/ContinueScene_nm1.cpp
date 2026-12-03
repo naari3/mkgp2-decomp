@@ -9,7 +9,7 @@ void CoinCounter::Draw() {
     if (done != 1) {
         idx = g_backupData.coin ? 1 : 0;
         if (isJapanese() == 0) {
-            sprintf(buf, lbl_806D0970[idx], credits);
+            sprintf(buf, g_continueCreditFormats[idx], credits);
             FlowPanel_SetText(window, buf, 1);
             FlowPanel_SetText(window, base + 0x984, 2);
         } else {
