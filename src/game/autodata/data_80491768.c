@@ -113,7 +113,7 @@ char *g_miyazakiVoiceMenuItems[21] = {
     (char *)&lbl_806D8F48,
     (char *)&lbl_806D8F50
 };
-char *lbl_804917E0[37] = {
+char *g_miyazakiFileFilters[37] = {
     (char *)&lbl_806D8F58,
     (char *)&lbl_806D8F60,
     (char *)&lbl_806D8F68,

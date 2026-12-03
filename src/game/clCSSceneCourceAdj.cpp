@@ -66,7 +66,7 @@ static const char lbl_8036801C[] = "KP_castle_ground_A.dat";
 static const char lbl_80368034[] = "KP_castle_ground_B.dat";
 static const char lbl_8036804C[] = "RB_road_short_a.dat";
 static const char lbl_80368060[] = "RB_road_long_a.dat";
-extern "C" const ModelEntry g_adjCourseModels[14] = {
+extern "C" const CourseAdjModelEntry g_adjCourseModels[14] = {
     {lbl_80367F68, 10000.0f, 57, 1.0f, -25.0f, -2.0f, 0.032f, 0.034f, 0.0f},
     {lbl_80367F80, 13000.0f, 56, 0.75f, -33.0f, 25.0f, 0.025f, 0.025f, 0.0f},
     {lbl_80367F98, 7000.0f, 59, 0.8f, -15.0f, 3.0f, 0.033f, 0.033f, 0.0f},
@@ -163,7 +163,7 @@ void clCSSceneCourceAdj::Update() {
     if (g_adjCourseRepeat == -1) { if (--selected < 0) selected = 13; }
     if (g_adjCourse != selected) {
         g_adjCourse = selected;
-        const ModelEntry *models = g_adjCourseModels;
+        const CourseAdjModelEntry *models = g_adjCourseModels;
         clCSSceneCourceAdj_LoadViewer(models[selected].res, models[selected].scale);
         g_adjModelX = lbl_806D85EC;
         g_adjModelZ = lbl_806D85EC;
@@ -206,7 +206,7 @@ void clCSSceneCourceAdj::Update() {
            table base to it, so the offset has to be a named value first. */
         int off = g_adjCourse * 36;
         off += (int)g_adjCourseModels;
-        const ModelEntry *entry = (const ModelEntry *)off;
+        const CourseAdjModelEntry *entry = (const CourseAdjModelEntry *)off;
         float size = lbl_806D8628 * entry->iconScale;
         Draw2D_SpriteScaledRotAlpha(0, lbl_806D862C, lbl_806D8630, size, size, lbl_806D8634 * -entry->iconY, lbl_806D8638, entry->icon, 0);
         void *camera = g_adjViewerScene->cobj;

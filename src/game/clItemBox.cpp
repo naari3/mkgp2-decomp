@@ -21,11 +21,7 @@ extern const float lbl_806D29A8;
 void DebugPrintf(const char *, ...);
 }
 
-class GXChannel {
-public:
-    GXChannel(void *jobj, void *texObj, int a, int b);
-    unsigned char data[0x14];
-};
+#include "game/types/GXChannel.h"
 
 extern "C" clItemBoxStep g_itemBoxStepTable[4];
 
@@ -98,9 +94,9 @@ void clItemBoxManager_LoadAssets(void)
         JObj_Hide(g_itemBoxDebrisModel, ResolveJointByName(g_itemBoxDebrisModel, strings + 0xC0), 0x10);
         g_itemBoxDebrisJoint = ResolveJointByName(g_itemBoxDebrisModel, strings + 0x74);
     }
-    g_itemBoxChannelB = new GXChannel(g_itemBoxJointB, HSD_JObjGetDObj(g_itemBoxJointB), 1, 0);
-    g_itemBoxChannelA = new GXChannel(g_itemBoxJointA, HSD_JObjGetDObj(g_itemBoxJointA), 1, 0);
-    g_itemBoxDebrisChannel = new GXChannel(g_itemBoxDebrisJoint, HSD_JObjGetDObj(g_itemBoxDebrisJoint), 1, 0);
+    g_itemBoxChannelB = new GXChannel((HSD_JObj *)g_itemBoxJointB, (HSD_DObj *)HSD_JObjGetDObj(g_itemBoxJointB), 1, 0);
+    g_itemBoxChannelA = new GXChannel((HSD_JObj *)g_itemBoxJointA, (HSD_DObj *)HSD_JObjGetDObj(g_itemBoxJointA), 1, 0);
+    g_itemBoxDebrisChannel = new GXChannel((HSD_JObj *)g_itemBoxDebrisJoint, (HSD_DObj *)HSD_JObjGetDObj(g_itemBoxDebrisJoint), 1, 0);
 }
 
 void clItemBoxManager_TeardownAssets(void)

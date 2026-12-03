@@ -1045,7 +1045,7 @@ void *memcpy(void *, const void *, unsigned long);
 extern "C++" {
 char *strstr(const char *, const char *);
 extern const char lbl_806D917C[3], lbl_806D9180[5];
-extern const char *lbl_804917E0[37];
+extern const char *g_miyazakiFileFilters[37];
 extern void *g_dbgMenuTop;
 extern int g_miyazakiViewerDrawId;
 void *Archive_GetCurrent(void *);
@@ -1189,7 +1189,7 @@ extern "C++" int MapDebug_OnFileMenu(int event, int unused, unsigned int item, i
             void *menu = DbgMenu_OpenPopup(base + 0x7C0, 0);
             if (menu) {
                 lbl_806D162C = 2;
-                for (int i = 0; i < 37; i++) DbgMenu_AddItem(menu, lbl_804917E0[i]);
+                for (int i = 0; i < 37; i++) DbgMenu_AddItem(menu, g_miyazakiFileFilters[i]);
             }
             break;
         }
