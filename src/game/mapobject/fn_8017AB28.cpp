@@ -1,9 +1,6 @@
 #include "game/types/Vec3f.h"
 
-struct HSD_JObj {
-    char pad00[0x38];
-    Vec3f translate;
-};
+#include "game/types/HSD_JObj.h"
 
 struct AnimDef {
     char pad00[0x8];

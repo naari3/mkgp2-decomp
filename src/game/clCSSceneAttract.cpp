@@ -294,7 +294,7 @@ extern unsigned int g_courseVariantIdx;
 extern unsigned int g_longRoundFlag;
 extern const float lbl_806D80C0;
 extern const float lbl_806D8184;
-extern void C_MTXLookAt(float m[3][4], const struct Vec3f *eye, const struct Vec3f *up, const struct Vec3f *target);
+extern void C_MTXLookAt(float m[3][4], const struct Vec3 *eye, const struct Vec3 *up, const struct Vec3 *target);
 extern void C_MTXOrtho(float m[4][4], float t, float b, float l, float r, float n, float f);
 extern void GXBegin(int prim, int fmt, unsigned short n);
 extern void GXClearVtxDesc(void);

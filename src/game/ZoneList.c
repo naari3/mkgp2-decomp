@@ -88,7 +88,7 @@ struct ZoneList {
     ~ZoneList();
 };
 
-extern "C" int Contains__10ZoneVolumeFP5Vec3f(ZoneList *l, Vec3 *pos) {
+extern "C" int Contains__10ZoneVolumeFP4Vec3(ZoneList *l, Vec3 *pos) {
     clAreaData *z;
     for (z = l->head; z; z = z->next) {
         if (z->Contains(pos)) {
