@@ -1,12 +1,12 @@
 /* Drift-spark shadow colour controller: observed local ABI views only. */
 #include "game/types/Vec3.h"
 #include "game/types/KartState.h"
-struct Kart { unsigned char pad00[0x238]; int enabled; unsigned char pad23C[0xC8]; KartState *state; };
-struct Effect {
+struct DriftShadowKart { unsigned char pad00[0x238]; int enabled; unsigned char pad23C[0xC8]; KartState *state; };
+struct DriftShadowFx {
     unsigned char pad00[0x2C]; float alpha; Vec3 color;
     unsigned char pad3C[0x78]; signed char state, phase;
     unsigned char padB6[0x13]; signed char expired;
-    unsigned char padCA[0x52]; Kart *kart;
+    unsigned char padCA[0x52]; DriftShadowKart *kart;
     unsigned char pad120[0x30]; float opacity, red, green, blue;
     unsigned char pad160[0x20]; unsigned int duration, rise, delay, refractory;
     signed char variant, shadowActive;
@@ -17,7 +17,7 @@ extern ResourceView KartFxExhaustRay_rodata_80329E20;
 extern void *lbl_806D109C;
 extern const float lbl_806D51C0, lbl_806D51C4, lbl_806D51D4, lbl_806D51D8;
 extern const float lbl_806D528C, lbl_806D5274;
-void DrawEffect_Free(Effect *);
+void DrawEffect_Free(DriftShadowFx *);
 int ShadowBillboard_SetEffectParams(void *, int, float, float, float, float);
 void GetSpawnPosition(Vec3 *, float, float, float);
 #ifdef __MWERKS__
@@ -35,7 +35,7 @@ static inline unsigned char SparkFlag(KartState *s) {
     if ((s->flags & 0x800ULL) == 0) b = 0; else b = 1;
     return b;
 }
-static inline void ResetShadow(Effect *e) {
+static inline void ResetShadow(DriftShadowFx *e) {
     if (e->shadowActive) ShadowBillboard_SetEffectParams(PresentOrNull(lbl_806D109C), 5,
         lbl_806D51C0, lbl_806D51C0, lbl_806D51C0, lbl_806D51C0);
     e->shadowActive = 0;
@@ -45,7 +45,7 @@ static inline bool Decay(float *value, float step, float minimum) {
     if (*value < minimum) return true;
     return false;
 }
-extern "C" void KartFx_Slot60_DriftSparkTick(Effect *e) {
+extern "C" void KartFx_Slot60_DriftSparkTick(DriftShadowFx *e) {
     ResourceView *resources = &KartFxExhaustRay_rodata_80329E20;
     KartState *s = e->kart->state;
     int red = 0;

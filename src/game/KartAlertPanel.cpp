@@ -23,7 +23,7 @@ struct PcbSlot {
 
 #include "game/types/KartState.h"
 
-struct Kart {
+struct AlertKart {
     char pad000[0x1F4];
     int slot;
     int chr;
@@ -43,9 +43,9 @@ extern const char lbl_803F1020[];
 extern const char KartAlertPanel_rodata_803F1034[];
 extern const char *KartAlertPanel_data_804EF0C8[];
 extern const char *KartAlertPanel_data_804EF0FC[];
-extern Kart *g_playerRenderObj;
+extern AlertKart *g_playerRenderObj;
 extern int g_localPcbRole;
-Kart *GetKartSlotKartVariant(int slot);
+AlertKart *GetKartSlotKartVariant(int slot);
 PcbSlot *PcbSlot_GetByIndex(int slot);
 unsigned short *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
@@ -99,11 +99,11 @@ struct SpriteBox {
 /* An included header sets TEXTMANAGER_EXTERN_DTOR; here the destructor is inlined. */
 inline TextManager::~TextManager() {}
 
-static inline bool HasFlag(Kart *k, unsigned long long mask) {
+static inline bool HasFlag(AlertKart *k, unsigned long long mask) {
     return (k->state->flags & mask) != 0;
 }
 
-static inline unsigned char TestFlag(Kart *k, unsigned long long mask) {
+static inline unsigned char TestFlag(AlertKart *k, unsigned long long mask) {
     unsigned char r;
     if ((k->state->flags & mask) == 0) {
         r = 0;
@@ -121,11 +121,11 @@ struct clRubStar {
     VHolder<clFloatCounter> fader;
     SpriteBox *sprites[2];
     TextManager *text;
-    Kart *kart;
+    AlertKart *kart;
     int timer;
     int item;
     clRubStar();
-    void OnItem(int id, Kart *k);
+    void OnItem(int id, AlertKart *k);
     void Update();
     void Refresh();
 };
@@ -133,7 +133,7 @@ struct clRubStar {
 void clRubStar::Refresh() {
     const char *base = KartAlertPanel_rodata_803F0AD8;
     unsigned char found = 0;
-    Kart *k;
+    AlertKart *k;
     int i;
     for (i = 0; i < 6; i++) {
         k = GetKartSlotKartVariant(i);
@@ -225,9 +225,9 @@ void clRubStar::Update() {
     }
 }
 
-void clRubStar::OnItem(int id, Kart *k) {
+void clRubStar::OnItem(int id, AlertKart *k) {
     if (k) {
-        Kart *pl = g_playerRenderObj;
+        AlertKart *pl = g_playerRenderObj;
         if (pl == k) {
             int old = item;
             item = id;

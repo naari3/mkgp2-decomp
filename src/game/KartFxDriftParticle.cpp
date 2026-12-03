@@ -2,7 +2,7 @@
 
 /* NonMatching: growth-clamp f1/f2 identity, 5 instructions; budget exhausted. */
 extern "C" {
-void KartFx_DriftPuffParticleTick(Effect *effect) {
+void KartFx_DriftPuffParticleTick(DriftPuffFx *effect) {
     switch (effect->state) {
     case 0: {
         VfxSlot_BindResourceEx(effect->slot, 0x71, 0);

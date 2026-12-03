@@ -1,8 +1,8 @@
 /* Drift puff family: local views contain only target-observed fields. */
 #include "game/types/Vec3.h"
 #include "game/types/KartState.h"
-struct Kart { unsigned char pad00[0x304]; KartState *state; };
-struct Effect {
+struct DriftPuffKart { unsigned char pad00[0x304]; KartState *state; };
+struct DriftPuffFx {
     unsigned char pad00[0x14];
     unsigned char slot[0x14];
     unsigned char visible;
@@ -20,7 +20,7 @@ struct Effect {
     unsigned char padb5[0x14];
     signed char expired;
     unsigned char padca[0x52];
-    Kart *kart;
+    DriftPuffKart *kart;
     Vec3 offset;
     unsigned char pad12c[0x24];
     float size, growth;
@@ -52,12 +52,12 @@ float Rand_RangeFloat(float, float);
 int Rand_RangeInt(int, int);
 void GetSpawnPosition(Vec3 *, float, float, float);
 void Vec2_RotateY(Vec3 *, const Vec3 *, float);
-const float *KartDriver_GetKartRootMtx(Kart *);
+const float *KartDriver_GetKartRootMtx(DriftPuffKart *);
 void Mtx44_GetTranslation_RowMajor(Vec3 *, const float *);
 void Vec3_Add_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
-unsigned char FinalLapCoinJump_CheckActiveForObject(Kart *);
-void DrawEffect_Free(Effect *);
-Effect *DrawEffect_SpawnDirect(void (*)(Effect *));
+unsigned char FinalLapCoinJump_CheckActiveForObject(DriftPuffKart *);
+void DrawEffect_Free(DriftPuffFx *);
+DriftPuffFx *DrawEffect_SpawnDirect(void (*)(DriftPuffFx *));
 void Mtx_TransposeToMtx44(float *, const float *);
 void Matrix4_Identity(float *);
 void Matrix4_PreMultiplyTranslation(float, float, float, float *, const float *);
@@ -76,7 +76,7 @@ double atan2(double, double);
 float BuildOrientationFromYaw(float);
 void Matrix4_PreMultiplyRotY(float, float *, const float *);
 void DbgScene_CopyMatrix3x4Transpose(float *, const float *);
-static inline void Timers(Effect *effect) {
+static inline void Timers(DriftPuffFx *effect) {
     if (effect->delay != 0) --effect->delay;
     if (effect->timer1 != 0) --effect->timer1;
     if (effect->timer2 != 0) --effect->timer2;
@@ -88,6 +88,6 @@ static inline unsigned char DriftFlag(KartState *state) {
     else result = 1;
     return result;
 }
-void KartFx_DriftPuffParticleTick(Effect *);
+void KartFx_DriftPuffParticleTick(DriftPuffFx *);
 }
 
