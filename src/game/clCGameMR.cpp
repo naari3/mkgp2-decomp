@@ -723,7 +723,7 @@ static inline void FreeBufs(SuikaBall *self)
 
 #include "game/types/KartDriver.h"
 
-#include "game/types/InputManager.h"
+#include "game/types/CourseEnvironment.h"
 #include "game/types/clShadow.h"
 #include "game/types/CarObject.h"
 static inline int GetChara() { return g_characterId; }
@@ -948,7 +948,7 @@ clCGameMR::clCGameMR() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    environment = new InputManager;
+    environment = new CourseEnvironment;
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(lbl_806D72F8, lbl_806D72B4, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);

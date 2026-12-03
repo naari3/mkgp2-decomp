@@ -329,7 +329,7 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 typedef struct RCVec { float x, y, z; } RCVec;
-#include "game/types/InputManager.h"
+#include "game/types/CourseEnvironment.h"
 #include "game/types/CarObject.h"
 struct RCPlayerCar : CarObject {
     RCPlayerCar(RCVec *pos, int chara)
@@ -380,7 +380,7 @@ struct clCGameWC : clCGame {
     virtual int Update();
     virtual void Draw();
     virtual ~clCGameWC();
-    InputManager *environment;
+    CourseEnvironment *environment;
     clShadow *shadow;
     HSD_LObj *lights;
     CarObject *car;
@@ -409,7 +409,7 @@ clCGameWC::clCGameWC() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    environment = new InputManager;
+    environment = new CourseEnvironment;
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);

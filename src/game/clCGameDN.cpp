@@ -145,7 +145,7 @@ void SetRumbleOutput(int a, int b);
 
 #include "game/types/KartDriver.h"
 
-struct InputManager { char data[0x37C]; InputManager(); ~InputManager(); };
+#include "game/types/CourseEnvironment.h"
 #include "game/types/clShadow.h"
 struct CarObject { virtual void v0(); virtual ~CarObject(); char pad004[0xD4-4]; unsigned char stepping; char tail[0x118-0xD5]; CarObject(int, int, float, float, float, int, int, int, int, int, int); };
 static inline int GetCC() { return g_ccClass; }
@@ -309,7 +309,7 @@ clCGameDN::clCGameDN() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    env = new InputManager;
+    env = new CourseEnvironment;
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(lbl_806DAE08, lbl_806DAD88, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);

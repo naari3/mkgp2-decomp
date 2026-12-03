@@ -19,7 +19,7 @@ struct clGameWorld {
     virtual void Draw() = 0;
 };
 
-#include "game/types/EnvironmentMgr.h"
+#include "game/types/CourseEnvironment.h"
 
 #include "game/types/clShadow.h"
 
@@ -56,7 +56,7 @@ struct clGameTimeAttack : clGameWorld {
     JyugemuFlag *jyugemuFlag;      /* 0x08 */
     JyugemuReverseFlag *jyugemuReverse; /* 0x0C */
     FinalLapBanner *lapBanner;     /* 0x10 */
-    EnvironmentMgr *environment;   /* 0x14 */
+    CourseEnvironment *environment;   /* 0x14 */
     void *pad18;
     clCamera *scene;                /* 0x1C */
     void *pad20[2];

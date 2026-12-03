@@ -1790,7 +1790,7 @@ const int CourseTables_rodata_803600AC[13] = {
 
 
 extern void *lbl_806CF640;
-extern void *lbl_8048E548[0xA0][2];
+extern void *g_courseLangTextures[0xA0][2];
 
 extern int isJapanese(void);
 
@@ -1896,7 +1896,7 @@ void *Course_GetName(int id, int kind, int lang) {
     if (lang < 0) {
         lang = isJapanese();
     }
-    return lbl_8048E548[0x28 + id + kind * 8][lang];
+    return g_courseLangTextures[0x28 + id + kind * 8][lang];
 }
 
 void *Cup_GetName(int id, int lang) {
@@ -1906,7 +1906,7 @@ void *Cup_GetName(int id, int lang) {
     if (lang < 0) {
         lang = isJapanese();
     }
-    return lbl_8048E548[id + 0x18][lang];
+    return g_courseLangTextures[id + 0x18][lang];
 }
 
 void *Round_GetName(int id, int lang) {
@@ -1916,7 +1916,7 @@ void *Round_GetName(int id, int lang) {
     if (lang < 0) {
         lang = isJapanese();
     }
-    return lbl_8048E548[id + 0x11][lang];
+    return g_courseLangTextures[id + 0x11][lang];
 }
 
 void *Chara_GetName(int id, int lang) {
@@ -1926,5 +1926,5 @@ void *Chara_GetName(int id, int lang) {
     if (lang < 0) {
         lang = isJapanese();
     }
-    return lbl_8048E548[id + 4][lang];
+    return g_courseLangTextures[id + 4][lang];
 }

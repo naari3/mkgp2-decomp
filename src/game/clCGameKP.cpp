@@ -475,7 +475,7 @@ struct ShotVec {
  * "clCGameKPCoin", "clCGameCoinBase"). */
 #include "game/types/clJobRunner.h"
 struct InputCmd; struct TornadoEffect; struct KPRival; struct KPShell;
-struct LakituStart; struct InputManager; struct ChallengeGoalCamera;
+struct LakituStart; struct CourseEnvironment; struct ChallengeGoalCamera;
 struct HUD; struct DebrisBurst; struct DemoVfx; struct KPCourseData; struct clCGameKPCoin;
 struct KartAudioChannel;
 struct KartDriver {
@@ -509,7 +509,7 @@ struct clCGameKP : clCGame {
     KPRival *rival;             /* 0x48: the kart preview model */
     CoinShellSet *shellSet;     /* 0x4C */
     LakituStart *lakitu;        /* 0x50 */
-    InputManager *env;          /* 0x54 */
+    CourseEnvironment *env;          /* 0x54 */
     clCamera *scene;            /* 0x58 */
     ChallengeGoalCamera *goalCam; /* 0x5C */
     CoinVObj *m60;              /* 0x60 */
@@ -1948,7 +1948,7 @@ static inline void CreateInputState(void)
     }
 }
 
-#include "game/types/InputManager.h"
+#include "game/types/CourseEnvironment.h"
 struct InputCmd { char data[0x30]; InputCmd(int frames); };
 struct PlayerDriver : KartDriver {
     PlayerDriver(int chara, void *start) : KartDriver(GetDisplayBufferIndex(), chara, start, 0, 0, 0) {}
@@ -2046,7 +2046,7 @@ clCGameKP::clCGameKP() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    env = new InputManager;
+    env = new CourseEnvironment;
     m60 = 0;
     lights = 0;
     g_raceCamera = 0;

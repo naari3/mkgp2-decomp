@@ -719,7 +719,7 @@ extern const char *BiribiriLand_Init_data_8048E430[];
 extern char __vt__7clCGame[];
 }
 
-#include "game/types/InputManager.h"
+#include "game/types/CourseEnvironment.h"
 #include "game/types/CarObject.h"
 struct BLPlayerCar : CarObject {
     BLPlayerCar(Vec *pos, int chara)
@@ -817,7 +817,7 @@ clCGamePC::clCGamePC() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    environment = new InputManager;
+    environment = new CourseEnvironment;
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);

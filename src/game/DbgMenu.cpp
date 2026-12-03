@@ -375,7 +375,7 @@ extern void clItemBoxManager_Draw(DbgModel *m);
 extern void clItemBoxManager_Update(DbgModel *m);
 extern void Object_JObjUpdate_870(void *o, int flags);
 extern void Object_SetJObjPositionVec(void *o, Vec3 *v);
-extern void InputManager_Init(void *p);
+extern void CourseEnvironment_Ctor(void *p);
 extern NameEntry *GetKartModelNameEntry(int a, int b);
 extern void GetStartPosition(int a, float *x, float *y, float *z);
 extern float GetCourseStartYaw(void);

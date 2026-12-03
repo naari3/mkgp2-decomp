@@ -426,7 +426,7 @@ PathVariantEntry g_PathVariantTable[73] = {
     { { -1, -1, -1, -1, -1 }, 5, 1, 5 },
     { { -1, -1, -1, -1, -1 }, -1, 0, 0 }
 };
-PathVariantEntry lbl_804E3C5C[12] = {
+PathVariantEntry g_pathRules[12] = {
     { { -1, 5, -1, 7, -1 }, 0, 4, 3 },
     { { -1, 5, -1, 7, -1 }, 1, 4, 2 },
     { { -1, 5, -1, 7, -1 }, 2, 4, 4 },

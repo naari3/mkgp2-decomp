@@ -12,7 +12,7 @@
 
 struct CarObject;
 struct LakituStart;
-struct InputManager;
+struct CourseEnvironment;
 struct clCamera;
 struct ChallengeGoalCamera;
 struct ItemSlot;
@@ -96,7 +96,7 @@ struct LandingGrid {
 struct clCGameDN : clCGame {
     CarObject *car;
     LakituStart *lakitu;
-    InputManager *env;
+    CourseEnvironment *env;
     clCamera *scene;
     ChallengeGoalCamera *goalCam;
     ItemSlot *itemSlot;

@@ -85,8 +85,8 @@ struct SharedEffect {
 };
 
 extern "C" {
-extern SharedEffect *lbl_806D15E0;
-extern int Scene_801734B0_bss_806D15E4;
+extern SharedEffect *g_homingSharedEffect;
+extern int g_homingSharedEffectRefs;
 }
 
 #include "game/types/RefSub.h"
@@ -125,10 +125,10 @@ struct SharedRef {
     SharedRef() {
         int i;
 
-        if (lbl_806D15E0 == 0) {
-            lbl_806D15E0 = new SharedEffect();
+        if (g_homingSharedEffect == 0) {
+            g_homingSharedEffect = new SharedEffect();
         }
-        Scene_801734B0_bss_806D15E4++;
+        g_homingSharedEffectRefs++;
         id = -1;
         t = 0.0f;
         active = 0;
@@ -141,13 +141,13 @@ struct SharedRef {
     }
 
     ~SharedRef() {
-        if (Scene_801734B0_bss_806D15E4 > 0) {
-            Scene_801734B0_bss_806D15E4--;
+        if (g_homingSharedEffectRefs > 0) {
+            g_homingSharedEffectRefs--;
         }
-        if (Scene_801734B0_bss_806D15E4 <= 0 && lbl_806D15E0) {
-            delete lbl_806D15E0;
-            lbl_806D15E0 = 0;
-            Scene_801734B0_bss_806D15E4 = 0;
+        if (g_homingSharedEffectRefs <= 0 && g_homingSharedEffect) {
+            delete g_homingSharedEffect;
+            g_homingSharedEffect = 0;
+            g_homingSharedEffectRefs = 0;
         }
     }
 };

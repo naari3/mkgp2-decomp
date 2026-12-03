@@ -423,7 +423,7 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     ProcessSystemTick(0);
     CourseObjectManager_Init();
     ProcessSystemTick(0);
-    s->environment = new InputManager;
+    s->environment = new CourseEnvironment;
     ProcessSystemTick(0);
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     s->lights = HSD_LObjLoadDesc(GetCourseDataPtr());
