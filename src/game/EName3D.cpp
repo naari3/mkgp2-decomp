@@ -117,11 +117,7 @@ clEName3D::clEName3D(KartRender *k, int p) {
 }
 
 clEName3D::~clEName3D() {
-    /* FAKEMATCH: frees without running ~TextManager (the target calls
-     * no destructor here). */
-    if (tex) {
-        operator delete(tex);
-    }
+    delete tex;
     CardName_ReleaseTexture();
 }
 
