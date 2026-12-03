@@ -285,7 +285,7 @@ struct NkInput {
     virtual float brake();
 };
 struct NkRender { char pad[0x290]; int x290; float x294; };
-struct NkJObj { char pad[0x14]; unsigned int flags; char pad18[0x2C]; float mtx[3][4]; };
+#include "game/types/HSD_JObj.h"
 struct NkModel { char pad[0x18]; void *model; };
 struct NkSlot { char pad[0x18]; NkModel *obj; };
 struct IconSet {
@@ -348,9 +348,9 @@ unsigned char SoundMgr_IsActive(int);
 void SoundMgr_Stop(int);
 void SoundMgr_PlaySE(int);
 NkSlot *KartItem_GetCurrentISESlot(void *);
-NkJObj *ResolveJointByName(void *model, const char *name);
+HSD_JObj *ResolveJointByName(void *model, const char *name);
 void __assert(const char *file, int line, const char *expr);
-void HSD_JObjSetupMatrixSub(NkJObj *);
+void HSD_JObjSetupMatrixSub(HSD_JObj *);
 void NokoNoko_UpdateAll();
 int NokoNoko_CountDefeated();
 int Clamp_Int(int, int, int);
@@ -396,14 +396,14 @@ static inline NkRender *NkGetRender(clCGameDK *self) {
 }
 
 /* HSD joint accessors keep their own assertions when inlined by callers. */
-static inline unsigned int NkGetJointFlags(NkJObj *jobj) {
+static inline unsigned int NkGetJointFlags(HSD_JObj *jobj) {
     if (jobj == 0) {
         __assert((const char *)lbl_806D7084, 0x25D, (const char *)lbl_806D708C);
     }
     return jobj->flags;
 }
 
-static inline void NkSetupMatrix(NkJObj *jobj) {
+static inline void NkSetupMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {
         __assert((const char *)lbl_806D7084, 0x47C, (const char *)lbl_806D708C);
     }
@@ -870,7 +870,7 @@ int clCGameDK::Update()
         NkSlot *slot = KartItem_GetCurrentISESlot(CarObject_GetRenderObj(car));
         NkModel *obj = slot != 0 ? slot->obj : 0;
         if (obj != 0 && obj->model != 0) {
-            NkJObj *joint = ResolveJointByName(obj->model, NkCourseHeaderName);
+            HSD_JObj *joint = ResolveJointByName(obj->model, NkCourseHeaderName);
             if (joint != 0) {
                 NkSetupMatrix(joint);
                 pos.x = joint->mtx[0][3];
