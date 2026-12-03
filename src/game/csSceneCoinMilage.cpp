@@ -95,12 +95,7 @@ struct TextSprite {
 /* 0x20-byte 3D model (ctor __ct__9clCSModelFPvUc). */
 #include "game/types/clCSModel.h"
 
-/* 0x64-byte item model group (ctor __ct__16clCSOrgKartModelFiiUcUc). */
-struct clCSOrgKartModel {
-    virtual ~clCSOrgKartModel();
-    char pad04[0x60];
-    clCSOrgKartModel(int id, int a, int b, int c);
-};
+#include "game/types/clCSOrgKartModel.h"
 
 struct KartPose {
     float pos[3];

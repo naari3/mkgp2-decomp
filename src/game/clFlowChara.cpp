@@ -251,16 +251,7 @@ class CharaNormal {
 public:
     CharaNormal(const char*, int);
 };
-class clCSOrgKartModel {
-public:
-    virtual ~clCSOrgKartModel();
-    virtual void Draw();
-    unsigned char beforeMatrix[0x58 - 4];
-    CharaMatrix* matrix;
-    unsigned char tail[8];
-    clCSOrgKartModel(int, int, unsigned char, unsigned char);
-    void Update();
-};
+#include "game/types/clCSOrgKartModel.h"
 class CharaSprite {
 public:
     int x00;
@@ -800,7 +791,7 @@ int clFlowChara::Update()
             Object_DriveAnimMatrix(self->alternateNormals[self->selection]);
         } else if (self->models[self->selection] && self->joint) {
             CharaMatrix* matrix = CharaJointMatrix(self->joint);
-            self->models[self->selection]->matrix = matrix;
+            self->models[self->selection]->kartMtx = matrix;
             self->models[self->selection]->Update();
         }
     }
