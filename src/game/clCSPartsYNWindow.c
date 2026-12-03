@@ -11,22 +11,6 @@ C_REGION_END
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/SelSlot.h"
 
-struct XfSlot {
-    float ox, oy, scx, scy;   /* offset and scale of everything drawn in the slot */
-    float red, green, blue, alpha; /* colour multipliers */
-    float sel;
-    float t;
-    void Reset() {
-        ox = 0.0f;
-        oy = 0.0f;
-        scx = 1.0f;
-        scy = 1.0f;
-        red = 1.0f;
-        green = 1.0f;
-        blue = 1.0f;
-        alpha = 1.0f;
-    }
-};
 
 /* TOP-END */
 
@@ -78,24 +62,7 @@ void clCSPartsYNWindow_DrawSprite(clCSPartsYNWindow *self, int idx, int a, int b
 extern "C" void YnSelectSound(void *);
 #include "game/types/MnPromptPair.h"
 #include "game/types/clCSPartsWindowArrow.h"
-class clCSPartsYNWindow : public clCSPartsInerface {
-public:
-    int mode;
-    float modeTimer;
-    int cur;
-    XfSlot slots[2];
-    int timer;
-    clMnTimeSprTask *cd;    /* the countdown timer */
-    MnPromptPair *prompts;  /* pedal and wheel prompts */
-    clCSPartsWindowArrow *arrow;
-    clCSPartsYNWindow(int n);
-    virtual ~clCSPartsYNWindow();
-    virtual void Update();
-    virtual void Draw();
-    virtual void Render();
-    virtual bool IsReady();
-    virtual void DrawExtra();
-};
+#include "game/types/clCSPartsYNWindow.h"
 inline bool TickTimer(clCSPartsYNWindow *self) {
     if (self->timer > 0) {
         self->timer--;
