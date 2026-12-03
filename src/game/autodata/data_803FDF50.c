@@ -55,7 +55,7 @@ const char *g_pcbIpTable[8] = {
     (const char *)&lbl_8031123C, (const char *)&lbl_8031124C
 };
 /* decl: wchar * */
-void *Backup_ClearHiScores_data_803FDF70[10] = {
+void *g_defaultHiScoreNames[10] = {
     (void *)&data_803FDF28_rodata_8031125C,
     (void *)&data_803FDF28_rodata_8031125C,
     (void *)&lbl_806D2EA0,
@@ -90,7 +90,7 @@ BuiltinLightDescPad g_sceneDefaultLightDesc = {
     { 0, &data_803FDF28_data_803FDFDC, 0x0004, 0, { 0xFF, 0xFF, 0xFF, 0xFF },
     0, 0, 0 }, 0
 };
-float KartTireFX_Ctor_data_803FE018[14] = {
+float g_kartTireFxScaleByKind[14] = {
     1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
     1.0f, 1.0f, 1.0f, 1.0f, 0.75f, 0.0f
 };

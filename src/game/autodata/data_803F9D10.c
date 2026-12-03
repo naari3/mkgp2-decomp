@@ -13,7 +13,7 @@ extern char __RTTI__16clItemBoxManager[];
 extern char clItemBoxResponder_data_806CEEB8[];
 
 
-int ItemBox_ProcessPickup_data_803F9D10[39] = {
+int g_multiItemByCount[39] = {
     61, 280, 281, 50, 286, 287, 23, 278,
     279, 80, 284, 285, 57, 282, 283, 64,
     288, 289, 43, 290, 291, 70, 292, 293,

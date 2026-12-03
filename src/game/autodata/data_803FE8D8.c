@@ -695,7 +695,7 @@ char *chara_mario_head_null_joint[13] = {
     (char *)&lbl_80315338,
     (char *)&lbl_80315358
 };
-int *Items_data_803FED28[6] = {
+int *g_variantItemTables[6] = {
     (int *)&data_803FE480_rodata_80315F88,
     (int *)&data_803FE480_rodata_80315FBC,
     (int *)&data_803FE480_rodata_80315FF0,
