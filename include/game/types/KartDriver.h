@@ -108,8 +108,8 @@ struct KartDriver {
     /* 0x318 */ float a318;
     /* 0x31C */ float a31C;
     /* 0x320 */ float a320;
-    /* 0x324 */ float a324;
-    /* 0x328 */ float a328;
+    /* 0x324 */ float engineRestY;  /* the engine joint's Y translation after Init (joint 8) */
+    /* 0x328 */ float bodyRestY;  /* the body joint's Y translation after Init (joint 9) */
     /* 0x32C */ struct EffectState *effectState;
     /* 0x330 */ unsigned char pad_330[0x8];
     /* 0x338 */ float velocity[3];
