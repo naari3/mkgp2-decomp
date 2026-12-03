@@ -34,16 +34,7 @@ void clItemBoxManager_LoadAssets(void);
 void clItemboxCheck_Destroy(void);
 void clItemboxCheck_Create(void *table);
 }
-class ScopedTimer_p5 {
-public:
-ScopedTimer_p5(int slot) { m_slot = slot; m_startTick = OSGetTick(); }
-~ScopedTimer_p5() {
-Profiler_RecordFrame(m_slot, (float)(((OSGetTick() - m_startTick) << 3) / ((*(volatile unsigned int *)0x800000F8 >> 2) / 125000)) / lbl_806D2A10);
-}
-private:
-unsigned int m_startTick;
-int m_slot;
-};
+#include "game/types/ScopedTimer.h"
 template <class T> struct equal_to_p5 {
 bool operator()(const T &a, const T &b) const { return a == b; }
 };
@@ -284,7 +275,7 @@ return clItemBoxManager_Get();
 }
 extern "C" void clItemBoxManager_Update(clItemBoxManager *self)
 {
-ScopedTimer_p5 timer(0x24);
+ScopedTimer timer(0x24);
 clItemBoxManager_Update_Inner(self);
 }
 extern "C" void clItemBoxManager_Update_Inner(clItemBoxManager *self)
@@ -331,7 +322,7 @@ clItemBoxResponder_CmdSlotCountdown(*rt);
 }
 extern "C" void clItemBoxManager_Draw(clItemBoxManager *self)
 {
-ScopedTimer_p5 timer(0x24);
+ScopedTimer timer(0x24);
 clItemBoxManager_Draw_Inner(self);
 }
 extern "C" void clItemBoxManager_Draw_Inner(clItemBoxManager *self)

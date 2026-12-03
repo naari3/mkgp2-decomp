@@ -5,7 +5,7 @@ typedef void (*AnimCallback)(void);
 #include "game/types/AnimRow.h"
 #include "game/types/clNormal3D.h"
 extern "C" {
-unsigned int OSGetTick(void);
+unsigned long OSGetTick(void);
 void Profiler_RecordFrame(int, float);
 void HSD_JObjAddAnimAll(HSD_JObj *, void *, void *, void *);
 void HSD_JObjReqAnimByFlags(HSD_JObj *, unsigned int, float);
@@ -17,18 +17,8 @@ void HSD_JObjCheckDepend(HSD_JObj *);
 extern const float lbl_806D2340;
 extern const float lbl_806D2360;
 }
-class ScopedTimer {
-public:
-    inline ScopedTimer(int id) { slot = id; start = OSGetTick(); }
-    inline ~ScopedTimer() {
-        Profiler_RecordFrame(slot,
-            (float)(((OSGetTick() - start) * 8) /
-                ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D2360);
-    }
-private:
-    unsigned int start;
-    int slot;
-};
+#define SCOPEDTIMER_DIVISOR lbl_806D2360
+#include "game/types/ScopedTimer.h"
 static inline void *First(void **list) { if (list == 0) return 0; return list[0]; }
 static inline void Attach(clNormal3D *self, AnimRow *row) {
     void *joint = First(row->joint);
