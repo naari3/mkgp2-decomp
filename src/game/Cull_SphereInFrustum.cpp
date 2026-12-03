@@ -23,12 +23,7 @@ struct PObj {
     char pad0[4];
     PObj *next;
 };
-struct DObj {
-    char pad0[4];
-    DObj *next;
-    char pad8[4];
-    PObj *pobj;
-};
+#include "game/types/DObj.h"
 struct JObj {
     char pad0[8];
     JObj *next;
