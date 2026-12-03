@@ -6,7 +6,7 @@
 extern char *g_dbgConsoleBuf;
 extern unsigned int g_dbgConsoleCols;
 extern unsigned int g_dbgConsoleRows;
-extern char lbl_80677D18[0x100];
+extern char g_dbgConsolePrintBuf[0x100];
 extern const char lbl_80376E10[];
 extern const char lbl_80376E24[];
 extern int vsprintf(char *buf, const char *fmt, va_list ap);
@@ -28,9 +28,9 @@ void DbgConsole_Printf(int x, int y, const char *fmt, ...) {
     if (g_dbgConsoleBuf == 0) return;
     if (y < 0 || (unsigned int)y >= g_dbgConsoleRows) return;
     va_start(ap, fmt);
-    n = vsprintf(lbl_80677D18, fmt, ap);
+    n = vsprintf(g_dbgConsolePrintBuf, fmt, ap);
     if (n >= 0x100) OSPanic(lbl_80376E10, 0x4c, lbl_80376E24);
-    Console_PutRow(g_dbgConsoleBuf + y * g_dbgConsoleCols, x, lbl_80677D18, n);
+    Console_PutRow(g_dbgConsoleBuf + y * g_dbgConsoleCols, x, g_dbgConsolePrintBuf, n);
 }
 
 extern char *strncat(char *, const char *, unsigned long);
