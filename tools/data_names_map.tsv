@@ -6185,8 +6185,8 @@ lbl_806D13C0	TaMode_FrameUpdate_bss_806D13C0
 lbl_806D13C4	TaMode_FrameUpdate_bss_806D13C4
 lbl_806D13C8	TaMode_FrameUpdate_bss_806D13C8
 lbl_806D13CC	TaMode_Init_bss_806D13CC
-lbl_806D13D0	RankLog_bss_806D13D0
-lbl_806D13EC	RankLog_bss_806D13EC
+lbl_806D13D0	g_titleResultDetermined
+lbl_806D13EC	g_technicalSection
 lbl_806D13F0	g_rankLogPrevSection
 lbl_806D1404	g_titleRoundCup
 lbl_806D1408	g_titleRoundLong

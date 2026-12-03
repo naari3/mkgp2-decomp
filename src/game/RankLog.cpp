@@ -38,7 +38,7 @@ typedef struct KartResult {
 extern int g_gameMode;
 extern int GetDisplayBufferIndex(void);
 
-extern int RankLog_bss_806D13EC;
+extern int g_technicalSection;
 extern int g_rankLogPrevSection;
 extern int g_technicalTitleGrade;
 extern int g_raceResult;
@@ -76,7 +76,7 @@ extern int g_titleRoundReverse;
 extern int g_consecutiveWins;
 extern int g_scoreThreshold;
 extern int g_playCount;
-extern unsigned char RankLog_bss_806D13D0;
+extern unsigned char g_titleResultDetermined;
 extern int g_stagingTitleId;
 extern int g_titleParam;
 extern int g_nameId;
@@ -679,9 +679,9 @@ clRankLog *TitleTracker_GetOrCreateSingleton(void)
 
 int get_title_result(void *self, int *title, int *param, int *name)
 {
-    if (RankLog_bss_806D13D0 == 0) {
+    if (g_titleResultDetermined == 0) {
         DetermineTitle(1);
-        RankLog_bss_806D13D0 = 1;
+        g_titleResultDetermined = 1;
     }
     if (g_stagingTitleId > 0) {
         *title = g_stagingTitleId;
@@ -752,7 +752,7 @@ void RankLog_InitStartRace(void *self)
     g_airStateFrames = -1;
     g_totalRaces = 0;
     g_allCoursesCleared = 0;
-    RankLog_bss_806D13EC = 0;
+    g_technicalSection = 0;
     g_rankLogPrevSection = 0;
     g_technicalTitleGrade = -1;
     g_totalDistance = 0;
@@ -794,7 +794,7 @@ void RankLog_Reset(void *self)
     g_prevPrevRaceResult = 0;
     g_raceResult = -1;
     g_consecutiveWins = 0;
-    RankLog_bss_806D13D0 = 0;
+    g_titleResultDetermined = 0;
     g_stagingTitleId = 0;
     g_titleParam = 0;
     g_nameId = 0;
@@ -806,7 +806,7 @@ void RankLog_Reset(void *self)
 
 void TitleStats_ResetRaceStagingState(void *self)
 {
-    RankLog_bss_806D13D0 = 0;
+    g_titleResultDetermined = 0;
     g_stagingTitleId = 0;
     g_titleParam = 0;
     g_nameId = 0;
@@ -993,7 +993,7 @@ void TitleStats_AccumDistanceCounter(void *self, int slot, unsigned char moving)
 
 void RankLog_UpdateTechnicalFlag(void *self, int v)
 {
-    RankLog_bss_806D13EC = v;
+    g_technicalSection = v;
     if (v > 0) {
         g_technicalTitleGrade = 2;
     }
@@ -1002,7 +1002,7 @@ void RankLog_UpdateTechnicalFlag(void *self, int v)
 void TitleTracker_ResetPerRound(void *self, int slot, int newRound)
 {
     if (IsLocalSlot(slot) == 1) {
-        if (newRound == 1 && RankLog_bss_806D13EC > 0) {
+        if (newRound == 1 && g_technicalSection > 0) {
             if (RoundResult_GetInstance()->coinGoal == RoundResult_GetInstance()->coins) {
                 g_technicalTitleGrade = 0;
             }
@@ -1015,7 +1015,7 @@ void TitleTracker_ResetPerRound(void *self, int slot, int newRound)
 void RankLog_SetRaceResult(void *self, int slot, void *result, int score)
 {
     if (IsLocalSlot(slot) == 1) {
-        if (RankLog_bss_806D13EC > 0 && RankLog_bss_806D13EC == g_rankLogPrevSection) {
+        if (g_technicalSection > 0 && g_technicalSection == g_rankLogPrevSection) {
             g_technicalTitleGrade = 1;
         }
         g_raceResult = (int)result;
