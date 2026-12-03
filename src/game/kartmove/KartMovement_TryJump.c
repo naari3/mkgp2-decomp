@@ -1,6 +1,6 @@
 #include "game/types/Vec3.h"
 
-typedef struct Kart {
+typedef struct KartJumpView {
     unsigned char pad0[0x40];
     Vec3 pos;
     unsigned char pad4c[0x68 - 0x4c];
@@ -18,7 +18,7 @@ typedef struct Kart {
     unsigned char pad2ac[4];
     Vec3 x2b0;
     unsigned char x2bc;
-} Kart;
+} KartJumpView;
 
 extern const float lbl_806D96D0;
 extern const float lbl_806D96D4;
@@ -37,7 +37,7 @@ static inline void RemoveComponent(Vec3 *v, Vec3 *n) {
     v->z -= n->z * d;
 }
 
-int KartMovement_TryJump(Kart *k, float f) {
+int KartMovement_TryJump(KartJumpView *k, float f) {
     int n;
     float zero;
 
