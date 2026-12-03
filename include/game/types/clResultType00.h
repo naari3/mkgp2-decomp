@@ -14,7 +14,7 @@ struct clResultInterface : clSceneInterface, private ResultHost {
     virtual void Update();
     virtual void Draw();
     int state;
-    HudChild *child;
+    clSceneInterface *child;  /* the running result scene */
     virtual void Enter(unsigned int)=0;
     virtual void Leave(unsigned int)=0;
 };
