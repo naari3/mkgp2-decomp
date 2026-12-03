@@ -103,7 +103,7 @@ void CoinCounter_dtor(CoinCounter *p, int flag);
 void CoinCounter_Draw(CoinCounter *p);
 void CoinCounter_Update(CoinCounter *p);
 void CoinCounter_Show(CoinCounter *p);
-void fn_801D1684(Panel *p);
+void CourseBanner_Update(Panel *p);
 void SpriteHandle_DrawOnce(ResCtrl *r, int mode);
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
@@ -495,7 +495,7 @@ void clRsContinueTaskBT::Update() {
         }
     }
     CoinCounter_Draw(counter);
-    fn_801D1684(panel.p);
+    CourseBanner_Update(panel.p);
 }
 
 
