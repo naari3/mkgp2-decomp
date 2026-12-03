@@ -345,7 +345,6 @@ static const char *characterNamesRoman[13] = {
 };
 
 
-#pragma cplusplus off
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 static inline const char *RankingCharacterName(int character) {
@@ -357,7 +356,6 @@ static inline int RankingNameOffset(void) {
     return -6;
 }
 C_REGION_END
-#pragma cplusplus reset
 
 enum RankingDriverMode { RankingDriverNormal, RankingDriverAlternate = 2 };
 

@@ -12,7 +12,6 @@ extern unsigned char lbl_806D7B0C[1];
  * order and the compiler emits the RTTI, vtables and base lists of all five
  * classes (0x8048EEE8..0x8048EF78, 0x806CF750..0x806CF788).
  */
-#pragma cplusplus on
 
 extern "C" void MemoryManager_TimedFree(void *p);
 extern "C" void Sprite_Destroy(void *s, int flag);

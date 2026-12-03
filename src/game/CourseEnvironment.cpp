@@ -263,9 +263,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0
 };
-#pragma explicit_zero_data on
 #include "src/game/CourseEnvironment_tables.inc"
-#pragma explicit_zero_data reset
 #pragma force_active reset
 
 extern "C" {
