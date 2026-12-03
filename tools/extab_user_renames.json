@@ -8573,8 +8573,8 @@
     "__ct__16clGameTimeAttackFv": "TaMode_Init",
     "__ct__7TaSoundFi": "fn_8023EA80",
     "__dt__16clGameTimeAttackFv": "TaMode_Dtor",
-    "FrameUpdate__16clGameTimeAttackFv": "TaMode_FrameUpdate",
-    "Render__16clGameTimeAttackFv": "BtMode_RenderFrame",
+    "Update__16clGameTimeAttackFv": "TaMode_FrameUpdate",
+    "Draw__16clGameTimeAttackFv": "BtMode_RenderFrame",
     "__RTTI__16clGameTimeAttack": "extern:TaMode_RTTI_806CF1A8",
     "__RTTI__11clGameWorld": "extern:GameModeBase_RTTI_806CF1A0"
   },

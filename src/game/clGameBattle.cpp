@@ -32,13 +32,7 @@ extern "C" const VsVec VSMode_FrameUpdate_rodata_80320D74 = { 0.0f, 0.0f, 0.0f }
 extern "C" const VsVec VSMode_FrameUpdate_rodata_80320D80 = { 0.0f, 0.0f, 0.0f };
 
 
-class clGameWorld {
-public:
-    clGameWorld() {}
-    virtual ~clGameWorld() {}
-    virtual int Update() = 0;
-    virtual void Draw() = 0;
-};
+#include "game/types/clGameWorld.h"
 class clGameBattle : public clGameWorld {
 public:
     clGameBattle();
