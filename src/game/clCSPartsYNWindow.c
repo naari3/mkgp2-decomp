@@ -75,7 +75,6 @@ void clCSPartsYNWindow_DrawSprite(clCSPartsYNWindow *self, int idx, int a, int b
 
 
 #include "game/CSParts.h"
-#include "game/types/VObj14.h"
 extern "C" void YnSelectSound(void *);
 #include "game/types/MnPromptPair.h"
 #include "game/types/clCSPartsWindowArrow.h"

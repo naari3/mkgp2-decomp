@@ -10,9 +10,7 @@ extern unsigned char lbl_806D7CC0[4];
 #include "game/types/PlayerData.h"
 
 
-#include "game/types/Pad14.h"
 
-#include "game/types/VObj14.h"
 
 
 #include "game/types/LapSlot.h"
@@ -211,11 +209,8 @@ struct ObjPair {
 
 #include "game/types/ResultFader.h"
 
-#include "game/types/Pad14F.h"
 
-#include "game/types/VObj14F.h"
 
-#include "game/types/VObjCF.h"
 
 #include "game/types/clInputInterface.h"
 

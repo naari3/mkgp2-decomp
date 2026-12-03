@@ -19,9 +19,7 @@ extern unsigned char lbl_806D7E8C[7];
 #include "game/types/clCSModel.h"
 
 
-#include "game/types/Pad14.h"
 
-#include "game/types/VObj14.h"
 
 
 #include "game/types/LapSlot.h"
@@ -32,7 +30,6 @@ extern unsigned char lbl_806D7E8C[7];
 
 #include "game/types/Spark.h"
 
-#include "game/types/StepHolder.h"
 
 #include "game/types/KartVariant.h"
 
@@ -266,9 +263,7 @@ struct ObjPair {
 
 #include "game/types/Sprite.h"
 
-#include "game/types/Pad14F.h"
 
-#include "game/types/VObj14F.h"
 
 
 #include "game/types/clInputInterface.h"
