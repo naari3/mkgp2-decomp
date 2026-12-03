@@ -621,7 +621,7 @@ public:
     unsigned char glow;
     clCSResultChallenge(int layer, unsigned char active, int mode, int id);
     virtual ~clCSResultChallenge();
-    virtual void Delete();
+    virtual void Finish();
     virtual void Update();
     virtual void Draw();
     static clCSResultChallenge *CheckType(clYTaskInterface *);
@@ -1041,7 +1041,7 @@ void clCSResultChallenge::Update() {
         }
         break;
     case 5:
-        this->fC = 1;
+        this->finishState = 1;
         return;
     }
     this->rot += this->rotSpeed;

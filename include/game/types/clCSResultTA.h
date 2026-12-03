@@ -28,7 +28,7 @@ public:
     clCSResultTA(int layer, int id);
     virtual void Draw();
     virtual ~clCSResultTA();
-    virtual void Delete() { delete this; }
+    virtual void Finish() { delete this; }
     virtual void Update();
 };
 
