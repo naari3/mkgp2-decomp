@@ -3,38 +3,8 @@
  * Positions remain an external 84-byte aggregate, copied into a local.
  * NonMatching: five growth-clamp instructions retain an f1/f2 web swap.
  */
-struct DustVec3 { float x, y, z; };
+#include "game/types/DustEffect.h"
 struct DustPositions { DustVec3 entries[7]; };
-struct DustKartState {
-    unsigned char pad00[0x10];
-    unsigned long long bits;
-};
-struct DustKart {
-    unsigned char pad00[0x238];
-    int visible;
-    unsigned char pad23c[0xc8];
-    DustKartState *state;
-};
-struct DustEffect {
-    unsigned char pad00[0x10];
-    int index;
-    unsigned char slot[0x14];
-    unsigned char visible;
-    unsigned char pad29[3];
-    float lifetime;
-    unsigned char pad30[0x5c];
-    DustVec3 position;
-    unsigned char pad98[0xc];
-    DustVec3 velocity;
-    float scale;
-    signed char phase, subphase;
-    unsigned char padb6[0x66];
-    DustKart *kart;
-    unsigned char pad120[0x30];
-    float growth, stretch;
-    unsigned char pad158[0x28];
-    unsigned int delay, triggerDelay, timer2, timer3;
-};
 extern "C" {
 extern DustPositions KartFx_DustStreamerPieceTick_rodata_8032A65C;
 extern float lbl_805DF3D0[16];
