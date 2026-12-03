@@ -64,13 +64,13 @@ inline FlowDispatcher::FlowDispatcher(FlowEntry *t, int s) {
     DebugLog_LvIdMsg(0, 0, lbl_806D2264);
 }
 
-extern "C" FlowDispatcher *FlowDispatcher_Create_bss_806D0F80;
+extern "C" FlowDispatcher *g_flowDispatcher;
 
 #include "game/FlowScopedTimer.h"
 
 extern "C" FlowDispatcher *FlowDispatcher_Create(FlowEntry *table, int start) {
-    if (FlowDispatcher_Create_bss_806D0F80 == 0) {
-        FlowDispatcher_Create_bss_806D0F80 = new FlowDispatcher(table, start);
+    if (g_flowDispatcher == 0) {
+        g_flowDispatcher = new FlowDispatcher(table, start);
     }
-    return FlowDispatcher_Create_bss_806D0F80;
+    return g_flowDispatcher;
 }

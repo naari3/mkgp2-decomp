@@ -31,9 +31,9 @@ struct PObj {
 extern "C" {
 extern float (*CourseObjects_801375D8_bss_806D1518)[4];
 extern float *CourseObjects_801375D8_bss_806D151C;
-extern Vec3f CourseObjects_801375D8_bss_80677CB8;
-extern Occluder *CourseObjects_801375D8_bss_806D1524;
-extern Occluder *CourseObjects_801375D8_bss_806D1520;
+extern Vec3f g_cullViewCenter;
+extern Occluder *g_activeOccluders;
+extern Occluder *g_occluders;
 void PSMTXMultVec(const float (*m)[4], const Vec3f *src, Vec3f *dst);
 void PSVECCrossProduct(const Vec3f *a, const Vec3f *b, Vec3f *axb);
 void Vec3_Normalize(const Vec3f *src, Vec3f *dst);
@@ -108,29 +108,29 @@ static inline unsigned char SphereNotOccluded(const Occluder *o, const Vec3f *v,
     return 0;
 }
 
-/* Same frustum test as SphereInViewFrustum, writing the view-space centre to CourseObjects_801375D8_bss_80677CB8. */
+/* Same frustum test as SphereInViewFrustum, writing the view-space centre to g_cullViewCenter. */
 static inline unsigned char SphereInViewFrustumGlobal(const Vec3f *p, float r)
 {
-    CourseObjects_801375D8_bss_80677CB8.z = CourseObjects_801375D8_bss_806D1518[2][0] * p->x + CourseObjects_801375D8_bss_806D1518[2][1] * p->y + CourseObjects_801375D8_bss_806D1518[2][2] * p->z + CourseObjects_801375D8_bss_806D1518[2][3];
-    if (CourseObjects_801375D8_bss_80677CB8.z - r > CourseObjects_801375D8_bss_806D151C[16]) {
+    g_cullViewCenter.z = CourseObjects_801375D8_bss_806D1518[2][0] * p->x + CourseObjects_801375D8_bss_806D1518[2][1] * p->y + CourseObjects_801375D8_bss_806D1518[2][2] * p->z + CourseObjects_801375D8_bss_806D1518[2][3];
+    if (g_cullViewCenter.z - r > CourseObjects_801375D8_bss_806D151C[16]) {
         return 0;
     }
-    if (CourseObjects_801375D8_bss_80677CB8.z + r < CourseObjects_801375D8_bss_806D151C[17]) {
+    if (g_cullViewCenter.z + r < CourseObjects_801375D8_bss_806D151C[17]) {
         return 0;
     }
     float x = CourseObjects_801375D8_bss_806D1518[0][0] * p->x + CourseObjects_801375D8_bss_806D1518[0][1] * p->y + CourseObjects_801375D8_bss_806D1518[0][2] * p->z + CourseObjects_801375D8_bss_806D1518[0][3];
-    CourseObjects_801375D8_bss_80677CB8.x = x;
-    if (x * CourseObjects_801375D8_bss_806D151C[0] + CourseObjects_801375D8_bss_80677CB8.z * CourseObjects_801375D8_bss_806D151C[2] > r) {
+    g_cullViewCenter.x = x;
+    if (x * CourseObjects_801375D8_bss_806D151C[0] + g_cullViewCenter.z * CourseObjects_801375D8_bss_806D151C[2] > r) {
         return 0;
     }
-    if (x * CourseObjects_801375D8_bss_806D151C[4] + CourseObjects_801375D8_bss_80677CB8.z * CourseObjects_801375D8_bss_806D151C[6] > r) {
+    if (x * CourseObjects_801375D8_bss_806D151C[4] + g_cullViewCenter.z * CourseObjects_801375D8_bss_806D151C[6] > r) {
         return 0;
     }
-    CourseObjects_801375D8_bss_80677CB8.y = CourseObjects_801375D8_bss_806D1518[1][0] * p->x + CourseObjects_801375D8_bss_806D1518[1][1] * p->y + CourseObjects_801375D8_bss_806D1518[1][2] * p->z + CourseObjects_801375D8_bss_806D1518[1][3];
-    if (CourseObjects_801375D8_bss_80677CB8.y * CourseObjects_801375D8_bss_806D151C[9] + CourseObjects_801375D8_bss_80677CB8.z * CourseObjects_801375D8_bss_806D151C[10] > r) {
+    g_cullViewCenter.y = CourseObjects_801375D8_bss_806D1518[1][0] * p->x + CourseObjects_801375D8_bss_806D1518[1][1] * p->y + CourseObjects_801375D8_bss_806D1518[1][2] * p->z + CourseObjects_801375D8_bss_806D1518[1][3];
+    if (g_cullViewCenter.y * CourseObjects_801375D8_bss_806D151C[9] + g_cullViewCenter.z * CourseObjects_801375D8_bss_806D151C[10] > r) {
         return 0;
     }
-    if (CourseObjects_801375D8_bss_80677CB8.y * CourseObjects_801375D8_bss_806D151C[13] + CourseObjects_801375D8_bss_80677CB8.z * CourseObjects_801375D8_bss_806D151C[14] > r) {
+    if (g_cullViewCenter.y * CourseObjects_801375D8_bss_806D151C[13] + g_cullViewCenter.z * CourseObjects_801375D8_bss_806D151C[14] > r) {
         return 0;
     }
     return 1;
@@ -144,12 +144,12 @@ extern "C" unsigned char Cull_SphereInFrustum(const Vec3f *p, float r)
 extern "C" unsigned char Cull_SphereVisibleEx(const Vec3f *p, Vec3f *out, float r)
 {
     if (out == 0) {
-        out = &CourseObjects_801375D8_bss_80677CB8;
+        out = &g_cullViewCenter;
     }
     if (!SphereInViewFrustum(p, out, r)) {
         return 0;
     }
-    for (Occluder *o = CourseObjects_801375D8_bss_806D1524; o != 0; o = o->activeNext) {
+    for (Occluder *o = g_activeOccluders; o != 0; o = o->activeNext) {
         if (!SphereNotOccluded(o, out, r)) {
             return 0;
         }
@@ -162,8 +162,8 @@ extern "C" unsigned char Cull_SphereVisible(const Vec3f *p, float r)
     if (!SphereInViewFrustumGlobal(p, r)) {
         return 0;
     }
-    for (Occluder *o = CourseObjects_801375D8_bss_806D1524; o != 0; o = o->activeNext) {
-        if (!SphereNotOccluded(o, &CourseObjects_801375D8_bss_80677CB8, r)) {
+    for (Occluder *o = g_activeOccluders; o != 0; o = o->activeNext) {
+        if (!SphereNotOccluded(o, &g_cullViewCenter, r)) {
             return 0;
         }
     }
@@ -176,13 +176,13 @@ extern "C" void Cull_BeginFrame(float (*m)[4], float *frustum)
     Occluder *tail;
     CourseObjects_801375D8_bss_806D1518 = m;
     CourseObjects_801375D8_bss_806D151C = frustum;
-    CourseObjects_801375D8_bss_806D1524 = 0;
+    g_activeOccluders = 0;
     tail = 0;
-    for (o = CourseObjects_801375D8_bss_806D1520; o != 0; o = o->next) {
+    for (o = g_occluders; o != 0; o = o->next) {
         Vec3f v;
         if (SphereInViewFrustum(&o->center, &v, o->radius) && Occluder_ProjectToView(&o->shape)) {
             if (tail == 0) {
-                CourseObjects_801375D8_bss_806D1524 = o;
+                g_activeOccluders = o;
                 tail = o;
                 o->activeNext = 0;
             } else {
@@ -258,7 +258,7 @@ extern "C" unsigned char Occluder_ProjectToView(OccluderShape *s)
 
 extern "C" void Occluder_FreeAll(void)
 {
-    Occluder *p = CourseObjects_801375D8_bss_806D1520;
+    Occluder *p = g_occluders;
     while (p) {
         Occluder *next = p->next;
         if (p) {
@@ -266,8 +266,8 @@ extern "C" void Occluder_FreeAll(void)
         }
         p = next;
     }
-    CourseObjects_801375D8_bss_806D1520 = 0;
-    CourseObjects_801375D8_bss_806D1524 = 0;
+    g_occluders = 0;
+    g_activeOccluders = 0;
 }
 
 void *operator new(size_t size);
@@ -323,8 +323,8 @@ extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
                     if (DList_GetWorldQuad(jobj, pobj, &v[0], &v[1], &v[2], &v[3])) {
                         Occluder *o = new Occluder(&v[0], &v[1], &v[2], &v[3]);
                         Occluder *p;
-                        if ((p = CourseObjects_801375D8_bss_806D1520) == 0) {
-                            CourseObjects_801375D8_bss_806D1520 = o;
+                        if ((p = g_occluders) == 0) {
+                            g_occluders = o;
                         } else {
                             while (p->next) {
                                 p = p->next;
