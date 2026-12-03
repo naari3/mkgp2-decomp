@@ -3872,7 +3872,6 @@
     "HideAll__10HudManagerFv": "HudManager_HideAll"
   },
   "src/game/HudManagerModes.cpp": {
-    "__ct__19clCSResultChallengeFiiii": "__ct__19clCSResultChallengeFiUcii",
     "HideAll__10HudManagerFv": "HudManager_HideAll"
   },
   "src/game/HudManagerLap.cpp": {
@@ -11329,7 +11328,6 @@
   "src/game/clCSSceneTest.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__13clCSPartsKartFiiii": "__ct__19clCSResultChallengeFiUcii",
     "@508": "@etb_8000FC20",
     "@509": "@eti_80025D24",
     "@534": "@etb_8000FC28",

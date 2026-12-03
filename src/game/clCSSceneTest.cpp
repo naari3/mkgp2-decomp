@@ -98,7 +98,7 @@ public:
 #include "game/types/clCSPartsInerface.h"
 struct clCSResultGP : clCTaskInterface { char bytes[0x78 - 0x10]; clCSResultGP(int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
 struct clCSResultTA : clCTaskInterface { char bytes[0x7c - 0x10]; clCSResultTA(int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
-struct clCSPartsKart : clCTaskInterface { char bytes[0xa0 - 0x10]; clCSPartsKart(int, int, int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
+struct clCSResultChallenge : clCTaskInterface { char bytes[0xa0 - 0x10]; clCSResultChallenge(int, unsigned char, int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
 struct clCSPartsChallenge : clCSPartsInerface { char bytes[0x44 - 0x18]; clCSPartsChallenge(); };
 struct clCSPartsYNWindow : clCSPartsInerface { char bytes[0x84 - 0x18]; clCSPartsYNWindow(int); };
 struct clCSPartsMsgWindow : clCSPartsInerface { char bytes[0x48 - 0x18]; clCSPartsMsgWindow(); };
@@ -543,7 +543,7 @@ clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
         panel = new clCSResultTA(0, 0);
         break;
     case 2:
-        if (!value) panel = new clCSPartsKart(0, 0, 1, 0);
+        if (!value) panel = new clCSResultChallenge(0, 0, 1, 0);
         else {
             int count = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1 ? 10 : 5;
             for (int i = 0; i < 3; i++) {
