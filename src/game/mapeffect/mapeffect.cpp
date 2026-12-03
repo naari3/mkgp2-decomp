@@ -494,7 +494,7 @@ struct clMoveTex : clMapEffectParts {
 #include "game/types/clMRAirShip.h"
 #include "game/types/clMRPukupuku.h"
 PART1C(clDNFlash, 0x1300)
-PART1C(clDNStartDino, 0x528)
+#include "game/types/clDNStartDino.h"
 #include "game/types/clDNLensflare.h"
 PART1C(clDNStartCamera, 0x158)
 #include "game/types/clDNBress.h"

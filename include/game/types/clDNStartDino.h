@@ -1,0 +1,44 @@
+#ifndef GAME_TYPES_CLDNSTARTDINO_H
+#define GAME_TYPES_CLDNSTARTDINO_H
+
+#include "game/types/Vec3f.h"
+#include "game/types/FirePuff.h"
+#include "game/types/clMapEffectParts.h"
+
+struct HSD_JObj;
+struct clNormal3D;
+struct GateAnim;
+struct Hinoko;
+
+/* The DN course's start gate dinosaur and its fire (clDNStartDino.cpp). */
+struct clDNStartDino : clMapEffectParts {
+    clNormal3D *gate;
+    GateAnim *anim;
+    clNormal3D *unused;
+    clNormal3D *fire;
+    HSD_JObj *fireL;
+    HSD_JObj *fireR;
+    float f1C;
+    Vec3f firePos[2];
+    Vec3f fireDir[2];
+    int rnd;
+    unsigned char fireOn;
+    int cooldown;
+    unsigned char hideGate;
+    unsigned char hideFire;
+    int timer;
+    FirePuff puffs[20];
+    FirePuff *freePuffs[2];
+    Hinoko *hinoko;
+    int jointSet;
+    unsigned char challenge;
+
+    clDNStartDino(HSD_JObj *at);
+    virtual ~clDNStartDino();
+    virtual void Update();
+    virtual void Draw();
+    void SpawnFire();
+    void Animate();
+};
+
+#endif /* GAME_TYPES_CLDNSTARTDINO_H */
