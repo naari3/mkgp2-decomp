@@ -6290,73 +6290,10 @@ game/miyazakiconsole/DbgConsole.c:
 	extabindex  start:0x80026A44 end:0x80026A80
 	.text       start:0x8017FF10 end:0x801801CC
 
-game/miyazakiconsole/DbgMenu_DeleteChildren.cpp:
-	extab       start:0x80011A80 end:0x80011A88
-	extabindex  start:0x80026A80 end:0x80026A8C
-	.text       start:0x801801CC end:0x8018041C
-
-game/miyazakiconsole/MenuItem_Dtor.c:
-	extab       start:0x80011A88 end:0x80011A90
-	extabindex  start:0x80026A8C end:0x80026A98
-	.text       start:0x8018041C end:0x80180458
-
-game/miyazakiconsole/Menu_Clear.c:
-	extab       start:0x80011A90 end:0x80011A98
-	extabindex  start:0x80026A98 end:0x80026AA4
-	.text       start:0x80180458 end:0x801804CC
-
-game/miyazakiconsole/DbgMenu_AddItem.cpp:
-	extab       start:0x80011A98 end:0x80011AA0
-	extabindex  start:0x80026AA4 end:0x80026AB0
-	.text       start:0x801804CC end:0x801805AC
-
-game/miyazakiconsole/DbgMenu_SetCallback.c:
-	.text       start:0x801805AC end:0x801805B4
-
-game/miyazakiconsole/Menu_Dtor.cpp:
-	extab       start:0x80011AA0 end:0x80011AA8
-	extabindex  start:0x80026AB0 end:0x80026ABC
-	.text       start:0x801805B4 end:0x80180670
-
-game/miyazakiconsole/DbgMenu_OpenPopup.cpp:
-	extab       start:0x80011AA8 end:0x80011AC0
-	extabindex  start:0x80026ABC end:0x80026AC8
-	.text       start:0x80180670 end:0x801807E0
-
-game/miyazakiconsole/DbgMenu_Draw.cpp:
-	extab       start:0x80011AC0 end:0x80011AC8
-	extabindex  start:0x80026AC8 end:0x80026AD4
-	.text       start:0x801807E0 end:0x80180B34
-
-game/miyazakiconsole/DbgMenu_DrawAll.cpp:
-	extab       start:0x80011AC8 end:0x80011AD0
-	extabindex  start:0x80026AD4 end:0x80026AE0
-	.text       start:0x80180B34 end:0x80180C80
-
-game/miyazakiconsole/DbgMenu_ReadInput.cpp:
-	extab       start:0x80011AD0 end:0x80011AD8
-	extabindex  start:0x80026AE0 end:0x80026AEC
-	.text       start:0x80180C80 end:0x80181144
-
-game/miyazakiconsole/DbgMenu_Update.cpp:
-	extab       start:0x80011AD8 end:0x80011AE0
-	extabindex  start:0x80026AEC end:0x80026AF8
-	.text       start:0x80181144 end:0x8018137C
-
-game/miyazakiconsole/DbgMenu_CloseAll.cpp:
-	extab       start:0x80011AE0 end:0x80011AE8
-	extabindex  start:0x80026AF8 end:0x80026B04
-	.text       start:0x8018137C end:0x801814C8
-
-game/miyazakiconsole/DbgMenu_Pop.cpp:
-	extab       start:0x80011AE8 end:0x80011AF0
-	extabindex  start:0x80026B04 end:0x80026B10
-	.text       start:0x801814C8 end:0x801816AC
-
-game/miyazakiconsole/DbgMenu_Push.cpp:
-	extab       start:0x80011AF0 end:0x80011B08
-	extabindex  start:0x80026B10 end:0x80026B1C
-	.text       start:0x801816AC end:0x80181790
+game/miyazakiconsole/DbgMenu.cpp:
+	extab       start:0x80011A80 end:0x80011B08
+	extabindex  start:0x80026A80 end:0x80026B1C
+	.text       start:0x801801CC end:0x80181790
 
 game/debugdraw/DebugDraw.c:
 	extab       start:0x80011B08 end:0x80011B28

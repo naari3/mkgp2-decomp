@@ -759,3 +759,11 @@ trees take about 10 GB with `--keep`.
   file gets auto-inlined once the pieces are joined. If none of the file's
   small functions are inlined in the target, a file-wide
   `#pragma auto_inline off` is the faithful setting (game/bbox/BBox.c).
+- `-inline deferred` emits a file's functions in reverse source order, so a
+  group of pieces whose callers inline functions that sit *later* in the
+  address order is one deferred-inlining TU written the other way round.
+  miyazakiconsole/DbgMenu.cpp (14 pieces) matched as one unit once the
+  functions were listed last-address-first and `MenuItem::~MenuItem`,
+  `Menu::Clear` and `Menu::~Menu` became ordinary non-inline definitions at
+  their place in that order. `ga.py` compares by name and does not see a
+  wrong function order: check `powerpc-eabi-nm -n` on the object.

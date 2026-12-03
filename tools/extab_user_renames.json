@@ -861,11 +861,11 @@
     "__dt__10FlareStateFv": "dtor_8018F088"
   },
   "src/game/HomingMarker.cpp": {
-    "__dt__9EffectObjFv": "fn_801F7CD8",
+    "__dt__9EffectObjFv": "TPLHolder_dtor",
     "__dt__10EffectSlotFv": "dtor_80122120",
     "__ct__12EffectHandleFv": "EffectHandle_ctor",
-    "__ct__9EffectObjFPCc": "fn_801F7D50",
-    "__ct__10EffectSlotFv": "fn_801F7E98",
+    "__ct__9EffectObjFPCc": "TPLHolder_ctor",
+    "__ct__10EffectSlotFv": "G2DNodeDesc_ctor",
     "__ct__12HomingMarkerFP6Driver": "HomingMarker_ctor"
   },
   "src/game/ShadowCaster.cpp": {
@@ -1026,27 +1026,6 @@
   "src/game/mapobject/fn_8017B1C0.cpp": {
     "__ct__10clModelMgrFPv": "fn_8017B1C0",
     "__nw__FUl": "Alloc"
-  },
-  "src/game/miyazakiconsole/DbgMenu_AddItem.cpp": {
-    "__nw__FUl": "Alloc"
-  },
-  "src/game/miyazakiconsole/Menu_Dtor.cpp": {
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/miyazakiconsole/DbgMenu_OpenPopup.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/miyazakiconsole/DbgMenu_DeleteChildren.cpp": {
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/miyazakiconsole/DbgMenu_Update.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/miyazakiconsole/DbgMenu_CloseAll.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/objtable/fn_80190660.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree"
@@ -1300,13 +1279,6 @@
   },
   "src/game/bbox/BBox_EnsureChild.cpp": {
     "__nw__FUl": "Alloc"
-  },
-  "src/game/miyazakiconsole/DbgMenu_Push.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/miyazakiconsole/DbgMenu_Pop.cpp": {
-    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/mobjclass/JObjTree_SetAdjustColorAlpha.cpp": {
     "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
@@ -4763,7 +4735,7 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
     "__ct__11SceneSpriteFiii": "Sprite_InitWithAnim",
-    "__ct__6SprResFPc": "fn_801F7D50",
+    "__ct__6SprResFPc": "TPLHolder_ctor",
     "Draw__8SprSceneFUiUiUifffffffff": "fn_80154FB0",
     "__ct__16SceneCacheNormalFPCci": "clNormal3D_Construct",
     "__ct__15SceneCacheModelFPCci": "SceneModel_Init",
@@ -7832,11 +7804,10 @@
     "__RTTI__Q29nsG2DLoad10clLightSpr": "lbl_806D00B0",
     "__RTTI__Q29nsG2DLoad6clTile": "lbl_806D00B8",
     "__dt__10G2DGXStateFv": "dtor_80080330",
-    "__dt__14Holder801F7CD8Fv": "fn_801F7CD8",
-    "__ct__14Holder801F7D50Fi": "fn_801F7D50",
-    "__ct__11Obj801F7D50Fi": "__ct__9clTPLLoadFPCc",
+    "__dt__9TPLHolderFv": "TPLHolder_dtor",
+    "__ct__9TPLHolderFPCc": "TPLHolder_ctor",
     "__as__8NodeDescFRC8NodeDesc": "LBuf_ctor",
-    "__ct__12NodeDescInitFv": "fn_801F7E98",
+    "__ct__12NodeDescInitFv": "G2DNodeDesc_ctor",
     "__dt__12DrawQuad7F50Fv": "dtor_801F8214",
     "colorFlatS56": "lbl_803BEDE0",
     "colorDepthS56": "lbl_803BEE20",

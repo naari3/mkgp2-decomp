@@ -5,12 +5,12 @@
  * 0x806DA700..0x806DA708), compiled with -inline deferred: the definitions
  * are in reverse address order. docs/notes/rtti_classes.md, "clTPLLoad". */
 #include "game/types/size_t.h"
+#include "game/types/clTPLLoad.h"
 void *operator new[](size_t);
 void operator delete(void *);
 void operator delete[](void *);
 struct TextureHeader { unsigned short height,width; };
 struct PaletteEntryView { TextureHeader *texture; void *clut; };
-struct PaletteView { int unused; int count; };
 struct PaletteTextureView {
     char texture[0x20];
     char clut[0xC];
@@ -18,7 +18,6 @@ struct PaletteTextureView {
     float u0,v0,u1,v1;
 };
 extern "C" {
-void TEXLoadPalette_Retry(PaletteView **,const char *);
 void TEXReleasePalette(void **palette);
 void *AllocArray(unsigned long);
 PaletteEntryView *TEXGetPaletteEntry(PaletteView *,int);
@@ -26,18 +25,6 @@ void TEXBindPaletteEntry_CI(PaletteView *,void *,void *,int,int);
 void TEXBindPaletteEntry_RGB(PaletteView *,void *,int);
 extern const float lbl_806DA6C4,lbl_806DA708;
 }
-class clTPLexp {
-public:
-    /* the destructor is declared first so that the __vt__9clCGameKP pointer is at 0 */
-    virtual ~clTPLexp();
-    PaletteView *palette;
-    int refs;
-    int count; /* set before clTPLLoad's __vt__9clCGameKP pointer is stored, so it is the base's */
-    clTPLexp(const char *name) : palette(0), refs(1) {
-        TEXLoadPalette_Retry(&palette, name);
-        count = palette->count;
-    }
-};
 clTPLexp::~clTPLexp() {
     refs--;
     if (refs <= 0 && palette != 0) {
@@ -45,12 +32,6 @@ clTPLexp::~clTPLexp() {
         palette = 0;
     }
 }
-class clTPLLoad : public clTPLexp {
-public:
-    PaletteTextureView *data;
-    clTPLLoad(const char *name);
-    virtual ~clTPLLoad();
-};
 
 /* Deferred code generation: the functions are in reverse address order. */
 clTPLLoad::clTPLLoad(const char *name) : clTPLexp(name) {
