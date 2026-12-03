@@ -10,8 +10,10 @@ struct C8PromptHolder {
     C8PromptHolder(SpritePairOwner *q):p(q) {}
     ~C8PromptHolder() throw() { delete p; }
 };
+/* types/Sprite.h's layout, built through its own two-argument inline ctor
+ * (Sprite_CreateWithParams with fixed position, scale and angle). */
 struct C8ParamSprite {
-    int a,layer,b; float x,y,sx,sy,alpha; float scale; char pad[0xC];
+    int field0,layer; float time,x,y,scaleX,scaleY,rot,alpha; char pad[0xC];
     C8ParamSprite(int,int); ~C8ParamSprite();
 };
 struct C8SpriteBox {
