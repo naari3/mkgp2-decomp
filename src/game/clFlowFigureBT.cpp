@@ -19,7 +19,7 @@ extern "C" {
 extern unsigned char g_noCreditAtTitle;
 extern int lbl_806D11A8;
 extern int g_gameMode;
-extern const int lbl_804ECA18[5];
+extern const int g_figureBTPeerCountFrames[5];
 extern const float lbl_806DAC58;
 extern const float lbl_806DAC5C;
 extern const float lbl_806DAC68;
@@ -204,7 +204,7 @@ int clFlowFigureBT::Update() {
     n = CountPeersInBattleWithRole(role);
     if (peerCount != n) {
         if (sprites[1] != 0) {
-            Sprite_SetAnimParam(sprites[1], lbl_804ECA18[peerCount], lbl_804ECA18[n]);
+            Sprite_SetAnimParam(sprites[1], g_figureBTPeerCountFrames[peerCount], g_figureBTPeerCountFrames[n]);
         }
         peerCount = n;
     }
@@ -231,7 +231,7 @@ clFlowFigureBT::~clFlowFigureBT() {
     DestroyRumbleController();
     ReleaseResource(0x1B4C);
     ReleaseResource(0x1E86);
-    Sprite_SetAnimParam(sprites[1], lbl_804ECA18[peerCount], 0x1B18);
+    Sprite_SetAnimParam(sprites[1], g_figureBTPeerCountFrames[peerCount], 0x1B18);
     Sprite_Destroy(sprites[0], 1);
     Sprite_Destroy(sprites[1], 1);
     Sprite_Destroy(sprites[2], 1);
@@ -259,7 +259,7 @@ clFlowFigureBT::clFlowFigureBT() {
     InitRumbleController(1);
     SetRumbleOutput(0, 1);
     SetRumbleOutput(1, 1);
-    Sprite_SetAnimParam(sprites[1], 0x1B18, lbl_804ECA18[peerCount]);
+    Sprite_SetAnimParam(sprites[1], 0x1B18, g_figureBTPeerCountFrames[peerCount]);
     if (GetInput()) {
         InputState *in = GetInput();
         in->enabled = 1;
