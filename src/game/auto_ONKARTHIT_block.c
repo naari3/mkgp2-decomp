@@ -2917,7 +2917,7 @@ typedef struct PfsMovementView {
     char pad_0x188[0x50];
     float spin1d8;              /* 0x1d8 */
     char pad_0x1dc[0xc];
-    float field1e8;             /* 0x1e8 */
+    float driveWheelSpin;             /* 0x1e8 */
     char pad_0x1ec[0x58];
     unsigned char gate244;      /* 0x244 */
     char pad_0x245[0x79];
@@ -3269,7 +3269,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
         self->velSnapY = py;
         self->velSnapZ = pz;
     }
-    TornadoEffect_SetField114(self->effectObj, self->movement->field1e8);
+    TornadoEffect_SetField114(self->effectObj, self->movement->driveWheelSpin);
     TornadoEffect_ComposeRenderMatrix(self->effectObj, self->movement->mtx98, mtxC);
     Mtx4x4_TransposeTo4x3(mtxC, self->xfrm60);
     drv = self->ownerDriver;

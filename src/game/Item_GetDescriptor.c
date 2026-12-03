@@ -20,14 +20,9 @@
 extern int ItemAlias_DestToSource(unsigned int itemDestId, void *aliasOut);
 extern unsigned int g_itemIdToIndexTable[0x148];
 
-struct ItemDescriptor {
-    unsigned int nameMsgId;
-    unsigned int pad_4;
-    unsigned int tier;
-    unsigned int field_C;
-};
+#include "game/types/ItemDescriptor.h"
 
-extern struct ItemDescriptor lbl_803DC530[];
+extern struct ItemDescriptor g_itemDescriptors[];
 
 
 unsigned int Item_GetDescriptorFieldC(unsigned int itemDestId) {
@@ -41,7 +36,7 @@ unsigned int Item_GetDescriptorFieldC(unsigned int itemDestId) {
         aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, aliasScratch);
         descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
     }
-    return lbl_803DC530[descriptorIndex].field_C;
+    return g_itemDescriptors[descriptorIndex].field_C;
 }
 
 unsigned int Item_GetDescriptorField8(unsigned int itemDestId) {
@@ -55,6 +50,6 @@ unsigned int Item_GetDescriptorField8(unsigned int itemDestId) {
         aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, aliasScratch);
         descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
     }
-    return lbl_803DC530[descriptorIndex].tier;
+    return g_itemDescriptors[descriptorIndex].tier;
 }
 

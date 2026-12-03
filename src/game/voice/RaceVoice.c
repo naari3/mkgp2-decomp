@@ -1355,7 +1355,7 @@ return id;
 }
 
 /* ==== game/sprite/fn_801A1828.c (0x801a1828) ==== */
-typedef struct Vec3 { float x, y, z; } Vec3;
+#include "game/types/Vec3.h"
 typedef struct KartInfo {
 unsigned char pad0[0x10];
 unsigned long long flags;
@@ -1572,11 +1572,7 @@ return 0;
 /* ==== game/sprite/fn_801A1D98.c (0x801a1d98) ==== */
 typedef long long OSTime;
 extern OSTime OSGetTime(void);
-typedef struct VoiceQueueEntry {
-short id;
-short priority;
-unsigned char flag;
-} VoiceQueueEntry;
+#include "game/types/VoiceQueueEntry.h"
 extern int g_countdownVoiceId;
 extern OSTime g_voiceLastTime;
 extern VoiceQueueEntry g_voiceQueue[64];
