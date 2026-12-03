@@ -48,28 +48,7 @@ struct CarObject; struct LakituStart; struct CourseEnvironment; struct clCamera;
 #include "game/types/clCGame.h"
 
 
-struct clCGameDK : clCGame {
-    virtual int Update();
-    virtual void Draw();
-    virtual ~clCGameDK();
-    CarObject *car;
-    LakituStart *lakitu;
-    CourseEnvironment *input;
-    clCamera *scene;
-    ChallengeGoalCamera *goalCam;
-    clShadow *shadow;
-    HSD_LObj *lights;
-    int x24;
-    HUD *hud;
-    IconSet *icons;
-    clWater *water;
-    unsigned char x34, x35, x36;
-    int x38, x3C;
-    int count;
-    clCGameDKCoin *shots;
-    clCGameDK();
-    static clCGameDK *CheckType(clJobRunner *);
-};
+#include "game/types/clCGameDK.h"
 
 
 /* TOP-END */

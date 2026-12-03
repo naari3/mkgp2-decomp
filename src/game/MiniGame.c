@@ -279,11 +279,7 @@ static inline int round_half(void) {
 
 #include "game/types/clCGameMR.h"
 
-class clCGameDK {
-    char data[0x48];
-public:
-    clCGameDK();
-};
+#include "game/types/clCGameDK.h"
 
 class clCGameWC {
     char data[0x4c];
