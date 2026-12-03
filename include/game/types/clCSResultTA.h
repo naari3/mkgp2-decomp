@@ -1,9 +1,12 @@
 #ifndef GAME_TYPES_CLCSRESULTTA_H
 #define GAME_TYPES_CLCSRESULTTA_H
 
-#include "game/types/RaceHud_support.h"
-#include "game/types/clResultTask.h"
-#include "game/types/clCSPartsMsgWindow.h"
+/* The time attack result board (game/RaceHudResultTA.cpp). */
+#include "game/types/clYTaskInterface.h"
+
+struct clCSParts;
+struct clCSPartsAppearGhost;
+struct SpritePairOwner;
 
 class clCSResultTA : public clCTaskInterface {
 public:

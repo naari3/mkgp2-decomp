@@ -1,8 +1,18 @@
 #ifndef GAME_TYPES_CLCSRESULTGP_H
 #define GAME_TYPES_CLCSRESULTGP_H
 
-#include "game/types/RaceHud_support.h"
-#include "game/types/clResultTask.h"
+/* The GP result board (game/clCSResultGP.cpp): the six podium entries,
+ * the goal logo and the rank gauge. Finish is in clCSResultGP_Finish.h. */
+#include "game/types/clYTaskInterface.h"
+
+struct clCSParts;
+struct clCSKartModel;
+
+struct clCSResultGPEntry {
+    int count;
+    float t;
+    clCSKartModel *obj; /* the kart on the podium step */
+};
 
 class clCSResultGP : public clCTaskInterface {
 public:
@@ -21,12 +31,5 @@ public:
     virtual void Update();
     virtual void Draw();
 };
-
-/* Defined here, not in the .cpp: built with -sym on (non-deferred), the
- * function is generated first and goes to this header's .text section,
- * after the .cpp's functions, as in the target. */
-void clCSResultGP::Finish() {
-    delete this;
-}
 
 #endif

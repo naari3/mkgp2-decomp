@@ -16,13 +16,8 @@
 
 #include "game/types/clCSPartsResultRank.h"
 
-struct clCSResultGPEntry {
-    int count;
-    float t;
-    clCSKartModel *obj; /* the kart on the podium step */
-};
-
 #include "game/types/clCSResultGP.h"
+#include "game/clCSResultGP_Finish.h"
 
 
 extern const float clCSResultChallenge_rodata_80362858[6] = {80.0f,176.0f,272.0f,368.0f,464.0f,560.0f};
