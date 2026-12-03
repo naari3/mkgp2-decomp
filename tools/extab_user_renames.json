@@ -5439,8 +5439,6 @@
     "select_803BFAAC": "global:lbl_803BFAAC"
   },
   "src/game/ItemModelSet_GetInstance.cpp": {
-    "@135": "@etb_80017740",
-    "@136": "@eti_80029120",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
