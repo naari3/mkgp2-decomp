@@ -3326,31 +3326,10 @@ game/KartPreview_Draw.c:
 	extabindex  start:0x80024A1C end:0x80024A28
 	.text       start:0x8012A61C end:0x8012A71C
 
-game/KartPreview_Update.cpp:
-	extab       start:0x8000C698 end:0x8000C6A0
-	extabindex  start:0x80024A28 end:0x80024A34
-	.text       start:0x8012A71C end:0x8012B394
-
-game/KartPreview_dtor.c:
-	extab       start:0x8000C6A0 end:0x8000C6A8
-	extabindex  start:0x80024A34 end:0x80024A40
-	.text       start:0x8012B394 end:0x8012B48C
-
-game/KartPreview_ctor.cpp:
-	extab       start:0x8000C6A8 end:0x8000C720
-	extabindex  start:0x80024A40 end:0x80024A4C
-	.text       start:0x8012B48C end:0x8012B924
-
-game/KartPreviewAnim.c:
-	.text       start:0x8012B924 end:0x8012BDA4
-
-game/KartPreview_StartPose.c:
-	extab       start:0x8000C720 end:0x8000C728
-	extabindex  start:0x80024A4C end:0x80024A58
-	.text       start:0x8012BDA4 end:0x8012BDF4
-
-game/KartPreview_Clear.c:
-	.text       start:0x8012BDF4 end:0x8012BF5C
+game/KartPreviewObj.c:
+	extab       start:0x8000C698 end:0x8000C728
+	extabindex  start:0x80024A28 end:0x80024A58
+	.text       start:0x8012A71C end:0x8012BF5C
 
 game/clCGameKP.cpp:
 	extab       start:0x8000C728 end:0x8000CBA0
@@ -3409,35 +3388,12 @@ game/Cull_SphereInFrustum.cpp:
 	extabindex  start:0x80024C20 end:0x80024C68
 	.text       start:0x801375D8 end:0x80138CE4
 
-game/CourseObjects_Activate.cpp:
-	extab       start:0x8000D268 end:0x8000D2C8
-	extabindex  start:0x80024C68 end:0x80024C80
-	.text       start:0x80138CE4 end:0x80139898
-
-game/CoinSystem_UpdateAll.c:
-	extab       start:0x8000D2C8 end:0x8000D2D0
-	extabindex  start:0x80024C80 end:0x80024C8C
-	.text       start:0x80139898 end:0x8013A534
-	.data       start:0x8048E4B8 end:0x8048E4E4
-
-game/CoinSystem_TimedUpdate.cpp:
-	extab       start:0x8000D2D0 end:0x8000D2E8
-	extabindex  start:0x80024C8C end:0x80024C98
-	.text       start:0x8013A534 end:0x8013A5BC
-
-game/CoinSystem_RemoveCoins.c:
-	.text       start:0x8013A5BC end:0x8013A6F8
-
-game/CoinSystem_Shutdown.cpp:
-	extab       start:0x8000D2E8 end:0x8000D2F0
-	extabindex  start:0x80024C98 end:0x80024CA4
-	.text       start:0x8013A6F8 end:0x8013A778
-
-game/CoinSystem_Init.c:
-	extab       start:0x8000D2F0 end:0x8000D328
-	extabindex  start:0x80024CA4 end:0x80024CB0
-	.text       start:0x8013A778 end:0x8013AB74
+game/CoinSystem.c:
+	extab       start:0x8000D268 end:0x8000D328
+	extabindex  start:0x80024C68 end:0x80024CB0
+	.text       start:0x80138CE4 end:0x8013AB74
 	.rodata     start:0x8035C240 end:0x8035C678
+	.data       start:0x8048E4B8 end:0x8048E4E4
 
 game/csAnim.c:
 	extab       start:0x8000D328 end:0x8000D360
