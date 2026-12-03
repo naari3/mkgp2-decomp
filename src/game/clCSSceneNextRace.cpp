@@ -350,7 +350,7 @@ void clCSSceneNextRace::Update() {
         Draw2D_Sprite(0, 284.0f, 46.0f, 0x8a9, 0);
         if (s->panel) {
             s->panel->Update();
-            if (s->panel->active) { s->phase = 3; s->timer = 0.0f; }
+            if (s->panel->finished) { s->phase = 3; s->timer = 0.0f; }
         } else { s->phase = 3; s->timer = 0.0f; }
         break;
     case 3: {

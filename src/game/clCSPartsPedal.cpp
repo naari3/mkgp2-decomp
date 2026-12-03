@@ -54,23 +54,23 @@ void clCSPartsPageChange::Draw() {
 
     t = timer;
     if (t < 10.0f) {
-        DrawSprite( 0x896, alpha);
+        DrawPartSprite(this, 0x896, alpha);
     } else if (t < 15.0f) {
-        DrawSprite( 0x897, alpha);
+        DrawPartSprite(this, 0x897, alpha);
     } else if (t < 25.0f) {
-        DrawSprite( 0x898, alpha);
+        DrawPartSprite(this, 0x898, alpha);
         u = (t - 15.0f) / 10.0f;
-        DrawSprite( 0x899, u * alpha);
+        DrawPartSprite(this, 0x899, u * alpha);
     } else if (t < 35.0f) {
-        DrawSprite( 0x898, alpha);
+        DrawPartSprite(this, 0x898, alpha);
         u = (t - 25.0f) / 10.0f;
-        DrawSprite( 0x899, (1.0f - u) * alpha);
+        DrawPartSprite(this, 0x899, (1.0f - u) * alpha);
     } else if (t < 40.0f) {
-        DrawSprite( 0x897, alpha);
+        DrawPartSprite(this, 0x897, alpha);
     } else if (t < 45.0f) {
-        DrawSprite( 0x896, alpha);
+        DrawPartSprite(this, 0x896, alpha);
     } else {
-        DrawSprite( 0x896, alpha);
+        DrawPartSprite(this, 0x896, alpha);
     }
 
     t = timer;
@@ -104,7 +104,7 @@ void clCSPartsPageChange::Draw() {
         a = sx;
         dy = -4.0f;
     }
-    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, a * alpha, 0x8A8, 0);
+    Draw2D_SpriteScaledRGBA((void *)obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, a * alpha, 0x8A8, 0);
 }
 
 clCSPartsHandle::clCSPartsHandle(int mode) {
@@ -133,31 +133,31 @@ void clCSPartsHandle::Draw() {
 
     t = timer;
     if (t < 24.0f) {
-        DrawSprite( 0x89D, alpha);
+        DrawPartSprite(this, 0x89D, alpha);
     } else if (t < 28.0f) {
-        DrawSprite( 0x89E, alpha);
+        DrawPartSprite(this, 0x89E, alpha);
     } else if (t < 32.0f) {
-        DrawSprite( 0x89F, alpha);
+        DrawPartSprite(this, 0x89F, alpha);
     } else if (t < 45.0f) {
-        DrawSprite( 0x8A0, alpha);
+        DrawPartSprite(this, 0x8A0, alpha);
     } else if (t < 50.0f) {
-        DrawSprite( 0x89F, alpha);
+        DrawPartSprite(this, 0x89F, alpha);
     } else if (t < 58.0f) {
-        DrawSprite( 0x89E, alpha);
+        DrawPartSprite(this, 0x89E, alpha);
     } else if (t < 84.0f) {
-        DrawSprite( 0x89D, alpha);
+        DrawPartSprite(this, 0x89D, alpha);
     } else if (t < 88.0f) {
-        DrawSprite( 0x89C, alpha);
+        DrawPartSprite(this, 0x89C, alpha);
     } else if (t < 92.0f) {
-        DrawSprite( 0x89B, alpha);
+        DrawPartSprite(this, 0x89B, alpha);
     } else if (t < 105.0f) {
-        DrawSprite( 0x8A1, alpha);
+        DrawPartSprite(this, 0x8A1, alpha);
     } else if (t < 110.0f) {
-        DrawSprite( 0x89B, alpha);
+        DrawPartSprite(this, 0x89B, alpha);
     } else if (t < 116.0f) {
-        DrawSprite( 0x89C, alpha);
+        DrawPartSprite(this, 0x89C, alpha);
     } else {
-        DrawSprite( 0x89D, alpha);
+        DrawPartSprite(this, 0x89D, alpha);
     }
 
     t = timer;
@@ -219,7 +219,7 @@ void clCSPartsHandle::Draw() {
             dy = 0.0f;
         }
     }
-    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, a * alpha, 0x8A2, 0);
+    Draw2D_SpriteScaledRGBA((void *)obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, a * alpha, 0x8A2, 0);
 }
 
 clCSPartsPedal::clCSPartsPedal() {
@@ -249,19 +249,19 @@ void clCSPartsPedal::Draw() {
 
     t = timer;
     if (t < 10.0f) {
-        DrawSprite( 0x883, alpha);
+        DrawPartSprite(this, 0x883, alpha);
     } else if (t < 14.0f) {
-        DrawSprite( 0x884, alpha);
+        DrawPartSprite(this, 0x884, alpha);
     } else if (t < 18.0f) {
-        DrawSprite( 0x885, alpha);
+        DrawPartSprite(this, 0x885, alpha);
     } else if (t < 40.0f) {
-        DrawSprite( 0x886, alpha);
+        DrawPartSprite(this, 0x886, alpha);
     } else if (t < 44.0f) {
-        DrawSprite( 0x885, alpha);
+        DrawPartSprite(this, 0x885, alpha);
     } else if (t < 50.0f) {
-        DrawSprite( 0x884, alpha);
+        DrawPartSprite(this, 0x884, alpha);
     } else {
-        DrawSprite( 0x883, alpha);
+        DrawPartSprite(this, 0x883, alpha);
     }
 
     t = timer;
@@ -275,7 +275,7 @@ void clCSPartsPedal::Draw() {
         s = 0.0f;
     }
     if (s > 0.0f) {
-        DrawSprite( 0x88A, s * alpha);
+        DrawPartSprite(this, 0x88A, s * alpha);
     }
 
     t = timer;
@@ -309,7 +309,7 @@ void clCSPartsPedal::Draw() {
         dx = -54.0f;
         dy = -2.0f;
     }
-    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, a * alpha, 0x8A2, 0);
+    Draw2D_SpriteScaledRGBA((void *)obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, a * alpha, 0x8A2, 0);
 }
 
 clCSPartsPedal::~clCSPartsPedal() {}

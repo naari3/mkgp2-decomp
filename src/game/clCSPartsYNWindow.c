@@ -455,7 +455,7 @@ void clCSPartsYNWindow::Update()
         if ((self->modeTimer += 1.0f) >= 30.0f) {
             self->mode = 5;
             self->modeTimer = 0.0f;
-            self->active = 1;
+            self->finished = 1;
         }
         break;
     }
