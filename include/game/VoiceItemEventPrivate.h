@@ -10,8 +10,8 @@ typedef struct VoiceItemData {
     VoiceClip clips[660];
 } VoiceItemData;
 extern unsigned char g_voiceSystemInitDone, g_goalFanfareTriggered, g_bgmStateId;
-extern signed char lbl_806D1774, lbl_806D1775, lbl_806D1776, lbl_806D1777, lbl_806D177C;
-extern short lbl_806CFD34;
+extern signed char lbl_806D1774, g_itemCallAttacker, g_itemCallTarget, g_itemCallAttackerPlayer, g_itemCallTargetPlayer;
+extern short g_itemCallItem;
 extern void *SyncSlot_GetHostSend(void);
 
 static inline short ItemVoice(VoiceItemData *data, int item, int response) {
