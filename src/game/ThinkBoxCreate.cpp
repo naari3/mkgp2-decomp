@@ -52,7 +52,6 @@ public:
  * Each section is the preprocessed original TU with its names suffixed _pN
  * (tools/extab_user_renames.json maps the symbols back). */
 /* ==== game/fn_801EC3DC.c (0x801ec3dc) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
 typedef int s32_p18;
@@ -62,10 +61,8 @@ extern s32_p18 lbl_806D1920_p18;
 __declspec(section ".ctors") static void (*const s_fn_801EC3DC_ctor_p18)(void) = fn_801EC3DC;
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ThinkBoxCreate.cpp (0x801ebf48) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 #include "game/types/size_t.h"
@@ -138,10 +135,8 @@ return new clEnemyThinkBoxVScli;
 #include "game/ThinkBoxStorageDtor.h"
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/AI_SystemInit.cpp (0x801ebc8c) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 void *operator new(size_t);
@@ -342,10 +337,8 @@ if (box.p) { MemoryManager_TimedFree(box.p); box.p = 0; }
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/AI_SystemDtor.cpp (0x801ebaf4) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 class AIOwnedController {
@@ -422,10 +415,8 @@ extern "C" AISystemOwner *AI_SystemDtor(AISystemOwner *self, short deleting)
 #pragma opt_propagation reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/RankingMgr_UpdatePositions.cpp (0x801eb99c) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C"{
@@ -550,10 +541,8 @@ UpdateAll(self);
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/AISystem_RenderAll.c (0x801eb91c) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
 extern void *PathFollower_EnsureGlobalAlloc_p13(void);
@@ -574,10 +563,8 @@ fn_801DC510(PathFollower_EnsureGlobalAlloc_p13(), 0);
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/PseudoRandom_NextIndex.c (0x801eb708) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus off
 typedef struct SyncSlot {
@@ -606,10 +593,8 @@ return tbl[g_pseudoRandomCounter++ % 16];
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/AI_UpdatePerFrameState.cpp (0x801eadc8) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C"{
@@ -893,10 +878,8 @@ if (p) p->speedBonus=lbl_806DA3F4;
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/AI_PerKartUpdate.cpp (0x801eaca0) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 typedef struct PathSlot {
@@ -980,10 +963,8 @@ AI_SetItemRestore(ctrl, items[ReplayRandCursor_Advance(items, count, 0)]);
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/AI_CalcGPTargetSpeed.c (0x801ea6f0) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" {
@@ -1160,10 +1141,8 @@ GPSetSpeed(ctrl, max, min);
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/AI_CalcItemSpeedBonus.c (0x801ea500) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus off
 typedef unsigned long long ItemEffectMask;
@@ -1374,10 +1353,8 @@ return bonus;
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/AI_UpdateItemUseLogic.cpp (0x801ea2fc) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 typedef struct Vec3 {
@@ -1487,10 +1464,8 @@ AI_UseItem(ctrl, target);
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801E9E74.c (0x801e9e74) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" {
@@ -1635,10 +1610,8 @@ for (i = 0, record = base; i < 8; ++i, ++record) ResetRecord_p6(record);
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801E9CBC.cpp (0x801e9cbc) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C"{
@@ -1725,10 +1698,8 @@ AIItemSlot_SetGrantedItem(kart, item);
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/AI_CalcTargetSpeed_PairTracking.c (0x801e9a84) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" {
@@ -1832,10 +1803,8 @@ Pair(this, kart);
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/AI_DecideAndUseItem_PairTracking.cpp (0x801e9840) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C"{
@@ -1924,10 +1893,8 @@ AIItemSlot_SetItemTarget(kart, ((PairItemRender *)target)->kartId);
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801E96BC.c (0x801e96bc) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" {
@@ -2001,10 +1968,8 @@ FindNearestKart(record, base, &pos, &p);
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801E9594.cpp (0x801e9594) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C"{
@@ -2050,10 +2015,8 @@ AI_SetItemRestore(ctrl, target);
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/AI_CalcVSTargetSpeed.c (0x801e93ac) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" {
@@ -2137,7 +2100,6 @@ Speed(this, kart);
 #pragma opt_propagation reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 #pragma cplusplus on
