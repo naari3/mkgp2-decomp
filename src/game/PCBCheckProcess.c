@@ -2,9 +2,8 @@
 #include "game/types/bitfields.h"
 /* Observed link-slot storage only; no foreign data is owned by this TU. */
 #include "game/types/PcbLinkSlot.h"
-extern PcbLinkSlot PCBCheckRecv_bss_805A6154[];
-extern TCPConn* PCBCheck_ProcessLinks_bss_805A6134[];
-extern unsigned char g_pcbCommEnabled, lbl_806D1191, g_pcbSyncReady, g_flowTitleActive;
+extern TCPConn* g_pcbOutgoingConns[];
+extern unsigned char g_pcbCommEnabled, g_pcbLinkError, g_pcbSyncReady, g_flowTitleActive;
 extern int g_localPcbRole, g_myPcbId;
 extern void* g_pcbListener;
 extern unsigned char TCPConn_Poll(TCPConn*, unsigned char);
@@ -59,7 +58,7 @@ static inline void PCBCheck_ResetLinks(int requested)
     int count = 4;
     if (requested != -1) { index = requested; count = 1; }
     while (count != 0) {
-        reset = &PCBCheckRecv_bss_805A6154[index];
+        reset = &g_pcbLinkSlots[index];
         if (requested != -1) {
             TCPConn_Reset(reset->primary);
             if (reset->secondary != 0) TCPConn_Close(reset->secondary);
@@ -97,7 +96,7 @@ static inline void PCBCheck_InitSlot(PcbLinkSlot* slot, int i)
         slot->secondary = 0;
     } else {
         slot->flags.byte.local = 0;
-        slot->primary = PCBCheck_ProcessLinks_bss_805A6134[id - 1];
+        slot->primary = g_pcbOutgoingConns[id - 1];
         slot->secondary = 0;
         TCPConn_Close(slot->primary);
         TCPConn_Init(slot->primary, i + 1, -1, 0);
@@ -120,7 +119,7 @@ int PCBCheck_ProcessLinks(void)
     int i;
     base = 0;
     if (g_pcbCommEnabled == 0) return 0;
-    base = PCBCheckRecv_bss_805A6154;
+    base = g_pcbLinkSlots;
     for (i = 0; i < 4; ++i) {
         unsigned char recover;
         slot = &base[i];
@@ -144,7 +143,7 @@ int PCBCheck_ProcessLinks(void)
             if (g_localPcbRole != 0 && slot->hdr.bytes.head.role == g_localPcbRole) {
                 PCBCheck_ResetAll(base);
                 PCBCheck_StateSet(g_pcbListener);
-                lbl_806D1191 = 1;
+                g_pcbLinkError = 1;
                 g_pcbSyncReady = 0;
                 return 1;
             } else {

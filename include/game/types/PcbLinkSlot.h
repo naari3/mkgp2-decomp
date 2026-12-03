@@ -49,7 +49,7 @@ typedef struct PcbLinkInfo {
     } classes;
     /* 0x08 */ unsigned char pad_08[4];
     /* 0x0C */ float value;
-    /* 0x10 */ unsigned short counters[3]; /* g_roundItemChoices */
+    /* 0x10 */ unsigned short items[3]; /* g_roundItemChoices */
     /* 0x16 */ unsigned short name[6];
     /* 0x22 */ unsigned short wins;
     /* 0x24 */ unsigned short losses;
@@ -72,7 +72,28 @@ typedef union PcbLinkFlags {
     struct { BITFIELDS4(unsigned short local:1, unsigned short upper:5, unsigned short id:3, unsigned short blocks:7) } half;
 } PcbLinkFlags;
 
-/* One cabinet's link slot (PCBCheckRecv_bss_805A6154[4]): the received
+/* The 0x1C-byte sync snapshot (message 4): PCBComm_ComputeSyncState fills
+ * the host's outgoing one (g_pcbHostSnapshots[1], SyncSlot_GetHostSend),
+ * every cabinet reads the received one (g_pcbHostSnapshots[0],
+ * SyncSlot_GetRecv). choice.half.track crosses a byte: PCB_CHOICE_TRACK. */
+typedef struct PcbSyncSnapshot {
+    /* 0x00 */ union {
+        struct { BITFIELDS3(unsigned short upper:5, unsigned short track:7, unsigned short lower:4) } half;
+        struct { unsigned char byte0; BITFIELDS4(unsigned char upper:4, unsigned char option:1, unsigned char mode:2, unsigned char lower:1) } bytes;
+    } choice;
+    /* 0x02 */ unsigned char pad_02[2];
+    /* 0x04 */ int commonItem;
+    /* 0x08 */ unsigned char scene;
+    /* 0x09 */ unsigned char position[4];
+    /* 0x0D */ unsigned char pad_0D[8];
+    /* 0x15 */ unsigned char randomCharacter[2];
+    /* 0x17 */ unsigned char pad_17;
+    /* 0x18 */ short voiceId; /* the host's time-attack voice, -1: none (RaceVoice) */
+    /* 0x1A */ unsigned char sequence;
+    /* 0x1B */ unsigned char randomSeed;
+} PcbSyncSnapshot;
+
+/* One cabinet's link slot (g_pcbLinkSlots[4]): the received
  * header, a ring of 64 input samples and the two connections to that cabinet. */
 typedef struct PcbLinkSlot {
     PcbLinkHeader hdr;
@@ -90,6 +111,7 @@ typedef struct PcbLinkSlot {
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern PcbLinkSlot g_pcbLinkSlots[4]; /* one per cabinet, PCBCheckRecv.c */
 PcbLinkSlot *PcbSlot_GetByIndex(int index);
 #ifdef __cplusplus
 }

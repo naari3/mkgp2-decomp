@@ -95,6 +95,6 @@ extern char lbl_806D2C90[];
 extern char lbl_806D2C94[];
 
 
-int clItemBox_data_806CEEA0[2] = {
+int g_itemBoxBoundChannel[2] = {
     -1, 0
 };

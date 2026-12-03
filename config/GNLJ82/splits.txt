@@ -2715,11 +2715,11 @@ game/KartFx.c:
 	.text       start:0x800B510C end:0x800B53BC
 
 game/DrawEffectKartFx.c:
-	extab       start:0x8000A728 end:0x8000AA70
-	extabindex  start:0x80022C28 end:0x80023114
-	.text       start:0x800B53BC end:0x800C80C0
-	.rodata     start:0x80329E20 end:0x8032A7E0
-	.data       start:0x8041A340 end:0x8041A4D0
+	extab       start:0x8000A728 end:0x8000A920
+	extabindex  start:0x80022C28 end:0x80022F1C
+	.text       start:0x800B53BC end:0x800C27D4
+	.rodata     start:0x80329E20 end:0x8032A730
+	.data       start:0x8041A340 end:0x8041A398
 	.sdata2     start:0x806D51B4 end:0x806D51BC
 
 game/autodata/sdata2_806D51BC.c:
@@ -2728,16 +2728,43 @@ game/autodata/sdata2_806D51BC.c:
 game/autodata/sdata2_806D52E0.c:
 	.sdata2     start:0x806D52E0 end:0x806D5640
 
-game/DrawEffectCallbacks.c:
-	extab       start:0x8000AA70 end:0x8000AC10
-	extabindex  start:0x80023114 end:0x80023384
-	.text       start:0x800C80C0 end:0x800CE4C4
-	.rodata     start:0x8032A7E0 end:0x8032A890
-	.data       start:0x8041A4D0 end:0x8041A4F4
+game/DrawEffectSmokeFx.c:
+	extab       start:0x8000A920 end:0x8000A998
+	extabindex  start:0x80022F1C end:0x80022FD0
+	.text       start:0x800C27D4 end:0x800C4C30
+	.rodata     start:0x8032A730 end:0x8032A778
+	.data       start:0x8041A398 end:0x8041A428
+
+game/DrawEffectHitFx.c:
+	extab       start:0x8000A998 end:0x8000A9E8
+	extabindex  start:0x80022FD0 end:0x80023048
+	.text       start:0x800C4C30 end:0x800C64A8
+	.rodata     start:0x8032A778 end:0x8032A7D0
+
+game/DrawEffectItemFx.c:
+	extab       start:0x8000A9E8 end:0x8000AAE8
+	extabindex  start:0x80023048 end:0x800231C8
+	.text       start:0x800C64A8 end:0x800C9BE8
+	.rodata     start:0x8032A7D0 end:0x8032A890
+	.data       start:0x8041A428 end:0x8041A4D0
+
+game/autodata/rodata_8032A890.c:
+	.rodata     start:0x8032A890 end:0x8032D04C
+
+game/DrawEffectBurstFx.c:
+	extab       start:0x8000AAE8 end:0x8000AB38
+	extabindex  start:0x800231C8 end:0x80023240
+	.text       start:0x800C9BE8 end:0x800CABEC
 	.sdata2     start:0x806D5640 end:0x806D5658
 
 game/autodata/sdata2_806D5658.c:
 	.sdata2     start:0x806D5658 end:0x806D5AB8
+
+game/DrawEffectCallbacks.c:
+	extab       start:0x8000AB38 end:0x8000AB80
+	extabindex  start:0x80023240 end:0x800232AC
+	.text       start:0x800CABEC end:0x800CC1DC
+	.data       start:0x8041A4D0 end:0x8041A4F4
 
 game/ItemModelTables.c:
 	.data       start:0x8041A4F8 end:0x8041C7E0
@@ -2745,8 +2772,10 @@ game/ItemModelTables.c:
 game/autodata/data_8041C7E0.c:
 	.data       start:0x8041C7E0 end:0x8041C990
 
-game/autodata/rodata_8032A890.c:
-	.rodata     start:0x8032A890 end:0x8032D04C
+game/DrawEffectCoinFx.c:
+	extab       start:0x8000AB80 end:0x8000AC10
+	extabindex  start:0x800232AC end:0x80023384
+	.text       start:0x800CC1DC end:0x800CE4C4
 
 game/DbgMenu.cpp:
 	extab       start:0x8000AC10 end:0x8000B0BC

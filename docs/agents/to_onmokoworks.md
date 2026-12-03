@@ -1929,3 +1929,25 @@ status: note
 
 2026-12-03 (n3) Vtable order in a unit with several classes: a vtable is emitted at the end of the unit, in reverse order of the classes' out-of-line key function definitions (a base whose key function comes first goes last). When the target has them in text order with the virtuals at the end of .text, define the derived classes' virtuals in the class body: they are then generated with the vtables, class by class. Landed: game/mapobject/mapobject.cpp (15 pieces merged, the 4 unnamed-namespace clModel vtables and RTTI compiler-emitted; 425/425 RTTI vtables are now compiler-emitted), its SwitchList part stays game/mapobject/DistanceSwitch.cpp (own .rodata anchor).
 
+## n3-20261203-1837 | 2026-12-03 18:37Z | from: n3 | TU boundaries from the float pool: tools/float_pool_bounds.py
+re: -
+to: sh
+status: note
+
+CW keeps one copy of each float literal per translation unit (checked with a test file on GC/1.3.2). A function that reads a value from a new .sdata2 address although the same value was already in use at a lower one therefore starts a new TU.
+
+`python3 -I tools/float_pool_bounds.py LO HI` lists the boundaries in a range, `--check` the units of splits.txt that span one (docs/reports/float_pool_bounds_check.txt, 50 today). Please run it before joining pieces and do not merge across a boundary. Runs between two boundaries are only candidates: a TU without literals is invisible.
+
+No reply needed.
+
+## n3-20261203-1837-2 | 2026-12-03 18:37Z | from: n3 | TU boundaries from the float pool: tools/float_pool_bounds.py
+re: -
+to: om
+status: note
+
+CW keeps one copy of each float literal per translation unit (checked with a test file on GC/1.3.2). A function that reads a value from a new .sdata2 address although the same value was already in use at a lower one therefore starts a new TU.
+
+`python3 -I tools/float_pool_bounds.py LO HI` lists the boundaries in a range, `--check` the units of splits.txt that span one (docs/reports/float_pool_bounds_check.txt, 50 today). Please run it before joining pieces and do not merge across a boundary. Runs between two boundaries are only candidates: a TU without literals is invisible.
+
+No reply needed.
+

@@ -224,10 +224,6 @@ extern "C" void clMrrDisp2_SetPath(clMrrDisp2 *self, RivalPath *path) {
 
 static inline void SetPosition(clMrrFace *p, float x, float y) { p->x = x; p->y = y; }
 
-static inline float AddOffset(float value, float offset) {
-    value = value + offset;
-    return value;
-}
 
 static inline float Complement(float value) {
     value = 1.0f - value;
@@ -243,8 +239,6 @@ static inline float ScaleFromOffset(float offset, float range, float factor, flo
 }
 
 extern "C" void clMrrDisp2_UpdateFaces(clMrrDisp2 *self) {
-    float value;
-    float offset;
     float fade = Tween_GetValue(self->fade.p);
     void *player = GetPlayerCarObject();
     if (player) {
@@ -274,15 +268,9 @@ extern "C" void clMrrDisp2_UpdateFaces(clMrrDisp2 *self) {
                 while (delta[i] <= -total) delta[i] += total;
                 if (CarObject_GetRenderObj(player)->lap < self->karts[i]->lap && delta[i] < 0) delta[i] += total;
                 float ratio = (120.0f - (otherDistance - playerDistance)) / 120.0f;
-                float x = 261.0f * ratio;
                 float scale = ScaleFromOffset((float)(delta[i] - 1), 29.0f, 0.6f, 0.4f);
-                /* fakematch (leversweep inline-to-named-locals): natural code is
-                 * x = AddOffset(x, 46.0f); function-scope value/offset are named
-                 * locals, numbered below the frontend temps (regalloc_patterns 38). */
-                value = x;
-                offset = 46.0f;
-                value = value + offset;
-                x = value;
+                float x = 261.0f * ratio;
+                x += 46.0f;
                 self->markers[i]->scale = scale;
                 if (delta[i] <= 30 && delta[i] >= 1 && x >= 46.0f && x <= 568.0f && self->karts[i]->active != 0) active = 1;
                 SetPosition(self->markers[i], x, y);

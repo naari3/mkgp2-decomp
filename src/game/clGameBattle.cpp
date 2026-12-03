@@ -97,16 +97,7 @@ void operator delete(void*);
 #include "game/types/ItemSelect.h"
 #include "game/types/WeatherSystem.h"
 #include "game/types/ItemShowcase.h"
-struct VSPeer {
-    BITFIELDS3(unsigned char teamTop:1, unsigned char teamId:3, unsigned char teamLow:4)
-    unsigned char unknown1, unknown2, cameraFlags;
-    BITFIELDS2(unsigned char charId:4, unsigned char charLow:4)
-    unsigned char unknown5, tuning;
-    unsigned char unknown7[9];
-    unsigned short items[3];
-    unsigned short shorts16[3];
-    unsigned char remainder[0xA3C - 0x1C];
-};
+#include "game/types/PcbLinkSlot.h"
 #include "game/types/KartDriver.h"
 struct VSHostFlags { BITFIELDS2(unsigned char ready:1, unsigned char rest:7) };
 struct VSRaceRow { signed char laps; unsigned char pad[3]; float remaining, bonus; };
@@ -115,7 +106,6 @@ extern "C" {
 
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern VSPeer PCBCheckRecv_bss_805A6154[];
 extern CarObject* g_carObjects[];
 extern ItemSelect* g_itemSelects[];
 extern int RaceScene_PlayerSlots_bss_805D2B00[];
@@ -235,15 +225,15 @@ void VSMode_Init(void* self_)
     SoundDriver_GetOrCreate(GetCourseBgmEntry());
     CoinSystem_Init(0, 2);
 
-    VSPeer* table = PCBCheckRecv_bss_805A6154;
+    PcbLinkSlot* table = g_pcbLinkSlots;
     VSMode_FrameUpdate_bss_806D12FC = 0;
     g_vsMyPcb = (signed char)g_backupData.cabinet - 1;
     g_vsMasterPcb = g_localPcbRole - 2;
     int i;
     int peers = 0;
     for (i = 0; i < 4; ++i)
-        if (table[i].teamId ==
-            table[g_vsMyPcb].teamId)
+        if (table[i].hdr.bytes.head.role ==
+            table[g_vsMyPcb].hdr.bytes.head.role)
             ++peers;
     if (peers == 4 && g_isCommHost == 1)
         TitleTracker_OnRaceStart_Stub(g_rankLog == 0 ? 0 : g_rankLog);
@@ -254,15 +244,15 @@ void VSMode_Init(void* self_)
     for (i = 0; i < peers; ++i)
         RaceSlot_InitSlot(i, 6, packet[i + 0x15], 1, 0);
     for (i = 0; i < 4; ++i)
-        if (table[i].teamId ==
-            table[g_vsMyPcb].teamId && i == g_vsMyPcb)
+        if (table[i].hdr.bytes.head.role ==
+            table[g_vsMyPcb].hdr.bytes.head.role && i == g_vsMyPcb)
             VSMode_FrameUpdate_bss_806D12EC = packet[i + 9];
     g_kartStartSlot = VSMode_FrameUpdate_bss_806D12EC;
     ProcessSystemTick("OK setting!");
 
     for (i = 0; i < 4; ++i) {
-        VSPeer* peer = &table[i];
-        if (peer->teamId == table[g_vsMyPcb].teamId) {
+        PcbLinkSlot* peer = &table[i];
+        if (peer->hdr.bytes.head.role == table[g_vsMyPcb].hdr.bytes.head.role) {
             unsigned char human;
             int cameraPeer;
             int slot;
@@ -272,14 +262,14 @@ void VSMode_Init(void* self_)
             lap = packet[i + 0x11];
             cameraPeer = -1;
             if (i == g_vsMyPcb) human = 1;
-            if ((peer->cameraFlags >> 5) & 1) cameraPeer = i;
+            if (peer->hdr.bytes.status.confirmed) cameraPeer = i;
             lbl_806D1050 = lap;
-            RaceSlot_InitSlot(slot, i, peer->charId, 1, 0);
-            DebugPrintf("PCB%d : grid %d, p %d, chara %d\n", i, slot, i, peer->charId);
+            RaceSlot_InitSlot(slot, i, peer->info.display.character, 1, 0);
+            DebugPrintf("PCB%d : grid %d, p %d, chara %d\n", i, slot, i, peer->info.display.character);
             float x, z;
             GetStartPosition(slot, &x, 0, &z);
-            g_carObjects[i] = new CarObject(i, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(), VS_cc(), (peer->tuning >> 1) & 3, human, -1, 1, 0);
-            KartItem_SetShortArray34a(CarObject_GetRenderObj(g_carObjects[i]), peer->shorts16);
+            g_carObjects[i] = new CarObject(i, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(), VS_cc(), peer->info.classes.bytes.kart, human, -1, 1, 0);
+            KartItem_SetShortArray34a(CarObject_GetRenderObj(g_carObjects[i]), peer->info.name);
             if (g_namCamFlag)
                 KartItem_SetField358(CarObject_GetRenderObj(g_carObjects[i]), cameraPeer);
             VoiceSystem_BindKartCarObject(slot, g_carObjects[i]);
@@ -358,9 +348,9 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK sprite cdisp()");
 
     for (int i = 0; i < 4; ++i) {
-        VSPeer* peer = &table[i];
+        PcbLinkSlot* peer = &table[i];
         if (i == g_vsMyPcb ||
-            peer->teamId == table[g_vsMyPcb].teamId) {
+            peer->hdr.bytes.head.role == table[g_vsMyPcb].hdr.bytes.head.role) {
             int slot = packet[i + 9];
             if (i == g_vsMyPcb) g_itemSelects[i] = new ItemSelect(slot, 1);
             else g_itemSelects[i] = new ItemSelect(slot, 0);
@@ -368,16 +358,16 @@ void VSMode_Init(void* self_)
             ItemSelect* select = g_itemSelects[i];
             CarObject_GetRenderObj(g_carObjects[i])->itemSelect = select;
             if (g_itemChoiceMode == 1) {
-                ItemSelect_AddSlotItem(g_itemSelects[i], peer->items[0], 1);
-                ItemSelect_AddSlotItem(g_itemSelects[i], peer->items[1], 1);
-                ItemSelect_AddSlotItem(g_itemSelects[i], peer->items[2], 1);
+                ItemSelect_AddSlotItem(g_itemSelects[i], peer->info.items[0], 1);
+                ItemSelect_AddSlotItem(g_itemSelects[i], peer->info.items[1], 1);
+                ItemSelect_AddSlotItem(g_itemSelects[i], peer->info.items[2], 1);
                 if (i == g_vsMyPcb) {
-                    g_roundItemChoices[0] = peer->items[0];
-                    g_roundItemChoices[1] = peer->items[1];
-                    g_roundItemChoices[2] = peer->items[2];
+                    g_roundItemChoices[0] = peer->info.items[0];
+                    g_roundItemChoices[1] = peer->info.items[1];
+                    g_roundItemChoices[2] = peer->info.items[2];
                 }
             } else {
-                ItemSelect_AddSlotItem(g_itemSelects[i], peer->items[0], 1);
+                ItemSelect_AddSlotItem(g_itemSelects[i], peer->info.items[0], 1);
                 ItemSelect_AddSlotItem(g_itemSelects[i], 0x3D, 1);
                 ItemSelect_AddSlotItem(g_itemSelects[i], 0x2B, 1);
                 ItemSelect_AddSlotItem(g_itemSelects[i], 0x17, 1);
@@ -606,7 +596,7 @@ extern int VSMode_FrameUpdate_bss_806D1310;
 extern int lbl_806D1314;
 extern unsigned char g_raceEnded;
 extern PlayerData g_playerData;
-extern unsigned char lbl_806D1191;
+extern unsigned char g_pcbLinkError;
 extern unsigned char VSMode_FrameUpdate_bss_806D1318;
 extern unsigned char VSMode_FrameUpdate_bss_806D1319;
 extern void *g_rankLog;
@@ -869,7 +859,7 @@ int clGameBattle::Update()
             Frame_UpdatePerFrameState();
             Timer_Decrement();
             PCBComm_Process(1, 0);
-            if (lbl_806D1191 == 1) {
+            if (g_pcbLinkError == 1) {
                 return -2;
             }
         }
@@ -882,7 +872,7 @@ int clGameBattle::Update()
             Timer_Decrement();
             PCBComm_Process(0, 1);
             got = CommBroadcast_ScanForMySyncMatch();
-            if (lbl_806D1191 == 1) {
+            if (g_pcbLinkError == 1) {
                 return -2;
             }
         } while (got <= 1);

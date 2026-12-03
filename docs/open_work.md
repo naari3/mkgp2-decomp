@@ -162,6 +162,66 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
   local (assigned in the declaration or after) are 66 lines off; a
   `clCSModel **p = h->parts` cursor is closest (32 lines: it starts at
   h+4 and uses offset 0, the target keeps `h` and offset 4).
+- clEzNamCam2 ctor label position: copying the two table floats as a
+  `{x, y}` struct before the call is 172 lines off.
+- DList_GetPObjWorldQuads ShiftWindow: plain `head[1].x` is 1 line off (the
+  load CSEs into `0(older)` where the target reads `20(r1)`); `older->x`,
+  struct copies, and dropping older/newer for direct `pos[0] = pos[1]`
+  field or struct copies are far off (they renumber every register).
+- clGetCoinLine::Layout third flash branch: the stated natural form, a
+  separate assignment, `f * K`, a negated form and v declared first are all
+  24-25 lines off (float registers).
+- PCBComm_Process sync phases: the natural loop from slot zero is two
+  instructions off (`li r8,0` and the first `lbz` scheduled after the header
+  loads, target before); `*(phases + i)` the same; the global indexed
+  directly, a byte cursor, a do-while and a peeled first store are 10-160
+  lines off.
+- REMOVED (c041f1154): clMrrDisp2_UpdateFaces `x + 46`. The natural cause
+  was statement order: computing `scale` first and then `float x = 261.0f *
+  ratio; x += 46.0f;` keeps the fmuls and fadds apart (with x computed before
+  the scale call, fp_contract fuses them). Worth trying on other float marks:
+  move independent computations around before reaching for named temps.
+- clGetCoinLine::Layout: computing `s` before or after `v`, and `a` after `s`,
+  are 24-65 lines off.
+- Hinoko::Spawn SetEmberPosition: a plain (non-volatile) reference or a
+  `Vec3f *` to ember->vel is 44 lines off.
+- RIRival ctor (RivalRun_RivalInit) tail: eight orders of the hold copy,
+  cooldown copy and speed test (speed read first, before the `if (info)`,
+  between the hold load and store, `fast = speed > 0`, ternary) are 10-18
+  lines off; the target reads speed before the hold store and the zero
+  constant after it.
+- PoseChar ctor (PodiumPose) member init: four plain orders (the
+  `++s_propRef` before or after kind/mode or after the copies, field-wise or
+  struct copies of pos/rot, zeros last) are 31-42 lines off.
+- Terrain_GetGroundHeightWithPenetration head: four plain orders of the
+  height store, x/z reads and grid read (no volatile, no helpers) are
+  133-326 lines off.
+- REMOVED (40ba943e1): SpecialFace_RaycastSegment plane dot. The volatile
+  references were stale: plain const references to self->normal and
+  ray->delta, read x, y, z, match (reading through self/ray directly does
+  not: 69 lines). The two other clPlaneHitManager marks (Raycast endpoint
+  copy, firstX double) still need theirs: dropping the volatiles is 88
+  lines off, a float firstX 63.
+- KartMovement_CollisionUpdate hit normal: plain reads in the same order
+  (16 lines), struct copy or x, y, z stores (14). KartMovement_PhysicsStep
+  ProjectOntoGround: dropping the volatile on supportNormal.z swaps FPRs.
+  A sweep that drops one `volatile` at a time near every mark (object
+  rebuilt each time) found only three where the cast without volatile still
+  matches: KartItem_OnKartHit `*(OnHitBusView **)&drv2->itemBus`, PhysicsStep
+  `*(const float *)&supportNormal.z`, CollisionUpdate `*static_cast<const
+  float *>(&hitNormal.z)`. So in those the reload comes from reading through
+  a pointer of another type, not from volatility, but a plain member read
+  still differs. KartItem_OnKartHit with OnHit_Test(bus, mask) for all four
+  tests, or for the owner's two, is 45-108 lines off.
+  A second sweep dropped each non-push/pop `#pragma` line within 25 lines
+  of every mark, one at a time (code compared, object rebuilt): every one
+  still changes the code (clMnPopup, ONKARTHIT, RaceHudResultTA,
+  CardCreate_Page, PCBCheckProcess, Sprite, clFlowRound, WarpZone,
+  VolumeCalibration, CardSaveData_Parser, clGame, carobject, ApplyYaw,
+  clFlowCourse, PlayerData_ReadCardVersion, clFlowCard, amsrv, acsocket).
+- Card_VerifyChecksum: the natural single loop without the unroll pragmas
+  under GC/1.3.2, 2.0, 2.5, 2.6, 2.7 (105 lines off), 1.3.2r and 3.0a3 (worse);
+  not a compiler-version effect.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,

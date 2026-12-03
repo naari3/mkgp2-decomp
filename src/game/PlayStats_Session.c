@@ -21,8 +21,8 @@ typedef struct BackupShadow {
 
 extern PlayStatsTimes PlayStats_bss_805AC2E0;
 extern BackupShadow g_backupData;
-extern void *PlayStats_bss_806D11E0; /* daily clock */
-extern unsigned char PlayStats_bss_806D11E4; /* session active */
+extern void *g_playStatsClock; /* daily clock */
+extern unsigned char g_playSessionActive; /* session active */
 extern unsigned char PlayStats_bss_806D11E5;
 extern unsigned char PlayStats_bss_806D11E6;
 extern unsigned char PlayStats_bss_806D11E7;
@@ -30,8 +30,8 @@ extern unsigned char PlayStats_bss_806D11E8;
 extern unsigned char PlayStats_bss_806D11E9;
 extern unsigned char PlayStats_bss_806D11EA;
 extern int PlayStats_bss_806D11EC;
-extern int PlayStats_bss_806D11F0; /* session start seconds */
-extern int PlayStats_data_806CF00C;
+extern int g_playSessionStartSeconds; /* session start seconds */
+extern int g_playStatsFinishRank;
 extern int g_gameMode;
 
 int DailyClock_GetCurrentSeconds(void *clock);
@@ -47,47 +47,47 @@ int PlayStats_TickActiveSessionSeconds(void)
 {
     int delta;
 
-    if (PlayStats_bss_806D11E4 == 0) {
+    if (g_playSessionActive == 0) {
         return 0;
     }
-    delta = DailyClock_GetCurrentSeconds(PlayStats_bss_806D11E0) - PlayStats_bss_806D11F0;
+    delta = DailyClock_GetCurrentSeconds(g_playStatsClock) - g_playSessionStartSeconds;
     PlayStats_bss_805AC2E0.sessionSeconds += delta;
     if (g_gameMode == 0) {
         PlayStats_bss_805AC2E0.grandPrixSeconds += delta;
     }
     OperationClock_Commit();
-    return PlayStats_bss_806D11F0 = DailyClock_GetCurrentSeconds(PlayStats_bss_806D11E0);
+    return g_playSessionStartSeconds = DailyClock_GetCurrentSeconds(g_playStatsClock);
 }
 
 int PlayStats_EndPlaySession(void)
 {
     int delta;
 
-    if (PlayStats_bss_806D11E4 == 0) {
+    if (g_playSessionActive == 0) {
         return 0;
     }
     PlayStats_AccumulateFinishByRank();
-    delta = DailyClock_GetCurrentSeconds(PlayStats_bss_806D11E0) - PlayStats_bss_806D11F0;
+    delta = DailyClock_GetCurrentSeconds(g_playStatsClock) - g_playSessionStartSeconds;
     PlayStats_bss_805AC2E0.sessionSeconds += delta;
     if (g_gameMode == 0) {
         PlayStats_bss_805AC2E0.grandPrixSeconds += delta;
     }
     OperationClock_Commit();
     PlayStats_bss_806D11EC = 0;
-    PlayStats_bss_806D11E4 = 0;
-    PlayStats_bss_806D11F0 = 0;
+    g_playSessionActive = 0;
+    g_playSessionStartSeconds = 0;
     return 1;
 }
 
 int PlayStats_BeginPlaySession(void)
 {
-    if (PlayStats_bss_806D11E4 == 1) {
+    if (g_playSessionActive == 1) {
         return 0;
     }
-    PlayStats_bss_806D11F0 = DailyClock_GetCurrentSeconds(PlayStats_bss_806D11E0);
+    g_playSessionStartSeconds = DailyClock_GetCurrentSeconds(g_playStatsClock);
     PlayStats_bss_806D11EC = 0;
-    PlayStats_bss_806D11E4 = 1;
-    PlayStats_data_806CF00C = -1;
+    g_playSessionActive = 1;
+    g_playStatsFinishRank = -1;
     PlayStats_bss_806D11E5 = 0;
     PlayStats_bss_806D11E6 = 0;
     PlayStats_bss_806D11E7 = 0;
