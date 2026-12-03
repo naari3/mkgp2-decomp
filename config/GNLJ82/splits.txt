@@ -4737,7 +4737,7 @@ game/Item_Tick_Magnet.c:
 	extabindex  start:0x800244AC end:0x800244B8
 	.text       start:0x80119234 end:0x801193F4
 
-game/fn_801193F4.c:
+game/Item_Tick_BananaTrain.c:
 	extab       start:0x8000BA6C end:0x8000BA84
 	extabindex  start:0x800244B8 end:0x800244DC
 	.text       start:0x801193F4 end:0x80119F80
@@ -6318,12 +6318,12 @@ game/autodata/data_804963C0.c:
 game/autodata/rodata_8037DD48.c:
 	.rodata     start:0x8037DD48 end:0x8037DD78
 
-game/objview/fn_80198ABC.c:
+game/objview/Item_MameBlock_HitKart.c:
 	extab       start:0x800125E0 end:0x800125E8
 	extabindex  start:0x800273A4 end:0x800273B0
 	.text       start:0x80198ABC end:0x80198F84
 
-game/objview/fn_80198F84.c:
+game/objview/Item_MameBlock_Seek.c:
 	extab       start:0x800125E8 end:0x800125F0
 	extabindex  start:0x800273B0 end:0x800273BC
 	.text       start:0x80198F84 end:0x801992B0

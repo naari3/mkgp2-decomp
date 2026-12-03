@@ -1,18 +1,16 @@
 /* Shared file-loader cache open/release and collision special-face
- * registration, 0x80034EC0..0x80035220. The FileLoader layout matches
- * clRomLifecycle.c and FileLoader_LoadBin.c.
+ * registration, 0x80034EC0..0x80035220.
  *
  * Object_ReleaseAnimResource_Impl: the target `bne; b exit` after the
  * archive test is the last term of `if (a == 0 || b == 1) return;`. */
 #include "game/types/size_t.h"
 void *operator new(size_t size);
 void operator delete(void *ptr);
-
-struct FileLoader;
+#include "game/types/clRom.h"
 
 extern "C" {
-extern FileLoader *g_romListHead; /* head */
-extern FileLoader *g_romListTail; /* tail */
+extern clRom *g_romListHead; /* head */
+extern clRom *g_romListTail; /* tail */
 extern int g_romActiveCount; /* live count */
 extern int g_romActiveCountPeak; /* peak count */
 extern unsigned char g_resourceLoadingFlag;
@@ -25,69 +23,62 @@ void HSD_Free(void *block);
 void *HSD_ArchiveTakeData(void *archive);
 }
 
-struct FileLoader {
-    int references;
-    const char *path;
-    FileLoader *previous;
-    FileLoader *next;
-    void *archive;
-    unsigned char rawBlock;
-
-    FileLoader(const char *name)
-    {
-        int attempt;
-
-        g_romActiveCount++;
-        if (g_romActiveCountPeak < g_romActiveCount) {
-            g_romActiveCountPeak = g_romActiveCount;
-        }
-        rawBlock = 0;
-        references = 1;
-        path = name;
-        previous = 0;
-        next = 0;
-        archive = 0;
-        attempt = 1;
-        while ((archive = DVDLoad_OpenAllocReadRelocSync(name)) == 0) {
-            attempt++;
-            DebugPrintf(lbl_802E9800, attempt);
-        }
-        if (g_romListHead == 0) {
-            g_romListHead = this;
-            g_romListTail = this;
-        } else {
-            previous = g_romListTail;
-            g_romListTail->next = this;
-            g_romListTail = this;
-        }
-    }
-
-    ~FileLoader()
-    {
-        --g_romActiveCount;
-        if (archive != 0) {
-            if (rawBlock == 0) {
-                HSD_ArchiveFree(archive);
-            } else {
-                HSD_Free(archive);
-            }
-        }
-        if (previous == 0) {
-            g_romListHead = next;
-        } else {
-            previous->next = next;
-        }
-        if (next == 0) {
-            g_romListTail = previous;
-        } else {
-            next->previous = previous;
-        }
-    }
-};
-
-static inline FileLoader *FileLoader_Find(const char *name)
+/* The constructor and destructor are inlined here; FileLoader_LoadBin.c
+ * and clRomDtor.c hold their out-of-line copies. */
+inline clRom::clRom(const char *name)
 {
-    FileLoader *p;
+    int attempt;
+
+    g_romActiveCount++;
+    if (g_romActiveCountPeak < g_romActiveCount) {
+        g_romActiveCountPeak = g_romActiveCount;
+    }
+    rawBlock = 0;
+    references = 1;
+    path = name;
+    previous = 0;
+    next = 0;
+    archive = 0;
+    attempt = 1;
+    while ((archive = DVDLoad_OpenAllocReadRelocSync(name)) == 0) {
+        attempt++;
+        DebugPrintf(lbl_802E9800, attempt);
+    }
+    if (g_romListHead == 0) {
+        g_romListHead = this;
+        g_romListTail = this;
+    } else {
+        previous = g_romListTail;
+        g_romListTail->next = this;
+        g_romListTail = this;
+    }
+}
+
+inline clRom::~clRom()
+{
+    --g_romActiveCount;
+    if (archive != 0) {
+        if (rawBlock == 0) {
+            HSD_ArchiveFree(archive);
+        } else {
+            HSD_Free(archive);
+        }
+    }
+    if (previous == 0) {
+        g_romListHead = next;
+    } else {
+        previous->next = next;
+    }
+    if (next == 0) {
+        g_romListTail = previous;
+    } else {
+        next->previous = previous;
+    }
+}
+
+static inline clRom *FileLoader_Find(const char *name)
+{
+    clRom *p;
 
     for (p = g_romListHead; p != 0; p = p->next) {
         if (strcmp(p->path, name) == 0) {
@@ -97,15 +88,15 @@ static inline FileLoader *FileLoader_Find(const char *name)
     return 0;
 }
 
-extern "C" FileLoader *FileLoader_Open(const char *name)
+extern "C" clRom *FileLoader_Open(const char *name)
 {
-    FileLoader *p = FileLoader_Find(name);
+    clRom *p = FileLoader_Find(name);
 
     if (p != 0) {
         p->references++;
         return p;
     }
-    p = new FileLoader(name);
+    p = new clRom(name);
     if (p->archive == 0) {
         delete p;
         return 0;
@@ -116,7 +107,7 @@ extern "C" FileLoader *FileLoader_Open(const char *name)
     return p;
 }
 
-extern "C" void Object_ReleaseAnimResource_Impl(FileLoader *p)
+extern "C" void Object_ReleaseAnimResource_Impl(clRom *p)
 {
     if (p->archive == 0 || p->rawBlock == 1) {
         return;

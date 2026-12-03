@@ -11,7 +11,7 @@ C_REGION_BEGIN
 extern ClRomEntry g_clRomTable[40];
 
 extern int strcmp(const char *a, const char *b);
-extern void clRom_DtorForce(void *rom, int flag);
+extern void __dt__5clRomFv(void *rom, int flag);
 
 C_REGION_END
 #pragma cplusplus on
@@ -41,7 +41,7 @@ static inline void ClRomTable_PurgeEntries(int &count, int &i)
             found = 0;
 found_entry:
             if (found != 0) {
-                clRom_DtorForce(found->rom, 1);
+                __dt__5clRomFv(found->rom, 1);
                 found->rom = 0;
                 found->path = 0;
             }

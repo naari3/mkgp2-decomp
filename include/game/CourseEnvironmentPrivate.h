@@ -1,6 +1,7 @@
 #ifndef GAME_COURSE_ENVIRONMENT_PRIVATE_H
 #define GAME_COURSE_ENVIRONMENT_PRIVATE_H
 #include "game/types/clModelMgr.h"
+#include "game/types/clRom.h"
 #include "game/types/CollisionFile.h"
 #include "game/types/ShadowCaster.h"
 #include "game/types/ZoneVisibility.h"
@@ -53,7 +54,7 @@ struct CourseEnvironmentView {
     float projection[3];
     CollisionFile *collision;
     void *archiveRegistration;
-    void *archive;
+    clRom *archive;
     CourseZone *zones;
     CourseZoneSlot slots[32];
     Caster *renderers[8];
@@ -68,7 +69,6 @@ struct CourseEnvironmentView {
 
 /* Each external constructor is bridged to its existing unmangled symbol. */
 #include "game/types/clNormal3D.h"
-struct CEArchive { char data[0x18]; CEArchive(const char *); };
 struct CEZoneManager { char data[0x180]; CEZoneManager(); };
 
 #endif
