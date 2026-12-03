@@ -21,8 +21,8 @@ extern char __RTTI__14clEnemyHitJump[];
 /* layout as declared in src/game/RivalPattern_GetMagnitude.c */
 #include "game/types/RivalPatternEntry.h"
 
-/* layout as declared in src/game/fn_801DD8E4.c */
-#include "game/types/Entry_804E2404.h"
+/* layout as declared in src/game/EnemyRunChance_GetRate.c */
+#include "game/types/EnemyRunChance.h"
 
 /* layout as declared in src/game/AI_CheckItemSuppression.c */
 #include "game/types/ItemSuppressionEntry.h"
@@ -81,14 +81,14 @@ RivalPatternEntry lbl_804E21C4[18] = {
     { { -1, -1, 2, -1, -1 }, -1, 20.0f, 0, 1, 15, 5.0f },
     { { -1, -1, 2, -1, -1 }, -1, 20.0f, 1, 1, 30, 10.0f }
 };
-Entry_804E2404 lbl_804E2404[7] = {
-    { { 2, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0 }, 180, 600000.0f },
-    { { -1, -1, 2, -1, -1, 0, 0, 0, 63, -128, 0, 0 }, 180, 600000.0f },
-    { { -1, -1, -1, -1, 1, 0, 0, 0, 63, -128, 0, 0 }, 300, 260000.0f },
-    { { -1, -1, -1, -1, 2, 0, 0, 0, 63, 76, -52, -51 }, 300, 260000.0f },
-    { { -1, -1, -1, -1, 3, 0, 0, 0, 63, 0, 0, 0 }, 300, 260000.0f },
-    { { -1, -1, -1, -1, 4, 0, 0, 0, 62, -103, -103, -102 }, 300, 260000.0f },
-    { { -1, -1, -1, -1, 5, 0, 0, 0, 0, 0, 0, 0 }, 300, 260000.0f }
+EnemyRunChance lbl_804E2404[7] = {
+    { { 2, -1, -1, -1, -1 }, 0.0f, 180, 600000.0f },
+    { { -1, -1, 2, -1, -1 }, 1.0f, 180, 600000.0f },
+    { { -1, -1, -1, -1, 1 }, 1.0f, 300, 260000.0f },
+    { { -1, -1, -1, -1, 2 }, 0.8f, 300, 260000.0f },
+    { { -1, -1, -1, -1, 3 }, 0.5f, 300, 260000.0f },
+    { { -1, -1, -1, -1, 4 }, 0.3f, 300, 260000.0f },
+    { { -1, -1, -1, -1, 5 }, 0.0f, 300, 260000.0f }
 };
 ItemSuppressionEntry g_itemSuppressionTable[40] = {
     { { -1, 1, -1, -1, -1 }, 1, 0, 128 },

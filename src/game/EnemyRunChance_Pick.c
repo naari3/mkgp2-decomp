@@ -1,19 +1,12 @@
-#include "game/types/KartCond.h"
+#include "game/types/EnemyRunChance.h"
 
 extern int g_gameMode;
 extern int g_cupId;
 extern int g_ccClass;
 extern int g_roundIndex;
 
-typedef struct KartChanceEntry {
-    KartCond cond;
-    float chance;
-    int pad_C;
-    int pad_10;
-} KartChanceEntry;
-
 extern int lbl_806CFEF8;
-extern KartChanceEntry lbl_804E2404[];
+extern EnemyRunChance lbl_804E2404[];
 extern float PseudoRandom_Next(void);
 
 static inline unsigned char KartCond_Matches(KartCond c, int kart) {
@@ -35,7 +28,7 @@ static inline unsigned char KartCond_Matches(KartCond c, int kart) {
     return 1;
 }
 
-int fn_801DD934(int kart) {
+int EnemyRunChance_Pick(int kart) {
     int i;
 
     for (i = 0; i < lbl_806CFEF8; i++) {
