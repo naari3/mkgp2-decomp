@@ -204,7 +204,6 @@ extern const float lbl_806D70B8;
 extern float lbl_80495994[];
 extern float lbl_80495A94[];
 void Object_DtorWithGXSync(void *o, int flag);
-ModelPair *clCGameDKCoin_dtor(ModelPair *self, short flag);
 
 #pragma section R ".extab_user"
 

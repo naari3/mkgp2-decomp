@@ -4701,7 +4701,6 @@
     "__nw__FUl": "Alloc",
     "__dt__8NkVelVecFv": "dtor_80036E40",
     "__dt__15clCGameCoinBaseFv": "dtor_8012A5AC",
-    "__dt__13clCGameDKCoinFv": "clCGameDKCoin_dtor",
     "__RTTI__15clCGameCoinBase": "lbl_806CF560",
     "__RTTI__13clCGameDKCoin": "data_8048E200_data_806CF568",
     "CheckType__9clCGameDKFP11clJobRunner": "PrintTypeNames__9clCGameDKFv",
@@ -4759,9 +4758,7 @@
     "__dt__9GXChannelFv": "dtor_8007D9C4",
     "Update__9clCGameKPFv": "CGameCoin_Update",
     "Draw__9clCGameKPFv": "CGameCoin_Draw",
-    "__dt__9clCGameKPFv": "CGameCoin_Destroy",
     "__dt__15clCGameCoinBaseFv": "dtor_8012A5AC",
-    "__dt__13clCGameKPCoinFv": "CoinParticleManager_Destroy",
     "Update__13clCGameKPCoinFv": "CoinParticle_Update",
     "Draw__13clCGameKPCoinFv": "CoinParticle_Draw",
     "__ct__12InputManagerFv": "InputManager_Init",
@@ -4799,7 +4796,6 @@
     "__vt__15clCGameCoinBase": "extern:__vt__15clCGameCoinBase",
     "__RTTI__15clCGameCoinBase": "data_8048E200_data_806CF5E0",
     "__RTTI__13clCGameMRCoin": "data_8048E200_data_806CF5E8",
-    "__dt__13clCGameMRCoinFv": "clCGameMRCoin_dtor",
     "__dt__15clCGameCoinBaseFv": "dtor_8012A5AC",
     "@428": "lbl_80357A54",
     "@430": "lbl_80357A60",
@@ -6712,7 +6708,6 @@
     "@43": "@eti_80020EA0"
   },
   "src/game/clLineManager.cpp": {
-    "__ct__13clLineManagerFiii": "CourseData_LoadPathTable",
     "__dt__28teSingleton<13clLineManager>Fv": "dtor_800ABF10",
     "ms_instance__28teSingleton<13clLineManager>": "g_courseData",
     "__vt__28teSingleton<13clLineManager>": "CourseLookupBase_vtable_80419DBC",
