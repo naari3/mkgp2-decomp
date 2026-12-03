@@ -3670,7 +3670,7 @@
     "Confirm__18clRsContinueTaskBTFv": "clRsContinueTaskBT_Confirm",
     "Update__18clRsContinueTaskBTFv": "clRsContinueTaskBT_Update",
     "Draw__18clRsContinueTaskBTFv": "clRsContinueTaskBT_Draw",
-    "__dt__15VHolder<5Panel>Fv": "dtor_8024F35C",
+    "__dt__23VHolder<12CourseBanner>Fv": "dtor_8024F35C",
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
     "__ct__11ChoicePanelFiii": "ChoicePanel_ctor",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
