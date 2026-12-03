@@ -746,35 +746,9 @@
     "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
     "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj"
   },
-  "src/game/misc3d/Draw2D_Sprite.cpp": {
+  "src/game/misc3d/Draw2D.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__dt__7ResCtrlFv": "dtor_80082960"
-  },
-  "src/game/misc3d/Draw2D_SpriteRotated.cpp": {
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__dt__7ResCtrlFv": "dtor_80082960"
-  },
-  "src/game/misc3d/Draw2D_SpriteScaled.cpp": {
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__dt__7ResCtrlFv": "dtor_80082960"
-  },
-  "src/game/misc3d/Draw2D_TextF1.cpp": {
-    "__ct__11TextManagerFv": "TexMgr_Init",
-    "__dt__11TextManagerFv": "dtor_800869D0"
-  },
-  "src/game/misc3d/Draw2D_TextF0.cpp": {
-    "__ct__11TextManagerFv": "TexMgr_Init",
-    "__dt__11TextManagerFv": "dtor_800869D0"
-  },
-  "src/game/misc3d/Draw2D_TextF1Scaled.cpp": {
-    "__ct__11TextManagerFv": "TexMgr_Init",
-    "__dt__11TextManagerFv": "dtor_800869D0"
-  },
-  "src/game/misc3d/Draw2D_WTextF1.cpp": {
-    "__ct__11TextManagerFv": "TexMgr_Init",
-    "__dt__11TextManagerFv": "dtor_800869D0"
-  },
-  "src/game/misc3d/Draw2D_WTextF0.cpp": {
+    "__dt__7ResCtrlFv": "dtor_80082960",
     "__ct__11TextManagerFv": "TexMgr_Init",
     "__dt__11TextManagerFv": "dtor_800869D0"
   },
@@ -4982,62 +4956,6 @@
   },
   "src/game/FlowPanelUpdate.cpp": {
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
-  },
-  "src/game/misc3d/Draw2D_SpriteAlpha.cpp": {
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__dt__7ResCtrlFv": "dtor_80082960"
-  },
-  "src/game/misc3d/Draw2D_WTextF1Alpha.cpp": {
-    "__ct__11TextManagerFv": "TexMgr_Init",
-    "__dt__11TextManagerFv": "dtor_800869D0"
-  },
-  "src/game/misc3d/DrawScreenFill.cpp": {
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__dt__7ResCtrlFv": "dtor_80082960"
-  },
-  "src/game/misc3d/Draw2D_WTextF0Alpha.cpp": {
-    "__ct__11TextManagerFv": "TexMgr_Init",
-    "__dt__11TextManagerFv": "dtor_800869D0"
-  },
-  "src/game/misc3d/Draw2D_TextF1Alpha.cpp": {
-    "__ct__11TextManagerFv": "TexMgr_Init",
-    "__dt__11TextManagerFv": "dtor_800869D0"
-  },
-  "src/game/misc3d/Draw2D_TextF0Alpha.cpp": {
-    "__ct__11TextManagerFv": "TexMgr_Init",
-    "__dt__11TextManagerFv": "dtor_800869D0"
-  },
-  "src/game/misc3d/Draw2D_TextF1ScaledAlpha.cpp": {
-    "__ct__11TextManagerFv": "TexMgr_Init",
-    "__dt__11TextManagerFv": "dtor_800869D0"
-  },
-  "src/game/misc3d/Draw2D_TextF1ScaledRGBA.cpp": {
-    "__ct__11TextManagerFv": "TexMgr_Init",
-    "__dt__11TextManagerFv": "dtor_800869D0"
-  },
-  "src/game/misc3d/Draw2D_TextF1RGBA.cpp": {
-    "__ct__11TextManagerFv": "TexMgr_Init",
-    "__dt__11TextManagerFv": "dtor_800869D0"
-  },
-  "src/game/misc3d/Draw2D_TextF0RGBA.cpp": {
-    "__ct__11TextManagerFv": "TexMgr_Init",
-    "__dt__11TextManagerFv": "dtor_800869D0"
-  },
-  "src/game/misc3d/Draw2D_SpriteRGBA.cpp": {
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__dt__7ResCtrlFv": "dtor_80082960"
-  },
-  "src/game/misc3d/Draw2D_SpriteScaledRGBA.cpp": {
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__dt__7ResCtrlFv": "dtor_80082960"
-  },
-  "src/game/misc3d/Draw2D_SpriteScaledAlpha.cpp": {
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__dt__7ResCtrlFv": "dtor_80082960"
-  },
-  "src/game/misc3d/Draw2D_SpriteScaledRotAlpha.cpp": {
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__dt__7ResCtrlFv": "dtor_80082960"
   },
   "src/game/ItemSelectChoiceInit.cpp": {
     "__dt__11TextManagerFv": "dtor_800869D0",
