@@ -115,11 +115,11 @@ extern s32 Net_WaitIrq(u8* ch);
 extern s32 NetChan_Free(u8 id);
 extern void Net_SetCallback(u32 idx, void* cb);
 extern void Net_SetSendHook(s32 (*cb)(u8));
-extern void fn_8028D704(s32 (*cb)(u8));
+extern void Net_SetIrqHook(s32 (*cb)(u8));
 extern void Net_SetBase(u32 idx, u32 val);
-extern u8 fn_8028D870(void);
+extern u8 Net_GetCoinSlotCount(void);
 extern s32 fn_8028D8CC(u8 id, void* arg);
-extern void fn_8028EAA8(u8 id);
+extern void Net_ResetDevice(u8 id);
 extern u8 Net_AddDevice(u8 id);
 extern u8 Net_DetectMediaBoard(void);
 extern void Net_Shutdown(void);
@@ -163,7 +163,7 @@ AmInfo* AmSys_GetInfo(void) {
     return &g_amSys.info;
 }
 
-BOOL fn_80293BCC(void) {
+BOOL AmSys_IsStarted(void) {
     return g_amSys.state >= 4;
 }
 
@@ -221,7 +221,7 @@ BOOL AmSys_ValidateNetCfg(AmNetCfg* cfg) {
 
 s32 AmSys_LoadFirmware(u8 id);
 
-s32 fn_80293DD4(void) {
+s32 AmSys_Update(void) {
     AmSys* s = &g_amSys;
     AmFirm* firm;
     AmInfo* info;
@@ -247,7 +247,7 @@ s32 fn_80293DD4(void) {
         if (fn_8028D8CC(g_amSys.mbId, &firm->size) != 0) {
             break;
         }
-        g_amSys.numCoin = fn_8028D870();
+        g_amSys.numCoin = Net_GetCoinSlotCount();
         if (g_amSys.ownFirm != 0 && firm->size != 0 && firm->buf != NULL) {
             firm->size = 0;
             OSFreeToHeap(__OSCurrHeap, firm->buf);
@@ -276,7 +276,7 @@ s32 fn_80293DD4(void) {
             g_amSysNetWaitTicks = 0;
             NetChan_Free(g_amSysNetChan);
             g_amSysNetChan = 0;
-            fn_8028EAA8(g_amSys.mbId);
+            Net_ResetDevice(g_amSys.mbId);
             break;
         }
         g_amSysNetChan = 0;
@@ -328,7 +328,7 @@ s32 fn_80293DD4(void) {
             g_amSysNetWaitTicks = 0;
             NetChan_Free(g_amSysNetChan);
             g_amSysNetChan = 0;
-            fn_8028EAA8(g_amSys.netId);
+            Net_ResetDevice(g_amSys.netId);
             break;
         }
         g_amSysNetChan = 0;
@@ -400,7 +400,7 @@ s32 AmSys_QueueSend(u8 ch) {
     return 0;
 }
 
-s32 fn_8029440C(u8 ch) {
+s32 AmSys_QueueIrq(u8 ch) {
     OSSendMessage(&g_amIrqThread.queue, (void*)(u32)ch, 1);
     return 0;
 }
@@ -432,7 +432,7 @@ void AmSys_StartNetThreads(void) {
     OSResumeThread(&g_amIrqThread.thread);
     OSCreateThread(&g_amSendThread.thread, (void* (*)(void*))AmSys_SendThread, sendQueue, sendQueue, 0x1000, 8, 1);
     OSResumeThread(&g_amSendThread.thread);
-    fn_8028D704(fn_8029440C);
+    Net_SetIrqHook(AmSys_QueueIrq);
     Net_SetSendHook(AmSys_QueueSend);
 }
 

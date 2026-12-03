@@ -58,7 +58,7 @@ static inline void ResetDevAddress(u32* address, NetDev* dev) {
 
 #pragma push
 #pragma opt_dead_assignments off
-s32 fn_8028EAA8(u8 id) {
+s32 Net_ResetDevice(u8 id) {
     NetDev* dev = FindDev(id);
 
     if (dev == NULL) {

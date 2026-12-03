@@ -56,8 +56,8 @@ unsigned char AmJvs_GetNodeCount(void);
 MediaRequest *AmCoin_PopEvent(void);
 int AmJvs_DecCoin(unsigned char port, unsigned char arg, unsigned short len);
 void AmSys_SaveCoinBackup(void);
-int fn_80293BCC(void);
-void fn_80293DD4(void);
+int AmSys_IsStarted(void);
+void AmSys_Update(void);
 int acLibUpdateMedia(void);
 int fn_80255154(int board, int id);
 }

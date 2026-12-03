@@ -25,7 +25,7 @@ struct _HSD_ObjAllocData; /* initialize.h names it in a prototype before objallo
 
 /* Triforce disk-ID setup (GCAInitDiskID). */
 extern void fn_802857E0(s32);
-extern s32 fn_80287E34(void);
+extern s32 AmBoot_ReadDiskID(void);
 
 static void HSD_DVDInit(void);
 static void HSD_GXInit(void);
@@ -87,7 +87,7 @@ void HSD_InitComponent(GXRenderModeObj* rm)
     }
     DVDInit();
     fn_802857E0(0);
-    if (fn_80287E34()) {
+    if (AmBoot_ReadDiskID()) {
         OSReport("GCAInitDiskID Error!\n");
     }
     OSReport(str___FUNCTION__);
