@@ -3,12 +3,7 @@
 
 typedef float Mtx[3][4];
 
-typedef struct HSD_JObj {
-    unsigned char pad0[0x14];
-    unsigned int flags;
-    unsigned char pad18[0x44 - 0x18];
-    Mtx mtx;
-} HSD_JObj;
+#include "game/types/HSD_JObj.h"
 
 #include "game/types/Vec3.h"
 

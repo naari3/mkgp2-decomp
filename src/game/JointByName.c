@@ -20,12 +20,7 @@
 
 typedef float Mtx[3][4];
 
-typedef struct HSD_JObj {
-    unsigned char pad00[0x14]; /* +0x000 */
-    unsigned int flags;        /* +0x014 */
-    unsigned char pad18[0x2C]; /* +0x018 */
-    Mtx mtx;                   /* +0x044 */
-} HSD_JObj;
+#include "game/types/HSD_JObj.h"
 
 typedef struct JointByNameView {
     unsigned char pad00[0x4]; /* +0x000 */
