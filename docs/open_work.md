@@ -119,6 +119,16 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
   returning bool or int (`if`/ternary) all hoist `li r3,-2`. Only a
   condition spelled `state->status == 3 ? 1 : 0` matches without the goto,
   which is no more natural, so the goto stays.
+- FlowPanel_Open / FlowPanel_SetPos: passing FKPosition by const reference
+  instead of the volatile Y read swaps float registers in both.
+- NamCam_TickCountdown: `UiSE_TimeVoice(--self->timer)` is 3 lines off (no
+  reload after the store; the target stores and reloads); `self->timer--;`
+  or `-= 1` then the plain call change the register allocation of the whole
+  loop. The reload is the point of the mark.
+- clCSSceneCourceAdj::Update entry: `&g_adjCourseModels[g_adjCourse]`,
+  pointer plus index, a named index, a `models` local (as Update uses earlier)
+  and `g_adjCourse[g_adjCourseModels]` all put the base in r4 and the scaled
+  index in r0; the target has them the other way round.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
