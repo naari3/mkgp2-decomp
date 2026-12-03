@@ -1122,18 +1122,8 @@ extern "C" {
 void HSD_CObjAddAnim(void *cobj, void *anim);
 }
 
-/* The 3D scene with a camera; clACamera plays the camera animation. */
-class clCamera {
-public:
-    clCamera(const char *path);
-    virtual ~clCamera();
-    virtual unsigned char Ready();
-    virtual void Render();
-    void *camera;                       /* 0x0004 */
-    unsigned char opaque8[0x24];
-    SceneCacheDescriptor *descriptor;   /* 0x002C */
-    unsigned char opaque30[0x3054];
-};
+/* clACamera: the 3D scene that plays its camera animation. */
+#include "game/types/clCamera.h"
 
 class clACamera : public clCamera {
 public:
@@ -1146,13 +1136,13 @@ public:
     }
     virtual ~clACamera() {}
     void start() {
-        if (camera) {
+        if (cobj) {
             active = 1;
             frame = 0.0f;
             speed = 1.0f;
-            HSD_CObjAddAnim(camera, descriptor_value(descriptor));
-            HSD_CObjReqAnim(camera, frame);
-            HSD_CObjAnim(camera);
+            HSD_CObjAddAnim(cobj, descriptor_value((SceneCacheDescriptor *)desc));
+            HSD_CObjReqAnim(cobj, frame);
+            HSD_CObjAnim(cobj);
         }
     }
 };
@@ -1453,8 +1443,8 @@ struct RaceSceneAnimCam : clACamera {
             } else {
                 frame += speed;
             }
-            HSD_CObjReqAnim(camera, frame);
-            HSD_CObjAnim(camera);
+            HSD_CObjReqAnim(cobj, frame);
+            HSD_CObjAnim(cobj);
         }
     }
 };
