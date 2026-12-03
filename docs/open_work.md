@@ -98,6 +98,28 @@ real cause was the member (`AcSock::ready` is `volatile`). So what is left is
 one function at a time; look for a cause in a type or declaration (volatile
 or const member, parameter type) before trying statement shapes.
 
+Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
+- Pool-placing uncalled members replaced by the ASSUMED dynamic_cast type
+  check (matching_rules 0): a downcast places the *target* class name first,
+  then the source. clCSScenePlayDemo needs the base name first
+  (clSceneInterface, then clCSScenePlayDemo), so `dynamic_cast<clCSScenePlayDemo
+  *>(clSceneInterface *)` puts them in the wrong order. clFlowGpPlease with
+  `dynamic_cast<clFlowGpPlease *>(clFlowProcess *)` plus `dynamic_cast<
+  clFilterNode *>(clMenuNode *)` places clFilterNode first and changes .text
+  (the cast instantiates clFilterNode's inlines early). clCamera has no base or
+  derived class here, so only `dynamic_cast<void *>` would place its name,
+  which is not the game's pattern. The other placers (CardBrowse, PodiumPose,
+  RaceHudResultTA, clMnYesNoWindow) need base names or plain literals, so
+  the same order problem applies.
+- bitpack_init: the plain `self->schema[i]` loop is identical except for
+  registers; the compiler's strength-reduced offset gets r4 (allocated after
+  the arguments die) where the target has the user variable in r8. Five
+  declaration and loop shapes tried; `int i; int bits;` is closest.
+- clMiyoshi::Update tail: an int ret variable, a switch, and inline helpers
+  returning bool or int (`if`/ternary) all hoist `li r3,-2`. Only a
+  condition spelled `state->status == 3 ? 1 : 0` matches without the goto,
+  which is no more natural, so the goto stays.
+
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
 ItemAliasSpriteDraw and DrawEffectItemFx all have their tried forms written
