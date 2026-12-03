@@ -1,11 +1,6 @@
-typedef struct Obj {
-    unsigned char pad[0x21];
-    unsigned char b21;
-    unsigned char pad2[0xe];
-    unsigned char b30;
-} Obj;
+#include "game/KartMovement.h"
 
-void KartMovement_SetReverse(Obj *o, unsigned char v) {
-    o->b30 = v;
-    o->b21 = o->b30;
+void KartMovement_SetReverse(KartMovement *o, unsigned char v) {
+    o->reverseSteer = v;
+    o->reverse = o->reverseSteer;
 }

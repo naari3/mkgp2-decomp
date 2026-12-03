@@ -3,7 +3,7 @@
  *
  * Teleports a kart to (pos.x, pos.y, pos.z).
  *
- *   orientMatTrans <- pos   (always)
+ *   orientation[3] <- pos   (always)
  *   posXYZ         <- pos   (always)
  *   prevPos        <- pos   (only when flag == 1, to suppress
  *                            interpolation glitch on teleport)
@@ -12,7 +12,7 @@
  * so the C parameter is u8.
  *
  * Field offsets are documented in include/game/KartMovement.h
- * (posXYZ at 0x40, prevPos at 0x4C, orientMatTrans at 0x88).
+ * (posXYZ at 0x40, prevPos at 0x4C, orientation row 3 at 0x88).
  *
  * No try/catch in the body and no auto extab entry in the dtk-generated
  * asm for this group; #pragma exceptions is not needed.
@@ -23,7 +23,7 @@
  *     assigns f0/f1/f2 to declarators in declaration order.
  *     The target uses f2 for x, f1 for y, f0 for z, so x must be
  *     the LAST declarator.
- *   - The first store (`self->orientMatTrans.x = x;`) is interleaved
+ *   - The first store (`self->orientation[3][0] = x;`) is interleaved
  *     between `y = pos->y;` and `z = pos->z;` so that CW emits
  *     `lfs x; clrlwi; lfs y; cmplwi; stfs x; lfs z; ...` which is the
  *     target schedule. Loading all three before any store produces
@@ -39,10 +39,10 @@ void KartMovement_SetPosition(KartMovement *self, Vec3 *pos, u8 flag) {
 
     x = pos->x;
     y = pos->y;
-    self->orientMatTrans.x = x;
+    self->orientation[3][0] = x;
     z = pos->z;
-    self->orientMatTrans.y = y;
-    self->orientMatTrans.z = z;
+    self->orientation[3][1] = y;
+    self->orientation[3][2] = z;
 
     self->posXYZ.x = x;
     self->posXYZ.y = y;

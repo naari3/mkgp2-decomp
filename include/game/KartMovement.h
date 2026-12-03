@@ -9,13 +9,13 @@
  * Field offsets verified against KartMovement_SetPosition @ 0x8019A4A0
  * store sequence (stfs 0x40, 0x44, 0x48 -> posXYZ;
  * stfs 0x4C, 0x50, 0x54 -> prevPos; stfs 0x88, 0x8C, 0x90 ->
- * orientMatTrans). Plate comment from Ghidra (see decompile output)
+ * orientation row 3, the translation). Plate comment from Ghidra (see decompile output)
  * names the same offsets.
  *
  * +0x40  Vec3  posXYZ           (current position)
  * +0x4C  Vec3  prevPos          (previous position; used for
  *                                interpolation glitch suppression)
- * +0x88  Vec3  orientMatTrans   (orientation matrix translation copy)
+ * +0x88  orientation[3]       (orientation matrix translation)
  *
  * Other names referenced from existing TUs (kept as comments only,
  * not added to the struct yet because their semantics are still
@@ -29,13 +29,32 @@
 
 #include "game/types/Vec3.h"
 
+/* The movement parameter block config points at (one per kart class).
+ * PhysicsStep divides the kart's speed by 0x88 and the drive speed by 0x8C
+ * to get the wheel spin angles, so they are the wheel radii;
+ * KartMovement_GetWheelDrop subtracts them from the wheel heights. */
+typedef struct KartMoveParams {
+    /* +0x000 */ unsigned char _pad00[0x88];
+    /* +0x088 */ float frontWheelRadius;
+    /* +0x08C */ float rearWheelRadius;
+} KartMoveParams;
+
 typedef struct KartMovement {
-    /* +0x000 */ unsigned char _pad00[0x40];
+    /* +0x000 */ void *owner;
+    /* +0x004 */ KartMoveParams *config;
+    /* +0x008 */ unsigned char _pad08[0x21 - 0x8];
+    /* +0x021 */ unsigned char reverse;
+    /* +0x022 */ unsigned char _pad22[0x30 - 0x22];
+    /* +0x030 */ unsigned char reverseSteer; /* KartMovement_SetReverse writes it with reverse */
+    /* +0x031 */ unsigned char _pad31[0x40 - 0x31];
     /* +0x040 */ Vec3 posXYZ;
     /* +0x04C */ Vec3 prevPos;
-    /* +0x058 */ unsigned char _pad58[0x88 - 0x58];
-    /* +0x088 */ Vec3 orientMatTrans;
-    /* +0x094 */ unsigned char _pad94[0x324 - 0x94];
+    /* +0x058 */ float orientation[4][4]; /* row 3 is the translation */
+    /* +0x098 */ float previous[4][4];
+    /* +0x0D8 */ float matrixD8[4][4];
+    /* +0x118 */ unsigned char _pad118[0x288 - 0x118];
+    /* +0x288 */ float wheelValues[4]; /* wheel heights */
+    /* +0x298 */ unsigned char _pad298[0x324 - 0x298];
 } KartMovement;
 
 #endif /* GAME_KARTMOVEMENT_H */
