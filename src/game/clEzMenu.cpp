@@ -412,7 +412,7 @@ void clEzMenu::TickSelect() {
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
     if (input->IsPressed(0x10) == 1) self->selection = 0;
     else if (input->IsPressed(0x20) == 1) self->selection = 1;
-    fn_801F6F7C(&self->sprites[18], &menuSelectRects[self->selection], lbl_806DA568);
+    ScrollState_SetPosHalfVel(&self->sprites[18], &menuSelectRects[self->selection], lbl_806DA568);
     if (input->IsPressed(2) == 1) {
         TweenI_Set(self->fade.p, 255, 0, 22);
         SetColorRange(self, 0, 6, 0xFFFFFF00);
@@ -506,7 +506,7 @@ void clEzMenu::TickTitleWait() {
     clEzMenu *self = this;
     if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400)) {
         TweenI_Set(self->fade.p, 255, 0, 22);
-        fn_801F6F7C(&self->sprites[18], &menuSelectRects[self->selection], lbl_806DA568);
+        ScrollState_SetPosHalfVel(&self->sprites[18], &menuSelectRects[self->selection], lbl_806DA568);
         self->state = 2;
     }
 }

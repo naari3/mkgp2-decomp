@@ -76,7 +76,7 @@ void G2DSprite_DrawAtZ(void *, EffectSlot *, float);
 void SpriteTex_SetRect(EffectSlot *, void *, int, int);
 void TextureSprite_SetRect(EffectSlot *, void *, int, int);
 void ScrollState_SetPos(EffectSlot *, void *, float);
-void fn_801F6F7C(EffectSlot *, void *, float);
+void ScrollState_SetPosHalfVel(EffectSlot *, void *, float);
 void SpriteParams_SetScale(EffectSlot *, float, float);
 void TPLHolder_dtor(void *, int);
 void *StrPcb_GetInstance();

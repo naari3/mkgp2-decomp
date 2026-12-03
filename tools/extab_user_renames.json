@@ -1784,7 +1784,7 @@
     "@14": "@eti_80020BA0"
   },
   "src/game/clItemBox_StepFn_Debris.c": {
-    "__ct__11BoxParticleFv": "fn_8005E788",
+    "__ct__11BoxParticleFv": "clItemBoxResponder_DebrisParticle_Ctor",
     "Idle__9clItemBoxFv": "clItemBox_Idle",
     "Debris__9clItemBoxFv": "clItemBox_Debris"
   },
@@ -1810,7 +1810,7 @@
     "__ct__15DebrisResponderF9DebrisVec9DebrisVec": "clItemBoxResponder_SpawnDebris",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__11BoxParticleFv": "fn_8005E788",
+    "__ct__11BoxParticleFv": "clItemBoxResponder_DebrisParticle_Ctor",
     "__dt__11BoxParticleFv": "clItemBoxResponder_DebrisParticle_Dtor",
     "__dt__8SpawnVecFv": "dtor_80036E40"
   },
@@ -4426,7 +4426,7 @@
     "__dt__7ResCtrlFv": "dtor_80082960",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__6SprResFPc": "TPLHolder_ctor",
-    "Draw__8SprSceneFUiUiUifffffffff": "fn_80154FB0",
+    "Draw__8SprSceneFUiUiUifffffffff": "SprScene_Draw",
     "__ct__8LObjListFPCcUc": "SceneModel_Init",
     "insert__14SceneCacheListFRC14SceneCacheIterRC15SceneCacheEntry": "ObjList_Insert",
     "__ct__10RaceCameraFffiiPv": "__ct__8clShadowFffiiP8HSD_LObj",
@@ -10938,7 +10938,7 @@
     "@115": "clItemBox_StepTable_Idle",
     "__ct__9clItemBoxFfff": "clItemBox_Ctor_XYZ",
     "__dt__10ItemBoxVecFv": "dtor_80036E40",
-    "__ct__11BoxParticleFv": "fn_8005E788",
+    "__ct__11BoxParticleFv": "clItemBoxResponder_DebrisParticle_Ctor",
     "__dt__11BoxParticleFv": "clItemBoxResponder_DebrisParticle_Dtor",
     "__ct__9clItemBoxFff": "clItemBox_Ctor_GroundSnap",
     "__dt__9clItemBoxFv": "clItemBox_Dtor",
