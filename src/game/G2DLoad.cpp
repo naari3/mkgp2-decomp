@@ -31,7 +31,7 @@ void __assert(const char *, int, const char *);
 void PSMTXScale(float[3][4], float, float, float);
 void PSMTXTransApply(const float[3][4], float[3][4], float, float, float);
 void GXLoadTexMtxImm(const float[3][4], int, int);
-void fn_801F6574(float *, float *);
+void G2DSprite_GetWrapSize(float *, float *);
 double sin(double);
 double cos(double);
 void *memcpy(void *dst, const void *src, unsigned long n);
@@ -696,7 +696,7 @@ extern "C" void G2DSprite_Init(TextureOwner801F *owner, SpriteTex801F *s) {
     s->y = 240.0f;
     s->z = 1.0f;
     float h, w;
-    fn_801F6574(&w, &h);
+    G2DSprite_GetWrapSize(&w, &h);
     if (s->x >= w) s->x -= w; else if (s->x < -w) s->x += w;
     if (s->y >= h) s->y -= h; else if (s->y < -h) s->y += h;
     s->angle = 0.0f;
@@ -743,7 +743,7 @@ static inline void Wrap(ScrollState *s) {
     float w;
     float h;
 
-    fn_801F6574(&w, &h);
+    G2DSprite_GetWrapSize(&w, &h);
     if (s->x >= w) {
         s->x -= w;
     } else if (s->x < -w) {

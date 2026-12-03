@@ -342,7 +342,7 @@ void Draw2D_SpriteRGBA(int layer, float x, float y, float sx, float sy, float a,
 float LookupCos(float a);
 float LookupSin(float a);
 void CacheList_Insert(void *ret, void *list, void *pos, const void *val);
-void fn_80157DE0(void *ret, void *list, void *pos, const void *val);
+void LList_Insert(void *ret, void *list, void *pos, const void *val);
 void SpriteTex_SetRect(void *d, void *name, int a, int b);
 void SpriteParams_SetPos(void *d, int a, int b);
 void SpriteParams_SetRGBA(void *d, int r, int g, int b, int a);
@@ -1819,7 +1819,7 @@ static inline void SprList_PushBack(SprList *l, SprInst *h) {
     SprIter ret;
     SprIter pos;
     pos.n = &l->end;
-    fn_80157DE0(&ret, l, &pos, h);
+    LList_Insert(&ret, l, &pos, h);
 }
 
 static inline void VObjD_SetMtx(clCSPartsKart *o, void *m) {

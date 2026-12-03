@@ -230,7 +230,7 @@ void clRecDisp::SetLapTime(int lap,float input) {
     } else {
         lastLap=lap;
         where=(LapNode *)list.first;
-        fn_80247C3C(&result,&list,&where,&value);
+        RaceDigitList_Insert(&result,&list,&where,&value);
         if(lap<5 && !others[lap].p) {
             others[lap].Reset(new DigitPanel(layer));
             int variant=0;

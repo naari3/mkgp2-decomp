@@ -1,5 +1,5 @@
 #include "game/KartChoiceOwnerPrivate.h"
-extern "C" void fn_8023BEF0(ChoiceChild *self) {
+extern "C" void ChoiceChild_Draw(ChoiceChild *self) {
     if (self->hidden == 1) return;
     float sy;
     float sx;

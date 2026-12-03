@@ -18,7 +18,7 @@ DisplayBufferState lbl_80679608[4];
 }
 extern "C" const float lbl_806DA6A8;
 extern "C" void *GetDisplayContext(int);
-extern "C" void fn_801F6494(void) {
+extern "C" void DisplayBuffers_Reset(void) {
     DisplayBufferState *state;
     BufferLink *link;
     BufferEntry *entry;

@@ -231,7 +231,7 @@ static inline LPos LInsert(LList *l, LNode *at, LValueNode *node)
     return LPos(&node->link);
 }
 
-extern "C" LPos fn_80157DE0(LList *l, const LPos &pos, const LValue &value)
+extern "C" LPos LList_Insert(LList *l, const LPos &pos, const LValue &value)
 {
     LGuard guard(&l->head.prev, (LValueNode *)((void *(*)(unsigned long))Alloc)(sizeof(LValueNode)));
     new (&guard.node->value) LValue(value);

@@ -1419,7 +1419,7 @@
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
     "__ct__15ItemSelectStateFv": "ItemSelectState_Init",
     "__ct__13ItemGridStateFv": "ItemGridState_Init",
-    "__ct__8IconPackFv": "fn_8023B1A8",
+    "__ct__8IconPackFv": "RefillChoice_ctor",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
     "__nw__FUl": "Alloc",
@@ -3220,7 +3220,6 @@
     "@323": "@eti_80029C18"
   },
   "src/game/ZoneVisibility.cpp": {
-    "__ct__14ZoneVisibilityFP4JObj": "fn_801742FC",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nwa__FUl": "AllocArray",
@@ -4481,7 +4480,7 @@
     "__RTTI__8clCamera": "data_8048FE08_data_806CF878",
     "__RTTI__18clItemBoxResponder": "data_8048FE08_data_806CF880"
   },
-  "src/game/fn_80157DE0.cpp": {
+  "src/game/LList_Insert.cpp": {
     "__ct__4LBufFRC4LBuf": "LBuf_ctor",
     "__dt__6LGuardFv": "dtor_80157EC0"
   },
@@ -7147,11 +7146,10 @@
   "src/game/CourseEnvironment.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__7CEModelFPCci": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__ct__9CEArchiveFPCc": "FileLoader_LoadBin",
     "__ct__13CEZoneManagerFv": "fn_802407C8",
     "__ct__11CECollisionFPCc": "CollisionFile_Load",
-    "__ct__11CEAnimationFPv": "fn_801742FC",
     "__ct__10clModelMgrFPv": "clModelMgr_Ctor",
     "__ct__10CERendererFPvi": "fn_80174C8C",
     "__RTTI__11clMapEffect": "data_803F60B4_data_806CEDF0",

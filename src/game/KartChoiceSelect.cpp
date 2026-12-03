@@ -11,7 +11,7 @@ static inline unsigned char ChoiceChanged(ChoiceStatus *status, int choice) {
     if (changed) changed = choice != -1;
     return changed;
 }
-extern "C" void fn_8023B318(KartChoiceOwner *self) {
+extern "C" void KartChoiceOwner_UpdateChoice(KartChoiceOwner *self) {
     ChoiceStatus *status = self->render->status;
     int choice = -1;
     if (TestChoiceFlag(status, 0x800000000ULL)) choice = 0;

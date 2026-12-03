@@ -1,6 +1,6 @@
 /* Build the repeated horizontal/vertical offsets used by the digit HUD. */
 #include "game/RaceDigitsPrivate.h"
-extern "C" void fn_80247DAC() {
+extern "C" void RaceDigits_BuildPositions() {
     lbl_804EE8F0[0][1][0]=11.0f+lbl_804EE8F0[0][0][0];
     lbl_804EE8F0[0][2][0]=11.0f+lbl_804EE8F0[0][1][0];
     lbl_804EE8F0[0][3][0]=7.0f+lbl_804EE8F0[0][2][0];
@@ -45,4 +45,4 @@ extern "C" void fn_80247DAC() {
 }
 
 /* Register the digit-position initialization at startup. */
-__declspec(section ".ctors") static void (*const initDigitPositions)() = fn_80247DAC;
+__declspec(section ".ctors") static void (*const initDigitPositions)() = RaceDigits_BuildPositions;

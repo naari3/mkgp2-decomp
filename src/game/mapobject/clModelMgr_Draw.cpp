@@ -1,6 +1,6 @@
 /* The course's model groups (mapobject.h): draws each group's models. */
 #include "game/mapobject/mapobject.h"
-#include "game/types/Cam.h"
+#include "game/types/ZoneVisibility.h"
 
 static inline void GroupUpdate(clModelGroup *g) {
     for (clModel *o = g->models; o != 0; o = o->next) {
@@ -20,8 +20,8 @@ static inline void GroupDraw(clModelGroup *g, int mask) {
 
 extern "C" void clModelMgr_Draw(clModelMgr *mgr) {
     int mask;
-    if (mgr->cam != 0 && mgr->cam->index >= 0) {
-        mask = 1 << mgr->cam->index;
+    if (mgr->zones != 0 && mgr->zones->cur >= 0) {
+        mask = 1 << mgr->zones->cur;
     } else {
         mask = -1;
     }

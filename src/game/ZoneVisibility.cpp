@@ -361,24 +361,13 @@ struct Zone {
     }
 };
 
-struct JObj;
-
-struct ZoneVisibility {
-    Zone *zones;
-    JObj **joints;
-    int count;
-    int cur;
-
-    void Update();
-    ~ZoneVisibility();
-    ZoneVisibility(JObj *root);
-};
+#include "game/types/ZoneVisibility.h"
 
 extern "C" {
 extern int g_cupId;
 extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
-JObj *ResolveJointByName(JObj *, const char *);
+HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 }
 
 
@@ -396,7 +385,7 @@ ZoneVisibility::~ZoneVisibility() {
     }
 }
 
-ZoneVisibility::ZoneVisibility(JObj *root) {
+ZoneVisibility::ZoneVisibility(clNormal3D *root) {
     const ZoneDesc *desc;
     int i;
     int j;
@@ -495,7 +484,7 @@ ZoneVisibility::ZoneVisibility(JObj *root) {
     }
     for (count = 0; names[count]; count++) {
     }
-    joints = new JObj *[count];
+    joints = new HSD_JObj *[count];
     for (j = 0; j < count; j++) {
         joints[j] = ResolveJointByName(root, names[j]);
     }

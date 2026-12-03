@@ -8,7 +8,7 @@ typedef struct ModelDef {
     float frameEnd;
     unsigned int flags;
     void *param;
-    int mask;           /* 0x18: the cameras that draw it, one bit per camera index */
+    int mask;           /* 0x18: the ZoneVisibility zones it is drawn in, one bit per zone id */
 } ModelDef;
 
 #endif /* GAME_TYPES_MODELDEF_H */

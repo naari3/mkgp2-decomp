@@ -92,7 +92,7 @@ extern const float lbl_806DA688, lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_8
 extern const char lbl_806DA68C[3];
 void fn_8023E808(MenuWidget *, int);
 void JobRunner_Destroy(); void CupRoundTable_Destroy();
-void fn_801F6494(); int GetTableVariant();
+void DisplayBuffers_Reset(); int GetTableVariant();
 clSceneInterface *clMnSystem_Create();
 void *CupRoundTable_GetInstance(); void JobRunner_GetInstance();
 void CreditHud_Draw(CreditHud *); void CreditHud_Update(CreditHud *);
@@ -237,7 +237,7 @@ void clEzTop::Draw() {
 
 clEzTop::clEzTop() {
     scene = 0;
-    fn_801F6494();
+    DisplayBuffers_Reset();
     cup = g_cupId; course = 0; variant = 0; round = 0; startAnim = 1; randomItem = 0;
     role = g_localPcbRole; timer = 1; itemCount = 5; character = g_characterId;
     modeFlag = 1; menuId = 43; mode = g_gameMode; roundIndex = g_roundIndex;
