@@ -62,7 +62,7 @@ static long long s_vsIdleSince[4];
 static VsVec s_vsProj;
 static VsVec s_vsScissor;
 
-/* ==== BtMode_Init ==== */
+/* ==== clGameBattle::clGameBattle ==== */
 #define ProcessSystemTick ProcessSystemTick_p3
 #define g_gameMode g_gameMode_p3
 #define lbl_806D1050 lbl_806D1050_p3
@@ -82,7 +82,7 @@ extern unsigned int lbl_806D1050;
 extern unsigned char BtMode_Init_bss_806D130C;
 }
 
-/* BtMode_Init @ 0x800A05D0: battle-mode constructor. Sets game mode 2
+/* clGameBattle::clGameBattle @ 0x800A05D0: battle-mode constructor. Sets game mode 2
  * (battle), resets the race slots for four karts and starts the voice
  * system, logging each step. */
 clGameBattle::clGameBattle()

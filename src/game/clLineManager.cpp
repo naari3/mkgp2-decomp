@@ -7,8 +7,8 @@ void *AllocArray(unsigned long);
 void *memcpy(void *, const void *, unsigned long);
 void DebugPrintf(const char *, ...);
 int Path_CountWaypointsAndSnapGround(void *);
-unsigned long FUN_8007e344(const char *);
-void FUN_8007dfe4(const char *, void *, unsigned long, int, int);
+unsigned long DVDLoad_GetFileLength(const char *);
+void DVDLoad_ReadFileTimed(const char *, void *, unsigned long, int, int);
 void MemoryManager_Free(void *);
 }
 #include "game/types/teSingleton.h"
@@ -164,10 +164,10 @@ static inline void LoadFileTable(clLineManager *self, int course, int variant, i
 
 static inline void LoadFileData(clLineManager *self, const char *file, unsigned long &size) {
     if (file) {
-        size = (FUN_8007e344(file) + 31) & ~31;
+        size = (DVDLoad_GetFileLength(file) + 31) & ~31;
         self->keys = AllocArray(size);
         DebugPrintf("line data load file is %s size %d\n", file, size);
-        FUN_8007dfe4(file, self->keys, size, 0, 0);
+        DVDLoad_ReadFileTimed(file, self->keys, size, 0, 0);
         self->SetupLines();
     }
 }

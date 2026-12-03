@@ -1715,53 +1715,10 @@ game/autodata/data_803FE0F0.c:
 game/autodata/rodata_80311CA0.c:
 	.rodata     start:0x80311CA0 end:0x80311D78
 
-game/DVDLoad_DrawDoneCallback.c:
-	extab       start:0x800087D8 end:0x800087E0
-	extabindex  start:0x800215CC end:0x800215D8
-	.text       start:0x8007DC08 end:0x8007DC38
-
-game/DVDLoad_AsyncStop.c:
-	extab       start:0x800087E0 end:0x800087E8
-	extabindex  start:0x800215D8 end:0x800215E4
-	.text       start:0x8007DC38 end:0x8007DC8C
-
-game/DVDLoad_AsyncStart.c:
-	extab       start:0x800087E8 end:0x800087F0
-	extabindex  start:0x800215E4 end:0x800215F0
-	.text       start:0x8007DC8C end:0x8007DD00
-
-game/DVDLoad_OpenAllocReadRelocSync.c:
-	extab       start:0x800087F0 end:0x800087F8
-	extabindex  start:0x800215F0 end:0x800215FC
-	.text       start:0x8007DD00 end:0x8007DFD4
-
-game/DVDLoad_Stats.c:
-	.text       start:0x8007DFD4 end:0x8007DFE4
-
-game/DVDLoad_ReadFileTimed.c:
-	extab       start:0x800087F8 end:0x80008800
-	extabindex  start:0x800215FC end:0x80021608
-	.text       start:0x8007DFE4 end:0x8007E178
-
-game/DVDLoad_ReadChunkHandle.c:
-	extab       start:0x80008800 end:0x80008808
-	extabindex  start:0x80021608 end:0x80021614
-	.text       start:0x8007E178 end:0x8007E28C
-
-game/DVDLoad_RecordOpStart.c:
-	extab       start:0x80008808 end:0x80008810
-	extabindex  start:0x80021614 end:0x80021620
-	.text       start:0x8007E28C end:0x8007E2B8
-
-game/DVDLoad_WaitIfSamePage.c:
-	extab       start:0x80008810 end:0x80008818
-	extabindex  start:0x80021620 end:0x8002162C
-	.text       start:0x8007E2B8 end:0x8007E344
-
-game/FUN_8007e344.c:
-	extab       start:0x80008818 end:0x80008820
-	extabindex  start:0x8002162C end:0x80021638
-	.text       start:0x8007E344 end:0x8007E390
+game/DVDLoad.c:
+	extab       start:0x800087D8 end:0x80008820
+	extabindex  start:0x800215CC end:0x80021638
+	.text       start:0x8007DC08 end:0x8007E390
 
 game/TransitionEffect.cpp:
 	extab       start:0x80008820 end:0x800089FC
@@ -6278,43 +6235,10 @@ game/autodata/data_80495C28.c:
 game/autodata/rodata_80377450.c:
 	.rodata     start:0x80377450 end:0x803776C8
 
-game/NokoNoko_Update.c:
-	extab       start:0x80011D1C end:0x80011D24
-	extabindex  start:0x80026D74 end:0x80026D80
-	.text       start:0x80187D2C end:0x801884E8
-
-game/NokoNoko_InitEntity.c:
-	extab       start:0x80011D24 end:0x80011D2C
-	extabindex  start:0x80026D80 end:0x80026D8C
-	.text       start:0x801884E8 end:0x801887BC
-
-game/NokoNoko_FindNearest.c:
-	extab       start:0x80011D2C end:0x80011D34
-	extabindex  start:0x80026D8C end:0x80026D98
-	.text       start:0x801887BC end:0x801888B8
-
-game/NokoNoko_CheckHitAndKill.c:
-	extab       start:0x80011D34 end:0x80011D3C
-	extabindex  start:0x80026D98 end:0x80026DA4
-	.text       start:0x801888B8 end:0x80188AE4
-
-game/NokoNoko_CountDefeated.c:
-	.text       start:0x80188AE4 end:0x80188B24
-
-game/NokoNoko_Render.c:
-	extab       start:0x80011D3C end:0x80011D44
-	extabindex  start:0x80026DA4 end:0x80026DB0
-	.text       start:0x80188B24 end:0x80188D0C
-
-game/NokoNoko.c:
-	extab       start:0x80011D44 end:0x80011D4C
-	extabindex  start:0x80026DB0 end:0x80026DBC
-	.text       start:0x80188D0C end:0x80188DA8
-
-game/nokonoko/NokoNoko_Shutdown.c:
-	extab       start:0x80011D4C end:0x80011D54
-	extabindex  start:0x80026DBC end:0x80026DC8
-	.text       start:0x80188DA8 end:0x80188E9C
+game/nokonoko/NokoNoko.c:
+	extab       start:0x80011D1C end:0x80011D54
+	extabindex  start:0x80026D74 end:0x80026DC8
+	.text       start:0x80187D2C end:0x80188E9C
 
 game/NokoNoko_Init.c:
 	extab       start:0x80011D54 end:0x80011DAC

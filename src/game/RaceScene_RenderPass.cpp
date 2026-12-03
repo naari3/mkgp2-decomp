@@ -1,7 +1,7 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
 #include "game/types/PlayerData.h"
-/* RaceScene_Init (0x800A1D80): constructor of the race scene. Builds the
+/* clGameSingle::clGameSingle (0x800A1D80): constructor of the race scene. Builds the
  * course, camera, player kart, path manager, Lakitu, HUD and the per-race
  * managers, logging the heap use after each step, then preloads the
  * effect and item resources the race can need.
