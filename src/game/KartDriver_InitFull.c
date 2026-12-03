@@ -1324,8 +1324,8 @@ unsigned char pad_310[0x8];
 float a318;
 float a31C;
 float a320;
-float a324;
-float a328;
+float engineRestY;
+float bodyRestY;
 void *effectState;
 unsigned char pad_330[0x8];
 float velocity[3];
@@ -2708,8 +2708,8 @@ clNormal3D_SetScale(self->ponytail,lbl_806D2540,0,lbl_806D2570,lbl_806D2540,lbl_
 if (self->headHappyJoint) JObj_Hide(self->driver,self->headHappyJoint,0x10);
 if (self->headNormalJoint) JObj_Show(self->driver,self->headNormalJoint,0x10);
 if (self->headSadJoint) JObj_Hide(self->driver,self->headSadJoint,0x10);
-self->a324=KartDriver_GetJointByIdx(self,8)->value;
-self->a328=KartDriver_GetJointByIdx(self,9)->value;
+self->engineRestY=KartDriver_GetJointByIdx(self,8)->value;
+self->bodyRestY=KartDriver_GetJointByIdx(self,9)->value;
 self->a31C=lbl_806D2570; self->a320=lbl_806D2540;
 if (g_raceCamera) {
 self->shadow=new Normal3D((void *)(*(const char * (*)[])&mario_shadow_dat)[characterId],0);
@@ -2851,8 +2851,8 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     if (self->headHappyJoint) JObj_Hide(self->driver,self->headHappyJoint,0x10);
     if (self->headNormalJoint) JObj_Show(self->driver,self->headNormalJoint,0x10);
     if (self->headSadJoint) JObj_Hide(self->driver,self->headSadJoint,0x10);
-    self->a324=KartDriver_GetJointByIdx(self,8)->value;
-    self->a328=KartDriver_GetJointByIdx(self,9)->value;
+    self->engineRestY=KartDriver_GetJointByIdx(self,8)->value;
+    self->bodyRestY=KartDriver_GetJointByIdx(self,9)->value;
     self->a31C=lbl_806D2570; self->a320=lbl_806D2540;
     if (g_raceCamera) {
         if (mode==2 || mode==3) self->shadow=new Normal3D((void *)shadowFar[characterId],0);
