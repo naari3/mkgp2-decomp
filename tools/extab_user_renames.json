@@ -6458,7 +6458,7 @@
     "__dt__39TransitionEmptyMember<14clScreenEffect>Fv": "dtor_8008036C",
     "__dt__39TransitionRenderState<14clScreenEffect>Fv": "dtor_80080330",
     "__dt__29teSingleton<14clScreenEffect>Fv": "dtor_8008068C",
-    "ms_instance__29teSingleton<14clScreenEffect>": "lbl_806D109C",
+    "ms_instance__29teSingleton<14clScreenEffect>": "g_screenEffect",
     "__vt__29teSingleton<14clScreenEffect>": "TransitionEffect_vtable_803FE3C0",
     "__RTTI__29teSingleton<14clScreenEffect>": "lbl_806CEFA8",
     "__dt__37TransitionOwner<18TransitionQuadInit>Fv": "dtor_800804C0",

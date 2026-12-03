@@ -548,8 +548,8 @@ clGameBattle::~clGameBattle() {
         g_itemBoxManager = 0;
         CoinSystem_Shutdown();
         g_raceCamera = 0;
-        delete lbl_806D109C;
-        lbl_806D109C = 0;
+        delete g_screenEffect;
+        g_screenEffect = 0;
         CourseBgm_Free();
         SceneDrawList_Reset();
         ProcessSystemTick("effect autorun light free!");
@@ -1233,7 +1233,7 @@ int clGameBattle::Update()
     HudManager_SetBestLapTime(hud, g_bestLapTime);
     HUD_SetRacePosition(hud, g_finalRacePosition);
     HudManager_SetCoinCount(hud, g_playerRenderObj->coins);
-    TransitionEffect_Tick(SINGLETON_INSTANCE(lbl_806D109C));
+    TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
         g_finalLapBannerShown = 1;
         HudManager_ShowFinalLap(hud);

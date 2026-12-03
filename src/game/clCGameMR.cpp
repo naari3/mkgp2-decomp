@@ -107,7 +107,7 @@ extern void clDrawMan_EndFrame_NoOp(void *dm);
 extern void SceneFog_Apply(void);
 extern void HudManager_DrawMasked(void *hud, unsigned int flags);
 extern void HudManager_DrawAll(void *hud);
-extern Deletable *lbl_806D109C;
+extern Deletable *g_screenEffect;
 extern Deletable *g_drawManager;
 extern unsigned int lbl_806D7290;
 extern unsigned int lbl_806D7294;
@@ -1025,8 +1025,8 @@ clCGameMR::~clCGameMR()
         delete g_itemBoxManager;
         g_itemBoxManager = 0;
         SceneDrawList_Reset();
-        delete lbl_806D109C;
-        lbl_806D109C = 0;
+        delete g_screenEffect;
+        g_screenEffect = 0;
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
         delete g_drawManager;
@@ -1175,7 +1175,7 @@ int clCGameMR::Update()
     HudManager_SetSpeedPercent(self->hud, 100.0f * CarObject_CalcSpeedRatio(self->car));
     HudManager_SetKartSpeed(self->hud, KartItem_GetCurrentSpeedWithBonus(self->car));
     HUD_FrameUpdate(self->hud);
-    TransitionEffect_Tick(SINGLETON_INSTANCE(lbl_806D109C));
+    TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
     if (self->finished != 0) {
         if (self->state == 0) {
             SetCoinCount(self->coins);
@@ -1247,13 +1247,13 @@ void clCGameMR::Draw()
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
         Subsystem36c_DispatchPass4_Timed(self->environment);
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
+        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
+        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
         HudManager_DrawMasked(self->hud, lbl_806DC1B0 | lbl_806DC190);
         self->scene->Render();
     }
     HudManager_DrawMasked(self->hud, lbl_806DC1B8);
     HudManager_DrawAll(self->hud);
-    TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 1);
+    TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7f);
 }

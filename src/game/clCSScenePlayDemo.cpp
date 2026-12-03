@@ -159,8 +159,8 @@ extern "C" DemoRace *DemoRace_Destroy(DemoRace *s, short flag) {
         ProcessSystemTick(0);
         CourseBgm_Free();
         SceneDrawList_Reset();
-        delete (DeleteObject162 *)lbl_806D109C;
-        lbl_806D109C = 0;
+        delete (DeleteObject162 *)g_screenEffect;
+        g_screenEffect = 0;
         delete g_courseData[0];
         g_courseData[0] = 0;
         ProcessSystemTick(0);

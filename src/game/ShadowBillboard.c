@@ -73,7 +73,7 @@ extern const float lbl_806D2B78;
 extern const float lbl_806D2C0C;
 extern const float lbl_806D2C10;
 extern const float lbl_806D2C14;
-extern void *lbl_806D109C; /* camera effect singleton */
+extern void *g_screenEffect; /* camera effect singleton */
 
 void *GetCourseScene3D(void);
 void CObj_LoadProjMatrix(void *scene, Vec3f *out);
@@ -335,7 +335,7 @@ static inline double SB_fabsd(double x) {
 }
 
 static inline void *CamFx_Get(void) {
-    return SINGLETON_INSTANCE(lbl_806D109C);
+    return SINGLETON_INSTANCE(g_screenEffect);
 }
 
 static inline void Mtx44S_RotY(Mtx44S *dst, float deg) {
@@ -756,7 +756,7 @@ int ShadowBillboard_TriggerSpinFlash(ShadowBillboard *sb) {
     sb->spinFlash = 1;
     sb->spinB0 = lbl_806D2B78;
     if (sb->active == 1) {
-        CameraEffect_Apply(lbl_806D109C == 0 ? 0 : lbl_806D109C, lbl_806D2C0C, 2);
+        CameraEffect_Apply(g_screenEffect == 0 ? 0 : g_screenEffect, lbl_806D2C0C, 2);
     }
     return 1;
 }

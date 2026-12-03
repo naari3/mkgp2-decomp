@@ -36,7 +36,7 @@ void HudManager_DrawAll(void *hud);
 void HSD_StateInvalidate(int mask);
 
 float BiribiriLand_Render_data_806CF5F0 = -20.0f;
-extern void *lbl_806D109C;
+extern void *g_screenEffect;
 extern void *g_drawManager;
 extern const float lbl_806D7320;
 extern unsigned int lbl_806DC1B8;
@@ -175,13 +175,13 @@ void clCGamePC::Draw()
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
         Subsystem36c_DispatchPass4_Timed(self->environment);
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
+        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
+        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
         self->scene->Render();
     }
     HudManager_DrawMasked(self->hud, lbl_806DC1B8);
     HudManager_DrawAll(self->hud);
-    TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 1);
+    TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7f);
 }
 #pragma cplusplus reset
@@ -408,7 +408,7 @@ int clCGamePC::Update()
     HudManager_SetSpeedPercent(self->hud, lbl_806D7344 * CarObject_CalcSpeedRatio(self->car));
     HudManager_SetKartSpeed(self->hud, KartItem_GetCurrentSpeedWithBonus(self->car));
     HUD_FrameUpdate(self->hud);
-    TransitionEffect_Tick(SINGLETON_INSTANCE(lbl_806D109C));
+    TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
     if (self->finished) {
         if (self->resultTimer == 0) {
             int time;
@@ -660,8 +660,8 @@ clCGamePC::~clCGamePC()
         delete (BiribiriVirtual *)g_itemBoxManager;
         g_itemBoxManager = 0;
         SceneDrawList_Reset();
-        delete (BiribiriVirtual *)lbl_806D109C;
-        lbl_806D109C = 0;
+        delete (BiribiriVirtual *)g_screenEffect;
+        g_screenEffect = 0;
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
         delete (BiribiriVirtual *)g_drawManager;

@@ -127,7 +127,7 @@ void SpriteHandle_DrawSingleLayer(int arg);
 void SceneFog_Apply(void);
 void HudManager_DrawMasked(void *hud, unsigned int mask);
 void HudManager_DrawAll(void *hud);
-extern VObj *lbl_806D109C;
+extern VObj *g_screenEffect;
 extern VObj *g_drawManager;
 extern VObj *g_itemBoxManager;
 extern const float lbl_806D7048;
@@ -793,8 +793,8 @@ clCGameDK::~clCGameDK()
         delete g_itemBoxManager;
         g_itemBoxManager = 0;
         SceneDrawList_Reset();
-        delete lbl_806D109C;
-        lbl_806D109C = 0;
+        delete g_screenEffect;
+        g_screenEffect = 0;
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
         delete g_drawManager;
@@ -934,7 +934,7 @@ int clCGameDK::Update()
     HudManager_SetKartSpeed(hud, KartItem_GetCurrentSpeedWithBonus(car));
     HUD_FrameUpdate(hud);
     NkUpdateIcons(icons);
-    TransitionEffect_Tick(SINGLETON_INSTANCE(lbl_806D109C));
+    TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
     if (g_raceEnded == 1) {
         if (x38 > 0) {
             x38--;
@@ -998,14 +998,14 @@ void clCGameDK::Draw()
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
         Subsystem36c_DispatchPass4_Timed(input);
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
+        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
+        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
         HudManager_DrawMasked(hud, lbl_806DC1B0 | lbl_806DC190);
         SpriteHandle_DrawSingleLayer(1);
         scene->Render();
     }
     HudManager_DrawMasked(hud, lbl_806DC1B8);
     HudManager_DrawAll(hud);
-    TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 1);
+    TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7f);
 }

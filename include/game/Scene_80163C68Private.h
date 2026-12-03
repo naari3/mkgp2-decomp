@@ -10,7 +10,7 @@ extern "C" {
 extern void *g_carObjects[4];
 extern void *g_itemSelects[4];
 extern void *g_itemBoxManager;
-extern void *lbl_806D109C;
+extern void *g_screenEffect;
 extern int g_totalLaps;
 extern int g_currentLap;
 extern const float lbl_806D88F0, lbl_806D88F4, lbl_806D88F8;
@@ -38,6 +38,6 @@ void DebugDraw_ScreenFill(clCamera *, int, float, int, int, int, int);
 }
 
 static inline void *BoxManager() { return g_itemBoxManager == 0 ? 0 : g_itemBoxManager; }
-static inline void *Transition() { return lbl_806D109C == 0 ? 0 : lbl_806D109C; }
+static inline void *Transition() { return g_screenEffect == 0 ? 0 : g_screenEffect; }
 
 #endif

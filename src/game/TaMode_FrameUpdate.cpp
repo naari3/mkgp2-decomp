@@ -274,9 +274,9 @@ extern Deletable *g_itemBoxManager;
 static Deletable * &g_itemBoxManager = *(Deletable * *)&tafu::g_itemBoxManager;
 #endif
 #ifdef __MWERKS__
-extern Deletable *lbl_806D109C;
-#else /* this namespace sees lbl_806D109C with another type: a view of the same object */
-static Deletable * &lbl_806D109C = *(Deletable * *)&tafu::lbl_806D109C;
+extern Deletable *g_screenEffect;
+#else /* this namespace sees g_screenEffect with another type: a view of the same object */
+static Deletable * &g_screenEffect = *(Deletable * *)&tafu::g_screenEffect;
 #endif
 extern Deletable *g_courseData;
 #ifdef __MWERKS__
@@ -570,8 +570,8 @@ clGameTimeAttack::~clGameTimeAttack()
     tadtor::g_raceCamera = 0;
     CourseBgm_Free();
     SceneDrawList_Reset();
-    delete lbl_806D109C;
-    lbl_806D109C = 0;
+    delete g_screenEffect;
+    g_screenEffect = 0;
     delete g_courseData;
     g_courseData = 0;
     tadtor::ProcessSystemTick("effect autorun light free!");

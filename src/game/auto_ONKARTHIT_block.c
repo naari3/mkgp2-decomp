@@ -270,7 +270,7 @@ extern unsigned int g_ezTopUseMenuSystem;
 extern void *g_shadowAreaMgr;
 extern float KartMovement_UpdateBoostVisualBlend_bss_806D1080;
 extern float KartMovement_UpdateBoostVisualBlend_bss_806D1084;
-extern void *lbl_806D109C;
+extern void *g_screenEffect;
 extern void *g_rankLog;
 extern const int lbl_806D26E0[1];
 extern const float lbl_806D26E4;
@@ -3379,7 +3379,7 @@ extern "C" void CarObject_ProcessWarpAndDash(CarObjWarpView *self) { /* 0x8004D1
                             self->movement->accel1c8, self->movement->velX, self->movement->velY,
                             self->movement->velZ);
         if (self->strPcbGate20 == 1) {
-            CameraEffect_Apply(SINGLETON_INSTANCE(lbl_806D109C), 1.2f, 6);
+            CameraEffect_Apply(SINGLETON_INSTANCE(g_screenEffect), 1.2f, 6);
         }
         if (self->inWarpF4 == 0 && self->strPcbGate20 == 1) {
             SoundObj_PlaySE(self->soundCtrl, 0x12);
@@ -5130,7 +5130,7 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, KartItemOpsView *owner, unsigned
                     break;
                 case 1: {
                     void *cam;
-                    if ((cam = (void *)lbl_806D109C) == 0) {
+                    if ((cam = (void *)g_screenEffect) == 0) {
                         cam = 0;
                     }
                     CameraEffect_Apply(cam, f44, 1);
@@ -5138,7 +5138,7 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, KartItemOpsView *owner, unsigned
                 }
                 case 2: {
                     void *cam;
-                    if ((cam = (void *)lbl_806D109C) == 0) {
+                    if ((cam = (void *)g_screenEffect) == 0) {
                         cam = 0;
                     }
                     CameraEffect_Apply(cam, f44, 3);
@@ -5305,7 +5305,7 @@ void KartItem_TickActiveEffectsTwoLane(ItemEffectTable *self) { /* 0x8005094C si
                                         break;
                                     case 1: {
                                         void *cam;
-                                        if ((cam = (void *)lbl_806D109C) == 0) {
+                                        if ((cam = (void *)g_screenEffect) == 0) {
                                             cam = 0;
                                         }
                                         CameraEffect_Apply(cam, f44, 1);
@@ -5313,7 +5313,7 @@ void KartItem_TickActiveEffectsTwoLane(ItemEffectTable *self) { /* 0x8005094C si
                                     }
                                     case 2: {
                                         void *cam;
-                                        if ((cam = (void *)lbl_806D109C) == 0) {
+                                        if ((cam = (void *)g_screenEffect) == 0) {
                                             cam = 0;
                                         }
                                         CameraEffect_Apply(cam, f44, 3);
@@ -5419,7 +5419,7 @@ void KartItem_TickStatusEffectsByFlag(ItemEffectTable *self) { /* 0x80050CF0 siz
     }
     if (ItemBus_TestFlags(bus, 0x1000000000000000ULL) == 1) {
         if (self->laneKindC == 1) {
-            CameraEffect_Apply(SINGLETON_INSTANCE(lbl_806D109C), 1.0f, 1);
+            CameraEffect_Apply(SINGLETON_INSTANCE(g_screenEffect), 1.0f, 1);
         }
     }
 }
