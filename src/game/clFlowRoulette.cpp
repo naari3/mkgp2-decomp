@@ -20,12 +20,7 @@
 void *operator new(size_t);
 void operator delete(void *) throw();
 
-struct Sprite {
-    int pad_0, layer, pad_8;
-    float x, y;
-    char pad14[0x20 - 0x14];
-    float alpha;
-};
+#include "game/types/Sprite.h"
 /* Sprite group handle; deleting it is SpriteAnimHandle_Destroy(p, 1). */
 struct SpriteAnimHandle {
     Sprite *sprite;
