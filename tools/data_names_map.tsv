@@ -6114,7 +6114,7 @@ lbl_806D1184	CreditMgr_bss_806D1184
 lbl_806D1188	PCBCheckRecv_bss_806D1188
 lbl_806D11A0	g_ringWriteIdx
 lbl_806D11AC	PCBComm_Init_bss_806D11AC
-lbl_806D11B0	PCBCheckRecv_bss_806D11B0
+lbl_806D11B0	g_localDisplayContext
 lbl_806D11B8	g_bootPcbCheckDisplay
 lbl_806D11BC	PCBCheckRecv_bss_806D11BC
 lbl_806D11C0	PCBCheckRecv_bss_806D11C0
