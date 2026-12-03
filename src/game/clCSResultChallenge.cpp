@@ -159,7 +159,7 @@ struct HudResHolder {
 #include "game/types/PtrHolder.h"
 
 struct ObjTrio {
-    int f0;
+    int layer;
     VObj *objs[3];
     void SetColor(float a) {
         int i;
@@ -170,7 +170,7 @@ struct ObjTrio {
     void Apply() {
         int i;
         for (i = 0; i < 3; i++) {
-            PreviewModel_Queue(objs[i], f0);
+            PreviewModel_Queue(objs[i], layer);
         }
     }
     ~ObjTrio() {
@@ -185,7 +185,7 @@ struct ObjTrio {
 };
 
 struct ObjPair {
-    int f0;
+    int layer;
     VObj *objs[2];
     void SetAlpha(float a) {
         int i;
@@ -196,7 +196,7 @@ struct ObjPair {
     void Apply() {
         int i;
         for (i = 0; i < 2; i++) {
-            PreviewModel_Queue(objs[i], f0);
+            PreviewModel_Queue(objs[i], layer);
         }
     }
     ~ObjPair() {

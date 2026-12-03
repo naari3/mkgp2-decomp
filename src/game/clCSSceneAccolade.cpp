@@ -217,7 +217,7 @@ inline PtrHolder *PtrHolder_Destroy(PtrHolder *self, short flag) throw() {
 }
 
 struct ObjTrio {
-    int f0;
+    int layer;
     clCSModel *objs[3];
     ObjTrio();
     void SetColor(float a) {
@@ -229,7 +229,7 @@ struct ObjTrio {
     void Apply() {
         int i;
         for (i = 0; i < 3; i++) {
-            PreviewModel_Queue(objs[i], f0);
+            PreviewModel_Queue(objs[i], layer);
         }
     }
     ~ObjTrio() {
@@ -241,7 +241,7 @@ struct ObjTrio {
 };
 
 struct ObjPair {
-    int f0;
+    int layer;
     clCSModel *objs[2];
     ObjPair();
     void SetAlpha(float a) {
@@ -253,7 +253,7 @@ struct ObjPair {
     void Apply() {
         int i;
         for (i = 0; i < 2; i++) {
-            PreviewModel_Queue(objs[i], f0);
+            PreviewModel_Queue(objs[i], layer);
         }
     }
     ~ObjPair() {
@@ -476,7 +476,7 @@ inline ObjTrio::ObjTrio() {
     const GtVec *pos;
     const float *scale;
     int i;
-    f0 = 1;
+    layer = 1;
     scale = sPumpTrioScale;
     pos = sPumpTrioPos;
     rot = sPumpTrioRot;
@@ -497,7 +497,7 @@ inline ObjTrio::ObjTrio() {
 /* pump + stand (item 0x9D) */
 inline ObjPair::ObjPair() {
     int i;
-    f0 = 1;
+    layer = 1;
     objs[0] = new clCSModel((void *)"it_w_09_pump.dat", 1);
     objs[1] = new clCSModel((void *)"it_w_09_pump_dodai.dat", 1);
     for (i = 0; i < 2; i++) {
@@ -674,7 +674,7 @@ extern "C" void ItemTrio_SetAlpha(TripleHolder *h, float a) {
 }
 extern "C" ObjPair *PumpPair_Init(ObjPair *h, int arg, float x, float y, float s) {
     int i;
-    h->f0 = arg;
+    h->layer = arg;
     h->objs[0] = new clCSModel((void *)"it_w_09_pump.dat", 1);
     h->objs[1] = new clCSModel((void *)"it_w_09_pump_dodai.dat", 1);
     for (i = 0; i < 2; i++) {
