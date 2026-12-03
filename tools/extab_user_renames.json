@@ -6756,7 +6756,7 @@
     "__vt__13ItemTestScene": "__vt__15clHidaka_test12",
     "__vt__14RaceStartScene": "__vt__15clHidaka_test13",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
-    "__ct__14MenuAnimSpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
     "__ct__13MenuRaceStartFi": "fn_8020B234",
     "__ct__13MenuItemModelFPvi": "__ct__9clCSModelFPvUc",
     "__ct__17ParticleTestSceneFv": "DbgScene05_TplTest2_Reset",

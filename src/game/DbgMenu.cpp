@@ -82,13 +82,7 @@ typedef struct SceneF2 {
     float y;
 } SceneF2;
 
-typedef struct Sprite {
-    unsigned char pad0[4];
-    int w4;
-    unsigned char pad8[4];
-    float x;
-    float y;
-} Sprite;
+#include "game/types/Sprite.h"
 
 typedef struct SpritePair {
     void *vt;
@@ -529,11 +523,6 @@ class MenuScene3D {
 public:
     MenuScene3D(char *);
 };
-class MenuAnimSprite {
-    char opaque[0x30];
-public:
-    MenuAnimSprite(int, int, int);
-};
 class MenuRaceStart {
     char opaque[0x24];
 public:
@@ -747,9 +736,9 @@ public:
         p->s[1] = 0;
         p->s[2] = 0;
         p->s[3] = 0;
-        p->s[0] = (Sprite *)new MenuAnimSprite(0x13D, 1, 0);
+        p->s[0] = new Sprite(0x13D, 1, 0);
         SetSpritePosition(0, 320.0f, 240.0f);
-        p->s[1] = (Sprite *)new MenuAnimSprite(0x10B, 1, 0);
+        p->s[1] = new Sprite(0x10B, 1, 0);
         SetSpritePosition(1, 320.0f, 240.0f);
     }
 };
@@ -763,8 +752,8 @@ public:
 public:
     clHidaka_test11() {
         clHidaka_test11 *p = this;
-        p->s[0] = (Sprite *)new MenuAnimSprite(0x138, 1, 0);
-        p->s[0]->w4 = 0;
+        p->s[0] = new Sprite(0x138, 1, 0);
+        p->s[0]->layer = 0;
         SpriteAnim_SeekEnd(p->s[0]);
     }
 };
