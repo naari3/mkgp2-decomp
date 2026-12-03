@@ -88,9 +88,9 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
 }
 
 clKPBubble::~clKPBubble() {
-    if (modelA) Object_DtorWithGXSync(modelA, 1);
-    if (modelB) Object_DtorWithGXSync(modelB, 1);
-    if (archive) Object_DtorWithGXSync(archive, 1);
+    if (modelA) delete modelA;
+    if (modelB) delete modelB;
+    if (archive) delete archive;
     if (slots) MemoryManager_Free(slots);
     DebugPrintf(" DeleteMapEffect : clKPBubble\n");
 }

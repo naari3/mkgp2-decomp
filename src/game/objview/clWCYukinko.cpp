@@ -149,11 +149,11 @@ clWCYukinko::~clWCYukinko() {
     int i;
     if (count != 0) {
         for (i = 0; i < count; i++) {
-            Object_DtorWithGXSync(items[i].model, 1);
+            delete items[i].model;
         }
         MemoryManager_Free(items);
     }
-    Object_DtorWithGXSync(model, 1);
+    delete model;
     MemoryManager_Free(particles);
     SoundMgr_Stop(0x2d);
     DebugPrintf(lbl_8037DC04);

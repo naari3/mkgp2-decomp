@@ -61,7 +61,7 @@ static inline void Release(void) {
     }
     for (i = 0; i < 3; i++) {
         if (g_mapEffectFAModels[i] != 0) {
-            Object_DtorWithGXSync(g_mapEffectFAModels[i], 1);
+            delete g_mapEffectFAModels[i];
             g_mapEffectFAModels[i] = 0;
         }
     }
