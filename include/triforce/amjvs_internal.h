@@ -4,29 +4,7 @@
 /* Triforce JVS I/O manager: queues per-node output requests and polls inputs. */
 #include <dolphin.h>
 #include <string.h>
-
-typedef struct JvsNode {
-    /* 0x00 */ u8 pad0[0xAC];
-    /* 0xAC */ u8* sw;          /* reply data of 0x20 switch input */
-    /* 0xB0 */ u8* coin;        /* reply data of 0x21 coin input */
-    /* 0xB4 */ u8* analog;      /* reply data of 0x22 analog input */
-    /* 0xB8 */ u8 padB8[0xCC - 0xB8];
-    /* 0xCC */ u8 players;      /* feature 0x01: players, switches per player */
-    /* 0xCD */ u8 swBits;
-    /* 0xCE */ u8 coinSlots;    /* feature 0x02 */
-    /* 0xCF */ u8 analogCh;     /* feature 0x03: channels, bits */
-    /* 0xD0 */ u8 analogBits;
-    /* 0xD1 */ u8 rotary;       /* feature 0x04 */
-    /* 0xD2 */ u8 keycode;      /* feature 0x05 */
-    /* 0xD3 */ u8 screenPosXBits; /* feature 0x06: x bits, y bits, channels */
-    /* 0xD4 */ u8 screenPosYBits;
-    /* 0xD5 */ u8 screenPos;
-    /* 0xD6 */ u16 miscSw;      /* feature 0x07 */
-    /* 0xD8 */ u8 cardSlots;    /* feature 0x10 */
-    /* 0xD9 */ u8 hopperCh;     /* feature 0x11: medal hopper */
-    /* 0xDA */ u8 gpOut;        /* feature 0x12 */
-    /* 0xDB */ u8 padDB[5];
-} JvsNode;
+#include "triforce/jvsio_private.h"
 
 typedef struct JvsFeatures {
     u8 players, swBits, coinSlots, analogCh, analogBits;
@@ -34,28 +12,6 @@ typedef struct JvsFeatures {
     u16 miscSw;
     u8 cardSlots, hopperCh;
 } JvsFeatures;
-
-typedef struct JvsEvent {
-    u8 node;
-    u8 cmd;
-    u8 err;
-    u8 pad;
-} JvsEvent;
-
-typedef struct JvsReq {
-    /* 0x00 */ u8 n;
-    /* 0x01 */ u8 pad1[0x80];
-    /* 0x81 */ u8 cmd[0x20];
-    /* 0xA1 */ u8 rlen[0x20];
-    /* 0xC4 */ u32 resp[0x20];
-} JvsReq;
-
-typedef struct JvsCmd {
-    /* 0x0000 */ u8 pad0[0x84];
-    /* 0x0084 */ s32 cur[16];
-    /* 0x00C4 */ u8 padC4[0x130C - 0xC4];
-    /* 0x130C */ JvsReq req[2][16];
-} JvsCmd;
 
 typedef s32 (*JvsHandler)(u8 node, u8 cmd, u32 resp);
 
