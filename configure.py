@@ -768,7 +768,6 @@ config.libs = [
             Object(Matching, "game/SpeedBoost_Apply.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemObject_AllocFromPool.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/AudioChannel_DtorWithSeStop.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/Profiler_DrawBar.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Object_DtorWithGXSync.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ResolveJointByName.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/clItemBoxResponder_Dtor.cpp", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"], extab_padding=b""),
@@ -1032,8 +1031,6 @@ config.libs = [
             Object(Matching, "game/BootDispatcher.cpp", mw_version="GC/2.6", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/Profiler.c"),
             Object(Matching, "game/Cleanup_DtorMinimal.cpp", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
-            Object(Matching, "game/Profiler_RecordFrame.c"),
-            Object(Matching, "game/MetricsTable.c", extab_padding=b""),
             Object(Matching, "game/LObjList.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/SceneModel_Init.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Sci2Card.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
@@ -1076,7 +1073,7 @@ config.libs = [
             Object(Matching, "game/ItemObjectManager_Init.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/clInputJAMMA.cpp", extab_padding=b"", extra_cflags=["-RTTI on", "-rostr", "-inline deferred", "-Cpp_exceptions on"]),
             Object(Matching, "game/JvsInputStubs.c", extab_padding=b"", extra_cflags=["-lang=c++", "-RTTI on", "-rostr", "-inline deferred", "-Cpp_exceptions on"]),
-            Object(Matching, "game/JvsInputMetrics.cpp", extab_padding=b""),
+            Object(Matching, "game/Metrics.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemRes_Thunk.c"),
             Object(Matching, "game/RoundResult_Delete.c"),
             Object(Matching, "game/ItemEffectBus.c", extab_padding=b"\x00\x00"),
@@ -2401,7 +2398,7 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
     text = build_ninja.read_text(encoding="utf-8")
     # The first configure after adding a split has no source edge yet. Ninja
     # runs SPLIT and regenerates this file before compiling the new object.
-    if "JvsInputMetrics.o:" not in text:
+    if "CoinReward_fader.o:" not in text:
         return
     start = text.index("rule mwcc_sjis\n")
     end = text.index("\nrule ", start + 1)
@@ -2411,7 +2408,7 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
     assert hook in rule
     rule = rule.replace(hook, " && $python tools/postprocess_extab_user.py $out" + hook, 1)
     # EH-free TUs that only need the symbol renames (no `dtk extab clean`).
-    for tu in ("JvsInputMetrics", "CoinReward_fader"):
+    for tu in ("CoinReward_fader",):
         target = f"build build\\GNLJ82\\src\\game\\{tu.replace('/', chr(92))}.o: mwcc_sjis_extab"
         if sys.platform != "win32":
             target = f"build build/GNLJ82/src/game/{tu}.o: mwcc_sjis_extab"

@@ -7221,13 +7221,6 @@
     "@41": "@etb_8001DA3C",
     "@42": "@eti_8002B2F8"
   },
-  "src/game/MetricsTable.c": {
-    "__sinit_MetricsTable_c": "global:MetricsTable_Init",
-    "__arraydtor$4": "global:MetricsTable_Shutdown",
-    "__dt__10MetricSlotFv": "MetricsTable_DefaultDtor",
-    "__ct__10MetricSlotFv": "MetricsTable_DefaultSlotInit",
-    "@5": "global:MetricsTable_Init_bss_805985A8"
-  },
   "src/game/WarpZone_FindContainingOBB.c": {
     "__dt__12WarpZoneListFv": "dtor_800AA69C",
     "__ct__11WarpDashMgrFiUcUcUc": "WarpDashMgr_Init",
@@ -11057,5 +11050,20 @@
     "@437": "@eti_8001F8BC",
     "@491": "@etb_80005C88",
     "@492": "@eti_8001F8C8"
+  },
+  "src/game/Metrics.c": {
+    "__sinit_Metrics_c": "global:MetricsTable_Init",
+    "__arraydtor$66": "global:MetricsTable_Shutdown",
+    "__dt__10MetricSlotFv": "MetricsTable_DefaultDtor",
+    "__ct__10MetricSlotFv": "MetricsTable_DefaultSlotInit",
+    "@67": "global:MetricsTable_Init_bss_805985A8",
+    "@54": "@etb_80005E80",
+    "@55": "@eti_8001FAFC",
+    "@70": "@etb_80005E88",
+    "@71": "@eti_8001FB08",
+    "@73": "@etb_80005E90",
+    "@74": "@eti_8001FB14",
+    "@77": "@etb_80005E98",
+    "@78": "@eti_8001FB20"
   }
 }
