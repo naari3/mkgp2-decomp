@@ -298,24 +298,7 @@ struct PoseChar {
     void Draw();
 };
 
-struct clCSPartsPlatform : clCSPartsInerface {
-    clNormal3D *stage;
-    clCamera *cam;
-    SceneModel *lights;
-    PoseChar *chars[6];
-    int timer;
-    int state;
-    unsigned char started;
-
-    clCSPartsPlatform(unsigned char setCam);
-    virtual ~clCSPartsPlatform();
-    virtual void Start();
-    virtual void Update();
-    virtual void Render();
-    int IsDone();
-    void PoolNames();
-    unsigned char Spawn(int slot, int kind);
-};
+#include "game/types/clCSPartsPlatform.h"
 
 /* fakematch (pool order): this uncalled diagnostic member places RTTI names and
  * resource filenames in the original shared string pool (clLineManager precedent). */
