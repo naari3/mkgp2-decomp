@@ -1,11 +1,7 @@
-struct CourseObjectSlot {
-    unsigned char active;
-    unsigned char pad[0x1CB];
-};
+#include "game/DrawEffectPool.h"
 
 #include "game/types/clNormal3DNodeManager.h"
 
-extern CourseObjectSlot g_drawEffectSlots[0x200];
 extern "C" clNormal3DNodeManager *g_normal3DWrapMgr;
 extern "C" void TireSprite_Load(void);
 
