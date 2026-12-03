@@ -284,10 +284,6 @@ struct NkInput {
     virtual float accelerator();
     virtual float brake();
 };
-struct NkVObj {
-    virtual void slot08();
-    virtual void Update();
-};
 struct NkRender { char pad[0x290]; int x290; float x294; };
 struct NkJObj { char pad[0x14]; unsigned int flags; char pad18[0x2C]; float mtx[3][4]; };
 struct NkModel { char pad[0x18]; void *model; };
@@ -320,20 +316,6 @@ struct IconSet {
         exiting = 0;
         slide = lbl_806D7070;
     }
-};
-struct NkShot {
-    int active;
-    int x4;
-    int timer;
-    NkVec pos;
-    NkVec vel;
-    float rot;
-    float alpha;
-    char trail[0x140];
-};
-struct NkShots : NkVObj {
-    char pad4[0x10];
-    NkShot shots[6];
 };
 
 extern "C" {
@@ -434,53 +416,6 @@ static inline void NkSetupMatrix(NkJObj *jobj) {
         if (dirty) {
             HSD_JObjSetupMatrixSub(jobj);
         }
-    }
-}
-
-static inline int NkFindFreeShot(NkShots *s) {
-    int idx = 0;
-    for (int i = 0; i < 6; i++) {
-        if (s->shots[i].active == 0) {
-            idx = i;
-            break;
-        }
-    }
-    return idx;
-}
-
-static inline void NkFireShot(NkShots *s, NkVec *pos, NkVec *dir) {
-    if (IsCardValid()) {
-        DebugPrintf(NkCoinStartFormat, NkCoinHeaderName, 0x386);
-        if (SoundMgr_IsActive(0xab) == 1) {
-            SoundMgr_Stop(0xab);
-        }
-        SoundMgr_PlaySE(0xab);
-        int i = NkFindFreeShot(s);
-        s->shots[i].active = 1;
-        s->shots[i].timer = 0;
-        s->shots[i].alpha = lbl_806D7070;
-        s->shots[i].rot = lbl_806D7070;
-        s->shots[i].pos.x = pos->x;
-        s->shots[i].pos.y = pos->y;
-        s->shots[i].pos.z = pos->z;
-        s->shots[i].vel.x = dir->x;
-        s->shots[i].vel.z = dir->z;
-        s->shots[i].vel.y = dir->y;
-    }
-}
-
-static inline void NkCheckHit(clCGameDK *self, NkVec *pos, float radius, NkVec &hit, NkVec &dir, NkVelVec &vel) {
-    if (NokoNoko_CheckHitAndKill(pos, &hit, radius) == 1) {
-        KartItem_GetCarVelocityVec3(self->car, &vel);
-        dir.x = hit.x - pos->x;
-        dir.y = lbl_806D7070;
-        dir.z = hit.z - pos->z;
-        Vec3_Normalize(&dir, &dir);
-        dir.x = lbl_806D707C * (lbl_806D7080 * vel.x + dir.x);
-        dir.z = lbl_806D707C * (lbl_806D7080 * vel.z + dir.z);
-        dir.y = lbl_806D7054;
-        NkShots *shots = (NkShots *)self->shots;
-        NkFireShot(shots, &hit, &dir);
     }
 }
 
@@ -603,6 +538,54 @@ struct clCGameDKCoin : clCGameCoinBase {
     virtual void Update();
     virtual void Draw();
 };
+
+static inline int NkFindFreeShot(clCGameCoinBase *s) {
+    int idx = 0;
+    for (int i = 0; i < 6; i++) {
+        if (s->shots[i].active == 0) {
+            idx = i;
+            break;
+        }
+    }
+    return idx;
+}
+
+static inline void NkFireShot(clCGameCoinBase *s, NkVec *pos, NkVec *dir) {
+    if (IsCardValid()) {
+        DebugPrintf(NkCoinStartFormat, NkCoinHeaderName, 0x386);
+        if (SoundMgr_IsActive(0xab) == 1) {
+            SoundMgr_Stop(0xab);
+        }
+        SoundMgr_PlaySE(0xab);
+        int i = NkFindFreeShot(s);
+        s->shots[i].active = 1;
+        s->shots[i].timer = 0;
+        s->shots[i].alpha = lbl_806D7070;
+        s->shots[i].rot = lbl_806D7070;
+        s->shots[i].pos.x = pos->x;
+        s->shots[i].pos.y = pos->y;
+        s->shots[i].pos.z = pos->z;
+        s->shots[i].vel.x = dir->x;
+        s->shots[i].vel.z = dir->z;
+        s->shots[i].vel.y = dir->y;
+    }
+}
+
+static inline void NkCheckHit(clCGameDK *self, NkVec *pos, float radius, NkVec &hit, NkVec &dir, NkVelVec &vel) {
+    if (NokoNoko_CheckHitAndKill(pos, &hit, radius) == 1) {
+        KartItem_GetCarVelocityVec3(self->car, &vel);
+        dir.x = hit.x - pos->x;
+        dir.y = lbl_806D7070;
+        dir.z = hit.z - pos->z;
+        Vec3_Normalize(&dir, &dir);
+        dir.x = lbl_806D707C * (lbl_806D7080 * vel.x + dir.x);
+        dir.z = lbl_806D707C * (lbl_806D7080 * vel.z + dir.z);
+        dir.y = lbl_806D7054;
+        clCGameCoinBase *shots = self->shots;
+        NkFireShot(shots, &hit, &dir);
+    }
+}
+
 
 
 
@@ -939,7 +922,7 @@ int clCGameDK::Update()
             }
         }
     }
-    ((NkShots *)shots)->Update();
+    shots->Update();
     CObj_LoadProjMatrix(scene, &NokoNokoChallenge_Update_bss_80677C58);
     CObj_ApplyScissor(scene, &NokoNokoChallenge_Update_bss_80677C64);
     ItemObjectManager_Update();
