@@ -76,7 +76,7 @@ void TextureSprite_SetRect(MenuSprite801F *, void *, int, int);
 void ScrollState_SetPos(MenuSprite801F *, void *, float);
 void fn_801F6F7C(MenuSprite801F *, void *, float);
 void SpriteParams_SetScale(MenuSprite801F *, float, float);
-void fn_801F7CD8(void *, int);
+void TPLHolder_dtor(void *, int);
 void *StrPcb_GetInstance();
 void StrPcb_RunAndWaitIdle(void *);
 void StrPcb_ResetCommands_Neutral(void *, int);

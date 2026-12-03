@@ -542,7 +542,7 @@ void clEzMenu::Update() {
 
 clEzMenu::~clEzMenu() {
     delete[] sprites;
-    fn_801F7CD8(context, 1);
+    TPLHolder_dtor(context, 1);
 }
 
 #include "game/types/clIntCounter801F.h"

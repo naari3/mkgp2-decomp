@@ -526,36 +526,24 @@ NodeDesc &NodeDesc::operator=(const NodeDesc &o) {
     return *this;
 }
 
-/* Holder constructor: allocates its owned object with new (0x801F7D50). */
 void *operator new(size_t);
 void operator delete(void *);
 
-struct Obj801F7D50 {
-    char pad_0[0x14];
-    Obj801F7D50(int arg);
+#include "game/types/clTPLLoad.h"
+
+/* Owns one clTPLLoad: TPLHolder_ctor (0x801F7D50) loads it by name,
+ * TPLHolder_dtor (0x801F7CD8) deletes it. */
+struct TPLHolder {
+    clTPLLoad *p;
+    TPLHolder(const char *name);
+    ~TPLHolder();
 };
 
-struct Holder801F7D50 {
-    Obj801F7D50 *p;
-    Holder801F7D50(int arg);
-};
-
-Holder801F7D50::Holder801F7D50(int arg) {
-    p = new Obj801F7D50(arg);
+TPLHolder::TPLHolder(const char *name) {
+    p = new clTPLLoad(name);
 }
 
-/* Holder destructor: deletes the owned object through its virtual destructor (0x801F7CD8). */
-class Owned801F7CD8 {
-public:
-    virtual ~Owned801F7CD8();
-};
-
-struct Holder801F7CD8 {
-    Owned801F7CD8 *p;
-    ~Holder801F7CD8();
-};
-
-Holder801F7CD8::~Holder801F7CD8() {
+TPLHolder::~TPLHolder() {
     if (p != 0) {
         delete p;
         p = 0;

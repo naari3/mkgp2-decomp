@@ -362,8 +362,8 @@ void Spinner_SetAngle(void *d, float rot);
 void ScrollState_SetXY(void *d, float x, float y, float z);
 void G2DSprite_SelectTexture(void *res, void *d, int a);
 void G2DSprite_Init(void *res, void *d);
-extern void fn_801F7D50();
-void fn_801F7E98(void *d);
+extern void TPLHolder_ctor();
+void G2DNodeDesc_ctor(void *d);
 void HSD_JObjClearFlagsAll(void *j, int flags);
 void HSD_JObjDispAll(void *j, int a, int b, int c);
 void HSD_JObjSetFlagsAll(void *j, int flags);
@@ -1726,7 +1726,7 @@ struct ObjListSetFull {
 
 extern "C" void ObjList_Erase(LIter *ret, void *list, LIter *pos);
 extern "C" void CacheList_Erase(void *ret, void *list, void *pos);
-extern "C" void fn_801F7CD8(void *obj, int flag);
+extern "C" void TPLHolder_dtor(void *obj, int flag);
 
 static inline void ModelsDtor1(ListHead *l) {
     if (l != 0) {
@@ -1834,7 +1834,7 @@ static inline void SprScene_Sweep(clCSPartsSales *self, SprNodeBase *&e) {
                 SprIter ret;
                 SprIter pos;
                 if (((SprNode *)n2)->res != 0) {
-                    fn_801F7CD8(((SprNode *)n2)->res, 1);
+                    TPLHolder_dtor(((SprNode *)n2)->res, 1);
                 }
                 pos.n = n2;
                 CacheList_Erase(&ret, &spr->cache, &pos);
@@ -1874,7 +1874,7 @@ struct SprInst {
     void *res;
     SprDraw d;
     SprInst(void *r) {
-        fn_801F7E98(&d);
+        G2DNodeDesc_ctor(&d);
         res = r;
     }
     ~SprInst();
@@ -2368,7 +2368,7 @@ inline void clCSPartsExplain::Update() {
                     SprIter pos;
                     SprIter ret;
                     if (((SprNode *)n2)->res != 0) {
-                        fn_801F7CD8(((SprNode *)n2)->res, 1);
+                        TPLHolder_dtor(((SprNode *)n2)->res, 1);
                     }
                     pos.n = n2;
                     CacheList_Erase(&ret, &spr->cache, &pos);
@@ -2725,7 +2725,7 @@ extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag)
         while ((unsigned int)o->models.count != 0) {
             ObjNode *n = (ObjNode *)o->models.head;
             if (n->obj != 0) {
-                fn_801F7CD8(n->obj, 1);
+                TPLHolder_dtor(n->obj, 1);
             }
             {
                 LIter p;

@@ -6639,85 +6639,12 @@ game/objtable/fn_80190720.cpp:
 	extabindex  start:0x800270A4 end:0x800270B0
 	.text       start:0x80190720 end:0x80190768
 
-game/clsound/clStream_setVolume.c:
-	extab       start:0x80012224 end:0x8001222C
-	extabindex  start:0x800270B0 end:0x800270BC
-	.text       start:0x80190768 end:0x8019083C
-
-game/clsound/clStream_IsPlaying.c:
-	.text       start:0x8019083C end:0x801908F0
-
-game/clsound/clStream_StopAll.c:
-	extab       start:0x8001222C end:0x80012234
-	extabindex  start:0x800270BC end:0x800270C8
-	.text       start:0x801908F0 end:0x801909A4
-
-game/clsound/clStream_stop.c:
-	extab       start:0x80012234 end:0x8001223C
-	extabindex  start:0x800270C8 end:0x800270D4
-	.text       start:0x801909A4 end:0x80190A70
-
-game/clsound/clStream_fade.c:
-	extab       start:0x8001223C end:0x80012244
-	extabindex  start:0x800270D4 end:0x800270E0
-	.text       start:0x80190A70 end:0x80190B3C
-
-game/clsound/ClSound_PlayBgmStream.c:
-	extab       start:0x80012244 end:0x8001224C
-	extabindex  start:0x800270E0 end:0x800270EC
-	.text       start:0x80190B3C end:0x80190D24
-
-game/clsound/ClSound_UpdateVoices.c:
-	extab       start:0x8001224C end:0x80012254
-	extabindex  start:0x800270EC end:0x800270F8
-	.text       start:0x80190D24 end:0x801913B0
-
-game/clsound/ClSound_Update3DVoice.c:
-	extab       start:0x80012254 end:0x800122C4
-	extabindex  start:0x800270F8 end:0x800271A0
-	.text       start:0x801913B0 end:0x801933D0
-	.data       start:0x80495F20 end:0x80495F48
-
-game/clsound/ClSound_SetAttractMode.c:
-	extab       start:0x800122C4 end:0x800122CC
-	extabindex  start:0x800271A0 end:0x800271AC
-	.text       start:0x801933D0 end:0x80193404
-
-game/clsound/clSound_setAttractVolume.c:
-	extab       start:0x800122CC end:0x800122D4
-	extabindex  start:0x800271AC end:0x800271B8
-	.text       start:0x80193404 end:0x8019345C
-
-game/clsound/ClSound_SetGameVolume.c:
-	extab       start:0x800122D4 end:0x800122DC
-	extabindex  start:0x800271B8 end:0x800271C4
-	.text       start:0x8019345C end:0x801934A0
-
-game/clsound/clSound_setSystemVolume.c:
-	extab       start:0x800122DC end:0x800122E4
-	extabindex  start:0x800271C4 end:0x800271D0
-	.text       start:0x801934A0 end:0x801934F4
-
-game/clsound/ClSound_DrawDebugEvents.c:
-	extab       start:0x800122E4 end:0x800122EC
-	extabindex  start:0x800271D0 end:0x800271DC
-	.text       start:0x801934F4 end:0x80193624
+game/clsound/ClSound.c:
+	extab       start:0x80012224 end:0x80012304
+	extabindex  start:0x800270B0 end:0x80027200
+	.text       start:0x80190768 end:0x80194108
 	.rodata     start:0x8037D058 end:0x8037D178
-
-game/clsound/ClSound_Update.c:
-	extab       start:0x800122EC end:0x800122F4
-	extabindex  start:0x800271DC end:0x800271E8
-	.text       start:0x80193624 end:0x80193838
-
-game/clsound/ClSound_Shutdown.c:
-	extab       start:0x800122F4 end:0x800122FC
-	extabindex  start:0x800271E8 end:0x800271F4
-	.text       start:0x80193838 end:0x8019397C
-
-game/clsound/ClSound_InitSoundSystem.c:
-	extab       start:0x800122FC end:0x80012304
-	extabindex  start:0x800271F4 end:0x80027200
-	.text       start:0x8019397C end:0x80194108
+	.data       start:0x80495F20 end:0x80495F48
 	.bss        start:0x80677F40 end:0x80678718
 
 game/clstream/SoundHeap.c:
