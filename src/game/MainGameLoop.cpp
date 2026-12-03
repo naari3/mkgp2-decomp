@@ -37,17 +37,8 @@ void SpriteHandle_DrawSingleLayer(int);
 void SprSlot_ClearAll();
 void Game_Shutdown();
 }
-class FrameInput {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual unsigned char Pressed(int);
-};
-extern "C" FrameInput *InputMgr_GetPlayer(void *, unsigned int);
+#include "game/types/clInputInterface.h"
+extern "C" clInputInterface *InputMgr_GetPlayer(void *, unsigned int);
 class ScopedTimer {
     unsigned int start;
     int slot;
@@ -106,10 +97,10 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
                 Profiler_ResetWriteIndex();
             }
             if (g_backupData.debugDisplay) {
-                FrameInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
+                clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
                 int change = 0;
-                if (input->Pressed(0x40) == 1) change = -1;
-                else if (input->Pressed(0x80) == 1) change = 1;
+                if (input->IsPressed(0x40) == 1) change = -1;
+                else if (input->IsPressed(0x80) == 1) change = 1;
                 self->overlay = WrapInRange(self->overlay + change, 0, 13);
             }
         }
@@ -139,7 +130,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
             }
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
-        } while (!InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x1000));
+        } while (!InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x1000));
         delete hud;
         Frame_PostDrawOverlay();
         Frame_UpdatePerFrameState();

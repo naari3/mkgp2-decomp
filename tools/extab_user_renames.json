@@ -7051,8 +7051,7 @@
     "__ct__9CreditHudFi": "CreditHud_ctor",
     "__dt__9CreditHudFv": "CreditHud_dtor",
     "Update__9CreditHudFv": "CreditHud_Update",
-    "@89": "@etb_80005618",
-    "@90": "@eti_8001F3C4"
+    "@89": "@etb_80005618"
   },
   "src/game/LakituStart_Init.cpp": {
     "__ct__11LakituStartFPCvifff": "LakituStart_Init",

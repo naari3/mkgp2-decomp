@@ -115,13 +115,7 @@ namespace course_update {
 typedef course_rows::RowLayout CourseLayout;
 struct ArrowLayout { float x, y, angle, x2, y2, angle2; };
 struct CourseParams { int cup, round, variant; };
-struct CoursePlayerInput {
-    virtual void slot08(); virtual void slot0C();
-    virtual void slot10(); virtual void slot14();
-    virtual void slot18(); virtual void slot1C();
-    virtual void slot20(); virtual void slot24();
-    virtual void slot28(); virtual unsigned int Test(int);
-};
+#include "game/types/clInputInterface.h"
 /* Shared constant pool, 8039B990..8039BF3C. The leading three scales and
  * eighteen seven-key XY curves are also read by the course slot helpers.
  * Keeping each table distinct lets MWCC address it from one pooled base. */
@@ -234,7 +228,7 @@ void SetRumbleOutput(int, int);
 void PlaySelectChangeSE();
 void PlayDecideSE();
 void *GetInputManager();
-CoursePlayerInput *InputMgr_GetPlayer(void *, int);
+clInputInterface *InputMgr_GetPlayer(void *, int);
 void FlowTimer_Set(float);
 void SetRumbleMode(int, int, int);
 CourseParams *GetCourseSelectEntry(int);
@@ -639,7 +633,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
             }
             PlaySelectChangeSE(); lbl_806CF12C = self->selection;
         }
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->Test(0x400)) {
+        if (InputMgr_GetPlayer(GetInputManager(), 0)->GetHeld(0x400)) {
             self->reverse = 1; ShowPulse(self->pulse);
         } else { self->reverse = 0; HidePulse(self->pulse); }
         int next = self->nextFlow;

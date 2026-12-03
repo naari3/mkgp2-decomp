@@ -161,17 +161,9 @@ struct NamCamLayout {
     int icons[11][4];
     int modeLabels[11][2];
 };
-struct NamCamPlayerInput {
-    virtual void key0();
-    virtual void key1();
-    virtual void key2();
-    virtual void key3();
-    virtual void key4();
-    virtual void key5();
-    virtual unsigned char Pressed(int mask);
-};
+#include "game/types/clInputInterface.h"
 void *GetInputManager();
-NamCamPlayerInput *InputMgr_GetPlayer(void *, int);
+clInputInterface *InputMgr_GetPlayer(void *, int);
 void UiSE_TimeVoice(int);
 void UiSE_NamCamDone();
 extern const float lbl_806DA5CC, lbl_806DA5D0, lbl_806DA5D4;
