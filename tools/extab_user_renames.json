@@ -8502,7 +8502,7 @@
     "RaceVoice_EntryCrossedSegment_p50": "RaceVoice_EntryCrossedSegment",
     "g_raceRankingPathObject_p50": "g_raceRankingPathObject",
     "g_bgmStateTimeHi_p50": "g_bgmStateTimeHi",
-    "fn_801AECF4_p50": "fn_801AECF4",
+    "RaceVoice_CheckGoalTrigger_p50": "RaceVoice_CheckGoalTrigger",
     "KartDriver_GetKartRootMtx_p50": "KartDriver_GetKartRootMtx",
     "SyncSlot_GetHostSend_p50": "SyncSlot_GetHostSend",
     "fn_80194AE0_p50": "ClStream_SetVolume",
