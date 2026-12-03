@@ -1381,7 +1381,6 @@
     "@282": "@eti_80023FE4"
   },
   "src/game/StarItem.c": {
-    "@206": "jumptable_80421840"
   },
   "src/game/MukadeItem.c": {
     "extab_MukadeItem_Tick_HeldAndHoming_3839": "@etb_8000B5F4",
