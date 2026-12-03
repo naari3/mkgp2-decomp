@@ -4,6 +4,7 @@
  * address order. Weak base destructors are discarded by the linker. */
 
 #include "game/types/InputPlayer.h"
+#include "game/types/CSAnimKey.h"
 #include "game/types/VObjC.h"
 #include "game/types/Countdown.h"
 #include "game/types/SelSlot.h"
@@ -50,94 +51,34 @@ static const float RankPanelBase_801461B0_rodata_80361ED0[255] = {
     83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f
 };
 
-/* row layout read off the values (per column: all floats, all small integers, one byte, or
- * two 16-bit values), not from code */
-typedef struct lbl_803622CC_Row {
-    int i_00;
-    int i_04;
-    float f_08;
-    float f_0C;
-    float f_10;
-    float f_14;
-    int i_18;
-    float f_1C;
-    float f_20;
-    float f_24;
-    float f_28;
-} lbl_803622CC_Row;
-static const lbl_803622CC_Row lbl_803622CC[4] = {
-    { 2, 10, 314.0f, 300.0f, 0.8f, 0.8f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
-    { 2, 10, 330.0f, 300.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 1.0f },
-    { 1, 30, 346.0f, 300.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.3f },
-    { 5, 0, 0.0f, 0.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f }
+static const CSAnimKey lbl_803622CC[4] = {
+    { CSANIM_TWEEN, 10, 314.0f, 300.0f, 0.8f, 0.8f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
+    { CSANIM_TWEEN, 10, 330.0f, 300.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 1.0f },
+    { CSANIM_WAIT, 30, 346.0f, 300.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.3f },
+    { CSANIM_END, 0, 0.0f, 0.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f }
 };
 
-/* row layout read off the values (per column: all floats, all small integers, one byte, or
- * two 16-bit values), not from code */
-typedef struct lbl_8036237C_Row {
-    int i_00;
-    int i_04;
-    float f_08;
-    float f_0C;
-    float f_10;
-    float f_14;
-    int i_18;
-    float f_1C;
-    float f_20;
-    float f_24;
-    float f_28;
-} lbl_8036237C_Row;
-static const lbl_8036237C_Row lbl_8036237C[5] = {
-    { 1, 10, 0.0f, 0.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
-    { 2, 10, 314.0f, 300.0f, 0.8f, 0.8f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
-    { 2, 10, 330.0f, 300.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 1.0f },
-    { 1, 20, 346.0f, 300.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.3f },
-    { 5, 0, 0.0f, 0.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f }
+static const CSAnimKey lbl_8036237C[5] = {
+    { CSANIM_WAIT, 10, 0.0f, 0.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
+    { CSANIM_TWEEN, 10, 314.0f, 300.0f, 0.8f, 0.8f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
+    { CSANIM_TWEEN, 10, 330.0f, 300.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 1.0f },
+    { CSANIM_WAIT, 20, 346.0f, 300.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.3f },
+    { CSANIM_END, 0, 0.0f, 0.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f }
 };
 
-/* row layout read off the values (per column: all floats, all small integers, one byte, or
- * two 16-bit values), not from code */
-typedef struct lbl_80362458_Row {
-    int i_00;
-    int i_04;
-    float f_08;
-    float f_0C;
-    float f_10;
-    float f_14;
-    float f_18;
-    float f_1C;
-    float f_20;
-    float f_24;
-    float f_28;
-} lbl_80362458_Row;
-static const lbl_80362458_Row lbl_80362458[4] = {
-    { 2, 10, 326.0f, 300.0f, 0.8f, 0.8f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f },
-    { 2, 10, 310.0f, 300.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 1.0f },
-    { 1, 30, 294.0f, 300.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.3f },
-    { 5, 0, 0.0f, 0.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f }
+static const CSAnimKey lbl_80362458[4] = {
+    { CSANIM_TWEEN, 10, 326.0f, 300.0f, 0.8f, 0.8f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f },
+    { CSANIM_TWEEN, 10, 310.0f, 300.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 1.0f },
+    { CSANIM_WAIT, 30, 294.0f, 300.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.3f },
+    { CSANIM_END, 0, 0.0f, 0.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f }
 };
 
-/* row layout read off the values (per column: all floats, all small integers, one byte, or
- * two 16-bit values), not from code */
-typedef struct lbl_80362508_Row {
-    int i_00;
-    int i_04;
-    float f_08;
-    float f_0C;
-    float f_10;
-    float f_14;
-    float f_18;
-    float f_1C;
-    float f_20;
-    float f_24;
-    float f_28;
-} lbl_80362508_Row;
-static const lbl_80362508_Row lbl_80362508[5] = {
-    { 1, 10, 0.0f, 0.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f },
-    { 2, 10, 326.0f, 300.0f, 0.8f, 0.8f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f },
-    { 2, 10, 310.0f, 300.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 1.0f },
-    { 1, 20, 294.0f, 300.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.3f },
-    { 5, 0, 0.0f, 0.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f }
+static const CSAnimKey lbl_80362508[5] = {
+    { CSANIM_WAIT, 10, 0.0f, 0.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f },
+    { CSANIM_TWEEN, 10, 326.0f, 300.0f, 0.8f, 0.8f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f },
+    { CSANIM_TWEEN, 10, 310.0f, 300.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 1.0f },
+    { CSANIM_WAIT, 20, 294.0f, 300.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.3f },
+    { CSANIM_END, 0, 0.0f, 0.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f }
 };
 struct clCSPartsWindowArrow : clCSParts {
     clCSPartsWindowArrow();
