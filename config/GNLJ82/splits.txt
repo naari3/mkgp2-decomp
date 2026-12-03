@@ -1026,71 +1026,23 @@ game/EffectSteering.c:
 	.sdata      start:0x806CEE58 end:0x806CEEA0
 	.sdata2     start:0x806D29A0 end:0x806D29A8
 
-game/autodata/sdata2_806D29A8.c:
-	.sdata2     start:0x806D29A8 end:0x806D2F34
-
 game/autodata/sdata_806CEEA0.c:
 	.sdata      start:0x806CEEA0 end:0x806CEEA8
 
 game/autodata/rodata_802EDEF8.c:
 	.rodata     start:0x802EDEF8 end:0x802EDF20
 
-game/clItemBoxResponder_DebrisArray_Dtor.c:
-	extab       start:0x80007B4C end:0x80007B54
-	extabindex  start:0x80020BA0 end:0x80020BAC
-	.text       start:0x8005D954 end:0x8005D9D4
-
-game/clItemBoxResponder_DebrisParticle_Dtor.c:
-	extab       start:0x80007B54 end:0x80007B5C
-	extabindex  start:0x80020BAC end:0x80020BB8
-	.text       start:0x8005D9D4 end:0x8005DA18
-
-game/clItemBoxResponder_Rebind.c:
-	extab       start:0x80007B5C end:0x80007B64
-	extabindex  start:0x80020BB8 end:0x80020BC4
-	.text       start:0x8005DA18 end:0x8005DB3C
-
-game/clItemBoxResponder_DrawDebris.c:
-	extab       start:0x80007B64 end:0x80007B6C
-	extabindex  start:0x80020BC4 end:0x80020BD0
-	.text       start:0x8005DB3C end:0x8005DBA0
-
-game/clItemBoxResponder_DrawDebrisParticle.c:
-	extab       start:0x80007B6C end:0x80007B74
-	extabindex  start:0x80020BD0 end:0x80020BDC
-	.text       start:0x8005DBA0 end:0x8005E330
-
-game/clItemBoxResponder_TickDebris.c:
-	.text       start:0x8005E330 end:0x8005E46C
-
-game/clItemBoxResponder_SpawnDebris.c:
-	extab       start:0x80007B74 end:0x80007B9C
-	extabindex  start:0x80020BDC end:0x80020BE8
-	.text       start:0x8005E46C end:0x8005E788
-
-game/clItemBox_StepFn_Debris.c:
-	.text       start:0x8005E788 end:0x8005E924
-
-game/clItemBox_StepFn_Bobbing.c:
-	extab       start:0x80007B9C end:0x80007BA4
-	extabindex  start:0x80020BE8 end:0x80020BF4
-	.text       start:0x8005E924 end:0x8005E9D0
-
-game/clItemBox_StepFn_PopOut.c:
-	extab       start:0x80007BA4 end:0x80007BAC
-	extabindex  start:0x80020BF4 end:0x80020C00
-	.text       start:0x8005E9D0 end:0x8005EA74
-
-game/clItemBox_ResetTimer_IsPickedUp.c:
-	.text       start:0x8005EA74 end:0x8005EA94
-
 game/clItemBox.cpp:
-	extab       start:0x80007BAC end:0x80007C9C
-	extabindex  start:0x80020C00 end:0x80020C84
-	.text       start:0x8005EA94 end:0x8005F5CC
+	extab       start:0x80007B4C end:0x80007C9C
+	extabindex  start:0x80020BA0 end:0x80020C84
+	.text       start:0x8005D954 end:0x8005F5CC
 	.ctors      start:0x802E88F4 end:0x802E88F8
 	.rodata     start:0x802EDF20 end:0x802EDFD8
 	.data       start:0x803F9C60 end:0x803F9CD8
+	.sdata2     start:0x806D29A8 end:0x806D2A10
+
+game/autodata/sdata2_806D2A10.c:
+	.sdata2     start:0x806D2A10 end:0x806D2F34
 
 game/clItemBoxManager.cpp:
 	extab       start:0x80007C9C end:0x80007DA8
@@ -2567,25 +2519,10 @@ game/autodata/rodata_8032EEAC.c:
 game/autodata/rodata_8032F548.c:
 	.rodata     start:0x8032F548 end:0x8032F598
 
-game/BananaTriple_StuckOnDriverTick.c:
-	extab       start:0x8000B5A4 end:0x8000B5AC
-	extabindex  start:0x80023D8C end:0x80023D98
-	.text       start:0x800E8818 end:0x800E8ACC
-
-game/BananaTriple_OnImpactTick.c:
-	extab       start:0x8000B5AC end:0x8000B5B4
-	extabindex  start:0x80023D98 end:0x80023DA4
-	.text       start:0x800E8ACC end:0x800E8CAC
-
-game/BananaTriple_Tick_HeldAndHoming.c:
-	extab       start:0x8000B5B4 end:0x8000B5BC
-	extabindex  start:0x80023DA4 end:0x80023DB0
-	.text       start:0x800E8CAC end:0x800E9934
-
-game/BananaTriple_Dispatch.c:
-	extab       start:0x8000B5BC end:0x8000B5C4
-	extabindex  start:0x80023DB0 end:0x80023DBC
-	.text       start:0x800E9934 end:0x800E9E94
+game/BananaTriple.c:
+	extab       start:0x8000B5A4 end:0x8000B5C4
+	extabindex  start:0x80023D8C end:0x80023DBC
+	.text       start:0x800E8818 end:0x800E9E94
 	.data       start:0x80421570 end:0x80421598
 
 game/TaruItem.c:
@@ -3193,9 +3130,9 @@ game/autodata/sdata2_806D7320.c:
 	.sdata2     start:0x806D7320 end:0x806D7378
 
 game/RivalRun.c:
-	extab       start:0x8000D014 end:0x8000D220
-	extabindex  start:0x80024BA8 end:0x80024C14
-	.text       start:0x8013558C end:0x80137588
+	extab       start:0x8000D014 end:0x8000D228
+	extabindex  start:0x80024BA8 end:0x80024C20
+	.text       start:0x8013558C end:0x801375D8
 	.rodata     start:0x803580F8 end:0x8035C240
 	.data       start:0x8048E480 end:0x8048E4B8
 	.sdata      start:0x806CF610 end:0x806CF640
@@ -3206,11 +3143,6 @@ game/autodata/sdata2_806D7380.c:
 
 game/autodata/sdata_806CF640.c:
 	.sdata      start:0x806CF640 end:0x806CF650
-
-game/RivalRun_PathFollowerInit.c:
-	extab       start:0x8000D220 end:0x8000D228
-	extabindex  start:0x80024C14 end:0x80024C20
-	.text       start:0x80137588 end:0x801375D8
 
 game/Cull_SphereInFrustum.cpp:
 	extab       start:0x8000D228 end:0x8000D268
@@ -5495,7 +5427,7 @@ game/CoinChallenge.cpp:
 	.sdata2     start:0x806DAE18 end:0x806DAE20
 
 game/autodata/sdata2_806DAE20.c:
-	.sdata2     start:0x806DAE20 end:0x806DB6D4
+	.sdata2     start:0x806DAE20 end:0x806DB358
 
 game/ScoreDisplay.cpp:
 	extab       start:0x8001A300 end:0x8001A318
@@ -5658,22 +5590,16 @@ game/clCSSceneGetRace.cpp:
 	.sdata      start:0x806D0508 end:0x806D0520
 
 game/clCSSceneNextRaceBT.cpp:
-	extab       start:0x8001B840 end:0x8001B87C
-	extabindex  start:0x8002A608 end:0x8002A62C
-	.text       start:0x802253EC end:0x80225C2C
+	extab       start:0x8001B840 end:0x8001BA2C
+	extabindex  start:0x8002A608 end:0x8002A680
+	.text       start:0x802253EC end:0x80226640
 	.rodata     start:0x803C6E80 end:0x803C6EA8
 	.data       start:0x804EDF30 end:0x804EDF54
 	.sdata      start:0x806D0520 end:0x806D0530
+	.sdata2     start:0x806DB358 end:0x806DB3D0
 
-game/clCSSceneNextRaceBT_nm1.cpp:
-	extab       start:0x8001B87C end:0x8001B964
-	extabindex  start:0x8002A62C end:0x8002A638
-	.text       start:0x80225C2C end:0x80225F34
-
-game/clCSSceneNextRaceBT_tail.cpp:
-	extab       start:0x8001B964 end:0x8001BA2C
-	extabindex  start:0x8002A638 end:0x8002A680
-	.text       start:0x80225F34 end:0x80226640
+game/autodata/sdata2_806DB3D0.c:
+	.sdata2     start:0x806DB3D0 end:0x806DB6D4
 
 game/clCSSceneNextRaceBTTimer.cpp:
 	.text       start:0x80226640 end:0x8022664C

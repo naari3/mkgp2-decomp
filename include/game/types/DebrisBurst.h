@@ -3,10 +3,6 @@
 
 #include "game/types/DebrisParticle.h"
 
-#ifdef __cplusplus
-extern "C" const float lbl_806D29A8;
-#endif
-
 typedef struct DebrisBurst DebrisBurst;
 struct DebrisBurst {
     /* 0x000 */ unsigned char active;
@@ -17,7 +13,7 @@ struct DebrisBurst {
     {
         active = 0;
         for (int i = 0; i < 15; ++i) {
-            particles[i].age = lbl_806D29A8;
+            particles[i].age = 0.0f;
         }
     }
 #endif

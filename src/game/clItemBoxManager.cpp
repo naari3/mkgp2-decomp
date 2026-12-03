@@ -19,7 +19,7 @@ unsigned long OSGetTick(void);
 void Profiler_RecordFrame(int slot, float value);
 extern const float lbl_806D2A10;
 extern const float lbl_806D2A20;
-int clItemBox_IsPickedUp(clItemBox *box);
+bool clItemBox_IsPickedUp(clItemBox *box);
 void clItemBox_ResetTimer(clItemBox *box);
 clItemBox *clItemBox_FactoryCreate(const ItemBoxSpawnEntry *entry);
 unsigned char IsSpawnTableTerminator(const ItemBoxSpawnEntry *entry);
@@ -305,7 +305,7 @@ d.x -= box->position.x;
 d.y -= box->position.y;
 d.z -= box->position.z;
 if (d.x * d.x + d.y * d.y + d.z * d.z < lbl_806D2A20) {
-if (static_cast<unsigned char>(clItemBox_IsPickedUp(box)) == 1) {
+if (clItemBox_IsPickedUp(box) == 1) {
 clItemBox_ResetTimer(box);
 } else if (clItemBoxResponder_IsCmdSlotFree(responder) == 1) {
 float x, y, z;
