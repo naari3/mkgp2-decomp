@@ -709,7 +709,7 @@ void ResultFlakes_Update(ResultFlakes *p) ;
 
 extern "C" {
 extern unsigned long strlen(const char *text);
-extern ResultMessageRecord lbl_80490080[98];
+extern ResultMessageRecord g_resultMessageRecords[98];
 
 /* Initialize cached lengths for the existing result-message records. */
 }

@@ -4,7 +4,7 @@
 inline TextManager::~TextManager() {}
 #include "game/types/KartInfoPanel.h"
 extern "C" {
-extern KartInfoEntry lbl_8039E9F8[];
+extern KartInfoEntry g_kartInfoPanelEntries[];
 extern const float lbl_806DA190,lbl_806DA194;
 void SpriteAnim_Draw(void *);
 void *TextRenderer_GetInstance();
