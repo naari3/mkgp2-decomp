@@ -4,7 +4,7 @@
 #include "game/types/ModelEntry.h"
 
 struct clNormal3D;
-class clModel;
+namespace { class clModel; }
 
 /* One course model archive and the clModel list built from its ModelDefs;
  * clModelMgr chains them through next. */

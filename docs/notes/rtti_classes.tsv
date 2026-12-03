@@ -204,10 +204,10 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x80491670	clMapEffectKPC	clMapEffect	__vt__14clMapEffectKPC	game/mapeffect/mapeffect.cpp	__dt__14clMapEffectKPCFv,Update__14clMapEffectKPCFv,Draw__14clMapEffectKPCFi	0
 0x80491690	clMapEffectPCC	clMapEffect	__vt__14clMapEffectPCC	game/mapeffect/mapeffect.cpp	__dt__14clMapEffectPCCFv,Update__14clMapEffectPCCFv,Draw__14clMapEffectPCCFi	0
 0x804916B0	clMapEffectDKC	clMapEffect	__vt__14clMapEffectDKC	game/mapeffect/mapeffect.cpp	__dt__14clMapEffectDKCFv,Update__14clMapEffectDKCFv,Draw__14clMapEffectDKCFi	0
-0x80491710	@unnamed@mapobject_cpp@::clModelM	@unnamed@mapobject_cpp@::clModel	clModelM_vtable_80491710	game/autodata/data_80491704.c	Update__8clModelMFv,Draw__8clModelMFv	0
-0x8049172C	@unnamed@mapobject_cpp@::clModelPR	@unnamed@mapobject_cpp@::clModel	clModelPR_vtable_8049172C	game/autodata/data_80491704.c	Update__7clModelFv,Draw__9clModelPRFv	0
-0x80491748	@unnamed@mapobject_cpp@::clModelP	@unnamed@mapobject_cpp@::clModel	clModelP_vtable_80491748	game/autodata/data_80491704.c	Update__7clModelFv,Draw__8clModelPFv	0
-0x80491758	@unnamed@mapobject_cpp@::clModel		__vt__7clModel	game/autodata/data_80491704.c	Update__7clModelFv,Draw__7clModelFv	0
+0x80491710	@unnamed@mapobject_cpp@::clModelM	@unnamed@mapobject_cpp@::clModel	clModelM_vtable_80491710	game/mapobject/mapobject.cpp	Update__8clModelMFv,Draw__8clModelMFv	0
+0x8049172C	@unnamed@mapobject_cpp@::clModelPR	@unnamed@mapobject_cpp@::clModel	clModelPR_vtable_8049172C	game/mapobject/mapobject.cpp	Update__7clModelFv,Draw__9clModelPRFv	0
+0x80491748	@unnamed@mapobject_cpp@::clModelP	@unnamed@mapobject_cpp@::clModel	clModelP_vtable_80491748	game/mapobject/mapobject.cpp	Update__7clModelFv,Draw__8clModelPFv	0
+0x80491758	@unnamed@mapobject_cpp@::clModel		__vt__7clModel	game/mapobject/mapobject.cpp	Update__7clModelFv,Draw__7clModelFv	0
 0x80491880	clMiyazaki	clJobRunner	__vt__10clMiyazaki	game/mapobject/clMiyazaki.cpp	Update__10clMiyazakiFv,Draw__10clMiyazakiFv,__dt__10clMiyazakiFv	0
 0x80495BBC	clMRAirShip	clMapEffectParts	__vt__11clMRAirShip	game/objview/clMRAirShip.cpp	__dt__11clMRAirShipFv,Update__11clMRAirShipFv,Draw__11clMRAirShipFv,Enable__16clMapEffectPartsFb	0
 0x80495BE4	clMRLightHouse	clMapEffectParts	__vt__14clMRLightHouse	game/objview/clMRLightHouse.cpp	__dt__14clMRLightHouseFv,Update__14clMRLightHouseFv,Draw__14clMRLightHouseFv,Enable__16clMapEffectPartsFb	0
