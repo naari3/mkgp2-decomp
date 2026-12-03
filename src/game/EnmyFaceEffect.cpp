@@ -1106,7 +1106,7 @@ void GXSetCurrentMtx(int); void GXLoadPosMtxImm(FaceMtx,int);
 void GXBegin(int,int,int); void HSD_StateInvalidate(int);
 clCamera *GetCourseScene3D(); void HSD_CObjGetViewingMtx(void *,FaceMtx);
 float (*CObj_GetProjMatrix_Cached(void *))[4];
-void CObj_LoadProjMatrix(void *,FaceDrawVec *);
+void CObj_GetEyePosition(void *,FaceDrawVec *);
 void PSMTXScale(FaceMtx,float,float,float); void PSMTXTrans(FaceMtx,float,float,float);
 void PSMTXCopy(const float (*)[4],FaceMtx);
 void PSMTXConcat(const float (*)[4],const float (*)[4],FaceMtx);
@@ -1339,7 +1339,7 @@ extern "C" void FaceDrawModel_Draw(FaceDrawModel *self) {
     offset.z=lbl_806DB5E0; offset.y=lbl_806DB5E0; offset.x=lbl_806DB5E0;
     clCamera *scene=GetCourseScene3D();
     if (scene) {
-        CObj_LoadProjMatrix(scene,&eye);
+        CObj_GetEyePosition(scene,&eye);
         offset.x=eye.x-self->x; offset.z=eye.z-self->z;
         Vec3_Normalize(&offset,&offset);
         offset.x*=lbl_806DB5E8; offset.z*=lbl_806DB5E8;

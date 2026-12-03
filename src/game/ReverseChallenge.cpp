@@ -142,10 +142,10 @@ typedef struct RCCoinTier { int limit; int coins; } RCCoinTier;
 
 extern void *CarObject_GetRenderObj(void *car);
 extern void BananaField_CheckCollision(BananaField *field, void *mtx, Vec3 *delta);
-extern void CObj_ApplyScissor(void *cam, void *out);
+extern void CObj_GetInterest(void *cam, void *out);
 extern void CObj_ApplyViewport(void *cam, void *in);
 extern void CObj_LoadIntoGX(void *cam, void *in);
-extern void CObj_LoadProjMatrix(void *cam, void *out);
+extern void CObj_GetEyePosition(void *cam, void *out);
 extern void CarObject_ApplyInput(RCCar *car, float steer, float accel, float brake, unsigned char started);
 extern float CarObject_CalcSpeedRatio(RCCar *car);
 extern void CarObject_FrameUpdate(RCCar *car, int arg);
@@ -486,8 +486,8 @@ int clCGameWC::Update()
         CarObject_ApplyInput(((RCCar *)car), steer, accel, brake, IsRaceStarted());
         CarObject_FrameUpdate(((RCCar *)car), 0);
         KartItem_UpdateShadowBillboardAndViewport(((RCCar *)car), scene, 0);
-        CObj_LoadProjMatrix(scene, &eye);
-        CObj_ApplyScissor(scene, &at);
+        CObj_GetEyePosition(scene, &eye);
+        CObj_GetInterest(scene, &at);
         Vec3_Subtract_DestFirst(&dir, &at, &eye);
         Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(((RCCar *)car))));
         Vec3_Subtract_DestFirst(&off, &eye, &kartPos);
@@ -536,8 +536,8 @@ int clCGameWC::Update()
             KartMovement_ResetOnGoal(CarObject_GetRenderObj(((RCCar *)car)));
         }
     }
-    CObj_LoadProjMatrix(scene, &ReverseChallenge_Update_bss_805DF338);
-    CObj_ApplyScissor(scene, &ReverseChallenge_Update_bss_805DF344);
+    CObj_GetEyePosition(scene, &ReverseChallenge_Update_bss_805DF338);
+    CObj_GetInterest(scene, &ReverseChallenge_Update_bss_805DF344);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(ReverseChallenge_Update_bss_805DF338, ReverseChallenge_Update_bss_805DF344);
     if (IsRaceStarted() && x41 == 0) {

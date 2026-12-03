@@ -64,7 +64,7 @@ extern TDrawObj *HSD_LObjLoadDesc(void *);
 extern void MemoryManager_TimedFree(void *);
 extern void *GetCourseScene3D(void);
 extern void *CObj_GetViewMatrix_Cached(void *);
-extern void CObj_LoadProjMatrix(void *, Vec3 *);
+extern void CObj_GetEyePosition(void *, Vec3 *);
 extern void PSMTXCopy(void *, float (*)[4]);
 extern void PSMTXMultVec(float (*)[4], Vec3 *, Vec3 *);
 extern void HSD_LObjDeleteCurrentAll(int);
@@ -232,7 +232,7 @@ int TransparentDraw_SortAndDispatch(void) {
     mtx[2][3] = lbl_806D2C68;
     mtx[1][3] = lbl_806D2C68;
     mtx[0][3] = lbl_806D2C68;
-    CObj_LoadProjMatrix(GetCourseScene3D(), &cam);
+    CObj_GetEyePosition(GetCourseScene3D(), &cam);
 
     for (i = 0; i < 32; i++) {
         TDrawPos *pos;

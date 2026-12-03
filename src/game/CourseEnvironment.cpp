@@ -403,7 +403,7 @@ void clModelMgr_Draw(clModelMgr *);
 void *GetCourseScene3D();
 void *CObj_GetViewMatrix_Cached(void *);
 void PSMTXCopy(void *, void *);
-void CObj_LoadProjMatrix(void *, void *);
+void CObj_GetEyePosition(void *, void *);
 void Object_DriveAnimMatrix(void *);
 void clNormal3D_Exec(void *);
 void ZoneVisibility_Update(void *);
@@ -535,7 +535,7 @@ void CourseEnvironment_UpdateAndCullZones(CourseEnvironmentView *self) {
     self->view[2][3] = lbl_806D2680;
     self->view[1][3] = lbl_806D2680;
     self->view[0][3] = lbl_806D2680;
-    CObj_LoadProjMatrix(GetCourseScene3D(), self->projection);
+    CObj_GetEyePosition(GetCourseScene3D(), self->projection);
     for (i = 0; i < 8; ++i) if (self->models[i]) Object_DriveAnimMatrix(self->models[i]);
     if (self->secondaryModel) Object_DriveAnimMatrix(self->secondaryModel);
     if (g_gameMode != 2 && self->objects) {
@@ -548,7 +548,7 @@ void CourseEnvironment_UpdateAndCullZones(CourseEnvironmentView *self) {
     if (self->subsystem) self->subsystem->Update();
     if (self->zones) {
         float camera[3];
-        CObj_LoadProjMatrix(GetCourseScene3D(), camera);
+        CObj_GetEyePosition(GetCourseScene3D(), camera);
         for (int reset = 0; reset < 32; ++reset) {
             CourseZoneSlot *s = &self->slots[reset];
             if (!s->filename && s->model) {

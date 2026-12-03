@@ -88,7 +88,7 @@ inline void YIState::Update() {
             SoundMgr_Stop(0x3E);
         }
     }
-    CObj_LoadProjMatrix(GetCourseScene3D(), &pos);
+    CObj_GetEyePosition(GetCourseScene3D(), &pos);
     if (!g_longRoundFlag) {
         if (InQuad((const float *)lbl_80370C78, &pos) == 1) {
             if (++x20 >= 0x78) {

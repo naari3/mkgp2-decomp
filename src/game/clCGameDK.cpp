@@ -351,8 +351,8 @@ void NokoNoko_StopAllAlive();
 unsigned char NokoNoko_FindNearest(NkVec *pos, NkVec *out);
 void Vec3_Subtract(NkVec *a, NkVec *b, NkVec *out);
 float Vec3_Dot(NkVec *a, NkVec *b);
-int CObj_LoadProjMatrix(void *, Vec3 *);
-int CObj_ApplyScissor(void *, Vec3 *);
+int CObj_GetEyePosition(void *, Vec3 *);
+int CObj_GetInterest(void *, Vec3 *);
 void ItemObjectManager_Update();
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec3, Vec3);
@@ -914,8 +914,8 @@ int clCGameDK::Update()
         }
     }
     shots->Update();
-    CObj_LoadProjMatrix(scene, &g_nokoNokoCamEye);
-    CObj_ApplyScissor(scene, &g_nokoNokoCamInterest);
+    CObj_GetEyePosition(scene, &g_nokoNokoCamEye);
+    CObj_GetInterest(scene, &g_nokoNokoCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_nokoNokoCamEye, g_nokoNokoCamInterest);
     if (IsRaceStarted() == 1 && g_raceEnded != 1) {

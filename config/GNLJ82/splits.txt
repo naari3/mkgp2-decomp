@@ -2413,61 +2413,16 @@ game/ItemTable_PopulateAliasedSlots.c:
 	extabindex  start:0x80023978 end:0x80023984
 	.text       start:0x800D76E8 end:0x800D78FC
 
-game/ItemObject_CheckKartCollision.c:
-	extab       start:0x8000B2C4 end:0x8000B2CC
-	extabindex  start:0x80023984 end:0x80023990
-	.text       start:0x800D78FC end:0x800D7ACC
-
-game/ItemObject_CheckPairCollision.c:
-	extab       start:0x8000B2CC end:0x8000B2D4
-	extabindex  start:0x80023990 end:0x8002399C
-	.text       start:0x800D7ACC end:0x800D7C94
-
-game/ItemObject_RaycastWallStub.c:
-	extab       start:0x8000B2D4 end:0x8000B2DC
-	extabindex  start:0x8002399C end:0x800239A8
-	.text       start:0x800D7C94 end:0x800D7CB4
-
-game/ItemObject_GetGroundTypeAt.c:
-	extab       start:0x8000B2DC end:0x8000B2E4
-	extabindex  start:0x800239A8 end:0x800239B4
-	.text       start:0x800D7CB4 end:0x800D7D08
-
 game/ItemObject_SpawnWithAlias.c:
-	extab       start:0x8000B2E4 end:0x8000B2EC
-	extabindex  start:0x800239B4 end:0x800239C0
-	.text       start:0x800D7D08 end:0x800D7F30
+	extab       start:0x8000B2C4 end:0x8000B2FC
+	extabindex  start:0x80023984 end:0x800239D8
+	.text       start:0x800D78FC end:0x800D802C
 
-game/SpriteSlot_Container_Free.c:
-	extab       start:0x8000B2EC end:0x8000B2F4
-	extabindex  start:0x800239C0 end:0x800239CC
-	.text       start:0x800D7F30 end:0x800D7F70
-
-game/ItemObject_AllocFromPool.cpp:
-	extab       start:0x8000B2F4 end:0x8000B2FC
-	extabindex  start:0x800239CC end:0x800239D8
-	.text       start:0x800D7F70 end:0x800D802C
-
-game/ItemObjectManager_Controls.c:
-	extab       start:0x8000B2FC end:0x8000B334
-	extabindex  start:0x800239D8 end:0x800239FC
-	.text       start:0x800D802C end:0x800D81E0
-
-game/ItemObjectManager_Init.c:
-	extab       start:0x8000B334 end:0x8000B34C
-	extabindex  start:0x800239FC end:0x80023A08
-	.text       start:0x800D81E0 end:0x800D8288
+game/ItemObjectManager.c:
+	extab       start:0x8000B2FC end:0x8000B35C
+	extabindex  start:0x800239D8 end:0x80023A20
+	.text       start:0x800D802C end:0x800D8840
 	.bss        start:0x80638300 end:0x80656F08
-
-game/ItemObjectManager_RenderImpl.c:
-	extab       start:0x8000B34C end:0x8000B354
-	extabindex  start:0x80023A08 end:0x80023A14
-	.text       start:0x800D8288 end:0x800D85B8
-
-game/ItemObjectManager_TickActiveItems.c:
-	extab       start:0x8000B354 end:0x8000B35C
-	extabindex  start:0x80023A14 end:0x80023A20
-	.text       start:0x800D85B8 end:0x800D8840
 
 game/ItemHitRegistry.c:
 	.text       start:0x800D8840 end:0x800D8E20
@@ -5355,7 +5310,7 @@ game/clMnPopup.cpp:
 	.sdata2     start:0x806DAAC8 end:0x806DAAD8
 
 game/autodata/sdata2_806DAAD8.c:
-	.sdata2     start:0x806DAAD8 end:0x806DAD68
+	.sdata2     start:0x806DAAD8 end:0x806DABA8
 
 game/clMnTaskInterface.cpp:
 	extab       start:0x80018C04 end:0x80018C0C
@@ -5384,31 +5339,14 @@ game/clMnYesNoManager.cpp:
 	extabindex  start:0x80029984 end:0x80029A14
 	.text       start:0x80207760 end:0x80207E3C
 
-game/CollisionTest.cpp:
-	extab       start:0x8001933C end:0x8001934C
-	extabindex  start:0x80029A14 end:0x80029A2C
-	.text       start:0x80207E3C end:0x802086AC
+game/clObjCollChecker.cpp:
+	extab       start:0x8001933C end:0x8001938C
+	extabindex  start:0x80029A14 end:0x80029A8C
+	.text       start:0x80207E3C end:0x80209330
+	.sdata2     start:0x806DABA8 end:0x806DABC8
 
-game/CollisionTest_TestPair.cpp:
-	extab       start:0x8001934C end:0x80019354
-	extabindex  start:0x80029A2C end:0x80029A38
-	.text       start:0x802086AC end:0x80208E2C
-
-game/CollisionTest_tail.cpp:
-	.text       start:0x80208E2C end:0x80208E30
-
-game/CollisionMgr.cpp:
-	extab       start:0x80019354 end:0x8001937C
-	extabindex  start:0x80029A38 end:0x80029A74
-	.text       start:0x80208E30 end:0x802090F0
-
-game/CollisionObject_SetBox.cpp:
-	.text       start:0x802090F0 end:0x80209180
-
-game/CollisionObject.cpp:
-	extab       start:0x8001937C end:0x8001938C
-	extabindex  start:0x80029A74 end:0x80029A8C
-	.text       start:0x80209180 end:0x80209330
+game/autodata/sdata2_806DABC8.c:
+	.sdata2     start:0x806DABC8 end:0x806DAD68
 
 game/CardReward.cpp:
 	.text       start:0x80209330 end:0x80209338

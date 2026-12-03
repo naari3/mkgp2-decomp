@@ -738,8 +738,8 @@ int clGameTimeAttack::Update()
     Jyugemu_ReverseFlag_Tick(jyugemuReverse);
     LapBannerScene_UpdateAndDriveAnim(lapBanner);
     CourseEnvironment_UpdateAndCullZones_Timed(environment);
-    CObj_LoadProjMatrix(scene, &g_taCamEye);
-    CObj_ApplyScissor(scene, &g_taCamInterest);
+    CObj_GetEyePosition(scene, &g_taCamEye);
+    CObj_GetInterest(scene, &g_taCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_taCamEye, g_taCamInterest);
     if (g_rendererGateFlag == 1 && IsRaceStarted() == 1 && !tafu::g_raceEnded && tafu::g_raceTimeRemaining > 0.0f) {

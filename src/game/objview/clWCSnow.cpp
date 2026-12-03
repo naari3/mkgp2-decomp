@@ -13,8 +13,8 @@ struct ViewParticle {
 };
 #include "game/types/clWCSnow.h"
 extern "C" {
-void CObj_LoadProjMatrix(void *, Vec3f *);
-void CObj_ApplyScissor(void *, Vec3f *);
+void CObj_GetEyePosition(void *, Vec3f *);
+void CObj_GetInterest(void *, Vec3f *);
 void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
@@ -148,7 +148,7 @@ void clWCSnow::Update() {
     scene = GetCourseScene3D();
     if (scene == 0) return;
     if (o->reset) {
-        CObj_LoadProjMatrix(scene, &o->position);
+        CObj_GetEyePosition(scene, &o->position);
         o->reset = 0;
     } else {
         Vec3f oldPosition;
@@ -159,8 +159,8 @@ void clWCSnow::Update() {
         oldPosition.x = o->position.x;
         oldPosition.y = o->position.y;
         oldPosition.z = o->position.z;
-        CObj_LoadProjMatrix(scene, &o->position);
-        CObj_ApplyScissor(scene, &eye);
+        CObj_GetEyePosition(scene, &o->position);
+        CObj_GetInterest(scene, &eye);
         Vec3_Subtract(&o->position, &oldPosition, &delta);
         Vec3_Subtract(&eye, &o->position, &direction);
         if (delta.x != 0.0f || delta.y != 0.0f || delta.z != 0.0f) {

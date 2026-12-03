@@ -158,7 +158,7 @@ void clDKRain::Update() {
 
     cam = GetCourseScene3D();
     if (cam) {
-        CObj_LoadProjMatrix(cam, &p);
+        CObj_GetEyePosition(cam, &p);
         view = CObj_GetViewMatrix_Cached(cam);
         p.x = 30.0f * view[2] + p.x;
         p.y = 30.0f * view[6] + p.y;

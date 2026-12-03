@@ -106,8 +106,8 @@ void CoinSystem_TimedUpdate();
 int Clamp_Int(int, int, int);
 void SpriteLayer_SetResource(void *, int);
 unsigned char IsCardValid();
-int CObj_LoadProjMatrix(void *, Vec3 *);
-int CObj_ApplyScissor(void *, Vec3 *);
+int CObj_GetEyePosition(void *, Vec3 *);
+int CObj_GetInterest(void *, Vec3 *);
 void ItemObjectManager_Update();
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec3, Vec3);
@@ -369,8 +369,8 @@ int clCGameYI::Update() {
             g_raceEnded = 1;
         }
     }
-    CObj_LoadProjMatrix(scene, &projection);
-    CObj_ApplyScissor(scene, &scissor);
+    CObj_GetEyePosition(scene, &projection);
+    CObj_GetInterest(scene, &scissor);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(projection, scissor);
     if (IsRaceStarted() == 1 && g_raceEnded != 1) {

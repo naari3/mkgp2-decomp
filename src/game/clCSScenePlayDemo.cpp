@@ -286,8 +286,8 @@ extern "C" unsigned char DemoRace_Tick(DemoRace *s) {
     Jyugemu_ReverseFlag_Tick(s->reverseFlag);
     LapBannerScene_UpdateAndDriveAnim(s->banner);
     CourseEnvironment_UpdateAndCullZones_Timed(s->environment);
-    CObj_LoadProjMatrix(s->scene, &g_playDemoProjMtx);
-    CObj_ApplyScissor(s->scene, &g_playDemoScissor);
+    CObj_GetEyePosition(s->scene, &g_playDemoProjMtx);
+    CObj_GetInterest(s->scene, &g_playDemoScissor);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_playDemoProjMtx, g_playDemoScissor);
     if (g_rendererGateFlag == 1 && (unsigned char)IsRaceStarted() == 1 && !g_raceEnded) {

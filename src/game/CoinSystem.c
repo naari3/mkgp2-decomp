@@ -278,8 +278,8 @@ extern unsigned char SoundMgr_IsActive(int se);
 extern void SoundMgr_Stop(int se);
 extern void SoundMgr_PlaySE(int se);
 extern void *GetCourseScene3D(void);
-extern void CObj_LoadProjMatrix(void *scene, Vec *v);
-extern void CObj_ApplyScissor(void *scene, Vec *v);
+extern void CObj_GetEyePosition(void *scene, Vec *v);
+extern void CObj_GetInterest(void *scene, Vec *v);
 extern void Vec3_Subtract(Vec *a, Vec *b, Vec *dst);
 extern void Vec3_Normalize(Vec *src, Vec *dst);
 extern void PSMTXRotRad(Mtx m, char axis, float rad);
@@ -529,8 +529,8 @@ void CoinSystem_UpdateAll(void)
             c->cur.y = KartDriver_GetKartRootMtx(c->owner)[7];
             c->cur.z = KartDriver_GetKartRootMtx(c->owner)[11];
             if (GetCourseScene3D() != 0) {
-                CObj_LoadProjMatrix(GetCourseScene3D(), &eye);
-                CObj_ApplyScissor(GetCourseScene3D(), &at);
+                CObj_GetEyePosition(GetCourseScene3D(), &eye);
+                CObj_GetInterest(GetCourseScene3D(), &at);
                 Vec3_Subtract(&eye, &at, &dir);
                 Vec3_Normalize(&dir, &dir);
             } else {

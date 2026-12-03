@@ -52,7 +52,7 @@ void SoundMgr_SetPan(int id, int pan);
 void SoundMgr_SetVolumeScale(int id, float vol);
 unsigned char IsRaceStarted(void);
 void *GetCourseScene3D(void);
-void CObj_LoadProjMatrix(void *cobj, struct Vec3 *pos);
+void CObj_GetEyePosition(void *cobj, struct Vec3 *pos);
 void ClSound_SetReverb(unsigned char on);
 void JObjTranslateDObjs(HSD_JObj *joint, float u, float v);
 float LUT_Sin12Bit(float);
@@ -1156,7 +1156,7 @@ inline void clMapEffectKP::Update() {
     if (GetCourseScene3D()) {
         Vec3f pos;
 
-        CObj_LoadProjMatrix(GetCourseScene3D(), &pos);
+        CObj_GetEyePosition(GetCourseScene3D(), &pos);
         if (zone->Contains(&pos)) {
             x0c += 0.01666666753590107f;
         } else {
@@ -1270,7 +1270,7 @@ inline void clReverbCtrl::Update() {
     if (GetCourseScene3D() && vol) {
         Vec3f pos;
 
-        CObj_LoadProjMatrix(GetCourseScene3D(), &pos);
+        CObj_GetEyePosition(GetCourseScene3D(), &pos);
         ClSound_SetReverb(vol->Contains(&pos));
     }
 }

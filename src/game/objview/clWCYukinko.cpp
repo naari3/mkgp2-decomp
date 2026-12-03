@@ -42,7 +42,7 @@ void MemoryManager_Free(void *);
 void SoundMgr_Stop(int);
 void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
-extern void CObj_LoadProjMatrix(void *, Vec3f *);
+extern void CObj_GetEyePosition(void *, Vec3f *);
 extern void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 extern float PSVECSquareMag(const Vec3f *);
 extern void JObjTree_TranslateTObjs(HSD_JObj *, float, float);
@@ -222,7 +222,7 @@ void clWCYukinko::Update() {
     Vec3f eye, pos, diff;
     float nearestDist, distance;
     if (o->count != 0) {
-        CObj_LoadProjMatrix(GetCourseScene3D(), &eye);
+        CObj_GetEyePosition(GetCourseScene3D(), &eye);
         nearestDist = lbl_806D9654;
         Vec3f nearest = lbl_8037DBD8;
         for (i = 0; i < o->count; i++) {

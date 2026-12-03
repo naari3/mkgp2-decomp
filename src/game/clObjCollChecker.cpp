@@ -1,4 +1,5 @@
 #include "game/Collision.h"
+#include "game/CollisionObjectPrivate.h"
 
 /* Sphere/box overlap tests (0x80207E3C..0x80208E30). */
 
@@ -91,6 +92,56 @@ static inline void Col_Support(CollisionObject *o, Vec *dir, Vec *out) {
     }
 }
 
+float CollisionTest_CalcPenetration(void *self, CollisionObject *a, CollisionObject *b) {
+    float dist = Col_sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
+    Vec dir;
+    Vec sup;
+    Vec3_Subtract(&b->pos, &a->pos, &dir);
+    Col_Normalize(&dir);
+    Col_Support(a, &dir, &sup);
+    float ra = Vec3_Magnitude(&sup);
+    Vec3_Subtract(&a->pos, &b->pos, &dir);
+    Col_Normalize(&dir);
+    Col_Support(b, &dir, &sup);
+    float sum = ra + Vec3_Magnitude(&sup);
+    sum = sum * sum;
+    float d = Col_sqrtf(sum) - dist;
+    if (d < 0.0f) {
+        d = -1.0f;
+    }
+    return d;
+}
+
+float Col_SphereBox(void *self, CollisionObject *a, CollisionObject *b) {
+    float dist = Col_sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
+    Vec dir;
+    Vec sup;
+    Vec3_Subtract(&a->pos, &b->pos, &dir);
+    Col_Normalize(&dir);
+    float r = a->radius;
+    if (b->type != 1) {
+        sup.x = 0.0f;
+        sup.y = 0.0f;
+        sup.z = 0.0f;
+    } else {
+        Vec row;
+        Vec ext;
+        ext.x = r;
+        ext.y = r;
+        ext.z = r;
+        Col_BoxSupport(b, &ext, &dir, &sup, row);
+    }
+    float d = Vec3_Magnitude(&sup) - dist;
+    if (d < 0.0f) {
+        d = -1.0f;
+    }
+    return d;
+}
+
+/* Sphere/box overlap tests (0x80207E3C..0x80208E30). */
+
+/* Box support offset along dir, with ext added to the half extents. */
+
 static inline void Col_GetSupport(CollisionObject *o, Vec *dir, Vec *out) {
     switch (o->type) {
     case 0:
@@ -171,3 +222,123 @@ void CollisionTest_TestPair(void *self, CollisionObject *a, CollisionObject *b) 
         }
     }
 }
+
+extern "C" void CollisionMgr_Render(void) {}
+
+void clObjCollChecker::Update() {
+    PtrVec *v = lists;
+    for (int i = 0; i < 2; i++, v++) {
+        Vec zero = lbl_803C2814;
+        for (CollisionObject **p = v->begin(); p != v->end(); p++) {
+            for (CollisionObject *o = *p; o; o = o->next) {
+                o->hit = 0;
+                o->depth = 0.0f;
+                o->normal = zero;
+                o->contact = zero;
+                o->other = 0;
+            }
+        }
+    }
+    CollisionObject *a;
+    CollisionObject *b;
+    int i;
+    CollisionObject **it;
+    CollisionObject **jt;
+    for (i = 0; i < 2; i++) {
+        PtrVec &v = lists[i];
+        it = v.begin();
+        while (it != v.end()) {
+            for (jt = it + 1; jt != v.end(); jt++) {
+                for (a = *it; a; a = a->next) {
+                    for (b = *jt; b; b = b->next) {
+                        CollisionTest_TestPair(this, a, b);
+                    }
+                }
+            }
+            it = v.erase(it);
+        }
+    }
+}
+
+void clObjCollChecker::Add(CollisionObject *obj, int list) {
+    PtrVec &v = lists[list];
+    PtrVec_InsertFill(&v, v.end(), 1, &obj);
+}
+
+clObjCollChecker::~clObjCollChecker() {}
+
+clObjCollChecker::clObjCollChecker() {}
+
+static inline void SetVector(Vec *dst, float x, float y, float z) {
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
+}
+
+extern "C" void CollisionObject_SetBox(CollisionObject *o, const Vec *pos, const Vec *rot, float hx, float hy, float hz) {
+    o->type = 1;
+    o->half.x = hx;
+    o->half.y = hy;
+    o->half.z = hz;
+    float x = pos->x, y = pos->y, z = pos->z;
+    o->pos.x = x;
+    o->pos.y = y;
+    o->pos.z = z;
+    SetVector(&o->rot, rot->x, rot->y, rot->z);
+}
+
+extern "C" void CollisionObject_SetPosAndBounds(CollisionObject *o, const Vec *pos, const Vec *rot, float hx, float hy, float hz) {
+    o->type = 1;
+    o->half.x = hx;
+    o->half.y = hy;
+    o->half.z = hz;
+    o->pos = *pos;
+    SetVector(&o->rot, rot->x, rot->y, rot->z);
+}
+
+CollisionObject::~CollisionObject() {}
+
+CollisionObject::CollisionObject(int type, int field2C) {
+    next = 0;
+    this->type = type;
+    this->field2C = field2C;
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    radius = 0.0f;
+    half.x = 0.0f;
+    half.y = 0.0f;
+    half.z = 0.0f;
+    rot.x = 0.0f;
+    rot.y = 0.0f;
+    rot.z = 0.0f;
+    Vec zero = lbl_803C2808;
+    hit = 0;
+    depth = 0.0f;
+    normal = zero;
+    contact = zero;
+    other = 0;
+}
+
+static inline CollisionObject **PtrCopy(CollisionObject **first, CollisionObject **last, CollisionObject **out) {
+    while (first < last) {
+        *out++ = *first++;
+    }
+    return out;
+}
+
+PtrVec::PtrVec() {
+    cap = 0;
+    count = 0;
+    data = 0;
+}
+
+CollisionObject **PtrVec::erase(CollisionObject **pos) {
+    CollisionObject **e = end();
+    if (e - pos - 1 != 0) {
+        PtrCopy(pos + 1, e, pos);
+    }
+    count--;
+    return pos;
+}
+

@@ -931,7 +931,7 @@ int ClSound_GetBgmVolume(void) {
 
 extern void *GetCourseScene3D(void);
 extern float *CObj_GetViewMatrix_Cached(void *cobj);
-extern void CObj_LoadProjMatrix(void *cobj, ClSoundVec *pos);
+extern void CObj_GetEyePosition(void *cobj, ClSoundVec *pos);
 void Fog_UpdateFromCourseScene3D(void) {
     if (GetCourseScene3D()) {
         float *m = CObj_GetViewMatrix_Cached(GetCourseScene3D());
@@ -941,7 +941,7 @@ void Fog_UpdateFromCourseScene3D(void) {
         s_listenerForward.x = m[2];
         s_listenerForward.y = m[6];
         s_listenerForward.z = m[10];
-        CObj_LoadProjMatrix(GetCourseScene3D(), &s_listenerPos.pos);
+        CObj_GetEyePosition(GetCourseScene3D(), &s_listenerPos.pos);
         s_listenerPos.pos.x += 50.0f * s_listenerForward.x;
         s_listenerPos.pos.y += 50.0f * s_listenerForward.y;
         s_listenerPos.pos.z += 50.0f * s_listenerForward.z;
