@@ -24,7 +24,7 @@
  * request, +0x30 memory empty, +0x58 operator new).
  */
 
-extern "C" unsigned int OSGetTick(void);
+extern "C" unsigned long OSGetTick(void);
 extern "C" void DebugPrintf(const char *fmt, ...);
 extern "C" void *OSAllocFromHeap(void *heap, unsigned int size);
 extern "C" void OSFreeToHeap(void *heap, void *ptr);
@@ -48,21 +48,8 @@ extern "C" const char lbl_802E9DC0[0x10] = "memory empty\n";
 extern "C" const char lbl_802E9DD0[0x18] = "memory manager no init\n";
 extern "C" const char lbl_802E9DE8[0x10] = "operator new\n";
 
-class ScopedTimer {
-public:
-    inline ScopedTimer(int slot)
-    {
-        m_slot = slot;
-        m_startTick = OSGetTick();
-    }
-
-    /* canonical definition lives at 0x8002CCD8 (FlowDispatcher_ScopedTimer.c) */
-    ~ScopedTimer();
-
-private:
-    unsigned int m_startTick;
-    int m_slot;
-};
+#define SCOPEDTIMER_OUTOFLINE_DTOR
+#include "game/types/ScopedTimer.h"
 
 extern "C" void *MemoryManager_AllocTagged(unsigned int size, char *tag)
 {

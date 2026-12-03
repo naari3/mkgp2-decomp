@@ -8,7 +8,7 @@
  * "operator new", Alloc "operator new[]".
  */
 
-extern "C" unsigned int OSGetTick(void);
+extern "C" unsigned long OSGetTick(void);
 extern "C" void DebugPrintf(const char *fmt, ...);
 extern "C" void *OSAllocFromHeap(void *heap, unsigned int size);
 extern "C" int snprintf(char *, unsigned long, const char *, ...);
@@ -23,21 +23,8 @@ extern "C" const char lbl_802E9D90[]; /* MemoryManager message pool */
 #define MM_STR_OPERATOR_NEW 0x58
 #define MM_STR_OPERATOR_NEW_ARRAY 0x68
 
-class ScopedTimer {
-public:
-    inline ScopedTimer(int slot)
-    {
-        m_slot = slot;
-        m_startTick = OSGetTick();
-    }
-
-    /* canonical definition lives at 0x8002CCD8 (FlowDispatcher_ScopedTimer.c) */
-    ~ScopedTimer();
-
-private:
-    unsigned int m_startTick;
-    int m_slot;
-};
+#define SCOPEDTIMER_OUTOFLINE_DTOR
+#include "game/types/ScopedTimer.h"
 
 extern "C" void *AllocArray(unsigned int size)
 {
