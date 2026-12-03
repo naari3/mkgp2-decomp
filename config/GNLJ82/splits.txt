@@ -5404,14 +5404,9 @@ game/ItemDisplay_GetOrCreate.c:
 	.text       start:0x8020AEA8 end:0x8020AF08
 
 game/ItemShowcase.cpp:
-	extab       start:0x800194B8 end:0x800194D0
-	extabindex  start:0x80029BA0 end:0x80029BC4
-	.text       start:0x8020AF08 end:0x8020B234
-
-game/ItemShowcase_nm1.cpp:
-	extab       start:0x800194D0 end:0x80019538
-	extabindex  start:0x80029BC4 end:0x80029BD0
-	.text       start:0x8020B234 end:0x8020B4F8
+	extab       start:0x800194B8 end:0x80019538
+	extabindex  start:0x80029BA0 end:0x80029BD0
+	.text       start:0x8020AF08 end:0x8020B4F8
 	.rodata     start:0x803C2E50 end:0x803C3504
 
 game/autodata/rodata_803C3508.c:
