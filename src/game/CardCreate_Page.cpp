@@ -5886,10 +5886,7 @@ extern unsigned char lbl_806D117D;
 extern float lbl_806D2E24;
 extern float lbl_806D2E9C;
 }
-struct DisplayContext {
-char _opaque[0xD8];
-DisplayContext();
-};
+#include "game/types/DisplayContext.h"
 #include "game/types/Sprite.h"
 struct InputState {
 virtual void vShutdown(int mode);
