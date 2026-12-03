@@ -29,10 +29,7 @@ struct CarObject {
 
 #include "game/types/clCamera.h"
 
-struct JyugemuFlag {
-    unsigned char data[0xC];
-    JyugemuFlag(clCamera *scene);
-};
+#include "game/types/JyugemuFlag.h"
 
 #include "game/types/JyugemuReverseFlag.h"
 

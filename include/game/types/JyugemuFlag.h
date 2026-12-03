@@ -8,6 +8,9 @@ struct JyugemuFlag {
     /* 0x000 */ void *model;
     /* 0x004 */ unsigned char pad_004[0x4];
     /* 0x008 */ void *kart_driver;  /* also: visible */
+#ifdef __cplusplus
+    JyugemuFlag(struct clCamera *scene); /* Jyugemu_Flag_Ctor */
+#endif
 };
 
 #endif /* GAME_TYPES_JYUGEMUFLAG_H */

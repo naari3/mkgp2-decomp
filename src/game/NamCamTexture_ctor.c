@@ -1,16 +1,20 @@
-typedef signed char s8;
-typedef int s32;
-typedef s32 M2C_UNK;
+#include "game/types/SavedGXState.h"
 
-M2C_UNK GXGetCullMode(void *);
-M2C_UNK GXGetProjectionv(void *);
-M2C_UNK GXGetViewportv(void *);
-M2C_UNK GXGetScissor(void *, void *, void *, void *);
+/* The camera texture keeps the GX state it changes, to put it back after. */
+typedef struct NamCamTexture {
+    unsigned char saved;
+    SavedGXState gx;
+} NamCamTexture;
 
-void NamCamTexture_ctor(s8 *arg0) {
-    *arg0 = 1;
-    GXGetCullMode(arg0 + 4);
-    GXGetProjectionv(arg0 + 8);
-    GXGetViewportv(arg0 + 0x24);
-    GXGetScissor(arg0 + 0x3C, arg0 + 0x40, arg0 + 0x44, arg0 + 0x48);
+void GXGetCullMode(int *mode);
+void GXGetProjectionv(float *proj);
+void GXGetViewportv(float *viewport);
+void GXGetScissor(unsigned int *left, unsigned int *top, unsigned int *width, unsigned int *height);
+
+void NamCamTexture_ctor(NamCamTexture *self) {
+    self->saved = 1;
+    GXGetCullMode(&self->gx.cullMode);
+    GXGetProjectionv(self->gx.proj);
+    GXGetViewportv(self->gx.viewport);
+    GXGetScissor(&self->gx.scissor[0], &self->gx.scissor[1], &self->gx.scissor[2], &self->gx.scissor[3]);
 }

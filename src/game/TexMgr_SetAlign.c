@@ -1,19 +1,19 @@
-typedef signed char s8;
-typedef int s32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#include "game/types/TextManager.h"
 
-void TexMgr_SetAlign(void *arg0, s32 arg1) {
-    if ((arg1 < 1) || (arg1 > 2)) {
-        M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+/* 0 left, 1 centre, 2 right; anything else is left. */
+void TexMgr_SetAlign(TextManager *text, int align) {
+    if (align < 1 || align > 2) {
+        text->align = 0;
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+    text->align = align;
 }
 
-void fn_801F8FF0(void *arg0, s32 arg1) {
-    if ((arg1 != 0) && (arg1 != 1)) {
-        M2C_FIELD(arg0, s32 *, 0x228) = 0;
+/* 1 draws at text->z (TexMgr_SetPosZ); anything else is 0. */
+void TexMgr_SetMode(TextManager *text, int mode) {
+    if (mode != 0 && mode != 1) {
+        text->mode = 0;
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0x228) = arg1;
+    text->mode = mode;
 }
