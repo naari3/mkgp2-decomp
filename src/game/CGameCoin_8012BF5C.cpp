@@ -301,10 +301,7 @@ struct CoinJObj {
     float mtx[3][4];
 };
 
-struct clNormal3D {
-    unsigned char opaque[0x5C];
-    clNormal3D(const char *path, int flags);
-};
+#include "game/types/clNormal3D.h"
 
 struct CoinAnimLeaf {
     void *value;
