@@ -2,7 +2,7 @@
 #define GAME_TYPES_TEXMGR_H
 
 /* TextManager (types/TextManager.h) under an older name, kept only for
- * PCBCheckRecv.c, whose C part declares TexMgr_Init with its own type. */
+ * PCBCheck.c, whose C part declares TexMgr_Init with its own type. */
 struct TexMgr {
     unsigned char pad0[0x18];
     int mode;

@@ -397,7 +397,7 @@ integers. Every run of bit-fields is declared per storage unit with
 rewrites direct declarations and `--check` lists them (0 now; 235 members in
 22 files were rewritten).
 
-Left open: a view made of `u8` bit-fields over a `u16`/`u32` (PCBCheckRecv.c
+Left open: a view made of `u8` bit-fields over a `u16`/`u32` (PCBCheck.c
 `union SlotFlags` member `bits`, `union PacketHead`). Each byte's bits are
 right now, but on a little-endian host the bytes themselves trade places.
 That is byte order, and stays with the port.
@@ -625,10 +625,10 @@ through include/game/types/pcb_link.h, the plain expressions by default
 
 | field | bytes | macros | used in |
 |---|---|---|---|
-| scene | header 1-2 | `PCB_HDR_SCENE(w)`, `PCB_HDR_SET_SCENE(h, v)` | PCBCheckRecv.c (13 reads), fn_801D1890.cpp, PCBCommBroadcast.c (write) |
-| wins | class 0-1 (slot 6-7) | `PCB_CLASS_SET_WINS(c, v)`, `PCB_SLOT_WINS(s, field)` | PCBCommBroadcast.c, FaceEffect.cpp |
-| track | choice 0-1 | `PCB_CHOICE_SET_TRACK(c, v)` | PCBCheckRecv.c |
-| id | flags 0-1 | `PCB_FLAGS_ID(f, view)`, `PCB_FLAGS_SET_ID(f, view, v)`, `PCB_FLAGS16_ID(h)` | PCBCheckRecv.c, PCBCheckProcess.c |
+| scene | header 1-2 | `PCB_HDR_SCENE(w)`, `PCB_HDR_SET_SCENE(h, v)` | PCBCheck.c (13 reads), fn_801D1890.cpp, PCBCheck.c (write) |
+| wins | class 0-1 (slot 6-7) | `PCB_CLASS_SET_WINS(c, v)`, `PCB_SLOT_WINS(s, field)` | PCBCheck.c, FaceEffect.cpp |
+| track | choice 0-1 | `PCB_CHOICE_SET_TRACK(c, v)` | PCBCheck.c |
+| id | flags 0-1 | `PCB_FLAGS_ID(f, view)`, `PCB_FLAGS_SET_ID(f, view, v)`, `PCB_FLAGS16_ID(h)` | PCBCheck.c |
 
 The other bit-field units wider than a byte have no byte view next to them:
 the sound slot flags in clsound/fn_801913B0.c are only read as the same word,

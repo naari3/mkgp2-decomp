@@ -16,7 +16,7 @@ typedef struct TCPConn {
 } TCPConn; /* 0x60: PCBComm_Init allocates one per peer and direction */
 
 /* The four bytes every cabinet sends first (PCBComm_BuildBroadcastSlot
- * fills them; PCBCommBroadcast.c names the same bits). */
+ * fills them; PCBCheck.c names the same bits). */
 typedef struct PcbHeadByte {
     BITFIELDS5(unsigned char active:1, unsigned char role:3, unsigned char commHost:1 /* g_isCommHost */, unsigned char flag2:1, unsigned char low:2)
 } PcbHeadByte;
@@ -35,7 +35,7 @@ typedef union PcbLinkHeader {
 } PcbLinkHeader;
 
 /* The 0x28 bytes after the header word, as PCBComm_BuildBroadcastSlot fills
- * them (PCBCommBroadcast.c's BroadcastSlot). Offsets are from the slot.
+ * them (PCBCheck.c's BroadcastSlot). Offsets are from the slot.
  * classes.half.wins crosses a byte: read it with PCB_SLOT_WINS. */
 typedef struct PcbLinkInfo {
     /* 0x04 */ struct { BITFIELDS2(unsigned char character:4 /* g_characterId */, unsigned char screen:4 /* display buffer index */) } display;
@@ -111,7 +111,7 @@ typedef struct PcbLinkSlot {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern PcbLinkSlot g_pcbLinkSlots[4]; /* one per cabinet, PCBCheckRecv.c */
+extern PcbLinkSlot g_pcbLinkSlots[4]; /* one per cabinet, PCBCheck.c */
 PcbLinkSlot *PcbSlot_GetByIndex(int index);
 #ifdef __cplusplus
 }
