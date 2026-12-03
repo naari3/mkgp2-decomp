@@ -1,9 +1,4 @@
-#include "game/types/pmf.h"
-struct CardTaskPrintJob;
-PMF_TYPE(CardTaskPrintJobIsRunning, CardTaskPrintJob, int, ());
-struct CardTaskPrintJob {
-    CardTaskPrintJobIsRunning is_running;
-};
+#include "game/types/CardTaskPrintJob.h"
 
 #pragma exceptions on
 extern "C" int CardTaskPrintJob_IsRunning_Thunk(CardTaskPrintJob *self) {
