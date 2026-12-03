@@ -51,7 +51,7 @@ extern int g_matchCount;
 extern int g_undefeatedStreak;
 extern int g_hitCount;
 extern int g_perfectCount;
-extern int RankLog_bss_806D1434;
+extern int g_opponentDefeatCount;
 extern int g_gpLossCount;
 extern int g_specificDefeatCount;
 extern int g_ghostDefeatCount;
@@ -86,7 +86,7 @@ extern unsigned char RankLog_bss_806D1449;
 extern unsigned char RankLog_InitStartRace_bss_806D144A;
 extern int g_rankLogPrevAir;
 extern int g_airStateFrames;
-extern int RankLog_bss_806D1424;
+extern int g_itemboxesHitCount;
 extern int g_rankLogPrevZone;
 extern int g_hazardPassCount;
 extern int g_rankLogStandstillFrames;
@@ -765,11 +765,11 @@ void RankLog_InitStartRace(void *self)
     g_titleRoundLong = 0;
     g_titleRoundReverse = 0;
     g_itemboxHitPending = 0;
-    RankLog_bss_806D1424 = 0;
+    g_itemboxesHitCount = 0;
     g_itemboxesHitMask = 0;
     g_currentRaceScore = 0;
     g_prevRaceScore = 0;
-    RankLog_bss_806D1434 = 0;
+    g_opponentDefeatCount = 0;
     g_perfectCount = 0;
     g_gpWinCount = 0;
     g_gpLossCount = 0;
@@ -932,7 +932,7 @@ void RankLog_OnPlayerVictory(void *self, int slot, int kind)
 void RankLog_OnOpponentDefeated(void *self, int slot, int kind)
 {
     if (IsLocalSlot(slot) == 1) {
-        RankLog_bss_806D1434++;
+        g_opponentDefeatCount++;
         if (kind == 5) {
             g_gpLossCount++;
         } else if (kind == 4) {
@@ -1228,7 +1228,7 @@ void RankLog_UpdatePerFrame(void)
         int idx = clItemboxCheck_FindWithinRadiusXZ(zones, &pos);
         if (idx >= 0 && !(g_itemboxesHitMask & (1 << idx))) {
             g_itemboxesHitMask |= 1 << idx;
-            RankLog_bss_806D1424++;
+            g_itemboxesHitCount++;
         }
         g_itemboxHitPending = 0;
     }

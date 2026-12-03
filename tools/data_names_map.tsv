@@ -6191,8 +6191,8 @@ lbl_806D13F0	g_rankLogPrevSection
 lbl_806D1404	g_titleRoundCup
 lbl_806D1408	g_titleRoundLong
 lbl_806D140C	g_titleRoundReverse
-lbl_806D1424	RankLog_bss_806D1424
-lbl_806D1434	RankLog_bss_806D1434
+lbl_806D1424	g_itemboxesHitCount
+lbl_806D1434	g_opponentDefeatCount
 lbl_806D1448	RankLog_bss_806D1448
 lbl_806D1449	RankLog_bss_806D1449
 lbl_806D144A	RankLog_InitStartRace_bss_806D144A
