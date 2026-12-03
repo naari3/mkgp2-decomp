@@ -4644,15 +4644,20 @@
     "@60": "@etb_8001CA24",
     "@61": "@eti_8002AD28"
   },
-  "src/game/ItemSelectChildSpriteCtor.cpp": {
+  "src/game/ItemSelectChildSprite.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
     "__dt__23VHolder<12clIntCounter>Fv": "dtor_801F2724",
     "__dt__25VHolder<14clFloatCounter>Fv": "dtor_801F4A80",
-    "__dt__14clFloatCounterFv": "TweenInterp_Dtor"
-  },
-  "src/game/ItemSelectChildSpriteDtor.cpp": {
-    "__dt__14clFloatCounterFv": "TweenInterp_Dtor"
+    "__dt__14clFloatCounterFv": "TweenInterp_Dtor",
+    "childScales": "global:ItemSelectChildSpriteDraw_rodata_803E5878",
+    "childCurves": "global:lbl_803E5884",
+    "childOrigins": "global:lbl_803E5C74",
+    "childEffectPositions": "global:lbl_803E5C94",
+    "childOffsets": "global:lbl_803E5CA4",
+    "childIntCounterName": "global:lbl_803E5CB4",
+    "childCounterInterfaceName": "global:lbl_803E5CC4",
+    "childFloatCounterName": "global:lbl_803E5CD8"
   },
   "src/game/objtable/ZoneTable.cpp": {
     "__nw__FUl": "Alloc",
@@ -6690,20 +6695,6 @@
     "@145": "@etb_8000D744",
     "@192": "@etb_8000D75C",
     "@246": "@etb_8000D764"
-  },
-  "src/game/ItemSelectChildSpriteDraw.cpp": {
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__dt__7ResCtrlFv": "dtor_80082960",
-    "childScales": "global:ItemSelectChildSpriteDraw_rodata_803E5878",
-    "childCurves": "global:lbl_803E5884",
-    "childOrigins": "global:lbl_803E5C74",
-    "childEffectPositions": "global:lbl_803E5C94",
-    "childOffsets": "global:lbl_803E5CA4",
-    "childIntCounterName": "global:lbl_803E5CB4",
-    "childCounterInterfaceName": "global:lbl_803E5CC4",
-    "childFloatCounterName": "global:lbl_803E5CD8",
-    "@145": "@etb_8001CBC4",
-    "@146": "@eti_8002AEB4"
   },
   "src/game/CardReward_nm1.cpp": {
     "__nwa__FUl": "AllocArray",
