@@ -636,7 +636,6 @@
     "@223": "sdata_806CF1C0_data_8048E44C",
     "__ct__12InputManagerFv": "InputManager_Init",
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__19ChallengeGoalCameraFv": "ChallengeGoalCamera_Init",
     "__ct__3HUDFi": "HUD_Init",
     "__ct__13WeatherSystemFi": "WeatherSystem_Init",
@@ -1089,7 +1088,6 @@
     "__dt__12SpriteHolderFv": "dtor_8015E8AC",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__8LObjListFPCcUc": "SceneModel_Init",
     "__ct__12ResultDriverFiiPfiii": "KartDriver_New_Full",
     "@679": "extern:lbl_806D86D0",
@@ -1453,7 +1451,6 @@
     "__ct__11PathManagerFPvP9CarObjectPvPfPfPf": "PathManager_Init",
     "__ct__14ObjCollCheckerFv": "fn_802090A8",
     "__ct__7RIRivalFP11PathManageriPv": "RivalRun_RivalInit",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__19ChallengeGoalCameraFv": "ChallengeGoalCamera_Init",
     "__ct__7RaceHudFP11PathManager": "HUD_Init",
     "__ct__13WeatherSystemFi": "WeatherSystem_Init",
@@ -1993,7 +1990,7 @@
     "__ct__8VSCameraFffiiPv": "__ct__8clShadowFffiiP8HSD_LObj",
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
     "__ct__11PathManagerFPvP9CarObjectPvPfPfPf": "PathManager_Init",
-    "__ct__7VSSceneFPv": "Scene3D_Init",
+    "__ct__7VSSceneFPv": "__ct__8clCameraFPCc",
     "__ct__6VSFlagFP7VSScene": "Jyugemu_Flag_Ctor",
     "__ct__9VSReverseFPv": "Jyugemu_ReverseFlag_Ctor",
     "__ct__14FinalLapBannerFPv": "FinalLapBanner_Init",
@@ -2007,7 +2004,6 @@
   "src/game/clFlowKart_Init.c": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__8LObjListFPCcUc": "SceneModel_Init",
     "__ct__8FKDriverFiiPfiii": "KartDriver_New_Full",
     "__ct__11TextManagerFv": "TexMgr_Init",
@@ -2908,7 +2904,6 @@
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__dt__18VHolder<8clCamera>Fv": "dtor_802020B8",
     "__dt__18VHolder<8LObjList>Fv": "dtor_8020203C",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__dt__21VHolder<10clNormal3D>Fv": "dtor_80080444",
     "__RTTI__16clMnPedalSprTask": "global:data_804EC190_data_806D0208",
     "__RTTI__17clMnPedalFontLeft": "global:lbl_806D0210",
@@ -3339,7 +3334,6 @@
   "src/game/PodiumPose.c": {
     "DrawScaled__8PoseCharFv": "PoseChar_DrawScaled",
     "Draw__8PoseCharFv": "PoseChar_Draw",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__10SceneModelFPCci": "SceneModel_Init",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "IsDone__17clCSPartsPlatformFv": "clCSPartsPlatform_IsDone",
@@ -3806,7 +3800,6 @@
   "src/game/clCGameDemoDN.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__10DemoNormalFPCci": "clNormal3D_Construct",
     "__ct__14DemoDriverBaseFiiPA4_fiii": "KartDriver_New_Full",
     "__ct__11DemoTornadoFUcP10DemoDriverffiUcf": "TornadoEffect_Ctor",
@@ -3839,7 +3832,6 @@
   "src/game/clCGameDemoYI.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__10DemoNormalFPCci": "clNormal3D_Construct",
     "__ct__14DemoDriverBaseFiiPA4_fiii": "KartDriver_New_Full",
     "__ct__11DemoTornadoFUcP10DemoDriverffiUcf": "TornadoEffect_Ctor",
@@ -3896,7 +3888,6 @@
     "__dt__3HUDFv": "HudManager_dtor",
     "__ct__12InputManagerFv": "InputManager_Init",
     "__ct__8ItemSlotFi": "fn_8023EA80",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__19ChallengeGoalCameraFv": "ChallengeGoalCamera_Init",
     "__ct__12KartMovementFRC12KartMovement": "JumpDistanceMode_CopyKartMovement",
     "__ct__3HUDFi": "HUD_Init",
@@ -4240,8 +4231,7 @@
     "@102": "lbl_804EDF58"
   },
   "src/game/ChallengeGoalCamera_Init.cpp": {
-    "__nw__FUl": "Alloc",
-    "__ct__8clCameraFPCc": "Scene3D_Init"
+    "__nw__FUl": "Alloc"
   },
   "src/game/SuikaBallObj_Init.cpp": {
     "__nw__FUl": "Alloc",
@@ -4250,7 +4240,6 @@
   "src/game/ChallengeDemoShell.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__10DemoNormalFPCci": "clNormal3D_Construct",
     "__ct__14DemoDriverBaseFiiPA4_fiii": "KartDriver_New_Full",
     "__ct__11DemoTornadoFUcP10DemoDriverffiUcf": "TornadoEffect_Ctor",
@@ -4268,7 +4257,6 @@
   "src/game/ChallengeDemoObj.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__10DemoNormalFPCci": "clNormal3D_Construct",
     "__ct__14DemoDriverBaseFiiPA4_fiii": "KartDriver_New_Full",
     "__ct__11DemoTornadoFUcP10DemoDriverffiUcf": "TornadoEffect_Ctor",
@@ -4315,7 +4303,6 @@
     "jointName": "lbl_80356108",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__10DemoNormalFPCci": "clNormal3D_Construct",
     "__ct__14DemoDriverBaseFiiPA4_fiii": "KartDriver_New_Full",
     "__ct__11DemoTornadoFUcP10DemoDriverffiUcf": "TornadoEffect_Ctor",
@@ -4331,7 +4318,6 @@
   "src/game/ChallengeDemoUra.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__10DemoNormalFPCci": "clNormal3D_Construct",
     "__ct__14DemoDriverBaseFiiPA4_fiii": "KartDriver_New_Full",
     "__ct__11DemoTornadoFUcP10DemoDriverffiUcf": "TornadoEffect_Ctor",
@@ -4519,7 +4505,6 @@
     "__dla__FPv": "MemoryManager_Free",
     "__dt__11TextManagerFv": "dtor_800869D0",
     "__dt__13NamCamTextureFv": "dtor_80080330",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__vt__11clMenuInput": "lbl_803FDF40",
     "__vt__26teSingleton<11clMenuInput>": "lbl_803FDF28",
     "__dt__26teSingleton<11clMenuInput>Fv": "SmallObj_Dtor_VtableB",
@@ -4707,7 +4692,6 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__12InputManagerFv": "InputManager_Init",
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__19ChallengeGoalCameraFv": "ChallengeGoalCamera_Init",
     "__ct__3HUDFi": "HUD_Init",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -4769,7 +4753,6 @@
     "__ct__9BossKoopaFii": "BossKoopa_Init",
     "__ct__10DefeatDemoFv": "CGameCoin_InitDefeatDemo",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "Ready__8clCameraFv": "CObj_RenderPass_Execute",
     "Render__8clCameraFv": "CObj_GlobalProjPushFrame",
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
@@ -4799,7 +4782,6 @@
   "src/game/SuikaBall_801313D0.cpp": {
     "__ct__12InputManagerFv": "InputManager_Init",
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__19ChallengeGoalCameraFv": "ChallengeGoalCamera_Init",
     "__ct__3HUDFi": "HUD_Init",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
@@ -4858,7 +4840,6 @@
   "src/game/clCGameDemoKP.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "Ready__8clCameraFv": "CObj_RenderPass_Execute",
     "Render__8clCameraFv": "CObj_GlobalProjPushFrame",
     "__ct__10DemoNormalFPCci": "clNormal3D_Construct",
@@ -5986,7 +5967,6 @@
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
     "__ct__15RankingFlowListFv": "DoublyLinkedList_Init",
     "__dt__15RankingFlowListFv": "dtor_801CDC68",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__8LObjListFPCcUc": "SceneModel_Init",
     "__dt__8LObjListFv": "LObjList_Destroy",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
@@ -6407,7 +6387,6 @@
     "__vt__13MenuSceneBase": "__vt__13clHidaka_base",
     "__ct__13MenuJointViewFii": "__ct__16clCSSceneAttractFiPv",
     "__ct__16MenuInputManagerFv": "InputManager_Init",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "DebugFlush__8clCameraFv": "CObj_DebugVizPathFlush",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
@@ -7934,7 +7913,6 @@
     "__dt__7ResCtrlFv": "dtor_80082960",
     "__ct__11TextManagerFv": "TexMgr_Init",
     "__dt__11TextManagerFv": "dtor_800869D0",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__8LObjListFPCcUc": "SceneModel_Init",
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
@@ -8307,7 +8285,6 @@
     "__ct__14EnvironmentMgrFv": "InputManager_Init",
     "__ct__9CarObjectFiifffiiiiii": "CarObject_Init",
     "__ct__11PathManagerFPvP9CarObjectPvPfPfPf": "PathManager_Init",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__11JyugemuFlagFP8clCamera": "Jyugemu_Flag_Ctor",
     "__ct__18JyugemuReverseFlagFPv": "Jyugemu_ReverseFlag_Ctor",
     "__ct__14FinalLapBannerFPv": "FinalLapBanner_Init",
@@ -8741,7 +8718,6 @@
     "@1323": "@eti_800279BC"
   },
   "src/game/CoinChallenge.cpp": {
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "Update__9clCGameYIFv": "MiniGame_CoinChallenge_Update",
     "__RTTI__7clCGame": "clCGame_RTTI_806D0400",
     "__RTTI__11clJobRunner": "clJobRunner_RTTI_806D03F8",
@@ -9481,7 +9457,6 @@
     "__ct__14EnvironmentMgrFv": "InputManager_Init",
     "__ct__9CarObjectFiifffiiiiii": "CarObject_Init",
     "__ct__11PathManagerFPvP9CarObjectPvPfPfPf": "PathManager_Init",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__11JyugemuFlagFP8clCamera": "Jyugemu_Flag_Ctor",
     "__ct__18JyugemuReverseFlagFPv": "Jyugemu_ReverseFlag_Ctor",
     "__ct__14FinalLapBannerFPv": "FinalLapBanner_Init",
@@ -9558,7 +9533,6 @@
     "__RTTI__7clCGame": "data_80412158_data_806CF2B8",
     "__ct__12InputManagerFv": "InputManager_Init",
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__19ChallengeGoalCameraFv": "ChallengeGoalCamera_Init",
     "__ct__3HUDFi": "HUD_Init",
     "__ct__12RCBananaDataFi": "BananaPositionData_Init",
@@ -9575,7 +9549,6 @@
     "@374": "@eti_8002288C"
   },
   "src/game/clCGameDemoWC/Dtor.cpp": {
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "Ready__8clCameraFv": "CObj_RenderPass_Execute",
     "Render__8clCameraFv": "CObj_GlobalProjPushFrame",
     "__ct__10DemoNormalFPCci": "clNormal3D_Construct",
@@ -9631,7 +9604,6 @@
     "@125": "sdata_806CF750_data_80490058",
     "@210": "viewerFormat",
     "__RTTI__16clSceneInterface": "data_8048FE08_data_806CF8C8",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
@@ -9925,7 +9897,7 @@
     "__ct__12InputManagerFv": "InputManager_Init",
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
     "__ct__11PathManagerFPvP9CarObjectPvPfPfPf": "PathManager_Init",
-    "__ct__8Scene163FPCc": "Scene3D_Init",
+    "__ct__8Scene163FPCc": "__ct__8clCameraFPCc",
     "__ct__7Flag163FP8clCamera": "Jyugemu_Flag_Ctor",
     "__ct__10Reverse163FPv": "Jyugemu_ReverseFlag_Ctor",
     "__ct__14FinalLapBannerFPv": "FinalLapBanner_Init",
@@ -10239,7 +10211,6 @@
     "DbgMenu_SetCallback__11create_viewFP4MenuPv": "DbgMenu_SetCallback",
     "DbgMenu_AddItem__11create_viewFP4MenuPCc": "DbgMenu_AddItem",
     "PcbLink_GetInstance__11create_viewFv": "PcbLink_GetInstance",
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "__ct__Q25view510clNormal3DFPCci": "clNormal3D_Construct",
     "__dt__Q25view510clNormal3DFv": "Object_DtorWithGXSync",
     "clMiyazaki_Create__Fv": "clMiyazaki_Create",
@@ -10527,7 +10498,6 @@
     "@45": "global:lbl_803558F4"
   },
   "src/game/CObj_GlobalProjPushFrame.c": {
-    "__ct__8clCameraFPCc": "Scene3D_Init",
     "Render__8clCameraFv": "CObj_GlobalProjPushFrame",
     "DebugFlush__8clCameraFv": "CObj_DebugVizPathFlush",
     "Ready__8clCameraFv": "CObj_RenderPass_Execute",

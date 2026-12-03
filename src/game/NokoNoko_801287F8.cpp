@@ -179,7 +179,6 @@ extern void CarObject_Init();
 extern void ChallengeGoalCamera_Init();
 extern void HUD_Init();
 extern void InputManager_Init();
-extern void Scene3D_Init();
 extern void WeatherSystem_Init();
 extern void __construct_array();
 extern void clNormal3D_Construct();
