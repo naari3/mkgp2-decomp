@@ -65,24 +65,13 @@ void KartDriver_RenderTimed(RankingDriver *, int, int);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
 void ResCtrl_Clear(ResCtrl *);
 }
-struct RankingWorld;
+#include "game/types/clCamera.h"
+#include "game/types/LObjList.h"
 extern "C" {
-void SetCourseScene3D(RankingWorld *);
-void CObj_DebugVizPathFlush(RankingWorld *);
+void SetCourseScene3D(clCamera *);
+void CObj_DebugVizPathFlush(clCamera *);
 }
 
-struct RankingWorld {
-    RankingWorld(const char *);
-    virtual ~RankingWorld();
-    virtual unsigned char Begin();
-    virtual void End();
-    char data[0x3080];
-};
-struct RankingLights {
-    char data[0x28];
-    RankingLights(const char *, int);
-    ~RankingLights();
-};
 
 #define MENUNODE_SPRITE Sprite
 #include "game/types/clMenuNode.h"
@@ -151,15 +140,15 @@ public:
     clPlayerPlate(int frames, float fromX, float toX, float panelY,
                   int position, int screen, int character, unsigned char variant,
                   int unused, const char *name, int number, const char *detail, int label,
-                  RankingWorld *scene_, RankingLights *lights_);
+                  clCamera *scene_, LObjList *lights_);
     virtual void Update();
     virtual void Draw();
     const RankingPlacement *placement;
     RankingSpriteSlot back, front, mark;
     RankingDriverSlot driver;
     float from, to, speed, time, value;
-    RankingWorld *scene;
-    RankingLights *lights;
+    clCamera *scene;
+    LObjList *lights;
     Mtx matrix;
     float y;
     short resource;
@@ -213,8 +202,8 @@ public:
     int state;
     RankingFlowList list;
     nsFlowBtPlease::clPlayerPlate *players[4];
-    RankingWorld *world;
-    RankingLights *lights;
+    clCamera *world;
+    LObjList *lights;
     int count, delay, timer;
     unsigned char phase;
 };
@@ -427,11 +416,11 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     TextRenderer_Draw(draw, &self->text2, 7);
     TextRenderer_Draw(draw, &self->text1, 7);
     SetCourseScene3D(self->scene);
-    if (self->scene->Begin()) {
+    if (self->scene->Ready()) {
         LObjList_ApplyForCObj(self->lights);
         CObj_DebugVizPathFlush(self->scene);
         KartDriver_RenderTimed(self->driver.p, 0, 1);
-        self->scene->End();
+        self->scene->Render();
         SetCourseScene3D(0);
     }
     ResCtrl ctrl;
@@ -482,7 +471,7 @@ inline void nsFlowBtPlease::clPlayerPlate::Update() {
 
 nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX, float panelY,
         int position, int screen, int character, unsigned char variant, int unused,
-        const char *name, int number, const char *detail, int label, RankingWorld *scene_, RankingLights *lights_)
+        const char *name, int number, const char *detail, int label, clCamera *scene_, LObjList *lights_)
     : nsMenuUtil::clMenuNode(0, frames),
       placement(&rankingPlacements[position]),
       back(new Sprite(0x1E1, 1, 0)), front(new Sprite(0x1E0, 1, 0)),
@@ -582,8 +571,8 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
 }
 
 clFlowBtPlease::clFlowBtPlease() {
-    world = new RankingWorld("cone.dat");
-    lights = new RankingLights("cone.dat", 0);
+    world = new clCamera("cone.dat");
+    lights = new LObjList("cone.dat", 0);
     count = 0;
     delay = 300;
     timer = 0;

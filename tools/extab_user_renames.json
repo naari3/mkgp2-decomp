@@ -6256,7 +6256,7 @@
     "__dt__15OwnPtr<6Sprite>Fv": "dtor_8015E8AC"
   },
   "src/game/clFlowBtPlease.cpp": {
-    "__ct__Q214nsFlowBtPlease13clPlayerPlateFifffiiiUciPCciPCciP12RankingWorldP13RankingLights": "clPlayerPlate_ctor",
+    "__ct__Q214nsFlowBtPlease13clPlayerPlateFifffiiiUciPCciPCciP8clCameraP8LObjList": "clPlayerPlate_ctor",
     "__ct__9FadeTrackFv": "RankingTween_ctor",
     "__RTTI__13clFlowProcess": "ranking_display_data_806CFE78",
     "__RTTI__Q210nsMenuUtil10clMenuNode": "global:lbl_806CFE88",
@@ -6264,9 +6264,9 @@
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
     "__ct__15RankingFlowListFv": "DoublyLinkedList_Init",
     "__dt__15RankingFlowListFv": "dtor_801CDC68",
-    "__ct__12RankingWorldFPCc": "Scene3D_Init",
-    "__ct__13RankingLightsFPCci": "SceneModel_Init",
-    "__dt__13RankingLightsFv": "LObjList_Destroy",
+    "__ct__8clCameraFPCc": "Scene3D_Init",
+    "__ct__8LObjListFPCcUc": "SceneModel_Init",
+    "__dt__8LObjListFv": "LObjList_Destroy",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__ct__13RankingDriverFiiPA4_fiii": "KartDriver_New_Full",
