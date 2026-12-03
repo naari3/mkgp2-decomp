@@ -7679,11 +7679,11 @@
     "__RTTI__16clSceneInterface": "lbl_806D0888",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "@91": "lbl_803EF870",
-    "@92": "lbl_803EF884",
-    "@93": "sdata_806D0728_data_804EEB00",
-    "@129": "@eti_8002B34C",
-    "@157": "@eti_8002B358"
+    "@110": "lbl_803EF870",
+    "@111": "lbl_803EF884",
+    "@112": "sdata_806D0728_data_804EEB00",
+    "@148": "@eti_8002B34C",
+    "@176": "@eti_8002B358"
   },
   "src/game/CupTile_StateChange.cpp": {
     "__ct__10TileSpriteFiii": "Sprite_InitWithAnim",
@@ -7899,6 +7899,9 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__16clSceneInterface": "data_804EEC98_data_806D08D0",
     "__RTTI__17clResultInterface": "data_804EEC98_data_806D08D8",
+    "DrawScenes__14clCardErrCheckFv": "clMnCardT0Interface_DrawOwner",
+    "HasEjectTask__14clCardErrCheckFv": "FlowSceneHost_HasEjectTask",
+    "UpdateScenes__14clCardErrCheckFv": "FlowSceneHost_UpdateScenes",
     "__ct__15ResultListOwnerFv": "__ct__14clCardErrCheckFv",
     "__dt__15ResultListOwnerFv": "__dt__14clCardErrCheckFv",
     "@80": "global:lbl_803EF908",
@@ -7931,11 +7934,11 @@
   "src/game/HudResultFlow.cpp": {
     "__RTTI__16clSceneInterface": "lbl_806D08A0",
     "__RTTI__17clResultInterface": "data_804EEB88_data_806D08A8",
-    "@67": "global:lbl_803EF8A8",
-    "@68": "global:lbl_803EF8BC",
-    "@69": "global:sdata_806D0728_data_804EEB88",
-    "@90": "@eti_8002B388",
-    "@114": "@eti_8002B394",
+    "@86": "global:lbl_803EF8A8",
+    "@87": "global:lbl_803EF8BC",
+    "@88": "global:sdata_806D0728_data_804EEB88",
+    "@109": "@eti_8002B388",
+    "@133": "@eti_8002B394",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -7944,11 +7947,11 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__16clSceneInterface": "lbl_806D08B8",
     "__RTTI__17clResultInterface": "data_804EEC10_data_806D08C0",
-    "@56": "global:lbl_803EF8E0",
-    "@57": "global:lbl_803EF8F4",
-    "@58": "global:sdata_806D0728_data_804EEC10",
-    "@77": "@eti_8002B3C4",
-    "@98": "@eti_8002B3D0"
+    "@75": "global:lbl_803EF8E0",
+    "@76": "global:lbl_803EF8F4",
+    "@77": "global:sdata_806D0728_data_804EEC10",
+    "@96": "@eti_8002B3C4",
+    "@117": "@eti_8002B3D0"
   },
   "src/game/ConfettiField.c": {
     "Draw__13ConfettiFieldFv": "ConfettiField_Draw",
