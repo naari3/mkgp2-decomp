@@ -46,7 +46,7 @@ extern "C" {
 extern unsigned char lbl_805DF3D0[0x98];
 extern float lbl_806D5D20, lbl_806D5D24, lbl_806D5D28, lbl_806D5D2C;
 extern float lbl_806D5D30, lbl_806D5D50, lbl_806D5D88, lbl_806D5D8C;
-void fn_800D748C(GabyouDispatchView *);
+void ItemObject_NullTick(GabyouDispatchView *);
 GabyouDispatchView *ItemObject_AllocFromPool(void (*)(GabyouDispatchView *));
 GabyouDispatchView *DrawEffect_SpawnDirect(void (*)(GabyouDispatchView *));
 void Effect_TwoChild_Res3C_3D_Init(GabyouDispatchView *);
@@ -128,7 +128,7 @@ void GabyouItem_Dispatch_2Eto31(GabyouDispatchView *item)
         case 0x2E:
         case 0x2F:
             for (int i = 0; i < 2; ++i) {
-                context->children[i] = ItemObject_AllocFromPool(fn_800D748C);
+                context->children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
                 if (context->children[i]) {
                     SpriteSlot_InitNonLoop(context->children[i]->sprite, 0x31);
                     SpriteSlot_SetMatrixSourceEnabled_WithReseed(context->children[i]->sprite, 1);
@@ -137,7 +137,7 @@ void GabyouItem_Dispatch_2Eto31(GabyouDispatchView *item)
             }
             break;
         case 0x30:
-            context->children[0] = ItemObject_AllocFromPool(fn_800D748C);
+            context->children[0] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (context->children[0]) {
                 SpriteSlot_InitNonLoop(context->children[0]->sprite, 0x35);
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(context->children[0]->sprite, 1);

@@ -3756,7 +3756,7 @@ game/Mtx_Copy.c:
 	extabindex  start:0x8002372C end:0x80023738
 	.text       start:0x800D4148 end:0x800D4174
 
-game/fn_800D4174.c:
+game/Mtx44_GetZAxisScale.c:
 	extab       start:0x8000B11C end:0x8000B124
 	extabindex  start:0x80023738 end:0x80023744
 	.text       start:0x800D4174 end:0x800D44E0
@@ -3974,7 +3974,7 @@ game/SpriteSlot_InitNonLoop.c:
 	extabindex  start:0x8002396C end:0x80023978
 	.text       start:0x800D7308 end:0x800D748C
 
-game/fn_800D748C.c:
+game/ItemObject_NullTick.c:
 	.text       start:0x800D748C end:0x800D7490
 
 game/ItemAlias.c:

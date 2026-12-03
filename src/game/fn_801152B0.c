@@ -36,7 +36,7 @@ AnimEntry lbl_80421EE8[7] = {
 #pragma force_active reset
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void fn_800D748C(ItemObject *self);
+extern void ItemObject_NullTick(ItemObject *self);
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void *AnimStatePool_Alloc(void *pool);
 extern void AnimStatePool_Free(void *p);
@@ -62,7 +62,7 @@ void fn_801152B0(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, (unsigned char)lbl_806CF400);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->sprite.flags = 4;
-        sub->child = ItemObject_AllocFromPool(fn_800D748C);
+        sub->child = ItemObject_AllocFromPool(ItemObject_NullTick);
         if (sub->child) {
             SpriteSlot_InitNonLoop(&sub->child->sprite, (unsigned char)lbl_806CF420);
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&sub->child->sprite, 1);

@@ -40,35 +40,7 @@ extern unsigned char g_namCamFlag;
 #include "game/types/PlayerData.h"
 extern "C" PlayerData g_playerData;
 
-struct ResCtrl {
-    int resId;
-    int field4, mode, pad_c;
-    unsigned char flag, pad11[3];
-    float x, y, z, width, height, field28, scaleX, scaleY;
-    unsigned int colors[4];
-    bool flipX;
-    bool flipY;
-    char pad46[2];
-    int tail[4];
-    ResCtrl();
-    ~ResCtrl() {}
-    void Show(float px, float py, float pz) {
-        flag = 1;
-        x = px;
-        y = py;
-        z = pz;
-    }
-    void SetScale(float s) {
-        scaleX = s;
-        scaleY = s;
-    }
-    void SetColor(unsigned int c) {
-        colors[0] = c;
-        colors[1] = c;
-        colors[2] = c;
-        colors[3] = c;
-    }
-};
+#include "game/types/ResCtrl.h"
 
 extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *r, int prio);
@@ -105,26 +77,7 @@ struct KartRender {
 
 extern "C" int fn_8023D1B4(KartRender *kart);
 
-struct Sprite {
-    int id;
-    int prio;
-    int i8;
-    float x, y;
-    float sx, sy;
-    float f1C;
-    float alpha;
-    char pad24[0xC];
-    Sprite(int id, int flag, float x, float y, float sx, float sy, float t, float a);
-    void SetPos(float px, float py) {
-        x = px;
-        y = py;
-    }
-    void SetScale(float px, float py) {
-        sx = px;
-        sy = py;
-    }
-    ~Sprite();
-};
+#include "game/types/Sprite.h"
 
 extern "C" {
 unsigned char SpriteAnim_IsPlaying(Sprite *s);
@@ -545,8 +498,8 @@ clFaceEffect::clFaceEffect(KartRender *k, int p) {
     Object_SetJObjScaleXYZ(model, 0.05f, 0.05f, 0.05f);
     sprL = new Sprite(100, 0, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     sprR = new Sprite(100, 0, 0.0f, 0.0f, -1.0f, 1.0f, 0.0f, 1.0f);
-    sprL->prio = prio;
-    sprR->prio = prio;
+    sprL->layer = prio;
+    sprR->layer = prio;
 }
 
 clFaceEffect::~clFaceEffect() {

@@ -13,7 +13,7 @@ extern void SpriteSlot_SetTranslateDxDy(void *slot, float dx, float dy);
 extern void Vec3_Scale(float k, void *dst, void *src);
 extern double sin(double);
 
-extern void fn_800D748C(void);
+extern void ItemObject_NullTick(void);
 
 /* Thrown tornado. Three funnel sprites follow its flight, spin and fade. */
 #pragma exceptions on
@@ -76,7 +76,7 @@ void Tornado_FlightTick(ItemObject *self)
         sub->common.rollSeCh = -1;
 
         for (i = 0; i < 3; i++) {
-            sub->children[i] = ItemObject_AllocFromPool(fn_800D748C);
+            sub->children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (sub->children[i] != 0) {
                 SpriteSlot_InitNonLoop(&sub->children[i]->sprite, 0x50);
                 if (i == 0) {

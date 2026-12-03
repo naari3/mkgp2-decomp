@@ -768,7 +768,7 @@ config.libs = [
             Object(Matching, "game/fn_802300C8.c"),
             Object(Matching, "game/fn_801DC510.c"),
             Object(Matching, "game/clCSPartsYNWindow.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"], mw_version="GC/2.6"),
-            Object(Matching, "game/fn_800D748C.c"),
+            Object(Matching, "game/ItemObject_NullTick.c"),
             Object(Matching, "game/ItemSpawner_TimedRemapAndSpawn.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ISESlot_TickIfActiveNotBattle6.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/BananaPositionData_Init.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
@@ -973,7 +973,7 @@ config.libs = [
             Object(Matching, "game/Vec3_HorizontalDistance.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Vec3_DistanceSqrt.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Mtx44_TransformVec3.c"),  #g2
-            Object(Matching, "game/fn_800D4174.c", extra_cflags=["-Cpp_exceptions on"], mw_version="GC/1.3"),
+            Object(Matching, "game/Mtx44_GetZAxisScale.c", extra_cflags=["-Cpp_exceptions on"], mw_version="GC/1.3"),
             Object(Matching, "game/Mtx44_FromEulerXYZTrans.c", extra_cflags=["-Cpp_exceptions on"], mw_version="GC/2.0"),
             Object(Matching, "game/BuildOrientationFromYaw.c"),  #g2
             Object(Matching, "game/Mtx44_GetTranslation_RowMajor.c"),  #g2

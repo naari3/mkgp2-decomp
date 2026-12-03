@@ -36,7 +36,7 @@ extern void StarItem_Tick(struct ItemObject *);
 extern void TaruItem_Dispatch_25(struct ItemObject *);
 extern void TornadoItem_HoldTick(struct ItemObject *);
 extern void TornadoLaunch_Tick(struct ItemObject *);
-extern void fn_800D748C(struct ItemObject *);
+extern void ItemObject_NullTick(struct ItemObject *);
 extern void fn_80100828(struct ItemObject *);
 extern void fn_80102DE0(struct ItemObject *);
 extern void fn_8010376C(struct ItemObject *);
@@ -383,7 +383,7 @@ ItemClassRow g_itemClassTable[278] = {
     { fn_80112DDC, 1, 2, 0, 0, -1, { 0, 0, 0 }, lbl_8032D9A0, 0, { 0, 0, 0 } },
     { fn_80119234, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A70, 0, { 0, 0, 0 } },
     { fn_80119D44, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D9AC, 2, { 0, 0, 0 } },
-    { fn_800D748C, 0, 1, 0, 0, 0, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
+    { ItemObject_NullTick, 0, 1, 0, 0, 0, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { fn_801152B0, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A78, 0, { 0, 0, 0 } },
     { fn_80114400, 0, 0, 0, 0, 0, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { 0, 0, -1, 0, 255, -1, { 0, 0, 0 }, lbl_8032D9BC, 0, { 0, 0, 0 } },
