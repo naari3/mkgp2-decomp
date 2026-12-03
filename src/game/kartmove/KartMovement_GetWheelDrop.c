@@ -1,22 +1,11 @@
-typedef struct Ref {
-    unsigned char pad[0x88];
-    float a;
-    float b;
-} Ref;
+#include "game/KartMovement.h"
 
-typedef struct Obj {
-    void *vt;
-    Ref *ref;
-    unsigned char pad[0x288 - 8];
-    float vals[4];
-} Obj;
-
-float KartMovement_GetWheelDrop(Obj *o, int i) {
-    Ref *r = o->ref;
-    float v = o->vals[i];
-    float d = v - r->b;
+float KartMovement_GetWheelDrop(KartMovement *o, int i) {
+    KartMoveParams *r = o->config;
+    float v = o->wheelValues[i];
+    float d = v - r->rearWheelRadius;
     if (i < 2) {
-        d = v - r->a;
+        d = v - r->frontWheelRadius;
     }
     return d;
 }
