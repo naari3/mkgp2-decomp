@@ -180,7 +180,6 @@ extern void ChallengeGoalCamera_Init();
 extern void GameMode_BaseInit();
 extern void HUD_Init();
 extern void InputManager_Init();
-extern void LakituStart_Init();
 extern void MapWaterEffect_Init();
 extern void Scene3D_Init();
 extern void WeatherSystem_Init();

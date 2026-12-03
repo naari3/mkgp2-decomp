@@ -30,10 +30,7 @@ struct CarObject {
 
 #include "game/types/PathManager.h"
 
-struct LakituStart {
-    unsigned char data[0x58];
-    LakituStart(const char *name, int slot, float x, float y, float z);
-};
+#include "game/types/LakituStart.h"
 
 #include "game/types/clCamera.h"
 
