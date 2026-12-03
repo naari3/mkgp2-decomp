@@ -16,7 +16,7 @@ typedef struct {
  unsigned char hit, damp; unsigned short unused;
  float inner, outer, restitution, gravity, air_drag, ground_drag;
 } SuikaBallPhysics;
-typedef struct { Vec v[4]; } BallProbes;
+#include "game/types/BallProbes.h"
 extern const BallProbes SuikaBallObj_UpdatePhysics_rodata_80355918, SuikaBallObj_UpdatePhysics_rodata_80355948;
 extern void Vec3_Subtract(const Vec *, const Vec *, Vec *);
 extern float Vec3_Magnitude(const Vec *);
