@@ -225,21 +225,7 @@ struct CarObject {
     virtual void Destroy(int flag);
 };
 
-struct HsdClass {
-    unsigned char pad0[0x30];
-    void (*release)(void *obj);
-    void (*destroy)(void *obj);
-};
-
-struct HsdObj {
-    HsdClass *klass;
-    unsigned short pad4;
-};
-
-struct HsdRefObj {
-    HsdClass *klass;
-    unsigned short ref;
-};
+#include "game/types/HsdRefObj.h"
 
 extern "C" {
 #ifdef __MWERKS__

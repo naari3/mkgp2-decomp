@@ -27,14 +27,8 @@ struct Destroyable {
     virtual void Destroy(int flag);
 };
 
-struct HsdClass {
-    unsigned char pad0[0x30];
-    void (*release)(void *obj);
-    void (*destroy)(void *obj);
-};
 
-#include "game/types/HsdRefObj.h"
-struct HSD_LObj : HsdRefObj {};
+#include "game/types/HSD_LObj.h"
 
 #include "game/types/Quat.h"
 

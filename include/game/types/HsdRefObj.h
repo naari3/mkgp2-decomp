@@ -1,7 +1,13 @@
 #ifndef GAME_TYPES_HSDREFOBJ_H
 #define GAME_TYPES_HSDREFOBJ_H
 
-struct HsdClass;
+/* The class info of a sysdolphin object: release and destroy are the
+ * slots HSD_OBJ_UNREF calls once the reference count runs out. */
+struct HsdClass {
+    unsigned char pad0[0x30];
+    void (*release)(void *obj);
+    void (*destroy)(void *obj);
+};
 
 /* Merged from 2 per-TU views by tools/struct_merge.py: members are
  * the ones some TU accesses; the size is the largest any view declared. */
