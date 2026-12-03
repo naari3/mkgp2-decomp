@@ -50,9 +50,9 @@ extern "C" void KartMovement_UpdateGroundContact(MovementInit *k) {
             slipB = slipB + slip;
             k->mueScale = lbl_806D9704 * slipB;
             if (k->spdScale > traction) {
-                k->v17c.x *= lbl_806D9728;
-                k->v17c.y *= lbl_806D9728;
-                k->v17c.z *= lbl_806D9728;
+                k->velocity.x *= lbl_806D9728;
+                k->velocity.y *= lbl_806D9728;
+                k->velocity.z *= lbl_806D9728;
             }
             k->spdScale = traction;
         }
