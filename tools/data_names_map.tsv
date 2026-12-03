@@ -4210,7 +4210,7 @@ lbl_8040B90C	g_courseParamTable
 lbl_8040DE94	g_taDemoCameraBookends
 lbl_8040E1C4	g_debugDaytimeLabels
 lbl_8040E450	g_nameDelimiterPairs
-lbl_8040E4B0	NameCheck_ScanBannedWords_data_8040E4B0
+lbl_8040E4B0	g_bannedNameWords
 lbl_8040E4C4	sdata_806CEFE0_data_8040E4C4
 lbl_8040E4D0	SetCourseParams_data_8040E4D0
 lbl_8040E4DC	SetCourseParams_data_8040E4DC

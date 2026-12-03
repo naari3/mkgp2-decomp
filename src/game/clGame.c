@@ -9428,7 +9428,7 @@ NameDelimiterPair g_nameDelimiterPairs[12] = {
     { (char *)lbl_806D4714, (char *)lbl_806D471C },
     { (char *)lbl_806D4720, (char *)lbl_806D4728 }
 };
-char *NameCheck_ScanBannedWords_data_8040E4B0[5] = {
+char *g_bannedNameWords[5] = {
     (char *)lbl_806D472C,
     (char *)lbl_806D4730,
     (char *)lbl_806D4734,
@@ -9650,7 +9650,7 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
                     NameCode *p; int j;
                     for (p = open + 1; *p != *close; p++) {
                         for (j = 0; (unsigned int)j < 5; j++) {
-                            if (NAMECODE_STRNCMP(p, NameCheck_ScanBannedWords_data_8040E4B0[j], 2) == 0) return 1;
+                            if (NAMECODE_STRNCMP(p, g_bannedNameWords[j], 2) == 0) return 1;
                         }
                     }
                 }
