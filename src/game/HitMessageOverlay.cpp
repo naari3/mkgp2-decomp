@@ -49,7 +49,7 @@ extern const LineTable HitMessageOverlay_Show_rodata_80328BD0 = {
     { 11008, 11009, 11010, 11011 }
 };
 
-unsigned char lbl_806CF270 = 1;
+unsigned char g_hitMessageEnabled = 1;
 int g_hitMessageRes = -1;
 int g_hitMessageLineRes = -1;
 
@@ -105,7 +105,7 @@ extern "C" int HitMessageOverlay_Init(void)
     if (g_hitMessageActive == 1) {
         return 0;
     }
-    lbl_806CF270 = 1;
+    g_hitMessageEnabled = 1;
     g_hitMessageActive = 1;
     g_hitMessageRes = -1;
     g_hitMessageLineRes = -1;
@@ -154,7 +154,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
     ResCtrl c;
     float off;
 
-    if (!lbl_806CF270) {
+    if (!g_hitMessageEnabled) {
         return 0;
     }
     if (!g_hitMessageActive) {

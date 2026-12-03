@@ -618,7 +618,7 @@ extern float g_bestLapTime;
 extern float g_totalRaceTime;
 extern unsigned char g_finalLapBannerShown;
 extern int g_raceResultCode;
-extern unsigned char lbl_806CF270;
+extern unsigned char g_hitMessageEnabled;
 extern int VSMode_FrameUpdate_bss_806D12EC;
 extern int VSMode_FrameUpdate_bss_806D1300;
 extern unsigned char g_lakituStartAnimDone;
@@ -1244,7 +1244,7 @@ int clGameBattle::Update()
             if (g_finalLapCoinJumpEnabled == 1) {
                 CoinJumpFlasher_Toggle(GetPlayerCarObject());
             }
-            lbl_806CF270 = 0;
+            g_hitMessageEnabled = 0;
             KartItem_OnFallOffOrDeath(g_carObjects[g_vsMyPcb]);
             CoinJumpFlasher_SetArmed(g_carObjects[g_vsMyPcb], 0);
             ItemSelect_Reset(g_itemSelects[g_vsMyPcb], 0);
