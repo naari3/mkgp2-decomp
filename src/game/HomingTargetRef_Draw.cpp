@@ -20,7 +20,7 @@
 
 extern "C" {
 extern const SlotDesc Scene_80172844_rodata_8036E8D4[4];
-extern SharedEffect *lbl_806D15E0;
+extern SharedEffect *g_homingSharedEffect;
 void GX_EndDraw(int);
 void GX_BeginDraw(void);
 float ClampFloat(float, float, float);
@@ -89,7 +89,7 @@ void HomingTargetRef_Draw(SharedRef *self) {
     if (self->pos.z > 0.0f) {
         return;
     }
-    fx = lbl_806D15E0;
+    fx = g_homingSharedEffect;
     if (fx == 0) {
         return;
     }
