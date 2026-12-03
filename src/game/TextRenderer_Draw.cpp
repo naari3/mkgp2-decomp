@@ -86,8 +86,3 @@ extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
     }
 }
 
-#ifdef __MWERKS__
-/* fakematch (MWCC): the weak ResCtrl destructor gets no exception table here.
- * natural: leave exception handling enabled for the drawing function. */
-#pragma exceptions off
-#endif
