@@ -37,7 +37,7 @@ s32 acConnect(s32 s, const void* addr, s32 len) {
     memcpy(buf, addr, len);
     Net_DevWrite(Buf, k->bufAddr + State.bufOff, 0x40);
     k->cmd = 4;
-    k->id = fn_80290400(8, s, State.devBase + off, len);
+    k->id = NetSock_ConnectRequest(8, s, State.devBase + off, len);
     if (k->id == 0) {
         k->result = -2;
         OSWaitSemaphore(sem);

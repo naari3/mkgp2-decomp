@@ -7,9 +7,9 @@ s32 acPollResponse(s32 s) {
 
     if (k->id != 0) {
         if (k->cmd == 5) {
-            r = fn_802901F8(k->id);
+            r = NetSock_PollReplyRaw(k->id);
         } else {
-            r = fn_8028F69C(k->id);
+            r = NetSock_PollReply(k->id);
         }
         if (r != -5) {
             sem = &State.sem;

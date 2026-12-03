@@ -38,7 +38,7 @@ s32 acBind(s32 s, const void* addr, s32 len) {
     memcpy(buf, addr, len);
     Net_DevWrite(Buf, k->bufAddr + State.bufOff, 0x40);
     k->cmd = 2;
-    k->result = fn_80290644(s, State.devBase + off, len);
+    k->result = NetSock_Bind(s, State.devBase + off, len);
     OSWaitSemaphore(sem);
     k->ready = 1;
     OSSignalSemaphore(sem);
@@ -94,7 +94,7 @@ static inline s32 Accept(s32 s, void* addr, u32* len, u32* lenOut, u32* addrOut)
     k->lenOff = *lenOut;
     k->len = len;
     k->cmd = 1;
-    k->id = fn_80290810(8, s, State.devBase + *addrOut, State.devBase + *lenOut);
+    k->id = NetSock_AcceptRequest(8, s, State.devBase + *addrOut, State.devBase + *lenOut);
     if (k->id == 0) {
         k->result = -2;
         OSWaitSemaphore(sem);

@@ -15,7 +15,7 @@ s32 acListen(s32 s, s32 backlog) {
     memset(&k->addrOff, 0, 0x10);
     OSSignalSemaphore(sem);
     k->cmd = 8;
-    k->result = fn_8028FEB8(s, backlog);
+    k->result = NetSock_Listen(s, backlog);
     OSWaitSemaphore(sem);
     k->ready = 1;
     OSSignalSemaphore(sem);
