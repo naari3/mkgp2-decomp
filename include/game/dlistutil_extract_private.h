@@ -5,7 +5,8 @@
 #include <sysdolphin/baselib/jobj.h>
 
 /* dolphin/mtx.h pulls in libc headers unavailable to this game flag recipe. */
-typedef struct DListVec { float x, y, z; } Vec;
+#include "game/types/DListVec.h"
+typedef DListVec Vec;
 typedef float (*MtxPtr)[4];
 extern void PSMTXMultVec(MtxPtr, const Vec *, Vec *);
 

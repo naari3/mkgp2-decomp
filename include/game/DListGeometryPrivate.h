@@ -5,7 +5,7 @@
 
 typedef struct DListJObjMatrix { char pad[0x44]; float mtx[3][4]; } DListJObjMatrix;
 
-typedef struct DListVec { float x, y, z; } DListVec;
+#include "game/types/DListVec.h"
 typedef struct DListFace { DListVec v[4]; int count; } DListFace;
 typedef struct DListVtxDesc {
     int attr, type, count, format;
