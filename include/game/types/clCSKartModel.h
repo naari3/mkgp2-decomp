@@ -8,16 +8,16 @@
  */
 #include "game/types/clCSModelInterface.h"
 
-struct KPNormal3D;
+struct clNormal3D;
 struct HSD_JObj;
 
 struct clCSKartModel : clCSModelInterface {
-    KPNormal3D *kart;
-    KPNormal3D *obj8;
-    KPNormal3D *driver;
-    KPNormal3D *obj10;
-    KPNormal3D *anims14[4];
-    KPNormal3D *obj24;
+    clNormal3D *kart;
+    clNormal3D *obj8;
+    clNormal3D *driver;
+    clNormal3D *obj10;
+    clNormal3D *anims14[4];
+    clNormal3D *obj24;
     HSD_JObj *jobj28;
     HSD_JObj *jobj2C;
     HSD_JObj *jobj30;
