@@ -1,0 +1,55 @@
+#ifndef GAME_TYPES_TESTPAGE_H
+#define GAME_TYPES_TESTPAGE_H
+
+/* The operator test menu (clTestMode, 0x28C bytes) as its page handlers see
+ * it: UI_PageDispatcher calls Page(self, phase, -1) with the same object for
+ * every page (phase 0 enters, 1 handles input, 2 draws), and each page keeps
+ * its own state in the fields after 0x20. */
+
+struct CardCreateState;
+
+/* One step of a card reader/writer sequence; returns 1 when done. */
+typedef unsigned char (*CardRWStepFn)(void);
+
+/* Menu text table entry, in 14x24 character cells; ends at text == 0. */
+typedef struct MenuItem {
+    int x;
+    int y;
+    const char *text;
+} MenuItem;
+
+typedef struct TestPage {
+    void *vtbl; /* 0x00 */
+    int isJapanese; /* 0x04 */
+    int blink; /* 0x08 frames left of the selection blink */
+    int ticks; /* 0x0C */
+    int next; /* 0x10 page to switch to */
+    int pageCursor; /* 0x14 */
+    int cursor; /* 0x18 */
+    int sub; /* 0x1C */
+    int timer; /* 0x20 */
+    unsigned char pad24[0x4];
+    int coins; /* 0x28 */
+    int step; /* 0x2C */
+    int initError; /* 0x30 */
+    int variant; /* 0x34 */
+    int state; /* 0x38 */
+    int flash; /* 0x3C */
+    unsigned int lastCoin; /* 0x40 */
+    int steer; /* 0x44 */
+    int brake; /* 0x48 */
+    int accel; /* 0x4C */
+    unsigned char pad50[0xB];
+    unsigned char failed; /* 0x5B */
+    unsigned char ready; /* 0x5C */
+    unsigned char pad5D[0x213];
+    void *text; /* 0x270 */
+    void *data; /* 0x274 */
+    void *lampTester; /* 0x278 */
+    CardRWStepFn tick; /* 0x27C */
+    struct CardCreateState *createState; /* 0x280 */
+    int error; /* 0x284 */
+    int status; /* 0x288 */
+} TestPage;
+
+#endif /* GAME_TYPES_TESTPAGE_H */
