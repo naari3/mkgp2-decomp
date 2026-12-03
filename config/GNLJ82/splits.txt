@@ -2519,25 +2519,10 @@ game/autodata/rodata_8032EEAC.c:
 game/autodata/rodata_8032F548.c:
 	.rodata     start:0x8032F548 end:0x8032F598
 
-game/BananaTriple_StuckOnDriverTick.c:
-	extab       start:0x8000B5A4 end:0x8000B5AC
-	extabindex  start:0x80023D8C end:0x80023D98
-	.text       start:0x800E8818 end:0x800E8ACC
-
-game/BananaTriple_OnImpactTick.c:
-	extab       start:0x8000B5AC end:0x8000B5B4
-	extabindex  start:0x80023D98 end:0x80023DA4
-	.text       start:0x800E8ACC end:0x800E8CAC
-
-game/BananaTriple_Tick_HeldAndHoming.c:
-	extab       start:0x8000B5B4 end:0x8000B5BC
-	extabindex  start:0x80023DA4 end:0x80023DB0
-	.text       start:0x800E8CAC end:0x800E9934
-
-game/BananaTriple_Dispatch.c:
-	extab       start:0x8000B5BC end:0x8000B5C4
-	extabindex  start:0x80023DB0 end:0x80023DBC
-	.text       start:0x800E9934 end:0x800E9E94
+game/BananaTriple.c:
+	extab       start:0x8000B5A4 end:0x8000B5C4
+	extabindex  start:0x80023D8C end:0x80023DBC
+	.text       start:0x800E8818 end:0x800E9E94
 	.data       start:0x80421570 end:0x80421598
 
 game/TaruItem.c:

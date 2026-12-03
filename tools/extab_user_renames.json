@@ -1282,19 +1282,13 @@
     "extab_OnchiSpeaker_State2_Flight": "@etb_8000B62C",
     "extabindex_OnchiSpeaker_State2_Flight": "@eti_80023E58"
   },
-  "src/game/BananaTriple_StuckOnDriverTick.c": {
+  "src/game/BananaTriple.c": {
     "extab_BananaTriple_StuckOnDriverTick_32to36": "@etb_8000B5A4",
-    "extabindex_BananaTriple_StuckOnDriverTick_32to36": "@eti_80023D8C"
-  },
-  "src/game/BananaTriple_OnImpactTick.c": {
+    "extabindex_BananaTriple_StuckOnDriverTick_32to36": "@eti_80023D8C",
     "extab_BananaTriple_OnImpactTick_32to36": "@etb_8000B5AC",
-    "extabindex_BananaTriple_OnImpactTick_32to36": "@eti_80023D98"
-  },
-  "src/game/BananaTriple_Tick_HeldAndHoming.c": {
+    "extabindex_BananaTriple_OnImpactTick_32to36": "@eti_80023D98",
     "extab_BananaTriple_Tick_HeldAndHoming_32to36": "@etb_8000B5B4",
-    "extabindex_BananaTriple_Tick_HeldAndHoming_32to36": "@eti_80023DA4"
-  },
-  "src/game/BananaTriple_Dispatch.c": {
+    "extabindex_BananaTriple_Tick_HeldAndHoming_32to36": "@eti_80023DA4",
     "extab_BananaTriple_Dispatch_32to36": "@etb_8000B5BC",
     "extabindex_BananaTriple_Dispatch_32to36": "@eti_80023DB0"
   },
