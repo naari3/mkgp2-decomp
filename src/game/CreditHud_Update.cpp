@@ -12,7 +12,7 @@ extern const float lbl_806DAF30;
 unsigned int CreditMgr_PollAcceptor(void);
 int CreditMgr_GetCoinCount(int slot, int mode);
 int CreditMgr_GetCoinsPerCredit(int mode);
-void Sprite_AdvanceAnim(AnimSprite *s, float step);
+void Sprite_AdvanceAnim(Sprite *s, float step);
 }
 
 void CreditHud::Update() {

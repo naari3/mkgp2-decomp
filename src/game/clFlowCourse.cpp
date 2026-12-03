@@ -916,7 +916,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
     case 1: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) row->sprite = new AnimSprite(animations[1].resource,0,0);
+        if (!row->sprite) row->sprite = new Sprite(animations[1].resource,0,0);
         else Sprite_SetupAnim(row->sprite, animations[1].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
@@ -929,7 +929,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
     case 2: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) row->sprite = new AnimSprite(animations[2].resource,0,0);
+        if (!row->sprite) row->sprite = new Sprite(animations[2].resource,0,0);
         else Sprite_SetupAnim(row->sprite, animations[2].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
@@ -943,7 +943,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
     case 3: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) row->sprite = new AnimSprite(animations[3].resource,0,0);
+        if (!row->sprite) row->sprite = new Sprite(animations[3].resource,0,0);
         else Sprite_SetupAnim(row->sprite, animations[3].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
@@ -956,7 +956,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
     case 4: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) row->sprite = new AnimSprite(animations[4].resource,0,0);
+        if (!row->sprite) row->sprite = new Sprite(animations[4].resource,0,0);
         else Sprite_SetupAnim(row->sprite, animations[4].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
@@ -969,7 +969,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
     case 5: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) row->sprite = new AnimSprite(animations[5].resource,0,0);
+        if (!row->sprite) row->sprite = new Sprite(animations[5].resource,0,0);
         else Sprite_SetupAnim(row->sprite, animations[5].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
@@ -983,7 +983,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
     case 6: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) row->sprite = new AnimSprite(animations[6].resource,0,0);
+        if (!row->sprite) row->sprite = new Sprite(animations[6].resource,0,0);
         else Sprite_SetupAnim(row->sprite, animations[6].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
@@ -997,7 +997,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
     case 7: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) row->sprite = new AnimSprite(animations[7].resource,0,0);
+        if (!row->sprite) row->sprite = new Sprite(animations[7].resource,0,0);
         else Sprite_SetupAnim(row->sprite, animations[7].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
@@ -1019,7 +1019,7 @@ extern "C" int CourseRows_Advance(CourseRows *self, int index) {
     case 1: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) row->sprite = new AnimSprite(animations[5].resource,0,0);
+        if (!row->sprite) row->sprite = new Sprite(animations[5].resource,0,0);
         else Sprite_SetupAnim(row->sprite, animations[5].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
@@ -1034,7 +1034,7 @@ extern "C" int CourseRows_Advance(CourseRows *self, int index) {
     case 3: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) row->sprite = new AnimSprite(animations[2].resource,0,0);
+        if (!row->sprite) row->sprite = new Sprite(animations[2].resource,0,0);
         else Sprite_SetupAnim(row->sprite, animations[2].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
