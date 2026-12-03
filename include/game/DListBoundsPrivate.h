@@ -5,14 +5,8 @@
 #include "sysdolphin/baselib/dobj.h"
 typedef struct BoundsVec { float x, y, z; } BoundsVec;
 #include "game/types/VtxDesc.h"
-typedef struct VtxAttrEntry { VtxDesc *desc; unsigned int offset; } VtxAttrEntry;
-struct HSD_PObj {
-    void *info;
-    HSD_PObj *next;
-    VtxDesc *verts;
-    unsigned short flags, n_display;
-    unsigned char *display;
-};
+#include "game/types/VtxAttrEntry.h"
+#include "game/types/HSD_PObj.h"
 extern VtxAttrEntry g_dlistVtxAttrs[22];
 extern unsigned int g_dlistVtxSize;
 extern const char lbl_80376F60[];
