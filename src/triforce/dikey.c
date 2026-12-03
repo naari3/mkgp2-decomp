@@ -2,13 +2,8 @@
 #include <dolphin.h>
 #include <dolphin/hw_regs.h>
 
-typedef struct DIKey {
-    u32 cmd;
-    u32 offset;
-    u32 length;
-} DIKey;
+#include "triforce/dvdlow_private.h"
 
-extern DIKey* __DIKey;
 extern BOOL __OSInIPL;
 extern u32 AmRand_Range(u32 min, u32 max);
 extern BOOL AmRand_Chance(u32 num, u32 den);
