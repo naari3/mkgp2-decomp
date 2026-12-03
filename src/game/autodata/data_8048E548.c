@@ -680,7 +680,7 @@ typedef struct BuiltinLightDescPad {
     BuiltinLightDesc desc;
     unsigned int pad1C;
 } BuiltinLightDescPad;
-BuiltinLightDescPad RenderTargetSingleton_data_8048EA78 = {
+BuiltinLightDescPad g_renderTargetLightDesc = {
     { 0, &data_8048E548_data_8048EA5C, 0x0004, 0, { 0x80, 0x80, 0x80, 0xFF },
     0, 0, 0 }, 0
 };

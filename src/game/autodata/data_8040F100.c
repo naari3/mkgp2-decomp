@@ -9,7 +9,7 @@
 #include "game/types/TerrainTypeEntry.h"
 
 
-TerrainTypeEntry Terrain_FlagsToTypeId_data_8040F100[9] = {
+TerrainTypeEntry g_terrainTypeTable[9] = {
     { 3, 1 },
     { 0x24, 3 },
     { 0x40, 4 },

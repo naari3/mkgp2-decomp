@@ -1,7 +1,7 @@
 #include "game/types/RaceContextSlot.h"
 #include "game/types/TerrainTypeEntry.h"
 
-extern TerrainTypeEntry Terrain_FlagsToTypeId_data_8040F100[9];
+extern TerrainTypeEntry g_terrainTypeTable[9];
 extern int g_cupId;
 extern int g_courseVariantIdx;
 extern const float lbl_806D48B0;
@@ -35,8 +35,8 @@ int Terrain_FlagsToTypeId(unsigned int flags)
     int i;
 
     for (i = 0; i < 9; i++) {
-        if (Terrain_TestMask(Terrain_FlagsToTypeId_data_8040F100[i].mask, flags) == 1) {
-            id = Terrain_FlagsToTypeId_data_8040F100[i].id;
+        if (Terrain_TestMask(g_terrainTypeTable[i].mask, flags) == 1) {
+            id = g_terrainTypeTable[i].id;
             break;
         }
     }

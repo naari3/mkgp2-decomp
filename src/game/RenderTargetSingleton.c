@@ -15,7 +15,7 @@ C_REGION_BEGIN
 
 extern unsigned int g_previewLightRefCount;
 extern RenderTargetHolder *g_previewLight;
-extern char RenderTargetSingleton_data_8048EA78[];
+extern char g_renderTargetLightDesc[];
 extern char lbl_806D76D0[];
 extern char lbl_806D76D8[];
 extern float lbl_806D76E0;
@@ -104,7 +104,7 @@ struct RenderTargetObj {
     void *rt;
     RenderTargetObj() {
         active = 0;
-        rt = HSD_LObjLoadDesc(RenderTargetSingleton_data_8048EA78);
+        rt = HSD_LObjLoadDesc(g_renderTargetLightDesc);
     }
 };
 
