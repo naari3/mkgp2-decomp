@@ -2835,27 +2835,22 @@ game/DrawEffectItemFx.c:
 game/autodata/rodata_8032A430.c:
 	.rodata     start:0x8032A430 end:0x8032A7E0
 
-game/EffectCompoundRing.cpp:
+game/EffectCompoundRing.c:
 	extab       start:0x8000A968 end:0x8000A970
 	extabindex  start:0x80022F88 end:0x80022F94
 	.text       start:0x800C3EBC end:0x800C4204
 
-game/EffectKartAura.cpp:
-	extab       start:0x8000A970 end:0x8000A978
-	extabindex  start:0x80022F94 end:0x80022FA0
-	.text       start:0x800C4204 end:0x800C439C
+game/EffectKartAura.c:
+	extab       start:0x8000A970 end:0x8000A980
+	extabindex  start:0x80022F94 end:0x80022FAC
+	.text       start:0x800C4204 end:0x800C4570
 
-game/EffectKartAuraCompound.cpp:
-	extab       start:0x8000A978 end:0x8000A980
-	extabindex  start:0x80022FA0 end:0x80022FAC
-	.text       start:0x800C439C end:0x800C4570
-
-game/EffectKartWaveGlow.cpp:
+game/EffectKartWaveGlow.c:
 	extab       start:0x8000A980 end:0x8000A988
 	extabindex  start:0x80022FAC end:0x80022FB8
 	.text       start:0x800C4570 end:0x800C46AC
 
-game/EffectSmokeRing3.cpp:
+game/EffectSmokeRing3.c:
 	extab       start:0x8000A988 end:0x8000A990
 	extabindex  start:0x80022FB8 end:0x80022FC4
 	.text       start:0x800C46AC end:0x800C48D8
