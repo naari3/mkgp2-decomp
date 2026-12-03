@@ -92,11 +92,7 @@ static const FKVec s_position = { 10.0f, -5.5f, 3.0f };
 
 #include "game/types/clFlowProcess.h"
 #include "game/types/InputState.h"
-struct FKSprite {
-    unsigned char data[0x30];
-    FKSprite (int id, float x, float y, int flag);
-    FKSprite(int, int, float, float, float, float, float, float);
-};
+#include "game/types/Sprite.h"
 struct FKResource {
     int id, chain, mode, opaqueC;
     unsigned char enabled, opaque11[3];
@@ -125,7 +121,7 @@ public:
     FKDriver* drivers[2];
     float matrix[12];
     FKVec position;
-    FKSprite* sprites[6];
+    Sprite* sprites[6];
     FKTex* texture;
     FKResource resource;
     clFlowKart();
@@ -163,8 +159,8 @@ void SetRumbleMode(int,int,int);
 void SetKartVariant(int);
 void PlayDecideSE();
 unsigned char IsCardValid();
-void Sprite_Destroy(FKSprite*, int);
-void Sprite_SetAnimParam(FKSprite*, short, short);
+void Sprite_Destroy(Sprite*, int);
+void Sprite_SetAnimParam(Sprite*, short, short);
 void SpriteHandle_DrawAllLayersThunk2(); void SprSlot_ClearAll();
 void SetCourseScene3D(void*); void LObjList_ApplyForCObj(void*);
 void CObj_DebugVizPathFlush(void*); void KartDriver_RenderTimed(void*,int,int);
@@ -173,7 +169,7 @@ void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,void*,int); void 
 void RumbleUpdate(); void SetRumbleOutput(unsigned int,unsigned char);
 void PlaySelectChangeSE(); int FlowGuide_Close(); int FlowCaption_Close(int);
 void KartMovement_ResetOnGoal(void*); void* KartDriver_Dtor(void*,short);
-int Sprite_AdvanceAnim(FKSprite*,float);
+int Sprite_AdvanceAnim(Sprite*,float);
 void DestroyRumbleController(); void LObjList_Destroy(void*,int); void MemoryManager_TimedFree(void*); void ReleaseResource(int);
 }
 static inline InputState* input() { return SINGLETON_INSTANCE(g_pInputState); }
@@ -305,11 +301,11 @@ int clFlowKart::Update() {
     switch (state) {
     case 0:
         if (frame == 1) {
-            sprites[0] = new FKSprite(0x16A, 1, lbl_806DA148, lbl_806DA158,
+            sprites[0] = new Sprite(0x16A, 1, lbl_806DA148, lbl_806DA158,
                 lbl_806DA15C, lbl_806DA15C, lbl_806DA13C, lbl_806DA15C);
-            sprites[1] = new FKSprite(0x9C, 1, lbl_806DA160, lbl_806DA164,
+            sprites[1] = new Sprite(0x9C, 1, lbl_806DA160, lbl_806DA164,
                 lbl_806DA15C, lbl_806DA15C, lbl_806DA168, lbl_806DA15C);
-            sprites[2] = new FKSprite(0x9C, 1, lbl_806DA16C, lbl_806DA164,
+            sprites[2] = new Sprite(0x9C, 1, lbl_806DA16C, lbl_806DA164,
                 lbl_806DA15C, lbl_806DA15C, lbl_806DA13C, lbl_806DA15C);
             UpdateDisplay(g_characterId);
             FlowTimer_Set(timeLeft);
@@ -500,9 +496,9 @@ void clFlowKart::UpdateDisplay(int kart) {
     Sprite_Destroy(sprites[3], 1);
     Sprite_Destroy(sprites[4], 1);
     Sprite_Destroy(sprites[5], 1);
-    sprites[3] = new FKSprite (0x16B, lbl_806DA120, lbl_806DA124, 1);
-    sprites[4] = new FKSprite (0x16B, lbl_806DA120, lbl_806DA128, 1);
-    sprites[5] = new FKSprite (0x16B, lbl_806DA120, lbl_806DA12C, 1);
+    sprites[3] = new Sprite(0x16B, 1, lbl_806DA120, lbl_806DA124);
+    sprites[4] = new Sprite(0x16B, 1, lbl_806DA120, lbl_806DA128);
+    sprites[5] = new Sprite(0x16B, 1, lbl_806DA120, lbl_806DA12C);
     {
     int arr[5] = {0x16B4, 0x16B3, 0x16B2, 0x16B1, 0x16B0};
     for (int a = 0; a < 5 - clFlowKart_UpdateDisplay_data_8049BB30[level][kart][0]; a++) Sprite_SetAnimParam(sprites[3], arr[a], -1);
