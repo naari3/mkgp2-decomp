@@ -4,7 +4,7 @@
  * Validates the local PCB's card slot state. Returns 1 if the card is OK to
  * proceed, 0 if validation fails. Reads a small status block at
  * g_backupData (offsets 0x20/0x21/0x23/0x24) and consults
- * PcbSlot_GetCharIdByte(0) / PcbSlot_GetByIndex(0) for further checks.
+ * PcbSlot_GetSceneByIndex(0) / PcbSlot_GetByIndex(0) for further checks.
  *
  * Behaviour (per Ghidra / disasm):
  *   - state = (signed char)p[0x20];
@@ -13,15 +13,15 @@
  *         if (p->cardRw == 0) return 0;
  *         if (p->cardRwAvailable == 0) return 0;
  *         if (p[0x21] != 1 &&
- *             PcbSlot_GetCharIdByte(0) > 0 &&
- *             PcbSlot_GetCharIdByte(0) < 0x35 &&
+ *             PcbSlot_GetSceneByIndex(0) > 0 &&
+ *             PcbSlot_GetSceneByIndex(0) < 0x35 &&
  *             ((PcbSlot_GetByIndex(0)[3] >> 4) & 1) == 0) {
  *             return 0;
  *         }
  *     }
  *   - return 1;
  *
- * Note: PcbSlot_GetCharIdByte(0) is called twice in the && chain -- target asm
+ * Note: PcbSlot_GetSceneByIndex(0) is called twice in the && chain -- target asm
  * has two separate `bl` instructions in sequence, no value caching.
  *
  * extab/extabindex entries are present in the target (Large Frame, size 0xB8,
@@ -32,7 +32,7 @@
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 
-extern unsigned int PcbSlot_GetCharIdByte(int pcbIdx);
+extern unsigned int PcbSlot_GetSceneByIndex(int pcbIdx);
 extern unsigned char *PcbSlot_GetByIndex(int pcbIdx);
 
 unsigned int IsCardValid(void) {
@@ -50,8 +50,8 @@ unsigned int IsCardValid(void) {
             return 0;
         }
         if (p->cabinet != 1 &&
-            (int)PcbSlot_GetCharIdByte(0) > 0 &&
-            (int)PcbSlot_GetCharIdByte(0) < 0x35 &&
+            (int)PcbSlot_GetSceneByIndex(0) > 0 &&
+            (int)PcbSlot_GetSceneByIndex(0) < 0x35 &&
             ((PcbSlot_GetByIndex(0)[3] >> 4) & 1) == 0) {
             return 0;
         }

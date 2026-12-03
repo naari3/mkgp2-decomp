@@ -3,6 +3,7 @@
 #include "game/types/reg_args.h"
 #include "game/types/bitfields.h"
 #include "game/types/c_region.h"
+#include "game/types/PcbLinkSlot.h"
 C_REGION_BEGIN
 /* PCB link communication unit, .text 0x80083348..0x80086A0C: receive / send /
  * sync-state, sync phases, ring-buffer and slot accessors, boot PCB check,
@@ -21,19 +22,6 @@ C_REGION_BEGIN
  * (mweppc AddPropagation.c refuses to fold a displacement into an add whose
  * alias is a non-local Object).
  * NonMatching: PCBComm_Process (99.95%, see docs/gave_up.md). */
-typedef struct PcbRecvFlags {
-    BITFIELDS6(unsigned char local:1, unsigned char reserved6:2, unsigned char receiving:1, unsigned char reserved3:1, unsigned char completed:1, unsigned char reserved0:2)
-} PcbRecvFlags;
-typedef struct PcbRecvSlot {
-    unsigned char header[0x2C];
-    unsigned char samples[64][0x28];
-    unsigned char padA2C[4];
-    void* connection;
-    PcbRecvFlags flags;
-    unsigned char padA35[3];
-    signed char readIndex, writeIndex;
-    unsigned char padA3A[2];
-} PcbRecvSlot;
 /* .rodata pool 0x80311E38..0x803123B0 (also read by other units). */
 /* element type read off the values (all floats), not from code */
 extern const float PCBCheckRecv_rodata_80311E38[255] = {
@@ -94,7 +82,7 @@ unsigned char PCBComm_BuildBroadcastSlot_bss_805A60C4[0x54];
 unsigned char g_pcbSyncTable[0x1C];
 unsigned char PCBCheck_ProcessLinks_bss_805A6134[0x10];
 unsigned char lbl_805A6144[0x10];
-PcbRecvSlot PCBCheckRecv_bss_805A6154[4];
+PcbLinkSlot PCBCheckRecv_bss_805A6154[4];
 unsigned char PCBComm_PackAndTriggerCardSnapshot_bss_805A8A44[4][0x45];
 unsigned char g_ringBufferBase[64][0xDC];
 unsigned char PCBCheckRecv_bss_805AC258[2][0x1C];
@@ -109,7 +97,7 @@ extern unsigned char TCPConn_ConsumeRxMessage(void*);
 extern int TCPConn_PollRecv(void*);
 extern unsigned char* GetDisplayContext(int);
 
-static inline void PCBCheck_NextPeer(PcbRecvSlot** slot,
+static inline void PCBCheck_NextPeer(PcbLinkSlot** slot,
                                      unsigned char** output,
                                      unsigned char** status)
 {
@@ -126,7 +114,7 @@ static inline int PCBCheck_NewestSample(int distance, int start)
 
 int PCBCheck_RecvLinkData(unsigned char advanceRead)
 {
-    PcbRecvSlot* slot;
+    PcbLinkSlot* slot;
     unsigned char* output;
     unsigned char* status;
     unsigned char* localSample;
@@ -141,7 +129,7 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
     status = PCBComm_PackAndTriggerCardSnapshot_bss_805A8A44[0];
     localSample = PCBComm_BuildBroadcastSlot_bss_805A60C4 + 0x2C;
     for (i = 0; i < 4; ++i, PCBCheck_NextPeer(&slot, &output, &status)) {
-        if (slot->flags.local == 1) {
+        if (slot->flags.byte.local == 1) {
             memcpy(slot, PCBComm_BuildBroadcastSlot_bss_805A60C4, 0x2C);
             memcpy(slot->samples[slot->writeIndex], localSample, 0x28);
             slot->readIndex = (slot->readIndex + 1) % 64;
@@ -150,12 +138,12 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
                 memcpy(output, slot->samples[slot->readIndex], 0x28);
             }
         }
-        if (slot->connection != 0) {
-            if ((slot->flags.receiving = 1) != 0) {
-                if (TCPConn_PollRecvComplete(slot->connection) > 0 && i >= 0 && i < 4 && slot->connection != 0) {
-                    slot->flags.completed = 1;
+        if (slot->secondary != 0) {
+            if ((slot->flags.byte.recvUp = 1) != 0) {
+                if (TCPConn_PollRecvComplete(slot->secondary) > 0 && i >= 0 && i < 4 && slot->secondary != 0) {
+                    slot->flags.byte.received = 1;
                     do {
-                        if (TCPConn_PeekRxMessage(slot->connection, &type, &payload) != 0) {
+                        if (TCPConn_PeekRxMessage(slot->secondary, &type, &payload) != 0) {
                             if (type == 1) {
                                 unsigned char* packet = payload;
                                 memcpy(slot, packet, 0x2C);
@@ -181,7 +169,7 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
                                 memcpy(status, payload, 0x45);
                             }
                         }
-                    } while (TCPConn_ConsumeRxMessage(slot->connection) == 1);
+                    } while (TCPConn_ConsumeRxMessage(slot->secondary) == 1);
                 }
                 {
                     int next = (slot->readIndex + 1) % 64;
@@ -203,7 +191,7 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
                     }
                     memcpy(output, slot->samples[slot->readIndex], 0x28);
                 }
-                TCPConn_PollRecv(slot->connection);
+                TCPConn_PollRecv(slot->secondary);
             }
         }
     }
@@ -216,16 +204,6 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
     return 1;
 }
 
-/* Only fields observed by SendToAllPeers. */
-typedef struct SendPeerSlot {
-    BITFIELDS3(unsigned char unusedHead:1, unsigned char role:3, unsigned char unusedLow:4)
-    unsigned char gap01[0xA2B];
-    void *connection;
-    unsigned char gapA30[4];
-    BITFIELDS6(unsigned char unusedFlags:2, unsigned char sendPending:1, unsigned char unusedBit4:1, unsigned char cardPending:1, unsigned char ackPending:1, unsigned char unusedBits01:2)
-    BITFIELDS2(unsigned char unusedCountBit:1, unsigned char blocksRemaining:7)
-    unsigned char gapA36[6];
-} SendPeerSlot;
 extern unsigned char g_pcbSyncReady;
 extern int g_currentSceneState;
 extern int g_localPcbRole;
@@ -244,7 +222,7 @@ static inline unsigned char *Payload(unsigned char *packet, unsigned long header
 
 int PCBComm_SendToAllPeers(void)
 {
-    SendPeerSlot *peer;
+    PcbLinkSlot *peer;
     unsigned char *snapshot;
     unsigned char *block;
     int scene;
@@ -254,46 +232,46 @@ int PCBComm_SendToAllPeers(void)
     snapshot = Payload(PCBCheckRecv_bss_805AC258[0], sizeof(PCBCheckRecv_bss_805AC258[0]));
     block = Payload(PCBCheckRecv_bss_805A5EC0, sizeof(int));
     scene = g_currentSceneState;
-    peer = ((SendPeerSlot *)PCBCheckRecv_bss_805A6154);
+    peer = PCBCheckRecv_bss_805A6154;
     for (i = 0; i < 4; i++, peer++) {
-        void *connection = peer->connection;
+        void *connection = peer->primary;
         if (connection == 0) continue;
         if (scene != 6 && scene != 7 && scene != 8 &&
             scene != 48 && scene != 49 && scene != 50) {
-            if (g_localPcbRole <= 1 || peer->role != g_localPcbRole) {
-                if (peer->ackPending == 0) continue;
+            if (g_localPcbRole <= 1 || peer->hdr.bytes.head.role != g_localPcbRole) {
+                if (peer->flags.byte.received == 0) continue;
             } else {
                 if (scene < 42 || scene > 44) {
-                    if (peer->ackPending == 0) continue;
+                    if (peer->flags.byte.received == 0) continue;
                 }
             }
         }
-        if (peer->sendPending != 1) continue;
+        if (peer->flags.byte.sendUp != 1) continue;
         PcbConn_TryReceiveAck(connection);
-        peer->ackPending = 0;
+        peer->flags.byte.received = 0;
         if (g_pcbSyncReady == 1)
-            TCPConn_EnqueueMessage(peer->connection, 5, 0x1C, g_pcbSyncTable);
-        if (g_isCommHost == 1 && peer->role == g_localPcbRole) {
-            TCPConn_EnqueueMessage(peer->connection, 1, 0x54, PCBComm_BuildBroadcastSlot_bss_805A60C4);
-            TCPConn_EnqueueMessage(peer->connection, 2, 0xDC, g_ringBufferBase[0]);
-            TCPConn_EnqueueMessage(peer->connection, 4, 0x1C, snapshot);
+            TCPConn_EnqueueMessage(peer->primary, 5, 0x1C, g_pcbSyncTable);
+        if (g_isCommHost == 1 && peer->hdr.bytes.head.role == g_localPcbRole) {
+            TCPConn_EnqueueMessage(peer->primary, 1, 0x54, PCBComm_BuildBroadcastSlot_bss_805A60C4);
+            TCPConn_EnqueueMessage(peer->primary, 2, 0xDC, g_ringBufferBase[0]);
+            TCPConn_EnqueueMessage(peer->primary, 4, 0x1C, snapshot);
         } else {
-            TCPConn_EnqueueMessage(peer->connection, 1, 0x54, PCBComm_BuildBroadcastSlot_bss_805A60C4);
+            TCPConn_EnqueueMessage(peer->primary, 1, 0x54, PCBComm_BuildBroadcastSlot_bss_805A60C4);
         }
-        if (peer->blocksRemaining != 0) {
-            int index = peer->blocksRemaining - 1;
+        if (peer->flags.byte.blocks != 0) {
+            int index = peer->flags.byte.blocks - 1;
             *(int *)PCBCheckRecv_bss_805A5EC0 = index;
             memcpy(block, PCBCheckRecv_bss_806D11B0 + index * 0x200, 0x200);
-            TCPConn_EnqueueMessage(peer->connection, 3, 0x204, PCBCheckRecv_bss_805A5EC0);
-            peer->blocksRemaining = peer->blocksRemaining - 1;
+            TCPConn_EnqueueMessage(peer->primary, 3, 0x204, PCBCheckRecv_bss_805A5EC0);
+            peer->flags.byte.blocks = peer->flags.byte.blocks - 1;
         }
-        if (peer->cardPending != 0) {
-            TCPConn_EnqueueMessage(peer->connection, 6, 0x45,
+        if (peer->flags.byte.cardPending != 0) {
+            TCPConn_EnqueueMessage(peer->primary, 6, 0x45,
                                    (unsigned char *)PCBComm_PackAndTriggerCardSnapshot_bss_805A8A44 +
                                    (g_myPcbId - 1) * 0x45);
-            peer->cardPending = 0;
+            peer->flags.byte.cardPending = 0;
         }
-        TCPConn_PollSend(peer->connection);
+        TCPConn_PollSend(peer->primary);
     }
     return 1;
 }
@@ -303,19 +281,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct PeerHeader {
-    BITFIELDS3(unsigned char reserved7:1, unsigned char role:3, unsigned char reserved0:4)
-} PeerHeader;
-typedef struct VoteByte {
-    BITFIELDS2(unsigned char track:7, unsigned char option:1)
-} VoteByte;
-typedef struct SyncPeerSlot {
-    union { u32 word; struct { PeerHeader header; u8 rest[3]; } bytes; } first;
-    u8 character;
-    VoteByte vote;
-    u8 mode;
-    u8 pad7[0xA35];
-} SyncPeerSlot;
 typedef struct CardRow { u8 bytes[0x45]; } CardRow;
 typedef struct CardPointers { CardRow* row[4]; } CardPointers;
 typedef struct SyncOutput {
@@ -337,7 +302,7 @@ typedef struct CommStorage {
     u8 pad0[0x258];
     u8 sync[8];
     u8 pad260[0x34];
-    SyncPeerSlot peer[4];
+    PcbLinkSlot peer[4];
     CardRow card[4];
     u8 pad2C98[0x3700];
     SyncOutput output[2];
@@ -357,10 +322,10 @@ static inline u8 PeersReady(int role)
     u8 ready = 1;
     if (role != 0) {
         unsigned int scene = g_currentSceneState;
-        SyncPeerSlot* peer = (SyncPeerSlot *)PCBCheckRecv_bss_805A6154;
+        PcbLinkSlot* peer = (PcbLinkSlot *)PCBCheckRecv_bss_805A6154;
         for (i = 0; i < 4; ++i, ++peer)
-            if (peer->first.bytes.header.role == role &&
-                PCB_HDR_SCENE(peer->first.word) != scene) ready = 0;
+            if (peer->hdr.bytes.head.role == role &&
+                PCB_HDR_SCENE(peer->hdr.word) != scene) ready = 0;
     }
     return ready;
 }
@@ -370,10 +335,10 @@ static inline void PeersReady2(int role, u8 *ready)
     int i;
     if (role != 0) {
         unsigned int scene = g_currentSceneState;
-        SyncPeerSlot* peer = (SyncPeerSlot *)PCBCheckRecv_bss_805A6154;
+        PcbLinkSlot* peer = (PcbLinkSlot *)PCBCheckRecv_bss_805A6154;
         for (i = 0; i < 4; ++i, ++peer)
-            if (peer->first.bytes.header.role == role &&
-                PCB_HDR_SCENE(peer->first.word) != scene) *ready = 0;
+            if (peer->hdr.bytes.head.role == role &&
+                PCB_HDR_SCENE(peer->hdr.word) != scene) *ready = 0;
     }
 }
 
@@ -388,31 +353,31 @@ static inline int RoleCount(int role)
     return count;
 }
 
-static inline void CountModeVotes(SyncPeerSlot* peer, int* votes, int role)
+static inline void CountModeVotes(PcbLinkSlot* peer, int* votes, int role)
 {
     int i;
     for (i = 0; i < 3; ++i) votes[i] = 0;
     for (i = 0; i < 4; ++i, ++peer)
-        if (peer->first.bytes.header.role == role)
-            ++votes[(peer->mode >> 4) & 3];
+        if (peer->hdr.bytes.head.role == role)
+            ++votes[(peer->info.classes >> 4) & 3];
 }
 
-static inline void CountTrackVotes(SyncPeerSlot* peer, int* votes, int role)
+static inline void CountTrackVotes(PcbLinkSlot* peer, int* votes, int role)
 {
     int i;
     for (i = 0; i < 16; ++i) votes[i] = 0;
     for (i = 0; i < 4; ++i, ++peer)
-        if (peer->first.bytes.header.role == role)
-            ++votes[peer->vote.track];
+        if (peer->hdr.bytes.head.role == role)
+            ++votes[peer->info.round.round];
 }
 
-static inline void CountOptionVotes(SyncPeerSlot* peer, int* votes, int role)
+static inline void CountOptionVotes(PcbLinkSlot* peer, int* votes, int role)
 {
     int i;
     for (i = 0; i < 2; ++i) votes[i] = 0;
     for (i = 0; i < 4; ++i, ++peer)
-        if (peer->first.bytes.header.role == role)
-            ++votes[peer->vote.option];
+        if (peer->hdr.bytes.head.role == role)
+            ++votes[peer->info.round.reverse];
 }
 
 static inline SyncOutput* HostOutput(CommStorage* storage)
@@ -422,22 +387,22 @@ static inline SyncOutput* HostOutput(CommStorage* storage)
     return &((SyncOutput *)PCBCheckRecv_bss_805AC258)[1];
 }
 
-static inline void SelectRoleCards(SyncPeerSlot* peer, CardRow* card,
+static inline void SelectRoleCards(PcbLinkSlot* peer, CardRow* card,
                                    CardPointers* cards, int role)
 {
     int i;
     for (i = 0; i < 4; ++i, ++peer, ++card) {
-        if (peer->first.bytes.header.role == role) cards->row[i] = card;
+        if (peer->hdr.bytes.head.role == role) cards->row[i] = card;
         else cards->row[i] = 0;
     }
 }
 
-static inline void MarkUsedCharacters(SyncPeerSlot* peer, u8* used, int role)
+static inline void MarkUsedCharacters(PcbLinkSlot* peer, u8* used, int role)
 {
     int i;
     for (i = 0; i < 4; ++i, ++peer)
-        if (peer->first.bytes.header.role == role)
-            used[(peer->character >> 4) & 15] = 1;
+        if (peer->hdr.bytes.head.role == role)
+            used[(peer->info.display >> 4) & 15] = 1;
 }
 
 int PCBComm_ComputeSyncState(void)
@@ -451,9 +416,9 @@ int PCBComm_ComputeSyncState(void)
     int positionCount;
     int characterCount;
     CommStorage* storage = (CommStorage*)PCBCheckRecv_bss_805A5EC0;
-    SyncPeerSlot* firstPeer;
+    PcbLinkSlot* firstPeer;
     SyncOutput* out = HostOutput(storage);
-    SyncPeerSlot* peer;
+    PcbLinkSlot* peer;
     int i, winner, role;
     u8 ready;
 
@@ -466,7 +431,7 @@ int PCBComm_ComputeSyncState(void)
     if (ready == 1) out->scene = g_currentSceneState;
 
     if ((int)out->scene == 12) {
-        CountModeVotes(((SyncPeerSlot *)PCBCheckRecv_bss_805A6154), modeVotes, g_localPcbRole);
+        CountModeVotes(PCBCheckRecv_bss_805A6154, modeVotes, g_localPcbRole);
         winner = 0;
         for (i = 1; i < 3; ++i)
             if (modeVotes[i] > modeVotes[winner]) winner = i;
@@ -479,21 +444,21 @@ int PCBComm_ComputeSyncState(void)
     }
     if ((int)out->scene == 26) {
         int winner = 0;
-        CountTrackVotes(((SyncPeerSlot *)PCBCheckRecv_bss_805A6154), trackVotes, g_localPcbRole);
+        CountTrackVotes(PCBCheckRecv_bss_805A6154, trackVotes, g_localPcbRole);
         for (i = 0; i < 16; ++i)
             if (trackVotes[i] > trackVotes[winner]) winner = i;
         PCB_CHOICE_SET_TRACK(out->choice, winner);
     }
     if ((int)out->scene == 26) {
         int winner = 0;
-        CountOptionVotes(((SyncPeerSlot *)PCBCheckRecv_bss_805A6154), optionVotes, g_localPcbRole);
+        CountOptionVotes(PCBCheckRecv_bss_805A6154, optionVotes, g_localPcbRole);
         for (i = 0; i < 2; ++i)
             if (optionVotes[i] > optionVotes[winner]) winner = i;
         out->choice.bytes.option = winner;
     }
     if ((int)out->scene == 26 && out->commonItem == -1) {
         CardRow* card = (CardRow *)PCBComm_PackAndTriggerCardSnapshot_bss_805A8A44;
-        firstPeer = ((SyncPeerSlot *)PCBCheckRecv_bss_805A6154);
+        firstPeer = PCBCheckRecv_bss_805A6154;
         peer = firstPeer;
         cards = PCBComm_ComputeSyncState_rodata_80312234[0];
         role = g_localPcbRole;
@@ -504,7 +469,7 @@ int PCBComm_ComputeSyncState(void)
         for (; positionCount < 4 - RoleCount(g_localPcbRole); ++positionCount)
             usedPositions[positionCount] = 1;
         for (i = 0; i < 4; ++i) {
-            int peerRole = firstPeer[i].first.bytes.header.role;
+            int peerRole = firstPeer[i].hdr.bytes.head.role;
             if (peerRole == g_localPcbRole) {
                 int position;
                 do { position = rand() % 4; }
@@ -531,17 +496,6 @@ int PCBComm_ComputeSyncState(void)
 #undef PCBComm_ComputeSyncState_rodata_80312234
 
 /* ==== PCBCommPhase5.c ==== */
-#define RoleByte RoleByte_p1
-#define PCBCheckRecv_bss_805A6154 ((SlotView *)PCBCheckRecv_bss_805A6154)
-/* Only observed overlays; all global storage remains externally owned. */
-typedef struct { BITFIELDS3(unsigned char high:1, unsigned char role:3, unsigned char low:4) } RoleByte;
-typedef struct { BITFIELDS4(unsigned char high:5, unsigned char flag2:1, unsigned char flag1:1, unsigned char low:1) } PhaseFlags;
-typedef union {
-    unsigned int word;
-    struct { RoleByte role; unsigned char unused; PhaseFlags flags; unsigned char tail; } bytes;
-} SlotHeader;
-typedef struct { SlotHeader header; unsigned char remaining[0xA38]; } SlotView;
-
 extern char g_pcbSyncPhasePerPcb[4];
 
 extern float PCBCheckRecv_bss_806D11C0[2];
@@ -560,8 +514,8 @@ int PCBComm_UpdateSyncPhase5(void)
     int first = -1;
     unsigned char truncate = 0;
     unsigned char reset = 0;
-    SlotView *slots;
-    SlotView *slot;
+    PcbLinkSlot *slots;
+    PcbLinkSlot *slot;
     char *phase;
     int i;
     float elapsed = (float)__div2i(OSGetTime() - PCBCheckRecv_bss_806D11C8,
@@ -575,26 +529,26 @@ int PCBComm_UpdateSyncPhase5(void)
     phase = phases = g_pcbSyncPhasePerPcb;
     for (i = 0; i < 4;) {
         unsigned int role;
-        if (PCB_HDR_SCENE(slot->header.word) == 50) ++sceneCount;
-        role = slot->header.bytes.role.role;
+        if (PCB_HDR_SCENE(slot->hdr.word) == 50) ++sceneCount;
+        role = slot->hdr.bytes.head.role;
         if (role == 5) {
             if (first == -1) first = i;
             *phase = 5;
             ++roleCount;
-            if (slot->header.bytes.flags.flag2 == 1) {
-                slot->header.bytes.flags.flag2 = 0;
+            if (slot->hdr.bytes.state.scratch == 1) {
+                slot->hdr.bytes.state.scratch = 0;
                 truncate = 1;
             }
-            if (slot->header.bytes.flags.flag1 == 1) {
-                slot->header.bytes.flags.flag1 = 0;
+            if (slot->hdr.bytes.state.scratchNext == 1) {
+                slot->hdr.bytes.state.scratchNext = 0;
                 reset = 1;
             }
         } else {
-            if (slot->header.bytes.flags.flag1 == 1 && role == 5) {
-                slot->header.bytes.flags.flag1 = 0;
+            if (slot->hdr.bytes.state.scratchNext == 1 && role == 5) {
+                slot->hdr.bytes.state.scratchNext = 0;
                 reset = 1;
             }
-            if (PCB_HDR_SCENE(slot->header.word) == 48) *phase = 5;
+            if (PCB_HDR_SCENE(slot->hdr.word) == 48) *phase = 5;
         }
         ++slot;
         ++phase;
@@ -604,9 +558,9 @@ int PCBComm_UpdateSyncPhase5(void)
         unsigned char *out = g_pcbSyncTable;
         for (i = 0; i < 4; ++i, ++slots, ++out) {
             if (roleCount >= 2) {
-                if (slots->header.bytes.role.role == 5) out[4] = first + 2;
+                if (slots->hdr.bytes.head.role == 5) out[4] = first + 2;
             } else {
-                if (slots->header.bytes.role.role == 5) out[4] = 0;
+                if (slots->hdr.bytes.head.role == 5) out[4] = 0;
             }
         }
         PCBCheckRecv_bss_806D11C8 = OSGetTime();
@@ -634,27 +588,8 @@ int PCBComm_UpdateSyncPhase5(void)
     }
     return 1;
 }
-#undef RoleByte
-#undef PCBCheckRecv_bss_805A6154
 
 /* ==== PCBCommPhase1.c ==== */
-#define PhaseFlags PhaseFlags_p2
-#define RoleByte RoleByte_p2
-#define SlotHeader SlotHeader_p2
-#define SlotView SlotView_p2
-#define PCBCheckRecv_bss_805A6154 ((SlotView *)PCBCheckRecv_bss_805A6154)
-/* Observed byte/word overlays only; all storage remains externally owned. */
-typedef struct {
-    BITFIELDS3(unsigned char unused7:1, unsigned char role:3, unsigned char unusedLow:4)
-} RoleByte;
-typedef struct {
-    BITFIELDS4(unsigned char high:5, unsigned char flag2:1, unsigned char flag1:1, unsigned char low:1)
-} PhaseFlags;
-typedef union {
-    unsigned int word;
-    struct { RoleByte role; unsigned char unused1; PhaseFlags flags; unsigned char unused3; } bytes;
-} SlotHeader;
-typedef struct { SlotHeader header; unsigned char remaining[0xA38]; } SlotView;
 
 extern char g_pcbSyncPhasePerPcb[4];
 
@@ -664,8 +599,8 @@ extern const float lbl_806D316C;
 
 int PCBComm_UpdateSyncPhase1(void)
 {
-    SlotView *slots;
-    SlotView *slot;
+    PcbLinkSlot *slots;
+    PcbLinkSlot *slot;
     char *phase;
     char *phases;
     int roleCount = 0;
@@ -678,26 +613,26 @@ int PCBComm_UpdateSyncPhase1(void)
     phase = phases = g_pcbSyncPhasePerPcb;
     for (i = 0; i < 4;) {
         unsigned int role;
-        if (PCB_HDR_SCENE(slot->header.word) == 8) ++sceneCount;
-        role = slot->header.bytes.role.role;
+        if (PCB_HDR_SCENE(slot->hdr.word) == 8) ++sceneCount;
+        role = slot->hdr.bytes.head.role;
         if (role == 1) {
             if (first == -1) first = i;
             *phase = 1;
             ++roleCount;
-            if (slot->header.bytes.flags.flag2 == 1) {
-                slot->header.bytes.flags.flag2 = 0;
+            if (slot->hdr.bytes.state.scratch == 1) {
+                slot->hdr.bytes.state.scratch = 0;
                 truncate = 1;
             }
-            if (slot->header.bytes.flags.flag1 == 1) {
-                slot->header.bytes.flags.flag1 = 0;
+            if (slot->hdr.bytes.state.scratchNext == 1) {
+                slot->hdr.bytes.state.scratchNext = 0;
                 reset = 1;
             }
         } else {
-            if (slot->header.bytes.flags.flag1 == 1 && role == 0) {
-                slot->header.bytes.flags.flag1 = 0;
+            if (slot->hdr.bytes.state.scratchNext == 1 && role == 0) {
+                slot->hdr.bytes.state.scratchNext = 0;
                 reset = 1;
             }
-            if (PCB_HDR_SCENE(slot->header.word) == 6) *phase = 1;
+            if (PCB_HDR_SCENE(slot->hdr.word) == 6) *phase = 1;
         }
         ++slot;
         ++phase;
@@ -707,9 +642,9 @@ int PCBComm_UpdateSyncPhase1(void)
         unsigned char *out = g_pcbSyncTable;
         for (i = 0; i < 4; ++i, ++slots, ++out) {
             if (roleCount >= 2) {
-                if (slots->header.bytes.role.role == 1) out[4] = first + 2;
+                if (slots->hdr.bytes.head.role == 1) out[4] = first + 2;
             } else {
-                if (slots->header.bytes.role.role == 1) out[4] = 0;
+                if (slots->hdr.bytes.head.role == 1) out[4] = 0;
             }
         }
     }
@@ -736,10 +671,6 @@ int PCBComm_UpdateSyncPhase1(void)
     }
     return 1;
 }
-#undef PhaseFlags
-#undef RoleByte
-#undef SlotHeader
-#undef SlotView
 #undef PCBCheckRecv_bss_805A6154
 
 /* ==== CommBroadcast.c ==== */
@@ -832,9 +763,6 @@ unsigned char CommBroadcast_ScanForMySyncMatch(void)
 /* ==== BootPCBCheck.cpp ==== */
 C_REGION_END
 #pragma cplusplus on
-#define PcbSlot PcbSlot_p4
-#define ReadyFlags ReadyFlags_p4
-#define PCBCheckRecv_bss_805A6154 ((PcbSlot *)PCBCheckRecv_bss_805A6154)
 /* Boot-time PCB link check screen, 0x80084A84..0x80084D98. */
 
 struct BootInput {
@@ -847,18 +775,6 @@ struct BootInput {
     virtual void slot20();
     virtual bool IsPressed(int mask);
 };
-
-typedef struct {
-    BITFIELDS5(unsigned char disabled:1, unsigned char unused6:1, unsigned char ready:1, unsigned char flag4:1, unsigned char unusedLow:4)
-} ReadyFlags;
-
-typedef struct PcbSlot {
-    unsigned char pad_00[0xA2C];
-    void *primary;
-    void *secondary;
-    ReadyFlags flags;
-    unsigned char pad_A35[7];
-} PcbSlot;
 
 extern "C" {
 
@@ -882,7 +798,7 @@ extern "C" int BootPCBCheck_Display(void)
         return 0;
     }
     for (i = 0; i < 4; i++) {
-        if (PCBCheckRecv_bss_805A6154[i].flags.disabled == 1) {
+        if (PCBCheckRecv_bss_805A6154[i].flags.byte.local == 1) {
             DrawText(PCBCheckRecv_bss_806D11B8, 0x54, (i + 1) * 0x18, 7, lbl_806D315C, lbl_80312244, i + 1);
         } else if (PCBCheckRecv_bss_805A6154[i].primary != 0 && PCBCheckRecv_bss_805A6154[i].secondary != 0) {
             DrawText(PCBCheckRecv_bss_806D11B8, 0x54, (i + 1) * 0x18, 7, lbl_806D315C, lbl_80312244, i + 1);
@@ -910,9 +826,9 @@ extern "C" int BootPCBCheck_Poll(void)
     }
     PCBCheckRecv_bss_806D11BC--;
     for (i = 0; i < 4; i++) {
-        if (PCBCheckRecv_bss_805A6154[i].flags.disabled == 1) {
+        if (PCBCheckRecv_bss_805A6154[i].flags.byte.local == 1) {
             n++;
-        } else if (PCBCheckRecv_bss_805A6154[i].flags.ready == 1 && PCBCheckRecv_bss_805A6154[i].flags.flag4 == 1) {
+        } else if (PCBCheckRecv_bss_805A6154[i].flags.byte.sendUp == 1 && PCBCheckRecv_bss_805A6154[i].flags.byte.recvUp == 1) {
             n++;
         }
     }
@@ -924,9 +840,6 @@ extern "C" int BootPCBCheck_Poll(void)
     }
     return 1;
 }
-#undef PcbSlot
-#undef ReadyFlags
-#undef PCBCheckRecv_bss_805A6154
 #pragma cplusplus off
 C_REGION_BEGIN
 
@@ -1060,22 +973,6 @@ void SetPcbScratchFlag_806d11a4(void) {
 }
 
 /* ==== PCBCommSnapshot.c ==== */
-#define PCBCheckRecv_bss_805A6154 ((SnapshotSlot *)PCBCheckRecv_bss_805A6154)
-/* Observed communication-slot bytes only; all storage is external. */
-typedef struct SnapshotHeader {
-    BITFIELDS4(unsigned char reserved7:1, unsigned char role:3, unsigned char ready:1, unsigned char reserved0:3)
-} SnapshotHeader;
-
-typedef struct SnapshotTrigger {
-    BITFIELDS3(unsigned char upper:4, unsigned char pending:1, unsigned char lower:3)
-} SnapshotTrigger;
-
-typedef struct SnapshotSlot {
-    SnapshotHeader header;
-    unsigned char pad1[0xA33];
-    SnapshotTrigger trigger;
-    unsigned char tail[7];
-} SnapshotSlot;
 
 extern int g_localPcbRole, g_myPcbId;
 extern unsigned char g_isCommHost;
@@ -1089,25 +986,22 @@ int PCBComm_PackAndTriggerCardSnapshot(void)
     if (g_localPcbRole == 0) return 0;
     card_pack(&g_playerData, PCBComm_PackAndTriggerCardSnapshot_bss_805A8A44[g_myPcbId - 1], 1);
     if (g_isCommHost == 0) {
-        SnapshotSlot* slot = PCBCheckRecv_bss_805A6154;
+        PcbLinkSlot* slot = PCBCheckRecv_bss_805A6154;
         int local = g_myPcbId - 1;
         int role = g_localPcbRole;
         int i;
         for (i = 0; i < 4; ++i, ++slot) {
-            if (i != local && slot->header.role == role && slot->header.ready == 1)
-                slot->trigger.pending = 1;
+            if (i != local && slot->hdr.bytes.head.role == role && slot->hdr.bytes.head.commHost == 1)
+                slot->flags.byte.cardPending = 1;
         }
     }
     return 1;
 }
-#undef PCBCheckRecv_bss_805A6154
 
 /* ==== ResetIOPorts.c ==== */
 #define GetDisplayContext GetDisplayContext_p9
 #define PCBCheckRecv_bss_806D11B0 lbl_806D11B0_p9
-#define PCBCheckRecv_bss_805A6154 ((ResetIOPort *)PCBCheckRecv_bss_805A6154)
 /* ResetIOPorts @ 0x80084FF0, 192 bytes. */
-#include "game/ResetIOPorts_private.h"
 
 extern int g_localPcbRole;
 extern int g_myPcbId;
@@ -1116,7 +1010,7 @@ extern void *GetDisplayContext(int pcbIndex);
 
 int ResetIOPorts(void) {
     int role;
-    ResetIOPort *port;
+    PcbLinkSlot *port;
     int i;
 
     if (g_localPcbRole == 0) {
@@ -1126,15 +1020,14 @@ int ResetIOPorts(void) {
     role = g_localPcbRole;
     port = PCBCheckRecv_bss_805A6154;
     for (i = 0; i < 4; i++, port++) {
-        if (((port->header >> 4) & 7) == role) {
-            port->status = 0x40;
+        if (port->hdr.bytes.head.role == role) {
+            port->flags.byte.blocks = 0x40; /* resend the whole display context */
         }
     }
     return 1;
 }
 #undef GetDisplayContext
 #undef PCBCheckRecv_bss_806D11B0
-#undef PCBCheckRecv_bss_805A6154
 
 /* ==== PcbSyncTable_Ptr.c ==== */
 void *PcbSyncTable_Ptr(void)
@@ -1201,17 +1094,15 @@ void CommBroadcast_ClearTable(void)
 #undef g_ringBufferBase
 
 /* ==== PcbSlotReset.c ==== */
-#define PCBCheckRecv_bss_805A6154 ((PcbScratchSlot *)PCBCheckRecv_bss_805A6154)
-#include "game/PcbSlotReset_private.h"
 
 extern void *memset(void *dest, int value, unsigned long size);
 
-static inline void ResetScratchSlot(PcbScratchSlot *slot, int index)
+static inline void ResetScratchSlot(PcbLinkSlot *slot, int index)
 {
     unsigned char *cursor;
     int row;
     if (index < 0 || index >= 4) return;
-    if (slot->flags.local == 1) {
+    if (slot->flags.byte.local == 1) {
         slot->readIndex = 0;
         slot->writeIndex = 2;
     } else {
@@ -1230,7 +1121,6 @@ void PcbSlot_ResetScratchAreas(void)
         ResetScratchSlot(&PCBCheckRecv_bss_805A6154[index], index);
     }
 }
-#undef PCBCheckRecv_bss_805A6154
 
 /* ==== RingBuffer_Getters.c ==== */
 #define g_ringBufferBase ((unsigned char *)g_ringBufferBase)
@@ -1278,8 +1168,6 @@ void *RingBuffer_GetKartSlot(int kartIdx) {
 
 /* ==== PcbSlotSync.c ==== */
 #define lbl_806D3160 lbl_806D3160_p15
-#define PCBCheckRecv_bss_805A6154 ((unsigned char *)PCBCheckRecv_bss_805A6154)
-/* Observed PCB storage views; definitions remain in the existing global units. */
 
 extern int g_myPcbId;
 extern float lbl_806D3160;
@@ -1287,35 +1175,31 @@ extern float lbl_806D3160;
 void *PcbSlot_GetByIndex(int index)
 {
     if (index < 0 || index >= 4) return 0;
-    return PCBCheckRecv_bss_805A6154 + index * 0xA3C;
+    return &PCBCheckRecv_bss_805A6154[index];
 }
 
-unsigned int PcbSlot_GetCharIdByte(int index)
+unsigned int PcbSlot_GetSceneByIndex(int index)
 {
     if (index < 0 || index >= 4) return 0;
-    return PCB_HDR_SCENE(*(unsigned int *)(PCBCheckRecv_bss_805A6154 + index * 0xA3C));
+    return PCB_HDR_SCENE(PCBCheckRecv_bss_805A6154[index].hdr.word);
 }
 
-typedef struct {
-    BITFIELDS5(unsigned char disabled:1, unsigned char unused6:1, unsigned char ready:1, unsigned char flag4:1, unsigned char unusedLow:4)
-} ReadyFlags;
-
-static inline unsigned int FinalReadyFlag(const ReadyFlags *ready)
+static inline unsigned int FinalReadyFlag(const PcbLinkFlags *ready)
 {
-    return ready->flag4;
+    return ready->byte.recvUp;
 }
 
-static inline int ReadyByte(const ReadyFlags *ready)
+static inline int ReadyByte(const PcbLinkFlags *ready)
 {
-    if (ready->disabled == 1) return 0;
-    if (ready->ready == 0) return 0;
+    if (ready->byte.local == 1) return 0;
+    if (ready->byte.sendUp == 0) return 0;
     return (unsigned int)(-(int)FinalReadyFlag(ready) | (int)FinalReadyFlag(ready)) >> 31;
 }
 
 int PcbSlot_IsReadyByIndex(int index)
 {
     if (index < 0 || index >= 4) return 0;
-    return ReadyByte((ReadyFlags *)(PCBCheckRecv_bss_805A6154 + index * 0xA3C + 0xA34));
+    return ReadyByte(&PCBCheckRecv_bss_805A6154[index].flags);
 }
 
 float PcbSyncTable_LookupValueByState(int state)
@@ -1338,7 +1222,6 @@ int PcbSyncTable_MyFlagIsSet(void)
     return g_pcbSyncTable[3 + g_myPcbId] != 0;
 }
 #undef lbl_806D3160
-#undef PCBCheckRecv_bss_805A6154
 
 /* ==== PCBCommHostConfirm.c ==== */
 /* Only the observed sync bytes are viewed here; globals retain their ownership. */
@@ -1417,37 +1300,16 @@ int PCBComm_PromoteToClientConfirmed(void) {
 }
 
 /* ==== PcbSync_Counts.c ==== */
-#define ReadyFlags ReadyFlags_p19
-#define PCBCheckRecv_bss_805A6154 ((PcbSlot *)PCBCheckRecv_bss_805A6154)
 #define PCBCheckRecv_bss_805AC258 ((signed char *)PCBCheckRecv_bss_805AC258)
 /* PCB sync-table and link-slot peer counters, 0x800856F4..0x80085DD8. */
-
-typedef struct {
-    BITFIELDS5(unsigned char disabled:1, unsigned char unused6:1, unsigned char ready:1, unsigned char flag4:1, unsigned char unusedLow:4)
-} ReadyFlags;
-
-typedef struct PcbSlot {
-    union {
-        unsigned int word;
-        struct {
-            BITFIELDS3(unsigned char unused7:1, unsigned char team:3, unsigned char unusedLow:4)
-            unsigned char b1;
-            unsigned char b2;
-            BITFIELDS3(unsigned char unused3hi:6, unsigned char readyBit1:1, unsigned char unused3lo:1)
-        } bits;
-    } hdr;
-    unsigned char pad_04[0xA30];
-    ReadyFlags flags;
-    unsigned char pad_A35[7];
-} PcbSlot;
 
 extern int g_myPcbId;
 extern int g_localPcbRole;
 extern int g_currentSceneState;
 
-#define PCB_CHAR_ID(s) PCB_HDR_SCENE((s)->hdr.word)
+#define PCB_SLOT_SCENE(s) PCB_HDR_SCENE((s)->hdr.word)
 
-#define PCB_IS_JOINED(s, i, self) ((i) == (self) || ((s)->flags.ready && (s)->flags.flag4))
+#define PCB_IS_JOINED(s, i, self) ((i) == (self) || ((s)->flags.byte.sendUp && (s)->flags.byte.recvUp))
 
 int PcbSync_CountPeersAtSyncTargetPair_0_or_1(void)
 {
@@ -1523,7 +1385,7 @@ int PcbSync_AnyJoinedPcbHasReadyFlagBit1(void)
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (PCB_IS_JOINED(&PCBCheckRecv_bss_805A6154[i], i, g_myPcbId - 1) && PCBCheckRecv_bss_805A6154[i].hdr.bits.readyBit1 == 1) {
+        if (PCB_IS_JOINED(&PCBCheckRecv_bss_805A6154[i], i, g_myPcbId - 1) && PCBCheckRecv_bss_805A6154[i].hdr.bytes.status.pcbHost == 1) {
             return 1;
         }
     }
@@ -1549,7 +1411,7 @@ int PcbSync_CountJoinedPcbsAdvancedKarts(void)
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (PCB_IS_JOINED(&PCBCheckRecv_bss_805A6154[i], i, g_myPcbId - 1) && PCB_CHAR_ID(&PCBCheckRecv_bss_805A6154[i]) >= 8) {
+        if (PCB_IS_JOINED(&PCBCheckRecv_bss_805A6154[i], i, g_myPcbId - 1) && PCB_SLOT_SCENE(&PCBCheckRecv_bss_805A6154[i]) >= 8) {
             n--;
         }
     }
@@ -1578,8 +1440,8 @@ int PcbSync_AllKartsInValidSelectState(void)
         return 0;
     }
     for (i = 0; i < 4; i++) {
-        state = PCB_CHAR_ID(&PCBCheckRecv_bss_805A6154[i]);
-        if (state != 0 && state < 7 && PCBCheckRecv_bss_805A6154[i].hdr.bits.team == 0 && state != 3 && state != 5) {
+        state = PCB_SLOT_SCENE(&PCBCheckRecv_bss_805A6154[i]);
+        if (state != 0 && state < 7 && PCBCheckRecv_bss_805A6154[i].hdr.bytes.head.role == 0 && state != 3 && state != 5) {
             return 0;
         }
     }
@@ -1595,10 +1457,8 @@ int PcbSync_AlwaysZero_Stub(void)
 {
     return 0;
 }
-#undef ReadyFlags
-#undef PCB_CHAR_ID
+#undef PCB_SLOT_SCENE
 #undef PCB_IS_JOINED
-#undef PCBCheckRecv_bss_805A6154
 #undef PCBCheckRecv_bss_805AC258
 
 /* ==== SyncSlot_ApplyCourseChoice.c ==== */
@@ -1636,7 +1496,6 @@ int SyncSlot_ApplyCourseChoice(void) {
 
 /* ==== PcbDebugOverlay.c ==== */
 #define FKTex FKTex_p21
-#define PCBCheckRecv_bss_805A6154 ((PcbLinkSlot *)PCBCheckRecv_bss_805A6154)
 /*
  * PCB link debug overlay, 0x80085E3C..0x8008604C.
  *
@@ -1646,7 +1505,6 @@ int SyncSlot_ApplyCourseChoice(void) {
  * Connection accessors preserve the original inline register lifetimes.
  */
 
-#include "game/types/PcbLinkSlot.h"
 
 typedef struct PcbListenerView {
     unsigned char pad_00[0x18];
@@ -1685,7 +1543,7 @@ extern void TextRenderer_Draw(void *list, FKTex *tex, int flags);
 extern int isJapanese(void);
 extern void SpriteHandle_DrawSingleLayer(int arg);
 
-#define PCB_CHAR_ID(s) PCB_HDR_SCENE((s)->hdr.word)
+#define PCB_SLOT_SCENE(s) PCB_HDR_SCENE((s)->hdr.word)
 
 static inline int PcbConn_GetPortCycle(const TCPConn *conn)
 {
@@ -1724,7 +1582,7 @@ void DebugOverlay_DumpPcbState(void)
         }
         if (PCBCheckRecv_bss_805A6154[i].flags.byte.local == 1) {
             OverlayText(1, 0, i + 2, lbl_80312284, PCB_FLAGS_ID(PCBCheckRecv_bss_805A6154[i].flags, half),
-                        PCBCheckRecv_bss_805A6154[i].hdr.bits.team, PCB_CHAR_ID(&PCBCheckRecv_bss_805A6154[i]), pending);
+                        PCBCheckRecv_bss_805A6154[i].hdr.bytes.head.role, PCB_SLOT_SCENE(&PCBCheckRecv_bss_805A6154[i]), pending);
         } else {
             primary = PCBCheckRecv_bss_805A6154[i].primary;
             if (primary != 0 && (secondary = PCBCheckRecv_bss_805A6154[i].secondary) != 0) {
@@ -1733,8 +1591,8 @@ void DebugOverlay_DumpPcbState(void)
                 secondaryName = PcbConn_GetStateName(secondary);
                 OverlayText(1, 0, i + 2, lbl_803122A8, PCB_FLAGS_ID(PCBCheckRecv_bss_805A6154[i].flags, half),
                             PcbConn_GetStateName(PCBCheckRecv_bss_805A6154[i].primary), portCycle, closeCount,
-                            secondaryName, PCBCheckRecv_bss_805A6154[i].hdr.bits.team,
-                            PCB_CHAR_ID(&PCBCheckRecv_bss_805A6154[i]), pending, secondary->recvRetries);
+                            secondaryName, PCBCheckRecv_bss_805A6154[i].hdr.bytes.head.role,
+                            PCB_SLOT_SCENE(&PCBCheckRecv_bss_805A6154[i]), pending, secondary->recvRetries);
             } else {
                 OverlayText(1, 0, i + 2, lbl_803122DC, PCB_FLAGS_ID(PCBCheckRecv_bss_805A6154[i].flags, half),
                             PcbConn_GetStateName(primary), primary->portCycle,
@@ -1747,8 +1605,7 @@ void DebugOverlay_DumpPcbState(void)
 }
 
 #undef FKTex
-#undef PCB_CHAR_ID
-#undef PCBCheckRecv_bss_805A6154
+#undef PCB_SLOT_SCENE
 
 /* C++ parts. MWCC emits pending weak inline copies (~TexMgr) at the next
  * declaration, so the PCBCommLifecycle declarations follow
