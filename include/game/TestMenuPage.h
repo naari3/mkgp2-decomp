@@ -5,16 +5,8 @@
  * is called by UI_PageDispatcher as Page(self, phase, -1): phase 0 enters
  * the page, 1 handles input, 2 draws. */
 
-struct InputPlayer {
-    virtual void v0();
-    virtual void v1();
-    virtual float v2();
-    virtual void v3();
-    virtual float StickRight();
-    virtual float StickLeft();
-    virtual unsigned char Pressed(int mask);
-    virtual unsigned char Held(int mask);
-};
+#include "game/types/clInputInterface.h"
+typedef clInputInterface InputPlayer;
 
 /* Menu text table entry, in 14x24 character cells; ends at text == 0. */
 struct MenuItem {

@@ -47,7 +47,7 @@ clLiveTest::~clLiveTest() {
 int clLiveTest::Update() {
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
     VoiceClip *clip = fn_801B3A50(selection);
-    float step = lbl_806D9860 * input->v2();
+    float step = lbl_806D9860 * input->GetSteering();
     if (lbl_806D9864 < step && step < lbl_806D9868)
         step = lbl_806D986C;
     fraction += step;
@@ -58,30 +58,30 @@ int clLiveTest::Update() {
         selection--;
         fraction += lbl_806D984C;
     }
-    float value = input->StickRight();
+    float value = input->GetAccelerator();
     if (value > lbl_806D9860)
         clip->length += lbl_806D9870 * (value - lbl_806D9860);
-    value = input->StickLeft();
+    value = input->GetBrake();
     if (value > lbl_806D9860) {
         clip->length = clip->length - lbl_806D9870 * (value - lbl_806D9860);
         if (clip->length < 0.0f)
             clip->length = 0.0f;
     }
-    if (input->Pressed(0x800)) {
+    if (input->IsPressed(0x800)) {
         selection++;
         fraction = lbl_806D986C;
     }
     VoiceStream_Poll();
-    if (input->Pressed(0x2000))
+    if (input->IsPressed(0x2000))
         fn_801B3980(fn_801B3A88(selection));
-    if (input->Pressed(0x400))
+    if (input->IsPressed(0x400))
         fn_801B3A4C();
     return -2;
 }
 
 void clLiveTest::Draw() {
     if (context) {
-        float axis = InputMgr_GetPlayer(GetInputManager(), 0)->v2();
+        float axis = InputMgr_GetPlayer(GetInputManager(), 0)->GetSteering();
         if (axis < lbl_806D9848)
             DrawText(context, 60, 90, 4, lbl_806D984C, "      +++++++++++++++++++++");
         else if (axis < lbl_806D9850)

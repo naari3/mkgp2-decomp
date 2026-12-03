@@ -326,7 +326,7 @@ static inline void *CourseTable801F() {
 void clEzTopForText::Update() {
     clEzTopForText *self = this;
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-    unsigned char pressed = input->Pressed(1);
+    unsigned char pressed = input->IsPressed(1);
     switch (self->state) {
     case 0:
         if (pressed == 1) {
@@ -384,7 +384,7 @@ void clEzTopForText::Update() {
         break;
     case 9:
         if (pressed == 1) {
-            if (InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(1) == 1) {
+            if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(1) == 1) {
                 self->roundIndex++;
                 self->roundIndex = WrapInRange(self->roundIndex, 0, 7);
             }
@@ -413,9 +413,9 @@ void clEzTopForText::Update() {
         unsigned char down;
         InputPlayer *player;
         player = InputMgr_GetPlayer(GetInputManager(), 0);
-        down = player->Pressed(1);
-        held = player->Held(1);
-        backward = player->StickLeft() >= lbl_806DA688;
+        down = player->IsPressed(1);
+        held = player->IsHeld(1);
+        backward = player->GetBrake() >= lbl_806DA688;
         if (down == 1) self->state2 = 0;
         if (held == 1) {
             if (self->state2 > 0) self->state2--;
@@ -440,9 +440,9 @@ void clEzTopForText::Update() {
         unsigned char down;
         InputPlayer *player;
         player = InputMgr_GetPlayer(GetInputManager(), 0);
-        down = player->Pressed(1);
-        held = player->Held(1);
-        backward = player->StickLeft() >= lbl_806DA688;
+        down = player->IsPressed(1);
+        held = player->IsHeld(1);
+        backward = player->GetBrake() >= lbl_806DA688;
         if (down == 1) self->state2 = 0;
         if (held == 1) {
             if (self->state2 > 0) self->state2--;
@@ -467,9 +467,9 @@ void clEzTopForText::Update() {
         unsigned char down;
         InputPlayer *player;
         player = InputMgr_GetPlayer(GetInputManager(), 0);
-        down = player->Pressed(1);
-        held = player->Held(1);
-        backward = player->StickLeft() >= lbl_806DA688;
+        down = player->IsPressed(1);
+        held = player->IsHeld(1);
+        backward = player->GetBrake() >= lbl_806DA688;
         if (down == 1) self->state2 = 0;
         if (held == 1) {
             if (self->state2 > 0) self->state2--;
@@ -501,13 +501,13 @@ void clEzTopForText::Update() {
     fn_8023E324(self->widgets[0], 1);
     fn_8023E324(self->widgets[1], 1);
     fn_8023E324(self->widgets[2], 1);
-    if (!input->Held(1)) {
-        if (input->Pressed(0x40) == 1) self->state--;
-        else if (input->Pressed(0x80) == 1) self->state++;
-        else if (input->Pressed(0x800)) self->state++;
+    if (!input->IsHeld(1)) {
+        if (input->IsPressed(0x40) == 1) self->state--;
+        else if (input->IsPressed(0x80) == 1) self->state++;
+        else if (input->IsPressed(0x800)) self->state++;
     }
     self->state = WrapInRange(self->state, 0, 15);
-    if (input->Pressed(0x400) == 1) self->done = 1;
+    if (input->IsPressed(0x400) == 1) self->done = 1;
 }
 
 void clEzTopForText::Draw() {
