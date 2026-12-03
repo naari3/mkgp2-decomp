@@ -11,7 +11,7 @@ public:
     unsigned char on;
     clCTaskInterface *countText;
     int f20;
-    VObj14 *gauge;
+    clCSParts *gauge; /* a clCSPartsResultRank */
     int f28;
     clCSResultGPEntry e[6];
     int highlight;

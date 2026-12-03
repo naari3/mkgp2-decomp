@@ -36,21 +36,8 @@ extern const float taRankCurve[263] = {
     75.0f, 113.0f, 151.0f, 189.0f, 227.0f, 265.0f, 303.0f
 };
 }
-struct HudGaugeData {
-    int kind;
-    char pad4[0x10];
-};
+#include "game/CSParts.h"
 
-class HudGauge : public HudGaugeData {
-public:
-    virtual ~HudGauge();
-    virtual void Start();
-    void SetKind(int v) {
-        if (v >= 0 && v < 8) {
-            kind = v;
-        }
-    }
-};
 
 #include "game/types/clResultTask.h"
 
@@ -65,15 +52,14 @@ struct CountText {
 
 #include "game/types/clCSPartsMsgWindow.h"
 struct clCSPartsAppearGhost;
-class StrDigit : public HudGauge {
+class StrDigit : public clCSParts {
 public:
-    int f18;
     StrDigit(char *res);
 };
 
-class StrGauge : public HudGauge {
+class StrGauge : public clCSParts {
 public:
-    char pad18[0x10];
+    char pad1C[0xC];
     StrGauge();
 };
 
@@ -89,23 +75,10 @@ struct clCSPartsAppearGhost : clCSPartsMsgWindow {
     virtual void m20();
     virtual ~clCSPartsAppearGhost();
     void PrintClassNames();
-    void SetKind(int v) { if (v >= 0 && v < 8) obj = v; }
 };
 
 
 
-struct GaugePos {
-    int kind;
-    unsigned char done;
-    char pad5[3];
-    float x;
-    float y;
-    float alpha;
-    void SetPos(float px, float py) {
-        x = px;
-        y = py;
-    }
-};
 
 inline bool Countdown_IsDone(Countdown *c) {
     if (c->delay > 0) {
@@ -141,10 +114,10 @@ inline void clCSResultTA_DrawRank(clCSResultTA *self, float a) {
             if (0.0f == t) {
                 self->digits[i]->Start();
             }
-            ((GaugePos *)self->digits[i])->SetPos((40.0f * (float)i + 139.0f) - 320.0f * (1.0f - t), 155.0f);
-            ((GaugePos *)self->digits[i])->alpha = a;
-            ((VObj14 *)self->digits[i])->v14();
-            ((VObj14 *)self->digits[i])->v18();
+            self->digits[i]->SetPos((40.0f * (float)i + 139.0f) - 320.0f * (1.0f - t), 155.0f);
+            self->digits[i]->alpha = a;
+            self->digits[i]->Update();
+            self->digits[i]->Draw();
         }
     }
     self->slideT += 1.0f;
@@ -152,9 +125,9 @@ inline void clCSResultTA_DrawRank(clCSResultTA *self, float a) {
     if (self->blinkT >= 60.0f) {
         self->blinkT = 0.0f;
     }
-    ((GaugePos *)self->gauge)->alpha = a;
-    ((VObj14 *)self->gauge)->v14();
-    ((VObj14 *)self->gauge)->v18();
+    self->gauge->alpha = a;
+    self->gauge->Update();
+    self->gauge->Draw();
 }
 
 
@@ -214,13 +187,13 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     for (i = 0; i < 9; i++) {
         char *res = Time_GetClockDigit(8 - i, time) + 0x998;
         digits[i] = new StrDigit(res);
-        digits[i]->SetKind(ly);
+        digits[i]->SetLayer(ly);
         digits[i]->Start();
     }
     text = new CountText(ly, 0);
     gauge = new StrGauge;
     f64 = 0;
-    gauge->SetKind(ly);
+    gauge->SetLayer(ly);
     box = new StrBox(0x74, -1, 0x1872, -1, 4);
     SpritePairOwner_Reset(box);
     SpritePairOwner_SetFrontPos(box, 286.0f, 454.0f);
@@ -235,10 +208,10 @@ clCSResultTA::~clCSResultTA() {
     int i;
     StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
     if (text != 0) ((VObjC *)text)->vC();
-    delete (VObj14 *)gauge;
+    delete gauge;
     SpritePairOwner_dtor(box, 1);
-    if (ghostMsg != 0) delete (VObj14 *)ghostMsg;
-    for (i = 0; i < 9; i++) delete (VObj14 *)digits[i];
+    if (ghostMsg != 0) delete ghostMsg;
+    for (i = 0; i < 9; i++) delete digits[i];
 }
 
 clCSPartsAppearGhost::~clCSPartsAppearGhost() {
@@ -286,12 +259,12 @@ void clCSResultTA::Update() {
             clCSPartsAppearGhost *m = new clCSPartsAppearGhost;
             self->ghostMsg = m;
             if (m != 0) {
-                self->ghostMsg->SetKind(self->layer);
+                self->ghostMsg->SetLayer(self->layer);
             }
         } else {
-            ((VObj14 *)self->ghostMsg)->v14();
+            self->ghostMsg->Update();
             if (self->ghostMsg->finished) {
-                delete (VObj14 *)self->ghostMsg;
+                delete self->ghostMsg;
                 self->ghostMsg = 0;
                 self->timer = 0.0f;
                 if (self->rank >= 0 && self->rank < 10) {
@@ -378,7 +351,7 @@ void clCSResultTA::Update() {
         }
     }
     if (self->ghostMsg != 0) {
-        ((VObj14 *)self->ghostMsg)->v18();
+        self->ghostMsg->Draw();
     }
     RumbleUpdate();
 }
@@ -391,6 +364,6 @@ void clCSResultTA::Draw() {
         }
     }
     if (ghostMsg != 0) {
-        ((VObj14 *)ghostMsg)->v1C();
+        ghostMsg->Render();
     }
 }

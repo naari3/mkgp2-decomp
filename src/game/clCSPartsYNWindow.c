@@ -137,14 +137,7 @@ inline bool Countdown_Tick(Countdown *c) {
 extern "C" void YnSelectSound(void *);
 extern "C" void fn_801676AC(void *, int);
 struct LapHudText { int f0, f4, f8; LapHudText(int); };
-struct HudGaugeData { int kind; char pad4[0x10]; };
-class HudGauge : public HudGaugeData {
-public:
-    virtual ~HudGauge();
-    virtual void Start();
-    void SetKind(int v) { if (v >= 0 && v < 8) kind = v; }
-};
-class clCSPartsWindowArrow : public HudGauge { public: int f18; clCSPartsWindowArrow(); };
+class clCSPartsWindowArrow : public clCSParts { public: clCSPartsWindowArrow(); };
 class clCSPartsYNWindow : public clCSPartsInerface {
 public:
     int mode;
@@ -154,7 +147,7 @@ public:
     int timer;
     Countdown *cd;
     LapHudText *text;
-    clCSPartsWindowArrow *gauge;
+    clCSParts *gauge; /* a clCSPartsWindowArrow */
     clCSPartsYNWindow(int n);
     virtual ~clCSPartsYNWindow();
     virtual void Update();
@@ -584,7 +577,7 @@ extern "C" void clCSPartsYNWindow_SetTimer(clCSPartsYNWindow *self, int v) {
 clCSPartsYNWindow::~clCSPartsYNWindow() {
     if (cd != 0) ((VObjC *)cd)->vC();
     fn_801676AC(text, 1);
-    delete (VObj14 *)gauge;
+    delete gauge;
 }
 clCSPartsYNWindow::clCSPartsYNWindow(int n) {
     int i;
@@ -595,7 +588,7 @@ clCSPartsYNWindow::clCSPartsYNWindow(int n) {
     cd = 0;
     text = new LapHudText(0);
     gauge = new clCSPartsWindowArrow;
-    gauge->SetKind(obj);
+    gauge->SetLayer(obj);
     for (i = 0; i < 2; i++) {
         slots[i].ox = 0.0f;
         slots[i].oy = 0.0f;

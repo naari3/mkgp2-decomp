@@ -23,7 +23,7 @@
  *                           (ResultFx.c builds it from its .sdata2 labels).
  */
 struct clCSPartsInerface {
-    int obj;                 /* sprite layer / owner handle */
+    int obj;                 /* sprite layer (SetLayer) */
     unsigned char finished;  /* set by the part when its animation is over */
     float x, y;
     float alpha;
@@ -58,6 +58,12 @@ struct clCSPartsInerface {
     virtual void Render();
 #endif
     void SetPos(float px, float py) { x = px; y = py; }
+    /* Layers 0..7 only; others are ignored. */
+    void SetLayer(int l) {
+        if (l >= 0 && l < 8) {
+            obj = l;
+        }
+    }
 };
 
 #endif /* GAME_TYPES_CLCSPARTSINERFACE_H */
