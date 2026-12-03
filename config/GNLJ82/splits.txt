@@ -10549,57 +10549,11 @@ triforce/amcoin_nm2.c:
 	.text       start:0x8028A3EC end:0x8028A598
 
 triforce/amjvs.c:
-	.text       start:0x8028A598 end:0x8028A740
-	.bss        start:0x806910B8 end:0x806937C0
-
-triforce/amjvs_nm1.c:
-	.text       start:0x8028A740 end:0x8028A808
-
-triforce/amjvs_m2.c:
-	.text       start:0x8028A808 end:0x8028A934
-
-triforce/amjvs_nm2.c:
-	.text       start:0x8028A934 end:0x8028AA40
-
-triforce/amjvs_m3.c:
-	.text       start:0x8028AA40 end:0x8028AAC0
-
-triforce/amjvs_nm3.c:
-	.text       start:0x8028AAC0 end:0x8028AC1C
-	.sbss       start:0x806D1E30 end:0x806D1E38
-
-triforce/AmJvs_GetCoin.c:
-	.text       start:0x8028AC1C end:0x8028ACEC
-
-triforce/amjvs_m4.c:
-	.text       start:0x8028ACEC end:0x8028AE64
-
-triforce/amjvs_nm4.c:
-	.text       start:0x8028AE64 end:0x8028AF48
-
-triforce/amjvs_m5.c:
-	.text       start:0x8028AF48 end:0x8028B180
-
-triforce/amjvs_nm5.c:
-	.text       start:0x8028B180 end:0x8028B3D0
-
-triforce/amjvs_m6.c:
-	.text       start:0x8028B3D0 end:0x8028B48C
-
-triforce/amjvs_nm6.c:
-	.text       start:0x8028B48C end:0x8028B9A4
-
-triforce/amjvs_m7.c:
-	.text       start:0x8028B9A4 end:0x8028BAD0
-
-triforce/amjvs_nm7.c:
-	.text       start:0x8028BAD0 end:0x8028BFB0
+	.text       start:0x8028A598 end:0x8028C158
 	.rodata     start:0x803F2768 end:0x803F2798
 	.data       start:0x804F57D0 end:0x804F5800
-	.sbss       start:0x806D1E38 end:0x806D1E40
-
-triforce/amjvs_m8.c:
-	.text       start:0x8028BFB0 end:0x8028C158
+	.bss        start:0x806910B8 end:0x806937C0
+	.sbss       start:0x806D1E30 end:0x806D1E40
 
 triforce/amnet.c:
 	.text       start:0x8028C158 end:0x8028C1B8
@@ -10628,17 +10582,8 @@ triforce/amsock.c:
 	.text       start:0x8028F45C end:0x80290ED8
 
 triforce/amsrv.c:
-	.text       start:0x80290ED8 end:0x80291134
+	.text       start:0x80290ED8 end:0x8029179C
 	.bss        start:0x80699220 end:0x806992A0
-
-triforce/amsrv_nm1.c:
-	.text       start:0x80291134 end:0x8029121C
-
-triforce/amsrv_m1.c:
-	.text       start:0x8029121C end:0x80291314
-
-triforce/amsrv_tail.c:
-	.text       start:0x80291314 end:0x8029179C
 
 triforce/acsocket.c:
 	.text       start:0x8029179C end:0x8029321C
