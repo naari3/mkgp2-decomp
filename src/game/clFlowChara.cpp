@@ -166,17 +166,6 @@ void SpriteAnim_Preload(Sprite *sprite);
 
 /* ------------------------------------------------------------------ */
 /* clFlowChara_HandleConfirm (0x801C393C): character select confirm; picks the next flow state. */
-typedef struct {
-    char pad00[0x4];
-    int visualIdx;
-    char pad08[0x60 - 0x8];
-    int next;
-    char pad64[0x68 - 0x64];
-    int cursor;
-    float timer;
-    char pad70[0xA8 - 0x70];
-    int locked[1];
-} ConfirmView;
 
 extern "C" {
 extern const float lbl_806D9B90;
@@ -298,30 +287,6 @@ struct CharaOwner {
     virtual unsigned char Begin();
     virtual void End();
 };
-struct CharaView {
-    unsigned int vtbl;
-    int selection, state;
-    unsigned char pending, padD[3];
-    int frame;
-    CharaSprite* sprites[13];
-    CharaSprite* leftArrow;
-    CharaSprite* rightArrow;
-    CharaSprite* stats[3];
-    CharaSprite* header;
-    int result;
-    unsigned char complete, display, pad66[2];
-    int cursor;
-    float timeLeft;
-    CharaOwner* owner;
-    void* lightList;
-    CharaMatrix matrix;
-    int variants[13];
-    CharaNormal* normals[13];
-    CharaNormal* alternateNormals[13];
-    clCSOrgKartModel* models[13];
-    unsigned char pad178[0x5C];
-    CharaJoint* joint;
-};
 
 /* clFlowChara, the character select flow. */
 class clFlowChara : public clFlowProcess {
@@ -397,7 +362,7 @@ static inline CharaInput* CurrentCharaInput()
 {
     return SINGLETON_INSTANCE((CharaInput*)g_pInputState);
 }
-static inline int ApplyCharaInput(CharaView* self, CharaInput* input)
+static inline int ApplyCharaInput(clFlowChara* self, CharaInput* input)
 {
     int previous = self->selection;
     self->selection += input->delta;
@@ -441,7 +406,7 @@ extern "C" {
 void CharaSelect_SetupCharacterDisplay(CharaDisplay *self, int character);
 int GetFrameIdxFromVisualIdx(void *self, int visualIdx);
 void FrameSet_SetSprite(FrameSet *self, int slot, int anim, int index, float scale);
-int clFlowChara_HandleConfirm(ConfirmView *self);
+int clFlowChara_HandleConfirm(clFlowChara *self);
 }
 
 #pragma use_lmw_stmw on
@@ -744,7 +709,7 @@ int clFlowChara::Update()
             }
             }
         }
-        if (clFlowChara_HandleConfirm((ConfirmView*)self) != -1) {
+        if (clFlowChara_HandleConfirm(self) != -1) {
             FrameSet_SetSprite((FrameSet*)self, self->selection, 0x1F, -1, FLOAT_FULL_ALPHA);
             const float* range = displayScale;
             clNormal3D_SetScale(self->normals[self->selection], range[2], 0, FLOAT_FULL_ALPHA, range[2], range[3]);
@@ -877,26 +842,26 @@ void clFlowChara::Draw() {
     }
 }
 
-extern "C" int clFlowChara_HandleConfirm(ConfirmView *self) {
+extern "C" int clFlowChara_HandleConfirm(clFlowChara *self) {
     char *input;
     PlayerData *pd;
     unsigned char flag;
 
-    if (self->next != -1) {
-        return self->next;
+    if (self->result != -1) {
+        return self->result;
     }
-    self->timer -= lbl_806D9B90;
+    self->timeLeft -= lbl_806D9B90;
     InputMgr_GetPlayer(GetInputManager(), 0);
     if ((input = g_pInputState) == 0) {
         input = 0;
     }
-    if (*(int *)(input + 0x18) == 1 || self->timer < FLOAT_SPRITE_INIT_TIME) {
+    if (*(int *)(input + 0x18) == 1 || self->timeLeft < FLOAT_SPRITE_INIT_TIME) {
         SetRumbleMode(0, 1, 1);
         pd = &g_playerData;
-        g_characterId = GetFrameIdxFromVisualIdx(self, self->visualIdx);
-        if (self->locked[self->cursor] >= 1) {
+        g_characterId = GetFrameIdxFromVisualIdx(self, self->selection);
+        if (self->variants[self->cursor] >= 1) {
             SetKartVariant(2);
-            self->next = 0xF;
+            self->result = 0xF;
         } else {
             SetKartVariant(0);
             flag = 0;
@@ -912,19 +877,19 @@ extern "C" int clFlowChara_HandleConfirm(ConfirmView *self) {
             }
             if (!flag) {
                 if (g_gameMode == 0) {
-                    self->next = 0x15;
+                    self->result = 0x15;
                 } else {
-                    self->next = 0x17;
+                    self->result = 0x17;
                 }
             } else {
-                self->next = 0x13;
+                self->result = 0x13;
             }
         }
-        self->timer = FLOAT_BRIGHTNESS_DARK;
+        self->timeLeft = FLOAT_BRIGHTNESS_DARK;
         PlayCourseNameVoice(g_characterId);
     }
-    FlowTimer_Set(self->timer);
-    return self->next;
+    FlowTimer_Set(self->timeLeft);
+    return self->result;
 }
 
 extern "C" void FrameSet_SetSprite(FrameSet *self, int slot, int anim, int index, float scale) {
