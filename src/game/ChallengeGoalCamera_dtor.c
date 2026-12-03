@@ -11,7 +11,7 @@ struct Holder {
     Obj *obj;
 };
 
-extern "C" Holder *fn_80124C84(Holder *self, short flag)
+extern "C" Holder *ChallengeGoalCamera_dtor(Holder *self, short flag)
 {
     if (self != 0) {
         if (self->obj != 0) {

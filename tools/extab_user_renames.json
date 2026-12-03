@@ -5027,7 +5027,7 @@
     "__dt__12KartMovementFv": "CarObject_Dtor",
     "__dt__11LakituStartFv": "LakituStart_Dtor",
     "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
-    "__dt__19ChallengeGoalCameraFv": "fn_80124C84",
+    "__dt__19ChallengeGoalCameraFv": "ChallengeGoalCamera_dtor",
     "__dt__8ItemSlotFv": "fn_8023E808",
     "__dt__3HUDFv": "fn_80254134",
     "__ct__16JumpDistanceModeFv": "JumpDistanceMode_Init",
@@ -6468,13 +6468,13 @@
     "@822": "@etb_8000C47C",
     "@823": "@eti_80024A04"
   },
-  "src/game/fn_8012A71C.cpp": {
-    "extab_fn_8012A71C": "@etb_8000C698",
-    "extabindex_fn_8012A71C": "@eti_80024A28"
+  "src/game/KartPreview_Update.cpp": {
+    "extab_KartPreview_Update": "@etb_8000C698",
+    "extabindex_KartPreview_Update": "@eti_80024A28"
   },
-  "src/game/fn_8012B48C.cpp": {
-    "extab_fn_8012B48C": "@etb_8000C6A8",
-    "extabindex_fn_8012B48C": "@eti_80024A40",
+  "src/game/KartPreview_ctor.cpp": {
+    "extab_KartPreview_ctor": "@etb_8000C6A8",
+    "extabindex_KartPreview_ctor": "@eti_80024A40",
     "__ct__10clNormal3DFPvi": "clNormal3D_Construct",
     "__ct__10KartTireFXFiiP4JObjP4JObjP4JObjP4JObj": "KartTireFX_Ctor"
   },
@@ -6535,7 +6535,7 @@
     "__ct__10KartDriverFiiPviii": "KartDriver_New_Full",
     "__ct__13TornadoEffectFiP10KartDriverffiif": "TornadoEffect_Ctor",
     "__ct__16KartAudioChannelFiiiii": "KartAudioChannel_Init",
-    "__ct__7KPRivalFiPv": "fn_8012B48C",
+    "__ct__7KPRivalFiPv": "KartPreview_ctor",
     "__ct__11LakituStartFPCvifff": "LakituStart_Init",
     "__ct__7Scene3DFi": "Scene3D_Init",
     "__ct__19ChallengeGoalCameraFv": "ChallengeGoalCamera_Init",
@@ -11454,7 +11454,7 @@
     "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
     "__dt__11LakituStartFv": "LakituStart_Dtor",
     "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
-    "__dt__19ChallengeGoalCameraFv": "fn_80124C84",
+    "__dt__19ChallengeGoalCameraFv": "ChallengeGoalCamera_dtor",
     "__dt__3HUDFv": "fn_80254134",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"

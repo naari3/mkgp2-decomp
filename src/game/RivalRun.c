@@ -1666,7 +1666,7 @@ extern void SetPlayerCarObject(void *);
 extern void SetResourceLoadingFlag(int);
 extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
-extern void fn_80124C84(void *, int);
+extern void ChallengeGoalCamera_dtor(void *, int);
 extern void WeatherSystem_Dtor(void *, int);
 extern void CollisionMgr_dtor(void *, int);
 extern void fn_80254134(void *, int);
@@ -1753,7 +1753,7 @@ clCGameRB::~clCGameRB()
         CollisionMgr_dtor(self->collision, 1);
         delete (RRVirtual *)self->scene;
         LakituStart_Dtor(self->lakitu, 1);
-        fn_80124C84(self->goalCamera, 1);
+        ChallengeGoalCamera_dtor(self->goalCamera, 1);
         SetPlayerCarObject(0);
         delete (RRCarVirtual *)self->car;
         RRDestroyRival(self->rival);

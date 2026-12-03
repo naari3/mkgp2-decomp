@@ -5203,7 +5203,7 @@ game/ChallengeGoalCamera_Update.c:
 	extabindex  start:0x8002489C end:0x800248A8
 	.text       start:0x80124AE8 end:0x80124C84
 
-game/fn_80124C84.c:
+game/ChallengeGoalCamera_dtor.c:
 	extab       start:0x8000BEC0 end:0x8000BEC8
 	extabindex  start:0x800248A8 end:0x800248B4
 	.text       start:0x80124C84 end:0x80124CF4
@@ -5282,22 +5282,22 @@ game/dtor_8012A5AC.c:
 	extabindex  start:0x80024A10 end:0x80024A1C
 	.text       start:0x8012A5AC end:0x8012A61C
 
-game/fn_8012A61C.c:
+game/KartPreview_Draw.c:
 	extab       start:0x8000C690 end:0x8000C698
 	extabindex  start:0x80024A1C end:0x80024A28
 	.text       start:0x8012A61C end:0x8012A71C
 
-game/fn_8012A71C.cpp:
+game/KartPreview_Update.cpp:
 	extab       start:0x8000C698 end:0x8000C6A0
 	extabindex  start:0x80024A28 end:0x80024A34
 	.text       start:0x8012A71C end:0x8012B394
 
-game/fn_8012B394.c:
+game/KartPreview_dtor.c:
 	extab       start:0x8000C6A0 end:0x8000C6A8
 	extabindex  start:0x80024A34 end:0x80024A40
 	.text       start:0x8012B394 end:0x8012B48C
 
-game/fn_8012B48C.cpp:
+game/KartPreview_ctor.cpp:
 	extab       start:0x8000C6A8 end:0x8000C720
 	extabindex  start:0x80024A40 end:0x80024A4C
 	.text       start:0x8012B48C end:0x8012B924
@@ -5305,12 +5305,12 @@ game/fn_8012B48C.cpp:
 game/KartPreviewAnim.c:
 	.text       start:0x8012B924 end:0x8012BDA4
 
-game/fn_8012BDA4.c:
+game/KartPreview_StartPose.c:
 	extab       start:0x8000C720 end:0x8000C728
 	extabindex  start:0x80024A4C end:0x80024A58
 	.text       start:0x8012BDA4 end:0x8012BDF4
 
-game/fn_8012BDF4.c:
+game/KartPreview_Clear.c:
 	.text       start:0x8012BDF4 end:0x8012BF5C
 
 game/CGameCoin_8012BF5C.cpp:

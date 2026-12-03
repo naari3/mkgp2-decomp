@@ -1,4 +1,4 @@
-/* fn_8012B394: deleting destructor of the kart preview (kart, tires,
+/* KartPreview_dtor: deleting destructor of the kart preview (kart, tires,
  * driver and the part models). */
 #include "game/types/KartPreviewParts.h"
 
@@ -6,7 +6,7 @@ extern void Object_DtorWithGXSync(void *obj, int del);
 extern void KartTireFX_Dtor(void *fx, int del);
 extern void MemoryManager_TimedFree(void *p);
 
-KartPreviewParts *fn_8012B394(KartPreviewParts *self, short flag)
+KartPreviewParts *KartPreview_dtor(KartPreviewParts *self, short flag)
 {
     int i;
 

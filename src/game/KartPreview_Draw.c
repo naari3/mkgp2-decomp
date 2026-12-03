@@ -1,4 +1,4 @@
-/* fn_8012A61C: draws the preview kart, its driver model and the optional
+/* KartPreview_Draw: draws the preview kart, its driver model and the optional
  * attachment bound to a joint of the driver. */
 #include "game/types/HSD_JObj.h"
 
@@ -42,7 +42,7 @@ static inline void SetupJointMatrix(HSD_JObj *jobj)
     }
 }
 
-void fn_8012A61C(KartPreviewDraw *self)
+void KartPreview_Draw(KartPreviewDraw *self)
 {
     HSD_JObj *j;
 

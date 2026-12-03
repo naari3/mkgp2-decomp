@@ -1,7 +1,7 @@
-/* fn_8012BDF4: clears a kart preview before its models are loaded. */
+/* KartPreview_Clear: clears a kart preview before its models are loaded. */
 #include "game/types/KartPreviewParts.h"
 
-void fn_8012BDF4(KartPreviewParts *self)
+void KartPreview_Clear(KartPreviewParts *self)
 {
     int i;
 
