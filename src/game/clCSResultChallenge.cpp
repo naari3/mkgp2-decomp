@@ -23,7 +23,7 @@ extern unsigned char lbl_806D7CC0[4];
 
 #include "game/types/Spark.h"
 
-#include "game/types/StepHolder.h"
+struct HudResSet;
 
 #include "game/types/KartVariant.h"
 
@@ -102,7 +102,7 @@ extern const float lbl_806D7CD4;
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
 void clCSResultChallenge_Load(void);
-void clCSResultChallenge_TickHud(StepHolder *self);
+void clCSResultChallenge_TickHud(class clCSResultChallenge *self);
 extern "C" void ChallengeResultHud_Update(HudResSet *set);
 void ChallengeResultHud_AnimResult(struct HudResSet *o);
 void ChallengeResultHud_AnimExtra(struct HudResSet *o);
@@ -328,9 +328,9 @@ extern "C" void clCSResultChallenge_Load(void) {
 }
 
 #pragma auto_inline off
-extern "C" void clCSResultChallenge_TickHud(StepHolder *self) {
-    ChallengeResultHud_Update(self->step);
-    if (self->step->state == 5) {
+extern "C" void clCSResultChallenge_TickHud(clCSResultChallenge *self) {
+    ChallengeResultHud_Update(self->step.p);
+    if (self->step.p->state == 5) {
         self->t = lbl_806D7C2C;
         self->state = 4;
     }
@@ -618,7 +618,7 @@ void clCSResultChallenge::Update() {
         break;
     }
     case 2:
-        clCSResultChallenge_TickHud((StepHolder *)this);
+        clCSResultChallenge_TickHud(this);
         break;
     case 4:
         if (this->t >= 180.0f) {
