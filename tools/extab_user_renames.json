@@ -6633,7 +6633,7 @@
     "extab_fn_8010C110": "@etb_8000B8E4",
     "extabindex_fn_8010C110": "@eti_8002426C"
   },
-  "src/game/fn_80112DDC.c": {
+  "src/game/Item_Tick_SuperStar.c": {
     "extab_fn_80112DDC": "@etb_8000B98C",
     "extabindex_fn_80112DDC": "@eti_80024368"
   },

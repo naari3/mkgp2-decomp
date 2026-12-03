@@ -5,7 +5,7 @@
 #include "game/types/Vec.h"
 
 /* Work area (ItemObject::work) of the hand-thrown item kinds 0x5A/0x5B
- * (fn_8010376C, held/thrown by fn_80103144) and 0x5E/0x5F (fn_8010670C,
+ * (fn_8010376C, held/thrown by fn_80103144) and 0x5E/0x5F (Item_Tick_FireBall,
  * held/thrown by fn_80105EB4): held in the hand, thrown along the ground
  * with a few bounces, then stuck to, bounced off or lost behind a kart. */
 typedef struct ThrownItemWork ThrownItemWork;

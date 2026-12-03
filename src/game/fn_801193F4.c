@@ -318,7 +318,7 @@ void fn_80119AB4(ItemObject *self, GabyouTripleWork *sub)
 }
 
 
-void fn_80119D44(ItemObject *self)
+void Item_Tick_BananaTrain(ItemObject *self)
 {
     GabyouTripleWork *sub = (GabyouTripleWork *)self->work;
     int i;

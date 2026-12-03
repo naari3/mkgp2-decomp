@@ -4,7 +4,7 @@
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-/* Work area (ItemObject::work) of the item with model 0x92 (fn_80117020):
+/* Work area (ItemObject::work) of the item with model 0x92 (Item_Tick_GunyaGummi):
  * held with a squash-and-stretch anim (fn_80116DD0), thrown (fn_80116960),
  * squashed on landing (fn_80116120), bouncing in place (fn_80116640) and
  * rebounding off the kart it hit (fn_801163C8). */

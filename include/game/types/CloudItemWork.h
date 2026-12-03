@@ -5,7 +5,7 @@
 #include "game/types/Vec.h"
 
 /* Work area (ItemObject::work) of the cloud items, kinds 0x71..0x73
- * (thunder cloud "raiun", snow cloud "yukigumo"; fn_8010D270): it rides
+ * (thunder cloud "raiun", snow cloud "yukigumo"; Item_Tick_Kumo): it rides
  * over a kart with its effect until the timer runs out. */
 typedef struct CloudItemWork CloudItemWork;
 struct CloudItemWork {
