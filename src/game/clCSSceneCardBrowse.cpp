@@ -25,15 +25,6 @@ extern unsigned char lbl_806D84D8[4];
 
 #include "game/types/InputState.h"
 
-struct MenuTarget {
-    char pad0[0xc];
-    unsigned char sel;
-    char padD[0xa8 - 0xd];
-    unsigned char unlocked[60];
-    char padE4[0x19d - 0xe4];
-    unsigned char flag;
-};
-
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 
