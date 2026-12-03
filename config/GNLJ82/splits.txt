@@ -5468,7 +5468,7 @@ game/misc3d/Time_GetClockDigit.c:
 	.text       start:0x80167744 end:0x801678FC
 	.data       start:0x80490FB8 end:0x80490FDC
 
-game/misc3d/fn_801678FC.cpp:
+game/misc3d/DrawScreenFill.cpp:
 	extab       start:0x8000FFA8 end:0x8000FFC0
 	extabindex  start:0x80025EA4 end:0x80025EB0
 	.text       start:0x801678FC end:0x80167A24
@@ -5852,7 +5852,7 @@ game/mapobject/fn_8017A68C.cpp:
 	.text       start:0x8017A68C end:0x8017AA80
 	.rodata     start:0x80371E98 end:0x80371F28
 
-game/mapobject/fn_8017AA80.cpp:
+game/mapobject/clModelMgr_Draw.cpp:
 	extab       start:0x800118B0 end:0x800118B8
 	extabindex  start:0x800268DC end:0x800268E8
 	.text       start:0x8017AA80 end:0x8017AB28
@@ -5862,7 +5862,7 @@ game/mapobject/fn_8017AB28.cpp:
 	extabindex  start:0x800268E8 end:0x800268F4
 	.text       start:0x8017AB28 end:0x8017AC54
 
-game/mapobject/fn_8017AC54.cpp:
+game/mapobject/clModelMgr_Update.cpp:
 	extab       start:0x800118C0 end:0x800118C8
 	extabindex  start:0x800268F4 end:0x80026900
 	.text       start:0x8017AC54 end:0x8017ACBC
@@ -5870,7 +5870,7 @@ game/mapobject/fn_8017AC54.cpp:
 game/mapobject/fn_8017ACBC.c:
 	.text       start:0x8017ACBC end:0x8017ACF4
 
-game/mapobject/fn_8017ACF4.c:
+game/mapobject/clModelMgr_Delete.c:
 	extab       start:0x800118C8 end:0x800118D0
 	extabindex  start:0x80026900 end:0x8002690C
 	.text       start:0x8017ACF4 end:0x8017AD54
@@ -5880,7 +5880,7 @@ game/mapobject/clModelGroup_Dtor.cpp:
 	extabindex  start:0x8002690C end:0x80026924
 	.text       start:0x8017AD54 end:0x8017B1C0
 
-game/mapobject/fn_8017B1C0.cpp:
+game/mapobject/clModelMgr_Ctor.cpp:
 	extab       start:0x800118E0 end:0x800118F8
 	extabindex  start:0x80026924 end:0x80026930
 	.text       start:0x8017B1C0 end:0x8017B688
@@ -6139,17 +6139,17 @@ game/autodata/rodata_80377F60.c:
 game/misc3d/Float_Abs.c:
 	.text       start:0x8018D638 end:0x8018D64C
 
-game/misc3d/fn_8018D64C.c:
+game/misc3d/RainScreen_Draw.c:
 	extab       start:0x80011F20 end:0x80011F28
 	extabindex  start:0x80026F30 end:0x80026F3C
 	.text       start:0x8018D64C end:0x8018D6F0
 
-game/objview/fn_8018D6F0.c:
+game/objview/RainScreen_Update.c:
 	extab       start:0x80011F28 end:0x80011F30
 	extabindex  start:0x80026F3C end:0x80026F48
 	.text       start:0x8018D6F0 end:0x8018D7CC
 
-game/objview/fn_8018D7CC.c:
+game/objview/RainScreen_Dtor.c:
 	extab       start:0x80011F30 end:0x80011F38
 	extabindex  start:0x80026F48 end:0x80026F54
 	.text       start:0x8018D7CC end:0x8018D82C
@@ -8297,7 +8297,7 @@ game/KartVariantBindings.cpp:
 	.text       start:0x8023D1B4 end:0x8023D2B4
 	.data       start:0x804EE5D8 end:0x804EE618
 
-game/fn_8023D2B4.c:
+game/ItemAliasSprite_Render.c:
 	.text       start:0x8023D2B4 end:0x8023D2B8
 
 game/ItemAliasSpriteDraw.cpp:
@@ -8323,7 +8323,7 @@ game/ItemUnlockGridResolve.c:
 game/ItemUnlockGrid.c:
 	.text       start:0x8023D7A8 end:0x8023D8F8
 
-game/fn_8023D8F8.c:
+game/ItemRes_GetDatPathByKey.c:
 	extab       start:0x8001CB7C end:0x8001CB84
 	extabindex  start:0x8002AE48 end:0x8002AE54
 	.text       start:0x8023D8F8 end:0x8023D918
@@ -8415,7 +8415,7 @@ game/SpriteGroupCreate.cpp:
 	extabindex  start:0x8002AF5C end:0x8002AF68
 	.text       start:0x8023F444 end:0x8023F5B4
 
-game/fn_8023F5B4.cpp:
+game/Sprite_CreateOnce.cpp:
 	extab       start:0x8001CDFC end:0x8001CE14
 	extabindex  start:0x8002AF68 end:0x8002AF74
 	.text       start:0x8023F5B4 end:0x8023F65C
