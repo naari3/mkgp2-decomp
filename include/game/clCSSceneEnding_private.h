@@ -4,7 +4,7 @@
 #include "game/PlayerDataProgressPrivate.h"
 struct ResultPart {
     virtual ~ResultPart();
-    virtual void v0C(); virtual void v10(); virtual unsigned char v14();
+    virtual void Update(); virtual void Draw(); virtual unsigned char IsFinished();
 };
 struct ResultDialog : ResultPart { char data[0xe8-4]; ResultDialog(int); };
 struct ResultParamsSprite {

@@ -261,16 +261,16 @@ extern void SpriteHandle_ResetAll(void);
 
 struct clCSSceneEnding::clTaskInterface {
     virtual ~clTaskInterface();
-    virtual void v0C();
-    virtual void v10();
-    virtual int v14();
+    virtual void Update();
+    virtual void Draw();
+    virtual int IsFinished();
 };
 
 struct clAccoladeTask : clCSSceneEnding::clTaskInterface {
     virtual ~clAccoladeTask();
-    virtual void v0C();
-    virtual void v10();
-    virtual int v14();
+    virtual void Update();
+    virtual void Draw();
+    virtual int IsFinished();
     char pad4[0x1c - 4];
     void *p1c;
     ResultInner *inner;
@@ -287,9 +287,9 @@ extern "C" void ClSound_Stop(int id);
 
 struct clMessageTask : clCSSceneEnding::clTaskInterface {
     virtual ~clMessageTask();
-    virtual void v0C();
-    virtual void v10();
-    virtual int v14();
+    virtual void Update();
+    virtual void Draw();
+    virtual int IsFinished();
     int idx;
     char pad8[0x6c - 8];
     SpriteHolder spr;
@@ -354,9 +354,9 @@ struct ResCtrlR {
 struct clStaffrollTask : clCSSceneEnding::clTaskInterface {
     clStaffrollTask(int idx);
     virtual ~clStaffrollTask();
-    virtual void v0C();
-    virtual void v10();
-    virtual int v14();
+    virtual void Update();
+    virtual void Draw();
+    virtual int IsFinished();
     int mode;
     int half;
     int idx;
@@ -526,7 +526,6 @@ extern const float lbl_806D8674;
 extern const float lbl_806D878C;
 extern const float lbl_806D8790;
 
-void fn_8015E608(ResultPartE608 *o) ;
 }
 
 struct clCSSceneGetTitle : clSceneInterface {
@@ -562,14 +561,12 @@ typedef struct {
     float b;
 } Obj8015CD40;
 
-int fn_8015CD40(Obj8015CD40 *o) ;
 
 typedef struct {
     char pad0[0x10];
     int state;
 } Obj8015E1D4;
 
-unsigned char fn_8015E1D4(Obj8015E1D4 *o) ;
 
 typedef struct {
     char pad0[0x10];
@@ -579,9 +576,7 @@ typedef struct {
     void *p6c;
 } Obj8015E804;
 
-void fn_8015E804(Obj8015E804 *o) ;
 
-unsigned char fn_8015E84C(Obj8015E804 *o) ;
 
 
 
@@ -614,7 +609,6 @@ typedef struct {
     char res80[4];
 } Obj8015E48C;
 
-void fn_8015E48C(Obj8015E48C *o) ;
 
 extern void SpritePairOwner_Draw(void *p);
 extern void SpriteAnim_Sample(void *obj, int id, float *out);
@@ -840,7 +834,6 @@ static inline void RYBuf_Draw(char *buf) {
     SpriteHandle_DrawOnce(buf, 0);
 }
 
-void fn_8015DEBC(ResultPartYD *o) ;
 
 }
 
@@ -919,7 +912,6 @@ extern const float lbl_806D8784;
 extern const float lbl_806D86F0;
 extern const float lbl_806D8788;
 
-void fn_8015E1E8(ResultPartBUpdate *o) ;
 }
 
 
@@ -1422,7 +1414,6 @@ static inline void Fade_Update(ResultFadeV *f) {
     }
 }
 
-void fn_8015CD74(ResultPartYU *o) ;
 }
 
 

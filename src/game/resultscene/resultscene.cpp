@@ -171,18 +171,18 @@ SpriteHolder::~SpriteHolder() throw() {
 
 clCSSceneEnding::clTaskInterface::~clTaskInterface() {}
 
-int clCSSceneEnding::clTaskInterface::v14() { return 1; }
+int clCSSceneEnding::clTaskInterface::IsFinished() { return 1; }
 
-void clCSSceneEnding::clTaskInterface::v0C() {}
+void clCSSceneEnding::clTaskInterface::Update() {}
 
-void clCSSceneEnding::clTaskInterface::v10() {}
+void clCSSceneEnding::clTaskInterface::Draw() {}
 
-int clMessageTask::v14() {
+int clMessageTask::IsFinished() {
     Obj8015E804 *o = reinterpret_cast<Obj8015E804 *>(this);
     return o->mode;
 }
 
-void clMessageTask::v10() {
+void clMessageTask::Draw() {
     Obj8015E804 *o = reinterpret_cast<Obj8015E804 *>(this);
     if (o->mode != 1) {
         SpriteHandle_DrawOnce(o->sub, 3);
@@ -190,7 +190,7 @@ void clMessageTask::v10() {
     }
 }
 
-void clMessageTask::v0C() {
+void clMessageTask::Update() {
     ResultPartE608 *o = reinterpret_cast<ResultPartE608 *>(this);
     InputPlayer *pl;
     if (o->done == 1) return;
@@ -246,7 +246,7 @@ clMessageTask::~clMessageTask() {
     }
 }
 
-void clAccoladeTask::v10() {
+void clAccoladeTask::Draw() {
     Obj8015E48C *o = reinterpret_cast<Obj8015E48C *>(this);
     int i;
     if (o->on) {
@@ -261,7 +261,7 @@ void clAccoladeTask::v10() {
     }
 }
 
-void clAccoladeTask::v0C() {
+void clAccoladeTask::Update() {
     ResultPartBUpdate *o = reinterpret_cast<ResultPartBUpdate *>(this);
     if (o->stage == 6) return;
     if (!o->soundStarted) {
@@ -332,7 +332,7 @@ void clAccoladeTask::v0C() {
     if (!o->on) o->on = 1;
 }
 
-int clAccoladeTask::v14() {
+int clAccoladeTask::IsFinished() {
     Obj8015E1D4 *o = reinterpret_cast<Obj8015E1D4 *>(this);
     return o->state == 6;
 }
@@ -344,7 +344,7 @@ clAccoladeTask::~clAccoladeTask() {
     SpriteHandle_ResetAll();
 }
 
-void clStaffrollTask::v10() {
+void clStaffrollTask::Draw() {
     ResultPartYD *o = reinterpret_cast<ResultPartYD *>(this);
     if (o->active) {
         RYBuf_Draw(o->buf);
@@ -439,7 +439,7 @@ void EndingText_Draw(void *unused, float x, float y, int color, const char *text
 
 #pragma push
 #pragma opt_common_subs off
-void clStaffrollTask::v0C() {
+void clStaffrollTask::Update() {
     int i;
     float a;
     timer += lbl_806D8674;
@@ -515,7 +515,7 @@ void clStaffrollTask::v0C() {
 }
 #pragma pop
 
-int clStaffrollTask::v14() {
+int clStaffrollTask::IsFinished() {
     Obj8015CD40 *o = reinterpret_cast<Obj8015CD40 *>(this);
     if (o->a > lbl_806D86D8 || o->b >= lbl_806D86A4) return 1;
     return 0;
