@@ -11,7 +11,7 @@ public:
 
 extern CourseObjectSlot g_drawEffectSlots[0x200];
 extern "C" cLNormal3DWrap_Mgr *g_normal3DWrapMgr;
-extern "C" void fn_8022B278(void);
+extern "C" void TireSprite_Load(void);
 
 extern "C" void CourseObjectManager_Init(void) {
     int i;
@@ -20,5 +20,5 @@ extern "C" void CourseObjectManager_Init(void) {
         g_drawEffectSlots[i].active = 0;
     }
     g_normal3DWrapMgr = new cLNormal3DWrap_Mgr;
-    fn_8022B278();
+    TireSprite_Load();
 }
