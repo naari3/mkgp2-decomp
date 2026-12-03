@@ -57,19 +57,8 @@ struct clMnHandleFont {
 
 
 
-struct CcScene {
-    virtual ~CcScene();
-    virtual bool IsReady();
-    virtual void Finish();
-    char pad[0x3080];
-    CcScene(const char *name);
-};
-
-struct CcLObjList {
-    char pad[0x28];
-    CcLObjList(const char *name, int mode);
-    ~CcLObjList();
-};
+#include "game/types/clCamera.h"
+#include "game/types/LObjList.h"
 
 struct CcNormal3D {
     char pad[0x5C];
@@ -79,8 +68,8 @@ struct CcNormal3D {
 
 /* Character-class 3D badge (vtable __vt__12clMnBackTask). */
 struct clMnBackTask : clMnTaskInterface {
-    VHolder<CcScene> scene;
-    VHolder<CcLObjList> lobj;
+    VHolder<clCamera> scene;
+    VHolder<LObjList> lobj;
     VHolder<CcNormal3D> model0;
     VHolder<CcNormal3D> model1;
     VHolder<clFloatCounter> fade;
@@ -96,14 +85,14 @@ static inline void SetModelAlpha(CcNormal3D *m, float a) {
     Object_SetColorRGBA(m, 0, lbl_806DA878, lbl_806DA878, lbl_806DA878, a);
 }
 
-inline void VHolder<CcLObjList>::Reset(CcLObjList *q) throw() {
+inline void VHolder<LObjList>::Reset(LObjList *q) throw() {
     if (p != q) {
         delete p;
         p = q;
     }
 }
 
-inline void VHolder<CcScene>::Reset(CcScene *q) throw() {
+inline void VHolder<clCamera>::Reset(clCamera *q) throw() {
     if (p != q) {
         delete p;
         p = q;
@@ -114,8 +103,8 @@ inline void VHolder<CcScene>::Reset(CcScene *q) throw() {
 clMnBackTask::clMnBackTask(int id) : clMnTaskInterface(id), fade(new clFloatCounter(lbl_806DA880)) {
     const char *name = lbl_803C0064[0];
     ccClass = g_ccClass;
-    scene.Reset(new CcScene(name));
-    lobj.Reset(new CcLObjList(name, 1));
+    scene.Reset(new clCamera(name));
+    lobj.Reset(new LObjList(name, 1));
     model0.Reset(new CcNormal3D(name, 0));
     clNormal3D_SetScale(model0.p, lbl_806DA880, 0, lbl_806DA8C0, lbl_806DA880, lbl_806DA880);
     name = lbl_803C0064[1];
@@ -166,12 +155,12 @@ void clMnBackTask::Update() {
 void clMnBackTask::Draw() {
     clMnBackTask *self = this;
     HSD_StateInvalidate(-1);
-    if (self->scene.p->IsReady()) {
+    if (self->scene.p->Ready()) {
         LObjList_ApplyForCObj(self->lobj.p);
         CObj_DebugVizPathFlush(self->scene.p);
         Object_RenderJObjTree(self->model0.p, 7);
         Object_RenderJObjTree(self->model1.p, 7);
-        self->scene.p->Finish();
+        self->scene.p->Render();
     }
 }
 
