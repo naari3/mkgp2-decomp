@@ -24,7 +24,7 @@ struct ItemModelSet {
             o = objs[i];
             for (; e->id != -1; e++, o++) {
                 const void *desc = fn_8023D8F8(e->id);
-                if (desc) *o = new clNormal3D(desc, 1);
+                if (desc) *o = new clNormal3D((const char *)desc, 1);
                 else *o = 0;
                 if (*o) Object_SetColorAlphaOnly(*o, lbl_806DA7D8, 0);
             }

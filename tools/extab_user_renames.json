@@ -1057,7 +1057,7 @@
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
     "__RTTI__11clWCBlossom": "global:data_80495F98_data_806CFCC8",
     "__RTTI__16clMapEffectParts": "global:data_80495F98_data_806CFCC0",
-    "__ct__10clNormal3DFPCvi": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@191": "global:lbl_8037D930",
@@ -5541,7 +5541,7 @@
   "src/game/mapeffect/Cave16ACtor.cpp": {
     "__ct__6Obj16AFv": "fn_8018D82C",
     "__ct__7Zone16AFPCvi": "ZoneList_ctor",
-    "__ct__10clNormal3DFPCvi": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
     "__RTTI__16clMapEffectParts": "data_80490FE0_data_806CFA18",
     "@174": "global:lbl_8036D4CC",
@@ -5744,7 +5744,7 @@
     "__vt__8clModelM": "clModelM_vtable_80491710"
   },
   "src/game/mapobject/clModelGroup_Ctor.cpp": {
-    "__ct__10clNormal3DFPCvi": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__dt__7clModelFv": "dtor_8017B07C",
     "__vt__7clModel": "clModel_vtable_80491758",
     "__vt__8clModelP": "clModelP_vtable_80491748",
@@ -5753,7 +5753,7 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/ModelBank_GetInstance.cpp": {
-    "__ct__10clNormal3DFPCvi": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@142": "@etb_80017700",
@@ -5796,7 +5796,7 @@
   "src/game/ItemModelSet_GetInstance.cpp": {
     "@135": "@etb_80017740",
     "@136": "@eti_80029120",
-    "__ct__10clNormal3DFPCvi": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -6775,7 +6775,7 @@
     "__RTTI__8clWCSnow": "global:data_80495F98_data_806CFCE0",
     "__RTTI__16clMapEffectParts": "global:data_80495F98_data_806CFCD8",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
-    "__ct__10clNormal3DFPCvi": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__ct__9PartTableFPCvi": "ZoneList_ctor",
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
     "__dt__9GXChannelFv": "dtor_8007D9C4"
@@ -6898,7 +6898,7 @@
   },
   "src/game/LakituStart_Init.cpp": {
     "__ct__11LakituStartFPCvifff": "LakituStart_Init",
-    "__ct__10clNormal3DFPCvi": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -7120,7 +7120,7 @@
     "@178": "@eti_80025A00"
   },
   "src/game/mapeffect/MapEffectFA.cpp": {
-    "__ct__10clNormal3DFPCvi": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -7364,7 +7364,7 @@
     "__dt__9GXChannelFv": "dtor_8007D9C4",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__10clNormal3DFPCvi": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__ct__16clRBShootingStarFP10clNormal3D": "clRBShootingStar_ctor",
     "__RTTI__16clMapEffectParts": "data_80491988_data_806CFC48",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
@@ -7451,7 +7451,7 @@
     "__ct__11clKPThunderFP11RenderJoint": "clKPThunder_ctor",
     "__RTTI__16clMapEffectParts": "data_804911C4_data_806CFA88",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
-    "__ct__10clNormal3DFPvi": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@121": "lbl_8036E118",
     "@123": "lbl_8036E124",
@@ -9089,7 +9089,7 @@
     "@205": "sCreateMsg",
     "__RTTI__16clMapEffectParts": "data_80491988_data_806CFBE8",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
-    "__ct__10clNormal3DFPvi": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
