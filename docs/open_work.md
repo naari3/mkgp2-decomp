@@ -1786,6 +1786,13 @@ piece of the port's C++ ABI bridge) and from typed members.
     how TornadoEffect.c's TE_PTR was kept). 34 macros in 16 sources went,
     plus the nine unused byte-offset accessors of DrawEffectAccess.h
     (F, I, U32, P, V, S8, U8, STATE, FINISHED; V_ and SLOT are still used).
+  - Order files tested entry by entry (remove one unit's entry, rebuild,
+    compare main.dol): all four units of tools/text_order.json are still
+    needed (STLContainer, CGameCoin_8012BF5C, clCSSceneAttract,
+    auto_ONKARTHIT_block). Of the 18 units in tools/extab_order.json only
+    Item.c's entry was stale and is removed (17 left). Bytes off without
+    the entry, as a size hint: clGame.c 23, HudFlow / HudResultFlow /
+    HudAlternate 46-47, JointTracks 65, clItemBoxManager 126.
 
 ### Who is on what (2026-12-01 15:12Z)
 
