@@ -1,5 +1,6 @@
 #ifndef GAME_TYPES_CLMNCARDRENEW_H
 #define GAME_TYPES_CLMNCARDRENEW_H
+#include "game/types/clButtonLamp.h"
 #include "game/types/clMnCardClasses.h"
 #include "game/types/PlayerData.h"
 #pragma auto_inline off
@@ -24,7 +25,6 @@ struct clMnCardRenew : clMnCardT0Interface {
     void SelectNo();
     void Select();
 };
-struct CreditDisplay { char pad[8]; int mode; void SetMode(int v) { mode=v; } };
 extern "C" {
 extern PlayerData g_playerData;
 extern unsigned char g_cardRenewSaving;
@@ -37,7 +37,6 @@ void FlowPanel_Update(FlowPanel*,int); void FlowPanel_Close(FlowPanel*); void cl
 void ChoicePanel_Close(ChoicePanel*); void ChoicePanel_Choose(ChoicePanel*,int,int); void ChoicePanel_Update(ChoicePanel*,int,bool);
 void UiSE_Decide2(); void clMnSetting_Destroy(); void UiSE_SelectChange(); void UiSE_CountdownTick(int);
 void PlayerData_ResetForFlow(); void PlayerData_Reset(PlayerData *,int);
-CreditDisplay *PcbLink_GetInstance();
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
 void CreditHud_SetActiveSlot(int); void CoinCounter_Draw(CoinCounter*); void CoinCounter_Show(CoinCounter*);
 void CoinCounter_dtor(CoinCounter*,int); void FlowPanel_Destroy(FlowPanel*,int); void ChoicePanel_dtor(ChoicePanel*,int); void SpritePairOwner_dtor(SpritePairOwner*,int);

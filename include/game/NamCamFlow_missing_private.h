@@ -1,5 +1,6 @@
 #ifndef GAME_NAMCAMFLOW_MISSING_PRIVATE_H
 #define GAME_NAMCAMFLOW_MISSING_PRIVATE_H
+#include "game/types/clButtonLamp.h"
 extern "C" {
 void *memcpy(void *, const void *, unsigned long);
 void DCFlushRange(void *, unsigned long);
@@ -34,8 +35,6 @@ static inline void NamCamTexCoord(unsigned char index) {
 extern "C" {
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-struct NamCamSyncState { char pad[8]; int state; };
-NamCamSyncState *PcbLink_GetInstance();
 unsigned char IsSyncReached();
 void GX_BeginDraw();
 void GX_EndDraw(int);

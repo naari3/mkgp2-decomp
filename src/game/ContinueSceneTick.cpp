@@ -1,7 +1,6 @@
+#include "game/types/clButtonLamp.h"
 #include "game/types/clRsContinueTask.h"
-struct ContinueMode { int pad[2]; int mode; };
 extern "C" {
-ContinueMode *PcbLink_GetInstance();
 void SpritePairOwner_FadeIn(SpritePairOwner *);
 void SpritePairOwner_FadeOut(SpritePairOwner *);
 void SpritePairOwner_Tick(SpritePairOwner *);
@@ -33,11 +32,11 @@ void clRsContinueTask::Update() {
     const char *strings = lbl_803EFEA0;
     InputState *in = GetInput();
     if (in->held == 1) {
-        ContinueMode *mode = PcbLink_GetInstance();
-        mode->mode = 4;
+        clButtonLamp *mode = PcbLink_GetInstance();
+        mode->mode[0] = 4;
     } else {
-        ContinueMode *mode = PcbLink_GetInstance();
-        mode->mode = 1;
+        clButtonLamp *mode = PcbLink_GetInstance();
+        mode->mode[0] = 1;
     }
     switch (this->state) {
     case -1: break;

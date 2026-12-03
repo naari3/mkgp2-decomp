@@ -12,7 +12,7 @@
 
 #include "game/types/CardConfig.h"
 
-#include "game/types/DispFlags.h"
+#include "game/types/clButtonLamp.h"
 
 #include "game/types/clMnSystem01.h"
 
@@ -36,9 +36,6 @@ void *Alloc(unsigned long size);
 clMnSetting *clMnSetting_GetInstance(void);
 void clMnCardInfo_Reset(clMnSetting *mgr);
 CardConfig *RoundResult_GetInstance(clMnSetting *mgr);
-DispFlags *PcbLink_GetInstance(void);
-void StatusOutput_Update(void *);
-void PcbLink_Destroy(void);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void fn_8011F86C(void);
 void SpriteHandle_ResetAll(void);

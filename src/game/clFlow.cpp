@@ -9,6 +9,7 @@
  */
 #include "game/types/c_region.h"
 #include "game/types/PlayerData.h"
+#include "game/types/clButtonLamp.h"
 C_REGION_BEGIN
 /* 18 TUs merged by tools/merge_tus.py, .text 0x801b7ef8..0x801ba034.
  * Each section is the preprocessed original TU with its names suffixed _pN
@@ -448,7 +449,7 @@ void SpriteHandle_DrawAllLayersThunk1();
 }
 extern "C"{
 void CGameCoin_ProcessInput(InputState *);
-void SprSlot_ClearAll(); void CardSession_Step(); void *PcbLink_GetInstance(); void StatusOutput_Update(void *);
+void SprSlot_ClearAll(); void CardSession_Step();
 void GXDrawDone(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 void Sprite_SetAnimParam_p15(Sprite *, int, short);

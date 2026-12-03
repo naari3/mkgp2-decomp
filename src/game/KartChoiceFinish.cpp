@@ -1,4 +1,5 @@
 #include "game/singleton.h"
+#include "game/types/clButtonLamp.h"
 #include "game/SpritePairOwner.h"
 #include "game/types/clGameOver.h"
 struct FinishInput {
@@ -12,7 +13,6 @@ struct FinishInput {
     virtual void v7();
     virtual unsigned int Pressed(int);
 };
-struct FinishStatus { int a, b, active, mode; void SetActive(int v) { active = v; } void SetMode(int v) { mode = v; } };
 extern "C" {
 extern const float lbl_806DB9A8, lbl_806DB9AC, lbl_806DB9B0, lbl_806DB9B4;
 extern const float lbl_806DB9C0, lbl_806DB9C4, lbl_806DB9C8, lbl_806DB9CC, lbl_806DB9D0, lbl_806DB9D4;
@@ -23,7 +23,6 @@ void *GetInputManager();
 FinishInput *InputMgr_GetPlayer(void *, int);
 void SpriteHandle_DrawAllLayersThunk2();
 unsigned char SpriteAnim_IsPlaying(Sprite *);
-FinishStatus *PcbLink_GetInstance();
 void SetKartVariant(int);
 void CardSession_Reset();
 void RankLog_Reset(void *);
@@ -47,8 +46,8 @@ clGameOver::clGameOver() : state(0), sprite(0), handle(-1), timer(0) {
     ProcessSystemTick(0);
     PlayStats_EndPlaySession();
     ProcessSystemTick(0);
-    PcbLink_GetInstance()->SetActive(1);
-    PcbLink_GetInstance()->SetMode(0);
+    PcbLink_GetInstance()->SetLamp0(1);
+    PcbLink_GetInstance()->SetLamp1(0);
     if (GetInput()) {
         InputState *input = GetInput();
         input->enabled = 0;
@@ -98,7 +97,7 @@ clGameOver::~clGameOver() {
     clRom_PurgeAll();
     SpriteSystem_End(0);
     StrPcb_WaitForState1(StrPcb_GetInstance());
-    PcbLink_GetInstance()->SetActive(0);
+    PcbLink_GetInstance()->SetLamp0(0);
 }
 
 void clGameOver::Update() {
@@ -121,7 +120,7 @@ void clGameOver::Update() {
             timer = 0;
             state = 2;
             SpriteHandle_SetActiveFlag(handle, 1);
-            PcbLink_GetInstance()->SetActive(0);
+            PcbLink_GetInstance()->SetLamp0(0);
         }
         break;
     case 2:

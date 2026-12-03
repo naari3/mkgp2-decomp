@@ -392,11 +392,11 @@ void clEzNamCam2::Update() {
     NamCamBuffers *buffer;
     if (self->finished) return;
     NamCamPlayerInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
-    NamCamSyncState *sync;
+    clButtonLamp *sync;
     switch (self->state) {
     case 0:
         sync = PcbLink_GetInstance();
-        sync->state = 1;
+        sync->mode[0] = 1;
         self->fade->Step();
         if (self->fade->Done()) self->state = 1;
         break;
@@ -405,7 +405,7 @@ void clEzNamCam2::Update() {
         break;
     case 2:
         sync = PcbLink_GetInstance();
-        sync->state = 4;
+        sync->mode[0] = 4;
         self->fade->Step();
         if (self->fade->Done()) {
             self->timer = lbl_806DA858;
@@ -415,7 +415,7 @@ void clEzNamCam2::Update() {
         break;
     case 3:
         sync = PcbLink_GetInstance();
-        sync->state = 0;
+        sync->mode[0] = 0;
         if (self->timer > 0) --self->timer;
         if (input->Pressed(0x2500) || self->timer <= 0) {
             SetSyncTarget(20);

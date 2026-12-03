@@ -1,4 +1,5 @@
 #include "game/singleton.h"
+#include "game/types/clButtonLamp.h"
 /*
  * Network battle continue scene @ 0x8024E344..0x8024F400.
  *
@@ -39,10 +40,6 @@ struct Panel {
     Panel();
 };
 
-struct PcbMode {
-    char pad00[8];
-    int mode;
-};
 
 struct ItemDisplay;
 struct RankLog;
@@ -106,7 +103,6 @@ void CoinCounter_dtor(CoinCounter *p, int flag);
 void CoinCounter_Draw(CoinCounter *p);
 void CoinCounter_Update(CoinCounter *p);
 void CoinCounter_Show(CoinCounter *p);
-PcbMode *PcbLink_GetInstance(void);
 void fn_801D1684(Panel *p);
 void SpriteHandle_DrawOnce(ResCtrl *r, int mode);
 void SetLocalPcbRole(int role);
@@ -129,8 +125,8 @@ static inline RankLog *GetRankLog() {
 }
 
 static inline void SetPcbMode(int mode) {
-    PcbMode *m = PcbLink_GetInstance();
-    m->mode = mode;
+    clButtonLamp *m = PcbLink_GetInstance();
+    m->mode[0] = mode;
 }
 
 static inline bool IsNoCredit() {
