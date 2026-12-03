@@ -67,7 +67,7 @@ static inline void GXTexCoord2f32(float s, float t) {
 extern "C" {
 extern const float lbl_806D6D98;
 extern const float lbl_806D6D9C;
-extern float lbl_80657208[];
+extern float g_spriteProfileTimes[];
 }
 
 typedef struct SpriteHandle {
@@ -118,7 +118,7 @@ extern int SpriteHandlePool_bss_80677C38[];
 
 #include "game/types/SpriteList.h"
 
-extern "C" SpriteList *lbl_806D1500;
+extern "C" SpriteList *g_spriteList;
 
 #include "game/types/ScopedTimer.h"
 
@@ -129,7 +129,7 @@ public:
         m_startTick = OSGetTick();
     }
     inline ~ScopedAccum() {
-        lbl_80657208[m_slot] +=
+        g_spriteProfileTimes[m_slot] +=
             (float)(((OSGetTick() - m_startTick) * 8) /
                 ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D6D9C;
     }
@@ -148,11 +148,11 @@ struct SpriteUVTable {
 extern "C" {
 void SpriteHandle_Begin2D(unsigned char a);
 void HSD_StateInvalidate(int state);
-extern unsigned char lbl_806D14F0;
-extern signed char lbl_806D14F1;
-extern void *lbl_806D14F4;
-extern void *lbl_806D14F8;
-extern signed char lbl_806D14FC;
+extern unsigned char g_spriteCachedPosMode;
+extern signed char g_spriteCachedTevMode;
+extern void *g_spriteCachedTexObj;
+extern void *g_spriteCachedTexObj2;
+extern signed char g_spriteCachedUseTex2;
 extern const SpriteUVTable SpriteHandlePool_rodata_803325D0;
 extern SavedGXState SpriteHandle_bss_806573A0;
 void SpriteHandle_DrawDefault(SpriteHandle *h);
@@ -192,14 +192,14 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
     int coord;
     int map;
 
-    if (lbl_806D14F0 != h->posMode) {
+    if (g_spriteCachedPosMode != h->posMode) {
         modeChanged = 1;
     }
-    lbl_806D14F0 = h->posMode;
-    if (h->tevMode != lbl_806D14F1) {
+    g_spriteCachedPosMode = h->posMode;
+    if (h->tevMode != g_spriteCachedTevMode) {
         tevChanged = 1;
     }
-    lbl_806D14F1 = h->tevMode;
+    g_spriteCachedTevMode = h->tevMode;
     if (h->posMode == 1) {
         is3D = 1;
     }
@@ -212,10 +212,10 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
     if (h->hasTex2 != 0) {
         useTex2 = 1;
     }
-    if (useTex2 != lbl_806D14FC) {
+    if (useTex2 != g_spriteCachedUseTex2) {
         tevChanged = 1;
     }
-    lbl_806D14FC = useTex2;
+    g_spriteCachedUseTex2 = useTex2;
 
     if (modeChanged) {
         GXSetChanCtrl(4, 1, 1, 1, 1, 2, 2);
@@ -309,12 +309,12 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
         }
     }
     if (useTex) {
-        if (h->texObj != lbl_806D14F4) {
+        if (h->texObj != g_spriteCachedTexObj) {
             if (h->tlut != 0) {
                 GXLoadTlut(h->tlut, 0);
             }
             GXLoadTexObj(h->texObj, 0);
-            lbl_806D14F4 = h->texObj;
+            g_spriteCachedTexObj = h->texObj;
         }
         if (tevChanged || modeChanged) {
             GXSetVtxDesc(0xD, 1);
@@ -326,7 +326,7 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
             GXLoadTlut(h->tlut2, 1);
         }
         GXLoadTexObj(h->texObj2, 1);
-        lbl_806D14F8 = h->texObj2;
+        g_spriteCachedTexObj2 = h->texObj2;
         GXSetVtxDesc(0xE, 1);
         GXSetVtxAttrFmt(0, 0xE, 1, 4, 0);
     }
@@ -357,7 +357,7 @@ extern "C" void SpriteHandle_DrawLayer(int type) {
     SpriteNode *next;
     SpriteHandle *h;
 
-    for (node = lbl_806D1500->head; node; node = next) {
+    for (node = g_spriteList->head; node; node = next) {
         next = node->next;
         h = &g_SpriteHandlePool[node->index];
         if (type == h->type) {

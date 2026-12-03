@@ -34,6 +34,7 @@ extern "C" const VsVec VSMode_FrameUpdate_rodata_80320D80 = { 0.0f, 0.0f, 0.0f }
 
 
 #include "game/types/clGameWorld.h"
+struct CourseEnvironment;
 class clGameBattle : public clGameWorld {
 public:
     clGameBattle();
@@ -47,7 +48,7 @@ public:
     void *goalFlag;     /* 0x08 Jyugemu flag */
     void *reverseFlag;  /* 0x0C Jyugemu reverse sign */
     void *lapBanner;    /* 0x10 final-lap banner */
-    void *environment;  /* 0x14 course environment */
+    CourseEnvironment *environment;  /* 0x14 */
     void *scene;        /* 0x18 course scene (CObj) */
     int shadowMode;     /* 0x1C */
     void *camera;       /* 0x20 */

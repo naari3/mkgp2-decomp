@@ -2363,7 +2363,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     if (lights != 0) {
         CoinHsdObj_Unref(lights);
     }
-    CourseEnvironment_Dtor(env, 1);
+    delete env;
     HudManager_dtor(hud, 1);
     CoinShellSet_Delete(shellSet);
     delete koopa;

@@ -54,7 +54,7 @@ struct clCGameDK : clCGame {
     virtual ~clCGameDK();
     CarObject *car;
     LakituStart *lakitu;
-    void *input;
+    CourseEnvironment *input;
     clCamera *scene;
     ChallengeGoalCamera *goalCam;
     clShadow *shadow;
@@ -826,7 +826,7 @@ clCGameDK::~clCGameDK()
         if (lights != 0) {
             ObjUnref(lights);
         }
-        CourseEnvironment_Dtor(input, 1);
+        delete input;
         void *icons = this->icons;
         if (icons != 0) {
             SpriteHandle_ResetAll();

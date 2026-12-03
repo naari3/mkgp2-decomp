@@ -549,7 +549,7 @@ clGameTimeAttack::~clGameTimeAttack()
         delete camera;
     }
     tadtor::ProcessSystemTick("camera jugemu shadow free!");
-    CourseEnvironment_Dtor(environment, 1);
+    delete environment;
     fn_8023E808(tadtor::g_taSound, 1);
     tadtor::ProcessSystemTick("map free!");
     if (tadtor::TaMode_FrameUpdate_bss_806D13C8 != 0) {

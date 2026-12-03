@@ -680,7 +680,7 @@ clCGameWC::~clCGameWC()
         RCCameraRelease(shadow);
         if (lights)
             RCLightUnref(lights);
-        CourseEnvironment_Dtor(environment, 1);
+        delete environment;
         HudManager_dtor(hud, 1);
         if (dirLine)
             MemoryManager_TimedFree(dirLine);
