@@ -217,10 +217,7 @@ struct Scene3D {
     Scene3D(const char *path);
 };
 
-struct SceneModel {
-    char _opaque[0x28];
-    SceneModel(const char *path, int);
-};
+#include "game/types/LObjList.h"
 
 
 /* ------------------------------------------------------------------ */
@@ -285,7 +282,7 @@ public:
     int cursor;                  /* 0x068 */
     float timeLeft;               /* 0x06C */
     CharaOwner* owner;              /* 0x070 */
-    void* lightList;                /* 0x074 */
+    LObjList* lightList;            /* 0x074 */
     CharaMatrix matrix;             /* 0x078 */
     int variants[13];               /* 0x0A8 */
     CharaNormal* normals[13];       /* 0x0DC */
@@ -481,7 +478,7 @@ clFlowChara::clFlowChara() {
         }
     }
     owner = (CharaOwner *)new Scene3D(modelName13);
-    lightList = new SceneModel(modelName13, 1);
+    lightList = new LObjList(modelName13, 1);
     TexMgr tm;
 
     TexMgr_SetTexture(&tm, GetTextureByIdAndLang(

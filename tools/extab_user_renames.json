@@ -8336,7 +8336,7 @@
     "__ct__6TexMgrFv": "TexMgr_Init",
     "__dt__6TexMgrFv": "dtor_800869D0",
     "__ct__7Scene3DFPCc": "Scene3D_Init",
-    "__ct__10SceneModelFPCci": "SceneModel_Init",
+    "__ct__8LObjListFPCcUc": "SceneModel_Init",
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__ct__11CharaNormalFPCci": "clNormal3D_Construct",
     "Update__11clFlowCharaFv": "clFlowChara_Update",
