@@ -1851,15 +1851,8 @@ public:
 };
 
 
-struct TextManager {
-    char pad0[0x18];
-    int visible;
-    char pad1C[4];
-    unsigned int color;
-    char pad24[0x230 - 0x24];
-    TextManager();
-    ~TextManager();
-};
+#define TEXTMANAGER_EXTERN_DTOR
+#include "game/types/TextManager.h"
 
 
 
@@ -4444,8 +4437,8 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
     }
     fn_8002CFB8(0xFF, 0xFF, 0xFF, 0);
     text = new TextManager[2];
-    text[0].visible = 0;
-    text[1].visible = 0;
+    text[0].font = 0;
+    text[1].font = 0;
     info = AmSys_GetInfo();
     TexMgr_SetTexture(&text[0], (const char *)lbl_803675B4, info + 0x18);
     TexMgr_SetTexture(&text[1], (const char *)lbl_803675C4, info + 0x2C);
