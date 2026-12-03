@@ -1313,10 +1313,10 @@ typedef struct lbl_80499F98_Row {
     float f_0C;
     float f_10;
 } lbl_80499F98_Row;
-lbl_80499F98_Row lbl_80499F84[1] = {
+lbl_80499F98_Row g_voiceLinesCup2Long[1] = {
     { 1, { 0, 0, 0 }, -4334.237f, -2244.156f, -4552.057f, -2280.315f }
 };
-lbl_80499F98_Row lbl_80499F98[6] = {
+lbl_80499F98_Row g_voiceLinesCup4Long[6] = {
     { 0, { 0, 0, 0 }, 9249.821f, -915.042f, 9342.719f, -1694.73f },
     { 0, { 0, 0, 0 }, 7958.363f, -2071.808f, 7979.029f, -1293.819f },
     { 0, { 0, 0, 0 }, 8258.91f, -3109.238f, 7602.627f, -3530.044f },
@@ -1324,11 +1324,11 @@ lbl_80499F98_Row lbl_80499F98[6] = {
     { 0, { 0, 0, 0 }, 9497.257f, -5492.166f, 8943.071f, -6041.803f },
     { 1, { 0, 0, 0 }, 9132.899f, -7055.892f, 9617.947f, -6444.214f }
 };
-lbl_80499F98_Row lbl_8049A010[2] = {
+lbl_80499F98_Row g_voiceLinesCup5Long[2] = {
     { 0, { 0, 0, 0 }, 3168.483f, -2379.038f, 2652.162f, -2444.631f },
     { 1, { 0, 0, 0 }, 3193.017f, 1594.263f, 2671.193f, 1605.02f }
 };
-lbl_80499F98_Row lbl_8049A038[2] = {
+lbl_80499F98_Row g_voiceLinesCup6Long[2] = {
     { 0, { 0, 0, 0 }, 2954.319f, -1229.039f, 3427.166f, -877.367f },
     { 1, { 0, 0, 0 }, 3524.14f, 753.554f, 4051.371f, 764.221f }
 };
@@ -6370,13 +6370,13 @@ g_voiceTickCounter = (int)now;
 VoiceSystem_Init_bss_806D1790 = (float)(g_backupData.soundOption * 2);
 g_voiceCupLongRoundTable = 0;
 if (cup == 2 && g_longRoundFlag == 1)
-g_voiceCupLongRoundTable = (RaceVoiceCourseLine *)((char *)lbl_80499F84);
+g_voiceCupLongRoundTable = (RaceVoiceCourseLine *)((char *)g_voiceLinesCup2Long);
 if (cup == 4 && g_longRoundFlag == 1)
-g_voiceCupLongRoundTable = (RaceVoiceCourseLine *)((char *)lbl_80499F98);
+g_voiceCupLongRoundTable = (RaceVoiceCourseLine *)((char *)g_voiceLinesCup4Long);
 if (cup == 5 && g_longRoundFlag == 1)
-g_voiceCupLongRoundTable = (RaceVoiceCourseLine *)((char *)lbl_8049A010);
+g_voiceCupLongRoundTable = (RaceVoiceCourseLine *)((char *)g_voiceLinesCup5Long);
 if (cup == 6 && g_longRoundFlag == 1)
-g_voiceCupLongRoundTable = (RaceVoiceCourseLine *)((char *)lbl_8049A038);
+g_voiceCupLongRoundTable = (RaceVoiceCourseLine *)((char *)g_voiceLinesCup6Long);
 for (i = 0; i < 8; i++) {
 RaceEntry *entry = (RaceEntry *)g_raceEntryArray + i;
 entry->id = -1;
