@@ -37,7 +37,7 @@ char *EffectFA_Ctor_data_80491218[3] = {
     (char *)&lbl_8036DD7C
 };
 /* decl: clNormal3D * / void * */
-void *lbl_80491224[3] = {
+void *g_mapEffectFAModels[3] = {
     0,
     0,
     0

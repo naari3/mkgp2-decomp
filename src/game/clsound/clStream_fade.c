@@ -5,7 +5,7 @@ extern ClStreamSlot ClSound_ActiveStreams[4];
 extern void DebugPrintf(const char *fmt, ...);
 
 extern const char lbl_8037CF74[];
-extern unsigned char fn_80194CEC(unsigned int handle, unsigned int arg);
+extern unsigned char ClStream_FadeOut(unsigned int handle, unsigned int arg);
 
 int clStream_fade(unsigned int id, unsigned int arg) {
     int i;
@@ -14,7 +14,7 @@ int clStream_fade(unsigned int id, unsigned int arg) {
     }
     for (i = 0; i < 4; i++) {
         if (ClSound_ActiveStreams[i].handle != -1 && id == ClSound_ActiveStreams[i].id) {
-            if (!fn_80194CEC(ClSound_ActiveStreams[i].handle, arg)) {
+            if (!ClStream_FadeOut(ClSound_ActiveStreams[i].handle, arg)) {
                 DebugPrintf(lbl_8037CF74, ClSound_ActiveStreams[i].handle);
                 return 0;
             }

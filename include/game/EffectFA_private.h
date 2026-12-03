@@ -25,10 +25,10 @@ struct MapEffectDef {
     void *animation;
 };
 extern "C" {
-extern int lbl_806D15D8;
+extern int g_mapEffectFARefCount;
 extern clNormal3D *lbl_806D15D0;
 extern HSD_JObj *lbl_806D15D4;
-extern clNormal3D *lbl_80491224[3];
+extern clNormal3D *g_mapEffectFAModels[3];
 extern const char *EffectFA_Ctor_data_80491218[3];
 extern const char EffectFA_Ctor_rodata_8036D960[];
 extern char lbl_80495988[];
