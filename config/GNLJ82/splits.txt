@@ -4208,12 +4208,12 @@ game/kartmove/KartMovement_SetTravelProgress.c:
 game/kartmove/KartMovement_TryJump.c:
 	.text       start:0x8019A8A4 end:0x8019A9BC
 
-game/kartmove/fn_8019A9BC.cpp:
+game/kartmove/KartMovement_PitchUpAndLift.cpp:
 	extab       start:0x80012648 end:0x80012660
 	extabindex  start:0x80027410 end:0x8002741C
 	.text       start:0x8019A9BC end:0x8019ADF4
 
-game/kartmove/fn_8019ADF4.c:
+game/kartmove/KartMovement_AddHorizontalImpulse.c:
 	extab       start:0x80012660 end:0x80012668
 	extabindex  start:0x8002741C end:0x80027428
 	.text       start:0x8019ADF4 end:0x8019B080
@@ -4798,7 +4798,7 @@ game/AIItemSlot_SetPosition.c:
 	extabindex  start:0x800283B8 end:0x800283C4
 	.text       start:0x801DC740 end:0x801DC774
 
-game/fn_801DC774.c:
+game/AIItemSlot_ResetAll.c:
 	.text       start:0x801DC774 end:0x801DC888
 
 game/AI_GetHitCooldown.c:
@@ -6104,7 +6104,7 @@ game/clMrrItem.cpp:
 game/fn_80245700.c:
 	.text       start:0x80245700 end:0x80245704
 
-game/fn_80245704.cpp:
+game/RenderOverlay_Draw.cpp:
 	extab       start:0x8001D430 end:0x8001D448
 	extabindex  start:0x8002B1F0 end:0x8002B1FC
 	.text       start:0x80245704 end:0x80245780
@@ -6440,7 +6440,7 @@ game/HUD_SetRacePosition.c:
 	extabindex  start:0x8002BA18 end:0x8002BA24
 	.text       start:0x80253E68 end:0x80253EB8
 
-game/fn_80253EB8.c:
+game/HudManager_SetScale.c:
 	.text       start:0x80253EB8 end:0x80253EC4
 
 game/HudManagerLap.cpp:
