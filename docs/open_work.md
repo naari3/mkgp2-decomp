@@ -1572,6 +1572,24 @@ piece of the port's C++ ABI bridge) and from typed members.
   Two lanes once picked the same new name (Time_GetDigit) minutes apart and
   main stopped linking: after the rebase, `grep -c "^NAME = "
   config/GNLJ82/symbols.txt` must print 1 for every name you add.
+  Later still: one definition each for clFlowClass (types/clFlowClass.h),
+  FlowDispatcher / FlowEntry, Bitpack (CardBitpack, PlayerCardBitpack and
+  CardBitpackState were copies; Bitpack.h has the C++ constructor),
+  CardTaskPrintJob, clCpopSuccess / clCpopFail (types/clCpop.h), ResTrio /
+  HudResSet / HudResHolder (real classes; ResTrio's destructor sits behind
+  RESTRIO_EXTERN_DTOR because the -sym on unit needs its copy in its own
+  file: the same inline body in a header goes to a weak section), the
+  task list types and VHolder of FlowScene.h / clMnYesNoSupport.h
+  (types/FlowSceneList.h, clMnTaskManager.h, VHolder.h). FKResource was
+  ResCtrl with 0x20..0x30 named the other way round; types/NameEntry.h is
+  now TitleName (the name entry keyboard keeps the name). Still duplicated,
+  each needs more than a header move: KeyBoard / KeyGroup (clFlowCard.cpp
+  has the methods, anon_8021BC44Private.h another vector template),
+  clCSPartsTARanking (its EntryVec / CursorPtr live in the .cpp), the
+  clCSResultGP / TA / Challenge views in HudManagerModes.cpp and
+  clCSSceneTest.cpp (their headers define out-of-line members), ObjTrio /
+  ObjPair (VObj* with operator delete in the result, clCSModel* in
+  Accolade), CreditHud in anon_8021BC44Types.h (OwnPtr clash).
 - Tenth round (n3 lane 1, 12-03), C++ marks, one compile each unless noted:
   - All data_order.json entries (10) retested one by one: all still needed;
     extab_order (17) and text_order (4) again all needed.
