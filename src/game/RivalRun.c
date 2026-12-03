@@ -45,13 +45,7 @@ struct RRScene {
 struct RICarObject; struct RILakituStart; struct RIInputManager; 
 struct RIGoalCamera; struct clShadow; struct HSD_LObj; struct RIPathManager; struct RIHUD;
 struct RICollChecker; struct RIRival;
-struct clCGame : clJobRunner {
-    float x4;
-    clCGame() {
-        x4 = 0.0f;
-    }
-    virtual ~clCGame();
-};
+#include "game/types/clCGame.h"
 /* Race a rival kart (MiniGame mode 3). */
 struct clCGameRB : clCGame {
     virtual int Update();

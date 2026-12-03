@@ -209,11 +209,7 @@ struct CoinIcons {
 };
 
 #include "game/types/clJobRunner.h"
-struct clCGame : clJobRunner {
-    float phase;
-    clCGame() { phase = 0.0f; }
-    virtual ~clCGame();
-};
+#include "game/types/clCGame.h"
 struct clCGameYI : clCGame {
     /* 0x08 */ CarObject *car;
     /* 0x0C */ LakituStart *lakitu;

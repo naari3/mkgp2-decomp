@@ -50,15 +50,8 @@ struct HSD_LObj : HsdObj {};
 
 
 #include "game/types/clJobRunner.h"
-extern "C" const float lbl_806D7070;
 struct CarObject; struct LakituStart; struct InputManager; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HUD; struct IconSet; struct MapWaterEffect; struct clCGameDKCoin;
-struct clCGame : clJobRunner {
-    float x4;
-    clCGame() {
-        x4 = lbl_806D7070;
-    }
-    virtual ~clCGame();
-};
+#include "game/types/clCGame.h"
 
 
 struct clCGameDK : clCGame {

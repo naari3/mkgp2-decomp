@@ -8382,7 +8382,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__11TextManagerFv": "dtor_800869D0",
-    "__ct__11ResultFaderFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
     "__dt__10PairHolderFv": "fn_8014CFA4",
     "__dt__12TripleHolderFv": "fn_8014D2B0",
     "__RTTI__16clSceneInterface": "extern:lbl_806CF810",

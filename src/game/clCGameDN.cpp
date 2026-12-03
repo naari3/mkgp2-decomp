@@ -96,7 +96,6 @@ extern int g_reverseRoundFlag;
 extern struct WeatherSystem *g_weatherSystem;
 extern int lbl_806D12BC;
 extern const float lbl_806DAD70;
-extern const float lbl_806DAD7C;
 extern const float lbl_806DAD88;
 extern const float lbl_806DADA4;
 extern const float lbl_806DADDC;
@@ -182,8 +181,8 @@ struct ScenePos {
     ScenePos(void *s) {
         x0 = 0;
         scene = s;
-        a.x = a.y = a.z = x20 = lbl_806DAD7C;
-        b.x = b.y = b.z = lbl_806DAD7C;
+        a.x = a.y = a.z = x20 = 0.0f;
+        b.x = b.y = b.z = 0.0f;
     }
 };
 
@@ -228,8 +227,8 @@ struct JumpGauge {
         count = 0;
         div = 1;
         step = lbl_806DAD70;
-        spin = lbl_806DAD7C;
-        lift = lbl_806DAD7C;
+        spin = 0.0f;
+        lift = 0.0f;
         Set(3);
     }
 };
@@ -260,21 +259,21 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
     next = 0;
     pending = 0;
     delay = 0;
-    spin = lbl_806DAD7C;
+    spin = 0.0f;
     sparkle = 0;
     markers[0] = new LandingMarker(m0, 1);
-    clCSModel_SetScreenScale(markers[0], lbl_806DAD7C, lbl_806DAD70);
+    clCSModel_SetScreenScale(markers[0], 0.0f, lbl_806DAD70);
     clCSModel_SetScale(markers[0], lbl_806DAE0C, lbl_806DAE0C, lbl_806DAE0C);
     clCSModel_SetPos(markers[0], pos->x, pos->y, pos->z);
     markers[1] = new LandingMarker(m1, 1);
-    clCSModel_SetScreenScale(markers[1], lbl_806DAD7C, lbl_806DAD70);
+    clCSModel_SetScreenScale(markers[1], 0.0f, lbl_806DAD70);
     clCSModel_SetScale(markers[1], lbl_806DAE0C, lbl_806DAE0C, lbl_806DAE0C);
     clCSModel_SetPos(markers[1], pos->x, pos->y, pos->z);
     for (i = 0; i < 15; i++) {
         cells[i].x = cells2[i].x = xs[i % 5];
         cells[i].y = cells2[i].y = ys[i / 5];
-        cells[i].rot = cells2[i].rot = lbl_806DAD7C;
-        cells[i].alpha = cells2[i].alpha = lbl_806DAD7C;
+        cells[i].rot = cells2[i].rot = 0.0f;
+        cells[i].alpha = cells2[i].alpha = 0.0f;
         cells[i].frame = cells2[i].frame = 0;
         cells[i].visible = cells2[i].visible = 0;
         cells[i].slots[0].age = cells2[i].slots[0].age = -1;
@@ -290,11 +289,7 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
 struct HsdObj;
 
 #include "game/types/clJobRunner.h"
-struct clCGame : clJobRunner {
-    float x4;
-    clCGame() { x4 = lbl_806DAD7C; }
-    virtual ~clCGame();
-};
+#include "game/types/clCGame.h"
 struct clCGameDN : clCGame {
     CarObject *car;
     LakituStart *lakitu;
@@ -408,12 +403,12 @@ clCGameDN::clCGameDN() {
     x4C = 0;
     x50 = 0;
     x54 = lbl_806DADA4;
-    x58 = lbl_806DAD7C;
-    x68 = lbl_806DAD7C;
+    x58 = 0.0f;
+    x68 = 0.0f;
     x6C = 0;
     x6D = 0;
     movement = 0;
-    x74 = lbl_806DAD7C;
+    x74 = 0.0f;
     x78 = 0;
     x88 = 0;
     DrawManager_GetOrCreate();
@@ -449,7 +444,7 @@ clCGameDN::clCGameDN() {
     fn_8023E1E4(itemSlot, 0x17, 0);
     SetPlayerCarObject(car);
     g_playerRenderObj = CarObject_GetRenderObj(car);
-    lakitu = new LakituStart("jyugemu_start.dat", 0, lbl_806DAD7C, lbl_806DAD7C, lbl_806DAD7C);
+    lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     goalCam = new ChallengeGoalCamera;
     movement = new KartMovement(*(KartMovement *)CarObject_GetKartMovementPtr(car));
@@ -470,7 +465,7 @@ clCGameDN::clCGameDN() {
     SetCourseScene3D(scene);
     g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
-    x5C = x60 = x64 = lbl_806DAD7C;
+    x5C = x60 = x64 = 0.0f;
     PreloadEffectResources(1);
     PreloadEffectResources(9);
     PreloadEffectResources(0xA);
@@ -801,7 +796,7 @@ extern unsigned char g_raceEnded, g_lakituStartAnimDone;
 extern float g_raceTimeRemaining;
 extern WeatherSystem *g_weatherSystem;
 extern VObj *lbl_806D109C;
-extern const float lbl_806DAD70, lbl_806DAD74, lbl_806DAD7C, lbl_806DAD88, lbl_806DADA4;
+extern const float lbl_806DAD70, lbl_806DAD74, lbl_806DAD88, lbl_806DADA4;
 extern const float lbl_806DADB0, lbl_806DADD8, lbl_806DADE8, lbl_806DADEC, lbl_806DADF4;
 extern const float JumpDistanceMode_rodata_803C3CF0[14];
 void *GetRaceContextPtr();
@@ -1032,7 +1027,7 @@ int clCGameDN::Update() {
                 NokoNokoChallenge_SaveResult(this, x84, x45);
                 {
                     JDTimer *t = ((JDTimer *)timer);
-                    t->slide = lbl_806DAD7C;
+                    t->slide = 0.0f;
                     t->exiting = 1;
                 }
                 Object_SetByte10_Return1(scene, 1);
