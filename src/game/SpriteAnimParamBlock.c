@@ -30,10 +30,7 @@ typedef struct SpriteAnimRes {
     short *params; /* +0x1C */
 } SpriteAnimRes;
 
-typedef struct Sprite {
-    unsigned char pad00[0x28];
-    SpriteAnimRes *res; /* +0x28 */
-} Sprite;
+#include "game/types/Sprite.h"
 
 #include "game/types/SpriteAnimParamBlock.h"
 
@@ -97,7 +94,7 @@ static inline void SpriteAnimParamBlock_LoadKeys(SpriteAnimParamBlock *block) {
     int i;
     short *src;
 
-    src = block->sprite->res->params;
+    src = ((SpriteAnimRes *)block->sprite->data)->params;
     for (i = 0; i < 50; i++) {
         block->keys[i] = src[i];
         block->params[i] = src[i];
