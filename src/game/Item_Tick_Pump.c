@@ -39,8 +39,8 @@ extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void *AnimStatePool_Alloc(void *pool);
 extern void AnimStatePool_Free(void *p);
 extern void SpriteSlot_Container_Free(void *self);
-extern void fn_80115118(ItemObject *self, LauncherItemWork *sub);
-extern void fn_80114990(ItemObject *self, LauncherItemWork *sub);
+extern void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub);
+extern void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub);
 extern int lbl_806CF400;
 extern int lbl_806CF420;
 
@@ -73,10 +73,10 @@ void Item_Tick_Pump(ItemObject *self)
     case 1:
         switch (self->step) {
         case 0:
-            fn_80115118(self, sub);
+            Item_Pump_Held(self, sub);
             break;
         case 1:
-            fn_80114990(self, sub);
+            Item_Pump_MountedAimFire(self, sub);
             break;
         }
         break;

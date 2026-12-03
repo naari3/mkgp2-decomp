@@ -10,9 +10,9 @@ typedef struct ScaleKey {
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(void *slot, float scale);
-extern void fn_80105180(ItemObject *self, StickyItemWork *w);
-extern void fn_801046C4(ItemObject *self, StickyItemWork *w);
-extern void fn_80104ED4(ItemObject *self, StickyItemWork *w);
+extern void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w);
+extern void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w);
+extern void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
@@ -76,15 +76,15 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
         self->state = 1;
         self->step = 0;
     case 1:
-        fn_80105180(self, w);
+        Item_WaraiBukuro_HeldThrown(self, w);
         break;
     case 2:
         switch (self->mode) {
         case 0:
-            fn_801046C4(self, w);
+            Item_WaraiBukuro_ClingToKart(self, w);
             break;
         case 1:
-            fn_80104ED4(self, w);
+            Item_WaraiBukuro_SettleOnGround(self, w);
             break;
         case 3:
             switch (self->step) {
@@ -106,7 +106,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
             }
             break;
         case 4:
-            fn_80104ED4(self, w);
+            Item_WaraiBukuro_SettleOnGround(self, w);
             break;
         case 6:
             switch (self->step) {
@@ -129,13 +129,13 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
             }
             break;
         case 7:
-            fn_80104ED4(self, w);
+            Item_WaraiBukuro_SettleOnGround(self, w);
             break;
         case 9:
-            fn_80104ED4(self, w);
+            Item_WaraiBukuro_SettleOnGround(self, w);
             break;
         case 5:
-            fn_80104ED4(self, w);
+            Item_WaraiBukuro_SettleOnGround(self, w);
             break;
         }
         break;

@@ -30,7 +30,7 @@ extern void Item_BounceOffWall(float k1, float k2, void *self, float *normal, in
 extern int g_ccClass;
 
 
-void fn_80116960(ItemObject *self, BounceItemWork *sub)
+void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
 {
     Vec wallResult;
     Vec posCopy;

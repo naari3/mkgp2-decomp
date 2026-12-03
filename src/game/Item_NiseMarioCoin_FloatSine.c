@@ -2,7 +2,7 @@
 #include "game/types/BobItemWork.h"
 #include "game/types/c_region.h"
 C_REGION_BEGIN
-/* fn_80117E08: state tick of a floating item that bobs up and down on a
+/* Item_NiseMarioCoin_FloatSine: state tick of a floating item that bobs up and down on a
  * sine wave, spins slowly, and leaves the tracking state on a kart hit, a
  * kart-held drop or when its hit-registry lifetime expires.
  * Compiled as C++: the hit call's last parameter is a bool, and the int
@@ -45,7 +45,7 @@ static inline float Bob(BobItemWork *w)
 
 #pragma use_lmw_stmw on
 
-extern "C" void fn_80117E08(ItemObject *self, BobItemWork *w)
+extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 {
     float groundY;
     Vec normal;

@@ -39,7 +39,7 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float sc
 extern float Vec3_ToYaw(void *v);
 
 
-void fn_80116640(ItemObject *self, BounceItemWork *w)
+void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
 {
     Vec n;
     float y;

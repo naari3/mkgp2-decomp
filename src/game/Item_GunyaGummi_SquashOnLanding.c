@@ -13,7 +13,7 @@ extern void Matrix4_PreMultiplyRotY(float a, float *m, float *src);
 extern void Mtx44_Translate(float *m, float *src, Vec *v);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float *src);
 
-void fn_80116120(ItemObject *self, BounceItemWork *sub)
+void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
 {
     float m[16];
     Vec pos;

@@ -11,7 +11,7 @@ extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float *src);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, int a);
 
-void fn_80118230(ItemObject *self, BobItemWork *sub)
+void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
 {
     float m1[16];
     float m0[16];

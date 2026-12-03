@@ -11,7 +11,7 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable)
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, int flag);
-extern void fn_80118858(ItemObject *self, BobItemWork *sub);
+extern void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub);
 extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx_TransposeToMtx44(Mtx44 dst, void *src);
 extern void Mtx44_Inverse_GaussJordan(Mtx44 dst, Mtx44 src);
@@ -103,7 +103,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
             }
             break;
         case 1:
-            fn_80118858(self, sub);
+            Item_BikuriHako_Fly(self, sub);
             break;
         }
         break;

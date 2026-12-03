@@ -6637,23 +6637,23 @@
     "extab_fn_80112DDC": "@etb_8000B98C",
     "extabindex_fn_80112DDC": "@eti_80024368"
   },
-  "src/game/fn_80114990.c": {
+  "src/game/Item_Pump_MountedAimFire.c": {
     "extab_fn_80114990": "@etb_8000B9BC",
     "extabindex_fn_80114990": "@eti_800243B0"
   },
-  "src/game/fn_80116640.c": {
+  "src/game/Item_GunyaGummi_BounceInPlace.c": {
     "extab_fn_80116640": "@etb_8000BA04",
     "extabindex_fn_80116640": "@eti_8002441C"
   },
-  "src/game/fn_80116DD0.c": {
+  "src/game/Item_GunyaGummi_Held.c": {
     "extab_fn_80116DD0": "@etb_8000BA14",
     "extabindex_fn_80116DD0": "@eti_80024434"
   },
-  "src/game/fn_80117494.c": {
+  "src/game/Item_NezumiBakudan_CircleOnGround.c": {
     "extab_fn_80117494": "@etb_8000BA2C",
     "extabindex_fn_80117494": "@eti_80024458"
   },
-  "src/game/fn_80117E08.c": {
+  "src/game/Item_NiseMarioCoin_FloatSine.c": {
     "extab_fn_80117E08": "@etb_8000BA3C",
     "extabindex_fn_80117E08": "@eti_80024470"
   },
