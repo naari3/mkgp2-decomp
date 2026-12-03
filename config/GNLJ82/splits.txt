@@ -2827,58 +2827,13 @@ game/KartFxBurnout.cpp:
 	.text       start:0x800BC26C end:0x800BD1BC
 
 game/DrawEffectItemFx.c:
-	extab       start:0x8000A868 end:0x8000A8C8
-	extabindex  start:0x80022E08 end:0x80022E98
-	.text       start:0x800BD1BC end:0x800C0398
+	extab       start:0x8000A868 end:0x8000A910
+	extabindex  start:0x80022E08 end:0x80022F04
+	.text       start:0x800BD1BC end:0x800C26EC
 	.rodata     start:0x80329E20 end:0x8032A430
 
 game/autodata/rodata_8032A430.c:
 	.rodata     start:0x8032A430 end:0x8032A7E0
-
-game/KartFxDispatchE.cpp:
-	extab       start:0x8000A8C8 end:0x8000A8D0
-	extabindex  start:0x80022E98 end:0x80022EA4
-	.text       start:0x800C0398 end:0x800C0B04
-
-game/EffectVfx86_BoostRingCenter_Tick.c:
-	extab       start:0x8000A8D0 end:0x8000A8D8
-	extabindex  start:0x80022EA4 end:0x80022EB0
-	.text       start:0x800C0B04 end:0x800C0C7C
-
-game/EffectVfx84_85_BoostChargeRing_Tick.c:
-	extab       start:0x8000A8D8 end:0x8000A8E0
-	extabindex  start:0x80022EB0 end:0x80022EBC
-	.text       start:0x800C0C7C end:0x800C0F80
-
-game/EffectVfx1C_DriftSparkRing_Tick.c:
-	extab       start:0x8000A8E0 end:0x8000A8E8
-	extabindex  start:0x80022EBC end:0x80022EC8
-	.text       start:0x800C0F80 end:0x800C1534
-
-game/KartFxDispatchD.cpp:
-	extab       start:0x8000A8E8 end:0x8000A8F0
-	extabindex  start:0x80022EC8 end:0x80022ED4
-	.text       start:0x800C1534 end:0x800C1860
-
-game/EffectVfx55_HornBlastTrio_Tick.c:
-	extab       start:0x8000A8F0 end:0x8000A8F8
-	extabindex  start:0x80022ED4 end:0x80022EE0
-	.text       start:0x800C1860 end:0x800C1BAC
-
-game/EffectVfx83_ItemWingBurst_Tick.c:
-	extab       start:0x8000A8F8 end:0x8000A900
-	extabindex  start:0x80022EE0 end:0x80022EEC
-	.text       start:0x800C1BAC end:0x800C2124
-
-game/EffectVfx72_ItemStarAura_Tick.c:
-	extab       start:0x8000A900 end:0x8000A908
-	extabindex  start:0x80022EEC end:0x80022EF8
-	.text       start:0x800C2124 end:0x800C253C
-
-game/KartFxDispatchB.cpp:
-	extab       start:0x8000A908 end:0x8000A910
-	extabindex  start:0x80022EF8 end:0x80022F04
-	.text       start:0x800C253C end:0x800C26EC
 
 game/EffectVfxRenderHook.cpp:
 	extab       start:0x8000A910 end:0x8000A918
