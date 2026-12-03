@@ -6132,10 +6132,10 @@ lbl_806D11EA	g_allCupsFinalCounted2
 lbl_806D11EC	g_playStatsSinglePlayJoins
 lbl_806D11F0	g_playSessionStartSeconds
 lbl_806D11F8	g_texPaletteTotalLoadedSize
-lbl_806D1200	OSAlloc_Game_bss_806D1200
-lbl_806D1204	OSAlloc_Game_bss_806D1204
-lbl_806D1208	OSAlloc_Game_bss_806D1208
-lbl_806D120C	OSAlloc_Game_bss_806D120C
+lbl_806D1200	HeapArray
+lbl_806D1204	NumHeaps
+lbl_806D1208	ArenaStart
+lbl_806D120C	ArenaEnd
 lbl_806D1218	g_cardReceiptLine
 lbl_806D121C	g_cardCmdResult
 lbl_806D1226	g_cardReceiptTestFlag
