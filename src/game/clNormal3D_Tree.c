@@ -9,10 +9,7 @@ typedef struct TObjView {
     Mtx mtx; /* 0x74 */
 } TObjView;
 
-typedef struct MObjView {
-    unsigned char pad00[4];
-    unsigned int rendermode; /* 0x04 */
-} MObjView;
+#include "game/types/MObjView.h"
 
 #include "game/types/DObjView.h"
 

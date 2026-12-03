@@ -115,17 +115,17 @@ extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc) {
     if (r != 0) {
         return r;
     }
-    mobj->color[0] = 0;
-    mobj->color[1] = 0;
-    mobj->color[2] = 0;
-    mobj->color[3] = 0xFF;
+    mobj->ext.color[0] = 0;
+    mobj->ext.color[1] = 0;
+    mobj->ext.color[2] = 0;
+    mobj->ext.color[3] = 0xFF;
     return 0;
 }
 
 extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *arg, void **list) {
     void *t = hsdMObj.setupTev(mobj, arg, list);
-    void *c1 = HSD_TExpCnst(&mobj->color[0], 1, 0, list);
-    void *c2 = HSD_TExpCnst(&mobj->color[3], 6, 0, list);
+    void *c1 = HSD_TExpCnst(&mobj->ext.color[0], 1, 0, list);
+    void *c2 = HSD_TExpCnst(&mobj->ext.color[3], 6, 0, list);
     void *tev = HSD_TExpTev(list);
     HSD_TExpColorOp(tev, 0, 0, 0, 1);
     HSD_TExpColorIn(tev, 1, t, 7, 0, 5, c2, 1, c1);
