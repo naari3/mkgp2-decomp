@@ -5,7 +5,7 @@
 
 struct LakituStart; struct JyugemuFlag; struct JyugemuReverseFlag;
 struct FinalLapBanner; struct CourseEnvironment; struct clCamera;
-struct clShadow; struct RaceHud; struct AISystem; struct ObjCollChecker;
+struct clShadow; struct RaceHud; struct AISystem; struct clObjCollChecker;
 struct ItemShowcase;
 
 /* The single-player GP race (src/game/RaceScene_RenderPass.cpp). */
@@ -27,7 +27,7 @@ public:
     RaceHud *hud;
     void *pad30;
     AISystem *ai;
-    ObjCollChecker *coll;
+    clObjCollChecker *coll;
     ItemShowcase *overlay;
 };
 

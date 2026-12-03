@@ -160,7 +160,7 @@ extern void* g_rankLog;
 extern void* VSMode_FrameUpdate_bss_806D12F8;
 extern KartDriver* g_playerRenderObj;
 extern clShadow* g_raceCamera;
-extern ObjCollChecker* g_objCollChecker;
+extern clObjCollChecker* g_objCollChecker;
 extern RaceHud* g_raceHud;
 extern WeatherSystem* g_weatherSystem;
 extern PathManager* VSMode_FrameUpdate_bss_806D12F4;
@@ -346,7 +346,7 @@ void VSMode_Init(void* self_)
     Scene3D_SetupProjection(self->scene, projectionX, projectionZ);
     CObj_UpdatePerspParam(self->scene, RaceScene_GetPerspFovyForCup());
     ProcessSystemTick("OK jugemu & etc!!");
-    self->collision = new ObjCollChecker;
+    self->collision = new clObjCollChecker;
     g_objCollChecker = self->collision;
     self->ai = new AISystem(VSMode_FrameUpdate_bss_806D12F4, self->collision, 0);
     ProcessSystemTick("OK clEnemyThinkManager()!");

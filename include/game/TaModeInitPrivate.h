@@ -40,7 +40,7 @@ struct CarObject {
 
 #include "game/types/FinalLapBanner.h"
 
-#include "game/types/ObjCollChecker.h"
+#include "game/types/clObjCollChecker.h"
 
 
 #include "game/types/ItemSelect.h"
@@ -95,7 +95,7 @@ extern void *g_playerRenderObj;
 extern PathManager *g_pathManager;
 extern unsigned char g_lakituDropOrderIssued;
 extern unsigned char g_lakituStartAnimDone;
-extern ObjCollChecker *g_objCollChecker;
+extern clObjCollChecker *g_objCollChecker;
 extern int g_sceneTransitionTimer;
 extern int g_itemChoiceMode;
 extern unsigned char g_roundItemChoices[3];

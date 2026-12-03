@@ -468,7 +468,7 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     s->banner = new FinalLapBanner(CarObject_GetRenderObj(g_carObjects[0]));
     ProcessSystemTick(0);
     g_lakituStartAnimDone = 0;
-    s->collision = new ObjCollChecker;
+    s->collision = new clObjCollChecker;
     g_objCollChecker = s->collision;
     ProcessSystemTick(0);
     s->ai = new AISystem(s->paths, s->collision, 0);

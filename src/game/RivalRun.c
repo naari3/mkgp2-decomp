@@ -46,7 +46,7 @@ struct RRScene {
 #include "game/types/clJobRunner.h"
 struct CarObject; struct LakituStart; struct CourseEnvironment; 
 struct ChallengeGoalCamera; struct clShadow; struct HSD_LObj; struct PathManager; struct RaceHud;
-struct ObjCollChecker; struct RIRival;
+struct clObjCollChecker; struct RIRival;
 #include "game/types/clCGame.h"
 /* Race a rival kart (MiniGame mode 3). */
 #include "game/types/clCGameRB.h"
@@ -1763,7 +1763,7 @@ struct RIPlayerCar : CarObject {
 };
 struct RIRenderObj { char pad0[0x238]; int x238; };
 #include "game/types/PathManager.h"
-#include "game/types/ObjCollChecker.h"
+#include "game/types/clObjCollChecker.h"
 struct RIRivalInfo {
     int holdFrames;    /* 0x00 */
     float speed;       /* 0x04 */
@@ -1858,8 +1858,8 @@ clCGameRB::clCGameRB() {
     SetPlayerCarObject(car);
     mtx = CarObject_GetTransformMatrix(car);
     participants = new PathManager(CourseData_GetDefaultPathKey_Safe(), car, CarObject_GetRenderObj(car), &mtx[12], &mtx[13], &mtx[14]);
-    collision = new ObjCollChecker;
-    *(ObjCollChecker **)&g_objCollChecker = collision;
+    collision = new clObjCollChecker;
+    *(clObjCollChecker **)&g_objCollChecker = collision;
     rival = new RIRival(participants, 1, course);
     rival->render = CarObject_GetRenderObj(car);
     lakitu = new LakituStart(lbl_8035C22C, 0, 0.0f, 0.0f, 0.0f);

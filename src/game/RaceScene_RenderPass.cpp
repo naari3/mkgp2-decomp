@@ -35,7 +35,7 @@ struct CarObject {
 
 #include "game/types/FinalLapBanner.h"
 
-#include "game/types/ObjCollChecker.h"
+#include "game/types/clObjCollChecker.h"
 
 #include "game/types/AISystem.h"
 
@@ -141,7 +141,7 @@ extern void *g_playerRenderObj;
 extern PathManager *g_pathManager;
 extern unsigned char g_lakituDropOrderIssued;
 extern unsigned char g_lakituStartAnimDone;
-extern ObjCollChecker *g_objCollChecker;
+extern clObjCollChecker *g_objCollChecker;
 extern int g_sceneTransitionTimer;
 extern int g_itemChoiceMode;
 extern unsigned char g_roundItemChoices[3];
@@ -567,7 +567,7 @@ clGameSingle::clGameSingle()
     }
     CObj_UpdatePerspParam(scene, RaceScene_GetPerspFovyForCup());
     g_lakituStartAnimDone = 0;
-    coll = new ObjCollChecker;
+    coll = new clObjCollChecker;
     heap = HeapStats_DumpForTag("clObjCollChecker", heap);
     g_objCollChecker = coll;
     ai = new AISystem(g_pathManager, coll, 0);
