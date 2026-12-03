@@ -5,66 +5,116 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
-#pragma force_active on
-
 const double lbl_806D52E0 = 0.75;
+
 const double lbl_806D52E8 = 1.0;
+
 const double lbl_806D52F0 = 0.25;
+
 const float lbl_806D52F8 = 0.375f;
+
 const float lbl_806D52FC = 0.625f;
+
 const float lbl_806D5300 = -12.0f;
+
 const float lbl_806D5304 = 1.6f;
+
 const float lbl_806D5308 = 12.0f;
+
 const float lbl_806D530C = 0.069813155f;
-const float lbl_806D5310 = 50.0f;
+
+const float lbl_806D5310 = 5e+01f;
+
 const float lbl_806D5314 = 1.7f;
+
 const float lbl_806D5318 = -0.1f;
+
 const float lbl_806D531C = -1.1f;
+
 const float lbl_806D5320 = 1.1f;
+
 const float lbl_806D5324 = 6.283184f;
+
 const float lbl_806D5328 = 0.033333335f;
+
 const float lbl_806D532C = -1.570796f;
+
 const float lbl_806D5330 = 4.712388f;
+
 const float lbl_806D5334 = 0.125f;
+
 const float lbl_806D5338 = 7.0f;
+
 const float lbl_806D533C = -8.0f;
+
 const float lbl_806D5340 = 1.3f;
-const float lbl_806D5344 = 100.0f;
+
+const float lbl_806D5344 = 1e+02f;
+
 const float lbl_806D5348 = 3.141592f;
+
 const float lbl_806D534C = 135.0f;
+
 const float lbl_806D5350 = 2.2f;
+
 const float lbl_806D5354 = 0.5235987f;
+
 const float lbl_806D5358 = 0.060000002f;
+
 const float lbl_806D535C = 1.4f;
+
 const float lbl_806D5360 = 0.11f;
+
 const float lbl_806D5364 = 0.34f;
+
 const float lbl_806D5368 = 1.8f;
+
 const float lbl_806D536C = 0.12f;
-const float lbl_806D5370 = 60.0f;
+
+const float lbl_806D5370 = 6e+01f;
+
 const float lbl_806D5374 = 0.85f;
+
 const double lbl_806D5378 = 4503601774854144.0;
+
 const double lbl_806D5380 = 0.0;
+
 const float lbl_806D5388 = -5.0f;
+
 const float lbl_806D538C = 9.0f;
+
 const float lbl_806D5390 = 0.09f;
+
 const float lbl_806D5394 = 5.5f;
+
 const float lbl_806D5398 = 7.5f;
+
 const float lbl_806D539C = 0.45f;
+
 const float lbl_806D53A0 = -0.02f;
+
 const double lbl_806D53A8 = 4503599627370496.0;
+
 const float lbl_806D53B0 = 1.2217302f;
+
 const float lbl_806D53B4 = -1.2217302f;
+
 const float lbl_806D53B8 = 1.9198618f;
+
 const float lbl_806D53BC = 2.7052598f;
+
 const float lbl_806D53C0 = 3.92699f;
+
 const float lbl_806D53C4 = 3.5779243f;
+
 const float lbl_806D53C8 = 4.3633223f;
+
 const float lbl_806D53CC = 0.26179934f;
+
 const float lbl_806D53D0 = -25.0f;
+
 const float lbl_806D53D4 = -35.0f;
+
 const float lbl_806D53D8[2] = {
     0.15f, 0.0f
 };
-
-#pragma force_active reset

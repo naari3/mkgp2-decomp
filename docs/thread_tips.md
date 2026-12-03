@@ -955,3 +955,9 @@ trees take about 10 GB with `--keep`.
 - Some local initialisers (the one in KartTwoPlaneRing_Tick at 0x806D5640,
   `joints` at 0x806D51B4) land in .sdata2 in front of the TU's
   literal pool, not in .rodata.
+- Do NOT `autodata.py drop` + `gen` a unit to shrink it: gen writes the
+  objects again from the declarations and loses every type someone gave
+  them by hand (TwinYaws, the TestMenu JointTable...). Cut the definitions
+  out of the file by hand (or with split_unit.chunks, as 56d53cd57's repair
+  did), rename the file when its start moves, and edit splits.txt and
+  autodata/align4.txt.
