@@ -21,7 +21,7 @@ void InputCmd_SetGlobalConfig(int jumpMode)
 }
 
 /* Preserve the unmangled external constructor bridge used by array lifetime. */
-InputCmdSampleView *fn_8005B10C(InputCmdSampleView *self)
+InputCmdSampleView *InputCmdSampleView_ctor(InputCmdSampleView *self)
 {
     self->live = 0;
     return self;
