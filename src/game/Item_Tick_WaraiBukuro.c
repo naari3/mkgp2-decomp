@@ -43,7 +43,7 @@ static inline void VfxLaugh_Tick_ByValue(void *e, Vec pos, unsigned char visible
 #endif
 
 extern unsigned char lbl_803311D0[];
-extern WaraiBukuroScaleKeys lbl_80421A28[2];
+extern WaraiBukuroScaleKeys g_waraiBukuroScaleKeys[2];
 
 
 static inline void Timer_Tick(unsigned int *t)
@@ -150,7 +150,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
     if (self->sprite.anim == 1) {
         x = 680.0f + self->sprite.frame;
         for (i = 0; i < 2; i++) {
-            key = &lbl_80421A28[i];
+            key = &g_waraiBukuroScaleKeys[i];
             out = &(&scale.x)[i];
             for (j = 0; j < 8; j++) {
                 t0 = key->t[j];

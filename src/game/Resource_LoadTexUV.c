@@ -1,6 +1,6 @@
 /* --- owned .data 0x804221C8..0x80422208 (tools/own_data.py) --- */
 /* element type read off the values (all small integers), not from code */
-int lbl_804221C8[16] = {
+int g_tlutNameIds[16] = {
     0, 1, 2, 3, 4, 5, 6, 7,
     8, 9, 10, 11, 12, 13, 14, 15
 };
@@ -57,7 +57,7 @@ int Resource_LoadTexUV(int id, float *uv, float *uv2)
     w = d->tex->width;
     h = d->tex->height;
     if (d->clut) {
-        GXLoadTlut(&slot->tlutObjs[idx], lbl_804221C8[(signed char)slot->tlutNames[idx]]);
+        GXLoadTlut(&slot->tlutObjs[idx], g_tlutNameIds[(signed char)slot->tlutNames[idx]]);
     }
     GXLoadTexObj(&slot->texObjs[idx], 0);
     ResourceTable_GetOffsetXY(id, &uv[0], &uv[1]);
@@ -85,7 +85,7 @@ int Resource_LoadTexUV(int id, float *uv, float *uv2)
         w = d->tex->width;
         h = d->tex->height;
         if (d->clut) {
-            GXLoadTlut(&slot->tlutObjs[idx], lbl_804221C8[(signed char)slot->tlutNames[idx]]);
+            GXLoadTlut(&slot->tlutObjs[idx], g_tlutNameIds[(signed char)slot->tlutNames[idx]]);
         }
         GXLoadTexObj(&slot->texObjs[idx], 1);
         if (uv2) {

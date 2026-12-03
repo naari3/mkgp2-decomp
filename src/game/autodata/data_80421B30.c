@@ -9,7 +9,7 @@
 #include "game/types/ItemBendParam.h"
 
 
-ItemBendParam lbl_80421B30[7] = {
+ItemBendParam g_kannsyakuDamaPieceBends[7] = {
     { -0.12217302f, 0.20943946f, 0.0f },
     { -0.14835295f, 0.13962631f, 0.0f },
     { -0.17453289f, 0.069813155f, 0.0f },

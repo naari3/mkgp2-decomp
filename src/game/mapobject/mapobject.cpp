@@ -1,13 +1,444 @@
+#define CLMODELGROUP_DTOR
+#include "game/mapobject/mapobject.h"
+#include "game/types/ModelParam.h"
+#include "game/types/ZoneVisibility.h"
+#include "game/types/clModelMgr.h"
+
+static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec3f *translate) {
+    if (jobj == 0) {
+        __assert(lbl_806D8EA8, 0x3E4, lbl_806D8EB0);
+    }
+    *translate = jobj->translate;
+}
+
+static inline void HSD_JObjSetMtxDirty(HSD_JObj *jobj) {
+    unsigned int flags;
+    unsigned char clean;
+
+    if (jobj == 0) {
+        __assert(lbl_806D8EA8, 0x25D, lbl_806D8EB0);
+    }
+    flags = jobj->flags;
+    clean = 0;
+    if (!(flags & 0x00800000) && (flags & 0x40)) {
+        clean = 1;
+    }
+    if (!clean) {
+        HSD_JObjSetMtxDirtySub(jobj);
+    }
+}
+
+static inline void HSD_JObjSetRotationX(HSD_JObj *jobj, float x) {
+    if (jobj == 0) {
+        __assert(lbl_806D8EA8, 0x2A4, lbl_806D8EB0);
+    }
+    if (jobj->flags & 0x20000) {
+        __assert(lbl_806D8EA8, 0x2A5, "!(jobj->flags & JOBJ_USE_QUATERNION)");
+    }
+    jobj->rotate.x = x;
+    if (!(jobj->flags & 0x02000000) && jobj != 0) {
+        HSD_JObjSetMtxDirty(jobj);
+    }
+}
+
+static inline void HSD_JObjSetRotationY(HSD_JObj *jobj, float y) {
+    if (jobj == 0) {
+        __assert(lbl_806D8EA8, 0x2B8, lbl_806D8EB0);
+    }
+    if (jobj->flags & 0x20000) {
+        __assert(lbl_806D8EA8, 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
+    }
+    jobj->rotate.y = y;
+    if (!(jobj->flags & 0x02000000) && jobj != 0) {
+        HSD_JObjSetMtxDirty(jobj);
+    }
+}
+
+static inline void HSD_JObjSetRotationZ(HSD_JObj *jobj, float z) {
+    if (jobj == 0) {
+        __assert(lbl_806D8EA8, 0x2CC, lbl_806D8EB0);
+    }
+    if (jobj->flags & 0x20000) {
+        __assert(lbl_806D8EA8, 0x2CD, "!(jobj->flags & JOBJ_USE_QUATERNION)");
+    }
+    jobj->rotate.z = z;
+    if (!(jobj->flags & 0x02000000) && jobj != 0) {
+        HSD_JObjSetMtxDirty(jobj);
+    }
+}
+
+static inline void HSD_JObjSetTranslate(HSD_JObj *jobj, const Vec3f *translate) {
+    if (jobj == 0) {
+        __assert(lbl_806D8EA8, 0x3A9, lbl_806D8EB0);
+    }
+    if (translate == 0) {
+        __assert(lbl_806D8EA8, 0x3AA, "translate");
+    }
+    jobj->translate = *translate;
+    if (!(jobj->flags & 0x02000000) && jobj != 0) {
+        HSD_JObjSetMtxDirty(jobj);
+    }
+}
+
+/* The course's placed models. The classes live in this unit's unnamed
+ * namespace: their RTTI names read "@unnamed@mapobject_cpp@::clModel". */
+namespace {
+
+class clModel {
+public:
+    clModel *next;
+    ModelDef *def;
+    HSD_JObj *jobj;
+    float frame;
+    Vec3f offset;
+    virtual void Update();
+    virtual void Draw();
+
+    clModel(clNormal3D *obj, ModelDef *d) {
+        next = 0;
+        def = d;
+        jobj = 0;
+        frame = 0.0f;
+        offset.x = 0.0f;
+        offset.y = 0.0f;
+        offset.z = 0.0f;
+        if (obj != 0 && def != 0) {
+            if (def->flags & 4) {
+                jobj = Archive_GetRootJObj(obj);
+            } else {
+                jobj = ResolveJointByName(obj, def->name);
+                if (jobj == 0) {
+                    DebugPrintf("    Symbol:%s is not found...\n", def->name);
+                }
+            }
+            if (def->flags & 8) {
+                offset.y = def->height;
+            }
+            if (def->flags & 0x10) {
+                offset.y = 0.5f * def->height;
+            }
+        }
+    }
+    ~clModel();
+    void Append(clModel *m);
+    inline void UpdateFrame();
+};
+
+inline void clModel::UpdateFrame() {
+    if (def->flags & 1) {
+        if ((frame += 1.0f) > def->frameEnd) {
+            frame = 0.0f;
+        }
+    }
+}
+
+/* The derived classes define their virtuals in the class body. The compiler
+ * then emits them with the vtables at the end of the unit, class by class
+ * (clModelM, clModelPR, clModelP), which is where .text, .data and the RTTI
+ * name strings have them; out-of-line definitions would order the vtables in
+ * reverse. */
+class clModelM : public clModel {
+public:
+    ModelPath *path;
+    Vec3f p0;
+    Vec3f p1;
+    Vec3f p2;
+    int index;
+    float t;
+    Vec3f pos;
+    Vec3f prevPos;
+    float heading;
+
+    clModelM(clNormal3D *obj, ModelDef *d);
+    virtual void Update() {
+        Vec3f d;
+        t += path->speed;
+        if (t >= 1.0f) {
+            t -= 1.0f;
+            index++;
+            if (index >= path->count) {
+                index = 0;
+            }
+            LoadSegment();
+        }
+        prevPos = pos;
+        Curve_QuadBezier(&p0, &p1, &p2, &pos, t);
+        Vec3_Subtract(&pos, &prevPos, &d);
+        if (0.0f != d.x || 0.0f != d.y || 0.0f != d.z) {
+            heading = atan2(d.x, d.z);
+        }
+        UpdateFrame();
+    }
+
+    virtual void Draw() {
+        Vec3f p;
+        Vec3f view;
+        if (jobj == 0) {
+            return;
+        }
+        if (def->flags & 2) {
+            if (def->flags & 1) {
+                HSD_JObjReqAnimAll(jobj, frame);
+                HSD_JObjAnimAll(jobj);
+            }
+            HSD_JObjSetTranslate(jobj, &pos);
+            HSD_JObjSetRotationY(jobj, heading);
+            HSD_JObjDispAll(jobj, 0, 7, 0);
+            return;
+        }
+        p = pos;
+        PSVECAdd(&p, &offset, &p);
+        if (Cull_SphereVisibleEx(&p, &view, def->height)) {
+            if ((def->flags & 1) && view.z > def->height * g_modelCullScale) {
+                HSD_JObjReqAnimAll(jobj, frame);
+                HSD_JObjAnimAll(jobj);
+            }
+            HSD_JObjSetTranslate(jobj, &pos);
+            HSD_JObjSetRotationY(jobj, heading);
+            HSD_JObjDispAll(jobj, 0, 7, 0);
+        }
+    }
+
+    Vec3f &Point(int i) {
+        int n = path->count;
+        if (i >= n) {
+            i -= n;
+        }
+        return path->points[i];
+    }
+    void LoadSegment() {
+        /* p0..p2 are filled by a 3-trip loop that the compiler unrolls: the
+         * copies then share one pointer/float variable, so the registers
+         * agree in all three (regalloc_patterns 75). */
+        for (int k = 0; k < 3; k++) {
+            (&p0)[k] = Point(index + k);
+        }
+        p0.x = 0.5f * (p0.x + p1.x);
+        p0.y = 0.5f * (p0.y + p1.y);
+        p0.z = 0.5f * (p0.z + p1.z);
+        p2.x = 0.5f * (p1.x + p2.x);
+        p2.y = 0.5f * (p1.y + p2.y);
+        p2.z = 0.5f * (p1.z + p2.z);
+    }
+};
+
+class clModelPR : public clModel {
+public:
+    ModelParam *param;
+    virtual void Draw() {
+        Vec3f pos;
+        Vec3f view;
+        if (jobj == 0) {
+            return;
+        }
+        if (def->flags & 2) {
+            if (def->flags & 1) {
+                HSD_JObjReqAnimAll(jobj, frame);
+                HSD_JObjAnimAll(jobj);
+            }
+            HSD_JObjSetTranslate(jobj, &param->pos);
+            HSD_JObjSetRotationX(jobj, param->rotX);
+            HSD_JObjSetRotationY(jobj, param->rotY);
+            HSD_JObjSetRotationZ(jobj, param->rotZ);
+            HSD_JObjDispAll(jobj, 0, 7, 0);
+            return;
+        }
+        pos = param->pos;
+        PSVECAdd(&pos, &offset, &pos);
+        if (Cull_SphereVisibleEx(&pos, &view, def->height)) {
+            if ((def->flags & 1) && view.z > def->height * g_modelCullScale) {
+                HSD_JObjReqAnimAll(jobj, frame);
+                HSD_JObjAnimAll(jobj);
+            }
+            HSD_JObjSetTranslate(jobj, &param->pos);
+            HSD_JObjSetRotationX(jobj, param->rotX);
+            HSD_JObjSetRotationY(jobj, param->rotY);
+            HSD_JObjSetRotationZ(jobj, param->rotZ);
+            HSD_JObjDispAll(jobj, 0, 7, 0);
+        }
+    }
+
+    clModelPR(clNormal3D *obj, ModelDef *d) : clModel(obj, d) {
+        param = (ModelParam *)d->param;
+        if (def->flags & 0x18) {
+            Mtx m;
+            Mtx r;
+            PSMTXRotRad(m, 'Z', param->rotZ);
+            PSMTXRotRad(r, 'X', param->rotX);
+            PSMTXConcat(m, r, m);
+            PSMTXRotRad(r, 'Y', param->rotY);
+            PSMTXConcat(m, r, m);
+            offset.x = 0.0f;
+            offset.y = 0.0f;
+            offset.z = 0.0f;
+            float h = def->height;
+            float half = 0.5f * h;
+            if (def->flags & 8) {
+                offset.x += m[0][1] * h;
+                offset.y += m[1][1] * h;
+                offset.z += m[2][1] * h;
+            }
+            if (def->flags & 0x10) {
+                offset.x += m[0][1] * half;
+                offset.y += m[1][1] * half;
+                offset.z += m[2][1] * half;
+            }
+        }
+    }
+};
+
+class clModelP : public clModel {
+public:
+    Vec3f *param;
+    virtual void Draw() {
+        Vec3f pos;
+        Vec3f view;
+        if (jobj == 0) {
+            return;
+        }
+        if (def->flags & 2) {
+            if (def->flags & 1) {
+                HSD_JObjReqAnimAll(jobj, frame);
+                HSD_JObjAnimAll(jobj);
+            }
+            HSD_JObjSetTranslate(jobj, param);
+            HSD_JObjDispAll(jobj, 0, 7, 0);
+            return;
+        }
+        pos = *param;
+        PSVECAdd(&pos, &offset, &pos);
+        if (Cull_SphereVisibleEx(&pos, &view, def->height)) {
+            if ((def->flags & 1) && view.z > def->height * g_modelCullScale) {
+                HSD_JObjReqAnimAll(jobj, frame);
+                HSD_JObjAnimAll(jobj);
+            }
+            HSD_JObjSetTranslate(jobj, param);
+            HSD_JObjDispAll(jobj, 0, 7, 0);
+        }
+    }
+
+    clModelP(clNormal3D *obj, ModelDef *d) : clModel(obj, d) {
+        param = (Vec3f *)d->param;
+    }
+};
+
+} /* namespace */
+
+/* The course's model groups (mapobject.h): draws each group's models. */
+
+static inline void GroupUpdate(clModelGroup *g) {
+    for (clModel *o = g->models; o != 0; o = o->next) {
+        o->Update();
+    }
+}
+
+static inline void GroupDraw(clModelGroup *g, int mask) {
+    for (clModel *o = g->models; o != 0; o = o->next) {
+        if (o->def->mask & mask) {
+            o->Draw();
+        }
+    }
+}
+
+extern "C" void clModelMgr_Draw(clModelMgr *mgr) {
+    int mask;
+    if (mgr->zones != 0 && mgr->zones->cur >= 0) {
+        mask = 1 << mgr->zones->cur;
+    } else {
+        mask = -1;
+    }
+    for (clModelGroup *g = mgr->groups; g != 0; g = g->next) {
+        GroupDraw(g, mask);
+    }
+}
+
+/* clModel::Draw (0x8017AB28): draws a course model joint when its bounding
+ * sphere (radius def->height) is in view; animated models only advance
+ * their animation while they are near enough (view.z within the radius
+ * times g_modelCullScale). Always-drawn models (flag 2) skip the cull. */
+
+void clModel::Draw() {
+    HSD_JObj *j = jobj;
+    Vec3f pos;
+    Vec3f view;
+    if (j == 0) {
+        return;
+    }
+    if (def->flags & 2) {
+        if (def->flags & 1) {
+            HSD_JObjReqAnimAll(j, frame);
+            HSD_JObjAnimAll(jobj);
+        }
+        HSD_JObjDispAll(jobj, 0, 7, 0);
+        return;
+    }
+    HSD_JObjGetTranslation(j, &pos);
+    PSVECAdd(&pos, &offset, &pos);
+    if (Cull_SphereVisibleEx(&pos, &view, def->height)) {
+        if ((def->flags & 1) && view.z > def->height * g_modelCullScale) {
+            HSD_JObjReqAnimAll(jobj, frame);
+            HSD_JObjAnimAll(jobj);
+        }
+        HSD_JObjDispAll(jobj, 0, 7, 0);
+    }
+}
+
+/* The course's model groups (mapobject.h): updates each group's models. */
+
+extern "C" void clModelMgr_Update(clModelMgr *mgr) {
+    for (clModelGroup *g = mgr->groups; g != 0; g = g->next) {
+        GroupUpdate(g);
+    }
+}
+
+/* clModel::Update: advances a looping model's frame. */
+#pragma push
+#pragma exceptions off
+void clModel::Update() {
+    UpdateFrame();
+}
+#pragma pop
+
+typedef struct Inner Inner;
+extern "C" void __dt__12clModelGroupFv(Inner *p, short flag);
+extern "C" void MemoryManager_TimedFree(void *p);
+
+typedef struct Outer {
+    void *x0;
+    Inner *inner;
+} Outer;
+
+extern "C" Outer *clModelMgr_Delete(Outer *self, short flag) {
+    if (self) {
+        if (self->inner) {
+            __dt__12clModelGroupFv(self->inner, 1);
+        }
+        if (flag > 0) {
+            MemoryManager_TimedFree(self);
+        }
+    }
+    return self;
+}
+
+#pragma push
+#pragma use_lmw_stmw on
+
+inline clModel::~clModel() {
+    if (next) delete next;
+}
+
+clModelGroup::~clModelGroup() {
+    if (next) delete next;
+    if (models) delete models;
+    if (obj) delete obj;
+}
+#pragma pop
+
 /* Course map objects: which models each course loads (clModelMgr), and the
  * tables behind them. The tables are this unit's .rodata, in address order;
  * the constructor reaches them all off one base, as it does for objects its
- * own unit defines. The last strings are the clModel code's literals and the
- * RTTI names of the unnamed-namespace model classes, which other units still
- * reference by address. */
-#include "game/types/ModelEntry.h"
-#include "game/types/ModelParam.h"
-#include "game/types/ModelPath.h"
-#include "game/types/Vec3f.h"
+ * own unit defines. The strings after the tables are the compiler's: the
+ * clModel code's literals and the RTTI names of the model classes. */
 
 extern "C" {
 extern int g_cupId;
@@ -18,10 +449,6 @@ extern int g_gameMode;
 extern float g_modelCullScale;
 void *Alloc(unsigned long size);
 }
-
-#include "game/types/clModelGroup.h"
-
-#include "game/types/clModelMgr.h"
 
 static const ModelDef sDefs_MRA_fuusen_A[2] = {
     { 0, 0, 0.0f, 600.0f, 0x7, 0, -1 },
@@ -1239,13 +1666,6 @@ static const ModelEntry sCup6Course3LongReverse[5] = {
 };
 
 extern "C" {
-extern const char lbl_80376138[] = "    Symbol:%s is not found...\n";
-extern const char lbl_80376158[] = "@unnamed@mapobject_cpp@::clModelM";
-extern const char lbl_8037617C[] = "@unnamed@mapobject_cpp@::clModel";
-extern const char lbl_803761A0[] = "translate";
-extern const char lbl_803761AC[] = "!(jobj->flags & JOBJ_USE_QUATERNION)";
-extern const char lbl_803761D4[] = "@unnamed@mapobject_cpp@::clModelPR";
-extern const char lbl_803761F8[] = "@unnamed@mapobject_cpp@::clModelP";
 }
 
 clModelMgr::clModelMgr(void *arg) {
@@ -1467,4 +1887,57 @@ clModelMgr::clModelMgr(void *arg) {
         p++;
     }
     g_modelCullScale = scale;
+}
+
+void clModelGroup::Append(clModelGroup *node) {
+    if (next) {
+        next->Append(node);
+    } else {
+        next = node;
+    }
+}
+
+#pragma push
+#pragma use_lmw_stmw on
+
+extern "C" void clModel_ListAppend(clModel *, clModel *);
+
+clModelGroup::clModelGroup(const ModelEntry *entry) {
+    next = 0;
+    models = 0;
+    obj = 0;
+    obj = new clNormal3D(entry->desc, 0);
+    clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    for (int i = 0; ; i++) {
+        ModelDef *d = &entry->defs[i];
+        if (d->type == -1) break;
+        clModel *m;
+        switch (d->type) {
+        case 1: m = new clModelP(obj, d); break;
+        case 2: m = new clModelPR(obj, d); break;
+        case 3: m = new clModelM(obj, d); break;
+        default: m = new clModel(obj, d); break;
+        }
+        if (models) clModel_ListAppend(models, m);
+        else models = m;
+    }
+}
+#pragma pop
+
+extern "C" void clModel_ListAppend(clModel *list, clModel *n) {
+    if (list->next != 0) {
+        clModel_ListAppend(list->next, n);
+    } else {
+        list->next = n;
+    }
+}
+
+clModelM::clModelM(clNormal3D *obj, ModelDef *d) : clModel(obj, d) {
+    path = (ModelPath *)d->param;
+    index = 0;
+    t = 0.0f;
+    LoadSegment();
+    pos = p0;
+    prevPos = pos;
+    heading = 0.0f;
 }
