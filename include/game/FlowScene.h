@@ -174,17 +174,19 @@ struct FlowFaderI : FlowFader {
     void Set(int from, int to, short dur); /* TweenI_Set */
 };
 
-struct FlowScene : clMnTaskInterface {
+/* Base of the card / continue flow scenes; ctor and the key destructor are
+ * in game/clMnCardT0Interface.cpp. */
+struct clMnCardT0Interface : clMnTaskInterface {
+    virtual ~clMnCardT0Interface();
     VHolder<FlowSceneList> list;
     VHolder<FlowFaderI> fader;
     int state;
     int subState;
     int timer;
     int cursor;
-    FlowScene(int id);
-    ~FlowScene();
-    virtual void _key3();
+    clMnCardT0Interface(int id);
 };
+typedef clMnCardT0Interface FlowScene;
 
 struct ResCtrl {
     int resId;
