@@ -175,33 +175,7 @@ extern PlayerData g_playerData;
 
 }
 
-#include "game/types/ResTrio.h"
-
-inline ResTrio *ResTrio_Destroy(ResTrio *self, short flag) {
-    if (self != 0) {
-        __destroy_arr(self, (void *)dtor_80082960, 0x58, 3);
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-
-#include "game/types/HudResSet.h"
-
-#include "game/types/HudResHolder.h"
-
 #include "game/types/PtrHolder.h"
-
-inline HudResHolder *HudResHolder_Destroy(HudResHolder *self, short flag) throw() {
-    if (self != 0) {
-        delete self->p;
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
 
 inline PtrHolder *PtrHolder_Destroy(PtrHolder *self, short flag) throw() {
     if (self != 0) {
