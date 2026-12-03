@@ -3,37 +3,6 @@
  * Generated from the DOL; objects are in link order. Pointer slots are
  * struct fields so the relocations survive. */
 /* generated from pool_split3.s */
-struct R_80364368 {
-    const void *p0;
-    const void *p1;
-    const void *p2;
-    const void *p3;
-    const void *p4;
-    const void *p5;
-    const void *p6;
-    const void *p7;
-    const void *p8;
-    const void *p9;
-    const void *p10;
-    const void *p11;
-    const void *p12;
-    const void *p13;
-    const void *p14;
-    const void *p15;
-    const void *p16;
-    const void *p17;
-    const void *p18;
-    const void *p19;
-    const void *p20;
-    const void *p21;
-    const void *p22;
-    const void *p23;
-    const void *p24;
-    const void *p25;
-    const void *p26;
-    const void *p27;
-    const void *p28;
-};
 struct DemoPhase {
     float time;
     unsigned int id;
@@ -161,7 +130,8 @@ static const char lbl_80364318[] = "AT_demo_cut15_1.dat";
 static const char lbl_8036432C[] = "AT_demo_cut15_2.dat";
 static const char lbl_80364340[] = "AT_demo_cut16.dat";
 static const char lbl_80364354[] = "AT_demo_cut17.dat";
-extern const R_80364368 g_attractModelFiles = {
+/* The attract demo's model, camera and light files, by cut. */
+extern const char *const g_attractModelFiles[29] = {
     lbl_806D7F00,
     lbl_806D7F08,
     lbl_806D7F10,
