@@ -93,7 +93,7 @@ inline bool Countdown_Tick(Countdown *c) {
 extern "C" void YnSelectSound(void *);
 extern "C" void fn_801676AC(void *, int);
 struct LapHudText { int f0, f4, f8; LapHudText(int); };
-class clCSPartsWindowArrow : public clCSParts { public: clCSPartsWindowArrow(); };
+#include "game/types/clCSPartsWindowArrow.h"
 class clCSPartsYNWindow : public clCSPartsInerface {
 public:
     int mode;
@@ -103,7 +103,7 @@ public:
     int timer;
     Countdown *cd;
     LapHudText *text;
-    clCSParts *gauge; /* a clCSPartsWindowArrow */
+    clCSPartsWindowArrow *arrow;
     clCSPartsYNWindow(int n);
     virtual ~clCSPartsYNWindow();
     virtual void Update();
@@ -234,8 +234,8 @@ void clCSPartsYNWindow::Draw()
         ((VObjC *)self->cd)->v10();
     }
     fn_801675A4(self->text);
-    ((LapItem *)self->gauge)->Update();
-    ((LapItem *)self->gauge)->Draw();
+    ((LapItem *)self->arrow)->Update();
+    ((LapItem *)self->arrow)->Draw();
 }
 
 void clCSPartsYNWindow::Update()
@@ -267,9 +267,9 @@ void clCSPartsYNWindow::Update()
                 clMnTimeSprTask_SetPos(self->cd, 586.0f, 55.0f);
             }
             if (self->cur == 0) {
-                CSParts_PlayTrack1(((LapItem *)self->gauge));
+                CSParts_PlayTrack1(((LapItem *)self->arrow));
             } else {
-                CSParts_PlayTrack0(((LapItem *)self->gauge));
+                CSParts_PlayTrack0(((LapItem *)self->arrow));
             }
         }
         break;
@@ -306,9 +306,9 @@ void clCSPartsYNWindow::Update()
                     self->modeTimer = 0.0f;
                 }
                 if (i == 0) {
-                    CSParts_PlayTrack1(((LapItem *)self->gauge));
+                    CSParts_PlayTrack1(((LapItem *)self->arrow));
                 } else {
-                    CSParts_PlayTrack0(((LapItem *)self->gauge));
+                    CSParts_PlayTrack0(((LapItem *)self->arrow));
                 }
             } else {
                 s->scx = 1.0f;
@@ -533,7 +533,7 @@ extern "C" void clCSPartsYNWindow_SetTimer(clCSPartsYNWindow *self, int v) {
 clCSPartsYNWindow::~clCSPartsYNWindow() {
     if (cd != 0) ((VObjC *)cd)->vC();
     fn_801676AC(text, 1);
-    delete gauge;
+    delete arrow;
 }
 clCSPartsYNWindow::clCSPartsYNWindow(int n) {
     int i;
@@ -543,8 +543,8 @@ clCSPartsYNWindow::clCSPartsYNWindow(int n) {
     timer = 1200;
     cd = 0;
     text = new LapHudText(0);
-    gauge = new clCSPartsWindowArrow;
-    gauge->SetLayer(obj);
+    arrow = new clCSPartsWindowArrow;
+    arrow->SetLayer(obj);
     for (i = 0; i < 2; i++) {
         slots[i].ox = 0.0f;
         slots[i].oy = 0.0f;

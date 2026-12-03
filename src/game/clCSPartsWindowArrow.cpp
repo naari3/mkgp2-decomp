@@ -80,10 +80,7 @@ static const CSAnimKey lbl_80362508[5] = {
     { CSANIM_WAIT, 20, 294.0f, 300.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.3f },
     { CSANIM_END, 0, 0.0f, 0.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f }
 };
-struct clCSPartsWindowArrow : clCSParts {
-    clCSPartsWindowArrow();
-    virtual ~clCSPartsWindowArrow();
-};
+#include "game/types/clCSPartsWindowArrow.h"
 
 clCSPartsWindowArrow::clCSPartsWindowArrow() {
     PreloadResource(0x8CD);
