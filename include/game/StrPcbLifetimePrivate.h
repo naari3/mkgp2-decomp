@@ -14,13 +14,9 @@ void Frame_UpdatePerFrameState(void);
 void AmUart_Open0(u8 *tx, int txSize, u8 *rx, int rxSize, void *owner);
 void AmUart_Close0(void);
 int AmUart_GetRxCount(int chan, int *count);
-void AmUart_GetByte(int chan);
+unsigned char AmUart_GetByte(int chan);
 
 extern const float g_strPcbIntensityScales[3];
-extern const float lbl_806D23E0;
-extern const float lbl_806D23E4;
-extern const float lbl_806D2400;
-extern const float lbl_806D2410;
 extern u8 g_strPcbRespBuf[3];
 extern int g_strPcbRespLen;
 }
@@ -35,7 +31,7 @@ public:
     ~Stopwatch() {}
     float ElapsedMs()
     {
-        return (float)(((OSGetTick() - m_start) << 3) / ((*(volatile unsigned int *)0x800000F8 >> 2) / 125000)) / lbl_806D23E4;
+        return (float)(((OSGetTick() - m_start) << 3) / ((*(volatile unsigned int *)0x800000F8 >> 2) / 125000)) / 1000000.0f;
     }
 
 private:
@@ -46,7 +42,14 @@ struct StrPcbBuffer {
     int *p;
 
     StrPcbBuffer(int *q) : p(q) {}
-    ~StrPcbBuffer();
+    /* Inline: StrPcb_Shutdown expands it, and the copy the constructor's
+     * exception table needs (dtor_8003871C) comes out after the TU's own text. */
+    ~StrPcbBuffer()
+    {
+        if (p != 0) {
+            delete p;
+        }
+    }
 };
 
 struct StrPcbFlags {
@@ -124,7 +127,7 @@ static inline void StrPcb_SetNeutralCommands(StrPcb *pcb)
 
 static inline void StrPcb_ResetNeutralDefault(StrPcb *pcb)
 {
-    pcb->value4C = lbl_806D2410;
+    pcb->value4C = (-0.016666668f);
     StrPcb_SetNeutralCommands(pcb);
 }
 
@@ -137,6 +140,5 @@ static inline u8 StrPcb_HasErrorInline(StrPcb *pcb)
     }
     return pcb->stickyError5C;
 }
-
 
 #endif
