@@ -65,8 +65,8 @@ extern void clNormal3D_SetScale(void *model, float b, int a, float c, float d, f
 extern void LObjList_ApplyForCObj(SceneModel *list);
 extern void LObjList_Destroy(SceneModel *list, int flag);
 extern void CObj_DebugVizPathFlush(clCamera *cam);
-extern void CObj_LoadProjMatrix(clCamera *cam, Vec3 *v);
-extern void CObj_ApplyScissor(clCamera *cam, Vec3 *v);
+extern void CObj_GetEyePosition(clCamera *cam, Vec3 *v);
+extern void CObj_GetInterest(clCamera *cam, Vec3 *v);
 extern void CObj_LoadIntoGX(clCamera *cam, Vec3 *v);
 extern void CObj_ApplyViewport(clCamera *cam, Vec3 *v);
 extern void Curve_SinArcPoint(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *out, float t);
@@ -358,8 +358,8 @@ void clCSPartsPlatform::Update() {
         }
     }
     if (started) {
-        CObj_LoadProjMatrix(cam, &eye);
-        CObj_ApplyScissor(cam, &viewport);
+        CObj_GetEyePosition(cam, &eye);
+        CObj_GetInterest(cam, &viewport);
         switch (state) {
         case 0:
             if (timer >= PodiumPose_rodata_80360C08[0]) {

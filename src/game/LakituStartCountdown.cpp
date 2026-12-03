@@ -3,8 +3,8 @@
 #include "game/LakituStartPrivate.h"
 extern "C" {
 void *GetCourseScene3D();
-void CObj_LoadProjMatrix(void *, Vec3f *);
-void CObj_ApplyScissor(void *, Vec3f *);
+void CObj_GetEyePosition(void *, Vec3f *);
+void CObj_GetInterest(void *, Vec3f *);
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
@@ -67,8 +67,8 @@ extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
     if (cam) {
         Vec3f offset, result;
         Vec3f eye, at, dir;
-        CObj_LoadProjMatrix(cam, &eye);
-        CObj_ApplyScissor(cam, &at);
+        CObj_GetEyePosition(cam, &eye);
+        CObj_GetInterest(cam, &at);
         Vec3_Subtract(&at, &eye, &dir);
         dir.y = lbl_806D2510;
         Vec3_Normalize(&dir, &dir);

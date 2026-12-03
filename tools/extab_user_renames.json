@@ -400,10 +400,6 @@
     "@11": "@etb_80008EA4",
     "@12": "@eti_800219BC"
   },
-  "src/game/ItemObjectManager_Init.c": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
   "src/game/TCPConn_AllocTxBuffer.c": {
     "@19": "@etb_80008E9C",
     "@20": "@eti_800219B0"
@@ -1422,14 +1418,16 @@
     "@43": "@eti_8002291C",
     "@58": "@eti_80022928"
   },
-  "src/game/ItemObjectManager_Controls.c": {
+  "src/game/ItemObjectManager.c": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@48": "@etb_8000B2FC",
     "@49": "@eti_800239D8",
     "@71": "@etb_8000B314",
     "@72": "@eti_800239E4",
     "@82": "@etb_8000B31C",
-    "@83": "@eti_800239F0"
+    "@83": "@eti_800239F0",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/JumpDistanceMode_PredictLanding.c": {
     "extab_JumpDistanceMode_PredictLanding": "@etb_80019ECC",
@@ -1462,7 +1460,7 @@
     "extab_BombItem_Update": "@etb_8000B704",
     "extabindex_BombItem_Update": "@eti_80023F9C"
   },
-  "src/game/SpriteSlot_Container_Free.c": {
+  "src/game/ItemObject_SpawnWithAlias.c": {
     "@9": "@etb_8000B2EC",
     "@10": "@eti_800239C0"
   },

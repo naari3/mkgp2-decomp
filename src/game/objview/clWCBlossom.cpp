@@ -70,7 +70,7 @@ clWCBlossom::~clWCBlossom() {
 
 extern "C" {
 void *GetCourseScene3D();
-void CObj_LoadProjMatrix(void *, Vec3f *);
+void CObj_GetEyePosition(void *, Vec3f *);
 float PSVECSquareMag(const Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 void PSMTXMultVec(const Mtx, const Vec3f *, Vec3f *);
@@ -97,7 +97,7 @@ void clWCBlossom::Update() {
     Vec3f camera;
     Vec3f delta;
     Mtx rotation;
-    CObj_LoadProjMatrix(scene, &camera);
+    CObj_GetEyePosition(scene, &camera);
     for (int i = 0; i < 7; i++) {
         if (self->directions[i].cooldown > 0) {
             self->directions[i].cooldown--;

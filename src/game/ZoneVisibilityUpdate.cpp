@@ -4,7 +4,7 @@
 #include "game/types/ZoneVisibility.h"
 extern "C" {
 void *GetCourseScene3D();
-void CObj_LoadProjMatrix(void *, Vec3f *);
+void CObj_GetEyePosition(void *, Vec3f *);
 void HSD_JObjClearFlagsAll(HSD_JObj *, unsigned int);
 void HSD_JObjSetFlagsAll(HSD_JObj *, unsigned int);
 
@@ -15,7 +15,7 @@ void ZoneVisibility_Update(ZoneVisibility *self) {
     if (!self->zones) return;
     void *scene = GetCourseScene3D();
     if (!scene) return;
-    CObj_LoadProjMatrix(scene, &pos);
+    CObj_GetEyePosition(scene, &pos);
     self->cur = -1;
     for (zone = self->zones; zone; zone = zone->next) {
         unsigned char contains;

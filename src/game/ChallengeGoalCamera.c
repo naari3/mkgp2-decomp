@@ -27,8 +27,8 @@ extern void PSMTXMultVec(const float m[3][4], const Vec *src, Vec *dst);
 extern void Vec3_Normalize(const Vec *src, Vec *dst);
 extern void HSD_CObjReqAnim(void *cobj, float frame);
 extern void HSD_CObjAnim(void *cobj);
-extern void CObj_LoadProjMatrix(struct clCamera *anim, Vec *out);
-extern void CObj_ApplyScissor(struct clCamera *anim, Vec *out);
+extern void CObj_GetEyePosition(struct clCamera *anim, Vec *out);
+extern void CObj_GetInterest(struct clCamera *anim, Vec *out);
 extern void CObj_LoadIntoGX(void *cam, Vec *v);
 extern void CObj_ApplyViewport(void *cam, Vec *v);
 extern void SceneRender_SetViewportRect(void *rc, float a, float b, float c, float d, float e, float f);
@@ -67,8 +67,8 @@ void ChallengeGoalCamera_Update(ChallengeGoalCameraView *self, void *cam, float 
         HSD_CObjReqAnim(a->cobj, a->frame);
         HSD_CObjAnim(a->cobj);
     }
-    CObj_LoadProjMatrix((struct clCamera *)self->anim, &proj);
-    CObj_ApplyScissor((struct clCamera *)self->anim, &scissor);
+    CObj_GetEyePosition((struct clCamera *)self->anim, &proj);
+    CObj_GetInterest((struct clCamera *)self->anim, &scissor);
     PSMTXMultVec(m, &proj, &proj);
     PSMTXMultVec(m, &scissor, &scissor);
     CObj_LoadIntoGX(cam, &proj);

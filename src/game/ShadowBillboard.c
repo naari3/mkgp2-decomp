@@ -76,7 +76,7 @@ extern const float lbl_806D2C14;
 extern void *g_screenEffect; /* camera effect singleton */
 
 void *GetCourseScene3D(void);
-void CObj_LoadProjMatrix(void *scene, Vec3f *out);
+void CObj_GetEyePosition(void *scene, Vec3f *out);
 void CameraEffect_Apply(void *effect, float value, int kind);
 void MemoryManager_TimedFree(void *p);
 
@@ -205,7 +205,7 @@ void ShadowBillboard_SetField0x6CAndComputeAxis(ShadowBillboard *sb, int value) 
     float inv;
 
     sb->holdMode = value;
-    CObj_LoadProjMatrix(GetCourseScene3D(), &cam);
+    CObj_GetEyePosition(GetCourseScene3D(), &cam);
     Vec3f_Set(&sb->camPos, cam.x, cam.y, cam.z);
     Vec3f_Set(&sb->axis, sb->src->mtx[8], 0.0f, sb->src->mtx[10]);
     len = MathInline_sqrtf(sb->axis.x * sb->axis.x + sb->axis.y * sb->axis.y + sb->axis.z * sb->axis.z);

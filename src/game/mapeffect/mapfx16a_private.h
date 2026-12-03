@@ -37,7 +37,7 @@ void *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(void *);
 float LUT_CosineDeg(float);
 void *GetCourseScene3D();
-void CObj_LoadProjMatrix(void *, Vec3f *);
+void CObj_GetEyePosition(void *, Vec3f *);
 float *CObj_GetViewMatrix_Cached(void *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 }

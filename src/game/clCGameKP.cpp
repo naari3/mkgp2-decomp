@@ -64,10 +64,10 @@ extern void HSD_StateInvalidate(int);
 extern void HudManager_DrawMasked(void *, unsigned int);
 extern void HudManager_DrawAll(void *);
 extern const unsigned int lbl_806DC1B8;
-extern void CObj_ApplyScissor(void *, void *);
+extern void CObj_GetInterest(void *, void *);
 extern void CObj_ApplyViewport(void *, void *);
 extern void CObj_LoadIntoGX(void *, void *);
-extern void CObj_LoadProjMatrix(void *, void *);
+extern void CObj_GetEyePosition(void *, void *);
 extern void ChallengeGoalCamera_Update(void *, void *, float (*)[4]);
 extern float Cosf_LUT_Wrap(float);
 extern void CourseEnvironment_UpdateAndCullZones_Timed(void *);
@@ -1393,7 +1393,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         }
         demoFrame++;
         if (demoFrame == 200 && defeated == 1) {
-            CObj_ApplyScissor(defeatDemo->scene, &coinPos);
+            CObj_GetInterest(defeatDemo->scene, &coinPos);
             CoinShot_Spawn(particles, 2, coinPos, 10.0f);
             CoinShot_Spawn(particles, 2, coinPos, 25.0f);
             CoinShot_Spawn(particles, 2, coinPos, 50.0f);
@@ -1405,8 +1405,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             return NokoNokoChallenge_TransitionToResult(this);
         }
     } else {
-        CObj_LoadProjMatrix(scene, &eye);
-        CObj_ApplyScissor(scene, &at);
+        CObj_GetEyePosition(scene, &eye);
+        CObj_GetInterest(scene, &at);
         ItemObjectManager_Update();
         CoinVec_Copy(&at2, &at);
         CoinVec_Copy(&eye2, &eye);

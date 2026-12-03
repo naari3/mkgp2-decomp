@@ -675,8 +675,8 @@ void ItemSelectChildSprite_Update(void *, unsigned char);
 void JumpDistanceMode_HandlePhysics(clCGameDN *);
 void JumpDistanceMode_UpdateGameplay(clCGameDN *);
 void Fog_UpdateFromCourseScene3D();
-int CObj_ApplyScissor(void *, Vec3 *);
-int CObj_LoadProjMatrix(void *, Vec3 *);
+int CObj_GetInterest(void *, Vec3 *);
+int CObj_GetEyePosition(void *, Vec3 *);
 int CObj_LoadIntoGX(void *, Vec3 *);
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 float LUT_Cosine(float);
@@ -754,8 +754,8 @@ static inline void UpdateIntroCamera(JDCamera *cam) {
         float len;
         float r;
 
-        CObj_ApplyScissor(cam->cobj, &eye);
-        CObj_LoadProjMatrix(cam->cobj, &at);
+        CObj_GetInterest(cam->cobj, &eye);
+        CObj_GetEyePosition(cam->cobj, &at);
         Vec3_Subtract(&eye, &at, &d);
         len = JD_sqrtf(JD_mul(d.x, d.x) + JD_mul(d.z, d.z));
         r = lbl_806DADE8 * len;
@@ -847,8 +847,8 @@ int clCGameDN::Update() {
     if (g_raceEnded == 0) {
         JumpDistanceMode_UpdateGameplay(this);
     }
-    CObj_LoadProjMatrix(scene, &projection);
-    CObj_ApplyScissor(scene, &scissor);
+    CObj_GetEyePosition(scene, &projection);
+    CObj_GetInterest(scene, &scissor);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(projection, scissor);
     if (IsRaceStarted() == 1 && g_raceEnded != 1 && state < 2 && g_raceTimeRemaining >= 0.0f) {

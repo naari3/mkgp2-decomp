@@ -1920,7 +1920,7 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 extern void *GetCourseScene3D(void);
-extern void CObj_LoadProjMatrix(void *scene, Vec *out);
+extern void CObj_GetEyePosition(void *scene, Vec *out);
 extern void Object_GetJObjPositionVec(void *obj, Vec *out);
 extern float PSVECSquareDistance(const Vec *a, const Vec *b);
 extern unsigned char Cull_SphereInFrustum(Vec *pos, float radius);
@@ -1951,7 +1951,7 @@ return 0;
 if (self->model == 0 || self->driver == 0) {
 return 0;
 }
-CObj_LoadProjMatrix(GetCourseScene3D(), &camPos);
+CObj_GetEyePosition(GetCourseScene3D(), &camPos);
 Object_GetJObjPositionVec(self->model, &pos);
 dist = PSVECSquareDistance(&pos, &camPos);
 if (dist >= 2560000.0f) {
