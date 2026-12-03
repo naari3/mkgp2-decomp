@@ -1720,6 +1720,7 @@
     "@248": "lbl_80328BF4"
   },
   "src/game/ShadowAreaMgr.cpp": {
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__dt__15ShadowAreaEntryFv": "dtor_800AA980",
     "__dt__14ShadowAreaEdgeFv": "ShadowAreaEdge_Dtor",
     "__ct__15ShadowAreaEntryFv": "ShadowAreaEntry_Ctor",
@@ -1727,7 +1728,7 @@
     "ms_instance__30teSingleton<15clShadowManager>": "g_shadowAreaMgr",
     "__vt__30teSingleton<15clShadowManager>": "ShadowAreaBase_vtable_80411E10",
     "__RTTI__30teSingleton<15clShadowManager>": "lbl_806CF248",
-    "__dt__14SAArchiveOwnerFv": "dtor_80080444",
+    "__dt__21VHolder<10clNormal3D>Fv": "dtor_80080444",
     "@125": "lbl_80328570",
     "@124": "lbl_80328580",
     "@149": "lbl_803285A0",

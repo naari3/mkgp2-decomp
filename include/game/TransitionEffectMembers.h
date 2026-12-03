@@ -6,7 +6,10 @@
 extern "C" void Object_DtorWithGXSync(void *, int);
 
 /* The model owner is constructed only after its nested new expression
- * completes. */
+ * completes. It acts like VHolder<clNormal3D>, but VHolder.h gives the
+ * destructor its own .text section under -sym on, while the target has it
+ * inside this header's section (between the RenderState and Owner
+ * destructors), so the owner template stays here. */
 template <class T> struct TransitionModelOwnerT {
     void *object;
     TransitionModelOwnerT() : object(new T) {}
