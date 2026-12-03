@@ -4616,6 +4616,7 @@
     "@79": "@etb_8000DE74"
   },
   "src/game/clCGameDK.cpp": {
+    "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
     "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "s_iconPos": "NkIconPositions",
@@ -4661,6 +4662,7 @@
     "__ct__10KartTireFXFiiP4JObjP4JObjP4JObjP4JObj": "KartTireFX_Ctor"
   },
   "src/game/clCGameKP.cpp": {
+    "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
     "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@120": "@etb_8000C730",
@@ -4709,6 +4711,7 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCGameMR.cpp": {
+    "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
     "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__ct__17CourseEnvironmentFv": "CourseEnvironment_Ctor",
@@ -8126,6 +8129,11 @@
     "__dla__FPv": "MemoryManager_Free"
   },
   "src/game/TaMode_FrameUpdate.cpp": {
+    "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
+    "__dt__11PathManagerFv": "PathParticipantArray_Dtor",
+    "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
+    "__dt__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Dtor",
+    "__dt__11JyugemuFlagFv": "Jyugemu_Flag_Dtor",
     "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "@496": "@etb_80009A68",
     "@549": "@etb_80009A70",
@@ -9311,6 +9319,11 @@
     "@26": "@eti_800226A0"
   },
   "src/game/RaceScene_RenderPass.cpp": {
+    "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
+    "__dt__11PathManagerFv": "PathParticipantArray_Dtor",
+    "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
+    "__dt__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Dtor",
+    "__dt__11JyugemuFlagFv": "Jyugemu_Flag_Dtor",
     "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -9381,6 +9394,7 @@
     "@704": "@eti_80022304"
   },
   "src/game/ReverseChallenge.cpp": {
+    "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
     "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "@160": "lbl_80328DF8",
     "@162": "lbl_80328E04",

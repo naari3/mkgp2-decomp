@@ -402,18 +402,12 @@ void HSD_StateInvalidate(int mask);
 extern Deletable *g_courseData;
 
 void VoiceSystem_Shutdown(void);
-void WeatherSystem_Dtor(void *p, int flag);
 void AI_SystemDtor(void *p, int flag);
 void CollisionMgr_dtor(void *p, int flag);
 void ItemSelect_Dtor(void *p, int flag);
 void Tachometer_Destroy(void);
 void HitMessageOverlay_Destroy(void);
 void HudManager_dtor(void *p, int flag);
-void Jyugemu_Flag_Dtor(void *p, int flag);
-void Jyugemu_ReverseFlag_Dtor(void *p, int flag);
-void LapBannerScene_Dtor(void *p, int flag);
-void PathParticipantArray_Dtor(void *p, int flag);
-void CourseEnvironment_Dtor(void *p, int flag);
 void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
@@ -751,7 +745,7 @@ clGameSingle::~clGameSingle()
 
         VoiceSystem_Shutdown();
         if (g_weatherSystem != 0) {
-            WeatherSystem_Dtor(g_weatherSystem, 1);
+            delete g_weatherSystem;
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);
@@ -770,10 +764,10 @@ clGameSingle::~clGameSingle()
         HudManager_dtor(this->hud, 1);
         delete this->scene;
         delete this->lakitu;
-        Jyugemu_Flag_Dtor(this->jyugemuFlag, 1);
-        Jyugemu_ReverseFlag_Dtor(this->jyugemuReverse, 1);
-        LapBannerScene_Dtor(this->lapBanner, 1);
-        PathParticipantArray_Dtor(g_pathManager, 1);
+        delete this->jyugemuFlag;
+        delete this->jyugemuReverse;
+        delete this->lapBanner;
+        delete g_pathManager;
         ProcessSystemTick("car shadow free!");
         if (g_carObjects[0] != 0) {
             ((CarDeletable *)g_carObjects[0])->Destroy(1);
