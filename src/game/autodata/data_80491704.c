@@ -5,8 +5,8 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void fn_8017AB28();
-extern void fn_8017ACBC();
+extern void Draw__7clModelFv();
+extern void Update__7clModelFv();
 extern void Update__8clModelMFv();
 extern void Draw__8clModelMFv();
 extern void Draw__9clModelPRFv();
@@ -108,7 +108,7 @@ void *data_80491704_data_80491720[3] = {
 void *clModelPR_vtable_8049172C[4] = {
     (void *)&data_80491704_data_806CFB60,
     0,
-    (void *)fn_8017ACBC,
+    (void *)Update__7clModelFv,
     (void *)Draw__9clModelPRFv
 };
 void *data_80491704_data_8049173C[3] = {
@@ -119,14 +119,14 @@ void *data_80491704_data_8049173C[3] = {
 void *clModelP_vtable_80491748[4] = {
     (void *)&data_80491704_data_806CFB68,
     0,
-    (void *)fn_8017ACBC,
+    (void *)Update__7clModelFv,
     (void *)Draw__8clModelPFv
 };
 void *__vt__7clModel[4] = {
     (void *)&lbl_806CFB50,
     0,
-    (void *)fn_8017ACBC,
-    (void *)fn_8017AB28
+    (void *)Update__7clModelFv,
+    (void *)Draw__7clModelFv
 };
 char *lbl_80491768[9] = {
     (char *)&lbl_803766C4,

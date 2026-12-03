@@ -8,10 +8,7 @@ struct SRVec3 { float x, y, z; };
 struct SRSList { SRSList *next; void *data; };
 struct HSD_CObj;
 
-struct HSD_LObj {
-    unsigned char pad00[8];
-    unsigned short flags; /* 0x08 */
-};
+#include "game/types/HSD_LObj.h"
 
 struct HSD_Shadow {
     SRSList *objects;

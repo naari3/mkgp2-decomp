@@ -55,33 +55,23 @@ struct RCCarVirtual {
     virtual void key();
     virtual ~RCCarVirtual();
 };
-struct RCLight;
-struct RCLightInfo {
-    unsigned char pad0[0x30];
-    void (*release)(RCLight *);
-    void (*destroy)(RCLight *);
-};
-struct RCLight {
-    RCLightInfo *info;
-    unsigned short references;
-};
-struct HSD_LObj : RCLight {};
+#include "game/types/HSD_LObj.h"
 
-static inline int RCLightRefDec(RCLight *obj)
+static inline int RCLightRefDec(HsdRefObj *obj)
 {
     unsigned char unreferenced;
-    if ((unreferenced = (obj->references == (unsigned short)0xFFFF)))
+    if ((unreferenced = (obj->ref == (unsigned short)0xFFFF)))
         return unreferenced;
-    return obj->references-- == 0;
+    return obj->ref-- == 0;
 }
-static inline void RCLightDelete(RCLight *obj)
+static inline void RCLightDelete(HsdRefObj *obj)
 {
     if (obj) {
-        obj->info->release(obj);
-        obj->info->destroy(obj);
+        obj->klass->release(obj);
+        obj->klass->destroy(obj);
     }
 }
-static inline void RCLightUnref(RCLight *obj)
+static inline void RCLightUnref(HsdRefObj *obj)
 {
     if (obj && RCLightRefDec(obj))
         RCLightDelete(obj);

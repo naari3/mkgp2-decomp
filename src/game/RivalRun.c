@@ -75,17 +75,7 @@ struct clCGameRB : clCGame {
 
 C_REGION_BEGIN
 
-typedef struct RRLight {
-    struct RRLightInfo *info; /* 0x00 */
-    unsigned short references; /* 0x04 */
-} RRLight;
-struct HSD_LObj : RRLight {};
-
-typedef struct RRLightInfo {
-    unsigned char pad0[0x30];
-    void (*release)(RRLight *); /* 0x30 */
-    void (*destroy)(RRLight *); /* 0x34 */
-} RRLightInfo;
+#include "game/types/HSD_LObj.h"
 
 /* per-rival AI block (self->rival) */
 typedef struct RRRival {
@@ -1646,21 +1636,21 @@ struct RRCarVirtual {
 };
 
 /* ref_DEC follows the canonical HSD object.h inline. */
-static inline int RRLightRefDec(RRLight *obj)
+static inline int RRLightRefDec(HsdRefObj *obj)
 {
     unsigned char unreferenced;
-    if ((unreferenced = (obj->references == (unsigned short)0xFFFF)))
+    if ((unreferenced = (obj->ref == (unsigned short)0xFFFF)))
         return unreferenced;
-    return obj->references-- == 0;
+    return obj->ref-- == 0;
 }
-static inline void RRLightDelete(RRLight *obj)
+static inline void RRLightDelete(HsdRefObj *obj)
 {
     if (obj) {
-        obj->info->release(obj);
-        obj->info->destroy(obj);
+        obj->klass->release(obj);
+        obj->klass->destroy(obj);
     }
 }
-static inline void RRLightUnref(RRLight *obj)
+static inline void RRLightUnref(HsdRefObj *obj)
 {
     if (obj && RRLightRefDec(obj))
         RRLightDelete(obj);
