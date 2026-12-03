@@ -6319,14 +6319,6 @@
   "src/game/ServiceButton_Handler.cpp": {
     "__ct__11ServiceMenuFi": "ServiceMenu_Init"
   },
-  "src/game/LakituStart_Dtor.c": {
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__10clNormal3DFv": "Object_DtorWithGXSync"
-  },
-  "src/game/LakituStart_Init.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
   "src/game/clDrawManager.cpp": {
     "__nw__FUl": "Alloc",
     "__nwa__FUl": "AllocArray",
@@ -8106,7 +8098,7 @@
   },
   "src/game/Sci2Card_BuildRetryReceiptLine.c": {
     "g_playerData_p23": "g_playerData",
-    "SetCourseParams_bss_805D275C_p23": "SetCourseParams_bss_805D275C",
+    "SetCourseParams_bss_805D275C_p23": "g_playerDataBackup",
     "lbl_80598A60_p23": "g_backupData",
     "Sci2Card_GetReceiptStringEntry_p0": "Sci2Card_GetReceiptStringEntry",
     "Sci2Card_GetResponseStatus_p16": "Sci2Card_GetResponseStatus",
@@ -11065,5 +11057,16 @@
     "@74": "@eti_8001FB14",
     "@77": "@etb_80005E98",
     "@78": "@eti_8001FB20"
+  },
+  "src/game/LakituStartCountdown.cpp": {
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
+    "@167": "@etb_800060C8",
+    "@168": "@eti_8001FCDC",
+    "@178": "@etb_800060D0",
+    "@179": "@eti_8001FCE8",
+    "@192": "@etb_800060D8",
+    "@193": "@eti_8001FCF4"
   }
 }

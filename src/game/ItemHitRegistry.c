@@ -6,7 +6,7 @@
  *
  * Data:
  *   g_itemHitRegistry (.bss 0x300): 64-entry registry, stride 0xc
- *   ItemHitRegistry_AddEntry_rodata_8032DE00 (.rodata):    kind table, stride 0x18, first field = kind id
+ *   g_itemHitKinds (.rodata):    kind table, stride 0x18, first field = kind id
  *   g_itemHitTotal (.sbss):      total count
  *   ItemHitRegistry_bss_806D14DC/E0/E4 (.sbss): per-kind counters (kinds 0x46/0x82, 0x62, 0x69)
  */
@@ -25,7 +25,7 @@ typedef struct ItemKindDef {
 } ItemKindDef;
 
 extern ItemHitEntry g_itemHitRegistry[64];
-extern const ItemKindDef ItemHitRegistry_AddEntry_rodata_8032DE00[24];
+extern const ItemKindDef g_itemHitKinds[24];
 
 extern int g_itemHitTotal;
 extern int ItemHitRegistry_bss_806D14DC;
@@ -65,7 +65,7 @@ int ItemHitRegistry_AddEntry(HitItem *item) {
 
     found = -1;
     for (i = 0; i < 24; i++) {
-        if (item->kind == ItemHitRegistry_AddEntry_rodata_8032DE00[i].kind) {
+        if (item->kind == g_itemHitKinds[i].kind) {
             found = i;
             break;
         }

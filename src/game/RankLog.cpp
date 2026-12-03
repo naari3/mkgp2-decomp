@@ -98,7 +98,7 @@ extern const float lbl_806D4DD4;
 #include "game/types/RankEntry.h"
 
 extern PlayerData g_playerData;
-extern PlayerData RankLog_bss_805D2F40;
+extern PlayerData g_playerDataAtRaceStart;
 extern void PlayerData_IncPlayCount(PlayerData *p);
 extern RankEntry *RaceResult_GetRankEntry(int i);
 extern void DebugPrintf(const char *fmt, ...);
@@ -783,7 +783,7 @@ void RankLog_InitStartRace(void *self)
     g_scoreThreshold = -1;
     RankLog_InitStartRace_bss_806D144A = 0;
     g_hitCount = 0;
-    RankLog_bss_805D2F40 = g_playerData;
+    g_playerDataAtRaceStart = g_playerData;
 }
 
 void RankLog_Reset(void *self)
