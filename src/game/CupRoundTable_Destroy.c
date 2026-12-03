@@ -1,10 +1,10 @@
 extern void *memset(void *dst, int c, unsigned long n);
 extern void *g_cupRoundTable;
-extern char lbl_806D19A0[8];
+extern char g_cupRoundTableStorage[8];
 
 static inline void DestroyInstance(void *inst) {
     if (inst != 0) {
-        memset(lbl_806D19A0, 0, 1);
+        memset(g_cupRoundTableStorage, 0, 1);
     }
 }
 
