@@ -5,14 +5,7 @@
 #include "game/types/Sprite.h"
 #define SPRITE_HANDLE_OUTLINE
 #include "game/SpriteAnimHandle_private.h"
-struct RefillChoice {
-    SpriteAnimHandle *groups[4];
-    TextManager *text[4];
-    int phase, timer, row, column;
-    unsigned char active, selected, done, pad33;
-    int resource, count;
-    int slots[3][2];
-};
+#include "game/types/RefillChoice.h"
 struct RefillLayout {
     char pad00[0xc0];
     int items[6][10];

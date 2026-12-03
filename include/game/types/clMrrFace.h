@@ -35,7 +35,7 @@ struct clMrrFace {
     clMrrFace(RivalRender *, int);
 };
 struct RivalPosition { float x, y, z; };
-struct RivalWaypoint { int flags; float x, y, z; };
+#include "game/types/RivalWaypoint.h"
 extern "C" {
 int Path_GetTotalCount(RivalPath *);
 RivalWaypoint *Path_GetWaypointPtr(RivalPath *, int);

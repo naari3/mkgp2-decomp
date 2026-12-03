@@ -7,7 +7,7 @@ typedef struct CardTextLine CardTextLine;
 struct CardTextLine {
     /* 0x000 */ float x;
     /* 0x004 */ float y;
-    /* 0x008 */ char *format;
+    /* 0x008 */ const char *format;
     /* 0x00C */ int font;
     /* 0x010 */ int r;
     /* 0x014 */ int g;
