@@ -284,6 +284,7 @@ public:
     CharaMatrix* matrix;
     unsigned char tail[8];
     clCSOrgKartModel(int, int, unsigned char, unsigned char);
+    void Update();
 };
 class CharaSprite {
 public:
@@ -398,7 +399,6 @@ int Object_DriveAnimMatrix(CharaNormal*);
 int Object_SetAnimBinding(CharaNormal*, CharaMatrix*, CharaJoint*);
 void ObjGroup_SetScale(clCSOrgKartModel*, float, float, float);
 void ObjGroup_SetPos(clCSOrgKartModel*, float, float, float);
-void Update__16clCSOrgKartModelFv(clCSOrgKartModel*);
 void __assert(const char*, int, const char*);
 void HSD_JObjSetupMatrixSub(CharaJoint*);
 }
@@ -864,7 +864,7 @@ int clFlowChara::Update()
         } else if (self->models[self->selection] && self->joint) {
             CharaMatrix* matrix = CharaJointMatrix(self->joint);
             self->models[self->selection]->matrix = matrix;
-            Update__16clCSOrgKartModelFv(self->models[self->selection]);
+            self->models[self->selection]->Update();
         }
     }
     return -1;
