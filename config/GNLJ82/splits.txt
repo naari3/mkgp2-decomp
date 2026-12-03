@@ -4318,15 +4318,10 @@ game/clFlow.cpp:
 game/autodata/data_8049A858.c:
 	.data       start:0x8049A858 end:0x8049A86C
 
-game/clFlowEntry_Poll.cpp:
-	extab       start:0x8001311C end:0x80013124
-	extabindex  start:0x800279C8 end:0x800279D4
-	.text       start:0x801BA1A4 end:0x801BA318
-
 game/clFlowEntry.cpp:
-	extab       start:0x80013124 end:0x800131A4
-	extabindex  start:0x800279D4 end:0x80027A04
-	.text       start:0x801BA318 end:0x801BA9A0
+	extab       start:0x8001311C end:0x800131A4
+	extabindex  start:0x800279C8 end:0x80027A04
+	.text       start:0x801BA1A4 end:0x801BA9A0
 	.rodata     start:0x80399850 end:0x80399870
 	.data       start:0x8049A86C end:0x8049A890
 	.sdata      start:0x806CFD80 end:0x806CFD90
