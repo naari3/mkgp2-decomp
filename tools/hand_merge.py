@@ -79,7 +79,7 @@ for p in pieces:
 cfg = open('configure.py').read()
 lines = {}
 for p in pieces:
-    m = re.search(r'^ *Object\(\w+, "%s"(.*)\),\n' % re.escape(p), cfg, re.M)
+    m = re.search(r'^ *Object\(\w+, "%s"(.*?)\),(?: *#.*)?\n' % re.escape(p), cfg, re.M)
     if not m:
         sys.exit('no Object line for ' + p)
     lines[p] = m

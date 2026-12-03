@@ -989,7 +989,6 @@ config.libs = [
             Object(Matching, "game/VfxBannerSequence_Tick.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Item_WaraiBukuro_SettleOnGround.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ItemObject_Tick_Kind28_BananaTrioSpawner.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/Item_SealMissile_BounceSettle.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/CharaPop12_Update.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Boomerang_ReturnAndAcquireTargetTick.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/GameMode_TitleSelect.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-sym on"]),  #g2
@@ -1029,10 +1028,7 @@ config.libs = [
             Object(Matching, "game/HandOverItem_HandToHandTick.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Item_KinokoNoKona_HeldThrown.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Item_Tick_KinokoNoKona.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/Item_SealMissile_ClampOn.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
-            Object(Matching, "game/Item_SealMissile_ClampOn59.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/Item_SealMissile_Flight.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/Item_Tick_SealMissile.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
+            Object(Matching, "game/Item_SealMissile.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
             Object(Matching, "game/Item_KartPart_HeldThrown.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Item_Tick_KartPart.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
             Object(Matching, "game/Item_WaraiBukuro_ClingToKart.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
@@ -1223,7 +1219,6 @@ config.libs = [
             Object(Matching, "game/DisplayBuffer_GetByIndex.c"),
             Object(Matching, "game/TexMgr_Apply.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/KartFx.c", extab_padding=b"\x00\x00"),
-            Object(Matching, "game/DrawEffectItemFx.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/EffectChild35.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/EffectFourSpark.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/EffectChild3C.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),

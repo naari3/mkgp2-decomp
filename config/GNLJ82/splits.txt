@@ -2715,10 +2715,11 @@ game/KartFx.c:
 	.text       start:0x800B510C end:0x800B53BC
 
 game/DrawEffectKartFx.c:
-	extab       start:0x8000A728 end:0x8000A868
-	extabindex  start:0x80022C28 end:0x80022E08
-	.text       start:0x800B53BC end:0x800BD1BC
-	.data       start:0x8041A340 end:0x8041A398
+	extab       start:0x8000A728 end:0x8000AA70
+	extabindex  start:0x80022C28 end:0x80023114
+	.text       start:0x800B53BC end:0x800C80C0
+	.rodata     start:0x80329E20 end:0x8032A7E0
+	.data       start:0x8041A340 end:0x8041A4D0
 	.sdata2     start:0x806D51B4 end:0x806D51BC
 
 game/autodata/sdata2_806D51BC.c:
@@ -2726,16 +2727,6 @@ game/autodata/sdata2_806D51BC.c:
 
 game/autodata/sdata2_806D52E0.c:
 	.sdata2     start:0x806D52E0 end:0x806D5640
-
-game/autodata/data_8041A398.c:
-	.data       start:0x8041A398 end:0x8041A428
-
-game/DrawEffectItemFx.c:
-	extab       start:0x8000A868 end:0x8000AA70
-	extabindex  start:0x80022E08 end:0x80023114
-	.text       start:0x800BD1BC end:0x800C80C0
-	.rodata     start:0x80329E20 end:0x8032A7E0
-	.data       start:0x8041A428 end:0x8041A4D0
 
 game/DrawEffectCallbacks.c:
 	extab       start:0x8000AA70 end:0x8000AB78
@@ -3757,32 +3748,11 @@ game/Item_Tick_KinokoNoKona.c:
 	.text       start:0x80100828 end:0x80100F64
 	.data       start:0x80421868 end:0x80421890
 
-game/Item_SealMissile_ClampOn.c:
-	extab       start:0x8000B7DC end:0x8000B7E4
-	extabindex  start:0x800240E0 end:0x800240EC
-	.text       start:0x80100F64 end:0x80101A58
-
-game/Item_SealMissile_ClampOn59.c:
-	extab       start:0x8000B7E4 end:0x8000B7EC
-	extabindex  start:0x800240EC end:0x800240F8
-	.text       start:0x80101A58 end:0x801022E0
-
-game/Item_SealMissile_BounceSettle.c:
-	extab       start:0x8000B7EC end:0x8000B7F4
-	extabindex  start:0x800240F8 end:0x80024104
-	.text       start:0x801022E0 end:0x801025C0
-	.data       start:0x80421890 end:0x804218B8
-
-game/Item_SealMissile_Flight.c:
-	extab       start:0x8000B7F4 end:0x8000B7FC
-	extabindex  start:0x80024104 end:0x80024110
-	.text       start:0x801025C0 end:0x80102DE0
-
-game/Item_Tick_SealMissile.c:
-	extab       start:0x8000B7FC end:0x8000B804
-	extabindex  start:0x80024110 end:0x8002411C
-	.text       start:0x80102DE0 end:0x80103144
-	.data       start:0x804218B8 end:0x804218E0
+game/Item_SealMissile.c:
+	extab       start:0x8000B7DC end:0x8000B804
+	extabindex  start:0x800240E0 end:0x8002411C
+	.text       start:0x80100F64 end:0x80103144
+	.data       start:0x80421890 end:0x804218E0
 
 game/autodata/data_804218E0.c:
 	.data       start:0x804218E0 end:0x80421A00

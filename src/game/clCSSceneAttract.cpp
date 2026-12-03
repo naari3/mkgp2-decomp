@@ -843,29 +843,7 @@ public:
     virtual void Draw();
 };
 
-struct NamCam {
-    unsigned char active;
-    unsigned char loaded;
-    void *buf;
-
-    NamCam() : active(0), loaded(0), buf(0) { buf = AllocArray(0x4B000); }
-    void Stop() {
-        if (GetVBlankFlag() && active) {
-            active = 0;
-            NamCam_End();
-        }
-    }
-    void Start() {
-        if (GetVBlankFlag()) {
-            if (active == 1) {
-                Stop();
-            }
-            active = 1;
-            loaded = 0;
-            NamCam_Init();
-        }
-    }
-};
+#include "game/types/NamCamCapture.h"
 
 struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
     virtual ~clCSPartsNamcam();
@@ -876,7 +854,7 @@ struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
     int state;
     float t;
     float scroll;
-    NamCam *cam;
+    NamCamCapture *cam;
     float alpha;
     int japanese;
     unsigned char noCam;
@@ -893,7 +871,7 @@ struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
             noCam = 1;
         }
         if (noCam == 0) {
-            cam = new NamCam;
+            cam = new NamCamCapture;
             cam->Start();
         }
     }
@@ -1363,35 +1341,6 @@ public:
     Sprite *sprite;
 };
 
-class NamCamC {
-public:
-    unsigned char active;
-    unsigned char loaded;
-    void *buf;
-    NamCamC() {
-        active = 0;
-        loaded = 0;
-        buf = 0;
-        buf = AllocArray(0x4B000);
-    }
-    void Stop() {
-        if (GetVBlankFlag() && active) {
-            active = 0;
-            NamCam_End();
-        }
-    }
-    void Start() {
-        if (GetVBlankFlag()) {
-            if (active == 1) {
-                Stop();
-            }
-            active = 1;
-            loaded = 0;
-            NamCam_Init();
-        }
-    }
-};
-
 class clCSPartsNamcam2 : public clCSSceneAttract::clTaskInterface {
 public:
     virtual ~clCSPartsNamcam2();
@@ -1403,7 +1352,7 @@ public:
     int state;
     float t;
     float scroll;
-    NamCamC *cam;
+    NamCamCapture *cam;
     float alpha;
     int mode;
     unsigned char logo;
@@ -1919,7 +1868,7 @@ inline void clCSPartsNamcam::Update() {
     float y2;
     float u;
     float fade;
-    NamCam *cam;
+    NamCamCapture *cam;
     unsigned int info[3]; /* THPDecGetInfo writes a 12-byte descriptor. */
     void *handle;
 
@@ -1952,8 +1901,8 @@ inline void clCSPartsNamcam::Update() {
     cam = self->cam;
     if (cam != 0 && GetVBlankFlag() && cam->active) {
         if (NamCam_GetImageHandle(&handle, 0) == 1) {
-            NamCam_LoadImage(handle, cam->buf, info);
-            cam->loaded = 1;
+            NamCam_LoadImage(handle, cam->tex, info);
+            cam->ready = 1;
         }
     }
     self->scroll += 1.0f;
@@ -1993,25 +1942,9 @@ inline void clCSPartsNamcam::Update() {
 }
 inline clCSPartsNamcam::~clCSPartsNamcam() {
     clCSPartsNamcam *self = this;
-    NamCam *cam;
     if (self->cam != 0) {
-        cam = self->cam;
-        if (GetVBlankFlag() && cam->active) {
-            cam->active = 0;
-            NamCam_End();
-        }
-        cam = self->cam;
-        if (cam != 0) {
-            MemoryManager_Free(cam->buf);
-            if (GetVBlankFlag()) {
-                if (GetVBlankFlag() && cam->active) {
-                    cam->active = 0;
-                    NamCam_End();
-                }
-                cam->buf = 0;
-            }
-            MemoryManager_TimedFree(cam);
-        }
+        self->cam->Stop();
+        delete self->cam;
     }
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
@@ -3961,9 +3894,9 @@ clCSPartsNamcam2::clCSPartsNamcam2() {
     alpha = 1.0f;
     mode = isJapanese();
     if (!VBlankValue_Get()) {
-        NamCamC *c;
+        NamCamCapture *c;
         logo = 0;
-        cam = new NamCamC;
+        cam = new NamCamCapture;
         c = cam;
         c->Start();
     } else {
@@ -3985,7 +3918,7 @@ clCSPartsNamcam2::clCSPartsNamcam2() {
 void clCSPartsNamcam2::Update() {
     clCSPartsNamcam2 *self = this;
     float fade;
-    NamCamC *cam;
+    NamCamCapture *cam;
     char info[0xC];
     void *handle;
 
@@ -4022,8 +3955,8 @@ void clCSPartsNamcam2::Update() {
     cam = self->cam;
     if (cam != 0 && GetVBlankFlag() && cam->active) {
         if (NamCam_GetImageHandle(&handle, 0) == 1) {
-            NamCam_LoadImage(handle, cam->buf, info);
-            cam->loaded = 1;
+            NamCam_LoadImage(handle, cam->tex, info);
+            cam->ready = 1;
         }
     }
     fade = lbl_806D8060;
@@ -4081,25 +4014,9 @@ void clCSPartsNamcam2::Release() {
 }
 clCSPartsNamcam2::~clCSPartsNamcam2() {
     clCSPartsNamcam2 *self = this;
-    NamCamC *cam;
     if (self->cam != 0) {
-        cam = self->cam;
-        if (GetVBlankFlag() && cam->active) {
-            cam->active = 0;
-            NamCam_End();
-        }
-        cam = self->cam;
-        if (cam != 0) {
-            MemoryManager_Free(cam->buf);
-            if (GetVBlankFlag()) {
-                if (GetVBlankFlag() && cam->active) {
-                    cam->active = 0;
-                    NamCam_End();
-                }
-                cam->buf = 0;
-            }
-            MemoryManager_TimedFree(cam);
-        }
+        self->cam->Stop();
+        delete self->cam;
     }
     if (self->sprA != 0) {
         Sprite_Destroy(self->sprA, 1);
