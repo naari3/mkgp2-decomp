@@ -113,11 +113,9 @@ const void* __OSStringTable AT_ADDRESS(OS_BASE_CACHED | 0x30D0);
       __prev->link.next = __next;       \
   } while (0)
 
-#pragma dont_inline on
 void OSNotifyLink(OSModuleInfo* module) {}
 
 void OSNotifyUnlink(OSModuleInfo* module) {}
-#pragma dont_inline reset
 
 void OSSetStringTable(void* stringTable) {
     __OSStringTable = stringTable;

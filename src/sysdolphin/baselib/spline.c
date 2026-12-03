@@ -176,7 +176,6 @@ static inline f32 spl_GetArcLengthDx(f32 start, f32 midpoint)
 }
 
 #pragma push
-#pragma auto_inline off
 static f32 splArcLengthSegment(const f32 coeffs[5], f32 start, f32 end)
 {
     f32 dx, t, sum;
@@ -248,7 +247,6 @@ f32 splArcLengthGetParameter(HSD_Spline* spl, f32 arg1)
     return (result + idx) / (spl->numcv - 1.0F);
 }
 #pragma push
-#pragma dont_inline on
 
 void splArcLengthPoint(Vec3* vec3, HSD_Spline* spline, f32 farg0)
 {
