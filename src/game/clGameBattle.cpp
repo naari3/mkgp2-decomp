@@ -250,7 +250,7 @@ void Tachometer_Init();
 void HitMessageOverlay_Init();
 void HUD_RegisterOverlay(RaceHud*, int, int);
 int IsTimerModeEnabled();
-void fn_80253EB8(RaceHud*, float);
+void HudManager_SetScale(RaceHud*, float);
 void ItemSelect_AddSlotItem(ItemSelect*, int, int);
 unsigned char ItemSelect_GetSlotItemId(ItemSelect*, int);
 void SetCourseScene3D(VSScene*);
@@ -414,7 +414,7 @@ void VSMode_Init(void* self_)
     HUD_RegisterOverlay(self->hud, 14, 0);
     if (IsTimerModeEnabled() == 1) HUD_RegisterOverlay(self->hud, 4, 0);
     HUD_RegisterOverlay(self->hud, 13, 0);
-    fn_80253EB8(self->hud, lbl_806D47C0);
+    HudManager_SetScale(self->hud, lbl_806D47C0);
     HUD_RegisterOverlay(self->hud, 8, 0);
     HUD_RegisterOverlay(self->hud, 9, 0);
     HUD_RegisterOverlay(self->hud, 21, 0);

@@ -10,6 +10,7 @@ struct JyugemuFlag {
     /* 0x008 */ void *kart_driver;  /* also: visible */
 #ifdef __cplusplus
     JyugemuFlag(struct clCamera *scene); /* Jyugemu_Flag_Ctor */
+    ~JyugemuFlag();                      /* Jyugemu_Flag_Dtor */
 #endif
 };
 

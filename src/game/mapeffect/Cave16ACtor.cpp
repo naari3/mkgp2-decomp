@@ -116,7 +116,6 @@ extern void *CObj_GetLineBufferPtr(void *);
 extern void RainScreen_Update(RainScreen *, void *, float *);
 extern void JObjTree_TranslateTObjs(void *, float, float);
 extern void SoundMgr_Stop(int);
-extern void RainScreen_Dtor(RainScreen *, int);
 extern void Object_DtorWithGXSync(void *, int);
 extern void MemoryManager_TimedFree(void *);
 
@@ -146,7 +145,7 @@ clDKRain::clDKRain() {
 
 clDKRain::~clDKRain() {
     SoundMgr_Stop(0x3A);
-    RainScreen_Dtor(model, 1);
+    delete model;
     delete zone;
     if (archive) delete archive;
     DebugPrintf(" DeleteMapEffect : clDKRain\n");

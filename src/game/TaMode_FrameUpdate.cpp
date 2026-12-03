@@ -286,7 +286,6 @@ static void * &g_raceCamera = *(void * *)&::g_raceCamera;
 #endif
 
 void VoiceSystem_Shutdown(void);
-void WeatherSystem_Dtor(void *p, int flag);
 #ifdef __MWERKS__
 void SetActiveCamera(void *cam, int flag);
 #else /* this namespace declares SetActiveCamera with other types: a view of the same object */
@@ -300,11 +299,6 @@ void ItemSelect_Dtor(void *p, int flag);
 void Tachometer_Destroy(void);
 void HitMessageOverlay_Destroy(void);
 void HudManager_dtor(void *p, int flag);
-void Jyugemu_Flag_Dtor(void *p, int flag);
-void Jyugemu_ReverseFlag_Dtor(void *p, int flag);
-void LapBannerScene_Dtor(void *p, int flag);
-void PathParticipantArray_Dtor(void *p, int flag);
-void CourseEnvironment_Dtor(void *p, int flag);
 void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void *GetRaceContextPtr(void);
@@ -459,7 +453,7 @@ clGameTimeAttack::clGameTimeAttack() {
     HUD_RegisterOverlay(hud, 14, 0);
     if (IsTimerModeEnabled() == 1) HUD_RegisterOverlay(hud, 4, 0);
     HUD_RegisterOverlay(hud, 13, 0);
-    fn_80253EB8(hud, lbl_806D484C);
+    HudManager_SetScale(hud, lbl_806D484C);
     HUD_RegisterOverlay(hud, 8, 0);
     HUD_RegisterOverlay(hud, 9, 0);
     HUD_RegisterOverlay(hud, 21, 0);
@@ -523,7 +517,7 @@ clGameTimeAttack::~clGameTimeAttack()
     using namespace tadtor;
 
     if (tadtor::g_weatherSystem != 0) {
-        WeatherSystem_Dtor(tadtor::g_weatherSystem, 1);
+        delete (WeatherSystem *)tadtor::g_weatherSystem;
         tadtor::g_weatherSystem = 0;
     }
     tadtor::SetActiveCamera(0, 0);
@@ -538,10 +532,10 @@ clGameTimeAttack::~clGameTimeAttack()
     HudManager_dtor(hud, 1);
     delete scene;
     delete (LakituStart *)lakitu;
-    Jyugemu_Flag_Dtor(jyugemuFlag, 1);
-    Jyugemu_ReverseFlag_Dtor(jyugemuReverse, 1);
-    LapBannerScene_Dtor(lapBanner, 1);
-    PathParticipantArray_Dtor(tadtor::TaMode_FrameUpdate_bss_806D13A4, 1);
+    delete jyugemuFlag;
+    delete jyugemuReverse;
+    delete lapBanner;
+    delete (PathManager *)tadtor::TaMode_FrameUpdate_bss_806D13A4;
     if (tadtor::g_carObjects[0] != 0) {
         tadtor::g_carObjects[0]->Destroy(1);
     }

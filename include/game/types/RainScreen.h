@@ -18,6 +18,7 @@ typedef struct RainScreen {
     unsigned char visible;      /* 0x18 */
 #ifdef __cplusplus
     RainScreen();
+    ~RainScreen(); /* RainScreen_Dtor */
 #endif
 } RainScreen;
 

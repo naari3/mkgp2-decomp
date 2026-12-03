@@ -215,7 +215,7 @@ extern void HudManager_SetSpeed(void *hud, float t);
 extern unsigned char g_lakituStartAnimDone;
 extern unsigned char g_raceEnded;
 extern float g_raceTimeRemaining;
-extern void *g_weatherSystem;
+struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 extern unsigned char lbl_806D1290;
 extern const float lbl_806D72A4;
 extern const float lbl_806D72B0;
@@ -236,7 +236,6 @@ extern unsigned int lbl_806D72E8;
 extern Vec3 SuikaBall_Update_bss_80677C70;
 extern Vec3 SuikaBall_Update_bss_80677C7C;
 extern void ClRomTable_PurgeAll();
-void CourseEnvironment_Dtor(void *p, int flag);
 extern void ItemObjectManager_Reset();
 void MemoryManager_Free(void *p);
 void MemoryManager_TimedFree(void *p);
@@ -250,7 +249,6 @@ extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
 void __dt__7clCGameFv(void *p, int flag);
 void SuikaBallObj_Dtor(void *p, int flag);
-void WeatherSystem_Dtor(void *p, int flag);
 void HudManager_dtor(void *p, int flag);
 extern void *g_raceCamera;
 extern Deletable *g_itemBoxManager;
@@ -1034,7 +1032,7 @@ clCGameMR::~clCGameMR()
         FreeBufs(self);
         SoundMgr_Stop(0x24);
         if (g_weatherSystem != 0) {
-            WeatherSystem_Dtor(g_weatherSystem, 1);
+            delete g_weatherSystem;
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);

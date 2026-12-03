@@ -180,7 +180,7 @@ void *lbl_8049B670[12] = {
     0
 };
 /* decl: u8 */
-void *lbl_8049B6A0[292] = {
+void *g_cardFieldLayout[292] = {
     (void *)&lbl_8039D9A4,
     (void *)0x8,
     (void *)0x3,

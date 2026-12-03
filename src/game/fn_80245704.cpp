@@ -1,5 +1,5 @@
 #include "game/HudSprite2454Private.h"
-extern "C" void fn_80245704(HudSprite2457 *self) {
+extern "C" void RenderOverlay_Draw(HudSprite2457 *self) {
     ResCtrl c;
     if (self->visible) {
         c.resId=0x1CB6;

@@ -9,7 +9,7 @@ struct HSD_MObj;
 
 extern "C" {
 extern const char lbl_80377F60[];
-extern TexWrap lbl_80495E30[];
+extern TexWrap g_rainScreenParams[];
 HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
 void HSD_JObjSetFlags(HSD_JObj *jobj, unsigned int flags);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
@@ -49,8 +49,8 @@ RainScreen::RainScreen() {
                 if (tobj != 0) {
                     tobj->wrap_s = 1;
                     tobj->wrap_t = 1;
-                    tobj->repeat_s = lbl_80495E30[i].s;
-                    tobj->repeat_t = lbl_80495E30[i].t;
+                    tobj->repeat_s = g_rainScreenParams[i].s;
+                    tobj->repeat_t = g_rainScreenParams[i].t;
                 }
                 dobjs[i] = dobj;
                 i++;

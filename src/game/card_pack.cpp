@@ -18,7 +18,7 @@ extern void bitpack_write_field(void *, unsigned int, const char *, int);
 extern unsigned short wchar_to_card_char(const unsigned short *);
 extern void calc_title_params(void *, u16 *, u8 *, u8, u8, u8);
 extern const char lbl_8039C718[];
-extern u8 lbl_8049B6A0[];
+extern u8 g_cardFieldLayout[];
 extern void *g_rankLog;
 extern int g_ccClass;
 extern const signed char lbl_806DA110[1];
@@ -65,7 +65,7 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
         return 0;
     }
     memset(buf, 0, 0x45);
-    bitpack_init(&pack, (BitpackEntry *)lbl_8049B6A0, 0x49, buf, 1);
+    bitpack_init(&pack, (BitpackEntry *)g_cardFieldLayout, 0x49, buf, 1);
     DebugPrintf(messages + 0x1A80, bitpack_get_used_bytes(&pack), bitpack_get_used_bits(&pack));
     if (bitpack_get_used_bytes(&pack) > 0x45) {
         DebugPrintf(messages + 0x1AA0, bitpack_get_used_bytes(&pack));

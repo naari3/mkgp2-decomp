@@ -123,7 +123,7 @@ void *NokoNoko_Init_data_80495D34[5] = {
     (void *)&lbl_80377650,
     0
 };
-Vec3 lbl_80495D48[8] = {
+Vec3 g_bboxOctantDirs[8] = {
     { -1.0f, -1.0f, -1.0f },
     { 1.0f, -1.0f, -1.0f },
     { -1.0f, -1.0f, 1.0f },

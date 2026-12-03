@@ -18,7 +18,7 @@ struct BBox {
 };
 
 extern "C" {
-extern Vec3 lbl_80495D48[8];
+extern Vec3 g_bboxOctantDirs[8];
 
 void BBox_EnsureChild(BBox *box, int oct) {
     BBox *c;
@@ -33,9 +33,9 @@ void BBox_EnsureChild(BBox *box, int oct) {
     hx = 0.25f * (box->max.x - box->min.x);
     hy = 0.25f * (box->max.y - box->min.y);
     hz = 0.25f * (box->max.z - box->min.z);
-    cx = hx * lbl_80495D48[oct].x + box->center.x;
-    cy = hy * lbl_80495D48[oct].y + box->center.y;
-    cz = hz * lbl_80495D48[oct].z + box->center.z;
+    cx = hx * g_bboxOctantDirs[oct].x + box->center.x;
+    cy = hy * g_bboxOctantDirs[oct].y + box->center.y;
+    cz = hz * g_bboxOctantDirs[oct].z + box->center.z;
     lo.x = cx - hx;
     lo.y = cy - hy;
     lo.z = cz - hz;

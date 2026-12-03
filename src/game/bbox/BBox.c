@@ -25,7 +25,7 @@ void BBox_FreeEntries(BBox *o) {
 #pragma push
 #pragma use_lmw_stmw on
 /* Octree shadow entries: reconstructed from the target and adjacent box methods. */
-extern Vec3 lbl_80495D48[8];
+extern Vec3 g_bboxOctantDirs[8];
 extern const float lbl_806D9358;
 extern void *Alloc(unsigned int);
 extern void BBox_EnsureChild(BBox *, int);
@@ -51,9 +51,9 @@ static inline int FindOctant(BBox *box, Vec3 *pos, float radius) {
     for (box->cursor = 0; box->cursor < 8; box->cursor++) {
         int oct = box->cursor;
         float cy, cz;
-        cx = hx * lbl_80495D48[oct].x + box->center.x;
-        cy = hy * lbl_80495D48[oct].y + box->center.y;
-        cz = hz * lbl_80495D48[oct].z + box->center.z;
+        cx = hx * g_bboxOctantDirs[oct].x + box->center.x;
+        cy = hy * g_bboxOctantDirs[oct].y + box->center.y;
+        cz = hz * g_bboxOctantDirs[oct].z + box->center.z;
         if (pos->x - radius > cx - hx && pos->y - radius > cy - hy && pos->z - radius > cz - hz && pos->x + radius < cx + hx && pos->y + radius < cy + hy && pos->z + radius < cz + hz) return oct;
     }
     return -1;

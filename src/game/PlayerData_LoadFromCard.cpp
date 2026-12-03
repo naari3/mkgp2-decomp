@@ -16,7 +16,7 @@ u8 PlayerData_FromLegacyCard(PlayerData *, LegacyCardData *);
 void MemoryManager_TimedFree(void *);
 void SetCardVolumeFlagByte(u8);
 extern char lbl_8039C718[];
-extern u8 lbl_8049B6A0[];
+extern u8 g_cardFieldLayout[];
 extern u8 lbl_806D12AF;
 }
 void *operator new(size_t);
@@ -39,7 +39,7 @@ extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publ
     memcpy(copy, raw, 0x45);
     if (self->cardState >= 0) {
         if (self->cardState == 2) {
-            pack = new Bitpack(lbl_8049B6A0, 0x49, copy, 0);
+            pack = new Bitpack(g_cardFieldLayout, 0x49, copy, 0);
             if (bitpack_get_used_bytes(pack) <= 0x45) result = card_unpack(self, pack, publish);
         } else if (self->cardState == 1 || self->cardState == 0) {
             CardData_InitDefaults(&legacy, 1);

@@ -153,7 +153,7 @@ extern unsigned char g_lakituStartAnimDone;
 extern struct InputState *g_pInputState;
 extern unsigned char g_raceEnded;
 extern float g_raceTimeRemaining;
-extern void *g_weatherSystem;
+struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 extern unsigned int lbl_806D7194;
 
 extern const char CGameCoin_8012BF5C_rodata_80356730[];
@@ -180,7 +180,6 @@ extern unsigned char Contains__10ZoneVolumeFP4Vec3(void *, struct CoinVec *);
 extern void HomingTarget_Update(void *);
 extern void AudioChannel_DtorWithSeStop(void *, int);
 extern void ClRomTable_PurgeAll(void);
-extern void CourseEnvironment_Dtor(void *, int);
 extern void InputCmd_Dtor(void *, int);
 extern void ItemObjectManager_Reset(void);
 extern void KartDriver_Dtor(void *, int);
@@ -196,7 +195,6 @@ extern void VisualEffectHolder_Dtor(void *, int);
 extern void clRom_PurgeAll(void);
 extern void KartPreview_dtor(void *, int);
 extern void DestroyRumbleController(void);
-extern void WeatherSystem_Dtor(void *, int);
 extern void DebrisBurst_Destroy(void *, int);
 extern void __dt__12EffectHandleFv(void *, int);
 extern void HudManager_dtor(void *, int);
@@ -2342,7 +2340,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete particles;
     DestroyRumbleController();
     if (g_weatherSystem != 0) {
-        WeatherSystem_Dtor(g_weatherSystem, 1);
+        delete g_weatherSystem;
         g_weatherSystem = 0;
     }
     SetActiveCamera(0, 0);
