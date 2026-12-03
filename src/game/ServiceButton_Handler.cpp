@@ -36,8 +36,8 @@ extern "C" int ServiceButton_Handler() {
     if (ServiceButton_bss_806D0F8D==1) return 0;
     void *card=Sci2Card_Singleton_Get();
     if (card && !Sci2Card_IsIdleOrExhausted(card)) return 0;
-    if (InputMgr_GetPlayer(GetInputManager(),0)->Pressed(0x800)) {
-        if (InputMgr_GetPlayer(GetInputManager(),0)->Held(0x1000)) {
+    if (InputMgr_GetPlayer(GetInputManager(),0)->IsHeld(0x800)) {
+        if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)) {
             fn_802557B4();
             ServiceMenu *menu=new ServiceMenu(11);
             SetSyncTarget(0x35);
@@ -58,7 +58,7 @@ extern "C" int ServiceButton_Handler() {
             memset(arena,0,0x100); *arena=1; AmBoot_Reboot(0,arena);
             return 0;
         }
-    } else if (InputMgr_GetPlayer(GetInputManager(),0)->Held(0x1000)) {
+    } else if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)) {
         SetSyncTarget(0x35);
         for (int i=0;i<6;i++) ServiceFrame();
         return 1;
