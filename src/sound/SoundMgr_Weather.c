@@ -3,17 +3,7 @@
  * fn_8016BF20, and the weather system destructor.
  */
 
-typedef struct StreamPair {
-    int a;
-    int b;
-} StreamPair;
-
-typedef struct WeatherSystem {
-    unsigned char kart;
-    unsigned char variant;
-    char pad02[2];
-    StreamPair *streams;
-} WeatherSystem;
+#include "game/types/WeatherSystem.h"
 
 extern WeatherSystem *g_weatherSystem;
 extern void fn_8016BF20(WeatherSystem *, int, int);
@@ -76,15 +66,15 @@ WeatherSystem *WeatherSystem_Dtor(WeatherSystem *self, short flag) {
     if (self) {
         ClSound_Stop(0x40000050);
         ClSound_Stop(0x40000051);
-        if (self->streams) {
-            if (clStream_IsPlaying(self->streams->a)) {
-                clStream_stop(self->streams->a);
+        if (self->bgm) {
+            if (clStream_IsPlaying(self->bgm[0])) {
+                clStream_stop(self->bgm[0]);
             }
-            if (clStream_IsPlaying(self->streams->b)) {
-                clStream_stop(self->streams->b);
+            if (clStream_IsPlaying(self->bgm[1])) {
+                clStream_stop(self->bgm[1]);
             }
         }
-        self->streams = 0;
+        self->bgm = 0;
         ClSound_FadeOutGroup(2, 5);
         ClSound_FadeOutGroup(3, 5);
         ClSound_FadeOutGroup(4, 5);
