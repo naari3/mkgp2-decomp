@@ -146,9 +146,9 @@ extern int DebrisBurst_TriggerNear(void *, struct CoinVec *, float);
 extern int DebrisBurst_CountActive(void *);
 extern unsigned char DebrisBurst_AllActive(void *);
 extern void fn_8016EC80(void *);
-extern void fn_801734B0(void *, struct CoinVec *);
-extern void fn_80173500(void *);
-extern void fn_8017351C(void *);
+extern void PosCache_SetPosition(void *, struct CoinVec *);
+extern void MarkerHandle_Reset(void *);
+extern void MarkerHandle_Arm(void *);
 extern void JObjTree_TranslateTObjs(void *, float, float);
 extern void ClSound_FadeOut(int, int);
 extern unsigned char HudManager_ResultOverlayDone(void *);
@@ -320,7 +320,7 @@ extern void ZoneList_ctor();
 extern void KartPreview_ctor();
 extern void fn_8016E064();
 extern void fn_8016F010();
-extern void fn_8017363C();
+extern void EffectHandle_ctor();
 extern int lbl_806D12BC;
 extern void *lbl_803FDF28[];
 extern void *lbl_803FDF40[];
@@ -1214,7 +1214,7 @@ static inline void CoinShell_Aim(CoinShell *ss, const float *target) {
     ss->aim.x = target[0];
     ss->aim.y = target[1];
     ss->aim.z = target[2];
-    fn_801734B0(ss->effect, &ss->aim);
+    PosCache_SetPosition(ss->effect, &ss->aim);
 }
 
 static inline void CoinShell_UpdateAim(CoinShell *ss, const float *target) {
@@ -1224,7 +1224,7 @@ static inline void CoinShell_UpdateAim(CoinShell *ss, const float *target) {
 static inline void CoinShell_Arm(CoinShell *ss, const float *target) {
     if (ss->state == 2) {
         CoinShell_Aim(ss, target);
-        fn_8017351C(ss->effect);
+        MarkerHandle_Arm(ss->effect);
         ss->state = 3;
         ss->t = 0.0f;
         ss->alpha = 0.0f;
@@ -1276,7 +1276,7 @@ static inline void CoinShell_LaunchFromJoint(CoinShell *ss) {
 
 static inline void CoinShell_Launch(CoinShell *ss) {
     if (CoinShell_IsReady(ss)) {
-        fn_80173500(ss->effect);
+        MarkerHandle_Reset(ss->effect);
         ss->state = 4;
         ss->t = 0.0f;
         ss->alpha = 1.0f;
@@ -1522,7 +1522,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 if (ss->state == 3) {
                     ss->state = 6;
                     ss->t = 0.0f;
-                    fn_80173500(ss->effect);
+                    MarkerHandle_Reset(ss->effect);
                 }
                 KartPreview_AnimDropShell(self->m48);
             }

@@ -527,10 +527,10 @@ extern VObj *g_itemBoxManager;
 void PSMTXTrans(void *m, float x, float y, float z);
 void clItemBoxManager_Update(void *mgr);
 void CoinSystem_TimedUpdate(void);
-void fn_801737F0(void *o);
-void fn_80173B68(void *o, void *robj);
-void fn_80173BE8(void *o);
-void fn_80173C34(void *o);
+void HomingMarker_Update(void *o);
+void HomingMarker_SetTarget(void *o, void *robj);
+void HomingMarker_Stop(void *o);
+void HomingMarker_Start(void *o);
 extern unsigned int lbl_806D8294;
 extern unsigned int lbl_806D8298;
 extern unsigned int lbl_806D829C;
@@ -580,7 +580,7 @@ extern unsigned int lbl_806D8348;
 extern unsigned int lbl_806D834C;
 void clItemBoxManager_Draw(VObj *m);
 void CoinRows_DrawTimed(void);
-void fn_801737CC(void *p);
+void EffectHandle_Draw(void *p);
 extern void Draw2D_SpriteRotated(int layer, float x, float y, float rot, int id, int flag);
 extern void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float sy, int id, int flag);
 extern unsigned int lbl_806D8350;
@@ -1083,7 +1083,7 @@ extern void clNormal3D_Construct();
 void clNormal3D_SetScale(void *o, float x, int a, float y, float z, float w);
 extern void ObjList_Init();
 extern void CacheList_Init();
-extern void fn_80173DB4();
+extern void HomingMarker_ctor();
 extern void fn_801F7D50();
 extern unsigned int g_kartStartSlot;
 extern const float lbl_806D8068;
@@ -2493,7 +2493,7 @@ inline void clCSPartsExplain::Draw() {
             CoinRows_DrawTimed();
         }
         if (this->t >= 300.0f && this->t < 600.0f) {
-            fn_801737CC(this->obj48);
+            EffectHandle_Draw(this->obj48);
         }
         this->cam->End();
     }
@@ -2577,13 +2577,13 @@ inline void clCSPartsExplain::Update() {
     t = this->t;
     if (t >= 300.0f && t < 600.0f) {
         if (300.0f == t) {
-            fn_80173B68(this->obj48, this->objs[1]->robj);
-            fn_80173C34(this->obj48);
+            HomingMarker_SetTarget(this->obj48, this->objs[1]->robj);
+            HomingMarker_Start(this->obj48);
         }
         if (550.0f == this->t) {
-            fn_80173BE8(this->obj48);
+            HomingMarker_Stop(this->obj48);
         }
-        fn_801737F0(this->obj48);
+        HomingMarker_Update(this->obj48);
     }
 
     t = this->t;

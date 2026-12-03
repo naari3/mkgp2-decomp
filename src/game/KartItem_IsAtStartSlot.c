@@ -17,7 +17,7 @@ struct KartItem {
 };
 
 extern int g_kartStartSlot;
-extern void fn_801737CC(void *);
+extern void EffectHandle_Draw(void *);
 
 float *KartMovement_GetVelocityPtr(KartItem *kart) {
     return kart->velocity;
@@ -38,6 +38,6 @@ int KartItem_IsAtStartSlot(KartItem *kart) {
     if (kart->slot != g_kartStartSlot) {
         return 0;
     }
-    fn_801737CC(kart->driver);
+    EffectHandle_Draw(kart->driver);
     return 1;
 }
