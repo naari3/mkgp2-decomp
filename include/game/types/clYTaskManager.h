@@ -13,7 +13,7 @@
  * unit that defines CLYTASKMANAGER_MEMBERS).
  *
  * The node and list storage are the std::list-like layout of FlowScene.h
- * (count + sentinel {last, first}); the task pointer is stored as FlowTask *.
+ * (count + sentinel {last, first}); the task pointer is stored as clMnTaskInterface *.
  */
 extern "C" ListIter DoublyLinkedList_EraseRange(void *, const ListIter &, const ListIter &);
 
@@ -52,7 +52,7 @@ public:
 /* The list operations, defined only in the unit that generates them
  * (game/NamCamFlow.cpp, 0x801F4D3C..0x801F4E78); under -sym on they are this
  * header's .text, after the destructor. */
-extern "C" ListIter DoublyLinkedList_PushBefore(DoublyLinkedList *, const ListIter &, FlowTask *const &);
+extern "C" ListIter DoublyLinkedList_PushBefore(DoublyLinkedList *, const ListIter &, clMnTaskInterface *const &);
 
 template <class T> int clYTaskManager<T>::Add(T *task, int mode) {
     if (!task) return 0;
@@ -68,7 +68,7 @@ template <class T> int clYTaskManager<T>::Add(T *task, int mode) {
     }
     task->wait = mode;
     position.node = n.node;
-    result = DoublyLinkedList_PushBefore((DoublyLinkedList *)&entries, position, (FlowTask *)task);
+    result = DoublyLinkedList_PushBefore((DoublyLinkedList *)&entries, position, (clMnTaskInterface *)task);
     return 1;
 }
 

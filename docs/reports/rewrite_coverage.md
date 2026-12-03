@@ -188,7 +188,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | acConnect (triforce/acsocket_nm4) | 97.85 | saved/reg+sched/load | no edit | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | KartPhysics_GroundedMovement (game/KartPhysics_GroundedMovement) | 97.73 | r0/reg+other/param | - | `ref-local-across-loop`*, `real-definition-type`, `pragma-opt-off` |
 | DoublyLinkedList_RemoveByKey (game/clItemBoxManager_nm1) | 97.65 | saved/reg_only/load | - | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_8019F5BC (game/sprite/fn_8019F5BC) | 97.49 | mixed/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `loop-index-shape` |
+| SpriteAnim_SampleTree (game/sprite/fn_8019F5BC) | 97.49 | mixed/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `loop-index-shape` |
 | BackupReadRecord (triforce/ambackup_nm2) | 97.40 | r0/reg+sched/global | no edit | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | fn_801C1964 (game/fn_801BAA88) | 97.40 | mixed/reg+other/load | - | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
 | acInetAddr (triforce/acsocket_nm3) | 97.26 | saved/reg+sched/load | no edit | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |

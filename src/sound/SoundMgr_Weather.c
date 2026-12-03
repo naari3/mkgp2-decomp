@@ -72,7 +72,7 @@ void fn_8016C600(void) {
     }
 }
 
-WeatherSystem *fn_8016C634(WeatherSystem *self, short flag) {
+WeatherSystem *WeatherSystem_Dtor(WeatherSystem *self, short flag) {
     if (self) {
         ClSound_Stop(0x40000050);
         ClSound_Stop(0x40000051);

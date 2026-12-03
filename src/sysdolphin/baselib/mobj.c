@@ -686,7 +686,7 @@ HSD_MObj* HSD_MObjAlloc(void)
     return mobj;
 }
 
-void fn_802C3818(HSD_MObj* mobj)
+void HSD_MObjDestroy(HSD_MObj* mobj)
 {
     if (mobj != NULL) {
         HSD_CLASS_METHOD(mobj)->destroy((HSD_Class*) mobj);

@@ -21,19 +21,19 @@ void clResultType01::Enter(unsigned int state) {
         RoundResult_UpdateShowResult(RoundResult_GetInstance());
         switch (state) {
         case 0:
-            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
+            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,ClSound_GetBgmVolume()); }
             this->child=clCSSceneAccoladeTA_Create(); break;
         case 1:
             FlashFx_Show(g_flashFx);
-            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
+            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,ClSound_GetBgmVolume()); }
             this->child=clCSSceneGetTitle_Create(); break;
         case 2:
             FlashFx_Show(g_flashFx);
-            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
+            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,ClSound_GetBgmVolume()); }
             this->child=clCSSceneCoinMilage_Create(); break;
         case 4:
             FlashFx_Restart(g_flashFx);
-            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
+            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,ClSound_GetBgmVolume()); }
             this->child=clRsContinueTA_Create(); break;
         case 6:
             if (clStream_IsPlaying(1)) clStream_stop(1);

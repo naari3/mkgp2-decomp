@@ -14,7 +14,7 @@ void Sprite_AdvanceAnim(Sprite *sprite, float dt);
 unsigned char SpriteAnim_IsPlaying(Sprite *sprite);
 void SpriteAnim_Draw(Sprite *sprite);
 int SpriteAnim_Release(Sprite *sprite);
-void fn_801A0550(Sprite *sprite);
+void SpriteAnim_Preload(Sprite *sprite);
 extern const float lbl_806DABF8;
 extern const float lbl_806DABFC;
 extern const float lbl_806DAC00;
@@ -42,7 +42,7 @@ extern "C" void ItemDisplay_Start(ItemDisplay *self, int item) {
     if (self->sprite == 0) {
         self->sprite = new Sprite(0xC8, 0, 0);
         Sprite_SetAnimParam(self->sprite, 0x1AD4, item);
-        fn_801A0550(self->sprite);
+        SpriteAnim_Preload(self->sprite);
     } else {
         Sprite_SetupAnim(self->sprite, 0xC8, 1, 0);
         Sprite_SetAnimParam(self->sprite, 0x1AD4, item);

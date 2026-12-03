@@ -47,10 +47,10 @@ void StrPcb_SetPositionTarget(void *, short);
 void StrPcb_SetIntensityMode(void *, int);
 void ClSound_InitSoundSystem();
 void clSound_setSystemVolume(unsigned char);
-void fn_8019345C(unsigned char);
+void ClSound_SetGameVolume(unsigned char);
 void clSound_setAttractVolume(unsigned char);
-void fn_801951E4(unsigned char);
-void fn_801951CC(unsigned char);
+void ClStream_SetBus0Volume(unsigned char);
+void ClStream_SetBus1Volume(unsigned char);
 void Sci2Card_Singleton_GetOrCreate(int);
 void HSD_VISetBlack(int);
 void *FUN_8003b120(unsigned int);
@@ -436,10 +436,10 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     StrPcb_SetIntensityMode(StrPcb_GetInstance(),config->steeringPower);
     ClSound_InitSoundSystem();
     clSound_setSystemVolume((unsigned char)((g_backupData.volume<<7)/15));
-    fn_8019345C((unsigned char)((g_backupData.volume<<7)/15));
+    ClSound_SetGameVolume((unsigned char)((g_backupData.volume<<7)/15));
     clSound_setAttractVolume((unsigned char)((g_backupData.effectsVolume<<7)/15));
-    fn_801951E4(g_backupData.soundMode);
-    fn_801951CC(g_backupData.soundOption);
+    ClStream_SetBus0Volume(g_backupData.soundMode);
+    ClStream_SetBus1Volume(g_backupData.soundOption);
     Sci2Card_Singleton_GetOrCreate(0);
     HSD_VISetBlack(0);
     if (!lbl_806D0FD8) {

@@ -5,11 +5,10 @@
 /*
  * Card / continue / result flow scene hierarchy (0x801FC1E0..0x80207324).
  *
- *   FlowRoot (__vt__9clCGameKP __vt__16clYTaskInterface, inline dtor)
- *     FlowTask (ctor __ct__17clMnTaskInterfaceFi, dtor __dt__17clMnTaskInterfaceFv, __vt__9clCGameKP __vt__17clMnTaskInterface)
- *       FlowScene (ctor __ct__19clMnCardT0InterfaceFi, dtor __dt__19clMnCardT0InterfaceFv, __vt__9clCGameKP __vt__19clMnCardT0Interface)
+ *   clYTaskInterface, clMnTaskInterface (game/types/clYTaskInterface.h)
+ *     clMnCardT0Interface (ctor __ct__19clMnCardT0InterfaceFi, dtor __dt__19clMnCardT0InterfaceFv, __vt__9clCGameKP __vt__19clMnCardT0Interface)
  *
- * Every class carries an undefined `_key` virtual so CW never emits the
+ * The faders carry an undefined `_key` virtual so CW never emits their
  * vtables here; the vptr stores resolve to the real lbl_* tables through
  * tools/extab_user_renames.json.
  */
@@ -43,28 +42,8 @@ template <class T> struct VHolder {
     }
 };
 
-struct FlowRoot {
-    virtual void _key();
-    int id;
-    int wait;
-    int finishState;
-    FlowRoot(int id_) : id(id_), wait(0), finishState(0) {}
-    ~FlowRoot() {}
-};
-
-struct FlowTask : FlowRoot {
-    FlowTask(int id);
-    ~FlowTask();
-    virtual void Finish();
-    virtual void Update();
-    virtual void Draw();
-    bool CanUpdate() {
-        if (wait > 0) {
-            return 0;
-        }
-        return finishState <= 0;
-    }
-};
+/* The menu task bases. */
+#include "game/types/clYTaskInterface.h"
 
 /* 0x230-byte text manager (ctor fn_80149214, dtor dtor_800869D0). */
 struct TextManager {
@@ -91,11 +70,11 @@ void CreditMgr_SetActiveSlot(int slot);
 int CreditMgr_GetCoinCount(int slot, int mode);
 }
 
-/* Scene list owned by FlowScene+0x10 (dtor dtor_801F4B10). */
+/* Scene list owned by clMnCardT0Interface+0x10 (dtor dtor_801F4B10). */
 struct ListNode {
     ListNode *prev;
     ListNode *next;
-    FlowTask *task;
+    clMnTaskInterface *task;
 };
 
 struct ListIter {
@@ -142,12 +121,12 @@ struct SceneListImpl : FlowSceneList {
 };
 
 extern "C" {
-FlowTask *MnTaskManager_Find(FlowSceneList *list, int id);
-void MnTaskManager_Add(FlowSceneList *list, FlowTask *task, int mode);
+clMnTaskInterface *MnTaskManager_Find(FlowSceneList *list, int id);
+void MnTaskManager_Add(FlowSceneList *list, clMnTaskInterface *task, int mode);
 void MnTaskManager_KillAll(FlowSceneList *list);
 }
 
-/* Fade helper owned by FlowScene+0x14 (dtor dtor_801F2724). */
+/* Fade helper owned by clMnCardT0Interface+0x14 (dtor dtor_801F2724). */
 struct FlowFader {
     virtual ~FlowFader();
     short a;
@@ -195,16 +174,17 @@ struct FlowFaderI : FlowFader {
     void Set(int from, int to, short dur); /* TweenI_Set */
 };
 
-struct FlowScene : FlowTask {
+/* Base of the card / continue flow scenes; ctor and the key destructor are
+ * in game/clMnCardT0Interface.cpp. */
+struct clMnCardT0Interface : clMnTaskInterface {
+    virtual ~clMnCardT0Interface();
     VHolder<FlowSceneList> list;
     VHolder<FlowFaderI> fader;
     int state;
     int subState;
     int timer;
     int cursor;
-    FlowScene(int id);
-    ~FlowScene();
-    virtual void _key3();
+    clMnCardT0Interface(int id);
 };
 
 struct ResCtrl {

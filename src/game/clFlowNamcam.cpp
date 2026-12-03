@@ -138,7 +138,7 @@ u8 Sprite_AdvanceAnim(Sprite *spr, f32 dt);
 void Sprite_Destroy(Sprite *spr, int flag);
 void Sprite_SetAnimTime(Sprite *spr, f32 time);
 void Sprite_SetAnimParam(Sprite *spr, int, short);
-void fn_801A0550(Sprite *spr);
+void SpriteAnim_Preload(Sprite *spr);
 void SpriteAnim_SetFlag(Sprite *spr, int);
 void SpriteAnim_Draw(Sprite *spr);
 }
@@ -269,19 +269,19 @@ clFlowNamcam::clFlowNamcam() {
     for(int i=0;i<11;i++) {
         if(i==0) {
             icons[i]=new Sprite(0x1b2,0,0);
-            Sprite_SetAnimParam(icons[i],0xc32,mileageCharacter[g_characterId][1]); fn_801A0550(icons[i]);
+            Sprite_SetAnimParam(icons[i],0xc32,mileageCharacter[g_characterId][1]); SpriteAnim_Preload(icons[i]);
             labels[i]=new Sprite(0x1ae,0,0);
-            Sprite_SetAnimParam(labels[i],0x1cb7,mileageCharacter[g_characterId][0]); fn_801A0550(labels[i]);
+            Sprite_SetAnimParam(labels[i],0x1cb7,mileageCharacter[g_characterId][0]); SpriteAnim_Preload(labels[i]);
         } else {
             if(available[i]) {
                 icons[i]=new Sprite(0x1b3,0,0);
-                Sprite_SetAnimParam(icons[i],0xc3f,mileageEntries[i-1].label); fn_801A0550(icons[i]);
+                Sprite_SetAnimParam(icons[i],0xc3f,mileageEntries[i-1].label); SpriteAnim_Preload(icons[i]);
                 icons[i]->alpha=FLOAT_UNFOCUSED_ALPHA;
                 icons[i]->SetScale(FLOAT_UNFOCUSED_SCALE);
                 count++;
             } else icons[i]=new Sprite(0x1b1,1,0);
             labels[i]=new Sprite(0x1ae,0,0);
-            Sprite_SetAnimParam(labels[i],0x1cb7,mileageEntries[i-1].title); fn_801A0550(labels[i]);
+            Sprite_SetAnimParam(labels[i],0x1cb7,mileageEntries[i-1].title); SpriteAnim_Preload(labels[i]);
         }
         icons[i]->SetPos(FLOAT_TITLE_STEP_X*(float)i+FLOAT_TITLE_BASE_X,FLOAT_TITLE_POS_Y);
         SpriteAnim_SetFlag(icons[i],1);

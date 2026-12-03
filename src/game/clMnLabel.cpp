@@ -55,7 +55,7 @@ struct clMnLabel : clMnTaskInterface {
     virtual void Draw();
 };
 
-static inline clMnLabel *CastMnLabel(FlowTask *task) {
+static inline clMnLabel *CastMnLabel(clMnTaskInterface *task) {
     return dynamic_cast<clMnLabel *>((clMnTaskInterface *)task);
 }
 
@@ -181,7 +181,7 @@ extern "C" int clMnLabel_Select(int sel) {
     if (g_labelTasks == 0) {
         return 0;
     }
-    FlowTask *t = MnTaskManager_Find(g_labelTasks, 0);
+    clMnTaskInterface *t = MnTaskManager_Find(g_labelTasks, 0);
     if (t) {
         clMnLabel *c = CastMnLabel(t);
         int next = 0;
@@ -206,6 +206,6 @@ extern "C" int clMnLabel_Add(int cur) {
         return 0;
     }
     int layer = g_labelLayer;
-    MnTaskManager_Add(g_labelTasks, (FlowTask *)new clMnLabel(cur, layer, 0), 2);
+    MnTaskManager_Add(g_labelTasks, (clMnTaskInterface *)new clMnLabel(cur, layer, 0), 2);
     return 1;
 }

@@ -543,11 +543,11 @@ extern unsigned char CountdownDot_RTTI_806D01F0[8];
 extern unsigned char CountdownDigit_RTTI_806D01F8[8];
 }
 
-static inline clMnTimeLightsSpr *CastCountdownDot(FlowTask *task) {
+static inline clMnTimeLightsSpr *CastCountdownDot(clMnTaskInterface *task) {
     return dynamic_cast<clMnTimeLightsSpr *>((clMnTaskInterface *)task);
 }
 
-static inline clMnTimeNumSpr *CastCountdownDigit(FlowTask *task) {
+static inline clMnTimeNumSpr *CastCountdownDigit(clMnTaskInterface *task) {
     return dynamic_cast<clMnTimeNumSpr *>((clMnTaskInterface *)task);
 }
 
@@ -786,8 +786,8 @@ clMnTimeSprTask::clMnTimeSprTask(int layer_, int id)
     for (i = 0; i < 15; i++) {
         l = list.p;
         lay = layer;
-        MnTaskManager_Add(l, (FlowTask *)new clMnTimeLightsSpr(i, lay), 0);
-        FlowTask *t = MnTaskManager_Find(list.p, i);
+        MnTaskManager_Add(l, (clMnTaskInterface *)new clMnTimeLightsSpr(i, lay), 0);
+        clMnTaskInterface *t = MnTaskManager_Find(list.p, i);
         if (t) {
             CastCountdownDot(t)->SetPos(x, y);
         }
@@ -811,7 +811,7 @@ extern "C" void clMnTimeSprTask_SetPos(clMnTimeSprTask *self, float x, float y) 
     self->x = x;
     self->y = y;
     for (i = 0; i < 15; i++) {
-        FlowTask *t = MnTaskManager_Find(self->list.p, i);
+        clMnTaskInterface *t = MnTaskManager_Find(self->list.p, i);
         if (t) {
             CastCountdownDot(t)->SetPos(self->x, self->y);
         }
@@ -835,7 +835,7 @@ void clMnTimeSprTask::Update() {
         SpriteHandle_DrawOnce(&ctrl, self->layer);
         frac = self->timer % 60;
         if (frac % 4 == 0) {
-            FlowTask *t = MnTaskManager_Find(self->list.p, frac / 4);
+            clMnTaskInterface *t = MnTaskManager_Find(self->list.p, frac / 4);
             if (t) {
                 clMnTimeLightsSpr *dot = CastCountdownDot(t);
                 dot->active = 1;
@@ -850,8 +850,8 @@ void clMnTimeSprTask::Update() {
             if (MnTaskManager_Find(self->list.p, id) == 0) {
                 list = self->list.p;
                 int layer = self->layer;
-                MnTaskManager_Add(list, (FlowTask *)new clMnTimeNumSpr(id, layer, secs), 0);
-                FlowTask *t = MnTaskManager_Find(self->list.p, id);
+                MnTaskManager_Add(list, (clMnTaskInterface *)new clMnTimeNumSpr(id, layer, secs), 0);
+                clMnTaskInterface *t = MnTaskManager_Find(self->list.p, id);
                 if (t) {
                     CastCountdownDigit(t)->SetPos(self->x, self->y);
                 }

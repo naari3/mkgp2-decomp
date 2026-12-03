@@ -110,7 +110,7 @@ extern unsigned char SoundMgr_PlaySE(int);
 extern void SoundMgr_SetVolume(int, int);
 extern void *CObj_GetLineBufferPtr(void *);
 extern void fn_8018D6F0(void *, void *, float *);
-extern void fn_80182B50(void *, float, float);
+extern void JObjTree_TranslateTObjs(void *, float, float);
 extern void SoundMgr_Stop(int);
 extern void fn_8018D7CC(void *, int);
 extern void fn_80123B48(void *, int);
@@ -181,7 +181,7 @@ void clDKRain::Update() {
         } else {
             alpha = 0.0f;
         }
-        fn_80182B50(Archive_GetRootJObj((clNormal3D *)archive), 0.0f, -0.1f);
+        JObjTree_TranslateTObjs(Archive_GetRootJObj((clNormal3D *)archive), 0.0f, -0.1f);
     }
 }
 

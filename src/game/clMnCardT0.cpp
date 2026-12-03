@@ -61,8 +61,8 @@ struct clMnCard : clSceneInterface {
         SetSyncTarget(9); lbl_806D19B8 = 0;
         TextRenderer_GetInstance(); clMnYesNoManager_Load(6); clMnPopupManager_Load(7);
         FlowSceneList *list = seq.p;
-        MnTaskManager_Add(list, (FlowTask *)new clMnCardT0, 0);
-        FlowTask *task = MnTaskManager_Find(seq.p, 0);
+        MnTaskManager_Add(list, (clMnTaskInterface *)new clMnCardT0, 0);
+        clMnTaskInterface *task = MnTaskManager_Find(seq.p, 0);
         if (task) {
             int n = step;
             dynamic_cast<clMnCardT0 *>((clMnTaskInterface *)task)->result = n;
@@ -224,7 +224,7 @@ extern "C" clMnCard *clMnCard_Create() { return new clMnCard; }
 void clMnCard::Destroy() { delete this; }
 void clMnCard::Update() {
     if (done == 0) {
-        FlowTask *p = MnTaskManager_Find(seq.p, 0);
+        clMnTaskInterface *p = MnTaskManager_Find(seq.p, 0);
         if (p != 0) {
             step = dynamic_cast<clMnCardT0 *>((clMnTaskInterface *)p)->result;
         }

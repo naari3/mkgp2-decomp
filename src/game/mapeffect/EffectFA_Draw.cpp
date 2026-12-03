@@ -15,7 +15,7 @@ void Object_SetField8_AndDirty(clNormal3D *, float);
 void clNormal3D_Exec(clNormal3D *);
 void Object_RenderJObjTree(clNormal3D *, int);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
-void fn_80182204(HSD_JObj *, int);
+void JObjTree_SetAdjustColorAlpha(HSD_JObj *, int);
 }
 static inline unsigned char MatrixIsDirty(HSD_JObj *j) {
     if (!j) __assert(lbl_806D8C18, 0x25d, lbl_806D8C20);
@@ -87,7 +87,7 @@ extern "C" void fn_8016F158(MapEffectFA *self) {
             SetScaleY(p->joint, scale);
             SetScaleZ(p->joint, scale);
             SetRotationZ(p->joint, p->y);
-            fn_80182204(p->joint, alpha);
+            JObjTree_SetAdjustColorAlpha(p->joint, alpha);
             HSD_JObjDispAll(p->joint, 0, 7, 0);
         }
     }

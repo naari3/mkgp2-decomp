@@ -25,7 +25,7 @@ void RoundResult_Destroy();
 unsigned char clStream_IsPlaying(int);
 void clStream_stop(int);
 void ClSound_PlayBgmStream(int,int);
-int fn_801932F8();
+int ClSound_GetBgmVolume();
 void clStream_setVolume(int,int);
 void FlashFx_FadeOut(void *); void FlashFx_Show(void *); void FlashFx_Hide(void *); void FlashFx_Restart(void *);
 void *ItemDisplay_GetOrCreate(); void ItemDisplay_Stop(void *);

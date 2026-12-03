@@ -11,14 +11,7 @@ struct CardSeq {
     int count;
 };
 struct CardInfo { int unk0, printCount; };
-struct clYTaskInterface {
-    virtual ~clYTaskInterface();
-    int id, wait, done;
-};
-struct clMnTaskInterface : clYTaskInterface {
-    virtual ~clMnTaskInterface();
-    virtual void Finish(); virtual void Update(); virtual void Draw();
-};
+#include "game/types/clYTaskInterface.h"
 struct clMnCardT0Interface : clMnTaskInterface {
     clMnCardT0Interface(int);
     virtual ~clMnCardT0Interface();
@@ -385,7 +378,7 @@ void clMnCardT00::Update() {
     case 8: PrintCard(); break;
     case 9: YesNo_Close(); this->state = 10; break;
     case 10:
-        if (this->seq->count <= 0 && !YesNo_IsOpen()) { this->done = 1; this->state = -1; }
+        if (this->seq->count <= 0 && !YesNo_IsOpen()) { this->finishState = 1; this->state = -1; }
         break;
     }
     if (this->state >= 2 && this->timeout > 0 && !this->reading) this->timeout--;

@@ -1,9 +1,9 @@
 #ifndef GAME_TYPES_CARDEJECTTASK_H
 #define GAME_TYPES_CARDEJECTTASK_H
 
-/* Declare before including (each user already does): FlowTask, TextManager */
+/* Declare before including (each user already does): clMnTaskInterface, TextManager */
 
-struct CardEjectTask : FlowTask {
+struct CardEjectTask : clMnTaskInterface {
     TextManager *texts;
     CardEjectTask(int id);
     ~CardEjectTask();

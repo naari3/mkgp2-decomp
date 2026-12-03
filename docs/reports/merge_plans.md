@@ -35,7 +35,7 @@ It owns `.data 0x80495F20..0x80495F48`, and probably `.rodata` around the `lbl_8
 sound table too.
 
 The text range today holds 22 split TUs: ClSound_Update3DVoice … ClSound_FadeOut, SoundMgr_Play (asm),
-ClSound_Calc3DParams, ClSound_SetReverb, WeatherSystem_PickVariant, fn_801932F8, and Fog. Two steps:
+ClSound_Calc3DParams, ClSound_SetReverb, WeatherSystem_PickVariant, ClSound_GetBgmVolume, and Fog. Two steps:
 
 1. Smallest step: merge `fn_80192F04.c + fn_80193134.c + WeatherSystem_PickVariant.c +
    fn_801932F8.c + fog/Fog_UpdateFromCourseScene3D.c` (0x80192F04..0x801933D0). Move the

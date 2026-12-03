@@ -135,7 +135,7 @@ extern unsigned long strlen(const char *s);
 extern unsigned char ClSound_IsActive(int id);
 extern unsigned char clStream_IsPlaying(int id);
 extern void ClSound_PlayBgmStream(int a, int b);
-extern int fn_801932F8(void);
+extern int ClSound_GetBgmVolume(void);
 extern void clStream_setVolume(int a, int v);
 extern void SpriteAnimParamBlock_Reload(void *p, int id);
 extern void clMnPedalSprTask_Close(void *h);

@@ -269,9 +269,9 @@ unsigned char Sprite_AdvanceAnim(CourseSprite *, float);
 static inline unsigned char Sprite_AdvanceAnim(CourseSprite * a0, float a1) { return (unsigned char)((unsigned char (*)(CourseSprite *, float))&course_rows::Sprite_AdvanceAnim)(a0, a1); }
 #endif
 #ifdef __MWERKS__
-void fn_801A0550(CourseSprite *);
-#else /* this namespace declares fn_801A0550 with other types: a view of the same object */
-static inline void fn_801A0550(CourseSprite * a0) { ((void (*)(CourseSprite *))&course_rows::fn_801A0550)(a0); }
+void SpriteAnim_Preload(CourseSprite *);
+#else /* this namespace declares SpriteAnim_Preload with other types: a view of the same object */
+static inline void SpriteAnim_Preload(CourseSprite * a0) { ((void (*)(CourseSprite *))&course_rows::SpriteAnim_Preload)(a0); }
 #endif
 #ifdef __MWERKS__
 void SpriteAnim_SetFlag(CourseSprite *, int);
@@ -687,7 +687,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
                 delete self->cupName;
                 self->cupName = new CourseSprite(0x1BF, 0, 0);
                 Sprite_SetAnimParam(self->cupName, 0x1970, animIds[self->selection / 2]);
-                fn_801A0550(self->cupName);
+                SpriteAnim_Preload(self->cupName);
                 SetSpritePosition(self->cupName, (3.2e+02f), (386.0f));
                 SpriteAnim_SetFlag(self->cupName, 1);
             }
@@ -868,7 +868,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
     if (self->cupName && !Sprite_AdvanceAnim(self->cupName, (CourseAnimStep)) && !self->exiting) {
         Sprite_SetupAnim(self->cupName, 0x1BF, 0, 0);
         Sprite_SetAnimParam(self->cupName, 0x1970, 0x196F);
-        fn_801A0550(self->cupName); SpriteAnim_SetFlag(self->cupName, 1);
+        SpriteAnim_Preload(self->cupName); SpriteAnim_SetFlag(self->cupName, 1);
     }
     if (self->pageHintA) {
         Sprite_AdvanceAnim(self->pageHintA, (CourseAnimStep));
@@ -987,7 +987,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
-        fn_801A0550(row->sprite);
+        SpriteAnim_Preload(row->sprite);
         SetRowScale(row->sprite,animations[1].scale);
         row->sprite->SetPos(layout->x + self->x,layout->y);
         break;
@@ -1000,7 +1000,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
-        fn_801A0550(row->sprite);
+        SpriteAnim_Preload(row->sprite);
         SetRowScale(row->sprite,animations[2].scale);
         row->sprite->SetPos(layout->x + self->x,layout->alternateY);
         SpriteAnim_SetFlag(row->sprite,1);
@@ -1014,7 +1014,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
-        fn_801A0550(row->sprite);
+        SpriteAnim_Preload(row->sprite);
         SetRowScale(row->sprite,animations[3].scale);
         row->sprite->SetPos(layout->x + self->x,layout->alternateY);
         break;
@@ -1027,7 +1027,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
-        fn_801A0550(row->sprite);
+        SpriteAnim_Preload(row->sprite);
         SetRowScale(row->sprite,animations[4].scale);
         row->sprite->SetPos(layout->x + self->x,layout->alternateY);
         break;
@@ -1040,7 +1040,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
-        fn_801A0550(row->sprite);
+        SpriteAnim_Preload(row->sprite);
         SetRowScale(row->sprite,animations[5].scale);
         row->sprite->SetPos(layout->x + self->x,layout->y);
         SpriteAnim_SetFlag(row->sprite,1);
@@ -1054,7 +1054,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
-        fn_801A0550(row->sprite);
+        SpriteAnim_Preload(row->sprite);
         SetRowScale(row->sprite,animations[6].scale);
         row->sprite->SetPos(layout->x + self->x,layout->y);
         SpriteAnim_SetFlag(row->sprite,1);
@@ -1068,7 +1068,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
-        fn_801A0550(row->sprite);
+        SpriteAnim_Preload(row->sprite);
         SetRowScale(row->sprite,animations[7].scale);
         row->sprite->SetPos(layout->x + self->x,layout->y);
         break;
@@ -1090,7 +1090,7 @@ extern "C" int CourseRows_Advance(CourseRows *self, int index) {
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
-        fn_801A0550(row->sprite);
+        SpriteAnim_Preload(row->sprite);
         SetRowScale(row->sprite,animations[5].scale);
         row->sprite->SetPos(layout->x + self->x,layout->y);
         SpriteAnim_SetFlag(row->sprite,1);
@@ -1105,7 +1105,7 @@ extern "C" int CourseRows_Advance(CourseRows *self, int index) {
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
-        fn_801A0550(row->sprite);
+        SpriteAnim_Preload(row->sprite);
         SetRowScale(row->sprite,animations[2].scale);
         row->sprite->SetPos(layout->x + self->x,layout->alternateY);
         SpriteAnim_SetFlag(row->sprite,1);

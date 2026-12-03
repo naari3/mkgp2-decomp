@@ -28,7 +28,7 @@ void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);
 float Vec3_Magnitude(Vec3 *v);
 void HSD_JObjClearFlags(HSD_JObj *jobj, unsigned int flags);
 unsigned char Cull_SphereVisible(Vec3 *pos, float radius);
-void fn_80182B50(HSD_JObj *jobj, float u, float v);
+void JObjTree_TranslateTObjs(HSD_JObj *jobj, float u, float v);
 void HSD_JObjDispAll(HSD_JObj *jobj, void *a, int b, int c);
 unsigned char IsRaceStarted(void);
 float (*KartDriver_GetKartRootMtx(void *kart))[4];
@@ -103,7 +103,7 @@ struct Item {
     }
     void Draw() {
         if (jobj != 0 && Cull_SphereVisible(&pos, radius)) {
-            fn_80182B50(jobj, params->scrollU, params->scrollV);
+            JObjTree_TranslateTObjs(jobj, params->scrollU, params->scrollV);
             HSD_JObjDispAll(jobj, 0, 7, 0);
         }
     }

@@ -164,7 +164,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `__ct__8clKPTrapFv` | game/Scene_80170B5C | 95.50 | GC/1.3.2: 34 | 34 | GC/1.3.2 | onmokoworks |
 | `Draw2D_TextF1RGBA` | game/misc3d/fn_801685A4 | 97.71 | GC/1.3.2: 39 | 35 | GC/1.3.2 + opt_propagation off | onmokoworks |
 | `fn_8015E608` | game/resultscene/resultscene | 99.21 | GC/1.3.2: 36 | 36 | GC/1.3.2 | naari3 |
-| `fn_80190D24` | game/clsound/fn_80190D24 | 99.77 | GC/1.3.2: 38 | 38 | GC/1.3.2 | onmokoworks |
+| `ClSound_UpdateVoices` | game/clsound/fn_80190D24 | 99.77 | GC/1.3.2: 38 | 38 | GC/1.3.2 | onmokoworks |
 | `Draw__Q29nsG2DLoad8clSpriteFv` | game/fn_801F7F50 | 99.12 | GC/2.6: 42 | 38 | GC/2.6 + opt_common_subs off | onmokoworks |
 | `fn_801F1AC8` | game/Menu801F0CC0 | 97.34 | GC/1.3.2: 38 | 38 | GC/1.3.2 | onmokoworks |
 | `AmRand_Chance` | triforce/random_nm1 | 84.81 | GC/1.2.5n: 38 | 38 | GC/1.2.5n | naari3 |
@@ -298,7 +298,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `AssocTree_FreeAll` | game/AssocTree_FreeAll | 99.03 | GC/1.3.2: 430 | 259 | GC/1.2.5n + opt_common_subs off, peephole off | onmokoworks |
 | `QuadFrame_FromCornerPtrs` | game/QuadFrame_FromCornerPtrs | 93.97 | GC/1.3.2: 267 | 267 | GC/1.3.2 | naari3 |
 | `DrawEffect_ItemHitBurst_Spawn` | game/DrawEffect_ItemHitBurst_Spawn | 96.85 | GC/1.3.2: 347 | 280 | GC/1.3.2 + opt_common_subs off | onmokoworks |
-| `fn_8019F5BC` | game/sprite/fn_8019F5BC | 95.77 | GC/1.3.2: 286 | 286 | GC/1.3.2 | onmokoworks |
+| `SpriteAnim_SampleTree` | game/sprite/fn_8019F5BC | 95.77 | GC/1.3.2: 286 | 286 | GC/1.3.2 | onmokoworks |
 | `ItemSelectState_Init` | game/ItemSelectState_Init | 91.52 | GC/1.3.2: 333 | 286 | GC/1.3.2 + opt_common_subs off | naari3 |
 | `Sci2Card_BuildItemGetReceiptLine` | game/Sci2Card_BuildItemGetReceiptLine | 91.11 | GC/1.3.2: 309 | 309 | GC/1.3.2 | onmokoworks |
 | `SpecialFace_RaycastSegment` | game/SpecialFaceMesh_Raycast | 86.15 | GC/2.6: 339 | 309 | GC/1.3 + opt_common_subs off | onmokoworks |

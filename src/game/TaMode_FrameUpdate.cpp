@@ -323,7 +323,7 @@ static void * &g_raceCamera = *(void * *)&::g_raceCamera;
 #endif
 
 void VoiceSystem_Shutdown(void);
-void fn_8016C634(void *p, int flag);
+void WeatherSystem_Dtor(void *p, int flag);
 #ifdef __MWERKS__
 void SetActiveCamera(void *cam, int flag);
 #else /* this namespace declares SetActiveCamera with other types: a view of the same object */
@@ -562,7 +562,7 @@ TaMode::~TaMode()
     tadtor::RaceScene *self = (tadtor::RaceScene *)this;
 
     if (tadtor::g_weatherSystem != 0) {
-        fn_8016C634(tadtor::g_weatherSystem, 1);
+        WeatherSystem_Dtor(tadtor::g_weatherSystem, 1);
         tadtor::g_weatherSystem = 0;
     }
     tadtor::SetActiveCamera(0, 0);

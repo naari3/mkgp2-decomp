@@ -144,7 +144,7 @@ void SpriteSystem_EnsureInit(void);
 void Sprite_CreateWithParams(void *spr, int id, int flag, float a, float b, float c, float d, float e, float f);
 void Sprite_InitWithAnim(void *spr, int id, int a, int b);
 void Sprite_SetAnimParam(void *spr, int a, int b);
-void fn_801A0550(void *spr);
+void SpriteAnim_Preload(void *spr);
 void fn_801B8540(int);
 void fn_801B85DC(int, int, int);
 struct RoundTileOwner;
@@ -335,7 +335,7 @@ int fn_801C9288(RoundTileOwner *self, int index, int state) {
             break;
         }
         Sprite_SetAnimParam(slot->sprite, 0x1A1E, param->id);
-        fn_801A0550(slot->sprite);
+        SpriteAnim_Preload(slot->sprite);
         slot->sprite->Position(pos->x, pos->y + offset);
         slot->sprite->Scale(0.7f);
         break;
@@ -363,7 +363,7 @@ int fn_801C9288(RoundTileOwner *self, int index, int state) {
             break;
         }
         Sprite_SetAnimParam(slot->sprite, 0x1A1E, param->id);
-        fn_801A0550(slot->sprite);
+        SpriteAnim_Preload(slot->sprite);
         slot->sprite->Position(pos->x, pos->y + offset);
         slot->sprite->Scale(0.7f);
         SpriteAnim_SetFlag(slot->sprite, 1);
@@ -392,7 +392,7 @@ int fn_801C9288(RoundTileOwner *self, int index, int state) {
             break;
         }
         Sprite_SetAnimParam(slot->sprite, 0x1A1E, param->id);
-        fn_801A0550(slot->sprite);
+        SpriteAnim_Preload(slot->sprite);
         slot->sprite->Position(pos->x, pos->y + offset);
         slot->sprite->Scale(0.7f);
         break;
@@ -420,7 +420,7 @@ int fn_801C9288(RoundTileOwner *self, int index, int state) {
             break;
         }
         Sprite_SetAnimParam(slot->sprite, 0x1A1E, param->id);
-        fn_801A0550(slot->sprite);
+        SpriteAnim_Preload(slot->sprite);
         slot->sprite->Position(pos->x, pos->y + offset);
         slot->sprite->Scale(1.0f);
         SpriteAnim_SetFlag(slot->sprite, 1);
@@ -449,7 +449,7 @@ int fn_801C9288(RoundTileOwner *self, int index, int state) {
             break;
         }
         Sprite_SetAnimParam(slot->sprite, 0x1A1E, param->id);
-        fn_801A0550(slot->sprite);
+        SpriteAnim_Preload(slot->sprite);
         slot->sprite->Position(pos->x, pos->y + offset);
         slot->sprite->Scale(1.0f);
         break;
@@ -477,7 +477,7 @@ int fn_801C9288(RoundTileOwner *self, int index, int state) {
             break;
         }
         Sprite_SetAnimParam(slot->sprite, 0x1A1E, param->id);
-        fn_801A0550(slot->sprite);
+        SpriteAnim_Preload(slot->sprite);
         slot->sprite->Position(pos->x, pos->y + offset);
         slot->sprite->Scale(0.7f);
         break;
@@ -966,7 +966,7 @@ asm void clFlowRound_Update(void) { /* 0x801C9EAC size:0xF10 */
     lhax r5, r5, r0
     bl Sprite_SetAnimParam
     lwz r3, 0x88(r31)
-    bl fn_801A0550
+    bl SpriteAnim_Preload
     lwz r3, 0x88(r31)
     li r4, 0x1
     bl SpriteAnim_SetFlag
@@ -1235,7 +1235,7 @@ asm void clFlowRound_Update(void) { /* 0x801C9EAC size:0xF10 */
     lhax r5, r5, r0
     bl Sprite_SetAnimParam
     lwz r3, 0x88(r31)
-    bl fn_801A0550
+    bl SpriteAnim_Preload
     clFlowRound_Update_L_801CA7E8:
     li r4, 0x0
     li r3, 0x1
@@ -1552,7 +1552,7 @@ asm void clFlowRound_Update(void) { /* 0x801C9EAC size:0xF10 */
     lha r5, 0x0(r24)
     bl Sprite_SetAnimParam
     lwz r3, 0x3c(r29)
-    bl fn_801A0550
+    bl SpriteAnim_Preload
     lfs f0, 0x8(r28)
     li r4, 0x1
     lwz r3, 0x3c(r29)
@@ -1617,7 +1617,7 @@ asm void clFlowRound_Update(void) { /* 0x801C9EAC size:0xF10 */
     lhax r5, r5, r0
     bl Sprite_SetAnimParam
     lwz r3, 0x88(r31)
-    bl fn_801A0550
+    bl SpriteAnim_Preload
     lwz r3, 0x88(r31)
     li r4, 0x1
     bl SpriteAnim_SetFlag
@@ -1797,7 +1797,7 @@ clFlowRound::clFlowRound() {
         self->x84 = 0;
         self->spr88 = new Sprite(0x84, 0, 0);
         Sprite_SetAnimParam(self->spr88, 0x1970, s_roundTitle[clFlowRound_Draw_data_8049AF8C[g_cupId]]);
-        fn_801A0550(self->spr88);
+        SpriteAnim_Preload(self->spr88);
         spr = self->spr88;
         spr->x = lbl_806D9D10;
         spr->y = lbl_806D9D14;

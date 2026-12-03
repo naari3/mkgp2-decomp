@@ -11,7 +11,7 @@ typedef struct MObjClassView {
 
 extern MObjClassView hsdMObj;
 
-int fn_80182138(MObjView *mobj, void *desc) {
+int AdjustColorMObj_Load(MObjView *mobj, void *desc) {
     int r = hsdMObj.load(mobj, desc);
     if (r != 0) {
         return r;

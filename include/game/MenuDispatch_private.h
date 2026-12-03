@@ -26,7 +26,7 @@ void SprSlot_ClearAll(); void CardSession_Step(); void PcbLink_GetInstance(); vo
 void GXDrawDone(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void Sprite_SetupAnim(Sprite *, int, int, int);
 void Sprite_SetAnimParam(Sprite *, int, short);
-void fn_801A0550(Sprite *); void Sprite_Destroy(Sprite *, int);
+void SpriteAnim_Preload(Sprite *); void Sprite_Destroy(Sprite *, int);
 int FlowTimer_UpdateDigits();
 int CreditMgr_GetCoinsPerCredit(int);
 extern int g_flowBannerState, g_flowGuideMsgId, g_flowGuideState, g_flowCaptionTimer, g_flowCaptionKind, g_flowCoinPlayer;

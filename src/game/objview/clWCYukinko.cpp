@@ -59,7 +59,7 @@ HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 extern void CObj_LoadProjMatrix(void *, Vec3f *);
 extern void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 extern float PSVECSquareMag(const Vec3f *);
-extern void fn_80182B50(HSD_JObj *, float, float);
+extern void JObjTree_TranslateTObjs(HSD_JObj *, float, float);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
 extern void __assert(char *, int, char *);
 extern unsigned char SoundMgr_IsActive(int);
@@ -248,7 +248,7 @@ void clWCYukinko::Update() {
                 nearestDist = distance;
                 nearest.x = pos.x; nearest.y = pos.y; nearest.z = pos.z;
             }
-            if (entry->scrollJoint != 0) fn_80182B50(entry->scrollJoint, lbl_806D965C, lbl_806D9660);
+            if (entry->scrollJoint != 0) JObjTree_TranslateTObjs(entry->scrollJoint, lbl_806D965C, lbl_806D9660);
             if (entry->delay != 0) {
                 entry->delay--;
             } else {

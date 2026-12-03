@@ -43,7 +43,7 @@ clMnSystem::clMnSystem() : task(0), state(0) {
             }
             if (!clStream_IsPlaying(1)) {
                 ClSound_PlayBgmStream(1, 0);
-                clStream_setVolume(1, fn_801932F8());
+                clStream_setVolume(1, ClSound_GetBgmVolume());
             }
         }
     }

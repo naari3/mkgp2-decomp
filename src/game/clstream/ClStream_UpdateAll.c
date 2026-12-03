@@ -25,7 +25,7 @@ extern unsigned char g_ClStream_Initialized;
 extern ClStream g_ClStreams[5];
 extern unsigned int g_ClStream_LockDepth;
 extern int g_ClStream_SavedInterruptLevel;
-extern unsigned char lbl_806D16D1, lbl_806CFCAB, lbl_806CFCAA, lbl_806CFCA9, lbl_806CFCA8;
+extern unsigned char g_clStreamAttractMode, g_clStreamBus1Volume, g_clStreamBus0Volume, g_clStreamAttractVolume, g_clStreamGameVolume;
 extern unsigned char *lbl_806D16DC;
 extern const float lbl_806D9538, lbl_806D953C, lbl_806D9540;
 extern int OSDisableInterrupts(void);
@@ -41,12 +41,12 @@ extern unsigned char sndStreamActivate(unsigned int);
 extern void sndStreamDeactivate(unsigned int);
 static inline unsigned char StreamVolume(ClStream *s) {
     unsigned int volume;
-    if (lbl_806D16D1) {
-        if (s->bus == 1) volume = ((unsigned int)lbl_806CFCAB * lbl_806CFCA9) >> 7;
-        else volume = ((unsigned int)lbl_806CFCAA * lbl_806CFCA9) >> 7;
+    if (g_clStreamAttractMode) {
+        if (s->bus == 1) volume = ((unsigned int)g_clStreamBus1Volume * g_clStreamAttractVolume) >> 7;
+        else volume = ((unsigned int)g_clStreamBus0Volume * g_clStreamAttractVolume) >> 7;
     } else {
-        if (s->bus == 1) volume = ((unsigned int)lbl_806CFCAB * lbl_806CFCA8) >> 7;
-        else volume = ((unsigned int)lbl_806CFCAA * lbl_806CFCA8) >> 7;
+        if (s->bus == 1) volume = ((unsigned int)g_clStreamBus1Volume * g_clStreamGameVolume) >> 7;
+        else volume = ((unsigned int)g_clStreamBus0Volume * g_clStreamGameVolume) >> 7;
     }
     return (s->volume * volume) >> 7;
 }

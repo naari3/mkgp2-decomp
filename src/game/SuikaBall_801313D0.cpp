@@ -259,7 +259,7 @@ extern void clRom_PurgeAll();
 void __dt__7clCGameFv(void *p, int flag);
 void fn_8012491C(void *p, int flag);
 void fn_80124C84(void *p, int flag);
-void fn_8016C634(void *p, int flag);
+void WeatherSystem_Dtor(void *p, int flag);
 void fn_80254134(void *p, int flag);
 extern void *g_raceCamera;
 extern Deletable *g_itemBoxManager;
@@ -1058,7 +1058,7 @@ clCGameMR::~clCGameMR()
         FreeBufs(self);
         SoundMgr_Stop(0x24);
         if (g_weatherSystem != 0) {
-            fn_8016C634(g_weatherSystem, 1);
+            WeatherSystem_Dtor(g_weatherSystem, 1);
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);

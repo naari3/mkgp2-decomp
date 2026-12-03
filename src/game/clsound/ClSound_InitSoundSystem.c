@@ -12,7 +12,7 @@ ActiveStream ClSound_ActiveStreams[4];
 extern const char ClSound_rodata_80379100[];
 extern const unsigned int lbl_806D94F0, lbl_806D94F4;
 extern const float lbl_806D9524, lbl_806D9528, lbl_806D952C, lbl_806D9530, lbl_806D950C, lbl_806D9534;
-extern unsigned char ClSound_Initialized, lbl_806CFCA1, lbl_806CFCA2, lbl_806D16B1;
+extern unsigned char ClSound_Initialized, g_soundGameVolume, g_soundAttractVolume, g_soundAttractMode;
 extern void *lbl_806D16B4, *lbl_806D16B8, *lbl_806D16BC;
 extern unsigned int ClSound_InitSoundSystem_bss_806D16C4[2];
 extern int lbl_806CF010;
@@ -26,9 +26,9 @@ extern int DVDLoad_WaitIfSamePage(unsigned int);
 extern void DVDLoad_RecordOpStart(unsigned int);
 extern void *memset(void *, int, unsigned long);
 extern void ClStream_Init(void);
-extern void fn_80195214(unsigned char);
-extern void fn_801951FC(unsigned char);
-extern void fn_801951B4(unsigned char);
+extern void ClStream_SetGameVolume(unsigned char);
+extern void ClStream_SetAttractVolume(unsigned char);
+extern void ClStream_SetAttractMode(unsigned char);
 
 static inline void LoadSoundFile(const char *strings, unsigned int offset, void **output) {
     DVDFileInfo file;
@@ -124,9 +124,9 @@ void ClSound_InitSoundSystem(void) {
         }
         ResetStreams(ClSound_ActiveStreams);
         ClStream_Init();
-        fn_80195214(lbl_806CFCA1);
-        fn_801951FC(lbl_806CFCA2);
-        fn_801951B4(lbl_806D16B1);
+        ClStream_SetGameVolume(g_soundGameVolume);
+        ClStream_SetAttractVolume(g_soundAttractVolume);
+        ClStream_SetAttractMode(g_soundAttractMode);
         ClSound_Initialized = 1;
         return;
 fail:

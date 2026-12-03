@@ -27,7 +27,7 @@ extern const float lbl_806D9C74,lbl_806D9C8C,lbl_806D9C90,lbl_806D9C94;
 unsigned char Sprite_AdvanceAnim(FigureSprite*,float);
 void Sprite_SetupAnim(FigureSprite*,int,int,int);
 void Sprite_SetAnimParam(FigureSprite*,int,short);
-void fn_801A0550(FigureSprite*);
+void SpriteAnim_Preload(FigureSprite*);
 void SpriteAnim_SetFlag(FigureSprite*,int);
 void Sprite_Destroy(FigureSprite*,int);
 }

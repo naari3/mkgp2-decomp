@@ -28,7 +28,7 @@ static inline void SpriteAnim_InitLayers(int *ids, int *sorted) {
     for (i = 0; i < 120; i++) { ids[i] = -1; sorted[i] = -1; }
 }
 
-unsigned char fn_8019F5BC(SpriteAnim *s, SpriteAnimFrame *frames,
+unsigned char SpriteAnim_SampleTree(SpriteAnim *s, SpriteAnimFrame *frames,
                              short r, short g, short b, short a, int wanted, SpriteAnimSample *out,
                              float x, float y, float sx, float sy, float angle, float alpha) {
     int sorted[120], ids[120];
@@ -89,7 +89,7 @@ unsigned char fn_8019F5BC(SpriteAnim *s, SpriteAnimFrame *frames,
             out->redOffset = rr; out->greenOffset = gg;
             out->blueOffset = bb; out->alphaOffset = aa;
             return 1;
-        } else if (fn_8019F5BC(s, frames[child].child, rr, gg, bb, aa, wanted, out,
+        } else if (SpriteAnim_SampleTree(s, frames[child].child, rr, gg, bb, aa, wanted, out,
                                px, py, scaleX, scaleY, rotation, newAlpha)) {
             return 1;
         }

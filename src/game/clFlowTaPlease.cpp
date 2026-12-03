@@ -276,7 +276,7 @@ clFlowTaPlease::clFlowTaPlease() : prompt(new C8Prompt(0x74,-1,0x1872,-1,5)), bo
     Sprite_SetAnimParam(sprite,0x13B9,0x13DE);
     Sprite_SetAnimParam(sprite,0x1E1D,0x1E20);
     Sprite_SetAnimParam(sprite,0x17A4,0x17A6);
-    fn_801A0550(sprite);
+    SpriteAnim_Preload(sprite);
     SpritePairOwner_SetFrontPos(prompt.p,lbl_806D9EC0,lbl_806D9EC4);
     SpritePairOwner_SetFrontHandlePos(prompt.p,lbl_806D9EC8,lbl_806D9ECC);
     if(g_reverseRoundFlag==1) {

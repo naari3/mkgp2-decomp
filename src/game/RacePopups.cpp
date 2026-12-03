@@ -24,21 +24,7 @@ void PreloadResource(int id);
 void ReleaseResource(int id);
 }
 
-struct clYTaskInterface {
-    virtual ~clYTaskInterface() {}
-    virtual void Finish() = 0;
-    virtual void Update() = 0;
-    virtual void Draw() = 0;
-    int id;
-    int wait;
-    int done;
-    clYTaskInterface(int id_) : id(id_), wait(0), done(0) {}
-};
-
-struct clCTaskInterface : clYTaskInterface {
-    clCTaskInterface(int id_) : clYTaskInterface(id_) {}
-    virtual ~clCTaskInterface() {}
-};
+#include "game/types/clYTaskInterface.h"
 
 #include "game/types/clStartNum.h"
 clStartGo::clStartGo(int layer_, int id_)
@@ -125,7 +111,7 @@ void clStartGo::Update() {
         break;
     }
     case 3:
-        done = 1;
+        finishState = 1;
         break;
     }
     for (i = 0; i < 2; i++) {
@@ -208,7 +194,7 @@ void clStartNum::Update() {
         break;
     }
     case 4:
-        done = 1;
+        finishState = 1;
         break;
     }
     for (i = 0; i < 3; i++) {

@@ -161,7 +161,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register-only (right) | codex:inline-helper | `fn_8016FA50` | 2a9667a6 | 113/113 | 26 | repro |  |
 | register-only (right) | codex:inline-helper | `fn_8017CE1C` | f0eee4e5 | 529/529 | 2 | reg_only |  |
 | register-only (right) | codex:inline-helper | `Update__12clPacnflowerFv` | bc52d53d | 149/149 | 6 | reg_only |  |
-| register-only (right) | codex:inline-helper | `fn_80190D24` | 5ea11949 | 419/419 | 18 | reg_only |  |
+| register-only (right) | codex:inline-helper | `ClSound_UpdateVoices` | 5ea11949 | 419/419 | 18 | reg_only |  |
 | register-only (right) | codex:inline-helper | `fn_801AF850` | 5ebf4a73 | 744/744 | 15 | reg_only |  |
 | register-only (right) | codex:inline-helper | `fn_801E68B4` | 2102b089 | 150/150 | 14 | reg_only |  |
 | register-only (right) | codex:inline-helper | `fn_801FBE14` | fc86b78f | 229/229 | 12 | repro |  |

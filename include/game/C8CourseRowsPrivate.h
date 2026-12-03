@@ -13,7 +13,7 @@ extern const float lbl_806D9EF0;
 unsigned char Sprite_AdvanceAnim(AnimSprite *, float);
 void Sprite_SetupAnim(AnimSprite *, int, int, int);
 void Sprite_SetAnimParam(AnimSprite *, short, short);
-void fn_801A0550(AnimSprite *);
+void SpriteAnim_Preload(AnimSprite *);
 void SpriteAnim_SetFlag(AnimSprite *, int);
 }
 inline void SetRowScale(AnimSprite *p, float scale) {

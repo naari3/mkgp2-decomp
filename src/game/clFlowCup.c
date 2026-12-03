@@ -257,7 +257,7 @@ extern void Sprite_SetAnimParam(CupSpr *spr, int a, int b);
 extern void Sprite_SetupAnim(CupSpr *spr, int id, int loop, int c);
 extern void SetRumbleOutput(int a, int b);
 extern void SpriteAnim_SetFlag(CupSpr *spr, int v);
-extern void fn_801A0550(CupSpr *spr);
+extern void SpriteAnim_Preload(CupSpr *spr);
 extern void PlayDecideSE(void);
 extern void PlaySelectChangeSE(void);
 extern void FlowCaption_Open(int a, int b, int c);
@@ -324,7 +324,7 @@ static inline void PlayCupMusic(clFlowCup *self, int sel) {
         self->musicSel = sel;
         Sprite_SetupAnim(self->music, 0x183, 0, 0);
         Sprite_SetAnimParam(self->music, 0x1744, g_cupMusicIds[self->musicSel]);
-        fn_801A0550(self->music);
+        SpriteAnim_Preload(self->music);
         SpriteAnim_SetFlag(self->music, 1);
     }
 }
@@ -558,7 +558,7 @@ clFlowCup::clFlowCup() {
         musicSel = 0;
         music = new CupSpr(0x36, 0, 0);
         Sprite_SetAnimParam(music, 0x1744, g_cupMusicIds[0]);
-        fn_801A0550(music);
+        SpriteAnim_Preload(music);
         SetXY(music, lbl_806D9C74, lbl_806D9C78);
     }
     InitRumbleController(1);
@@ -798,7 +798,7 @@ int clFlowCup::Update() {
                 self->musicState = 2;
                 Sprite_SetupAnim(self->music, 0x35, 0, 0);
                 Sprite_SetAnimParam(self->music, 0x1744, g_cupMusicIds[self->musicSel]);
-                fn_801A0550(self->music);
+                SpriteAnim_Preload(self->music);
             }
             self->showC0 = 0;
             self->timer = 0;
@@ -838,7 +838,7 @@ int clFlowCup::Update() {
                 Sprite_SetupAnim(self->spriteF8, 0x184, 1, 0);
                 Sprite_SetupAnim(self->spriteFC, 0x1DD, 0, 0);
                 Sprite_SetAnimParam(self->spriteFC, 0x1AD4, 0x1AE3);
-                fn_801A0550(self->spriteFC);
+                SpriteAnim_Preload(self->spriteFC);
             } else {
                 self->round = 0;
                 Sprite_SetupAnim(self->sprite18, 0x18F, 1, 0);

@@ -150,7 +150,7 @@ clMnSystem01Single::clMnSystem01Single() : list(new SceneListImpl), fade(new Flo
     }
     TweenI_Set(fade.p, 0xFF, 0, 0xF);
     ClSound_PlayBgmStream(1, 0);
-    clStream_setVolume(1, fn_801932F8());
+    clStream_setVolume(1, ClSound_GetBgmVolume());
     AddInitialTask(list.p);
     {
         /* Keep the initial dispatch in this constructor: its locals share

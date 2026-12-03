@@ -595,5 +595,5 @@ clStaffrollTask::clStaffrollTask(int n) {
     }
     PreloadResource(0x50a);
     ClSound_PlayBgmStream(2, 0);
-    clStream_setVolume(2, fn_801932F8());
+    clStream_setVolume(2, ClSound_GetBgmVolume());
 }

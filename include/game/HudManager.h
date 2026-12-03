@@ -15,7 +15,7 @@ struct HudPart {
     virtual void SetDelay(int n);
 };
 
-/* FlowTask as seen through the manager's list (Draw at __vt__9clCGameKP +0x14). */
+/* clMnTaskInterface as seen through the manager's list (Draw at __vt__9clCGameKP +0x14). */
 struct HudTask {
     virtual void _key();
     virtual void Finish();

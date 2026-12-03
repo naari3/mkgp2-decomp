@@ -149,7 +149,7 @@ extern void fn_8016EC80(void *);
 extern void fn_801734B0(void *, struct CoinVec *);
 extern void fn_80173500(void *);
 extern void fn_8017351C(void *);
-extern void fn_80182B50(void *, float, float);
+extern void JObjTree_TranslateTObjs(void *, float, float);
 extern void ClSound_FadeOut(int, int);
 extern unsigned char HudManager_ResultOverlayDone(void *);
 extern void HudManager_ShowChallengeResult(void *, int, int, int);
@@ -268,7 +268,7 @@ extern void fn_80123B48(void *, int);
 extern void fn_80124C84(void *, int);
 extern void fn_8012B394(void *, int);
 extern void DestroyRumbleController(void);
-extern void fn_8016C634(void *, int);
+extern void WeatherSystem_Dtor(void *, int);
 extern void fn_8016DFAC(void *, int);
 extern void __dt__7DemoVfxFv(void *, int);
 extern void __dt__12EffectHandleFv(void *, int);
@@ -1588,9 +1588,9 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     self->particles->Begin(); /* __vt__9clCGameKP slot 0xC: the particle manager's update */
     DebrisBurst_Update(self->m70);
     fn_8016EC80(self->m74);
-    fn_80182B50(self->update.spinA, 0.0f, 0.002f);
-    fn_80182B50(self->update.spinB, 0.0f, -0.002f);
-    fn_80182B50(self->update.spinC, 0.0f, -0.002f);
+    JObjTree_TranslateTObjs(self->update.spinA, 0.0f, 0.002f);
+    JObjTree_TranslateTObjs(self->update.spinB, 0.0f, -0.002f);
+    JObjTree_TranslateTObjs(self->update.spinC, 0.0f, -0.002f);
     self->update.wheelAngleA += 0.00087266444f;
     if (self->update.wheelAngleA >= 6.283184f) {
         self->update.wheelAngleA -= 6.283184f;
@@ -1713,9 +1713,9 @@ extern "C" void DefeatDemo_Update(DefeatDemo *self) { /* 0x8012E69C size:0x5A8 *
     clNormal3D_Exec(self->hand);
     Object_SetField8_AndDirty(self->effect, self->frame);
     clNormal3D_Exec(self->effect);
-    fn_80182B50(self->spinA, 0.0f, 0.002f);
-    fn_80182B50(self->spinB, 0.0f, -0.002f);
-    fn_80182B50(self->spinC, 0.0f, -0.002f);
+    JObjTree_TranslateTObjs(self->spinA, 0.0f, 0.002f);
+    JObjTree_TranslateTObjs(self->spinB, 0.0f, -0.002f);
+    JObjTree_TranslateTObjs(self->spinC, 0.0f, -0.002f);
     self->wheelAngleA += 0.00087266444f;
     if (self->wheelAngleA >= 6.283184f) {
         self->wheelAngleA -= 6.283184f;
@@ -2590,7 +2590,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete self->particles;
     DestroyRumbleController();
     if (g_weatherSystem != 0) {
-        fn_8016C634(g_weatherSystem, 1);
+        WeatherSystem_Dtor(g_weatherSystem, 1);
         g_weatherSystem = 0;
     }
     SetActiveCamera(0, 0);

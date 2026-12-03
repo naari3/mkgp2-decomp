@@ -2446,7 +2446,7 @@ extern int Backup_GetRegion(void);
 extern void fn_8013D738(VObj *f, float a, float b);
 extern void fn_8013D634(VObj *f, float x, float y, float z);
 extern void ClSound_PlayBgmStream(int ch, int n);
-extern unsigned char fn_801932F8(void);
+extern unsigned char ClSound_GetBgmVolume(void);
 extern void clStream_setVolume(int ch, unsigned char vol);
 extern const short lbl_806D8664[4];
 extern const float lbl_806D866C, lbl_806D8670, lbl_806D867C, lbl_806D8680, lbl_806D8684, lbl_806D8688;
@@ -2641,7 +2641,7 @@ ResultPartY::ResultPartY(int n) {
     }
     PreloadResource(0x50a);
     ClSound_PlayBgmStream(2, 0);
-    clStream_setVolume(2, fn_801932F8());
+    clStream_setVolume(2, ClSound_GetBgmVolume());
 }
 
 struct ResultFadeV {
