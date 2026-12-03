@@ -33,8 +33,8 @@ extern void *g_raceCamera;
 static inline void KartDriver_DetachModel(KartDriver *self)
 {
     void *camera = g_raceCamera;
-    if (camera != 0 && self->obj18 != 0) {
-        SceneRender_CmdA_8a9e8(camera, Archive_GetRootJObj(self->obj18));
+    if (camera != 0 && self->shadow != 0) {
+        SceneRender_CmdA_8a9e8(camera, Archive_GetRootJObj(self->shadow));
     }
 }
 
@@ -54,10 +54,10 @@ extern "C" KartDriver *KartDriver_Dtor(KartDriver *self, short flags)
         Object_DtorWithGXSync(self->other, 1);
         __dt__12HomingMarkerFv(self->driver_29C, 1);
         dtor_80091284(self->itemBus, 1);
-        Object_DtorWithGXSync(self->obj18, 1);
+        Object_DtorWithGXSync(self->shadow, 1);
         KartTireFX_Dtor(self->tireFX, 1);
-        MemoryManager_TimedFree(self->a32C);
-        Object_DtorWithGXSync(self->extra, 1);
+        MemoryManager_TimedFree(self->effectState);
+        Object_DtorWithGXSync(self->ponytail, 1);
         MemoryManager_TimedFree(self->tail);
         delete self->helper35C;
         delete self->helper360;
