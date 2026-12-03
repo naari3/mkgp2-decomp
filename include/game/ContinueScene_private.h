@@ -21,14 +21,7 @@ struct CoinWindow {
 
 #include "game/types/CoinPrompt.h"
 
-struct ChoicePanel {
-    int pad00[4];
-    int state;
-    int pad14;
-    int mode;
-    char pad1C[0x8C - 0x1C];
-    ChoicePanel(int a, int b, int c);
-};
+#include "game/types/ChoicePanel.h"
 
 #include "game/types/ItemMsgWnd.h"
 

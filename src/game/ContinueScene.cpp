@@ -59,7 +59,7 @@ void clRsContinueTask::Select() {
     int mode;
     int c;
     in = GetInput();
-    mode = detail->state < 2 ? 2 : detail->mode;
+    mode = detail->Choice();
     active = mode != 0;
 
     cursor += in->dir;
