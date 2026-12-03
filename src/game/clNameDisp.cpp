@@ -189,7 +189,7 @@ clNoDisp::clNoDisp(int layer_)
     int idx = GetDisplayBufferIndex();
     if (idx >= 0 && idx <= 3) resource = idx + 0xC29;
     else state = 5;
-    if (ServiceEnable_Get() && !ServiceValue_Get() && Sci2Card_GetByteFlag1224()) index = 0;
+    if (ServiceEnable_Get() && !ServiceValue_Get() && Sci2Card_IsCardInReader()) index = 0;
     ResCtrl ctrl;
     ctrl.resId = resource;
     sprite = SpriteHandle_CreateDefault(&ctrl, layer);
@@ -281,14 +281,14 @@ clNameDisp::clNameDisp(int layer_)
     context = TextRenderer_GetInstance();
     slide.p->Set(lbl_806DBF24, lbl_806DBF18, 7);
     fade.p->Set(lbl_806DBF1C, lbl_806DBF1C, 1);
-    if (Sci2Card_GetByteFlag1224() == 1) {
+    if (Sci2Card_IsCardInReader() == 1) {
         TexMgr_SetTextureW(text, (const char *)&g_playerData);
     } else {
         int character = g_characterId;
         const char *s = isJapanese() == 0 ? internationalLabels[character] : japaneseLabels[character];
         TexMgr_SetTexture(text, s);
     }
-    if (ServiceEnable_Get() && !ServiceValue_Get() && Sci2Card_GetByteFlag1224())
+    if (ServiceEnable_Get() && !ServiceValue_Get() && Sci2Card_IsCardInReader())
         index = 0;
     if (g_gameMode == 2) {
         index += 2;

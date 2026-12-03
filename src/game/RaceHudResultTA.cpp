@@ -158,7 +158,7 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     time = g_totalRaceTime;
     f30 = lbl_806D7E00;
     rank = TaRecord_GetLastInsertedRank();
-    noRecord = fn_80169DF0();
+    noRecord = Card_IsCardInReader();
     ghostAppeared = RoundResult_GetInstance()->firstClear;
     ghostMsg = 0;
     for (i = 0; i < 6; i++) {

@@ -102,7 +102,6 @@ extern const float lbl_806DADDC;
 extern const float lbl_806DAE08;
 extern const float lbl_806DAE0C;
 
-void GameMode_BaseInit(void *self);
 void DrawManager_GetOrCreate(void);
 void SetResourceLoadingFlag(unsigned char on);
 void DMAChannelManager_Init(void);

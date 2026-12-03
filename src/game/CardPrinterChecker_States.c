@@ -24,7 +24,7 @@ unsigned char card_cleaning_state_machine(void);
 unsigned char card_eject_init(void);
 unsigned char card_send_cleaning_cmd_init(void);
 int Sci2Card_GetPrintErrorCode(void);
-unsigned char Sci2Card_GetByteFlag1224(void);
+unsigned char Sci2Card_IsCardInReader(void);
 int Sci2Card_ClassifyStatusToCode(void);
 unsigned char Sci2Card_WaitCleaningComplete(void);
 void *Sci2Card_Singleton_Get(void);
@@ -49,7 +49,7 @@ int CardPrinterChecker_State_CardEjectWait(CardPrinterChecker *self)
         return 0;
     }
     if (Sci2Card_GetPrintErrorCode() != 1) {
-        if (Sci2Card_GetByteFlag1224() == 1) {
+        if (Sci2Card_IsCardInReader() == 1) {
             card_eject_init();
             return 0;
         }

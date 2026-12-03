@@ -687,7 +687,6 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 extern "C" {
-void GameMode_BaseInit();
 void DrawManager_GetOrCreate(void);
 void DMAChannelManager_Init(void);
 void TransitionEffect_GetOrCreate(void);

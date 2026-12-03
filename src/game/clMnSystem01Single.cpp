@@ -67,7 +67,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
             card_force_backup_now();
             break;
         case 4:
-            if (!Sci2Card_GetByteFlag1224()) {
+            if (!Sci2Card_IsCardInReader()) {
                 if (g_playerData.camera == 0) {
                     state = 0;
                 } else {

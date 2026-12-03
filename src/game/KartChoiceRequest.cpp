@@ -15,7 +15,7 @@ clFRnkDisp::clFRnkDisp(int layer_)
     PreloadResource(0xc31);
     fade.p->Set(lbl_806DB98C, lbl_806DB980, 7);
     scale.p->Set(lbl_806DB984, lbl_806DB984, 1);
-    if (ServiceEnable_Get() && !ServiceValue_Get() && Sci2Card_GetByteFlag1224())
+    if (ServiceEnable_Get() && !ServiceValue_Get() && Sci2Card_IsCardInReader())
         choice = 0;
     void *car = GetPlayerCarObject();
     if (car) {

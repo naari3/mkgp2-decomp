@@ -733,7 +733,7 @@ config.libs = [
             Object(Matching, "game/fn_80089C30.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/fn_8023D8F8.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/LampTester_Draw.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/fn_80169DF0.c", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/Card_IsCardInReader.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/fn_80241C04.c"),
             Object(Matching, "game/CardCreditFlow.cpp", mw_version="GC/1.3.2", extab_padding=b"\xC7\x02" * 2, extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"]),
             Object(Matching, "game/SpritePairOwner.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
