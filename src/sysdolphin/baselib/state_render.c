@@ -13,8 +13,8 @@
 
 void HSD_SetupPEMode(u32 flags, HSD_PEDesc* pe)
 {
-    u8 var_r3_2;
-    int var_r3;
+    u8 zUpdate;
+    int blend;
 
     if (pe != NULL) {
         HSD_StateSetColorUpdate(pe->flags & 1);
@@ -33,13 +33,13 @@ void HSD_SetupPEMode(u32 flags, HSD_PEDesc* pe)
     HSD_StateSetAlphaUpdate(0);
     HSD_StateSetDstAlpha(0, 0U);
     if (flags & 0x40000000) {
-        var_r3 = 1;
+        blend = 1;
     } else {
-        var_r3 = 0;
+        blend = 0;
     }
-    HSD_StateSetBlendMode(var_r3, 4U, 5U, 0xFU);
-    var_r3_2 = (flags & 0x20000000) ? GX_FALSE : GX_TRUE;
-    HSD_StateSetZMode(1, (flags & 0x08000000) ? 7 : 3, var_r3_2);
+    HSD_StateSetBlendMode(blend, 4U, 5U, 0xFU);
+    zUpdate = (flags & 0x20000000) ? GX_FALSE : GX_TRUE;
+    HSD_StateSetZMode(1, (flags & 0x08000000) ? 7 : 3, zUpdate);
     if (!(flags & 0x20000000) && (flags & 0x40000000)) {
         HSD_StateSetZCompLoc(0);
         HSD_StateSetAlphaCompare(4U, 0U, 0U, 4U, 0U);
