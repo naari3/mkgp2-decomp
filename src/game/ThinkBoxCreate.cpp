@@ -543,18 +543,15 @@ C_REGION_END
 #pragma use_lmw_stmw on
 #pragma cplusplus off
 C_REGION_BEGIN
-typedef struct SyncSlot {
-char pad00[0x1B];
-unsigned char seed;
-} SyncSlot;
+#include "game/types/PcbLinkSlot.h"
 extern int g_pseudoRandomCounter;
-extern SyncSlot *SyncSlot_GetRecv(void);
+extern PcbSyncSnapshot *SyncSlot_GetRecv(void);
 float PseudoRandom_Next(void)
 {
 float tbl[16] = {0.625f, 0.25f, 1.0f, 0.0625f, 0.125f, 0.75f, 0.4375f, 0.9375f,
 0.375f, 0.6875f, 0.1875f, 0.875f, 0.5625f, 0.8125f, 0.3125f, 0.5f};
 if (g_gameMode == 2) {
-return SyncSlot_GetRecv()->seed / 255.0f;
+return SyncSlot_GetRecv()->randomSeed / 255.0f;
 }
 return tbl[g_pseudoRandomCounter++ % 16];
 }
@@ -562,7 +559,7 @@ int PseudoRandom_NextIndex(void)
 {
 int tbl[16] = {13, 7, 8, 9, 10, 12, 2, 1, 3, 14, 11, 4, 6, 0, 15, 5};
 if (g_gameMode == 2) {
-return SyncSlot_GetRecv()->seed % 16;
+return SyncSlot_GetRecv()->randomSeed % 16;
 }
 return tbl[g_pseudoRandomCounter++ % 16];
 }
