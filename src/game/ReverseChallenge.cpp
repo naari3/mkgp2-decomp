@@ -374,27 +374,7 @@ struct RCQuadEdges {
 };
 
 
-struct clCGameWC : clCGame {
-    virtual int Update();
-    virtual void Draw();
-    virtual ~clCGameWC();
-    CourseEnvironment *environment;
-    clShadow *shadow;
-    HSD_LObj *lights;
-    CarObject *car;
-    LakituStart *lakitu;
-    clCamera *scene;
-    ChallengeGoalCamera *goalCam;
-    HUD *hud;
-    RCDirLine *dirLine;
-    RCQuadEdges *edges;
-    RCBananaData *banana;
-    float x34, x38, x3C;
-    unsigned char x40, x41, x42, pad43;
-    int x44;
-    unsigned char x48, pad49[3];
-    clCGameWC();
-};
+#include "game/types/clCGameWC.h"
 
 clCGameWC::clCGameWC() {
     RCVec pos;
