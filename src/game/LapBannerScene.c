@@ -19,12 +19,8 @@
 
 #include "game/types/HSD_JObj.h"
 
-typedef struct LapBannerScene {
-    void *obj;            /* 0x0 */
-    void *driver;         /* 0x4 */
-    unsigned char active; /* 0x8 */
-    float timer;          /* 0xC */
-} LapBannerScene;
+#include "game/types/FinalLapBanner.h"
+typedef FinalLapBanner LapBannerScene;
 
 #include "game/types/Vec3.h"
 

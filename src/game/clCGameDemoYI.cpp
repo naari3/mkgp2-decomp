@@ -8,9 +8,9 @@
 #include "game/DemoKartScene.h"
 #include "game/types/clCGameDemo.h"
 /* The model file, the camera path joint and the coin joint prefix. */
-char *lbl_806D03B8 = "challenge_demo_YI.dat";
-char *lbl_806D03BC = "YI_challengete_player_set_joint";
-char *lbl_806D03C0 = "YI_challengete_coin";
+char *g_demoYIDatName = "challenge_demo_YI.dat";
+char *g_demoYIPlayerJointName = "YI_challengete_player_set_joint";
+char *g_demoYICoinJointPrefix = "YI_challengete_coin";
 struct LineBuffer {
     unsigned int words[12];
     float rect[4];
@@ -95,16 +95,16 @@ clCGameDemoYI::clCGameDemoYI() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    scene = new clACamera(lbl_806D03B8, -1.0f, 0.0f);
+    scene = new clACamera(g_demoYIDatName, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
-    normal = new clNormal3D(lbl_806D03B8, 0);
+    normal = new clNormal3D(g_demoYIDatName, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     collision = new CollisionFile(GetCollisionFilename());
     Collision_SetGlobalData(collision->collision, 0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new DemoTornado(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
-    joint = ResolveJointByName(normal, lbl_806D03BC);
+    joint = ResolveJointByName(normal, g_demoYIPlayerJointName);
     ProcessSystemTick(0);
     g_raceCamera = 0;
     g_lakituStartAnimDone = 0;
@@ -113,7 +113,7 @@ clCGameDemoYI::clCGameDemoYI() {
     SetResourceLoadingFlag(1);
     for (int i = 0; i < 50; i++) {
         char name[0x40];
-        sprintf(name, "%s_%d_joint", lbl_806D03C0, i);
+        sprintf(name, "%s_%d_joint", g_demoYICoinJointPrefix, i);
         HSD_JObj *jobj = ResolveJointByName(normal, name);
         if (jobj) {
             coins.entries[i].x = HSD_JObjGetTranslationX(jobj);

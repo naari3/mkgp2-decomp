@@ -69,9 +69,9 @@ extern const char lbl_803C3740[] = "DNA_spotlight_a.dat";
 extern const char lbl_803C3754[] = "DNA_dino_b.dat";
 extern const char lbl_803C3764[] = "DNA_airship_as.dat";
 extern const char lbl_803C3778[] = "DNA_startgate_challenge.dat";
-const char *lbl_804ECB58[9] = {lbl_803C36E0, lbl_803C36F4, lbl_803C370C, lbl_803C371C, lbl_803C372C, lbl_803C3740, lbl_803C3754, lbl_803C3764, lbl_803C3778};
-extern const char *lbl_806D0398;
-extern const char *lbl_806D039C;
+const char *g_demoDNStadiumModels[9] = {lbl_803C36E0, lbl_803C36F4, lbl_803C370C, lbl_803C371C, lbl_803C372C, lbl_803C3740, lbl_803C3754, lbl_803C3764, lbl_803C3778};
+extern const char *g_demoDNDatName;
+extern const char *g_demoDNWaluigiJointName;
 
 
 extern char lbl_806DAD1C[7];
@@ -132,14 +132,14 @@ clCGameDemoDN::clCGameDemoDN() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    scene = new clACamera(lbl_806D0398, -1.0f, 0.0f);
+    scene = new clACamera(g_demoDNDatName, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
-    normal = new clNormal3D(lbl_806D0398, 0);
+    normal = new clNormal3D(g_demoDNDatName, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new DemoTornado(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
-    joint = ResolveJointByName(normal, lbl_806D039C);
+    joint = ResolveJointByName(normal, g_demoDNWaluigiJointName);
     g_playerRenderObj = driver;
     objs.push_back(new clDNFlash(ResolveJointByName(normal, "DN_stadium_DNA_all_joint")));
     objs.push_back(new clDNLensflare);
@@ -147,7 +147,7 @@ clCGameDemoDN::clCGameDemoDN() {
     ProcessSystemTick(0);
     clNormal3D *m = 0;
     for (int i = 0; i < 3; i++) {
-        m = new clNormal3D(lbl_804ECB58[i], 0);
+        m = new clNormal3D(g_demoDNStadiumModels[i], 0);
         clNormal3D_SetScale(m, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         models.push_back(m);
     }
