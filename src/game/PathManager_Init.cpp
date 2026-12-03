@@ -8,10 +8,10 @@ public:
     ~PathCursor();
     void ResetToPath(void *path);
 
-    unsigned char pad_0[0x14];
+    unsigned char pad_0[0x10];
 };
 
-#include "game/types/PathParticipant.h"
+#include "game/types/PathEntry.h"
 
 class PathManager {
 public:
@@ -23,15 +23,14 @@ public:
         int i;
 
         for (i = 0; i < 8; i++) {
-            karts()[i].node = -1;
+            entries[i].node = -1;
             active[i] = 0;
         }
     }
-    PathParticipant *karts() { return (PathParticipant *)this; }
-
-    PathCursor cursor;
-    unsigned char pad_14[0x4C0];
-    unsigned char active[8];
+    PathCursor cursor;          /* 0x000 */
+    PathEntry entries[8];       /* 0x010 */
+    int x4D0;                   /* 0x4D0 */
+    unsigned char active[8];    /* 0x4D4 */
 };
 
 
