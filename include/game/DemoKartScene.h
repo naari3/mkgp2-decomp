@@ -29,12 +29,7 @@ typedef float Mtx[3][4];
 #endif
 #include "game/types/clACamera.h"
 
-struct DemoNormal {
-    unsigned char opaque[0x24];
-    void *archive;
-    unsigned char opaque28[0x5C - 0x28];
-    DemoNormal(const char *path, int flags);
-};
+#include "game/types/clNormal3D.h"
 
 struct DemoDriverBase {
     unsigned char opaque[0x384];
@@ -100,13 +95,13 @@ void ItemObjectManager_Render(void);
 void ItemObjectManager_Reset(void);
 void CourseObjectManager_Init(void);
 void ProcessSystemTick(int arg);
-unsigned char clNormal3D_SetScale(DemoNormal *n, float x, void *a, float y, float z, float w);
-void clNormal3D_Exec(DemoNormal *n);
-void Object_SetField8_AndDirty(DemoNormal *n, float t);
-void Object_RenderJObjTree(DemoNormal *n, int mask);
-void Object_DriveAnimMatrix(DemoNormal *n);
-void Object_DtorWithGXSync(DemoNormal *n, int del);
-HSD_JObj *ResolveJointByName(DemoNormal *n, const char *name);
+unsigned char clNormal3D_SetScale(clNormal3D *n, float x, void *a, float y, float z, float w);
+void clNormal3D_Exec(clNormal3D *n);
+void Object_SetField8_AndDirty(clNormal3D *n, float t);
+void Object_RenderJObjTree(clNormal3D *n, int mask);
+void Object_DriveAnimMatrix(clNormal3D *n);
+void Object_DtorWithGXSync(clNormal3D *n, int del);
+HSD_JObj *ResolveJointByName(clNormal3D *n, const char *name);
 void SetCourseScene3D(clCamera *scene);
 int SceneDrawList_RegisterArchive(void *archive, int layer);
 void SceneDrawList_Reset(void);

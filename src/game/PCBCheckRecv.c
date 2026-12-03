@@ -1028,10 +1028,7 @@ C_REGION_END
 #include "game/types/size_t.h"
 void *operator new(size_t size);
 void operator delete(void *p);
-struct DisplayContext {
-    DisplayContext();
-    unsigned char data[0xD8];
-};
+#include "game/types/DisplayContext.h"
 
 extern "C" int BootPCBCheck_Init(void) {
     if (PCBCheckRecv_bss_806D11B8 != 0) {

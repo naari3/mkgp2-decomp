@@ -51,14 +51,14 @@ clCGameDemoMR::clCGameDemoMR() {
     CourseObjectManager_Init();
     scene = new clACamera(ChallengeDemoObj_data_806CF4E0, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
-    normal = new DemoNormal(ChallengeDemoObj_data_806CF4E0, 0);
+    normal = new clNormal3D(ChallengeDemoObj_data_806CF4E0, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new DemoTornado(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
     joint = ResolveJointByName(normal, ChallengeDemoObj_data_806CF4E4);
     ProcessSystemTick(0);
-    obj = new DemoNormal("MH_challenge_obj.dat", 0);
+    obj = new clNormal3D("MH_challenge_obj.dat", 0);
     clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     g_raceCamera = 0;
     g_lakituStartAnimDone = 0;

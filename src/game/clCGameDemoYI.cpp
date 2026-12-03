@@ -93,7 +93,7 @@ struct clCGameDemoYI : clCGameDemo {
     float time;
     clACamera *scene;
     int drawHandle;
-    DemoNormal *normal;
+    clNormal3D *normal;
     CollisionFile *collision;
     DemoDriver *driver;
     DemoTornado *tornado;
@@ -124,7 +124,7 @@ clCGameDemoYI::clCGameDemoYI() {
     CourseObjectManager_Init();
     scene = new clACamera(lbl_806D03B8, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
-    normal = new DemoNormal(lbl_806D03B8, 0);
+    normal = new clNormal3D(lbl_806D03B8, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     collision = new CollisionFile(GetCollisionFilename());

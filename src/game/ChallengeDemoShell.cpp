@@ -26,8 +26,8 @@ struct clCGameDemoDK : clCGameDemo {
     float time;
     clACamera *scene;
     int drawHandle;
-    DemoNormal *normal;
-    DemoNormal *shells;
+    clNormal3D *normal;
+    clNormal3D *shells;
     DemoDriver *driver;
     DemoTornado *tornado;
     Mtx matrix;
@@ -77,7 +77,7 @@ clCGameDemoDK::clCGameDemoDK() {
     CourseObjectManager_Init();
     scene = new clACamera(ChallengeDemoShell_data_806CF498, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
-    normal = new DemoNormal(ChallengeDemoShell_data_806CF498, 0);
+    normal = new clNormal3D(ChallengeDemoShell_data_806CF498, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
@@ -85,7 +85,7 @@ clCGameDemoDK::clCGameDemoDK() {
     joint = ResolveJointByName(normal, ChallengeDemoShell_data_806CF49C);
     KartMovement_EquipItem(driver, 6);
     ProcessSystemTick(0);
-    shells = new DemoNormal("challenge_demo_nokonoko.dat", 0);
+    shells = new clNormal3D("challenge_demo_nokonoko.dat", 0);
     clNormal3D_SetScale(shells, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     g_raceCamera = 0;
     g_lakituStartAnimDone = 0;

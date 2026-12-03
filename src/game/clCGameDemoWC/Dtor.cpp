@@ -20,7 +20,7 @@ struct clCGameDemoWC : clCGameDemo {
     float frame;
     clACamera *scene;
     int drawHandle;
-    DemoNormal *normal;
+    clNormal3D *normal;
     DemoDriver *driver;
     DemoTornado *tornado;
     Mtx matrix;
@@ -55,7 +55,7 @@ clCGameDemoWC::clCGameDemoWC()
     CourseObjectManager_Init();
     scene = new clACamera(clCGameDemoWC_Ctor_data_806CF2C8, lbl_806D4FA8, lbl_806D4F94);
     scene->Start(lbl_806D4F94, lbl_806D4F98);
-    normal = new DemoNormal(clCGameDemoWC_Ctor_data_806CF2C8, 0);
+    normal = new clNormal3D(clCGameDemoWC_Ctor_data_806CF2C8, 0);
     clNormal3D_SetScale(normal, lbl_806D4F94, 0, lbl_806D4F98, lbl_806D4F94, lbl_806D4F94);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
