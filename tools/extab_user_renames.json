@@ -1390,18 +1390,6 @@
     "extabindex_MukadeItem_TickHeldOrSnake_3839": "@eti_80023E10",
     "extabindex_MukadeItem_Dispatch_3839": "@eti_80023E1C"
   },
-  "src/game/clFlowCup.c": {
-    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
-    "__dt__9clFlowCupFv": "clFlowCup_Dtor",
-    "Update__9clFlowCupFv": "clFlowCup_Update",
-    "Draw__9clFlowCupFv": "clFlowCup_Draw",
-    "__ct__13clFlowProcessFv": "InitializeFrameSelection",
-    "__RTTI__13clFlowProcess": "clFlowCup_data_806CFDE0",
-    "@370": "clFlowCup_data_8049AE50",
-    "@369": "clFlowCup",
-    "@371": "lbl_8039B2F4"
-  },
   "src/game/clFlowRound.c": {
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -6444,13 +6432,6 @@
     "@148": "@eti_8002B34C",
     "@176": "@eti_8002B358"
   },
-  "src/game/CupTile_StateChange.cpp": {
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "@139": "@etb_80014234",
-    "@140": "@eti_80027DF4"
-  },
   "src/game/clFlowGpPlease.cpp": {
     "__ct__9FadeTrackFv": "GpTween_ctor",
     "__dt__15GpPayloadHolderFv": "dtor_801CDBB8",
@@ -6587,11 +6568,6 @@
     "Select__16clRsContinueTaskFv": "clRsContinueTask_Select",
     "Cancel__16clRsContinueTaskFv": "clRsContinueTask_Cancel",
     "Confirm__16clRsContinueTaskFv": "clRsContinueTask_Confirm",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/FigureSlot_Tick.cpp": {
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -10981,5 +10957,31 @@
     "@772": "@eti_80027D34",
     "@804": "@etb_80013E0C",
     "@805": "@eti_80027D40"
+  },
+  "src/game/clFlowCup.c": {
+    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
+    "__dt__9clFlowCupFv": "clFlowCup_Dtor",
+    "Update__9clFlowCupFv": "clFlowCup_Update",
+    "Draw__9clFlowCupFv": "clFlowCup_Draw",
+    "__ct__13clFlowProcessFv": "InitializeFrameSelection",
+    "__RTTI__13clFlowProcess": "clFlowCup_data_806CFDE0",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@518": "clFlowCup",
+    "@520": "lbl_8039B2F4",
+    "@519": "clFlowCup_data_8049AE50",
+    "@612": "@etb_8001420C",
+    "@613": "@eti_80027DE8",
+    "@744": "@etb_80014234",
+    "@745": "@eti_80027DF4",
+    "@822": "@etb_8001428C",
+    "@823": "@eti_80027E00",
+    "@1101": "@etb_80014294",
+    "@1102": "@eti_80027E0C",
+    "@1134": "@etb_800142DC",
+    "@1135": "@eti_80027E18",
+    "@1221": "@etb_800142E4",
+    "@1222": "@eti_80027E24"
   }
 }

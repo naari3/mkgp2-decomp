@@ -4367,20 +4367,10 @@ game/clFlowFigure_Unlocks.c:
 	extabindex  start:0x80027DDC end:0x80027DE8
 	.text       start:0x801C64DC end:0x801C6744
 
-game/FigureSlot_Tick.cpp:
-	extab       start:0x8001420C end:0x80014234
-	extabindex  start:0x80027DE8 end:0x80027DF4
-	.text       start:0x801C6744 end:0x801C6C0C
-
-game/CupTile_StateChange.cpp:
-	extab       start:0x80014234 end:0x8001428C
-	extabindex  start:0x80027DF4 end:0x80027E00
-	.text       start:0x801C6C0C end:0x801C7360
-
 game/clFlowCup.c:
-	extab       start:0x8001428C end:0x8001457C
-	extabindex  start:0x80027E00 end:0x80027E30
-	.text       start:0x801C7360 end:0x801C9288
+	extab       start:0x8001420C end:0x8001457C
+	extabindex  start:0x80027DE8 end:0x80027E30
+	.text       start:0x801C6744 end:0x801C9288
 	.rodata     start:0x8039B228 end:0x8039B304
 	.data       start:0x8049AD58 end:0x8049AE70
 	.sdata      start:0x806CFDE0 end:0x806CFDF0
