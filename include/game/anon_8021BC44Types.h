@@ -118,18 +118,8 @@ struct CreditHud {
     ~CreditHud();
 };
 
-struct clCSPartsInerface {
-    int obj;
-    unsigned char active;
-    float x, y;
-    float alpha;
-    void SetPos(float px, float py) { x = px; y = py; }
-    virtual ~clCSPartsInerface();
-    virtual void Start();
-    virtual void Close();
-    virtual void Update();
-    virtual void Draw();
-};
+#define CLCSPARTS_EXTERN_DTOR
+#include "game/types/clCSPartsInerface.h"
 
 struct clCSPartsResultTimeNum : clCSPartsInerface {
     char pad18[0x1C - 0x18];

@@ -140,27 +140,15 @@ int ResultFx_data_806CF690 = 335;
 /* The result-screen parts base. Its non-inline virtuals are defined in
  * clCSPartsPedal.cpp (they are the key), so only its inline members are
  * emitted here, as weak copies that mwld drops. */
-class clCSPartsInerface {
-public:
-    int obj;
-    unsigned char active;
-    float x;
-    float y;
-    float alpha;
-    clCSPartsInerface() {
-        obj = 0;
-        active = 0;
-        x = lbl_806D77B0;
-        y = lbl_806D77B0;
-        alpha = lbl_806D77AC;
-    }
-    virtual ~clCSPartsInerface() {}
-    virtual void Start();
-    virtual void Close();
-    virtual void Update();
-    virtual void Draw();
-    virtual void Render();
-};
+#define CLCSPARTS_NO_CTOR
+#include "game/types/clCSPartsInerface.h"
+inline clCSPartsInerface::clCSPartsInerface() {
+    obj = 0;
+    finished = 0;
+    x = lbl_806D77B0;
+    y = lbl_806D77B0;
+    alpha = lbl_806D77AC;
+}
 
 #include "game/types/Handle.h"
 
@@ -361,7 +349,7 @@ void clCSPartsChallenge::Update() {
             }
             state++;
             t = 0.0f;
-            active = 1;
+            finished = 1;
         }
         break;
     }

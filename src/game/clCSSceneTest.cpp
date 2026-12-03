@@ -94,17 +94,8 @@ public:
 
 /* The menu parts the scene shows for scene numbers 0..2 and 11 (their own
  * units), and the model page's parts. */
-struct clCSPartsInerface {
-    char pad0[4];
-    unsigned char finished;
-    char pad5[0xF];
-    virtual ~clCSPartsInerface() {}
-    virtual void Start() {}
-    virtual void Close() {}
-    virtual void Update() {}
-    virtual void Draw() {}
-    virtual void Render() {}
-};
+#define CLCSPARTS_INLINE_SLOTS
+#include "game/types/clCSPartsInerface.h"
 struct clCSResultGP : clCTaskInterface { char bytes[0x78 - 0x10]; clCSResultGP(int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
 struct clCSResultTA : clCTaskInterface { char bytes[0x7c - 0x10]; clCSResultTA(int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
 struct clCSPartsKart : clCTaskInterface { char bytes[0xa0 - 0x10]; clCSPartsKart(int, int, int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };

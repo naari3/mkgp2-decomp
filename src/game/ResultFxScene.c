@@ -183,27 +183,7 @@ int ResultFxScene_data_806CF6B4 = 66;
 int ResultFxScene_data_806CF6B8 = 118;
 }
 
-class clCSPartsInerface {
-public:
-    int obj;
-    unsigned char active;
-    float x;
-    float y;
-    float alpha;
-    clCSPartsInerface() {
-        obj = 0;
-        active = 0;
-        x = 0.0f;
-        y = 0.0f;
-        alpha = 1.0f;
-    }
-    virtual ~clCSPartsInerface() {}
-    virtual void Start();
-    virtual void Close();
-    virtual void Update();
-    virtual void Draw();
-    virtual void Render();
-};
+#include "game/types/clCSPartsInerface.h"
 
 #include "game/types/SpriteRef.h"
 
