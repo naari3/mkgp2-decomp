@@ -4785,7 +4785,6 @@
   "src/game/clCSSceneAttract.cpp": {
     "__ct__7KartDrvFv": "KartDriver_New_Empty",
     "__ct__9TornadoFxFiPvffiif": "TornadoEffect_Ctor",
-    "__ct__9VObjModelFPCci": "__ct__9clCSModelFPvUc",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -4811,7 +4810,6 @@
     "__dla__FPv": "MemoryManager_Free",
     "__ct__11TextManagerFv": "fn_80149214",
     "__dt__11TextManagerFv": "dtor_800869D0",
-    "__ct__7PairObjFPCci": "__ct__9clCSModelFPvUc",
     "__dt__13NamCamTextureFv": "dtor_80080330",
     "__ct__8clCameraFPCc": "Scene3D_Init",
     "__vt__11clMenuInput": "lbl_803FDF40",

@@ -384,13 +384,7 @@ void EffectHandle_Draw(void *p);
 extern void Draw2D_SpriteRotated(int layer, float x, float y, float rot, int id, int flag);
 extern void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float sy, int id, int flag);
 void CardBrowseList_Init(void *l);
-class PairObj : public VObj {
-public:
-    PairObj(const char *name, int flag);
-    virtual ~PairObj();
-    virtual void Update();
-    char data[0x1C];
-};
+#include "game/types/clCSModel.h"
 
 struct PairPos {
     float x;
@@ -398,8 +392,8 @@ struct PairPos {
 };
 
 struct VObjPair {
-    PairObj *a;
-    PairObj *b;
+    clCSModel *a;           /* the two models of the pair */
+    clCSModel *b;
     unsigned char started;
     char pad9[3];
     int mode;
@@ -423,13 +417,13 @@ struct VObjPair {
                 if (on[k] && pos[k].x > 0.0f) {
                     clCSModel_SetScreenPos(b, pos[k].x, pos[k].y);
                     clCSModel_SetScale(b, scale[k].x, scale[k].y, scale[k].x);
-                    b->Update();
+                    b->Draw();
                 }
             }
             if (aOn) {
                 clCSModel_SetScreenPos(a, aPos.x, aPos.y);
                 clCSModel_SetScale(a, aScale.x, aScale.y, aScale.x);
-                a->Update();
+                a->Draw();
             }
         }
     }
@@ -1510,11 +1504,6 @@ struct RaceSceneAnimCam : clACamera {
 };
 typedef void (*JObjHideFn)(void *, void *, int);
 
-class VObjModel : public VObj {
-public:
-    char pad4[0x1C];
-    VObjModel(const char *name, int a);
-};
 
 static inline int RaceRefDec(HsdObj *o) {
     int ret = o->ref == (unsigned short)-1;
@@ -1672,7 +1661,7 @@ public:
     void *sprites[48];
     int spriteOn[48];
     unsigned int stream;
-    VObj *coin;
+    clCSModel *coin;
     RaceScriptEntry *script;
     int scriptCount;
 };
@@ -1767,8 +1756,8 @@ static inline void ObjsDtor3(ListHead *l) { if (l != 0) ObjsDtor2(l); }
 
 inline VObjPair::VObjPair() {
     int k;
-    a = new PairObj(lbl_80367590, 0);
-    b = new PairObj(lbl_8036759C, 0);
+    a = new clCSModel((void *)lbl_80367590, 0);
+    b = new clCSModel((void *)lbl_8036759C, 0);
     started = 0;
     mode = 0;
     t = 0.0f;
@@ -3877,7 +3866,7 @@ extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg) 
         self->lights = 0;
         break;
     case 7:
-        self->coin = new VObjModel((const char *)lbl_80367758, 0);
+        self->coin = new clCSModel((void *)lbl_80367758, 0);
         clCSModel_SetScreenScale(self->coin, 0.0f, 1.0f);
         clCSModel_SetAlpha(self->coin, 0.0f);
         break;
