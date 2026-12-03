@@ -120,26 +120,7 @@ extern "C" HandleF *clMnPedalSprTask_Create(int a, int obj, int b);
 
 
 /* The cup trophy shown on the result screen. */
-class clCSPartsChallenge : public clCSPartsInerface {
-public:
-    int cup;
-    int state;
-    float t;
-    float t2;
-    HandleF *handle;
-    void *anims[3];
-    int sprite;
-    unsigned char done;
-    float t3;
-
-    clCSPartsChallenge();
-    virtual ~clCSPartsChallenge();
-    virtual void Update();
-    virtual void Draw();
-    virtual void Render();
-    void DrawCaption(float a);
-    void DrawTitle(float a);
-};
+#include "game/types/clCSPartsChallenge.h"
 
 /* Deferred unit: the definitions run from the last function in the binary
  * (the constructor) to the first (Draw). */
