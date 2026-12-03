@@ -7,9 +7,8 @@
  * manager; Draw renders 3 arms x 2 mirrored blades via cLNormal3DWrap.
  *
  * Both matched 100% (SHA-1 OK). Notes:
- * - lbl_805DF3D0+0x80 camera position: the two-step addi (lis/addi + addi
- *   0x80) reproduces from the plain `(TBRVec3 *)(lbl_805DF3D0 + 0x80)`
- *   byte-array read.
+ * - lbl_805DF3D0.eye (camera position): the two-step addi (lis/addi +
+ *   addi 0x80) comes out of the plain member address.
  * - lbl_806D5034 is declared `extern const float` (repo convention for
  *   sdata2 literal-pool floats), but Draw must RELOAD it at each call
  *   site inside the loop (target has no loop-invariant hoist). The
@@ -40,7 +39,8 @@ extern void clDrawMan_AddSorted_DepthRange(void *mgr, void (*fn)(TripleBladeRing
                                            float x, float y, float z, float depth);
 
 /* data */
-extern unsigned char lbl_805DF3D0[0x98]; /* camera block; +0x80 = camera position Vec3 */
+#include "game/types/CameraView.h"
+extern CameraView lbl_805DF3D0;
 extern void *g_drawManager;               /* draw manager instance */
 
 /* sdata2 literal pool constants */
@@ -103,7 +103,7 @@ void TripleBladeRing_DrawCb(TripleBladeRing *self)
     void *mgr;
     float mag;
 
-    Vec3_Subtract_DestFirst(&tmp, (TBRVec3 *)(lbl_805DF3D0 + 0x80), &self->pos);
+    Vec3_Subtract_DestFirst(&tmp, (TBRVec3 *)(&lbl_805DF3D0.eye), &self->pos);
     mag = Vec3_Magnitude_Wrapper(&tmp);
     Vec3_Scale(lbl_806D5028 / mag, &tmp, &tmp);
     Vec3_Add_DestFirst(&pos, &self->pos, &tmp);
