@@ -167,18 +167,18 @@ extern TaGhostFrame *TaMode_FrameUpdate_bss_806D1388;
 static TaGhostFrame * &TaMode_FrameUpdate_bss_806D1388 = *(TaGhostFrame * *)&::TaMode_FrameUpdate_bss_806D1388;
 #endif
 #ifdef __MWERKS__
-extern unsigned int TaMode_FrameUpdate_bss_806D138C, TaMode_FrameUpdate_bss_806D1394;
+extern unsigned int TaMode_FrameUpdate_bss_806D138C, g_taGhostFrame;
 #else /* this namespace sees them with another type: views of the same objects */
 static unsigned int &TaMode_FrameUpdate_bss_806D138C = *(unsigned int *)&::TaMode_FrameUpdate_bss_806D138C;
-static unsigned int &TaMode_FrameUpdate_bss_806D1394 = *(unsigned int *)&::TaMode_FrameUpdate_bss_806D1394;
+static unsigned int &g_taGhostFrame = *(unsigned int *)&::g_taGhostFrame;
 #endif
-extern int TaMode_FrameUpdate_bss_806D139C, TaMode_FrameUpdate_data_806CF198, TaMode_FrameUpdate_bss_806D13AC, TaMode_FrameUpdate_bss_806D13B0, TaMode_FrameUpdate_bss_806D13A8;
-extern unsigned char TaMode_FrameUpdate_bss_806D13A0, lbl_806D13A1, TaMode_FrameUpdate_bss_806D13B8;
+extern int TaMode_FrameUpdate_bss_806D139C, TaMode_FrameUpdate_data_806CF198, g_taBoostItemsLeft, g_taItemUseCooldown, g_taKartSlot;
+extern unsigned char g_taGhostEnabled, lbl_806D13A1, g_taAutoAccel;
 #ifdef __MWERKS__
-extern unsigned int TaMode_FrameUpdate_bss_806D13C0, TaMode_FrameUpdate_bss_806D13C4;
+extern unsigned int g_taIdleSinceHi, g_taIdleSinceLo;
 #else /* this namespace sees them with another type: views of the same objects */
-static unsigned int &TaMode_FrameUpdate_bss_806D13C0 = *(unsigned int *)&::TaMode_FrameUpdate_bss_806D13C0;
-static unsigned int &TaMode_FrameUpdate_bss_806D13C4 = *(unsigned int *)&::TaMode_FrameUpdate_bss_806D13C4;
+static unsigned int &g_taIdleSinceHi = *(unsigned int *)&::g_taIdleSinceHi;
+static unsigned int &g_taIdleSinceLo = *(unsigned int *)&::g_taIdleSinceLo;
 #endif
 extern int g_longRoundFlag, g_reverseRoundFlag;
 extern float TaMode_FrameUpdate_data_806CF19C;

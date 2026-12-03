@@ -1,9 +1,316 @@
+#pragma cplusplus on
+#pragma push
+#pragma use_lmw_stmw on
 #include "game/types/pcb_link.h"
-#include "game/types/PlayerData.h"
-#include "game/types/reg_args.h"
 #include "game/types/bitfields.h"
-#include "game/types/c_region.h"
+struct BroadcastInput {
+    virtual ~BroadcastInput();
+    virtual void Update();
+    virtual float Steering();
+    virtual float DefaultFloat();
+    virtual float Accelerator();
+    virtual float Brake();
+    virtual int IsPressed(unsigned int);
+    virtual int IsHeld(unsigned int);
+    virtual unsigned int PressedMasked(unsigned int);
+};
+struct HeaderByte {
+    BITFIELDS5(unsigned char active:1, unsigned char role:3, unsigned char host:1, unsigned char flag2:1, unsigned char low:2)
+};
+struct StateByte {
+    BITFIELDS8(unsigned char sceneLow:1, unsigned char raceEnded:1, unsigned char flag5:1, unsigned char unused4:1, unsigned char active:1, unsigned char scratch:1, unsigned char scratchNext:1, unsigned char flag0:1)
+};
+struct StatusByte {
+    BITFIELDS8(unsigned char flag7:1, unsigned char card:1, unsigned char confirmed:1, unsigned char display:1, unsigned char unused3:1, unsigned char flag2:1, unsigned char host:1, unsigned char displayLow:1)
+};
+union BroadcastHeader {
+    struct { HeaderByte first; unsigned char second; StateByte state; StatusByte status; } bytes;
+    struct { BITFIELDS3(unsigned int upper:9, unsigned int scene:8, unsigned int lower:15) } word;
+};
+struct DisplayByte { BITFIELDS2(unsigned char character:4, unsigned char buffer:4) };
+struct RoundByte { BITFIELDS2(unsigned char round:7, unsigned char reverse:1) };
+struct ClassByte { BITFIELDS5(unsigned char mode:2, unsigned char cc:2, unsigned char allCleared:1, unsigned char kart:2, unsigned char low:1) };
+union ClassHeader {
+    struct { ClassByte first; unsigned char second; } bytes;
+    struct { BITFIELDS3(unsigned short upper:7, unsigned short wins:4, unsigned short low:5) } half;
+};
+struct BroadcastSlot {
+    BroadcastHeader header;
+    DisplayByte display;
+    RoundByte round;
+    ClassHeader classes;
+    unsigned char pad8[4];
+    float value;
+    unsigned short counters[3];
+    unsigned short name[6];
+    unsigned short score0, score1;
+    unsigned char titles[3];
+    unsigned char pad29[3];
+    float steering, accelerator, brake;
+    unsigned int buttons;
+    unsigned char pad3C[0x12];
+    unsigned char queued;
+    unsigned char tail[5];
+};
+#include "game/types/PlayerData.h"
+extern "C" {
+extern BroadcastSlot PCBComm_BuildBroadcastSlot_bss_805A60C4;
+extern PlayerData g_playerData;
+#include "game/types/BackupData.h"
+extern BackupData g_backupData;
+extern unsigned char g_confirmFlag, g_isCommHost, PCBComm_BuildBroadcastSlot_bss_806D12A0, g_cardUse;
+extern unsigned char g_raceEnded, PCBComm_BuildBroadcastSlot_bss_806D12C4, lbl_806D12AE, g_isPcbHost;
+extern unsigned char g_roundItemChoices[3];
+extern int g_localPcbRole, lbl_806D129C, g_currentSceneState;
+extern unsigned int lbl_806D11A4, lbl_806D11A8, lbl_806CF12C;
+extern int lbl_806D12BC;
+extern int g_reverseRoundFlag, g_characterId, g_ccClass, g_kartVariant;
+extern int g_consecutiveWinsTier, g_ringReadIdx, g_ringWriteIdx;
+extern float PCBComm_BuildBroadcastSlot_bss_806D12A8;
+extern float lbl_806D3148;
+extern BroadcastInput** GetInputManager(void);
+extern BroadcastInput* InputMgr_GetPlayer(BroadcastInput**, unsigned int);
+extern unsigned char GetVBlankFlag(void), VBlankValue_Get(void);
+extern int GetDisplayBufferIndex(void);
+extern int PlayerData_AllCupsCleared3rd(PlayerData *, int);
+
+static inline float QuantizeBroadcastInput(float value)
+{
+    return (float)(int)(lbl_806D3148 * value) / lbl_806D3148;
+}
+
+void PCBComm_BuildBroadcastSlot(void)
+{
+    BroadcastSlot* slot = &PCBComm_BuildBroadcastSlot_bss_805A60C4;
+    BroadcastInput* input = InputMgr_GetPlayer(GetInputManager(), 0);
+    int card = 1;
+    int confirmed = 1;
+    if (g_playerData.camera == 0) card = 0;
+    if (!GetVBlankFlag() || VBlankValue_Get() == 1) confirmed = 0;
+    if (g_confirmFlag == 0) confirmed = 0;
+    slot->header.bytes.first.active = 1;
+    slot->header.bytes.first.role = g_localPcbRole;
+    slot->header.bytes.first.host = g_isCommHost;
+    slot->header.bytes.first.flag2 = PCBComm_BuildBroadcastSlot_bss_806D12A0;
+    slot->header.bytes.state.active = 1;
+    slot->header.bytes.state.flag5 = lbl_806D129C;
+    PCB_HDR_SET_SCENE(slot->header, g_currentSceneState);
+    slot->header.bytes.state.raceEnded = g_raceEnded;
+    slot->header.bytes.state.scratch = lbl_806D11A4;
+    slot->header.bytes.state.scratchNext = lbl_806D11A8;
+    slot->header.bytes.state.flag0 = lbl_806D12AE;
+    slot->header.bytes.status.flag7 = g_cardUse;
+    slot->header.bytes.status.card = card;
+    slot->header.bytes.status.confirmed = confirmed;
+    slot->header.bytes.status.display = g_backupData.cardRwAvailable;
+    slot->header.bytes.status.flag2 = PCBComm_BuildBroadcastSlot_bss_806D12C4;
+    slot->header.bytes.status.host = g_isPcbHost;
+    slot->header.bytes.status.displayLow = g_backupData.vsBonus;
+    slot->display.buffer = GetDisplayBufferIndex();
+    slot->display.character = (unsigned char)g_characterId;
+    slot->round.round = lbl_806CF12C;
+    slot->round.reverse = (unsigned char)g_reverseRoundFlag;
+    slot->classes.bytes.first.mode = lbl_806D12BC;
+    slot->classes.bytes.first.cc = g_ccClass;
+    slot->classes.bytes.first.allCleared = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass);
+    slot->classes.bytes.first.kart = g_kartVariant;
+    PCB_CLASS_SET_WINS(slot->classes, g_consecutiveWinsTier);
+    slot->value = PCBComm_BuildBroadcastSlot_bss_806D12A8;
+    slot->counters[0] = g_roundItemChoices[0];
+    slot->counters[1] = g_roundItemChoices[1];
+    slot->counters[2] = g_roundItemChoices[2];
+    slot->score0 = g_playerData.wins;
+    slot->score1 = g_playerData.losses;
+    slot->titles[0] = g_playerData.title;
+    slot->titles[1] = g_playerData.titleParam;
+    slot->titles[2] = g_playerData.titleName;
+    for (int i = 0; i < 6; ++i) slot->name[i] = g_playerData.name[i];
+    slot->steering = QuantizeBroadcastInput(input->Steering());
+    slot->accelerator = QuantizeBroadcastInput(input->Accelerator());
+    slot->brake = QuantizeBroadcastInput(input->Brake());
+    slot->buttons = input->PressedMasked(0xE7FF);
+    unsigned char count = 0;
+    int read = g_ringReadIdx;
+    int write = g_ringWriteIdx;
+    while ((read + count) % 64 != write) ++count;
+    slot->queued = count;
+}
+}
+#pragma pop
+#pragma cplusplus reset
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif
+
+#pragma push
+#pragma use_lmw_stmw on
+/* Observed link-slot storage only; no foreign data is owned by this TU. */
 #include "game/types/PcbLinkSlot.h"
+extern TCPConn* g_pcbOutgoingConns[];
+extern unsigned char g_pcbCommEnabled, g_pcbLinkError, g_pcbSyncReady, g_flowTitleActive;
+extern int g_localPcbRole, g_myPcbId;
+struct PcbListenerView;
+extern struct PcbListenerView *g_pcbListener;
+extern unsigned char TCPConn_Poll(TCPConn*, unsigned char);
+extern void TCPConn_Close(TCPConn*);
+extern int TCPConn_Reset(TCPConn*);
+extern void TCPConn_Init(TCPConn*, int, int, unsigned int);
+extern int PCBCheck_StateSet(void*);
+extern void* memset(void*, int, unsigned long);
+
+static inline void PCBCheck_ClearSlotData(PcbLinkSlot* slot, int index)
+{
+    int j;
+    if (index >= 0 && index < 4) {
+        if (slot->flags.byte.local == 1) {
+            slot->readIndex = 0;
+            slot->writeIndex = 2;
+        } else {
+            slot->readIndex = 0;
+            slot->writeIndex = 1;
+        }
+        memset(slot, 0, 0x2C);
+        for (j = 0; j < 64; ++j) {
+            memset(slot->samples[j], 0, 0x28);
+        }
+    }
+}
+
+static inline void PCBCheck_ResetAll(PcbLinkSlot* base)
+{
+    int index = 0;
+    int count = 4;
+    do {
+        if (base->primary != 0) TCPConn_Close(base->primary);
+        /* Preserve the shipped second close of primary, not secondary. */
+        if (base->secondary != 0) TCPConn_Close(base->primary);
+        base->primary = 0;
+        base->secondary = 0;
+        base->flags.byte.recvUp = 0;
+        base->flags.byte.sendUp = 0;
+        base->timeout = 0;
+        base->flags.byte.received = 1;
+        PCBCheck_ClearSlotData(base, index);
+        ++index;
+        ++base;
+    } while (--count != 0);
+}
+
+static inline void PCBCheck_ResetLinks(int requested)
+{
+    PcbLinkSlot* reset;
+    unsigned int index = 0;
+    int count = 4;
+    if (requested != -1) { index = requested; count = 1; }
+    while (count != 0) {
+        reset = &g_pcbLinkSlots[index];
+        if (requested != -1) {
+            TCPConn_Reset(reset->primary);
+            if (reset->secondary != 0) TCPConn_Close(reset->secondary);
+            reset->secondary = 0;
+        } else {
+            if (reset->primary != 0) TCPConn_Close(reset->primary);
+            if (reset->secondary != 0) TCPConn_Close(reset->primary);
+            reset->primary = 0;
+            reset->secondary = 0;
+        }
+        reset->flags.byte.recvUp = 0;
+        reset->flags.byte.sendUp = 0;
+        reset->timeout = 0;
+        reset->flags.byte.received = 1;
+        PCBCheck_ClearSlotData(reset, index);
+        ++index;
+        --count;
+    }
+    PCBCheck_StateSet(g_pcbListener);
+}
+
+static inline void PCBCheck_InitSlot(PcbLinkSlot* slot, int i)
+{
+    int id = i + 1;
+    PCB_FLAGS_SET_ID(slot->flags, half, id);
+    slot->flags.byte.sendUp = 0;
+    slot->flags.byte.recvUp = 0;
+    slot->timeout = 0;
+    slot->flags.byte.blocks = 0;
+    slot->flags.byte.cardPending = 0;
+    slot->flags.byte.received = 1;
+    if (PCB_FLAGS_ID(slot->flags, half) == g_myPcbId) {
+        slot->flags.byte.local = 1;
+        slot->primary = 0;
+        slot->secondary = 0;
+    } else {
+        slot->flags.byte.local = 0;
+        slot->primary = g_pcbOutgoingConns[id - 1];
+        slot->secondary = 0;
+        TCPConn_Close(slot->primary);
+        TCPConn_Init(slot->primary, i + 1, -1, 0);
+    }
+    PCBCheck_ClearSlotData(slot, i);
+}
+
+/* fakematch (leversweep dead-def-split): the dead `base = 0;` kept alive by
+ * opt_dead_assignments off splits base's live range and fixes the saved
+ * register numbering.
+ * natural: no dead def and no pragma (base is only assigned after the
+ * g_pcbCommEnabled check). */
+#pragma push
+#pragma opt_dead_assignments off
+int PCBCheck_ProcessLinks(void)
+{
+    PcbLinkSlot* slot;
+    PcbLinkSlot* base;
+    int candidate = -1;
+    int i;
+    base = 0;
+    if (g_pcbCommEnabled == 0) return 0;
+    base = g_pcbLinkSlots;
+    for (i = 0; i < 4; ++i) {
+        unsigned char recover;
+        slot = &base[i];
+        recover = 0;
+        if (slot->primary != 0) {
+            if (TCPConn_Poll(slot->primary, 1) == 1) slot->flags.byte.sendUp = 1;
+            else slot->flags.byte.sendUp = 0;
+            if (slot->primary->state == 0) recover = 1;
+        }
+        if (slot->secondary != 0) {
+            if (TCPConn_Poll(slot->secondary, 1) == 1) slot->flags.byte.recvUp = 1;
+            else slot->flags.byte.recvUp = 0;
+            if (slot->secondary->state == 0) recover = 1;
+            slot->timeout = 0;
+        } else {
+            if (slot->primary != 0 && slot->primary->state == 6) {
+                if (++slot->timeout > 180) recover = 1;
+            } else slot->timeout = 0;
+        }
+        if (recover == 1) {
+            if (g_localPcbRole != 0 && slot->hdr.bytes.head.role == g_localPcbRole) {
+                PCBCheck_ResetAll(base);
+                PCBCheck_StateSet(g_pcbListener);
+                g_pcbLinkError = 1;
+                g_pcbSyncReady = 0;
+                return 1;
+            } else {
+                PCBCheck_ResetLinks(i);
+                if (g_flowTitleActive != 0 && i >= 0 && i < 4) {
+                    PCBCheck_InitSlot(slot, i);
+                }
+            }
+        }
+        if (candidate == -1 && slot->flags.byte.sendUp == 1 && slot->flags.byte.recvUp == 1) candidate = i;
+    }
+    if (candidate == -1 || g_myPcbId - 1 < candidate) g_pcbSyncReady = 1;
+    else g_pcbSyncReady = 0;
+    return 1;
+}
+#pragma pop
+#pragma pop
+
+#pragma push
+#pragma use_lmw_stmw on
+#include "game/types/reg_args.h"
+#include "game/types/c_region.h"
 C_REGION_BEGIN
 /* PCB link communication unit, .text 0x80083348..0x80086A0C: receive / send /
  * sync-state, sync phases, ring-buffer and slot accessors, boot PCB check,
@@ -78,10 +385,10 @@ extern const char lbl_803123A0[14] = "PROCESS_ERROR";
 C_REGION_END
 #pragma cplusplus on
 unsigned char g_pcbBlockMessage[0x204];
-unsigned char PCBComm_BuildBroadcastSlot_bss_805A60C4[0x54];
+BroadcastSlot PCBComm_BuildBroadcastSlot_bss_805A60C4;
 unsigned char g_pcbSyncTable[0x1C];
-unsigned char g_pcbOutgoingConns[0x10];
-unsigned char g_pcbIncomingConns[0x10];
+TCPConn *g_pcbOutgoingConns[4];
+TCPConn *g_pcbIncomingConns[4];
 PcbLinkSlot g_pcbLinkSlots[4];
 unsigned char g_pcbCardSnapshots[4][0x45];
 unsigned char g_ringBufferBase[64][0xDC];
@@ -127,10 +434,10 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
     slot = g_pcbLinkSlots;
     output = g_ringBufferBase[0];
     status = g_pcbCardSnapshots[0];
-    localSample = PCBComm_BuildBroadcastSlot_bss_805A60C4 + 0x2C;
+    localSample = (unsigned char *)&PCBComm_BuildBroadcastSlot_bss_805A60C4 + 0x2C;
     for (i = 0; i < 4; ++i, PCBCheck_NextPeer(&slot, &output, &status)) {
         if (slot->flags.byte.local == 1) {
-            memcpy(slot, PCBComm_BuildBroadcastSlot_bss_805A60C4, 0x2C);
+            memcpy(slot, &PCBComm_BuildBroadcastSlot_bss_805A60C4, 0x2C);
             memcpy(slot->samples[slot->writeIndex], localSample, 0x28);
             slot->readIndex = (slot->readIndex + 1) % 64;
             slot->writeIndex = (slot->writeIndex + 1) % 64;
@@ -252,11 +559,11 @@ int PCBComm_SendToAllPeers(void)
         if (g_pcbSyncReady == 1)
             TCPConn_EnqueueMessage(peer->primary, 5, 0x1C, g_pcbSyncTable);
         if (g_isCommHost == 1 && peer->hdr.bytes.head.role == g_localPcbRole) {
-            TCPConn_EnqueueMessage(peer->primary, 1, 0x54, PCBComm_BuildBroadcastSlot_bss_805A60C4);
+            TCPConn_EnqueueMessage(peer->primary, 1, 0x54, &PCBComm_BuildBroadcastSlot_bss_805A60C4);
             TCPConn_EnqueueMessage(peer->primary, 2, 0xDC, g_ringBufferBase[0]);
             TCPConn_EnqueueMessage(peer->primary, 4, 0x1C, snapshot);
         } else {
-            TCPConn_EnqueueMessage(peer->primary, 1, 0x54, PCBComm_BuildBroadcastSlot_bss_805A60C4);
+            TCPConn_EnqueueMessage(peer->primary, 1, 0x54, &PCBComm_BuildBroadcastSlot_bss_805A60C4);
         }
         if (peer->flags.byte.blocks != 0) {
             int index = peer->flags.byte.blocks - 1;
@@ -771,8 +1078,6 @@ extern const char lbl_806D3170[5];
 extern const char lbl_806D3178[5];
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 void DisplayContext_Flush(void *ctx);
-void *GetInputManager();
-BootInput *InputMgr_GetPlayer(void *, int);
 }
 
 extern "C" int BootPCBCheck_Display(void)
@@ -799,7 +1104,7 @@ extern "C" int BootPCBCheck_Display(void)
 
 extern "C" int BootPCBCheck_Poll(void)
 {
-    BootInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    BootInput *input = (BootInput *)InputMgr_GetPlayer(GetInputManager(), 0);
     int n = 0;
     int i;
 
@@ -908,7 +1213,6 @@ int BootNotice_CheckEnterCondition(void) {
 extern void *Alloc(int size);
 extern void DisplayContext_Init(REG_ARGS1(void *self));
 extern void SetSyncTarget(int target);
-extern void PCBCheck_StateSet(unsigned int listener);
 extern void MemoryManager_TimedFree(void *);
 
 extern unsigned int g_bootPcbCheckDisplay;   // .sbss size 0x4: gate (init done flag, holds buf ptr)
@@ -940,7 +1244,7 @@ extern "C" int BootPCBCheck_Init(void) {
         return 0;
     }
     SetSyncTarget(0x36);
-    PCBCheck_StateSet(g_pcbListener);
+    PCBCheck_StateSet((void *)g_pcbListener);
     PCBCheckRecv_bss_806D11BC = 0xE10;
     return 1;
 }
@@ -1490,7 +1794,6 @@ int SyncSlot_ApplyCourseChoice(void) {
  * Connection accessors preserve the original inline register lifetimes.
  */
 
-
 typedef struct PcbListenerView {
     unsigned char pad_00[0x18];
     int port;
@@ -1773,7 +2076,6 @@ struct Sync {
     u8 tail[3];
 };
 extern "C" {
-#include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern u8 g_pcbCommEnabled, g_pcbLinkError, g_pcbSyncReady;
 extern u8 PCBCheckRecv_data_806CEFC8, g_flowTitleActive, g_confirmFlag, PCBComm_Init_bss_806D11AC;
@@ -1843,7 +2145,6 @@ static inline void CopySyncHeader(Sync *sync, const PcbLinkSlot *slots, int inde
     sync->scenes[index] = PCB_HDR_SCENE(slots[index].hdr.word);
     sync->roles[index] = slots[index].hdr.bytes.head.role;
 }
-
 
 static inline void CopyHostSnapshot(u8 *snapshots, int next) {
     u8 *src = snapshots;
@@ -2150,3 +2451,8 @@ extern "C" int PCBComm_Init(void)
 #undef g_ring
 #undef g_slots
 #undef g_snaps
+#pragma pop
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif
+
