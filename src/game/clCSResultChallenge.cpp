@@ -630,13 +630,7 @@ public:
 
 #include "src/game/clCSResultChallenge_text.inc"
 
-struct TextManager {
-    TextManager();
-    ~TextManager() {}
-    char pad0[0x18];
-    int x18;
-    char pad1C[0x230 - 0x1C];
-};
+#include "game/types/TextManager.h"
 
 struct TexIdPair {
     int a;
@@ -668,7 +662,7 @@ extern "C" void clCSResultChallenge_Load(void) {
     PreloadResource(0x16D1);
     PreloadResource(0x16D2);
     TextManager tm;
-    tm.x18 = 1;
+    tm.font = 1;
     TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x8A, -1));
     TexMgr_Apply(&tm);
     int idx = g_cupId - 8;
