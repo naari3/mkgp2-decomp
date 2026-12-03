@@ -19,7 +19,6 @@
 #include "game/types/KartDriver.h"
 #include "game/C7ItemOwnersPrivate.h"
 #include "game/MathInline.h"
-#include "game/ItemEffectArmPrivate.h"
 #include "game/C7ItemCtorPrivate.h"
 
 extern "C" {
@@ -41,8 +40,12 @@ double cos(double);
 double sin(double);
 }
 
+/* A 4x4 matrix, read as rows (m) or as one array (v). */
 struct FxMatrix {
-    float v[16];
+    union {
+        float v[16];
+        float m[4][4];
+    };
 };
 
 /* Same row-major concat as clItemBoxResponder_DrawDebrisParticle.c. */
@@ -129,7 +132,7 @@ struct C7ItemOwners {
     C7Owner<nsCarBodyDamage::clFlyDamage> jump;
     C7Owner<nsCarBodyDamage::clSlipDamage> damp;
     C7Owner<nsCarBodyDamage::clTractorBeamDamage> spin;
-    int state;
+    nsCarBodyDamage::clDamageAction *active; /* the running action, 0 when none */
     C7ItemOwners(void *);
     ~C7ItemOwners();
 
@@ -164,9 +167,7 @@ public:
     C7Vec pos;
     int count;
     float t;
-    char pad1C[0x4C - 0x1C];
-    Vec3f ctr;
-    char pad58[0x5C - 0x58];
+    FxMatrix start; /* the grab pose; Work lifts its translation */
     FxMatrix mtx;
     int timer;
     int armed;
@@ -399,24 +400,24 @@ void nsCarBodyDamage::clTractorBeamDamage::Work() {
         *((unsigned char *)owner->kart + 0xD4) = 1;
         return;
     }
-    ctr.x = pos.x;
-    ctr.y = pos.y * (1.0f - t) + (17.0f + pos.y) * t;
-    ctr.z = pos.z;
+    start.v[12] = pos.x;
+    start.v[13] = pos.y * (1.0f - t) + (17.0f + pos.y) * t;
+    start.v[14] = pos.z;
     void *mesh;
     if ((mesh = lbl_806D1138) == 0) {
         mesh = 0;
     }
     if (mesh != 0) {
-        Vec3f from = { pos.x, ctr.y, pos.z };
-        Vec3f to = { pos.x, ctr.y - 5.0f, pos.z };
+        Vec3f from = { pos.x, start.v[13], pos.z };
+        Vec3f to = { pos.x, start.v[13] - 5.0f, pos.z };
         Vec3f hit;
         Vec3f normal;
         if (SpecialFaceMesh_RaycastThunk(mesh, &from, &to, &hit, &normal) == 1) {
-            ctr.y = hit.y - 25.0f;
+            start.v[13] = hit.y - 25.0f;
         }
     }
     FxRotateY(&mtx, &mtx, 0.20943952f);
-    FxSetTrans(&mtx, ctr.x, ctr.y, ctr.z);
+    FxSetTrans(&mtx, start.v[12], start.v[13], start.v[14]);
     timer--;
     CarObject_SetMatrix(owner->kart, &mtx);
 }
@@ -441,7 +442,7 @@ C7ItemOwners::C7ItemOwners(void *car)
       jump(new nsCarBodyDamage::clFlyDamage(this)),
       damp(new nsCarBodyDamage::clSlipDamage(this)),
       spin(new nsCarBodyDamage::clTractorBeamDamage(this)) {
-    state = 0;
+    active = 0;
 }
 
 /* 0x80054948 */
@@ -681,15 +682,12 @@ extern "C" {
 void nsCarBodyDamage::clSlipDamage::Init()
 {
     using namespace unit_ItemEffectDamp_Init;
-    void *self = (void *)this;
-    float *fields = (float *)self;
-
-    fields[2] = lbl_806D27F8;
-    fields[3] = lbl_806D27F8;
-    fields[4] = lbl_806D27F8;
-    fields[5] = lbl_806D27F8;
-    fields[6] = lbl_806D27F8;
-    ((int *)self)[7] = 0;
+    vel.x = lbl_806D27F8;
+    vel.y = lbl_806D27F8;
+    vel.z = lbl_806D27F8;
+    value = lbl_806D27F8;
+    step = lbl_806D27F8;
+    timer = 0;
 }
 
 /* 0x80053D80..0x80053E68 (was ItemEffectDamp_TryArm.cpp) */
@@ -698,20 +696,20 @@ namespace unit_ItemEffectDamp_TryArm {
 
 extern "C" const float lbl_806D2824;
 
-extern "C" int ItemEffectDamp_TryArm(DampArmSlot *slot, const ArmVec *__restrict velocity,
-                                    int flags, float strength, float duration)
+extern "C" int ItemEffectDamp_TryArm(C7ItemOwners *owners, const C7Vec *__restrict velocity,
+                                    int timer, float value, float step)
 {
-    if (slot->armed != 0) return 0;
-    slot->armed = slot->state;
-    DampArmState *state = slot->state;
-    state->Reset();
-    state->velocity = *velocity;
-    state->velocity.x *= lbl_806D2824;
-    state->velocity.y *= lbl_806D2824;
-    state->velocity.z *= lbl_806D2824;
-    state->strength = strength;
-    state->duration = duration;
-    state->flags = flags;
+    if (owners->active != 0) return 0;
+    owners->active = owners->damp.p;
+    nsCarBodyDamage::clSlipDamage *slip = owners->damp.p;
+    slip->Init();
+    slip->vel = *velocity;
+    slip->vel.x *= lbl_806D2824;
+    slip->vel.y *= lbl_806D2824;
+    slip->vel.z *= lbl_806D2824;
+    slip->value = value;
+    slip->step = step;
+    slip->timer = timer;
     return 1;
 }
 
@@ -1136,26 +1134,7 @@ extern void ItemEffectBus_ClearMask(void *bus, unsigned long long mask);
 namespace unit_ItemState_InitKeyframeBufferAndArm {
 extern "C" {
 
-typedef struct KeyframeMtx {
-    float m[4][4];
-} KeyframeMtx;
-
-typedef struct KeyframeOwner {
-    unsigned char *car;
-} KeyframeOwner;
-
-typedef struct ItemStateKeyframe {
-    void **vtbl;
-    KeyframeOwner *owner;
-    float v8[3];
-    unsigned char pad_14[8];
-    KeyframeMtx a;
-    KeyframeMtx b;
-    int timer;
-    int armed;
-} ItemStateKeyframe;
-
-static inline void KeyframeMtx_Identity(KeyframeMtx *m, float zero, float one)
+static inline void KeyframeMtx_Identity(FxMatrix *m, float zero, float one)
 {
     int i;
     int j;
@@ -1178,20 +1157,19 @@ static inline void KeyframeMtx_Identity(KeyframeMtx *m, float zero, float one)
 void nsCarBodyDamage::clTractorBeamDamage::Init()
 {
     using namespace unit_ItemState_InitKeyframeBufferAndArm;
-    ItemStateKeyframe *self = (ItemStateKeyframe *)this;
     float one = lbl_806D27FC;
     float zero = lbl_806D27F8;
 
-    self->v8[0] = zero;
-    self->v8[1] = zero;
-    self->v8[2] = zero;
-    KeyframeMtx_Identity(&self->a, zero, one);
-    KeyframeMtx_Identity(&self->b, zero, one);
-    self->timer = 0;
-    KartItem_SetCarObjectField2d4Float(self->owner->car, lbl_806D2800);
-    self->owner->car[0xD4] = 1;
-    ItemEffectBus_ClearMask(CarObject_GetRenderObj(self->owner->car)->itemBus, 0x20000000000ULL);
-    self->armed = 0;
+    pos.x = zero;
+    pos.y = zero;
+    pos.z = zero;
+    KeyframeMtx_Identity(&start, zero, one);
+    KeyframeMtx_Identity(&mtx, zero, one);
+    timer = 0;
+    KartItem_SetCarObjectField2d4Float(owner->kart, lbl_806D2800);
+    ((unsigned char *)owner->kart)[0xD4] = 1;
+    ItemEffectBus_ClearMask(CarObject_GetRenderObj(owner->kart)->itemBus, 0x20000000000ULL);
+    armed = 0;
 }
 
 /* 0x80052FB0..0x80053168 (was ItemEffect_BossGrab.cpp) */
@@ -1202,26 +1180,26 @@ extern "C" {
 void ItemEffectBus_OrMask(void *, unsigned long long);
 }
 
-extern "C" int ItemEffect_BossGrab(BossGrabSlot *__restrict slot, const ArmMtx *__restrict pose,
+extern "C" int ItemEffect_BossGrab(C7ItemOwners *__restrict owners, const FxMatrix *__restrict pose,
                                    int flags, int duration)
 {
-    if (slot->armed != 0) return 0;
-    slot->armed = slot->state;
-    BossGrabState *state = slot->state;
-    state->Reset();
-    state->timer = 0;
-    state->elapsed = lbl_806D27F8;
-    for (int i=0;i<16;i++) ((float *)&state->start)[i]=((float *)pose)[i];
-    for (int i=0;i<16;i++) ((float *)&state->current)[i]=((float *)pose)[i];
-    state->duration = duration;
+    if (owners->active != 0) return 0;
+    owners->active = owners->spin.p;
+    nsCarBodyDamage::clTractorBeamDamage *spin = owners->spin.p;
+    spin->Init();
+    spin->count = 0;
+    spin->t = lbl_806D27F8;
+    for (int i=0;i<16;i++) spin->start.v[i]=pose->v[i];
+    for (int i=0;i<16;i++) spin->mtx.v[i]=pose->v[i];
+    spin->timer = duration;
     float x, y, z;
-    z=state->start.m[14];
-    y=state->start.m[13];
-    x=state->start.m[12];
-    state->position.x=x; state->position.y=y; state->position.z=z;
-    state->owner->car->held = 0;
-    state->flags = flags;
-    ItemEffectBus_OrMask(CarObject_GetRenderObj(state->owner->car)->itemBus, 0x20000000000ULL);
+    z=spin->start.v[14];
+    y=spin->start.v[13];
+    x=spin->start.v[12];
+    spin->pos.x=x; spin->pos.y=y; spin->pos.z=z;
+    ((unsigned char *)spin->owner->kart)[0xD4] = 0;
+    spin->armed = flags;
+    ItemEffectBus_OrMask(CarObject_GetRenderObj(spin->owner->kart)->itemBus, 0x20000000000ULL);
     return 1;
 }
 
