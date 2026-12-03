@@ -174,12 +174,9 @@ public:
 };
 }
 
-struct RankingPlateText {
-    char data[0x230];
-    RankingPlateText();
-    ~RankingPlateText() {}
-    TextManager *tm() { return (TextManager *)this; }
-};
+#include "game/types/TextManager.h"
+/* An included header sets TEXTMANAGER_EXTERN_DTOR; this unit emits the destructor. */
+inline TextManager::~TextManager() {}
 
 namespace nsFlowBtPlease {
 /* One player's name plate with the driver model. */
@@ -202,7 +199,7 @@ public:
     short resource;
     unsigned char hideMark;
     char padEF;
-    RankingPlateText text0, text1, text2;
+    TextManager text0, text1, text2;
     float labelPos[4][2];
     unsigned char alternate;
     char pad7A1;
@@ -467,9 +464,9 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
     void *draw = TextRenderer_GetInstance();
-    TextRenderer_Draw(draw, self->text0.tm(), 7);
-    TextRenderer_Draw(draw, self->text2.tm(), 7);
-    TextRenderer_Draw(draw, self->text1.tm(), 7);
+    TextRenderer_Draw(draw, &self->text0, 7);
+    TextRenderer_Draw(draw, &self->text2, 7);
+    TextRenderer_Draw(draw, &self->text1, 7);
     SetCourseScene3D(self->scene);
     if (self->scene->Begin()) {
         LObjList_ApplyForCObj(self->lights);
@@ -512,12 +509,12 @@ inline void nsFlowBtPlease::clPlayerPlate::Update() {
     self->back.p->SetPos(x, self->y);
     self->front.p->SetPos(x, self->y);
     self->mark.p->SetPos(72.0f + x, self->y - 38.0f);
-    TexMgr_SetPos(self->text0.tm(), x + self->labelPos[0][0], self->y + self->labelPos[0][1]);
-    TexMgr_SetPos(self->text2.tm(), x + self->labelPos[1][0], self->y + self->labelPos[1][1]);
-    TexMgr_SetPos(self->text1.tm(), x + self->labelPos[2][0], self->y + self->labelPos[2][1]);
-    TexMgr_ApplyAlign(self->text0.tm());
-    TexMgr_ApplyAlign(self->text2.tm());
-    TexMgr_ApplyAlign(self->text1.tm());
+    TexMgr_SetPos(&self->text0, x + self->labelPos[0][0], self->y + self->labelPos[0][1]);
+    TexMgr_SetPos(&self->text2, x + self->labelPos[1][0], self->y + self->labelPos[1][1]);
+    TexMgr_SetPos(&self->text1, x + self->labelPos[2][0], self->y + self->labelPos[2][1]);
+    TexMgr_ApplyAlign(&self->text0);
+    TexMgr_ApplyAlign(&self->text2);
+    TexMgr_ApplyAlign(&self->text1);
     Sprite_AdvanceAnim(self->back.p, 0.0165f);
     Sprite_AdvanceAnim(self->front.p, 0.0165f);
     Sprite_AdvanceAnim(self->mark.p, 0.0165f);
@@ -549,28 +546,28 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     SpriteAnim_Sample(front.p, 0x1ECD, &pos);
     labelPos[0][0] = pos.x;
     labelPos[0][1] = pos.y;
-    TexMgr_SetPos(text0.tm(), pos.x, pos.y);
+    TexMgr_SetPos(&text0, pos.x, pos.y);
     Sprite_SetAnimParam(front.p, 0x1ECD, 0x1ECD);
     Sprite_SetAnimParam(front.p, 0x1ECF, 0x1ECD);
     Sprite_SetAnimParam(front.p, 0x1ED1, 0x1ECD);
     Sprite_SetAnimParam(front.p, 0x1ED3, 0x1ECD);
     Sprite_SetAnimParam(front.p, 0x1ED5, 0x1ECD);
     TexMgr_SetTextureW(&text2, detail);
-    *(float *)(text2.data + 0x22C) = lbl_806D9FF4;
+    text2.advance = lbl_806D9FF4;
     SpriteAnim_Sample(front.p, 0x1ED7, &pos);
     labelPos[1][0] = pos.x;
     labelPos[1][1] = pos.y;
-    TexMgr_SetPos(text2.tm(), pos.x, pos.y);
+    TexMgr_SetPos(&text2, pos.x, pos.y);
     Sprite_SetAnimParam(front.p, 0x1ED7, 0x1ECD);
-    TexMgr_SetAlign(text1.tm(), 0);
-    TexMgr_SetTexture(text1.tm(), lbl_806D9FF8, number);
+    TexMgr_SetAlign(&text1, 0);
+    TexMgr_SetTexture(&text1, lbl_806D9FF8, number);
     SpriteAnim_Sample(front.p, 0x1ED9, &pos);
     int dx = RankingNameOffset();
     labelPos[2][0] = pos.x + dx;
     labelPos[2][1] = pos.y;
-    TexMgr_SetPos(text1.tm(), pos.x, pos.y);
+    TexMgr_SetPos(&text1, pos.x, pos.y);
     Sprite_SetAnimParam(front.p, 0x1ED9, 0x1ECD);
-    TexMgr_SetAlign(text1.tm(), 2);
+    TexMgr_SetAlign(&text1, 2);
     SpriteAnim_Sample(front.p, 0xC24, &pos);
     labelPos[3][0] = pos.x;
     labelPos[3][1] = pos.y;
