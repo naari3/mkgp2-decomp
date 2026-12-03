@@ -3,11 +3,7 @@
 #include "game/types/clCamera.h"
 #include "game/types/clShadow.h"
 #include "game/types/clJobRunner.h"
-struct clCGame : clJobRunner {
-    float phase;
-    clCGame() { phase = 0.0f; }
-    virtual ~clCGame();
-};
+#include "game/types/clCGame.h"
 extern "C" {
 /* === extracted from auto_ReverseChallenge_Dto_text === */
 /* Copy into the TU between forward decls and function bodies; */

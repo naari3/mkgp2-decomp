@@ -274,12 +274,7 @@ static inline int round_half(void) {
 
 /* clCGame: the mini-game base class (coin challenges, rival run, ...). Its
  * destructor is the key function; Update and Draw are empty. */
-struct clCGame : clJobRunner {
-    float x4;
-    virtual ~clCGame();
-    virtual int Update();
-    virtual void Draw();
-};
+#include "game/types/clCGame.h"
 
 class SuikaBall {
     char data[0x6c];
