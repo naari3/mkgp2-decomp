@@ -80,28 +80,28 @@ static inline float ProjectionDot(float zProduct, const Vec3 &delta, const Vec3 
 static inline void ProjectOntoGround(InitVec &delta, MovementInit *k,
                                      float x, float y, float z, float normalY, float normalZ) {
     delta.Set(x, y, z);
-    delta.x = x - k->v298.x;
-    delta.y = y - k->v298.y;
-    delta.z = z - k->v298.z;
+    delta.x = x - k->supportPoint.x;
+    delta.y = y - k->supportPoint.y;
+    delta.z = z - k->supportPoint.z;
 
     /* fakematch (permuter): MWCC takes a second normal-Z sample for the dot
      * product and assigns the product before it loads the copy's X component.
      * natural: copy the normal and scale it by -Dot(delta, normal). */
     float zProduct;
-    InitVec projected((zProduct = delta.z * *(const volatile float *)&k->v2b0.z,
-                       k->v2b0.x), normalY, normalZ);
-    ProjectScale(projected, -ProjectionDot(zProduct, delta, k->v2b0));
+    InitVec projected((zProduct = delta.z * *(const volatile float *)&k->supportNormal.z,
+                       k->supportNormal.x), normalY, normalZ);
+    ProjectScale(projected, -ProjectionDot(zProduct, delta, k->supportNormal));
     ProjectAdd(projected, k->pos);
-    Copy(k->v298, projected);
+    Copy(k->supportPoint, projected);
 }
 
 static inline void ApplyLift(MovementInit *k, float lift) {
-    InitVec normal(k->v2b0.x, k->v2b0.y, k->v2b0.z);
+    InitVec normal(k->supportNormal.x, k->supportNormal.y, k->supportNormal.z);
     Scale(normal, lbl_806D9740 * lift);
-    Add(k->v298, normal);
+    Add(k->supportPoint, normal);
     float height;
-    if (Terrain_GetGroundHeight(&k->v298, &height, 0, 0) == 1 && height > k->v298.y) {
-        k->v298.y = height;
+    if (Terrain_GetGroundHeight(&k->supportPoint, &height, 0, 0) == 1 && height > k->supportPoint.y) {
+        k->supportPoint.y = height;
     }
 }
 
@@ -142,7 +142,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
     k->steerTurn = yawTurn;
     if (k->reverseSteer == 1) k->steerTurn = -k->steerTurn;
     Scale(k->impulse, lbl_806D975C);
-    if (wheelsOff != 4 && k->v2a4.y <= lbl_806D96D0) {
+    if (wheelsOff != 4 && k->liftVelocity.y <= lbl_806D96D0) {
         InitVec velocity = k->velocity;
         Car_Vec3Normalize(&velocity);
         InitVec forward(k->orientation.m[2][0], k->orientation.m[2][1], k->orientation.m[2][2]);
@@ -165,7 +165,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
     }
     if (throttle > 0.0f) k->throttle = throttle;
     Copy(k->desiredVelocity, k->heading);
-    if (wheelsOff != 4 && k->v2a4.y <= lbl_806D96D0) {
+    if (wheelsOff != 4 && k->liftVelocity.y <= lbl_806D96D0) {
         float speed = k->speedScale * (k->reverse == 0 ? k->driveSpeed : -k->driveSpeed);
         Scale(k->desiredVelocity, speed);
         float resistance = lbl_806D9764 * (lbl_806D96D4-grip);
@@ -181,7 +181,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
     Copy(k->velocityDelta, k->desiredVelocity);
     Scale(k->velocityDelta, k->spdScale);
     Sub(k->velocityDelta, k->velocity);
-    if (wheelsOff != 4 && k->v2a4.y <= lbl_806D96D0) fn_8019ADF4(k, &k->velocityDelta);
+    if (wheelsOff != 4 && k->liftVelocity.y <= lbl_806D96D0) fn_8019ADF4(k, &k->velocityDelta);
     force = Car_Vec3Length(&k->velocityDelta);
     float previousSpeed = Car_Vec3Length(&k->v188);
     float drag = Param(k, 0x18);
@@ -234,7 +234,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
         Scale(k->velocityDelta, k->response);
         Add(k->velocity, k->velocityDelta);
     }
-    if (wheelsOff != 4 && k->v2a4.y <= lbl_806D96D0) {
+    if (wheelsOff != 4 && k->liftVelocity.y <= lbl_806D96D0) {
         float current = Car_Vec3Length(&k->velocity);
         float desiredSpeed = Car_Vec3Length(&k->desiredVelocity);
         k->atTargetSpeed = 1;
@@ -270,22 +270,22 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
         float speed = Car_Vec3Length(&velocity);
         if (angle > lbl_806D96D0 && speed > lbl_806D96D0) {
             float delta = (float)(lbl_806D96F8*(float)asin(speed/(brake/LUT_Cosine((float)(lbl_806D96F0*angle)))));
-            if (k->airborne == 1 || k->v2a4.y > lbl_806D96D0) delta = lbl_806D96D0;
-            if (k->v2a4.y > lbl_806D96D0) delta += Abs(lbl_806D9784*yawTurn);
+            if (k->airborne == 1 || k->liftVelocity.y > lbl_806D96D0) delta = lbl_806D96D0;
+            if (k->liftVelocity.y > lbl_806D96D0) delta += Abs(lbl_806D9784*yawTurn);
             k->prevYaw = k->yaw;
             if (k->steerTurn > lbl_806D96D0) { k->yaw += delta; k->yawDelta = delta; }
             else { k->yaw -= delta; k->yawDelta = -delta; }
         }
     }
-    if (k->v2a4.y > lbl_806D96D0) {
-        k->v2a4.y += lbl_806D9788;
-        if (k->v2a4.y < lbl_806D96D0) k->v2a4.y = lbl_806D96D0;
+    if (k->liftVelocity.y > lbl_806D96D0) {
+        k->liftVelocity.y += lbl_806D9788;
+        if (k->liftVelocity.y < lbl_806D96D0) k->liftVelocity.y = lbl_806D96D0;
         k->fallVelocity.y = lbl_806D96D0;
     } else {
         if (wheelsOff != 4) k->jumping = 0;
-        if (k->jumping == 1 && k->v298.y >= k->orientation.m[3][1]) k->jumping = 0;
+        if (k->jumping == 1 && k->supportPoint.y >= k->orientation.m[3][1]) k->jumping = 0;
     }
-    if (wheelsOff != 0 && k->v2a4.y <= lbl_806D96D0) {
+    if (wheelsOff != 0 && k->liftVelocity.y <= lbl_806D96D0) {
         k->fallVelocity.y += lbl_806D978C;
         float magnitude = Abs(k->fallVelocity.y);
         if (magnitude > k->maxFallSpeed) k->fallVelocity.y *= k->maxFallSpeed / magnitude;
@@ -293,7 +293,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
     {
         float dx = k->velocity.x;
         float dz = k->velocity.z;
-        float dy = k->v2a4.y+(k->velocity.y+k->fallVelocity.y);
+        float dy = k->liftVelocity.y+(k->velocity.y+k->fallVelocity.y);
         float dxOut = (1.0f / 60.0f) * ((1.0f / 120.0f) * dx + dx);
         float dzOut = (1.0f / 60.0f) * ((1.0f / 120.0f) * dz + dz);
         float dyOut = (1.0f / 60.0f) * ((1.0f / 120.0f) * dy + dy);
@@ -382,9 +382,9 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
     k->previous.m[3][1] = k->previous.m[3][1] - offset;
     {
         InitVec delta;
-        ProjectOntoGround(delta, k, k->pos.x, k->pos.y, k->pos.z, k->v2b0.y, k->v2b0.z);
+        ProjectOntoGround(delta, k, k->pos.x, k->pos.y, k->pos.z, k->supportNormal.y, k->supportNormal.z);
     }
-    float lift = Car_Vec3Length(&k->v2a4);
+    float lift = Car_Vec3Length(&k->liftVelocity);
     if (lift > lbl_806D96D0) {
         ApplyLift(k, lift);
     }
