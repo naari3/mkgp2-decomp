@@ -98,7 +98,7 @@ extern const float lbl_806D4DD4;
 #include "game/types/RankEntry.h"
 
 extern PlayerData g_playerData;
-extern PlayerData RankLog_bss_805D2F40;
+extern PlayerData g_playerDataAtRaceStart;
 extern void PlayerData_IncPlayCount(PlayerData *p);
 extern RankEntry *RaceResult_GetRankEntry(int i);
 extern void DebugPrintf(const char *fmt, ...);
@@ -107,7 +107,7 @@ extern char *RankLog_data_806CF1E8;
 extern char lbl_806D4A44[4];
 extern char lbl_806D4DD8[5];
 extern char lbl_806D4DE0[7];
-extern char RankLog_bss_805D311C[0x200];
+extern char g_titleTextBuf[0x200];
 extern int isJapanese(void);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void *memset(void *p, int c, unsigned long n);
@@ -125,7 +125,7 @@ typedef struct TitleEntry {
 #include "game/types/TitleName.h"
 
 
-extern TitleName RankLog_data_80411B18[38];
+extern TitleName g_titleNames[38];
 
 typedef unsigned char (*TitleCheckFn)(void);
 extern TitleCheckFn RankLog_GpTitleChecks[32];
@@ -146,7 +146,7 @@ typedef struct TitleTarget {
 
 typedef TitleTarget TargetCup[3][2];
 
-TargetCup RankLog_data_80411458[8] = {
+TargetCup g_targetCups[8] = {
     {
         { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
         { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
@@ -347,9 +347,9 @@ static inline char *NameStr(int name)
         return RankLog_data_806CF1E8;
     }
     if (isJapanese() == 0) {
-        return RankLog_data_80411B18[name].en;
+        return g_titleNames[name].en;
     }
-    return RankLog_data_80411B18[name].jp;
+    return g_titleNames[name].jp;
 }
 
 
@@ -457,7 +457,7 @@ static inline int TargetScore(void)
     int n;
 
     if (g_gameMode == 0) {
-        t = LookupTarget((TargetCup *)RankLog_data_80411458);
+        t = LookupTarget((TargetCup *)g_targetCups);
     } else if (g_gameMode == 1) {
         t = LookupTarget((TargetCup *)sBattleTargets);
     } else if (g_gameMode == 2) {
@@ -725,20 +725,20 @@ char *get_title_name(void *self, int title, unsigned char count, int unused, int
     tstr = TitleStr(title);
     switch (((const TitleEntry *)((const char *)tbl + off))->type) {
     case 0:
-        sprintf(RankLog_bss_805D311C, lbl_806D4DD8, tstr, NameStr(name));
+        sprintf(g_titleTextBuf, lbl_806D4DD8, tstr, NameStr(name));
         break;
     case 1:
-        sprintf(RankLog_bss_805D311C, tstr);
+        sprintf(g_titleTextBuf, tstr);
         break;
     case 2:
-        sprintf(RankLog_bss_805D311C, lbl_806D4DE0, count, tstr, NameStr(name));
+        sprintf(g_titleTextBuf, lbl_806D4DE0, count, tstr, NameStr(name));
         break;
     default:
-        memset(RankLog_bss_805D311C, 0, 0x200);
+        memset(g_titleTextBuf, 0, 0x200);
         DebugPrintf("title name error %d %d %d\n", title, count, name);
         break;
     }
-    return RankLog_bss_805D311C;
+    return g_titleTextBuf;
 }
 #pragma auto_inline reset
 
@@ -783,7 +783,7 @@ void RankLog_InitStartRace(void *self)
     g_scoreThreshold = -1;
     RankLog_InitStartRace_bss_806D144A = 0;
     g_hitCount = 0;
-    RankLog_bss_805D2F40 = g_playerData;
+    g_playerDataAtRaceStart = g_playerData;
 }
 
 void RankLog_Reset(void *self)
@@ -1075,7 +1075,7 @@ extern char lbl_806D4A24[];
 extern char lbl_806D4A2C[];
 extern char lbl_806D4A34[];
 extern char lbl_806D4A3C[];
-TitleName RankLog_data_80411B18[38] = {
+TitleName g_titleNames[38] = {
     { (char *)&data_80411B18_rodata_80324F94, (char *)&lbl_806D4910 },
     { (char *)&data_80411B18_rodata_80324FA0, (char *)&lbl_80324FAC },
     { (char *)&data_80411B18_rodata_80324FB8, (char *)&lbl_806D4918 },
@@ -1118,7 +1118,7 @@ TitleName RankLog_data_80411B18[38] = {
 /* The title checks DetermineTitle runs, per game mode. */
 TitleCheckFn RankLog_GpTitleChecks[32] = {
     TitleCheck_FirstPlayEver, CheckTitle_OriginalKartCoinMilage, TitleCheck_BattleWinsMilestone, TitleCheck_UndefeatedStreak15,
-    fn_800A8438, TitleCheck_ThreePerfects, TitleCheck_HazardPasses, TitleCheck_AllCoursesCleared,
+    TitleCheck_ResultRightAfterJump, TitleCheck_ThreePerfects, TitleCheck_HazardPasses, TitleCheck_AllCoursesCleared,
     TitleCheck_SecondPlay, TitleCheck_FiftyRaces, TitleCheck_PrevScoreZero, TitleCheck_SixSpecificDefeats,
     TitleCheck_NoMatchesNoDefeats, TitleCheck_Distance900, TitleCheck_TenGpWinsNoLoss, TitleCheck_SixGhostDefeats,
     TitleCheck_HeavyLossWithWin, TitleCheck_Coins180, TitleCheck_WinAfterNonWin, TitleCheck_ScoreUpLowRank,
@@ -1135,7 +1135,7 @@ TitleCheckFn RankLog_TaTitleChecks[16] = {
 TitleCheckFn RankLog_BtTitleChecks[40] = {
     TitleCheck_FirstPlayEver, TitleCheck_ThreeWinsNoLoss, TitleCheck_NewLossWithTitle2E, TitleCheck_WinsMilestone,
     TitleCheck_ConsecutiveWins, TitleCheck_WinAfterTwoNonWins, TitleCheck_TotalPlaysMilestone, CheckTitle_OriginalKartCoinMilage,
-    TitleCheck_BattleWinsMilestone, TitleCheck_UndefeatedStreak15, fn_800A8438, TitleCheck_ThreePerfects,
+    TitleCheck_BattleWinsMilestone, TitleCheck_UndefeatedStreak15, TitleCheck_ResultRightAfterJump, TitleCheck_ThreePerfects,
     TitleCheck_HazardPasses, TitleCheck_AllCoursesCleared, TitleCheck_SecondPlay, TitleCheck_FiftyRaces,
     TitleCheck_PrevScoreZero, TitleCheck_SixSpecificDefeats, TitleCheck_NoMatchesNoDefeats, TitleCheck_Distance900,
     TitleCheck_TenGpWinsNoLoss, TitleCheck_SixGhostDefeats, TitleCheck_HeavyLossWithWin, TitleCheck_Coins180,

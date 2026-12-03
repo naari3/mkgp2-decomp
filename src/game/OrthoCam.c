@@ -3,14 +3,14 @@ C_REGION_BEGIN
 /* --- owned .data 0x8048E4E8..0x8048E548 (tools/own_data.py) --- */
 #include "game/types/size_t.h"
 #include "game/types/hsd_desc.h"
-BuiltinWObjDesc OrthoCam_data_8048E4E8 = { 0, { 0.0f, 0.0f, 1.0f }, 0 };   /* eye */
-BuiltinWObjDesc OrthoCam_data_8048E4FC = { 0, { 0.0f, 0.0f, 0.0f }, 0 };   /* interest */
-BuiltinCObjDesc OrthoCam_data_8048E510 = {
+BuiltinWObjDesc g_orthoCamEyeDesc = { 0, { 0.0f, 0.0f, 1.0f }, 0 };   /* eye */
+BuiltinWObjDesc g_orthoCamInterestDesc = { 0, { 0.0f, 0.0f, 0.0f }, 0 };   /* interest */
+BuiltinCObjDesc g_orthoCamDesc = {
     0, 0, 1,
     { 0, 640, 0, 480 },
     { 0, 640, 0, 480 },
-    &OrthoCam_data_8048E4E8,
-    &OrthoCam_data_8048E4FC,
+    &g_orthoCamEyeDesc,
+    &g_orthoCamInterestDesc,
     0.0f, 0,
     0.1f, 32768.0f,
     41.539440155029296875f, 1.18f
@@ -178,7 +178,7 @@ struct OrthoCamObj {
         float sy;
         float aspect;
         active = 0;
-        cobj = HSD_CObjLoadDesc(&OrthoCam_data_8048E510);
+        cobj = HSD_CObjLoadDesc(&g_orthoCamDesc);
         if (cobj) {
             HSD_CObjGetPerspective(cobj, &sx, &sy);
             aspect = HSD_CObjGetNear(cobj);

@@ -124,7 +124,7 @@ extern unsigned char VSMode_FrameUpdate_bss_806D1318, VSMode_FrameUpdate_bss_806
 extern float g_bestLapTime, g_currentLapTime, g_totalRaceTime, g_raceTimeRemaining, g_lapBonusTimeDelta;
 extern unsigned int *HSD_RandSeedPtr;
 extern void* g_rankLog;
-extern HSD_LObj *VSMode_FrameUpdate_bss_806D12F8;
+extern HSD_LObj *g_vsShadowLight;
 extern KartDriver* g_playerRenderObj;
 extern clShadow* g_raceCamera;
 extern clObjCollChecker* g_objCollChecker;
@@ -212,8 +212,8 @@ void VSMode_Init(void* self_)
     self->environment = new CourseEnvironment;
     ProcessSystemTick("OK clMap()");
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
-    VSMode_FrameUpdate_bss_806D12F8 = HSD_LObjLoadDesc(GetCourseDataPtr());
-    self->camera = new clShadow(lbl_806D47AC, lbl_806D47A8, 0x100, 0x100, VSMode_FrameUpdate_bss_806D12F8);
+    g_vsShadowLight = HSD_LObjLoadDesc(GetCourseDataPtr());
+    self->camera = new clShadow(lbl_806D47AC, lbl_806D47A8, 0x100, 0x100, g_vsShadowLight);
     SetActiveCamera(0, self->camera);
     g_raceCamera = self->camera;
     ProcessSystemTick("OK shadow!");
@@ -469,7 +469,7 @@ extern "C" {
 extern WeatherSystem *g_weatherSystem;
 extern int g_currentSceneState, lbl_806D129C;
 extern PathManager *g_vsPathManager;
-extern HSD_LObj *VSMode_FrameUpdate_bss_806D12F8;
+extern HSD_LObj *g_vsShadowLight;
 
 void VoiceSystem_Shutdown();
 void WeatherSystem_Dtor(void *, int);
@@ -528,9 +528,9 @@ clGameBattle::~clGameBattle() {
         if (this->camera) delete this->camera;
         CourseEnvironment_Dtor(this->environment, 1);
         ProcessSystemTick("car shadow free!");
-        if (VSMode_FrameUpdate_bss_806D12F8) {
-            Release((RefObject162 *)VSMode_FrameUpdate_bss_806D12F8);
-            VSMode_FrameUpdate_bss_806D12F8 = 0;
+        if (g_vsShadowLight) {
+            Release((RefObject162 *)g_vsShadowLight);
+            g_vsShadowLight = 0;
         }
         ItemObjectManager_Reset();
         VfxSlotMgr_Shutdown();
@@ -548,8 +548,8 @@ clGameBattle::~clGameBattle() {
         g_itemBoxManager = 0;
         CoinSystem_Shutdown();
         g_raceCamera = 0;
-        delete lbl_806D109C;
-        lbl_806D109C = 0;
+        delete g_screenEffect;
+        g_screenEffect = 0;
         CourseBgm_Free();
         SceneDrawList_Reset();
         ProcessSystemTick("effect autorun light free!");
@@ -1233,7 +1233,7 @@ int clGameBattle::Update()
     HudManager_SetBestLapTime(hud, g_bestLapTime);
     HUD_SetRacePosition(hud, g_finalRacePosition);
     HudManager_SetCoinCount(hud, g_playerRenderObj->coins);
-    TransitionEffect_Tick(SINGLETON_INSTANCE(lbl_806D109C));
+    TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
         g_finalLapBannerShown = 1;
         HudManager_ShowFinalLap(hud);

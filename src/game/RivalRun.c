@@ -661,7 +661,7 @@ extern void HudManager_DrawAll(void *);
 extern void HSD_StateInvalidate(int);
 
 /* --- extern decls: sda21-referenced data --- */
-extern void *lbl_806D109C;
+extern void *g_screenEffect;
 extern void *g_drawManager;
 extern void *g_itemBoxManager;
 extern unsigned int lbl_806DC190;
@@ -696,15 +696,15 @@ void clCGameRB::Draw() {
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
             Subsystem36c_DispatchPass4_Timed(environment);
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 6);
+            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
+            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
+            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 6);
             HudManager_DrawMasked(hud, lbl_806DC1B0 | lbl_806DC190);
             scene->Render();
         }
         HudManager_DrawMasked(hud, lbl_806DC1B8);
         HudManager_DrawAll(hud);
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 1);
+        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
         HSD_StateInvalidate(0x7F);
     }
 }
@@ -863,7 +863,7 @@ int clCGameRB::Update()
     SprSlot_ClearAll();
     HudManager_SetSpeed(hud, *(float *)&g_raceTimeRemaining);
     HUD_FrameUpdate(hud);
-    TransitionEffect_Tick(SINGLETON_INSTANCE(lbl_806D109C));
+    TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
     if (finished) {
         if (resultFrames == 0) {
             if (won) {
@@ -1669,8 +1669,8 @@ clCGameRB::~clCGameRB()
         delete (RRVirtual *)g_itemBoxManager;
         g_itemBoxManager = 0;
         SceneDrawList_Reset();
-        delete (RRVirtual *)lbl_806D109C;
-        lbl_806D109C = 0;
+        delete (RRVirtual *)g_screenEffect;
+        g_screenEffect = 0;
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
         delete (RRVirtual *)g_courseData;

@@ -319,7 +319,7 @@ typedef struct KartFxKart { unsigned char pad00[0x238]; int enabled; unsigned ch
 
 typedef struct Slot60Colors { unsigned char pad00[0x890]; Vec colors[3]; } Slot60Colors;
 
-extern void *lbl_806D109C;
+extern void *g_screenEffect;
 
 int ShadowBillboard_SetEffectParams(void *, int, float, float, float, float);
 
@@ -334,7 +334,7 @@ static inline unsigned char SparkFlag(KartState *s) {
 }
 
 static inline void ResetShadow(DrawEffect *e) {
-    if (e->flags[1]) ShadowBillboard_SetEffectParams(PresentOrNull(lbl_806D109C), 5,
+    if (e->flags[1]) ShadowBillboard_SetEffectParams(PresentOrNull(g_screenEffect), 5,
         0.0f, 0.0f, 0.0f, 0.0f);
     e->flags[1] = 0;
 }
@@ -4379,7 +4379,7 @@ void KartFx_Slot60_DriftSparkTick(DrawEffect *e) {
         e->slot.alpha = e->param[0];
         if (((KartFxKart *)e->driver)->enabled == 0) ResetShadow(e);
         else {
-            ShadowBillboard_SetEffectParams(PresentOrNull(lbl_806D109C), 5, e->slot.color.x, e->slot.color.y, e->slot.color.z, e->slot.alpha);
+            ShadowBillboard_SetEffectParams(PresentOrNull(g_screenEffect), 5, e->slot.color.x, e->slot.color.y, e->slot.color.z, e->slot.alpha);
             e->flags[1] = 1;
         }
         break;

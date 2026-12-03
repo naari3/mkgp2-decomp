@@ -211,7 +211,7 @@ extern const float lbl_806D9CDC;
 extern const float lbl_806D9CE0;
 
 extern PlayerData g_playerData;
-const CupSide clFlowCup_Update_rodata_8039B228[8] = {
+const CupSide g_cupArrowPositions[8] = {
     { 52.0f, 192.0f, -130.0f, 132.0f, 192.0f, -50.0f },
     { 114.0f, 195.0f, 130.0f, 210.0f, 195.0f, 50.0f },
     { 183.0f, 192.0f, -130.0f, 263.0f, 192.0f, -50.0f },
@@ -274,8 +274,8 @@ static inline void UpdateSides(clFlowCup *self) {
     self->showArrowLeft = 0;
     spr = self->arrowLeft;
     if (spr != 0) {
-        SetPos(spr, clFlowCup_Update_rodata_8039B228[self->round].x0, clFlowCup_Update_rodata_8039B228[self->round].y0);
-        self->arrowLeft->rot = lbl_806D9C68 * clFlowCup_Update_rodata_8039B228[self->round].rot0;
+        SetPos(spr, g_cupArrowPositions[self->round].x0, g_cupArrowPositions[self->round].y0);
+        self->arrowLeft->rot = lbl_806D9C68 * g_cupArrowPositions[self->round].rot0;
         SetScale(self->arrowLeft, lbl_806D9C70, lbl_806D9C70);
         if (self->round != 0 || self->mode == 1) {
             self->showArrowLeft = 1;
@@ -284,8 +284,8 @@ static inline void UpdateSides(clFlowCup *self) {
     self->showArrowRight = 0;
     spr = self->arrowRight;
     if (spr != 0) {
-        { float x = clFlowCup_Update_rodata_8039B228[self->round].x1; SetPos(spr, x, clFlowCup_Update_rodata_8039B228[self->round].y1); }
-        self->arrowRight->rot = lbl_806D9C68 * clFlowCup_Update_rodata_8039B228[self->round].rot1;
+        { float x = g_cupArrowPositions[self->round].x1; SetPos(spr, x, g_cupArrowPositions[self->round].y1); }
+        self->arrowRight->rot = lbl_806D9C68 * g_cupArrowPositions[self->round].rot1;
         SetScale(self->arrowRight, lbl_806D9C70, lbl_806D9C70);
         if (self->round != 7) {
             self->showArrowRight = 1;

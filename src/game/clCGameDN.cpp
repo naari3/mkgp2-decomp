@@ -248,7 +248,7 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
 extern "C" {
 extern void *g_raceCamera;
 extern VObj *g_itemBoxManager;
-extern VObj *lbl_806D109C;
+extern VObj *g_screenEffect;
 extern VObj *g_drawManager;
 void SetRumbleOutput(int a, int b);
 void DestroyRumbleController(void);
@@ -425,8 +425,8 @@ clCGameDN::~clCGameDN() {
     delete g_itemBoxManager;
     g_itemBoxManager = 0;
     SceneDrawList_Reset();
-    delete lbl_806D109C;
-    lbl_806D109C = 0;
+    delete g_screenEffect;
+    g_screenEffect = 0;
     SpriteHandle_ResetAll();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
@@ -664,7 +664,7 @@ extern "C" {
 extern unsigned char g_raceEnded, g_lakituStartAnimDone;
 extern float g_raceTimeRemaining;
 extern WeatherSystem *g_weatherSystem;
-extern VObj *lbl_806D109C;
+extern VObj *g_screenEffect;
 extern const float lbl_806DAD70, lbl_806DAD74, lbl_806DAD88, lbl_806DADA4;
 extern const float lbl_806DADB0, lbl_806DADD8, lbl_806DADE8, lbl_806DADEC, lbl_806DADF4;
 extern const float JumpDistanceMode_rodata_803C3CF0[14];
@@ -734,7 +734,7 @@ static inline float JD_sqrtf(float x) {
 }
 
 static inline void *getTransition() {
-    return SINGLETON_INSTANCE(lbl_806D109C);
+    return SINGLETON_INSTANCE(g_screenEffect);
 }
 
 static inline float Wave(const JDCamera *c) {
@@ -919,7 +919,7 @@ struct ItemBoxManager;
 
 extern "C" {
 extern VObj *g_drawManager;
-extern VObj *lbl_806D109C;
+extern VObj *g_screenEffect;
 extern VObj *g_itemBoxManager;
 extern const float lbl_806DAD70;
 extern const float lbl_806DADD4;
@@ -956,7 +956,7 @@ static inline VObj *GetDrawMan() {
 }
 
 static inline VObj *GetTransition() {
-    return SINGLETON_INSTANCE(lbl_806D109C);
+    return SINGLETON_INSTANCE(g_screenEffect);
 }
 
 static inline VObj *GetItemBoxMan() {

@@ -10,7 +10,7 @@ extern float g_recDigitOffsets[3][10][2];
 #include "game/types/DigitPosition.h"
 extern DigitPosition g_recDigitPanelPositions[2][10];
 #include "game/types/DigitMap.h"
-extern const DigitMap RaceDigits_rodata_803EF800;
+extern const DigitMap g_raceDigitMap;
 void PreloadResource(int);
 void *SpriteHandle_CreateDefault(ResCtrl *, int);
 void SpriteHandle_Destroy(void *);

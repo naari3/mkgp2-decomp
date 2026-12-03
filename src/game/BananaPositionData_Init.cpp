@@ -20,7 +20,7 @@ struct SpawnEntry {
 };
 
 
-extern SpawnEntry *BananaPositionData_Init_data_806CFCD0[2];
+extern SpawnEntry *g_bananaSpawnTables[2];
 
 BananaField::BananaField(int course) {
     SpawnEntry *spawn;
@@ -37,7 +37,7 @@ BananaField::BananaField(int course) {
     clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetField8_AndDirty(model, 153.0f);
     clNormal3D_Exec(model);
-    spawn = BananaPositionData_Init_data_806CFCD0[course];
+    spawn = g_bananaSpawnTables[course];
     count = 0;
     while (1) {
         if (IsSpawnTableTerminator(&spawn[count])) {

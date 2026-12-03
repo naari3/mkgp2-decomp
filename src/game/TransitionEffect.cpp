@@ -130,7 +130,7 @@ GXTexObj *BackupBuffer_InitAsTexture();
 float Saturate_Double(float, float, float);
 }
 #include "game/types/TransitionTextureVertex.h"
-extern "C" TransitionTextureVertex TransitionEffect_DrawCarRouletteOverlay_data_803FE230[16];
+extern "C" TransitionTextureVertex g_carRouletteQuadVerts[16];
 
 static inline void ScreenProjection(Mtx44 projection)
 {
@@ -188,7 +188,7 @@ void GXSavedState_Restore(void *);
 void HSD_StateInvalidate(unsigned long);
 extern float TransitionEffect_RenderPass_bss_806D1160, TransitionEffect_RenderPass_bss_806D1168;
 extern signed char TransitionEffect_RenderPass_bss_806D1164, TransitionEffect_RenderPass_bss_806D116C;
-extern TransitionTextureVertex TransitionEffect_RenderPass_data_803FE0F0[16];
+extern TransitionTextureVertex g_transitionQuadVerts[16];
 }
 extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRoulette *);
 
@@ -227,7 +227,7 @@ static inline void ScreenFlatQuad(unsigned char r, unsigned char g, unsigned cha
 static inline void ScreenTableQuad(float ox, float oy)
 {
     GXBegin(GX_QUADS, GX_VTXFMT0, 16);
-    TransitionTextureVertex *v = TransitionEffect_RenderPass_data_803FE0F0;
+    TransitionTextureVertex *v = g_transitionQuadVerts;
     for (int i = 0; i < 16; ++i) {
         ScreenPosition((v[0].x - 3.2e+02f) + ox, (v[0].y - 2.4e+02f) + oy);
         *(volatile unsigned int *)0xCC008000 = v[0].color;
@@ -404,7 +404,7 @@ extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRoulette *self
     GXBegin(GX_QUADS, GX_VTXFMT0, 16);
     float ox = 0.0f, oy = 0.0f;
     for (int i = 0; i < 16; ++i) {
-        TransitionTextureVertex *v = &TransitionEffect_DrawCarRouletteOverlay_data_803FE230[i];
+        TransitionTextureVertex *v = &g_carRouletteQuadVerts[i];
         ScreenPosition((v->x - 3.2e+02f) + ox, (v->y - 2.4e+02f) + oy);
         *(volatile unsigned int *)0xCC008000 = v->color;
         ScreenPosition(0.0015625f * v->u, 0.0020833334f * v->v);

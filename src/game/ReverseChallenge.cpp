@@ -31,7 +31,7 @@ extern void HudManager_dtor(void *, int);
 /* --- extern decls: sda21-referenced data --- */
 extern clShadow *g_raceCamera;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
-extern unsigned int lbl_806D109C;
+extern unsigned int g_screenEffect;
 extern unsigned int g_drawManager;
 extern unsigned int g_itemBoxManager;
 
@@ -558,7 +558,7 @@ int clCGameWC::Update()
     HudManager_SetSpeedPercent(hud, RCF(lbl_806D4F68) * CarObject_CalcSpeedRatio(((RCCar *)car)));
     HudManager_SetKartSpeed(hud, KartItem_GetCurrentSpeedWithBonus(((RCCar *)car)));
     HUD_FrameUpdate(hud);
-    TransitionEffect_Tick(SINGLETON_INSTANCE(*(void **)&lbl_806D109C));
+    TransitionEffect_Tick(SINGLETON_INSTANCE(*(void **)&g_screenEffect));
     if (x41) {
         if (x44 == 0) {
             int t;
@@ -616,14 +616,14 @@ void clCGameWC::Draw()
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(*(void **)&g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(*(void **)&g_drawManager));
             Subsystem36c_DispatchPass4_Timed(environment);
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&lbl_806D109C), 2);
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&lbl_806D109C), 4);
+            TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&g_screenEffect), 2);
+            TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&g_screenEffect), 4);
             HudManager_DrawMasked(hud, lbl_806DC1B0 | lbl_806DC190);
             scene->Render();
         }
         HudManager_DrawMasked(hud, lbl_806DC1B8);
         HudManager_DrawAll(hud);
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&lbl_806D109C), 1);
+        TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&g_screenEffect), 1);
         HSD_StateInvalidate(0x7f);
     }
 }
@@ -655,8 +655,8 @@ clCGameWC::~clCGameWC()
         delete (RCVirtual *)g_itemBoxManager;
         g_itemBoxManager = 0;
         SceneDrawList_Reset();
-        delete (RCVirtual *)lbl_806D109C;
-        lbl_806D109C = 0;
+        delete (RCVirtual *)g_screenEffect;
+        g_screenEffect = 0;
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
         delete (RCVirtual *)g_drawManager;

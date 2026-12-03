@@ -197,7 +197,7 @@ extern unsigned char TaMode_FrameUpdate_bss_806D13A0, lbl_806D13A1, TaMode_Frame
 extern CarObject *g_taGhostCar;
 extern PathManager *g_taPathManager;
 extern void *TaMode_FrameUpdate_bss_806D1390, *TaMode_FrameUpdate_bss_806D1388;
-extern HSD_LObj *TaMode_FrameUpdate_bss_806D13C8;
+extern HSD_LObj *g_taShadowLight;
 extern unsigned long TaMode_FrameUpdate_bss_806D138C;
 extern ItemSelectChildSprite *g_taSound;
 extern float TaMode_FrameUpdate_data_806CF19C;

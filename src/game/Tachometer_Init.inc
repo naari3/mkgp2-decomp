@@ -53,23 +53,23 @@ extern "C" int Tachometer_Init(void)
     {
         ResCtrl rc;
         rc.resId = TACH_RES.body[TACH_IDX];
-        Tachometer_bss_805D3320[1] = (unsigned int)SpriteHandle_CreateDefault(&rc, 4);
+        g_tachSprites[1] = (unsigned int)SpriteHandle_CreateDefault(&rc, 4);
     }
     {
         ResCtrl rc;
         rc.resId = needle[TACH_IDX];
-        Tachometer_bss_805D3320[0] = (unsigned int)SpriteHandle_CreateDefault(&rc, 4);
+        g_tachSprites[0] = (unsigned int)SpriteHandle_CreateDefault(&rc, 4);
     }
     {
         ResCtrl rc;
         rc.resId = digit[TACH_IDX];
         for (i = 2; i < 5; i++) {
-            Tachometer_bss_805D3320[i] = (unsigned int)SpriteHandle_CreateDefault(&rc, 4);
+            g_tachSprites[i] = (unsigned int)SpriteHandle_CreateDefault(&rc, 4);
         }
     }
     for (i = 0; i < 5; i++) {
-        SpriteHandle_SetActiveFlag(Tachometer_bss_805D3320[i], 0);
-        SpriteHandle_RecomputeCull(Tachometer_bss_805D3320[i]);
+        SpriteHandle_SetActiveFlag(g_tachSprites[i], 0);
+        SpriteHandle_RecomputeCull(g_tachSprites[i]);
     }
     return 1;
 }

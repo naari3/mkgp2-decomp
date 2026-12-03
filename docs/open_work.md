@@ -242,6 +242,30 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
   classes merged (clCounters.h has an invented `_key2` slot on clIntCounter,
   whose target table is 0xC, dtor only).
 
+Float pool merges, lane 1 (n3, 2026-12-03; groups from `python3 -I
+tools/float_pool_bounds.py --groups`). Landed: 0x8002BE18 as
+game/FlowDispatcher.cpp, 0x800304E0 as game/clCamera.c. Skipped 0x8002D7DC
+(Frame / BootDispatcher, lane 2 claims). Not landed: 0x80030D48, the 22
+clNormal3D pieces. The joined source compiles and every function but one
+matches; the attempt is /mnt/project-files/decomp/attempts/
+(clNormal3D_merge_attempt.c, the configure/splits/renames diff, the saved
+rename sections). What it showed:
+- Object_CopyFieldsRotPosScale is an `inline` function: its weak out-of-line
+  copy (for the call in the inlined recursion level of
+  ObjectTree_BlendOrCopy) is emitted after the function that needs it once
+  the next top-level declaration comes, so with all declarations of
+  BlendOrCopy and BlendOrCopy_Timed placed first it lands after
+  BlendOrCopy_Timed (0x8003267C). The weak ~ScopedTimer copy before it is
+  dropped by the linker.
+- Object_DriveAnimAndSkin: once clNormal3D_CountJObjs (auto-inlined into
+  itself 8 levels deep) is defined in the unit, no inline helper that calls
+  it is inlined (PrepareRotations comes out as a local function, even with
+  `auto_inline off`, a smaller helper, or the helper defined before
+  CountJObjs). Calling CountJObjs from the function body and keeping the
+  save and the clear/restore passes in helpers is 1 register short: the
+  clear loop's offset is r28, the target has r27 (the restore loop's
+  rotation register).
+
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
 ItemAliasSpriteDraw and DrawEffectItemFx all have their tried forms written

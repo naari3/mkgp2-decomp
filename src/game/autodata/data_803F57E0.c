@@ -146,7 +146,7 @@ void *g_mjobjClassInfo[21] = {
     0
 };
 /* decl: MObj1ClassView / MObjClassView */
-void *MObj_data_803F5834[21] = {
+void *g_modelMObjClassInfo[21] = {
     (void *)MObj_ClassInit,
     0,
     0,

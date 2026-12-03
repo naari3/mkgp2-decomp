@@ -51,7 +51,7 @@ struct CarObject {
 extern "C" {
 extern VObj *g_drawManager;
 extern VObj *g_itemBoxManager;
-extern VObj *lbl_806D109C;
+extern VObj *g_screenEffect;
 extern const unsigned int lbl_806DC1B0;
 extern const unsigned int lbl_806DC190;
 extern const unsigned int lbl_806DC1B8;
@@ -284,8 +284,8 @@ clCGameYI::~clCGameYI() {
     delete g_itemBoxManager;
     g_itemBoxManager = 0;
     SceneDrawList_Reset();
-    delete lbl_806D109C;
-    lbl_806D109C = 0;
+    delete g_screenEffect;
+    g_screenEffect = 0;
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
     delete g_drawManager;
@@ -293,7 +293,7 @@ clCGameYI::~clCGameYI() {
 }
 
 static inline void *getTransition() {
-    return SINGLETON_INSTANCE(lbl_806D109C);
+    return SINGLETON_INSTANCE(g_screenEffect);
 }
 
 static inline void SetCoinIcons(CoinIcons *sprites, int shown) {
@@ -437,16 +437,16 @@ void clCGameYI::Draw() {
             clDrawMan_EndFrame_NoOp(PresentOrNull(g_drawManager));
             clDrawMan_Buckets_Dispatch(PresentOrNull(g_drawManager));
             Subsystem36c_DispatchPass4_Timed(env);
-            TransitionEffect_RenderPass(PresentOrNull(lbl_806D109C), 2);
-            TransitionEffect_RenderPass(PresentOrNull(lbl_806D109C), 4);
-            TransitionEffect_RenderPass(PresentOrNull(lbl_806D109C), 6);
+            TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 2);
+            TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 4);
+            TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 6);
             HudManager_DrawMasked(hud, lbl_806DC1B0 | lbl_806DC190);
             SpriteHandle_DrawSingleLayer(1);
             scene->Render();
         }
         HudManager_DrawMasked(hud, lbl_806DC1B8);
         HudManager_DrawAll(hud);
-        TransitionEffect_RenderPass(PresentOrNull(lbl_806D109C), 1);
+        TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 1);
         HSD_StateInvalidate(0x7f);
     }
 }

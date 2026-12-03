@@ -17,8 +17,8 @@ typedef struct CollisionTypeEntry {
     u32 type;
 } CollisionTypeEntry;
 
-extern CollisionTypeEntry CollisionFile_Load_rodata_803BF3D0[];
-extern int CollisionFile_Load_bss_806D19A8;
+extern CollisionTypeEntry g_collisionFileNames[];
+extern int g_collisionFileCount;
 extern void *__OSCurrHeap;
 extern void OSFreeToHeap(void *, void *);
 extern void *OSAllocFromHeap(void *, u32);
@@ -41,7 +41,7 @@ CollisionFile::CollisionFile(const char *path) : size(0), data(0), collision(0) 
     u32 length;
     u32 last;
     int result;
-    CollisionFile_Load_bss_806D19A8 = CountCollisionTypes(CollisionFile_Load_rodata_803BF3D0);
+    g_collisionFileCount = CountCollisionTypes(g_collisionFileNames);
     if (DVDOpen(path, &file)) {
         length = (file.length + 31) & ~31;
         if (self->data) {

@@ -1,6 +1,6 @@
 /* External tables remain owned by their original data units. */
 extern const char lbl_803123A0[14];
-extern const char* PcbConnStateIdToName_data_803FE400[12];
+extern const char* g_pcbConnStateNames[12];
 extern int g_channelAddrRanges[4][2];
 
 #include "game/types/MediaBuffer.h"
@@ -11,7 +11,7 @@ const char* PcbConnStateIdToName(int state)
     if (state < 0 || state >= 11) {
         return lbl_803123A0;
     }
-    return PcbConnStateIdToName_data_803FE400[state];
+    return g_pcbConnStateNames[state];
 }
 
 int TCPConn_GetChannelDest(int channel, int index)

@@ -10,7 +10,7 @@ extern const float lbl_806D2680, lbl_806D2694, lbl_806D2698;
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
 extern int JObj_NeedsEval(HSD_JObj *);
 extern void JObj_EvalIfDirty(HSD_JObj *);
-extern float (*JObj_EvalIfDirtyAndGetMtxPtr(HSD_JObj *))[4];
+extern void *JObj_EvalIfDirtyAndGetMtxPtr(HSD_JObj *);
 extern void PSMTXMultVec(ChainMtx, ChainVec *, ChainVec *);
 extern void Object_BindMatrixSource(void *, ChainMtx, int);
 extern void Object_DriveAnimMatrix(void *);

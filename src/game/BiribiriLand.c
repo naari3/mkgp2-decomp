@@ -36,7 +36,7 @@ void HudManager_DrawAll(void *hud);
 void HSD_StateInvalidate(int mask);
 
 float BiribiriLand_Render_data_806CF5F0 = -20.0f;
-extern void *lbl_806D109C;
+extern void *g_screenEffect;
 extern void *g_drawManager;
 extern const float lbl_806D7320;
 extern unsigned int lbl_806DC1B8;
@@ -83,7 +83,7 @@ extern const char lbl_80357F48[] = "obj_UFO.dat";
 extern const char lbl_80357F54[] = "packland_biribiri.dat";
 
 /* Obstacle gates: two posts, gate yaw, post model, electric pole flag. */
-extern const BiribiriObstacleDesc BiribiriLand_rodata_80357F6C[9] = {
+extern const BiribiriObstacleDesc g_biribiriObstacles[9] = {
     {{113.0f, 0.0f, -1700.0f}, {-113.0f, 0.0f, -1700.0f}, 0.0f, 0, 0},
     {{113.0f, 0.0f, -3900.0f}, {-113.0f, 0.0f, -3900.0f}, 0.0f, 1, 0},
     {{113.0f, 0.0f, -5800.0f}, {-113.0f, 0.0f, -5800.0f}, 0.0f, 2, 0},
@@ -117,15 +117,15 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
     unsigned int i;
 
     for (i = 0; i < 9; i++) {
-        int model = BiribiriLand_rodata_80357F6C[i].model;
-        float yaw = BiribiriLand_rodata_80357F6C[i].yaw;
+        int model = g_biribiriObstacles[i].model;
+        float yaw = g_biribiriObstacles[i].yaw;
         if (model != 0) {
             yaw += lbl_806D7320;
         }
         Object_SetJObjPositionVec(obs->model[model], &obs->obstacles[i].a);
         Object_SetJObjRotationY(obs->model[model], yaw);
         Object_RenderJObjTree(obs->model[model], 7);
-        if (BiribiriLand_rodata_80357F6C[i].glow) {
+        if (g_biribiriObstacles[i].glow) {
             Object_SetJObjPositionX(obs->model[5], obs->obstacles[i].a.x);
             Object_SetJObjPositionY(obs->model[5], obs->obstacles[i].a.y + BiribiriLand_Render_data_806CF5F0);
             Object_SetJObjField40(obs->model[5], obs->obstacles[i].a.z);
@@ -135,7 +135,7 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
         Object_SetJObjPositionVec(obs->model[model], &obs->obstacles[i].b);
         Object_SetJObjRotationY(obs->model[model], yaw);
         Object_RenderJObjTree(obs->model[model], 7);
-        if (BiribiriLand_rodata_80357F6C[i].glow) {
+        if (g_biribiriObstacles[i].glow) {
             Object_SetJObjPositionX(obs->model[5], obs->obstacles[i].b.x);
             Object_SetJObjPositionY(obs->model[5], obs->obstacles[i].b.y + BiribiriLand_Render_data_806CF5F0);
             Object_SetJObjField40(obs->model[5], obs->obstacles[i].b.z);
@@ -175,13 +175,13 @@ void clCGamePC::Draw()
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
         Subsystem36c_DispatchPass4_Timed(self->environment);
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
+        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
+        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
         self->scene->Render();
     }
     HudManager_DrawMasked(self->hud, lbl_806DC1B8);
     HudManager_DrawAll(self->hud);
-    TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 1);
+    TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7f);
 }
 #pragma cplusplus reset
@@ -408,7 +408,7 @@ int clCGamePC::Update()
     HudManager_SetSpeedPercent(self->hud, lbl_806D7344 * CarObject_CalcSpeedRatio(self->car));
     HudManager_SetKartSpeed(self->hud, KartItem_GetCurrentSpeedWithBonus(self->car));
     HUD_FrameUpdate(self->hud);
-    TransitionEffect_Tick(SINGLETON_INSTANCE(lbl_806D109C));
+    TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
     if (self->finished) {
         if (self->resultTimer == 0) {
             int time;
@@ -483,15 +483,15 @@ void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
             obs->obstacles[i].phase = lbl_806D7330;
         }
         lift = lbl_806D7330;
-        if (BiribiriLand_rodata_80357F6C[i].glow) {
+        if (g_biribiriObstacles[i].glow) {
             lift = 5.0f * LUT_Sin12Bit(lbl_806D735C * obs->obstacles[i].phase) + 5.0f;
         }
-        obs->obstacles[i].a.x = BiribiriLand_rodata_80357F6C[i].a.x;
-        obs->obstacles[i].a.y = BiribiriLand_rodata_80357F6C[i].a.y;
-        obs->obstacles[i].a.z = BiribiriLand_rodata_80357F6C[i].a.z;
-        obs->obstacles[i].b.x = BiribiriLand_rodata_80357F6C[i].b.x;
-        obs->obstacles[i].b.y = BiribiriLand_rodata_80357F6C[i].b.y;
-        obs->obstacles[i].b.z = BiribiriLand_rodata_80357F6C[i].b.z;
+        obs->obstacles[i].a.x = g_biribiriObstacles[i].a.x;
+        obs->obstacles[i].a.y = g_biribiriObstacles[i].a.y;
+        obs->obstacles[i].a.z = g_biribiriObstacles[i].a.z;
+        obs->obstacles[i].b.x = g_biribiriObstacles[i].b.x;
+        obs->obstacles[i].b.y = g_biribiriObstacles[i].b.y;
+        obs->obstacles[i].b.z = g_biribiriObstacles[i].b.z;
         obs->obstacles[i].a.y += lift;
         obs->obstacles[i].b.y += lift;
         obs->obstacles[i].center.x = lbl_806D7334 * (obs->obstacles[i].a.x + obs->obstacles[i].b.x);
@@ -660,8 +660,8 @@ clCGamePC::~clCGamePC()
         delete (BiribiriVirtual *)g_itemBoxManager;
         g_itemBoxManager = 0;
         SceneDrawList_Reset();
-        delete (BiribiriVirtual *)lbl_806D109C;
-        lbl_806D109C = 0;
+        delete (BiribiriVirtual *)g_screenEffect;
+        g_screenEffect = 0;
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
         delete (BiribiriVirtual *)g_drawManager;
@@ -731,12 +731,12 @@ struct BLObstacles {
         clNormal3D_SetScale(model[6], 0.0f, 0, 1.0f, 0.0f, 0.0f);
         for (j = 0; j < 9; j++) {
             Vec d;
-            obstacles[j].a.x = BiribiriLand_rodata_80357F6C[j].a.x;
-            obstacles[j].a.y = BiribiriLand_rodata_80357F6C[j].a.y;
-            obstacles[j].a.z = BiribiriLand_rodata_80357F6C[j].a.z;
-            obstacles[j].b.x = BiribiriLand_rodata_80357F6C[j].b.x;
-            obstacles[j].b.y = BiribiriLand_rodata_80357F6C[j].b.y;
-            obstacles[j].b.z = BiribiriLand_rodata_80357F6C[j].b.z;
+            obstacles[j].a.x = g_biribiriObstacles[j].a.x;
+            obstacles[j].a.y = g_biribiriObstacles[j].a.y;
+            obstacles[j].a.z = g_biribiriObstacles[j].a.z;
+            obstacles[j].b.x = g_biribiriObstacles[j].b.x;
+            obstacles[j].b.y = g_biribiriObstacles[j].b.y;
+            obstacles[j].b.z = g_biribiriObstacles[j].b.z;
             obstacles[j].center.x = 0.5f * (obstacles[j].a.x + obstacles[j].b.x);
             obstacles[j].center.y = 0.5f * (obstacles[j].a.y + obstacles[j].b.y) + 5.8f;
             obstacles[j].center.z = 0.5f * (obstacles[j].a.z + obstacles[j].b.z);

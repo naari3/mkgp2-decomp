@@ -264,9 +264,9 @@ extern void *g_taSound;
 static void * &g_taSound = *(void * *)&::g_taSound;
 #endif
 #ifdef __MWERKS__
-extern HsdRefObj *TaMode_FrameUpdate_bss_806D13C8;
-#else /* this namespace sees TaMode_FrameUpdate_bss_806D13C8 with another type: a view of the same object */
-static HsdRefObj * &TaMode_FrameUpdate_bss_806D13C8 = *(HsdRefObj * *)&::TaMode_FrameUpdate_bss_806D13C8;
+extern HsdRefObj *g_taShadowLight;
+#else /* this namespace sees g_taShadowLight with another type: a view of the same object */
+static HsdRefObj * &g_taShadowLight = *(HsdRefObj * *)&::g_taShadowLight;
 #endif
 #ifdef __MWERKS__
 extern Deletable *g_itemBoxManager;
@@ -274,9 +274,9 @@ extern Deletable *g_itemBoxManager;
 static Deletable * &g_itemBoxManager = *(Deletable * *)&tafu::g_itemBoxManager;
 #endif
 #ifdef __MWERKS__
-extern Deletable *lbl_806D109C;
-#else /* this namespace sees lbl_806D109C with another type: a view of the same object */
-static Deletable * &lbl_806D109C = *(Deletable * *)&tafu::lbl_806D109C;
+extern Deletable *g_screenEffect;
+#else /* this namespace sees g_screenEffect with another type: a view of the same object */
+static Deletable * &g_screenEffect = *(Deletable * *)&tafu::g_screenEffect;
 #endif
 extern Deletable *g_courseData;
 #ifdef __MWERKS__
@@ -380,8 +380,8 @@ clGameTimeAttack::clGameTimeAttack() {
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
     environment = new CourseEnvironment;
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
-    TaMode_FrameUpdate_bss_806D13C8 = HSD_LObjLoadDesc(GetCourseDataPtr());
-    camera = new clShadow(lbl_806D483C, lbl_806D4838, 0x200, 0x200, TaMode_FrameUpdate_bss_806D13C8);
+    g_taShadowLight = HSD_LObjLoadDesc(GetCourseDataPtr());
+    camera = new clShadow(lbl_806D483C, lbl_806D4838, 0x200, 0x200, g_taShadowLight);
     SetActiveCamera(0, camera);
     g_raceCamera = camera;
     ProcessSystemTick("OK shadow!");
@@ -546,9 +546,9 @@ clGameTimeAttack::~clGameTimeAttack()
     delete environment;
     __dt__21ItemSelectChildSpriteFv(tadtor::g_taSound, 1);
     tadtor::ProcessSystemTick("map free!");
-    if (tadtor::TaMode_FrameUpdate_bss_806D13C8 != 0) {
-        HsdRef_Unref(tadtor::TaMode_FrameUpdate_bss_806D13C8);
-        tadtor::TaMode_FrameUpdate_bss_806D13C8 = 0;
+    if (tadtor::g_taShadowLight != 0) {
+        HsdRef_Unref(tadtor::g_taShadowLight);
+        tadtor::g_taShadowLight = 0;
     }
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
@@ -570,8 +570,8 @@ clGameTimeAttack::~clGameTimeAttack()
     tadtor::g_raceCamera = 0;
     CourseBgm_Free();
     SceneDrawList_Reset();
-    delete lbl_806D109C;
-    lbl_806D109C = 0;
+    delete g_screenEffect;
+    g_screenEffect = 0;
     delete g_courseData;
     g_courseData = 0;
     tadtor::ProcessSystemTick("effect autorun light free!");

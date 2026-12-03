@@ -32,7 +32,7 @@ extern void *g_carObjects[];
 extern void *g_itemSelects[];
 extern void *g_drawManager;
 extern void *g_itemBoxManager;
-extern void *lbl_806D109C;
+extern void *g_screenEffect;
 extern unsigned int lbl_806DC178;
 extern unsigned int lbl_806DC17C;
 extern unsigned int lbl_806DC180;
@@ -103,10 +103,10 @@ static inline void *ItemBoxMgr(void)
 
 static inline void *Transition(void)
 {
-    if (lbl_806D109C == 0) {
+    if (g_screenEffect == 0) {
         return 0;
     }
-    return lbl_806D109C;
+    return g_screenEffect;
 }
 
 extern "C" void RaceScene_RenderFrame(VsScene *self)

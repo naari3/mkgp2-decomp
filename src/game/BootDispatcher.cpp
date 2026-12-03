@@ -122,8 +122,8 @@ extern char g_backupBufferTexture[];
 extern BootVI HSD_VIData;
 extern BootColor g_frameClearColor;
 extern void *g_cardTaskManager, *g_displayContext, *g_clGameInstance;
-extern char *lbl_806D0FC8;
-extern unsigned int BootDispatcher_bss_806D0FCC, BootDispatcher_bss_806D0FD0, BootDispatcher_bss_806D0FD4;
+extern char *g_bootTextChars;
+extern unsigned int g_bootTextCols, g_bootTextRows, g_bootTextCells;
 extern const char lbl_806D2290[4];
 
 }
@@ -183,7 +183,7 @@ static const char lbl_802E961C[0x18] = "all   %d[kb] %f[Mb] %s\n";
 static const char lbl_802E9634[0xE] = "max   %d[kb]\n";
 static const char lbl_802E9644[0xA] = "block %d\n";
 
-static const char *BootDispatcher_data_803F5670[10] = {
+static const char *g_bootNoticeLines[10] = {
     lbl_802E8F48, lbl_806D2290, lbl_802E8F5C, lbl_802E8F80,
     lbl_802E8F8C, lbl_802E8FB0, lbl_802E8FD4, lbl_802E8FF8,
     lbl_802E901C, lbl_802E9040
@@ -244,7 +244,7 @@ public:
             unsigned int y;
             const char **line;
             unsigned int i;
-            line = BootDispatcher_data_803F5670;
+            line = g_bootNoticeLines;
             for (i = 0, y = 32; i < 10; ++i, ++line, y += 36) {
                 DrawText(display, 78, y, 7, lbl_806D22A8, *line);
             }
@@ -257,7 +257,7 @@ struct BootTextBuffer {
     unsigned int field0, field4, field8, fieldC, width, height;
     BootTextBuffer() { field4=0; field8=0; width=11; height=14; field0=0; }
 };
-extern "C" BootTextBuffer *lbl_806D0FD8;
+extern "C" BootTextBuffer *g_bootTextBuffer;
 struct BootShutdownObject { virtual void Destroy(int); };
 
 static inline void RefreshBootState() {
@@ -325,10 +325,10 @@ static inline void Shutdown() {
     ClSound_Shutdown();
     InputMgr_Shutdown();
     StrPcb_Shutdown();
-    if (lbl_806D0FD8) MemoryManager_TimedFree(lbl_806D0FD8);
-    lbl_806D0FD8=0;
-    MemoryManager_Free(lbl_806D0FC8);
-    lbl_806D0FC8=0;
+    if (g_bootTextBuffer) MemoryManager_TimedFree(g_bootTextBuffer);
+    g_bootTextBuffer=0;
+    MemoryManager_Free(g_bootTextChars);
+    g_bootTextChars=0;
     PlayStats_ShutdownStub();
     Backup_Shutdown();
     if (g_clGameInstance) ((BootShutdownObject *)g_clGameInstance)->Destroy(1);
@@ -431,13 +431,13 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     ClStream_SetBus1Volume(g_backupData.soundOption);
     Sci2Card_Singleton_GetOrCreate(0);
     HSD_VISetBlack(0);
-    if (!lbl_806D0FD8) {
-        lbl_806D0FD8=new BootTextBuffer;
-        BootDispatcher_bss_806D0FCC=640/lbl_806D0FD8->width+1;
-        BootDispatcher_bss_806D0FD0=480/lbl_806D0FD8->height;
-        BootDispatcher_bss_806D0FD4=BootDispatcher_bss_806D0FCC*BootDispatcher_bss_806D0FD0;
-        lbl_806D0FC8=(char *)AllocArray(BootDispatcher_bss_806D0FD4);
-        memset(lbl_806D0FC8,0,BootDispatcher_bss_806D0FD4);
+    if (!g_bootTextBuffer) {
+        g_bootTextBuffer=new BootTextBuffer;
+        g_bootTextCols=640/g_bootTextBuffer->width+1;
+        g_bootTextRows=480/g_bootTextBuffer->height;
+        g_bootTextCells=g_bootTextCols*g_bootTextRows;
+        g_bootTextChars=(char *)AllocArray(g_bootTextCells);
+        memset(g_bootTextChars,0,g_bootTextCells);
     }
     TextRenderer_GetInstance();
     int effect=g_backupData.cabinet-1;

@@ -112,7 +112,7 @@ extern const float lbl_806D9A0C[2];
 extern const float lbl_806D9A14[2];
 extern const float lbl_806D9A1C[2];
 extern const char lbl_806D9A44[4];
-extern char SetCourseParams_bss_805D275C[];
+extern char g_playerDataBackup[];
 extern PlayerData g_playerData;
 
 void DebugPrintf(const char *fmt, ...);
@@ -2969,7 +2969,7 @@ CardEntry::~CardEntry() {
     }
     if (!Sci2Card_IsCardInReader()) {
         PlayerData_ResetForFlow();
-        PlayerData_Reset(SetCourseParams_bss_805D275C, 1);
+        PlayerData_Reset(g_playerDataBackup, 1);
     }
 }
 

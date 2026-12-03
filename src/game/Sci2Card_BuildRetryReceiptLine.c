@@ -1248,7 +1248,7 @@ extern unsigned int lbl_805D275C[];
 #pragma inline_max_size(10000)
 extern "C" {
 extern unsigned char g_cardInReader;
-extern PlayerData SetCourseParams_bss_805D275C;
+extern PlayerData g_playerDataBackup;
 extern void Sci2Card_GetResponsePayload(void *card, void *payload);
 extern unsigned char PlayerData_LoadFromCard(void *player, const void *raw, unsigned char publish);
 extern void PlayerData_ResetForFlow(void);
@@ -1361,7 +1361,7 @@ unsigned char card_read_state_machine(void)
                  * instructions push the block past 100 and the code generator starts
                  * a new block exactly at the record words, as in the target
                  * (docs/regalloc_patterns.md 128).
-                 * natural: SetCourseParams_bss_805D275C = g_playerData; */
+                 * natural: g_playerDataBackup = g_playerData; */
                 (CardReadHead &)SetCourseParams_bss_805D275C_p23 = g_playerData_p23;
                 (CardReadRest &)SetCourseParams_bss_805D275C_p23 = g_playerData_p23;
                 { const unsigned int *rs = g_playerData_p23.rec; *(CardReadH8 *)&SetCourseParams_bss_805D275C_p23.rec[0] = *(const CardReadH8 *)rs; *(CardReadH8 *)&SetCourseParams_bss_805D275C_p23.rec[8] = *(const CardReadH8 *)(rs + 8); }
@@ -1986,7 +1986,7 @@ extern unsigned char PlayerData_HasReachedRound(void *data, int key, int rank, i
 extern int g_gameMode;
 void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned char *mode)
 {
-PlayerData *alt = &SetCourseParams_bss_805D275C;
+PlayerData *alt = &g_playerDataBackup;
 PlayerData *data = &g_playerData;
 int i;
 for (i = 0; i < 8; i++) {

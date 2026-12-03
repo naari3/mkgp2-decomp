@@ -73,7 +73,7 @@ extern const float lbl_806D2B78;
 extern const float lbl_806D2C0C;
 extern const float lbl_806D2C10;
 extern const float lbl_806D2C14;
-extern void *lbl_806D109C; /* camera effect singleton */
+extern void *g_screenEffect; /* camera effect singleton */
 
 void *GetCourseScene3D(void);
 void CObj_LoadProjMatrix(void *scene, Vec3f *out);
@@ -180,7 +180,7 @@ extern const float ShadowBillboard_LerpMtx4x4_rodata_802EE4CC[3] = {0.075f, 0.07
 /* per-course play camera overrides (0x7C-byte entries) */
 #include "game/types/PCCourseCamEntry.h"
 
-extern PCCourseCamEntry ShadowBillboard_data_803F9F30[];
+extern PCCourseCamEntry g_pcCourseCams[];
 
 /* --- forward decls --- */
 struct LineCam;
@@ -335,7 +335,7 @@ static inline double SB_fabsd(double x) {
 }
 
 static inline void *CamFx_Get(void) {
-    return SINGLETON_INSTANCE(lbl_806D109C);
+    return SINGLETON_INSTANCE(g_screenEffect);
 }
 
 static inline void Mtx44S_RotY(Mtx44S *dst, float deg) {
@@ -446,10 +446,10 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
             {
                 Vec3f out;
                 Vec3f at;
-                PCPath_Lerp(&out, ShadowBillboard_data_803F9F30[sb->courseCam].seg[idx].b,
-                            ShadowBillboard_data_803F9F30[sb->courseCam].seg[idx].a, (float)rem / 120.0f);
+                PCPath_Lerp(&out, g_pcCourseCams[sb->courseCam].seg[idx].b,
+                            g_pcCourseCams[sb->courseCam].seg[idx].a, (float)rem / 120.0f);
                 CObj_LoadIntoGX(lineCam, &out);
-                Vec3_Copy(&at, &ShadowBillboard_data_803F9F30[sb->courseCam].seg[idx].c);
+                Vec3_Copy(&at, &g_pcCourseCams[sb->courseCam].seg[idx].c);
                 CObj_ApplyViewport(lineCam, &at);
             }
             if (rem < 20) {
@@ -756,7 +756,7 @@ int ShadowBillboard_TriggerSpinFlash(ShadowBillboard *sb) {
     sb->spinFlash = 1;
     sb->spinB0 = lbl_806D2B78;
     if (sb->active == 1) {
-        CameraEffect_Apply(lbl_806D109C == 0 ? 0 : lbl_806D109C, lbl_806D2C0C, 2);
+        CameraEffect_Apply(g_screenEffect == 0 ? 0 : g_screenEffect, lbl_806D2C0C, 2);
     }
     return 1;
 }
@@ -961,7 +961,7 @@ clPlayCamera::clPlayCamera(void *owner_, int viewIndex_, void *scene_, void *src
         cup = (int)g_cupId;
         cc = (int)g_ccClass;
         for (i = 0; i < (int)PlayCamera_Init_data_806CEEF0; i++) {
-            e = &ShadowBillboard_data_803F9F30[i];
+            e = &g_pcCourseCams[i];
             if ((e->gameMode == -1 || mode == e->gameMode) && (e->cupId == -1 || cup == e->cupId) &&
                 (e->ccClass == -1 || cc == e->ccClass) && (e->roundType == -1 || round == e->roundType)) {
                 courseCam = i;

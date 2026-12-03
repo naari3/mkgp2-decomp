@@ -259,7 +259,7 @@ const HitVec3 Item_PropagateHitToDriversInRadius_rodata_8032DDF4[1] = {
     { 0.0f, 5.0f, 0.0f }
 };
 /* decl: ItemKindDef */
-const ItemHitRegistry_AddEntry_rodata_8032DE00_Pool ItemHitRegistry_AddEntry_rodata_8032DE00 = {
+const ItemHitRegistry_AddEntry_rodata_8032DE00_Pool g_itemHitKinds = {
     { 45, 1, 1, 2, 3, 1, 50, 1, 1, 2, 3, -1, 51, 1, 1, 2, 3, -1, 52, 1, 1, 2, 3, -1, 53, 1, 1, 2, 3, -1, 54, 1, 1, 2, 3, -1, 59, 1, 1, 3, -1, -1, 101, 1, 1, -1, -1, -1, 102, 1, 1, -1, -1, -1, 103, 1, 1, -1, -1, -1, 67, 1, 1, 2, 2, -1, 68, 1, 1, 2, 2, -1, 70, 3, 1, 1, 3, -1, 74, 1, 1, 2, 4, -1, 76, 1, 1, 2, 2, -1, 86, 1, 1, 3, 2, -1, 98, 3, 1, 1, -1, -1, 105, 5, 1, 1, 2, -1, 119, 1, 1, 2, 2, -1, 138, 1, 1, 1, 2, -1, 144, 1, 1, 1, 2, -1, 150, 1, 1, 1, 2, -1, 151, 1, 1, 1, 2, -1, 43, 1, -1, -1, -1, -1 },
     "gabyou_motion_EX_center_joint"
 };

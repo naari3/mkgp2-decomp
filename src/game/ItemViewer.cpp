@@ -52,7 +52,7 @@ void TextRenderer_Draw(void *ctx, TextManager *text, int a);
 extern "C" const char ItemViewer_rodata_803F1208[12] = { 0 };
 
 /* The two coin models after the 0x9F item models. */
-extern "C" const ViewerEntry ItemViewer_rodata_803F1234[2] = {
+extern "C" const ViewerEntry g_itemViewerEntries[2] = {
     { "item_coin.dat", { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, 1.0f } },
     { "mario_coin.dat", { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, 1.0f } }
 };
@@ -288,7 +288,7 @@ void clItemViewer::LoadModel() {
         rot[2] = xf->rot[2];
         scale = xf->scale;
     } else {
-        const ViewerEntry *e = &ItemViewer_rodata_803F1234[item - 0x9F];
+        const ViewerEntry *e = &g_itemViewerEntries[item - 0x9F];
         s = 0.02f * e->xf.scale;
         model = new clCSModel((void *)e->file, 0);
         clCSModel_SetScreenScale(model, 0.0f, 1.0f);

@@ -93,7 +93,7 @@ unsigned char TitleCheck_NewLossWithTitle2E(void)
     if (losses == 0) {
         return 0;
     }
-    if (RankLog_bss_805D2F40.losses == losses) {
+    if (g_playerDataAtRaceStart.losses == losses) {
         return 0;
     }
     if (pd->title == 0x2E) {
@@ -108,7 +108,7 @@ unsigned char TitleCheck_WinsMilestone(void)
     int wins = g_playerData.wins;
     int i;
 
-    if (wins == RankLog_bss_805D2F40.wins) {
+    if (wins == g_playerDataAtRaceStart.wins) {
         return 0;
     }
     for (i = 17; i >= 0; i--) {
@@ -173,13 +173,13 @@ unsigned char TitleCheck_NewClearedCountStep(void)
     if (g_ccClass == 1) {
         int cur = PlayerData_GetStreak(&g_playerData);
 
-        if (cur != PlayerData_GetStreak(&RankLog_bss_805D2F40) && (signed char)cur > 0 && cur <= 16) {
+        if (cur != PlayerData_GetStreak(&g_playerDataAtRaceStart) && (signed char)cur > 0 && cur <= 16) {
             SetTitle(cur + 0x1B, 0);
             return 1;
         }
         return 0;
     } else {
-        unsigned char *a = (unsigned char *)&RankLog_bss_805D2F40;
+        unsigned char *a = (unsigned char *)&g_playerDataAtRaceStart;
         unsigned char *b = (unsigned char *)&g_playerData;
         int na = 0;
         int nb = 0;
@@ -266,7 +266,7 @@ unsigned char TitleCheck_UndefeatedStreak15(void)
     return 0;
 }
 
-unsigned char fn_800A8438(void)
+unsigned char TitleCheck_ResultRightAfterJump(void)
 {
     if (g_airStateFrames >= 0 && g_airStateFrames < 60) {
         if (g_raceResult > 0) {
@@ -550,7 +550,7 @@ unsigned char TitleCheck_FirstPlayToday_TA(void)
 
 unsigned char TitleCheck_FirstResult(void)
 {
-    if (RankLog_bss_805D2F40.wins + RankLog_bss_805D2F40.losses == 0 && g_playerData.wins + g_playerData.losses > 0) {
+    if (g_playerDataAtRaceStart.wins + g_playerDataAtRaceStart.losses == 0 && g_playerData.wins + g_playerData.losses > 0) {
         SetTitle((g_ccClass == 2 ? 1 : 0) + 0x6E, 0);
         return 1;
     }
@@ -611,7 +611,7 @@ unsigned char TitleCheck_NewClearedRecord_Race(void)
             if (PlayerData_HasReachedRound(pd, mode, j, 3) == 1) {
                 cur++;
             }
-            if (PlayerData_HasReachedRound(&RankLog_bss_805D2F40, mode, j, 3) == 1) {
+            if (PlayerData_HasReachedRound(&g_playerDataAtRaceStart, mode, j, 3) == 1) {
                 prev++;
             }
         }
@@ -627,7 +627,7 @@ unsigned char TitleCheck_NewClearedRecord_Race(void)
             if (PlayerData_HasReachedRound(pd, mode, j, 7) == 1) {
                 cur++;
             }
-            if (PlayerData_HasReachedRound(&RankLog_bss_805D2F40, mode, j, 7) == 1) {
+            if (PlayerData_HasReachedRound(&g_playerDataAtRaceStart, mode, j, 7) == 1) {
                 prev++;
             }
         }
@@ -643,7 +643,7 @@ unsigned char TitleCheck_NewClearedRecord_Race(void)
             if (PlayerData_IsCupCleared150(pd, j, mode) == 1) {
                 cur++;
             }
-            if (PlayerData_IsCupCleared150(&RankLog_bss_805D2F40, j, mode) == 1) {
+            if (PlayerData_IsCupCleared150(&g_playerDataAtRaceStart, j, mode) == 1) {
                 prev++;
             }
         }
@@ -662,7 +662,7 @@ unsigned char TitleCheck_NewClearedRecord_Race(void)
                 if (PlayerData_HasReachedRound(pd, i, courses[j], 3) == 1) {
                     cur = 1;
                 }
-                if (PlayerData_HasReachedRound(&RankLog_bss_805D2F40, i, courses[j], 3) == 1) {
+                if (PlayerData_HasReachedRound(&g_playerDataAtRaceStart, i, courses[j], 3) == 1) {
                     prev = 1;
                 }
                 if (cur != prev && cur >= 1) {
@@ -682,7 +682,7 @@ unsigned char TitleCheck_NewClearedRecord_Race(void)
                 if (PlayerData_HasReachedRound(pd, i, courses[j], 7) == 1) {
                     cur = 1;
                 }
-                if (PlayerData_HasReachedRound(&RankLog_bss_805D2F40, i, courses[j], 7) == 1) {
+                if (PlayerData_HasReachedRound(&g_playerDataAtRaceStart, i, courses[j], 7) == 1) {
                     prev = 1;
                 }
                 if (cur != prev && cur >= 1) {
@@ -698,7 +698,7 @@ unsigned char TitleCheck_NewClearedRecord_Race(void)
         if (PlayerData_IsCupCleared150(pd, courses[j], 0) == 1) {
             cur = 1;
         }
-        if (PlayerData_IsCupCleared150(&RankLog_bss_805D2F40, courses[j], 0) == 1) {
+        if (PlayerData_IsCupCleared150(&g_playerDataAtRaceStart, courses[j], 0) == 1) {
             prev = 1;
         }
         if (cur != prev && cur >= 1) {
@@ -712,7 +712,7 @@ unsigned char TitleCheck_NewClearedRecord_Race(void)
         if (PlayerData_IsCupCleared150(pd, courses[j], 1) == 1) {
             cur = 1;
         }
-        if (PlayerData_IsCupCleared150(&RankLog_bss_805D2F40, courses[j], 1) == 1) {
+        if (PlayerData_IsCupCleared150(&g_playerDataAtRaceStart, courses[j], 1) == 1) {
             prev = 1;
         }
         if (cur != prev && cur >= 1) {

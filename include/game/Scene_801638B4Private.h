@@ -47,7 +47,7 @@ extern "C" {
 extern const float lbl_806D88F0;
 extern const char lbl_80369C94[], lbl_80369CCC[];
 extern DeleteObject162 *g_itemBoxManager;
-extern DeleteObject162 *lbl_806D109C;
+extern DeleteObject162 *g_screenEffect;
 extern DeleteObject162 *g_courseData[2];
 void DebugPrintf(const char *, ...);
 void MemoryManager_Free(void *);

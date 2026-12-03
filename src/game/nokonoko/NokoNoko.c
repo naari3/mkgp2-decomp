@@ -13,7 +13,7 @@ extern NokoNoko *g_nokonokoHead;
 
 extern const Quad NokoNoko_Update_rodata_80377664;
 extern const Quad NokoNoko_Update_rodata_80377694;
-extern NokoKind *NokoNoko_data_80495D28[];
+extern NokoKind *g_nokoNokoKindTables[];
 extern Vec g_nokonokoHitPos;
 extern const float NokoNoko_data_806CFBD8;
 extern float g_nokonokoHitRadius;
@@ -99,15 +99,15 @@ void NokoNoko_Update(NokoNoko *self) {
             if (self->kindIndex < 0) {
                 self->kindIndex = 0;
             }
-            if (NokoNoko_data_80495D28[self->kindTable][self->kindIndex].state == -1) {
+            if (g_nokoNokoKindTables[self->kindTable][self->kindIndex].state == -1) {
                 self->kindIndex = 0;
             }
-            NokoNoko_SetModel(self, NokoNoko_data_80495D28[self->kindTable][self->kindIndex].model);
-            self->state = NokoNoko_data_80495D28[self->kindTable][self->kindIndex].state;
-            self->model = NokoNoko_data_80495D28[self->kindTable][self->kindIndex].model;
-            self->timer = NokoNoko_data_80495D28[self->kindTable][self->kindIndex].timer;
-            self->speed = NokoNoko_data_80495D28[self->kindTable][self->kindIndex].speed;
-            self->radius = NokoNoko_data_80495D28[self->kindTable][self->kindIndex].radius;
+            NokoNoko_SetModel(self, g_nokoNokoKindTables[self->kindTable][self->kindIndex].model);
+            self->state = g_nokoNokoKindTables[self->kindTable][self->kindIndex].state;
+            self->model = g_nokoNokoKindTables[self->kindTable][self->kindIndex].model;
+            self->timer = g_nokoNokoKindTables[self->kindTable][self->kindIndex].timer;
+            self->speed = g_nokoNokoKindTables[self->kindTable][self->kindIndex].speed;
+            self->radius = g_nokoNokoKindTables[self->kindTable][self->kindIndex].radius;
         }
         if (self->speed > lbl_806D9324) {
             for (n = g_nokonokoHead; n != 0; n = n->next) {
@@ -241,11 +241,11 @@ NokoNoko *NokoNoko_InitEntity(NokoNoko *self, Vec *pos) {
         self->kindTable = lbl_806D9350 * r;
     }
     self->kindIndex = 0;
-    self->state = NokoNoko_data_80495D28[self->kindTable][self->kindIndex].state;
-    self->model = NokoNoko_data_80495D28[self->kindTable][self->kindIndex].model;
-    self->timer = NokoNoko_data_80495D28[self->kindTable][self->kindIndex].timer;
-    self->speed = NokoNoko_data_80495D28[self->kindTable][self->kindIndex].speed;
-    self->radius = NokoNoko_data_80495D28[self->kindTable][self->kindIndex].radius;
+    self->state = g_nokoNokoKindTables[self->kindTable][self->kindIndex].state;
+    self->model = g_nokoNokoKindTables[self->kindTable][self->kindIndex].model;
+    self->timer = g_nokoNokoKindTables[self->kindTable][self->kindIndex].timer;
+    self->speed = g_nokoNokoKindTables[self->kindTable][self->kindIndex].speed;
+    self->radius = g_nokoNokoKindTables[self->kindTable][self->kindIndex].radius;
     self->frame = lbl_806D9324;
     for (i = 0; i < 21; i++) {
         Vec3_Subtract(NokoNoko_InitEntity_rodata_80377450, &self->pos, &d);
