@@ -92,7 +92,7 @@ typedef struct TexWrap {
 } TexWrap;
 
 
-SpawnRow NokoNoko_Init_data_80495C28[16] = {
+SpawnRow g_nokoNokoSpawnTable[16] = {
     { -9.913177f, 0.0f, 1027.423f, 1 },
     { -6.332718f, 0.0f, -660.8345f, 1 },
     { -2.063799f, 0.0f, -892.5297f, 1 },

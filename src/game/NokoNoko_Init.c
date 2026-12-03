@@ -16,7 +16,7 @@ extern NokoEntity *g_nokonokoHead;
 extern clNormal3D *g_nokonokoModels[];
 extern Vec3 g_nokonokoHitPos;
 extern const char *NokoNoko_Init_data_80495D34[];
-extern SpawnRow NokoNoko_Init_data_80495C28[];
+extern SpawnRow g_nokoNokoSpawnTable[];
 extern float NokoNoko_data_806CFBD8, g_nokonokoHitRadius;
 extern int g_nokonokoRandIndex;
 extern const float lbl_806D9324, lbl_806D931C, lbl_806D9354;
@@ -67,7 +67,7 @@ extern "C" void NokoNoko_Init(float value) {
     clNormal3D_SetScale(g_nokonokoModels[3], lbl_806D9324, 0, lbl_806D931C, lbl_806D9324, lbl_806D9324);
     Object_SetJObjScaleXYZ(g_nokonokoModels[3], lbl_806D9354, lbl_806D9354, lbl_806D9354);
     NokoEntity *tail = 0;
-    for (SpawnRow *row = NokoNoko_Init_data_80495C28; !IsSpawnTableTerminator(row); ++row) {
+    for (SpawnRow *row = g_nokoNokoSpawnTable; !IsSpawnTableTerminator(row); ++row) {
         Vec3 pos;
         pos.x = row->x;
         pos.y = row->y;

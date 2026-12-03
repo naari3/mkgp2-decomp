@@ -8,7 +8,7 @@ extern int g_roundIndex;
 #include "game/types/DistanceBonusEntry.h"
 
 extern int AI_CalcDistanceSpeedBonus_data_806CFF08;
-extern DistanceBonusEntry AI_CalcDistanceSpeedBonus_data_804E3184[];
+extern DistanceBonusEntry g_aiDistanceBonusTable[];
 extern const float FLOAT_defaultBonus;
 
 static inline unsigned char KartCond_Matches(KartCond c, int kart) {
@@ -34,8 +34,8 @@ float AI_CalcDistanceSpeedBonus(int kart, int row, int col) {
     int i;
 
     for (i = 0; i < AI_CalcDistanceSpeedBonus_data_806CFF08; i++) {
-        if (KartCond_Matches(AI_CalcDistanceSpeedBonus_data_804E3184[i].cond, kart)) {
-            return AI_CalcDistanceSpeedBonus_data_804E3184[i].bonus[row][col];
+        if (KartCond_Matches(g_aiDistanceBonusTable[i].cond, kart)) {
+            return g_aiDistanceBonusTable[i].bonus[row][col];
         }
     }
     return FLOAT_defaultBonus;

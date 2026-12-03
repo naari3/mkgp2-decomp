@@ -14,7 +14,7 @@ extern char data_804EF1F0_data_806D0A20[];
 extern char __RTTI__12clTitleDisp2[];
 
 
-GlyphInfo TitleNameHud_nm1_data_804EF1F0[739] = {
+GlyphInfo g_titleNameGlyphs[739] = {
     { { 32, 7885 }, 9189, 10497 },
     { { 98895, 7887 }, 9191, 10499 },
     { { 164432, 7889 }, 9193, 10501 },
