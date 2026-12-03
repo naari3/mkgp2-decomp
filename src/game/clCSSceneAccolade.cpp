@@ -264,19 +264,7 @@ struct ObjPair {
     }
 };
 
-struct ResultFader {
-    char pad0[0xC];
-    float x;
-    float y;
-    char pad14[0xC];
-    float alpha;
-    char pad24[0xC];
-    ResultFader(int id, int a, int b);
-    void SetPos(float px, float py) {
-        x = px;
-        y = py;
-    }
-};
+#include "game/types/Sprite.h"
 
 #include "game/types/Pad14F.h"
 
@@ -620,7 +608,7 @@ public:
     /* 0x059 */ unsigned char pad_059[0x3];
     /* 0x05C */ float titleFade;
     float portraitAlpha;
-    /* 0x064 */ struct ResultFader *itemFader;
+    /* 0x064 */ Sprite *itemFader;      /* the item name sprite */
     /* 0x068 */ struct ObjTrio *itemTrio;
     /* 0x06C */ struct ObjPair *pumpPair;
     /* 0x070 */ unsigned char titleChanged;
@@ -874,10 +862,10 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     itemFader = 0;
     if (item != 0) {
         if (playerActive == 1) {
-            itemFader = new ResultFader(0x40, 1, 0);
+            itemFader = new Sprite(0x40, 1, 0);
             itemFader->SetPos(113.0f, 374.0f);
         } else {
-            itemFader = new ResultFader(0x41, 1, 0);
+            itemFader = new Sprite(0x41, 1, 0);
             itemFader->SetPos(320.0f, 373.0f);
         }
         itemFader->alpha = 0.0f;
