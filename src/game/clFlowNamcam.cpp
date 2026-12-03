@@ -19,7 +19,7 @@
  *     inline, `this` takes r31; through the inlined helper the target's
  *     player=r31 / self=r30 coloring comes out. auto_inline is switched off
  *     around Confirm so Update keeps its bl.
- *   - Update: the NamCam capture pump is an inline NamCam member, which puts
+ *   - Update: the NamCam capture pump is an inline NamCamCapture member, which puts
  *     the namcam pointer in r30 as in the target.
  */
 #include "game/singleton.h"
@@ -127,50 +127,7 @@ void SpriteAnim_SetFlag(Sprite *spr, int);
 void SpriteAnim_Draw(Sprite *spr);
 }
 
-/* NamCam capture buffer (0x4B000 bytes) and its live/ready flags. */
-struct NamCam {
-    u8 active; /* 0x00 */
-    u8 ready;  /* 0x01 */
-    void *tex; /* 0x04 */
-
-    NamCam() { active = 0; ready = 0; tex = 0; tex = AllocArray(0x4b000); }
-    ~NamCam() {
-        MemoryManager_Free(tex);
-        if (GetVBlankFlag()) {
-            if (GetVBlankFlag() && active) {
-                active = 0;
-                NamCam_End();
-            }
-            tex = 0;
-        }
-    }
-    void Start() {
-        if (GetVBlankFlag()) {
-            if (active == 1) {
-                if (GetVBlankFlag() && active) {
-                    active = 0;
-                    NamCam_End();
-                }
-            }
-            active = 1;
-            ready = 0;
-            NamCam_Init();
-        }
-    }
-    void Pump() {
-        int out[3]; /* THPDecGetInfo writes a 12-byte descriptor. */
-        void *handle;
-
-        if (GetVBlankFlag() != 0) {
-            if (active != 0) {
-                if (NamCam_GetImageHandle(&handle, 0) == 1) {
-                    NamCam_LoadImage(handle, tex, &out);
-                    ready = 1;
-                }
-            }
-        }
-    }
-};
+#include "game/types/NamCamCapture.h"
 
 #include "game/types/clInputInterface.h"
 
@@ -207,7 +164,7 @@ public:
     /* 0x50 */ Sprite *icons[0xB];
     /* 0x7C */ Sprite *labels[0xB];
     /* 0xA8 */ Sprite *prompt;
-    /* 0xAC */ NamCam *namcam;
+    /* 0xAC */ NamCamCapture *namcam;
 
     clFlowNamcam();
     int Confirm();
@@ -269,7 +226,7 @@ clFlowNamcam::clFlowNamcam() {
     slots[0]=new Sprite(0x60, 0, lbl_806D9C20, lbl_806D9C64);
     slots[1]=new Sprite(0x61, 0, lbl_806D9C20, lbl_806D9C64);
     complete=0; captured=0; slot=0; selection=0; counter=0; cursorL=0; cursorR=0; syncWait=0;
-    namcam=new NamCam;
+    namcam=new NamCamCapture;
     next=-1;
     namcam->Start();
     if(GetInput()) { InputState* input=GetInput(); input->enabled=1; input->held=0; input->edge=0; }

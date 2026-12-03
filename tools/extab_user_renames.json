@@ -252,14 +252,14 @@
     "mileageCharacter": "clFlowFigure_Init_data_8049ACB0",
     "mileageEntries": "lbl_8049ACE4",
     "__RTTI__13clFlowProcess": "MileageFlow_Init_data_806CFDD0",
-    "@243": "clFlowNamcam",
-    "@244": "MileageFlow_Init_data_8049AD34",
-    "@245": "lbl_8039B208",
-    "@285": "@etb_80013FE0",
-    "@326": "@etb_80014008",
-    "@416": "@etb_80014010",
-    "@442": "@etb_80014018",
-    "@544": "@etb_80014020"
+    "@240": "clFlowNamcam",
+    "@241": "MileageFlow_Init_data_8049AD34",
+    "@242": "lbl_8039B208",
+    "@282": "@etb_80013FE0",
+    "@323": "@etb_80014008",
+    "@413": "@etb_80014010",
+    "@440": "@etb_80014018",
+    "@543": "@etb_80014020"
   },
   "_comment": "Per-TU mapping of user-emitted extab/extabindex C symbol names to the anonymous local @etb_/@eti_ names dtk dol split writes into symbols.txt. Used by tools/postprocess_extab_user.py via llvm-objcopy --redefine-sym. Each TU's mapping must cover every manually emitted extab/extabindex symbol in source order; unlisted symbols pass through unchanged (and will trip dtk dol diff).",
   "src/game/bitread/TaPassword_Build.c": {
