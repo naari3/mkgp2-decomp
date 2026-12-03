@@ -41,14 +41,8 @@ struct HsdObj {
     unsigned short ref;
 };
 
-struct InputPlayer {
-    virtual void slot08();
-    virtual void slot0c();
-    virtual float steering();
-    virtual void slot14();
-    virtual float accelerator();
-    virtual float brake();
-};
+#include "game/types/clInputInterface.h"
+typedef clInputInterface InputPlayer;
 #include "game/types/KartDriver.h"
 #include "game/types/VObj.h"
 struct Scene3D {
@@ -405,13 +399,13 @@ int clCGameYI::Update() {
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     if (g_raceEnded != 1) {
         input = InputMgr_GetPlayer(GetInputManager(), 0);
-        if (lbl_806D1290 == 0) accelerator = input->accelerator();
+        if (lbl_806D1290 == 0) accelerator = input->GetAccelerator();
         else accelerator = 0.8f;
-        brake = input->brake();
+        brake = input->GetBrake();
         int holding = 0;
         if (accelerator < 0.1f && brake < 0.1f && IsRaceStarted()) holding = 1;
         if (NokoNokoChallenge_HandleBrakeInput(this, holding) == 1) accelerator = 1.0f;
-        CarObject_ApplyInput(car, input->steering(), accelerator, brake, IsRaceStarted());
+        CarObject_ApplyInput(car, input->GetSteering(), accelerator, brake, IsRaceStarted());
         CarObject_FrameUpdate(car, 0);
         KartItem_UpdateShadowBillboardAndViewport(car, scene, 0);
     } else {

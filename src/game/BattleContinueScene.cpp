@@ -49,17 +49,8 @@ struct ChoicePanel {
 
 #include "game/types/SyncWaiter.h"
 
-struct InputPlayer {
-    virtual void v0();
-    virtual void v1();
-    virtual float v2();
-    virtual void v3();
-    virtual float StickRight();
-    virtual float StickLeft();
-    virtual unsigned char Pressed(int mask);
-    virtual unsigned char Held(int mask);
-    virtual unsigned int Released(int mask);
-};
+#include "game/types/clInputInterface.h"
+typedef clInputInterface InputPlayer;
 
 struct Panel {
     int kind;
@@ -449,7 +440,7 @@ void clRsContinueTaskBT::Update() {
         Select();
         break;
     case 3:
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->Released(0x2000)) {
+        if (InputMgr_GetPlayer(GetInputManager(), 0)->GetPressed(0x2000)) {
             SetPcbScratchFlag_806d11a4();
         }
         timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
