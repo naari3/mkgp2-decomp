@@ -5,7 +5,7 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-/* layout as declared in src/game/fn_8010376C.c */
+/* layout as declared in src/game/Item_Tick_KartPart.c */
 typedef struct ScaleKey {
     float t[12];
     float v[12];
