@@ -6,7 +6,7 @@
 #include "game/autodata.h"
 
 
-int lbl_804ECA50[5] = {
+int g_entryBTPeerAnimIds[5] = {
     6936, 6937, 6938, 6939, 7874
 };
 

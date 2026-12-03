@@ -1,4 +1,4 @@
-extern "C" { int lbl_8049BBE8[5] = {6936, 6937, 6938, 6939, 7874}; }
+extern "C" { int g_figurePeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874}; }
 /* Attract-mode flow constructor. */
 #include "game/os_time.h"
 
@@ -29,7 +29,7 @@ struct clFlowFigure : clFlowProcess {
 
 extern "C" {
 extern InputState *g_pInputState;
-extern int lbl_8049BBE8[];
+extern int g_figurePeerAnimIds[];
 extern const float lbl_806DA200;
 extern const float lbl_806DA210;
 extern const float lbl_806DA214;
@@ -73,7 +73,7 @@ extern int CountPeersWithRole(int role);
 extern float PcbSyncTable_GetMyValue(void);
 extern void FlowTimer_Set(float timeLeft);
 extern int AttractJoin_Poll(void *self);
-extern int lbl_8049BBE8[];
+extern int g_figurePeerAnimIds[];
 
 extern const float lbl_806DA234;
 extern void FlowTimer_Set(float level);
@@ -106,7 +106,7 @@ clFlowFigure::clFlowFigure() {
     InitRumbleController(1);
     SetRumbleOutput(0, 1);
     SetRumbleOutput(1, 1);
-    Sprite_SetAnimParam(sprites[1], 0x1B18, lbl_8049BBE8[peerCount]);
+    Sprite_SetAnimParam(sprites[1], 0x1B18, g_figurePeerAnimIds[peerCount]);
     if (input_state()) {
         InputState *input = input_state();
         input->enabled = 1;
@@ -127,7 +127,7 @@ clFlowFigure::~clFlowFigure() {
         DestroyRumbleController();
         ReleaseResource(0x1B4C);
         ReleaseResource(0x1E86);
-        Sprite_SetAnimParam(sprites[1], lbl_8049BBE8[peerCount], 0x1B18);
+        Sprite_SetAnimParam(sprites[1], g_figurePeerAnimIds[peerCount], 0x1B18);
         Sprite_Destroy(sprites[0], 1);
         Sprite_Destroy(sprites[1], 1);
         Sprite_Destroy(sprites[2], 1);
@@ -159,7 +159,7 @@ int clFlowFigure::Update() {
     peers = CountPeersWithRole(1);
     if (peerCount != peers) {
         if (sprites[1] != 0) {
-            Sprite_SetAnimParam(sprites[1], lbl_8049BBE8[peerCount], lbl_8049BBE8[peers]);
+            Sprite_SetAnimParam(sprites[1], g_figurePeerAnimIds[peerCount], g_figurePeerAnimIds[peers]);
         }
         peerCount = peers;
     }
