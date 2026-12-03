@@ -1,3 +1,5 @@
+/* Its tables leave Finish/Update/Draw pure (null slots). */
+#define CLYTASK_EMIT_VTABLES
 #include "game/FlowScene.h"
 #include "game/types/clMnTaskInterface.h"
 

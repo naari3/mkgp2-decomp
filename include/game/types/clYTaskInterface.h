@@ -3,8 +3,8 @@
 
 /*
  * The task interfaces (RTTI): clYTaskInterface and its two children
- * clCTaskInterface (race / result tasks) and clMnTaskInterface (menu tasks,
- * game/FlowScene.h). Slots: dtor, Finish, Update, Draw.
+ * clCTaskInterface (race / result tasks) and clMnTaskInterface (menu tasks).
+ * Slots: dtor, Finish, Update, Draw.
  *
  * clYTaskInterface and clCTaskInterface have an inline destructor and pure
  * slots; their tables (__vt__16clYTaskInterface, __vt__16clCTaskInterface)
@@ -68,6 +68,12 @@ struct clCTaskInterface : clYTaskInterface {
 #ifdef CLYTASK_CLASS_DELETE
     static void operator delete(void *p) { MemoryManager_TimedFree(p); }
 #endif
+};
+
+/* Menu tasks; ctor and the key destructor are in game/clMnTaskInterface.cpp. */
+struct clMnTaskInterface : clYTaskInterface {
+    clMnTaskInterface(int id);
+    virtual ~clMnTaskInterface();
 };
 
 #undef CLYTASK_SLOT

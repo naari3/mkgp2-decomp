@@ -1,3 +1,5 @@
+/* Its tables leave Finish/Update/Draw pure (null slots). */
+#define CLYTASK_EMIT_VTABLES
 #include "game/types/clMnYesNo.h"
 extern "C" {
 extern const int lbl_803C25A8[42]  = {

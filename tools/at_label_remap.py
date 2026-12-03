@@ -93,6 +93,7 @@ def snapshot(srcs: list[str]) -> int:
 def apply(srcs: list[str], write: bool) -> int:
     text = RENAMES.read_text()
     bad = 0
+    fresh = {}
     for src in srcs:
         snap = SNAP / (src.replace("/", "__") + ".json")
         if not snap.exists():
@@ -147,9 +148,14 @@ def apply(srcs: list[str], write: bool) -> int:
             continue
         print(f"{src}: {changed} keys renumbered")
         text = text[:start] + sec2 + text[end:]
+        fresh[snap] = new
     if write and not bad:
         json.loads(text)
         RENAMES.write_text(text)
+        # The json now uses the new numbers: re-base the snapshots so a
+        # second `apply` is a no-op instead of renumbering again.
+        for snap, places in fresh.items():
+            snap.write_text(json.dumps(places))
     return bad
 
 
