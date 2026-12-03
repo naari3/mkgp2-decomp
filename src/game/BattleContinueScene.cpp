@@ -88,7 +88,6 @@ void SpritePairOwner_Tick(SpritePairOwner *p);
 void SpritePairOwner_FadeIn(SpritePairOwner *p);
 void SpritePairOwner_FadeOut(SpritePairOwner *p);
 void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
-void fn_802321D4(clTimerDisp *wnd);
 void ChoicePanel_Choose(ChoicePanel *p, int a, int b);
 void ChoicePanel_Close(ChoicePanel *p);
 void ChoicePanel_dtor(ChoicePanel *p, int flag);
@@ -476,7 +475,7 @@ void clRsContinueTaskBT::Update() {
     case 9:
         ChoicePanel_Close(detail);
         SpritePairOwner_FadeOut(prompt.p);
-        fn_802321D4(ItemMsg_Get());
+        ItemMsg_Get()->Reset();
         ItemDisplay_Hide(ItemDisplay_GetOrCreate());
         state = 10;
         break;

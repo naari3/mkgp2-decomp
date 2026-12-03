@@ -30,14 +30,11 @@ struct LakituStart {
     LakituStart(const char *name, int slot, float x, float y, float z);
 };
 
-struct Scene3D {
-    unsigned char data[0x3084];
-    Scene3D(const char *modelName);
-};
+#include "game/types/clCamera.h"
 
 struct JyugemuFlag {
     unsigned char data[0xC];
-    JyugemuFlag(Scene3D *scene);
+    JyugemuFlag(clCamera *scene);
 };
 
 #include "game/types/JyugemuReverseFlag.h"
@@ -129,7 +126,7 @@ public:
     FinalLapBanner *lapBanner;
     EnvironmentMgr *environment;
     void *pad18;
-    Scene3D *scene;
+    clCamera *scene;
     void *pad20[2];
     RaceCamera *camera;
     RaceHud *hud;
@@ -242,13 +239,13 @@ float *CarObject_GetTransformMatrix(CarObject *car);
 void *CourseData_GetDefaultPathKey_Safe(void);
 void LakituStart_SetCountdownHoldFrames(LakituStart *lakitu, int frames);
 const char **GetKartModelNameEntry(int charId, int variant);
-void Scene3D_GetCameraPos(Scene3D *scene, float *x, float *y);
-void Scene3D_SetupProjection(Scene3D *scene, float x, float y);
+void Scene3D_GetCameraPos(clCamera *scene, float *x, float *y);
+void Scene3D_SetupProjection(clCamera *scene, float x, float y);
 float RaceScene_GetPerspFovyForCup(void);
-void CObj_UpdatePerspParam(Scene3D *scene, float fovy);
+void CObj_UpdatePerspParam(clCamera *scene, float fovy);
 unsigned char *GetKartSlotKartVariant(int slot);
 void ItemSelect_AddSlotItem(ItemSelect *sel, int item, int flag);
-void SetCourseScene3D(Scene3D *scene);
+void SetCourseScene3D(clCamera *scene);
 void CourseBgm_Load(void);
 void PreloadEffectResources(int set);
 int ItemSelect_GetSlotItemId(ItemSelect *sel, int slot);
@@ -388,10 +385,10 @@ extern unsigned int lbl_806DC1B8;
 
 void clDrawMan_Buckets_Reset(void *mgr);
 void TransparentDraw_SortAndDispatch(void);
-void CObj_DebugVizPathFlush(SceneCamera *cam);
+void CObj_DebugVizPathFlush(clCamera *scene);
 void SceneFog_Apply(void);
 void IsTimerModeEnabled(void);
-void Stub_NoOp_80030aec(SceneCamera *cam);
+void Stub_NoOp_80030aec(clCamera *scene);
 void Object_RenderJObjIfWithinRange(void *obj);
 void Jyugemu_Flag_Render(void *p);
 void Jyugemu_ReverseFlag_Render(void *p);
@@ -596,7 +593,7 @@ clGameSingle::clGameSingle()
     heap = HeapStats_DumpForTag(lbl_806D481C, heap);
     lakitu = new LakituStart("jyugemu_start.dat", g_playerKartSlot, lbl_806D47EC, lbl_806D47EC, lbl_806D47EC);
     LakituStart_SetCountdownHoldFrames(lakitu, 10000);
-    scene = new Scene3D(*GetKartModelNameEntry(GetKartSlotCharId(g_playerKartSlot), -1));
+    scene = new clCamera(*GetKartModelNameEntry(GetKartSlotCharId(g_playerKartSlot), -1));
     jyugemuFlag = new JyugemuFlag(scene);
     jyugemuReverse = new JyugemuReverseFlag(CarObject_GetRenderObj(g_carObjects[0]));
     lapBanner = new FinalLapBanner(CarObject_GetRenderObj(g_carObjects[0]));
@@ -786,7 +783,7 @@ clGameSingle::~clGameSingle()
         HitMessageOverlay_Destroy();
         ProcessSystemTick("citemsel tachometer hitface free!");
         fn_80254134(this->hud, 1);
-        delete (Deletable *)this->scene;
+        delete this->scene;
         LakituStart_Dtor(this->lakitu, 1);
         Jyugemu_Flag_Dtor(this->jyugemuFlag, 1);
         Jyugemu_ReverseFlag_Dtor(this->jyugemuReverse, 1);
@@ -1081,15 +1078,15 @@ void clGameSingle::Draw()
     if (g_rendererActivated != 1) {
         return;
     }
-    if (((SceneCamera *)this->scene)->Begin() == 1) {
+    if (this->scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(DrawMan());
         TransparentDraw_SortAndDispatch();
-        CObj_DebugVizPathFlush(((SceneCamera *)this->scene));
+        CObj_DebugVizPathFlush(this->scene);
         SceneFog_Apply();
         if (g_cupId == 0) {
             IsTimerModeEnabled();
         }
-        Stub_NoOp_80030aec(((SceneCamera *)this->scene));
+        Stub_NoOp_80030aec(this->scene);
         if (this->lakitu != 0) {
             Object_RenderJObjIfWithinRange(this->lakitu);
         }
@@ -1131,7 +1128,7 @@ void clGameSingle::Draw()
         TransitionEffect_RenderPass(Transition(), 2);
         TransitionEffect_RenderPass(Transition(), 4);
         TransitionEffect_RenderPass(Transition(), 6);
-        ((SceneCamera *)this->scene)->End();
+        this->scene->Render();
     }
     HudManager_DrawMasked(this->hud, lbl_806DC1B8);
     TransitionEffect_RenderPass(Transition(), 1);

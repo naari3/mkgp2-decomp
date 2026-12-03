@@ -228,6 +228,6 @@ extern "C" void clCSResultGP_Load(void) {
         }
     }
     clCSPartsGoal_Load();
-    fn_80143DB0();
+    clCSPartsResultRank_Preload();
 }
 

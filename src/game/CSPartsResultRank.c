@@ -3,7 +3,7 @@ C_REGION_BEGIN
 /*
  * 0x8014388C..0x80143F8C: clCSParts (the model-chain result part, its
  * forwarding virtuals and dtor) and clCSPartsResultRank, the rank badge on
- * the result screen. fn_80143DB0 preloads the resources the badge can use.
+ * the result screen. clCSPartsResultRank_Preload preloads the resources the badge can use.
  * Built with deferred inlining, so functions are emitted in reverse order,
  * and with -sym on: clCSParts's members are in the class body
  * (CSPARTS_MEMBERS) and go to CSParts.h's .text after this file's.
@@ -302,7 +302,7 @@ struct clCSPartsResultRank : clCSParts {
     virtual ~clCSPartsResultRank();
 };
 
-extern "C" void fn_80143DB0(void) {
+extern "C" void clCSPartsResultRank_Preload(void) {
     int n;
     int cup;
     int mode;

@@ -84,7 +84,7 @@ void clCamera::DebugFlush() {
     HSD_LObjSetupInit(cobj);
     Cull_BeginFrame(HSD_CObjGetViewingMtxPtr(cobj), projection);
 }
-int clCamera::Ready() {
+unsigned char clCamera::Ready() {
     if (archive == 0) return 0;
     return HSD_CObjSetCurrent(cobj) != 0;
 }
