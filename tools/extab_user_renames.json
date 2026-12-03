@@ -10446,7 +10446,7 @@
     "Draw__9clItemBoxFv": "clItemBox_Draw",
     "TransitionToDebris__9clItemBoxFfff": "clItemBox_TransitionToDebris",
     "__ct__8Normal3DFPvi": "__ct__10clNormal3DFPCci",
-    "__ct__9GXChannelFPvPvii": "GXChannel_Init",
+    "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
     "PopOut__9clItemBoxFv": "clItemBox_StepFn_PopOut",
     "Bobbing__9clItemBoxFv": "clItemBox_StepFn_Bobbing",
     "Debris__9clItemBoxFv": "clItemBox_Debris",
