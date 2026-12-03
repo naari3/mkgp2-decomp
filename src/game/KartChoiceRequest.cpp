@@ -88,7 +88,7 @@ void clFRnkDisp::Update() {
     float x, y;
     y = lbl_803DC318[this->choice][1];
     x = lbl_803DC318[this->choice][0] - value;
-    fn_8023B318((KartChoiceOwner *)this);
+    KartChoiceOwner_UpdateChoice((KartChoiceOwner *)this);
     if (this->state != 0) {
         value = this->fade.p->Value();
         y = this->y;
@@ -99,7 +99,7 @@ void clFRnkDisp::Update() {
         child->x = x;
         child->y = y;
         this->child->scale = this->scale.p->Value();
-        fn_8023BEF0(this->child);
+        ChoiceChild_Draw(this->child);
     }
     if (this->other) {
         ChoiceOther *other = this->other;

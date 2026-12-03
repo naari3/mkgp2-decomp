@@ -182,7 +182,7 @@ unsigned char ResourceSlot_Load(ResEntry *e, int id);
 extern void Alloc();
 extern void AllocArray();
 void MemoryManager_TimedFree(void *p);
-void fn_801F6494(void);
+void DisplayBuffers_Reset(void);
 extern unsigned char lbl_806D14FD;
 float LUT_Cosine(float);
 float LUT_Sine(float);
@@ -1126,7 +1126,7 @@ extern "C" void SpriteHandle_InitSystem(void) {
     lbl_806D1500 = new SpriteList(500);
     SpriteHandle_ResetAll();
     lbl_806D14FD = 0;
-    fn_801F6494();
+    DisplayBuffers_Reset();
 }
 #pragma use_lmw_stmw reset
 

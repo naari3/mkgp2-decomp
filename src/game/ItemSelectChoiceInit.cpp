@@ -11,7 +11,7 @@ static inline int ChoiceCharacter() {
     if (character >= 13) character = 0;
     return character;
 }
-extern "C" RefillChoice *fn_8023B1A8(RefillChoice *self) {
+extern "C" RefillChoice *RefillChoice_ctor(RefillChoice *self) {
     self->phase = 0;
     self->timer = 0;
     self->row = 0;

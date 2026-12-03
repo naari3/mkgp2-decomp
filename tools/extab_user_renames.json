@@ -1419,7 +1419,7 @@
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
     "__ct__15ItemSelectStateFv": "ItemSelectState_Init",
     "__ct__13ItemGridStateFv": "ItemGridState_Init",
-    "__ct__8IconPackFv": "fn_8023B1A8",
+    "__ct__8IconPackFv": "RefillChoice_ctor",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
     "__nw__FUl": "Alloc",
@@ -4480,7 +4480,7 @@
     "__RTTI__8clCamera": "data_8048FE08_data_806CF878",
     "__RTTI__18clItemBoxResponder": "data_8048FE08_data_806CF880"
   },
-  "src/game/fn_80157DE0.cpp": {
+  "src/game/LList_Insert.cpp": {
     "__ct__4LBufFRC4LBuf": "LBuf_ctor",
     "__dt__6LGuardFv": "dtor_80157EC0"
   },
