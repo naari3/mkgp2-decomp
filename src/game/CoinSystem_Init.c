@@ -5,10 +5,8 @@ C_REGION_BEGIN
 /* --- owned .rodata 0x8035C240..0x8035C678 (tools/own_data.py) --- */
 extern const char CoinSystem_Init_rodata_8035C240[1080] = { 63, -128, 0, 0, 63, 51, 51, 51, 63, 102, 102, 102, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -90, -86, -85, 68, 122, 0, 0, 66, -90, -86, -85, 68, -6, 0, 0, 66, -90, -86, -85, 69, 59, -128, 0, 66, -90, -86, -85, 69, 122, 0, 0, 66, -90, -86, -85, 69, -100, 64, 0, 66, -90, -86, -85, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -90, -86, -85, 68, 122, 0, 0, 66, -90, -86, -85, 68, -6, 0, 0, 66, -90, -86, -85, 69, 59, -128, 0, 66, -90, -86, -85, 69, 122, 0, 0, 66, -90, -86, -85, 69, -100, 64, 0, 66, -90, -86, -85, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -90, -86, -85, 68, 122, 0, 0, 66, -90, -86, -85, 68, -6, 0, 0, 66, -90, -86, -85, 69, 59, -128, 0, 66, -90, -86, -85, 69, 122, 0, 0, 66, -90, -86, -85, 69, -100, 64, 0, 66, -90, -86, -85, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -90, -86, -85, 68, 122, 0, 0, 66, -90, -86, -85, 68, -6, 0, 0, 66, -90, -86, -85, 69, 59, -128, 0, 66, -90, -86, -85, 69, 122, 0, 0, 66, -90, -86, -85, 69, -100, 64, 0, 66, -90, -86, -85, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -90, -86, -85, 68, 122, 0, 0, 66, -90, -86, -85, 68, -6, 0, 0, 66, -90, -86, -85, 69, 59, -128, 0, 66, -90, -86, -85, 69, 122, 0, 0, 66, -90, -86, -85, 69, -100, 64, 0, 66, -90, -86, -85, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -90, -86, -85, 68, 122, 0, 0, 66, -90, -86, -85, 68, -6, 0, 0, 66, -90, -86, -85, 69, 59, -128, 0, 66, -90, -86, -85, 69, 122, 0, 0, 66, -90, -86, -85, 69, -100, 64, 0, 66, -90, -86, -85, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 105, 116, 101, 109, 95, 99, 111, 105, 110, 46, 100, 97, 116, 0, 0, 0, 109, 97, 114, 105, 111, 95, 99, 111, 105, 110, 46, 100, 97, 116, 0, 0, 107, 95, 107, 105, 114, 97, 49, 51, 46, 100, 97, 116, 0, 0, 0, 0 };
 /* CoinSystem_Init (0x8013A778): C++ with compiler-emitted exception data
- * (-Cpp_exceptions on). The three CoinNormal models are `new`ed, so the
- * extab carries the operator delete cleanups. TU renames (see
- * tools/extab_user_renames.json): CoinNormal ctor -> clNormal3D_Construct,
- * CoinNormal dtor -> Object_DtorWithGXSync.
+ * (-Cpp_exceptions on). The three clNormal3D models are `new`ed, so the
+ * extab carries the operator delete cleanups.
  * The row fill walks rows by byte offset alongside the spawn cursor; the
  * cursor is seeded before the for statement, and its declaration order
  * (i, offset, cursor) and increment order fix the register assignment.
@@ -18,11 +16,7 @@ C_REGION_END
 #pragma cplusplus on
 void *operator new(size_t);
 void operator delete(void *);
-struct CoinNormal {
-    unsigned char opaque[0x5c];
-    CoinNormal(const char *, int);
-    ~CoinNormal();
-};
+#include "game/types/clNormal3D.h"
 struct CoinSpawn { float x, y, z; unsigned int flags; };
 struct CoinColumn { float first; unsigned char rest[12]; };
 struct CoinRow {
@@ -38,7 +32,7 @@ struct CoinRow {
 };
 #include "game/types/RoundResult.h"
 extern "C" {
-extern CoinNormal *g_itemCoinModel, *g_marioCoinModel, *g_coinSparkleModel;
+extern clNormal3D *g_itemCoinModel, *g_marioCoinModel, *g_coinSparkleModel;
 extern CoinRow *g_coinRows;
 extern int g_coinRowCount, g_coinSparkDelay, g_coinSparkAngleIdx, g_coinSparkYIdx;
 extern unsigned char lbl_806D1548[8];
@@ -50,8 +44,8 @@ CoinSpawn *GetCoinSpawnTable(void);
 unsigned char IsSpawnTableTerminator(const CoinSpawn *);
 void MemoryManager_Free(void *);
 void *AllocArray(unsigned long);
-void clNormal3D_SetFlags(CoinNormal *, unsigned int, void *);
-void *Archive_GetRootJObj(CoinNormal *);
+void clNormal3D_SetFlags(clNormal3D *, unsigned int, void *);
+void *Archive_GetRootJObj(clNormal3D *);
 void HSD_JObjSetFlags(void *, unsigned int);
 void RankLog_UpdateTechnicalFlag(void *, int);
 unsigned char Terrain_GetGroundHeight(float *, float *, float *, unsigned int *);
@@ -108,9 +102,9 @@ extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
     lbl_806D1548[0] = 0;
     g_coinsCollectedBySlot[0] = 0; g_coinsCollectedBySlot[1] = 0;
     g_coinsCollectedBySlot[2] = 0; g_coinsCollectedBySlot[3] = 0;
-    g_itemCoinModel = new CoinNormal(assets + 0x408, 1);
-    g_marioCoinModel = new CoinNormal(assets + 0x418, 1);
-    g_coinSparkleModel = new CoinNormal(assets + 0x428, 1);
+    g_itemCoinModel = new clNormal3D(assets + 0x408, 1);
+    g_marioCoinModel = new clNormal3D(assets + 0x418, 1);
+    g_coinSparkleModel = new clNormal3D(assets + 0x428, 1);
     if (!g_itemCoinModel || !g_marioCoinModel || !g_coinSparkleModel) goto fail;
     clNormal3D_SetFlags(g_itemCoinModel, 0x40000000, 0);
     clNormal3D_SetFlags(g_marioCoinModel, 0x40000000, 0);
