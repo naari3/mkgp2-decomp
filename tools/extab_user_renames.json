@@ -368,14 +368,6 @@
     "@21": "@etb_80005860",
     "@22": "@eti_8001F4C0"
   },
-  "src/game/LookupSin.c": {
-    "extab_LookupSin": "@etb_80011C20",
-    "extabindex_LookupSin": "@eti_80026CC0"
-  },
-  "src/game/LookupCos.c": {
-    "extab_LookupCos": "@etb_80011C18",
-    "extabindex_LookupCos": "@eti_80026CB4"
-  },
   "src/game/LUT_Trig.c": {
     "@12": "@etb_800080A0"
   },
@@ -739,10 +731,10 @@
     "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
     "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj"
   },
-  "src/game/mobjclass/TObjTranslate.cpp": {
+  "src/game/miyazakishare/DListUtil.c": {
     "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj"
   },
-  "src/game/mobjclass/AdjustColorMObj.cpp": {
+  "src/game/miyazakishare/DebugDrawMObj.c": {
     "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
     "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj"
   },

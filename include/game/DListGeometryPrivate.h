@@ -8,7 +8,8 @@ typedef struct DListJObjMatrix { char pad[0x44]; float mtx[3][4]; } DListJObjMat
 #include "game/types/DListVec.h"
 typedef struct DListFace { DListVec v[4]; int count; } DListFace;
 #include "game/types/DListVtxDesc.h"
-typedef struct DListAttrEntry { DListVtxDesc *desc; unsigned int offset; } DListAttrEntry;
+#include "game/types/VtxAttrEntry.h"
+typedef VtxAttrEntry DListAttrEntry;
 #include "game/types/DListPObj.h"
 
 extern DListAttrEntry g_dlistVtxAttrs[22];
@@ -19,9 +20,9 @@ extern void DList_SetupVtxLayout(DListVtxDesc *);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void __assert(const char *, int, const char *);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
-extern void PSMTXMultVec(float (*)[4], DListVec *, DListVec *);
+extern void PSMTXMultVec(float (*)[4], const DListVec *, DListVec *);
 
-static inline void ReadPosition(unsigned char *p, DListVec *out) {
+static inline void ReadPosition__Faces(unsigned char *p, DListVec *out) {
     int i;
     for (i = 0; i < 22; ++i) {
         if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr == 255) break;
@@ -39,7 +40,7 @@ static inline void ReadPosition(unsigned char *p, DListVec *out) {
     }
 }
 
-static inline unsigned char MatrixDirty(HSD_JObj *jobj) {
+static inline unsigned char MatrixDirty__Faces(HSD_JObj *jobj) {
     unsigned int flags;
     unsigned char dirty;
     if (!jobj) __assert(lbl_806D9280, 0x25d, lbl_806D9288);
@@ -48,19 +49,19 @@ static inline unsigned char MatrixDirty(HSD_JObj *jobj) {
     if (!(flags & 0x800000) && (flags & 0x40)) dirty = 1;
     return dirty;
 }
-static inline void SetupMatrix(HSD_JObj *jobj) {
+static inline void SetupMatrix__Faces(HSD_JObj *jobj) {
     if (jobj) {
-        if (MatrixDirty(jobj)) HSD_JObjSetupMatrixSub(jobj);
+        if (MatrixDirty__Faces(jobj)) HSD_JObjSetupMatrixSub(jobj);
     }
 }
 static inline float (*GetMatrix(HSD_JObj *jobj))[4] {
     if (!jobj) __assert(lbl_806D9280, 0x47c, lbl_806D9288);
-    SetupMatrix(jobj);
+    SetupMatrix__Faces(jobj);
     /* The canonical partial HSD_JObj header leaves the matrix opaque. */
     return ((DListJObjMatrix *)jobj)->mtx;
 }
 
-static inline unsigned int CmdSize(unsigned char *p) {
+static inline unsigned int CmdSize__Faces(unsigned char *p) {
     switch (*p) {
     case 0x00:
         return 1;
