@@ -252,20 +252,7 @@ public:
     CharaNormal(const char*, int);
 };
 #include "game/types/clCSOrgKartModel.h"
-class CharaSprite {
-public:
-    int x00;
-    int layer;
-    unsigned char pad08[4];
-    float x, y;
-    float sx, sy;
-    unsigned char pad1C[4];
-    float alpha;
-    unsigned char pad24[0xC];
-    void SetPos(float px, float py) { x = px; y = py; }
-    CharaSprite(int, unsigned char, int);
-    CharaSprite(int id, int flag, float x, float y, float sx, float sy, float t, float a);
-};
+#include "game/types/Sprite.h"
 struct CharaInput { unsigned char pad[0x14]; int delta; };
 struct CharaJoint {
     unsigned char pad[0x14]; unsigned int flags;
@@ -287,11 +274,11 @@ public:
     unsigned char pending;          /* 0x00C */
     unsigned char padD[3];
     int frame;                      /* 0x010 */
-    CharaSprite* sprites[13];       /* 0x014 */
-    CharaSprite* leftArrow;         /* 0x048 */
-    CharaSprite* rightArrow;        /* 0x04C */
-    CharaSprite* stats[3];          /* 0x050 */
-    CharaSprite* header;            /* 0x05C */
+    Sprite* sprites[13];       /* 0x014 */
+    Sprite* leftArrow;         /* 0x048 */
+    Sprite* rightArrow;        /* 0x04C */
+    Sprite* stats[3];          /* 0x050 */
+    Sprite* header;            /* 0x05C */
     int result;                     /* 0x060 */
     unsigned char complete;         /* 0x064 */
     unsigned char display;          /* 0x065 */
@@ -331,12 +318,12 @@ void PSMTXRotRad(CharaMatrix*, int, float);
 void PSMTXTrans(CharaMatrix*, float, float, float);
 void PSMTXIdentity(CharaMatrix*);
 void PSMTXConcat(CharaMatrix*, CharaMatrix*, CharaMatrix*);
-int Sprite_AdvanceAnim(CharaSprite*, float);
-int SpriteAnim_SetFlag(CharaSprite*, unsigned char);
+int Sprite_AdvanceAnim(Sprite*, float);
+int SpriteAnim_SetFlag(Sprite*, unsigned char);
 void SetRumbleOutput(unsigned int, unsigned char);
 int FlowCaption_SetValue(int);
 void PlaySelectChangeSE();
-int SpriteAnim_IsPlaying2(CharaSprite*);
+int SpriteAnim_IsPlaying2(Sprite*);
 int FlowGuide_Close();
 int FlowCaption_Decide(int);
 int FlowCaption_Close(int);
@@ -442,10 +429,10 @@ clFlowChara::clFlowChara() {
     timeLeft = FLOAT_INIT_Z_DEPTH;
     complete = 0;
     display = 0;
-    leftArrow = new CharaSprite(0x9c, 1, FLOAT_ARROW_LEFT_X, FLOAT_ARROW_Y,
+    leftArrow = new Sprite(0x9c, 1, FLOAT_ARROW_LEFT_X, FLOAT_ARROW_Y,
                          FLOAT_ARROW_LEFT_SCALE_X, FLOAT_ARROW_SCALE,
                          FLOAT_SPRITE_INIT_TIME, FLOAT_FULL_ALPHA);
-    rightArrow = new CharaSprite(0x9c, 1, FLOAT_ARROW_RIGHT_X, FLOAT_ARROW_Y,
+    rightArrow = new Sprite(0x9c, 1, FLOAT_ARROW_RIGHT_X, FLOAT_ARROW_Y,
                          FLOAT_ARROW_SCALE, FLOAT_ARROW_SCALE,
                          FLOAT_SPRITE_INIT_TIME, FLOAT_FULL_ALPHA);
     stats[0] = 0;
@@ -460,7 +447,7 @@ clFlowChara::clFlowChara() {
         }
     }
     if (leftArrow != 0) {
-        CharaSprite *spr = leftArrow;
+        Sprite *spr = leftArrow;
         float x = g_tierCursorPosTable[selection][0];
         float y = g_tierCursorPosTable[selection][1];
 
@@ -469,7 +456,7 @@ clFlowChara::clFlowChara() {
         leftArrow->layer = 5;
     }
     if (rightArrow != 0) {
-        CharaSprite *spr = rightArrow;
+        Sprite *spr = rightArrow;
         float x = FLOAT_ARROW_RIGHT_OFFSET + g_tierCursorPosTable[selection][0];
         float y = g_tierCursorPosTable[selection][1];
 
@@ -639,7 +626,7 @@ int clFlowChara::Update()
             FlowCaption_Open(13, 0, soundCopy.ids[self->selection]);
         }
         if (self->frame == 22) {
-            self->header = new CharaSprite(0x16A, 1, 0);
+            self->header = new Sprite(0x16A, 1, 0);
             self->header->SetPos(lbl_806D9BA8, lbl_806D9BBC);
             g_flowHintFade = 1; g_flowHintVariant = 0;
         }
