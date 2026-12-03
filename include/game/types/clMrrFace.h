@@ -48,8 +48,8 @@ extern const float lbl_806DBE9C, lbl_806DBEA0, lbl_806DBEA4;
 extern int g_countdownPhase, g_gameMode, g_roundIndex, g_cupId;
 extern const float lbl_806DBE60, lbl_806DBE64;
 #include "game/types/tween_set_order.h"
-void Tween_Set(FlowFader *, int, float, float);
-float Tween_GetValue(FlowFader *);
+void Tween_Set(clCounterInterface *, int, float, float);
+float Tween_GetValue(clCounterInterface *);
 void ReleaseResource(int);
 int fn_8023DBEC(int);
 void *GetEnemyParam();

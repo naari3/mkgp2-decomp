@@ -15,6 +15,13 @@ lines (at most --budget compiles per file).  Without --write it only
 reports.  `force_active` is never touched (it acts at link time), and
 headers are not handled (a pragma there reaches every includer).
 
+`--ignore-extab` compares only the size of the exception tables, not their
+contents.  The
+linker rebuilds or drops some of them, so a pragma can change the object and
+not main.dol (found by lane 1, 2026-12-03).  This mode only proposes: the
+result is right when the full link still gives main.dol OK, and when it does
+not, put the files back one half at a time.
+
 Always finish with the full build: main.dol OK.
 """
 import argparse
@@ -36,6 +43,39 @@ DEFAULT_KINDS = ('exceptions,use_lmw_stmw,cplusplus,explicit_zero_data,auto_inli
                  'dont_inline,readonly_strings,opt_propagation,opt_common_subs,'
                  'opt_strength_reduction,opt_lifetimes,opt_dead_assignments,'
                  'opt_loop_invariants,scheduling,fp_contract,peephole,push,pop')
+
+
+IGNORE_EXTAB = False
+
+
+def without_extab(dump):
+    """The objdump text without the exception tables, their relocations and
+    symbols, without the sections the linker does not load (.comment,
+    .mwcats), and with compiler-numbered names (@123) made equal."""
+    out = []
+    skip = False
+    for line in dump.split(b'\n'):
+        if line.startswith((b'Contents of section ', b'RELOCATION RECORDS FOR [')):
+            skip = any(n in line for n in (b'extab', b'.comment', b'.mwcats'))
+        elif line.startswith((b'SYMBOL TABLE', b'Sections:')):
+            skip = False
+        m = re.match(rb'^\s+\d+ (extab\w*)\s+([0-9a-f]{8})', line)
+        if m:
+            # the tables keep their size: a unit that loses its records
+            # does not link to the same main.dol
+            out.append(b'size ' + m.group(1) + b' ' + m.group(2))
+            continue
+        if skip or b'extab' in line:
+            continue
+        out.append(re.sub(rb'@\d+', b'@', line))
+    # symbol and section tables: order and count change with the tables
+    sym = rb'^[0-9a-f]{8} [lgw ]'
+    body = [l for l in out if not re.match(sym + rb'|^\s+\d+ \.|^\s+CONTENTS|^\s+ALLOC', l)]
+    # the symbols still count (a function that stops being emitted or changes
+    # scope breaks the link), in any order and without the compiler's own
+    # numbered ones
+    symbols = sorted(l for l in out if re.match(sym, l) and b'@' not in l and b' df ' not in l)
+    return b'\n'.join(body + symbols)
 
 
 def compile_cmd(src):
@@ -66,6 +106,8 @@ def build(cmd, src, text, tmpdir):
         dump = subprocess.run([OBJDUMP, '-s', '-r', '-t', '-h', obj], capture_output=True).stdout
         os.remove(obj)
         dump = b'\n'.join(l for l in dump.split(b'\n') if b'file format' not in l)
+        if IGNORE_EXTAB:
+            dump = without_extab(dump)
         return hashlib.md5(dump).hexdigest()
     finally:
         os.remove(os.path.join(ROOT, tmpsrc))
@@ -122,8 +164,12 @@ def main():
     ap.add_argument('--jobs', type=int, default=4)
     ap.add_argument('--budget', type=int, default=40)
     ap.add_argument('--kinds', default=DEFAULT_KINDS)
+    ap.add_argument('--ignore-extab', action='store_true',
+                    help='compare everything but the exception tables; verify with a full link')
     ap.add_argument('src', nargs='+')
     a = ap.parse_args()
+    global IGNORE_EXTAB
+    IGNORE_EXTAB = a.ignore_extab
     kinds = a.kinds.split(',')
     with ThreadPoolExecutor(a.jobs) as ex:
         for src, new, msg in ex.map(lambda s: prune(s, kinds, a.budget), a.src):

@@ -66,7 +66,7 @@ extern void SpriteSlot_SetJointVisibilityByName(void *slot, void *names, int cou
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void SpriteSlot_TickAnim(void *slot);
 extern float Vec3_ToYaw(void *v);
-extern float fn_800D4174(Mtx44 m);
+extern float Mtx44_GetZAxisScale(Mtx44 m);
 extern unsigned int lbl_803324F0[];
 extern ItemObject *ItemObject_SpawnWithAlias(int kind, int alias);
 extern void SpriteSlot_Container_Free(void *self);
@@ -301,7 +301,7 @@ void fn_80119AB4(ItemObject *self, GabyouTripleWork *sub)
                     ITEM(sub, i)->sprite.alpha = 1.0f;
                     Mtx_TransposeToMtx44(m, ITEM(sub, i)->sprite.matrix);
                     ITEM(sub, i)->rotation.y = Mtx44_GetYawOfPosZ(m);
-                    ITEM(sub, i)->scale = fn_800D4174(m);
+                    ITEM(sub, i)->scale = Mtx44_GetZAxisScale(m);
                     Item_BendVelocityByGroundProbe(&ITEM(sub, i)->velocity, ITEM(sub, i)->position,
                                                    self->rotation.y, 5.0f, -0.5235987f);
                 }

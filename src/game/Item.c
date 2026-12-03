@@ -2238,13 +2238,13 @@ unsigned char pad0c9[0x100 - 0xC9];
 float field100;
 } GabyouSprite;
 extern GabyouSprite *ItemObject_AllocFromPool(void (*update)(void));
-extern void fn_800D748C(void);
+extern void ItemObject_NullTick(void);
 extern void SpriteSlot_InitNonLoop(void *slot, int model);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float t);
 GabyouSprite *ItemObject_AllocGabyou(void)
 {
-GabyouSprite *e = ItemObject_AllocFromPool(fn_800D748C);
+GabyouSprite *e = ItemObject_AllocFromPool(ItemObject_NullTick);
 if (e != 0) {
 SpriteSlot_InitNonLoop(&e->slotMode, 0x9C);
 e->slotMode = 4;

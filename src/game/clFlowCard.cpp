@@ -27,15 +27,18 @@ void operator delete(void *p) throw();
 
 #include "game/types/InputState.h"
 
+/* types/ResCtrl.h, spelled out here: KeyLabel_MakeResCtrl returns one by
+ * value, and the header's `int tail[4]` would make that copy go through
+ * __copy. Keep the fields in step with the header. */
 struct ResCtrl {
     int resId;
-    int field4, mode, pad_c;
+    int pad_4, mode, textMode;
     unsigned char flag;
-    float x, y, z, width, height, field28, scaleX, scaleY;
+    float x, y, z, width, height, rotation, scaleX, scaleY;
     unsigned int colors[4];
     bool flipX;
     bool flipY;
-    int t0, t1, t2, t3;
+    int tail0, tail1, tail2, tail3;
     ResCtrl();
     ~ResCtrl() {}
     void SetSize(float w, float h) {
@@ -57,20 +60,7 @@ struct ResCtrl {
 };
 
 /* 0x30-byte animated sprite (dtor Sprite_Destroy). */
-struct Sprite {
-    int x0;
-    int layer;
-    int x8;
-    float x;
-    float y;
-    float sx;
-    float sy;
-    char pad1C[4];
-    float alpha;
-    char pad24[0x30 - 0x24];
-    Sprite(int res, int a, int b);
-    ~Sprite();
-};
+#include "game/types/Sprite.h"
 
 /* 0x230-byte text sprite (ctor TexMgr_Init). */
 #if defined(__MWERKS__) || __cplusplus < 201103L
@@ -79,16 +69,7 @@ typedef std::auto_ptr<Sprite> OwnedSprite;
 typedef std::unique_ptr<Sprite> OwnedSprite;
 #endif
 
-struct TextSprite {
-    char pad000[0x18];
-    int visible;
-    char pad01C[4];
-    unsigned int color;
-    char pad024[0x22C - 0x24];
-    float spacing;
-    TextSprite();
-    ~TextSprite() {}
-};
+#include "game/types/TextManager.h"
 
 template <class T> struct Own {
     T *p;
@@ -131,7 +112,7 @@ struct ChoicePanel {
     int result;
     float ax, ay, bx, by;
     char pad2C[0x50 - 0x2C];
-    std::vector<TextSprite *> labels;
+    std::vector<TextManager *> labels;
     int x5C;
     Sprite *cursor;
     int x64;
@@ -371,10 +352,10 @@ struct clMenuNode {
                     sprite->alpha = tracks[0].value;
                 }
                 if (tracks[1].active == 1) {
-                    sprite->sx = tracks[1].value;
+                    sprite->scaleX = tracks[1].value;
                 }
                 if (tracks[2].active == 1) {
-                    sprite->sy = tracks[2].value;
+                    sprite->scaleY = tracks[2].value;
                 }
                 if (tracks[3].active == 1) {
                     sprite->x = tracks[3].value;
@@ -401,7 +382,7 @@ struct clMenuNode {
 
 /* A caption line: a fade node drawing one text sprite. */
 struct clStringNode : clMenuNode {
-    TextSprite text;
+    TextManager text;
     int layer;
     unsigned char r;
     unsigned char g;
@@ -410,7 +391,7 @@ struct clStringNode : clMenuNode {
     clStringNode(float x, float y, const char *s) {
         tracks[3].Set(x, x, lbl_806D9A34);
         tracks[4].Set(y, y, lbl_806D9A34);
-        text.visible = 1;
+        text.font = 1;
         TexMgr_SetAlign(&text, 1);
         TexMgr_SetTextureW(&text, s);
         TexMgr_ApplyAlign(&text);
@@ -421,7 +402,7 @@ struct clStringNode : clMenuNode {
         layer = 7;
     }
     void SetSpacing(int spacing) {
-        text.spacing = spacing;
+        text.advance = spacing;
         TexMgr_ApplyAlign(&text);
     }
     ~clStringNode();
@@ -441,10 +422,10 @@ typedef nsMenuUtil::clStringNode TextNode;
         rc.Show(lbl_806D9A2C, lbl_806D9A30, lbl_806D9A34);              \
         rc.SetColor(0xFF);                                              \
         SpriteHandle_DrawOnce(&rc, 6);                                            \
-        TextSprite t;                                                   \
+        TextManager t;                                                  \
         TexMgr_SetAlign(&t, 1);                                             \
-        t.visible = 1;                                                  \
-        t.spacing = lbl_806D9A38;                                       \
+        t.font = 1;                                                     \
+        t.advance = lbl_806D9A38;                                       \
         t.color = 0xFFFFFFFF;                                           \
         TexMgr_SetPos(&t, lbl_806D9A2C, lbl_806D9A30);                    \
         TexMgr_SetTexture(&t, GetTextureByIdAndLang(0x99, -1));         \
@@ -2600,8 +2581,8 @@ NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new Sprite
         SpriteAnim_SetFlag(s, 1);
         s->x = lbl_806D9A84;
         s->y = lbl_806D9A40;
-        s->sx = lbl_806D9A88;
-        s->sy = lbl_806D9A88;
+        s->scaleX = lbl_806D9A88;
+        s->scaleY = lbl_806D9A88;
         o = new FadeObj(s, 30);
         o->tracks[0].Set(lbl_806D9A74, lbl_806D9A34, lbl_806D9A8C);
         nodes.push_back(o);
@@ -2935,9 +2916,9 @@ void NameEntry::DrawKeys() {
                 rc.resId = 0x1913;
                 rc.Show(k->x, k->y, 1.0f);
                 float a = k->blink == 1 ? 1.0f : CardSinF(3.141592653589793 * k->t2);
-                rc.t0 = 1;
-                rc.t1 = 4;
-                rc.t2 = 1;
+                rc.tail0 = 1;
+                rc.tail1 = 4;
+                rc.tail2 = 1;
                 unsigned char al = (int)(255.0f * a);
                 rc.SetColor(0xFFFFFF00 | al);
                 SpriteHandle_DrawOnce(&rc, 7);

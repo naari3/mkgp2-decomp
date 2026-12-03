@@ -105,11 +105,11 @@ void MnTaskManager_KillAll(FlowSceneList *list);
 }
 
 
-struct FlowFader {
-    virtual ~FlowFader();
+struct clCounterInterface {
+    virtual ~clCounterInterface();
     short a;
     short b;
-    FlowFader() : a(0), b(0) {}
+    clCounterInterface() : a(0), b(0) {}
     void Step() {
         b++;
         short lim = a;
@@ -123,29 +123,29 @@ struct FlowFader {
 extern "C" const float lbl_806DA880;
 
 
-struct FlowFaderF : FlowFader {
+struct clFloatCounter : clCounterInterface {
     float x;
     float y;
     float z;
-    FlowFaderF(float v) : x(v), y(v), z(v) {}
+    clFloatCounter(float v) : x(v), y(v), z(v) {}
 #ifdef GAME_FLOWFADERF_DEFAULT_CTOR_OUT_OF_LINE
-    FlowFaderF();
+    clFloatCounter();
 #else
-    FlowFaderF() : x(lbl_806DA880), y(lbl_806DA880), z(lbl_806DA880) {}
+    clFloatCounter() : x(lbl_806DA880), y(lbl_806DA880), z(lbl_806DA880) {}
 #endif
     virtual void _key2();
     float Value();                       
     void Set(float from, float to, short dur); 
 };
 
-struct FlowFaderI : FlowFader {
+struct clIntCounter : clCounterInterface {
     int x;
     int y;
     int z;
 #ifdef GAME_FLOWFADERI_CTOR_OUT_OF_LINE
-    FlowFaderI();                        
+    clIntCounter();                        
 #else
-    FlowFaderI() : x(0), y(0), z(0) {}
+    clIntCounter() : x(0), y(0), z(0) {}
 #endif
     virtual void _key2();
     int Value();                         

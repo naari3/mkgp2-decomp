@@ -7,7 +7,7 @@ extern "C" const float lbl_803DC318[2][2] = {
 
 clFRnkDisp::clFRnkDisp(int layer_)
     : layer(layer_), phase(-1), choice(1), child(0), other(0),
-      fade(new FlowFaderF(lbl_806DB980)), scale(new FlowFaderF(lbl_806DB980)),
+      fade(new clFloatCounter(lbl_806DB980)), scale(new clFloatCounter(lbl_806DB980)),
       render(0), state(0), selected(0), x(lbl_806DB980), y(lbl_806DB980),
       vx(lbl_806DB980), vy(lbl_806DB980) {
     PreloadResource(0xc2f);

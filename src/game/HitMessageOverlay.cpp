@@ -2,7 +2,7 @@
  * The "hit" message overlay of a race (0x800ABF58..0x800AC884), one unit:
  * HitMessageOverlay_Show / _FrameUpdate / _Destroy / _Init and the two
  * counters it fades with, clFloatCounter : clCounterInterface (the
- * FlowFaderF / FlowFader of game/FlowScene.h). Both destructors are inline,
+ * clFloatCounter / clCounterInterface of game/FlowScene.h). Both destructors are inline,
  * so their tables, records and names are weak/local data of this unit; the
  * other units that use the counters only reference them.
  *
@@ -33,49 +33,7 @@ extern void *Alloc(unsigned long size);
 #include "game/types/clFloatCounter.h"
 
 /* Sprite draw request (ResCtrl_Init / dtor_80082960). */
-struct ResCtrl {
-    ResCtrl();
-    ~ResCtrl() {}
-    int resId;
-    int pad_4;
-    int mode;
-    int pad_c;
-    unsigned char flag;
-    unsigned char pad11[3];
-    float x;
-    float y;
-    float z;
-    float width;
-    float height;
-    float rot;
-    float scaleX;
-    float scaleY;
-    unsigned int colors[4];
-    unsigned char flipX;
-    unsigned char flipY;
-    unsigned char pad46[2];
-    int tail[4];
-    void Show(float px, float py, float pz) {
-        flag = 1;
-        x = px;
-        y = py;
-        z = pz;
-    }
-    void SetScaleXY(float sx, float sy) {
-        scaleX = sx;
-        scaleY = sy;
-    }
-    void SetScale(float s) {
-        scaleX = s;
-        scaleY = s;
-    }
-    void SetColor(unsigned int col) {
-        colors[0] = col;
-        colors[1] = col;
-        colors[2] = col;
-        colors[3] = col;
-    }
-};
+#include "game/types/ResCtrl.h"
 
 extern "C" {
 /* Sound effect per character, the frame-update scale per line kind and the
@@ -243,7 +201,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
     c.tail[2] = 1;
     c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - Tween_GetValue(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
     c.SetScaleXY(lbl_806D4EB4, lbl_806D4EB8);
-    c.rot = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
+    c.rotation = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
     SpriteHandle_DrawOnce(&c, 4);
 
     if (HitMessageOverlay_data_806CF278 != -1) {
@@ -251,7 +209,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
         c.resId = HitMessageOverlay_data_806CF278;
         c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - Tween_GetValue(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
         c.SetScaleXY(lbl_806D4EC0, lbl_806D4EC4);
-        c.rot = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
+        c.rotation = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
         SpriteHandle_DrawOnce(&c, 4);
     }
 
@@ -260,7 +218,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
         c.resId = HitMessageOverlay_bss_806D1494;
         c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - Tween_GetValue(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
         c.scaleY = c.scaleX = lbl_806D4EC8;
-        c.rot = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
+        c.rotation = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
         SpriteHandle_DrawOnce(&c, 4);
     }
 
@@ -273,7 +231,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
         }
         c.Show(lbl_806D4EB0, off + (lbl_806D4EA8 + (lbl_806D4EAC - Tween_GetValue(HitMessageOverlay_bss_806D148C))), lbl_806D4E94);
         c.SetScale(HitMessageOverlay_FrameUpdate_rodata_80328BC4[HitMessageOverlay_bss_806D1498]);
-        c.rot = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
+        c.rotation = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
         SpriteHandle_DrawOnce(&c, 4);
     }
 

@@ -12,7 +12,7 @@ void *GetInputManager();
 CardInput *InputMgr_GetPlayer(void *, int);
 CardMode *PcbLink_GetInstance();
 void MsgPopup_Close();
-void TweenI_Set(FlowFaderI *, int, int, int);
+void TweenI_Set(clIntCounter *, int, int, int);
 int MsgPopup_GetCurrent();
 }
 extern "C" {

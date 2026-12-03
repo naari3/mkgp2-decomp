@@ -6,7 +6,7 @@ int Item_GetDescriptorField0(int, void *);
 void PreloadResource(int);
 }
 inline ItemSelectChildEffect::ItemSelectChildEffect()
-    : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new FlowFaderF(0.0f)) {
+    : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter(0.0f)) {
     Tween_Set(fade.p, 1, 1.0f, 1.0f);
     ResCtrl rc;
     ResCtrl_Clear(&rc);
@@ -18,8 +18,8 @@ inline ItemSelectChildEffect::ItemSelectChildEffect()
     SpriteHandle_SetActiveFlag(handles[1], 0);
 }
 inline ItemSelectChildOverlay::ItemSelectChildOverlay()
-    : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new FlowFaderF(0.0f)),
-      alpha(new FlowFaderI), pulse(new FlowFaderI) {
+    : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter(0.0f)),
+      alpha(new clIntCounter), pulse(new clIntCounter) {
     PreloadResource(0x13b7);
     Tween_Set(fade.p, 1, 0.0f, 0.0f);
     TweenI_Set(alpha.p, 0, 0, 1);
@@ -34,7 +34,7 @@ inline ItemSelectChildOverlay::ItemSelectChildOverlay()
     SpriteHandle_SetActiveFlag(handles[1], 0);
 }
 ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
-    : item(0), effect(0), overlay(0), slide(new FlowFaderF(0.0f)), timer(new FlowFaderI) {
+    : item(0), effect(0), overlay(0), slide(new clFloatCounter(0.0f)), timer(new clIntCounter) {
     state = -1;
     phase = 0;
     y = 220.0f;
@@ -50,7 +50,7 @@ ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
     Tween_Set(slide.p, 7, 220.0f, 0.0f);
     mode = mode_;
     countdown = 0;
-    fade = new FlowFaderF(0.0f);
+    fade = new clFloatCounter(0.0f);
     item = new ItemAliasSprite(1, 3);
     effect = new ItemSelectChildEffect;
     ResCtrl rc;

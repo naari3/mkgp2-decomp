@@ -23,7 +23,7 @@ struct VariantABase : VariantARoot {
     VariantAChild *child;
     int route;
     VHolder<FlowSceneList> list;
-    VHolder<FlowFaderI> fader;
+    VHolder<clIntCounter> fader;
     VariantABase();
     ~VariantABase();
     virtual void Key();

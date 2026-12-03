@@ -2898,7 +2898,6 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
     TornadoEffect_Tick(self->effectObj, self->raceScore10);
     SoundVolumePan_Update(self->soundCtrl);
 }
-#pragma exceptions reset
 #undef VF
 
 /* --- views for KartItem_PerFrameStep (0x8004C320) --- */
@@ -2995,7 +2994,6 @@ static inline void PfsVecNormalize(PfsVec *v) {
         v->z *= inv;
     }
 }
-#pragma exceptions off
 extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C320 size:0xC44 */
     float mtxPrev[16];          /* sp+0xa0 */
     float mtxC[16];             /* sp+0x60 */
@@ -3836,11 +3834,9 @@ extern "C" void CarObject_MainUpdate(CarObjMainView *self, void *arg) { /* 0x800
     CmuMainBody(self, arg);
 }
 #pragma pop
-#pragma exceptions reset
 #pragma cplusplus off
 C_REGION_BEGIN
 
-#pragma exceptions off
 /* inline-expanded ScopedTimer (id 0x28): ctor stores id + OSGetTick at
  * sp+0xc/0x8; dtor converts elapsed ticks to microseconds and reports ms.
  * The us->float conversion must stay nested in the Profiler_RecordFrame
@@ -5614,7 +5610,6 @@ int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg) {
     }
     return 1;
 }
-#pragma exceptions reset
 
 /* MSL-style inline sqrtf (frsqrte + 3 NR steps, volatile store-reload);
  * consts referenced via lbl externs so no local rodata is emitted. */
@@ -5631,7 +5626,6 @@ static inline float ItemEffect_sqrtf(float x) {
     return x;
 }
 
-#pragma exceptions off
 /* const arg: GC/2.6 then hoists the velocity loads into the prologue. */
 void ItemEffect_Explosion(ItemStateBlock *self, int idx, const void *arg) { /* 0x80051648 size:0x1EC */
     const ItemObjectPosView *obj = (const ItemObjectPosView *)arg;
@@ -5751,9 +5745,7 @@ void ItemEffect_Trap(ItemStateBlock *self, int idx, void *arg) { /* 0x80051834 s
         *(TrapPair *)&self->activeId = *(const TrapPair *)&ItemEffect_Trap_rodata_802ED7BC[idx].valC;
     }
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 void ItemEffect_Projectile(ItemStateBlock *self, int idx, void *arg) { /* 0x80051A70 size:0x248 */
     const ItemObjectPosView *obj = (const ItemObjectPosView *)arg;
     float mag2;
@@ -5810,7 +5802,6 @@ void ItemEffect_Projectile(ItemStateBlock *self, int idx, void *arg) { /* 0x8005
         *(ProjPair *)&self->activeId = *(const ProjPair *)&ItemEffect_Projectile_rodata_802ED5B4[idx].valC;
     }
 }
-#pragma exceptions reset
 
 int ItemTable_FindEntryByIdStride16(ItemCatEntry16 *tbl, int count, int itemId) { /* 0x80051CB8 size:0x38 */
     int i;
@@ -5885,7 +5876,6 @@ struct SweepKartBase {
     virtual void v38();
     virtual void OnKartCollide(void *other);
 };
-#pragma exceptions off
 void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
     CollProbe objA;
     CollProbe objB;

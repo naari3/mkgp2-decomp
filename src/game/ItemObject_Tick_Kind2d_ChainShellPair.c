@@ -14,7 +14,7 @@
 
 extern const char lbl_8032EA98[];
 extern ChainScaleKey ItemObject_Tick_Kind2d_ChainShellPair_data_80421120[2];
-extern void fn_800D748C(ItemObject *self);
+extern void ItemObject_NullTick(ItemObject *self);
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
@@ -119,7 +119,7 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x2D);
         self->sprite.flags = 4;
         for (i = 0; i < 2; i++) {
-            sub->children[i] = ItemObject_AllocFromPool(fn_800D748C);
+            sub->children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (sub->children[i] != 0) {
                 if (i == 0) {
                     SpriteSlot_InitNonLoop(&sub->children[i]->sprite, 0x2E);

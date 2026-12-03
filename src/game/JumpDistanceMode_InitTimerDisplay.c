@@ -9,18 +9,7 @@ C_REGION_BEGIN
 C_REGION_END
 #pragma cplusplus on
 typedef unsigned char u8;
-struct ResCtrl {
-    int resourceId;
-    char pad04[0x10-4];
-    u8 visible;
-    char pad11[3];
-    float x, y, z;
-    char pad20[0x2c-0x20];
-    float scaleX, scaleY;
-    char pad34[0x58-0x34];
-    ResCtrl();
-    ~ResCtrl() {}
-};
+#include "game/types/ResCtrl.h"
 extern "C" void *SpriteHandle_CreateDefault(ResCtrl *, int);
 extern "C" void ResCtrl_Clear(ResCtrl *);
 extern const float lbl_806DAD70;
@@ -48,27 +37,27 @@ JumpTimer::JumpTimer(int input) {
     active = 0;
     elapsed = lbl_806DAD7C;
     ResCtrl desc;
-    desc.resourceId = 0x1b72;
-    desc.visible = 1;
+    desc.resId = 0x1b72;
+    desc.flag = 1;
     desc.x = JumpDistanceMode_rodata_803C3CF0[0];
     desc.y = JumpDistanceMode_rodata_803C3CF0[1];
     desc.z = lbl_806DAD70;
     sprites[0] = SpriteHandle_CreateDefault(&desc, 4);
     ResetDesc(&desc);
-    desc.resourceId = 0x1ecd;
-    desc.visible = 1;
+    desc.resId = 0x1ecd;
+    desc.flag = 1;
     desc.x = JumpDistanceMode_rodata_803C3CF0[2];
     desc.y = JumpDistanceMode_rodata_803C3CF0[3];
     desc.z = lbl_806DAD70;
     sprites[1] = SpriteHandle_CreateDefault(&desc, 4);
-    desc.visible = 1;
+    desc.flag = 1;
     desc.x = JumpDistanceMode_rodata_803C3CF0[4];
     desc.y = JumpDistanceMode_rodata_803C3CF0[5];
     desc.z = lbl_806DAD70;
     sprites[2] = SpriteHandle_CreateDefault(&desc, 4);
     ResetDesc(&desc);
-    desc.resourceId = 0x1b73;
-    desc.visible = 1;
+    desc.resId = 0x1b73;
+    desc.flag = 1;
     desc.x = JumpDistanceMode_rodata_803C3CF0[6];
     desc.y = JumpDistanceMode_rodata_803C3CF0[7];
     desc.z = lbl_806DAD70;
@@ -77,8 +66,8 @@ JumpTimer::JumpTimer(int input) {
     ResetDesc(&desc);
     int id = 0x1ecd;
     if (digit != 0) id = digit + 0x1b73;
-    desc.resourceId = id;
-    desc.visible = 1;
+    desc.resId = id;
+    desc.flag = 1;
     desc.x = JumpDistanceMode_rodata_803C3CF0[8];
     desc.y = JumpDistanceMode_rodata_803C3CF0[9];
     desc.z = lbl_806DAD70;
@@ -86,16 +75,16 @@ JumpTimer::JumpTimer(int input) {
     sprites[4] = SpriteHandle_CreateDefault(&desc, 4);
     int tens = (input / 10) % 10;
     ResetDesc(&desc);
-    desc.resourceId = tens + 0x1b73;
-    desc.visible = 1;
+    desc.resId = tens + 0x1b73;
+    desc.flag = 1;
     desc.x = JumpDistanceMode_rodata_803C3CF0[10];
     desc.y = JumpDistanceMode_rodata_803C3CF0[11];
     desc.z = lbl_806DAD70;
     desc.scaleY = desc.scaleX = lbl_806DAE10;
     sprites[5] = SpriteHandle_CreateDefault(&desc, 4);
     ResetDesc(&desc);
-    desc.resourceId = input % 10 + 0x1b73;
-    desc.visible = 1;
+    desc.resId = input % 10 + 0x1b73;
+    desc.flag = 1;
     desc.x = JumpDistanceMode_rodata_803C3CF0[12];
     desc.y = JumpDistanceMode_rodata_803C3CF0[13];
     desc.z = lbl_806DAD70;

@@ -40,11 +40,11 @@ struct clRubBack {
     int frame;
     int loop;
     int loops;
-    VHolder<FlowFaderF> scale;
-    VHolder<FlowFaderI> fade;
+    VHolder<clFloatCounter> scale;
+    VHolder<clIntCounter> fade;
     clRubBack()
         : active(0), x(lbl_806DC090), y(lbl_806DC094), frame(0), loop(0), loops(6),
-          scale(new FlowFaderF(lbl_806DC088)), fade(new FlowFaderI) {
+          scale(new clFloatCounter(lbl_806DC088)), fade(new clIntCounter) {
         Tween_Set(scale.p, 0xD, lbl_806DC088, lbl_806DC08C);
         TweenI_Set(fade.p, 0, 0xFF, 0xD);
         {
@@ -67,9 +67,9 @@ struct clRubMark {
     int kind;
     int frame;
     int loop;
-    VHolder<FlowFaderF> scale;
-    VHolder<FlowFaderI> fade0;
-    VHolder<FlowFaderI> fade1;
+    VHolder<clFloatCounter> scale;
+    VHolder<clIntCounter> fade0;
+    VHolder<clIntCounter> fade1;
     clRubMark();
     void Update();
     void Show(int item);
@@ -86,7 +86,7 @@ struct clRubDisp {
 
 clRubMark::clRubMark()
     : active(0), x(lbl_806DC090), y(lbl_806DC094), item(0), kind(-1), frame(0), loop(0),
-      scale(new FlowFaderF(lbl_806DC088)), fade0(new FlowFaderI), fade1(new FlowFaderI) {
+      scale(new clFloatCounter(lbl_806DC088)), fade0(new clIntCounter), fade1(new clIntCounter) {
     int i;
     Tween_Set(scale.p, 0xD, lbl_806DC0A4, lbl_806DC098);
     TweenI_Set(fade0.p, 0, 0xFF, 0xD);

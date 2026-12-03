@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_TRANSITIONOWNER_H
 #define GAME_TYPES_TRANSITIONOWNER_H
 
-struct FlowFaderI;
+struct clIntCounter;
 struct TransitionChild;
 
 /* Merged from 1 per-TU views by tools/struct_merge.py: members are
@@ -13,7 +13,7 @@ struct TransitionOwner {
     /* 0x008 */ struct TransitionChild *child;
     /* 0x00C */ int route;
     /* 0x010 */ unsigned char pad_010[0x4];
-    /* 0x014 */ struct FlowFaderI *fader;
+    /* 0x014 */ struct clIntCounter *fader;
 };
 
 #endif /* GAME_TYPES_TRANSITIONOWNER_H */

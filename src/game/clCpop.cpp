@@ -117,8 +117,8 @@ static inline int PromptRes() {
 struct clCpopSuccess : clCTaskInterface {
     int layer;
     int state;
-    FlowFaderI *alpha;
-    FlowFaderF *scale;
+    clIntCounter *alpha;
+    clFloatCounter *scale;
     clCpopSuccess(int layer_, int id_);
     ~clCpopSuccess();
     void Finish();
@@ -235,8 +235,8 @@ void clCpopFail::Draw() {
 }
 
 clCpopSuccess::clCpopSuccess(int layer_, int id_) : clCTaskInterface(id_), layer(layer_), state(0) {
-    alpha = new FlowFaderI[4];
-    scale = new FlowFaderF[5];
+    alpha = new clIntCounter[4];
+    scale = new clFloatCounter[5];
     alpha[0].Set(0, 0, 6);
     alpha[1].Set(0xFF, 0xFF, 6);
     scale[0].Set(lbl_806DAF00, lbl_806DAF00, 6);

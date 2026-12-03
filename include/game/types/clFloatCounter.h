@@ -5,7 +5,7 @@
 
 extern "C" const float lbl_806D4E90; /* 0.0 */
 
-/* Float counter (FlowFaderF of game/FlowScene.h), inline destructor. */
+/* Float counter (clFloatCounter of game/FlowScene.h), inline destructor. */
 class clFloatCounter : public clCounterInterface {
 public:
     float t;

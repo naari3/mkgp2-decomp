@@ -607,15 +607,15 @@ public:
     int state;
     float t;
     int mode;
-    PtrHolder m24;
-    PtrHolder m28;
+    PtrHolder coinModel;
+    PtrHolder sparkModel;
     float cx;
     float cy;
     char pad34[4];
     float rot;
     float rotSpeed;
     Spark sparks[5];
-    RecFx *f90;
+    RecFx *confetti;
     clCTaskInterface *counter;
     HudResHolder step;
     unsigned char glow;
@@ -898,11 +898,11 @@ inline void Record_DrawSparks(clCSResultChallenge *self) {
     for (i = 0; i < 5; i++) {
         if (self->sparks[i].life >= 0) {
             float a = lbl_806D7C38 - self->sparks[i].life / lbl_806D7C88;
-            clCSModel_SetScreenPos(((VObjC *)self->m28.p), self->sparks[i].x, self->sparks[i].y);
-            clCSModel_SetAlpha(((VObjC *)self->m28.p), a);
+            clCSModel_SetScreenPos(((VObjC *)self->sparkModel.p), self->sparks[i].x, self->sparks[i].y);
+            clCSModel_SetAlpha(((VObjC *)self->sparkModel.p), a);
             float sc = lbl_806D7C8C * a;
-            clCSModel_SetScale(((VObjC *)self->m28.p), sc, sc, sc);
-            ((VObjC *)self->m28.p)->vC();
+            clCSModel_SetScale(((VObjC *)self->sparkModel.p), sc, sc, sc);
+            ((VObjC *)self->sparkModel.p)->vC();
         }
     }
 }
@@ -920,12 +920,12 @@ void clCSResultChallenge::Draw() {
         this->counter->Draw();
     }
     if (IsCardValid() == 1 && this->active == 1) {
-        ConfettiField_Draw(this->f90);
+        ConfettiField_Draw(this->confetti);
     }
     HudResSet_Draw(this->step.p);
-    clCSModel_SetScreenPos(((VObjC *)this->m24.p), this->cx, this->cy);
-    clCSModel_SetRotationY(((VObjC *)this->m24.p), lbl_806D7C84 * this->rot);
-    ((VObjC *)this->m24.p)->vC();
+    clCSModel_SetScreenPos(((VObjC *)this->coinModel.p), this->cx, this->cy);
+    clCSModel_SetRotationY(((VObjC *)this->coinModel.p), lbl_806D7C84 * this->rot);
+    ((VObjC *)this->coinModel.p)->vC();
     Record_DrawSparks(this);
 }
 #pragma use_lmw_stmw reset
@@ -1016,7 +1016,7 @@ void clCSResultChallenge::Update() {
         }
     }
     if (this->active == 1) {
-        ConfettiField_Update(this->f90);
+        ConfettiField_Update(this->confetti);
     }
     this->t += lbl_806D7C38;
 }
@@ -1159,8 +1159,8 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
 #pragma use_lmw_stmw on
 clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int id)
     : clCTaskInterface(id), active(act), layer(ly), state(0), t(lbl_806D7C2C), mode(md),
-      m24(new clCSModel(sRecordCoinModel, 0)), m28(new clCSModel(sRecordKiraModel, 1)),
-      f90(new RecFx), counter(0), step(new HudResSet(Clamp_Int(GetCoinCount(), 0, 15), md, ly)) {
+      coinModel(new clCSModel(sRecordCoinModel, 0)), sparkModel(new clCSModel(sRecordKiraModel, 1)),
+      confetti(new RecFx), counter(0), step(new HudResSet(Clamp_Int(GetCoinCount(), 0, 15), md, ly)) {
     int i;
     glow = 0;
     if (active == 1) {
@@ -1168,12 +1168,12 @@ clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int 
     } else {
         counter = clCpopFail::Create(layer);
     }
-    clCSModel_SetScreenScale(m24.p, lbl_806D7C2C, lbl_806D7C38);
-    clCSModel_SetScale(m24.p, lbl_806D7C8C, lbl_806D7C8C, lbl_806D7C8C);
-    clCSModel_SetPos(m24.p, sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
-    clCSModel_SetScreenScale(m28.p, lbl_806D7C2C, lbl_806D7C38);
-    clCSModel_SetScale(m28.p, lbl_806D7C8C, lbl_806D7C8C, lbl_806D7C8C);
-    clCSModel_SetPos(m28.p, sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
+    clCSModel_SetScreenScale(coinModel.p, lbl_806D7C2C, lbl_806D7C38);
+    clCSModel_SetScale(coinModel.p, lbl_806D7C8C, lbl_806D7C8C, lbl_806D7C8C);
+    clCSModel_SetPos(coinModel.p, sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
+    clCSModel_SetScreenScale(sparkModel.p, lbl_806D7C2C, lbl_806D7C38);
+    clCSModel_SetScale(sparkModel.p, lbl_806D7C8C, lbl_806D7C8C, lbl_806D7C8C);
+    clCSModel_SetPos(sparkModel.p, sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
     cx = lbl_806D7C7C;
     cy = lbl_806D7C98;
     rot = lbl_806D7C2C;
@@ -1185,7 +1185,7 @@ clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int 
 #pragma use_lmw_stmw reset
 
 clCSResultChallenge::~clCSResultChallenge() {
-    ConfettiField_dtor(f90, 1);
+    ConfettiField_dtor(confetti, 1);
     ((VObjC *)counter)->vC();
     fn_801F8E54();
     ReleaseResource(0x16D8);

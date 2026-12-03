@@ -25,6 +25,9 @@ struct Sprite {
     ~Sprite();
     void SetPos(float px, float py) { x = px; y = py; }
     void SetScale(float s) { scaleX = s; scaleY = s; }
+    void SetScale(float sx, float sy) { scaleX = sx; scaleY = sy; }
+    void SetLayer(int l) { layer = l; }
+    void SetAlpha(float a) { alpha = a; }
     void SetScaleY(float sy) { scaleY = sy; }
     void SetAnimParam(int key, short value);
 };

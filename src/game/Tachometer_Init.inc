@@ -21,12 +21,7 @@ C_REGION_END
 #pragma cplusplus on
 extern "C" int SpriteHandle_CreateDefault(void *ctrl, int layer);
 
-struct ResCtrl {
-    int resId;
-    char pad[0x54];
-    ResCtrl();
-    ~ResCtrl() {}
-};
+#include "game/types/ResCtrl.h"
 
 #pragma exceptions on
 extern "C" int Tachometer_Init(void)

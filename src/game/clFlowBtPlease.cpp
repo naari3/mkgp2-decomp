@@ -291,25 +291,27 @@ extern "C" const float lbl_8039BF88[255] = {
     83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
     83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f,
 };
-static const char rankingName8039C384[12] = "\x83\x8B\x83\x43\x81\x5B\x83\x57";
-static const char rankingName8039C390[12] = "\x83\x4C\x83\x6D\x83\x73\x83\x49";
-static const char rankingName8039C39C[12] = "\x83\x68\x83\x93\x83\x4C\x81\x5B";
-static const char rankingName8039C3A8[12] = "\x83\x88\x83\x62\x83\x56\x81\x5B";
-static const char rankingName8039C3B4[12] = "\x83\x70\x83\x62\x83\x4E\x83\x7D\x83\x93";
-static const char rankingName8039C3C0[12] = "\x83\x7E\x83\x59\x83\x70\x83\x62\x83\x4E";
-static const char rankingName8039C3CC[12] = "\x83\x41\x83\x4A\x83\x78\x83\x43";
-static const char rankingName8039C3D8[12] = "\x83\x8F\x83\x8B\x83\x43\x81\x5B\x83\x57";
-static const char rankingName8039C3E4[12] = "\x82\xDC\x82\xDF\x82\xC1\x82\xBF";
-static const char rankingName8039C3F0[12] = "\x82\x6C\x82\x60\x82\x71\x82\x68\x82\x6E";
-static const char rankingName8039C3FC[12] = "\x82\x6B\x82\x74\x82\x68\x82\x66\x82\x68";
-static const char rankingName8039C408[12] = "\x82\x76\x82\x60\x82\x71\x82\x68\x82\x6E";
-static const char rankingName8039C414[12] = "\x82\x6F\x82\x64\x82\x60\x82\x62\x82\x67";
-static const char rankingName8039C420[12] = "\x82\x6A\x82\x68\x82\x6D\x82\x66";
-static const char rankingName8039C42C[12] = "\x82\x73\x82\x6E\x82\x60\x82\x63";
-static const char rankingName8039C438[12] = "\x82\x78\x82\x6E\x82\x72\x82\x67\x82\x68";
-static const char rankingName8039C444[12] = "\x82\x6C\x82\x93\x81\x44\x82\x6F";
-static const char rankingName8039C450[12] = "\x82\x76\x82\x60\x82\x6B\x82\x74";
-static const char rankingNameMame[12] = "\x82\x6C\x82\x60\x82\x6C\x82\x64";
+/* Character names for the ranking board: katakana and full-width roman
+ * (Shift-JIS). The short ones (MARIO, WARIO, ...) are .sdata2 strings. */
+static const char nameLuigiKana[12] = "\x83\x8B\x83\x43\x81\x5B\x83\x57";
+static const char nameKinopioKana[12] = "\x83\x4C\x83\x6D\x83\x73\x83\x49";
+static const char nameDonkeyKana[12] = "\x83\x68\x83\x93\x83\x4C\x81\x5B";
+static const char nameYoshiKana[12] = "\x83\x88\x83\x62\x83\x56\x81\x5B";
+static const char namePacmanKana[12] = "\x83\x70\x83\x62\x83\x4E\x83\x7D\x83\x93";
+static const char nameMsPacmanKana[12] = "\x83\x7E\x83\x59\x83\x70\x83\x62\x83\x4E";
+static const char nameAkabeiKana[12] = "\x83\x41\x83\x4A\x83\x78\x83\x43";
+static const char nameWaluigiKana[12] = "\x83\x8F\x83\x8B\x83\x43\x81\x5B\x83\x57";
+static const char nameMametchiKana[12] = "\x82\xDC\x82\xDF\x82\xC1\x82\xBF";
+static const char nameMarioRoman[12] = "\x82\x6C\x82\x60\x82\x71\x82\x68\x82\x6E";
+static const char nameLuigiRoman[12] = "\x82\x6B\x82\x74\x82\x68\x82\x66\x82\x68";
+static const char nameWarioRoman[12] = "\x82\x76\x82\x60\x82\x71\x82\x68\x82\x6E";
+static const char namePeachRoman[12] = "\x82\x6F\x82\x64\x82\x60\x82\x62\x82\x67";
+static const char nameKingRoman[12] = "\x82\x6A\x82\x68\x82\x6D\x82\x66";
+static const char nameToadRoman[12] = "\x82\x73\x82\x6E\x82\x60\x82\x63";
+static const char nameYoshiRoman[12] = "\x82\x78\x82\x6E\x82\x72\x82\x67\x82\x68";
+static const char nameMsPacmanRoman[12] = "\x82\x6C\x82\x93\x81\x44\x82\x6F";
+static const char nameWaluigiRoman[12] = "\x82\x76\x82\x60\x82\x6B\x82\x74";
+static const char nameMametchiRoman[12] = "\x82\x6C\x82\x60\x82\x6C\x82\x64";
 static const char rankingEmptyName[12] = "";
 static const RankingPlacement rankingPlacements[4] = {
     { -8.2f, 1.5f, 3.0f, -34.2f, 1.5f, 3.0f, 20.0f, -20.0f },
@@ -330,17 +332,19 @@ static const float rankingMirrorX[16] = {
     450.0f, 440.0f, 445.0f, 440.0f, 450.0f, 445.0f, 450.0f, 450.0f,
     450.0f, 450.0f, 470.0f, 470.0f, 450.0f, 450.0f, 450.0f, 470.0f
 };
-static const char *rankingEnglish[13] = {
-    lbl_806D9F70, rankingName8039C384, lbl_806D9F78, lbl_806D9F80,
-    lbl_806D9F88, rankingName8039C390, rankingName8039C39C, rankingName8039C3A8,
-    rankingName8039C3B4, rankingName8039C3C0, rankingName8039C3CC, rankingName8039C3D8,
-    rankingName8039C3E4
+/* Indexed by character; RankingCharacterName shows the katakana row when
+ * isJapanese() returns 0. */
+static const char *characterNamesKana[13] = {
+    lbl_806D9F70, nameLuigiKana, lbl_806D9F78, lbl_806D9F80,
+    lbl_806D9F88, nameKinopioKana, nameDonkeyKana, nameYoshiKana,
+    namePacmanKana, nameMsPacmanKana, nameAkabeiKana, nameWaluigiKana,
+    nameMametchiKana
 };
-static const char *rankingJapanese[13] = {
-    rankingName8039C3F0, rankingName8039C3FC, rankingName8039C408, rankingName8039C414,
-    rankingName8039C420, rankingName8039C42C, lbl_806D9F90, rankingName8039C438,
-    lbl_806D9F98, rankingName8039C444, lbl_806D9FA0, rankingName8039C450,
-    rankingNameMame
+static const char *characterNamesRoman[13] = {
+    nameMarioRoman, nameLuigiRoman, nameWarioRoman, namePeachRoman,
+    nameKingRoman, nameToadRoman, lbl_806D9F90, nameYoshiRoman,
+    lbl_806D9F98, nameMsPacmanRoman, lbl_806D9FA0, nameWaluigiRoman,
+    nameMametchiRoman
 };
 
 
@@ -348,8 +352,8 @@ static const char *rankingJapanese[13] = {
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 static inline const char *RankingCharacterName(int character) {
-    if (isJapanese() == 0) return rankingEnglish[character];
-    return rankingJapanese[character];
+    if (isJapanese() == 0) return characterNamesKana[character];
+    return characterNamesRoman[character];
 }
 static inline int RankingNameOffset(void) {
     if (isJapanese() == 0) return 12;

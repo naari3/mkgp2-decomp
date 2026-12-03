@@ -13,7 +13,7 @@ void HSD_StateInvalidate(int); void clMnPopupManager_Update(); void clMnYesNoMan
 }
 struct clMnCardT0 : clMnTaskInterface {
     VHolder<FlowSceneList> seq;
-    VHolder<FlowFaderI> fade;
+    VHolder<clIntCounter> fade;
     int state, result;
     virtual ~clMnCardT0();
     virtual void Finish();
@@ -21,7 +21,7 @@ struct clMnCardT0 : clMnTaskInterface {
     virtual void Draw();
     void Start();
     void Advance();
-    clMnCardT0() : clMnTaskInterface(0), seq(new SceneListImpl), fade(new FlowFaderI), state(0), result(0) {
+    clMnCardT0() : clMnTaskInterface(0), seq(new SceneListImpl), fade(new clIntCounter), state(0), result(0) {
         PreloadResource(0x1ECD); PreloadResource(0x72F); PreloadResource(0x734); PreloadResource(0x730);
         fade.p->Set(0, 0, 1);
     }

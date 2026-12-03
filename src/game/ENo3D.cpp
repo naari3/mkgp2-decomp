@@ -20,29 +20,7 @@ extern const float lbl_806DB6CC; /* 0.0 */
 extern const float lbl_806DB6D0; /* 1.0 */
 }
 
-struct ResCtrl {
-    int resId;
-    int pad_4, mode, textMode;
-    unsigned char flag, pad11[3];
-    float x, y, z, width, height, field28, scaleX, scaleY;
-    unsigned int colors[4];
-    bool flipX;
-    bool flipY;
-    char pad46[2];
-    int tail[4];
-    ResCtrl();
-    ~ResCtrl() {}
-    void Show(float px, float py, float pz) {
-        flag = 1;
-        x = px;
-        y = py;
-        z = pz;
-    }
-    void SetScale(float s) {
-        scaleX = s;
-        scaleY = s;
-    }
-};
+#include "game/types/ResCtrl.h"
 
 void SpriteHandle_DrawOnce(ResCtrl *r, int prio);
 

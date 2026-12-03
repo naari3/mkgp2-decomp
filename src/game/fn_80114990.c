@@ -63,7 +63,7 @@ extern void SoundMgr_PlaySE_Positional(int id, Vec pos, int ch);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int anim, float frame);
 extern void SpriteSlot_SetJointScaleByName(void *slot, char *name, float x, float y, float z);
 extern void SpriteSlot_TickAnim(void *slot);
-extern float fn_800D4174(float m[4][4]);
+extern float Mtx44_GetZAxisScale(float m[4][4]);
 
 extern float lbl_806CF410; /* swing speed */
 extern float lbl_806CF414; /* swing limit */
@@ -210,7 +210,7 @@ void fn_80114990(ItemObject *self, LauncherItemWork *sub)
         sub->child->sprite.alpha = self->sprite.alpha;
     }
 
-    self->scale = fn_800D4174(m);
+    self->scale = Mtx44_GetZAxisScale(m);
     GetSpawnPosition(&self->position, 0.0f, 1.0f, 0.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
     self->rotation.x = Mtx44_GetPitchOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));

@@ -26,7 +26,7 @@ static inline void UpdateSprites(clTitleDisp2 *hud) {
 
 clTitleDisp2::clTitleDisp2(int layer_)
     : layer(layer_), count(0), state(-1), title(-1), field78(0), field7C(-1),
-      slide(new FlowFaderF(lbl_806DC160)), scale(new FlowFaderF(lbl_806DC160)) {
+      slide(new clFloatCounter(lbl_806DC160)), scale(new clFloatCounter(lbl_806DC160)) {
     int i;
     Tween_Set(scale.p, 1, lbl_806DC158, lbl_806DC158);
     title = g_playerData.title;

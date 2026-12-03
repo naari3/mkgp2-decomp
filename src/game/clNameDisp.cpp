@@ -14,11 +14,16 @@
  * clCDispInterface table this unit emits (keyed copy in anon_8021550C) is
  * the 12 zero bytes at 0x804EE88C: mwld drops it and zero-fills its space.
  * No data or text reorder is needed. */
+/* FAKEMATCH: this unit declares its own clCounterInterface below (the class
+ * whose table, record and name it must emit); the counter base of the
+ * included headers is spelled FlowFader here so the two do not collide. */
+#define clCounterInterface FlowFader
 #include "game/RaceDigitGapPrivate.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clCDispInterface.h"
 #include "game/types/HudPosition.h"
 #include "game/types/HudSelectionPosition.h"
+#undef clCounterInterface
 
 extern "C" {
 extern const float lbl_806DBF18, lbl_806DBF1C, lbl_806DBF20, lbl_806DBF24;
@@ -147,8 +152,8 @@ public:
     int layer;
     int state;
     int index;
-    VHolder<FlowFaderF> slide;
-    VHolder<FlowFaderF> fade;
+    VHolder<clFloatCounter> slide;
+    VHolder<clFloatCounter> fade;
     TextManager *text;
     int context;
     clNameDisp(int layer_);
@@ -165,8 +170,8 @@ public:
     void *sprite;
     int state;
     int index;
-    VHolder<FlowFaderF> slide;
-    VHolder<FlowFaderF> scale;
+    VHolder<clFloatCounter> slide;
+    VHolder<clFloatCounter> scale;
     clNoDisp(int layer_);
     virtual ~clNoDisp();
     virtual void Update();
@@ -176,7 +181,7 @@ public:
 
 clNoDisp::clNoDisp(int layer_)
     : layer(layer_), sprite(0), state(-1), index(1),
-      slide(new FlowFaderF(lbl_806DBF18)), scale(new FlowFaderF(lbl_806DBF18)) {
+      slide(new clFloatCounter(lbl_806DBF18)), scale(new clFloatCounter(lbl_806DBF18)) {
     PreloadResource(0xC29);
     slide.p->Set(lbl_806DBF24, lbl_806DBF18, 7);
     scale.p->Set(lbl_806DBF1C, lbl_806DBF1C, 1);
@@ -248,7 +253,7 @@ void clNoDisp::Update() {
      * natural: index the two positions directly with index. */
     float offset = HudFlow20Update_rodata_803EF74C[(unsigned)index & 0x7FFFFFFFu].x
                  - slide.p->Value();
-    FlowFaderF *y = scale.p;
+    clFloatCounter *y = scale.p;
     SpriteHandle_SetScale(sprite, y->Value(), y->Value());
     SpriteHandle_SetPos(sprite, offset, HudFlow20Update_rodata_803EF74C[index].y);
     SpriteHandle_SetActiveFlag(sprite, 1);
@@ -270,8 +275,8 @@ void clNoDisp::Start(int delay) {
 }
 
 clNameDisp::clNameDisp(int layer_)
-    : layer(layer_), state(-1), index(1), slide(new FlowFaderF(lbl_806DBF18)),
-      fade(new FlowFaderF(lbl_806DBF18)) {
+    : layer(layer_), state(-1), index(1), slide(new clFloatCounter(lbl_806DBF18)),
+      fade(new clFloatCounter(lbl_806DBF18)) {
     text = new TextManager;
     context = TextRenderer_GetInstance();
     slide.p->Set(lbl_806DBF24, lbl_806DBF18, 7);

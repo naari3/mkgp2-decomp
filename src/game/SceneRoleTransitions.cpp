@@ -29,7 +29,7 @@ void clMnTaskManager_Kill(FlowSceneList *, int);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
 }
 inline clRsContinue::clRsContinue()
-    : child(0), route(5), list(new SceneListImpl), fader(new FlowFaderI)
+    : child(0), route(5), list(new SceneListImpl), fader(new clIntCounter)
 {
     PreloadResource(0x1ECD);
     PreloadResource(0x72F);

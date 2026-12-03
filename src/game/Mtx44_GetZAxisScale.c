@@ -4,7 +4,7 @@
 extern void PSVECScale(const Vec3f *src, Vec3f *dst, float scale);
 extern float Vec3_Magnitude(const Vec3f *v);
 
-float fn_800D4174(const float src[4][4])
+float Mtx44_GetZAxisScale(const float src[4][4])
 {
     float m[4][4];
     Vec3f v;

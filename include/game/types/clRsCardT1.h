@@ -18,7 +18,7 @@ struct clRsCardT1 : clMnTaskInterface {
     virtual void Update();
     virtual void Draw();
     VHolder<FlowSceneList> list;
-    VHolder<FlowFaderI> fader;
+    VHolder<clIntCounter> fader;
     VHolder<PrintKart> kart;
     int phase, error;
     clRsCardT1();

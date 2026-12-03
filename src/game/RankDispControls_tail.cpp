@@ -6,10 +6,10 @@ extern int g_countdownPhase;
 extern const float lbl_806DBF58[2];
 extern const float lbl_806DBF60,lbl_806DBF64,lbl_806DBF68,lbl_806DBF6C,lbl_806DBF70,lbl_806DBF74,lbl_806DBF78;
 #include "game/types/tween_set_order.h"
-void Tween_Set(FlowFaderF *,int,float,float);
-float Tween_GetValue(FlowFaderF *);
-int TweenI_GetValue(FlowFaderI *);
-void TweenI_Set(FlowFaderI *,int,int,int);
+void Tween_Set(clFloatCounter *,int,float,float);
+float Tween_GetValue(clFloatCounter *);
+int TweenI_GetValue(clIntCounter *);
+void TweenI_Set(clIntCounter *,int,int,int);
 void ReleaseResource(int);
 void SpriteHandle_SetActiveFlag(int,int);
 void SpriteHandle_RecomputeCull(int);
@@ -34,15 +34,15 @@ struct clRnkDisp : clCDispInterface {
     int state, position;
     float offset;
     int countdown;
-    VHolder<FlowFaderF> fade, scale, rotation;
-    VHolder<FlowFaderI> alpha;
+    VHolder<clFloatCounter> fade, scale, rotation;
+    VHolder<clIntCounter> alpha;
     clRnkDisp(int);
     void SetPosition(int);
 };
 clRnkDisp::clRnkDisp(int layer_)
     : layer(layer_), state(-1), position(0), offset(lbl_806DBF7C), countdown(0),
-      fade(new FlowFaderF(lbl_806DBF60)), scale(new FlowFaderF(lbl_806DBF60)),
-      rotation(new FlowFaderF(lbl_806DBF60)), alpha(new FlowFaderI) {
+      fade(new clFloatCounter(lbl_806DBF60)), scale(new clFloatCounter(lbl_806DBF60)),
+      rotation(new clFloatCounter(lbl_806DBF60)), alpha(new clIntCounter) {
     PreloadResource(0xB23);
     fade.p->Set(lbl_806DBF7C, lbl_806DBF60, 7);
     scale.p->Set(lbl_806DBF64, lbl_806DBF64, 1);

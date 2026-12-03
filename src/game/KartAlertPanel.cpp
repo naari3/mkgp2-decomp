@@ -59,8 +59,8 @@ void SpriteHandle_SetCornerAlpha(int sprite, int alpha);
 void SpriteLayer_SetResource(int sprite, int id);
 void ResCtrl_Clear(ResCtrl *ctrl);
 #include "game/types/tween_set_order.h"
-void Tween_Set(FlowFader *fader, int frames, float from, float to);
-float Tween_GetValue(FlowFader *fader);
+void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
+float Tween_GetValue(clCounterInterface *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetTextureW(TextManager *tm, const unsigned short *text, ...);
@@ -125,7 +125,7 @@ struct clRubStar {
     unsigned char active;
     unsigned char hold;
     unsigned char hidden;
-    VHolder<FlowFaderF> fader;
+    VHolder<clFloatCounter> fader;
     SpriteBox *sprites[2];
     TextBox *text;
     Kart *kart;
@@ -151,7 +151,7 @@ void clRubStar::Refresh() {
     }
     if (!found) {
         if (!hidden && active == 1) {
-            FlowFaderF *f;
+            clFloatCounter *f;
             hold = 0;
             hidden = 1;
             kart = 0;
@@ -281,7 +281,7 @@ clRubStar::~clRubStar() {
 }
 
 clRubStar::clRubStar()
-    : active(0), hold(0), hidden(1), fader(new FlowFaderF(lbl_806DC0E8)), text(0), kart(0),
+    : active(0), hold(0), hidden(1), fader(new clFloatCounter(lbl_806DC0E8)), text(0), kart(0),
       timer(0), item(-1) {
     ResCtrl rc;
     rc.resId = 0x1ECD;

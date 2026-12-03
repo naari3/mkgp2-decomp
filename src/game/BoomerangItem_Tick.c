@@ -54,7 +54,7 @@ static const char boomerangTopJoint[] = "item_top_joint";
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void fn_800D748C(ItemObject *self);
+extern void ItemObject_NullTick(ItemObject *self);
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
@@ -113,7 +113,7 @@ void BoomerangItem_Tick(ItemObject *self)
         self->sprite.flags = 4;
         self->hitPriority = 4;
         self->hitState = 0;
-        w->sub = ItemObject_AllocFromPool(fn_800D748C);
+        w->sub = ItemObject_AllocFromPool(ItemObject_NullTick);
         if (w->sub != 0) {
             w->sub->boomerang.shellColor = w->shellColor;
             w->sub->common.active = 1;
