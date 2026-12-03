@@ -94,7 +94,6 @@ unsigned char *RoundResult_GetInstance(void);
 extern void HSD_StateInvalidate(int n);
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void PreviewModel_RenderLayer(int i);
-extern void Stop__16clCSPartsConquerFv(void *p);
 extern void Draw2D_WTextF0Alpha(int layer, const unsigned short *s, float x, float y, ...);
 void Draw2D_SpriteScaledAlpha(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
 extern void SpriteAnim_Draw(void *spr);
@@ -111,7 +110,6 @@ void ClSound_PlayBgmStream(int slot, int id);
 void SetRumbleMode(int a, int b, int c);
 unsigned char Sprite_AdvanceAnim(void *s, float step);
 void clStream_setVolume(int slot, int vol);
-unsigned char IsDone__16clCSPartsConquerFv(void *p);
 unsigned char clCSPartsPlatform_IsDone(void *p);
 void SetRumbleOutput(int a, int b);
 unsigned char clStream_IsPlaying(int slot);
@@ -486,11 +484,7 @@ struct clCSPartsChallenge {
     char data[0x44];
     clCSPartsChallenge();
 };
-struct clCSPartsConquer {
-    int f0;
-    char pad4[0x280];
-    clCSPartsConquer();
-};
+#include "game/types/clCSPartsConquer.h"
 struct GtFlowInfo {
     unsigned char f0;
     char pad1;
@@ -675,7 +669,7 @@ public:
     int clearedCupLabel;
     /* 0x04C */ unsigned char titleEarned;
     /* 0x04D */ unsigned char pad_04D[0x3];
-    /* 0x050 */ clCSPartsInerface *titlePanel; /* clCSPartsConquer */
+    /* 0x050 */ clCSPartsConquer *titlePanel;
     /* 0x054 */ struct VObjCF *titleScene;
     /* 0x058 */ unsigned char titleSceneStarted;
     /* 0x059 */ unsigned char pad_059[0x3];
@@ -948,8 +942,8 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         clStream_stop(1);
     }
     if (titleEarned == 1) {
-        titlePanel = (clCSPartsInerface *)new clCSPartsConquer;
-        ((clCSPartsConquer *)titlePanel)->f0 = 0;
+        titlePanel = new clCSPartsConquer;
+        titlePanel->SetLayer(0);
     }
     PreloadResource(0x14E5);
     if (item != 0) {
@@ -1274,7 +1268,7 @@ void clCSSceneAccolade::Update() {
             self->titlePanel->Update();
             self->titlePanel->Draw();
         }
-        if (self->titlePanel != 0 && IsDone__16clCSPartsConquerFv(self->titlePanel)) {
+        if (self->titlePanel != 0 && self->titlePanel->IsDone()) {
             self->state = 13;
             self->t = lbl_806D7E30;
         }
@@ -1424,7 +1418,7 @@ void clCSSceneAccolade::Draw()
         self->platform->Render();
         ConfettiField_Draw(self->confetti);
         if (self->state >= 11 && self->state <= 13 && self->titlePanel != 0) {
-            Stop__16clCSPartsConquerFv(self->titlePanel);
+            self->titlePanel->Stop();
         }
         if (self->state >= 5 && self->state <= 7) {
             SpriteHandle_DrawAllLayersThunk2();
