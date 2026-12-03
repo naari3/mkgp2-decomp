@@ -215,7 +215,7 @@ extern void VfxSlotMgr_Update(RCVec3 *, RCVec3 *);
 static inline void VfxSlotMgr_Update_ByValue(RCVec3 proj, RCVec3 scissor) { VfxSlotMgr_Update(&proj, &scissor); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-extern void fn_8016B32C(void *weather);
+extern void WeatherSystem_Update(void *weather);
 extern unsigned char HudManager_ResultOverlayDone(void *hud);
 extern void HudManager_ShowChallengeResult(void *hud, int won, int text, int time);
 extern void fn_80253EBC(void *hud, float v);
@@ -646,7 +646,7 @@ int clCGameWC::Update()
         x44++;
     }
     if (*(void **)&g_weatherSystem != 0) {
-        fn_8016B32C(*(void **)&g_weatherSystem);
+        WeatherSystem_Update(*(void **)&g_weatherSystem);
     }
     return -2;
 }

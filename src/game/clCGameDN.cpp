@@ -852,7 +852,7 @@ void NokoNokoChallenge_SaveResult(void *, int, unsigned char);
 int Object_SetByte10_Return1(void *, int);
 unsigned char HudManager_ResultOverlayDone(void *);
 int NokoNokoChallenge_TransitionToResult(void *);
-void fn_8016B32C(void *);
+void WeatherSystem_Update(void *);
 }
 
 static inline float JD_sqrtf(float x) {
@@ -1043,7 +1043,7 @@ int clCGameDN::Update() {
         }
     }
     if (g_weatherSystem) {
-        fn_8016B32C(g_weatherSystem);
+        WeatherSystem_Update(g_weatherSystem);
     }
     return -2;
 }

@@ -210,7 +210,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 eye, Vec3 at) { VfxSlotMgr_Upd
 #endif
 extern double atan2(double y, double x);
 extern void clNormal3D_Exec(void *o);
-extern void fn_8016B32C(void *ws);
+extern void WeatherSystem_Update(void *ws);
 extern unsigned char SoundMgr_IsActive(int id);
 void SoundMgr_Stop(int n);
 extern void ClSound_FadeOut(int id, int mode);
@@ -1281,7 +1281,7 @@ int clCGameMR::Update()
         self->state++;
     }
     if (g_weatherSystem != 0) {
-        fn_8016B32C(g_weatherSystem);
+        WeatherSystem_Update(g_weatherSystem);
     }
     return -2;
 }

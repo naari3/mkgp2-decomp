@@ -76,7 +76,7 @@ static inline float Rand48(int *idx) {
 
 extern "C" {
 
-void fn_8016EACC(ScreenParticleLayer *self) {
+void ScreenParticleLayer_Draw(ScreenParticleLayer *self) {
     int layer;
     int i;
     void *scene;
@@ -123,7 +123,7 @@ void fn_8016EACC(ScreenParticleLayer *self) {
     }
 }
 
-void fn_8016EC80(ScreenParticleLayer *self) {
+void ScreenParticleLayer_Update(ScreenParticleLayer *self) {
     int i;
 
     if (self->model == 0) {

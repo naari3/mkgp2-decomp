@@ -52,7 +52,7 @@ extern void clDrawMan_EndFrame_NoOp(CoinVObj *);
 extern void KartPreview_Draw(void *);
 extern void SceneFog_Apply(void);
 extern void DebrisBurst_Draw(void *);
-extern void fn_8016EACC(void *);
+extern void ScreenParticleLayer_Draw(void *);
 extern void HomingTarget_Draw(void *);
 extern float CGameCoin_8012BF5C_data_806CF58C;
 extern float CGameCoin_8012BF5C_data_806CF590;
@@ -137,7 +137,7 @@ extern void KartPreview_AnimJump(void *);
 extern void KartPreview_AnimFireballHit(void *);
 extern void KartPreview_StartPose(void *);
 extern void SetRumbleOutput(int, int);
-extern void fn_8016B32C(void *);
+extern void WeatherSystem_Update(void *);
 extern unsigned char SoundMgr_IsActive(int);
 extern void SoundMgr_Stop(int);
 extern void WeatherSystem_OnFinish(int);
@@ -145,7 +145,7 @@ extern void DebrisBurst_Update(void *);
 extern int DebrisBurst_TriggerNear(void *, struct CoinVec *, float);
 extern int DebrisBurst_CountActive(void *);
 extern unsigned char DebrisBurst_AllActive(void *);
-extern void fn_8016EC80(void *);
+extern void ScreenParticleLayer_Update(void *);
 extern void PosCache_SetPosition(void *, struct CoinVec *);
 extern void MarkerHandle_Reset(void *);
 extern void MarkerHandle_Arm(void *);
@@ -269,7 +269,7 @@ extern void ChallengeGoalCamera_dtor(void *, int);
 extern void KartPreview_dtor(void *, int);
 extern void DestroyRumbleController(void);
 extern void WeatherSystem_Dtor(void *, int);
-extern void fn_8016DFAC(void *, int);
+extern void DebrisBurst_Destroy(void *, int);
 extern void __dt__7DemoVfxFv(void *, int);
 extern void __dt__12EffectHandleFv(void *, int);
 extern void fn_80254134(void *, int);
@@ -719,7 +719,7 @@ extern "C" void fn_8012BF5C(CGameCoin *self) { /* 0x8012BF5C size:0x370 */
         ItemObjectManager_Render();
         BossKoopa_Draw(self->koopa);
         DrawEffect_TickAndCull();
-        fn_8016EACC(self->m74);
+        ScreenParticleLayer_Draw(self->m74);
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
         Subsystem36c_DispatchPass4_Timed(self->env);
@@ -748,7 +748,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             Object_RenderJObjTree(demo->body, 7);
             Object_RenderJObjTree(demo->hand, 7);
             Object_RenderJObjTree(demo->effect, 7);
-            fn_8016EACC(self->m74);
+            ScreenParticleLayer_Draw(self->m74);
             self->particles->Draw();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
@@ -766,7 +766,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             Object_RenderJObjIfWithinRange(self->lakitu);
             CourseEnvironment_RenderObjects_Timed(self->env);
             Subsystem36c_DispatchPass2_Timed(self->env);
-            fn_8016EACC(self->m74);
+            ScreenParticleLayer_Draw(self->m74);
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
@@ -1587,7 +1587,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     CourseEnvironment_UpdateAndCullZones_Timed(self->env);
     self->particles->Begin(); /* __vt__9clCGameKP slot 0xC: the particle manager's update */
     DebrisBurst_Update(self->m70);
-    fn_8016EC80(self->m74);
+    ScreenParticleLayer_Update(self->m74);
     JObjTree_TranslateTObjs(self->update.spinA, 0.0f, 0.002f);
     JObjTree_TranslateTObjs(self->update.spinB, 0.0f, -0.002f);
     JObjTree_TranslateTObjs(self->update.spinC, 0.0f, -0.002f);
@@ -1684,7 +1684,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         VfxSlotMgr_Update(&eye2, &at2);
     }
     if (g_weatherSystem != 0) {
-        fn_8016B32C(g_weatherSystem);
+        WeatherSystem_Update(g_weatherSystem);
     }
     RumbleUpdate();
     return -2;
@@ -2615,7 +2615,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     fn_80254134(self->hud, 1);
     CoinShellSet_Delete(self->shellSet);
     BossKoopa_Delete(self->koopa);
-    fn_8016DFAC(self->m70, 1);
+    DebrisBurst_Destroy(self->m70, 1);
     __dt__7DemoVfxFv(self->m74, 1);
     DefeatDemo_Delete(self->defeatDemo);
     ItemObjectManager_Reset();

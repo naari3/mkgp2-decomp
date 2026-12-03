@@ -83,7 +83,7 @@ void LapBannerScene_TriggerBannerAnim(void *);
 void WeatherSystem_OnLap();
 void clItemBoxManager_Update(void *);
 void CoinSystem_TimedUpdate();
-void fn_8016B32C(void *);
+void WeatherSystem_Update(void *);
 float Saturate_Double(float, float, float);
 }
 #endif

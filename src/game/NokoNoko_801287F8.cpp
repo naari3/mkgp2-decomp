@@ -470,7 +470,7 @@ void NokoNokoChallenge_SaveResult(void *, int, unsigned char);
 int Object_SetByte10_Return1(void *, int);
 unsigned char HudManager_ResultOverlayDone(void *);
 int NokoNokoChallenge_TransitionToResult(void *);
-void fn_8016B32C(void *);
+void WeatherSystem_Update(void *);
 }
 
 static inline NkRender *NkGetRender(NkView *self) {
@@ -1135,7 +1135,7 @@ int clCGameDK::Update()
         }
     }
     if (g_weatherSystem != 0) {
-        fn_8016B32C(g_weatherSystem);
+        WeatherSystem_Update(g_weatherSystem);
     }
     return -2;
 }

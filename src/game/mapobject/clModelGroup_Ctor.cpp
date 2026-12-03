@@ -1,6 +1,6 @@
 #include "game/mapobject/mapobject17b_private.h"
 
-extern "C" void fn_8017BC24(clModel *, clModel *);
+extern "C" void clModel_ListAppend(clModel *, clModel *);
 
 clModelGroup::clModelGroup(const ModelEntry *entry) {
     next = 0;
@@ -18,7 +18,7 @@ clModelGroup::clModelGroup(const ModelEntry *entry) {
         case 3: m = new clModelM(obj, d); break;
         default: m = new clModel(obj, d); break;
         }
-        if (models) fn_8017BC24(models, m);
+        if (models) clModel_ListAppend(models, m);
         else models = m;
     }
 }

@@ -17,7 +17,7 @@ unsigned char Contains__10ZoneVolumeFP5Vec3f(ZoneVolume *, Vec3f *);
 void HSD_JObjClearFlagsAll(HSD_JObj *, unsigned int);
 void HSD_JObjSetFlagsAll(HSD_JObj *, unsigned int);
 
-void fn_80173FA4(ZoneVisibility *self) {
+void ZoneVisibility_Update(ZoneVisibility *self) {
     Vec3f pos;
     unsigned int mask;
     Zone *zone;
