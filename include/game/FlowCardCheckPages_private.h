@@ -8,13 +8,7 @@ void operator delete(void *p) throw();
 
 #include "game/types/Vec2.h"
 
-struct Sprite {
-    int id;
-    int prio;
-    int i8;
-    float x, y;
-    float sx, sy;
-};
+#include "game/types/Sprite.h"
 
 struct TextMgr {
     float x, y;
