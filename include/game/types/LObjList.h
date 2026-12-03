@@ -12,6 +12,7 @@ struct LObjList {
     /* 0x008 */ void *lights[8];
 #ifdef __cplusplus
     LObjList(const char *path, unsigned char chainLights);
+    ~LObjList();
 #endif
 };
 

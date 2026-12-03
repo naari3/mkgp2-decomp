@@ -6,23 +6,23 @@
 #include "game/FlowScene.h"
 #include "game/types/clMnTaskInterface.h"
 
-struct CcLObjList;
+struct LObjList;
 
-template <> struct VHolder<CcLObjList> {
-    CcLObjList *p;
+template <> struct VHolder<LObjList> {
+    LObjList *p;
     VHolder() : p(0) {}
-    VHolder(CcLObjList *q) : p(q) {}
+    VHolder(LObjList *q) : p(q) {}
     ~VHolder() throw();
-    void Reset(CcLObjList *q) throw();
+    void Reset(LObjList *q) throw();
 };
-struct CcScene;
+struct clCamera;
 
-template <> struct VHolder<CcScene> {
-    CcScene *p;
+template <> struct VHolder<clCamera> {
+    clCamera *p;
     VHolder() : p(0) {}
-    VHolder(CcScene *q) : p(q) {}
+    VHolder(clCamera *q) : p(q) {}
     ~VHolder() throw();
-    void Reset(CcScene *q) throw();
+    void Reset(clCamera *q) throw();
 };
 
 
