@@ -21,7 +21,7 @@ extern const double lbl_806DA060;
 
 /* Parameter list handed to the sprite (one value, -1 terminated); Update and
  * the factory write the value. */
-short lbl_806CFEA8[2] = {0, -1};
+short g_spriteViewerResList[2] = {0, -1};
 
 struct clSpriteViewer : clJobRunner {
     virtual int Update();
@@ -35,20 +35,20 @@ struct clSpriteViewer : clJobRunner {
         Frame_SetClearColor(0x20, 0x60, 0x60, 0);
         resource = 0;
         repeat = 0;
-        lbl_806CFEA8[0] = resource;
-        sprite = new Sprite(0x1EB, 1, lbl_806CFEA8);
+        g_spriteViewerResList[0] = resource;
+        sprite = new Sprite(0x1EB, 1, g_spriteViewerResList);
         sprite->SetPos(lbl_806DA07C, lbl_806DA07C);
         SpriteAnim_SetFlag(sprite, 1);
     }
     void Reload() {
         SpriteAnim_Release(sprite);
-        lbl_806CFEA8[0] = resource;
-        SpriteAnim_Load(sprite, 0x1EB, 1, lbl_806CFEA8);
+        g_spriteViewerResList[0] = resource;
+        SpriteAnim_Load(sprite, 0x1EB, 1, g_spriteViewerResList);
     }
     void Reload(int value) {
         SpriteAnim_Release(sprite);
-        lbl_806CFEA8[0] = value;
-        SpriteAnim_Load(sprite, 0x1EB, 1, lbl_806CFEA8);
+        g_spriteViewerResList[0] = value;
+        SpriteAnim_Load(sprite, 0x1EB, 1, g_spriteViewerResList);
     }
 };
 

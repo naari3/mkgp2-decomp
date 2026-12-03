@@ -241,7 +241,7 @@ extern Vec RaceScene_FrameUpdate_bss_805D2B10;
 extern Vec RaceScene_FrameUpdate_bss_805D2B1C;
 extern unsigned char g_rendererGateFlag;
 extern unsigned char g_nonFirstFinishFlag;
-extern unsigned char lbl_806CF270;
+extern unsigned char g_hitMessageEnabled;
 extern unsigned char g_ezTopUseMenuSystem;
 
 void Race_PerFrameTickAndAudio(void);
@@ -962,7 +962,7 @@ int clGameSingle::Update()
             if (g_finalLapCoinJumpEnabled == 1) {
                 CoinJumpFlasher_Toggle(g_carObjects[0]);
             }
-            lbl_806CF270 = 0;
+            g_hitMessageEnabled = 0;
             KartItem_OnFallOffOrDeath(g_carObjects[0]);
             CoinJumpFlasher_SetArmed(g_carObjects[0], 0);
             ItemSelect_Reset(g_itemSelects[0], 0);
