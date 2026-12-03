@@ -155,26 +155,26 @@ struct MorphNode {
     }
 };
 
-struct Pair {
+struct RippleJointPair {
     const char *a, *b;
 };
 
 #include "game/types/clRipple.h"
 
 static const char *sDayModel = "ripple.dat";
-static const Pair sDayPairs[3] = {
+static const RippleJointPair sDayPairs[3] = {
     { "ef_MR_ripple_ripple_a1_joint", "ef_MR_ripple_ripple_a2_joint" },
     { "ef_MR_ripple_ripple_b1_joint", "ef_MR_ripple_ripple_b2_joint" },
     { "ef_MR_ripple_ripple_c1_joint", "ef_MR_ripple_ripple_c2_joint" },
 };
 static const char *sTwilightModel = "ripple_tw.dat";
-static const Pair sTwilightPairs[3] = {
+static const RippleJointPair sTwilightPairs[3] = {
     { "ef_MR_ripple_tw_ripple_a1_joint", "ef_MR_ripple_tw_ripple_a2_joint" },
     { "ef_MR_ripple_tw_ripple_b1_joint", "ef_MR_ripple_tw_ripple_b2_joint" },
     { "ef_MR_ripple_tw_ripple_c1_joint", "ef_MR_ripple_tw_ripple_c2_joint" },
 };
 static const char *sNightModel = "ripple_ni.dat";
-static const Pair sNightPairs[3] = {
+static const RippleJointPair sNightPairs[3] = {
     { "ef_MR_ripple_ni_ripple_a1_joint", "ef_MR_ripple_ni_ripple_a2_joint" },
     { "ef_MR_ripple_ni_ripple_b1_joint", "ef_MR_ripple_ni_ripple_b2_joint" },
     { "ef_MR_ripple_ni_ripple_c1_joint", "ef_MR_ripple_ni_ripple_c2_joint" },
@@ -228,7 +228,7 @@ clRipple::clRipple() {
     const char *cursor;
     HSD_JObj *b;
     HSD_JObj *a;
-    const Pair *pairs;
+    const RippleJointPair *pairs;
     const char *name;
     int count;
     DebugPrintf(" CreateMapEffect : clRipple\n");
@@ -250,8 +250,8 @@ clRipple::clRipple() {
     MObjDefaultClass_Restore();
     cursor=(const char *)pairs;
     for (int i=0;i<count;cursor+=8,i++) {
-        a=ResolveJointByName(model,((const Pair *)cursor)->a);
-        b=ResolveJointByName(model,((const Pair *)cursor)->b);
+        a=ResolveJointByName(model,((const RippleJointPair *)cursor)->a);
+        b=ResolveJointByName(model,((const RippleJointPair *)cursor)->b);
         if (a && b) {
             MorphNode *n=new MorphNode(a,b);
             if (head) head->Append(n);
