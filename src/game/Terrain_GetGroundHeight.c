@@ -133,7 +133,7 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(float *pos, floa
                         outNormal[2] = tri->plane[2];
                     }
                     if (outAttr != 0) {
-                        *outAttr = *(unsigned int *)tri->pad_5C;
+                        *outAttr = tri->attr;
                     }
                     found = 1;
                 } else {
@@ -145,7 +145,7 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(float *pos, floa
                         bestNormal[1] = tri->plane[1];
                         bestNormal[2] = tri->plane[2];
                         haveBest = 1;
-                        bestAttr = *(unsigned int *)tri->pad_5C;
+                        bestAttr = tri->attr;
                     }
                 }
             }
