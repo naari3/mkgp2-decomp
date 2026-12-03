@@ -612,7 +612,7 @@ struct NextWnd {
     }
 };
 
-struct Coin {
+struct MilageCoin {
     float x;
     float y;
     float z;
@@ -627,7 +627,7 @@ struct Coin {
 typedef clSceneInterface SceneBase;
 
 struct clCSSceneCoinMilage : SceneBase {
-    Coin coins[30];
+    MilageCoin coins[30];
     int numCoins;
     clCSModel *model;
     int startMilage;
@@ -1717,7 +1717,7 @@ void clCSSceneCoinMilage::StateCoins() {
     }
     int landed = 0;
     for (int i = 0; i < numCoins; i++) {
-        Coin *c = &coins[i];
+        MilageCoin *c = &coins[i];
         if (c->y >= lbl_806DB224) {
             landed++;
         } else {

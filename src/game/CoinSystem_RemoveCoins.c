@@ -5,27 +5,12 @@
  * already released ones. Stores the number of coins the owner still holds in
  * owner+0x2CC and returns the number removed. */
 
-typedef struct Coin {
-    int active;                /* 0x00 */
-    unsigned char pad04[0xC];
-    struct CoinOwner *owner;   /* 0x10 */
-    int count;                 /* 0x14 */
-    int state;                 /* 0x18 */
-    float timer;               /* 0x1C */
-    unsigned char pad20[0x14];
-    float t34;                 /* 0x34 */
-    unsigned char pad38[0x88];
-} Coin;
-
-typedef struct CoinOwner {
-    unsigned char pad000[0x2CC];
-    int coinsHeld; /* 0x2CC */
-} CoinOwner;
+#include "game/types/Coin.h"
 
 extern Coin *g_coinRows;
 extern int g_coinRowCount;
 
-int CoinSystem_RemoveCoins(CoinOwner *owner, int n)
+int CoinSystem_RemoveCoins(CoinKart *owner, int n)
 {
     int removed;
     int held;
@@ -57,16 +42,16 @@ int CoinSystem_RemoveCoins(CoinOwner *owner, int n)
         if (c->owner == owner && c->count >= 0) {
             c->count -= removed;
             if (c->count < 0) {
-                c->active = 1;
+                c->mode = 1;
                 c->state = 5;
                 c->timer = t;
-                c->t34 = 0.0f;
+                c->scale = 0.0f;
                 t += 5.0f;
             } else {
                 held++;
             }
         }
     }
-    owner->coinsHeld = held;
+    owner->coins = held;
     return removed;
 }
