@@ -215,7 +215,6 @@ extern "C" {
 void Sprite_SetupAnim(void *spr, int id, int a, int b);
 void SpriteAnim_SetFlag(void *spr, int flag);
 extern const float lbl_806D9D40;
-#pragma defer_codegen off
 /* fakematch (pragma): the target loads the offset constant again for the negated arm
  * (`lfs f31,C; ... lfs f0,C; fneg f31,f0`); natural code has no pragma and CSEs the load. */
 #pragma push
@@ -420,7 +419,6 @@ int RoundTiles_SetState(clFlowRound *self, int index, int state) {
     return 1;
 }
 #pragma pop
-#pragma defer_codegen reset
 }
 
 /* Draw is generated in place; with -inline deferred the rest of the TU is

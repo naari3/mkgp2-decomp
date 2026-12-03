@@ -1159,6 +1159,5 @@ clCSResultChallenge::~clCSResultChallenge() {
     ReleaseResource(0x16D2);
 }
 
-#pragma defer_codegen off
 
 

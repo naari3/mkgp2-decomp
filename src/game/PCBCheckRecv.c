@@ -216,7 +216,6 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
     return 1;
 }
 
-#pragma push
 /* Only fields observed by SendToAllPeers. */
 typedef struct SendPeerSlot {
     BITFIELDS3(unsigned char unusedHead:1, unsigned char role:3, unsigned char unusedLow:4)
@@ -298,7 +297,6 @@ int PCBComm_SendToAllPeers(void)
     }
     return 1;
 }
-#pragma pop
 
 /* Only the communication bytes observed in ComputeSyncState are described. */
 typedef unsigned char u8;

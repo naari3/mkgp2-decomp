@@ -1117,14 +1117,12 @@ static inline void Shell_AttachToJoint(CoinShell *self) {
     }
 }
 
-#pragma push
 /* Coin game update and its inline helpers. */
 struct CoinCourseParams {
     int shellWait;             /* 0x00 */
     unsigned char pad4[0xC];
     unsigned char loseShellOnHit; /* 0x10 */
 };
-#pragma pop
 
 /* same __vt__9clCGameKP as CoinInputPlayer, with the slot at 0x28 typed */
 struct CoinUpdatePad {

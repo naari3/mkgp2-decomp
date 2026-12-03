@@ -855,7 +855,6 @@ extern const char lbl_806D8048[];
 extern const char lbl_806D8050[];
 extern const char lbl_806D8058[];
 
-#pragma push
 static const char *g_attractSpriteFiles[12] = {
     lbl_803643DC, lbl_803643F0, lbl_80364404, lbl_80364418, lbl_8036442C, lbl_80364440, lbl_80364454, lbl_80364468, lbl_8036447C, lbl_80364490, lbl_803644A8, lbl_803644BC,
 };
@@ -1025,7 +1024,6 @@ extern const char *g_attractKindNames[15] = {
     lbl_80367438, lbl_806D8020, lbl_806D8028, lbl_806D8030, lbl_806D8038, lbl_806D8040, lbl_806D8048, lbl_806D8050, lbl_80367444, lbl_80367454, lbl_80367464, lbl_80367470, lbl_8036747C, lbl_806D8058, 0,
 };
 
-#pragma pop
 
 /* ---- formerly SceneFactory_8014D540.cpp ---- */
 
@@ -4969,7 +4967,6 @@ extern "C" void *clCSPartsSales_Create(int a) {
     Frame_UpdatePerFrameState();
     return new clCSPartsSales(a);
 }
-#pragma auto_inline on
 extern "C" List *LayerList_dtor(List *self, short flag)
 {
     if (self) {
@@ -4987,7 +4984,6 @@ extern "C" List *LayerList_dtor(List *self, short flag)
     }
     return self;
 }
-#pragma auto_inline off
 extern "C" void *SceneCache_AcquireACamera(void *p0, int p1) {
     return SceneCache_Acquire((SceneCacheList *)p0, p1, 2);
 }

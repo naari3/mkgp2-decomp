@@ -671,7 +671,6 @@ int ItemEffectImpact_TryArm(ItemEffectImpactSlot *slot, void *velocity, void *po
 
 /* 0x80053E68..0x80053E8C (was ItemEffectDamp_Init.c) */
 extern "C" {
-extern const float lbl_806D27F8;
 }
 namespace unit_ItemEffectDamp_Init {
 extern "C" {
@@ -721,8 +720,6 @@ extern "C" int ItemEffectDamp_TryArm(DampArmSlot *slot, const ArmVec *__restrict
 /* 0x80053C70..0x80053D80 (was ItemEffectQuake_Init.c) */
 extern "C" {
 extern void KartItem_SetCarObjectField2d4Float(void *car, float value);
-extern const float lbl_806D27F8;
-extern const float lbl_806D27FC;
 extern const float lbl_806D2800;
 }
 namespace unit_ItemEffectQuake_Init {
@@ -876,10 +873,6 @@ extern "C" int ItemEffect_TornadoLift(TLEffect *self, const TLMtx *pose)
 
 /* 0x8005399C..0x80053AE0 (was ItemEffectJump_Init.c) */
 extern "C" {
-extern void KartItem_SetCarObjectField2d4Float(void *car, float value);
-extern const float lbl_806D27F8;
-extern const float lbl_806D27FC;
-extern const float lbl_806D2800;
 }
 namespace unit_ItemEffectJump_Init {
 extern "C" {
@@ -1142,12 +1135,8 @@ int ItemStateSlotC_TryArm(ItemStateSlotC *slot, void *position, void *velocity, 
 
 /* 0x80053168..0x80053290 (was ItemState_InitKeyframeBufferAndArm.c) */
 extern "C" {
-extern void KartItem_SetCarObjectField2d4Float(void *car, float value);
 extern struct KartDriver *CarObject_GetRenderObj(void *car);
 extern void ItemEffectBus_ClearMask(void *bus, unsigned long long mask);
-extern const float lbl_806D27F8;
-extern const float lbl_806D27FC;
-extern const float lbl_806D2800;
 }
 namespace unit_ItemState_InitKeyframeBufferAndArm {
 extern "C" {
@@ -1215,7 +1204,6 @@ namespace unit_ItemEffect_BossGrab {
 /* Boss grab item effect: copies the pose into the grab state. */
 
 extern "C" {
-extern const float lbl_806D27F8;
 void ItemEffectBus_OrMask(void *, unsigned long long);
 }
 

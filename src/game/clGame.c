@@ -4696,7 +4696,6 @@ float lbl_8040DE74[2][4] = {
     {65535.0f, 65535.0f, 65535.0f, 65535.0f},
     {65535.0f, 65535.0f, 65535.0f, 65535.0f},
 };
-#pragma push
 
 /* element type read off the values (all floats), not from code */
 float TaMode_GetDemoCameraBookend_data_8040DE94[204] = {
@@ -4727,7 +4726,6 @@ float TaMode_GetDemoCameraBookend_data_8040DE94[204] = {
     0.0f, 0.0f, -100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
     -100.0f, 0.0f, 0.0f, 0.0f
 };
-#pragma pop
 
 /* Race context unit, .text 0x8009BAC4..0x8009DD64: race/rank/kart-slot
  * accessors, course table getters, SetCourseParams, the player-data

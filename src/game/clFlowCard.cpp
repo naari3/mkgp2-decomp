@@ -48,7 +48,6 @@ template <class T> struct Own {
     T *operator->() const throw() { return p; }
 };
 
-#pragma push
 template <class T> Own<T>::~Own() throw() { delete p; }
 
 /* Same as Own, but its destructor is never inlined. */
@@ -58,7 +57,6 @@ template <class T> struct OwnX {
     ~OwnX() throw();
     T *operator->() const throw() { return p; }
 };
-#pragma pop
 
 template <class T> OwnX<T>::~OwnX() throw() {
     delete p;
@@ -2664,7 +2662,6 @@ void NameEntry::Commit() {
     PlayNameDecideSE();
 }
 
-#pragma push
 void NameEntry::Update() {
     int vert;
     int c;
@@ -2733,7 +2730,6 @@ void NameEntry::Update() {
         (*it)->Tick();
     }
 }
-#pragma pop
 
 void NameEntry::DrawKeys() {
     NameKey *k;
