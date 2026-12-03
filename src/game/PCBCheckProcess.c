@@ -1,34 +1,16 @@
 #include "game/types/pcb_link.h"
 #include "game/types/bitfields.h"
 /* Observed link-slot storage only; no foreign data is owned by this TU. */
-typedef struct PcbConnection { unsigned char pad0[0xC]; int state; } PcbConnection;
-typedef union PcbLinkFlags {
-    struct {
-        BITFIELDS7(unsigned char local:1, unsigned char reserved6:1, unsigned char polled:1, unsigned char receiving:1, unsigned char reserved3:1, unsigned char dirty:1, unsigned char reserved0:2)
-        BITFIELDS2(unsigned char reserved7:1, unsigned char low:7)
-    } byte;
-    struct { BITFIELDS3(unsigned short upper:6, unsigned short id:3, unsigned short lower:7) } half;
-} PcbLinkFlags;
-typedef struct PcbLinkSlot {
-    struct { BITFIELDS3(unsigned char unused7:1, unsigned char team:3, unsigned char unusedLow:4) } hdr;
-    unsigned char header[0x2B];
-    unsigned char samples[64][0x28];
-    PcbConnection* primary;
-    PcbConnection* secondary;
-    PcbLinkFlags flags;
-    short timeout;
-    signed char readIndex, writeIndex;
-    unsigned char padA3A[2];
-} PcbLinkSlot;
+#include "game/types/PcbLinkSlot.h"
 extern PcbLinkSlot PCBCheckRecv_bss_805A6154[];
-extern PcbConnection* PCBCheck_ProcessLinks_bss_805A6134[];
+extern TCPConn* PCBCheck_ProcessLinks_bss_805A6134[];
 extern unsigned char g_pcbCommEnabled, lbl_806D1191, g_pcbSyncReady, g_flowTitleActive;
 extern int g_localPcbRole, g_myPcbId;
 extern void* g_pcbListener;
-extern unsigned char TCPConn_Poll(PcbConnection*, unsigned char);
-extern void TCPConn_Close(PcbConnection*);
-extern int TCPConn_Reset(PcbConnection*);
-extern void TCPConn_Init(PcbConnection*, int, int, int);
+extern unsigned char TCPConn_Poll(TCPConn*, unsigned char);
+extern void TCPConn_Close(TCPConn*);
+extern int TCPConn_Reset(TCPConn*);
+extern void TCPConn_Init(TCPConn*, int, int, int);
 extern int PCBCheck_StateSet(void*);
 extern void* memset(void*, int, unsigned long);
 
@@ -159,7 +141,7 @@ int PCBCheck_ProcessLinks(void)
             } else slot->timeout = 0;
         }
         if (recover == 1) {
-            if (g_localPcbRole != 0 && slot->hdr.team == g_localPcbRole) {
+            if (g_localPcbRole != 0 && slot->hdr.bits.team == g_localPcbRole) {
                 PCBCheck_ResetAll(base);
                 PCBCheck_StateSet(g_pcbListener);
                 lbl_806D1191 = 1;
