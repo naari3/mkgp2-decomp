@@ -19,19 +19,19 @@ clNormal3D::clNormal3D(const char *filename, int useSkinModel) {
 
     archive    = (void *)0;
     sceneData  = (void *)0;
-    jobjRoot   = (void *)0;
-    scaleSpeed = defaultF;
-    flag_03    = 0;
+    root       = 0;
+    frame      = defaultF;
+    animated   = 0;
     pos_18     = 0;
     pos_1c     = 0;
-    pos_20     = 0;
+    savedRotation = 0;
     flag_01    = 0;
-    jobjRoot   = (void *)0;   /* intentional double-store */
-    modelM     = (void *)0;
+    root       = 0;   /* intentional double-store */
+    model      = (void *)0;
     flag_38    = 0;
     flag_39    = 0;
-    jobjList   = (void *)0;
-    jobjCount  = -1;
+    table      = 0;
+    count      = -1;
     animIdx    = 0;
     enabled    = 1;
     alpha_4c   = defaultF;

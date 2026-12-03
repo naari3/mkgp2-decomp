@@ -12,8 +12,17 @@ struct HSD_RObj;
 /* Merged from 38 per-TU views by tools/struct_merge.py: members are
  * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct HSD_JObj HSD_JObj;
+
+/* The class record every joint points at (HSD_JObjInfo); +0x50 is the
+ * callback HSD_AObjInterpretAnim runs for each animated joint. */
+typedef struct HSD_JObjInfo {
+    /* 0x000 */ unsigned char pad_000[0x50];
+    /* 0x050 */ void (*animate)(void);
+} HSD_JObjInfo;
+
 struct HSD_JObj {
-    /* 0x000 */ unsigned char pad_000[0x8];
+    /* 0x000 */ HSD_JObjInfo *class_info;
+    /* 0x004 */ unsigned char pad_004[0x4];
     /* 0x008 */ struct HSD_JObj *next;
     /* 0x00C */ struct HSD_JObj *parent;
     /* 0x010 */ struct HSD_JObj *child;
