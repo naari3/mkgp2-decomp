@@ -170,7 +170,7 @@ extern "C" void SpriteHandle_Destroy(SpriteHandle *);
 #include "game/types/clCGameDN.h"
 inline TimerDisplay::~TimerDisplay() { for (int i=0;i<7;i++) SpriteHandle_Destroy(digits[i]); }
 #include "game/types/WeatherSystem.h"
-struct LandingMarker { virtual ~LandingMarker(); virtual void Draw(); char data[0x1C]; LandingMarker(const void *, int); };
+#include "game/types/clCSModel.h"
 
 inline JDCamera::JDCamera(void *s) {
     state = 0;
@@ -217,11 +217,11 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
     delay = 0;
     spin = 0.0f;
     sparkle = 0;
-    markers[0] = new LandingMarker(m0, 1);
+    markers[0] = new clCSModel((void *)m0, 1);
     clCSModel_SetScreenScale(markers[0], 0.0f, lbl_806DAD70);
     clCSModel_SetScale(markers[0], lbl_806DAE0C, lbl_806DAE0C, lbl_806DAE0C);
     clCSModel_SetPos(markers[0], pos->x, pos->y, pos->z);
-    markers[1] = new LandingMarker(m1, 1);
+    markers[1] = new clCSModel((void *)m1, 1);
     clCSModel_SetScreenScale(markers[1], 0.0f, lbl_806DAD70);
     clCSModel_SetScale(markers[1], lbl_806DAE0C, lbl_806DAE0C, lbl_806DAE0C);
     clCSModel_SetPos(markers[1], pos->x, pos->y, pos->z);
@@ -963,7 +963,7 @@ static inline VObj *GetItemBoxMan() {
     return SINGLETON_INSTANCE(g_itemBoxManager);
 }
 
-extern "C" { void clCSModel_SetScreenPos(LandingMarker *,float,float); void clCSModel_SetRotationY(LandingMarker *,float); void clCSModel_SetAlpha(LandingMarker *,float); }
+extern "C" { void clCSModel_SetScreenPos(clCSModel *,float,float); void clCSModel_SetRotationY(clCSModel *,float); void clCSModel_SetAlpha(clCSModel *,float); }
 static inline void DrawDigit(LandingGrid *d, GridCell *g) {
     GridCell *h = g;
     clCSModel_SetScreenPos(d->markers[0], h->x, g->y);

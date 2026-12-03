@@ -21,7 +21,7 @@ struct HSD_LObj;
 struct HUD;
 struct KartMovement;
 struct SpriteHandle;
-struct LandingMarker;
+struct clCSModel;
 
 #include "game/types/TimerDisplay.h"
 
@@ -74,7 +74,7 @@ struct GridCell {
 
 /* The coin grid of the result: pending coins pop in one by one at next. */
 struct LandingGrid {
-    LandingMarker *markers[2];
+    clCSModel *markers[2];
     int next,pending,delay;
     float spin;
     int sparkle;
