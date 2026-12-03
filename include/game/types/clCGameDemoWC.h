@@ -8,7 +8,7 @@ struct clNormal3D;
 struct DemoDriver;
 struct DemoTornado;
 struct HSD_JObj;
-struct DemoWCAux;
+struct clWCBlossom;
 typedef float Mtx[3][4];
 
 /* The WC challenge cup's opening demo (clCGameDemoWC/). */
@@ -23,7 +23,7 @@ struct clCGameDemoWC : clCGameDemo {
     Mtx matrix;
     HSD_JObj *joint;
     int event;
-    DemoWCAux *aux;
+    clWCBlossom *blossom; /* the falling blossoms */
     clCGameDemoWC();
     virtual int Update();
     virtual void Draw();
