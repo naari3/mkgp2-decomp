@@ -1,8 +1,4 @@
-class EffectResource {
-public:
-    virtual void v0();
-    virtual void Release();
-};
+#include "game/types/EffectResource.h"
 
 #include "game/types/EffectState.h"
 

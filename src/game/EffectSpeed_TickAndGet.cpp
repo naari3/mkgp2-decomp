@@ -1,9 +1,4 @@
-class EffectResource {
-public:
-    virtual void v0();
-    virtual void Release();
-    virtual void Update();
-};
+#include "game/types/EffectResource.h"
 
 struct EffectKart {
     unsigned char pad[0x9C];
