@@ -30,11 +30,7 @@ struct VtxHandle {
     char pad[8];
     VtxAttr *attrs;
 };
-struct DObj {
-    char pad[8];
-    void *mobj;
-    VtxHandle *handle;
-};
+#include "game/types/DObj.h"
 
 extern "C" {
 DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
@@ -135,7 +131,7 @@ WaveTex::WaveTex(HSD_JObj *joint) {
     int i, bytes, attr;
     Reset();
     node = HSD_JObjGetDObj(joint);
-    handle = node ? node->handle : 0;
+    handle = node ? (VtxHandle *)node->pobj : 0;
     if (!handle) goto fail;
     original = handle->attrs;
     for (i = 0; (attr = original[i].attr) != 255; i++) {

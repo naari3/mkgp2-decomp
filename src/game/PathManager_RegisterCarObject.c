@@ -7,7 +7,7 @@
 typedef struct PathMgr {
     unsigned char pad0[0x10];
     PathEntry entries[8];
-    int field4D0;
+    int bonusLap;  /* laps that already gave the timer bonus (PathManager_UpdateAll) */
 } PathMgr;
 
 extern const float lbl_806D24E8;
@@ -39,7 +39,7 @@ int PathManager_RegisterCarObject(PathMgr *self, float *px, float *py, float *pz
         return -1;
     }
     e = &self->entries[slot];
-    self->field4D0 = 0;
+    self->bonusLap = 0;
     e->node = Waypoint_FindBestAhead(self, 0, 0, 3, *px, *py, *pz, &e->distance);
     e->field8 = 0;
     e->px = px;

@@ -816,8 +816,29 @@ trees take about 10 GB with `--keep`.
   them with `for (int i ...) {}` -> `{ int i; for (i ...) {} }` (a block per
   loop keeps the register allocation; one shared counter does not), name the
   unnamed parameters, typedef the struct tags, then merge. Done so far:
-  DrawEffectKartFx.c, DrawEffectItemFx.c, DrawEffectCallbacks.c; the pieces
-  between them are still separate.
+  DrawEffectKartFx.c (0x800B53BC..0x800B8054), DrawEffectItemFx.c
+  (0x800BD1BC..0x800C80C0), DrawEffectCallbacks.c (0x800C80C0..0x800CC130);
+  the 19 KartFx*.cpp pieces between the first two are still separate.
+- The tables of that TU that look like named constants are local aggregate
+  initialisers (`float periods[4] = { 30, 45, 60, 75 };` inside the case
+  that uses it): written that way the copy matches (`lis/addi` and loads
+  off that register, where a visible `const` definition gives `lwzu`), and
+  locals take their stack slots in order of declaration, block-locals and
+  by-value temporaries included. What blocks the last join
+  (DrawEffectItemFx.c + DrawEffectCallbacks.c, 2026-12-03): the table of
+  DrawEffect_Cb_KartItemTrail_4Phase lies at 0x8032A7D0, before the tables
+  of the function in front of it (RalySmokeVariant, 0x8032A7E0), so as a
+  local initialiser it lands 0x30 too late, and as a `const` defined above
+  it the copy changes. It stays defined in DrawEffectItemFx.c and declared
+  non-const `extern` in DrawEffectCallbacks.c until the order MWCC emits
+  these tables in is understood (the block 0x8032A430..0x8032A7E0 is not in
+  function order either). The strings 0x8032A890..0x8032A9F8 in
+  autodata/rodata_8032A890.c are this TU's joint names
+  (Effect_DriftExplosion_Res7A table in .data).
+- An autodata unit inside a range to merge: hand_merge.py has no Object
+  line for it; paste its definitions into the file at the right place,
+  drop its splits.txt entry and its line in autodata/align4.txt, extend the
+  file's section range. `X[1] = { {..} }` there is a plain object.
 
 - Hand-called destructors (2026-12-03, lane 1): `Object_DtorWithGXSync(m, 1)`
   and other `X_Dtor(p, 1)` calls on a typed C++ member become `delete m` /

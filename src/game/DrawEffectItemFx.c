@@ -9,6 +9,15 @@
 #include "game/types/StatePair.h"
 #include "game/types/HornBlastCurve.h"
 #include "game/types/CameraView.h"
+#include "game/types/SparkVec3.h"
+#include "game/types/ChargeVec3.h"
+#include "game/types/ChargePlacement.h"
+#include "game/types/PhaseTable.h"
+#include "game/types/SmokeVec.h"
+#include "game/types/WaveGlowVec3.h"
+#include "game/types/RingVec.h"
+#include "game/types/ChildOffsets.h"
+#include "game/types/PeriodTable.h"
 #include "game/types/VfxSlot.h"
 #include "game/singleton.h"
 #include "game/types/ChildOffsets.h"
@@ -87,6 +96,66 @@ const Vec lbl_8032A400 = { -2.0f, 0.0f, 0.0f };
 const Vec lbl_8032A40C = { 2.0f, 0.0f, 0.0f };
 const Vec lbl_8032A418 = { 0.0f, 0.0f, 0.0f };
 const Vec lbl_8032A424 = { 0.0f, 0.0f, -7.0f };
+
+/* Constants of the callbacks before and after this part of the file
+ * (0x800B53BC..0x800CC130 share this block). */
+const SparkVec3 KartFx_DriftSparkParticleTick_rodata_8032A430[10] = {
+    { 1.0f, 1.0f, 1.0f },
+    { 1.0f, 0.8f, 0.8f },
+    { 0.8f, 1.0f, 0.8f },
+    { 0.8f, 0.8f, 1.0f },
+    { 0.8f, 1.0f, 1.0f },
+    { 1.0f, 0.8f, 1.0f },
+    { 1.0f, 1.0f, 0.8f },
+    { 1.0f, 0.3f, 0.5f },
+    { 1.0f, 0.8f, 0.0f },
+    { 0.7f, 0.3f, 1.0f }
+};
+const ChargePlacement KartFx_BoostChargeIconTick_rodata_8032A4A8[11] = {
+    { { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { -1.5f, 2.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { 0.0f, 3.5f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { 1.5f, -1.5f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { -2.0f, 5.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { 1.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { -1.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { -1.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { 0.5f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } }
+};
+const float KartFx_FlashOrbitTick_rodata_8032A5B0[43] = {
+    0.3f, -0.3f, -1.0f, 1.0f, 0.0f, 2.0943947f, 4.1887894f, -0.17453289f,
+    0.0f, 0.17453289f, 0.0f, 5.0f, 4.0f, 0.0f, 5.0f, 4.0f,
+    0.0f, 3.0f, 5.0f, 0.0f, 4.0f, 4.0f, 0.0f, 3.0f,
+    3.5f, 0.0f, 3.0f, 5.0f, 0.0f, 3.0f, 3.0f, 0.0f,
+    4.0f, 3.5f, 0.0f, 5.0f, 4.0f, 0.0f, 5.0f, 4.0f,
+    0.0f, 3.0f, 4.0f
+};
+/* decl: DustPositions */
+const float KartFx_DustStreamerPieceTick_rodata_8032A65C[30] = {
+    0.0f, 0.83f, 0.0f, -0.65f, -0.46f, 0.01f, -0.71f, 0.2f,
+    0.02f, -0.63f, 0.57f, 0.03f, 0.42f, 0.43f, 0.04f, 0.64f,
+    -0.09f, 0.05f, 0.63f, -0.55f, 0.06f, 1.0f, 0.3f, 0.5f,
+    1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f
+};
+const PhaseTable DrawEffect_Cb_KartWheel_DualSpawn_rodata_8032A6D4 = { { 0.0f, 4.712388f, 1.570796f, 3.141592f } };
+const char lbl_8032A6E4[] = "muteki_muteki_b_joint";
+const char lbl_8032A6FC[] = "muteki_muteki_p_joint";
+const char lbl_8032A714[] = "muteki_muteki_y_joint";
+/* 8-aligned in the original: probably the first object of a TU */
+const SmokeVec Effect_SmokeRing3_Update_rodata_8032A730 __attribute__((aligned(8))) = { { 0.0f, 2.0943947f, 4.1887894f } };
+const SmokeVec Effect_SmokeRing3_Update_rodata_8032A73C = { { -0.34906578f, 0.0f, 0.34906578f } };
+const Vec Effect_KartWaveGlow_Update_rodata_8032A748 = { 0.0f, 10.0f, -10.0f };
+const RingVec Effect_CompoundRing_PlaceChildren_rodata_8032A754 = { { 0.8f, 0.6f, 0.4f } };
+const RingVec Effect_CompoundRing_PlaceChildren_rodata_8032A760 = { { 0.0f, 0.5235987f, 0.87266445f } };
+const ChildOffsets DrawEffect_KartWheel_TripleChildUpdate_rodata_8032A76C = { { -1.0f, -1.0f, -1.0f } };
+const char lbl_8032A778[] = "muteki_muteki_b_joint";
+const char lbl_8032A790[] = "muteki_muteki_p_joint";
+const char lbl_8032A7A8[] = "muteki_muteki_y_joint";
+typedef struct { const char *joints[3]; } StarJoints;
+const StarJoints Effect_StarBurst_Update_rodata_8032A7C0 = { { lbl_8032A778, lbl_8032A790, lbl_8032A7A8 } };
+const PeriodTable DrawEffect_Cb_KartItemTrail_4Phase_rodata_8032A7D0 __attribute__((aligned(8))) = { { 30.0f, 45.0f, 60.0f, 75.0f } };
 
 extern const Vec EffectVfx10_KartTrail_Tick_data_8041A274;
 extern unsigned char *PcbSlot_GetByIndex(int pcbIdx);
@@ -3380,7 +3449,6 @@ void Effect_KartAuraCompound_Update(DrawEffect *effect) {
 
 /* Wave glow follows the kart root with a local-space offset. */
 
-extern const Vec Effect_KartWaveGlow_Update_rodata_8032A748;
 extern const float lbl_806D540C, lbl_806D5424;
 
 void Effect_KartWaveGlow_Update(DrawEffect *effect) {
@@ -3836,8 +3904,6 @@ void Effect_SparkPlain_Update(DrawEffect *effect) {
 }
 
 /* Target-observed field view; live Ghidra types were unavailable. */
-typedef struct { const char *joints[3]; } StarJoints;
-extern const StarJoints Effect_StarBurst_Update_rodata_8032A7C0;
 extern const float lbl_806D54F8, lbl_806D54FC, lbl_806D54E8, lbl_806D552C;
 extern const float lbl_806D54C8, lbl_806D54CC, lbl_806D54C4, lbl_806D5530;
 extern const float lbl_806D5534, lbl_806D54B8, lbl_806D5514;
@@ -4572,6 +4638,39 @@ void Effect_Explosion_Compound_Update(DrawEffect *effect) {
 
 /* per child: three times, three scales, three alphas */
 float Effect_KartJoint12_3Stage_Update_data_8041A428[3][9] = { 0.0f, 2.0f, 4.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 2.0f, 3.0f, 4.0f, 0.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 4.0f, 5.5f, 7.0f, 1.0f, 1.5f, 2.0f, 1.0f, 0.5f, 0.0f };
+/* joints of the shock ring (Effect_DriftExplosion_Res7A_JointChain_Update), in order */
+extern const char lbl_8032A890[];
+extern const char lbl_8032A8A8[];
+extern const char lbl_8032A8C0[];
+extern const char lbl_8032A8D8[];
+extern const char lbl_8032A8F0[];
+extern const char lbl_8032A908[];
+extern const char lbl_8032A920[];
+extern const char lbl_8032A938[];
+extern const char lbl_8032A950[];
+extern const char lbl_8032A968[];
+extern const char lbl_8032A980[];
+extern const char lbl_8032A998[];
+extern const char lbl_8032A9B0[];
+extern const char lbl_8032A9C8[];
+extern const char lbl_8032A9E0[];
+const char *Effect_DriftExplosion_Res7A_JointChain_Update_data_8041A494[15] = {
+    lbl_8032A890,
+    lbl_8032A8A8,
+    lbl_8032A8C0,
+    lbl_8032A8D8,
+    lbl_8032A8F0,
+    lbl_8032A908,
+    lbl_8032A920,
+    lbl_8032A938,
+    lbl_8032A950,
+    lbl_8032A968,
+    lbl_8032A980,
+    lbl_8032A998,
+    lbl_8032A9B0,
+    lbl_8032A9C8,
+    lbl_8032A9E0
+};
 extern const float lbl_806D555C, lbl_806D5570, lbl_806D55D8, lbl_806D5584;
 extern void Mtx_TransposeToMtx44(float (*)[4], const void *);
 
