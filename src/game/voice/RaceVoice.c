@@ -2809,7 +2809,7 @@ extern unsigned char lbl_806D1734[8];
 extern unsigned char lbl_806D1750;
 extern unsigned char lbl_806D1760;
 extern unsigned char lbl_806CFD36;
-extern signed char lbl_806D178F;
+extern signed char g_coinStreakCount;
 extern const float lbl_806D9818, lbl_806D981C, lbl_806D9820;
 static inline void RaceVoice_AdvanceClip(VoiceClip **clip, int id) {
 *clip += id;
@@ -3062,10 +3062,10 @@ return;
 } else {
 lbl_806CFD36 = 0;
 }
-if (lbl_806D178F >= 5 &&
+if (g_coinStreakCount >= 5 &&
 VoiceQueue_Push(RaceVoice_Character(data, (&g_raceEntryArray[g_taMinLapPlayerIndex])->character, (&g_raceEntryArray[g_taMinLapPlayerIndex])->id) , 0x1E, 0, 1)) {
 VoiceQueue_Push(0x25F, 0x1E, 0, 0);
-lbl_806D178F = 0;
+g_coinStreakCount = 0;
 return;
 }
 }
@@ -5334,17 +5334,17 @@ return 1;
 }
 
 /* ==== game/fn_801B377C.c (0x801b377c) ==== */
-extern OSTime lbl_806D1798;
+extern OSTime g_coinStreakLastTime;
 void VoiceSystem_CountCoinStreak(void) {
 OSTime now;
 if (g_voiceSystemInitDone) {
 now = OSGetTime();
-if ((float)((now - lbl_806D1798) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / 1000.0f <= 0.8f) {
-lbl_806D178F = lbl_806D178F + 1;
+if ((float)((now - g_coinStreakLastTime) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / 1000.0f <= 0.8f) {
+g_coinStreakCount = g_coinStreakCount + 1;
 } else {
-lbl_806D178F = 1;
+g_coinStreakCount = 1;
 }
-lbl_806D1798 = now;
+g_coinStreakLastTime = now;
 }
 }
 
@@ -6348,7 +6348,7 @@ lbl_806D17C8 = now;
 lbl_806D17D0 = now;
 Voice_bss_806D17D8 = now;
 g_voiceStreamTime = now;
-lbl_806D1798 = now;
+g_coinStreakLastTime = now;
 g_bgmStateTimeHi = now;
 ((unsigned char *)&g_raceCurrentSpeakerId)[8] = 0;
 g_voiceSystemInitDone = 1;

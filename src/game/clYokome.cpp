@@ -24,7 +24,7 @@ void *GetInputManager(void);
 #include "game/types/JobRunner.h"
 
 extern "C" JobRunner *g_jobRunner;
-extern "C" JobRunner lbl_806D1A20;
+extern "C" JobRunner g_jobRunnerStorage;
 
 /* ---- clJobRunner debug mode ---- */
 
@@ -333,7 +333,7 @@ void clYokome::Draw() {
 
 extern "C" JobRunner *JobRunner_GetInstance(void) {
     if (g_jobRunner == 0) {
-        g_jobRunner = &lbl_806D1A20;
+        g_jobRunner = &g_jobRunnerStorage;
     }
     return g_jobRunner;
 }
@@ -341,7 +341,7 @@ extern "C" JobRunner *JobRunner_GetInstance(void) {
 extern "C" void JobRunner_Destroy(void) {
     if (g_jobRunner != 0) {
         if (g_jobRunner != 0) {
-            memset(&lbl_806D1A20, 0, sizeof(JobRunner));
+            memset(&g_jobRunnerStorage, 0, sizeof(JobRunner));
         }
         g_jobRunner = 0;
     }
