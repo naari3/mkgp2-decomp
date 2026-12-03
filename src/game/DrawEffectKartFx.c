@@ -1,8 +1,6 @@
-#include "game/types/DrawEffect.h"
 #include "game/types/KartFxState.h"
 #include "game/DrawEffectAccess.h"
 #include "game/ItemEffectBusPrivate.h"
-#include "game/types/KartDriver.h"
 #include "game/types/CameraView.h"
 #include "game/DrawEffectWheelPairState.h"
 #include "game/types/PhaseTable.h"
@@ -10,16 +8,9 @@
 #include "game/types/ChargePlacement.h"
 #include "game/types/RayColors.h"
 #include "game/types/FlameCurve.h"
-#include "game/types/Vec.h"
 #include "game/types/StatePair.h"
 #include "game/types/HornBlastCurve.h"
-#include "game/types/SmokeVec.h"
-#include "game/types/RingVec.h"
-#include "game/types/ChildOffsets.h"
-#include "game/types/PeriodTable.h"
-#include "game/types/VfxSlot.h"
 #include "game/singleton.h"
-#include "game/types/DustCurve.h"
 
 /* Shared effect parameter pool, addressed from one section base. */
 const float KartFxExhaustRay_rodata_80329E20[255] = {
@@ -61,27 +52,40 @@ const float KartFxExhaustRay_rodata_80329E20[255] = {
     1000.0f, 83.3333359f, 2000.0f, 83.3333359f, 3000.0f, 83.3333359f, 4000.0f,
     83.3333359f, 5000.0f, 83.3333359f,
 };
+
 const float EffectVfx72_ItemStarAura_Tick_rodata_8032A21C[15] = { 1.79999995f, 1.5f, 1.0f, 1.10000002f, 1.0f, 1.10000002f, 1.29999995f, 1.0f, 1.79999995f, 1.0f, 1.0f, 1.79999995f, 1.79999995f, 0.0f, 0.0f };
+
 const float lbl_8032A258[15] = { 1.5f, 1.10000002f, 1.0f, 1.0f, 1.04999995f, 1.0f, 1.12f, 0.949999988f, 1.0f, 1.10000002f, 1.0f, 2.79999995f, 1.20000005f, 0.0f, 0.0f };
+
 const float lbl_8032A294[15] = { 1.39999998f, 1.10000002f, 1.10000002f, 1.10000002f, 1.10000002f, 1.0f, 1.5f, 1.0f, 1.20000005f, 1.39999998f, 0.200000003f, 1.39999998f, 0.800000012f, 0.0f, 0.0f };
+
 const float lbl_8032A2D0[15] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.29999995f, 1.0f, 0.0f, 0.0f };
+
 const float KartFx_BurnoutChargeTick_rodata_8032A30C[15] = {
     1.05999994f, 1.10000002f, 1.0f, 1.01999998f, 1.0f, 1.04999995f, 1.0f, 1.0f, 1.01999998f, 1.0f, 1.0f, 1.08000004f, 1.0f, 0.0f, 0.0f,
 };
+
 const Vec EffectVfx9_DriftSpark_Tick_rodata_8032A348 = { 1.0f, 0.200000003f, 0.200000003f };
+
 const RayColors lbl_8032A354 = { {
     { 1.20000005f, 0.400000006f, 0.400000006f },
     { 0.800000012f, 0.600000024f, 0.0f },
 } };
+
 const struct { float scales[26]; unsigned int flags[2]; float values[6]; } EffectItemChainIndicator_Tick_rodata_8032A36C = {
     { 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.5f, 1.0f, 1.60000002f },
     { 1, 1 },
     { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f }
 };
+
 const Vec EffectVfx6D_KartSmokeSpark_Tick_rodata_8032A3F4 = { 0.0f, 0.0f, -10.0f };
+
 const Vec lbl_8032A400 = { -2.0f, 0.0f, 0.0f };
+
 const Vec lbl_8032A40C = { 2.0f, 0.0f, 0.0f };
+
 const Vec lbl_8032A418 = { 0.0f, 0.0f, 0.0f };
+
 const Vec lbl_8032A424 = { 0.0f, 0.0f, -7.0f };
 
 /* Constants of the callbacks before and after this part of the file
@@ -98,6 +102,7 @@ const Vec KartFx_DriftSparkParticleTick_rodata_8032A430[10] = {
     { 1.0f, 0.8f, 0.0f },
     { 0.7f, 0.3f, 1.0f }
 };
+
 const ChargePlacement KartFx_BoostChargeIconTick_rodata_8032A4A8[11] = {
     { { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
     { { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
@@ -111,6 +116,7 @@ const ChargePlacement KartFx_BoostChargeIconTick_rodata_8032A4A8[11] = {
     { { -1.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
     { { 0.5f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } }
 };
+
 const float KartFx_FlashOrbitTick_rodata_8032A5B0[43] = {
     0.3f, -0.3f, -1.0f, 1.0f, 0.0f, 2.0943947f, 4.1887894f, -0.17453289f,
     0.0f, 0.17453289f, 0.0f, 5.0f, 4.0f, 0.0f, 5.0f, 4.0f,
@@ -119,6 +125,7 @@ const float KartFx_FlashOrbitTick_rodata_8032A5B0[43] = {
     4.0f, 3.5f, 0.0f, 5.0f, 4.0f, 0.0f, 5.0f, 4.0f,
     0.0f, 3.0f, 4.0f
 };
+
 /* decl: DustPositions */
 const float KartFx_DustStreamerPieceTick_rodata_8032A65C[30] = {
     0.0f, 0.83f, 0.0f, -0.65f, -0.46f, 0.01f, -0.71f, 0.2f,
@@ -126,25 +133,14 @@ const float KartFx_DustStreamerPieceTick_rodata_8032A65C[30] = {
     -0.09f, 0.05f, 0.63f, -0.55f, 0.06f, 1.0f, 0.3f, 0.5f,
     1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f
 };
+
 const PhaseTable DrawEffect_Cb_KartWheel_DualSpawn_rodata_8032A6D4 = { { 0.0f, 4.712388f, 1.570796f, 3.141592f } };
+
 const char lbl_8032A6E4[] = "muteki_muteki_b_joint";
+
 const char lbl_8032A6FC[] = "muteki_muteki_p_joint";
+
 const char lbl_8032A714[] = "muteki_muteki_y_joint";
-/* 8-aligned in the original: probably the first object of a TU */
-const SmokeVec Effect_SmokeRing3_Update_rodata_8032A730 __attribute__((aligned(8))) = { { 0.0f, 2.0943947f, 4.1887894f } };
-const SmokeVec Effect_SmokeRing3_Update_rodata_8032A73C = { { -0.34906578f, 0.0f, 0.34906578f } };
-const Vec Effect_KartWaveGlow_Update_rodata_8032A748 = { 0.0f, 10.0f, -10.0f };
-const RingVec Effect_CompoundRing_PlaceChildren_rodata_8032A754 = { { 0.8f, 0.6f, 0.4f } };
-const RingVec Effect_CompoundRing_PlaceChildren_rodata_8032A760 = { { 0.0f, 0.5235987f, 0.87266445f } };
-const ChildOffsets DrawEffect_KartWheel_TripleChildUpdate_rodata_8032A76C = { { -1.0f, -1.0f, -1.0f } };
-const char lbl_8032A778[] = "muteki_muteki_b_joint";
-const char lbl_8032A790[] = "muteki_muteki_p_joint";
-const char lbl_8032A7A8[] = "muteki_muteki_y_joint";
-typedef struct { const char *joints[3]; } StarJoints;
-const StarJoints Effect_StarBurst_Update_rodata_8032A7C0 = { { lbl_8032A778, lbl_8032A790, lbl_8032A7A8 } };
-const PeriodTable DrawEffect_Cb_KartItemTrail_4Phase_rodata_8032A7D0 __attribute__((aligned(8))) = { { 30.0f, 45.0f, 60.0f, 75.0f } };
-
-
 
 typedef struct DrawEffectParamView {
     unsigned char pad000[0xCC];
@@ -279,11 +275,17 @@ void DrawEffect_ReleaseCallbackResources(DrawEffect *self)
  * fading it in/out with a looping SE 0x9F. */
 
 extern const float lbl_806D51D8; /* 0.05 */
+
 extern const float lbl_806D51EC; /* 0.6 */
+
 extern void CoinJumpFx_SpawnSlots(unsigned char *e);
+
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
+
 extern signed char SoundMgr_CountActiveSEInstances(int se);
+
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
+
 #ifdef __MWERKS__
 extern void SoundMgr_PlaySE_WithChannel(int se, Vec pos, int ch);
 #else
@@ -292,9 +294,13 @@ extern void SoundMgr_PlaySE_WithChannel(int, Vec *, int);
 static inline void SoundMgr_PlaySE_WithChannel_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_WithChannel(se, &pos, ch); }
 #define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByValue
 #endif
+
 extern void KartDriver_GetJoint13_WorldPos(Vec *out, void *kart);
+
 extern float KartFxParam_GetConst1p5(void *kart);
+
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
+
 #ifdef __MWERKS__
 extern void CoinJumpFx_UpdateParticleGrid(void *fx, Vec pos, float scale, float alpha);
 #else
@@ -375,17 +381,27 @@ void FinalLapCoinJump_Tick(DrawEffect *self)
  * frames, fading in over the first 10% and out over the last 30%. */
 
 extern const float lbl_806D51C0; /* 0.0 */
+
 extern const float lbl_806D51C4; /* 1.0 */
+
 extern const float lbl_806D51C8; /* 0.1 */
+
 extern const float lbl_806D51CC; /* 5.0 */
+
 extern const float lbl_806D51E8; /* 0.5 */
-extern const float lbl_806D51F0; /* 1/45 */
+
 extern const float lbl_806D51F4; /* 0.7 */
+
 extern const float lbl_806D51F8; /* 0.3 */
+
 extern const float lbl_806D51FC; /* 16.755157 */
+
 extern const float lbl_806D5200; /* 10.0 */
+
 extern float KartFxParam_GetConst1p5(void *driver);
+
 extern void VfxSlot_SetScaleVec3(void *slot, float x, float y, float z);
+
 extern float Mtx44_GetYawOfPosZ_Padded(void *mtx);
 
 void DrawEffect_Cb_KartVfx_Bind6_YawZ(DrawEffect *self)
@@ -444,11 +460,17 @@ void DrawEffect_Cb_KartVfx_Bind6_YawZ(DrawEffect *self)
  * slightly in front of the kart toward the camera. */
 
 extern const float lbl_806D51D4; /* 0.2 */
+
 extern const float lbl_806D5204; /* 1/21 */
+
 extern const float lbl_806D5208; /* 0.8 */
+
 extern const float lbl_806D520C; /* 1.6 */
+
 extern const float lbl_806D5210; /* -10.0 */
+
 extern const float lbl_806D5214; /* 4.0 */
+
 extern CameraView lbl_805DF3D0;
 
 void DrawEffect_Cb_KartVfx_Bind4or5_Variant(DrawEffect *self)
@@ -548,8 +570,11 @@ void DrawEffect_Cb_BurstSpawner_Bind6Then4or5(DrawEffect *self)
  * that chases the kart, spinning, and scales in and out over its life. */
 
 extern const char *DrawEffect_Cb_MutekiStar_data_8041A334[3];
+
 extern int Rand_RangeIntMax(int max);
+
 extern void VfxSlot_ResolveJoint(void *slot, const char *name);
+
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 
 void DrawEffect_Cb_MutekiStar_VfxA(DrawEffect *self)
@@ -628,7 +653,9 @@ void DrawEffect_Cb_MutekiStar_VfxA(DrawEffect *self)
 }
 
 extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec *in);
+
 extern void Vec3_ScaleXZ(Vec *out, Vec *in, float s);
+
 extern double sin(double x);
 
 /* DrawEffect_Cb_MutekiStar_VfxB (0x800B61D4): companion sparkle that orbits
@@ -822,10 +849,15 @@ void KartFx_DispatchByStateBits(DrawEffect *owner, KartFxState *fx, ItemEffectBu
  * on the first wave, one afterwards), coloured by variant. */
 
 extern const float lbl_806D521C; /* deg->rad */
+
 extern const float lbl_806D5220; /* -180.0 */
+
 extern const float lbl_806D5224; /* 180.0 */
+
 extern const float lbl_806D5230; /* -1.0 */
+
 extern const float KartFxExhaustRay_rodata_80329E20[255];
+
 extern void Effect_ExplosionPiece_Update(DrawEffect *effect);
 
 void DrawEffect_Cb_BurstSpawner_30Frame(DrawEffect *self)
@@ -897,8 +929,11 @@ void DrawEffect_Cb_BurstSpawner_30Frame(DrawEffect *self)
  * the camera. */
 
 extern const float lbl_806D51BC; /* 2.0 */
+
 extern const float lbl_806D5238; /* -1/30 */
+
 extern void VfxSlot_SetUVScroll(void *slot, float u, float v);
+
 extern float KartCharacterParam_GetFxSizeFactor(void *driver);
 
 void DrawEffect_Cb_KartTrail_Bind3E(DrawEffect *self)
@@ -1005,7 +1040,9 @@ void DrawEffect_Cb_MatrixSourced_Bind63(DrawEffect *self)
  * status flag is set. */
 
 extern Vec DrawEffect_Cb_KartItemStatus_Bind0C_data_8041A2B0[11];
+
 extern int Rand_RangeInt(int lo, int hi);
+
 extern void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float x, float y, float z);
 
 void DrawEffect_Cb_KartItemStatus_Bind0C(DrawEffect *self)
@@ -1094,6 +1131,7 @@ void DrawEffect_Cb_KartItemStatus_Bind0C(DrawEffect *self)
  * loops SE 0x99 while the kart's 0x1000000000000000 state bit is set. */
 
 extern void Effect_TwoChild_Res3C_3D_Init(unsigned char *e);
+
 #ifdef __MWERKS__
 extern void Effect_TwoChildRotate_FromPhase150(void *fx, Vec pos, float size, float alpha);
 #else
@@ -1101,10 +1139,6 @@ extern void Effect_TwoChildRotate_FromPhase150(void *fx, Vec pos, float size, fl
 extern void Effect_TwoChildRotate_FromPhase150(void *, Vec *, float, float);
 static inline void Effect_TwoChildRotate_FromPhase150_ByValue(void *fx, Vec pos, float size, float alpha) { Effect_TwoChildRotate_FromPhase150(fx, &pos, size, alpha); }
 #define Effect_TwoChildRotate_FromPhase150 Effect_TwoChildRotate_FromPhase150_ByValue
-#endif
-#ifdef __MWERKS__
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #endif
 
 void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *self)
@@ -1188,11 +1222,17 @@ void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *self)
  * trimmed by postprocess_sdata2_trim.py. */
 
 extern const float lbl_806D5228; /* 1.2 */
+
 extern const float lbl_806D5244; /* 0.25 */
+
 extern const float lbl_806D5248; /* 1.5 */
+
 extern const float lbl_806D524C; /* -50.0 */
+
 extern const float lbl_806D5250; /* -45.0 */
+
 extern const float lbl_806D5254; /* -2.0 */
+
 extern const float lbl_806D5258; /* 0.07 */
 
 static inline void SetPosV(void *slot, Vec v) { VfxSlot_SetPositionFromVec(slot, &v); }
@@ -1361,7 +1401,9 @@ void DrawEffect_Cb_DualBurstSpawner_2x4(DrawEffect *self)
  * random rate and drives both children each frame. */
 
 extern const PhaseTable DrawEffect_Cb_KartWheel_DualSpawn_rodata_8032A6D4;
+
 extern void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self);
+
 extern void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *child, Vec *pos, float scale, float alpha);
 
 static inline float sinf(float x)
@@ -1475,16 +1517,22 @@ void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *self)
     DrawEffect_TickTimer(&d->timers[3]);
 }
 
-/* Sparks thrown back from the kart while it accelerates (resource 2). */
-
 extern const float lbl_806D51C0, lbl_806D51C4, lbl_806D51C8, lbl_806D51D0;
+
 extern const float lbl_806D51D4, lbl_806D51D8, lbl_806D51F8, lbl_806D521C;
+
 extern const float lbl_806D5220, lbl_806D5224, lbl_806D5248, lbl_806D525C;
+
 extern const float lbl_806D5260, lbl_806D5268, lbl_806D526C, lbl_806D527C;
+
 extern const float lbl_806D5280, lbl_806D5284, lbl_806D5288;
+
 typedef struct AuxMotion { unsigned char pad00[0x10]; unsigned long long flags; } AuxMotion;
+
 typedef struct AuxKart { unsigned char pad00[0x304]; AuxMotion *motion; } AuxKart;
+
 int Rand_RangeIntMax(int max);
+
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { VfxSlot_SetPositionFromVec(slot, &pos); }
 
 void KartFx_Slot4C_AuxAccelBurstTick(DrawEffect *effect) {
@@ -1562,33 +1610,40 @@ void KartFx_Slot4C_AuxAccelBurstTick(DrawEffect *effect) {
     if (effect->timers[3]) --effect->timers[3];
 }
 
-/* Colour of the kart's shadow while drift sparks fly: fades towards red,
- * green or blue by the spark level and back. */
-
 typedef struct KartFxKart { unsigned char pad00[0x238]; int enabled; unsigned char pad23C[0xC8]; KartState *state; } KartFxKart;
+
 typedef struct Slot60Colors { unsigned char pad00[0x890]; Vec colors[3]; } Slot60Colors;
+
 extern void *lbl_806D109C;
+
 extern const float lbl_806D51C0, lbl_806D51C4, lbl_806D51D4, lbl_806D51D8;
-extern const float lbl_806D528C, lbl_806D5274;
+
+extern const float lbl_806D528C;
+
 int ShadowBillboard_SetEffectParams(void *, int, float, float, float, float);
+
 extern void Vec3_Lerp(Vec *, Vec, Vec, float);
 
 static inline void *PresentOrNull(void *p) { if (!p) p = 0; return p; }
+
 static inline unsigned char SparkFlag(KartState *s) {
     unsigned char b;
     if ((s->flags & 0x800ULL) == 0) b = 0; else b = 1;
     return b;
 }
+
 static inline void ResetShadow(DrawEffect *e) {
     if (e->flags[1]) ShadowBillboard_SetEffectParams(PresentOrNull(lbl_806D109C), 5,
         lbl_806D51C0, lbl_806D51C0, lbl_806D51C0, lbl_806D51C0);
     e->flags[1] = 0;
 }
+
 static inline int DecayTo(float *value, float step, float minimum) {
     *value -= step;
     if (*value < minimum) return 1;
     return 0;
 }
+
 void KartFx_Slot60_DriftSparkTick(DrawEffect *e) {
     const Slot60Colors *resources = (const Slot60Colors *)KartFxExhaustRay_rodata_80329E20;
     KartState *s = ((KartFxKart *)e->driver)->state;
@@ -1689,16 +1744,20 @@ void KartFx_Slot60_DriftSparkTick(DrawEffect *e) {
     if (e->timers[3]) --e->timers[3];
 }
 
-/* One piece of a dust streamer (resource 0x73 for the first, 0x74 for the
- * other six): grows, hangs behind the kart in camera space, then falls. */
-
 typedef struct DustPositions { Vec entries[7]; } DustPositions;
+
 extern const float lbl_806D51C0, lbl_806D51C4, lbl_806D51C8, lbl_806D51D4;
+
 extern const float lbl_806D51EC, lbl_806D51F8, lbl_806D521C, lbl_806D5220;
+
 extern const float lbl_806D5224, lbl_806D5228;
+
 extern const float lbl_806D5290, lbl_806D5294, lbl_806D5298, lbl_806D529C;
+
 extern const float lbl_806D52A0, lbl_806D52A4, lbl_806D52A8;
+
 int Rand_RangeInt(int lo, int hi);
+
 static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
 
 static inline int Expired(DrawEffect *effect, float decay)
@@ -1808,8 +1867,6 @@ void KartFx_DustStreamerPieceTick(DrawEffect *effect)
     if (effect->timers[3] != 0) --effect->timers[3];
 }
 
-/* Spawns the seven pieces of a dust streamer. */
-
 extern void KartFx_DustStreamerPieceTick(DrawEffect *effect);
 
 void KartFx_DustStreamerSpawnerTick(DrawEffect *effect)
@@ -1824,12 +1881,9 @@ void KartFx_DustStreamerSpawnerTick(DrawEffect *effect)
     DrawEffect_Free(effect);
 }
 
-/* Jump effects: the ring glow (resource 0x3B) and the dust puffs (0x37..0x39),
- * both placed in camera space. */
-
 extern const float lbl_806D521C, lbl_806D5230, lbl_806D5250;
+
 extern const float lbl_806D52A0, lbl_806D52A4, lbl_806D52A8, lbl_806D52AC, lbl_806D52B0;
-int Rand_RangeIntMax(int max);
 
 static inline int Decay(float *value, float step) {
     float minimum = 0.0f;
@@ -1916,9 +1970,8 @@ void KartFx_JumpDustSmokeTick(DrawEffect *effect) {
     else effect->slot.visible = 1;
 }
 
-/* Spawns the dust puff and the ring glow of a jump at a jittered point. */
-
 extern void KartFx_JumpRingGlowTick(DrawEffect *effect);
+
 extern void KartFx_JumpDustSmokeTick(DrawEffect *effect);
 
 void KartFx_Slot68_JumpDustSpawner(DrawEffect *effect) {
@@ -1940,12 +1993,14 @@ void KartFx_Slot68_JumpDustSpawner(DrawEffect *effect) {
     DrawEffect_Free(effect);
 }
 
-/* The flash (resource 0x3B) left where a ring burst, held towards the camera. */
-
 extern const float lbl_806D51C0, lbl_806D51C4, lbl_806D51C8;
+
 extern const float lbl_806D51D0, lbl_806D51D4, lbl_806D51DC, lbl_806D51E8;
+
 extern const float lbl_806D51F8, lbl_806D5200, lbl_806D5214, lbl_806D521C;
+
 extern const float lbl_806D5250, lbl_806D527C, lbl_806D5280;
+
 extern const float lbl_806D52AC, lbl_806D52B4, lbl_806D52B8;
 
 static inline void GrowToLimit(float *value, float step, float limit) {
@@ -1954,12 +2009,14 @@ static inline void GrowToLimit(float *value, float step, float limit) {
     *value = current + step;
     if (maximum < *value) *value = maximum;
 }
+
 static inline void AdvanceTimers(DrawEffect *effect) {
     if (effect->timers[0]) --effect->timers[0];
     if (effect->timers[1]) --effect->timers[1];
     if (effect->timers[2]) --effect->timers[2];
     if (effect->timers[3]) --effect->timers[3];
 }
+
 void KartFx_RingExplodeRayTick(DrawEffect *effect) {
     Vec towardCamera;
     float magnitude;
@@ -1993,10 +2050,6 @@ void KartFx_RingExplodeRayTick(DrawEffect *effect) {
     AdvanceTimers(effect);
 }
 
-/* A ring bursting on the kart (resource 0x3A): four sparks (0x37..0x39)
- * thrown outwards and a flash. */
-
-int Rand_RangeIntMax(int max);
 extern void KartFx_RingExplodeRayTick(DrawEffect *effect);
 
 void KartFx_RingExplodeSparkTick(DrawEffect *effect) {
@@ -2041,6 +2094,7 @@ void KartFx_RingExplodeSparkTick(DrawEffect *effect) {
     else effect->slot.visible = 1;
     AdvanceTimers(effect);
 }
+
 void KartFx_Slot50_RingExplodeTick(DrawEffect *effect) {
     Vec towardCamera;
     float magnitude;
@@ -2088,16 +2142,22 @@ void KartFx_Slot50_RingExplodeTick(DrawEffect *effect) {
     AdvanceTimers(effect);
 }
 
-/* Three streaks (resource 0x11) circling the kart while the boost flag is set. */
-
 typedef struct BoostResources { unsigned char pad00[0x7A0]; Vec yaw; Vec pitch; Vec offsets[11]; } BoostResources;
+
 typedef struct BoostOffsets { Vec entries[11]; } BoostOffsets;
+
 extern const float lbl_806D51BC, lbl_806D51C4, lbl_806D51C8;
+
 extern const float lbl_806D51D8, lbl_806D527C, lbl_806D52BC, lbl_806D52C0;
+
 extern const float lbl_806D52C4, lbl_806D52C8;
+
 extern const float lbl_806D51C0;
+
 extern float KartCharacterParam_GetBoostFxSizeFactor(void *driver);
+
 extern void DrawEffect_NoopUpdate(DrawEffect *self);
+
 extern int KartCharacterParam_GetIdentityIndex(void *driver);
 
 static inline void FreeBoostChildren(DrawEffectLinks *payload) {
@@ -2183,8 +2243,6 @@ void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
     if (payload->timers[3]) --payload->timers[3];
 }
 
-/* Flame on one of the two exhausts (resource 0xD), nudged away from the camera. */
-
 void KartFx_Slot57_BoostFlameTick(DrawEffect *effect) {
     Vec position;
     Vec direction;
@@ -2220,15 +2278,15 @@ void KartFx_Slot57_BoostFlameTick(DrawEffect *effect) {
     else effect->slot.visible = 1;
 }
 
-/* Landing dust: a spawner that releases five puffs (resource 0x6D), three
- * frames apart, which drift up from where the kart came down. */
-
 extern const float lbl_806D51C0, lbl_806D51CC, lbl_806D51D4, lbl_806D51D8;
+
 extern const float lbl_806D51DC, lbl_806D51E8, lbl_806D51F8, lbl_806D5208;
+
 extern const float lbl_806D521C, lbl_806D5220, lbl_806D5224, lbl_806D5228;
+
 extern const float lbl_806D525C, lbl_806D5260, lbl_806D5270, lbl_806D5284;
+
 extern const float lbl_806D52B4, lbl_806D52CC, lbl_806D52D0;
-int Rand_RangeIntMax(int max);
 
 void KartFx_JumpLandPuffPieceTick(DrawEffect *effect) {
     float matrix[4][4];
@@ -2315,13 +2373,14 @@ void KartFx_JumpLandPuffTick(DrawEffect *effect) {
     if (effect->timers[3]) --effect->timers[3];
 }
 
-/* A flash (resource 0x4C) rising beside the kart, placed in camera space;
- * its side offset comes from a per-character table. */
-
 extern const float KartFx_FlashOrbitTick_rodata_8032A5B0[43];
+
 extern const float lbl_806D51BC, lbl_806D51C0, lbl_806D51C4, lbl_806D51C8;
+
 extern const float lbl_806D51D0, lbl_806D51EC, lbl_806D5230, lbl_806D5244, lbl_806D5248;
+
 extern const float lbl_806D52D4, lbl_806D52D8, lbl_806D52DC, lbl_806D52F8, lbl_806D52FC, lbl_806D5300;
+
 extern const double lbl_806D52E0, lbl_806D52E8, lbl_806D52F0;
 
 void KartFx_FlashOrbitTick(DrawEffect *effect) {
@@ -2369,11 +2428,12 @@ void KartFx_FlashOrbitTick(DrawEffect *effect) {
     else effect->slot.visible = 1;
 }
 
-/* One puff of drift smoke (resource 0x71) beside the kart. */
-
 extern const float lbl_806D51C0, lbl_806D51C4, lbl_806D51CC, lbl_806D51DC;
+
 extern const float lbl_806D51E8, lbl_806D5200, lbl_806D5218, lbl_806D521C;
+
 extern const float lbl_806D5220, lbl_806D5224, lbl_806D5280, lbl_806D5304, lbl_806D5308;
+
 static inline void Timers(DrawEffect *effect) {
     if (effect->timers[0] != 0) --effect->timers[0];
     if (effect->timers[1] != 0) --effect->timers[1];
@@ -2425,16 +2485,18 @@ void KartFx_DriftPuffParticleTick(DrawEffect *effect) {
     Timers(effect);
 }
 
-/* Drift smoke under the kart (resource 0x7D, turned towards the camera)
- * and the spawner of its puffs while the drift flags are set. */
-
 extern void KartFx_DriftPuffParticleTick(DrawEffect *effect);
-int Rand_RangeInt(int lo, int hi);
+
 double atan2(double, double);
+
 extern void VfxSlot_SetAnimSpeed(void *slot, float speed);
+
 extern void Mtx44_Inverse_GaussJordan(float out[4][4], float m[4][4]);
+
 extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
+
 extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
+
 static inline unsigned char DriftFlag(KartState *state) {
     unsigned char result;
     if ((state->flags & 0x20000ULL) == 0) result = 0;
@@ -2493,15 +2555,18 @@ void KartFx_DriftPuffTick(DrawEffect *effect) {
     Timers(effect);
 }
 
-/* Ring spinning around the kart while it turns on the spot (resource
- * 0x7C), with its looping sound 0x61. */
-
 typedef struct HornMotion { unsigned char pad00[0x28]; float yawStep; } HornMotion;
+
 typedef struct HornKart { unsigned char pad00[0x304]; HornMotion *motion; } HornKart;
+
 extern const float lbl_806D51C0, lbl_806D51C4, lbl_806D51C8, lbl_806D51D4, lbl_806D530C;
+
 extern float FAbs_FloatAsDouble(float x);
+
 extern void SoundMgr_PlaySE_Positional(int id, Vec pos, int a);
+
 extern void SoundMgr_PlaySE_WithChannel(int sound, Vec position, int channel);
+
 void SoundMgr_StopSE_OrSpecial(int id, int handle);
 
 void KartFx_HornBlastTick(DrawEffect *effect) {
@@ -2572,26 +2637,47 @@ void KartFx_HornBlastTick(DrawEffect *effect) {
  */
 
 typedef struct DispatchFlames { unsigned char side[2]; } DispatchFlames;
+
 extern const DispatchFlames lbl_806DCF30;
+
 extern const float lbl_806D51C0, lbl_806D51BC;
+
 extern void KartFx_HornBlastTick(DrawEffect *effect);
+
 extern void KartFx_DriftPuffTick(DrawEffect *effect);
+
 extern void KartFx_FlashOrbitTick(DrawEffect *effect);
+
 extern void KartFx_JumpLandPuffTick(DrawEffect *effect);
+
 extern void KartFx_Slot57_BoostFlameTick(DrawEffect *effect);
+
 extern void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect);
+
 extern void KartFx_Slot50_RingExplodeTick(DrawEffect *effect);
+
 extern void KartFx_Slot68_JumpDustSpawner(DrawEffect *effect);
+
 extern void KartFx_DustStreamerSpawnerTick(DrawEffect *effect);
+
 extern void KartFx_Slot60_DriftSparkTick(DrawEffect *effect);
+
 extern void KartFx_Slot4C_AuxAccelBurstTick(DrawEffect *effect);
+
 extern void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *effect);
+
 extern void DrawEffect_Cb_DualBurstSpawner_2x4(DrawEffect *effect);
+
 extern void DrawEffect_Cb_WheelSpark_Bind4D(DrawEffect *effect);
+
 extern void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *effect);
+
 extern void DrawEffect_Cb_KartItemStatus_Bind0C(DrawEffect *effect);
+
 extern void DrawEffect_Cb_MatrixSourced_Bind63(DrawEffect *effect);
+
 extern void DrawEffect_Cb_KartTrail_Bind3E(DrawEffect *effect);
+
 extern void DrawEffect_Cb_BurstSpawner_30Frame(DrawEffect *effect);
 
 static inline unsigned char Flag(ItemEffectBus *motion, unsigned long long mask) {
@@ -2735,14 +2821,13 @@ void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *mot
     }
 }
 
-/* A spark of the drift (resource 0x8C) flying across the screen: its
- * position is kept in screen space and put back in front of the camera. */
-
 extern const float lbl_806D51C0, lbl_806D51C4, lbl_806D51D4;
+
 extern const float lbl_806D5208, lbl_806D521C, lbl_806D5220, lbl_806D5224;
+
 extern const float lbl_806D5228, lbl_806D5230, lbl_806D5244, lbl_806D5280;
-extern const float lbl_806D5310, lbl_806D5314, lbl_806D5318, lbl_806D531C, lbl_806D5320;
-int Rand_RangeIntMax(int max);
+
+extern const float lbl_806D5310, lbl_806D5314;
 
 void KartFx_DriftSparkParticleTick(DrawEffect *effect) {
     float matrix[4][4];
@@ -2816,12 +2901,12 @@ void KartFx_DriftSparkParticleTick(DrawEffect *effect) {
     if (effect->timers[3]) --effect->timers[3];
 }
 
-/* The boost charge icon over the kart (resource 0x0E), placed and sized
- * per character. */
-
 extern const ChargePlacement KartFx_BoostChargeIconTick_rodata_8032A4A8[11];
+
 extern const float lbl_806D51C0, lbl_806D51C4;
+
 extern void VfxSlot_SetAnimFrame(void *slot, float frame);
+
 extern void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float sx, float sy, float sz);
 
 void KartFx_BoostChargeIconTick(DrawEffect *effect) {
@@ -2869,21 +2954,26 @@ void KartFx_BoostChargeIconTick(DrawEffect *effect) {
     Mtx44_GetTranslation_RowMajor(&effect->pos, effect->slot.mtx);
 }
 
-/* The burnout / rocket start charge mark over the kart: the mark itself
- * (resource 0x2F, variant 0) or its release flash (0x32, variant 1), with
- * up to four children (0x2D, 0x2E, 0x33 and the arrow 0x30) and the charge
- * sound 0xA3. children[0] is the kart effect controller that spawned it. */
-
 typedef struct BurnOwner { unsigned char pad00[0xE4]; Vec velocity; unsigned char padF0[0x18]; float speed; } BurnOwner;
+
 typedef struct BurnChildCursor { unsigned char preceding[0x10]; DrawEffect *child; } BurnChildCursor;
+
 extern int g_gameMode, g_kartVariant, g_cupId;
+
 double sin(double);
+
 extern unsigned char *PcbSlot_GetByIndex(int pcbIdx);
+
 extern float Mtx44_GetPitchOfPosZ_Padded(const void *);
+
 extern float Mtx44_GetPitchOfNegX(const void *);
+
 extern float Vec3_HorizontalYawTo(const Vec *from, const Vec *to);
+
 extern void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4]);
+
 extern void Matrix4_PreMultiplyRotZ(float angle, float dst[4][4], float src[4][4]);
+
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec v);
 
 static inline int BurnCharacter(KartDriver *kart) {
@@ -3126,19 +3216,24 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
     if(e->timers[3]) --e->timers[3];
 }
 
-
 /* KartFxExhaustRay + EffectVfx10_KartTrail_Tick (0x800BD1BC..0x800BDD74).
  * One TU: both functions address the shared parameter pool (.rodata
  * 0x80329E20..) through one section anchor (regalloc_patterns 13). */
 
 extern int g_kartVariant;
+
 extern int g_gameMode;
+
 extern int g_cupId;
+
 extern const float lbl_806D5348; /* pi */
 
 extern const Vec EffectVfx10_KartTrail_Tick_data_8041A274;
+
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
+
 extern void Matrix4_Copy(float dst[4][4], float src[4][4]);
+
 #ifdef __MWERKS__
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
@@ -3146,17 +3241,22 @@ extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *);
 static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
 #endif
-/* The callers pass the vector by value (the callee gets the address of the
- * copy); most of this file spells the copy out as a named local. */
 
 /* ---- KartFx_BoostExhaustRayTick (0x800BD1BC): boost exhaust ray ---- */
 struct RayKart { unsigned char pad00[0x1F4]; int player, character; };
+
 extern RayColors KartFx_BoostExhaustRayTick_data_8041A280[2];
+
 extern signed char KartFx_BoostExhaustRayTick_bss_806D14B8;
+
 extern const float lbl_806D51D4, lbl_806D52B8;
+
 extern void Mtx44_GetTranslation_ColMajor(Vec *, float m[4][4]);
+
 extern float Mtx44_GetPitchOfPosZ(float m[4][4]);
+
 extern float Mtx44_GetPitchOfNegX_Lean(float m[4][4]);
+
 #ifdef __MWERKS__
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
@@ -3164,6 +3264,7 @@ extern void Vec3_Lerp(Vec *, Vec *, Vec *, float);
 static inline void Vec3_Lerp_ByValue(Vec *a0, Vec a1, Vec a2, float a3) { Vec3_Lerp(a0, &a1, &a2, a3); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
+
 #ifdef __MWERKS__
 extern signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
 #else
@@ -3172,6 +3273,7 @@ extern signed char ItemObject_GetGroundTypeAt(Vec *, float *, int);
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec a0, float *a1, int a2) { return ItemObject_GetGroundTypeAt(&a0, a1, a2); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
+
 #ifdef __MWERKS__
 extern float Item_ProbeForwardGroundPitch(Vec, float, float, float);
 #else
@@ -3180,6 +3282,7 @@ extern float Item_ProbeForwardGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec a0, float a1, float a2, float a3) { return Item_ProbeForwardGroundPitch(&a0, a1, a2, a3); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
 #endif
+
 #ifdef __MWERKS__
 extern float Item_ProbeLateralGroundPitch(Vec, float, float, float);
 #else
@@ -3442,8 +3545,11 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
  * sine over its short life and is aimed outward from the kart. */
 
 extern const float lbl_806D5354; /* 30 degrees in radians */
+
 extern const Vec EffectVfx9_DriftSpark_Tick_rodata_8032A348;
+
 extern float Vec3_ToPitch(const Vec *v);
+
 extern float Vec3_ToYaw(const Vec *v);
 
 static inline int DriftSpark_GetCharacter(KartDriver *driver)
@@ -3580,10 +3686,15 @@ void EffectVfx9_DriftSpark_Tick(DrawEffect *self)
 extern const float lbl_806D5308; /* 12.0 */
 
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
+
 extern void Matrix4_Identity(float m[4][4]);
+
 extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, float dst[4][4], float src[4][4]);
+
 extern void Matrix4_Multiply(float a[4][4], float b[4][4], float out[4][4]);
+
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
+
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 
 static inline int VfxSlot_GetDoneFlag(DrawEffect *self)
@@ -3713,6 +3824,7 @@ void EffectVfx15_StarItemAura_Tick(DrawEffect *self)
 
 /* rear-wheel joint table {2, 3} */
 extern const int lbl_806D51AC;
+
 extern const int lbl_806D51B0;
 
 void EffectVfx13or14_MushroomDust_Tick(DrawEffect *self)
@@ -3936,11 +4048,17 @@ void EffectVfx13_14_84_85_BoostSpark_Tick(DrawEffect *self)
  * and is drawn through an explicit model matrix offset 5 units up. */
 
 extern const float lbl_806D5304; /* 1.6 */
+
 extern const float lbl_806D5368; /* 1.8 */
+
 extern const float lbl_806D536C; /* 0.12 */
+
 extern void VfxSlot_BindResource(void *slot, int res);
+
 extern void VfxSlot_SetMatrixSourceEnabled(void *slot, int on);
+
 extern void Matrix4_Multiply(float dst[4][4], float a[4][4], float b[4][4]);
+
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
 #else
@@ -4010,6 +4128,7 @@ void EffectVfx134_KartHitBurst_Tick(DrawEffect *self)
  * expression (regalloc_patterns 62). */
 
 extern FlameCurve EffectVfx29_30_Item4SubFlame_Tick_data_8041A224[];
+
 extern const float lbl_806D5344; /* 100.0 */
 
 /* A two-row window: the value row is five floats after the key row. */
@@ -4153,29 +4272,41 @@ void EffectItem4SpawnSubFlamePair_Tick(DrawEffect *self)
  */
 
 extern const float lbl_806D5270; /* 6.0 */
+
 extern const float lbl_806D5284; /* 0.02 */
+
 extern const float lbl_806D528C; /* 0.01 */
+
 extern const float lbl_806D5374; /* 0.85 */
 
 extern void TireSprite_Queue(void);
+
 #ifdef __MWERKS__
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern char ItemObject_GetGroundTypeAt(Vec *, float *, void *);
 static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, void *n) { return ItemObject_GetGroundTypeAt(&pos, y, n); }
 #endif
+
 extern unsigned char *PcbSlot_GetByIndex(int idx);
+
 extern float Vec3_DistanceSqrt(const Vec *a, const void *b);
+
 #ifdef __MWERKS__
 extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeLateralGroundPitch(&pos, yaw, a, b); }
 #endif
+
 extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
+
 extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
+
 extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
+
 extern void PSMTXMultVec(void *m, const Vec *src, Vec *dst);
+
 extern void DrawEffect_Free(void *self);
 
 void EffectItemChainIndicator_Tick(DrawEffect *self);
@@ -4196,6 +4327,7 @@ typedef struct ChainData {
 } ChainData;
 
 #define CHILD(c, i) ((c)->child[i])
+
 #define KART(c) ((c)->kart)
 
 static inline int Chain_GetColorIndex(KartDriver *kart)
@@ -4577,26 +4709,46 @@ typedef union StateTriple {
     struct { StatePair pair; signed char last; } parts;
     signed char value[3];
 } StateTriple;
+
 extern StatePair lbl_806D51A0, lbl_806D51A8;
+
 /* These adjacent symbols are copied into a three-byte local aggregate. */
 extern StatePair lbl_806D51A4;
+
 extern signed char lbl_806D51A6;
+
 extern const float lbl_806D51BC, lbl_806D51C0, lbl_806D51C4;
+
 extern const float lbl_806D51C8, lbl_806D51D8, lbl_806D51E8;
+
 extern const double lbl_806D5380;
+
 void EffectVfx6D_KartSmokeSpark_Tick(DrawEffect *);
+
 void EffectItemChainIndicator_Tick(DrawEffect *);
+
 void EffectItem4SpawnSubFlamePair_Tick(DrawEffect *);
+
 void EffectVfx134_KartHitBurst_Tick(DrawEffect *);
+
 void EffectVfx13_14_84_85_BoostSpark_Tick(DrawEffect *);
+
 void EffectVfx13or14_MushroomDust_Tick(DrawEffect *);
+
 void EffectVfx15_StarItemAura_Tick(DrawEffect *);
+
 void EffectVfx16_StarItemBurst_Tick(DrawEffect *);
+
 void EffectVfx9_DriftSpark_Tick(DrawEffect *);
+
 void EffectVfx10_KartTrail_Tick(DrawEffect *);
+
 void KartFx_BoostExhaustRayTick(DrawEffect *);
+
 DrawEffect *DrawEffect_SpawnDirect(void *callback);
+
 void Vec3_Copy(Vec *, const Vec *);
+
 int Rand_RangeIntMax(int);
 
 void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
@@ -4800,10 +4952,15 @@ void EffectVfx86_BoostRingCenter_Tick(DrawEffect *self)
  * after 10 frames. */
 
 extern const float lbl_806D51E4; /* -20.0 */
+
 extern const float lbl_806D5280; /* 0.4 */
+
 extern const float lbl_806D5338; /* 7.0 */
+
 extern const float lbl_806D5388; /* -5.0 */
+
 extern const float lbl_806D538C; /* 9.0 */
+
 extern const float lbl_806D5390; /* 0.09 */
 
 static inline void SetPosition(void *slot, Vec pos)
@@ -4872,7 +5029,9 @@ void EffectVfx84_85_BoostChargeRing_Tick(DrawEffect *self)
  * screen-space velocity and spins while it flies and fades. */
 
 extern const float lbl_806D52B8; /* pi / 2 */
+
 extern float LUT_Cosine(float angle);
+
 extern double atan2(double, double);
 
 void EffectVfx1C_DriftSparkRing_Tick(DrawEffect *self)
@@ -4996,24 +5155,36 @@ void EffectVfx1C_DriftSparkRing_Tick(DrawEffect *self)
  */
 
 typedef struct RingAngles { float value[8]; } RingAngles;
+
 typedef struct RingColor { float value[3]; } RingColor;
+
 typedef struct RingOrder { int value[8]; } RingOrder;
+
 typedef struct RingColors { RingColor color; RingOrder order; } RingColors;
+
 typedef struct RingResources {
     unsigned char before[0x588];
     RingAngles angles;
     RingColors colors;
 } RingResources;
+
 extern const float lbl_806D51E8, lbl_806D51C0, lbl_806D51C8;
+
 extern const float lbl_806D53B0, lbl_806D53B4, lbl_806D52C4;
+
 extern const float lbl_806D53B8, lbl_806D53BC, lbl_806D53C0;
+
 extern const float lbl_806D53C4, lbl_806D53C8, lbl_806D53CC;
+
 float BuildOrientationFromYaw(float);
+
 int Rand_RangeInt(int, int);
+
 void EffectVfx1C_DriftSparkRing_Tick(DrawEffect *);
+
 void EffectVfx84_85_BoostChargeRing_Tick(DrawEffect *);
+
 void EffectVfx86_BoostRingCenter_Tick(DrawEffect *);
-DrawEffect *DrawEffect_SpawnDirect(void *callback);
 
 void KartFx_DispatchGroupD_RingBurst(void *owner, KartFxState *payload, void *motion, int enabled) {
     const RingResources *resources = (const RingResources *)KartFxExhaustRay_rodata_80329E20;
@@ -5100,6 +5271,7 @@ typedef struct HornBlastExt {
 } HornBlastExt;
 
 extern HornBlastCurve EffectVfx55_HornBlastTrio_Tick_data_8041A1B8[3];
+
 extern void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
 
 void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
@@ -5316,6 +5488,7 @@ void EffectVfx83_ItemWingBurst_Tick(DrawEffect *self)
  * fades out once its timer runs out. */
 
 extern const float lbl_806D53D4; /* -35.0 */
+
 extern const float EffectVfx72_ItemStarAura_Tick_rodata_8032A21C[];
 
 static inline float ItemStarAura_GetPitch(KartDriver *driver)
@@ -5451,9 +5624,10 @@ void EffectVfx72_ItemStarAura_Tick(DrawEffect *self)
  * effects of the kart effect controller (KartFxState). The timer only enables the star variant; a zero timer does not clear it.
  */
 void EffectVfx72_ItemStarAura_Tick(DrawEffect *);
+
 void EffectVfx83_ItemWingBurst_Tick(DrawEffect *);
+
 void EffectVfx55_HornBlastTrio_Tick(DrawEffect *);
-DrawEffect *DrawEffect_SpawnDirect(void *callback);
 
 void KartFx_DispatchGroupB_AuxStarBurst(void *owner, KartFxState *payload, void *motion, int enabled) {
     int edge = 0;
@@ -5498,8 +5672,11 @@ void KartFx_DispatchGroupB_AuxStarBurst(void *owner, KartFxState *payload, void 
 }
 
 extern void *g_drawManager;
+
 void cLNormal3DWrap_Slot_GetOrLoadJointTransform(void *slot, Vec *out);
+
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
+
 void clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj,
                                     float x, float y, float z, float depth);
 
@@ -5529,6 +5706,7 @@ void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self)
 }
 
 void cLNormal3DWrap_Slot_SetRotationQuat(void *model, float x, float y, float z, float w);
+
 void cLNormal3DWrap_Slot_Render(void *model);
 
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self)
@@ -5538,2284 +5716,44 @@ void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self)
     cLNormal3DWrap_Slot_Render(slot);
 }
 
-/* EffectVfx88_DustHelix_Tick (0x800C27D4): tumbling dust chunk (resource
- * 0x88) thrown out in a random direction; its horizontal speed decays,
- * it falls with a tumble-dependent rate and follows the kart's motion.
- * It fades after 10 frames, or 120 when spawned without a kart. */
-
-extern const float lbl_806D53E8; /* 0.8 */
-extern const float lbl_806D53EC; /* deg->rad */
-extern const float lbl_806D53F0; /* -180.0 */
-extern const float lbl_806D53F4; /* 180.0 */
-extern const float lbl_806D53F8; /* -10.0 */
-extern const float lbl_806D53FC; /* 10.0 */
-extern const float lbl_806D5400; /* 0.0 */
-extern const float lbl_806D5404; /* 4.0 */
-extern const float lbl_806D5408; /* 1.2 */
-extern const float lbl_806D540C; /* 0.5 */
-extern const float lbl_806D5410; /* 1.5 */
-extern const float lbl_806D5414; /* 0.05 */
-extern const float lbl_806D5418; /* -0.05 */
-extern const float lbl_806D541C; /* -0.2 */
-extern double cos(double x);
-
-void EffectVfx88_DustHelix_Tick(DrawEffect *self)
-{
-    switch (self->state) {
-    case 0:
-        VfxSlot_BindResource(&self->slot, 0x88);
-        self->scale = lbl_806D53E8;
-        if (self->driver == 0) {
-            self->timers[0] = 120;
-        } else {
-            self->timers[0] = 10;
-        }
-        self->rot.x = lbl_806D53EC * Rand_RangeFloat(lbl_806D53F0, lbl_806D53F4);
-        self->rot.y = lbl_806D53EC * Rand_RangeFloat(lbl_806D53F0, lbl_806D53F4);
-        self->param[0] = lbl_806D53EC * Rand_RangeFloat(lbl_806D53F8, lbl_806D53FC);
-        self->param[1] = lbl_806D53EC * Rand_RangeFloat(lbl_806D53F8, lbl_806D53FC);
-        GetSpawnPosition(&self->vel, 0.0f, 0.0f, lbl_806D5404 * Rand_RangeFloat(lbl_806D53E8, lbl_806D5408));
-        Vec2_RotateY(&self->vel, &self->vel, lbl_806D53EC * Rand_RangeFloat(lbl_806D53F0, lbl_806D53F4));
-        if (self->driver != 0) {
-            Mtx44_GetTranslation_RowMajor(&self->offset, KartDriver_GetKartRootMtx(self->driver));
-        }
-        self->param[2] = Rand_RangeFloat(lbl_806D540C, lbl_806D5410);
-        self->state++;
-    case 1:
-        if (self->timers[0] == 0) {
-            self->slot.alpha -= lbl_806D5414;
-            if (self->slot.alpha <= lbl_806D5400) {
-                DrawEffect_Free(self);
-                return;
-            }
-        }
-        break;
-    }
-
-    self->rot.x = BuildOrientationFromYaw(self->rot.x + self->param[0]);
-    self->rot.y = BuildOrientationFromYaw(self->rot.y + self->param[1]);
-    self->vel.y = self->param[2] * (lbl_806D541C * FAbs_FloatAsDouble((float)cos(self->rot.x)) + lbl_806D5418);
-    Vec3_ScaleXZ(&self->vel, &self->vel, lbl_806D53E8);
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
-    if (self->driver != 0) {
-        Vec kartPos;
-        Vec delta;
-        Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(self->driver));
-        Vec3_Subtract_DestFirst(&delta, &kartPos, &self->offset);
-        Vec3_Add_DestFirst(&self->pos, &self->pos, &delta);
-        Vec3_Copy(&self->offset, &kartPos);
-    }
-    {
-        Vec pos = self->pos;
-        VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    }
-    {
-        Vec rot = self->rot;
-        VfxSlot_SetRotationXYZFromVec(&self->slot, &rot);
-    }
-    VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    if (self->timers[0] != 0) {
-        self->timers[0]--;
-    }
-    if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
-}
-
-/* DrawEffect_KartWheel_TripleChildUpdate (0x800C2AAC): drives one wheel
- * effect and its three sub-children. The parent trails `pos` on a 0.1
- * leash, and each child sits on the parent-to-camera line, scaled per
- * resource type (self->variant = 0x5B..0x5D). Children 1 and 2 also cycle a
- * flicker phase. */
-
-extern const ChildOffsets DrawEffect_KartWheel_TripleChildUpdate_rodata_8032A76C;
-
-/* The wheel effect's view of itself from 0xCC on: three sub-effects. */
-typedef struct WheelTrio {
-    unsigned char pad00[0x10];
-    DrawEffect *child[3];  /* 0xDC */
-} WheelTrio;
-
-#define CH (d->child[i])
-
-/* Keep the offset and child-size products separate: each rounds to float. */
-static inline float ChildLineScale(float inverseLength, float offset,
-                                   float childScale, float factor)
-{
-    offset *= inverseLength;
-    offset = childScale * offset;
-    return factor * offset;
-}
-
-void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec *pos, float scale, float alpha)
-{
-    Vec diff;
-    Vec dir;
-    ChildOffsets offs;
-    Vec cpos;
-    WheelTrio *d;
-    float len;
-    float s1;
-    float s2;
-    float s3;
-    float k;
-    float t;
-    float sn;
-    float inv;
-    float m;
-    int i;
-
-    if (self != 0) {
-        d = (WheelTrio *)&self->target;
-        Vec3_Subtract_DestFirst(&diff, &self->pos, pos);
-        len = Vec3_Magnitude_Wrapper(&diff);
-        if (0.1f < len) {
-            Vec3_Scale(0.1f * (1.0f / len), &diff, &diff);
-            Vec3_Add_DestFirst(&self->pos, pos, &diff);
-        }
-        s1 = 0.5f * scale;
-        self->scale = scale;
-        s2 = 0.6f * scale;
-        s3 = 3.0f * scale;
-        self->slot.alpha = alpha;
-        for (i = 0; i < 3; i++) {
-            if (CH != 0) {
-                CH->slot.alpha = alpha;
-                switch (self->variant) {
-                case 0:
-                    CH->scale = scale;
-                    break;
-                case 0x5B:
-                    CH->scale = s1;
-                    break;
-                case 0x5C:
-                    CH->scale = s2;
-                    break;
-                case 0x5D:
-                    CH->scale = s2;
-                    break;
-                }
-                switch (self->variant) {
-                case 0x5B:
-                    k = 3.0f;
-                    break;
-                case 0x5C:
-                    k = 10.0f;
-                    break;
-                case 0x5D:
-                    k = 10.0f;
-                    break;
-                }
-                offs = DrawEffect_KartWheel_TripleChildUpdate_rodata_8032A76C;
-                Vec3_Subtract_DestFirst(&dir, &self->pos, &lbl_805DF3D0.eye);
-                len = Vec3_Magnitude_Wrapper(&dir);
-                len = 1.0f / len;
-                Vec3_Scale(ChildLineScale(len, offs.v[i], CH->scale, k), &dir, &dir);
-                Vec3_Add_DestFirst(&CH->pos, &self->pos, &dir);
-                if (i != 0) {
-                    t = CH->param[0];
-                    t += 0.008333334f;
-                    if (1.0f < t) {
-                        t = 0.0f;
-                        CH->rot.z =
-                            0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-                    }
-                    CH->param[0] = t;
-                    CH->pos.y += s3 * t + -1.0f;
-                    CH->rot.z = BuildOrientationFromYaw(0.006544983f + CH->rot.z);
-                    sn = sin(0.017453289f * (360.0f * t + 270.0f));
-                    CH->slot.alpha = CH->slot.alpha * ((1.0f + sn) / 2.0f);
-                }
-                if (i != 0) {
-                    CH->slot.alpha = 0.0f;
-                }
-                cpos = CH->pos;
-                VfxSlot_SetPositionFromVec(&CH->slot, &cpos);
-                VfxSlot_SetRotationZ(CH->rot.z, &CH->slot);
-                VfxSlot_SetScaleUniform(CH->scale, &CH->slot);
-                CH->slot.visible = 1;
-            }
-        }
-    }
-}
-
-typedef struct WheelWork {
-    unsigned char pad00[0x10];
-    DrawEffect *children[3];  /* 0x0DC */
-} WheelWork;
-
-void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self)
-{
-    WheelWork *work = (WheelWork *)(&self->target);
-    int i;
-
-    switch (self->state) {
-    case 0:
-        for (i = 0; i < 3; i++) {
-            work->children[i] = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-            if (work->children[i] != 0) {
-                if (i == 0) {
-                    VfxSlot_BindResourceEx(&work->children[i]->slot, 0x55, 0);
-                } else {
-                    VfxSlot_BindResourceEx(&work->children[i]->slot, 0x54, 0);
-                }
-                work->children[i]->slot.visible = 0;
-                if (i == 2) {
-                    work->children[i]->param[0] = 0.5f;
-                }
-            }
-        }
-        self->state++;
-    case 1:
-        if (self->finished) {
-            for (i = 0; i < 3; i++) {
-                DrawEffect_Free(work->children[i]);
-                work->children[i] = 0;
-            }
-            DrawEffect_Free(self);
-        }
-        break;
-    }
-}
-
-/* EffectVfx82_FieldItemDropPuff_Tick (0x800C2F48): resource 0x82 puff left
- * where a field item drops. Grows to 2x while drifting down, holds for 120
- * frames, then fades out. */
-
-extern const float lbl_806D5424; /* 1.0 */
-extern const float lbl_806D5444; /* 0.99 */
-extern const float lbl_806D5448; /* 0.2 */
-
-void EffectVfx82_FieldItemDropPuff_Tick(DrawEffect *self)
-{
-    switch (self->state) {
-    case 0:
-        VfxSlot_BindResource(&self->slot, 0x82);
-        self->slot.visible = 1;
-        self->slot.alpha = lbl_806D5424;
-        self->scale = lbl_806D5400;
-        self->state++;
-    case 1:
-        self->vel.y += lbl_806D5418;
-        self->vel.x *= lbl_806D5444;
-        self->vel.z *= lbl_806D5444;
-        self->scale += lbl_806D5448;
-        if (2.0f < self->scale) {
-            self->scale = 2.0f;
-            self->timers[0] = 0x78;
-            self->state++;
-        }
-        break;
-    case 2:
-        if (self->timers[0] == 0) {
-            self->state++;
-        }
-        break;
-    case 3:
-        self->slot.alpha -= lbl_806D5414;
-        if (self->slot.alpha < lbl_806D5400) {
-            self->slot.visible = 0;
-            DrawEffect_Free(self);
-            return;
-        }
-        break;
-    }
-
-    {
-        Vec pos = self->pos;
-        VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    }
-    {
-        Vec rot = self->rot;
-        VfxSlot_SetRotationXYZFromVec(&self->slot, &rot);
-    }
-    VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
-}
-
-/* EffectVfx4E_TextSplash_Tick (0x800C3124): ground-aligned text splash
- * (resource 0x4E). It pops in with a sine overshoot, re-aligns to the
- * ground slope whenever it moves, and shrinks or fades on finish. */
-
-extern const float lbl_806D5464; /* pi / 2 */
 #ifdef __MWERKS__
 extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, int mode);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
 #endif
+
 #ifdef __MWERKS__
 extern float Item_ProbeForwardGroundPitch(Vec pos, float a, float b, float c);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float a, float b, float c) { return Item_ProbeForwardGroundPitch(&pos, a, b, c); }
 #endif
+
 #ifdef __MWERKS__
 extern float Item_ProbeLateralGroundPitch(Vec pos, float a, float b, float c);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float a, float b, float c) { return Item_ProbeLateralGroundPitch(&pos, a, b, c); }
 #endif
-#ifdef __MWERKS__
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#endif
 
-void EffectVfx4E_TextSplash_Tick(DrawEffect *self)
-{
-    float m[4][4];
-    int dirty = 0;
-
-    switch (self->state) {
-    case 0:
-        VfxSlot_BindResource(&self->slot, 0x4E);
-        VfxSlot_SetMatrixSourceEnabled(&self->slot, 1);
-        self->slot.visible = 1;
-        self->slot.alpha = 1.0f;
-        self->scale = 0.0f;
-        GetSpawnPosition(&self->offset, 0.0f, 0.0f, 0.0f);
-        self->param[0] = 0.0f;
-        SoundMgr_PlaySE_Positional(0x8F, self->pos, 0);
-        self->state++;
-        dirty = 1;
-    case 1:
-        if (self->pos.x != self->offset.x || self->pos.y != self->offset.y || self->pos.z != self->offset.z) {
-            ItemObject_GetGroundTypeAt(self->pos, &self->pos.y, 0);
-            self->rot.x = Item_ProbeForwardGroundPitch(self->pos, 0.0f, 5.0f, 0.0f);
-            self->rot.z = Item_ProbeLateralGroundPitch(self->pos, 0.0f, 5.0f, 0.0f);
-            self->pos.y += 1.0f;
-            Vec3_Copy(&self->offset, &self->pos);
-            dirty = 1;
-        }
-        if (lbl_806D5424 != self->param[0]) {
-            self->param[0] += 0.01f;
-            if (lbl_806D5424 < self->param[0]) {
-                self->param[0] = lbl_806D5424;
-            }
-            self->scale = 4.5f * (float)sin(0.017453289f * (90.0f * self->param[0]));
-            dirty = 1;
-        }
-        switch (self->finished) {
-        case 1:
-            self->state = 2;
-            self->step = 0;
-            break;
-        case 2:
-            self->state = 3;
-            self->step = 0;
-            break;
-        }
-        break;
-    case 2:
-        switch (self->step) {
-        case 0:
-            self->param[0] = 0.0f;
-            self->param[1] = self->scale;
-            self->step++;
-        case 1:
-            break;
-        }
-        self->param[0] += 0.06f;
-        if (1.0f < self->param[0]) {
-            DrawEffect_Free(self);
-            return;
-        }
-        {
-            float s = sin(lbl_806D5464 * self->param[0]);
-            self->scale = self->param[1] * (1.0f - s);
-        }
-        dirty = 1;
-        break;
-    case 3:
-        self->slot.alpha -= 0.05f;
-        if (self->slot.alpha < 0.0f) {
-            DrawEffect_Free(self);
-            return;
-        }
-        break;
-    }
-
-    if (dirty) {
-        Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(self->scale, m, m);
-        Matrix4_PreMultiplyRotZ(self->rot.z, m, m);
-        Matrix4_PreMultiplyRotX(self->rot.x, m, m);
-        Mtx44_Translate(m, m, self->pos);
-        DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, m);
-    }
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
-}
-
-/* EffectVfx7F_PulseFan_Tick (0x800C34F8): pulsing fan sprite (resource
- * 0x7F). It waits a random 0..119 frames hidden, then plays one 36-frame
- * pulse (scale 1 + sin over a full turn) while spinning in a random
- * direction, and goes back to waiting. */
-
-extern const float lbl_806D5434; /* -1.0 */
-extern const float lbl_806D543C; /* 270.0 */
-extern const float lbl_806D544C; /* 2.0 */
-extern const float lbl_806D5458; /* 90.0 */
-extern const float lbl_806D5468; /* 1/36 */
-
-void EffectVfx7F_PulseFan_Tick(DrawEffect *self)
-{
-    float s;
-
-    switch (self->state) {
-    case 0:
-        VfxSlot_BindResourceEx(&self->slot, 0x7F, 0);
-        self->state++;
-        self->step = 0;
-    case 1:
-        switch (self->step) {
-        case 0:
-            self->slot.visible = 0;
-            self->timers[0] = Rand_RangeIntMax(120);
-            self->step++;
-        case 1:
-            break;
-        }
-        if (self->timers[0] == 0) {
-            self->state++;
-            self->step = 0;
-        }
-        break;
-    case 2:
-        switch (self->step) {
-        case 0:
-            self->slot.visible = 1;
-            self->param[0] = lbl_806D5400;
-            self->rot.z = lbl_806D53EC * Rand_RangeFloat(lbl_806D53F0, lbl_806D53F4);
-            if (Rand_RangeIntMax(15) % 2) {
-                self->param[1] = lbl_806D5424;
-            } else {
-                self->param[1] = lbl_806D5434;
-            }
-            self->param[2] = lbl_806D544C * Rand_RangeFloat(lbl_806D53E8, lbl_806D5408);
-            self->step++;
-        case 1:
-            break;
-        }
-        {
-            Vec pos = self->pos;
-            VfxSlot_SetPositionFromVec(&self->slot, &pos);
-        }
-        self->rot.z = BuildOrientationFromYaw(lbl_806D53EC * (lbl_806D544C * self->param[1]) + self->rot.z);
-        VfxSlot_SetRotationZ(self->rot.z, &self->slot);
-        if (self->param[0] < lbl_806D540C) {
-            s = lbl_806D5424 + (float)sin(lbl_806D53EC * (lbl_806D5458 * (lbl_806D544C * self->param[0]) + lbl_806D543C));
-        } else {
-            s = lbl_806D5424 + (float)sin(lbl_806D53EC * (lbl_806D5458 * (lbl_806D544C * (self->param[0] - lbl_806D540C)) + lbl_806D53F4));
-        }
-        VfxSlot_SetScaleUniform(s * (self->scale * self->param[2]), &self->slot);
-        self->param[0] += lbl_806D5468;
-        if (lbl_806D5424 < self->param[0]) {
-            self->state = 1;
-            self->step = 0;
-        }
-        break;
-    }
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
-}
-
-/* Smoke-cloud effect: the parent follows the emitter, and each of its eight
- * sub-puffs drifts upward, is pulled back within a growing leash radius of
- * the emitter, grows, and fades out once its hold timer has run down. */
-
-extern const float lbl_806D53E8, lbl_806D53EC, lbl_806D53F0, lbl_806D53F4, lbl_806D540C;
-extern const float lbl_806D5424, lbl_806D5428, lbl_806D5434, lbl_806D5454;
-extern const float lbl_806D5470, lbl_806D5474, lbl_806D5478;
-
-void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alpha)
-{
-    Vec anchor;
-    Vec d;
-    DrawEffect *p;
-    DrawEffectLinks *set;
-    int i;
-
-    if (e == 0) {
-        return;
-    }
-    Vec3_Copy(&e->pos, &pos);
-    Vec3_Copy(&e->vel, &dir);
-    set = (DrawEffectLinks *)&e->target;
-    for (i = 0; i < 8; i++) {
-        p = set->children[i];
-        if (p == 0 || !p->flags[0]) {
-            continue;
-        }
-        p->slot.visible = 1;
-        p->vel.x *= 0.9f;
-        p->vel.z *= 0.9f;
-        p->vel.y += 0.01f;
-        Vec3_Add_DestFirst(&p->pos, &p->pos, &p->vel);
-        p->param[0] += 0.5f;
-        Vec3_Add_DestFirst(&anchor, &pos, &p->offset);
-        Vec3_Subtract_DestFirst(&d, &p->pos, &anchor);
-        {
-            float mag = Vec3_Magnitude_Wrapper(&d);
-            if (p->param[0] < mag) {
-                Vec3_Scale(1.0f / mag * p->param[0], &d, &d);
-                Vec3_Add_DestFirst(&p->pos, &anchor, &d);
-            }
-        }
-        p->scale += 0.05f;
-        if (p->timers[0] == 0) {
-            p->param[1] -= 0.1f;
-            if (p->param[1] < 0.0f) {
-                p->slot.visible = 0;
-                p->flags[0] = 0;
-                p->finished = 1;
-            }
-        }
-        p->slot.alpha = p->param[1] * alpha;
-        VfxSlot_SetPositionFromVec_ByValue(&p->slot, p->pos);
-        VfxSlot_SetScaleUniform(p->scale, &p->slot);
-        if (p->timers[0]) {
-            p->timers[0]--;
-        }
-        if (p->timers[1]) {
-            p->timers[1]--;
-        }
-        if (p->timers[2]) {
-            p->timers[2]--;
-        }
-        if (p->timers[3]) {
-            p->timers[3]--;
-        }
-    }
-}
-
-/* Frees finished sub-puffs, spawns a new one every ten frames, and ticks
- * the timers. */
-void Effect_SmokeCloud_Update(DrawEffect *e)
-{
-    DrawEffectLinks *set = (DrawEffectLinks *)&e->target;
-    DrawEffect *p;
-    int i;
-
-    switch (e->state) {
-    case 0:
-        set->timers[0] = 0;
-        e->state++;
-        break;
-    case 1:
-        break;
-    }
-    for (i = 0; i < 8; i++) {
-        p = set->children[i];
-        if (p != 0 && p->finished) {
-            DrawEffect_Free(p);
-            set->children[i] = 0;
-        }
-    }
-    if (set->timers[0] == 0) {
-        for (i = 0; i < 8; i++) {
-            if (set->children[i] == 0) {
-                set->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-                p = set->children[i];
-                if (p != 0) {
-                    VfxSlot_BindResourceEx(&p->slot, 0x6D, 0);
-                    Vec3_Copy(&p->pos, &e->pos);
-                    p->rot.z = lbl_806D53EC * Rand_RangeFloat(lbl_806D53F0, lbl_806D53F4);
-                    VfxSlot_SetRotationZ(p->rot.z, &p->slot);
-                    p->scale = Rand_RangeFloat(lbl_806D5428, lbl_806D53E8);
-                    Vec3_Scale(lbl_806D5470, &p->vel, &e->vel);
-                    p->vel.x = lbl_806D5474 * Rand_RangeFloat(lbl_806D5434, lbl_806D5424) + p->vel.x;
-                    p->vel.y = lbl_806D5474 * Rand_RangeFloat(lbl_806D5434, lbl_806D5424) + p->vel.y;
-                    p->vel.z = lbl_806D5474 * Rand_RangeFloat(lbl_806D5434, lbl_806D5424) + p->vel.z;
-                    p->slot.visible = 0;
-                    p->slot.alpha = lbl_806D5424;
-                    GetSpawnPosition(&p->slot.color, lbl_806D5424, lbl_806D5478, lbl_806D540C);
-                    p->offset.x = lbl_806D540C * Rand_RangeFloat(lbl_806D5434, lbl_806D5424);
-                    p->offset.y = lbl_806D540C * Rand_RangeFloat(lbl_806D5434, lbl_806D5424);
-                    p->offset.z = lbl_806D540C * Rand_RangeFloat(lbl_806D5434, lbl_806D5424);
-                    p->param[0] = lbl_806D5454;
-                    p->timers[0] = 10;
-                    p->flags[0] = 1;
-                    p->param[1] = lbl_806D5424;
-                }
-                set->timers[0] = 10;
-                break;
-            }
-        }
-    }
-    if (e->finished) {
-        for (i = 0; i < 8; i++) {
-            DrawEffect_Free(set->children[i]);
-            set->children[i] = 0;
-        }
-        DrawEffect_Free(e);
-    } else {
-        if (set->timers[0]) {
-            set->timers[0]--;
-        }
-        if (set->timers[1]) {
-            set->timers[1]--;
-        }
-        if (set->timers[2]) {
-            set->timers[2]--;
-        }
-        if (set->timers[3]) {
-            set->timers[3]--;
-        }
-    }
-}
-
-/* Effect_KartGlow_Update (0x800C3CC8): glow (resource 0x49) orbiting the
- * kart at radius 8. It fades in while its timer runs and fades out after. */
-
-extern const float lbl_806D547C; /* 6 deg */
-extern const float lbl_806D5480; /* 8.0 */
-
-/* Only referenced through a hard-coded address in HeartCompoundItem.c, so
- * keep the linker from dead-stripping it. */
-void Effect_KartGlow_Update(DrawEffect *self)
-{
-    float m[4][4];
-    Vec tmp;
-    Vec pos;
-
-    switch (self->state) {
-    case 0:
-        VfxSlot_BindResourceEx(&self->slot, 0x49, 0);
-        self->slot.alpha = lbl_806D5400;
-        self->scale = lbl_806D5410;
-        self->state++;
-    case 1:
-        break;
-    }
-
-    self->param[0] = BuildOrientationFromYaw(lbl_806D547C + self->param[0]);
-    if (self->timers[0] != 0) {
-        self->slot.alpha += lbl_806D5448;
-        if (1.0f < self->slot.alpha) {
-            self->slot.alpha = 1.0f;
-        }
-    } else {
-        self->slot.alpha -= lbl_806D5414;
-        if (self->slot.alpha < lbl_806D5400) {
-            DrawEffect_Free(self);
-            return;
-        }
-    }
-
-    if (self->driver != 0) {
-        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(self->driver));
-        GetSpawnPosition(&self->pos, lbl_806D5400, lbl_806D5480, lbl_806D5480);
-        Vec2_RotateY(&self->pos, &self->pos, self->param[0]);
-        tmp = self->pos;
-        Mtx44_TransformVec3(&self->pos, m, &tmp);
-    }
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
-        self->slot.visible = 0;
-    } else {
-        self->slot.visible = 1;
-    }
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
-}
-
-/* Compound ring placement, 0x800C3EBC..0x800C4204.
- * Matching: the tilt assignment sits inside the orientation expression in
- * both modes, which gives the target its i/3, i%3 register order.
- * Unsupported mode values deliberately leave orientation/tilt live, as in target. */
-
-typedef struct RingPair { float value[2]; } RingPair;
-
-extern const RingVec Effect_CompoundRing_PlaceChildren_rodata_8032A754, Effect_CompoundRing_PlaceChildren_rodata_8032A760;
-extern const RingPair lbl_806D53E0;
-extern const float lbl_806D5484, lbl_806D544C, lbl_806D5488;
-extern const float lbl_806D5464, lbl_806D5410, lbl_806D5400, lbl_806D5404;
-extern const float lbl_806D548C, lbl_806D5490;
-double sin(double);
-
-void Effect_CompoundRing_PlaceChildren(DrawEffect *effect, void *source,
-                                     float angle, float scale, float opacity)
-{
-    Vec translation;
-    Vec temp;
-    RingVec scales;
-    RingVec offsets;
-    Vec slotPosition;
-    RingPair signs;
-    float orientation;
-    float tilt;
-    DrawEffectLinks *ring;
-    int i;
-    DrawEffect *child;
-
-    Mtx44_GetTranslation_RowMajor(&translation, source);
-    scales = Effect_CompoundRing_PlaceChildren_rodata_8032A754;
-    offsets = Effect_CompoundRing_PlaceChildren_rodata_8032A760;
-    signs = lbl_806D53E0;
-    ring = (DrawEffectLinks *)&effect->target;
-    Vec3_Copy(&effect->pos, &translation);
-    effect->rot.y = angle;
-    effect->scale = scale;
-    effect->slot.alpha = opacity;
-    ring->param[0] = BuildOrientationFromYaw(lbl_806D5484 + ring->param[0]);
-    for (i = 0; i < 6; ++i) {
-        if (ring->children[i]) {
-            switch (ring->flags[0]) {
-            case 0:
-                orientation = BuildOrientationFromYaw((ring->param[0] - offsets.value[i % 3]) * (tilt = signs.value[i / 3]) + effect->rot.y);
-                tilt *= lbl_806D5488 * (float)sin(lbl_806D544C * orientation);
-                break;
-            case 1:
-                orientation = BuildOrientationFromYaw((lbl_806D5464 * (tilt = signs.value[i / 3]) + effect->rot.y) - lbl_806D5410 * offsets.value[i % 3]);
-                tilt *= lbl_806D5488 * (float)sin(lbl_806D544C * orientation);
-                break;
-            }
-            child = ring->children[i];
-            GetSpawnPosition(&temp, lbl_806D5400, lbl_806D5400, lbl_806D5404);
-            Vec3_Scale(effect->scale, &temp, &temp);
-            Vec2_RotateX(&temp, &temp, tilt);
-            Vec2_RotateY(&temp, &temp, orientation);
-            temp.y += lbl_806D548C * effect->scale;
-            Vec3_Copy(&child->offset, &child->origin);
-            Vec3_Copy(&child->origin, &temp);
-            Vec3_Add_DestFirst(&temp, &effect->pos, &temp);
-            Vec3_Copy(&ring->children[i]->pos, &temp);
-            ring->children[i]->scale = lbl_806D5490 * (effect->scale * scales.value[i % 3]);
-            ring->children[i]->slot.alpha = effect->slot.alpha;
-            slotPosition = ring->children[i]->pos;
-            VfxSlot_SetPositionFromVec(&ring->children[i]->slot, &slotPosition);
-            VfxSlot_SetScaleUniform(ring->children[i]->scale, &ring->children[i]->slot);
-            ring->children[i]->slot.visible = 1;
-        }
-    }
-}
-
-/* The kart aura: a parent effect and its six independently owned children. */
-
-extern const float lbl_806D5494, lbl_806D5400, lbl_806D546C, lbl_806D5420, lbl_806D5454;
-
-void Effect_KartAuraChild_Update(DrawEffect *effect) {
-    switch (effect->state) {
-    case 0:
-        VfxSlot_BindResourceEx(&effect->slot, 0x49, 0);
-        effect->slot.visible = 0;
-        ++effect->state;
-    case 1:
-        if (effect->finished) {
-            Vec3_Subtract_DestFirst(&effect->vel, &effect->origin, &effect->offset);
-            if (effect->driver)
-                Mtx44_GetTranslation_RowMajor(&effect->offset, KartDriver_GetKartRootMtx(effect->driver));
-            ++effect->state;
-        }
-        break;
-    case 2:
-        effect->slot.alpha -= lbl_806D5494;
-        if (effect->slot.alpha < lbl_806D5400) {
-            DrawEffect_Free(effect);
-            break;
-        }
-        Vec3_Scale(lbl_806D546C, &effect->vel, &effect->vel);
-        effect->vel.y = lbl_806D5420;
-        effect->scale += lbl_806D5454;
-        if (effect->driver) {
-            Vec translation;
-            Vec delta;
-            Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->driver));
-            Vec3_Subtract_DestFirst(&delta, &translation, &effect->offset);
-            Vec3_Add_DestFirst(&effect->pos, &effect->pos, &delta);
-            Vec3_Copy(&effect->offset, &translation);
-        }
-        Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->vel);
-        {
-            Vec position = effect->pos;
-            VfxSlot_SetPositionFromVec(&effect->slot, &position);
-        }
-        VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
-        break;
-    }
-}
-
-void Effect_KartAuraCompound_Update(DrawEffect *effect) {
-    DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
-    int i;
-    switch (effect->state) {
-    case 0:
-        for (i = 0; i < 6; ++i) {
-            group->children[i] = DrawEffect_SpawnDirect(Effect_KartAuraChild_Update);
-            if (group->children[i])
-                Vec3_Copy(&group->children[i]->pos, &effect->pos);
-        }
-        group->flags[0] = 0;
-        group->param[0] = lbl_806D5400;
-        ++effect->state;
-    case 1:
-        switch (effect->finished) {
-        case 1:
-            for (i = 0; i < 6; ++i) {
-                if (group->children[i]) {
-                    group->children[i]->driver = group->driver;
-                    group->children[i]->finished = 1;
-                    group->children[i] = 0;
-                }
-            }
-            DrawEffect_Free(effect);
-            break;
-        case 2:
-            for (i = 0; i < 6; ++i) {
-                DrawEffect_Free(group->children[i]);
-                group->children[i] = 0;
-            }
-            DrawEffect_Free(effect);
-            break;
-        }
-        break;
-    }
-}
-
-/* Wave glow follows the kart root with a local-space offset. */
-
-extern const float lbl_806D540C, lbl_806D5424;
-
-void Effect_KartWaveGlow_Update(DrawEffect *effect) {
-    float matrix[4][4];
-    switch (effect->state) {
-    case 0:
-        if (effect->driver == 0) {
-            DrawEffect_Free(effect);
-            return;
-        }
-        VfxSlot_BindResourceEx(&effect->slot, 0x64, 0);
-        VfxSlot_SetAnimSpeed(&effect->slot, lbl_806D540C);
-        effect->scale = lbl_806D5424;
-        VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
-        ++effect->state;
-        break;
-    case 1:
-        break;
-    }
-    if ((signed char)effect->slot.animDone == 1) {
-        DrawEffect_Free(effect);
-        return;
-    }
-    Mtx_TransposeToMtx44(matrix, KartDriver_GetKartRootMtx(effect->driver));
-    Mtx44_TransformVec3_ByValue(&effect->pos, matrix, Effect_KartWaveGlow_Update_rodata_8032A748);
-    VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
-}
-
-/* Three-child smoke ring. */
-
-extern const SmokeVec Effect_SmokeRing3_Update_rodata_8032A730, Effect_SmokeRing3_Update_rodata_8032A73C;
-extern const float lbl_806D5478, lbl_806D5400, lbl_806D5498;
-extern const float lbl_806D5450, lbl_806D5480;
-
-void Effect_SmokeRing3_Update(DrawEffect *effect) {
-    SmokeVec angles;
-    SmokeVec tilts;
-    DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
-    int i;
-    switch (effect->state) {
-    case 0:
-        for (i = 0; i < 3; ++i) {
-            group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-            if (group->children[i]) {
-                VfxSlot_BindResourceEx(&group->children[i]->slot, 0x11, 0);
-                group->children[i]->scale = lbl_806D5478;
-                VfxSlot_SetScaleUniform(group->children[i]->scale, &group->children[i]->slot);
-            }
-        }
-        group->param[0] = 0.0f;
-        ++effect->state;
-        break;
-    case 1: break;
-    }
-    if (effect->finished) {
-        for (i = 0; i < 3; ++i) {
-            DrawEffect_Free(group->children[i]);
-            group->children[i] = 0;
-        }
-        DrawEffect_Free(effect);
-        return;
-    }
-    group->param[0] = BuildOrientationFromYaw(lbl_806D5498 + group->param[0]);
-    for (i = 0; i < 3; ++i) {
-        DrawEffect *child = group->children[i];
-        if (child) {
-            angles = Effect_SmokeRing3_Update_rodata_8032A730;
-            tilts = Effect_SmokeRing3_Update_rodata_8032A73C;
-            GetSpawnPosition(&child->pos, 0.0f, 0.0f, lbl_806D5450);
-            Vec2_RotateY(&group->children[i]->pos, &group->children[i]->pos, group->param[0] + angles.v[i]);
-            Vec2_RotateX(&group->children[i]->pos, &group->children[i]->pos, tilts.v[i]);
-            Vec3_Add_DestFirst(&group->children[i]->pos, &effect->pos, &group->children[i]->pos);
-            group->children[i]->pos.y += lbl_806D5480;
-            VfxSlot_SetPositionFromVec_ByValue(&group->children[i]->slot, group->children[i]->pos);
-        }
-    }
-}
-
-/* Dust burst: four independent resource slots share a curve table. */
-/* Time, scale and alpha triples share one array so the shifted interval
- * view can index all three without crossing a subarray boundary. */
-
-/* per child: three times, three scales, three alphas (as Effect_KartJoint12) */
-DustCurve Effect_DustBurst4_Update_data_8041A398[4] = {
-    { { 0.0f, 2.0f, 5.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f } },
-    { { 2.0f, 7.0f, 11.0f, 0.0f, 1.0f, 2.0f, 0.0f, 1.0f, 0.0f } },
-    { { 5.0f, 7.0f, 11.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f } },
-    { { 2.0f, 7.0f, 11.0f, 0.0f, 1.0f, 2.0f, 0.0f, 0.6f, 0.0f } }
-};
-extern const float lbl_806D5400, lbl_806D540C, lbl_806D5424, lbl_806D549C, lbl_806D54A0;
-
-static inline void ApplyDustStage(DrawEffect **slot, const float *row, float phase) {
-    if (row[0] <= phase && phase < row[1]) {
-        float ratio = phase - row[0];
-        ratio *= lbl_806D5424 / (row[1] - row[0]);
-        (*slot)->scale = ratio * (row[4] - row[3]) + row[3];
-        (*slot)->slot.alpha = ratio * (row[7] - row[6]) + row[6];
-        (*slot)->scale *= lbl_806D54A0;
-    }
-}
-
-static inline void UpdateChild(DrawEffect *self, DrawEffectLinks *group, Vec *delta, int i,
-                               const DustCurve *curve, const Vec *globalPosition) {
-    if (group->children[i]) {
-        if (curve->values[0] <= group->param[0] && group->param[0] < curve->values[2]) {
-            int stage;
-            for (stage = 0; stage < 2; ++stage) {
-                ApplyDustStage(&group->children[i], curve->values + stage, group->param[0]);
-            }
-        } else {
-            group->children[i]->scale = lbl_806D5400;
-            group->children[i]->slot.alpha = lbl_806D5400;
-        }
-        if (i == 3) {
-            float magnitude;
-            Vec3_Subtract_DestFirst(delta, globalPosition, &self->pos);
-            magnitude = Vec3_Magnitude_Wrapper(delta);
-            if (magnitude != lbl_806D5400) {
-                Vec3_Scale(lbl_806D5424 / magnitude, delta, delta);
-                Vec3_Add_DestFirst(&group->children[i]->pos, &self->pos, delta);
-            }
-        }
-        VfxSlot_SetPositionFromVec_ByValue(&group->children[i]->slot, group->children[i]->pos);
-        VfxSlot_SetScaleUniform(group->children[i]->scale, &group->children[i]->slot);
-    }
-}
-
-void Effect_DustBurst4_Update(DrawEffect *self) {
-    Vec delta;
-    int i;
-    DrawEffectLinks *group = (DrawEffectLinks *)&self->target;
-    switch (self->state) {
-    case 0: {
-        for (i=0; i<4; ++i) {
-            group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-            if (group->children[i]) {
-                switch (i) {
-                case 0: VfxSlot_BindResourceEx(&group->children[i]->slot,0x69,0); break;
-                case 1: VfxSlot_BindResourceEx(&group->children[i]->slot,0x6B,0); break;
-                case 2: VfxSlot_BindResourceEx(&group->children[i]->slot,0x6A,0); break;
-                case 3: VfxSlot_BindResourceEx(&group->children[i]->slot,0x6C,0); break;
-                }
-                Vec3_Copy(&group->children[i]->pos, &self->pos);
-            }
-        }
-        group->param[0]=lbl_806D5400;
-        ++self->state;
-        break;
-    }
-    case 1: break;
-    }
-    group->param[0] += lbl_806D540C;
-    if (lbl_806D549C <= group->param[0]) {
-        i=0;
-        for (; i<4; ++i) {
-            DrawEffect_Free(group->children[i]);
-            group->children[i]=0;
-        }
-        DrawEffect_Free(self);
-        return;
-    }
-    for (i = 0; i < 4; ++i) {
-        UpdateChild(self, group, &delta, i, &Effect_DustBurst4_Update_data_8041A398[i],
-                    &lbl_805DF3D0.eye);
-    }
-}
-
-/* Hit flash: a spark that drifts with its kart or tracks an item. */
-
-/* The item a flash tracks. */
-typedef struct HitItem { unsigned char pad[0xA0]; Vec position; } HitItem;
-#define HIT_ITEM(e) ((HitItem *)(e)->target)
-
-extern const float lbl_806D54A8, lbl_806D54AC, lbl_806D54B0, lbl_806D54B4;
-extern const float lbl_806D54B8, lbl_806D54BC, lbl_806D54C0, lbl_806D54C4;
-extern const float lbl_806D54C8, lbl_806D54CC, lbl_806D54D0, lbl_806D54D4;
-extern const float lbl_806D54D8, lbl_806D54DC, lbl_806D54E0, lbl_806D54E4;
-extern const float lbl_806D54E8, lbl_806D54EC, lbl_806D54F0, lbl_806D54F4;
-int Item_AdvanceTrackedHomingState(HitItem *, Vec *, float);
-
-void Effect_HitFlash_Update(DrawEffect *effect) {
-    Vec translation;
-    Vec delta;
-    switch (effect->state) {
-    case 0:
-        switch (effect->variant) {
-        case 0: VfxSlot_BindResourceEx(&effect->slot, 0x4D, 0); break;
-        case 1: VfxSlot_BindResourceEx(&effect->slot, 0x80, 0); break;
-        case 2: VfxSlot_BindResourceEx(&effect->slot, 0x81, 0); break;
-        case 3: VfxSlot_BindResourceEx(&effect->slot, 0x57, 0); break;
-        case 4: VfxSlot_BindResourceEx(&effect->slot, 0x58, 0); break;
-        }
-        effect->param[0] = Rand_RangeFloat(lbl_806D54A8, lbl_806D54AC);
-        switch (effect->variant) {
-        case 0: break;
-        case 1: effect->param[0] *= lbl_806D54B0; break;
-        case 2: break;
-        case 3: effect->param[0] *= lbl_806D54B4; break;
-        case 4: effect->param[0] *= lbl_806D54B4; break;
-        }
-        if (effect->flags[0]) effect->param[0] *= lbl_806D54B0;
-        effect->param[1] = lbl_806D54B8;
-        effect->param[2] = Rand_RangeFloat(lbl_806D54BC, lbl_806D54C0);
-        effect->rot.z = lbl_806D54C4 * Rand_RangeFloat(lbl_806D54C8, lbl_806D54CC);
-        effect->param[3] = lbl_806D54C4 * Rand_RangeFloat(lbl_806D54D0, lbl_806D54D4);
-        effect->timers[0] = 30;
-        if (effect->driver) Mtx44_GetTranslation_RowMajor(&effect->offset, KartDriver_GetKartRootMtx(effect->driver));
-        if (HIT_ITEM(effect)) {
-            Vec3_Subtract_DestFirst(&effect->offset, &effect->pos, &HIT_ITEM(effect)->position);
-            Rand_RangeFloat(lbl_806D54D8, lbl_806D54DC);
-            Rand_RangeFloat(lbl_806D54D8, lbl_806D54DC);
-            Rand_RangeFloat(lbl_806D54D8, lbl_806D54DC);
-            effect->param[4] = Rand_RangeFloat(lbl_806D54C0, lbl_806D54E0);
-        }
-        ++effect->state;
-        break;
-    case 1: break;
-    }
-    if (effect->timers[0] == 0) {
-        effect->param[1] -= lbl_806D54E4;
-        if (effect->param[1] < lbl_806D54E8) {
-            DrawEffect_Free(effect);
-            return;
-        }
-    }
-    effect->vel.y += lbl_806D54EC;
-    effect->vel.x *= lbl_806D54F0;
-    effect->vel.z *= lbl_806D54F0;
-    effect->rot.z = BuildOrientationFromYaw(effect->rot.z + effect->param[3]);
-    if (FAbs_FloatAsDouble(effect->param[2]) < lbl_806D54F4) effect->param[2] = lbl_806D54E8;
-    else if (effect->param[2] < lbl_806D54E8) effect->param[2] += lbl_806D54F4;
-    else effect->param[2] -= lbl_806D54F4;
-    Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->vel);
-    if (effect->driver) {
-        Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->driver));
-        Vec3_Subtract_DestFirst(&delta, &translation, &effect->offset);
-        Vec3_Add_DestFirst(&effect->pos, &effect->pos, &delta);
-        Vec3_Copy(&effect->offset, &translation);
-    }
-    if (HIT_ITEM(effect)) {
-        if (Item_AdvanceTrackedHomingState(HIT_ITEM(effect), &effect->offset, effect->param[4]) == 1) effect->timers[0] = 0;
-        Vec3_Add_DestFirst(&effect->pos, &HIT_ITEM(effect)->position, &effect->offset);
-    }
-    effect->scale = effect->param[0] * effect->param[1];
-    VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
-    {
-        float one, anisotropy, scale;
-        anisotropy = effect->param[2];
-        one = lbl_806D54B8;
-        scale = effect->scale;
-        VfxSlot_SetScaleVec3(&effect->slot, scale * (one + anisotropy), scale * (one - anisotropy), scale);
-    }
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
-}
-
-/* One piece of an explosion: a puff that grows, fades and follows its kart. */
-
-extern const float lbl_806D54B0, lbl_806D54B4, lbl_806D54B8, lbl_806D54C0;
-extern const float lbl_806D54C4, lbl_806D54C8, lbl_806D54CC, lbl_806D54E0;
-extern const float lbl_806D54E8, lbl_806D54F4, lbl_806D54F8, lbl_806D54FC;
-extern const float lbl_806D5500, lbl_806D5504, lbl_806D5508, lbl_806D550C;
-extern const float lbl_806D5510, lbl_806D5514, lbl_806D5518, lbl_806D551C;
-
-void Effect_ExplosionPiece_Update(DrawEffect *effect) {
-    Vec translation;
-    Vec delta;
-    switch (effect->state) {
-    case 0:
-        switch (effect->flags[2]) {
-        case 0: VfxSlot_BindResourceEx(&effect->slot, 0x6D, 0); break;
-        case 1: VfxSlot_BindResourceEx(&effect->slot, 0x6F, 0); break;
-        case 2: VfxSlot_BindResourceEx(&effect->slot, 0x6E, 0); break;
-        }
-        Vec3_Copy(&effect->slot.color, &effect->offset);
-        if (effect->flags[0] == 0) effect->param[0] = 1.0f;
-        else effect->param[0] = lbl_806D54E8;
-        switch (effect->flags[1]) {
-        case 1: effect->param[1] = lbl_806D54C0 * Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC); break;
-        case 2: effect->param[1] = Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC); break;
-        case 3: effect->param[1] = lbl_806D54E0 * Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC); break;
-        case 4: effect->param[1] = lbl_806D5500 * Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC); break;
-        }
-        if (effect->flags[0] == 0) effect->param[2] = lbl_806D54E8;
-        else effect->param[2] = 1.0f;
-        effect->rot.z = lbl_806D54C4 * Rand_RangeFloat(lbl_806D54C8, lbl_806D54CC);
-        effect->param[3] = lbl_806D54C4 * Rand_RangeFloat(lbl_806D5504, lbl_806D5508);
-        if (effect->driver) Mtx44_GetTranslation_RowMajor(&effect->offset, KartDriver_GetKartRootMtx(effect->driver));
-        GetSpawnPosition(&effect->origin, lbl_806D54E8, lbl_806D54E8, lbl_806D54E8);
-        effect->timers[0] = 15;
-        effect->param[4] = 1.0f;
-        ++effect->state;
-        break;
-    case 1:
-        {
-            float limit;
-            effect->param[0] += lbl_806D54B4;
-            limit = 1.0f;
-            if (limit <= effect->param[0]) effect->param[0] = limit;
-        }
-        {
-            float limit;
-            effect->param[2] += lbl_806D54B4;
-            limit = 1.0f;
-            if (limit <= effect->param[2]) effect->param[2] = limit;
-        }
-        if (1.0f <= effect->param[0] && 1.0f <= effect->param[2]) ++effect->state;
-        break;
-    case 2:
-        effect->param[0] += lbl_806D550C;
-        effect->param[2] -= lbl_806D5510;
-        if (effect->param[2] < lbl_806D54E8) { DrawEffect_Free(effect); return; }
-        break;
-    }
-    if (effect->timers[0] == 0) {
-        float zero;
-        effect->param[4] -= lbl_806D5514;
-        zero = 0.0f;
-        if (effect->param[4] < zero) effect->param[4] = zero;
-    }
-    Vec3_Scale(lbl_806D5518, &effect->vel, &effect->vel);
-    effect->vel.y += lbl_806D54F4;
-    Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->vel);
-    if (effect->driver) {
-        Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->driver));
-        Vec3_Subtract_DestFirst(&delta, &translation, &effect->offset);
-        Vec3_Scale(effect->param[4], &delta, &delta);
-        Vec3_Add_DestFirst(&effect->pos, &effect->pos, &delta);
-        Vec3_Copy(&effect->offset, &translation);
-        Vec3_Copy(&effect->origin, &delta);
-    }
-    effect->rot.z = BuildOrientationFromYaw(effect->rot.z + effect->param[3]);
-    switch (effect->flags[2]) {
-    case 0: effect->scale = lbl_806D54B0 * (effect->param[0] * effect->param[1]); break;
-    case 1: effect->scale = lbl_806D5508 * (effect->param[0] * effect->param[1]); break;
-    case 2: effect->scale = lbl_806D5508 * (effect->param[0] * effect->param[1]); break;
-    }
-    switch (effect->flags[3]) {
-    case 0: effect->slot.alpha = lbl_806D54C0 * effect->param[2]; break;
-    case 1: effect->slot.alpha = effect->param[2]; break;
-    case 2: effect->slot.alpha = lbl_806D551C * effect->param[2]; break;
-    }
-    VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
-    VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
-}
-
-/* Kart-relative orbit spark. */
-
-extern const float lbl_806D54A8, lbl_806D54AC, lbl_806D54E8;
-extern const float lbl_806D5520, lbl_806D54E0, lbl_806D54BC;
-extern const float lbl_806D5524, lbl_806D5528, lbl_806D54B8;
-extern const float lbl_806D54C0, lbl_806D5510;
-double sin(double);
-
-void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
-    switch (effect->state) {
-    case 0:
-        VfxSlot_BindResourceEx(&effect->slot, 0x7f, 0);
-        effect->param[0] = Rand_RangeFloat(lbl_806D54A8, lbl_806D54AC);
-        effect->param[1] = lbl_806D54E8;
-        effect->pos.x += Rand_RangeFloat(lbl_806D5520, lbl_806D54E0);
-        effect->pos.y += Rand_RangeFloat(lbl_806D54BC, lbl_806D54E0);
-        effect->pos.z += Rand_RangeFloat(lbl_806D5520, lbl_806D54E0);
-        if (effect->driver) {
-            Vec translation;
-            Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->driver));
-            Vec3_Subtract_DestFirst(&effect->offset, &effect->pos, &translation);
-        } else {
-            Vec3_Copy(&effect->offset, &effect->pos);
-        }
-        effect->param[0] = Rand_RangeFloat(lbl_806D54A8, lbl_806D54AC);
-        effect->param[1] = lbl_806D54E8;
-        ++effect->state;
-    case 1:
-    {
-        float wave, pulse;
-        effect->offset.y -= lbl_806D5524;
-        effect->param[1] = BuildOrientationFromYaw(lbl_806D5528 + effect->param[1]);
-        wave = (float)sin(effect->param[1]);
-        pulse = ((1.0f + wave) / 2.0f) / 2.0f + 0.5f;
-        effect->scale = effect->param[0] * pulse;
-        if (effect->driver) {
-            Vec translation;
-            Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->driver));
-            Vec3_Add_DestFirst(&effect->pos, &translation, &effect->offset);
-        } else {
-            Vec3_Copy(&effect->pos, &effect->offset);
-        }
-        effect->param[0] -= lbl_806D5510;
-        if (effect->param[0] < lbl_806D54E8) {
-            DrawEffect_Free(effect);
-            return;
-        }
-        break;
-    }
-    }
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
-    VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
-}
-
-/* A spark that only pulses and shrinks; its owner places it. */
-
-extern const float lbl_806D54F8, lbl_806D54FC, lbl_806D552C;
-extern const float lbl_806D5524, lbl_806D5528, lbl_806D54B8, lbl_806D54C0, lbl_806D5510;
-int Rand_RangeIntMax(int);
-double sin(double);
-
-void Effect_SparkPlain_Update(DrawEffect *effect) {
-    switch (effect->state) {
-    case 2:
-        break;
-    default:
-        break;
-    case 0:
-        VfxSlot_BindResourceEx(&effect->slot, 0x7f, 0);
-        effect->slot.visible = 0;
-        effect->param[0] = Rand_RangeFloat(lbl_806D54A8, lbl_806D54AC);
-        effect->param[1] = lbl_806D54E8;
-        GetSpawnPosition(&effect->offset,
-            Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC),
-            Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC),
-            Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC));
-        if (Rand_RangeIntMax(15) % 2) effect->offset.x *= lbl_806D552C;
-        if (Rand_RangeIntMax(15) % 2) effect->offset.y *= lbl_806D552C;
-        if (Rand_RangeIntMax(15) % 2) effect->offset.z *= lbl_806D552C;
-        effect->param[2] = lbl_806D54E8;
-        ++effect->state;
-    case 1:
-        effect->param[2] -= lbl_806D5524;
-        effect->param[1] = BuildOrientationFromYaw(lbl_806D5528 + effect->param[1]);
-        {
-            float oscillation = (float)sin(effect->param[1]);
-            effect->scale = effect->param[0] * (((1.0f + oscillation) / 2.0f) / 2.0f + 0.5f);
-        }
-        effect->param[0] -= lbl_806D5510;
-        if (effect->param[0] < lbl_806D54E8) {
-            effect->slot.visible = 0;
-            effect->finished = 1;
-            ++effect->state;
-        }
-        break;
-    }
-}
-
-/* Target-observed field view; live Ghidra types were unavailable. */
-extern const float lbl_806D54F8, lbl_806D54FC, lbl_806D54E8, lbl_806D552C;
-extern const float lbl_806D54C8, lbl_806D54CC, lbl_806D54C4, lbl_806D5530;
-extern const float lbl_806D5534, lbl_806D54B8, lbl_806D5514;
-int Rand_RangeIntMax(int);
 float Rand_RangeFloat(float, float);
-float BuildOrientationFromYaw(float);
-double sin(double);
+
 float FAbs_FloatAsDouble(float);
-void Effect_StarBurst_Update(DrawEffect *effect) {
-    switch (effect->state) {
-    case 2:
-        break;
-    default:
-        break;
-    case 0:
-        if (!effect->flags[0]) VfxSlot_BindResourceEx(&effect->slot, 0x7f, 0);
-        else VfxSlot_BindResourceEx(&effect->slot, 3, 0);
-        if ((unsigned char)effect->slot.resource == 3) {
-            StarJoints joints = Effect_StarBurst_Update_rodata_8032A7C0;
-            VfxSlot_ResolveJoint(&effect->slot, joints.joints[Rand_RangeIntMax(15) % 3]);
-        }
-        effect->slot.visible = 0;
-        effect->param[0] = lbl_806D54F8 * Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC);
-        effect->param[1] = lbl_806D54E8;
-        GetSpawnPosition(&effect->offset,
-            Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC),
-            Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC),
-            Rand_RangeFloat(lbl_806D54F8, lbl_806D54FC));
-        if (Rand_RangeIntMax(15) % 2) effect->offset.x *= lbl_806D552C;
-        if (Rand_RangeIntMax(15) % 2) effect->offset.y *= lbl_806D552C;
-        if (Rand_RangeIntMax(15) % 2) effect->offset.z *= lbl_806D552C;
-        effect->param[2] = lbl_806D54E8;
-        effect->rot.z = lbl_806D54C4 * Rand_RangeFloat(lbl_806D54C8, lbl_806D54CC);
-        ++effect->state;
-        effect->step = 0;
-    case 1:
-        effect->rot.z = BuildOrientationFromYaw(lbl_806D5530 + effect->rot.z);
-        effect->scale = effect->param[0] * (lbl_806D54B8 - FAbs_FloatAsDouble((float)sin(lbl_806D54C4 * (lbl_806D54CC * effect->param[1] + lbl_806D5534))));
-        effect->param[1] += lbl_806D5514;
-        if (lbl_806D54B8 < effect->param[1]) {
-            effect->slot.visible = 0;
-            effect->finished = 1;
-            ++effect->state;
-        }
-        break;
-    }
-}
 
-/* Places the eight children of a spark spray around its position. */
-
-void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, const Vec *position, float scale, float alpha) {
-    if (effect) {
-        DrawEffectLinks *group;
-        DrawEffect *child;
-        Vec3_Copy(&effect->pos, position);
-        effect->scale = scale;
-        group = (DrawEffectLinks *)&effect->target;
-        effect->slot.alpha = alpha;
-        { int i; for (i = 0; i < 8; ++i) {
-            child = group->children[i];
-            if (child) {
-                Vec offset;
-                Vec3_Scale(scale, &offset, &child->offset);
-                Vec3_Add_DestFirst(&child->pos, position, &offset);
-                child->pos.y += child->param[2];
-                VfxSlot_SetPositionFromVec_ByValue(&child->slot, child->pos);
-                VfxSlot_SetRotationZ(child->rot.z, &child->slot);
-                VfxSlot_SetScaleUniform(child->scale, &child->slot);
-                child->slot.alpha = alpha;
-                if (!group->children[i]->finished) child->slot.visible = 1;
-            }
-        } }
-    }
-}
-
-/* Spark spray: keeps up to eight sparks alive, one new one every few frames. */
-
-extern void Effect_StarBurst_Update(DrawEffect *self);
-extern void Effect_SparkPlain_Update(DrawEffect *self);
-
-static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectLinks *group) {
-    int index;
-    for (index = 0; index < 8; ++index) {
-        DrawEffect_Free(group->children[index]);
-        group->children[index] = 0;
-    }
-    DrawEffect_Free(effect);
-}
-
-void Effect_SparkSprayCompound_Update(DrawEffect *effect) {
-    int freeIndex;
-    DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
-    switch (effect->state) {
-    case 0:
-        group->timers[0] = 0;
-        ++effect->state;
-        break;
-    case 1: break;
-    }
-    { int i; for (i = 0; i < 8; ++i) {
-        if (group->children[i] && group->children[i]->finished) {
-            DrawEffect_Free(group->children[i]);
-            group->children[i] = 0;
-        }
-    } }
-    if (group->timers[0] == 0) {
-        for (freeIndex = 0; freeIndex < 8; ++freeIndex) {
-            if (group->children[freeIndex] == 0) {
-                switch (effect->variant) {
-                case 0: group->children[freeIndex] = DrawEffect_SpawnDirect(Effect_StarBurst_Update); break;
-                case 1: group->children[freeIndex] = DrawEffect_SpawnDirect(Effect_SparkPlain_Update); break;
-                }
-                if (group->children[freeIndex]) {
-                    Vec3_Copy(&group->children[freeIndex]->pos, &effect->pos);
-                    group->children[freeIndex]->flags[0] = group->flags[0];
-                }
-                switch (effect->variant) {
-                case 0: group->timers[0] = 15; break;
-                case 1: group->timers[0] = 10; break;
-                }
-                break;
-            }
-        }
-    }
-    if (effect->finished) {
-        ReleaseSprayChildren(effect, group);
-    } else {
-        if (group->timers[0]) --group->timers[0];
-        if (group->timers[1]) --group->timers[1];
-        if (group->timers[2]) --group->timers[2];
-        if (group->timers[3]) --group->timers[3];
-    }
-}
-
-/* ---- DrawEffect_ApplyScaleAndIntensity (0x800C5FBC), VfxEffect_InitVariantAndResetPos (0x800C6040) ---- */
-
-/* Places an effect and sets its size and opacity; hidden at zero opacity. */
-void DrawEffect_ApplyScaleAndIntensity(DrawEffect *effect, Vec position, float scale, float intensity) {
-    if (effect != 0) {
-        Vec3_Copy(&effect->pos, &position);
-        effect->scale = scale;
-        effect->slot.alpha = intensity;
-        if (0.0f < intensity) {
-            effect->slot.visible = 1;
-        } else {
-            effect->slot.visible = 0;
-        }
-    }
-}
-
-/* Sets an effect's variant and its colour. */
-void VfxEffect_InitVariantAndResetPos(DrawEffect *self, unsigned char variant, float x, float y, float z)
-{
-    if (self != 0) {
-        self->variant = variant;
-        GetSpawnPosition(&self->slot.color, x, y, z);
-    }
-}
-
-/* ---- Effect_Cluster16_Update (0x800C6074) ---- */
-/* A trail of sixteen sprites that follow one another. */
-
-void Effect_Cluster16_Update(DrawEffect *effect) {
-    int i;
-    int shift;
-    DrawEffectLinks *group=(DrawEffectLinks *)&effect->target;
-    float ordinal;
-    int spawn;
-    switch(effect->state) {
-    case 0:
-        for(spawn=0;spawn<16;++spawn) {
-            group->children[spawn]=DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-            if(group->children[spawn]) {
-                switch(effect->variant) {
-                case 0: VfxSlot_BindResourceEx(&group->children[spawn]->slot,0x8A,0); break;
-                case 1: VfxSlot_BindResourceEx(&group->children[spawn]->slot,0x89,0); break;
-                case 2: VfxSlot_BindResourceEx(&group->children[spawn]->slot,0x57,0); break;
-                case 3: VfxSlot_BindResourceEx(&group->children[spawn]->slot,0x58,0); break;
-                }
-                Vec3_Copy(&group->children[spawn]->slot.color,&effect->slot.color);
-                Vec3_Copy(&group->children[spawn]->pos,&effect->pos);
-            }
-        }
-        group->param[0]=0.0f;
-        ++effect->state;
-    case 1:
-        group->param[0]+=0.05f;
-        if(1.0f<group->param[0]) group->param[0]=1.0f;
-        for(shift=0;shift<15;++shift) {
-            if(group->children[15-shift] && group->children[14-shift])
-                Vec3_Copy(&group->children[15-shift]->pos,&group->children[14-shift]->pos);
-        }
-        if(group->children[0]) Vec3_Copy(&group->children[0]->pos,&effect->pos);
-        ordinal=0.0f;
-        for(i=0;i<16;++i,ordinal+=1.0f) {
-            if(group->children[i]) {
-                Vec delta;
-                float magnitude, limit, scale, alpha;
-                Vec3_Subtract_DestFirst(&delta,&group->children[i]->pos,&effect->pos);
-                magnitude=Vec3_Magnitude_Wrapper(&delta);
-                limit=10.0f*((1.0f+ordinal)*(effect->scale*group->param[0]));
-                if(limit<magnitude) {
-                    Vec3_Scale(1.0f/limit, &delta, &delta);
-                    Vec3_Add_DestFirst(&group->children[i]->pos,&effect->pos,&delta);
-                }
-                VfxSlot_SetPositionFromVec_ByValue(&group->children[i]->slot,group->children[i]->pos);
-                if(effect->variant==2 || effect->variant==3)
-                    VfxSlot_SetRotationZ(0.017453288659453392f*Rand_RangeFloat(-180.0f,180.0f), &group->children[i]->slot);
-                scale=0.9f*((16.0f-(ordinal-8.0f))/16.0f)+0.1f;
-                if(1.0f<scale) scale=1.0f;
-                switch(effect->variant) {
-                case 0: break;
-                case 1: scale*=2.0f; break;
-                case 2: scale*=1.3f; break;
-                case 3: scale*=1.3f; break;
-                }
-                group->children[i]->scale=scale*effect->scale;
-                VfxSlot_SetScaleUniform(group->children[i]->scale, &group->children[i]->slot);
-                alpha=0.8f*((16.0f-ordinal)/16.0f)+0.2f;
-                switch(effect->variant) {
-                case 2: break;
-                case 3: break;
-                case 0: alpha*=0.15f; break;
-                case 1: alpha*=0.15f; break;
-                }
-                group->children[i]->slot.alpha=alpha*effect->slot.alpha;
-                group->children[i]->slot.visible=effect->slot.visible;
-                if(effect->variant==2 || effect->variant==3)
-                    Vec3_Copy(&group->children[i]->slot.color,&effect->slot.color);
-            }
-        }
-        if(effect->finished) {
-            for(i=0;i<16;++i) {
-                DrawEffect_Free(group->children[i]);
-                group->children[i]=0;
-            }
-            DrawEffect_Free(effect);
-        }
-        break;
-    }
-}
-
-/* ---- Effect_KartJoint15_Res7B_Update (0x800C64A8): a column (resource
- * 0x7B) standing on the kart at the height of joint 15; it stretches
- * upwards and fades. ---- */
-extern const float lbl_806D5550, lbl_806D5554, lbl_806D5558;
-extern const float lbl_806D555C, lbl_806D5560, lbl_806D5564;
 extern float KartFxParam_GetConst1p5(void *);
-static inline void VfxSlot_SetRotationXYZFromVec_ByValue(void *slot, Vec rot) { VfxSlot_SetRotationXYZFromVec(slot, &rot); }
-
-void Effect_KartJoint15_Res7B_Update(DrawEffect *effect) {
-    Vec root;
-    Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(effect->driver));
-    switch (effect->state) {
-    case 0: {
-        Vec joint;
-        VfxSlot_BindResource(&effect->slot, 0x7B);
-        VfxSlot_SetAnimSpeed(&effect->slot, lbl_806D5550);
-        effect->rot.x = lbl_806D5554;
-        effect->scale *= lbl_806D5558;
-        effect->param[0] = lbl_806D555C;
-        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(effect->driver, 15));
-        effect->pos.y = lbl_806D5550 * KartFxParam_GetConst1p5(effect->driver) + joint.y;
-        Vec3_Subtract_DestFirst(&effect->offset, &effect->pos, &root);
-        effect->timers[0] = 5;
-        ++effect->state;
-        break;
-    }
-    case 1: break;
-    }
-    if (!effect->timers[0]) {
-        effect->slot.alpha -= lbl_806D5560;
-        if (effect->slot.alpha < lbl_806D555C) {
-            DrawEffect_Free(effect);
-            return;
-        }
-    }
-    effect->param[0] += lbl_806D5564;
-    Vec3_Add_DestFirst(&effect->pos, &root, &effect->offset);
-    VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    VfxSlot_SetRotationXYZFromVec_ByValue(&effect->slot, effect->rot);
-    VfxSlot_SetScaleVec3(&effect->slot, effect->scale, effect->scale * effect->param[0], effect->scale);
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
-}
-
-/* ---- Effect_KartAttach_Res59_Update (0x800C66BC): a sprite (resource
- * 0x59) that keeps its offset from the kart until its animation ends;
- * variant 1 appears four frames late. ---- */
-extern const float lbl_806D5568, lbl_806D556C, lbl_806D555C;
-
-void Effect_KartAttach_Res59_Update(DrawEffect *effect) {
-    Vec position;
-    if (effect->driver) Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetKartRootMtx(effect->driver));
-    switch (effect->state) {
-    case 0:
-        VfxSlot_BindResourceEx(&effect->slot, 0x59, 0);
-        VfxSlot_SetAnimSpeed(&effect->slot, lbl_806D5568);
-        if (effect->driver) Vec3_Subtract_DestFirst(&effect->offset, &effect->pos, &position);
-        effect->scale = lbl_806D556C;
-        if (effect->variant) effect->timers[0] = 4;
-        else effect->timers[0] = 0;
-        effect->slot.visible = 0;
-        ++effect->state;
-    case 1:
-        if (effect->timers[0] == 0) {
-            effect->slot.visible = 1;
-            VfxSlot_SetAnimFrame(&effect->slot, lbl_806D555C);
-            ++effect->state;
-        }
-        break;
-    case 2:
-        if ((signed char)effect->slot.animDone == 1) {
-            DrawEffect_Free(effect);
-            break;
-        }
-        if (effect->driver) Vec3_Add_DestFirst(&effect->pos, &position, &effect->offset);
-        VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-        VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
-        break;
-    }
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
-}
-
-/* ---- Effect_Burst_Res8F_Update (0x800C68A8) ---- */
-/* A short-lived spark (resource 0x8F) flying off in a random direction. */
-
-extern const float lbl_806D555C, lbl_806D5560, lbl_806D5570, lbl_806D5574, lbl_806D5578;
-int Rand_RangeInt(int lo, int hi);
-float Rand_RangeFloatMax(float max);
-
-void Effect_Burst_Res8F_Update(DrawEffect *effect) {
-    switch (effect->state) {
-    case 0:
-        VfxSlot_BindResourceEx(&effect->slot, 0x8F, 0);
-        effect->timers[0] = Rand_RangeInt(2, 6);
-        GetSpawnPosition(&effect->vel, lbl_806D555C, lbl_806D555C, lbl_806D5570);
-        Vec2_RotateX(&effect->vel, &effect->vel, lbl_806D5574 * Rand_RangeFloatMax(lbl_806D5578));
-        Vec2_RotateY(&effect->vel, &effect->vel, lbl_806D5574 * Rand_RangeFloatMax(lbl_806D5578));
-        ++effect->state;
-        break;
-    case 1:
-        break;
-    }
-    if (!effect->timers[0]) {
-        DrawEffect_Free(effect);
-        return;
-    }
-    Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->vel);
-    effect->rot.z = lbl_806D5574 * Rand_RangeFloatMax(lbl_806D5578);
-    effect->scale = Rand_RangeFloat(lbl_806D5560, lbl_806D5570);
-    VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
-    VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
-}
-
-/* ---- VfxEffect_UpdateTwoChildSpinAndSound_Helper (0x800C6A40) ---- */
-/* Update two orbiting children and maintain their positional sound. */
 
 extern double sin(double);
 
-void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self, const Vec *position, float scale, float alpha)
-{
-    if (self != 0) {
-        DrawEffectLinks *group = (DrawEffectLinks *)&self->target;
-        int i;
-        float childScale;
-        Vec3_Copy(&self->pos, position);
-        group->param[0] = BuildOrientationFromYaw(0.26179933547973633f + group->param[0]);
-        childScale = 0.2f * scale;
-        for (i = 0; i < 2; i++) {
-            if (group->children[i] != 0) {
-                Vec3_Copy(&group->children[i]->pos, position);
-                group->children[i]->pos.x += Rand_RangeFloat(-0.5f, 0.5f);
-                group->children[i]->pos.y += Rand_RangeFloat(-0.5f, 0.5f);
-                group->children[i]->pos.z += Rand_RangeFloat(-0.5f, 0.5f);
-                if (i != 0) {
-                    group->children[i]->rot.z = group->param[0];
-                } else {
-                    group->children[i]->rot.z = -group->param[0];
-                }
-                group->children[i]->scale = childScale;
-                if (i != 0) {
-                    float pulse = (float)sin(group->param[0]);
-                    group->children[i]->scale *= 0.2f * pulse + 1.0f;
-                } else {
-                    float pulse = (float)sin(BuildOrientationFromYaw(1.570796012878418f + group->param[0]));
-                    group->children[i]->scale *= 0.2f * pulse + 1.0f;
-                }
-                group->children[i]->slot.alpha = alpha;
-                VfxSlot_SetPositionFromVec_ByValue(&group->children[i]->slot, group->children[i]->pos);
-                VfxSlot_SetRotationZ(group->children[i]->rot.z, &group->children[i]->slot);
-                VfxSlot_SetScaleUniform(group->children[i]->scale, &group->children[i]->slot);
-                group->children[i]->slot.visible = 1;
-            }
-        }
-        if (group->flags[0] < 0) {
-            group->flags[0] = SoundMgr_CountActiveSEInstances(0xBA);
-            if (group->flags[0] >= 0) {
-                SoundMgr_PlaySE_Positional(0xBA, self->pos, group->flags[0]);
-            }
-        } else {
-            SoundMgr_PlaySE_WithChannel(0xBA, self->pos, group->flags[0]);
-        }
-    }
-}
-
-/* ---- Effect_TwoChild_Res8F_Update (0x800C6CB0) ---- */
-/* Parent of two sparks (resource 0x8F) and their looping sound. */
-
-void SoundMgr_StopSE_OrSpecial(int id, int handle);
-
-void Effect_TwoChild_Res8F_Update(DrawEffect *effect) {
-    DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
-    switch (effect->state) {
-    case 0:
-        { int i; for (i = 0; i < 2; ++i) {
-            group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-            if (group->children[i]) {
-                VfxSlot_BindResourceEx(&group->children[i]->slot, 0x8F, 0);
-                group->children[i]->slot.visible = 0;
-            }
-        } }
-        group->flags[0] = -1;
-        ++effect->state;
-        break;
-    case 1: break;
-    }
-    if (effect->finished) {
-        DrawEffect_Free(group->children[0]);
-        DrawEffect_Free(group->children[1]);
-        group->children[0] = 0;
-        group->children[1] = 0;
-        if (group->flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(0xBA, group->flags[0]);
-            group->flags[0] = -1;
-        }
-        DrawEffect_Free(effect);
-    }
-}
-
-/* ---- Effect_Spark_Res72_Update (0x800C6DB4) ---- */
-/* A spark (resource 0x72) thrown up by an explosion; it falls and fades. */
-
-extern const float lbl_806D556C, lbl_806D558C, lbl_806D555C;
-extern const float lbl_806D5590, lbl_806D5574, lbl_806D5594, lbl_806D5598;
-extern const float lbl_806D559C, lbl_806D5584, lbl_806D55A0, lbl_806D55A4;
-int Rand_RangeInt(int lo, int hi);
-
-void Effect_Spark_Res72_Update(DrawEffect *effect) {
-    switch (effect->state) {
-    case 0:
-        VfxSlot_BindResourceEx(&effect->slot, 0x72, 0);
-        GetSpawnPosition(&effect->vel, lbl_806D555C,
-            Rand_RangeFloat(lbl_806D556C, lbl_806D558C), lbl_806D555C);
-        Vec2_RotateX(&effect->vel, &effect->vel,
-            lbl_806D5574 * Rand_RangeFloat(lbl_806D555C, lbl_806D5590));
-        Vec2_RotateY(&effect->vel, &effect->vel,
-            lbl_806D5574 * Rand_RangeFloat(lbl_806D5594, lbl_806D5598));
-        Vec3_Scale(effect->scale, &effect->vel, &effect->vel);
-        effect->scale *= Rand_RangeFloat(lbl_806D556C, lbl_806D559C);
-        VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
-        effect->timers[0] = (signed char)Rand_RangeInt(30, 60);
-        effect->slot.alpha = lbl_806D5584;
-        ++effect->state;
-        break;
-    case 1:
-        break;
-    }
-    if (!effect->timers[0]) {
-        effect->slot.alpha -= lbl_806D55A0;
-        if (effect->slot.alpha < lbl_806D555C) {
-            DrawEffect_Free(effect);
-            return;
-        }
-    }
-    effect->vel.y -= lbl_806D55A4;
-    Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->vel);
-    VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
-}
-
-/* ---- Effect_DriftExplosion_Res7A_JointChain_Update (0x800C6F94) ---- */
-/* Ground shock ring of an explosion (resource 0x7A); it steps through a
- * chain of 15 joints while it grows, then fades. */
-
-extern const float lbl_806D555C, lbl_806D556C, lbl_806D5584;
-extern const float lbl_806D55A8, lbl_806D55AC, lbl_806D55B0, lbl_806D55B4, lbl_806D55B8;
-extern const char *Effect_DriftExplosion_Res7A_JointChain_Update_data_8041A494[15];
-
-void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect) {
-    float maximum;
-    signed char oldJoint;
-    switch (effect->state) {
-    case 0: {
-        float matrix[4][4];
-        VfxSlot_BindResource(&effect->slot, 0x7A);
-        VfxSlot_SetMatrixSourceEnabled(&effect->slot, 1);
-        ItemObject_GetGroundTypeAt(effect->pos, &effect->pos.y, 0);
-        effect->rot.x = Item_ProbeForwardGroundPitch(effect->pos, lbl_806D555C, lbl_806D55A8, lbl_806D555C);
-        effect->rot.z = Item_ProbeLateralGroundPitch(effect->pos, lbl_806D555C, lbl_806D55A8, lbl_806D555C);
-        effect->pos.y += lbl_806D55AC;
-        effect->scale = lbl_806D556C * effect->scale;
-        Matrix4_Identity(matrix);
-        Mtx44_Scale_Uniform(effect->scale, matrix, matrix);
-        Matrix4_PreMultiplyRotZ(effect->rot.z, matrix, matrix);
-        Matrix4_PreMultiplyRotX(effect->rot.x, matrix, matrix);
-        Mtx44_Translate(matrix, matrix, effect->pos);
-        DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx, matrix);
-        effect->param[0] = lbl_806D555C;
-        effect->flags[0] = -1;
-        ++effect->state;
-        break;
-    }
-    case 1: break;
-    }
-    maximum = 1.0f;
-    effect->param[0] += lbl_806D55B0;
-    if (maximum <= effect->param[0]) {
-        effect->param[0] = maximum;
-        effect->slot.alpha -= lbl_806D55B4;
-        if (effect->slot.alpha <= lbl_806D555C) {
-            DrawEffect_Free(effect);
-            return;
-        }
-    }
-    oldJoint = effect->flags[0];
-    effect->flags[0] = (signed char)(lbl_806D55B8 * effect->param[0]);
-    if ((unsigned int)effect->flags[0] >= 15U) effect->flags[0] = 14;
-    if (oldJoint != effect->flags[0]) VfxSlot_ResolveJoint(&effect->slot, Effect_DriftExplosion_Res7A_JointChain_Update_data_8041A494[effect->flags[0]]);
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
-}
-
-/* ---- Effect_DriftExplosion_Res79_Update (0x800C7230) ---- */
-/* Ground scorch of an explosion (resource 0x79): grows on the ground and fades. */
-
-extern const float lbl_806D555C, lbl_806D55A8, lbl_806D55AC;
-extern const float lbl_806D55BC, lbl_806D55B4, lbl_806D556C;
-
-void Effect_DriftExplosion_Res79_Update(DrawEffect *effect) {
-    float matrix[4][4];
-    switch (effect->state) {
-    case 0:
-        VfxSlot_BindResource(&effect->slot, 0x79);
-        VfxSlot_SetMatrixSourceEnabled(&effect->slot, 1);
-        ItemObject_GetGroundTypeAt(effect->pos, &effect->pos.y, 0);
-        effect->rot.x = Item_ProbeForwardGroundPitch(effect->pos, lbl_806D555C, lbl_806D55A8, lbl_806D555C);
-        effect->rot.z = Item_ProbeLateralGroundPitch(effect->pos, lbl_806D555C, lbl_806D55A8, lbl_806D555C);
-        effect->pos.y += lbl_806D55AC;
-        effect->param[0] = effect->scale;
-        effect->param[1] = lbl_806D555C;
-        effect->timers[0] = 5;
-        ++effect->state;
-        break;
-    case 1: break;
-    }
-    if (!effect->timers[0]) {
-        effect->slot.alpha -= lbl_806D55BC;
-        if (effect->slot.alpha <= lbl_806D555C) {
-            DrawEffect_Free(effect);
-            return;
-        }
-    }
-    effect->param[1] += lbl_806D55B4;
-    effect->scale = lbl_806D556C * (effect->param[0] * effect->param[1]);
-    Matrix4_Identity(matrix);
-    Mtx44_Scale_Uniform(effect->scale, matrix, matrix);
-    Matrix4_PreMultiplyRotZ(effect->rot.z, matrix, matrix);
-    Matrix4_PreMultiplyRotX(effect->rot.x, matrix, matrix);
-    Mtx44_Translate(matrix, matrix, effect->pos);
-    DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx, matrix);
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
-}
-
-/* ---- Effect_Res77or78_Variant_Update (0x800C746C) ---- */
-/* Fireball of an explosion: resource 0x77 (variant 0, waits for its owner)
- * or 0x78 (variant 1, nudged towards the camera). */
-
-extern const float lbl_806D555C, lbl_806D55C0, lbl_806D5584;
-extern const float lbl_806D55B4, lbl_806D5560, lbl_806D55C4, lbl_806D556C;
-
-void Effect_Res77or78_Variant_Update(DrawEffect *effect) {
-    Vec direction;
-    switch (effect->state) {
-    case 0:
-        if (effect->variant == 0) VfxSlot_BindResource(&effect->slot, 0x77);
-        else VfxSlot_BindResource(&effect->slot, 0x78);
-        VfxSlot_SetUVScroll(&effect->slot, lbl_806D555C, lbl_806D55C0);
-        effect->param[0] = effect->scale;
-        effect->param[1] = lbl_806D555C;
-        effect->slot.alpha = 1.0f;
-        if (effect->variant != 0) {
-            Vec3_Subtract_DestFirst(&direction, &lbl_805DF3D0.eye, &effect->pos);
-            Vec3_Scale(lbl_806D55B4 * (1.0f / Vec3_Magnitude_Wrapper(&direction)), &direction, &direction);
-            Vec3_Add_DestFirst(&effect->pos, &effect->pos, &direction);
-        }
-        ++effect->state;
-        /* fall through: the first growth step runs in the same update */
-    case 1:
-        effect->param[1] += lbl_806D5560;
-        if (1.0f < effect->param[1]) {
-            effect->param[1] = 1.0f;
-            if (effect->finished != 0 || effect->variant != 0) ++effect->state;
-        }
-        break;
-    case 2:
-        if (effect->variant == 0) effect->slot.alpha -= lbl_806D55C4;
-        else effect->slot.alpha -= lbl_806D55B4;
-        if (effect->slot.alpha <= lbl_806D555C) {
-            DrawEffect_Free(effect);
-            return;
-        }
-        break;
-    }
-    effect->scale = lbl_806D556C * (effect->param[0] * effect->param[1]);
-    VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
-}
-
-/* ---- Effect_Explosion_Compound_Update (0x800C7658) ---- */
-/* An explosion: spawns the two fireballs, the scorch, the shock ring and
- * the sparks; when the owner ends it, throws six pieces outwards. */
-
-extern const float lbl_806D555C, lbl_806D5584, lbl_806D55C8, lbl_806D558C;
-extern const float lbl_806D5574, lbl_806D55CC, lbl_806D55D0, lbl_806D5570;
-extern const float lbl_806D55B4, lbl_806D55D4;
-extern void Effect_Res77or78_Variant_Update(DrawEffect *effect);
-extern void Effect_DriftExplosion_Res79_Update(DrawEffect *effect);
-extern void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect);
-extern void Effect_Spark_Res72_Update(DrawEffect *effect);
-extern void Effect_ExplosionPiece_Update(DrawEffect *effect);
-
-void Effect_Explosion_Compound_Update(DrawEffect *effect) {
-    DrawEffect *child;
-    int i;
-    float angle;
-    DrawEffect *piece;
-    switch (effect->state) {
-    case 0:
-        for (i = 0; i < 2; ++i) {
-            child = DrawEffect_SpawnDirect(Effect_Res77or78_Variant_Update);
-            if (child) {
-                child->variant = (unsigned char)i;
-                Vec3_Copy(&child->pos, &effect->pos);
-                child->scale = effect->scale;
-                child->flags[0] = effect->flags[0];
-            }
-            if (i == 0) effect->children[0] = child;
-        }
-        child = DrawEffect_SpawnDirect(Effect_DriftExplosion_Res79_Update);
-        if (child) {
-            Vec3_Copy(&child->pos, &effect->pos);
-            child->scale = effect->scale;
-            child->flags[0] = effect->flags[0];
-        }
-        child = DrawEffect_SpawnDirect(Effect_DriftExplosion_Res7A_JointChain_Update);
-        if (child) {
-            Vec3_Copy(&child->pos, &effect->pos);
-            child->scale = effect->scale;
-            child->flags[0] = effect->flags[0];
-        }
-        if (!effect->flags[0]) {
-            for (i = 0; i < 10; ++i) {
-                child = DrawEffect_SpawnDirect(Effect_Spark_Res72_Update);
-                if (child) {
-                    Vec3_Copy(&child->pos, &effect->pos);
-                    child->scale = effect->scale;
-                    child->flags[0] = effect->flags[0];
-                }
-            }
-        }
-        ++effect->state;
-    case 1:
-        if (effect->finished) {
-            if (effect->children[0]) effect->children[0]->finished = 1;
-            effect->children[0] = 0;
-            angle = lbl_806D555C;
-            for (i = 0; i < 6; ++i) {
-                piece = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
-                if (piece) {
-                    Vec offset;
-                    GetSpawnPosition(&piece->vel, lbl_806D555C, lbl_806D555C, lbl_806D5584);
-                    Vec2_RotateY(&piece->vel, &piece->vel,
-                        BuildOrientationFromYaw(angle + lbl_806D5574 * Rand_RangeFloat(lbl_806D55C8, lbl_806D558C)));
-                    Vec3_Scale(effect->scale * Rand_RangeFloat(lbl_806D55CC, lbl_806D55D0), &offset, &piece->vel);
-                    Vec3_Add_DestFirst(&piece->pos, &effect->pos, &offset);
-                    Vec3_Scale(effect->scale * Rand_RangeFloat(lbl_806D5570, lbl_806D5584), &piece->vel, &piece->vel);
-                    if (!effect->flags[0]) piece->flags[1] = 4;
-                    else piece->flags[1] = 2;
-                    piece->flags[3] = 1;
-                    GetSpawnPosition(&piece->offset, lbl_806D55B4, lbl_806D55B4, lbl_806D55B4);
-                }
-                angle = BuildOrientationFromYaw(lbl_806D55D4 + angle);
-            }
-            DrawEffect_Free(effect);
-        }
-        break;
-    }
-}
-
-/* ---- Effect_KartJoint12_3Stage_Update (0x800C7918) ---- */
-/* Three sprites (resources 0x5C..0x5E) following a point on the kart; each
- * runs its own two-stage scale and alpha curve over the effect's age. */
-
-/* per child: three times, three scales, three alphas */
-float Effect_KartJoint12_3Stage_Update_data_8041A428[3][9] = { 0.0f, 2.0f, 4.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 2.0f, 3.0f, 4.0f, 0.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 4.0f, 5.5f, 7.0f, 1.0f, 1.5f, 2.0f, 1.0f, 0.5f, 0.0f };
 /* joints of the shock ring (Effect_DriftExplosion_Res7A_JointChain_Update), in order */
 extern const char lbl_8032A890[];
-extern const char lbl_8032A8A8[];
-extern const char lbl_8032A8C0[];
-extern const char lbl_8032A8D8[];
-extern const char lbl_8032A8F0[];
-extern const char lbl_8032A908[];
-extern const char lbl_8032A920[];
-extern const char lbl_8032A938[];
-extern const char lbl_8032A950[];
-extern const char lbl_8032A968[];
-extern const char lbl_8032A980[];
-extern const char lbl_8032A998[];
-extern const char lbl_8032A9B0[];
-extern const char lbl_8032A9C8[];
-extern const char lbl_8032A9E0[];
-const char *Effect_DriftExplosion_Res7A_JointChain_Update_data_8041A494[15] = {
-    lbl_8032A890,
-    lbl_8032A8A8,
-    lbl_8032A8C0,
-    lbl_8032A8D8,
-    lbl_8032A8F0,
-    lbl_8032A908,
-    lbl_8032A920,
-    lbl_8032A938,
-    lbl_8032A950,
-    lbl_8032A968,
-    lbl_8032A980,
-    lbl_8032A998,
-    lbl_8032A9B0,
-    lbl_8032A9C8,
-    lbl_8032A9E0
-};
-extern const float lbl_806D555C, lbl_806D5570, lbl_806D55D8, lbl_806D5584;
+
 extern void Mtx_TransposeToMtx44(float (*)[4], const void *);
 
-static inline float stageFraction(float start, float end, float age) {
-    return (age - start) * (lbl_806D5584 / (end - start));
-}
-static inline float stageValue(float start, float end, float fraction) {
-    return start + fraction * (end - start);
-}
-static inline void interpolate(DrawEffect **child, float *row, float age) {
-    if (row[0] <= age && age < row[1]) {
-        float t = stageFraction(row[0], row[1], age);
-        (*child)->scale = stageValue(row[3], row[4], t);
-        (*child)->slot.alpha = stageValue(row[6], row[7], t);
-    }
-}
-static inline void updateChild(float *row, DrawEffectLinks *group, DrawEffect *effect, int i) {
-    if (group->children[i]) {
-        Vec3_Copy(&group->children[i]->pos, &effect->pos);
-        if (row[0] <= group->param[0] && group->param[0] < row[2]) {
-            { int stage; for (stage = 0; stage < 2; ++stage) {
-                interpolate(&group->children[i], row + stage, group->param[0]);
-            } }
-        } else {
-            group->children[i]->scale = lbl_806D555C;
-            group->children[i]->slot.alpha = lbl_806D555C;
-        }
-        VfxSlot_SetPositionFromVec_ByValue(&group->children[i]->slot, group->children[i]->pos);
-        VfxSlot_SetScaleUniform(group->children[i]->scale, &group->children[i]->slot);
-    }
-}
-void Effect_KartJoint12_3Stage_Update(DrawEffect *effect) {
-    int i;
-    float matrix[4][4];
-    DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
-    switch (effect->state) {
-    case 0:
-        for (i = 0; i < 3; ++i) {
-            group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-            if (group->children[i]) {
-                switch (i) {
-                case 0: VfxSlot_BindResourceEx(&group->children[i]->slot, 0x5C, 0); break;
-                case 1: VfxSlot_BindResourceEx(&group->children[i]->slot, 0x5D, 0); break;
-                case 2: VfxSlot_BindResourceEx(&group->children[i]->slot, 0x5E, 0); break;
-                }
-            }
-        }
-        group->param[0] = lbl_806D555C;
-        ++effect->state;
-        break;
-    case 1: break;
-    }
-    group->param[0] += lbl_806D5570;
-    if (lbl_806D55D8 < group->param[0]) {
-        DrawEffect_Free(group->children[0]); DrawEffect_Free(group->children[1]); DrawEffect_Free(group->children[2]);
-        group->children[0] = 0; group->children[1] = 0; group->children[2] = 0;
-        DrawEffect_Free(effect); return;
-    }
-    Mtx_TransposeToMtx44(matrix, KartDriver_GetKartRootMtx(group->driver));
-    Mtx44_TransformVec3_ByValue(&effect->pos, matrix, group->offset);
-    for (i = 0; i < 3; ++i) {
-        updateChild(Effect_KartJoint12_3Stage_Update_data_8041A428[i], group, effect, i);
-    }
-}
-
-/* ---- VfxEffect_UpdateChildPosScaleAlpha_Helper (0x800C7C0C): per-frame
- * update of a child sprite: restart its animation when asked, hide it once
- * it is dying or its animation ended, and move, scale and fade it. ---- */
-extern const float lbl_806D55DC;
-
-void VfxEffect_UpdateChildPosScaleAlpha_Helper(DrawEffect *self, const Vec *pos, float scale, float alpha)
-{
-    if (self != 0) {
-        if (self->flags[1] && !self->flags[0]) {
-            VfxSlot_SetAnimFrame(&self->slot, lbl_806D555C);
-            self->slot.visible = 1;
-            self->flags[1] = 0;
-        }
-        if ((signed char)self->slot.animDone == 1) {
-            self->slot.visible = 0;
-        }
-        if (self->flags[0]) {
-            self->slot.visible = 0;
-        }
-        Vec3_Copy(&self->pos, pos);
-        VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
-        self->scale = lbl_806D55DC * scale;
-        VfxSlot_SetScaleUniform(self->scale, &self->slot);
-        self->slot.alpha = alpha;
-    }
-}
-
-/* ---- Effect_Res5F_Init (0x800C7D14) ---- */
-/* Binds resource 0x5F and hides it; the owner drives it. */
-
-void Effect_Res5F_Init(DrawEffect *effect) {
-    switch (effect->state) {
-    case 0:
-        VfxSlot_BindResourceEx(&effect->slot, 0x5F, 0);
-        effect->slot.visible = 0;
-        ++effect->state;
-        break;
-    case 1:
-        break;
-    }
-}
-
-/* ---- VfxEffect_UpdateChildVisScale_Helper (0x800C7D80) ---- */
-/* Update the child effect fade, position, scale and visibility. */
-
-void VfxEffect_UpdateChildVisScale_Helper(DrawEffect *self, const Vec *position,
-                                        float scale, float alpha)
-{
-    if (self != 0) {
-        if (self->flags[0] != 0) {
-            self->param[0] += 0.05f;
-            if (1.0f < self->param[0]) {
-                self->param[0] = 1.0f;
-            }
-        } else {
-            self->param[0] -= 0.1f;
-            if (self->param[0] < 0.0f) {
-                self->param[0] = 0.0f;
-            }
-        }
-        Vec3_Copy(&self->pos, position);
-        VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
-        self->scale = scale;
-        VfxSlot_SetScaleVec3(&self->slot, 2.0f * self->scale,
-                            2.2f * self->scale, self->scale);
-        self->slot.alpha = self->param[0] * alpha;
-        self->slot.visible = 1;
-    }
-}
-
-/* ---- Effect_Res7Eor62_Variant_Init (0x800C7E8C) ---- */
-/* Binds resource 0x7E or 0x62 by variant and hides it; the owner drives it. */
-
-extern const float lbl_806D55E4, lbl_806D5584, lbl_806D555C;
 void VfxSlot_SetAnimSpeed(void *slot, float speed);
 
-void Effect_Res7Eor62_Variant_Init(DrawEffect *effect) {
-    switch (effect->state) {
-    case 0:
-        if (effect->variant == 0) {
-            VfxSlot_BindResourceEx(&effect->slot, 0x7E, 0);
-            VfxSlot_SetAnimSpeed(&effect->slot, lbl_806D55E4);
-        } else {
-            VfxSlot_BindResourceEx(&effect->slot, 0x62, 0);
-            VfxSlot_SetAnimSpeed(&effect->slot, lbl_806D5584);
-        }
-        effect->slot.visible = 0;
-        effect->param[0] = lbl_806D555C;
-        ++effect->state;
-        break;
-    case 1:
-        break;
-    }
-}
-
-/* ---- VfxEffect_UpdateChildSpinMatrix_Helper (0x800C7F38) ---- */
-
 extern void Mtx44_Scale_Uniform(float scale, float dst[4][4], float src[4][4]);
+
 extern void Mtx44_GetTranslation_ColMajor(Vec *dst, float src[4][4]);
+
 extern double sin(double angle);
-
-void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *self, const void *matrix)
-{
-    float world[4][4];
-    float spin[4][4];
-    float pulse;
-
-    if (self != 0) {
-        self->rot.z = BuildOrientationFromYaw(0.17453289031982422f + self->rot.z);
-        self->param[0] = BuildOrientationFromYaw(0.5235986709594727f + self->param[0]);
-        pulse = (float)sin(self->param[0]);
-        Mtx_TransposeToMtx44(world, matrix);
-        Matrix4_Identity(spin);
-        Matrix4_PreMultiplyTranslation(0.0f, 0.0f, -3.2f, spin, spin);
-        Matrix4_PreMultiplyRotZ(self->rot.z, spin, spin);
-        Mtx44_Scale_Uniform(0.05f * pulse + 1.0f, spin, spin);
-        Matrix4_Multiply(world, spin, world);
-        DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, world);
-        Mtx44_GetTranslation_ColMajor(&self->pos, world);
-        self->slot.visible = 1;
-    }
-}
-
-/* ---- Effect_Res76_MatrixSource_Init (0x800C8038) ---- */
-/* Binds resource 0x76 with its own matrix and hides it; the owner drives it. */
-
-extern const float lbl_806D555C, lbl_806D5584;
-
-void Effect_Res76_MatrixSource_Init(DrawEffect *effect) {
-    switch (effect->state) {
-    case 0:
-        VfxSlot_BindResource(&effect->slot, 0x76);
-        VfxSlot_SetMatrixSourceEnabled(&effect->slot, 1);
-        effect->rot.z = lbl_806D555C;
-        effect->param[0] = lbl_806D555C;
-        effect->scale = lbl_806D5584;
-        effect->slot.visible = 0;
-        ++effect->state;
-        break;
-    case 1:
-        break;
-    }
-}
-
