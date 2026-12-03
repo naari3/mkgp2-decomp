@@ -98,11 +98,7 @@ public:
 };
 typedef clShadowManager ShadowAreaMgr;
 
-/* PObj has no public layout header yet; only its next link is used here. */
-struct HSD_PObj {
-    void *class_info;
-    HSD_PObj *next;
-};
+#include "game/types/HSD_PObj.h"
 
 static inline HSD_PObj *DObjGetPObj(HSD_DObj *p) { return p ? p->pobj : 0; }
 static inline HSD_DObj *DObjNext(HSD_DObj *p) { return p ? p->next : 0; }
