@@ -330,7 +330,7 @@ extern unsigned int lbl_806D4F88;
 extern unsigned int __vt__7clCGame[];
 
 /* --- function index (1 fns, .text 0x800AD910..0x800ADDA0) ---
- * [  0] 0x800AD910 size:0x490   global ReverseChallenge_Init
+ * [  0] 0x800AD910 size:0x490   global clCGameWC::clCGameWC
  */
 
 /* --- native C++ ctor (same shape as JumpDistanceMode_Init.c) --- */
