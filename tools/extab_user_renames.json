@@ -5208,7 +5208,6 @@
     "__ct__9LayerListFv": "CardBrowseList_ctor",
     "__dt__9LayerListFv": "LayerList_dtor",
     "__ct__11clLensFlareFPCcPvff": "__ct__11clLensFlareFPCcP8HSD_JObjff",
-    "__ct__9DemoLightFv": "fn_80140874",
     "__nwa__FUl": "FUN_8003b120",
     "__dla__FPv": "MemoryManager_Free",
     "__ct__11TextManagerFv": "fn_80149214",
@@ -8126,7 +8125,6 @@
     "__ct__12ResultDialogFi": "__ct__15clStaffrollTaskFi",
     "__vt__11ResultAward": "__vt__13clMessageTask",
     "__vt__11ResultIntro": "__vt__14clAccoladeTask",
-    "__ct__17ResultEnvironmentFv": "fn_80140874",
     "__ct__16ResultInnerModelFi": "__ct__17clCSPartsPlatformFUc",
     "__ct__17ResultPopupSpriteFiii": "Sprite_InitWithAnim",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -8821,8 +8819,7 @@
   "src/game/ConfettiField.c": {
     "Draw__13ConfettiFieldFv": "ConfettiField_Draw",
     "Update__13ConfettiFieldFv": "ConfettiField_Update",
-    "__dt__13ConfettiFieldFv": "ConfettiField_dtor",
-    "__ct__13ConfettiFieldFv": "fn_80140874"
+    "__dt__13ConfettiFieldFv": "ConfettiField_dtor"
   },
   "src/game/ResultFxScene.c": {
     "__RTTI__17clCSPartsInerface": "data_8048EC90_data_806CF6BC",
@@ -9272,7 +9269,6 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__11TextManagerFv": "dtor_800869D0",
     "__ct__17clCSPartsPlatformFi": "__ct__17clCSPartsPlatformFUc",
-    "__ct__9GtPanel14Fv": "fn_80140874",
     "__ct__11ResultFaderFiii": "Sprite_InitWithAnim",
     "__ct__7GtModelFPCci": "__ct__9clCSModelFPvUc",
     "__dt__10PairHolderFv": "fn_8014CFA4",
@@ -10457,7 +10453,6 @@
     "__ct__9RecordHudFiUcii": "__ct__19clCSResultChallengeFiUcii",
     "__vt__9RecordHud": "__vt__19clCSResultChallenge",
     "__ct__9RecSpriteFPCci": "__ct__9clCSModelFPvUc",
-    "__ct__5RecFxFv": "fn_80140874",
     "__ct__9HudResSetFiii": "HudResSet_ctor",
     "__ct__14RecCounterCardFii": "__ct__13clCpopSuccessFii",
     "__ct__14RecCounterFreeFii": "__ct__10clCpopFailFii",
@@ -10568,7 +10563,6 @@
     "__ct__9RecordHudFiUcii": "__ct__19clCSResultChallengeFiUcii",
     "__vt__9RecordHud": "__vt__19clCSResultChallenge",
     "__ct__9RecSpriteFPCci": "__ct__9clCSModelFPvUc",
-    "__ct__5RecFxFv": "fn_80140874",
     "__ct__9HudResSetFiii": "HudResSet_ctor",
     "__ct__14RecCounterCardFii": "__ct__13clCpopSuccessFii",
     "__ct__14RecCounterFreeFii": "__ct__10clCpopFailFii",
@@ -11350,7 +11344,6 @@
     "__ct__9RecordHudFiUcii": "__ct__19clCSResultChallengeFiUcii",
     "__vt__9RecordHud": "__vt__19clCSResultChallenge",
     "__ct__9clCSModelFPCci": "__ct__9clCSModelFPvUc",
-    "__ct__5RecFxFv": "fn_80140874",
     "__ct__9HudResSetFiii": "HudResSet_ctor",
     "__dt__9PtrHolderFv": "dtor_80149320",
     "__dt__12HudResHolderFv": "dtor_80149244"

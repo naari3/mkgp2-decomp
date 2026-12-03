@@ -486,10 +486,7 @@ struct clCSPartsWindowArrow {
     char data[0x1C];
     clCSPartsWindowArrow();
 };
-struct GtPanel14 {
-    char data[0x24];
-    GtPanel14();
-};
+#include "game/types/ConfettiField.h"
 struct clCSPartsChallenge {
     char data[0x44];
     clCSPartsChallenge();
@@ -825,7 +822,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     ProcessSystemTick(0);
     resultStage = (VObj14 *)new clCSPartsResultStage;
     windowArrow = (VObj14 *)new clCSPartsWindowArrow;
-    confetti = new GtPanel14;
+    confetti = new ConfettiField;
     prompt = 0;
     updated = 0;
     fanfareOn = 0;

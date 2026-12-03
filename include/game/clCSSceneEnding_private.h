@@ -13,7 +13,7 @@ struct ResultParamsSprite {
 };
 #include "game/types/SpriteHolder.h"
 struct ResultInnerModel { char data[0x48]; ResultInnerModel(int); };
-struct ResultEnvironment { char data[0x24]; ResultEnvironment(); };
+#include "game/types/ConfettiField.h"
 struct ResultAward : ResultPart {
     virtual void key();
     int idx, timer, phase;
@@ -26,7 +26,7 @@ struct ResultIntro : ResultPart {
     virtual void key();
     int idx, sound; unsigned char soundStarted; char padd[3];
     int stage; float timer; unsigned char on; char pad19[3];
-    ResultEnvironment *env; ResultInnerModel *model; void *sprite;
+    ConfettiField *confetti; ResultInnerModel *model; void *sprite;
     ResCtrl inner,fade;
     ResultIntro(int);
 };

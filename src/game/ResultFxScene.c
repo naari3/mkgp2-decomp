@@ -88,7 +88,6 @@ extern void SpriteAnimHandle_Flush(void *p);
 extern void SoundMgr_Play(int id);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *p, int id, int v);
 extern unsigned char Sprite_AdvanceAnim(void *spr, float dt);
-extern struct { char pad[0x20]; signed char f20; } g_backupData;
 extern const float lbl_806D77A8, lbl_806D77B4, lbl_806D77BC, lbl_806D77C0, lbl_806D77C8, lbl_806D77CC;
 extern const float lbl_806D77D0, lbl_806D77D4, lbl_806D77D8, lbl_806D77DC, lbl_806D77E0, lbl_806D77E4;
 extern const float lbl_806D77E8, lbl_806D77EC, lbl_806D77F0, lbl_806D77F4, lbl_806D77F8, lbl_806D77FC;
@@ -127,13 +126,13 @@ class clCSPartsConquer : public clCSPartsInerface {
 public:
     int state;
     float t;
-    int f20;
-    int f24;
+    int cupTextId;          /* cup + 0x9A4, never read */
+    int slot;               /* the cup's place in s_cupOrder, -1 if none */
     unsigned char bgmStarted;
     Handle *handle;
-    unsigned char flags[8];
-    int f38;
-    int f3C;
+    unsigned char cleared[8]; /* per slot: cup already cleared (shown won); this cup is 0 */
+    int frameOn;            /* s_cupParam column of a won cup: 1, or 2 when all cups were cleared */
+    int frameOff;           /* s_cupParam column of an empty slot (0) */
     TexMgr tm;
     void *anims[5];
 
@@ -182,9 +181,9 @@ void clCSPartsConquer::Update() {
     switch (state) {
     case 0:
         if (t <= 18.0f) {
-            s = (t / 18.0f) * (1.1f * s_cupScale[f24]);
+            s = (t / 18.0f) * (1.1f * s_cupScale[slot]);
         } else {
-            s = (t - 18.0f) * (0.1f * s_cupScale[f24]) / 4.0f + s_cupScale[f24];
+            s = (t - 18.0f) * (0.1f * s_cupScale[slot]) / 4.0f + s_cupScale[slot];
         }
         clCSModel_SetScale(handle, s, s, s);
         u = t / 22.0f;
@@ -204,21 +203,21 @@ void clCSPartsConquer::Update() {
         }
         break;
     case 2:
-        SpriteAnim_Sample(*(void **)anims[1], s_cupParam[f24][f3C], &pos);
-        sc = (1.0f - t / 30.0f) * s_cupScale[f24];
+        SpriteAnim_Sample(*(void **)anims[1], s_cupParam[slot][frameOff], &pos);
+        sc = (1.0f - t / 30.0f) * s_cupScale[slot];
         clCSModel_SetScreenPos(handle, Lerp(320.0f, pos.x, t, 30.0f), Lerp(300.0f, pos.y, t, 30.0f));
         clCSModel_SetScale(handle, sc, sc, sc);
         if (t >= 30.0f) {
             state = 3;
             t = 0.0f;
             SpriteGroup_CreateOrInit(&anims[2], (const char *)&ResultFxScene_data_806CF6B8, 0, pos.x, pos.y);
-            SpriteAnimParamBlock_SetAnimParamCached(anims[2], 0x1EA2, s_cupParam[f24][f3C]);
-            SpriteAnimParamBlock_SetAnimParamCached(anims[2], 0x1EAA, s_cupParam[f24][f38]);
+            SpriteAnimParamBlock_SetAnimParamCached(anims[2], 0x1EA2, s_cupParam[slot][frameOff]);
+            SpriteAnimParamBlock_SetAnimParamCached(anims[2], 0x1EAA, s_cupParam[slot][frameOn]);
         }
         break;
     case 3:
         if (!SpriteAnim_IsPlaying(*(void **)anims[2])) {
-            SpriteAnimParamBlock_SetAnimParamCached(anims[1], s_cupParam[f24][f3C], s_cupParam[f24][f38]);
+            SpriteAnimParamBlock_SetAnimParamCached(anims[1], s_cupParam[slot][frameOff], s_cupParam[slot][frameOn]);
             t = 0.0f;
             state = 4;
             SpriteAnimHandle_Flush(anims[2]);
@@ -294,8 +293,8 @@ clCSPartsConquer::clCSPartsConquer() {
 
     state = -1;
     t = 0.0f;
-    f20 = -1;
-    f24 = -1;
+    cupTextId = -1;
+    slot = -1;
     cc = g_ccClass;
     cup = g_cupId;
     special = PlayerData_AllCupsCleared3rd(&g_playerData, cc) == 1 ? 1 : 0;
@@ -303,29 +302,29 @@ clCSPartsConquer::clCSPartsConquer() {
         special = 0;
     }
     if (special == 1) {
-        f3C = 0;
-        f38 = 2;
+        frameOff = 0;
+        frameOn = 2;
     } else {
-        f3C = 0;
-        f38 = 1;
+        frameOff = 0;
+        frameOn = 1;
     }
     if (cup - 1 < 0 || cup - 1 >= 8) {
         return;
     }
-    f20 = cup + 0x9A4;
+    cupTextId = cup + 0x9A4;
     need = special == 1 ? 9 : 4;
     for (i = 0; i < 8; i++) {
         int c = s_cupOrder[i] - 1;
-        flags[i] = g_playerData.cupRank[cc][c] >= need;
+        cleared[i] = g_playerData.cupRank[cc][c] >= need;
         if (c == cup - 1) {
-            f24 = i;
+            slot = i;
         }
     }
-    flags[f24] = 0;
-    if (f24 < 0) {
+    cleared[slot] = 0;
+    if (slot < 0) {
         return;
     }
-    handle = new clCSModel(s_trophyFiles[f24][special], 1);
+    handle = new clCSModel(s_trophyFiles[slot][special], 1);
     clCSModel_SetScreenPos(handle, 320.0f, 300.0f);
     clCSModel_SetScale(handle, 0.0f, 0.0f, 0.0f);
     clCSModel_SetColor(handle, 1.17f, 1.17f, 1.17f, 1.0f);
@@ -340,16 +339,16 @@ clCSPartsConquer::clCSPartsConquer() {
     SpriteGroup_CreateOrInit(&anims[1], (const char *)&ResultFxScene_data_806CF6AC, 0, 320.0f, 384.0f);
     SpriteGroup_CreateOrInit(&anims[3], (const char *)&ResultFxScene_data_806CF6B0, 1, 320.0f, 85.0f);
     SpriteGroup_CreateOrInit(&anims[4], (const char *)&ResultFxScene_data_806CF6B4, 1, 320.0f, 384.0f);
-    SpriteAnimParamBlock_SetAnimParamCached(anims[0], 0x1529, s_cupAnim[f24]);
+    SpriteAnimParamBlock_SetAnimParamCached(anims[0], 0x1529, s_cupAnim[slot]);
     ((SpriteRef *)anims[3])->spr->t = 0.0f;
     ((SpriteRef *)anims[4])->spr->t = 0.0f;
     {
         SpritePos pos;
-        SpriteAnim_Sample(*(void **)anims[1], s_cupParam[f24][f3C], &pos);
+        SpriteAnim_Sample(*(void **)anims[1], s_cupParam[slot][frameOff], &pos);
     }
     for (i = 0; i < 8; i++) {
-        if (flags[i] == 1) {
-            SpriteAnimParamBlock_SetAnimParamCached(anims[1], s_cupParam[i][0], s_cupParam[i][f38]);
+        if (cleared[i] == 1) {
+            SpriteAnimParamBlock_SetAnimParamCached(anims[1], s_cupParam[i][0], s_cupParam[i][frameOn]);
         }
     }
     tm.mode = 1;
