@@ -41,7 +41,7 @@ extern void Item_BounceOffWall(float, float, Item *, Vec3, int, int);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_BounceOffWall(float, float, Item *, Vec3 *, int, int);
-static inline void Item_BounceOffWall_ByValue(Item *a0, Vec3 a1, int a2, int a3, float a4, float a5) { Item_BounceOffWall(a4, a5, a0, &a1, a2, a3); }
+static inline void Item_BounceOffWall_ByValue(float a4, float a5, Item *a0, Vec3 a1, int a2, int a3) { Item_BounceOffWall(a4, a5, a0, &a1, a2, a3); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
 extern int Item_AdvanceProjectileSimple(float, float, Item *, float *);

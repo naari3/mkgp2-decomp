@@ -7454,7 +7454,6 @@ static inline unsigned char GameSetting_Pressed(InputPlayer *pl, int mask)
 {
 return pl->IsPressed(mask);
 }
-typedef struct InputPlayer InputPlayer;
 typedef struct TestPage TestPage;
 typedef struct GameSettings GameSettings;
 

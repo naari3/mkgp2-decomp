@@ -1,3 +1,5 @@
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 #include "game/types/text_word.h"
 /* --- owned .rodata 0x803134C0..0x80313648 (tools/own_data.py) --- */
 extern char lbl_806D33D8[];
@@ -26,6 +28,7 @@ const char *const g_printerErrorLabels[6][2][2] = { (const char *)&CardPrinterCh
  * link together with its extab entry). Plain source order gives the extab.
  */
 
+C_REGION_END
 #pragma cplusplus on
 #pragma exceptions on
 

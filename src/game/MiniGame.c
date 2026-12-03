@@ -13,8 +13,9 @@
  * game/autodata/rodata_80355078.c.
  */
 #include "game/types/clJobRunner.h"
+#include "game/types/size_t.h"
 
-void *operator new(unsigned long size);
+void *operator new(size_t size);
 void operator delete(void *p);
 
 extern "C" {
