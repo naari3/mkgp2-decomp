@@ -1582,14 +1582,20 @@ piece of the port's C++ ABI bridge) and from typed members.
   task list types and VHolder of FlowScene.h / clMnYesNoSupport.h
   (types/FlowSceneList.h, clMnTaskManager.h, VHolder.h). FKResource was
   ResCtrl with 0x20..0x30 named the other way round; types/NameEntry.h is
-  now TitleName (the name entry keyboard keeps the name). Still duplicated,
-  each needs more than a header move: KeyBoard / KeyGroup (clFlowCard.cpp
-  has the methods, anon_8021BC44Private.h another vector template),
-  clCSPartsTARanking (its EntryVec / CursorPtr live in the .cpp), the
-  clCSResultGP / TA / Challenge views in HudManagerModes.cpp and
-  clCSSceneTest.cpp (their headers define out-of-line members), ObjTrio /
-  ObjPair (VObj* with operator delete in the result, clCSModel* in
-  Accolade).
+  now TitleName (the name entry keyboard keeps the name). Then the result
+  boards: clCSResultGP / clCSResultTA / clCSResultChallenge have class-only
+  headers used by HudManagerModes.cpp and clCSSceneTest.cpp
+  (clCSResultGP::Finish sits in game/clCSResultGP_Finish.h for its -sym on
+  placement; those two units include clYTaskInterface.h without
+  CLYTASK_CLASS_DELETE first, so `new` keeps the global operator delete in
+  its cleanup); the result unit's ObjTrio / ObjPair were unused; CreditHud
+  and clCSPartsResultTimeNum in anon_8021BC44Types.h are the real ones.
+  Kept, each blocked by a template clash in clCSSceneAccoladeTA.cpp
+  (anon_8021BC44Types.h has its own Own / PtrVecBase / KeyVec templates):
+  clCSPartsTARanking (its EntryVec is MenuNodeVector.h's PtrVector, whose
+  PtrVecBase collides) and KeyBoard / KeyGroup / NameEntry (clFlowCard.cpp
+  has the methods and KeyboardGroups). Sharing them means giving the
+  templates distinct names first.
 - Tenth round (n3 lane 1, 12-03), C++ marks, one compile each unless noted:
   - All data_order.json entries (10) retested one by one: all still needed;
     extab_order (17) and text_order (4) again all needed.
