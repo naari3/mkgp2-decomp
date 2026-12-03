@@ -781,7 +781,7 @@ clGameSingle::~clGameSingle()
         if (this->camera != 0) {
             delete this->camera;
         }
-        CourseEnvironment_Dtor(this->environment, 1);
+        delete this->environment;
         ProcessSystemTick("car shadow map free!");
         if (g_raceRenderTarget != 0) {
             HsdRef_Unref(g_raceRenderTarget);

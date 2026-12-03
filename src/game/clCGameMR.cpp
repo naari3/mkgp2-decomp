@@ -72,7 +72,7 @@ struct SuikaSlot {
 #include "game/types/clJobRunner.h"
 #include "game/types/clCGame.h"
 struct clCamera; struct clShadow;
-struct clCGameMRCoin;
+struct clCGameMRCoin; struct CourseEnvironment;
 struct clCGameMR : clCGame {
     virtual int Update();
     virtual void Draw();
@@ -80,7 +80,7 @@ struct clCGameMR : clCGame {
     float *courseData;
     Destroyable *car;
     LakituStart *lakitu;
-    void *environment;
+    CourseEnvironment *environment;
     clCamera *scene;
     ChallengeGoalCamera *m1C;
     clShadow *shadow;
@@ -1052,7 +1052,7 @@ clCGameMR::~clCGameMR()
         if (self->lights != 0) {
             HsdRef_Unref(self->lights);
         }
-        CourseEnvironment_Dtor(self->environment, 1);
+        delete self->environment;
         HudManager_dtor(self->hud, 1);
         SuikaBallObj_Dtor(self->m3C, 1);
         if (self->m40 != 0) {

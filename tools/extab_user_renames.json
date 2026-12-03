@@ -4616,6 +4616,7 @@
     "@79": "@etb_8000DE74"
   },
   "src/game/clCGameDK.cpp": {
+    "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "s_iconPos": "NkIconPositions",
     "s_lakituFile": "NkLakituFilename",
@@ -4660,6 +4661,7 @@
     "__ct__10KartTireFXFiiP4JObjP4JObjP4JObjP4JObj": "KartTireFX_Ctor"
   },
   "src/game/clCGameKP.cpp": {
+    "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@120": "@etb_8000C730",
     "@121": "@eti_80024A58",
@@ -4707,6 +4709,7 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCGameMR.cpp": {
+    "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__ct__17CourseEnvironmentFv": "CourseEnvironment_Ctor",
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
@@ -8123,6 +8126,7 @@
     "__dla__FPv": "MemoryManager_Free"
   },
   "src/game/TaMode_FrameUpdate.cpp": {
+    "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "@496": "@etb_80009A68",
     "@549": "@etb_80009A70",
     "@631": "@etb_80009A78",
@@ -9307,6 +9311,7 @@
     "@26": "@eti_800226A0"
   },
   "src/game/RaceScene_RenderPass.cpp": {
+    "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__17CourseEnvironmentFv": "CourseEnvironment_Ctor",
@@ -9376,6 +9381,7 @@
     "@704": "@eti_80022304"
   },
   "src/game/ReverseChallenge.cpp": {
+    "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "@160": "lbl_80328DF8",
     "@162": "lbl_80328E04",
     "@367": "lbl_80328E10",
