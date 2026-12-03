@@ -208,7 +208,7 @@ static inline void SetAnimFrame(VfxSlot *self, float frame)
 void VfxSlot_TickAnim(VfxSlot *self, int update)
 {
     if (self->slot != 0) {
-        switch (lbl_8041BC00[(unsigned char)self->resource].mode) {
+        switch (g_effectModelTable[(unsigned char)self->resource].mode) {
         case 0:
             if (update && self->visible)
                 cLNormal3DWrap_Slot_AdvanceAnimFrame(self->slot);
@@ -217,9 +217,9 @@ void VfxSlot_TickAnim(VfxSlot *self, int update)
             switch ((signed char)self->animDone) {
             case 0:
                 self->animFrame += self->scale;
-                if (lbl_8041BC00[(unsigned char)self->resource].lastFrame <= self->animFrame) {
-                    self->animFrame = lbl_8041BC00[(unsigned char)self->resource].lastFrame;
-                    if (lbl_8041BC00[(unsigned char)self->resource].loop)
+                if (g_effectModelTable[(unsigned char)self->resource].lastFrame <= self->animFrame) {
+                    self->animFrame = g_effectModelTable[(unsigned char)self->resource].lastFrame;
+                    if (g_effectModelTable[(unsigned char)self->resource].loop)
                         self->animDone = 2;
                     else
                         self->animDone = 1;

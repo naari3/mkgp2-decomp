@@ -163,9 +163,9 @@ struct FaceRequest {
 };
 
 extern "C" {
-extern void *lbl_806D05F0[2];
-extern TPLPalette *lbl_806D05F8[2];
-extern void *lbl_806D0600[2];
+extern void *g_tireSpriteTextures[2];
+extern TPLPalette *g_tireSpritePalettes[2];
+extern void *g_tireSpriteTluts[2];
 extern const int lbl_806DB590[2];
 
 extern void *g_drawManager;
@@ -232,25 +232,25 @@ extern const char lbl_803DA700[0x10];
 static inline void LoadTireSprites() {
     DebugPrintf(lbl_803DA6A0);
     for (int i = 0; i < 2; i++) {
-        if (lbl_806D05F0[i] != 0 || lbl_806D05F8[i] != 0) {
+        if (g_tireSpriteTextures[i] != 0 || g_tireSpritePalettes[i] != 0) {
             return;
         }
         const char *path = ResourceTable_GetFilePathPtr(lbl_806DB590[i]);
         if (path == 0) {
             return;
         }
-        TEXLoadPalette_Retry(&lbl_806D05F8[i], path);
-        if (lbl_806D05F8[i] == 0) {
+        TEXLoadPalette_Retry(&g_tireSpritePalettes[i], path);
+        if (g_tireSpritePalettes[i] == 0) {
             return;
         }
-        unsigned int n = lbl_806D05F8[i]->count;
-        lbl_806D05F0[i] = AllocArray(n << 5);
-        lbl_806D0600[i] = AllocArray(n * 0xC);
+        unsigned int n = g_tireSpritePalettes[i]->count;
+        g_tireSpriteTextures[i] = AllocArray(n << 5);
+        g_tireSpriteTluts[i] = AllocArray(n * 0xC);
         for (unsigned int k = 0; k < n; k++) {
-            if (TEXGetPaletteEntry(lbl_806D05F8[i], k)->clut) {
-                TEXBindPaletteEntry_CI(lbl_806D05F8[i], lbl_806D05F0[i], lbl_806D0600[i], 0, k);
+            if (TEXGetPaletteEntry(g_tireSpritePalettes[i], k)->clut) {
+                TEXBindPaletteEntry_CI(g_tireSpritePalettes[i], g_tireSpriteTextures[i], g_tireSpriteTluts[i], 0, k);
             } else {
-                TEXBindPaletteEntry_RGB(lbl_806D05F8[i], lbl_806D05F0[i], k);
+                TEXBindPaletteEntry_RGB(g_tireSpritePalettes[i], g_tireSpriteTextures[i], k);
             }
         }
     }

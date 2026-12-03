@@ -33,7 +33,7 @@ void CarObject_SetMatrix(void *kart, void *mtx);
 void CarObject_SetRotation(void *kart, void *mtx);
 void KartItem_TryArmBoostOnLanding(void *kart, int arg);
 unsigned char SpecialFaceMesh_RaycastThunk(void *mesh, Vec3f *from, Vec3f *to, Vec3f *hit, Vec3f *normal);
-extern void *lbl_806D1138;
+extern void *g_specialFaceMesh;
 extern const float lbl_806D2888; /* 0.2513274f (= 0.08 * pi) */
 void CarObject_SetPosition(void *kart, void *pos);
 double cos(double);
@@ -289,7 +289,7 @@ void nsCarBodyDamage::clTornadoDamage::Work() {
     start.v[13] += axis.y;
     start.v[14] = amp * FxSin(angle) + base.z;
     void *mesh;
-    if ((mesh = lbl_806D1138) == 0) {
+    if ((mesh = g_specialFaceMesh) == 0) {
         mesh = 0;
     }
     if (mesh != 0) {
@@ -335,7 +335,7 @@ bool nsCarBodyDamage::clTornadoDamage::Tick() {
  * its two Vec3f locals come after theirs in .rodata. */
 inline void nsCarBodyDamage::clFlyDamage::Snap() {
     void *mesh;
-    if ((mesh = lbl_806D1138) == 0) {
+    if ((mesh = g_specialFaceMesh) == 0) {
         mesh = 0;
     }
     if (mesh != 0) {
@@ -398,7 +398,7 @@ void nsCarBodyDamage::clTractorBeamDamage::Work() {
     start.v[13] = pos.y * (1.0f - t) + (17.0f + pos.y) * t;
     start.v[14] = pos.z;
     void *mesh;
-    if ((mesh = lbl_806D1138) == 0) {
+    if ((mesh = g_specialFaceMesh) == 0) {
         mesh = 0;
     }
     if (mesh != 0) {

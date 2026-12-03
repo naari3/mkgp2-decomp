@@ -368,7 +368,7 @@ static inline const char *EffectArchiveForHandle(int index)
     if (index == 0x98)
         return 0;
 #endif
-    return lbl_8041BC00[index].archive;
+    return g_effectModelTable[index].archive;
 }
 
 clNormal3DNodeManager::clNormal3DNodeManager()
@@ -422,7 +422,7 @@ extern "C" cLNormal3DWrap_Slot *cLNormal3DWrap_Mgr_AcquireSlot(clNormal3DNodeMan
     if (index < 0 || index >= 0x98) {
         return 0;
     }
-    archive = lbl_8041BC00[index].archive;
+    archive = g_effectModelTable[index].archive;
     if (ModelHandle_GetInstance(mgr->m_handles[index]) != 0) {
         slot = mgr->PopFreeSlot();
         if (slot == 0) {

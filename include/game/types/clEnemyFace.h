@@ -160,9 +160,9 @@ struct FaceRequest {
 };
 
 extern "C" {
-extern void *lbl_806D05F0[2];
-extern TPLPalette *lbl_806D05F8[2];
-extern void *lbl_806D0600[2];
+extern void *g_tireSpriteTextures[2];
+extern TPLPalette *g_tireSpritePalettes[2];
+extern void *g_tireSpriteTluts[2];
 extern const int lbl_806DB590[2];
 
 extern void *g_drawManager;

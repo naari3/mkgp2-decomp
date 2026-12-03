@@ -847,7 +847,7 @@ ItemModelRow g_itemDescriptorTable[203] = {
     { lbl_8032A9F8, g_itemDescriptorTable_data_8041A4F8, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 }
 };
 
-EffectModelRow lbl_8041BC00[152] = {
+EffectModelRow g_effectModelTable[152] = {
     { lbl_8032A9F8, 0, { 0, 0, 0 }, 0, 0, { 0, 0, 0 }, 0 },
     { lbl_8032BF78, 1, { 0, 0, 0 }, 15, 0, { 0, 0, 0 }, 0 },
     { lbl_8032BF8C, 0, { 0, 0, 0 }, 0, 0, { 0, 0, 0 }, 0 },

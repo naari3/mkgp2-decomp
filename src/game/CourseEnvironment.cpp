@@ -306,7 +306,7 @@ void Object_DtorWithGXSync(void *, int);
 void CollisionFile_Destroy(void *, int);
 void ProcessSystemTick(int);
 void TransparentDraw_RemoveByOwner(void *);
-extern CourseSubsystem *lbl_806D1138;
+extern CourseSubsystem *g_specialFaceMesh;
 void WarpDashMgr_Cleanup();
 void ShadowAreaMgr_Destroy();
 int CourseScene_Load(CourseEnvironmentView *, int);
@@ -763,8 +763,8 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
         ProcessSystemTick(0);
         TransparentDraw_RemoveByOwner(self->archiveRegistration);
         delete self->archive; self->archive = 0;
-        if (lbl_806D1138) lbl_806D1138->Destroy(1);
-        lbl_806D1138 = 0;
+        if (g_specialFaceMesh) g_specialFaceMesh->Destroy(1);
+        g_specialFaceMesh = 0;
         WarpDashMgr_Cleanup(); ShadowAreaMgr_Destroy();
         ProcessSystemTick(0);
         for (int l = 0; l < 32; ++l) {

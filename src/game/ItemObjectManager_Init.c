@@ -30,7 +30,7 @@ static inline void ResetSlots(ItemObject *slot) {
 
 void ItemObjectManager_Init(void) {
     ResetSlots(g_itemObjectManager.slots);
-    g_itemObjectManager.shadowObj = new clNormal3D(lbl_8041BC00[0x89].archive, 1);
+    g_itemObjectManager.shadowObj = new clNormal3D(g_effectModelTable[0x89].archive, 1);
     AnimStatePool_ZeroInit();
     g_itemObjectManager.frame = 0;
     ItemHitRegistry_Reset();

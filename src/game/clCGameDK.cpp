@@ -569,7 +569,7 @@ struct PlayerCar : CarObject {
 };
 #include "game/types/clCamera.h"
 #include "game/types/clMapEffectParts.h"
-struct clWater : clMapEffectParts { virtual ~clWater(); char data[0xC]; clWater(); };
+#include "game/types/clWater.h"
 #include "game/types/HUD.h"
 #include "game/types/WeatherSystem.h"
 #include "game/types/clNormal3D.h"
