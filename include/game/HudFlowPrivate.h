@@ -11,15 +11,12 @@ struct HudEnterView {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void Enter(int);
 };
-struct HudConfig { unsigned char mode; char pad1[11]; unsigned char flag; char padD[3]; int index; };
+#include "game/types/RoundResult.h"
 #include "game/types/clGameOver.h"
 extern "C" {
 extern int g_cupId, g_roundIndex;
 extern unsigned char g_raceEnded, g_continueChosen;
 extern void *g_flashFx;
-HudConfig *RoundResult_GetInstance();
-void RoundResult_UpdateShowResult(HudConfig *);
-void RoundResult_Destroy();
 unsigned char clStream_IsPlaying(int);
 void clStream_stop(int);
 void ClSound_PlayBgmStream(int,int);

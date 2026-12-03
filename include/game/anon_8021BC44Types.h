@@ -186,10 +186,7 @@ struct RecName {
     unsigned short c[6];
 };
 
-struct ModeInfo {
-    unsigned char b0;
-    unsigned char flag;
-};
+#include "game/types/RoundResult.h"
 
 struct ItemDisplay;
 
@@ -326,7 +323,6 @@ void SpritePairOwner_Tick(SpritePairOwner *p);
 void SpritePairOwner_Reset(SpritePairOwner *p);
 void SpritePairOwner_FadeOut(SpritePairOwner *p);
 void SpritePairOwner_FadeIn(SpritePairOwner *p);
-ModeInfo *RoundResult_GetInstance(void);
 void *GetTextureByIdAndLang(int id, int lang);
 int GetEarnedCoins(void);
 int GetCoinMilage(PlayerData *pd);

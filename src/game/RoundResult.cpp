@@ -26,39 +26,9 @@ unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mode);
 
 inline void *operator new(size_t, void *p) { return p; }
 
-struct RoundResult {
-    unsigned char flag0;
-    unsigned char flag1;
-    unsigned char pending;
-    int cup;
-    int round;
-    unsigned char flagC;
-    unsigned char showResult;
-    unsigned char flagE;
-    unsigned char flagF;
-    int award;
-    unsigned char done;
-    int coins;
-    int coinGoal;
-    RoundResult() {
-        flag0 = 0;
-        flag1 = 0;
-        pending = 0;
-        cup = -1;
-        round = -1;
-        flagC = 0;
-        showResult = 0;
-        flagE = 0;
-        flagF = 0;
-        award = -1;
-        done = 0;
-        coins = 0;
-        coinGoal = 0;
-        DebugPrintf(lbl_803F0A58);
-    }
-    ~RoundResult() { DebugPrintf(lbl_803F0A40); }
+#define ROUNDRESULT_IMPL \
     static void operator delete(void *) { memset(lbl_80679E00, 0, 0x24); }
-};
+#include "game/types/RoundResult.h"
 
 extern "C" RoundResult *g_roundResult;
 

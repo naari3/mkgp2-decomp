@@ -14,41 +14,11 @@ extern const char lbl_803F0A58[];
 void DebugPrintf(const char *fmt, ...);
 }
 
-struct RoundResult {
-    unsigned char flag0;
-    unsigned char flag1;
-    unsigned char pending;
-    int cup;
-    int round;
-    unsigned char flagC;
-    unsigned char showResult;
-    unsigned char flagE;
-    unsigned char flagF;
-    int award;
-    unsigned char done;
-    int coins;
-    int coinGoal;
-    RoundResult() {
-        flag0 = 0;
-        flag1 = 0;
-        pending = 0;
-        cup = -1;
-        round = -1;
-        flagC = 0;
-        showResult = 0;
-        flagE = 0;
-        flagF = 0;
-        award = -1;
-        done = 0;
-        coins = 0;
-        coinGoal = 0;
-        DebugPrintf(lbl_803F0A58);
-    }
-    ~RoundResult() { DebugPrintf(lbl_803F0A40); }
-    static void *operator new(size_t) { void *p = lbl_80679E00; return p; }
-    /* Clears the static buffer (dtor_8024F40C). */
+/* The buffer's operator delete (dtor_8024F40C) clears it. */
+#define ROUNDRESULT_IMPL \
+    static void *operator new(size_t) { void *p = lbl_80679E00; return p; } \
     static void operator delete(void *);
-};
+#include "game/types/RoundResult.h"
 
 extern "C" RoundResult *g_roundResult;
 

@@ -733,7 +733,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
       course(new Sprite(0x14F, 0, 0)), blink(new Blink) {
     rank = TaRecord_GetLastInsertedRank();
     noRecord = fn_80169DF0();
-    showBanner = RoundResult_GetInstance()->flag;
+    showBanner = RoundResult_GetInstance()->firstClear;
     time = g_totalRaceTime;
     name.c[0] = 0;
     name.c[1] = 0;
@@ -766,7 +766,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     record->obj = 1;
     record->Start();
     title = dynamic_cast<clCSSceneGetTitle *>(clCSSceneGetTitle_Create());
-    showBanner = RoundResult_GetInstance()->flag;
+    showBanner = RoundResult_GetInstance()->firstClear;
     SpritePairOwner_Reset(prompt.p);
     SpritePairOwner_SetFrontPos(prompt.p, lbl_806DB08C, lbl_806DB090);
     SpritePairOwner_SetFrontHandlePos(prompt.p, lbl_806DB094, lbl_806DB098);

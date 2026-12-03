@@ -126,8 +126,8 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
     flags[1] = 1; wheelValues[1] = lbl_804963F8[1];
     flags[2] = 1; wheelValues[2] = lbl_804963F8[7];
     flags[3] = 1; wheelValues[3] = lbl_804963F8[7];
-    v298.Set(0.0f, 0.0f, 0.0f);
-    v2a4.Set(0.0f, 0.0f, 0.0f);
+    supportPoint.Set(0.0f, 0.0f, 0.0f);
+    liftVelocity.Set(0.0f, 0.0f, 0.0f);
     jumping = 0; airborne = 0;
     field2c0 = 1; flagsL = 1; flagsR = 1;
     maxFallSpeed = 35.0f; speedScale = 1.0f; field2dc = 0;

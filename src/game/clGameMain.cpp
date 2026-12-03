@@ -39,8 +39,7 @@ extern int g_cupId;
 extern int g_gameMode;
 extern int lbl_806D134C;
 extern int lbl_806D1350;
-extern void RoundResult_Destroy(void);
-extern void RoundResult_GetInstance(void);
+#include "game/types/RoundResult.h"
 extern void *fn_80124DF8(void);
 extern void RankLog_InitStartRace(GMPlayerRecord *rec);
 extern void PlayerData_RefreshDerivedStats(GMPlayerRecord *rec);

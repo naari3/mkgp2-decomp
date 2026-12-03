@@ -187,7 +187,7 @@ static const CoinTimeTable kTimesRev = {{
     { { 11, lbl_803C4A28, 7708, 126.4000015258789f }, { 0, lbl_803C4A3C, 7687, 126.0999984741211f } },
 }};
 } /* extern "C" */
-#include "game/types/RaceResult.h"
+#include "game/types/RoundResult.h"
 
 typedef struct RankSlot {
     unsigned char active;
@@ -223,7 +223,6 @@ extern const float lbl_806DAEB4;
 extern const float lbl_806DAEB8;
 
 int GetCoinMilage(void *playerData);
-RaceResult *RoundResult_GetInstance(void);
 RankSlot *RankSlot_GetByIndex(int i);
 int isJapanese(void);
 
@@ -266,7 +265,7 @@ int CalcEarnedCoins(void) {
     baseCoins = RoundResult_GetInstance()->coins;
     winBonus = 0;
     {
-        RaceResult *r = RoundResult_GetInstance();
+        RoundResult *r = RoundResult_GetInstance();
         if (r->coins >= r->coinGoal) {
             winBonus = kWinBonus[cc];
         }
@@ -309,7 +308,7 @@ int CalcEarnedCoins(void) {
             k = 3;
         }
         battleBonus = kTimeBonusB[k];
-        if (!RoundResult_GetInstance()->retired) {
+        if (!RoundResult_GetInstance()->firstClear) {
             if (IsCourseCleared(CourseClearIndex(g_cupId - 1, g_reverseRoundFlag, g_longRoundFlag)) == 1) {
                 extraBattleBonus = RankSlot_GetByIndex(0)->active ? kPerfectBonus[cc] : 0;
             }
