@@ -2,7 +2,7 @@
 // DVD palette loader and relocation of serialized TPL offsets.
 typedef unsigned int u32;
 typedef unsigned char u8;
-struct DVDFileInfo { u8 command[0x30]; u32 start; u32 length; void* callback; };
+#include "game/types/DVDFileInfo.h"
 struct TPLImage { u32 dimensions, format; void* data; u8 settings[0x17]; u8 unpacked; };
 struct TPLClut { unsigned short entries; u8 unpacked, pad; u32 format; void* data; };
 #include "game/types/TPLDescriptor.h"

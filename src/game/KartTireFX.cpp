@@ -18,16 +18,7 @@ typedef float Mtx[3][4];
 
 #include "game/types/Vec3.h"
 
-struct HSD_JObj {
-    char pad00[0x14];
-    unsigned int flags; /* 0x14 */
-    char pad18[0x4];
-    float rotX;         /* 0x1C */
-    char pad20[0xC];
-    Vec3 scale;         /* 0x2C */
-    char pad38[0xC];
-    Mtx mtx;            /* 0x44 */
-};
+#include "game/types/HSD_JObj.h"
 
 #include "game/types/clNormal3D.h"
 
@@ -90,7 +81,7 @@ static inline void HSD_JObjSetRotationX(HSD_JObj *jobj, float x)
     if (jobj->flags & 0x20000) {
         __assert("jobj.h", 0x2a5, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
-    jobj->rotX = x;
+    jobj->rotate.x = x;
     if (!(jobj->flags & 0x02000000)) {
         HSD_JObjSetMtxDirty(jobj);
     }
