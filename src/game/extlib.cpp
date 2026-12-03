@@ -144,7 +144,7 @@ int GXChannel_PushTransform(GXChannel *self, Mtx mtx)
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
+#include "game/types/GXColor.h"
 
 /* HSD_TECnst (sysdolphin texp.h) */
 typedef struct TECnst {

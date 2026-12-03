@@ -1,9 +1,4 @@
-typedef struct DVDFileInfo {
-    unsigned char cb[0x30];
-    unsigned int startAddr;
-    unsigned int length;
-    void *callback;
-} DVDFileInfo;
+#include "game/types/DVDFileInfo.h"
 
 extern int DVDOpen(const char *path, DVDFileInfo *info);
 extern int DVDClose(DVDFileInfo *info);
