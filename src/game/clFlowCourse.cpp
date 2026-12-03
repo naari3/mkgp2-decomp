@@ -182,7 +182,7 @@ static const ArrowLayout courseArrows[16] = {
 using course_data::g_courseRowLayouts;
 extern "C" {
 extern short g_cupMapIds[][2];
-extern int g_gameMode, g_roundIndex, g_localPcbRole, lbl_806CF12C;
+extern int g_gameMode, g_roundIndex, g_localPcbRole, g_syncCupId;
 extern signed char g_flowHintFade, g_flowHintVariant;
 extern PlayerData g_playerData;
 void RumbleUpdate();
@@ -323,7 +323,7 @@ static inline void SetupExitSprites(CourseFlow *self) {
 #include "game/types/CourseData.h"
 extern "C" {
 extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag, g_ccClass;
-extern int lbl_806CF12C;
+extern int g_syncCupId;
 void DestroyRumbleController();
 void FlowTimer_Set(float);
 void SetReverseRoundFlag(int);
@@ -471,7 +471,7 @@ CourseFlow::CourseFlow() {
     }
     FlowTimer_Set((CourseNegativeOne));
     FlowGuide_Open(0x1AE5); InitBGM(); SetupBgSprites(1);
-    lbl_806CF12C = 0; InitRumbleController(1);
+    g_syncCupId = 0; InitRumbleController(1);
 }
 
 #pragma pop
@@ -487,7 +487,7 @@ CourseFlow::~CourseFlow() {
     }
     FlowTimer_Set((CourseNegativeOne));
     if (g_gameMode == 2) {
-        lbl_806CF12C = selected;
+        g_syncCupId = selected;
         g_cupId = FlowCourseCup(selected / 2);
         SetReverseRoundFlag(reverse);
         int zero = 0;
@@ -631,7 +631,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
                 SetSpritePosition(self->cupName, (3.2e+02f), (386.0f));
                 SpriteAnim_SetFlag(self->cupName, 1);
             }
-            PlaySelectChangeSE(); lbl_806CF12C = self->selection;
+            PlaySelectChangeSE(); g_syncCupId = self->selection;
         }
         if (InputMgr_GetPlayer(GetInputManager(), 0)->GetHeld(0x400)) {
             self->reverse = 1; ShowPulse(self->pulse);
@@ -648,7 +648,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
                     input->enabled = 0; input->held = 0; input->edge = 0;
                 }
                 CourseSelectEntry *params = GetCourseSelectEntry(self->selection);
-                lbl_806CF12C = self->selection;
+                g_syncCupId = self->selection;
                 SetCourseParams(params->cup, params->longRound, params->variant, self->reverse);
                 int zero = 0;
                 g_roundIndex = self->selection % 2 + (self->reverse ? 4 : zero);

@@ -121,7 +121,7 @@ extern char sdata_806D0728_data_804EF024[];
 extern char sdata_806D0728_data_804EF038[];
 
 
-int lbl_806D09C8[2] = {
+int g_pendingEnding[2] = {
     -1, 0
 };
 

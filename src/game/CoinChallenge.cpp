@@ -60,7 +60,7 @@ extern unsigned char lbl_806D1548[8];
 extern float g_raceTimeRemaining;
 extern WeatherSystem *g_weatherSystem;
 extern void *g_raceCamera;
-extern int g_characterId, g_roundIndex, g_ccClass, lbl_806D12BC, lbl_806CF128;
+extern int g_characterId, g_roundIndex, g_ccClass, lbl_806D12BC, g_courseObjectLap;
 
 /* Draw */
 void clDrawMan_Buckets_Reset(void*);
@@ -239,7 +239,7 @@ clCGameYI::clCGameYI() {
     HUD_RegisterOverlay(hud,6,0); HUD_RegisterOverlay(hud,17,0);
     HUD_RegisterOverlay(hud,18,0); HUD_RegisterOverlay(hud,14,0);
     g_lakituStartAnimDone=0; SetCourseScene3D(scene); g_raceEnded=0;
-    lbl_806CF128=1; active=0; won=0; endDelay=0; resultFrames=0;
+    g_courseObjectLap=1; active=0; won=0; endDelay=0; resultFrames=0;
     g_raceTimeRemaining=(float)MiniGame_GetTimerValue();
     PreloadEffectResources(9); PreloadEffectResources(10);
     targetCoins=(int)*MiniGame_GetCourseData(); icons=new CoinIcons(targetCoins);

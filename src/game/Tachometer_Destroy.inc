@@ -15,7 +15,7 @@ extern unsigned int Tachometer_bss_806D1459;
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern unsigned int Tachometer_data_80411E20[];
+extern unsigned int g_tachGlyphRes[];
 extern unsigned int g_tachSprites[];
 
 /* --- function index (1 fns, .text 0x800AB6BC..0x800AB77C) ---
@@ -39,9 +39,9 @@ int Tachometer_Destroy(void) {
     for (i = 0; i < 5; i++) {
         SpriteHandle_Destroy(g_tachSprites[i]);
     }
-    ReleaseResource(Tachometer_data_80411E20[*(unsigned char *)&Tachometer_bss_806D1459]);
-    ReleaseResource(Tachometer_data_80411E20[*(unsigned char *)&Tachometer_bss_806D1459 + 4]);
-    ReleaseResource(Tachometer_data_80411E20[*(unsigned char *)&Tachometer_bss_806D1459 + 0x38]);
+    ReleaseResource(g_tachGlyphRes[*(unsigned char *)&Tachometer_bss_806D1459]);
+    ReleaseResource(g_tachGlyphRes[*(unsigned char *)&Tachometer_bss_806D1459 + 4]);
+    ReleaseResource(g_tachGlyphRes[*(unsigned char *)&Tachometer_bss_806D1459 + 0x38]);
     g_tachometer_isInitialized = 0;
     return 1;
 }

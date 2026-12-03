@@ -17,7 +17,7 @@ extern clNormal3D *g_nokonokoModels[];
 extern Vec3 g_nokonokoHitPos;
 extern const char *NokoNoko_Init_data_80495D34[];
 extern SpawnRow g_nokoNokoSpawnTable[];
-extern float NokoNoko_data_806CFBD8, g_nokonokoHitRadius;
+extern float g_nokoNokoSpeedScale, g_nokonokoHitRadius;
 extern int g_nokonokoRandIndex;
 extern const float lbl_806D9324, lbl_806D931C, lbl_806D9354;
 unsigned int OSGetTick(void);
@@ -79,7 +79,7 @@ extern "C" void NokoNoko_Init(float value) {
             tail = node;
         }
     }
-    NokoNoko_data_806CFBD8 = value;
+    g_nokoNokoSpeedScale = value;
     g_nokonokoHitPos.x = lbl_806D9324;
     g_nokonokoHitPos.y = lbl_806D9324;
     g_nokonokoHitPos.z = lbl_806D9324;

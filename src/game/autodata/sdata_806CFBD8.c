@@ -55,7 +55,7 @@ extern char data_80491988_data_80495EF8[];
 extern char lbl_806D94C0[];
 
 
-float NokoNoko_data_806CFBD8[2] = {
+float g_nokoNokoSpeedScale[2] = {
     1.0f, 0.0f
 };
 void *g_pacnflowerModelName = (void *)&lbl_80377AC4;

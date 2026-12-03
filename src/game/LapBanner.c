@@ -1,3 +1,10 @@
+/* clNormal3D and FinalLapBanner are C++ classes: declare them before the C part names them. */
+#pragma cplusplus on
+#include "game/types/clNormal3D.h"
+#include "game/types/FinalLapBanner.h"
+#pragma cplusplus reset
+#pragma push
+#pragma exceptions off
 /*
  * LapBannerScene @ 0x800882B8..0x80088700 (.text)
  *
@@ -19,7 +26,6 @@
 
 #include "game/types/HSD_JObj.h"
 
-#include "game/types/FinalLapBanner.h"
 typedef FinalLapBanner LapBannerScene;
 
 #include "game/types/Vec3.h"
@@ -51,7 +57,7 @@ extern void Object_DriveAnimMatrix(void *);
 extern void Object_DtorWithGXSync(void *, int);
 extern void MemoryManager_TimedFree(void *);
 
-static void update_matrix(HSD_JObj *jobj) {
+static inline void update_matrix(HSD_JObj *jobj) {
     unsigned int flags;
     unsigned char skip;
 
@@ -65,7 +71,7 @@ static void update_matrix(HSD_JObj *jobj) {
     }
 }
 
-static void advance_timer(LapBannerScene *self) {
+static inline void advance_timer(LapBannerScene *self) {
     self->timer += lbl_806D3254;
     if (self->timer >= lbl_806D3258) {
         self->active = 0;
@@ -73,7 +79,7 @@ static void advance_timer(LapBannerScene *self) {
     }
 }
 
-static void set_mtx_dirty(HSD_JObj *jobj) {
+static inline void set_mtx_dirty(HSD_JObj *jobj) {
     if (!(jobj->flags & 0x02000000) && jobj != 0) {
         if (jobj == 0) {
             __assert(lbl_806D325C, 0x25D, lbl_806D3264);
@@ -82,7 +88,7 @@ static void set_mtx_dirty(HSD_JObj *jobj) {
     }
 }
 
-static void set_position_x(void *obj, float v) {
+static inline void set_position_x(void *obj, float v) {
     HSD_JObj *jobj = Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
@@ -92,7 +98,7 @@ static void set_position_x(void *obj, float v) {
     set_mtx_dirty(jobj);
 }
 
-static void set_position_y(void *obj, float v) {
+static inline void set_position_y(void *obj, float v) {
     HSD_JObj *jobj = Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
@@ -102,7 +108,7 @@ static void set_position_y(void *obj, float v) {
     set_mtx_dirty(jobj);
 }
 
-static void set_position_z(void *obj, float v) {
+static inline void set_position_z(void *obj, float v) {
     HSD_JObj *jobj = Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
@@ -112,7 +118,7 @@ static void set_position_z(void *obj, float v) {
     set_mtx_dirty(jobj);
 }
 
-static void set_rotation_y(void *obj, float v) {
+static inline void set_rotation_y(void *obj, float v) {
     HSD_JObj *jobj = Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
@@ -200,3 +206,80 @@ void *LapBannerScene_Dtor(LapBannerScene *self, short flag) {
     }
     return self;
 }
+#pragma pop
+
+#pragma cplusplus on
+/* FinalLapBanner ctor @ 0x80088700..0x80088880. Builds the final-lap banner
+ * model (Japanese or overseas variant) used by LapBannerScene.c and places
+ * its root JObj. */
+#include "game/types/size_t.h"
+void *operator new(size_t size);
+void operator delete(void *ptr);
+
+/* The word overlay keeps the copy in integer registers. */
+union Vec3Words {
+    struct { float x, y, z; } f;
+    unsigned int words[3];
+};
+
+extern "C" {
+extern const float lbl_806D3250;
+extern const float lbl_806D3254;
+extern const float lbl_806D3258;
+extern unsigned char FinalLapBanner_Init_rodata_803123B0[];
+int isJapanese(void);
+}
+
+static inline unsigned char matrix_is_clean(HSD_JObj *jobj)
+{
+    unsigned int flags;
+    unsigned char clean;
+    if (jobj == 0) __assert(lbl_806D325C, 0x25D, lbl_806D3264);
+    flags = jobj->flags;
+    clean = 0;
+    if (!(flags & 0x00800000) && (flags & 0x40)) clean = 1;
+    return clean;
+}
+
+static inline void dirty_matrix(HSD_JObj *jobj)
+{
+    if (jobj != 0) {
+        if (!matrix_is_clean(jobj)) HSD_JObjSetMtxDirtySub(jobj);
+    }
+}
+
+static inline void set_scale(HSD_JObj *jobj, Vec3Words *v)
+{
+    if (jobj == 0) __assert(lbl_806D325C, 0x316, lbl_806D3264);
+    jobj->scale.x = v->f.x;
+    jobj->scale.y = v->f.y;
+    jobj->scale.z = v->f.z;
+    if (!(jobj->flags & 0x02000000)) dirty_matrix(jobj);
+}
+
+FinalLapBanner::FinalLapBanner(void *drv)
+{
+    unsigned char *data;
+    Vec3Words pos;
+
+    obj = 0;
+    data = FinalLapBanner_Init_rodata_803123B0;
+    active = 0;
+    if (isJapanese() == 0) {
+        obj = new clNormal3D((const char *)(data + 0x430), 0);
+    } else {
+        obj = new clNormal3D((const char *)(data + 0x444), 0);
+    }
+    if (obj == 0) {
+        return;
+    }
+    clNormal3D_SetScale(obj, lbl_806D3250, 0, lbl_806D3254, lbl_806D3250, lbl_806D3258);
+    pos = *(Vec3Words *)(data + 0x3FC);
+    set_scale((HSD_JObj *)Archive_GetRootJObj(obj), &pos);
+    driver = drv;
+}
+#pragma cplusplus reset
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif
+

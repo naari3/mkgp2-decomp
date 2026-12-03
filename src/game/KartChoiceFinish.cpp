@@ -6,7 +6,7 @@
 extern "C" {
 extern const float lbl_806DB9A8, lbl_806DB9AC, lbl_806DB9B0, lbl_806DB9B4;
 extern const float lbl_806DB9C0, lbl_806DB9C4, lbl_806DB9C8, lbl_806DB9CC, lbl_806DB9D0, lbl_806DB9D4;
-extern int g_gameMode, lbl_806D09C8, lbl_806D1ACC;
+extern int g_gameMode, g_pendingEnding, lbl_806D1ACC;
 extern unsigned char lbl_806D12E2;
 extern void *g_rankLog;
 void *GetInputManager();
@@ -79,7 +79,7 @@ clGameOver::~clGameOver() {
     CardSession_Reset();
     if (SINGLETON_INSTANCE(g_rankLog))
         RankLog_Reset(SINGLETON_INSTANCE(g_rankLog));
-    lbl_806D09C8 = -1;
+    g_pendingEnding = -1;
     lbl_806D1ACC = 0;
     SpriteHandle_Destroy(handle);
     SpriteHandle_ResetAll();

@@ -1,10 +1,10 @@
 #include "game/PlayerDataProgressPrivate.h"
-extern int lbl_806D09C8;
+extern int g_pendingEnding;
 void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned char update) {
-    int pending = lbl_806D09C8;
+    int pending = g_pendingEnding;
     RoundResult *result = RoundResult_GetInstance();
     result->ending = pending;
-    lbl_806D09C8 = -1;
+    g_pendingEnding = -1;
     if (update) {
         PlayerData old = *self;
         int normalized = cup;
