@@ -46,36 +46,7 @@ template <class T> struct Own {
     ~Own() throw() { delete p; }
 };
 
-template <class T> struct PtrVecData {
-    int cap;
-    int count;
-    T *data;
-    PtrVecData() : cap(0), count(0), data(0) {}
-    ~PtrVecData() {
-        if (data) {
-            operator delete(data);
-        }
-    }
-};
-
-template <class T> struct PtrVecBase : PtrVecData<T> {
-    PtrVecBase() {}
-    ~PtrVecBase() {}
-};
-
-extern "C" {
-void PtrVec_InsertFill(void *v, void *pos, int n, const void *val);
-void **PtrVec_At(void *vec, int index);
-}
-
-template <class T> struct PtrVec : PtrVecBase<T> {
-    PtrVec() {}
-    ~PtrVec() {}
-    T *begin() { return this->data; }
-    T *end() { return this->data + this->count; }
-    void push_back(const T &v) { PtrVec_InsertFill(this, end(), 1, &v); }
-    T &at(int i) { return *(T *)PtrVec_At(this, i); }
-};
+#include "game/types/PtrVec.h"
 
 /* 0x230-byte text sprite (ctor TexMgr_Init). */
 struct TextSprite {

@@ -10,32 +10,8 @@ struct DemoTornado;
 struct HSD_JObj;
 typedef float Mtx[3][4];
 
-extern "C" void PtrVec_InsertFill(void *v, void *pos, int n, const void *val);
 
-template <class T> struct PtrVecData {
-    int cap;
-    int count;
-    T *data;
-    PtrVecData() : cap(0), count(0), data(0) {}
-    ~PtrVecData() {
-        if (data) {
-            operator delete(data);
-        }
-    }
-};
-
-template <class T> struct PtrVecBase : PtrVecData<T> {
-    PtrVecBase() {}
-    ~PtrVecBase() {}
-};
-
-template <class T> struct PtrVec : PtrVecBase<T> {
-    PtrVec() {}
-    ~PtrVec() {}
-    T *begin() { return this->data; }
-    T *end() { return this->data + this->count; }
-    void push_back(const T &v) { PtrVec_InsertFill(this, end(), 1, &v); }
-};
+#include "game/types/PtrVec.h"
 
 /* The stadium effects the demo runs (sizes only; defined in clDNFlash.cpp,
  * clDNLensflare.cpp, clDNStartCamera.cpp). Their base is clMapEffectParts,

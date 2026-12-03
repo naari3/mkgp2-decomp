@@ -30,34 +30,7 @@ template <class T> struct Own {
     ~Own() throw() { delete p; }
 };
 
-template <class T> struct PtrVecData {
-    int cap;
-    int count;
-    T *data;
-    PtrVecData() : cap(0), count(0), data(0) {}
-    ~PtrVecData() {
-        if (data) {
-            operator delete(data);
-        }
-    }
-};
-
-template <class T> struct PtrVecBase : PtrVecData<T> {
-    PtrVecBase() {}
-    ~PtrVecBase() {}
-};
-
-template <class T> struct PtrVec : PtrVecBase<T> {
-    PtrVec() {}
-    ~PtrVec() {}
-    T *begin() { return this->data; }
-    T *end() { return this->data + this->count; }
-    void DeleteAll() {
-        for (T *it = begin(); it != end(); it++) {
-            delete *it;
-        }
-    }
-};
+#include "game/types/PtrVec.h"
 
 /* 0x230-byte text sprite (ctor TexMgr_Init). */
 struct TextSprite {
@@ -259,7 +232,6 @@ void SpriteHandle_SetActiveFlag(int sprite, int active);
 void SpriteHandle_SetCornerAlpha(int sprite, unsigned char alpha);
 void SpriteHandle_RecomputeCull(int sprite);
 void clCSPartsTARanking_Show(clCSPartsTARanking *p);
-void **PtrVec_At(void *vec, int index);
 clSceneInterface *clCSSceneGetTitle_Create(void);
 void ChoicePanel_Update(ChoicePanel *p, int dir, bool b);
 void ChoicePanel_Draw(ChoicePanel *p);
@@ -328,7 +300,6 @@ float Saturate_Double(float x, float lo, float hi);
 void SetRumbleMode(int a, int b, int c);
 void RumbleUpdate(void);
 unsigned short *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
-void PtrVec_InsertFill(void *v, void *pos, int n, const void *val);
 }
 
 static inline void SetCourseAnim(Sprite *s, int key, int idx) {
