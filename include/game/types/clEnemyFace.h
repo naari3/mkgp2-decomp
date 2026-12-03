@@ -154,7 +154,7 @@ extern void *g_tireSpriteTluts[2];
 extern const int lbl_806DB590[2];
 
 extern void *g_drawManager;
-extern FaceRequest lbl_80679CA0[4];
+extern FaceRequest g_enemyFaceRequests[4];
 extern int g_gameMode;
 extern KartRender *g_playerRenderObj;
 void DebugPrintf(const char *fmt, ...);
