@@ -46,9 +46,9 @@ struct SharedRef {
 extern "C" {
 void *GetCourseScene3D(void);
 void CObj_ProjectPoint(void *, float *, float *, float *, float *, float, float, float);
-void fn_80172948(SharedRef *);
+void HomingTargetRef_Update(SharedRef *);
 
-void fn_80172844(EffectHandle *self) {
+void HomingTarget_Update(EffectHandle *self) {
     void *scene;
     Vec3f screen = {0.0f, 0.0f, 0.0f};
     float depth;
@@ -66,7 +66,7 @@ void fn_80172844(EffectHandle *self) {
     self->cur.y += self->blend * (screen.y - self->cur.y);
     self->cur.z += self->blend * (screen.z - self->cur.z);
     self->ref->SetPos(self->cur.x, self->cur.y, self->cur.z);
-    fn_80172948(self->ref);
+    HomingTargetRef_Update(self->ref);
 }
 
 }

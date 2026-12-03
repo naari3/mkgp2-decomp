@@ -53,7 +53,7 @@ extern void KartPreview_Draw(void *);
 extern void SceneFog_Apply(void);
 extern void DebrisBurst_Draw(void *);
 extern void fn_8016EACC(void *);
-extern void fn_8017218C(void *);
+extern void HomingTarget_Draw(void *);
 extern float CGameCoin_8012BF5C_data_806CF58C;
 extern float CGameCoin_8012BF5C_data_806CF590;
 extern float CGameCoin_8012BF5C_data_806CF594;
@@ -243,7 +243,7 @@ extern unsigned int lbl_806D7254;
 extern unsigned int lbl_806D7258;
 extern unsigned int lbl_806D725C;
 extern unsigned char Contains__10ZoneVolumeFP5Vec3f(void *, struct CoinVec *);
-extern void fn_80172844(void *);
+extern void HomingTarget_Update(void *);
 extern unsigned int lbl_806D7260;
 extern unsigned int lbl_806D7264;
 extern void AudioChannel_DtorWithSeStop(void *, int);
@@ -570,7 +570,7 @@ static inline void CoinShellSet_Draw(CoinShellSet *self) {
     Object_DriveAnimMatrix(self->jobj);
     Object_SetColorAlphaOnly(self->jobj, self->alpha, 0);
     Object_RenderJObjTree(self->jobj, 7);
-    fn_8017218C(self->model);
+    HomingTarget_Draw(self->model);
 }
 
 static inline void KoopaFireball_Draw(KoopaFireball *self) {
@@ -2037,7 +2037,7 @@ extern "C" void Shell_UpdateState(CoinShell *self) { /* 0x8012F45C size:0x458 */
         }
         break;
     }
-    fn_80172844(self->effect);
+    HomingTarget_Update(self->effect);
 }
 
 struct CoinHsdClassInfo {
