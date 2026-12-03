@@ -68,7 +68,7 @@ int fn_80184928(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
     if (!jobj || !pobj) return 0;
     if (!out) return 0;
     DListGetMatrix(jobj);
-    matrix = ((DListJObjMatrixView *)jobj)->matrix;
+    matrix = jobj->mtx;
     base = pobj->display;
     p = (unsigned char *)base;
     end = (unsigned char *)base + pobj->n_display * 32;
@@ -146,7 +146,7 @@ int fn_80184928(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
 static inline MtxPtr DListQuadMatrix(HSD_JObj *jobj) {
     if (!jobj) __assert(lbl_806D9280, 0x47c, lbl_806D9288);
     if (jobj && DListMatrixDirty(jobj)) HSD_JObjSetupMatrixSub(jobj);
-    return (MtxPtr)&jobj->_pad_1c[0x28];
+    return (MtxPtr)jobj->mtx;
 }
 
 int DList_GetWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuadInfo *out, int capacity) {

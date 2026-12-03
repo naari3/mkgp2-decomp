@@ -37,7 +37,7 @@ struct JointTransform {
     float matrix[3][4];
 };
 static inline JointTransform *Transform(HSD_JObj *j) {
-    return (JointTransform *)j->_pad_1c;
+    return (JointTransform *)&j->rotate;
 }
 static inline unsigned char NeedsMatrix(HSD_JObj *j) {
     if (!j) __assert(lbl_806DBDE4, 0x25D, lbl_806DBDEC);

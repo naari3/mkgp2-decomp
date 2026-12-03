@@ -1557,6 +1557,18 @@ piece of the port's C++ ABI bridge) and from typed members.
   IsReady as `int Poll`), clCSResultChallenge's clCSModel (PtrHolder holds
   a VObj*), DemoSceneBase/DemoScene (= clCamera/clACamera, shared with the
   challenge demos).
+  Later the same day: TexMgr is TextManager (0x18 `font`, 0x22C `advance`;
+  only PCBCheckRecv.c keeps the TexMgr spelling); HudRankSlot is RankSlot
+  (0x10 cabinet `slot`, 6 for CPU; 0x14 `character`); SceneObj /
+  SceneOverlay / VSFinalObject / MenuRaceStart / CountText / HRes /
+  CourseParams / StepHolder were views of SpritePairOwner, ItemShowcase,
+  clCSPartsGoal, ResCtrl, CourseSelectEntry / CupCourseEntry and
+  clCSResultChallenge. Tried and reverted (bytes change): clNormal3D with
+  `int` flags where KartPreview / clCSOrgKartModel pass an unsigned char
+  variable (the real parameter may be unsigned char; every caller would
+  have to be checked), clFlowCCInterface::SlideIn(int) in FlowCardCheck.cpp,
+  csSceneCoinMilage's TextSprite as TextManager (its own weak destructor
+  keeps the function order; the members now carry TextManager's names).
   Two lanes once picked the same new name (Time_GetDigit) minutes apart and
   main stopped linking: after the rebase, `grep -c "^NAME = "
   config/GNLJ82/symbols.txt` must print 1 for every name you add.

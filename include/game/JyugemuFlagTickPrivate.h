@@ -15,7 +15,7 @@ typedef struct FlagDesc { char pad[0x14]; float x,y,z,angle; } FlagDesc;
 /* Tick is an inline member: the original object stays live across setters. */
 struct Flag { void *object; FlagDesc *desc; void *driver; inline int Tick(); };
 #include "game/types/JointTransform.h"
-static inline JointTransform *Transform(HSD_JObj *j) { return (JointTransform *)j->_pad_1c; }
+static inline JointTransform *Transform(HSD_JObj *j) { return (JointTransform *)&j->rotate; }
 static inline unsigned char MatrixDirty(HSD_JObj *j) {
     unsigned int flags;
     unsigned char clean;
