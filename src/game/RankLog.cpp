@@ -122,10 +122,10 @@ typedef struct TitleEntry {
 
 #include "src/game/RankLog_rodata.inc"
 
-#include "game/types/NameEntry.h"
+#include "game/types/TitleName.h"
 
 
-extern NameEntry RankLog_data_80411B18[38];
+extern TitleName RankLog_data_80411B18[38];
 
 typedef unsigned char (*TitleCheckFn)(void);
 extern TitleCheckFn RankLog_GpTitleChecks[32];
@@ -1078,7 +1078,7 @@ extern char lbl_806D4A24[];
 extern char lbl_806D4A2C[];
 extern char lbl_806D4A34[];
 extern char lbl_806D4A3C[];
-NameEntry RankLog_data_80411B18[38] = {
+TitleName RankLog_data_80411B18[38] = {
     { (char *)&data_80411B18_rodata_80324F94, (char *)&lbl_806D4910 },
     { (char *)&data_80411B18_rodata_80324FA0, (char *)&lbl_80324FAC },
     { (char *)&data_80411B18_rodata_80324FB8, (char *)&lbl_806D4918 },
