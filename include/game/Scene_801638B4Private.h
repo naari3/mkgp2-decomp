@@ -51,7 +51,6 @@ extern void *g_itemSelects[4];
 extern DeleteObject162 *g_itemBoxManager;
 extern DeleteObject162 *lbl_806D109C;
 extern DeleteObject162 *g_courseData[2];
-extern unsigned int HSD_RandSeedPtr;
 void DebugPrintf(const char *, ...);
 void MemoryManager_Free(void *);
 void MemoryManager_TimedFree(void *);

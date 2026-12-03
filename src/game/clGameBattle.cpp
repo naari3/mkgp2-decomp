@@ -87,15 +87,9 @@ clGameBattle::clGameBattle()
 /* ==== VSMode_Init ==== */
 #define CarObject_GetRenderObj CarObject_GetRenderObj_p2
 #define CarObject_GetTransformMatrix CarObject_GetTransformMatrix_p2
-#define HSD_RandSeedPtr HSD_RandSeedPtr_p2
-#define LakituStart_SetCountdownHoldFrames LakituStart_SetCountdownHoldFrames_p2
-#define OSGetTime OSGetTime_p2
 #define g_carObjects g_carObjects_p2
 #define g_itemSelects g_itemSelects_p2
 #define g_playerRenderObj g_playerRenderObj_p2
-#define VSMode_FrameUpdate_bss_806D12F0 lbl_806D12F0_p2
-#define VSMode_FrameUpdate_bss_806D12F8 lbl_806D12F8_p2
-#define VSMode_FrameUpdate_bss_806D131C lbl_806D131C_p2
 /* VSMode_Init in C++. Layouts describe only the bytes this caller touches. */
 void* operator new(size_t);
 void operator delete(void*);
@@ -138,7 +132,8 @@ extern int RaceScene_PlayerSlots_bss_805D2B00[];
 extern unsigned char VS_MODE[];
 extern const float lbl_806D47A4, lbl_806D47A8, lbl_806D47AC, lbl_806D47C0, lbl_806D47D0;
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_ccClass;
-extern int g_itemChoiceMode, g_vsMyPcb, g_vsMasterPcb, lbl_806D129C, VSMode_FrameUpdate_bss_806D12F0;
+extern int g_itemChoiceMode, g_vsMyPcb, g_vsMasterPcb, lbl_806D129C;
+extern unsigned char VSMode_FrameUpdate_bss_806D12F0[4];
 extern int VSMode_FrameUpdate_bss_806D12EC, VSMode_FrameUpdate_bss_806D12FC, lbl_806D1050, g_kartStartSlot;
 extern int g_sceneTransitionTimer, g_finalRacePosition, g_currentLap, g_raceResultCode;
 extern int VSMode_Init_bss_806D1304, VSMode_Init_bss_806D1308, VSMode_FrameUpdate_bss_806D1300, g_totalLaps;
@@ -147,9 +142,9 @@ extern unsigned char g_isCommHost, g_namCamFlag, g_lakituStartAnimDone, g_raceEn
 extern unsigned char g_finalLapBannerShown, g_lapChangePending, VSMode_FrameUpdate_data_806CF148, lbl_806D12E8;
 extern unsigned char VSMode_FrameUpdate_bss_806D1318, VSMode_FrameUpdate_bss_806D1319, VSMode_FrameUpdate_bss_806D131C[4], g_roundItemChoices[3];
 extern float g_bestLapTime, g_currentLapTime, g_totalRaceTime, g_raceTimeRemaining, g_lapBonusTimeDelta;
-extern int* HSD_RandSeedPtr;
+extern unsigned int *HSD_RandSeedPtr;
 extern void* g_rankLog;
-extern void* VSMode_FrameUpdate_bss_806D12F8;
+extern HSD_LObj *VSMode_FrameUpdate_bss_806D12F8;
 extern KartDriver* g_playerRenderObj;
 extern clShadow* g_raceCamera;
 extern clObjCollChecker* g_objCollChecker;
@@ -166,7 +161,7 @@ void DMAChannelManager_Init();
 void TransitionEffect_GetOrCreate();
 void CourseData_GetOrCreate(int, int, int);
 void* GetCourseDataPtr();
-void* HSD_LObjLoadDesc(void*);
+HSD_LObj *HSD_LObjLoadDesc(void *);
 void SetActiveCamera(int, clShadow*);
 void SoundChannels_ClearAll();
 void ItemObjectManager_Init();
@@ -214,7 +209,7 @@ void PreloadResource(int);
 void* GetEnemyParam();
 void clEnemyParam_FillItemListIds(void*, int, int, int);
 int* AI_GetItemList(void*, int, int, int, int);
-unsigned long long OSGetTime();
+long long OSGetTime(void);
 void VoiceSystem_SetCheckpointsForTotalLaps(int);
 
 #pragma use_lmw_stmw on
@@ -227,7 +222,7 @@ void VSMode_Init(void* self_)
 {
     clGameBattle* self = (clGameBattle*)self_;
     ProcessSystemTick("start battle load!");
-    HSD_RandSeedPtr = &VSMode_FrameUpdate_bss_806D12F0;
+    HSD_RandSeedPtr = (unsigned int *)VSMode_FrameUpdate_bss_806D12F0;
     *HSD_RandSeedPtr = SyncSlot_GetRecv()[0x1B];
     lbl_806D129C = 0;
     SetResourceLoadingFlag(0);
@@ -238,7 +233,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK clMap()");
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     VSMode_FrameUpdate_bss_806D12F8 = HSD_LObjLoadDesc(GetCourseDataPtr());
-    self->camera = new clShadow(lbl_806D47AC, lbl_806D47A8, 0x100, 0x100, (HSD_LObj *)VSMode_FrameUpdate_bss_806D12F8);
+    self->camera = new clShadow(lbl_806D47AC, lbl_806D47A8, 0x100, 0x100, VSMode_FrameUpdate_bss_806D12F8);
     SetActiveCamera(0, self->camera);
     g_raceCamera = self->camera;
     ProcessSystemTick("OK shadow!");
@@ -487,16 +482,10 @@ void VSMode_Init(void* self_)
 }
 #undef CarObject_GetRenderObj
 #undef CarObject_GetTransformMatrix
-#undef HSD_RandSeedPtr
-#undef LakituStart_SetCountdownHoldFrames
-#undef OSGetTime
 #undef delete
 #undef g_carObjects
 #undef g_itemSelects
 #undef g_playerRenderObj
-#undef VSMode_FrameUpdate_bss_806D12F0
-#undef VSMode_FrameUpdate_bss_806D12F8
-#undef VSMode_FrameUpdate_bss_806D131C
 #undef new
 
 /* ==== clGameBattle::~clGameBattle ==== */
@@ -505,7 +494,7 @@ extern "C" {
 extern WeatherSystem *g_weatherSystem;
 extern int g_currentSceneState, lbl_806D129C;
 extern PathManager *VSMode_FrameUpdate_bss_806D12F4;
-extern RefObject162 *VSMode_FrameUpdate_bss_806D12F8;
+extern HSD_LObj *VSMode_FrameUpdate_bss_806D12F8;
 
 void VoiceSystem_Shutdown();
 void WeatherSystem_Dtor(void *, int);
@@ -565,7 +554,7 @@ clGameBattle::~clGameBattle() {
         CourseEnvironment_Dtor(this->environment, 1);
         ProcessSystemTick("car shadow free!");
         if (VSMode_FrameUpdate_bss_806D12F8) {
-            Release(VSMode_FrameUpdate_bss_806D12F8);
+            Release((RefObject162 *)VSMode_FrameUpdate_bss_806D12F8);
             VSMode_FrameUpdate_bss_806D12F8 = 0;
         }
         ItemObjectManager_Reset();
@@ -611,7 +600,7 @@ clGameBattle::~clGameBattle() {
 
 /* sdata symbols referenced from asm */
 extern unsigned char VSMode_FrameUpdate_bss_806D12F0[4];
-extern unsigned char VSMode_FrameUpdate_bss_806D131C[1];
+extern unsigned char VSMode_FrameUpdate_bss_806D131C[4];
 /*
  * clGameBattle::Update (0x8009E0D4, vtable slot 3). VS mode per-frame
  * update: the net-play version of RaceScene_FrameUpdate (same file layout as
@@ -714,7 +703,7 @@ void RaceVoice_PlaySyncRecvVoice(void);
 unsigned char *SyncSlot_GetHostSend(void);
 void Race_PerFrameTickAndAudio(void);
 unsigned char Live_IsConnectReady(void);
-void LakituStart_SetCountdownHoldFrames(void *lakitu, int frames);
+void LakituStart_SetCountdownHoldFrames(LakituStart *lakitu, int frames);
 unsigned char ItemShowcase_Update(void *overlay);
 void ItemShowcase_dtor(void *overlay, int flag);
 void race_result_handler(void *stats, int pos, int running);
