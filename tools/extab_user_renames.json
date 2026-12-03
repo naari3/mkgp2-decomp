@@ -7,9 +7,6 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__15DebrisResponderF9DebrisVec9DebrisVec": "clItemBoxResponder_SpawnDebris"
   },
-  "src/game/CoinSystem_Shutdown.cpp": {
-    "__dt__10clNormal3DFv": "Object_DtorWithGXSync"
-  },
   "src/game/clFloatCntSchedule.cpp": {
     "__dt__30VHolder<19clFloatCntScheduler>Fv": "dtor_801FEAB8",
     "__dt__29VHolder<18clFloatCntSchedule>Fv": "dtor_801FEB48",
@@ -1473,11 +1470,6 @@
     "@20": "@eti_80022910",
     "@43": "@eti_8002291C",
     "@58": "@eti_80022928"
-  },
-  "src/game/CoinSystem_Init.c": {
-    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/ItemObjectManager_Controls.c": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -7230,10 +7222,6 @@
     "@440": "@etb_80017B24",
     "@441": "@eti_800292B8"
   },
-  "src/game/CourseObjects_Activate.cpp": {
-    "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
-    "__dt__9GXChannelFv": "GXChannel_Dtor"
-  },
   "src/game/objview/RainScreen_Ctor.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
@@ -11127,5 +11115,24 @@
     "@344": "@eti_80024A40",
     "@462": "@etb_8000C720",
     "@463": "@eti_80024A4C"
+  },
+  "src/game/CoinSystem.c": {
+    "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
+    "__dt__9GXChannelFv": "GXChannel_Dtor",
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@328": "@etb_8000D268",
+    "@329": "@eti_80024C68",
+    "@341": "@etb_8000D2B0",
+    "@342": "@eti_80024C74",
+    "@546": "@etb_8000D2C8",
+    "@547": "@eti_80024C80",
+    "@557": "@etb_8000D2D0",
+    "@558": "@eti_80024C8C",
+    "@616": "@etb_8000D2E8",
+    "@617": "@eti_80024C98",
+    "@711": "@etb_8000D2F0",
+    "@712": "@eti_80024CA4"
   }
 }
