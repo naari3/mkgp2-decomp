@@ -177,11 +177,11 @@ void clMnSystem::OnTaskDone(int st) {
             if (GetInput() == 0) {
                 CreateInputState();
             }
-            if (clMnSetting_GetInstance()->f194) {
+            if (clMnSetting_GetInstance()->flag194) {
                 role = 0;
                 SetLocalPcbRole(0);
                 {
-                    FlowMgrInfo *st = clMnSetting_GetInstance();
+                    clMnSetting *st = clMnSetting_GetInstance();
                     st->role = 0;
                 }
                 StrPcb_ForceRun_Neutral(StrPcb_GetInstance());

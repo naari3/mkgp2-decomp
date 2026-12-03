@@ -23,7 +23,7 @@ struct ScreenParticle {
 
 #include "game/types/clNormal3D.h"
 
-struct ScreenParticleLayer {
+struct DemoVfx {
     void *model;
     void *roots[3];
     ScreenParticle parts[60];
@@ -34,8 +34,11 @@ struct ScreenParticleLayer {
     int randD;
     int randE;
 
-    ScreenParticleLayer();
+    DemoVfx();
+    ~DemoVfx();
 };
+
+void operator delete(void *);
 
 #include "game/types/GXChannel.h"
 
@@ -76,7 +79,7 @@ static inline float Rand48(int *idx) {
 
 extern "C" {
 
-void ScreenParticleLayer_Draw(ScreenParticleLayer *self) {
+void DemoVfx_Draw(DemoVfx *self) {
     int layer;
     int i;
     void *scene;
@@ -123,7 +126,7 @@ void ScreenParticleLayer_Draw(ScreenParticleLayer *self) {
     }
 }
 
-void ScreenParticleLayer_Update(ScreenParticleLayer *self) {
+void DemoVfx_Update(DemoVfx *self) {
     int i;
 
     if (self->model == 0) {
@@ -171,19 +174,13 @@ void ScreenParticleLayer_Update(ScreenParticleLayer *self) {
     }
 }
 
-ScreenParticleLayer *__dt__7DemoVfxFv(ScreenParticleLayer *self, short flag) {
-    if (self) {
-        if (self->model) {
-            Object_DtorWithGXSync(self->model, 1);
-        }
-        self->model = 0;
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
 }
 
+DemoVfx::~DemoVfx() {
+    if (model) {
+        Object_DtorWithGXSync(model, 1);
+    }
+    model = 0;
 }
 
 /* TU-owned .rodata 0x8036D920: CW addresses it through one hoisted base. */
@@ -192,7 +189,7 @@ static const char sHinokoJointO[0x10] = "_hinoko_o_joint";
 static const char sHinokoJointR[0x10] = "_hinoko_r_joint";
 static const char sHinokoJointY[0x10] = "_hinoko_y_joint";
 
-ScreenParticleLayer::ScreenParticleLayer() {
+DemoVfx::DemoVfx() {
     int i;
 
     model = new clNormal3D(sHinokoModel, 1);

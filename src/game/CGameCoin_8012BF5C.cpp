@@ -52,7 +52,7 @@ extern void clDrawMan_EndFrame_NoOp(CoinVObj *);
 extern void KartPreview_Draw(void *);
 extern void SceneFog_Apply(void);
 extern void DebrisBurst_Draw(void *);
-extern void ScreenParticleLayer_Draw(void *);
+extern void DemoVfx_Draw(void *);
 extern void HomingTarget_Draw(void *);
 extern float CGameCoin_8012BF5C_data_806CF58C;
 extern float CGameCoin_8012BF5C_data_806CF590;
@@ -142,7 +142,7 @@ extern void DebrisBurst_Update(void *);
 extern int DebrisBurst_TriggerNear(void *, struct CoinVec *, float);
 extern int DebrisBurst_CountActive(void *);
 extern unsigned char DebrisBurst_AllActive(void *);
-extern void ScreenParticleLayer_Update(void *);
+extern void DemoVfx_Update(void *);
 extern void PosCache_SetPosition(void *, struct CoinVec *);
 extern void MarkerHandle_Reset(void *);
 extern void MarkerHandle_Arm(void *);
@@ -553,7 +553,7 @@ struct CoinShot {
 #include "game/types/clJobRunner.h"
 struct InputCmd; struct TornadoEffect; struct KPRival; struct KPShell;
 struct LakituStart; struct InputManager; struct ChallengeGoalCamera;
-struct HUD; struct KPUnk70; struct KPUnk74; struct KPCourseData; struct clCGameKPCoin;
+struct HUD; struct DebrisBurst; struct DemoVfx; struct KPCourseData; struct clCGameKPCoin;
 struct KartAudioChannel;
 struct KartDriver {
     char pad0[0x238];
@@ -599,8 +599,8 @@ struct clCGameKP : clCGame {
     CoinHsdObj *lights;         /* 0x64 */
     HUD *hud;                   /* 0x68 */
     BossKoopa *koopa;           /* 0x6C */
-    KPUnk70 *m70;               /* 0x70: debris bursts */
-    KPUnk74 *m74;               /* 0x74: screen particle layer */
+    DebrisBurst *debris;        /* 0x70 */
+    DemoVfx *demoVfx;           /* 0x74 */
     DefeatDemo *defeatDemo;     /* 0x78 */
     unsigned char active;       /* 0x7C */
     unsigned char m7D;          /* 0x7D */
@@ -639,14 +639,14 @@ extern "C" void fn_8012BF5C(clCGameKP *self) { /* 0x8012BF5C size:0x370 */
         KartItem_FlushPendingRender_v2(self->tornado);
         Object_RenderJObjIfWithinRange(self->lakitu);
         CourseEnvironment_RenderObjects_Timed(self->env);
-        DebrisBurst_Draw(self->m70);
+        DebrisBurst_Draw(self->debris);
         Subsystem36c_DispatchPass2_Timed(self->env);
         self->particles->Draw();
         CoinShellSet_Draw(self->shellSet);
         ItemObjectManager_Render();
         BossKoopa_Draw(self->koopa);
         DrawEffect_TickAndCull();
-        ScreenParticleLayer_Draw(self->m74);
+        DemoVfx_Draw(self->demoVfx);
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
         Subsystem36c_DispatchPass4_Timed(self->env);
@@ -674,7 +674,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             Object_RenderJObjTree(demo->body, 7);
             Object_RenderJObjTree(demo->hand, 7);
             Object_RenderJObjTree(demo->effect, 7);
-            ScreenParticleLayer_Draw(m74);
+            DemoVfx_Draw(demoVfx);
             particles->Draw();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
@@ -692,7 +692,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             Object_RenderJObjIfWithinRange(lakitu);
             CourseEnvironment_RenderObjects_Timed(env);
             Subsystem36c_DispatchPass2_Timed(env);
-            ScreenParticleLayer_Draw(m74);
+            DemoVfx_Draw(demoVfx);
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
@@ -1315,7 +1315,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 shellPos.x = shell.active->mtx[0][3];
                 shellPos.y = shell.active->mtx[1][3];
                 shellPos.z = shell.active->mtx[2][3];
-                hit = DebrisBurst_TriggerNear(m70, &shellPos, 5.0f);
+                hit = DebrisBurst_TriggerNear(debris, &shellPos, 5.0f);
                 if (hit >= 0) {
                     ss = (CoinShell *)shellSet;
                     if (ss->state == 4) {
@@ -1332,7 +1332,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     }
                     SoundObj_PlaySE(audio, 0xB);
                     KartPreview_AnimShellHit(rival);
-                    if (DebrisBurst_CountActive(m70) < 4) {
+                    if (DebrisBurst_CountActive(debris) < 4) {
                         DebugPrintf(s_hitNo, hit);
                         shell.particleKind = CoinHitIsNear(hit);
                         CoinShot_Spawn(particles, shell.particleKind, shellPos, 30.0f);
@@ -1486,8 +1486,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     LakituStart_UpdateCountdown(lakitu);
     CourseEnvironment_UpdateAndCullZones_Timed(env);
     particles->Update();
-    DebrisBurst_Update(m70);
-    ScreenParticleLayer_Update(m74);
+    DebrisBurst_Update(debris);
+    DemoVfx_Update(demoVfx);
     JObjTree_TranslateTObjs(lavaJointA, 0.0f, 0.002f);
     JObjTree_TranslateTObjs(lavaJointB, 0.0f, -0.002f);
     JObjTree_TranslateTObjs(lavaJointC, 0.0f, -0.002f);
@@ -1503,7 +1503,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     CoinJObj_SetRotationY(skycloud, skycloudAngle);
 
     if (IsRaceStarted() && demoMode == 0) {
-        if (DebrisBurst_AllActive(m70)) {
+        if (DebrisBurst_AllActive(debris)) {
             demoMode = 1;
             defeated = 1;
             SetRumbleOutput(0, 0);
@@ -1528,7 +1528,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     if (demoMode != 0) {
         if (demoFrame == 0) {
             coins = 0;
-            n = DebrisBurst_CountActive(m70);
+            n = DebrisBurst_CountActive(debris);
             divisor = NokoNokoChallenge_GetCoinDivisor();
             if (divisor != 0) {
                 if (n > 0 && n <= 4) {
@@ -1543,7 +1543,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 if (SoundMgr_IsActive(0x37) == 1) {
                     SoundMgr_Stop(0x37);
                 }
-                HudManager_ShowChallengeResult(hud, 1, NokoNokoChallenge_CalcResultText(this, 1, 0), DebrisBurst_CountActive(m70));
+                HudManager_ShowChallengeResult(hud, 1, NokoNokoChallenge_CalcResultText(this, 1, 0), DebrisBurst_CountActive(debris));
                 SetCourseScene3D(defeatDemo->scene);
                 g_raceEnded = 1;
                 g_lakituStartAnimDone = 0;
@@ -1553,7 +1553,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     SoundMgr_Stop(0x37);
                 }
                 KartPreview_StartPose(rival);
-                HudManager_ShowChallengeResult(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, 0), DebrisBurst_CountActive(m70));
+                HudManager_ShowChallengeResult(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, 0), DebrisBurst_CountActive(debris));
                 Object_SetByte10_Return1(scene, 1);
                 WeatherSystem_OnFinish(0);
                 g_lakituStartAnimDone = 0;
@@ -2062,8 +2062,8 @@ struct KPRival {
 #include "game/types/WeatherSystem.h"
 struct KPShellPath { char data[0x20]; KPShellPath(); };
 struct KPShellTrack { int data; KPShellTrack(const void *path, int arg); };
-struct KPUnk70 { char data[0x10]; KPUnk70(); };
-struct KPUnk74 { char data[0x898]; KPUnk74(); };
+struct DebrisBurst { char data[0x10]; DebrisBurst(); };
+struct DemoVfx { char data[0x898]; DemoVfx(); };
 
 
 inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trailFile, int trails) {
@@ -2182,8 +2182,8 @@ clCGameKP::clCGameKP() {
     }
     shellSet = (CoinShellSet *)new KPShell(rival->x164, course->speed);
     koopa = new BossKoopa(course->koopaA, course->koopaB);
-    m70 = new KPUnk70;
-    m74 = new KPUnk74;
+    debris = new DebrisBurst;
+    demoVfx = new DemoVfx;
     defeatDemo = new DefeatDemo;
     lavaJointA = CourseEnvironment_ResolveJointInSlot0(env, s_lavaJoint1);
     lavaJointB = CourseEnvironment_ResolveJointInSlot0(env, s_lavaJoint2);
@@ -2320,8 +2320,8 @@ extern "C" void CGameCoin_InitFields(clCGameKP *self) { /* 0x80130A88 size:0xD4 
     self->lights = 0;
     self->hud = 0;
     self->koopa = 0;
-    self->m70 = 0;
-    self->m74 = 0;
+    self->debris = 0;
+    self->demoVfx = 0;
     self->defeatDemo = 0;
     self->active = 0;
     self->m7D = 0;
@@ -2463,8 +2463,8 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     fn_80254134(hud, 1);
     CoinShellSet_Delete(shellSet);
     BossKoopa_Delete(koopa);
-    DebrisBurst_Destroy(m70, 1);
-    __dt__7DemoVfxFv(m74, 1);
+    DebrisBurst_Destroy(debris, 1);
+    __dt__7DemoVfxFv(demoVfx, 1);
     DefeatDemo_Delete(defeatDemo);
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();

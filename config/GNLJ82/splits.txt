@@ -6551,38 +6551,10 @@ game/bbox/BBox_EnsureChild.cpp:
 	extabindex  start:0x80026DEC end:0x80026DF8
 	.text       start:0x80189808 end:0x80189950
 
-game/nokonoko/BBox_FreeEntries.c:
-	extab       start:0x80011DD4 end:0x80011DDC
-	extabindex  start:0x80026DF8 end:0x80026E04
-	.text       start:0x80189950 end:0x801899B8
-
-game/bbox/BBox_Insert.c:
-	extab       start:0x80011DDC end:0x80011DE4
-	extabindex  start:0x80026E04 end:0x80026E10
-	.text       start:0x801899B8 end:0x80189C10
-
-game/bbox/BBox_Clear.c:
-	extab       start:0x80011DE4 end:0x80011DEC
-	extabindex  start:0x80026E10 end:0x80026E1C
-	.text       start:0x80189C10 end:0x80189FD8
-
-game/bbox/BBox_SetBounds.c:
-	extab       start:0x80011DEC end:0x80011DF4
-	extabindex  start:0x80026E1C end:0x80026E28
-	.text       start:0x80189FD8 end:0x8018A0A8
-
-game/objview/dtor_8018A0A8.c:
-	extab       start:0x80011DF4 end:0x80011DFC
-	extabindex  start:0x80026E28 end:0x80026E34
-	.text       start:0x8018A0A8 end:0x8018A278
-
-game/bbox/BBox_Ctor.c:
-	extab       start:0x80011DFC end:0x80011E04
-	extabindex  start:0x80026E34 end:0x80026E40
-	.text       start:0x8018A278 end:0x8018A2E8
-
-game/bbox/ShadowSet_Ctor.c:
-	.text       start:0x8018A2E8 end:0x8018A32C
+game/bbox/BBox.c:
+	extab       start:0x80011DD4 end:0x80011E04
+	extabindex  start:0x80026DF8 end:0x80026E40
+	.text       start:0x80189950 end:0x8018A32C
 
 game/bbox/clPacnflower.cpp:
 	extab       start:0x80011E04 end:0x80011E50

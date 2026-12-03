@@ -63,8 +63,8 @@ void clMnCardInfo::Init() {
         a1[5] = 0; a2[5] = 0; a3[5] = 0; a4[5] = 0;
     }
     for (i = 0; i < 6; i++) x134[i] = 0;
-    for (i = 0; i < 6; i++) x158[i] = 0;
-    x164 = 0;
+    for (i = 0; i < 6; i++) name[i] = 0;
+    chara = 0;
 }
 void clMnCardInfo::IncCardCheckCount() {
     int prev = x4;
@@ -72,7 +72,7 @@ void clMnCardInfo::IncCardCheckCount() {
     DebugPrintf("clMnCardInfo::incCardCheckCount() %d->%d\n", prev, x4);
 }
 void clMnCardInfo::Reset() {}
-void clMnCardInfo::CopyName(void *dst) { wcsncpy(dst, x158, 5); }
+void clMnCardInfo::CopyName(void *dst) { wcsncpy(dst, name, 5); }
 clMnSetting::~clMnSetting() { JobRunner_Destroy(); CupRoundTable_Destroy(); DebugPrintf("clMnSetting _dt\n"); }
 extern "C" clMnSetting *clMnSetting_GetInstance(void) {
     if (g_mnSetting == 0) {

@@ -11,14 +11,7 @@
 #include "game/types/SceneBase.h"
 #include "game/types/clSceneInterface.h"
 
-struct FlowMgrInfo {
-    char pad000[0x164];
-    int chara;
-    int pad168;
-    int mode;
-    char pad170[0x197 - 0x170];
-    unsigned char ccSelected;
-};
+#include "game/types/clMnSetting.h"
 
 #include "game/types/PlayerData.h"
 
@@ -34,7 +27,7 @@ extern int g_cupId;
 extern int lbl_806D1A30;
 void card_force_backup_now(void);
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *pd, int ccClass);
-void fn_801FE3B4(FlowMgrInfo *mgr, int cup);
+void clMnSetting_SetCup(clMnSetting *mgr, int cup);
 int clMnLabel_Select(int sel);
 void ClSound_PlayBgmStream(int slot, int id);
 int ClSound_GetBgmVolume(void);
@@ -47,8 +40,8 @@ clMnTaskInterface *clMnBackTask_Create(int arg);
 void clMnTaskManager_Kill(FlowSceneList *list, int id);
 int TweenI_GetValue(clIntCounter *t);
 void TweenI_Set(clIntCounter *t, int from, int to, short dur);
-FlowMgrInfo *clMnSetting_GetInstance(void);
-void clMnCardInfo_CopyName(FlowMgrInfo *mgr, PlayerData *pd);
+clMnSetting *clMnSetting_GetInstance(void);
+void clMnCardInfo_CopyName(clMnSetting *mgr, PlayerData *pd);
 SceneBase *clMnCard_Create(void);
 SceneBase *clEzNamCam2_Create(int chara, int arg);
 SceneBase *clCSSceneCardBrowse_Create(void);
@@ -61,8 +54,8 @@ int Sci2Card_GetUnpackStatusCode(void);
 }
 
 static inline void SetCC(bool on) {
-    FlowMgrInfo *m = clMnSetting_GetInstance();
-    m->ccSelected = on;
+    clMnSetting *m = clMnSetting_GetInstance();
+    m->classChosen = on;
 }
 
 static inline void SetMode(int mode) {
@@ -76,7 +69,7 @@ static inline void SetCup(int cup) {
     while (cup >= 9) {
         cup -= 8;
     }
-    fn_801FE3B4(clMnSetting_GetInstance(), cup);
+    clMnSetting_SetCup(clMnSetting_GetInstance(), cup);
 }
 
 struct clMnSystem01Single : clSceneInterface {

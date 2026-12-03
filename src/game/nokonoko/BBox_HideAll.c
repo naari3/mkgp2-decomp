@@ -4,7 +4,7 @@
  * built with -inline deferred (which also emits the functions in reverse source
  * order, giving the target's Hide, HideList, Visible) and an inline depth of 7,
  * which reproduces the expansion depth of both recursive functions. */
-#include "src/game/bbox/nokobbox_private.h"
+#include "game/types/BBox.h"
 extern unsigned char Cull_SphereInFrustum(Vec3 *, float);
 extern unsigned char Cull_SphereVisible(Vec3 *, float);
 #pragma inline_depth(7)
