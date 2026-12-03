@@ -26,15 +26,15 @@ int NamCam_TickShutdownCountdown(void)
         g_namCam = 0;
         return 1;
     }
-    switch (g_namCam->sock.state) {
+    switch (g_namCam->sock.shutdownState) {
     case 0:
-        if (g_namCam->sock.busy == 0) {
-            g_namCam->sock.state = 1;
+        if (g_namCam->sock.state == 0) {
+            g_namCam->sock.shutdownState = 1;
             g_namCam->sock.countdown = 0x78;
         }
         break;
     case 1:
-        if (g_namCam->sock.busy == 1) {
+        if (g_namCam->sock.state == 1) {
             MemoryManager_TimedFree(g_namCam);
             g_namCam = 0;
             return 1;

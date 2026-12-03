@@ -14,29 +14,12 @@ typedef struct NamCamRequest {
     char text[0x1A];
 } NamCamRequest;
 
-/* Connection state behind the 0x80000-byte capture buffer. */
-typedef struct NamCamConn {
-    unsigned char addr[0x10]; /* sockaddr passed to acConnect */
-    char state;
-    char step;
-    unsigned char pad12[2];
-    int sock;
-    unsigned char ready;
-    unsigned char pad19[3];
-    unsigned int sent;
-    unsigned int received;
-    int retry;
-    int timeout;
-} NamCamConn;
+#include "game/types/NamCam.h"
 
 #define NAMCAM_BUFFER_SIZE 0x80000
 
-typedef struct NamCamWork {
-    char buffer[NAMCAM_BUFFER_SIZE];
-    NamCamConn conn;
-} NamCamWork;
 
-#define NAMCAM_CONN (&g_namCam->conn)
+#define NAMCAM_CONN (&g_namCam->sock)
 
 /* fd_set words are kept in network (big/little swapped) order. */
 #define NAMCAM_SWAP32(x) (((x) << 24) | (((x) << 8) & 0xFF0000) | (((x) >> 8) & 0xFF00) | (((x) >> 24) & 0xFF))
@@ -57,7 +40,7 @@ extern unsigned int AcSock_WriteTxBuf(NamCamRequest *req, unsigned int offset, u
 extern void AcSock_ReadRxBuf(int a, char *dst, int len);
 extern void *memset(void *dst, int c, unsigned int n);
 
-extern NamCamWork *g_namCam;
+extern NamCam *g_namCam;
 extern int NamCam_GetImageHandle_bss_806D1074;
 extern char NamCam_GetImageHandle_bss_806D1078;
 extern const char lbl_806D26C0[8]; /* "%d %d \n" */
@@ -85,39 +68,39 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
     case 0:
         NAMCAM_CONN->timeout = 60;
         NAMCAM_CONN->ready = 0;
-        if (NAMCAM_CONN->sock >= 0) {
-            acClosesocket(NAMCAM_CONN->sock);
+        if (NAMCAM_CONN->socket >= 0) {
+            acClosesocket(NAMCAM_CONN->socket);
         }
-        NAMCAM_CONN->sock = -1;
+        NAMCAM_CONN->socket = -1;
         if (--NAMCAM_CONN->retry > 0) {
             return 0;
         }
-        memset(g_namCam->buffer, 0, NAMCAM_BUFFER_SIZE);
+        memset(g_namCam->frame, 0, NAMCAM_BUFFER_SIZE);
         NAMCAM_CONN->state = 1;
         break;
     case 1:
-        NAMCAM_CONN->sock = acSocket(2, 1, 0);
-        if (NAMCAM_CONN->sock < 0) {
+        NAMCAM_CONN->socket = acSocket(2, 1, 0);
+        if (NAMCAM_CONN->socket < 0) {
             NAMCAM_CONN->retry = 60;
-            DebugPrintf(strings + 0x440, NAMCAM_CONN->sock);
-            AcError_LogIfError(0, NAMCAM_CONN->sock);
+            DebugPrintf(strings + 0x440, NAMCAM_CONN->socket);
+            AcError_LogIfError(0, NAMCAM_CONN->socket);
             NAMCAM_CONN->state = 0;
             return 0;
         }
-        acSetTimeOuts(NAMCAM_CONN->sock, 2000, 2000, 2000);
+        acSetTimeOuts(NAMCAM_CONN->socket, 2000, 2000, 2000);
         NAMCAM_CONN->state = 2;
-        if (acConnect(NAMCAM_CONN->sock, NAMCAM_CONN, 0x10) < 0) {
+        if (acConnect(NAMCAM_CONN->socket, NAMCAM_CONN, 0x10) < 0) {
             DebugPrintf(strings + 0x494);
             for (;;) {
             }
         }
         break;
     case 2:
-        if (acPollResponse(NAMCAM_CONN->sock) == 1) {
-            n = acReadResponse(NAMCAM_CONN->sock);
+        if (acPollResponse(NAMCAM_CONN->socket) == 1) {
+            n = acReadResponse(NAMCAM_CONN->socket);
             if (n < 0) {
                 DebugPrintf(strings + 0x454, n);
-                AcError_LogIfError(NAMCAM_CONN->sock, n);
+                AcError_LogIfError(NAMCAM_CONN->socket, n);
                 NAMCAM_CONN->state = 0;
                 return 0;
             }
@@ -136,13 +119,13 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
             unsigned int len;
 
             memset(&fds, 0, sizeof(fds));
-            fds.bits[(unsigned int)NAMCAM_CONN->sock / 32] |= NAMCAM_FD_BIT(NAMCAM_CONN->sock);
+            fds.bits[(unsigned int)NAMCAM_CONN->socket / 32] |= NAMCAM_FD_BIT(NAMCAM_CONN->socket);
             n = acSelect(0x100, 0, &fds, 0, &tv);
             if (n <= 0) {
                 DebugPrintf(strings + 0x4a4, n);
                 return 0;
             }
-            if (!(fds.bits[(unsigned int)NAMCAM_CONN->sock / 32] & NAMCAM_FD_BIT(NAMCAM_CONN->sock))) {
+            if (!(fds.bits[(unsigned int)NAMCAM_CONN->socket / 32] & NAMCAM_FD_BIT(NAMCAM_CONN->socket))) {
                 return 0;
             }
             len = AcSock_WriteTxBuf(&request, NAMCAM_CONN->sent, 0x1A - NAMCAM_CONN->sent);
@@ -151,7 +134,7 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
                 for (;;) {
                 }
             }
-            if (acSend(NAMCAM_CONN->sock, NAMCAM_CONN->sent, 0x1A - NAMCAM_CONN->sent, 0) < 0) {
+            if (acSend(NAMCAM_CONN->socket, NAMCAM_CONN->sent, 0x1A - NAMCAM_CONN->sent, 0) < 0) {
                 DebugPrintf(strings + 0x4c0);
                 for (;;) {
                 }
@@ -159,13 +142,13 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
             NAMCAM_CONN->step++;
         }
         case 2:
-            if (acPollResponse(NAMCAM_CONN->sock) != 1) {
+            if (acPollResponse(NAMCAM_CONN->socket) != 1) {
                 return 0;
             }
-            n = acReadResponse(NAMCAM_CONN->sock);
+            n = acReadResponse(NAMCAM_CONN->socket);
             if (n < 0) {
                 DebugPrintf(strings + 0x468, n);
-                AcError_LogIfError(NAMCAM_CONN->sock, n);
+                AcError_LogIfError(NAMCAM_CONN->socket, n);
                 NAMCAM_CONN->state = 0;
                 return 0;
             }
@@ -189,30 +172,30 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
             NamCamFdSet fds;
 
             memset(&fds, 0, sizeof(fds));
-            fds.bits[(unsigned int)NAMCAM_CONN->sock / 32] |= NAMCAM_FD_BIT(NAMCAM_CONN->sock);
+            fds.bits[(unsigned int)NAMCAM_CONN->socket / 32] |= NAMCAM_FD_BIT(NAMCAM_CONN->socket);
             n = acSelect(0x100, &fds, 0, 0, &tv);
             if (n <= 0) {
                 DebugPrintf(strings + 0x4d8, n);
                 NAMCAM_CONN->timeout--;
                 if (NAMCAM_CONN->timeout < 0) {
-                    NAMCAM_CONN->sock = -1;
+                    NAMCAM_CONN->socket = -1;
                     NAMCAM_CONN->state = 0;
                 }
                 return 0;
             }
-            if (!(fds.bits[(unsigned int)NAMCAM_CONN->sock / 32] & NAMCAM_FD_BIT(NAMCAM_CONN->sock))) {
+            if (!(fds.bits[(unsigned int)NAMCAM_CONN->socket / 32] & NAMCAM_FD_BIT(NAMCAM_CONN->socket))) {
                 return 0;
             }
-            acRecv(NAMCAM_CONN->sock, 0, 0x10000, 0);
-            while (acPollResponse(NAMCAM_CONN->sock) != 1) {
+            acRecv(NAMCAM_CONN->socket, 0, 0x10000, 0);
+            while (acPollResponse(NAMCAM_CONN->socket) != 1) {
             }
-            n = acReadResponse(NAMCAM_CONN->sock);
+            n = acReadResponse(NAMCAM_CONN->socket);
             if (n > 0) {
-                AcSock_ReadRxBuf(0, g_namCam->buffer + NAMCAM_CONN->received, n);
+                AcSock_ReadRxBuf(0, g_namCam->frame + NAMCAM_CONN->received, n);
             }
             if (n < 0) {
                 DebugPrintf(strings + 0x47c, n);
-                AcError_LogIfError(NAMCAM_CONN->sock, n);
+                AcError_LogIfError(NAMCAM_CONN->socket, n);
                 NAMCAM_CONN->state = 0;
                 return 0;
             }
@@ -223,10 +206,10 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
                 return 0;
             }
             {
-                NamCamWork *work = g_namCam;
-                char *end = work->buffer + work->conn.received;
+                NamCam *work = g_namCam;
+                char *end = work->frame + work->sock.received;
                 if (end[-2] == -1 && end[-1] == -0x27) {
-                    for (*outData = work->buffer + 3;
+                    for (*outData = work->frame + 3;
                          (*outData)[0] != '\n' || (*outData)[-1] != '\r' || (*outData)[-2] != '\n' ||
                          (*outData)[-3] != '\r';
                          (*outData)++) {
@@ -244,7 +227,7 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
                     }
                     return 1;
                 }
-                work->conn.state = 0;
+                work->sock.state = 0;
                 return 0;
             }
         }

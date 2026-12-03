@@ -1,12 +1,28 @@
 #ifndef GAME_TYPES_NAMCAMSOCKET_H
 #define GAME_TYPES_NAMCAMSOCKET_H
 
+/* Connection state of the NAM camera receiver, after its 0x80000-byte
+ * frame buffer (types/NamCam.h). NamCam_Init fills the sockaddr for port
+ * 80 on PCB 0; NamCam_GetImageHandle runs the HTTP GET (state/step);
+ * NamCam_End and NamCam_TickShutdownCountdown wait for state to settle. */
 typedef struct NamCamSocket {
-    unsigned char pad00[0x10];
-    signed char busy;
-    unsigned char pad11[0x1b];
-    int countdown;
-    int state;
+    /* 0x00 */ unsigned char addrLen;  /* sockaddr passed to acConnect */
+    /* 0x01 */ unsigned char family;
+    /* 0x02 */ unsigned short port;
+    /* 0x04 */ unsigned int addr;
+    /* 0x08 */ unsigned char zero[0x8];
+    /* 0x10 */ char state;
+    /* 0x11 */ char step;
+    /* 0x12 */ unsigned char pad12[2];
+    /* 0x14 */ int socket;
+    /* 0x18 */ unsigned char ready;
+    /* 0x19 */ unsigned char pad19[3];
+    /* 0x1C */ unsigned int sent;
+    /* 0x20 */ unsigned int received;
+    /* 0x24 */ int retry;
+    /* 0x28 */ int timeout;
+    /* 0x2C */ int countdown;      /* shutdown wait, frames */
+    /* 0x30 */ int shutdownState;
 } NamCamSocket;
 
 #endif /* GAME_TYPES_NAMCAMSOCKET_H */
