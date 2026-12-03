@@ -8,7 +8,7 @@
 
 #include "game/FlowScene.h"
 
-#include "game/types/FlowMgrInfo.h"
+#include "game/types/clMnSetting.h"
 
 #include "game/types/CardConfig.h"
 
@@ -33,9 +33,9 @@ extern int lbl_806D1A30;
 extern void *lbl_803FDF28[];
 extern void *lbl_803FDF40[];
 void *Alloc(unsigned long size);
-FlowMgrInfo *clMnSetting_GetInstance(void);
-void clMnCardInfo_Reset(FlowMgrInfo *mgr);
-CardConfig *RoundResult_GetInstance(FlowMgrInfo *mgr);
+clMnSetting *clMnSetting_GetInstance(void);
+void clMnCardInfo_Reset(clMnSetting *mgr);
+CardConfig *RoundResult_GetInstance(clMnSetting *mgr);
 DispFlags *PcbLink_GetInstance(void);
 void StatusOutput_Update(void *);
 void PcbLink_Destroy(void);

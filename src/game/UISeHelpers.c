@@ -69,6 +69,7 @@ void UiSE_SelectChange(void) {
     SoundMgr_Play(5);
 }
 
-void fn_801FE3B4(char *self, int value) {
+/* clMnSetting::cup, written from C. */
+void clMnSetting_SetCup(char *self, int value) {
     *(int *)(self + 0x174) = value;
 }

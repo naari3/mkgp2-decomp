@@ -1,6 +1,7 @@
 #include "game/FlowScene.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/clMnTaskInterface.h"
+#include "game/types/clMnSetting.h"
 
 extern "C" {
 extern int lbl_806D19B8, lbl_806D0108, lbl_806D00C8;
@@ -44,7 +45,7 @@ CardMode *PcbLink_GetInstance(); void MsgPopup_Close();
 void TweenI_Set(void *,int,int,int);
 void clMnTimeSprTask_SetTimer(void *,int); void clMnLabel_Select(int);
 void clMnTaskManager_Kill(void *,int); void clMnPedalSprTask_Close(void *); void clMnHandleTask_Close(void *); int MsgPopup_GetCurrent();
-char *clMnSetting_GetInstance(); int Sci2Card_GetUnpackStatusCode(); unsigned char Sci2Card_GetReceiptTestFlag();
+clMnSetting *clMnSetting_GetInstance(); int Sci2Card_GetUnpackStatusCode(); unsigned char Sci2Card_GetReceiptTestFlag();
 void MsgPopup_Open(int); void *clMnCardT01_Create(int); unsigned char ServiceValue_Get();
 void *clMnTimeSprTask_Create(int,int); void *clMnPedalSprTask_Create(int,int,int); void *clMnHandleTask_Create(int,int); void *clMnCardT00_Create(int);
 void ReleaseResource(int);
@@ -86,7 +87,7 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
         self->state = 1;
         return;
     }
-    mode = *(int *)(clMnSetting_GetInstance() + 0x16C);
+    mode = clMnSetting_GetInstance()->mode;
     {
         StepSeq *seq = (StepSeq *)self->seq.p;
         seq->Add(clMnTimeSprTask_Create(0, 8), 0);
@@ -127,7 +128,7 @@ void clMnCardT0::Advance() { clMnCardT0 *self = this;
     void *o = MnTaskManager_Find(self->seq.p, 8);
     if (o) clMnTimeSprTask_SetTimer(__dynamic_cast(o, 0, &lbl_806D00D0, &lbl_806D00C8, 0), n);
     if (!p) {
-        p = (void *)*(int *)(clMnSetting_GetInstance() + 0x16C);
+        p = (void *)clMnSetting_GetInstance()->mode;
         if (self->result == 0) {
             if (Sci2Card_GetUnpackStatusCode() == 5) {
                 if ((int)p == 2) self->state = 8;
