@@ -1,7 +1,7 @@
 #include "game/PlayerDataProgressPrivate.h"
 extern int lbl_806D09C8;
 extern PlayerData g_playerData;
-extern unsigned char lbl_806D12E4[3];
+extern unsigned char g_allCupsComplete[3];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern void PlayStats_IncAllCupsCleared3rdMilestone(void);
@@ -78,7 +78,7 @@ void PlayerData_RecordRoundClear(PlayerData *self, int cup, int round, unsigned 
             lbl_806D09C8 = award;
             RoundResult_GetInstance()->ending = award;
         }
-        if (AllCupsComplete(self, cc) == 1) lbl_806D12E4[cc] = 1;
+        if (AllCupsComplete(self, cc) == 1) g_allCupsComplete[cc] = 1;
         self->lastClearCupClass = cc;
         self->lastClearCupUra = round >= 4;
     }

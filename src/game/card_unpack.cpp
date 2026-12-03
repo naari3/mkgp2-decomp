@@ -24,7 +24,7 @@ extern void SetKartVariant(int);
 extern const char lbl_8039C718[];
 extern void *g_rankLog;
 extern int g_characterId;
-extern u8 lbl_806D12E4[3];
+extern u8 g_allCupsComplete[3];
 extern const char lbl_806DA0C8[8], lbl_806DA0D0[7], lbl_806DA0D8[7];
 extern const char lbl_806DA0E0[5], lbl_806DA0E8[6], lbl_806DA0F0[7], lbl_806DA0F8[5];
 extern const char lbl_806DA100[5], lbl_806DA108[8];
@@ -199,13 +199,13 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
         }
         SetKartVariant(variant);
         if (AllCupsCleared(self, 0) == 1) {
-            lbl_806D12E4[0] = 1;
+            g_allCupsComplete[0] = 1;
         }
         if (AllCupsCleared(self, 1) == 1) {
-            lbl_806D12E4[1] = 1;
+            g_allCupsComplete[1] = 1;
         }
         if (AllCupsCleared(self, 2) == 1) {
-            lbl_806D12E4[2] = 1;
+            g_allCupsComplete[2] = 1;
         }
     }
     return 1;

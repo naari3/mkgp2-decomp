@@ -1,6 +1,6 @@
 
 /* sdata symbols referenced from asm */
-extern unsigned char lbl_806D12E4[1];
+extern unsigned char g_allCupsComplete[1];
 /* clFlowCup extab bundle: generated from target assembly. */
 /*
  * clFlowCup_Draw   @ 0x801C7360 (0x3CC)
@@ -417,7 +417,7 @@ clFlowCup::clFlowCup() {
     valueParam = 0;
     lastCupOpen = 0;
     lastCupOpenSecond = 0;
-    lastCupOpen = lbl_806D12E4[g_ccClass];
+    lastCupOpen = g_allCupsComplete[g_ccClass];
     if (mode == 1) {
         lastCupOpen = 1;
     }

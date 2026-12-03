@@ -26,7 +26,7 @@ struct FrameBackup {
 typedef char CheckFrameBackupSize[sizeof(struct FrameBackup) == 0x6A20 ? 1 : -1];
 extern struct FrameBackup g_backupData, g_backupShadowCopy;
 extern unsigned char g_jvsOperatorBits[];
-extern unsigned char lbl_806D1120;
-extern int lbl_806D1124, lbl_806D1128, lbl_806D1114, lbl_806D1110;
+extern unsigned char g_backupAvailable;
+extern int lbl_806D1124, g_backupBusy, lbl_806D1114, lbl_806D1110;
 extern void BackupWriteSlot1(int, struct FrameBackup *);
 #endif

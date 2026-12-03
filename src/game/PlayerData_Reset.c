@@ -2,10 +2,10 @@
 extern int isJapanese(void);
 extern void *memset(void *, int, unsigned long);
 extern void SetCardVolumeFlagByte(unsigned char);
-extern unsigned char lbl_806D12E4[3];
+extern unsigned char g_allCupsComplete[3];
 
 /* fakematch (trace, post-RA scheduler): natural code is a void function with three
- * direct lbl_806D12E4[n] = 0 stores. Returning the loop's base pointer adds a
+ * direct g_allCupsComplete[n] = 0 stores. Returning the loop's base pointer adds a
  * `mr r3, base` to the last block; register allocation coalesces and deletes it,
  * which makes MWCC schedule that block again after allocation and gives the
  * target's epilogue order (lwz r31 / lwz r0 / lwz r30). regalloc_patterns 96. */
@@ -77,7 +77,7 @@ unsigned char *PlayerData_Reset(PlayerData *self, unsigned char updateVolume) {
     self->cupRank[2][5] = 0;
     self->cupRank[2][6] = 0;
     self->cupRank[2][7] = 0;
-    for (p = lbl_806D12E4, i = 0; i < 3; i++) p[i] = 0;
+    for (p = g_allCupsComplete, i = 0; i < 3; i++) p[i] = 0;
     self->playCount = 0;
     self->allItems = 0;
     self->special = 0;

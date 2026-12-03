@@ -4,8 +4,8 @@
 
 typedef struct OperationClockState OperationClockState;
 
-extern unsigned char lbl_806D1120;
-extern int lbl_806D1128;
+extern unsigned char g_backupAvailable;
+extern int g_backupBusy;
 extern BackupData g_backupData;
 extern OperationClockState g_operationClock;
 extern void *memset(void *dst, int c, unsigned long n);
@@ -20,7 +20,7 @@ void Backup_ClearAll(void)
 {
     Backup_LoadFromMemoryOrInit();
     Backup_ClearHiScores();
-    if (lbl_806D1120 != 0 && lbl_806D1128 == 0) {
+    if (g_backupAvailable != 0 && g_backupBusy == 0) {
         memset(g_backupData.stats, 0, sizeof(g_backupData.stats));
         PlayStats_Clear();
         OperationClockState_CommitDelta(&g_operationClock);

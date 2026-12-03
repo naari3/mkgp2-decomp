@@ -10,7 +10,7 @@ extern const char lbl_80310DE0[]; /* string pool */
 extern PcbIpEntry g_pcbIpTable[4];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern unsigned char lbl_806D1120;
+extern unsigned char g_backupAvailable;
 
 void DebugPrintf(const char *fmt, ...);
 void MemoryManager_TimedFree(void *p);
@@ -23,7 +23,7 @@ int PcbIdToIpAndModify(int id)
     const char *strings = lbl_80310DE0;
     int result;
 
-    if (lbl_806D1120 == 0) {
+    if (g_backupAvailable == 0) {
         return 0;
     }
     if (id > 4) {

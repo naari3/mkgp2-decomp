@@ -34,8 +34,8 @@ extern "C" {
 extern BootBackup g_backupData, g_backupShadowCopy;
 extern BootClock g_operationClock;
 extern BootDescriptor GameBoot_Init_bss_805A5EB0;
-extern unsigned char lbl_806CEF68, lbl_806CEF69, lbl_806D1120;
-extern int lbl_806D1124, lbl_806D1114, lbl_806D1110, lbl_806D1128;
+extern unsigned char lbl_806CEF68, lbl_806CEF69, g_backupAvailable;
+extern int lbl_806D1124, lbl_806D1114, lbl_806D1110, g_backupBusy;
 extern const char lbl_80310DE0[];
 extern const char *lbl_806D1118, *lbl_806D111C;
 struct BootIP { unsigned int address, other; };

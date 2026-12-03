@@ -5,7 +5,7 @@
 extern PcbIpEntry g_pcbIpTable[4];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern unsigned char lbl_806D1120;
+extern unsigned char g_backupAvailable;
 extern unsigned int AcSock_InetAddr(unsigned int ip);
 
 static inline int PcbIdToIp_ResolveId(int id)
@@ -21,7 +21,7 @@ unsigned int PcbIdToIp_GetCached(int id)
 {
     unsigned int ip;
 
-    if (lbl_806D1120 == 0) {
+    if (g_backupAvailable == 0) {
         ip = 0;
     } else if (id > 4) {
         ip = 0;
@@ -36,7 +36,7 @@ unsigned int PcbIdToIp_GetCached(int id)
 
 const char *PcbIdToIpString(int id)
 {
-    if (lbl_806D1120 == 0) {
+    if (g_backupAvailable == 0) {
         return 0;
     }
     if (id > 4) {
