@@ -1,7 +1,6 @@
-class Object {
-public:
-    ~Object();
-};
+#define CLMODELGROUP_DTOR
+#include "game/types/clModelGroup.h"
+#include "game/types/clNormal3D.h"
 
 class clModel {
 public:
@@ -14,12 +13,6 @@ public:
     }
 };
 
-struct clModelGroup {
-    clModelGroup *next;
-    Object *obj;
-    clModel *models;
-    ~clModelGroup();
-};
 
 clModelGroup::~clModelGroup() {
     if (next) delete next;

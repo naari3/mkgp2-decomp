@@ -898,7 +898,7 @@
     "@1835": "lbl_804915BC"
   },
   "src/game/mapobject/clModelGroup_Dtor.cpp": {
-    "__dt__6ObjectFv": "Object_DtorWithGXSync",
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/mapobject/clModelMgr_Ctor.cpp": {

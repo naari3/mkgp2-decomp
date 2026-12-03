@@ -1,7 +1,4 @@
-struct clModelGroup {
-    clModelGroup *next;
-    void Append(clModelGroup *node);
-};
+#include "game/types/clModelGroup.h"
 
 void clModelGroup::Append(clModelGroup *node) {
     if (next) {
