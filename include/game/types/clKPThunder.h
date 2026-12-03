@@ -8,11 +8,7 @@ struct RenderJoint {
     float rx, ry, rz;
     char pad28[0x10]; float x, y, z;
 };
-struct clNormal3D {
-    char opaque[0x5C];
-    clNormal3D(void *, int);
-    ~clNormal3D();
-};
+#include "game/types/clNormal3D.h"
 struct CourseSpark {
     unsigned char active;
     unsigned char pad[3];

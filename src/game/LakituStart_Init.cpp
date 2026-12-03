@@ -3,7 +3,7 @@ LakituStart::LakituStart(const void *desc, int start, float px, float py, float 
     model = 0;
     PSMTXIdentity(matrix);
     g_lakituDropStarted = 0;
-    model = new clNormal3D(desc, 0);
+    model = new clNormal3D((const char *)desc, 0);
     if (model) {
         clNormal3D_SetScale(model, lbl_806D2510, 0, LakituStart_Init_data_806CEDD0, lbl_806D2510, lbl_806D2510);
         float sz, sx;

@@ -13,13 +13,7 @@ typedef float Mtx[3][4];
 
 #include "game/types/HSD_JObj.h"
 
-class clNormal3D {
-public:
-    clNormal3D(const void *desc, int flags);
-    char pad[0x24];
-    void *archive;  /* 0x24: the loaded archive (Archive_GetCurrent) */
-    char pad28[0x34];
-};
+#include "game/types/clNormal3D.h"
 
 extern "C" {
 extern const char lbl_80376138[];

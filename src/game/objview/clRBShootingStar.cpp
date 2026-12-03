@@ -35,7 +35,7 @@ const Vec3f lbl_803780EC[12] = {
     { -650.0f, -724.0f, 0.0f }
 };
 
-extern "C" { const void *lbl_806CFC40 = lbl_803780C8; const void *lbl_806CFC44 = lbl_803780DC; }
+extern "C" { const char *lbl_806CFC40 = lbl_803780C8; const char *lbl_806CFC44 = lbl_803780DC; }
 static inline ViewJoint *child(ViewJoint *p) { if (p == 0) return 0; return p->child; }
 static inline ViewJoint *next(ViewJoint *p) { if (p == 0) return 0; return p->next; }
 clRBShootingStar::clRBShootingStar(clNormal3D *root) {

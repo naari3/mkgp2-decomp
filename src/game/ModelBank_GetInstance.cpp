@@ -94,7 +94,7 @@ struct ModelPair {
                     desc = selectModels[index];
                     break;
                 }
-                if (desc) obj[i] = new clNormal3D(desc, 0);
+                if (desc) obj[i] = new clNormal3D((const char *)desc, 0);
             }
         }
     }
