@@ -149,7 +149,7 @@ void clCSSceneNextRaceBT::Update() {
         waiter->Update();
         FlowPanel_Update(panel, 0);
         box->Cull();
-        prompt->Update();
+        prompt->Tick();
         list->Update();
     } else {
         popup->Update();

@@ -4417,9 +4417,9 @@
     "Update__12NetJoinPopupFv": "NetJoinPopup_Update",
     "__dt__12NetJoinPopupFv": "NetJoinPopup_dtor",
     "__ct__12NetJoinPopupFv": "NetJoinPopup_ctor",
-    "__dt__8SceneObjFv": "SpritePairOwner_dtor",
-    "Update__8SceneObjFv": "SpritePairOwner_Tick",
-    "Draw__8SceneObjFv": "SpritePairOwner_Draw",
+    "__dt__15SpritePairOwnerFv": "SpritePairOwner_dtor",
+    "Tick__15SpritePairOwnerFv": "SpritePairOwner_Tick",
+    "Draw__15SpritePairOwnerFv": "SpritePairOwner_Draw",
     "@258": "lbl_803C6E80",
     "@260": "lbl_803C6E94",
     "@259": "lbl_804EDF30",
@@ -6144,7 +6144,7 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__vt__13FlowSceneList": "lbl_804E533C",
     "__ct__10TextSpriteFv": "TexMgr_Init",
-    "__ct__8SceneObjFiiiii": "SpritePairOwner_ctor"
+    "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor"
   },
   "src/game/clCSSceneNextRaceBT_tail.cpp": {
     "__dt__7ResCtrlFv": "dtor_80082960",
@@ -8364,10 +8364,10 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__8SceneObjFiiiii": "SpritePairOwner_ctor",
-    "__dt__8SceneObjFv": "SpritePairOwner_dtor",
-    "Update__8SceneObjFv": "SpritePairOwner_Tick",
-    "Draw__8SceneObjFv": "SpritePairOwner_Draw",
+    "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
+    "__dt__15SpritePairOwnerFv": "SpritePairOwner_dtor",
+    "Tick__15SpritePairOwnerFv": "SpritePairOwner_Tick",
+    "Draw__15SpritePairOwnerFv": "SpritePairOwner_Draw",
     "__dt__6SpriteFv": "Sprite_Destroy",
     "__RTTI__16clSceneInterface": "clSceneInterface_RTTI_806D050C"
   },
