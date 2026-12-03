@@ -89,68 +89,60 @@ extern SharedEffect *g_homingSharedEffect;
 extern int g_homingSharedEffectRefs;
 }
 
-#include "game/types/RefSub.h"
+#include "game/types/SharedRef.h"
 
-struct SharedRef {
-    int id;
-    float t;
-    unsigned char active;
-    Vec3f pos;
-    RefSub subs[5];
-
-    void SetActive(unsigned char on) {
-        if (active != on) {
-            active = on;
-            if (active == 0 && (id == 2 || id == 3)) {
-                id = 4;
-                t = 0.0f;
-            }
-        }
-    }
-
-    void SetPos(float x, float y, float z) {
-        pos.x = x;
-        pos.y = y;
-        pos.z = z;
-    }
-
-    void Arm() {
-        if (id == -1) {
-            id = 0;
+inline void SharedRef::SetActive(unsigned char on) {
+    if (active != on) {
+        active = on;
+        if (active == 0 && (id == 2 || id == 3)) {
+            id = 4;
             t = 0.0f;
-            active = 0;
         }
     }
+}
 
-    SharedRef() {
-        int i;
+inline void SharedRef::SetPos(float x, float y, float z) {
+    pos.x = x;
+    pos.y = y;
+    pos.z = z;
+}
 
-        if (g_homingSharedEffect == 0) {
-            g_homingSharedEffect = new SharedEffect();
-        }
-        g_homingSharedEffectRefs++;
-        id = -1;
+inline void SharedRef::Arm() {
+    if (id == -1) {
+        id = 0;
         t = 0.0f;
         active = 0;
-        pos.x = 0.0f;
-        pos.y = 0.0f;
-        pos.z = 0.0f;
-        for (i = 0; i < 5; i++) {
-            subs[i].on = 0;
-        }
     }
+}
 
-    ~SharedRef() {
-        if (g_homingSharedEffectRefs > 0) {
-            g_homingSharedEffectRefs--;
-        }
-        if (g_homingSharedEffectRefs <= 0 && g_homingSharedEffect) {
-            delete g_homingSharedEffect;
-            g_homingSharedEffect = 0;
-            g_homingSharedEffectRefs = 0;
-        }
+inline SharedRef::SharedRef() {
+    int i;
+
+    if (g_homingSharedEffect == 0) {
+        g_homingSharedEffect = new SharedEffect();
     }
-};
+    g_homingSharedEffectRefs++;
+    id = -1;
+    t = 0.0f;
+    active = 0;
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    for (i = 0; i < 5; i++) {
+        subs[i].on = 0;
+    }
+}
+
+inline SharedRef::~SharedRef() {
+    if (g_homingSharedEffectRefs > 0) {
+        g_homingSharedEffectRefs--;
+    }
+    if (g_homingSharedEffectRefs <= 0 && g_homingSharedEffect) {
+        delete g_homingSharedEffect;
+        g_homingSharedEffect = 0;
+        g_homingSharedEffectRefs = 0;
+    }
+}
 
 #include "game/types/EffectHandle.h"
 
