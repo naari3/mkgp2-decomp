@@ -24,8 +24,8 @@ typedef struct OverlayView {
 } OverlayView;
 extern "C" {
 OverlayView OverlayViewSetup_bss_80679698;
-RotData lbl_806796B0;
-float lbl_806796C0[3][4];
+RotData g_overlayRotation;
+float g_overlayViewMtx[3][4];
 }
 extern "C" const float lbl_806DA6B0, lbl_806DA6B4, lbl_806DA6B8, lbl_806DA6BC;
 extern "C" const float lbl_806DA6C0, lbl_806DA6C4, lbl_806DA6C8, lbl_806DA6CC, lbl_806DA6D0;
@@ -60,15 +60,15 @@ extern "C" void OverlayView_Setup(unsigned int mode) {
         a=lbl_806DA6C0; b=lbl_806DA6EC; c=lbl_806DA6D8; d=lbl_806DA6CC;
         OverlayRotation rotation(c,d,a,b);
         float target[3]; float up[3]; float eye[3];
-        lbl_806796B0=rotation;
+        g_overlayRotation=rotation;
         up[0]=a; up[1]=lbl_806DA6EC; up[2]=lbl_806DA6C0;
-        sine=lbl_806796B0.values[2]; cosine=lbl_806796B0.values[3];
+        sine=g_overlayRotation.values[2]; cosine=g_overlayRotation.values[3];
         eye[0]=c-sine*dy-cosine*dx;
         eye[1]=d+sine*dx-cosine*dy;
         eye[2]=lbl_806DA6F0;
         target[0]=eye[0]; target[1]=eye[1]; target[2]=a;
-        C_MTXLookAt(lbl_806796C0,eye,up,target);
+        C_MTXLookAt(g_overlayViewMtx,eye,up,target);
     }
-    GXLoadPosMtxImm(lbl_806796C0,0);
+    GXLoadPosMtxImm(g_overlayViewMtx,0);
     GXSetCurrentMtx(0);
 }

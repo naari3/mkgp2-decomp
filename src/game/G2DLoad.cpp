@@ -168,12 +168,12 @@ struct G2DGXState {
     G2DGXState() { NamCamTexture_ctor(this); }
     ~G2DGXState();
 };
-G2DGXState lbl_806796FC;
+G2DGXState g_g2dSavedGXState;
 
 struct CachedDraw801F { int mode; TextureEntry801F *texture; };
 extern "C" {
-unsigned char lbl_806D1968;
-CachedDraw801F lbl_806D196C;
+unsigned char g_g2dDrawMode;
+CachedDraw801F g_g2dCachedDraw;
 }
 
 static inline void DrawPosition801F(float x, float y) {
@@ -554,19 +554,19 @@ extern "C" {
 
 /* GX_EndDraw @ 0x801F7C18: leaves the 2D pass. */
 void GX_EndDraw(unsigned int mode) {
-    lbl_806D1968 = (unsigned char)mode;
+    g_g2dDrawMode = (unsigned char)mode;
     GXSetZCompLoc(0);
     if (mode & 0xFF) {
         GXSetZMode(1, 3, 1);
     } else {
         GXSetZMode(0, 7, 1);
     }
-    NamCamTexture_ctor(&lbl_806796FC);
+    NamCamTexture_ctor(&g_g2dSavedGXState);
     OverlayView_Setup(mode);
     GXSetAlphaCompare(4, 0, 1, 4, 0);
     GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
-    lbl_806D196C.mode = 5;
-    lbl_806D196C.texture = 0;
+    g_g2dCachedDraw.mode = 5;
+    g_g2dCachedDraw.texture = 0;
 }
 
 /* GX_BeginDraw @ 0x801F7B98: enters the 2D pass. */
@@ -575,7 +575,7 @@ void GX_BeginDraw(void) {
     GXSetAlphaCompare(7, 0, 0, 7, 0);
     GXSetZCompLoc(1);
     GXSetZMode(1, 3, 1);
-    GXSavedState_Restore(&lbl_806796FC);
+    GXSavedState_Restore(&g_g2dSavedGXState);
     HSD_StateInvalidate(0xFFFFFFFF);
 }
 
@@ -600,8 +600,8 @@ static inline TextureEntry801F *GetTextureEntriesS56(const TextureBank801F *bank
 static inline void LoadTextureS56(TextureOwner801F *owner, SpriteTex801F *s) {
     TextureBank801F *bank = owner->bank;
     TextureEntry801F *entries = GetTextureEntriesS56(bank);
-    if (lbl_806D196C.texture != &entries[s->i14]) {
-        lbl_806D196C.texture = &entries[s->i14];
+    if (g_g2dCachedDraw.texture != &entries[s->i14]) {
+        g_g2dCachedDraw.texture = &entries[s->i14];
         PaletteEntry801F *entry = TEXGetPaletteEntry(bank->palette, s->i14);
         if (!entry->tlut) GXLoadTexObj(&entries[s->i14], 7);
         else { GXLoadTlut((char *)&entries[s->i14] + 0x20, 0); GXLoadTexObj(&entries[s->i14], 7); }
@@ -613,10 +613,10 @@ static inline void LoadTextureS56(TextureOwner801F *owner, SpriteTex801F *s) {
  * ~clTile (0x801F7AD0) and ~clSprInterface (0x801F7B2C) follow it. */
 extern "C" void G2DSprite_Draw(TextureOwner801F *owner, SpriteTex801F *s) {
     unsigned char changed = 0;
-    if (lbl_806D196C.mode != s->i2C) { lbl_806D196C.mode = s->i2C; changed = 1; }
+    if (g_g2dCachedDraw.mode != s->i2C) { g_g2dCachedDraw.mode = s->i2C; changed = 1; }
     GXSetBlendMode(s->blend, s->src, s->dst, s->logic);
-    if (lbl_806D196C.mode == 4) {
-        clTile node(s, lbl_806D1968);
+    if (g_g2dCachedDraw.mode == 4) {
+        clTile node(s, g_g2dDrawMode);
         if (changed) {
             GXSetNumTexGens(0); GXSetNumChans(1); GXSetNumTevStages(1);
             GXSetTevOrder(0, 255, 255, 4); GXSetTevOp(0, 4);
@@ -626,8 +626,8 @@ extern "C" void G2DSprite_Draw(TextureOwner801F *owner, SpriteTex801F *s) {
         node.Draw();
     } else {
         LoadTextureS56(owner, s);
-        if (lbl_806D196C.mode == 3) {
-            clLightSpr node(s, lbl_806D1968);
+        if (g_g2dCachedDraw.mode == 3) {
+            clLightSpr node(s, g_g2dDrawMode);
             if (changed) {
                 GXSetNumTexGens(1); GXSetTexCoordGen2(0, 1, 4, 60, 0, 125);
                 GXSetNumChans(0); GXSetNumTevStages(1); GXSetTevOrder(0, 0, 7, 255); GXSetTevOp(0, 3);
@@ -636,7 +636,7 @@ extern "C" void G2DSprite_Draw(TextureOwner801F *owner, SpriteTex801F *s) {
             }
             node.Draw();
         } else {
-            clSprite node(s, lbl_806D1968);
+            clSprite node(s, g_g2dDrawMode);
             if (changed) {
                 GXSetNumTexGens(1); GXSetTexCoordGen2(0, 1, 4, 60, 0, 125);
                 GXSetNumChans(1); GXSetNumTevStages(1);
