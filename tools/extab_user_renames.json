@@ -10382,7 +10382,7 @@
     "demoZero1": "Scene_80163EF4_rodata_80369C44",
     "demoZero2": "Scene_80163EF4_rodata_80369C50",
     "__ct__6Env163Fv": "InputManager_Init",
-    "__ct__9Camera163FffiiPv": "Camera_Create",
+    "__ct__8clShadowFffiiP8HSD_LObj": "Camera_Create",
     "__ct__6Car163Fiifffiiiiii": "CarObject_Init",
     "__ct__7Path163FPvPvPvPvPvPv": "PathManager_Init",
     "__ct__8Scene163FPCc": "Scene3D_Init",
@@ -10393,7 +10393,7 @@
     "__ct__12Collision163Fv": "fn_802090A8",
     "__ct__5AI163FPvPvi": "AI_SystemInit",
     "__ct__9Select163Fii": "ItemSelect_Init",
-    "__ct__17CourseLoaderSceneFPvPv": "DemoRace_Init",
+    "__ct__8DemoRaceFPvPv": "DemoRace_Init",
     "__RTTI__16clSceneInterface": "data_80490DEC_data_806CF980"
   },
   "src/game/clEnemyItemDegu.cpp": {
