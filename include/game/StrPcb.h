@@ -46,10 +46,6 @@ typedef struct StrPcbCmd {
     u8 effectId;
 } StrPcbCmd;
 
-extern const float lbl_806D2400;
-extern const float lbl_806D2410;
-extern const float lbl_806D23E0;
-extern const float lbl_806D23DC;
 extern unsigned int g_strPcbLastResponseTick;
 
 extern unsigned int OSGetTick(void);
@@ -76,7 +72,7 @@ static inline void StrPcb_SetNeutralCommands(StrPcbCmd *pcb)
 
 static inline void StrPcb_ResetNeutralDefault(StrPcbCmd *pcb)
 {
-    pcb->value4C = lbl_806D2410;
+    pcb->value4C = (-0.016666668f);
     StrPcb_SetNeutralCommands(pcb);
 }
 
@@ -86,7 +82,7 @@ static inline void StrPcb_ForceRun(StrPcbCmd *pcb)
         pcb->state20 = 3;
     }
     pcb->status24 |= 0x80;
-    pcb->value4C = lbl_806D23DC;
+    pcb->value4C = 0.016666668f;
     g_strPcbLastResponseTick = OSGetTick();
     StrPcb_SetNeutralCommands(pcb);
 }
