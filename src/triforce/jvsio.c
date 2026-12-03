@@ -26,8 +26,8 @@ void JvsIo_Init(void) {
 
     tries = 0;
     tx.result = 0x80;
-    tx.unk115 = 0x80;
-    tx.unk116 = 0x80;
+    tx.replyE0 = 0x80;
+    tx.replyE1 = 0x80;
     tx.siStatus[2] = 0;
     tx.siStatus[1] = 0;
     tx.siStatus[0] = 0;
@@ -47,13 +47,13 @@ void JvsIo_Init(void) {
     tx.serial[2] = 0;
     tx.serial[1] = 0;
     tx.serial[0] = 0;
-    tx.unk12A = 0xFF;
-    tx.unk12B = 1;
+    tx.statusHi = 0xFF;
+    tx.statusLo = 1;
     tx.jvsVerLo = 0;
     tx.jvsVerHi = 0;
     tx.jvsCmdVerLo = 0;
     tx.jvsCmdVerHi = 0;
-    tx.unk138 = 0;
+    tx.boardInfoCode = 0;
     tx.boardInfo[15] = 0;
     tx.boardInfo[14] = 0;
     tx.boardInfo[13] = 0;
@@ -124,9 +124,9 @@ void JvsRing_Init(u8 ch, u8* buf, u16 size) {
     R[ch].rd = 0;
     R[ch].size = size;
     R[ch].buf = buf;
-    R[ch].unkD = 0;
-    R[ch].unkE = 0;
-    R[ch].unkF = 0;
+    R[ch].uartStat0 = 0;
+    R[ch].uartStat1 = 0;
+    R[ch].uartStat2 = 0;
     R[ch].state = 0;
 }
 
@@ -385,7 +385,7 @@ void JvsRx_DecodeReplies(void) {
         packet = (JvsPacket*)tx.packet[i];
         switch (command = packet->command) {
         case 0x10:
-            tx.unk12A = tx.packet[i][2]; tx.unk12B = tx.packet[i][3]; break;
+            tx.statusHi = tx.packet[i][2]; tx.statusLo = tx.packet[i][3]; break;
         case 0x11:
             for (idByte = 0; idByte < 16; idByte++) tx.serial[idByte] = tx.packet[i][idByte + 2];
             break;
@@ -399,14 +399,14 @@ void JvsRx_DecodeReplies(void) {
         case 0x16:
             tx.jvsCmdVerHi = tx.packet[i][2]; tx.jvsCmdVerLo = tx.packet[i][3]; break;
         case 0x1F:
-            tx.unk138 = (tx.packet[i][2] << 24) | (tx.packet[i][3] << 16) |
+            tx.boardInfoCode = (tx.packet[i][2] << 24) | (tx.packet[i][3] << 16) |
                         (tx.packet[i][4] << 8) | tx.packet[i][5];
             for (j = 0; j < 16; j++) tx.boardInfo[j] = tx.packet[i][j + 6];
             break;
         case 0x23:
-            R[0].unkD = tx.packet[i][2]; R[0].unkE = tx.packet[i][3]; R[0].unkF = tx.packet[i][4]; break;
+            R[0].uartStat0 = tx.packet[i][2]; R[0].uartStat1 = tx.packet[i][3]; R[0].uartStat2 = tx.packet[i][4]; break;
         case 0x24:
-            R[1].unkD = tx.packet[i][2]; R[1].unkE = tx.packet[i][3]; R[1].unkF = tx.packet[i][4]; break;
+            R[1].uartStat0 = tx.packet[i][2]; R[1].uartStat1 = tx.packet[i][3]; R[1].uartStat2 = tx.packet[i][4]; break;
         case 0x31:
             for (rx0 = 0; rx0 < tx.packet[i][1]; rx0++) {
                 if (R[0].wr + 1 == R[0].rd + (R[0].rd == 0) * R[0].size) R[0].state = 1;
@@ -425,8 +425,8 @@ void JvsRx_DecodeReplies(void) {
                 }
             }
             break;
-        case 0xE0: tx.unk115 = tx.packet[i][2]; break;
-        case 0xE1: tx.unk116 = tx.packet[i][2]; break;
+        case 0xE0: tx.replyE0 = tx.packet[i][2]; break;
+        case 0xE1: tx.replyE1 = tx.packet[i][2]; break;
         default:
             if ((command & 0xE0) != 0x40) break;
             packetLength = packet->length;

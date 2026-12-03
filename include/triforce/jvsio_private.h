@@ -9,9 +9,9 @@ typedef struct JvsRing {
     /* 0x4 */ u16 wr;
     /* 0x8 */ u8* buf;
     /* 0xC */ u8 state;
-    /* 0xD */ u8 unkD;
-    /* 0xE */ u8 unkE;
-    /* 0xF */ u8 unkF;
+    /* 0xD */ u8 uartStat0; /* reply 0x23 / 0x24 (BaseReq_UartStatus) */
+    /* 0xE */ u8 uartStat1;
+    /* 0xF */ u8 uartStat2;
 } JvsRing;
 
 typedef struct JvsReq {
@@ -92,18 +92,18 @@ typedef struct JvsTx {
     /* 0x110 */ u16 len;
     /* 0x112 */ u8 pad112[2];
     /* 0x114 */ u8 result;
-    /* 0x115 */ u8 unk115;
-    /* 0x116 */ u8 unk116;
+    /* 0x115 */ u8 replyE0; /* reply 0xE0 / 0xE1, 0x80 until one arrives */
+    /* 0x116 */ u8 replyE1;
     /* 0x117 */ u8 siStatus[3];
     /* 0x11A */ u8 serial[0x10]; /* reply 0x11: baseboard serial */
-    /* 0x12A */ u8 unk12A;
-    /* 0x12B */ u8 unk12B;
+    /* 0x12A */ u8 statusHi; /* reply 0x10 (BaseReq_GetStatus) */
+    /* 0x12B */ u8 statusLo;
     /* 0x12C */ u16 analog[4];
     /* 0x134 */ u8 jvsVerHi;
     /* 0x135 */ u8 jvsVerLo;
     /* 0x136 */ u8 jvsCmdVerHi;
     /* 0x137 */ u8 jvsCmdVerLo;
-    /* 0x138 */ u32 unk138;
+    /* 0x138 */ u32 boardInfoCode; /* reply 0x1F, before boardInfo */
     /* 0x13C */ u8 boardInfo[0x10]; /* reply 0x1F: [0] commVer, [2..3] boardId (see AmSys init) */
     /* 0x14C */ u16 packetCount;
     /* 0x150 */ u8* packet[64];

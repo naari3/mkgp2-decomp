@@ -3,7 +3,8 @@
 
 #ifdef __cplusplus
 
-struct WeatherSystem { char data[0x1B4]; WeatherSystem(int arg); };
+/* WeatherSystem_Init takes the kind as unsigned char. */
+struct WeatherSystem { char data[0x1B4]; WeatherSystem(unsigned char kind); ~WeatherSystem(); };
 
 #else
 

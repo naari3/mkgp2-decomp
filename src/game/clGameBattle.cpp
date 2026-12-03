@@ -142,7 +142,7 @@ struct VSReverse { unsigned char bytes[0x14]; VSReverse(void*); };
 #include "game/types/AISystem.h"
 #include "game/types/RaceHud.h"
 struct VSItems { unsigned char bytes[0x88]; VSItems(int, unsigned char); };
-struct VSWeather { unsigned char bytes[0x1B4]; VSWeather(unsigned char); };
+#include "game/types/WeatherSystem.h"
 #include "game/types/ItemShowcase.h"
 struct VSOwner {
     void* unseen0;
@@ -201,7 +201,7 @@ extern KartDriver* g_playerRenderObj;
 extern VSCamera* g_raceCamera;
 extern ObjCollChecker* g_objCollChecker;
 extern RaceHud* g_raceHud;
-extern VSWeather* g_weatherSystem;
+extern WeatherSystem* g_weatherSystem;
 extern PathManager* VSMode_FrameUpdate_bss_806D12F4;
 extern PathManager* g_raceRankingPathObject;
 
@@ -473,7 +473,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK TIME setting!");
     HUD_SetTotalLaps(self->hud, g_totalLaps);
     CourseBgm_Load();
-    if (!g_weatherSystem) g_weatherSystem = new VSWeather(1);
+    if (!g_weatherSystem) g_weatherSystem = new WeatherSystem(1);
     SetResourceLoadingFlag(1);
     lbl_806D129C = 1;
     g_raceFrameCounterLo2digits = 0;

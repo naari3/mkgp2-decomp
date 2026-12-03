@@ -170,7 +170,7 @@ struct SpriteHandle;
 extern "C" void SpriteHandle_Destroy(SpriteHandle *);
 #include "game/types/clCGameDN.h"
 inline TimerDisplay::~TimerDisplay() { for (int i=0;i<7;i++) SpriteHandle_Destroy(digits[i]); }
-struct WeatherSystem { char data[0x1B4]; WeatherSystem(int); ~WeatherSystem(); };
+#include "game/types/WeatherSystem.h"
 struct LandingMarker { virtual ~LandingMarker(); virtual void Draw(); char data[0x1C]; LandingMarker(const void *, int); };
 
 inline JDCamera::JDCamera(void *s) {
