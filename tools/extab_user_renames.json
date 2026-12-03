@@ -1659,26 +1659,6 @@
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
   },
-  "src/game/DVDLoad_AsyncStop.c": {
-    "@8": "@etb_800087E0",
-    "@9": "@eti_800215D8"
-  },
-  "src/game/DVDLoad_AsyncStart.c": {
-    "@8": "@etb_800087E8",
-    "@9": "@eti_800215E4"
-  },
-  "src/game/DVDLoad_OpenAllocReadRelocSync.c": {
-    "extab_DVDLoad_OpenAllocReadRelocSync": "@etb_800087F0",
-    "extabindex_DVDLoad_OpenAllocReadRelocSync": "@eti_800215F0"
-  },
-  "src/game/DVDLoad_ReadChunkHandle.c": {
-    "extab_DVDLoad_ReadChunkHandle": "@etb_80008800",
-    "extabindex_DVDLoad_ReadChunkHandle": "@eti_80021608"
-  },
-  "src/game/DVDLoad_WaitIfSamePage.c": {
-    "@15": "@etb_80008810",
-    "@16": "@eti_80021620"
-  },
   "src/game/AnimStatePool.c": {
     "@19": "@etb_8000A488",
     "@42": "@etb_8000A490",
