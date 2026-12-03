@@ -85,11 +85,6 @@ clGameBattle::clGameBattle()
 #undef lbl_806D1050
 
 /* ==== VSMode_Init ==== */
-#define CarObject_GetRenderObj CarObject_GetRenderObj_p2
-#define CarObject_GetTransformMatrix CarObject_GetTransformMatrix_p2
-#define g_carObjects g_carObjects_p2
-#define g_itemSelects g_itemSelects_p2
-#define g_playerRenderObj g_playerRenderObj_p2
 /* VSMode_Init in C++. Layouts describe only the bytes this caller touches. */
 void* operator new(size_t);
 void operator delete(void*);
@@ -177,8 +172,8 @@ void RaceSlot_InitSlot(int, int, int, int, int);
 int GetStartPosition(int, float*, float*, float*);
 float GetCourseStartYaw();
 int GetKartSlotCharId(int);
-KartDriver* CarObject_GetRenderObj(CarObject*);
-float* CarObject_GetTransformMatrix(CarObject*);
+KartDriver *CarObject_GetRenderObj(void *car);
+float *CarObject_GetTransformMatrix(void *car);
 void KartItem_SetShortArray34a(void*, unsigned short*);
 void KartItem_SetField358(void*, int);
 void VoiceSystem_BindKartCarObject(int, CarObject*);
@@ -480,12 +475,7 @@ void VSMode_Init(void* self_)
     g_raceRankingPathObject = VSMode_FrameUpdate_bss_806D12F4;
 }
 }
-#undef CarObject_GetRenderObj
-#undef CarObject_GetTransformMatrix
 #undef delete
-#undef g_carObjects
-#undef g_itemSelects
-#undef g_playerRenderObj
 #undef new
 
 /* ==== clGameBattle::~clGameBattle ==== */
@@ -547,7 +537,7 @@ clGameBattle::~clGameBattle() {
         delete VSMode_FrameUpdate_bss_806D12F4;
         ProcessSystemTick("cdisp camera jugemu center free!");
         for (int i=0; i<4; ++i) {
-            if (g_carObjects[i]) delete g_carObjects[i];
+            if (g_carObjects[i]) delete (DeleteCar162 *)g_carObjects[i];
             g_carObjects[i] = 0;
         }
         if (this->camera) delete this->camera;
