@@ -117,11 +117,7 @@ struct CreditHud {
 #define CLCSPARTS_EXTERN_DTOR
 #include "game/types/clCSPartsInerface.h"
 
-struct clCSPartsResultTimeNum : clCSPartsInerface {
-    char pad18[0x1C - 0x18];
-    ~clCSPartsResultTimeNum();
-    clCSPartsResultTimeNum(int res);
-};
+#include "game/types/clCSPartsResultTimeNum.h"
 
 /* The time attack ranking board (game/clCSPartsTARanking.cpp); only the
  * finished flag is used here. */
