@@ -25,7 +25,6 @@ extern char data_804911C4_data_806CFAB0[];
 extern char data_804911C4_data_806CFAB8[];
 extern char __RTTI__11clLensFlare[];
 
-#pragma force_active on
 
 /* 0x18 zero bytes after the clKPCharaData __vt__9clCGameKP; no user known. */
 void *lbl_80491200[6] = {
@@ -43,4 +42,3 @@ void *g_mapEffectFAModels[3] = {
     0
 };
 
-#pragma force_active reset

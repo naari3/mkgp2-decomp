@@ -4697,7 +4697,6 @@ float lbl_8040DE74[2][4] = {
     {65535.0f, 65535.0f, 65535.0f, 65535.0f},
 };
 #pragma push
-#pragma force_active on
 
 /* element type read off the values (all floats), not from code */
 float TaMode_GetDemoCameraBookend_data_8040DE94[204] = {
@@ -4730,7 +4729,6 @@ float TaMode_GetDemoCameraBookend_data_8040DE94[204] = {
 };
 #pragma pop
 
-#pragma force_active reset
 /* Race context unit, .text 0x8009BAC4..0x8009DD64: race/rank/kart-slot
  * accessors, course table getters, SetCourseParams, the player-data
  * wrappers, the cold reset, the RaceContext class (ctor / dtor / singleton)
@@ -5278,7 +5276,6 @@ extern char lbl_806D46CC[];
 extern char lbl_806D46D4[];
 extern char lbl_806D46DC[];
 extern const unsigned int SetCourseParams_rodata_80320604[6];
-#pragma force_active on
 void *DebugOverlay_GetDaytimeLabel_data_8040E1C4[163] = {
     (void *)&lbl_806D46CC,
     (void *)&lbl_806D46D4,
@@ -5444,7 +5441,6 @@ void *DebugOverlay_GetDaytimeLabel_data_8040E1C4[163] = {
     (void *)0x3E,
     (void *)0x3F
 };
-#pragma force_active reset
 /* Race/course data accessors (0x8009BEF4..0x8009CBFC): display buffers,
  * race result ranking, the per-course data table (SetCourseParams_data_8040B90C, indexed
  * [cup][longRound], with per-reverse and per-variant sub-arrays), kart
@@ -6272,7 +6268,6 @@ extern unsigned char NameCheck_ScanBannedWords(unsigned short *);
 
 
 /* --- .rodata 0x80318270..0x8031B7C0 (tools/data2c.py) --- */
-#pragma force_active on
 /* element type read off the values (all floats), not from code */
 const float NameCheck_CardName_rodata_80318270[255] = {
     1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
@@ -6878,7 +6873,6 @@ const char lbl_8031B770[] = "mametch_take.dat";
 const char lbl_8031B784[] = "mametch_win.dat";
 const char lbl_8031B794[] = "mametch_loses.dat";
 const char lbl_8031B7A8[] = "mametch_hit_thunder.dat";
-#pragma force_active reset
 /* --- .rodata 0x8031B7C0..0x8032061C (moved from RaceData_8009BEF4) --- */
 extern const unsigned short lbl_806D3624[];
 extern const unsigned short lbl_806D362C[];
@@ -7411,7 +7405,6 @@ extern const unsigned short lbl_806D469C[];
 extern const unsigned short lbl_806D46A4[];
 extern const unsigned short lbl_806D46AC[];
 extern const unsigned short lbl_806D46B4[];
-#pragma force_active on
 const char lbl_8031B7C0[] = "MARIO    ";
 const char lbl_8031B7CC[] = "mario_hyouji.dat";
 const char lbl_8031B7E0[] = "mario_bone_a.dat";
@@ -9423,9 +9416,7 @@ static const char *const sBannedWords[1067] = {
     (const char *)NameCheck_CardName_rodata_8031F54C
 };
 const unsigned int SetCourseParams_rodata_80320604[6] = { TEXT_WORD('M', 'I', 'D', 'N'), TEXT_WORD('I', 'G', 'H', 'T'), 0x00000000, TEXT_WORD('F', 'R', 'E', 'E'), TEXT_WORD(' ', 'R', 'U', 'N'), 0x00000000 };
-#pragma force_active reset
 /* --- .rodata 0x8032061C..0x80320960: card-name conversion tables and messages --- */
-#pragma force_active on
 static const NameCode sLower[26] = { 0x8281, 0x8282, 0x8283, 0x8284, 0x8285, 0x8286, 0x8287, 0x8288, 0x8289, 0x828A, 0x828B, 0x828C, 0x828D, 0x828E, 0x828F, 0x8290, 0x8291, 0x8292, 0x8293, 0x8294, 0x8295, 0x8296, 0x8297, 0x8298, 0x8299, 0x829A };
 static const NameCode sUpper[26] = { 0x8260, 0x8261, 0x8262, 0x8263, 0x8264, 0x8265, 0x8266, 0x8267, 0x8268, 0x8269, 0x826A, 0x826B, 0x826C, 0x826D, 0x826E, 0x826F, 0x8270, 0x8271, 0x8272, 0x8273, 0x8274, 0x8275, 0x8276, 0x8277, 0x8278, 0x8279 };
 static const NameCode sKatakana[82] = { 0x8340, 0x8341, 0x8342, 0x8343, 0x8344, 0x8345, 0x8346, 0x8347, 0x8348, 0x8349, 0x834A, 0x834B, 0x834C, 0x834D, 0x834E, 0x834F, 0x8350, 0x8351, 0x8352, 0x8353, 0x8354, 0x8355, 0x8356, 0x8357, 0x8358, 0x8359, 0x835A, 0x835B, 0x835C, 0x835D, 0x835E, 0x835F, 0x8360, 0x8361, 0x8362, 0x8363, 0x8364, 0x8365, 0x8366, 0x8367, 0x8368, 0x8369, 0x836A, 0x836B, 0x836C, 0x836D, 0x836E, 0x836F, 0x8370, 0x8371, 0x8372, 0x8373, 0x8374, 0x8375, 0x8376, 0x8377, 0x8378, 0x8379, 0x837A, 0x837B, 0x837C, 0x837D, 0x837E, 0x8380, 0x8381, 0x8382, 0x8383, 0x8384, 0x8385, 0x8386, 0x8387, 0x8388, 0x8389, 0x838A, 0x838B, 0x838C, 0x838D, 0x838E, 0x838F, 0x8392, 0x8393, 0x0000 };
@@ -9444,7 +9435,6 @@ static const NameCharacterSets sCharacterSets[10] = {
     { sUpper, 26, sSymbols, 24 },
     { sLower, 26, sSymbols, 24 },
 };
-#pragma force_active reset
 
 
 

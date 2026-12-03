@@ -1,7 +1,5 @@
 /* --- owned .data 0x804220C8..0x80422188 (tools/own_data.py) --- */
-#pragma force_active on
 char lbl_804220C8[3][64] = { 105, 116, 101, 109, 95, 98, 97, 110, 97, 110, 97, 95, 121, 117, 114, 97, 51, 95, 106, 111, 105, 110, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 105, 116, 101, 109, 95, 98, 97, 110, 97, 110, 97, 95, 121, 117, 114, 97, 50, 95, 106, 111, 105, 110, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 105, 116, 101, 109, 95, 98, 97, 110, 97, 110, 97, 95, 121, 117, 114, 97, 49, 95, 106, 111, 105, 110, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-#pragma force_active reset
 #include "game/types/GabyouTripleWork.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -320,7 +318,7 @@ void fn_80119AB4(ItemObject *self, GabyouTripleWork *sub)
 }
 
 
-void fn_80119D44(ItemObject *self)
+void Item_Tick_BananaTrain(ItemObject *self)
 {
     GabyouTripleWork *sub = (GabyouTripleWork *)self->work;
     int i;

@@ -26,7 +26,6 @@ typedef struct ItemObject_Tick_DispatchcTo15_data_80420BC8_Row {
     float f_0C;
 } ItemObject_Tick_DispatchcTo15_data_80420BC8_Row;
 
-#pragma force_active on
 
 /* decl: unsigned char */
 void *ShellPile_data_8041EEC0[431] = {
@@ -1740,4 +1739,3 @@ ScaleCurve ItemObject_Tick_Kind29_LightAttachment_data_80420ED8[1] = {
     { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.0f }, { 1.0f, 0.69324f, 1.3203f, 0.6579f, 1.0f }, { 1.0f, 0.985f, 0.8814f, 1.19209f, 1.0f }, { 80.0f, 97.0f, 108.0f, 115.0f, 120.0f } }
 };
 
-#pragma force_active reset

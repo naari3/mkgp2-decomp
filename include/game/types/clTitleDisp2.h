@@ -67,8 +67,8 @@ struct clTitleDisp2 : clCDispInterface {
     int count;
     int state;
     int title;
-    int field78;
-    int field7C;
+    int titleParam;
+    int titleName;
     VHolder<clFloatCounter> slide;
     VHolder<clFloatCounter> scale;
     char name[0x200];

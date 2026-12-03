@@ -907,8 +907,6 @@ Mtx44_GetTranslation_RowMajor(&item->position, item->renderMatrix);
 }
 
 /* ==== game/ItemCharacterRender.c (0x800da740) ==== */
-#pragma cats off
-#pragma warn_notinlined off
 typedef struct KartDriverCharacterView {
 char pad0[0x1F8];
 unsigned int characterId;

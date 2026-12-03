@@ -5,7 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const char lbl_803F0A40[] = "clRsInfomation : _dt.\n";
 const char lbl_803F0A58[] = "clRsInfomation : _ct.\n";
@@ -22,4 +21,3 @@ const float ItemBanner_rodata_803F0A90[4][2] = {
     { 86.0f, 4.0f }
 };
 
-#pragma force_active reset

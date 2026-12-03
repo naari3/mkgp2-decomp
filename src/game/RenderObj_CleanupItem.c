@@ -39,8 +39,8 @@ typedef struct ItemKart {
 void ISESlot_Deactivate(void *slot);
 void ISESlot_StopEffect(void *slot, int a, int b);
 void ItemEffectState_Init(void *state, int id);
-void fn_80173B68(void *p, int v);
-void fn_80173BE8(void *p);
+void HomingMarker_SetTarget(void *p, int v);
+void HomingMarker_Stop(void *p);
 
 static inline void ClearCurrentItem(ItemKart *kart)
 {
@@ -57,19 +57,19 @@ static inline void ClearCurrentItem(ItemKart *kart)
         ItemEffectState_Init(kart->effectState, -1);
     }
     kart->showAccessory = 0;
-    fn_80173B68(kart->accessory, 0);
-    fn_80173BE8(kart->accessory);
+    HomingMarker_SetTarget(kart->accessory, 0);
+    HomingMarker_Stop(kart->accessory);
     if (kart->helper35C != 0) {
         kart->helper35C->active = 0;
     }
     if (kart->helper360 != 0) {
         kart->helper360->active = 0;
     }
-    fn_80173BE8(kart->accessory);
+    HomingMarker_Stop(kart->accessory);
 }
 
 extern const float lbl_806D25B4;
-unsigned char fn_80173BD0(void *p);
+unsigned char HomingMarker_IsLockedOn(void *p);
 ItemKart **ItemEffectMgr_GetPickedSlot(void *state);
 void ISESlot_TickIfActiveNotBattle6(void *slot, ItemKart *target, ItemKart *kart);
 void fn_801B3CE0(void *a, void *b);
@@ -82,7 +82,7 @@ int RenderObj_CleanupItem(ItemKart *kart, void *arg)
     }
     if (kart->stunTime >= lbl_806D25B4) {
         if (kart->iseActive == 1) {
-            if (kart->itemKind == 6 && fn_80173BD0(kart->accessory) && kart->effectState != 0 &&
+            if (kart->itemKind == 6 && HomingMarker_IsLockedOn(kart->accessory) && kart->effectState != 0 &&
                 ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
                 ISESlot_TickIfActiveNotBattle6(kart->iseSlots[kart->currentISESlot],
                                                *ItemEffectMgr_GetPickedSlot(kart->effectState), kart);

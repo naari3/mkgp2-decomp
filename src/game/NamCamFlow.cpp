@@ -12,7 +12,6 @@
 
 /* Vertex texture coordinates and positions of the photo quad (written by
  * NamCamImage_Draw), and the photo position and scale. */
-#pragma explicit_zero_data on
 /* FAKEMATCH: nine zero words at 0x804E529C, the size of this unit's three
  * weak counter tables (clCounterInterface, clFloatCounter, clIntCounter;
  * 3 words each). The original mwld zero-filled dropped weak tables in place
@@ -23,7 +22,6 @@ static unsigned int NamCamFlow_droppedWeakTables[9] = {0};
 #pragma force_active reset
 short g_namCamTexCoords[16] = {0};
 short g_namCamQuadPos[8] = {0};
-#pragma explicit_zero_data reset
 short g_namCamPhotoPosX = 305;
 short g_namCamPhotoPosY = 140;
 float g_namCamFrameScale = 1.0f;

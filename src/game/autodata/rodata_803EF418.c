@@ -299,7 +299,6 @@ typedef struct lbl_803EFEA0_Pool {
     int i_408[70];
 } lbl_803EFEA0_Pool;
 
-#pragma force_active on
 
 const char lbl_803EF418[] = "clYTaskInterface";
 const char lbl_803EF42C[] = "clMnTaskInterface";
@@ -322,4 +321,3 @@ const sdata_806D0728_rodata_803EF440_Pool sdata_806D0728_rodata_803EF440 = {
     "exception"
 };
 
-#pragma force_active reset

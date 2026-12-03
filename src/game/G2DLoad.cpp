@@ -87,7 +87,6 @@ extern "C" PaletteEntry801F *TEXGetPaletteEntry(void *, unsigned int);
 
 /* ---- GX vertex descriptor and attribute format tables (0x803BEDC0) ---- */
 struct DrawFormatS56 { unsigned int words[4]; };
-#pragma force_active on
 extern "C" const unsigned int lbl_803BEDC0[8] = {9, 1, 11, 1, 255, 1, 0, 0};
 static const unsigned int colorFlatS56[16] = {9, 0, 4, 0, 11, 1, 5, 0, 255, 1, 4, 0, 0, 0, 0, 0};
 static const unsigned int colorDepthS56[16] = {9, 1, 4, 0, 11, 1, 5, 0, 255, 1, 4, 0, 0, 0, 0, 0};
@@ -115,7 +114,6 @@ static const DrawFormatS56 mixDepthS56[8] = {
     {{13, 1, 4, 0}},
     {{255, 1, 4, 0}}
 };
-#pragma force_active reset
 
 /* ---- the draw nodes ---- */
 namespace nsG2DLoad {

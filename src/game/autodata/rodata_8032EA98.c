@@ -5,8 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const char lbl_8032EA98[] = "item_null_joint_joint";
 
-#pragma force_active reset

@@ -191,7 +191,6 @@ typedef struct data_803FDF28_rodata_80311280_Pool {
     char s_000[12];
 } data_803FDF28_rodata_80311280_Pool;
 
-#pragma force_active on
 
 const char lbl_8030E588[] = "scene_data";
 /* 8-aligned in the original: probably the first object of a TU */
@@ -576,4 +575,3 @@ const MonitorTest_Page_rodata_80310C90_Pool MonitorTest_Page_rodata_80310C90 = {
     "CARD R/W              OFF"
 };
 
-#pragma force_active reset

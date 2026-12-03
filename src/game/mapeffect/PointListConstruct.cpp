@@ -1,8 +1,6 @@
 /* --- owned .rodata 0x8036D540..0x8036D588 (tools/own_data.py) --- */
-#pragma force_active on
 extern "C" const char lbl_8036D540[] = " ****** clItemboxCheck : area %d\n";
 extern "C" const char lbl_8036D564[] = " ****** clItemboxCheck : %f %f %f \n";
-#pragma force_active reset
 extern "C" struct Vec { float x, y, z;
     Vec &operator=(const Vec &v) { x=v.x; y=v.y; z=v.z; return *this; }
     void Set(float a, float b, float c) { x=a; y=b; z=c; }

@@ -150,9 +150,7 @@ typedef struct sdata_806D09E8_rodata_803F1284_Pool {
     char s_128[12];
 } sdata_806D09E8_rodata_803F1284_Pool;
 
-#pragma force_active on
 
 const char lbl_803F13B8[] = "\nacLib Ver.0.76 Build:Feb  6 2007 22:36:18\n";
 const char lbl_803F13E4[] = "acLibUpdateMedia - Reset request has come.[Error %d]\n";
 
-#pragma force_active reset

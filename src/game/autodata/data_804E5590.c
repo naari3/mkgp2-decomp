@@ -34,7 +34,6 @@ extern char lbl_806D00B8[];
 /* layout as declared in src/game/CardCharLookup.c */
 #include "game/types/CardCharEntry.h"
 
-#pragma force_active on
 CardCharEntry g_glyphTable[739] = {
     { 0, 0x20, 7885, 9189, 10497 },
     { 1, 0x824F, 7887, 9191, 10499 },
@@ -777,4 +776,3 @@ CardCharEntry g_glyphTable[739] = {
     { 0x2E2, 0x40, 8351, 9655, 10577 }
 };
 
-#pragma force_active reset

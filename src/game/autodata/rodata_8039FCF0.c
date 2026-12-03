@@ -8,9 +8,7 @@
 /* layout as declared in src/game/FlowPanel_SetPos.cpp */
 #include "game/types/FKPosition.h"
 
-#pragma force_active on
 
 const char lbl_8039FCF0[] = "clButtonLamp _dt\n";
 const char lbl_8039FD04[] = "clButtonLamp _ct\n";
 
-#pragma force_active reset

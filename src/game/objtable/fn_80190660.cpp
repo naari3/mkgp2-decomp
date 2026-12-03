@@ -1,5 +1,5 @@
 extern "C" {
-void fn_80123B48(void *item, int flag);
+void ZoneList_dtor(void *item, int flag);
 void MemoryManager_Free(void *p);
 }
 
@@ -10,7 +10,7 @@ struct Table {
         if (count > 0) {
             for (int i = 0; i < count; i++) {
                 if (items[i] != 0) {
-                    fn_80123B48(items[i], 1);
+                    ZoneList_dtor(items[i], 1);
                     items[i] = 0;
                 }
             }

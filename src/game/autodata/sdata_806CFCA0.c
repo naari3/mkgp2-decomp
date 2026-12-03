@@ -54,7 +54,6 @@ extern char data_80491988_data_80495ED0[];
 extern char data_80491988_data_80495EF8[];
 extern char lbl_806D94C0[];
 
-#pragma force_active on
 
 unsigned char g_soundSystemVolume = 0x80;
 unsigned char g_soundGameVolume = 0x80;
@@ -65,4 +64,3 @@ unsigned char g_clStreamAttractVolume = 0x80;
 unsigned char g_clStreamBus0Volume = 0x80;
 unsigned char g_clStreamBus1Volume = 0x80;
 
-#pragma force_active reset

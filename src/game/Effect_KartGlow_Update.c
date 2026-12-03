@@ -14,7 +14,6 @@ extern void Mtx44_TransformVec3(Vec *out, float m[4][4], const Vec *in);
 
 /* Only referenced through a hard-coded address in HeartCompoundItem.c, so
  * keep the linker from dead-stripping it. */
-#pragma force_active on
 void Effect_KartGlow_Update(DrawEffect *self)
 {
     float m[4][4];
@@ -65,4 +64,3 @@ void Effect_KartGlow_Update(DrawEffect *self)
     DrawEffect_TickTimer(&self->timers[2]);
     DrawEffect_TickTimer(&self->timers[3]);
 }
-#pragma force_active reset

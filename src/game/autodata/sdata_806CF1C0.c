@@ -191,7 +191,6 @@ extern char lbl_806D7318[];
 extern char lbl_806D7378[];
 extern char lbl_806D74C0[];
 
-#pragma force_active on
 
 /* pointers mixed with values */
 void *rodata_80324B10_data_806CF1C0[2] = {
@@ -240,4 +239,3 @@ void *DetermineTitle_data_806CF224[1] = {
     (void *)TitleCheck_AlwaysFalse
 };
 
-#pragma force_active reset

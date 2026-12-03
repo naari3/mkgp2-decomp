@@ -1,7 +1,6 @@
 /* --- owned .data 0x803F7798..0x803F984C (tools/own_data.py) --- */
 #include "game/types/hsd_desc.h"
 extern BuiltinImageDesc KartItem_FlushRender_data_803F7780;
-#pragma force_active on
 /* The flash material: a 128x128 CMPR image and its HSD descriptors. */
 BuiltinTObjDesc KartItem_FlushRender_data_803F7798 = {
     0, 0, 0, 4,
@@ -535,7 +534,6 @@ BuiltinMaterial KartItem_FlushRender_data_803F9820 = {
 BuiltinMObjDesc KartItem_DispatchEffectRenderByState_data_803F9834 = {
     0, 0x4000200D, 0, &KartItem_FlushRender_data_803F9820, 0, 0
 };
-#pragma force_active reset
 /*
  * KartItem render-callback scheduling, 0x80056388..0x800566D4.
  */

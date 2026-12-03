@@ -16,9 +16,10 @@ struct RivalPathEntry {
     RivalRender *kart;
 };
 struct RivalPath;
-struct RivalOther {
+/* The face mark (FaceEffect.cpp), seen whole. */
+struct clFaceEffect {
     char opaque[0x60];
-    RivalOther(RivalRender *, int);
+    clFaceEffect(RivalRender *, int);
 };
 struct clMrrFace {
     virtual ~clMrrFace();
@@ -28,8 +29,9 @@ struct clMrrFace {
     float x, y, scale;
     unsigned char flip;
     int resource, alias, variant, texture;
-    VObject *field30, *field34, *field38;
-    VObject *other;
+    VObject *field30, *field34;
+    VObject *item;  /* clMrrItem */
+    VObject *mark;  /* clFaceEffect */
     clMrrFace(RivalRender *, int);
 };
 struct RivalPosition { float x, y, z; };
@@ -67,8 +69,8 @@ extern const float lbl_806DBE94;
 inline clMrrFace::clMrrFace(RivalRender *render_, int layer_) :
     render(render_), layer(layer_), active(0),
     x(lbl_806DBE64), y(lbl_806DBE64), scale(lbl_806DBE94),
-    field30(0), field34(0), field38(0) {
-    other = (VObject *)new RivalOther(render_, layer_);
+    field30(0), field34(0), item(0) {
+    mark = (VObject *)new clFaceEffect(render_, layer_);
     variant = render_->slot;
     if (g_gameMode == 0) {
         if (!FaceEffect_GetRes(&alias, &resource, &texture, variant, render_->character, 0)) {

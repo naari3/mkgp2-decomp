@@ -41,7 +41,6 @@ typedef struct lbl_806D762C_Pool {
     char s_000[8];
 } lbl_806D762C_Pool;
 
-#pragma force_active on
 const int lbl_806D6E40 = 0;
 const float lbl_806D6E44 = 0.016666668f;
 const float lbl_806D6E48[2] = {
@@ -164,4 +163,3 @@ const char lbl_806D7030[] = "jobj";
 const float lbl_806D7038 = 4.0f;
 const float lbl_806D703C = 0.06981111f;
 
-#pragma force_active reset

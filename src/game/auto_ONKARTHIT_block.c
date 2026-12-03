@@ -3653,8 +3653,6 @@ static inline void CmuRotateByAxis(CmuMtx *a, CmuMtx *b, float *t, const float *
  * member functions (guard update, item hit, matrix copy and operator*),
  * which yields the same temporaries. */
 #pragma push
-#pragma inline_max_size(100000)
-#pragma inline_max_total_size(100000)
 #pragma always_inline on
 static inline void CmuMainBody(CarObjMainView *self, void *arg) {
     int id;

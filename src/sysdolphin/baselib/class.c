@@ -63,7 +63,6 @@ void OSReport_PrintSpaces(s32 count)
 
 #ifdef MUST_MATCH
 #pragma push
-#pragma force_active on
 static char unused1[] = "entry %d <null>\n";
 static char unused2[] = "entry %d - %d <null>\n";
 static char unused3[] = "entry %d(%d)";
@@ -410,7 +409,6 @@ HSD_ClassInfo* hsdSearchClassInfo(const char* class_name)
 
 #ifdef MUST_MATCH
 #pragma push
-#pragma force_active on
 static char unused5[] = "info_hash";
 #pragma pop
 #endif

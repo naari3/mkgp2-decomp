@@ -239,7 +239,6 @@ extern char lbl_806DA6A0[];
 /* layout as declared in src/game/anon_8020314C_nm2.cpp */
 #include "game/types/MsgPopupState.h"
 
-#pragma force_active on
 
 /* decl: KartEntry * */
 void *clFlowKart_SetupTextLayout_data_806CFED0[2] = {
@@ -247,4 +246,3 @@ void *clFlowKart_SetupTextLayout_data_806CFED0[2] = {
     (void *)&clFlowKart_SetupTextLayout_rodata_8039F8E0
 };
 
-#pragma force_active reset

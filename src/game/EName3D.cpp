@@ -49,10 +49,7 @@ struct KartRender {
 
 #include "game/types/PcbSlot.h"
 
-struct TexMgr {
-    char pad[0x230];
-    TexMgr();
-};
+#include "game/types/TextManager.h"
 
 extern const char lbl_806DB680[8];
 extern const char lbl_806DB688[8];
@@ -84,7 +81,7 @@ public:
     float scale;
     int prio;
     int big;
-    TexMgr *tex;
+    TextManager *tex;
     void *list;
 
     clEName3D(KartRender *k, int p);
@@ -100,7 +97,7 @@ clEName3D::clEName3D(KartRender *k, int p) {
     scale = 1.0f;
     prio = p;
     big = 0;
-    tex = new TexMgr();
+    tex = new TextManager();
     list = TextRenderer_GetInstance();
     int chara = k->chara;
     const char *name;
@@ -136,8 +133,10 @@ clEName3D::clEName3D(KartRender *k, int p) {
 }
 
 clEName3D::~clEName3D() {
+    /* FAKEMATCH: frees without running ~TextManager (the target calls
+     * no destructor here). */
     if (tex) {
-        delete tex;
+        operator delete(tex);
     }
     fn_801F8E54();
 }

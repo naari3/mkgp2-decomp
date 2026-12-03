@@ -3,8 +3,8 @@
 
 #include "game/PlayerDataProgressPrivate.h"
 
-/* The same table records as PlayerUnlockTablesPendingPrivate.h, without its
- * opaque declaration of lbl_8039C718: this TU owns the actual constant pool. */
+/* The unlock table records; lbl_8039C718 is not declared here because this
+ * TU owns the actual constant pool. */
 #include "game/types/UnlockRemap.h"
 #include "game/types/UnlockGrant.h"
 typedef struct UnlockCategory { const int *ids; int count; } UnlockCategory;

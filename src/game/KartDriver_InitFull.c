@@ -5,7 +5,6 @@
 /* The unit's .rodata (0x802E9F80..0x802EAF00), still as objects cut by value
  * (tools/data2c.py). The functions reach them through the unit's .rodata
  * anchor. */
-#pragma force_active on
 /* element type read off the values (all floats), not from code */
 extern const float KartDriver_rodata_802E9F80[255] = {
     1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
@@ -167,7 +166,6 @@ static const char sPeachPonytailModel[16] = "peach_pony.dat";
 /* [32]: four more zero bytes end the unit's .rodata (0x802EAEFC); kept here so the
  * section keeps its size */
 static const char lbl_802EAEE0[32] = "chara_koopa_fire_null_joint";
-#pragma force_active reset
 
 extern const char lbl_802EA37C[];
 extern const char lbl_802EA390[];
@@ -268,7 +266,6 @@ extern const char lbl_802EAC00[];
 extern const char lbl_802EAC18[];
 extern const char lbl_802EAC30[];
 extern const char lbl_802EAC48[];
-#pragma force_active on
 static unsigned char KartDriver_InitFull_data_803F5928[120] = { 0x3D, 0x32, 0x4E, 0x3E, 0x6D, 0x3F, 0x33, 0x6C, 0x52, 0x50, 0x39, 0x40, 0x3A, 0x2B, 0x5D, 0x5C, 0x5B, 0x2D, 0x2C, 0x46, 0x4A, 0x08, 0x71, 0x72, 0x69, 0x5A, 0x2E, 0x2F, 0x30, 0x31, 0x74, 0x54, 0x6E, 0x73, 0x29, 0x59, 0x17, 0x1A, 0x1C, 0x1B, 0x19, 0x1D, 0x22, 0x23, 0x55, 0x5E, 0x3C, 0x24, 0x5F, 0x60, 0x02, 0x01, 0x44, 0x43, 0x26, 0x25, 0x4D, 0x15, 0x78, 0x0A, 0x56, 0x0C, 0x42, 0x1F, 0x41, 0x12, 0x6F, 0x14, 0x3B, 0x1E, 0x75, 0x0B, 0x51, 0x0D, 0x4C, 0x20, 0x38, 0x09, 0x77, 0x11, 0x7A, 0x16, 0x47, 0x03, 0x58, 0x18, 0x48, 0x10, 0x37, 0x06, 0x34, 0x13, 0x2A, 0x0E, 0x76, 0x04, 0x05, 0x61, 0x27, 0x6B, 0x28, 0x6A, 0x07, 0x79, 0x0F, 0x21, 0x4F, 0x53, 0x65, 0x4B, 0x57, 0x45, 0x70, 0x67, 0x66, 0x62, 0x68, 0x63, 0x00, 0x00 };
 static char *mario_shadow_dat[13] = {
     (char *)&lbl_802EA37C,
@@ -429,7 +426,6 @@ static void *lbl_803F5B9C[22] = {
     0,
     0
 };
-#pragma force_active reset
 
 /* ==== game/RenderObj_UseItem.c (0x8003f77c) ==== */
 #include "game/ItemClassTable.h"
@@ -755,8 +751,8 @@ unsigned char ISESlot_IsActive(void *slot);
 void ISESlot_Init(void *slot, EquipKart *kart, int a, int b, int item);
 void ItemEffectState_Init(void *state, int id);
 void JObj_SetExpressionByIndex(EquipKart *kart, int index);
-void fn_80173B68(void *p, int v);
-void fn_80173BE8(void *p);
+void HomingMarker_SetTarget(void *p, int v);
+void HomingMarker_Stop(void *p);
 void SetAnimState_p1(EquipKart *self, int anim_id, int unk_zero, int trigger_flag,
 float f1, float f2, float f3, float f4);
 static inline int GetItemKind(int id) {
@@ -795,15 +791,15 @@ if (kart->effectState != 0) {
 ItemEffectState_Init(kart->effectState, -1);
 }
 kart->showAccessory = 0;
-fn_80173B68(kart->accessory, 0);
-fn_80173BE8(kart->accessory);
+HomingMarker_SetTarget(kart->accessory, 0);
+HomingMarker_Stop(kart->accessory);
 if (kart->helper35C != 0) {
 kart->helper35C->active = 0;
 }
 if (kart->helper360 != 0) {
 kart->helper360->active = 0;
 }
-fn_80173BE8(kart->accessory);
+HomingMarker_Stop(kart->accessory);
 }
 for (slot = 0; slot < 10; slot++) {
 if (!ISESlot_IsActive(kart->iseSlots[slot])) {
@@ -925,8 +921,8 @@ CancelFlag *helper360;
 } CancelKart;
 void ISESlot_Deactivate(void *slot);
 void ItemEffectState_Init(void *state, int id);
-void fn_80173B68(void *p, int v);
-void fn_80173BE8(void *p);
+void HomingMarker_SetTarget(void *p, int v);
+void HomingMarker_Stop(void *p);
 void SetAnimState_p2(CancelKart *self, int anim_id, int unk_zero, int trigger_flag,
 float f1, float f2, float f3, float f4);
 static inline void CancelCurrentItem(CancelKart *kart) {
@@ -945,15 +941,15 @@ if (kart->effectState != 0) {
 ItemEffectState_Init(kart->effectState, -1);
 }
 kart->showAccessory = 0;
-fn_80173B68(kart->accessory, 0);
-fn_80173BE8(kart->accessory);
+HomingMarker_SetTarget(kart->accessory, 0);
+HomingMarker_Stop(kart->accessory);
 if (kart->helper35C != 0) {
 kart->helper35C->active = 0;
 }
 if (kart->helper360 != 0) {
 kart->helper360->active = 0;
 }
-fn_80173BE8(kart->accessory);
+HomingMarker_Stop(kart->accessory);
 }
 SetAnimState_p2(kart, -1, 0, 1, lbl_806D2570, lbl_806D2570, lbl_806D25B8, lbl_806D256C);
 kart->hitDir = 0;
@@ -1065,8 +1061,8 @@ extern float lbl_806CF074;
 extern float lbl_806CF078;
 void ISESlot_Deactivate(void *slot);
 void ItemEffectState_Init(void *state, int id);
-void fn_80173B68(void *p, int v);
-void fn_80173BE8(void *p);
+void HomingMarker_SetTarget(void *p, int v);
+void HomingMarker_Stop(void *p);
 CharacterEntry_p4 *GetCharacterDataEntry_p4(int id);
 void JObj_Hide_p4(void *character, void *joint, unsigned int flags);
 void JObj_Show_p4(void *character, void *joint, unsigned int flags);
@@ -1088,15 +1084,15 @@ if (kart->effectState != 0) {
 ItemEffectState_Init(kart->effectState, -1);
 }
 kart->showAccessory = 0;
-fn_80173B68(kart->accessory, 0);
-fn_80173BE8(kart->accessory);
+HomingMarker_SetTarget(kart->accessory, 0);
+HomingMarker_Stop(kart->accessory);
 if (kart->helper35C != 0) {
 kart->helper35C->active = 0;
 }
 if (kart->helper360 != 0) {
 kart->helper360->active = 0;
 }
-fn_80173BE8(kart->accessory);
+HomingMarker_Stop(kart->accessory);
 kart->currentState = 0x2B;
 kart->stunTime = lbl_806D2540;
 kart->dt = lbl_806D2570;
@@ -1126,15 +1122,15 @@ if (kart->effectState != 0) {
 ItemEffectState_Init(kart->effectState, -1);
 }
 kart->showAccessory = 0;
-fn_80173B68(kart->accessory, 0);
-fn_80173BE8(kart->accessory);
+HomingMarker_SetTarget(kart->accessory, 0);
+HomingMarker_Stop(kart->accessory);
 if (kart->helper35C != 0) {
 kart->helper35C->active = 0;
 }
 if (kart->helper360 != 0) {
 kart->helper360->active = 0;
 }
-fn_80173BE8(kart->accessory);
+HomingMarker_Stop(kart->accessory);
 kart->currentState = 0x2A;
 kart->flag204 = 0;
 kart->stunTime = lbl_806D2540;
@@ -4123,9 +4119,9 @@ void KartTireFX_AddSpinBoth(void *, float);
 void KartDriver_SetEulerY_4Joints_LastMirrored_p27(RenderItemState *, float);
 void ItemEffectMgr_TickPickLowestTimer(void *);
 int *ItemEffectMgr_GetPickedSlot(void *);
-void fn_80173B68(void *, int);
-void fn_80173C34(void *);
-void fn_80173BE8(void *);
+void HomingMarker_SetTarget(void *, int);
+void HomingMarker_Start(void *);
+void HomingMarker_Stop(void *);
 void RenderObj_CleanupItem(RenderItemState *, int);
 void ItemHandler_Star(RenderItemState *, int);
 void ItemHandler_Shell(RenderItemState *);
@@ -4379,16 +4375,16 @@ else if (obj->item == 0x6E) itemType = 6;
 if (obj->itemEffects) ItemEffectMgr_TickPickLowestTimer(obj->itemEffects);
 if (obj->item >= 0 && itemType == 6 && obj->itemEffects) {
 if (!ItemEffectMgr_GetPickedSlot(obj->itemEffects)) {
-fn_80173B68(obj->itemDisplay, 0);
-fn_80173C34(obj->itemDisplay);
+HomingMarker_SetTarget(obj->itemDisplay, 0);
+HomingMarker_Start(obj->itemDisplay);
 } else if (ItemEffectMgr_GetPickedSlot(obj->itemEffects)[3] <= 1) {
 int id = ItemEffectMgr_GetPickedSlot(obj->itemEffects)[0];
 if ((unsigned int)id == 0xFFFFFFFFU) {
-fn_80173B68(obj->itemDisplay, 0);
-fn_80173BE8(obj->itemDisplay);
+HomingMarker_SetTarget(obj->itemDisplay, 0);
+HomingMarker_Stop(obj->itemDisplay);
 } else {
-fn_80173B68(obj->itemDisplay, id);
-fn_80173C34(obj->itemDisplay);
+HomingMarker_SetTarget(obj->itemDisplay, id);
+HomingMarker_Start(obj->itemDisplay);
 }
 }
 }

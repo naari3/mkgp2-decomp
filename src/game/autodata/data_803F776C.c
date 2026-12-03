@@ -34,7 +34,6 @@ extern char data_803F7690_data_806CEE38[];
 extern char data_803F7690_data_806CEE40[];
 extern char data_803F7690_data_806CEE48[];
 
-#pragma force_active on
 
 /* 0x14 zero bytes behind clDamage's __vt__9clCGameKP (CarBodyDamage.cpp). */
 unsigned int lbl_803F776C[5] = {
@@ -44,4 +43,3 @@ BuiltinImageDesc KartItem_FlushRender_data_803F7780 = {
     data_803F7690_data_803F7820, 128, 128, 0xE, 0, 0.0f, 0.0f
 };
 
-#pragma force_active reset

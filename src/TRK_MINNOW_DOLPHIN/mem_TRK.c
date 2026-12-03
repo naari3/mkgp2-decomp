@@ -11,7 +11,6 @@ DECL_SECT(".init") void* TRK_memset(void* dst, int val, size_t n);
  * @note Address: 0x800BDDF0
  * @note Size: 0xB8
  */
-#pragma dont_inline on
 void TRK_fill_mem(void* dst, int val, size_t n)
 {
 	u32 v = (u8)val;
@@ -65,6 +64,5 @@ void TRK_fill_mem(void* dst, int val, size_t n)
 
 	return;
 }
-#pragma dont_inline reset
 
 /* TRK_memcpy and TRK_memset live in .init (init/memcpy_bytewise.c, init/memset_returning_dst.c) */

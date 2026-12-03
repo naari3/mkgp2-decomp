@@ -13,7 +13,6 @@ typedef struct SpriteHandlePool_rodata_803325D0_Pool {
     char s_098[16];
 } SpriteHandlePool_rodata_803325D0_Pool;
 
-#pragma force_active on
 
 /* decl: SpriteUVTable */
 const SpriteHandlePool_rodata_803325D0_Pool SpriteHandlePool_rodata_803325D0 = {
@@ -22,4 +21,3 @@ const SpriteHandlePool_rodata_803325D0_Pool SpriteHandlePool_rodata_803325D0 = {
     "File = %4d : %s"
 };
 
-#pragma force_active reset

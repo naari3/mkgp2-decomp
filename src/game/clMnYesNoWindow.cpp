@@ -1,3 +1,5 @@
+/* TextManager's out-of-line constructor (fn_80149214) is not emitted here. */
+#define TEXTMANAGER_EXTERN_CTOR
 /* Its tables leave Finish/Update/Draw pure (null slots). */
 #define CLYTASK_EMIT_VTABLES
 #include "game/types/clMnYesNo.h"

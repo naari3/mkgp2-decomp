@@ -46,7 +46,6 @@ extern char lbl_806D2EA8[];
 /* layout as declared in src/game/TransitionEffect.cpp */
 #include "game/types/TransitionTextureVertex.h"
 
-#pragma force_active on
 
 /* decl: BootIP / PcbIpEntry */
 const char *g_pcbIpTable[8] = {
@@ -96,4 +95,3 @@ float KartTireFX_Ctor_data_803FE018[14] = {
     1.0f, 1.0f, 1.0f, 1.0f, 0.75f, 0.0f
 };
 
-#pragma force_active reset

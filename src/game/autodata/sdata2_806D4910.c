@@ -185,7 +185,6 @@ typedef struct lbl_806D4DB0_Pool {
     char s_000[8];
 } lbl_806D4DB0_Pool;
 
-#pragma force_active on
 
 const char lbl_806D4910[] = "Rookie";
 const char lbl_806D4918[] = "Driver";
@@ -510,4 +509,3 @@ const char lbl_806D4F1C[] = "Yokome";
 const char lbl_806D4F24[] = "result";
 const char lbl_806D4F2C[] = "Ending";
 
-#pragma force_active reset

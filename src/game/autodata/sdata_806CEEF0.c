@@ -94,7 +94,6 @@ extern char lbl_806D2C8C[];
 extern char lbl_806D2C90[];
 extern char lbl_806D2C94[];
 
-#pragma force_active on
 
 unsigned int PlayCamera_Init_data_806CEEF0[2] = {
     0x42, 0x0
@@ -102,4 +101,3 @@ unsigned int PlayCamera_Init_data_806CEEF0[2] = {
 int lbl_806CEEF8 = 6;
 int lbl_806CEEFC = -1;
 
-#pragma force_active reset

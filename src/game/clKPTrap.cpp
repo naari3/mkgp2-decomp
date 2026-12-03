@@ -21,7 +21,6 @@ void __assert(const char *, int, const char *);
 
 /* Original constant pool. Named arrays precede the compiler RTTI strings;
  * the deferred destructor and constructor supply the following literals. */
-#pragma force_active on
 extern "C" {
 extern const unsigned int Scene_80170B5C_rodata_8036E220[0xFF];
 const unsigned int Scene_80170B5C_rodata_8036E220[0xFF] = {
@@ -73,7 +72,6 @@ const unsigned int Scene_80170B5C_rodata_8036E220[0xFF] = {
 static const char sKPJointA[] = "_jkabe_A_joint";
 static const char sKPAtariA[] = "_kabe_atari_A_joint";
 static const char sKPHaniA[] = "_kabe_hani_A_joint";
-#pragma force_active reset
 
 static inline void *GetPObj(GrowDObj *d) {
     if (d) return d->pobj;
@@ -100,7 +98,7 @@ void fn_8016F584(GrowSub *);
 void SpecialFaceMesh_AddFace(void *, GrowFace *);
 float LUT_Sin12Bit(float);
 void Object_DtorWithGXSync(void *, int);
-void fn_80123B48(void *, int);
+void ZoneList_dtor(void *, int);
 void *MapEffectFA_Dtor(void *, short);
 void MemoryManager_Free(void *);
 }
@@ -229,7 +227,7 @@ clKPTrap::~clKPTrap() {
                 entries[i].faceCount = 0;
             }
             if (entries[i].trigger) {
-                fn_80123B48(entries[i].trigger, 1);
+                ZoneList_dtor(entries[i].trigger, 1);
                 entries[i].trigger = 0;
             }
             if (entries[i].sub) {

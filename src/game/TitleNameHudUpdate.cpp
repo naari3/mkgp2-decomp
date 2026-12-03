@@ -25,13 +25,13 @@ static inline void UpdateSprites(clTitleDisp2 *hud) {
 }
 
 clTitleDisp2::clTitleDisp2(int layer_)
-    : layer(layer_), count(0), state(-1), title(-1), field78(0), field7C(-1),
+    : layer(layer_), count(0), state(-1), title(-1), titleParam(0), titleName(-1),
       slide(new clFloatCounter(lbl_806DC160)), scale(new clFloatCounter(lbl_806DC160)) {
     int i;
     Tween_Set(scale.p, 1, lbl_806DC158, lbl_806DC158);
     title = g_playerData.title;
-    field78 = g_playerData.titleParam;
-    field7C = g_playerData.titleName;
+    titleParam = g_playerData.titleParam;
+    titleName = g_playerData.titleName;
     if (title < 0) {
         DebugPrintf("Cancel !!\n");
         return;

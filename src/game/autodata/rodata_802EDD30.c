@@ -14,7 +14,6 @@ typedef struct SoundVolumePan_Update_rodata_802EDD30_Pool {
     int i_024;
 } SoundVolumePan_Update_rodata_802EDD30_Pool;
 
-#pragma force_active on
 
 /* decl: Vec3 */
 const SoundVolumePan_Update_rodata_802EDD30_Pool SoundVolumePan_Update_rodata_802EDD30 = {
@@ -29,4 +28,3 @@ const char lbl_802EDD78[] = "%s %d error type not found\n";
 /* decl: unsigned int */
 const char lbl_802EDD98[] __attribute__((aligned(8))) = "clEffectSteering::initStandard type err\n";
 
-#pragma force_active reset

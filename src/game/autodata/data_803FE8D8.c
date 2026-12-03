@@ -355,7 +355,6 @@ extern char lbl_806D3440[];
 /* layout as declared in src/game/CardTaskChecks.cpp */
 #include "game/types/CardTextLine.h"
 
-#pragma force_active on
 
 CardPrinterStatePtr CardPrinterChecker_StartCleaningJob_data_803FE8D8[1] = {
     { 0, -1, (void *)CardPrinterChecker_State_CardResetWait }
@@ -720,4 +719,3 @@ void *g_cardHeaderFields[12] = {
     0
 };
 
-#pragma force_active reset

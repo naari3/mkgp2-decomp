@@ -24,7 +24,6 @@ typedef struct ClSound_rodata_80379100_Pool {
     int i_3FC[22];
 } ClSound_rodata_80379100_Pool;
 
-#pragma force_active on
 
 /* decl: char / unsigned char */
 const ClSound_rodata_80379100_Pool ClSound_rodata_80379100 = {
@@ -613,4 +612,3 @@ const char lbl_8037CFF4[] = "sndFXStart( %d ) is failed.\n";
 const char lbl_8037D014[] = "clSound::setAttractVolume( %d )\n";
 const char lbl_8037D038[] = "clSound::setSystemVolume( %d )\n";
 
-#pragma force_active reset

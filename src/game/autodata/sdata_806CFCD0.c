@@ -52,7 +52,6 @@ extern char clFlowCup_data_8049AE50[];
 extern char lbl_806D9550[];
 extern char lbl_806D9880[];
 
-#pragma force_active on
 
 /* decl: SpawnEntry * */
 void *BananaPositionData_Init_data_806CFCD0[2] = {
@@ -60,4 +59,3 @@ void *BananaPositionData_Init_data_806CFCD0[2] = {
     (void *)&BananaPositionData_Init_data_80496100
 };
 
-#pragma force_active reset

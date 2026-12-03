@@ -5,7 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const char clFlowKart_SetupTextLayout_rodata_8039ECC8[24] = {
     -118, -18, -106, 123, -125, 65, -125, 67, -125, 101, -125, -128,
@@ -235,4 +234,3 @@ const char clFlowKart_SetupTextLayout_rodata_8039F1B4[20] = {
     -126, -77, -126, -94, -127, 66, 0, 0
 };
 
-#pragma force_active reset

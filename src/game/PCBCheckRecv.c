@@ -4,7 +4,6 @@
 #include "game/types/bitfields.h"
 #include "game/types/c_region.h"
 C_REGION_BEGIN
-#pragma use_lmw_stmw on
 /* PCB link communication unit, .text 0x80083348..0x80086A0C: receive / send /
  * sync-state, sync phases, ring-buffer and slot accessors, boot PCB check,
  * debug overlays and the lifecycle (Process / Shutdown / Init).
@@ -536,7 +535,6 @@ int PCBComm_ComputeSyncState(void)
 /* ==== PCBCommPhase5.c ==== */
 #define RoleByte RoleByte_p1
 #define PCBCheckRecv_bss_805A6154 ((SlotView *)PCBCheckRecv_bss_805A6154)
-#pragma use_lmw_stmw on
 /* Only observed overlays; all global storage remains externally owned. */
 typedef struct { BITFIELDS3(unsigned char high:1, unsigned char role:3, unsigned char low:4) } RoleByte;
 typedef struct { BITFIELDS4(unsigned char high:5, unsigned char flag2:1, unsigned char flag1:1, unsigned char low:1) } PhaseFlags;
@@ -647,7 +645,6 @@ int PCBComm_UpdateSyncPhase5(void)
 #define SlotHeader SlotHeader_p2
 #define SlotView SlotView_p2
 #define PCBCheckRecv_bss_805A6154 ((SlotView *)PCBCheckRecv_bss_805A6154)
-#pragma use_lmw_stmw off
 /* Observed byte/word overlays only; all storage remains externally owned. */
 typedef struct {
     BITFIELDS3(unsigned char unused7:1, unsigned char role:3, unsigned char unusedLow:4)
@@ -1142,7 +1139,6 @@ int ResetIOPorts(void) {
 #undef PCBCheckRecv_bss_805A6154
 
 /* ==== PcbSyncTable_Ptr.c ==== */
-#pragma use_lmw_stmw off
 void *PcbSyncTable_Ptr(void)
 {
     return g_pcbSyncTable;
@@ -1240,7 +1236,6 @@ void PcbSlot_ResetScratchAreas(void)
 
 /* ==== RingBuffer_Getters.c ==== */
 #define g_ringBufferBase ((unsigned char *)g_ringBufferBase)
-#pragma use_lmw_stmw off
 /*
  * Ring buffer slot accessors (PCB inter-host communication).
  *
@@ -1644,7 +1639,6 @@ int SyncSlot_ApplyCourseChoice(void) {
 /* ==== PcbDebugOverlay.c ==== */
 #define FKTex FKTex_p21
 #define PCBCheckRecv_bss_805A6154 ((PcbLinkSlot *)PCBCheckRecv_bss_805A6154)
-#pragma use_lmw_stmw on
 /*
  * PCB link debug overlay, 0x80085E3C..0x8008604C.
  *
@@ -1866,7 +1860,6 @@ extern void SpriteHandle_DrawSingleLayer(int arg);
 #define lbl_806D3190 lbl_806D3190
 #define lbl_806D3194 lbl_806D3194
 #define PCBCheckRecv_rodata_80311E38 ((const unsigned int *)PCBCheckRecv_rodata_80311E38)
-#pragma use_lmw_stmw on
 extern "C" int DrawLinkErrorOverlay(void)
 {
     if (lbl_806D1191 == 0) {
@@ -2180,7 +2173,6 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 #define g_ring g_ringBufferBase
 #define g_snaps PCBCheckRecv_bss_805AC258
 #define g_pcbSyncTable (*(Sync *)g_pcbSyncTable)
-#pragma use_lmw_stmw on
 extern "C" int PCBComm_Process(u8 receive, u8 send)
 {
     if (g_pcbCommEnabled == 0) return 0;

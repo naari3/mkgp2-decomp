@@ -47,7 +47,6 @@ extern char lbl_806D0980[];
 extern char lbl_806D0990[];
 extern char __RTTI__14clRsContinue00[];
 
-#pragma force_active on
 
 void *lbl_804EEF78[3] = {
     (void *)&lbl_806D0978,
@@ -62,4 +61,3 @@ void *lbl_804EEF84[5] = {
     0
 };
 
-#pragma force_active reset

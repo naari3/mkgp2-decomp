@@ -7,7 +7,6 @@
  * "clFlowBtPlease"). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const struct {
     char stringNode[28];
@@ -21,4 +20,3 @@ const struct {
     0
 };
 
-#pragma force_active reset

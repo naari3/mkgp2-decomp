@@ -5,10 +5,8 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const short clFlowFigure_Unlocks_rodata_8039B218[8] = {
     7842, 7843, 7844, 7845, 7846, 7847, 7848, 7849
 };
 
-#pragma force_active reset

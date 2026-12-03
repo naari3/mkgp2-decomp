@@ -27,12 +27,7 @@ struct Dialog {
 typedef clInputInterface InputPlayer;
 
 /* Flow base (ctor InitializeFrameSelection, dtor __dt__13clFlowProcessFv). */
-struct clFlowProcess {
-    clFlowProcess();
-    virtual ~clFlowProcess();
-    virtual int Update();
-    virtual void Draw();
-};
+#include "game/types/clFlowProcess.h"
 
 
 extern "C" {

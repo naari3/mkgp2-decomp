@@ -11,7 +11,6 @@
 
 extern char lbl_806CFE88[];
 
-#pragma force_active on
 
 void *lbl_8049B550[30] = {
     (void *)&lbl_806CFE88, 0, 0,    /* clStringNode base list */
@@ -23,4 +22,3 @@ void *lbl_8049B550[30] = {
     0, 0, 0, 0, 0, 0
 };
 
-#pragma force_active reset

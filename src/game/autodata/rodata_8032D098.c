@@ -41,7 +41,6 @@ typedef struct ItemObject_TickHornBlastShockwave_rodata_8032E54C_Pool {
     char s_088[24];
 } ItemObject_TickHornBlastShockwave_rodata_8032E54C_Pool;
 
-#pragma force_active on
 
 const char DbgScene08_AtrTest_Ctor_rodata_8032D098[472] = {
     105, 116, 95, 119, 95, 48, 52, 95, 101, 102, 102, 101,
@@ -335,4 +334,3 @@ const char lbl_8032E618[] = "item_chn96_joint";
 /* 8-aligned in the original: probably the first object of a TU */
 const char lbl_8032E630[] __attribute__((aligned(8))) = "teresa_4_center_joint";
 
-#pragma force_active reset

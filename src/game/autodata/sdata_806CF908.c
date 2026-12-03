@@ -182,7 +182,6 @@ extern char sdata_806CF750_data_80491280[];
 extern char sdata_806CF750_data_804912A8[];
 extern char sdata_806CF750_data_804912D0[];
 
-#pragma force_active on
 
 /* decl: PopupInfo * */
 void *resultscene_nm1_data_806CF908[2] = {
@@ -204,4 +203,3 @@ int resultscene_nm1_data_806CF91C[1] = {
     200
 };
 
-#pragma force_active reset

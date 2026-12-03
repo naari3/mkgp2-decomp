@@ -10,17 +10,7 @@ void operator delete(void *p) throw();
 
 #include "game/types/Sprite.h"
 
-struct TextMgr {
-    float x, y;
-    char pad08[0x10];
-    int visible;
-    int pad_01C;
-    unsigned int color;
-    char pad24[0x22C - 0x24];
-    float scale;
-    TextMgr();
-    ~TextMgr() {}
-};
+#include "game/types/TextManager.h"
 
 #include "game/types/PlayerData.h"
 
@@ -75,12 +65,12 @@ void SpriteAnim_Draw(Sprite *s);
 void Sprite_SetAnimTime(Sprite *s, float t);
 int Sprite_AdvanceAnim(Sprite *s, float dt);
 void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *list, TextMgr *tm, int prio);
-void TexMgr_SetPos(TextMgr *tm, float x, float y);
-void TextDraw_ReleaseLargeGlyphs(TextMgr *tm);
-void TextDraw_ReleaseNormalGlyphs(TextMgr *tm);
-void TexMgr_ApplyAlign(TextMgr *tm);
-void TexMgr_SetTexture(TextMgr *tm, const char *fmt, ...);
+void TextRenderer_Draw(void *list, TextManager *tm, int prio);
+void TexMgr_SetPos(TextManager *tm, float x, float y);
+void TextDraw_ReleaseLargeGlyphs(TextManager *tm);
+void TextDraw_ReleaseNormalGlyphs(TextManager *tm);
+void TexMgr_ApplyAlign(TextManager *tm);
+void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
 const char *GetTextureByIdAndLang(int id, int lang);
 int isJapanese(void);
 extern unsigned char lbl_806D12E4[4];
@@ -116,8 +106,8 @@ void ResCtrl_Clear(ResCtrl *ctrl);
 void SpriteAnimParamBlock_Reload(Sprite **group, int id);
 void SpritePairOwner_Reset(clIndicator *ind);
 void SpritePairOwner_FadeIn(clIndicator *ind);
-void TexMgr_SetTextureW(TextMgr *text, const void *data, ...);
-void TexMgr_SetScale(TextMgr *text, float sx, float sy);
+void TexMgr_SetTextureW(TextManager *text, const void *data, ...);
+void TexMgr_SetScale(TextManager *text, float sx, float sy);
 int GetCoinMilage(void *pd);
 const char *get_title_name_global(void *mgr);
 extern void *g_rankLog;
@@ -160,7 +150,7 @@ public:
     int blink;
     float grid[101];
     Sprite **grp[3];
-    TextMgr *text[7];
+    TextManager *text[7];
 
     clFlowCCBattle();
     virtual ~clFlowCCBattle();
@@ -176,7 +166,7 @@ public:
     int cc;
     unsigned char first;
     Sprite **grp[9];
-    TextMgr *text[4];
+    TextManager *text[4];
     int handles[2];
 
     clFlowCCGP(int cc);
@@ -194,7 +184,7 @@ public:
     float slots[2][5];
     unsigned char first;
     Sprite **grp[11];
-    TextMgr *text[8];
+    TextManager *text[8];
     int resId, paramId;
 
     void Select(int delta);
@@ -214,7 +204,7 @@ public:
     unsigned char first;
     clIndicator *indicator;
     Sprite **grp[7];
-    TextMgr *text[8];
+    TextManager *text[8];
     int handle;
     int handles[60];
     ResCtrl cards[60];
@@ -237,7 +227,7 @@ public:
     int flashTimer;
     clIndicator *indicator;
     Sprite **grp[6];
-    TextMgr *text[12];
+    TextManager *text[12];
 
     clFlowCCDate();
     virtual ~clFlowCCDate();

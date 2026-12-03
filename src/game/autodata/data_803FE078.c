@@ -45,7 +45,6 @@ extern char lbl_806D2EA8[];
 /* layout as declared in src/game/TransitionEffect.cpp */
 #include "game/types/TransitionTextureVertex.h"
 
-#pragma force_active on
 
 /* decl: ItemEffectCallback */
 void *ItemEffectState_Init_data_803FE078[10] = {
@@ -61,4 +60,3 @@ void *ItemEffectState_Init_data_803FE078[10] = {
     0
 };
 
-#pragma force_active reset

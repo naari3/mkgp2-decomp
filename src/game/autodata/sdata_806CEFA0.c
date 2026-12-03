@@ -94,10 +94,8 @@ extern char lbl_806D2C8C[];
 extern char lbl_806D2C90[];
 extern char lbl_806D2C94[];
 
-#pragma force_active on
 
 int g_texPaletteHeap[2] = {
     -1, 0
 };
 
-#pragma force_active reset

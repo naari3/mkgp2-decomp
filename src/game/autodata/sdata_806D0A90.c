@@ -39,11 +39,9 @@ extern char sdata_806D09E8_data_804F209C[];
 extern char sdata_806D09E8_data_804F20A8[];
 extern char sdata_806D09E8_data_804F2110[];
 
-#pragma force_active on
 
 void *acLib_tail_data_806D0A90[2] = {
     (void *)&lbl_803F13B8,
     0
 };
 
-#pragma force_active reset

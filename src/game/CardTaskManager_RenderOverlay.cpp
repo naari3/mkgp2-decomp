@@ -18,7 +18,6 @@ extern "C" {
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 extern unsigned char lbl_806D3290[], lbl_806D3294[], lbl_806D3298[], lbl_806D32A0[], lbl_806D32A4[];
 /* owned pool .rodata 0x80312850..0x80312DEC (tools/data2c.py) */
-#pragma force_active on
 extern const char Card_rodata_80312850[12] = "CHECKING...";
 static const char *const g_cardTaskStateNames[6] = {
     (const char *)lbl_806D3290, Card_rodata_80312850, (const char *)lbl_806D3294,
@@ -158,7 +157,6 @@ extern const void *const g_cameraCheckerTexts[64] = {
 };
 static const char lbl_80312DC4[] = "Device Check";
 static const char lbl_80312DD4[] = "MK2100-1-NA-MPR0-A36";
-#pragma force_active reset
 
 }
 extern "C" {

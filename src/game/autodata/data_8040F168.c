@@ -73,7 +73,6 @@ typedef struct sdata_806CF1C0_data_80410CD4_Row {
     int i_30;
 } sdata_806CF1C0_data_80410CD4_Row;
 
-#pragma force_active on
 
 sdata_806CF1C0_data_8040F168_Row sdata_806CF1C0_data_8040F168[97] = {
     { 715.1143f, 70.17275f, 300.8526f, 479.9065f, 57.38708f, 297.55527f, 556.4575f, 65.13701f, 402.84973f, 0, 0, 0, 3 },
@@ -256,4 +255,3 @@ sdata_806CF1C0_data_80410CD4_Row sdata_806CF1C0_data_80410CD4[37] = {
     { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 3 }
 };
 
-#pragma force_active reset

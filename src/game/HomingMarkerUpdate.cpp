@@ -141,7 +141,7 @@ static inline float Pulse(float v) {
     PulsePhase(v, v);
     return v;
 }
-extern "C" void fn_80172948(Marker *self) {
+extern "C" void HomingTargetRef_Update(Marker *self) {
     if (self->state == -1) return;
     switch (self->state) {
     case 0: {

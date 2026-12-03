@@ -1,6 +1,5 @@
 #include "game/types/size_t.h"
 #pragma inline_max_size(10000)
-#pragma inline_max_total_size(100000)
 #include "game/BootDispatcher_private.h"
 #include "game/TestMenuPage.h"
 
@@ -129,7 +128,6 @@ extern const char lbl_806D2290[4];
 
 }
 
-#pragma force_active on
 extern "C" const char lbl_802E8F48[0x14] = "             NOTICE";
 static const char lbl_802E8F5C[0x22] = " THIS GAME IS FOR USE EXCLUSIVELY";
 static const char lbl_802E8F80[0xA] = "IN JAPAN.";
@@ -184,7 +182,6 @@ static const char lbl_802E95F4[0x26] = "------------------------------------\n";
 static const char lbl_802E961C[0x18] = "all   %d[kb] %f[Mb] %s\n";
 static const char lbl_802E9634[0xE] = "max   %d[kb]\n";
 static const char lbl_802E9644[0xA] = "block %d\n";
-#pragma force_active reset
 
 static const char *BootDispatcher_data_803F5670[10] = {
     lbl_802E8F48, lbl_806D2290, lbl_802E8F5C, lbl_802E8F80,

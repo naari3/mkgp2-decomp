@@ -5,7 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const char lbl_802E9CC8[] = "my class library";
 const char lbl_802E9CDC[] = "model mobj 1";
@@ -13,4 +12,3 @@ const char lbl_802E9CEC[] = "model mobj";
 const char lbl_802E9CF8[] = "model jobj";
 const char lbl_802E9D04[] = "hsdIsDerivedFrom(mjobj, &mJObj)";
 
-#pragma force_active reset

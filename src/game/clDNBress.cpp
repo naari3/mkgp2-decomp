@@ -209,7 +209,6 @@ static inline bool InRect(float x, float z, const float *r) {
 }
 
 #pragma explicit_zero_data on
-#pragma force_active on
 #include "src/game/clDNBress_anim.inc"
 
 static const char lbl_803D01BC[] = "DNA_dino_e.dat";
@@ -293,7 +292,6 @@ float DNBress_nm3_data_804EDF80[2][3] = {
     { BreathEnd()[3].x - BreathStart()[3].x, BreathEnd()[3].y - BreathStart()[3].y, BreathEnd()[3].z - BreathStart()[3].z }
 };
 }
-#pragma force_active reset
 
 clDNBress::clDNBress() {
     type = 0;

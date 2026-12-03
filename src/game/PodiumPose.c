@@ -234,7 +234,6 @@ extern const char lbl_80360A04[0x10] = "monster_set.dat";
 extern const char lbl_80360A14[0x10] = "waluigi_set.dat";
 extern const char lbl_80360A24[0x10] = "mametch_set.dat";
 }
-#pragma force_active on
 static const float sPoseScale[13] = {
     0.9f, 0.9f, 0.9f, 0.9f, 1.0f, 1.0f, 1.0f, 0.9f, 0.9f, 0.9f, 1.0f, 0.87f, 1.0f,
 };
@@ -269,7 +268,6 @@ extern const Vec3 PodiumPose_rodata_80360BC0[6] = {
 };
 extern const int PodiumPose_rodata_80360C08[5] = {40, 140, 0, 40, 10};
 }
-#pragma force_active reset
 
 struct PoseChar {
     int kind;

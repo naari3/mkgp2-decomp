@@ -5,7 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const float sndSqrt_rodata_803F2A88[3] = {
     3.0f, 0.5f, 0.0f
@@ -16,4 +15,3 @@ const float sndCos_rodata_803F2A94[9] = {
     0.0f
 };
 
-#pragma force_active reset

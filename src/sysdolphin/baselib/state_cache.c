@@ -13,11 +13,9 @@
 
 #include "state_private.h"
 /* Preserve target tail padding without changing the byte cache alignment. */
-#pragma force_active on
 static u32 state_cache_padding_word;
 static u8 state_cache_padding_byte1;
 static u8 state_cache_padding_byte0;
-#pragma force_active reset
 static u8 state_point_size;
 static u8 state_line_width;
 static int state_cull_mode;

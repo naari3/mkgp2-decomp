@@ -5,8 +5,8 @@
 #include "game/types/Vec.h"
 
 /* Work area (ItemObject::work) of the bobbing items: model 0x82
- * (fn_80118438; held by fn_80118230, floating on a sine wave in
- * fn_80117E08) and model 0x90 (fn_80118C64, flying by fn_80118858).
+ * (Item_Tick_NiseMarioCoin; held by Item_NiseMarioCoin_Held, floating on a sine wave in
+ * Item_NiseMarioCoin_FloatSine) and model 0x90 (Item_Tick_BikuriHako, flying by Item_BikuriHako_Fly).
  * On a hit they orbit the kart they hit. */
 typedef struct BobItemWork BobItemWork;
 struct BobItemWork {

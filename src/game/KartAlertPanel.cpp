@@ -98,13 +98,9 @@ struct SpriteBox {
     }
 };
 
-/* 0x230-byte text box built by TexMgr_Init; no dtor. */
-struct TextBox {
-    char body[0x230];
-    TextBox();
-    ~TextBox() {}
-    TextManager *tm() { return (TextManager *)this; }
-};
+#include "game/types/TextManager.h"
+/* An included header sets TEXTMANAGER_EXTERN_DTOR; here the destructor is inlined. */
+inline TextManager::~TextManager() {}
 
 static inline bool HasFlag(Kart *k, unsigned long long mask) {
     return (k->state->flags & mask) != 0;
@@ -127,7 +123,7 @@ struct clRubStar {
     unsigned char hidden;
     VHolder<clFloatCounter> fader;
     SpriteBox *sprites[2];
-    TextBox *text;
+    TextManager *text;
     Kart *kart;
     int timer;
     int item;
@@ -194,9 +190,9 @@ void clRubStar::Refresh() {
             sprites[1]->SetResource(0x1ECD);
         }
         if (*(unsigned short *)&name != 0xFFFF) {
-            TexMgr_SetTextureW(text->tm(), (unsigned short *)&name);
+            TexMgr_SetTextureW(text, (unsigned short *)&name);
         } else {
-            TexMgr_SetTexture(text->tm(), tex);
+            TexMgr_SetTexture(text, tex);
         }
         Tween_Set(fader.p, 10, lbl_806DC0E8, lbl_806DC0EC);
         DebugPrintf(base + 0x534);
@@ -225,9 +221,9 @@ void clRubStar::Update() {
             sprites[i]->SetActive(vis);
             sprites[i]->Cull();
         }
-        text->tm()->color = 0xFFFFFF00 | (alpha & 0xFF);
+        text->color = 0xFFFFFF00 | (alpha & 0xFF);
         if (vis == 1) {
-            TextRenderer_Draw(TextRenderer_GetInstance(), text->tm(), 4);
+            TextRenderer_Draw(TextRenderer_GetInstance(), text, 4);
         }
     }
 }
@@ -293,7 +289,7 @@ clRubStar::clRubStar()
     rc.Show(lbl_806DC0E0.x + KartAlertPanel_rodata_803F0FC4[1].x, lbl_806DC0E0.y + KartAlertPanel_rodata_803F0FC4[1].y, lbl_806DC0EC);
     sprites[1] = new SpriteBox(&rc, 4);
     sprites[1]->SetActive(0);
-    text = new TextBox;
-    TexMgr_SetTexture(text->tm(), lbl_806DC0F4);
-    TexMgr_SetPos(text->tm(), lbl_806DC0E0.x + KartAlertPanel_rodata_803F0FC4[2].x, lbl_806DC0E0.y + KartAlertPanel_rodata_803F0FC4[2].y);
+    text = new TextManager;
+    TexMgr_SetTexture(text, lbl_806DC0F4);
+    TexMgr_SetPos(text, lbl_806DC0E0.x + KartAlertPanel_rodata_803F0FC4[2].x, lbl_806DC0E0.y + KartAlertPanel_rodata_803F0FC4[2].y);
 }

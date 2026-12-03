@@ -91,7 +91,6 @@ typedef struct TexWrap {
     unsigned char pad6[10];
 } TexWrap;
 
-#pragma force_active on
 
 SpawnRow NokoNoko_Init_data_80495C28[16] = {
     { -9.913177f, 0.0f, 1027.423f, 1 },
@@ -135,4 +134,3 @@ Vec3 lbl_80495D48[8] = {
     { 1.0f, 1.0f, 1.0f }
 };
 
-#pragma force_active reset

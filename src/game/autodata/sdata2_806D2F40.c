@@ -5,7 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma force_active on
 
 const float lbl_806D2F40 = 0.0f;
 const float lbl_806D2F44 = 8.2e+02f;
@@ -41,4 +40,3 @@ const float lbl_806D2FC8[2] = {
     1e+03f, 0.0f
 };
 
-#pragma force_active reset

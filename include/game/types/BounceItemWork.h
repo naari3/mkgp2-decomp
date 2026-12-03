@@ -4,10 +4,10 @@
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-/* Work area (ItemObject::work) of the item with model 0x92 (fn_80117020):
- * held with a squash-and-stretch anim (fn_80116DD0), thrown (fn_80116960),
- * squashed on landing (fn_80116120), bouncing in place (fn_80116640) and
- * rebounding off the kart it hit (fn_801163C8). */
+/* Work area (ItemObject::work) of the item with model 0x92 (Item_Tick_GunyaGummi):
+ * held with a squash-and-stretch anim (Item_GunyaGummi_Held), thrown (Item_GunyaGummi_Thrown),
+ * squashed on landing (Item_GunyaGummi_SquashOnLanding), bouncing in place (Item_GunyaGummi_BounceInPlace) and
+ * rebounding off the kart it hit (Item_GunyaGummi_ReboundOffKart). */
 typedef struct BounceItemWork BounceItemWork;
 struct BounceItemWork {
     /* 0x000 */ unsigned char directHit;  /* hits again when the rebound ends */

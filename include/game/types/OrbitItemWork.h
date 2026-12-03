@@ -4,8 +4,8 @@
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-/* Work area (ItemObject::work) of the item with model 0x8F (fn_8011791C):
- * held, thrown, then circling a fixed point on the ground (fn_80117494);
+/* Work area (ItemObject::work) of the item with model 0x8F (Item_Tick_NezumiBakudan):
+ * held, thrown, then circling a fixed point on the ground (Item_NezumiBakudan_CircleOnGround);
  * on a hit it orbits the kart it hit. */
 typedef struct OrbitItemWork OrbitItemWork;
 struct OrbitItemWork {

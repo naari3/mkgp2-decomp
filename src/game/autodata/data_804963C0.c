@@ -35,7 +35,6 @@ typedef struct BananaPositionData_Init_data_80496100_Row {
     int i_04;
 } BananaPositionData_Init_data_80496100_Row;
 
-#pragma force_active on
 
 Vec3 lbl_804963C0[1] = {
     { 0.0f, 1.5f, 0.0f }
@@ -44,4 +43,3 @@ Vec3 lbl_804963CC[1] = {
     { 0.34906578f, 2.6179934f, 0.0f }
 };
 
-#pragma force_active reset

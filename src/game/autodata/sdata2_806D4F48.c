@@ -185,7 +185,6 @@ typedef struct lbl_806D4DB0_Pool {
     char s_000[8];
 } lbl_806D4DB0_Pool;
 
-#pragma force_active on
 
 const unsigned int lbl_806D4F48 = 0x3F4CCCCD;
 const unsigned int lbl_806D4F4C = 0x3F800000;
@@ -237,4 +236,3 @@ const float lbl_806D5008[2] = {
     1.0f, 0.0f
 };
 
-#pragma force_active reset

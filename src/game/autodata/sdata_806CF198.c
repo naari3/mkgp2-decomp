@@ -32,7 +32,6 @@ extern char lbl_806D46BC[];
 extern char lbl_806D46C4[];
 extern char lbl_806D4748[];
 
-#pragma force_active on
 
 int TaMode_FrameUpdate_data_806CF198 = 3;
 float TaMode_FrameUpdate_data_806CF19C = 1e+04f;
@@ -44,4 +43,3 @@ void *TaMode_RTTI_806CF1A8[2] = {
     (void *)&sdata_806CEFE0_data_8040F0A4
 };
 
-#pragma force_active reset

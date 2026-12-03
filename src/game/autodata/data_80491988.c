@@ -91,7 +91,6 @@ typedef struct TexWrap {
     unsigned char pad6[10];
 } TexWrap;
 
-#pragma force_active on
 
 float g_sinLut[4096] = {
     0.0f, 0.001534f, 0.003068f, 0.004602f, 0.006136f, 0.00767f, 0.009204f, 0.010738f,
@@ -654,4 +653,3 @@ void *g_adjustColorMObjClass[22] = {
     0
 };
 
-#pragma force_active reset

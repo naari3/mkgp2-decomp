@@ -371,7 +371,7 @@ static inline int CharaCardCount(int which) {
     return max;
 }
 
-static inline void PositionOffsetText(TextMgr *text, const Vec2 &position, float offset, float slide) {
+static inline void PositionOffsetText(TextManager *text, const Vec2 &position, float offset, float slide) {
     float x = offset + position.x;
     TexMgr_SetPos(text, x + slide, position.y);
 }
@@ -409,11 +409,11 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
         SpriteAnimParamBlock_SetAnimParamCached(grp[4], 0x15F8, 0x15F6);
         SpriteAnimParamBlock_SetAnimParamCached(grp[4], 0x15D2, 0x1ECD);
     }
-    for (i = 0; i < 12; i++) text[i] = new TextMgr();
-    text[0]->visible = 1; text[1]->visible = 1; text[2]->visible = 1;
-    text[3]->visible = 1; text[4]->visible = 1; text[5]->visible = 1;
-    text[6]->visible = 0; text[7]->visible = 0; text[8]->visible = 0;
-    text[9]->visible = 0; text[10]->visible = 0; text[11]->visible = 0;
+    for (i = 0; i < 12; i++) text[i] = new TextManager();
+    text[0]->font = 1; text[1]->font = 1; text[2]->font = 1;
+    text[3]->font = 1; text[4]->font = 1; text[5]->font = 1;
+    text[6]->font = 0; text[7]->font = 0; text[8]->font = 0;
+    text[9]->font = 0; text[10]->font = 0; text[11]->font = 0;
     TexMgr_SetTexture(text[0], lbl_806DB87C);
     TexMgr_SetTexture(text[1], GetTextureByIdAndLang(0x76, -1));
     TexMgr_SetTextureW(text[2], pd);
@@ -426,9 +426,9 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
     TexMgr_SetTexture(text[9], GetTextureByIdAndLang(0x7C, -1));
     TexMgr_SetTexture(text[10], GetTextureByIdAndLang(0x7D, -1));
     TexMgr_SetTexture(text[11], GetTextureByIdAndLang(0x4B, -1));
-    text[0]->scale = -6.0f;
-    text[6]->scale = -1.0f;
-    text[11]->scale = !isJapanese() ? -1.0f : lbl_806DB880;
+    text[0]->advance = -6.0f;
+    text[6]->advance = -1.0f;
+    text[11]->advance = !isJapanese() ? -1.0f : lbl_806DB880;
     for (int i = 0; i < 12; i++) TexMgr_SetPos(text[i], kDateTextPos[i].x, kDateTextPos[i].y);
     if (isJapanese()) {
         TexMgr_SetPos(text[0], lbl_806DB780.x, lbl_806DB780.y);
@@ -602,10 +602,10 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
     rc.Show(lbl_806DB834, lbl_806DB838, 1.0f);
     rc.scaleX = lbl_806DB83C; rc.scaleY = 1.0f;
     handle = SpriteHandle_CreateDefault(&rc, 4);
-    for (i = 0; i < 8; i++) text[i] = new TextMgr();
-    text[0]->visible = 1; text[1]->visible = 1;
-    text[2]->visible = 0; text[3]->visible = 0; text[4]->visible = 0;
-    text[5]->visible = 0; text[6]->visible = 0; text[7]->visible = 0;
+    for (i = 0; i < 8; i++) text[i] = new TextManager();
+    text[0]->font = 1; text[1]->font = 1;
+    text[2]->font = 0; text[3]->font = 0; text[4]->font = 0;
+    text[5]->font = 0; text[6]->font = 0; text[7]->font = 0;
     TexMgr_SetTexture(text[0], lbl_806DB850);
     TexMgr_SetTexture(text[1], GetTextureByIdAndLang(0x7E, -1));
     TexMgr_SetTexture(text[2], GetTextureByIdAndLang(0x79, -1));
@@ -618,8 +618,8 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
     TexMgr_SetTexture(text[5], lbl_806DB82C);
     TexMgr_SetTexture(text[6], lbl_806DB82C);
     TexMgr_SetTexture(text[7], lbl_806DB82C);
-    text[0]->scale = -6.0f; text[2]->scale = -1.0f; text[1]->scale = -2.0f;
-    text[3]->scale = -1.0f; text[4]->scale = -1.0f;
+    text[0]->advance = -6.0f; text[2]->advance = -1.0f; text[1]->advance = -2.0f;
+    text[3]->advance = -1.0f; text[4]->advance = -1.0f;
     TexMgr_SetPos(text[0], kItemTextPos[0].x, kItemTextPos[0].y);
     TexMgr_SetPos(text[1], kItemTextPos[1].x, kItemTextPos[1].y);
     TexMgr_SetPos(text[2], kItemTextPos[2].x, kItemTextPos[2].y);
@@ -631,7 +631,7 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
     if (isJapanese()) {
         TexMgr_SetPos(text[0], lbl_806DB780.x, lbl_806DB780.y);
         TexMgr_SetPos(text[3], lbl_806DB828, kItemTextPos[3].y);
-        text[1]->scale = lbl_806DB830;
+        text[1]->advance = lbl_806DB830;
     }
     for (i = 0; i < 8; i++) TexMgr_ApplyAlign(text[i]);
     cursorColumn = -1;
@@ -807,10 +807,10 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
         SetCharaGroup(grp, group, this->which, i);
     }
     int i;
-    for (i = 0; i < 8; i++) text[i] = new TextMgr();
-    text[0]->visible = 1; text[1]->visible = 1;
-    text[2]->visible = 0; text[3]->visible = 0; text[4]->visible = 0;
-    text[5]->visible = 0; text[6]->visible = 0; text[7]->visible = 0;
+    for (i = 0; i < 8; i++) text[i] = new TextManager();
+    text[0]->font = 1; text[1]->font = 1;
+    text[2]->font = 0; text[3]->font = 0; text[4]->font = 0;
+    text[5]->font = 0; text[6]->font = 0; text[7]->font = 0;
     TexMgr_SetTexture(text[0], lbl_806DB818, this->which == 0 ? 3 : 4);
     TexMgr_SetTexture(text[1], GetTextureByIdAndLang(0x80, -1));
     TexMgr_SetTexture(text[2], GetTextureByIdAndLang(0x79, -1));
@@ -825,8 +825,8 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
     TexMgr_SetTexture(text[5], lbl_806DB82C);
     TexMgr_SetTexture(text[6], lbl_806DB82C);
     TexMgr_SetTexture(text[7], lbl_806DB82C);
-    text[0]->scale = -6.0f; text[2]->scale = -1.0f; text[1]->scale = -2.0f;
-    text[3]->scale = -1.0f; text[4]->scale = -1.0f;
+    text[0]->advance = -6.0f; text[2]->advance = -1.0f; text[1]->advance = -2.0f;
+    text[3]->advance = -1.0f; text[4]->advance = -1.0f;
     TexMgr_SetPos(text[0], kCharaTextPos[0].x, kCharaTextPos[0].y);
     TexMgr_SetPos(text[1], kCharaTextPos[1].x, kCharaTextPos[1].y);
     TexMgr_SetPos(text[2], kCharaTextPos[2].x, kCharaTextPos[2].y);
@@ -846,7 +846,7 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
     if (isJapanese()) {
         TexMgr_SetPos(text[3], lbl_806DB828, kItemTextPos[3].y);
         TexMgr_SetPos(text[0], lbl_806DB780.x, lbl_806DB780.y);
-        text[1]->scale = lbl_806DB830;
+        text[1]->advance = lbl_806DB830;
     }
     for (i = 0; i < 8; i++) TexMgr_ApplyAlign(text[i]);
     cursorSlot = -1;
@@ -1051,20 +1051,20 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
         handles[0] = SpriteHandle_CreateDefault(&rc, 4);
     }
     for (i = 0; i < 4; i++) {
-        text[i] = new TextMgr();
+        text[i] = new TextManager();
     }
-    text[0]->visible = 1;
-    text[1]->visible = 1;
-    text[2]->visible = 1;
-    text[3]->visible = 0;
+    text[0]->font = 1;
+    text[1]->font = 1;
+    text[2]->font = 1;
+    text[3]->font = 0;
     TexMgr_SetTexture(text[0], lbl_806DB818, this->cc + 5);
     TexMgr_SetTexture(text[1], GetTextureByIdAndLang(0x81, -1));
     TexMgr_SetTexture(text[2], kCCNames[this->cc]);
     TexMgr_SetTexture(text[3], GetTextureByIdAndLang(0x79, -1));
-    text[0]->scale = -6.0f;
-    text[3]->scale = -1.0f;
-    text[1]->scale = -2.0f;
-    text[2]->scale = -6.0f;
+    text[0]->advance = -6.0f;
+    text[3]->advance = -1.0f;
+    text[1]->advance = -2.0f;
+    text[2]->advance = -6.0f;
     for (int positionIndex = 0; positionIndex < 4; positionIndex++) {
         TexMgr_SetPos(text[positionIndex], kGPTextPos[positionIndex].x, kGPTextPos[positionIndex].y);
     }
@@ -1075,7 +1075,7 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     if (isJapanese()) {
         TexMgr_SetPos(text[0], lbl_806DB780.x, lbl_806DB780.y);
         TexMgr_SetPos(text[2], 45.0f + text[2]->x, text[2]->y);
-        text[1]->scale = -4.0f;
+        text[1]->advance = -4.0f;
     }
     for (i = 0; i < 4; i++) {
         TexMgr_ApplyAlign(text[i]);
@@ -1205,15 +1205,15 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x15A7, 0x1ECD);
     SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x15A6, 0x1ECD);
     for (int i = 0; i < 7; i++) {
-        text[i] = new TextMgr();
+        text[i] = new TextManager();
     }
-    text[0]->visible = 1;
-    text[1]->visible = 1;
-    text[2]->visible = 1;
-    text[3]->visible = 1;
-    text[4]->visible = 1;
-    text[5]->visible = 1;
-    text[6]->visible = 0;
+    text[0]->font = 1;
+    text[1]->font = 1;
+    text[2]->font = 1;
+    text[3]->font = 1;
+    text[4]->font = 1;
+    text[5]->font = 1;
+    text[6]->font = 0;
     TexMgr_SetTexture(text[0], lbl_806DB7F8);
     TexMgr_SetTexture(text[1], GetTextureByIdAndLang(0x82, -1));
     TexMgr_SetTexture(text[2], GetTextureByIdAndLang(0x83, -1));
@@ -1221,20 +1221,20 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     TexMgr_SetTexture(text[4], GetTextureByIdAndLang(0x85, -1));
     TexMgr_SetTexture(text[5], GetTextureByIdAndLang(0x86, -1), pd->wins);
     TexMgr_SetTexture(text[6], GetTextureByIdAndLang(0x79, -1));
-    text[0]->scale = -6.0f;
-    text[6]->scale = -1.0f;
-    text[1]->scale = -2.0f;
-    text[2]->scale = -1.0f;
-    text[3]->scale = -1.0f;
-    text[4]->scale = -1.0f;
-    text[5]->scale = -1.0f;
+    text[0]->advance = -6.0f;
+    text[6]->advance = -1.0f;
+    text[1]->advance = -2.0f;
+    text[2]->advance = -1.0f;
+    text[3]->advance = -1.0f;
+    text[4]->advance = -1.0f;
+    text[5]->advance = -1.0f;
     int i;
     for (i = 0; i < 7; i++) {
         TexMgr_SetPos(text[i], kBattleTextPos[i].x, kBattleTextPos[i].y);
     }
     if (isJapanese()) {
-        text[2]->visible = 0;
-        text[4]->visible = 0;
+        text[2]->font = 0;
+        text[4]->font = 0;
         TexMgr_SetPos(text[0], lbl_806DB780.x, lbl_806DB780.y);
     }
     for (i = 0; i < 7; i++) {

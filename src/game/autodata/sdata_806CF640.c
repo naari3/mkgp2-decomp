@@ -191,7 +191,6 @@ extern char lbl_806D7318[];
 extern char lbl_806D7378[];
 extern char lbl_806D74C0[];
 
-#pragma force_active on
 
 void *lbl_806CF640[2] = {
     (void *)&lbl_806D74C0,
@@ -201,4 +200,3 @@ float data_8048E548_data_806CF648[2] = {
     16.0f, 0.0f
 };
 
-#pragma force_active reset

@@ -32,7 +32,6 @@ extern char lbl_806D46BC[];
 extern char lbl_806D46C4[];
 extern char lbl_806D4748[];
 
-#pragma force_active on
 
 unsigned char PlayStats_data_806CF008 = 0x1;
 int PlayStats_data_806CF00C = -1;
@@ -135,4 +134,3 @@ int lbl_806CF128 = -1;
 /* decl: int / unsigned int */
 int lbl_806CF12C = -1;
 
-#pragma force_active reset

@@ -1,3 +1,5 @@
+/* TextManager's out-of-line constructor (fn_80149214) is not emitted here. */
+#define TEXTMANAGER_EXTERN_CTOR
 /*
  * 0x8014D540..0x80157940: clCSSceneAttract, the attract (demo loop) scene,
  * and the pages it steps through: clCSPartsTitle, Ranking, Namco, Nintendo,
@@ -35,9 +37,6 @@ extern unsigned char lbl_806D813C[5];
  */
 
 
-
-
-
 #include "game/types/ResCtrl.h"
 
 class VObjD {
@@ -60,7 +59,6 @@ public:
 
 
 struct ObjListSet;
-
 
 
 #include "game/types/NamCamObj.h"
@@ -86,32 +84,13 @@ struct AttractEntry {
 };
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 struct LNode;
 #include "game/types/LIter.h"
 
 #include "game/types/ListHead.h"
 
 
-
-
 #include "game/types/VObj.h"
-
-
-
 
 
 extern "C" {
@@ -548,10 +527,10 @@ extern VObj *g_itemBoxManager;
 void PSMTXTrans(void *m, float x, float y, float z);
 void clItemBoxManager_Update(void *mgr);
 void CoinSystem_TimedUpdate(void);
-void fn_801737F0(void *o);
-void fn_80173B68(void *o, void *robj);
-void fn_80173BE8(void *o);
-void fn_80173C34(void *o);
+void HomingMarker_Update(void *o);
+void HomingMarker_SetTarget(void *o, void *robj);
+void HomingMarker_Stop(void *o);
+void HomingMarker_Start(void *o);
 extern unsigned int lbl_806D8294;
 extern unsigned int lbl_806D8298;
 extern unsigned int lbl_806D829C;
@@ -601,7 +580,7 @@ extern unsigned int lbl_806D8348;
 extern unsigned int lbl_806D834C;
 void clItemBoxManager_Draw(VObj *m);
 void CoinRows_DrawTimed(void);
-void fn_801737CC(void *p);
+void EffectHandle_Draw(void *p);
 extern void Draw2D_SpriteRotated(int layer, float x, float y, float rot, int id, int flag);
 extern void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float sy, int id, int flag);
 extern unsigned int lbl_806D8350;
@@ -699,7 +678,6 @@ struct CourseItemEvent {
     int item;
     unsigned char set;
 };
-
 
 
 struct SetLLink {
@@ -803,7 +781,6 @@ struct SprEntry {
 };
 
 
-
 struct RaceScriptEntry {
     int start;
     int f4;
@@ -857,8 +834,6 @@ ListHead *dtor_801578C8(ListHead *self, short flag);
 }
 
 
-
-
 struct TextPanelIds {
     int id[4];
 };
@@ -881,7 +856,6 @@ extern const char lbl_806D8050[];
 extern const char lbl_806D8058[];
 
 #pragma push
-#pragma force_active on
 static const char *g_attractSpriteFiles[12] = {
     lbl_803643DC, lbl_803643F0, lbl_80364404, lbl_80364418, lbl_8036442C, lbl_80364440, lbl_80364454, lbl_80364468, lbl_8036447C, lbl_80364490, lbl_803644A8, lbl_803644BC,
 };
@@ -1109,17 +1083,13 @@ extern void clNormal3D_Construct();
 void clNormal3D_SetScale(void *o, float x, int a, float y, float z, float w);
 extern void ObjList_Init();
 extern void CacheList_Init();
-extern void fn_80173DB4();
+extern void HomingMarker_ctor();
 extern void fn_801F7D50();
 extern unsigned int g_kartStartSlot;
 extern const float lbl_806D8068;
 void *clCSPartsExplain_Create(void);
 
 }
-
-
-
-
 
 
 class clSceneInterface {
@@ -1229,8 +1199,6 @@ struct clCSPartsNamcam : LoaderBase {
 };
 
 
-
-
 typedef clCSSceneAttract::clTaskInterface SceneBase;
 
 class KartDrv {
@@ -1270,7 +1238,6 @@ struct SprScene {
     SprList layers[2];
     void Draw(unsigned int layer, unsigned int id, unsigned int flags, float x, float y, float sx, float sy, float rot, float r, float g, float b, float a);
 };
-
 
 
 struct SprCacheVal {
@@ -1419,8 +1386,6 @@ public:
 };
 
 
-
-
 struct SceneCacheList;
 extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsigned int type);
 
@@ -1437,7 +1402,6 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
 
 void *operator new(size_t);
 void operator delete(void *);
-
 
 
 struct SceneCacheAnimLeaf { void *value; };
@@ -1555,11 +1519,6 @@ List *LayerList_dtor(List *self, short flag);
 }
 
 
-
-
-
-
-
 /* ---- Scene_8014E0C4 ---- */
 
 class clLensFlare {
@@ -1580,14 +1539,8 @@ public:
     DemoLight();
 };
 
-class BdText {
-public:
-    char pad0[0x18];
-    int f18;
-    char pad1C[0x230 - 0x1C];
-    BdText();
-    ~BdText();
-};
+#define TEXTMANAGER_EXTERN_DTOR
+#include "game/types/TextManager.h"
 
 class clCSPartsSales : public SceneBase {
 public:
@@ -1623,12 +1576,10 @@ public:
     char pad1B1[3];
     VObjPair *pair;
     ObjListSet *list;
-    BdText *arr;
+    TextManager *arr;
 
     clCSPartsSales(int a);
 };
-
-
 
 
 class SceneSprite {
@@ -1656,7 +1607,6 @@ struct StatusEntry {
 };
 
 #define STATUS_TABLE ((const StatusEntry *)g_attractStatusEntries)
-
 
 
 struct NamCamTexture {
@@ -1784,23 +1734,6 @@ public:
 };
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 class NamCamC {
 public:
     unsigned char active;
@@ -1849,17 +1782,6 @@ public:
     SceneSprite *sprB;
     float width;
 };
-
-
-#define TEXTMANAGER_EXTERN_DTOR
-#include "game/types/TextManager.h"
-
-
-
-
-
-
-
 
 
 class clCSPartsRogo2 : public SceneBase {
@@ -1937,7 +1859,6 @@ static inline void RaceObjUnref(HsdObj *o) {
 }
 
 
-
 static inline int RefDec(HsdObj *o) {
     int ret = o->ref == (unsigned short)-1;
     if (ret) {
@@ -1957,7 +1878,6 @@ static inline void ObjUnref(HsdObj *o) {
         }
     }
 }
-
 
 
 static inline void RaceDrawLogo(float alpha) {
@@ -2035,7 +1955,6 @@ static inline void CamAnim_Tick(CourseCamAnim *c) {
 }
 
 
-
 class RaceInputManager {
 public:
     char data[0x37C];
@@ -2108,13 +2027,6 @@ static inline void GXTexCoord2f32(float s, float t) {
 }
 
 
-
-
-
-
-
-
-
 struct TaEntry {
     unsigned short name[6];
     signed char chr;
@@ -2134,20 +2046,6 @@ static inline void TaDrawTitle(void *db, TaEntry *e, float x, float y) {
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 struct ObjNode {
@@ -2306,7 +2204,6 @@ static inline void CourseScene_UpdateJoints(clCSPartsSales *self) {
 }
 
 
-
 struct SprDraw {
     char pad0[0x2C];
     int f2C;
@@ -2332,13 +2229,6 @@ static inline void SprList_PushBack(SprList *l, SprInst *h) {
 }
 
 
-
-
-
-
-
-
-
 static inline void VObjD_SetMtx(clCSPartsKart *o, void *m) {
     PSMTXCopy(m, o->mtx);
     o->pos[0] = o->mtx[0][3];
@@ -2351,22 +2241,6 @@ static inline void VObjD_SetMtx(clCSPartsKart *o, void *m) {
 static inline void CourseDraw(clCSPartsExplain *self, unsigned int id, unsigned int flags, float x, float y, float a) {
     ((SprScene *)self->obj4C)->Draw(0, id, flags, x, y, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, a);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 extern "C" void *clCSPartsExplain_Create(void);
@@ -2619,7 +2493,7 @@ inline void clCSPartsExplain::Draw() {
             CoinRows_DrawTimed();
         }
         if (this->t >= 300.0f && this->t < 600.0f) {
-            fn_801737CC(this->obj48);
+            EffectHandle_Draw(this->obj48);
         }
         this->cam->End();
     }
@@ -2703,13 +2577,13 @@ inline void clCSPartsExplain::Update() {
     t = this->t;
     if (t >= 300.0f && t < 600.0f) {
         if (300.0f == t) {
-            fn_80173B68(this->obj48, this->objs[1]->robj);
-            fn_80173C34(this->obj48);
+            HomingMarker_SetTarget(this->obj48, this->objs[1]->robj);
+            HomingMarker_Start(this->obj48);
         }
         if (550.0f == this->t) {
-            fn_80173BE8(this->obj48);
+            HomingMarker_Stop(this->obj48);
         }
-        fn_801737F0(this->obj48);
+        HomingMarker_Update(this->obj48);
     }
 
     t = this->t;
@@ -3303,7 +3177,7 @@ inline clCSPartsSales::~clCSPartsSales() {
         delete this->pair;
     }
     ObjListSetFull_Destroy((ObjListSetFull *)this->list, 1);
-    delete[] (BdText *)this->arr;
+    delete[] this->arr;
     this->arr = 0;
     delete g_drawManager;
     g_drawManager = 0;
@@ -5067,9 +4941,9 @@ clCSPartsSales::clCSPartsSales(int a)
     obj1AC->f14 = lbl_806D807C;
     obj1AC->f18 = lbl_806D8080;
     pair = new VObjPair;
-    arr = new BdText[2];
-    arr[0].f18 = 0;
-    arr[1].f18 = 0;
+    arr = new TextManager[2];
+    arr[0].font = 0;
+    arr[1].font = 0;
     font = AmSys_GetInfo();
     TexMgr_SetTexture(&arr[0], lbl_803675B4, font + 0x18);
     TexMgr_SetTexture(&arr[1], lbl_803675C4, font + 0x2C);

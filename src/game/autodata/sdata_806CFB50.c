@@ -17,7 +17,6 @@ extern char data_80491704_data_80491720[];
 extern char data_80491704_data_8049173C[];
 extern char data_80491704_data_80491874[];
 
-#pragma force_active on
 
 const char *lbl_806CFB50[2] = {
     (const char *)&lbl_8037617C, 0
@@ -44,4 +43,3 @@ float lbl_806CFB80 = 1.0f;
 unsigned char lbl_806CFB84 = 0x1;
 unsigned char lbl_806CFB85 = 0x1;
 
-#pragma force_active reset

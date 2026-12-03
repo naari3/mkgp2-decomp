@@ -41,7 +41,6 @@ typedef struct ItemObject_TickHornBlastShockwave_rodata_8032E54C_Pool {
     char s_088[24];
 } ItemObject_TickHornBlastShockwave_rodata_8032E54C_Pool;
 
-#pragma force_active on
 
 const char lbl_8032A890[] = "ef_explosion_dr1_joint";
 const char lbl_8032A8A8[] = "ef_explosion_dr2_joint";
@@ -482,4 +481,3 @@ const char lbl_8032D024[] = "11:Ttl Test";
 const char lbl_8032D030[] = "12:Prz Test";
 const char lbl_8032D03C[] = "13:Prx Test2";
 
-#pragma force_active reset

@@ -109,8 +109,8 @@ typedef struct ItemKart {
 void ISESlot_Deactivate(void *slot);
 void ISESlot_StopEffect(void *slot, int a, int b);
 void ItemEffectState_Init(void *state, int id);
-void fn_80173B68(void *p, int v);
-void fn_80173BE8(void *p);
+void HomingMarker_SetTarget(void *p, int v);
+void HomingMarker_Stop(void *p);
 
 static inline void ClearCurrentItem(ItemKart *kart)
 {
@@ -127,15 +127,15 @@ static inline void ClearCurrentItem(ItemKart *kart)
         ItemEffectState_Init(kart->effectState, -1);
     }
     kart->showAccessory = 0;
-    fn_80173B68(kart->accessory, 0);
-    fn_80173BE8(kart->accessory);
+    HomingMarker_SetTarget(kart->accessory, 0);
+    HomingMarker_Stop(kart->accessory);
     if (kart->helper35C != 0) {
         kart->helper35C->active = 0;
     }
     if (kart->helper360 != 0) {
         kart->helper360->active = 0;
     }
-    fn_80173BE8(kart->accessory);
+    HomingMarker_Stop(kart->accessory);
 }
 
 
@@ -168,7 +168,7 @@ static inline void ItemObject_WriteVec3At0x190To_ByValue(void *obj, Vec3 v) { It
 #endif
 extern void ItemObject_SetPair180(void *obj, int a, ItemKart *kart);
 extern void ItemObject_SetField168(void *obj, ItemKart *kart);
-extern unsigned char fn_80173BD0(void *p);
+extern unsigned char HomingMarker_IsLockedOn(void *p);
 extern ItemKart **ItemEffectMgr_GetPickedSlot(void *state);
 
 int AnimState_UpdateEquipped(ItemKart *kart)
@@ -255,7 +255,7 @@ int AnimState_UpdateEquipped(ItemKart *kart)
             ItemObject_WritePositionTo(obj, pos);
             ItemObject_WriteVec3At0x190To(obj, dir);
             ItemObject_SetPair180(obj, kart->contextSlot, kart);
-            if (kart->itemKind == 6 && fn_80173BD0(kart->accessory) && kart->effectState != 0 &&
+            if (kart->itemKind == 6 && HomingMarker_IsLockedOn(kart->accessory) && kart->effectState != 0 &&
                 ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
                 ItemObject_SetField168(obj, *ItemEffectMgr_GetPickedSlot(kart->effectState));
             }

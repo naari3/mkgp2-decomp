@@ -4,8 +4,6 @@
  * suffixed _pN and mapped back in tools/extab_user_renames.json.
  * -inline deferred: the parts are in reverse address order. */
 /* ==== game/clItemBoxManager_nm1.cpp (0x8005f868) ==== */
-#pragma cats off
-#pragma warn_notinlined off
 #include "game/types/clItemBox.h"
 #include "game/types/size_t.h"
 
@@ -373,8 +371,6 @@ self_p5->responders_p5.remove_if_p5(pred_p5);
 #pragma auto_inline reset
 
 /* ==== game/clItemBoxManager_ListDtors.cpp (0x8005f778) ==== */
-#pragma cats off
-#pragma warn_notinlined off
 void operator delete(void *ptr);
 struct ItemBoxListNode {
 ItemBoxListNode *prev;
@@ -409,8 +405,6 @@ ItemBoxResponders::~ItemBoxResponders() {}
 ItemBoxBoxes::~ItemBoxBoxes() {}
 
 /* ==== game/clItemBoxManager.cpp (0x8005f65c) ==== */
-#pragma cats off
-#pragma warn_notinlined off
 void *operator new(size_t size);
 void operator delete(void *ptr);
 extern "C" {
@@ -512,8 +506,6 @@ fn_8016CB4C();
 }
 
 /* ==== game/clItemBox_FactoryCreate.cpp (0x8005f5d8) ==== */
-#pragma cats off
-#pragma warn_notinlined off
 void *operator new(size_t size);
 void operator delete(void *p);
 #pragma auto_inline off
@@ -525,8 +517,6 @@ return new clItemBox(entry->x, entry->y, entry->z);
 }
 
 /* ==== game/SpawnTable.c (0x8005f5cc) ==== */
-#pragma cats off
-#pragma warn_notinlined off
 /* One spawn table row, as ItemBoxSpawnEntry above: flags bit 0 = no height,
  * bit 1 = end of table. */
 unsigned char IsSpawnTableTerminator(const ItemBoxSpawnEntry *entry) {

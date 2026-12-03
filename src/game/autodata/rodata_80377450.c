@@ -40,7 +40,6 @@ typedef struct lbl_803775C4_Row {
     float f_10;
 } lbl_803775C4_Row;
 
-#pragma force_active on
 
 const Vec NokoNoko_InitEntity_rodata_80377450[21] = {
     { 0.0f, 0.0f, 0.0f },
@@ -95,4 +94,3 @@ const int NokoNoko_Update_rodata_80377694[13] = {
     0, 0, 0, 0, 0
 };
 
-#pragma force_active reset
