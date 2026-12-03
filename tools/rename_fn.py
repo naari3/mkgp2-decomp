@@ -5,7 +5,8 @@
     python3 -I tools/rename_fn.py [--write] --file pairs.tsv     # OLD<TAB>NEW per line
 
 Replaces whole words in config/GNLJ82/symbols.txt, src/, include/ and
-tools/extab_user_renames.json (as text; the JSON is never re-dumped).
+tools/extab_user_renames.json, tools/extab_order.json and
+tools/text_order.json (as text; no JSON is re-dumped).
 Refuses when a new name already exists in symbols.txt or is given twice.
 Leaves alone the spellings that are not the symbol: a unit path
 (`game/fn_80123456.cpp`, `fn_80123456.c`) and a longer identifier.
@@ -49,7 +50,8 @@ def main():
     pat = re.compile(r'(?<![\w/])(%s)(?!\w|\.c\b|\.cpp\b)' % '|'.join(map(re.escape, m)))
     files = subprocess.check_output(
         ['git', 'grep', '-lwE', '|'.join(map(re.escape, m)), '--', 'src', 'include',
-         'config/GNLJ82/symbols.txt', 'tools/extab_user_renames.json'], cwd=ROOT, text=True).split('\n')
+         'config/GNLJ82/symbols.txt', 'tools/extab_user_renames.json',
+         'tools/extab_order.json', 'tools/text_order.json'], cwd=ROOT, text=True).split('\n')
     total = 0
     for f in filter(None, files):
         p = os.path.join(ROOT, f)
