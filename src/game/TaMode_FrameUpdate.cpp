@@ -6,6 +6,7 @@
  * Render is BtMode_RenderFrame (own TU). */
 /* These class names appear in the original RTTI string pool. */
 #include "game/TaModeInitPrivate.h"
+#include "game/types/LakituStart.h"
 #include "game/types/KartDriver.h"
 
 static inline int CcClass_Get() { return g_ccClass; }
@@ -315,7 +316,6 @@ void ItemSelect_Dtor(void *p, int flag);
 void Tachometer_Destroy(void);
 void HitMessageOverlay_Destroy(void);
 void HudManager_dtor(void *p, int flag);
-void LakituStart_Dtor(void *p, int flag);
 void Jyugemu_Flag_Dtor(void *p, int flag);
 void Jyugemu_ReverseFlag_Dtor(void *p, int flag);
 void LapBannerScene_Dtor(void *p, int flag);
@@ -553,7 +553,7 @@ clGameTimeAttack::~clGameTimeAttack()
     Tachometer_Destroy();
     HudManager_dtor(hud, 1);
     delete scene;
-    LakituStart_Dtor(lakitu, 1);
+    delete (LakituStart *)lakitu;
     Jyugemu_Flag_Dtor(jyugemuFlag, 1);
     Jyugemu_ReverseFlag_Dtor(jyugemuReverse, 1);
     LapBannerScene_Dtor(lapBanner, 1);

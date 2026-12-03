@@ -71,7 +71,7 @@ extern void *Sci2Card_Singleton_Get(void);
 extern void Sci2Card_Tick(void *card);
 extern void fn_802554DC(void);
 extern FrameIOSnapshot *AmSys_GetInfo(void);
-extern u32 OSGetTick(void);
+extern unsigned long OSGetTick(void);
 extern void **GetInputManager(void);
 extern void InputObj_TickAndDispatch(void **mgr);
 extern void *StrPcb_GetInstance(void);
@@ -173,18 +173,8 @@ void Frame_PostDrawOverlay(void) { /* 0x8002D978 size:0xC4 */
 
 /* The profiler scope timer (slot 0x15): its inline destructor runs at each
  * exit and the cleanup entry names the out-of-line copy. */
-class ScopedTimer {
-public:
-    ScopedTimer(int id) { slot = id; start = OSGetTick(); }
-    ~ScopedTimer() {
-        Profiler_RecordFrame(slot,
-            (float)(((OSGetTick() - start) * 8) /
-                ((*(u32 *)0x800000F8 / 4) / 125000)) / lbl_806D2294);
-    }
-private:
-    u32 start;
-    int slot;
-};
+#define SCOPEDTIMER_DIVISOR lbl_806D2294
+#include "game/types/ScopedTimer.h"
 
 void Frame_PostDraw_BackupBuffer(void) { /* 0x8002DA3C size:0x200 */
     FrameHook *hook;

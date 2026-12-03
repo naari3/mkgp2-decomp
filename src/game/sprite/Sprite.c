@@ -563,7 +563,7 @@ int SpriteAnim_Load(SpriteAnim *s, int id, unsigned char preload, short *params)
  *
  * Approach: `#pragma exceptions on` lets CW 1.3.2 auto-emit the
  * matching extab / extabindex entries, mirroring the
- * ~clInputJAMMA / LakituStart_Dtor recipe.
+ * ~clInputJAMMA / LakituStart::~LakituStart recipe.
  *
  * Schedule note: target asm interleaves
  *   lwz r3, lbl_806D16E4@sda21(r0)

@@ -15,6 +15,7 @@
  * The parts keep their own declarations, renamed with `_pN`
  * (tools/extab_user_renames.json maps them back). */
 #include "game/types/text_word.h"
+#include "game/types/LakituStart.h"
 #include "game/types/PlayerData.h"
 #include "game/types/reg_args.h"
 #include "game/types/bitfields.h"
@@ -133,7 +134,6 @@ void operator delete(void*);
 struct VSCamera { unsigned char bytes[0x2C]; VSCamera (float, float, int, int, void*); };
 #include "game/types/CarObject.h"
 #include "game/types/PathManager.h"
-#include "game/types/LakituStart.h"
 struct VSScene { unsigned char bytes[0x3084]; VSScene(void*); };
 #include "game/types/clCamera.h"
 #include "game/types/JyugemuFlag.h"
@@ -603,7 +603,7 @@ clGameBattle::~clGameBattle() {
         ProcessSystemTick((int)"citemsel tachometer hitface free!");
         HudManager_dtor(self->field24, 1);
         delete self->child;
-        LakituStart_Dtor(self->start, 1);
+        delete (LakituStart *)self->start;
         Jyugemu_Flag_Dtor(self->flag, 1);
         Jyugemu_ReverseFlag_Dtor(self->reverseFlag, 1);
         LapBannerScene_Dtor(self->banner, 1);
@@ -810,7 +810,7 @@ void KartItem_UpdateShadowBillboardAndViewport(void *car, void *scene, int flag)
 void Fog_UpdateFromCourseScene3D(void);
 void PathManager_UpdateAll(void *path);
 unsigned char LakituStart_UpdateCountdown(void *lakitu);
-void LakituStart_Dtor(void *lakitu, int flag);
+void __dt__11LakituStartFv(void *lakitu, int flag);
 void Jyugemu_Flag_Tick(void *flag);
 void Jyugemu_ReverseFlag_Tick(void *flag);
 void LapBannerScene_UpdateAndDriveAnim(void *banner);
@@ -1259,7 +1259,9 @@ int clGameBattle::Update()
     Fog_UpdateFromCourseScene3D();
     PathManager_UpdateAll(VSMode_FrameUpdate_bss_806D12F4);
     if (lakitu != 0 && !LakituStart_UpdateCountdown(lakitu)) {
-        LakituStart_Dtor(lakitu, 1);
+        /* the destructor is called directly with the delete flag: a
+         * delete-expression would test lakitu for null a second time */
+        __dt__11LakituStartFv(lakitu, 1);
         lakitu = 0;
     }
     Jyugemu_Flag_Tick(goalFlag);

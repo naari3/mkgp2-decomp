@@ -97,6 +97,7 @@ extern const BiribiriObstacleDesc BiribiriLand_rodata_80357F6C[9] = {
 
 C_REGION_END
 #pragma cplusplus on
+#include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/types/clShadow.h"
 struct BiribiriScene {
@@ -116,7 +117,9 @@ public:
     virtual int Update();
     virtual void Draw();
     virtual ~clCGamePC();
-    void *car, *lakitu, *environment, *scene;
+    void *car;
+    LakituStart *lakitu;
+    void *environment, *scene;
     ChallengeGoalCamera *goalCamera;
     clShadow *shadow;
     HSD_LObj *lights;
@@ -566,7 +569,6 @@ extern void ClRomTable_PurgeAll();
 extern void CourseEnvironment_Dtor(void *, int);
 extern void *GetRaceContextPtr();
 extern void ItemObjectManager_Reset();
-extern void LakituStart_Dtor(void *, int);
 extern void MemoryManager_TimedFree(void *);
 extern void Object_DtorWithGXSync(void *, int);
 extern void RankingTable_Init(void *);
@@ -651,7 +653,7 @@ clCGamePC::~clCGamePC()
         }
         SetActiveCamera(0, 0);
         delete (BiribiriVirtual *)self->scene;
-        LakituStart_Dtor(self->lakitu, 1);
+        delete self->lakitu;
         delete self->goalCamera;
         SetPlayerCarObject(0);
         delete (BiribiriCarVirtual *)self->car;
@@ -724,7 +726,6 @@ struct BLPlayerCar : CarObject {
         : CarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), 0, 0, 1, 3, 0, 0) {}
 };
 struct BLRenderObj { char pad0[0x238]; int x238; };
-#include "game/types/LakituStart.h"
 #include "game/types/HUD.h"
 #include "game/types/WeatherSystem.h"
 struct BLNormal3D { char data[0x5C]; BLNormal3D(const char *name, int arg); };

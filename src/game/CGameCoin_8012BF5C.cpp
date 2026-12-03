@@ -1,4 +1,5 @@
 #include "game/types/text_word.h"
+#include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 
 /* Assertion strings used by the JObj helpers. */
@@ -182,7 +183,6 @@ extern void CourseEnvironment_Dtor(void *, int);
 extern void InputCmd_Dtor(void *, int);
 extern void ItemObjectManager_Reset(void);
 extern void KartDriver_Dtor(void *, int);
-extern void LakituStart_Dtor(void *, int);
 extern void MemoryManager_TimedFree(void *);
 extern void Object_DtorWithGXSync(void *, int);
 extern void RankingTable_Init(void *);
@@ -1985,7 +1985,6 @@ struct KPRival {
     int x164;
     KPRival(int chara, void *start);
 };
-#include "game/types/LakituStart.h"
 #include "game/types/HUD.h"
 #include "game/types/WeatherSystem.h"
 struct KPShellPath { char data[0x20]; KPShellPath(); };
@@ -2372,7 +2371,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     SetActiveCamera(0, 0);
     SetCourseScene3D(0);
     delete scene;
-    LakituStart_Dtor(lakitu, 1);
+    delete lakitu;
     delete goalCam;
     SetPlayerCarObject(0);
     KartDriver_Dtor(driver, 1);

@@ -7,6 +7,7 @@ extern unsigned char lbl_806D7288[5];
  */
 
 #include "game/types/Vec3.h"
+#include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/types/LNode.h"
 #include "game/types/Trail.h"
@@ -83,7 +84,7 @@ struct clCGameMR : clCGame {
     virtual ~clCGameMR();
     float *courseData;
     Destroyable *car;
-    void *lakitu;
+    LakituStart *lakitu;
     void *environment;
     clCamera *scene;
     ChallengeGoalCamera *m1C;
@@ -242,7 +243,6 @@ extern Vec3 SuikaBall_Update_bss_80677C7C;
 extern void ClRomTable_PurgeAll();
 void CourseEnvironment_Dtor(void *p, int flag);
 extern void ItemObjectManager_Reset();
-void LakituStart_Dtor(void *p, int flag);
 void MemoryManager_Free(void *p);
 void MemoryManager_TimedFree(void *p);
 void Object_DtorWithGXSync(void *o, int flag);
@@ -736,7 +736,6 @@ struct PlayerCar : CarObject {
     PlayerCar(const float *x, const float *z, int chara)
         : CarObject(GetDisplayBufferIndex(), chara, *x, *z, GetCourseStartYaw(), 0, 0, 1, 0, 0, 0) {}
 };
-#include "game/types/LakituStart.h"
 #include "game/types/clCamera.h"
 #include "game/types/HUD.h"
 #include "game/types/WeatherSystem.h"
@@ -1056,7 +1055,7 @@ clCGameMR::~clCGameMR()
         }
         SetActiveCamera(0, 0);
         delete self->scene;
-        LakituStart_Dtor(self->lakitu, 1);
+        delete self->lakitu;
         delete self->m1C;
         SetPlayerCarObject(0);
         if (self->car != 0) {
