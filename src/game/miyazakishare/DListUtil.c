@@ -326,7 +326,6 @@ float LookupCos(float a) {
     return g_sinLut[(int)(lbl_806D9270 * (lbl_806D9274 * a + lbl_806D9290)) & 0xFFF];
 }
 
-#pragma push
 void DList_SetupVtxLayout(VtxDesc *verts) {
     const char *messages = lbl_80376F60;
     int i;
@@ -378,7 +377,6 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
         }
     }
 }
-#pragma pop
 
 #pragma push
 #pragma use_lmw_stmw on

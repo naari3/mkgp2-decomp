@@ -1,5 +1,4 @@
 #pragma cplusplus on
-#pragma push
 #include "game/ProfilerMetrics.h"
 
 extern "C" {
@@ -23,7 +22,6 @@ float MetricsTable_Get(int index) {
     return result;
 }
 }
-#pragma pop
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif
@@ -48,7 +46,6 @@ float Profiler_DrawBar(int x, int y, int index) {
     return ratio;
 }
 
-#pragma push
 
 void Profiler_RecordFrame(int slot, float value) {
     if (MetricSlot_IsOutOfRange(slot) == 1) {
@@ -56,7 +53,6 @@ void Profiler_RecordFrame(int slot, float value) {
     }
     g_metricsTable[slot].value += value;
 }
-#pragma pop
 
 #pragma push
 #pragma cplusplus on

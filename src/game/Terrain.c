@@ -360,7 +360,6 @@ unsigned char Terrain_FindTriangleAtPosition(TerrainStepper *stepper, float x, f
     return 0;
 }
 
-#pragma push
 /* 2D (XZ) segment intersection, 0x80036154..0x80036278. */
 
 unsigned char Math_SegmentIntersection2D(void *self, float ax, float az, float bx, float bz, float cx, float cz, float dx,
@@ -402,7 +401,6 @@ unsigned char Math_SegmentIntersection2D(void *self, float ax, float az, float b
     }
     return 0;
 }
-#pragma pop
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -481,14 +479,12 @@ unsigned char Terrain_WallSegmentTest(TerrainStepper *hit, TerrainCell *list, Te
 }
 #pragma pop
 
-#pragma push
 /* g_collisionData is two words (sdata_806CED58.c): the grid, then b. */
 void Collision_SetGlobalData(void *a, void *b) {
     void **data = (void **)&g_collisionData;
     data[0] = a;
     data[1] = b;
 }
-#pragma pop
 
 /* Two-sample position stepping against the course terrain, 0x800364D8..0x80036710. */
 

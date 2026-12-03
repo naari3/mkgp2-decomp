@@ -3,7 +3,6 @@
 #include "game/types/clNormal3D.h"
 #include "game/types/FinalLapBanner.h"
 #pragma cplusplus reset
-#pragma push
 /*
  * LapBannerScene @ 0x800882B8..0x80088700 (.text)
  *
@@ -204,7 +203,6 @@ void *LapBannerScene_Dtor(LapBannerScene *self, short flag) {
     }
     return self;
 }
-#pragma pop
 
 #pragma cplusplus on
 /* FinalLapBanner ctor @ 0x80088700..0x80088880. Builds the final-lap banner

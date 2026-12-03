@@ -605,7 +605,6 @@ void CoinSystem_UpdateAll(void)
 }
 
 #pragma cplusplus on
-#pragma push
 /*
  * 0x8013A534..0x8013A5BC: timed coin system update.
  */
@@ -626,12 +625,10 @@ extern "C" void CoinSystem_TimedUpdate(void)
     ScopedTimer t(0x25);
     CoinSystem_UpdateAll();
 }
-#pragma pop
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif
 
-#pragma push
 /* CoinSystem_RemoveCoins (0x8013A5BC): take up to `n` coins away from
  * `owner`. Coins in state 4 that belong to the owner are counted; every coin
  * of the owner then loses that many from its counter, and coins whose counter
@@ -684,10 +681,8 @@ int CoinSystem_RemoveCoins(CoinKart *owner, int n)
     owner->coins = held;
     return removed;
 }
-#pragma pop
 
 #pragma cplusplus on
-#pragma push
 /*
  * 0x8013A6F8..0x8013A778: coin system shutdown.
  */
@@ -716,7 +711,6 @@ extern "C" void CoinSystem_Shutdown(void)
     g_coinRows = 0;
     g_coinRowCount = 0;
 }
-#pragma pop
 
 #pragma push
 #pragma use_lmw_stmw on
