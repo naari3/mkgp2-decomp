@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLMAPEFFECTRB_H
 #define GAME_TYPES_CLMAPEFFECTRB_H
 
-#include "game/types/JObj.h"
+#include "game/types/HSD_JObj.h"
 #include "game/types/PartsCtx.h"
 #include "game/types/PartsList.h"
 #include "game/types/clMapEffect.h"
@@ -15,7 +15,7 @@ struct clMapEffectRB : clMapEffect {
     virtual void Update();
     virtual void Draw(int mask);
 
-    clMapEffectRB(JObj *root, int arg);
+    clMapEffectRB(HSD_JObj *root, int arg);
 };
 
 #endif /* GAME_TYPES_CLMAPEFFECTRB_H */

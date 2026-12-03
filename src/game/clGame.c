@@ -4732,7 +4732,7 @@ float TaMode_GetDemoCameraBookend_data_8040DE94[204] = {
  * wrappers, the cold reset, the RaceContext class (ctor / dtor / singleton)
  * and the static constructor of the driver array.
  * One TU: it owns the .bss pool 0x805AC600..0x805D2AA8, and
- * RaceFlow_ResetState_FullColdInit / RaceContext_InitDefaults reach several
+ * RaceFlow_ResetState_FullColdInit / the clGame constructor reach several
  * pool objects off one section anchor (`addi r5, r30, 0x6348`), which MWCC
  * only does in the unit that defines them. Merged from 14 over-split files;
  * each part keeps its own local views of the pool behind #define/#undef

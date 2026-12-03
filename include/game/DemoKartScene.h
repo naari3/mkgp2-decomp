@@ -18,101 +18,16 @@ typedef float Mtx[3][4];
 
 #include "game/types/Vec.h"
 
-struct HSD_JObj {
-    char pad00[0x14];
-    unsigned int flags;
-    char pad18[0x38 - 0x18];
-    float tx;
-    float ty;
-    float tz;
-    Mtx mtx;
-};
+#include "game/types/HSD_JObj.h"
 
-struct DemoAnimLeaf {
-    void *value;
-};
-struct DemoAnimNode {
-    void *opaque;
-    DemoAnimLeaf *next;
-};
-struct DemoDescriptor {
-    void *opaque;
-    DemoAnimNode *next;
-};
 
-static inline void *leaf_value(DemoAnimLeaf *leaf) {
-    if (leaf == 0) {
-        return 0;
-    }
-    return leaf->value;
-}
-static inline void *node_value(DemoAnimNode *node) {
-    if (node == 0) {
-        return 0;
-    }
-    return leaf_value(node->next);
-}
-static inline void *descriptor_value(DemoDescriptor *descriptor) {
-    if (descriptor == 0) {
-        return 0;
-    }
-    return node_value(descriptor->next);
-}
 
-extern "C" {
-void HSD_CObjAddAnim(void *cobj, void *anim);
-void HSD_CObjReqAnim(void *cobj, float frame);
-void HSD_CObjAnim(void *cobj);
-}
-
-/* Scene3D (0x3090 bytes, ctor Scene3D_Init). */
-struct DemoSceneBase {
-    virtual ~DemoSceneBase();
-    virtual unsigned char Ready();
-    virtual void Render();
-    void *camera;
-    unsigned char opaque8[0x2C - 0x8];
-    DemoDescriptor *descriptor;
-    unsigned char opaque30[0x3084 - 0x30];
-    unsigned char active;
-    DemoSceneBase(const char *path);
-};
-
-/* Course scene with a camera animation (vtable __vt__9clACamera). */
-struct DemoScene : DemoSceneBase {
-    float speed;
-    float frame;
-    DemoScene(const char *path, float s, float f) : DemoSceneBase(path) {
-        speed = s;
-        frame = f;
-    }
-#ifdef DEMO_SCENE_INLINE_DTOR
-    virtual ~DemoScene() {}
-#else
-    virtual ~DemoScene();
+/* The course camera: clACamera (DEMO_SCENE_INLINE_DTOR: this unit emits
+ * the weak copy of its destructor). */
+#ifndef DEMO_SCENE_INLINE_DTOR
+#define CLACAMERA_EXTERN_DTOR
 #endif
-    void Start(float f, float s) {
-        if (camera) {
-            active = 1;
-            frame = f;
-            speed = s;
-            HSD_CObjAddAnim(camera, descriptor_value(descriptor));
-            HSD_CObjReqAnim(camera, frame);
-            HSD_CObjAnim(camera);
-        }
-    }
-    void Tick(float still) {
-        if (still != speed) {
-            if (active) {
-                active = 0;
-            } else {
-                frame += speed;
-            }
-            HSD_CObjReqAnim(camera, frame);
-            HSD_CObjAnim(camera);
-        }
-    }
-};
+#include "game/types/clACamera.h"
 
 struct DemoNormal {
     unsigned char opaque[0x24];
@@ -192,7 +107,7 @@ void Object_RenderJObjTree(DemoNormal *n, int mask);
 void Object_DriveAnimMatrix(DemoNormal *n);
 void Object_DtorWithGXSync(DemoNormal *n, int del);
 HSD_JObj *ResolveJointByName(DemoNormal *n, const char *name);
-void SetCourseScene3D(DemoSceneBase *scene);
+void SetCourseScene3D(clCamera *scene);
 int SceneDrawList_RegisterArchive(void *archive, int layer);
 void SceneDrawList_Reset(void);
 void TransparentDraw_RemoveByOwner(int handle);
@@ -202,11 +117,11 @@ void SetPlayerCarObject(void *obj);
 void clDrawMan_Buckets_Reset(DrawMan *dm);
 void clDrawMan_EndFrame_NoOp(DrawMan *dm);
 void clDrawMan_Buckets_Dispatch(DrawMan *dm);
-void CObj_DebugVizPathFlush(DemoSceneBase *scene);
-void CObj_LoadProjMatrix(DemoSceneBase *scene, Vec *out);
-void CObj_ApplyScissor(DemoSceneBase *scene, Vec *out);
+void CObj_DebugVizPathFlush(clCamera *scene);
+void CObj_LoadProjMatrix(clCamera *scene, Vec *out);
+void CObj_ApplyScissor(clCamera *scene, Vec *out);
 void SceneFog_Apply(void);
-void DebugDraw_ScreenFill(DemoSceneBase *scene, int a, float f, int b, int c, unsigned char alpha, int d);
+void DebugDraw_ScreenFill(clCamera *scene, int a, float f, int b, int c, unsigned char alpha, int d);
 void KartDriver_RenderTimed(DemoDriver *driver, int a, int b);
 void KartDriver_Dtor(DemoDriver *driver, int del);
 void RenderObj_ItemStateMachine_Timed(DemoDriver *driver, int a, float b, float c);

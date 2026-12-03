@@ -1,12 +1,14 @@
 #ifndef GAME_TYPES_FLOWENTRY_H
 #define GAME_TYPES_FLOWENTRY_H
 
-/* Merged from 1 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+struct FlowObject;
+
+/* One row of the flow table the dispatcher runs (ends with create == 0). */
 typedef struct FlowEntry FlowEntry;
 struct FlowEntry {
-    /* 0x000 */ void *(*create) (void);
-    /* 0x004 */ unsigned char pad_004[0x8];
+    /* 0x000 */ struct FlowObject *(*create)(void);
+    /* 0x004 */ const char *name;
+    /* 0x008 */ int pad_8;
 };
 
 #endif /* GAME_TYPES_FLOWENTRY_H */

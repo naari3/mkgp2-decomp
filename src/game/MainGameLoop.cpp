@@ -2,8 +2,6 @@
 #include "game/FlowDispatcher_private.h"
 #include "game/CreditHud.h"
 extern "C" {
-unsigned int OSGetTick();
-void Profiler_RecordFrame(int, float);
 extern const float lbl_806D2280;
 extern unsigned char lbl_806D1191;
 #include "game/types/BackupData.h"
@@ -39,16 +37,7 @@ void Game_Shutdown();
 }
 #include "game/types/clInputInterface.h"
 extern "C" clInputInterface *InputMgr_GetPlayer(void *, unsigned int);
-class ScopedTimer {
-    unsigned int start;
-    int slot;
-public:
-    ScopedTimer(int id) { slot = id; start = OSGetTick(); }
-    ~ScopedTimer() {
-        Profiler_RecordFrame(slot, (float)(((OSGetTick() - start) << 3) /
-            ((*(volatile unsigned int *)0x800000F8 >> 2) / 125000)) / lbl_806D2280);
-    }
-};
+#include "game/types/ScopedTimer.h"
 extern "C" void MainGameLoop(FlowDispatcher *self)
 {
     const char *text = lbl_802E89A0;

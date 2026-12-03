@@ -24,7 +24,7 @@ void *DrawEffect_SpawnWithDescriptor(unsigned char type, const Vec *pos);
 struct clCGameDemoDK : clCGameDemo {
     unsigned char first;
     float time;
-    DemoScene *scene;
+    clACamera *scene;
     int drawHandle;
     DemoNormal *normal;
     DemoNormal *shells;
@@ -75,7 +75,7 @@ clCGameDemoDK::clCGameDemoDK() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    scene = new DemoScene(ChallengeDemoShell_data_806CF498, -1.0f, 0.0f);
+    scene = new clACamera(ChallengeDemoShell_data_806CF498, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new DemoNormal(ChallengeDemoShell_data_806CF498, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
@@ -128,10 +128,10 @@ int clCGameDemoDK::Update() {
     Object_SetField8_AndDirty(normal, time);
     clNormal3D_Exec(normal);
     {
-        DemoScene *s = scene;
+        clACamera *s = scene;
         float t = time;
         if (!(s->frame < 0.0f) && !(t < 0.0f)) {
-            s->active = 1;
+            s->restart = 1;
             s->frame = t;
         }
     }

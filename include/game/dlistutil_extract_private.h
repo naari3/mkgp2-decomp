@@ -105,16 +105,10 @@ static inline unsigned char DListMatrixDirty(HSD_JObj *jobj) {
     return dirty;
 }
 
-typedef struct DListJObjMatrixView {
-    unsigned char pad[0x44];
-    float matrix[3][4];
-} DListJObjMatrixView;
-
 static inline MtxPtr DListGetMatrix(HSD_JObj *jobj) {
     if (!jobj) __assert(lbl_806D9280, 0x47c, lbl_806D9288);
     if (jobj && DListMatrixDirty(jobj)) HSD_JObjSetupMatrixSub(jobj);
-    /* The canonical partial HSD_JObj header leaves the matrix inside _pad_1c. */
-    return ((DListJObjMatrixView *)jobj)->matrix;
+    return jobj->mtx;
 }
 
 #endif

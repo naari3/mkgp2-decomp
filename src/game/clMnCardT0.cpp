@@ -10,7 +10,7 @@ extern int lbl_806D19B8, lbl_806D0108, lbl_806D00C8;
 void SetSyncTarget(int); void *TextRenderer_GetInstance();
 void clMnYesNoManager_Load(int); void clMnPopupManager_Load(int); void PreloadResource(int);
 char *__dynamic_cast(void *, int, void *, void *, int);
-void clMnPopupManager_Free(); void clMnYesNoManager_Free(); void fn_801F8E54();
+void clMnPopupManager_Free(); void clMnYesNoManager_Free(); void CardName_ReleaseTexture();
 void SpriteHandle_DrawAllLayersThunk2(); void clMnPopupManager_Draw(); void clMnYesNoManager_Draw();
 void HSD_StateInvalidate(int); void clMnPopupManager_Update(); void clMnYesNoManager_Update();
 }
@@ -214,7 +214,7 @@ void clMnCardT0::Draw() { seq.p->Draw(); }
 
 clMnCard::~clMnCard() {
     MnTaskManager_KillAll(seq.p);
-    clMnPopupManager_Free(); clMnYesNoManager_Free(); fn_801F8E54();
+    clMnPopupManager_Free(); clMnYesNoManager_Free(); CardName_ReleaseTexture();
 }
 extern "C" clMnCard *clMnCard_Create() { return new clMnCard; }
 void clMnCard::Destroy() { delete this; }

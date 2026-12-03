@@ -11,7 +11,8 @@ void* operator new(size_t);
 void operator delete(void*);
 #include "game/types/clCamera.h"
 struct FKDriver;
-#include "game/types/TexMgr.h"
+#define TEXTMANAGER_EXTERN_CTOR
+#include "game/types/TextManager.h"
 #include "game/types/LObjList.h"
 struct FKVec { float x, y, z; };
 /* .rodata 0x8039E508..0x8039E9F8 */
@@ -94,15 +95,7 @@ static const FKVec s_position = { 10.0f, -5.5f, 3.0f };
 #include "game/types/clFlowProcess.h"
 #include "game/types/InputState.h"
 #include "game/types/Sprite.h"
-struct FKResource {
-    int id, chain, mode, opaqueC;
-    unsigned char enabled, opaque11[3];
-    float x, y, z, scaleX, scaleY, angle, width, height;
-    int parameters[4];
-    unsigned char opaque44[0x14];
-    FKResource();
-    ~FKResource() {}
-};
+#include "game/types/ResCtrl.h"
 struct FKDriver { unsigned char opaque[0x384]; FKDriver(int, int, float*, int, int, int); };
 
 class clFlowKart : public clFlowProcess {
@@ -120,8 +113,8 @@ public:
     float matrix[12];
     FKVec position;
     Sprite* sprites[6];
-    TexMgr* texture;
-    FKResource resource;
+    TextManager* texture;
+    ResCtrl resource;
     clFlowKart();
     void UpdateDisplay(int);
     int HandleConfirm();
@@ -146,8 +139,8 @@ unsigned char RenderObj_ItemStateMachine_Timed(FKDriver*, int, float, float);
 unsigned char FlowTimer_Set(float);
 unsigned char FlowGuide_Open(int);
 const char* GetTextureByIdAndLang(unsigned int, int);
-void TexMgr_SetTexture(TexMgr*, const char*, ...);
-void TexMgr_SetPos(TexMgr*, float, float);
+void TexMgr_SetTexture(TextManager*, const char*, ...);
+void TexMgr_SetPos(TextManager*, float, float);
 int isJapanese();
 int GetCoinMilage(PlayerData *);
 unsigned char InitRumbleController(unsigned char);
@@ -242,23 +235,23 @@ clFlowKart::clFlowKart() {
     }
     FlowTimer_Set(lbl_806DA144);
     FlowGuide_Open(0x1ae2);
-    texture = new TexMgr;
+    texture = new TextManager;
     TexMgr_SetTexture(texture, GetTextureByIdAndLang(indexed_value(lbl_8039E96C, g_characterId) + 0x95, -1));
     TexMgr_SetPos(texture, lbl_806DA17C, lbl_806DA14C);
-    texture->spacing = !isJapanese() ? lbl_806DA180 : lbl_806DA184;
-    resource.id = 0x1d5c;
-    resource.width = lbl_806DA188;
-    resource.height = lbl_806DA188;
-    resource.enabled = 1;
+    texture->advance = !isJapanese() ? lbl_806DA180 : lbl_806DA184;
+    resource.resId = 0x1d5c;
+    resource.scaleX = lbl_806DA188;
+    resource.scaleY = lbl_806DA188;
+    resource.flag = 1;
     resource.x = lbl_806DA18C;
     resource.y = lbl_806DA154;
     resource.z = lbl_806DA15C;
     character = g_characterId;
     if (GetCoinMilage(&g_playerData) < g_kartEnhancedUnlockThreshold[character]) {
-        resource.parameters[0] = -256;
-        resource.parameters[1] = -256;
-        resource.parameters[2] = -256;
-        resource.parameters[3] = -256;
+        resource.colors[0] = -256;
+        resource.colors[1] = -256;
+        resource.colors[2] = -256;
+        resource.colors[3] = -256;
     }
     InitRumbleController(1);
 }

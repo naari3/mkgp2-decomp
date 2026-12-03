@@ -34,7 +34,7 @@ const char *ChallengeDemoUra_data_806CF52C = lbl_803561AC;
 struct clCGameDemoRB : clCGameDemo {
     unsigned char first;
     float time;
-    DemoScene *scene;
+    clACamera *scene;
     int drawHandle;
     DemoNormal *normal;
     DemoNormal *obj;
@@ -84,7 +84,7 @@ clCGameDemoRB::clCGameDemoRB() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    scene = new DemoScene(ChallengeDemoUra_data_806CF520, -1.0f, 0.0f);
+    scene = new clACamera(ChallengeDemoUra_data_806CF520, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new DemoNormal(ChallengeDemoUra_data_806CF520, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
@@ -142,10 +142,10 @@ int clCGameDemoRB::Update() {
     Object_SetField8_AndDirty(normal, time);
     clNormal3D_Exec(normal);
     {
-        DemoScene *s = scene;
+        clACamera *s = scene;
         float t = time;
         if (!(s->frame < 0.0f) && !(t < 0.0f)) {
-            s->active = 1;
+            s->restart = 1;
             s->frame = t;
         }
     }

@@ -150,10 +150,10 @@ extern "C" void clItemBoxManager_Update_Inner(clItemBoxManager *self);
 extern "C" void clItemBoxManager_Draw_Inner(clItemBoxManager *self);
 
 
-struct Vec3 {
+struct BoxVec3 {
 float x, y, z;
-Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
-~Vec3() {}
+BoxVec3(float a, float b, float c) : x(a), y(b), z(c) {}
+~BoxVec3() {}
 };
 template <class T> inline ListNode_p5<T> *EraseListNodes(ListImpl<T> *self, ListNode_p5<T> *first, ListNode_p5<T> *last)
 {
@@ -309,7 +309,7 @@ continue;
 for (rt.node = (ListNode_p5<void *> *)self->responders.head.next; rt.node != responderEnd; ++rt) {
 void *responder = *rt;
 float *p = clItemBoxResponder_GetBoundPosVec3(responder);
-Vec3 d(p[0], p[1], p[2]);
+BoxVec3 d(p[0], p[1], p[2]);
 d.x -= box->position.x;
 d.y -= box->position.y;
 d.z -= box->position.z;

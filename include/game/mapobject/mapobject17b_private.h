@@ -11,24 +11,9 @@ typedef float Mtx[3][4];
 
 #include "game/types/ModelEntry.h"
 
-struct HSD_JObj {
-    char pad00[0x14];
-    unsigned int flags;
-    char pad18[0x4];
-    float rotX;
-    float rotY;
-    float rotZ;
-    char pad28[0x10];
-    Vec3f translate;
-};
+#include "game/types/HSD_JObj.h"
 
-class clNormal3D {
-public:
-    clNormal3D(const void *desc, int flags);
-    char pad[0x24];
-    void *archive;  /* 0x24: the loaded archive (Archive_GetCurrent) */
-    char pad28[0x34];
-};
+#include "game/types/clNormal3D.h"
 
 extern "C" {
 extern const char lbl_80376138[];
@@ -86,7 +71,7 @@ static inline void HSD_JObjSetRotationX(HSD_JObj *jobj, float x) {
     if (jobj->flags & 0x20000) {
         __assert(lbl_806D8EA8, 0x2A5, lbl_803761AC);
     }
-    jobj->rotX = x;
+    jobj->rotate.x = x;
     if (!(jobj->flags & 0x02000000) && jobj != 0) {
         HSD_JObjSetMtxDirty(jobj);
     }
@@ -99,7 +84,7 @@ static inline void HSD_JObjSetRotationY(HSD_JObj *jobj, float y) {
     if (jobj->flags & 0x20000) {
         __assert(lbl_806D8EA8, 0x2B9, lbl_803761AC);
     }
-    jobj->rotY = y;
+    jobj->rotate.y = y;
     if (!(jobj->flags & 0x02000000) && jobj != 0) {
         HSD_JObjSetMtxDirty(jobj);
     }
@@ -112,7 +97,7 @@ static inline void HSD_JObjSetRotationZ(HSD_JObj *jobj, float z) {
     if (jobj->flags & 0x20000) {
         __assert(lbl_806D8EA8, 0x2CD, lbl_803761AC);
     }
-    jobj->rotZ = z;
+    jobj->rotate.z = z;
     if (!(jobj->flags & 0x02000000) && jobj != 0) {
         HSD_JObjSetMtxDirty(jobj);
     }

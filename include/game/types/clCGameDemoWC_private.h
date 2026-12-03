@@ -19,98 +19,11 @@ typedef float Mtx[3][4];
 
 #include "game/types/Vec.h"
 
-struct HSD_JObj {
-    char pad00[0x14];
-    unsigned int flags;
-    char pad18[0x38 - 0x18];
-    float tx;
-    float ty;
-    float tz;
-    Mtx mtx;
-};
+#include "game/types/HSD_JObj.h"
 
-struct DemoAnimLeaf {
-    void *value;
-};
-struct DemoAnimNode {
-    void *opaque;
-    DemoAnimLeaf *next;
-};
-struct DemoDescriptor {
-    void *opaque;
-    DemoAnimNode *next;
-};
 
-static inline void *leaf_value(DemoAnimLeaf *leaf) {
-    if (leaf == 0) {
-        return 0;
-    }
-    return leaf->value;
-}
-static inline void *node_value(DemoAnimNode *node) {
-    if (node == 0) {
-        return 0;
-    }
-    return leaf_value(node->next);
-}
-static inline void *descriptor_value(DemoDescriptor *descriptor) {
-    if (descriptor == 0) {
-        return 0;
-    }
-    return node_value(descriptor->next);
-}
 
-extern "C" {
-void HSD_CObjAddAnim(void *cobj, void *anim);
-void HSD_CObjReqAnim(void *cobj, float frame);
-void HSD_CObjAnim(void *cobj);
-}
-
-/* Scene3D (0x3090 bytes, ctor Scene3D_Init). */
-struct clCamera {
-    virtual ~clCamera();
-    virtual unsigned char Ready();
-    virtual void Render();
-    void *camera;
-    unsigned char opaque8[0x2C - 0x8];
-    DemoDescriptor *descriptor;
-    unsigned char opaque30[0x3084 - 0x30];
-    unsigned char active;
-    unsigned char tailPadding[3];
-    clCamera(const char *path);
-};
-
-/* Course scene with a camera animation (vtable __vt__9clACamera). */
-struct clACamera : clCamera {
-    float speed;
-    float frame;
-    clACamera(const char *path, float s, float f) : clCamera(path) {
-        speed = s;
-        frame = f;
-    }
-    virtual ~clACamera() {}
-    void Start(float f, float s) {
-        if (camera) {
-            active = 1;
-            frame = f;
-            speed = s;
-            HSD_CObjAddAnim(camera, descriptor_value(descriptor));
-            HSD_CObjReqAnim(camera, frame);
-            HSD_CObjAnim(camera);
-        }
-    }
-    void Tick(float still) {
-        if (still != speed) {
-            if (active) {
-                active = 0;
-            } else {
-                frame += speed;
-            }
-            HSD_CObjReqAnim(camera, frame);
-            HSD_CObjAnim(camera);
-        }
-    }
-};
+#include "game/types/clACamera.h"
 
 struct DemoNormal {
     unsigned char opaque[0x24];

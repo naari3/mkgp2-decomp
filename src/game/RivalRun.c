@@ -42,25 +42,25 @@ struct RRScene {
 
 /* The mini-game classes (RTTI names "clCGameRB", "clCGame", "clJobRunner"). */
 #include "game/types/clJobRunner.h"
-struct RICarObject; struct RILakituStart; struct RIInputManager; 
-struct RIGoalCamera; struct clShadow; struct HSD_LObj; struct RIPathManager; struct RIHUD;
-struct RICollChecker; struct RIRival;
+struct CarObject; struct LakituStart; struct InputManager; 
+struct ChallengeGoalCamera; struct clShadow; struct HSD_LObj; struct PathManager; struct RaceHud;
+struct ObjCollChecker; struct RIRival;
 #include "game/types/clCGame.h"
 /* Race a rival kart (MiniGame mode 3). */
 struct clCGameRB : clCGame {
     virtual int Update();
     virtual void Draw();
     virtual ~clCGameRB();
-    RICarObject *car;           /* 0x08 */
-    RILakituStart *lakitu;      /* 0x0C */
-    RIInputManager *environment; /* 0x10 */
+    CarObject *car;           /* 0x08 */
+    LakituStart *lakitu;      /* 0x0C */
+    InputManager *environment; /* 0x10 */
     clCamera *scene;            /* 0x14 */
-    RIGoalCamera *goalCamera;   /* 0x18 */
+    ChallengeGoalCamera *goalCamera;   /* 0x18 */
     clShadow *shadow;           /* 0x1C */
     HSD_LObj *lights;           /* 0x20 */
-    RIPathManager *participants; /* 0x24 */
-    RIHUD *hud;                 /* 0x28 */
-    RICollChecker *collision;   /* 0x2C */
+    PathManager *participants; /* 0x24 */
+    RaceHud *hud;                 /* 0x28 */
+    ObjCollChecker *collision;   /* 0x2C */
     RIRival *rival;             /* 0x30 */
     unsigned char active;       /* 0x34 */
     unsigned char x35;
@@ -1629,7 +1629,7 @@ extern struct clShadow *g_raceCamera;
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 
 /* --- function index (1 fns, .text 0x80136BA8..0x80136EA0) ---
- * [  0] 0x80136BA8 size:0x2F8   global RivalRun_Destroy
+ * [  0] 0x80136BA8 size:0x2F8   global __dt__9clCGameRBFv
  */
 
 /* --- native C++ island (deleting-destructor shape, see BiribiriLand.c) --- */
@@ -1735,7 +1735,7 @@ C_REGION_BEGIN
 /* refine if the real prototype matters for header consumers. */
 extern float *CarObject_GetTransformMatrix(void *car);
 extern void CarObject_SetPosition(void *car, void *pos);
-extern int CourseData_GetDefaultPathKey_Safe(void);
+extern void *CourseData_GetDefaultPathKey_Safe(void);
 extern void CourseData_GetOrCreate(int a, int b, int c);
 extern void CourseObjectManager_Init();
 extern void DMAChannelManager_Init();
@@ -1784,24 +1784,18 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 typedef struct RIVec { float x, y, z; } RIVec;
-struct RIInputManager { char data[0x37C]; RIInputManager(); };
+#include "game/types/InputManager.h"
 #include "game/types/clShadow.h"
-struct RICarObject {
-    char data[0x118];
-    RICarObject(int disp, int chara, float x, float z, float yaw, int cc, int a, int b, int c, int d, int e);
-};
+#include "game/types/CarObject.h"
 static inline int RIGetCC() { return (int)g_ccClass; }
 static inline int RIGetChara() { return (int)g_characterId; }
-struct RIPlayerCar : RICarObject {
+struct RIPlayerCar : CarObject {
     RIPlayerCar(RIVec *pos, int chara, int cc)
-        : RICarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 1, -1, 0, 0) {}
+        : CarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 1, -1, 0, 0) {}
 };
 struct RIRenderObj { char pad0[0x238]; int x238; };
-struct RIPathManager {
-    char data[0x4E8];
-    RIPathManager(int key, void *car, void *render, float *x, float *y, float *z);
-};
-struct RICollChecker { char data[0x18]; RICollChecker(); };
+#include "game/types/PathManager.h"
+#include "game/types/ObjCollChecker.h"
 struct RIRivalInfo {
     int holdFrames;    /* 0x00 */
     float speed;       /* 0x04 */
@@ -1815,9 +1809,9 @@ struct RIFollower {
 };
 struct RIRival {
     RIRivalInfo *info;      /* 0x00 */
-    RICarObject *car;       /* 0x04 */
+    CarObject *car;       /* 0x04 */
     RIVec pos;              /* 0x08 */
-    RIPathManager *path;    /* 0x14 */
+    PathManager *path;    /* 0x14 */
     int pathSlot;           /* 0x18 */
     int raceSlot;           /* 0x1C */
     RIFollower *follower;   /* 0x20 */
@@ -1831,16 +1825,16 @@ struct RIRival {
     int aimFrames;          /* 0x48 */
     float accelScale;       /* 0x4C */
     void *render;           /* 0x50 */
-    RIRival(RIPathManager *path, int arg, void *course);
+    RIRival(PathManager *path, int arg, void *course);
 };
-struct RIRivalCar : RICarObject {
+struct RIRivalCar : CarObject {
     RIRivalCar(RIVec *pos, int cc, int lod)
-        : RICarObject(6, 0, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 0, lod, 0, 0) {}
+        : CarObject(6, 0, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 0, lod, 0, 0) {}
 };
-struct RILakituStart { char data[0x58]; RILakituStart(const void *data, int arg, float x, float y, float z); };
-struct RIGoalCamera { char data[8]; RIGoalCamera(); };
-struct RIHUD { char data[0x80]; RIHUD(RIPathManager *path); };
-struct RIWeatherSystem { char data[0x1B4]; RIWeatherSystem(int arg); };
+#include "game/types/LakituStart.h"
+#include "game/types/ChallengeGoalCamera.h"
+#include "game/types/RaceHud.h"
+#include "game/types/WeatherSystem.h"
 
 
 
@@ -1876,7 +1870,7 @@ clCGameRB::clCGameRB() {
     ItemObjectManager_Init();
     CourseObjectManager_Init();
     SetReverseRoundFlag(0);
-    environment = new RIInputManager;
+    environment = new InputManager;
     CourseData_GetOrCreate(6, 0, 0);
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
@@ -1897,19 +1891,19 @@ clCGameRB::clCGameRB() {
     *(void **)&g_playerRenderObj = CarObject_GetRenderObj(car);
     SetPlayerCarObject(car);
     mtx = CarObject_GetTransformMatrix(car);
-    participants = new RIPathManager(CourseData_GetDefaultPathKey_Safe(), car, CarObject_GetRenderObj(car), &mtx[12], &mtx[13], &mtx[14]);
-    collision = new RICollChecker;
-    *(RICollChecker **)&g_objCollChecker = collision;
+    participants = new PathManager(CourseData_GetDefaultPathKey_Safe(), car, CarObject_GetRenderObj(car), &mtx[12], &mtx[13], &mtx[14]);
+    collision = new ObjCollChecker;
+    *(ObjCollChecker **)&g_objCollChecker = collision;
     rival = new RIRival(participants, 1, course);
     rival->render = CarObject_GetRenderObj(car);
-    lakitu = new RILakituStart(lbl_8035C22C, 0, 0.0f, 0.0f, 0.0f);
+    lakitu = new LakituStart(lbl_8035C22C, 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry((int)g_characterId, -1));
-    goalCamera = new RIGoalCamera;
+    goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);
     camA += 10.0f;
     Scene3D_SetupProjection(scene, camA, camB);
-    hud = new RIHUD(participants);
+    hud = new RaceHud(participants);
     HUD_RegisterOverlay(hud, 6, 0);
     HUD_RegisterOverlay(hud, 0xA, 0);
     HUD_RegisterOverlay(hud, 0xC, 0);
@@ -1928,7 +1922,7 @@ clCGameRB::clCGameRB() {
     PreloadItemResources(0x3E);
     PreloadItemResources(0x6C);
     if (*(void **)&g_weatherSystem == 0) {
-        *(void **)&g_weatherSystem = new RIWeatherSystem(1);
+        *(void **)&g_weatherSystem = new WeatherSystem(1);
     }
     SetResourceLoadingFlag(1);
 }
@@ -1940,7 +1934,7 @@ extern int PathManager_RegisterCarObject(void *path, float *x, float *y, float *
 C_REGION_END
 #pragma cplusplus on
 
-RIRival::RIRival(RIPathManager *p, int startSlot, void *course) {
+RIRival::RIRival(PathManager *p, int startSlot, void *course) {
     int i;
     const RIRivalInfo *courseInfo = (const RIRivalInfo *)course;
 

@@ -5,7 +5,7 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void RaceContext_Dtor();
+extern void __dt__6clGameFv();
 extern void dtor_8009DCE0();
 extern char lbl_806CF130[];
 extern char data_8040E450_data_806CF138[];

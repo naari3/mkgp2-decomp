@@ -3,8 +3,6 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-/* Bitpack state is initialized and consumed exclusively by the bitpack API. */
-typedef struct CardBitpackState { u32 opaque[6]; } CardBitpackState;
 typedef struct CardUnlockRule {
     int id, category, savedFlag, group, slot;
 } CardUnlockRule;

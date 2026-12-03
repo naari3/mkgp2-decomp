@@ -43,7 +43,7 @@ extern unsigned int g_itemBoxManager;
 extern unsigned int __vt__9clCGameWC[];
 
 /* --- function index (1 fns, .text 0x800ACD60..0x800ACFC0) ---
- * [  0] 0x800ACD60 size:0x260   global ReverseChallenge_Dtor
+ * [  0] 0x800ACD60 size:0x260   global __dt__9clCGameWCFv
  */
 
 }
@@ -339,21 +339,18 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 typedef struct RCVec { float x, y, z; } RCVec;
-struct RCInputManager { char data[0x37C]; RCInputManager(); };
-struct RCCarObject {
-    char data[0x118];
-    RCCarObject(int disp, int chara, float x, float z, float yaw, int a, int b, int c, int d, int e, int f);
-};
-struct RCPlayerCar : RCCarObject {
+#include "game/types/InputManager.h"
+#include "game/types/CarObject.h"
+struct RCPlayerCar : CarObject {
     RCPlayerCar(RCVec *pos, int chara)
-        : RCCarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, BuildOrientationFromYaw(GetCourseStartYaw() + 3.141592f), 0, 0, 1, 0, 0, 0) {}
+        : CarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, BuildOrientationFromYaw(GetCourseStartYaw() + 3.141592f), 0, 0, 1, 0, 0, 0) {}
 };
 struct RCRenderObj { char pad0[0x238]; int x238; };
-struct RCLakituStart { char data[0x58]; RCLakituStart(const void *data, int arg, float x, float y, float z); };
-struct RCGoalCamera { char data[8]; RCGoalCamera(); };
-struct RCHUD { char data[0x80]; RCHUD(int arg); };
+#include "game/types/LakituStart.h"
+#include "game/types/ChallengeGoalCamera.h"
+#include "game/types/HUD.h"
 struct RCBananaData { char data[0x10]; RCBananaData(int ura); };
-struct RCWeatherSystem { char data[0x1B4]; RCWeatherSystem(int arg); };
+#include "game/types/WeatherSystem.h"
 
 struct RCDirLine {
     RCVec a;
@@ -395,14 +392,14 @@ struct clCGameWC : clCGame {
     virtual int Update();
     virtual void Draw();
     virtual ~clCGameWC();
-    RCInputManager *environment;
+    InputManager *environment;
     clShadow *shadow;
     HSD_LObj *lights;
-    RCCarObject *car;
-    RCLakituStart *lakitu;
+    CarObject *car;
+    LakituStart *lakitu;
     clCamera *scene;
-    RCGoalCamera *goalCam;
-    RCHUD *hud;
+    ChallengeGoalCamera *goalCam;
+    HUD *hud;
     RCDirLine *dirLine;
     RCQuadEdges *edges;
     RCBananaData *banana;
@@ -424,7 +421,7 @@ clCGameWC::clCGameWC() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    environment = new RCInputManager;
+    environment = new InputManager;
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);
@@ -441,14 +438,14 @@ clCGameWC::clCGameWC() {
         r->x238 = 1;
     }
     SetPlayerCarObject(car);
-    lakitu = new RCLakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
+    lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
-    goalCam = new RCGoalCamera;
+    goalCam = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);
     camA += 10.0f;
     Scene3D_SetupProjection(scene, camA, camB);
-    hud = new RCHUD(0);
+    hud = new HUD(0);
     HUD_RegisterOverlay(hud, 6, 0);
     HUD_RegisterOverlay(hud, 0x11, 0);
     HUD_RegisterOverlay(hud, 0x12, 0);
@@ -473,7 +470,7 @@ clCGameWC::clCGameWC() {
     dirLine = new RCDirLine;
     edges = new RCQuadEdges;
     if (*(void **)&g_weatherSystem == 0) {
-        *(void **)&g_weatherSystem = new RCWeatherSystem(1);
+        *(void **)&g_weatherSystem = new WeatherSystem(1);
     }
     SetResourceLoadingFlag(1);
 }

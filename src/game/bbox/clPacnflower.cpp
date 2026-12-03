@@ -131,7 +131,7 @@ clPacnflower::clPacnflower() {
         break;
     }
     if (!resource || !pos || !rot || count == 0) return;
-    model = new clNormal3D(resource,0);
+    model = new clNormal3D((const char *)resource,0);
     clNormal3D_SetScale(model,0.0f,0,1.0f,0.0f,0.0f);
     frames = (ObjViewFrame *)AllocArray(count * sizeof(ObjViewFrame));
     for (int i=0; i<count; i++) {

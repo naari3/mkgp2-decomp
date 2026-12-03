@@ -11,12 +11,7 @@ void operator delete(void *p) throw();
 
 #include "game/types/clMapEffectParts.h"
 
-struct clLensFlare : clMapEffectParts {
-    char pad[0x78];
-    virtual void Enable(int on);
-    virtual ~clLensFlare();
-    clLensFlare(const char *res, float x, float y, float z, float scale, float spread);
-};
+#include "game/types/clLensFlare.h"
 
 struct clDNLensflare : clMapEffectParts {
     clLensFlare *flares[4];

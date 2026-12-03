@@ -75,7 +75,7 @@ struct KartRender {
     /* 0x304 */ struct ItemEffectBus *status;
 };
 
-extern "C" int fn_8023D1B4(KartRender *kart);
+extern "C" int KartSlot_GetHitFaceVariant(KartRender *kart);
 
 #include "game/types/Sprite.h"
 
@@ -542,7 +542,7 @@ void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
     } else if (st->mask & 0x80000000000ULL) {
         mode = 3;
     } else if (st->mask & 0x10000000000000ULL) {
-        int n = fn_8023D1B4(kart);
+        int n = KartSlot_GetHitFaceVariant(kart);
         if (n < 0) {
             mode = 7;
         } else {

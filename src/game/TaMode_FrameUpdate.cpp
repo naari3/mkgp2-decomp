@@ -5,8 +5,6 @@
  * the vtable through the .data section anchor (target: anchor+0x658).
  * Render is BtMode_RenderFrame (own TU). */
 /* These class names appear in the original RTTI string pool. */
-#define GameModeBase clGameWorld
-#define TaMode clGameTimeAttack
 #include "game/TaModeInitPrivate.h"
 #include "game/types/KartDriver.h"
 
@@ -213,8 +211,8 @@ static inline void SelectTaRecord(TaRecord *&record, int reversed, int cup)
 
 }
 namespace tadtor {
-/* TaMode_Dtor (0x800A38F8): deleting destructor of the time-attack mode
- * scene; the time-attack counterpart of RaceScene_Dtor (ghost kart, ghost
+/* clGameTimeAttack::~clGameTimeAttack (0x800A38F8): deleting destructor of the time-attack mode
+ * scene; the time-attack counterpart of ~clGameSingle (ghost kart, ghost
  * buffer and TA HUD instead of the AI and item HUD). */
 
 struct Deletable {
@@ -379,7 +377,7 @@ static inline void ApplyTimeAttackRaceParams() {
     g_lapBonusTimeDelta = table[g_cupId - 1][g_ccClass][g_longRoundFlag].lapBonus;
 }
 
-TaMode::TaMode() {
+clGameTimeAttack::clGameTimeAttack() {
     float startX, startY;
     HSD_RandSeedPtr = &TaMode_Init_bss_806D13CC;
     *HSD_RandSeedPtr = lbl_806D1110;
@@ -536,7 +534,7 @@ TaMode::TaMode() {
     DebugPrintf("---RACE ----------------------------------------\n");
 }
 
-TaMode::~TaMode()
+clGameTimeAttack::~clGameTimeAttack()
 {
     using namespace tadtor;
 
@@ -604,7 +602,7 @@ TaMode::~TaMode()
     tadtor::SetCourseScene3D(0);
 }
 
-int TaMode::FrameUpdate()
+int clGameTimeAttack::Update()
 {
     using namespace tafu;
     using tafu::CarObject_GetRenderObj;

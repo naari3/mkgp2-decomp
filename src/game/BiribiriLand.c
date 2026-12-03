@@ -587,7 +587,7 @@ extern unsigned int g_itemBoxManager;
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 
 /* --- function index (1 fns, .text 0x80134D68..0x80134FF0) ---
- * [  0] 0x80134D68 size:0x288   global BiribiriLand_Destroy
+ * [  0] 0x80134D68 size:0x288   global __dt__9clCGamePCFv
  */
 
 /* --- forward decls --- */
@@ -717,20 +717,17 @@ extern const char *BiribiriLand_Init_data_8048E430[];
 extern char __vt__7clCGame[];
 }
 
-struct BLInputManager { char data[0x37C]; BLInputManager(); };
-struct BLCarObject {
-    char data[0x118];
-    BLCarObject(int disp, int chara, float x, float z, float yaw, int cc, int a, int b, int c, int d, int e);
-};
-struct BLPlayerCar : BLCarObject {
+#include "game/types/InputManager.h"
+#include "game/types/CarObject.h"
+struct BLPlayerCar : CarObject {
     BLPlayerCar(Vec *pos, int chara)
-        : BLCarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), 0, 0, 1, 3, 0, 0) {}
+        : CarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), 0, 0, 1, 3, 0, 0) {}
 };
 struct BLRenderObj { char pad0[0x238]; int x238; };
-struct BLLakituStart { char data[0x58]; BLLakituStart(const void *data, int arg, float x, float y, float z); };
-struct BLGoalCamera { char data[8]; BLGoalCamera(); };
-struct BLHUD { char data[0x80]; BLHUD(int arg); };
-struct BLWeatherSystem { char data[0x1B4]; BLWeatherSystem(int arg); };
+#include "game/types/LakituStart.h"
+#include "game/types/ChallengeGoalCamera.h"
+#include "game/types/HUD.h"
+#include "game/types/WeatherSystem.h"
 struct BLNormal3D { char data[0x5C]; BLNormal3D(const char *name, int arg); };
 
 struct BLObstacles {
@@ -820,7 +817,7 @@ clCGamePC::clCGamePC() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    environment = new BLInputManager;
+    environment = new InputManager;
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);
@@ -837,14 +834,14 @@ clCGamePC::clCGamePC() {
         r->x238 = 1;
     }
     SetPlayerCarObject(car);
-    lakitu = new BLLakituStart(lbl_803580E0, 0, 0.0f, 0.0f, 0.0f);
+    lakitu = new LakituStart(lbl_803580E0, 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
-    goalCamera = new BLGoalCamera;
+    goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);
     camA += 10.0f;
     Scene3D_SetupProjection(scene, camA, camB);
-    hud = new BLHUD(0);
+    hud = new HUD(0);
     HUD_RegisterOverlay(hud, 6, 0);
     HUD_RegisterOverlay(hud, 0x11, 0);
     HUD_RegisterOverlay(hud, 0x12, 0);
@@ -859,7 +856,7 @@ clCGamePC::clCGamePC() {
     obstacles = (BiribiriObstacles *)new BLObstacles;
     goal = new BLGoalLine;
     if ((void *)g_weatherSystem == 0) {
-        *(void **)&g_weatherSystem = new BLWeatherSystem(1);
+        *(void **)&g_weatherSystem = new WeatherSystem(1);
     }
     SetResourceLoadingFlag(1);
 }

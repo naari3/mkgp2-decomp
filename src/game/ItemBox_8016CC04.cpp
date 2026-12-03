@@ -216,7 +216,7 @@ void clKPBubble::Draw() {
         }
     }
 
-    GXChannel ch(Archive_GetRootJObj(archive), HSD_JObjGetDObj(Archive_GetRootJObj(archive)), 0x40000000, 1);
+    GXChannel ch((HSD_JObj *)Archive_GetRootJObj(archive), (HSD_DObj *)HSD_JObjGetDObj(Archive_GetRootJObj(archive)), 0x40000000, 1);
 
     for (it = slots; it <= &slots[count - 1]; it++) {
         for (i = 0; i < 10; i++) {

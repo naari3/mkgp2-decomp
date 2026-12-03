@@ -1,20 +1,7 @@
 /* 0x8017FF10: printf into the debug console's character grid at (x, y).
  * Characters outside the grid are clipped. */
 
-#ifdef __MWERKS__
-typedef struct __va_list_struct {
-    char gpr;
-    char fpr;
-    char reserved[2];
-    char *input_arg_area;
-    char *reg_save_area;
-} __va_list[1];
-typedef __va_list va_list;
-
-#define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
-#else
-#include <stdarg.h>
-#endif
+#include "game/types/va_list.h"
 
 extern char *g_dbgConsoleBuf;
 extern unsigned int g_dbgConsoleCols;

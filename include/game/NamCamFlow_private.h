@@ -169,7 +169,7 @@ void UiSE_NamCamDone();
 extern const float lbl_806DA5CC, lbl_806DA5D0, lbl_806DA5D4;
 extern const int lbl_806DA858;
 void ReleaseResource(int);
-void fn_801F8E54();
+void CardName_ReleaseTexture();
 extern const int NamCamFlow_rodata_803BE4F4[][2], NamCamFlow_rodata_803BE444[][4];
 void *AllocArray(unsigned long);
 void NamCam_Init();

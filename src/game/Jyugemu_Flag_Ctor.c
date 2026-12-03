@@ -15,15 +15,12 @@
  *   __dl__FPv               -> MemoryManager_TimedFree (shared mapping)
  */
 
-struct clNormal3D {
-    char _opaque[0x5C];
-    clNormal3D(unsigned int *shape, int flag);
-};
+#include "game/types/clNormal3D.h"
 
 extern "C" {
 extern void clNormal3D_SetScale(clNormal3D *n, float a, int mode, float b,
                                 float c, float d);
-extern unsigned int lbl_80311DD8[];
+extern const char lbl_80311DD8[];
 extern float Jyugemu_Flag_Ctor_data_806CEFB8;           /* .sdata  */
 extern float Jyugemu_Flag_Ctor_data_806CEFBC;           /* .sdata  */
 extern const float lbl_806D3074;     /* .sdata2 */

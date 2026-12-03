@@ -3,17 +3,17 @@
 #include "game/types/PlayerData.h"
 #include "game/Scene_80163EF4Private.h"
 struct HSD_LObj;
-struct Env163 { char opaque[0x37c]; Env163(); };
-struct Car163 { char opaque[0x118]; Car163 (int, int, float, float, float, int, int, int, int, int, int); };
-struct Path163 { char opaque[0x4e8]; Path163(void *, void *, void *, void *, void *, void *); };
+#include "game/types/InputManager.h"
+#include "game/types/CarObject.h"
+#include "game/types/PathManager.h"
 struct Scene163 { char opaque[0x3084]; Scene163(const char *); };
-struct Lakitu163 { char opaque[0x58]; Lakitu163(const char *, int, float, float, float); };
-struct Flag163 { char opaque[0xc]; Flag163(DemoSceneBase *); };
+#include "game/types/LakituStart.h"
+struct Flag163 { char opaque[0xc]; Flag163(clCamera *); };
 struct Reverse163 { char opaque[0x14]; Reverse163(void *); };
-struct Banner163 { char opaque[0x10]; Banner163(void *); };
-struct Collision163 { char opaque[0x18]; Collision163(); };
+#include "game/types/FinalLapBanner.h"
+#include "game/types/ObjCollChecker.h"
 struct AI163 { char opaque[0x4]; AI163(void *, void *, int); };
-struct Select163 { char opaque[0x88]; Select163(int, int); };
+#include "game/types/ItemSelect.h"
 struct DVDFile163 { char pad0[0x30]; unsigned int start, length; char pad38[4]; };
 struct DemoEntry163 { int character, cup, round, variant, reverse; const char *file; };
 struct DemoRodata163 {
@@ -76,14 +76,14 @@ int GetKartStartSlot(int);
 void GetStartPosition(int, float *, int, float *);
 float GetCourseStartYaw();
 void KartItem_SetShortArray34a(void *, PlayerData *);
-char *CarObject_GetTransformMatrix(void *);
+float *CarObject_GetTransformMatrix(void *);
 void SceneFlow_SetFlag1048(unsigned char);
 void *CourseData_GetDefaultPathKey_Safe();
 const char **GetKartModelNameEntry(int, int);
-void Scene3D_GetCameraPos(DemoSceneBase *, float *, float *);
-void Scene3D_SetupProjection(DemoSceneBase *, float, float);
+void Scene3D_GetCameraPos(clCamera *, float *, float *);
+void Scene3D_SetupProjection(clCamera *, float, float);
 float RaceScene_GetPerspFovyForCup();
-void CObj_UpdatePerspParam(DemoSceneBase *, float);
+void CObj_UpdatePerspParam(clCamera *, float);
 void LakituStart_SetCountdownHoldFrames(void *, int);
 void ItemSelect_AddSlotItem(void *, int, int);
 void CourseBgm_Load();

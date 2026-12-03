@@ -35,45 +35,34 @@ struct SeqMenuScene {
     SeqMenuScene(FlowEntry *entries);
 };
 
-struct FlowDispatcher {
-    FlowEntry *table;
-    int start;
-    void *current;
-    int count;
-    SeqMenuScene *menu;
-    int f14;
-    float v18[3];
-    float v24[3];
-    int f30;
-    int f34;
+#include "game/types/FlowDispatcher.h"
 
-    FlowDispatcher(FlowEntry *t, int s) {
-        table = t;
-        start = s;
-        DebugPrintf(FlowDispatcher_Create_rodata_802E8DBC);
-        HeapStats_DumpForTag(lbl_806D2264, 0);
-        menu = new SeqMenuScene(table);
-        if (s == -4) {
-            current = menu;
-        } else {
-            current = table[start].create();
-        }
-        for (count = 0; table[count].create != 0; count++) {
-        }
-        f14 = 0;
-        v24[0] = lbl_806D2268;
-        v24[1] = lbl_806D2268;
-        v24[2] = lbl_806D2268;
-        v18[0] = lbl_806D2268;
-        v18[1] = lbl_806D2268;
-        v18[2] = lbl_806D2268;
-        f30 = 0;
-        f34 = 0;
-        HeapStats_DumpForTag(lbl_806D2264, 0);
-        DebugPrintf(FlowDispatcher_Create_rodata_802E8DBC);
-        DebugLog_LvIdMsg(0, 0, lbl_806D2264);
+inline FlowDispatcher::FlowDispatcher(FlowEntry *t, int s) {
+    entries = t;
+    currentIndex = s;
+    DebugPrintf(FlowDispatcher_Create_rodata_802E8DBC);
+    HeapStats_DumpForTag(lbl_806D2264, 0);
+    menu = (FlowObject *)new SeqMenuScene(entries);
+    if (s == -4) {
+        current = menu;
+    } else {
+        current = entries[currentIndex].create();
     }
-};
+    for (count = 0; entries[count].create != 0; count++) {
+    }
+    overlay = 0;
+    total[0] = lbl_806D2268;
+    total[1] = lbl_806D2268;
+    total[2] = lbl_806D2268;
+    average[0] = lbl_806D2268;
+    average[1] = lbl_806D2268;
+    average[2] = lbl_806D2268;
+    frames = 0;
+    cleanupTag = 0;
+    HeapStats_DumpForTag(lbl_806D2264, 0);
+    DebugPrintf(FlowDispatcher_Create_rodata_802E8DBC);
+    DebugLog_LvIdMsg(0, 0, lbl_806D2264);
+}
 
 extern "C" FlowDispatcher *FlowDispatcher_Create_bss_806D0F80;
 

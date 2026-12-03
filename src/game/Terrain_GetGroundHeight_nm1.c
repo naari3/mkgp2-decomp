@@ -7,8 +7,6 @@ C_REGION_BEGIN
 C_REGION_END
 #pragma cplusplus on
 extern "C" {
-unsigned int OSGetTick(void);
-void Profiler_RecordFrame(int slot, float value);
 }
 
 #include "game/types/TerrainTri.h"
@@ -26,25 +24,7 @@ extern const float lbl_806D239C;
 
 }
 
-class ScopedTimer {
-public:
-    inline ScopedTimer(int slot)
-    {
-        m_slot = slot;
-        m_startTick = OSGetTick();
-    }
-
-    inline ~ScopedTimer()
-    {
-        Profiler_RecordFrame(m_slot,
-            (float)(((OSGetTick() - m_startTick) * 8) /
-                ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D238C);
-    }
-
-private:
-    unsigned int m_startTick;
-    volatile int m_slot;
-};
+#include "game/types/ScopedTimer.h"
 
 static inline int Terrain_EdgeSide(TerrainTri *tri, int e, float x, float z)
 {

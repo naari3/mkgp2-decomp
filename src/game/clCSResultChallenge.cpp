@@ -9,11 +9,8 @@ extern unsigned char lbl_806D7CC0[4];
 #include "game/types/VObj.h"
 #include "game/types/PlayerData.h"
 
-#include "game/types/VObjC.h"
 
-#include "game/types/Pad14.h"
 
-#include "game/types/VObj14.h"
 
 
 #include "game/types/LapSlot.h"
@@ -24,7 +21,7 @@ extern unsigned char lbl_806D7CC0[4];
 
 #include "game/types/Spark.h"
 
-#include "game/types/StepHolder.h"
+struct HudResSet;
 
 #include "game/types/KartVariant.h"
 
@@ -75,7 +72,7 @@ extern const float lbl_806D7C6C;
 extern const float lbl_806D7C90;
 void ReleaseResource(int id);
 void ConfettiField_dtor(void *p, int flag);
-extern void fn_801F8E54();
+extern void CardName_ReleaseTexture();
 int Clamp_Int(int v, int lo, int hi);
 int GetCoinCount(void);
 void clCSModel_SetPos(void *m, float x, float y, float z);
@@ -103,7 +100,7 @@ extern const float lbl_806D7CD4;
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
 void clCSResultChallenge_Load(void);
-void clCSResultChallenge_TickHud(StepHolder *self);
+void clCSResultChallenge_TickHud(class clCSResultChallenge *self);
 extern "C" void ChallengeResultHud_Update(HudResSet *set);
 void ChallengeResultHud_AnimResult(struct HudResSet *o);
 void ChallengeResultHud_AnimExtra(struct HudResSet *o);
@@ -113,9 +110,7 @@ void ChallengeResultHud_AnimExtra(struct HudResSet *o);
 
 /* The record panel's sprite set, as real classes: the constructor
  * (HudResSet_ctor) builds the member arrays itself and its exception table
- * names their destructors. The shared headers game/types/ResTrio.h and
- * HudResSet.h still describe the same objects as raw byte arrays for the
- * units that have not been converted. */
+ * names their destructors (game/types/HudResSet.h). */
 #include "game/types/ResCtrl.h"
 
 /* The same as ResCtrl::SetColor, written as a loop (it compiles differently). */
@@ -129,94 +124,17 @@ static inline void HudRes_FillColors(ResCtrl *r, unsigned int c) {
 #define TEXTMANAGER_EXTERN_CTOR /* defined in clCSResultChallenge_text.inc */
 #include "game/types/TextManager.h"
 
-struct ResTrio {
-    ResCtrl res[3];
-    ~ResTrio() {}
-};
-
-struct HudResState {
-    int state;
-    int layer;
-    int timer;
-    unsigned char skipCheck;
-    HudResState(int ly) : state(0), layer(ly), timer(0), skipCheck(0) {}
-};
-
-struct HudResSet : HudResState {
-    HudResSet(int coins, int param, int ly);
-    ResCtrl res[11];
-    TextManager texts[3];
-    ResTrio tail;
-    ~HudResSet() {}
-};
-
-struct HudResHolder {
-    HudResSet *p;
-    HudResHolder(HudResSet *q) : p(q) {}
-    ~HudResHolder() throw();
-};
+#define RESTRIO_EXTERN_DTOR
+#include "game/types/ResTrio.h"
+inline ResTrio::~ResTrio() {}
+#include "game/types/HudResHolder.h"
 
 #include "game/types/PtrHolder.h"
 
-struct ObjTrio {
-    int layer;
-    VObj *objs[3];
-    void SetColor(float a) {
-        int i;
-        for (i = 0; i < 3; i++) {
-            clCSModel_SetColor(objs[i], 2.0f, 2.0f, 2.0f, a);
-        }
-    }
-    void Apply() {
-        int i;
-        for (i = 0; i < 3; i++) {
-            PreviewModel_Queue(objs[i], layer);
-        }
-    }
-    ~ObjTrio() {
-        int i;
-        for (i = 0; i < 3; i++) {
-            delete objs[i];
-        }
-    }
-    static void operator delete(void *p) {
-        MemoryManager_TimedFree(p);
-    }
-};
 
-struct ObjPair {
-    int layer;
-    VObj *objs[2];
-    void SetAlpha(float a) {
-        int i;
-        for (i = 0; i < 2; i++) {
-            clCSModel_SetAlpha(objs[i], a);
-        }
-    }
-    void Apply() {
-        int i;
-        for (i = 0; i < 2; i++) {
-            PreviewModel_Queue(objs[i], layer);
-        }
-    }
-    ~ObjPair() {
-        int i;
-        for (i = 0; i < 2; i++) {
-            delete objs[i];
-        }
-    }
-    static void operator delete(void *p) {
-        MemoryManager_TimedFree(p);
-    }
-};
 
-#include "game/types/ResultFader.h"
 
-#include "game/types/Pad14F.h"
 
-#include "game/types/VObj14F.h"
-
-#include "game/types/VObjCF.h"
 
 #include "game/types/clInputInterface.h"
 
@@ -233,54 +151,21 @@ class clCSModel : public VObj {
 public:
     char pad4[0x1C];
     clCSModel(const char *file, int flag);
+    virtual void Draw();
 };
 
 #include "game/types/ConfettiField.h"
 
-class clCpopSuccess : public clCTaskInterface {
-public:
-    char pad10[0x10];
-    clCpopSuccess(int layer, int flag);
-    static clCTaskInterface *Create(int layer) {
-        return new clCpopSuccess(layer, 0);
-    }
-};
+#include "game/types/clCpop.h"
 
-class clCpopFail : public clCTaskInterface {
-public:
-    char pad10[0x4];
-    clCpopFail(int layer, int flag);
-    static clCTaskInterface *Create(int layer) {
-        return new clCpopFail(layer, 0);
-    }
-};
+static inline clCTaskInterface *CreateCpopSuccess(int layer) {
+    return new clCpopSuccess(layer, 0);
+}
+static inline clCTaskInterface *CreateCpopFail(int layer) {
+    return new clCpopFail(layer, 0);
+}
 
-class clCSResultChallenge : public clCTaskInterface {
-public:
-    unsigned char active;
-    int layer;
-    int state;
-    float t;
-    int mode;
-    PtrHolder coinModel;
-    PtrHolder sparkModel;
-    float cx;
-    float cy;
-    char pad34[4];
-    float rot;
-    float rotSpeed;
-    Spark sparks[5];
-    ConfettiField *confetti;
-    clCTaskInterface *counter;
-    HudResHolder step;
-    unsigned char glow;
-    clCSResultChallenge(int layer, unsigned char active, int mode, int id);
-    virtual ~clCSResultChallenge();
-    virtual void Finish();
-    virtual void Update();
-    virtual void Draw();
-    static clCSResultChallenge *CheckType(clYTaskInterface *);
-};
+#include "game/types/clCSResultChallenge.h"
 
 
 #include "src/game/clCSResultChallenge_text.inc"
@@ -328,9 +213,9 @@ extern "C" void clCSResultChallenge_Load(void) {
 }
 
 #pragma auto_inline off
-extern "C" void clCSResultChallenge_TickHud(StepHolder *self) {
-    ChallengeResultHud_Update(self->step);
-    if (self->step->state == 5) {
+extern "C" void clCSResultChallenge_TickHud(clCSResultChallenge *self) {
+    ChallengeResultHud_Update(self->step.p);
+    if (self->step.p->state == 5) {
         self->t = lbl_806D7C2C;
         self->state = 4;
     }
@@ -525,11 +410,11 @@ inline void Record_DrawSparks(clCSResultChallenge *self) {
     for (i = 0; i < 5; i++) {
         if (self->sparks[i].life >= 0) {
             float a = lbl_806D7C38 - self->sparks[i].life / lbl_806D7C88;
-            clCSModel_SetScreenPos(((VObjC *)self->sparkModel.p), self->sparks[i].x, self->sparks[i].y);
-            clCSModel_SetAlpha(((VObjC *)self->sparkModel.p), a);
+            clCSModel_SetScreenPos((self->sparkModel.p), self->sparks[i].x, self->sparks[i].y);
+            clCSModel_SetAlpha((self->sparkModel.p), a);
             float sc = lbl_806D7C8C * a;
-            clCSModel_SetScale(((VObjC *)self->sparkModel.p), sc, sc, sc);
-            ((VObjC *)self->sparkModel.p)->vC();
+            clCSModel_SetScale((self->sparkModel.p), sc, sc, sc);
+            ((clCSModel *)self->sparkModel.p)->Draw();
         }
     }
 }
@@ -550,9 +435,9 @@ void clCSResultChallenge::Draw() {
         ConfettiField_Draw(this->confetti);
     }
     HudResSet_Draw(this->step.p);
-    clCSModel_SetScreenPos(((VObjC *)this->coinModel.p), this->cx, this->cy);
-    clCSModel_SetRotationY(((VObjC *)this->coinModel.p), lbl_806D7C84 * this->rot);
-    ((VObjC *)this->coinModel.p)->vC();
+    clCSModel_SetScreenPos((this->coinModel.p), this->cx, this->cy);
+    clCSModel_SetRotationY((this->coinModel.p), lbl_806D7C84 * this->rot);
+    ((clCSModel *)this->coinModel.p)->Draw();
     Record_DrawSparks(this);
 }
 #pragma use_lmw_stmw reset
@@ -618,7 +503,7 @@ void clCSResultChallenge::Update() {
         break;
     }
     case 2:
-        clCSResultChallenge_TickHud((StepHolder *)this);
+        clCSResultChallenge_TickHud(this);
         break;
     case 4:
         if (this->t >= 180.0f) {
@@ -791,9 +676,9 @@ clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int 
     int i;
     glow = 0;
     if (active == 1) {
-        counter = clCpopSuccess::Create(layer);
+        counter = CreateCpopSuccess(layer);
     } else {
-        counter = clCpopFail::Create(layer);
+        counter = CreateCpopFail(layer);
     }
     clCSModel_SetScreenScale(coinModel.p, lbl_806D7C2C, lbl_806D7C38);
     clCSModel_SetScale(coinModel.p, lbl_806D7C8C, lbl_806D7C8C, lbl_806D7C8C);
@@ -813,8 +698,8 @@ clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int 
 
 clCSResultChallenge::~clCSResultChallenge() {
     ConfettiField_dtor(confetti, 1);
-    ((VObjC *)counter)->vC();
-    fn_801F8E54();
+    counter->Finish();
+    CardName_ReleaseTexture();
     ReleaseResource(0x16D8);
     ReleaseResource(0x14BA);
     ReleaseResource(0x16D1);

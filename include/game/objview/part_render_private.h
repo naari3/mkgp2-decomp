@@ -2,11 +2,7 @@
 #define OBJVIEW_PART_RENDER_PRIVATE_H
 #include "game/mapobject/mapobject.h"
 struct HSD_DObj;
-struct GXChannel {
-    GXChannel(HSD_JObj *, HSD_DObj *, unsigned int, int);
-    ~GXChannel();
-    unsigned char storage[0x14];
-};
+#include "game/types/GXChannel.h"
 extern "C" {
 void *GetCourseScene3D(void);
 Mtx *CObj_GetProjMatrix_Cached(void *);

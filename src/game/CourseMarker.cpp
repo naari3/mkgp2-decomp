@@ -28,10 +28,7 @@ typedef struct Marker {
 
 #include "game/types/KartDriver.h"
 
-struct clNormal3D {
-    char _opaque[0x5C];
-    clNormal3D(void *res, int flags);
-};
+#include "game/types/clNormal3D.h"
 
 extern "C" {
 extern unsigned char Cull_SphereVisible(Vec3f *, float);
@@ -83,7 +80,7 @@ void clMapEffectParts::Unk14() {}
 
 clDKBirdB::clDKBirdB() {
     DebugPrintf(" CreateMapEffect : clDKBirdB\n");
-    model = new clNormal3D((void *)sModelName, 0);
+    model = new clNormal3D(sModelName, 0);
     clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     markers = (Marker *)AllocArray(sizeof(Marker) * 3);
     markers[0].state = 0;

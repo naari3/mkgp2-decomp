@@ -4,7 +4,7 @@ extern "C" {
 extern unsigned char g_raceEnded;
 int TweenI_GetValue(clCounterInterface *);
 void SoundMgr_PlaySE(int);
-void fn_8023DCEC(ItemSelectChildSprite *, int);
+void ItemSelectChildSprite_ApplyLayout(ItemSelectChildSprite *, int);
 }
 static inline unsigned char HasOverlayFlag(ChoiceStatus *status) {
     if ((status->bits & 0x40000000ULL) == 0) return 0;
@@ -108,5 +108,5 @@ extern "C" void ItemSelectChildSprite_Update(ItemSelectChildSprite *self, int ac
         overlay->active = 0;
         Tween_Set(overlay->fade.p, 10, 1.0f, 0.0f);
     }
-    fn_8023DCEC(self, active);
+    ItemSelectChildSprite_ApplyLayout(self, active);
 }

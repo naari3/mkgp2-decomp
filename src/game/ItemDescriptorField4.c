@@ -11,7 +11,7 @@ typedef struct ItemDescriptor {
 extern struct ItemDescriptor lbl_803DC530[];
 
 
-unsigned int fn_8023DBEC(unsigned int itemDestId) {
+unsigned int Item_GetResourceId(unsigned int itemDestId) {
     unsigned int descriptorIndex;
     int aliasedItemId;
     unsigned char aliasScratch[8];

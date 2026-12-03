@@ -22,13 +22,7 @@ typedef float Mtx[3][4];
 
 #include "game/types/Vec3f.h"
 
-struct HSD_JObj {
-    char pad00[0x14];
-    unsigned int flags;
-    char pad18[0x38 - 0x18];
-    Vec3f translate;
-    Mtx mtx;
-};
+#include "game/types/HSD_JObj.h"
 
 #include "game/types/clNormal3D.h"
 
@@ -138,7 +132,7 @@ HSD_JObj *LinkedNode_GetField10_OrFallback(clNormal3D *m, int idx);
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void Object_RenderJObjTree(clNormal3D *m, int mask);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *m);
-void *HSD_JObjGetDObj(HSD_JObj *jobj);
+HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXMultVecSR(Mtx m, Vec3f *src, Vec3f *dst);

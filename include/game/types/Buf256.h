@@ -1,11 +1,15 @@
 #ifndef GAME_TYPES_BUF256_H
 #define GAME_TYPES_BUF256_H
 
-/* Merged from 13 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
-typedef struct Buf256 Buf256;
-struct Buf256 {
-    /* 0x000 */ unsigned short c[0x100];
-};
+/* The 256-character format buffers of the Draw2D_Text* helpers, copied as a
+ * whole from a zeroed template in .rodata: narrow (Draw2D_Text*) and wide
+ * (Draw2D_WText*). */
+typedef struct Buf256 {
+    char c[0x100];
+} Buf256;
+
+typedef struct WBuf256 {
+    unsigned short c[0x100];
+} WBuf256;
 
 #endif /* GAME_TYPES_BUF256_H */

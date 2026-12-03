@@ -16,10 +16,6 @@ typedef struct HSDObj {
     unsigned short ref_count;
 } HSDObj;
 
-typedef struct Scene3DDesc {
-    unsigned char pad0[4];
-    void **cobjDesc;
-} Scene3DDesc;
 
 extern const float lbl_806D22E0;
 extern const float lbl_806D22F4;
@@ -122,8 +118,8 @@ clCamera::clCamera(const char *name) {
     archive = FileLoader_Open(name);
     if (archive) {
         desc = (Scene3DDesc *)HSD_ArchiveGetPublicAddress(Archive_GetCurrent(archive), lbl_802E9774);
-        if (desc->cobjDesc) {
-            cobj = HSD_CObjLoadDesc(*desc->cobjDesc);
+        if (desc->camera) {
+            cobj = HSD_CObjLoadDesc(desc->camera->desc);
             nearClip = HSD_CObjGetNear(cobj);
             farClip = HSD_CObjGetFar(cobj);
             if (HSD_CObjGetProjectionType(cobj) == 1) {

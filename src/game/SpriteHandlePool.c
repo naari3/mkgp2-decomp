@@ -65,8 +65,6 @@ static inline void GXTexCoord2f32(float s, float t) {
 }
 
 extern "C" {
-unsigned int OSGetTick(void);
-void Profiler_RecordFrame(int slot, float value);
 extern const float lbl_806D6D98;
 extern const float lbl_806D6D9C;
 extern float lbl_80657208[];
@@ -122,22 +120,7 @@ extern int SpriteHandlePool_bss_80677C38[];
 
 extern "C" SpriteList *lbl_806D1500;
 
-class ScopedTimer {
-public:
-    inline ScopedTimer(int slot) {
-        m_slot = slot;
-        m_startTick = OSGetTick();
-    }
-    inline ~ScopedTimer() {
-        Profiler_RecordFrame(m_slot,
-            (float)(((OSGetTick() - m_startTick) * 8) /
-                ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D6D98);
-    }
-
-private:
-    unsigned int m_startTick;
-    volatile int m_slot;
-};
+#include "game/types/ScopedTimer.h"
 
 class ScopedAccum {
 public:

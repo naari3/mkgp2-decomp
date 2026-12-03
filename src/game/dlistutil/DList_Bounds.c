@@ -73,9 +73,9 @@ int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radi
         case 0x600: center.y=lbl_806D927C; center.z=lbl_806D927C; break;
         case 0x800: center.x=lbl_806D927C; center.y=lbl_806D927C; break;
         }
-        SetupMatrix(j); PSMTXMultVec(&j->_pad_1c[0x28],&center,&center);
-        SetupMatrix(j); PSMTXMultVec(&j->_pad_1c[0x28],&lo,&lo);
-        SetupMatrix(j); PSMTXMultVec(&j->_pad_1c[0x28],&hi,&hi);
+        SetupMatrix(j); PSMTXMultVec(j->mtx[0],&center,&center);
+        SetupMatrix(j); PSMTXMultVec(j->mtx[0],&lo,&lo);
+        SetupMatrix(j); PSMTXMultVec(j->mtx[0],&hi,&hi);
     }
     Vec3_Subtract(&lo,&center,&lo);
     Vec3_Subtract(&hi,&center,&hi);
@@ -115,7 +115,7 @@ int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi) {
                 if (ReadBoundsPosition(p,&v)) {
                     if (j) {
                         SetupMatrix(j);
-                        PSMTXMultVec(&j->_pad_1c[0x28],&v,&v);
+                        PSMTXMultVec(j->mtx[0],&v,&v);
                     }
                     Extend(lo,hi,&v);
                 }

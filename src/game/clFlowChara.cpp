@@ -93,7 +93,7 @@ void Sprite_Destroy(void*, int);
 void Sprite_SetAnimParam(void*, int, int);
 void *GetTextureByIdAndLang(int, int);
 void TexMgr_SetTexture(void*, void*, ...);
-void TexMgr_SetPos(struct TexMgr*, float, float);
+void TexMgr_SetPos(struct TextManager*, float, float);
 int isJapanese();
 }
 /* Declaration order below is load-bearing: it decides the register colouring of the three stat loops. */
@@ -149,13 +149,9 @@ float g_tierCursorPosTable[13][2] = {
 /* GetFrameIdxFromVisualIdx (0x801C3714) */
 
 /* ------------------------------------------------------------------ */
-/* FrameSet_SetSprite (0x801C37E8): (re)create one frame sprite. */
+/* FrameSet_SetSprite (0x801C37E8): (re)create one frame sprite of clFlowChara. */
 #include "game/types/Sprite.h"
 
-struct FrameSet {
-    char pad00[0x14];
-    Sprite *sprites[1];
-};
 
 extern "C" {
 void Sprite_SetupAnim(Sprite *sprite, int anim, int loop, int flags);
@@ -210,7 +206,8 @@ static inline InputState *GetInput(void) {
 
 #include "game/types/ResCtrl.h"
 
-#include "game/types/TexMgr.h"
+#define TEXTMANAGER_EXTERN_CTOR
+#include "game/types/TextManager.h"
 
 #include "game/types/clCamera.h"
 
@@ -229,7 +226,7 @@ void SpriteAnim_Draw(void*);
 void SpriteHandle_DrawAllLayersThunk2(); void SprSlot_ClearAll();
 void LObjList_ApplyForCObj(void*); void CObj_DebugVizPathFlush(void*);
 void Object_RenderJObjTree(void*,int);
-void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,TexMgr*,int); void SpriteHandle_DrawOnce(void*,int);
+void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,TextManager*,int); void SpriteHandle_DrawOnce(void*,int);
 }
 
 /* ------------------------------------------------------------------ */
@@ -242,7 +239,6 @@ typedef float CharaMatrix[3][4];
 #include "game/types/clNormal3D.h"
 #include "game/types/clCSOrgKartModel.h"
 #include "game/types/Sprite.h"
-struct CharaInput { unsigned char pad[0x14]; int delta; };
 struct CharaJoint {
     unsigned char pad[0x14]; unsigned int flags;
     unsigned char pad18[0x2C]; CharaMatrix matrix;
@@ -274,7 +270,7 @@ public:
     clNormal3D* normals[13];       /* 0x0DC */
     clNormal3D* alternateNormals[13]; /* 0x110 */
     clCSOrgKartModel* models[13];         /* 0x144 */
-    TexMgr* texMgr;                 /* 0x178 */
+    TextManager* texMgr;                 /* 0x178 */
     ResCtrl resCtrl;                /* 0x17C */
     CharaJoint* joint;              /* 0x1D4 */
 
@@ -318,14 +314,10 @@ void ObjGroup_SetPos(clCSOrgKartModel*, float, float, float);
 void __assert(const char*, int, const char*);
 void HSD_JObjSetupMatrixSub(CharaJoint*);
 }
-static inline CharaInput* CurrentCharaInput()
-{
-    return SINGLETON_INSTANCE((CharaInput*)g_pInputState);
-}
-static inline int ApplyCharaInput(clFlowChara* self, CharaInput* input)
+static inline int ApplyCharaInput(clFlowChara* self, InputState* input)
 {
     int previous = self->selection;
-    self->selection += input->delta;
+    self->selection += input->dir;
     return previous;
 }
 static inline CharaMatrix* CharaJointMatrix(CharaJoint* joint)
@@ -365,7 +357,7 @@ extern void SpriteSystem_ReleaseResources(void);
 extern "C" {
 void CharaSelect_SetupCharacterDisplay(clFlowChara *self, int character);
 int GetFrameIdxFromVisualIdx(void *self, int visualIdx);
-void FrameSet_SetSprite(FrameSet *self, int slot, int anim, int index, float scale);
+void FrameSet_SetSprite(clFlowChara *self, int slot, int anim, int index, float scale);
 int clFlowChara_HandleConfirm(clFlowChara *self);
 }
 
@@ -420,7 +412,7 @@ clFlowChara::clFlowChara() {
     stats[0] = 0;
     stats[1] = 0;
     stats[2] = 0;
-    texMgr = new TexMgr;
+    texMgr = new TextManager;
     for (i = 0; i < 0xd; i++) {
         int f = GetFrameIdxFromVisualIdx(this, i);
         if (f == (signed char)g_playerData.variant) {
@@ -465,7 +457,7 @@ clFlowChara::clFlowChara() {
     }
     owner = new clCamera(modelName13);
     lightList = new LObjList(modelName13, 1);
-    TexMgr tm;
+    TextManager tm;
 
     TexMgr_SetTexture(&tm, GetTextureByIdAndLang(
                                textureIds[GetFrameIdxFromVisualIdx(this, selection)] + 0x95, -1));
@@ -580,31 +572,31 @@ int clFlowChara::Update()
             }
         }
         if (self->frame == 1) {
-            FrameSet_SetSprite((FrameSet*)self, 6, 0x169, 16, FLOAT_ARROW_SCALE);
-            FrameSet_SetSprite((FrameSet*)self, 7, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite(self, 6, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite(self, 7, 0x169, 16, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 3) {
-            FrameSet_SetSprite((FrameSet*)self, 5, 0x169, 16, FLOAT_ARROW_SCALE);
-            FrameSet_SetSprite((FrameSet*)self, 8, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite(self, 5, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite(self, 8, 0x169, 16, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 5) {
-            FrameSet_SetSprite((FrameSet*)self, 4, 0x169, 16, FLOAT_ARROW_SCALE);
-            FrameSet_SetSprite((FrameSet*)self, 9, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite(self, 4, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite(self, 9, 0x169, 16, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 7) {
-            FrameSet_SetSprite((FrameSet*)self, 3, 0x169, 16, FLOAT_ARROW_SCALE);
-            FrameSet_SetSprite((FrameSet*)self, 10, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite(self, 3, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite(self, 10, 0x169, 16, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 9) {
-            FrameSet_SetSprite((FrameSet*)self, 2, 0x169, 16, FLOAT_ARROW_SCALE);
-            FrameSet_SetSprite((FrameSet*)self, 11, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite(self, 2, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite(self, 11, 0x169, 16, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 11) {
-            FrameSet_SetSprite((FrameSet*)self, 1, 0x169, 16, FLOAT_ARROW_SCALE);
-            FrameSet_SetSprite((FrameSet*)self, 12, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite(self, 1, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite(self, 12, 0x169, 16, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 13) {
-            FrameSet_SetSprite((FrameSet*)self, 0, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite(self, 0, 0x169, 16, FLOAT_ARROW_SCALE);
             FlowCaption_Open(13, 0, soundCopy.ids[self->selection]);
         }
         if (self->frame == 22) {
@@ -620,7 +612,7 @@ int clFlowChara::Update()
             }
         }
         if (done && self->frame >= 30) {
-            for (int i = 0; i < 13; ++i) FrameSet_SetSprite((FrameSet*)self, i, 0x20, -1, FLOAT_ARROW_SCALE);
+            for (int i = 0; i < 13; ++i) FrameSet_SetSprite(self, i, 0x20, -1, FLOAT_ARROW_SCALE);
             FlowGuide_Open(0x1AE1);
             PSMTXScale(&scale, lbl_806D9B80, lbl_806D9B80, lbl_806D9B80);
             PSMTXRotRad(&rotation, 'y', FLOAT_SPRITE_INIT_TIME);
@@ -638,11 +630,11 @@ int clFlowChara::Update()
     case 1:
         for (int i = 0; i < 13; ++i)
             if (self->sprites[i] && (unsigned char)Sprite_AdvanceAnim(self->sprites[i], lbl_806D9BC0))
-                FrameSet_SetSprite((FrameSet*)self, i, 0x169, 0, FLOAT_ARROW_SCALE);
+                FrameSet_SetSprite(self, i, 0x169, 0, FLOAT_ARROW_SCALE);
         if (self->frame > 30) {
             for (int i = 0; i < 13; ++i) {
-                if (i == self->selection) FrameSet_SetSprite((FrameSet*)self, i, 0x1E, 0, FLOAT_FULL_ALPHA);
-                else FrameSet_SetSprite((FrameSet*)self, i, 0x168, 0, FLOAT_ARROW_SCALE);
+                if (i == self->selection) FrameSet_SetSprite(self, i, 0x1E, 0, FLOAT_FULL_ALPHA);
+                else FrameSet_SetSprite(self, i, 0x168, 0, FLOAT_ARROW_SCALE);
                 SpriteAnim_SetFlag(self->sprites[i], 1);
             }
             FlowTimer_Set(self->timeLeft); self->pending = 1;
@@ -650,15 +642,15 @@ int clFlowChara::Update()
         }
         break;
     case 2:
-        if (CurrentCharaInput()) {
+        if (GetInput()) {
             int previous = self->selection;
-            CharaInput *in = CurrentCharaInput();
-            self->selection += in->delta;
+            InputState *in = GetInput();
+            self->selection += in->dir;
             if (self->selection > 12) self->selection = 0;
             if (self->selection < 0) self->selection = 12;
             if (previous != self->selection) {
-                FrameSet_SetSprite((FrameSet*)self, previous, 0x168, -1, FLOAT_ARROW_SCALE);
-                FrameSet_SetSprite((FrameSet*)self, self->selection, 0x1E, -1, FLOAT_FULL_ALPHA);
+                FrameSet_SetSprite(self, previous, 0x168, -1, FLOAT_ARROW_SCALE);
+                FrameSet_SetSprite(self, self->selection, 0x1E, -1, FLOAT_FULL_ALPHA);
                 CharaSelect_SetupCharacterDisplay(self, GetFrameIdxFromVisualIdx(self, self->selection));
                 FlowCaption_SetValue(soundCopy.ids[self->selection]); PlaySelectChangeSE();
             if (self->leftArrow) {
@@ -670,7 +662,7 @@ int clFlowChara::Update()
             }
         }
         if (clFlowChara_HandleConfirm(self) != -1) {
-            FrameSet_SetSprite((FrameSet*)self, self->selection, 0x1F, -1, FLOAT_FULL_ALPHA);
+            FrameSet_SetSprite(self, self->selection, 0x1F, -1, FLOAT_FULL_ALPHA);
             const float* range = displayScale;
             clNormal3D_SetScale(self->normals[self->selection], range[2], 0, FLOAT_FULL_ALPHA, range[2], range[3]);
             g_flowHintFade = -1;
@@ -683,7 +675,7 @@ int clFlowChara::Update()
         break;
     case 4:
         if ((unsigned char)SpriteAnim_IsPlaying2(self->sprites[self->selection]) == 0) {
-            FrameSet_SetSprite((FrameSet*)self, self->selection, 0x1D, -1, FLOAT_FULL_ALPHA);
+            FrameSet_SetSprite(self, self->selection, 0x1D, -1, FLOAT_FULL_ALPHA);
             FlowGuide_Close(); self->frame = 0; self->pending = 1;
         }
         for (int i = 0; i < 13; ++i) if (i != self->selection) FrameParam_ARRAY_8049aad0[i].index = 0;
@@ -701,30 +693,30 @@ int clFlowChara::Update()
             SetRumbleOutput(0, 0);
         }
         if (self->frame == 14) {
-            if (self->selection != 6) FrameSet_SetSprite((FrameSet*)self, 6, 0x169, 1, FLOAT_ARROW_SCALE);
-            if (self->selection != 7) FrameSet_SetSprite((FrameSet*)self, 7, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 6) FrameSet_SetSprite(self, 6, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 7) FrameSet_SetSprite(self, 7, 0x169, 1, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 18) {
-            if (self->selection != 5) FrameSet_SetSprite((FrameSet*)self, 5, 0x169, 1, FLOAT_ARROW_SCALE);
-            if (self->selection != 8) FrameSet_SetSprite((FrameSet*)self, 8, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 5) FrameSet_SetSprite(self, 5, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 8) FrameSet_SetSprite(self, 8, 0x169, 1, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 22) {
-            if (self->selection != 4) FrameSet_SetSprite((FrameSet*)self, 4, 0x169, 1, FLOAT_ARROW_SCALE);
-            if (self->selection != 9) FrameSet_SetSprite((FrameSet*)self, 9, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 4) FrameSet_SetSprite(self, 4, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 9) FrameSet_SetSprite(self, 9, 0x169, 1, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 24) {
-            if (self->selection != 3) FrameSet_SetSprite((FrameSet*)self, 3, 0x169, 1, FLOAT_ARROW_SCALE);
-            if (self->selection != 10) FrameSet_SetSprite((FrameSet*)self, 10, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 3) FrameSet_SetSprite(self, 3, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 10) FrameSet_SetSprite(self, 10, 0x169, 1, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 28) {
-            if (self->selection != 2) FrameSet_SetSprite((FrameSet*)self, 2, 0x169, 1, FLOAT_ARROW_SCALE);
-            if (self->selection != 11) FrameSet_SetSprite((FrameSet*)self, 11, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 2) FrameSet_SetSprite(self, 2, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 11) FrameSet_SetSprite(self, 11, 0x169, 1, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 32) {
-            if (self->selection != 1) FrameSet_SetSprite((FrameSet*)self, 1, 0x169, 1, FLOAT_ARROW_SCALE);
-            if (self->selection != 12) FrameSet_SetSprite((FrameSet*)self, 12, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 1) FrameSet_SetSprite(self, 1, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 12) FrameSet_SetSprite(self, 12, 0x169, 1, FLOAT_ARROW_SCALE);
         }
-        if (self->frame == 36 && self->selection != 0) FrameSet_SetSprite((FrameSet*)self, 0, 0x169, 1, FLOAT_ARROW_SCALE);
+        if (self->frame == 36 && self->selection != 0) FrameSet_SetSprite(self, 0, 0x169, 1, FLOAT_ARROW_SCALE);
         for (int i = 0; i < 13; ++i) {
             if (self->sprites[i]) {
                 self->sprites[i]->SetPos(FrameParam_ARRAY_8049aad0[i].baseX - FrameParam_ARRAY_8049aad0[i].step * (float)FrameParam_ARRAY_8049aad0[i].index, FrameParam_ARRAY_8049aad0[i].y);
@@ -852,7 +844,7 @@ extern "C" int clFlowChara_HandleConfirm(clFlowChara *self) {
     return self->result;
 }
 
-extern "C" void FrameSet_SetSprite(FrameSet *self, int slot, int anim, int index, float scale) {
+extern "C" void FrameSet_SetSprite(clFlowChara *self, int slot, int anim, int index, float scale) {
     if (index >= 0) {
         FrameParam_ARRAY_8049aad0[slot].index = index;
     }
@@ -942,5 +934,5 @@ extern "C" void CharaSelect_SetupCharacterDisplay(clFlowChara *self, int charact
     TexMgr_SetTexture(self->texMgr, GetTextureByIdAndLang(textureIds[character] + 0x95, -1));
     TexMgr_SetPos(self->texMgr, FLOAT_ARROW_RIGHT_OFFSET, lbl_806D9B74);
     float spacing = isJapanese() == 0 ? lbl_806D9B78 : lbl_806D9B7C;
-    self->texMgr->spacing = spacing;
+    self->texMgr->advance = spacing;
 }

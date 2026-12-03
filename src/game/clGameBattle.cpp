@@ -32,13 +32,7 @@ extern "C" const VsVec VSMode_FrameUpdate_rodata_80320D74 = { 0.0f, 0.0f, 0.0f }
 extern "C" const VsVec VSMode_FrameUpdate_rodata_80320D80 = { 0.0f, 0.0f, 0.0f };
 
 
-class clGameWorld {
-public:
-    clGameWorld() {}
-    virtual ~clGameWorld() {}
-    virtual int Update() = 0;
-    virtual void Draw() = 0;
-};
+#include "game/types/clGameWorld.h"
 class clGameBattle : public clGameWorld {
 public:
     clGameBattle();
@@ -136,44 +130,34 @@ clGameBattle::clGameBattle()
 void* operator new(size_t);
 void operator delete(void*);
 
-struct VSInput { unsigned char bytes[0x37C]; VSInput(); };
 struct VSCamera { unsigned char bytes[0x2C]; VSCamera (float, float, int, int, void*); };
-struct VSCar {
-    unsigned char prefix[0x104]; void* itemSelect; unsigned char suffix[0x10];
-    VSCar(int, int, float, float, float, int, int, unsigned char, int, int, unsigned char);
-};
-struct VSPath {
-    unsigned char bytes[0x4E8];
-    VSPath(void*, VSCar*, void*, float*, float*, float*);
-};
-struct VSLakitu {
-    unsigned char bytes[0x58];
-    VSLakitu(const char*, int, float, float, float);
-};
+#include "game/types/CarObject.h"
+#include "game/types/PathManager.h"
+#include "game/types/LakituStart.h"
 struct VSScene { unsigned char bytes[0x3084]; VSScene(void*); };
 struct VSFlag { unsigned char bytes[0xC]; VSFlag(VSScene*); };
 struct VSReverse { unsigned char bytes[0x14]; VSReverse(void*); };
-struct VSFinalLap { unsigned char bytes[0x10]; VSFinalLap(void*); };
-struct VSCollision { unsigned char bytes[0x18]; VSCollision(); };
-struct VSAI { unsigned char bytes[4]; VSAI(VSPath*, VSCollision*, int); };
-struct VSHud { unsigned char bytes[0x80]; VSHud(VSPath*); };
+#include "game/types/InputManager.h"
+#include "game/types/FinalLapBanner.h"
+#include "game/types/AISystem.h"
+#include "game/types/RaceHud.h"
 struct VSItems { unsigned char bytes[0x88]; VSItems(int, unsigned char); };
 struct VSWeather { unsigned char bytes[0x1B4]; VSWeather(unsigned char); };
 #include "game/types/ItemShowcase.h"
 struct VSOwner {
     void* unseen0;
-    VSLakitu* lakitu;
+    LakituStart* lakitu;
     VSFlag* flag;
     VSReverse* reverse;
-    VSFinalLap* finalLap;
-    VSInput* input;
+    FinalLapBanner* finalLap;
+    InputManager* input;
     VSScene* scene;
     void* unseen1C;
     VSCamera* camera;
-    VSHud* hud;
+    RaceHud* hud;
     void* unseen28;
-    VSAI* ai;
-    VSCollision* collision;
+    AISystem* ai;
+    ObjCollChecker* collision;
     ItemShowcase* finalObject;
 };
 struct VSPeer {
@@ -195,7 +179,7 @@ extern "C" {
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern VSPeer PCBCheckRecv_bss_805A6154[];
-extern VSCar* g_carObjects[];
+extern CarObject* g_carObjects[];
 extern VSItems* g_itemSelects[];
 extern int RaceScene_PlayerSlots_bss_805D2B00[];
 extern unsigned char VS_MODE[];
@@ -215,11 +199,11 @@ extern void* g_rankLog;
 extern void* VSMode_FrameUpdate_bss_806D12F8;
 extern KartDriver* g_playerRenderObj;
 extern VSCamera* g_raceCamera;
-extern VSCollision* g_objCollChecker;
-extern VSHud* g_raceHud;
+extern ObjCollChecker* g_objCollChecker;
+extern RaceHud* g_raceHud;
 extern VSWeather* g_weatherSystem;
-extern VSPath* VSMode_FrameUpdate_bss_806D12F4;
-extern VSPath* g_raceRankingPathObject;
+extern PathManager* VSMode_FrameUpdate_bss_806D12F4;
+extern PathManager* g_raceRankingPathObject;
 
 void ProcessSystemTick(const char*);
 unsigned char* SyncSlot_GetRecv();
@@ -245,15 +229,15 @@ void RaceSlot_InitSlot(int, int, int, int, int);
 int GetStartPosition(int, float*, float*, float*);
 float GetCourseStartYaw();
 int GetKartSlotCharId(int);
-KartDriver* CarObject_GetRenderObj(VSCar*);
-float* CarObject_GetTransformMatrix(VSCar*);
+KartDriver* CarObject_GetRenderObj(CarObject*);
+float* CarObject_GetTransformMatrix(CarObject*);
 void KartItem_SetShortArray34a(void*, unsigned short*);
 void KartItem_SetField358(void*, int);
-void VoiceSystem_BindKartCarObject(int, VSCar*);
-void SetPlayerCarObject(VSCar*);
+void VoiceSystem_BindKartCarObject(int, CarObject*);
+void SetPlayerCarObject(CarObject*);
 void* CourseData_GetDefaultPathKey_Safe();
-int PathManager_RegisterCarObject(VSPath*, float*, float*, float*, VSCar*, void*, int);
-void LakituStart_SetCountdownHoldFrames(VSLakitu*, int);
+int PathManager_RegisterCarObject(PathManager*, float*, float*, float*, CarObject*, void*, int);
+void LakituStart_SetCountdownHoldFrames(LakituStart*, int);
 void** GetKartModelNameEntry(int, int);
 void Scene3D_GetCameraPos(VSScene*, float*, float*);
 void Scene3D_SetupProjection(VSScene*, float, float);
@@ -262,17 +246,17 @@ void CObj_UpdatePerspParam(VSScene*, float);
 void CommBroadcast_SetKartRankNibble(int, int);
 void Tachometer_Init();
 void HitMessageOverlay_Init();
-void HUD_RegisterOverlay(VSHud*, int, int);
+void HUD_RegisterOverlay(RaceHud*, int, int);
 int IsTimerModeEnabled();
-void fn_80253EB8(VSHud*, float);
+void fn_80253EB8(RaceHud*, float);
 void ItemSelect_AddSlotItem(VSItems*, int, int);
 unsigned char ItemSelect_GetSlotItemId(VSItems*, int);
 void SetCourseScene3D(VSScene*);
-void HUD_SetTotalLaps(VSHud*, int);
+void HUD_SetTotalLaps(RaceHud*, int);
 void CourseBgm_Load();
 void PreloadEffectResources(int);
 void PreloadItemResources(int);
-int fn_8023DBEC(int);
+int Item_GetResourceId(int);
 void PreloadResource(int);
 void* GetEnemyParam();
 void clEnemyParam_FillItemListIds(void*, int, int, int);
@@ -297,7 +281,7 @@ void VSMode_Init(void* self_)
     DMAChannelManager_Init();
     TransitionEffect_GetOrCreate();
     ProcessSystemTick("clScreenEffect::create()");
-    self->input = new VSInput;
+    self->input = new InputManager;
     ProcessSystemTick("OK clMap()");
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     VSMode_FrameUpdate_bss_806D12F8 = HSD_LObjLoadDesc(GetCourseDataPtr());
@@ -356,7 +340,7 @@ void VSMode_Init(void* self_)
             DebugPrintf("PCB%d : grid %d, p %d, chara %d\n", i, slot, i, peer->charId);
             float x, z;
             GetStartPosition(slot, &x, 0, &z);
-            g_carObjects[i] = new VSCar(i, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(), VS_cc(), (peer->tuning >> 1) & 3, human, -1, 1, 0);
+            g_carObjects[i] = new CarObject(i, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(), VS_cc(), (peer->tuning >> 1) & 3, human, -1, 1, 0);
             KartItem_SetShortArray34a(CarObject_GetRenderObj(g_carObjects[i]), peer->shorts16);
             if (g_namCamFlag)
                 KartItem_SetField358(CarObject_GetRenderObj(g_carObjects[i]), cameraPeer);
@@ -374,7 +358,7 @@ void VSMode_Init(void* self_)
         if (g_carObjects[i]) {
             float* matrix = CarObject_GetTransformMatrix(g_carObjects[i]);
             if (!VSMode_FrameUpdate_bss_806D12F4) {
-                VSMode_FrameUpdate_bss_806D12F4 = new VSPath(CourseData_GetDefaultPathKey_Safe(),
+                VSMode_FrameUpdate_bss_806D12F4 = new PathManager(CourseData_GetDefaultPathKey_Safe(),
                     g_carObjects[i], CarObject_GetRenderObj(g_carObjects[i]),
                     matrix + 12, matrix + 13, matrix + 14);
                 RaceScene_PlayerSlots_bss_805D2B00[i] = 0;
@@ -388,22 +372,22 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK Player car center!");
     if (SyncSlot_GetHostSend())
         ((VSHostFlags*)(SyncSlot_GetHostSend() + 2))->ready = 0;
-    self->lakitu = new VSLakitu("jyugemu_start.dat", VSMode_FrameUpdate_bss_806D12EC,
+    self->lakitu = new LakituStart("jyugemu_start.dat", VSMode_FrameUpdate_bss_806D12EC,
         lbl_806D47A4, lbl_806D47A4, lbl_806D47A4);
     LakituStart_SetCountdownHoldFrames(self->lakitu, 0x4E20);
     self->scene = new VSScene(*GetKartModelNameEntry(GetKartSlotCharId(VSMode_FrameUpdate_bss_806D12EC), -1));
     self->flag = new VSFlag(self->scene);
     self->reverse = new VSReverse(g_playerRenderObj);
-    self->finalLap = new VSFinalLap(g_playerRenderObj);
+    self->finalLap = new FinalLapBanner(g_playerRenderObj);
     float projectionX, projectionZ;
     Scene3D_GetCameraPos(self->scene, &projectionX, &projectionZ);
     projectionX += lbl_806D47D0;
     Scene3D_SetupProjection(self->scene, projectionX, projectionZ);
     CObj_UpdatePerspParam(self->scene, RaceScene_GetPerspFovyForCup());
     ProcessSystemTick("OK jugemu & etc!!");
-    self->collision = new VSCollision;
+    self->collision = new ObjCollChecker;
     g_objCollChecker = self->collision;
-    self->ai = new VSAI(VSMode_FrameUpdate_bss_806D12F4, self->collision, 0);
+    self->ai = new AISystem(VSMode_FrameUpdate_bss_806D12F4, self->collision, 0);
     ProcessSystemTick("OK clEnemyThinkManager()!");
     g_sceneTransitionTimer = -1;
     if (g_isCommHost)
@@ -411,7 +395,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK Ranking!");
     Tachometer_Init();
     HitMessageOverlay_Init();
-    self->hud = new VSHud(VSMode_FrameUpdate_bss_806D12F4);
+    self->hud = new RaceHud(VSMode_FrameUpdate_bss_806D12F4);
     g_raceHud = self->hud;
     HUD_RegisterOverlay(self->hud, 6, 0);
     HUD_RegisterOverlay(self->hud, 3, 0);
@@ -515,7 +499,7 @@ void VSMode_Init(void* self_)
                 unsigned int item = ItemSelect_GetSlotItemId(g_itemSelects[i], slot);
                 if (item) {
                     PreloadItemResources(item);
-                    PreloadResource(fn_8023DBEC(item));
+                    PreloadResource(Item_GetResourceId(item));
                 }
             }
     }
@@ -528,7 +512,7 @@ void VSMode_Init(void* self_)
         int* list = AI_GetItemList(GetEnemyParam(), mode, cup, round, i);
         while (*list != -1) {
             PreloadItemResources(*list);
-            PreloadResource(fn_8023DBEC(*list));
+            PreloadResource(Item_GetResourceId(*list));
             ++list;
         }
     }
@@ -570,7 +554,7 @@ void VSMode_Init(void* self_)
 #undef VSMode_FrameUpdate_bss_806D131C
 #undef new
 
-/* ==== BtMode_Dtor ==== */
+/* ==== clGameBattle::~clGameBattle ==== */
 #include "game/BtMode_DtorPrivate.h"
 extern "C" {
 extern void *g_weatherSystem;

@@ -195,9 +195,6 @@ void MapEffectFA_Update(MapEffectFA *self) {
 }
 
 
-struct EffectJointMatrix : HSD_JObj {
-    float matrix[3][4];
-};
 extern "C" {
 extern char lbl_806D8C18[7], lbl_806D8C20[5];
 extern char EffectFA_Draw_rodata_8036E054[];
@@ -225,7 +222,7 @@ static inline void SetupMatrix(HSD_JObj *j) {
 static inline float (*GetMatrix(HSD_JObj *j))[4] {
     if (!j) __assert(lbl_806D8C18, 0x47c, lbl_806D8C20);
     SetupMatrix(j);
-    return ((EffectJointMatrix *)j)->matrix;
+    return j->mtx;
 }
 static inline void Dirty(HSD_JObj *j) {
     if (j && !MatrixIsDirty(j)) HSD_JObjSetMtxDirtySub(j);
@@ -253,7 +250,7 @@ static inline void SetScaleZ(HSD_JObj *j, float f) {
 static inline void SetRotationZ(HSD_JObj *j, float f) {
     if (!j) __assert(lbl_806D8C18, 0x2cc, lbl_806D8C20);
     if (j->flags & 0x20000) __assert(lbl_806D8C18, 0x2cd, EffectFA_Draw_rodata_8036E054);
-    j->rotZ = f;
+    j->rotate.z = f;
     if (!(j->flags & 0x2000000)) Dirty(j);
 }
 extern "C" void MapEffectFA_Draw(MapEffectFA *self) {

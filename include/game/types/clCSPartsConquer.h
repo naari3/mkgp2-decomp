@@ -9,7 +9,8 @@
  */
 #include "game/types/clCSPartsInerface.h"
 #include "game/types/clCSModel.h"
-#include "game/types/TexMgr.h"
+#define TEXTMANAGER_EXTERN_CTOR
+#include "game/types/TextManager.h"
 
 class clCSPartsConquer : public clCSPartsInerface {
 public:
@@ -22,7 +23,7 @@ public:
     unsigned char cleared[8]; /* per slot: cup already cleared (shown won); this cup is 0 */
     int frameOn;            /* s_cupParam column of a won cup: 1, or 2 when all cups were cleared */
     int frameOff;           /* s_cupParam column of an empty slot (0) */
-    TexMgr tm;
+    TextManager tm;
     void *anims[5];
 
     void Stop();

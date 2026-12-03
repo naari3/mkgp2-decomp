@@ -18,7 +18,7 @@
 
 struct ZoneDesc;
 
-#include "game/types/JObj.h"
+#include "game/types/HSD_JObj.h"
 
 #include "game/types/MoveTexDesc.h"
 
@@ -30,9 +30,9 @@ extern int g_courseVariantIdx;
 extern int g_gameMode;
 extern int g_cupId;
 void DebugPrintf(const char *, ...);
-JObj *ResolveJointByName(JObj *, const char *);
+HSD_JObj *ResolveJointByName(HSD_JObj *, const char *);
 void __assert(const char *, int, const char *);
-void HSD_JObjSetupMatrixSub(JObj *);
+void HSD_JObjSetupMatrixSub(HSD_JObj *);
 DrawEffect *DrawEffect_SpawnWithMatrix(int id, float (*mtx)[4]);
 void DrawEffect_SetFlagsByte(DrawEffect *, unsigned char);
 void SceneFog_Create(void *desc);
@@ -52,11 +52,11 @@ void SoundMgr_SetPan(int id, int pan);
 void SoundMgr_SetVolumeScale(int id, float vol);
 unsigned char IsRaceStarted(void);
 void *GetCourseScene3D(void);
-void CObj_LoadProjMatrix(void *cobj, struct Vec3f *pos);
+void CObj_LoadProjMatrix(void *cobj, struct Vec3 *pos);
 void ClSound_SetReverb(unsigned char on);
-void JObjTranslateDObjs(JObj *joint, float u, float v);
+void JObjTranslateDObjs(HSD_JObj *joint, float u, float v);
 float LUT_Sin12Bit(float);
-void HSD_JObjSetMtxDirtySub(JObj *);
+void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 extern const float lbl_80495994[];
 extern const float lbl_80495A94[];
 }
@@ -320,7 +320,7 @@ extern const unsigned int lbl_803719F8[0xF] = {
     0x00000000, 0x00000000, 0x00000000,
 };
 
-static inline unsigned char JObjMtxIsDirty(JObj *jobj) {
+static inline unsigned char JObjMtxIsDirty(HSD_JObj *jobj) {
     unsigned char result;
 
     if (!jobj) {
@@ -333,7 +333,7 @@ static inline unsigned char JObjMtxIsDirty(JObj *jobj) {
     return result;
 }
 
-static inline void JObjSetupMatrix(JObj *jobj) {
+static inline void JObjSetupMatrix(HSD_JObj *jobj) {
     if (!jobj) {
         return;
     }
@@ -342,46 +342,46 @@ static inline void JObjSetupMatrix(JObj *jobj) {
     }
 }
 
-static inline void JObjSetMtxDirty(JObj *jobj) {
+static inline void JObjSetMtxDirty(HSD_JObj *jobj) {
     if (jobj && !JObjMtxIsDirty(jobj)) {
         HSD_JObjSetMtxDirtySub(jobj);
     }
 }
 
-static inline void JObjSetRotationY(JObj *jobj, float y) {
+static inline void JObjSetRotationY(HSD_JObj *jobj, float y) {
     if (!jobj) {
         __assert("jobj.h", 0x2B8, "jobj");
     }
     if (jobj->flags & 0x20000) {
         __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
-    jobj->rotY = y;
+    jobj->rotate.y = y;
     if (!(jobj->flags & 0x2000000)) {
         JObjSetMtxDirty(jobj);
     }
 }
 
-static inline void JObjSetScaleX(JObj *jobj, float x) {
+static inline void JObjSetScaleX(HSD_JObj *jobj, float x) {
     if (!jobj) {
         __assert("jobj.h", 0x325, "jobj");
     }
-    jobj->scaleX = x;
+    jobj->scale.x = x;
     if (!(jobj->flags & 0x2000000)) {
         JObjSetMtxDirty(jobj);
     }
 }
 
-static inline void JObjSetScaleZ(JObj *jobj, float z) {
+static inline void JObjSetScaleZ(HSD_JObj *jobj, float z) {
     if (!jobj) {
         __assert("jobj.h", 0x341, "jobj");
     }
-    jobj->scaleZ = z;
+    jobj->scale.z = z;
     if (!(jobj->flags & 0x2000000)) {
         JObjSetMtxDirty(jobj);
     }
 }
 
-static inline float (*JObjGetMtxPtr(JObj *jobj))[4] {
+static inline float (*JObjGetMtxPtr(HSD_JObj *jobj))[4] {
     if (!jobj) {
         __assert("jobj.h", 0x47C, "jobj");
     }
@@ -414,13 +414,13 @@ struct clReverbCtrl : clMapEffectParts {
 
 struct clMoveTex : clMapEffectParts {
     const MoveTexDesc *table;
-    JObj **joints;
+    HSD_JObj **joints;
     int count;
 
     virtual ~clMoveTex();
     virtual void Update();
 
-    clMoveTex(JObj *root, const MoveTexDesc *t) {
+    clMoveTex(HSD_JObj *root, const MoveTexDesc *t) {
         DebugPrintf(" CreateMapEffect : clMoveTex\n");
         table = t;
         joints = 0;
@@ -435,7 +435,7 @@ struct clMoveTex : clMapEffectParts {
             if (count) {
                 int i;
 
-                joints = new JObj *[count];
+                joints = new HSD_JObj *[count];
                 for (i = 0; i < count; i++) {
                     joints[i] = ResolveJointByName(root, table[i].name);
                 }
@@ -454,7 +454,7 @@ struct clMoveTex : clMapEffectParts {
 #define PART1C(cls, size)                                                    \
     struct cls : clMapEffectParts {                                          \
         char pad[size - 4];                                                  \
-        cls(JObj *);                                                         \
+        cls(HSD_JObj *);                                                         \
     };
 #define PART0C(cls, size)                                                    \
     struct cls : clMapEffectParts {                                          \
@@ -464,7 +464,7 @@ struct clMoveTex : clMapEffectParts {
 #define PART1(sym, size)                                                     \
     struct P_##sym : clMapEffectParts {                                      \
         char pad[size - 4];                                                  \
-        P_##sym(JObj *);                                                     \
+        P_##sym(HSD_JObj *);                                                     \
     };
 
 PART1C(clRBShootingStar, 0x24)
@@ -502,13 +502,13 @@ struct clKPBubble : clMapEffectParts {
     clMapEffectParts *link;
     char pad08[0x1C];
 
-    clKPBubble(JObj *);
+    clKPBubble(HSD_JObj *);
 };
 
 struct clLensFlare : clMapEffectParts {
     char pad[0x78];
 
-    clLensFlare(const char *file, JObj *joint, float a, float b);
+    clLensFlare(const char *file, HSD_JObj *joint, float a, float b);
 };
 
 #include "game/types/PartsNode.h"
@@ -560,7 +560,7 @@ inline ZoneVolume *NewKPZone() {
 }
 
 
-inline clMapEffectWCC::clMapEffectWCC(JObj *root, int arg) {
+inline clMapEffectWCC::clMapEffectWCC(HSD_JObj *root, int arg) {
     parts = 0;
     done = 0;
     parts = new PartsList();
@@ -603,7 +603,7 @@ inline int PartsList::Add(int kind, int prio, clMapEffectParts *parts) {
 }
 
 
-inline clMapEffectDN::clMapEffectDN(JObj *root, int arg) {
+inline clMapEffectDN::clMapEffectDN(HSD_JObj *root, int arg) {
     parts = 0;
     done = 0;
     parts = new PartsList();
@@ -630,7 +630,7 @@ inline clMapEffectDN::clMapEffectDN(JObj *root, int arg) {
     SceneFog_SetColor(0xB9, 0xFF, 0xFF);
 }
 
-inline clMapEffectYI::clMapEffectYI(JObj *root, int arg) {
+inline clMapEffectYI::clMapEffectYI(HSD_JObj *root, int arg) {
     parts = 0;
     state = 0;
     parts = new PartsList();
@@ -645,7 +645,7 @@ inline clMapEffectYI::clMapEffectYI(JObj *root, int arg) {
     state = new YIState();
 }
 
-inline clMapEffectRB::clMapEffectRB(JObj *root, int arg) {
+inline clMapEffectRB::clMapEffectRB(HSD_JObj *root, int arg) {
     parts = 0;
     ctx = 0;
     done = 0;
@@ -664,7 +664,7 @@ inline clMapEffectRB::clMapEffectRB(JObj *root, int arg) {
     }
 }
 
-inline clMapEffectKP::clMapEffectKP(JObj *root, int arg) {
+inline clMapEffectKP::clMapEffectKP(HSD_JObj *root, int arg) {
     parts = 0;
     zone = 0;
     x0c = 0.0f;
@@ -723,8 +723,8 @@ inline clMapEffectKP::clMapEffectKP(JObj *root, int arg) {
     x20 = ResolveJointByName(root, "KP_castle_kp03_skycloud_joint");
     zone = NewKPZone();
     {
-        JObj *j;
-        JObj *p;
+        HSD_JObj *j;
+        HSD_JObj *p;
 
         p = ResolveJointByName(root, "KP_castle_Ef_M2_06_isekifire_joint");
         for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
@@ -750,7 +750,7 @@ inline clMapEffectParts *PartsNode::Find(unsigned int kind) {
     return next ? next->Find(kind) : 0;
 }
 
-inline clMapEffectPC::clMapEffectPC(JObj *root, int arg) {
+inline clMapEffectPC::clMapEffectPC(HSD_JObj *root, int arg) {
     parts = 0;
     ctx = 0;
     parts = new PartsList();
@@ -767,7 +767,7 @@ inline clMapEffectPC::clMapEffectPC(JObj *root, int arg) {
     }
 }
 
-inline clMapEffectWC::clMapEffectWC(JObj *root, int arg) {
+inline clMapEffectWC::clMapEffectWC(HSD_JObj *root, int arg) {
     parts = 0;
     done = 0;
     parts = new PartsList();
@@ -786,7 +786,7 @@ inline clMapEffectWC::clMapEffectWC(JObj *root, int arg) {
     }
 }
 
-inline clMapEffectDK::clMapEffectDK(JObj *root, int arg) {
+inline clMapEffectDK::clMapEffectDK(HSD_JObj *root, int arg) {
     parts = 0;
     x08 = 0;
     x0c = 0;
@@ -830,8 +830,8 @@ inline clMapEffectDK::clMapEffectDK(JObj *root, int arg) {
         SceneFog_SetColor(0xC0, 0xC0, 0xC0);
         break;
     }
-    JObj *j;
-    JObj *p;
+    HSD_JObj *j;
+    HSD_JObj *p;
 
     p = ResolveJointByName(root, "DK_jungle_Ef_M2_02_fire_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
@@ -855,8 +855,8 @@ inline clMapEffectDK::clMapEffectDK(JObj *root, int arg) {
     }
 }
 
-inline clMapEffectMR::clMapEffectMR(JObj *root, int arg) {
-    JObj *j;
+inline clMapEffectMR::clMapEffectMR(HSD_JObj *root, int arg) {
+    HSD_JObj *j;
 
     parts = 0;
     done = 0;
@@ -1155,7 +1155,7 @@ inline void clMapEffectKP::Update() {
     if (x10) {
         float s;
         float sx;
-        JObj *j;
+        HSD_JObj *j;
 
         x14 += 30.0f;
         if (x14 >= 360.0f) {
@@ -1163,7 +1163,7 @@ inline void clMapEffectKP::Update() {
         }
         s = LUT_Sin12Bit(x14);
         sx = 1.0f - 0.2f * (s < 0.0f ? -s : s);
-        JObj *p = x10;
+        HSD_JObj *p = x10;
         for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
             JObjSetScaleZ(j, s);
             JObjSetScaleX(j, sx);
@@ -1473,7 +1473,7 @@ inline void clMapEffectDKC::Update() {
 
 
 
-extern "C" clMapEffect *clMapEffect_CreateForCup(JObj *root, int arg) {
+extern "C" clMapEffect *clMapEffect_CreateForCup(HSD_JObj *root, int arg) {
     if (!root) {
         return 0;
     }

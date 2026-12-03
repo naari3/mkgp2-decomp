@@ -8,13 +8,7 @@
  */
 
 #include "game/types/Vec3f.h"
-struct DObj;
-struct JObj {
-    char pad0[8];
-    JObj *next;
-    JObj *parent;
-    JObj *child;
-};
+#include "game/types/HSD_JObj.h"
 struct CourseObjTrail {
     float time;
     Vec3f offset;
@@ -45,16 +39,14 @@ extern void *g_marioCoinModel;
 extern void *g_coinSparkleModel;
 extern const float lbl_806D7404;
 
-DObj *HSD_JObjGetDObj(JObj *jobj);
-JObj *Archive_GetRootJObj(void *model);
-JObj *LinkedNode_GetField10_OrFallback(void *model, int idx);
+HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
+HSD_JObj *Archive_GetRootJObj(void *model);
+HSD_JObj *LinkedNode_GetField10_OrFallback(void *model, int idx);
 void Mtx4x4_TransposeTo4x3(const void *src, void *dst);
 void Object_SetColorAlphaOnly(void *model, float alpha, int idx);
 void PSVECAdd(const Vec3f *a, const Vec3f *b, Vec3f *ab);
 double cos(double);
 double sin(double);
-unsigned long OSGetTick(void);
-void Profiler_RecordFrame(int id, float ms);
 unsigned char Cull_SphereVisibleEx(const Vec3f *p, Vec3f *out, float r);
 void CourseObjects_Activate(void);
 void CoinRows_CollectAll(void);
@@ -62,32 +54,13 @@ void CoinRows_Draw(void);
 void CoinRows_DrawTimed(void);
 }
 
-class ScopedTimer {
-public:
-    inline ScopedTimer(int slot) {
-        m_slot = slot;
-        m_startTick = OSGetTick();
-    }
-    inline ~ScopedTimer() {
-        Profiler_RecordFrame(m_slot,
-            (float)(((OSGetTick() - m_startTick) * 8) /
-                ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D7404);
-    }
+#include "game/types/ScopedTimer.h"
 
-private:
-    unsigned int m_startTick;
-    volatile int m_slot;
-};
-
-struct GXChannel {
-    GXChannel(JObj *jobj, DObj *dobj, unsigned int flags, int n);
-    ~GXChannel();
-    unsigned char pad[0x14];
-};
+#include "game/types/GXChannel.h"
 
 extern "C" int GXChannel_PushTransform(GXChannel *ch, float (*m)[4]);
 
-static inline JObj *JObjNext(JObj *j)
+static inline HSD_JObj *JObjNext(HSD_JObj *j)
 {
     return j == 0 ? 0 : j->next;
 }
@@ -232,7 +205,7 @@ extern "C" void CoinRows_Draw(void)
         }
     }
     {
-        JObj *jobj = JObjNext(LinkedNode_GetField10_OrFallback(g_marioCoinModel, 0));
+        HSD_JObj *jobj = JObjNext(LinkedNode_GetField10_OrFallback(g_marioCoinModel, 0));
         GXChannel ch(jobj, HSD_JObjGetDObj(JObjNext(LinkedNode_GetField10_OrFallback(g_marioCoinModel, 0))), 0x40000000, 1);
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->type == 2) {

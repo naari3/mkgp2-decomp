@@ -9,11 +9,11 @@
 extern void KartItem_FindRearTarget_v1();
 extern void KartItem_FindRearTarget_v2();
 extern void KartItem_FindRearTarget_v3();
-extern void SmallObj_Dtor_VtableA();
+extern void __dt__11clMenuInputFv();
 extern void SmallObj_Dtor_VtableB();
-extern void SpecialFaceMesh_Dtor();
-extern void TransitionEffect_Dtor();
-extern void clDrawMan_Dtor();
+extern void __dt__17clPlaneHitManagerFv();
+extern void __dt__14clScreenEffectFv();
+extern void __dt__13clDrawManagerFv();
 extern void dtor_8007AD78();
 extern void dtor_8007CC54();
 extern void __dt__16clSceneInterfaceFv();

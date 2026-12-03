@@ -46,7 +46,7 @@ static inline void SetZ(HSD_JObj *j, float v) {
 static inline void SetYaw(HSD_JObj *j, float v) {
     if (!j) __assert(lbl_806D2514, 0x2b8, lbl_806D251C);
     if (j->flags & 0x20000) __assert(lbl_806D2514, 0x2b9, lbl_802E9F54);
-    j->rotY = v; Dirty(j);
+    j->rotate.y = v; Dirty(j);
 }
 static inline void HideCountdown(LakituStart *self) {
     for (unsigned i = 0; i < 6; ++i)

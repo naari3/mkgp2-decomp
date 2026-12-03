@@ -1,12 +1,12 @@
 #include "game/types/size_t.h"
-#include "game/PlayerCardBitpackPendingPrivate.h"
+typedef unsigned char u8;
+#include "game/types/Bitpack.h"
 #include "game/types/PlayerData.h"
 #include "game/types/LegacyCardData.h"
 extern "C" {
 void DebugPrintf(const char *, ...);
 void *memcpy(void *, const void *, unsigned long);
 int PlayerData_ReadCardVersion(void *, u8 *);
-void *bitpack_init(void *, void *, int, void *, u8);
 int bitpack_get_used_bytes(void *);
 int bitpack_get_used_bits(void *);
 u8 card_unpack(PlayerData *, void *, u8);
@@ -25,7 +25,7 @@ extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publ
     const char *messages = lbl_8039C718;
     u8 result;
     int version;
-    PlayerCardBitpack *pack;
+    Bitpack *pack;
     u8 copy[0x45];
     LegacyCardData legacy;
     DebugPrintf(messages + 0x19AC);
@@ -39,7 +39,7 @@ extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publ
     memcpy(copy, raw, 0x45);
     if (self->cardState >= 0) {
         if (self->cardState == 2) {
-            pack = new PlayerCardBitpack(lbl_8049B6A0, 0x49, copy, 0);
+            pack = new Bitpack(lbl_8049B6A0, 0x49, copy, 0);
             if (bitpack_get_used_bytes(pack) <= 0x45) result = card_unpack(self, pack, publish);
         } else if (self->cardState == 1 || self->cardState == 0) {
             CardData_InitDefaults(&legacy, 1);

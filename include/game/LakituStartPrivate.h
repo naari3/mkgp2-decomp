@@ -4,15 +4,7 @@
 #include "game/mapobject/mapobject.h"
 void *operator new(size_t);
 void operator delete(void *);
-struct LakituStart {
-    int phase;
-    float frame, released, ground, angle;
-    Mtx matrix;
-    clNormal3D *model;
-    float x, y, z;
-    int holdFrames;
-    LakituStart(const void *, int, float, float, float);
-};
+#include "game/types/LakituStart.h"
 extern "C" {
 void PSMTXIdentity(Mtx);
 void GetStartPosition(int, float *, int, float *);

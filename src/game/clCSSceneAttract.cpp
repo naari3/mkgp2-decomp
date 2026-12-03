@@ -294,7 +294,7 @@ extern unsigned int g_courseVariantIdx;
 extern unsigned int g_longRoundFlag;
 extern const float lbl_806D80C0;
 extern const float lbl_806D8184;
-extern void C_MTXLookAt(float m[3][4], const struct Vec3f *eye, const struct Vec3f *up, const struct Vec3f *target);
+extern void C_MTXLookAt(float m[3][4], const struct Vec3 *eye, const struct Vec3 *up, const struct Vec3 *target);
 extern void C_MTXOrtho(float m[4][4], float t, float b, float l, float r, float n, float f);
 extern void GXBegin(int prim, int fmt, unsigned short n);
 extern void GXClearVtxDesc(void);
@@ -3827,7 +3827,7 @@ extern "C" void RaceScene_LoadModeModel(clCSPartsSales2 *self, int mode) {
     if (g_salesPages[mode].id == -1) {
         return;
     }
-    path = ((const char *const *)&g_attractModelFiles)[g_salesPages[mode].id];
+    path = g_attractModelFiles[g_salesPages[mode].id];
     LoadCam_(self, mode, path);
     if (self->lists[mode] == 0) {
         self->lists[mode] = new LObjList(path, 1);
@@ -4577,19 +4577,19 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
     entry.refCount = 1;
     switch (type) {
     case 0:
-        entry.obj = new clNormal3D(((const char *const *)&g_attractModelFiles)[id], 0);
+        entry.obj = new clNormal3D(g_attractModelFiles[id], 0);
         if (entry.obj == 0) {
             return 0;
         }
         break;
     case 1:
-        entry.obj = new clCamera(((const char *const *)&g_attractModelFiles)[id]);
+        entry.obj = new clCamera(g_attractModelFiles[id]);
         if (entry.obj == 0) {
             return 0;
         }
         break;
     case 2: {
-        clACamera *scene = new clACamera(((const char *const *)&g_attractModelFiles)[id]);
+        clACamera *scene = new clACamera(g_attractModelFiles[id]);
         entry.obj = scene;
         if (scene == 0) {
             return 0;
@@ -4598,7 +4598,7 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
         break;
     }
     case 3:
-        entry.obj = new LObjList(((const char *const *)&g_attractModelFiles)[id], 1);
+        entry.obj = new LObjList(g_attractModelFiles[id], 1);
         if (entry.obj == 0) {
             return 0;
         }

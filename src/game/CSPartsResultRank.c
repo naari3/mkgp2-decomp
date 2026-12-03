@@ -129,14 +129,7 @@ static const CSAnimKey lbl_80361744[11] = {
 
 static const int CSPartsResultRank_rodata_80361928[5] = {0x1E94, 0x1E96, 0x1E98, 0x1E9A, 0x1E9C};
 
-struct clCSPartsResultRank : clCSParts {
-    int slot;
-    int cup;
-    int mode;
-
-    clCSPartsResultRank();
-    virtual ~clCSPartsResultRank();
-};
+#include "game/types/clCSPartsResultRank.h"
 
 extern "C" void clCSPartsResultRank_Preload(void) {
     int n;

@@ -1,21 +1,31 @@
 #ifndef GAME_TYPES_HUDRESSET_H
 #define GAME_TYPES_HUDRESSET_H
 
+/*
+ * HudResSet: the challenge result record panel's sprite set
+ * (game/clCSResultChallenge.cpp). The constructor (HudResSet_ctor) builds
+ * the member arrays itself and its exception table names their
+ * destructors.
+ *
+ * Include game/types/TextManager.h first with the knobs the unit needs.
+ */
 #include "game/types/ResTrio.h"
+#include "game/types/TextManager.h"
 
-struct HudResSet {
-    HudResSet(int coins, int layer, int mode);
+struct HudResState {
     int state;
     int layer;
-    char pad8[8];
-    char res[11][0x58];
-    char texts[3][0x230];
+    int timer;
+    unsigned char skipCheck;
+    HudResState(int ly) : state(0), layer(ly), timer(0), skipCheck(0) {}
+};
+
+struct HudResSet : HudResState {
+    HudResSet(int coins, int param, int ly);
+    ResCtrl res[11];
+    TextManager texts[3];
     ResTrio tail;
-    ~HudResSet() {
-        ResTrio_Destroy(&tail, 0);
-        __destroy_arr(texts, (void *)dtor_800869D0, 0x230, 3);
-        __destroy_arr(res, (void *)dtor_80082960, 0x58, 11);
-    }
+    ~HudResSet() {}
 };
 
 #endif /* GAME_TYPES_HUDRESSET_H */

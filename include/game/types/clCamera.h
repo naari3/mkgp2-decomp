@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLCAMERA_H
 
 struct HSDObj;
-struct Scene3DDesc;
+#include "game/types/Scene3DDesc.h"
 
 struct clCamera {
     virtual ~clCamera();

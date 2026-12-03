@@ -1,8 +1,6 @@
 /* Object JObj binding helpers, 0x80033F10..0x80034508: animation/matrix
  * source binding, JObj display, and the per-frame matrix drive (timed). */
 extern "C" {
-unsigned int OSGetTick(void);
-void Profiler_RecordFrame(int slot, float value);
 extern const float lbl_806D2360;
 extern char lbl_806D2348[7]; /* "jobj.h" */
 extern char lbl_806D2350[5]; /* "jobj" */
@@ -31,16 +29,7 @@ struct ObjectView {
     HSD_JObj *bound; /* 0x3C */
 };
 
-class ScopedTimer {
-public:
-    ScopedTimer(int slot) { m_slot = slot; m_startTick = OSGetTick(); }
-    ~ScopedTimer() {
-        Profiler_RecordFrame(m_slot, (float)(((OSGetTick() - m_startTick) << 3) / ((*(volatile unsigned int *)0x800000F8 >> 2) / 125000)) / lbl_806D2360);
-    }
-private:
-    unsigned int m_startTick;
-    int m_slot;
-};
+#include "game/types/ScopedTimer.h"
 
 static inline unsigned char jobj_mtx_is_dirty(HSD_JObj *jobj)
 {

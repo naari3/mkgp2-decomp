@@ -1557,9 +1557,53 @@ piece of the port's C++ ABI bridge) and from typed members.
   IsReady as `int Poll`), clCSResultChallenge's clCSModel (PtrHolder holds
   a VObj*), DemoSceneBase/DemoScene (= clCamera/clACamera, shared with the
   challenge demos).
+  Later the same day: TexMgr is TextManager (0x18 `font`, 0x22C `advance`;
+  only PCBCheckRecv.c keeps the TexMgr spelling); HudRankSlot is RankSlot
+  (0x10 cabinet `slot`, 6 for CPU; 0x14 `character`); SceneObj /
+  SceneOverlay / VSFinalObject / MenuRaceStart / CountText / HRes /
+  CourseParams / StepHolder were views of SpritePairOwner, ItemShowcase,
+  clCSPartsGoal, ResCtrl, CourseSelectEntry / CupCourseEntry and
+  clCSResultChallenge. Tried and reverted (bytes change): clNormal3D with
+  `int` flags where KartPreview / clCSOrgKartModel pass an unsigned char
+  variable (the real parameter may be unsigned char; every caller would
+  have to be checked), clFlowCCInterface::SlideIn(int) in FlowCardCheck.cpp,
+  csSceneCoinMilage's TextSprite as TextManager (its own weak destructor
+  keeps the function order; the members now carry TextManager's names).
   Two lanes once picked the same new name (Time_GetDigit) minutes apart and
   main stopped linking: after the rebase, `grep -c "^NAME = "
   config/GNLJ82/symbols.txt` must print 1 for every name you add.
+  Later still: one definition each for clFlowClass (types/clFlowClass.h),
+  FlowDispatcher / FlowEntry, Bitpack (CardBitpack, PlayerCardBitpack and
+  CardBitpackState were copies; Bitpack.h has the C++ constructor),
+  CardTaskPrintJob, clCpopSuccess / clCpopFail (types/clCpop.h), ResTrio /
+  HudResSet / HudResHolder (real classes; ResTrio's destructor sits behind
+  RESTRIO_EXTERN_DTOR because the -sym on unit needs its copy in its own
+  file: the same inline body in a header goes to a weak section), the
+  task list types and VHolder of FlowScene.h / clMnYesNoSupport.h
+  (types/FlowSceneList.h, clMnTaskManager.h, VHolder.h). FKResource was
+  ResCtrl with 0x20..0x30 named the other way round; types/NameEntry.h is
+  now TitleName (the name entry keyboard keeps the name). Then the result
+  boards: clCSResultGP / clCSResultTA / clCSResultChallenge have class-only
+  headers used by HudManagerModes.cpp and clCSSceneTest.cpp
+  (clCSResultGP::Finish sits in game/clCSResultGP_Finish.h for its -sym on
+  placement; those two units include clYTaskInterface.h without
+  CLYTASK_CLASS_DELETE first, so `new` keeps the global operator delete in
+  its cleanup); the result unit's ObjTrio / ObjPair were unused; CreditHud
+  and clCSPartsResultTimeNum in anon_8021BC44Types.h are the real ones.
+  Kept, each blocked by a template clash in clCSSceneAccoladeTA.cpp
+  (anon_8021BC44Types.h has its own Own / PtrVecBase / KeyVec templates):
+  clCSPartsTARanking (its EntryVec is MenuNodeVector.h's PtrVector, whose
+  PtrVecBase collides) and KeyBoard / KeyGroup / NameEntry (clFlowCard.cpp
+  has the methods and KeyboardGroups). Renaming the anon templates does not
+  work: clCSSceneAccoladeTA emits the weak ~PtrVecBase<FadeObj *> /
+  ~PtrVecData<FadeObj *> (not mapped in extab_user_renames.json) and any
+  other name, even one of the same length and sort position
+  (PtrVecBasf / PtrVecDatb), reorders the unit's extab (243 lines differ),
+  so the order follows the names some other way (a hash?). Note also that
+  the anon views are the real classes under other names: FadeObj /
+  FadeText = nsMenuUtil::clMenuNode / clStringNode, PtrVec<FadeObj *> =
+  PtrVector<clMenuNode *> (both dtor_80145F9C), Blink = the ranking
+  board's Cursor (Own<Blink> = ScopedPtr<Cursor>, dtor_80145F04).
 - Tenth round (n3 lane 1, 12-03), C++ marks, one compile each unless noted:
   - All data_order.json entries (10) retested one by one: all still needed;
     extab_order (17) and text_order (4) again all needed.

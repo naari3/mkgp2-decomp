@@ -6,7 +6,7 @@
 static inline float (*FaceMatrix(HSD_JObj *jobj))[4] {
     if (!jobj) __assert(lbl_806D9280, 0x47c, lbl_806D9288);
     SetupMatrix(jobj);
-    return (float (*)[4])&jobj->_pad_1c[0x28];
+    return (float (*)[4])jobj->mtx;
 }
 
 /* Extract world-space faces, reversing winding and alternating strip parity. */
@@ -102,7 +102,7 @@ int DList_GetWorldFaces(HSD_JObj *jobj, DListPObj *pobj, DListFace *faces, int c
 static inline float (*QuadMatrix(HSD_JObj *jobj))[4] {
     if (!jobj) __assert(lbl_806D9280, 0x47c, lbl_806D9288);
     SetupMatrix(jobj);
-    return (float (*)[4])&jobj->_pad_1c[0x28];
+    return (float (*)[4])jobj->mtx;
 }
 
 static inline void QuadReadPosition(unsigned char *p, DListVec *out) {

@@ -9,8 +9,6 @@ void operator delete(void *);
 void operator delete[](void *);
 
 extern "C" {
-unsigned int OSGetTick(void);
-void Profiler_RecordFrame(int, float);
 void DebugPrintf(const char *, ...);
 int Clamp_Int(int, int, int);
 void *GetCourseScene3D(void);
@@ -116,17 +114,7 @@ public:
     }
 };
 
-class ScopedTimer {
-    unsigned int startTick;
-    volatile int slot;
-public:
-    ScopedTimer(int s) { slot = s; startTick = OSGetTick(); }
-    ~ScopedTimer() {
-        Profiler_RecordFrame(slot,
-            (float)(((OSGetTick() - startTick) * 8) /
-            ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D2F30);
-    }
-};
+#include "game/types/ScopedTimer.h"
 
 inline void DrawBucket::Dispatch()
 {

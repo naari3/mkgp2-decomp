@@ -36,9 +36,9 @@ clKPThunder::clKPThunder(RenderJoint *at) {
         count++;
     }
     MObjDefaultClass_Override();
-    modelB = new clNormal3D((void *)"skythunder.dat", 0);
+    modelB = new clNormal3D("skythunder.dat", 0);
     MObjDefaultClass_Restore();
-    modelA = new clNormal3D((void *)"KP_sky_kasan.dat", 1);
+    modelA = new clNormal3D("KP_sky_kasan.dat", 1);
     if (modelB) {
         Object_SetJObjScaleXYZ(modelB, lbl_806D8CD4, lbl_806D8CD4, lbl_806D8CD4);
         joints[0] = ResolveJointByName(modelB, "ef_sky_thunder_thunder1_joint");

@@ -319,11 +319,7 @@ public:
     clCGameYI();
 };
 
-class clCGameDN {
-    char data[0x8c];
-public:
-    clCGameDN();
-};
+#include "game/types/clCGameDN.h"
 
 static inline int CupIndex(void) {
     int cup = g_cupId;

@@ -1,5 +1,5 @@
 #include "game/LakituStartPrivate.h"
-LakituStart::LakituStart(const void *desc, int start, float px, float py, float pz) {
+LakituStart::LakituStart(const char *desc, int start, float px, float py, float pz) {
     model = 0;
     PSMTXIdentity(matrix);
     g_lakituDropStarted = 0;

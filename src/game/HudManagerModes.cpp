@@ -7,20 +7,10 @@
 
 #include "game/HudManager.h"
 
-struct clCSResultChallenge {
-    char body[0xA0];
-    clCSResultChallenge(int layer, unsigned char active, int mode, int id);
-};
+#include "game/types/clCSResultChallenge.h"
 
-struct clCSResultTA {
-    char body[0x7C];
-    clCSResultTA(int layer, int id);
-};
-
-struct clCSResultGP {
-    char body[0x78];
-    clCSResultGP(int layer, int id);
-};
+#include "game/types/clCSResultTA.h"
+#include "game/types/clCSResultGP.h"
 
 extern "C" {
 extern int g_gameMode;

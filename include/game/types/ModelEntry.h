@@ -4,7 +4,7 @@
 #include "game/types/ModelDef.h"
 
 typedef struct ModelEntry {
-    const void *desc;
+    const char *desc;
     ModelDef *defs;
 } ModelEntry;
 

@@ -29,16 +29,7 @@ extern "C" int MiniGame_CoinChallenge_Init_data_804EDA60[3][2] = {
 #include "game/types/Vec3.h"
 struct SpriteHandle;
 
-struct HsdClassInfo {
-    char pad[0x30];
-    void (*release)(struct HsdObj *o);
-    void (*destroy)(struct HsdObj *o);
-};
-struct HsdObj {
-    HsdClassInfo *info;
-    unsigned short ref;
-};
-struct HSD_LObj : HsdObj {};
+#include "game/types/HsdObj.h"
 
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
@@ -280,25 +271,6 @@ clCGameYI::clCGameYI() {
     SetResourceLoadingFlag(1);
 }
 
-static inline int RefDec(HsdObj *o) {
-    int ret = o->ref == (unsigned short)-1;
-    if (ret) {
-        return ret;
-    }
-    return o->ref-- == 0;
-}
-
-static inline void ObjUnref(HsdObj *o) {
-    if (o == 0) {
-        return;
-    }
-    if (RefDec(o)) {
-        if (o != 0) {
-            o->info->release(o);
-            o->info->destroy(o);
-        }
-    }
-}
 
 clCGameYI::~clCGameYI() {
     if (g_weatherSystem != 0) {

@@ -80,11 +80,12 @@ template <class T> struct PtrVec : PtrVecBase<T> {
 /* 0x230-byte text sprite (ctor TexMgr_Init). */
 struct TextSprite {
     char pad000[0x18];
-    int visible;
+    int font;     /* the TextManager members; a separate name keeps
+                   * the weak destructor where the original has it */
     char pad01C[4];
     unsigned int color;
     char pad024[0x22C - 0x24];
-    float spacing;
+    float advance;
     TextSprite();
     ~TextSprite() {}
 };
@@ -494,7 +495,7 @@ struct clCoinPerfect : FadeObj {
         r[2].scaleX = lbl_806DB20C;
         r[2].scaleY = lbl_806DB20C;
         TexMgr_SetTexture(&text, lbl_806DB210, GetTextureByIdAndLang(0x72, -1));
-        text.visible = 1;
+        text.font = 1;
         TexMgr_SetScale(&text, lbl_806DB214, lbl_806DB214);
         TexMgr_SetPos(&text, lbl_806DB218, lbl_806DB200);
         TexMgr_SetAlign(&text, 2);
@@ -1023,7 +1024,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     wnd = new ItemWnd;
     next = new NextWnd;
     TextSprite tmp;
-    tmp.visible = 1;
+    tmp.font = 1;
     TexMgr_SetTexture(&tmp, GetTextureByIdAndLang(0x6C, -1));
     TexMgr_Apply(&tmp);
     TexMgr_SetTexture(&tmp, GetTextureByIdAndLang(0x72, -1));
@@ -1881,9 +1882,9 @@ clGetCoinLine::clGetCoinLine(const char *label, int n, float y, clCSModel *m)
     spr->SetPos(lbl_806DB23C, y);
     spr->layer = 1;
     TexMgr_SetTexture(&text, label);
-    text.visible = 1;
+    text.font = 1;
     TexMgr_SetPos(&text, lbl_806DB240, lbl_806DB244 + y);
-    text.spacing = lbl_806DB248;
+    text.advance = lbl_806DB248;
     Layout(y);
 }
 clGetSumLine::clGetSumLine(int n, unsigned char p, float y)
@@ -2037,8 +2038,8 @@ clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F, 1, 0)) {
         r[1].scaleY = lbl_806DB1F0;
     }
     TexMgr_SetTexture(&text, "Total MARIO  COIN");
-    text.visible = 1;
-    text.spacing = lbl_806DB1F4;
+    text.font = 1;
+    text.advance = lbl_806DB1F4;
     TexMgr_SetScale(&text, lbl_806DB1F0, lbl_806DB1F0);
     glow[0].resId = 0x1ECD;
     glow[1].resId = 0x1ECD;
@@ -2124,7 +2125,7 @@ void ItemWnd::Setup(int n, MilageItem *e) {
             float s = lbl_806DB1D4 * pose->scale;
             clCSModel_SetScale(kart, s, s, s);
             TextSprite tmp;
-            tmp.visible = 0;
+            tmp.font = 0;
             TexMgr_SetTexture(&tmp, Item_GetLocalizedName(itemId));
             TexMgr_Apply(&tmp);
             TexMgr_SetTexture(&tmp, Item_GetLocalizedVariantText(itemId, 0));

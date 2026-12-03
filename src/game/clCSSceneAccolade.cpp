@@ -19,9 +19,7 @@ extern unsigned char lbl_806D7E8C[7];
 #include "game/types/clCSModel.h"
 
 
-#include "game/types/Pad14.h"
 
-#include "game/types/VObj14.h"
 
 
 #include "game/types/LapSlot.h"
@@ -32,7 +30,6 @@ extern unsigned char lbl_806D7E8C[7];
 
 #include "game/types/Spark.h"
 
-#include "game/types/StepHolder.h"
 
 #include "game/types/KartVariant.h"
 
@@ -178,33 +175,7 @@ extern PlayerData g_playerData;
 
 }
 
-#include "game/types/ResTrio.h"
-
-inline ResTrio *ResTrio_Destroy(ResTrio *self, short flag) {
-    if (self != 0) {
-        __destroy_arr(self, (void *)dtor_80082960, 0x58, 3);
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-
-#include "game/types/HudResSet.h"
-
-#include "game/types/HudResHolder.h"
-
 #include "game/types/PtrHolder.h"
-
-inline HudResHolder *HudResHolder_Destroy(HudResHolder *self, short flag) throw() {
-    if (self != 0) {
-        delete self->p;
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
 
 inline PtrHolder *PtrHolder_Destroy(PtrHolder *self, short flag) throw() {
     if (self != 0) {
@@ -266,9 +237,7 @@ struct ObjPair {
 
 #include "game/types/Sprite.h"
 
-#include "game/types/Pad14F.h"
 
-#include "game/types/VObj14F.h"
 
 
 #include "game/types/clInputInterface.h"

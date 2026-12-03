@@ -46,7 +46,7 @@ float Tween_GetValue(clCounterInterface *);
 void Tween_Set(clCounterInterface *, int, float, float);
 void TweenI_Set(clCounterInterface *, int, int, int);
 void ItemAliasSprite_SetItem(ItemAliasSprite *, int);
-void fn_8023D2B4(ItemAliasSprite *);
+void ItemAliasSprite_Render(ItemAliasSprite *);
 void SpriteHandle_DrawSingleLayer(int);
 }
 #endif

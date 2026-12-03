@@ -1,5 +1,6 @@
 #include "game/types/PlayerData.h"
-/* Figure flow round availability, 801C64DC. */
+/* Figure flow round availability, 801C64DC. FigureUnlocks is the part of
+ * clFlowCup (types/clFlowCup.h) it touches; this unit is C. */
 typedef struct {
     int v, cup; char pad08[0x1c-8]; void* message;
     char pad20[0xb8-0x20]; int unlocked;

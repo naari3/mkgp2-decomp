@@ -12,24 +12,12 @@
 /* clCSPartsGoal (types/clCSPartsGoal.h) under another name: this unit's
  * `new` must see no class operator delete, or the constructor's EH cleanup
  * calls a weak clCTaskInterface::operator delete the target does not have. */
-struct CountText {
-    char pad0[0x1C];
-    CountText(int layer, int flag);
-};
+#include "game/types/clCSPartsGoal.h"
 
-class clCSPartsResultRank : public clCSParts {
-public:
-    char pad1C[0xC];
-    clCSPartsResultRank();
-};
-
-struct clCSResultGPEntry {
-    int count;
-    float t;
-    clCSKartModel *obj; /* the kart on the podium step */
-};
+#include "game/types/clCSPartsResultRank.h"
 
 #include "game/types/clCSResultGP.h"
+#include "game/clCSResultGP_Finish.h"
 
 
 extern const float clCSResultChallenge_rodata_80362858[6] = {80.0f,176.0f,272.0f,368.0f,464.0f,560.0f};
@@ -200,7 +188,7 @@ clCSResultGP::clCSResultGP(int ly, int id) : clCTaskInterface(id) {
     int i;
     layer = ly;
     t = lbl_806D7CE8;
-    countText = (clCTaskInterface *)new CountText(ly, 0);
+    countText = new clCSPartsGoal(ly, 0);
     gauge = new clCSPartsResultRank;
     gauge->SetLayer(ly);
     gauge->Start();

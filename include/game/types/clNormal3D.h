@@ -1,9 +1,44 @@
 #ifndef GAME_TYPES_CLNORMAL3D_H
 #define GAME_TYPES_CLNORMAL3D_H
 
+struct HSD_JObj;
+struct AnimRow;
+struct Quat;
+
+/* A model loaded from a .dat archive (clNormal3D_Load). 0x5C bytes. The
+ * constructor is clNormal3D_Construct.c; the destructor is
+ * Object_DtorWithGXSync. */
 struct clNormal3D {
-    char _opaque[0x5C];
-    clNormal3D(const char *res, int flags);
+    unsigned char _pad_00;        /* +0x00 */
+    unsigned char flag_01;        /* +0x01 */
+    unsigned char changed;        /* +0x02: frame was set since the last Exec */
+    unsigned char animated;       /* +0x03: an animation row is attached */
+    int   jointCount;     /* +0x04 */
+    float frame;          /* +0x08: animation frame, -1 = none */
+    float y;              /* +0x0c */
+    float z;              /* +0x10 */
+    float x;              /* +0x14 */
+    int   pos_18;         /* +0x18 */
+    int   pos_1c;         /* +0x1c */
+    Quat *savedRotation;  /* +0x20: joint rotations kept across Exec */
+    void *archive;        /* +0x24 */
+    void *sceneData;      /* +0x28 */
+    HSD_JObj *root;       /* +0x2c */
+    void *model;          /* +0x30 */
+    AnimRow *row;         /* +0x34: the attached animation */
+    unsigned char flag_38;        /* +0x38 */
+    unsigned char flag_39;        /* +0x39 */
+    unsigned char _pad_3a[2];     /* +0x3a */
+    int   animIdx;        /* +0x3c */
+    HSD_JObj **table;     /* +0x40: every joint of the model */
+    int   count;          /* +0x44: entries in table, -1 before Load */
+    unsigned char enabled;        /* +0x48 */
+    unsigned char _pad_49[3];     /* +0x49 */
+    float alpha_4c;       /* +0x4c */
+    float alpha_50;       /* +0x50 */
+    float alpha_54;       /* +0x54 */
+    float alpha_58;       /* +0x58 */
+    clNormal3D(const char *file, int useSkinModel);
     ~clNormal3D();
 };
 

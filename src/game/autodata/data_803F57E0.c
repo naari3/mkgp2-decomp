@@ -8,7 +8,7 @@
 extern void MObj1_ClassInit();
 extern void MObj_ClassInit();
 extern void SceneRender_DrawObjectWithLights();
-extern void SceneRender_Dtor();
+extern void __dt__8clShadowFv();
 extern void __dt__10clCallbackFv();
 extern void model_jobj_ClassInit();
 extern char lbl_802E9EB8[];
