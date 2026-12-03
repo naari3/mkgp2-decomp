@@ -680,7 +680,7 @@
   "src/game/ItemBox_8016CC04.cpp": {
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
     "PushTransform__9GXChannelFPA4_f": "GXChannel_PushTransform",
-    "__dt__9GXChannelFv": "dtor_8007D9C4",
+    "__dt__9GXChannelFv": "GXChannel_Dtor",
     "__RTTI__10clKPBubble": "data_80491100_data_806CFA38",
     "__RTTI__16clMapEffectParts": "data_80491100_data_806CFA30",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
@@ -709,7 +709,7 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
     "PushTransform__9GXChannelFPA4_f": "GXChannel_PushTransform",
-    "__dt__9GXChannelFv": "dtor_8007D9C4"
+    "__dt__9GXChannelFv": "GXChannel_Dtor"
   },
   "src/game/DebrisBurst.cpp": {
     "__ct__11DebrisBurstFv": "DebrisBurst_ctor",
@@ -746,7 +746,7 @@
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
     "PushTransform__9GXChannelFPA4_f": "GXChannel_PushTransform",
-    "__dt__9GXChannelFv": "dtor_8007D9C4"
+    "__dt__9GXChannelFv": "GXChannel_Dtor"
   },
   "src/game/LensFlare.cpp": {
     "@136": "@etb_800108A4",
@@ -962,7 +962,7 @@
   "src/game/objview/clWCBlossom.cpp": {
     "kEmitters": "global:lbl_8037D888",
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
-    "__dt__9GXChannelFv": "dtor_8007D9C4",
+    "__dt__9GXChannelFv": "GXChannel_Dtor",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
     "__RTTI__11clWCBlossom": "global:data_80495F98_data_806CFCC8",
     "__RTTI__16clMapEffectParts": "global:data_80495F98_data_806CFCC0",
@@ -4573,7 +4573,7 @@
     "__ct__8AnimCtrlFv": "fn_802407C8",
     "__dt__8AnimCtrlFv": "fn_802406A4",
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
-    "__dt__9GXChannelFv": "dtor_8007D9C4",
+    "__dt__9GXChannelFv": "GXChannel_Dtor",
     "PushTransform__9GXChannelFPA4_f": "GXChannel_PushTransform",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -4752,7 +4752,7 @@
     "Ready__8clCameraFv": "CObj_RenderPass_Execute",
     "Render__8clCameraFv": "CObj_GlobalProjPushFrame",
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
-    "__dt__9GXChannelFv": "dtor_8007D9C4",
+    "__dt__9GXChannelFv": "GXChannel_Dtor",
     "Update__9clCGameKPFv": "CGameCoin_Update",
     "Draw__9clCGameKPFv": "CGameCoin_Draw",
     "__dt__15clCGameCoinBaseFv": "dtor_8012A5AC",
@@ -4879,7 +4879,7 @@
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
-    "__dt__9GXChannelFv": "dtor_8007D9C4",
+    "__dt__9GXChannelFv": "GXChannel_Dtor",
     "PushTransform__9GXChannelFPA4_f": "GXChannel_PushTransform",
     "__RTTI__16clMapEffectParts": "data_804EE0EC_data_806D05DC",
     "@275": "sdata_806D0540_data_804EE0EC",
@@ -5803,7 +5803,7 @@
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
-    "__dt__9GXChannelFv": "dtor_8007D9C4",
+    "__dt__9GXChannelFv": "GXChannel_Dtor",
     "PushTransform__9GXChannelFPA4_f": "GXChannel_PushTransform",
     "__RTTI__16clMapEffectParts": "data_804EE008_data_806D05A0",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
@@ -5915,7 +5915,7 @@
     "Init__9FlashPartFv": "fn_80228D20",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
-    "__dt__9GXChannelFv": "dtor_8007D9C4",
+    "__dt__9GXChannelFv": "GXChannel_Dtor",
     "PushTransform__9GXChannelFPA4_f": "GXChannel_PushTransform",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
     "__RTTI__16clMapEffectParts": "data_804EE008_data_806D05C0",
@@ -6552,11 +6552,11 @@
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__ct__9PartTableFPCvi": "ZoneList_ctor",
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
-    "__dt__9GXChannelFv": "dtor_8007D9C4"
+    "__dt__9GXChannelFv": "GXChannel_Dtor"
   },
   "src/game/objview/clWCYukinko.cpp": {
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
-    "__dt__9GXChannelFv": "dtor_8007D9C4",
+    "__dt__9GXChannelFv": "GXChannel_Dtor",
     "__RTTI__11clWCYukinko": "global:data_80495F98_data_806CFCF0",
     "__RTTI__16clMapEffectParts": "global:data_80495F98_data_806CFCE8",
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
@@ -7132,7 +7132,7 @@
   },
   "src/game/objview/clRBShootingStar.cpp": {
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
-    "__dt__9GXChannelFv": "dtor_8007D9C4",
+    "__dt__9GXChannelFv": "GXChannel_Dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
@@ -7678,7 +7678,7 @@
   },
   "src/game/CourseObjects_80138CE4.cpp": {
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
-    "__dt__9GXChannelFv": "dtor_8007D9C4"
+    "__dt__9GXChannelFv": "GXChannel_Dtor"
   },
   "src/game/objview/fn_8018D82C.cpp": {
     "__nw__FUl": "Alloc",
@@ -7814,7 +7814,7 @@
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
-    "__dt__9GXChannelFv": "dtor_8007D9C4",
+    "__dt__9GXChannelFv": "GXChannel_Dtor",
     "__RTTI__16clMapEffectParts": "data_80491988_data_806CFC1C",
     "sSmallModel": "lbl_80377F70",
     "sMiddleModel": "lbl_80377F84",
