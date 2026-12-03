@@ -19,9 +19,9 @@ struct DObj16A {
     void *material;
 };
 struct TObj16A { char pad[0x48]; unsigned char s, t; };
-struct Obj16A { char pad[0x18]; unsigned char flag; char tail[3]; Obj16A(); };
+#include "game/types/RainScreen.h"
 struct Cave16A : MapPart16A {
-    Obj16A *model;
+    RainScreen *model;
     Zone16A *zone;
     unsigned char hit;
     clNormal3D *archive;

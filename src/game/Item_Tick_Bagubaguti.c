@@ -8,7 +8,7 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void fn_8011D118(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, int a);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
@@ -81,7 +81,7 @@ void Item_Tick_Bagubaguti(ItemObject *self)
             }
             break;
         case 1:
-            fn_8011D118(self, sub);
+            Item_Bagubaguti_Dropped(self, sub);
             break;
         }
         break;

@@ -4274,7 +4274,7 @@ game/autodata/rodata_80330794.c:
 game/autodata/rodata_80331698.c:
 	.rodata     start:0x80331698 end:0x80331BD8
 
-game/fn_80100284.c:
+game/Item_KinokoNoKona_HeldThrown.c:
 	extab       start:0x8000B7CC end:0x8000B7D4
 	extabindex  start:0x800240C8 end:0x800240D4
 	.text       start:0x80100284 end:0x80100828
@@ -4351,7 +4351,7 @@ game/Item_Tick_WaraiBukuro.c:
 	.text       start:0x80105800 end:0x80105CC4
 	.data       start:0x80421AE0 end:0x80421B08
 
-game/fn_80105CC4.c:
+game/Item_FireBall_SpawnHitFlash.c:
 	extab       start:0x8000B834 end:0x8000B83C
 	extabindex  start:0x80024164 end:0x80024170
 	.text       start:0x80105CC4 end:0x80105EB4
@@ -4465,7 +4465,7 @@ game/Item_Tick_Hou2.c:
 	extabindex  start:0x80024254 end:0x80024260
 	.text       start:0x8010BEE0 end:0x8010BF20
 
-game/fn_8010BF20.c:
+game/Item_Kumo_Burst.c:
 	extab       start:0x8000B8DC end:0x8000B8E4
 	extabindex  start:0x80024260 end:0x8002426C
 	.text       start:0x8010BF20 end:0x8010C110
@@ -4486,7 +4486,7 @@ game/Item_Tick_Kumo.c:
 	.text       start:0x8010D270 end:0x8010DA90
 	.data       start:0x80421C50 end:0x80421C78
 
-game/fn_8010DA90.c:
+game/Item_ItemFuuinMisile_HitRebound.c:
 	extab       start:0x8000B8FC end:0x8000B904
 	extabindex  start:0x80024290 end:0x8002429C
 	.text       start:0x8010DA90 end:0x8010DCAC
@@ -4585,7 +4585,7 @@ game/Item_Tick_Triple.c:
 game/autodata/data_80421DA0.c:
 	.data       start:0x80421DA0 end:0x80421DC8
 
-game/fn_80112BE4.c:
+game/Item_SuperStar_OrbitKart.c:
 	extab       start:0x8000B984 end:0x8000B98C
 	extabindex  start:0x8002435C end:0x80024368
 	.text       start:0x80112BE4 end:0x80112DDC
@@ -4759,12 +4759,12 @@ game/Item_Tick_OjamaFrame.c:
 	.text       start:0x8011A684 end:0x8011AD98
 	.data       start:0x80422188 end:0x804221A8
 
-game/fn_8011AD98.c:
+game/Item_Kamen_StickToKart.c:
 	extab       start:0x8000BA9C end:0x8000BAA4
 	extabindex  start:0x80024500 end:0x8002450C
 	.text       start:0x8011AD98 end:0x8011B244
 
-game/fn_8011B244.c:
+game/Item_Kamen_Homing.c:
 	extab       start:0x8000BAA4 end:0x8000BAAC
 	extabindex  start:0x8002450C end:0x80024518
 	.text       start:0x8011B244 end:0x8011B748
@@ -4805,7 +4805,7 @@ game/Item_Tick_Unibo.c:
 	extabindex  start:0x80024560 end:0x8002456C
 	.text       start:0x8011D008 end:0x8011D118
 
-game/fn_8011D118.c:
+game/Item_Bagubaguti_Dropped.c:
 	extab       start:0x8000BAE4 end:0x8000BAEC
 	extabindex  start:0x8002456C end:0x80024578
 	.text       start:0x8011D118 end:0x8011D564

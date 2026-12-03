@@ -5,7 +5,7 @@
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub);
 extern void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub);
-extern void fn_8010BF20(ItemObject *self, CloudItemWork *sub);
+extern void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
@@ -115,7 +115,7 @@ void Item_Tick_Kumo(ItemObject *self)
             Item_Kumo_FollowKart(self, sub);
             break;
         case 1:
-            fn_8010BF20(self, sub);
+            Item_Kumo_Burst(self, sub);
             self->sprite.animated = 0;
             self->state = 3;
             self->step = 0;
@@ -140,7 +140,7 @@ void Item_Tick_Kumo(ItemObject *self)
             }
             break;
         case 4:
-            fn_8010BF20(self, sub);
+            Item_Kumo_Burst(self, sub);
             self->sprite.animated = 0;
             self->state = 3;
             self->step = 0;
@@ -166,7 +166,7 @@ void Item_Tick_Kumo(ItemObject *self)
             }
             break;
         case 7:
-            fn_8010BF20(self, sub);
+            Item_Kumo_Burst(self, sub);
             self->sprite.animated = 0;
             self->state = 3;
             self->step = 0;

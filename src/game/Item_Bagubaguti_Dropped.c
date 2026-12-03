@@ -33,7 +33,7 @@ extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, int a);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
-void fn_8011D118(ItemObject *self, ItemWorkCommon *sub)
+void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallN;
     Vec wallPos;

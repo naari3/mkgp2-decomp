@@ -53,7 +53,7 @@ static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *se
 
 extern void Vec3_Copy(void *dst, void *src);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern void fn_80105CC4(ItemObject *self, ThrownItemWork *w, signed char type, float yaw);
+extern void Item_FireBall_SpawnHitFlash(ItemObject *self, ThrownItemWork *w, signed char type, float yaw);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Effect_Cluster16_Update(unsigned char *e);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, float *gy);
@@ -125,7 +125,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             w->timers[3] = 0;
             Vec3_Copy(&w->anchor, &self->velocity);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
-            fn_80105CC4(self, w, 0, 0.0f);
+            Item_FireBall_SpawnHitFlash(self, w, 0, 0.0f);
             w->fx = DrawEffect_SpawnDirect(Effect_Cluster16_Update);
             if (w->fx != 0) {
                 switch (self->kind) {
@@ -230,7 +230,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                 }
                 if (w->bounces != 0) {
                     if (w->timers[2] == 0) {
-                        fn_80105CC4(self, w, 1, self->rotation.y);
+                        Item_FireBall_SpawnHitFlash(self, w, 1, self->rotation.y);
                     }
                     if (w->timers[2] == 0) {
                         w->timers[1] = 3;
@@ -258,7 +258,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                     self->position.y = 0.6f * self->scale + gy;
                     self->velocity.y = 4.0f;
                     if (w->timers[2] == 0) {
-                        fn_80105CC4(self, w, 2, 0.0f);
+                        Item_FireBall_SpawnHitFlash(self, w, 2, 0.0f);
                     }
                     if (w->timers[2] == 0) {
                         w->timers[1] = 3;
