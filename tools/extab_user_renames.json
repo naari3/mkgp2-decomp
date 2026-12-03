@@ -628,7 +628,7 @@
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
     "__ct__3HUDFi": "HUD_Init",
     "__ct__13WeatherSystemFUc": "WeatherSystem_Init",
-    "__ct__10BLNormal3DFPCci": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@68": "@etb_8000CE64",
@@ -1630,8 +1630,8 @@
     "@58": "@eti_80022928"
   },
   "src/game/CoinSystem_Init.c": {
-    "__ct__10CoinNormalFPCci": "clNormal3D_Construct",
-    "__dt__10CoinNormalFv": "Object_DtorWithGXSync",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -4203,7 +4203,7 @@
   },
   "src/game/SuikaBallObj_Init.cpp": {
     "__nw__FUl": "Alloc",
-    "__ct__11SuikaNormalFPvi": "clNormal3D_Construct"
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct"
   },
   "src/game/ChallengeDemoShell.cpp": {
     "__nw__FUl": "Alloc",

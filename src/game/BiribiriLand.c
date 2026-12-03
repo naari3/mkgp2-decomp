@@ -728,16 +728,16 @@ struct BLPlayerCar : CarObject {
 struct BLRenderObj { char pad0[0x238]; int x238; };
 #include "game/types/HUD.h"
 #include "game/types/WeatherSystem.h"
-struct BLNormal3D { char data[0x5C]; BLNormal3D(const char *name, int arg); };
+#include "game/types/clNormal3D.h"
 
 struct BLObstacles {
-    BLNormal3D *model[7];
+    clNormal3D *model[7];
     BiribiriObstacle obstacles[9];
     BLObstacles() {
         int i;
         unsigned int j;
         for (i = 0; i < 7; i++) {
-            model[i] = new BLNormal3D(BiribiriLand_Init_data_8048E430[i], 0);
+            model[i] = new clNormal3D(BiribiriLand_Init_data_8048E430[i], 0);
             if (i <= 5) {
                 Object_SetJObjScaleXYZ(model[i], 12.5f, 12.5f, 12.5f);
             }
