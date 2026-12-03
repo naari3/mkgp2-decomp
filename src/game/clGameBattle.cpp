@@ -596,7 +596,7 @@ extern int VSMode_FrameUpdate_bss_806D1310;
 extern int lbl_806D1314;
 extern unsigned char g_raceEnded;
 extern PlayerData g_playerData;
-extern unsigned char lbl_806D1191;
+extern unsigned char g_pcbLinkError;
 extern unsigned char VSMode_FrameUpdate_bss_806D1318;
 extern unsigned char VSMode_FrameUpdate_bss_806D1319;
 extern void *g_rankLog;
@@ -859,7 +859,7 @@ int clGameBattle::Update()
             Frame_UpdatePerFrameState();
             Timer_Decrement();
             PCBComm_Process(1, 0);
-            if (lbl_806D1191 == 1) {
+            if (g_pcbLinkError == 1) {
                 return -2;
             }
         }
@@ -872,7 +872,7 @@ int clGameBattle::Update()
             Timer_Decrement();
             PCBComm_Process(0, 1);
             got = CommBroadcast_ScanForMySyncMatch();
-            if (lbl_806D1191 == 1) {
+            if (g_pcbLinkError == 1) {
                 return -2;
             }
         } while (got <= 1);
