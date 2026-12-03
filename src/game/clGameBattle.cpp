@@ -108,7 +108,7 @@ extern "C" {
 extern BackupData g_backupData;
 extern CarObject* g_carObjects[];
 extern ItemSelect* g_itemSelects[];
-extern int RaceScene_PlayerSlots_bss_805D2B00[];
+extern int g_carPathIds[];
 extern unsigned char VS_MODE[];
 extern const float lbl_806D47A4, lbl_806D47A8, lbl_806D47AC, lbl_806D47C0, lbl_806D47D0;
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_ccClass;
@@ -130,7 +130,7 @@ extern clShadow* g_raceCamera;
 extern clObjCollChecker* g_objCollChecker;
 extern RaceHud* g_raceHud;
 extern WeatherSystem* g_weatherSystem;
-extern PathManager* VSMode_FrameUpdate_bss_806D12F4;
+extern PathManager* g_vsPathManager;
 extern PathManager* g_raceRankingPathObject;
 
 void ProcessSystemTick(const char*);
@@ -285,13 +285,13 @@ void VSMode_Init(void* self_)
     for (i = 0; i < 4; ++i) {
         if (g_carObjects[i]) {
             float* matrix = CarObject_GetTransformMatrix(g_carObjects[i]);
-            if (!VSMode_FrameUpdate_bss_806D12F4) {
-                VSMode_FrameUpdate_bss_806D12F4 = new PathManager(CourseData_GetDefaultPathKey_Safe(),
+            if (!g_vsPathManager) {
+                g_vsPathManager = new PathManager(CourseData_GetDefaultPathKey_Safe(),
                     g_carObjects[i], CarObject_GetRenderObj(g_carObjects[i]),
                     matrix + 12, matrix + 13, matrix + 14);
-                RaceScene_PlayerSlots_bss_805D2B00[i] = 0;
+                g_carPathIds[i] = 0;
             } else {
-                RaceScene_PlayerSlots_bss_805D2B00[i] = PathManager_RegisterCarObject(VSMode_FrameUpdate_bss_806D12F4,
+                g_carPathIds[i] = PathManager_RegisterCarObject(g_vsPathManager,
                     matrix + 12, matrix + 13, matrix + 14, g_carObjects[i],
                     CarObject_GetRenderObj(g_carObjects[i]), -1);
             }
@@ -315,7 +315,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK jugemu & etc!!");
     self->collision = new clObjCollChecker;
     g_objCollChecker = self->collision;
-    self->ai = new AISystem(VSMode_FrameUpdate_bss_806D12F4, self->collision, 0);
+    self->ai = new AISystem(g_vsPathManager, self->collision, 0);
     ProcessSystemTick("OK clEnemyThinkManager()!");
     g_sceneTransitionTimer = -1;
     if (g_isCommHost)
@@ -323,7 +323,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK Ranking!");
     Tachometer_Init();
     HitMessageOverlay_Init();
-    self->hud = new RaceHud(VSMode_FrameUpdate_bss_806D12F4);
+    self->hud = new RaceHud(g_vsPathManager);
     g_raceHud = self->hud;
     HUD_RegisterOverlay(self->hud, 6, 0);
     HUD_RegisterOverlay(self->hud, 3, 0);
@@ -457,7 +457,7 @@ void VSMode_Init(void* self_)
     g_humanPlayerCount = *(int*)(SyncSlot_GetRecv() + 4);
     self->finalObject = new ItemShowcase(0x168);
     VoiceSystem_SetCheckpointsForTotalLaps(g_totalLaps);
-    g_raceRankingPathObject = VSMode_FrameUpdate_bss_806D12F4;
+    g_raceRankingPathObject = g_vsPathManager;
 }
 }
 #undef delete
@@ -468,7 +468,7 @@ void VSMode_Init(void* self_)
 extern "C" {
 extern WeatherSystem *g_weatherSystem;
 extern int g_currentSceneState, lbl_806D129C;
-extern PathManager *VSMode_FrameUpdate_bss_806D12F4;
+extern PathManager *g_vsPathManager;
 extern HSD_LObj *VSMode_FrameUpdate_bss_806D12F8;
 
 void VoiceSystem_Shutdown();
@@ -519,7 +519,7 @@ clGameBattle::~clGameBattle() {
         delete this->flag;
         delete this->reverseFlag;
         delete this->lapBanner;
-        delete VSMode_FrameUpdate_bss_806D12F4;
+        delete g_vsPathManager;
         ProcessSystemTick("cdisp camera jugemu center free!");
         for (int i=0; i<4; ++i) {
             if (g_carObjects[i]) delete (DeleteCar162 *)g_carObjects[i];
@@ -540,7 +540,7 @@ clGameBattle::~clGameBattle() {
         this->flag = 0;
         this->reverseFlag = 0;
         this->lapBanner = 0;
-        VSMode_FrameUpdate_bss_806D12F4 = 0;
+        g_vsPathManager = 0;
         this->scene = 0;
         this->environment = 0;
         SetPlayerCarObject(0);
@@ -921,7 +921,7 @@ int clGameBattle::Update()
     } else if (g_sceneTransitionTimer > 0) {
         if (Live_IsConnectReady()) {
             if (--g_sceneTransitionTimer == 0) {
-                PathManager_RefreshFinishPositions(VSMode_FrameUpdate_bss_806D12F4);
+                PathManager_RefreshFinishPositions(g_vsPathManager);
                 SetSyncTarget(0x2D);
             }
         } else {
@@ -1022,7 +1022,7 @@ int clGameBattle::Update()
             slot->brake = 0.0f;
         } else if (CarObject_GetRenderObj(g_carObjects[i])->goalReached == 1) {
             /* finished: drive automatically */
-            accel = CalcSoundDirection(CarObject_GetRenderObj(g_carObjects[i]), VSMode_FrameUpdate_bss_806D12F4, &steer, RaceScene_PlayerSlots_bss_805D2B00[i]);
+            accel = CalcSoundDirection(CarObject_GetRenderObj(g_carObjects[i]), g_vsPathManager, &steer, g_carPathIds[i]);
             brake = 0.0f;
             started = 1;
             h = 0;
@@ -1096,8 +1096,8 @@ int clGameBattle::Update()
     }
 
     if (IsRaceStarted() == 1) {
-        float *cp0 = Path_LookupCheckpointOffset(VSMode_FrameUpdate_bss_806D12F4, RaceScene_PlayerSlots_bss_805D2B00[g_vsMyPcb], 0);
-        float *cp1 = Path_LookupCheckpointOffset(VSMode_FrameUpdate_bss_806D12F4, RaceScene_PlayerSlots_bss_805D2B00[g_vsMyPcb], 1);
+        float *cp0 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[g_vsMyPcb], 0);
+        float *cp1 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[g_vsMyPcb], 1);
         VsVec a = VSMode_FrameUpdate_rodata_80320D5C;
         a.x = cp0[1];
         a.z = cp0[3];
@@ -1121,8 +1121,8 @@ int clGameBattle::Update()
             for (int i = 0; i < 4; i++) {
                 if (g_carObjects[i] != 0) {
                     KartDriver *render = CarObject_GetRenderObj(g_carObjects[i]);
-                    float *c0 = Path_LookupCheckpointOffset(VSMode_FrameUpdate_bss_806D12F4, RaceScene_PlayerSlots_bss_805D2B00[i], 0);
-                    float *c1 = Path_LookupCheckpointOffset(VSMode_FrameUpdate_bss_806D12F4, RaceScene_PlayerSlots_bss_805D2B00[i], 1);
+                    float *c0 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[i], 0);
+                    float *c1 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[i], 1);
                     VsVec p = VSMode_FrameUpdate_rodata_80320D74;
                     p.x = c0[1];
                     p.z = c0[3];
@@ -1145,7 +1145,7 @@ int clGameBattle::Update()
         lbl_806D12E8 = 1;
     }
     Fog_UpdateFromCourseScene3D();
-    PathManager_UpdateAll(VSMode_FrameUpdate_bss_806D12F4);
+    PathManager_UpdateAll(g_vsPathManager);
     if (lakitu != 0 && !LakituStart_UpdateCountdown(lakitu)) {
         /* the destructor is called directly with the delete flag: a
          * delete-expression would test lakitu for null a second time */
@@ -1179,7 +1179,7 @@ int clGameBattle::Update()
                 render->gapToNext = -1;
                 for (int j = 0; j < 4; j++) {
                     if (g_carObjects[j] != 0) {
-                        int gap = Race_CompareKartProgress(VSMode_FrameUpdate_bss_806D12F4, RaceScene_PlayerSlots_bss_805D2B00[i], RaceScene_PlayerSlots_bss_805D2B00[j]);
+                        int gap = Race_CompareKartProgress(g_vsPathManager, g_carPathIds[i], g_carPathIds[j]);
                         CarObject_GetRenderObj(g_carObjects[j])->gapToLeader = gap;
                     }
                 }
@@ -1188,7 +1188,7 @@ int clGameBattle::Update()
                     if (g_carObjects[j] != 0) {
                         if (VsRank(CarObject_GetRenderObj(g_carObjects[j])) == VsRank(render) - 1) {
                             render->gapToNext =
-                                Race_CompareKartProgress(VSMode_FrameUpdate_bss_806D12F4, RaceScene_PlayerSlots_bss_805D2B00[j], RaceScene_PlayerSlots_bss_805D2B00[i]);
+                                Race_CompareKartProgress(g_vsPathManager, g_carPathIds[j], g_carPathIds[i]);
                         }
                     }
                 }
