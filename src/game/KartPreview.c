@@ -28,7 +28,7 @@ extern "C" {
 
 extern unsigned int g_previewLightRefCount;
 extern RenderTargetHolder *g_previewLight;
-extern char RenderTargetSingleton_data_8048EA78[];
+extern char g_renderTargetLightDesc[];
 extern char lbl_806D76D0[7];
 extern char lbl_806D76D8[5];
 extern const float lbl_806D76E0;

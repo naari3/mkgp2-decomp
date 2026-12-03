@@ -183,7 +183,7 @@ static const char lbl_802E961C[0x18] = "all   %d[kb] %f[Mb] %s\n";
 static const char lbl_802E9634[0xE] = "max   %d[kb]\n";
 static const char lbl_802E9644[0xA] = "block %d\n";
 
-static const char *BootDispatcher_data_803F5670[10] = {
+static const char *g_bootNoticeLines[10] = {
     lbl_802E8F48, lbl_806D2290, lbl_802E8F5C, lbl_802E8F80,
     lbl_802E8F8C, lbl_802E8FB0, lbl_802E8FD4, lbl_802E8FF8,
     lbl_802E901C, lbl_802E9040
@@ -244,7 +244,7 @@ public:
             unsigned int y;
             const char **line;
             unsigned int i;
-            line = BootDispatcher_data_803F5670;
+            line = g_bootNoticeLines;
             for (i = 0, y = 32; i < 10; ++i, ++line, y += 36) {
                 DrawText(display, 78, y, 7, lbl_806D22A8, *line);
             }

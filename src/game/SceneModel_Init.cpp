@@ -17,7 +17,7 @@ struct LObjDesc {
 extern "C" {
 extern void* g_sceneLights[2];
 extern const char lbl_803114C0[]; /* "scene_data" */
-extern unsigned char SceneModel_Init_data_803FDFF8[]; /* default LObj desc */
+extern unsigned char g_sceneDefaultLightDesc[]; /* default LObj desc */
 void* FileLoader_Open(const char*);
 void* Archive_GetCurrent(void*);
 void* HSD_ArchiveGetPublicAddress(void*, const char*);
@@ -45,7 +45,7 @@ static inline void LoadSceneLights(LObjList* self, unsigned char chainLights) {
         } else {
             LoadSeparateLights(self);
         }
-        if (!g_sceneLights[0]) g_sceneLights[0] = HSD_LObjLoadDesc(SceneModel_Init_data_803FDFF8);
+        if (!g_sceneLights[0]) g_sceneLights[0] = HSD_LObjLoadDesc(g_sceneDefaultLightDesc);
     }
 }
 

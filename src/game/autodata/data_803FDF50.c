@@ -86,7 +86,7 @@ typedef struct BuiltinLightDescPad {
     BuiltinLightDesc desc;
     unsigned int pad1C;
 } BuiltinLightDescPad;
-BuiltinLightDescPad SceneModel_Init_data_803FDFF8 = {
+BuiltinLightDescPad g_sceneDefaultLightDesc = {
     { 0, &data_803FDF28_data_803FDFDC, 0x0004, 0, { 0xFF, 0xFF, 0xFF, 0xFF },
     0, 0, 0 }, 0
 };
