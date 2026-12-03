@@ -2,10 +2,17 @@
 #define GAME_TYPES_TEXTMANAGER_H
 
 /*
- * A line of glyph text drawn by TextRenderer_Draw. The constructor is
- * TexMgr_Init; the setters are the TexMgr_* functions (TexMgr_SetPos,
+ * A line of glyph text drawn by TextRenderer_Draw. The setters are the
+ * TexMgr_* functions (TexMgr_SetPos,
  * TexMgr_SetPosZ, TexMgr_SetScale, TexMgr_SetAngle, TexMgr_SetAlign,
  * fn_801F8FF0 = mode, TexMgr_SetTexture / TexMgr_SetTextureW = glyphs).
+ *
+ * Constructor: TexMgr_Init (0x801F93F8). fn_80149214 only calls it and
+ * returns this: the weak copy of an inline constructor of a TextManager
+ * subclass (NamCamText, BdText), emitted where new[] needs its address. Many
+ * units still map __ct__11TextManagerFv to it in
+ * tools/extab_user_renames.json, and some still spell the class TexMgr /
+ * TextSprite / ...Text.
  *
  * The empty destructor is inline; units that use it emit a weak copy
  * (dtor_800869D0). A unit that did not emit one defines

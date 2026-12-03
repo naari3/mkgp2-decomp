@@ -215,17 +215,14 @@ s32 fn_8028C644(u8 kind) {
 
 s32 Net_WaitIrq(u8* out) {
     u16 status;
-    OSSemaphore* sem = &g_amNet.irqSem;
     u32 index;
     u8 kind;
 
     do {
-        OSWaitSemaphore(sem);
+        OSWaitSemaphore(&g_amNet.irqSem);
         kind = 0;
         AmExi_ReadIrqStatus(0, 2, &status);
-        /* fakematch (hand): a signed status test keeps one extra virtual register
-         * live through allocation. The final mask needs no sign extension. */
-        if ((s16)status & 0x10) {
+        if (status & 0x10) {
             kind = 3;
         } else if (status & 4) {
             kind = 2;
@@ -236,7 +233,7 @@ s32 Net_WaitIrq(u8* out) {
             g_amNet.rxCount++;
         }
     } while (kind == 0);
-    OSSignalSemaphore(sem);
+    OSSignalSemaphore(&g_amNet.irqSem);
     index = kind;
     if (index <= 4 && g_amNetRecvHandlers[index] != NULL) {
         g_amNetRecvHandlers[index]();

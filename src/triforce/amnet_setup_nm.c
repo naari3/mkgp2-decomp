@@ -83,12 +83,10 @@ static inline u16 ReadDeviceHalfImpl(u32 addr) {
 
 static inline u32 ReadDeviceWordImpl(u32 addr) {
     u8 raw[0x40];
-    /* fakematch (hand): natural code is ALIGN32(raw). Keeping the cache-line
-     * index until the multiply restores the cache-invalidate argument order. */
-    void* buf = (void*)(((size_t)&raw[31] >> 5) * 32u);
+    u32* buf = (u32*)ALIGN32(raw);
     u32 v;
     DevRead(addr, buf, 0x20);
-    v = *(u32*)buf;
+    v = *buf;
     return BSWAP32(v);
 }
 
