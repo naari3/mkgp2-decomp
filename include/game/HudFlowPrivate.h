@@ -7,7 +7,6 @@ struct HudRoot {
     void *vptr; int pad_4; void *hostVptr; int pad_C;
     int state; HudChild *child;
 };
-struct HudFlow : HudRoot { HudFlow(); };
 struct HudEnterView {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void Enter(int);

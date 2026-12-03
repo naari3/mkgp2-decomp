@@ -175,16 +175,13 @@ void *vt;
 GameModeBase();
 ~GameModeBase();
 };
-struct MenuDisplay {
-char opaque[0x1c];
-MenuDisplay(int);
-};
+#include "game/CreditHud.h"
 struct MenuMode : GameModeBase {
 MenuMode();
 MenuModeBase *scene;
 int cup, course, variant, round, startAnim, timer, itemCount, randomItem;
 int role, modeFlag, character, kart, menuId, mode, roundIndex, gate, selection;
-MenuDisplay *display;
+CreditHud *display;
 };
 extern "C"{
 extern int g_cupId, g_localPcbRole, g_characterId, g_gameMode, g_roundIndex;
@@ -205,8 +202,8 @@ void fn_801F6494(); int GetTableVariant();
 SceneBase *clMnSystem_Create();
 MenuModeBase *__dynamic_cast(SceneBase *, int, char *, char *, int);
 void CupRoundTable_GetInstance(); void JobRunner_GetInstance();
-void CreditHud_Draw(MenuDisplay *); void CreditHud_Update(MenuDisplay *);
-void CreditHud_dtor(MenuDisplay *, int);
+void CreditHud_Draw(CreditHud *); void CreditHud_Update(CreditHud *);
+void CreditHud_dtor(CreditHud *, int);
 void SetTimerModeEnabled(int); void SetCourseParams(int,int,int,int);
 int VSMode_SeedRandomItemSequence(int,int,int);
 int GetDisplayBufferIndex();

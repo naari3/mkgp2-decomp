@@ -32,16 +32,13 @@ struct GameModeBase {
     GameModeBase();
     ~GameModeBase();
 };
-struct MenuDisplay {
-    char opaque[0x1c];
-    MenuDisplay(int);
-};
+#include "game/CreditHud.h"
 struct MenuMode : GameModeBase {
     MenuMode();
     MenuModeBase *scene;
     int cup, course, variant, round, startAnim, timer, itemCount, randomItem;
     int role, modeFlag, character, kart, menuId, mode, roundIndex, gate, selection;
-    MenuDisplay *display;
+    CreditHud *display;
 };
 extern "C" {
 extern int g_cupId, g_localPcbRole, g_characterId, g_gameMode, g_roundIndex;
@@ -54,8 +51,8 @@ extern void *__vt__14clEzTopForText[], *__vt__16clEzTopInterface[], *__vt__16clS
 extern const float lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
 void JobRunner_Destroy(); void CupRoundTable_Destroy();
 void CupRoundTable_GetInstance(); void JobRunner_GetInstance();
-void CreditHud_Draw(MenuDisplay *); void CreditHud_Update(MenuDisplay *);
-void CreditHud_dtor(MenuDisplay *, int);
+void CreditHud_Draw(CreditHud *); void CreditHud_Update(CreditHud *);
+void CreditHud_dtor(CreditHud *, int);
 void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void MemoryManager_TimedFree(void *);
 void __dt__11clJobRunnerFv(void *, int);
