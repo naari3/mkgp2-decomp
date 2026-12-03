@@ -244,7 +244,8 @@ int ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
 /* ==== game/clsound/fn_80191F1C.c (0x80191F1C) ==== */
 extern unsigned char ClSound_Initialized;
 
-int fn_80191F1C(unsigned int id) {
+/* False while the sound still waits out its start delay. */
+int ClSound_IsReady(unsigned int id) {
     int i;
     if (!ClSound_Initialized) {
         return 0;

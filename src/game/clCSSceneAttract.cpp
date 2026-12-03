@@ -179,7 +179,7 @@ void TEXBindPaletteEntry_RGB(void *pal, void *out, int idx);
 void TEXLoadPalette_Retry(void **out, char *name);
 void TitleTracker_OnAttract_Stub(struct TitleDB *db);
 unsigned char VBlankValue_Get(void);
-void fn_8002CFB8(int a, int b, int c, int d);
+void Frame_SetClearColor(int a, int b, int c, int d);
 void SetRumbleOutput(int a, int b);
 void SpriteAnim_SeekEnd(void *spr);
 void FlowCoinDisplay_Show(int a);
@@ -1635,7 +1635,7 @@ public:
         if ((int)g_currentSceneState != 5) {
             SetSyncTarget(4);
         }
-        fn_8002CFB8(0xFF, 0xFF, 0xFF, 0xFF);
+        Frame_SetClearColor(0xFF, 0xFF, 0xFF, 0xFF);
     }
     int state;
     float t;
@@ -3367,7 +3367,7 @@ inline clCSPartsNamco::~clCSPartsNamco() {
     }
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
-    fn_8002CFB8(0, 0, 0, 0xFF);
+    Frame_SetClearColor(0, 0, 0, 0xFF);
 }
 inline void clCSPartsNamco::Release() {
     delete this;
@@ -3785,7 +3785,7 @@ void clCSPartsSales2::Update() {
     }
     {
         int k = g_salesPages[this->mode].f10 * 3;
-        fn_8002CFB8(lbl_806D7F70[k], lbl_806D7F70[k + 1], lbl_806D7F70[k + 2], 0);
+        Frame_SetClearColor(lbl_806D7F70[k], lbl_806D7F70[k + 1], lbl_806D7F70[k + 2], 0);
     }
     {
         int next = this->mode + 1;
@@ -4309,7 +4309,7 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
     if (sprite == 0) {
         done = 1;
     }
-    fn_8002CFB8(0xFF, 0xFF, 0xFF, 0);
+    Frame_SetClearColor(0xFF, 0xFF, 0xFF, 0);
     text = new TextManager[2];
     text[0].font = 0;
     text[1].font = 0;
@@ -4394,7 +4394,7 @@ clCSPartsRogo2::~clCSPartsRogo2() {
     text = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
-    fn_8002CFB8(0, 0, 0, 0);
+    Frame_SetClearColor(0, 0, 0, 0);
 }
 unsigned char clCSPartsRogo2::IsDone() {
     return done;
@@ -4635,7 +4635,7 @@ clCSSceneAttract::~clCSSceneAttract() {
     CreditMgr_SetActiveSlot(0);
     g_attractScene = 0;
     ClSound_SetAttractMode(0);
-    fn_8002CFB8(0, 0, 0, 0xFF);
+    Frame_SetClearColor(0, 0, 0, 0xFF);
     SetRumbleOutput(0, 0);
     DestroyRumbleController();
     SpriteHandle_ResetAll();

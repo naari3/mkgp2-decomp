@@ -10,7 +10,7 @@ typedef struct ShadowJointFields {
     HSD_DObj *dobj;
     float transform[10];
 } ShadowJointFields;
-extern int lbl_806D15E8, lbl_806D15EC;
+extern int g_shadowJObjCount, g_shadowDObjCount;
 extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 extern HSD_DObj *HSD_DObjAlloc(void);
 extern void HSD_DObjInsertNext(HSD_DObj *, HSD_DObj *);
@@ -19,9 +19,9 @@ extern void HSD_DObjRemove(HSD_DObj *);
 extern HSD_JObj *HSD_JObjAlloc(void);
 extern void HSD_JObjUnref(HSD_JObj *);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
-extern HSD_DObj *fn_801752A8(HSD_DObj *);
+extern HSD_DObj *HSD_DObjGetNext(HSD_DObj *);
 extern void ShadowTree_Free(HSD_JObj *, unsigned char);
-extern void fn_80175048(HSD_JObj *, HSD_JObj *, HSD_JObj *, unsigned char);
+extern void ShadowTree_CloneJoint(HSD_JObj *, HSD_JObj *, HSD_JObj *, unsigned char);
 extern char lbl_806D8E28[8], lbl_806D8E30[8];
 extern void __assert(char *, int, char *);
 static inline HSD_DObj *ShadowDObjNext(HSD_DObj *d) { return d ? d->next : 0; }

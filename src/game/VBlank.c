@@ -1,4 +1,4 @@
-extern unsigned char lbl_806CED34[4];
+extern unsigned char g_frameClearColor[4];
 extern unsigned char Boot_bss_806D0FA0;
 extern unsigned char ServiceButton_bss_806D0F8D;
 extern unsigned char g_serviceEnable;
@@ -9,11 +9,13 @@ extern unsigned char g_serviceValue;
 extern unsigned char g_vblankValue;
 extern unsigned char g_bootState[0x60];
 
-void fn_8002CFB8(unsigned char a, unsigned char b, unsigned char c, unsigned char d) {
-    lbl_806CED34[0] = a;
-    lbl_806CED34[1] = b;
-    lbl_806CED34[2] = c;
-    lbl_806CED34[3] = d;
+/* The frame end (Frame.c, ServiceButton_Handler) copies this colour into
+ * HSD_VIData before HSD_VICopyXFBAsync: the clear colour of the next frame. */
+void Frame_SetClearColor(unsigned char a, unsigned char b, unsigned char c, unsigned char d) {
+    g_frameClearColor[0] = a;
+    g_frameClearColor[1] = b;
+    g_frameClearColor[2] = c;
+    g_frameClearColor[3] = d;
 }
 
 unsigned char BootConfigFlag_Get(void) {

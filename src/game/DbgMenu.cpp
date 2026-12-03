@@ -157,7 +157,7 @@ extern void GameMode_BaseInit(void *self);
 extern void *GetInputManager(void);
 extern InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
 extern void OverlayText(int layer, int flag, int row, char *fmt, ...);
-extern void fn_8002CFB8(int r, int g, int b, int a);
+extern void Frame_SetClearColor(int r, int g, int b, int a);
 extern void PreloadResource(int id);
 extern void ReleaseResource(int id);
 extern void DrawManager_GetOrCreate(void);
@@ -567,8 +567,8 @@ public:
     clHidaka_test01() {
         x = 320.0f;
         y = 240.0f;
-        fn_8002CFB8(0xFF, 0xFF, 0xFF, 0);
-        fn_8002CFB8(0x64, 0x64, 0x64, 0);
+        Frame_SetClearColor(0xFF, 0xFF, 0xFF, 0);
+        Frame_SetClearColor(0x64, 0x64, 0x64, 0);
     }
 };
 
@@ -693,7 +693,7 @@ public:
 public:
     clHidaka_test05() {
         LOAD_PALETTE_SET(DbgMenu_bss_806382AC, "tpl2_sp_joutyuu.tpl")
-        fn_8002CFB8(0, 0x80, 0, 0);
+        Frame_SetClearColor(0, 0x80, 0, 0);
     }
 };
 
@@ -2162,7 +2162,7 @@ int clHidaka::Update()
     } else if (self->sub->Update()) {
         delete self->sub;
         self->sub = 0;
-        fn_8002CFB8(0, 0, 0, 0);
+        Frame_SetClearColor(0, 0, 0, 0);
     }
     return -2;
 }

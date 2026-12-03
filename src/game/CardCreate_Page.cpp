@@ -8061,7 +8061,7 @@ extern void InitGlobalTimer(void);
 extern void PCBComm_Init(void);
 extern void ClSound_StopAll(void);
 extern void clStream_StopAll(void);
-extern void fn_8002CFB8(int, int, int, int);
+extern void Frame_SetClearColor(int, int, int, int);
 extern int isJapanese(void);
 extern unsigned int AmJvs_GetBaseStatus(void);
 extern void PreloadResource(int resId);
@@ -8165,7 +8165,7 @@ InitGlobalTimer();
 PCBComm_Init();
 ClSound_StopAll();
 clStream_StopAll();
-fn_8002CFB8(0, 0, 0, 0);
+Frame_SetClearColor(0, 0, 0, 0);
 this->isJapaneseFlag = isJapanese();
 if (lbl_806D1880 == 0) {
 lbl_806D1880 = new DisplayContext;

@@ -6,9 +6,9 @@ static inline void FreeJoint(HSD_JObj *j) {
         if (has_dobj) {
             HSD_DObj *d = HSD_JObjGetDObj(j);
             while (d) {
-                HSD_DObj *next = fn_801752A8(d);
+                HSD_DObj *next = HSD_DObjGetNext(d);
                 d->flags = 0; d->mobj = 0; d->pobj = 0;
-                HSD_DObjRemove(d); lbl_806D15EC--;
+                HSD_DObjRemove(d); g_shadowDObjCount--;
                 d = next;
             }
             j->dobj = 0;
@@ -18,7 +18,7 @@ static inline void FreeJoint(HSD_JObj *j) {
         j->child = 0;
         ShadowTree_Free(j->next, 0);
         j->next = 0;
-        HSD_JObjUnref(j); lbl_806D15E8--;
+        HSD_JObjUnref(j); g_shadowJObjCount--;
     }
 }
 void ShadowTree_Free(HSD_JObj *j, unsigned char keep) {
@@ -30,7 +30,7 @@ void ShadowTree_Free(HSD_JObj *j, unsigned char keep) {
             while (d) {
                 HSD_DObj *next = ShadowDObjNext(d);
                 d->flags = 0; d->mobj = 0; d->pobj = 0;
-                HSD_DObjRemove(d); lbl_806D15EC--;
+                HSD_DObjRemove(d); g_shadowDObjCount--;
                 d = next;
             }
             j->dobj = 0;
@@ -40,7 +40,7 @@ void ShadowTree_Free(HSD_JObj *j, unsigned char keep) {
         j->child = 0;
         FreeJoint(j->next);
         j->next = 0;
-        if (!keep) { HSD_JObjUnref(j); lbl_806D15E8--; }
+        if (!keep) { HSD_JObjUnref(j); g_shadowJObjCount--; }
     }
 }
 

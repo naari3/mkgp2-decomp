@@ -254,7 +254,7 @@ extern signed char g_flowHintFade;
 extern Sprite *g_flowHintSpriteA, *g_flowHintSpriteB;
 extern const float lbl_806D9890, lbl_806D98B8, lbl_806D98E0, lbl_806D9948, lbl_806D994C, lbl_806D9950;
 extern const float lbl_806D9954, lbl_806D9958, lbl_806D995C, lbl_806D991C;
-void fn_8002CFB8(int,int,int,int);
+void Frame_SetClearColor(int,int,int,int);
 void PcbLink_Destroy(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void ProcessSystemTick(int); void PcbSlot_ResetScratchAreas(); void CommBroadcast_ClearTable(); void SyncSlot_Reset();
 void PreloadResource(int); int FlowTimer_Set(float);
@@ -292,7 +292,7 @@ StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
 StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
 }
 clFlow::clFlow() {
-fn_8002CFB8(0,0,0,0);
+Frame_SetClearColor(0,0,0,0);
 delete (VObject *)g_pInputState;
 g_pInputState=0;
 PcbLink_Destroy(); SpriteHandle_ResetAll(); clRom_PurgeAll(); ProcessSystemTick(0);

@@ -120,7 +120,7 @@ extern const float lbl_806D2294, SAFE, lbl_806D22A8;
 extern const char lbl_806D22AC[4];
 extern char g_backupBufferTexture[];
 extern BootVI HSD_VIData;
-extern BootColor lbl_806CED34;
+extern BootColor g_frameClearColor;
 extern void *g_cardTaskManager, *lbl_806D1880, *lbl_806D12DC;
 extern char *lbl_806D0FC8;
 extern unsigned int BootDispatcher_bss_806D0FCC, BootDispatcher_bss_806D0FD0, BootDispatcher_bss_806D0FD4;
@@ -301,7 +301,7 @@ static inline void FinishFrame() {
     }
     GXDrawDone();
     ZProbe_SampleAll();
-    SetBootColor(lbl_806CED34);
+    SetBootColor(g_frameClearColor);
     HSD_VICopyXFBAsync(0);
     HSD_VIDrawDoneXFBAll();
     VIWaitForRetrace();
@@ -501,7 +501,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         RefreshBootState();
     }
     AcSock_CloseAll(); fn_80290ED8(); InitGlobalTimer(); PCBComm_Init();
-    SetBootColor(lbl_806CED34);
+    SetBootColor(g_frameClearColor);
     BootPCBCheck_Init();
     while (BootPCBCheck_Poll()) {
         if (lbl_806CED28.begin) lbl_806CED28.begin->Tick();
