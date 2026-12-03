@@ -4,7 +4,7 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "game/MathInline.h"
 extern "C" const char lbl_806D308C[7], lbl_806D3094[5], lbl_80311DFC[];
-typedef Vec3f Vec3;
+#include "game/types/Vec3.h"
 extern "C" {
 extern const float lbl_806D3078, lbl_806D307C, lbl_806D3080, lbl_806D3084, lbl_806D3088, lbl_806D309C, lbl_806D30A0;
 extern unsigned char Jyugemu_ReverseFlag_data_806CEFC0[8];
@@ -25,7 +25,7 @@ double atan2(double, double);
 struct ReverseFlag { void *object; void *driver; unsigned char state; unsigned char pad[3]; int timer; float phase; };
 /* Mirror the HSD JObj setter inlines used by Jyugemu_Flag_Tick. */
 #include "game/types/JointTransform.h"
-static inline JointTransform *Transform(HSD_JObj *j) { return (JointTransform *)j->_pad_1c; }
+static inline JointTransform *Transform(HSD_JObj *j) { return (JointTransform *)&j->rotate; }
 static inline unsigned char MatrixDirty(HSD_JObj *j) {
     unsigned int flags;
     unsigned char clean;
