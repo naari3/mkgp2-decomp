@@ -1,0 +1,38 @@
+#ifndef GAME_TYPES_CLCPOP_H
+#define GAME_TYPES_CLCPOP_H
+
+/* The card prompt shown on the challenge result (game/clCpop.cpp):
+ * clCpopSuccess when the challenge was cleared, else clCpopFail. */
+#include "game/types/clYTaskInterface.h"
+#include "game/types/VHolder.h"
+
+struct TaskListImpl;
+class clIntCounter;
+class clFloatCounter;
+
+/* Card logo that zooms in, pulses and then glows (vtable __vt__13clCpopSuccess). */
+struct clCpopSuccess : clCTaskInterface {
+    int layer;
+    int state;
+    clIntCounter *alpha;
+    clFloatCounter *scale;
+    clCpopSuccess(int layer_, int id_);
+    ~clCpopSuccess();
+    void Finish();
+    void Update();
+    void Draw();
+    void Intro();
+    void Hold();
+};
+
+/* Task list host that runs one clCpopFail1 (vtable __vt__10clCpopFail). */
+struct clCpopFail : clCTaskInterface {
+    VHolder<TaskListImpl> list;
+    clCpopFail(int layer_, int id_);
+    ~clCpopFail();
+    void Finish();
+    void Update();
+    void Draw();
+};
+
+#endif /* GAME_TYPES_CLCPOP_H */

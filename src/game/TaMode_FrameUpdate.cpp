@@ -211,8 +211,8 @@ static inline void SelectTaRecord(TaRecord *&record, int reversed, int cup)
 
 }
 namespace tadtor {
-/* TaMode_Dtor (0x800A38F8): deleting destructor of the time-attack mode
- * scene; the time-attack counterpart of RaceScene_Dtor (ghost kart, ghost
+/* clGameTimeAttack::~clGameTimeAttack (0x800A38F8): deleting destructor of the time-attack mode
+ * scene; the time-attack counterpart of ~clGameSingle (ghost kart, ghost
  * buffer and TA HUD instead of the AI and item HUD). */
 
 struct Deletable {
