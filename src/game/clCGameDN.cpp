@@ -707,7 +707,7 @@ void SpriteHandle_RecomputeCull(void *);
 void RumbleUpdate();
 void TransitionEffect_Tick(void *);
 void SetCoinCount(int);
-int fn_801231AC();
+int MiniGame_GetTargetDistance();
 int NokoNokoChallenge_CalcResultText(void *, int, int);
 void HudManager_ShowChallengeResult(void *, int, int, int);
 
@@ -883,7 +883,7 @@ int clCGameDN::Update() {
                 }
                 grid->pending = coinCount - grid->next;
                 SetCoinCount(coinCount);
-                ok = fn_801231AC();
+                ok = MiniGame_GetTargetDistance();
                 distance = this->distance;
                 ok = distance >= (float)ok;
                 if (reached != 0) {
