@@ -493,10 +493,10 @@ struct clMoveTex : clMapEffectParts {
 #include "game/types/clRipple.h"
 #include "game/types/clMRAirShip.h"
 #include "game/types/clMRPukupuku.h"
-PART1C(clDNFlash, 0x1300)
+#include "game/types/clDNFlash.h"
 #include "game/types/clDNStartDino.h"
 #include "game/types/clDNLensflare.h"
-PART1C(clDNStartCamera, 0x158)
+#include "game/types/clDNStartCamera.h"
 #include "game/types/clDNBress.h"
 
 struct clKPBubble : clMapEffectParts {

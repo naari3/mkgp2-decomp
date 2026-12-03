@@ -103,7 +103,7 @@ const Vec3f lbl_804EE038[4] = {
 };
 #undef BOX
 
-FlashPartObj::FlashPartObj() {
+void FlashPart::Init() {
     active = 0;
     scale = lbl_806DB49C;
     alpha = lbl_806DB490;

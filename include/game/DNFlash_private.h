@@ -30,46 +30,14 @@ struct KartRender;
 
 #include "game/types/FlashPoint.h"
 
-struct FlashPart {
-    unsigned char active;
-    float scale;
-    float alpha;
-    float dscale;
-    int life;
-    FlashPoint *owner;
-    void Tick();
-    void Start(FlashPoint *pt);
-};
-
-struct FlashPartObj : FlashPart {
-    FlashPartObj();
-};
+#include "game/types/FlashPart.h"
 
 struct TriggerBox {
     Vec3f a;
     Vec3f b;
 };
 
-#include "game/types/clMapEffectParts.h"
-
-class clDNFlash : public clMapEffectParts {
-public:
-    clNormal3D *fx;
-    int timer;
-    unsigned char inside;
-    int burst;
-    int counts[9];
-    FlashPoint points[9][30];
-    FlashPart parts[20];
-    FlashPart *free[2];
-
-    clDNFlash(HSD_JObj *);
-    virtual ~clDNFlash();
-    virtual void Update();
-    virtual void Draw();
-    unsigned char Check();
-    void Spawn();
-};
+#include "game/types/clDNFlash.h"
 
 extern "C" {
 extern KartRender *g_playerRenderObj;

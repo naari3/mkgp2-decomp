@@ -22,40 +22,8 @@ struct KartRender;
 
 #include "game/types/FlashPoint.h"
 
-struct FlashPart {
-    unsigned char active;
-    float scale;
-    float alpha;
-    float dscale;
-    int life;
-    FlashPoint *owner;
-    void Tick();
-    void Start(FlashPoint *pt);
-    void Init();
-};
 
-struct CamFlash {
-    FlashPoint pt;
-    FlashPart fp;
-    int timer;
-};
-
-#include "game/types/clMapEffectParts.h"
-
-class clDNStartCamera : public clMapEffectParts {
-public:
-    clNormal3D *flash;
-    clNormal3D *cam;
-    HSD_JObj *men[10];
-    HSD_JObj *flashJoints[6];
-    unsigned char hidden;
-    CamFlash flashes[6];
-
-    clDNStartCamera(HSD_JObj *at);
-    virtual ~clDNStartCamera();
-    virtual void Update();
-    virtual void Draw();
-};
+#include "game/types/clDNStartCamera.h"
 
 extern "C" {
 extern KartRender *g_playerRenderObj;
