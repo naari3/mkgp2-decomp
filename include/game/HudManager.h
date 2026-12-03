@@ -23,7 +23,7 @@ struct HudManager {
     HudPart *parts[23];
     int lap;
     float timeLeft;
-    float pad_74;
+    float bestLapTime; /* HudManager_SetBestLapTime; no reader in this build */
     float lapScale;
     int style;
     HudPart *CreatePart(int idx, unsigned char force);

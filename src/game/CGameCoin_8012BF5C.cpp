@@ -256,7 +256,7 @@ extern const unsigned int lbl_806D7268;
 extern const unsigned int lbl_806D726C;
 extern unsigned int lbl_806D7270;
 struct clCGameKP;
-void fn_8012BF5C(clCGameKP *self);
+void clCGameKP_DrawRace(clCGameKP *self);
 struct DefeatDemo;
 void DefeatDemo_Update(DefeatDemo *self);
 struct BossKoopa;
@@ -554,7 +554,7 @@ struct clCGameKP : clCGame {
     static clCGameCoinBase *CheckCoinType(clJobRunner *);
 };
 
-extern "C" void fn_8012BF5C(clCGameKP *self) { /* 0x8012BF5C size:0x370 */
+extern "C" void clCGameKP_DrawRace(clCGameKP *self) { /* 0x8012BF5C size:0x370 */
     if (self->scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         TransparentDraw_SortAndDispatch();
@@ -589,7 +589,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
         return;
     }
     if (demoMode == 0) {
-        fn_8012BF5C(this);
+        clCGameKP_DrawRace(this);
     } else if (defeated != 0) {
         if (defeatDemo->scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));

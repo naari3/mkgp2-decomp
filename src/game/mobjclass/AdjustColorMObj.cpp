@@ -4,7 +4,7 @@
  *
  * Built with -inline deferred, which lets a function inline callees defined
  * after it and emits the functions in reverse source order: the file reads
- * from fn_80182644 down to AdjustColorMObj_SetupTev (0x8018201C). */
+ * from MObj_SetRenderModeFlags down to AdjustColorMObj_SetupTev (0x8018201C). */
 #include "game/types/HSD_MObj.h"
 #include "game/types/HSD_DObj.h"
 #include "game/types/HSD_JObj.h"
@@ -48,7 +48,9 @@ typedef struct FlagObj {
     unsigned int flags;
 } FlagObj;
 
-extern "C" void fn_80182644(FlagObj *obj, unsigned int flags) {
+/* Sets render-mode flags on a material, first clearing the diffuse (0x3)
+ * or alpha (0x6000) mode group a new flag replaces. */
+extern "C" void MObj_SetRenderModeFlags(FlagObj *obj, unsigned int flags) {
     if (obj == 0) {
         return;
     }

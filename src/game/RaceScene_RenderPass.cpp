@@ -317,15 +317,15 @@ void HitMessageOverlay_FrameUpdate(void);
 void HUD_SetCurrentLap(void *hud, int lap);
 void HudManager_SetSpeed(void *hud, float time);
 float CarObject_CalcSpeedRatio(void *car);
-void fn_80253EBC(void *hud, float v);
+void HudManager_SetSpeedPercent(void *hud, float v);
 float KartItem_GetCurrentSpeedWithBonus(void *car);
-void fn_80253EC0(void *hud, float v);
+void HudManager_SetKartSpeed(void *hud, float v);
 void HudManager_SetLapScale(void *hud, float v);
-void fn_80253F2C(void *hud, float v);
+void HudManager_SetBestLapTime(void *hud, float v);
 void HUD_SetRacePosition(void *hud, int pos);
 void HudManager_SetCoinCount(void *hud, int v);
 void TransitionEffect_Tick(void *fx);
-void fn_80253DF0(void *hud);
+void HudManager_ShowFinalLap(void *hud);
 void KartItem_OnFallOffOrDeath(void *car);
 void CoinJumpFlasher_SetArmed(void *car, int armed);
 void ItemSelect_Reset(void *sel, int flag);
@@ -970,16 +970,16 @@ int clGameSingle::Update()
     HitMessageOverlay_FrameUpdate();
     HUD_SetCurrentLap(this->hud, g_currentLap);
     HudManager_SetSpeed(this->hud, g_raceTimeRemaining);
-    fn_80253EBC(this->hud, 100.0f * CarObject_CalcSpeedRatio(g_carObjects[0]));
-    fn_80253EC0(this->hud, KartItem_GetCurrentSpeedWithBonus(g_carObjects[0]));
+    HudManager_SetSpeedPercent(this->hud, 100.0f * CarObject_CalcSpeedRatio(g_carObjects[0]));
+    HudManager_SetKartSpeed(this->hud, KartItem_GetCurrentSpeedWithBonus(g_carObjects[0]));
     HudManager_SetLapScale(this->hud, g_currentLapTime);
-    fn_80253F2C(this->hud, g_bestLapTime);
+    HudManager_SetBestLapTime(this->hud, g_bestLapTime);
     HUD_SetRacePosition(this->hud, g_finalRacePosition);
     HudManager_SetCoinCount(this->hud, ((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->coins);
     TransitionEffect_Tick(Transition());
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
         g_finalLapBannerShown = 1;
-        fn_80253DF0(this->hud);
+        HudManager_ShowFinalLap(this->hud);
     }
 
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {

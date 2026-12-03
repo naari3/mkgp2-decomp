@@ -13,7 +13,7 @@ extern TexWrap lbl_80495E30[];
 HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
 void HSD_JObjSetFlags(HSD_JObj *jobj, unsigned int flags);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
-void fn_80182644(HSD_MObj *mobj, unsigned int flags);
+void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags);
 HSD_TObj *HSD_MObjGetTObj(HSD_MObj *mobj);
 void HSD_DObjSetFlags(HSD_DObj *dobj, unsigned int flags);
 }
@@ -50,7 +50,7 @@ Obj8018D82C::Obj8018D82C() {
         for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
             if (i < 1) {
                 HSD_TObj *tobj;
-                fn_80182644(HSD_DObjGetMObj(dobj), 0x20000000);
+                MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x20000000);
                 tobj = HSD_MObjGetTObj(HSD_DObjGetMObj(dobj));
                 if (tobj != 0) {
                     tobj->wrap_s = 1;

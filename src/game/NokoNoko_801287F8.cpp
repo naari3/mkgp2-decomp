@@ -413,9 +413,9 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 a0, Vec3 a1) { VfxSlotMgr_Upda
 #endif
 void HudManager_SetSpeed(void *, float);
 float CarObject_CalcSpeedRatio(void *);
-void fn_80253EBC(void *, float);
+void HudManager_SetSpeedPercent(void *, float);
 float KartItem_GetCurrentSpeedWithBonus(void *);
-void fn_80253EC0(void *, float);
+void HudManager_SetKartSpeed(void *, float);
 void HUD_FrameUpdate(void *);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
 void TransitionEffect_Tick(void *);
@@ -990,8 +990,8 @@ int clCGameDK::Update()
         }
     }
     HudManager_SetSpeed(hud, g_raceTimeRemaining);
-    fn_80253EBC(hud, lbl_806D70A4 * CarObject_CalcSpeedRatio(car));
-    fn_80253EC0(hud, KartItem_GetCurrentSpeedWithBonus(car));
+    HudManager_SetSpeedPercent(hud, lbl_806D70A4 * CarObject_CalcSpeedRatio(car));
+    HudManager_SetKartSpeed(hud, KartItem_GetCurrentSpeedWithBonus(car));
     HUD_FrameUpdate(hud);
     NkUpdateIcons(((IconSet *)icons));
     TransitionEffect_Tick(SINGLETON_INSTANCE(lbl_806D109C));
