@@ -562,36 +562,25 @@ static inline Vec2 operator+(const Vec2 &a, const Vec2 &b)
     r.y = a.y + b.y;
     return r;
 }
-struct TextManager;
-struct KartEntry {
-    char data[0x1C];
-};
-struct FlowKartView {
-    char pad0[4];
-    int kind;
-    char pad8[0x38];
-    int otherKind;
-    char pad44[0x18];
-    TextManager *texts[3];
-};
+#include "game/types/FlowPanel.h"
 extern "C" {
-extern KartEntry *clFlowKart_SetupTextLayout_data_806CFED0[2];
+extern FlowPanelEntry *clFlowKart_SetupTextLayout_data_806CFED0[2];
 extern Vec2 lbl_8039FC60[];
 extern const float lbl_806DA1C8;
 int isJapanese(void);
-unsigned char FlowPanel_Open(FlowKartView *self, KartEntry *e);
+unsigned char FlowPanel_Open(FlowPanel *self, FlowPanelEntry *e);
 void TexMgr_SetPos(TextManager *tm, float x, float y);
 void TexMgr_SetScale(TextManager *tm, float x, float y);
 }
 
-extern "C" void clFlowKart_SetupTextLayout(FlowKartView *self, int kind)
+extern "C" void clFlowKart_SetupTextLayout(FlowPanel *self, int kind)
 {
     if (FlowPanel_Open(self, &clFlowKart_SetupTextLayout_data_806CFED0[isJapanese()][kind]) == 1) {
-        self->kind = kind;
+        self->layout = kind;
     } else {
-        self->otherKind = kind;
+        self->nextLayout = kind;
     }
-    if (isJapanese() == 1 && self->kind == 8) {
+    if (isJapanese() == 1 && self->layout == 8) {
         Vec2 p;
         p = lbl_8039FC60[0] + lbl_8039FC60[4];
         TexMgr_SetPos(self->texts[0], p.x - lbl_806DA1C8, p.y);
