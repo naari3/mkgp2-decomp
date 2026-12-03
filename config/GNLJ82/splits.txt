@@ -6285,30 +6285,10 @@ game/autodata/data_80491988.c:
 game/autodata/rodata_80376E10.c:
 	.rodata     start:0x80376E10 end:0x80377030
 
-game/miyazakiconsole/DbgConsole_Printf.c:
-	extab       start:0x80011A58 end:0x80011A60
-	extabindex  start:0x80026A44 end:0x80026A50
-	.text       start:0x8017FF10 end:0x8018005C
-
-game/miyazakiconsole/DbgConsole_Flush.c:
-	extab       start:0x80011A60 end:0x80011A68
-	extabindex  start:0x80026A50 end:0x80026A5C
-	.text       start:0x8018005C end:0x80180100
-
-game/miyazakiconsole/DbgConsole_Clear.c:
-	extab       start:0x80011A68 end:0x80011A70
-	extabindex  start:0x80026A5C end:0x80026A68
-	.text       start:0x80180100 end:0x8018013C
-
-game/miyazakiconsole/DbgConsole_Free.c:
-	extab       start:0x80011A70 end:0x80011A78
-	extabindex  start:0x80026A68 end:0x80026A74
-	.text       start:0x8018013C end:0x80180170
-
-game/miyazakiconsole/DbgConsole_Init.c:
-	extab       start:0x80011A78 end:0x80011A80
-	extabindex  start:0x80026A74 end:0x80026A80
-	.text       start:0x80180170 end:0x801801CC
+game/miyazakiconsole/DbgConsole.c:
+	extab       start:0x80011A58 end:0x80011A80
+	extabindex  start:0x80026A44 end:0x80026A80
+	.text       start:0x8017FF10 end:0x801801CC
 
 game/miyazakiconsole/DbgMenu_DeleteChildren.cpp:
 	extab       start:0x80011A80 end:0x80011A88
@@ -6391,20 +6371,10 @@ game/curveutil/Curve_SinArcPoint.c:
 	extabindex  start:0x80026B4C end:0x80026B58
 	.text       start:0x80181F18 end:0x8018201C
 
-game/mobjclass/AdjustColorMObj_SetupTev.c:
-	extab       start:0x80011B30 end:0x80011B38
-	extabindex  start:0x80026B58 end:0x80026B64
-	.text       start:0x8018201C end:0x80182138
-
-game/mobjclass/AdjustColorMObj_Load.c:
-	extab       start:0x80011B38 end:0x80011B40
-	extabindex  start:0x80026B64 end:0x80026B70
-	.text       start:0x80182138 end:0x8018219C
-
-game/mobjclass/AdjustColorMObj_InitClass.c:
-	extab       start:0x80011B40 end:0x80011B48
-	extabindex  start:0x80026B70 end:0x80026B7C
-	.text       start:0x8018219C end:0x80182204
+game/mobjclass/AdjustColorMObj.c:
+	extab       start:0x80011B30 end:0x80011B48
+	extabindex  start:0x80026B58 end:0x80026B7C
+	.text       start:0x8018201C end:0x80182204
 
 game/mobjclass/JObjTree_SetAdjustColorAlpha.cpp:
 	extab       start:0x80011B48 end:0x80011B60
@@ -6703,18 +6673,10 @@ game/objview/clRBShootingStar.cpp:
 	.data       start:0x80495EA8 end:0x80495ED0
 	.sdata      start:0x806CFC40 end:0x806CFC58
 
-game/zprobe/dtor_8018F088.c:
-	extab       start:0x80012044 end:0x8001204C
-	extabindex  start:0x80026FE4 end:0x80026FF0
-	.text       start:0x8018F088 end:0x8018F100
-
-game/zprobe/ZProbe_Register.c:
-	.text       start:0x8018F100 end:0x8018F14C
-
-game/zprobe/ZProbe_SampleAll.c:
-	extab       start:0x8001204C end:0x80012054
-	extabindex  start:0x80026FF0 end:0x80026FFC
-	.text       start:0x8018F14C end:0x8018F1B0
+game/zprobe/ZProbe.c:
+	extab       start:0x80012044 end:0x80012054
+	extabindex  start:0x80026FE4 end:0x80026FFC
+	.text       start:0x8018F088 end:0x8018F1B0
 
 game/objview/clRipple.cpp:
 	extab       start:0x80012054 end:0x800120D4

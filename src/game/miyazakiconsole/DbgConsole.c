@@ -45,3 +45,55 @@ void DbgConsole_Printf(int x, int y, const char *fmt, ...) {
     if (n >= 0x100) OSPanic(lbl_80376E10, 0x4c, lbl_80376E24);
     Console_PutRow(g_dbgConsoleBuf + y * g_dbgConsoleCols, x, lbl_80677D18, n);
 }
+
+extern char *strncat(char *, const char *, unsigned long);
+extern void OverlayText(int, int, int, const char *, ...);
+
+void DbgConsole_Flush(void) {
+    unsigned int x;
+    unsigned int y;
+    char line[256];
+    if (g_dbgConsoleBuf == 0) {
+        return;
+    }
+    for (y = 0; y < g_dbgConsoleRows; y++) {
+        line[0] = 0;
+        for (x = 0; x < g_dbgConsoleCols; x++) {
+            strncat(line, &g_dbgConsoleBuf[y * g_dbgConsoleCols + x], 1);
+        }
+        OverlayText(1, 0, y, line);
+    }
+}
+
+extern void *memset(void *, int, unsigned long);
+
+void DbgConsole_Clear(void) {
+    if (g_dbgConsoleBuf != 0) {
+        memset(g_dbgConsoleBuf, ' ', g_dbgConsoleCols * g_dbgConsoleRows);
+    }
+}
+
+extern void HSD_Free(void *);
+
+void DbgConsole_Free(void) {
+    if (g_dbgConsoleBuf != 0) {
+        HSD_Free(g_dbgConsoleBuf);
+        g_dbgConsoleBuf = 0;
+    }
+}
+
+extern void *HSD_MemAlloc(unsigned long);
+
+static inline void Clear(void) {
+    if (g_dbgConsoleBuf != 0) {
+        memset(g_dbgConsoleBuf, ' ', g_dbgConsoleCols * g_dbgConsoleRows);
+    }
+}
+
+void DbgConsole_Init(void) {
+    if (g_dbgConsoleBuf == 0) {
+        g_dbgConsoleBuf = HSD_MemAlloc(g_dbgConsoleCols * g_dbgConsoleRows);
+    }
+    Clear();
+}
+

@@ -12,7 +12,7 @@ void Sprite_SetAnimTime(Sprite *sprite, float time);
 void TexMgr_SetTexture(TextManager *tex, const char *fmt, ...);
 void ResCtrl_Clear(void *icon);
 void SpriteAnim_Release(void *label);
-void fn_801FE1D0(void);
+void UiSE_PanelClose(void);
 extern const char lbl_806DA1AC[4];
 }
 
@@ -43,5 +43,5 @@ extern "C" void FlowPanel_Close(FlowPanel *self) {
     if (self->labelB != 0) {
         SpriteAnim_Release(self->labelB);
     }
-    fn_801FE1D0();
+    UiSE_PanelClose();
 }
