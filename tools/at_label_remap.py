@@ -126,13 +126,16 @@ def apply(srcs: list[str], write: bool) -> int:
         start = text.index(key)
         end = text.index("\n  }", start)
         sec = text[start:end]
-        changed, missing = 0, []
+        changed, missing, stale = 0, [], 0
 
         def sub(m):
-            nonlocal changed
+            nonlocal changed, stale
             k = m.group(2)
             if k not in old:
-                return m.group(0)
+                # A stale key names no object before the edit; after the
+                # renumbering it could name a real one, so drop it.
+                stale += 1
+                return m.group(1) + '"\0STALE":'
             nk = at.get(old[k])
             if nk is None:
                 missing.append(k)
@@ -142,11 +145,13 @@ def apply(srcs: list[str], write: bool) -> int:
             return m.group(1) + '"' + nk + '":'
 
         sec2 = re.sub(r'(\n\s+)"(@\d+)":', sub, sec)
+        sec2 = re.sub(r'\n\s+"\0STALE":[^\n]*', '', sec2)
+        sec2 = re.sub(r',(\s*)$', r'\1', sec2)
         if missing:
             print(f"{src}: REFUSED, no symbol at the old place for {', '.join(missing[:8])}")
             bad = 1
             continue
-        print(f"{src}: {changed} keys renumbered")
+        print(f"{src}: {changed} keys renumbered" + (f", {stale} stale keys dropped" if stale else ""))
         text = text[:start] + sec2 + text[end:]
         fresh[snap] = new
     if write and not bad:

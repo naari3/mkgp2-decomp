@@ -5,13 +5,12 @@
 /*
  * Card / continue / result flow scene hierarchy (0x801FC1E0..0x80207324).
  *
- *   FlowRoot (__vt__9clCGameKP __vt__16clYTaskInterface, inline dtor)
- *     FlowTask (ctor __ct__17clMnTaskInterfaceFi, dtor __dt__17clMnTaskInterfaceFv, __vt__9clCGameKP __vt__17clMnTaskInterface)
- *       FlowScene (ctor __ct__19clMnCardT0InterfaceFi, dtor __dt__19clMnCardT0InterfaceFv, __vt__9clCGameKP __vt__19clMnCardT0Interface)
+ *   clYTaskInterface, clMnTaskInterface (game/types/clYTaskInterface.h)
+ *     FlowScene (ctor __ct__19clMnCardT0InterfaceFi, dtor __dt__19clMnCardT0InterfaceFv, __vt__9clCGameKP __vt__19clMnCardT0Interface)
  *
- * Every class carries an undefined `_key` virtual so CW never emits the
- * vtables here; the vptr stores resolve to the real lbl_* tables through
- * tools/extab_user_renames.json.
+ * FlowScene and the faders carry an undefined `_key` virtual so CW never
+ * emits their vtables here; the vptr stores resolve to the real lbl_*
+ * tables through tools/extab_user_renames.json.
  */
 
 void *operator new(size_t size);
@@ -43,28 +42,11 @@ template <class T> struct VHolder {
     }
 };
 
-struct FlowRoot {
-    virtual void _key();
-    int id;
-    int wait;
-    int finishState;
-    FlowRoot(int id_) : id(id_), wait(0), finishState(0) {}
-    ~FlowRoot() {}
-};
-
-struct FlowTask : FlowRoot {
-    FlowTask(int id);
-    ~FlowTask();
-    virtual void Finish();
-    virtual void Update();
-    virtual void Draw();
-    bool CanUpdate() {
-        if (wait > 0) {
-            return 0;
-        }
-        return finishState <= 0;
-    }
-};
+/* The menu task bases (game/types/clYTaskInterface.h) under their old
+ * flow names. */
+#include "game/types/clYTaskInterface.h"
+typedef clYTaskInterface FlowRoot;
+typedef clMnTaskInterface FlowTask;
 
 /* 0x230-byte text manager (ctor fn_80149214, dtor dtor_800869D0). */
 struct TextManager {
