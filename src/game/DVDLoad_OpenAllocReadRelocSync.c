@@ -8,12 +8,7 @@
 
 typedef unsigned long u32;
 
-typedef struct DVDFileInfo {
-    unsigned char cb[0x30];
-    u32 startAddr; /* 0x30 */
-    u32 length;    /* 0x34 */
-    unsigned char pad38[0x3C - 0x38];
-} DVDFileInfo;
+#include "game/types/DVDFileInfo.h"
 
 typedef struct ArchiveHeader {
     u32 file_size;  /* 0x00 */

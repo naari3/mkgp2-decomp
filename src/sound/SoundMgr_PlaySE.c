@@ -15,15 +15,17 @@
  * one-byte "suppress SE" flag.
  */
 
+#include "game/types/WeatherSystem.h"
+
 extern int SoundMgr_Play(int sound_id);
-extern void *g_weatherSystem;
+extern WeatherSystem *g_weatherSystem;
 
 #pragma exceptions on
 int SoundMgr_PlaySE(int sound_id) {
     if (g_weatherSystem == 0) {
         return 0;
     }
-    if (*((unsigned char *)g_weatherSystem + 0x2c) != 0) {
+    if (g_weatherSystem->muted != 0) {
         return 1;
     }
     return SoundMgr_Play(sound_id);

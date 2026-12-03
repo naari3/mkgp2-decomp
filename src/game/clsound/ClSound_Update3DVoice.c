@@ -45,18 +45,9 @@ int ClSound_Update3DVoice(int index, const ClSoundVec* position) {
 
 
 /* ==== game/clsound/fn_801915DC.c (0x801915DC) ==== */
-#define lbl_80379554 lbl_80379554_p1
-typedef struct Entry {
-    unsigned char pad[0x10];
-    unsigned char val;
-    unsigned char pad2[0xb];
-} Entry;
-extern Entry lbl_80379554[];
-
-unsigned char fn_801915DC(int i) {
-    return lbl_80379554[i].val;
+unsigned char ClSound_GetDefaultVolume(int i) {
+    return lbl_80379554[i].volume;
 }
-#undef lbl_80379554
 
 /* ==== game/clsound/fn_801915F4.c (0x801915F4) ==== */
 /* The slot of a playing sound id, or -1 (stopped or stopping slots skipped). */
@@ -173,25 +164,17 @@ int ClSound_SetVolumeScale(unsigned int id, float f) {
 }
 
 /* ==== game/clsound/fn_80191B5C.c (0x80191B5C) ==== */
-#define Vec3_Subtract Vec3_Subtract_p7
-#define lbl_80495F38 (*(Vec3 *)&lbl_80495F38)
-#define ClSound_Update3DVoice ClSound_Update3DVoice_ext1
-extern int ClSound_Update3DVoice(int slot, void *pos);
 #pragma use_lmw_stmw on
-typedef struct Vec3 { float x, y, z; } Vec3;
-extern unsigned char ClSound_Initialized;
-
-extern void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);
-extern float PSVECSquareMag(Vec3 *v);
+extern float PSVECSquareMag(ClSoundVec *v);
 
 
-int ClSound_SetPosNearest(unsigned int id, Vec3 *pts, int n) {
+int ClSound_SetPosNearest(unsigned int id, ClSoundVec *pts, int n) {
     int slot;
     int best;
     int i;
     float bestD;
     float d;
-    Vec3 diff;
+    ClSoundVec diff;
 
     if (!ClSound_Initialized) {
         return 1;
@@ -206,7 +189,7 @@ int ClSound_SetPosNearest(unsigned int id, Vec3 *pts, int n) {
     if (slot >= 0) {
         best = -1;
         for (i = 0; i < n; i++) {
-            Vec3_Subtract(&pts[i], &lbl_80495F38, &diff);
+            Vec3_Subtract(&pts[i], &lbl_80495F38.pos, &diff);
             d = PSVECSquareMag(&diff);
             if (best < 0) {
                 bestD = d;
@@ -220,19 +203,10 @@ int ClSound_SetPosNearest(unsigned int id, Vec3 *pts, int n) {
     }
     return 1;
 }
-#undef Vec3_Subtract
-#undef lbl_80495F38
-#undef ClSound_Update3DVoice
 
 /* ==== game/clsound/fn_80191CF4.c (0x80191CF4) ==== */
-#define Vec3 Vec3_p8
-#define ClSound_Update3DVoice ClSound_Update3DVoice_ext2
-extern int ClSound_Update3DVoice(int slot, void *pos);
-typedef struct Vec3 { float x, y, z; } Vec3;
-extern unsigned char ClSound_Initialized;
 
-
-int ClSound_SetPos(unsigned int id, Vec3 *pos) {
+int ClSound_SetPos(unsigned int id, ClSoundVec *pos) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -246,21 +220,14 @@ int ClSound_SetPos(unsigned int id, Vec3 *pos) {
     }
     return 1;
 }
-#undef Vec3
-#undef ClSound_Update3DVoice
 
 /* ==== game/clsound/fn_80191DF8.c (0x80191DF8) ==== */
-#define Vec3 Vec3_p9
-#define ClSound_Update3DVoice ClSound_Update3DVoice_ext3
-extern int ClSound_Update3DVoice(int slot, void *pos);
-typedef struct Vec3 { float x, y, z; } Vec3;
-extern unsigned char ClSound_Initialized;
-extern const Vec3 lbl_8037CEC4;
+extern const ClSoundVec lbl_8037CEC4;
 
 
 int ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
     int i;
-    Vec3 v;
+    ClSoundVec v;
     if (!ClSound_Initialized) {
         return 1;
     }
@@ -274,8 +241,6 @@ int ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
     }
     return 1;
 }
-#undef Vec3
-#undef ClSound_Update3DVoice
 
 /* ==== game/clsound/fn_80191F1C.c (0x80191F1C) ==== */
 extern unsigned char ClSound_Initialized;

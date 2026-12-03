@@ -3,9 +3,7 @@ typedef unsigned int u32;
 typedef int s32;
 typedef float Mtx[3][4];
 
-typedef struct GXColor {
-    u8 r, g, b, a;
-} GXColor;
+#include "game/types/GXColor.h"
 
 extern void __assert(const char* file, int line, const char* cond);
 

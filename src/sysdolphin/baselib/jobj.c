@@ -1234,12 +1234,12 @@ void resolveIKJoint1(HSD_JObj* jobj)
     HSD_JObj* effector;
     HSD_JObj* joint2;
     Vec3* scl;
-    f32 temp_f1_7;
+    f32 lenDiff;
     f32 temp_f1_8;
     f32 distSq;
     f32 len1;
     f32 len1Sq;
-    f32 temp_f5_2;
+    f32 alongSq;
     Vec3 scale = { 1.0F, 1.0F, 1.0F };
     static const Vec3 HSD_JObj_803B94C4 = { 0.0F, 0.0F, 0.0F };
     f32 along;
@@ -1248,14 +1248,14 @@ void resolveIKJoint1(HSD_JObj* jobj)
     f32 len2Sq;
     f32 hSq;
     f32 twist;
-    f32 var_f4;
-    f32 var_f4_2;
+    f32 sideInvLen;
+    f32 upInvLen;
     Vec3 origin;
 
     u8 _[4];
 
-    f32 var_f4_3;
-    f32 var_f4_4;
+    f32 alongInvLen;
+    f32 xInvLen;
     f32 var_f5;
     s32 flip;
     HSD_RObj* robj;
@@ -1329,21 +1329,21 @@ void resolveIKJoint1(HSD_JObj* jobj)
                 VECCrossProduct(&side, &dir, &up);
                 VECCrossProduct(&dir, &up, &side);
             }
-            var_f4 = sqrtf(1.0F / (1e-10F + VECDotProduct(&side, &side)));
-            VECScale(&side, &sideN, var_f4);
-            var_f4_2 = sqrtf(1.0F / (1e-10F + VECDotProduct(&up, &up)));
-            VECScale(&up, &upN, var_f4_2);
+            sideInvLen = sqrtf(1.0F / (1e-10F + VECDotProduct(&side, &side)));
+            VECScale(&side, &sideN, sideInvLen);
+            upInvLen = sqrtf(1.0F / (1e-10F + VECDotProduct(&up, &up)));
+            VECScale(&up, &upN, upInvLen);
             len1Sq = len1 * len1;
             len2Sq = len2 * len2;
-            temp_f1_7 = len1Sq - len2Sq;
+            lenDiff = len1Sq - len2Sq;
             hSq = 0.25F * (((2.0F * (len1Sq + len2Sq)) - distSq) -
-                               ((temp_f1_7 * temp_f1_7) / distSq));
+                               ((lenDiff * lenDiff) / distSq));
             if (hSq < 0.0F) {
                 hSq = 0.0F;
             }
-            temp_f5_2 = (len1Sq - hSq) / distSq;
-            var_f4_3 = sqrtf(1.0F / (1e-10F + temp_f5_2));
-            along = temp_f5_2 * var_f4_3;
+            alongSq = (len1Sq - hSq) / distSq;
+            alongInvLen = sqrtf(1.0F / (1e-10F + alongSq));
+            along = alongSq * alongInvLen;
             var_f5 = sqrtf(1.0F / (1e-10F + hSq));
             height = hSq * var_f5;
         } else {
@@ -1360,8 +1360,8 @@ void resolveIKJoint1(HSD_JObj* jobj)
         }
         VECScale(&upN, &up, height);
         VECAdd(&xAxis, &up, &xAxis);
-        var_f4_4 = sqrtf(1.0F / (1e-10F + PSVECDotProduct(&xAxis, &xAxis)));
-        VECScale(&xAxis, &xAxis, var_f4_4);
+        xInvLen = sqrtf(1.0F / (1e-10F + PSVECDotProduct(&xAxis, &xAxis)));
+        VECScale(&xAxis, &xAxis, xInvLen);
         jobj->mtx[0][0] = xAxis.x * scale.x;
         jobj->mtx[1][0] = xAxis.y * scale.x;
         jobj->mtx[2][0] = xAxis.z * scale.x;
@@ -1399,8 +1399,8 @@ void resolveIKJoint2(HSD_JObj* jobj)
     f32 cosAngle;
     f32 bend;
     f32 parentScaleX;
-    f32 var_f4;
-    f32 var_f4_2;
+    f32 xInvLen;
+    f32 yInvLen;
     s32 clamped;
     s32 flip;
     HSD_RObj* minLimit;
@@ -1428,8 +1428,8 @@ void resolveIKJoint2(HSD_JObj* jobj)
         xAxis.y = mtx[1][0];
         xAxis.z = mtx[2][0];
     }
-    var_f4 = sqrtf(1.0F / (1e-10F + VECDotProduct(&xAxis, &xAxis)));
-    VECScale(&xAxis, &xAxis, var_f4);
+    xInvLen = sqrtf(1.0F / (1e-10F + VECDotProduct(&xAxis, &xAxis)));
+    VECScale(&xAxis, &xAxis, xInvLen);
     if (jobj->parent->scl != NULL) {
         parentScaleX = jobj->parent->scl->x;
     }
@@ -1493,8 +1493,8 @@ void resolveIKJoint2(HSD_JObj* jobj)
         zAxis.z = mtx[2][2];
     }
     VECCrossProduct(&zAxis, &xAxis, &yAxis);
-    var_f4_2 = sqrtf(1.0F / (1e-10F + VECDotProduct(&yAxis, &yAxis)));
-    VECScale(&yAxis, &yAxis, var_f4_2);
+    yInvLen = sqrtf(1.0F / (1e-10F + VECDotProduct(&yAxis, &yAxis)));
+    VECScale(&yAxis, &yAxis, yInvLen);
     VECCrossProduct(&xAxis, &yAxis, &zAxis);
     jobj->mtx[0][0] = xAxis.x * scale.x;
     jobj->mtx[1][0] = xAxis.y * scale.x;

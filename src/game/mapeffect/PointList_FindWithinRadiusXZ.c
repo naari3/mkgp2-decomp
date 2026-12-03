@@ -5,7 +5,7 @@ extern const float lbl_806D8B00;
 extern const float lbl_806D8B04;
 extern float PSVECSquareMag(const Vec *v);
 
-int fn_8016C850(PointList *l, Vec *pos) {
+int PointList_FindWithinRadiusXZ(PointList *l, Vec *pos) {
     int i;
     float lim, pz, py, px;
     Vec d;
