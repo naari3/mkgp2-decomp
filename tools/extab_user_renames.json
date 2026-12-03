@@ -1365,29 +1365,21 @@
     "@153": "@etb_8000B6B4",
     "@154": "@eti_80023F24"
   },
-  "src/game/TaruItem_OnGroundDriftTick_25.c": {
+  "src/game/TaruItem.c": {
     "extab_TaruItem_OnGroundDriftTick_25": "@etb_8000B5C4",
-    "extabindex_TaruItem_OnGroundDriftTick_25": "@eti_80023DBC"
-  },
-  "src/game/TaruItem_Tick_HeldAndHoming_25.c": {
+    "extabindex_TaruItem_OnGroundDriftTick_25": "@eti_80023DBC",
+    "extab_TaruItem_Dispatch_25": "@etb_8000B5D4",
+    "extabindex_TaruItem_Dispatch_25": "@eti_80023DD4",
     "extab_TaruItem_Tick_HeldAndHoming_25": "@etb_8000B5CC",
     "extabindex_TaruItem_Tick_HeldAndHoming_25": "@eti_80023DC8"
   },
-  "src/game/TaruItem_Dispatch_25.c": {
-    "extab_TaruItem_Dispatch_25": "@etb_8000B5D4",
-    "extabindex_TaruItem_Dispatch_25": "@eti_80023DD4"
-  },
-  "src/game/OnchiSpeaker_State2_Active.c": {
+  "src/game/ItemObject_OnchiSpeaker.c": {
     "extab_OnchiSpeaker_State2_Active": "@etb_8000B624",
-    "extabindex_OnchiSpeaker_State2_Active": "@eti_80023E4C"
-  },
-  "src/game/OnchiSpeaker_State2_Flight.c": {
+    "extabindex_OnchiSpeaker_State2_Active": "@eti_80023E4C",
+    "extab_OnchiSpeaker_State1_Held": "@etb_8000B634",
+    "extabindex_OnchiSpeaker_State1_Held": "@eti_80023E64",
     "extab_OnchiSpeaker_State2_Flight": "@etb_8000B62C",
     "extabindex_OnchiSpeaker_State2_Flight": "@eti_80023E58"
-  },
-  "src/game/OnchiSpeaker_State1_Held.c": {
-    "extab_OnchiSpeaker_State1_Held": "@etb_8000B634",
-    "extabindex_OnchiSpeaker_State1_Held": "@eti_80023E64"
   },
   "src/game/BananaTriple_StuckOnDriverTick.c": {
     "extab_BananaTriple_StuckOnDriverTick_32to36": "@etb_8000B5A4",
@@ -1562,7 +1554,7 @@
     "extab_BombItem_DropAndSpawnExplosionTick": "@etb_8000B75C",
     "extabindex_BombItem_DropAndSpawnExplosionTick": "@eti_80024020"
   },
-  "src/game/BombItem_Tick.c": {
+  "src/game/BombItem.c": {
     "extab_BombItem_Tick": "@etb_8000B774",
     "extabindex_BombItem_Tick": "@eti_80024044"
   },
@@ -8143,7 +8135,7 @@
     "lbl_806D1777_p52": "g_itemCallAttackerPlayer",
     "lbl_806D177C_p52": "g_itemCallTargetPlayer",
     "g_raceRankingPathObject_p52": "g_raceRankingPathObject",
-    "lbl_806D178F_p52": "lbl_806D178F",
+    "lbl_806D178F_p52": "g_coinStreakCount",
     "lbl_806D1730_p52": "lbl_806D1730",
     "lbl_806D17B4_p52": "lbl_806D17B4"
   },

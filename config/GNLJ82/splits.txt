@@ -2698,16 +2698,11 @@ game/DebrisArray.cpp:
 	extabindex  start:0x80022BF8 end:0x80022C04
 	.text       start:0x800B4B20 end:0x800B4C28
 
-game/KartFootEffect_Tick.c:
-	extab       start:0x8000A710 end:0x8000A718
-	extabindex  start:0x80022C04 end:0x80022C10
-	.text       start:0x800B4C28 end:0x800B5020
+game/KartFootEffect.c:
+	extab       start:0x8000A710 end:0x8000A720
+	extabindex  start:0x80022C04 end:0x80022C1C
+	.text       start:0x800B4C28 end:0x800B510C
 	.rodata     start:0x80329908 end:0x80329E20
-
-game/KartFootEffect_Spawn.c:
-	extab       start:0x8000A718 end:0x8000A720
-	extabindex  start:0x80022C10 end:0x80022C1C
-	.text       start:0x800B5020 end:0x800B510C
 
 game/DrawEffectKartFx.c:
 	extab       start:0x8000A720 end:0x8000A920
@@ -2742,12 +2737,12 @@ game/DrawEffectItemFx.c:
 	extab       start:0x8000A9E8 end:0x8000AAE8
 	extabindex  start:0x80023048 end:0x800231C8
 	.text       start:0x800C64A8 end:0x800C9BE8
-	.rodata     start:0x8032A7D0 end:0x8032A890
+	.rodata     start:0x8032A7D0 end:0x8032A9F8
 	.data       start:0x8041A428 end:0x8041A4D0
 	.sdata2     start:0x806D5550 end:0x806D5640
 
-game/autodata/rodata_8032A890.c:
-	.rodata     start:0x8032A890 end:0x8032D04C
+game/autodata/rodata_8032A9F8.c:
+	.rodata     start:0x8032A9F8 end:0x8032D04C
 
 game/DrawEffectBurstFx.c:
 	extab       start:0x8000AAE8 end:0x8000AB38
@@ -3327,20 +3322,10 @@ game/ItemObject_Tick_Kind2c_Horn.c:
 game/autodata/rodata_8032EA98.c:
 	.rodata     start:0x8032EA98 end:0x8032EAB0
 
-game/ItemObject_ChainShell_BoundOrbit_Sub.c:
-	extab       start:0x8000B56C end:0x8000B574
-	extabindex  start:0x80023D38 end:0x80023D44
-	.text       start:0x800E5380 end:0x800E55E4
-
-game/ItemObject_ChainShell_GrabAndArc_Sub.c:
-	extab       start:0x8000B574 end:0x8000B57C
-	extabindex  start:0x80023D44 end:0x80023D50
-	.text       start:0x800E55E4 end:0x800E5FC0
-
-game/ItemObject_Tick_Kind2d_ChainShellPair.c:
-	extab       start:0x8000B57C end:0x8000B584
-	extabindex  start:0x80023D50 end:0x80023D5C
-	.text       start:0x800E5FC0 end:0x800E69E8
+game/ItemObject_ChainShellPair.c:
+	extab       start:0x8000B56C end:0x8000B584
+	extabindex  start:0x80023D38 end:0x80023D5C
+	.text       start:0x800E5380 end:0x800E69E8
 	.data       start:0x80421160 end:0x80421188
 
 game/GabyouItemHit.cpp:
@@ -3395,20 +3380,10 @@ game/BananaTriple_Dispatch.c:
 	.text       start:0x800E9934 end:0x800E9E94
 	.data       start:0x80421570 end:0x80421598
 
-game/TaruItem_OnGroundDriftTick_25.c:
-	extab       start:0x8000B5C4 end:0x8000B5CC
-	extabindex  start:0x80023DBC end:0x80023DC8
-	.text       start:0x800E9E94 end:0x800EA0E8
-
-game/TaruItem_Tick_HeldAndHoming_25.c:
-	extab       start:0x8000B5CC end:0x8000B5D4
-	extabindex  start:0x80023DC8 end:0x80023DD4
-	.text       start:0x800EA0E8 end:0x800EA958
-
-game/TaruItem_Dispatch_25.c:
-	extab       start:0x8000B5D4 end:0x8000B5DC
-	extabindex  start:0x80023DD4 end:0x80023DE0
-	.text       start:0x800EA958 end:0x800EADB4
+game/TaruItem.c:
+	extab       start:0x8000B5C4 end:0x8000B5DC
+	extabindex  start:0x80023DBC end:0x80023DE0
+	.text       start:0x800E9E94 end:0x800EADB4
 	.data       start:0x80421598 end:0x804215C0
 
 game/EggItem.c:
@@ -3423,43 +3398,17 @@ game/MukadeItem.c:
 	.text       start:0x800EBC00 end:0x800ED010
 	.data       start:0x804215E8 end:0x80421610
 
-game/Dossun_State2_Drop.c:
-	extab       start:0x8000B60C end:0x8000B614
-	extabindex  start:0x80023E28 end:0x80023E34
-	.text       start:0x800ED010 end:0x800ED3C0
-
-game/Dossun_State1And2_HeldOrFly.c:
-	extab       start:0x8000B614 end:0x8000B61C
-	extabindex  start:0x80023E34 end:0x80023E40
-	.text       start:0x800ED3C0 end:0x800EDE8C
-
-game/ItemObject_Tick_Kind3b_Dossun.c:
-	extab       start:0x8000B61C end:0x8000B624
-	extabindex  start:0x80023E40 end:0x80023E4C
-	.text       start:0x800EDE8C end:0x800EE120
+game/ItemObject_Dossun.c:
+	extab       start:0x8000B60C end:0x8000B624
+	extabindex  start:0x80023E28 end:0x80023E4C
+	.text       start:0x800ED010 end:0x800EE120
 	.data       start:0x80421610 end:0x80421638
 
-game/OnchiSpeaker_State2_Active.c:
-	extab       start:0x8000B624 end:0x8000B62C
-	extabindex  start:0x80023E4C end:0x80023E58
-	.text       start:0x800EE120 end:0x800EE620
-
-game/OnchiSpeaker_State2_Flight.c:
-	extab       start:0x8000B62C end:0x8000B634
-	extabindex  start:0x80023E58 end:0x80023E64
-	.text       start:0x800EE620 end:0x800EE8D8
-	.data       start:0x80421638 end:0x80421660
-
-game/OnchiSpeaker_State1_Held.c:
-	extab       start:0x8000B634 end:0x8000B63C
-	extabindex  start:0x80023E64 end:0x80023E70
-	.text       start:0x800EE8D8 end:0x800EEF34
-
-game/ItemObject_Tick_Kind3c_OnchiSpeaker.c:
-	extab       start:0x8000B63C end:0x8000B644
-	extabindex  start:0x80023E70 end:0x80023E7C
-	.text       start:0x800EEF34 end:0x800EF2DC
-	.data       start:0x80421660 end:0x80421688
+game/ItemObject_OnchiSpeaker.c:
+	extab       start:0x8000B624 end:0x8000B644
+	extabindex  start:0x80023E4C end:0x80023E7C
+	.text       start:0x800EE120 end:0x800EF2DC
+	.data       start:0x80421638 end:0x80421688
 
 game/ItemObject_GreenShell.c:
 	extab       start:0x8000B644 end:0x8000B654
@@ -3578,20 +3527,10 @@ game/BombItem_DropAndSpawnExplosionTick.c:
 	extabindex  start:0x80024020 end:0x8002402C
 	.text       start:0x800FBBD4 end:0x800FBD88
 
-game/BombExplosion_UpdateShockwaveVfx.c:
-	extab       start:0x8000B764 end:0x8000B76C
-	extabindex  start:0x8002402C end:0x80024038
-	.text       start:0x800FBD88 end:0x800FC6D8
-
-game/BombExplosion_InitOrDestroy.c:
-	extab       start:0x8000B76C end:0x8000B774
-	extabindex  start:0x80024038 end:0x80024044
-	.text       start:0x800FC6D8 end:0x800FC854
-
-game/BombItem_Tick.c:
-	extab       start:0x8000B774 end:0x8000B77C
-	extabindex  start:0x80024044 end:0x80024050
-	.text       start:0x800FC854 end:0x800FCCAC
+game/BombItem.c:
+	extab       start:0x8000B764 end:0x8000B77C
+	extabindex  start:0x8002402C end:0x80024050
+	.text       start:0x800FBD88 end:0x800FCCAC
 
 game/HandOverItem_HandToHandTick.c:
 	extab       start:0x8000B77C end:0x8000B784
@@ -3614,20 +3553,10 @@ game/StarItem.c:
 	.text       start:0x800FD948 end:0x800FEE8C
 	.data       start:0x80421840 end:0x80421868
 
-game/Boomerang_ReturnAndAcquireTargetTick.c:
-	extab       start:0x8000B7B4 end:0x8000B7BC
-	extabindex  start:0x800240A4 end:0x800240B0
-	.text       start:0x800FEE8C end:0x800FF18C
-
-game/Boomerang_LaunchAndTickStateMachine.c:
-	extab       start:0x8000B7BC end:0x8000B7C4
-	extabindex  start:0x800240B0 end:0x800240BC
-	.text       start:0x800FF18C end:0x800FFBB8
-
-game/BoomerangItem_Tick.c:
-	extab       start:0x8000B7C4 end:0x8000B7CC
-	extabindex  start:0x800240BC end:0x800240C8
-	.text       start:0x800FFBB8 end:0x80100284
+game/BoomerangItem.c:
+	extab       start:0x8000B7B4 end:0x8000B7CC
+	extabindex  start:0x800240A4 end:0x800240C8
+	.text       start:0x800FEE8C end:0x80100284
 	.rodata     start:0x80330398 end:0x803307E7
 
 game/autodata/rodata_80330794.c:
@@ -3660,56 +3589,25 @@ game/Item_KartPart.c:
 game/autodata/data_80421A28.c:
 	.data       start:0x80421A28 end:0x80421AB8
 
-game/Item_WaraiBukuro_ClingToKart.c:
-	extab       start:0x8000B814 end:0x8000B81C
-	extabindex  start:0x80024134 end:0x80024140
-	.text       start:0x801046C4 end:0x80104ED4
+game/Item_WaraiBukuro.c:
+	extab       start:0x8000B814 end:0x8000B834
+	extabindex  start:0x80024134 end:0x80024164
+	.text       start:0x801046C4 end:0x80105CC4
+	.data       start:0x80421AB8 end:0x80421B08
 
-game/Item_WaraiBukuro_SettleOnGround.c:
-	extab       start:0x8000B81C end:0x8000B824
-	extabindex  start:0x80024140 end:0x8002414C
-	.text       start:0x80104ED4 end:0x80105180
-	.data       start:0x80421AB8 end:0x80421AE0
-
-game/Item_WaraiBukuro_HeldThrown.c:
-	extab       start:0x8000B824 end:0x8000B82C
-	extabindex  start:0x8002414C end:0x80024158
-	.text       start:0x80105180 end:0x80105800
-
-game/Item_Tick_WaraiBukuro.c:
-	extab       start:0x8000B82C end:0x8000B834
-	extabindex  start:0x80024158 end:0x80024164
-	.text       start:0x80105800 end:0x80105CC4
-	.data       start:0x80421AE0 end:0x80421B08
-
-game/Item_FireBall_SpawnHitFlash.c:
-	extab       start:0x8000B834 end:0x8000B83C
-	extabindex  start:0x80024164 end:0x80024170
-	.text       start:0x80105CC4 end:0x80105EB4
-
-game/Item_FireBall_HeldThrown.c:
-	extab       start:0x8000B83C end:0x8000B844
-	extabindex  start:0x80024170 end:0x8002417C
-	.text       start:0x80105EB4 end:0x8010670C
-
-game/Item_Tick_FireBall.c:
-	extab       start:0x8000B844 end:0x8000B84C
-	extabindex  start:0x8002417C end:0x80024188
-	.text       start:0x8010670C end:0x80107040
+game/Item_FireBall.c:
+	extab       start:0x8000B834 end:0x8000B84C
+	extabindex  start:0x80024164 end:0x80024188
+	.text       start:0x80105CC4 end:0x80107040
 	.data       start:0x80421B08 end:0x80421B30
 
 game/autodata/data_80421B30.c:
 	.data       start:0x80421B30 end:0x80421B84
 
-game/fn_80107040.c:
-	extab       start:0x8000B84C end:0x8000B854
-	extabindex  start:0x80024188 end:0x80024194
-	.text       start:0x80107040 end:0x801077C8
-
-game/Item_Tick_RarryX.c:
-	extab       start:0x8000B854 end:0x8000B85C
-	extabindex  start:0x80024194 end:0x800241A0
-	.text       start:0x801077C8 end:0x80107B00
+game/Item_RarryX.c:
+	extab       start:0x8000B84C end:0x8000B85C
+	extabindex  start:0x80024188 end:0x800241A0
+	.text       start:0x80107040 end:0x80107B00
 
 game/Item_Tick_BikuuriBallBurst.c:
 	extab       start:0x8000B85C end:0x8000B864
@@ -3726,21 +3624,11 @@ game/Item_Tick_Explosion.c:
 	extabindex  start:0x800241B8 end:0x800241C4
 	.text       start:0x8010829C end:0x80108484
 
-game/Item_KannsyakuDama_PieceFlight.c:
-	extab       start:0x8000B874 end:0x8000B87C
-	extabindex  start:0x800241C4 end:0x800241D0
-	.text       start:0x80108484 end:0x80108B04
-
-game/Item_KannsyakuDama_PieceTick.c:
-	extab       start:0x8000B87C end:0x8000B884
-	extabindex  start:0x800241D0 end:0x800241DC
-	.text       start:0x80108B04 end:0x80109044
+game/Item_KannsyakuDama.c:
+	extab       start:0x8000B874 end:0x8000B88C
+	extabindex  start:0x800241C4 end:0x800241E8
+	.text       start:0x80108484 end:0x801092B0
 	.data       start:0x80421B84 end:0x80421BAC
-
-game/Item_Tick_KannsyakuDama.c:
-	extab       start:0x8000B884 end:0x8000B88C
-	extabindex  start:0x800241DC end:0x800241E8
-	.text       start:0x80109044 end:0x801092B0
 
 game/Item_PetitMonster.c:
 	extab       start:0x8000B88C end:0x8000B8A4
@@ -3748,37 +3636,16 @@ game/Item_PetitMonster.c:
 	.text       start:0x801092B0 end:0x8010A384
 	.data       start:0x80421BB0 end:0x80421BD8
 
-game/fn_8010A384.c:
-	extab       start:0x8000B8A4 end:0x8000B8AC
-	extabindex  start:0x8002420C end:0x80024218
-	.text       start:0x8010A384 end:0x8010AA54
-
-game/Item_BossGaraga_StickAndFade.c:
-	extab       start:0x8000B8AC end:0x8000B8B4
-	extabindex  start:0x80024218 end:0x80024224
-	.text       start:0x8010AA54 end:0x8010ACF0
-	.data       start:0x80421BD8 end:0x80421C00
-
-game/Item_BossGaraga_HeldThrown.c:
-	extab       start:0x8000B8B4 end:0x8000B8BC
-	extabindex  start:0x80024224 end:0x80024230
-	.text       start:0x8010ACF0 end:0x8010B36C
-
-game/Item_Tick_BossGaraga.c:
-	extab       start:0x8000B8BC end:0x8000B8C4
-	extabindex  start:0x80024230 end:0x8002423C
-	.text       start:0x8010B36C end:0x8010B664
-	.data       start:0x80421C00 end:0x80421C28
+game/Item_BossGaraga.c:
+	extab       start:0x8000B8A4 end:0x8000B8C4
+	extabindex  start:0x8002420C end:0x8002423C
+	.text       start:0x8010A384 end:0x8010B664
+	.data       start:0x80421BD8 end:0x80421C28
 
 game/fn_8010B664.c:
-	extab       start:0x8000B8C4 end:0x8000B8CC
-	extabindex  start:0x8002423C end:0x80024248
-	.text       start:0x8010B664 end:0x8010BA74
-
-game/fn_8010BA74.c:
-	extab       start:0x8000B8CC end:0x8000B8D4
-	extabindex  start:0x80024248 end:0x80024254
-	.text       start:0x8010BA74 end:0x8010BEE0
+	extab       start:0x8000B8C4 end:0x8000B8D4
+	extabindex  start:0x8002423C end:0x80024254
+	.text       start:0x8010B664 end:0x8010BEE0
 	.data       start:0x80421C28 end:0x80421C50
 
 game/Item_Tick_Hou2.c:
@@ -3786,25 +3653,10 @@ game/Item_Tick_Hou2.c:
 	extabindex  start:0x80024254 end:0x80024260
 	.text       start:0x8010BEE0 end:0x8010BF20
 
-game/Item_Kumo_Burst.c:
-	extab       start:0x8000B8DC end:0x8000B8E4
-	extabindex  start:0x80024260 end:0x8002426C
-	.text       start:0x8010BF20 end:0x8010C110
-
-game/Item_Kumo_FollowKart.c:
-	extab       start:0x8000B8E4 end:0x8000B8EC
-	extabindex  start:0x8002426C end:0x80024278
-	.text       start:0x8010C110 end:0x8010CC40
-
-game/Item_Kumo_HeldThrown.c:
-	extab       start:0x8000B8EC end:0x8000B8F4
-	extabindex  start:0x80024278 end:0x80024284
-	.text       start:0x8010CC40 end:0x8010D270
-
-game/Item_Tick_Kumo.c:
-	extab       start:0x8000B8F4 end:0x8000B8FC
-	extabindex  start:0x80024284 end:0x80024290
-	.text       start:0x8010D270 end:0x8010DA90
+game/Item_Kumo.c:
+	extab       start:0x8000B8DC end:0x8000B8FC
+	extabindex  start:0x80024260 end:0x80024290
+	.text       start:0x8010BF20 end:0x8010DA90
 	.data       start:0x80421C50 end:0x80421C78
 
 game/Item_ItemFuuinMisile.c:
@@ -3841,15 +3693,10 @@ game/Item_PrincessBird.c:
 	.text       start:0x80111124 end:0x80111D8C
 	.data       start:0x80421D18 end:0x80421D40
 
-game/Item_BikuuriBall_HeldThrown.c:
-	extab       start:0x8000B964 end:0x8000B96C
-	extabindex  start:0x8002432C end:0x80024338
-	.text       start:0x80111D8C end:0x801122AC
-
-game/Item_Tick_BikuuriBall.c:
-	extab       start:0x8000B96C end:0x8000B974
-	extabindex  start:0x80024338 end:0x80024344
-	.text       start:0x801122AC end:0x80112738
+game/Item_BikuuriBall.c:
+	extab       start:0x8000B964 end:0x8000B974
+	extabindex  start:0x8002432C end:0x80024344
+	.text       start:0x80111D8C end:0x80112738
 	.data       start:0x80421D40 end:0x80421D64
 
 game/Item_Tick_Bero.c:
@@ -3871,40 +3718,15 @@ game/Item_SuperStar.c:
 	extabindex  start:0x8002435C end:0x80024374
 	.text       start:0x80112BE4 end:0x80113114
 
-game/Item_HigeMissile_Homing.c:
-	extab       start:0x8000B994 end:0x8000B99C
-	extabindex  start:0x80024374 end:0x80024380
-	.text       start:0x80113114 end:0x80113500
+game/Item_HigeMissile.c:
+	extab       start:0x8000B994 end:0x8000B9AC
+	extabindex  start:0x80024374 end:0x80024398
+	.text       start:0x80113114 end:0x80113F30
 
-game/Item_HigeMissile_Launch.c:
-	extab       start:0x8000B99C end:0x8000B9A4
-	extabindex  start:0x80024380 end:0x8002438C
-	.text       start:0x80113500 end:0x80113728
-
-game/Item_Tick_HigeMissile.c:
-	extab       start:0x8000B9A4 end:0x8000B9AC
-	extabindex  start:0x8002438C end:0x80024398
-	.text       start:0x80113728 end:0x80113F30
-
-game/Item_PumpShot_Homing.c:
-	extab       start:0x8000B9AC end:0x8000B9B4
-	extabindex  start:0x80024398 end:0x800243A4
-	.text       start:0x80113F30 end:0x80114400
-
-game/Item_Tick_PumpShot.c:
-	extab       start:0x8000B9B4 end:0x8000B9BC
-	extabindex  start:0x800243A4 end:0x800243B0
-	.text       start:0x80114400 end:0x80114990
-
-game/Item_Pump_MountedAimFire.c:
-	extab       start:0x8000B9BC end:0x8000B9C4
-	extabindex  start:0x800243B0 end:0x800243BC
-	.text       start:0x80114990 end:0x80115118
-
-game/Item_Pump_Held.c:
-	extab       start:0x8000B9C4 end:0x8000B9CC
-	extabindex  start:0x800243BC end:0x800243C8
-	.text       start:0x80115118 end:0x801152B0
+game/Item_PumpShot.c:
+	extab       start:0x8000B9AC end:0x8000B9CC
+	extabindex  start:0x80024398 end:0x800243C8
+	.text       start:0x80113F30 end:0x801152B0
 
 game/Item_Tick_Pump.c:
 	extab       start:0x8000B9CC end:0x8000B9D4
@@ -3915,88 +3737,37 @@ game/Item_Tick_Pump.c:
 game/autodata/data_80421F20.c:
 	.data       start:0x80421F20 end:0x80421FC0
 
-game/Item_UsaMimi_DropAndFade.c:
-	extab       start:0x8000B9D4 end:0x8000B9DC
-	extabindex  start:0x800243D4 end:0x800243E0
-	.text       start:0x80115474 end:0x8011562C
-
-game/Item_UsaMimi_HitRebound.c:
-	extab       start:0x8000B9DC end:0x8000B9E4
-	extabindex  start:0x800243E0 end:0x800243EC
-	.text       start:0x8011562C end:0x80115894
-
-game/Item_UsaMimi_Homing.c:
-	extab       start:0x8000B9E4 end:0x8000B9EC
-	extabindex  start:0x800243EC end:0x800243F8
-	.text       start:0x80115894 end:0x80115D88
-
-game/Item_Tick_UsaMimi.c:
-	extab       start:0x8000B9EC end:0x8000B9F4
-	extabindex  start:0x800243F8 end:0x80024404
-	.text       start:0x80115D88 end:0x80116120
+game/Item_UsaMimi.c:
+	extab       start:0x8000B9D4 end:0x8000B9F4
+	extabindex  start:0x800243D4 end:0x80024404
+	.text       start:0x80115474 end:0x80116120
 	.data       start:0x80421FC0 end:0x80421FE0
 
-game/Item_GunyaGummi_SquashOnLanding.c:
-	extab       start:0x8000B9F4 end:0x8000B9FC
-	extabindex  start:0x80024404 end:0x80024410
-	.text       start:0x80116120 end:0x801163C8
-
-game/Item_GunyaGummi_ReboundOffKart.c:
-	extab       start:0x8000B9FC end:0x8000BA04
-	extabindex  start:0x80024410 end:0x8002441C
-	.text       start:0x801163C8 end:0x80116640
-
-game/Item_GunyaGummi_BounceInPlace.c:
-	extab       start:0x8000BA04 end:0x8000BA0C
-	extabindex  start:0x8002441C end:0x80024428
-	.text       start:0x80116640 end:0x80116960
-
-game/Item_GunyaGummi_Thrown.c:
-	extab       start:0x8000BA0C end:0x8000BA14
-	extabindex  start:0x80024428 end:0x80024434
-	.text       start:0x80116960 end:0x80116DD0
-
-game/Item_GunyaGummi_Held.c:
-	extab       start:0x8000BA14 end:0x8000BA1C
-	extabindex  start:0x80024434 end:0x80024440
-	.text       start:0x80116DD0 end:0x80117020
-	.data       start:0x80421FE0 end:0x8042209C
-
-game/Item_Tick_GunyaGummi.c:
-	extab       start:0x8000BA1C end:0x8000BA24
-	extabindex  start:0x80024440 end:0x8002444C
-	.text       start:0x80117020 end:0x801172D8
-	.data       start:0x8042209C end:0x804220C4
+game/Item_GunyaGummi.c:
+	extab       start:0x8000B9F4 end:0x8000BA24
+	extabindex  start:0x80024404 end:0x8002444C
+	.text       start:0x80116120 end:0x801172D8
+	.data       start:0x80421FE0 end:0x804220C4
 
 game/Item_Tick_EiyoDrink.c:
 	extab       start:0x8000BA24 end:0x8000BA2C
 	extabindex  start:0x8002444C end:0x80024458
 	.text       start:0x801172D8 end:0x80117494
 
-game/Item_NezumiBakudan_CircleOnGround.c:
-	extab       start:0x8000BA2C end:0x8000BA34
-	extabindex  start:0x80024458 end:0x80024464
-	.text       start:0x80117494 end:0x8011791C
-
-game/Item_Tick_NezumiBakudan.c:
-	extab       start:0x8000BA34 end:0x8000BA3C
-	extabindex  start:0x80024464 end:0x80024470
-	.text       start:0x8011791C end:0x80117E08
+game/Item_NezumiBakudan.c:
+	extab       start:0x8000BA2C end:0x8000BA3C
+	extabindex  start:0x80024458 end:0x80024470
+	.text       start:0x80117494 end:0x80117E08
 
 game/Item_NiseMarioCoin.c:
 	extab       start:0x8000BA3C end:0x8000BA54
 	extabindex  start:0x80024470 end:0x80024494
 	.text       start:0x80117E08 end:0x80118858
 
-game/Item_BikuriHako_Fly.c:
-	extab       start:0x8000BA54 end:0x8000BA5C
-	extabindex  start:0x80024494 end:0x800244A0
-	.text       start:0x80118858 end:0x80118C64
-
-game/Item_Tick_BikuriHako.c:
-	extab       start:0x8000BA5C end:0x8000BA64
-	extabindex  start:0x800244A0 end:0x800244AC
-	.text       start:0x80118C64 end:0x80119234
+game/Item_BikuriHako.c:
+	extab       start:0x8000BA54 end:0x8000BA64
+	extabindex  start:0x80024494 end:0x800244AC
+	.text       start:0x80118858 end:0x80119234
 
 game/Item_Tick_Magnet.c:
 	extab       start:0x8000BA64 end:0x8000BA6C
@@ -4009,36 +3780,16 @@ game/Item_Tick_BananaTrain.c:
 	.text       start:0x801193F4 end:0x80119F80
 	.data       start:0x804220C8 end:0x80422188
 
-game/Item_OjamaFrame_OrbitKart.c:
-	extab       start:0x8000BA84 end:0x8000BA8C
-	extabindex  start:0x800244DC end:0x800244E8
-	.text       start:0x80119F80 end:0x8011A184
-
-game/Item_OjamaFrame_Homing.c:
-	extab       start:0x8000BA8C end:0x8000BA94
-	extabindex  start:0x800244E8 end:0x800244F4
-	.text       start:0x8011A184 end:0x8011A684
-
-game/Item_Tick_OjamaFrame.c:
-	extab       start:0x8000BA94 end:0x8000BA9C
-	extabindex  start:0x800244F4 end:0x80024500
-	.text       start:0x8011A684 end:0x8011AD98
+game/Item_OjamaFrame.c:
+	extab       start:0x8000BA84 end:0x8000BA9C
+	extabindex  start:0x800244DC end:0x80024500
+	.text       start:0x80119F80 end:0x8011AD98
 	.data       start:0x80422188 end:0x804221A8
 
-game/Item_Kamen_StickToKart.c:
-	extab       start:0x8000BA9C end:0x8000BAA4
-	extabindex  start:0x80024500 end:0x8002450C
-	.text       start:0x8011AD98 end:0x8011B244
-
-game/Item_Kamen_Homing.c:
-	extab       start:0x8000BAA4 end:0x8000BAAC
-	extabindex  start:0x8002450C end:0x80024518
-	.text       start:0x8011B244 end:0x8011B748
-
-game/Item_Tick_Kamen.c:
-	extab       start:0x8000BAAC end:0x8000BAB4
-	extabindex  start:0x80024518 end:0x80024524
-	.text       start:0x8011B748 end:0x8011BE4C
+game/Item_Kamen.c:
+	extab       start:0x8000BA9C end:0x8000BAB4
+	extabindex  start:0x80024500 end:0x80024524
+	.text       start:0x8011AD98 end:0x8011BE4C
 	.data       start:0x804221A8 end:0x804221C8
 
 game/Item_Tick_MameDrink.c:
@@ -4046,20 +3797,10 @@ game/Item_Tick_MameDrink.c:
 	extabindex  start:0x80024524 end:0x80024530
 	.text       start:0x8011BE4C end:0x8011C008
 
-game/Item_TibikkoGusuri_HitRebound.c:
-	extab       start:0x8000BABC end:0x8000BAC4
-	extabindex  start:0x80024530 end:0x8002453C
-	.text       start:0x8011C008 end:0x8011C20C
-
-game/Item_TibikkoGusuri_Homing.c:
-	extab       start:0x8000BAC4 end:0x8000BACC
-	extabindex  start:0x8002453C end:0x80024548
-	.text       start:0x8011C20C end:0x8011C5DC
-
-game/Item_Tick_TibikkoGusuri.c:
-	extab       start:0x8000BACC end:0x8000BAD4
-	extabindex  start:0x80024548 end:0x80024554
-	.text       start:0x8011C5DC end:0x8011CC34
+game/Item_TibikkoGusuri.c:
+	extab       start:0x8000BABC end:0x8000BAD4
+	extabindex  start:0x80024530 end:0x80024554
+	.text       start:0x8011C008 end:0x8011CC34
 
 game/Item_Unibo.c:
 	extab       start:0x8000BAD4 end:0x8000BAE4
