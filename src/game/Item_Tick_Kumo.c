@@ -3,7 +3,7 @@
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_8010CC40(ItemObject *self, CloudItemWork *sub);
+extern void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub);
 extern void fn_8010C110(ItemObject *self, CloudItemWork *sub);
 extern void fn_8010BF20(ItemObject *self, CloudItemWork *sub);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
@@ -107,7 +107,7 @@ void Item_Tick_Kumo(ItemObject *self)
         self->state = 1;
         self->step = 0;
     case 1:
-        fn_8010CC40(self, sub);
+        Item_Kumo_HeldThrown(self, sub);
         break;
     case 2:
         switch (self->mode) {

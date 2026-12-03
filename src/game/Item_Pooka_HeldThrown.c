@@ -1,19 +1,22 @@
 #include "game/types/ItemObject.h"
-#include "game/types/CloudItemWork.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, void *pos);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
-extern void Item_AccelClampVelocity(ItemObject *self, float speedCap, float range);
-extern float BuildOrientationFromYaw(float yaw);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
+extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
+extern void fn_801B129C(void *pos);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
+extern void SpriteSlot_SetScale(void *slot, float scale);
+extern void GetSpawnPosition(void *out, float x, float y, float z);
+extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
@@ -22,6 +25,7 @@ extern void fn_801B1660(void *kart, void *target);
 extern void fn_801B158C(void *kart, void *target);
 extern void fn_801B14B8(void *kart, void *target);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
+extern float Vec3_ToYaw(void *v);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
@@ -29,23 +33,13 @@ extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *n, int a, int b);
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 
-extern void fn_801B129C(void *pos);
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
-extern float Vec3_ToYaw(void *v);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
-extern void SpriteSlot_SetScale(void *slot, float scale);
-extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int g_ccClass;
 
-void fn_8010CC40(ItemObject *self, CloudItemWork *sub)
+void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec g;
     Vec apPos;
     Vec apVel;
-    float range;
-    float speedCap;
     int hit;
 
     switch (self->step) {
@@ -55,14 +49,14 @@ void fn_8010CC40(ItemObject *self, CloudItemWork *sub)
     case 1:
         switch (self->subStep) {
         case 0:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
+            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             self->sprite.animated = 1;
             self->sprite.alpha = 0.0f;
             self->subStep++;
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(0.5f, -0.26179934f, 1.7f, self, 1);
+            GabyouItem_BuildLocalTransformFromHandJoint(2.0f, 2.8797927f, 1.2f, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                 self->sprite.animated = 0;
             } else {
@@ -73,7 +67,7 @@ void fn_8010CC40(ItemObject *self, CloudItemWork *sub)
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->offset);
+                Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
                 self->step++;
                 self->subStep = 0;
                 break;
@@ -84,7 +78,7 @@ void fn_8010CC40(ItemObject *self, CloudItemWork *sub)
                 self->step = 0;
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&sub->offset, KartDriver_GetJointByIdx(sub->driver, 0xC));
+                Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));
                 break;
             }
             break;
@@ -98,10 +92,11 @@ void fn_8010CC40(ItemObject *self, CloudItemWork *sub)
             self->hitState = 1;
             self->sprite.castShadow = 1;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            SpriteSlot_SetScale(&self->sprite, 2.0f);
             g = self->position;
-            ItemObject_GetGroundTypeAt(&g, &sub->u14.grow, 0);
-            sub->u14.grow = self->position.y - sub->u14.grow;
+            ItemObject_GetGroundTypeAt(&g, &sub->u18.f, 0);
+            sub->u18.f = self->position.y - sub->u18.f;
+            sub->u1C.scaleRatio = self->scale / sub->u14.f;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
             self->subStep++;
@@ -113,14 +108,17 @@ void fn_8010CC40(ItemObject *self, CloudItemWork *sub)
             }
             break;
         case 2:
-            range = (g_ccClass == 0) ? 1.0f : 2.0f;
-            speedCap = (g_ccClass == 0) ? 17.0f : 22.0f;
-            Item_AccelClampVelocity(self, speedCap, range);
+            Item_AccelClampVelocity(self, g_ccClass == 0 ? 12.0f : 17.0f,
+                                    g_ccClass == 0 ? 1.0f : 2.0f);
             fn_801B129C(&self->position);
+            sub->u14.f += 0.3f;
+            if (5.0f < sub->u14.f) {
+                sub->u14.f = 5.0f;
+            }
             break;
         }
-        Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-        Item_DecayVelocityScalar(self, 3.0f);
+        sub->u1C.scaleRatio = 0.9f * sub->u1C.scaleRatio + 0.1f;
+        self->scale = sub->u1C.scaleRatio * sub->u14.f;
         hit = ItemCollision_Check(self);
         switch (hit) {
         case 1:
@@ -134,20 +132,18 @@ void fn_8010CC40(ItemObject *self, CloudItemWork *sub)
             if (hit == 4) {
                 fn_801B14B8(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            if (hit == 1) {
-                ItemHit_Dispatch(self, 0, 0, 0);
-            }
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             if (hit == 1) {
+                sub->u00.directHit = 1;
+            } else {
+                sub->u00.directHit = 0;
+            }
+            if (hit != 4) {
                 self->state = 2;
                 self->step = 0;
                 self->mode = 0;
-            } else if (hit == 2) {
-                self->state = 2;
-                self->step = 0;
-                self->mode = 1;
             } else {
                 self->state = 2;
                 self->step = 0;
@@ -156,7 +152,6 @@ void fn_8010CC40(ItemObject *self, CloudItemWork *sub)
             return;
         case 3:
             fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
-            sub->approach = 0;
             apVel = self->velocity;
             apPos = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);
@@ -195,7 +190,7 @@ void fn_8010CC40(ItemObject *self, CloudItemWork *sub)
             self->mode = 7;
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.grow) &&
+        if (!Item_AdvanceProjectileSimple(2.0f * self->scale + 7.0f, 1.0f, self, &sub->u18.f) &&
             self->subStep == 2) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
