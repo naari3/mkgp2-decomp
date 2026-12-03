@@ -72,7 +72,7 @@ struct clDNBress : clMapEffectParts {
     SpawnFn spawn;
     UpdFn upd;
 
-    clDNBress();
+    clDNBress(HSD_JObj *);
     virtual ~clDNBress();
     virtual void Update();
     virtual void Draw();
@@ -287,7 +287,7 @@ float DNBress_nm3_data_804EDF80[2][3] = {
 };
 }
 
-clDNBress::clDNBress() {
+clDNBress::clDNBress(HSD_JObj *) {
     type = 0;
     xc = 0;
     anim = 0;

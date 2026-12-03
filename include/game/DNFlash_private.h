@@ -63,7 +63,7 @@ public:
     FlashPart parts[20];
     FlashPart *free[2];
 
-    clDNFlash();
+    clDNFlash(HSD_JObj *);
     virtual ~clDNFlash();
     virtual void Update();
     virtual void Draw();
