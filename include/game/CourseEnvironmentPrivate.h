@@ -1,6 +1,7 @@
 #ifndef GAME_COURSE_ENVIRONMENT_PRIVATE_H
 #define GAME_COURSE_ENVIRONMENT_PRIVATE_H
 #include "game/types/clModelMgr.h"
+#include "game/types/ShadowCaster.h"
 #include "game/types/ZoneVisibility.h"
 struct clNormal3D;
 #include "game/types/SwitchList.h"
@@ -54,8 +55,8 @@ struct CourseEnvironmentView {
     void *archive;
     CourseZone *zones;
     CourseZoneSlot slots[32];
-    void *renderers[8];
-    void *secondaryRenderer;
+    Caster *renderers[8];
+    Caster *secondaryRenderer;
     ZoneVisibility *zoneVisibility;
     clModelMgr *effects;
     CourseSubsystem *subsystem;
@@ -69,6 +70,5 @@ struct CourseEnvironmentView {
 struct CEArchive { char data[0x18]; CEArchive(const char *); };
 struct CEZoneManager { char data[0x180]; CEZoneManager(); };
 struct CECollision { char pad[8]; void *collisionData; CECollision(const char *); };
-struct CERenderer { char data[0x48]; CERenderer(void *, int); };
 
 #endif

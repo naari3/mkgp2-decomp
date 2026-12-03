@@ -769,8 +769,6 @@
     "__ct__12HomingMarkerFP6Driver": "HomingMarker_ctor"
   },
   "src/game/ShadowCaster.cpp": {
-    "__ct__6CasterFP4JObjUc": "fn_80174C8C",
-    "__dt__9ShadowSetFv": "__dt__4BBoxFv",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -7151,7 +7149,6 @@
     "__ct__13CEZoneManagerFv": "fn_802407C8",
     "__ct__11CECollisionFPCc": "CollisionFile_Load",
     "__ct__10clModelMgrFPv": "clModelMgr_Ctor",
-    "__ct__10CERendererFPvi": "fn_80174C8C",
     "__RTTI__11clMapEffect": "data_803F60B4_data_806CEDF0",
     "@767": "@eti_800200CC"
   },
