@@ -40,9 +40,8 @@ struct DrawEffect {
     /* 0x0D4 */ unsigned char pad_0D4[0x8];
     /* 0x0DC */ union {
         unsigned char *child;   /* first effect this one spawned */
-        DrawEffect *children[2];
+        DrawEffect *children[16];  /* effects this one spawned */
     };
-    /* 0x0E4 */ unsigned char pad_0E4[0x38];
     /* 0x11C */ struct KartDriver *driver;  /* kart the effect belongs to */
     /* 0x120 */ Vec offset;   /* from the kart or the origin; also a velocity */
     /* 0x12C */ Vec origin;

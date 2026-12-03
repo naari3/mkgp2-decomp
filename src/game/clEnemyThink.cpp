@@ -132,7 +132,7 @@ public:
     float matrix[12];                     /* 0x48 */
     void *path;                           /* 0x78 */
     int pathId, kartId, characterId, arg7;
-    float f8c, f90;                       /* 0x8C: target speeds */
+    float maxSpeed, minSpeed;             /* 0x8C: target speeds (straight, sharpest corner) */
     unsigned char flag94;                 /* 0x94: set when an item box hits */
     int restoreTimer;                     /* 0x98 */
     int restoreItem;                      /* 0x9C */
@@ -404,8 +404,8 @@ clEnemyThink::clEnemyThink(void *owner, int id, int character, int arg)
     kartId = id;
     characterId = character % 10;
     arg7 = arg;
-    f8c = 0.0f;
-    f90 = 0.0f;
+    maxSpeed = 0.0f;
+    minSpeed = 0.0f;
     flag94 = 0;
     restoreTimer = 0; restoreItem = 0; cooldown = 0; timer22 = 0; timer52 = 0; speedTimer = 0;
     fa4 = 1.0f;
@@ -576,8 +576,8 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     float steeringScale=SteerMgr_GetScale(self->steering.p);
     float auxScale=DriveBehavior_GetSpeedFactor(aux);
     float scale=auxScale*steeringScale;
-    if(scale<lbl_806DA390) PhysicsState_SetSpeedImmediate(self->run.p,self->f90*scale,self->f8c*scale);
-    else PhysicsState_AccelInterpolate(self->run.p,self->f90*scale,self->f8c*scale);
+    if(scale<lbl_806DA390) PhysicsState_SetSpeedImmediate(self->run.p,self->minSpeed*scale,self->maxSpeed*scale);
+    else PhysicsState_AccelInterpolate(self->run.p,self->minSpeed*scale,self->maxSpeed*scale);
     void *physics=self->run.p;
     PhysicsState_SetField90(physics,DriveBehavior_GetSpeedScale(self->aux.p));
     physics=self->run.p;
@@ -791,9 +791,9 @@ void AI_SetAvoidance(clEnemyThink *self, int v) {
     }
 }
 
-void KartController_SetTargetSpeed(clEnemyThink *self, float a, float b) {
-    self->f8c = b;
-    self->f90 = a;
+void KartController_SetTargetSpeed(clEnemyThink *self, float min, float max) {
+    self->maxSpeed = max;
+    self->minSpeed = min;
 }
 
 void AI_SetItemBoxHit(clEnemyThink *self, unsigned char v) {

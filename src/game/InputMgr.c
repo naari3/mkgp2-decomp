@@ -8,11 +8,7 @@ void *operator new(size_t);
 void operator delete(void *);
 extern "C" void JvsInput_ResetCalibration(void);
 extern "C" void InputMgr_TeardownStub(void);
-struct clInputJAMMA {
-    clInputJAMMA(int);
-    virtual ~clInputJAMMA();
-    char payload[0x24];
-};
+#include "game/types/clInputJAMMA.h"
 struct InputManager {
     clInputJAMMA *input;
     InputManager() { JvsInput_ResetCalibration(); input = new clInputJAMMA(0); }
