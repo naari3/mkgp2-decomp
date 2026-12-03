@@ -270,7 +270,7 @@ clCGameDemoKP::~clCGameDemoKP() {
     delete normal;
     delete extra;
     delete effect;
-    VisualEffectHolder_Dtor(tornado, 1);
+    delete tornado;
     KartDriver_Dtor(driver, 1);
     delete vfx;
     ItemObjectManager_Reset();

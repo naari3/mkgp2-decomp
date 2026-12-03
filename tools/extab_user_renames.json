@@ -3744,6 +3744,7 @@
     "__RTTI__13clFlowProcess": "clFlowProcess_RTTI_806D0348"
   },
   "src/game/clCGameDemoDN.cpp": {
+    "__dt__11DemoTornadoFv": "VisualEffectHolder_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -3776,6 +3777,7 @@
     "@426": "@eti_80029EF4"
   },
   "src/game/clCGameDemoYI.cpp": {
+    "__dt__11DemoTornadoFv": "VisualEffectHolder_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -4183,6 +4185,7 @@
     "__nw__FUl": "Alloc"
   },
   "src/game/ChallengeDemoShell.cpp": {
+    "__dt__11DemoTornadoFv": "VisualEffectHolder_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -4200,6 +4203,7 @@
     "#align4": ".rodata"
   },
   "src/game/ChallengeDemoObj.cpp": {
+    "__dt__11DemoTornadoFv": "VisualEffectHolder_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -4236,6 +4240,7 @@
     "@182": "extern:lbl_806D6FC4"
   },
   "src/game/ChallengeDemoTornado.cpp": {
+    "__dt__11DemoTornadoFv": "VisualEffectHolder_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@152": "@etb_8000C268",
     "@153": "@eti_8002495C",
@@ -4261,6 +4266,7 @@
     "@111": "sdata_806CF1C0_data_8048E2B4"
   },
   "src/game/ChallengeDemoUra.cpp": {
+    "__dt__11DemoTornadoFv": "VisualEffectHolder_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -4760,6 +4766,7 @@
     "extabindex_SuikaBallObj_UpdatePhysics": "@eti_80024878"
   },
   "src/game/clCGameDemoKP.cpp": {
+    "__dt__11DemoTornadoFv": "VisualEffectHolder_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -9400,6 +9407,7 @@
     "@374": "@eti_8002288C"
   },
   "src/game/clCGameDemoWC/Dtor.cpp": {
+    "__dt__11DemoTornadoFv": "VisualEffectHolder_Dtor",
     "Ready__8clCameraFv": "CObj_RenderPass_Execute",
     "Render__8clCameraFv": "CObj_GlobalProjPushFrame",
     "__ct__14DemoDriverBaseFiiPA4_fiii": "KartDriver_New_Full",

@@ -103,7 +103,7 @@ clCGameDemoRB::~clCGameDemoRB() {
     delete scene;
     delete normal;
     delete obj;
-    VisualEffectHolder_Dtor(tornado, 1);
+    delete tornado;
     KartDriver_Dtor(driver, 1);
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();

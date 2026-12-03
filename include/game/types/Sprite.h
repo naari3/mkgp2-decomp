@@ -7,7 +7,7 @@
  * the destructor is Sprite_Destroy. Same layout as SpriteAnim in the C
  * sprite code (c[0..5] = x, y, scaleX, scaleY, rot, alpha). */
 struct Sprite {
-    /* 0x00 */ int field0;
+    /* 0x00 */ int pad0;
     /* 0x04 */ int layer;
     /* 0x08 */ float time;
     /* 0x0C */ float x;

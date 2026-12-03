@@ -72,6 +72,7 @@ struct SuikaSlot {
 #include "game/types/clJobRunner.h"
 #include "game/types/clCGame.h"
 struct clCamera; struct clShadow;
+struct clCGameMRCoin;
 struct clCGameMR : clCGame {
     virtual int Update();
     virtual void Draw();
@@ -94,7 +95,7 @@ struct clCGameMR : clCGame {
     float speedScale;
     Vec3 prevPos;
     SuikaSlot *slots;
-    Deletable *m60;
+    clCGameMRCoin *m60;
     GateList *bufs;
     int coins;
     clCGameMR();
@@ -1017,7 +1018,7 @@ clCGameMR::clCGameMR() {
             s->jb[j] = ResolveJointByName(s->b, s_jointSets[i].joints[j * 2 + 1]);
         }
     }
-    m60 = (Deletable *)new clCGameMRCoin("mario_coin.dat", "k_kira13.dat");
+    m60 = new clCGameMRCoin("mario_coin.dat", "k_kira13.dat");
     bufs = (GateList *)new GoalLineSet(SuikaBall_Render_rodata_803579F4);
     coins = 0;
     if (g_weatherSystem == 0) {
@@ -1216,7 +1217,7 @@ int clCGameMR::Update()
         clNormal3D_Exec(slot->objA);
         clNormal3D_Exec(slot->objB);
     }
-    self->m60->Begin();
+    self->m60->Update();
     CObj_LoadProjMatrix(self->scene, &SuikaBall_Update_bss_80677C70);
     CObj_ApplyScissor(self->scene, &SuikaBall_Update_bss_80677C7C);
     ItemObjectManager_Update();
@@ -1301,7 +1302,7 @@ void clCGameMR::Draw()
         if (IsCardValid()) {
             DrawCardWalls();
         }
-        self->m60->End();
+        self->m60->Draw();
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
         Subsystem36c_DispatchPass4_Timed(self->environment);

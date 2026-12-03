@@ -819,3 +819,20 @@ trees take about 10 GB with `--keep`.
   DrawEffectKartFx.c, DrawEffectItemFx.c, DrawEffectCallbacks.c; the pieces
   between them are still separate.
 
+- Hand-called destructors (2026-12-03, lane 1): `Object_DtorWithGXSync(m, 1)`
+  and other `X_Dtor(p, 1)` calls on a typed C++ member become `delete m` /
+  `if (m) delete m;` byte-identically, once the unit's json has
+  `"__dt__10clNormal3DFv": "Object_DtorWithGXSync"` (or the class's own key).
+  Type the member first: `delete` on a `void *` compiles silently, frees
+  without calling the destructor and breaks the DOL. Keep the explicit call
+  where the call site adds a null check the target lacks (clGameBattle).
+- A class shared by a factory (mapeffect.cpp, ChallengeDemo_Create.cpp) and
+  its own unit goes in types/clXxx.h with forward-declared pointer types;
+  inline members that use unit-local types move to `inline X::f()` in the
+  unit. A holder template whose out-of-line destructor must stay in another
+  header's `-sym on` .text section cannot be swapped for VHolder.h
+  (TransitionEffectMembers.h), and a unit that must not see
+  clMapEffectParts' inline destructor keeps its local base (clCGameDemoDN).
+- `tools/at_label_remap.py snapshot` before an edit, `apply --write` after,
+  when the DOL breaks only through @N renumbering; snapshot from a build of
+  the unedited tree, or keys get dropped.
