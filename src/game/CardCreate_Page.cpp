@@ -2517,7 +2517,7 @@ extern PlayerData g_playerData;
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 unsigned char CardRW_ErrorDisplay(void *, int, int, int);
 int Sci2Card_GetPrintErrorCode();
-unsigned char Sci2Card_GetByteFlag1224();
+unsigned char Sci2Card_IsCardInReader();
 void *Sci2Card_Singleton_Get();
 void Sci2Card_GetResponseStatus(void *, unsigned char *, unsigned char *, unsigned char *);
 unsigned char Sci2Card_IsRetryExhausted(void *);
@@ -2612,7 +2612,7 @@ self->step = 12;
 self->failed = 1;
 }
 }
-if (self->step == 2 && !Sci2Card_GetByteFlag1224()) {
+if (self->step == 2 && !Sci2Card_IsCardInReader()) {
 self->step = 0;
 self->failed = 0;
 }
@@ -2832,7 +2832,7 @@ extern "C"{
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 unsigned char CardRW_ErrorDisplay(void *, int, int, int);
 int Sci2Card_GetPrintErrorCode();
-unsigned char Sci2Card_GetByteFlag1224();
+unsigned char Sci2Card_IsCardInReader();
 void *Sci2Card_Singleton_Get();
 void Sci2Card_GetResponseStatus(void *, unsigned char *, unsigned char *, unsigned char *);
 unsigned char Sci2Card_IsRetryExhausted(void *);
@@ -2927,7 +2927,7 @@ self->step = 6;
 self->failed = 1;
 }
 }
-if (self->step == 2 && !Sci2Card_GetByteFlag1224()) {
+if (self->step == 2 && !Sci2Card_IsCardInReader()) {
 self->step = 0;
 self->failed = 0;
 }
@@ -2993,7 +2993,7 @@ extern "C"{
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 unsigned char CardRW_ErrorDisplay(void *, int, int, int);
 int Sci2Card_GetPrintErrorCode();
-unsigned char Sci2Card_GetByteFlag1224();
+unsigned char Sci2Card_IsCardInReader();
 void *Sci2Card_Singleton_Get();
 void Sci2Card_GetResponseStatus(void *, unsigned char *, unsigned char *, unsigned char *);
 unsigned char Sci2Card_IsRetryExhausted(void *);
@@ -3082,7 +3082,7 @@ self->step = 6;
 self->failed = 1;
 }
 }
-if (self->step == 2 && !Sci2Card_GetByteFlag1224()) {
+if (self->step == 2 && !Sci2Card_IsCardInReader()) {
 self->step = 0;
 self->failed = 0;
 }
@@ -3168,7 +3168,7 @@ unsigned char Sci2Card_IsStatus2Five(void *card);
 unsigned char Sci2Card_IsStatus2A(void *card);
 unsigned char Sci2Card_IsStatus3Five(void *card);
 int Sci2Card_GetPrintErrorCode(void);
-unsigned char Sci2Card_GetByteFlag1224(void);
+unsigned char Sci2Card_IsCardInReader(void);
 void Sci2Card_GetResponseStatus(void *card, unsigned char *a, unsigned char *b, unsigned char *c);
 unsigned char CardRW_ErrorDisplay(void *, int, int, int);
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
@@ -3298,7 +3298,7 @@ self->step = 0x10;
 self->failed = 1;
 }
 }
-if (self->step == 2 && !Sci2Card_GetByteFlag1224()) {
+if (self->step == 2 && !Sci2Card_IsCardInReader()) {
 self->step = 0;
 self->failed = 0;
 }
@@ -3436,7 +3436,7 @@ unsigned char Sci2Card_IsStatus2Five(void *card);
 unsigned char Sci2Card_IsStatus2A(void *card);
 unsigned char Sci2Card_IsStatus3Five(void *card);
 int Sci2Card_GetPrintErrorCode(void);
-unsigned char Sci2Card_GetByteFlag1224(void);
+unsigned char Sci2Card_IsCardInReader(void);
 void Sci2Card_GetResponseStatus(void *card, unsigned char *a, unsigned char *b, unsigned char *c);
 unsigned char CardRW_ErrorDisplay(void *, int, int, int);
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
@@ -3564,7 +3564,7 @@ if (self->tick () == 1) {
 if (g_cardCheckSteps[self->step ].checkError) {
 self->error = Sci2Card_GetPrintErrorCode();
 }
-if (self->step == 2 && !Sci2Card_GetByteFlag1224()) {
+if (self->step == 2 && !Sci2Card_IsCardInReader()) {
 self->step = 0;
 }
 self->step ++;
@@ -4185,7 +4185,7 @@ unsigned char CardPrintJob_TickFontTransfer(void);
 int Sci2Card_GetPrintErrorCode(void);
 unsigned char Sci2Card_BeginSpace(void);
 unsigned char Sci2Card_WaitPingStatus(void);
-unsigned char Sci2Card_GetByteFlag1224(void);
+unsigned char Sci2Card_IsCardInReader(void);
 unsigned char CardRW_ErrorDisplay(void *, int, int, int);
 void UI_PageDispatcher_p23(TestPage *, int, int);
 int CardRW_TestTopMenu_Page(TestPage *self, int phase, int arg)
@@ -4227,7 +4227,7 @@ if (Sci2Card_GetPrintErrorCode() != 1) {
 self->state = -2;
 return 1;
 }
-if (!Sci2Card_GetByteFlag1224()) self->state = -2;
+if (!Sci2Card_IsCardInReader()) self->state = -2;
 else {
 self->state = 5;
 self->tick = (*(CardRWStep (*)[])&g_cardRwTopSteps)[self->state].run;

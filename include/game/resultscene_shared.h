@@ -558,7 +558,7 @@ extern void TexMgr_SetAlign(void *text, int mode);
 }
 
 extern "C" {
-extern unsigned char fn_80169DF0(void);
+extern unsigned char Card_IsCardInReader(void);
 extern void InitRumbleController(int on);
 extern void PreloadResource(int id);
 extern const float lbl_806D8828, lbl_806D8858, lbl_806D885C;

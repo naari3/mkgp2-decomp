@@ -176,7 +176,7 @@ void NamCam_Init();
 unsigned char GetVBlankFlag();
 unsigned char VBlankValue_Get();
 void SetSyncTarget(int);
-unsigned char Sci2Card_GetByteFlag1224();
+unsigned char Sci2Card_IsCardInReader();
 void TexMgr_SetTextureW(TextManager *, const void *, ...);
 void TexMgr_SetScale(TextManager *, float, float);
 extern PlayerData g_playerData;

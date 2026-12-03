@@ -68,7 +68,7 @@ void StrPcb_DrainInputBuffer(void *);
 unsigned char Sci2Card_IsStatusOkNonTerm(void *);
 int Sci2Card_ClassifyStatusToCode();
 int Sci2Card_GetPrintErrorCode();
-unsigned char Sci2Card_GetByteFlag1224();
+unsigned char Sci2Card_IsCardInReader();
 unsigned char Sci2Card_BeginSpace();
 unsigned char Sci2Card_WaitPingStatus();
 void Sci2Card_SendCmdRetry(void *, int);

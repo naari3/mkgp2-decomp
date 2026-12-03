@@ -21,7 +21,7 @@ unsigned char card_rw_state_machine_short(void);
 unsigned char Sci2Card_EjectAndFinalize_Step(void);
 int Sci2Card_GetPrintErrorCode(void);
 int Sci2Card_GetUnpackStatusCode(void);
-unsigned char Sci2Card_GetByteFlag1224(void);
+unsigned char Sci2Card_IsCardInReader(void);
 void card_eject_init(void);
 void CardSession_OnServiceTriggerAbort(void);
 
@@ -50,13 +50,13 @@ void CardSession_Step(void) {
 }
 
 void CardSession_RequestEject(void) {
-    if (Sci2Card_GetByteFlag1224()) {
+    if (Sci2Card_IsCardInReader()) {
         g_cardSessionEjectRequested = 1;
     }
 }
 
 void CardSession_Start(unsigned char force) {
-    if (Sci2Card_GetByteFlag1224()) {
+    if (Sci2Card_IsCardInReader()) {
         if (force || (Sci2Card_GetUnpackStatusCode() != 5 && g_playerData.cardState == 2)) {
             g_cardSessionActive = 1;
         }

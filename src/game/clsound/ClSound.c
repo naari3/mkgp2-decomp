@@ -906,12 +906,12 @@ void ClSound_SetReverb(unsigned char v) {
 
 /* WeatherSystem_PickVariant: forced id -1 consults the card flag and the
  * player data, 0..4 pick clear/cloudy/overcast/rain/thunder. */
-extern unsigned char Sci2Card_GetByteFlag1224(void);
+extern unsigned char Sci2Card_IsCardInReader(void);
 extern PlayerData g_playerData;
 
 unsigned char WeatherSystem_PickVariant(int forcedId) {
     if (forcedId < 0) {
-        if ((Sci2Card_GetByteFlag1224() & 0xFF) == 0) {
+        if ((Sci2Card_IsCardInReader() & 0xFF) == 0) {
             return 0x5F;
         }
         forcedId = g_playerData.volume;

@@ -167,7 +167,7 @@ unsigned char card_eject_state_machine(void);
 void card_eject_init(void);
 unsigned char card_rw_kick_state_machine(void);
 int Sci2Card_GetPrintErrorCode(void);
-unsigned char Sci2Card_GetByteFlag1224(void);
+unsigned char Sci2Card_IsCardInReader(void);
 unsigned char Sci2Card_GetReceiptTestFlag(void);
 int Sci2Card_GetUnpackStatusCode(void);
 }
@@ -1481,7 +1481,7 @@ CardRead::CardRead(unsigned char m)
         skip = 1;
     } else {
         FlowGuide_Open(0x1AD4);
-        if (Sci2Card_GetByteFlag1224() == 1) {
+        if (Sci2Card_IsCardInReader() == 1) {
             card_send_read_cmd_init();
             ChoicePanel_Choose(panel.p, 0, 0);
             state = 2;
@@ -1514,7 +1514,7 @@ extern "C" void CardRead_TickCleaning(CardRead *self) {
             return;
         case 0x69:
         default:
-            if (Sci2Card_GetByteFlag1224() == 1) {
+            if (Sci2Card_IsCardInReader() == 1) {
                 ChoicePanel_Choose(self->panel.p, 0, 0);
                 self->state = 2;
                 FlowPanel_Close(self->msg.p);
@@ -1529,7 +1529,7 @@ extern "C" void CardRead_TickCleaning(CardRead *self) {
     int dir = in->dir;
     /* fakematch: the (unsigned char) cast forces the extrwi truncation. Natural code: bool press = in->held == 1; */
     bool press = (unsigned char)(in->held == 1);
-    if (Sci2Card_GetByteFlag1224() == 1) {
+    if (Sci2Card_IsCardInReader() == 1) {
         dir = 0;
         press = 0;
         ChoicePanel_Choose(self->panel.p, 0, 0);
@@ -1551,7 +1551,7 @@ extern "C" void CardRead_TickCleaning(CardRead *self) {
         self->state = 3;
         return;
     }
-    if (self->panel->Choice() == 0 && !Sci2Card_GetByteFlag1224()) {
+    if (self->panel->Choice() == 0 && !Sci2Card_IsCardInReader()) {
         self->panel->state = 1;
         if (GetInput()) {
             SetInput(1);
@@ -1642,7 +1642,7 @@ extern "C" void CardRead_TickPing(CardRead *self) {
         }
         break;
     case 1:
-        if (Sci2Card_GetByteFlag1224() == 1 || Sci2Card_IsStatus1OneTwoThree(Sci2Card_Singleton_Get()) == 1) {
+        if (Sci2Card_IsCardInReader() == 1 || Sci2Card_IsStatus1OneTwoThree(Sci2Card_Singleton_Get()) == 1) {
             ChoicePanel_Choose(self->panel.p, 0, 0);
             self->state = 2;
             Sci2Card_ResetRetryAndStatus();
@@ -1683,7 +1683,7 @@ extern "C" void CardRead_TickCleanThenPing(CardRead *self) {
             break;
         case 0x69:
         default:
-            if (Sci2Card_GetByteFlag1224() == 1) {
+            if (Sci2Card_IsCardInReader() == 1) {
                 ChoicePanel_Choose(self->panel.p, 0, 0);
                 self->state = 2;
                 card_send_read_cmd_init();
@@ -2967,7 +2967,7 @@ CardEntry::~CardEntry() {
     for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {
         delete *it;
     }
-    if (!Sci2Card_GetByteFlag1224()) {
+    if (!Sci2Card_IsCardInReader()) {
         PlayerData_ResetForFlow();
         PlayerData_Reset(SetCourseParams_bss_805D275C, 1);
     }
@@ -3034,7 +3034,7 @@ clFlowCard::~clFlowCard() {
     delete print;
     delete buy;
     delete entry;
-    if (Sci2Card_GetByteFlag1224() == 1) {
+    if (Sci2Card_IsCardInReader() == 1) {
         CardRegister_KickoffArm();
     }
 }
@@ -3061,7 +3061,7 @@ int clFlowCard::Update() {
             } else if (newCard == 1) {
                 buy = new CardBuy(0);
                 state = 4;
-            } else if (Sci2Card_GetByteFlag1224() == 1) {
+            } else if (Sci2Card_IsCardInReader() == 1) {
                 print = new clFlowCardCheck();
                 state = 3;
                 sprites->show = 0;
@@ -3077,7 +3077,7 @@ int clFlowCard::Update() {
             buy = 0;
             SpriteHandle_ResetAll();
             clRom_PurgeAll();
-            if (Sci2Card_GetByteFlag1224() == 1) {
+            if (Sci2Card_IsCardInReader() == 1) {
                 print = new clFlowCardCheck();
                 state = 3;
                 sprites->show = 0;
@@ -3098,7 +3098,7 @@ int clFlowCard::Update() {
             if (newCard == 1) {
                 buy = new CardBuy(1);
                 state = 4;
-            } else if (Sci2Card_GetByteFlag1224() == 1) {
+            } else if (Sci2Card_IsCardInReader() == 1) {
                 print = new clFlowCardCheck();
                 state = 3;
                 sprites->show = 0;

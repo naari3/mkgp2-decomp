@@ -5768,7 +5768,7 @@ game/InitRumbleController.c:
 	extabindex  start:0x80025FD0 end:0x80025FDC
 	.text       start:0x80169D60 end:0x80169DF0
 
-game/fn_80169DF0.c:
+game/Card_IsCardInReader.c:
 	extab       start:0x800101D8 end:0x800101E0
 	extabindex  start:0x80025FDC end:0x80025FE8
 	.text       start:0x80169DF0 end:0x80169E10

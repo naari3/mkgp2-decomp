@@ -292,14 +292,14 @@ void clRsCard::Select() {
 }
 
 extern "C" {
-unsigned char Sci2Card_GetByteFlag1224();
+unsigned char Sci2Card_IsCardInReader();
 unsigned char ServiceValue_Get();
 
 extern int lbl_806D19B8;
 clMnTaskInterface *clMnCardT01_Create(int);
 }
 void clRsCard::Initial() {
-    if (!Sci2Card_GetByteFlag1224()) {
+    if (!Sci2Card_IsCardInReader()) {
         if (ServiceValue_Get()) {
             this->state = 2;
             int duration = g_cardFadeFrames;

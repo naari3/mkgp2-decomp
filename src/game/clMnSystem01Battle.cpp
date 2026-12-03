@@ -45,7 +45,7 @@ void clMnSystem01Battle::OnTaskDone(int st) {
         switch (st) {
         case 0:
             if (ServiceEnable_Get() && !ServiceValue_Get()) {
-                if (Sci2Card_GetByteFlag1224()) {
+                if (Sci2Card_IsCardInReader()) {
                     state = 4;
                 } else {
                     state = 1;
