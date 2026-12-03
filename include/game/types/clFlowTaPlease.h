@@ -29,7 +29,7 @@ typedef TextManager C8Text;
 typedef InputState C8Input;
 struct clFlowTaPlease : clFlowProcess {
     int state,selection;
-    AnimSprite *sprite;
+    Sprite *sprite;
     C8Text *text;
     C8Text *texts[3];
     short *params[4];
@@ -52,11 +52,11 @@ void SetupBgSprites(int);
 const char *Item_GetLocalizedName(int);
 const char *Item_GetLocalizedAsset(int,int);
 
-short *SpriteAnim_FindParam(AnimSprite *,int);
-void Sprite_SetAnimParam(AnimSprite *,short,short);
+short *SpriteAnim_FindParam(Sprite *,int);
+void Sprite_SetAnimParam(Sprite *,short,short);
 float TaRecord_GetTime_Current(int);
 int Time_GetClockDigit(int,float);
-void SpriteAnim_Preload(AnimSprite *);
+void SpriteAnim_Preload(Sprite *);
 void SpritePairOwner_SetFrontPos(SpritePairOwner *,float,float);
 void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *,float,float);
 float Course_GetRecordCursorX(int,int);

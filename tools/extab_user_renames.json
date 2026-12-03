@@ -2668,8 +2668,8 @@
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
     "__dt__14C8PromptHolderFv": "dtor_801CCA30",
     "__dt__11C8BoxHolderFv": "dtor_80145F04",
-    "__ct__10AnimSpriteFiii": "Sprite_InitWithAnim",
-    "__dt__10AnimSpriteFv": "Sprite_Destroy",
+    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__dt__6SpriteFv": "Sprite_Destroy",
     "__nw__FUl": "Alloc",
     "taScales": "clFlowTaPlease_Init_rodata_8039B470",
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
@@ -4125,8 +4125,7 @@
   },
   "src/game/CreditHud_Update.cpp": {
     "Update__9CreditHudFv": "CreditHud_Update",
-    "@27": "@etb_8001A8DC",
-    "@28": "@eti_8002A1AC"
+    "@27": "@etb_8001A8DC"
   },
   "src/game/CreditHud.cpp": {
     "__nw__FUl": "Alloc",
@@ -4134,9 +4133,9 @@
     "Update__9CreditHudFv": "CreditHud_Update",
     "__dt__9CreditHudFv": "CreditHud_dtor",
     "__ct__9CreditHudFi": "CreditHud_ctor",
-    "__ct__10AnimSpriteFiii": "Sprite_InitWithAnim",
-    "__dt__10AnimSpriteFv": "Sprite_Destroy",
-    "__dt__20OwnPtr<10AnimSprite>Fv": "dtor_8015E8AC"
+    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__dt__6SpriteFv": "Sprite_Destroy",
+    "__dt__15OwnPtr<6Sprite>Fv": "dtor_8015E8AC"
   },
   "src/game/clCrsDisp.cpp": {
     "__dt__23VHolder<12clIntCounter>Fv": "dtor_801F2724",
@@ -5655,8 +5654,8 @@
     "__ct__12CourseSpriteFiii": "Sprite_InitWithAnim",
     "__ct__12CourseSpriteFiiffffff": "Sprite_CreateWithParams",
     "__dt__12CourseSpriteFv": "Sprite_Destroy",
-    "__ct__10AnimSpriteFiii": "Sprite_InitWithAnim",
-    "__dt__10AnimSpriteFv": "Sprite_Destroy",
+    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__dt__6SpriteFv": "Sprite_Destroy",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -6251,14 +6250,14 @@
   "src/game/FlashFx_nm1.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree",
     "Update__7FlashFxFv": "FlashFx_Update",
-    "__dt__10AnimSpriteFv": "Sprite_Destroy"
+    "__dt__6SpriteFv": "Sprite_Destroy"
   },
   "src/game/FlashFx_m1.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__10AnimSpriteFiii": "Sprite_InitWithAnim",
-    "__dt__10AnimSpriteFv": "Sprite_Destroy",
-    "__dt__20OwnPtr<10AnimSprite>Fv": "dtor_8015E8AC"
+    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__dt__6SpriteFv": "Sprite_Destroy",
+    "__dt__15OwnPtr<6Sprite>Fv": "dtor_8015E8AC"
   },
   "src/game/clFlowBtPlease.cpp": {
     "__ct__Q214nsFlowBtPlease13clPlayerPlateFifffiiiUciPCciPCciP12RankingWorldP13RankingLights": "clPlayerPlate_ctor",
@@ -7780,13 +7779,13 @@
   "src/game/SpriteAnimHandleCtor.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__10AnimSpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
     "__ct__16SpriteAnimHandleFi": "fn_8023F320"
   },
   "src/game/SpriteGroupCreate.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__10AnimSpriteFiii": "Sprite_InitWithAnim"
+    "__ct__6SpriteFiii": "Sprite_InitWithAnim"
   },
   "src/game/clMrrDisp2.cpp": {
     "@358": "sdata_806D0728_data_804EE760",

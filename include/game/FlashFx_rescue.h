@@ -14,20 +14,20 @@ extern const float lbl_806DAF68;
 extern const float lbl_806DAF6C;
 extern const float lbl_806DAF70;
 extern int g_gameMode;
-void Sprite_SetupAnim(AnimSprite *s, int res, int a, int b);
-void SpriteAnim_SetFlag(AnimSprite *s, int loop);
-unsigned char SpriteAnim_IsPlaying(AnimSprite *s);
-void SpriteAnim_Draw(AnimSprite *s);
-void Sprite_AdvanceAnim(AnimSprite *s, float step);
+void Sprite_SetupAnim(Sprite *s, int res, int a, int b);
+void SpriteAnim_SetFlag(Sprite *s, int loop);
+unsigned char SpriteAnim_IsPlaying(Sprite *s);
+void SpriteAnim_Draw(Sprite *s);
+void Sprite_AdvanceAnim(Sprite *s, float step);
 }
 
 struct FlashFx {
-    OwnPtr<AnimSprite> body;
-    OwnPtr<AnimSprite> ring;
+    OwnPtr<Sprite> body;
+    OwnPtr<Sprite> ring;
     int state;
     float alpha;
     float speed;
-    FlashFx() : body(new AnimSprite(lbl_803C4E50[g_gameMode], 1, 0)), ring(new AnimSprite(0x4B, 1, 0)) {
+    FlashFx() : body(new Sprite(lbl_803C4E50[g_gameMode], 1, 0)), ring(new Sprite(0x4B, 1, 0)) {
         state = 0;
         alpha = lbl_806DAF60;
         speed = lbl_806DAF60;
