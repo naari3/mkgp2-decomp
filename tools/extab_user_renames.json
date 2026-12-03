@@ -470,33 +470,26 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__11clJobRunner": "data_803F5698_data_806CED38"
   },
-  "src/game/Jyugemu_Flag_Render.c": {
-    "@10": "@etb_800089FC",
-    "@11": "@eti_800216F8"
+  "src/game/JyugemuFlag.cpp": {
+    "__ct__11JyugemuFlagFP8FlagDesc": "Jyugemu_Flag_Ctor",
+    "__dt__11JyugemuFlagFv": "Jyugemu_Flag_Dtor",
+    "Tick__11JyugemuFlagFv": "Jyugemu_Flag_Tick",
+    "Render__11JyugemuFlagFv": "Jyugemu_Flag_Render",
+    "SetKartDriver__11JyugemuFlagFPv": "Jyugemu_Flag_SetKartDriver",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/Jyugemu_Flag_Tick.c": {
-    "extab_Jyugemu_Flag_Tick": "@etb_80008A04",
-    "extabindex_Jyugemu_Flag_Tick": "@eti_80021704"
-  },
-  "src/game/Jyugemu_Flag_Dtor.c": {
-    "@9": "@etb_80008A0C",
-    "@10": "@eti_80021710"
-  },
-  "src/game/Jyugemu_Flag_Ctor.c": {
-    "__ct__11JyugemuFlagFi": "Jyugemu_Flag_Ctor",
-    "__ct__10clNormal3DFPCci": "clNormal3D_Construct"
-  },
-  "src/game/Jyugemu_ReverseFlag_Tick.c": {
-    "extab_Jyugemu_ReverseFlag_Tick": "@etb_80008A3C",
-    "extabindex_Jyugemu_ReverseFlag_Tick": "@eti_80021740"
-  },
-  "src/game/Jyugemu_ReverseFlag_Dtor.c": {
-    "@9": "@etb_80008A44",
-    "@10": "@eti_8002174C"
-  },
-  "src/game/Jyugemu_ReverseFlag_Ctor.c": {
-    "__ct__22JyugemuReverseFlagCtorFPv": "Jyugemu_ReverseFlag_Ctor",
-    "__ct__15ReverseNormal3DFPvi": "clNormal3D_Construct"
+  "src/game/JyugemuReverseFlag.cpp": {
+    "SetEnable__18JyugemuReverseFlagFUc": "Jyugemu_ReverseFlag_SetEnable",
+    "__ct__18JyugemuReverseFlagFPv": "Jyugemu_ReverseFlag_Ctor",
+    "__dt__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Dtor",
+    "Tick__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Tick",
+    "Render__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Render",
+    "SetState__18JyugemuReverseFlagFUc": "Jyugemu_ReverseFlag_SetState",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/ShadowBillboard.c": {
     "extab_Mtx34_Orthonormalize": "@etb_80007E8C",
