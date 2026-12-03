@@ -905,7 +905,7 @@ void clFlowChara::Draw() {
         SprSlot_Create(0x16ad,5,0,0,0);
         SprSlot_SetPos(lbl_806D9BA8,lbl_806D9BAC); SprSlot_Commit();
         TextRenderer_Draw(TextRenderer_GetInstance(),self->extra,6);
-        if(self->variants[self->cursor] == 2) SpriteHandle_DrawOnce((char*)self+0x17c,5);
+        if(self->variants[self->cursor] == 2) SpriteHandle_DrawOnce(&resCtrl,5);
     }
 }
 
