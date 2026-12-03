@@ -1514,20 +1514,10 @@ game/autodata/sdata2_806D2F40.c:
 game/autodata/data_803FE078.c:
 	.data       start:0x803FE078 end:0x803FE0A0
 
-game/KartItem_FindRearTarget_v1.cpp:
-	extab       start:0x80008620 end:0x80008628
-	extabindex  start:0x80021494 end:0x800214A0
-	.text       start:0x8007ADC0 end:0x8007AFC4
-
-game/KartItem_FindRearTarget_v2.cpp:
-	extab       start:0x80008628 end:0x80008630
-	extabindex  start:0x800214A0 end:0x800214AC
-	.text       start:0x8007AFC4 end:0x8007B208
-
-game/KartItem_FindRearTarget_v3.cpp:
-	extab       start:0x80008630 end:0x80008638
-	extabindex  start:0x800214AC end:0x800214B8
-	.text       start:0x8007B208 end:0x8007B44C
+game/KartItem_FindRearTarget.cpp:
+	extab       start:0x80008620 end:0x80008638
+	extabindex  start:0x80021494 end:0x800214B8
+	.text       start:0x8007ADC0 end:0x8007B44C
 
 game/ItemEffectState_Init.c:
 	.text       start:0x8007B44C end:0x8007B534

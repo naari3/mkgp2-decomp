@@ -551,9 +551,7 @@ config.libs = [
         "cflags": [*cflags_base, "-Cpp_exceptions on"],
         "progress_category": "game",
         "objects": [
-            Object(Matching, "game/KartItem_FindRearTarget_v1.cpp"),
-            Object(Matching, "game/KartItem_FindRearTarget_v2.cpp"),
-            Object(Matching, "game/KartItem_FindRearTarget_v3.cpp"),
+            Object(Matching, "game/KartItem_FindRearTarget.cpp"),
             Object(Matching, "game/DrawNamCamImage.c", extra_cflags=["-use_lmw_stmw on", "-i include/libc"]),
             Object(Matching, "game/GameBoot_Init.cpp", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "game/ItemSelectChoiceInit.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
