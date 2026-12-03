@@ -29,7 +29,7 @@ extern unsigned char PlayStats_bss_806D11E7;
 extern unsigned char PlayStats_bss_806D11E8;
 extern unsigned char PlayStats_bss_806D11E9;
 extern unsigned char PlayStats_bss_806D11EA;
-extern int PlayStats_bss_806D11EC;
+extern int g_playStatsSinglePlayJoins;
 extern int g_playSessionStartSeconds; /* session start seconds */
 extern int g_playStatsFinishRank;
 extern int g_gameMode;
@@ -73,7 +73,7 @@ int PlayStats_EndPlaySession(void)
         PlayStats_bss_805AC2E0.grandPrixSeconds += delta;
     }
     OperationClock_Commit();
-    PlayStats_bss_806D11EC = 0;
+    g_playStatsSinglePlayJoins = 0;
     g_playSessionActive = 0;
     g_playSessionStartSeconds = 0;
     return 1;
@@ -85,7 +85,7 @@ int PlayStats_BeginPlaySession(void)
         return 0;
     }
     g_playSessionStartSeconds = DailyClock_GetCurrentSeconds(g_playStatsClock);
-    PlayStats_bss_806D11EC = 0;
+    g_playStatsSinglePlayJoins = 0;
     g_playSessionActive = 1;
     g_playStatsFinishRank = -1;
     PlayStats_bss_806D11E5 = 0;

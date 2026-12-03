@@ -40,7 +40,7 @@ extern BackupData g_backupData;
 extern PlayerData g_playerData;
 extern unsigned char g_playStatsEnabled; /* stats enabled */
 extern int g_playStatsFinishRank; /* finish rank */
-extern int PlayStats_bss_806D11EC;
+extern int g_playStatsSinglePlayJoins;
 extern int g_gameMode;
 extern int g_ccClass;
 extern int g_cupId;
@@ -75,7 +75,7 @@ void PlayStats_AccumulatePlayTime(unsigned char catchUp) {
     }
     n = 1;
     if (catchUp == 1) {
-        n = PlayStats_bss_806D11EC + 1;
+        n = g_playStatsSinglePlayJoins + 1;
     }
     for (i = 0; i < n; i++) {
         if (g_playStatsEnabled != 0) {

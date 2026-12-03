@@ -195,7 +195,7 @@ extern "C" {
 extern int TaMode_Init_bss_806D13CC, g_characterId, TaMode_FrameUpdate_bss_806D13A8, TaMode_FrameUpdate_bss_806D1394, TaMode_FrameUpdate_bss_806D139C, TaMode_FrameUpdate_data_806CF198, TaMode_FrameUpdate_bss_806D13AC, TaMode_FrameUpdate_bss_806D13B0;
 extern unsigned char TaMode_FrameUpdate_bss_806D13A0, lbl_806D13A1, TaMode_FrameUpdate_bss_806D13B8;
 extern CarObject *g_taGhostCar;
-extern PathManager *TaMode_FrameUpdate_bss_806D13A4;
+extern PathManager *g_taPathManager;
 extern void *TaMode_FrameUpdate_bss_806D1390, *TaMode_FrameUpdate_bss_806D1388;
 extern HSD_LObj *TaMode_FrameUpdate_bss_806D13C8;
 extern unsigned long TaMode_FrameUpdate_bss_806D138C;

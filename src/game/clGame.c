@@ -4775,15 +4775,15 @@ struct RaceContextArray {
     ~RaceContextArray();
 };
 extern "C" {
-RaceContextArray SetCourseParams_bss_805AC6CC;
-RankEntry SetCourseParams_bss_805B24CC[2][5];          /* best five per round length */
+RaceContextArray g_raceContexts;
+RankEntry g_raceResultRankEntries[2][5];          /* best five per round length */
 volatile LatestResult RaceResult_StoreLatest_bss_805B256C;
-unsigned char SetCourseParams_bss_805B2580[0x20000]; /* four 0x8000 banks */
+unsigned char g_displayContextBanks[0x20000]; /* four 0x8000 banks */
 #include "game/types/PlayerData.h"
 PlayerData g_playerData;
 unsigned char SetCourseParams_bss_805D275C[0x1DC];
 unsigned char RaceSlot_ResetAll_bss_805D2938[0x10];    /* per-slot counters (written 8 wide) */
-RankSlot SetCourseParams_bss_805D2948[8];
+RankSlot g_rankSlots[8];
 }
 C_REGION_BEGIN
 
@@ -4865,7 +4865,7 @@ clGame::clGame() {
     if (RaceContext_InitDefaults_bss_806D1259 != 1) {
         for (int bank = 0; bank <= 3; ++bank) {
             signed char fill = (signed char)(g_backupData.cabinet - 1);
-            memset(SetCourseParams_bss_805B2580 + bank * 0x8000, fill, 0x8000);
+            memset(g_displayContextBanks + bank * 0x8000, fill, 0x8000);
         }
         RaceContext_InitDefaults_bss_806D1259 = 1;
     }
@@ -4993,7 +4993,7 @@ extern int lbl_806D12C0;
 extern int SetCourseParams_bss_806D12D8;
 extern unsigned char g_allCupsComplete[3];
 extern volatile unsigned char SetCourseParams_bss_806D1258;
-extern void *volatile SetCourseParams_bss_806D1280;
+extern void *volatile g_raceResultLatest;
 extern int SetCourseParams_data_806CF10C;
 extern unsigned char g_namCamFlag;
 extern unsigned char g_isCommHost;
@@ -5042,7 +5042,7 @@ void RaceFlow_ResetState_FullColdInit(void)
 {
     memset(&g_playerData, 0, 0x1DC);
     PlayerData_Reset(&g_playerData, 1);
-    ResetCourseRanks(SetCourseParams_bss_805D2948, lbl_806D4790, 1);
+    ResetCourseRanks(g_rankSlots, lbl_806D4790, 1);
     TaPassword_Clear();
 
     g_cardUse = 0;
@@ -5141,7 +5141,7 @@ static inline void ResetCourseKarts(int cup, int longRound, int variant, int rev
          * first four words of the adjacent rank table in the game image. */
         unsigned char *counter = i < 4
             ? (unsigned char *)RaceSlot_ResetAll_bss_805D2938 + 4 * i
-            : (unsigned char *)SetCourseParams_bss_805D2948 + 4 * (i - 4);
+            : (unsigned char *)g_rankSlots + 4 * (i - 4);
         for (int byte = 0; byte < 4; ++byte) {
             counter[byte] = 0;
         }
@@ -5165,8 +5165,8 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
     ResetCourseKarts(cup, longRound, variant, reverse, i);
     SetCourseParams_data_806CF10C = 0;
     if (!SetCourseParams_bss_806D1258) {
-        RankSlot *rank = SetCourseParams_bss_805D2948;
-        volatile RankEntry *lap = (RankEntry *)SetCourseParams_bss_805B24CC;
+        RankSlot *rank = g_rankSlots;
+        volatile RankEntry *lap = (RankEntry *)g_raceResultRankEntries;
         float limit, zero;
         int enabled = 1;
 
@@ -5192,7 +5192,7 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
         RaceResult_StoreLatest_bss_805B256C.entry.b = 0;
         RaceResult_StoreLatest_bss_805B256C.entry.score = zero;
         RaceResult_StoreLatest_bss_805B256C.entry.time = limit;
-        SetCourseParams_bss_806D1280 = (void *)4;
+        g_raceResultLatest = (void *)4;
         SetCourseParams_bss_806D1258 = enabled;
         ResetCourseRanks(rank, zero, enabled);
     }
@@ -5217,8 +5217,8 @@ static inline void SetDefaultCourseParameters(void)
     ResetCourseKarts(1, 0, 0, 0, i);
     SetCourseParams_data_806CF10C = 0;
     if (!SetCourseParams_bss_806D1258) {
-        volatile RankEntry *lap = (RankEntry *)SetCourseParams_bss_805B24CC;
-        RankSlot *rank = SetCourseParams_bss_805D2948;
+        volatile RankEntry *lap = (RankEntry *)g_raceResultRankEntries;
+        RankSlot *rank = g_rankSlots;
         float zero, limit;
         int enabled = 1;
 
@@ -5235,7 +5235,7 @@ static inline void SetDefaultCourseParameters(void)
             ResetDefaultLap(&lap[i], enabled, zero, limit);
         }
         ResetDefaultLap(&RaceResult_StoreLatest_bss_805B256C.entry, 0, zero, limit);
-        SetCourseParams_bss_806D1280 = (void *)4;
+        g_raceResultLatest = (void *)4;
         SetCourseParams_bss_806D1258 = enabled;
         ResetCourseRanks(rank, zero, 1);
     }
@@ -5889,7 +5889,7 @@ void SetPlayerCarObject(void *p)
 
 RaceContextSlot *GetRaceContextPtr(void)
 {
-    return SetCourseParams_bss_805AC6CC.slots;
+    return g_raceContexts.slots;
 }
 
 int RaceResult_InsertSortedRank(int a, int b, float score, float time)
@@ -5900,7 +5900,7 @@ int RaceResult_InsertSortedRank(int a, int b, float score, float time)
     int j;
 
     off = g_longRoundFlag * 0x50;
-    e = (RankEntry *)((unsigned char *)SetCourseParams_bss_805B24CC + off);
+    e = (RankEntry *)((unsigned char *)g_raceResultRankEntries + off);
 
     for (i = 0; i < 5; i++) {
         if (lbl_806D4790 == e[i].time || time <= e[i].time) {
@@ -5920,7 +5920,7 @@ int RaceResult_InsertSortedRank(int a, int b, float score, float time)
     }
     e[i].a = a;
     {
-        unsigned char *u = (unsigned char *)SetCourseParams_bss_805B24CC;
+        unsigned char *u = (unsigned char *)g_raceResultRankEntries;
         RankEntry *t;
 
         u += off;
@@ -5937,7 +5937,7 @@ RankEntry *RaceResult_GetRankEntry(int i)
     if (i < 0 || i >= 5) {
         return 0;
     }
-    return &SetCourseParams_bss_805B24CC[g_longRoundFlag][i];
+    return &g_raceResultRankEntries[g_longRoundFlag][i];
 }
 
 void RaceResult_StoreLatest(int a, int b, float score, float time)
@@ -5950,7 +5950,7 @@ void RaceResult_StoreLatest(int a, int b, float score, float time)
 
 void SetRaceResultLatestPtr(void *p)
 {
-    SetCourseParams_bss_806D1280 = p;
+    g_raceResultLatest = p;
 }
 
 int GetDisplayBufferIndex(void)
@@ -5963,7 +5963,7 @@ void *GetDisplayContext(int i)
     if (i < 0 || i > 3) {
         return 0;
     }
-    return SetCourseParams_bss_805B2580 + (i << 15);
+    return g_displayContextBanks + (i << 15);
 }
 
 #undef RaceSlot_ResetAll_bss_805D2938
@@ -6030,7 +6030,7 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, RankSlotTime *ti
     if (slot >= 8) {
         return -1;
     }
-    p = &SetCourseParams_bss_805D2948[slot];
+    p = &g_rankSlots[slot];
     SetCourseParams_bss_806D12D8 = slot + 1;
     p->active = kart;
     p->slot = a1;
@@ -6075,7 +6075,7 @@ RankSlot *RankSlot_GetByIndex(int i)
     if (i < 0 || i >= 8) {
         return 0;
     }
-    return &SetCourseParams_bss_805D2948[i];
+    return &g_rankSlots[i];
 }
 
 void ItemUse_ResetAllKartUseSlots(void)
@@ -6083,7 +6083,7 @@ void ItemUse_ResetAllKartUseSlots(void)
     int i;
 
     for (i = 0; i < 8; i++) {
-        RankSlot *s = &SetCourseParams_bss_805D2948[i];
+        RankSlot *s = &g_rankSlots[i];
         s->active = 0;
         s->name[0] = 0;
         s->slot = -1;

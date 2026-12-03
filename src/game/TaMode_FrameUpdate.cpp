@@ -14,7 +14,7 @@ static inline int KartVariant_Get() { return g_kartVariant; }
 static inline void Render_SetReady(void *p) { ((KartDriver *)p)->visible_238 = 1; }
 
 static inline int RegisterGhost(float *matrix, void *render) {
-    return PathManager_RegisterCarObject(TaMode_FrameUpdate_bss_806D13A4, matrix + 12, matrix + 13, matrix + 14, g_taGhostCar, render, 1);
+    return PathManager_RegisterCarObject(g_taPathManager, matrix + 12, matrix + 13, matrix + 14, g_taGhostCar, render, 1);
 }
 
 /* Shared time-attack curve constants, ghost filenames and loading messages. */
@@ -248,9 +248,9 @@ extern void *g_itemSelects[];
 static void * *const g_itemSelects = (void * *)::g_itemSelects;
 #endif
 #ifdef __MWERKS__
-extern void *TaMode_FrameUpdate_bss_806D13A4;
-#else /* this namespace sees TaMode_FrameUpdate_bss_806D13A4 with another type: a view of the same object */
-static void * &TaMode_FrameUpdate_bss_806D13A4 = *(void * *)&::TaMode_FrameUpdate_bss_806D13A4;
+extern void *g_taPathManager;
+#else /* this namespace sees g_taPathManager with another type: a view of the same object */
+static void * &g_taPathManager = *(void * *)&::g_taPathManager;
 #endif
 #ifdef __MWERKS__
 extern CarObject *g_taGhostCar;
@@ -400,7 +400,7 @@ clGameTimeAttack::clGameTimeAttack() {
     SetPlayerCarObject(g_carObjects[0]);
     {
     float *matrix = CarObject_GetTransformMatrix(g_carObjects[0]);
-    TaMode_FrameUpdate_bss_806D13A4 = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0], CarObject_GetRenderObj(g_carObjects[0]), matrix + 12, matrix + 13, matrix + 14);
+    g_taPathManager = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0], CarObject_GetRenderObj(g_carObjects[0]), matrix + 12, matrix + 13, matrix + 14);
     }
     int cup = g_cupId - 1;
     int round = g_longRoundFlag;
@@ -438,7 +438,7 @@ clGameTimeAttack::clGameTimeAttack() {
     cameraX += lbl_806D4860;
     Scene3D_SetupProjection(scene, cameraX, cameraY);
     Tachometer_Init();
-    hud = new RaceHud(TaMode_FrameUpdate_bss_806D13A4);
+    hud = new RaceHud(g_taPathManager);
     g_raceHud = hud;
     HUD_RegisterOverlay(hud, 6, 0);
     HUD_RegisterOverlay(hud, 3, 0);
@@ -535,7 +535,7 @@ clGameTimeAttack::~clGameTimeAttack()
     delete jyugemuFlag;
     delete jyugemuReverse;
     delete lapBanner;
-    delete (PathManager *)tadtor::TaMode_FrameUpdate_bss_806D13A4;
+    delete (PathManager *)tadtor::g_taPathManager;
     if (tadtor::g_carObjects[0] != 0) {
         tadtor::g_carObjects[0]->Destroy(1);
     }
@@ -559,7 +559,7 @@ clGameTimeAttack::~clGameTimeAttack()
     jyugemuReverse = 0;
     lapBanner = 0;
     tadtor::g_carObjects[0] = 0;
-    tadtor::TaMode_FrameUpdate_bss_806D13A4 = 0;
+    tadtor::g_taPathManager = 0;
     scene = 0;
     environment = 0;
     tadtor::g_taSound = 0;
@@ -643,7 +643,7 @@ int clGameTimeAttack::Update()
             } else KartMovement_EquipItem(render, 0x17);
         }
     } else {
-        steer = CalcSoundDirection(CarObject_GetRenderObj(tafu::g_carObjects[0]), tafu::TaMode_FrameUpdate_bss_806D13A4, &accel, 0);
+        steer = CalcSoundDirection(CarObject_GetRenderObj(tafu::g_carObjects[0]), tafu::g_taPathManager, &accel, 0);
         brake = 0.0f;
         started = 1;
     }
@@ -674,7 +674,7 @@ int clGameTimeAttack::Update()
                 } else KartMovement_EquipItem(render, 0x17);
             }
         } else if (tafu::g_taGhostCar) {
-            steer = CalcSoundDirection(CarObject_GetRenderObj(tafu::g_taGhostCar), tafu::TaMode_FrameUpdate_bss_806D13A4, &accel, tafu::TaMode_FrameUpdate_bss_806D139C);
+            steer = CalcSoundDirection(CarObject_GetRenderObj(tafu::g_taGhostCar), tafu::g_taPathManager, &accel, tafu::TaMode_FrameUpdate_bss_806D139C);
             brake = 0.0f;
             started = IsRaceStarted();
         }
@@ -732,7 +732,7 @@ int clGameTimeAttack::Update()
             CarObject_GetTransformMatrix(tafu::g_carObjects[0])[10]);
     } else KartItem_UpdateShadowBillboardAndViewport(tafu::g_carObjects[0], scene, 0);
     Fog_UpdateFromCourseScene3D();
-    PathManager_UpdateAll(tafu::TaMode_FrameUpdate_bss_806D13A4);
+    PathManager_UpdateAll(tafu::g_taPathManager);
     LakituStart_UpdateCountdown(lakitu);
     Jyugemu_Flag_Tick(jyugemuFlag);
     Jyugemu_ReverseFlag_Tick(jyugemuReverse);
