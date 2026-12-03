@@ -4,13 +4,7 @@
  * per-TU symbol bridges retain the names used by the other flow units.
  */
 #include "game/FlowScene.h"
-class EntryPad {
-public:
-    virtual ~EntryPad();
-    virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void *IsPressed(int);
-};
+#include "game/types/clInputInterface.h"
 #include "game/types/ChoicePanel.h"
 #include "game/types/clFlowProcess.h"
 #include "game/singleton.h"
@@ -38,7 +32,7 @@ void RumbleUpdate(); void card_cleaning_state_machine(); int CountPeersWithRole(
 
 float PcbSyncTable_GetMyValue(); void FlowTimer_Set(float);
 void Sprite_SetAnimTime(void *, float); void Sprite_AdvanceAnim(void *, float);
-void *GetInputManager(); EntryPad *InputMgr_GetPlayer(void *, int);
+void *GetInputManager(); clInputInterface *InputMgr_GetPlayer(void *, int);
 void ChoicePanel_dtor(ChoicePanel *, int); void ChoicePanel_Choose(ChoicePanel *, int, int);
 void ChoicePanel_Close(ChoicePanel *); void SetRumbleMode(int, int, int);
 void ChoicePanel_Update(ChoicePanel *, int, int); int clFlowEntry_Poll(clFlowEntry *);
@@ -122,7 +116,7 @@ int clFlowEntry::Update() {
     if (timeLeft < lbl_806D996C && this->fade) Sprite_SetAnimTime(this->fade, lbl_806D996C - timeLeft);
     if (this->sprite) Sprite_AdvanceAnim(this->sprite, lbl_806D9968);
     if (this->next == -1) {
-        EntryPad *pad = InputMgr_GetPlayer(GetInputManager(), 0);
+        clInputInterface *pad = InputMgr_GetPlayer(GetInputManager(), 0);
         if (this->cardMode) {
             int dir = 0;
             int held = 0;
@@ -147,7 +141,7 @@ int clFlowEntry::Update() {
             }
             if (this->card) ChoicePanel_Update(this->card, dir, held);
         } else if (!this->done && this->timeLeft > lbl_806D997C) {
-            if (pad->IsPressed(0x400)) {
+            if (pad->GetPressed(0x400)) {
                 SetRumbleMode(1, 1, 1);
                 this->cardMode = 1;
                 this->card = new ChoicePanel(1, 0, 9);

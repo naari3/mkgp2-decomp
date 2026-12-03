@@ -70,50 +70,50 @@ clSpriteViewer::~clSpriteViewer() {
 }
 
 int clSpriteViewer::Update() {
-    BrowserInput *in = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (in->right() > lbl_806DA058) {
-        if (in->pressed(0x2000)) {
+    clInputInterface *in = InputMgr_GetPlayer(GetInputManager(), 0);
+    if (in->GetAccelerator() > lbl_806DA058) {
+        if (in->IsPressed(0x2000)) {
             if ((resource += 50) >= 0x2B00) resource -= 0x2B00;
             Reload();
         }
-        if (in->pressed(0x400)) {
+        if (in->IsPressed(0x400)) {
             if ((resource -= 50) < 0) resource += 0x2B00;
             Reload();
         }
         if (repeat <= 0) {
-            if (in->axis() >= lbl_806DA060) {
+            if (in->GetSteering() >= lbl_806DA060) {
                 if ((resource += 50) >= 0x2B00) resource -= 0x2B00;
                 Reload(resource);
                 repeat += 10;
-            } else if (in->axis() <= lbl_806DA068) {
+            } else if (in->GetSteering() <= lbl_806DA068) {
                 if ((resource -= 50) < 0) resource += 0x2B00;
                 Reload(resource);
                 repeat += 10;
             }
         }
     } else {
-        if (in->pressed(0x2000)) {
+        if (in->IsPressed(0x2000)) {
             if ((++resource) >= 0x2B00) resource -= 0x2B00;
             Reload();
         }
-        if (in->pressed(0x400)) {
+        if (in->IsPressed(0x400)) {
             if ((--resource) < 0) resource += 0x2B00;
             Reload();
         }
         if (repeat <= 0) {
-            if (in->axis() >= lbl_806DA060) {
+            if (in->GetSteering() >= lbl_806DA060) {
                 if ((++resource) >= 0x2B00) resource -= 0x2B00;
                 Reload(resource);
                 repeat += 10;
-            } else if (in->axis() <= lbl_806DA068) {
+            } else if (in->GetSteering() <= lbl_806DA068) {
                 if ((--resource) < 0) resource += 0x2B00;
                 Reload(resource);
                 repeat += 10;
             }
         }
     }
-    if (in->pressed(0x800)) resource = 0;
-    if (in->left() > lbl_806DA058) {
+    if (in->IsPressed(0x800)) resource = 0;
+    if (in->GetBrake() > lbl_806DA058) {
         sprite->SetPos(lbl_806DA06C, lbl_806DA070);
     } else {
         sprite->SetPos(lbl_806DA074, lbl_806DA070);
@@ -125,7 +125,7 @@ int clSpriteViewer::Update() {
 }
 
 void clSpriteViewer::Draw() {
-    if (InputMgr_GetPlayer(GetInputManager(), 0)->left() <= lbl_806DA058) {
+    if (InputMgr_GetPlayer(GetInputManager(), 0)->GetBrake() <= lbl_806DA058) {
         OverlayText(2, 0, 0, "[SPRITE TEST MODE]");
         OverlayText(2, 0, 1, "ID   : %05d", resource);
         if (ResourceTable_GetFilePathPtr(resource) != 0) {

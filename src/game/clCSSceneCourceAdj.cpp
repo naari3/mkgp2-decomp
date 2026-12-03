@@ -26,7 +26,7 @@ void HSD_StateInvalidate(int);
 #include "game/Scene_8015B790_private.h"
 
 extern "C" {
-void *GetInputManager(); ViewerInput *InputMgr_GetPlayer(void *, int);
+void *GetInputManager(); clInputInterface *InputMgr_GetPlayer(void *, int);
 extern int g_adjCourse, g_adjAxis, g_adjCourseRepeat, g_adjValueRepeat;
 extern float g_adjModelX, g_adjModelZ;
 extern ViewerScene3D *g_adjViewerScene;
@@ -158,10 +158,10 @@ clCSSceneCourceAdj::~clCSSceneCourceAdj() {
 
 static inline float ViewerMul(float a, float b) { return a * b; }
 void clCSSceneCourceAdj::Update() {
-    if (InputMgr_GetPlayer(GetInputManager(),0)->right() > lbl_806D85E8) {
+    if (InputMgr_GetPlayer(GetInputManager(),0)->GetAccelerator() > lbl_806D85E8) {
         if (g_adjCourseRepeat < 0) g_adjCourseRepeat = 0;
         else if (++g_adjCourseRepeat > 20) g_adjCourseRepeat = 18;
-    } else if (InputMgr_GetPlayer(GetInputManager(),0)->left() > lbl_806D85E8) {
+    } else if (InputMgr_GetPlayer(GetInputManager(),0)->GetBrake() > lbl_806D85E8) {
         if (g_adjCourseRepeat > 0) g_adjCourseRepeat = 0;
         else if (--g_adjCourseRepeat < -20) g_adjCourseRepeat = -18;
     } else g_adjCourseRepeat = 0;
@@ -176,10 +176,10 @@ void clCSSceneCourceAdj::Update() {
         g_adjModelZ = lbl_806D85EC;
         return;
     }
-    if (InputMgr_GetPlayer(GetInputManager(),0)->pressed(0x400)) {
+    if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x400)) {
         if (++g_adjAxis >= 3) g_adjAxis = 0;
     } else {
-        float axis = InputMgr_GetPlayer(GetInputManager(),0)->axis();
+        float axis = InputMgr_GetPlayer(GetInputManager(),0)->GetSteering();
         if (axis > lbl_806D85F0) {
             if (g_adjValueRepeat < 0) g_adjValueRepeat = 0;
             else if (++g_adjValueRepeat > 20) g_adjValueRepeat = 18;
@@ -191,7 +191,7 @@ void clCSSceneCourceAdj::Update() {
     float step = lbl_806D85EC;
     if (g_adjValueRepeat == 1 || g_adjValueRepeat == 20) { const float *steps = viewerSteps; step = steps[g_adjAxis]; }
     if (g_adjValueRepeat == -1 || g_adjValueRepeat == -20) { const float *steps = viewerSteps; step = -steps[g_adjAxis]; }
-    if (InputMgr_GetPlayer(GetInputManager(),0)->held(0x2000)) step = ViewerMul(step, lbl_806D85F8);
+    if (InputMgr_GetPlayer(GetInputManager(),0)->IsHeld(0x2000)) step = ViewerMul(step, lbl_806D85F8);
     if (lbl_806D85EC != step) {
         switch (g_adjAxis) {
         case 0: g_adjModelX += step; break;
