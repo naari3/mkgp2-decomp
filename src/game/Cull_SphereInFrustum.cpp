@@ -24,12 +24,7 @@ struct PObj {
     PObj *next;
 };
 #include "game/types/DObj.h"
-struct JObj {
-    char pad0[8];
-    JObj *next;
-    JObj *parent;
-    JObj *child;
-};
+#include "game/types/HSD_JObj.h"
 
 /* TOP-END */
 
@@ -45,9 +40,9 @@ void Vec3_Normalize(const Vec3f *src, Vec3f *dst);
 extern unsigned int lbl_806D73E0;
 void MemoryManager_TimedFree(void *p);
 
-DObj *HSD_JObjGetDObj(JObj *jobj);
-unsigned int HSD_JObjGetFlags(JObj *jobj);
-unsigned char DList_GetWorldQuad(JObj *jobj, PObj *pobj, Vec3f *a, Vec3f *b, Vec3f *c, Vec3f *d);
+DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
+unsigned int HSD_JObjGetFlags(HSD_JObj *jobj);
+unsigned char DList_GetWorldQuad(HSD_JObj *jobj, PObj *pobj, Vec3f *a, Vec3f *b, Vec3f *c, Vec3f *d);
 double tan(double);
 extern unsigned int lbl_806D73E4;
 float Vec3_Magnitude(const Vec3f *v);
@@ -58,7 +53,7 @@ unsigned char Cull_SphereVisible(const Vec3f *p, float r);
 void Cull_BeginFrame(float (*m)[4], float *frustum);
 unsigned char Occluder_ProjectToView(OccluderShape *s);
 void Occluder_FreeAll(void);
-void Occluder_CollectFromJObj(JObj *jobj);
+void Occluder_CollectFromJObj(HSD_JObj *jobj);
 void Frustum_Build(float *frustum, float fovy, float aspect, float zfar, float znear);
 Occluder *Occluder_Init(Occluder *o, const Vec3f *a, const Vec3f *b, const Vec3f *c, const Vec3f *d);
 
@@ -298,29 +293,29 @@ static inline DObj *DObjNext(DObj *d)
     return d != 0 ? d->next : 0;
 }
 
-static inline JObj *JObjChild(JObj *j)
+static inline HSD_JObj *JObjChild(HSD_JObj *j)
 {
     return j == 0 ? 0 : j->child;
 }
 
-static inline JObj *JObjNext(JObj *j)
+static inline HSD_JObj *JObjNext(HSD_JObj *j)
 {
     return j == 0 ? 0 : j->next;
 }
 
-static inline JObj *JObjParent(JObj *j)
+static inline HSD_JObj *JObjParent(HSD_JObj *j)
 {
     return j == 0 ? 0 : j->parent;
 }
 
-extern "C" void Occluder_CollectFromJObj(JObj *root)
+extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
 {
     Vec3f v[4];
 
     if (root) {
-        JObj *jobj = root;
+        HSD_JObj *jobj = root;
         int depth = 0;
-        JObj *next;
+        HSD_JObj *next;
 
         while (jobj) {
             for (DObj *dobj = HSD_JObjGetDObj(jobj); dobj; dobj = DObjNext(dobj)) {
