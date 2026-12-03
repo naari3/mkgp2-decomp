@@ -315,9 +315,9 @@ struct clCSPartsPlatform : clCSPartsInerface {
 
     clCSPartsPlatform(unsigned char setCam);
     virtual ~clCSPartsPlatform();
-    virtual void m0C();
+    virtual void Start();
     virtual void Update();
-    virtual void m1C();
+    virtual void Render();
     int IsDone();
     void PoolNames();
     unsigned char Spawn(int slot, int kind);
@@ -338,7 +338,7 @@ int clCSPartsPlatform::IsDone() {
     return (state == 5) ? 1 : 0;
 }
 
-void clCSPartsPlatform::m1C() {
+void clCSPartsPlatform::Render() {
     JObj *root;
     JObj *front;
     JObj *back;
@@ -696,6 +696,6 @@ PoseChar::PoseChar(int kind, int mode, const Vec3 *pos, Vec3 *rot, float *scale)
     }
 }
 
-void clCSPartsPlatform::m0C() {
+void clCSPartsPlatform::Start() {
     started = 1;
 }

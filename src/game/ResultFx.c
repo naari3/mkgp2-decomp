@@ -156,10 +156,10 @@ public:
     }
     virtual ~clCSPartsInerface() {}
     virtual void Start();
-    virtual void M2();
+    virtual void Close();
     virtual void Update();
-    virtual void Animate();
     virtual void Draw();
+    virtual void Render();
 };
 
 #include "game/types/Handle.h"
@@ -188,8 +188,8 @@ public:
     clCSPartsChallenge();
     virtual ~clCSPartsChallenge();
     virtual void Update();
-    virtual void Animate();
     virtual void Draw();
+    virtual void Render();
     void DrawCaption(float a);
     void DrawTitle(float a);
 };
@@ -574,7 +574,7 @@ void clCSPartsChallenge::DrawCaption(float a) {
     TextRenderer_Draw(ctx, &t2, 5);
 }
 
-void clCSPartsChallenge::Animate() {
+void clCSPartsChallenge::Draw() {
     switch (state) {
     case 0:
         DrawTitle(t / 15.0f);
@@ -604,7 +604,7 @@ void clCSPartsChallenge::Animate() {
     }
 }
 
-void clCSPartsChallenge::Draw() {
+void clCSPartsChallenge::Render() {
     int i;
     for (i = 0; i < 3; i++) {
         if (anims[i]) {

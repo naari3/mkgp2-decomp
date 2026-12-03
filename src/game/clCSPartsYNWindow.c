@@ -159,7 +159,7 @@ public:
     virtual ~clCSPartsYNWindow();
     virtual void Update();
     virtual void Draw();
-    virtual void m1C();
+    virtual void Render();
     virtual bool IsReady();
     virtual void DrawExtra();
 };
@@ -201,7 +201,7 @@ bool clCSPartsYNWindow::IsReady()
     return 0;
 }
 
-void clCSPartsYNWindow::m1C()
+void clCSPartsYNWindow::Render()
 {
     clCSPartsYNWindow *self = this;
     fn_801674AC(self->text);

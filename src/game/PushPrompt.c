@@ -196,7 +196,7 @@ void clCSPartsMsgWindow::Draw() {
     }
 }
 
-void clCSPartsMsgWindow::m1C() {
+void clCSPartsMsgWindow::Render() {
     fn_801674AC(anim);
 }
 

@@ -16,10 +16,10 @@ public:
     }
     virtual ~clCSPartsInerface() {}
     virtual void Start() {}
-    virtual void M2() {}
+    virtual void Close() {}
     virtual void Update() {}
-    virtual void Animate() {}
     virtual void Draw() {}
+    virtual void Render() {}
 protected:
     void DrawSprite(int id, float a) {
         Draw2D_SpriteRGBA(obj, x, y, 1.0f, 1.0f, 1.0f, a, id, 0);
@@ -31,7 +31,7 @@ public:
     clCSPartsPedal();
     virtual ~clCSPartsPedal();
     virtual void Update();
-    virtual void Animate();
+    virtual void Draw();
 private:
     unsigned int flags;
     float timer;
@@ -43,7 +43,7 @@ public:
     clCSPartsHandle(int mode);
     virtual ~clCSPartsHandle() {}
     virtual void Update();
-    virtual void Animate();
+    virtual void Draw();
 private:
     unsigned int flags;
     float timer;
@@ -55,7 +55,7 @@ public:
     clCSPartsPageChange();
     virtual ~clCSPartsPageChange() {}
     virtual void Update();
-    virtual void Animate();
+    virtual void Draw();
 private:
     unsigned int flags;
     float timer;
