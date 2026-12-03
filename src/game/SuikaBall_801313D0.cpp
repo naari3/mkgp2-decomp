@@ -32,6 +32,7 @@ struct HsdClass {
 };
 
 #include "game/types/HsdRefObj.h"
+struct HSD_LObj : HsdRefObj {};
 
 #include "game/types/Quat.h"
 
@@ -79,6 +80,7 @@ struct clCGame : clJobRunner {
     clCGame() { phase = lbl_806D72B8; }
     virtual ~clCGame();
 };
+struct clCamera; struct clShadow;
 struct clCGameMR : clCGame {
     virtual int Update();
     virtual void Draw();
@@ -87,10 +89,10 @@ struct clCGameMR : clCGame {
     Destroyable *car;
     void *lakitu;
     void *environment;
-    Deletable *m18;
+    clCamera *scene;
     void *m1C;
-    Deletable *m20;
-    HsdRefObj *m24;
+    clShadow *shadow;
+    HSD_LObj *lights;
     int x28;
     void *hud;
     unsigned char active, bgmOn, finished, goalReached;
@@ -276,7 +278,7 @@ void SoundChannels_ClearAll(void);
 void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
-int HSD_LObjLoadDesc(void *desc);
+HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void ProcessSystemTick(int arg);
 void SoundDriver_GetOrCreate(int arg);
 int GetDisplayBufferIndex(void);
@@ -733,7 +735,7 @@ static inline void FreeBufs(SuikaBall *self)
 #include "game/types/KartDriver.h"
 
 #include "game/types/InputManager.h"
-#include "game/types/Camera.h"
+#include "game/types/clShadow.h"
 #include "game/types/CarObject.h"
 static inline int GetChara() { return g_characterId; }
 struct PlayerCar : CarObject {
@@ -971,10 +973,10 @@ clCGameMR::clCGameMR() {
     ItemObjectManager_Init();
     CourseObjectManager_Init();
     environment = new InputManager;
-    m24 = (HsdRefObj *)HSD_LObjLoadDesc(GetCourseDataPtr());
-    m20 = (Deletable *)new Camera (lbl_806D72F8, lbl_806D72B4, 0x100, 0x100, (int)m24);
-    SetActiveCamera(0, m20);
-    g_raceCamera = m20;
+    lights = HSD_LObjLoadDesc(GetCourseDataPtr());
+    shadow = new clShadow(lbl_806D72F8, lbl_806D72B4, 0x100, 0x100, lights);
+    SetActiveCamera(0, shadow);
+    g_raceCamera = shadow;
     ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr());
     lbl_806D12BC = 0;
@@ -988,19 +990,19 @@ clCGameMR::clCGameMR() {
     }
     SetPlayerCarObject(car);
     lakitu = new LakituStart("jyugemu_start.dat", 0, lbl_806D72B8, lbl_806D72B8, lbl_806D72B8);
-    m18 = (Deletable *)new clCamera(*GetKartModelNameEntry(g_characterId, -1));
+    scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     m1C = new ChallengeGoalCamera;
     ProcessSystemTick(0);
-    Scene3D_GetCameraPos(m18, &camA, &camB);
+    Scene3D_GetCameraPos(scene, &camA, &camB);
     camA += lbl_806D729C;
-    Scene3D_SetupProjection(m18, camA, camB);
+    Scene3D_SetupProjection(scene, camA, camB);
     hud = new HUD(0);
     HUD_RegisterOverlay(hud, 6, 0);
     HUD_RegisterOverlay(hud, 0x11, 0);
     HUD_RegisterOverlay(hud, 0x12, 0);
     HUD_RegisterOverlay(hud, 0xE, 0);
     g_lakituStartAnimDone = 0;
-    SetCourseScene3D(m18);
+    SetCourseScene3D(scene);
     g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     PreloadEffectResources(1);
@@ -1060,7 +1062,7 @@ clCGameMR::~clCGameMR()
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);
-        delete self->m18;
+        delete self->scene;
         LakituStart_Dtor(self->lakitu, 1);
         ChallengeGoalCamera_dtor(self->m1C, 1);
         SetPlayerCarObject(0);
@@ -1068,11 +1070,11 @@ clCGameMR::~clCGameMR()
             self->car->Destroy(1);
         }
         g_raceCamera = 0;
-        if (self->m20 != 0) {
-            delete self->m20;
+        if (self->shadow != 0) {
+            delete self->shadow;
         }
-        if (self->m24 != 0) {
-            HsdRef_Unref(self->m24);
+        if (self->lights != 0) {
+            HsdRef_Unref(self->lights);
         }
         CourseEnvironment_Dtor(self->environment, 1);
         fn_80254134(self->hud, 1);
@@ -1158,17 +1160,17 @@ int clCGameMR::Update()
         }
         CarObject_ApplyInput(self->car, pad->GetSteering(), accel, brake, IsRaceStarted());
         CarObject_FrameUpdate(self->car, 0);
-        KartItem_UpdateShadowBillboardAndViewport(self->car, self->m18, 0);
+        KartItem_UpdateShadowBillboardAndViewport(self->car, self->scene, 0);
     } else if (self->state < 0) {
         CarObject_ApplyInput(self->car, 0.0f, 0.0f, 0.0f, 1);
         KartMovement_SetSpeedScale(self->car, 0.5f);
         CarObject_FrameUpdate(self->car, 0);
-        KartItem_UpdateShadowBillboardAndViewport(self->car, self->m18, 0);
+        KartItem_UpdateShadowBillboardAndViewport(self->car, self->scene, 0);
     } else {
         CarObject_ApplyInput(self->car, 0.0f, 0.0f, 0.0f, 1);
         KartMovement_SetSpeedScale(self->car, 0.5f);
         CarObject_FrameUpdate(self->car, 0);
-        ChallengeGoalCamera_Update(self->m1C, self->m18, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car)));
+        ChallengeGoalCamera_Update(self->m1C, self->scene, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car)));
     }
     Fog_UpdateFromCourseScene3D();
     LakituStart_UpdateCountdown(self->lakitu);
@@ -1240,8 +1242,8 @@ int clCGameMR::Update()
         clNormal3D_Exec(slot->objB);
     }
     self->m60->Begin();
-    CObj_LoadProjMatrix(self->m18, &SuikaBall_Update_bss_80677C70);
-    CObj_ApplyScissor(self->m18, &SuikaBall_Update_bss_80677C7C);
+    CObj_LoadProjMatrix(self->scene, &SuikaBall_Update_bss_80677C70);
+    CObj_ApplyScissor(self->scene, &SuikaBall_Update_bss_80677C7C);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(SuikaBall_Update_bss_80677C70, SuikaBall_Update_bss_80677C7C);
     if (IsRaceStarted() && self->finished == 0 && g_raceTimeRemaining >= 0.0f) {
@@ -1264,11 +1266,11 @@ int clCGameMR::Update()
             if (self->goalReached != 0) {
                 KartMovement_ResetOnGoal(CarObject_GetRenderObj(self->car));
                 HudManager_ShowChallengeResult(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), 0);
-                Object_SetByte10_Return1(self->m18, 1);
+                Object_SetByte10_Return1(self->scene, 1);
                 SoundMgr_Play(0xd6);
             } else {
                 HudManager_ShowChallengeResult(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), 0);
-                Object_SetByte10_Return1(self->m18, 1);
+                Object_SetByte10_Return1(self->scene, 1);
             }
             NokoNokoChallenge_SaveResult(self, self->coins, self->goalReached);
             g_raceEnded = 1;
@@ -1290,10 +1292,10 @@ void clCGameMR::Draw()
     if (self->active == 0) {
         return;
     }
-    if (self->m18->Begin() == 1) {
+    if (self->scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         TransparentDraw_SortAndDispatch();
-        CObj_DebugVizPathFlush(self->m18);
+        CObj_DebugVizPathFlush(self->scene);
         SceneFog_Apply();
         KartItem_RenderPipelinedWithEffects(self->car, 0);
         Object_RenderJObjIfWithinRange(self->lakitu);
@@ -1331,7 +1333,7 @@ void clCGameMR::Draw()
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
         HudManager_DrawMasked(self->hud, lbl_806DC1B0 | lbl_806DC190);
-        self->m18->End();
+        self->scene->Render();
     }
     HudManager_DrawMasked(self->hud, lbl_806DC1B8);
     HudManager_DrawAll(self->hud);
