@@ -5,8 +5,8 @@ typedef struct KartTuningEntry {
 } KartTuningEntry;
 
 typedef struct BaseSpeed {
-    float max;
-    float min;
+    float min;  /* 145..180 in the race table */
+    float max;  /* 160..200 */
 } BaseSpeed;
 
 #include "game/types/ItemList.h"
@@ -3174,12 +3174,12 @@ static inline const BaseSpeed *BaseSpeedEntry(int cup, int round) {
     return p;
 }
 
-float GetBaseSpeedMin(void *param, int cup, int round) {
-    return BaseSpeedEntry(cup, round)->min;
-}
-
 float GetBaseSpeedMax(void *param, int cup, int round) {
     return BaseSpeedEntry(cup, round)->max;
+}
+
+float GetBaseSpeedMin(void *param, int cup, int round) {
+    return BaseSpeedEntry(cup, round)->min;
 }
 
 int fn_801DE6E0(void) {

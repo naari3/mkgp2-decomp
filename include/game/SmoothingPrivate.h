@@ -41,10 +41,10 @@ struct SmoothingState {
     float previousZ;
     char reserved64[0x4];
     float speed;
-    float smoothYaw;
-    float targetYaw;
-    float smoothPitch;
-    float targetPitch;
+    float minimumSpeed;
+    float targetMinimumSpeed;
+    float maximumSpeed;
+    float targetMaximumSpeed;
     float yaw;
     char reserved80[0x4];
     float matrixYaw;
