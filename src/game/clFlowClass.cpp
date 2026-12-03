@@ -1,3 +1,4 @@
+#pragma push
 /* clFlowClass: deferred original unit, definitions follow reverse text order. */
 #include "game/types/size_t.h"
 void *operator new(size_t);
@@ -6,7 +7,6 @@ void operator delete(void *);
 #include "game/types/clInputInterface.h"
 #include "game/types/AnimIds.h"
 #include "game/singleton.h"
-
 
 #include "game/types/InputState.h"
 struct clFlowClass_Update_rodata_8039A5A0_Pool { float f_000[255]; int i_3FC[27]; };
@@ -26,12 +26,6 @@ extern "C" unsigned char clFlowClass_Update_rodata_8039A5A0[];
 #else
 static unsigned char *const classAnimationPool = (unsigned char *)&flow_data::clFlowClass_Update_rodata_8039A5A0;
 #endif
-extern "C" const AnimIds lbl_8039AA08[1] = {
-    { { 13, 3, 8 } }
-};
-extern "C" const AnimIds lbl_8039AA14[1] = {
-    { { 10, 0, 5 } }
-};
 
 extern "C" {
 extern int g_gameMode, g_currentSceneState, g_ccClass;
@@ -391,7 +385,6 @@ int clFlowClass::Update() {
     return -1;
 }
 
-
 extern "C" {
 extern void SpriteAnim_Draw(Sprite *label);
 extern void SprSlot_Create(int id, int a, int b, int c, int d);
@@ -443,3 +436,66 @@ void clFlowClass::Draw() {
         SetPos(self->extra, 320.0f, 374.0f);
     }
 }
+#pragma pop
+
+/* ---- clFlowClass_TickConfirm (first in .text: -inline deferred emits in reverse order) ---- */
+#pragma push
+#include "game/FlowScene.h"
+extern "C" {
+extern const float lbl_806D9AF0, lbl_806D9AF4, lbl_806D9AF8;
+extern int g_ccClass, g_gameMode;
+extern signed char g_flowHintFade;
+void SpriteHandle_Destroy(int);
+void PlayDecideSE();
+int clFlowClass_TickConfirm(clFlowClass *self) {
+    AnimIds selected = {{13, 3, 8}};
+    AnimIds normal = {{10, 0, 5}};
+    if (self->result != -1) return self->result;
+    self->timeLeft -= lbl_806D9AF0;
+    InputMgr_GetPlayer(GetInputManager(), 0);
+    if (GetInput()->held == 1 || self->timeLeft < lbl_806D9AF4) {
+        SetRumbleMode(0, 1, 1);
+        if (GetInput()) {
+            InputState *input = GetInput();
+            input->enabled = 0;
+            input->held = 0;
+            input->edge = 0;
+        }
+        if (self->selection == 0) g_ccClass = 0;
+        if (self->selection == 1) g_ccClass = 1;
+        if (self->selection == 2) g_ccClass = 2;
+        if (g_gameMode != 2) {
+            g_gameMode = self->mode != 0;
+            self->result = 13;
+            self->count = 3;
+            for (int i = 0; i < 3; i++) {
+                if (self->sprites[i]) {
+                    if (i == self->selection) Sprite_SetupAnim(self->sprites[i], selected.values[i], 1, 0);
+                    else Sprite_SetupAnim(self->sprites[i], normal.values[i], 1, 0);
+                }
+            }
+        } else {
+            self->result = 12;
+            self->state = 9;
+            for (int i = 0; i < 3; i++) {
+                if (self->sprites[i] && i == self->selection) Sprite_SetupAnim(self->sprites[i], selected.values[i], 1, 0);
+            }
+        }
+        /* Releases 0x18 and 0x1C as sprite handles, although Update keeps
+         * flags there: this tick is from another version of the flow. */
+        if (self->selectedSpecial) SpriteHandle_Destroy(self->selectedSpecial);
+        if (self->indicatorStarted) SpriteHandle_Destroy(self->indicatorStarted);
+        if (self->extra) Sprite_SetupAnim(self->extra, 0x45, 1, 0);
+        Sprite_Destroy(self->indicator, 1);
+        self->indicator = 0;
+        self->selectedSpecial = 0;
+        self->indicatorStarted = 0;
+        self->timeLeft = lbl_806D9AF8;
+        g_flowHintFade = -1;
+        PlayDecideSE();
+    }
+    FlowTimer_Set(self->timeLeft);
+    return self->result;
+}
+}
+#pragma pop

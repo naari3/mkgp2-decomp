@@ -1,4 +1,3 @@
-#pragma cplusplus on
 #include <game/PathFollowerPrivate.h>
 
 #include "game/types/AIPairRecord.h"
@@ -128,12 +127,7 @@ extern "C" void PathFollower_Update(PathFollower *self)
         ResetFollower(self);
     }
 }
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
-#pragma cplusplus on
 /* Destructor of an object owning one path cursor. */
 class Owned801DC29C {
 public:
@@ -156,12 +150,7 @@ struct PathUser801DC29C {
 
 PathUser801DC29C::~PathUser801DC29C() {
 }
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
-#pragma cplusplus on
 
 PathFollower::PathFollower(FollowerDriver *owner, int id)
 {
@@ -183,8 +172,4 @@ PathFollower::PathFollower(FollowerDriver *owner, int id)
     cooldown = 0;
     requested = -1;
 }
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 

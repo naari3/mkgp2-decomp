@@ -1,4 +1,3 @@
-#pragma cplusplus on
 /* ASM-derived partial ABI views; Ghidra types were unavailable.
  * Only GabyouItem_ReturnToHandTick, .text [800FA3D8,800FA6DC).
  * TransformVec3 takes its third vector by value (caller-owned copy).
@@ -106,12 +105,7 @@ void GabyouItem_ReturnToHandTick(GabyouReturnItem *item, GabyouReturnContext *co
     else item->active = 1;
 }
 }
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
-#pragma cplusplus on
 /* Fall recovery state. Layouts describe only fields observed in this function. */
 struct GabyouItemFallView {
     unsigned char pad00[0x28];
@@ -238,12 +232,7 @@ void GabyouItem_FallRecoveryTick(GabyouItemFallView *item, GabyouFallContext *co
         item->active = 1;
 }
 }
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
-#pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
 /* Complete ASM-derived flight/lock-on state machine. Ghidra unavailable.
@@ -560,12 +549,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(FlightItem *item,FlightContext *c
     }
 }
 #pragma pop
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
-#pragma cplusplus on
 /* Tick state dispatch. Local views contain only the observed object fields. */
 struct GabyouTickContext {
     unsigned char pad00[4];
@@ -711,8 +695,4 @@ void GabyouItem_Tick(GabyouTickView *item) {
     if (context->timer10 != 0) --context->timer10;
 }
 }
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 

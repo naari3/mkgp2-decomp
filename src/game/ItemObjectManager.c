@@ -49,9 +49,6 @@ void ItemObjectManager_Update(void)
     ItemObjectManager_TickActiveItems(&g_itemObjectManager);
 }
 }
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
 /* ---- ItemObjectManager_Init.c ---- */
 #include "game/types/c_region.h"
@@ -61,7 +58,6 @@ C_REGION_BEGIN
  */
 #include "game/types/size_t.h"
 C_REGION_END
-#pragma cplusplus on
 #include "game/ItemModelTables.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/ItemObjectManager.h"
@@ -92,9 +88,6 @@ void ItemObjectManager_Init(void) {
     ItemHitRegistry_Reset();
 }
 }
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
 #pragma cplusplus reset
 

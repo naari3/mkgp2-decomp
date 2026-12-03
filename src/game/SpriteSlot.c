@@ -81,7 +81,6 @@ static inline void update_matrix__JointByName(HSD_JObj *jobj) {
     }
 }
 
-#pragma exceptions on
 void JointByName_GetLocalMatrix4x3(Mtx dst, JointByNameView *holder, char *name) {
     HSD_JObj *jobj;
     float(*mtx)[4];
@@ -564,15 +563,11 @@ void SpriteSlot_InitLoop(SpriteSlotInit* self, unsigned char modelIndex)
     }
 }
 }
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
 /* ---- SpriteSlot_InitNonLoop.c ---- */
 C_REGION_BEGIN
 /* Initialize the sprite slot and start the first model animation. */
 C_REGION_END
-#pragma cplusplus on
 
 void* operator new(size_t);
 void operator delete(void*);
@@ -602,7 +597,4 @@ void SpriteSlot_InitNonLoop(SpriteSlotInit* self, unsigned char modelIndex)
     }
 }
 }
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 

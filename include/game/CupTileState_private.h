@@ -26,7 +26,7 @@ struct CupTileOwner {
     unsigned char unlock154, unlock155;
 };
 struct CupTileInfo { short id, sub; float x, y; };
-extern "C" CupTileInfo g_cupIconIds[];
+
 
 struct RoundTileSlot {
     int state, variant, timer, frame;

@@ -896,8 +896,4 @@ CourseEnvironmentView *CourseEnvironment_Ctor(CourseEnvironmentView *self) {
 }
 }
 #pragma pop
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 

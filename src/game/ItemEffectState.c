@@ -1,5 +1,4 @@
 #pragma push
-#pragma exceptions off
 #include "game/types/ItemEffectCallback.h"
 
 #include "game/types/ItemEffectState.h"
@@ -128,13 +127,11 @@ extern "C" int ItemEffectMgr_TickPickLowestTimer(ItemEffectMgr *self)
     self->picked = best;
     return 1;
 }
-#pragma cplusplus reset
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif
 
 #pragma push
-#pragma exceptions off
 
 /* 0x8007B74C: reset an item effect state to its defaults. */
 void ItemEffectState_DefaultInit(ItemEffectState *st, int owner)

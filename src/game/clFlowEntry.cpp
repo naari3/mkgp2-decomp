@@ -168,3 +168,71 @@ void clFlowEntry::Draw() {
     if (timeLeft < 6.0f && fade) SpriteAnim_Draw(fade);
     if (card) ChoicePanel_Draw(card);
 }
+
+/* ---- clFlowEntry_Poll (first in .text: -inline deferred emits in reverse order) ---- */
+#include "game/types/reg_args.h"
+typedef clInputInterface InputPlayer;
+
+struct CardReader {
+    char pad00[0x10];
+    int stage;
+    char pad14[4];
+    int result;
+    int GetResult() {
+        if (stage < 2) {
+            return 2;
+        }
+        return result;
+    }
+};
+
+extern "C" {
+extern int g_gameMode;
+extern const float lbl_806D9960;
+void *GetInputManager(void);
+InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
+int CountPeersWithRole(int role);
+int PcbSync_CountJoinedPcbsAdvancedKarts(void);
+float PcbSyncTable_GetMyValue(void);
+void SetTimerModeEnabled(int enable);
+void SetLocalPcbRole(int role);
+void SetRumbleMode(int a, int b, int c);
+void SetPcbScratchFlag_806d11a4(void);
+}
+
+/* fakematch (pragma): Update calls this, the deferred inliner would inline it.
+ * natural: no pragma; the joined unit then inlines the call (Update 0x444 bytes). */
+#pragma push
+#pragma auto_inline off
+extern "C" int clFlowEntry_Poll(clFlowEntry *self) {
+    InputPlayer *pad;
+    int peers;
+
+    if (self->next != -1) {
+        return self->next;
+    }
+    pad = InputMgr_GetPlayer(GetInputManager(), 0);
+    peers = CountPeersWithRole(1);
+    if (PcbSync_CountJoinedPcbsAdvancedKarts() <= peers) {
+        self->done = 1;
+    } else if (PcbSyncTable_GetMyValue() <= lbl_806D9960) {
+        self->done = 1;
+    } else if (self->cardMode && !self->cardDone) {
+        if (((CardReader *)self->card)->GetResult() == 1) {
+            ChoicePanel_Close(self->card);
+            self->cardDone = 1;
+        } else if (((CardReader *)self->card)->GetResult() == 0) {
+            ChoicePanel_Close(self->card);
+            self->cardDone = 1;
+            g_gameMode = 0;
+            SetTimerModeEnabled(0);
+            SetLocalPcbRole(0);
+            self->next = 9;
+        }
+    } else if (pad->GetPressed(0x2000) != 0) {
+        SetRumbleMode(0, 1, 1);
+        SetPcbScratchFlag_806d11a4();
+    }
+    return self->next;
+}
+#pragma pop

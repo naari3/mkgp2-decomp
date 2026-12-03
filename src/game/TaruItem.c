@@ -191,7 +191,6 @@ static inline void TaruItem_StopRollSE(ItemWorkCommon *sub)
     }
 }
 
-#pragma exceptions on
 void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallResult;
@@ -421,7 +420,6 @@ extern void Matrix4_PreMultiplyRotZ(float, float *, float *);
 extern void Mtx44_Translate(float *, float *, Vec3 *);
 extern void DbgScene_CopyMatrix3x4Transpose(void *, float *);
 extern char lbl_8032F458[], lbl_8032F468[];
-#pragma exceptions on
 void TaruItem_Dispatch_25(Item *item)
 {
     TaruState *state = (TaruState *)((char *)item + 0xec);

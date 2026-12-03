@@ -168,12 +168,8 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(float *pos, floa
     return found;
 }
 #pragma pop
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
 #pragma push
-#pragma use_lmw_stmw on
 C_REGION_BEGIN
 /*
  * Ground-height query, 0x80035700..0x80035AE4.
@@ -235,9 +231,6 @@ extern "C" unsigned char Terrain_GetGroundHeight(float *pos, float *outHeight, f
     return 0;
 }
 #pragma pop
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -313,9 +306,6 @@ extern "C" unsigned char Terrain_RaycastWall(const Vec3 *from, const Vec3 *to, V
     }
 }
 #pragma pop
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
 /*
  * Course collision grid lookup, 0x80035ED4..0x80036154.
@@ -371,7 +361,6 @@ unsigned char Terrain_FindTriangleAtPosition(TerrainStepper *stepper, float x, f
 }
 
 #pragma push
-#pragma exceptions off
 /* 2D (XZ) segment intersection, 0x80036154..0x80036278. */
 
 unsigned char Math_SegmentIntersection2D(void *self, float ax, float az, float bx, float bz, float cx, float cz, float dx,
@@ -493,7 +482,6 @@ unsigned char Terrain_WallSegmentTest(TerrainStepper *hit, TerrainCell *list, Te
 #pragma pop
 
 #pragma push
-#pragma exceptions off
 /* g_collisionData is two words (sdata_806CED58.c): the grid, then b. */
 void Collision_SetGlobalData(void *a, void *b) {
     void **data = (void **)&g_collisionData;

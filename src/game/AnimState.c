@@ -430,7 +430,4 @@ void AnimStatePool_ZeroInit(void) {
     g_animStatePool[31] = 0;
 }
 C_REGION_END
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 

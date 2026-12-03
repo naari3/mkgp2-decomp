@@ -79,10 +79,8 @@ int ISESlot_TickIfActiveNotBattle6(ISESlot *slot, KartDriver *target, KartDriver
 }
 
 #pragma push
-#pragma exceptions off
 /* Forward an equipment-slot command to the bound item's work bytes. */
 
-#pragma exceptions on
 int ISESlot_StopEffect(ISESlot *self, int idx, unsigned char value) {
     struct ItemObject *item;
     if (self->active == 0) {
@@ -97,7 +95,6 @@ int ISESlot_StopEffect(ISESlot *self, int idx, unsigned char value) {
 #pragma pop
 
 #pragma push
-#pragma exceptions off
 
 int ISESlot_StartCleanup(ISESlot *slot, int mode)
 {

@@ -1390,18 +1390,6 @@
     "extabindex_MukadeItem_TickHeldOrSnake_3839": "@eti_80023E10",
     "extabindex_MukadeItem_Dispatch_3839": "@eti_80023E1C"
   },
-  "src/game/clFlowCup.c": {
-    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
-    "__dt__9clFlowCupFv": "clFlowCup_Dtor",
-    "Update__9clFlowCupFv": "clFlowCup_Update",
-    "Draw__9clFlowCupFv": "clFlowCup_Draw",
-    "__ct__13clFlowProcessFv": "InitializeFrameSelection",
-    "__RTTI__13clFlowProcess": "clFlowCup_data_806CFDE0",
-    "@370": "clFlowCup_data_8049AE50",
-    "@369": "clFlowCup",
-    "@371": "lbl_8039B2F4"
-  },
   "src/game/clFlowRound.c": {
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -4656,15 +4644,20 @@
     "@60": "@etb_8001CA24",
     "@61": "@eti_8002AD28"
   },
-  "src/game/ItemSelectChildSpriteCtor.cpp": {
+  "src/game/ItemSelectChildSprite.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
     "__dt__23VHolder<12clIntCounter>Fv": "dtor_801F2724",
     "__dt__25VHolder<14clFloatCounter>Fv": "dtor_801F4A80",
-    "__dt__14clFloatCounterFv": "TweenInterp_Dtor"
-  },
-  "src/game/ItemSelectChildSpriteDtor.cpp": {
-    "__dt__14clFloatCounterFv": "TweenInterp_Dtor"
+    "__dt__14clFloatCounterFv": "TweenInterp_Dtor",
+    "childScales": "global:ItemSelectChildSpriteDraw_rodata_803E5878",
+    "childCurves": "global:lbl_803E5884",
+    "childOrigins": "global:lbl_803E5C74",
+    "childEffectPositions": "global:lbl_803E5C94",
+    "childOffsets": "global:lbl_803E5CA4",
+    "childIntCounterName": "global:lbl_803E5CB4",
+    "childCounterInterfaceName": "global:lbl_803E5CC4",
+    "childFloatCounterName": "global:lbl_803E5CD8"
   },
   "src/game/objtable/ZoneTable.cpp": {
     "__nw__FUl": "Alloc",
@@ -6444,13 +6437,6 @@
     "@148": "@eti_8002B34C",
     "@176": "@eti_8002B358"
   },
-  "src/game/CupTile_StateChange.cpp": {
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "@139": "@etb_80014234",
-    "@140": "@eti_80027DF4"
-  },
   "src/game/clFlowGpPlease.cpp": {
     "__ct__9FadeTrackFv": "GpTween_ctor",
     "__dt__15GpPayloadHolderFv": "dtor_801CDBB8",
@@ -6590,11 +6576,6 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/FigureSlot_Tick.cpp": {
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
   "src/game/Sprite_CreateOnce.cpp": {
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
@@ -6714,20 +6695,6 @@
     "@145": "@etb_8000D744",
     "@192": "@etb_8000D75C",
     "@246": "@etb_8000D764"
-  },
-  "src/game/ItemSelectChildSpriteDraw.cpp": {
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__dt__7ResCtrlFv": "dtor_80082960",
-    "childScales": "global:ItemSelectChildSpriteDraw_rodata_803E5878",
-    "childCurves": "global:lbl_803E5884",
-    "childOrigins": "global:lbl_803E5C74",
-    "childEffectPositions": "global:lbl_803E5C94",
-    "childOffsets": "global:lbl_803E5CA4",
-    "childIntCounterName": "global:lbl_803E5CB4",
-    "childCounterInterfaceName": "global:lbl_803E5CC4",
-    "childFloatCounterName": "global:lbl_803E5CD8",
-    "@145": "@etb_8001CBC4",
-    "@146": "@eti_8002AEB4"
   },
   "src/game/CardReward_nm1.cpp": {
     "__nwa__FUl": "AllocArray",
@@ -8306,44 +8273,6 @@
     "@372": "@etb_8001DCE8",
     "@373": "@eti_8002B460",
     "__RTTI__16clCDispInterface": "data_804EEC98_data_806D08E0"
-  },
-  "src/game/clFlowEntry.cpp": {
-    "__RTTI__11clFlowEntry": "global:__RTTI__11clFlowEntry",
-    "__RTTI__13clFlowProcess": "global:lbl_806CFD80",
-    "@120": "global:clFlowEntry",
-    "@121": "global:lbl_8049A86C",
-    "@122": "global:lbl_8039985C",
-    "@132": "@etb_80013124",
-    "@205": "@etb_8001312C",
-    "@220": "@etb_80013144",
-    "@249": "@etb_8001314C",
-    "__ct__13clFlowProcessFv": "InitializeFrameSelection",
-    "__ct__6SpriteFiiff": "SpriteAnim_Create",
-    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
-    "__ct__11ChoicePanelFiii": "ChoicePanel_ctor",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/clFlowClass.cpp": {
-    "@275": "clFlowClass",
-    "@277": "lbl_8039AA2C",
-    "@276": "lbl_8049AA00",
-    "@619": "jumptable_8049AA20",
-    "__ct__13clFlowProcessFv": "InitializeFrameSelection",
-    "__RTTI__13clFlowProcess": "lbl_806CFDB0",
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
-    "__ct__6SpriteFiiff": "SpriteAnim_Create",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/clFlowFigure.cpp": {
-    "@60": "clFlowFigure",
-    "@62": "lbl_8039FCC0",
-    "@61": "lbl_8049BBFC",
-    "__ct__13clFlowProcessFv": "InitializeFrameSelection",
-    "__RTTI__13clFlowProcess": "lbl_806CFED8",
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
-    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams"
   },
   "src/game/clMnCardT01.cpp": {
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
@@ -10963,5 +10892,97 @@
     "@1775": "@eti_800299FC",
     "@1782": "@etb_80019324",
     "@1783": "@eti_80029A08"
+  },
+  "src/game/clFlowEntry.cpp": {
+    "__RTTI__11clFlowEntry": "global:__RTTI__11clFlowEntry",
+    "__RTTI__13clFlowProcess": "global:lbl_806CFD80",
+    "@144": "global:clFlowEntry",
+    "@146": "global:lbl_8039985C",
+    "@145": "global:lbl_8049A86C",
+    "__ct__13clFlowProcessFv": "InitializeFrameSelection",
+    "__ct__6SpriteFiiff": "SpriteAnim_Create",
+    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
+    "__ct__11ChoicePanelFiii": "ChoicePanel_ctor",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@177": "@etb_8001311C",
+    "@178": "@eti_800279C8",
+    "@187": "@etb_80013124",
+    "@188": "@eti_800279D4",
+    "@260": "@etb_8001312C",
+    "@261": "@eti_800279E0",
+    "@275": "@etb_80013144",
+    "@276": "@eti_800279EC",
+    "@304": "@etb_8001314C",
+    "@305": "@eti_800279F8"
+  },
+  "src/game/clFlowClass.cpp": {
+    "@297": "lbl_8039AA08",
+    "@298": "lbl_8039AA14",
+    "@339": "clFlowClass",
+    "@341": "lbl_8039AA2C",
+    "@340": "lbl_8049AA00",
+    "@750": "jumptable_8049AA20",
+    "__ct__13clFlowProcessFv": "InitializeFrameSelection",
+    "__RTTI__13clFlowProcess": "lbl_806CFDB0",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiiff": "SpriteAnim_Create",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@407": "@etb_80013D9C",
+    "@408": "@eti_80027D10",
+    "@458": "@etb_80013DA4",
+    "@459": "@eti_80027D1C",
+    "@754": "@etb_80013DAC",
+    "@755": "@eti_80027D28",
+    "@771": "@etb_80013E04",
+    "@772": "@eti_80027D34",
+    "@804": "@etb_80013E0C",
+    "@805": "@eti_80027D40"
+  },
+  "src/game/clFlowCup.c": {
+    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
+    "__dt__9clFlowCupFv": "clFlowCup_Dtor",
+    "Update__9clFlowCupFv": "clFlowCup_Update",
+    "Draw__9clFlowCupFv": "clFlowCup_Draw",
+    "__ct__13clFlowProcessFv": "InitializeFrameSelection",
+    "__RTTI__13clFlowProcess": "clFlowCup_data_806CFDE0",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@518": "clFlowCup",
+    "@520": "lbl_8039B2F4",
+    "@519": "clFlowCup_data_8049AE50",
+    "@612": "@etb_8001420C",
+    "@613": "@eti_80027DE8",
+    "@744": "@etb_80014234",
+    "@745": "@eti_80027DF4",
+    "@822": "@etb_8001428C",
+    "@823": "@eti_80027E00",
+    "@1101": "@etb_80014294",
+    "@1102": "@eti_80027E0C",
+    "@1134": "@etb_800142DC",
+    "@1135": "@eti_80027E18",
+    "@1221": "@etb_800142E4",
+    "@1222": "@eti_80027E24"
+  },
+  "src/game/clFlowFigure.cpp": {
+    "__ct__13clFlowProcessFv": "InitializeFrameSelection",
+    "__RTTI__13clFlowProcess": "lbl_806CFED8",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
+    "@131": "clFlowFigure",
+    "@133": "lbl_8039FCC0",
+    "@132": "lbl_8049BBFC",
+    "@179": "@etb_80015588",
+    "@180": "@eti_80028208",
+    "@192": "@etb_80015590",
+    "@193": "@eti_80028214",
+    "@213": "@etb_80015598",
+    "@214": "@eti_80028220",
+    "@226": "@etb_800155A0",
+    "@227": "@eti_8002822C",
+    "@250": "@etb_800155A8",
+    "@251": "@eti_80028238"
   }
 }

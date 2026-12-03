@@ -4,7 +4,6 @@
 #include "game/types/FinalLapBanner.h"
 #pragma cplusplus reset
 #pragma push
-#pragma exceptions off
 /*
  * LapBannerScene @ 0x800882B8..0x80088700 (.text)
  *
@@ -131,7 +130,6 @@ static inline void set_rotation_y(void *obj, float v) {
     set_mtx_dirty(jobj);
 }
 
-#pragma exceptions on
 void LapBannerScene_TriggerBannerAnim(LapBannerScene *self) {
     float zero = lbl_806D3250;
     float step = lbl_806D3254;
@@ -278,8 +276,4 @@ FinalLapBanner::FinalLapBanner(void *drv)
     set_scale((HSD_JObj *)Archive_GetRootJObj(obj), &pos);
     driver = drv;
 }
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 

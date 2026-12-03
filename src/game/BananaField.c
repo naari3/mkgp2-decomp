@@ -149,7 +149,6 @@ BananaField::BananaField(int course) {
         }
     }
 }
-#pragma cplusplus reset
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif

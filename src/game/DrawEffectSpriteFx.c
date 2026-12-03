@@ -625,9 +625,7 @@ static inline void *GetDrawManager() {
 #pragma cplusplus on
 void *operator new(size_t);
 void operator delete(void *);
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" void VfxSpritePopup_TickType0(Popup *p);
 #pragma cplusplus reset
 
@@ -707,7 +705,6 @@ extern "C" void DebrisArray_Update(DebrisArray *self);
 
 #pragma cplusplus on
 #pragma push
-#pragma use_lmw_stmw on
 extern "C" void DebrisArray_Update(DebrisArray *self)
 {
     switch (self->state) {
@@ -733,14 +730,12 @@ extern "C" void DebrisArray_Update(DebrisArray *self)
 #pragma cplusplus reset
 
 #pragma push
-#pragma use_lmw_stmw on
 void DebrisArray_DrawCb(DebrisArray *self) {
  clDrawMan_AddSorted_DepthRange(GetDrawManager(),(void *)DebrisArray_DrawForward,self,self->position.x,self->position.y,self->position.z,0.0f);
 }
 #pragma pop
 
 #pragma push
-#pragma use_lmw_stmw on
 /* ---- DebrisArray_DrawForward.c ---- */
 void DebrisArray_DrawForward(DebrisArray *self) {
     clItemBoxResponder_Rebind(self->responder);
@@ -748,7 +743,6 @@ void DebrisArray_DrawForward(DebrisArray *self) {
 #pragma pop
 
 #pragma push
-#pragma use_lmw_stmw on
 /* ---- SpawnRisingTextAndBurst.c ---- */
 void SpawnRisingTextAndBurst(void *effect)
 {
@@ -759,7 +753,6 @@ void SpawnRisingTextAndBurst(void *effect)
 #pragma pop
 
 #pragma push
-#pragma use_lmw_stmw on
 /* ---- RisingTextSprite_Update.c ---- */
 /* RisingTextSprite_Update (0x800B4804): screen-space text sprite (id 0x91)
  * that rises from the screen centre while growing, then is freed once it
@@ -902,7 +895,6 @@ void ParticleBurst_Update(DrawEffect *self)
 #pragma pop
 
 #pragma push
-#pragma use_lmw_stmw on
 void ParticleBurst_DrawCb(DrawEffect *self) {
     PBVec3 p = {0.0f, 0.0f, 1.0f};
     Mtx44_TransformVec3_ByValue__ParticleBurst(p, &lbl_805DF3D0.world[0][0], p);

@@ -2452,7 +2452,4 @@ extern "C" int PCBComm_Init(void)
 #undef g_slots
 #undef g_snaps
 #pragma pop
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 

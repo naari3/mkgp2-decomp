@@ -211,7 +211,6 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec3 a0, float *a1,
 extern void Vec3_Copy(Vec3 *, Vec3 *);
 extern const float lbl_806D5F18, lbl_806D5F1C, lbl_806D5F20, lbl_806D5F2C;
 extern const float lbl_806D5F40, lbl_806D5F44, lbl_806D5F48;
-#pragma exceptions on
 void OnchiSpeaker_State2_Flight(Item *item, OnchiFlightState *state)
 {
     Vec3 initialRoot;
@@ -336,7 +335,6 @@ static inline void BounceSpeaker(Item *item, Vec3 *wall)
     Item_BounceOffWall(0.2f, 2.0f, item, *wall, 203, 2);
 }
 
-#pragma exceptions on
 void OnchiSpeaker_State1_Held(Item *item, State *state)
 {
     Vec3 wall;
@@ -512,7 +510,6 @@ static inline void SpriteSlot_SetTransform_ByValue(void *a0, Vec3 a1, Vec3 a2, f
 #endif
 extern void SpriteSlot_TickAnim(void *);
 extern const float lbl_806D5F18, lbl_806D5F1C, lbl_806D5F20, lbl_806D5F24, lbl_806D5F28;
-#pragma exceptions on
 void ItemObject_Tick_Kind3c_OnchiSpeaker(Item *item)
 {
     OnchiSpeakerTickState *state = (OnchiSpeakerTickState *)((char *)item + 0xec);
