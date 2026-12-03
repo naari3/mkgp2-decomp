@@ -177,7 +177,6 @@ extern void *__vt__9clCGameDK[];
 extern void Alloc();
 extern void CarObject_Init();
 extern void ChallengeGoalCamera_Init();
-extern void GameMode_BaseInit();
 extern void HUD_Init();
 extern void InputManager_Init();
 extern void Scene3D_Init();

@@ -38,7 +38,6 @@ extern void DeadCounter_Set_806d0fb8(int);
 extern void OverlayText(int, int, int, const char *, ...);
 extern InputObject **GetInputManager(void);
 extern InputObject *InputMgr_GetPlayer(InputObject **mgr, unsigned int playerIdx);
-extern void GameMode_BaseInit(void *self);
 extern void *__dt__11clJobRunnerFv(void *self, short flag);
 extern void MemoryManager_TimedFree(void *);
 
