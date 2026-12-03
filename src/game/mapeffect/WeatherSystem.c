@@ -153,19 +153,22 @@ void WeatherSystem_SetReverseWarning(unsigned char on) {
     }
 }
 
-void fn_8016C4CC(unsigned char on) {
+/* The next three start/stop the looping SEs 0xA8, 0xCA and 0xBF (counted:
+ * 0xBF plays while any request is open); WeatherSystem_Update fades them in
+ * and out and ducks the BGM under them. */
+void WeatherSystem_SetDuckLoopA8(unsigned char on) {
     if (g_weatherSystem) {
         WeatherSystem_Command(g_weatherSystem, 6, on != 0);
     }
 }
 
-void fn_8016C488(unsigned char on) {
+void WeatherSystem_SetDuckLoopCA(unsigned char on) {
     if (g_weatherSystem) {
         WeatherSystem_Command(g_weatherSystem, 7, on != 0);
     }
 }
 
-void fn_8016C444(unsigned char on) {
+void WeatherSystem_CountDuckLoopBF(unsigned char on) {
     if (g_weatherSystem) {
         WeatherSystem_Command(g_weatherSystem, 8, on != 0);
     }

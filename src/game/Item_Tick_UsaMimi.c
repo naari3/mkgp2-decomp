@@ -8,9 +8,9 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void fn_80115894(ItemObject *self, ItemWorkCommon *sub);
-extern void fn_8011562C(ItemObject *self, ItemWorkCommon *sub);
-extern void fn_80115474(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
@@ -78,20 +78,20 @@ void Item_Tick_UsaMimi(ItemObject *self)
             }
             break;
         case 1:
-            fn_80115894(self, sub);
+            Item_UsaMimi_Homing(self, sub);
             break;
         }
         break;
     case 2:
         switch (self->mode) {
         case 0:
-            fn_8011562C(self, sub);
+            Item_UsaMimi_HitRebound(self, sub);
             break;
         case 1:
-            fn_80115474(self, sub);
+            Item_UsaMimi_DropAndFade(self, sub);
             break;
         case 4:
-            fn_80115474(self, sub);
+            Item_UsaMimi_DropAndFade(self, sub);
             break;
         case 6:
             switch (self->step) {
@@ -112,10 +112,10 @@ void Item_Tick_UsaMimi(ItemObject *self)
             }
             break;
         case 7:
-            fn_80115474(self, sub);
+            Item_UsaMimi_DropAndFade(self, sub);
             break;
         case 5:
-            fn_80115474(self, sub);
+            Item_UsaMimi_DropAndFade(self, sub);
             break;
         }
         break;

@@ -25,7 +25,7 @@ extern const float lbl_806D68C0;
 extern const float lbl_806D68CC;
 extern const float lbl_806D68D0;
 
-void fn_8010EA84(ItemObject *self, ItemWorkCommon *sub)
+void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 {
     float m1[16];
     float inv[16];

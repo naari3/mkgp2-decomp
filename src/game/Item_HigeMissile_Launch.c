@@ -24,7 +24,7 @@ extern const float lbl_806D69DC;
 extern const float lbl_806D69D0;
 extern const float lbl_806D6A04;
 
-void fn_80113500(ItemObject *self, ItemWorkCommon *sub)
+void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
 {
     int i;
     unsigned char *e;

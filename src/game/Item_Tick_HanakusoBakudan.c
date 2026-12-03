@@ -3,8 +3,8 @@
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_8010EC6C(ItemObject *self, ItemWorkCommon *sub);
-extern void fn_8010EA84(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
@@ -38,12 +38,12 @@ void Item_Tick_HanakusoBakudan(ItemObject *self)
         self->state = 1;
         self->step = 0;
     case 1:
-        fn_8010EC6C(self, sub);
+        Item_HanakusoBakudan_Dropped(self, sub);
         break;
     case 2:
         switch (self->mode) {
         case 0:
-            fn_8010EA84(self, sub);
+            Item_HanakusoBakudan_StickAndFade(self, sub);
             break;
         case 3:
             switch (self->step) {
@@ -63,7 +63,7 @@ void Item_Tick_HanakusoBakudan(ItemObject *self)
             }
             break;
         case 4:
-            fn_8010EA84(self, sub);
+            Item_HanakusoBakudan_StickAndFade(self, sub);
             break;
         case 6:
             switch (self->step) {
@@ -84,13 +84,13 @@ void Item_Tick_HanakusoBakudan(ItemObject *self)
             }
             break;
         case 7:
-            fn_8010EA84(self, sub);
+            Item_HanakusoBakudan_StickAndFade(self, sub);
             break;
         case 8:
-            fn_8010EA84(self, sub);
+            Item_HanakusoBakudan_StickAndFade(self, sub);
             break;
         case 9:
-            fn_8010EA84(self, sub);
+            Item_HanakusoBakudan_StickAndFade(self, sub);
             break;
         }
         break;

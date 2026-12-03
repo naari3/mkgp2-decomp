@@ -25,7 +25,7 @@ extern float lbl_806D6C4C;
 extern float lbl_806D6C28;
 extern float lbl_806D6C50;
 
-void fn_80119F80(ItemObject *self, ItemWorkCommon *sub)
+void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
 {
     float m[16];
     Vec v;

@@ -20,34 +20,23 @@ extern float Vec3_ToYaw(float *v);
 extern void GetSpawnPosition(float *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, float *anchor);
+extern void *DrawEffect_SpawnDirect(void *fn);
+extern void Effect_Res76_MatrixSource_Init(void);
 extern void RaceVoice_OnItemMove(float *pos);
-extern void Vec3_Add_DestFirst(float *dst, float *a, float *b);
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag);
-extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, float *normal, int se, int flag);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
 extern int g_ccClass;
 
 
-
-void fn_80115894(ItemObject *self, ItemWorkCommon *sub)
+void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
-    Vec wallResult;
     Vec posCopy;
-    Vec sePos2;
     Vec localPos;
     Vec localVel;
-    Vec sePos;
-    Vec wallVec;
     float range;
     float speedCap;
     int collision;
 
     switch (self->subStep) {
     case 0:
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
         self->hitState = 1;
@@ -57,21 +46,26 @@ void fn_80115894(ItemObject *self, ItemWorkCommon *sub)
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
+        sub->fx = DrawEffect_SpawnDirect(Effect_Res76_MatrixSource_Init);
         self->subStep++;
     case 1:
         break;
     }
-    Item_HomingScanAndSteer(self, &self->rotation.y, 0);
     range = (g_ccClass == 0) ? 1.0f : 2.0f;
     speedCap = (g_ccClass == 0) ? 17.0f : 22.0f;
     Item_AccelClampVelocity(self, speedCap, range);
     RaceVoice_OnItemMove(&self->position.x);
+    Item_HomingScanAndSteer(self, &self->rotation.y, 0);
     Item_DecayVelocityScalar(self, 2.0f);
     collision = ItemCollision_Check(self);
     switch (collision) {
     case 1:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                     (short)ItemAlias_HitRemapLookup(self->kind), 0);
+    case 2:
+        if (collision == 2) {
+            RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+        }
         sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
@@ -83,19 +77,6 @@ void fn_80115894(ItemObject *self, ItemWorkCommon *sub)
         self->state = 2;
         self->step = 0;
         self->mode = 0;
-        return;
-    case 2:
-        RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
-        ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
-        self->velocity.x *= 0.6f;
-        self->velocity.z *= 0.6f;
-        self->velocity.y = 2.0f;
-        sePos2 = self->position;
-        SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos2, 0);
-        self->state = 2;
-        self->step = 0;
-        self->mode = 1;
         return;
     case 3:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
@@ -119,12 +100,7 @@ void fn_80115894(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         if ((int)self->hitSource == 1) {
-            Vec3_Add_DestFirst(&self->velocity.x, &self->velocity.x, &self->hitImpulse.x);
-            self->velocity.y = 2.0f;
-            self->velocity.x *= 0.1f;
-            self->velocity.z *= 0.1f;
-            sePos = self->position;
-            SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos, 0);
+            GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
             self->state = 2;
             self->step = 0;
             self->mode = 4;
@@ -135,12 +111,10 @@ void fn_80115894(ItemObject *self, ItemWorkCommon *sub)
         self->mode = 6;
         return;
     }
-    if (Item_CheckWallCollision(self, (float *)&wallResult, 0) != 0) {
+    if (Item_CheckWallCollision(self, 0, 0) != 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        wallVec = wallResult;
-        Item_BounceOffWall(0.1f, 2.0f, self, (float *)&wallVec, 0xcb, 2);
-        self->rotation.y = Vec3_ToYaw(&self->velocity.x);
+        GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
         self->state = 2;
         self->step = 0;
         self->mode = 7;
@@ -149,9 +123,9 @@ void fn_80115894(ItemObject *self, ItemWorkCommon *sub)
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        self->sprite.animated = 0;
-        self->state = 3;
+        self->state = 2;
         self->step = 0;
+        self->mode = 5;
         return;
     }
     if (sub->timers[0] != 0) {
@@ -159,9 +133,6 @@ void fn_80115894(ItemObject *self, ItemWorkCommon *sub)
     }
     ItemTracker_ReleaseLock(self);
     self->hitState = 0;
-    self->velocity.y = 2.0f;
-    self->velocity.x *= 0.1f;
-    self->velocity.z *= 0.1f;
     self->state = 2;
     self->step = 0;
     self->mode = 5;

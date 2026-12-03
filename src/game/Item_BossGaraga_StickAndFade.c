@@ -17,7 +17,7 @@ extern const float lbl_806D67BC;
 extern const float lbl_806D67AC;
 extern const float lbl_806D678C;
 
-void fn_8010AA54(ItemObject *self, ItemWorkCommon *sub)
+void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec kpos;
     Vec root;

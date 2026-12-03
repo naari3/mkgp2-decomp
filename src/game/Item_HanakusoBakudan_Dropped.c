@@ -21,7 +21,7 @@ extern void GetSpawnPosition(float *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, int a);
 
-void fn_8010EC6C(ItemObject *self, ItemWorkCommon *sub)
+void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec localPos;
     Vec localVel;
