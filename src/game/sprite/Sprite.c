@@ -40,7 +40,7 @@ typedef struct SprSlotState {
     ResCtrl rc;
 } SprSlotState;
 
-extern SprSlotState lbl_8067897C;
+extern SprSlotState g_sprSlotState;
 
 const char *SpriteAnim_GetName(SpriteAnim *s);
 int SpriteAnim_IsPlaying(SpriteAnim *s);
@@ -459,17 +459,17 @@ int Sprite_SetAnimParam(SpriteAnim *s, short key, short val) {
 }
 
 extern BackupData g_backupData;
-extern Remap lbl_806CFD00[1];
-extern const char *lbl_80496428[];
+extern Remap g_spriteAnimRegionRemap[1];
+extern const char *g_spriteAnimNames[];
 
 static inline int Remap_(int id) {
     int i;
     if (!g_backupData.region) {
         return id;
     }
-    for (i = 0; lbl_806CFD00[i].from != -1; i++) {
-        if (id == lbl_806CFD00[i].from) {
-            return lbl_806CFD00[i].to;
+    for (i = 0; g_spriteAnimRegionRemap[i].from != -1; i++) {
+        if (id == g_spriteAnimRegionRemap[i].from) {
+            return g_spriteAnimRegionRemap[i].to;
         }
     }
     return id;
@@ -482,7 +482,7 @@ void Sprite_SetupAnim(SpriteAnim *s, int id, unsigned char preload, short *param
         s->name = 0;
     }
     if (s->data == 0 && id < 0x1ec) {
-        s->name = lbl_80496428[Remap_(id)];
+        s->name = g_spriteAnimNames[Remap_(id)];
         if (s->name != 0) {
             s->data = SpriteAnimData_Load(s->name, preload, params);
             if (s->data != 0) {
@@ -519,7 +519,7 @@ int SpriteAnim_Load(SpriteAnim *s, int id, unsigned char preload, short *params)
         return 0;
     }
     id = Remap_(id);
-    s->name = lbl_80496428[id];
+    s->name = g_spriteAnimNames[id];
     if (s->name == 0) {
         return 0;
     }
@@ -541,7 +541,7 @@ int SpriteAnim_Load(SpriteAnim *s, int id, unsigned char preload, short *params)
  *      `SpriteAnimData_Free()` (Sprite resource release / detach, 0-arg) and
  *      clear both `self->resource_handle` (+0x28) and the companion
  *      slot at +0x24. Order in the asm: store +0x28 first, then +0x24.
- *   3. Decrement the global live-sprite counter `lbl_806D16E4`
+ *   3. Decrement the global live-sprite counter `g_liveSpriteCount`
  *      (single `int` in .sbss, sda21-addressed). This decrement runs
  *      unconditionally on non-NULL `self`, even when the inner branch
  *      was skipped.
@@ -566,10 +566,10 @@ int SpriteAnim_Load(SpriteAnim *s, int id, unsigned char preload, short *params)
  * ~clInputJAMMA / LakituStart::~LakituStart recipe.
  *
  * Schedule note: target asm interleaves
- *   lwz r3, lbl_806D16E4@sda21(r0)
+ *   lwz r3, g_liveSpriteCount@sda21(r0)
  *   extsh. r0, r31
  *   subi r0, r3, 1
- *   stw r0, lbl_806D16E4@sda21(r0)
+ *   stw r0, g_liveSpriteCount@sda21(r0)
  *   ble .L_801A06DC
  * -- i.e. the sign-extend of the flag is scheduled between the load and
  * the subi/stw of the counter decrement. CW 1.3.2 emits this naturally
@@ -580,7 +580,7 @@ int SpriteAnim_Load(SpriteAnim *s, int id, unsigned char preload, short *params)
 
 /* The 0x30-byte sprite (game/types/Sprite.h) as this helper sees it. */
 
-extern int lbl_806D16E4;            /* .sbss live-sprite counter */
+extern int g_liveSpriteCount;            /* .sbss live-sprite counter */
 extern void MemoryManager_TimedFree(void *);  /* MemoryManager_TimedFree */
 
 void *Sprite_Destroy(SpriteView *self, short deleteFlag) {
@@ -592,7 +592,7 @@ void *Sprite_Destroy(SpriteView *self, short deleteFlag) {
             self->resource = 0;
             self->resourceId = 0;
         }
-        lbl_806D16E4 = lbl_806D16E4 - 1;
+        g_liveSpriteCount = g_liveSpriteCount - 1;
         if (deleteFlag > 0) {
             MemoryManager_TimedFree(self);
         }
@@ -601,7 +601,7 @@ void *Sprite_Destroy(SpriteView *self, short deleteFlag) {
 }
 
 extern const float lbl_806D97DC;
-extern int lbl_806D16E4;
+extern int g_liveSpriteCount;
 
 static inline unsigned char LoadAnim(SpriteAnim *s, int id, unsigned char preload, short *params) {
     if (s->data != 0) {
@@ -611,7 +611,7 @@ static inline unsigned char LoadAnim(SpriteAnim *s, int id, unsigned char preloa
         return 0;
     }
     id = Remap_(id);
-    s->name = lbl_80496428[id];
+    s->name = g_spriteAnimNames[id];
     if (s->name == 0) {
         return 0;
     }
@@ -637,7 +637,7 @@ SpriteAnim *Sprite_CreateWithParams(SpriteAnim *s, int id, unsigned char flag, f
         s->flag = flag;
         s->mode = 4;
     }
-    lbl_806D16E4++;
+    g_liveSpriteCount++;
     return s;
 }
 
@@ -654,7 +654,7 @@ SpriteAnim *SpriteAnim_Create(SpriteAnim *s, int id, unsigned char flag, float x
         s->flag = flag;
         s->mode = 4;
     }
-    lbl_806D16E4++;
+    g_liveSpriteCount++;
     return s;
 }
 
@@ -670,30 +670,30 @@ SpriteAnim *Sprite_InitWithAnim(SpriteAnim *s, int id, unsigned char preload, sh
         s->c[5] = lbl_806D97DC;
         s->mode = 4;
     }
-    lbl_806D16E4++;
+    g_liveSpriteCount++;
     return s;
 }
 
-extern unsigned char lbl_806D16E0;
+extern unsigned char g_spriteSystemActive;
 
 int SpriteSystem_End(unsigned char force) {
-    if (!lbl_806D16E0) {
+    if (!g_spriteSystemActive) {
         return 1;
     }
-    if (!force && lbl_806D16E4 != 0) {
+    if (!force && g_liveSpriteCount != 0) {
         return 0;
     }
-    lbl_806D16E0 = 0;
-    lbl_806D16E4 = 0;
+    g_spriteSystemActive = 0;
+    g_liveSpriteCount = 0;
     return 1;
 }
 
 int SpriteSystem_Begin(void) {
-    if (lbl_806D16E0) {
+    if (g_spriteSystemActive) {
         return 1;
     }
-    lbl_806D16E0 = 1;
-    lbl_806D16E4 = 0;
+    g_spriteSystemActive = 1;
+    g_liveSpriteCount = 0;
     return 1;
 }
 
@@ -727,16 +727,16 @@ int SprFile_Relocate(SpriteAnimData *f, short *params) {
     return 1;
 }
 
-extern int lbl_80678A0C[200];
-extern int lbl_806D16E8;
+extern int g_sprSlotHandles[200];
+extern int g_sprSlotCount;
 extern void SpriteHandle_SetActiveFlag(int h, int flag);
 extern void SpriteHandle_RecomputeCull(int h);
 
 void SprSlot_Commit(void) {
-    if (lbl_80678A0C[lbl_806D16E8] != -1) {
-        SpriteHandle_SetActiveFlag(lbl_80678A0C[lbl_806D16E8], 1);
-        SpriteHandle_RecomputeCull(lbl_80678A0C[lbl_806D16E8]);
-        lbl_806D16E8++;
+    if (g_sprSlotHandles[g_sprSlotCount] != -1) {
+        SpriteHandle_SetActiveFlag(g_sprSlotHandles[g_sprSlotCount], 1);
+        SpriteHandle_RecomputeCull(g_sprSlotHandles[g_sprSlotCount]);
+        g_sprSlotCount++;
     }
 }
 
@@ -745,80 +745,80 @@ extern void SpriteHandle_SetCornerAlpha(int h, int a);
 
 void SprSlot_SetColorOffset(int r, int g, int b, int a) {
     short red, green, blue, alpha;
-    if (lbl_80678A0C[lbl_806D16E8] != -1) {
-        lbl_8067897C.redOffset = r;
-        lbl_8067897C.greenOffset = g;
-        lbl_8067897C.blueOffset = b;
-        lbl_8067897C.alphaOffset = a;
-        red = (int)(255.0f * lbl_8067897C.red) + r;
+    if (g_sprSlotHandles[g_sprSlotCount] != -1) {
+        g_sprSlotState.redOffset = r;
+        g_sprSlotState.greenOffset = g;
+        g_sprSlotState.blueOffset = b;
+        g_sprSlotState.alphaOffset = a;
+        red = (int)(255.0f * g_sprSlotState.red) + r;
         if (red > 255) red -= 255;
         if (red < 0) red = 0;
-        green = (int)(255.0f * lbl_8067897C.green) + g;
+        green = (int)(255.0f * g_sprSlotState.green) + g;
         if (green > 255) green -= 255;
         if (green < 0) green = 0;
-        blue = (int)(255.0f * lbl_8067897C.blue) + b;
+        blue = (int)(255.0f * g_sprSlotState.blue) + b;
         if (blue > 255) blue -= 255;
         if (blue < 0) blue = 0;
-        alpha = (int)(255.0f * lbl_8067897C.alpha) + a;
+        alpha = (int)(255.0f * g_sprSlotState.alpha) + a;
         if (alpha > 255) alpha -= 255;
         if (alpha < 0) alpha = 0;
-        SpriteHandle_SetRGB(lbl_80678A0C[lbl_806D16E8], red & 0xFF, green & 0xFF, blue & 0xFF);
-        SpriteHandle_SetCornerAlpha(lbl_80678A0C[lbl_806D16E8], (unsigned char)alpha);
+        SpriteHandle_SetRGB(g_sprSlotHandles[g_sprSlotCount], red & 0xFF, green & 0xFF, blue & 0xFF);
+        SpriteHandle_SetCornerAlpha(g_sprSlotHandles[g_sprSlotCount], (unsigned char)alpha);
     }
 }
 
 extern const float lbl_806D97E0;
 
 void SprSlot_SetColor(float r, float g, float b, float a) {
-    if (lbl_80678A0C[lbl_806D16E8] != -1) {
-        lbl_8067897C.red = r;
-        lbl_8067897C.green = g;
-        lbl_8067897C.blue = b;
-        lbl_8067897C.alpha = a;
-        SpriteHandle_SetRGB(lbl_80678A0C[lbl_806D16E8], (int)(lbl_806D97E0 * r), (int)(lbl_806D97E0 * g), (int)(lbl_806D97E0 * b));
-        SpriteHandle_SetCornerAlpha(lbl_80678A0C[lbl_806D16E8], (int)(lbl_806D97E0 * a));
+    if (g_sprSlotHandles[g_sprSlotCount] != -1) {
+        g_sprSlotState.red = r;
+        g_sprSlotState.green = g;
+        g_sprSlotState.blue = b;
+        g_sprSlotState.alpha = a;
+        SpriteHandle_SetRGB(g_sprSlotHandles[g_sprSlotCount], (int)(lbl_806D97E0 * r), (int)(lbl_806D97E0 * g), (int)(lbl_806D97E0 * b));
+        SpriteHandle_SetCornerAlpha(g_sprSlotHandles[g_sprSlotCount], (int)(lbl_806D97E0 * a));
     }
 }
 
 extern void SpriteHandle_SetUV(int h, void *arg);
 
 void SprSlot_SetUV(void *arg) {
-    if (lbl_80678A0C[lbl_806D16E8] != -1) {
-        SpriteHandle_SetUV(lbl_80678A0C[lbl_806D16E8], arg);
+    if (g_sprSlotHandles[g_sprSlotCount] != -1) {
+        SpriteHandle_SetUV(g_sprSlotHandles[g_sprSlotCount], arg);
     }
 }
 
 extern void SpriteHandle_SetScale(int h, float x, float y);
 
 void SprSlot_SetScale(float x, float y) {
-    if (lbl_80678A0C[lbl_806D16E8] != -1) {
-        lbl_8067897C.scaleX = x;
-        lbl_8067897C.scaleY = y;
-        SpriteHandle_SetScale(lbl_80678A0C[lbl_806D16E8], x, y);
+    if (g_sprSlotHandles[g_sprSlotCount] != -1) {
+        g_sprSlotState.scaleX = x;
+        g_sprSlotState.scaleY = y;
+        SpriteHandle_SetScale(g_sprSlotHandles[g_sprSlotCount], x, y);
     }
 }
 
 extern void SpriteHandle_SetPos(int h, float x, float y);
 
 void SprSlot_SetPos(float x, float y) {
-    if (lbl_80678A0C[lbl_806D16E8] != -1) {
-        lbl_8067897C.x = x;
-        lbl_8067897C.y = y;
-        SpriteHandle_SetPos(lbl_80678A0C[lbl_806D16E8], x, y);
+    if (g_sprSlotHandles[g_sprSlotCount] != -1) {
+        g_sprSlotState.x = x;
+        g_sprSlotState.y = y;
+        SpriteHandle_SetPos(g_sprSlotHandles[g_sprSlotCount], x, y);
     }
 }
 
 #pragma push
 #pragma use_lmw_stmw on
 
-extern int lbl_80496BD8[24];
+extern int g_sprSlotSpecialIds[24];
 extern void ResCtrl_Clear(ResCtrl *rc);
 extern int SpriteHandle_CreateDefault(ResCtrl *rc, void *dst);
 
 static inline int IsSpecial(int id) {
     int i;
     for (i = 0; i < 24; i++) {
-        if (id == lbl_80496BD8[i]) {
+        if (id == g_sprSlotSpecialIds[i]) {
             return 1;
         }
     }
@@ -828,27 +828,27 @@ static inline int IsSpecial(int id) {
 void SprSlot_Create(int id, void *dst, short a, short b, short c) {
     ResCtrl *rc;
     int i;
-    if (lbl_806D16E8 < 199) {
-        lbl_8067897C.id = id;
-        rc = &lbl_8067897C.rc;
+    if (g_sprSlotCount < 199) {
+        g_sprSlotState.id = id;
+        rc = &g_sprSlotState.rc;
         ResCtrl_Clear(rc);
         rc->id = id;
         if (a > 0 || b > 0 || c > 0) {
-            lbl_8067897C.rc.mode = 4;
+            g_sprSlotState.rc.mode = 4;
         }
         for (i = 0; i < 24; i++) {
-            if (id == lbl_80496BD8[i]) {
-                lbl_8067897C.rc.a = 1;
-                lbl_8067897C.rc.b = 4;
-                lbl_8067897C.rc.c = 1;
+            if (id == g_sprSlotSpecialIds[i]) {
+                g_sprSlotState.rc.a = 1;
+                g_sprSlotState.rc.b = 4;
+                g_sprSlotState.rc.c = 1;
                 goto done;
             }
         }
-        lbl_8067897C.rc.a = 1;
-        lbl_8067897C.rc.b = 4;
-        lbl_8067897C.rc.c = 5;
+        g_sprSlotState.rc.a = 1;
+        g_sprSlotState.rc.b = 4;
+        g_sprSlotState.rc.c = 5;
     done:
-        lbl_80678A0C[lbl_806D16E8] = SpriteHandle_CreateDefault(rc, dst);
+        g_sprSlotHandles[g_sprSlotCount] = SpriteHandle_CreateDefault(rc, dst);
     }
 }
 #pragma pop
@@ -858,12 +858,12 @@ extern void SpriteHandle_Destroy(int h);
 void SprSlot_ClearAll(void) {
     int i;
     for (i = 0; i < 200; i++) {
-        if (lbl_80678A0C[i] != -1) {
-            SpriteHandle_Destroy(lbl_80678A0C[i]);
+        if (g_sprSlotHandles[i] != -1) {
+            SpriteHandle_Destroy(g_sprSlotHandles[i]);
         }
-        lbl_80678A0C[i] = -1;
+        g_sprSlotHandles[i] = -1;
     }
-    lbl_806D16E8 = 0;
+    g_sprSlotCount = 0;
 }
 
 extern int g_spriteSystemInited;
@@ -889,12 +889,12 @@ int SpriteAnimData_Free(SpriteAnimData *d) {
     if (--lbl_806D16EC == 0) {
         int i;
         for (i = 0; i < 200; i++) {
-            if (lbl_80678A0C[i] != -1) {
-                SpriteHandle_Destroy(lbl_80678A0C[i]);
+            if (g_sprSlotHandles[i] != -1) {
+                SpriteHandle_Destroy(g_sprSlotHandles[i]);
             }
-            lbl_80678A0C[i] = -1;
+            g_sprSlotHandles[i] = -1;
         }
-        lbl_806D16E8 = 0;
+        g_sprSlotCount = 0;
     }
     return 1;
 }
@@ -961,8 +961,8 @@ SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, sho
     SpriteAnimData *d;
     if (lbl_806D16EC == 0) {
         int i;
-        for (i = 0; i < 200; i++) lbl_80678A0C[i] = -1;
-        lbl_806D16E8 = 0;
+        for (i = 0; i < 200; i++) g_sprSlotHandles[i] = -1;
+        g_sprSlotCount = 0;
     }
     lbl_806D16EC++;
     if (name == 0) return 0;

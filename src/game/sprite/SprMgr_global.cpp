@@ -11,5 +11,5 @@ struct SprMgr {
 };
 
 extern "C" {
-SprMgr lbl_8067897C;
+SprMgr g_sprSlotState;
 }
