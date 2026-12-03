@@ -339,24 +339,23 @@ clAccoladeTask::~clAccoladeTask() {
 }
 
 void clStaffrollTask::Draw() {
-    ResultPartYD *o = reinterpret_cast<ResultPartYD *>(this);
-    if (o->active) {
-        RYBuf_Draw(o->buf);
+    if (drawPending) {
+        Fade_Draw(slides);
         SpriteHandle_DrawSingleLayer(0);
-        RYPair_Draw(o->pair);
+        ResultFlakes_Draw(flakes);
         SpriteHandle_DrawAllLayersThunk2();
-        RYKarts_Draw(o->karts);
-        SpriteHandle_DrawOnce(o->res90, 7);
+        KartSet_Draw(karts);
+        SpriteHandle_DrawOnce(&fadeQuad, 7);
         HSD_StateInvalidate(-1);
-        o->active = 0;
+        drawPending = 0;
     }
 }
 
 extern "C" {
-void RYPair_Update(RYPair *p) {
+void ResultFlakes_Update(ResultFlakes *p) {
     if (!p->stopped) {
         if (++p->timer >= p->interval) {
-            RYPair_Spawn(p);
+            ResultFlakes_Spawn(p);
             p->timer = 0;
             p->interval = rand() % 100 + 60;
         }
@@ -368,9 +367,9 @@ void RYPair_Update(RYPair *p) {
             p->e[i].y += p->e[i].vy;
             p->e[i].on++;
             if ((p->e[i].on & 3) == 0) {
-                RYEntry *entry = &p->e[i];
+                ResultStar *entry = &p->e[i];
                 for (int j = 0; j < 10; ++j) {
-                    RYSub *sub = &entry->subs[j];
+                    ResultSparkle *sub = &entry->subs[j];
                     if (sub->n < 0) {
                         sub->n = 0;
                         sub->x = (lbl_806D86EC * (float)(rand() % 70) + p->e[i].x) + lbl_806D8778;
@@ -380,8 +379,8 @@ void RYPair_Update(RYPair *p) {
                     }
                 }
             }
-            RYEntry_AdvanceSubs(&p->e[i]);
-            if (p->e[i].y >= lbl_806D8780) RYEntry_Reset(&p->e[i]);
+            ResultStar_AdvanceSparkles(&p->e[i]);
+            if (p->e[i].y >= lbl_806D8780) ResultStar_Reset(&p->e[i]);
         }
     }
 }
@@ -445,16 +444,16 @@ void clStaffrollTask::Update() {
             lim = lbl_806D86E4;
         }
         if ((wait += lbl_806D8674) > lim) {
-            Fade_Next(reinterpret_cast<ResultFadeV *>(buf));
+            Fade_Next(slides);
             wait = lbl_806D8678;
         }
-        Fade_Update(reinterpret_cast<ResultFadeV *>(buf));
+        Fade_Update(slides);
     }
-    if (lbl_806D86F0 == timer) reinterpret_cast<ResultKartSet *>(karts)->on = 1;
-    if (lbl_806D86F4 == timer) reinterpret_cast<ResultKartSet *>(karts)->on2 = 1;
-    KartSet_Update(reinterpret_cast<ResultKartSet *>(karts));
-    if (lbl_806D8710 == timer) reinterpret_cast<RYPair *>(pair)->stopped = 1;
-    RYPair_Update(reinterpret_cast<RYPair *>(pair));
+    if (lbl_806D86F0 == timer) karts->on = 1;
+    if (lbl_806D86F4 == timer) karts->on2 = 1;
+    KartSet_Update(karts);
+    if (lbl_806D8710 == timer) flakes->stopped = 1;
+    ResultFlakes_Update(flakes);
     {
         float base = lbl_806D8718 * (timer - lbl_806D871C) + lbl_806D8714;
         for (i = 0;; i++) {
@@ -469,17 +468,17 @@ void clStaffrollTask::Update() {
         }
     }
     if (lbl_806D8730 == timer) {
-        r38.colors[0] = -0x100;
-        r38.colors[1] = -0x100;
-        r38.colors[2] = -0x100;
-        r38.colors[3] = -0x100;
+        backdrop.colors[0] = -0x100;
+        backdrop.colors[1] = -0x100;
+        backdrop.colors[2] = -0x100;
+        backdrop.colors[3] = -0x100;
     }
     if (timer > lbl_806D8730) {
         a = lbl_806D8680 - Saturate_Double(lbl_806D8734 * (timer - lbl_806D8730), lbl_806D8678, lbl_806D8680);
         if (fade < lbl_806D8678 && timer - lbl_806D8730 - lbl_806D8738 >= lbl_806D8678) {
             fade = lbl_806D8678;
         }
-        if (mode != 0) {
+        if (region != 0) {
             Draw2D_SpriteAlpha(5, lbl_806D866C, lbl_806D873C + a, lbl_806D8674, 0xfc1, 0);
             Draw2D_SpriteAlpha(5, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674, 0xfc2, 0);
             Draw2D_SpriteAlpha(5, lbl_806D8744, lbl_806D8748 + a, lbl_806D8674, 0x2afc, 0);
@@ -500,24 +499,23 @@ void clStaffrollTask::Update() {
         if ((fade = fd + lbl_806D8674) > 30.0f) fade = 30.0f;
         fn_801678FC(0, lbl_806D8678, lbl_806D8678, lbl_806D8678, fade / lbl_806D86A4);
         c = (unsigned char)(int)(lbl_806D86E8 * (fade / lbl_806D86A4));
-        r90.colors[0] = c;
-        r90.colors[1] = c;
-        r90.colors[2] = c;
-        r90.colors[3] = c;
+        fadeQuad.colors[0] = c;
+        fadeQuad.colors[1] = c;
+        fadeQuad.colors[2] = c;
+        fadeQuad.colors[3] = c;
     }
-    if (!started) started = 1;
+    if (!drawPending) drawPending = 1;
 }
 #pragma pop
 
 unsigned char clStaffrollTask::IsFinished() {
-    Obj8015CD40 *o = reinterpret_cast<Obj8015CD40 *>(this);
-    if (o->a > lbl_806D86D8 || o->b >= lbl_806D86A4) return 1;
+    if (timer > lbl_806D86D8 || fade >= lbl_806D86A4) return 1;
     return 0;
 }
 
 clStaffrollTask::~clStaffrollTask() {
-    delete pair;
-    if (buf) delete buf;
+    delete flakes;
+    delete slides;
     delete karts;
     SpriteHandle_ResetAll();
 }
@@ -540,45 +538,45 @@ clCSSceneEnding::~clCSSceneEnding() {
 
 clStaffrollTask::clStaffrollTask(int n) {
     SpriteHandle_ResetAll();
-    mode = Backup_GetRegion();
+    region = Backup_GetRegion();
     half = n / 2;
     idx = n;
     timer = lbl_806D8678;
-    started = 0;
+    drawPending = 0;
     x18 = 0;
     wait = lbl_806D8678;
     x20 = -1;
     x24 = lbl_806D8678;
     fade = lbl_806D8684;
-    karts = (ResultKarts *)new ResultKartSet;
-    buf = (char *)new ResultFade(half);
-    pair = (ResultPair *)new ResultFlakes;
-    r38.mode = 2;
-    r38.width = lbl_806D86BC;
-    r38.height = lbl_806D86C0;
-    r38.flag = 1;
-    r38.x = lbl_806D86C4;
-    r38.y = lbl_806D86C8;
-    r38.z = lbl_806D8674;
-    r38.colors[1] = 0;
-    r38.colors[2] = 0;
-    r38.colors[0] = 0xff;
-    r38.colors[3] = 0xff;
-    r90.mode = 2;
-    r90.width = lbl_806D867C;
-    r90.height = lbl_806D8680;
-    r90.flag = 1;
-    r90.x = lbl_806D866C;
-    r90.y = lbl_806D8670;
-    r90.z = lbl_806D8674;
-    r90.colors[0] = 0;
-    r90.colors[1] = 0;
-    r90.colors[2] = 0;
-    r90.colors[3] = 0;
+    karts = new ResultKartSet;
+    slides = new ResultFade(half);
+    flakes = new ResultFlakes;
+    backdrop.mode = 2;
+    backdrop.width = lbl_806D86BC;
+    backdrop.height = lbl_806D86C0;
+    backdrop.flag = 1;
+    backdrop.x = lbl_806D86C4;
+    backdrop.y = lbl_806D86C8;
+    backdrop.z = lbl_806D8674;
+    backdrop.colors[1] = 0;
+    backdrop.colors[2] = 0;
+    backdrop.colors[0] = 0xff;
+    backdrop.colors[3] = 0xff;
+    fadeQuad.mode = 2;
+    fadeQuad.width = lbl_806D867C;
+    fadeQuad.height = lbl_806D8680;
+    fadeQuad.flag = 1;
+    fadeQuad.x = lbl_806D866C;
+    fadeQuad.y = lbl_806D8670;
+    fadeQuad.z = lbl_806D8674;
+    fadeQuad.colors[0] = 0;
+    fadeQuad.colors[1] = 0;
+    fadeQuad.colors[2] = 0;
+    fadeQuad.colors[3] = 0;
     int i;
     for (i = 0; i < 13; i++) PreloadResource(lbl_806D8664[half] + i);
     for (i = 0x1da1; i <= 0x1de9; i++) PreloadResource(i);
-    if (mode == 2) {
+    if (region == 2) {
         PreloadResource(0x358);
         PreloadResource(0x359);
         PreloadResource(0x8d9);

@@ -1210,9 +1210,6 @@ return 1;
 /* ==== game/KartReaction.c (0x80040c24) ==== */
 typedef unsigned char u8;
 typedef int s32;
-struct Accessory_p5;
-struct DriverTail_p5;
-struct EffectState_p5;
 typedef struct Quat {
 float x;
 float y;
@@ -1246,19 +1243,22 @@ void *desc;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p5;
 typedef struct KartDriverView KartDriverView;
+/* The C view of KartDriver (game/types/KartDriver.h). Its Normal3D, Accessory,
+ * EffectState, DriverTail and TireFX pointers are void * here: those are C++
+ * types the later C++ part defines, and a tag first declared in C mode cannot
+ * be defined there. */
 struct KartDriverView {
-struct Normal3D_p5 *model;
-struct Normal3D_p5 *lodMid;
-struct Normal3D_p5 *lodFar;
-struct Normal3D_p5 *driver;
-struct Normal3D_p5 *animation;
-struct Normal3D_p5 *other;
-struct Normal3D_p5 *obj18;
-struct Normal3D_p5 *accessory;
-struct Normal3D_p5 *extra;
-struct Normal3D_p5 *parts[49];
+void *model;
+void *lodMid;
+void *lodFar;
+void *driver;
+void *animation;
+void *other;
+void *obj18;
+void *accessory;
+void *extra;
+void *parts[49];
 struct HSD_JObj *wheel[4];
 void *ground[4];
 void *joint108;
@@ -1312,7 +1312,7 @@ unsigned char pad_244[0x4];
 void *raceSlot;
 int a24C;
 unsigned char pad_250[0x4C];
-struct Accessory_p5 *driver_29C;
+void *driver_29C;
 unsigned char pad_2A0[0x11];
 unsigned char noItems;
 unsigned char pad_2B2[0xE];
@@ -1324,17 +1324,17 @@ unsigned char pad_2D1[0xB];
 void *seSlots[10];
 struct ItemEffectBus *itemBus;
 unsigned char pad_308[0x4];
-void *tireFX; /* a TireFX (game/types/TireFX.h), a C++ type this C part cannot name */
+void *tireFX;
 unsigned char pad_310[0x8];
 float a318;
 float a31C;
 float a320;
 float a324;
 float a328;
-struct EffectState_p5 *a32C;
+void *a32C;
 unsigned char pad_330[0x8];
 float velocity[3];
-struct DriverTail_p5 *tail;
+void *tail;
 unsigned char pad_348[0x14];
 struct KartHelper *helper35C;
 struct KartHelper *helper360;
@@ -1401,13 +1401,9 @@ return 1;
 
 
 /* ==== game/KartDriver_GetJointPosition.c (0x80040d84) ==== */
-struct Accessory_p6;
-struct DriverTail_p6;
-struct EffectState_p6;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p6;
 typedef float Mtx[3][4];
 extern float (*Object_GetJObjLocalMatrix(void *model))[4];
 extern float (*KartDriver_GetJointByIdx_p6(KartDriverView *self, int idx))[4];
@@ -1561,13 +1557,9 @@ return 0;
 
 
 /* ==== game/KartDriver_GetKartRootMtx.c (0x80041748) ==== */
-struct Accessory_p9;
-struct DriverTail_p9;
-struct EffectState_p9;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p9;
 extern void *Object_GetJObjLocalMatrix_p9(void *model);
 void *KartDriver_GetKartRootMtx(KartDriverView *self)
 {
@@ -1578,13 +1570,9 @@ return Object_GetJObjLocalMatrix_p9(self->model);
 }
 
 /* ==== game/KartDriver_SetJointPosY_Slot3d.c (0x8004178c) ==== */
-struct Accessory_p10;
-struct DriverTail_p10;
-struct EffectState_p10;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p10;
 extern char lbl_806D2548[7];
 extern char lbl_806D2550[5];
 extern void __assert(const char *file, int line, const char *cond);
@@ -1628,13 +1616,9 @@ return 1;
 
 /* ==== game/KartDriver_SetJointPosY_Slot3c.c (0x80041858) ==== */
 struct Vec3;
-struct Accessory_p11;
-struct DriverTail_p11;
-struct EffectState_p11;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p11;
 static inline int HSD_JObjMtxIsDirty_p11(HSD_JObj *jobj)
 {
 unsigned char result;
@@ -1662,13 +1646,9 @@ return 1;
 
 /* ==== game/KartDriver_SetJointPosY_Slot3b.c (0x80041924) ==== */
 struct Vec3;
-struct Accessory_p12;
-struct DriverTail_p12;
-struct EffectState_p12;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p12;
 static inline int HSD_JObjMtxIsDirty_p12(HSD_JObj *jobj)
 {
 unsigned char result;
@@ -1696,13 +1676,9 @@ return 1;
 
 /* ==== game/KartDriver_SetJointPosY_Slot3a.c (0x800419f0) ==== */
 struct Vec3;
-struct Accessory_p13;
-struct DriverTail_p13;
-struct EffectState_p13;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p13;
 static inline int HSD_JObjMtxIsDirty_p13(HSD_JObj *jobj)
 {
 unsigned char result;
@@ -1730,13 +1706,9 @@ return 1;
 
 /* ==== game/KartDriver_SetEulerY_4Joints_LastMirrored.c (0x80041abc) ==== */
 struct Vec3;
-struct Accessory_p14;
-struct DriverTail_p14;
-struct EffectState_p14;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p14;
 extern char KartDriver_InitFull_rodata_802EADBC_p14[];
 static inline int HSD_JObjMtxIsDirty_p14(HSD_JObj *jobj)
 {
@@ -1790,13 +1762,9 @@ return 1;
 
 /* ==== game/KartDriver_SetUniformScale_4Wheels.c (0x80041d80) ==== */
 struct Vec3;
-struct Accessory_p15;
-struct DriverTail_p15;
-struct EffectState_p15;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p15;
 static inline int HSD_JObjMtxIsDirty_p15(HSD_JObj *jobj)
 {
 unsigned char result;
@@ -1844,13 +1812,9 @@ return 1;
 }
 
 /* ==== game/KartDriver_TriggerSlotC3Action.c (0x80041fe0) ==== */
-struct Accessory_p16;
-struct DriverTail_p16;
-struct EffectState_p16;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p16;
 extern void KartTireFX_AddYaw(void *tireFX, float value);
 int KartDriver_TriggerSlotC3Action(KartDriverView *self, float value)
 {
@@ -1864,13 +1828,9 @@ return 1;
 }
 
 /* ==== game/KartDriver_TickAction_79234.c (0x80042030) ==== */
-struct Accessory_p17;
-struct DriverTail_p17;
-struct EffectState_p17;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p17;
 extern void KartTireFX_AddPitch(void *tireFX, float value);
 int KartDriver_TickAction_79234(KartDriverView *self, float value)
 {
@@ -1884,13 +1844,9 @@ return 1;
 }
 
 /* ==== game/KartDriver_TickAction_79244.c (0x80042080) ==== */
-struct Accessory_p18;
-struct DriverTail_p18;
-struct EffectState_p18;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p18;
 extern void KartTireFX_AddSpinBoth(void *tireFX, float value);
 int KartDriver_TickAction_79244(KartDriverView *self, float value)
 {
@@ -1904,13 +1860,9 @@ return 1;
 }
 
 /* ==== game/KartDriver_TickAction_79260.c (0x800420d0) ==== */
-struct Accessory_p19;
-struct DriverTail_p19;
-struct EffectState_p19;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p19;
 extern void KartTireFX_SetYaw(void *tireFX, float value);
 int KartDriver_TickAction_79260(KartDriverView *self, float value)
 {
@@ -1925,13 +1877,9 @@ return 1;
 
 /* ==== game/KartDriver_TickAction_79268_AndSetSlot5aEulerZ.c (0x80042120) ==== */
 struct Vec3;
-struct Accessory_p20;
-struct DriverTail_p20;
-struct EffectState_p20;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p20;
 extern char KartDriver_InitFull_rodata_802EADBC_p20[];
 extern void KartTireFX_SetPitch(void *fx, float pitch);
 static inline int HSD_JObjMtxIsDirty_p20(HSD_JObj *jobj)
@@ -1978,13 +1926,9 @@ return 1;
 }
 
 /* ==== game/KartDriver_TickAction_78778.c (0x80042238) ==== */
-struct Accessory_p21;
-struct DriverTail_p21;
-struct EffectState_p21;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p21;
 extern void KartTireFX_SetRollPair_Joints88_90(void *tireFX, int value);
 int KartDriver_TickAction_78778(KartDriverView *self, int value)
 {
@@ -1998,13 +1942,9 @@ return 1;
 }
 
 /* ==== game/KartDriver_TickAction_78a3c.c (0x80042288) ==== */
-struct Accessory_p22;
-struct DriverTail_p22;
-struct EffectState_p22;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p22;
 extern void KartTireFX_SetRollPair_Joints84_8c(void *tireFX, int value);
 int KartDriver_TickAction_78a3c(KartDriverView *self, int value)
 {
@@ -2018,13 +1958,9 @@ return 1;
 }
 
 /* ==== game/KartDriver_TickAction_78d00.c (0x800422d8) ==== */
-struct Accessory_p23;
-struct DriverTail_p23;
-struct EffectState_p23;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p23;
 extern void KartTireFX_SetVisibleAll4Wheels_p23(void *tireFX, int value);
 int KartDriver_TickAction_78d00(KartDriverView *self, int value)
 {
@@ -2078,13 +2014,9 @@ float timer48;
 int pad4C;
 int tornadoCooldown;
 } ItemEffectBus;
-struct Accessory_p25;
-struct DriverTail_p25;
-struct EffectState_p25;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D_p25;
 extern void *GetCourseScene3D(void);
 extern void CObj_LoadProjMatrix(void *scene, Vec *out);
 extern void Object_GetJObjPositionVec(void *obj, Vec *out);
