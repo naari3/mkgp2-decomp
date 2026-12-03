@@ -1512,6 +1512,36 @@ piece of the port's C++ ABI bridge) and from typed members.
   Two lanes once picked the same new name (Time_GetDigit) minutes apart and
   main stopped linking: after the rebase, `grep -c "^NAME = "
   config/GNLJ82/symbols.txt` must print 1 for every name you add.
+- Tenth round (n3 lane 1, 12-03), C++ marks, one compile each unless noted:
+  - All data_order.json entries (10) retested one by one: all still needed;
+    extab_order (17) and text_order (4) again all needed.
+  - clPlaneHitManager SpecialFaceMesh_Raycast: the target constructs the
+    segment with `__construct_array` (3 vectors with ctor/dtor), loads `to`
+    once and `from` twice. Member-wise copies of from/to and `delta -=
+    *from` (also through a SpecialFaceVec view) read `from` once: 92.7%.
+    The X bound without the `(double)` temporary is 99.49% (min/max
+    registers); every order of the bound locals, a SortPair inline (by
+    reference, into the bounds struct or locals) 91.7-99.65%.
+  - PlayerData_ReadCardVersion: without the unroll pragmas the natural
+    `for (i = 0; i < 0x45; i++) sum += *raw++;` is unrolled by 16 on its
+    own and only swaps raw/sum (r29/r30), 96.4%. A pointer local for the
+    loop gets sum right but copies raw (98.2%). Moving the sum/i
+    declarations, int/u8 sum, init at declaration, while/count-down loops,
+    a void* parameter: 74-96.5%. Same picture likely for
+    Card_VerifyChecksum (C side).
+  - csSceneCoinMilage clGetCoinLine::Layout: the plain
+    `float f = ...; int v = (int)(k * f);` is 99.79% (FPR numbering only),
+    also with a temporary for the product or the quotient, an int `t`, a
+    negated sum, a Ratio inline, or a FlashAlpha inline shared with the
+    12..19 branch.
+  - clMnPopup MsgPopup_GetCurrent: every natural form (if, ternary,
+    inverted if, pointer, local result) hoists the `lwz` of cur above the
+    test and ends in `beqlr` (56%).
+  - clNoDisp::Update (clNameDisp.cpp): plain `table[index].x` is 98.92%,
+    the only difference is that `scale.p` (r30) is loaded one slot
+    earlier. `y` first, x in a local before or after `y`, a local for
+    slide.p, a (float) cast, a SetUniformScale inline, one Value() into a
+    local: 96.8-98.9%. A reference or pointer to the table entry: 81%.
 
 - Eighth round (n3 thread B, 12-02):
   - Constructors have one argument order per target now
@@ -1808,6 +1838,19 @@ piece of the port's C++ ABI bridge) and from typed members.
     Item.c's entry was stale and is removed (17 left). Bytes off without
     the entry, as a size hint: clGame.c 23, HudFlow / HudResultFlow /
     HudAlternate 46-47, JointTracks 65, clItemBoxManager 126.
+  - `#pragma inline_max_size(N)` (KartMovement_ApplyYaw and ten more
+    units): not a project-wide setting of the original. Every src/game
+    unit was compiled with `-pragma "inline_max_size(N)"` added and its
+    own pragmas removed: 42 units without a pragma change at 100000, most
+    of them already at 1000 (they need the default, roughly 400 to 600),
+    while clFlowCard, Sci2Card_BuildRetryReceiptLine and ApplyYaw need
+    1000 or more. No single value fits, so the big inline of each of
+    those units has to become smaller pieces. For ApplyYaw's Turn, moving
+    the matrix build or the normalize step into a helper inline does not
+    help (Turn still stays out of line).
+  - clCSSceneCourceAdj (table entry through a named offset): `&t[i]`,
+    `t + i`, a local index, a local table pointer, a reference, an inline
+    getter, direct `t[i].field` reads: all 8 bytes off.
 
 ### Who is on what (2026-12-01 15:12Z)
 

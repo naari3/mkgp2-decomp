@@ -30,7 +30,7 @@ static inline unsigned short LookupNarrow(const char *cursor) {
     return glyph;
 }
 
-static inline void DecodeText(TextDraw801F *self, char *cursor) {
+static inline void DecodeText(TextManager *self, char *cursor) {
     unsigned short *out = self->glyphs;
     int count = 0;
     for (; *cursor && count < 255; ++count, ++out, ++cursor) {
@@ -60,5 +60,5 @@ extern "C" void TexMgr_SetTextureW(TextManager *self, const unsigned short *form
     vsprintf(buffer, (const char *)narrowFormat, args);
     va_end(args);
     OSRestoreInterrupts(enabled);
-    DecodeText((TextDraw801F *)self, buffer);
+    DecodeText((TextManager *)self, buffer);
 }

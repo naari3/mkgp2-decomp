@@ -126,16 +126,7 @@ struct TextSprite {
 };
 
 /* 0x230-byte text manager (ctor fn_80149214, dtor dtor_800869D0). */
-struct TextManager {
-    char pad000[0x18];
-    int visible;
-    char pad01C[0x4];
-    unsigned int color;  /* RGBA */
-    char pad024[0x22C - 0x24];
-    float spacing;
-    TextManager();
-    ~TextManager();
-};
+#include "game/types/TextManager.h"
 
 /* 0x20-byte 3D model (ctor __ct__9clCSModelFPvUc). */
 struct clCSModel {
@@ -1035,8 +1026,8 @@ ItemWnd::ItemWnd()
     fade.Show(lbl_806DB1E8, lbl_806DB2AC, lbl_806DB194);
     fade.SetColor(0);
     for (int i = 0; i < 3; i++) {
-        texts[i].spacing = lbl_806DB2A8;
-        texts[i].visible = 1;
+        texts[i].advance = lbl_806DB2A8;
+        texts[i].font = 1;
         TexMgr_SetAlign(&texts[i], 1);
     }
     if (isJapanese() == 0) {
@@ -1048,10 +1039,10 @@ ItemWnd::ItemWnd()
         TexMgr_SetPos(&texts[1], lbl_806DB2D4, lbl_806DB2CC);
         TexMgr_SetPos(&texts[2], lbl_806DB2D4, lbl_806DB2D0);
     }
-    texts[3].spacing = lbl_806DB2D8;
-    texts[4].spacing = lbl_806DB2D8;
-    texts[5].spacing = lbl_806DB2D8;
-    texts[6].spacing = lbl_806DB2D8;
+    texts[3].advance = lbl_806DB2D8;
+    texts[4].advance = lbl_806DB2D8;
+    texts[5].advance = lbl_806DB2D8;
+    texts[6].advance = lbl_806DB2D8;
 }
 NextWnd::NextWnd() : value(0), state(0), timer(0) {
     spr[0] = 0;
@@ -1319,7 +1310,7 @@ void ItemWnd::ShowItem() {
         case 8:
         case 9: {
             FormatItemNames(buf, 8, 9);
-            texts[1].spacing = lbl_806DB1F4;
+            texts[1].advance = lbl_806DB1F4;
             break;
         }
         default:
@@ -1403,7 +1394,7 @@ void ItemWnd::ShowItem() {
             TexMgr_SetTexture(&texts[0], lbl_806DB220);
             TexMgr_SetTexture(&texts[1], lbl_806DB220);
             TexMgr_SetTexture(&texts[2], lbl_806DB220);
-            texts[1].spacing = lbl_806DB2A8;
+            texts[1].advance = lbl_806DB2A8;
         }
         break;
     }

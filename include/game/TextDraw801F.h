@@ -1,17 +1,7 @@
 #ifndef TEXT_DRAW_801F_H
 #define TEXT_DRAW_801F_H
 #include "game/FlowScene.h"
-/* Full view of the otherwise opaque TextManager fields used by the renderer. */
-struct TextDraw801F {
-    float x,y,cursorX,scaleX,scaleY,angle;
-    int font;
-    int pad_1C;
-    unsigned int color;
-    unsigned short glyphs[256];
-    float z;
-    int mode;
-    float advance;
-};
+#include "game/types/TextManager.h"
 struct GlyphDraw801F {
     unsigned short card,code;
     int normalResource,largeResource,altResource;

@@ -160,9 +160,9 @@ struct clMnSelYes : clMnYesNoInterface {
         Tween_Set(fader74.p, 1, lbl_806DAB40, lbl_806DAB40);
         Tween_Set(fader78.p, 1, lbl_806DAB40, lbl_806DAB40);
         texts = new TextManager[2];
-        texts[0].visible = 1;
+        texts[0].font = 1;
         TexMgr_SetTexture(&texts[0], text0);
-        texts[1].visible = 1;
+        texts[1].font = 1;
         TexMgr_SetTexture(&texts[1], text1);
         noCredits = 0;
     }
@@ -180,9 +180,9 @@ struct clMnSelNo : clMnYesNoInterface {
     clMnSelNo(int kind_, int layer_) : clMnYesNoInterface(kind_, 0, layer_, 1), showText(1) {
         PreloadResource(0x72A);
         texts = new TextManager[2];
-        texts[0].visible = 1;
+        texts[0].font = 1;
         TexMgr_SetTexture(&texts[0], text0);
-        texts[1].visible = 1;
+        texts[1].font = 1;
         TexMgr_SetTexture(&texts[1], text1);
     }
     ~clMnSelNo();

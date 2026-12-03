@@ -23,8 +23,8 @@ void clRsCardT1::DrawError() {
     SpriteHandle_DrawOnce(&ctrl, 6);
     TextManager text;
     TexMgr_SetAlign(&text, 1);
-    text.visible = 1;
-    text.scale = lbl_806DBFB4;
+    text.font = 1;
+    text.advance = lbl_806DBFB4;
     text.color = ~0U;
     TexMgr_SetPos(&text, lbl_806DBFAC, lbl_806DBFB0);
     TexMgr_SetTexture(&text, GetTextureByIdAndLang(153, -1));

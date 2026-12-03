@@ -2,7 +2,7 @@
 
 extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
     struct {
-        const TextDraw801F *text;
+        const TextManager *text;
         int layer;
     } draw;
     float sine, cosine;
@@ -12,7 +12,7 @@ extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
     float px, py;
     int i;
 
-    draw.text = (const TextDraw801F *)manager;
+    draw.text = (const TextManager *)manager;
     draw.layer = layer;
     if (!isJapanese()) {
         specialAdvance = lbl_806DA738[0];
@@ -86,8 +86,3 @@ extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
     }
 }
 
-#ifdef __MWERKS__
-/* fakematch (MWCC): the weak ResCtrl destructor gets no exception table here.
- * natural: leave exception handling enabled for the drawing function. */
-#pragma exceptions off
-#endif

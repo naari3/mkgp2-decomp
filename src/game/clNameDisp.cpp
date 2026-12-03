@@ -291,7 +291,7 @@ clNameDisp::clNameDisp(int layer_)
     } else {
         TexMgr_SetAlign(text, 1);
     }
-    text->visible = 0;
+    text->font = 0;
     TexMgr_SetScale(text, lbl_806DBF1C, lbl_806DBF1C);
     TexMgr_ApplyAlign(text);
     TexMgr_Apply(text);

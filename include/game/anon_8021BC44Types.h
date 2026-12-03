@@ -117,11 +117,8 @@ struct TextSprite {
 };
 
 /* 0x230-byte text manager (ctor fn_80149214, dtor dtor_800869D0). */
-struct TextManager {
-    char pad[0x230];
-    TextManager();
-    ~TextManager();
-};
+#define TEXTMANAGER_EXTERN_DTOR
+#include "game/types/TextManager.h"
 
 /* Row of text sprites (ctor TextRow_ctor, dtor dtor_80217404). */
 struct TextRow {

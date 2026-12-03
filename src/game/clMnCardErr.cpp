@@ -28,7 +28,7 @@ void PlayerData_Reset(PlayerData *data, int mode);
 clMnCardErr::clMnCardErr(int id) : clMnTaskInterface(id) {
     float x;
     texts = new TextManager[2];
-    texts[0].visible = 1;
+    texts[0].font = 1;
     if (isJapanese() == 0) {
         x = lbl_806DA830;
         TexMgr_SetTexture(&texts[0], "\214W\210\365\202\360\214\304\202\361\202\305\202\255\202\276\202\263\202\242");
@@ -39,7 +39,7 @@ clMnCardErr::clMnCardErr(int id) : clMnTaskInterface(id) {
         TexMgr_ApplyAlign(&texts[0]);
     }
     TexMgr_SetPos(&texts[0], x, lbl_806DA830);
-    texts[1].visible = 1;
+    texts[1].font = 1;
     if (g_cardErrorAction == 5) {
         if (isJapanese() == 0) {
             x = lbl_806DA838;

@@ -458,7 +458,7 @@ unsigned char pad294[0x2A4 - 0x294];
 int hitDir;
 unsigned char pad2A8[0x2B0 - 0x2A8];
 unsigned char refusesItems;
-unsigned char field2B1;
+unsigned char noItems;
 unsigned char pad2B2[0x2C0 - 0x2B2];
 int currentItemId;
 signed char itemKind;
@@ -471,7 +471,7 @@ float starTime;
 unsigned char starLocked;
 unsigned char pad315[0x344 - 0x315];
 UseStats *itemStats;
-unsigned char field348;
+unsigned char chargeIconPending;
 unsigned char pad349[0x36C - 0x349];
 float spinAngle;
 int spinFrame;
@@ -666,7 +666,7 @@ if (data->category == 9) {
 kart->equipTimer = 0x2C;
 }
 if (data->category == 5) {
-kart->field348 = 1;
+kart->chargeIconPending = 1;
 }
 if (throwBack == 1) {
 kart->flag205 = 1;
@@ -674,15 +674,15 @@ kart->flag205 = 1;
 kart->flag205 = 0;
 }
 if (kart->currentItemId == 0x54) {
-kart->field2B1 = 1;
+kart->noItems = 1;
 } else if (kart->currentItemId == 0x42) {
-kart->field2B1 = 1;
+kart->noItems = 1;
 } else if (kart->currentItemId == 0x1A) {
-kart->field2B1 = 1;
+kart->noItems = 1;
 } else if (kart->currentItemId == 0x23) {
-kart->field2B1 = 1;
+kart->noItems = 1;
 } else {
-kart->field2B1 = 0;
+kart->noItems = 0;
 }
 kart->refusesItems = 1;
 fn_801B4548(kart->playerIndex, kart->currentItemId);
@@ -706,7 +706,7 @@ unsigned char pad000[0x174];
 unsigned char showAccessory;
 unsigned char pad175[0x1F0 - 0x175];
 int currentState;
-int field1F4;
+int slot;
 int characterId;
 unsigned char pad1FC[0x205 - 0x1FC];
 unsigned char flag205;
@@ -719,7 +719,7 @@ int hitDir;
 unsigned char face;
 unsigned char pad2A9[0x2B0 - 0x2A9];
 unsigned char refusesItems;
-unsigned char field2B1;
+unsigned char noItems;
 unsigned char pad2B2;
 unsigned char iseActive;
 int effectPhase;
@@ -738,7 +738,7 @@ unsigned char pad315[0x32C - 0x315];
 void *effectState;
 unsigned char pad330[0x344 - 0x330];
 EquipState *itemStats;
-unsigned char field348;
+unsigned char chargeIconPending;
 unsigned char pad349[0x35C - 0x349];
 EquipFlag *helper35C;
 EquipFlag *helper360;
@@ -826,7 +826,7 @@ effect = 6;
 kart->starLocked = 1;
 kart->refusesItems = 0;
 kart->iseActive = 1;
-kart->field2B1 = 0;
+kart->noItems = 0;
 kart->effectPhase = 0;
 kart->currentISESlot = slot;
 kart->currentItemId = item;
@@ -834,8 +834,8 @@ if (kart->effectState != 0) {
 ItemEffectState_Init(kart->effectState, (signed char)effect);
 }
 kart->field2BC = lbl_806D256C;
-kart->field348 = 0;
-ISESlot_Init(kart->iseSlots[slot], kart, kart->field1F4, kart->contextSlot, item);
+kart->chargeIconPending = 0;
+ISESlot_Init(kart->iseSlots[slot], kart, kart->slot, kart->contextSlot, item);
 SetAnimState_p1(kart, 1, 0, 1, lbl_806CF07C, lbl_806CF080, lbl_806CF084, lbl_806CF088);
 if (kart->characterId == 2 && kart->currentItemId == 0x51) {
 kart->hitDir = 3;
@@ -886,7 +886,7 @@ kart->currentItemId != 0x6F && (signed char)effect == -1) {
 kart->helper360->active = 1;
 }
 }
-kart->field348 = 0;
+kart->chargeIconPending = 0;
 return 1;
 }
 
@@ -4023,9 +4023,9 @@ char pad13c[0x14];
 HSD_JObj_p27 * effectJoint;
 HSD_JObj_p27 * bindingJoint;
 char pad158[0x10];
-void * field168;
+void * joint_168;
 char pad16c[0x4];
-float field170;
+float baseRotZ;
 char pad174[0x8];
 float (*worldMatrix)[4];
 float matrix[3][4];
@@ -4057,8 +4057,8 @@ int animIndex;
 signed char face;
 signed char lastFace;
 char pad2aa[0x7];
-unsigned char field2b1;
-unsigned char field2b2;
+unsigned char noItems;
+unsigned char noItemsClearPending;
 char pad2b3[0xD];
 int item;
 char pad2c4[0xC];
@@ -4086,10 +4086,10 @@ RenderOverlay * overlay;
 char pad364[0x4];
 unsigned char freezeAnim;
 char pad369[0xB];
-int field374;
-void * field378;
+int rubDispId;
+void * rubDisp;
 float idleFrameStep;
-void * field380;
+void * rubStar;
 };
 extern "C"{
 unsigned int OSGetTick(void);
@@ -4187,9 +4187,9 @@ float neutralFrame;
 if (!obj->root || !obj->output) return 0;
 if (obj->active == 0) return 0;
 if (obj->active > 0) --obj->active;
-if (obj->field2b2 == 1) {
-obj->field2b2 = 0;
-obj->field2b1 = 0;
+if (obj->noItemsClearPending == 1) {
+obj->noItemsClearPending = 0;
+obj->noItems = 0;
 }
 RenderVisibility *visibility = obj->visibility;
 visibility->a = 0;
@@ -4435,7 +4435,7 @@ if (joint->flags & 0x20000) __assert(lbl_806D2548_p27, 0x2A5, KartDriver_InitFul
 joint->rotateX = (float)(lbl_806D2620 * steering);
 if (!(joint->flags & 0x02000000) && joint && !MatrixDirty(joint)) HSD_JObjSetMtxDirtySub_p27(joint);
 }
-if (obj->field168) obj->field170 += lbl_806D25B8;
+if (obj->joint_168) obj->baseRotZ += lbl_806D25B8;
 if (obj->effectJoint && obj->effect) {
 if ((int)Object_GetField8(obj->effect) % 30 == 0) {
 int frame = 0;
@@ -4477,8 +4477,8 @@ overlay->y = (float)((int)(lbl_806D2638 * (float)__fabs(dot)) + 180);
 }
 fn_80245704(obj->overlay);
 }
-if (obj->field374 != -1) Update__9clRubDispFv(obj->field378);
-if (obj->field380) clRubStar_Update(obj->field380);
+if (obj->rubDispId != -1) Update__9clRubDispFv(obj->rubDisp);
+if (obj->rubStar) clRubStar_Update(obj->rubStar);
 return 1;
 }
 

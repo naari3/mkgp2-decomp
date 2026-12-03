@@ -759,16 +759,7 @@ extern "C" const unsigned int data_8048EEE8_rodata_80363CD4[7] = {
 #define FK(x) (*(const float *)&(x))
 
 /* 0x230-byte text drawer (ctor TexMgr_Init, inline dtor dtor_800869D0). */
-struct TextManager {
-    TextManager();
-    ~TextManager() {}
-    char pad0[0x18];
-    int visible;            /* 0x18 */
-    char pad1C[4];
-    unsigned int color;     /* 0x20 */
-    char pad24[0x22C - 0x24];
-    float scale;            /* 0x22C */
-};
+#include "game/types/TextManager.h"
 
 
 
@@ -1395,10 +1386,10 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
             float ka = FK(lbl_806D7E7C) * col[3];
             tm.color = __rlwimi(-0x100, (unsigned char)(int)(ka * alpha), 0, 24, 31);
         }
-        tm.visible = 1;
+        tm.font = 1;
         TexMgr_SetPos(&tm, FK(lbl_806D7E64), FK(lbl_806D7E78));
         TexMgr_SetScale(&tm, FK(lbl_806D7E80), FK(lbl_806D7E80));
-        tm.scale = FK(lbl_806D7E84);
+        tm.advance = FK(lbl_806D7E84);
         TextRenderer_Draw(ctx, &tm, 0);
     }
     Draw2D_SpriteScaledAlpha(0, lbl_806D7E58, FK(lbl_806D7E88), FK(lbl_806D7E60), lbl_806D7E2C, alpha, 0x14E9, 0);
@@ -1411,7 +1402,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         } else {
             TexMgr_SetTexture(&tm, (const char *)lbl_806D7E8C, ((const char **)g_accoladeWinnerText)[0], name, ((const char **)g_accoladeWinnerText)[1]);
         }
-        tm.visible = 1;
+        tm.font = 1;
         TexMgr_SetPos(&tm, FK(lbl_806D7E94), FK(lbl_806D7E98));
         tm.color = __rlwimi(-0x100, (unsigned char)(int)(FK(lbl_806D7E7C) * alpha), 0, 24, 31);
         TextRenderer_Draw(ctx, &tm, 0);
