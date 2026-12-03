@@ -11,12 +11,12 @@ extern PlayStats g_playStats;
 extern unsigned char g_playStatsEnabled; /* stats enabled */
 extern int g_playStatsFinishRank;
 extern int g_playStatsSinglePlayJoins;
-extern unsigned char PlayStats_bss_806D11E5;
-extern unsigned char PlayStats_bss_806D11E6;
-extern unsigned char PlayStats_bss_806D11E7;
-extern unsigned char PlayStats_bss_806D11E8;
-extern unsigned char PlayStats_bss_806D11E9;
-extern unsigned char PlayStats_bss_806D11EA;
+extern unsigned char g_allCups3rdCounted0;
+extern unsigned char g_allCupsFinalCounted0;
+extern unsigned char g_allCups3rdCounted1;
+extern unsigned char g_allCupsFinalCounted1;
+extern unsigned char g_allCups3rdCounted2;
+extern unsigned char g_allCupsFinalCounted2;
 extern int g_ccClass;
 extern int g_roundIndex;
 
@@ -40,18 +40,18 @@ void PlayStats_IncAllCupsClearedFinalMilestone(void)
         return;
     }
     if (g_ccClass == 0) {
-        if (PlayStats_bss_806D11E6 == 0) {
-            PlayStats_bss_806D11E6 = 1;
+        if (g_allCupsFinalCounted0 == 0) {
+            g_allCupsFinalCounted0 = 1;
             PLAYSTATS_INC(allCupsFinal[0]);
         }
     } else if (g_ccClass == 1) {
-        if (PlayStats_bss_806D11E8 == 0) {
-            PlayStats_bss_806D11E8 = 1;
+        if (g_allCupsFinalCounted1 == 0) {
+            g_allCupsFinalCounted1 = 1;
             PLAYSTATS_INC(allCupsFinal[1]);
         }
     } else {
-        if (PlayStats_bss_806D11EA == 0) {
-            PlayStats_bss_806D11EA = 1;
+        if (g_allCupsFinalCounted2 == 0) {
+            g_allCupsFinalCounted2 = 1;
             PLAYSTATS_INC(allCupsFinal[2]);
         }
     }
@@ -63,18 +63,18 @@ void PlayStats_IncAllCupsCleared3rdMilestone(void)
         return;
     }
     if (g_ccClass == 0) {
-        if (PlayStats_bss_806D11E5 == 0) {
-            PlayStats_bss_806D11E5 = 1;
+        if (g_allCups3rdCounted0 == 0) {
+            g_allCups3rdCounted0 = 1;
             PLAYSTATS_INC(allCups3rd[0]);
         }
     } else if (g_ccClass == 1) {
-        if (PlayStats_bss_806D11E7 == 0) {
-            PlayStats_bss_806D11E7 = 1;
+        if (g_allCups3rdCounted1 == 0) {
+            g_allCups3rdCounted1 = 1;
             PLAYSTATS_INC(allCups3rd[1]);
         }
     } else {
-        if (PlayStats_bss_806D11E9 == 0) {
-            PlayStats_bss_806D11E9 = 1;
+        if (g_allCups3rdCounted2 == 0) {
+            g_allCups3rdCounted2 = 1;
             PLAYSTATS_INC(allCups3rd[2]);
         }
     }
