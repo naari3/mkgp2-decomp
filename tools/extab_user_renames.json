@@ -611,6 +611,7 @@
     "@151": "jumptable_803F9F00"
   },
   "src/game/BiribiriLand.c": {
+    "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "Update__9clCGamePCFv": "BiribiriLand_Update",
     "__RTTI__11clJobRunner": "lbl_806CF5F4",
     "__RTTI__7clCGame": "data_8048E200_data_806CF5FC",

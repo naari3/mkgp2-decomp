@@ -100,11 +100,8 @@ C_REGION_END
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/types/clShadow.h"
-struct BiribiriScene {
-    virtual ~BiribiriScene();
-    virtual unsigned char IsReady();
-    virtual void Draw();
-};
+#include "game/types/clCamera.h"
+#include "game/types/CourseEnvironment.h"
 
 #include "game/types/clJobRunner.h"
 
@@ -163,7 +160,7 @@ void clCGamePC::Draw()
     if (self->visible == 0) {
         return;
     }
-    if (((struct BiribiriScene *)self->scene)->IsReady() == 1) {
+    if (self->scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         TransparentDraw_SortAndDispatch();
         CObj_DebugVizPathFlush(self->scene);
@@ -180,7 +177,7 @@ void clCGamePC::Draw()
         Subsystem36c_DispatchPass4_Timed(self->environment);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
-        ((struct BiribiriScene *)self->scene)->Draw();
+        self->scene->Render();
     }
     HudManager_DrawMasked(self->hud, lbl_806DC1B8);
     HudManager_DrawAll(self->hud);
@@ -204,11 +201,6 @@ struct BiribiriInput {
     virtual float brake();
 };
 
-typedef struct BiribiriGoal {
-    Vec pos;
-    char padC[0x18];
-    Vec normal;
-} BiribiriGoal;
 
 typedef struct BiribiriHitInfo {
     char pad0[8];
@@ -264,6 +256,7 @@ void SoundMgr_PlaySE(int id);
 void TransitionEffect_Tick(void *te);
 float Vec3_Dot(Vec *a, Vec *b);
 void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
+void Vec3_Normalize(Vec *src, Vec *dst);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec a, Vec b);
 #else
@@ -318,11 +311,32 @@ static inline unsigned char BiribiriCheckObstacleHit(BiribiriObstacles *obs, Vec
     return 0;
 }
 
-static inline unsigned char BiribiriCheckGoal(BiribiriGoal *goal, Vec *pos)
+/* The finish line: two end points, their direction and its normal. */
+struct BLGoalLine {
+    Vec a;
+    Vec b;
+    Vec dir;
+    Vec normal;
+    BLGoalLine() {
+        a.x = 6249.4f;
+        a.y = 0.0f;
+        a.z = -8690.3f;
+        b.x = 6249.4f;
+        b.y = 0.0f;
+        b.z = -8983.7f;
+        Vec3_Subtract(&b, &a, &dir);
+        Vec3_Normalize(&dir, &dir);
+        normal.x = -dir.z;
+        normal.y = dir.y;
+        normal.z = dir.x;
+    }
+};
+
+static inline unsigned char BiribiriCheckGoal(BLGoalLine *goal, Vec *pos)
 {
     Vec d;
 
-    Vec3_Subtract(pos, &goal->pos, &d);
+    Vec3_Subtract(pos, &goal->a, &d);
     return Vec3_Dot(&d, &goal->normal) > lbl_806D7330;
 }
 
@@ -377,7 +391,7 @@ int clCGamePC::Update()
             info.type = 8;
             CarObject_HandleObstacleHit(self->car, &info);
         }
-        if (BiribiriCheckGoal((BiribiriGoal *)self->goal, &pos)) {
+        if (BiribiriCheckGoal(self->goal, &pos)) {
             self->success = 1;
             self->finished = 1;
             KartItem_CancelActiveEffect(self->car);
@@ -548,7 +562,6 @@ extern const char lbl_803580E0[] = "jyugemu_start.dat";
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern void ClRomTable_PurgeAll();
-extern void CourseEnvironment_Dtor(void *, int);
 extern void *GetRaceContextPtr();
 extern void ItemObjectManager_Reset();
 extern void MemoryManager_TimedFree(void *);
@@ -579,7 +592,6 @@ extern unsigned int g_itemBoxManager;
 
 C_REGION_END
 #pragma cplusplus on
-#include "game/types/clCamera.h"
 struct BiribiriVirtual {
     virtual ~BiribiriVirtual();
 };
@@ -634,7 +646,7 @@ clCGamePC::~clCGamePC()
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);
-        delete (BiribiriVirtual *)self->scene;
+        delete self->scene;
         delete self->lakitu;
         delete self->goalCamera;
         SetPlayerCarObject(0);
@@ -643,7 +655,7 @@ clCGamePC::~clCGamePC()
         BiribiriCameraRelease(self->shadow);
         if (self->lights)
             BiribiriLightUnref(self->lights);
-        CourseEnvironment_Dtor(self->environment, 1);
+        delete self->environment;
         HudManager_dtor(self->hud, 1);
         BiribiriDestroyObstacles(self->obstacles);
         if (self->goal)
@@ -701,7 +713,6 @@ extern const char *BiribiriLand_Init_data_8048E430[];
 extern char __vt__7clCGame[];
 }
 
-#include "game/types/CourseEnvironment.h"
 #include "game/types/CarObject.h"
 struct BLPlayerCar : CarObject {
     BLPlayerCar(Vec *pos, int chara)
@@ -749,25 +760,6 @@ struct BLObstacles {
     }
 };
 
-struct BLGoalLine {
-    Vec a;
-    Vec b;
-    Vec dir;
-    Vec normal;
-    BLGoalLine() {
-        a.x = 6249.4f;
-        a.y = 0.0f;
-        a.z = -8690.3f;
-        b.x = 6249.4f;
-        b.y = 0.0f;
-        b.z = -8983.7f;
-        Vec3_Subtract(&b, &a, &dir);
-        Vec3_Normalize(&dir, &dir);
-        normal.x = -dir.z;
-        normal.y = dir.y;
-        normal.z = dir.x;
-    }
-};
 
 
 clCGamePC::clCGamePC() {
