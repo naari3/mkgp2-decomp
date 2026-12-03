@@ -16,12 +16,7 @@ typedef struct NetTrace {
     /* 0x10 */ u8 data[0x20];
 } NetTrace;
 
-typedef struct NetPacket {
-    /* 0x00 */ u8 id;
-    /* 0x01 */ u8 sub;
-    /* 0x02 */ u16 flags;
-    /* 0x04 */ u8 body[0x1C];
-} NetPacket;
+#include "triforce/net_packet.h"
 
 typedef struct NetChan {
     /* 0x00 */ NetPacket rx;
