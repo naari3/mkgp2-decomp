@@ -15,7 +15,7 @@
     "SharedPtr_Init"
   ],
   "src/game/CGameCoin_8012BF5C.cpp": [
-    "fn_8012BF5C",
+    "clCGameKP_DrawRace",
     "CGameCoin_Draw",
     "CGameCoin_Update",
     "DefeatDemo_Update",
