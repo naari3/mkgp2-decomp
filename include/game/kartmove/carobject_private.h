@@ -62,14 +62,14 @@ struct MovementInit {
     int speedTable, field28;
     float wallDamping;
     unsigned char reverseSteer, pad31[7];
-    float gripLimit, field3c;
+    float gripLimit, responseScale;
     InitVec pos, prev;
     Matrix44 orientation, previous, matrixD8, matrix118;
-    InitVec heading, velocityDelta, desiredVelocity, velocity, v188, fallVelocity, groundNormal;
+    InitVec heading, velocityDelta, desiredVelocity, velocity, previousVelocity, fallVelocity, groundNormal;
     CarTrivial v1ac;
     float field1b8, field1bc, field1c0, steerTurn, yaw;
     float yawDelta, prevYaw, pad1d4;
-    float response, damping, currentSpeed, field1e4, field1e8;
+    float response, damping, currentSpeed, wheelSpin, driveWheelSpin;  /* wheel angles: speed / param 0x88, drive speed / param 0x8C (PhysicsStep) */
     InitVec v1ec, impulse;
     Matrix44 matrix204;
     unsigned char hit, frontHit, rearHit, pad247;
@@ -83,10 +83,10 @@ struct MovementInit {
     int field2c0, flagsL, flagsR, pad2cc, pad2d0;
     float maxFallSpeed, speedScale;
     unsigned char field2dc, pad2dd[3];
-    float coinBonus, boostSpeed, boostAccel, boostGrip, mueScale, spdScale, field2f8;
+    float coinBonus, boostSpeed, boostAccel, boostGrip, mueScale, spdScale, gripScale;
     unsigned char field2fc, field2fd, atTargetSpeed, pad2ff;
     float scale;
-    InitVec v304, v310;
+    InitVec v304, positionOffset;
     int pad31c;
     void *field320;
     MovementInit(void *, unsigned char *, void *, float, float, float);

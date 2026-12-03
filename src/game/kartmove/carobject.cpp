@@ -92,7 +92,7 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
 {
     field320 = context;
     gripLimit = *(float *)(config + 0x28);
-    field3c = *(float *)(config + 0x40);
+    responseScale = *(float *)(config + 0x40);
     pos.Set(x, 0.0f, z);
     prev.Set(pos.x, pos.y, pos.z);
     yaw = angle;
@@ -112,10 +112,10 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
     velocityDelta.Set(0.0f, 0.0f, 0.0f);
     desiredVelocity.Set(0.0f, 0.0f, 0.0f);
     velocity.Set(0.0f, 0.0f, 0.0f);
-    v188.Set(0.0f, 0.0f, 0.0f);
+    previousVelocity.Set(0.0f, 0.0f, 0.0f);
     fallVelocity.Set(0.0f, 0.0f, 0.0f);
     yawDelta = 0.0f; prevYaw = yaw;
-    response = 0.0f; damping = 0.0f; currentSpeed = 0.0f; field1e4 = 0.0f; field1e8 = 0.0f;
+    response = 0.0f; damping = 0.0f; currentSpeed = 0.0f; wheelSpin = 0.0f; driveWheelSpin = 0.0f;
     v1ec.Set(0.0f, 0.0f, 0.0f);
     impulse.Set(0.0f, 0.0f, 0.0f);
     MatrixIdentity(&matrix204);
@@ -134,8 +134,8 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
     coinBonus = 0.0f; spdScale = 1.0f; mueScale = 1.0f;
     field2fc = 0; field2fd = 0; atTargetSpeed = 0;
     boostSpeed = 0.0f; boostAccel = 0.0f; boostGrip = 0.0f;
-    field2f8 = 1.0f; scale = 1.0f;
-    v310.Set(0.0f, 0.0f, 0.0f);
+    gripScale = 1.0f; scale = 1.0f;
+    positionOffset.Set(0.0f, 0.0f, 0.0f);
     GroundHeight ground;
     if (Terrain_GetGroundHeightWithPenetration(&pos, &ground.value, 0, 0, 10.0f) == 1) {
         pos.y = ground.value; prev.y = ground.value;
