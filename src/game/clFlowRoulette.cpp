@@ -23,7 +23,8 @@ void operator delete(void *) throw();
 #define SPRITE_HANDLE_OUTLINE
 #include "game/SpriteAnimHandle_private.h"
 #include "game/types/ResCtrl.h"
-#include "game/types/TexMgr.h"
+#define TEXTMANAGER_EXTERN_CTOR
+#include "game/types/TextManager.h"
 #include "game/types/SpritePairOwner.h"
 struct FlowChildOwner {
     SpritePairOwner *payload;
@@ -52,10 +53,10 @@ void ItemDisplay_Update(void *);
 void ItemDisplay_Stop(void *);
 void ItemDisplay_Destroy();
 unsigned char PreloadResource(int);
-void TexMgr_SetTexture(TexMgr *, const char *, ...);
-void TexMgr_Apply(TexMgr *);
-void TexMgr_ApplyAlign(TexMgr *);
-void TexMgr_SetPos(TexMgr *, float, float);
+void TexMgr_SetTexture(TextManager *, const char *, ...);
+void TexMgr_Apply(TextManager *);
+void TexMgr_ApplyAlign(TextManager *);
+void TexMgr_SetPos(TextManager *, float, float);
 void SpriteGroup_CreateOrInit(SpriteAnimHandle **, const int *, int, float, float);
 void SpriteAnimParamBlock_Reload(SpriteAnimHandle *, int);
 void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *, int, int);
@@ -185,7 +186,7 @@ public:
     int result;                  /* 0x7C */
     SpriteAnimHandle *groups[5]; /* 0x80: three reels, frame, prompt */
     int sprite[1];               /* 0x94 */
-    TexMgr *textures[3][4];      /* 0x98 */
+    TextManager *textures[3][4];      /* 0x98 */
     int unlocked[5];             /* 0xC8 */
     RandomState *random[3];      /* 0xDC */
     FlowChildOwner child;        /* 0xE8 */
@@ -216,12 +217,12 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
         for (j = 0; j < 4; ++j) textures[i][j] = 0;
     for (i = 0; i < 3; ++i) {
         for (int j = 0; j < 4; ++j) {
-            textures[i][j] = new TexMgr;
+            textures[i][j] = new TextManager;
             TexMgr_SetTexture(textures[i][j], lbl_806D9DFC);
         }
-        textures[i][1]->spacing = lbl_806D9DF8;
-        textures[i][2]->spacing = lbl_806D9DF8;
-        textures[i][3]->spacing = lbl_806D9DF8;
+        textures[i][1]->advance = lbl_806D9DF8;
+        textures[i][2]->advance = lbl_806D9DF8;
+        textures[i][3]->advance = lbl_806D9DF8;
     }
     if (input_state()) {
         InputState* input = input_state();

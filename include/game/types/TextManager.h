@@ -51,6 +51,11 @@ struct TextManager {
 #else
     ~TextManager() {}
 #endif
+    /* 0x18 is set to 1 with the colour (ResultFx, ResultFxScene). */
+    void SetColor(unsigned int c) {
+        font = 1;
+        color = c;
+    }
 #endif /* __cplusplus */
 };
 

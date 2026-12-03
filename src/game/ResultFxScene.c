@@ -18,7 +18,8 @@ struct SpritePos {
     float x, y;
     float rest[9];
 };
-#include "game/types/TexMgr.h"
+#define TEXTMANAGER_EXTERN_CTOR
+#include "game/types/TextManager.h"
 
 extern "C" {
 extern int g_cupId;
@@ -327,9 +328,9 @@ clCSPartsConquer::clCSPartsConquer() {
             SpriteAnimParamBlock_SetAnimParamCached(anims[1], s_cupParam[i][0], s_cupParam[i][frameOn]);
         }
     }
-    tm.mode = 1;
+    tm.font = 1;
     TexMgr_SetAlign(&tm, 1);
-    tm.spacing = -3.0f;
+    tm.advance = -3.0f;
     tm.color = 0xE0E02000;
     TexMgr_SetPos(&tm, 320.0f, 326.0f);
     TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x5C, -1), Cup_GetName(g_cupId, -1));
