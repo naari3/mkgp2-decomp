@@ -2,12 +2,7 @@
  * offset and recursive render-mode flag set. */
 typedef float Mtx[3][4];
 
-typedef struct TObjView {
-    unsigned char pad00[0x4C];
-    unsigned int flags; /* 0x4C */
-    unsigned char pad50[0x24];
-    Mtx mtx; /* 0x74 */
-} TObjView;
+#include "game/types/TObjView.h"
 
 #include "game/types/MObjView.h"
 
