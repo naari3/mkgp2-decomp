@@ -192,14 +192,7 @@ C_REGION_BEGIN
 extern void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs);
 C_REGION_END
 #pragma cplusplus on
-struct BiribiriInput {
-    virtual void slot08();
-    virtual void slot0c();
-    virtual float steering();
-    virtual void slot14();
-    virtual float accelerator();
-    virtual float brake();
-};
+#include "game/types/clInputInterface.h"
 
 
 typedef struct BiribiriHitInfo {
@@ -231,7 +224,7 @@ void Fog_UpdateFromCourseScene3D(void);
 void *GetInputManager(void);
 void *GetRaceContextPtr();
 void HUD_FrameUpdate(void *hud);
-BiribiriInput *InputMgr_GetPlayer(void *mgr, int idx);
+clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 unsigned char IsRaceStarted(void);
 void ItemObjectManager_PerFrameUpdate(void *);
 void ItemObjectManager_Update(void);
@@ -343,7 +336,7 @@ static inline unsigned char BiribiriCheckGoal(BLGoalLine *goal, Vec *pos)
 int clCGamePC::Update()
 {
     clCGamePC *self = this;
-    BiribiriInput *input;
+    clInputInterface *input;
 
     if (self->visible == 0) {
         self->visible = 1;
@@ -354,15 +347,15 @@ int clCGamePC::Update()
         float accelerator;
         float brake;
         if (lbl_806D1290 == 0) {
-            accelerator = input->accelerator();
+            accelerator = input->GetAccelerator();
         } else {
             accelerator = lbl_806D7324;
         }
-        brake = input->brake();
+        brake = input->GetBrake();
         if (NokoNokoChallenge_HandleBrakeInput(self, accelerator < lbl_806D732C && brake < lbl_806D732C && IsRaceStarted()) == 1) {
             accelerator = lbl_806D7328;
         }
-        CarObject_ApplyInput(self->car, input->steering(), accelerator, brake, IsRaceStarted());
+        CarObject_ApplyInput(self->car, input->GetSteering(), accelerator, brake, IsRaceStarted());
         CarObject_FrameUpdate(self->car, 0);
         KartItem_UpdateShadowBillboardAndViewport(self->car, self->scene, 0);
     } else {

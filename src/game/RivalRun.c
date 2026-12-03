@@ -791,14 +791,7 @@ extern unsigned int RivalRun_Update_bss_80677CAC[];
 /* --- forward decls --- */
 C_REGION_END
 #pragma cplusplus on
-struct RRInput {
-    virtual void slot08();
-    virtual void slot0c();
-    virtual float steering();
-    virtual void slot14();
-    virtual float accelerator();
-    virtual float brake();
-};
+#include "game/types/clInputInterface.h"
 
 int clCGameRB::Update()
 {
@@ -812,16 +805,16 @@ int clCGameRB::Update()
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     {
     unsigned char flag;
-    RRInput *input = (RRInput *)InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = (clInputInterface *)InputMgr_GetPlayer(GetInputManager(), 0);
     if (*(unsigned char *)&g_raceEnded != 1) {
         float accelerator;
         float brake;
         if (*(unsigned char *)&lbl_806D1290 == 0) {
-            accelerator = input->accelerator();
+            accelerator = input->GetAccelerator();
         } else {
             accelerator = *(const float *)&lbl_806D7380;
         }
-        brake = input->brake();
+        brake = input->GetBrake();
         flag = 0;
         if (accelerator < 0.1f && brake < 0.1f && IsRaceStarted()) {
             flag = 1;
@@ -829,7 +822,7 @@ int clCGameRB::Update()
         if (NokoNokoChallenge_HandleBrakeInput(this, flag) == 1) {
             accelerator = lbl_806D7384;
         }
-        CarObject_ApplyInput(car, input->steering(), accelerator, brake, IsRaceStarted());
+        CarObject_ApplyInput(car, input->GetSteering(), accelerator, brake, IsRaceStarted());
         CarObject_FrameUpdate(car, 0);
         KartItem_UpdateShadowBillboardAndViewport(car, scene, 0);
     } else {

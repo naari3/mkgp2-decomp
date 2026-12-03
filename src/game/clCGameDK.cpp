@@ -276,14 +276,7 @@ static const char NkCourseHeaderName[] = "item_center_joint";
 struct NkVec { float x, y, z; };
 /* empty out-of-line dtor is dtor_80036E40 (renamed in extab_user_renames.json) */
 struct NkVelVec { float x, y, z; ~NkVelVec() {} };
-struct NkInput {
-    virtual void slot08();
-    virtual void slot0c();
-    virtual float steering();
-    virtual void slot14();
-    virtual float accelerator();
-    virtual float brake();
-};
+#include "game/types/clInputInterface.h"
 struct NkRender { char pad[0x290]; int x290; float x294; };
 #include "game/types/HSD_JObj.h"
 struct NkModel { char pad[0x18]; void *model; };
@@ -325,7 +318,7 @@ extern const float lbl_806D7098, lbl_806D709C, lbl_806D70A0, lbl_806D70A4, lbl_8
 extern Vec3 NokoNokoChallenge_Update_bss_80677C58, NokoNokoChallenge_Update_bss_80677C64;
 void ItemObjectManager_PerFrameUpdate(void *);
 void *GetInputManager();
-NkInput *InputMgr_GetPlayer(void *, int);
+clInputInterface *InputMgr_GetPlayer(void *, int);
 unsigned char IsRaceStarted();
 unsigned char NokoNokoChallenge_HandleBrakeInput(void *, int);
 void CarObject_ApplyInput(void *, float, float, float, unsigned char);
@@ -812,7 +805,7 @@ clCGameDK::~clCGameDK()
 
 int clCGameDK::Update()
 {
-    NkInput *input;
+    clInputInterface *input;
     float accel, brake;
     float (*mtx)[4];
     NkVec pos;
@@ -827,16 +820,16 @@ int clCGameDK::Update()
     input = InputMgr_GetPlayer(GetInputManager(), 0);
     if (g_raceEnded != 1) {
         if (lbl_806D1290 == 0) {
-            accel = input->accelerator();
+            accel = input->GetAccelerator();
         } else {
             accel = lbl_806D7068;
         }
-        brake = input->brake();
+        brake = input->GetBrake();
         int holding = NkShouldHoldBrake(accel, brake);
         if (NokoNokoChallenge_HandleBrakeInput(this, holding) == 1) {
             accel = lbl_806D7058;
         }
-        CarObject_ApplyInput(car, input->steering(), accel, brake, IsRaceStarted());
+        CarObject_ApplyInput(car, input->GetSteering(), accel, brake, IsRaceStarted());
         CarObject_FrameUpdate(car, 0);
         KartItem_UpdateShadowBillboardAndViewport(car, scene, 0);
     } else {

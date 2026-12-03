@@ -129,14 +129,7 @@ void HSD_StateInvalidate(int);
 #include "game/types/Vec3.h"
 #include "game/types/RCQuadPtsC.h"
 
-struct RCInput {
-    virtual void slot08();
-    virtual void slot0c();
-    virtual float steering();
-    virtual void slot14();
-    virtual float accelerator();
-    virtual float brake();
-};
+#include "game/types/clInputInterface.h"
 #include "game/types/BananaField.h"
 extern "C" {
 
@@ -167,7 +160,7 @@ extern void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
 extern void Fog_UpdateFromCourseScene3D(void);
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *hud);
-extern RCInput *InputMgr_GetPlayer(void *mgr, int index);
+extern clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
 extern unsigned char IsRaceStarted(void);
 extern void ItemObjectManager_PerFrameUpdate(void *ctx);
 extern void ItemObjectManager_Update(void);
@@ -451,7 +444,7 @@ int clCGameWC::Update()
     Vec3 delta;
     Vec3 cur;
     Vec3 p;
-    RCInput *input;
+    clInputInterface *input;
     float accel;
     float brake;
     float steer;
@@ -465,13 +458,13 @@ int clCGameWC::Update()
     input = InputMgr_GetPlayer(GetInputManager(), 0);
     if (RC_ENDED != 1) {
         if (lbl_806D1290 == 0) {
-            a = input->accelerator();
+            a = input->GetAccelerator();
         } else {
             a = RCF(lbl_806D4F48);
         }
         accel = a;
-        brake = input->brake();
-        steer = input->steering();
+        brake = input->GetBrake();
+        steer = input->GetSteering();
         holding = 0;
         if (a < RCF(lbl_806D4F50) && brake < RCF(lbl_806D4F50) && IsRaceStarted()) {
             holding = 1;
