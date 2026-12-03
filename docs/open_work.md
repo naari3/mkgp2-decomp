@@ -1858,6 +1858,46 @@ piece of the port's C++ ABI bridge) and from typed members.
     `signed char` too. Tried and rejected: int parameter with a char
     local (2 bytes off), range check on the local (18), `3 <= type &&
     type <= 4` (44).
+  - Three triforce ones removed (12-03). Net_WaitIrq (amnet_nm3): there
+    is no `sem` local; `&g_amNet.irqSem` is written at both semaphore
+    calls and the compiler keeps the address in a saved register by
+    itself, so the `(s16)status` cast is not needed. ReadDeviceWordImpl
+    (amnet_setup_nm): the buffer is a typed pointer,
+    `u32* buf = (u32*)ALIGN32(raw); v = *buf;`. BackupReadRecord
+    (ambackup_nm2): `info = g_amBackupInfo; info += chan;` without the
+    `opt_common_subs off` pragma. Lesson: before a cast or a pragma, try
+    dropping a pointer local, or giving it its real type.
+  - Tried without a match (12-03), all kept as they are:
+    - dlistutil fn_80184928 ShiftWindow: every spelling of
+      `head->x = head[1].x` (inline or in the body, any definition of
+      `older`) reads through `older`'s register instead of the stack
+      slot (2 bytes). Float views of `pos` read the slot but swap
+      r24/r25.
+    - bitread fn_8018B31C ShufflePacked: 30 forms of
+      `swap = lbl_80377C20[schedule]` (local table pointer, flat and
+      struct views, int arithmetic in one expression, other loop shapes)
+      all give the same 10 lines; only a separate integer variable with
+      `+=` gives the target's `add r6, r3, r4`. Same picture for
+      TracePacket in amnet_nm3 (`t = g_amNetTrace; t += n & 7;` too).
+    - PowItem_TickActive: `sub->child = 0;` with `j = 0;` as a statement
+      of its own puts `li r26, 0` in the right place but the store uses
+      a second `li r0, 0` (3 lines).
+    - PCBCheck_ProcessLinks without the dead `base = 0;`: base and slot
+      swap r27/r28 for every declaration order, loop-scoped slot, inline
+      accessor or walking pointer.
+    - PCBCheckRecv phase reset: one loop from slot zero is 4 lines off
+      (`li r29, phases` lands before the first header load) wherever the
+      `phases` assignment is placed.
+    - Card_VerifyChecksum: a single 0x45-byte loop under eight
+      combinations of the unroll pragmas (48 lines or more).
+    - AmCoin_ApplyConfigBytes: `&CoinTable[tmp.coinSetting]` with other
+      conditions, an index local, `src[3]`, pointer `+=` (17 or more).
+    - acModifyMyIPaddr (acsocket_nm2) without `opt_lifetimes off`:
+      `off += k->bufAddr` is 2 bytes off (`add r29, r29, r0`); plain
+      offset inlines without the member pointer are 7 or more.
+    - fn_80291134 (amsrv_nm1) without `opt_common_subs off`: 60 lines.
+    - fn_8019ADF4 ApplyHorizontalForce written plainly changes the whole
+      function (236 lines); it depends on the volatile locals around it.
 
 ### Who is on what (2026-12-01 15:12Z)
 
