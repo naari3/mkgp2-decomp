@@ -527,8 +527,7 @@ clSceneInterface *clCSSceneEnding_Create(int cup) {
 }
 
 void clCSSceneEnding::Destroy() {
-    VObj *p = reinterpret_cast<VObj *>(this);
-    delete p;
+    delete this;
 }
 
 clCSSceneEnding::~clCSSceneEnding() {

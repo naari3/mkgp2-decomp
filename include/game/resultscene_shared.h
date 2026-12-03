@@ -152,12 +152,7 @@ extern const char lbl_80369224[];
 
 #include "game/types/clCSModel.h"
 
-struct VObj {
-    virtual ~VObj();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-};
+
 
 extern "C" {
 extern void *Alloc(unsigned long size);
