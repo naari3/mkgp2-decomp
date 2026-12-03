@@ -213,6 +213,12 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
   a pointer of another type, not from volatility, but a plain member read
   still differs. KartItem_OnKartHit with OnHit_Test(bus, mask) for all four
   tests, or for the owner's two, is 45-108 lines off.
+  A second sweep dropped each non-push/pop `#pragma` line within 25 lines
+  of every mark, one at a time (code compared, object rebuilt): every one
+  still changes the code (clMnPopup, ONKARTHIT, RaceHudResultTA,
+  CardCreate_Page, PCBCheckProcess, Sprite, clFlowRound, WarpZone,
+  VolumeCalibration, CardSaveData_Parser, clGame, carobject, ApplyYaw,
+  clFlowCourse, PlayerData_ReadCardVersion, clFlowCard, amsrv, acsocket).
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
