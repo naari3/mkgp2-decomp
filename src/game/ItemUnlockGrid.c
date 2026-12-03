@@ -1,12 +1,12 @@
 /* Raw item-unlock table queries. The 13 rows each contain six item IDs. */
-extern const int lbl_803E56B0[13][6];
+extern const int g_itemUnlockGrid[13][6];
 
 int ItemUnlock_FindColumn(int id)
 {
     int row, column;
     for (row = 0; row < 13; ++row) {
         for (column = 0; column < 6; ++column) {
-            if (id == lbl_803E56B0[row][column]) return column;
+            if (id == g_itemUnlockGrid[row][column]) return column;
         }
     }
     return 0;
@@ -14,7 +14,7 @@ int ItemUnlock_FindColumn(int id)
 
 int ItemUnlock_Get(int row, int column)
 {
-    return lbl_803E56B0[row][column];
+    return g_itemUnlockGrid[row][column];
 }
 
 unsigned char ItemUnlock_Contains(int id)
@@ -22,8 +22,8 @@ unsigned char ItemUnlock_Contains(int id)
     int row, column;
     for (row = 0; row < 13; ++row) {
         for (column = 1; column < 6; ++column) {
-            if (id == lbl_803E56B0[row][column]) return 1;
+            if (id == g_itemUnlockGrid[row][column]) return 1;
         }
     }
-    return id == lbl_803E56B0[0][0];
+    return id == g_itemUnlockGrid[0][0];
 }

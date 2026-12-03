@@ -37,7 +37,7 @@ struct DebrisSpawn {
 #include "game/types/CastleDebris.h"
 
 extern "C" {
-extern float lbl_80495994[64];
+extern float g_randTable64[64];
 extern char lbl_806D8B70[7];
 extern char lbl_806D8B78[5];
 void __assert(char *, int, char *);
@@ -111,7 +111,7 @@ static inline float DebrisBurst_Rand(CastleDebris *self) {
     if (++self->randIdx >= 64) {
         self->randIdx = 0;
     }
-    return lbl_80495994[self->randIdx];
+    return g_randTable64[self->randIdx];
 }
 
 extern "C" {

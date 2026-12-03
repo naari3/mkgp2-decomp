@@ -35,8 +35,8 @@ struct ParticleEmitter {
 };
 extern "C" {
 extern ParticleEmitter lbl_8037D888[7];
-extern float lbl_80495994[64];
-extern float lbl_80495A94[49];
+extern float g_randTable64[64];
+extern float g_randTable48[49];
 extern const float lbl_806D9560;
 extern const float lbl_806D956C;
 extern const float lbl_806D9570;

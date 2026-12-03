@@ -21,8 +21,8 @@ extern int g_coinSparkYIdx;
 extern unsigned char lbl_806D1548;
 extern unsigned char g_raceEnded;
 extern int g_coinsCollectedBySlot[];
-extern float lbl_80495994[64];
-extern float lbl_80495A94[48];
+extern float g_randTable64[64];
+extern float g_randTable48[48];
 
 extern CoinKart *GetKartSlotKartVariant(int slot);
 extern float *KartDriver_GetKartRootMtx(CoinKart *kart);
@@ -206,9 +206,9 @@ void CoinSystem_UpdateAll(void)
                 for (i = 0; i < 5; i++) {
                     if (c->sparks[i].life < 0.0f) {
                         c->sparks[i].life = 0.0f;
-                        c->sparks[i].x = 5.0f * LUT_Sin12Bit(360.0f * lbl_80495994[g_coinSparkAngleIdx]);
-                        c->sparks[i].y = 10.0f * lbl_80495A94[g_coinSparkYIdx];
-                        c->sparks[i].z = 5.0f * LUT_CosineDeg(360.0f * lbl_80495994[g_coinSparkAngleIdx]);
+                        c->sparks[i].x = 5.0f * LUT_Sin12Bit(360.0f * g_randTable64[g_coinSparkAngleIdx]);
+                        c->sparks[i].y = 10.0f * g_randTable48[g_coinSparkYIdx];
+                        c->sparks[i].z = 5.0f * LUT_CosineDeg(360.0f * g_randTable64[g_coinSparkAngleIdx]);
                         if (++g_coinSparkAngleIdx >= 64) {
                             g_coinSparkAngleIdx = 0;
                         }
@@ -270,7 +270,7 @@ void CoinSystem_UpdateAll(void)
                 c->timer -= 1.0f;
             } else {
                 c->timer = 0.0f;
-                c->rot = 1.570796f * lbl_80495A94[g_coinSparkYIdx] - 0.785398f;
+                c->rot = 1.570796f * g_randTable48[g_coinSparkYIdx] - 0.785398f;
                 c->scale = 0.0f;
                 c->state = (c->state == 8) ? 9 : 6;
                 if (++g_coinSparkYIdx >= 48) {

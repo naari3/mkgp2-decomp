@@ -39,11 +39,11 @@ struct KartRender;
 extern "C" {
 extern int g_cupId;
 extern int g_gameMode;
-extern float lbl_80495994[64];
+extern float g_randTable64[64];
 extern float DNStartDino_tail_data_806D05D0;
 extern float DNStartDino_tail_data_806D05D4;
 extern float DNStartDino_tail_data_806D05D8;
-extern float lbl_80495A94[48];
+extern float g_randTable48[48];
 extern const float lbl_806DB508;
 extern const float lbl_806DB50C;
 extern const float lbl_806DB510;
@@ -138,7 +138,7 @@ struct Hinoko {
         if (++rnd >= 64) {
             rnd = 0;
         }
-        return lbl_80495994[rnd];
+        return g_randTable64[rnd];
     }
     void Spawn();
     void Update();
@@ -2358,7 +2358,7 @@ void clDNStartDino::SpawnFire() {
     for (int i = 0; i < 2; i++) {
         FirePuff *p = freePuffs[i];
         if (p) {
-            float n = lbl_806DB54C * (lbl_80495A94[rnd] - lbl_806DB508);
+            float n = lbl_806DB54C * (g_randTable48[rnd] - lbl_806DB508);
             p->vel.x = fireDir[i].x;
             p->vel.y = fireDir[i].y;
             p->vel.z = fireDir[i].z + n;
@@ -2373,7 +2373,7 @@ void clDNStartDino::SpawnFire() {
             }
             n = n / lbl_806DB54C;
             float s = lbl_806DB534 - n;
-            if (lbl_80495A94[rnd] >= lbl_806DB558) {
+            if (g_randTable48[rnd] >= lbl_806DB558) {
                 s = lbl_806DB554;
             }
             p->speed = lbl_806DB560 * s + lbl_806DB55C;

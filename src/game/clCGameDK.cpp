@@ -177,8 +177,8 @@ float LUT_CosineDeg(float x);
 extern const float lbl_806D70AC;
 extern const float lbl_806D70B4;
 extern const float lbl_806D70B8;
-extern float lbl_80495994[];
-extern float lbl_80495A94[];
+extern float g_randTable64[];
+extern float g_randTable48[];
 void Object_DtorWithGXSync(void *o, int flag);
 
 #pragma section R ".extab_user"
@@ -638,7 +638,7 @@ void clCGameDKCoin::Update()
             }
             if ((s->timer & 3) == 0) {
                 for (j = 0; j < trailCount; j++) {
-                    if (Trail_Spawn(&trails[j], lbl_80495994[xC], lbl_80495A94[x10]) == 1) {
+                    if (Trail_Spawn(&trails[j], g_randTable64[xC], g_randTable48[x10]) == 1) {
                         trails[j].pos.x += s->pos.x;
                         trails[j].pos.y += s->pos.y;
                         trails[j].pos.z += s->pos.z;

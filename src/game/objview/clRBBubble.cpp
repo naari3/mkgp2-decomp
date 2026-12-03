@@ -73,7 +73,7 @@ void DebugPrintf(const char *fmt, ...);
 extern const float lbl_806D93E8, lbl_806D93EC;
 extern const float lbl_806D93F0, lbl_806D93F4, lbl_806D93F8;
 extern const float lbl_806D940C, lbl_806D9410, lbl_806D9414, lbl_806D9418, lbl_806D941C;
-extern float lbl_80495994[64], lbl_80495A94[48];
+extern float g_randTable64[64], g_randTable48[48];
 extern char lbl_806D93FC[7], lbl_806D9404[5];
 }
 
@@ -212,10 +212,10 @@ void clRBBubble::Update() {
         p=FreeParticle(o);
         if(!p) continue;
         if(++o->rand64>=64) o->rand64=0;
-        r=lbl_806D9410*lbl_80495994[o->rand64]-lbl_806D9414;
+        r=lbl_806D9410*g_randTable64[o->rand64]-lbl_806D9414;
         p->pos.x=pos.x; p->pos.y=pos.y; p->pos.z=pos.z;
         if(++o->rand48>=48) o->rand48=0;
-        p->type=(int)(lbl_806D9418*lbl_80495A94[o->rand48]);
+        p->type=(int)(lbl_806D9418*g_randTable48[o->rand48]);
         p->age=lbl_806D93F0;
         p->scale=r*scale[p->type]+scale[p->type];
         p->speed=r*speed[p->type]+speed[p->type];

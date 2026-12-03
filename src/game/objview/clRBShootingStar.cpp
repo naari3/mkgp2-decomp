@@ -60,7 +60,7 @@ clRBShootingStar::~clRBShootingStar() {
 
 
 extern "C" {
-extern float lbl_80495994[], lbl_80495A94[];
+extern float g_randTable64[], g_randTable48[];
 extern const Vec3f lbl_803780EC[12];
 extern const float lbl_806D9464, lbl_806D9468, lbl_806D946C;
 extern const float lbl_806D9470, lbl_806D9474, lbl_806D9478, lbl_806D947C;
@@ -69,7 +69,7 @@ void HSD_JObjSetupMatrixSub(ViewJoint *);
 }
 static inline float variation(clRBShootingStar *o) {
     if (o->variationIndex >= 48) o->variationIndex = 0;
-    return lbl_80495A94[o->variationIndex++];
+    return g_randTable48[o->variationIndex++];
 }
 static inline void setup(ViewJoint *j) {
     if (!j) __assert(lbl_806D9450, 0x47c, lbl_806D9458);
@@ -148,7 +148,7 @@ void clRBShootingStar::Update() {
     if (o->delay > 0) o->delay--;
     else {
         if (o->randomIndex >= 64) o->randomIndex = 0;
-        float random = lbl_80495994[o->randomIndex++];
+        float random = g_randTable64[o->randomIndex++];
         index = (int)(o->count * random);
         if (-1.0f == o->matrices[index].age) {
             scene = GetCourseScene3D();

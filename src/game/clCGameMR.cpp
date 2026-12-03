@@ -272,8 +272,8 @@ float LUT_CosineDeg(float x);
 extern const float lbl_806D72EC;
 extern const float lbl_806D72F0;
 extern const float lbl_806D72F4;
-extern float lbl_80495994[];
-extern float lbl_80495A94[];
+extern float g_randTable64[];
+extern float g_randTable48[];
 
 
 
@@ -852,7 +852,7 @@ void clCGameMRCoin::Update()
             }
             if ((s->timer & 3) == 0) {
                 for (j = 0; j < trailCount; j++) {
-                    if (Trail_Spawn(&tr[j], lbl_80495994[xC], lbl_80495A94[x10]) == true) {
+                    if (Trail_Spawn(&tr[j], g_randTable64[xC], g_randTable48[x10]) == true) {
                         tr[j].pos.x += s->pos.x;
                         tr[j].pos.y += s->pos.y;
                         tr[j].pos.z += s->pos.z;

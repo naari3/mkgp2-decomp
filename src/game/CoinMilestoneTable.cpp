@@ -50,8 +50,8 @@ typedef struct CoinRodata {
 
 extern "C" {
 
-extern const int lbl_803C4440[13];
-extern const int lbl_803C4474[10];
+extern const int g_coinMilestoneCharas[13];
+extern const int g_coinMilestoneTickets[10];
 extern const int g_coinTicketAnimIds[10];
 
 extern int winBonus;
@@ -67,11 +67,11 @@ const char *CoinTicket_GetText(int i) {
 }
 
 int CoinMilestone_GetChara(int i) {
-    return lbl_803C4440[i];
+    return g_coinMilestoneCharas[i];
 }
 
 int CoinMilestone_GetTicket(int i) {
-    return lbl_803C4474[i];
+    return g_coinMilestoneTickets[i];
 }
 
 int CoinMilestone_FindIndex(int mileage) {

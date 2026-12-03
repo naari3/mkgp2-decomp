@@ -52,7 +52,7 @@ extern KartDriver *g_playerRenderObj;
 extern const char lbl_806DB3F0[7];
 extern const char lbl_806DB3F8[5];
 extern const int lbl_806DB3E8[2];
-extern float lbl_80495A94[48];
+extern float g_randTable48[48];
 extern const float lbl_806DB400;
 extern const float lbl_806DB404;
 extern const float lbl_806DB408;
@@ -416,11 +416,11 @@ void clDNBress::SpawnFire2() {
     freeSlot->pos.z = pos.z;
     freeSlot->scale = 3.0f;
     freeSlot->alpha = 1.0f;
-    freeSlot->speed = 0.4f * lbl_80495A94[randIdx] + 1.2f;
-    freeSlot->grow = 0.1f * lbl_80495A94[randIdx] + 0.1f;
+    freeSlot->speed = 0.4f * g_randTable48[randIdx] + 1.2f;
+    freeSlot->grow = 0.1f * g_randTable48[randIdx] + 0.1f;
     freeSlot->active = 1;
     *(Vec3f*)freeSlot->c = *(const Vec3f*)lbl_803D026C;
-    float a = 3.141592025756836f * lbl_80495A94[randIdx] - 1.570796012878418f;
+    float a = 3.141592025756836f * g_randTable48[randIdx] - 1.570796012878418f;
     freeSlot->dvx = dir.x * LUT_Cosine(a);
     freeSlot->dvz = dir.z * LUT_Sine(a);
     freeSlot->dvy = -0.015f;
@@ -478,15 +478,15 @@ void clDNBress::SpawnFire1() {
     self->freeSlot->pos.z = self->pos.z;
     self->freeSlot->scale = 5.0f;
     self->freeSlot->alpha = 1.0f;
-    self->freeSlot->speed = 0.4f * lbl_80495A94[self->randIdx] + 1.3f;
-    self->freeSlot->grow = 0.1f * lbl_80495A94[self->randIdx] + 0.1f;
+    self->freeSlot->speed = 0.4f * g_randTable48[self->randIdx] + 1.3f;
+    self->freeSlot->grow = 0.1f * g_randTable48[self->randIdx] + 0.1f;
     self->freeSlot->active = 1;
     *(Vec3f*)self->freeSlot->c = *(const Vec3f*)lbl_803D026C;
-    self->freeSlot->dvx = self->dir.x * lbl_80495A94[self->randIdx];
+    self->freeSlot->dvx = self->dir.x * g_randTable48[self->randIdx];
     if (++self->randIdx >= 48) {
         self->randIdx = 0;
     }
-    self->freeSlot->dvz = self->dir.z * lbl_80495A94[self->randIdx];
+    self->freeSlot->dvz = self->dir.z * g_randTable48[self->randIdx];
     self->freeSlot->dvy = 0.15f;
     if (++self->randIdx >= 48) {
         self->randIdx = 0;
@@ -556,17 +556,17 @@ void clDNBress::Tick() {
         } else if (p->delay > 0) {
             p->delay--;
         } else {
-            p->v.y = lbl_806DB414 * lbl_80495A94[randIdx] + lbl_806DB410;
-            p->pos.x = DNBress_nm3_data_804EDF80[type][0] * lbl_80495A94[randIdx] + lbl_803D02A0[type].x;
+            p->v.y = lbl_806DB414 * g_randTable48[randIdx] + lbl_806DB410;
+            p->pos.x = DNBress_nm3_data_804EDF80[type][0] * g_randTable48[randIdx] + lbl_803D02A0[type].x;
             if (++randIdx >= 48) {
                 randIdx = 0;
             }
             p->pos.y = lbl_803D02A0[type].y;
-            p->pos.z = DNBress_nm3_data_804EDF80[type][2] * lbl_80495A94[randIdx] + lbl_803D02A0[type].z;
+            p->pos.z = DNBress_nm3_data_804EDF80[type][2] * g_randTable48[randIdx] + lbl_803D02A0[type].z;
             p->scale = lbl_806DB418;
             p->alpha = lbl_806DB41C;
-            p->speed = lbl_806DB41C * lbl_80495A94[randIdx] + lbl_806DB404;
-            p->grow = lbl_806DB424 * lbl_80495A94[randIdx] + lbl_806DB420;
+            p->speed = lbl_806DB41C * g_randTable48[randIdx] + lbl_806DB404;
+            p->grow = lbl_806DB424 * g_randTable48[randIdx] + lbl_806DB420;
             p->active = 1;
             p->c[0] = DNBress_tick_rodata_803D0260[0];
             p->c[1] = DNBress_tick_rodata_803D0260[1];
