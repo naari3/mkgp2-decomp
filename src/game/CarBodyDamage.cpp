@@ -617,11 +617,9 @@ extern "C" void ItemEffectImpact_TryArmInit(ImpactArmState* __restrict self, C7V
     self->timer=timer;
     C7Vec up;
     ArmNormalizeCopy(&up,(C7Vec*)&self->start.m[1][0]);
-    #pragma fp_contract off
     const C7Vec* p=&self->pos;
     float dx=up.x*p->x, dy=up.y*p->y, dz=up.z*p->z;
     float dot=dz+(dx+dy);
-    #pragma fp_contract reset
     up.x*=dot; up.y*=dot; up.z*=dot;
     self->pos.x-=up.x; self->pos.y-=up.y; self->pos.z-=up.z;
     C7Vec v=self->pos;

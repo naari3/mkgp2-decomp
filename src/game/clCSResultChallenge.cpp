@@ -8,7 +8,6 @@ extern unsigned char lbl_806D7E8C[7];
  * 0x80147470..0x8014CE74: race HUD controllers (lap/record panels,
  * countdowns and their text holders).
  */
-#pragma cplusplus on
 
 #include "game/types/VObj.h"
 #include "game/types/PlayerData.h"

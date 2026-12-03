@@ -3,7 +3,6 @@
  * resource preload and pool GC) and the ResCtrl resource list.
  */
 #include "game/types/size_t.h"
-#pragma cplusplus on
 
 struct TexObjData {
     unsigned int words[8];
