@@ -472,7 +472,7 @@ TaMode::TaMode() {
     } else { g_taGhostCar = 0; TaMode_FrameUpdate_bss_806D1390 = 0; }
     ProcessSystemTick("OK ghost!!");
     lakitu = new LakituStart("jyugemu_start.dat", TaMode_FrameUpdate_bss_806D13A8, lbl_806D4830, lbl_806D4830, lbl_806D4830);
-    scene = new Scene3D(*GetKartModelNameEntry(GetKartSlotCharId(TaMode_FrameUpdate_bss_806D13A8), -1));
+    scene = new clCamera(*GetKartModelNameEntry(GetKartSlotCharId(TaMode_FrameUpdate_bss_806D13A8), -1));
     jyugemuFlag = new JyugemuFlag(scene);
     jyugemuReverse = new JyugemuReverseFlag(CarObject_GetRenderObj(g_carObjects[0]));
     lapBanner = new FinalLapBanner(CarObject_GetRenderObj(g_carObjects[0]));

@@ -35,14 +35,11 @@ struct LakituStart {
     LakituStart(const char *name, int slot, float x, float y, float z);
 };
 
-struct Scene3D {
-    unsigned char data[0x3084];
-    Scene3D(const char *modelName);
-};
+#include "game/types/clCamera.h"
 
 struct JyugemuFlag {
     unsigned char data[0xC];
-    JyugemuFlag(Scene3D *scene);
+    JyugemuFlag(clCamera *scene);
 };
 
 #include "game/types/JyugemuReverseFlag.h"
@@ -71,7 +68,7 @@ struct TaMode : GameModeBase {
     FinalLapBanner *lapBanner;     /* 0x10 */
     EnvironmentMgr *environment;   /* 0x14 */
     void *pad18;
-    Scene3D *scene;                /* 0x1C */
+    clCamera *scene;                /* 0x1C */
     void *pad20[2];
     RaceCamera *camera;            /* 0x28 */
     RaceHud *hud;                  /* 0x2C */
@@ -191,13 +188,13 @@ float *CarObject_GetTransformMatrix(CarObject *car);
 void *CourseData_GetDefaultPathKey_Safe(void);
 void LakituStart_SetCountdownHoldFrames(LakituStart *lakitu, int frames);
 const char **GetKartModelNameEntry(int charId, int variant);
-void Scene3D_GetCameraPos(Scene3D *scene, float *x, float *y);
-void Scene3D_SetupProjection(Scene3D *scene, float x, float y);
+void Scene3D_GetCameraPos(clCamera *scene, float *x, float *y);
+void Scene3D_SetupProjection(clCamera *scene, float x, float y);
 float RaceScene_GetPerspFovyForCup(void);
-void CObj_UpdatePerspParam(Scene3D *scene, float fovy);
+void CObj_UpdatePerspParam(clCamera *scene, float fovy);
 unsigned char *GetKartSlotKartVariant(int slot);
 void ItemSelect_AddSlotItem(ItemSelect *sel, int item, int flag);
-void SetCourseScene3D(Scene3D *scene);
+void SetCourseScene3D(clCamera *scene);
 void CourseBgm_Load(void);
 void PreloadEffectResources(int set);
 unsigned char ItemSelect_GetSlotItemId(ItemSelect *sel, int slot);

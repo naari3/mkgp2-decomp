@@ -128,7 +128,7 @@ void *CarObject_GetKartMovementPtr(void *car);
 void KartMovement_EquipItem(void *obj, int item);
 void fn_8023E1E4(void *obj, int item, int arg);
 void SetPlayerCarObject(void *car);
-int *GetKartModelNameEntry(int chara, int arg);
+const char **GetKartModelNameEntry(int chara, int arg);
 void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
 void Vec3_Normalize(Vec *src, Vec *dst);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
@@ -159,7 +159,7 @@ struct PlayerCar : CtorCar {
 };
 struct ItemSlot { char data[0x44]; ItemSlot(int arg); ~ItemSlot(); };
 struct LakituStart { char data[0x58]; LakituStart(const void *,int,float,float,float); ~LakituStart(); };
-struct Scene3D { virtual ~Scene3D(); virtual unsigned char Ready(); virtual void Render(); char data[0x3080]; Scene3D(int); };
+#include "game/types/clCamera.h"
 struct ChallengeGoalCamera { char data[8]; ChallengeGoalCamera(); ~ChallengeGoalCamera(); };
 struct KartMovement {
     char data[0x324];
@@ -299,7 +299,7 @@ struct clCGameDN : clCGame {
     CarObject *car;
     LakituStart *lakitu;
     InputManager *env;
-    Scene3D *scene;
+    clCamera *scene;
     ChallengeGoalCamera *goalCam;
     ItemSlot *itemSlot;
     Camera *camera;
@@ -449,7 +449,7 @@ clCGameDN::clCGameDN() {
     SetPlayerCarObject(car);
     g_playerRenderObj = CarObject_GetRenderObj(car);
     lakitu = new LakituStart("jyugemu_start.dat", 0, lbl_806DAD7C, lbl_806DAD7C, lbl_806DAD7C);
-    scene = new Scene3D(*GetKartModelNameEntry(g_characterId, -1));
+    scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     goalCam = new ChallengeGoalCamera;
     movement = new KartMovement(*(KartMovement *)CarObject_GetKartMovementPtr(car));
     scenePos = new ScenePos(scene);
@@ -1068,7 +1068,7 @@ void clDrawMan_SetMaxClipZ(VObj *dm, float z);
 void clDrawMan_EndFrame_NoOp(VObj *dm);
 void clDrawMan_Buckets_Dispatch(VObj *dm);
 void TransparentDraw_SortAndDispatch(void);
-void CObj_DebugVizPathFlush(Scene3D *scene);
+void CObj_DebugVizPathFlush(clCamera *scene);
 void SceneFog_Apply(void);
 void KartItem_RenderPipelinedWithEffects(void *kart, int a);
 void Object_RenderJObjIfWithinRange(void *obj);
