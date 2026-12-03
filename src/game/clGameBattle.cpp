@@ -573,8 +573,6 @@ clGameBattle::~clGameBattle() {
 /* ==== VSMode_FrameUpdate ==== */
 #define g_carObjects g_carObjects_p0
 #define g_itemSelects g_itemSelects_p0
-#define lbl_806D109C lbl_806D109C_p0
-#define g_itemBoxManager lbl_806D10D0_p0
 
 /* sdata symbols referenced from asm */
 extern unsigned char VSMode_FrameUpdate_bss_806D12F0[4];
@@ -625,8 +623,6 @@ extern unsigned char lbl_806D1191;
 extern unsigned char VSMode_FrameUpdate_bss_806D1318;
 extern unsigned char VSMode_FrameUpdate_bss_806D1319;
 extern void *g_rankLog;
-extern void *lbl_806D109C;
-extern void *g_itemBoxManager;
 extern int g_finalRacePosition;
 extern int g_sceneTransitionTimer;
 extern unsigned char VSMode_FrameUpdate_data_806CF148;
@@ -1337,6 +1333,4 @@ int clGameBattle::Update()
 #undef VfxSlotMgr_Update
 #undef g_carObjects
 #undef g_itemSelects
-#undef lbl_806D109C
-#undef g_itemBoxManager
 
