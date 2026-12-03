@@ -4380,7 +4380,7 @@ game/Item_Tick_RarryX.c:
 	extabindex  start:0x80024194 end:0x800241A0
 	.text       start:0x801077C8 end:0x80107B00
 
-game/fn_80107B00.c:
+game/Item_Tick_BikuuriBallBurst.c:
 	extab       start:0x8000B85C end:0x8000B864
 	extabindex  start:0x800241A0 end:0x800241AC
 	.text       start:0x80107B00 end:0x80107C74
@@ -4390,7 +4390,7 @@ game/fn_80107C74.c:
 	extabindex  start:0x800241AC end:0x800241B8
 	.text       start:0x80107C74 end:0x8010829C
 
-game/fn_8010829C.c:
+game/Item_Tick_Explosion.c:
 	extab       start:0x8000B86C end:0x8000B874
 	extabindex  start:0x800241B8 end:0x800241C4
 	.text       start:0x8010829C end:0x80108484
@@ -4610,12 +4610,12 @@ game/Item_Tick_HigeMissile.c:
 	extabindex  start:0x8002438C end:0x80024398
 	.text       start:0x80113728 end:0x80113F30
 
-game/fn_80113F30.c:
+game/Item_PumpShot_Homing.c:
 	extab       start:0x8000B9AC end:0x8000B9B4
 	extabindex  start:0x80024398 end:0x800243A4
 	.text       start:0x80113F30 end:0x80114400
 
-game/fn_80114400.c:
+game/Item_Tick_PumpShot.c:
 	extab       start:0x8000B9B4 end:0x8000B9BC
 	extabindex  start:0x800243A4 end:0x800243B0
 	.text       start:0x80114400 end:0x80114990
@@ -4795,7 +4795,7 @@ game/Item_Tick_TibikkoGusuri.c:
 	extabindex  start:0x80024548 end:0x80024554
 	.text       start:0x8011C5DC end:0x8011CC34
 
-game/fn_8011CC34.c:
+game/Item_Tick_UniboAttached.c:
 	extab       start:0x8000BAD4 end:0x8000BADC
 	extabindex  start:0x80024554 end:0x80024560
 	.text       start:0x8011CC34 end:0x8011D008

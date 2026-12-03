@@ -52,7 +52,7 @@ static inline void ApplyTransform(ItemObject *self)
     SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
 }
 
-void fn_8011CC34(ItemObject *self)
+void Item_Tick_UniboAttached(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     Vec v;

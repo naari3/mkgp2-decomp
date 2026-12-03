@@ -3,7 +3,7 @@
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_80113F30(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern unsigned char *DrawEffect_SpawnDirect(void *fn);
 extern void Effect_DustScatter_Update(void);
 extern void Effect_HitFlash_Update(void);
@@ -30,7 +30,7 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
-void fn_80114400(ItemObject *self)
+void Item_Tick_PumpShot(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Vec pos;
@@ -46,7 +46,7 @@ void fn_80114400(ItemObject *self)
         self->state = 1;
         self->step = 0;
     case 1:
-        fn_80113F30(self, sub);
+        Item_PumpShot_Homing(self, sub);
         break;
     case 2:
         switch (self->mode) {

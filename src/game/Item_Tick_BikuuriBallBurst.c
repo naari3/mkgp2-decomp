@@ -24,7 +24,7 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
-void fn_80107B00(ItemObject *self)
+void Item_Tick_BikuuriBallBurst(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     unsigned char *e;
