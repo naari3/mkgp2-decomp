@@ -1,7 +1,9 @@
 #ifndef GAME_TYPES_TEXTROW_H
 #define GAME_TYPES_TEXTROW_H
 
-/* Declare before including (each user already does): PtrVec, TextManager */
+#include "game/types/PtrVec.h"
+
+/* Declare TextManager before including (each user already does). */
 
 struct TextRow {
     PtrVec<TextManager *> sprites;
