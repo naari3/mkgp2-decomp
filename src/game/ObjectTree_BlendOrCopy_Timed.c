@@ -11,8 +11,6 @@ typedef struct JObjFlagsView {
 C_REGION_END
 #pragma cplusplus on
 extern "C" {
-unsigned int OSGetTick(void);
-void Profiler_RecordFrame(int slot, float value);
 void ObjectTree_BlendOrCopy(void *object, void *source, void *destination,
                             JObjFlagsView *blend, float weight);
 void HSD_JObjSetMtxDirtySub(JObjFlagsView *jobj);
@@ -22,26 +20,7 @@ extern const char lbl_806D2350[5];
 extern const float lbl_806D2360;
 }
 
-class ScopedTimer {
-public:
-    inline ScopedTimer(int slot)
-    {
-        m_slot = slot;
-        m_startTick = OSGetTick();
-    }
-
-    inline ~ScopedTimer()
-    {
-        /* Keep ticks-to-microseconds as a single expression tree. */
-        Profiler_RecordFrame(m_slot,
-            (float)(((OSGetTick() - m_startTick) * 8) /
-                ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D2360);
-    }
-
-private:
-    unsigned int m_startTick;
-    volatile int m_slot;
-};
+#include "game/types/ScopedTimer.h"
 
 static inline unsigned char JObj_IsMatrixIndependent(JObjFlagsView *jobj)
 {

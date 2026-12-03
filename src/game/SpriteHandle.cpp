@@ -169,8 +169,6 @@ TEXDescriptor *TEXGetPaletteEntry(void *pal, unsigned int idx);
 extern const float lbl_806D6D88;
 extern unsigned int lbl_806D6D90;
 extern ResEntry SpriteHandle_bss_806573E8[600];
-unsigned int OSGetTick(void);
-void Profiler_RecordFrame(int slot, float value);
 extern SpriteList *lbl_806D1500;
 extern const float lbl_806D6D98;
 extern const float lbl_806D6D9C;
@@ -250,22 +248,7 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 
 }
 
-class ScopedTimer {
-public:
-    inline ScopedTimer(int slot) {
-        m_slot = slot;
-        m_startTick = OSGetTick();
-    }
-    inline ~ScopedTimer() {
-        Profiler_RecordFrame(m_slot,
-            (float)(((OSGetTick() - m_startTick) * 8) /
-                ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D6D98);
-    }
-
-private:
-    unsigned int m_startTick;
-    volatile int m_slot;
-};
+#include "game/types/ScopedTimer.h"
 
 class AccumTimer {
 public:

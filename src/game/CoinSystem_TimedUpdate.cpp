@@ -8,29 +8,12 @@
 
 extern "C" {
 void CoinSystem_UpdateAll(void);
-unsigned long OSGetTick(void);
-void Profiler_RecordFrame(int id, float ms);
 extern const float lbl_806D7404;
 void CoinSystem_TimedUpdate(void);
 
 }
 
-class ScopedTimer {
-public:
-    inline ScopedTimer(int slot) {
-        m_slot = slot;
-        m_startTick = OSGetTick();
-    }
-    inline ~ScopedTimer() {
-        Profiler_RecordFrame(m_slot,
-            (float)(((OSGetTick() - m_startTick) * 8) /
-                ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D7404);
-    }
-
-private:
-    unsigned int m_startTick;
-    volatile int m_slot;
-};
+#include "game/types/ScopedTimer.h"
 
 
 

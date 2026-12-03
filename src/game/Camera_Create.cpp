@@ -74,8 +74,6 @@ private:
 };
 
 extern "C" {
-unsigned int OSGetTick(void);
-void Profiler_RecordFrame(int slot, float value);
 typedef struct SRViewingRect {
     SRVec3 origin, up_v, right_v, eye_v, eye_vn;
     float distance;
@@ -104,25 +102,7 @@ extern const float lbl_806D24B8;
 extern const float lbl_806D24C4;
 }
 
-class ScopedTimer {
-public:
-    inline ScopedTimer(int slot)
-    {
-        m_slot = slot;
-        m_startTick = OSGetTick();
-    }
-
-    inline ~ScopedTimer()
-    {
-        Profiler_RecordFrame(m_slot,
-            (float)(((OSGetTick() - m_startTick) * 8) /
-                ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D24C4);
-    }
-
-private:
-    unsigned int m_startTick;
-    volatile int m_slot;
-};
+#include "game/types/ScopedTimer.h"
 
 
 extern "C" {

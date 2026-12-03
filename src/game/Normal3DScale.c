@@ -24,8 +24,6 @@ struct Normal3D {
     int count;
 };
 extern "C" {
-unsigned int OSGetTick(void);
-void Profiler_RecordFrame(int, float);
 void HSD_JObjAddAnimAll(JObj *, void *, void *, void *);
 void HSD_JObjReqAnimByFlags(JObj *, unsigned int, float);
 void HSD_AObjInitEndCallBack(void);
@@ -36,18 +34,7 @@ void HSD_JObjCheckDepend(JObj *);
 extern const float lbl_806D2340;
 extern const float lbl_806D2360;
 }
-class ScopedTimer {
-public:
-    inline ScopedTimer(int id) { slot = id; start = OSGetTick(); }
-    inline ~ScopedTimer() {
-        Profiler_RecordFrame(slot,
-            (float)(((OSGetTick() - start) * 8) /
-                ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D2360);
-    }
-private:
-    unsigned int start;
-    volatile int slot;
-};
+#include "game/types/ScopedTimer.h"
 static inline void *First(void **list) { if (list == 0) return 0; return list[0]; }
 static inline void Attach(Normal3D *self, AnimRow *row) {
     void *joint = First(row->joint);

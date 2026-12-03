@@ -53,8 +53,6 @@ void Object_SetColorAlphaOnly(void *model, float alpha, int idx);
 void PSVECAdd(const Vec3f *a, const Vec3f *b, Vec3f *ab);
 double cos(double);
 double sin(double);
-unsigned long OSGetTick(void);
-void Profiler_RecordFrame(int id, float ms);
 unsigned char Cull_SphereVisibleEx(const Vec3f *p, Vec3f *out, float r);
 void CourseObjects_Activate(void);
 void CoinRows_CollectAll(void);
@@ -62,22 +60,7 @@ void CoinRows_Draw(void);
 void CoinRows_DrawTimed(void);
 }
 
-class ScopedTimer {
-public:
-    inline ScopedTimer(int slot) {
-        m_slot = slot;
-        m_startTick = OSGetTick();
-    }
-    inline ~ScopedTimer() {
-        Profiler_RecordFrame(m_slot,
-            (float)(((OSGetTick() - m_startTick) * 8) /
-                ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D7404);
-    }
-
-private:
-    unsigned int m_startTick;
-    volatile int m_slot;
-};
+#include "game/types/ScopedTimer.h"
 
 struct GXChannel {
     GXChannel(JObj *jobj, DObj *dobj, unsigned int flags, int n);
