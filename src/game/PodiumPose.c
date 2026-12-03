@@ -5,7 +5,7 @@ C_REGION_BEGIN
  * model with up to six posed character models (PoseChar). Vtable
  * clCSPartsPlatform uses the canonical CSParts base. The compiler emits its
  * vtable (__vt__17clCSPartsPlatform), base list and RTTI. Two shared
- * prop models (s_propA/s_propB) are reference-counted across PoseChars and
+ * prop models (g_podiumPropA/g_podiumPropB) are reference-counted across PoseChars and
  * have their matrices copied from character joints each frame.
  */
 #include "game/types/size_t.h"
@@ -36,11 +36,11 @@ extern "C" {
 extern const char *g_ceremonyJointNames[6];
 extern const char *g_podiumSetModelFiles[13];
 extern const char *g_podiumCharacterNames[13];
-extern clNormal3D *PodiumPose_bss_806D1568;
-extern clNormal3D *PodiumPose_bss_806D156C;
-extern HSD_JObj *PodiumPose_bss_806D1570;
-extern HSD_JObj *PodiumPose_bss_806D1574;
-extern int PodiumPose_bss_806D1578;
+extern clNormal3D *g_podiumPropA;
+extern clNormal3D *g_podiumPropB;
+extern HSD_JObj *g_podiumPropJointA;
+extern HSD_JObj *g_podiumPropJointB;
+extern int g_podiumPropRefs;
 
 extern const char lbl_806D7AA0[7]; /* lbl_806D7AA0 */
 extern const char lbl_806D7AA8[5]; /* "jobj" */
@@ -78,11 +78,6 @@ extern void PSMTXScale(Mtx m, float x, float y, float z);
 extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 }
 
-#define s_propA PodiumPose_bss_806D1568
-#define s_propB PodiumPose_bss_806D156C
-#define s_jointA PodiumPose_bss_806D1570
-#define s_jointB PodiumPose_bss_806D1574
-#define s_propRef PodiumPose_bss_806D1578
 
 extern "C" const volatile float lbl_806D7A88;
 
@@ -268,18 +263,18 @@ struct PoseChar {
         if (model) {
             Object_DtorWithGXSync(model, 1);
         }
-        if (s_propRef > 0) {
-            if (--s_propRef == 0) {
-                if (s_propA) {
-                    Object_DtorWithGXSync(s_propA, 1);
+        if (g_podiumPropRefs > 0) {
+            if (--g_podiumPropRefs == 0) {
+                if (g_podiumPropA) {
+                    Object_DtorWithGXSync(g_podiumPropA, 1);
                 }
-                if (s_propB) {
-                    Object_DtorWithGXSync(s_propB, 1);
+                if (g_podiumPropB) {
+                    Object_DtorWithGXSync(g_podiumPropB, 1);
                 }
-                s_propA = 0;
-                s_propB = 0;
-                s_jointA = 0;
-                s_jointB = 0;
+                g_podiumPropA = 0;
+                g_podiumPropB = 0;
+                g_podiumPropJointA = 0;
+                g_podiumPropJointB = 0;
             }
         }
     }
@@ -526,17 +521,17 @@ void PoseChar::DrawScaled() {
         b[2][2] *= 0.7f;
         PSMTXConcat(JObjGetMtxPtr(propJointB), b, b);
     }
-    if (mode == 0 && s_jointA && propJointA) {
-        JObjCopyMtx(s_jointA, a);
-        Object_RenderJObjTree(s_propA, 7);
+    if (mode == 0 && g_podiumPropJointA && propJointA) {
+        JObjCopyMtx(g_podiumPropJointA, a);
+        Object_RenderJObjTree(g_podiumPropA, 7);
     }
-    if (mode == 1 && s_jointB && propJointA) {
-        JObjCopyMtx(s_jointB, a);
-        Object_RenderJObjTree(s_propB, 7);
+    if (mode == 1 && g_podiumPropJointB && propJointA) {
+        JObjCopyMtx(g_podiumPropJointB, a);
+        Object_RenderJObjTree(g_podiumPropB, 7);
     }
-    if ((mode == 0 || mode == 2) && s_jointB && propJointB) {
-        JObjCopyMtx(s_jointB, b);
-        Object_RenderJObjTree(s_propB, 7);
+    if ((mode == 0 || mode == 2) && g_podiumPropJointB && propJointB) {
+        JObjCopyMtx(g_podiumPropJointB, b);
+        Object_RenderJObjTree(g_podiumPropB, 7);
     }
 }
 
@@ -552,23 +547,23 @@ void PoseChar::Draw() {
         return;
     }
     Object_RenderJObjTree(model, 7);
-    if (mode == 0 && s_jointA && propJointA) {
+    if (mode == 0 && g_podiumPropJointA && propJointA) {
         PSMTXCopy(JObjGetMtxPtr(propJointA), m);
         if (kind == 5) {
             PSMTXIdentity(s);
             PSMTXScale(s, 0.7f, 0.7f, 0.7f);
             PSMTXConcat(m, s, m);
         }
-        JObjCopyMtx(s_jointA, m);
-        Object_RenderJObjTree(s_propA, 7);
+        JObjCopyMtx(g_podiumPropJointA, m);
+        Object_RenderJObjTree(g_podiumPropA, 7);
     }
-    if (mode == 1 && s_jointB && propJointA) {
-        JObjCopyMtx(s_jointB, JObjGetMtxPtr(propJointA));
-        Object_RenderJObjTree(s_propB, 7);
+    if (mode == 1 && g_podiumPropJointB && propJointA) {
+        JObjCopyMtx(g_podiumPropJointB, JObjGetMtxPtr(propJointA));
+        Object_RenderJObjTree(g_podiumPropB, 7);
     }
-    if ((mode == 0 || mode == 2) && s_jointB && propJointB) {
-        JObjCopyMtx(s_jointB, JObjGetMtxPtr(propJointB));
-        Object_RenderJObjTree(s_propB, 7);
+    if ((mode == 0 || mode == 2) && g_podiumPropJointB && propJointB) {
+        JObjCopyMtx(g_podiumPropJointB, JObjGetMtxPtr(propJointB));
+        Object_RenderJObjTree(g_podiumPropB, 7);
     }
 }
 
@@ -579,18 +574,18 @@ PoseChar::PoseChar(int kind, int mode, const Vec3 *pos, Vec3 *rot, float *scale)
     char nameD[32];
     float s;
 
-    if (s_propRef == 0) {
-        s_propA = 0;
-        s_propB = 0;
-        s_jointA = 0;
-        s_jointB = 0;
-        s_propA = new clNormal3D("trpy_hanyou.dat", 0);
-        s_propB = new clNormal3D("flower.dat", 0);
-        if (s_propA) {
-            s_jointA = Archive_GetRootJObj(s_propA);
+    if (g_podiumPropRefs == 0) {
+        g_podiumPropA = 0;
+        g_podiumPropB = 0;
+        g_podiumPropJointA = 0;
+        g_podiumPropJointB = 0;
+        g_podiumPropA = new clNormal3D("trpy_hanyou.dat", 0);
+        g_podiumPropB = new clNormal3D("flower.dat", 0);
+        if (g_podiumPropA) {
+            g_podiumPropJointA = Archive_GetRootJObj(g_podiumPropA);
         }
-        if (s_propB) {
-            s_jointB = Archive_GetRootJObj(s_propB);
+        if (g_podiumPropB) {
+            g_podiumPropJointB = Archive_GetRootJObj(g_podiumPropB);
         }
     }
     {
@@ -599,7 +594,7 @@ PoseChar::PoseChar(int kind, int mode, const Vec3 *pos, Vec3 *rot, float *scale)
          * natural: copy both vectors and initialize the frame to zero. */
         float py, zero, px, rz, ry, rx, pz;
         px = pos->x;
-        ++s_propRef;
+        ++g_podiumPropRefs;
         py = pos->y;
         pz = pos->z;
         this->kind = kind;

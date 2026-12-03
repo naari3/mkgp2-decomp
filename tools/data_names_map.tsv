@@ -6233,11 +6233,11 @@ lbl_806D1554	g_orthoCamView
 lbl_806D1558	g_previewLightRefCount
 lbl_806D155C	g_previewLight
 lbl_806D1560	g_previewLists
-lbl_806D1568	PodiumPose_bss_806D1568
-lbl_806D156C	PodiumPose_bss_806D156C
-lbl_806D1570	PodiumPose_bss_806D1570
-lbl_806D1574	PodiumPose_bss_806D1574
-lbl_806D1578	PodiumPose_bss_806D1578
+lbl_806D1568	g_podiumPropA
+lbl_806D156C	g_podiumPropB
+lbl_806D1570	g_podiumPropJointA
+lbl_806D1574	g_podiumPropJointB
+lbl_806D1578	g_podiumPropRefs
 lbl_806D1580	Scene_8014E0C4_bss_806D1580
 lbl_806D1590	Scene_8015BCC4_bss_806D1590
 lbl_806D15B8	g_sceneFog

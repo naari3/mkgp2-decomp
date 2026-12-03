@@ -210,12 +210,12 @@ int FaceEffect_GetNameRes(int kind, int course, int z);
 }
 
 extern const unsigned int EnemyFace_rodata_803DA278[258];
-extern const unsigned int lbl_803DA680[8];
+extern const float lbl_803DA680[8];
 extern const char lbl_803DA6A0[0x20];
-extern const char lbl_803DA6C0[0x20];
+extern const char lbl_803DA6C0[0x1E];
 extern const char lbl_803DA6E0[0xC];
-extern const char lbl_803DA6EC[0x14];
-extern const char lbl_803DA700[0x10];
+extern const char lbl_803DA6EC[0x11];
+extern const char lbl_803DA700[0xA];
 
 static inline void LoadTireSprites() {
     DebugPrintf(lbl_803DA6A0);
