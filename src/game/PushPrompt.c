@@ -39,11 +39,6 @@ extern void Draw2D_SpriteScaledRGBA(void *obj, float x, float y, float sx, float
 extern void Draw2D_SpriteScaledAlpha(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
 extern void Draw2D_TextF1ScaledRGBA(void *obj, const char *text, float x, float y, float sx, float sy, float r, float g, float b, float a, ...);
 extern int vsprintf(char *buf, const char *fmt, va_list args);
-extern void fn_80167440(void *p);
-extern void fn_801673A8(void *p);
-extern void fn_801674AC(void *p);
-extern void fn_801675A4(void *p);
-extern void fn_801676AC(void *p, int flag);
 extern void ReleaseResource(int id);
 extern void SetRumbleMode(unsigned int ch, unsigned int mode, int duration);
 }
@@ -66,7 +61,7 @@ struct clCSPartsMsgWindow;
 clCSPartsMsgWindow::clCSPartsMsgWindow() {
     state = 0;
     t = 0.0f;
-    anim = new SpriteAnim(0);
+    prompts = new MnPromptPair(0);
     px = lbl_806D7A0C;
     py = lbl_806D7A10;
     sx = 0.0f;
@@ -80,7 +75,7 @@ clCSPartsMsgWindow::clCSPartsMsgWindow() {
 
 clCSPartsMsgWindow::~clCSPartsMsgWindow() {
     ReleaseResource(0x57F);
-    fn_801676AC(anim, 1);
+    MnPromptPair_dtor(prompts, 1);
 }
 
 void clCSPartsMsgWindow::Put(int id, int flag, float x, float y, float w, float h, float r, float g, float b, float a) {
@@ -131,7 +126,7 @@ void clCSPartsMsgWindow::Update()
         if (self->t >= 15.0f) {
             self->state = 1;
             self->t = 0.0f;
-            fn_80167440(self->anim);
+            MnPromptPair_ShowPedalAlt(self->prompts);
         }
         break;
     case 1:
@@ -148,7 +143,7 @@ void clCSPartsMsgWindow::Update()
             InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x2000)) {
             self->state = 2;
             self->t = 0.0f;
-            fn_801673A8(self->anim);
+            MnPromptPair_ClosePedal(self->prompts);
             SetRumbleMode(0, 1, 1);
         }
         break;
@@ -192,12 +187,12 @@ void clCSPartsMsgWindow::Draw() {
     if (state != 3) {
         Draw2D_SpriteScaledAlpha((void *)obj, px, py, sx, sy, fade, 0x57F, 0);
         m20();
-        fn_801675A4(anim);
+        MnPromptPair_Update(prompts);
     }
 }
 
 void clCSPartsMsgWindow::Render() {
-    fn_801674AC(anim);
+    MnPromptPair_Draw(prompts);
 }
 
 void clCSPartsMsgWindow::m20() {

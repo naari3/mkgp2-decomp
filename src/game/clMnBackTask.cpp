@@ -56,22 +56,6 @@ struct clMnHandleFont {
 
 
 
-/* Gauge task (vtable __vt__14clMnHandleTask). */
-struct clMnHandleTask : clMnTaskInterface {
-    int layer;
-    int state;
-    VHolder<clMnHandleFont> part;
-    VHolder<FlowSceneList> list;
-    VHolder<clFloatCounter> scale;
-    float x;
-    float y;
-    int counter;
-    clMnHandleTask(int layer_, int id);
-    ~clMnHandleTask();
-    virtual void Finish();
-    virtual void Update();
-    virtual void Draw();
-};
 
 struct CcScene {
     virtual ~CcScene();

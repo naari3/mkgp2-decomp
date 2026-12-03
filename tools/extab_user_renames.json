@@ -3482,7 +3482,7 @@
   },
   "src/game/PushPrompt.c": {
     "m20__18clCSPartsMsgWindowFv": "fn_80141A6C",
-    "__ct__10SpriteAnimFi": "fn_80167730",
+    "__ct__12MnPromptPairFi": "MnPromptPair_ctor",
     "extab_fn_80141B08": "@etb_8000D7EC",
     "extabindex_fn_80141B08": "@eti_800250AC",
     "__RTTI__18clCSPartsMsgWindow": "data_8048EC90_data_806CF6F0",
@@ -10141,7 +10141,7 @@
     "Render__17clCSPartsYNWindowFv": "clCSPartsYNWindow_TickCountdown",
     "DrawExtra__17clCSPartsYNWindowFv": "clCSPartsYNWindow_DrawExtra",
     "__RTTI__17clCSPartsInerface": "data_8048EEE8_data_806CF7A0",
-    "__ct__10LapHudTextFi": "fn_80167730",
+    "__ct__12MnPromptPairFi": "MnPromptPair_ctor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "YnSelectSound": "UiSE_SelectChange",
