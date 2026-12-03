@@ -475,10 +475,7 @@ extern "C" const unsigned int data_8048EEE8_rodata_80363CD4[7] = {
 #include "game/types/clCSPartsResultStage.h"
 #include "game/types/clCSPartsWindowArrow.h"
 #include "game/types/ConfettiField.h"
-struct clCSPartsChallenge {
-    char data[0x44];
-    clCSPartsChallenge();
-};
+#include "game/types/clCSPartsChallenge.h"
 #include "game/types/clCSPartsConquer.h"
 struct GtFlowInfo {
     unsigned char f0;
@@ -650,7 +647,7 @@ public:
     /* 0x03C */ clCSModel *itemModel;
     /* 0x040 */ unsigned char cupCleared;
     /* 0x041 */ unsigned char pad_041[0x3];
-    /* 0x044 */ struct VObj14F *coinPanel;
+    /* 0x044 */ clCSPartsChallenge *coinPanel;
     int clearedCupLabel;
     /* 0x04C */ unsigned char titleEarned;
     /* 0x04D */ unsigned char pad_04D[0x3];
@@ -884,7 +881,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         SetTableVariant(2);
     }
     if (cupCleared) {
-        coinPanel = (VObj14F *)new clCSPartsChallenge;
+        coinPanel = new clCSPartsChallenge;
         GtFlowInfo *info = (GtFlowInfo *)RoundResult_GetInstance();
         info->fC = 1;
     }
@@ -1278,8 +1275,8 @@ void clCSSceneAccolade::Update() {
     case 15:
         self->resultStage->Update();
         self->resultStage->Draw();
-        self->coinPanel->v14();
-        if (self->coinPanel->f4 != 0) {
+        self->coinPanel->Update();
+        if (self->coinPanel->finished != 0) {
             self->state = 16;
             self->t = lbl_806D7E30;
         }
@@ -1287,7 +1284,7 @@ void clCSSceneAccolade::Update() {
     case 16:
         self->resultStage->Update();
         self->resultStage->Draw();
-        self->coinPanel->v14();
+        self->coinPanel->Update();
         DrawScreenFill(7, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, self->t / lbl_806D7E40);
         self->titleFade = self->t / lbl_806D7E40;
         if (self->t >= lbl_806D7E40) {
@@ -1409,8 +1406,8 @@ void clCSSceneAccolade::Draw()
             SpriteHandle_DrawAllLayersThunk2();
         }
         if (self->state >= 14 && self->state <= 16) {
-            self->coinPanel->v18();
-            self->coinPanel->v1C();
+            self->coinPanel->Draw();
+            self->coinPanel->Render();
         }
         if (self->itemFader != 0) {
             SpriteAnim_Draw(self->itemFader);
