@@ -3,7 +3,7 @@
 
 #include "game/types/Spark.h"
 
-/* Include before this header (each user already does): "game/types/HudResSet.h", "game/types/RecordCounter.h", "game/types/VObjC.h" */
+/* Include before this header (each user already does): "game/types/HudResSet.h", "game/types/clYTaskInterface.h", "game/types/VObjC.h" */
 
 typedef struct StepHolder {
     char pad0[0xC];
@@ -23,7 +23,7 @@ typedef struct StepHolder {
     float rotSpeed;
     Spark sparks[5];
     void *f90;
-    RecordCounter *counter;
+    clCTaskInterface *counter;
     struct HudResSet *step;
     unsigned char glow;
 } StepHolder;

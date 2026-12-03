@@ -31,7 +31,7 @@ extern unsigned char lbl_806D7E8C[7];
 
 #include "game/types/LapCtrl.h"
 
-#include "game/types/RecordCounter.h"
+#include "game/types/clYTaskInterface.h"
 
 #include "game/types/Spark.h"
 

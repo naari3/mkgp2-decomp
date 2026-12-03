@@ -67,8 +67,8 @@ void clCSResultGP::Draw() {
 #pragma use_lmw_stmw on
 void clCSResultGP::Update() {
     int i;
-    if (this->countText != 0 && this->countText->count >= 2) {
-        this->countText->vC();
+    if (this->countText != 0 && this->countText->finishState >= 2) {
+        this->countText->Finish();
         this->countText = 0;
     }
     if (this->on) {
@@ -192,8 +192,8 @@ void clCSResultGP::Update() {
     }
     this->gauge->v14();
     this->gauge->v18();
-    if (this->countText != 0 && this->countText->Idle()) {
-        this->countText->Start();
+    if (this->countText != 0 && this->countText->CanUpdate()) {
+        this->countText->Update();
     }
     this->t += 1.0f;
 }
@@ -201,7 +201,7 @@ void clCSResultGP::Update() {
 
 clCSResultGP::~clCSResultGP() {
     int i;
-    if (countText != 0) countText->vC();
+    if (countText != 0) countText->Finish();
     delete gauge;
     for (i = 0; i < 6; i++) {
         if (e[i].obj != 0) delete e[i].obj;
@@ -212,7 +212,7 @@ clCSResultGP::clCSResultGP(int ly, int id) : clCTaskInterface(id) {
     int i;
     layer = ly;
     t = lbl_806D7CE8;
-    countText = (RecordCounter *)new CountText(ly, 0);
+    countText = (clCTaskInterface *)new CountText(ly, 0);
     gauge = (VObj14 *)new clCSPartsResultRank;
     ((clCSPartsResultRank *)gauge)->SetKind(ly);
     ((clCSPartsResultRank *)gauge)->Start();

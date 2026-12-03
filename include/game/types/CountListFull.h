@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_COUNTLISTFULL_H
 #define GAME_TYPES_COUNTLISTFULL_H
 
-#include "game/types/RecordCounter.h"
+#include "game/types/clYTaskInterface.h"
 #include "game/types/VObj14.h"
 
 /* Declare before including (each user already does): VObj */
@@ -13,7 +13,7 @@ struct CountListFull {
     float t;
     unsigned char on;
     char pad19[3];
-    RecordCounter *f1C;
+    clCTaskInterface *f1C;
     char pad20[4];
     VObj14 *f24;
     char pad28[4];
