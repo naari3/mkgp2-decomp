@@ -462,8 +462,8 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     ProcessSystemTick(0);
     s->lakitu = new LakituStart(demoLakituName, s->slot, lbl_806D88F0, lbl_806D88F0, lbl_806D88F0);
     LakituStart_SetCountdownHoldFrames(s->lakitu, 320);
-    s->flag = new Flag163(s->scene);
-    s->reverseFlag = new Reverse163(CarObject_GetRenderObj(g_carObjects[0]));
+    s->flag = new JyugemuFlag(s->scene);
+    s->reverseFlag = new JyugemuReverseFlag(CarObject_GetRenderObj(g_carObjects[0]));
     s->banner = new FinalLapBanner(CarObject_GetRenderObj(g_carObjects[0]));
     ProcessSystemTick(0);
     g_lakituStartAnimDone = 0;

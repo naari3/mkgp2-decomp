@@ -8,8 +8,8 @@ struct HSD_LObj;
 #include "game/types/PathManager.h"
 struct Scene163 { char opaque[0x3084]; Scene163(const char *); };
 #include "game/types/LakituStart.h"
-struct Flag163 { char opaque[0xc]; Flag163(clCamera *); };
-struct Reverse163 { char opaque[0x14]; Reverse163(void *); };
+#include "game/types/JyugemuFlag.h"
+#include "game/types/JyugemuReverseFlag.h"
 #include "game/types/FinalLapBanner.h"
 #include "game/types/ObjCollChecker.h"
 struct AI163 { char opaque[0x4]; AI163(void *, void *, int); };
