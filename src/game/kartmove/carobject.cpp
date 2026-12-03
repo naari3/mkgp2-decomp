@@ -18,7 +18,8 @@ extern "C" {
 extern double cos(double);
 extern double sin(double);
 extern int g_gameMode;
-extern float lbl_804963F8[];
+#include "game/types/SuspParam.h"
+extern SuspParam g_suspParams[2];
 extern const float lbl_806D96D0, lbl_806D96D4;
 extern float lbl_806D971C, lbl_806D97CC, lbl_806D97D0, lbl_806D973C, lbl_806D9728;
 extern double lbl_806D96F0;
@@ -122,10 +123,10 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
     hit = 0; frontHit = 0; rearHit = 0; hitTimer = 0; field24c = 1.0f; field250 = 0.0f;
     field1c0 = 0.0f; landed = 0;
     groundNormal.Set(0.0f, 1.0f, 0.0f);
-    flags[0] = 1; wheelValues[0] = lbl_804963F8[1];
-    flags[1] = 1; wheelValues[1] = lbl_804963F8[1];
-    flags[2] = 1; wheelValues[2] = lbl_804963F8[7];
-    flags[3] = 1; wheelValues[3] = lbl_804963F8[7];
+    flags[0] = 1; wheelValues[0] = g_suspParams[0].target;
+    flags[1] = 1; wheelValues[1] = g_suspParams[0].target;
+    flags[2] = 1; wheelValues[2] = g_suspParams[1].target;
+    flags[3] = 1; wheelValues[3] = g_suspParams[1].target;
     supportPoint.Set(0.0f, 0.0f, 0.0f);
     liftVelocity.Set(0.0f, 0.0f, 0.0f);
     jumping = 0; airborne = 0;

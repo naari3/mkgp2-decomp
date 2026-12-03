@@ -11,7 +11,7 @@ typedef struct Car {
     float susp[4];
 } Car;
 
-extern SuspParam lbl_804963F8[];
+extern SuspParam g_suspParams[];
 extern const float lbl_806D96D0;
 extern const float lbl_806D9740;
 extern double __fabs(double);
@@ -24,7 +24,7 @@ void KartMovement_UpdateSuspension(Car *car) {
     for (i = 0; i < 4; i++) {
         float v = car->susp[i];
         if (car->active[i] == 1) {
-            SuspParam *p = &lbl_804963F8[i >> 1];
+            SuspParam *p = &g_suspParams[i >> 1];
             float *tgt = &p->target;
             float d = *tgt - v;
             if (d < lbl_806D96D0) {

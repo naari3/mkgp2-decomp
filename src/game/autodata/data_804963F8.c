@@ -502,7 +502,7 @@ extern char lbl_8038108C[];
 #include "game/types/SuspParam.h"
 
 
-SuspParam lbl_804963F8[2] = {
+SuspParam g_suspParams[2] = {
     { 2.0f, 1.0f, 0.4f, 0.3f, { 0, 0, 0, 0, 0, 0, 0, 0 } },
     { 2.0f, 1.0f, 0.4f, 0.3f, { 0, 0, 0, 0, 0, 0, 0, 0 } }
 };
