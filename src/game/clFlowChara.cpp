@@ -306,7 +306,7 @@ struct CharaJoint {
 };
 struct CharaOwner { virtual void Destroy(short); };
 struct CharaView {
-    unsigned int unknown;
+    unsigned int vtbl;
     int selection, state;
     unsigned char pending, padD[3];
     int frame;
@@ -317,7 +317,7 @@ struct CharaView {
     CharaSprite* header;
     int result;
     unsigned char complete, display, pad66[2];
-    int unknown68;
+    int cursor;
     float timeLeft;
     CharaOwner* owner;
     void* lightList;
@@ -348,7 +348,7 @@ public:
     unsigned char complete;         /* 0x064 */
     unsigned char display;          /* 0x065 */
     unsigned char pad66[2];
-    int unknown68;                  /* 0x068 */
+    int cursor;                  /* 0x068 */
     float timeLeft;               /* 0x06C */
     CharaOwner* owner;              /* 0x070 */
     void* lightList;                /* 0x074 */
