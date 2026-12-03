@@ -144,8 +144,8 @@ void clCSPartsMsgWindow::Update()
         self->sx = 1.0f;
         self->sy = 1.0f;
         self->fade = 1.0f;
-        if (self->t >= 180.0f || InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x100) ||
-            InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x2000)) {
+        if (self->t >= 180.0f || InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x100) ||
+            InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x2000)) {
             self->state = 2;
             self->t = 0.0f;
             fn_801673A8(self->anim);

@@ -138,18 +138,18 @@ void clItemViewer::Update() {
         return;
     }
     pad = InputMgr_GetPlayer(GetInputManager(), 0);
-    d = pad->StickLeft();
-    d = pad->StickRight() - d;
-    if (pad->Pressed(0x800)) {
+    d = pad->GetBrake();
+    d = pad->GetAccelerator() - d;
+    if (pad->IsPressed(0x800)) {
         field++;
         if (field > 10) {
             field = 0;
         }
     }
-    if (pad->Pressed(0x2000)) {
+    if (pad->IsPressed(0x2000)) {
         showInfo = showInfo != 1;
     }
-    if (pad->Pressed(0x400)) {
+    if (pad->IsPressed(0x400)) {
         done = 1;
     }
     if (printWait > 0) {

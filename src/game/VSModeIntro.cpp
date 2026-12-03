@@ -47,7 +47,7 @@ extern "C" clGameRuleSelector *VSModeIntro_Ctor(void)
 int clGameRuleSelector::Update()
 {
     InputPlayer *pad = InputMgr_GetPlayer(GetInputManager(), 0);
-    unsigned char pressed = pad->Pressed(1);
+    unsigned char pressed = pad->IsPressed(1);
 
     switch (cursor) {
     case 0:
@@ -70,14 +70,14 @@ int clGameRuleSelector::Update()
         break;
     }
 
-    if (pad->Pressed(0x40) == 1) {
+    if (pad->IsPressed(0x40) == 1) {
         cursor--;
-    } else if (pad->Pressed(0x80) == 1) {
+    } else if (pad->IsPressed(0x80) == 1) {
         cursor++;
     }
     cursor = WrapInRange(cursor, 0, 2);
 
-    if (pad->Pressed(0x400) == 1) {
+    if (pad->IsPressed(0x400) == 1) {
         return -1;
     }
     OverlayText(2, 2, 4, "Select stage %d max %d", course, 0x11);

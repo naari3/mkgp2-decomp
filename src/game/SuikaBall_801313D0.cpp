@@ -1146,11 +1146,11 @@ int clCGameMR::Update()
         float brake;
         unsigned char braking;
         if (lbl_806D1290 == 0) {
-            accel = pad->StickRight();
+            accel = pad->GetAccelerator();
         } else {
             accel = 0.8f;
         }
-        brake = pad->StickLeft();
+        brake = pad->GetBrake();
         braking = 0;
         if (accel < 0.1f && brake < 0.1f && IsRaceStarted()) {
             braking = 1;
@@ -1158,7 +1158,7 @@ int clCGameMR::Update()
         if (NokoNokoChallenge_HandleBrakeInput(self, braking) == 1) {
             accel = 1.0f;
         }
-        CarObject_ApplyInput(self->car, pad->v2(), accel, brake, IsRaceStarted());
+        CarObject_ApplyInput(self->car, pad->GetSteering(), accel, brake, IsRaceStarted());
         CarObject_FrameUpdate(self->car, 0);
         KartItem_UpdateShadowBillboardAndViewport(self->car, self->m18, 0);
     } else if (self->state < 0) {
