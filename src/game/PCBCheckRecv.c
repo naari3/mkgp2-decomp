@@ -1646,39 +1646,7 @@ int SyncSlot_ApplyCourseChoice(void) {
  * Connection accessors preserve the original inline register lifetimes.
  */
 
-typedef union PcbLinkFlags {
-    struct {
-        BITFIELDS5(unsigned char disabled:1, unsigned char reserved6:1, unsigned char ready:1, unsigned char flag4:1, unsigned char reserved3:4)
-    } byte;
-    struct {
-        BITFIELDS3(unsigned short upper:6, unsigned short id:3, unsigned short lower:7)
-    } half;
-} PcbLinkFlags;
-
-typedef struct PcbConnView {
-    unsigned char pad_00[0x20];
-    int recvRetries; /* TCPConn 0x20, the retry count TCPConnRecv uses */
-    unsigned char pad_24[0x10];
-    int portCycle;
-    int closeCount;
-} PcbConnView;
-
-typedef struct PcbLinkSlot {
-    union {
-        unsigned int word;
-        struct {
-            BITFIELDS3(unsigned char unused7:1, unsigned char team:3, unsigned char unusedLow:4)
-        } bits;
-    } hdr;
-    unsigned char pad_04[0xA28];
-    PcbConnView *primary;
-    PcbConnView *secondary;
-    PcbLinkFlags flags;
-    unsigned char pad_A36[2];
-    signed char readIndex;
-    signed char writeIndex;
-    unsigned char pad_A3A[2];
-} PcbLinkSlot;
+#include "game/types/PcbLinkSlot.h"
 
 typedef struct PcbListenerView {
     unsigned char pad_00[0x18];
@@ -1706,7 +1674,7 @@ extern const float lbl_806D3194;
 
 extern void OverlayText(int layer, int x, int y, const char *fmt, ...);
 extern const char *PcbListener_GetStateName(PcbListenerView *listener);
-extern const char *PcbConn_GetStateName(PcbConnView *conn);
+extern const char *PcbConn_GetStateName(TCPConn *conn);
 extern float DVDLoad_GetLastReadSec(void);
 extern float DVDLoad_GetMaxReadSec(void);
 extern void TexMgr_Init(FKTex *tex);
@@ -1719,12 +1687,12 @@ extern void SpriteHandle_DrawSingleLayer(int arg);
 
 #define PCB_CHAR_ID(s) PCB_HDR_SCENE((s)->hdr.word)
 
-static inline int PcbConn_GetPortCycle(const PcbConnView *conn)
+static inline int PcbConn_GetPortCycle(const TCPConn *conn)
 {
     return conn->portCycle;
 }
 
-static inline int PcbConn_GetCloseCount(const PcbConnView *conn)
+static inline int PcbConn_GetCloseCount(const TCPConn *conn)
 {
     return conn->closeCount;
 }
@@ -1735,8 +1703,8 @@ void DebugOverlay_DumpPcbState(void)
     const char *secondaryName;
     int closeCount;
     int portCycle;
-    PcbConnView *primary;
-    PcbConnView *secondary;
+    TCPConn *primary;
+    TCPConn *secondary;
     int i;
     int pending;
     int r;
@@ -1754,7 +1722,7 @@ void DebugOverlay_DumpPcbState(void)
         w = PCBCheckRecv_bss_805A6154[i].writeIndex;
         for (pending = 0; w != r % 64; r++, pending++) {
         }
-        if (PCBCheckRecv_bss_805A6154[i].flags.byte.disabled == 1) {
+        if (PCBCheckRecv_bss_805A6154[i].flags.byte.local == 1) {
             OverlayText(1, 0, i + 2, lbl_80312284, PCB_FLAGS_ID(PCBCheckRecv_bss_805A6154[i].flags, half),
                         PCBCheckRecv_bss_805A6154[i].hdr.bits.team, PCB_CHAR_ID(&PCBCheckRecv_bss_805A6154[i]), pending);
         } else {
