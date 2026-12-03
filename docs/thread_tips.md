@@ -872,6 +872,10 @@ trees take about 10 GB with `--keep`.
 - `tools/at_label_remap.py snapshot` before an edit, `apply --write` after,
   when the DOL breaks only through @N renumbering; snapshot from a build of
   the unedited tree, or keys get dropped.
+  A new type in a shared header renumbers @N in every unit that includes
+  it, even units that never use the type (CardCreate_Page.cpp lost its
+  RTTI-name relocations that way): snapshot all includers, not only the
+  files you edit.
 
 ### Effect callbacks 0x800C80C0..0x800CE4C4 are one file (12-03)
 
