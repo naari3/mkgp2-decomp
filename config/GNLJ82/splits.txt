@@ -2729,9 +2729,9 @@ game/autodata/sdata2_806D52E0.c:
 	.sdata2     start:0x806D52E0 end:0x806D5640
 
 game/DrawEffectCallbacks.c:
-	extab       start:0x8000AA70 end:0x8000AB78
-	extabindex  start:0x80023114 end:0x800232A0
-	.text       start:0x800C80C0 end:0x800CC130
+	extab       start:0x8000AA70 end:0x8000AC10
+	extabindex  start:0x80023114 end:0x80023384
+	.text       start:0x800C80C0 end:0x800CE4C4
 	.rodata     start:0x8032A7E0 end:0x8032A890
 	.data       start:0x8041A4D0 end:0x8041A4F4
 	.sdata2     start:0x806D5640 end:0x806D5658
@@ -2747,101 +2747,6 @@ game/autodata/data_8041C7E0.c:
 
 game/autodata/rodata_8032A890.c:
 	.rodata     start:0x8032A890 end:0x8032D04C
-
-game/DrawEffect_TrailDot_Spawn.c:
-	extab       start:0x8000AB78 end:0x8000AB80
-	extabindex  start:0x800232A0 end:0x800232AC
-	.text       start:0x800CC130 end:0x800CC1DC
-
-game/EffectDustScatter.cpp:
-	extab       start:0x8000AB80 end:0x8000AB88
-	extabindex  start:0x800232AC end:0x800232B8
-	.text       start:0x800CC1DC end:0x800CC5F0
-
-game/EffectSpinBurst.cpp:
-	extab       start:0x8000AB88 end:0x8000AB90
-	extabindex  start:0x800232B8 end:0x800232C4
-	.text       start:0x800CC5F0 end:0x800CC878
-
-game/EffectChildPair.cpp:
-	extab       start:0x8000AB90 end:0x8000AB98
-	extabindex  start:0x800232C4 end:0x800232D0
-	.text       start:0x800CC878 end:0x800CC97C
-
-game/EffectChild35.cpp:
-	extab       start:0x8000AB98 end:0x8000ABA0
-	extabindex  start:0x800232D0 end:0x800232DC
-	.text       start:0x800CC97C end:0x800CCA94
-
-game/EffectUvScroll.cpp:
-	extab       start:0x8000ABA0 end:0x8000ABA8
-	extabindex  start:0x800232DC end:0x800232E8
-	.text       start:0x800CCA94 end:0x800CCBE4
-
-game/EffectInit31.cpp:
-	extab       start:0x8000ABA8 end:0x8000ABB0
-	extabindex  start:0x800232E8 end:0x800232F4
-	.text       start:0x800CCBE4 end:0x800CCC84
-
-game/EffectRotatePair.cpp:
-	extab       start:0x8000ABB0 end:0x8000ABB8
-	extabindex  start:0x800232F4 end:0x80023300
-	.text       start:0x800CCC84 end:0x800CCE48
-
-game/EffectChild3C.cpp:
-	extab       start:0x8000ABB8 end:0x8000ABC0
-	extabindex  start:0x80023300 end:0x8002330C
-	.text       start:0x800CCE48 end:0x800CCF54
-
-game/EffectAnim5A.cpp:
-	extab       start:0x8000ABC0 end:0x8000ABC8
-	extabindex  start:0x8002330C end:0x80023318
-	.text       start:0x800CCF54 end:0x800CD070
-
-game/EffectSeC2.cpp:
-	extab       start:0x8000ABC8 end:0x8000ABD0
-	extabindex  start:0x80023318 end:0x80023324
-	.text       start:0x800CD070 end:0x800CD188
-
-game/EffectYawPitch.cpp:
-	extab       start:0x8000ABD0 end:0x8000ABD8
-	extabindex  start:0x80023324 end:0x80023330
-	.text       start:0x800CD188 end:0x800CD300
-
-game/EffectInit25.cpp:
-	extab       start:0x8000ABD8 end:0x8000ABE0
-	extabindex  start:0x80023330 end:0x8002333C
-	.text       start:0x800CD300 end:0x800CD390
-
-game/EffectPlaceE4.cpp:
-	extab       start:0x8000ABE0 end:0x8000ABE8
-	extabindex  start:0x8002333C end:0x80023348
-	.text       start:0x800CD390 end:0x800CD4BC
-
-game/EffectSparkSprayInit.cpp:
-	extab       start:0x8000ABE8 end:0x8000ABF0
-	extabindex  start:0x80023348 end:0x80023354
-	.text       start:0x800CD4BC end:0x800CD5F4
-
-game/EffectFourSpark.cpp:
-	extab       start:0x8000ABF0 end:0x8000ABF8
-	extabindex  start:0x80023354 end:0x80023360
-	.text       start:0x800CD5F4 end:0x800CDBA0
-
-game/EffectKartTrail3A.cpp:
-	extab       start:0x8000ABF8 end:0x8000AC00
-	extabindex  start:0x80023360 end:0x8002336C
-	.text       start:0x800CDBA0 end:0x800CDE7C
-
-game/CoinJumpFx.cpp:
-	extab       start:0x8000AC00 end:0x8000AC08
-	extabindex  start:0x8002336C end:0x80023378
-	.text       start:0x800CDE7C end:0x800CE2A8
-
-game/CoinJumpFxSpawn.cpp:
-	extab       start:0x8000AC08 end:0x8000AC10
-	extabindex  start:0x80023378 end:0x80023384
-	.text       start:0x800CE2A8 end:0x800CE4C4
 
 game/DbgMenu.cpp:
 	extab       start:0x8000AC10 end:0x8000B0BC
