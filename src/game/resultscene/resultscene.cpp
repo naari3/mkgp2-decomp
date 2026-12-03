@@ -196,7 +196,7 @@ void clMessageTask::Update() {
     case 0: {
         float t = (float)timer / lbl_806D86A4;
         unsigned int c;
-        ((ResultPopupSprite *)sprite.s)->alpha = t;
+        ((Sprite *)sprite.s)->alpha = t;
         c = (0xFFFFFF00 | (unsigned char)((int)(lbl_806D86E8 * t)));
         message.colors[0] = c;
         message.colors[1] = c;
@@ -217,7 +217,7 @@ void clMessageTask::Update() {
     case 2: {
         float t = lbl_806D8674 - (float)timer / lbl_806D86A4;
         unsigned int c;
-        ((ResultPopupSprite *)sprite.s)->alpha = t;
+        ((Sprite *)sprite.s)->alpha = t;
         c = (0xFFFFFF00 | (unsigned char)((int)(lbl_806D86E8 * t)));
         message.colors[0] = c;
         message.colors[1] = c;

@@ -27,7 +27,7 @@ inline clAccoladeTask::clAccoladeTask(int i) {
     confetti=new ConfettiField;
     platform=new clCSPartsPlatform(0);
     clCSPartsPlatform_Spawn(platform,0,g_characterId);
-    sprite=new ResultPopupSprite(EndingIntroSpriteIds[i],1,0);
+    sprite=new Sprite(EndingIntroSpriteIds[i],1,0);
     dim.mode=2; dim.SetSize(lbl_806D867C,lbl_806D8680);
     dim.Show(lbl_806D866C,lbl_806D8670,lbl_806D8674); dim.SetColor(0);
     fade.mode=2; fade.SetSize(lbl_806D867C,lbl_806D8680);

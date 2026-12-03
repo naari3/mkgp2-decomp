@@ -7270,7 +7270,7 @@
   "src/game/clCSSceneEnding_Update.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__17ResultPopupSpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
     "__dt__12SpriteHolderFv": "dtor_8015E8AC",
@@ -8453,7 +8453,7 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "SpriteHandle_DrawOnce_r": "SpriteHandle_DrawOnce",
     "__ct__11ChoicePanelFiii": "ChoicePanel_ctor",
-    "__ct__17ResultPopupSpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
     "__ct__15ResultPopupTextFv": "TexMgr_Init",
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
     "__dt__7ResCtrlFv": "dtor_80082960",
