@@ -110,9 +110,7 @@ struct SpriteBox {
 
 #include "game/types/SpritePairOwner.h"
 
-struct CreditHud {
-    ~CreditHud();
-};
+#include "game/CreditHud.h"
 
 #define CLCSPARTS_EXTERN_DTOR
 #include "game/types/clCSPartsInerface.h"
