@@ -66,7 +66,7 @@ void TexMgr_SetTexture(struct TextManager *t, const char *s, ...);
 extern int g_cupId;
 extern unsigned int dtor_800869D0[];
 void *GetInputManager(void);
-class HudInput *InputMgr_GetPlayer(void *mgr, int idx);
+class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 void SoundMgr_Play(int id);
 void clCSModel_SetAlpha(void *model, float a);
 void clCSModel_SetScale(void *m, float x, float y, float z);
@@ -296,7 +296,7 @@ struct ResultFader {
 
 #include "game/types/VObjCF.h"
 
-#include "game/types/HudInput.h"
+#include "game/types/clInputInterface.h"
 
 
 #include "game/types/HudRankSlot.h"
@@ -1074,8 +1074,8 @@ void clCSSceneAccolade::Update() {
         self->done = 1;
         return;
     }
-    if (InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x100) ||
-        InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x2000)) {
+    if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x100) ||
+        InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x2000)) {
         SetRumbleMode(0, 1, 1);
         hit = 1;
     }

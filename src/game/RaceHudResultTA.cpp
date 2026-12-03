@@ -86,7 +86,7 @@ inline void *StrTitle_GetInstance() {
 }
 
 inline unsigned char clCSResultTA_Pressed(int mask) {
-    return InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(mask);
+    return InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(mask);
 }
 
 inline void clCSResultTA_DrawRank(clCSResultTA *self, float a) {

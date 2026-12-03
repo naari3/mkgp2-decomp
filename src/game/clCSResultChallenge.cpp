@@ -58,7 +58,7 @@ void TexMgr_SetTexture(struct TextManager *t, const char *s, ...);
 extern int g_cupId;
 extern const float lbl_806D7C2C;
 void *GetInputManager(void);
-class HudInput *InputMgr_GetPlayer(void *mgr, int idx);
+class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 extern const float lbl_806D7C38;
 extern const float lbl_806D7C40;
 void SoundMgr_Play(int id);
@@ -253,7 +253,7 @@ struct ObjPair {
 
 #include "game/types/VObjCF.h"
 
-#include "game/types/HudInput.h"
+#include "game/types/clInputInterface.h"
 
 
 #include "game/types/HudRankSlot.h"
@@ -438,9 +438,9 @@ extern "C" void ChallengeResultHud_Update(HudResSet *set) {
         ChallengeResultHud_AnimResult(set);
         break;
     case 4: {
-        HudInput *in = InputMgr_GetPlayer(GetInputManager(), 0);
-        if (!(in->v18() >= 0.7f)) {
-            in->Pressed(0x2000);
+        clInputInterface *in = InputMgr_GetPlayer(GetInputManager(), 0);
+        if (!(in->GetAccelerator() >= 0.7f)) {
+            in->IsPressed(0x2000);
         }
         o->state = 5;
         o->timer = 0;
