@@ -49,21 +49,6 @@ static inline void StoreCardTotalResult(u8 *row,
     *(u32 *)(row + 8) = progress;
 }
 
-/* fakematch (counter by address): the counter is the caller's named local
- * (r24) while the walking pointer is a local of this inline (r29). Natural
- * form, in the caller:
- *     u16 *cardName = (u16 *)dest;
- *     for (nameIndex = 0; nameIndex < 5; nameIndex++, cardName++) { ... }
- * which colours the pointer r23. */
-static inline void ReadCardName(u8 *dest, void *pack, u32 *name, int *index)
-{
-    u16 *cardName;
-    for (*index = 0, cardName = (u16 *)dest; *index < 5; (*index)++, cardName++) {
-        bitpack_read_field_by_name(pack, lbl_806D3460, name, *index);
-        *cardName = CardChar_ToSjis((u8)*name);
-    }
-}
-
 /* opt_propagation off keeps `flag` in the two result inlines a variable of
  * its own. */
 #pragma opt_propagation off
@@ -74,6 +59,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     u32 rank, wins, cleared, visited, award;
     u32 grid, extra, unlock, counter, enabled, selection, selectedFlag;
     u32 mileage, total;
+    u16 *cardName;
     u8 *cupCursor;
     u8 *cupRow;
     const char *const *cupFields;
@@ -86,7 +72,10 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     bitpack_read_field_by_name(pack, lbl_806D3448, &locale, 0);
     if (locale != isJapanese()) return 0;
     memset(dest, 0, 12);
-    ReadCardName((u8 *)dest, pack, &name, &nameIndex);
+    for (nameIndex = 0, cardName = dest->name; nameIndex < 5; nameIndex++, cardName++) {
+        bitpack_read_field_by_name(pack, lbl_806D3460, &name, nameIndex);
+        *cardName = CardChar_ToSjis((u8)name);
+    }
     if (NameCheck_CardName(dest->name) == 1) {
         DebugPrintf((const char *)lbl_80317544);
         return 0;
