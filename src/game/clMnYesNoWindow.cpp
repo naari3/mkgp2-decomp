@@ -1,3 +1,6 @@
+#pragma cplusplus on
+#pragma push
+#pragma use_lmw_stmw on
 /* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
 #define TEXTMANAGER_EXTERN_CTOR
 /* Its tables leave Finish/Update/Draw pure (null slots). */
@@ -43,11 +46,6 @@ static inline clMnSelNo *CastYesNoButtonR(clMnTaskInterface *task) {
     return dynamic_cast<clMnSelNo *>(task);
 }
 
-
-
-
-
-
 /* Use the original RTTI records through the CW cast runtime. */
 extern "C" {
 void *__dynamic_cast(void *, int, void *, void *, int);
@@ -57,52 +55,15 @@ extern unsigned char YesNoButtonR_RTTI_806D02C8[8];
 extern unsigned char YesNoCursor_RTTI_806D02B8[8];
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Use the original RTTI records through the CW cast runtime. */
 extern "C" {
 extern unsigned char FlowTask_RTTI_806D02A0[8];
 extern unsigned char YesNoCursor_RTTI_806D02B8[8];
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 static inline void SpawnSpark(FlowSceneList *l, int id, int layer, float x, float y, unsigned char flag) {
     MnTaskManager_Add(l, new clMnCdAllowDraw(id, layer, x, y, flag), 0);
 }
-
-
-
-
-
-
-
-
-
 
 /*
  * Selector sparkle and right-hand button drawing (0x802052E0..0x80205DCC).
@@ -125,17 +86,6 @@ extern const float lbl_806DAB08[2];
 extern const float lbl_803C26A0[3];
 extern const float lbl_803C26AC[3];
 }
-
-
-
-
-
-
-
-
-
-
-
 
 /*
  * Selector sparkle and right-hand button drawing (0x802052E0..0x80205DCC).
@@ -212,38 +162,13 @@ static inline void DrawButtonSprites(clMnSelNo *button) {
     SpriteHandle_DrawOnce(&c, lay);
 }
 
-
-
 static inline float TextRow(float row, float origin) {
     return row + origin;
 }
 
-
-
-
-
 /*
  * Selector sparkle and right-hand button drawing (0x802052E0..0x80205DCC).
  */
-
-extern "C" {
-extern const float lbl_806DAB58;
-extern const float lbl_806DAB5C;
-extern const float lbl_806DAB60;
-extern const float lbl_806DAB64;
-extern const float lbl_806DAB68;
-extern const float lbl_806DAB00[2];
-extern const float lbl_806DAB08[2];
-extern const float lbl_803C26A0[3];
-extern const float lbl_803C26AC[3];
-}
-
-
-
-
-
-
-
 
 /*
  * Left-hand selector button background and update (0x80205DCC..0x8020615C).
@@ -312,9 +237,6 @@ static inline void DrawBackground(clMnSelYes *button) {
     SpriteHandle_DrawOnce(&c, lay);
 }
 
-
-
-
 /*
  * Left-hand selector credit display (0x8020615C..0x802064D8).
  */
@@ -345,120 +267,20 @@ extern const float lbl_803C2688[3];
 extern const float lbl_803C2694[3];
 }
 
-
-
-
+/*
+ * Left-hand selector button and the shared button animation
+ * (0x80205DCC..0x80207324).
+ */
 
 /*
  * Left-hand selector button and the shared button animation
  * (0x80205DCC..0x80207324).
  */
 
-extern "C" {
-extern unsigned char g_backupData[];
-extern const int lbl_803C25A8[42];
-extern const float lbl_806DAB34;
-extern const float lbl_806DAB38;
-extern const float lbl_806DAB3C;
-extern const float lbl_806DAB4C;
-extern const float lbl_806DAB60;
-extern const float lbl_806DAB68;
-extern const float lbl_806DAB78;
-extern const float lbl_806DAB7C;
-extern const float lbl_806DAB80;
-extern const float lbl_806DAB84;
-extern const float lbl_806DAB88;
-extern const float lbl_806DAB8C;
-extern const float lbl_806DAB90;
-extern const float lbl_806DAB94;
-extern const float lbl_806DAB98;
-extern const float lbl_806DAB9C;
-extern const float lbl_806DABA0;
-extern const float lbl_806DAB00[2];
-extern const float lbl_806DAB08[2];
-extern const float lbl_803C2688[3];
-extern const float lbl_803C2694[3];
-}
-
-
-
-
-
-
-
-
 /*
  * Left-hand selector button and the shared button animation
  * (0x80205DCC..0x80207324).
  */
-
-extern "C" {
-extern unsigned char g_backupData[];
-extern const int lbl_803C25A8[42];
-extern const float lbl_806DAB34;
-extern const float lbl_806DAB38;
-extern const float lbl_806DAB3C;
-extern const float lbl_806DAB4C;
-extern const float lbl_806DAB60;
-extern const float lbl_806DAB68;
-extern const float lbl_806DAB78;
-extern const float lbl_806DAB7C;
-extern const float lbl_806DAB80;
-extern const float lbl_806DAB84;
-extern const float lbl_806DAB88;
-extern const float lbl_806DAB8C;
-extern const float lbl_806DAB90;
-extern const float lbl_806DAB94;
-extern const float lbl_806DAB98;
-extern const float lbl_806DAB9C;
-extern const float lbl_806DABA0;
-extern const float lbl_806DAB00[2];
-extern const float lbl_806DAB08[2];
-extern const float lbl_803C2688[3];
-extern const float lbl_803C2694[3];
-}
-
-
-
-
-
-
-
-/*
- * Left-hand selector button and the shared button animation
- * (0x80205DCC..0x80207324).
- */
-
-extern "C" {
-extern unsigned char g_backupData[];
-extern const int lbl_803C25A8[42];
-extern const float lbl_806DAB34;
-extern const float lbl_806DAB38;
-extern const float lbl_806DAB3C;
-extern const float lbl_806DAB4C;
-extern const float lbl_806DAB60;
-extern const float lbl_806DAB68;
-extern const float lbl_806DAB78;
-extern const float lbl_806DAB7C;
-extern const float lbl_806DAB80;
-extern const float lbl_806DAB84;
-extern const float lbl_806DAB88;
-extern const float lbl_806DAB8C;
-extern const float lbl_806DAB90;
-extern const float lbl_806DAB94;
-extern const float lbl_806DAB98;
-extern const float lbl_806DAB9C;
-extern const float lbl_806DABA0;
-extern const float lbl_806DAB00[2];
-extern const float lbl_806DAB08[2];
-extern const float lbl_803C2688[3];
-extern const float lbl_803C2694[3];
-}
-
-
-
-
-
 
 /* Reuse the original RTTI records through the CW cast runtime. */
 extern "C" {
@@ -466,12 +288,6 @@ extern unsigned char FlowTask_RTTI_806D02A0[8];
 extern unsigned char YesNoButtonL_RTTI_806D02C0[8];
 extern unsigned char YesNoButtonR_RTTI_806D02C8[8];
 }
-
-
-
-
-
-
 
 /*
  * clMnYesNoInterface base ctor and the yes/no popup service (0x80207324..0x80207E3C):
@@ -493,18 +309,6 @@ extern const float lbl_806DABA4;
 
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
 static inline void CloseButton(clMnYesNoInterface *b) {
     if (b && b->state <= 1) {
         if (b->selected) {
@@ -519,43 +323,165 @@ static inline void CloseButton(clMnYesNoInterface *b) {
     }
 }
 
+/* ---- the yes/no popup service (formerly clMnYesNoManager.cpp) ---- */
+/* -inline deferred emits the functions in reverse order of definition. */
+/*
+ * clMnYesNoInterface base ctor and the yes/no popup service (0x80207324..0x80207E3C):
+ * open/close entry points, option queries and service init/shutdown.
+ */
 
+extern "C" {
+void DebugPrintf(const char *fmt, ...);
+clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int layer, int id);
+extern const float lbl_806DAB34;
+extern const float lbl_806DAB38;
+extern const float lbl_806DAB3C;
+extern FlowSceneList *g_yesNoTasks;
+extern int g_yesNoLayer;
 
+void YesNo_ShowButtonText(bool show);
+void clMnYesNoManager_Draw(void);
+void clMnYesNoManager_Update(void);
+int YesNo_IsOpen(void);
+int YesNo_Finish(void);
+int YesNo_Close(void);
+int YesNo_Open(int kind, unsigned char defYes);
+int YesNo_SetPromptActive(unsigned char v);
+unsigned char YesNo_GetPromptActive(void);
+int YesNo_SetChoice(int choice);
+void clMnYesNoManager_Free(void);
+void clMnYesNoManager_Load(int layer);
+}
 
+void clMnYesNoManager_Load(int layer) {
+    DebugPrintf("clMnYesNoManager::load()\n");
+    if (g_yesNoTasks == 0) {
+        g_yesNoTasks = new clMnTaskManager;
+    }
+    g_yesNoLayer = layer;
+    PreloadResource(0x72E);
+    PreloadResource(0x74C);
+}
 
+void clMnYesNoManager_Free(void) {
+    if (g_yesNoTasks) {
+        delete g_yesNoTasks;
+        g_yesNoTasks = 0;
+    }
+    g_yesNoLayer = 0;
+    ReleaseResource(0x72E);
+    ReleaseResource(0x74C);
+    DebugPrintf("clMnYesNoManager::free()\n");
+}
 
+int YesNo_SetChoice(int choice) {
+    if (g_yesNoTasks == 0) {
+        return 0;
+    }
+    clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
+    if (t) {
+        CastYesNoTask(t)->choice = choice;
+        return 1;
+    }
+    return 0;
+}
 
+unsigned char YesNo_GetPromptActive(void) {
+    if (g_yesNoTasks == 0) {
+        return 0;
+    }
+    clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
+    if (t) {
+        return CastYesNoTask(t)->promptActive;
+    }
+    return 0;
+}
 
+int YesNo_SetPromptActive(unsigned char v) {
+    if (g_yesNoTasks == 0) {
+        return 0;
+    }
+    clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
+    if (t) {
+        clMnYesNoWindow *task = CastYesNoTask(t);
+        task->promptActive = v;
+        clMnSelYes *l = CastYesNoButtonL(MnTaskManager_Find(task->list.p, 0));
+        if (l) {
+            if (l->promptActive != v) {
+                if (v) {
+                    TweenI_Set(l->fader70.p, 0, 0xFF, 0x14);
+                    Tween_Set(l->fader74.p, 0xF, lbl_806DAB34, lbl_806DAB38);
+                    Tween_Set(l->fader78.p, 0xF, lbl_806DAB34, lbl_806DAB3C);
+                } else {
+                    TweenI_Set(l->fader70.p, 0, 0, 1);
+                    Tween_Set(l->fader74.p, 1, lbl_806DAB40, lbl_806DAB40);
+                    Tween_Set(l->fader78.p, 1, lbl_806DAB40, lbl_806DAB40);
+                }
+            }
+            l->promptActive = v;
+        }
+        return 1;
+    }
+    return 0;
+}
 
+int YesNo_Open(int kind, unsigned char defYes) {
+    if (g_yesNoTasks == 0) {
+        return 0;
+    }
+    MnTaskManager_Add(g_yesNoTasks, clMnYesNoWindow_Create(kind, defYes, g_yesNoLayer, 0), 0);
+    return 1;
+}
 
+int YesNo_Close(void) {
+    clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
+    if (t) {
+        clMnYesNoWindow *task = CastYesNoTask(t);
+        clMnSelYes *l = CastYesNoButtonL(MnTaskManager_Find(task->list.p, 0));
+        clMnSelNo *r = CastYesNoButtonR(MnTaskManager_Find(task->list.p, 1));
+        CloseButton(l);
+        CloseButton(r);
+        ((clMnTaskManager *)task->list.p)->Kill(0xA);
+        return 1;
+    }
+    return 0;
+}
 
+int YesNo_Finish(void) {
+    clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
+    if (t) {
+        t->finishState = 1;
+        return 1;
+    }
+    return 0;
+}
 
+int YesNo_IsOpen(void) {
+    return MnTaskManager_Find(g_yesNoTasks, 0) != 0;
+}
 
+void clMnYesNoManager_Update(void) {
+    if (g_yesNoTasks) {
+        g_yesNoTasks->Update();
+    }
+}
 
+void clMnYesNoManager_Draw(void) {
+    if (g_yesNoTasks) {
+        g_yesNoTasks->Draw();
+    }
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+void YesNo_ShowButtonText(bool show) {
+    clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
+    if (t) {
+        clMnYesNoWindow *task = CastYesNoTask(t);
+        clMnSelYes *l = CastYesNoButtonL(MnTaskManager_Find(task->list.p, 0));
+        clMnSelNo *r = CastYesNoButtonR(MnTaskManager_Find(task->list.p, 1));
+        l->showText = show;
+        r->showText = show;
+    }
+}
 
 clMnYesNoInterface::clMnYesNoInterface(int kind_, bool flag, int layer_, int id)
     : clMnTaskInterface(id), layer(layer_), kind(kind_), state(0), fade(new clFloatCounter(lbl_806DAB10)), x(lbl_806DAB10),
@@ -1053,9 +979,14 @@ clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, in
 
 clMnYesNoWindow::~clMnYesNoWindow() {}
 
+/* fakematch (pragma): YesNo_Open calls this, the deferred inliner would inline it.
+ * natural: no pragma; the joined unit then inlines the call (YesNo_Open 0x94 bytes). */
+#pragma push
+#pragma auto_inline off
 extern "C" clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int layer, int id) {
     return new clMnYesNoWindow(kind, defYes, layer, id);
 }
+#pragma pop
 
 void clMnYesNoWindow::Finish() {
     delete this;
@@ -1103,3 +1034,8 @@ void clMnYesNoWindow::PrintPoolStrings() {
     DebugPrintf("clIntCounter");
     DebugPrintf("clYTaskManager<clMnTaskInterface>");
 }
+#pragma pop
+#pragma cplusplus reset
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif
