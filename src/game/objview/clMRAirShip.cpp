@@ -121,7 +121,7 @@ clMRAirShip::clMRAirShip() {
 }
 
 clMRAirShip::~clMRAirShip() {
-    if (object) Object_DtorWithGXSync(object, 1);
+    if (object) delete object;
     if (paths) MemoryManager_Free(paths);
     DebugPrintf(lbl_80377260);
 }

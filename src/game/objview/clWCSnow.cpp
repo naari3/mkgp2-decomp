@@ -84,7 +84,7 @@ clWCSnow::clWCSnow() {
     }
 }
 clWCSnow::~clWCSnow() {
-    Object_DtorWithGXSync(model, 1);
+    delete model;
     delete table;
     MemoryManager_Free(particles);
     DebugPrintf(lbl_8037DB28);

@@ -148,7 +148,7 @@ clDKRain::~clDKRain() {
     SoundMgr_Stop(0x3A);
     RainScreen_Dtor(model, 1);
     delete zone;
-    if (archive) Object_DtorWithGXSync(archive, 1);
+    if (archive) delete archive;
     DebugPrintf(" DeleteMapEffect : clDKRain\n");
 }
 

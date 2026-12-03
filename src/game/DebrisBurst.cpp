@@ -41,7 +41,7 @@ struct SoundEmitter {
 };
 
 struct DebrisBurst {
-    void *model;
+    clNormal3D *model;
     DebrisGroup *groups;
     SoundEmitter *sound;
     int randIdx;
@@ -224,7 +224,7 @@ DebrisBurst *DebrisBurst_Destroy(DebrisBurst *self, short flag) {
             MemoryManager_Free(self->groups[g].items);
         }
         MemoryManager_Free(self->groups);
-        Object_DtorWithGXSync(self->model, 1);
+        delete self->model;
         delete self->sound;
         if (flag > 0) {
             MemoryManager_TimedFree(self);

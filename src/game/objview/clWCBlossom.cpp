@@ -70,7 +70,7 @@ clWCBlossom::clWCBlossom() {
 }
 
 clWCBlossom::~clWCBlossom() {
-    Object_DtorWithGXSync(model, 1);
+    delete model;
     MemoryManager_Free(directions);
     MemoryManager_Free(particles);
     DebugPrintf(" DeleteMapEffect : clWCBlossom\n");

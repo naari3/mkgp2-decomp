@@ -303,7 +303,7 @@ void __dt__6CasterFv(void *, int);
 void __dt__14ZoneVisibilityFv(void *, int);
 void clModelMgr_Delete(clModelMgr *, int);
 void DistanceSwitchList_Destroy(void *, int);
-void fn_802406A4(void *, int);
+void clMapAnimManager_Dtor(void *, int);
 void Object_DtorWithGXSync(void *, int);
 void CollisionFile_Destroy(void *, int);
 void ProcessSystemTick(int);
@@ -321,7 +321,7 @@ CourseObject *GetCourseObjectTable();
 void *SceneDrawList_RegisterArchive(void *, int);
 void clNormal3D_SetScale(void *, float, int, float, float, float);
 int strcmp(const char *, const char *);
-void fn_80240618(void *, const char *, int, void *);
+void MapAnim_LoadCupGroup(void *, const char *, int, void *);
 void clNormal3D_SetFlags(void *, unsigned int, HSD_JObj *);
 void Collision_SetGlobalData(void *, int);
 void FUN_8007c56c(void *, int);
@@ -591,7 +591,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
                         slot->references = 0;
                         if (slot->joint) JObj_Hide(self->models[0], slot->joint, 0x10);
                     }
-                    fn_80240618(self->zoneManager, slot->filename, used, slot->model);
+                    MapAnim_LoadCupGroup(self->zoneManager, slot->filename, used, slot->model);
                     o->slot = used;
                     slotOwner = (CourseEnvironmentView *)((char *)slotOwner + 0x14);
                     nextSlot = (CourseEnvironmentView *)((char *)nextSlot + 0x14);
@@ -746,19 +746,19 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
         if (self->objectManager) DistanceSwitchList_Destroy(self->objectManager, 1);
         self->objectManager = 0;
         ProcessSystemTick(0);
-        if (self->zoneManager) fn_802406A4(self->zoneManager, 1);
+        if (self->zoneManager) clMapAnimManager_Dtor(self->zoneManager, 1);
         self->zoneManager = 0;
         for (int j = 0; j < 8; ++j) {
-            if (self->models[j]) Object_DtorWithGXSync(self->models[j], 1);
+            if (self->models[j]) delete self->models[j];
             self->models[j] = 0;
         }
-        if (self->secondaryModel) Object_DtorWithGXSync(self->secondaryModel, 1);
+        if (self->secondaryModel) delete self->secondaryModel;
         self->secondaryModel = 0;
         CollisionFile_Destroy(self->collision, 1); self->collision = 0;
         ProcessSystemTick(0);
         if (self->objects) {
             for (int k = 0; self->objects[k].filename; ++k) {
-                if (self->objects[k].model) Object_DtorWithGXSync(self->objects[k].model, 1);
+                if (self->objects[k].model) delete self->objects[k].model;
                 self->objects[k].model = 0;
             }
         }
@@ -770,7 +770,7 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
         WarpDashMgr_Cleanup(); ShadowAreaMgr_Destroy();
         ProcessSystemTick(0);
         for (int l = 0; l < 32; ++l) {
-            if (self->slots[l].model) Object_DtorWithGXSync(self->slots[l].model, 1);
+            if (self->slots[l].model) delete self->slots[l].model;
             self->slots[l].model = 0;
         }
         ProcessSystemTick(0);

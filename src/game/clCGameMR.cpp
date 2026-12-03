@@ -62,8 +62,8 @@ struct GateList {
 };
 
 struct SuikaSlot {
-    void *objA;
-    void *objB;
+    clNormal3D *objA;
+    clNormal3D *objB;
     HSD_JObj **bufA;
     HSD_JObj **bufB;
     int count;
@@ -769,8 +769,8 @@ inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trail
 
 
 inline clCGameCoinBase::~clCGameCoinBase() {
-    Object_DtorWithGXSync(model, 1);
-    Object_DtorWithGXSync(trailModel, 1);
+    delete model;
+    delete trailModel;
 }
 
 struct clCGameMRCoin : clCGameCoinBase {
@@ -1068,10 +1068,10 @@ clCGameMR::~clCGameMR()
                     MemoryManager_Free(self->slots[i].bufB);
                 }
                 if (self->slots[i].objA != 0) {
-                    Object_DtorWithGXSync(self->slots[i].objA, 1);
+                    delete self->slots[i].objA;
                 }
                 if (self->slots[i].objB != 0) {
-                    Object_DtorWithGXSync(self->slots[i].objB, 1);
+                    delete self->slots[i].objB;
                 }
             }
             MemoryManager_Free(self->slots);

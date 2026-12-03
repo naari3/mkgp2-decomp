@@ -62,8 +62,8 @@ clRBShootingStar::clRBShootingStar(clNormal3D *root) {
 }
 
 clRBShootingStar::~clRBShootingStar() {
-    if (model) Object_DtorWithGXSync(model, 1);
-    if (billboard) Object_DtorWithGXSync(billboard, 1);
+    if (model) delete model;
+    if (billboard) delete billboard;
     if (matrices) MemoryManager_Free(matrices);
     if (particles) MemoryManager_Free(particles);
     DebugPrintf(" DeleteMapEffect : clRBShootingStar\n");

@@ -107,9 +107,9 @@ clLavaSplash::clLavaSplash() {
 }
 
 clLavaSplash::~clLavaSplash() {
-    if (modelA) Object_DtorWithGXSync(modelA, 1);
-    if (modelB) Object_DtorWithGXSync(modelB, 1);
-    if (modelC) Object_DtorWithGXSync(modelC, 1);
+    if (modelA) delete modelA;
+    if (modelB) delete modelB;
+    if (modelC) delete modelC;
     DebugPrintf(" DeleteMapEffect : clLavaSplash\n");
 }
 

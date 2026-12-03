@@ -190,7 +190,7 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
 
 clLensFlare::~clLensFlare() {
     if (model) {
-        Object_DtorWithGXSync(model, 1);
+        delete model;
         model = 0;
     }
     DebugPrintf(" DeleteMapEffect : clLensFlare\n");
