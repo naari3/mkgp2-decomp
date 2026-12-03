@@ -305,7 +305,7 @@ void clModelMgr_Delete(clModelMgr *, int);
 void DistanceSwitchList_Destroy(void *, int);
 void fn_802406A4(void *, int);
 void Object_DtorWithGXSync(void *, int);
-void HeapBuffer_Destroy(void *, int);
+void CollisionFile_Destroy(void *, int);
 void ProcessSystemTick(int);
 void TransparentDraw_RemoveByOwner(void *);
 void clRom_DtorForce(void *, int);
@@ -671,8 +671,8 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
         }
     }
     ProcessSystemTick(0);
-    self->collision = new CECollision(GetCollisionFilename());
-    Collision_SetGlobalData(((CECollision *)self->collision)->collisionData, 0);
+    self->collision = new CollisionFile(GetCollisionFilename());
+    Collision_SetGlobalData(self->collision->collision, 0);
     ProcessSystemTick(0);
     FUN_8007c56c(CourseScene_Load_rodata_80324B10[g_cupId][g_longRoundFlag], 0);
     Collision_RegisterSpecialFaces();
@@ -755,7 +755,7 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
         }
         if (self->secondaryModel) Object_DtorWithGXSync(self->secondaryModel, 1);
         self->secondaryModel = 0;
-        HeapBuffer_Destroy(self->collision, 1); self->collision = 0;
+        CollisionFile_Destroy(self->collision, 1); self->collision = 0;
         ProcessSystemTick(0);
         if (self->objects) {
             for (int k = 0; self->objects[k].filename; ++k) {

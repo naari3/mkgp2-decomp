@@ -5,8 +5,8 @@
 extern "C" {
 
 float CollisionTest_CalcPenetration(void *self, CollisionObject *a, CollisionObject *b);
-float fn_802083C4(void *self, CollisionObject *a, CollisionObject *b);
-void fn_802086AC(void *self, CollisionObject *a, CollisionObject *b);
+float Col_SphereBox(void *self, CollisionObject *a, CollisionObject *b);
+void CollisionTest_TestPair(void *self, CollisionObject *a, CollisionObject *b);
 void fn_80208E2C(void);
 }
 
@@ -131,7 +131,7 @@ static inline float Col_SphereSphere(CollisionObject *a, CollisionObject *b) {
         (o)->other = oth;                               \
     } while (0)
 
-void fn_802086AC(void *self, CollisionObject *a, CollisionObject *b) {
+void CollisionTest_TestPair(void *self, CollisionObject *a, CollisionObject *b) {
     if (a == 0 || b == 0) {
         return;
     }
@@ -147,12 +147,12 @@ void fn_802086AC(void *self, CollisionObject *a, CollisionObject *b) {
         if (b->type == 0) {
             depth = Col_SphereSphere(a, b);
         } else if (b->type == 1) {
-            depth = fn_802083C4(self, a, b);
+            depth = Col_SphereBox(self, a, b);
         }
         break;
     case 1:
         if (b->type == 0) {
-            depth = fn_802083C4(self, b, a);
+            depth = Col_SphereBox(self, b, a);
         } else if (b->type == 1) {
             depth = CollisionTest_CalcPenetration(self, a, b);
         }

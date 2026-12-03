@@ -5,8 +5,8 @@
 extern "C" {
 
 float CollisionTest_CalcPenetration(void *self, CollisionObject *a, CollisionObject *b);
-float fn_802083C4(void *self, CollisionObject *a, CollisionObject *b);
-void fn_802086AC(void *self, CollisionObject *a, CollisionObject *b);
+float Col_SphereBox(void *self, CollisionObject *a, CollisionObject *b);
+void CollisionTest_TestPair(void *self, CollisionObject *a, CollisionObject *b);
 void fn_80208E2C(void);
 }
 
@@ -109,7 +109,7 @@ float CollisionTest_CalcPenetration(void *self, CollisionObject *a, CollisionObj
     return d;
 }
 
-float fn_802083C4(void *self, CollisionObject *a, CollisionObject *b) {
+float Col_SphereBox(void *self, CollisionObject *a, CollisionObject *b) {
     float dist = Col_sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
     Vec dir;
     Vec sup;

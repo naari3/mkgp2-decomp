@@ -895,7 +895,6 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/mapobject/clModelMgr_Ctor.cpp": {
-    "__ct__10clModelMgrFPv": "clModelMgr_Ctor",
     "__nw__FUl": "Alloc"
   },
   "src/game/mobjclass/MObjBuffer.cpp": {
@@ -3148,7 +3147,7 @@
     "@246": "@etb_80019324",
     "@247": "@eti_80029A08"
   },
-  "src/game/anon_80208E30.cpp": {
+  "src/game/CollisionMgr.cpp": {
     "@108": "lbl_806DABA8",
     "Add__12CollisionMgrFP15CollisionObjecti": "CollisionMgr_Add",
     "__dt__12CollisionMgrFv": "CollisionMgr_dtor",
@@ -3807,7 +3806,7 @@
     "__ct__10DemoNormalFPCci": "clNormal3D_Construct",
     "__ct__14DemoDriverBaseFiiPA4_fiii": "KartDriver_New_Full",
     "__ct__11DemoTornadoFUcP10DemoDriverffiUcf": "TornadoEffect_Ctor",
-    "__ct__13DemoCollisionFPCc": "CollisionFile_Load",
+    "__ct__13CollisionFileFPCc": "CollisionFile_Load",
     "__RTTI__11clJobRunner": "lbl_806D03C4",
     "__RTTI__11clCGameDemo": "data_804ECA88_data_806D03CC",
     "@134": "sdata_806D0358_data_804ECBB0",
@@ -6062,10 +6061,10 @@
     "__RTTI__16clYTaskInterface": "data_804EC3E0_data_806D0288",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/anon_80208E30_nm1.cpp": {
+  "src/game/CollisionObject_SetBox.cpp": {
     "@108": "lbl_806DABA8"
   },
-  "src/game/anon_80208E30_exact2.cpp": {
+  "src/game/CollisionObject.cpp": {
     "@108": "lbl_806DABA8",
     "__ct__6PtrVecFv": "PtrVec_ctor",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -7147,8 +7146,7 @@
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__ct__9CEArchiveFPCc": "FileLoader_LoadBin",
     "__ct__13CEZoneManagerFv": "fn_802407C8",
-    "__ct__11CECollisionFPCc": "CollisionFile_Load",
-    "__ct__10clModelMgrFPv": "clModelMgr_Ctor",
+    "__ct__13CollisionFileFPCc": "CollisionFile_Load",
     "__RTTI__11clMapEffect": "data_803F60B4_data_806CEDF0",
     "@767": "@eti_800200CC"
   },
@@ -7927,7 +7925,7 @@
     "@1184": "@eti_80025550"
   },
   "src/game/CollisionFile_Load.cpp": {
-    "__ct__11CECollisionFPCc": "CollisionFile_Load"
+    "__ct__13CollisionFileFPCc": "CollisionFile_Load"
   },
   "src/game/ItemSelectAllowed.c": {
     "@124": "lbl_803DC504",
