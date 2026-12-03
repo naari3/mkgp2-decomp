@@ -748,3 +748,14 @@ trees take about 10 GB with `--keep`.
 - Order of uninitialised globals in the object (amjvs, amcoin, TaPassword, 2026-12-03): one defined before its first use is emitted where it is first used; the ones defined after all their uses (or never used in the TU) come last, in reverse order of definition. A data-only unit (amcoin_state.c, amcoin_tables.c) is best left as its own unit. A 4-byte gap in .sbss between two pieces (dvdlow_data.c) is the alignment between two real translation units: do not merge across it.
 - Game-side merges (debugdraw 4 -> 1, dlistutil 13 -> 5, 2026-12-03): pieces that share a private header merge at once after `hand_merge.py --dedupe`; pieces with different private headers (three copies of the same types under other names in dlistutil) first need those headers unified, so merge per header family and leave the rest for a later pass.
 - A small function that the merged unit suddenly inlines into a later caller (ClampU8 into ClStream_FadeOut, where the target has a `bl`) was not in the caller's translation unit: cut the merge there (clstream 19 -> SoundHeap.c + ClStream.c, 2026-12-03).
+
+- Pieces of one original file that carry different `mw_version` values are a
+  sign that only one of them is right. ambackup had five pieces on the
+  library default (GC/1.3.2) and two on GC/1.3; the whole file matches as
+  one unit under GC/1.3 (one `*= 2` had to become `<<= 1`, because 1.3 does
+  not reduce the multiply). Try each version on all the pieces before
+  concluding that the versions mark a TU boundary.
+- A helper that the target calls (`bl`) but that sits earlier in the same
+  file gets auto-inlined once the pieces are joined. If none of the file's
+  small functions are inlined in the target, a file-wide
+  `#pragma auto_inline off` is the faithful setting (game/bbox/BBox.c).
