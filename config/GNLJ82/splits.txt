@@ -804,15 +804,10 @@ game/PathCursor_InitFromPath.c:
 	extabindex  start:0x80020018 end:0x80020024
 	.text       start:0x800468F4 end:0x80046960
 
-game/ObjectChain_RenderInZRange.c:
-	extab       start:0x800066E0 end:0x800066E8
-	extabindex  start:0x80020024 end:0x80020030
-	.text       start:0x80046960 end:0x80046D84
-
 game/CourseEnvironment.cpp:
-	extab       start:0x800066E8 end:0x80006848
-	extabindex  start:0x80020030 end:0x800200D8
-	.text       start:0x80046D84 end:0x8004893C
+	extab       start:0x800066E0 end:0x80006848
+	extabindex  start:0x80020024 end:0x800200D8
+	.text       start:0x80046960 end:0x8004893C
 	.rodata     start:0x802EAF10 end:0x802EB4DC
 	.data       start:0x803F5CE8 end:0x803F74A8
 	.sdata      start:0x806CEDF0 end:0x806CEDF8

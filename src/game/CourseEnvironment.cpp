@@ -1,3 +1,117 @@
+#pragma cplusplus off
+#pragma push
+#pragma use_lmw_stmw on
+#include "game/ObjectChainRenderPrivate.h"
+static inline unsigned char ChainNeedsEval(HSD_JObj *j) {
+    unsigned char result;
+    if (!j) __assert(lbl_806D2684, 0x25d, lbl_806D268C);
+    result = 0;
+    if (!(j->flags & 0x800000) && (j->flags & 0x40)) result = 1;
+    return result;
+}
+void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, void *obj, float hi, float lo) {
+    {
+        ChainMtx *mtx;
+        ChainVec pos;
+        if (!node) __assert(lbl_806D2684, 0x47c, lbl_806D268C);
+        if (node && ChainNeedsEval(node)) HSD_JObjSetupMatrixSub(node);
+        mtx = (ChainMtx *)((char *)node + 0x44);
+        if (hi >= lbl_806D2680) {
+            pos.x = (*mtx)[0][3] - cam->eye.x;
+            pos.y = (*mtx)[1][3] - cam->eye.y;
+            pos.z = (*mtx)[2][3] - cam->eye.z;
+            PSMTXMultVec(cam->view, &pos, &pos);
+        } else {
+            pos.z = hi - lbl_806D2694;
+            lo = hi - lbl_806D2698;
+        }
+        if (lo <= pos.z && pos.z <= hi) {
+            Object_BindMatrixSource(obj, *mtx, 0);
+            Object_DriveAnimMatrix(obj);
+            Object_RenderJObjTree(obj, 7);
+        }
+        node = LinkedNode_GetField10_OrFallback(obj, node);
+        if (node) {
+            {
+                ChainMtx *mtx;
+                ChainVec pos;
+                if (!node) __assert(lbl_806D2684, 0x47c, lbl_806D268C);
+                if (node && JObj_NeedsEval(node)) HSD_JObjSetupMatrixSub(node);
+                mtx = (ChainMtx *)((char *)node + 0x44);
+                if (hi >= lbl_806D2680) {
+                    pos.x = (*mtx)[0][3] - cam->eye.x;
+                    pos.y = (*mtx)[1][3] - cam->eye.y;
+                    pos.z = (*mtx)[2][3] - cam->eye.z;
+                    PSMTXMultVec(cam->view, &pos, &pos);
+                } else {
+                    pos.z = hi - lbl_806D2694;
+                    lo = hi - lbl_806D2698;
+                }
+                if (lo <= pos.z && pos.z <= hi) {
+                    Object_BindMatrixSource(obj, *mtx, 0);
+                    Object_DriveAnimMatrix(obj);
+                    Object_RenderJObjTree(obj, 7);
+                }
+                node = LinkedNode_GetField10_OrFallback(obj, node);
+                if (node) {
+                    {
+                        ChainMtx *mtx;
+                        ChainVec pos;
+                        if (!node) __assert(lbl_806D2684, 0x47c, lbl_806D268C);
+                        JObj_EvalIfDirty(node);
+                        mtx = (ChainMtx *)((char *)node + 0x44);
+                        if (hi >= lbl_806D2680) {
+                            pos.x = (*mtx)[0][3] - cam->eye.x;
+                            pos.y = (*mtx)[1][3] - cam->eye.y;
+                            pos.z = (*mtx)[2][3] - cam->eye.z;
+                            PSMTXMultVec(cam->view, &pos, &pos);
+                        } else {
+                            pos.z = hi - lbl_806D2694;
+                            lo = hi - lbl_806D2698;
+                        }
+                        if (lo <= pos.z && pos.z <= hi) {
+                            Object_BindMatrixSource(obj, *mtx, 0);
+                            Object_DriveAnimMatrix(obj);
+                            Object_RenderJObjTree(obj, 7);
+                        }
+                        node = LinkedNode_GetField10_OrFallback(obj, node);
+                        if (node) {
+                            {
+                                ChainMtx *mtx;
+                                ChainVec pos;
+                                mtx = (ChainMtx *)JObj_EvalIfDirtyAndGetMtxPtr(node);
+                                if (hi >= lbl_806D2680) {
+                                    pos.x = (*mtx)[0][3] - cam->eye.x;
+                                    pos.y = (*mtx)[1][3] - cam->eye.y;
+                                    pos.z = (*mtx)[2][3] - cam->eye.z;
+                                    PSMTXMultVec(cam->view, &pos, &pos);
+                                } else {
+                                    pos.z = hi - lbl_806D2694;
+                                    lo = hi - lbl_806D2698;
+                                }
+                                if (lo <= pos.z && pos.z <= hi) {
+                                    Object_BindMatrixSource(obj, *mtx, 0);
+                                    Object_DriveAnimMatrix(obj);
+                                    Object_RenderJObjTree(obj, 7);
+                                }
+                                node = LinkedNode_GetField10_OrFallback(obj, node);
+                                if (node) {
+                                    ObjectChain_RenderInZRange(cam, arg, node, obj, hi, lo);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+#pragma pop
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma push
+#pragma use_lmw_stmw on
 #include "game/types/text_word.h"
 #include "game/types/size_t.h"
 #include "game/CourseEnvironmentPrivate.h"
@@ -284,7 +398,6 @@ void Object_RenderJObjTree(void *, int);
 void SceneFog_Disable();
 void SceneFog_Apply();
 HSD_JObj *LinkedNode_GetField10_OrFallback(void *, HSD_JObj *);
-void ObjectChain_RenderInZRange(CourseEnvironmentView *, int, HSD_JObj *, void *, float, float);
 void TaskBucket_DrawGroup(void *, int);
 void clModelMgr_Draw(clModelMgr *);
 void *GetCourseScene3D();
@@ -383,7 +496,7 @@ void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
                 HSD_JObj *joint = LinkedNode_GetField10_OrFallback(o->model, o->joint);
                 if (joint) {
                     o = &self->objects[j];
-                    ObjectChain_RenderInZRange(self, o->mode, joint, o->model, o->nearZ, o->farZ);
+                    ObjectChain_RenderInZRange((ChainCamera *)self, (void *)o->mode, joint, o->model, o->nearZ, o->farZ);
                 }
             }
         }
@@ -393,7 +506,7 @@ void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
             CourseZoneSlot *s = &self->slots[i];
             if (s->references && s->model) {
                 HSD_JObj *joint = LinkedNode_GetField10_OrFallback(s->model, s->joint);
-                if (joint) ObjectChain_RenderInZRange(self, 0, joint, s->model, lbl_806D26A8, lbl_806D26A8);
+                if (joint) ObjectChain_RenderInZRange((ChainCamera *)self, 0, joint, s->model, lbl_806D26A8, lbl_806D26A8);
                 TaskBucket_DrawGroup(self->zoneManager, i);
             }
         }
@@ -701,7 +814,6 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
 }
 #pragma pop
 
-
 void CourseEnvironment_ZeroInit(CourseEnvironmentView *self) {
     self->objects = 0; self->secondaryModel = 0;
     self->joint0 = 0; self->joint4 = 0; self->joint8 = 0;
@@ -783,3 +895,9 @@ CourseEnvironmentView *CourseEnvironment_Ctor(CourseEnvironmentView *self) {
     return self;
 }
 }
+#pragma pop
+#pragma cplusplus reset
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif
+
