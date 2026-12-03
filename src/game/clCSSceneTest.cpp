@@ -88,8 +88,8 @@ extern "C" const unsigned int Scene_801661FC_rodata_80369D78[255] = { 0x3F800000
  * units), and the model page's parts. */
 #define CLCSPARTS_INLINE_SLOTS
 #include "game/types/clCSPartsInerface.h"
-struct clCSResultGP : clCTaskInterface { char bytes[0x78 - 0x10]; clCSResultGP(int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
-struct clCSResultTA : clCTaskInterface { char bytes[0x7c - 0x10]; clCSResultTA(int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
+#include "game/types/clCSResultGP.h"
+#include "game/types/clCSResultTA.h"
 struct clCSResultChallenge : clCTaskInterface { char bytes[0xa0 - 0x10]; clCSResultChallenge(int, unsigned char, int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
 #include "game/types/clCSPartsChallenge.h"
 struct clCSPartsYNWindow : clCSPartsInerface { char bytes[0x84 - 0x18]; clCSPartsYNWindow(int); };
