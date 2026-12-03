@@ -151,6 +151,11 @@ public:
             }
         }
     }
+#ifdef CLMODEL_DTOR
+    /* declared only where the unit needs it (clModelGroup_Ctor.cpp): a
+     * destructor adds base-class cleanups to the derived constructors */
+    ~clModel();
+#endif
     void Append(clModel *m);
     inline void UpdateFrame();
 };

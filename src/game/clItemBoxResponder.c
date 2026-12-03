@@ -5,17 +5,11 @@ C_REGION_BEGIN
 C_REGION_END
 #pragma cplusplus on
 
-class clItemBoxResponder {
-public:
-    virtual void GetWorldPos(float *x, float *y, float *z);
-
-    void *boundPos; /* 0x04 */
-    int cmdTimer;   /* 0x08 */
-};
+#include "game/types/clItemBoxResponder.h"
 
 extern "C" void clItemBoxResponder_CmdGetWorldPos(clItemBoxResponder *self, float *x, float *y, float *z)
 {
     self->cmdTimer = 0x3c;
-    self->GetWorldPos(x, y, z);
+    self->Respond(x, y, z);
 }
 
