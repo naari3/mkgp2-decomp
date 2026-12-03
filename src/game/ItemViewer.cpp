@@ -12,13 +12,7 @@
 #include "game/FlowScene.h"
 #include "game/types/clSceneInterface.h"
 
-struct ShowModel {
-    ShowModel(void *res, int flag);
-    virtual ~ShowModel();
-    virtual void Render();
-    virtual void _keyM();
-    char pad[0x20 - 0x4];
-};
+#include "game/types/clCSModel.h"
 
 #include "game/types/ShowXform.h"
 
@@ -38,11 +32,11 @@ extern const char lbl_806DC1E8[2];
 extern const char lbl_806DC218[8];
 void *ItemRes_LookupByKey_Thunk(int key);
 ShowXform *Item_GetDisplayXform(int item);
-void clCSModel_SetRotation(ShowModel *m, float x, float y, float z);
-void clCSModel_SetScale(ShowModel *m, float x, float y, float z);
-void clCSModel_SetPos(ShowModel *m, float x, float y, float z);
-void clCSModel_SetScreenPos(ShowModel *m, float x, float y);
-void clCSModel_SetScreenScale(ShowModel *m, float a, float b);
+void clCSModel_SetRotation(clCSModel *m, float x, float y, float z);
+void clCSModel_SetScale(clCSModel *m, float x, float y, float z);
+void clCSModel_SetPos(clCSModel *m, float x, float y, float z);
+void clCSModel_SetScreenPos(clCSModel *m, float x, float y);
+void clCSModel_SetScreenScale(clCSModel *m, float a, float b);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
 const char *Item_GetLocalizedName(int item);
@@ -66,7 +60,7 @@ extern "C" const ViewerEntry ItemViewer_rodata_803F1234[2] = {
 class clItemViewer : public clSceneInterface {
 public:
     int item;
-    ShowModel *model;
+    clCSModel *model;
     int field;
     unsigned char showInfo;
     int printWait;
@@ -225,7 +219,7 @@ void clItemViewer::Draw() {
     SpriteHandle_DrawOnce(&rc, 0);
     SpriteHandle_DrawSingleLayer(0);
     if (model) {
-        model->Render();
+        model->Draw();
     }
     if (showInfo == 1) {
         void *ctx = TextRenderer_GetInstance();
@@ -280,7 +274,7 @@ void clItemViewer::LoadModel() {
     if (item < 0x9F) {
         ShowXform *xf = Item_GetDisplayXform(item);
         s = 0.02f * xf->scale;
-        model = new ShowModel(ItemRes_LookupByKey_Thunk(item), 0);
+        model = new clCSModel(ItemRes_LookupByKey_Thunk(item), 0);
         clCSModel_SetScreenScale(model, 0.0f, 1.0f);
         clCSModel_SetScreenPos(model, 320.0f, 240.0f);
         clCSModel_SetPos(model, 0.02f * xf->pos[0], 0.02f * xf->pos[1], 0.02f * xf->pos[2]);
@@ -296,7 +290,7 @@ void clItemViewer::LoadModel() {
     } else {
         const ViewerEntry *e = &ItemViewer_rodata_803F1234[item - 0x9F];
         s = 0.02f * e->xf.scale;
-        model = new ShowModel((void *)e->file, 0);
+        model = new clCSModel((void *)e->file, 0);
         clCSModel_SetScreenScale(model, 0.0f, 1.0f);
         clCSModel_SetScreenPos(model, 320.0f, 240.0f);
         clCSModel_SetPos(model, 0.02f * e->xf.pos[0], 0.02f * e->xf.pos[1], 0.02f * e->xf.pos[2]);
