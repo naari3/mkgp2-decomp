@@ -1,23 +1,22 @@
 #ifndef GAME_NAMCAMCOUNTERS_H
 #define GAME_NAMCAMCOUNTERS_H
-/* The counters (clIntCounter / clFloatCounter of game/FlowScene.h) under their
- * real names. Every unit that constructs one emits weak tables for all
- * three; mwld keeps the earlier copies (fn_801F0CBC.cpp, HitMessageOverlay.cpp)
+/* The counters of types/clCounters.h with inline destructors. Every unit
+ * that constructs one emits weak tables for all three; mwld keeps the earlier copies (fn_801F0CBC.cpp, HitMessageOverlay.cpp)
  * and zero-fills these, the nine zero words at 0x804E529C. */
 class clCounterInterface {
 public:
     virtual ~clCounterInterface() {}
-    short a;
-    short b;
-    clCounterInterface() : a(0), b(0) {}
+    short duration;
+    short frame;
+    clCounterInterface() : duration(0), frame(0) {}
     void Step() {
-        b++;
-        short lim = a;
-        if (b >= lim) {
-            b = lim;
+        frame++;
+        short lim = duration;
+        if (frame >= lim) {
+            frame = lim;
         }
     }
-    bool Done() { return b >= a; }
+    bool Done() { return frame >= duration; }
 };
 class clFloatCounter : public clCounterInterface {
 public:

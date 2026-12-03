@@ -1585,6 +1585,19 @@ piece of the port's C++ ABI bridge) and from typed members.
     bytes of .rodata (symbols.txt calls it optionText67C) with no RTTI
     record in .sdata, so it is a name string whose class data the linker
     dropped; not tried.
+  - KartMovement_CollisionUpdate normal copy, after the C7Vec fix
+    (member-wise copy constructor): `CollisionVec n = hitNormal;` with the
+    implicit copy, with a copy constructor in x,y,z (initializer list or
+    body) or y,x,z order, and `n(hitNormal.x, hitNormal.y, hitNormal.z)`:
+    99.98% each time, the loads come y,x,z or x,z instead of z,y,x.
+  - CarBodyDamage class data order (data_order.json): reversing the
+    forward declarations or the five class definitions changes nothing
+    (still clDamage first); the order follows the C7ItemOwners
+    member-initializer `new`s, which the code fixes.
+  - `-sym on` alone for the 16 extab_order units that lack it: with the
+    entry kept 13 still match (all but clFlowCard, clCSSceneAttract,
+    clCSSceneAccoladeTA), without it none does; each needs its own source
+    shape as in the clFloatCntSchedule / clDrawManager fixes.
 
 - Eighth round (n3 thread B, 12-02):
   - Constructors have one argument order per target now

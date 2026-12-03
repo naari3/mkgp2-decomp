@@ -142,10 +142,10 @@ extern "C" int HitMessageOverlay_Destroy(void)
 static inline void Tween_Tick(clFloatCounter *t)
 {
     short lim;
-    t->to++;
-    lim = t->from;
-    if (t->to >= lim) {
-        t->to = lim;
+    t->frame++;
+    lim = t->duration;
+    if (t->frame >= lim) {
+        t->frame = lim;
     }
 }
 

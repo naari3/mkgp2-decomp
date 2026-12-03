@@ -1056,7 +1056,7 @@ void clMnCdAllow::Update() {
     list.p->Update();
     timer.p->Step();
     if (timer.p->Done()) {
-        timer.p->b = 0;
+        timer.p->frame = 0;
     }
 }
 

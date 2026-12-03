@@ -163,13 +163,13 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
         if (input->Pressed(lbl_806DA860)) { CardMode *m = PcbLink_GetInstance(); m->light = 0; }
         else { CardMode *m = PcbLink_GetInstance(); m->light = 1; }
         self->fade.p->Step();
-        if (input->Pressed(lbl_806DA860) || self->fade.p->b >= self->fade.p->a) {
+        if (input->Pressed(lbl_806DA860) || self->fade.p->frame >= self->fade.p->duration) {
             MsgPopup_Close(); self->state = 8;
         }
         break;
     case 2:
         self->fade.p->Step();
-        if (self->fade.p->b >= self->fade.p->a) {
+        if (self->fade.p->frame >= self->fade.p->duration) {
             TweenI_Set(self->fade.p, 0, 0, 1);
             if (MnTaskManager_Find(self->seq.p, 4)) {
                 self->state = 5; clMnLabel_Select(0x10);

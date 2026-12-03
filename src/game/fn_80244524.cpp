@@ -3,7 +3,7 @@ extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *, int);
 void ResCtrl_Clear(ResCtrl *);
 }
-inline void MrrTweenTick(clCounterInterface *t) { t->b++; short limit=t->a; if(t->b>=limit) t->b=limit; }
+inline void MrrTweenTick(clCounterInterface *t) { t->frame++; short limit=t->duration; if(t->frame>=limit) t->frame=limit; }
 static inline unsigned int MaskColor(int value) { int mask=-256; return value | mask; }
 clMrrItemEffect::~clMrrItemEffect() {}
 
@@ -26,7 +26,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     MrrTweenTick(this->fade.p);
     MrrTweenTick(this->size.p);
     MrrTweenTick(this->alpha.p);
-    if (this->fade.p->b >= this->fade.p->a) {
+    if (this->fade.p->frame >= this->fade.p->duration) {
         if (lbl_806DBE90 == this->fade.p->Value()) {
             this->fade.p->Set(lbl_806DBE90,lbl_806DBE64,10);
             this->alpha.p->Set(255,0,10);

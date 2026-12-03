@@ -1,6 +1,6 @@
 #include <triforce/amnet_priv.h>
 
-/* Five board-config tables; separate objects so fn_8028D8CC addresses them off
+/* Five board-config tables; separate objects so Net_SetupDevice addresses them off
  * one pooled .rodata base (addi rX, base, 0x0/0x28/0x40/0x50/0x78). */
 const u32 amnet_setup_nm_rodata_803F2798[10] = {0x00800000, 0x00001000, 0x00000020, 0x00000000, 0x00000200, 0x00000200, 0x00A00000, 0x00100000, 0x00B00000, 0x00100000};
 const u32 lbl_803F27C0[6] = {0x00D00000, 0x00100000, 0x000FF000, 0x00000000, 0x00D00000, 0x00100000};
@@ -154,7 +154,7 @@ static inline NetDev* FindSetupDevice(u8 id) {
     return dev;
 }
 
-s32 fn_8028D8CC(u8 id, NetBlob* blob) {
+s32 Net_SetupDevice(u8 id, NetBlob* blob) {
     NetDev* dev;
     u32 base;
     u32 off;
@@ -207,10 +207,10 @@ s32 fn_8028D8CC(u8 id, NetBlob* blob) {
             memcpy(g_amNet.cfgB, lbl_803F27C0, sizeof(g_amNet.cfgB));
             g_amNet.cfgB[0] += off;
             g_amNet.cfgB[4] += off;
-            fn_80290F70(g_amNet.cfgB);
+            AmSrv_InitLinkA(g_amNet.cfgB);
             memcpy(g_amNet.cfgC, lbl_803F27D8, sizeof(g_amNet.cfgC));
             g_amNet.cfgC[0] += off;
-            fn_80291010(g_amNet.cfgC);
+            AmSrv_InitLinkB(g_amNet.cfgC);
         }
         return 0;
     }
@@ -253,7 +253,7 @@ s32 fn_8028D8CC(u8 id, NetBlob* blob) {
         memcpy(g_amNet.cfgB, lbl_803F2810, sizeof(g_amNet.cfgB));
         g_amNet.cfgB[0] += 0x89000000;
         g_amNet.cfgB[4] += 0x89000000;
-        fn_80290F70(g_amNet.cfgB);
+        AmSrv_InitLinkA(g_amNet.cfgB);
         return 0;
     }
     default:

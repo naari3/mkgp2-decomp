@@ -9,7 +9,7 @@ BOOL JvsReq_End(void);
 BOOL JvsTx_Finish(void);
 void JvsTx_Send(void);
 
-void fn_802E5380(void) {
+void Jvs_SendMainBoardId(void) {
     JvsTx_Begin();
     JvsReq_Begin(1);
     JvsReq_MainBoardId((u8*)"namco ltd.;GC-AM BASE PCB;Ver1.00;JPN,TRIFORCE");

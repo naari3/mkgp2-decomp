@@ -24,7 +24,7 @@ s32 fn_80290ED8(void) {
     return l->result;
 }
 
-s32 fn_80290F70(u32* cfg) {
+s32 AmSrv_InitLinkA(u32* cfg) {
     memset(&LinkA, 0, 0x3C);
     OSInitSemaphore(&LinkA.sem, 1);
     LinkA.cfg[0] = cfg[0];
@@ -40,7 +40,7 @@ s32 fn_80290F70(u32* cfg) {
     return 0;
 }
 
-s32 fn_80291010(u32* cfg) {
+s32 AmSrv_InitLinkB(u32* cfg) {
     memset(&LinkB, 0, 0x30);
     OSInitSemaphore(&LinkB.sem, 1);
     LinkB.cfg0 = cfg[0];

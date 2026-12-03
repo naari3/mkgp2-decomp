@@ -60,8 +60,8 @@ s32 Net_Init(u32 param) {
         return 1;
     }
     OSInitSemaphore(&g_amNet.irqSem, 0);
-    if (g_amNetRecvHandlers[4] != NULL) {
-        g_amNetRecvHandlers[4]();
+    if (g_amNetIrqHandlers[4] != NULL) {
+        g_amNetIrqHandlers[4]();
     }
     AmExi_SetExiCallback(2, (EXICallback)Net_OnExiIrq);
     AmExi_ReadIrqMask(0, 2, &v);
@@ -70,12 +70,12 @@ s32 Net_Init(u32 param) {
     return 0;
 }
 
-void fn_8028F25C(void) {
+void Net_AckIrqKind4(void) {
     AmExi_WriteControl(0, 2, 0x201);
     AmExi_AckIrq(0, 2, 0x14);
 }
 
-void fn_8028F298(void) {
+void Net_AfterSendKind3(void) {
     u8 info[0x20];
     u8 raw[0x40];
     void* buf = ALIGN32(raw);
@@ -84,22 +84,22 @@ void fn_8028F298(void) {
     memcpy(info, buf, 0x20);
 }
 
-void fn_8028F31C(void) {
+void Net_AckIrqKind3(void) {
     AmExi_AckIrq(0, 2, 0x10);
 }
 
-void fn_8028F348(void) {
+void Net_AfterSendKind2(void) {
     DevPoke(0x84000040, 0x01000000);
 }
 
-void fn_8028F3D8(void) {
+void Net_AckIrqKind2(void) {
     AmExi_AckIrq(0, 2, 4);
 }
 
-void fn_8028F404(void) {
+void Net_AfterSendKind1(void) {
     AmExi_WriteControl(0, 2, 0);
 }
 
-void fn_8028F430(void) {
+void Net_AckIrqKind1(void) {
     AmExi_WriteControl(0, 2, 0x201);
 }
