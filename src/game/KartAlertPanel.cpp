@@ -34,8 +34,8 @@ extern const char KartAlertPanel_rodata_803F0AD8[];
 extern const Vec2 KartAlertPanel_rodata_803F0FC4[3];
 extern const char lbl_803F1020[];
 extern const char KartAlertPanel_rodata_803F1034[];
-extern const char *KartAlertPanel_data_804EF0C8[];
-extern const char *KartAlertPanel_data_804EF0FC[];
+extern const char *g_alertPanelKanaNames[];
+extern const char *g_alertPanelRomanNames[];
 extern AlertKart *g_playerRenderObj;
 extern int g_localPcbRole;
 AlertKart *GetKartSlotKartVariant(int slot);
@@ -163,7 +163,7 @@ void clRubStar::Refresh() {
         }
         {
             int chr = kart->chr;
-            tex = isJapanese() == 0 ? KartAlertPanel_data_804EF0C8[chr] : KartAlertPanel_data_804EF0FC[chr];
+            tex = isJapanese() == 0 ? g_alertPanelKanaNames[chr] : g_alertPanelRomanNames[chr];
         }
         name = *(const NameBuf *)(base + 0x50C);
         if (local) {
