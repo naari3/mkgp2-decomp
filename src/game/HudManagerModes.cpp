@@ -30,8 +30,8 @@ void *clTimeupDisp_Create(int layer, int id);
 void clStartNum_Unload(void);
 void clStartGo_Unload(void);
 void clRaceCountNum_Unload(void);
-void Unload__12clTimeupDispFv(void);
 }
+struct clTimeupDisp { static void Unload(); };
 
 extern "C" void HudManager_ShowTimeUp(HudManager *self) {
     if (!FlowSceneList_Contains(self->list.p, 0x13)) {
@@ -59,7 +59,7 @@ extern "C" void HudManager_ShowFinish(HudManager *self) {
             clStartNum_Unload();
             clStartGo_Unload();
             clRaceCountNum_Unload();
-            Unload__12clTimeupDispFv();
+            clTimeupDisp::Unload();
         }
         if (g_gameMode == 1) {
             FlowSceneList *list = self->list.p;
