@@ -3,9 +3,10 @@
 #include "game/ItemSelectState.h"
 #include "game/types/PlayerData.h"
 #include "game/types/Sprite.h"
-#include "game/types/RefillGroup.h"
+#define SPRITE_HANDLE_OUTLINE
+#include "game/SpriteAnimHandle_private.h"
 struct RefillChoice {
-    RefillGroup *groups[4];
+    SpriteAnimHandle *groups[4];
     TextManager *text[4];
     int phase, timer, row, column;
     unsigned char active, selected, done, pad33;

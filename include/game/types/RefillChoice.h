@@ -1,14 +1,14 @@
 #ifndef GAME_TYPES_REFILLCHOICE_H
 #define GAME_TYPES_REFILLCHOICE_H
 
-struct RefillGroup;
+struct SpriteAnimHandle;
 struct TextManager;
 
 /* Merged from 1 per-TU views by tools/struct_merge.py: members are
  * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct RefillChoice RefillChoice;
 struct RefillChoice {
-    /* 0x000 */ struct RefillGroup *groups[4];
+    /* 0x000 */ struct SpriteAnimHandle *groups[4];
     /* 0x010 */ struct TextManager *text[4];
     /* 0x020 */ int phase;
     /* 0x024 */ int timer;
