@@ -198,7 +198,12 @@ extern void TornadoEffect_ComposeRenderMatrix(void *, void *, void *);
 extern void TornadoEffect_Ctor();
 extern float TornadoEffect_GetField114(void *effect);
 extern void TornadoEffect_SetColorPairC8CC(void *obj, int a, int b);
+#ifdef __MWERKS__
 extern void TornadoEffect_SetColorRGBLerp(void *fx, int mode, float r, float g, float b);
+#else /* the definition's order (tornado_fragments/auto_03_800579D8_text.inc) */
+extern void TornadoEffect_SetColorRGBLerp(void *fx, float r, float g, float b, unsigned char now);
+#define TornadoEffect_SetColorRGBLerp(fx, mode, r, g, b) TornadoEffect_SetColorRGBLerp(fx, r, g, b, mode)
+#endif
 extern void TornadoEffect_SetColorY(void *, float); /* StopCarObjectSE forwards its own float argument (f1 is left alone) */
 extern void TornadoEffect_SetField114(void *, float);
 extern void TornadoEffect_SetField11c(void *, float);

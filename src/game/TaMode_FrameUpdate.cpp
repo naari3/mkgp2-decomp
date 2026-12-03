@@ -4,11 +4,9 @@
  * (vtable + RTTI base list) before the ctor is generated, so the ctor reaches
  * the vtable through the .data section anchor (target: anchor+0x658).
  * Render is BtMode_RenderFrame (own TU). */
-#ifdef __MWERKS__
 /* These class names appear in the original RTTI string pool. */
 #define GameModeBase clGameWorld
 #define TaMode clGameTimeAttack
-#endif
 #include "game/TaModeInitPrivate.h"
 #include "game/types/KartDriver.h"
 

@@ -480,6 +480,9 @@ return 1;
 }
 return 0;
 }
+#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
+#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
+#endif
 extern void SoundMgr_PlaySE_Positional(unsigned int sound, const Vec *position,
 int mode);
 extern void DrawEffect_TrailDot_Spawn(const Vec *position, const Vec *velocity,
@@ -968,6 +971,15 @@ KartDriver_BuildJoint12EulerTransform(&item->render, item->driver,
 &offsetCopy, &eulerCopy, item->scale);
 Mtx44_GetTranslation_RowMajor(&item->position, item->render.matrix);
 }
+#ifndef __MWERKS__
+/* Entry for the units that pass the two by-value vectors as addresses of
+ * their own copies, which is the same call under MWCC (see
+ * SoundMgr_PlaySE_Positional.c). */
+void Item_RenderCharacterScaledFromJoint12_ByAddress(ItemCharacterRenderView *item, const Vec *offset, const Vec *euler, int mode, float scale)
+{
+Item_RenderCharacterScaledFromJoint12(item, *offset, *euler, mode, scale);
+}
+#endif
 
 /* ==== game/ItemHandheldRender.c (0x800da890) ==== */
 typedef struct ItemHandheldRenderView {
