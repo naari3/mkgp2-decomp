@@ -762,7 +762,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     }
     int res;
     TA_makeDigits(this, res);
-    record = new clCSPartsResultRecord;
+    record = new clCSPartsTARanking;
     record->obj = 1;
     record->Start();
     title = dynamic_cast<clCSSceneGetTitle *>(clCSSceneGetTitle_Create());
