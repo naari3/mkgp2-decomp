@@ -879,42 +879,7 @@ extern "C" void ChallengeResultHud_AnimExtra(HudResSet *set) {
     }
 }
 
-struct ResCtrl {
-    int resId;
-    int pad_4;
-    int mode;
-    int pad_c;
-    unsigned char flag;
-    char pad11[3];
-    float x;
-    float y;
-    float z;
-    float width;
-    float height;
-    float pad_28;
-    float scaleX;
-    float scaleY;
-    unsigned int colors[4];
-    char pad44[0x58 - 0x44];
-    ResCtrl();
-    ~ResCtrl() {}
-    void Show(float px, float py, float pz) {
-        flag = 1;
-        x = px;
-        y = py;
-        z = pz;
-    }
-    void SetSize(float w, float h) {
-        width = w;
-        height = h;
-    }
-    void SetColor(unsigned int c) {
-        colors[0] = c;
-        colors[1] = c;
-        colors[2] = c;
-        colors[3] = c;
-    }
-};
+#include "game/types/ResCtrl.h"
 
 inline void ResTrio_Draw(ResTrio *t, int layer) {
     SpriteHandle_DrawOnce(&t->res[0], layer);
