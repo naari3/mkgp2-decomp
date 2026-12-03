@@ -14,10 +14,7 @@ void *operator new(size_t size);
 #include "game/types/clCGameDemoKP.h"
 #include "game/types/clCGameDemoRB.h"
 #include "game/types/clCGameDemoYI.h"
-struct clCGameDemoDN : clCGameDemo {
-    unsigned char opaque[0x68];
-    clCGameDemoDN();
-};
+#include "game/types/clCGameDemoDN.h"
 
 extern "C" {
 extern int g_cupId;
