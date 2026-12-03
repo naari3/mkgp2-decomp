@@ -883,3 +883,21 @@ trees take about 10 GB with `--keep`.
 - A matrix local declared in a `case` block of the C++ piece (`inverse` in
   KartTrailRes3A) takes its stack slot in order of appearance: hoist it
   between the function-level locals that surround it.
+
+### TU boundaries from the float pool: `tools/float_pool_bounds.py` (12-03)
+
+- CW (GC/1.3.2, checked with a test file) keeps ONE copy of each float or
+  double literal per translation unit, shared by all its functions, in order
+  of first use (an inline function's literals appear where it is first
+  expanded). So a function that loads a value from a new .sdata2 address
+  although the same value was already in use at a lower one starts a new TU.
+- `python3 -I tools/float_pool_bounds.py [LO HI]` lists these boundaries
+  (398 in the game); `--check` lists units of splits.txt that span one
+  (docs/reports/float_pool_bounds_check.txt, 50 on 12-03). Before joining
+  pieces, run it over the range: never merge across a boundary. Runs between
+  two boundaries are candidates only, a TU without literals is invisible.
+- The effect region 0x800B53BC..0x800CE4C4 is SEVEN TUs, not one: boundaries
+  at 0x800C27D4, 0x800C4C30, 0x800C64A8, 0x800C9BE8, 0x800CABEC, 0x800CC1DC.
+  0x800C64A8..0x800C9BE8 is one TU across 0x800C80C0, where the two files
+  DrawEffectKartFx.c and DrawEffectCallbacks.c meet today.
+  Both files are being cut again at the real boundaries.
