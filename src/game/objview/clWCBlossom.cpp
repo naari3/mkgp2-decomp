@@ -164,7 +164,7 @@ typedef struct HSD_DObj HSD_DObj;
 
 #include "game/types/GXChannel.h"
 
-struct Effect {
+struct BlossomPetal {
     float active;
     Vec3f pos;
     float rx;
@@ -189,11 +189,11 @@ extern const float lbl_806D9568;
 void clWCBlossom::Draw() {
     clWCBlossom *o = this;
     GXChannel ch(Archive_GetRootJObj(o->model), HSD_JObjGetDObj(Archive_GetRootJObj(o->model)), 0x40000000, 1);
-    Effect *e;
+    BlossomPetal *e;
     Mtx tmp;
     Mtx m;
 
-    for (e = (Effect *)o->particles; e < (Effect *)o->particles + 70; e++) {
+    for (e = (BlossomPetal *)o->particles; e < (BlossomPetal *)o->particles + 70; e++) {
         if (lbl_806D9560 != e->active && Cull_SphereVisible(&e->pos, lbl_806D9564)) {
             PSMTXScale(m, lbl_806D9568, lbl_806D9568, lbl_806D9568);
             PSMTXRotRad(tmp, 'Z', e->rz);
