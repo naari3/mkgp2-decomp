@@ -76,7 +76,7 @@ void FrameUpdate(void)
 {
     if (lbl_806D1124 != 0 && --lbl_806D1124 <= 0) {
         FrameBackup_CaptureCalibration(&g_backupData, (const unsigned short *)g_jvsOperatorBits);
-        if (lbl_806D1120 != 0 && lbl_806D1128 == 0) {
+        if (g_backupAvailable != 0 && g_backupBusy == 0) {
             BackupWriteSlot1(0, &g_backupData);
             FrameBackup_Copy();
         }

@@ -6,7 +6,7 @@ struct AnimRow;
 struct Quat;
 
 /* A model loaded from a .dat archive (clNormal3D_Load). 0x5C bytes. The
- * constructor is clNormal3D_Construct.c; the destructor is
+ * constructor is in clNormal3D_Construct.c; the destructor is
  * Object_DtorWithGXSync. */
 struct clNormal3D {
     unsigned char _pad_00;        /* +0x00 */

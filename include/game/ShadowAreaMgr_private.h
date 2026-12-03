@@ -83,6 +83,7 @@ extern int ShadowAreaEntry_ComputeEdgeNormals(ShadowAreaEntry *self, ShadowAreaS
 #endif
 
 #include "game/types/teSingleton.h"
+#include "game/types/clNormal3D.h"
 class clShadowManager;
 
 /* clShadowManager: up to 0x40 convex shadow volumes of the course. */
@@ -106,13 +107,9 @@ static inline HSD_PObj *DObjGetPObj(HSD_DObj *p) { return p ? p->pobj : 0; }
 static inline HSD_DObj *DObjNext(HSD_DObj *p) { return p ? p->next : 0; }
 static inline HSD_PObj *PObjNext(HSD_PObj *p) { return p ? p->next : 0; }
 
-struct SAArchiveModel {
-    char opaque[0x5c];
-    SAArchiveModel(void *archive, int flags);
-};
 struct SAArchiveOwner {
-    SAArchiveModel *object;
-    SAArchiveOwner(SAArchiveModel *p) : object(p) {}
+    clNormal3D *object;
+    SAArchiveOwner(clNormal3D *p) : object(p) {}
     ~SAArchiveOwner() throw() { Object_DtorWithGXSync(object, 1); }
 };
 extern "C" HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);

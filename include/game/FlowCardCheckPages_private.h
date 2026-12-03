@@ -70,7 +70,7 @@ void TexMgr_ApplyAlign(TextManager *tm);
 void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
 const char *GetTextureByIdAndLang(int id, int lang);
 int isJapanese(void);
-extern unsigned char lbl_806D12E4[4];
+extern unsigned char g_allCupsComplete[4];
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *pd, int cc);
 int PlayerData_GetCupRank(PlayerData *pd, int cc, int cup);
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);

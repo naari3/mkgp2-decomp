@@ -8,8 +8,8 @@
 #include "game/types/CoinCounters.h"
 
 
-extern unsigned char lbl_806D1120; /* backup available */
-extern int lbl_806D1128;           /* backup busy */
+extern unsigned char g_backupAvailable;
+extern int g_backupBusy;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern void AmCoin_GetStats(CoinCounters *out);
@@ -18,10 +18,10 @@ int Backup_LoadFromMemoryOrInit(void)
 {
     CoinCounters coins;
 
-    if (lbl_806D1120 == 0) {
+    if (g_backupAvailable == 0) {
         return 0;
     }
-    if (lbl_806D1128 != 0) {
+    if (g_backupBusy != 0) {
         return 0;
     }
 

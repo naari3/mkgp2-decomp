@@ -1,5 +1,5 @@
 #include "game/PlayerDataProgressPrivate.h"
-extern unsigned char lbl_806D12E4[3];
+extern unsigned char g_allCupsComplete[3];
 static inline unsigned char RankReached(PlayerData *p, int cc, int cup) {
     if (cc < 0 || cc > 2) return 0;
     if (cup < 1 || cup >= 17) return 0;
@@ -19,6 +19,6 @@ static inline unsigned char AllCupsComplete(PlayerData *self, int cc) {
 void PlayerData_RefreshAllCupsComplete(PlayerData *self) {
     int cc;
     for (cc = 0; cc < 3; cc++) {
-        if (AllCupsComplete(self, cc) == 1) lbl_806D12E4[cc] = 1;
+        if (AllCupsComplete(self, cc) == 1) g_allCupsComplete[cc] = 1;
     }
 }

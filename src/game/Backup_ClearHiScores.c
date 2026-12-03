@@ -9,8 +9,8 @@ typedef unsigned short wchar;
 #include "game/types/HiScoreName.h"
 
 
-extern unsigned char lbl_806D1120; /* backup available */
-extern int lbl_806D1128;           /* backup busy */
+extern unsigned char g_backupAvailable; /* backup available */
+extern int g_backupBusy;           /* backup busy */
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern const float lbl_806D2EB4;   /* 599.999f */
@@ -27,10 +27,10 @@ int Backup_ClearHiScores(void)
     int rank;
     int c;
 
-    if (lbl_806D1120 == 0) {
+    if (g_backupAvailable == 0) {
         return 0;
     }
-    if (lbl_806D1128 != 0) {
+    if (g_backupBusy != 0) {
         return 0;
     }
     for (i = 0; i < 2; i++) {

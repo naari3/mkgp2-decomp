@@ -855,7 +855,7 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     SpriteGroup_CreateOrInit(&grp[5], kGPGrp5, 0, kGPGrpPos[5].x, kGPGrpPos[5].y);
     SpriteGroup_CreateOrInit(&grp[6], kGPGrp6, 0, kGPGrpPos[6].x, kGPGrpPos[6].y);
     SpriteGroup_CreateOrInit(&grp[7], kGPGrp7, 0, kGPGrpPos[7].x, kGPGrpPos[7].y);
-    if (lbl_806D12E4[this->cc] == 1) {
+    if (g_allCupsComplete[this->cc] == 1) {
         SpriteGroup_CreateOrInit(&grp[8], kGPGrp8a, 0, kGPGrpPos[8].x, kGPGrpPos[8].y);
     } else {
         SpriteGroup_CreateOrInit(&grp[8], kGPGrp8b, 0, kGPGrpPos[8].x, kGPGrpPos[8].y);
@@ -866,7 +866,7 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     }
     int i;
     for (i = 0; i < 8; i++) {
-        if (kGPCupIds[i] != 6 || lbl_806D12E4[this->cc] != 0) {
+        if (kGPCupIds[i] != 6 || g_allCupsComplete[this->cc] != 0) {
             int rank = PlayerData_GetCupRank(pd, this->cc, kGPCupIds[i]) - sub;
             if (rank < -1) {
                 rank = -1;
