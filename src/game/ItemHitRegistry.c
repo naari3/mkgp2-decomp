@@ -117,7 +117,7 @@ void ItemHitRegistry_PruneStale(void) {
             continue;
         }
         stale = 1;
-        if (it->state != 0) {
+        if (it->inUse != 0) {
             if (it->kind == g_itemHitRegistry[i].kind) {
                 stale = 0;
             }

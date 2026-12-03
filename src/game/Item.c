@@ -1250,21 +1250,7 @@ int kind;
 unsigned char pad_04[0xB0];
 HitDriver *driver;
 } HitRaceSlot;
-typedef struct HitItem HitItem;
-/* An ItemObject seen from this part (ItemObject.h cannot be included here:
- * a later part defines ItemBehavior itself). kind_01C is sprite.cls,
- * radiusScale is scale. */
-struct HitItem {
-signed char inUse;
-unsigned char pad_001[0x7];
-int kind;
-unsigned char pad_00C[0x10];
-unsigned char kind_01C;
-unsigned char pad_01D[0x83];
-Vec position;
-unsigned char pad_0AC[0x18];
-float radiusScale;
-};
+#include "game/types/HitItem.h"
 typedef struct HitDescriptor {
 unsigned char pad_00[8];
 float radius;
