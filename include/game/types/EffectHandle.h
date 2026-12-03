@@ -5,14 +5,18 @@
 
 struct SharedRef;
 
-/* Merged from 1 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* A shared homing-target effect (HomingMarker.cpp holds the constructor
+ * and destructor); the KP mini-game gives each of its shells one too. */
 typedef struct EffectHandle EffectHandle;
 struct EffectHandle {
     /* 0x000 */ struct SharedRef *ref;
     /* 0x004 */ Vec3f anchor;
     /* 0x010 */ Vec3f cur;
     /* 0x01C */ float blend;
+#ifdef __cplusplus
+    EffectHandle();
+    ~EffectHandle();
+#endif
 };
 
 #endif /* GAME_TYPES_EFFECTHANDLE_H */

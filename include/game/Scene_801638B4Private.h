@@ -1,7 +1,6 @@
 #ifndef GAME_SCENE_801638B4_PRIVATE_H
 #define GAME_SCENE_801638B4_PRIVATE_H
 
-#include "game/DemoKartScene.h"
 
 struct DeleteObject162 { virtual ~DeleteObject162(); };
 struct DeleteCar162 {
@@ -47,12 +46,9 @@ struct LoaderDelete162 {
 extern "C" {
 extern const float lbl_806D88F0;
 extern const char lbl_80369C94[], lbl_80369CCC[];
-extern DeleteCar162 *g_carObjects[4];
-extern void *g_itemSelects[4];
 extern DeleteObject162 *g_itemBoxManager;
 extern DeleteObject162 *lbl_806D109C;
 extern DeleteObject162 *g_courseData[2];
-extern unsigned int HSD_RandSeedPtr;
 void DebugPrintf(const char *, ...);
 void MemoryManager_Free(void *);
 void MemoryManager_TimedFree(void *);

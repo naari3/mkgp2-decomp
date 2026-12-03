@@ -9,7 +9,7 @@ static inline int ResolveItem(int item, signed char *alias) {
         if (alias && item!=0) *alias=scratch;
         index=g_itemIdToIndexTable[source];
     }
-    return lbl_803DC530[index].resource;
+    return g_itemDescriptors[index].resource;
 }
 extern "C" void ItemAliasSprite_SetItem(ItemAliasSprite *self,int item) {
     self->item=item;

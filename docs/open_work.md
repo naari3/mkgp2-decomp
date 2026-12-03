@@ -98,6 +98,25 @@ real cause was the member (`AcSock::ready` is `volatile`). So what is left is
 one function at a time; look for a cause in a type or declaration (volatile
 or const member, parameter type) before trying statement shapes.
 
+Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
+kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
+ItemAliasSpriteDraw and DrawEffectItemFx all have their tried forms written
+down already (this file: sweeps of 12-01 and 12-02, the regalloc and pragma
+rounds; docs/notes/EffectItemChainIndicator_Tick.md for Chain_UpdateChildren).
+Retested today, one object build each, none matched:
+- ItemAliasSprite::Draw: `DrawPrimarySprite(this)` with `self = this` before
+  or after, and an inline that returns its argument: `.text` differs (same
+  size, receiver register).
+- KartMovement_AddHorizontalImpulse (was fn_8019ADF4): the "natural:" dot
+  product form is 48 bytes longer.
+- PhysicsState_KartCollisionCheck (clEnemyRunInterface): `if (flag) return
+  1;`, `== 1`, a direct mask test, and a named `unsigned char` copy all
+  lose the switch's branch layout (24 bytes longer).
+Kept: KartMovement_ApplyYaw's `inline_max_size` and carobject's
+`ppc_unroll_instructions_limit` are per-unit pragmas (see the pragma sweep);
+the rest are statement-shape marks whose natural form costs registers or
+scheduling, as each comment says.
+
 Register-allocation fakematches (37 comments, list them with the
 `FAKEMATCH_KINDS` of `tools/restoration.py`), 2026-12-02: two removed in
 `auto_ONKARTHIT_block.c` with pointer-held locals (regalloc_patterns 131).
@@ -267,7 +286,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   slots are load-bearing.
   `__restrict` parameters in 2.x units (b429e3d69): six became plain
   pointer-to-const parameters with the same code (Vec3_ToPitch,
-  StrPcb_ParseResponse, HudManager_ResultOverlayDone, fn_8019ADF4, the two
+  StrPcb_ParseResponse, HudManager_ResultOverlayDone, KartMovement_AddHorizontalImpulse (was fn_8019ADF4), the two
   KartMovement_CalcSpeed functions). Still `__restrict`: the parameters that
   are written (STLContainer DisposeBranch, SpriteGroupCreate, the
   clPlaneHitManager constructor, the `self` of the CarBodyDamage functions,

@@ -17,7 +17,7 @@ void BananaField_CheckCollision(BananaField *self, char *kart) {
     Banana *b;
     Vec pos;
 
-    if (self->active == 0 || self->items == 0 || self->count == 0) {
+    if (self->model == 0 || self->items == 0 || self->count == 0) {
         return;
     }
     self->hit = 0;

@@ -3,7 +3,7 @@
 
 #include "game/types/clCGame.h"
 
-struct CarObject; struct ChallengeGoalCamera; struct CourseEnvironment; struct HSD_LObj; struct HUD; struct LakituStart; struct RCBananaData; struct RCDirLine; struct RCQuadEdges; struct clCamera; struct clShadow;
+struct CarObject; struct ChallengeGoalCamera; struct CourseEnvironment; struct HSD_LObj; struct HUD; struct LakituStart; struct BananaField; struct RCDirLine; struct RCQuadEdges; struct clCamera; struct clShadow;
 
 /* The WC reverse-run challenge (src/game/ReverseChallenge.cpp). */
 struct clCGameWC : clCGame {
@@ -20,7 +20,7 @@ struct clCGameWC : clCGame {
     HUD *hud;
     RCDirLine *dirLine;
     RCQuadEdges *edges;
-    RCBananaData *banana;
+    BananaField *banana;
     float x34, x38, x3C;
     unsigned char x40, x41, x42, pad43;
     int x44;

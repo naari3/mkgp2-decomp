@@ -10,58 +10,50 @@ C_REGION_END
 #pragma cplusplus on
 typedef unsigned char u8;
 #include "game/types/ResCtrl.h"
-extern "C" void *SpriteHandle_CreateDefault(ResCtrl *, int);
+#include "game/types/TimerDisplay.h"
+extern "C" SpriteHandle *SpriteHandle_CreateDefault(ResCtrl *, int);
 extern "C" void ResCtrl_Clear(ResCtrl *);
 extern const float lbl_806DAD70;
 extern const float lbl_806DAD7C;
 extern const float lbl_806DAE10;
 extern const float JumpDistanceMode_rodata_803C3CF0[];
-struct JumpTimer {
-    int state;
-    int value;
-    u8 active;
-    char pad09[3];
-    float elapsed;
-    void *sprites[7];
-    JumpTimer(int);
-};
 /* The descriptor is reset through a null-checking helper. The check folds
  * away, but it splits the block, so the tens digit stays computed before
  * the reset call instead of being substituted into its use. */
 static inline void ResetDesc(ResCtrl *rc) {
     if (rc) ResCtrl_Clear(rc);
 }
-JumpTimer::JumpTimer(int input) {
-    state = 0;
-    value = input;
-    active = 0;
-    elapsed = lbl_806DAD7C;
+TimerDisplay::TimerDisplay(int input) {
+    value = 0;
+    target = input;
+    exiting = 0;
+    slide = lbl_806DAD7C;
     ResCtrl desc;
     desc.resId = 0x1b72;
     desc.flag = 1;
     desc.x = JumpDistanceMode_rodata_803C3CF0[0];
     desc.y = JumpDistanceMode_rodata_803C3CF0[1];
     desc.z = lbl_806DAD70;
-    sprites[0] = SpriteHandle_CreateDefault(&desc, 4);
+    digits[0] = SpriteHandle_CreateDefault(&desc, 4);
     ResetDesc(&desc);
     desc.resId = 0x1ecd;
     desc.flag = 1;
     desc.x = JumpDistanceMode_rodata_803C3CF0[2];
     desc.y = JumpDistanceMode_rodata_803C3CF0[3];
     desc.z = lbl_806DAD70;
-    sprites[1] = SpriteHandle_CreateDefault(&desc, 4);
+    digits[1] = SpriteHandle_CreateDefault(&desc, 4);
     desc.flag = 1;
     desc.x = JumpDistanceMode_rodata_803C3CF0[4];
     desc.y = JumpDistanceMode_rodata_803C3CF0[5];
     desc.z = lbl_806DAD70;
-    sprites[2] = SpriteHandle_CreateDefault(&desc, 4);
+    digits[2] = SpriteHandle_CreateDefault(&desc, 4);
     ResetDesc(&desc);
     desc.resId = 0x1b73;
     desc.flag = 1;
     desc.x = JumpDistanceMode_rodata_803C3CF0[6];
     desc.y = JumpDistanceMode_rodata_803C3CF0[7];
     desc.z = lbl_806DAD70;
-    sprites[3] = SpriteHandle_CreateDefault(&desc, 4);
+    digits[3] = SpriteHandle_CreateDefault(&desc, 4);
     int digit = (input / 100) % 10;
     ResetDesc(&desc);
     int id = 0x1ecd;
@@ -72,7 +64,7 @@ JumpTimer::JumpTimer(int input) {
     desc.y = JumpDistanceMode_rodata_803C3CF0[9];
     desc.z = lbl_806DAD70;
     desc.scaleY = desc.scaleX = lbl_806DAE10;
-    sprites[4] = SpriteHandle_CreateDefault(&desc, 4);
+    digits[4] = SpriteHandle_CreateDefault(&desc, 4);
     int tens = (input / 10) % 10;
     ResetDesc(&desc);
     desc.resId = tens + 0x1b73;
@@ -81,7 +73,7 @@ JumpTimer::JumpTimer(int input) {
     desc.y = JumpDistanceMode_rodata_803C3CF0[11];
     desc.z = lbl_806DAD70;
     desc.scaleY = desc.scaleX = lbl_806DAE10;
-    sprites[5] = SpriteHandle_CreateDefault(&desc, 4);
+    digits[5] = SpriteHandle_CreateDefault(&desc, 4);
     ResetDesc(&desc);
     desc.resId = input % 10 + 0x1b73;
     desc.flag = 1;
@@ -89,5 +81,5 @@ JumpTimer::JumpTimer(int input) {
     desc.y = JumpDistanceMode_rodata_803C3CF0[13];
     desc.z = lbl_806DAD70;
     desc.scaleY = desc.scaleX = lbl_806DAE10;
-    sprites[6] = SpriteHandle_CreateDefault(&desc, 4);
+    digits[6] = SpriteHandle_CreateDefault(&desc, 4);
 }

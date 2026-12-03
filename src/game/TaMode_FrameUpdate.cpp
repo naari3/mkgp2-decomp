@@ -321,7 +321,7 @@ static inline void SetCourseScene3D(void * a0) { ((void (*)(void *))&::SetCourse
 #endif
 void MemoryManager_TimedFree(void *p);
 void MemoryManager_Free(void *p);
-void fn_8023E808(void *p, int flag);
+void __dt__21ItemSelectChildSpriteFv(void *p, int flag);
 }
 
 static inline int HsdRef_Dec(HsdRefObj *o)
@@ -483,7 +483,7 @@ clGameTimeAttack::clGameTimeAttack() {
     TaMode_FrameUpdate_bss_806D13AC = 3;
     PreloadItemResources(0x17);
     KartMovement_EquipItem(CarObject_GetRenderObj(g_carObjects[0]), 0x17);
-    g_taSound = new TaSound(0);
+    g_taSound = new ItemSelectChildSprite(0);
     if (g_taSound) ItemSelectChildSprite_SetItem(g_taSound, 0x117, 0);
     StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
     StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
@@ -544,7 +544,7 @@ clGameTimeAttack::~clGameTimeAttack()
     }
     tadtor::ProcessSystemTick("camera jugemu shadow free!");
     delete environment;
-    fn_8023E808(tadtor::g_taSound, 1);
+    __dt__21ItemSelectChildSpriteFv(tadtor::g_taSound, 1);
     tadtor::ProcessSystemTick("map free!");
     if (tadtor::TaMode_FrameUpdate_bss_806D13C8 != 0) {
         HsdRef_Unref(tadtor::TaMode_FrameUpdate_bss_806D13C8);
@@ -586,15 +586,15 @@ int clGameTimeAttack::Update()
     using tafu::CarObject_GetRenderObj;
     using tafu::CarObject_GetTransformMatrix;
     using tafu::ItemSelectChildSprite_SetItem;
-    InputPlayer *pad = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *pad = InputMgr_GetPlayer(GetInputManager(), 0);
     if (tafu::g_sceneTransitionTimer > 0 && --tafu::g_sceneTransitionTimer == 0) {
         tafu::SetSyncTarget(0x2d);
         void *stats = TitleStats();
         if (stats) TitleStats_FinalizeRace_PlayCountThenTitle(stats);
         return 13;
     }
-    float steer = 0.0f;
-    float accel, brake;
+    float accel = 0.0f;
+    float steer, brake;
     signed char coins;
     void *camera;
     signed char started;
@@ -602,33 +602,32 @@ int clGameTimeAttack::Update()
     if (tafu::g_taSound) ItemSelectChildSprite_Update(tafu::g_taSound, __ptmf_test(taMemberFunction) != 0);
     if (tafu::g_raceEnded != 1) {
         unsigned long long now = tafu::OSGetTime();
-        steer = QuantizeInput(pad->Steer());
-        accel = QuantizeInput(pad->Brake());
-        brake = accel;
+        accel = QuantizeInput(pad->GetAccelerator());
+        brake = QuantizeInput(pad->GetBrake());
         if (tafu::g_ccClass != 2) {
             if (!IsRaceStarted()) {
                 tafu::TaMode_FrameUpdate_bss_806D13C4 = (unsigned int)now;
                 tafu::TaMode_FrameUpdate_bss_806D13C0 = (unsigned int)(now >> 32);
-            } else if (steer < 0.1f && accel < 0.1f) {
+            } else if (accel < 0.1f && brake < 0.1f) {
                 if (!tafu::TaMode_FrameUpdate_bss_806D13B8) {
                     long long prev = ((long long)tafu::TaMode_FrameUpdate_bss_806D13C0 << 32) | tafu::TaMode_FrameUpdate_bss_806D13C4;
                     long long ms = (long long)(now - prev) / ((*(unsigned int *)0x800000f8 / 4) / 1000);
                     if ((float)ms / 1000.0f >= 4.0f) tafu::TaMode_FrameUpdate_bss_806D13B8 = 1;
                 }
-                if (tafu::TaMode_FrameUpdate_bss_806D13B8) steer = 1.0f;
+                if (tafu::TaMode_FrameUpdate_bss_806D13B8) accel = 1.0f;
             } else {
                 tafu::TaMode_FrameUpdate_bss_806D13C4 = (unsigned int)now;
                 tafu::TaMode_FrameUpdate_bss_806D13B8 = 0;
                 tafu::TaMode_FrameUpdate_bss_806D13C0 = (unsigned int)(now >> 32);
             }
         }
-        accel = QuantizeInput(pad->Accel());
+        steer = QuantizeInput(pad->GetSteering());
         started = IsRaceStarted();
         if (IsRaceStarted() == 1 && tafu::TaMode_FrameUpdate_bss_806D13AC > 0) {
             TaRender *render = CarObject_GetRenderObj(tafu::g_carObjects[0]);
             if (KartMovement_GetCurrentItemId(render) != -1) {
                 if (!KartItem_GetByte_f4(tafu::g_carObjects[0])) {
-                    if (Input_IsItemButtonPressed(pad->Held(0xe3ff)) && RenderObj_UseItem(render, 0, 0)) {
+                    if (Input_IsItemButtonPressed(pad->GetPressed(0xe3ff)) && RenderObj_UseItem(render, 0, 0)) {
                         void *stats = TitleStats();
                         if (stats) RankLog_OnPlayerVictory(stats, tafu::GetDisplayBufferIndex(), 0);
                         CarObject_ApplyDriftBoost(tafu::g_carObjects[0], 5, 3.0f);
@@ -644,21 +643,21 @@ int clGameTimeAttack::Update()
             } else KartMovement_EquipItem(render, 0x17);
         }
     } else {
-        accel = CalcSoundDirection(CarObject_GetRenderObj(tafu::g_carObjects[0]), tafu::TaMode_FrameUpdate_bss_806D13A4, &steer, 0);
+        steer = CalcSoundDirection(CarObject_GetRenderObj(tafu::g_carObjects[0]), tafu::TaMode_FrameUpdate_bss_806D13A4, &accel, 0);
         brake = 0.0f;
         started = 1;
     }
-    CarObject_ApplyInput(tafu::g_carObjects[0], accel, steer, brake, started != 0);
+    CarObject_ApplyInput(tafu::g_carObjects[0], steer, accel, brake, started != 0);
     CarObject_FrameUpdate(tafu::g_carObjects[0], 0);
-    if (!tafu::g_raceEnded && pad->Held(0x400) && GetCoinMilage(&tafu::g_playerData) >= 4000)
+    if (!tafu::g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&tafu::g_playerData) >= 4000)
         CoinJumpFlasher_Toggle(tafu::g_carObjects[0]);
     CoinSystem_TimedUpdate();
     if (tafu::TaMode_FrameUpdate_bss_806D13A0) {
         coins = 0;
         if (tafu::TaMode_FrameUpdate_bss_806D1394 < tafu::TaMode_FrameUpdate_bss_806D138C) {
-            accel = ((float *)tafu::TaMode_FrameUpdate_bss_806D1388)[tafu::TaMode_FrameUpdate_bss_806D1394 * 4];
+            steer = ((float *)tafu::TaMode_FrameUpdate_bss_806D1388)[tafu::TaMode_FrameUpdate_bss_806D1394 * 4];
             TaGhostFrame *frame = &tafu::TaMode_FrameUpdate_bss_806D1388[tafu::TaMode_FrameUpdate_bss_806D1394];
-            steer = frame->steer;
+            accel = frame->accel;
             brake = frame->brake;
             started = frame->started;
             signed char item = frame->item;
@@ -675,7 +674,7 @@ int clGameTimeAttack::Update()
                 } else KartMovement_EquipItem(render, 0x17);
             }
         } else if (tafu::g_taGhostCar) {
-            accel = CalcSoundDirection(CarObject_GetRenderObj(tafu::g_taGhostCar), tafu::TaMode_FrameUpdate_bss_806D13A4, &steer, tafu::TaMode_FrameUpdate_bss_806D139C);
+            steer = CalcSoundDirection(CarObject_GetRenderObj(tafu::g_taGhostCar), tafu::TaMode_FrameUpdate_bss_806D13A4, &accel, tafu::TaMode_FrameUpdate_bss_806D139C);
             brake = 0.0f;
             started = IsRaceStarted();
         }
@@ -686,7 +685,7 @@ int clGameTimeAttack::Update()
                     ItemEffectBus_ClearMask(bus, 0x8000000000ULL);
                 else tafu::ItemEffectBus_OrMask(bus, 0x8000000000ULL);
             }
-            CarObject_ApplyInput(tafu::g_taGhostCar, accel, steer, brake, started != 0);
+            CarObject_ApplyInput(tafu::g_taGhostCar, steer, accel, brake, started != 0);
             CarObject_FrameUpdate(tafu::g_taGhostCar, 0);
             TaRender *render = CarObject_GetRenderObj(tafu::g_taGhostCar);
             render->coins += coins;
@@ -820,7 +819,7 @@ int clGameTimeAttack::Update()
     HUD_FrameUpdate(hud);
     clItemBoxManager_Update(ItemBoxMgr());
     if (tafu::g_weatherSystem) WeatherSystem_Update(tafu::g_weatherSystem);
-    if (!g_ezTopUseMenuSystem && pad->Pressed(0x400) == 1) return 2;
+    if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) return 2;
     return -2;
 }
 

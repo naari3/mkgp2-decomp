@@ -1,6 +1,6 @@
 #include "game/CollisionObjectPrivate.h"
 
-void CollisionMgr::Update() {
+void clObjCollChecker::Update() {
     PtrVec *v = lists;
     for (int i = 0; i < 2; i++, v++) {
         Vec zero = lbl_803C2814;
@@ -36,11 +36,11 @@ void CollisionMgr::Update() {
 }
 
 
-void CollisionMgr::Add(CollisionObject *obj, int list) {
+void clObjCollChecker::Add(CollisionObject *obj, int list) {
     PtrVec &v = lists[list];
     PtrVec_InsertFill(&v, v.end(), 1, &obj);
 }
 
-CollisionMgr::~CollisionMgr() {}
+clObjCollChecker::~clObjCollChecker() {}
 
-CollisionMgr::CollisionMgr() {}
+clObjCollChecker::clObjCollChecker() {}

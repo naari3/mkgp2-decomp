@@ -17,7 +17,7 @@ struct LakituStart;
 struct JyugemuFlag;
 struct JyugemuReverseFlag;
 struct FinalLapBanner;
-struct ObjCollChecker;
+struct clObjCollChecker;
 struct AISystem;
 
 /* One frame of recorded input; DemoRace_Destroy prints them as a table. */
@@ -43,7 +43,7 @@ struct DemoRace {
     JyugemuFlag *flag;               /* 0x2C */
     JyugemuReverseFlag *reverseFlag; /* 0x30 */
     FinalLapBanner *banner;          /* 0x34 */
-    ObjCollChecker *collision;       /* 0x38 */
+    clObjCollChecker *collision;       /* 0x38 */
     AISystem *ai;                    /* 0x3C */
     unsigned char done;       /* 0x40 */
     unsigned char ready;      /* 0x41 */
@@ -55,7 +55,8 @@ struct DemoRace {
     int heldItemFrames;       /* 0x54 */
     int pad58;
 #ifdef __cplusplus
-    DemoRace(void *index, void *record);
+    DemoRace(void *desc, int record); /* DemoRace_Init */
+    ~DemoRace();                      /* DemoRace_Destroy */
 #endif
 };
 
@@ -63,7 +64,7 @@ struct DemoRace {
 extern "C" {
 #endif
 DemoRace *DemoRace_Destroy(DemoRace *self, short flag);
-int DemoRace_Tick(DemoRace *self);
+unsigned char DemoRace_Tick(DemoRace *self);
 void DemoRace_Draw(DemoRace *self);
 #ifdef __cplusplus
 }

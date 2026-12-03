@@ -59,10 +59,10 @@ extern "C" KartDriver *KartDriver_Dtor(KartDriver *self, short flags)
         MemoryManager_TimedFree(self->effectState);
         Object_DtorWithGXSync(self->ponytail, 1);
         MemoryManager_TimedFree(self->tail);
-        delete self->helper35C;
-        delete self->helper360;
-        delete self->helper378;
-        delete self->helper380;
+        delete self->fAllDisp;
+        delete self->mslDisp;
+        delete self->rubDisp;
+        delete self->rubStar;
         for (i = 0; i < 10; i++) {
             ISESlot_Dtor(self->seSlots[i], 1);
         }

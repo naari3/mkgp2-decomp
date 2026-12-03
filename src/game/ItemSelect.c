@@ -69,8 +69,8 @@ extern void StrPcb_ClearStatusBits(void *pcb, int mask);
 
 /* Heap / child-object helpers */
 extern void *Alloc(int size);
-extern void fn_8023E808(void *child, int flag);   /* child-obj free */
-extern void fn_8023EA80(void *child, int mode);   /* child-obj init  */
+extern void __dt__21ItemSelectChildSpriteFv(void *child, int flag);   /* child-obj free */
+extern void __ct__21ItemSelectChildSpriteFi(void *child, int mode);   /* child-obj init  */
 extern void MemoryManager_TimedFree(void *self);            /* MemoryManager_TimedFree */
 
 /* Init retains the ordinary three-argument C ABI. */
@@ -126,7 +126,7 @@ void ItemSelect_Reset(unsigned char *self, unsigned char newValue) {
 void *ItemSelect_Dtor(unsigned char *self, short freeSelf) {
     void *pcb;
     if (self != 0) {
-        fn_8023E808(*(void **)(self + 0x78), 1);
+        __dt__21ItemSelectChildSpriteFv(*(void **)(self + 0x78), 1);
         *(int *)(self + 0x78) = 0;
         *(int *)(self + 0x80) = 0;
         if (self[0x7c] == 1) {

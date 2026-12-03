@@ -32,8 +32,8 @@ typedef struct ItemKart {
     void *iseSlots[20]; /* 0x2DC */
     void *effectState;
     unsigned char pad330[0x35C - 0x330];
-    ItemKartFlag *helper35C;
-    ItemKartFlag *helper360;
+    ItemKartFlag *fAllDisp;
+    ItemKartFlag *mslDisp;
 } ItemKart;
 
 void ISESlot_Deactivate(void *slot);
@@ -59,11 +59,11 @@ static inline void ClearCurrentItem(ItemKart *kart)
     kart->showAccessory = 0;
     HomingMarker_SetTarget(kart->accessory, 0);
     HomingMarker_Stop(kart->accessory);
-    if (kart->helper35C != 0) {
-        kart->helper35C->active = 0;
+    if (kart->fAllDisp != 0) {
+        kart->fAllDisp->active = 0;
     }
-    if (kart->helper360 != 0) {
-        kart->helper360->active = 0;
+    if (kart->mslDisp != 0) {
+        kart->mslDisp->active = 0;
     }
     HomingMarker_Stop(kart->accessory);
 }

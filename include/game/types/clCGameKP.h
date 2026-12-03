@@ -3,7 +3,7 @@
 
 #include "game/types/clCGame.h"
 
-struct BossKoopa; struct ChallengeGoalCamera; struct CoinHsdObj; struct CoinJObj; struct CoinShellSet; struct CoinVObj; struct CourseEnvironment; struct DebrisBurst; struct DefeatDemo; struct DemoVfx; struct HUD; struct InputCmd; struct KPCourseData; struct KPRival; struct KartAudioChannel; struct KartDriver; struct LakituStart; struct TornadoEffect; struct clCGameCoinBase; struct clCGameKPCoin; struct clCamera; struct clJobRunner;
+struct BossKoopa; struct ChallengeGoalCamera; struct HSD_LObj; struct HSD_JObj; struct CoinShell; struct CoinVObj; struct CourseEnvironment; struct CastleDebris; struct DefeatDemo; struct DemoVfx; struct HUD; struct InputCmd; struct KPCourseData; struct KPRival; struct KartAudioChannel; struct KartDriver; struct LakituStart; struct TornadoEffect; struct clCGameCoinBase; struct clCGameKPCoin; struct clCamera; struct clJobRunner;
 
 /* The Koopa coin challenge (src/game/clCGameKP.cpp). The destructor is declared first, so it is the key function. */
 struct clCGameKP : clCGame {
@@ -16,16 +16,16 @@ struct clCGameKP : clCGame {
     KartAudioChannel *audio;    /* 0x14 */
     float kartMtx[3][4];        /* 0x18 */
     KPRival *rival;             /* 0x48: the kart preview model */
-    CoinShellSet *shellSet;     /* 0x4C */
+    CoinShell *shellSet;     /* 0x4C */
     LakituStart *lakitu;        /* 0x50 */
     CourseEnvironment *env;          /* 0x54 */
     clCamera *scene;            /* 0x58 */
     ChallengeGoalCamera *goalCam; /* 0x5C */
     CoinVObj *m60;              /* 0x60 */
-    CoinHsdObj *lights;         /* 0x64 */
+    HSD_LObj *lights;         /* 0x64 */
     HUD *hud;                   /* 0x68 */
     BossKoopa *koopa;           /* 0x6C */
-    DebrisBurst *debris;        /* 0x70 */
+    CastleDebris *debris;        /* 0x70 */
     DemoVfx *demoVfx;           /* 0x74 */
     DefeatDemo *defeatDemo;     /* 0x78 */
     unsigned char active;       /* 0x7C */
@@ -44,8 +44,8 @@ struct clCGameKP : clCGame {
     void *lavaJointA;           /* 0xA4 */
     void *lavaJointB;           /* 0xA8 */
     void *lavaJointC;           /* 0xAC */
-    CoinJObj *skydome;          /* 0xB0 */
-    CoinJObj *skycloud;         /* 0xB4 */
+    HSD_JObj *skydome;          /* 0xB0 */
+    HSD_JObj *skycloud;         /* 0xB4 */
     float skydomeAngle;         /* 0xB8 */
     float skycloudAngle;        /* 0xBC */
     clCGameKPCoin *particles;   /* 0xC0 */

@@ -50,16 +50,6 @@ struct SuikaBallObj {
     void SetParams(float a, float b, float c, float d, float e, float f) { x64 = a; x68 = b; x6C = c; x70 = d; x74 = e; x78 = f; }
 };
 
-struct Gate {
-    Vec3 pos;
-    char padC[0x24 - 0xC];
-    Vec3 normal;            /* 0x24 */
-};
-
-struct GateList {
-    Gate *gates[4];
-    int next;               /* 0x10 */
-};
 
 struct SuikaSlot {
     clNormal3D *objA;
@@ -590,47 +580,39 @@ static inline void DrawCardWalls(void)
 
 
 
-static inline void Fireworks_Launch(ShotSet *fw, Vec3 *pos, float kx, float kz, float spread)
-{
-    if (IsCardValid()) {
-        int i;
-        float heading;
-        float angle;
-        DebugPrintf("Start to MRCoin.  %s - %d\n", "CGameCoin.hpp", 0x2d8);
-        if (SoundMgr_IsActive(0xab) == 1) {
-            SoundMgr_Stop(0xab);
-        }
-        SoundMgr_PlaySE(0xab);
-        i = 0;
-        for (int k = 0; k < 6; k++) {
-            if (fw->shots[k].active == 0) {
-                i = k;
-                break;
-            }
-        }
-        heading = atan2(kx - pos->x, kz - pos->z);
-        angle = heading + spread;
-        fw->shots[i].active = 1;
-        fw->shots[i].timer = 0;
-        fw->shots[i].alpha = 0.0f;
-        fw->shots[i].rot = 0.0f;
-        fw->shots[i].pos.x = pos->x;
-        fw->shots[i].pos.y = pos->y;
-        fw->shots[i].pos.z = pos->z;
-        fw->shots[i].vel.x = 0.7f * LUT_Cosine(angle);
-        fw->shots[i].vel.z = 0.7f * LUT_Sine(angle);
-        fw->shots[i].vel.y = 1.8199999f;
+/* A goal or checkpoint line: two end points, the direction between them
+ * and its normal in the ground plane. */
+struct GVec { float x, y, z; };
+static inline GVec MkVec(float x, float y, float z) { GVec v; v.x = x; v.y = y; v.z = z; return v; }
+struct GoalLine {
+    Vec3 p0, p1, dir, normal;
+    GoalLine(GVec a, GVec b) { Set(a, b); }
+    void Set(GVec a, GVec b) {
+        p0.x = a.x; p0.y = a.y; p0.z = a.z;
+        p1.x = b.x; p1.y = b.y; p1.z = b.z;
+        Vec3_Subtract(&p1, &p0, &dir);
+        Vec3_Normalize(&dir, &dir);
+        normal.x = -dir.z; normal.y = dir.y; normal.z = dir.x;
     }
-}
-
-static inline float Gate_Side(Gate *gate, Vec3 *pos)
+};
+struct GoalLineSet {
+    GoalLine *lines[4];
+    int next;
+    GoalLineSet(const Vec3 (*tbl)[2]) {
+        next = 0;
+        for (int i = 0; i < 4; i++) {
+            lines[i] = new GoalLine(*(const GVec *)&tbl[i][0], *(const GVec *)&tbl[i][1]);
+        }
+    }
+};
+static inline float Gate_Side(GoalLine *gate, Vec3 *pos)
 {
     Vec3 rel;
-    Vec3_Subtract(pos, &gate->pos, &rel);
+    Vec3_Subtract(pos, &gate->p0, &rel);
     return Vec3_Dot(&rel, &gate->normal);
 }
 
-static inline bool Gate_IsPassed(Gate *gate, Vec3 *pos)
+static inline bool Gate_IsPassed(GoalLine *gate, Vec3 *pos)
 {
     if (Gate_Side(gate, pos) > 0.0f) {
         return true;
@@ -638,12 +620,12 @@ static inline bool Gate_IsPassed(Gate *gate, Vec3 *pos)
     return false;
 }
 
-static inline bool GateList_Update(GateList *list, Vec3 *pos)
+static inline bool GateList_Update(GoalLineSet *list, Vec3 *pos)
 {
     if (list->next >= 4) {
         return false;
     }
-    if (Gate_IsPassed(list->gates[list->next], pos) == true) {
+    if (Gate_IsPassed(list->lines[list->next], pos) == true) {
         list->next++;
         return true;
     }
@@ -678,11 +660,11 @@ static inline void HsdRef_Unref(HsdRefObj *o)
 
 static inline void FreeBufs(SuikaBall *self)
 {
-    GateList *bufs = self->bufs;
+    GoalLineSet *bufs = self->checkpoints;
     if (bufs != 0) {
         for (int i = 0; i < 4; i++) {
-            if (bufs->gates[i] != 0) {
-                MemoryManager_TimedFree(bufs->gates[i]);
+            if (bufs->lines[i] != 0) {
+                MemoryManager_TimedFree(bufs->lines[i]);
             }
         }
         MemoryManager_TimedFree(bufs);
@@ -751,29 +733,6 @@ struct clCGameMRCoin : clCGameCoinBase {
     virtual void Draw();
 };
 
-struct GVec { float x, y, z; };
-static inline GVec MkVec(float x, float y, float z) { GVec v; v.x = x; v.y = y; v.z = z; return v; }
-struct GoalLine {
-    Vec3 p0, p1, dir, normal;
-    GoalLine(GVec a, GVec b) { Set(a, b); }
-    void Set(GVec a, GVec b) {
-        p0.x = a.x; p0.y = a.y; p0.z = a.z;
-        p1.x = b.x; p1.y = b.y; p1.z = b.z;
-        Vec3_Subtract(&p1, &p0, &dir);
-        Vec3_Normalize(&dir, &dir);
-        normal.x = -dir.z; normal.y = dir.y; normal.z = dir.x;
-    }
-};
-struct GoalLineSet {
-    GoalLine *lines[4];
-    int next;
-    GoalLineSet(const Vec3 (*tbl)[2]) {
-        next = 0;
-        for (int i = 0; i < 4; i++) {
-            lines[i] = new GoalLine(*(const GVec *)&tbl[i][0], *(const GVec *)&tbl[i][1]);
-        }
-    }
-};
 struct JointSet {
     clNormal3D *a;
     clNormal3D *b;
@@ -781,8 +740,8 @@ struct JointSet {
     void **jb;
     int count;
 };
-struct SuikaUnk44 { char data[0xC]; SuikaUnk44(); };
-struct SuikaUnk48 { char data[0x10]; SuikaUnk48(); };
+#include "game/types/clSea.h"
+#include "game/types/clRipple.h"
 
 /*
  * clCGameMR::clCGameMR: the mode's constructor. The goal-line constructor takes
@@ -826,6 +785,39 @@ void clCGameMR::PrintTypeNames() {
 }
 
 /* Deferred code generation emits these in target address order. */
+static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec3 *pos, float kx, float kz, float spread)
+{
+    if (IsCardValid()) {
+        int i;
+        float heading;
+        float angle;
+        DebugPrintf("Start to MRCoin.  %s - %d\n", "CGameCoin.hpp", 0x2d8);
+        if (SoundMgr_IsActive(0xab) == 1) {
+            SoundMgr_Stop(0xab);
+        }
+        SoundMgr_PlaySE(0xab);
+        i = 0;
+        for (int k = 0; k < 6; k++) {
+            if (fw->shots[k].active == 0) {
+                i = k;
+                break;
+            }
+        }
+        heading = atan2(kx - pos->x, kz - pos->z);
+        angle = heading + spread;
+        fw->shots[i].active = 1;
+        fw->shots[i].timer = 0;
+        fw->shots[i].alpha = 0.0f;
+        fw->shots[i].rot = 0.0f;
+        fw->shots[i].pos.x = pos->x;
+        fw->shots[i].pos.y = pos->y;
+        fw->shots[i].pos.z = pos->z;
+        fw->shots[i].vel.x = 0.7f * LUT_Cosine(angle);
+        fw->shots[i].vel.z = 0.7f * LUT_Sine(angle);
+        fw->shots[i].vel.y = 1.8199999f;
+    }
+}
+
 clCGameMRCoin::~clCGameMRCoin() {}
 
 void clCGameMRCoin::Update()
@@ -970,9 +962,9 @@ clCGameMR::clCGameMR() {
             m3C->SetParams(courseData[0], courseData[1], courseData[2], courseData[3], courseData[4], courseData[5]);
         }
     }
-    m44 = (Deletable *)new SuikaUnk44;
-    m48 = (Deletable *)new SuikaUnk48;
-    m40 = (Gate *)new GoalLine(MkVec(lbl_806D7308, lbl_806D7300, lbl_806D730C), MkVec(lbl_806D7310, lbl_806D7300, lbl_806D7314));
+    sea = new clSea;
+    ripple = new clRipple;
+    goalLine = new GoalLine(MkVec(lbl_806D7308, lbl_806D7300, lbl_806D730C), MkVec(lbl_806D7310, lbl_806D7300, lbl_806D7314));
     slots = (SuikaSlot *)AllocArray(sizeof(JointSet) * 3);
     for (unsigned int i = 0; i < 3; i++) {
         JointSet *s = (JointSet *)&slots[i];
@@ -989,7 +981,7 @@ clCGameMR::clCGameMR() {
         }
     }
     m60 = new clCGameMRCoin("mario_coin.dat", "k_kira13.dat");
-    bufs = (GateList *)new GoalLineSet(SuikaBall_Render_rodata_803579F4);
+    checkpoints = new GoalLineSet(SuikaBall_Render_rodata_803579F4);
     coins = 0;
     if (g_weatherSystem == 0) {
         g_weatherSystem = new WeatherSystem(1);
@@ -1025,11 +1017,11 @@ clCGameMR::~clCGameMR()
         delete self->environment;
         HudManager_dtor(self->hud, 1);
         SuikaBallObj_Dtor(self->m3C, 1);
-        if (self->m40 != 0) {
-            MemoryManager_TimedFree(self->m40);
+        if (self->goalLine != 0) {
+            MemoryManager_TimedFree(self->goalLine);
         }
-        delete self->m44;
-        delete self->m48;
+        delete self->sea;
+        delete self->ripple;
         if (self->slots != 0) {
             for (unsigned int i = 0; i < 3; i++) {
                 if (self->slots[i].bufA != 0) {
@@ -1142,8 +1134,8 @@ int clCGameMR::Update()
         }
     }
     KartMovement_SetSpeedScale(self->car, self->speedScale);
-    self->m44->Begin();
-    self->m48->Begin();
+    self->sea->Update();
+    self->ripple->Update();
 
     if (self->finished == 0) {
         float kx;
@@ -1155,28 +1147,28 @@ int clCGameMR::Update()
         pos.x = self->m3C->pos.x;
         pos.y = self->m3C->pos.y;
         pos.z = self->m3C->pos.z;
-        if (Gate_Side(self->m40, &pos) > 0.0f) {
+        if (Gate_Side(self->goalLine, &pos) > 0.0f) {
             self->m3C->goal = 1;
             self->goalReached = 1;
             self->finished = 1;
             self->state = -50;
             self->coins += 5;
-            Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, 0.0f);
-            Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, 0.5235987f);
-            Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, -0.5235987f);
-            Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, 1.570796f);
-            Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, -1.570796f);
+            Fireworks_Launch(self->m60, &pos, kx, kz, 0.0f);
+            Fireworks_Launch(self->m60, &pos, kx, kz, 0.5235987f);
+            Fireworks_Launch(self->m60, &pos, kx, kz, -0.5235987f);
+            Fireworks_Launch(self->m60, &pos, kx, kz, 1.570796f);
+            Fireworks_Launch(self->m60, &pos, kx, kz, -1.570796f);
         }
-        if (GateList_Update(self->bufs, &pos) == true) {
-            if (self->bufs->next <= 3) {
-                Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, 0.5235987f);
-                Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, -0.5235987f);
+        if (GateList_Update(self->checkpoints, &pos) == true) {
+            if (self->checkpoints->next <= 3) {
+                Fireworks_Launch(self->m60, &pos, kx, kz, 0.5235987f);
+                Fireworks_Launch(self->m60, &pos, kx, kz, -0.5235987f);
                 self->coins += 2;
             } else {
-                Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, 0.5235987f);
-                Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, -0.5235987f);
-                Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, 1.570796f);
-                Fireworks_Launch((ShotSet *)self->m60, &pos, kx, kz, -1.570796f);
+                Fireworks_Launch(self->m60, &pos, kx, kz, 0.5235987f);
+                Fireworks_Launch(self->m60, &pos, kx, kz, -0.5235987f);
+                Fireworks_Launch(self->m60, &pos, kx, kz, 1.570796f);
+                Fireworks_Launch(self->m60, &pos, kx, kz, -1.570796f);
                 self->coins += 4;
             }
         }
@@ -1249,8 +1241,8 @@ void clCGameMR::Draw()
         Subsystem36c_DispatchPass2_Timed(self->environment);
         ItemObjectManager_Render();
         SuikaBallObj_Render(self->m3C);
-        self->m44->End();
-        self->m48->End();
+        self->sea->Draw();
+        self->ripple->Draw();
         for (unsigned int i = 0; i < 3; i++) {
             SuikaSlot *slot = &self->slots[i];
             for (int j = 0; j < slot->count; j++) {

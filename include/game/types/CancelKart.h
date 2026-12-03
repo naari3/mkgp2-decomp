@@ -27,8 +27,8 @@ typedef struct CancelKart {
     void *iseSlots[20];
     void *effectState;
     unsigned char pad330[0x35C - 0x330];
-    CancelFlag *helper35C;
-    CancelFlag *helper360;
+    CancelFlag *fAllDisp;
+    CancelFlag *mslDisp;
 } CancelKart;
 
 #endif /* GAME_TYPES_CANCELKART_H */
