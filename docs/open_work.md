@@ -230,6 +230,11 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
 - AI_CalcLapSpeedBonus common table: the plain array, `&table[0]`,
   `table + 0`, and a `[1][5]` declaration passed as `table[0]` all keep the
   member offset as the load displacement (6 lines off).
+- AI_CalcTargetSpeed_PairTracking first branch: `Read_U32[kart]` and
+  `EnemyParam_GetKartSpeedScales()[kart]` (the else branch's own form) is
+  only a register off: the shared `kart * 4` gets r24, the target r26.
+  Dropping the unused scaleOffset, moving the branch locals into the block,
+  or initializing them there does not move it.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
