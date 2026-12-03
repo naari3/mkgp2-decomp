@@ -19,8 +19,14 @@
  * The empty destructor is inline; units that use it emit a weak copy
  * (dtor_800869D0). A unit that did not emit one defines
  * TEXTMANAGER_EXTERN_DTOR to see an out-of-line declaration instead.
+ * C units (TexMgr_Init.c) see the members only.
  */
+#ifdef __cplusplus
 extern "C" void TexMgr_Init(void *self);
+#else
+void TexMgr_Init(void *self);
+typedef struct TextManager TextManager;
+#endif
 
 struct TextManager {
     float x, y;                 /* 0x000 TexMgr_SetPos */
@@ -34,6 +40,7 @@ struct TextManager {
     float z;                    /* 0x224 TexMgr_SetPosZ, used when mode == 1 */
     int mode;                   /* 0x228 0 or 1 */
     float advance;              /* 0x22C extra advance per glyph */
+#ifdef __cplusplus
 #ifdef TEXTMANAGER_EXTERN_CTOR
     TextManager();
 #else
@@ -44,6 +51,7 @@ struct TextManager {
 #else
     ~TextManager() {}
 #endif
+#endif /* __cplusplus */
 };
 
 #endif /* GAME_TYPES_TEXTMANAGER_H */
