@@ -58,7 +58,7 @@ struct WeatherSystem {
 
 #include "game/types/RaceHud.h"
 
-#include "game/types/SceneOverlay.h"
+#include "game/types/ItemShowcase.h"
 
 struct TaMode : GameModeBase {
     LakituStart *lakitu;           /* 0x04 */
@@ -74,7 +74,7 @@ struct TaMode : GameModeBase {
     void *pad30;
     int finishFrames;              /* 0x34 */
     unsigned char demoCamera;      /* 0x38 */
-    SceneOverlay *overlay;         /* 0x3C */
+    ItemShowcase *overlay;         /* 0x3C */
 
     TaMode();
     virtual ~TaMode();

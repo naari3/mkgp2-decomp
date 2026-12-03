@@ -335,6 +335,7 @@ extern const float lbl_806D58E0;
 }
 
 #include "game/types/WGPipe.h"
+#include "game/types/ItemShowcase.h"
 
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
@@ -522,11 +523,6 @@ class MenuScene3D {
     char opaque[0x3084];
 public:
     MenuScene3D(char *);
-};
-class MenuRaceStart {
-    char opaque[0x24];
-public:
-    MenuRaceStart(int);
 };
 class MenuItemModel {
     char opaque[0x20];
@@ -835,7 +831,7 @@ public:
     void *obj;
     clHidaka_test13() {
         SetupRaceDefaults();
-        obj = new MenuRaceStart(0x12C);
+        obj = new ItemShowcase(0x12C);
     }
 };
 
