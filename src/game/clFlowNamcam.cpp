@@ -35,7 +35,7 @@ extern "C" {
 extern InputState *g_pInputState;
 
 void *GetInputManager(void);
-void *InputMgr_GetPlayer(void *mgr, int index);
+class clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
 void SetRumbleMode(int, int, int);
 void GX_BeginDraw(void);
 void GXTexModeSync(void);
@@ -173,7 +173,6 @@ struct NamCam {
 };
 
 #include "game/types/clInputInterface.h"
-typedef clInputInterface InputPlayer;
 
 static inline InputState *GetInput(void) {
     return SINGLETON_INSTANCE(g_pInputState);
@@ -485,7 +484,7 @@ void clFlowNamcam::Draw() {
 /* Confirm (0x801C53A0)                                               */
 /* ------------------------------------------------------------------ */
 static inline int ConfirmTick(clFlowNamcam *self) {
-    InputPlayer *player;
+    clInputInterface *player;
     u8 confirmed;
 
     self->counter++;
@@ -511,7 +510,7 @@ static inline int ConfirmTick(clFlowNamcam *self) {
         PlaySoundDSP(0x278);
     }
     confirmed = 0;
-    player = (InputPlayer *)InputMgr_GetPlayer(GetInputManager(), 0);
+    player = InputMgr_GetPlayer(GetInputManager(), 0);
     if (self->cursorL != 0) {
         if (Sprite_AdvanceAnim(self->cursorL, FLOAT_DELTA_TIME) == 0) {
             confirmed = 1;
