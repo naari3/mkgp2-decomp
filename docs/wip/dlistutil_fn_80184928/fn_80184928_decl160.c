@@ -3,16 +3,16 @@
 static inline unsigned char ReadQuadPosition(unsigned char *p, Vec *out) {
     int i;
     for (i = 0; i < 22; ++i) {
-        if (!lbl_80677E18[i].desc || lbl_80677E18[i].desc->attr == 0xff) break;
-        if (lbl_80677E18[i].desc->attr == 9) {
+        if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr == 0xff) break;
+        if (g_dlistVtxAttrs[i].desc->attr == 9) {
             unsigned int index;
             float *src;
-            if (lbl_80677E18[i].desc->type == 3)
-                index = *(unsigned short *)(p + lbl_80677E18[i].offset);
+            if (g_dlistVtxAttrs[i].desc->type == 3)
+                index = *(unsigned short *)(p + g_dlistVtxAttrs[i].offset);
             else
-                index = *(unsigned char *)(p + lbl_80677E18[i].offset);
-            src = lbl_80677E18[i].desc->array;
-            src += index * (lbl_80677E18[i].desc->stride / 4);
+                index = *(unsigned char *)(p + g_dlistVtxAttrs[i].offset);
+            src = g_dlistVtxAttrs[i].desc->array;
+            src += index * (g_dlistVtxAttrs[i].desc->stride / 4);
             out->x = src[0];
             out->y = src[1];
             out->z = src[2];
@@ -48,8 +48,8 @@ int fn_80184928(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
     end = start + pobj->n_display * 32;
     count = 0;
     offset = 0;
-    fn_801866DC(pobj->verts);
-    if (!lbl_806D1678) return 0;
+    DList_SetupVtxLayout(pobj->verts);
+    if (!g_dlistVtxSize) return 0;
     while (p < end) {
         size = DListCmdSize(p);
         if (size) { p += size; continue; }
@@ -57,7 +57,7 @@ int fn_80184928(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
         n = *(unsigned short *)(p + 1);
         p += 3;
         if (primitive != 0x80 && primitive != 0x98) {
-            p += lbl_806D1678 * n;
+            p += g_dlistVtxSize * n;
             continue;
         }
         half = 0;
@@ -90,7 +90,7 @@ int fn_80184928(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
                         if (count >= 6) return 1;
                     }
                 }
-                p += lbl_806D1678;
+                p += g_dlistVtxSize;
                 ++dst;
             }
         } else {
@@ -108,7 +108,7 @@ int fn_80184928(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
                     ++quad;
                     if (count >= 6) return 1;
                 }
-                p += lbl_806D1678;
+                p += g_dlistVtxSize;
             }
         }
     }

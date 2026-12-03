@@ -244,7 +244,7 @@ Every TU between the first and last user of a shared private object was one TU. 
 - TUs: `game/debugdraw/DebugDraw_ScreenFill.c` (Matching), `game/debugdraw/DebugDraw_Quad.c` (Matching), `game/debugdraw/DebugDraw_Line.c` (Matching), `game/debugdraw/DebugDraw_Point.c` (Matching), `game/curveutil/Curve_QuadBezier.c` (Matching), `game/curveutil/Curve_SinArcPoint.c` (Matching), `game/mobjclass/fn_8018201C.c` (Matching), `game/mobjclass/fn_80182138.c` (Matching), `game/mobjclass/fn_8018219C.c` (Matching), `game/mobjclass/fn_80182204.cpp` (Matching), `game/mobjclass/MObjDefaultClass_Restore.c` (Matching), `game/mobjclass/MObjDefaultClass_Override.c` (Matching), `game/mobjclass/fn_80182644.c` (Matching), `game/mobjclass/MObjBuffer.cpp` (Matching) ...
 - evidence: 8 shared objects {".sdata2": 5, ".rodata": 3}, e.g. `lbl_80376F60`, `lbl_80376F9C`, `lbl_80376FB0`, `lbl_806D9264`, `lbl_806D9268`, `lbl_806D927C`
 - not yet matching: 1: fn_80184928 [other] 98.66%; touching the shared data: 1
-  - smallest merge for `fn_80184928 [other] 98.66%`: 12 TUs `game/dlistutil/fn_80182ED0.c` .. `game/dlistutil/fn_80185FE8.c` (11 Matching)
+  - smallest merge for `fn_80184928 [other] 98.66%`: 12 TUs `game/dlistutil/DList_SetSequentialIndices.c` .. `game/dlistutil/DList_GetWorldQuad.c` (11 Matching)
 
 ### M29. 2 TUs 80232924..802379E8 (score 22.5)
 - **note: 1 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/FlowCardCheck_nm1.cpp**

@@ -21,11 +21,11 @@ typedef struct DListPObj {
     unsigned char *display;
 } DListPObj;
 
-extern DListAttrEntry lbl_80677E18[22];
-extern unsigned int lbl_806D1678;
+extern DListAttrEntry g_dlistVtxAttrs[22];
+extern unsigned int g_dlistVtxSize;
 extern const char lbl_80376F9C[], lbl_80376FB0[];
 extern const char lbl_806D9280[7], lbl_806D9288[5];
-extern void fn_801866DC(DListVtxDesc *);
+extern void DList_SetupVtxLayout(DListVtxDesc *);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void __assert(const char *, int, const char *);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
@@ -34,14 +34,14 @@ extern void PSMTXMultVec(float (*)[4], DListVec *, DListVec *);
 static inline void ReadPosition(unsigned char *p, DListVec *out) {
     int i;
     for (i = 0; i < 22; ++i) {
-        if (!lbl_80677E18[i].desc || lbl_80677E18[i].desc->attr == 255) break;
-        if (lbl_80677E18[i].desc->attr == 9) {
+        if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr == 255) break;
+        if (g_dlistVtxAttrs[i].desc->attr == 9) {
             DListVtxDesc *desc;
             unsigned int index;
             float *v;
-            if (lbl_80677E18[i].desc->type == 3) index = GXDATA_U16(p + lbl_80677E18[i].offset);
-            else index = *(unsigned char *)(p + lbl_80677E18[i].offset);
-            desc = lbl_80677E18[i].desc;
+            if (g_dlistVtxAttrs[i].desc->type == 3) index = GXDATA_U16(p + g_dlistVtxAttrs[i].offset);
+            else index = *(unsigned char *)(p + g_dlistVtxAttrs[i].offset);
+            desc = g_dlistVtxAttrs[i].desc;
             v = desc->array + index * (desc->stride / 4);
             out->x = GXDATA_F32(v); out->y = GXDATA_F32(v + 1); out->z = GXDATA_F32(v + 2);
             break;

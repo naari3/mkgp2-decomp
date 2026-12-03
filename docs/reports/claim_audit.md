@@ -41,7 +41,7 @@ None.
 | #2210 | game/Scene_80164614.cpp | 0.2 | 2026-11-07 cfd6875 | 0.2 | 98.63 | 1 / 1 |
 | #2211 | game/mapobject/fn_8017DF00.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 99.85 | 1 / 1 |
 | #2212 | game/sprite/fn_801AC208.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 98.18 | 1 / 1 |
-| #2215 | game/dlistutil/fn_80185630.c | 0.2 | 2026-11-07 0824c11 | 0.2 | 98.95 | 1 / 1 |
+| #2215 | game/dlistutil/DList_GetWorldFaces.c | 0.2 | 2026-11-07 0824c11 | 0.2 | 98.95 | 1 / 1 |
 | #2217 | game/Object_DriveAnimAndSkin.cpp | 0.2 | 2026-11-07 725169c | 0.2 | 99.44 | 1 / 1 |
 | #2222 | game/Scene_801661FC.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 98.71 | 1 / 1 |
 | #2223 | game/RacePerFrame.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 96.03 | 1 / 1 |
@@ -237,7 +237,7 @@ None.
 | #2219 | game/fn_801E4AF4.cpp | 0.2 | 2026-11-07 e239e5e | 0.1 | 98.96 | 1 / 1 |
 | #2220 | game/AI_UpdatePerFrameState.cpp | 0.2 | 2026-11-07 fedcc0f | 0.1 | 97.43 | 1 / 1 |
 | #2221 | game/TransitionEffect.cpp | 0.2 | 2026-11-07 2e3e0ba | 0.1 | 99.87 | 2 / 17 |
-| #2218 | game/dlistutil/fn_80184F24.c | 0.2 | 2026-11-07 96bd5d8 | 0.1 | 100.00 | 0 / 1 |
+| #2218 | game/dlistutil/DList_GetWorldQuads.c | 0.2 | 2026-11-07 96bd5d8 | 0.1 | 100.00 | 0 / 1 |
 | #2225 | sysdolphin/baselib/texp_nm1.c | 0.2 | 2026-11-07 b3c110d | 0.1 | 97.94 | 2 / 2 |
 | #2265 | game/anon_8021F088_nm_80220A54.cpp | 0.2 | 2026-11-07 2bca5fd | 0.1 | 100.00 | 0 / 1 |
 | #2226 | game/clsound/fn_80190D24.c | 0.2 | 2026-11-07 eacb220 | 0.1 | 99.77 | 1 / 1 |

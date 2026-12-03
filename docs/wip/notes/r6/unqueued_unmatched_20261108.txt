@@ -4,7 +4,7 @@
 99.75 0x801f43f8 fn_801F43F8 game/NamCamFlow 1044
 99.53 0x8019397c ClSound_InitSoundSystem game/clsound/ClSound_InitSoundSystem 1932
 99.36 0x801ecb88 PhysicsState_KartCollisionCheck game/PhysicsState_KartCollisionCheck 1376
-98.95 0x80185630 fn_80185630 game/dlistutil/fn_80185630 2488
+98.95 0x80185630 DList_GetWorldFaces game/dlistutil/fn_80185630 2488
 98.91 0x8018f8a8 __ct__9MorphNodeFP8HSD_JObjP8HSD_JObj game/objview/fn_8018F8A8 844
 98.89 0x8018e6fc Update__16clRBShootingStarFv game/objview/fn_8018E6FC 1568
 98.85 0x801e93ac AI_CalcVSTargetSpeed game/AI_CalcVSTargetSpeed 488

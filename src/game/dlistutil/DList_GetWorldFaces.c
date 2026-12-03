@@ -8,7 +8,7 @@ static inline float (*FaceMatrix(HSD_JObj *jobj))[4] {
 }
 
 /* Extract world-space faces, reversing winding and alternating strip parity. */
-int fn_80185630(HSD_JObj *jobj, DListPObj *pobj, DListFace *faces, int capacity) {
+int DList_GetWorldFaces(HSD_JObj *jobj, DListPObj *pobj, DListFace *faces, int capacity) {
     unsigned int size;
     DListVec v[4];
     DListFace *face;
@@ -28,8 +28,8 @@ int fn_80185630(HSD_JObj *jobj, DListPObj *pobj, DListFace *faces, int capacity)
     p = display;
     end = display + pobj->n_display * 32;
     count = 0;
-    fn_801866DC(pobj->verts);
-    if (lbl_806D1678 == 0) return 0;
+    DList_SetupVtxLayout(pobj->verts);
+    if (g_dlistVtxSize == 0) return 0;
     while (p < end) {
         size = CmdSize(p);
         if (size) { p += size; continue; }
@@ -42,7 +42,7 @@ int fn_80185630(HSD_JObj *jobj, DListPObj *pobj, DListFace *faces, int capacity)
         case 0x80: needed = 4; break;
         default: needed = 0; break;
         }
-        if (n < needed || needed == 0) { p += lbl_806D1678 * n; continue; }
+        if (n < needed || needed == 0) { p += g_dlistVtxSize * n; continue; }
         collected = 0;
         parity = 0;
         for (i = 0; i < n; ++i) {
@@ -87,7 +87,7 @@ int fn_80185630(HSD_JObj *jobj, DListPObj *pobj, DListFace *faces, int capacity)
                 ++count;
                 if (count >= capacity) return count;
             }
-            p += lbl_806D1678;
+            p += g_dlistVtxSize;
         }
     }
     return count;

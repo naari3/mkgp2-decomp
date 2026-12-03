@@ -6459,27 +6459,27 @@ game/mobjclass/fn_80182B50.cpp:
 	extabindex  start:0x80026C00 end:0x80026C18
 	.text       start:0x80182B50 end:0x80182ED0
 
-game/dlistutil/fn_80182ED0.c:
+game/dlistutil/DList_SetSequentialIndices.c:
 	extab       start:0x80011BB0 end:0x80011BB8
 	extabindex  start:0x80026C18 end:0x80026C24
 	.text       start:0x80182ED0 end:0x801831F8
 
-game/dlistutil/fn_801831F8.c:
+game/dlistutil/DList_SetIndices.c:
 	extab       start:0x80011BB8 end:0x80011BC0
 	extabindex  start:0x80026C24 end:0x80026C30
 	.text       start:0x801831F8 end:0x80183538
 
-game/dlistutil/fn_80183538.c:
+game/dlistutil/DList_GetIndices.c:
 	extab       start:0x80011BC0 end:0x80011BC8
 	extabindex  start:0x80026C30 end:0x80026C3C
 	.text       start:0x80183538 end:0x8018387C
 
-game/dlistutil/fn_8018387C.c:
+game/dlistutil/DList_CountVertices.c:
 	extab       start:0x80011BC8 end:0x80011BD0
 	extabindex  start:0x80026C3C end:0x80026C48
 	.text       start:0x8018387C end:0x80183A5C
 
-game/dlistutil/fn_80183A5C.c:
+game/dlistutil/DList_CountFaces.c:
 	extab       start:0x80011BD0 end:0x80011BD8
 	extabindex  start:0x80026C48 end:0x80026C54
 	.text       start:0x80183A5C end:0x80183CC4
@@ -6504,22 +6504,22 @@ game/dlistutil/fn_80184928.c:
 	extabindex  start:0x80026C78 end:0x80026C84
 	.text       start:0x80184928 end:0x80184F24
 
-game/dlistutil/fn_80184F24.c:
+game/dlistutil/DList_GetWorldQuads.c:
 	extab       start:0x80011BF8 end:0x80011C00
 	extabindex  start:0x80026C84 end:0x80026C90
 	.text       start:0x80184F24 end:0x80185630
 
-game/dlistutil/fn_80185630.c:
+game/dlistutil/DList_GetWorldFaces.c:
 	extab       start:0x80011C00 end:0x80011C08
 	extabindex  start:0x80026C90 end:0x80026C9C
 	.text       start:0x80185630 end:0x80185FE8
 
-game/dlistutil/fn_80185FE8.c:
+game/dlistutil/DList_GetWorldQuad.c:
 	extab       start:0x80011C08 end:0x80011C10
 	extabindex  start:0x80026C9C end:0x80026CA8
 	.text       start:0x80185FE8 end:0x801866DC
 
-game/dlistutil/fn_801866DC.c:
+game/dlistutil/DList_SetupVtxLayout.c:
 	extab       start:0x80011C10 end:0x80011C18
 	extabindex  start:0x80026CA8 end:0x80026CB4
 	.text       start:0x801866DC end:0x801868EC
@@ -7929,7 +7929,7 @@ game/PathFollower_Update.cpp:
 	extabindex  start:0x80028340 end:0x8002834C
 	.text       start:0x801DBAA8 end:0x801DC29C
 
-game/fn_801DC29C.cpp:
+game/PathFollower_dtor.cpp:
 	extab       start:0x80015844 end:0x8001586C
 	extabindex  start:0x8002834C end:0x80028358
 	.text       start:0x801DC29C end:0x801DC320

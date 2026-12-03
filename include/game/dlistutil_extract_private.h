@@ -45,14 +45,14 @@ typedef struct DListQuadInfo {
     float value2;
 } DListQuadInfo;
 
-extern DListVtxEntry lbl_80677E18[22];
-extern unsigned int lbl_806D1678;
+extern DListVtxEntry g_dlistVtxAttrs[22];
+extern unsigned int g_dlistVtxSize;
 extern const char lbl_80376F9C[];
 extern const char lbl_80376FB0[];
 extern const char lbl_806D9280[7];
 extern const char lbl_806D9288[5];
 extern const float lbl_806D927C;
-extern void fn_801866DC(DListVtxDesc *);
+extern void DList_SetupVtxLayout(DListVtxDesc *);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void __assert(const char *, int, const char *);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
@@ -79,15 +79,15 @@ static inline unsigned int DListCmdSize(unsigned char *p) {
 static inline unsigned char DListGetPosition(unsigned char *p, Vec *out) {
     int i;
     for (i = 0; i < 22; ++i) {
-        if (!lbl_80677E18[i].desc || lbl_80677E18[i].desc->attr == 0xff) break;
-        if (lbl_80677E18[i].desc->attr == 9) {
+        if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr == 0xff) break;
+        if (g_dlistVtxAttrs[i].desc->attr == 9) {
             unsigned int index;
             float *src;
-            if (lbl_80677E18[i].desc->type == 3)
-                index = GXDATA_U16(p + lbl_80677E18[i].offset);
+            if (g_dlistVtxAttrs[i].desc->type == 3)
+                index = GXDATA_U16(p + g_dlistVtxAttrs[i].offset);
             else
-                index = *(unsigned char *)(p + lbl_80677E18[i].offset);
-            src = lbl_80677E18[i].desc->array + index * (lbl_80677E18[i].desc->stride / 4);
+                index = *(unsigned char *)(p + g_dlistVtxAttrs[i].offset);
+            src = g_dlistVtxAttrs[i].desc->array + index * (g_dlistVtxAttrs[i].desc->stride / 4);
             out->x = GXDATA_F32(src);
             out->y = GXDATA_F32(src + 1);
             out->z = GXDATA_F32(src + 2);

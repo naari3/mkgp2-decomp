@@ -13,9 +13,9 @@ void *FUN_8003b120(unsigned long);
 int sprintf(char *, const char *, ...);
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 GrowDObj *HSD_JObjGetDObj(HSD_JObj *);
-int fn_80184F24(HSD_JObj *, void *, DListQuadInfo *, int);
-int fn_80183A5C(void *);
-int fn_80185630(HSD_JObj *, void *, void *, int);
+int DList_GetWorldQuads(HSD_JObj *, void *, DListQuadInfo *, int);
+int DList_CountFaces(void *);
+int DList_GetWorldFaces(HSD_JObj *, void *, void *, int);
 void __assert(const char *, int, const char *);
 }
 
@@ -190,14 +190,14 @@ clKPTrap::clKPTrap() {
             e->jobj=ResolveJointByName(model,name);
             if (!e->jobj || !a || !b) continue;
             DListQuadInfo face;
-            if (fn_80184F24(b,GetJointPObj(b),&face,1)) {
+            if (DList_GetWorldQuads(b,GetJointPObj(b),&face,1)) {
                 e->trigger=new GrowAnim(&face,1);
             }
             void *pobj=GetJointPObj(a);
-            e->faceCount=fn_80183A5C(pobj);
+            e->faceCount=DList_CountFaces(pobj);
             if (e->faceCount) {
                 e->faces=(GrowFace *)FUN_8003b120(e->faceCount*0x34);
-                int n=fn_80185630(a,pobj,e->faces,e->faceCount);
+                int n=DList_GetWorldFaces(a,pobj,e->faces,e->faceCount);
                 if (n<e->faceCount) e->faceCount=n;
             }
             /* The target copies the joint position into a stack Vec3 member by
