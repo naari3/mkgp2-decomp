@@ -3,10 +3,7 @@
  * still image into one of four output layouts.
  */
 
-typedef struct THPDecHandle {
-    void *data;
-    void *info;
-} THPDecHandle;
+#include "thp/THPDecHandle.h"
 
 extern const char lbl_802EB4E0[]; /* string pool */
 extern const char lbl_806D26B8[8]; /* "[%02X]\n" */

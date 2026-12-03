@@ -79,10 +79,7 @@ typedef struct _THPFileInfo {
     /* 0x7C4 */ u32 oldGQR7;
 } THPFileInfo;
 
-typedef struct THPDecHandle {
-    void* data;
-    struct _THPFileInfo* info;
-} THPDecHandle;
+#include "thp/THPDecHandle.h"
 
 typedef struct THPDecDesc {
     u32 x0;
