@@ -2,6 +2,7 @@
 #define GAME_TYPES_CLMAPEFFECTPC_H
 
 #include "game/types/HSD_JObj.h"
+struct clNormal3D;
 #include "game/types/PartsCtx.h"
 #include "game/types/PartsList.h"
 #include "game/types/clMapEffect.h"
@@ -15,7 +16,7 @@ struct clMapEffectPC : clMapEffect {
     virtual void Update();
     virtual void Draw(int mask);
 
-    clMapEffectPC(HSD_JObj *root, int arg);
+    clMapEffectPC(clNormal3D *root, int arg);
 };
 
 #endif /* GAME_TYPES_CLMAPEFFECTPC_H */

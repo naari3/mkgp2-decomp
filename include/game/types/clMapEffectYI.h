@@ -2,6 +2,7 @@
 #define GAME_TYPES_CLMAPEFFECTYI_H
 
 #include "game/types/HSD_JObj.h"
+struct clNormal3D;
 #include "game/types/PartsList.h"
 #include "game/types/YIState.h"
 #include "game/types/clMapEffect.h"
@@ -14,7 +15,7 @@ struct clMapEffectYI : clMapEffect {
     virtual void Update();
     virtual void Draw(int mask);
 
-    clMapEffectYI(HSD_JObj *root, int arg);
+    clMapEffectYI(clNormal3D *root, int arg);
 };
 
 #endif /* GAME_TYPES_CLMAPEFFECTYI_H */

@@ -2,6 +2,7 @@
 #define GAME_TYPES_CLMAPEFFECTKP_H
 
 #include "game/types/HSD_JObj.h"
+struct clNormal3D;
 #include "game/types/PartsList.h"
 #include "game/types/ZoneVolume.h"
 #include "game/types/clMapEffect.h"
@@ -23,7 +24,7 @@ struct clMapEffectKP : clMapEffect {
     virtual void Update();
     virtual void Draw(int mask);
 
-    clMapEffectKP(HSD_JObj *root, int arg);
+    clMapEffectKP(clNormal3D *root, int arg);
 };
 
 #endif /* GAME_TYPES_CLMAPEFFECTKP_H */
