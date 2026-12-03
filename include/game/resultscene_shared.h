@@ -487,17 +487,8 @@ struct clCSPartsGetTitle : clCTaskInterface {
 
 
 
-struct InputPlayer {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual float Stick();
-    virtual void v1C();
-    virtual unsigned char Held(int mask);
-    virtual void v24();
-    virtual unsigned int Pressed(int mask);
-};
+#include "game/types/clInputInterface.h"
+typedef clInputInterface InputPlayer;
 
 struct ResultPartE608Sprite {
     char pad[0x20];
