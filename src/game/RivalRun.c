@@ -35,12 +35,7 @@ C_REGION_END
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/types/clCamera.h"
-/* scene camera object (self->scene) */
-struct RRScene {
-    virtual void v08();
-    virtual unsigned char BeginDraw(); /* vtable +0x0C */
-    virtual void EndDraw();            /* vtable +0x10 */
-};
+#include "game/types/clShadow.h"
 
 /* The mini-game classes (RTTI names "clCGameRB", "clCGame", "clJobRunner"). */
 #include "game/types/clJobRunner.h"
@@ -1633,7 +1628,7 @@ static inline void RRLightUnref(HsdRefObj *obj)
     if (obj && RRLightRefDec(obj))
         RRLightDelete(obj);
 }
-static inline void RRCameraRelease(RRVirtual *camera)
+static inline void RRCameraRelease(clShadow *camera)
 {
     if (camera)
         delete camera;
@@ -1661,14 +1656,14 @@ clCGameRB::~clCGameRB()
         SetActiveCamera(0, 0);
         g_objCollChecker = 0;
         CollisionMgr_dtor(collision, 1);
-        delete (RRVirtual *)scene;
+        delete scene;
         delete lakitu;
         delete goalCamera;
         SetPlayerCarObject(0);
         delete (RRCarVirtual *)car;
         RRDestroyRival((RRRival *)rival);
         g_raceCamera = 0;
-        RRCameraRelease((RRVirtual *)shadow);
+        RRCameraRelease(shadow);
         if (lights)
             RRLightUnref(lights);
         CourseEnvironment_Dtor(environment, 1);
@@ -1753,7 +1748,6 @@ void operator delete(void *p);
 
 typedef struct RIVec { float x, y, z; } RIVec;
 #include "game/types/CourseEnvironment.h"
-#include "game/types/clShadow.h"
 #include "game/types/CarObject.h"
 static inline int RIGetCC() { return (int)g_ccClass; }
 static inline int RIGetChara() { return (int)g_characterId; }
