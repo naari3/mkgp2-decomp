@@ -27,12 +27,12 @@ public:
 };
 
 extern "C" {
-float lbl_804EE8F0[3][10][2] = {
+float g_recDigitOffsets[3][10][2] = {
     { { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f } },
     { { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f } },
     { { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 4.0f }, { 0.0f, 4.0f }, { 0.0f, 4.0f } }
 };
-DigitPosition lbl_804EE9E0[2][10] = {
+DigitPosition g_recDigitPanelPositions[2][10] = {
     {
         { 32.0f, 116.0f },
         { 32.0f, 163.0f },
@@ -152,7 +152,7 @@ void DigitPanel::Update() {
             else resource=0xB5D;
         }
         float value=tweens[i].Value();
-        SpriteHandle_SetPos(sprites[i],position.x+lbl_804EE8F0[style][i][0]-value,position.y+lbl_804EE8F0[style][i][1]);
+        SpriteHandle_SetPos(sprites[i],position.x+g_recDigitOffsets[style][i][0]-value,position.y+g_recDigitOffsets[style][i][1]);
         SpriteHandle_SetScale(sprites[i],size,size);
         SpriteLayer_SetResource(sprites[i],resource);
         SpriteHandle_SetActiveFlag(sprites[i],1);
@@ -193,10 +193,10 @@ clRecDisp::clRecDisp(int mode_, int layer_) : layer(layer_),state(-1),mode(mode_
     int variant=0;
     if(g_gameMode==1) variant++;
     main.Reset(new DigitPanel(layer));
-    SetDigitPanelPosition(main.p,lbl_804EE9E0[variant][0]);
+    SetDigitPanelPosition(main.p,g_recDigitPanelPositions[variant][0]);
     main.p->variant=1;
     others[0].Reset(new DigitPanel(layer));
-    SetDigitPanelPosition(others[0].p,lbl_804EE9E0[variant][1]);
+    SetDigitPanelPosition(others[0].p,g_recDigitPanelPositions[variant][1]);
     slide.p->Set(220.0f,0.0f,7);
 }
 #pragma pop
@@ -235,7 +235,7 @@ void clRecDisp::SetLapTime(int lap,float input) {
             others[lap].Reset(new DigitPanel(layer));
             int variant=0;
             if(g_gameMode==1) variant++;
-            CopyPosition(others[lap].p, lbl_804EE9E0[variant][lap+1]);
+            CopyPosition(others[lap].p, g_recDigitPanelPositions[variant][lap+1]);
         }
     }
 }

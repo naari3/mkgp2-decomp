@@ -1,25 +1,25 @@
 #include "game/types/RivalPatternEntry.h"
 
-extern RivalPatternEntry lbl_804E21C4[];
+extern RivalPatternEntry g_rivalPatterns[];
 extern const float FLOAT_defaultBonus;
 
 float RivalPattern_GetMagnitude(int idx) {
     if (idx < 0) {
         return FLOAT_defaultBonus;
     }
-    return lbl_804E21C4[idx].magnitude;
+    return g_rivalPatterns[idx].magnitude;
 }
 
 int RivalPattern_GetAvoidTimer(int idx) {
     if (idx < 0) {
         return 0;
     }
-    return lbl_804E21C4[idx].avoidTimer;
+    return g_rivalPatterns[idx].avoidTimer;
 }
 
 int RivalPattern_GetAvoidMode(int idx) {
     if (idx < 0) {
         return -1;
     }
-    return lbl_804E21C4[idx].avoidMode;
+    return g_rivalPatterns[idx].avoidMode;
 }

@@ -6,7 +6,7 @@ extern int g_ccClass;
 extern int g_roundIndex;
 
 extern int RivalAvoidance_CalcPattern_data_806CFEF4;
-extern RivalPatternEntry lbl_804E21C4[];
+extern RivalPatternEntry g_rivalPatterns[];
 
 static inline unsigned char KartCond_MatchesRace(KartCond c) {
     if (c.mode != -1 && c.mode != g_gameMode) {
@@ -42,10 +42,10 @@ int RivalAvoidance_CalcPattern(int kart, int rank, float distance) {
         return -1;
     }
     for (i = 0; i < RivalAvoidance_CalcPattern_data_806CFEF4; i++) {
-        if (KartCond_MatchesRace(lbl_804E21C4[i].cond)) {
-            if ((lbl_804E21C4[i].kart == -1 || kart == lbl_804E21C4[i].kart) &&
-                distance < lbl_804E21C4[i].maxDistance &&
-                (lbl_804E21C4[i].group == -1 || group == lbl_804E21C4[i].group)) {
+        if (KartCond_MatchesRace(g_rivalPatterns[i].cond)) {
+            if ((g_rivalPatterns[i].kart == -1 || kart == g_rivalPatterns[i].kart) &&
+                distance < g_rivalPatterns[i].maxDistance &&
+                (g_rivalPatterns[i].group == -1 || group == g_rivalPatterns[i].group)) {
                 return i;
             }
         }

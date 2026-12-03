@@ -26,16 +26,16 @@ struct TDrawEntry {
 extern "C" {
 extern TDrawSlot g_transparentDrawSlots[0x20];
 extern unsigned int DMAChannelManager_Init_data_806CEF20;
-extern unsigned char lbl_806D10F0;
+extern unsigned char g_transparentDrawActive;
 extern unsigned int g_sceneDrawListNextId;
-extern unsigned int lbl_806D10F8;
+extern unsigned int g_transparentDrawHead;
 }
 
 
 extern "C" void DMAChannelManager_Init(void) {
     int i;
 
-    if (lbl_806D10F0 == 1) {
+    if (g_transparentDrawActive == 1) {
         return;
     }
     for (i = 0; i < 0x20; i++) {
@@ -47,7 +47,7 @@ extern "C" void DMAChannelManager_Init(void) {
     }
     DMAChannelManager_Init_data_806CEF20 = 8;
     g_sceneDrawListNextId = 0;
-    lbl_806D10F8 = 0;
-    lbl_806D10F0 = 1;
+    g_transparentDrawHead = 0;
+    g_transparentDrawActive = 1;
 }
 

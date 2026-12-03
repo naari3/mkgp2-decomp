@@ -8641,6 +8641,7 @@
     "@88": "@eti_800263B4"
   },
   "src/game/clKPTrap.cpp": {
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@189": "@etb_8001075C",
     "@190": "@eti_800263F0",
     "@247": "@etb_80010764",
