@@ -1881,6 +1881,16 @@ piece of the port's C++ ABI bridge) and from typed members.
     (ambackup_nm2): `info = g_amBackupInfo; info += chan;` without the
     `opt_common_subs off` pragma. Lesson: before a cast or a pragma, try
     dropping a pointer local, or giving it its real type.
+  - CardSaveData_Parser ReadCardName inline removed (12-03): the name
+    loop is in the body as the note said, and the pointer gets r29 when
+    `u16 *cardName;` is declared before `nameIndex` (anywhere among the
+    first eight declarations); declared after it, it gets r23.
+    Declaration order decides, so sweep it before reaching for an inline
+    that takes the counter by address. The same sweep does not solve
+    EffectItemChainIndicator_Tick: the loop in the body is 2 bytes off
+    (`mr r31, r28` before `addi r30, r1, 0x9c`), a `right` local in the
+    body is 143 lines off, and an inline with its own or a by-value
+    index is 22.
   - Tried without a match (12-03), all kept as they are:
     - dlistutil fn_80184928 ShiftWindow: every spelling of
       `head->x = head[1].x` (inline or in the body, any definition of

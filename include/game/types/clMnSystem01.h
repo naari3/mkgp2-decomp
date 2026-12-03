@@ -3,15 +3,7 @@
 
 /* Private class family view: explicit tail padding preserves the MWCC base
  * layout when a host compiler reuses non-POD base tail padding. */
-struct clSceneInterface {
-    virtual ~clSceneInterface() {}
-    virtual void Destroy();
-    virtual void Update();
-    virtual void Draw();
-    bool done;
-    unsigned char align[3];
-    clSceneInterface() : done(false) {}
-};
+#include "game/types/clSceneInterface.h"
 struct clEzTopInterface : clSceneInterface {
     virtual void Destroy();
     int cup, longRound, variant, reverse;

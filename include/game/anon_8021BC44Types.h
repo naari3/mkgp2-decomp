@@ -50,26 +50,7 @@ struct ResCtrl {
 };
 
 /* 0x30-byte animated sprite (dtor Sprite_Destroy). */
-struct Sprite {
-    int x0;
-    int layer;
-    int x8;
-    float x;
-    float y;
-    float sx;
-    float sy;
-    char pad1C[4];
-    float alpha;
-    char pad24[0x30 - 0x24];
-    Sprite(int res, int a, int b);
-    Sprite(int res, int a, float x0, float x1, float y0, float y1, float z0, float z1);
-    ~Sprite();
-    void SetAnimParam(int key, short value);
-    void SetPos(float px, float py) {
-        x = px;
-        y = py;
-    }
-};
+#include "game/types/Sprite.h"
 
 template <class T> struct Own {
     T *p;
@@ -639,10 +620,10 @@ struct FadeObj {
                     sprite->alpha = tracks[0].value;
                 }
                 if (tracks[1].active == 1) {
-                    sprite->sx = tracks[1].value;
+                    sprite->scaleX = tracks[1].value;
                 }
                 if (tracks[2].active == 1) {
-                    sprite->sy = tracks[2].value;
+                    sprite->scaleY = tracks[2].value;
                 }
                 if (tracks[3].active == 1) {
                     sprite->x = tracks[3].value;

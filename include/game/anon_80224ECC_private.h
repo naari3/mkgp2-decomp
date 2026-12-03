@@ -39,11 +39,7 @@ void operator delete(void *p) throw();
 
 #include "game/types/InputState.h"
 
-struct Sprite {
-    char pad00[0x20];
-    float alpha;
-    ~Sprite();
-};
+#include "game/types/Sprite.h"
 
 #include "game/types/SceneObj.h"
 

@@ -7,11 +7,7 @@
 #include "game/os_time.h"
 
 
-struct Sprite {
-    char pad[0x30];
-    Sprite(int anim, int loop, int arg);
-    Sprite(int anim, int loop, float x, float y, float sx, float sy, float a, float b);
-};
+#include "game/types/Sprite.h"
 
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;

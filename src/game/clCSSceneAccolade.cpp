@@ -726,15 +726,7 @@ static const GtVec sPumpPairRot = {0.0f, 39.5f, 1.0f};
 #pragma force_active reset
 /* Private mirror of clSceneInterface; explicit tail padding preserves MWCC layout
  * under the port ABI too. Its virtual methods follow the canonical interface. */
-struct clSceneInterface {
-    virtual ~clSceneInterface() {}
-    virtual void Destroy();
-    virtual void Update();
-    virtual void Draw();
-    unsigned char done;
-    unsigned char align[3];
-    clSceneInterface() : done(false) {}
-};
+#include "game/types/clSceneInterface.h"
 
 /* The title scene is another controller obtained through the scene interface.
  * This cast also places its RTTI names before the prize text pool. */

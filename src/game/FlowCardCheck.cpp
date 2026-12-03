@@ -661,9 +661,9 @@ int clFlowCCItem::Update() {
     if (IsIdle() == 1) {
         if (first == 0) {
             first = 1;
-            (*grp[4])->prio = 6;
-            (*grp[5])->prio = 6;
-            (*grp[6])->prio = 6;
+            (*grp[4])->layer = 6;
+            (*grp[5])->layer = 6;
+            (*grp[6])->layer = 6;
             ResCtrl rc;
             for (int row = 0; row < 5; row++) {
                 for (int col = 0; col < 12; col++) {
