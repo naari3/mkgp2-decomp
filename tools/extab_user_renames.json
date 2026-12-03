@@ -1963,13 +1963,6 @@
     "@371": "lbl_8039B2F4"
   },
   "src/game/clFlowRound.c": {
-    "extab_clFlowRound_Draw": "@etb_800145E4",
-    "extabindex_clFlowRound_Draw": "@eti_80027E3C",
-    "extab_clFlowRound_Update": "@etb_800145EC",
-    "extabindex_clFlowRound_Update": "@eti_80027E48",
-    "__dt__11clFlowRoundFv": "clFlowRound_Dtor",
-    "Update__11clFlowRoundFv": "clFlowRound_Update",
-    "Draw__11clFlowRoundFv": "clFlowRound_Draw",
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",

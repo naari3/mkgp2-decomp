@@ -136,7 +136,6 @@ void Sprite_Destroy(void *, int);
 void ReleaseResource(int);
 void DestroyRumbleController(void);
 void SpriteSystem_ReleaseResources(void);
-void clFlowRound_Draw(clFlowRound *self);
 
 /* === .data 0x8049AE70..0x8049AFD0 === */
 struct RoundPos {
@@ -221,7 +220,7 @@ extern const float lbl_806D9D40;
  * (`lfs f31,C; ... lfs f0,C; fneg f31,f0`); natural code has no pragma and CSEs the load. */
 #pragma push
 #pragma opt_common_subs off
-int RoundTiles_SetState(::clFlowRound *self, int index, int state) {
+int RoundTiles_SetState(clFlowRound *self, int index, int state) {
     RoundSlot *slot = &self->slots[index];
     if (state == 1) { if (slot->state != 0) return 0; }
     else { if (slot->state == 0) return 0; }
@@ -238,7 +237,7 @@ int RoundTiles_SetState(::clFlowRound *self, int index, int state) {
         anim = s_roundAnim[slot->variant];
         float offset = lbl_806D9D38;
         if (index == 2 || index == 4) offset = -lbl_806D9D38;
-        if (!slot->spr) slot->spr = new ::Sprite(anim, 0, 0);
+        if (!slot->spr) slot->spr = new Sprite(anim, 0, 0);
         else Sprite_SetupAnim(slot->spr, anim, 0, 0);
         switch (slot->variant) {
         case 0:
@@ -269,7 +268,7 @@ int RoundTiles_SetState(::clFlowRound *self, int index, int state) {
         anim = s_roundAnim[15 + slot->variant];
         float offset = lbl_806D9D38;
         if (index == 2 || index == 4) offset = -lbl_806D9D38;
-        if (!slot->spr) slot->spr = new ::Sprite(anim, 0, 0);
+        if (!slot->spr) slot->spr = new Sprite(anim, 0, 0);
         else Sprite_SetupAnim(slot->spr, anim, 0, 0);
         switch (slot->variant) {
         case 0:
@@ -301,7 +300,7 @@ int RoundTiles_SetState(::clFlowRound *self, int index, int state) {
         anim = s_roundAnim[12 + slot->variant];
         float offset = lbl_806D9D38;
         if (index == 2 || index == 4) offset = -lbl_806D9D38;
-        if (!slot->spr) slot->spr = new ::Sprite(anim, 0, 0);
+        if (!slot->spr) slot->spr = new Sprite(anim, 0, 0);
         else Sprite_SetupAnim(slot->spr, anim, 0, 0);
         switch (slot->variant) {
         case 0:
@@ -332,7 +331,7 @@ int RoundTiles_SetState(::clFlowRound *self, int index, int state) {
         anim = s_roundAnim[9 + slot->variant];
         float offset = lbl_806D9D40;
         if (index == 2 || index == 4) offset = -lbl_806D9D40;
-        if (!slot->spr) slot->spr = new ::Sprite(anim, 0, 0);
+        if (!slot->spr) slot->spr = new Sprite(anim, 0, 0);
         else Sprite_SetupAnim(slot->spr, anim, 0, 0);
         switch (slot->variant) {
         case 0:
@@ -364,7 +363,7 @@ int RoundTiles_SetState(::clFlowRound *self, int index, int state) {
         anim = s_roundAnim[6 + slot->variant];
         float offset = lbl_806D9D40;
         if (index == 2 || index == 4) offset = -lbl_806D9D40;
-        if (!slot->spr) slot->spr = new ::Sprite(anim, 0, 0);
+        if (!slot->spr) slot->spr = new Sprite(anim, 0, 0);
         else Sprite_SetupAnim(slot->spr, anim, 0, 0);
         switch (slot->variant) {
         case 0:
@@ -395,7 +394,7 @@ int RoundTiles_SetState(::clFlowRound *self, int index, int state) {
         anim = s_roundAnim[3 + slot->variant];
         float offset = lbl_806D9D38;
         if (index == 2 || index == 4) offset = -lbl_806D9D38;
-        if (!slot->spr) slot->spr = new ::Sprite(anim, 0, 0);
+        if (!slot->spr) slot->spr = new Sprite(anim, 0, 0);
         else Sprite_SetupAnim(slot->spr, anim, 0, 0);
         switch (slot->variant) {
         case 0:
@@ -434,7 +433,9 @@ static inline void DrawSprite(void *spr) {
     }
 }
 
-void clFlowRound_Draw(clFlowRound *self) {
+}
+void clFlowRound::Draw() {
+    clFlowRound *self = this;
     short cup;
     int i;
 
@@ -493,9 +494,6 @@ void clFlowRound_Draw(clFlowRound *self) {
 }
 
 
-}
-/* clFlowRound_Update (0x801C9EAC). The __vt__9clCGameKP reaches it by rename; it works on
- * its own field view of the object. */
 
 extern "C" {
 void *Alloc(unsigned long size);
@@ -595,7 +593,8 @@ static inline void HideFlag(SprFlag *flag) {
     }
 }
 
-extern "C" int clFlowRound_Update(clFlowRound *self) {
+int clFlowRound::Update() {
+    clFlowRound *self = this;
     int prev;
     int next;
     int round;
@@ -642,7 +641,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
             self->alpha158 = t;
         }
         if (self->phaseTimer == 30) {
-            RoundTiles_SetState((::clFlowRound *)self, self->round, 4);
+            RoundTiles_SetState(self, self->round, 4);
             FlowTimer_Set(self->timeLeft);
             g_flowHintFade = 1;
             g_flowHintVariant = 0;
@@ -670,8 +669,8 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
             }
         }
         if (prev != self->round) {
-            RoundTiles_SetState((::clFlowRound *)self, prev, 2);
-            RoundTiles_SetState((::clFlowRound *)self, self->round, 4);
+            RoundTiles_SetState(self, prev, 2);
+            RoundTiles_SetState(self, self->round, 4);
             PlaceArrows(self);
             SetTitle(self, self->round);
             PlaySelectChangeSE();
@@ -730,9 +729,9 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
         if (next != -1) {
             for (int i = 0; i < 4; i++) {
                 if (i == self->round) {
-                    RoundTiles_SetState((::clFlowRound *)self, i, 5);
+                    RoundTiles_SetState(self, i, 5);
                 } else {
-                    RoundTiles_SetState((::clFlowRound *)self, i, 3);
+                    RoundTiles_SetState(self, i, 3);
                 }
             }
             Sprite_Destroy(self->spr28, 1);
@@ -772,7 +771,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
         if (self->phaseTimer == 45) {
             Sprite_SetupAnim(self->sprF0, 0xC7, 1, 0);
             Sprite_SetAnimParam(self->sprF0, 0x1AD4, 0x1AE4);
-            RoundTiles_SetState((::clFlowRound *)self, self->round, 6);
+            RoundTiles_SetState(self, self->round, 6);
             FlowCaption_Exit();
             if (self->spr88 != 0 && self->titleState == 1) {
                 self->titleState = 2;
@@ -861,7 +860,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
                     dy = ndy;
                 }
                 if (self->slots[j].spr == 0) {
-                    self->slots[j].spr = (Sprite *)new ::Sprite(anim, 0, 0);
+                    self->slots[j].spr = new Sprite(anim, 0, 0);
                 } else {
                     Sprite_SetupAnim(self->slots[j].spr, anim, 0, 0);
                 }
@@ -976,7 +975,7 @@ clFlowRound::clFlowRound() {
         } else {
             self->slots[i].variant = 2;
         }
-        RoundTiles_SetState((::clFlowRound *)self, i, 1);
+        RoundTiles_SetState(self, i, 1);
     }
     self->round = 0;
     self->nextScene = -1;
