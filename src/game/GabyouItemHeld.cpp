@@ -117,7 +117,7 @@ void ItemObject_TargetFirstHomingMatch(HeldItem *, HeldKart *);
 void ItemEffectBus_ClearMask(HeldEffectBus *, unsigned long long);
 void ItemEffectBus_OrMask(HeldEffectBus *, unsigned long long);
 int KartItem_QueryEffectStateFromIse(HeldKart *);
-int fn_801B13B0(HeldKart *, unsigned int, unsigned char);
+int RaceVoice_SetSpeaker(HeldKart *, unsigned int, unsigned char);
 void ItemHit_Dispatch(HeldItem *, HeldItem *, const Vec3 *, HeldKart *);
 
 static inline void Recover(HeldItem *item, int kind)
@@ -360,12 +360,12 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(HeldItem *item, HeldContext *context)
                 HeldKart *effectTarget = context->target;
                 if (item->type == 0x2E || item->type == 0x2F) {
                     if (KartItem_QueryEffectStateFromIse(effectTarget) == 2)
-                        fn_801B13B0(context->target, context->timer, 1);
+                        RaceVoice_SetSpeaker(context->target, context->timer, 1);
                     else if (KartItem_QueryEffectStateFromIse(context->target) == 4)
-                        fn_801B13B0(context->target, context->timer, 1);
+                        RaceVoice_SetSpeaker(context->target, context->timer, 1);
                     else if (KartItem_QueryEffectStateFromIse(context->target) == 3)
-                        fn_801B13B0(context->target, context->timer, 1);
-                    else fn_801B13B0(context->target, context->timer, 0);
+                        RaceVoice_SetSpeaker(context->target, context->timer, 1);
+                    else RaceVoice_SetSpeaker(context->target, context->timer, 0);
                 }
                 if (context->timer == 0) {
                     if (item->type == 0x2E || item->type == 0x2F) {

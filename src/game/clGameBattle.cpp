@@ -880,7 +880,7 @@ static inline void VfxSlotMgr_Update_ByValue(VsVec a, VsVec b) { VfxSlotMgr_Upda
 CommRingEntry *RingBuffer_GetEntryHead(void);
 void HudManager_ShowTimeUp(void *hud);
 void fn_8016C554(int flag);
-void fn_801B12A0(void);
+void VoiceSystem_StartGoalFanfare(void);
 void Tachometer_RenderDigits(void);
 void HitMessageOverlay_FrameUpdate(void);
 void HUD_SetCurrentLap(void *hud, int lap);
@@ -1375,7 +1375,7 @@ int clGameBattle::Update()
             g_sceneTransitionTimer = 0xB4;
             g_raceTimeRemaining = 0.0f;
             fn_8016C554(0);
-            fn_801B12A0();
+            VoiceSystem_StartGoalFanfare();
         }
     }
     if (g_isCommHost == 1) {

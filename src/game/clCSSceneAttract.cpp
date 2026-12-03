@@ -356,7 +356,7 @@ void clCSModel_SetScreenPos(void *p, float x, float y);
 void clCSModel_Exec(void *p);
 void PreviewModel_Queue(void *p, int layer);
 void ClStream_SetVolume(int h, int vol);
-VoiceClip *fn_801B3A50(int id);
+VoiceClip *VoiceClip_Get(int id);
 extern unsigned int g_pcbSyncReady;
 extern unsigned int lbl_806D80BC;
 extern unsigned int lbl_806D80CC;
@@ -3881,7 +3881,7 @@ void clCSPartsSales2::Update() {
                     ClStream_Stop(this->stream);
                     this->stream = -1;
                 }
-                this->stream = ClStream_PlayMono(fn_801B3A50(this->script[this->scriptIdx].arg)->path, 0, 0);
+                this->stream = ClStream_PlayMono(VoiceClip_Get(this->script[this->scriptIdx].arg)->path, 0, 0);
                 if (this->stream != -1) {
                     ClStream_SetVolume(this->stream, (((unsigned char *)g_backupData)[0x31] & 0x7F) * 2);
                 }

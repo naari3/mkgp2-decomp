@@ -44,7 +44,7 @@ clLiveTest::~clLiveTest() {
 
 int clLiveTest::Update() {
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-    VoiceClip *clip = fn_801B3A50(selection);
+    VoiceClip *clip = VoiceClip_Get(selection);
     float step = lbl_806D9860 * input->GetSteering();
     if (lbl_806D9864 < step && step < lbl_806D9868)
         step = lbl_806D986C;
@@ -71,7 +71,7 @@ int clLiveTest::Update() {
     }
     VoiceStream_Poll();
     if (input->IsPressed(0x2000))
-        fn_801B3980(fn_801B3A88(selection));
+        VoiceStream_Play(VoiceClip_WrapId(selection));
     if (input->IsPressed(0x400))
         fn_801B3A4C();
     return -2;
@@ -85,15 +85,15 @@ void clLiveTest::Draw() {
         else if (axis < lbl_806D9850)
             DrawText(context, 60, 90, 4, lbl_806D984C, "      + + + + + + + + + + +");
         VoiceClip *clip;
-        clip = fn_801B3A50(selection - 2);
+        clip = VoiceClip_Get(selection - 2);
         DrawText(context, 60, 110, 1, lbl_806D984C, "%16s [%f sec]", clip->path, clip->length);
-        clip = fn_801B3A50(selection - 1);
+        clip = VoiceClip_Get(selection - 1);
         DrawText(context, 60, 130, 1, lbl_806D984C, "%16s [%f sec]", clip->path, clip->length);
-        clip = fn_801B3A50(selection);
+        clip = VoiceClip_Get(selection);
         DrawText(context, 60, 150, 7, lbl_806D984C, "%16s [%f sec]", clip->path, clip->length);
-        clip = fn_801B3A50(selection + 1);
+        clip = VoiceClip_Get(selection + 1);
         DrawText(context, 60, 170, 1, lbl_806D984C, "%16s [%f sec]", clip->path, clip->length);
-        clip = fn_801B3A50(selection + 2);
+        clip = VoiceClip_Get(selection + 2);
         DrawText(context, 60, 190, 1, lbl_806D984C, "%16s [%f sec]", clip->path, clip->length);
         if (axis > lbl_806D9854)
             DrawText(context, 60, 210, 4, lbl_806D984C, "      +++++++++++++++++++++");

@@ -329,7 +329,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 #endif
 void HudManager_ShowTimeUp(void *hud);
 void fn_8016C554(int flag);
-void fn_801B12A0(void);
+void VoiceSystem_StartGoalFanfare(void);
 void Tachometer_RenderDigits(void);
 void HitMessageOverlay_FrameUpdate(void);
 void HUD_SetCurrentLap(void *hud, int lap);
@@ -978,7 +978,7 @@ int clGameSingle::Update()
                 HudManager_ShowTimeUp(this->hud);
                 g_sceneTransitionTimer = 0x3C;
                 fn_8016C554(0);
-                fn_801B12A0();
+                VoiceSystem_StartGoalFanfare();
                 g_nonFirstFinishFlag = 1;
             }
         }

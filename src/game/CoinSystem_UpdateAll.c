@@ -68,7 +68,7 @@ extern float KartMovement_GetVelocityMagnitude(CoinKart *kart);
 extern float LUT_Sin12Bit(float deg);
 extern float LUT_CosineDeg(float deg);
 extern CoinStats *RoundResult_GetInstance(void);
-extern void fn_801B377C(void);
+extern void VoiceSystem_CountCoinStreak(void);
 extern unsigned char SoundMgr_IsActive(int se);
 extern void SoundMgr_Stop(int se);
 extern void SoundMgr_PlaySE(int se);
@@ -208,7 +208,7 @@ void CoinSystem_UpdateAll(void)
                 }
                 c->count = c->owner->coins;
                 c->owner->coins++;
-                fn_801B377C();
+                VoiceSystem_CountCoinStreak();
                 if (lbl_806D1548 == 1) {
                     lbl_806D1548 = 0;
                     c->mode = 2;
