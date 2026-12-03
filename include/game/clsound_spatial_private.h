@@ -11,10 +11,8 @@ typedef struct ClSoundVoice {
     unsigned char category, delay, reserved1a[2];
 } ClSoundVoice;
 extern unsigned char ClSound_Initialized;
-extern ClSoundDef lbl_80379554[];
+extern ClSoundDef g_soundDefs[];
 extern ClSoundVoice g_soundVoices[32];
-typedef struct ClSoundListener { ClSoundVec right, forward, position; } ClSoundListener;
-extern ClSoundListener lbl_80495F20;
 extern float lbl_806D9514, lbl_806D9518, lbl_806D951C;
 extern void Vec3_Subtract(const ClSoundVec*, const ClSoundVec*, ClSoundVec*);
 extern float Vec3_Magnitude(const ClSoundVec*);
