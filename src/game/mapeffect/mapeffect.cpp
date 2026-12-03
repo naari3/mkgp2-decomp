@@ -497,7 +497,7 @@ PART1C(clDNFlash, 0x1300)
 PART1C(clDNStartDino, 0x528)
 #include "game/types/clDNLensflare.h"
 PART1C(clDNStartCamera, 0x158)
-PART1C(clDNBress, 0x748)
+#include "game/types/clDNBress.h"
 
 struct clKPBubble : clMapEffectParts {
     clMapEffectParts *link;
