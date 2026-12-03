@@ -468,42 +468,36 @@ struct clMoveTex : clMapEffectParts {
     };
 
 /* These two take the course model itself, not one of its joints. */
-struct clRBShootingStar : clMapEffectParts {
-    char pad[0x24 - 4];
-    clRBShootingStar(clNormal3D *);
-};
-struct clRBBubble : clMapEffectParts {
-    char pad[0x1C - 4];
-    clRBBubble(clNormal3D *);
-};
-PART1C(clRBSatellite, 0xC)
-PART0C(clLavaSplash, 0x2974)
-PART1C(clKPSekizou, 0x8)
-PART1C(clKPCandle, 0xC)
+#include "game/types/clRBShootingStar.h"
+#include "game/types/clRBBubble.h"
+#include "game/types/clRBSatellite.h"
+#include "game/types/clLavaSplash.h"
+#include "game/types/clKPSekizou.h"
+#include "game/types/clKPCandle.h"
 #include "game/types/clKPThunder.h"
-PART0C(clKPChara, 0x14)
+#include "game/types/clKPChara.h"
 #include "game/types/clKPTrap.h"
-PART0C(clPCGrass, 0x10)
-PART0C(clPCFruit, 0xC)
-PART0C(clWCYukinko, 0x20)
-PART0C(clWCBlossom, 0x24)
-PART0C(clWCSnow, 0x34)
+#include "game/types/clPCGrass.h"
+#include "game/types/clPCFruit.h"
+#include "game/types/clWCYukinko.h"
+#include "game/types/clWCBlossom.h"
+#include "game/types/clWCSnow.h"
 #include "game/types/clPacnflower.h"
-PART0C(clDKOstrich, 0x10)
-PART0C(clDKBirdB, 0xC)
-PART1C(clDKFallSound, 0x10)
+#include "game/types/clDKOstrich.h"
+#include "game/types/clDKBirdB.h"
+#include "game/types/clDKFallSound.h"
 #include "game/types/clWater.h"
 #include "game/types/clDKRain.h"
-PART0C(clMRLightHouse, 0xC)
-PART0C(clSea, 0xC)
-PART0C(clRipple, 0x10)
-PART0C(clMRAirShip, 0x18)
+#include "game/types/clMRLightHouse.h"
+#include "game/types/clSea.h"
+#include "game/types/clRipple.h"
+#include "game/types/clMRAirShip.h"
 #include "game/types/clMRPukupuku.h"
-PART1C(clDNFlash, 0x1300)
-PART1C(clDNStartDino, 0x528)
-PART0C(clDNLensflare, 0x14)
-PART1C(clDNStartCamera, 0x158)
-PART1C(clDNBress, 0x748)
+#include "game/types/clDNFlash.h"
+#include "game/types/clDNStartDino.h"
+#include "game/types/clDNLensflare.h"
+#include "game/types/clDNStartCamera.h"
+#include "game/types/clDNBress.h"
 
 struct clKPBubble : clMapEffectParts {
     clMapEffectParts *link;

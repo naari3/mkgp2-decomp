@@ -44,14 +44,7 @@ static inline float HSD_JObjGetTranslationZ(HSD_JObj *jobj) {
 
 
 
-struct clKPSekizou : clMapEffectParts {
-    clNormal3D *model;
-
-    clKPSekizou(HSD_JObj *at);
-    virtual ~clKPSekizou();
-    virtual void Update();
-    virtual void Draw();
-};
+#include "game/types/clKPSekizou.h"
 
 
 clKPSekizou::clKPSekizou(HSD_JObj *at) {

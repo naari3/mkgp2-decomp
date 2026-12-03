@@ -2,16 +2,7 @@
  * The compiler emits the vtable, base list, RTTI records and class names. */
 #include "game/ObjViewParticles_private.h"
 #include "game/types/clMapEffectParts.h"
-struct clWCBlossom : clMapEffectParts {
-    clNormal3D *model;
-    ParticleDirection *directions;
-    ObjParticle *particles;
-    int positionRandom, spinRandom, phaseRandom, cooldownRandom, velocityRandom;
-    clWCBlossom();
-    virtual ~clWCBlossom();
-    virtual void Update();
-    virtual void Draw();
-};
+#include "game/types/clWCBlossom.h"
 extern "C" {
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);

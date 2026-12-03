@@ -10,27 +10,17 @@ void operator delete(void *) throw();
 typedef float Mtx[3][4];
 struct HSD_DObj;
 #include "game/types/GXChannel.h"
-struct Entry {
+struct YukinkoEntry {
     clNormal3D *model;
     HSD_JObj *scrollJoint, *sourceJoint;
     int delay;
 };
-struct Particle {
+struct YukinkoParticle {
     float scale, growth, alpha;
     Vec3f velocity, pos, xAxis, yAxis, zAxis;
 };
 struct Obj987Position { Vec3f pos; float yaw; };
-struct clWCYukinko : clMapEffectParts {
-    Entry *items;
-    int count;
-    clNormal3D *model;
-    Particle *particles;
-    int delayIndex, scaleIndex, velocityIndex;
-    clWCYukinko();
-    virtual ~clWCYukinko();
-    virtual void Update();
-    virtual void Draw();
-};
+#include "game/types/clWCYukinko.h"
 typedef clWCYukinko Owner;
 extern "C" {
 void *GetCourseScene3D(void);
@@ -130,7 +120,7 @@ clWCYukinko::clWCYukinko() {
         count = 4;
     }
     if (resource == 0 || positions == 0 || count <= 0) return;
-    items = (Entry *)AllocArray(count * sizeof(Entry));
+    items = (YukinkoEntry *)AllocArray(count * sizeof(YukinkoEntry));
     for (i = 0; i < count; i++) {
         items[i].model = new clNormal3D(resource, 0);
         clNormal3D_SetScale(items[i].model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
@@ -141,7 +131,7 @@ clWCYukinko::clWCYukinko() {
         items[i].delay = 0;
     }
     model = new clNormal3D(lbl_8037DD38, 1);
-    particles = (Particle *)AllocArray(60 * sizeof(Particle));
+    particles = (YukinkoParticle *)AllocArray(60 * sizeof(YukinkoParticle));
     for (i = 0; i < 60; i++) particles[i].alpha = -1.0f;
 }
 
@@ -171,7 +161,7 @@ static inline float NextDelay(Owner *o) {
     if (o->delayIndex >= 64) o->delayIndex = 0;
     return lbl_80495994[o->delayIndex++];
 }
-static inline Particle *FindFree(Owner *o) {
+static inline YukinkoParticle *FindFree(Owner *o) {
     int i;
     for (i = 0; i < 60; i++) {
         if (lbl_806D9654 == o->particles[i].alpha) return &o->particles[i];
@@ -185,7 +175,7 @@ static inline unsigned char MatrixDirty(HSD_JObj *j) {
     if (!(j->flags & 0x800000) && (j->flags & 0x40)) dirty = 1;
     return dirty;
 }
-static inline void Spawn(Owner *o, Particle *p, HSD_JObj *j) {
+static inline void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
     if (j == 0) __assert(lbl_806D9668, 0x47C, lbl_806D9670);
     if (j != 0 && MatrixDirty(j)) HSD_JObjSetupMatrixSub(j);
     p->pos.x = j->mtx[0][3];
@@ -211,7 +201,7 @@ static inline void Spawn(Owner *o, Particle *p, HSD_JObj *j) {
     p->velocity.y = lbl_806D9684 * NextVelocity(o) - lbl_806D9678;
     p->velocity.z = lbl_806D9688;
 }
-static inline void UpdateParticle(Particle *p) {
+static inline void UpdateParticle(YukinkoParticle *p) {
             if (lbl_806D9654 != p->alpha) {
                 p->pos.x += p->xAxis.x * p->velocity.x + p->yAxis.x * p->velocity.y + p->zAxis.x * p->velocity.z;
                 p->pos.y += p->xAxis.y * p->velocity.x + p->yAxis.y * p->velocity.y + p->zAxis.y * p->velocity.z;
@@ -226,9 +216,9 @@ static inline void UpdateParticle(Particle *p) {
 }
 void clWCYukinko::Update() {
     Owner *o = this;
-    Particle *p;
+    YukinkoParticle *p;
     int i;
-    Entry *entry;
+    YukinkoEntry *entry;
     Vec3f eye, pos, diff;
     float nearestDist, distance;
     if (o->count != 0) {
@@ -267,7 +257,7 @@ extern "C" {
 extern const float lbl_806D9648, lbl_806D964C, lbl_806D9650, lbl_806D9654, lbl_806D9658;
 }
 static inline void DrawParticles(Owner *o, Mtx *view, int& i) {
-    Particle *p;
+    YukinkoParticle *p;
         GXChannel ch(Archive_GetRootJObj(o->model), HSD_JObjGetDObj(Archive_GetRootJObj(o->model)), 0x40000000, 1);
         Mtx m;
         for (i = 0; i < 60; i++) {
@@ -288,7 +278,7 @@ void clWCYukinko::Draw() {
     Owner *o = this;
     int i;
     Mtx *view;
-    Entry *items;
+    YukinkoEntry *items;
     Vec3f pos;
     Vec3f projected;
     if (o->count != 0) {

@@ -9,25 +9,6 @@
 
 #include "game/types/Vec3f.h"
 
-struct Spark {
-    Vec3f pos;
-    Vec3f vel;
-    float drag;
-    float gravity;
-};
-
-struct SparkBurst {
-    unsigned char active;
-    char pad01[0x3];
-    float t;
-    Vec3f pos;
-    float size;
-    float scale;
-    unsigned char visible;
-    char pad1D[0x3];
-    Spark sparks[10];
-};
-
 #include "game/types/clNormal3D.h"
 
 typedef float Mtx[3][4];
@@ -36,21 +17,7 @@ typedef float Mtx[3][4];
 
 #include "game/types/clMapEffectParts.h"
 
-struct clLavaSplash : clMapEffectParts {
-    clNormal3D *modelA;
-    clNormal3D *modelB;
-    clNormal3D *modelC;
-    void *joints[8];
-    SparkBurst bursts[30];
-    int randIdx;
-
-    clLavaSplash();
-    virtual ~clLavaSplash();
-    virtual void Update();
-    virtual void Draw();
-    int Spawn(float x, float y, float z, float size);
-    void UnusedResources();
-};
+#include "game/types/clLavaSplash.h"
 
 extern const char LavaSplash_rodata_8036E728[0x18] = {0};
 extern "C" {
@@ -180,7 +147,7 @@ void clLavaSplash::Update() {
 }
 
 void clLavaSplash::Draw() {
-    SparkBurst *b;
+    LavaSparkBurst *b;
     int i;
     Mtx m;
 

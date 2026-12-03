@@ -106,33 +106,20 @@ static const Vec3 origin = {0.0f, 0.0f, 0.0f};
 static const char *sBubbleModels[3] = { sSmallModel, sMiddleModel, sLargeModel };
 static const char *sJointName = sJointNameText;
 
-struct Emitter {
+struct BubbleEmitter {
     BubbleJoint *joint;
     unsigned char delay, burst;
     char pad[2];
 };
 
-struct Particle {
+struct BubbleParticle {
     unsigned char type;
     char pad[3];
     Vec3 pos;
     float age, scale, speed, frequency, amplitude, offset, alpha;
 };
 
-class clRBBubble : public clMapEffectParts {
-public:
-    Emitter *emitters;
-    int count;
-    clNormal3D **models;
-    Particle *parts;
-    int rand64, rand48;
-
-    clRBBubble(clNormal3D *course);
-    virtual ~clRBBubble();
-    virtual void Update();
-    virtual void Draw();
-    virtual void Enable(bool on);
-};
+#include "game/types/clRBBubble.h"
 
 static inline BubbleJoint *child(BubbleJoint *p) { if (p == 0) return 0; return p->child; }
 static inline BubbleJoint *next(BubbleJoint *p) { if (p == 0) return 0; return p->next; }
@@ -148,14 +135,14 @@ clRBBubble::clRBBubble(clNormal3D *root) {
     BubbleJoint *j;
     for (j = child(joint); j; j = next(j)) count++;
     if (count == 0) return;
-    emitters = (Emitter *)AllocArray(count * sizeof(Emitter));
+    emitters = (BubbleEmitter *)AllocArray(count * sizeof(BubbleEmitter));
     int i;
     for (i = 0, j = child(joint); j && i < count; j = next(j), i++) {
         emitters[i].joint = j; emitters[i].delay = 0; emitters[i].burst = 0;
     }
     models = (clNormal3D **)AllocArray(3 * sizeof(clNormal3D *));
     for (i = 0; i < 3; i++) models[i] = new clNormal3D(sBubbleModels[i], 1);
-    parts = (Particle *)AllocArray(60 * sizeof(Particle));
+    parts = (BubbleParticle *)AllocArray(60 * sizeof(BubbleParticle));
     for (i = 0; i < 60; i++) parts[i].type = 3;
 }
 
@@ -179,13 +166,13 @@ void clRBBubble::Enable(bool on) {
     }
 }
 
-static inline Particle *FreeParticle(clRBBubble *o) {
+static inline BubbleParticle *FreeParticle(clRBBubble *o) {
     int i;
     for(i=0;i<60;i++) if(o->parts[i].type==3) return &o->parts[i];
     return 0;
 }
 static inline void UpdateParticles(clRBBubble *o) {
-    Particle *p;
+    BubbleParticle *p;
     int i;
     for(i=0;i<60;i++) {
         float start;
@@ -201,7 +188,7 @@ static inline void UpdateParticles(clRBBubble *o) {
         if(age>=fadeEnd[p->type]) p->type=3; }
     }
 }
-static inline BubbleJoint *GetJoint(Emitter *e) {
+static inline BubbleJoint *GetJoint(BubbleEmitter *e) {
     BubbleJoint *joint=e->joint;
     if(!joint) __assert(lbl_806D93FC,0x3e4,lbl_806D9404);
     return joint;
@@ -218,8 +205,8 @@ void clRBBubble::Update() {
     Vec3 eye, pos, delta, nearest;
     float zero, best, dist, r;
     int i;
-    Emitter *e;
-    Particle *p;
+    BubbleEmitter *e;
+    BubbleParticle *p;
     if (!o->count) return;
     camera=GetCourseScene3D();
     if (!camera) return;
@@ -266,7 +253,7 @@ void clRBBubble::Draw() {
     Mtx sc;
     int i;
     int j;
-    Particle *p;
+    BubbleParticle *p;
 
     if (o->count == 0) return;
     cobj = HSD_CObjGetCurrent();

@@ -1,15 +1,7 @@
 #include "game/types/clMapEffectParts.h"
 #include "game/ObjViewS22_private.h"
 #include "game/types/HSD_JObj.h"
-struct clPCGrass : clMapEffectParts {
-    virtual ~clPCGrass();
-    virtual void Update();
-    virtual void Draw();
-    clNormal3D **models;
-    int count;
-    float angle;
-    clPCGrass();
-};
+#include "game/types/clPCGrass.h"
 extern "C" {
 extern int g_courseVariantIdx, g_longRoundFlag;
 extern const float lbl_806D93E0;
