@@ -215,7 +215,7 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float a, float
 #endif
 
 /* The item a flash tracks. */
-typedef struct HitItem { unsigned char pad[0xA0]; Vec position; } HitItem;
+#include "game/types/HitItem.h"
 
 extern int Item_AdvanceTrackedHomingState(void *item, Vec *offset, float k);
 

@@ -41,7 +41,7 @@ int Rand_RangeIntMax(int);
 float BuildOrientationFromYaw(float);
 
 /* The item a flash tracks. */
-typedef struct HitItem { unsigned char pad[0xA0]; Vec position; } HitItem;
+#include "game/types/HitItem.h"
 
 #define HIT_ITEM(e) ((HitItem *)(e)->target)
 
