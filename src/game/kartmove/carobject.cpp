@@ -108,12 +108,12 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
     orientation = rotation;
     for (int i = 0; i < 16; i++) ((float *)&previous)[i] = ((float *)&orientation)[i];
     MatrixIdentity(&matrixD8);
-    v158.Set(0.0f, 0.0f, 0.0f);
-    v164.Set(0.0f, 0.0f, 0.0f);
-    v170.Set(0.0f, 0.0f, 0.0f);
+    heading.Set(0.0f, 0.0f, 0.0f);
+    velocityDelta.Set(0.0f, 0.0f, 0.0f);
+    desiredVelocity.Set(0.0f, 0.0f, 0.0f);
     velocity.Set(0.0f, 0.0f, 0.0f);
     v188.Set(0.0f, 0.0f, 0.0f);
-    v194.Set(0.0f, 0.0f, 0.0f);
+    fallVelocity.Set(0.0f, 0.0f, 0.0f);
     yawDelta = 0.0f; prevYaw = yaw;
     response = 0.0f; damping = 0.0f; currentSpeed = 0.0f; field1e4 = 0.0f; field1e8 = 0.0f;
     v1ec.Set(0.0f, 0.0f, 0.0f);
@@ -121,7 +121,7 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
     MatrixIdentity(&matrix204);
     hit = 0; frontHit = 0; rearHit = 0; hitTimer = 0; field24c = 1.0f; field250 = 0.0f;
     field1c0 = 0.0f; landed = 0;
-    v1a0.Set(0.0f, 1.0f, 0.0f);
+    groundNormal.Set(0.0f, 1.0f, 0.0f);
     flags[0] = 1; wheelValues[0] = lbl_804963F8[1];
     flags[1] = 1; wheelValues[1] = lbl_804963F8[1];
     flags[2] = 1; wheelValues[2] = lbl_804963F8[7];

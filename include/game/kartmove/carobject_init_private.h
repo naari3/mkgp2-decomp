@@ -35,7 +35,7 @@ struct CarMovementInit {
     float gripLimit, field3c;
     MovementVector pos, prev;
     Matrix44 orientation, previous, matrixD8, matrix118;
-    MovementVector v158, v164, v170, velocity, v188, v194, v1a0;
+    MovementVector heading, velocityDelta, desiredVelocity, velocity, v188, fallVelocity, groundNormal;
     MovementState state;
     float field1c0, steerTurn, yaw;
     float yawDelta, prevYaw, pad1d4;
