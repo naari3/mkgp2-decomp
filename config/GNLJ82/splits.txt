@@ -476,21 +476,10 @@ game/JvsInputStubs.c:
 game/autodata/rodata_802E9968.c:
 	.rodata     start:0x802E9968 end:0x802E9C4C
 
-game/JvsInputMetrics.cpp:
-	.text       start:0x80039B1C end:0x80039C40
-
-game/Profiler_DrawBar.c:
-	extab       start:0x80005E80 end:0x80005E88
-	extabindex  start:0x8001FAFC end:0x8001FB08
-	.text       start:0x80039C40 end:0x80039CF4
-
-game/Profiler_RecordFrame.c:
-	.text       start:0x80039CF4 end:0x80039D38
-
-game/MetricsTable.c:
-	extab       start:0x80005E88 end:0x80005EA0
-	extabindex  start:0x8001FB08 end:0x8001FB2C
-	.text       start:0x80039D38 end:0x80039E10
+game/Metrics.c:
+	extab       start:0x80005E80 end:0x80005EA0
+	extabindex  start:0x8001FAFC end:0x8001FB2C
+	.text       start:0x80039B1C end:0x80039E10
 	.ctors      start:0x802E88F0 end:0x802E88F4
 	.bss        start:0x805985A8 end:0x80598674
 
@@ -3001,62 +2990,11 @@ game/SoundMgr_CountActiveSEInstances.c:
 	extabindex  start:0x80023C6C end:0x80023C78
 	.text       start:0x800DFEB8 end:0x800DFF34
 
-game/ItemObject_TickHornBlastShockwave.c:
-	extab       start:0x8000B4EC end:0x8000B4F4
-	extabindex  start:0x80023C78 end:0x80023C84
-	.text       start:0x800DFF34 end:0x800E03E4
-
-game/ItemObject_Tick_Kind29_LightAttachment.c:
-	extab       start:0x8000B4F4 end:0x8000B4FC
-	extabindex  start:0x80023C84 end:0x80023C90
-	.text       start:0x800E03E4 end:0x800E076C
-
-game/ItemObject_Tick_Kind28_BananaTrioChild.c:
-	extab       start:0x8000B4FC end:0x8000B504
-	extabindex  start:0x80023C90 end:0x80023C9C
-	.text       start:0x800E076C end:0x800E0B10
-
-game/ItemObject_Tick_Kind28_BananaTrioSpawner.c:
-	extab       start:0x8000B504 end:0x8000B50C
-	extabindex  start:0x80023C9C end:0x80023CA8
-	.text       start:0x800E0B10 end:0x800E0DE4
-
-game/ItemObject_Tick_Kind27_TimedDrop.c:
-	extab       start:0x8000B50C end:0x8000B514
-	extabindex  start:0x80023CA8 end:0x80023CB4
-	.text       start:0x800E0DE4 end:0x800E10E8
-
-game/ItemObject_Tick_Kind2426_FastDrop.c:
-	extab       start:0x8000B514 end:0x8000B51C
-	extabindex  start:0x80023CB4 end:0x80023CC0
-	.text       start:0x800E10E8 end:0x800E1298
-
-game/ItemObject_Tick_Dispatch24To29.c:
-	extab       start:0x8000B51C end:0x8000B524
-	extabindex  start:0x80023CC0 end:0x80023CCC
-	.text       start:0x800E1298 end:0x800E1E70
-
-game/ItemObject_Tick_Dispatch1eTo23.c:
-	extab       start:0x8000B524 end:0x8000B52C
-	extabindex  start:0x80023CCC end:0x80023CD8
-	.text       start:0x800E1E70 end:0x800E246C
-
-game/ItemObject_Tick_Dispatch16To1d.c:
-	extab       start:0x8000B52C end:0x8000B534
-	extabindex  start:0x80023CD8 end:0x80023CE4
-	.text       start:0x800E246C end:0x800E2CF0
-	.data       start:0x80420F28 end:0x80420F64
-
-game/ItemObject_Tick_DispatchcTo15.c:
-	extab       start:0x8000B534 end:0x8000B53C
-	extabindex  start:0x80023CE4 end:0x80023CF0
-	.text       start:0x800E2CF0 end:0x800E33C4
-	.data       start:0x80420F64 end:0x80421004
-
-game/ItemObject_Tick_DispatchShellGroup.c:
-	extab       start:0x8000B53C end:0x8000B544
-	extabindex  start:0x80023CF0 end:0x80023CFC
-	.text       start:0x800E33C4 end:0x800E3BD4
+game/ItemObject_Tick.c:
+	extab       start:0x8000B4EC end:0x8000B544
+	extabindex  start:0x80023C78 end:0x80023CFC
+	.text       start:0x800DFF34 end:0x800E3BD4
+	.data       start:0x80420F28 end:0x80421004
 
 game/ItemObject_Tick_AwaitInitThenFree.c:
 	extab       start:0x8000B544 end:0x8000B54C

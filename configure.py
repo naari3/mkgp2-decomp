@@ -768,7 +768,6 @@ config.libs = [
             Object(Matching, "game/SpeedBoost_Apply.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemObject_AllocFromPool.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/AudioChannel_DtorWithSeStop.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/Profiler_DrawBar.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Object_DtorWithGXSync.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ResolveJointByName.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/clItemBoxResponder_Dtor.cpp", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"], extab_padding=b""),
@@ -930,7 +929,6 @@ config.libs = [
             Object(Matching, "game/KartItem_ApplyEffectToTarget.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ZlibInflate_BufferToBuffer.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-i src/zlib"]),  #g2
             Object(Matching, "game/KartBurstShard_SpawnSet.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
-            Object(Matching, "game/ItemObject_Tick_Kind2426_FastDrop.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
             Object(Matching, "game/Terrain_FlagsToTypeId.c"),  #g2
             Object(Matching, "game/Terrain_FlagsToTypeId_nm1.c"),  #g2
             Object(Matching, "game/Terrain_FlagsToTypeId_nm2.c"),  #g2
@@ -949,7 +947,6 @@ config.libs = [
             Object(Matching, "game/ItemObject_ChainShellPair.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/HitMessageOverlay.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"], mw_version="GC/2.6"),  #g2
             Object(Matching, "game/VfxBannerSequence_Tick.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/ItemObject_Tick_Kind28_BananaTrioSpawner.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/CharaPop12_Update.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/BoomerangItem.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/GameMode_TitleSelect.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-sym on"]),  #g2
@@ -958,17 +955,9 @@ config.libs = [
             Object(Matching, "game/ShadowAreaMgr.cpp", mw_version="GC/2.6", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on"]),  #g2
             Object(Matching, "game/GabyouTripleParent_Update.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
             Object(Matching, "game/ShellPile.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/ItemObject_TickHornBlastShockwave.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/ItemObject_Tick_Kind29_LightAttachment.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/ItemObject_Tick_Kind28_BananaTrioChild.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/ItemObject_Tick_Kind27_TimedDrop.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
+            Object(Matching, "game/ItemObject_Tick.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/ItemObject_Tick_Kind2c_Horn.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ItemObject_Teresa.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/ItemObject_Tick_Dispatch24To29.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/ItemObject_Tick_Dispatch1eTo23.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/ItemObject_Tick_Dispatch16To1d.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/ItemObject_Tick_DispatchcTo15.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/ItemObject_Tick_DispatchShellGroup.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ItemObject_Dossun.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemObject_GreenShell.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/ItemObject_Enraku.c", extra_cflags=["-Cpp_exceptions on"]),
@@ -1032,8 +1021,6 @@ config.libs = [
             Object(Matching, "game/BootDispatcher.cpp", mw_version="GC/2.6", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/Profiler.c"),
             Object(Matching, "game/Cleanup_DtorMinimal.cpp", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
-            Object(Matching, "game/Profiler_RecordFrame.c"),
-            Object(Matching, "game/MetricsTable.c", extab_padding=b""),
             Object(Matching, "game/LObjList.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/SceneModel_Init.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Sci2Card.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
@@ -1076,7 +1063,7 @@ config.libs = [
             Object(Matching, "game/ItemObjectManager_Init.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/clInputJAMMA.cpp", extab_padding=b"", extra_cflags=["-RTTI on", "-rostr", "-inline deferred", "-Cpp_exceptions on"]),
             Object(Matching, "game/JvsInputStubs.c", extab_padding=b"", extra_cflags=["-lang=c++", "-RTTI on", "-rostr", "-inline deferred", "-Cpp_exceptions on"]),
-            Object(Matching, "game/JvsInputMetrics.cpp", extab_padding=b""),
+            Object(Matching, "game/Metrics.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemRes_Thunk.c"),
             Object(Matching, "game/RoundResult_Delete.c"),
             Object(Matching, "game/ItemEffectBus.c", extab_padding=b"\x00\x00"),
@@ -2401,7 +2388,7 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
     text = build_ninja.read_text(encoding="utf-8")
     # The first configure after adding a split has no source edge yet. Ninja
     # runs SPLIT and regenerates this file before compiling the new object.
-    if "JvsInputMetrics.o:" not in text:
+    if "CoinReward_fader.o:" not in text:
         return
     start = text.index("rule mwcc_sjis\n")
     end = text.index("\nrule ", start + 1)
@@ -2411,7 +2398,7 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
     assert hook in rule
     rule = rule.replace(hook, " && $python tools/postprocess_extab_user.py $out" + hook, 1)
     # EH-free TUs that only need the symbol renames (no `dtk extab clean`).
-    for tu in ("JvsInputMetrics", "CoinReward_fader"):
+    for tu in ("CoinReward_fader",):
         target = f"build build\\GNLJ82\\src\\game\\{tu.replace('/', chr(92))}.o: mwcc_sjis_extab"
         if sys.platform != "win32":
             target = f"build build/GNLJ82/src/game/{tu}.o: mwcc_sjis_extab"
@@ -2468,7 +2455,7 @@ DATA_ALIGN4_TUS = [
     "game/fn_801FAFFC",
     "game/KartItem_RenderCb_Modes",
     "game/Item_GunyaGummi",
-    "game/ItemObject_Tick_DispatchcTo15",
+    "game/ItemObject_Tick",
     "game/RankDispUpdate",
     "game/LapDispUpdate",
     "game/fn_801FAB88",

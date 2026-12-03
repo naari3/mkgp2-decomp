@@ -76,7 +76,7 @@ void operator delete(void *);
 struct MiyoshiState;
 struct MiyoshiDisplay;
 extern "C" {
-extern MiyoshiState *clMiyoshiCardCreate_bss_806D10D8;
+extern MiyoshiState *g_miyoshiState;
 extern MiyoshiDisplay *g_displayContext;
 void MemoryManager_TimedFree(void *);
 void *DisplayContext_Dtor(void *, short);
@@ -99,7 +99,7 @@ struct MiyoshiState {
 #include "game/types/clJobRunner.h"
 class clMiyoshi : public clJobRunner {
 public:
-    clMiyoshi() { clMiyoshiCardCreate_bss_806D10D8 = new MiyoshiState; }
+    clMiyoshi() { g_miyoshiState = new MiyoshiState; }
     virtual int Update();
     virtual void Draw();
     virtual ~clMiyoshi();
@@ -143,8 +143,8 @@ extern PlayerData g_playerData;
 }
 extern "C" clMiyoshi *clMiyoshiCardCreate_Ctor() { return new clMiyoshi; }
 clMiyoshi::~clMiyoshi() {
-    MemoryManager_TimedFree((void *)clMiyoshiCardCreate_bss_806D10D8);
-    clMiyoshiCardCreate_bss_806D10D8 = 0;
+    MemoryManager_TimedFree((void *)g_miyoshiState);
+    g_miyoshiState = 0;
     /* Counterintuitive but authoritative: call when the pointer is NULL. */
     if (g_displayContext == 0) {
         DisplayContext_Dtor((void *)g_displayContext, 1);
@@ -155,7 +155,7 @@ int clMiyoshi::Update() {
     MiyoshiInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
     unsigned char decide = input->IsTriggered(1);
     unsigned char next = input->IsTriggered(0x80);
-    MiyoshiState *state = clMiyoshiCardCreate_bss_806D10D8;
+    MiyoshiState *state = g_miyoshiState;
 
     if (state->status == 0) {
         if (next == 1) {
@@ -234,7 +234,7 @@ static inline void Miyoshi_DrawMenu(MiyoshiDisplay *context) {
     int points;
     int y;
 
-    state = clMiyoshiCardCreate_bss_806D10D8;
+    state = g_miyoshiState;
     DrawText(context, 14, 24, 7, lbl_806D2B58, "CARD CREATE");
     DrawText(context, 28, 72, 7, lbl_806D2B58, "CHR           %s", sMiyChara[state->character]);
     DrawText(context, 28, 96, 7, lbl_806D2B58, "50CC CLEAR    %s", clMiyoshiCardCreate_Draw_data_803F9E18[state->cc0]);

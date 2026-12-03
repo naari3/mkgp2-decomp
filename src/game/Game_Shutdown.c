@@ -17,8 +17,8 @@ extern void *memset(void *dst, int value, unsigned int size);
 extern void AmBoot_Reboot(int, void *);
 
 extern void *g_cardTaskManager;
-extern void *lbl_806D0FC8;
-extern void *lbl_806D0FD8;
+extern void *g_bootTextChars;
+extern void *g_bootTextBuffer;
 extern void *g_clGameInstance;
 }
 
@@ -43,13 +43,13 @@ void Game_Shutdown(void)
     InputMgr_Shutdown();
     StrPcb_Shutdown();
 
-    if (lbl_806D0FD8 != 0) {
-        MemoryManager_TimedFree(lbl_806D0FD8);
+    if (g_bootTextBuffer != 0) {
+        MemoryManager_TimedFree(g_bootTextBuffer);
     }
 
-    lbl_806D0FD8 = 0;
-    MemoryManager_Free(lbl_806D0FC8);
-    lbl_806D0FC8 = 0;
+    g_bootTextBuffer = 0;
+    MemoryManager_Free(g_bootTextChars);
+    g_bootTextChars = 0;
     PlayStats_ShutdownStub();
     Backup_Shutdown();
 
