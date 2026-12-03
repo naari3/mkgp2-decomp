@@ -695,6 +695,7 @@
     "__dt__9GXChannelFv": "GXChannel_Dtor"
   },
   "src/game/DebrisBurst.cpp": {
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__ct__11DebrisBurstFv": "DebrisBurst_ctor",
     "__ct__12SoundEmitterFv": "__ct__12clLavaSplashFv"
   },
@@ -7101,6 +7102,7 @@
     "seahouseLow": "lbl_80371F08"
   },
   "src/game/CourseEnvironment.cpp": {
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__13CEZoneManagerFv": "fn_802407C8",

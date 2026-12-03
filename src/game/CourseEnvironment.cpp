@@ -749,16 +749,16 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
         if (self->zoneManager) fn_802406A4(self->zoneManager, 1);
         self->zoneManager = 0;
         for (int j = 0; j < 8; ++j) {
-            if (self->models[j]) Object_DtorWithGXSync(self->models[j], 1);
+            if (self->models[j]) delete self->models[j];
             self->models[j] = 0;
         }
-        if (self->secondaryModel) Object_DtorWithGXSync(self->secondaryModel, 1);
+        if (self->secondaryModel) delete self->secondaryModel;
         self->secondaryModel = 0;
         CollisionFile_Destroy(self->collision, 1); self->collision = 0;
         ProcessSystemTick(0);
         if (self->objects) {
             for (int k = 0; self->objects[k].filename; ++k) {
-                if (self->objects[k].model) Object_DtorWithGXSync(self->objects[k].model, 1);
+                if (self->objects[k].model) delete self->objects[k].model;
                 self->objects[k].model = 0;
             }
         }
@@ -770,7 +770,7 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
         WarpDashMgr_Cleanup(); ShadowAreaMgr_Destroy();
         ProcessSystemTick(0);
         for (int l = 0; l < 32; ++l) {
-            if (self->slots[l].model) Object_DtorWithGXSync(self->slots[l].model, 1);
+            if (self->slots[l].model) delete self->slots[l].model;
             self->slots[l].model = 0;
         }
         ProcessSystemTick(0);
