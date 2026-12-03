@@ -313,7 +313,7 @@ struct KCMatrix {
 extern "C" {
 extern void *g_shadowAreaMgr;
 unsigned char SteerMgr_IsBlocking(void *),SteerMgr_IsDone(void *),fn_801DEC5C(void *),DriveBehavior_ShouldSpin(void *);
-float SteerMgr_GetScale(void *),fn_801DEC44(void *),DriveBehavior_GetSpeedScale(void *),DriveBehavior_GetAcceleration(void *);
+float SteerMgr_GetScale(void *),DriveBehavior_GetSpeedFactor(void *),DriveBehavior_GetSpeedScale(void *),DriveBehavior_GetAcceleration(void *);
 int SteerMgr_GetState(void *),SteerMgr_GetPush(void *),PhysicsState_IsColliding(void *);
 void PhysicsState_SetAccel(void *,int),PhysicsState_SetBrake(void *,int);
 void PhysicsState_SetSpeedImmediate(void *,float,float),PhysicsState_AccelInterpolate(void *,float,float);
@@ -574,7 +574,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     else PhysicsState_SetBrake(self->run.p,1);
     void *aux=self->aux.p;
     float steeringScale=SteerMgr_GetScale(self->steering.p);
-    float auxScale=fn_801DEC44(aux);
+    float auxScale=DriveBehavior_GetSpeedFactor(aux);
     float scale=auxScale*steeringScale;
     if(scale<lbl_806DA390) PhysicsState_SetSpeedImmediate(self->run.p,self->f90*scale,self->f8c*scale);
     else PhysicsState_AccelInterpolate(self->run.p,self->f90*scale,self->f8c*scale);

@@ -238,7 +238,7 @@ extern void KartMovement_SetMatrix(void *, float *);
 extern void KartMovement_SetRotation(void *, float *); /* ForwardToCarMovement_8019a6a4 forwards its own second argument (r4 is left alone) */
 extern float KartMovement_GetWheelDrop(void *movement, int wheel);
 extern unsigned char KartMovement_TryJump(void *mv, float f);
-extern void fn_8019A9BC(void *, float, float, float);
+extern void KartMovement_PitchUpAndLift(void *, float, float, float);
 extern void KartMovement_SyncPrevMatrices(void *);
 extern void RaceVoice_MarkAnnounced(void *);
 extern void RaceVoice_SetRivalPair(void *, void *);
@@ -5057,7 +5057,7 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, KartItemOpsView *owner, unsigned
             mov->speed = sp;
         }
         if (owner->aiTimerD0 <= 0) {
-            fn_8019A9BC(owner->movement, lbl_806D26EC, lbl_806D26EC, lbl_806D26EC);
+            KartMovement_PitchUpAndLift(owner->movement, lbl_806D26EC, lbl_806D26EC, lbl_806D26EC);
             owner->aiTimerD0 = 0x2d;
         }
     } else {

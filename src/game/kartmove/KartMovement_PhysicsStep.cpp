@@ -16,7 +16,7 @@ float Car_Vec3Length(Vec3 *);
 float Car_Vec3CrossInPlace(Vec3 *, Vec3 *);
 void Car_Mtx44PreRotateY(Matrix44 *, float);
 void Car_Mtx44TransformPoint(Matrix44 *, Vec3 *, Vec3 *);
-void fn_8019ADF4(MovementInit *, Vec3 *);
+void KartMovement_AddHorizontalImpulse(MovementInit *, Vec3 *);
 float Saturate_Double(float, float, float);
 float LUT_Cosine(float);
 double asin(double);
@@ -181,7 +181,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
     Copy(k->velocityDelta, k->desiredVelocity);
     Scale(k->velocityDelta, k->spdScale);
     Sub(k->velocityDelta, k->velocity);
-    if (wheelsOff != 4 && k->liftVelocity.y <= lbl_806D96D0) fn_8019ADF4(k, &k->velocityDelta);
+    if (wheelsOff != 4 && k->liftVelocity.y <= lbl_806D96D0) KartMovement_AddHorizontalImpulse(k, &k->velocityDelta);
     force = Car_Vec3Length(&k->velocityDelta);
     float previousSpeed = Car_Vec3Length(&k->v188);
     float drag = Param(k, 0x18);
