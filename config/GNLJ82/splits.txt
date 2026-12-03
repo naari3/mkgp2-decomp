@@ -4284,15 +4284,10 @@ game/nokonoko/BBox_HideAll.c:
 	extabindex  start:0x80026DD4 end:0x80026DEC
 	.text       start:0x801891C4 end:0x80189808
 
-game/bbox/BBox_EnsureChild.cpp:
-	extab       start:0x80011DBC end:0x80011DD4
-	extabindex  start:0x80026DEC end:0x80026DF8
-	.text       start:0x80189808 end:0x80189950
-
 game/bbox/BBox.c:
-	extab       start:0x80011DD4 end:0x80011E04
-	extabindex  start:0x80026DF8 end:0x80026E40
-	.text       start:0x80189950 end:0x8018A32C
+	extab       start:0x80011DBC end:0x80011E04
+	extabindex  start:0x80026DEC end:0x80026E40
+	.text       start:0x80189808 end:0x8018A32C
 
 game/bbox/clPacnflower.cpp:
 	extab       start:0x80011E04 end:0x80011E50
