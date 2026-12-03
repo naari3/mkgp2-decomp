@@ -20,7 +20,10 @@ Snapshots live in build/at_label_snapshots/. `apply` refuses a TU whose
 remapped key has no symbol at the same place (the edit changed the bytes),
 unless the TU keeps the same number of anonymous symbols per section; then a
 key whose place moved (a dropped weak vtable shifted the section) is matched
-by its rank in the section. Always rebuild main.dol afterwards.
+by its rank in the section. extab / extabindex entries are matched by the
+function they cover, so new weak functions (MSL list members, inline
+destructors) may add entries. Keys that named no object before the edit are
+dropped. Always rebuild main.dol afterwards.
 """
 from __future__ import annotations
 
@@ -76,6 +79,39 @@ def anon_places(obj: Path) -> dict[str, tuple[str, int]]:
     return out
 
 
+def extab_owners(obj: Path) -> dict[str, str]:
+    """extab / extabindex `@N` -> the function its index entry covers."""
+    rel = readelf(obj, "-r")
+    if "'.relaextabindex'" not in rel:
+        return {}
+    part = rel.split("'.relaextabindex'")[1].split("Relocation section")[0]
+    at = {}
+    for line in part.splitlines():
+        p = line.split()
+        if len(p) >= 5 and re.fullmatch(r"[0-9a-f]{8}", p[0]):
+            at[int(p[0], 16)] = p[4]
+    places = anon_places(obj)
+    out = {}
+    for k, (sec, off) in places.items():
+        if sec == "extabindex" and off in at:
+            out[k] = at[off]
+            tgt = at.get(off + 8)
+            if tgt and re.fullmatch(r"@\d+", tgt):
+                out[tgt] = at[off]
+    return {k: places[k][0] + ":" + v for k, v in out.items() if k in places}
+
+
+def snap_data(obj: Path) -> dict:
+    return {"places": anon_places(obj), "owners": extab_owners(obj)}
+
+
+def load_snap(path: Path) -> tuple[dict, dict]:
+    d = json.loads(path.read_text())
+    if "places" not in d:
+        return {k: tuple(v) for k, v in d.items()}, {}
+    return {k: tuple(v) for k, v in d["places"].items()}, d["owners"]
+
+
 def tu_key(src: str) -> str:
     return src if src.startswith("src/") else "src/" + src
 
@@ -84,9 +120,9 @@ def snapshot(srcs: list[str]) -> int:
     SNAP.mkdir(parents=True, exist_ok=True)
     for src in srcs:
         with tempfile.TemporaryDirectory() as d:
-            places = anon_places(compile_raw(src, d))
-        (SNAP / (src.replace("/", "__") + ".json")).write_text(json.dumps(places))
-        print(f"{src}: {len(places)} anonymous symbols saved")
+            data = snap_data(compile_raw(src, d))
+        (SNAP / (src.replace("/", "__") + ".json")).write_text(json.dumps(data))
+        print(f"{src}: {len(data['places'])} anonymous symbols saved")
     return 0
 
 
@@ -100,10 +136,18 @@ def apply(srcs: list[str], write: bool) -> int:
             print(f"{src}: no snapshot, run `snapshot` on the unedited tree first")
             bad = 1
             continue
-        old = {k: tuple(v) for k, v in json.loads(snap.read_text()).items()}
+        old, old_owner = load_snap(snap)
         with tempfile.TemporaryDirectory() as d:
-            new = anon_places(compile_raw(src, d))
+            data = snap_data(compile_raw(src, d))
+        new, new_owner = data["places"], data["owners"]
         at = {v: k for k, v in new.items()}
+        # Exception-table entries are matched by the function they cover
+        # (new inline/weak functions add entries and shift the others).
+        by_owner = {v: k for k, v in new_owner.items()}
+        owned = {}
+        for k, place in old.items():
+            if old_owner.get(k) in by_owner:
+                owned[k] = by_owner[old_owner[k]]
         # Fallback: a weak object the linker drops anyway (an inline class's
         # vtable another unit emits) can vanish and shift the offsets after
         # it; match those by their rank among the section's anonymous symbols.
@@ -136,7 +180,7 @@ def apply(srcs: list[str], write: bool) -> int:
                 # renumbering it could name a real one, so drop it.
                 stale += 1
                 return m.group(1) + '"\0STALE":'
-            nk = at.get(old[k])
+            nk = owned.get(k) or at.get(old[k])
             if nk is None:
                 missing.append(k)
                 return m.group(0)
@@ -153,7 +197,7 @@ def apply(srcs: list[str], write: bool) -> int:
             continue
         print(f"{src}: {changed} keys renumbered" + (f", {stale} stale keys dropped" if stale else ""))
         text = text[:start] + sec2 + text[end:]
-        fresh[snap] = new
+        fresh[snap] = data
     if write and not bad:
         json.loads(text)
         RENAMES.write_text(text)

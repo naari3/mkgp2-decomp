@@ -1357,44 +1357,32 @@ static inline int OpenMsgPopupQueued(int msg, MsgPopupState *st, bool &open) {
 
 /* ---- functions, highest address first (-inline deferred) ---- */
 void clMnTaskManager::Kill(unsigned int id) {
-    ListIter it;
-    it.node = entries.first;
-    while (it.node != entries.End()) {
-        clMnTaskInterface *t = it.node->task;
-        if (id == (unsigned int)t->id) {
+    for (std::list<clMnTaskInterface *>::iterator it = tasks.begin(); it != tasks.end(); ++it) {
+        clMnTaskInterface *t = *it;
+        if (id == t->id) {
             t->finishState = 1;
         }
-        it.node = it.node->next;
     }
 }
 
 void clMnTaskManager::Update() {
     Sort();
-    ListIter it;
-    it.node = entries.End()->next;
-    while (it.node != entries.End()) {
-        clMnTaskInterface *t = (clMnTaskInterface *)it.node->task;
+    std::list<clMnTaskInterface *>::iterator it = tasks.begin();
+    while (it != tasks.end()) {
+        clMnTaskInterface *t = *it;
         if (CanUpdate(t)) {
             t->Update();
         }
-        it.node = it.node->next;
+        ++it;
     }
 }
 
-/* The manager seen with its real container (the other members still use the
- * hand-written DoublyLinkedList layout of FlowScene.h). */
-struct ListView {
-    void *vptr;
-    std::list<clMnTaskInterface *> entries;
-};
-
-/* The list is a std::list<clMnTaskInterface *> (docs/notes/msl_cpp.md):
- * `it = erase(it)` converts the list<void const *> iterator back, which
- * gives the two stack copies no hand-written list reproduced. */
+/* `it = erase(it)` converts the list<void const *> iterator back, which
+ * gives the two stack copies no hand-written list reproduced
+ * (docs/notes/msl_cpp.md). */
 void clMnTaskManager::Draw() {
-    ListView *self = (ListView *)this;
-    std::list<clMnTaskInterface *>::iterator it = self->entries.begin();
-    while (it != self->entries.end()) {
+    std::list<clMnTaskInterface *>::iterator it = tasks.begin();
+    while (it != tasks.end()) {
         clMnTaskInterface *t = *it;
         bool run;
         if (t->wait > 0) {
@@ -1411,7 +1399,7 @@ void clMnTaskManager::Draw() {
         }
         if (t->finishState >= 2) {
             t->Finish();
-            it = self->entries.erase(it);
+            it = tasks.erase(it);
         } else {
             ++it;
         }
@@ -1419,25 +1407,21 @@ void clMnTaskManager::Draw() {
 }
 
 void clMnTaskManager::Sort() {
-    ListIter a;
-    a.node = entries.first;
-    ListIter last;
-    last.node = entries.last;
-    while (a.node != last.node) {
-        ListIter b;
-        b.node = a.node->next;
-        while (b.node != entries.End()) {
+    std::list<clMnTaskInterface *>::iterator a = tasks.begin();
+    std::list<clMnTaskInterface *>::iterator last = tasks.end();
+    --last;
+    for (; a != last; ++a) {
+        std::list<clMnTaskInterface *>::iterator b = a;
+        for (++b; b != tasks.end(); ++b) {
             clMnTaskInterface *ta;
             clMnTaskInterface *tb;
-            tb = b.node->task;
-            ta = a.node->task;
-            if ((unsigned int)ta->id > (unsigned int)tb->id) {
-                a.node->task = tb;
-                b.node->task = ta;
+            tb = *b;
+            ta = *a;
+            if (ta->id > tb->id) {
+                *a = tb;
+                *b = ta;
             }
-            b.node = b.node->next;
         }
-        a.node = a.node->next;
     }
 }
 
