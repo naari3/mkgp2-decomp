@@ -107,7 +107,7 @@ extern char *RankLog_data_806CF1E8;
 extern char lbl_806D4A44[4];
 extern char lbl_806D4DD8[5];
 extern char lbl_806D4DE0[7];
-extern char RankLog_bss_805D311C[0x200];
+extern char g_titleTextBuf[0x200];
 extern int isJapanese(void);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void *memset(void *p, int c, unsigned long n);
@@ -725,20 +725,20 @@ char *get_title_name(void *self, int title, unsigned char count, int unused, int
     tstr = TitleStr(title);
     switch (((const TitleEntry *)((const char *)tbl + off))->type) {
     case 0:
-        sprintf(RankLog_bss_805D311C, lbl_806D4DD8, tstr, NameStr(name));
+        sprintf(g_titleTextBuf, lbl_806D4DD8, tstr, NameStr(name));
         break;
     case 1:
-        sprintf(RankLog_bss_805D311C, tstr);
+        sprintf(g_titleTextBuf, tstr);
         break;
     case 2:
-        sprintf(RankLog_bss_805D311C, lbl_806D4DE0, count, tstr, NameStr(name));
+        sprintf(g_titleTextBuf, lbl_806D4DE0, count, tstr, NameStr(name));
         break;
     default:
-        memset(RankLog_bss_805D311C, 0, 0x200);
+        memset(g_titleTextBuf, 0, 0x200);
         DebugPrintf("title name error %d %d %d\n", title, count, name);
         break;
     }
-    return RankLog_bss_805D311C;
+    return g_titleTextBuf;
 }
 #pragma auto_inline reset
 

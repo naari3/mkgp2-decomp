@@ -25,7 +25,7 @@ extern const float lbl_806D4E5C;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 extern unsigned int Tachometer_data_80411E20[];
-extern unsigned int Tachometer_bss_805D3320[];
+extern unsigned int g_tachSprites[];
 
 /* --- function index (1 fns, .text 0x800AB324..0x800AB6BC) ---
  * [  0] 0x800AB324 size:0x398   global Tachometer_RenderDigits
@@ -66,31 +66,31 @@ int Tachometer_RenderDigits(void) {
 
         x1 = TACH_F(FLOAT_806d1468) + s_tachPos[2].x - TACH_F(FLOAT_806d1474);
         y1 = TACH_F(FLOAT_806d146c) + s_tachPos[2].y;
-        SpriteLayer_SetResource(Tachometer_bss_805D3320[2], Tach_GlyphRes(s_tachGlyph[speed % 10]));
-        SpriteHandle_SetPos(Tachometer_bss_805D3320[2], x1, y1);
-        SpriteHandle_SetActiveFlag(Tachometer_bss_805D3320[2], 1);
+        SpriteLayer_SetResource(g_tachSprites[2], Tach_GlyphRes(s_tachGlyph[speed % 10]));
+        SpriteHandle_SetPos(g_tachSprites[2], x1, y1);
+        SpriteHandle_SetActiveFlag(g_tachSprites[2], 1);
 
         x2 = TACH_F(FLOAT_806d1468) + s_tachPos[1].x - TACH_F(FLOAT_806d1474);
         y2 = TACH_F(FLOAT_806d146c) + s_tachPos[1].y;
-        SpriteLayer_SetResource(Tachometer_bss_805D3320[3], Tach_GlyphRes(s_tachGlyph[speed / 10 % 10]));
-        SpriteHandle_SetPos(Tachometer_bss_805D3320[3], x2, y2);
-        SpriteHandle_SetActiveFlag(Tachometer_bss_805D3320[3], 1);
+        SpriteLayer_SetResource(g_tachSprites[3], Tach_GlyphRes(s_tachGlyph[speed / 10 % 10]));
+        SpriteHandle_SetPos(g_tachSprites[3], x2, y2);
+        SpriteHandle_SetActiveFlag(g_tachSprites[3], 1);
 
         x3 = TACH_F(FLOAT_806d1468) + s_tachPos[0].x - TACH_F(FLOAT_806d1474);
         y3 = TACH_F(FLOAT_806d146c) + s_tachPos[0].y;
-        SpriteLayer_SetResource(Tachometer_bss_805D3320[4], Tach_GlyphRes(s_tachGlyph[speed / 100 % 10]));
-        SpriteHandle_SetPos(Tachometer_bss_805D3320[4], x3, y3);
-        SpriteHandle_SetActiveFlag(Tachometer_bss_805D3320[4], 1);
+        SpriteLayer_SetResource(g_tachSprites[4], Tach_GlyphRes(s_tachGlyph[speed / 100 % 10]));
+        SpriteHandle_SetPos(g_tachSprites[4], x3, y3);
+        SpriteHandle_SetActiveFlag(g_tachSprites[4], 1);
 
-        SpriteHandle_SetPos(Tachometer_bss_805D3320[0], lbl_806D4E50 + TACH_F(FLOAT_806d1468) - TACH_F(FLOAT_806d1474),
+        SpriteHandle_SetPos(g_tachSprites[0], lbl_806D4E50 + TACH_F(FLOAT_806d1468) - TACH_F(FLOAT_806d1474),
                     lbl_806D4E54 + TACH_F(FLOAT_806d146c));
-        SpriteHandle_SetActiveFlag(Tachometer_bss_805D3320[0], 1);
-        SpriteHandle_SetPos(Tachometer_bss_805D3320[1], lbl_806D4E58 + TACH_F(FLOAT_806d1468) - TACH_F(FLOAT_806d1474),
+        SpriteHandle_SetActiveFlag(g_tachSprites[0], 1);
+        SpriteHandle_SetPos(g_tachSprites[1], lbl_806D4E58 + TACH_F(FLOAT_806d1468) - TACH_F(FLOAT_806d1474),
                     lbl_806D4E5C + TACH_F(FLOAT_806d146c));
-        SpriteHandle_SetActiveFlag(Tachometer_bss_805D3320[1], 1);
+        SpriteHandle_SetActiveFlag(g_tachSprites[1], 1);
         for (i = 0; i < 5; i++) {
-            SpriteHandle_SetScale(Tachometer_bss_805D3320[i], TACH_F(FLOAT_806cf25c), TACH_F(FLOAT_806cf25c));
-            SpriteHandle_RecomputeCull(Tachometer_bss_805D3320[i]);
+            SpriteHandle_SetScale(g_tachSprites[i], TACH_F(FLOAT_806cf25c), TACH_F(FLOAT_806cf25c));
+            SpriteHandle_RecomputeCull(g_tachSprites[i]);
         }
     }
     return 1;
