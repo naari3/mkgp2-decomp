@@ -21,7 +21,7 @@ struct GameModeBase {
 
 #include "game/types/EnvironmentMgr.h"
 
-#include "game/types/RaceCamera.h"
+#include "game/types/clShadow.h"
 
 struct CarObject {
     unsigned char data[0x118];
@@ -69,7 +69,7 @@ struct TaMode : GameModeBase {
     void *pad18;
     clCamera *scene;                /* 0x1C */
     void *pad20[2];
-    RaceCamera *camera;            /* 0x28 */
+    clShadow *camera;            /* 0x28 */
     RaceHud *hud;                  /* 0x2C */
     void *pad30;
     int finishFrames;              /* 0x34 */
@@ -115,7 +115,7 @@ extern int g_kartVariant;
 extern int g_playerKartSlot;
 extern int g_kartStartSlot;
 extern void *g_raceRenderTarget;
-extern RaceCamera *g_raceCamera;
+extern clShadow *g_raceCamera;
 extern CarObject *g_carObjects[4];
 extern ItemSelect *g_itemSelects[4];
 extern PlayerData g_playerData;
@@ -166,8 +166,8 @@ void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
 void *GetCourseDataPtr(void);
-void *HSD_LObjLoadDesc(void *desc);
-void SetActiveCamera(int index, RaceCamera *cam);
+HSD_LObj *HSD_LObjLoadDesc(void *desc);
+void SetActiveCamera(int index, clShadow *cam);
 void *GetRaceContextPtr(void);
 void RankingTable_Init(void *ctx);
 void *GetCourseBgmEntry(void);
@@ -225,7 +225,8 @@ extern int TaMode_Init_bss_806D13CC, g_characterId, TaMode_FrameUpdate_bss_806D1
 extern unsigned char TaMode_FrameUpdate_bss_806D13A0, lbl_806D13A1, TaMode_FrameUpdate_bss_806D13B8;
 extern CarObject *g_taGhostCar;
 extern PathManager *TaMode_FrameUpdate_bss_806D13A4;
-extern void *TaMode_FrameUpdate_bss_806D1390, *TaMode_FrameUpdate_bss_806D1388, *TaMode_FrameUpdate_bss_806D13C8;
+extern void *TaMode_FrameUpdate_bss_806D1390, *TaMode_FrameUpdate_bss_806D1388;
+extern HSD_LObj *TaMode_FrameUpdate_bss_806D13C8;
 extern unsigned long TaMode_FrameUpdate_bss_806D138C;
 extern TaSound *g_taSound;
 extern float TaMode_FrameUpdate_data_806CF19C;
