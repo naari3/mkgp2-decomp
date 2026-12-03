@@ -46,7 +46,7 @@ void *CarObject_GetRenderObj(CarObject *car);
 unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char RenderObj_UseItem(void *ro, int a, int b);
 void CarObject_ApplyDriftBoost(CarObject *car, int kind, float amount);
-void fn_8023E1E4(void *p, int a, int b);
+void ItemSelectChildSprite_SetItem(void *p, int a, int b);
 void SetRumbleOutput(int a, int b);
 void KartItem_UpdateShadowBillboardAndViewport(CarObject *car, void *view, int a);
 float KartMovement_GetVelocityMagnitude(void *ro);
@@ -126,7 +126,7 @@ extern "C" void JumpDistanceMode_HandlePhysics(clCGameDN *self) {
             buttons = pad->GetButton(0xE7FF);
             if (Input_IsItemButtonPressed(pad->GetButton(0xE3FF)) && RenderObj_UseItem(CarObject_GetRenderObj(self->car), 0, 0)) {
                 CarObject_ApplyDriftBoost(self->car, 5, lbl_806DADB0);
-                fn_8023E1E4(self->itemSlot, -1, 0);
+                ItemSelectChildSprite_SetItem(self->itemSlot, -1, 0);
                 SetRumbleOutput(0, 0);
                 SetRumbleOutput(1, 0);
             }

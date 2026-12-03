@@ -10,7 +10,7 @@ static inline unsigned char HasOverlayFlag(ChoiceStatus *status) {
     if ((status->bits & 0x40000000ULL) == 0) return 0;
     return 1;
 }
-extern "C" void fn_8023E324(ItemSelectChildSprite *self, int active) {
+extern "C" void ItemSelectChildSprite_Update(ItemSelectChildSprite *self, int active) {
     switch (self->state) {
     case -1:
         if (g_countdownPhase < 4) {

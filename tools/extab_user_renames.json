@@ -752,9 +752,6 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/sound/SoundMgr_PointSetNew.cpp": {
-    "__ct__11AmbPointSetFP10SpawnEntry": "fn_8016C94C"
-  },
   "src/game/ItemBox_8016CC04.cpp": {
     "__ct__9GXChannelFPvPvii": "GXChannel_Init",
     "PushTransform__9GXChannelFPA4_f": "GXChannel_PushTransform",
@@ -6607,7 +6604,8 @@
     "__vt__13MenuSceneBase": "__vt__13clHidaka_base",
     "__ct__13MenuJointViewFii": "__ct__16clCSSceneAttractFiPv",
     "__ct__16MenuInputManagerFv": "InputManager_Init",
-    "__ct__11MenuScene3DFPc": "Scene3D_Init",
+    "__ct__8clCameraFPCc": "Scene3D_Init",
+    "DebugFlush__8clCameraFv": "CObj_DebugVizPathFlush",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
     "__ct__12GameModeBaseFv": "GameMode_BaseInit",
@@ -7019,9 +7017,6 @@
     "__dt__13WarpInitValueFv": "dtor_800A9CC8",
     "@91": "@etb_80009E04",
     "@92": "@eti_800225A4"
-  },
-  "src/game/mapeffect/PointListConstruct.cpp": {
-    "__ct__9PointListFPC10SpawnPoint": "fn_8016C94C"
   },
   "src/game/clMenuInput.cpp": {
     "__nw__FUl": "Alloc",

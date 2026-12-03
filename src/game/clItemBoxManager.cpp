@@ -31,8 +31,8 @@ void clItemBoxManager_Bind(int index);
 void clItemBoxManager_UnbindCurrent(void);
 void clItemBoxManager_TeardownAssets(void);
 void clItemBoxManager_LoadAssets(void);
-void fn_8016CB4C(void);
-void fn_8016CBAC(void *table);
+void clItemboxCheck_Destroy(void);
+void clItemboxCheck_Create(void *table);
 }
 class ScopedTimer_p5 {
 public:
@@ -212,7 +212,7 @@ clItemBoxManager_LoadAssets();
 for (entry = static_cast<const ItemBoxSpawnEntry *>(table); !IsSpawnTableTerminator(entry); ++entry) {
 boxes.push_back(clItemBox_FactoryCreate(entry));
 }
-fn_8016CBAC(table);
+clItemboxCheck_Create(table);
 }
 }
 template <> teSingleton<clItemBoxManager>::~teSingleton() {}
@@ -418,8 +418,8 @@ void clItemBoxManager_Bind(int index);
 void clItemBoxManager_UnbindCurrent(void);
 void clItemBoxManager_TeardownAssets(void);
 void clItemBoxManager_LoadAssets(void);
-void fn_8016CB4C(void);
-void fn_8016CBAC(void *table);
+void clItemboxCheck_Destroy(void);
+void clItemboxCheck_Create(void *table);
 }
 class ScopedTimer {
 public:
@@ -500,7 +500,7 @@ for (it = boxes.begin(); it != boxes.end(); ++it) {
 delete static_cast<clItemBox *>(*it);
 }
 clItemBoxManager_TeardownAssets();
-fn_8016CB4C();
+clItemboxCheck_Destroy();
 }
 
 /* ==== game/clItemBox_FactoryCreate.cpp (0x8005f5d8) ==== */
