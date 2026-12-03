@@ -794,9 +794,18 @@ trees take about 10 GB with `--keep`.
 - A spawner callback that addresses its children from `self + 0xCC` is using
   the `DrawEffectLinks` view (types/DrawEffect.h): take
   `(DrawEffectLinks *)&self->target` once and index `children[]` from it.
-- `Mtx44_TransformVec3` takes its input by pointer in C callers: write the
-  copy as a named local (`local = self->pos; f(&out, m, &local)`); a by-value
-  prototype puts the copy in a different stack slot.
+- Effect code passes `Vec` BY VALUE to `Mtx44_TransformVec3`,
+  `VfxSlot_SetPositionFromVec`, `VfxSlot_SetRotationXYZFromVec`, `Vec3_Lerp`
+  and the ground probes: the `c1 = pos; f(&pos, m, &c1)` named copies in the
+  sources are stand-ins for those argument temporaries. MWCC lays the
+  temporaries out below every named local, in order of use (first use
+  highest). So in one function either every such call is spelled with a named
+  copy (declared in order of use, last) or every one is by value; mixing the
+  two moves stack slots. Where a file needs both, keep the pointer prototype
+  and call the by-value sites through a `static inline f_ByValue(..., Vec v)`
+  wrapper: its parameter is allocated like an argument temporary
+  (DrawEffectItemFx.c). A proper restoration would make the prototypes
+  by-value in DrawEffectAccess.h (44 users).
 - `-inline deferred` C++ class files: Jyugemu flags (JyugemuFlag.cpp,
   JyugemuReverseFlag.cpp) follow the MapEffectFA pattern; when a member
   only matches as "wrapper calling an inline member", keep the inline member

@@ -9,6 +9,7 @@
 
 #include "game/types/Vec3f.h"
 #include "game/types/HSD_JObj.h"
+#include "game/types/clNormal3D.h"
 struct CourseObjTrail {
     float time;
     Vec3f offset;
@@ -34,9 +35,9 @@ extern struct CourseObj *g_coinRows;
 extern int g_coinRowCount;
 extern const float lbl_806D73E8;
 extern const float lbl_806D73EC;
-extern void *g_itemCoinModel;
-extern void *g_marioCoinModel;
-extern void *g_coinSparkleModel;
+extern clNormal3D *g_itemCoinModel;
+extern clNormal3D *g_marioCoinModel;
+extern clNormal3D *g_coinSparkleModel;
 extern const float lbl_806D7404;
 
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);

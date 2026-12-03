@@ -158,13 +158,13 @@ struct PlayerCar : CtorCar {
 struct ItemSlot { char data[0x44]; ItemSlot(int arg); ~ItemSlot(); };
 #include "game/types/LakituStart.h"
 #include "game/types/clCamera.h"
-struct ChallengeGoalCamera { char data[8]; ChallengeGoalCamera(); ~ChallengeGoalCamera(); };
+#include "game/types/ChallengeGoalCamera.h"
 struct KartMovement {
     char data[0x324];
     KartMovement(const KartMovement &src);
     ~KartMovement();
 };
-struct HUD { char data[0x80]; HUD(int); ~HUD(); };
+#include "game/types/HUD.h"
 struct SpriteHandle;
 extern "C" void SpriteHandle_Destroy(SpriteHandle *);
 #include "game/types/clCGameDN.h"

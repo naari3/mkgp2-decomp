@@ -299,8 +299,6 @@ unsigned char TaskBucket_UpdateGroup(void *, int);
 void JObj_Show(void *, HSD_JObj *, int);
 void JObj_Hide(void *, HSD_JObj *, int);
 void Occluder_FreeAll();
-void __dt__6CasterFv(void *, int);
-void __dt__14ZoneVisibilityFv(void *, int);
 void clModelMgr_Delete(clModelMgr *, int);
 void DistanceSwitchList_Destroy(void *, int);
 void clMapAnimManager_Dtor(void *, int);
@@ -731,12 +729,12 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
     if (self) {
         Occluder_FreeAll();
         for (int i = 0; i < 8; ++i) {
-            if (self->renderers[i]) __dt__6CasterFv(self->renderers[i], 1);
+            if (self->renderers[i]) delete self->renderers[i];
             self->renderers[i] = 0;
         }
-        if (self->secondaryRenderer) __dt__6CasterFv(self->secondaryRenderer, 1);
+        if (self->secondaryRenderer) delete self->secondaryRenderer;
         self->secondaryRenderer = 0;
-        if (self->zoneVisibility) __dt__14ZoneVisibilityFv(self->zoneVisibility, 1);
+        if (self->zoneVisibility) delete self->zoneVisibility;
         self->zoneVisibility = 0;
         if (self->effects) clModelMgr_Delete(self->effects, 1);
         self->effects = 0;

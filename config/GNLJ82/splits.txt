@@ -2826,64 +2826,14 @@ game/KartFxBurnout.cpp:
 	extabindex  start:0x80022DFC end:0x80022E08
 	.text       start:0x800BC26C end:0x800BD1BC
 
-game/KartFxExhaustRay.c:
-	extab       start:0x8000A868 end:0x8000A878
-	extabindex  start:0x80022E08 end:0x80022E20
-	.text       start:0x800BD1BC end:0x800BDD74
+game/DrawEffectItemFx.c:
+	extab       start:0x8000A868 end:0x8000A8C8
+	extabindex  start:0x80022E08 end:0x80022E98
+	.text       start:0x800BD1BC end:0x800C0398
 	.rodata     start:0x80329E20 end:0x8032A430
 
 game/autodata/rodata_8032A430.c:
 	.rodata     start:0x8032A430 end:0x8032A7E0
-
-game/EffectVfx9_DriftSpark_Tick.c:
-	extab       start:0x8000A878 end:0x8000A880
-	extabindex  start:0x80022E20 end:0x80022E2C
-	.text       start:0x800BDD74 end:0x800BE21C
-
-game/EffectVfx16_StarItemBurst_Tick.c:
-	extab       start:0x8000A880 end:0x8000A888
-	extabindex  start:0x80022E2C end:0x80022E38
-	.text       start:0x800BE21C end:0x800BE3A0
-
-game/EffectVfx15_StarItemAura_Tick.c:
-	extab       start:0x8000A888 end:0x8000A890
-	extabindex  start:0x80022E38 end:0x80022E44
-	.text       start:0x800BE3A0 end:0x800BE5A0
-
-game/EffectVfx13or14_MushroomDust_Tick.c:
-	extab       start:0x8000A890 end:0x8000A898
-	extabindex  start:0x80022E44 end:0x80022E50
-	.text       start:0x800BE5A0 end:0x800BE8E4
-
-game/EffectVfx13_14_84_85_BoostSpark_Tick.c:
-	extab       start:0x8000A898 end:0x8000A8A0
-	extabindex  start:0x80022E50 end:0x80022E5C
-	.text       start:0x800BE8E4 end:0x800BEF18
-
-game/EffectVfx134_KartHitBurst_Tick.c:
-	extab       start:0x8000A8A0 end:0x8000A8A8
-	extabindex  start:0x80022E5C end:0x80022E68
-	.text       start:0x800BEF18 end:0x800BF174
-
-game/EffectVfx29_30_Item4SubFlame_Tick.c:
-	extab       start:0x8000A8A8 end:0x8000A8B0
-	extabindex  start:0x80022E68 end:0x80022E74
-	.text       start:0x800BF174 end:0x800BF4D4
-
-game/EffectItem4SpawnSubFlamePair_Tick.c:
-	extab       start:0x8000A8B0 end:0x8000A8B8
-	extabindex  start:0x80022E74 end:0x80022E80
-	.text       start:0x800BF4D4 end:0x800BF5B0
-
-game/EffectItemChainIndicator_Tick.c:
-	extab       start:0x8000A8B8 end:0x8000A8C0
-	extabindex  start:0x80022E80 end:0x80022E8C
-	.text       start:0x800BF5B0 end:0x800C0004
-
-game/EffectVfx6D_KartSmokeSpark_Tick.c:
-	extab       start:0x8000A8C0 end:0x8000A8C8
-	extabindex  start:0x80022E8C end:0x80022E98
-	.text       start:0x800C0004 end:0x800C0398
 
 game/KartFxDispatchE.cpp:
 	extab       start:0x8000A8C8 end:0x8000A8D0

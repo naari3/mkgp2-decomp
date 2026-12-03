@@ -18,7 +18,7 @@
  * sprite description (SpriteTex801F and friends).
  *
  * Compiler: GC/2.6. The rect/position helpers (TextureSprite_SetRect, SpriteTex_SetRect,
- * fn_801F6F7C, ScrollState_SetPos) take a NON-const pointer: under 2.5+ a
+ * ScrollState_SetPosHalfVel, ScrollState_SetPos) take a NON-const pointer: under 2.5+ a
  * pointer-to-const parameter gets its own alias set and its loads would be
  * hoisted above the stack stores before them. */
 #include "game/types/size_t.h"
@@ -775,7 +775,7 @@ void ScrollState_SetPos(ScrollState *s, Vec2f *pos, float speed) {
     Wrap(s);
 }
 
-void fn_801F6F7C(ScrollState *s, Vec2f *base, float speed) {
+void ScrollState_SetPosHalfVel(ScrollState *s, Vec2f *base, float speed) {
     float x = base->x;
     float y = base->y;
 
