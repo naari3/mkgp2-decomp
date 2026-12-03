@@ -173,7 +173,6 @@ extern int g_ccClass;
 extern int g_gameMode;
 
 extern const float lbl_806D9AF8;
-extern void MemoryManager_TimedFree(void *p);
 extern void FlowTimer_Set(float level);
 
 extern unsigned char *SyncSlot_GetRecv(void);

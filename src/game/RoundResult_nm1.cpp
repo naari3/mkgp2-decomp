@@ -10,18 +10,8 @@ extern "C" {
 extern unsigned char lbl_80679E00[0x24];
 extern const char lbl_803F0A40[];
 extern const char lbl_803F0A58[];
-extern int g_gameMode;
-extern int g_cupId;
-extern int g_roundIndex;
-extern int g_ccClass;
-extern int g_finalRacePosition;
-extern unsigned char g_raceEnded;
 #include "game/types/PlayerData.h"
-extern PlayerData g_playerData;
 void DebugPrintf(const char *fmt, ...);
-void *memset(void *dst, int c, unsigned long n);
-unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
-unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mode);
 }
 
 struct RoundResult {

@@ -2,16 +2,6 @@
 #include "game/FadeLogo.h"
 
 extern "C" {
-extern const int lbl_803C3E50[6];
-extern const float lbl_806DAE60;
-extern const float lbl_806DAE64;
-extern const float lbl_806DAE68;
-extern const float lbl_806DAE6C;
-extern const float lbl_806DAE70;
-extern const float lbl_806DAE74;
-extern const float lbl_806DAE78;
-extern const float lbl_806DAE7C;
-extern const float lbl_806DAE80;
 extern const float lbl_806DAE88;
 extern const float lbl_806DAE8C;
 extern const float lbl_806DAE90;
@@ -20,7 +10,6 @@ extern int g_countdownPhase;
 extern int g_gameMode;
 void PreloadResource(int res);
 void ReleaseResource(int res);
-void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);
 void SpriteHandle_SetActiveFlag(int sprite, int active);

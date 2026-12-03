@@ -54,32 +54,8 @@ struct Confetti {
     int color;
 };
 
-struct ConfettiField {
-    int f0;
-    int f4;
-    float size;
-    int count;
-    float f10, f14, f18;
-    Confetti *pieces;
-    int timer;
-
-    ConfettiField();
-    ~ConfettiField();
-    void Draw();
-    void Update();
-    float Rand48() {
-        if (++f4 >= 48) {
-            f4 = 0;
-        }
-        return lbl_80495A94[f4];
-    }
-    float Rand64() {
-        if (++f0 >= 64) {
-            f0 = 0;
-        }
-        return lbl_80495994[f0];
-    }
-};
+#define CONFETTIFIELD_RAND
+#include "game/types/ConfettiField.h"
 
 struct GXColorRGBA {
     unsigned char r, g, b, a;
@@ -195,11 +171,11 @@ void ConfettiField::Update() {
     for (i = 0; i < 72; i++) {
         if (pieces[i].active) {
             bottom = t * pieces[i].mtx[2][3];
-            PSMTXRotRad(rot, 'X', f10 * pieces[i].rot[0]);
+            PSMTXRotRad(rot, 'X', spinSpeed * pieces[i].rot[0]);
             PSMTXConcat(pieces[i].mtx, rot, pieces[i].mtx);
-            PSMTXRotRad(rot, 'Y', f10 * pieces[i].rot[1]);
+            PSMTXRotRad(rot, 'Y', spinSpeed * pieces[i].rot[1]);
             PSMTXConcat(pieces[i].mtx, rot, pieces[i].mtx);
-            PSMTXRotRad(rot, 'Z', f10 * pieces[i].rot[2]);
+            PSMTXRotRad(rot, 'Z', spinSpeed * pieces[i].rot[2]);
             PSMTXConcat(pieces[i].mtx, rot, pieces[i].mtx);
             up.x = lbl_806D7868;
             up.y = lbl_806D7870;
@@ -208,7 +184,7 @@ void ConfettiField::Update() {
             v.y = pieces[i].mtx[1][2];
             v.z = pieces[i].mtx[2][2];
             d = Vec3_Dot(&v, &up);
-            pieces[i].mtx[1][3] -= f18 * (lbl_806D7874 + (lbl_806D7878 - (d < lbl_806D7868 ? -d : d)));
+            pieces[i].mtx[1][3] -= fallSpeed * (lbl_806D7874 + (lbl_806D7878 - (d < lbl_806D7868 ? -d : d)));
             v.x = pieces[i].mtx[0][0];
             v.y = pieces[i].mtx[1][0];
             v.z = pieces[i].mtx[2][0];
@@ -216,7 +192,7 @@ void ConfettiField::Update() {
             v.x = pieces[i].mtx[0][1];
             v.y = pieces[i].mtx[1][1];
             v.z = pieces[i].mtx[2][1];
-            pieces[i].mtx[0][3] -= f14 * (d * Vec3_Dot(&v, &up));
+            pieces[i].mtx[0][3] -= swaySpeed * (d * Vec3_Dot(&v, &up));
             if (pieces[i].mtx[1][3] < bottom - size) {
                 pieces[i].active = 0;
             }
@@ -236,7 +212,7 @@ void ConfettiField::Update() {
             pieces[i].rot[0] = lbl_806D7888 * Rand48() - lbl_806D7878;
             pieces[i].rot[1] = lbl_806D7888 * Rand48() - lbl_806D7878;
             pieces[i].rot[2] = lbl_806D7888 * Rand48() - lbl_806D7878;
-            timer = count;
+            timer = spawnInterval;
         }
     }
 }
@@ -255,15 +231,15 @@ ConfettiField::ConfettiField() {
     OrthoCam_Acquire();
     PreviewLight_Acquire();
     size = lbl_806D788C;
-    count = 10;
-    f10 = lbl_806D7890;
-    f14 = lbl_806D7894;
-    f18 = lbl_806D7898;
+    spawnInterval = 10;
+    spinSpeed = lbl_806D7890;
+    swaySpeed = lbl_806D7894;
+    fallSpeed = lbl_806D7898;
     pieces = (Confetti *)FUN_8003b120(72 * sizeof(Confetti));
     for (i = 0; i < 72; i++) {
         pieces[i].active = 0;
     }
     timer = 0;
-    f0 = 0;
-    f4 = 0;
+    rand64Idx = 0;
+    rand48Idx = 0;
 }

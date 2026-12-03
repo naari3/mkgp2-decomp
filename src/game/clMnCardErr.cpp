@@ -10,7 +10,6 @@
 #include "game/types/FlowController.h"
 
 extern "C" {
-extern const int lbl_806DA848;
 extern int g_cardErrorCode;
 extern int g_cardErrorAction;
 
@@ -18,12 +17,8 @@ extern const float lbl_806DA830;
 extern const float lbl_806DA834;
 extern const float lbl_806DA838;
 extern const float lbl_806DA83C;
-extern PlayerData g_playerData;
-void TweenI_Set(clCounterInterface *fader, int a, int b, int c);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int mode);
-void card_eject_init(void);
-void PlayerData_Reset(PlayerData *data, int mode);
 }
 
 

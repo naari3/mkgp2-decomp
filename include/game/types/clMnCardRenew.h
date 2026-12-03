@@ -31,7 +31,6 @@ extern unsigned char g_cardRenewSaving;
 extern int g_cardRenewWriteStep; extern const int lbl_806D1A98;
 extern clTimerDisp *g_flowCardFader;
 extern char CardCreditFlow_rodata_803EEF00[];
-extern void *__vt__13clMnCardRenew[];
 extern const float lbl_806DBE34,lbl_806DBE38,lbl_806DBE3C,lbl_806DBE48,lbl_806DBE4C,lbl_806DBE50,lbl_806DBE54,lbl_806DBE58;
 void ChoicePanel_Draw(ChoicePanel*); void FlowPanel_Draw(FlowPanel*); void CoinCounter_Update(CoinCounter*); void SpritePairOwner_Draw(SpritePairOwner*);
 void FlowPanel_Update(FlowPanel*,int); void FlowPanel_Close(FlowPanel*); void clFlowKart_SetupTextLayout(FlowPanel*,int);
@@ -49,7 +48,6 @@ void clTimerDisp_SetTime(clTimerDisp*,float);
 unsigned char Sci2Card_GetReceiptTestFlag(); void card_save_trigger(int); unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSave(int); int card_rw_get_substate(); int CardRW_GetSubState();
 void card_eject_init(); unsigned char card_eject_state_machine(); int CardErr_CheckEject(int);
 void *ItemDisplay_GetOrCreate(); void ItemDisplay_Start(void*,int); void DebugPrintf(const char*,...);
-void Draw__13clMnCardRenewFv(clMnCardRenew*); void Update__13clMnCardRenewFv(clMnCardRenew*); void Create__13clMnCardRenewFv(clMnCardRenew*); void Eject__13clMnCardRenewFv(clMnCardRenew*); void SelectYes__13clMnCardRenewFv(clMnCardRenew*); void SelectNo__13clMnCardRenewFv(clMnCardRenew*); void Select__13clMnCardRenewFv(clMnCardRenew*);
 }
 static inline bool CreditUnavailable(clMnCardRenew *s) {
  if(CreditMgr_GetPlayState(0)==3) return 1;

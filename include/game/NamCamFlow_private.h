@@ -145,7 +145,6 @@ void ResCtrl_Clear(ResCtrl *);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
 void *TextRenderer_GetInstance();
 void TextRenderer_Draw(void *, TextManager *, int);
-extern const float NamCamFlow_rodata_803BE434[];
 extern const float lbl_806DA588, lbl_806DA590, lbl_806DA594;
 extern const float lbl_806DA5C8, lbl_806DA5D8, lbl_806DA5DC;
 extern const int lbl_806DA854;
@@ -161,7 +160,6 @@ struct NamCamLayout {
     int icons[11][4];
     int modeLabels[11][2];
 };
-extern const NamCamLayout NamCamFlow_rodata_803BDF20;
 struct NamCamPlayerInput {
     virtual void key0();
     virtual void key1();

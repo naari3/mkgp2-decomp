@@ -32,6 +32,7 @@ typedef struct RRRivalAI {
 
 C_REGION_END
 #pragma cplusplus on
+#include "game/types/clCamera.h"
 /* scene camera object (self->scene) */
 struct RRScene {
     virtual void v08();
@@ -41,7 +42,7 @@ struct RRScene {
 
 /* The mini-game classes (RTTI names "clCGameRB", "clCGame", "clJobRunner"). */
 #include "game/types/clJobRunner.h"
-struct RICarObject; struct RILakituStart; struct RIInputManager; struct RIScene3D;
+struct RICarObject; struct RILakituStart; struct RIInputManager; 
 struct RIGoalCamera; struct RICamera; struct RIPathManager; struct RIHUD;
 struct RICollChecker; struct RIRival;
 struct clCGame : clJobRunner {
@@ -59,7 +60,7 @@ struct clCGameRB : clCGame {
     RICarObject *car;
     RILakituStart *lakitu;
     RIInputManager *input;
-    RIScene3D *scene;
+    clCamera *scene;
     RIGoalCamera *goalCam;
     RICamera *camera;
     int renderTarget;
@@ -1773,7 +1774,7 @@ extern void DrawManager_GetOrCreate();
 extern void *GetCourseDataPtr(void);
 extern float GetCourseStartYaw(void);
 extern int GetDisplayBufferIndex(void);
-extern int *GetKartModelNameEntry(int chara, int arg);
+extern const char **GetKartModelNameEntry(int chara, int arg);
 extern void GetStartPosition(int idx, float *x, float *y, float *z);
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern void ItemObjectManager_Init();
@@ -1868,7 +1869,6 @@ struct RIRivalCar : RICarObject {
         : RICarObject(6, 0, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 0, lod, 0, 0) {}
 };
 struct RILakituStart { char data[0x58]; RILakituStart(const void *data, int arg, float x, float y, float z); };
-struct RIScene3D { char data[0x3084]; RIScene3D(int name); };
 struct RIGoalCamera { char data[8]; RIGoalCamera(); };
 struct RIHUD { char data[0x80]; RIHUD(RIPathManager *path); };
 struct RIWeatherSystem { char data[0x1B4]; RIWeatherSystem(int arg); };
@@ -1934,7 +1934,7 @@ clCGameRB::clCGameRB() {
     rival = new RIRival(path, 1, course);
     rival->render = CarObject_GetRenderObj(car);
     lakitu = new RILakituStart(lbl_8035C22C, 0, 0.0f, 0.0f, 0.0f);
-    scene = new RIScene3D(*GetKartModelNameEntry((int)g_characterId, -1));
+    scene = new clCamera(*GetKartModelNameEntry((int)g_characterId, -1));
     goalCam = new RIGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);

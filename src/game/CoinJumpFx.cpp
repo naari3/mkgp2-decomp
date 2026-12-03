@@ -29,11 +29,6 @@ static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, CoinJumpVec a1) 
 #endif
 void VfxSlot_SetRotationZ(float, void *);
 void VfxSlot_SetScaleUniform(float, void *);
-void VfxSlot_SetUVScroll(void *,float,float);
-void VfxSlot_BindResourceEx(void *,int,int);
-CoinJumpEffect *DrawEffect_SpawnDirect(void (*)(CoinJumpEffect *));
-void DrawEffect_NoopUpdate(CoinJumpEffect *);
-void DrawEffect_Free(CoinJumpEffect *);
 void CoinJumpFx_UpdateParticleGrid(CoinJumpEffect *effect,const CoinJumpVec *position,float scale,float alpha) {
     if(effect) {
         float particleScale=1.8f*scale;

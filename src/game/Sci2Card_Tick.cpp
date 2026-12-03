@@ -8,7 +8,6 @@ extern const char lbl_803114D0[];
 void *FUN_8003b120(unsigned int size);
 void MemoryManager_Free(void *ptr);
 void *memset(void *dst, int val, unsigned int n);
-void *memcpy(void *dst, const void *src, unsigned int n);
 void DebugPrintf(const char *fmt, ...);
 int AmUart_Open1(unsigned char *rxBuf, unsigned short rxSize, unsigned char *txBuf,
                 unsigned short txSize, void *port);

@@ -52,17 +52,10 @@ extern unsigned int lbl_806D7AEC;
 extern const float lbl_806D7AF0;
 extern unsigned int lbl_806D7AF4;
 extern const float lbl_806D7AF8;
-extern unsigned int lbl_806D7B00;
 extern const float RankPanel_80144430_rodata_80361DCC[2][3];
 extern const float lbl_806D7B08;
 void MemoryManager_TimedFree(void *p);
 void Sprite_Destroy(void *s, int flag);
-extern void __unexpected();
-extern unsigned int __vt__17clCSPartsInerface[];
-extern unsigned int __vt__18clCSPartsTARanking[];
-extern void Alloc();
-extern void Sprite_InitWithAnim();
-extern void __construct_array();
 extern int g_cupId;
 extern int g_longRoundFlag;
 extern void *g_rankLog;
@@ -79,18 +72,9 @@ extern const float lbl_806D7B34;
 extern const float lbl_806D7B38;
 extern const float lbl_806D7B3C;
 extern const short RankPanel_80144430_rodata_80361D60[][2];
-extern void ResCtrl_Init();
 void SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
-extern const float lbl_806D7B4C;
-extern void dtor_80082960();
 void *FUN_8003b120(unsigned long n);
 void SharedPtr_Init(void *sp, void *p);
-extern void __dt__Q23std9exceptionFv();
-void Draw__18clCSPartsTARankingFv(RankPanel *self);
-void Update__18clCSPartsTARankingFv(RankPanel *self);
-void fn_801449D4(RankPanel *self);
-void fn_80144ADC(RankPanel *self);
-RankPanel *__dt__18clCSPartsTARankingFv(RankPanel *self, short flag);
 void clCSPartsTARanking_Show(RankPanel *self);
 void Tween_ctor(Pair *p);
 
@@ -168,7 +152,6 @@ extern const float RankPanel_80144430_rodata_80361DCC[2][3] = {
     {1180.0f, 410.0f, -360.0f},
 };
 }
-extern "C" void DebugPrintf(const char *, ...);
 
 
 static inline void DrawItem(PanelItem *p)

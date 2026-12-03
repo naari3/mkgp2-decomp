@@ -756,17 +756,10 @@ int fn_8017EB58(int msg, int a1, int arg, int a3, int sub) {
 
 }
 
+#include "game/types/clCamera.h"
+
 namespace view5 {
 
-struct HSD_CObj;
-
-class Scene3D {
-public:
-    virtual ~Scene3D();
-    HSD_CObj *cobj;
-    char pad08[0x307C];
-    Scene3D(const char *name);
-};
 
 class clNormal3D {
 public:
@@ -787,7 +780,7 @@ extern "C++" {
 extern clPathNode *lbl_806D163C;
 extern clPathNode *lbl_806D1640;
 extern unsigned int lbl_806D1614;
-extern Scene3D *lbl_806D1618;
+extern clCamera *lbl_806D1618;
 extern float lbl_806D161C;
 extern clNormal3D *lbl_806D1620;
 extern float lbl_806D1624;
@@ -800,14 +793,14 @@ extern const char lbl_80376B78[];
 extern char lbl_806D91C0[5];
 extern char lbl_806D91C8[2];
 void GXDrawDone(void);
-void SetCourseScene3D(Scene3D *scene);
+void SetCourseScene3D(clCamera *scene);
 void TransparentDraw_RemoveByOwner(int owner);
 void clNormal3D_SetFlags(clNormal3D *obj, unsigned int flags, int arg);
 void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
 int SceneDrawList_RegisterArchive(void *archive, int layer);
-void HSD_CObjSetEyePosition(HSD_CObj *cobj, Vec3f *pos);
-void HSD_CObjSetInterest(HSD_CObj *cobj, Vec3f *pos);
-void HSD_CObjSetRoll(HSD_CObj *cobj, float roll);
+void HSD_CObjSetEyePosition(HSDObj *cobj, Vec3f *pos);
+void HSD_CObjSetInterest(HSDObj *cobj, Vec3f *pos);
+void HSD_CObjSetRoll(HSDObj *cobj, float roll);
 void *Archive_GetCurrent(void *archive);
 const char *HSD_ArchiveGetPublicName(void *archive, int index);
 void DebugPrintf(const char *fmt, ...);
@@ -858,7 +851,7 @@ extern "C++" void fn_8017E824(const char *name) {
     if (name == 0) {
         return;
     }
-    lbl_806D1618 = new Scene3D(name);
+    lbl_806D1618 = new clCamera(name);
     lbl_806D1620 = new clNormal3D(name, 0);
     clNormal3D_SetFlags(lbl_806D1620, 0x40000000, 0);
     if (lbl_806D1618 == 0 || lbl_806D1620 == 0) {
@@ -884,7 +877,7 @@ extern "C++" void fn_8017E824(const char *name) {
         lbl_80677D0C.z = -1.0f;
         lbl_806D161C = 0.0f;
     }
-    HSD_CObj *cobj = lbl_806D1618->cobj;
+    HSDObj *cobj = lbl_806D1618->cobj;
     if (cobj != 0) {
         Vec3f at;
         at.x = 200.0f * lbl_80677D0C.x + lbl_80677D00.x;

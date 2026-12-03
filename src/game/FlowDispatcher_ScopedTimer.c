@@ -22,8 +22,6 @@ extern "C" void Profiler_RecordFrame(int, float);
 
 /* --- extern decls: sda21-referenced data --- */
 extern "C" const float lbl_806D2268;
-extern "C" float lbl_806D2280;
-extern "C" unsigned int lbl_806D2288;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */

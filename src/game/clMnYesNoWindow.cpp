@@ -77,7 +77,6 @@ extern "C" {
 void *__dynamic_cast(void *, int, void *, void *, int);
 extern unsigned char FlowTask_RTTI_806D02A0[8];
 extern unsigned char YesNoCursor_RTTI_806D02B8[8];
-extern unsigned char YesNoButton_RTTI_806D02B0[8];
 }
 
 
@@ -506,7 +505,6 @@ extern const float lbl_803C2694[3];
 extern "C" {
 void *__dynamic_cast(void *, int, void *, void *, int);
 extern unsigned char FlowTask_RTTI_806D02A0[8];
-extern unsigned char YesNoTask_RTTI_806D02A8[8];
 extern unsigned char YesNoButtonL_RTTI_806D02C0[8];
 extern unsigned char YesNoButtonR_RTTI_806D02C8[8];
 }
@@ -534,23 +532,7 @@ extern const float lbl_806DAB38;
 extern const float lbl_806DAB3C;
 extern const float lbl_806DAB98;
 extern const float lbl_806DABA4;
-extern const char lbl_803C2764[];
-extern const char lbl_803C2780[];
-extern FlowSceneList *g_yesNoTasks;
-extern int g_yesNoLayer;
 
-void YesNo_ShowButtonText(bool show);
-void clMnYesNoManager_Draw(void);
-void clMnYesNoManager_Update(void);
-int YesNo_IsOpen(void);
-int YesNo_Finish(void);
-int YesNo_Close(void);
-int YesNo_Open(int kind, unsigned char defYes);
-int YesNo_SetPromptActive(unsigned char v);
-unsigned char YesNo_GetPromptActive(void);
-int YesNo_SetChoice(int choice);
-void clMnYesNoManager_Free(void);
-void clMnYesNoManager_Load(int layer);
 }
 
 

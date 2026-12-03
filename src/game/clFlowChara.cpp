@@ -454,15 +454,12 @@ extern void Object_DtorWithGXSync(void *o, int del);
 extern void clRom_PurgeAll(void);
 extern void ReleaseResource(int id);
 extern void SpriteSystem_ReleaseResources(void);
-extern void __dt__13clFlowProcessFv(void *self, int del);
 
 
 
 
 }
 
-extern "C" {
-}
 
 /* ------------------------------------------------------------------ */
 /* -inline deferred: the definitions below come in reverse address order. */

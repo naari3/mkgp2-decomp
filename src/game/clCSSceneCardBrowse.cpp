@@ -65,9 +65,6 @@ public:
 
 extern "C" {
 void MemoryManager_TimedFree(void *p);
-extern void Alloc();
-extern void __throw();
-extern void LBuf_ctor();
 void HSD_StateInvalidate(int state);
 void SpriteHandle_DrawSingleLayer(int i);
 void PreviewModel_RenderLayer(int i);
@@ -117,37 +114,8 @@ extern const float lbl_806D83D4;
 extern const float lbl_806D83DC;
 extern const float lbl_806D83E0;
 extern const float lbl_806D83EC;
-extern const float lbl_806D83F8;
-extern const float lbl_806D83FC;
-extern const float lbl_806D8400;
-extern const float lbl_806D8404;
-extern const float lbl_806D8408;
-extern const float lbl_806D840C;
-extern const float lbl_806D8410;
-extern const float lbl_806D8414;
-extern const float lbl_806D8418;
-extern const float lbl_806D841C;
-extern const float lbl_806D8420;
-extern const float lbl_806D8424;
-extern const float lbl_806D8428;
 extern const float lbl_806D842C;
-extern const float lbl_806D8430;
-extern const float lbl_806D8434;
-extern const float lbl_806D843C;
-extern unsigned int lbl_806D8448;
 void Draw2D_TextF1ScaledAlpha(int layer, const void *s, float x, float y, float sx, float sy, float a, ...);
-extern const float lbl_806D8454;
-extern const float lbl_806D8458;
-extern const float lbl_806D845C;
-extern const float lbl_806D8460;
-extern const float lbl_806D8464;
-extern const float lbl_806D8470;
-extern const float lbl_806D8484;
-extern const float lbl_806D8488;
-extern const float lbl_806D848C;
-extern const float lbl_806D8490;
-extern const float lbl_806D8494;
-extern const float lbl_806D84A0;
 extern const float lbl_806D84B0;
 extern const float lbl_806D84B4;
 extern const float lbl_806D84B8;
@@ -168,54 +136,6 @@ void Draw2D_TextF0RGBA(int layer, const void *s, float x, float y, float r, floa
 void Draw2D_SpriteScaledRGBA(int layer, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int f);
 extern const char *Item_GetLocalizedVariantText(int, int);
 extern const char *Item_GetLocalizedName(int);
-extern const float lbl_806D84DC;
-extern const float lbl_806D84E0;
-extern const float lbl_806D84E4;
-extern const float lbl_806D84E8;
-extern const float lbl_806D84EC;
-extern const float lbl_806D84F0;
-extern const float lbl_806D84F4;
-extern const float lbl_806D84F8;
-extern const float lbl_806D84FC;
-extern const float lbl_806D8500;
-extern const float lbl_806D8504;
-extern const float lbl_806D8508;
-extern const float lbl_806D850C;
-extern const float lbl_806D8510;
-extern const float lbl_806D8514;
-extern const float lbl_806D8518;
-extern const float lbl_806D851C;
-extern const float lbl_806D8520;
-extern const float lbl_806D8524;
-extern const float lbl_806D8528;
-extern const float lbl_806D852C;
-extern const float lbl_806D8530;
-extern const float lbl_806D8534;
-extern const float lbl_806D8538;
-extern const float lbl_806D853C;
-extern const float lbl_806D8540;
-extern const float lbl_806D8544;
-extern const float lbl_806D8548;
-extern const float lbl_806D854C;
-extern const float lbl_806D8550;
-extern const float lbl_806D8554;
-extern const float lbl_806D8558;
-extern const float lbl_806D855C;
-extern const float lbl_806D8560;
-extern const float lbl_806D8564;
-extern const float lbl_806D8568;
-extern const float lbl_806D856C;
-extern const float lbl_806D8570;
-void ObjList_EraseRange(void);
-void ObjList_Erase(ListIter *ret, List *l, ListIter *it);
-void ObjList_Insert(void);
-void ObjList_Init(List *l);
-void CacheList_EraseRange(void);
-void CacheList_Erase(ListIter *ret, List *l, ListIter *it);
-void CacheList_Insert(void);
-void CacheList_Init(List *l);
-void SetSubList_EraseRange(void);
-void fn_80157DE0(void);
 void CardBrowseList_Init(List *l);
 DataBuf *dtor_80157EC0(DataBuf *self, short flag);
 void CardBrowse_UpdatePage(OptionMenu *self, int mode);
@@ -236,27 +156,6 @@ void Draw2D_WTextF1Alpha(int,const void *,float,float,float,...);
 struct RankLog;
 const char *get_title_name_global(RankLog *log);
 extern unsigned int g_rankLog;
-extern unsigned int lbl_806D8578;
-extern unsigned int lbl_806D857C;
-extern unsigned int lbl_806D8580;
-extern unsigned int lbl_806D8584;
-extern unsigned int lbl_806D8588;
-extern unsigned int lbl_806D858C;
-extern unsigned int lbl_806D8590;
-extern unsigned int lbl_806D8594;
-extern unsigned int lbl_806D8598;
-extern unsigned int lbl_806D85A0;
-extern unsigned int lbl_806D85A4;
-extern unsigned int lbl_806D85A8;
-extern unsigned int lbl_806D85AC;
-extern unsigned int lbl_806D85B0;
-extern unsigned int lbl_806D85B4;
-extern unsigned int lbl_806D85B8;
-extern unsigned int lbl_806D85BC;
-extern unsigned int lbl_806D85C0;
-extern unsigned int lbl_806D85C4;
-extern unsigned int lbl_806D85C8;
-extern unsigned int lbl_806D85CC;
 
 }
 
@@ -455,8 +354,6 @@ struct VObj14 : VObjPad {
 };
 
 extern "C" {
-extern char __vt__19clCSSceneCardBrowse[];
-extern char __vt__16clSceneInterface[];
 extern void MemoryManager_TimedFree(void *);
 extern void SpriteHandle_ResetAll(void);
 extern void PreviewModel_FreeLists(void);
@@ -469,9 +366,6 @@ extern void DestroyRumbleController(void);
 
 }
 
-extern "C" {
-
-}
 
 /* ---- formerly game/Scene_8015AFCC.cpp ---- */
 

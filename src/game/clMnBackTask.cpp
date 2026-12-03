@@ -20,7 +20,6 @@ extern CountdownResStep lbl_803C0074[13];
 extern const char *const lbl_803C0064[4];
 extern int g_ccClass;
 void HSD_StateInvalidate(int);
-void Scene3D_Init(void *, const char *);
 void LObjList_ApplyForCObj(void *);
 void CObj_DebugVizPathFlush(void *);
 void Object_RenderJObjTree(void *, int);
@@ -536,12 +535,6 @@ extern "C" clMnPedalSprTask *clMnPedalSprTask_Create(int type, int layer, int id
 
 
 /* Reuse the original RTTI records through the CW cast runtime. */
-extern "C" {
-void *__dynamic_cast(void *, int, void *, void *, int);
-extern unsigned char FlowTask_RTTI_806D01E8[8];
-extern unsigned char CountdownDot_RTTI_806D01F0[8];
-extern unsigned char CountdownDigit_RTTI_806D01F8[8];
-}
 
 static inline clMnTimeLightsSpr *CastCountdownDot(clMnTaskInterface *task) {
     return dynamic_cast<clMnTimeLightsSpr *>((clMnTaskInterface *)task);

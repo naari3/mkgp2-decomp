@@ -7,19 +7,9 @@
 #include "game/types/VObjC.h"
 #include "game/types/Countdown.h"
 #include "game/types/SelSlot.h"
-#include "game/types/LapSel.h"
-#include "game/types/TripleObj.h"
 
 /* TOP-END */
 
-extern "C" {
-void MemoryManager_TimedFree(void *p);
-void clCSModel_dtor(void *p, int flag);
-extern void *__vt__17clCSPartsInerface[];
-extern void *__vt__9clCSParts[];
-extern void *__vt__20clCSPartsWindowArrow[];
-TripleObj *__dt__20clCSPartsWindowArrowFv(TripleObj *self, short flag);
-}
 
 #define CSPARTS_INLINE_DTOR
 #include "game/CSParts.h"

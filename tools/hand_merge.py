@@ -4,6 +4,7 @@ are and rewire the build, so that the compiler and the main.dol compare tell
 what still has to be fixed by hand.
 
     python3 -I tools/hand_merge.py OUT.c PIECE.c PIECE.c ...   (paths under src/, address order)
+    python3 -I tools/hand_merge.py --tidy OUT.c                (once it matches: drop markers and repeated includes)
 
 - OUT gets the pieces one after another under a `/* ---- name ---- */` line;
   a piece that switches `#pragma cplusplus on` gets a `reset` after it
@@ -18,11 +19,25 @@ entries by hand first). Unlike tools/merge_tus.py nothing is renamed: clashes
 between the pieces (two `static inline` helpers of one name, a different
 `extern`) show up as compile errors and are settled in the source. If the
 result does not match, a wrong .bss/.data order means the pieces were not one
-translation unit (docs/open_work.md, TaPassword).
+translation unit (docs/open_work.md, TaPassword). Small data (.sbss/.sdata)
+comes out in reverse order of definition: put the definitions of all pieces
+together, last address first (amjvs).
 """
 import os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
+if sys.argv[1] == '--tidy':
+    # once it matches: drop the piece markers and the repeated #include lines
+    path = 'src/' + sys.argv[2]
+    seen, keep = set(), []
+    for line in open(path).read().split('\n'):
+        if re.match(r'/\* ---- \S+ ---- \*/$', line) or (line.startswith('#include') and line in seen):
+            continue
+        if line.startswith('#include'):
+            seen.add(line)
+        keep.append(line)
+    open(path, 'w').write(re.sub(r'\n{3,}', '\n\n', '\n'.join(keep)).lstrip('\n'))
+    sys.exit(0)
 out, pieces = sys.argv[1], sys.argv[2:]
 ren = open('tools/extab_user_renames.json').read()
 for p in pieces:
@@ -74,6 +89,7 @@ for p in pieces:
     subprocess.run(['git', 'rm', '-q', '--cached', 'src/' + p], check=True)
     os.remove('src/' + p)
 open('src/' + out, 'w').write(text)
+subprocess.run(['git', 'add', 'src/' + out], check=True)  # rename_fn.py only sees tracked files
 open('config/GNLJ82/splits.txt', 'w').write(sp)
 open('configure.py', 'w').write(cfg)
 print(block)

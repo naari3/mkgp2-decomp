@@ -598,6 +598,7 @@ extern unsigned int g_itemBoxManager;
 
 C_REGION_END
 #pragma cplusplus on
+#include "game/types/clCamera.h"
 struct BiribiriVirtual {
     virtual ~BiribiriVirtual();
 };
@@ -705,7 +706,7 @@ int GetDisplayBufferIndex(void);
 void GetStartPosition(int idx, float *x, float *y, float *z);
 float GetCourseStartYaw(void);
 void CarObject_SetPosition(void *car, Vec *pos);
-int *GetKartModelNameEntry(int chara, int arg);
+const char **GetKartModelNameEntry(int chara, int arg);
 void Vec3_Normalize(Vec *src, Vec *dst);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
@@ -732,7 +733,6 @@ struct BLPlayerCar : BLCarObject {
 };
 struct BLRenderObj { char pad0[0x238]; int x238; };
 struct BLLakituStart { char data[0x58]; BLLakituStart(const void *data, int arg, float x, float y, float z); };
-struct BLScene3D { char data[0x3084]; BLScene3D(int name); };
 struct BLGoalCamera { char data[8]; BLGoalCamera(); };
 struct BLHUD { char data[0x80]; BLHUD(int arg); };
 struct BLWeatherSystem { char data[0x1B4]; BLWeatherSystem(int arg); };
@@ -843,7 +843,7 @@ clCGamePC::clCGamePC() {
     }
     SetPlayerCarObject(car);
     lakitu = new BLLakituStart(lbl_803580E0, 0, 0.0f, 0.0f, 0.0f);
-    scene = new BLScene3D(*GetKartModelNameEntry(g_characterId, -1));
+    scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     goalCamera = new BLGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);

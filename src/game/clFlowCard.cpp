@@ -104,7 +104,6 @@ extern const float lbl_806D9AC4;
 extern const float lbl_806D9AC8;
 extern const float lbl_806D9ACC;
 extern const float lbl_806D9AD4;
-extern const float lbl_806D9AD8;
 extern const float lbl_806D9ADC;
 extern const float lbl_806D9AE0;
 extern const float lbl_806D9AE8;
@@ -618,7 +617,6 @@ struct KeyGroup {
 };
 
 /* 0x154: card name entry keyboard (main flow +0x14). */
-extern "C" KeyGroup lbl_806792B8;
 /* .rodata 0x80399870..0x8039A300: the tables this TU defines, in address order. */
 extern "C" {
 extern char lbl_806D9988[];
@@ -1502,7 +1500,6 @@ extern const float lbl_806D9AA0;
 extern const float lbl_806D9AA4;
 extern const float lbl_806D9AA8;
 extern const float lbl_806D9AAC;
-void NameEntry_BuildKeys(NameEntry *self);
 }
 
 
@@ -1546,10 +1543,6 @@ static inline int ConvertKana(unsigned short prev, unsigned short ch, void *out)
 
 extern "C" {
 extern const float lbl_806D9A4C;
-extern const float lbl_806D9A58;
-extern const float lbl_806D9A5C;
-extern const double lbl_806D9A60;
-extern const float lbl_806D9A6C;
 int Glyph_GetAltResource(unsigned short ch);
 void ResCtrl_Clear(ResCtrl *rc);
 double sin(double x);

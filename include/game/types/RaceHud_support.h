@@ -66,9 +66,7 @@ void UiSE_CountdownTick(int n);
 void MemoryManager_TimedFree(void *p);
 void fn_801676AC(void *p, int flag);
 extern unsigned int __vt__17clCSPartsInerface[];
-extern unsigned int __vt__17clCSPartsYNWindow[];
 extern void Alloc();
-extern void __ct__20clCSPartsWindowArrowFv();
 extern void fn_80167730();
 extern unsigned int lbl_806D7B60;
 extern const float lbl_806D7BA4;
@@ -136,15 +134,11 @@ extern void __unexpected();
 void ReleaseResource(int id);
 void ConfettiField_dtor(void *p, int flag);
 extern void fn_801F8E54();
-extern unsigned int __vt__16clYTaskInterface[];
-extern unsigned int __vt__16clCTaskInterface[];
-extern unsigned int __vt__19clCSResultChallenge[];
 int Clamp_Int(int v, int lo, int hi);
 int GetCoinCount(void);
 void clCSModel_SetPos(void *m, float x, float y, float z);
 void clCSModel_SetScreenScale(void *m, float a, float b);
 extern void __ct__9clCSModelFPvUc();
-extern void fn_80140874();
 extern const float lbl_806D7C98;
 extern void __dt__16clCTaskInterfaceFv();
 extern void DebugPrintf();
@@ -217,9 +211,6 @@ extern unsigned int lbl_806D7D48;
 extern const float lbl_806D7D4C;
 extern const float lbl_806D7D50;
 extern const float clCSResultChallenge_rodata_80362858[6];
-extern unsigned int __vt__12clCSResultGP[];
-extern void __ct__13clCSPartsGoalFii();
-extern void __ct__19clCSPartsResultRankFv();
 struct KartVariant *GetKartSlotKartVariant(int slot);
 void clCSPartsGoal_Load(void);
 void clCSPartsResultRank_Preload(void);
@@ -230,7 +221,6 @@ float Saturate_Double(float v, float lo, float hi);
 void *StrPcb_GetInstance(void);
 void StrPcb_SetStatusBits(void *p, int bits, int flag);
 struct TaEntry *TaRecord_GetEntry_Current(int rank);
-void __ct__18clCSPartsMsgWindowFv(void *self);
 void fn_801678FC(int layer, float r, float g, float b, float a);
 void SpritePairOwner_Tick(void *box);
 void SpritePairOwner_FadeOut(void *box);
@@ -241,33 +231,25 @@ extern void *g_rankLog;
 extern const float lbl_806D7D60;
 extern const float lbl_806D7D68;
 extern unsigned int lbl_806D7DF8;
-extern unsigned int __vt__20clCSPartsAppearGhost[];
 void __dt__18clCSPartsMsgWindowFv(void *self, int flag);
 void StrPcb_ClearStatusBits(void *p, int bits);
 void SpritePairOwner_dtor(void *p, int flag);
-extern unsigned int __vt__12clCSResultTA[];
 int TaRecord_GetLastInsertedRank(void);
-extern void __ct__20clCSPartsResultStageFv();
-extern void __ct__22clCSPartsResultTimeNumFi();
 char *Time_GetClockDigit(int n, float t);
 unsigned char fn_80169DF0(void);
 void SpritePairOwner_SetFrontHandlePos(struct SpritePairOwner *p, float x, float y);
 void SpritePairOwner_SetFrontPos(struct SpritePairOwner *p, float x, float y);
 void SpritePairOwner_Reset(struct SpritePairOwner *p);
-extern void SpritePairOwner_ctor();
 unsigned char *RoundResult_GetInstance(void);
 extern float g_totalRaceTime;
 extern const float lbl_806D7E00;
 extern unsigned int lbl_806D7E04;
 extern unsigned int lbl_806D7E08;
 extern unsigned int lbl_806D7E0C;
-void Print__18clCSPartsMsgWindowFffffffffPCce(void *self, float x, float y, float w, float h, float r, float g, float b, float a, const char *fmt, ...);
-void Put__18clCSPartsMsgWindowFiiffffffff(void *self, int id, int flag, float x, float y, float w, float h, float r, float g, float b, float a);
 extern unsigned int lbl_806D7E10;
 extern unsigned int lbl_806D7E14;
 extern unsigned int lbl_806D7E18;
 extern unsigned int lbl_806D7E1C;
-extern char clCSResultChallenge_rodata_803628A8[];
 extern void HSD_StateInvalidate();
 extern void SpriteHandle_DrawAllLayersThunk2();
 extern void PreviewModel_RenderLayer();
@@ -302,7 +284,6 @@ extern const float lbl_806D7E48;
 extern const float lbl_806D7E4C;
 extern const float lbl_806D7E50;
 extern unsigned int lbl_806D7E54;
-extern unsigned int jumptable_8048F130[];
 int Item_GetDescriptorField0(int item, int a);
 int Item_GetDescriptorField8(int item);
 float *ItemClass_GetColor(int a);
@@ -360,7 +341,6 @@ extern void SpriteHandle_ResetAll();
 extern void PreviewModel_FreeLists();
 extern void DestroyRumbleController();
 extern unsigned int __vt__16clSceneInterface[];
-extern unsigned int __vt__17clCSSceneAccolade[];
 extern void CalcEarnedCoins();
 extern void InitRumbleController();
 extern void ItemRes_LookupByKey_Thunk();
@@ -373,10 +353,7 @@ extern void SyncSlot_GetRecv();
 extern void Item_GetDisplayXform();
 extern void clCSModel_SetRotation();
 extern void PreviewModel_InitLists();
-extern void __ct__18clCSPartsChallengeFv();
-extern void __ct__16clCSPartsConquerFv();
 extern void clCSPartsPlatform_Spawn();
-extern void __ct__17clCSPartsPlatformFUc();
 extern void clCSSceneGetTitle_Create();
 extern void clStream_stop();
 extern void SpriteAnim_SetFlag();
@@ -421,11 +398,7 @@ extern "C" HudResSet *HudResSet_ctor(HudResSet *set, int coins, int param, int l
 #else
 void HudResSet_ctor(void);
 #endif
-void *dtor_8014917C(void *self, short flag);
 void Delete__19clCSResultChallengeFv(VObj *p);
-void *fn_80149214(void *t);
-struct HudResHolder *dtor_80149244(struct HudResHolder *self, short flag) throw();
-struct PtrHolder *dtor_80149320(struct PtrHolder *self, short flag) throw();
 void clCSResultGP_DrawModels(CountList *self);
 void Draw__12clCSResultGPFv(CdHolder *self);
 void Update__12clCSResultGPFv(struct CountListFull *self);
@@ -438,10 +411,6 @@ struct StrPanel *__dt__12clCSResultTAFv(struct StrPanel *self, short flag);
 void fn_8014AC48(void *self);
 void Delete__12clCSResultTAFv(VObj *p);
 void Draw__17clCSSceneAccoladeFv(void);
-void DrawPrize__17clCSSceneAccoladeFf(struct ResultPanel *self, float alpha);
-void DrawItem__17clCSSceneAccoladeFf(struct ResultPanel *self, float alpha);
-struct ResultPanel *__dt__17clCSSceneAccoladeFv(struct ResultPanel *self, short flag);
-void __ct__17clCSSceneAccoladeFv(void);
 
 }
 
@@ -545,7 +514,6 @@ struct ObjPair {
 
 #include "game/types/HudInput.h"
 
-#include "game/types/ResultPanel.h"
 
 #include "game/types/HudRankSlot.h"
 
