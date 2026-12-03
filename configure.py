@@ -925,7 +925,7 @@ config.libs = [
             Object(Matching, "game/PreloadEffectResources.c", extra_cflags=["-Cpp_exceptions on"]),
             # group2 batch (0x8009B98C..0x801077C8)
             Object(Matching, "game/ISE_ScaleColumnDirectionByMagnitude.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/Unknown_DeleteIfFlag_800a5188.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
+            Object(Matching, "game/RaceContextSlot_Dtor.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/VSModeIntro.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),  #g2
             Object(Matching, "game/AnimState_Reset.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/AnimState_New.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
@@ -1180,7 +1180,7 @@ config.libs = [
             Object(Matching, "game/JvsInputStubs.c", extab_padding=b"", extra_cflags=["-lang=c++", "-RTTI on", "-rostr", "-inline deferred", "-Cpp_exceptions on"]),
             Object(Matching, "game/JvsInputMetrics.cpp", extab_padding=b""),
             Object(Matching, "game/ItemRes_Thunk.c"),
-            Object(Matching, "game/dtor_8024F40C.c"),
+            Object(Matching, "game/RoundResult_Delete.c"),
             Object(Matching, "game/ItemEffectBus.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/Sci2Card_PollAndAdvanceState.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/CardSession_OnServiceTriggerAbort.c", extra_cflags=["-Cpp_exceptions on"]),
@@ -1207,7 +1207,7 @@ config.libs = [
             Object(Matching, "game/PathParticipantArray_Dtor.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/PathManager_Init.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/dtor_8006178C.c"),
-            Object(Matching, "game/dtor_80064CD4.c"),
+            Object(Matching, "game/PCMtxBuf_Dtor.c"),
             Object(Matching, "game/LakituStart_Dtor.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/JObj_IsForwardDotBelowThreshold.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/JObj_SetExpressionByIndex.c", extra_cflags=["-Cpp_exceptions on"]),
@@ -1332,7 +1332,7 @@ config.libs = [
             Object(Matching, "game/clFlowNamcam.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/clFlowFigure_Unlocks.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/KartMovement_SetPosition.c"),
-            Object(Matching, "game/TrampolineTo_801ba110.c"),
+            Object(Matching, "game/YamanaScene_Create.c"),
             Object(Matching, "game/AcError_LogIfError.c"),
             Object(Matching, "game/NamCam_LoadImage.c"),
             Object(Matching, "game/Asset_LoadAndDecompressByType.c", extra_cflags=["-use_lmw_stmw on"]),

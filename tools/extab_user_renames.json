@@ -496,7 +496,7 @@
     "extabindex_Mtx34_Orthonormalize": "@eti_80020E64",
     "__ct__12clPlayCameraFPviPvPvUcUcUcf": "PlayCamera_Init",
     "__dt__6PCVec3Fv": "dtor_80036E40",
-    "__dt__8PCMtxBufFv": "dtor_80064CD4",
+    "__dt__8PCMtxBufFv": "PCMtxBuf_Dtor",
     "__dt__6PCSpinFv": "dtor_800617C8",
     "__dt__7PCShakeFv": "dtor_8006178C"
   },
@@ -7722,7 +7722,7 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/RoundResult_nm1.cpp": {
-    "__dl__11RoundResultFPv": "dtor_8024F40C"
+    "__dl__11RoundResultFPv": "RoundResult_Delete"
   },
   "src/game/clFlowChara.cpp": {
     "partialThresholds": "global:g_frameUnlockThresholds_Partial",

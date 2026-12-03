@@ -14,7 +14,7 @@ extern const char lbl_803F0A58[];
 void DebugPrintf(const char *fmt, ...);
 }
 
-/* The buffer's operator delete (dtor_8024F40C) clears it. */
+/* The buffer's operator delete (RoundResult_Delete) clears it. */
 #define ROUNDRESULT_IMPL \
     static void *operator new(size_t) { void *p = lbl_80679E00; return p; } \
     static void operator delete(void *);
