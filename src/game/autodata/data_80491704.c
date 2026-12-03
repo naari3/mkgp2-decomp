@@ -128,7 +128,7 @@ void *__vt__7clModel[4] = {
     (void *)Update__7clModelFv,
     (void *)Draw__7clModelFv
 };
-char *lbl_80491768[9] = {
+char *g_miyazakiSoundBankNames[9] = {
     (char *)&lbl_803766C4,
     (char *)&lbl_806D8ED0,
     (char *)&lbl_806D8ED8,
@@ -139,7 +139,7 @@ char *lbl_80491768[9] = {
     (char *)&lbl_806D8EF4,
     (char *)&lbl_803766DC
 };
-char *lbl_8049178C[21] = {
+char *g_miyazakiVoiceMenuItems[21] = {
     (char *)&lbl_806D8EFC,
     (char *)&lbl_806D8F04,
     (char *)&lbl_80376730,
