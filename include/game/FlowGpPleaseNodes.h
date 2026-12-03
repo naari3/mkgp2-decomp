@@ -2,14 +2,15 @@
 #define GAME_FLOWGPPLEASENODES_H
 /* Menu rows of clFlowGpPlease; their inline functions are this header's
  * .text under -sym on. */
-struct GpTween {
-    unsigned char active;
-    float x, y, z, w, v;
-    GpTween() { z = lbl_806D9E20; w = lbl_806D9E20; }
-    void Set(float a, float b, float c, float d, float e) {
-        x = a; y = b; z = c; w = d; v = e; active = 1;
-    }
-};
+#define FADETRACK_ZERO lbl_806D9E20
+#define FADETRACK_ONE lbl_806D9E24
+#define FADETRACK_EXTERN_CTOR
+#include "game/types/FadeTrack.h"
+/* Defined here so that under -sym on it is this header's first function. */
+inline FadeTrack::FadeTrack() {
+    speed = FADETRACK_ZERO;
+    t = FADETRACK_ZERO;
+}
 
 static inline unsigned int PackRGBA(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
     return (r << 24) | (g << 16) | (b << 8) | a;
@@ -28,13 +29,11 @@ public:
     virtual void Update();
     virtual void Draw();
     void Fade() {
-        tween[0].x = lbl_806D9E20; tween[0].y = lbl_806D9E24;
-        tween[0].z = lbl_806D9E3C; tween[0].w = lbl_806D9E20;
-        tween[0].v = lbl_806D9E20; tween[0].active = 1;
+        tween[0].SetAll(lbl_806D9E20, lbl_806D9E24, lbl_806D9E3C, lbl_806D9E20, lbl_806D9E20);
     }
     CourseSprite *sprite;
     int delay;
-    GpTween tween[5];
+    FadeTrack tween[5];
     unsigned char active, flag;
     unsigned char pad86[2]; /* spelled out: other ABIs would put a derived member here */
 };
@@ -44,8 +43,8 @@ class clSpriteNode : public clMenuNode {
 public:
     clSpriteNode(int id, float x, float size) : clMenuNode(0, 20) {
         text = id; layer = 7; flip = 0;
-        tween[3].Set(x, x, lbl_806D9E24, lbl_806D9E20, x);
-        tween[4].Set(size, size, lbl_806D9E24, lbl_806D9E20, size);
+        tween[3].SetAll(x, x, lbl_806D9E24, lbl_806D9E20, x);
+        tween[4].SetAll(size, size, lbl_806D9E24, lbl_806D9E20, size);
     }
     virtual ~clSpriteNode();
     virtual void Draw();
@@ -66,7 +65,7 @@ public:
         ctrl.mode = 2;
         ctrl.SetSize(lbl_806D9E7C, lbl_806D9E80);
         ctrl.Show(lbl_806D9E30, lbl_806D9E34, lbl_806D9E24);
-        unsigned int color = PackRGBA(r, g, b, (unsigned char)(lbl_806D9E78 * tween[0].v));
+        unsigned int color = PackRGBA(r, g, b, (unsigned char)(lbl_806D9E78 * tween[0].value));
         ctrl.SetColor(color);
         SpriteHandle_DrawOnce(&ctrl, layer);
     }

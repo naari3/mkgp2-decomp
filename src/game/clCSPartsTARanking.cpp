@@ -190,7 +190,7 @@ static inline void SetEntry(PanelItem *e, float y)
     e->tw[0].speed = y;
     e->tw[0].t = lbl_806D7AE4;
     e->tw[0].value = lbl_806D7AF0;
-    e->tw[0].on = 1;
+    e->tw[0].active = 1;
 }
 
 
@@ -206,15 +206,15 @@ static inline void PanelItem_Tick(PanelItem *p)
         p->active = 1;
     }
     for (int i = 0; i < 5; i++) {
-        p->tw[i].Update();
+        p->tw[i].Step();
     }
     p->Update();
     if (p->sprite) {
-        if (p->tw[0].on == 1) p->sprite->alpha = p->tw[0].Get();
-        if (p->tw[1].on == 1) p->sprite->scaleX = p->tw[1].Get();
-        if (p->tw[2].on == 1) p->sprite->scaleY = p->tw[2].Get();
-        if (p->tw[3].on == 1) p->sprite->x = p->tw[3].Get();
-        if (p->tw[4].on == 1) p->sprite->y = p->tw[4].Get();
+        if (p->tw[0].active == 1) p->sprite->alpha = p->tw[0].Get();
+        if (p->tw[1].active == 1) p->sprite->scaleX = p->tw[1].Get();
+        if (p->tw[2].active == 1) p->sprite->scaleY = p->tw[2].Get();
+        if (p->tw[3].active == 1) p->sprite->x = p->tw[3].Get();
+        if (p->tw[4].active == 1) p->sprite->y = p->tw[4].Get();
         Sprite_AdvanceAnim(p->sprite, RP_F(lbl_806D7AF4));
     }
 }
@@ -353,12 +353,12 @@ extern "C" void clCSPartsTARanking_Show(RankPanel *self)
     }
 
     item = new PanelIcon(lbl_806D7B1C, lbl_806D7B20, RankPanel_80144430_rodata_80361D60[g_cupId - 1][g_longRoundFlag], 5);
-    item->tw[0].Start(0.0f, 1.0f, lbl_806D7AE0);
+    item->tw[0].Set(0.0f, 1.0f, lbl_806D7AE0);
     self->vec.push_back(item);
 
     item = new PanelIcon(lbl_806D7B24, 36.0f * rank + 90.0f, 0x1cf4, 3, 0x23, 1);
-    item->tw[0].Start(0.0f, 1.0f, lbl_806D7AF8);
-    item->tw[1].Start(lbl_806D7B28, lbl_806D7B28, lbl_806D7B2C);
+    item->tw[0].Set(0.0f, 1.0f, lbl_806D7AF8);
+    item->tw[1].Set(lbl_806D7B28, lbl_806D7B28, lbl_806D7B2C);
     self->vec.push_back(item);
 
     Sprite *sprite = new Sprite(0x74, 1, 0);
@@ -366,11 +366,11 @@ extern "C" void clCSPartsTARanking_Show(RankPanel *self)
     sprite->y = lbl_806D7B34;
     SpriteAnim_SetFlag(sprite, 1);
     item = new PanelItem((SpriteObj *)sprite, 0x2d);
-    item->tw[0].Start(0.0f, 1.0f, lbl_806D7B08);
+    item->tw[0].Set(0.0f, 1.0f, lbl_806D7B08);
     self->vec.push_back(item);
 
     item = new PanelIcon(lbl_806D7B38, lbl_806D7B3C, 0x1872, 7, 0x2d);
-    item->tw[0].Start(0.0f, 1.0f, lbl_806D7B08);
+    item->tw[0].Set(0.0f, 1.0f, lbl_806D7B08);
     self->vec.push_back(item);
 
     self->cursor->sprite->mode = 6;
@@ -396,11 +396,11 @@ extern "C++" void clCSPartsTARanking::Close() {
     self->timer = lbl_806D7AE4;
     PanelItem *e;
     e = (PanelItem *)self->vec.at(0x17d);
-    e->tw[0].from = lbl_806D7AF0; e->tw[0].to = lbl_806D7AE4; e->tw[0].speed = lbl_806D7AF8; e->tw[0].t = lbl_806D7AE4; e->tw[0].value = lbl_806D7AF0; e->tw[0].on = 1;
+    e->tw[0].SetAll(lbl_806D7AF0, lbl_806D7AE4, lbl_806D7AF8, lbl_806D7AE4, lbl_806D7AF0);
     e = (PanelItem *)self->vec.at(0x17e);
-    e->tw[0].from = lbl_806D7AF0; e->tw[0].to = lbl_806D7AE4; e->tw[0].speed = lbl_806D7B08; e->tw[0].t = lbl_806D7AE4; e->tw[0].value = lbl_806D7AF0; e->tw[0].on = 1;
+    e->tw[0].SetAll(lbl_806D7AF0, lbl_806D7AE4, lbl_806D7B08, lbl_806D7AE4, lbl_806D7AF0);
     e = (PanelItem *)self->vec.at(0x17f);
-    e->tw[0].from = lbl_806D7AF0; e->tw[0].to = lbl_806D7AE4; e->tw[0].speed = lbl_806D7B08; e->tw[0].t = lbl_806D7AE4; e->tw[0].value = lbl_806D7AF0; e->tw[0].on = 1;
+    e->tw[0].SetAll(lbl_806D7AF0, lbl_806D7AE4, lbl_806D7B08, lbl_806D7AE4, lbl_806D7AF0);
     Cursor *c = self->cursor.p;
     if (c->on && c->state != 1) {
         c->state = 1;
@@ -418,7 +418,7 @@ extern "C++" void clCSPartsTARanking::Update() {
                 if ((int)self->timer == i * 2) {
                     int off = i * 0x26;
                     for (int k = 0; k < 0x26; k++) {
-                        ((PanelItem *)self->vec.at(off + k))->tw[3].Start(self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][0], self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][1], lbl_806D7AE0);
+                        ((PanelItem *)self->vec.at(off + k))->tw[3].Set(self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][0], self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][1], lbl_806D7AE0);
                     }
                     break;
                 }
@@ -442,7 +442,7 @@ extern "C++" void clCSPartsTARanking::Update() {
                 if ((int)self->timer == i * 2) {
                     int off = i * 0x26;
                     for (int k = 0; k < 0x26; k++) {
-                        ((PanelItem *)self->vec.at(off + k))->tw[3].Start(self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][1], self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][2], lbl_806D7AE0);
+                        ((PanelItem *)self->vec.at(off + k))->tw[3].Set(self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][1], self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][2], lbl_806D7AE0);
                     }
                     break;
                 }
