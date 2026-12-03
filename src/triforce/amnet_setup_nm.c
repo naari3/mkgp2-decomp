@@ -28,13 +28,13 @@ const char lbl_806DC934[] = "GCAM";
 
 static inline void ProbeTraceAdd(u8 op, u8 dir, void* buf, u32 addr, u32 size) {
     u32 i = amnet_nm3_bss_806D1E44 & 7;
-    amnet_nm3_bss_806937C0[i].seq = amnet_nm3_bss_806D1E44++;
-    amnet_nm3_bss_806937C0[i].op = op;
-    amnet_nm3_bss_806937C0[i].dir = dir;
-    amnet_nm3_bss_806937C0[i].buf = buf;
-    amnet_nm3_bss_806937C0[i].addr = addr;
-    amnet_nm3_bss_806937C0[i].size = size;
-    memcpy(amnet_nm3_bss_806937C0[i].data, buf, 0x20);
+    g_amNetTrace[i].seq = amnet_nm3_bss_806D1E44++;
+    g_amNetTrace[i].op = op;
+    g_amNetTrace[i].dir = dir;
+    g_amNetTrace[i].buf = buf;
+    g_amNetTrace[i].addr = addr;
+    g_amNetTrace[i].size = size;
+    memcpy(g_amNetTrace[i].data, buf, 0x20);
 }
 
 static inline void ProbeDevClear(u32 addr, NetDev* dev) {
@@ -44,14 +44,14 @@ static inline void ProbeDevClear(u32 addr, NetDev* dev) {
     buf = ALIGN32(raw);
     id = dev->id;
     memset(buf, 0, 0x20);
-    if ((amnet_nm3_bss_806937C0[0].flags & 2) && id == 0xA9) {
+    if ((g_amNetTrace[0].flags & 2) && id == 0xA9) {
         ProbeTraceAdd('C', 'L', buf, addr, 0x20);
     }
-    if ((amnet_nm3_bss_806937C0[0].flags & 1) && id == 0xA9) {
+    if ((g_amNetTrace[0].flags & 1) && id == 0xA9) {
         ProbeTraceAdd('W', 'R', buf, addr, 0x20);
     }
     DevWrite(buf, addr, 0x20);
-    if ((amnet_nm3_bss_806937C0[0].flags & 4) && id == 0xA9) {
+    if ((g_amNetTrace[0].flags & 4) && id == 0xA9) {
         DCInvalidateRange(buf, 0x20);
         ProbeTraceAdd('W', '2', buf, -1, -1);
     }
@@ -113,11 +113,11 @@ static inline void WriteDeviceWord(u32 addr, u32 val) {
 }
 
 static inline void InitializeDevSend(void* buf, u32 addr, u8 id) {
-    if ((amnet_nm3_bss_806937C0[0].flags & 1) && id == 0xA9) {
+    if ((g_amNetTrace[0].flags & 1) && id == 0xA9) {
         ProbeTraceAdd('W', 'R', buf, addr, 0x20);
     }
     DevWrite(buf, addr, 0x20);
-    if ((amnet_nm3_bss_806937C0[0].flags & 4) && id == 0xA9) {
+    if ((g_amNetTrace[0].flags & 4) && id == 0xA9) {
         DCInvalidateRange(buf, 0x20);
         ProbeTraceAdd('W', '2', buf, -1, -1);
     }
@@ -130,7 +130,7 @@ static inline void InitializeDevClear(u32 addr, NetDev* dev) {
     buf = ALIGN32(raw);
     id = dev->id;
     memset(buf, 0, 0x20);
-    if ((amnet_nm3_bss_806937C0[0].flags & 2) && id == 0xA9) {
+    if ((g_amNetTrace[0].flags & 2) && id == 0xA9) {
         ProbeTraceAdd('C', 'L', buf, addr, 0x20);
     }
     InitializeDevSend(buf, addr, id);
@@ -145,7 +145,7 @@ static inline void InitializeDevCommand(NetDev* dev) {
     addr = dev->cmdAddr;
     id = dev->id;
     memset(buf, 0, 0x20);
-    if ((amnet_nm3_bss_806937C0[0].flags & 2) && id == 0xA9) {
+    if ((g_amNetTrace[0].flags & 2) && id == 0xA9) {
         ProbeTraceAdd('C', 'L', buf, addr, 0x20);
     }
     InitializeDevSend(buf, addr, id);
@@ -185,14 +185,14 @@ s32 fn_8028D8CC(u8 id, NetBlob* blob) {
         base = BSWAP16(hdr[1]);
         base <<= 16;
         base |= BSWAP16(hdr[0]);
-        amnet_nm3_bss_80699140.hwFlags = ReadDeviceHalf(0x80000000);
-        if (amnet_nm3_bss_80699140.hwFlags & 0x100) {
-            amnet_nm3_bss_80699140.prio = 0;
+        g_amNet.hwFlags = ReadDeviceHalf(0x80000000);
+        if (g_amNet.hwFlags & 0x100) {
+            g_amNet.prio = 0;
         } else {
-            amnet_nm3_bss_80699140.prio = 1;
+            g_amNet.prio = 1;
         }
-        amnet_nm3_bss_80699140.base[0] = base;
-        amnet_nm3_bss_80699140.base[1] = 0;
+        g_amNet.base[0] = base;
+        g_amNet.base[1] = 0;
         dev->kind = 1;
         if (base != 0) {
             off = base - 0x01000000;
@@ -201,18 +201,18 @@ s32 fn_8028D8CC(u8 id, NetBlob* blob) {
             dev->statAddr = off + 0x900020;
             InitializeDevCommand(dev);
             InitializeDevClear(dev->statAddr, dev);
-            memcpy(amnet_nm3_bss_80699140.cfgA, amnet_setup_nm_rodata_803F2798, sizeof(amnet_nm3_bss_80699140.cfgA));
-            amnet_nm3_bss_80699140.cfgA[0] += off;
-            amnet_nm3_bss_80699140.cfgA[6] += off;
-            amnet_nm3_bss_80699140.cfgA[8] += off;
-            AcSock_Init(amnet_nm3_bss_80699140.cfgA);
-            memcpy(amnet_nm3_bss_80699140.cfgB, lbl_803F27C0, sizeof(amnet_nm3_bss_80699140.cfgB));
-            amnet_nm3_bss_80699140.cfgB[0] += off;
-            amnet_nm3_bss_80699140.cfgB[4] += off;
-            fn_80290F70(amnet_nm3_bss_80699140.cfgB);
-            memcpy(amnet_nm3_bss_80699140.cfgC, lbl_803F27D8, sizeof(amnet_nm3_bss_80699140.cfgC));
-            amnet_nm3_bss_80699140.cfgC[0] += off;
-            fn_80291010(amnet_nm3_bss_80699140.cfgC);
+            memcpy(g_amNet.cfgA, amnet_setup_nm_rodata_803F2798, sizeof(g_amNet.cfgA));
+            g_amNet.cfgA[0] += off;
+            g_amNet.cfgA[6] += off;
+            g_amNet.cfgA[8] += off;
+            AcSock_Init(g_amNet.cfgA);
+            memcpy(g_amNet.cfgB, lbl_803F27C0, sizeof(g_amNet.cfgB));
+            g_amNet.cfgB[0] += off;
+            g_amNet.cfgB[4] += off;
+            fn_80290F70(g_amNet.cfgB);
+            memcpy(g_amNet.cfgC, lbl_803F27D8, sizeof(g_amNet.cfgC));
+            g_amNet.cfgC[0] += off;
+            fn_80291010(g_amNet.cfgC);
         }
         return 0;
     }
@@ -225,8 +225,8 @@ s32 fn_8028D8CC(u8 id, NetBlob* blob) {
             }
             return 5;
         }
-        amnet_nm3_bss_80699140.prio = 1;
-        amnet_nm3_bss_80699140.hwFlags = ReadDeviceWord(0x80000120);
+        g_amNet.prio = 1;
+        g_amNet.hwFlags = ReadDeviceWord(0x80000120);
         dev->kind = 2;
         dev->flags |= 1;
         dev->cmdAddr = 0x84000000;
@@ -240,22 +240,22 @@ s32 fn_8028D8CC(u8 id, NetBlob* blob) {
         if (v & 1) {
             return 5;
         }
-        amnet_nm3_bss_80699140.base[1] = 0x89000000;
+        g_amNet.base[1] = 0x89000000;
         dev->kind = 3;
         dev->flags |= 9;
         dev->cmdAddr = 0x89000000;
         dev->statAddr = 0x89000200;
         InitializeDevClear(dev->cmdAddr, dev);
         InitializeDevClear(dev->statAddr, dev);
-        memcpy(amnet_nm3_bss_80699140.cfgA, lbl_803F27E8, sizeof(amnet_nm3_bss_80699140.cfgA));
-        amnet_nm3_bss_80699140.cfgA[0] += 0x89000000;
-        amnet_nm3_bss_80699140.cfgA[6] += 0x89000000;
-        amnet_nm3_bss_80699140.cfgA[8] += 0x89000000;
-        AcSock_Init(amnet_nm3_bss_80699140.cfgA);
-        memcpy(amnet_nm3_bss_80699140.cfgB, lbl_803F2810, sizeof(amnet_nm3_bss_80699140.cfgB));
-        amnet_nm3_bss_80699140.cfgB[0] += 0x89000000;
-        amnet_nm3_bss_80699140.cfgB[4] += 0x89000000;
-        fn_80290F70(amnet_nm3_bss_80699140.cfgB);
+        memcpy(g_amNet.cfgA, lbl_803F27E8, sizeof(g_amNet.cfgA));
+        g_amNet.cfgA[0] += 0x89000000;
+        g_amNet.cfgA[6] += 0x89000000;
+        g_amNet.cfgA[8] += 0x89000000;
+        AcSock_Init(g_amNet.cfgA);
+        memcpy(g_amNet.cfgB, lbl_803F2810, sizeof(g_amNet.cfgB));
+        g_amNet.cfgB[0] += 0x89000000;
+        g_amNet.cfgB[4] += 0x89000000;
+        fn_80290F70(g_amNet.cfgB);
         return 0;
     }
     default:

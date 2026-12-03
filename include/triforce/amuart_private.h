@@ -37,6 +37,6 @@ typedef struct UartState {
 } UartState;
 
 extern u8 amuart_bss_806A1CE0[0x80];
-extern UartState amuart_bss_806A1D60;
+extern UartState g_amUart;
 
 #endif
