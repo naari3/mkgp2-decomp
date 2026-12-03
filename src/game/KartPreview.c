@@ -77,9 +77,9 @@ extern int PreviewLight_Acquire(void);
 void *operator new(size_t size);
 void operator delete(void *p);
 
-struct KPNormal3D {
+struct clNormal3D {
     unsigned char opaque[0x5C];
-    KPNormal3D(const void *name, unsigned char flags);
+    clNormal3D(const void *name, unsigned char flags);
 };
 
 #include "game/types/clCSKartModel.h"
@@ -280,14 +280,14 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     {
         km = GetKartModelNameEntry(chara, -1);
         cd = GetCharacterDataEntry(chara);
-        kart = new KPNormal3D(km->name, flag);
-        driver = new KPNormal3D(cd->driver_model, flag);
-        obj10 = new KPNormal3D(cd->kart_model, 0);
+        kart = new clNormal3D(km->name, flag);
+        driver = new clNormal3D(cd->driver_model, flag);
+        obj10 = new clNormal3D(cd->kart_model, 0);
         clNormal3D_SetScale(driver, lbl_806D76E0, 0, lbl_806D76E4, lbl_806D76E0, lbl_806D76E0);
         switch (chara) {
         case 3:
             jobj28 = ResolveJointByName(driver, sKPWingJoint);
-            obj24 = new KPNormal3D(sKPWingModel, flag);
+            obj24 = new clNormal3D(sKPWingModel, flag);
             clNormal3D_SetScale(obj24, lbl_806D76E0, 0, lbl_806D76E4, lbl_806D76E0, lbl_806D76EC);
             break;
         }
@@ -299,7 +299,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         jobj44 = ResolveJointByName(driver, buf);
         HSD_JObjSetFlags(jobj40, 0x10);
         HSD_JObjSetFlags(jobj44, 0x10);
-        obj8 = new KPNormal3D(sKPKartModel, flag);
+        obj8 = new clNormal3D(sKPKartModel, flag);
         jobj2C = ResolveJointByName(obj8, sKPKartJoint0);
         jobj30 = ResolveJointByName(obj8, sKPKartJoint1);
         jobj34 = ResolveJointByName(obj8, sKPKartJoint2);
@@ -384,7 +384,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         HSD_JObjSetFlagsAll(ResolveJointByName(obj8, sKPHidden19), 0x10);
 
         for (i = 0; i < 4; i++) {
-            anims14[i] = new KPNormal3D(((KPCharData *)cd)->anims[KartPreview_rodata_803600E0[i]], 0);
+            anims14[i] = new clNormal3D(((KPCharData *)cd)->anims[KartPreview_rodata_803600E0[i]], 0);
         }
         clNormal3D_SetScale(obj10, lbl_806D76EC, anims14[0], lbl_806D76E0, lbl_806D76E0, lbl_806D76E0);
         ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(obj10), Archive_GetRootJObj(driver), lbl_806D76E0, 0);

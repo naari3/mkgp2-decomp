@@ -2954,7 +2954,7 @@
     "@184": "lbl_803600FC",
     "@186": "global:lbl_8036010C",
     "@185": "sdata_806CF1C0_data_8048EACC",
-    "__ct__10KPNormal3DFPCvUc": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCvUc": "clNormal3D_Construct",
     "__RTTI__18clCSModelInterface": "global:lbl_806CF650"
   },
   "src/game/PreviewModel.c": {
