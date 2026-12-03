@@ -1537,6 +1537,11 @@ piece of the port's C++ ABI bridge) and from typed members.
   - clMnPopup MsgPopup_GetCurrent: every natural form (if, ternary,
     inverted if, pointer, local result) hoists the `lwz` of cur above the
     test and ends in `beqlr` (56%).
+  - clNoDisp::Update (clNameDisp.cpp): plain `table[index].x` is 98.92%,
+    the only difference is that `scale.p` (r30) is loaded one slot
+    earlier. `y` first, x in a local before or after `y`, a local for
+    slide.p, a (float) cast, a SetUniformScale inline, one Value() into a
+    local: 96.8-98.9%. A reference or pointer to the table entry: 81%.
 
 - Eighth round (n3 thread B, 12-02):
   - Constructors have one argument order per target now
