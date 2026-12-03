@@ -48,7 +48,6 @@ struct JyugemuFlag {
 
 #include "game/types/ObjCollChecker.h"
 
-#include "game/types/AISystem.h"
 
 #include "game/types/ItemSelect.h"
 
@@ -73,8 +72,8 @@ struct TaMode : GameModeBase {
     RaceCamera *camera;            /* 0x28 */
     RaceHud *hud;                  /* 0x2C */
     void *pad30;
-    AISystem *ai;                  /* 0x34 */
-    unsigned char flag38;          /* 0x38 */
+    int finishFrames;              /* 0x34 */
+    unsigned char demoCamera;      /* 0x38 */
     SceneOverlay *overlay;         /* 0x3C */
 
     TaMode();

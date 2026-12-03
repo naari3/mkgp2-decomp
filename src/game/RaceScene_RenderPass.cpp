@@ -794,7 +794,7 @@ clGameSingle::~clGameSingle()
             ((CarDeletable *)g_carObjects[0])->Destroy(1);
         }
         if (this->camera != 0) {
-            delete (Deletable *)this->camera;
+            delete this->camera;
         }
         CourseEnvironment_Dtor(this->environment, 1);
         ProcessSystemTick("car shadow map free!");
