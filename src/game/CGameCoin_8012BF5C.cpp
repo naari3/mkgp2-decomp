@@ -1065,7 +1065,7 @@ struct CoinUpdatePad {
 };
 
 
-static inline void CoinParticleManager_Spawn(CoinParticleManager *pm, int kind, const CoinVec &pos, float angle) {
+static inline void CoinParticleManager_Spawn(clCGameCoinBase *pm, int kind, const CoinVec &pos, float angle) {
     int idx;
 
     if (!IsCardValid()) {
@@ -1078,35 +1078,35 @@ static inline void CoinParticleManager_Spawn(CoinParticleManager *pm, int kind, 
     SoundMgr_PlaySE(0xAB);
     idx = 0;
     for (int i = 0; i < 6; i++) {
-        if (pm->particles[i].active == 0) {
+        if (pm->shots[i].active == 0) {
             idx = i;
             break;
         }
     }
-    pm->particles[idx].active = 1;
-    pm->particles[idx].timer = 0;
-    pm->particles[idx].alpha = 0.0f;
-    pm->particles[idx].rotY = 0.0f;
-    pm->particles[idx].pos[0] = pos.x;
-    pm->particles[idx].pos[1] = pos.y;
-    pm->particles[idx].pos[2] = pos.z;
-    pm->particles[idx].vel[0] = 3.0f * Cosf_LUT_Wrap(angle);
-    pm->particles[idx].vel[1] = 3.0f;
-    pm->particles[idx].vel[2] = 3.0f * Sinf_LUT_Wrap(angle);
+    pm->shots[idx].active = 1;
+    pm->shots[idx].timer = 0;
+    pm->shots[idx].alpha = 0.0f;
+    pm->shots[idx].rot = 0.0f;
+    pm->shots[idx].pos.x = pos.x;
+    pm->shots[idx].pos.y = pos.y;
+    pm->shots[idx].pos.z = pos.z;
+    pm->shots[idx].vel.x = 3.0f * Cosf_LUT_Wrap(angle);
+    pm->shots[idx].vel.y = 3.0f;
+    pm->shots[idx].vel.z = 3.0f * Sinf_LUT_Wrap(angle);
     switch (kind) {
     case 0:
-        pm->particles[idx].vel[0] *= 0.9f;
-        pm->particles[idx].vel[2] *= 0.9f;
+        pm->shots[idx].vel.x *= 0.9f;
+        pm->shots[idx].vel.z *= 0.9f;
         break;
     case 1:
-        pm->particles[idx].vel[0] *= 1.45f;
-        pm->particles[idx].vel[2] *= 1.45f;
-        pm->particles[idx].vel[1] *= 0.73f;
+        pm->shots[idx].vel.x *= 1.45f;
+        pm->shots[idx].vel.z *= 1.45f;
+        pm->shots[idx].vel.y *= 0.73f;
         break;
     case 2:
-        pm->particles[idx].vel[0] *= 0.9f;
-        pm->particles[idx].vel[2] *= 0.9f;
-        pm->particles[idx].vel[1] *= 1.4f;
+        pm->shots[idx].vel.x *= 0.9f;
+        pm->shots[idx].vel.z *= 0.9f;
+        pm->shots[idx].vel.y *= 1.4f;
         pm->trailCount = 10;
         break;
     }
@@ -1359,9 +1359,9 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     if (DebrisBurst_CountActive(m70) < 4) {
                         DebugPrintf(s_hitNo, hit);
                         shell.particleKind = CoinHitIsNear(hit);
-                        CoinParticleManager_Spawn((CoinParticleManager *)particles, shell.particleKind, shellPos, 30.0f);
-                        CoinParticleManager_Spawn((CoinParticleManager *)particles, shell.particleKind, shellPos, 0.0f);
-                        CoinParticleManager_Spawn((CoinParticleManager *)particles, shell.particleKind, shellPos, -30.0f);
+                        CoinParticleManager_Spawn(particles, shell.particleKind, shellPos, 30.0f);
+                        CoinParticleManager_Spawn(particles, shell.particleKind, shellPos, 0.0f);
+                        CoinParticleManager_Spawn(particles, shell.particleKind, shellPos, -30.0f);
                     }
                 }
                 break;
@@ -1589,12 +1589,12 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         demoFrame++;
         if (demoFrame == 200 && defeated == 1) {
             CObj_ApplyScissor(defeatDemo->scene, &coinPos);
-            CoinParticleManager_Spawn((CoinParticleManager *)particles, 2, coinPos, 10.0f);
-            CoinParticleManager_Spawn((CoinParticleManager *)particles, 2, coinPos, 25.0f);
-            CoinParticleManager_Spawn((CoinParticleManager *)particles, 2, coinPos, 50.0f);
-            CoinParticleManager_Spawn((CoinParticleManager *)particles, 2, coinPos, -10.0f);
-            CoinParticleManager_Spawn((CoinParticleManager *)particles, 2, coinPos, -25.0f);
-            CoinParticleManager_Spawn((CoinParticleManager *)particles, 2, coinPos, -50.0f);
+            CoinParticleManager_Spawn(particles, 2, coinPos, 10.0f);
+            CoinParticleManager_Spawn(particles, 2, coinPos, 25.0f);
+            CoinParticleManager_Spawn(particles, 2, coinPos, 50.0f);
+            CoinParticleManager_Spawn(particles, 2, coinPos, -10.0f);
+            CoinParticleManager_Spawn(particles, 2, coinPos, -25.0f);
+            CoinParticleManager_Spawn(particles, 2, coinPos, -50.0f);
         }
         if (HudManager_ResultOverlayDone(hud)) {
             return NokoNokoChallenge_TransitionToResult(this);
