@@ -11,6 +11,12 @@ struct CardCreateState;
 /* One step of a card reader/writer sequence; returns 1 when done. */
 typedef unsigned char (*CardRWStepFn)(void);
 
+/* A named step of a card reader/writer test sequence. */
+struct CardRWStep {
+    CardRWStepFn run;
+    const char *name;
+};
+
 /* Menu text table entry, in 14x24 character cells; ends at text == 0. */
 typedef struct MenuItem {
     int x;

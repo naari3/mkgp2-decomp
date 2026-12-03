@@ -697,8 +697,7 @@
   },
   "src/game/DebrisBurst.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
-    "__ct__11DebrisBurstFv": "DebrisBurst_ctor",
-    "__ct__12SoundEmitterFv": "__ct__12clLavaSplashFv"
+    "__ct__11DebrisBurstFv": "DebrisBurst_ctor"
   },
   "src/game/LavaSplash.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
