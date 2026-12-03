@@ -4783,25 +4783,10 @@ game/PathFollower_AdvanceWaypoint.c:
 	extabindex  start:0x80028334 end:0x80028340
 	.text       start:0x801DBA84 end:0x801DBAA8
 
-game/PathFollower_Update.cpp:
-	extab       start:0x80015734 end:0x80015844
-	extabindex  start:0x80028340 end:0x8002834C
-	.text       start:0x801DBAA8 end:0x801DC29C
-
-game/PathFollower_dtor.cpp:
-	extab       start:0x80015844 end:0x8001586C
-	extabindex  start:0x8002834C end:0x80028358
-	.text       start:0x801DC29C end:0x801DC320
-
-game/PathFollower_Init.cpp:
-	extab       start:0x8001586C end:0x800158D8
-	extabindex  start:0x80028358 end:0x80028364
-	.text       start:0x801DC320 end:0x801DC460
-
-game/dtor_801DC460.cpp:
-	extab       start:0x800158D8 end:0x80015900
-	extabindex  start:0x80028364 end:0x80028370
-	.text       start:0x801DC460 end:0x801DC4DC
+game/PathFollower.cpp:
+	extab       start:0x80015734 end:0x80015900
+	extabindex  start:0x80028340 end:0x80028370
+	.text       start:0x801DBAA8 end:0x801DC4DC
 
 game/PathFollowerCooldown.cpp:
 	extab       start:0x80015900 end:0x80015908
@@ -5310,7 +5295,7 @@ game/clMnPopup.cpp:
 	.sdata2     start:0x806DAAC8 end:0x806DAAD8
 
 game/autodata/sdata2_806DAAD8.c:
-	.sdata2     start:0x806DAAD8 end:0x806DAD68
+	.sdata2     start:0x806DAAD8 end:0x806DABA8
 
 game/clMnTaskInterface.cpp:
 	extab       start:0x80018C04 end:0x80018C0C
@@ -5339,31 +5324,14 @@ game/clMnYesNoManager.cpp:
 	extabindex  start:0x80029984 end:0x80029A14
 	.text       start:0x80207760 end:0x80207E3C
 
-game/CollisionTest.cpp:
-	extab       start:0x8001933C end:0x8001934C
-	extabindex  start:0x80029A14 end:0x80029A2C
-	.text       start:0x80207E3C end:0x802086AC
+game/clObjCollChecker.cpp:
+	extab       start:0x8001933C end:0x8001938C
+	extabindex  start:0x80029A14 end:0x80029A8C
+	.text       start:0x80207E3C end:0x80209330
+	.sdata2     start:0x806DABA8 end:0x806DABC8
 
-game/CollisionTest_TestPair.cpp:
-	extab       start:0x8001934C end:0x80019354
-	extabindex  start:0x80029A2C end:0x80029A38
-	.text       start:0x802086AC end:0x80208E2C
-
-game/CollisionTest_tail.cpp:
-	.text       start:0x80208E2C end:0x80208E30
-
-game/CollisionMgr.cpp:
-	extab       start:0x80019354 end:0x8001937C
-	extabindex  start:0x80029A38 end:0x80029A74
-	.text       start:0x80208E30 end:0x802090F0
-
-game/CollisionObject_SetBox.cpp:
-	.text       start:0x802090F0 end:0x80209180
-
-game/CollisionObject.cpp:
-	extab       start:0x8001937C end:0x8001938C
-	extabindex  start:0x80029A74 end:0x80029A8C
-	.text       start:0x80209180 end:0x80209330
+game/autodata/sdata2_806DABC8.c:
+	.sdata2     start:0x806DABC8 end:0x806DAD68
 
 game/CardReward.cpp:
 	.text       start:0x80209330 end:0x80209338
@@ -5436,14 +5404,9 @@ game/ItemDisplay_GetOrCreate.c:
 	.text       start:0x8020AEA8 end:0x8020AF08
 
 game/ItemShowcase.cpp:
-	extab       start:0x800194B8 end:0x800194D0
-	extabindex  start:0x80029BA0 end:0x80029BC4
-	.text       start:0x8020AF08 end:0x8020B234
-
-game/ItemShowcase_nm1.cpp:
-	extab       start:0x800194D0 end:0x80019538
-	extabindex  start:0x80029BC4 end:0x80029BD0
-	.text       start:0x8020B234 end:0x8020B4F8
+	extab       start:0x800194B8 end:0x80019538
+	extabindex  start:0x80029BA0 end:0x80029BD0
+	.text       start:0x8020AF08 end:0x8020B4F8
 	.rodata     start:0x803C2E50 end:0x803C3504
 
 game/autodata/rodata_803C3508.c:
@@ -6003,18 +5966,10 @@ game/SpritePairOwner.cpp:
 	extabindex  start:0x8002AD7C end:0x8002ADB8
 	.text       start:0x8023CC74 end:0x8023CDA8
 
-game/SpritePairOwnerTick.cpp:
-	extab       start:0x8001CADC end:0x8001CAEC
-	extabindex  start:0x8002ADB8 end:0x8002ADD0
-	.text       start:0x8023CDA8 end:0x8023CFC8
-
-game/SpritePairOwnerFade.c:
-	.text       start:0x8023CFC8 end:0x8023CFE0
-
-game/SpritePairOwnerLife.cpp:
-	extab       start:0x8001CAEC end:0x8001CB2C
-	extabindex  start:0x8002ADD0 end:0x8002ADE8
-	.text       start:0x8023CFE0 end:0x8023D1B4
+game/SpritePairOwnerState.cpp:
+	extab       start:0x8001CADC end:0x8001CB2C
+	extabindex  start:0x8002ADB8 end:0x8002ADE8
+	.text       start:0x8023CDA8 end:0x8023D1B4
 
 game/KartVariantBindings.cpp:
 	extab       start:0x8001CB2C end:0x8001CB3C
