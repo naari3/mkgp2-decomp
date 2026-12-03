@@ -1,13 +1,6 @@
 #include "game/types/MObjView.h"
 
-#include "game/types/MObjView.h"
-
-typedef struct MObjClassView {
-    unsigned char base[0x40];
-    int (*load) (MObjView *, void *);
-    void *(*setupTev) (MObjView *, void *, void **);
-    unsigned char tail[0xC];
-} MObjClassView;
+#include "game/types/MObjClassView.h"
 
 extern MObjClassView hsdMObj;
 extern void *HSD_TExpCnst(void *val, int comp, int ctype, void **list);
@@ -28,3 +21,29 @@ void *AdjustColorMObj_SetupTev(MObjView *mobj, void *arg, void **list) {
     HSD_TExpAlphaIn(tev, 5, t, 7, 0, 5, c2, 5, t);
     return tev;
 }
+
+int AdjustColorMObj_Load(MObjView *mobj, void *desc) {
+    int r = hsdMObj.load(mobj, desc);
+    if (r != 0) {
+        return r;
+    }
+    mobj->color[0] = 0;
+    mobj->color[1] = 0;
+    mobj->color[2] = 0;
+    mobj->color[3] = 0xFF;
+    return 0;
+}
+
+extern MObjClassView g_adjustColorMObjClass;
+extern const char lbl_80376FC4[];
+extern const char lbl_80376FD8[];
+extern void hsdInitClassInfo(MObjClassView *, MObjClassView *, const char *, const char *, unsigned int, unsigned int);
+extern int AdjustColorMObj_Load(MObjView *, void *);
+extern void *AdjustColorMObj_SetupTev(MObjView *, void *, void **);
+
+void AdjustColorMObj_InitClass(void) {
+    hsdInitClassInfo(&g_adjustColorMObjClass, &hsdMObj, lbl_80376FC4, lbl_80376FD8, 0x54, 0x24);
+    g_adjustColorMObjClass.load = AdjustColorMObj_Load;
+    g_adjustColorMObjClass.setupTev = AdjustColorMObj_SetupTev;
+}
+
