@@ -2,8 +2,8 @@
 #define GAME_SCENE_80164614_PRIVATE_H
 #include "game/types/PlayerData.h"
 #include "game/Scene_80163EF4Private.h"
+struct HSD_LObj;
 struct Env163 { char opaque[0x37c]; Env163(); };
-struct Camera163 { char opaque[0x2c]; Camera163 (float, float, int, int, void *); };
 struct Car163 { char opaque[0x118]; Car163 (int, int, float, float, float, int, int, int, int, int, int); };
 struct Path163 { char opaque[0x4e8]; Path163(void *, void *, void *, void *, void *, void *); };
 struct Scene163 { char opaque[0x3084]; Scene163(const char *); };
@@ -14,7 +14,6 @@ struct Banner163 { char opaque[0x10]; Banner163(void *); };
 struct Collision163 { char opaque[0x18]; Collision163(); };
 struct AI163 { char opaque[0x4]; AI163(void *, void *, int); };
 struct Select163 { char opaque[0x88]; Select163(int, int); };
-struct LoaderInit163 : LoaderTick163 { int field58; };
 struct DVDFile163 { char pad0[0x30]; unsigned int start, length; char pad38[4]; };
 struct DemoEntry163 { int character, cup, round, variant, reverse; const char *file; };
 struct DemoRodata163 {
@@ -68,7 +67,7 @@ void RaceScene_ClearPlayerSlotPointers();
 void TransitionEffect_GetOrCreate();
 void CourseData_GetOrCreate(int, int, int);
 void *GetCourseDataPtr();
-void *HSD_LObjLoadDesc(void *);
+HSD_LObj *HSD_LObjLoadDesc(void *);
 void RankingTable_Init(void *);
 int GetCourseBgmEntry();
 void SoundDriver_GetOrCreate(int);

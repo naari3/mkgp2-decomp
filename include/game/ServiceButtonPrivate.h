@@ -1,12 +1,7 @@
 #ifndef SERVICE_BUTTON_PRIVATE_H
 #define SERVICE_BUTTON_PRIVATE_H
 #include "game/types/size_t.h"
-struct ServiceInput {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5();
-    virtual unsigned char Held(unsigned int);
-    virtual unsigned char Pressed(unsigned int);
-};
+#include "game/types/clInputInterface.h"
 class ServiceMenu {
 public:
     ServiceMenu(int);
@@ -38,7 +33,7 @@ extern char lbl_802E9568[],lbl_802E9578[];
 void *Sci2Card_Singleton_Get();
 unsigned char Sci2Card_IsIdleOrExhausted(void *);
 void *GetInputManager();
-ServiceInput *InputMgr_GetPlayer(void *,int);
+clInputInterface *InputMgr_GetPlayer(void *,int);
 void fn_802557B4();
 void SetSyncTarget(int);
 void Timer_Decrement();

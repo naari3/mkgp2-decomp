@@ -276,7 +276,7 @@ extern "C" void NamCam_DrawLabels(NamCamFlow *self) {
 extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
     int time;
     int id;
-    NamCamPlayerInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
     if (!self->camera) {
         if (--self->timer <= 0) {
             self->state = 2;
@@ -316,7 +316,7 @@ extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
     int timer = (const volatile int &)self->timer;
     UiSE_TimeVoice(timer);
     bool finish = false;
-    if (self->capture->ready && self->timer <= lbl_806DA854 && input->Pressed(0x2000))
+    if (self->capture->ready && self->timer <= lbl_806DA854 && input->IsPressed(0x2000))
         finish = true;
     if (self->timer <= 0) finish = true;
     if (finish) {
@@ -391,7 +391,7 @@ void clEzNamCam2::Update() {
     void *sourcePixels;
     NamCamBuffers *buffer;
     if (self->finished) return;
-    NamCamPlayerInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
     clButtonLamp *sync;
     switch (self->state) {
     case 0:
@@ -417,7 +417,7 @@ void clEzNamCam2::Update() {
         sync = PcbLink_GetInstance();
         sync->mode[0] = 0;
         if (self->timer > 0) --self->timer;
-        if (input->Pressed(0x2500) || self->timer <= 0) {
+        if (input->IsPressed(0x2500) || self->timer <= 0) {
             SetSyncTarget(20);
             self->state = 4;
         }

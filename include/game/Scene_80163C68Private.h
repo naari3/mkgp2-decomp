@@ -6,23 +6,6 @@
 #include "game/DemoKartScene.h"
 #undef DebugDraw_ScreenFill
 
-struct LoaderDraw {
-    char pad0[0x14];
-    void *environment;
-    char pad18[0x10];
-    void *object;
-    void *flag;
-    void *reverseFlag;
-    void *banner;
-    void *system;
-    void *ai;
-    unsigned char done;
-    unsigned char ready;
-    char pad42[6];
-    float fade;
-    DemoSceneBase *scene;
-};
-
 extern "C" {
 extern void *g_carObjects[4];
 extern void *g_itemSelects[4];

@@ -4,33 +4,6 @@
 
 #include "game/Scene_80163C68Private.h"
 
-struct TraceInput163 { float steer, pedal, brake; int buttons; };
-struct LoaderTick163 {
-    int pad0, seed;
-    unsigned char random, recording;
-    char padA[2];
-    TraceInput163 *inputs;
-    int inputIndex;
-    void *environment, *resource, *child;
-    int slot;
-    void *paths, *object, *flag, *reverseFlag, *banner, *system, *ai;
-    unsigned char done, ready;
-    char pad42[2];
-    float time, fade;
-    DemoSceneBase *scene;
-    int pad50, heldItemFrames;
-};
-struct RecordedPlayer163 {
-    virtual void V08();
-    virtual void V0C();
-    virtual float Steering();
-    virtual void V14();
-    virtual float Pedal();
-    virtual float Brake();
-    virtual void V20();
-    virtual void V24();
-    virtual int Buttons(int);
-};
 struct Checkpoint163 { int pad0; float x, y, z; };
 struct ResultKart163 { char pad0[0x23c]; int position; };
 

@@ -33,11 +33,11 @@ void clResultInterface::Update() {
             if(!this->child->done) this->child->Update();
             else this->Leave(this->state);
         }
-        if(FlowSceneHost_HasEjectTask(&static_cast<ResultListOwner &>(*this))) {
+        if(HasEjectTask()) {
             if(this->child) this->Leave(this->state);
             this->state=7;
         }
-        FlowSceneHost_UpdateScenes(&static_cast<ResultListOwner &>(*this));
+        UpdateScenes();
         StatusOutput_Update(PcbLink_GetInstance());
     }
 }
@@ -48,7 +48,7 @@ void clResultInterface::Draw() {
         ItemDisplay_Draw(ItemDisplay_GetOrCreate());
         clTimerDisp *msg=g_flowCardFader ? g_flowCardFader : (g_flowCardFader=new clTimerDisp);
         clTimerDisp_Draw(msg);
-        clMnCardT0Interface_DrawOwner(&static_cast<ResultListOwner &>(*this));
+        DrawScenes();
         for(int i=0;i<=7;++i) { SpriteHandle_DrawSingleLayer(i); PreviewModel_RenderLayer(i); }
     }
 }

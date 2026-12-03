@@ -18,7 +18,8 @@ typedef struct BiribiriLightInfo {
     void (*release)(void *);
     void (*destroy)(void *);
 } BiribiriLightInfo;
-typedef struct BiribiriLight {
+/* The course light (HSD_LObj), seen as its class pointer and reference count. */
+typedef struct HSD_LObj {
     BiribiriLightInfo *info;
     unsigned short references;
 } BiribiriLight;

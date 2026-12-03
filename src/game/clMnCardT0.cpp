@@ -30,16 +30,12 @@ struct clMnCardT0 : clMnTaskInterface {
     }
 };
 
-struct CardInput {
-    virtual void v0(); virtual void v1(); virtual float v2();
-    virtual void v3(); virtual float v4(); virtual float v5();
-    virtual unsigned char Pressed(int);
-};
+#include "game/types/clInputInterface.h"
 struct StepSeq { void Add(void *, int); };
 extern "C" {
 extern const int lbl_806DA860;
 extern int lbl_803BFF40[], lbl_806D00D0, lbl_806D00D8, lbl_806D00E0, lbl_806D00F0, lbl_806D00F8, lbl_806D0100;
-void *GetInputManager(); CardInput *InputMgr_GetPlayer(void *,int);
+void *GetInputManager(); clInputInterface *InputMgr_GetPlayer(void *,int);
 void MsgPopup_Close();
 void TweenI_Set(void *,int,int,int);
 void clMnTimeSprTask_SetTimer(void *,int); void clMnLabel_Select(int);
@@ -156,14 +152,14 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
 
     int n4;
     void *p4;
-    CardInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
     switch (self->state) {
     case 0: Start(); break;
     case 1:
-        if (input->Pressed(lbl_806DA860)) { clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 0; }
+        if (input->IsPressed(lbl_806DA860)) { clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 0; }
         else { clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 1; }
         self->fade.p->Step();
-        if (input->Pressed(lbl_806DA860) || self->fade.p->frame >= self->fade.p->duration) {
+        if (input->IsPressed(lbl_806DA860) || self->fade.p->frame >= self->fade.p->duration) {
             MsgPopup_Close(); self->state = 8;
         }
         break;

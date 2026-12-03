@@ -194,7 +194,7 @@ int clCGameDemoDK::Update() {
     CObj_ApplyScissor(scene, &target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    if (InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x400)) {
+    if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400)) {
         return 0xF;
     }
     return -2;

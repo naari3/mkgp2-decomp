@@ -58,7 +58,7 @@ void PreloadResource(int id);
 extern int g_cupId;
 extern unsigned int dtor_800869D0[];
 void *GetInputManager(void);
-class HudInput *InputMgr_GetPlayer(void *mgr, int idx);
+class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 void clCSModel_SetAlpha(void *model, float a);
 extern unsigned int dtor_80082960[];
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
@@ -222,7 +222,7 @@ struct ObjPair {
 
 #include "game/types/VObjCF.h"
 
-#include "game/types/HudInput.h"
+#include "game/types/clInputInterface.h"
 
 
 #include "game/types/HudRankSlot.h"

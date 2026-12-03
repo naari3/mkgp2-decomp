@@ -190,7 +190,6 @@ void HudManager_dtor(void *hud, int del);
 void dtor_80082960(void);
 extern void *__vt__9clCGameDK[];
 extern void Alloc();
-extern void Camera_Create();
 extern void CarObject_Init();
 extern void ChallengeGoalCamera_Init();
 extern void GameMode_BaseInit();
