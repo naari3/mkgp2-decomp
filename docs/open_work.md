@@ -1808,6 +1808,19 @@ piece of the port's C++ ABI bridge) and from typed members.
     Item.c's entry was stale and is removed (17 left). Bytes off without
     the entry, as a size hint: clGame.c 23, HudFlow / HudResultFlow /
     HudAlternate 46-47, JointTracks 65, clItemBoxManager 126.
+  - `#pragma inline_max_size(N)` (KartMovement_ApplyYaw and ten more
+    units): not a project-wide setting of the original. Every src/game
+    unit was compiled with `-pragma "inline_max_size(N)"` added and its
+    own pragmas removed: 42 units without a pragma change at 100000, most
+    of them already at 1000 (they need the default, roughly 400 to 600),
+    while clFlowCard, Sci2Card_BuildRetryReceiptLine and ApplyYaw need
+    1000 or more. No single value fits, so the big inline of each of
+    those units has to become smaller pieces. For ApplyYaw's Turn, moving
+    the matrix build or the normalize step into a helper inline does not
+    help (Turn still stays out of line).
+  - clCSSceneCourceAdj (table entry through a named offset): `&t[i]`,
+    `t + i`, a local index, a local table pointer, a reference, an inline
+    getter, direct `t[i].field` reads: all 8 bytes off.
 
 ### Who is on what (2026-12-01 15:12Z)
 
