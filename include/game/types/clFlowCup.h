@@ -36,19 +36,19 @@ public:
     int state;
     unsigned char advance;
     int timer;
-    Sprite *sprite18;
+    Sprite *pageBack;     /* page back: anim 0x185, 0x18F on page 1 (names from the anims) */
     Sprite *message;
     CupSlot slots[9];
     Sprite *music;
     int musicState;
     int unlockedRounds;   /* rounds open on this page (FigureUnlocks_Refresh) */
     int musicSel;
-    unsigned char showC0;
+    unsigned char showPageBack; /* pageBack created (frame 40 of the intro) */
     int roundState[4];    /* per round: 1 open, 0 next to open, -1 locked; picks pairs[i].a/.b */
     float timeLeft;
     CupPair pairs[4];
-    Sprite *spriteF8;
-    Sprite *spriteFC;
+    Sprite *pageTitle;    /* anim 0x184, 0x18E on page 1 */
+    Sprite *pageCaption;  /* anim 0x1DD, 0x1C7 on page 1 */
     int labelParam;       /* short * anim params of `message` (0x175B / 0x1EA3) */
     int valueParam;
     Sprite *arrowLeft;
@@ -60,9 +60,9 @@ public:
     float frameSlideX;
     float cupSlideX;
     Sprite *icons[9];
-    Sprite *sprite148;
-    Sprite *sprite14C;
-    Sprite *sprite150;
+    Sprite *switchBack;   /* the same three, played when the page flips */
+    Sprite *switchTitle;
+    Sprite *switchCaption;
     unsigned char lastCupOpen;       /* the eighth cup icon is shown on page 0 / page 1 */
     unsigned char lastCupOpenSecond;
 
