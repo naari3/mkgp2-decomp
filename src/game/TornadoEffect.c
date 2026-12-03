@@ -116,9 +116,9 @@ struct TornadoEffect {
 #include "tornado_fragments/auto_03_80058DDC_text.inc"
 
 /* The linked deleting destructor and exception record are owned by StrPcb.c.
- * fakematch (exception layout): emit this TU's weak copy after the controller
- * functions, with no duplicate exception record. Natural: an empty inline
- * destructor in TEVec3 itself. */
+ * fakematch (exception layout): this TU's weak copy is defined after the
+ * controller functions so that it is emitted last; its exception record is
+ * dropped at link time. Natural: an empty inline destructor in TEVec3 itself
+ * (emitted in front of the controller functions instead). */
 #pragma cplusplus on
-#pragma exceptions off
 inline TEVec3::~TEVec3() {}
