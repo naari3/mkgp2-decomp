@@ -18,31 +18,6 @@ struct RefObject162 {
     RefVtable162 *vt;
     unsigned short refs;
 };
-struct Trace162 { float x, y, z; int n; };
-struct LoaderDelete162 {
-    int pad0;
-    unsigned int seed;
-    unsigned char randDebug;
-    unsigned char trace;
-    char padA[2];
-    Trace162 *positions;
-    int pad10;
-    void *environment;
-    RefObject162 *resource;
-    DeleteObject162 *child;
-    int pad20;
-    void *paths;
-    void *object;
-    void *flag;
-    void *reverseFlag;
-    void *banner;
-    void *system;
-    void *ai;
-    int pad40;
-    float traceTime;
-    float fade;
-    DemoSceneBase *scene;
-};
 
 extern "C" {
 extern const float lbl_806D88F0;
