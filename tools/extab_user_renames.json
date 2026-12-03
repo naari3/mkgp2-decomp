@@ -7194,7 +7194,6 @@
     "__dt__12CollisionVecFv": "dtor_80036E40"
   },
   "src/game/mapobject/fn_8017A68C.cpp": {
-    "__ct__10SwitchListFPv": "fn_8017A68C",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@4": "global:lbl_80371E98",
@@ -7213,7 +7212,6 @@
     "__ct__11CECollisionFPCc": "CollisionFile_Load",
     "__ct__11CEAnimationFPv": "fn_801742FC",
     "__ct__10clModelMgrFPv": "clModelMgr_Ctor",
-    "__ct__15CEObjectManagerFPv": "fn_8017A68C",
     "__ct__10CERendererFPvi": "fn_80174C8C",
     "__RTTI__11clMapEffect": "data_803F60B4_data_806CEDF0",
     "@767": "@eti_800200CC"
