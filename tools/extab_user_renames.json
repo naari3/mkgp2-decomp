@@ -9728,8 +9728,8 @@
     "@619": "jumptable_8049AA20",
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
     "__RTTI__13clFlowProcess": "lbl_806CFDB0",
-    "__ct__11ClassSpriteFiii": "Sprite_InitWithAnim",
-    "__ct__11ClassSpriteFiffUc": "SpriteAnim_Create",
+    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiiff": "SpriteAnim_Create",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
