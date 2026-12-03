@@ -3,10 +3,6 @@
 
 #include "game/types/PlayerData.h"
 /* sdata symbols referenced from asm */
-extern unsigned char lbl_806CF810[8];
-extern unsigned char clCSSceneAccolade_data_806CF818[8];
-extern unsigned char lbl_806D7CC0[4];
-extern unsigned char lbl_806D7E8C[7];
 /*
  * 0x80147470..0x8014CE74: race HUD controllers (lap/record panels,
  * countdowns and their text holders).
@@ -39,11 +35,9 @@ extern unsigned char lbl_806D7E8C[7];
 
 #include "game/types/CountList.h"
 
-#include "game/types/HudPanel.h"
 
 #include "game/types/CdHolder.h"
 
-#include "game/types/CdHolder2.h"
 
 inline bool Countdown_Tick(Countdown *c) {
     if (c->delay > 0) {
@@ -59,108 +53,17 @@ inline bool Countdown_Tick(Countdown *c) {
 /* TOP-END */
 
 extern "C" {
-void UiSE_SelectChange(struct LapCtrl *c);
-extern const float lbl_806D7B58;
-extern const float lbl_806D7B5C;
-void UiSE_CountdownTick(int n);
 void MemoryManager_TimedFree(void *p);
-void fn_801676AC(void *p, int flag);
-extern unsigned int __vt__17clCSPartsInerface[];
-extern void Alloc();
-extern void fn_80167730();
-extern unsigned int lbl_806D7B60;
-extern const float lbl_806D7BA4;
-extern void __dt__17clCSPartsInerfaceFv();
-extern unsigned int lbl_806D7C0C;
-extern unsigned int lbl_806D7C10;
-const char *GetTextureByIdAndLang(int id, int lang);
 void PreloadResource(int id);
-void TexMgr_Apply(struct TextManager *t);
-void TexMgr_Init(void *t);
-void TexMgr_SetTexture(struct TextManager *t, const char *s, ...);
 extern int g_cupId;
 extern unsigned int dtor_800869D0[];
-extern const float lbl_806D7C2C;
 void *GetInputManager(void);
 class HudInput *InputMgr_GetPlayer(void *mgr, int idx);
-extern unsigned int lbl_806D7C20;
-extern unsigned int lbl_806D7C34;
-extern const float lbl_806D7C38;
-extern unsigned int lbl_806D7C3C;
-extern unsigned int lbl_806D7C40;
-extern unsigned int lbl_806D7C44;
-void SoundMgr_Play(int id);
-extern unsigned int lbl_806D7C48;
-extern unsigned int lbl_806D7C4C;
-extern unsigned int lbl_806D7C50;
-unsigned char IsCardValid(void);
-extern void ResCtrl_Init();
-void SpriteHandle_DrawSingleLayer(int layer);
-void SpriteHandle_DrawOnce(void *ctrl, int layer);
 void clCSModel_SetAlpha(void *model, float a);
-void clCSModel_SetRotationY(void *m, float a);
-void clCSModel_SetScale(void *m, float x, float y, float z);
-void clCSModel_SetScreenPos(void *m, float x, float y);
-void ConfettiField_Draw(void *p);
-void TextRenderer_Draw(void *ctx, void *tm, int layer);
-void *TextRenderer_GetInstance(void);
-extern const float lbl_806D7C74;
-extern const float lbl_806D7C78;
-extern const float lbl_806D7C7C;
-extern const float lbl_806D7C80;
-extern const float lbl_806D7C84;
-extern const float lbl_806D7C88;
-extern const float lbl_806D7C8C;
 extern unsigned int dtor_80082960[];
-float Cosf_LUT_Wrap(float a);
-float Sinf_LUT_Wrap(float a);
-void ConfettiField_Update(void *p);
-int rand(void);
-extern unsigned int lbl_806D7C18;
-extern unsigned int lbl_806D7C28;
-extern unsigned int lbl_806D7C30;
-extern unsigned int lbl_806D7C54;
-extern unsigned int lbl_806D7C58;
-extern unsigned int lbl_806D7C5C;
-extern unsigned int lbl_806D7C60;
-extern unsigned int lbl_806D7C64;
-extern unsigned int lbl_806D7C68;
-extern const float lbl_806D7C6C;
-extern unsigned int lbl_806D7C70;
-extern unsigned int lbl_806D7C90;
-extern unsigned int lbl_806D7C94;
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
-extern void __unexpected();
 void ReleaseResource(int id);
-void ConfettiField_dtor(void *p, int flag);
-extern void fn_801F8E54();
-int Clamp_Int(int v, int lo, int hi);
-int GetCoinCount(void);
-void clCSModel_SetPos(void *m, float x, float y, float z);
-void clCSModel_SetScreenScale(void *m, float a, float b);
-extern void __ct__9clCSModelFPvUc();
-extern const float lbl_806D7C98;
-extern void __dt__16clCTaskInterfaceFv();
-extern void DebugPrintf();
-extern void __construct_array();
-extern void TexMgr_ApplyAlign();
-extern void TexMgr_SetPos();
 int isJapanese(void);
-extern unsigned long strlen(const char *);
-extern unsigned int lbl_806D7C9C;
-extern unsigned int lbl_806D7CA0;
-extern unsigned int lbl_806D7CA4;
-extern unsigned int lbl_806D7CA8;
-extern unsigned int lbl_806D7CAC;
-extern unsigned int lbl_806D7CB0;
-extern unsigned int lbl_806D7CB4;
-extern unsigned int lbl_806D7CB8;
-extern unsigned int lbl_806D7CBC;
-extern unsigned int lbl_806D7CC4;
-extern unsigned int lbl_806D7CC8;
-extern unsigned int lbl_806D7CCC;
-extern unsigned int lbl_806D7CD0;
-extern unsigned int lbl_806D7CD4;
 float LUT_Sin12Bit(float a);
 struct HudRankSlot *RankSlot_GetByIndex(int i);
 void clCSKartModel_SetColor(void *m, float r, float g, float b, float a);
@@ -180,34 +83,7 @@ float LUT_CosineDeg(float a);
 int FaceEffect_GetNameRes(int a, int b, int c);
 extern const float lbl_806D6DE4;
 extern const float lbl_806D6DE8;
-extern unsigned int lbl_806D7CD8;
-extern const float lbl_806D7CDC;
-extern unsigned int lbl_806D7CE0;
-extern unsigned int lbl_806D7CE4;
 extern const float lbl_806D7CE8;
-extern unsigned int lbl_806D7CEC;
-extern unsigned int lbl_806D7CF0;
-extern unsigned int lbl_806D7CF4;
-extern unsigned int lbl_806D7CF8;
-extern unsigned int lbl_806D7CFC;
-extern unsigned int lbl_806D7D00;
-extern unsigned int lbl_806D7D04;
-extern unsigned int lbl_806D7D08;
-extern unsigned int lbl_806D7D0C;
-extern unsigned int lbl_806D7D10;
-extern unsigned int lbl_806D7D14;
-extern unsigned int lbl_806D7D18;
-extern unsigned int lbl_806D7D1C;
-extern unsigned int lbl_806D7D20;
-extern unsigned int lbl_806D7D24;
-extern unsigned int lbl_806D7D28;
-extern unsigned int lbl_806D7D2C;
-extern unsigned int lbl_806D7D30;
-extern unsigned int lbl_806D7D34;
-extern unsigned int lbl_806D7D38;
-extern unsigned int lbl_806D7D40;
-extern unsigned int lbl_806D7D44;
-extern unsigned int lbl_806D7D48;
 extern const float lbl_806D7D4C;
 extern const float lbl_806D7D50;
 extern const float clCSResultChallenge_rodata_80362858[6];
@@ -230,8 +106,6 @@ void wcscpy(void *dst, const short *src);
 extern void *g_rankLog;
 extern const float lbl_806D7D60;
 extern const float lbl_806D7D68;
-extern unsigned int lbl_806D7DF8;
-void __dt__18clCSPartsMsgWindowFv(void *self, int flag);
 void StrPcb_ClearStatusBits(void *p, int bits);
 void SpritePairOwner_dtor(void *p, int flag);
 int TaRecord_GetLastInsertedRank(void);
@@ -243,174 +117,20 @@ void SpritePairOwner_Reset(struct SpritePairOwner *p);
 unsigned char *RoundResult_GetInstance(void);
 extern float g_totalRaceTime;
 extern const float lbl_806D7E00;
-extern unsigned int lbl_806D7E04;
-extern unsigned int lbl_806D7E08;
-extern unsigned int lbl_806D7E0C;
-extern unsigned int lbl_806D7E10;
-extern unsigned int lbl_806D7E14;
-extern unsigned int lbl_806D7E18;
-extern unsigned int lbl_806D7E1C;
-extern void HSD_StateInvalidate();
-extern void SpriteHandle_DrawAllLayersThunk2();
-extern void PreviewModel_RenderLayer();
-extern void Stop__16clCSPartsConquerFv();
-extern void Draw2D_WTextF0Alpha();
-void Draw2D_SpriteScaledAlpha(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
-extern void SpriteAnim_Draw();
-extern void FaceEffect_GetSlotRes();
-extern void FaceEffect_GetRes();
-extern void FaceEffect_IsEmblemId__Fi();
-extern const float lbl_806D7E28;
-extern const float lbl_806D7E2C;
-extern const float lbl_806D7E30;
-extern unsigned int lbl_806D7E34;
-extern unsigned int lbl_806D7E38;
-extern unsigned int lbl_806D7E3C;
-extern unsigned int clCSSceneAccolade_rodata_80362D90[];
-void ClSound_PlayBgmStream(int slot, int id);
-void SetRumbleMode(int a, int b, int c);
-unsigned char Sprite_AdvanceAnim(void *s, float step);
-void clStream_setVolume(int slot, int vol);
-unsigned char IsDone__16clCSPartsConquerFv(void *p);
-unsigned char clCSPartsPlatform_IsDone(void *p);
-void SetRumbleOutput(int a, int b);
-unsigned char clStream_IsPlaying(int slot);
-unsigned char ClSound_IsActive(int id);
-void ClSound_FadeOut(int id, int a);
-int ClSound_GetBgmVolume(void);
-extern const float lbl_806D7E40;
-extern const float lbl_806D7E44;
-extern const float lbl_806D7E48;
-extern const float lbl_806D7E4C;
-extern const float lbl_806D7E50;
-extern unsigned int lbl_806D7E54;
-int Item_GetDescriptorField0(int item, int a);
-int Item_GetDescriptorField8(int item);
-float *ItemClass_GetColor(int a);
-extern void Chara_GetName();
-extern void Draw2D_TextF1RGBA();
-void Draw2D_TextF1Alpha(void *obj, const char *s, float x, float y, float a, ...);
-void Draw2D_SpriteAlpha(void *obj, float x, float y, float a, int id, int flag);
-extern void TexMgr_SetScale();
-const char *Item_GetLocalizedName(int item);
-extern const float lbl_806D7E58;
-extern unsigned int lbl_806D7E5C;
-extern unsigned int lbl_806D7E60;
-extern unsigned int lbl_806D7E64;
-extern unsigned int lbl_806D7E68;
-extern unsigned int lbl_806D7E6C;
-extern unsigned int lbl_806D7E70;
-extern unsigned int lbl_806D7E74;
-extern unsigned int lbl_806D7E78;
-extern unsigned int lbl_806D7E7C;
-extern unsigned int lbl_806D7E80;
-extern unsigned int lbl_806D7E84;
-extern unsigned int lbl_806D7E88;
-extern unsigned int lbl_806D7E94;
-extern unsigned int lbl_806D7E98;
-extern unsigned int g_accoladeWinnerText[];
-int Item_GetDescriptorFieldC(int item);
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
-void Draw2D_TextF0RGBA(void *obj, const char *s, float x, float y, float r, float g, float b, float a, ...);
-void Draw2D_TextF0Alpha(void *obj, const char *s, float x, float y, float a, ...);
-const char *Item_GetLocalizedVariantText(int item, int line);
-extern unsigned int lbl_806D7E9C;
-extern unsigned int lbl_806D7EA0;
-extern unsigned int lbl_806D7EA4;
-extern unsigned int lbl_806D7EA8;
-extern unsigned int lbl_806D7EAC;
-extern unsigned int lbl_806D7EB0;
-extern unsigned int lbl_806D7EB4;
-extern unsigned int lbl_806D7EB8;
-extern unsigned int lbl_806D7EBC;
-extern unsigned int lbl_806D7EC0;
-extern unsigned int lbl_806D7EC4;
-extern unsigned int lbl_806D7EC8;
-extern unsigned int lbl_806D7ECC;
-extern unsigned int lbl_806D7ED0;
-extern unsigned int lbl_806D7ED4;
-extern unsigned int lbl_806D7ED8;
-extern unsigned int lbl_806D7EDC;
-extern unsigned int lbl_806D7EE0;
-extern unsigned int lbl_806D7EE4;
-void Sprite_Destroy(void *p, int flag);
-extern void clRom_PurgeAll();
-extern void ResEntry_ReleaseAll();
-extern void SpriteHandle_ResetAll();
-extern void PreviewModel_FreeLists();
-extern void DestroyRumbleController();
-extern unsigned int __vt__16clSceneInterface[];
-extern void CalcEarnedCoins();
-extern void InitRumbleController();
-extern void ItemRes_LookupByKey_Thunk();
-extern void PlayerData_ApplyItemUnlockById();
-extern void ProcessSystemTick();
-extern void ServiceEnable_Get();
-extern void ServiceValue_Get();
-extern void Sprite_InitWithAnim();
-extern void SyncSlot_GetRecv();
-extern void Item_GetDisplayXform();
-extern void clCSModel_SetRotation();
-extern void PreviewModel_InitLists();
-extern void clCSPartsPlatform_Spawn();
-extern void clCSSceneGetTitle_Create();
-extern void clStream_stop();
-extern void SpriteAnim_SetFlag();
-extern void PlayerData_GetCupRank();
-extern void PlayerData_AllCupsCleared3rd();
-extern void PlayerData_HasItem();
-extern void fn_801DC870();
-extern void CardReward_GetItem();
-extern void VsBonus_IsEnabled();
-extern void __dynamic_cast();
-extern void has_title_changed();
-extern unsigned int g_ccClass;
-extern unsigned int g_roundIndex;
-extern unsigned int g_continueChosen;
-extern unsigned int lbl_806D17F2;
-extern unsigned int lbl_806D7EE8;
-extern unsigned int lbl_806D7EEC;
-extern unsigned int lbl_806D7EF0;
-extern unsigned int lbl_806D7EF4;
-extern unsigned int lbl_806D7EF8;
-extern PlayerData g_playerData;
-extern void __dt__16clSceneInterfaceFv();
-int clCSPartsYNWindow_SetCursor(LapCtrl *self, int idx);
-void clCSPartsYNWindow_StartSlotAnim(LapCtrl *self, int idx);
-int clCSPartsYNWindow_TickTimer(char *self);
-void clCSPartsYNWindow_SetTimer(char *self, int v);
-HudPanel *__dt__17clCSPartsYNWindowFv(HudPanel *self, short flag);
-void clCSResultChallenge_Load(void);
-void clCSResultChallenge_TickHud(StepHolder *self);
 #ifdef NON_MATCHING
 extern "C" void ChallengeResultHud_Update(HudResSet *set);
 #else
 void ChallengeResultHud_Update(struct HudResSet *o);
 #endif
-void ChallengeResultHud_AnimResult(struct HudResSet *o);
-void ChallengeResultHud_AnimExtra(struct HudResSet *o);
-void Draw__19clCSResultChallengeFv(StepHolder *self);
-void Update__19clCSResultChallengeFv(StepHolder *self);
-struct RecordPanel *__dt__19clCSResultChallengeFv(struct RecordPanel *self, short flag);
 #ifdef NON_MATCHING
 extern "C" HudResSet *HudResSet_ctor(HudResSet *set, int coins, int param, int ly);
 #else
 void HudResSet_ctor(void);
 #endif
-void Delete__19clCSResultChallengeFv(VObj *p);
 void clCSResultGP_DrawModels(CountList *self);
-void Draw__12clCSResultGPFv(CdHolder *self);
-void Update__12clCSResultGPFv(struct CountListFull *self);
-struct CountListFull *__dt__12clCSResultGPFv(struct CountListFull *self, short flag);
 void clCSResultGP_Load(void);
-void Delete__12clCSResultGPFv(VObj *p);
-void Draw__12clCSResultTAFv(CdHolder2 *self);
-HudPanel *__dt__20clCSPartsAppearGhostFv(HudPanel *self, short flag);
-struct StrPanel *__dt__12clCSResultTAFv(struct StrPanel *self, short flag);
-void fn_8014AC48(void *self);
-void Delete__12clCSResultTAFv(VObj *p);
-void Draw__17clCSSceneAccoladeFv(void);
 
 }
 
@@ -519,7 +239,6 @@ struct ObjPair {
 
 #include "game/types/HudModel.h"
 
-#include "game/types/CountListFull.h"
 
 
 #endif

@@ -26,7 +26,6 @@ struct FlowMgrInfo {
 
 extern "C" {
 extern PlayerData g_playerData;
-extern const char lbl_803C3544[];
 extern void *lbl_803FDF28[];
 extern void *lbl_803FDF40[];
 void *Alloc(unsigned long size);

@@ -33,11 +33,9 @@ extern unsigned char lbl_806D7CC0[4];
 
 #include "game/types/CountList.h"
 
-#include "game/types/HudPanel.h"
 
 #include "game/types/CdHolder.h"
 
-#include "game/types/CdHolder2.h"
 
 inline bool Countdown_Tick(Countdown *c) {
     if (c->delay > 0) {
@@ -265,7 +263,6 @@ struct ObjPair {
 
 #include "game/types/HudModel.h"
 
-#include "game/types/CountListFull.h"
 
 #include "game/types/clResultTask.h"
 
