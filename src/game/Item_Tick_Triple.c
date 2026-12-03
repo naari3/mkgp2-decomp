@@ -2,17 +2,17 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
-extern unsigned char *ItemObject_SpawnWithAlias(int kind, int alias);
-extern void ItemObject_SetByte18c(unsigned char *obj, int v);
+extern ItemObject *ItemObject_SpawnWithAlias(int kind, int alias);
+extern void ItemObject_SetByte18c(ItemObject *obj, int v);
 #ifdef __MWERKS__
-extern void ItemObject_WriteVec3At0x190To(unsigned char *obj, Vec v);
+extern void ItemObject_WriteVec3At0x190To(ItemObject *obj, Vec v);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void ItemObject_WriteVec3At0x190To(void *, Vec *);
 static inline void ItemObject_WriteVec3At0x190To_ByValue(void *obj, Vec v) { ItemObject_WriteVec3At0x190To(obj, &v); }
 #define ItemObject_WriteVec3At0x190To ItemObject_WriteVec3At0x190To_ByValue
 #endif
-extern void ItemObject_SetField168(unsigned char *obj, int v);
+extern void ItemObject_SetField168(ItemObject *obj, int v);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
 void Item_Tick_Triple(ItemObject *self)
@@ -66,8 +66,8 @@ void Item_Tick_Triple(ItemObject *self)
             break;
         }
         if (w->child) {
-            *(int *)(w->child + 0x180) = (int)w->owner;
-            *(int *)(w->child + 0x184) = (int)w->driver;
+            w->child->common.owner = w->owner;
+            w->child->common.driver = w->driver;
         }
         self->state++;
     case 2:

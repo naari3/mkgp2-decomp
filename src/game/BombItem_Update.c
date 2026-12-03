@@ -1,13 +1,14 @@
-#include "game/BombItem_UpdatePrivate.h"
+#include "game/types/ItemObject.h"
+#include "game/types/BombWork.h"
 
-extern void BombItem_TickActive(BombItem *, BombWork *);
+extern void BombItem_TickActive(ItemObject *, BombWork *);
 extern float BuildOrientationFromYaw(float);
 extern void GetSpawnPosition(Vec *, float, float, float);
-extern void ItemObject_DecrementCategoryBudget(BombItem *);
-extern BombItem *ItemObject_SpawnWithAlias(int, int);
-extern int Item_AdvanceTetherToJoint13(float, float, float, BombItem *, float *);
-extern void Item_DecayVelocityScalar(BombItem *, float);
-extern int Item_OrbitAnchorKart(BombItem *, Vec *, unsigned int, float, float);
+extern void ItemObject_DecrementCategoryBudget(ItemObject *);
+extern ItemObject *ItemObject_SpawnWithAlias(int, int);
+extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
+extern void Item_DecayVelocityScalar(ItemObject *, float);
+extern int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
 #ifdef __MWERKS__
 extern Vec JointByName_GetWorldPosition(void *, const char *);
 #else
@@ -16,7 +17,7 @@ extern void JointByName_GetWorldPosition(Vec *, void *, const char *);
 static inline Vec JointByName_GetWorldPosition_ByValue(void *a0, const char *a1) { Vec port_ret; JointByName_GetWorldPosition(&port_ret, a0, a1); return port_ret; }
 #define JointByName_GetWorldPosition JointByName_GetWorldPosition_ByValue
 #endif
-extern void SpriteSlot_Container_Free(BombItem *);
+extern void SpriteSlot_Container_Free(ItemObject *);
 extern void SpriteSlot_InitNonLoop(void *, int);
 extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
 extern void SpriteSlot_TickAnim(void *);
@@ -26,23 +27,23 @@ extern void Vec3_Subtract_DestFirst(Vec *, Vec *, Vec *);
 extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(void *, Vec *, float, float);
 extern char lbl_8032FA60[];
 
-static inline void BombItem_UpdateFade(BombItem *item, BombWork *work)
+static inline void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work)
 {
-    switch (item->phase) {
+    switch (item->step) {
     case 0:
-        if (item->mode != 5) work->timer = 10;
-        else work->timer = 0;
-        item->phase++;
+        if (item->mode != 5) work->timers[0] = 10;
+        else work->timers[0] = 0;
+        item->step++;
         /* fall through */
     case 1:
         break;
     }
-    if (work->timer == 0) {
-        item->alpha -= 0.05f;
-        if (item->alpha < 0.0f) {
-            item->visible = 0;
+    if (work->timers[0] == 0) {
+        item->sprite.alpha -= 0.05f;
+        if (item->sprite.alpha < 0.0f) {
+            item->sprite.animated = 0;
             item->state = 3;
-            item->phase = 0;
+            item->step = 0;
             return;
         }
     }
@@ -53,10 +54,10 @@ static inline void BombItem_UpdateFade(BombItem *item, BombWork *work)
     }
 }
 
-void BombItem_Update(BombItem *item)
+void BombItem_Update(ItemObject *item)
 {
-    BombWork *work = &item->work;
-    BombItem *spawn;
+    ItemWorkCommon *work = &item->common;
+    ItemObject *spawn;
     Vec joint;
     Vec position;
     Vec rotation;
@@ -64,79 +65,79 @@ void BombItem_Update(BombItem *item)
     switch (item->state) {
     case 0:
         work->active = 1;
-        SpriteSlot_InitNonLoop(item->sprite, 0x4D);
-        item->sprite[0] = 4;
-        item->spriteMode = 3;
-        item->spriteFlag = 0;
+        SpriteSlot_InitNonLoop(&item->sprite, 0x4D);
+        item->sprite.flags = 4;
+        item->hitPriority = 3;
+        item->hitState = 0;
         item->state = 1;
-        item->phase = 0;
+        item->step = 0;
         /* fall through */
     case 1:
-        BombItem_TickActive(item, work);
+        BombItem_TickActive(item, (BombWork *)work);
         break;
     case 2:
         switch (item->mode) {
         case 0:
             spawn = ItemObject_SpawnWithAlias(0x63, 0xFF);
             if (spawn) {
-                spawn->work.alias = work->alias;
-                spawn->work.context = work->context;
-                Vec3_Copy(&spawn->pos, &item->pos);
-                spawn->work.owner = work->owner;
-                spawn->work.target = work->target;
+                spawn->common.aliased = work->aliased;
+                spawn->common.aliasKind = work->aliasKind;
+                Vec3_Copy(&spawn->position, &item->position);
+                spawn->common.owner = work->owner;
+                spawn->common.driver = work->driver;
             }
-            item->visible = 0;
+            item->sprite.animated = 0;
             item->state = 3;
-            item->phase = 0;
+            item->step = 0;
             break;
         case 3:
-            switch (item->phase) {
+            switch (item->step) {
             case 0:
                 GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-                item->flag = 0;
-                work->tether = 0.0f;
-                work->tetherScale = item->scale;
-                item->phase++;
+                item->sprite.castShadow = 0;
+                work->u14.tether = 0.0f;
+                work->u18.tetherScale = item->scale;
+                item->step++;
                 /* fall through */
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(work->tetherScale, 0.08726644515991211f, 0.08726644515991211f, item, &work->tether)) {
-                item->visible = 0;
+            if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.08726644515991211f, 0.08726644515991211f, item, &work->u14.tether)) {
+                item->sprite.animated = 0;
                 item->state = 3;
-                item->phase = 0;
+                item->step = 0;
             }
             break;
         case 4:
             spawn = ItemObject_SpawnWithAlias(0x63, 0xFF);
             if (spawn) {
-                spawn->work.alias = work->alias;
-                spawn->work.context = work->context;
-                Vec3_Copy(&spawn->pos, &item->pos);
-                spawn->work.owner = work->owner;
-                spawn->work.target = work->target;
+                spawn->common.aliased = work->aliased;
+                spawn->common.aliasKind = work->aliasKind;
+                Vec3_Copy(&spawn->position, &item->position);
+                spawn->common.owner = work->owner;
+                spawn->common.driver = work->driver;
             }
-            item->visible = 0;
+            item->sprite.animated = 0;
             item->state = 3;
-            item->phase = 0;
+            item->step = 0;
             break;
         case 6:
-            switch (item->phase) {
+            switch (item->step) {
             case 0:
                 GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-                item->flag = 0;
-                Vec3_Subtract_DestFirst(&work->offset, &item->pos, &item->anchor->pos);
-                work->timer = 30;
-                item->phase++;
+                item->sprite.castShadow = 0;
+                Vec3_Subtract_DestFirst(&work->anchor, &item->position, &item->hitBy->position);
+                work->timers[0] = 30;
+                item->step++;
                 /* fall through */
             case 1:
                 break;
             }
             Item_DecayVelocityScalar(item, 2.0f);
-            if (Item_OrbitAnchorKart(item, &work->offset, work->timer, 0.26179933547973633f, 0.26179933547973633f)) {
-                item->visible = 0;
+            if (Item_OrbitAnchorKart(item, &work->anchor, work->timers[0], 0.26179933547973633f, 0.26179933547973633f)) {
+                item->sprite.animated = 0;
                 item->state = 3;
-                item->phase = 0;
+                item->step = 0;
             }
             break;
         case 9:
@@ -148,22 +149,22 @@ void BombItem_Update(BombItem *item)
         }
         break;
     case 3:
-        if (work->effect) ((BombItem *)work->effect)->phase = 1;
-        work->effect = 0;
+        if (work->fx) ((ItemObject *)work->fx)->step = 1;
+        work->fx = 0;
         ItemObject_DecrementCategoryBudget(item);
         SpriteSlot_Container_Free(item);
         return;
     }
-    Vec3_Add_DestFirst(&item->pos, &item->pos, &item->velocity);
+    Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
     rotation = item->rotation;
-    position = item->pos;
-    SpriteSlot_SetTransform(item->sprite, &position, &rotation, item->scale);
-    SpriteSlot_TickAnim(item->sprite);
-    joint = JointByName_GetWorldPosition(item->sprite, lbl_8032FA60);
+    position = item->position;
+    SpriteSlot_SetTransform(&item->sprite, &position, &rotation, item->scale);
+    SpriteSlot_TickAnim(&item->sprite);
+    joint = JointByName_GetWorldPosition(&item->sprite, lbl_8032FA60);
     effectPosition = joint;
-    VfxEffect_UpdateTwoChildSpinAndSound_Helper(work->effect, &effectPosition, item->scale, item->alpha);
-    if (work->timer) work->timer--;
-    if (work->timer2) work->timer2--;
-    if (work->timer3) work->timer3--;
-    if (work->timer4) work->timer4--;
+    VfxEffect_UpdateTwoChildSpinAndSound_Helper(work->fx, &effectPosition, item->scale, item->sprite.alpha);
+    if (work->timers[0]) work->timers[0]--;
+    if (work->timers[1]) work->timers[1]--;
+    if (work->timers[2]) work->timers[2]--;
+    if (work->timers[3]) work->timers[3]--;
 }

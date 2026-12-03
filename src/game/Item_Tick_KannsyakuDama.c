@@ -7,7 +7,7 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
-extern unsigned char *ItemObject_AllocGabyou(void);
+extern ItemObject *ItemObject_AllocGabyou(void);
 extern void Item_RenderFlyingFromKart(ItemObject *self, void *obj, int a, float x, float y, float z);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void Item_KannsyakuDama_PieceTick(void);
@@ -46,14 +46,14 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
         SpriteSlot_SetScale(&self->sprite, lbl_806D6718);
         w->child = ItemObject_AllocGabyou();
         if (w->child) {
-            *(int *)(w->child + 0x10) = 1;
+            w->child->variant = 1;
         }
         self->state = 1;
         self->step = 0;
     case 1:
         Item_RenderFlyingFromKart(self, w->child, 1, lbl_806D6740, lbl_806D6718, lbl_806D672C);
         if (w->child) {
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, *(float *)(w->child + 0x20));
+            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, w->child->sprite.frame);
         }
         if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
             self->sprite.animated = 0;
