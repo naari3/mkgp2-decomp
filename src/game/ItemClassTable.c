@@ -37,49 +37,49 @@ extern void TaruItem_Dispatch_25(struct ItemObject *);
 extern void TornadoItem_HoldTick(struct ItemObject *);
 extern void TornadoLaunch_Tick(struct ItemObject *);
 extern void ItemObject_NullTick(struct ItemObject *);
-extern void fn_80100828(struct ItemObject *);
+extern void Item_Tick_KinokoNoKona(struct ItemObject *);
 extern void fn_80102DE0(struct ItemObject *);
 extern void fn_8010376C(struct ItemObject *);
-extern void fn_80105800(struct ItemObject *);
-extern void fn_8010670C(struct ItemObject *);
-extern void fn_801077C8(struct ItemObject *);
+extern void Item_Tick_WaraiBukuro(struct ItemObject *);
+extern void Item_Tick_FireBall(struct ItemObject *);
+extern void Item_Tick_RarryX(struct ItemObject *);
 extern void fn_80107B00(struct ItemObject *);
 extern void fn_80107C74(struct ItemObject *);
 extern void fn_8010829C(struct ItemObject *);
-extern void fn_80109044(struct ItemObject *);
-extern void fn_80109AB8(struct ItemObject *);
-extern void fn_8010B36C(struct ItemObject *);
+extern void Item_Tick_KannsyakuDama(struct ItemObject *);
+extern void Item_Tick_PetitMonster(struct ItemObject *);
+extern void Item_Tick_BossGaraga(struct ItemObject *);
 extern void fn_8010BA74(struct ItemObject *);
-extern void fn_8010BEE0(struct ItemObject *);
-extern void fn_8010D270(struct ItemObject *);
-extern void fn_8010E2A8(struct ItemObject *);
-extern void fn_8010F120(struct ItemObject *);
-extern void fn_8010FA60(struct ItemObject *);
-extern void fn_801109A0(struct ItemObject *);
-extern void fn_80111A38(struct ItemObject *);
-extern void fn_801122AC(struct ItemObject *);
-extern void fn_80112738(struct ItemObject *);
-extern void fn_8011297C(struct ItemObject *);
-extern void fn_80112DDC(struct ItemObject *);
-extern void fn_80113728(struct ItemObject *);
+extern void Item_Tick_Hou2(struct ItemObject *);
+extern void Item_Tick_Kumo(struct ItemObject *);
+extern void Item_Tick_ItemFuuinMisile(struct ItemObject *);
+extern void Item_Tick_HanakusoBakudan(struct ItemObject *);
+extern void Item_Tick_Pooka(struct ItemObject *);
+extern void Item_Tick_NazoNoTamago(struct ItemObject *);
+extern void Item_Tick_PrincessBird(struct ItemObject *);
+extern void Item_Tick_BikuuriBall(struct ItemObject *);
+extern void Item_Tick_Bero(struct ItemObject *);
+extern void Item_Tick_Triple(struct ItemObject *);
+extern void Item_Tick_SuperStar(struct ItemObject *);
+extern void Item_Tick_HigeMissile(struct ItemObject *);
 extern void fn_80114400(struct ItemObject *);
-extern void fn_801152B0(struct ItemObject *);
-extern void fn_80115D88(struct ItemObject *);
-extern void fn_80117020(struct ItemObject *);
-extern void fn_801172D8(struct ItemObject *);
-extern void fn_8011791C(struct ItemObject *);
-extern void fn_80118438(struct ItemObject *);
-extern void fn_80118C64(struct ItemObject *);
-extern void fn_80119234(struct ItemObject *);
-extern void fn_80119D44(struct ItemObject *);
-extern void fn_8011A684(struct ItemObject *);
-extern void fn_8011B748(struct ItemObject *);
-extern void fn_8011BE4C(struct ItemObject *);
-extern void fn_8011C5DC(struct ItemObject *);
+extern void Item_Tick_Pump(struct ItemObject *);
+extern void Item_Tick_UsaMimi(struct ItemObject *);
+extern void Item_Tick_GunyaGummi(struct ItemObject *);
+extern void Item_Tick_EiyoDrink(struct ItemObject *);
+extern void Item_Tick_NezumiBakudan(struct ItemObject *);
+extern void Item_Tick_NiseMarioCoin(struct ItemObject *);
+extern void Item_Tick_BikuriHako(struct ItemObject *);
+extern void Item_Tick_Magnet(struct ItemObject *);
+extern void Item_Tick_BananaTrain(struct ItemObject *);
+extern void Item_Tick_OjamaFrame(struct ItemObject *);
+extern void Item_Tick_Kamen(struct ItemObject *);
+extern void Item_Tick_MameDrink(struct ItemObject *);
+extern void Item_Tick_TibikkoGusuri(struct ItemObject *);
 extern void fn_8011CC34(struct ItemObject *);
-extern void fn_8011D008(struct ItemObject *);
-extern void fn_8011D564(struct ItemObject *);
-extern void fn_801992B0(struct ItemObject *);
+extern void Item_Tick_Unibo(struct ItemObject *);
+extern void Item_Tick_Bagubaguti(struct ItemObject *);
+extern void Item_Tick_MameBlock(struct ItemObject *);
 
 extern char lbl_8032D370[];
 extern char lbl_8032D37C[];
@@ -314,16 +314,16 @@ ItemClassRow g_itemClassTable[278] = {
     { StarItem_Tick, 1, 5, 0, 1, 6, { 0, 0, 0 }, lbl_8032D690, 2, { 0, 0, 0 } },
     { BoomerangItem_Tick, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D6A0, 0, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
-    { fn_80100828, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D6B0, 2, { 0, 0, 0 } },
+    { Item_Tick_KinokoNoKona, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D6B0, 2, { 0, 0, 0 } },
     { fn_80102DE0, 1, 5, 0, 1, 6, { 0, 0, 0 }, lbl_8032D6C0, 2, { 0, 0, 0 } },
     { fn_80102DE0, 1, 5, 0, 1, 6, { 0, 0, 0 }, lbl_806D5A30, 2, { 0, 0, 0 } },
     { fn_8010376C, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D6D4, 2, { 0, 0, 0 } },
     { fn_8010376C, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D6E4, 2, { 0, 0, 0 } },
     { fn_8010376C, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D6F4, 2, { 0, 0, 0 } },
-    { fn_80105800, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D704, 2, { 0, 0, 0 } },
-    { fn_8010670C, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D714, 3, { 0, 0, 0 } },
-    { fn_8010670C, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D724, 3, { 0, 0, 0 } },
-    { fn_801077C8, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A38, 0, { 0, 0, 0 } },
+    { Item_Tick_WaraiBukuro, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D704, 2, { 0, 0, 0 } },
+    { Item_Tick_FireBall, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D714, 3, { 0, 0, 0 } },
+    { Item_Tick_FireBall, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D724, 3, { 0, 0, 0 } },
+    { Item_Tick_RarryX, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A38, 0, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { fn_8010829C, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 0, { 0, 0, 0 } },
     { fn_8010829C, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 0, { 0, 0, 0 } },
@@ -331,59 +331,59 @@ ItemClassRow g_itemClassTable[278] = {
     { fn_80107C74, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { fn_80107C74, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { fn_80107B00, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 0, { 0, 0, 0 } },
-    { fn_80109044, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D734, 2, { 0, 0, 0 } },
-    { fn_80109AB8, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D744, 3, { 0, 0, 0 } },
-    { fn_8010B36C, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D754, 2, { 0, 0, 0 } },
-    { fn_8010BEE0, 1, 9, 0, 1, -1, { 0, 0, 0 }, lbl_8032D760, 0, { 0, 0, 0 } },
-    { fn_8010BEE0, 1, 9, 0, 1, -1, { 0, 0, 0 }, lbl_8032D770, 0, { 0, 0, 0 } },
-    { fn_8010BEE0, 1, 9, 0, 1, -1, { 0, 0, 0 }, lbl_8032D784, 0, { 0, 0, 0 } },
-    { fn_8010BEE0, 1, 9, 0, 1, -1, { 0, 0, 0 }, lbl_8032D794, 0, { 0, 0, 0 } },
+    { Item_Tick_KannsyakuDama, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D734, 2, { 0, 0, 0 } },
+    { Item_Tick_PetitMonster, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D744, 3, { 0, 0, 0 } },
+    { Item_Tick_BossGaraga, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D754, 2, { 0, 0, 0 } },
+    { Item_Tick_Hou2, 1, 9, 0, 1, -1, { 0, 0, 0 }, lbl_8032D760, 0, { 0, 0, 0 } },
+    { Item_Tick_Hou2, 1, 9, 0, 1, -1, { 0, 0, 0 }, lbl_8032D770, 0, { 0, 0, 0 } },
+    { Item_Tick_Hou2, 1, 9, 0, 1, -1, { 0, 0, 0 }, lbl_8032D784, 0, { 0, 0, 0 } },
+    { Item_Tick_Hou2, 1, 9, 0, 1, -1, { 0, 0, 0 }, lbl_8032D794, 0, { 0, 0, 0 } },
     { fn_8010BA74, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 3, { 0, 0, 0 } },
-    { fn_8010D270, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_806D5A40, 2, { 0, 0, 0 } },
-    { fn_8010D270, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D7A0, 2, { 0, 0, 0 } },
-    { fn_8010D270, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D7AC, 2, { 0, 0, 0 } },
-    { fn_8010E2A8, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D7B8, 2, { 0, 0, 0 } },
-    { fn_8010F120, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D7CC, 3, { 0, 0, 0 } },
-    { fn_8010FA60, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_806D5A48, 3, { 0, 0, 0 } },
-    { fn_801109A0, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D7E0, 2, { 0, 0, 0 } },
-    { fn_80111A38, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D7F0, 3, { 0, 0, 0 } },
-    { fn_801122AC, 1, 7, 0, 0, 2, { 0, 0, 0 }, lbl_8032D800, 3, { 0, 0, 0 } },
-    { fn_80112738, 1, 1, 0, 1, 9, { 0, 0, 0 }, lbl_806D5A50, 0, { 0, 0, 0 } },
-    { fn_8011297C, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D810, 0, { 0, 0, 0 } },
-    { fn_8011297C, 1, 7, 0, 1, 2, { 0, 0, 0 }, lbl_8032D820, 0, { 0, 0, 0 } },
-    { fn_8011297C, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_8032D830, 0, { 0, 0, 0 } },
-    { fn_8011297C, 1, 6, 0, 0, 2, { 0, 0, 0 }, lbl_8032D840, 0, { 0, 0, 0 } },
-    { fn_8011297C, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D84C, 0, { 0, 0, 0 } },
-    { fn_8011297C, 1, 7, 0, 1, -1, { 0, 0, 0 }, lbl_8032D85C, 0, { 0, 0, 0 } },
-    { fn_8011297C, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D86C, 0, { 0, 0, 0 } },
-    { fn_8011297C, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D87C, 0, { 0, 0, 0 } },
-    { fn_8011297C, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D88C, 0, { 0, 0, 0 } },
-    { fn_8011297C, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D8A4, 0, { 0, 0, 0 } },
+    { Item_Tick_Kumo, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_806D5A40, 2, { 0, 0, 0 } },
+    { Item_Tick_Kumo, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D7A0, 2, { 0, 0, 0 } },
+    { Item_Tick_Kumo, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D7AC, 2, { 0, 0, 0 } },
+    { Item_Tick_ItemFuuinMisile, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D7B8, 2, { 0, 0, 0 } },
+    { Item_Tick_HanakusoBakudan, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D7CC, 3, { 0, 0, 0 } },
+    { Item_Tick_Pooka, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_806D5A48, 3, { 0, 0, 0 } },
+    { Item_Tick_NazoNoTamago, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D7E0, 2, { 0, 0, 0 } },
+    { Item_Tick_PrincessBird, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D7F0, 3, { 0, 0, 0 } },
+    { Item_Tick_BikuuriBall, 1, 7, 0, 0, 2, { 0, 0, 0 }, lbl_8032D800, 3, { 0, 0, 0 } },
+    { Item_Tick_Bero, 1, 1, 0, 1, 9, { 0, 0, 0 }, lbl_806D5A50, 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D810, 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 7, 0, 1, 2, { 0, 0, 0 }, lbl_8032D820, 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_8032D830, 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 6, 0, 0, 2, { 0, 0, 0 }, lbl_8032D840, 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D84C, 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 7, 0, 1, -1, { 0, 0, 0 }, lbl_8032D85C, 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D86C, 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D87C, 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D88C, 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D8A4, 0, { 0, 0, 0 } },
     { StarItem_Tick, 1, 5, 0, 1, -1, { 0, 0, 0 }, lbl_8032D8B8, 0, { 0, 0, 0 } },
-    { fn_8011297C, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D8CC, 0, { 0, 0, 0 } },
-    { fn_8011297C, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D8DC, 0, { 0, 0, 0 } },
-    { fn_80113728, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D8F0, 3, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D8CC, 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D8DC, 0, { 0, 0, 0 } },
+    { Item_Tick_HigeMissile, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D8F0, 3, { 0, 0, 0 } },
     { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, lbl_806D5A58, 4, { 0, 0, 0 } },
-    { fn_80118438, 1, 7, 0, 0, 2, { 0, 0, 0 }, lbl_8032D900, 3, { 0, 0, 0 } },
-    { fn_801172D8, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_8032D910, 0, { 0, 0, 0 } },
-    { fn_8011D008, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A60, 0, { 0, 0, 0 } },
+    { Item_Tick_NiseMarioCoin, 1, 7, 0, 0, 2, { 0, 0, 0 }, lbl_8032D900, 3, { 0, 0, 0 } },
+    { Item_Tick_EiyoDrink, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_8032D910, 0, { 0, 0, 0 } },
+    { Item_Tick_Unibo, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A60, 0, { 0, 0, 0 } },
     { fn_8011CC34, 0, 1, 0, 0, 0, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
-    { fn_801992B0, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D91C, 2, { 0, 0, 0 } },
+    { Item_Tick_MameBlock, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D91C, 2, { 0, 0, 0 } },
     { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, lbl_8032D928, 3, { 0, 0, 0 } },
-    { fn_8011D564, 1, 7, 0, 0, 2, { 0, 0, 0 }, lbl_8032D938, 2, { 0, 0, 0 } },
-    { fn_8011BE4C, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_8032D944, 0, { 0, 0, 0 } },
-    { fn_8011C5DC, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D950, 2, { 0, 0, 0 } },
-    { fn_8011B748, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_806D5A68, 2, { 0, 0, 0 } },
-    { fn_8011A684, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D960, 2, { 0, 0, 0 } },
-    { fn_80115D88, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D96C, 2, { 0, 0, 0 } },
-    { fn_8011791C, 1, 7, 0, 0, 2, { 0, 0, 0 }, lbl_8032D978, 3, { 0, 0, 0 } },
-    { fn_80118C64, 1, 7, 0, 0, 2, { 0, 0, 0 }, lbl_8032D988, 2, { 0, 0, 0 } },
-    { fn_80117020, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D994, 2, { 0, 0, 0 } },
-    { fn_80112DDC, 1, 2, 0, 0, -1, { 0, 0, 0 }, lbl_8032D9A0, 0, { 0, 0, 0 } },
-    { fn_80119234, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A70, 0, { 0, 0, 0 } },
-    { fn_80119D44, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D9AC, 2, { 0, 0, 0 } },
+    { Item_Tick_Bagubaguti, 1, 7, 0, 0, 2, { 0, 0, 0 }, lbl_8032D938, 2, { 0, 0, 0 } },
+    { Item_Tick_MameDrink, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_8032D944, 0, { 0, 0, 0 } },
+    { Item_Tick_TibikkoGusuri, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D950, 2, { 0, 0, 0 } },
+    { Item_Tick_Kamen, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_806D5A68, 2, { 0, 0, 0 } },
+    { Item_Tick_OjamaFrame, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D960, 2, { 0, 0, 0 } },
+    { Item_Tick_UsaMimi, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D96C, 2, { 0, 0, 0 } },
+    { Item_Tick_NezumiBakudan, 1, 7, 0, 0, 2, { 0, 0, 0 }, lbl_8032D978, 3, { 0, 0, 0 } },
+    { Item_Tick_BikuriHako, 1, 7, 0, 0, 2, { 0, 0, 0 }, lbl_8032D988, 2, { 0, 0, 0 } },
+    { Item_Tick_GunyaGummi, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D994, 2, { 0, 0, 0 } },
+    { Item_Tick_SuperStar, 1, 2, 0, 0, -1, { 0, 0, 0 }, lbl_8032D9A0, 0, { 0, 0, 0 } },
+    { Item_Tick_Magnet, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A70, 0, { 0, 0, 0 } },
+    { Item_Tick_BananaTrain, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D9AC, 2, { 0, 0, 0 } },
     { ItemObject_NullTick, 0, 1, 0, 0, 0, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
-    { fn_801152B0, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A78, 0, { 0, 0, 0 } },
+    { Item_Tick_Pump, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A78, 0, { 0, 0, 0 } },
     { fn_80114400, 0, 0, 0, 0, 0, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { 0, 0, -1, 0, 255, -1, { 0, 0, 0 }, lbl_8032D9BC, 0, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, 0, { 0, 0, 0 }, 0, 0, { 0, 0, 0 } },

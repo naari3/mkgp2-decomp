@@ -1,4 +1,3 @@
-#pragma inline_max_size(10000)
 #include "game/CardLoadShadowMatchPrivate.h"
 extern "C" {
 extern unsigned char g_abortReceiptPending, g_cardCmdBusy, g_cardCmdResult, g_cardEjected;

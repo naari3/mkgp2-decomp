@@ -1,6 +1,5 @@
 #include "game/types/size_t.h"
 #pragma inline_max_size(10000)
-#pragma inline_max_total_size(100000)
 #include "game/BootDispatcher_private.h"
 #include "game/TestMenuPage.h"
 

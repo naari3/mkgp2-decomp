@@ -3,7 +3,6 @@
  * Snapshots g_playerData into the card shadow (inlined card_force_backup_now)
  * and either starts the read/write state machine or a cleaning cycle.
  */
-#pragma inline_max_size(10000)
 #pragma cplusplus on
 #pragma exceptions on
 #pragma use_lmw_stmw on

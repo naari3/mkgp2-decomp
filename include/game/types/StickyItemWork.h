@@ -4,7 +4,7 @@
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-/* Work area (ItemObject::work) of the item with model 0x5D (fn_80105800):
+/* Work area (ItemObject::work) of the item with model 0x5D (Item_Tick_WaraiBukuro):
  * held and thrown (fn_80105180), then it clings to the kart it hit and
  * sways and laughs there (fn_801046C4) until it jumps off; after a bounce
  * it settles on the ground (fn_80104ED4). */

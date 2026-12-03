@@ -5,7 +5,7 @@
 
 struct ItemObject;
 
-/* Work area (ItemObject::work) of the launcher item ticked by fn_801152B0:
+/* Work area (ItemObject::work) of the launcher item ticked by Item_Tick_Pump:
  * held in the hand (fn_80115118), then mounted on the kart where it swings
  * left and right, aims at the nearest kart in its cone and fires item
  * 0x9E (fn_80114990). */

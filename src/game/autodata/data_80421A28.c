@@ -5,7 +5,7 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-/* layout as declared in src/game/fn_80105800.c */
+/* layout as declared in src/game/Item_Tick_WaraiBukuro.c */
 typedef struct ScaleKey {
     float t[9];
     float v[9];

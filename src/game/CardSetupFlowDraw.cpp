@@ -231,7 +231,6 @@ void clRsCard::Receipt() {
 }
 
 
-#pragma inline_max_size(1000)
 #include "game/types/PlayerData.h"
 extern "C" { extern PlayerData g_playerData, SetCourseParams_bss_805D275C; extern char CardSetupFlowResult_data_806D0928[8]; }
 void clRsCard::Result() {

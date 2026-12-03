@@ -26,14 +26,9 @@ struct ShowModel {
 
 #include "game/types/InputPlayer.h"
 
-struct InfoText {
-    char pad00[0x20];
-    unsigned int color;
-    char pad24[0x230 - 0x24];
-    InfoText();
-    ~InfoText() {}
-    TextManager *tm() { return (TextManager *)this; }
-};
+#include "game/types/TextManager.h"
+/* An included header sets TEXTMANAGER_EXTERN_DTOR; this unit emits the destructor. */
+inline TextManager::~TextManager() {}
 
 extern "C" {
 extern float ItemViewer_data_806D0A70;
@@ -56,7 +51,7 @@ void SpriteHandle_DrawOnce(ResCtrl *rc, int a);
 void SpriteHandle_DrawSingleLayer(int mode);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *ctx, InfoText *text, int a);
+void TextRenderer_Draw(void *ctx, TextManager *text, int a);
 }
 
 /* Leading zero object of the unit's .rodata; nothing in the unit reads it. */
@@ -234,43 +229,43 @@ void clItemViewer::Draw() {
     }
     if (showInfo == 1) {
         void *ctx = TextRenderer_GetInstance();
-        InfoText text;
+        TextManager text;
         text.color = 0xFFFFFFFF;
-        TexMgr_SetPos(text.tm(), 20.0f, 20.0f * field + 50.0f);
-        TexMgr_SetTexture(text.tm(), lbl_806DC218);
+        TexMgr_SetPos(&text, 20.0f, 20.0f * field + 50.0f);
+        TexMgr_SetTexture(&text, lbl_806DC218);
         TextRenderer_Draw(ctx, &text, 7);
-        TexMgr_SetPos(text.tm(), 50.0f, 50.0f);
-        TexMgr_SetTexture(text.tm(), "Pos   x=%3.1f", pos[0]);
+        TexMgr_SetPos(&text, 50.0f, 50.0f);
+        TexMgr_SetTexture(&text, "Pos   x=%3.1f", pos[0]);
         TextRenderer_Draw(ctx, &text, 7);
-        TexMgr_SetPos(text.tm(), 50.0f, 70.0f);
-        TexMgr_SetTexture(text.tm(), "Pos   y=%3.1f", pos[1]);
+        TexMgr_SetPos(&text, 50.0f, 70.0f);
+        TexMgr_SetTexture(&text, "Pos   y=%3.1f", pos[1]);
         TextRenderer_Draw(ctx, &text, 7);
-        TexMgr_SetPos(text.tm(), 50.0f, 90.0f);
-        TexMgr_SetTexture(text.tm(), "Pos   z=%3.1f", pos[2]);
+        TexMgr_SetPos(&text, 50.0f, 90.0f);
+        TexMgr_SetTexture(&text, "Pos   z=%3.1f", pos[2]);
         TextRenderer_Draw(ctx, &text, 7);
-        TexMgr_SetPos(text.tm(), 50.0f, 110.0f);
-        TexMgr_SetTexture(text.tm(), "Rot   x=%3.1f", rot[0]);
+        TexMgr_SetPos(&text, 50.0f, 110.0f);
+        TexMgr_SetTexture(&text, "Rot   x=%3.1f", rot[0]);
         TextRenderer_Draw(ctx, &text, 7);
-        TexMgr_SetPos(text.tm(), 50.0f, 130.0f);
-        TexMgr_SetTexture(text.tm(), "Rot   y=%3.1f", rot[1]);
+        TexMgr_SetPos(&text, 50.0f, 130.0f);
+        TexMgr_SetTexture(&text, "Rot   y=%3.1f", rot[1]);
         TextRenderer_Draw(ctx, &text, 7);
-        TexMgr_SetPos(text.tm(), 50.0f, 150.0f);
-        TexMgr_SetTexture(text.tm(), "Rot   z=%3.1f", rot[2]);
+        TexMgr_SetPos(&text, 50.0f, 150.0f);
+        TexMgr_SetTexture(&text, "Rot   z=%3.1f", rot[2]);
         TextRenderer_Draw(ctx, &text, 7);
-        TexMgr_SetPos(text.tm(), 50.0f, 170.0f);
-        TexMgr_SetTexture(text.tm(), "Scale  =%2.2f", scale);
+        TexMgr_SetPos(&text, 50.0f, 170.0f);
+        TexMgr_SetTexture(&text, "Scale  =%2.2f", scale);
         TextRenderer_Draw(ctx, &text, 7);
-        TexMgr_SetPos(text.tm(), 50.0f, 190.0f);
-        TexMgr_SetTexture(text.tm(), "Color r=%1.2f", color[0]);
+        TexMgr_SetPos(&text, 50.0f, 190.0f);
+        TexMgr_SetTexture(&text, "Color r=%1.2f", color[0]);
         TextRenderer_Draw(ctx, &text, 7);
-        TexMgr_SetPos(text.tm(), 50.0f, 210.0f);
-        TexMgr_SetTexture(text.tm(), "Color g=%1.2f", color[1]);
+        TexMgr_SetPos(&text, 50.0f, 210.0f);
+        TexMgr_SetTexture(&text, "Color g=%1.2f", color[1]);
         TextRenderer_Draw(ctx, &text, 7);
-        TexMgr_SetPos(text.tm(), 50.0f, 230.0f);
-        TexMgr_SetTexture(text.tm(), "Color b=%1.2f", color[2]);
+        TexMgr_SetPos(&text, 50.0f, 230.0f);
+        TexMgr_SetTexture(&text, "Color b=%1.2f", color[2]);
         TextRenderer_Draw(ctx, &text, 7);
-        TexMgr_SetPos(text.tm(), 50.0f, 250.0f);
-        TexMgr_SetTexture(text.tm(), "Next Item");
+        TexMgr_SetPos(&text, 50.0f, 250.0f);
+        TexMgr_SetTexture(&text, "Next Item");
         TextRenderer_Draw(ctx, &text, 7);
     }
     SpriteHandle_DrawAllLayersThunk2();

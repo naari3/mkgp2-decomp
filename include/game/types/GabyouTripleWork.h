@@ -7,7 +7,7 @@
 
 /* Work area of the triple-gabyou (thumbtack) items: the parent held over
  * the kart (GabyouTripleParent_Update) and the trio dragged behind it
- * (fn_80119D44). Shared slots agree with ItemWorkCommon. */
+ * (Item_Tick_BananaTrain). Shared slots agree with ItemWorkCommon. */
 typedef struct GabyouTripleWork GabyouTripleWork;
 struct GabyouTripleWork {
     /* 0x000 */ unsigned char pad_000[0x4];

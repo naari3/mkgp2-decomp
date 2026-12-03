@@ -506,7 +506,6 @@ extern const int KartController_Update_rodata_803BD770[3] = {73,43,62};
 }
 
 #pragma inline_max_size(10000)
-#pragma inline_max_total_size(100000)
 static inline void TransformOffset(const KCMatrix *matrix, KCVec *offset) {
     float mtx[12];
     Mtx4x4_TransposeTo4x3(matrix,mtx);
