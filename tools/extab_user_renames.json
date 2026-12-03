@@ -1743,10 +1743,6 @@
     "@247": "lbl_80328BE0",
     "@248": "lbl_80328BF4"
   },
-  "src/game/DrawEffect_TickAndCull.c": {
-    "@52": "@etb_8000A4D8",
-    "@53": "@eti_80022970"
-  },
   "src/game/ShadowAreaMgr.cpp": {
     "__dt__15ShadowAreaEntryFv": "dtor_800AA980",
     "__dt__14ShadowAreaEdgeFv": "ShadowAreaEdge_Dtor",

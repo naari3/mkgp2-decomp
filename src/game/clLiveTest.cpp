@@ -3,7 +3,7 @@
 
 #include "game/types/DisplayContext.h"
 extern "C" {
-extern DisplayContext *lbl_806D1880;
+extern DisplayContext *g_displayContext;
 void Frame_SetClearColor(int, int, int, int);
 void VoiceSystem_Init();
 int VoiceSystem_Shutdown();
@@ -12,8 +12,8 @@ struct clLiveTest : clJobRunner {
     clLiveTest() {
         Frame_SetClearColor(0,0,0,0);
         VoiceSystem_Init();
-        if (lbl_806D1880 == 0) lbl_806D1880 = new DisplayContext;
-        context = lbl_806D1880;
+        if (g_displayContext == 0) g_displayContext = new DisplayContext;
+        context = g_displayContext;
         selection = 0;
         fraction = lbl_806D986C;
     }
@@ -31,9 +31,9 @@ extern "C" const char lbl_803993A0[1020] = { 63, -128, 0, 0, 63, 51, 51, 51, 63,
 extern "C" clLiveTest *clLiveTest_Create() { return new clLiveTest; }
 
 clLiveTest::~clLiveTest() {
-    if (lbl_806D1880 == 0) {
-        delete lbl_806D1880;
-        lbl_806D1880 = 0;
+    if (g_displayContext == 0) {
+        delete g_displayContext;
+        g_displayContext = 0;
     }
     VoiceSystem_Shutdown();
 }

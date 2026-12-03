@@ -5920,7 +5920,7 @@ virtual void Draw();
 virtual ~clTestMode();
 };
 extern "C"{
-extern DisplayContext *lbl_806D1880;
+extern DisplayContext *g_displayContext;
 extern InputState *g_pInputState;
 }
 
@@ -5957,10 +5957,10 @@ OperationClock_Commit();
 if (this->openedByExtra == 0) {
 ReleaseResource(0x55C);
 }
-ctx = lbl_806D1880;
+ctx = g_displayContext;
 if (ctx == 0) {
 DisplayContext_Dtor(ctx, 1);
-lbl_806D1880 = 0;
+g_displayContext = 0;
 }
 PcbComm_Shutdown();
 FreeMediaBuffers();
@@ -5974,10 +5974,10 @@ ClSound_StopAll();
 clStream_StopAll();
 Frame_SetClearColor(0, 0, 0, 0);
 this->isJapaneseFlag = isJapanese();
-if (lbl_806D1880 == 0) {
-lbl_806D1880 = new DisplayContext;
+if (g_displayContext == 0) {
+g_displayContext = new DisplayContext;
 }
-this->displayCtx = lbl_806D1880;
+this->displayCtx = g_displayContext;
 this->blinkTimer = 0;
 this->clockTimer = 0;
 this->subCursor = 0;

@@ -24,7 +24,7 @@ extern "C" {
 extern int g_currentSceneState;
 extern int lbl_806D1314;
 extern unsigned char lbl_806D12E8;
-extern int lbl_806CF140;
+extern int g_vsMyPcb;
 extern int g_cupId;
 extern int g_totalLaps;
 extern int g_currentLap;
@@ -138,7 +138,7 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
             NoopRenderHook_Pending_80064d28();
             DrawEffect_TickAndCull();
             for (i = 0; i < 4; i++) {
-                if (i != lbl_806CF140 && g_carObjects[i] != 0) {
+                if (i != g_vsMyPcb && g_carObjects[i] != 0) {
                     KartItem_RenderPipelinedWithEffects(g_carObjects[i], 0);
                 }
             }
@@ -149,7 +149,7 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
                     KartItem_IsAtStartSlot(kart);
                 }
             }
-            KartItem_RenderPipelinedWithEffects(g_carObjects[lbl_806CF140], 0);
+            KartItem_RenderPipelinedWithEffects(g_carObjects[g_vsMyPcb], 0);
             CoinRows_DrawTimed();
             clItemBoxManager_Draw(ItemBoxMgr());
             clDrawMan_EndFrame_NoOp(DrawMan());
@@ -162,7 +162,7 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
             }
             HudManager_DrawMasked(self->hud, lbl_806DC190 | lbl_806DC188 | lbl_806DC18C | lbl_806DC184 | lbl_806DC198 | lbl_806DC19C);
             if (g_currentLap < g_totalLaps + 1) {
-                ItemSelect_DrawUIHelperIfActive(g_itemSelects[lbl_806CF140]);
+                ItemSelect_DrawUIHelperIfActive(g_itemSelects[g_vsMyPcb]);
             }
             HudManager_DrawMasked(self->hud, lbl_806DC180 | lbl_806DC17C | lbl_806DC1A0 | lbl_806DC1A4 | lbl_806DC1AC |
                                        lbl_806DC194 | lbl_806DC1B0 | lbl_806DC1B4);
