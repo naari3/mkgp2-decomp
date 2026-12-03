@@ -11,7 +11,7 @@ extern const float lbl_806DA258;
 extern "C" void LampTester_Update(char *self) {
     ResCtrl rc;
 
-    rc.resId = lbl_8039FCD0[*(int *)(self + 0x8)];
+    rc.resId = (int)lbl_8039FCD0[*(int *)(self + 0x8)];
     rc.flag = 1;
     rc.x = lbl_806DA250;
     rc.y = lbl_806DA254;

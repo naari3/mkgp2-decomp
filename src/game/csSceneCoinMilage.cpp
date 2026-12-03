@@ -28,16 +28,20 @@ void operator delete(void *p) throw();
 
 #include "game/types/InputState.h"
 
-/* Layout copies only real fields; opt in without changing older TUs. */
+/* types/ResCtrl.h, spelled out here: this unit emits ResCtrl's inline
+ * destructor inside its main .text, which CW only does for a class defined
+ * in the source file itself (included from the header it gets its own
+ * section), and copies the struct. Keep the fields in step with the header. */
 struct ResCtrl {
     int resId;
-    int field4, mode, pad_c;
+    int pad_4, mode, textMode;
     unsigned char flag;
-    float x, y, z, width, height, field28, scaleX, scaleY;
+    float x, y, z, width, height, rotation, scaleX, scaleY;
     unsigned int colors[4];
     bool flipX;
     bool flipY;
-    int tail0, tail1, tail2, tail3;
+    int tail0, tail1, tail2, tail3; /* not tail[4]: the unit copies a ResCtrl,
+                                     * and an array member would go through __copy */
     ResCtrl();
     ~ResCtrl() {}
     void Show(float px, float py, float pz) {

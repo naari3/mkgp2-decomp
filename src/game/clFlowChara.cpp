@@ -230,24 +230,7 @@ static inline InputState *GetInput(void) {
 
 #include "game/types/clFlowProcess.h"
 
-struct ResCtrl {
-    int resId;      /* 0x00 */
-    char _pad4[4];
-    int mode;       /* 0x08 */
-    char _padC[4];
-    unsigned char flag;        /* 0x10 */
-    char _pad11[3];
-    float posY;       /* 0x14 */
-    float posX;       /* 0x18 */
-    float alpha;      /* 0x1C */
-    float fD;         /* 0x20 */
-    float fE;         /* 0x24 */
-    float fF;         /* 0x28 */
-    float scaleX;     /* 0x2C */
-    float scaleY;     /* 0x30 */
-    ResCtrl();
-    ~ResCtrl() {}
-}; /* size 0x34 */
+#include "game/types/ResCtrl.h"
 
 #include "game/types/TexMgr.h"
 
@@ -386,7 +369,6 @@ public:
     clCSOrgKartModel* models[13];         /* 0x144 */
     TexMgr* texMgr;                 /* 0x178 */
     ResCtrl resCtrl;                /* 0x17C */
-    unsigned char pad1B0[0x1D4 - 0x1B0];
     CharaJoint* joint;              /* 0x1D4 */
 
     clFlowChara();
@@ -604,9 +586,9 @@ clFlowChara::clFlowChara() {
     resCtrl.scaleX = FLOAT_TEX_SCALE;
     resCtrl.scaleY = FLOAT_TEX_SCALE;
     resCtrl.flag = 1;
-    resCtrl.posY = FLOAT_TEX_POS_Y;
-    resCtrl.posX = FLOAT_TEX_POS_X;
-    resCtrl.alpha = FLOAT_FULL_ALPHA;
+    resCtrl.x = FLOAT_TEX_POS_Y;
+    resCtrl.y = FLOAT_TEX_POS_X;
+    resCtrl.z = FLOAT_FULL_ALPHA;
     {
         InputState *in = GetInput();
 

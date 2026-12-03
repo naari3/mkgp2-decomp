@@ -10,19 +10,7 @@
 #include "game/types/size_t.h"
 #include "game/types/InputState.h"
 
-struct ResCtrl {
-    int resId;
-    int pad_4, mode, pad_c;
-    unsigned char flag, pad11[3];
-    float x, y, z, width, height, rotation, scaleX, scaleY;
-    unsigned int colors[4];
-    unsigned char flipX;
-    unsigned char flipY;
-    char pad46[2];
-    int tail[4];
-    ResCtrl();
-    ~ResCtrl() {}
-};
+#include "game/types/ResCtrl.h"
 
 struct Sprite {
     char pad0[0xC];

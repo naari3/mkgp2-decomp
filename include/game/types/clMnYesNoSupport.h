@@ -160,47 +160,6 @@ struct FlowFaderI : FlowFader {
     void Set(int from, int to, short dur); 
 };
 
-struct ResCtrl {
-    int resId;
-    int field4, mode, pad_c;
-    unsigned char flag, pad11[3];
-    float x, y, z, width, height, field28, scaleX, scaleY;
-    unsigned int colors[4];
-    bool flipX;
-    bool flipY;
-    char pad46[2];
-    int tail[4];
-    ResCtrl();
-    ~ResCtrl() {}
-    void Show(float px, float py, float pz) {
-        flag = 1;
-        x = px;
-        y = py;
-        z = pz;
-    }
-    void SetScale(float s) {
-        scaleX = s;
-        scaleY = s;
-    }
-    void SetScaleXY(float sx, float sy) {
-        scaleX = sx;
-        scaleY = sy;
-    }
-    void SetSize(float w, float h) {
-        width = w;
-        height = h;
-    }
-    void SetColor(unsigned int c) {
-        colors[0] = c;
-        colors[1] = c;
-        colors[2] = c;
-        colors[3] = c;
-    }
-    void SetPos(float px, float py, float pz) {
-        x = px;
-        y = py;
-        z = pz;
-    }
-};
+#include "game/types/ResCtrl.h"
 
 #endif

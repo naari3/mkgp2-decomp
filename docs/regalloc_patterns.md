@@ -4316,7 +4316,7 @@ Scene_8015B70C Update__18clCSSceneCourceAdjFv (needs the index load created befo
 register; every direct or inline form creates it after), amnet_nm3 TracePacket.
 
 amnet_nm3 TracePacket (tried after the above): the direct stores
-`amnet_nm3_bss_806937C0[i].seq = n; ...` with `u32 i = n & 7;` (the form the
+`g_amNetTrace[i].seq = n; ...` with `u32 i = n & 7;` (the form the
 sibling units amnet_reset / amnet_setup_nm already use for ProbeTraceAdd) give
 the target's `add r8, r3, r8` and every store. One instruction pair is left:
 the memcpy destination comes out as `addi r3, rI, 0x10; add r3, rF, r3` instead

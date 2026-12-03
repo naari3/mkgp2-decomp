@@ -6,8 +6,8 @@ u8 Net_AddDevice(u8 id) {
     case 0x21:
         return 0;
     case 0x29:
-        if (FindDev(0xA9) == NULL && amnet_nm3_bss_80699140.numDev < 2) {
-            amnet_nm3_bss_80699140.dev[amnet_nm3_bss_80699140.numDev++].id = 0xA9;
+        if (FindDev(0xA9) == NULL && g_amNet.numDev < 2) {
+            g_amNet.dev[g_amNet.numDev++].id = 0xA9;
             return 0xA9;
         }
         return 0;
@@ -25,8 +25,8 @@ u8 Net_DetectMediaBoard(void) {
     id = BSWAP32(v);
     for (p = lbl_806DC930; *p != 0;) {
         if (*p++ == id) {
-            if (FindDev(id) == NULL && amnet_nm3_bss_80699140.numDev < 2) {
-                amnet_nm3_bss_80699140.dev[amnet_nm3_bss_80699140.numDev++].id = id;
+            if (FindDev(id) == NULL && g_amNet.numDev < 2) {
+                g_amNet.dev[g_amNet.numDev++].id = id;
                 return id;
             }
             return 0;
@@ -44,24 +44,24 @@ s32 Net_Shutdown(void) {
     if (!AmSys_ExiRelease(0)) {
         return 1;
     }
-    memset(&amnet_nm3_bss_80699140, 0, sizeof(NetState));
+    memset(&g_amNet, 0, sizeof(NetState));
     return 0;
 }
 
 s32 Net_Init(u32 param) {
     u16 v;
 
-    memset(&amnet_nm3_bss_80699140, 0, sizeof(NetState));
-    amnet_nm3_bss_80699140.param = param;
-    amnet_nm3_bss_80699140.unkC8 = 0x01000000;
-    OSInitSemaphore(&amnet_nm3_bss_80699140.sem, 1);
-    memset(amnet_nm3_bss_80697940, 0, sizeof(amnet_nm3_bss_80697940));
+    memset(&g_amNet, 0, sizeof(NetState));
+    g_amNet.param = param;
+    g_amNet.unkC8 = 0x01000000;
+    OSInitSemaphore(&g_amNet.sem, 1);
+    memset(g_amNetChans, 0, sizeof(g_amNetChans));
     if (!AmSys_ExiAcquire(0, 2)) {
         return 1;
     }
-    OSInitSemaphore(&amnet_nm3_bss_80699140.irqSem, 0);
-    if (amnet_nm3_data_804F5800[4] != NULL) {
-        amnet_nm3_data_804F5800[4]();
+    OSInitSemaphore(&g_amNet.irqSem, 0);
+    if (g_amNetRecvHandlers[4] != NULL) {
+        g_amNetRecvHandlers[4]();
     }
     AmExi_SetExiCallback(2, (EXICallback)Net_OnExiIrq);
     AmExi_ReadIrqMask(0, 2, &v);
