@@ -5971,18 +5971,10 @@ game/SpritePairOwner.cpp:
 	extabindex  start:0x8002AD7C end:0x8002ADB8
 	.text       start:0x8023CC74 end:0x8023CDA8
 
-game/SpritePairOwnerTick.cpp:
-	extab       start:0x8001CADC end:0x8001CAEC
-	extabindex  start:0x8002ADB8 end:0x8002ADD0
-	.text       start:0x8023CDA8 end:0x8023CFC8
-
-game/SpritePairOwnerFade.c:
-	.text       start:0x8023CFC8 end:0x8023CFE0
-
-game/SpritePairOwnerLife.cpp:
-	extab       start:0x8001CAEC end:0x8001CB2C
-	extabindex  start:0x8002ADD0 end:0x8002ADE8
-	.text       start:0x8023CFE0 end:0x8023D1B4
+game/SpritePairOwnerState.cpp:
+	extab       start:0x8001CADC end:0x8001CB2C
+	extabindex  start:0x8002ADB8 end:0x8002ADE8
+	.text       start:0x8023CDA8 end:0x8023D1B4
 
 game/KartVariantBindings.cpp:
 	extab       start:0x8001CB2C end:0x8001CB3C

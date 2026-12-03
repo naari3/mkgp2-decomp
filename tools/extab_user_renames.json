@@ -4607,21 +4607,9 @@
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy"
   },
-  "src/game/SpritePairOwnerLife.cpp": {
-    "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
-    "__dt__15SpritePairOwnerFv": "SpritePairOwner_dtor",
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
-    "__dt__6SpriteFv": "Sprite_Destroy",
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__dt__7ResCtrlFv": "dtor_80082960"
-  },
   "src/game/ItemAliasSprite.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960"
-  },
-  "src/game/SpritePairOwnerTick.cpp": {
-    "Tick__15SpritePairOwnerFv": "SpritePairOwner_Tick",
-    "Reset__15SpritePairOwnerFv": "SpritePairOwner_Reset"
   },
   "src/game/CardPrintFlowErrors.cpp": {
     "CheckErrors__10clRsCardT1Fv": "clRsCardT1_CheckErrors"
@@ -10952,5 +10940,23 @@
     "@281": "@eti_80028358",
     "@288": "@etb_800158D8",
     "@289": "@eti_80028364"
+  },
+  "src/game/SpritePairOwnerState.cpp": {
+    "Tick__15SpritePairOwnerFv": "SpritePairOwner_Tick",
+    "Reset__15SpritePairOwnerFv": "SpritePairOwner_Reset",
+    "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
+    "__dt__15SpritePairOwnerFv": "SpritePairOwner_dtor",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
+    "__dt__6SpriteFv": "Sprite_Destroy",
+    "__ct__7ResCtrlFv": "ResCtrl_Init",
+    "__dt__7ResCtrlFv": "dtor_80082960",
+    "@51": "@etb_8001CADC",
+    "@52": "@eti_8002ADB8",
+    "@73": "@etb_8001CAE4",
+    "@74": "@eti_8002ADC4",
+    "@107": "@etb_8001CAEC",
+    "@108": "@eti_8002ADD0",
+    "@127": "@etb_8001CAF4",
+    "@128": "@eti_8002ADDC"
   }
 }
