@@ -5,7 +5,7 @@
 
 struct clNormal3D;
 
-/* Pac-Man course grass (objview/clPCGrass.cpp). */
+/* The PC course's grass (objview/clPCGrass.cpp). */
 struct clPCGrass : clMapEffectParts {
     virtual ~clPCGrass();
     virtual void Update();

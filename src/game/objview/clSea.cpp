@@ -120,16 +120,7 @@ struct WaveTex {
     }
 };
 
-class clSea : public clMapEffectParts {
-public:
-    clNormal3D *model;
-    WaveTex *wave;
-
-    clSea();
-    virtual ~clSea();
-    virtual void Update();
-    virtual void Draw();
-};
+#include "game/types/clSea.h"
 
 static const char *sDayModel = "sea_day.dat";
 static const char *sDayJoint = "MR_highway_kaimen_joint";

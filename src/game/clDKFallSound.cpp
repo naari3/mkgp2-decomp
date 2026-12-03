@@ -3,14 +3,7 @@
 #include "game/types/clMapEffectParts.h"
 
 void operator delete(void *) throw();
-struct clDKFallSound : clMapEffectParts {
-    Vec3f *positions;
-    int count;
-    unsigned char playing;
-    virtual ~clDKFallSound();
-    virtual void Update();
-    clDKFallSound(HSD_JObj *);
-};
+#include "game/types/clDKFallSound.h"
 extern "C" {
 unsigned char SoundMgr_PlaySE(int);
 void SoundMgr_SetPosNearest(int, void *, int);

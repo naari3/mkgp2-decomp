@@ -7,7 +7,7 @@ struct clNormal3D;
 struct BubbleEmitter;
 struct BubbleParticle;
 
-/* Rainbow Road's rising bubbles (objview/clRBBubble.cpp). */
+/* The RB course's rising bubbles (objview/clRBBubble.cpp). */
 class clRBBubble : public clMapEffectParts {
 public:
     BubbleEmitter *emitters;

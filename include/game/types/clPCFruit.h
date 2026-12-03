@@ -6,7 +6,7 @@
 struct HSD_JObj;
 struct clNormal3D;
 
-/* Pac-Man course fruit (objview/clPCFruit.cpp). */
+/* The PC course's fruit (objview/clPCFruit.cpp). */
 struct clPCFruit : clMapEffectParts {
     clNormal3D *model;
     HSD_JObj *joint;

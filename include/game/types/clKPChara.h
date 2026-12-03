@@ -6,7 +6,7 @@
 struct clNormal3D;
 class clKPCharaData;
 
-/* Bowser's Castle characters (mapeffect/clKPChara.cpp). */
+/* The KP course's characters (mapeffect/clKPChara.cpp). */
 class clKPChara : public clMapEffectParts {
 public:
     clNormal3D *models[3];

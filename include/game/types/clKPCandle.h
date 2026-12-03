@@ -6,7 +6,7 @@
 struct HSD_JObj;
 struct clNormal3D;
 
-/* Bowser's Castle candle (clKPCandle.cpp). */
+/* The KP course's candle (clKPCandle.cpp). */
 struct clKPCandle : clMapEffectParts {
     virtual ~clKPCandle();
     virtual void Update();

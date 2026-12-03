@@ -7,7 +7,7 @@ struct clNormal3D;
 struct ViewMatrixParticle;
 struct ViewBillboardParticle;
 
-/* Rainbow Road's shooting stars (objview/clRBShootingStar.cpp). */
+/* The RB course's shooting stars (objview/clRBShootingStar.cpp). */
 class clRBShootingStar : public clMapEffectParts {
 public:
     virtual ~clRBShootingStar();

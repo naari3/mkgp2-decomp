@@ -5,7 +5,7 @@
 
 struct HSD_JObj;
 
-/* Rainbow Road's orbiting satellite (objview/clRBSatellite.cpp). */
+/* The RB course's orbiting satellite (objview/clRBSatellite.cpp). */
 class clRBSatellite : public clMapEffectParts {
 public:
     HSD_JObj *root;

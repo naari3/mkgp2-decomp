@@ -6,7 +6,7 @@
 struct HSD_JObj;
 struct clNormal3D;
 
-/* Bowser's Castle statue (clKPSekizou.cpp). */
+/* The KP course's statue (clKPSekizou.cpp). */
 struct clKPSekizou : clMapEffectParts {
     clNormal3D *model;
 
