@@ -275,3 +275,458 @@ u32 AmCoin_ChuteToSlot(u32 chute, u32 index) {
     return slot;
 }
 
+static inline u32 GetCoinMul(s32 i) {
+    CoinConfig* cfg = &Coin.cfg;
+    OSSemaphore* sem = &Coin.sem;
+    u32 mul;
+
+    OSWaitSemaphore(sem);
+    if (Coin.cfg.separate == 1) {
+        mul = cfg->coinMul[0];
+    } else {
+        mul = cfg->coinMul[i & 1];
+    }
+    OSSignalSemaphore(sem);
+    return mul;
+}
+
+static inline u32 GetCoinStatsIndex(u32 chute, u32 index) {
+    return chute == 2 ? index + 2 : index;
+}
+
+static inline void AddCoinStats(u32 buttons, u32 idx, s32 coins, s32 credits) {
+    if ((buttons & 0x80000000) || idx > 3) {
+        return;
+    }
+    {
+        CoinStats* stats = &Coin.stats;
+        OSSemaphore* sem = &Coin.sem;
+        OSWaitSemaphore(sem);
+        stats->coins[idx] += coins;
+        stats->totalCoins += coins;
+        stats->paidCredits += credits;
+        stats->allCredits += credits;
+        Coin.dirty[2] = 1;
+        OSSignalSemaphore(sem);
+    }
+}
+
+s32 AmCoin_UpdateChute(u32 chute, s32 n, u16* counters, u32 buttons) {
+    u32 idx;
+    s32 added;
+    s32 i;
+    CoinState* st = &Coin;
+    s32 d;
+    CoinChute* c;
+    u32 bits;
+
+    if (chute > st->numChutes || (chute != 0 && counters == NULL)) {
+        return 1;
+    }
+    c = &Coin.chute[chute];
+    if (chute != 0 && Coin.chuteMode[chute] != 0) {
+        if (n > 4) {
+            n = 4;
+        }
+        for (i = 0; i < n; i++) {
+            if (!((counters[i] | c->count[i]) & ~0x3FFF)) {
+                d = (counters[i] - c->count[i]) & 0xFFF;
+                if (d > 0) {
+                    u32 slot;
+                    slot = AmCoin_ChuteToSlot(chute, i);
+                    idx = GetCoinStatsIndex(chute, i);
+                    added = AmCoin_InsertCoins(slot, d * GetCoinMul(i));
+                    AddCoinStats(buttons, idx, d, added);
+                    if (!(counters[i] & 0xFFF)) {
+                        AmCoin_PushEvent(1, chute, i + 1, counters[i] & ~0xFFF);
+                    }
+                }
+            }
+            c->count[i] = counters[i];
+        }
+    }
+    if (chute == 0 && Coin.chuteMode[chute] != 0) {
+        for (i = 0; i < 4; i++) {
+            if ((1 << i) & (c->prev & ~buttons)) {
+                u32 slot;
+                slot = AmCoin_ChuteToSlot(chute, i);
+                added = AmCoin_InsertCoins(slot, GetCoinMul(i));
+                AddCoinStats(buttons, i, 1, added);
+                if (st->cfg.serviceSplit == 0) {
+                    c->count[0]++;
+                } else {
+                    c->count[i]++;
+                }
+            }
+        }
+        if (c->timer == 0) {
+            bits = 0;
+            for (i = 0; i < 4; i++) {
+                if (c->count[i] != 0) {
+                    c->count[i]--;
+                    bits |= 1 << i;
+                }
+            }
+            if (bits != 0) {
+                AmCoin_PushEvent(2, bits, 0, 0);
+                c->timer = 13;
+            }
+        } else {
+            c->timer--;
+        }
+    }
+    if (Coin.chuteMode[chute] != 0) {
+        for (i = 0; i < 4; i++) {
+            if (buttons & (1 << (i + 4))) {
+                if (++c->hold[i] == 7) {
+                    added = AmCoin_AddService(AmCoin_ChuteToSlot(chute, i), 1);
+                    if (!(buttons & 0x80000000)) {
+                        OSWaitSemaphore(&Coin.sem);
+                        Coin.stats.serviceCredits += added;
+                        Coin.stats.allCredits += added;
+                        Coin.dirty[2] = 1;
+                        OSSignalSemaphore(&Coin.sem);
+                    }
+                }
+            } else {
+                c->hold[i] = 0;
+            }
+        }
+    }
+    c->prev = buttons;
+    return 0;
+}
+
+s32 AmCoin_GetStats(CoinStats* stats) {
+    OSSemaphore* sem;
+
+    if (stats == NULL) {
+        return 1;
+    }
+    sem = &Coin.sem;
+    OSWaitSemaphore(sem);
+    memcpy(stats, &Coin.stats, sizeof(CoinStats));
+    OSSignalSemaphore(sem);
+    return 0;
+}
+
+s32 AmCoin_GetSlots(CoinSlot* slots) {
+    OSSemaphore* sem;
+
+    if (slots == NULL) {
+        return 1;
+    }
+    sem = &Coin.sem;
+    OSWaitSemaphore(sem);
+    memcpy(slots, Coin.slot, Coin.cfg.numPlayers * sizeof(CoinSlot));
+    OSSignalSemaphore(sem);
+    return 0;
+}
+
+s32 AmCoin_GetConfig(CoinConfig* cfg) {
+    OSSemaphore* sem;
+
+    if (cfg == NULL) {
+        return 1;
+    }
+    sem = &Coin.sem;
+    OSWaitSemaphore(sem);
+    memcpy(cfg, &Coin.cfg, sizeof(CoinConfig));
+    OSSignalSemaphore(sem);
+    return 0;
+}
+
+u32 AmCoin_TakeDirty(u32 i) {
+    OSSemaphore* sem;
+    u32 ret;
+
+    if (i > 2) {
+        return 0;
+    }
+    sem = &Coin.sem;
+    OSWaitSemaphore(sem);
+    ret = Coin.dirty[i];
+    Coin.dirty[i] = 0;
+    OSSignalSemaphore(sem);
+    return ret;
+}
+
+s32 AmCoin_SetChuteModes(u32 mode1, u32 mode2) {
+    OSSemaphore* sem = &Coin.sem;
+
+    OSWaitSemaphore(sem);
+    Coin.numChutes = 0;
+    Coin.chuteMode[0] = 0x20;
+    OSSignalSemaphore(sem);
+    if (mode1 == 0) {
+        return 0;
+    }
+    OSWaitSemaphore(sem);
+    Coin.numChutes = 1;
+    Coin.chuteMode[1] = mode1;
+    OSSignalSemaphore(sem);
+    if (mode2 == 0) {
+        return 0;
+    }
+    OSWaitSemaphore(sem);
+    Coin.numChutes = 2;
+    Coin.chuteMode[2] = mode2;
+    OSSignalSemaphore(sem);
+    return 0;
+}
+
+s32 AmCoin_SetCreditMax(u8 max) {
+    CoinConfig* cfg = &Coin.cfg;
+    OSSemaphore* sem;
+    CoinSlot* slots = Coin.slot;
+    s32 i;
+
+    if (max < 9 || max > 99) {
+        return 1;
+    }
+    sem = &Coin.sem;
+    OSWaitSemaphore(sem);
+    cfg->creditMax = max;
+    Coin.dirty[0] = 1;
+    for (i = 0; i < cfg->numPlayers; i++) {
+        if (slots[i].credit > cfg->creditMax) {
+            slots[i].credit = cfg->creditMax;
+            slots[i].coin = 0;
+            Coin.dirty[1] = 1;
+        }
+    }
+    OSSignalSemaphore(sem);
+    return 0;
+}
+
+s32 AmCoin_Clear(void) {
+    memset(&Coin, 0, sizeof(CoinState));
+    return 0;
+}
+
+BOOL AmCoin_ValidateSlots(CoinSlot* slots, CoinConfig* cfg) {
+    CoinSlot* s;
+    s32 i;
+
+    if (slots == NULL || cfg == NULL) {
+        return FALSE;
+    }
+    for (i = 0, s = slots; i < cfg->numPlayers; i++, s++) {
+        if (cfg->coinsPerCredit != s->perCredit) {
+            return FALSE;
+        }
+    }
+    for (i = 0; i < cfg->numPlayers; i++) {
+        if (slots->credit > cfg->creditMax) {
+            slots->credit = cfg->creditMax;
+        }
+        slots++;
+    }
+    return TRUE;
+}
+
+BOOL AmCoin_ValidateConfig(CoinConfig* cfg) {
+    const CoinTableEntry* t;
+    u8 bonusDiv;
+    u8 freePlay;
+    u8 setting;
+    u8 mul0;
+    u8 separate;
+    u8 perCredit;
+    u8 mul1;
+
+    if (cfg == NULL) {
+        return FALSE;
+    }
+    if (cfg->creditMax < 9 || cfg->creditMax > 99) {
+        return FALSE;
+    }
+    if (cfg->numPlayers < 1 || cfg->numPlayers > 4) {
+        return FALSE;
+    }
+    if (cfg->serviceMax < 1 || cfg->serviceMax > 99) {
+        return FALSE;
+    }
+    separate = cfg->separate;
+    if (separate > 1) {
+        return FALSE;
+    }
+    if (cfg->commonService > 1) {
+        return FALSE;
+    }
+    if (cfg->serviceSplit > 1) {
+        return FALSE;
+    }
+    setting = cfg->coinSetting;
+    if (setting > 10) {
+        return FALSE;
+    }
+    freePlay = cfg->freePlay;
+    if (freePlay > 1) {
+        return FALSE;
+    }
+    mul0 = cfg->coinMul[0];
+    if (mul0 < 1 || mul0 > 9) {
+        return FALSE;
+    }
+    mul1 = cfg->coinMul[1];
+    if (mul1 < 1 || mul1 > 9) {
+        return FALSE;
+    }
+    bonusDiv = cfg->bonusDiv;
+    if (bonusDiv > 9 || bonusDiv == 1) {
+        return FALSE;
+    }
+    perCredit = cfg->coinsPerCredit;
+    if (perCredit < 1 || perCredit > 9) {
+        return FALSE;
+    }
+    if (cfg->startCost[0] < 1 || cfg->startCost[0] > 9) {
+        return FALSE;
+    }
+    if (cfg->startCost[1] < 1 || cfg->startCost[1] > 9) {
+        return FALSE;
+    }
+    if (cfg->startCost[2] < 1 || cfg->startCost[2] > 9) {
+        return FALSE;
+    }
+    if (cfg->startCost[3] < 1 || cfg->startCost[3] > 9) {
+        return FALSE;
+    }
+    if (cfg->startCost[4] < 1 || cfg->startCost[4] > 9) {
+        return FALSE;
+    }
+    if (cfg->startCost[5] < 1 || cfg->startCost[5] > 9) {
+        return FALSE;
+    }
+    if (cfg->startCost[6] < 1 || cfg->startCost[6] > 9) {
+        return FALSE;
+    }
+    if (cfg->startCost[7] < 1 || cfg->startCost[7] > 9) {
+        return FALSE;
+    }
+    t = &CoinTable[setting];
+    if (freePlay != t->freePlay) {
+        return FALSE;
+    }
+    if (setting != 0 &&
+        (mul0 != t->mul0 || (separate == 0 && perCredit != 1 && mul1 != t->mul1) ||
+         bonusDiv != t->bonusDiv || perCredit != t->perCredit))
+    {
+        return FALSE;
+    }
+    return TRUE;
+}
+
+s32 AmCoin_Init(CoinConfig* cfg, CoinSlot* slots, CoinStats* stats) {
+    s32 ret = 0;
+    s32 i;
+    s32 n;
+    CoinChute* c;
+
+    memset(&Coin, 0, sizeof(CoinState));
+    OSInitSemaphore(&Coin.sem, 1);
+    for (i = 0; i < 3; i++) {
+        c = &Coin.chute[i];
+        Coin.chuteMode[i] = 0x20;
+        if (i == 0) {
+            c->count[0] = 0;
+            c->count[1] = 0;
+            c->count[2] = 0;
+            c->count[3] = 0;
+        } else {
+            c->count[0] = 0x8000;
+            c->count[1] = 0x8000;
+            c->count[2] = 0x8000;
+            c->count[3] = 0x8000;
+        }
+        c->timer = 13;
+    }
+    if (cfg != NULL) {
+        memcpy(&Coin.cfg, cfg, sizeof(CoinConfig));
+    }
+    if (cfg == NULL || !AmCoin_ValidateConfig(&Coin.cfg)) {
+        Coin.dirty[0] = 1;
+        ret = 2;
+        memcpy(&Coin.cfg, &DefaultConfig, sizeof(CoinConfig));
+    }
+    n = Coin.cfg.numPlayers;
+    if (slots != NULL) {
+        memcpy(Coin.slot, slots, n * sizeof(CoinSlot));
+    }
+    if (ret == 2 || !AmCoin_ValidateSlots(Coin.slot, &Coin.cfg)) {
+        Coin.dirty[1] = 1;
+        memset(Coin.slot, 0, n * sizeof(CoinSlot));
+        for (i = 0; i < n; i++) {
+            Coin.slot[i].perCredit = Coin.cfg.coinsPerCredit;
+        }
+    }
+    if (stats == NULL) {
+        Coin.dirty[2] = 1;
+    } else {
+        memcpy(&Coin.stats, stats, sizeof(CoinStats));
+    }
+    return ret;
+}
+
+s32 AmCoin_ApplyConfigBytes(CoinConfig* dst, u8* src) {
+    CoinConfig tmp;
+    const CoinTableEntry* t;
+    u8 flags;
+
+    if (src == NULL || dst == NULL) {
+        return 1;
+    }
+    memcpy(&tmp, dst, sizeof(CoinConfig));
+    if (src[0] == 0) {
+        return 0;
+    }
+    flags = src[1];
+    if (flags & 2) {
+        tmp.separate = flags & 1;
+    }
+    flags >>= 2;
+    if (flags & 2) {
+        tmp.commonService = flags & 1;
+    }
+    flags >>= 2;
+    if (flags & 2) {
+        tmp.serviceSplit = flags & 1;
+    }
+    tmp.coinSetting = src[3];
+    if (tmp.coinSetting == 10) {
+        tmp.freePlay = 1;
+    } else {
+        tmp.freePlay = 0;
+    }
+    tmp.coinMul[0] = src[4];
+    tmp.coinMul[1] = src[5];
+    tmp.bonusDiv = src[6];
+    tmp.coinsPerCredit = src[7];
+    if (tmp.coinSetting != 0) {
+        /* fakematch (hand): natural code is `&CoinTable[tmp.coinSetting]`. Read
+           through a cast, the second load is not a frontend CSE temp but a
+           backend one numbered after the src[4..7] loads (regfix diag). */
+        t = &CoinTable[*(u8 *)&tmp.coinSetting];
+        tmp.coinMul[0] = t->mul0;
+        if (tmp.separate == 0 && t->perCredit != 1) {
+            tmp.coinMul[1] = t->mul1;
+        }
+        tmp.bonusDiv = t->bonusDiv;
+        tmp.coinsPerCredit = t->perCredit;
+    }
+    tmp.startCost[0] = src[8];
+    tmp.startCost[1] = src[9];
+    tmp.startCost[2] = src[10];
+    tmp.startCost[3] = src[11];
+    tmp.startCost[4] = src[12];
+    tmp.startCost[5] = src[13];
+    tmp.startCost[6] = src[14];
+    tmp.startCost[7] = src[15];
+    if (!AmCoin_ValidateConfig(&tmp)) {
+        return 2;
+    }
+    memcpy(dst, &tmp, sizeof(CoinConfig));
+    return 0;
+}
+
