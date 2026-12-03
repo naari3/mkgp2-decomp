@@ -3,7 +3,7 @@ typedef struct ClSoundQueue { unsigned int id; int state, delay; } ClSoundQueue;
 extern ClSoundQueue g_soundQueue[37];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern unsigned char lbl_806CFCA0, g_soundReverbOn;
+extern unsigned char g_soundSystemVolume, g_soundReverbOn;
 extern const float lbl_806D94F8;
 extern const char lbl_8037CFF4[];
 extern void DebugPrintf(const char*, ...);
@@ -120,7 +120,7 @@ void ClSound_UpdateVoices(void) {
         if (voice->flags & 0x3f0) {
             if (voice->flags & 0x10) {
                 unsigned int volume;
-                unsigned char scaled=(lbl_806CFCA0*(voice->volume*voice->scale)) >> 14;
+                unsigned char scaled=(g_soundSystemVolume*(voice->volume*voice->scale)) >> 14;
                 if (g_soundDefs[id].mode==0) volume=(unsigned char)Clamp_Int(scaled,0,127);
                 else volume=(unsigned char)Clamp_Int(scaled,0,127);
                 if (voice->id != 1 && voice->id != 2 && (voice->category==0 || voice->category==1)) {
