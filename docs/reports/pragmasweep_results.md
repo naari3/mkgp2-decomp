@@ -122,7 +122,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `__ct__11clEnemyFaceFPvi` | game/EnemyFace_nm3 | 98.72 | GC/2.6: 18 | 18 | GC/2.6 | onmokoworks |
 | `KartFx_BoostExhaustRayTick` | game/KartFxExhaustRay | 98.95 | GC/1.3.2: 33 | 19 | GC/1.3.2 + opt_common_subs off | onmokoworks |
 | `fn_8015A6E4` | game/OptionMenuDraw | 99.91 | GC/1.3.2: 20 | 20 | GC/1.3.2 | onmokoworks |
-| `fn_8017F538` | game/miyazakiconsole/fn_8017F538 | 99.85 | GC/1.3.2: 20 | 20 | GC/1.3.2 | onmokoworks |
+| `clMiyazaki_MenuCallback` | game/miyazakiconsole/fn_8017F538 | 99.85 | GC/1.3.2: 20 | 20 | GC/1.3.2 | onmokoworks |
 | `EffectVfx10_KartTrail_Tick` | game/EffectVfx10_KartTrail_Tick | 99.82 | GC/1.3.2: 20 | 20 | GC/1.3.2 | onmokoworks |
 | `Sci2Card_Tick` | game/Sci2Card_Tick | 98.94 | GC/1.3.2: 20 | 20 | GC/1.3.2 | onmokoworks |
 | `PCBCheck_RecvLinkData` | game/PCBCheckRecv | 97.57 | GC/1.3.2: 135 | 20 | GC/1.3.2 + opt_propagation off, opt_lifetimes off | onmokoworks |

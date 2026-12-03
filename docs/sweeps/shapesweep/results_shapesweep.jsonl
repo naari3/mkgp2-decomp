@@ -6,7 +6,7 @@
 {"obj": "game/anon_8020E3D0_nm1", "fn": "Draw__14clCTaskManagerFv", "pct": 99.9403, "size": 268, "start_tu": null, "start": 8, "best": 8, "moves": [], "secs": 8, "t": "2026-11-09T05:44:14Z"}
 {"obj": "game/fn_801D7610", "fn": "fn_801D7610", "pct": 99.938774, "size": 784, "start_tu": null, "start": 2, "best": 2, "moves": [], "secs": 23, "t": "2026-11-09T05:44:53Z"}
 {"obj": "game/objview/fn_8018DAD0", "fn": "Update__10clRBBubbleFv", "pct": 99.936905, "size": 1268, "start_tu": null, "start": 6, "best": 6, "moves": [], "secs": 43, "t": "2026-11-09T05:45:51Z"}
-{"obj": "game/miyazakiconsole/fn_8017F538", "fn": "fn_8017F538", "pct": 99.9187, "size": 1476, "start_tu": null, "start": 10, "best": 10, "moves": [], "secs": 67, "t": "2026-11-09T05:47:14Z"}
+{"obj": "game/miyazakiconsole/fn_8017F538", "fn": "clMiyazaki_MenuCallback", "pct": 99.9187, "size": 1476, "start_tu": null, "start": 10, "best": 10, "moves": [], "secs": 67, "t": "2026-11-09T05:47:14Z"}
 {"obj": "game/CardData_InitDefaults", "fn": "CardData_InitDefaults", "pct": 99.917435, "size": 872, "start_tu": null, "start": 2, "best": 2, "moves": [], "secs": 24, "t": "2026-11-09T05:47:54Z"}
 {"obj": "game/fn_801EE36C", "fn": "fn_801EE36C", "pct": 99.9135, "size": 1156, "start_tu": null, "start": 12, "best": 12, "moves": [], "secs": 41, "t": "2026-11-09T05:48:51Z"}
 {"obj": "game/SwitchTest_Page", "fn": "SwitchTest_Page", "pct": 99.90991, "size": 1332, "start_tu": null, "start": 12, "best": 12, "moves": [], "secs": 38, "t": "2026-11-09T05:49:44Z"}

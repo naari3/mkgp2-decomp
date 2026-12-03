@@ -45,15 +45,6 @@ typedef struct CoinRodata {
 } CoinRodata;
 
 extern const CoinRodata CalcEarnedCoins_rodata_803C3F50;
-#define kWinBonus (rd->winBonus)
-#define kPositionGP (rd->positionGP)
-#define kPositionVS (rd->positionVS)
-#define kTimeBonusA (rd->timeBonusA)
-#define kTimeBonusB (rd->timeBonusB)
-#define kPerfectBonus (rd->perfectBonus)
-#define kParTime (rd->parTime)
-#define kTimesFwd (rd->timesFwd)
-#define kTimesRev (rd->timesRev)
 
 #include "game/types/RaceResult.h"
 

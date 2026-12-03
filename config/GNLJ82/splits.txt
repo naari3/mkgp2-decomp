@@ -6330,7 +6330,7 @@ game/miyazakiconsole/DbgMenu_AddItem.cpp:
 	extabindex  start:0x80026AA4 end:0x80026AB0
 	.text       start:0x801804CC end:0x801805AC
 
-game/fn_801805AC.c:
+game/miyazakiconsole/DbgMenu_SetCallback.c:
 	.text       start:0x801805AC end:0x801805B4
 
 game/miyazakiconsole/Menu_Dtor.cpp:

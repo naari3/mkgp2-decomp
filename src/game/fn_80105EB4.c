@@ -60,7 +60,6 @@ extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, float
 
 extern int g_ccClass;
 
-#define WB(o) (*(unsigned char **)(w + (o)))
 
 void fn_80105EB4(ItemObject *self, ThrownItemWork *w)
 {

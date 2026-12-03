@@ -247,7 +247,6 @@ const char lbl_803600F0[9] = "mspacman";
 extern char *KartPreview_data_8048EA98[];
 extern void __dt__18clCSModelInterfaceFv();
 
-#define KP_JOBJ(j) ((KPJObj *)(j))
 
 static inline void KP_GetTranslate(KPJObj *j, KPVec3 *v) {
     if (!j) {

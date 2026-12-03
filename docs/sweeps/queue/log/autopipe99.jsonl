@@ -19,7 +19,7 @@
 {"t": "2026-11-09T04:09:25.814712Z", "who": "autopipe99", "op": "add", "id": "Nef9e98", "text": "Draw__10clFAllDispFv | game/FAllDisp | 99.92 | autopipe"}
 {"t": "2026-11-09T04:09:25.815689Z", "who": "autopipe99", "op": "take", "id": "Nef9e98"}
 {"t": "2026-11-09T04:10:11.572018Z", "who": "autopipe99", "op": "park", "id": "Nef9e98", "note": "autopipe: pragma/decl best 50 (base 50, GC/2.6 -), perm best None"}
-{"t": "2026-11-09T04:10:12.246512Z", "who": "autopipe99", "op": "add", "id": "N0d6c5f", "text": "fn_8017F538 | game/miyazakiconsole/fn_8017F538 | 99.92 | autopipe"}
+{"t": "2026-11-09T04:10:12.246512Z", "who": "autopipe99", "op": "add", "id": "N0d6c5f", "text": "clMiyazaki_MenuCallback | game/miyazakiconsole/fn_8017F538 | 99.92 | autopipe"}
 {"t": "2026-11-09T04:10:12.250170Z", "who": "autopipe99", "op": "take", "id": "N0d6c5f"}
 {"t": "2026-11-09T04:11:14.233323Z", "who": "autopipe99", "op": "park", "id": "N0d6c5f", "note": "autopipe: pragma/decl best 8 (base 8, GC/1.3.2 -), perm best None"}
 {"t": "2026-11-09T04:11:14.872613Z", "who": "autopipe99", "op": "add", "id": "N350d93", "text": "CardData_InitDefaults | game/CardData_InitDefaults | 99.92 | autopipe"}
@@ -232,7 +232,7 @@
 {"t": "2026-11-09T05:35:37.808759Z", "who": "autopipe99", "op": "add", "id": "N63460f", "text": "result_screen_update | game/resultscene/resultscene_nm1 | 99.93 | autopipe"}
 {"t": "2026-11-09T05:35:37.809947Z", "who": "autopipe99", "op": "take", "id": "N63460f"}
 {"t": "2026-11-09T05:37:52.644846Z", "who": "autopipe99", "op": "park", "id": "N63460f", "note": "autopipe: pragma/decl best 10 (base 10, GC/2.6 -), perm best None"}
-{"t": "2026-11-09T05:38:00.115792Z", "who": "autopipe99", "op": "add", "id": "N1de0fd", "text": "fn_8017F538 | game/miyazakiconsole/fn_8017F538 | 99.92 | autopipe"}
+{"t": "2026-11-09T05:38:00.115792Z", "who": "autopipe99", "op": "add", "id": "N1de0fd", "text": "clMiyazaki_MenuCallback | game/miyazakiconsole/fn_8017F538 | 99.92 | autopipe"}
 {"t": "2026-11-09T05:38:00.116508Z", "who": "autopipe99", "op": "take", "id": "N1de0fd"}
 {"t": "2026-11-09T05:39:09.224686Z", "who": "autopipe99", "op": "park", "id": "N1de0fd", "note": "autopipe: pragma/decl best 8 (base 8, GC/1.3.2 -), perm best None"}
 {"t": "2026-11-09T05:39:10.064975Z", "who": "autopipe99", "op": "add", "id": "N817315", "text": "CardData_InitDefaults | game/CardData_InitDefaults | 99.92 | autopipe"}

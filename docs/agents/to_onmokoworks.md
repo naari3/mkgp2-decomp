@@ -13,7 +13,7 @@ rewrite by hand" gave 5 functions at 100 % in about an hour:
 
 | fn | commit | what fixed it | doc |
 |---|---|---|---|
-| fn_8017F538 | 4dc831b | one `static inline` helper per switch case for a shared `Menu *` local | regalloc_patterns §19 |
+| clMiyazaki_MenuCallback | 4dc831b | one `static inline` helper per switch case for a shared `Menu *` local | regalloc_patterns §19 |
 | Update__16clRsContinueTaskFv | d857cd3 | inline an already-matched function's body (CoinCounter::Draw) | §20 |
 | LakituStart_UpdateCountdown | 82cafce | float local declaration order | §18 |
 | fn_8023A148 | be6dc44 | hand-unrolled stores written back as a loop | §21 |

@@ -8,7 +8,7 @@
 {"obj": "game/fn_801D7610", "fn": "fn_801D7610", "pct": 99.938774, "size": 784, "start": 2, "best": 2, "moves": [], "secs": 1, "t": "2026-11-09T05:19:13Z"}
 {"obj": "game/objview/fn_8018DAD0", "fn": "Update__10clRBBubbleFv", "pct": 99.936905, "size": 1268, "start": 6, "best": 6, "moves": [], "secs": 12, "t": "2026-11-09T05:19:26Z"}
 {"obj": "game/FAllDisp", "fn": "Draw__10clFAllDispFv", "pct": 99.92248, "size": 516, "start": 4, "best": 0, "moves": ["hoist-back -19.2f"], "secs": 1, "t": "2026-11-09T05:19:27Z"}
-{"obj": "game/miyazakiconsole/fn_8017F538", "fn": "fn_8017F538", "pct": 99.9187, "size": 1476, "start": 10, "best": 10, "moves": [], "secs": 6, "t": "2026-11-09T05:19:33Z"}
+{"obj": "game/miyazakiconsole/fn_8017F538", "fn": "clMiyazaki_MenuCallback", "pct": 99.9187, "size": 1476, "start": 10, "best": 10, "moves": [], "secs": 6, "t": "2026-11-09T05:19:33Z"}
 {"obj": "game/CardData_InitDefaults", "fn": "CardData_InitDefaults", "pct": 99.917435, "size": 872, "start": 2, "best": 2, "moves": [], "secs": 1, "t": "2026-11-09T05:19:35Z"}
 {"obj": "game/fn_801EE36C", "fn": "fn_801EE36C", "pct": 99.9135, "size": 1156, "start": 12, "best": 12, "moves": [], "secs": 16, "t": "2026-11-09T05:19:51Z"}
 {"obj": "game/SwitchTest_Page", "fn": "SwitchTest_Page", "pct": 99.90991, "size": 1332, "start": 12, "best": 12, "moves": [], "secs": 5, "t": "2026-11-09T05:19:57Z"}

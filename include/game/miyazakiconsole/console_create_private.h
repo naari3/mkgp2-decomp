@@ -15,9 +15,9 @@ extern int lbl_806D15F8, lbl_806D1600, lbl_806D166C, lbl_806D1670;
 extern void *lbl_806D15FC;
 void DbgConsole_Init();
 Menu *DbgMenu_Push(const char *);
-void fn_801805AC(Menu *, void *);
+void DbgMenu_SetCallback(Menu *, void *);
 void DbgMenu_AddItem(Menu *, const char *);
-void fn_8017F538();
+void clMiyazaki_MenuCallback();
 ConsoleDisplay *PcbLink_GetInstance();
 }
 struct ConsoleInputData {
@@ -45,7 +45,7 @@ struct MiyazakiMode : DemoRoot {
         lbl_806D166C=0;
         lbl_806D1670=5;
         Menu *menu=DbgMenu_Push(s+0xb68);
-        fn_801805AC(menu,(void *)fn_8017F538);
+        DbgMenu_SetCallback(menu,(void *)clMiyazaki_MenuCallback);
         DbgMenu_AddItem(menu,s+0xb74);
         DbgMenu_AddItem(menu,s+0xb84);
         DbgMenu_AddItem(menu,s+0xb94);

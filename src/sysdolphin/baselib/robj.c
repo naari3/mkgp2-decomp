@@ -641,9 +641,9 @@ static void expEvaluate(HSD_Exp* exp, u32 type, void* obj,
     int cur_bit;
     HSD_JObj* jobj;
     Vec3 scale;
-    float temp_f31;
-    Quaternion sp2C;
-    HSD_ObjData sp1C;
+    float radToDeg;
+    Quaternion worldRot;
+    HSD_ObjData result;
     HSD_RObj* robj = (HSD_RObj*) obj;
 
     if (exp->nb_args == -1) {
@@ -668,7 +668,7 @@ static void expEvaluate(HSD_Exp* exp, u32 type, void* obj,
         HSD_Panic(__FILE__, 1051, "");
     }
     cur_arg = arg_buf;
-    temp_f31 = 57.29578F;
+    radToDeg = 57.29578F;
     for (rvalue = exp->rvalue; rvalue != NULL; rvalue = rvalue->next) {
         jobj = rvalue->jobj;
         HSD_ASSERT(1060, jobj);
@@ -676,13 +676,13 @@ static void expEvaluate(HSD_Exp* exp, u32 type, void* obj,
         for (cur_bit = 1; cur_bit && cur_bit <= rvalue->flags; cur_bit <<= 1) {
             switch (rvalue->flags & cur_bit) {
             case 0x1:
-                *cur_arg++ = temp_f31 * jobj->rotate.x;
+                *cur_arg++ = radToDeg * jobj->rotate.x;
                 break;
             case 0x2:
-                *cur_arg++ = temp_f31 * jobj->rotate.y;
+                *cur_arg++ = radToDeg * jobj->rotate.y;
                 break;
             case 0x4:
-                *cur_arg++ = temp_f31 * jobj->rotate.z;
+                *cur_arg++ = radToDeg * jobj->rotate.z;
                 break;
             case 0x8:
                 break;
@@ -708,16 +708,16 @@ static void expEvaluate(HSD_Exp* exp, u32 type, void* obj,
             case 0x800:
                 break;
             case 0x10000:
-                HSD_MtxGetRotation(jobj->mtx, (Vec3*) &sp2C);
-                *cur_arg++ = temp_f31 * sp2C.x;
+                HSD_MtxGetRotation(jobj->mtx, (Vec3*) &worldRot);
+                *cur_arg++ = radToDeg * worldRot.x;
                 break;
             case 0x20000:
-                HSD_MtxGetRotation(jobj->mtx, (Vec3*) &sp2C);
-                *cur_arg++ = temp_f31 * sp2C.y;
+                HSD_MtxGetRotation(jobj->mtx, (Vec3*) &worldRot);
+                *cur_arg++ = radToDeg * worldRot.y;
                 break;
             case 0x40000:
-                HSD_MtxGetRotation(jobj->mtx, (Vec3*) &sp2C);
-                *cur_arg++ = temp_f31 * sp2C.z;
+                HSD_MtxGetRotation(jobj->mtx, (Vec3*) &worldRot);
+                *cur_arg++ = radToDeg * worldRot.z;
                 break;
             case 0x100000:
                 *cur_arg++ = jobj->mtx[0][3];
@@ -744,14 +744,14 @@ static void expEvaluate(HSD_Exp* exp, u32 type, void* obj,
         }
     }
     if (exp->is_bytecode) {
-        sp1C.fv = HSD_ByteCodeEval(exp->expr.bytecode, arg_buf, exp->nb_args);
+        result.fv = HSD_ByteCodeEval(exp->expr.bytecode, arg_buf, exp->nb_args);
     } else {
-        sp1C.fv = exp->expr.func(arg_buf);
+        result.fv = exp->expr.func(arg_buf);
     }
     if (type == 1 || type == 2 || type == 3) {
-        sp1C.fv = 0.017453292F * sp1C.fv;
+        result.fv = 0.017453292F * result.fv;
     }
-    update_func(obj, type, &sp1C);
+    update_func(obj, type, &result);
 }
 
 static f32 dummy_func(void* unused)

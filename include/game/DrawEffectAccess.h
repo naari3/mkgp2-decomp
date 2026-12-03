@@ -5,17 +5,8 @@
  * and the VfxSlot / Vec3 helpers their per-frame callbacks call. */
 #include "game/types/Vec.h"
 
-#define F(o) (*(float *)(self + (o)))
-#define I(o) (*(int *)(self + (o)))
-#define U32(o) (*(unsigned int *)(self + (o)))
-#define P(o) (*(unsigned char **)(self + (o)))
-#define V(o) ((Vec *)(self + (o)))
 #define V_(e, o) ((Vec *)((e) + (o)))
-#define S8(o) (*(signed char *)(self + (o)))
-#define U8(o) (*(unsigned char *)(self + (o)))
 #define SLOT(e) ((e) + 0x14)
-#define STATE S8(0xB4)
-#define FINISHED S8(0xC9)
 
 extern unsigned char *DrawEffect_SpawnDirect(void *callback);  /* void (*)(DrawEffect *) */
 extern void DrawEffect_Free(void *e);
