@@ -7,9 +7,7 @@ extern int g_roundIndex;
 
 #include "game/types/EnemyItemListEntry.h"
 
-typedef struct clEnemyParam {
-    int itemListIds[6];
-} clEnemyParam;
+#include "game/types/clEnemyParam.h"
 
 extern int clEnemyParam_FillItemListIds_data_806CFF1C;
 extern EnemyItemListEntry clEnemyParam_FillItemListIds_data_804E40A8[];
