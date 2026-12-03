@@ -59,22 +59,7 @@ struct ResCtrl {
 };
 
 /* 0x30-byte animated sprite (dtor Sprite_Destroy). */
-struct Sprite {
-    int x0;
-    int layer;
-    int x8;
-    float x;
-    float y;
-    float sx;
-    float sy;
-    char pad1C[4];
-    float alpha;
-    char pad24[0x30 - 0x24];
-    Sprite(int res, int a, int b);
-    ~Sprite();
-    void SetAnimParam(int key, short value);
-    void SetPos(float px, float py) { x = px; y = py; }
-};
+#include "game/types/Sprite.h"
 
 template <class T> struct Own {
     T *p;
@@ -499,10 +484,10 @@ struct clMenuNode {
                     sprite->alpha = tracks[0].value;
                 }
                 if (tracks[1].active == 1) {
-                    sprite->sx = tracks[1].value;
+                    sprite->scaleX = tracks[1].value;
                 }
                 if (tracks[2].active == 1) {
-                    sprite->sy = tracks[2].value;
+                    sprite->scaleY = tracks[2].value;
                 }
                 if (tracks[3].active == 1) {
                     sprite->x = tracks[3].value;
@@ -1186,8 +1171,8 @@ void ItemWnd::Open() {
             sub++;
             timer = 0;
             spr[0]->alpha = lbl_806DB194;
-            spr[0]->sx = lbl_806DB190;
-            spr[0]->sy = lbl_806DB190;
+            spr[0]->scaleX = lbl_806DB190;
+            spr[0]->scaleY = lbl_806DB190;
         }
         return;
     }
@@ -1195,8 +1180,8 @@ void ItemWnd::Open() {
         float f = timer / lbl_806DB294;
         float c = lbl_806DB194 - (float)cos(lbl_806DB1D8 * (lbl_806DB28C * f));
         c = c * c;
-        spr[0]->sx = c;
-        spr[0]->sy = c;
+        spr[0]->scaleX = c;
+        spr[0]->scaleY = c;
         spr[0]->alpha = f * f;
         if (timer >= 15) {
             sub = 0;
@@ -1669,8 +1654,8 @@ void ItemWnd::Update() {
             spr[0]->alpha = f;
             float c = lbl_806DB194 - (float)cos(lbl_806DB1D8 * (lbl_806DB28C * f));
             c = c * c;
-            spr[0]->sx = c;
-            spr[0]->sy = c;
+            spr[0]->scaleX = c;
+            spr[0]->scaleY = c;
             if (timer >= 20) {
                 sub = 0;
                 timer = 0;
