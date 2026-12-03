@@ -12,9 +12,9 @@ typedef struct DisplayBufferState {
 typedef struct BufferLink { DisplayBufferState *buffer; int value; } BufferLink;
 typedef struct BufferEntry { int a,b; BufferLink *link; } BufferEntry;
 extern "C" {
-BufferEntry DisplayBuffersReset_bss_806795B8[4];
-BufferLink lbl_806795E8[4];
-DisplayBufferState lbl_80679608[4];
+BufferEntry g_displayBufferEntries[4];
+BufferLink g_displayBufferLinks[4];
+DisplayBufferState g_displayBufferStates[4];
 }
 extern "C" const float lbl_806DA6A8;
 extern "C" void *GetDisplayContext(int);
@@ -23,9 +23,9 @@ extern "C" void DisplayBuffers_Reset(void) {
     BufferLink *link;
     BufferEntry *entry;
     int i;
-    state = lbl_80679608;
-    link = lbl_806795E8;
-    entry = DisplayBuffersReset_bss_806795B8;
+    state = g_displayBufferStates;
+    link = g_displayBufferLinks;
+    entry = g_displayBufferEntries;
     for(i=0;i<=3;i++) {
         state->width = 128;
         state->height = 128;
