@@ -1511,14 +1511,6 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/Rand_RangeFloat.c": {
-    "@7": "@etb_8000B1EC",
-    "@8": "@eti_80023870"
-  },
-  "src/game/Rand_RangeFloatMax.c": {
-    "@7": "@etb_8000B1F4",
-    "@8": "@eti_8002387C"
-  },
   "src/game/ItemObjectManager_Controls.c": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@48": "@etb_8000B2FC",
