@@ -9,6 +9,7 @@ game/autodata/data_80490DEC
 game/autodata/data_80490E94
 game/autodata/data_80490F5C
 game/autodata/data_804911C4
+game/autodata/data_804911F4
 game/autodata/data_80491704
 game/autodata/data_8049A844
 game/autodata/data_8049A9DC
@@ -27,6 +28,7 @@ game/autodata/rodata_80330794
 game/autodata/rodata_80360744
 game/autodata/rodata_803625E4
 game/autodata/rodata_803696AC
+game/autodata/rodata_8036D8F4
 game/autodata/rodata_8036DD8C
 game/autodata/rodata_803785AC
 game/autodata/rodata_8037D1CC
@@ -39,11 +41,8 @@ game/autodata/rodata_803BD08C
 game/autodata/rodata_803BE56C
 game/autodata/rodata_803C4B4C
 game/autodata/rodata_803C6CBC
+game/autodata/rodata_803F0824
 game/autodata/rodata_803F08B4
 game/autodata/rodata_803F1C9C
 game/autodata/sdata2_806D51BC
-
-game/autodata/data_804911F4
-game/autodata/rodata_8036D8F4
-game/autodata/rodata_803F0824
 game/autodata/sdata_806CF3B4
