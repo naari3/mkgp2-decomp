@@ -68,22 +68,7 @@ struct TeamIcon {
     }
 };
 
-struct clCSPartsContPlayerBT : clCSPartsInerface {
-    virtual void Update();
-    int state;
-    float x1C;
-    int frame;
-    int timer;
-    unsigned char closing;
-    int team[4];
-    TeamIcon *icons[4];
-    clCSPartsContPlayerBT();
-    virtual ~clCSPartsContPlayerBT();
-    virtual void Draw();
-    int CountFlagged();
-    void BeginClose(); /* starts the closing animation */
-    void SetLayer(int layer);
-};
+#include "game/types/clCSPartsContPlayerBT.h"
 
 int clCSPartsContPlayerBT::CountFlagged() {
     int n = 0;

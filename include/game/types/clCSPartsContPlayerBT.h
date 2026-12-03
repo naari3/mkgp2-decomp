@@ -1,0 +1,34 @@
+#ifndef GAME_TYPES_CLCSPARTSCONTPLAYERBT_H
+#define GAME_TYPES_CLCSPARTSCONTPLAYERBT_H
+
+/*
+ * clCSPartsContPlayerBT (RTTI): a row of four player icons, one per linked
+ * cabinet slot, on the battle continue / next race screens; they wait on it
+ * until no slot is still flagged. game/clCSPartsContPlayerBT.cpp.
+ */
+/* No weak copy of the base destructor in the units that only use it. */
+#ifndef GAME_TYPES_CLCSPARTSINERFACE_H
+#define CLCSPARTS_EXTERN_DTOR
+#endif
+#include "game/types/clCSPartsInerface.h"
+
+struct TeamIcon;
+
+struct clCSPartsContPlayerBT : clCSPartsInerface {
+    virtual void Update();
+    int state;
+    float x1C;
+    int frame;
+    int timer;
+    unsigned char closing;
+    int team[4];
+    TeamIcon *icons[4];
+    clCSPartsContPlayerBT();
+    virtual ~clCSPartsContPlayerBT();
+    virtual void Draw();
+    int CountFlagged();  /* slots still in state 1 or 3 */
+    void BeginClose();   /* starts the closing animation */
+    void SetLayer(int layer);
+};
+
+#endif /* GAME_TYPES_CLCSPARTSCONTPLAYERBT_H */

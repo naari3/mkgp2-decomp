@@ -4,7 +4,7 @@
 /*
  * 0x802253EC..0x80226640: network single-play join scene (__vt__9clCGameKP
  * __vt__19clCSSceneNextRaceBT, base clSceneInterface __vt__16clSceneInterface). Scrolls a "waiting
- * for host" text, waits for the host PCB through a SyncWaiter and lets the
+ * for host" text, waits for the host PCB through a clCSPartsContPlayerBT and lets the
  * player open a coin popup (NetJoinPopup) while waiting.
  */
 
@@ -40,7 +40,7 @@ struct TextSprite {
 
 #include "game/types/SceneObj.h"
 
-#include "game/types/SyncWaiter.h"
+#include "game/types/clCSPartsContPlayerBT.h"
 
 #include "game/types/FlowPanel.h"
 
@@ -92,9 +92,6 @@ float PcbSyncTable_LookupValueByState(int state);
 void SetPcbScratchFlag_806d11a4(void);
 unsigned char PCBComm_ConfirmHostBattle(void);
 void PlayStats_IncSinglePlayJoin(void);
-int CountFlagged__21clCSPartsContPlayerBTFv(SyncWaiter *w);
-void BeginClose__21clCSPartsContPlayerBTFv(SyncWaiter *w);
-void SetLayer__21clCSPartsContPlayerBTFi(SyncWaiter *w, int a);
 void FlowPanel_Draw(FlowPanel *p);
 void FlowPanel_Update(FlowPanel *p, int pressed);
 void FlowPanel_Destroy(FlowPanel *p, short flag);
@@ -215,7 +212,7 @@ struct clCSSceneNextRaceBT : clSceneInterface {
     unsigned char timing;
     int count;
     FlowSceneList *list;
-    SyncWaiter *waiter;
+    clCSPartsContPlayerBT *waiter;
     FlowPanel *panel;
     SpriteBox *box;
     TextSprite *text;
