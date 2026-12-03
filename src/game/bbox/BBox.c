@@ -1,0 +1,261 @@
+#include "game/types/BBox.h"
+
+/* Nothing here is auto-inlined in the target: the small helpers are called. */
+#pragma auto_inline off
+
+extern int g_bboxEntryCount;
+extern int g_bboxNodeCount;
+extern const float lbl_806D935C;
+extern void MemoryManager_TimedFree(void *p);
+BBox *__dt__4BBoxFv(BBox *n, short flag);
+
+void BBox_FreeEntries(BBox *o) {
+    ShadowEntry *l = o->head;
+    while (l != 0) {
+        ShadowEntry *next = l->next;
+        if (l != 0) {
+            g_bboxEntryCount--;
+            MemoryManager_TimedFree(l);
+        }
+        l = next;
+    }
+    o->head = 0;
+}
+
+#pragma push
+#pragma use_lmw_stmw on
+/* Octree shadow entries: reconstructed from the target and adjacent box methods. */
+extern Vec3 lbl_80495D48[8];
+extern const float lbl_806D9358;
+extern void *Alloc(unsigned int);
+extern void BBox_EnsureChild(BBox *, int);
+static inline ShadowEntry *NewEntry(FlagObject *jobj, FlagObject *dobj, Vec3 *pos, float radius) {
+    ShadowEntry *l = (ShadowEntry *)Alloc(sizeof(ShadowEntry));
+    if (l) {
+        g_bboxEntryCount++;
+        l->next = 0;
+        l->dobj = dobj;
+        l->pos.x = pos->x;
+        l->pos.y = pos->y;
+        l->pos.z = pos->z;
+        l->radius = radius;
+        l->jobj = jobj;
+    }
+    return l;
+}
+static inline int FindOctant(BBox *box, Vec3 *pos, float radius) {
+    float cx, hz, hy, hx;
+    hx = lbl_806D9358 * (box->max.x - box->min.x);
+    hy = lbl_806D9358 * (box->max.y - box->min.y);
+    hz = lbl_806D9358 * (box->max.z - box->min.z);
+    for (box->cursor = 0; box->cursor < 8; box->cursor++) {
+        int oct = box->cursor;
+        float cy, cz;
+        cx = hx * lbl_80495D48[oct].x + box->center.x;
+        cy = hy * lbl_80495D48[oct].y + box->center.y;
+        cz = hz * lbl_80495D48[oct].z + box->center.z;
+        if (pos->x - radius > cx - hx && pos->y - radius > cy - hy && pos->z - radius > cz - hz && pos->x + radius < cx + hx && pos->y + radius < cy + hy && pos->z + radius < cz + hz) return oct;
+    }
+    return -1;
+}
+void BBox_Insert(BBox *box, FlagObject *jobj, FlagObject *dobj, Vec3 *pos, float radius) {
+    int oct = FindOctant(box, pos, radius);
+    if (oct >= 0) {
+        BBox *c;
+        BBox_EnsureChild(box, oct);
+        for (c = box->child; c; c = c->next) {
+            if ((c->oct & 0xf) == oct) {
+                BBox_Insert(c, jobj, dobj, pos, radius);
+                return;
+            }
+        }
+    }
+    if (!box->head) box->head = NewEntry(jobj, dobj, pos, radius);
+    else {
+        ShadowEntry *l = box->head;
+        while (l->next) l = l->next;
+        l->next = NewEntry(jobj, dobj, pos, radius);
+    }
+}
+#pragma pop
+
+/* Octree shadow entries: reconstructed from the target and adjacent box methods. */
+static inline void ClearBounds(BBox *box) {
+    box->min.x = lbl_806D935C;
+    box->min.y = lbl_806D935C;
+    box->min.z = lbl_806D935C;
+    box->max.x = lbl_806D935C;
+    box->max.y = lbl_806D935C;
+    box->max.z = lbl_806D935C;
+    box->radius = lbl_806D935C;
+}
+static inline void ClearEntries(BBox *box) {
+    ShadowEntry *l = box->head;
+    while (l) {
+        ShadowEntry *next = l->next;
+        if (l) {
+            g_bboxEntryCount--;
+            MemoryManager_TimedFree(l);
+        }
+        l = next;
+    }
+    box->head = 0;
+}
+static inline void DeleteInner(BBox *box) {
+    if (box) {
+        if (box->next) {
+            __dt__4BBoxFv(box->next, 1);
+            box->next = 0;
+        }
+        if (box->child) {
+            __dt__4BBoxFv(box->child, 1);
+            box->child = 0;
+        }
+        BBox_FreeEntries(box);
+        ClearBounds(box);
+        g_bboxNodeCount--;
+        MemoryManager_TimedFree(box);
+    }
+}
+static inline void DeleteOuter(BBox *box) {
+    if (box) {
+        if (box->next) {
+            DeleteInner(box->next);
+            box->next = 0;
+        }
+        if (box->child) {
+            DeleteInner(box->child);
+            box->child = 0;
+        }
+        ClearEntries(box);
+        ClearBounds(box);
+        g_bboxNodeCount--;
+        MemoryManager_TimedFree(box);
+    }
+}
+void BBox_Clear(BBox *box) {
+    if (box->next) {
+        DeleteOuter(box->next);
+        box->next = 0;
+    }
+    if (box->child) {
+        DeleteOuter(box->child);
+        box->child = 0;
+    }
+    ClearEntries(box);
+    ClearBounds(box);
+}
+
+#include "game/types/Vec3.h"
+
+extern const float lbl_806D9360;
+extern void BBox_Clear(BBox *box);
+extern void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);
+extern float Vec3_Magnitude(Vec3 *v);
+
+void BBox_SetBounds(BBox *box, Vec3 *min, Vec3 *max) {
+    Vec3 d;
+    BBox_Clear(box);
+    box->min.x = min->x;
+    box->min.y = min->y;
+    box->min.z = min->z;
+    box->max.x = max->x;
+    box->max.y = max->y;
+    box->max.z = max->z;
+    box->center.x = 0.5f * (box->max.x + box->min.x);
+    box->center.y = 0.5f * (box->max.y + box->min.y);
+    box->center.z = 0.5f * (box->max.z + box->min.z);
+    Vec3_Subtract(&box->max, &box->center, &d);
+    box->radius = Vec3_Magnitude(&d);
+}
+
+static inline void Base_Dtor(BBox *n) {
+    n->min.x = lbl_806D935C;
+    n->min.y = lbl_806D935C;
+    n->min.z = lbl_806D935C;
+    n->max.x = lbl_806D935C;
+    n->max.y = lbl_806D935C;
+    n->max.z = lbl_806D935C;
+    n->radius = lbl_806D935C;
+    g_bboxNodeCount--;
+}
+
+static inline void Inner_Delete(BBox *c) {
+    if (c != 0) {
+        if (c->next != 0) {
+            __dt__4BBoxFv(c->next, 1);
+            c->next = 0;
+        }
+        if (c->child != 0) {
+            __dt__4BBoxFv(c->child, 1);
+            c->child = 0;
+        }
+        BBox_FreeEntries(c);
+        Base_Dtor(c);
+        MemoryManager_TimedFree(c);
+    }
+}
+
+BBox *__dt__4BBoxFv(BBox *n, short flag) {
+    ShadowEntry *l;
+    ShadowEntry *next;
+    if (n != 0) {
+        if (n->next != 0) {
+            Inner_Delete(n->next);
+            n->next = 0;
+        }
+        if (n->child != 0) {
+            Inner_Delete(n->child);
+            n->child = 0;
+        }
+        l = n->head;
+        while (l != 0) {
+            next = l->next;
+            if (l != 0) {
+                g_bboxEntryCount--;
+                MemoryManager_TimedFree(l);
+            }
+            l = next;
+        }
+        n->head = 0;
+        Base_Dtor(n);
+        if (flag > 0) MemoryManager_TimedFree(n);
+    }
+    return n;
+}
+
+extern void BBox_SetBounds(BBox *box, Vec3 *min, Vec3 *max);
+
+BBox *__ct__4BBoxFP4Vec3P4Vec3P4BBoxi(BBox *box, Vec3 *min, Vec3 *max, int a, int b) {
+    g_bboxNodeCount++;
+    box->min.x = 0.0f;
+    box->min.y = 0.0f;
+    box->min.z = 0.0f;
+    box->max.x = 0.0f;
+    box->max.y = 0.0f;
+    box->max.z = 0.0f;
+    box->oct = b;
+    box->parent = a;
+    box->next = 0;
+    box->child = 0;
+    box->head = 0;
+    BBox_SetBounds(box, min, max);
+    return box;
+}
+
+BBox *__ct__9ShadowSetFv(BBox *box) {
+    g_bboxNodeCount++;
+    box->min.x = 0.0f;
+    box->min.y = 0.0f;
+    box->min.z = 0.0f;
+    box->max.x = 0.0f;
+    box->max.y = 0.0f;
+    box->max.z = 0.0f;
+    box->oct = 0;
+    box->parent = 0;
+    box->next = 0;
+    box->child = 0;
+    box->head = 0;
+    return box;
+}
+
