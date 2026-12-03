@@ -114,10 +114,6 @@ extern const char lbl_80368C74[];
 extern const int EndingIntroSpriteIds[6];
 extern const char lbl_80368C9C[];
 extern const char lbl_80368CAC[];
-extern const char lbl_80368CC0[];
-extern const char lbl_80368CCC[];
-extern const char lbl_80368CE0[];
-extern const char lbl_80368CF0[];
 extern const char lbl_80368D28[];
 extern const char lbl_80368D38[];
 extern const char lbl_80368D5C[];
@@ -505,11 +501,9 @@ extern void SpriteHandle_DrawOnce(void *p, int n);
 extern void SpriteAnim_Draw(void *p);
 extern void ChoicePanel_Update(void *self, int n, bool confirm);
 extern void ChoicePanel_StartConfirm(ChoicePanel *self);
-extern char __vt__Q215clCSSceneEnding15clTaskInterface[];
 extern const float lbl_806D86A4;
 extern const float lbl_806D86D8;
 
-void Destroy__15clCSSceneEndingFv(VObj *p) ;
 
 typedef struct {
     char pad0[0x10];

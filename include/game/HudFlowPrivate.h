@@ -15,7 +15,6 @@ struct HudEnterView {
 struct HudConfig { unsigned char mode; char pad1[11]; unsigned char flag; char padD[3]; int index; };
 #include "game/types/clGameOver.h"
 extern "C" {
-extern void *__vt__14clResultType00[];
 extern int g_cupId, g_roundIndex;
 extern unsigned char g_raceEnded, g_continueChosen;
 extern void *g_flashFx;
@@ -32,7 +31,6 @@ void *ItemDisplay_GetOrCreate(); void ItemDisplay_Stop(void *);
 HudChild *clCSSceneAccolade_Create(); HudChild *clCSSceneGetTitle_Create(); HudChild *clCSSceneCoinMilage_Create(); HudChild *clCSSceneGetRace_Create(); HudChild *clRsContinueGP_Create(); HudChild *clCSSceneEnding_Create(int);
 void fn_801DC870(int); unsigned char has_title_changed();
 void MemoryManager_TimedFree(void *);
-void __dt__17clResultInterfaceFv(HudRoot *, int);
 }
 #endif
 
