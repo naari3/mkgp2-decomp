@@ -10,8 +10,8 @@
 #include "game/types/SelSlot.h"
 
 struct XfSlot {
-    float ox, oy, scx, scy;
-    float m0, m1, m2, m3;
+    float ox, oy, scx, scy;   /* offset and scale of everything drawn in the slot */
+    float red, green, blue, alpha; /* colour multipliers */
     float sel;
     float t;
     void Reset() {
@@ -19,10 +19,10 @@ struct XfSlot {
         oy = 0.0f;
         scx = 1.0f;
         scy = 1.0f;
-        m0 = 1.0f;
-        m1 = 1.0f;
-        m2 = 1.0f;
-        m3 = 1.0f;
+        red = 1.0f;
+        green = 1.0f;
+        blue = 1.0f;
+        alpha = 1.0f;
     }
 };
 
@@ -190,7 +190,7 @@ void clCSPartsYNWindow::Draw()
     }
     for (int i = 0; i < 2; i++) {
         XfSlot *s = &self->slots[i];
-        Draw2D_SpriteScaledRGBA(self->obj, s->ox, s->oy, s->scx, s->scy, s->m0, s->m1, s->m2, s->m3, 0x8cc, 0);
+        Draw2D_SpriteScaledRGBA(self->obj, s->ox, s->oy, s->scx, s->scy, s->red, s->green, s->blue, s->alpha, 0x8cc, 0);
         float t = s->t;
         if (t >= 0.0f) {
             float sx, sy;
@@ -223,12 +223,12 @@ void clCSPartsYNWindow::Draw()
             } else {
                 alpha = 0.06666667f * (50.0f - t);
             }
-            Draw2D_SpriteScaledRGBA(self->obj, s->ox - 9.0f * s->scx, 11.0f * s->scy + s->oy, s->scx * sx, s->scy * sy, s->m0, s->m1, s->m2, s->m3 * alpha, 0x730, 1);
+            Draw2D_SpriteScaledRGBA(self->obj, s->ox - 9.0f * s->scx, 11.0f * s->scy + s->oy, s->scx * sx, s->scy * sy, s->red, s->green, s->blue, s->alpha * alpha, 0x730, 1);
         }
     }
     self->DrawExtra();
-    Draw2D_SpriteScaledRGBA(self->obj, self->slots[0].ox - 12.0f * self->slots[0].scx, self->slots[0].oy - 88.0f * self->slots[0].scy, self->slots[0].scx, self->slots[0].scy, self->slots[0].m0, self->slots[0].m1, self->slots[0].m2, self->slots[0].m3, 0x8ca, 0);
-    Draw2D_SpriteScaledRGBA(self->obj, self->slots[1].ox - 12.0f * self->slots[1].scx, self->slots[1].oy - 88.0f * self->slots[1].scy, self->slots[1].scx, self->slots[1].scy, self->slots[1].m0, self->slots[1].m1, self->slots[1].m2, self->slots[1].m3, 0x8cb, 0);
+    Draw2D_SpriteScaledRGBA(self->obj, self->slots[0].ox - 12.0f * self->slots[0].scx, self->slots[0].oy - 88.0f * self->slots[0].scy, self->slots[0].scx, self->slots[0].scy, self->slots[0].red, self->slots[0].green, self->slots[0].blue, self->slots[0].alpha, 0x8ca, 0);
+    Draw2D_SpriteScaledRGBA(self->obj, self->slots[1].ox - 12.0f * self->slots[1].scx, self->slots[1].oy - 88.0f * self->slots[1].scy, self->slots[1].scx, self->slots[1].scy, self->slots[1].red, self->slots[1].green, self->slots[1].blue, self->slots[1].alpha, 0x8cb, 0);
     if (self->cd && Countdown_Done(self->cd)) {
         clMnTimeSprTask_SetTimer(self->cd, self->timer);
         ((VObjC *)self->cd)->v10();
@@ -252,10 +252,10 @@ void clCSPartsYNWindow::Update()
             self->slots[i].oy = 0.0f;
             self->slots[i].scx = k;
             self->slots[i].scy = k;
-            self->slots[i].m0 = 1.0f;
-            self->slots[i].m1 = 1.0f;
-            self->slots[i].m2 = 1.0f;
-            self->slots[i].m3 = 1.0f;
+            self->slots[i].red = 1.0f;
+            self->slots[i].green = 1.0f;
+            self->slots[i].blue = 1.0f;
+            self->slots[i].alpha = 1.0f;
         }
         if ((self->modeTimer += 1.0f) >= 15.0f) {
             self->mode = 1;
@@ -314,10 +314,10 @@ void clCSPartsYNWindow::Update()
                 s->scx = 1.0f;
                 s->scy = 1.0f;
             }
-            s->m0 = 1.0f;
-            s->m1 = 1.0f;
-            s->m2 = 1.0f;
-            s->m3 = 1.0f;
+            s->red = 1.0f;
+            s->green = 1.0f;
+            s->blue = 1.0f;
+            s->alpha = 1.0f;
         }
         if (self->IsReady()) {
             self->mode = 2;
@@ -390,15 +390,15 @@ void clCSPartsYNWindow::Update()
                     s->scy = 0.0f;
                 }
             }
-            s->m0 = 1.0f;
-            s->m1 = 1.0f;
-            s->m2 = 1.0f;
+            s->red = 1.0f;
+            s->green = 1.0f;
+            s->blue = 1.0f;
             if (self->modeTimer <= 10.0f) {
-                s->m3 = 1.0f;
+                s->alpha = 1.0f;
             } else if (self->modeTimer <= 25.0f) {
-                s->m3 = 0.06666667f * (25.0f - self->modeTimer);
+                s->alpha = 0.06666667f * (25.0f - self->modeTimer);
             } else {
-                s->m3 = 0.0f;
+                s->alpha = 0.0f;
             }
         }
         if ((self->modeTimer += 1.0f) >= 30.0f) {
@@ -438,15 +438,15 @@ void clCSPartsYNWindow::Update()
         s->scx *= k;
         s->scy *= k;
         if (i == self->cur) {
-            s->m0 *= clCSPartsYNWindow_rodata_80362630[0][0];
-            s->m1 *= clCSPartsYNWindow_rodata_80362630[0][1];
-            s->m2 *= clCSPartsYNWindow_rodata_80362630[0][2];
-            s->m3 *= clCSPartsYNWindow_rodata_80362630[0][3];
+            s->red *= clCSPartsYNWindow_rodata_80362630[0][0];
+            s->green *= clCSPartsYNWindow_rodata_80362630[0][1];
+            s->blue *= clCSPartsYNWindow_rodata_80362630[0][2];
+            s->alpha *= clCSPartsYNWindow_rodata_80362630[0][3];
         } else {
-            s->m0 *= clCSPartsYNWindow_rodata_80362630[1][0];
-            s->m1 *= clCSPartsYNWindow_rodata_80362630[1][1];
-            s->m2 *= clCSPartsYNWindow_rodata_80362630[1][2];
-            s->m3 *= clCSPartsYNWindow_rodata_80362630[1][3];
+            s->red *= clCSPartsYNWindow_rodata_80362630[1][0];
+            s->green *= clCSPartsYNWindow_rodata_80362630[1][1];
+            s->blue *= clCSPartsYNWindow_rodata_80362630[1][2];
+            s->alpha *= clCSPartsYNWindow_rodata_80362630[1][3];
         }
         if (s->t >= 0.0f) {
             s->t += 1.0f;
@@ -471,7 +471,7 @@ extern "C" void clCSPartsYNWindow_DrawText(clCSPartsYNWindow *self, int idx, con
     va_start(ap, c3);
     vsprintf(buf, fmt, ap);
     va_end(ap);
-    Draw2D_TextF1ScaledRGBA(self->obj, buf, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].m0, c1 * self->slots[idx].m1, c2 * self->slots[idx].m2, c3 * self->slots[idx].m3);
+    Draw2D_TextF1ScaledRGBA(self->obj, buf, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].red, c1 * self->slots[idx].green, c2 * self->slots[idx].blue, c3 * self->slots[idx].alpha);
 }
 
 extern "C" void clCSPartsYNWindow_DrawSprite(clCSPartsYNWindow *self, int idx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3)
@@ -479,7 +479,7 @@ extern "C" void clCSPartsYNWindow_DrawSprite(clCSPartsYNWindow *self, int idx, i
     if (idx < 0 || idx >= 2) {
         return;
     }
-    Draw2D_SpriteScaledRGBA(self->obj, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].m0, c1 * self->slots[idx].m1, c2 * self->slots[idx].m2, c3 * self->slots[idx].m3, a, b);
+    Draw2D_SpriteScaledRGBA(self->obj, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].red, c1 * self->slots[idx].green, c2 * self->slots[idx].blue, c3 * self->slots[idx].alpha, a, b);
 }
 
 

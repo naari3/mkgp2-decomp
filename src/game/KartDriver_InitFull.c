@@ -499,8 +499,9 @@ extern float RenderObj_UseItem_data_806CF0C4;
 extern float RenderObj_UseItem_data_806CF0C8;
 int ISESlot_StopEffect(void *self, int idx, unsigned char value);
 void fn_801B4548(void *p, int item);
-void SetAnimState(UseKart *self, int anim_id, ItemClassRow *data, int trigger_flag,
-float f1, float f2, float f3, float f4);
+/* 0x8003E41C (game/SetAnimState.c): every kart view below passes its kart. */
+void SetAnimState(void *self, int state, int param, unsigned char loop,
+float speed, float blendIn, float blendOut, float weight);
 
 
 int RenderObj_UseItem(UseKart *kart, unsigned char force, unsigned char throwBack) {
@@ -565,47 +566,47 @@ kart->itemKind = 6;
 kart->itemKind = data->equipEffect;
 }
 if (kart->currentItemId == 0xB) {
-SetAnimState(kart, 0x2D, data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25BC);
+SetAnimState(kart, 0x2D, (int)data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25BC);
 } else if (kart->currentItemId == 0xD) {
-SetAnimState(kart, 0x2E, data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25C0);
+SetAnimState(kart, 0x2E, (int)data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25C0);
 } else if (kart->currentItemId == 0x51) {
-SetAnimState(kart, 0x2F, data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25C0);
+SetAnimState(kart, 0x2F, (int)data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25C0);
 } else if (kart->currentItemId == 0x15) {
-SetAnimState(kart, 0x2D, data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25C0);
+SetAnimState(kart, 0x2D, (int)data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25C0);
 } else if (kart->currentItemId == 0x14) {
-SetAnimState(kart, 0x2D, data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25C0);
+SetAnimState(kart, 0x2D, (int)data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25C0);
 } else if (kart->currentItemId == 0x6F) {
-SetAnimState(kart, 0x2E, data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25C4);
+SetAnimState(kart, 0x2E, (int)data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25C4);
 } else if (kart->currentItemId == 0x12) {
-SetAnimState(kart, 0x2F, data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25AC);
+SetAnimState(kart, 0x2F, (int)data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25AC);
 } else if (kart->currentItemId == 0x13) {
-SetAnimState(kart, 0x2F, data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25C0);
+SetAnimState(kart, 0x2F, (int)data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25C0);
 } else if (kart->currentItemId == 0x2A) {
-SetAnimState(kart, 0x30, data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25C8);
+SetAnimState(kart, 0x30, (int)data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25C8);
 } else if (kart->currentItemId == 0xF) {
-SetAnimState(kart, 0x2D, data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25C0);
+SetAnimState(kart, 0x2D, (int)data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25C0);
 } else if (kart->currentItemId == 0x7A) {
-SetAnimState(kart, 0x2D, data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25BC);
+SetAnimState(kart, 0x2D, (int)data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25BC);
 } else if (throwBack == 1) {
-SetAnimState(kart, 0x1C, data, 0, lbl_806CF08C, lbl_806CF090, lbl_806CF094, lbl_806CF098);
+SetAnimState(kart, 0x1C, (int)data, 0, lbl_806CF08C, lbl_806CF090, lbl_806CF094, lbl_806CF098);
 } else if (kart->currentItemId == 0x37) {
-SetAnimState(kart, 0x2D, data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25C0);
+SetAnimState(kart, 0x2D, (int)data, 0, lbl_806D2570, lbl_806D25B8, lbl_806D25B8, lbl_806D25C0);
 } else if (data->category == 5) {
-SetAnimState(kart, 0x17, data, 0, lbl_806CF08C, lbl_806CF090, lbl_806CF094, lbl_806CF098);
+SetAnimState(kart, 0x17, (int)data, 0, lbl_806CF08C, lbl_806CF090, lbl_806CF094, lbl_806CF098);
 } else if (data->category == 6) {
-SetAnimState(kart, 0x1C, data, 0, lbl_806CF08C, lbl_806CF090, lbl_806CF094, lbl_806CF098);
+SetAnimState(kart, 0x1C, (int)data, 0, lbl_806CF08C, lbl_806CF090, lbl_806CF094, lbl_806CF098);
 } else if (data->category == 7) {
-SetAnimState(kart, 0x1C, data, 0, lbl_806CF08C, lbl_806CF090, lbl_806CF094, lbl_806CF098);
+SetAnimState(kart, 0x1C, (int)data, 0, lbl_806CF08C, lbl_806CF090, lbl_806CF094, lbl_806CF098);
 } else if (data->category == 0xB) {
-SetAnimState(kart, 0x1D, data, 0, RenderObj_UseItem_data_806CF09C, RenderObj_UseItem_data_806CF0A0, RenderObj_UseItem_data_806CF0A4, RenderObj_UseItem_data_806CF0A8);
+SetAnimState(kart, 0x1D, (int)data, 0, RenderObj_UseItem_data_806CF09C, RenderObj_UseItem_data_806CF0A0, RenderObj_UseItem_data_806CF0A4, RenderObj_UseItem_data_806CF0A8);
 } else if (data->category == 1) {
-SetAnimState(kart, 0x28, data, 0, RenderObj_UseItem_data_806CF0AC, RenderObj_UseItem_data_806CF0B0, RenderObj_UseItem_data_806CF0B4, RenderObj_UseItem_data_806CF0B8);
+SetAnimState(kart, 0x28, (int)data, 0, RenderObj_UseItem_data_806CF0AC, RenderObj_UseItem_data_806CF0B0, RenderObj_UseItem_data_806CF0B4, RenderObj_UseItem_data_806CF0B8);
 } else if (data->category == 3) {
-SetAnimState(kart, 0x26, data, 0, lbl_806CF08C, lbl_806CF090, lbl_806CF094, lbl_806CF098);
+SetAnimState(kart, 0x26, (int)data, 0, lbl_806CF08C, lbl_806CF090, lbl_806CF094, lbl_806CF098);
 } else if (data->category == 9) {
-SetAnimState(kart, 0x27, data, 0, RenderObj_UseItem_data_806CF0BC, RenderObj_UseItem_data_806CF0C0, RenderObj_UseItem_data_806CF0C4, RenderObj_UseItem_data_806CF0C8);
+SetAnimState(kart, 0x27, (int)data, 0, RenderObj_UseItem_data_806CF0BC, RenderObj_UseItem_data_806CF0C0, RenderObj_UseItem_data_806CF0C4, RenderObj_UseItem_data_806CF0C8);
 } else {
-SetAnimState(kart, 0x17, data, 0, lbl_806CF08C, lbl_806CF090, lbl_806CF094, lbl_806CF098);
+SetAnimState(kart, 0x17, (int)data, 0, lbl_806CF08C, lbl_806CF090, lbl_806CF094, lbl_806CF098);
 }
 if (kart->currentItemId == 0x2C) {
 if (kart->starLocked == 1) {
@@ -753,8 +754,6 @@ void ItemEffectState_Init(void *state, int id);
 void JObj_SetExpressionByIndex(EquipKart *kart, int index);
 void HomingMarker_SetTarget(void *p, int v);
 void HomingMarker_Stop(void *p);
-void SetAnimState_p1(EquipKart *self, int anim_id, int unk_zero, int trigger_flag,
-float f1, float f2, float f3, float f4);
 static inline int GetItemKind(int id) {
 return ItemClass_LookupBounded(id)->category;
 }
@@ -807,7 +806,7 @@ break;
 }
 }
 if (slot >= 10) {
-SetAnimState_p1(kart, -1, 0, 1, lbl_806D2570, lbl_806D2570, lbl_806D25B8, lbl_806D256C);
+SetAnimState(kart, -1, 0, 1, lbl_806D2570, lbl_806D2570, lbl_806D25B8, lbl_806D256C);
 kart->hitDir = 0;
 return 0;
 }
@@ -832,7 +831,7 @@ ItemEffectState_Init(kart->effectState, (signed char)effect);
 kart->field2BC = lbl_806D256C;
 kart->chargeIconPending = 0;
 ISESlot_Init(kart->iseSlots[slot], kart, kart->slot, kart->contextSlot, item);
-SetAnimState_p1(kart, 1, 0, 1, lbl_806CF07C, lbl_806CF080, lbl_806CF084, lbl_806CF088);
+SetAnimState(kart, 1, 0, 1, lbl_806CF07C, lbl_806CF080, lbl_806CF084, lbl_806CF088);
 if (kart->characterId == 2 && kart->currentItemId == 0x51) {
 kart->hitDir = 3;
 kart->face = 0;
@@ -923,8 +922,6 @@ void ISESlot_Deactivate(void *slot);
 void ItemEffectState_Init(void *state, int id);
 void HomingMarker_SetTarget(void *p, int v);
 void HomingMarker_Stop(void *p);
-void SetAnimState_p2(CancelKart *self, int anim_id, int unk_zero, int trigger_flag,
-float f1, float f2, float f3, float f4);
 static inline void CancelCurrentItem(CancelKart *kart) {
 int slot = kart->currentISESlot;
 if (slot != -1) {
@@ -951,7 +948,7 @@ kart->helper360->active = 0;
 }
 HomingMarker_Stop(kart->accessory);
 }
-SetAnimState_p2(kart, -1, 0, 1, lbl_806D2570, lbl_806D2570, lbl_806D25B8, lbl_806D256C);
+SetAnimState(kart, -1, 0, 1, lbl_806D2570, lbl_806D2570, lbl_806D25B8, lbl_806D256C);
 kart->hitDir = 0;
 }
 
@@ -1053,8 +1050,6 @@ void HomingMarker_Stop(void *p);
 CharacterEntry *GetCharacterDataEntry(int id);
 void JObj_Hide(void *character, void *joint, unsigned int flags);
 void JObj_Show(void *character, void *joint, unsigned int flags);
-void SetAnimState_p4(ResetKart *self, int anim_id, int unk_zero, int trigger_flag,
-float f1, float f2, float f3, float f4);
 
 
 void KartMovement_ResetOnTimeout(ResetKart *kart) {
@@ -1141,7 +1136,7 @@ return 0;
 if (kart->hitDir != 0) {
 return 0;
 }
-SetAnimState_p4(kart, 0x25, 0, 1, lbl_806CF06C, lbl_806CF070, lbl_806CF074, lbl_806CF078);
+SetAnimState(kart, 0x25, 0, 1, lbl_806CF06C, lbl_806CF070, lbl_806CF074, lbl_806CF078);
 return 1;
 }
 int SetAnimWallHitA(ResetKart *kart) {
@@ -1155,13 +1150,13 @@ if (kart->currentItemId == 0x51) {
 return 0;
 }
 if (kart->hitDir == 0) {
-SetAnimState_p4(kart, 0x21, 0, 1, KartMovement_Reset_data_806CF05C, KartMovement_Reset_data_806CF060, KartMovement_Reset_data_806CF064, lbl_806D2574 + KartMovement_Reset_data_806CF068);
+SetAnimState(kart, 0x21, 0, 1, KartMovement_Reset_data_806CF05C, KartMovement_Reset_data_806CF060, KartMovement_Reset_data_806CF064, lbl_806D2574 + KartMovement_Reset_data_806CF068);
 } else if (kart->hitDir == 3) {
-SetAnimState_p4(kart, 0x23, 0, 1, KartMovement_Reset_data_806CF05C, KartMovement_Reset_data_806CF060, KartMovement_Reset_data_806CF064, KartMovement_Reset_data_806CF068);
+SetAnimState(kart, 0x23, 0, 1, KartMovement_Reset_data_806CF05C, KartMovement_Reset_data_806CF060, KartMovement_Reset_data_806CF064, KartMovement_Reset_data_806CF068);
 } else if (kart->hitDir == 4) {
-SetAnimState_p4(kart, 0x24, 0, 1, KartMovement_Reset_data_806CF05C, KartMovement_Reset_data_806CF060, KartMovement_Reset_data_806CF064, KartMovement_Reset_data_806CF068);
+SetAnimState(kart, 0x24, 0, 1, KartMovement_Reset_data_806CF05C, KartMovement_Reset_data_806CF060, KartMovement_Reset_data_806CF064, KartMovement_Reset_data_806CF068);
 } else {
-SetAnimState_p4(kart, 0x22, 0, 1, KartMovement_Reset_data_806CF05C, KartMovement_Reset_data_806CF060, KartMovement_Reset_data_806CF064, lbl_806D2574 + KartMovement_Reset_data_806CF068);
+SetAnimState(kart, 0x22, 0, 1, KartMovement_Reset_data_806CF05C, KartMovement_Reset_data_806CF060, KartMovement_Reset_data_806CF064, lbl_806D2574 + KartMovement_Reset_data_806CF068);
 }
 kart->stunTime = lbl_806D2574;
 kart->wallHitTimer = 0x3C;
@@ -1178,13 +1173,13 @@ if (kart->currentItemId == 0x51) {
 return 0;
 }
 if (kart->hitDir == 0) {
-SetAnimState_p4(kart, 0x21, 0, 1, KartMovement_Reset_data_806CF05C, KartMovement_Reset_data_806CF060, KartMovement_Reset_data_806CF064, KartMovement_Reset_data_806CF068);
+SetAnimState(kart, 0x21, 0, 1, KartMovement_Reset_data_806CF05C, KartMovement_Reset_data_806CF060, KartMovement_Reset_data_806CF064, KartMovement_Reset_data_806CF068);
 } else if (kart->hitDir == 3) {
-SetAnimState_p4(kart, 0x23, 0, 1, KartMovement_Reset_data_806CF05C, KartMovement_Reset_data_806CF060, KartMovement_Reset_data_806CF064, KartMovement_Reset_data_806CF068);
+SetAnimState(kart, 0x23, 0, 1, KartMovement_Reset_data_806CF05C, KartMovement_Reset_data_806CF060, KartMovement_Reset_data_806CF064, KartMovement_Reset_data_806CF068);
 } else if (kart->hitDir == 4) {
-SetAnimState_p4(kart, 0x24, 0, 1, KartMovement_Reset_data_806CF05C, KartMovement_Reset_data_806CF060, KartMovement_Reset_data_806CF064, KartMovement_Reset_data_806CF068);
+SetAnimState(kart, 0x24, 0, 1, KartMovement_Reset_data_806CF05C, KartMovement_Reset_data_806CF060, KartMovement_Reset_data_806CF064, KartMovement_Reset_data_806CF068);
 } else {
-SetAnimState_p4(kart, 0x22, 0, 1, KartMovement_Reset_data_806CF05C, KartMovement_Reset_data_806CF060, KartMovement_Reset_data_806CF064, KartMovement_Reset_data_806CF068);
+SetAnimState(kart, 0x22, 0, 1, KartMovement_Reset_data_806CF05C, KartMovement_Reset_data_806CF060, KartMovement_Reset_data_806CF064, KartMovement_Reset_data_806CF068);
 }
 kart->stunTime = lbl_806D2540;
 kart->wallHitTimer = 0x3C;
@@ -1195,13 +1190,13 @@ if (kart->currentState != 0) {
 return 0;
 }
 if (kart->hitDir == 0) {
-SetAnimState_p4(kart, 0x18, 0, 1, lbl_806CF04C, lbl_806CF050, lbl_806CF054, lbl_806CF058);
+SetAnimState(kart, 0x18, 0, 1, lbl_806CF04C, lbl_806CF050, lbl_806CF054, lbl_806CF058);
 } else if (kart->hitDir == 3) {
-SetAnimState_p4(kart, 0x1A, 0, 1, lbl_806CF04C, lbl_806CF050, lbl_806CF054, lbl_806CF058);
+SetAnimState(kart, 0x1A, 0, 1, lbl_806CF04C, lbl_806CF050, lbl_806CF054, lbl_806CF058);
 } else if (kart->hitDir == 4) {
-SetAnimState_p4(kart, 0x1B, 0, 1, lbl_806CF04C, lbl_806CF050, lbl_806CF054, lbl_806CF058);
+SetAnimState(kart, 0x1B, 0, 1, lbl_806CF04C, lbl_806CF050, lbl_806CF054, lbl_806CF058);
 } else {
-SetAnimState_p4(kart, 0x19, 0, 1, lbl_806CF04C, lbl_806CF050, lbl_806CF054, lbl_806CF058);
+SetAnimState(kart, 0x19, 0, 1, lbl_806CF04C, lbl_806CF050, lbl_806CF054, lbl_806CF058);
 }
 return 1;
 }
@@ -1346,8 +1341,6 @@ struct KartHelper *helper378;
 unsigned char pad_37C[0x4];
 struct KartHelper *helper380;
 };
-extern void SetAnimState_p5(KartDriverView *self, int anim_id, int unk_zero, int trigger_flag,
-float f1, float f2, float f3, float f4);
 extern float lbl_806CF01C;
 extern float lbl_806CF020;
 extern float lbl_806CF024;
@@ -1372,7 +1365,7 @@ return 0;
 if (self->currentItemId == 0x51) {
 return 0;
 }
-SetAnimState_p5(self, 0x16, 0, 1, KartReaction_Front_data_806CF03C, KartReaction_Front_data_806CF040, KartReaction_Front_data_806CF044, KartReaction_Front_data_806CF048);
+SetAnimState(self, 0x16, 0, 1, KartReaction_Front_data_806CF03C, KartReaction_Front_data_806CF040, KartReaction_Front_data_806CF044, KartReaction_Front_data_806CF048);
 return 1;
 }
 int KartReaction_Side(KartDriverView *self) {
@@ -1385,7 +1378,7 @@ return 0;
 if (self->currentItemId == 0x51) {
 return 0;
 }
-SetAnimState_p5(self, 0x15, 0, 1, KartReaction_Side_data_806CF02C, KartReaction_Side_data_806CF030, KartReaction_Side_data_806CF034, KartReaction_Side_data_806CF038);
+SetAnimState(self, 0x15, 0, 1, KartReaction_Side_data_806CF02C, KartReaction_Side_data_806CF030, KartReaction_Side_data_806CF034, KartReaction_Side_data_806CF038);
 return 1;
 }
 int KartReaction_Rear(KartDriverView *self) {
@@ -1395,7 +1388,7 @@ return 0;
 if (self->currentItemId == 0x51) {
 return 0;
 }
-SetAnimState_p5(self, 0x14, 0, 1, lbl_806CF01C, lbl_806CF020, lbl_806CF024, lbl_806CF028);
+SetAnimState(self, 0x14, 0, 1, lbl_806CF01C, lbl_806CF020, lbl_806CF024, lbl_806CF028);
 return 1;
 }
 
