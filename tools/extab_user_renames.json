@@ -715,7 +715,7 @@
     "@222": "lbl_806D7318",
     "@223": "sdata_806CF1C0_data_8048E44C",
     "__ct__14BLInputManagerFv": "InputManager_Init",
-    "__ct__8BLCameraFffiii": "Camera_Create",
+    "__ct__8clShadowFffiiP8HSD_LObj": "Camera_Create",
     "__ct__11BLCarObjectFiifffiiiiii": "CarObject_Init",
     "__ct__13BLLakituStartFPCvifff": "LakituStart_Init",
     "__ct__8clCameraFPCc": "Scene3D_Init",
