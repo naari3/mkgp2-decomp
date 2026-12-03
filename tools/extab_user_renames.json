@@ -951,13 +951,13 @@
     "__ct__10FlareStateFv": "ZProbe_Register",
     "__dt__10FlareStateFv": "dtor_8018F088"
   },
-  "src/game/Scene_801734B0.cpp": {
+  "src/game/HomingMarker.cpp": {
     "__dt__9EffectObjFv": "fn_801F7CD8",
     "__dt__10EffectSlotFv": "dtor_80122120",
-    "__ct__12EffectHandleFv": "fn_8017363C",
+    "__ct__12EffectHandleFv": "EffectHandle_ctor",
     "__ct__9EffectObjFPCc": "fn_801F7D50",
     "__ct__10EffectSlotFv": "fn_801F7E98",
-    "__ct__12HomingMarkerFP6Driver": "fn_80173DB4"
+    "__ct__12HomingMarkerFP6Driver": "HomingMarker_ctor"
   },
   "src/game/ShadowCaster.cpp": {
     "__ct__6CasterFP4JObjUc": "fn_80174C8C",
@@ -5828,7 +5828,7 @@
     "__ct__11RaceTornadoFiP10RaceDriverffiif": "TornadoEffect_Ctor",
     "__ct__16RaceInputManagerFv": "InputManager_Init",
     "__ct__18clItemBoxResponderFPf": "clItemBoxResponder_Ctor",
-    "__ct__7DemoCamFPv": "fn_80173DB4",
+    "__ct__7DemoCamFPv": "HomingMarker_ctor",
     "__ct__10SceneListAFv": "ObjList_Init",
     "__dt__10SceneListAFv": "dtor_801578C8",
     "__ct__8SprListCFv": "CacheList_Init",
@@ -6226,7 +6226,7 @@
     "__ct__7Scene3DFi": "Scene3D_Init",
     "__ct__19ChallengeGoalCameraFv": "ChallengeGoalCamera_Init",
     "__ct__3HUDFi": "HUD_Init",
-    "__ct__11KPShellPathFv": "fn_8017363C",
+    "__ct__11KPShellPathFv": "EffectHandle_ctor",
     "__ct__12KPShellTrackFPCvi": "ZoneList_ctor",
     "__ct__7KPUnk70Fv": "fn_8016E064",
     "__ct__7KPUnk74Fv": "fn_8016F010",
@@ -14065,14 +14065,14 @@
     "__ct__9EffectBusFP6Driver": "ItemEffectBus_Init",
     "__ct__6TireFXFiiPvPvPvPv": "KartTireFX_Ctor",
     "__ct__8Normal3DFPvi": "clNormal3D_Construct",
-    "__ct__9AccessoryFP10KartDriver": "fn_80173DB4",
+    "__ct__9AccessoryFP10KartDriver": "HomingMarker_ctor",
     "__ct__11EffectStateFP10KartDriver": "ItemEffectState_DefaultInit",
     "__ct__9EffectBusFP10KartDriver": "ItemEffectBus_Init",
     "__ct__10TireFX_p29FiiPvPvPvPv": "KartTireFX_Ctor",
     "__ct__12Normal3D_p29FPCci": "clNormal3D_Construct",
     "__ct__13EffectBus_p29FP10Driver_p29": "ItemEffectBus_Init",
     "__dt__15ScopedTimer_p26Fv": "__dt__11ScopedTimerFv",
-    "__ct__9AccessoryFP6Driver": "fn_80173DB4",
+    "__ct__9AccessoryFP6Driver": "HomingMarker_ctor",
     "__ct__5HUD28Fv": "__ct__10clFAllDispFv",
     "__ct__5HUD16Fv": "__ct__9clMslDispFv",
     "__ct__11EffectStateFP6Driver": "ItemEffectState_DefaultInit",

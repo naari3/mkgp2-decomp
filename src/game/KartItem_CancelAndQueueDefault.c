@@ -12,8 +12,8 @@ extern const float lbl_806D25B8;
 
 void ISESlot_Deactivate(void *slot);
 void ItemEffectState_Init(void *state, int id);
-void fn_80173B68(void *p, int v);
-void fn_80173BE8(void *p);
+void HomingMarker_SetTarget(void *p, int v);
+void HomingMarker_Stop(void *p);
 void SetAnimState(CancelKart *self, int anim_id, int unk_zero, int trigger_flag,
                   float f1, float f2, float f3, float f4);
 
@@ -34,15 +34,15 @@ static inline void CancelCurrentItem(CancelKart *kart) {
             ItemEffectState_Init(kart->effectState, -1);
         }
         kart->showAccessory = 0;
-        fn_80173B68(kart->accessory, 0);
-        fn_80173BE8(kart->accessory);
+        HomingMarker_SetTarget(kart->accessory, 0);
+        HomingMarker_Stop(kart->accessory);
         if (kart->helper35C != 0) {
             kart->helper35C->active = 0;
         }
         if (kart->helper360 != 0) {
             kart->helper360->active = 0;
         }
-        fn_80173BE8(kart->accessory);
+        HomingMarker_Stop(kart->accessory);
     }
     SetAnimState(kart, -1, 0, 1, lbl_806D2570, lbl_806D2570, lbl_806D25B8, lbl_806D256C);
     kart->hitDir = 0;

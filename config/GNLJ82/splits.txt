@@ -6119,7 +6119,7 @@ game/HomingMarkerUpdate.cpp:
 	extabindex  start:0x800264BC end:0x800264C8
 	.text       start:0x80172948 end:0x801734B0
 
-game/Scene_801734B0.cpp:
+game/HomingMarker.cpp:
 	extab       start:0x8001096C end:0x80010A4C
 	extabindex  start:0x800264C8 end:0x8002651C
 	.text       start:0x801734B0 end:0x80173F5C

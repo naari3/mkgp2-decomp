@@ -196,7 +196,7 @@ void SoundMgr_PlaySE(int);
 
 extern "C" {
 
-void fn_801734B0(PosCache *self, Vec3f *pos) {
+void PosCache_SetPosition(PosCache *self, Vec3f *pos) {
     if (self->pos.x != pos->x || self->pos.y != pos->y || self->pos.z != pos->z) {
         self->pos.x = pos->x;
         self->pos.y = pos->y;
@@ -205,13 +205,13 @@ void fn_801734B0(PosCache *self, Vec3f *pos) {
     }
 }
 
-void fn_80173500(Handle *self) {
+void MarkerHandle_Reset(Handle *self) {
     if (self->state->id != -1) {
         self->state->id = -1;
     }
 }
 
-int fn_8017351C(Handle *self) {
+int MarkerHandle_Arm(Handle *self) {
     HandleState *st = self->state;
 
     if (st->id == -1) {
@@ -247,11 +247,11 @@ EffectHandle::EffectHandle() {
 
 extern "C" {
 
-void fn_801737CC(EffectHandle *self) {
+void EffectHandle_Draw(EffectHandle *self) {
     fn_801721B0(self->ref);
 }
 
-void fn_801737F0(HomingMarker *self) {
+void HomingMarker_Update(HomingMarker *self) {
     void *scene;
     int state;
     float depth;
@@ -330,7 +330,7 @@ void fn_801737F0(HomingMarker *self) {
     }
 }
 
-void fn_80173B68(HomingMarker *self, void *kart) {
+void HomingMarker_SetTarget(HomingMarker *self, void *kart) {
     if (self->kart != kart) {
         self->kart = kart;
         self->phase = 0.0f;
@@ -339,11 +339,11 @@ void fn_80173B68(HomingMarker *self, void *kart) {
     }
 }
 
-int fn_80173BD0(HomingMarker *self) {
+int HomingMarker_IsLockedOn(HomingMarker *self) {
     return self->ref->id == 3;
 }
 
-void fn_80173BE8(HomingMarker *self) {
+void HomingMarker_Stop(HomingMarker *self) {
     if (self->ref->id != -1) {
         self->ref->id = -1;
     }
@@ -352,7 +352,7 @@ void fn_80173BE8(HomingMarker *self) {
     }
 }
 
-int fn_80173C34(HomingMarker *self) {
+int HomingMarker_Start(HomingMarker *self) {
     if (self->ref->id == -1) {
         self->phase = 0.0f;
         self->blend = 0.0f;
