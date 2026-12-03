@@ -21,12 +21,15 @@ struct Sprite {
     Sprite(int id, int a, int b);
 };
 
+/* One round tile: its animation state (RoundTiles_SetState), which tile art
+ * it shows (0 cleared, 1 next to play, 2 locked), the step and frame of the
+ * current animation, and its sprite. */
 struct RoundSlot {
-    Sprite *spr;
-    int x4;
     int state;
-    int xC;
-    int x10;
+    int variant;
+    int step;
+    int frame;
+    Sprite *spr;
 };
 
 struct SprFlag {
@@ -46,8 +49,8 @@ struct clFlowRound : clFlowProcess {
     int phase;           /* 0x1C */
     unsigned char nextPhase; /* 0x20: advance the phase next frame */
     int phaseTimer;      /* 0x24: frames in this phase */
+    Sprite *spr28;
     RoundSlot slots[4];
-    Sprite *spr78;
     int nextScene;
     int titleState;
     int titleIndex;
@@ -73,35 +76,6 @@ struct clFlowRound : clFlowProcess {
     virtual void Draw();
 };
 
-/* Field view used by the C Draw/Update code. */
-struct RoundViewSlot {
-    void *spr;
-    int x4;
-    int x8;
-    int xC;
-    void *sub;
-};
-
-struct RoundView {
-    void *vtbl;
-    int mirror;
-    char pad8[0x28 - 0x8];
-    RoundViewSlot slots[5];
-    char pad8C[0x94 - 0x8C];
-    char layer94[0xEC - 0x94];
-    void *sprEC;
-    void *sprF0;
-    char layerF4[0x150 - 0xF4];
-    float alpha150;
-    float alpha154;
-    float alpha158;
-    void *spr15C;
-    void *spr160;
-    unsigned char show164;
-    unsigned char show165;
-    char pad166[2];
-    SprFlag *flag168;
-};
 
 void *operator new(size_t size);
 void operator delete(void *p);
@@ -169,7 +143,7 @@ void Sprite_Destroy(void *, int);
 void ReleaseResource(int);
 void DestroyRumbleController(void);
 void SpriteSystem_ReleaseResources(void);
-void clFlowRound_Draw(RoundView *self);
+void clFlowRound_Draw(clFlowRound *self);
 
 /* === .data 0x8049AE70..0x8049AFD0 === */
 struct RoundPos {
@@ -478,27 +452,27 @@ static inline void DrawSprite(void *spr) {
     }
 }
 
-void clFlowRound_Draw(RoundView *self) {
+void clFlowRound_Draw(clFlowRound *self) {
     short cup;
     int i;
 
     if (self->sprF0 != 0) {
         SpriteAnim_Draw(self->sprF0);
     }
-    if (self->slots[0].spr != 0) {
-        SpriteAnim_Draw(self->slots[0].spr);
+    if (self->spr28 != 0) {
+        SpriteAnim_Draw(self->spr28);
     }
-    if (self->slots[4].sub != 0) {
-        SpriteAnim_Draw(self->slots[4].sub);
+    if (self->spr88 != 0) {
+        SpriteAnim_Draw(self->spr88);
     }
     if (self->sprEC != 0) {
         SpriteAnim_Draw(self->sprEC);
     }
-    SpriteHandle_DrawOnce(self->layer94, 5);
-    SpriteHandle_DrawOnce(self->layerF4, 5);
+    SpriteHandle_DrawOnce(&self->layer94, 5);
+    SpriteHandle_DrawOnce(&self->layerF4, 5);
 
     cup = g_cupRoundResRow[g_cupId];
-    SprSlot_Create(g_roundMirrorLabels[self->mirror], 5, 0, 0, 0);
+    SprSlot_Create(g_roundMirrorLabels[self->round], 5, 0, 0, 0);
     SprSlot_SetPos(lbl_806D9D4C, lbl_806D9D50);
     SprSlot_SetColor(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->alpha158);
     SprSlot_Commit();
@@ -508,22 +482,22 @@ void clFlowRound_Draw(RoundView *self) {
     SprSlot_SetColor(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->alpha150);
     SprSlot_Commit();
 
-    SprSlot_Create(GetCourseShortIdByCupAndMirror(g_cupId, self->mirror), 5, 0, 0, 0);
+    SprSlot_Create(GetCourseShortIdByCupAndMirror(g_cupId, self->round), 5, 0, 0, 0);
     SprSlot_SetPos(lbl_806D9D5C, lbl_806D9D60);
     SprSlot_SetScale(lbl_806D9D64, lbl_806D9D64);
     SprSlot_SetColor(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->alpha154);
     SprSlot_Commit();
 
-    if (self->mirror % 2 == 0 && self->slots[self->mirror + 1].spr != 0) {
-        DrawSprite(self->slots[self->mirror + 1].spr);
+    if (self->round % 2 == 0 && self->slots[self->round].spr != 0) {
+        DrawSprite(self->slots[self->round].spr);
     }
     for (i = 0; i < 4; i++) {
-        if (i != self->mirror && self->slots[i + 1].spr != 0) {
-            DrawSprite(self->slots[i + 1].spr);
+        if (i != self->round && self->slots[i].spr != 0) {
+            DrawSprite(self->slots[i].spr);
         }
     }
-    if (self->mirror % 2 == 1 && self->slots[self->mirror + 1].spr != 0) {
-        DrawSprite(self->slots[self->mirror + 1].spr);
+    if (self->round % 2 == 1 && self->slots[self->round].spr != 0) {
+        DrawSprite(self->slots[self->round].spr);
     }
     if (self->flag168 != 0 && self->flag168->visible != 0) {
         SpriteAnim_Draw(self->flag168->spr);
@@ -1097,19 +1071,19 @@ clFlowRound::clFlowRound() {
     self->unlocked = 0;
     base = self->mode == 1 ? 4 : 0;
     for (i = 0; i < 4; i++) {
-        self->slots[i].x4 = 0;
-        self->slots[i].xC = 0;
-        self->slots[i].x10 = 0;
-        self->slots[i + 1].spr = 0;
+        self->slots[i].state = 0;
+        self->slots[i].step = 0;
+        self->slots[i].frame = 0;
+        self->slots[i].spr = 0;
         if (RoundIsUnlocked(&g_playerData, i + base)) {
-            self->slots[i].state = 0;
+            self->slots[i].variant = 0;
             self->unlocked++;
         } else if ((unsigned char)first) {
-            self->slots[i].state = 1;
+            self->slots[i].variant = 1;
             first = 0;
             self->unlocked++;
         } else {
-            self->slots[i].state = 2;
+            self->slots[i].variant = 2;
         }
         RoundTiles_SetState((::clFlowRound *)self, i, 1);
     }
@@ -1118,7 +1092,7 @@ clFlowRound::clFlowRound() {
     self->phase = 0;
     self->nextPhase = 0;
     self->phaseTimer = 0;
-    self->slots[0].spr = 0;
+    self->spr28 = 0;
     self->sprEC = 0;
     self->flag168 = 0;
     self->spr88 = 0;
@@ -1128,7 +1102,7 @@ clFlowRound::clFlowRound() {
     self->alpha150 = lbl_806D9D38;
     self->alpha154 = lbl_806D9D38;
     self->alpha158 = lbl_806D9D38;
-    self->slots[0].spr = new Sprite(0x1C0, 1, lbl_806D9D98, lbl_806D9D9C, 1.0f, 1.0f, 0.0f, 0.0f);
+    self->spr28 = new Sprite(0x1C0, 1, lbl_806D9D98, lbl_806D9D9C, 1.0f, 1.0f, 0.0f, 0.0f);
     for (i = 3; i >= 0; i--) {
         if (RoundIsUnlocked(&g_playerData, base + i) == 1) {
             self->round = i == 3 ? 3 : i + 1;
@@ -1223,7 +1197,7 @@ clFlowRound::~clFlowRound() {
     Sprite_Destroy(spr15C, 1);
     Sprite_Destroy(sprEC, 1);
     Sprite_Destroy(spr88, 1);
-    Sprite_Destroy(slots[0].spr, 1);
+    Sprite_Destroy(spr28, 1);
     Sprite_Destroy(sprF0, 1);
     {
         owned = flag168;
@@ -1234,7 +1208,7 @@ clFlowRound::~clFlowRound() {
         }
     }
     for (i = 0; i < 4; i++) {
-        Sprite_Destroy(slots[i + 1].spr, 1);
+        Sprite_Destroy(slots[i].spr, 1);
     }
     SpriteSystem_ReleaseResources();
 }
