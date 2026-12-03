@@ -47,10 +47,10 @@ extern "C" const char lbl_806DB788[];
 extern "C" const char lbl_806DB790[];
 extern "C" const char lbl_806DB798[];
 /* Text resource of each card check page kind (the first .data of the file). */
-extern "C" const char *FlowCardCheck_nm2_data_804EE3A8[3] = {
+extern "C" const char *g_cardCheckCcNames[3] = {
     lbl_806DB788, lbl_806DB790, lbl_806DB798
 };
-#define kCCNames FlowCardCheck_nm2_data_804EE3A8
+#define kCCNames g_cardCheckCcNames
 
 /* A table no code here reads: it only holds its place in .rodata. Cut by
  * value: fifteen RGB colours (black, green, orange, then blue), three scales and

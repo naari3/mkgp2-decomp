@@ -231,7 +231,7 @@ extern float Mtx44_GetYawOfPosZ_Padded(void *mtx);
 
 extern CameraView lbl_805DF3D0;
 
-extern const char *DrawEffect_Cb_MutekiStar_data_8041A334[3];
+extern const char *g_mutekiStarJointNames[3];
 
 extern int Rand_RangeIntMax(int max);
 
@@ -5181,7 +5181,7 @@ void DrawEffect_Cb_MutekiStar_VfxB(DrawEffect *self)
     switch (self->state) {
     case 0:
         VfxSlot_BindResourceEx(&self->slot, 3, 0);
-        VfxSlot_ResolveJoint(&self->slot, DrawEffect_Cb_MutekiStar_data_8041A334[Rand_RangeIntMax(0xF) % 3]);
+        VfxSlot_ResolveJoint(&self->slot, g_mutekiStarJointNames[Rand_RangeIntMax(0xF) % 3]);
         self->param[0] = 0.0f;
         GetSpawnPosition(&self->offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
         Vec2_RotateY(&self->offset, &self->offset, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
@@ -5251,7 +5251,7 @@ void DrawEffect_Cb_MutekiStar_VfxA(DrawEffect *self)
     switch (self->state) {
     case 0:
         VfxSlot_BindResourceEx(&self->slot, 3, 0);
-        VfxSlot_ResolveJoint(&self->slot, DrawEffect_Cb_MutekiStar_data_8041A334[Rand_RangeIntMax(0xF) % 3]);
+        VfxSlot_ResolveJoint(&self->slot, g_mutekiStarJointNames[Rand_RangeIntMax(0xF) % 3]);
         self->param[0] = 0.0f;
         GetSpawnPosition(&self->offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
         Vec2_RotateY(&self->offset, &self->offset, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));

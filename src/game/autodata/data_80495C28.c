@@ -116,7 +116,7 @@ void *g_nokoNokoKindTables[3] = {
     (void *)&NokoNoko_rodata_80377588,
     (void *)&NokoNoko_rodata_803775C4
 };
-void *NokoNoko_Init_data_80495D34[5] = {
+void *g_nokoNokoAnimFiles[5] = {
     (void *)&lbl_80377614,
     (void *)&lbl_80377628,
     (void *)&lbl_8037763C,

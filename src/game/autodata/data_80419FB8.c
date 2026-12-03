@@ -131,7 +131,7 @@ AnimEntry TwinSpriteOverlay_Update_data_8041A14C[6] = {
     { 11, { 0, 0, 0 }, &data_80419FB8_data_8041A140 },
     { 13, { 0, 0, 0 }, 0 }
 };
-char *CharaPop12_Update_data_8041A17C[15] = {
+char *g_charaPopJointNames[15] = {
     (char *)&lbl_803294EC,
     (char *)&lbl_80329500,
     (char *)&lbl_80329514,
@@ -177,7 +177,7 @@ Vec DrawEffect_Cb_KartItemStatus_Bind0C_data_8041A2B0[11] = {
     { 1.0f, 1.0f, 1.0f },
     { 0.9f, 0.9f, 0.9f }
 };
-char *DrawEffect_Cb_MutekiStar_data_8041A334[3] = {
+char *g_mutekiStarJointNames[3] = {
     (char *)&lbl_8032A6E4,
     (char *)&lbl_8032A6FC,
     (char *)&lbl_8032A714

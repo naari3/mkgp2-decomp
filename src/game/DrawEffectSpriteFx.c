@@ -126,7 +126,7 @@ typedef struct ItemPoolObject {
 extern ItemPoolObject *ItemObject_AllocFromPool(void (*update)(ItemPoolObject *));
 extern void CharaPop12_Update();
 extern void DrawEffect_Free(void *);
-extern const char *CharaPop12_Update_data_8041A17C[14];
+extern const char *g_charaPopJointNames[14];
 extern void SpriteSlot_InitNonLoop(void *slot, int id);
 extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
 /* The callee takes the struct by value here: block-scope prototype. */
@@ -2057,10 +2057,10 @@ void CharaPop12_Update(ItemObject *self)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         for (i = 0; i < 14; i++) {
             if (self->variant != i) {
-                SpriteSlot_SetJointVisibilityByName(&self->sprite, CharaPop12_Update_data_8041A17C[i], 0x10, 1);
+                SpriteSlot_SetJointVisibilityByName(&self->sprite, g_charaPopJointNames[i], 0x10, 1);
             }
         }
-        JointByName_GetWorldPosition(&self->position, &self->sprite, CharaPop12_Update_data_8041A17C[self->variant]);
+        JointByName_GetWorldPosition(&self->position, &self->sprite, g_charaPopJointNames[self->variant]);
         self->velocity.x = 0.1f * self->position.x;
         self->velocity.y = 0.05f * self->position.y;
         self->velocity.z = 0.1f;

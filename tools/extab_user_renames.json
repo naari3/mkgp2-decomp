@@ -3558,7 +3558,7 @@
     "__ct__10clNormal3DFPCcUc": "__ct__10clNormal3DFPCci",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "animIds": "lbl_803C4E60",
-    "drivers": "lbl_804EDC88",
+    "drivers": "g_orgKartCharaNames",
     "tireFiles": "lbl_804EDCBC",
     "__RTTI__18clCSModelInterface": "clCSModelInterface_RTTI_806D0488",
     "@167": "@etb_8001AB68",

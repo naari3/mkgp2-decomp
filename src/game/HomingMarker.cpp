@@ -301,7 +301,7 @@ struct EffectSlot {
 
 extern "C" {
 extern const SlotDesc Scene_80172844_rodata_8036E8D4[4];
-extern const char *Scene_801734B0_data_806CFAC8[2];
+extern const char *g_homingMarkerTextures[2];
 void G2DSprite_Init(EffectObj *, EffectSlot *);
 void G2DSprite_SelectTexture(EffectObj *, EffectSlot *, int);
 void SpriteTex_SetRect(EffectSlot *, const SlotDesc *, int, int);
@@ -315,7 +315,7 @@ struct SharedEffect {
         int i;
 
         for (i = 0; i < 2; i++) {
-            objs[i] = new EffectObj(Scene_801734B0_data_806CFAC8[i]);
+            objs[i] = new EffectObj(g_homingMarkerTextures[i]);
         }
         for (i = 0; i < 4; i++) {
             int obj = Scene_80172844_rodata_8036E8D4[i].obj;
