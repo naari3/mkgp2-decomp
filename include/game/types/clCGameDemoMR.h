@@ -14,7 +14,7 @@ struct clCGameDemo : clJobRunner {
 struct clCGameDemoMR : clCGameDemo {
     unsigned char first;
     float time;
-    DemoScene *scene;
+    clACamera *scene;
     int drawHandle;
     DemoNormal *normal;
     DemoNormal *obj;

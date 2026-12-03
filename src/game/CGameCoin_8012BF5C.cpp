@@ -298,71 +298,11 @@ struct CoinJObj {
 
 #include "game/types/clNormal3D.h"
 
-struct CoinAnimLeaf {
-    void *value;
-};
-
-struct CoinAnimNode {
-    void *opaque;
-    CoinAnimLeaf *next;
-};
-
-struct CoinAnimDesc {
-    void *opaque;
-    CoinAnimNode *next;
-};
-
-static inline void *CoinAnimLeaf_Value(CoinAnimLeaf *leaf) {
-    if (leaf == 0) return 0;
-    return leaf->value;
-}
-
-static inline void *CoinAnimNode_Value(CoinAnimNode *node) {
-    if (node == 0) return 0;
-    return CoinAnimLeaf_Value(node->next);
-}
-
-static inline void *CoinAnimDesc_Value(CoinAnimDesc *desc) {
-    if (desc == 0) return 0;
-    return CoinAnimNode_Value(desc->next);
-}
-
 /* The scene classes under their real names. clACamera's destructor is
  * inline, so this unit emits a weak copy of its table (the linker keeps
  * clCGameDemoWC/Dtor.cpp's and drops this one), which leaves the names
  * "clACamera", "clCamera" at the end of the pool as in the target. */
-struct clCamera {
-    virtual ~clCamera();
-    virtual unsigned char Ready();
-    virtual void Render();
-    clCamera(const char *path);
-    void *cobj;
-    unsigned char pad8[0x24];
-    CoinAnimDesc *animDesc;
-    unsigned char pad30[0x3054];
-};
-
-/* A clCamera that plays its camera animation. */
-struct clACamera : clCamera {
-    unsigned char animFirst;
-    float animSpeed;
-    float animFrame;
-    clACamera(const char *path) : clCamera(path) {
-        animSpeed = -1.0f;
-        animFrame = 0.0f;
-    }
-    virtual ~clACamera() {}
-    void Start() {
-        if (cobj) {
-            animFirst = 1;
-            animFrame = 0.0f;
-            animSpeed = 1.0f;
-            HSD_CObjAddAnim(cobj, CoinAnimDesc_Value(animDesc));
-            HSD_CObjReqAnim(cobj, animFrame);
-            HSD_CObjAnim(cobj);
-        }
-    }
-};
+#include "game/types/clACamera.h"
 
 struct DefeatDemo {
     void *body;
@@ -905,23 +845,23 @@ static inline void CoinJObj_SetScaleZ(CoinJObj *jobj, float z) {
 }
 
 static inline void CoinScene3D_SetAnimFrame(clACamera *scene, float frame) {
-    if (scene->animFrame < 0.0f || frame < 0.0f) {
+    if (scene->frame < 0.0f || frame < 0.0f) {
         return;
     }
-    scene->animFirst = 1;
-    scene->animFrame = frame;
+    scene->restart = 1;
+    scene->frame = frame;
 }
 
 static inline void CoinScene3D_UpdateAnim(clACamera *scene) {
-    if (scene->animSpeed == -1.0f) {
+    if (scene->speed == -1.0f) {
         return;
     }
-    if (scene->animFirst) {
-        scene->animFirst = 0;
+    if (scene->restart) {
+        scene->restart = 0;
     } else {
-        scene->animFrame += scene->animSpeed;
+        scene->frame += scene->speed;
     }
-    HSD_CObjReqAnim(scene->cobj, scene->animFrame);
+    HSD_CObjReqAnim(scene->cobj, scene->frame);
     HSD_CObjAnim(scene->cobj);
 }
 
@@ -2227,7 +2167,7 @@ DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
     clNormal3D_SetScale(hand, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     clNormal3D_SetScale(effect, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     scene = new clACamera(pool + 0x630);
-    scene->Start();
+    scene->Start(0.0f, 1.0f);
     spinA = ResolveJointByName(body, pool + 0x688);
     spinB = ResolveJointByName(body, pool + 0x6A4);
     spinC = ResolveJointByName(body, pool + 0x6C0);

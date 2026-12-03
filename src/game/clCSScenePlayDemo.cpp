@@ -453,7 +453,7 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     float *matrix = CarObject_GetTransformMatrix(g_carObjects[0]);
     SceneFlow_SetFlag1048(1);
     s->paths = new PathManager(CourseData_GetDefaultPathKey_Safe(), (CarObject *)g_carObjects[0], CarObject_GetRenderObj(g_carObjects[0]), matrix + 12, matrix + 13, matrix + 14);
-    s->scene = (DemoSceneBase *)new Scene163(*GetKartModelNameEntry(GetKartSlotCharId(s->slot), -1));
+    s->scene = (clCamera *)new Scene163(*GetKartModelNameEntry(GetKartSlotCharId(s->slot), -1));
     float nearPlane, farPlane;
     Scene3D_GetCameraPos(s->scene, &nearPlane, &farPlane);
     Scene3D_SetupProjection(s->scene, lbl_806D8910 + nearPlane, farPlane);

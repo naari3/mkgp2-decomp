@@ -7,8 +7,6 @@
 /* The scene classes under their real names; the inline clACamera dtor makes
  * the unit emit (and the linker fold) clACamera's table, leaving its names at
  * the end of the pool as in the target. */
-#define DemoSceneBase clCamera
-#define DemoScene clACamera
 #define DEMO_SCENE_INLINE_DTOR
 #include "game/ChallengeDemoPrivate.h"
 #include "game/types/clCGameDemo.h"
@@ -83,7 +81,7 @@ struct DemoVfx {
 struct clCGameDemoKP : clCGameDemo {
     unsigned char first;
     float time;
-    DemoScene *scene;
+    clACamera *scene;
     int drawHandle;
     DemoNormal *normal;
     DemoNormal *extra;
@@ -251,7 +249,7 @@ clCGameDemoKP::clCGameDemoKP() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    scene = new DemoScene(lbl_806CF4B8, -1.0f, 0.0f);
+    scene = new clACamera(lbl_806CF4B8, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new DemoNormal(lbl_806CF4B8, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
@@ -327,10 +325,10 @@ int clCGameDemoKP::Update() {
     Object_SetField8_AndDirty(normal, time);
     clNormal3D_Exec(normal);
     {
-        DemoScene *s = scene;
+        clACamera *s = scene;
         float t = time;
         if (!(s->frame < 0.0f) && !(t < 0.0f)) {
-            s->active = 1;
+            s->restart = 1;
             s->frame = t;
         }
     }

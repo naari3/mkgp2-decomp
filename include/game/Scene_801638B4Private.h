@@ -41,7 +41,7 @@ struct LoaderDelete162 {
     int pad40;
     float traceTime;
     float fade;
-    DemoSceneBase *scene;
+    clCamera *scene;
 };
 
 extern "C" {

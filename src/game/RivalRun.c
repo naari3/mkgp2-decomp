@@ -42,9 +42,9 @@ struct RRScene {
 
 /* The mini-game classes (RTTI names "clCGameRB", "clCGame", "clJobRunner"). */
 #include "game/types/clJobRunner.h"
-struct CarObject; struct LakituStart; struct RIInputManager; 
-struct RIGoalCamera; struct clShadow; struct HSD_LObj; struct PathManager; struct RIHUD;
-struct RICollChecker; struct RIRival;
+struct CarObject; struct LakituStart; struct InputManager; 
+struct ChallengeGoalCamera; struct clShadow; struct HSD_LObj; struct PathManager; struct RaceHud;
+struct ObjCollChecker; struct RIRival;
 #include "game/types/clCGame.h"
 /* Race a rival kart (MiniGame mode 3). */
 struct clCGameRB : clCGame {
@@ -53,14 +53,14 @@ struct clCGameRB : clCGame {
     virtual ~clCGameRB();
     CarObject *car;           /* 0x08 */
     LakituStart *lakitu;      /* 0x0C */
-    RIInputManager *environment; /* 0x10 */
+    InputManager *environment; /* 0x10 */
     clCamera *scene;            /* 0x14 */
-    RIGoalCamera *goalCamera;   /* 0x18 */
+    ChallengeGoalCamera *goalCamera;   /* 0x18 */
     clShadow *shadow;           /* 0x1C */
     HSD_LObj *lights;           /* 0x20 */
     PathManager *participants; /* 0x24 */
-    RIHUD *hud;                 /* 0x28 */
-    RICollChecker *collision;   /* 0x2C */
+    RaceHud *hud;                 /* 0x28 */
+    ObjCollChecker *collision;   /* 0x2C */
     RIRival *rival;             /* 0x30 */
     unsigned char active;       /* 0x34 */
     unsigned char x35;
@@ -1784,7 +1784,7 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 typedef struct RIVec { float x, y, z; } RIVec;
-struct RIInputManager { char data[0x37C]; RIInputManager(); };
+#include "game/types/InputManager.h"
 #include "game/types/clShadow.h"
 #include "game/types/CarObject.h"
 static inline int RIGetCC() { return (int)g_ccClass; }
@@ -1795,7 +1795,7 @@ struct RIPlayerCar : CarObject {
 };
 struct RIRenderObj { char pad0[0x238]; int x238; };
 #include "game/types/PathManager.h"
-struct RICollChecker { char data[0x18]; RICollChecker(); };
+#include "game/types/ObjCollChecker.h"
 struct RIRivalInfo {
     int holdFrames;    /* 0x00 */
     float speed;       /* 0x04 */
@@ -1832,9 +1832,9 @@ struct RIRivalCar : CarObject {
         : CarObject(6, 0, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 0, lod, 0, 0) {}
 };
 #include "game/types/LakituStart.h"
-struct RIGoalCamera { char data[8]; RIGoalCamera(); };
-struct RIHUD { char data[0x80]; RIHUD(PathManager *path); };
-struct RIWeatherSystem { char data[0x1B4]; RIWeatherSystem(int arg); };
+#include "game/types/ChallengeGoalCamera.h"
+#include "game/types/RaceHud.h"
+#include "game/types/WeatherSystem.h"
 
 
 
@@ -1870,7 +1870,7 @@ clCGameRB::clCGameRB() {
     ItemObjectManager_Init();
     CourseObjectManager_Init();
     SetReverseRoundFlag(0);
-    environment = new RIInputManager;
+    environment = new InputManager;
     CourseData_GetOrCreate(6, 0, 0);
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
@@ -1892,18 +1892,18 @@ clCGameRB::clCGameRB() {
     SetPlayerCarObject(car);
     mtx = CarObject_GetTransformMatrix(car);
     participants = new PathManager(CourseData_GetDefaultPathKey_Safe(), car, CarObject_GetRenderObj(car), &mtx[12], &mtx[13], &mtx[14]);
-    collision = new RICollChecker;
-    *(RICollChecker **)&g_objCollChecker = collision;
+    collision = new ObjCollChecker;
+    *(ObjCollChecker **)&g_objCollChecker = collision;
     rival = new RIRival(participants, 1, course);
     rival->render = CarObject_GetRenderObj(car);
     lakitu = new LakituStart(lbl_8035C22C, 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry((int)g_characterId, -1));
-    goalCamera = new RIGoalCamera;
+    goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);
     camA += 10.0f;
     Scene3D_SetupProjection(scene, camA, camB);
-    hud = new RIHUD(participants);
+    hud = new RaceHud(participants);
     HUD_RegisterOverlay(hud, 6, 0);
     HUD_RegisterOverlay(hud, 0xA, 0);
     HUD_RegisterOverlay(hud, 0xC, 0);
@@ -1922,7 +1922,7 @@ clCGameRB::clCGameRB() {
     PreloadItemResources(0x3E);
     PreloadItemResources(0x6C);
     if (*(void **)&g_weatherSystem == 0) {
-        *(void **)&g_weatherSystem = new RIWeatherSystem(1);
+        *(void **)&g_weatherSystem = new WeatherSystem(1);
     }
     SetResourceLoadingFlag(1);
 }

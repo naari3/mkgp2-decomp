@@ -26,7 +26,7 @@ extern char lbl_806D6FF0[5];
 struct clCGameDemoPC : clCGameDemo {
     unsigned char first;
     float time;
-    DemoScene *scene;
+    clACamera *scene;
     int drawHandle;
     DemoNormal *normal;
     DemoNormal *obj;
@@ -75,7 +75,7 @@ clCGameDemoPC::clCGameDemoPC() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    scene = new DemoScene(ChallengeDemoTornado_data_806CF500, -1.0f, 0.0f);
+    scene = new clACamera(ChallengeDemoTornado_data_806CF500, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new DemoNormal(ChallengeDemoTornado_data_806CF500, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
@@ -130,10 +130,10 @@ int clCGameDemoPC::Update() {
     Object_SetField8_AndDirty(normal, time);
     clNormal3D_Exec(normal);
     {
-        DemoScene *s = scene;
+        clACamera *s = scene;
         float t = time;
         if (!(s->frame < 0.0f) && !(t < 0.0f)) {
-            s->active = 1;
+            s->restart = 1;
             s->frame = t;
         }
     }

@@ -8,7 +8,7 @@ struct HSD_LObj;
 #include "game/types/PathManager.h"
 struct Scene163 { char opaque[0x3084]; Scene163(const char *); };
 #include "game/types/LakituStart.h"
-struct Flag163 { char opaque[0xc]; Flag163(DemoSceneBase *); };
+struct Flag163 { char opaque[0xc]; Flag163(clCamera *); };
 struct Reverse163 { char opaque[0x14]; Reverse163(void *); };
 #include "game/types/FinalLapBanner.h"
 #include "game/types/ObjCollChecker.h"
@@ -80,10 +80,10 @@ float *CarObject_GetTransformMatrix(void *);
 void SceneFlow_SetFlag1048(unsigned char);
 void *CourseData_GetDefaultPathKey_Safe();
 const char **GetKartModelNameEntry(int, int);
-void Scene3D_GetCameraPos(DemoSceneBase *, float *, float *);
-void Scene3D_SetupProjection(DemoSceneBase *, float, float);
+void Scene3D_GetCameraPos(clCamera *, float *, float *);
+void Scene3D_SetupProjection(clCamera *, float, float);
 float RaceScene_GetPerspFovyForCup();
-void CObj_UpdatePerspParam(DemoSceneBase *, float);
+void CObj_UpdatePerspParam(clCamera *, float);
 void LakituStart_SetCountdownHoldFrames(void *, int);
 void ItemSelect_AddSlotItem(void *, int, int);
 void CourseBgm_Load();

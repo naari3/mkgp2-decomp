@@ -87,7 +87,7 @@ static inline void JointSetupMatrix(HSD_JObj *joint)
 static inline void SceneSetFrame(clACamera *scene, float frame)
 {
     if (!(scene->frame < 0.0f) && !(frame < 0.0f)) {
-        scene->active = 1;
+        scene->restart = 1;
         scene->frame = frame;
     }
 }

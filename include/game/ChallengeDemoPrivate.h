@@ -12,7 +12,7 @@ struct DemoMode {
     unsigned char first;
     unsigned char pad[3];
     float frame;
-    DemoScene *camera;
+    clACamera *camera;
     int owner;
     DemoNormal *world, *extra, *effect;
     HSD_JObj *joint;
