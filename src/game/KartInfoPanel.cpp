@@ -1,20 +1,6 @@
 /* Output of SpriteAnim_Sample; only the leading position is read here. */
 #include "game/types/SpriteNodeInfo.h"
-class Sprite {
-public:
-    Sprite(int id, int a, int b);
-    char pad0[4];
-    int layer;
-    char pad8[4];
-    float x;
-    float y;
-    char pad14[0xC];
-    float alpha;
-    char pad24[0xC];
-    void SetLayer(int l) { layer = l; }
-    void SetPos(float px, float py) { x = px; y = py; }
-    void SetAlpha(float a) { alpha = a; }
-};
+#include "game/types/Sprite.h"
 struct SpritePtr {
     Sprite *p;
     SpritePtr(Sprite *s) : p(s) {}

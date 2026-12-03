@@ -60,20 +60,7 @@ struct ResCtrl {
 };
 
 /* 0x30-byte animated sprite (dtor Sprite_Destroy). */
-struct Sprite {
-    int x0;
-    int layer;
-    int x8;
-    float x;
-    float y;
-    float sx;
-    float sy;
-    char pad1C[4];
-    float alpha;
-    char pad24[0x30 - 0x24];
-    Sprite(int res, int a, int b);
-    ~Sprite();
-};
+#include "game/types/Sprite.h"
 
 /* 0x230-byte text sprite (ctor TexMgr_Init). */
 #if defined(__MWERKS__) || __cplusplus < 201103L
@@ -374,10 +361,10 @@ struct clMenuNode {
                     sprite->alpha = tracks[0].value;
                 }
                 if (tracks[1].active == 1) {
-                    sprite->sx = tracks[1].value;
+                    sprite->scaleX = tracks[1].value;
                 }
                 if (tracks[2].active == 1) {
-                    sprite->sy = tracks[2].value;
+                    sprite->scaleY = tracks[2].value;
                 }
                 if (tracks[3].active == 1) {
                     sprite->x = tracks[3].value;
@@ -2603,8 +2590,8 @@ NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new Sprite
         SpriteAnim_SetFlag(s, 1);
         s->x = lbl_806D9A84;
         s->y = lbl_806D9A40;
-        s->sx = lbl_806D9A88;
-        s->sy = lbl_806D9A88;
+        s->scaleX = lbl_806D9A88;
+        s->scaleY = lbl_806D9A88;
         o = new FadeObj(s, 30);
         o->tracks[0].Set(lbl_806D9A74, lbl_806D9A34, lbl_806D9A8C);
         nodes.push_back(o);

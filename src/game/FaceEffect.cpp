@@ -77,26 +77,7 @@ struct KartRender {
 
 extern "C" int fn_8023D1B4(KartRender *kart);
 
-struct Sprite {
-    int id;
-    int prio;
-    int i8;
-    float x, y;
-    float sx, sy;
-    float f1C;
-    float alpha;
-    char pad24[0xC];
-    Sprite(int id, int flag, float x, float y, float sx, float sy, float t, float a);
-    void SetPos(float px, float py) {
-        x = px;
-        y = py;
-    }
-    void SetScale(float px, float py) {
-        sx = px;
-        sy = py;
-    }
-    ~Sprite();
-};
+#include "game/types/Sprite.h"
 
 extern "C" {
 unsigned char SpriteAnim_IsPlaying(Sprite *s);
@@ -517,8 +498,8 @@ clFaceEffect::clFaceEffect(KartRender *k, int p) {
     Object_SetJObjScaleXYZ(model, 0.05f, 0.05f, 0.05f);
     sprL = new Sprite(100, 0, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     sprR = new Sprite(100, 0, 0.0f, 0.0f, -1.0f, 1.0f, 0.0f, 1.0f);
-    sprL->prio = prio;
-    sprR->prio = prio;
+    sprL->layer = prio;
+    sprR->layer = prio;
 }
 
 clFaceEffect::~clFaceEffect() {
