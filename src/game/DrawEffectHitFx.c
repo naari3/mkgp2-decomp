@@ -1,14 +1,8 @@
 #include "game/DrawEffectAccess.h"
 
-const char lbl_8032A778[] = "muteki_muteki_b_joint";
-
-const char lbl_8032A790[] = "muteki_muteki_p_joint";
-
-const char lbl_8032A7A8[] = "muteki_muteki_y_joint";
+#pragma readonly_strings on
 
 typedef struct { const char *joints[3]; } StarJoints;
-
-const StarJoints Effect_StarBurst_Update_rodata_8032A7C0 = { { lbl_8032A778, lbl_8032A790, lbl_8032A7A8 } };
 
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 
@@ -278,7 +272,7 @@ void Effect_StarBurst_Update(DrawEffect *effect) {
         if (!effect->flags[0]) VfxSlot_BindResourceEx(&effect->slot, 0x7f, 0);
         else VfxSlot_BindResourceEx(&effect->slot, 3, 0);
         if ((unsigned char)effect->slot.resource == 3) {
-            StarJoints joints = Effect_StarBurst_Update_rodata_8032A7C0;
+            StarJoints joints = { { "muteki_muteki_b_joint", "muteki_muteki_p_joint", "muteki_muteki_y_joint" } };
             VfxSlot_ResolveJoint(&effect->slot, joints.joints[Rand_RangeIntMax(15) % 3]);
         }
         effect->slot.visible = 0;

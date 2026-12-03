@@ -70,9 +70,9 @@ extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
 extern int RankLog_data_806CF204;
 extern float RankLog_data_806CF208;
-extern int RankLog_bss_806D1404;
-extern int RankLog_bss_806D1408;
-extern int RankLog_bss_806D140C;
+extern int g_titleRoundCup;
+extern int g_titleRoundLong;
+extern int g_titleRoundReverse;
 extern int g_consecutiveWins;
 extern int g_scoreThreshold;
 extern int g_playCount;
@@ -761,9 +761,9 @@ void RankLog_InitStartRace(void *self)
     g_defeatCount = 0;
     RankLog_data_806CF204 = -1;
     RankLog_data_806CF208 = lbl_806D4DD4;
-    RankLog_bss_806D1404 = 0;
-    RankLog_bss_806D1408 = 0;
-    RankLog_bss_806D140C = 0;
+    g_titleRoundCup = 0;
+    g_titleRoundLong = 0;
+    g_titleRoundReverse = 0;
     g_itemboxHitPending = 0;
     RankLog_bss_806D1424 = 0;
     g_itemboxesHitMask = 0;
@@ -872,9 +872,9 @@ void TitleStats_CaptureRoundContext(void *self, int v, float f)
 {
     RankLog_data_806CF204 = v;
     RankLog_data_806CF208 = f;
-    RankLog_bss_806D1404 = g_cupId - 1;
-    RankLog_bss_806D1408 = g_longRoundFlag;
-    RankLog_bss_806D140C = g_reverseRoundFlag;
+    g_titleRoundCup = g_cupId - 1;
+    g_titleRoundLong = g_longRoundFlag;
+    g_titleRoundReverse = g_reverseRoundFlag;
 }
 
 void PlayerData_RefreshDerivedStats(void)

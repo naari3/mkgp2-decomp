@@ -7,7 +7,8 @@ Every lbl_XXXXXXXX whose address lies in LO..HI (the TU's part of the
 .sdata2 literal pool, see float_pool_bounds.py) and that the file declares
 as a float or double is replaced by the literal with the same bits, and
 the declaration is removed.  Then give the unit `.sdata2 start:LO end:HI`
-in splits.txt (autodata.py drop / gen for the unit that held it) and
+in splits.txt, cut the definitions out of the autodata unit that held
+them by hand (drop / gen would lose hand-given types) and
 compare: literal and named constant do not always schedule the same.
 """
 import os
