@@ -176,6 +176,13 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
   loads, target before); `*(phases + i)` the same; the global indexed
   directly, a byte cursor, a do-while and a peeled first store are 10-160
   lines off.
+- REMOVED (c041f1154): clMrrDisp2_UpdateFaces `x + 46`. The natural cause
+  was statement order: computing `scale` first and then `float x = 261.0f *
+  ratio; x += 46.0f;` keeps the fmuls and fadds apart (with x computed before
+  the scale call, fp_contract fuses them). Worth trying on other float marks:
+  move independent computations around before reaching for named temps.
+- clGetCoinLine::Layout: computing `s` before or after `v`, and `a` after `s`,
+  are 24-65 lines off.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
