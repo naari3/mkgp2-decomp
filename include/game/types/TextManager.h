@@ -7,17 +7,21 @@
  * TexMgr_SetPosZ, TexMgr_SetScale, TexMgr_SetAngle, TexMgr_SetAlign,
  * fn_801F8FF0 = mode, TexMgr_SetTexture / TexMgr_SetTextureW = glyphs).
  *
- * Constructor: TexMgr_Init (0x801F93F8). fn_80149214 only calls it and
- * returns this: the weak copy of an inline constructor of a TextManager
- * subclass (NamCamText, BdText), emitted where new[] needs its address. Many
- * units still map __ct__11TextManagerFv to it in
- * tools/extab_user_renames.json, and some still spell the class TexMgr /
- * TextSprite / ...Text.
+ * The constructor is inline: TexMgr_Init (0x801F93F8, a plain function: it
+ * does not return this) fills the fields. Where a unit needs it out of line
+ * (new[], arrays) the weak copy is fn_80149214 (kept from
+ * clCSResultChallenge), which tools/extab_user_renames.json maps
+ * __ct__11TextManagerFv to. Units whose copy the linker must not see
+ * (they were built against an out-of-line declaration) define
+ * TEXTMANAGER_EXTERN_CTOR. Some units still spell the class TexMgr /
+ * TextSprite / ...Text, with a constructor mapped to TexMgr_Init.
  *
  * The empty destructor is inline; units that use it emit a weak copy
  * (dtor_800869D0). A unit that did not emit one defines
  * TEXTMANAGER_EXTERN_DTOR to see an out-of-line declaration instead.
  */
+extern "C" void TexMgr_Init(void *self);
+
 struct TextManager {
     float x, y;                 /* 0x000 TexMgr_SetPos */
     float cursorX;              /* 0x008 line start offset */
@@ -30,7 +34,11 @@ struct TextManager {
     float z;                    /* 0x224 TexMgr_SetPosZ, used when mode == 1 */
     int mode;                   /* 0x228 0 or 1 */
     float advance;              /* 0x22C extra advance per glyph */
+#ifdef TEXTMANAGER_EXTERN_CTOR
     TextManager();
+#else
+    TextManager() { TexMgr_Init(this); }
+#endif
 #ifdef TEXTMANAGER_EXTERN_DTOR
     ~TextManager();
 #else

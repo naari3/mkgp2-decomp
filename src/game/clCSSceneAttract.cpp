@@ -1,3 +1,5 @@
+/* TextManager's out-of-line constructor (fn_80149214) is not emitted here. */
+#define TEXTMANAGER_EXTERN_CTOR
 /*
  * 0x8014D540..0x80157940: clCSSceneAttract, the attract (demo loop) scene,
  * and the pages it steps through: clCSPartsTitle, Ranking, Namco, Nintendo,

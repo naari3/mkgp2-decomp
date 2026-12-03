@@ -1,3 +1,5 @@
+/* TextManager's out-of-line constructor (fn_80149214) is not emitted here. */
+#define TEXTMANAGER_EXTERN_CTOR
 #include "game/types/clMnCardT01.h"
 #include "game/types/PlayerData.h"
 extern "C" void TweenI_Set(void *, int, int, int);
