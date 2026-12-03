@@ -6378,25 +6378,10 @@ game/miyazakiconsole/DbgMenu_Push.cpp:
 	extabindex  start:0x80026B10 end:0x80026B1C
 	.text       start:0x801816AC end:0x80181790
 
-game/debugdraw/DebugDraw_ScreenFill.c:
-	extab       start:0x80011B08 end:0x80011B10
-	extabindex  start:0x80026B1C end:0x80026B28
-	.text       start:0x80181790 end:0x80181998
-
-game/debugdraw/DebugDraw_Quad.c:
-	extab       start:0x80011B10 end:0x80011B18
-	extabindex  start:0x80026B28 end:0x80026B34
-	.text       start:0x80181998 end:0x80181B7C
-
-game/debugdraw/DebugDraw_Line.c:
-	extab       start:0x80011B18 end:0x80011B20
-	extabindex  start:0x80026B34 end:0x80026B40
-	.text       start:0x80181B7C end:0x80181D28
-
-game/debugdraw/DebugDraw_Point.c:
-	extab       start:0x80011B20 end:0x80011B28
-	extabindex  start:0x80026B40 end:0x80026B4C
-	.text       start:0x80181D28 end:0x80181EA4
+game/debugdraw/DebugDraw.c:
+	extab       start:0x80011B08 end:0x80011B28
+	extabindex  start:0x80026B1C end:0x80026B4C
+	.text       start:0x80181790 end:0x80181EA4
 
 game/curveutil/Curve_QuadBezier.c:
 	.text       start:0x80181EA4 end:0x80181F18
@@ -6459,65 +6444,25 @@ game/mobjclass/JObjTree_TranslateTObjs.cpp:
 	extabindex  start:0x80026C00 end:0x80026C18
 	.text       start:0x80182B50 end:0x80182ED0
 
-game/dlistutil/DList_SetSequentialIndices.c:
-	extab       start:0x80011BB0 end:0x80011BB8
-	extabindex  start:0x80026C18 end:0x80026C24
-	.text       start:0x80182ED0 end:0x801831F8
+game/dlistutil/DList_Indices.c:
+	extab       start:0x80011BB0 end:0x80011BD8
+	extabindex  start:0x80026C18 end:0x80026C54
+	.text       start:0x80182ED0 end:0x80183CC4
 
-game/dlistutil/DList_SetIndices.c:
-	extab       start:0x80011BB8 end:0x80011BC0
-	extabindex  start:0x80026C24 end:0x80026C30
-	.text       start:0x801831F8 end:0x80183538
+game/dlistutil/DList_Bounds.c:
+	extab       start:0x80011BD8 end:0x80011BF0
+	extabindex  start:0x80026C54 end:0x80026C78
+	.text       start:0x80183CC4 end:0x80184928
 
-game/dlistutil/DList_GetIndices.c:
-	extab       start:0x80011BC0 end:0x80011BC8
-	extabindex  start:0x80026C30 end:0x80026C3C
-	.text       start:0x80183538 end:0x8018387C
+game/dlistutil/DList_WorldQuads.c:
+	extab       start:0x80011BF0 end:0x80011C00
+	extabindex  start:0x80026C78 end:0x80026C90
+	.text       start:0x80184928 end:0x80185630
 
-game/dlistutil/DList_CountVertices.c:
-	extab       start:0x80011BC8 end:0x80011BD0
-	extabindex  start:0x80026C3C end:0x80026C48
-	.text       start:0x8018387C end:0x80183A5C
-
-game/dlistutil/DList_CountFaces.c:
-	extab       start:0x80011BD0 end:0x80011BD8
-	extabindex  start:0x80026C48 end:0x80026C54
-	.text       start:0x80183A5C end:0x80183CC4
-
-game/dlistutil/DObj_GetBoundingSphere.c:
-	extab       start:0x80011BD8 end:0x80011BE0
-	extabindex  start:0x80026C54 end:0x80026C60
-	.text       start:0x80183CC4 end:0x80184374
-
-game/dlistutil/DObj_ExtendBounds.c:
-	extab       start:0x80011BE0 end:0x80011BE8
-	extabindex  start:0x80026C60 end:0x80026C6C
-	.text       start:0x80184374 end:0x801847DC
-
-game/dlistutil/JObjTree_GetBounds.c:
-	extab       start:0x80011BE8 end:0x80011BF0
-	extabindex  start:0x80026C6C end:0x80026C78
-	.text       start:0x801847DC end:0x80184928
-
-game/dlistutil/fn_80184928.c:
-	extab       start:0x80011BF0 end:0x80011BF8
-	extabindex  start:0x80026C78 end:0x80026C84
-	.text       start:0x80184928 end:0x80184F24
-
-game/dlistutil/DList_GetWorldQuads.c:
-	extab       start:0x80011BF8 end:0x80011C00
-	extabindex  start:0x80026C84 end:0x80026C90
-	.text       start:0x80184F24 end:0x80185630
-
-game/dlistutil/DList_GetWorldFaces.c:
-	extab       start:0x80011C00 end:0x80011C08
-	extabindex  start:0x80026C90 end:0x80026C9C
-	.text       start:0x80185630 end:0x80185FE8
-
-game/dlistutil/DList_GetWorldQuad.c:
-	extab       start:0x80011C08 end:0x80011C10
-	extabindex  start:0x80026C9C end:0x80026CA8
-	.text       start:0x80185FE8 end:0x801866DC
+game/dlistutil/DList_WorldFaces.c:
+	extab       start:0x80011C00 end:0x80011C10
+	extabindex  start:0x80026C90 end:0x80026CA8
+	.text       start:0x80185630 end:0x801866DC
 
 game/dlistutil/DList_SetupVtxLayout.c:
 	extab       start:0x80011C10 end:0x80011C18

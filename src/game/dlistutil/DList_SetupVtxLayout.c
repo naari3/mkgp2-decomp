@@ -1,3 +1,5 @@
+#pragma push
+#pragma use_lmw_stmw on
 typedef struct VtxDesc {
     int attr;
     int type;
@@ -65,3 +67,4 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
         }
     }
 }
+#pragma pop
