@@ -197,7 +197,7 @@ static inline InputState *input_state(void)
 
 
 #include "game/types/LNode.h"
-struct LList { int size; LNode head; };
+#include "game/types/LList.h"
 struct LPos { LNode *n; LPos(LNode *p) : n(p) {} LPos(const LPos &p) : n(p.n) {} };
 struct LBuf {
     int pad0;
@@ -227,13 +227,13 @@ static inline LPos LInsert(LList *l, LNode *at, LValueNode *node)
     node->link.prev = at->prev;
     at->prev = &node->link;
     node->link.next = at;
-    ++l->size;
+    ++l->count;
     return LPos(&node->link);
 }
 
 extern "C" LPos LList_Insert(LList *l, const LPos &pos, const LValue &value)
 {
-    LGuard guard(&l->head.prev, (LValueNode *)((void *(*)(unsigned long))Alloc)(sizeof(LValueNode)));
+    LGuard guard(&l->end.prev, (LValueNode *)((void *(*)(unsigned long))Alloc)(sizeof(LValueNode)));
     new (&guard.node->value) LValue(value);
     return LInsert(l, pos.n, guard.Release());
 }
