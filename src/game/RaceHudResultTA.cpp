@@ -52,16 +52,8 @@ struct CountText {
 
 #include "game/types/clCSPartsMsgWindow.h"
 struct clCSPartsAppearGhost;
-class StrDigit : public clCSParts {
-public:
-    StrDigit(char *res);
-};
-
-class StrGauge : public clCSParts {
-public:
-    char pad1C[0xC];
-    StrGauge();
-};
+#include "game/types/clCSPartsResultTimeNum.h"
+#include "game/types/clCSPartsResultStage.h"
 
 #include "game/types/SpritePairOwner.h"
 
@@ -182,13 +174,13 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
         name[i] = 0;
     }
     for (i = 0; i < 9; i++) {
-        char *res = Time_GetClockDigit(8 - i, time) + 0x998;
-        digits[i] = new StrDigit(res);
+        int res = Time_GetClockDigit(8 - i, time) + 0x998;
+        digits[i] = new clCSPartsResultTimeNum(res);
         digits[i]->SetLayer(ly);
         digits[i]->Start();
     }
     text = new CountText(ly, 0);
-    gauge = new StrGauge;
+    gauge = new clCSPartsResultStage;
     f64 = 0;
     gauge->SetLayer(ly);
     box = new SpritePairOwner(0x74, -1, 0x1872, -1, 4);
