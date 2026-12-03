@@ -35,8 +35,8 @@ void NetJoinPopup::Update() {
         }
         break;
     case 1:
-        ok = popup->Mode() == 0;
-        if (popup->Mode() != 2) {
+        ok = popup->Choice() == 0;
+        if (popup->Choice() != 2) {
             state = 2;
             timer = 0;
         }

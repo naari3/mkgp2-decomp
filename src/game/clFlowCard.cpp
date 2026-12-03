@@ -73,40 +73,9 @@ template <> Own<MsgWindow>::~Own() throw();
 struct ChoicePanel;
 template <> OwnX<ChoicePanel>::~OwnX() throw();
 
-/* 0x8C-byte two-button yes/no panel (ctor ChoicePanel_ctor, dtor ChoicePanel_dtor). */
-struct ChoicePanel {
-    int x0;
-    std::vector<Sprite *> buttons;
-    int state;
-    int x14;
-    int result;
-    float ax, ay, bx, by;
-    char pad2C[0x50 - 0x2C];
-    std::vector<TextManager *> labels;
-    int x5C;
-    Sprite *cursor;
-    int x64;
-    int x68;
-    float labelOfs[4][2];
-    ChoicePanel(int a, int b, int c);
-    ~ChoicePanel();
-    int Choice() {
-        if (state < 2) {
-            return 2;
-        }
-        return result;
-    }
-    bool IsOpen() { return state == 1 ? true : false; }
-    void SetCursor(float x, float y) {
-        cursor->x = x;
-        cursor->y = y;
-    }
-    void SetButton(int i, float x, float y) {
-        Sprite *s = buttons.at(i);
-        s->x = x;
-        s->y = y;
-    }
-};
+#define CHOICEPANEL_SPRITE_LIST std::vector<Sprite *>
+#define CHOICEPANEL_TEXT_LIST std::vector<TextManager *>
+#include "game/types/ChoicePanel.h"
 
 /* 0x68-byte message window (ctor fn_801DA06C, dtor FlowPanel_Destroy). */
 struct MsgWindow {
@@ -3127,6 +3096,14 @@ void nsMenuUtil::clStringNode::Draw() {
     TextRenderer_Draw(TextRenderer_GetInstance(), &text, layer);
 }
 
+/* Defined here, at its first use, so that vector::at is instantiated in
+ * the original order. */
+static inline void SetButtonPos(ChoicePanel *p, int i, float x, float y) {
+    Sprite *s = p->sprites.at(i);
+    s->x = x;
+    s->y = y;
+}
+
 CardEntry::CardEntry(unsigned char items)
     : state(0), timeLeft(lbl_806D9AB8), msg(new MsgWindow()), panel(new ChoicePanel(0, 0, 10)),
       credit(new CreditView(3)) {
@@ -3139,13 +3116,13 @@ CardEntry::CardEntry(unsigned char items)
     p->by = lbl_806D9AD4;
     float by, ay, bx;
     ay = p->ay;
-    p->SetButton(0, p->ax, ay);
+    SetButtonPos(p, 0, p->ax, ay);
     by = p->by; bx = p->bx;
-    p->SetButton(1, bx, by);
-    TexMgr_SetPos(p->labels.at(0), p->ax + p->labelOfs[0][0], p->ay + p->labelOfs[0][1]);
-    TexMgr_SetPos(p->labels.at(1), p->ax + p->labelOfs[1][0], p->ay + p->labelOfs[1][1]);
-    TexMgr_SetPos(p->labels.at(2), p->bx + p->labelOfs[2][0], p->by + p->labelOfs[2][1]);
-    TexMgr_SetPos(p->labels.at(3), p->bx + p->labelOfs[3][0], p->by + p->labelOfs[3][1]);
+    SetButtonPos(p, 1, bx, by);
+    TexMgr_SetPos(p->labels.at(0), p->ax + p->offs[0][0], p->ay + p->offs[0][1]);
+    TexMgr_SetPos(p->labels.at(1), p->ax + p->offs[1][0], p->ay + p->offs[1][1]);
+    TexMgr_SetPos(p->labels.at(2), p->bx + p->offs[2][0], p->by + p->offs[2][1]);
+    TexMgr_SetPos(p->labels.at(3), p->bx + p->offs[3][0], p->by + p->offs[3][1]);
     float cx = p->ax + 0.5f * (p->bx - p->ax);
     float cy = p->ay + 0.5f * (p->by - p->ay);
     Sprite *c = p->cursor;

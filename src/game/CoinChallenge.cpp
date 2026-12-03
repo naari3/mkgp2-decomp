@@ -151,7 +151,7 @@ void NokoNokoChallenge_SaveResult(void *, int, unsigned int);
 int Object_SetByte10_Return1(void *, int);
 unsigned char HudManager_ResultOverlayDone(void *);
 int NokoNokoChallenge_TransitionToResult(void *);
-void fn_8016B32C(void *);
+void WeatherSystem_Update(void *);
 
 /* destructor */
 void *SetActiveCamera(int a, void *cam);
@@ -476,7 +476,7 @@ int clCGameYI::Update() {
             ++resultFrames;
         }
     }
-    if (g_weatherSystem) fn_8016B32C(g_weatherSystem);
+    if (g_weatherSystem) WeatherSystem_Update(g_weatherSystem);
     return -2;
 }
 

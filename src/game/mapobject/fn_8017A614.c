@@ -6,7 +6,7 @@ typedef struct List {
 
 extern void MemoryManager_TimedFree(void *p);
 
-List *fn_8017A614(List *self, short flag) {
+List *DistanceSwitchList_Destroy(List *self, short flag) {
     if (self) {
         Node *p = self->head;
         while (p) {

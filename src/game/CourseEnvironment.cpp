@@ -278,7 +278,7 @@ extern const float lbl_806D2680, lbl_806D2694, lbl_806D269C, lbl_806D26A8;
 extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
 extern int lbl_806CF128;
 void Caster_Cull(void *);
-void fn_8017A52C(void *);
+void DistanceSwitchList_Update(void *);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 void Object_RenderJObjEx(void *, HSD_JObj *, int);
@@ -295,7 +295,7 @@ void PSMTXCopy(void *, void *);
 void CObj_LoadProjMatrix(void *, void *);
 void Object_DriveAnimMatrix(void *);
 void clNormal3D_Exec(void *);
-void fn_80173FA4(void *);
+void ZoneVisibility_Update(void *);
 void fn_8017AC54(void *);
 unsigned char fn_8023FF90(void *, int);
 void JObj_Show(void *, HSD_JObj *, int);
@@ -304,7 +304,7 @@ void Occluder_FreeAll();
 void __dt__6CasterFv(void *, int);
 void __dt__14ZoneVisibilityFv(void *, int);
 void fn_8017ACF4(void *, int);
-void fn_8017A614(void *, int);
+void DistanceSwitchList_Destroy(void *, int);
 void fn_802406A4(void *, int);
 void Object_DtorWithGXSync(void *, int);
 void HeapBuffer_Destroy(void *, int);
@@ -377,7 +377,7 @@ void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
     for (i = 0; i < 8; ++i) {
         if (self->renderers[i]) Caster_Cull(self->renderers[i]);
     }
-    if (self->objectManager) fn_8017A52C(self->objectManager);
+    if (self->objectManager) DistanceSwitchList_Update(self->objectManager);
     if (self->joint48) HSD_JObjSetFlags(self->joint48, 0x10);
     if (self->models[0]) {
         if (self->joint28 && self->joint2C) {
@@ -449,7 +449,7 @@ void CourseEnvironment_UpdateAndCullZones(CourseEnvironmentView *self) {
             if (self->objects[j].model) clNormal3D_Exec(self->objects[j].model);
         }
     }
-    if (self->animationManager) fn_80173FA4(self->animationManager);
+    if (self->animationManager) ZoneVisibility_Update(self->animationManager);
     if (self->effects) fn_8017AC54(self->effects);
     if (self->subsystem) self->subsystem->Update();
     if (self->zones) {
@@ -756,7 +756,7 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
         ProcessSystemTick(0);
         if (self->subsystem) { if (self->subsystem) self->subsystem->Destroy(1); }
         self->subsystem = 0;
-        if (self->objectManager) fn_8017A614(self->objectManager, 1);
+        if (self->objectManager) DistanceSwitchList_Destroy(self->objectManager, 1);
         self->objectManager = 0;
         ProcessSystemTick(0);
         if (self->zoneManager) fn_802406A4(self->zoneManager, 1);

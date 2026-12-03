@@ -865,7 +865,7 @@ int TaMode::FrameUpdate()
     }
     HUD_FrameUpdate(self->hud);
     clItemBoxManager_Update(ItemBoxMgr());
-    if (tafu::g_weatherSystem) fn_8016B32C(tafu::g_weatherSystem);
+    if (tafu::g_weatherSystem) WeatherSystem_Update(tafu::g_weatherSystem);
     if (!g_ezTopUseMenuSystem && pad->Pressed(0x400) == 1) return 2;
     return -2;
 }

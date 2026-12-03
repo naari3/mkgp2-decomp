@@ -289,7 +289,7 @@ extern void VfxSlotMgr_Update(Vec *, Vec *);
 static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&a, &b); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-void fn_8016B32C(void *w);
+void WeatherSystem_Update(void *w);
 unsigned char HudManager_ResultOverlayDone(void *hud);
 void HudManager_ShowChallengeResult(void *hud, int success, int text, int time);
 void fn_80253EBC(void *hud, float v);
@@ -452,7 +452,7 @@ int clCGamePC::Update()
         self->resultTimer++;
     }
     if (g_weatherSystem) {
-        fn_8016B32C((void *)g_weatherSystem);
+        WeatherSystem_Update((void *)g_weatherSystem);
     }
     return -2;
 }

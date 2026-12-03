@@ -68,7 +68,7 @@ char *lbl_806CF4B8 = "challenge_demo_KP.dat";
 char *lbl_806CF4BC = "KP_callenge_player_set_joint";
 extern "C" {
 float lbl_806CF4C0 = 1.0f;
-extern void fn_8016EACC(void *);
+extern void ScreenParticleLayer_Draw(void *);
 extern void MObjDefaultClass_Restore();
 extern void MObjDefaultClass_Override();
 }
@@ -117,7 +117,7 @@ float Saturate_Double(float v, float lo, float hi);
 void SoundMgr_Play(int id);
 void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char alpha);
 void JObjTree_TranslateTObjs(HSD_JObj *jobj, float u, float v);
-void fn_8016EC80(DemoVfx *vfx);
+void ScreenParticleLayer_Update(DemoVfx *vfx);
 }
 
 /* HSD_JObj transform block (jobj.h). */
@@ -437,7 +437,7 @@ int clCGameDemoKP::Update() {
     CObj_ApplyScissor(scene, &target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    fn_8016EC80(vfx);
+    ScreenParticleLayer_Update(vfx);
     if (InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x400)) {
         return 0xF;
     }
@@ -457,7 +457,7 @@ void clCGameDemoKP::Draw()
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
         Object_RenderJObjTree(effect, 7);
-        fn_8016EACC(vfx);
+        ScreenParticleLayer_Draw(vfx);
         clDrawMan_EndFrame_NoOp(GetDrawMan());
         clDrawMan_Buckets_Dispatch(GetDrawMan());
         unsigned char alpha = 0;

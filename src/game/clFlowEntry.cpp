@@ -11,11 +11,7 @@ public:
     virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
     virtual void *IsPressed(int);
 };
-struct EntryCard {
-    char pad0[0x10]; int stage; char pad14[0x25]; unsigned char flag39; char pad3A[0x52];
-    EntryCard(int, int, int);
-    bool Done() { return stage == 6; }
-};
+#include "game/types/ChoicePanel.h"
 #include "game/types/clFlowProcess.h"
 #include "game/singleton.h"
 struct SpriteObj {
@@ -32,7 +28,7 @@ public:
     unsigned char done, cardMode, cardDone, clean;
     int peers; float timeLeft; int next;
     void *sprite, *fade;
-    EntryCard *card;
+    ChoicePanel *card;
 };
 extern "C" {
 extern int lbl_8049A858[];
@@ -43,9 +39,9 @@ void RumbleUpdate(); void card_cleaning_state_machine(); int CountPeersWithRole(
 float PcbSyncTable_GetMyValue(); void FlowTimer_Set(float);
 void Sprite_SetAnimTime(void *, float); void Sprite_AdvanceAnim(void *, float);
 void *GetInputManager(); EntryPad *InputMgr_GetPlayer(void *, int);
-void ChoicePanel_dtor(EntryCard *, int); void ChoicePanel_Choose(EntryCard *, int, int);
-void ChoicePanel_Close(EntryCard *); void SetRumbleMode(int, int, int);
-void ChoicePanel_Update(EntryCard *, int, int); int clFlowEntry_Poll(clFlowEntry *);
+void ChoicePanel_dtor(ChoicePanel *, int); void ChoicePanel_Choose(ChoicePanel *, int, int);
+void ChoicePanel_Close(ChoicePanel *); void SetRumbleMode(int, int, int);
+void ChoicePanel_Update(ChoicePanel *, int, int); int clFlowEntry_Poll(clFlowEntry *);
 void SetSyncTarget(int); unsigned char PCBComm_ConfirmHostLobby(); void SetTimerModeEnabled(int);
 extern InputState *g_pInputState;
 #include "game/types/BackupData.h"
@@ -131,7 +127,7 @@ int clFlowEntry::Update() {
             int dir = 0;
             int held = 0;
             if (this->cardDone) {
-                int finished = (unsigned char)this->card->Done();
+                int finished = this->card->Closed();
                 if (finished) {
                     ChoicePanel_dtor(this->card, 1);
                     this->card = 0;
@@ -154,15 +150,15 @@ int clFlowEntry::Update() {
             if (pad->IsPressed(0x400)) {
                 SetRumbleMode(1, 1, 1);
                 this->cardMode = 1;
-                this->card = new EntryCard(1, 0, 9);
-                this->card->flag39 = 1;
+                this->card = new ChoicePanel(1, 0, 9);
+                this->card->showFrame = 1;
                 this->cardDone = 0;
             }
         }
         if (!this->done && this->next == -1) clFlowEntry_Poll(this);
     } else {
         if (this->card) {
-            if (this->card->stage == 6) return this->next;
+            if (this->card->state == 6) return this->next;
             else ChoicePanel_Update(this->card, 0, 0);
         } else return this->next;
     }

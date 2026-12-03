@@ -148,28 +148,7 @@ struct ItemMsgWnd {
     ~ItemMsgWnd();
 };
 
-struct ChoicePanel {
-    int pad00;
-    char list04[0xC];
-    int state;
-    int pad14;
-    int mode;
-    float rect[4];
-    char pad2C[0x24];
-    char list50[0x10];
-    Sprite *center;
-    char pad64[8];
-    float offs[8];
-    ChoicePanel(int a, int b, int c);
-    void SetRect(float x0, float y0, float x1, float y1);
-    unsigned char IsOpen() { return state == 1; }
-    int Choice() {
-        if (state < 2) {
-            return 2;
-        }
-        return mode;
-    }
-};
+#include "game/types/ChoicePanel.h"
 
 struct DetailHolder {
     ChoicePanel *p;
@@ -417,17 +396,17 @@ static inline void SetXY(Sprite *s, float x, float y) {
 }
 
 inline void ChoicePanel::SetRect(float x0, float y0, float x1, float y1) {
-    rect[0] = x0;
-    rect[1] = y0;
-    rect[2] = x1;
-    rect[3] = y1;
-    SetXY((Sprite *)*PtrVec_At(list04, 0), rect[0], rect[1]);
-    SetXY((Sprite *)*PtrVec_At(list04, 1), rect[2], rect[3]);
-    TexMgr_SetPos(*PtrVec_At(list50, 0), rect[0] + offs[0], rect[1] + offs[1]);
-    TexMgr_SetPos(*PtrVec_At(list50, 1), rect[0] + offs[2], rect[1] + offs[3]);
-    TexMgr_SetPos(*PtrVec_At(list50, 2), rect[2] + offs[4], rect[3] + offs[5]);
-    TexMgr_SetPos(*PtrVec_At(list50, 3), rect[2] + offs[6], rect[3] + offs[7]);
-    SetXY(center, 0.5f * (rect[2] - rect[0]) + rect[0], 0.5f * (rect[3] - rect[1]) + rect[1]);
+    ax = x0;
+    ay = y0;
+    bx = x1;
+    by = y1;
+    SetXY((Sprite *)*PtrVec_At(&sprites, 0), ax, ay);
+    SetXY((Sprite *)*PtrVec_At(&sprites, 1), bx, by);
+    TexMgr_SetPos(*PtrVec_At(&labels, 0), ax + offs[0][0], ay + offs[0][1]);
+    TexMgr_SetPos(*PtrVec_At(&labels, 1), ax + offs[1][0], ay + offs[1][1]);
+    TexMgr_SetPos(*PtrVec_At(&labels, 2), bx + offs[2][0], by + offs[2][1]);
+    TexMgr_SetPos(*PtrVec_At(&labels, 3), bx + offs[3][0], by + offs[3][1]);
+    SetXY(cursor, 0.5f * (bx - ax) + ax, 0.5f * (by - ay) + ay);
 }
 
 inline NameEntry::~NameEntry() {

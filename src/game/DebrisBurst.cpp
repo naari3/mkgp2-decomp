@@ -216,7 +216,7 @@ int DebrisBurst_AllActive(DebrisBurst *self) {
     return 1;
 }
 
-DebrisBurst *fn_8016DFAC(DebrisBurst *self, short flag) {
+DebrisBurst *DebrisBurst_Destroy(DebrisBurst *self, short flag) {
     unsigned int g;
 
     if (self) {

@@ -16,7 +16,7 @@ struct CoinWindow {
 
 #include "game/types/CoinPrompt.h"
 
-struct CardChoicePanel;
+struct ChoicePanel;
 
 extern "C" {
 extern InputState *g_pInputState;
@@ -38,7 +38,7 @@ int isJapanese(void);
 void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
 void TexMgr_SetPos(TextManager *tm, float x, float y);
 void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
-void ChoicePanel_dtor(CardChoicePanel *p, int flag);
+void ChoicePanel_dtor(ChoicePanel *p, int flag);
 void CoinCounter_dtor(CoinCounter *p, int flag);
 void CreditHud_SetActiveSlot(int mode);
 
@@ -61,22 +61,13 @@ struct CoinWindowHolder {
 
 #include "game/types/CoinPromptHolder.h"
 
-struct ChoicePanel {
-    ~ChoicePanel();
-};
+#include "game/types/ChoicePanel.h"
 
 static inline ItemMsgWnd *ItemMsg_Get() {
     return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new ItemMsgWnd);
 }
 
 
-struct CardChoicePanel {
-    char pad[0x10]; int state; int pad14; int result;
-    float x, y, x2, y2;
-    char pad2c[0x24]; char group50[0x10]; TextManager *center;
-    char pad64[8]; float offset[8];
-    CardChoicePanel(int, int, int);
-};
 struct clMnCardT01 : clMnCardT0Interface {
     int kind;
     unsigned char creditOnly; char pad2D[3];
@@ -86,7 +77,7 @@ struct clMnCardT01 : clMnCardT0Interface {
     unsigned char creditOnlyShown; char pad3D[3];
     int lightTimer;
     CoinCounter *counter;
-    CardChoicePanel *detail;
+    ChoicePanel *detail;
     CoinWindowHolder window;
     CoinPromptHolder prompt;
     clMnCardT01(int);

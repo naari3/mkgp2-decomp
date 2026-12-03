@@ -5002,16 +5002,12 @@ extern void *volatile SetCourseParams_bss_806D1280;
 extern int SetCourseParams_data_806CF10C;
 extern unsigned char g_namCamFlag;
 extern unsigned char g_isCommHost;
-extern signed char g_isPcbHost;
 extern unsigned char g_raceStarted;
 extern unsigned char g_nonFirstFinishFlag;
 extern unsigned char g_finalLapCoinJumpEnabled;
 extern int g_currentSceneState;
 extern int g_localPcbRole;
 extern int g_consecutiveWinsTier;
-extern int g_cupId;
-extern int g_longRoundFlag;
-extern int g_courseVariantIdx;
 extern int g_reverseRoundFlag;
 extern int g_ccClass;
 
@@ -5079,7 +5075,6 @@ void RaceFlow_ResetState_FullColdInit(void)
 
 
 /* ==== PlayerData_ResetForFlow.c ==== */
-extern void *memset(void *, int, unsigned long);
 extern void PlayerData_Reset(void *playerData, int flag);
 
 void PlayerData_ResetForFlow(void)
@@ -5122,16 +5117,6 @@ C_REGION_END
 
 extern "C" {
 
-extern int g_cupId;
-extern int g_longRoundFlag;
-extern int g_courseVariantIdx;
-extern int g_reverseRoundFlag;
-extern unsigned char g_raceStarted;
-extern volatile unsigned char SetCourseParams_bss_806D1258;
-extern int SetCourseParams_data_806CF10C;
-extern void *volatile SetCourseParams_bss_806D1280;
-extern int SetCourseParams_bss_806D12D8;
-extern const float lbl_806D4790;
 extern const float lbl_806D4798;
 
 #pragma push
@@ -5454,20 +5439,11 @@ void *DebugOverlay_GetDaytimeLabel_data_8040E1C4[163] = {
 
 #include "game/types/CharacterData.h"
 
-extern int g_cupId;
-extern int g_longRoundFlag;
-extern int g_courseVariantIdx;
-extern int g_reverseRoundFlag;
 extern int g_timerModeEnabled;
-extern int g_ccClass;
 extern int g_gameMode;
-extern unsigned char g_raceStarted;
 extern void *g_courseScene3D;
 extern void *SetCourseParams_bss_806D1278;
-extern void *volatile SetCourseParams_bss_806D1280;
-extern const float lbl_806D4790;
 
-extern BackupData g_backupData;
 
 
 extern void *DebugOverlay_GetLongRoundLabel_data_806CF100[2];
@@ -6045,7 +6021,6 @@ typedef struct RankSlotTime {
     unsigned short v[5];
 } RankSlotTime;
 
-extern int SetCourseParams_bss_806D12D8;
 
 int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, RankSlotTime *time,
                             unsigned char b18, unsigned char b19, int a1c, unsigned char b28,
@@ -6088,20 +6063,9 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, RankSlotTime *ti
 /* ==== RaceSys_8009BAC4.c ==== */
 /* Race/session accessors and setters (0x8009BAC4..0x8009BD04). */
 
-extern int g_cupId;
-extern int g_longRoundFlag;
-extern int g_courseVariantIdx;
-extern int g_currentSceneState;
-extern int g_gameMode;
 extern int g_raceFrameCounterLo2digits;
-extern unsigned char g_cardUse;
 extern int g_kartVariant;
-extern int g_localPcbRole;
-extern signed char g_isPcbHost;
-extern int SetCourseParams_bss_806D12D8;
 
-extern const float lbl_806D4790;
-extern const float lbl_806D4794;
 
 
 
@@ -6222,19 +6186,6 @@ float RaceScene_GetPerspFovyForCup(void)
 
 #include "game/types/RankSlot.h"
 
-extern int g_cupId;
-extern int g_longRoundFlag;
-extern int g_courseVariantIdx;
-extern int g_currentSceneState;
-extern int g_gameMode;
-extern int g_raceFrameCounterLo2digits;
-extern unsigned char g_cardUse;
-extern int g_kartVariant;
-extern int g_localPcbRole;
-extern signed char g_isPcbHost;
-extern int SetCourseParams_bss_806D12D8;
-extern const float lbl_806D4790;
-extern const float lbl_806D4794;
 
 void *TaMode_GetDemoCameraBookend(void)
 {
@@ -9443,9 +9394,7 @@ extern int strncmp(const void *, const void *, unsigned int);
 extern void *strstr(const void *, const void *);
 extern void *strcpy(void *, const void *);
 extern void *strcat(void *, const void *);
-extern void *memset(void *, int, unsigned long);
 #include "game/types/namecode_str.h"
-extern void DebugPrintf(const char *, ...);
 /* The bracket pairs and the separators the banned-word scan looks for. */
 extern char lbl_806D46E4[];
 extern char lbl_806D46E8[];
