@@ -9,35 +9,8 @@ typedef float Mtx[3][4];
 #include "game/types/Vec3f.h"
 #include "game/types/HSD_JObj.h"
 
-struct ScreenParticle {
-    unsigned char active;
-    char pad01[0x3];
-    float u;
-    float v;
-    float depth;
-    int layer;
-    float scale;
-    float alpha;
-    float phase;
-    float dphase;
-};
-
 #include "game/types/clNormal3D.h"
-
-struct DemoVfx {
-    void *model;
-    HSD_JObj *roots[3];
-    ScreenParticle parts[60];
-    int spawnTimer;
-    int randA;
-    int randB;
-    int randC;
-    int randD;
-    int randE;
-
-    DemoVfx();
-    ~DemoVfx();
-};
+#include "game/types/DemoVfx.h"
 
 void operator delete(void *);
 

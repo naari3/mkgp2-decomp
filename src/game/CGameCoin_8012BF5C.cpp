@@ -1978,7 +1978,7 @@ struct KPRival {
 #include "game/types/WeatherSystem.h"
 struct KPShellPath { char data[0x20]; KPShellPath(); };
 struct DebrisBurst { char data[0x10]; DebrisBurst(); };
-struct DemoVfx { char data[0x898]; DemoVfx(); };
+#include "game/types/DemoVfx.h"
 
 
 inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trailFile, int trails) {

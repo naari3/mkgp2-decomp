@@ -71,12 +71,7 @@ extern void MObjDefaultClass_Restore();
 extern void MObjDefaultClass_Override();
 }
 
-/* Particle/VFX holder (0x898 bytes, ctor __ct__7DemoVfxFv). */
-struct DemoVfx {
-    unsigned char opaque[0x898];
-    DemoVfx();
-    ~DemoVfx();
-};
+#include "game/types/DemoVfx.h"
 
 struct clCGameDemoKP : clCGameDemo {
     unsigned char first;

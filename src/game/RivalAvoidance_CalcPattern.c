@@ -1,17 +1,9 @@
-#include "game/types/KartCond.h"
+#include "game/types/RivalPatternEntry.h"
 
 extern int g_gameMode;
 extern int g_cupId;
 extern int g_ccClass;
 extern int g_roundIndex;
-
-typedef struct RivalPatternEntry {
-    KartCond cond;
-    int kart;
-    float maxDistance;
-    int group;
-    int pattern[3];
-} RivalPatternEntry;
 
 extern int RivalAvoidance_CalcPattern_data_806CFEF4;
 extern RivalPatternEntry lbl_804E21C4[];
