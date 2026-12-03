@@ -11319,7 +11319,7 @@
     "@146": "@etb_80012988",
     "@147": "@eti_800274F4"
   },
-  "src/game/sprite/fn_801A1798.c": {
+  "src/game/voice/RaceVoice.c": {
     "KartDriver_GetKartRootMtx_p3": "KartDriver_GetKartRootMtx",
     "fn_801A1BD0_p11": "fn_801A1BD0",
     "fn_801A1BD0_p14": "fn_801A1BD0",

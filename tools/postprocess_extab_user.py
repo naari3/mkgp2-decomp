@@ -329,7 +329,7 @@ def main() -> int:
         cmd.append(f"--redefine-sym={src}={dst}")
     cmd.append(str(obj))
     # Windows CreateProcess caps the command line at 32767 chars (WinError
-    # 206). Merged TUs (e.g. game/sprite/fn_801A1798.c, ~1300 renames) exceed
+    # 206). Merged TUs (e.g. game/voice/RaceVoice.c, ~1300 renames) exceed
     # it, so pass the options through an llvm response file there.
     rsp = None
     if sys.platform == "win32" and sum(len(a) + 3 for a in cmd) > 30000:
