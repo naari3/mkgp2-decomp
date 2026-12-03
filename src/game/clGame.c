@@ -5017,8 +5017,8 @@ static inline void ResetRankSlot(RankSlot *slot, float zero, int enabled)
 {
     slot->active = 0;
     slot->name[0] = 0;
-    slot->driverId = -1;
-    slot->charId = -1;
+    slot->slot = -1;
+    slot->character = -1;
     slot->flag18 = 0;
     slot->flag19 = 0;
     slot->icon = 0;
@@ -6036,8 +6036,8 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, RankSlotTime *ti
     p = &SetCourseParams_bss_805D2948[slot];
     SetCourseParams_bss_806D12D8 = slot + 1;
     p->active = kart;
-    p->driverId = a1;
-    p->charId = a2;
+    p->slot = a1;
+    p->character = a2;
     p->flag18 = b18;
     p->flag19 = b19;
     p->icon = a1c;
@@ -6089,8 +6089,8 @@ void ItemUse_ResetAllKartUseSlots(void)
         RankSlot *s = &SetCourseParams_bss_805D2948[i];
         s->active = 0;
         s->name[0] = 0;
-        s->driverId = -1;
-        s->charId = -1;
+        s->slot = -1;
+        s->character = -1;
         s->flag18 = 0;
         s->flag19 = 0;
         s->icon = 0;

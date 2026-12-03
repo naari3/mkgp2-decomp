@@ -69,7 +69,7 @@ void clCSModel_SetPos(void *m, float x, float y, float z);
 void clCSModel_SetScreenScale(void *m, float a, float b);
 void TexMgr_SetPos(void *tm, float x, float y);
 int isJapanese(void);
-struct HudRankSlot *RankSlot_GetByIndex(int i);
+struct RankSlot *RankSlot_GetByIndex(int i);
 extern const float lbl_806D6DE4;
 extern const float lbl_806D6DE8;
 extern int g_gameMode;
@@ -82,8 +82,8 @@ extern void PreviewModel_RenderLayer(int i);
 extern void Draw2D_WTextF0Alpha(int layer, const unsigned short *s, float x, float y, ...);
 void Draw2D_SpriteScaledAlpha(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
 extern void SpriteAnim_Draw(void *spr);
-extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int chr, int kart);
-extern unsigned char FaceEffect_GetRes(int *a, int *b, int *c, int chr, int kart, int special);
+extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int slot, int chara);
+extern unsigned char FaceEffect_GetRes(int *a, int *b, int *c, int slot, int chara, int special);
 extern unsigned char FaceEffect_IsEmblemId__Fi(int id);
 extern const float lbl_806D7E2C;
 extern const float lbl_806D7E30;
@@ -274,7 +274,7 @@ struct ObjPair {
 #include "game/types/clInputInterface.h"
 
 
-#include "game/types/HudRankSlot.h"
+#include "game/types/RankSlot.h"
 
 
 
@@ -721,7 +721,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     int cup;
     unsigned char done;
     GtItemPose *pose;
-    HudRankSlot *slot;
+    RankSlot *slot;
     int cc;
     int n;
     int round;
@@ -736,9 +736,9 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         service = 0;
     }
     for (i = 0; i < 6; i++) {
-        HudRankSlot *s = RankSlot_GetByIndex(i);
+        RankSlot *s = RankSlot_GetByIndex(i);
         if (s != 0) {
-            clCSPartsPlatform_Spawn(platform, i, s->kart);
+            clCSPartsPlatform_Spawn(platform, i, s->character);
         }
     }
     ProcessSystemTick(0);
@@ -767,14 +767,14 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     titleChanged = has_title_changed();
     ProcessSystemTick(0);
     slot = RankSlot_GetByIndex(0);
-    kart = slot->chr;
+    kart = slot->slot;
     playerActive = slot->active;
     cc = g_ccClass;
     cup = g_cupId;
     round = g_roundIndex;
     PlayerData_AllCupsCleared3rd(&g_playerData, cc);
     sync = 0;
-    if (slot->f28) {
+    if (slot->enabled) {
         switch (g_gameMode) {
         case 0:
             if (playerActive) {
@@ -979,7 +979,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     float *col = ItemClass_GetColor(Item_GetDescriptorField8(item));
     TextManager tm;
     void *ctx;
-    HudRankSlot *slot;
+    RankSlot *slot;
     unsigned short *name;
 
     ctx = TextRenderer_GetInstance();
@@ -1028,7 +1028,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         tm.color = __rlwimi(-0x100, (unsigned char)(int)(FK(lbl_806D7E7C) * alpha), 0, 24, 31);
         TextRenderer_Draw(ctx, &tm, 0);
     } else {
-        Draw2D_TextF1Alpha(0, GetTextureByIdAndLang(0x4E, -1), FK(lbl_806D7E94), FK(lbl_806D7E98), alpha, Chara_GetName(slot->kart, -1));
+        Draw2D_TextF1Alpha(0, GetTextureByIdAndLang(0x4E, -1), FK(lbl_806D7E94), FK(lbl_806D7E98), alpha, Chara_GetName(slot->character, -1));
     }
     self->itemFader->alpha = alpha;
 }
@@ -1294,7 +1294,7 @@ void clCSSceneAccolade::Draw()
             self->portraitAlpha = 1.0f;
         }
         for (i = 0; i < 6; i++) {
-            HudRankSlot *slot;
+            RankSlot *slot;
             int kart;
             int portrait;
             int voice;
@@ -1305,19 +1305,19 @@ void clCSSceneAccolade::Draw()
             if (slot == 0) {
                 continue;
             }
-            kart = slot->kart;
+            kart = slot->character;
             if (kart < 0 || kart >= 13) {
                 continue;
             }
-            if (slot->chr < 0 || slot->chr > 3) {
+            if (slot->slot < 0 || slot->slot > 3) {
                 continue;
             }
             portrait = 0x2B00;
             voice = 0x1ECD;
             if (g_gameMode == 0) {
-                ok = FaceEffect_GetRes(&portrait, &voice, &extra, slot->chr, slot->kart, 0);
+                ok = FaceEffect_GetRes(&portrait, &voice, &extra, slot->slot, slot->character, 0);
             } else {
-                ok = FaceEffect_GetSlotRes(&portrait, &voice, &extra, slot->chr, slot->kart);
+                ok = FaceEffect_GetSlotRes(&portrait, &voice, &extra, slot->slot, slot->character);
             }
             if (ok == 1) {
                 const RankVec2 *q;
