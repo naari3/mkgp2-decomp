@@ -60,18 +60,14 @@ struct clMnHandleFont {
 #include "game/types/clCamera.h"
 #include "game/types/LObjList.h"
 
-struct CcNormal3D {
-    char pad[0x5C];
-    CcNormal3D(const char *name, int mode);
-    ~CcNormal3D();
-};
+#include "game/types/clNormal3D.h"
 
 /* Character-class 3D badge (vtable __vt__12clMnBackTask). */
 struct clMnBackTask : clMnTaskInterface {
     VHolder<clCamera> scene;
     VHolder<LObjList> lobj;
-    VHolder<CcNormal3D> model0;
-    VHolder<CcNormal3D> model1;
+    VHolder<clNormal3D> model0;
+    VHolder<clNormal3D> model1;
     VHolder<clFloatCounter> fade;
     int ccClass;
     clMnBackTask(int id);
@@ -81,7 +77,7 @@ struct clMnBackTask : clMnTaskInterface {
     virtual void Draw();
 };
 
-static inline void SetModelAlpha(CcNormal3D *m, float a) {
+static inline void SetModelAlpha(clNormal3D *m, float a) {
     Object_SetColorRGBA(m, 0, lbl_806DA878, lbl_806DA878, lbl_806DA878, a);
 }
 
@@ -105,10 +101,10 @@ clMnBackTask::clMnBackTask(int id) : clMnTaskInterface(id), fade(new clFloatCoun
     ccClass = g_ccClass;
     scene.Reset(new clCamera(name));
     lobj.Reset(new LObjList(name, 1));
-    model0.Reset(new CcNormal3D(name, 0));
+    model0.Reset(new clNormal3D(name, 0));
     clNormal3D_SetScale(model0.p, lbl_806DA880, 0, lbl_806DA8C0, lbl_806DA880, lbl_806DA880);
     name = lbl_803C0064[1];
-    model1.Reset(new CcNormal3D(name, 1));
+    model1.Reset(new clNormal3D(name, 1));
     clNormal3D_SetScale(model1.p, lbl_806DA880, 0, lbl_806DA8C0, lbl_806DA880, lbl_806DA880);
     if (ccClass != 0) {
         Tween_Set(fade.p, 1, lbl_806DA878, lbl_806DA878);
@@ -142,7 +138,7 @@ void clMnBackTask::Update() {
         self->ccClass = cc;
     }
     {
-        CcNormal3D *m = self->model1.p;
+        clNormal3D *m = self->model1.p;
         SetModelAlpha(m, Tween_GetValue(self->fade.p));
     }
     clNormal3D_Exec(self->model0.p);

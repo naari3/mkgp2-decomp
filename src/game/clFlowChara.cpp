@@ -239,11 +239,7 @@ void LObjList_Destroy(void *l, int del);
 void MemoryManager_TimedFree(void *p);
 }
 typedef float CharaMatrix[3][4];
-class CharaNormal {
-    unsigned char storage[92];
-public:
-    CharaNormal(const char*, int);
-};
+#include "game/types/clNormal3D.h"
 #include "game/types/clCSOrgKartModel.h"
 #include "game/types/Sprite.h"
 struct CharaInput { unsigned char pad[0x14]; int delta; };
@@ -275,8 +271,8 @@ public:
     LObjList* lightList;            /* 0x074 */
     CharaMatrix matrix;             /* 0x078 */
     int variants[13];               /* 0x0A8 */
-    CharaNormal* normals[13];       /* 0x0DC */
-    CharaNormal* alternateNormals[13]; /* 0x110 */
+    clNormal3D* normals[13];       /* 0x0DC */
+    clNormal3D* alternateNormals[13]; /* 0x110 */
     clCSOrgKartModel* models[13];         /* 0x144 */
     TexMgr* texMgr;                 /* 0x178 */
     ResCtrl resCtrl;                /* 0x17C */
@@ -313,10 +309,10 @@ int SpriteAnim_IsPlaying2(Sprite*);
 int FlowGuide_Close();
 int FlowCaption_Decide(int);
 int FlowCaption_Close(int);
-int clNormal3D_Exec(CharaNormal*);
-float Object_GetField8(CharaNormal*);
-int Object_DriveAnimMatrix(CharaNormal*);
-int Object_SetAnimBinding(CharaNormal*, CharaMatrix*, CharaJoint*);
+int clNormal3D_Exec(clNormal3D*);
+float Object_GetField8(clNormal3D*);
+int Object_DriveAnimMatrix(clNormal3D*);
+int Object_SetAnimBinding(clNormal3D*, CharaMatrix*, CharaJoint*);
 void ObjGroup_SetScale(clCSOrgKartModel*, float, float, float);
 void ObjGroup_SetPos(clCSOrgKartModel*, float, float, float);
 void __assert(const char*, int, const char*);
@@ -568,7 +564,7 @@ int clFlowChara::Update()
         }
         if (self->frame == 28) {
             for (int i = 0; i < 13; ++i) {
-                self->normals[i] = new CharaNormal(selectModels[i], 0);
+                self->normals[i] = new clNormal3D(selectModels[i], 0);
                 Object_SetAnimBinding(self->normals[i], &self->matrix, 0);
             }
         }
@@ -579,7 +575,7 @@ int clFlowChara::Update()
                     ObjGroup_SetScale(self->models[i], lbl_806D9BB0, lbl_806D9BB0, lbl_806D9BB0);
                     ObjGroup_SetPos(self->models[i], lbl_806D9B7C, FLOAT_BRIGHTNESS_DARK, lbl_806D9BB4);
                 } else {
-                    self->alternateNormals[i] = new CharaNormal(demoModels[i], 0);
+                    self->alternateNormals[i] = new clNormal3D(demoModels[i], 0);
                 }
             }
         }
