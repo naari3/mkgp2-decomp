@@ -7,50 +7,15 @@
  * helpers in the two included files are generated right after the function
  * that needs them; -sym on puts their .text after the main file's.
  */
-#include "game/types/size_t.h"
+#define WARPZONE_INSERT_UNIT
+#include "game/WarpZoneInsertPrivate.h"
 extern "C" {
-unsigned long strlen(const char *);
-char *strcpy(char *, const char *);
-void *AllocArray(unsigned long);
-void *Alloc(unsigned long);
-void MemoryManager_TimedFree(void *);
-extern const char lbl_803284A4[];
 extern const char WarpZoneVector_Reserve_rodata_803284F8[];
 }
-inline void *operator new(size_t, void *p) { return p; }
-inline void operator delete(void *, void *) {}
-
-/* Four corners have nontrivial lifetime; the two remaining vectors are plain. */
-#include "game/types/WarpPlainVector.h"
-#include "game/types/WarpCorner.h"
-#include "game/types/WarpZoneValue.h"
 inline void *operator new(size_t, WarpZoneValue *p) throw() { return p; }
 inline void operator delete(void *, WarpZoneValue *) throw() {}
 
-#include "game/types/WarpErrorString.h"
-struct WarpString {
-    WarpErrorString storage;
-    ~WarpString();
-    WarpString(const char *s) : storage(AllocArray(strlen(s) + 1)) { strcpy(storage.ptr, s); }
-};
-namespace std {
-struct exception { exception() {} virtual ~exception(); };
-struct logic_error : exception {
-    WarpString message;
-    logic_error(const char *s) : message(s) {}
-    virtual ~logic_error();
-};
-struct length_error : logic_error {
-    length_error(const char *s) : logic_error(s) {}
-    virtual ~length_error();
-};
-}
-
-#include "game/types/WarpZoneVectorStorage.h"
 extern "C" {
-void WarpZoneVector_Clear(WarpZoneVectorStorage *);
-void WarpZoneArray_UninitFillN(WarpZoneValue *, unsigned long, const WarpZoneValue *);
-WarpZoneValue *WarpZoneArray_CopyBackward(WarpZoneValue *, WarpZoneValue *, WarpZoneValue *);
 WarpZoneValue *WarpZone_OperatorAssign_LinkerStub(WarpZoneValue *, const WarpZoneValue *);
 WarpZoneValue *WarpZoneArray_CopyBackwardImpl(WarpZoneValue *, WarpZoneValue *, WarpZoneValue *);
 }

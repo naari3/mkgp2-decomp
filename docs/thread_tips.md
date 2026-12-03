@@ -1017,3 +1017,8 @@ trees take about 10 GB with `--keep`.
 ## Object collision TU: game/clObjCollChecker.cpp, 0x80207E3C..0x80209330 (2026-12-04)
 - 6 units (CollisionTest .. CollisionObject), all GC/2.6 with `-use_lmw_stmw on`, are one file that owns .sdata2 0x806DABA8..0x806DABC8 from plain literals (0.0f, the 0.5 and 3.0 of the inlined sqrt, 1.0f, -1.0f).
 - Two pieces had their own Col_Support; the one that reads the type through the `Col_GetType` accessor fits every caller.
+
+## Item roulette child sprite TU: game/ItemSelectChildSprite.cpp, 0x8023DCEC..0x8023EF38 (2026-12-04)
+- 5 units (Draw, Methods, Update, Dtor, Ctor) are one file in text order with `-use_lmw_stmw on` for the whole file (two pieces had it, the other three do not save enough registers to care). It owns .sdata2 0x806DBDA8..0x806DBDC8.
+- A function that calls a function template is not emitted where it is written: its code comes out later (here right before the next function with a destructor call), so the merged object had ApplyLayout after the four small methods. `SetPartPos` is now two plain overloads and the order is the source order. When the symbol order of a merged C++ file is off by one function, look for a template first.
+- Pool lead that paid off: the pool is 1.0, 2.0, 0.0, 0.8, ... but no surviving function uses 2.0 before 0.0. The overlay on/off block of `Update` (2.0, 1.0, 0.0) is a plain `static` function written between ApplyLayout and OnItemDecided. The compiler expands it in Update, still emits the stand-alone copy at its source position (which numbers the 2.0), and the linker drops the copy. `inline` and `static inline` forms do not number the literal there. Try this for other pools that start with a value used "too late".

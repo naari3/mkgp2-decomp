@@ -6,7 +6,7 @@
 typedef struct MapEffectDef MapEffectDef;
 struct MapEffectDef {
     /* 0x000 */ int model;
-    /* 0x004 */ char *joint;
+    /* 0x004 */ const char *joint;
     /* 0x008 */ void *animation;
 };
 

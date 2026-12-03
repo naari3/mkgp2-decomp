@@ -15,11 +15,7 @@ struct RaceHudScene : clSceneInterface, FlowSceneHost {
     RaceHudScene();
     virtual ~RaceHudScene();
 };
-struct InputImpl {
-    void *vt;
-    unsigned char enabled,flag5,flag6,pad7;
-    int fields[8];
-};
+#include "game/types/InputImpl.h"
 #include "game/types/clTimerDisp.h"
 extern "C" {
 extern void *lbl_803FDF28[],*lbl_803FDF40[];

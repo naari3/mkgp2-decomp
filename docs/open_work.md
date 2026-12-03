@@ -265,6 +265,24 @@ rename sections). What it showed:
   save and the clear/restore passes in helpers is 1 register short: the
   clear loop's offset is r28, the target has r27 (the restore loop's
   rotation register).
+- 0x802253EC clCSSceneNextRaceBT + _nm1 + _tail: joined, every function
+  matches, but the extab entry of clCSSceneNextRaceBT::Update ends in the
+  pad bytes C7 02 while the other entries pad with 00 00. extab_padding
+  (dtk extab clean) sets one pad for the whole unit, so the join cannot be
+  built byte-identical; left as three units.
+- Weak copies (~ScopedTimer, ~ResCtrl, ~clSceneInterface) that a join emits
+  in the middle of .text are dropped at link; an out-of-line weak copy that
+  is its own unit right after the group (dtor_801DC460 after PathFollower)
+  belongs to the joined unit.
+- 0x801FEBD8 clMnBackTask + clMnLabel are two units after all: each has
+  its own .sdata copies of the clYTaskInterface / clMnTaskInterface RTTI
+  records (0x806D01E0/E8 and 0x806D0238/40), which one unit would emit once.
+  The shared float pool is the only link. Same check before joining any
+  other C++ group: one class's RTTI record twice means two units.
+- -inline deferred units (clMnYesNoWindow) emit functions in reverse order of
+  definition: a joined piece that follows in the binary goes before the
+  unit's own functions, its functions in reverse order; data definitions
+  stay in data order.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,

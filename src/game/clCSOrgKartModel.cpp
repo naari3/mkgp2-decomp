@@ -8,6 +8,7 @@
  * (g_orgKartCharaNames + 0x74), like TaMode (docs/matching_rules.md section 6).
  */
 
+#include "game/types/KartModelFiles.h"
 #include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
 
@@ -63,7 +64,7 @@ void clNormal3D_SetFlags(clNormal3D *n, unsigned int flags, int a);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *n);
 void ObjectTree_BlendOrCopy_Timed(clNormal3D *n, HSD_JObj *src, HSD_JObj *dst, float t, int a);
 HSD_JObj *ResolveJointByName(clNormal3D *n, const char *name);
-const char **GetKartModelNameEntry(int character, int variant);
+KartModelFiles *GetKartModelNameEntry(int character, int variant);
 CharData *GetCharacterDataEntry(int character);
 int sprintf(char *buf, const char *fmt, ...);
 }
@@ -176,9 +177,9 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
     if (character < 0 || character >= 13) {
         return;
     }
-    const char **ent = GetKartModelNameEntry(character, variant);
+    KartModelFiles *ent = GetKartModelNameEntry(character, variant);
     CharData *cd = GetCharacterDataEntry(character);
-    kart = new clNormal3D(ent[0], flag);
+    kart = new clNormal3D(ent->full, flag);
     char buf[0x20];
     if (withDriver == 1) {
         driver = new clNormal3D(cd->driverFile, flag);

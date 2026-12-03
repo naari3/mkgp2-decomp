@@ -1,3 +1,6 @@
+#pragma cplusplus on
+#pragma push
+#pragma use_lmw_stmw on
 
 /* sdata symbols referenced from asm */
 extern unsigned char g_allCupsComplete[1];
@@ -27,7 +30,6 @@ struct CupName {
     float xEn;
     float xJp;
 };
-
 
 struct SpriteInfo {
     float x;
@@ -134,7 +136,6 @@ CupName g_cupNames[9] = {
     { 0, 0, 0.0f, 0.0f },
 };
 
-
 extern void InitBGM(void);
 extern void InitRumbleController(int);
 extern unsigned char IsCardValid(void);
@@ -157,9 +158,6 @@ extern const float lbl_806D9CFC;
 extern const float lbl_806D9D00;
 extern const float lbl_806D9D04;
 
-
-
-
 static inline InputState *input_state(void) {
     InputState *state = g_pInputState;
 
@@ -170,7 +168,7 @@ static inline InputState *input_state(void) {
 }
 
 /* === clFlowCup_Update (C++) === */
-extern void CupTile_StateChange(clFlowCup *self, int idx, int mode);
+extern int CupTile_StateChange(clFlowCup *self, int idx, int mode);
 extern void *GetInputManager(void);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
 extern void RumbleUpdate(void);
@@ -187,7 +185,7 @@ extern void PlaySelectChangeSE(void);
 extern void FlowCaption_Open(int a, int b, int c);
 extern void FlowGuide_Close(void);
 extern void FigureUnlocks_Refresh(clFlowCup *self, int round);
-extern void FigureSlot_Tick(clFlowCup *self, int idx);
+extern unsigned char FigureSlot_Tick(clFlowCup *self, int idx);
 extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 
 extern unsigned int g_ccClass;
@@ -228,7 +226,6 @@ extern short g_cupMusicIds[];
  */
 
 /* --- forward decls --- */
-
 
 static inline void SetPairAlpha(clFlowCup *self, float a) {
     self->pairs[0].a->alpha = a;
@@ -302,8 +299,6 @@ static inline void UpdateSides(clFlowCup *self) {
     }
 }
 
-
-
 /* === extracted from auto_clFlowCup_Dtor_text === */
 /* Copy into the TU between forward decls and function bodies; */
 /* keep emit order = target section layout (do not sort). */
@@ -324,7 +319,6 @@ static inline void UpdateSides(clFlowCup *self) {
 
 /* --- forward decls --- */
 
-
 static inline int GetRound(clFlowCup *self) {
     int round = 0;
     if (self->mode == 1) {
@@ -333,20 +327,12 @@ static inline int GetRound(clFlowCup *self) {
     return round;
 }
 
-
-
-
-
 /* === clFlowCup_Init (C++ ctor) === */
 /* === .data 0x8049AD58..0x8049AE70 (owned by this TU) === */
 
 #ifdef __cplusplus
 }
 #endif
-
-
-
-
 
 static inline void SetXY(Sprite *s, float x, float y) {
     s->x = x;
@@ -357,9 +343,6 @@ static inline void SetScale(Sprite *s, float v) {
     s->scaleX = v;
     s->scaleY = v;
 }
-
-
-
 
 clFlowCup::clFlowCup() {
     int i;
@@ -912,3 +895,163 @@ void clFlowCup::Draw() {
     }
 }
 #undef self
+#pragma pop
+#pragma cplusplus reset
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif
+
+/* -inline deferred emits functions in reverse order of definition: these two come first in .text. */
+#pragma cplusplus on
+#include "game/CupTileState_private.h"
+
+extern "C" int CupTile_StateChange(clFlowCup *cup, int index, int state) {
+    CupTileOwner *self = (CupTileOwner *)cup;
+    CupTileSlot *slot = &self->slots[index];
+    if (state == 1) { if (slot->state != 0) return 0; }
+    else { if (slot->state == 0) return 0; }
+    slot->state = state;
+    slot->timer = 0;
+    slot->frame = 0;
+    switch (state) {
+    case 1:
+        if (!slot->sprite) slot->sprite = new Sprite(52, 0, 0);
+        else Sprite_SetupAnim(slot->sprite, 52, 0, 0);
+        if (self->mode == 0 && index == 7 && self->unlock154 == 0)
+            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
+        else if (self->mode == 1 && index == 7 && self->unlock155 == 0)
+            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
+        else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].label);
+        Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
+        SpriteAnim_Preload(slot->sprite);
+        slot->sprite->SetPos(g_cupIconIds[index].x, lbl_806D9C80 + g_cupIconIds[index].y);
+        slot->sprite->SetScale(lbl_806D9C70);
+        break;
+    case 2:
+        if (!slot->sprite) slot->sprite = new Sprite(384, 0, 0);
+        else Sprite_SetupAnim(slot->sprite, 384, 0, 0);
+        if (self->mode == 0 && index == 7 && self->unlock154 == 0)
+            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
+        else if (self->mode == 1 && index == 7 && self->unlock155 == 0)
+            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
+        else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].label);
+        Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
+        SpriteAnim_Preload(slot->sprite);
+        slot->sprite->SetPos(g_cupIconIds[index].x, lbl_806D9C80 + g_cupIconIds[index].y);
+        slot->sprite->SetScale(lbl_806D9C70);
+        SpriteAnim_SetFlag(slot->sprite, 1);
+        break;
+    case 3:
+        if (!slot->sprite) slot->sprite = new Sprite(49, 0, 0);
+        else Sprite_SetupAnim(slot->sprite, 49, 0, 0);
+        if (self->mode == 0 && index == 7 && self->unlock154 == 0)
+            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
+        else if (self->mode == 1 && index == 7 && self->unlock155 == 0)
+            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
+        else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].label);
+        Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
+        SpriteAnim_Preload(slot->sprite);
+        slot->sprite->SetPos(g_cupIconIds[index].x, lbl_806D9C80 + g_cupIconIds[index].y);
+        slot->sprite->SetScale(lbl_806D9C70);
+        break;
+    case 4:
+        if (!slot->sprite) slot->sprite = new Sprite(50, 0, 0);
+        else Sprite_SetupAnim(slot->sprite, 50, 0, 0);
+        if (self->mode == 0 && index == 7 && self->unlock154 == 0)
+            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
+        else if (self->mode == 1 && index == 7 && self->unlock155 == 0)
+            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
+        else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].label);
+        Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
+        SpriteAnim_Preload(slot->sprite);
+        slot->sprite->SetPos(g_cupIconIds[index].x, lbl_806D9C84 + g_cupIconIds[index].y);
+        slot->sprite->SetScale(lbl_806D9C88);
+        SpriteAnim_SetFlag(slot->sprite, 1);
+        break;
+    case 5:
+        if (!slot->sprite) slot->sprite = new Sprite(51, 0, 0);
+        else Sprite_SetupAnim(slot->sprite, 51, 0, 0);
+        if (self->mode == 0 && index == 7 && self->unlock154 == 0)
+            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
+        else if (self->mode == 1 && index == 7 && self->unlock155 == 0)
+            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
+        else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].label);
+        Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
+        SpriteAnim_Preload(slot->sprite);
+        slot->sprite->SetPos(g_cupIconIds[index].x, lbl_806D9C84 + g_cupIconIds[index].y);
+        slot->sprite->SetScale(lbl_806D9C88);
+        break;
+    case 6: SpriteAnim_SetFlag(slot->sprite, 0); break;
+    }
+    return 1;
+}
+#pragma cplusplus reset
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif
+
+#pragma cplusplus on
+#include "game/FigureSlotPrivate.h"
+
+static inline float InterpolateFigurePosition(float start, float delta, int ticks) {
+    return start + delta * (float)ticks / 12.0f;
+}
+
+extern "C" unsigned char FigureSlot_Tick(clFlowCup* self,int index) {
+    CupSlot* slot=&self->slots[index];
+    if(!slot->sprite) return 0;
+    if(Sprite_AdvanceAnim(slot->sprite,lbl_806D9C7C) == 1) return 1;
+    switch(slot->state) {
+    case 1:
+        if(!slot->sprite) slot->sprite=new Sprite(0x182,0,0);
+        else Sprite_SetupAnim(slot->sprite,0x182,0,0);
+        if(self->mode == 0 && index == 7 && !self->lastCupOpen)
+            Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index+1].label);
+        else if(self->mode == 1 && index == 7 && !self->lastCupOpenSecond)
+            Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index+1].label);
+        else Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index].label);
+        Sprite_SetAnimParam(slot->sprite,0x1780,g_cupIconIds[index].sub);
+        SpriteAnim_Preload(slot->sprite);
+        slot->sprite->SetPos(g_cupIconIds[index].x,lbl_806D9C80+g_cupIconIds[index].y);
+        slot->sprite->SetScale(lbl_806D9C70);
+        SpriteAnim_SetFlag(slot->sprite,1);
+        break;
+    case 3:
+        Sprite_Destroy(slot->sprite,1); slot->state=0; slot->sprite=0; return 0;
+    case 5:
+        if(slot->phase == 0) {
+            if(!slot->sprite) slot->sprite=new Sprite(0x181,0,0);
+            else Sprite_SetupAnim(slot->sprite,0x181,0,0);
+            if(self->mode == 0 && index == 7 && !self->lastCupOpen)
+                Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index+1].label);
+            else if(self->mode == 1 && index == 7 && !self->lastCupOpenSecond)
+                Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index+1].label);
+            else Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index].label);
+            Sprite_SetAnimParam(slot->sprite,0x1780,g_cupIconIds[index].sub);
+            SpriteAnim_Preload(slot->sprite);
+            slot->sprite->SetPos(g_cupIconIds[index].x,lbl_806D9C84+g_cupIconIds[index].y);
+            slot->sprite->SetScale(lbl_806D9C88);
+            slot->phase++;
+        } else if(slot->phase == 1) {
+            float dx=lbl_806D9C74-g_cupIconIds[index].x;
+            float dy=lbl_806D9C8C-g_cupIconIds[index].y;
+            slot->ticks++;
+            float x=InterpolateFigurePosition(g_cupIconIds[index].x,dx,slot->ticks);
+            float y=InterpolateFigurePosition(g_cupIconIds[index].y,dy,slot->ticks);
+            slot->sprite->SetPos(x,y);
+            if(slot->ticks>=12) slot->phase++;
+        }
+        break;
+    case 6:
+        slot->ticks++;
+        slot->sprite->SetPos(lbl_806D9C74-lbl_806D9C94*(float)slot->ticks/lbl_806D9C90,lbl_806D9C8C);
+        if(slot->ticks>=12) { Sprite_Destroy(slot->sprite,1); slot->state=0; slot->sprite=0; }
+        return 0;
+    case 2: case 4: default: break;
+    }
+    return 1;
+}
+#pragma cplusplus reset
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif

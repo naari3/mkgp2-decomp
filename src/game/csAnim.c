@@ -19,13 +19,7 @@ C_REGION_BEGIN
 
 C_REGION_END
 #pragma cplusplus on
-struct ResCtrl {
-    int res;
-    int pad1C;
-    int res20;
-    int pad24;
-    ~ResCtrl() {}
-};
+#include "game/types/ResCtrl.h"
 
 struct clCSAnim {
     int id;
@@ -34,22 +28,7 @@ struct clCSAnim {
     int frame;
     int index;
     CSAnimKey *keys;
-    /* 0x18: ResCtrl sprite resource */
-    ResCtrl res;
-    unsigned char visible;
-    float x;
-    float y;
-    float z;
-    int pad38;
-    int pad3C;
-    float u40;
-    float u44;
-    float u48;
-    unsigned int color[4];
-    int pad5C;
-    int u60;
-    int u64;
-    int u68;
+    ResCtrl res; /* 0x18: the sprite this node animates */
     ~clCSAnim();
 };
 #pragma cplusplus off
@@ -158,19 +137,19 @@ extern "C" void clCSAnim_update(clCSAnim *n, float x, float y, float alpha) {
                 py = k->y;
                 px += x;
                 py += y;
-                n->visible = 1;
-                n->x = px;
-                n->y = py;
-                n->z = 1.0f;
+                n->res.flag = 1;
+                n->res.x = px;
+                n->res.y = py;
+                n->res.z = 1.0f;
                 u10 = k->scaleX;
                 u14 = k->scaleY;
-                n->u44 = u10;
-                n->u48 = u14;
+                n->res.scaleX = u10;
+                n->res.scaleY = u14;
                 c = CSAnim_Pack2(k->r, k->g, k->b, 255.0f * k->a * alpha);
-                n->color[0] = c;
-                n->color[1] = c;
-                n->color[2] = c;
-                n->color[3] = c;
+                n->res.colors[0] = c;
+                n->res.colors[1] = c;
+                n->res.colors[2] = c;
+                n->res.colors[3] = c;
                 return;
             } else {
                 CSAnim_Reset(n);
@@ -212,19 +191,19 @@ extern "C" void clCSAnim_update(clCSAnim *n, float x, float y, float alpha) {
             ig = (int)(255.0f * (g0 + t * (k2->g - g0)));
             ib = (int)(255.0f * (b0 + t * (k2->b - b0)));
             ia = (int)(alpha * (255.0f * (a0 + t * (k2->a - a0))));
-            n->visible = 1;
-            n->x = qx + x;
-            n->y = qy + y;
-            n->z = 1.0f;
-            n->u44 = s10;
-            n->u48 = s14;
-            n->u40 = s18;
+            n->res.flag = 1;
+            n->res.x = qx + x;
+            n->res.y = qy + y;
+            n->res.z = 1.0f;
+            n->res.scaleX = s10;
+            n->res.scaleY = s14;
+            n->res.rotation = s18;
             c = ((unsigned char)ir << 24) | ((unsigned char)ig << 16) | ((unsigned char)ib << 8) | (unsigned char)ia;
         }
-        n->color[0] = c;
-        n->color[1] = c;
-        n->color[2] = c;
-        n->color[3] = c;
+        n->res.colors[0] = c;
+        n->res.colors[1] = c;
+        n->res.colors[2] = c;
+        n->res.colors[3] = c;
     }
 }
 #pragma cplusplus off
@@ -281,21 +260,21 @@ clCSAnim *clCSAnim_ctor(clCSAnim *n, int res, int res20, int mode, CSAnimKey *ke
         return n;
     }
     n->keys = keys;
-    n->res.res = res;
-    n->res.res20 = res20;
+    n->res.resId = res;
+    n->res.mode = res20;
     if (res20 <= -1 || res20 >= 5) {
-        n->res.res20 = 0;
+        n->res.mode = 0;
     }
     switch (mode) {
     case 1:
-        n->u60 = 1;
-        n->u64 = 4;
-        n->u68 = 1;
+        n->res.blendMode = 1;
+        n->res.blendSrc = 4;
+        n->res.blendDst = 1;
         break;
     default:
-        n->u60 = 1;
-        n->u64 = 4;
-        n->u68 = 5;
+        n->res.blendMode = 1;
+        n->res.blendSrc = 4;
+        n->res.blendDst = 5;
         break;
     }
     return n;

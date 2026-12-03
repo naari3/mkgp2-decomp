@@ -2,24 +2,13 @@
 #include "game/objview/item_state_private.h"
 #include "game/StarItemPrivate.h"
 
-typedef struct BurstVec3 { float x, y, z; } BurstVec3;
+#include "game/types/BurstEffect.h"
+typedef Vec3 BurstVec3;
 typedef struct BurstItem {
     unsigned char pad00[0x9C];
     void *driver;
     BurstVec3 position;
 } BurstItem;
-typedef struct BurstEffect {
-    unsigned char pad00[0x10];
-    int state;
-    unsigned char pad14[0x78];
-    BurstVec3 position;
-    unsigned char pad98[0xC];
-    BurstVec3 velocity;
-    unsigned char padB0[0x1C];
-    void *trackedDriver;
-    unsigned char padD0[0x4C];
-    void *owner;
-} BurstEffect;
 
 extern BurstEffect *DrawEffect_SpawnDirect(void (*update)(BurstEffect *));
 extern void Effect_DustScatter_Update(BurstEffect *);

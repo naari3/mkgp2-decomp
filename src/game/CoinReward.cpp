@@ -7,8 +7,7 @@
 #include "game/CoinMilestone.h"
 #include "game/FadeLogo.h"
 
-struct CoinTimeEntry { int course; const char *file; int frames; float time; };
-struct CoinTimeTable { CoinTimeEntry t[8][2]; };
+#include "game/types/CoinTimeTable.h"
 extern "C" {
 extern const char lbl_803C452C[16];
 extern const char lbl_803C453C[15];

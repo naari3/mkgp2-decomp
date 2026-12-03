@@ -1,3 +1,4 @@
+#pragma cplusplus on
 #include <game/PathFollowerPrivate.h>
 
 #include "game/types/AIPairRecord.h"
@@ -127,3 +128,63 @@ extern "C" void PathFollower_Update(PathFollower *self)
         ResetFollower(self);
     }
 }
+#pragma cplusplus reset
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif
+
+#pragma cplusplus on
+/* Destructor of an object owning one path cursor. */
+class Owned801DC29C {
+public:
+    ~Owned801DC29C();
+};
+
+struct Holder801DC29C {
+    Owned801DC29C *p;
+    ~Holder801DC29C() throw() {
+        delete p;
+    }
+};
+
+struct PathUser801DC29C {
+    char pad0[0xC];
+    Holder801DC29C cursor;
+
+    ~PathUser801DC29C();
+};
+
+PathUser801DC29C::~PathUser801DC29C() {
+}
+#pragma cplusplus reset
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif
+
+#pragma cplusplus on
+
+PathFollower::PathFollower(FollowerDriver *owner, int id)
+{
+    driver = owner;
+    index = id;
+    selection = driver->path;
+    path = PathVariant_Select(selection);
+    void *data = PathData_GetByContext(PathFollower_EnsureGlobalAlloc(), path);
+    if (cursor.p) {
+        PathCursor_ResetToPath(cursor.p, data);
+    } else {
+        cursor.Assign(new FollowerCursor(data));
+    }
+    Vec3 position;
+    Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetKartRootMtx(driver));
+    FollowerLocate(cursor.p, &position);
+    Waypoint_Advance(cursor.p);
+    mode = -1;
+    cooldown = 0;
+    requested = -1;
+}
+#pragma cplusplus reset
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif
+
