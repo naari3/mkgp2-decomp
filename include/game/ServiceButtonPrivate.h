@@ -23,7 +23,7 @@ struct ServiceColor { unsigned char r,g,b,a; };
 extern "C" {
 extern int g_currentSceneState;
 extern unsigned char g_serviceButtonExtra,g_bootStatsOverlay,g_serviceEnable,g_serviceValue;
-extern void *g_cardTaskManager,*lbl_806D0FD8,*lbl_806D0FC8;
+extern void *g_cardTaskManager,*g_bootTextBuffer,*g_bootTextChars;
 extern ServiceOwned *g_clGameInstance;
 extern unsigned int *g_bootTimer;
 extern ServiceMode g_bootState;

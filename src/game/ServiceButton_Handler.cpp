@@ -48,9 +48,9 @@ extern "C" int ServiceButton_Handler() {
             GXDrawDone(); PcbComm_Shutdown(); FreeMediaBuffers();
             CardTaskManager_Dtor(g_cardTaskManager,1); g_cardTaskManager=0;
             Sci2Card_Shutdown(); ClSound_Shutdown(); InputMgr_Shutdown(); StrPcb_Shutdown();
-            if (lbl_806D0FD8) MemoryManager_TimedFree(lbl_806D0FD8);
-            lbl_806D0FD8=0;
-            MemoryManager_Free(lbl_806D0FC8); lbl_806D0FC8=0;
+            if (g_bootTextBuffer) MemoryManager_TimedFree(g_bootTextBuffer);
+            g_bootTextBuffer=0;
+            MemoryManager_Free(g_bootTextChars); g_bootTextChars=0;
             PlayStats_ShutdownStub(); Backup_Shutdown();
             delete g_clGameInstance; g_clGameInstance=0;
             AcLib_Shutdown();
