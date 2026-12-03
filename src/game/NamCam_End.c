@@ -27,7 +27,7 @@ int NamCam_End(void)
     }
     g_namCam->sock.countdown = 0x78;
     ok = 1;
-    while (g_namCam->sock.busy != 0) {
+    while (g_namCam->sock.state != 0) {
         Frame_PostDrawOverlay();
         NamCam_GetImageHandle(&handle1, 0);
         Frame_UpdatePerFrameState();
@@ -39,7 +39,7 @@ int NamCam_End(void)
     }
     if (ok == 1) {
         g_namCam->sock.countdown = 0x78;
-        while (g_namCam->sock.busy == 0) {
+        while (g_namCam->sock.state == 0) {
             Frame_PostDrawOverlay();
             NamCam_GetImageHandle(&handle2, 0);
             Frame_UpdatePerFrameState();

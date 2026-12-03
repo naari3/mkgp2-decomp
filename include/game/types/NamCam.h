@@ -3,11 +3,11 @@
 
 #include "game/types/NamCamSocket.h"
 
-/* Merged from 3 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* The NAM camera receiver NamCam_Init allocates (g_namCam): the JPEG
+ * capture buffer and the socket state behind it. */
 typedef struct NamCam NamCam;
 struct NamCam {
-    /* 0x000 */ unsigned char frame[0x80000];
+    /* 0x000 */ char frame[0x80000];
     /* 0x80000 */ NamCamSocket sock;
 };
 
