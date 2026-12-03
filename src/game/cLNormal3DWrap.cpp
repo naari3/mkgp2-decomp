@@ -153,27 +153,7 @@ public:
     unsigned char active;
 };
 
-#include "game/types/clNodeManager.h"
-
-class clNormal3DNodeManager : public clNodeManager<char *, clNormal3D *> {
-public:
-    clNormal3DNodeManager();
-    virtual ~clNormal3DNodeManager();
-
-    inline cLNormal3DWrap_Slot *PopFreeSlot()
-    {
-        if (m_freeCount <= 0) {
-            return 0;
-        }
-        m_freeCount--;
-        return m_freeList[m_freeCount];
-    }
-
-    ModelHandle **m_handles;
-    cLNormal3DWrap_Slot *m_slots;
-    cLNormal3DWrap_Slot **m_freeList;
-    int m_freeCount;
-};
+#include "game/types/clNormal3DNodeManager.h"
 
 
 extern "C" void ModelHandle_SetInstance(ModelHandle *h, clNormal3D *instance)

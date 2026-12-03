@@ -2519,9 +2519,6 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__15DebrisResponderF9DebrisVec9DebrisVec": "clItemBoxResponder_SpawnDebris"
   },
-  "src/game/CourseObjectManager_Init.cpp": {
-    "__ct__18cLNormal3DWrap_MgrFv": "__ct__21clNormal3DNodeManagerFv"
-  },
   "src/game/BananaPositionData_Init.cpp": {
     "__ct__8Normal3DFPvi": "__ct__10clNormal3DFPCci",
     "__ct__18BananaPositionDataFi": "BananaPositionData_Init"
