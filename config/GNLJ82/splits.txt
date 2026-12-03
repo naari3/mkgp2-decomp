@@ -4468,25 +4468,10 @@ game/autodata/data_80495FC0.c:
 game/autodata/rodata_8037D9E0.c:
 	.rodata     start:0x8037D9E0 end:0x8037DA90
 
-game/BananaField_Render.c:
-	extab       start:0x800124B0 end:0x800124B8
-	extabindex  start:0x80027314 end:0x80027320
-	.text       start:0x80196AA0 end:0x80196C5C
-
-game/BananaField_CheckCollision.c:
-	extab       start:0x800124B8 end:0x800124C0
-	extabindex  start:0x80027320 end:0x8002732C
-	.text       start:0x80196C5C end:0x80196D9C
-
-game/BananaPositionData_Init.cpp:
-	extab       start:0x800124C0 end:0x800124D8
-	extabindex  start:0x8002732C end:0x80027338
-	.text       start:0x80196D9C end:0x80196F60
-
-game/BananaField_TestHitBox.c:
-	extab       start:0x800124D8 end:0x800124E0
-	extabindex  start:0x80027338 end:0x80027344
-	.text       start:0x80196F60 end:0x80197130
+game/BananaField.c:
+	extab       start:0x800124B0 end:0x800124E0
+	extabindex  start:0x80027314 end:0x80027344
+	.text       start:0x80196AA0 end:0x80197130
 
 game/objview/clWCSnow.cpp:
 	extab       start:0x800124E0 end:0x80012560
