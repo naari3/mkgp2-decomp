@@ -1880,10 +1880,6 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960"
   },
-  "src/game/dtor_801DC460.cpp": {
-    "__dt__14Holder801DC460Fv": "dtor_801DC460",
-    "__dt__13Owned801DC460Fv": "PathCursor_Free"
-  },
   "src/game/clFlowCard.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -2147,11 +2143,6 @@
   },
   "src/game/ModelBank_Destroy.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/PathFollower_dtor.cpp": {
-    "__dt__16PathUser801DC29CFv": "PathFollower_dtor",
-    "__dt__13Owned801DC29CFv": "PathCursor_Free",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clTPLLoad.cpp": {
@@ -6679,24 +6670,6 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/PathFollower_Init.cpp": {
-    "__ct__12PathFollowerFP14FollowerDriveri": "PathFollower_Init",
-    "__ct__14FollowerCursorFPv": "PathCursor_InitFromPath",
-    "__dt__14FollowerCursorFv": "PathCursor_Free",
-    "__dt__19FollowerCursorOwnerFv": "dtor_801DC460",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "@65": "@etb_8001586C",
-    "@66": "@eti_80028358"
-  },
-  "src/game/PathFollower_Update.cpp": {
-    "__ct__14FollowerCursorFPv": "PathCursor_InitFromPath",
-    "__dt__14FollowerCursorFv": "PathCursor_Free",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "@236": "@etb_80015734",
-    "@237": "@eti_80028340"
-  },
   "src/game/KartInfoPanel_Draw.cpp": {
     "__dt__11TextManagerFv": "dtor_800869D0"
   },
@@ -10961,5 +10934,23 @@
     "@54": "@eti_80027320",
     "@106": "@etb_800124D8",
     "@107": "@eti_80027338"
+  },
+  "src/game/PathFollower.cpp": {
+    "__ct__14FollowerCursorFPv": "PathCursor_InitFromPath",
+    "__dt__14FollowerCursorFv": "PathCursor_Free",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__dt__16PathUser801DC29CFv": "PathFollower_dtor",
+    "__dt__13Owned801DC29CFv": "PathCursor_Free",
+    "__ct__12PathFollowerFP14FollowerDriveri": "PathFollower_Init",
+    "__dt__19FollowerCursorOwnerFv": "dtor_801DC460",
+    "@236": "@etb_80015734",
+    "@237": "@eti_80028340",
+    "@256": "@etb_80015844",
+    "@257": "@eti_8002834C",
+    "@280": "@etb_8001586C",
+    "@281": "@eti_80028358",
+    "@288": "@etb_800158D8",
+    "@289": "@eti_80028364"
   }
 }
