@@ -1,7 +1,10 @@
 /*
- * 0x802300CC..0x80230400: clEName3D, the driver name plate shown with a
- * rival's face icon. Owns .rodata 0x803DAE88..0x803DAF98 and the name table
- * plus vtable in .data 0x804EE1C8..0x804EE23C.
+ * 0x802300CC..0x80230644: clEName3D, the driver name plate shown with a
+ * rival's face icon, and clENo3D, the player-number badge next to it.
+ * Owns .rodata 0x803DAE88..0x803DAF98, the name table plus both vtables in
+ * .data 0x804EE1C8..0x804EE248 and .sdata2 0x806DB680..0x806DB6DC: the short
+ * names (-rostr), the badge offsets, the float pool and the "clENo3D" RTTI
+ * name. Built with -inline deferred, so clENo3D comes first in the source.
  */
 
 #include "game/types/size_t.h"
@@ -34,22 +37,15 @@ extern int g_localPcbRole;
 
 #include "game/types/TextManager.h"
 
-extern const char lbl_806DB680[8];
-extern const char lbl_806DB688[8];
-extern const char lbl_806DB690[8];
-extern const char lbl_806DB698[8];
-extern const char lbl_806DB6A0[8];
-extern const char lbl_806DB6A8[8];
-extern const char lbl_806DB6B0[8];
 
 static const char *kNamesJ[13] = {
-    lbl_806DB680, "ルイージ", lbl_806DB688, lbl_806DB690, lbl_806DB698, "キノピオ", "ドンキー",
+    "マリオ", "ルイージ", "ワリオ", "ピーチ", "クッパ", "キノピオ", "ドンキー",
     "ヨッシー", "パックマン", "ミズパック", "アカベイ", "ワルイージ", "まめっち",
 };
 
 static const char *kNamesE[13] = {
-    "ＭＡＲＩＯ", "ＬＵＩＧＩ", "ＷＡＲＩＯ", "ＰＥＡＣＨ", "ＫＩＮＧ", "ＴＯＡＤ", lbl_806DB6A0,
-    "ＹＯＳＨＩ", lbl_806DB6A8, "Ｍｓ．Ｐ", lbl_806DB6B0, "ＷＡＬＵ", "ＭＡＭＥ",
+    "ＭＡＲＩＯ", "ＬＵＩＧＩ", "ＷＡＲＩＯ", "ＰＥＡＣＨ", "ＫＩＮＧ", "ＴＯＡＤ", "ＤＫ",
+    "ＹＯＳＨＩ", "ＰＡＣ", "Ｍｓ．Ｐ", "ＲＥＤ", "ＷＡＬＵ", "ＭＡＭＥ",
 };
 
 static const float kOffsetX[4] = {7.0f, 0.0f, 14.0f, 0.0f};
@@ -72,6 +68,100 @@ public:
     void SetPos(const float *pos);
 };
 
+
+/*
+ * clENo3D (0x80230400..0x80230644): the player-number badge drawn next to a
+ * rival's face icon in network battle mode.
+ */
+static const float kBadgeOffsetX[2] = {-35.0f, -51.0f};
+
+#include "game/types/ResCtrl.h"
+
+void SpriteHandle_DrawOnce(ResCtrl *r, int prio);
+
+/* Badge position; its empty inline dtor is the shared dtor_80036E40. */
+struct ENo3DPos {
+    float x, y, z;
+    ~ENo3DPos() {}
+};
+
+class clENo3D {
+public:
+    virtual ~clENo3D();
+    KartRender *kart;
+    ENo3DPos pos;
+    float scale;
+    int prio;
+    unsigned char enabled;
+    int resId;
+
+    clENo3D(KartRender *k, int p);
+    void Draw();
+    void SetPos(const float *pos);
+    void Reset();
+};
+
+clENo3D::clENo3D(KartRender *k, int p) {
+    kart = k;
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    scale = 1.0f;
+    prio = p;
+    enabled = 1;
+    resId = -1;
+    int slot = k->slot;
+    if (slot != 6) {
+        unsigned char *pcb = (unsigned char *)PcbSlot_GetByIndex(slot);
+        if (((pcb[0] >> 4) & 7) == g_localPcbRole) {
+            resId = slot + 0xC29;
+        }
+    }
+    if (resId < 0) {
+        enabled = 0;
+    }
+    if (g_gameMode != 2) {
+        enabled = 0;
+    }
+}
+
+clENo3D::~clENo3D() {}
+
+void clENo3D::SetPos(const float *p) {
+    pos.x = p[0];
+    pos.y = p[1];
+    pos.z = p[2];
+}
+
+void clENo3D::Draw() {
+    if (enabled) {
+        unsigned char hidden;
+        if ((kart->status->mask & 0x8000000000ULL) == 0) {
+            hidden = 0;
+        } else {
+            hidden = 1;
+        }
+        if (hidden != 1) {
+            float sc = scale;
+            if (!(sc < 0.5f)) {
+                float s = 1.5300002f * sc;
+                float px = kBadgeOffsetX[0] * s + pos.x;
+                float py = pos.y;
+                s *= 0.5f;
+                ResCtrl r;
+                r.textMode = 1;
+                r.resId = resId;
+                r.Show(px, py, pos.z);
+                r.SetScale(s);
+                SpriteHandle_DrawOnce(&r, prio);
+            }
+        }
+    }
+}
+
+void clENo3D::Reset() {}
+
+/* clEName3D (0x802300CC..0x80230400). */
 clEName3D::clEName3D(KartRender *k, int p) {
     kart = k;
     pos.x = 0.0f;

@@ -5530,7 +5530,7 @@ game/clCSSceneNextRaceBT.cpp:
 	.sdata2     start:0x806DB358 end:0x806DB3D0
 
 game/autodata/sdata2_806DB3D0.c:
-	.sdata2     start:0x806DB3D0 end:0x806DB6D4
+	.sdata2     start:0x806DB3D0 end:0x806DB680
 
 game/clCSSceneNextRaceBTTimer.cpp:
 	.text       start:0x80226640 end:0x8022664C
@@ -5624,15 +5624,10 @@ game/EnemyFace_nm4.cpp:
 	.data       start:0x804EE134 end:0x804EE140
 	.sdata      start:0x806D0618 end:0x806D0620
 
-game/EnemyFace_exact5.cpp:
-	extab       start:0x8001BFC0 end:0x8001BFC8
-	extabindex  start:0x8002A8B4 end:0x8002A8C0
-	.text       start:0x8022BF2C end:0x8022BFA8
-
 game/EnmyFaceEffect.cpp:
-	extab       start:0x8001BFC8 end:0x8001C15C
-	extabindex  start:0x8002A8C0 end:0x8002A98C
-	.text       start:0x8022BFA8 end:0x802300C8
+	extab       start:0x8001BFC0 end:0x8001C15C
+	extabindex  start:0x8002A8B4 end:0x8002A98C
+	.text       start:0x8022BF2C end:0x802300C8
 	.ctors      start:0x802E8954 end:0x802E8958
 	.rodata     start:0x803DA710 end:0x803DAE88
 	.data       start:0x804EE140 end:0x804EE1C8
@@ -5644,23 +5639,13 @@ game/FaceIcon_Reset.c:
 	.text       start:0x802300C8 end:0x802300CC
 
 game/EName3D.cpp:
-	extab       start:0x8001C15C end:0x8001C1A0
-	extabindex  start:0x8002A98C end:0x8002A9B0
-	.text       start:0x802300CC end:0x80230400
+	extab       start:0x8001C15C end:0x8001C1DC
+	extabindex  start:0x8002A98C end:0x8002A9D4
+	.text       start:0x802300CC end:0x80230644
 	.rodata     start:0x803DAE88 end:0x803DAF98
-	.data       start:0x804EE1C8 end:0x804EE23C
-	.sdata      start:0x806D0630 end:0x806D0638
-
-game/FaceRing_Reset.c:
-	.text       start:0x80230400 end:0x80230404
-
-game/ENo3D.cpp:
-	extab       start:0x8001C1A0 end:0x8001C1DC
-	extabindex  start:0x8002A9B0 end:0x8002A9D4
-	.text       start:0x80230404 end:0x80230644
-	.data       start:0x804EE23C end:0x804EE248
-	.sdata      start:0x806D0638 end:0x806D0640
-	.sdata2     start:0x806DB6D4 end:0x806DB6DC
+	.data       start:0x804EE1C8 end:0x804EE248
+	.sdata      start:0x806D0630 end:0x806D0640
+	.sdata2     start:0x806DB680 end:0x806DB6DC
 
 game/autodata/sdata2_806DB6E0.c:
 	.sdata2     start:0x806DB6E0 end:0x806DBDA8
