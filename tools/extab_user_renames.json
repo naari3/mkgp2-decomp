@@ -8098,7 +8098,7 @@
   },
   "src/game/Sci2Card_BuildRetryReceiptLine.c": {
     "g_playerData_p23": "g_playerData",
-    "SetCourseParams_bss_805D275C_p23": "SetCourseParams_bss_805D275C",
+    "SetCourseParams_bss_805D275C_p23": "g_playerDataBackup",
     "lbl_80598A60_p23": "g_backupData",
     "Sci2Card_GetReceiptStringEntry_p0": "Sci2Card_GetReceiptStringEntry",
     "Sci2Card_GetResponseStatus_p16": "Sci2Card_GetResponseStatus",

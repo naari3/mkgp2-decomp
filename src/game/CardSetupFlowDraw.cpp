@@ -227,7 +227,7 @@ void clRsCard::Receipt() {
 
 
 #include "game/types/PlayerData.h"
-extern "C" { extern PlayerData g_playerData, SetCourseParams_bss_805D275C; extern char CardSetupFlowResult_data_806D0928[8]; }
+extern "C" { extern PlayerData g_playerData, g_playerDataBackup; extern char CardSetupFlowResult_data_806D0928[8]; }
 void clRsCard::Result() {
     clMnTaskInterface *task = MnTaskManager_Find(this->list.p, 2);
     if (task) {
@@ -249,7 +249,7 @@ void clRsCard::Result() {
             this->state = 13;
         } else {
             PlayerData *player = &g_playerData;
-            *player = SetCourseParams_bss_805D275C;
+            *player = g_playerDataBackup;
             FlowSceneList *list = this->list.p;
             MnTaskManager_Add(list, (clMnTaskInterface *)new clRsCardT1, 0);
             this->state = 6;

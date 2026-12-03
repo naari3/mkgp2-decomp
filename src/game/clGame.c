@@ -4781,7 +4781,7 @@ volatile LatestResult g_latestRaceResult;
 unsigned char g_displayContextBanks[0x20000]; /* four 0x8000 banks */
 #include "game/types/PlayerData.h"
 PlayerData g_playerData;
-unsigned char SetCourseParams_bss_805D275C[0x1DC];
+unsigned char g_playerDataBackup[0x1DC];
 unsigned char RaceSlot_ResetAll_bss_805D2938[0x10];    /* per-slot counters (written 8 wide) */
 RankSlot g_rankSlots[8];
 }
