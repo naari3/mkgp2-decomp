@@ -8327,7 +8327,7 @@
     "selectScale": "global:lbl_8039B180",
     "characterAnims": "global:lbl_8039B18C",
     "statAnims": "global:lbl_8039B1A8",
-    "__ct__13DisplaySpriteFiffUc": "SpriteAnim_Create",
+    "__ct__6SpriteFiiff": "SpriteAnim_Create",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__6SpriteFiii": "Sprite_InitWithAnim",
