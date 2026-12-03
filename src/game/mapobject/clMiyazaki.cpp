@@ -1316,7 +1316,7 @@ extern "C++" int fn_8017D660(int event, int unused, unsigned int item, int unuse
         GXDrawDone();
         while (lbl_806D1640) MapDebugRemoveNode(lbl_806D1640);
         if (lbl_806D1620) {
-            Object_DtorWithGXSync(lbl_806D1620,1);
+            delete lbl_806D1620;
             lbl_806D1620 = 0;
         }
         if (lbl_806CFB7C >= 0) {

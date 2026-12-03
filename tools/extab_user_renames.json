@@ -1,4 +1,7 @@
 {
+  "src/game/CoinSystem_Shutdown.cpp": {
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync"
+  },
   "src/game/clFloatCntSchedule.cpp": {
     "__dt__30VHolder<19clFloatCntScheduler>Fv": "dtor_801FEAB8",
     "__dt__29VHolder<18clFloatCntSchedule>Fv": "dtor_801FEB48",
@@ -9790,6 +9793,7 @@
     "@239": "@eti_800289A0"
   },
   "src/game/mapobject/clMiyazaki.cpp": {
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nw__FUl": "Alloc",
     "__RTTI__11clJobRunner": "data_80491704_data_806CFB88",
