@@ -152,13 +152,7 @@ struct SharedRef {
     }
 };
 
-struct EffectHandle {
-    SharedRef *ref;
-    float f[7];
-
-    EffectHandle();
-    ~EffectHandle();
-};
+#include "game/types/EffectHandle.h"
 
 #include "game/types/Vec2f.h"
 
@@ -235,13 +229,13 @@ EffectHandle::~EffectHandle() {
 
 EffectHandle::EffectHandle() {
     ref = new SharedRef();
-    f[0] = 0.0f;
-    f[1] = 0.0f;
-    f[2] = 0.0f;
-    f[3] = 0.0f;
-    f[4] = 0.0f;
-    f[5] = 0.0f;
-    f[6] = 0.0f;
+    anchor.x = 0.0f;
+    anchor.y = 0.0f;
+    anchor.z = 0.0f;
+    cur.x = 0.0f;
+    cur.y = 0.0f;
+    cur.z = 0.0f;
+    blend = 0.0f;
 }
 
 

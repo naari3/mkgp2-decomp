@@ -4621,6 +4621,7 @@
     "__ct__10KartTireFXFiiP4JObjP4JObjP4JObjP4JObj": "KartTireFX_Ctor"
   },
   "src/game/clCGameKP.cpp": {
+    "__ct__12EffectHandleFv": "EffectHandle_ctor",
     "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
     "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -4663,7 +4664,6 @@
     "__ct__16KartAudioChannelFiiiii": "KartAudioChannel_Init",
     "__ct__7KPRivalFiPv": "KartPreview_ctor",
     "__ct__3HUDFi": "HUD_Init",
-    "__ct__11KPShellPathFv": "EffectHandle_ctor",
     "__ct__11DebrisBurstFv": "DebrisBurst_ctor",
     "__ct__13WeatherSystemFUc": "WeatherSystem_Init",
     "__nw__FUl": "Alloc",

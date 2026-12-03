@@ -1917,7 +1917,7 @@ struct KPRival {
 };
 #include "game/types/HUD.h"
 #include "game/types/WeatherSystem.h"
-struct KPShellPath { char data[0x20]; KPShellPath(); };
+#include "game/types/EffectHandle.h"
 struct DebrisBurst { char data[0x10]; DebrisBurst(); };
 #include "game/types/DemoVfx.h"
 
@@ -1954,7 +1954,7 @@ inline clCGameCoinBase::~clCGameCoinBase() {
 
 
 struct KPShell {
-    KPShellPath *path;
+    EffectHandle *path;
     clNormal3D *model;
     int x8;
     float xC;
@@ -1978,7 +1978,7 @@ struct KPShell {
         x50 = lbl_806D7150;
         x54 = lbl_806D7150;
         x58 = lbl_806D7150;
-        path = new KPShellPath;
+        path = new EffectHandle;
         model = new clNormal3D(s_shellFile, 1);
         clNormal3D_SetFlags(model, 0x40000000, 0);
         x44 = target;
