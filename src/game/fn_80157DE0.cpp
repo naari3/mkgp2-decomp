@@ -17,31 +17,7 @@
 
 #include "game/types/InputState.h"
 
-#include "game/types/MenuTarget.h"
 
-#include "game/types/MenuTarget.h"
-
-typedef struct OptionMenu {
-    char pad0[0x1d];
-    unsigned char toggleEnabled;
-    char pad1E[2];
-    MenuTarget *target;
-    char pad24[0x20];
-    float blink;
-    char pad48[4];
-    bool toggle;
-    char pad4D[3];
-    float fade50;
-    float fade54;
-    unsigned char sel;
-    char pad59[3];
-    float blink2;
-    char pad60[4];
-    int value;
-    char pad68[0x1c];
-    int scroll;
-    int scrollTimer;
-} OptionMenu;
 
 /* TOP-END */
 
@@ -203,7 +179,6 @@ void CardBrowseList_Init(List *l);
 DataBuf *dtor_80157EC0(DataBuf *self, short flag);
 void clCSSceneCardBrowse_Draw(DrawScene *self);
 void clCSSceneCardBrowse_Update(void);
-void CardBrowse_UpdatePage(OptionMenu *self, int mode);
 void CardBrowse_DrawTimeAttackData(void);
 void CardBrowse_DrawVersusData(void);
 void CardBrowse_DrawGrandPrixData(void);
