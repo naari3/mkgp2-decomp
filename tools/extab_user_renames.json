@@ -2269,11 +2269,6 @@
   "src/game/BananaPositionData_Init.cpp": {
     "__ct__11BananaFieldFi": "BananaPositionData_Init"
   },
-  "src/game/FinalLapBanner_Init.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__14FinalLapBannerFPv": "FinalLapBanner_Init"
-  },
   "src/game/Camera_Create.cpp": {
     "@58": "global:lbl_802E9D38",
     "@59": "global:data_803F57E0_data_803F58F0",
@@ -11095,5 +11090,18 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__14DisplayContextFv": "DisplayContext_Init"
+  },
+  "src/game/LapBanner.c": {
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__ct__14FinalLapBannerFPv": "FinalLapBanner_Init",
+    "@48": "@etb_80008ED4",
+    "@49": "@eti_80021A04",
+    "@58": "@etb_80008EDC",
+    "@59": "@eti_80021A10",
+    "@131": "@etb_80008EE4",
+    "@132": "@eti_80021A1C",
+    "@141": "@etb_80008EEC",
+    "@142": "@eti_80021A28"
   }
 }
