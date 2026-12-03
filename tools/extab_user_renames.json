@@ -5109,10 +5109,6 @@
   },
   "src/game/clCSSceneCardBrowse.cpp": {
     "__ct__19clCSSceneCardBrowseFv": "clCSSceneCardBrowse_ctor",
-    "__ct__11SelectBadgeFv": "__ct__19clCSPartsPageChangeFv",
-    "__ct__12SelectPromptFv": "__ct__14clCSPartsPedalFv",
-    "__ct__10SelectItemFi": "__ct__15clCSPartsHandleFi",
-    "__ct__12SelectDriverFii": "__ct__13clCSKartModelFiUc",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "Destroy__19clCSSceneCardBrowseFv": "clCSSceneCardBrowse_Destroy",
