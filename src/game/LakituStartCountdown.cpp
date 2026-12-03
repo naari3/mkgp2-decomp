@@ -1,4 +1,3 @@
-#pragma cplusplus on
 #include "game/types/bitfields.h"
 #include "game/LakituStartPrivate.h"
 extern "C" {
@@ -148,10 +147,6 @@ extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
     if (self->frame >= lbl_806CEDBC) g_lakituStartAnimDone = 1;
     return 1;
 }
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
 /*
  * LakituStart::~LakituStart @ 0x8003DAE0 (size 0x60): deletes the
@@ -160,24 +155,18 @@ extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
  * `#pragma exceptions on` lets CW emit the matching extab (0x800060D0)
  * and extabindex (0x8001FCE8) entries.
  */
-#pragma cplusplus on
 
 #include "game/types/LakituStart.h"
 #include "game/types/clNormal3D.h"
 
 void operator delete(void *p);
 
-#pragma exceptions on
 LakituStart::~LakituStart() {
     if (model != 0) {
         delete model;
     }
 }
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
-#pragma cplusplus on
 LakituStart::LakituStart(const char *desc, int start, float px, float py, float pz) {
     model = 0;
     PSMTXIdentity(matrix);
@@ -205,8 +194,4 @@ LakituStart::LakituStart(const char *desc, int start, float px, float py, float 
     x = px; y = py; z = pz;
     holdFrames = 0;
 }
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 

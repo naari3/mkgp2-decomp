@@ -204,7 +204,6 @@ static inline void SetAnimFrame(VfxSlot *self, float frame)
     }
 }
 
-#pragma exceptions on
 void VfxSlot_TickAnim(VfxSlot *self, int update)
 {
     if (self->slot != 0) {
@@ -252,7 +251,6 @@ extern void cLNormal3DWrap_Slot_SetAnimSpeed(void *slot, float speed);
 extern void GetSpawnPosition(float *out, float x, float y, float z);
 extern void VfxSlot_RegisterDraw(VfxSlot *self);
 
-#pragma exceptions on
 void VfxSlot_BindResource(VfxSlot *self, int resource)
 {
     self->active = 0;

@@ -1,6 +1,4 @@
-#pragma cplusplus on
 #pragma push
-#pragma use_lmw_stmw on
 /* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
 #define TEXTMANAGER_EXTERN_CTOR
 /* Its tables leave Finish/Update/Draw pure (null slots). */
@@ -1035,7 +1033,3 @@ void clMnYesNoWindow::PrintPoolStrings() {
     DebugPrintf("clYTaskManager<clMnTaskInterface>");
 }
 #pragma pop
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif

@@ -6,9 +6,8 @@
 
 /* The jump-distance mini-game (MiniGame "DN"): drive off the ramp, the
  * distance flown past the goal line is scored and paid out in coins.
- * Constructor, Update and Draw are in clCGameDN.cpp; the per-frame physics
- * and the gameplay state machine are JumpDistanceMode_HandlePhysics.c and
- * JumpDistanceMode_UpdateGameplay.c. */
+ * Everything is in clCGameDN.cpp, the per-frame physics, the gameplay state
+ * machine and the landing prediction included. */
 
 struct CarObject;
 struct LakituStart;

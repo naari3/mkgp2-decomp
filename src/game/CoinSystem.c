@@ -239,7 +239,6 @@ extern "C" void CoinRows_DrawTimed(void)
     CoinRows_Draw();
 }
 #pragma pop
-#pragma cplusplus reset
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif
@@ -606,8 +605,6 @@ void CoinSystem_UpdateAll(void)
 }
 
 #pragma cplusplus on
-#pragma push
-#pragma use_lmw_stmw on
 /*
  * 0x8013A534..0x8013A5BC: timed coin system update.
  */
@@ -628,14 +625,10 @@ extern "C" void CoinSystem_TimedUpdate(void)
     ScopedTimer t(0x25);
     CoinSystem_UpdateAll();
 }
-#pragma pop
-#pragma cplusplus reset
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif
 
-#pragma push
-#pragma exceptions off
 /* CoinSystem_RemoveCoins (0x8013A5BC): take up to `n` coins away from
  * `owner`. Coins in state 4 that belong to the owner are counted; every coin
  * of the owner then loses that many from its counter, and coins whose counter
@@ -688,11 +681,8 @@ int CoinSystem_RemoveCoins(CoinKart *owner, int n)
     owner->coins = held;
     return removed;
 }
-#pragma pop
 
 #pragma cplusplus on
-#pragma push
-#pragma use_lmw_stmw on
 /*
  * 0x8013A6F8..0x8013A778: coin system shutdown.
  */
@@ -721,11 +711,6 @@ extern "C" void CoinSystem_Shutdown(void)
     g_coinRows = 0;
     g_coinRowCount = 0;
 }
-#pragma pop
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -743,7 +728,6 @@ extern const char CoinSystem_Init_rodata_8035C240[1080] = { 63, -128, 0, 0, 63, 
  */
 /* TU-local observed ownership and coin-row layouts. */
 C_REGION_END
-#pragma cplusplus on
 void *operator new(size_t);
 void operator delete(void *);
 #include "game/types/CoinSpawn.h"
@@ -855,7 +839,4 @@ fail:
     return 0;
 }
 #pragma pop
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 

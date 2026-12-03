@@ -1,6 +1,4 @@
 #pragma cplusplus on
-#pragma push
-#pragma use_lmw_stmw on
 /*
  * 0x8012A71C..0x8012B394: challenge scene update.
  * Steers the preview driver toward the target lean, blends the driver /
@@ -318,8 +316,6 @@ extern "C" int KartPreview_Update(ChallengeDriver *s, float target)
     }
     return 1;
 }
-#pragma pop
-#pragma cplusplus reset
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif
@@ -529,7 +525,6 @@ extern "C" ChallengeScene *KartPreview_ctor(ChallengeScene *s, int id, void *ani
     return s;
 }
 #pragma pop
-#pragma cplusplus reset
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif

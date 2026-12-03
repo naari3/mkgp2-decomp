@@ -299,7 +299,4 @@ clCamera::clCamera(const char *name) {
         }
     }
 }
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 

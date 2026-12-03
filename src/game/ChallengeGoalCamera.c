@@ -97,11 +97,7 @@ ChallengeGoalCamera::~ChallengeGoalCamera()
         delete scene;
     }
 }
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
-#pragma cplusplus on
 /* ChallengeGoalCamera::ChallengeGoalCamera (0x80124CF4): creates the challenge goal
  * camera scene and starts its camera animation. */
 #include "game/DemoKartScene.h"
@@ -123,8 +119,4 @@ ChallengeGoalCamera::ChallengeGoalCamera()
     }
     self->t = lbl_806D6EA8;
 }
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 

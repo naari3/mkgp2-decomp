@@ -1,4 +1,3 @@
-#pragma cplusplus on
 /* clFlowEntry: Draw, Update, destructor and constructor, 0x801BA318..0x801BA9A0.
  * Deferred compilation emits the definitions below in reverse source order.
  * The compiler owns the vtable, base list, RTTI records and class-name pool;
@@ -169,13 +168,8 @@ void clFlowEntry::Draw() {
     if (timeLeft < 6.0f && fade) SpriteAnim_Draw(fade);
     if (card) ChoicePanel_Draw(card);
 }
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
 /* ---- clFlowEntry_Poll (first in .text: -inline deferred emits in reverse order) ---- */
-#pragma cplusplus on
 #include "game/types/reg_args.h"
 typedef clInputInterface InputPlayer;
 
@@ -242,7 +236,3 @@ extern "C" int clFlowEntry_Poll(clFlowEntry *self) {
     return self->next;
 }
 #pragma pop
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif

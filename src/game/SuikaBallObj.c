@@ -206,5 +206,4 @@ extern "C" SuikaBallObj *SuikaBallObj_Init(SuikaBallObj *self, void *res)
     }
     return self;
 }
-#pragma cplusplus reset
 

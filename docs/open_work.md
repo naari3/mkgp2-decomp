@@ -1833,6 +1833,22 @@ piece of the port's C++ ABI bridge) and from typed members.
   resultscene, -sym on alone not enough for the other three). Retried
   HudResultFlow with an in-class Destroy and no entry: .text comes out in
   extab order (Destroy, Leave, Enter, dtor, ctor), main.dol differs.
+  Pragma review, second lane 2 pass (12-03, late): prune_pragmas.py over
+  all 313 src/game, src/sound and src/ui units that have pragmas (lane 1's
+  ThinkBoxCreate / clEnemyThink, the deferred clFlowCard, the effect claim
+  and BootDispatcher, which mkgp2-pc patches, left out). Removed 215 lines
+  in 39 units (cplusplus on/reset, exceptions on/off, use_lmw_stmw on and
+  the empty `#ifdef __MWERKS__` blocks they left), 29 push/pop pairs with
+  nothing left inside, then 21 lines in 9 more units with --ignore-extab
+  (checked by the full link), and two header lines (RaceHud_support.h,
+  ShadowAreaMgr_private.h). Run the tool without push/pop in --kinds: with
+  them it drops pops and leaves pushes unbalanced. Every code-generation
+  pragma (opt_*, scheduling, optimization_level, optimize_for_size,
+  ppc_unroll_*: 44 lines outside the left-out units) was removed one at a
+  time with the full link: all change main.dol (clFlowCourse's
+  opt_common_subs breaks the link). The other header pragmas were tried the
+  same way and are needed. extab_order: lane 1's retest of the same day
+  stands (all 17 needed); nothing new was tried.
   Duplicate types left by lane 2 (12-03), with the reason: CarObject (7
   copies) is the RTTI class clCarObject, defined in the claimed
   auto_ONKARTHIT_block.c; one header needs that unit. KartRender (6) is a

@@ -42,7 +42,6 @@ void BBox_EnsureChild(BBox *box, int oct) {
     }
 }
 }
-#pragma cplusplus reset
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif

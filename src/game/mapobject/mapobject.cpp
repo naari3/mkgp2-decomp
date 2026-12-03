@@ -392,12 +392,9 @@ extern "C" void clModelMgr_Update(clModelMgr *mgr) {
 }
 
 /* clModel::Update: advances a looping model's frame. */
-#pragma push
-#pragma exceptions off
 void clModel::Update() {
     UpdateFrame();
 }
-#pragma pop
 
 typedef struct Inner Inner;
 extern "C" void __dt__12clModelGroupFv(Inner *p, short flag);

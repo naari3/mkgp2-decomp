@@ -99,39 +99,22 @@ void Curve_SinArcPoint(const Vec3f *a, const Vec3f *b, const Vec3f *c, Vec3f *ou
 
 #pragma cplusplus on
 extern "C" void MObj_SetRenderModeFlags(FlagObj *obj, unsigned int flags);
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" int MObjDefaultClass_Override(void);
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" void MObjDefaultClass_Restore(void);
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" void SetMObjFlag(HSD_MObj *mobj, unsigned char v);
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" void SetJObjDObjsFlag(HSD_JObj *jobj, unsigned char v);
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char v);
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" void AdjustColorMObj_InitClass(void);
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc);
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *arg, void **list);
-#pragma cplusplus reset
 
 /* LUT_Sin12Bit
  *
@@ -145,7 +128,6 @@ extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *arg, void **list
  * CW auto-emit the singleton extab + extabindex entries (one each).
  */
 
-#pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
 
@@ -243,7 +225,6 @@ extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *arg, void **list
 }
 
 #pragma pop
-#pragma cplusplus reset
 
 void Curve_SinArcPoint(const Vec3f *a, const Vec3f *b, const Vec3f *c, Vec3f *out, float t) {
     Vec3f dir;

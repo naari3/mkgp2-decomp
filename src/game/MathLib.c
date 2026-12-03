@@ -936,7 +936,6 @@ void Vec3_Lerp(float *out, const float *first, const float *second, float t)
 
 /* ---- Vec3_Normalize_SafeXZY.c ---- */
 
-#pragma exceptions on
 void Vec3_Normalize_SafeXZY(float *dst, float *src) {
     float mag = Vec3_Magnitude((void *)src);
 
@@ -967,7 +966,6 @@ static inline float Vec3_sqrtf(float x) {
     return x;
 }
 
-#pragma exceptions on
 void Vec3_ToYawPitch(float *v, float *outPitch, float *outYaw) {
     float horizontal = Vec3_sqrtf(v[0] * v[0] + v[2] * v[2]);
     float up = -v[1];
@@ -980,7 +978,6 @@ void Vec3_ToYawPitch(float *v, float *outPitch, float *outYaw) {
 /* Same compiler setup as Vec3_ToYawPitch.c: GC/2.7; the const source lets the
  * loads schedule ahead of the LR save. */
 
-#pragma exceptions on
 float Vec3_ToYaw(const float *v) {
     return atan2(v[0], v[2]);
 }
@@ -991,7 +988,6 @@ float Vec3_ToYaw(const float *v) {
  * pairing sinks the prologue stores below the vector loads. GC/1.3.2 keeps
  * them at the top. */
 
-#pragma exceptions on
 float Vec3_ToPitch(const float *v) {
     return atan2(-v[1], Vec3_sqrtf(v[0] * v[0] + v[2] * v[2]));
 }
@@ -1002,7 +998,6 @@ float Vec3_HorizontalMagnitude(const float *v) {
 
 /* ---- Vec3_Magnitude_Wrapper.c ---- */
 
-#pragma exceptions on
 float Vec3_Magnitude_Wrapper(void *vec) {
     return Vec3_Magnitude(vec);
 }
@@ -1079,7 +1074,6 @@ void Vec2_RotateX(Vec3 *out, const Vec3 *in, float angle) {
 /* ---- Vec3_Subtract_DestFirst.c ---- */
 extern void PSVECAdd(float *a, float *b, float *dst);
 
-#pragma exceptions on
 void Vec3_Subtract_DestFirst(float *dst, float *a, float *b) {
     Vec3_Subtract((void *)a, (void *)b, (void *)dst);
 }
@@ -1103,7 +1097,6 @@ void Vec3_Copy(float *dst, const float *src) {
 /* ---- Rand_RangeInt.c ---- */
 extern int Rand15(void);
 
-#pragma exceptions on
 int Rand_RangeInt(int min, int max) {
     int value = min + ((max - min + 1) * Rand15()) / 32767;
     if (max < value) {
@@ -1114,7 +1107,6 @@ int Rand_RangeInt(int min, int max) {
 
 /* ---- Rand_RangeIntMax.c ---- */
 
-#pragma exceptions on
 int Rand_RangeIntMax(int max)
 {
     int value = ((max + 1) * Rand15()) / 32767;

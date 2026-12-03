@@ -1,4 +1,3 @@
-#pragma cplusplus on
 #include "game/SpritePairOwner.h"
 void SpritePairOwner::Tick() {
     alpha += speed;
@@ -21,15 +20,8 @@ void SpritePairOwner::Reset() {
     alpha=0.0f; speed=0.0f;
     Tick();
 }
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
-#pragma push
-#pragma exceptions off
 /* SpritePairOwner: alpha fade speed per tick. */
-#pragma cplusplus on
 #include "game/types/SpritePairOwner.h"
 
 extern "C" {
@@ -44,12 +36,7 @@ void SpritePairOwner_FadeIn(SpritePairOwner *self) {
     self->speed = lbl_806DB9EC;
 }
 }
-#pragma pop
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
-#pragma cplusplus on
 #pragma use_lmw_stmw on
 SpritePairOwner::~SpritePairOwner() {
     for (int i=0; i<2; ++i) {
@@ -85,8 +72,4 @@ SpritePairOwner::SpritePairOwner(int back, int front, int backHandle, int frontH
         resources[0]=frontHandle;
     }
 }
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
