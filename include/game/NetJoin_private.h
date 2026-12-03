@@ -38,7 +38,7 @@ struct TextSprite {
     TextManager *tm() { return (TextManager *)this; }
 };
 
-#include "game/types/SceneObj.h"
+#include "game/types/SpritePairOwner.h"
 
 #include "game/types/clCSPartsContPlayerBT.h"
 
@@ -102,12 +102,12 @@ void clFlowKart_SetupTextLayout(FlowPanel *p, int layout);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int mode);
 const char *GetTextureByIdAndLang(unsigned int id, int lang);
-void SpritePairOwner_SetFrontPos(SceneObj *p, float a, float b);
-void SpritePairOwner_SetFrontHandlePos(SceneObj *p, float a, float b);
-void SpritePairOwner_SetBackPos(SceneObj *p, float a, float b);
-void SpritePairOwner_SetBackHandlePos(SceneObj *p, float a, float b);
-void SpritePairOwner_Reset(SceneObj *p);
-void SpritePairOwner_FadeIn(SceneObj *p);
+void SpritePairOwner_SetFrontPos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetBackPos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_SetBackHandlePos(SpritePairOwner *p, float a, float b);
+void SpritePairOwner_Reset(SpritePairOwner *p);
+void SpritePairOwner_FadeIn(SpritePairOwner *p);
 void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 void UiSE_CountdownTick(int t);
 void UiSE_Decide2(void);
@@ -216,7 +216,7 @@ struct clCSSceneNextRaceBT : clSceneInterface {
     FlowPanel *panel;
     SpriteBox *box;
     TextSprite *text;
-    SceneObj *prompt;
+    SpritePairOwner *prompt;
     NetJoinPopup *popup;
     clCSSceneNextRaceBT();
     ~clCSSceneNextRaceBT();

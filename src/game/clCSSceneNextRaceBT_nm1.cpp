@@ -37,7 +37,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     text->visible = 1;
     TexMgr_SetTexture((TextManager *)text, GetTextureByIdAndLang(0x74, -1));
     TexMgr_SetPos(text->tm(), scroll, lbl_806DB374);
-    prompt = new SceneObj(0x73, 0x14, 0x1B1F, 0x1B1E, 1);
+    prompt = new SpritePairOwner(0x73, 0x14, 0x1B1F, 0x1B1E, 1);
     SpritePairOwner_SetFrontPos(prompt, lbl_806DB38C, lbl_806DB390);
     SpritePairOwner_SetFrontHandlePos(prompt, lbl_806DB394, lbl_806DB398);
     SpritePairOwner_SetBackPos(prompt, lbl_806DB39C, lbl_806DB390);

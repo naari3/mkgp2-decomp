@@ -18,6 +18,7 @@ struct SpritePairOwner {
     SpritePairOwner(int back, int front, int backHandle, int frontHandle, int layer);
     ~SpritePairOwner();
     void Tick();
+    void Draw();
     void Reset();
 };
 
