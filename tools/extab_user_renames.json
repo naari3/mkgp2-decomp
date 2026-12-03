@@ -7838,7 +7838,7 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/FigureSlot_Tick.cpp": {
-    "__ct__12FigureSpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
