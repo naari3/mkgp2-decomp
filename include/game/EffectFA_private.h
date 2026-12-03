@@ -2,24 +2,7 @@
 #define EFFECT_FA_PRIVATE_H
 #include "game/mapobject/mapobject.h"
 
-struct MapEffectPart {
-    HSD_JObj *joint;
-    int frame;
-    float time, x, scale, y;
-};
-struct MapEffectFA {
-    Vec3f position;
-    float radius;
-    unsigned char active, released;
-    char pad12[2];
-    int state;
-    float timer, phase, alpha, yaw;
-    unsigned char soundPlayed;
-    char pad29[3];
-    MapEffectPart parts[6];
-    MapEffectFA();
-    ~MapEffectFA();
-};
+#include "game/types/MapEffectFA.h"
 struct MapEffectDef {
     int model;
     const char *joint;
