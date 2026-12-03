@@ -26,7 +26,7 @@ typedef float Mtx[3][4];
 
 #include "game/types/clNormal3D.h"
 
-#include "game/types/AnimCtrl.h"
+#include "game/types/clMapAnimManager.h"
 
 #include "game/types/KartDriver.h"
 
@@ -104,9 +104,8 @@ KartDriver *GetKartSlotKartVariant(int slot);
 void *GetPlayerCarObject(void);
 KartDriver *CarObject_GetRenderObj(void *car);
 const float *KartDriver_GetKartRootMtx(KartDriver *k);
-void Update__8GateAnimFv(AnimCtrl *a);
-void TaskBucket_SeekMapAnims(AnimCtrl *a, int b, int frame);
-void MapAnim_LoadGroup(AnimCtrl *a, const char *file, int b, clNormal3D *m, const char **names);
+void TaskBucket_SeekMapAnims(clMapAnimManager *a, int b, int frame);
+void MapAnim_LoadGroup(clMapAnimManager *a, const char *file, int b, clNormal3D *m, const char **names);
 void SoundMgr_PlaySE(int id);
 void SoundMgr_SetPos(int id, Vec3f *pos);
 void SoundMgr_SetVolumeScale(int id, float vol);
@@ -273,7 +272,7 @@ clDNBress::clDNBress(HSD_JObj *) {
     if (g_reverseRoundFlag == 1) {
         type++;
     }
-    anim = new AnimCtrl;
+    anim = new clMapAnimManager;
     if (type == 0) {
         model = new clNormal3D(lbl_803D01BC, 0);
         MapAnim_LoadGroup(anim, lbl_803D01BC, 0, model, (const char **)lbl_803D01DC);
@@ -345,7 +344,7 @@ clDNBress::~clDNBress() {
 }
 
 void clDNBress::Breathe() {
-    Update__8GateAnimFv(anim);
+    anim->Update();
     hidden = 1;
     KartDriver *k;
     if ((k = g_playerRenderObj) != 0) {
@@ -617,7 +616,7 @@ void clDNBress::Update() {
         break;
     }
     case 1:
-        Update__8GateAnimFv(anim);
+        anim->Update();
         Tick();
         if (timer == 0) {
             timer = 0;
@@ -648,7 +647,7 @@ void clDNBress::Update() {
         Breathe();
         break;
     case 3:
-        Update__8GateAnimFv(anim);
+        anim->Update();
         Tick();
         if (timer == 0) {
             x4c = 2;
