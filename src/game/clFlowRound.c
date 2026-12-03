@@ -28,8 +28,8 @@ struct RoundSlot {
 struct SprFlag {
     Sprite *spr;
     unsigned char visible;
-    unsigned char x5;
-    int x8;
+    unsigned char fadingOut; /* 0 fading in, 1 fading out (over 8 frames) */
+    int fadeFrame;
     inline SprFlag();
 };
 
@@ -47,22 +47,22 @@ struct clFlowRound : clFlowProcess {
     int nextScene;
     int titleState;
     int titleIndex;
-    Sprite *spr88;
+    Sprite *title;          /* the round title (s_roundTitle) */
     unsigned char timerOn;
     float timeLeft;
-    ResCtrl layer94;
+    ResCtrl cupPanel;       /* cup picture, by how far the cup is cleared */
     Sprite *sprEC;
     Sprite *sprF0;
-    ResCtrl layerF4;
+    ResCtrl modePanel;      /* mode 1 only (0x15F4); 0x1ECD (nothing) otherwise */
     unsigned char mode;
-    float alpha150;
-    float alpha154;
-    float alpha158;
-    Sprite *spr15C;
-    Sprite *spr160;
-    unsigned char show164;
-    unsigned char show165;
-    SprFlag *flag168;
+    float cupBannerAlpha;
+    float courseAlpha;
+    float mirrorLabelAlpha;
+    Sprite *arrowLeft;
+    Sprite *arrowRight;
+    unsigned char showArrowLeft;
+    unsigned char showArrowRight;
+    SprFlag *modeFlag;      /* mode 1 only */
     clFlowRound();
     virtual ~clFlowRound();
     virtual int Update();
@@ -439,30 +439,30 @@ void clFlowRound::Draw() {
     if (self->spr28 != 0) {
         SpriteAnim_Draw(self->spr28);
     }
-    if (self->spr88 != 0) {
-        SpriteAnim_Draw(self->spr88);
+    if (self->title != 0) {
+        SpriteAnim_Draw(self->title);
     }
     if (self->sprEC != 0) {
         SpriteAnim_Draw(self->sprEC);
     }
-    SpriteHandle_DrawOnce(&self->layer94, 5);
-    SpriteHandle_DrawOnce(&self->layerF4, 5);
+    SpriteHandle_DrawOnce(&self->cupPanel, 5);
+    SpriteHandle_DrawOnce(&self->modePanel, 5);
 
     cup = g_cupRoundResRow[g_cupId];
     SprSlot_Create(g_roundMirrorLabels[self->round], 5, 0, 0, 0);
     SprSlot_SetPos(lbl_806D9D4C, lbl_806D9D50);
-    SprSlot_SetColor(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->alpha158);
+    SprSlot_SetColor(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->mirrorLabelAlpha);
     SprSlot_Commit();
 
     SprSlot_Create(g_cupBannerRes[cup], 5, 0, 0, 0);
     SprSlot_SetPos(lbl_806D9D54, lbl_806D9D58);
-    SprSlot_SetColor(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->alpha150);
+    SprSlot_SetColor(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->cupBannerAlpha);
     SprSlot_Commit();
 
     SprSlot_Create(GetCourseShortIdByCupAndMirror(g_cupId, self->round), 5, 0, 0, 0);
     SprSlot_SetPos(lbl_806D9D5C, lbl_806D9D60);
     SprSlot_SetScale(lbl_806D9D64, lbl_806D9D64);
-    SprSlot_SetColor(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->alpha154);
+    SprSlot_SetColor(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->courseAlpha);
     SprSlot_Commit();
 
     if (self->round % 2 == 0 && self->slots[self->round].spr != 0) {
@@ -476,14 +476,14 @@ void clFlowRound::Draw() {
     if (self->round % 2 == 1 && self->slots[self->round].spr != 0) {
         DrawSprite(self->slots[self->round].spr);
     }
-    if (self->flag168 != 0 && self->flag168->visible != 0) {
-        SpriteAnim_Draw(self->flag168->spr);
+    if (self->modeFlag != 0 && self->modeFlag->visible != 0) {
+        SpriteAnim_Draw(self->modeFlag->spr);
     }
-    if (self->spr15C != 0 && self->show164 == 1) {
-        SpriteAnim_Draw(self->spr15C);
+    if (self->arrowLeft != 0 && self->showArrowLeft == 1) {
+        SpriteAnim_Draw(self->arrowLeft);
     }
-    if (self->spr160 != 0 && self->show165 == 1) {
-        SpriteAnim_Draw(self->spr160);
+    if (self->arrowRight != 0 && self->showArrowRight == 1) {
+        SpriteAnim_Draw(self->arrowRight);
     }
 }
 
@@ -541,46 +541,46 @@ static inline void SetScale(Sprite *spr, float x, float y) {
 }
 
 static inline void PlaceArrows(clFlowRound *self) {
-    self->show164 = 0;
-    if (self->spr15C != 0) {
-        SetPos(self->spr15C, clFlowRound_Update_rodata_8039B338[self->round].lx, clFlowRound_Update_rodata_8039B338[self->round].ly);
-        self->spr15C->rot = lbl_806D9D08 * clFlowRound_Update_rodata_8039B338[self->round].lrot;
+    self->showArrowLeft = 0;
+    if (self->arrowLeft != 0) {
+        SetPos(self->arrowLeft, clFlowRound_Update_rodata_8039B338[self->round].lx, clFlowRound_Update_rodata_8039B338[self->round].ly);
+        self->arrowLeft->rot = lbl_806D9D08 * clFlowRound_Update_rodata_8039B338[self->round].lrot;
         if (self->round != 0) {
-            self->show164 = 1;
+            self->showArrowLeft = 1;
         }
     }
-    self->show165 = 0;
-    if (self->spr160 != 0) {
-        SetPos(self->spr160, clFlowRound_Update_rodata_8039B338[self->round].rx, clFlowRound_Update_rodata_8039B338[self->round].ry);
-        self->spr160->rot = lbl_806D9D08 * clFlowRound_Update_rodata_8039B338[self->round].rrot;
+    self->showArrowRight = 0;
+    if (self->arrowRight != 0) {
+        SetPos(self->arrowRight, clFlowRound_Update_rodata_8039B338[self->round].rx, clFlowRound_Update_rodata_8039B338[self->round].ry);
+        self->arrowRight->rot = lbl_806D9D08 * clFlowRound_Update_rodata_8039B338[self->round].rrot;
         if (self->round != 3 && self->round < self->unlocked - 1) {
-            self->show165 = 1;
+            self->showArrowRight = 1;
         }
     }
 }
 
 static inline void SetTitle(clFlowRound *self, int idx) {
-    if (self->spr88 != 0 && self->titleState == 1) {
+    if (self->title != 0 && self->titleState == 1) {
         self->titleIndex = idx;
-        Sprite_SetupAnim(self->spr88, 0x1BF, 0, 0);
-        Sprite_SetAnimParam(self->spr88, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
-        SpriteAnim_Preload(self->spr88);
-        SpriteAnim_SetFlag(self->spr88, 1);
+        Sprite_SetupAnim(self->title, 0x1BF, 0, 0);
+        Sprite_SetAnimParam(self->title, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
+        SpriteAnim_Preload(self->title);
+        SpriteAnim_SetFlag(self->title, 1);
     }
 }
 
 static inline void ShowFlag(SprFlag *flag) {
-    if (flag->visible != 1 || flag->x5 != 0) {
+    if (flag->visible != 1 || flag->fadingOut != 0) {
         flag->visible = 1;
-        flag->x5 = 0;
-        flag->x8 = 0;
+        flag->fadingOut = 0;
+        flag->fadeFrame = 0;
     }
 }
 
 static inline void HideFlag(SprFlag *flag) {
-    if (flag->visible != 0 && flag->x5 != 1) {
-        flag->x5 = 1;
-        flag->x8 = 0;
+    if (flag->visible != 0 && flag->fadingOut != 1) {
+        flag->fadingOut = 1;
+        flag->fadeFrame = 0;
     }
 }
 
@@ -608,14 +608,14 @@ int clFlowRound::Update() {
     case 0:
         if (self->phaseTimer <= 12) {
             t = (lbl_806D9D1C * (float)self->phaseTimer) / lbl_806D9D20;
-            self->layer94.Show(lbl_806D9D68 - t, lbl_806D9D6C, lbl_806D9D28);
+            self->cupPanel.Show(lbl_806D9D68 - t, lbl_806D9D6C, lbl_806D9D28);
             if (self->sprF0 != 0) {
                 self->sprF0->x = lbl_806D9D70 + t;
             }
-            self->layerF4.Show(lbl_806D9D74 + t, lbl_806D9D78, lbl_806D9D28);
+            self->modePanel.Show(lbl_806D9D74 + t, lbl_806D9D78, lbl_806D9D28);
         }
         if (self->phaseTimer >= 3 && self->phaseTimer <= 8) {
-            self->alpha150 = (float)(self->phaseTimer - 3) / lbl_806D9D7C;
+            self->cupBannerAlpha = (float)(self->phaseTimer - 3) / lbl_806D9D7C;
         }
         if (self->phaseTimer >= 20 && self->phaseTimer <= 25) {
             t = ((float)self->phaseTimer - lbl_806D9D80) / lbl_806D9D7C;
@@ -628,8 +628,8 @@ int clFlowRound::Update() {
             if (self->sprEC != 0) {
                 self->sprEC->alpha = t;
             }
-            self->alpha154 = t;
-            self->alpha158 = t;
+            self->courseAlpha = t;
+            self->mirrorLabelAlpha = t;
         }
         if (self->phaseTimer == 30) {
             RoundTiles_SetState(self, self->round, 4);
@@ -641,7 +641,7 @@ int clFlowRound::Update() {
             self->nextPhase = 1;
             SetRumbleOutput(0, 1);
             if (self->mode == 1 && self->round <= 1) {
-                flag = self->flag168;
+                flag = self->modeFlag;
                 if (flag != 0) {
                     ShowFlag(flag);
                 }
@@ -665,7 +665,7 @@ int clFlowRound::Update() {
             PlaceArrows(self);
             SetTitle(self, self->round);
             PlaySelectChangeSE();
-            flag = self->flag168;
+            flag = self->modeFlag;
             if (flag != 0) {
                 if (self->mode == 1 && self->round <= 1) {
                     if (flag->visible == 0) {
@@ -710,8 +710,8 @@ int clFlowRound::Update() {
                 }
                 self->timeLeft = lbl_806D9D48;
                 PlayDecideSE();
-                self->show164 = 0;
-                self->show165 = 0;
+                self->showArrowLeft = 0;
+                self->showArrowRight = 0;
             }
             FlowTimer_Set(self->timeLeft);
             next = self->nextScene;
@@ -747,7 +747,7 @@ int clFlowRound::Update() {
                 unsigned char al = (int)(lbl_806D9D84 * t);
                 unsigned int c = 0xFFFFFF00 | al;
 
-                self->layer94.SetColor(c);
+                self->cupPanel.SetColor(c);
             }
         }
         if (self->phaseTimer >= 40) {
@@ -756,7 +756,7 @@ int clFlowRound::Update() {
                 unsigned char al = (int)(lbl_806D9D84 * t);
                 unsigned int c = 0xFFFFFF00 | al;
 
-                self->layerF4.SetColor(c);
+                self->modePanel.SetColor(c);
             }
         }
         if (self->phaseTimer == 45) {
@@ -764,15 +764,15 @@ int clFlowRound::Update() {
             Sprite_SetAnimParam(self->sprF0, 0x1AD4, 0x1AE4);
             RoundTiles_SetState(self, self->round, 6);
             FlowCaption_Exit();
-            if (self->spr88 != 0 && self->titleState == 1) {
+            if (self->title != 0 && self->titleState == 1) {
                 self->titleState = 2;
-                Sprite_SetupAnim(self->spr88, 0x83, 0, 0);
-                Sprite_SetAnimParam(self->spr88, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
-                SpriteAnim_Preload(self->spr88);
+                Sprite_SetupAnim(self->title, 0x83, 0, 0);
+                Sprite_SetAnimParam(self->title, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
+                SpriteAnim_Preload(self->title);
             }
             self->phaseTimer = 0;
             self->nextPhase = 1;
-            flag = self->flag168;
+            flag = self->modeFlag;
             if (flag != 0) {
                 HideFlag(flag);
             }
@@ -781,13 +781,13 @@ int clFlowRound::Update() {
         break;
     case 3:
         if (self->phaseTimer <= 5) {
-            self->alpha154 = lbl_806D9D28 - (float)self->phaseTimer / lbl_806D9D7C;
+            self->courseAlpha = lbl_806D9D28 - (float)self->phaseTimer / lbl_806D9D7C;
         }
         if (self->phaseTimer <= 6) {
-            self->alpha150 = lbl_806D9D28 - (float)self->phaseTimer / lbl_806D9D88;
+            self->cupBannerAlpha = lbl_806D9D28 - (float)self->phaseTimer / lbl_806D9D88;
         }
         if (self->phaseTimer <= 7) {
-            self->alpha158 = lbl_806D9D28 - (float)self->phaseTimer / lbl_806D9D8C;
+            self->mirrorLabelAlpha = lbl_806D9D28 - (float)self->phaseTimer / lbl_806D9D8C;
         }
         if (self->phaseTimer == 15) {
             self->sprF0->x = lbl_806D9D90;
@@ -797,27 +797,27 @@ int clFlowRound::Update() {
         }
         break;
     }
-    flag = self->flag168;
+    flag = self->modeFlag;
     if (flag != 0 && flag->visible != 0) {
-        if (flag->x8 <= 8) {
-            if (flag->x5 == 0) {
-                t = (float)flag->x8 * lbl_806D9D94;
+        if (flag->fadeFrame <= 8) {
+            if (flag->fadingOut == 0) {
+                t = (float)flag->fadeFrame * lbl_806D9D94;
             } else {
-                t = lbl_806D9D28 - (float)flag->x8 * lbl_806D9D94;
+                t = lbl_806D9D28 - (float)flag->fadeFrame * lbl_806D9D94;
             }
             flag->spr->alpha = t;
-            if (flag->x8++ == 8 && flag->x5 != 0) {
+            if (flag->fadeFrame++ == 8 && flag->fadingOut != 0) {
                 flag->visible = 0;
-                flag->x5 = 0;
+                flag->fadingOut = 0;
             }
         }
         Sprite_AdvanceAnim(flag->spr, lbl_806D9D18);
     }
-    if (self->spr15C != 0) {
-        Sprite_AdvanceAnim(self->spr15C, lbl_806D9D18);
+    if (self->arrowLeft != 0) {
+        Sprite_AdvanceAnim(self->arrowLeft, lbl_806D9D18);
     }
-    if (self->spr160 != 0) {
-        Sprite_AdvanceAnim(self->spr160, lbl_806D9D18);
+    if (self->arrowRight != 0) {
+        Sprite_AdvanceAnim(self->arrowRight, lbl_806D9D18);
     }
     if (self->sprF0 != 0) {
         Sprite_AdvanceAnim(self->sprF0, lbl_806D9D18);
@@ -885,14 +885,14 @@ int clFlowRound::Update() {
             }
         }
     }
-    if (self->spr88 != 0 && Sprite_AdvanceAnim(self->spr88, lbl_806D9D18) == 0) {
+    if (self->title != 0 && Sprite_AdvanceAnim(self->title, lbl_806D9D18) == 0) {
         if (self->titleState == 0) {
             self->titleState++;
             SetTitle(self, self->titleIndex);
         }
         if (self->titleState == 2) {
-            Sprite_Destroy(self->spr88, 1);
-            self->spr88 = 0;
+            Sprite_Destroy(self->title, 1);
+            self->title = 0;
             self->titleState++;
         }
     }
@@ -903,8 +903,8 @@ int clFlowRound::Update() {
 
 inline SprFlag::SprFlag() {
     visible = 0;
-    x5 = 0;
-    x8 = 0;
+    fadingOut = 0;
+    fadeFrame = 0;
     spr = new Sprite(0x9E, 1, lbl_806D9DAC, lbl_806D9DAC, 1.0f, 1.0f, 0.0f, 0.0f);
 }
 
@@ -973,14 +973,14 @@ clFlowRound::clFlowRound() {
     self->phaseTimer = 0;
     self->spr28 = 0;
     self->sprEC = 0;
-    self->flag168 = 0;
-    self->spr88 = 0;
+    self->modeFlag = 0;
+    self->title = 0;
     self->titleState = 0;
     self->timerOn = 0;
     self->timeLeft = lbl_806D9D80;
-    self->alpha150 = lbl_806D9D38;
-    self->alpha154 = lbl_806D9D38;
-    self->alpha158 = lbl_806D9D38;
+    self->cupBannerAlpha = lbl_806D9D38;
+    self->courseAlpha = lbl_806D9D38;
+    self->mirrorLabelAlpha = lbl_806D9D38;
     self->spr28 = new Sprite(0x1C0, 1, lbl_806D9D98, lbl_806D9D9C, 1.0f, 1.0f, 0.0f, 0.0f);
     for (i = 3; i >= 0; i--) {
         if (RoundIsUnlocked(&g_playerData, base + i) == 1) {
@@ -995,15 +995,15 @@ clFlowRound::clFlowRound() {
     if (RoundCupIsCompleted(&g_playerData, g_ccClass, g_cupId, self->mode == 1 ? 1 : 0)) {
         level = 2;
     }
-    self->layer94.resId = clFlowRound_Init_rodata_8039B308[g_cupId - 1][level];
-    self->layer94.flag = 1;
-    self->layer94.x = lbl_806D9D68;
-    self->layer94.y = lbl_806D9D6C;
-    self->layer94.z = lbl_806D9D28;
-    self->layer94.colors[0] = -1;
-    self->layer94.colors[1] = -1;
-    self->layer94.colors[2] = -1;
-    self->layer94.colors[3] = -1;
+    self->cupPanel.resId = clFlowRound_Init_rodata_8039B308[g_cupId - 1][level];
+    self->cupPanel.flag = 1;
+    self->cupPanel.x = lbl_806D9D68;
+    self->cupPanel.y = lbl_806D9D6C;
+    self->cupPanel.z = lbl_806D9D28;
+    self->cupPanel.colors[0] = -1;
+    self->cupPanel.colors[1] = -1;
+    self->cupPanel.colors[2] = -1;
+    self->cupPanel.colors[3] = -1;
     if (RoundIsUnlocked(&g_playerData, self->mode == 1 ? 7 : 3) == 1) {
         self->sprEC = new Sprite(0x85, 1, lbl_806D9DA0, lbl_806D9DA4, 1.0f, 1.0f, 0.0f, 0.0f);
     }
@@ -1015,20 +1015,20 @@ clFlowRound::clFlowRound() {
         spr = self->sprF0;
         spr->x = lbl_806D9D70;
         spr->y = lbl_806D9D78;
-        self->layerF4.resId = 0x15F4;
-        self->layerF4.flag = 1;
-        self->layerF4.x = lbl_806D9D74;
-        self->layerF4.y = lbl_806D9D78;
-        self->layerF4.z = lbl_806D9D28;
+        self->modePanel.resId = 0x15F4;
+        self->modePanel.flag = 1;
+        self->modePanel.x = lbl_806D9D74;
+        self->modePanel.y = lbl_806D9D78;
+        self->modePanel.z = lbl_806D9D28;
     } else {
-        self->layerF4.resId = 0x1ECD;
+        self->modePanel.resId = 0x1ECD;
     }
-    self->spr15C = new Sprite(0x9C, 1, lbl_806D9D38, lbl_806D9D38, lbl_806D9D3C, lbl_806D9D3C, lbl_806D9D38, lbl_806D9D28);
-    self->spr160 = new Sprite(0x9C, 1, lbl_806D9D38, lbl_806D9D38, lbl_806D9D3C, lbl_806D9D3C, lbl_806D9D38, lbl_806D9D28);
-    self->show164 = 0;
-    self->show165 = 0;
+    self->arrowLeft = new Sprite(0x9C, 1, lbl_806D9D38, lbl_806D9D38, lbl_806D9D3C, lbl_806D9D3C, lbl_806D9D38, lbl_806D9D28);
+    self->arrowRight = new Sprite(0x9C, 1, lbl_806D9D38, lbl_806D9D38, lbl_806D9D3C, lbl_806D9D3C, lbl_806D9D38, lbl_806D9D28);
+    self->showArrowLeft = 0;
+    self->showArrowRight = 0;
     if (self->mode == 1) {
-        self->flag168 = new SprFlag;
+        self->modeFlag = new SprFlag;
     }
     if (input_state() != 0) {
         InputState *state = input_state();
@@ -1042,13 +1042,13 @@ clFlowRound::clFlowRound() {
     FlowCaption_Decide(0);
     InitBGM();
     SetupBgSprites(1);
-    if (self->spr88 == 0) {
+    if (self->title == 0) {
         self->titleState = 0;
         self->titleIndex = 0;
-        self->spr88 = new Sprite(0x84, 0, 0);
-        Sprite_SetAnimParam(self->spr88, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
-        SpriteAnim_Preload(self->spr88);
-        spr = self->spr88;
+        self->title = new Sprite(0x84, 0, 0);
+        Sprite_SetAnimParam(self->title, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
+        SpriteAnim_Preload(self->title);
+        spr = self->title;
         spr->x = lbl_806D9D10;
         spr->y = lbl_806D9D14;
     }
@@ -1072,14 +1072,14 @@ clFlowRound::~clFlowRound() {
     FlowTimer_Set(lbl_806D9D48);
     ReleaseResource(g_cupBannerRes[g_cupRoundResRow[g_cupId]]);
     ReleaseResource(g_roundMirrorLabels[0]);
-    Sprite_Destroy(spr160, 1);
-    Sprite_Destroy(spr15C, 1);
+    Sprite_Destroy(arrowRight, 1);
+    Sprite_Destroy(arrowLeft, 1);
     Sprite_Destroy(sprEC, 1);
-    Sprite_Destroy(spr88, 1);
+    Sprite_Destroy(title, 1);
     Sprite_Destroy(spr28, 1);
     Sprite_Destroy(sprF0, 1);
     {
-        owned = flag168;
+        owned = modeFlag;
 
         if (owned != 0) {
             Sprite_Destroy(owned->spr, 1);
