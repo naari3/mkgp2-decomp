@@ -21,7 +21,7 @@ typedef struct FlowPanel {
     /* 0x00 */ int state;  /* 0 closed, 1 opening, ..., 3 closing */
     /* 0x04 */ int layout;
     /* 0x08 */ int timer;
-    /* 0x0C */ int field0C;
+    /* 0x0C */ int pad0C;
     /* 0x10 */ int alpha;
     /* 0x14 */ int layer;
     /* 0x18 */ int mode;     /* text alignment of the open entry */

@@ -129,7 +129,7 @@ extern char lbl_806DBD84[];
 typedef struct ItemDescriptor {
     unsigned int pad[2];
     unsigned int tier;
-    unsigned int field_C;
+    unsigned int pad_C;
 } ItemDescriptor;
 
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
