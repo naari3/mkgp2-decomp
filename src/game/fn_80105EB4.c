@@ -53,7 +53,7 @@ static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, i
 
 extern void Vec3_Copy(void *dst, void *src);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern void fn_80105CC4(ItemObject *self, ThrownItemWork *w, int type, float yaw);
+extern void fn_80105CC4(ItemObject *self, ThrownItemWork *w, signed char type, float yaw);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Effect_Cluster16_Update(unsigned char *e);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, float *gy);
