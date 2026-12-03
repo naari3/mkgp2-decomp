@@ -9,7 +9,7 @@
  *
  * The constructor is inline: TexMgr_Init (0x801F93F8, a plain function: it
  * does not return this) fills the fields. Where a unit needs it out of line
- * (new[], arrays) the weak copy is fn_80149214 (kept from
+ * (new[], arrays) the weak copy is __ct__11TextManagerFv (kept from
  * clCSResultChallenge), which tools/extab_user_renames.json maps
  * __ct__11TextManagerFv to. Units whose copy the linker must not see
  * (they were built against an out-of-line declaration) define

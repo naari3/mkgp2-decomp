@@ -1,4 +1,4 @@
-/* TextManager's out-of-line constructor (fn_80149214) is not emitted here. */
+/* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
 #define TEXTMANAGER_EXTERN_CTOR
 /*
  * csSceneCoinMilage.cpp (0x8021F088..0x80224ECC): clCSSceneCoinMilage, the
@@ -89,7 +89,7 @@ struct TextSprite {
     ~TextSprite() {}
 };
 
-/* 0x230-byte text manager (ctor fn_80149214, dtor dtor_800869D0). */
+/* 0x230-byte text manager (ctor __ct__11TextManagerFv, dtor dtor_800869D0). */
 #include "game/types/TextManager.h"
 
 /* 0x20-byte 3D model (ctor __ct__9clCSModelFPvUc). */

@@ -45,7 +45,7 @@ template <class T> struct VHolder {
 /* The menu task bases. */
 #include "game/types/clYTaskInterface.h"
 
-/* 0x230-byte text manager (ctor fn_80149214, dtor dtor_800869D0). */
+/* 0x230-byte text manager (ctor __ct__11TextManagerFv, dtor dtor_800869D0). */
 #define TEXTMANAGER_EXTERN_DTOR
 #include "game/types/TextManager.h"
 
