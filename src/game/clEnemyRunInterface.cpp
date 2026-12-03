@@ -81,7 +81,7 @@ public:
     unsigned char avoidanceEnabled,avoiding;
     char reserved9E[2];
     int cooldown;
-    unsigned char grounded,fieldA5;
+    unsigned char grounded,colliding;
     char reservedA6[2];
     PhysicsCollisionVec vectorA8,vectorB4;
     int collisionTimer,fieldC4,fieldC8;
@@ -94,8 +94,8 @@ public:
     char reserved139[3];
     float scale,lateralPosition,lateralWander;
     int wanderTimer,avoidanceMode,avoidanceTimer;
-    float field154;
-    int field158;
+    float runChanceRate;
+    int runChanceFrames;
     float avoidanceOffset;
     int selectedPath,previousSelectedPath;
     float field168;
@@ -162,7 +162,7 @@ clEnemyRunInterface::clEnemyRunInterface(int owner,int driver,int kart,int pathI
     turnStep=0.0f;
     avoiding=0;
     avoidanceEnabled=0;
-    fieldA5=0;
+    colliding=0;
     collisionTimer=0;
     grounded=1;
     collision.set(0.0f,0.0f,0.0f);
@@ -205,8 +205,8 @@ clEnemyRunInterface::clEnemyRunInterface(int owner,int driver,int kart,int pathI
     wanderTimer=0;
     avoidanceMode=-1;
     avoidanceTimer=0;
-    field154=0.0f;
-    field158=0;
+    runChanceRate=0.0f;
+    runChanceFrames=0;
     avoidanceOffset=0.0f;
     selectedPath=-1;
     previousSelectedPath=-1;
@@ -1751,9 +1751,9 @@ void fn_801EC9AC(clEnemyRunInterface *self) {
     float value;
     int id = EnemyRunChance_Pick(self->kartId);
     if (id != -1) {
-        self->field158 = EnemyRunChance_GetFrames(id);
+        self->runChanceFrames = EnemyRunChance_GetFrames(id);
         value = EnemyRunChance_GetRate(id);
-        self->field154 = ((value / lbl_806DA44C) / lbl_806DA44C) / lbl_806DA44C;
+        self->runChanceRate = ((value / lbl_806DA44C) / lbl_806DA44C) / lbl_806DA44C;
     }
 }
 
@@ -1861,7 +1861,7 @@ void PhysicsState_AddPush(clEnemyRunInterface *self, const float *v) {
 void PhysicsState_SetFlag188(clEnemyRunInterface *self, unsigned char v) { self->warped = v; }
 int PhysicsState_IsColliding(clEnemyRunInterface *self) {
     int result = 0;
-    if (self->fieldA5 != 0 || self->collisionTimer > 0) {
+    if (self->colliding != 0 || self->collisionTimer > 0) {
         result = 1;
     }
     return result;
