@@ -14,14 +14,11 @@ struct ItemHandler {
     virtual void OnHit(void *target, int kind);
 };
 
-struct EffectBus {
-    unsigned char pad00[0x10];
-    unsigned long long flags;    /* 0x10 */
-};
+#include "game/ItemEffectBusPrivate.h"
 
 extern "C" {
 void SoundMgr_PlaySE_Positional(int id, Vec3 pos, int flags);
-void ItemEffectBus_OrMask(EffectBus *bus, unsigned long long mask);
+void ItemEffectBus_OrMask(ItemEffectBus *bus, unsigned long long mask);
 void ItemHit_CommonKnockdown(unsigned char *owner, void *arg);
 signed char ItemClass_GetFlagByte1(int kind);
 void RankLog_OnOpponentDefeated(void *log, int team, int flag);
@@ -39,15 +36,15 @@ static inline void *RankLog_Get(void)
 
 extern "C" void KartItem_ApplyEffectToTarget(unsigned char *item, unsigned char *target, int mode)
 {
-    EffectBus *bus;
+    ItemEffectBus *bus;
 
     if (item == 0 || target == 0) {
         return;
     }
-    bus = *(EffectBus **)(target + 0x304);
+    bus = *(ItemEffectBus **)(target + 0x304);
     switch (mode) {
     case 2:
-        if (bus->flags & 0x40) {
+        if (bus->mask & 0x40) {
             SoundMgr_PlaySE_Positional(0xD4, *(Vec3 *)(item + 0xA0), 0);
         }
     case 3:
