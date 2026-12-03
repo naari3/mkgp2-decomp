@@ -205,6 +205,14 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
 - KartMovement_CollisionUpdate hit normal: plain reads in the same order
   (16 lines), struct copy or x, y, z stores (14). KartMovement_PhysicsStep
   ProjectOntoGround: dropping the volatile on supportNormal.z swaps FPRs.
+  A sweep that drops one `volatile` at a time near every mark (object
+  rebuilt each time) found only three where the cast without volatile still
+  matches: KartItem_OnKartHit `*(OnHitBusView **)&drv2->itemBus`, PhysicsStep
+  `*(const float *)&supportNormal.z`, CollisionUpdate `*static_cast<const
+  float *>(&hitNormal.z)`. So in those the reload comes from reading through
+  a pointer of another type, not from volatility, but a plain member read
+  still differs. KartItem_OnKartHit with OnHit_Test(bus, mask) for all four
+  tests, or for the owner's two, is 45-108 lines off.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
