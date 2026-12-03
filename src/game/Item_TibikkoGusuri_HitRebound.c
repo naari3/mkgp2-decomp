@@ -28,7 +28,7 @@ extern const float lbl_806D6CFC;
 extern const float lbl_806D6D04;
 extern const float lbl_806D6D08;
 
-void fn_8011C008(ItemObject *self, ItemWorkCommon *sub)
+void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec t;
     Vec dir;

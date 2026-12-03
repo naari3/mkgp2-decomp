@@ -23,7 +23,7 @@ extern const float lbl_806D6748;
 extern const float lbl_806D6750;
 extern const float lbl_806D674C;
 
-void fn_801092B0(ItemObject *self, ItemWorkCommon *sub)
+void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec t;
     Vec dir;

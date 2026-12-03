@@ -4411,7 +4411,7 @@ game/Item_Tick_KannsyakuDama.c:
 	extabindex  start:0x800241DC end:0x800241E8
 	.text       start:0x80109044 end:0x801092B0
 
-game/fn_801092B0.c:
+game/Item_PetitMonster_HitRebound.c:
 	extab       start:0x8000B88C end:0x8000B894
 	extabindex  start:0x800241E8 end:0x800241F4
 	.text       start:0x801092B0 end:0x801094E4
@@ -4432,7 +4432,7 @@ game/fn_8010A384.c:
 	extabindex  start:0x8002420C end:0x80024218
 	.text       start:0x8010A384 end:0x8010AA54
 
-game/fn_8010AA54.c:
+game/Item_BossGaraga_StickAndFade.c:
 	extab       start:0x8000B8AC end:0x8000B8B4
 	extabindex  start:0x80024218 end:0x80024224
 	.text       start:0x8010AA54 end:0x8010ACF0
@@ -4502,12 +4502,12 @@ game/Item_Tick_ItemFuuinMisile.c:
 	.text       start:0x8010E2A8 end:0x8010EA84
 	.data       start:0x80421C78 end:0x80421CA0
 
-game/fn_8010EA84.c:
+game/Item_HanakusoBakudan_StickAndFade.c:
 	extab       start:0x8000B914 end:0x8000B91C
 	extabindex  start:0x800242B4 end:0x800242C0
 	.text       start:0x8010EA84 end:0x8010EC6C
 
-game/fn_8010EC6C.c:
+game/Item_HanakusoBakudan_Dropped.c:
 	extab       start:0x8000B91C end:0x8000B924
 	extabindex  start:0x800242C0 end:0x800242CC
 	.text       start:0x8010EC6C end:0x8010F120
@@ -4544,7 +4544,7 @@ game/Item_Tick_NazoNoTamago.c:
 	.text       start:0x801109A0 end:0x80111124
 	.data       start:0x80421CF0 end:0x80421D18
 
-game/fn_80111124.c:
+game/Item_PrincessBird_HitRebound.c:
 	extab       start:0x8000B94C end:0x8000B954
 	extabindex  start:0x80024308 end:0x80024314
 	.text       start:0x80111124 end:0x8011136C
@@ -4595,12 +4595,12 @@ game/Item_Tick_SuperStar.c:
 	extabindex  start:0x80024368 end:0x80024374
 	.text       start:0x80112DDC end:0x80113114
 
-game/fn_80113114.c:
+game/Item_HigeMissile_Homing.c:
 	extab       start:0x8000B994 end:0x8000B99C
 	extabindex  start:0x80024374 end:0x80024380
 	.text       start:0x80113114 end:0x80113500
 
-game/fn_80113500.c:
+game/Item_HigeMissile_Launch.c:
 	extab       start:0x8000B99C end:0x8000B9A4
 	extabindex  start:0x80024380 end:0x8002438C
 	.text       start:0x80113500 end:0x80113728
@@ -4639,17 +4639,17 @@ game/Item_Tick_Pump.c:
 game/autodata/data_80421F20.c:
 	.data       start:0x80421F20 end:0x80421FC0
 
-game/fn_80115474.c:
+game/Item_UsaMimi_DropAndFade.c:
 	extab       start:0x8000B9D4 end:0x8000B9DC
 	extabindex  start:0x800243D4 end:0x800243E0
 	.text       start:0x80115474 end:0x8011562C
 
-game/fn_8011562C.c:
+game/Item_UsaMimi_HitRebound.c:
 	extab       start:0x8000B9DC end:0x8000B9E4
 	extabindex  start:0x800243E0 end:0x800243EC
 	.text       start:0x8011562C end:0x80115894
 
-game/fn_80115894.c:
+game/Item_UsaMimi_Homing.c:
 	extab       start:0x8000B9E4 end:0x8000B9EC
 	extabindex  start:0x800243EC end:0x800243F8
 	.text       start:0x80115894 end:0x80115D88
@@ -4743,12 +4743,12 @@ game/fn_801193F4.c:
 	.text       start:0x801193F4 end:0x80119F80
 	.data       start:0x804220C8 end:0x80422188
 
-game/fn_80119F80.c:
+game/Item_OjamaFrame_OrbitKart.c:
 	extab       start:0x8000BA84 end:0x8000BA8C
 	extabindex  start:0x800244DC end:0x800244E8
 	.text       start:0x80119F80 end:0x8011A184
 
-game/fn_8011A184.c:
+game/Item_OjamaFrame_Homing.c:
 	extab       start:0x8000BA8C end:0x8000BA94
 	extabindex  start:0x800244E8 end:0x800244F4
 	.text       start:0x8011A184 end:0x8011A684
@@ -4780,12 +4780,12 @@ game/Item_Tick_MameDrink.c:
 	extabindex  start:0x80024524 end:0x80024530
 	.text       start:0x8011BE4C end:0x8011C008
 
-game/fn_8011C008.c:
+game/Item_TibikkoGusuri_HitRebound.c:
 	extab       start:0x8000BABC end:0x8000BAC4
 	extabindex  start:0x80024530 end:0x8002453C
 	.text       start:0x8011C008 end:0x8011C20C
 
-game/fn_8011C20C.c:
+game/Item_TibikkoGusuri_Homing.c:
 	extab       start:0x8000BAC4 end:0x8000BACC
 	extabindex  start:0x8002453C end:0x80024548
 	.text       start:0x8011C20C end:0x8011C5DC

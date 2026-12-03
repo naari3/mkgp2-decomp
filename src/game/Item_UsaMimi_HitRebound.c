@@ -40,7 +40,7 @@ static inline void SetForward(void *p, float z)
     GetSpawnPosition(p, 0.0f, 0.0f, z);
 }
 
-void fn_8011562C(ItemObject *self, ItemWorkCommon *sub)
+void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec root;
     Vec hand;

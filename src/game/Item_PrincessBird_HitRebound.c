@@ -24,7 +24,7 @@ extern const float lbl_806D6958;
 extern const float lbl_806D695C;
 extern const float lbl_806D6950;
 
-void fn_80111124(ItemObject *self, ItemWorkCommon *sub)
+void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec t;
     Vec dir;

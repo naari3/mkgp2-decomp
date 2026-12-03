@@ -1660,7 +1660,7 @@ typedef union PcbLinkFlags {
 
 typedef struct PcbConnView {
     unsigned char pad_00[0x20];
-    int recvRetries; /* TCPConn 0x20: -1 until a reply is due */
+    int recvRetries; /* TCPConn 0x20, the retry count TCPConnRecv uses */
     unsigned char pad_24[0x10];
     int portCycle;
     int closeCount;

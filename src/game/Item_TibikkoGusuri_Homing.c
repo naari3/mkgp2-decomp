@@ -20,14 +20,11 @@ extern float Vec3_ToYaw(float *v);
 extern void GetSpawnPosition(float *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, float *anchor);
-extern void *DrawEffect_SpawnDirect(void *fn);
-extern void Effect_Res76_MatrixSource_Init(void);
-extern void RaceVoice_OnItemMove(float *pos);
 extern int g_ccClass;
 
-
-void fn_80113114(ItemObject *self, ItemWorkCommon *sub)
+void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
+    Vec wallResult;
     Vec posCopy;
     Vec localPos;
     Vec localVel;
@@ -46,16 +43,14 @@ void fn_80113114(ItemObject *self, ItemWorkCommon *sub)
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
-        sub->fx = DrawEffect_SpawnDirect(Effect_Res76_MatrixSource_Init);
         self->subStep++;
     case 1:
         break;
     }
+    Item_HomingScanAndSteer(self, &self->rotation.y, 0);
     range = (g_ccClass == 0) ? 1.0f : 2.0f;
     speedCap = (g_ccClass == 0) ? 17.0f : 22.0f;
     Item_AccelClampVelocity(self, speedCap, range);
-    RaceVoice_OnItemMove(&self->position.x);
-    Item_HomingScanAndSteer(self, &self->rotation.y, 0);
     Item_DecayVelocityScalar(self, 2.0f);
     collision = ItemCollision_Check(self);
     switch (collision) {
@@ -111,7 +106,7 @@ void fn_80113114(ItemObject *self, ItemWorkCommon *sub)
         self->mode = 6;
         return;
     }
-    if (Item_CheckWallCollision(self, 0, 0) != 0) {
+    if (Item_CheckWallCollision(self, (float *)&wallResult, 0) != 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
@@ -123,9 +118,9 @@ void fn_80113114(ItemObject *self, ItemWorkCommon *sub)
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        self->state = 2;
+        self->sprite.animated = 0;
+        self->state = 3;
         self->step = 0;
-        self->mode = 5;
         return;
     }
     if (sub->timers[0] != 0) {
