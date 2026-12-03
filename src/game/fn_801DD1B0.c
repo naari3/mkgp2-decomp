@@ -7,15 +7,12 @@ extern int g_roundIndex;
 
 #include "game/types/RangeEntry.h"
 
-typedef struct SyncSlot {
-    char pad[0x1B];
-    unsigned char random;
-} SyncSlot;
+#include "game/types/PcbLinkSlot.h"
 
 extern int lbl_806CFF00;
 extern RangeEntry lbl_804E27B0[];
 extern float PseudoRandom_Next(void);
-extern SyncSlot *SyncSlot_GetRecv(void);
+extern PcbSyncSnapshot *SyncSlot_GetRecv(void);
 
 static inline unsigned char KartCond_MatchesRace(KartCond c) {
     if (c.mode != -1 && c.mode != g_gameMode) {
@@ -40,7 +37,7 @@ int fn_801DD1B0(void) {
         if (KartCond_MatchesRace(lbl_804E27B0[i].cond)) {
             float t = PseudoRandom_Next();
             if (g_gameMode == 2) {
-                t = SyncSlot_GetRecv()->random / 255.0f;
+                t = SyncSlot_GetRecv()->randomSeed / 255.0f;
             }
             return lbl_804E27B0[i].minValue + t * (lbl_804E27B0[i].maxValue - lbl_804E27B0[i].minValue);
         }

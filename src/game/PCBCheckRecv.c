@@ -283,21 +283,6 @@ typedef unsigned int u32;
 
 typedef struct CardRow { u8 bytes[0x45]; } CardRow;
 typedef struct CardPointers { CardRow* row[4]; } CardPointers;
-typedef struct SyncOutput {
-    union {
-        struct { BITFIELDS3(unsigned short upper:5, unsigned short track:7, unsigned short lower:4) } half;
-        struct { u8 byte0; BITFIELDS4(unsigned char upper:4, unsigned char option:1, unsigned char mode:2, unsigned char lower:1) } bytes;
-    } choice;
-    u8 pad2[2];
-    int commonItem;
-    u8 scene;
-    u8 position[4];
-    u8 padD[8];
-    u8 randomCharacter[2];
-    u8 pad17[3];
-    u8 sequence;
-    u8 randomSeed;
-} SyncOutput;
 typedef struct CommStorage {
     u8 pad0[0x258];
     u8 sync[8];
@@ -305,7 +290,7 @@ typedef struct CommStorage {
     PcbLinkSlot peer[4];
     CardRow card[4];
     u8 pad2C98[0x3700];
-    SyncOutput output[2];
+    PcbSyncSnapshot output[2];
 } CommStorage;
 
 #define PCBComm_ComputeSyncState_rodata_80312234 ((const CardPointers *)PCBComm_ComputeSyncState_rodata_80312234)
@@ -380,11 +365,11 @@ static inline void CountOptionVotes(PcbLinkSlot* peer, int* votes, int role)
             ++votes[peer->info.round.reverse];
 }
 
-static inline SyncOutput* HostOutput(CommStorage* storage)
+static inline PcbSyncSnapshot* HostOutput(CommStorage* storage)
 {
     if (g_isCommHost == 0) return 0;
     if (g_localPcbRole == 0) return 0;
-    return &((SyncOutput *)g_pcbHostSnapshots)[1];
+    return &((PcbSyncSnapshot *)g_pcbHostSnapshots)[1];
 }
 
 static inline void SelectRoleCards(PcbLinkSlot* peer, CardRow* card,
@@ -417,14 +402,14 @@ int PCBComm_ComputeSyncState(void)
     int characterCount;
     CommStorage* storage = (CommStorage*)g_pcbBlockMessage;
     PcbLinkSlot* firstPeer;
-    SyncOutput* out = HostOutput(storage);
+    PcbSyncSnapshot* out = HostOutput(storage);
     PcbLinkSlot* peer;
     int i, winner, role;
     u8 ready;
 
     if (out == 0) {
         if (g_localPcbRole != 0) return 0;
-        out = &((SyncOutput *)g_pcbHostSnapshots)[0];
+        out = &((PcbSyncSnapshot *)g_pcbHostSnapshots)[0];
     }
     ready = 1;
     PeersReady2(g_localPcbRole, &ready);

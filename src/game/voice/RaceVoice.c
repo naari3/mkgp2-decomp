@@ -5893,12 +5893,9 @@ return 1;
 }
 
 /* ==== game/fn_801B5C98.c (0x801b5c98) ==== */
-typedef struct SyncSlot {
-char pad00[0x18];
-short voiceId;
-} SyncSlot;
+#include "game/types/PcbLinkSlot.h"
 
-extern SyncSlot *SyncSlot_GetRecv(void);
+extern PcbSyncSnapshot *SyncSlot_GetRecv(void);
 extern unsigned char fn_80194AE0_p49(unsigned int handle, unsigned char vol);
 static inline void StopVoice(void)
 {
@@ -5980,7 +5977,6 @@ float line[4];
 } RaceVoiceCourseLine_p50;
 extern RaceVoiceCourseLine_p50 *g_voiceCupLongRoundTable_p50;
 extern unsigned char RaceVoice_EntryCrossedSegment_p50(float *line, RaceEntry *entry);
-typedef struct TickSyncSlot { unsigned char pad00[0x18]; short voiceId; } TickSyncSlot;
 extern unsigned char g_voiceRaceStartLatched, g_voiceSystemInitDone;
 extern unsigned char g_voiceQueueMuted, g_bgmStateId, g_goalFanfareTriggered, g_goalFanfareSubState;
 extern int g_lastPlayerCurrentCheckpoint, g_lastPlayerIndexCrossingCheckpoint;
@@ -5996,7 +5992,7 @@ extern const float lbl_806D9804, lbl_806D9808;
 
 extern unsigned char IsRaceStarted(void), RaceAnnouncer_TickAndEnqueue(void), VoiceEvent_PushRace(void), RaceVoice_CheckGoalTrigger_p50(void);
 extern float *KartDriver_GetKartRootMtx_p50(KartDriver *);
-extern TickSyncSlot *SyncSlot_GetHostSend_p50(void);
+extern PcbSyncSnapshot *SyncSlot_GetHostSend_p50(void);
 extern unsigned char ClStream_IsActive(int);
 extern void ClStream_Stop(int);
 extern int ClStream_PlayMono(void *, int, int);
