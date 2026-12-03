@@ -5,16 +5,7 @@
 #include "game/FlowScene.h"
 
 /* Virtual input view: axis slots 0x10/0x14 return floats here. */
-struct MapDebugInput {
-    virtual void v0();
-    virtual void v1();
-    virtual float AxisX();
-    virtual float AxisY();
-    virtual float Right();
-    virtual float Left();
-    virtual unsigned char Pressed(int);
-    virtual unsigned char Held(int);
-};
+#include "game/types/clInputInterface.h"
 
 struct MapDebugCamera : VObject {
     virtual ~MapDebugCamera();
@@ -42,7 +33,7 @@ extern const char lbl_80376220[];
 extern bool lbl_806CFB84;
 extern unsigned char lbl_806CFB85, lbl_806CFBA1;
 void *GetInputManager();
-MapDebugInput *InputMgr_GetPlayer(void *, int);
+clInputInterface *InputMgr_GetPlayer(void *, int);
 unsigned char fn_8017E6A8();
 void HSD_CObjSetEyePosition(void *, const Vec3f *);
 void HSD_CObjSetInterest(void *, const Vec3f *);
@@ -82,13 +73,13 @@ static inline void MapDebugSelectStart() {
     }
 }
 
-static inline void MapDebugMoveCamera(MapDebugInput *input) {
-    float axis = input->AxisX();
+static inline void MapDebugMoveCamera(clInputInterface *input) {
+    float axis = input->GetSteering();
     if (axis > lbl_806D9188 || axis < lbl_806D918C) {
         if (lbl_806D1614 == 1) lbl_80677D00.x += lbl_806D9190 * axis;
         else lbl_80677D00.x += lbl_806D9190 * axis;
     }
-    axis = input->AxisY();
+    axis = input->GetDefaultFloat();
     if (axis > lbl_806D9188 || axis < lbl_806D918C) {
         if (lbl_806D1614 == 1) lbl_80677D00.z -= lbl_806D9190 * axis;
         else lbl_80677D00.y += lbl_806D9190 * axis;

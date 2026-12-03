@@ -962,7 +962,7 @@ extern "C++" int fn_8017E6A8(void) {
 
 namespace view2 {
 
-static inline void MapDebugEditOrPrint(const char *base, MapDebugInput *input, unsigned char left) {
+static inline void MapDebugEditOrPrint(const char *base, clInputInterface *input, unsigned char left) {
     Vec3f *point;
     clPathNode *sel;
     clPathNode *node;
@@ -986,20 +986,20 @@ static inline void MapDebugEditOrPrint(const char *base, MapDebugInput *input, u
         }
     } else {
             sel = lbl_806D1640;
-            if (input->Pressed(2)) {
+            if (input->IsPressed(2)) {
                 if (sel) {
                     sel->index++;
                     if (sel->index > 3) sel->index = 0;
                     lbl_80677D00.x = sel->points[sel->index].x;
                     lbl_80677D00.z = sel->points[sel->index].z;
                 }
-            } else if (input->Held(1)) {
+            } else if (input->IsHeld(1)) {
                 if (sel) {
-                    float axis = input->AxisX();
+                    float axis = input->GetSteering();
                     if (axis > lbl_806D9188 || axis < lbl_806D918C) {
                         sel->points[sel->index].x += lbl_806D91A8 * (lbl_806D9190 * axis);
                     }
-                    axis = input->AxisY();
+                    axis = input->GetDefaultFloat();
                     if (axis > lbl_806D9188 || axis < lbl_806D918C) {
                         sel->points[sel->index].z -= lbl_806D91A8 * (lbl_806D9190 * axis);
                     }
@@ -1015,20 +1015,20 @@ extern "C++" void fn_8017DF00() {
     unsigned char left;
     right = 0;
     left = 0;
-    MapDebugInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (input->Right() > lbl_806D9188) {
+    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    if (input->GetAccelerator() > lbl_806D9188) {
         if (lbl_806D1634 == 0) right = 1;
         lbl_806D1634++;
     } else lbl_806D1634 = 0;
-    if (input->Left() > lbl_806D9188) {
+    if (input->GetBrake() > lbl_806D9188) {
         if (lbl_806D1638 == 0) left = 1;
         lbl_806D1638++;
     } else lbl_806D1638 = 0;
     if (lbl_806D1628 == 0) return;
     if (lbl_806D1628 == 1) {
-        if (input->Pressed(8)) lbl_806CFB84 = !lbl_806CFB84;
+        if (input->IsPressed(8)) lbl_806CFB84 = !lbl_806CFB84;
         MapDebugMoveCamera(input);
-        float amount = input->Right();
+        float amount = input->GetAccelerator();
         if (amount > lbl_806D9188) {
             Vec3f delta;
             delta.x = lbl_80677D0C.x * amount;
@@ -1038,7 +1038,7 @@ extern "C++" void fn_8017DF00() {
             lbl_80677D00.y += lbl_806D9190 * delta.y;
             lbl_80677D00.z += lbl_806D9190 * delta.z;
         }
-        amount = input->Left();
+        amount = input->GetBrake();
         if (amount > lbl_806D9188) {
             Vec3f delta;
             delta.x = lbl_80677D0C.x * amount;
@@ -1049,7 +1049,7 @@ extern "C++" void fn_8017DF00() {
             lbl_80677D00.z -= lbl_806D9190 * delta.z;
         }
     } else if (lbl_806D1628 == 2) {
-        if (input->Pressed(8)) {
+        if (input->IsPressed(8)) {
             if (fn_8017E6A8()) {
                 clPathNode *node = lbl_806D1640;
                 node->points[0].x = lbl_80677D00.x;
@@ -1061,7 +1061,7 @@ extern "C++" void fn_8017DF00() {
                 node->points[3].x = lbl_80677D00.x;
                 node->points[3].z = lbl_80677D00.z;
             }
-        } else if (input->Pressed(4)) {
+        } else if (input->IsPressed(4)) {
             MapDebugRemoveNode(lbl_806D1640);
             MapDebugSelectStart();
         } else if (right) {
