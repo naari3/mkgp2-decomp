@@ -243,13 +243,9 @@ extern const float lbl_806D9290;
 
 #pragma cplusplus on
 extern "C" void JObjTranslateDObjs(HSD_JObj *jobj, float x, float y);
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" void JObjTree_TranslateTObjs(HSD_JObj *jobj, float x, float y);
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 
 extern "C" void TObjTranslate(HSD_TObj *tobj, float x, float y);
@@ -1084,4 +1080,3 @@ extern "C" void TObjTranslate(HSD_TObj *tobj, float x, float y) {
 }
 
 #pragma pop
-#pragma cplusplus reset

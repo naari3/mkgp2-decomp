@@ -368,10 +368,8 @@ void clRsContinueTaskBT::Cancel() {
         state = 2;
     }
 }
-#pragma auto_inline reset
 
 
-#pragma auto_inline off
 void clRsContinueTaskBT::Confirm() {
     ChoicePanel_Choose(detail, 1, 0);
     ChoicePanel_Close(detail);
@@ -382,7 +380,6 @@ void clRsContinueTaskBT::Confirm() {
         state = 9;
     }
 }
-#pragma auto_inline reset
 
 
 void clRsContinueTaskBT::Update() {

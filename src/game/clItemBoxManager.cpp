@@ -359,7 +359,6 @@ equal_to_p5<void *> equal;
 binder2nd_p5<equal_to_p5<void *>, void *> pred(equal, responder);
 self->responders.remove_if_p5(pred);
 }
-#pragma auto_inline reset
 
 /* ==== game/clItemBoxManager_ListDtors.cpp (0x8005f778) ==== */
 void operator delete(void *ptr);
@@ -488,7 +487,6 @@ clItemboxCheck_Destroy();
 /* ==== game/clItemBox_FactoryCreate.cpp (0x8005f5d8) ==== */
 void *operator new(size_t size);
 void operator delete(void *p);
-#pragma auto_inline off
 extern "C" clItemBox *clItemBox_FactoryCreate(const ItemBoxSpawnEntry *entry) {
 if (entry->flags & 1) {
 return new clItemBox(entry->x, entry->z);

@@ -78,11 +78,9 @@ extern "C" void SpriteHandle_Destroy(void *);
 extern "C" void DrawEffect_Free(void *);
 extern "C" void SpriteHandle_SetCornerAlpha(void *,unsigned char);
 extern "C" void SpriteHandle_RecomputeCull(void *);
-#pragma cplusplus reset
 
 /* ---- VfxBannerSequence_Tick.c ---- */
 
-#pragma cplusplus on
 extern "C" void ResCtrl_Clear(ResCtrl *rc);
 extern "C" void *SpriteHandle_CreateDefault(ResCtrl *rc, int layer);
 extern "C" void SpriteHandle_SetActiveFlag(void *h, int on);
@@ -631,9 +629,7 @@ extern "C" void VfxSpritePopup_TickType0(Popup *p);
 
 #pragma cplusplus on
 extern "C" void VfxSpritePopup_TickType1(Popup *p);
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" void VfxBannerSequence_Tick(DrawEffect *self);
 #pragma cplusplus reset
 
@@ -2252,9 +2248,7 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
     }
     }
 }
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" void VfxSpritePopup_TickType1(Popup *p) {
  switch(p->state) {
  case 0: {
@@ -2281,9 +2275,7 @@ extern "C" void VfxSpritePopup_TickType1(Popup *p) {
     SpriteHandle_RecomputeCull(p->sprite);
  }
 }
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" void VfxSpritePopup_TickType0(Popup *p) {
  switch(p->state) {
  case 0: {
@@ -2310,4 +2302,3 @@ extern "C" void VfxSpritePopup_TickType0(Popup *p) {
     SpriteHandle_RecomputeCull(p->sprite);
  }
 }
-#pragma cplusplus reset

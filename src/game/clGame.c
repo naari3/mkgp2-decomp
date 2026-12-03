@@ -4815,7 +4815,6 @@ C_REGION_END
  * docs/notes/rtti_classes.md (clGame). */
 #pragma auto_inline on
 template <> teSingleton<clGame>::~teSingleton() {}
-#pragma auto_inline reset
 
 extern "C" clGame *RaceContext_EnsureSingleton(void)
 {
@@ -4825,6 +4824,7 @@ extern "C" clGame *RaceContext_EnsureSingleton(void)
     }
     return (clGame *)SINGLETON_INSTANCE(g_clGameInstance);
 }
+#pragma auto_inline reset
 
 C_REGION_BEGIN
 
