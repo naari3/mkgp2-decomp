@@ -778,3 +778,11 @@ trees take about 10 GB with `--keep`.
   for inline helpers shared with other files (`DObjGetNext__FP8HSD_DObj` ->
   `DObjGetNext`) have to be carried over to the new unit's path; entries
   that only bridged names between the pieces can go.
+- game/mapeffect/WeatherSystem.c is one deferred-inlining file that also
+  holds the `SoundMgr_` front-end wrappers (they used to sit in src/sound/).
+  Written with the real `ClSound_` signatures, the wrappers match without
+  the `MORE_REG_ARGS` forwarding trick, and WeatherSystem_Update matches
+  calling them directly (deferred inlining expands them) instead of keeping
+  static inline copies. When a piece carries hand-made inline copies of
+  functions that live a few hundred bytes away, suspect a deferred TU.
+- `-inline deferred` works for C files too; no C++ is needed.
