@@ -21,10 +21,7 @@ struct PcbSlot {
     unsigned short name[6];
 };
 
-struct KartState {
-    unsigned char pad00[0x10];
-    unsigned long long flags;
-};
+#include "game/types/KartState.h"
 
 struct Kart {
     char pad000[0x1F4];
