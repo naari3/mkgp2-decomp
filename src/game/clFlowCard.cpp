@@ -279,32 +279,10 @@ static inline Fader *GetFader() {
     return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new Fader);
 }
 
-struct FadeTrack {
-    unsigned char active;
-    float from;
-    float to;
-    float speed;
-    float t;
-    float value;
-    FadeTrack();
-    void Set(float f, float e, float s) {
-        from = f;
-        to = e;
-        speed = s;
-        t = lbl_806D9A74;
-        value = f;
-        active = 1;
-    }
-    void Step() {
-        if (active == 1) {
-            value = from * (lbl_806D9A34 - t) + to * t;
-            t += speed;
-            if (t > lbl_806D9A34) {
-                t = lbl_806D9A34;
-            }
-        }
-    }
-};
+#define FADETRACK_ZERO lbl_806D9A74
+#define FADETRACK_ONE lbl_806D9A34
+#define FADETRACK_EXTERN_CTOR
+#include "game/types/FadeTrack.h"
 
 namespace nsMenuUtil {
 /* Keyed in game/clCSPartsTARanking.cpp (Update). */

@@ -519,32 +519,9 @@ struct Blink {
     }
 };
 
-struct FadeTrack {
-    unsigned char active;
-    float from;
-    float to;
-    float speed;
-    float t;
-    float value;
-    FadeTrack() : speed(lbl_806DB074), t(lbl_806DB074) {}
-    void Set(float f, float e, float s) {
-        from = f;
-        to = e;
-        speed = s;
-        t = lbl_806DB074;
-        value = f;
-        active = 1;
-    }
-    void Step() {
-        if (active == 1) {
-            value = from * (lbl_806DB07C - t) + to * t;
-            t += speed;
-            if (t > lbl_806DB07C) {
-                t = lbl_806DB07C;
-            }
-        }
-    }
-};
+#define FADETRACK_ZERO lbl_806DB074
+#define FADETRACK_ONE lbl_806DB07C
+#include "game/types/FadeTrack.h"
 
 struct FadeObj {
     virtual ~FadeObj();
