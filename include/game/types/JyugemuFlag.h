@@ -1,17 +1,24 @@
 #ifndef GAME_TYPES_JYUGEMUFLAG_H
 #define GAME_TYPES_JYUGEMUFLAG_H
 
-/* Merged from 4 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
-typedef struct JyugemuFlag JyugemuFlag;
+struct clNormal3D;
+struct clCamera;
+
+/* Lakitu's goal flag over the player's kart (0xC bytes,
+ * src/game/JyugemuFlag.cpp; the members keep their Jyugemu_Flag_* names
+ * through tools/extab_user_renames.json). It follows the kart, offset by
+ * the course scene's offset/yaw. */
 struct JyugemuFlag {
-    /* 0x000 */ void *model;
-    /* 0x004 */ unsigned char pad_004[0x4];
-    /* 0x008 */ void *kart_driver;  /* also: visible */
-#ifdef __cplusplus
-    JyugemuFlag(struct clCamera *scene); /* Jyugemu_Flag_Ctor */
-    ~JyugemuFlag();                      /* Jyugemu_Flag_Dtor */
-#endif
+    clNormal3D *model;
+    clCamera *scene;
+    void *driver;
+
+    JyugemuFlag(clCamera *scene); /* Jyugemu_Flag_Ctor */
+    ~JyugemuFlag();               /* Jyugemu_Flag_Dtor */
+    int Update();
+    int Tick();
+    int Render();
+    int SetKartDriver(void *driver);
 };
 
 #endif /* GAME_TYPES_JYUGEMUFLAG_H */

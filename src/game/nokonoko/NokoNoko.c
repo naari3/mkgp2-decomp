@@ -14,9 +14,9 @@ extern NokoNoko *g_nokonokoHead;
 extern const Quad NokoNoko_Update_rodata_80377664;
 extern const Quad NokoNoko_Update_rodata_80377694;
 extern NokoKind *NokoNoko_data_80495D28[];
-extern Vec lbl_80677ED8;
+extern Vec g_nokonokoHitPos;
 extern const float NokoNoko_data_806CFBD8;
-extern float lbl_806D168C;
+extern float g_nokonokoHitRadius;
 extern const float lbl_806D931C;
 extern const float lbl_806D9320;
 extern const float lbl_806D9324;
@@ -124,9 +124,9 @@ void NokoNoko_Update(NokoNoko *self) {
                     }
                 }
             }
-            if (lbl_806D168C > lbl_806D9324 && (self->state == 2 || self->state == 3)) {
-                Vec3_Subtract(&lbl_80677ED8, &self->pos, &d);
-                if (Vec3_Magnitude(&d) < lbl_806D9338 * (lbl_806D933C + lbl_806D168C)) {
+            if (g_nokonokoHitRadius > lbl_806D9324 && (self->state == 2 || self->state == 3)) {
+                Vec3_Subtract(&g_nokonokoHitPos, &self->pos, &d);
+                if (Vec3_Magnitude(&d) < lbl_806D9338 * (lbl_806D933C + g_nokonokoHitRadius)) {
                     Vec3_Normalize(&d, &d);
                     fwd.x = LookupSin(self->yaw);
                     fwd.y = lbl_806D9324;
@@ -207,7 +207,7 @@ void NokoNoko_Update(NokoNoko *self) {
  * kind from the shared random table and faces it along the nearest path
  * segment. */
 
-extern int lbl_806D1684;
+extern int g_nokonokoRandIndex;
 extern const float lbl_806D9350;
 extern float lbl_80495994[];
 extern Vec NokoNoko_InitEntity_rodata_80377450[];
@@ -233,11 +233,11 @@ NokoNoko *NokoNoko_InitEntity(NokoNoko *self, Vec *pos) {
     self->model2 = -1;
     self->blend = lbl_806D9324;
     self->frame2 = lbl_806D9324;
-    if (lbl_806D1684 >= 0x40) {
-        lbl_806D1684 = 0;
+    if (g_nokonokoRandIndex >= 0x40) {
+        g_nokonokoRandIndex = 0;
     }
     {
-        float r = lbl_80495994[lbl_806D1684++];
+        float r = lbl_80495994[g_nokonokoRandIndex++];
         self->kindTable = lbl_806D9350 * r;
     }
     self->kindIndex = 0;
@@ -381,11 +381,11 @@ int NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius) {
         return; /* sic: original returns whatever is in r3 */
     }
     hit = 0;
-    lbl_80677ED8.x = pos->x;
-    lbl_80677ED8.y = pos->y;
-    lbl_80677ED8.z = pos->z;
+    g_nokonokoHitPos.x = pos->x;
+    g_nokonokoHitPos.y = pos->y;
+    g_nokonokoHitPos.z = pos->z;
     r = lbl_806D933C + radius;
-    lbl_806D168C = radius;
+    g_nokonokoHitRadius = radius;
     for (n = g_nokonokoHead; n != 0; n = n->next) {
         if (NokoNoko_TryHit(n, pos, r, out) == 1) {
             hit = 1;
@@ -412,7 +412,7 @@ int NokoNoko_CountDefeated(void) {
 
 /* NokoNoko_Render (0x80188B24): draws every visible NokoNoko, blending the secondary animation. */
 
-extern void *lbl_80677EC8[];
+extern void *g_nokonokoModels[];
 extern const float lbl_806D9318;
 extern unsigned char Cull_SphereVisible(Vec *pos, float r);
 extern void Object_SetField8_AndDirty(void *obj, float v);
@@ -437,19 +437,19 @@ void NokoNoko_Render(void) {
         if (!Cull_SphereVisible(&n->pos, lbl_806D9318)) {
             continue;
         }
-        Object_SetField8_AndDirty(lbl_80677EC8[n->model], n->frame);
-        clNormal3D_Exec(lbl_80677EC8[n->model]);
+        Object_SetField8_AndDirty(g_nokonokoModels[n->model], n->frame);
+        clNormal3D_Exec(g_nokonokoModels[n->model]);
         if (n->model2 != -1) {
-            Object_SetField8_AndDirty(lbl_80677EC8[n->model2], n->frame2);
-            clNormal3D_Exec(lbl_80677EC8[n->model2]);
-            ObjectTree_BlendOrCopy_Timed(lbl_80677EC8[n->model], Archive_GetRootJObj(lbl_80677EC8[n->model2]), Archive_GetRootJObj(lbl_80677EC8[n->model]), n->blend, Archive_GetRootJObj(lbl_80677EC8[n->model]));
+            Object_SetField8_AndDirty(g_nokonokoModels[n->model2], n->frame2);
+            clNormal3D_Exec(g_nokonokoModels[n->model2]);
+            ObjectTree_BlendOrCopy_Timed(g_nokonokoModels[n->model], Archive_GetRootJObj(g_nokonokoModels[n->model2]), Archive_GetRootJObj(g_nokonokoModels[n->model]), n->blend, Archive_GetRootJObj(g_nokonokoModels[n->model]));
         }
         if (n->model == 3) {
-            Object_SetColorAlphaOnly(lbl_80677EC8[n->model], lbl_806D931C - n->frame / lbl_806D9320, 0);
+            Object_SetColorAlphaOnly(g_nokonokoModels[n->model], lbl_806D931C - n->frame / lbl_806D9320, 0);
         }
-        Object_SetJObjPositionVec(lbl_80677EC8[n->model], &n->pos);
-        Object_SetJObjRotationY(lbl_80677EC8[n->model], n->yaw);
-        Object_RenderJObjTree(lbl_80677EC8[n->model], 7);
+        Object_SetJObjPositionVec(g_nokonokoModels[n->model], &n->pos);
+        Object_SetJObjRotationY(g_nokonokoModels[n->model], n->yaw);
+        Object_RenderJObjTree(g_nokonokoModels[n->model], 7);
     }
 }
 
@@ -486,7 +486,7 @@ void NokoNoko_UpdateAll(void) {
     }
 }
 
-extern void *lbl_80677EC8[4];
+extern void *g_nokonokoModels[4];
 extern unsigned int OSGetTick(void);
 extern void MemoryManager_TimedFree(void *p);
 extern void Object_DtorWithGXSync(void *obj, int flag);
@@ -503,22 +503,22 @@ void NokoNoko_Shutdown(void) {
             }
         }
         for (i = 0; i < 4; i++) {
-            if (lbl_80677EC8[i] != 0) {
-                Object_DtorWithGXSync(lbl_80677EC8[i], 1);
+            if (g_nokonokoModels[i] != 0) {
+                Object_DtorWithGXSync(g_nokonokoModels[i], 1);
             }
         }
     }
-    lbl_80677EC8[0] = 0;
+    g_nokonokoModels[0] = 0;
     g_nokonokoHead = 0;
-    lbl_80677EC8[1] = 0;
-    lbl_80677EC8[2] = 0;
-    lbl_80677EC8[3] = 0;
+    g_nokonokoModels[1] = 0;
+    g_nokonokoModels[2] = 0;
+    g_nokonokoModels[3] = 0;
     t = OSGetTick() / (*(unsigned int *)0x800000F8 / 4);
     g_nokonokoEnable = 0;
-    lbl_80677ED8.x = 0.0f;
-    lbl_80677ED8.y = 0.0f;
-    lbl_80677ED8.z = 0.0f;
-    lbl_806D168C = 0.0f;
-    lbl_806D1684 = (int)t % 64;
+    g_nokonokoHitPos.x = 0.0f;
+    g_nokonokoHitPos.y = 0.0f;
+    g_nokonokoHitPos.z = 0.0f;
+    g_nokonokoHitRadius = 0.0f;
+    g_nokonokoRandIndex = (int)t % 64;
 }
 

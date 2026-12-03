@@ -155,7 +155,7 @@ extern char __RTTI__16clEzTopInterface[8], lbl_806D0054[8];
 extern PlayerData g_playerData;
 extern void *lbl_804E5444[], *lbl_804E549C[], *__vt__16clSceneInterface[], *lbl_804E54D8[];
 extern const float lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
-void fn_8023E808(MenuWidget *, int);
+void __dt__21ItemSelectChildSpriteFv(MenuWidget *, int);
 void JobRunner_Destroy(); void CupRoundTable_Destroy();
 void DisplayBuffers_Reset(); int GetTableVariant();
 clSceneInterface *clMnSystem_Create();

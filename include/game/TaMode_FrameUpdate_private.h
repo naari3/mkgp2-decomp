@@ -13,22 +13,12 @@ struct TaRender {
     void *itemBus;
 };
 struct TaGhostFrame {
-    float accel, steer, brake;
+    float steer, accel, brake;
     signed char started, item, coins, pad;
 };
 #include "game/types/Vec.h"
 
-struct InputPlayer {
-    virtual void v0();
-    virtual void v1();
-    virtual float Accel();
-    virtual void v3();
-    virtual float Steer();
-    virtual float Brake();
-    virtual unsigned char Pressed(int mask);
-    virtual void v7();
-    virtual unsigned int Held(int mask);
-};
+#include "game/types/clInputInterface.h"
 
 extern "C" {
 extern int g_sceneTransitionTimer;
@@ -67,7 +57,7 @@ extern unsigned char g_ezTopUseMenuSystem;
 
 void SetSyncTarget(int target);
 void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
+clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
 void *GetRaceContextPtr(void);
 void ItemObjectManager_PerFrameUpdate(void *ctx);
 long long OSGetTime(void);

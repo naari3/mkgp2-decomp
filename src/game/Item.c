@@ -1855,7 +1855,7 @@ Matrix4_PreMultiplyTranslation(0.0f, Gabyou_HandHeight(kart), 0.0f, sm, sm);
 Matrix4_Multiply(mtx, sm, mtx);
 DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, mtx);
 if (kart != 0) {
-frame = kart->a1E0;
+frame = kart->animFrame;
 a = 78.0f * (frame / 60.0f);
 x = item->sprite.frame;
 b = a;

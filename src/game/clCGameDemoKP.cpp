@@ -62,10 +62,10 @@ const unsigned int lbl_80355A58[0xFF] = {
 };
 }
 /* The model file and the camera path joint. */
-char *lbl_806CF4B8 = "challenge_demo_KP.dat";
-char *lbl_806CF4BC = "KP_callenge_player_set_joint";
+char *g_demoKPDatName = "challenge_demo_KP.dat";
+char *g_demoKPPlayerJointName = "KP_callenge_player_set_joint";
 extern "C" {
-float lbl_806CF4C0 = 1.0f;
+float g_demoKPEffectTexU = 1.0f;
 extern void DemoVfx_Draw(void *);
 extern void MObjDefaultClass_Restore();
 extern void MObjDefaultClass_Override();
@@ -79,8 +79,8 @@ extern void MObjDefaultClass_Override();
 extern "C" {
 extern char lbl_806D6F24[7];
 extern char lbl_806D6F2C[5];
-extern float lbl_806CF4C0;
-extern float lbl_806D1508;
+extern float g_demoKPEffectTexU;
+extern float g_demoKPEffectTexV;
 void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
 void HSD_JObjClearFlagsAll(HSD_JObj *jobj, unsigned int flags);
@@ -222,14 +222,14 @@ clCGameDemoKP::clCGameDemoKP() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    scene = new clACamera(lbl_806CF4B8, -1.0f, 0.0f);
+    scene = new clACamera(g_demoKPDatName, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
-    normal = new clNormal3D(lbl_806CF4B8, 0);
+    normal = new clNormal3D(g_demoKPDatName, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new DemoTornado(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
-    anchor = ResolveJointByName(normal, lbl_806CF4BC);
+    anchor = ResolveJointByName(normal, g_demoKPPlayerJointName);
     if (g_characterId == 4) {
         extra = new clNormal3D("boss_meka_koopa.dat", 0);
         joint = ResolveJointByName(extra, "challenge_meka_koopa_effect_set_joint");
@@ -351,7 +351,7 @@ int clCGameDemoKP::Update() {
                 DemoJObjSetScaleX(effectJoints[2], 0.8f * k + 1.0f);
                 DemoJObjSetScaleY(effectJoints[2], 1.0f - 0.9f * k);
             }
-            JObjTree_TranslateTObjs(effectJoints[2], lbl_806CF4C0, lbl_806D1508);
+            JObjTree_TranslateTObjs(effectJoints[2], g_demoKPEffectTexU, g_demoKPEffectTexV);
         }
     }
     if (effectJoints[3] && effectJoints[4]) {

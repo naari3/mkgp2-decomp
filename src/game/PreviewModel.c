@@ -15,6 +15,8 @@ C_REGION_BEGIN
 C_REGION_END
 #pragma cplusplus on
 
+/* Stays a local view: the constructor call passes the unsigned char flag
+ * unconverted, which the real clNormal3D(const char *, int) would widen. */
 struct Normal3D {
     unsigned char opaque[0x5C];
     Normal3D(void *resource, unsigned char mode);

@@ -1,0 +1,32 @@
+#ifndef GAME_TYPES_CLGAMEBATTLE_H
+#define GAME_TYPES_CLGAMEBATTLE_H
+
+struct LakituStart;
+#include "game/types/clGameWorld.h"
+struct JyugemuFlag; struct JyugemuReverseFlag; struct FinalLapBanner;
+struct CourseEnvironment; struct clCamera; struct clShadow; struct RaceHud;
+struct AISystem; struct clObjCollChecker; struct ItemShowcase;
+class clGameBattle : public clGameWorld {
+public:
+    clGameBattle();
+    virtual ~clGameBattle();
+    virtual int Update();
+    virtual void Draw();
+
+    /* filled by VSMode_Init */
+    LakituStart *lakitu;             /* 0x04 jyugemu_start countdown */
+    JyugemuFlag *flag;               /* 0x08 */
+    JyugemuReverseFlag *reverseFlag; /* 0x0C */
+    FinalLapBanner *lapBanner;       /* 0x10 */
+    CourseEnvironment *environment;  /* 0x14 */
+    clCamera *scene;                 /* 0x18 course scene */
+    int shadowMode;                  /* 0x1C */
+    clShadow *camera;                /* 0x20 */
+    RaceHud *hud;                    /* 0x24 */
+    void *unused28;                  /* 0x28 never read or written */
+    AISystem *ai;                    /* 0x2C AI system / ranking */
+    clObjCollChecker *collision;       /* 0x30 object collision checker */
+    ItemShowcase *finalObject;       /* 0x34 */
+};
+
+#endif /* GAME_TYPES_CLGAMEBATTLE_H */

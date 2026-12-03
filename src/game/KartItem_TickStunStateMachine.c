@@ -28,11 +28,11 @@ static inline void ClearCurrentItem(ItemKart *kart)
     kart->showAccessory = 0;
     HomingMarker_SetTarget(kart->accessory, 0);
     HomingMarker_Stop(kart->accessory);
-    if (kart->helper35C != 0) {
-        kart->helper35C->active = 0;
+    if (kart->fAllDisp != 0) {
+        kart->fAllDisp->active = 0;
     }
-    if (kart->helper360 != 0) {
-        kart->helper360->active = 0;
+    if (kart->mslDisp != 0) {
+        kart->mslDisp->active = 0;
     }
     HomingMarker_Stop(kart->accessory);
 }

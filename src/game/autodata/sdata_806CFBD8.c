@@ -58,6 +58,6 @@ extern char lbl_806D94C0[];
 float NokoNoko_data_806CFBD8[2] = {
     1.0f, 0.0f
 };
-void *lbl_806CFBE0 = (void *)&lbl_80377AC4;
-void *lbl_806CFBE4 = (void *)&lbl_80377AF0;
+void *g_pacnflowerModelName = (void *)&lbl_80377AC4;
+void *g_pacnModelName = (void *)&lbl_80377AF0;
 

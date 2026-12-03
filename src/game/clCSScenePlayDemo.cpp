@@ -89,7 +89,7 @@ void clCSScenePlayDemo::Draw() {
 
 void clCSScenePlayDemo::Update() {
     if (!done && loader) {
-        if ((unsigned char)DemoRace_Tick(loader) == 1) done = 1;
+        if (DemoRace_Tick(loader) == 1) done = 1;
     }
 }
 
@@ -119,7 +119,7 @@ extern "C" DemoRace *DemoRace_Destroy(DemoRace *s, short flag) {
         ProcessSystemTick(0);
         SetActiveCamera(0, 0);
         AI_SystemDtor(s->ai, 1);
-        CollisionMgr_dtor(s->collision, 1);
+        delete s->collision;
         ItemSelect_Dtor(g_itemSelects[0], 1);
         SetCourseScene3D(0);
         delete s->scene;
@@ -229,7 +229,7 @@ extern "C" void DemoRace_Draw(DemoRace *s) {
     }
 }
 
-extern "C" int DemoRace_Tick(DemoRace *s) {
+extern "C" unsigned char DemoRace_Tick(DemoRace *s) {
     if (s->done || s->time <= 0.0f) {
         s->done = 1;
         return 1;
@@ -468,7 +468,7 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     s->banner = new FinalLapBanner(CarObject_GetRenderObj(g_carObjects[0]));
     ProcessSystemTick(0);
     g_lakituStartAnimDone = 0;
-    s->collision = new ObjCollChecker;
+    s->collision = new clObjCollChecker;
     g_objCollChecker = s->collision;
     ProcessSystemTick(0);
     s->ai = new AISystem(s->paths, s->collision, 0);

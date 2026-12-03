@@ -10,40 +10,28 @@ unsigned char Terrain_GetGroundHeight(float *pos, float *height, int, int);
 extern char lbl_8037DA7C[];
 }
 
-#include "game/types/Normal3D.h"
+#include "game/types/clNormal3D.h"
+#include "game/types/Banana.h"
+#include "game/types/BananaField.h"
 
 struct SpawnEntry {
     float pos[3];
     int extra;
 };
 
-struct BananaPosition {
-    int flags;
-    float pos[3];
-    int pad[2];
-};
-
-struct BananaPositionData {
-    Normal3D *model;
-    BananaPosition *positions;
-    int count;
-    unsigned char ready;
-
-    BananaPositionData(int course);
-};
 
 extern SpawnEntry *BananaPositionData_Init_data_806CFCD0[2];
 
-BananaPositionData::BananaPositionData(int course) {
+BananaField::BananaField(int course) {
     SpawnEntry *spawn;
     int i;
     float height;
 
     model = 0;
-    positions = 0;
+    items = 0;
     count = 0;
-    ready = 0;
-    model = new Normal3D(lbl_8037DA7C, 1);
+    hit = 0;
+    model = new clNormal3D(lbl_8037DA7C, 1);
     Object_SetJObjScaleXYZ(model, 2.5f, 2.5f, 2.5f);
     Object_SetJObjRotationY(model, 3.141592f);
     clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
@@ -61,14 +49,14 @@ BananaPositionData::BananaPositionData(int course) {
         count = 0;
         return;
     }
-    positions = (BananaPosition *)AllocArray(count * sizeof(BananaPosition));
+    items = (Banana *)AllocArray(count * sizeof(Banana));
     for (i = 0; i < count; i++) {
-        positions[i].flags = 0;
-        positions[i].pos[0] = spawn[i].pos[0];
-        positions[i].pos[1] = spawn[i].pos[1];
-        positions[i].pos[2] = spawn[i].pos[2];
-        if (Terrain_GetGroundHeight(positions[i].pos, &height, 0, 0)) {
-            positions[i].pos[1] = height;
+        items[i].state = 0;
+        items[i].x = spawn[i].pos[0];
+        items[i].y = spawn[i].pos[1];
+        items[i].z = spawn[i].pos[2];
+        if (Terrain_GetGroundHeight(&items[i].x, &height, 0, 0)) {
+            items[i].y = height;
         }
     }
 }

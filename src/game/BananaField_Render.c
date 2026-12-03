@@ -1,11 +1,7 @@
 /* BananaField_Render (0x80196AA0): draws idle bananas, then the bouncing/fading hit ones. */
 
 #include "game/types/Banana.h"
-typedef struct {
-    void *obj;
-    Banana *items;
-    int count;
-} BananaField;
+#include "game/types/BananaField.h"
 
 extern const float lbl_806D95B8;
 extern const float lbl_806D95BC;
@@ -28,27 +24,27 @@ void BananaField_Render(BananaField *self) {
     Banana *b;
     float yofs;
 
-    if (self->obj == 0 || self->items == 0 || self->count == 0) {
+    if (self->model == 0 || self->items == 0 || self->count == 0) {
         return;
     }
-    Object_SetJObjRotationX(self->obj, lbl_806D95B8);
-    Object_SetJObjRotationZ(self->obj, lbl_806D95B8);
-    Object_SetColorAlphaOnly(self->obj, lbl_806D95BC, 0);
+    Object_SetJObjRotationX(self->model, lbl_806D95B8);
+    Object_SetJObjRotationZ(self->model, lbl_806D95B8);
+    Object_SetColorAlphaOnly(self->model, lbl_806D95BC, 0);
     b = self->items;
     yofs = lbl_806D95C0;
     for (; b < self->items + self->count; b++) {
         if (b->state == 0) {
-            Object_SetJObjPositionXYZ(self->obj, b->x, yofs + b->y, b->z);
-            Object_RenderJObjTree(self->obj, 7);
+            Object_SetJObjPositionXYZ(self->model, b->x, yofs + b->y, b->z);
+            Object_RenderJObjTree(self->model, 7);
         }
     }
     for (b = self->items; b < self->items + self->count; b++) {
         if (b->state == 1) {
-            Object_SetJObjPositionXYZ(self->obj, b->x, lbl_806D95C4 * LUT_Sin12Bit(lbl_806D95C8 * b->timer) + b->y, b->z);
-            Object_SetJObjRotationX(self->obj, lbl_806D95CC * (lbl_806D95D0 * b->timer) * LookupCos(b->angle));
-            Object_SetJObjRotationZ(self->obj, lbl_806D95CC * (lbl_806D95D0 * b->timer) * LookupSin(b->angle));
-            Object_SetColorAlphaOnly(self->obj, lbl_806D95BC - lbl_806D95D4 * b->timer, 0);
-            Object_RenderJObjTree(self->obj, 7);
+            Object_SetJObjPositionXYZ(self->model, b->x, lbl_806D95C4 * LUT_Sin12Bit(lbl_806D95C8 * b->timer) + b->y, b->z);
+            Object_SetJObjRotationX(self->model, lbl_806D95CC * (lbl_806D95D0 * b->timer) * LookupCos(b->angle));
+            Object_SetJObjRotationZ(self->model, lbl_806D95CC * (lbl_806D95D0 * b->timer) * LookupSin(b->angle));
+            Object_SetColorAlphaOnly(self->model, lbl_806D95BC - lbl_806D95D4 * b->timer, 0);
+            Object_RenderJObjTree(self->model, 7);
         }
     }
 }

@@ -34,8 +34,8 @@ typedef struct ItemKart {
     void *iseSlots[20];
     void *effectState;
     unsigned char pad330[0x35C - 0x330];
-    ItemKartFlag *helper35C;
-    ItemKartFlag *helper360;
+    ItemKartFlag *fAllDisp;
+    ItemKartFlag *mslDisp;
 } ItemKart;
 
 #endif /* GAME_TYPES_ITEMKART_H */

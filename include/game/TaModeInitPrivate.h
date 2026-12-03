@@ -40,7 +40,7 @@ struct CarObject {
 
 #include "game/types/FinalLapBanner.h"
 
-#include "game/types/ObjCollChecker.h"
+#include "game/types/clObjCollChecker.h"
 
 
 #include "game/types/ItemSelect.h"
@@ -51,27 +51,7 @@ struct CarObject {
 
 #include "game/types/ItemShowcase.h"
 
-struct clGameTimeAttack : clGameWorld {
-    LakituStart *lakitu;           /* 0x04 */
-    JyugemuFlag *jyugemuFlag;      /* 0x08 */
-    JyugemuReverseFlag *jyugemuReverse; /* 0x0C */
-    FinalLapBanner *lapBanner;     /* 0x10 */
-    CourseEnvironment *environment;   /* 0x14 */
-    void *pad18;
-    clCamera *scene;                /* 0x1C */
-    void *pad20[2];
-    clShadow *camera;            /* 0x28 */
-    RaceHud *hud;                  /* 0x2C */
-    void *pad30;
-    int finishFrames;              /* 0x34 */
-    unsigned char demoCamera;      /* 0x38 */
-    ItemShowcase *overlay;         /* 0x3C */
-
-    clGameTimeAttack();
-    virtual ~clGameTimeAttack();
-    virtual int Update();
-    virtual void Draw();
-};
+#include "game/types/clGameTimeAttack.h"
 
 extern "C" {
 extern char RaceScene_rodata_803211D8[];
@@ -115,7 +95,7 @@ extern void *g_playerRenderObj;
 extern PathManager *g_pathManager;
 extern unsigned char g_lakituDropOrderIssued;
 extern unsigned char g_lakituStartAnimDone;
-extern ObjCollChecker *g_objCollChecker;
+extern clObjCollChecker *g_objCollChecker;
 extern int g_sceneTransitionTimer;
 extern int g_itemChoiceMode;
 extern unsigned char g_roundItemChoices[3];
@@ -209,7 +189,7 @@ void VoiceQueue_Clear(int flag);
 }
 
 
-struct TaSound { char data[0x44]; TaSound(int); };
+#include "game/ItemSelectChildSprite.h"
 struct TaGhostSource { int character; const char *file; unsigned long size; int unused; };
 extern "C" {
 extern int TaMode_Init_bss_806D13CC, g_characterId, TaMode_FrameUpdate_bss_806D13A8, TaMode_FrameUpdate_bss_806D1394, TaMode_FrameUpdate_bss_806D139C, TaMode_FrameUpdate_data_806CF198, TaMode_FrameUpdate_bss_806D13AC, TaMode_FrameUpdate_bss_806D13B0;
@@ -219,7 +199,7 @@ extern PathManager *TaMode_FrameUpdate_bss_806D13A4;
 extern void *TaMode_FrameUpdate_bss_806D1390, *TaMode_FrameUpdate_bss_806D1388;
 extern HSD_LObj *TaMode_FrameUpdate_bss_806D13C8;
 extern unsigned long TaMode_FrameUpdate_bss_806D138C;
-extern TaSound *g_taSound;
+extern ItemSelectChildSprite *g_taSound;
 extern float TaMode_FrameUpdate_data_806CF19C;
 extern unsigned long TaMode_FrameUpdate_bss_806D13C0, TaMode_FrameUpdate_bss_806D13C4;
 void RaceSlot_ResetAll();
@@ -229,7 +209,7 @@ void *DVDFile_LoadSync(const char *);
 int PathManager_RegisterCarObject(PathManager *, float *, float *, float *, CarObject *, void *, int);
 void KartMovement_EquipItem(void *, int);
 void ItemEffectBus_OrMask(void *, unsigned long long);
-void ItemSelectChildSprite_SetItem(TaSound *, int, int);
+void ItemSelectChildSprite_SetItem(ItemSelectChildSprite *, int, int);
 void *StrPcb_GetInstance();
 void StrPcb_SetStatusBits(void *, int, int);
 int IsTimerModeEnabled();

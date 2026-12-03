@@ -500,7 +500,7 @@ extern float RenderObj_UseItem_data_806CF0C0;
 extern float RenderObj_UseItem_data_806CF0C4;
 extern float RenderObj_UseItem_data_806CF0C8;
 int ISESlot_StopEffect(void *self, int idx, unsigned char value);
-void fn_801B4548(void *p, int item);
+void RaceVoice_OnItemUse(void *p, int item);
 /* 0x8003E41C (game/SetAnimState.c): every kart view below passes its kart. */
 void SetAnimState(void *self, int state, int param, unsigned char loop,
 float speed, float blendIn, float blendOut, float weight);
@@ -684,7 +684,7 @@ kart->noItems = 1;
 kart->noItems = 0;
 }
 kart->refusesItems = 1;
-fn_801B4548(kart->playerIndex, kart->currentItemId);
+RaceVoice_OnItemUse(kart->playerIndex, kart->currentItemId);
 return 1;
 }
 
@@ -739,8 +739,8 @@ unsigned char pad330[0x344 - 0x330];
 EquipState *itemStats;
 unsigned char chargeIconPending;
 unsigned char pad349[0x35C - 0x349];
-EquipFlag *helper35C;
-EquipFlag *helper360;
+EquipFlag *fAllDisp;
+EquipFlag *mslDisp;
 unsigned char pad364[0x370 - 0x364];
 int spinFrame;
 } EquipKart;
@@ -794,11 +794,11 @@ ItemEffectState_Init(kart->effectState, -1);
 kart->showAccessory = 0;
 HomingMarker_SetTarget(kart->accessory, 0);
 HomingMarker_Stop(kart->accessory);
-if (kart->helper35C != 0) {
-kart->helper35C->active = 0;
+if (kart->fAllDisp != 0) {
+kart->fAllDisp->active = 0;
 }
-if (kart->helper360 != 0) {
-kart->helper360->active = 0;
+if (kart->mslDisp != 0) {
+kart->mslDisp->active = 0;
 }
 HomingMarker_Stop(kart->accessory);
 }
@@ -866,21 +866,21 @@ JObj_SetExpressionByIndex(kart, 3);
 kart->showAccessory = 1;
 }
 kart->spinFrame = -1;
-if (kart->helper35C != 0) {
+if (kart->fAllDisp != 0) {
 if (GetItemKind(kart->currentItemId) == 6) {
-kart->helper35C->active = 1;
+kart->fAllDisp->active = 1;
 }
 if (GetItemKind(kart->currentItemId) == 7) {
-kart->helper35C->active = 1;
+kart->fAllDisp->active = 1;
 }
 if (kart->currentItemId == 0x6F) {
-kart->helper35C->active = 1;
+kart->fAllDisp->active = 1;
 }
 }
-if (kart->helper360 != 0) {
+if (kart->mslDisp != 0) {
 if ((GetItemKind(kart->currentItemId) == 5 || GetItemKind(kart->currentItemId) == 9) &&
 kart->currentItemId != 0x6F && (signed char)effect == -1) {
-kart->helper360->active = 1;
+kart->mslDisp->active = 1;
 }
 }
 kart->chargeIconPending = 0;
@@ -914,8 +914,8 @@ unsigned char pad2CC[0x2DC - 0x2CC];
 void *iseSlots[20];
 void *effectState;
 unsigned char pad330[0x35C - 0x330];
-CancelFlag *helper35C;
-CancelFlag *helper360;
+CancelFlag *fAllDisp;
+CancelFlag *mslDisp;
 } CancelKart;
 void ISESlot_Deactivate(void *slot);
 void ItemEffectState_Init(void *state, int id);
@@ -939,11 +939,11 @@ ItemEffectState_Init(kart->effectState, -1);
 kart->showAccessory = 0;
 HomingMarker_SetTarget(kart->accessory, 0);
 HomingMarker_Stop(kart->accessory);
-if (kart->helper35C != 0) {
-kart->helper35C->active = 0;
+if (kart->fAllDisp != 0) {
+kart->fAllDisp->active = 0;
 }
-if (kart->helper360 != 0) {
-kart->helper360->active = 0;
+if (kart->mslDisp != 0) {
+kart->mslDisp->active = 0;
 }
 HomingMarker_Stop(kart->accessory);
 }
@@ -1026,8 +1026,8 @@ unsigned char pad2CC[0x2DC - 0x2CC];
 void *iseSlots[20];
 void *effectState;
 unsigned char pad330[0x35C - 0x330];
-ResetFlag *helper35C;
-ResetFlag *helper360;
+ResetFlag *fAllDisp;
+ResetFlag *mslDisp;
 } ResetKart;
 extern const float lbl_806D2574;
 extern float lbl_806CF04C;
@@ -1067,11 +1067,11 @@ ItemEffectState_Init(kart->effectState, -1);
 kart->showAccessory = 0;
 HomingMarker_SetTarget(kart->accessory, 0);
 HomingMarker_Stop(kart->accessory);
-if (kart->helper35C != 0) {
-kart->helper35C->active = 0;
+if (kart->fAllDisp != 0) {
+kart->fAllDisp->active = 0;
 }
-if (kart->helper360 != 0) {
-kart->helper360->active = 0;
+if (kart->mslDisp != 0) {
+kart->mslDisp->active = 0;
 }
 HomingMarker_Stop(kart->accessory);
 kart->currentState = 0x2B;
@@ -1105,11 +1105,11 @@ ItemEffectState_Init(kart->effectState, -1);
 kart->showAccessory = 0;
 HomingMarker_SetTarget(kart->accessory, 0);
 HomingMarker_Stop(kart->accessory);
-if (kart->helper35C != 0) {
-kart->helper35C->active = 0;
+if (kart->fAllDisp != 0) {
+kart->fAllDisp->active = 0;
 }
-if (kart->helper360 != 0) {
-kart->helper360->active = 0;
+if (kart->mslDisp != 0) {
+kart->mslDisp->active = 0;
 }
 HomingMarker_Stop(kart->accessory);
 kart->currentState = 0x2A;
@@ -1259,11 +1259,11 @@ void *fireJoint;
 void *handGoo;
 void *handPa;
 void *handFinJoint;
-void *joint13C;
-void *joint140;
-void *joint144;
-void *joint148;
-void *joint14C;
+void *bazookaItemJoint;
+void *bazookaBananaJoint;
+void *bazookaPoisonBananaJoint;
+void *bazookaDashMushroomJoint;
+void *bazookaKillerJoint;
 void *ponytailJoint;
 void *positionJoint;
 void *headHappyJoint;
@@ -1311,9 +1311,9 @@ struct ItemEffectBus *itemBus;
 unsigned char pad_308[0x4];
 void *tireFX;
 unsigned char pad_310[0x8];
-float a318;
-float a31C;
-float a320;
+float bouncePhase;
+float sway;
+float swayPhase;
 float engineRestY;
 float bodyRestY;
 void *effectState;
@@ -1321,15 +1321,15 @@ unsigned char pad_330[0x8];
 float velocity[3];
 void *tail;
 unsigned char pad_348[0x14];
-struct KartHelper *helper35C;
-struct KartHelper *helper360;
+struct KartHelper *fAllDisp;
+struct KartHelper *mslDisp;
 unsigned char pad_364[0x4];
-unsigned char a368;
+unsigned char freezeAnim;
 unsigned char pad_369[0xB];
-int a374;
-struct KartHelper *helper378;
+int rubDispId;
+struct KartHelper *rubDisp;
 unsigned char pad_37C[0x4];
-struct KartHelper *helper380;
+struct KartHelper *rubStar;
 };
 extern float lbl_806CF01C;
 extern float lbl_806CF020;
@@ -1997,11 +1997,11 @@ Object_RenderJObjTree(self->accessory, 7);
 if (self->ponytailJoint != 0 && self->ponytail != 0) {
 Object_RenderJObjTree(self->ponytail, 7);
 }
-if (self->helper35C != 0) {
-Update__10clFAllDispFv(self->helper35C);
+if (self->fAllDisp != 0) {
+Update__10clFAllDispFv(self->fAllDisp);
 }
-if (self->helper360 != 0) {
-fn_80245700(self->helper360);
+if (self->mslDisp != 0) {
+fn_80245700(self->mslDisp);
 }
 }
 return 1;
@@ -2132,7 +2132,7 @@ char pad330[0x8];
 Vec3f velocity;
 RenderVisibility * visibility;
 char pad348[0x14];
-void * helper35C;
+void * fAllDisp;
 RenderOverlay * overlay;
 char pad364[0x4];
 unsigned char freezeAnim;
@@ -2494,7 +2494,7 @@ Object_DriveAnimMatrix(obj->effect);
 }
 AnimState_UpdateEquipped(obj);
 if (obj->countdown != 0) --obj->countdown;
-if (obj->helper35C) Draw__10clFAllDispFv(obj->helper35C);
+if (obj->fAllDisp) Draw__10clFAllDispFv(obj->fAllDisp);
 if (obj->overlay) {
 if (obj->overlay->active == 1) {
 float (*matrix)[4];
@@ -2572,7 +2572,7 @@ extern "C" {
 extern int g_cupId,g_roundIndex; 
 extern const char *KartDriver_InitFull_data_806CEDD8,*KartDriver_InitFull_data_806CEDDC,*KartDriver_InitFull_data_806CEDE0,*KartDriver_InitFull_data_806CEDE4,*KartDriver_InitFull_data_806CEDE8;
 extern const float lbl_806D264C,lbl_806D2650,lbl_806D2654,lbl_806D2658;
-int fn_801B5BF4(int,int,int,KartDriver*);
+int VoiceSystem_BindKartDriver(int,int,int,KartDriver*);
 extern const char *chara_mario_hand_fin_joint[];
 int HeapStats_DumpForTag(const char *,int);
 ModelEntry *GetKartModelNameEntry(int,int);
@@ -2631,7 +2631,7 @@ for (int i=0;i<49;++i) {
 if (i==0) self->parts[i]=new Normal3D((void *)character->motion[i],0);
 else self->parts[i]=0;
 }
-self->a368=1;
+self->freezeAnim=1;
 Object_DriveAnimAndSkin(self->animation,lbl_806D2574,lbl_806D2540,self->parts[0]);
 ObjectTree_BlendOrCopy_Timed(self->driver,Archive_GetRootJObj(self->animation),Archive_GetRootJObj(self->driver),lbl_806D2540,0);
 HeapStats_DumpForTag((const char *)lbl_806D2644,heap);
@@ -2652,7 +2652,7 @@ self->info=ResolveJointByName(self->driver,mario_cart_info_null_joint[characterI
 self->head=ResolveJointByName(self->driver,chara_mario_head_null_joint[characterId]);
 self->handNull=ResolveJointByName(self->driver,chara_mario_r_hand_null_joint[characterId]);
 self->handFinJoint=0; self->fireJoint=0; self->positionJoint=0; self->suspensionJoint=0; self->propellerJoint=0;
-self->baseRotZ=lbl_806D2540; self->wingJoint=0; self->barJoint=0; self->a318=lbl_806D2540;
+self->baseRotZ=lbl_806D2540; self->wingJoint=0; self->barJoint=0; self->bouncePhase=lbl_806D2540;
 if (self->chara==12) {
 self->handGoo=0; self->handPa=0;
 self->headHappyJoint=ResolveJointByName(self->driver,sMametchiHappyHeadJoint);
@@ -2681,7 +2681,7 @@ if (self->chara==12) {
 if (mode==2 || mode==3) self->barJoint=ResolveJointByName(self->model,sMametchiKartBarJoint);
 else self->barJoint=0;
 } else self->barJoint=0;
-self->a318=lbl_806D2540;
+self->bouncePhase=lbl_806D2540;
 if (self->chara==3) {
 self->ponytailJoint=ResolveJointByName(self->driver,sPeachPonytailJoint);
 self->ponytail=new Normal3D((void *)sPeachPonytailModel,0);
@@ -2692,18 +2692,18 @@ if (self->headNormalJoint) JObj_Show(self->driver,self->headNormalJoint,0x10);
 if (self->headSadJoint) JObj_Hide(self->driver,self->headSadJoint,0x10);
 self->engineRestY=KartDriver_GetJointByIdx(self,8)->value;
 self->bodyRestY=KartDriver_GetJointByIdx(self,9)->value;
-self->a31C=lbl_806D2570; self->a320=lbl_806D2540;
+self->sway=lbl_806D2570; self->swayPhase=lbl_806D2540;
 if (g_raceCamera) {
 self->shadow=new Normal3D((void *)(*(const char * (*)[])&mario_shadow_dat)[characterId],0);
 void *camera=g_raceCamera;
 SceneRender_CmdB_8aa20(camera,Archive_GetRootJObj(self->shadow));
 } else self->shadow=0;
-self->accessory=0; self->helper35C=0; self->helper360=0;
+self->accessory=0; self->fAllDisp=0; self->mslDisp=0;
 self->tireFX=new TireFX(characterId,mode,self->wheel[0],self->wheel[1],self->wheel[2],self->wheel[3]);
 if (self->tireFX) KartTireFX_SetVisibleAll4Wheels(self->tireFX,0);
 self->effectState=0;
 self->tail=new DriverTail(self);
-self->helper378=0; self->helper380=0; self->a374=-1;
+self->rubDisp=0; self->rubStar=0; self->rubDispId=-1;
 return 1;
 }
 
@@ -2722,7 +2722,7 @@ static inline void BlendRoots(KartDriver *self, HSD_JObj *to) {
     ObjectTree_BlendOrCopy_Timed(self->driver, Archive_GetRootJObj(self->animation), to, lbl_806D2540, 0);
 }
 extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void *matrix,int slot,int a8,int mode) {
-    fn_801B5BF4(slot,id,characterId,self);
+    VoiceSystem_BindKartDriver(slot,id,characterId,self);
     int special=-1;
     if (g_cupId==14 && id==6) { characterId=0; special=(g_roundIndex>=4) ? 1 : 0; }
     int heap=HeapStats_DumpForTag((const char *)lbl_806D263C,0);
@@ -2824,7 +2824,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
         if (mode==2 || mode==3) self->barJoint=ResolveJointByName(self->model,sMametchiKartBarJoint);
         else self->barJoint=0;
     } else self->barJoint=0;
-    self->a318=lbl_806D2540;
+    self->bouncePhase=lbl_806D2540;
     if (self->chara==3) {
         self->ponytailJoint=ResolveJointByName(self->driver,sPeachPonytailJoint);
         self->ponytail=new Normal3D((void *)sPeachPonytailModel,0);
@@ -2835,7 +2835,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     if (self->headSadJoint) JObj_Hide(self->driver,self->headSadJoint,0x10);
     self->engineRestY=KartDriver_GetJointByIdx(self,8)->value;
     self->bodyRestY=KartDriver_GetJointByIdx(self,9)->value;
-    self->a31C=lbl_806D2570; self->a320=lbl_806D2540;
+    self->sway=lbl_806D2570; self->swayPhase=lbl_806D2540;
     if (g_raceCamera) {
         if (mode==2 || mode==3) self->shadow=new Normal3D((void *)shadowFar[characterId],0);
         else self->shadow=new Normal3D((void *)shadowNear[characterId],0);
@@ -2845,27 +2845,27 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     self->accessory=new Normal3D((void *)lbl_802EAD0C,0);
     if (self->accessory) {
         self->showAccessory=0; self->a178=0;
-        self->joint13C=ResolveJointByName(self->accessory,lbl_802EAD20);
-        self->joint140=ResolveJointByName(self->accessory,lbl_802EAD44);
-        self->joint144=ResolveJointByName(self->accessory,lbl_802EAD60);
-        self->joint148=ResolveJointByName(self->accessory,lbl_802EAD80);
-        self->joint14C=ResolveJointByName(self->accessory,lbl_802EADA0);
+        self->bazookaItemJoint=ResolveJointByName(self->accessory,lbl_802EAD20);
+        self->bazookaBananaJoint=ResolveJointByName(self->accessory,lbl_802EAD44);
+        self->bazookaPoisonBananaJoint=ResolveJointByName(self->accessory,lbl_802EAD60);
+        self->bazookaDashMushroomJoint=ResolveJointByName(self->accessory,lbl_802EAD80);
+        self->bazookaKillerJoint=ResolveJointByName(self->accessory,lbl_802EADA0);
     }
     if (self->forceDraw==1) {
-        self->helper35C=(struct KartHelper *)new HUD28();
-        self->helper360=(struct KartHelper *)new HUD16();
-        HUD28 *h28=(HUD28 *)self->helper35C;
+        self->fAllDisp=(struct KartHelper *)new HUD28();
+        self->mslDisp=(struct KartHelper *)new HUD16();
+        HUD28 *h28=(HUD28 *)self->fAllDisp;
         if (h28) { h28->x=lbl_806D264C; h28->y=lbl_806D2650; }
-        HUD16 *h16=(HUD16 *)self->helper360;
+        HUD16 *h16=(HUD16 *)self->mslDisp;
         if (h16) { h16->x=lbl_806D2654; h16->y=lbl_806D2658; }
-    } else { self->helper35C=0; self->helper360=0; }
+    } else { self->fAllDisp=0; self->mslDisp=0; }
     self->tireFX=new TireFX(characterId,mode,self->wheel[0],self->wheel[1],self->wheel[2],self->wheel[3]);
     if (self->tireFX) KartTireFX_SetVisibleAll4Wheels(self->tireFX,0);
     self->effectState=new EffectState(self);
     self->tail=new DriverTail(self);
-    if (self->forceDraw!=0) { self->helper378=(struct KartHelper *)new HUD12(); self->helper380=(struct KartHelper *)new HUD36(); }
-    else { self->helper378=0; self->helper380=0; }
-    self->a374=-1;
+    if (self->forceDraw!=0) { self->rubDisp=(struct KartHelper *)new HUD12(); self->rubStar=(struct KartHelper *)new HUD36(); }
+    else { self->rubDisp=0; self->rubStar=0; }
+    self->rubDispId=-1;
     return 1;
 }
 

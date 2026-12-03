@@ -7,7 +7,7 @@
 void *operator new(size_t size);
 void operator delete(void *p) throw();
 
-#include "game/types/ShowModel.h"
+#include "game/types/clCSModel.h"
 
 #include "game/types/ShowShellA.h"
 
@@ -43,16 +43,16 @@ void ReleaseResource(int res);
 void PreloadResource(int res);
 void *ItemRes_LookupByKey_Thunk(int key);
 void Draw2D_SpriteScaledAlpha(int a, float x, float y, float sx, float sy, float alpha, int res, int b);
-void clCSModel_SetAlpha(ShowModel *m, float alpha);
-void clCSModel_SetColor(ShowModel *m, float r, float g, float b, float alpha);
-void clCSModel_SetRotation(ShowModel *m, float x, float y, float z);
-void clCSModel_SetScale(ShowModel *m, float x, float y, float z);
-void clCSModel_SetPos(ShowModel *m, float x, float y, float z);
-void clCSModel_SetScreenPos(ShowModel *m, float x, float y);
-void clCSModel_SetScreenScale(ShowModel *m, float a, float b);
+void clCSModel_SetAlpha(clCSModel *m, float alpha);
+void clCSModel_SetColor(clCSModel *m, float r, float g, float b, float alpha);
+void clCSModel_SetRotation(clCSModel *m, float x, float y, float z);
+void clCSModel_SetScale(clCSModel *m, float x, float y, float z);
+void clCSModel_SetPos(clCSModel *m, float x, float y, float z);
+void clCSModel_SetScreenPos(clCSModel *m, float x, float y);
+void clCSModel_SetScreenScale(clCSModel *m, float a, float b);
 void PreviewModel_RenderLayer(int layer);
 void PreviewModel_RenderAll(void);
-void PreviewModel_Queue(ShowModel *m, int layer);
+void PreviewModel_Queue(clCSModel *m, int layer);
 void PreviewModel_FreeLists(void);
 void PreviewModel_InitLists(void);
 ShowXform *Item_GetDisplayXform(void);

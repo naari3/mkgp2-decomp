@@ -34,14 +34,7 @@ struct DebrisSpawn {
 
 #include "game/types/clLavaSplash.h"
 
-struct DebrisBurst {
-    clNormal3D *model;
-    DebrisGroup *groups;
-    clLavaSplash *splash;
-    int randIdx;
-
-    DebrisBurst();
-};
+#include "game/types/CastleDebris.h"
 
 extern "C" {
 extern float lbl_80495994[64];
@@ -114,7 +107,7 @@ static inline void HSD_JObjSetTranslate(HSD_JObj *jobj, Vec3f *t) {
     }
 }
 
-static inline float DebrisBurst_Rand(DebrisBurst *self) {
+static inline float DebrisBurst_Rand(CastleDebris *self) {
     if (++self->randIdx >= 64) {
         self->randIdx = 0;
     }
@@ -123,12 +116,12 @@ static inline float DebrisBurst_Rand(DebrisBurst *self) {
 
 extern "C" {
 
-void DebrisBurst_Draw(DebrisBurst *self) {
+void DebrisBurst_Draw(CastleDebris *self) {
     Object_RenderJObjTree(self->model, 7);
     self->splash->Draw();
 }
 
-void DebrisBurst_Update(DebrisBurst *self) {
+void DebrisBurst_Update(CastleDebris *self) {
     unsigned int g;
     int i;
     Vec3f pos;
@@ -155,7 +148,7 @@ void DebrisBurst_Update(DebrisBurst *self) {
     self->splash->Update();
 }
 
-int DebrisBurst_TriggerNear(DebrisBurst *self, Vec3f *at, float radius) {
+int DebrisBurst_TriggerNear(CastleDebris *self, Vec3f *at, float radius) {
     unsigned int g;
     int i;
     float range;
@@ -186,7 +179,7 @@ int DebrisBurst_TriggerNear(DebrisBurst *self, Vec3f *at, float radius) {
     return -1;
 }
 
-int DebrisBurst_CountActive(DebrisBurst *self) {
+int DebrisBurst_CountActive(CastleDebris *self) {
     int n = 0;
     unsigned int g;
 
@@ -198,7 +191,7 @@ int DebrisBurst_CountActive(DebrisBurst *self) {
     return n;
 }
 
-int DebrisBurst_AllActive(DebrisBurst *self) {
+int DebrisBurst_AllActive(CastleDebris *self) {
     unsigned int g;
 
     for (g = 0; g < 4; g++) {
@@ -209,26 +202,20 @@ int DebrisBurst_AllActive(DebrisBurst *self) {
     return 1;
 }
 
-DebrisBurst *DebrisBurst_Destroy(DebrisBurst *self, short flag) {
+}
+
+CastleDebris::~CastleDebris() {
     unsigned int g;
 
-    if (self) {
-        for (g = 0; g < 4; g++) {
-            MemoryManager_Free(self->groups[g].items);
-        }
-        MemoryManager_Free(self->groups);
-        delete self->model;
-        delete self->splash;
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
+    for (g = 0; g < 4; g++) {
+        MemoryManager_Free(groups[g].items);
     }
-    return self;
+    MemoryManager_Free(groups);
+    delete model;
+    delete splash;
 }
 
-}
-
-DebrisBurst::DebrisBurst() {
+CastleDebris::CastleDebris() {
     unsigned int g;
     int i;
     char name[0x100];

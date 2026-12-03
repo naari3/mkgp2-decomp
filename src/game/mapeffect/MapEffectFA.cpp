@@ -18,9 +18,9 @@ static inline void InitModels() {
 MapEffectFA::MapEffectFA() {
     const char *data = EffectFA_Ctor_rodata_8036D960;
     if (g_mapEffectFARefCount == 0) {
-        lbl_806D15D0 = new clNormal3D(data + 0x71c, 1);
-        clNormal3D_SetScale(lbl_806D15D0, lbl_806D8C28, 0, lbl_806D8C30, lbl_806D8C28, lbl_806D8C28);
-        lbl_806D15D4 = ResolveJointByName(lbl_806D15D0, data + 0x72c);
+        g_mapEffectFASharedModel = new clNormal3D(data + 0x71c, 1);
+        clNormal3D_SetScale(g_mapEffectFASharedModel, lbl_806D8C28, 0, lbl_806D8C30, lbl_806D8C28, lbl_806D8C28);
+        g_mapEffectFASharedJoint = ResolveJointByName(g_mapEffectFASharedModel, data + 0x72c);
         MObjDefaultClass_Override();
         InitModels();
         MObjDefaultClass_Restore();
@@ -55,9 +55,9 @@ void MemoryManager_TimedFree(void *p);
 
 static inline void Release(void) {
     int i;
-    if (lbl_806D15D0 != 0) {
-        delete lbl_806D15D0;
-        lbl_806D15D0 = 0;
+    if (g_mapEffectFASharedModel != 0) {
+        delete g_mapEffectFASharedModel;
+        g_mapEffectFASharedModel = 0;
     }
     for (i = 0; i < 3; i++) {
         if (g_mapEffectFAModels[i] != 0) {
@@ -91,7 +91,7 @@ void CObj_LoadProjMatrix(void *, Vec3f *);
 unsigned char SoundMgr_PlaySE(int);
 
 void MapEffectFA_Update(MapEffectFA *self) {
-    if (lbl_806D15D0 == 0) return;
+    if (g_mapEffectFASharedModel == 0) return;
     switch (self->state) {
     case 0:
         if (!self->active) return;
@@ -255,14 +255,14 @@ static inline void SetRotationZ(HSD_JObj *j, float f) {
 }
 extern "C" void MapEffectFA_Draw(MapEffectFA *self) {
     if (self->state == 0) return;
-    Object_SetJObjPositionVec(lbl_806D15D0, &self->position);
-    Object_SetJObjRotationY(lbl_806D15D0, self->yaw);
-    Object_SetJObjScaleXYZ(lbl_806D15D0, self->radius, self->radius, self->radius);
-    Object_SetColorAlphaOnly(lbl_806D15D0, self->alpha, 0);
-    Object_SetField8_AndDirty(lbl_806D15D0, self->phase);
-    clNormal3D_Exec(lbl_806D15D0);
-    Object_RenderJObjTree(lbl_806D15D0, 7);
-    float (*matrix)[4] = GetMatrix(lbl_806D15D4);
+    Object_SetJObjPositionVec(g_mapEffectFASharedModel, &self->position);
+    Object_SetJObjRotationY(g_mapEffectFASharedModel, self->yaw);
+    Object_SetJObjScaleXYZ(g_mapEffectFASharedModel, self->radius, self->radius, self->radius);
+    Object_SetColorAlphaOnly(g_mapEffectFASharedModel, self->alpha, 0);
+    Object_SetField8_AndDirty(g_mapEffectFASharedModel, self->phase);
+    clNormal3D_Exec(g_mapEffectFASharedModel);
+    Object_RenderJObjTree(g_mapEffectFASharedModel, 7);
+    float (*matrix)[4] = GetMatrix(g_mapEffectFASharedJoint);
     Vec3f position;
     position.x = matrix[0][3];
     position.y = matrix[1][3];

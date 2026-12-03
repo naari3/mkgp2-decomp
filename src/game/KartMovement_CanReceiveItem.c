@@ -9,7 +9,7 @@ unsigned int KartMovement_CanReceiveItem(KartMovement *km, unsigned char param_2
     if (state == -1) return 0;
     if (state == 0x17) return 0;
     if (state == 0x1c) return 0;
-    if (km->a2B0 == 1) return 0;
+    if (km->refusesItems == 1) return 0;
     if ((param_2 != 0) && (km->noItems == 1)) return 0;
     return 1;
 }

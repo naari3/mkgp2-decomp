@@ -173,7 +173,7 @@ extern const MiniGameStep lbl_806D6E30 = { -1, -1 };
 #define kStepEnd3 lbl_806D6E30
 
 /* .data 0x8048DAA8..0x8048E138 */
-const float *lbl_8048DAA8[8][3][2] = {
+const float *g_miniGameCardCourseData[8][3][2] = {
     (const float *)&lbl_80355138,
     (const float *)&lbl_80355150,
     (const float *)&lbl_80355168,
@@ -277,47 +277,19 @@ static inline int round_half(void) {
  * destructor is the key function; Update and Draw are empty. */
 #include "game/types/clCGame.h"
 
-class clCGameMR {
-    char data[0x6c];
-public:
-    clCGameMR();
-};
+#include "game/types/clCGameMR.h"
 
-class clCGameDK {
-    char data[0x48];
-public:
-    clCGameDK();
-};
+#include "game/types/clCGameDK.h"
 
-class clCGameWC {
-    char data[0x4c];
-public:
-    clCGameWC();
-};
+#include "game/types/clCGameWC.h"
 
-class clCGamePC {
-    char data[0x44];
-public:
-    clCGamePC();
-};
+#include "game/types/clCGamePC.h"
 
-class clCGameKP {
-    char data[0xc4];
-public:
-    clCGameKP();
-};
+#include "game/types/clCGameKP.h"
 
-class clCGameRB {
-    char data[0x3c];
-public:
-    clCGameRB();
-};
+#include "game/types/clCGameRB.h"
 
-class clCGameYI {
-    char data[0x48];
-public:
-    clCGameYI();
-};
+#include "game/types/clCGameYI.h"
 
 #include "game/types/clCGameDN.h"
 
@@ -413,7 +385,7 @@ const float *MiniGame_GetCourseData(void) {
     if (IsCardValid() == 0) {
         return MiniGame_GetCourseData_data_8048E078[course][cc][half];
     } else {
-        return lbl_8048DAA8[course][cc][half];
+        return g_miniGameCardCourseData[course][cc][half];
     }
 }
 

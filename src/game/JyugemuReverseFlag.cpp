@@ -37,20 +37,7 @@ union ReverseVec3 {
 };
 extern "C" const ReverseVec3 Jyugemu_ReverseFlag_Ctor_rodata_80311DF0;
 
-struct JyugemuReverseFlag {
-    clNormal3D *model;
-    void *driver;
-    unsigned char state;
-    int timer;
-    float phase;
-
-    static void SetEnable(unsigned char enable);
-    JyugemuReverseFlag(void *driver);
-    ~JyugemuReverseFlag();
-    int Tick();
-    int Render();
-    void SetState(unsigned char state);
-};
+#include "game/types/JyugemuReverseFlag.h"
 
 #include "game/types/JointTransform.h"
 static inline JointTransform *Transform(HSD_JObj *j) { return (JointTransform *)&j->rotate; }

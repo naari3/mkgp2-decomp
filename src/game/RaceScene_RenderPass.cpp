@@ -35,7 +35,7 @@ struct CarObject {
 
 #include "game/types/FinalLapBanner.h"
 
-#include "game/types/ObjCollChecker.h"
+#include "game/types/clObjCollChecker.h"
 
 #include "game/types/AISystem.h"
 
@@ -99,28 +99,7 @@ extern const Vec RaceScene_FrameUpdate_rodata_803215E0 = { 0.0f, 0.0f, 0.0f };
 
 }
 
-#include "game/types/clGameWorld.h"
-class clGameSingle : public clGameWorld {
-public:
-    clGameSingle();
-    virtual ~clGameSingle();
-    virtual int Update();
-    virtual void Draw();
-    LakituStart *lakitu;
-    JyugemuFlag *jyugemuFlag;
-    JyugemuReverseFlag *jyugemuReverse;
-    FinalLapBanner *lapBanner;
-    CourseEnvironment *environment;
-    void *pad18;
-    clCamera *scene;
-    void *pad20[2];
-    clShadow *camera;
-    RaceHud *hud;
-    void *pad30;
-    AISystem *ai;
-    ObjCollChecker *coll;
-    ItemShowcase *overlay;
-};
+#include "game/types/clGameSingle.h"
 
 extern "C" {
 
@@ -162,7 +141,7 @@ extern void *g_playerRenderObj;
 extern PathManager *g_pathManager;
 extern unsigned char g_lakituDropOrderIssued;
 extern unsigned char g_lakituStartAnimDone;
-extern ObjCollChecker *g_objCollChecker;
+extern clObjCollChecker *g_objCollChecker;
 extern int g_sceneTransitionTimer;
 extern int g_itemChoiceMode;
 extern unsigned char g_roundItemChoices[3];
@@ -588,7 +567,7 @@ clGameSingle::clGameSingle()
     }
     CObj_UpdatePerspParam(scene, RaceScene_GetPerspFovyForCup());
     g_lakituStartAnimDone = 0;
-    coll = new ObjCollChecker;
+    coll = new clObjCollChecker;
     heap = HeapStats_DumpForTag("clObjCollChecker", heap);
     g_objCollChecker = coll;
     ai = new AISystem(g_pathManager, coll, 0);
@@ -755,7 +734,7 @@ clGameSingle::~clGameSingle()
         }
         ProcessSystemTick("OK Prize free!");
         AI_SystemDtor(this->ai, 1);
-        CollisionMgr_dtor(this->coll, 1);
+        delete this->coll;
         ProcessSystemTick("coll free!");
         ItemSelect_Dtor(g_itemSelects[0], 1);
         Tachometer_Destroy();

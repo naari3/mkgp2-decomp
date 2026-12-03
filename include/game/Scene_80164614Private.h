@@ -11,7 +11,7 @@ struct HSD_LObj;
 #include "game/types/JyugemuFlag.h"
 #include "game/types/JyugemuReverseFlag.h"
 #include "game/types/FinalLapBanner.h"
-#include "game/types/ObjCollChecker.h"
+#include "game/types/clObjCollChecker.h"
 #include "game/types/AISystem.h"
 #include "game/types/ItemSelect.h"
 struct DVDFile163 { char pad0[0x30]; unsigned int start, length; char pad38[4]; };

@@ -35,43 +35,16 @@ C_REGION_END
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/types/clCamera.h"
-/* scene camera object (self->scene) */
-struct RRScene {
-    virtual void v08();
-    virtual unsigned char BeginDraw(); /* vtable +0x0C */
-    virtual void EndDraw();            /* vtable +0x10 */
-};
+#include "game/types/clShadow.h"
 
 /* The mini-game classes (RTTI names "clCGameRB", "clCGame", "clJobRunner"). */
 #include "game/types/clJobRunner.h"
 struct CarObject; struct LakituStart; struct CourseEnvironment; 
 struct ChallengeGoalCamera; struct clShadow; struct HSD_LObj; struct PathManager; struct RaceHud;
-struct ObjCollChecker; struct RIRival;
+struct clObjCollChecker; struct RIRival;
 #include "game/types/clCGame.h"
 /* Race a rival kart (MiniGame mode 3). */
-struct clCGameRB : clCGame {
-    virtual int Update();
-    virtual void Draw();
-    virtual ~clCGameRB();
-    CarObject *car;           /* 0x08 */
-    LakituStart *lakitu;      /* 0x0C */
-    CourseEnvironment *environment; /* 0x10 */
-    clCamera *scene;            /* 0x14 */
-    ChallengeGoalCamera *goalCamera;   /* 0x18 */
-    clShadow *shadow;           /* 0x1C */
-    HSD_LObj *lights;           /* 0x20 */
-    PathManager *participants; /* 0x24 */
-    RaceHud *hud;                 /* 0x28 */
-    ObjCollChecker *collision;   /* 0x2C */
-    RIRival *rival;             /* 0x30 */
-    unsigned char active;       /* 0x34 */
-    unsigned char x35;
-    unsigned char finished;     /* 0x36 */
-    unsigned char won;          /* 0x37 */
-    int resultFrames;           /* 0x38 */
-    clCGameRB();
-    static clCGameRB *CheckType(clJobRunner *);
-};
+#include "game/types/clCGameRB.h"
 
 C_REGION_BEGIN
 
@@ -818,14 +791,7 @@ extern unsigned int RivalRun_Update_bss_80677CAC[];
 /* --- forward decls --- */
 C_REGION_END
 #pragma cplusplus on
-struct RRInput {
-    virtual void slot08();
-    virtual void slot0c();
-    virtual float steering();
-    virtual void slot14();
-    virtual float accelerator();
-    virtual float brake();
-};
+#include "game/types/clInputInterface.h"
 
 int clCGameRB::Update()
 {
@@ -839,16 +805,16 @@ int clCGameRB::Update()
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     {
     unsigned char flag;
-    RRInput *input = (RRInput *)InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = (clInputInterface *)InputMgr_GetPlayer(GetInputManager(), 0);
     if (*(unsigned char *)&g_raceEnded != 1) {
         float accelerator;
         float brake;
         if (*(unsigned char *)&lbl_806D1290 == 0) {
-            accelerator = input->accelerator();
+            accelerator = input->GetAccelerator();
         } else {
             accelerator = *(const float *)&lbl_806D7380;
         }
-        brake = input->brake();
+        brake = input->GetBrake();
         flag = 0;
         if (accelerator < 0.1f && brake < 0.1f && IsRaceStarted()) {
             flag = 1;
@@ -856,7 +822,7 @@ int clCGameRB::Update()
         if (NokoNokoChallenge_HandleBrakeInput(this, flag) == 1) {
             accelerator = lbl_806D7384;
         }
-        CarObject_ApplyInput(car, input->steering(), accelerator, brake, IsRaceStarted());
+        CarObject_ApplyInput(car, input->GetSteering(), accelerator, brake, IsRaceStarted());
         CarObject_FrameUpdate(car, 0);
         KartItem_UpdateShadowBillboardAndViewport(car, scene, 0);
     } else {
@@ -1655,7 +1621,7 @@ static inline void RRLightUnref(HsdRefObj *obj)
     if (obj && RRLightRefDec(obj))
         RRLightDelete(obj);
 }
-static inline void RRCameraRelease(RRVirtual *camera)
+static inline void RRCameraRelease(clShadow *camera)
 {
     if (camera)
         delete camera;
@@ -1683,14 +1649,14 @@ clCGameRB::~clCGameRB()
         SetActiveCamera(0, 0);
         g_objCollChecker = 0;
         CollisionMgr_dtor(collision, 1);
-        delete (RRVirtual *)scene;
+        delete scene;
         delete lakitu;
         delete goalCamera;
         SetPlayerCarObject(0);
         delete (RRCarVirtual *)car;
         RRDestroyRival((RRRival *)rival);
         g_raceCamera = 0;
-        RRCameraRelease((RRVirtual *)shadow);
+        RRCameraRelease(shadow);
         if (lights)
             RRLightUnref(lights);
         CourseEnvironment_Dtor(environment, 1);
@@ -1775,7 +1741,6 @@ void operator delete(void *p);
 
 typedef struct RIVec { float x, y, z; } RIVec;
 #include "game/types/CourseEnvironment.h"
-#include "game/types/clShadow.h"
 #include "game/types/CarObject.h"
 static inline int RIGetCC() { return (int)g_ccClass; }
 static inline int RIGetChara() { return (int)g_characterId; }
@@ -1785,7 +1750,7 @@ struct RIPlayerCar : CarObject {
 };
 struct RIRenderObj { char pad0[0x238]; int x238; };
 #include "game/types/PathManager.h"
-#include "game/types/ObjCollChecker.h"
+#include "game/types/clObjCollChecker.h"
 struct RIRivalInfo {
     int holdFrames;    /* 0x00 */
     float speed;       /* 0x04 */
@@ -1880,8 +1845,8 @@ clCGameRB::clCGameRB() {
     SetPlayerCarObject(car);
     mtx = CarObject_GetTransformMatrix(car);
     participants = new PathManager(CourseData_GetDefaultPathKey_Safe(), car, CarObject_GetRenderObj(car), &mtx[12], &mtx[13], &mtx[14]);
-    collision = new ObjCollChecker;
-    *(ObjCollChecker **)&g_objCollChecker = collision;
+    collision = new clObjCollChecker;
+    *(clObjCollChecker **)&g_objCollChecker = collision;
     rival = new RIRival(participants, 1, course);
     rival->render = CarObject_GetRenderObj(car);
     lakitu = new LakituStart(lbl_8035C22C, 0, 0.0f, 0.0f, 0.0f);

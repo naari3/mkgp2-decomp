@@ -12,21 +12,18 @@ struct clCSSceneAttract {
         virtual unsigned char Done();
     };
 };
-struct CourseLoader {
-    char opaque[0x5C];
-    CourseLoader(void *, int);
-};
+#include "game/types/DemoRace.h"
 struct clCSPartsPlayDemo : clCSSceneAttract::clTaskInterface {
     virtual ~clCSPartsPlayDemo();
     virtual void Destroy();
     virtual void Update();
     virtual void Draw();
     virtual unsigned char Done();
-    CourseLoader *loader;
+    DemoRace *loader;
     unsigned char done;
     clCSPartsPlayDemo(void *desc) {
         done = 0;
-        loader = new CourseLoader(desc, 0);
+        loader = new DemoRace(desc, 0);
         if (loader == 0) done = 1;
     }
 };

@@ -21,18 +21,9 @@ struct HSD_LObj;
 struct HUD;
 struct KartMovement;
 struct SpriteHandle;
-struct LandingMarker;
+struct clCSModel;
 
-/* The distance readout; it slides off screen once the run is over. */
-struct TimerDisplay {
-    int value;
-    int pad4;
-    unsigned char exiting;
-    float slide;
-    SpriteHandle *digits[7];
-    TimerDisplay(int);
-    ~TimerDisplay();
-};
+#include "game/types/TimerDisplay.h"
 
 /* The intro camera: swings round the start (1), then drifts (4). */
 struct JDCamera {
@@ -83,7 +74,7 @@ struct GridCell {
 
 /* The coin grid of the result: pending coins pop in one by one at next. */
 struct LandingGrid {
-    LandingMarker *markers[2];
+    clCSModel *markers[2];
     int next,pending,delay;
     float spin;
     int sparkle;
