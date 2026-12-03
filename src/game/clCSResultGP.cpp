@@ -45,9 +45,9 @@ extern "C" void clCSResultGP_DrawModels(clCSResultGP *self) {
 }
 
 void clCSResultGP::Draw() {
-    if (((Countdown *)countText) != 0) {
-        if (Countdown_Tick(((Countdown *)countText))) {
-            ((VObjC *)((Countdown *)countText))->v14();
+    if (countText != 0) {
+        if (countText->CanDraw()) {
+            countText->Draw();
         }
     }
 }
