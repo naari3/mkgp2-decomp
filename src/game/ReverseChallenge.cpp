@@ -137,12 +137,12 @@ struct RCInput {
     virtual float accelerator();
     virtual float brake();
 };
+#include "game/types/BananaField.h"
 extern "C" {
 
 typedef struct RCCarData { char pad0[0x1c8]; float yaw; } RCCarData;
 typedef struct RCCar { char pad0[0x28]; RCCarData *data; } RCCar;
 typedef struct RCGoal { RCVec3 pos; char padC[0x18]; RCVec3 normal; } RCGoal;
-typedef struct RCBanana { char pad0[0xc]; unsigned char hit; } RCBanana;
 typedef struct RCHitInfo {
     char pad0[8];
     int kind;
@@ -154,7 +154,7 @@ typedef struct RCCoinTier { int limit; int coins; } RCCoinTier;
 
 
 extern void *CarObject_GetRenderObj(void *car);
-extern void BananaField_CheckCollision(RCBanana *field, void *mtx, RCVec3 *delta);
+extern void BananaField_CheckCollision(BananaField *field, void *mtx, RCVec3 *delta);
 extern void CObj_ApplyScissor(void *cam, void *out);
 extern void CObj_ApplyViewport(void *cam, void *in);
 extern void CObj_LoadIntoGX(void *cam, void *in);
@@ -335,7 +335,6 @@ struct RCPlayerCar : CarObject {
 };
 struct RCRenderObj { char pad0[0x238]; int x238; };
 #include "game/types/HUD.h"
-struct RCBananaData { char data[0x10]; RCBananaData(int ura); };
 #include "game/types/WeatherSystem.h"
 
 struct RCDirLine {
@@ -428,7 +427,7 @@ clCGameWC::clCGameWC() {
     x42 = 0;
     x44 = 0;
     x48 = 0;
-    banana = new RCBananaData(IsUraCourseFromSubMode());
+    banana = new BananaField(IsUraCourseFromSubMode());
     x34 = 0.0f;
     x38 = 0.0f;
     x3C = 0.0f;
@@ -530,8 +529,8 @@ int clCGameWC::Update()
         (*(RCVec3 *)&x34).x = cur.x;
         (*(RCVec3 *)&x34).y = cur.y;
         (*(RCVec3 *)&x34).z = cur.z;
-        BananaField_CheckCollision(((RCBanana *)banana), m, &delta);
-        if (((RCBanana *)banana)->hit) {
+        BananaField_CheckCollision(banana, m, &delta);
+        if (banana->hit) {
             memset(&info, 0, sizeof(info));
             info.pos.x = cur.x;
             info.pos.y = cur.y;
