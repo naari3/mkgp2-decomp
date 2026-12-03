@@ -5,8 +5,7 @@
 #include "libc/stdarg.h"
 
 #include "game/types/InputPlayer.h"
-#include "game/types/VObjC.h"
-#include "game/types/Countdown.h"
+#include "game/types/clMnTimeSprTask.h"
 #include "game/types/SelSlot.h"
 
 struct XfSlot {
@@ -37,12 +36,12 @@ void UiSE_SelectChange(void);
 extern const float lbl_806D7B58;
 extern const float lbl_806D7B5C;
 void Draw2D_SpriteScaledRGBA(int ctx, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, int a, int b);
-extern void clMnTimeSprTask_SetTimer(struct Countdown *c, int timer);
+extern void clMnTimeSprTask_SetTimer(clMnTimeSprTask *c, int timer);
 extern void CSParts_PlayTrack1(LapItem *p);
 extern void CSParts_PlayTrack0(LapItem *p);
 extern void UiSE_Decide2(void);
-extern void clMnTimeSprTask_SetPos(struct Countdown *c, float x, float y);
-extern struct Countdown *clMnTimeSprTask_Create(int a, int b);
+extern void clMnTimeSprTask_SetPos(clMnTimeSprTask *c, float x, float y);
+extern clMnTimeSprTask *clMnTimeSprTask_Create(int a, int b);
 /* The yes and no buttons: where they rest, their colours when picked and
  * not, and how far each rests from the middle of the window (320, 262),
  * which is where they fly in from. The last table is computed: the unit's
@@ -67,16 +66,6 @@ void clCSPartsYNWindow_DrawSprite(clCSPartsYNWindow *self, int idx, int a, int b
 
 }
 
-inline bool Countdown_Tick(Countdown *c) {
-    if (c->delay > 0) {
-        c->delay--;
-        return 0;
-    }
-    if (c->state == 1) {
-        c->state = 2;
-    }
-    return c->state <= 0;
-}
 
 
 
@@ -94,7 +83,7 @@ public:
     int cur;
     XfSlot slots[2];
     int timer;
-    Countdown *cd;
+    clMnTimeSprTask *cd;    /* the countdown timer */
     MnPromptPair *prompts;  /* pedal and wheel prompts */
     clCSPartsWindowArrow *arrow;
     clCSPartsYNWindow(int n);
@@ -148,8 +137,8 @@ void clCSPartsYNWindow::Render()
     clCSPartsYNWindow *self = this;
     MnPromptPair_Draw(self->prompts);
     if (self->cd) {
-        if (Countdown_Tick(self->cd)) {
-            ((VObjC *)self->cd)->v14();
+        if (self->cd->CanDraw()) {
+            self->cd->Draw();
         }
     }
 }
@@ -168,12 +157,6 @@ public:
     virtual void Draw();
 };
 
-inline bool Countdown_Done(Countdown *c) {
-    if (c->delay > 0) {
-        return 0;
-    }
-    return c->state <= 0;
-}
 
 void clCSPartsYNWindow::Draw()
 {
@@ -222,9 +205,9 @@ void clCSPartsYNWindow::Draw()
     self->DrawExtra();
     Draw2D_SpriteScaledRGBA(self->obj, self->slots[0].ox - 12.0f * self->slots[0].scx, self->slots[0].oy - 88.0f * self->slots[0].scy, self->slots[0].scx, self->slots[0].scy, self->slots[0].red, self->slots[0].green, self->slots[0].blue, self->slots[0].alpha, 0x8ca, 0);
     Draw2D_SpriteScaledRGBA(self->obj, self->slots[1].ox - 12.0f * self->slots[1].scx, self->slots[1].oy - 88.0f * self->slots[1].scy, self->slots[1].scx, self->slots[1].scy, self->slots[1].red, self->slots[1].green, self->slots[1].blue, self->slots[1].alpha, 0x8cb, 0);
-    if (self->cd && Countdown_Done(self->cd)) {
+    if (self->cd && self->cd->CanUpdate()) {
         clMnTimeSprTask_SetTimer(self->cd, self->timer);
-        ((VObjC *)self->cd)->v10();
+        self->cd->Update();
     }
     MnPromptPair_Update(self->prompts);
     ((LapItem *)self->arrow)->Update();
@@ -524,7 +507,7 @@ extern "C" void clCSPartsYNWindow_SetTimer(clCSPartsYNWindow *self, int v) {
 }
 
 clCSPartsYNWindow::~clCSPartsYNWindow() {
-    if (cd != 0) ((VObjC *)cd)->vC();
+    if (cd != 0) cd->Finish();
     MnPromptPair_dtor(prompts, 1);
     delete arrow;
 }
