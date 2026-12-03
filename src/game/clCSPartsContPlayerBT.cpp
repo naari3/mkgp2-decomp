@@ -9,21 +9,15 @@
  */
 #include "game/CSParts.h"
 
-#include "game/types/Sprite.h"
-
-struct SpriteAnim {
-    Sprite *obj;
-    char pad04[0xCC - 0x4];
-    SpriteAnim(int res);
-    ~SpriteAnim();
-};
+#define SPRITE_HANDLE_OUTLINE
+#include "game/SpriteAnimHandle_private.h"
 
 extern "C" {
 extern int g_localPcbRole;
 unsigned char *PcbSyncTable_Ptr(void);
 int PcbSlot_GetCharIdByte(int slot);
-void SpriteAnimParamBlock_SetKey(SpriteAnim *s, int key, int value);
-void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnim *s, int key, int value);
+void SpriteAnimParamBlock_SetKey(SpriteAnimHandle *s, int key, int value);
+void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *s, int key, int value);
 void SpriteAnim_SetFlag(Sprite *o, int loop);
 void SpriteAnim_Draw(Sprite *o);
 void Sprite_AdvanceAnim(Sprite *o, float step);
@@ -37,7 +31,7 @@ extern "C" const int lbl_803C53C0[4] = {
 };
 
 struct TeamIcon {
-    SpriteAnim *anim;
+    SpriteAnimHandle *anim;
     int state;
     int slot;
     unsigned char isMe;
@@ -46,9 +40,9 @@ struct TeamIcon {
         if (s == GetDisplayBufferIndex()) {
             isMe = 1;
         }
-        anim = new SpriteAnim(0xC9);
+        anim = new SpriteAnimHandle(0xC9);
         SpriteAnimParamBlock_SetAnimParamCached(anim, 0x1567, s + 0x1567);
-        SpriteAnim_SetFlag(anim->obj, 1);
+        SpriteAnim_SetFlag(anim->sprite, 1);
         if (isMe == 1) {
             SpriteAnimParamBlock_SetAnimParamCached(anim, 0x156D, s + 0x1571);
         } else {
@@ -83,15 +77,15 @@ void clCSPartsContPlayerBT::BeginClose() {
 }
 
 void clCSPartsContPlayerBT::SetLayer(int layer) {
-    icons[0]->anim->obj->layer = layer;
-    icons[1]->anim->obj->layer = layer;
-    icons[2]->anim->obj->layer = layer;
-    icons[3]->anim->obj->layer = layer;
+    icons[0]->anim->sprite->layer = layer;
+    icons[1]->anim->sprite->layer = layer;
+    icons[2]->anim->sprite->layer = layer;
+    icons[3]->anim->sprite->layer = layer;
 }
 
 void clCSPartsContPlayerBT::Draw() {
     for (int i = 0; i < 4; i++) {
-        SpriteAnim_Draw(icons[i]->anim->obj);
+        SpriteAnim_Draw(icons[i]->anim->sprite);
     }
 }
 
@@ -176,7 +170,7 @@ void clCSPartsContPlayerBT::Update() {
     }
     frame++;
     for (int i = 0; i < 4; i++) {
-        Sprite_AdvanceAnim(icons[i]->anim->obj, 0.0165f);
+        Sprite_AdvanceAnim(icons[i]->anim->sprite, 0.0165f);
     }
 }
 
@@ -221,7 +215,7 @@ clCSPartsContPlayerBT::clCSPartsContPlayerBT() {
     PreloadResource(0x1575);
     for (int i = 0; i < 4; i++) {
         icons[i] = new TeamIcon(i);
-        Sprite *o = icons[i]->anim->obj;
+        Sprite *o = icons[i]->anim->sprite;
         o->x = 143.0f * i + 105.0f;
         o->y = 387.0f;
     }

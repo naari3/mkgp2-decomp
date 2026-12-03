@@ -20,12 +20,8 @@
 void *operator new(size_t);
 void operator delete(void *) throw();
 
-#include "game/types/Sprite.h"
-/* Sprite group handle; deleting it is SpriteAnimHandle_Destroy(p, 1). */
-struct SpriteAnimHandle {
-    Sprite *sprite;
-    ~SpriteAnimHandle();
-};
+#define SPRITE_HANDLE_OUTLINE
+#include "game/SpriteAnimHandle_private.h"
 #include "game/types/ResCtrl.h"
 /* Text label: color at 0x20, fade at 0x22C. */
 struct TexMgr {
