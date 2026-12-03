@@ -543,7 +543,7 @@ c8_s60: SpriteAnimHandle ctor 8023F320 matches native 292B plus 24B DELETEPOINTE
 ## c8_s62_20261105
 Source: Codex worker c8_s62_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 428 B.
 
-c8_s62: fn_802437AC new RivalMarker with nested new RivalOther yields exact 428B text, 48B DELETEPOINTER EH and 12B index using GC/1.3.2 + use_lmw_stmw. Cache render slot before GetDisplayBufferIndex to preserve pre-call load; declare kart pointer before loop index for target r29/r28 allocation. Full source-linked DOL SHA-1 and 802437AC..80243958 ELF range verified. Other independent singleton TUs remain NonMatching at 99.08/98.20635/99.14286 percent.
+c8_s62: clMrrDisp2_SetPath new RivalMarker with nested new RivalOther yields exact 428B text, 48B DELETEPOINTER EH and 12B index using GC/1.3.2 + use_lmw_stmw. Cache render slot before GetDisplayBufferIndex to preserve pre-call load; declare kart pointer before loop index for target r29/r28 allocation. Full source-linked DOL SHA-1 and 802437AC..80243958 ELF range verified. Other independent singleton TUs remain NonMatching at 99.08/98.20635/99.14286 percent.
 
 ## c8_s67_20261105
 Source: Codex worker c8_s67_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 4 fn / 1056 B.
@@ -568,7 +568,7 @@ c8_s54: EnemyRun_BaseInit 801F0644 is a genuine constructor with VHolder<EnemyRu
 ## c8_s63_20261105
 Source: Codex worker c8_s63_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 3 fn / 792 B.
 
-c8_s63: clMrrDisp2_Create native new ItemListHud(layer) using existing HudPart and VHolder<FlowFaderF> yields exact 340B text and 56B owned EH. Its reverse-loop destructor __dt__10clMrrDisp2Fv is exact 248B with -use_lmw_stmw on; canonical throw() holder generates specification EH. Three exact independent blobs give 792B native gain with source-linked DOL SHA-1 OK. fn_80243C70 Draw uses canonical ResCtrl scopes plus real new PanelItem: 99.96689%, exact size and owned EH. Inline DrawPanelItem recovers GPR homes, captured SetPos helpers remove reloads; final f30 vs target f28 range remains, so kept NonMatching after three structural hypotheses.
+c8_s63: clMrrDisp2_Create native new ItemListHud(layer) using existing HudPart and VHolder<FlowFaderF> yields exact 340B text and 56B owned EH. Its reverse-loop destructor __dt__10clMrrDisp2Fv is exact 248B with -use_lmw_stmw on; canonical throw() holder generates specification EH. Three exact independent blobs give 792B native gain with source-linked DOL SHA-1 OK. ItemPanel_Draw Draw uses canonical ResCtrl scopes plus real new PanelItem: 99.96689%, exact size and owned EH. Inline DrawPanelItem recovers GPR homes, captured SetPos helpers remove reloads; final f30 vs target f28 range remains, so kept NonMatching after three structural hypotheses.
 
 ## c8_s64_20261105
 Source: Codex worker c8_s64_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 3 fn / 1020 B.

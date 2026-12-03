@@ -18,7 +18,7 @@ void clCoinDisp_Load(void);
 void fn_80217E9C(void);
 void fn_8021819C(void);
 void fn_8022B9B0(void);
-void fn_80243958(void);
+void clMrrDisp2_Load(void);
 void clStartNum_Load(void);
 void clStartGo_Load(void);
 void clTitleDisp2_Load(void);
@@ -79,7 +79,7 @@ HUDInitView::HUDInitView(int value) : owner(new HUDList)
         Preload__12clTimeupDispFv();
         fn_8022B9B0();
         clTitleDisp2_Load();
-        fn_80243958();
+        clMrrDisp2_Load();
         clCoinDisp_Load();
     }
     if (g_gameMode == 2) {

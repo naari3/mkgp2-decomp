@@ -8,7 +8,7 @@ typedef struct OverlayRegistry {
 extern void *HudManager_CreatePart(OverlayRegistry *, int, int);
 extern void *__dynamic_cast(void *, int, void *, void *, int);
 extern void clCrsDisp_SetPath(void *, void *);
-extern void fn_802437AC(void *, void *);
+extern void clMrrDisp2_SetPath(void *, void *);
 extern unsigned int HUD_RegisterOverlay_data_806D0A60[2];
 extern unsigned int HUD_RegisterOverlay_data_806D0A68[2];
 extern unsigned int s_clCDispInterface[2];
@@ -34,7 +34,7 @@ void HUD_RegisterOverlay(OverlayRegistry *self, int kind, int flag)
     case 11:
         break;
     case 12:
-        fn_802437AC(__dynamic_cast(self->overlays[kind], 0, HUD_RegisterOverlay_data_806D0A60,
+        clMrrDisp2_SetPath(__dynamic_cast(self->overlays[kind], 0, HUD_RegisterOverlay_data_806D0A60,
                               s_clCDispInterface, 0), display);
         break;
     }

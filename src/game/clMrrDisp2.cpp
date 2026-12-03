@@ -48,8 +48,8 @@ public:
 };
 
 extern "C" {
-void fn_80243464(clMrrDisp2 *);
-float fn_80243074(clMrrDisp2 *, int, const RivalPosition *);
+void clMrrDisp2_UpdateFaces(clMrrDisp2 *);
+float clMrrDisp2_CalcCenter(clMrrDisp2 *, int, const RivalPosition *);
 }
 
 
@@ -99,7 +99,7 @@ clMrrFace::~clMrrFace() {
     if (field30) { delete (VObject *)field30; field30 = 0; }
 }
 
-extern "C" void fn_80244128(ItemPanel *owner, float x, float y, float scale) {
+extern "C" void ItemPanel_DrawCaution(ItemPanel *owner, float x, float y, float scale) {
     PulseOwner *self = (PulseOwner *)owner;
     unsigned char visible = self->visible;
     if (scale <= 1.0f && scale >= lbl_806DBEBC) {
@@ -116,7 +116,7 @@ extern "C" void fn_80244128(ItemPanel *owner, float x, float y, float scale) {
 
 #pragma push
 #pragma opt_lifetimes off
-extern "C" void fn_80243C70(ItemPanel *self) {
+extern "C" void ItemPanel_Draw(ItemPanel *self) {
     unsigned char saved=self->enabled;
     unsigned char visible=saved;
     float x=self->x, y=self->y, scale=self->scale;
@@ -156,8 +156,8 @@ extern "C" void fn_80243C70(ItemPanel *self) {
     rc.Show(px,py,lbl_806DBE90);
     rc.SetScale(size);
     if (visible) SpriteHandle_DrawOnce(&rc,self->layer);
-    fn_80244128(self,ItemPanelDraw_rodata_803EF5B0[4]*scale+x,ItemPanelDraw_rodata_803EF5B0[5]*scale+y,scale);
-    fn_80244128(self,ItemPanelDraw_rodata_803EF5B0[4]*scale+x,ItemPanelDraw_rodata_803EF5B0[5]*scale+y,scale);
+    ItemPanel_DrawCaution(self,ItemPanelDraw_rodata_803EF5B0[4]*scale+x,ItemPanelDraw_rodata_803EF5B0[5]*scale+y,scale);
+    ItemPanel_DrawCaution(self,ItemPanelDraw_rodata_803EF5B0[4]*scale+x,ItemPanelDraw_rodata_803EF5B0[5]*scale+y,scale);
     float mx=ItemPanelDraw_rodata_803EF5B0[6]*scale+x;
     float my=ItemPanelDraw_rodata_803EF5B0[7]*scale+y;
     if (self->mark) {
@@ -179,7 +179,7 @@ clMrrDisp2::~clMrrDisp2() {
 
 extern "C" clMrrDisp2 *clMrrDisp2_Create(int layer) { return new clMrrDisp2(layer); }
 
-extern "C" void fn_80243958(void) {
+extern "C" void clMrrDisp2_Load(void) {
     int round, cup, mode;
     int *items;
     int i;
@@ -203,7 +203,7 @@ extern "C" void fn_80243958(void) {
     }
 }
 
-extern "C" void fn_802437AC(clMrrDisp2 *self, RivalPath *path) {
+extern "C" void clMrrDisp2_SetPath(clMrrDisp2 *self, RivalPath *path) {
     if (path) {
         self->path = path;
         RivalRender *kart;
@@ -244,7 +244,7 @@ static inline float ScaleFromOffset(float offset, float range, float factor, flo
     return range;
 }
 
-extern "C" void fn_80243464(clMrrDisp2 *self) {
+extern "C" void clMrrDisp2_UpdateFaces(clMrrDisp2 *self) {
     float value;
     float offset;
     float fade = Tween_GetValue(self->fade.p);
@@ -258,7 +258,7 @@ extern "C" void fn_80243464(clMrrDisp2 *self) {
         RivalPath *path = self->path;
         int total = Path_GetTotalCount(path);
         int nearest = Waypoint_FindNearest(path, 0, position.x, position.y, position.z, lbl_806DBE80);
-        float playerDistance = fn_80243074(self, nearest, &position);
+        float playerDistance = clMrrDisp2_CalcCenter(self, nearest, &position);
         int delta[8];
         float y = lbl_806DBE84 + fade;
         for (int i = 0; i < 8; ++i) {
@@ -270,7 +270,7 @@ extern "C" void fn_80243464(clMrrDisp2 *self) {
                 other.y = m[7];
                 other.z = m[11];
                 int otherNearest = Waypoint_FindNearest(path, 0, other.x, other.y, other.z, lbl_806DBE80);
-                float otherDistance = fn_80243074(self, otherNearest, &other);
+                float otherDistance = clMrrDisp2_CalcCenter(self, otherNearest, &other);
                 delta[i] = nearest - otherNearest;
                 while (delta[i] >= total) delta[i] -= total;
                 while (delta[i] <= -total) delta[i] += total;
@@ -355,7 +355,7 @@ static inline float RotatedAngle(float ax, float az, float bx, float bz, double 
 }
 static inline RivalPath *PathOf(clMrrDisp2 *self) { return self->path; }
 #pragma push
-extern "C" float fn_80243074(clMrrDisp2 *self, int index, const RivalPosition *position) {
+extern "C" float clMrrDisp2_CalcCenter(clMrrDisp2 *self, int index, const RivalPosition *position) {
     RivalPath *path = PathOf(self);
     int total = Path_GetTotalCount(path);
     /* `long`: the advanced index becomes its own temp numbered above `position`
@@ -437,10 +437,10 @@ void clMrrDisp2::Update() {
             Tween_Set(fade.p, 7, lbl_806DBE64, lbl_806DBE60);
         }
     }
-    fn_80243464(this);
+    clMrrDisp2_UpdateFaces(this);
     for (int i = 0; i < 8; ++i) {
         clMrrFace *p = markers[order[i]];
-        if (p) fn_80243C70((ItemPanel *)p);
+        if (p) ItemPanel_Draw((ItemPanel *)p);
     }
     fade.p->Step();
 }
