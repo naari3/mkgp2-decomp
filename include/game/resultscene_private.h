@@ -24,10 +24,7 @@ struct ResultPopupText {
 
 #include "game/types/InputState.h"
 
-struct PopupCursorSprite {
-    char pad[0x1c];
-    float y;
-};
+
 
 
 
