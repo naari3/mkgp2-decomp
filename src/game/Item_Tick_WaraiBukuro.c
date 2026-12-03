@@ -2,10 +2,10 @@
 #include "game/types/StickyItemWork.h"
 #include "game/types/Vec.h"
 
-typedef struct ScaleKey {
+typedef struct WaraiBukuroScaleKeys {
     float t[9];
     float v[9];
-} ScaleKey;
+} WaraiBukuroScaleKeys;
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
@@ -43,7 +43,7 @@ static inline void VfxLaugh_Tick_ByValue(void *e, Vec pos, unsigned char visible
 #endif
 
 extern unsigned char lbl_803311D0[];
-extern ScaleKey lbl_80421A28[2];
+extern WaraiBukuroScaleKeys lbl_80421A28[2];
 
 
 static inline void Timer_Tick(unsigned int *t)
@@ -59,7 +59,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
     StickyItemWork *w = (StickyItemWork *)self->work;
     Vec scale;
     Vec jp;
-    ScaleKey *key;
+    WaraiBukuroScaleKeys *key;
     float *out;
     float x;
     float t0, v0, t1, v1;
