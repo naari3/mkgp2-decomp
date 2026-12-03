@@ -3147,7 +3147,7 @@
     "@246": "@etb_80019324",
     "@247": "@eti_80029A08"
   },
-  "src/game/anon_80208E30.cpp": {
+  "src/game/CollisionMgr.cpp": {
     "@108": "lbl_806DABA8",
     "Add__12CollisionMgrFP15CollisionObjecti": "CollisionMgr_Add",
     "__dt__12CollisionMgrFv": "CollisionMgr_dtor",
@@ -6061,10 +6061,10 @@
     "__RTTI__16clYTaskInterface": "data_804EC3E0_data_806D0288",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/anon_80208E30_nm1.cpp": {
+  "src/game/CollisionObject_SetBox.cpp": {
     "@108": "lbl_806DABA8"
   },
-  "src/game/anon_80208E30_exact2.cpp": {
+  "src/game/CollisionObject.cpp": {
     "@108": "lbl_806DABA8",
     "__ct__6PtrVecFv": "PtrVec_ctor",
     "__dl__FPv": "MemoryManager_TimedFree",

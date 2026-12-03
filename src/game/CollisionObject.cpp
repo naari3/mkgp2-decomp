@@ -1,4 +1,4 @@
-#include "game/anon_80208E30_private.h"
+#include "game/CollisionObjectPrivate.h"
 
 CollisionObject::~CollisionObject() {}
 

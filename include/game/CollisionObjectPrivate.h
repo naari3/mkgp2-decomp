@@ -6,7 +6,7 @@
  */
 
 extern "C" {
-void fn_802086AC(void *self, CollisionObject *a, CollisionObject *b);
+void CollisionTest_TestPair(void *self, CollisionObject *a, CollisionObject *b);
 extern Vec lbl_803C2808;
 extern Vec lbl_803C2814;
 }

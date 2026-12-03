@@ -7584,28 +7584,28 @@ game/clMnYesNoManager.cpp:
 	extabindex  start:0x80029984 end:0x80029A14
 	.text       start:0x80207760 end:0x80207E3C
 
-game/anon_80207E3C.cpp:
+game/CollisionTest.cpp:
 	extab       start:0x8001933C end:0x8001934C
 	extabindex  start:0x80029A14 end:0x80029A2C
 	.text       start:0x80207E3C end:0x802086AC
 
-game/anon_80207E3C_nm1.cpp:
+game/CollisionTest_TestPair.cpp:
 	extab       start:0x8001934C end:0x80019354
 	extabindex  start:0x80029A2C end:0x80029A38
 	.text       start:0x802086AC end:0x80208E2C
 
-game/anon_80207E3C_tail.cpp:
+game/CollisionTest_tail.cpp:
 	.text       start:0x80208E2C end:0x80208E30
 
-game/anon_80208E30.cpp:
+game/CollisionMgr.cpp:
 	extab       start:0x80019354 end:0x8001937C
 	extabindex  start:0x80029A38 end:0x80029A74
 	.text       start:0x80208E30 end:0x802090F0
 
-game/anon_80208E30_nm1.cpp:
+game/CollisionObject_SetBox.cpp:
 	.text       start:0x802090F0 end:0x80209180
 
-game/anon_80208E30_exact2.cpp:
+game/CollisionObject.cpp:
 	extab       start:0x8001937C end:0x8001938C
 	extabindex  start:0x80029A74 end:0x80029A8C
 	.text       start:0x80209180 end:0x80209330

@@ -1,4 +1,4 @@
-#include "game/anon_80208E30_private.h"
+#include "game/CollisionObjectPrivate.h"
 
 void CollisionMgr::Update() {
     PtrVec *v = lists;
@@ -26,7 +26,7 @@ void CollisionMgr::Update() {
             for (jt = it + 1; jt != v.end(); jt++) {
                 for (a = *it; a; a = a->next) {
                     for (b = *jt; b; b = b->next) {
-                        fn_802086AC(this, a, b);
+                        CollisionTest_TestPair(this, a, b);
                     }
                 }
             }
