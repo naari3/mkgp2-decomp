@@ -56,16 +56,19 @@ struct KartDriver {
     /* 0x170 */ float baseRotZ;
     /* 0x174 */ unsigned char showAccessory;
     /* 0x175 */ unsigned char pad_175[0x3];
-    /* 0x178 */ int a178;
+    /* 0x178 */ int a178;  /* the equip timer AnimState_UpdateEquipped counts down */
     /* 0x17C */ void *matrixSource;  /* also: matrix */
     /* 0x180 */ unsigned char pad_180[0x30];
     /* 0x1B0 */ int gapToNext;  /* progress behind the next human (VS) */
     /* 0x1B4 */ int gapToLeader;  /* progress behind the leading human (VS) */
     /* 0x1B8 */ int wallHitTimer;
     /* 0x1BC */ int humanRank;  /* place among the human karts (VS) */
-    /* 0x1C0 */ unsigned char pad_1C0[0x20];
-    /* 0x1E0 */ float animFrame;  /* GabyouItem takes it as the hand animation frame (60 per cycle) */
-    /* 0x1E4 */ unsigned char pad_1E4[0x4];
+    /* 0x1C0 */ unsigned char pad_1C0[0xC];
+    /* 0x1CC */ float dt;  /* added to the item timers each tick */
+    /* 0x1D0 */ unsigned char pad_1D0[0xC];
+    /* 0x1DC */ float a1DC;  /* set when the equip timer runs out (AnimState_UpdateEquipped) */
+    /* 0x1E0 */ float animFrame;  /* GabyouItem takes it as the hand animation frame (60 per cycle); the item effect stages advance it by dt */
+    /* 0x1E4 */ float a1E4;
     /* 0x1E8 */ int visible;
     /* 0x1EC */ unsigned char pad_1EC[0x4];
     /* 0x1F0 */ long currentState;
@@ -73,7 +76,8 @@ struct KartDriver {
     /* 0x1F8 */ int chara;  /* also: characterId, chr, kind */
     /* 0x1FC */ unsigned char pad_1FC[0x8];
     /* 0x204 */ unsigned char flag204;
-    /* 0x205 */ unsigned char pad_205[0x13];
+    /* 0x205 */ unsigned char flag205;  /* cleared whenever the held item is dropped */
+    /* 0x206 */ unsigned char pad_206[0x12];
     /* 0x218 */ int contextSlot;
     /* 0x21C */ unsigned char pad_21C[0x10];
     /* 0x22C */ int a22C;
@@ -85,26 +89,36 @@ struct KartDriver {
     /* 0x248 */ void *raceSlot;  /* also: link, slot */
     /* 0x24C */ int a24C;
     /* 0x250 */ unsigned char pad_250[0x40];
-    /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1 */
-    /* 0x294 */ unsigned char pad_294[0x8];
+    /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1; the item effect stages and ItemHandler_Star also count it down */
+    /* 0x294 */ float stageLength;  /* item effect stage length (KartItem_TickEffectStage_b) */
+    /* 0x298 */ unsigned char stageArmed;
+    /* 0x299 */ unsigned char pad_299[0x3];
     /* 0x29C */ struct Accessory *driver_29C;  /* also: accessory, driver */
-    /* 0x2A0 */ unsigned char pad_2A0[0xC];
+    /* 0x2A0 */ float timer2A0;  /* item effect stage timer, advanced by dt */
+    /* 0x2A4 */ int hitDir;
+    /* 0x2A8 */ unsigned char pad_2A8[0x4];
     /* 0x2AC */ int participantIndex;
     /* 0x2B0 */ unsigned char refusesItems;  /* 1: KartMovement_CanReceiveItem refuses every item */
     /* 0x2B1 */ unsigned char noItems;
-    /* 0x2B2 */ unsigned char pad_2B2[0x6];
+    /* 0x2B2 */ unsigned char pad_2B2[0x1];
+    /* 0x2B3 */ unsigned char iseActive;  /* the current item effect slot is running */
+    /* 0x2B4 */ int effectPhase;
     /* 0x2B8 */ unsigned char goalReached;
     /* 0x2B9 */ unsigned char pad_2B9[0x7];
     /* 0x2C0 */ long currentItemId;
-    /* 0x2C4 */ unsigned char pad_2C4[0x8];
+    /* 0x2C4 */ signed char itemKind;
+    /* 0x2C5 */ unsigned char pad_2C5[0x3];
+    /* 0x2C8 */ int currentISESlot;  /* index into seSlots, -1 when none */
     /* 0x2CC */ int coins;  /* also: section */
     /* 0x2D0 */ unsigned char forceDraw;  /* also: mode2Enabled, sound, special, startSlot */
     /* 0x2D1 */ unsigned char pad_2D1[0xB];
-    /* 0x2DC */ void *seSlots[10];
+    /* 0x2DC */ void *seSlots[10];  /* item effect (ISE) slots */
     /* 0x304 */ struct ItemEffectBus *itemBus;  /* also: effects, state, status */
     /* 0x308 */ struct ItemBehavior *itemBehavior;
     /* 0x30C */ struct TireFX *tireFX;
-    /* 0x310 */ unsigned char pad_310[0x8];
+    /* 0x310 */ float starTime;  /* ItemHandler_Star */
+    /* 0x314 */ unsigned char starLocked;
+    /* 0x315 */ unsigned char pad_315[0x3];
     /* 0x318 */ float bouncePhase;
     /* 0x31C */ float sway;
     /* 0x320 */ float swayPhase;
@@ -120,7 +134,9 @@ struct KartDriver {
     /* 0x360 */ struct KartHelper *mslDisp;  /* clMslDisp (forceDraw == 1 only) */
     /* 0x364 */ void *itemSelect;  /* the kart's ItemSelect */
     /* 0x368 */ unsigned char freezeAnim;
-    /* 0x369 */ unsigned char pad_369[0xB];
+    /* 0x369 */ unsigned char pad_369[0x3];
+    /* 0x36C */ float spinAngle;  /* AnimState_UpdateEquipped spins the held item */
+    /* 0x370 */ int spinFrame;
     /* 0x374 */ int rubDispId;
     /* 0x378 */ struct KartHelper *rubDisp;  /* clRubDisp, drawn while rubDispId != -1 */
     /* 0x37C */ unsigned char pad_37C[0x4];

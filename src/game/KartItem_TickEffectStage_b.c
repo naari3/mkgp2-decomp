@@ -2,45 +2,9 @@
  * of the held item effect, playing the hit sound for item kinds 4/5
  * and clearing the item when its uses run out. */
 
-#include "game/types/ItemKartFlag.h"
 
-typedef struct ItemKart {
-    void *object;
-    unsigned char pad004[0xC - 0x4];
-    void *driver;
-    unsigned char pad010[0x174 - 0x10];
-    unsigned char showAccessory;
-    unsigned char pad175[0x1CC - 0x175];
-    float dt; /* 0x1CC */
-    unsigned char pad1D0[0x1E0 - 0x1D0];
-    float stunTime; /* 0x1E0 */
-    float field1E4;
-    unsigned char pad1E8[0x205 - 0x1E8];
-    unsigned char flag205;
-    unsigned char pad206[0x290 - 0x206];
-    int counter290;
-    float stageLength;
-    unsigned char stageArmed;
-    unsigned char pad299[0x29C - 0x299];
-    void *accessory;
-    float timer2A0;
-    int hitDir; /* 0x2A4 */
-    unsigned char pad2A8[0x2B0 - 0x2A8];
-    unsigned char refusesItems;
-    unsigned char pad2B1[2];
-    unsigned char iseActive; /* 0x2B3 */
-    int effectPhase;
-    unsigned char pad2B8[0x2C0 - 0x2B8];
-    int currentItemId; /* 0x2C0 */
-    unsigned char pad2C4[4];
-    int currentISESlot; /* 0x2C8 */
-    unsigned char pad2CC[0x2DC - 0x2CC];
-    void *iseSlots[20]; /* 0x2DC */
-    void *effectState;
-    unsigned char pad330[0x35C - 0x330];
-    ItemKartFlag *fAllDisp;
-    ItemKartFlag *mslDisp;
-} ItemKart;
+#include "game/types/KartDriver.h"
+#include "game/types/KartHelper.h"
 
 void ISESlot_Deactivate(void *slot);
 void ISESlot_StopEffect(void *slot, int a, int b);
@@ -48,10 +12,10 @@ void ItemEffectState_Init(void *state, int id);
 void HomingMarker_SetTarget(void *p, int v);
 void HomingMarker_Stop(void *p);
 
-static inline void ClearCurrentItem(ItemKart *kart)
+static inline void ClearCurrentItem(KartDriver *kart)
 {
     if (kart->iseActive == 1) {
-        ISESlot_Deactivate(kart->iseSlots[kart->currentISESlot]);
+        ISESlot_Deactivate(kart->seSlots[kart->currentISESlot]);
     }
     kart->refusesItems = 0;
     kart->iseActive = 0;
@@ -63,15 +27,15 @@ static inline void ClearCurrentItem(ItemKart *kart)
         ItemEffectState_Init(kart->effectState, -1);
     }
     kart->showAccessory = 0;
-    HomingMarker_SetTarget(kart->accessory, 0);
-    HomingMarker_Stop(kart->accessory);
+    HomingMarker_SetTarget(kart->driver_29C, 0);
+    HomingMarker_Stop(kart->driver_29C);
     if (kart->fAllDisp != 0) {
         kart->fAllDisp->active = 0;
     }
     if (kart->mslDisp != 0) {
         kart->mslDisp->active = 0;
     }
-    HomingMarker_Stop(kart->accessory);
+    HomingMarker_Stop(kart->driver_29C);
 }
 
 #include "game/types/Vec3f.h"
@@ -87,7 +51,7 @@ int SoundMgr_PlaySE(int id);
 float *Object_GetJObjLocalMatrix(void *object);
 void SoundMgr_SetPos(int id, Vec3f *pos);
 
-int KartItem_TickEffectStage_b(ItemKart *kart)
+int KartItem_TickEffectStage_b(KartDriver *kart)
 {
     if (kart->timer2A0 <= 0.0f) {
         float scale = 0.0f;
@@ -99,8 +63,8 @@ int KartItem_TickEffectStage_b(ItemKart *kart)
         } else {
             scale = kart->stageLength;
         }
-        kart->stunTime = lbl_806D255C * scale + kart->dt;
-        ISESlot_StopEffect(kart->iseSlots[kart->currentISESlot], 0, 1);
+        kart->animFrame = lbl_806D255C * scale + kart->dt;
+        ISESlot_StopEffect(kart->seSlots[kart->currentISESlot], 0, 1);
     }
     kart->timer2A0 = kart->timer2A0 + kart->dt;
     if (kart->timer2A0 >= lbl_806D259C && kart->stageArmed == 1) {
@@ -110,22 +74,22 @@ int KartItem_TickEffectStage_b(ItemKart *kart)
             Vec3f pos;
 
             SoundMgr_PlaySE(0xC0);
-            if (kart->object == 0 || kart->driver == 0) {
+            if (kart->model == 0 || kart->driver == 0) {
                 mtx = 0;
             } else {
-                mtx = Object_GetJObjLocalMatrix(kart->object);
+                mtx = Object_GetJObjLocalMatrix(kart->model);
             }
             pos.x = mtx[3];
             pos.y = mtx[7];
             pos.z = mtx[11];
             SoundMgr_SetPos(0xC0, &pos);
         }
-        if (kart->counter290 > 0 && --kart->counter290 == 0) {
+        if (kart->itemResult > 0 && --kart->itemResult == 0) {
             ClearCurrentItem(kart);
-            kart->field1E4 = lbl_806D257C + kart->stunTime;
+            kart->a1E4 = lbl_806D257C + kart->animFrame;
         }
     }
-    if (kart->timer2A0 >= lbl_806D2598 && kart->counter290 != 0) {
+    if (kart->timer2A0 >= lbl_806D2598 && kart->itemResult != 0) {
         kart->stageArmed = 1;
         kart->timer2A0 = 0.0f;
     }
