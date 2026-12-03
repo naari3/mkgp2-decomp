@@ -8,9 +8,7 @@ extern "C" {
 #pragma use_lmw_stmw on
 #pragma pack(push, 1)
 /* PlayerData::cupRank occupies six words at 0x1BA. */
-struct CardPackedWords {
-    unsigned int word1BA, word1BE, word1C2, word1C6, word1CA, word1CE;
-};
+#include "game/types/CardPackedWords.h"
 #pragma pack(pop)
 
 struct CardStatsHead {

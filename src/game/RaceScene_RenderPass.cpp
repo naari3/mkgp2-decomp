@@ -54,7 +54,7 @@ struct CarObject {
 #include "game/types/Vec.h"
 #include "game/types/reg_args.h"
 #include "game/singleton.h"
-struct Deletable { virtual ~Deletable(); };
+#include "game/types/Deletable.h"
 struct CarDeletable { virtual void v0(); virtual void Destroy(int); };
 #include "game/types/HSD_LObj.h"
 #include "game/types/clInputInterface.h"

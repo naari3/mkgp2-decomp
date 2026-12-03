@@ -1,0 +1,10 @@
+#ifndef GAME_TYPES_PACEKEY_H
+#define GAME_TYPES_PACEKEY_H
+
+/* Four (time, value) keys the boomerang's flight pacing interpolates. */
+typedef struct PaceKey {
+    float t[4];
+    float v[4];
+} PaceKey;
+
+#endif /* GAME_TYPES_PACEKEY_H */

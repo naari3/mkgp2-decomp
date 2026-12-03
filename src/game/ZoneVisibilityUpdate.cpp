@@ -1,19 +1,10 @@
 #include "game/mapobject/mapobject.h"
 
-struct ZoneVolume;
-struct Zone {
-    Zone *next;
-    ZoneVolume *vol;
-    unsigned int mask;
-    int id;
-
-    unsigned int GetMask() const { return mask; }
-};
+#include "game/types/ZoneVolume.h"
 #include "game/types/ZoneVisibility.h"
 extern "C" {
 void *GetCourseScene3D();
 void CObj_LoadProjMatrix(void *, Vec3f *);
-unsigned char Contains__10ZoneVolumeFP4Vec3(ZoneVolume *, Vec3f *);
 void HSD_JObjClearFlagsAll(HSD_JObj *, unsigned int);
 void HSD_JObjSetFlagsAll(HSD_JObj *, unsigned int);
 
@@ -28,7 +19,7 @@ void ZoneVisibility_Update(ZoneVisibility *self) {
     self->cur = -1;
     for (zone = self->zones; zone; zone = zone->next) {
         unsigned char contains;
-        if (zone->vol) contains = Contains__10ZoneVolumeFP4Vec3(zone->vol, &pos);
+        if (zone->vol) contains = zone->vol->Contains(&pos);
         else contains = 0;
         if (contains) {
             mask = zone->GetMask();

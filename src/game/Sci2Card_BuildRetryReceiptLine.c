@@ -1265,9 +1265,7 @@ extern void PlayerData_ResetForFlow(void);
  * pieces (see the fakematch note in the function). */
 #pragma pack(push, 1)
 /* PlayerData::cupRank occupies six words at 0x1BA. */
-struct CardPackedWords {
-    unsigned int word1BA, word1BE, word1C2, word1C6, word1CA, word1CE;
-};
+#include "game/types/CardPackedWords.h"
 #pragma pack(pop)
 #pragma pack(push, 4)
 struct CardReadT3 { unsigned int a, b, c; };

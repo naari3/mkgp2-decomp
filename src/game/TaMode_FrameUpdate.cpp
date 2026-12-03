@@ -216,9 +216,7 @@ namespace tadtor {
  * scene; the time-attack counterpart of ~clGameSingle (ghost kart, ghost
  * buffer and TA HUD instead of the AI and item HUD). */
 
-struct Deletable {
-    virtual ~Deletable();
-};
+#include "game/types/Deletable.h"
 
 struct CarObject {
     virtual void v0();
