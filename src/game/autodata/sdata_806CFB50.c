@@ -33,11 +33,11 @@ void *data_80491704_data_806CFB68[2] = {
     (void *)&lbl_803761F8,
     (void *)&data_80491704_data_8049173C
 };
-unsigned int lbl_806CFB70 = 0xFFFFFFFF;
-unsigned int lbl_806CFB74 = 0xFFFFFFFF;
-unsigned char lbl_806CFB78 = 0x7F;
-unsigned short lbl_806CFB7A = 0x2000;
-int lbl_806CFB7C = -1;
+unsigned int g_miyazakiFxHandle = 0xFFFFFFFF;
+unsigned int g_miyazakiStreamHandle = 0xFFFFFFFF;
+unsigned char g_miyazakiSoundVolume = 0x7F;
+unsigned short g_miyazakiSoundPitch = 0x2000;
+int g_miyazakiViewerDrawId = -1;
 float lbl_806CFB80 = 1.0f;
 /* decl: bool / unsigned char */
 unsigned char lbl_806CFB84 = 0x1;

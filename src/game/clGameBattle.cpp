@@ -33,32 +33,7 @@ extern "C" const VsVec VSMode_FrameUpdate_rodata_80320D74 = { 0.0f, 0.0f, 0.0f }
 extern "C" const VsVec VSMode_FrameUpdate_rodata_80320D80 = { 0.0f, 0.0f, 0.0f };
 
 
-#include "game/types/clGameWorld.h"
-struct JyugemuFlag; struct JyugemuReverseFlag; struct FinalLapBanner;
-struct CourseEnvironment; struct clCamera; struct clShadow; struct RaceHud;
-struct AISystem; struct ObjCollChecker; struct ItemShowcase;
-class clGameBattle : public clGameWorld {
-public:
-    clGameBattle();
-    virtual ~clGameBattle();
-    virtual int Update();
-    virtual void Draw();
-
-    /* filled by VSMode_Init */
-    LakituStart *lakitu;             /* 0x04 jyugemu_start countdown */
-    JyugemuFlag *flag;               /* 0x08 */
-    JyugemuReverseFlag *reverseFlag; /* 0x0C */
-    FinalLapBanner *lapBanner;       /* 0x10 */
-    CourseEnvironment *environment;  /* 0x14 */
-    clCamera *scene;                 /* 0x18 course scene */
-    int shadowMode;                  /* 0x1C */
-    clShadow *camera;                /* 0x20 */
-    RaceHud *hud;                    /* 0x24 */
-    void *unused28;                  /* 0x28 never read or written */
-    AISystem *ai;                    /* 0x2C AI system / ranking */
-    ObjCollChecker *collision;       /* 0x30 object collision checker */
-    ItemShowcase *finalObject;       /* 0x34 */
-};
+#include "game/types/clGameBattle.h"
 
 /* the unit's .bss block at 0x805D2AA8 */
 static long long s_vsIdleSince[4];

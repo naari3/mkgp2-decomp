@@ -51,27 +51,7 @@ struct CarObject {
 
 #include "game/types/ItemShowcase.h"
 
-struct clGameTimeAttack : clGameWorld {
-    LakituStart *lakitu;           /* 0x04 */
-    JyugemuFlag *jyugemuFlag;      /* 0x08 */
-    JyugemuReverseFlag *jyugemuReverse; /* 0x0C */
-    FinalLapBanner *lapBanner;     /* 0x10 */
-    CourseEnvironment *environment;   /* 0x14 */
-    void *pad18;
-    clCamera *scene;                /* 0x1C */
-    void *pad20[2];
-    clShadow *camera;            /* 0x28 */
-    RaceHud *hud;                  /* 0x2C */
-    void *pad30;
-    int finishFrames;              /* 0x34 */
-    unsigned char demoCamera;      /* 0x38 */
-    ItemShowcase *overlay;         /* 0x3C */
-
-    clGameTimeAttack();
-    virtual ~clGameTimeAttack();
-    virtual int Update();
-    virtual void Draw();
-};
+#include "game/types/clGameTimeAttack.h"
 
 extern "C" {
 extern char RaceScene_rodata_803211D8[];
