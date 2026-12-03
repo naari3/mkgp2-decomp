@@ -217,7 +217,7 @@ clKPTrap::~clKPTrap() {
     int i;
 
     if (model) {
-        Object_DtorWithGXSync(model, 1);
+        delete model;
     }
     if (entries) {
         for (i = 0; i < count; i++) {
