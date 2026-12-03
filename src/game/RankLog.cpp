@@ -523,7 +523,7 @@ extern float *KartDriver_GetKartRootMtx(void *driver);
 extern float KartItem_GetCurrentSpeedWithBonus(void *car);
 extern float KartItem_GetMaxSpeedWithBonus(void *car);
 extern float KartMovement_GetVelocityMagnitude(KartDriver *obj);
-extern void *fn_80190658(void);
+extern void *ZoneTable_Get(void);
 extern int ZoneTable_FindContaining(void *zones, Vec *pos);
 extern int PointList_FindWithinRadiusXZ(void *zones, Vec *pos);
 
@@ -1213,7 +1213,7 @@ void RankLog_UpdatePerFrame(void)
         }
         RankLog_bss_806D13F0 = section;
     }
-    zones = fn_80190658();
+    zones = ZoneTable_Get();
     if (zones != 0) {
         int idx = ZoneTable_FindContaining(zones, &pos);
         if (idx >= 0) {

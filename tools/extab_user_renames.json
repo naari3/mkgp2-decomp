@@ -1037,14 +1037,6 @@
     "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
     "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj"
   },
-  "src/game/objtable/fn_80190660.cpp": {
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/objtable/fn_80190720.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__9SingletonFv": "fn_801903D0"
-  },
   "src/game/misc3d/Draw2D_Sprite.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960"
@@ -5589,11 +5581,10 @@
     "__dt__15ItemAliasSpriteFv": "fn_8023D55C",
     "__dt__14clFloatCounterFv": "TweenInterp_Dtor"
   },
-  "src/game/objtable/fn_801903D0.cpp": {
+  "src/game/objtable/ZoneTable.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__10Table903D0Fv": "fn_801903D0",
-    "__ct__5EntryFPCvi": "ZoneList_ctor"
+    "__ct__8ZoneListFPCvi": "ZoneList_ctor"
   },
   "src/game/mapeffect/clDKOstrich.cpp": {
     "__nw__FUl": "Alloc",
