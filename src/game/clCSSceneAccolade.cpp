@@ -227,7 +227,7 @@ extern void __ct__13clCSPartsGoalFii();
 extern void __ct__19clCSPartsResultRankFv();
 struct KartVariant *GetKartSlotKartVariant(int slot);
 void clCSPartsGoal_Load(void);
-void fn_80143DB0(void);
+void clCSPartsResultRank_Preload(void);
 extern int g_gameMode;
 void SpritePairOwner_Draw(void *p);
 void RumbleUpdate(void);

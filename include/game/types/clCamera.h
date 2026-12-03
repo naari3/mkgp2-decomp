@@ -6,7 +6,7 @@ struct Scene3DDesc;
 
 struct clCamera {
     virtual ~clCamera();
-    virtual int Ready();
+    virtual unsigned char Ready();
     virtual void Render();
     void DebugFlush();
     void PrintTypeName();

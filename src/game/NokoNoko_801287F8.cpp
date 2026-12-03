@@ -64,7 +64,7 @@ struct TimeTrialMode {
 
 #include "game/types/clJobRunner.h"
 extern "C" const float lbl_806D7070;
-struct CarObject; struct LakituStart; struct InputManager; struct Scene3D; struct ChallengeGoalCamera; struct Camera; struct HUD; struct IconSet; struct MapWaterEffect; struct clCGameDKCoin;
+struct CarObject; struct LakituStart; struct InputManager; struct clCamera; struct ChallengeGoalCamera; struct Camera; struct HUD; struct IconSet; struct MapWaterEffect; struct clCGameDKCoin;
 struct clCGame : clJobRunner {
     float x4;
     clCGame() {
@@ -81,7 +81,7 @@ struct clCGameDK : clCGame {
     CarObject *car;
     LakituStart *lakitu;
     void *input;
-    Scene3D *scene;
+    clCamera *scene;
     ChallengeGoalCamera *goalCam;
     Camera *camera;
     int renderTarget;
@@ -139,7 +139,7 @@ float GetCourseStartYaw(void);
 struct KartDriver *CarObject_GetRenderObj(void *car);
 void KartMovement_EquipItem(void *obj, int item);
 void SetPlayerCarObject(void *car);
-int *GetKartModelNameEntry(int chara, int arg);
+const char **GetKartModelNameEntry(int chara, int arg);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
@@ -611,7 +611,7 @@ struct PlayerCar : CarObject {
         : CarObject(GetDisplayBufferIndex(), chara, *x, *z, GetCourseStartYaw(), 0, 0, 1, 1, 0, 0) {}
 };
 #include "game/types/LakituStart.h"
-#include "game/types/Scene3D.h"
+#include "game/types/clCamera.h"
 #include "game/types/ChallengeGoalCamera.h"
 struct MapWaterEffect { char data[0x10]; MapWaterEffect(); };
 #include "game/types/HUD.h"
@@ -864,7 +864,7 @@ clCGameDK::clCGameDK() {
     SetPlayerCarObject(car);
     KartMovement_EquipItem(CarObject_GetRenderObj(car), 6);
     lakitu = new LakituStart(s_lakituFile, 0, lbl_806D70B0, lbl_806D7070, lbl_806D7070);
-    scene = new Scene3D(*GetKartModelNameEntry(g_characterId, -1));
+    scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     goalCam = new ChallengeGoalCamera;
     water = new MapWaterEffect;
     ProcessSystemTick(0);

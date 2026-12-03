@@ -983,20 +983,7 @@ return km->currentItemId;
 }
 
 /* ==== game/KartMovement_Reset.c (0x80040608) ==== */
-typedef struct CharacterEntry_p4 CharacterEntry_p4;
-struct CharacterEntry_p4 {
-unsigned char pad_000[0x4];
-const char *file;
-const char *anim;
-const char *other;
-unsigned char pad_010[0x8];
-const char **motion;
-unsigned char pad_01C[0x4];
-unsigned char goalAnim;
-unsigned char pad_021[0x7];
-unsigned char timeoutAnim;
-unsigned char pad_029[0x3];
-};
+#include "game/types/CharacterEntry.h"
 typedef struct ResetFlag {
 unsigned char pad0[4];
 unsigned char active;
@@ -1063,7 +1050,7 @@ void ISESlot_Deactivate(void *slot);
 void ItemEffectState_Init(void *state, int id);
 void HomingMarker_SetTarget(void *p, int v);
 void HomingMarker_Stop(void *p);
-CharacterEntry_p4 *GetCharacterDataEntry_p4(int id);
+CharacterEntry *GetCharacterDataEntry(int id);
 void JObj_Hide_p4(void *character, void *joint, unsigned int flags);
 void JObj_Show_p4(void *character, void *joint, unsigned int flags);
 void SetAnimState_p4(ResetKart *self, int anim_id, int unk_zero, int trigger_flag,
@@ -1097,7 +1084,7 @@ kart->currentState = 0x2B;
 kart->stunTime = lbl_806D2540;
 kart->dt = lbl_806D2570;
 kart->finished = 1;
-kart->face = GetCharacterDataEntry_p4(kart->characterId)->timeoutAnim;
+kart->face = GetCharacterDataEntry(kart->characterId)->timeoutAnim;
 if (kart->joint158 != 0) {
 JObj_Hide_p4(kart->character, kart->joint158, 0x10);
 }
@@ -1136,7 +1123,7 @@ kart->flag204 = 0;
 kart->stunTime = lbl_806D2540;
 kart->dt = lbl_806D2570;
 kart->finished = 1;
-kart->face = GetCharacterDataEntry_p4(kart->characterId)->goalAnim;
+kart->face = GetCharacterDataEntry(kart->characterId)->goalAnim;
 if (kart->joint158 != 0) {
 JObj_Show_p4(kart->character, kart->joint158, 0x10);
 }
@@ -1482,7 +1469,7 @@ HSD_JObj *joints[18];
 extern char lbl_806D2548_p8[7];
 extern char lbl_806D2550_p8[5];
 extern void __assert(const char *file, int line, const char *expr);
-extern void HSD_JObjSetupMatrixSub_p8(HSD_JObj *jobj);
+extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 static inline unsigned char HSD_JObjMtxIsDirty_p8(HSD_JObj *jobj)
 {
 unsigned char result;
@@ -1501,7 +1488,7 @@ if (jobj == 0) {
 return;
 }
 if (HSD_JObjMtxIsDirty_p8(jobj)) {
-HSD_JObjSetupMatrixSub_p8(jobj);
+HSD_JObjSetupMatrixSub(jobj);
 }
 }
 static inline float (*HSD_JObjGetMtxPtr(HSD_JObj *jobj))[4]
@@ -2348,20 +2335,12 @@ void Object_DriveAnimMatrix(void *);
 void Object_DriveAnimAndSkin_p27(void *, float, float, void *);
 HSD_JObj *Archive_GetRootJObj_p27(void *);
 void ObjectTree_BlendOrCopy_Timed_p27(void *, HSD_JObj *, HSD_JObj *, HSD_JObj *, float);
-/* The character table row (as CharacterEntry_p4): the end frames of the
- * state 42 and 43 animations. */
-typedef struct CharacterEntry_p27 {
-unsigned char pad_000[0x1C];
-float endFrame42;
-unsigned char pad_020[0x4];
-float endFrame43;
-} CharacterEntry_p27;
-CharacterEntry_p27 *GetCharacterDataEntry_p27(int);
+CharacterEntry *GetCharacterDataEntry(int);
 void clNormal3D_Exec(void *);
 void Object_SetAnimBinding(void *, const Mtx, int);
 void Object_BindMatrixSource_p27(void *, const Mtx, int);
-void HSD_JObjSetupMatrixSub_p27(HSD_JObj *);
-void HSD_JObjSetMtxDirtySub_p27(HSD_JObj *);
+void HSD_JObjSetupMatrixSub(HSD_JObj *);
+void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void __assert(const char *, int, const char *);
 void JObj_Hide_p27(void *, HSD_JObj *, int);
 void JObj_Show_p27(void *, HSD_JObj *, int);
@@ -2420,14 +2399,14 @@ return dirty;
 }
 static inline float (*JointMatrix_p27(HSD_JObj *joint))[4] {
 if (!joint) __assert(lbl_806D2548_p27, 0x47C, lbl_806D2550_p27);
-if (joint && MatrixDirty(joint)) HSD_JObjSetupMatrixSub_p27(joint);
+if (joint && MatrixDirty(joint)) HSD_JObjSetupMatrixSub(joint);
 return joint->mtx;
 }
 static inline void SetJointY(HSD_JObj *joint, float value) {
 if (!joint) __assert(lbl_806D2548_p27, 0x3C6, lbl_806D2550_p27);
 joint->translate.y = value;
 if (!(joint->flags & 0x02000000) && joint && !MatrixDirty(joint))
-HSD_JObjSetMtxDirtySub_p27(joint);
+HSD_JObjSetMtxDirtySub(joint);
 }
 extern "C"int RenderObj_ItemStateMachine(RenderItemState *obj, int arg, float steering, float spin) {
 float neutralFrame;
@@ -2480,8 +2459,8 @@ ScopedTimer timer(24);
 Object_DriveAnimAndSkin_p27(obj->primary, obj->frame, lbl_806D2540, anim);
 { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); } ;
 float end;
-if (obj->state == 42) end = GetCharacterDataEntry_p27(obj->character)->endFrame42;
-else end = GetCharacterDataEntry_p27(obj->character)->endFrame43;
+if (obj->state == 42) end = GetCharacterDataEntry(obj->character)->endFrame42;
+else end = GetCharacterDataEntry(obj->character)->endFrame43;
 if ((obj->frame += obj->frameStep) >= end) obj->frame = lbl_806D2540;
 } else if (obj->state == 1) {
 ScopedTimer timer(24);
@@ -2680,7 +2659,7 @@ HSD_JObj *joint = obj->bounceJoint;
 if (!joint) __assert(lbl_806D2548_p27, 0x2A4, lbl_806D2550_p27);
 if (joint->flags & 0x20000) __assert(lbl_806D2548_p27, 0x2A5, KartDriver_InitFull_rodata_802EADBC_p27);
 joint->rotate.x = (float)(lbl_806D2620 * steering);
-if (!(joint->flags & 0x02000000) && joint && !MatrixDirty(joint)) HSD_JObjSetMtxDirtySub_p27(joint);
+if (!(joint->flags & 0x02000000) && joint && !MatrixDirty(joint)) HSD_JObjSetMtxDirtySub(joint);
 }
 if (obj->joint_168) obj->baseRotZ += lbl_806D25B8;
 if (obj->effectJoint && obj->effect) {
@@ -2781,20 +2760,6 @@ unsigned char pad364[4]; unsigned char a368;
 unsigned char pad369[11]; int a374,a378; unsigned char pad37C[4]; int a380;
 };
 struct ModelEntry_p29 { const char *file; unsigned char pad04[8]; };
-typedef struct CharacterEntry_p29 CharacterEntry_p29;
-struct CharacterEntry_p29 {
-unsigned char pad_000[0x4];
-const char *file;
-const char *anim;
-const char *other;
-unsigned char pad_010[0x8];
-const char **motion;
-unsigned char pad_01C[0x4];
-unsigned char goalAnim;
-unsigned char pad_021[0x7];
-unsigned char timeoutAnim;
-unsigned char pad_029[0x3];
-};
 typedef struct JointMatrix_p29 {
 unsigned char pad00[28];
 float value;
@@ -2805,7 +2770,7 @@ extern const float lbl_806D2540,lbl_806D2570,lbl_806D2574;
 extern const char lbl_806D263C_p29[7],lbl_806D2644_p29[6];
 int HeapStats_DumpForTag(const char *,int);
 ModelEntry_p29 *GetKartModelNameEntry_p29(int,int);
-CharacterEntry_p29 *GetCharacterDataEntry_p29(int);
+CharacterEntry *GetCharacterDataEntry(int);
 void *GetRaceContextPtr(void);
 int RaceContextSlot_AllocDriver_p29(void *,int,int,void*,Driver_p29*,int);
 int RaceSlot_SetDriverPtr_p29(int,Driver_p29*);
@@ -2844,7 +2809,7 @@ extern const char *mario_cart_tire_rr_joint[];
 extern "C"int KartDriver_Init(Driver_p29 *self,int id,int characterId,void *matrix,int slot,int unused,int mode) {
 int heap=HeapStats_DumpForTag(lbl_806D263C_p29,0);
 ModelEntry_p29 *model=GetKartModelNameEntry_p29(characterId,mode);
-CharacterEntry_p29 *character=GetCharacterDataEntry_p29(characterId);
+CharacterEntry *character=GetCharacterDataEntry(characterId);
 self->id=id; self->characterId=characterId;
 self->kart=new Normal3D_p29(model->file,0);
 self->character=new Normal3D_p29(character->file,0);
