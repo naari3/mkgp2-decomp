@@ -258,7 +258,7 @@ extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
 void __dt__7clCGameFv(void *p, int flag);
 void fn_8012491C(void *p, int flag);
-void fn_80124C84(void *p, int flag);
+void ChallengeGoalCamera_dtor(void *p, int flag);
 void WeatherSystem_Dtor(void *p, int flag);
 void fn_80254134(void *p, int flag);
 extern void *g_raceCamera;
@@ -1064,7 +1064,7 @@ clCGameMR::~clCGameMR()
         SetActiveCamera(0, 0);
         delete self->m18;
         LakituStart_Dtor(self->lakitu, 1);
-        fn_80124C84(self->m1C, 1);
+        ChallengeGoalCamera_dtor(self->m1C, 1);
         SetPlayerCarObject(0);
         if (self->car != 0) {
             self->car->Destroy(1);

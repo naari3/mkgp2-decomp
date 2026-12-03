@@ -3,7 +3,7 @@
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_8011136C(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void fn_80111124(ItemObject *self, ItemWorkCommon *sub);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
@@ -47,7 +47,7 @@ void Item_Tick_PrincessBird(ItemObject *self)
         self->state = 1;
         self->step = 0;
     case 1:
-        fn_8011136C(self, sub);
+        Item_PrincessBird_HeldThrown(self, sub);
         break;
     case 2:
         switch (self->mode) {

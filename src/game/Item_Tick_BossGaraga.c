@@ -3,7 +3,7 @@
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_8010ACF0(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void fn_8010A384(ItemObject *self, ItemWorkCommon *sub);
 extern void fn_8010AA54(ItemObject *self, ItemWorkCommon *sub);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
@@ -41,7 +41,7 @@ void Item_Tick_BossGaraga(ItemObject *self)
         self->state = 1;
         self->step = 0;
     case 1:
-        fn_8010ACF0(self, sub);
+        Item_BossGaraga_HeldThrown(self, sub);
         break;
     case 2:
         switch (self->mode) {

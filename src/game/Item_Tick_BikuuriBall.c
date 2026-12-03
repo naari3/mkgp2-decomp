@@ -5,7 +5,7 @@
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
-extern void fn_80111D8C(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
 extern void Vec3_Copy(void *dst, void *src);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
@@ -42,7 +42,7 @@ void Item_Tick_BikuuriBall(ItemObject *self)
         self->state = 1;
         self->step = 0;
     case 1:
-        fn_80111D8C(self, sub);
+        Item_BikuuriBall_HeldThrown(self, sub);
         break;
     case 2:
         switch (self->mode) {

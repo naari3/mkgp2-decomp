@@ -49,7 +49,7 @@ extern void TransparentDraw_SortAndDispatch(void);
 extern void clDrawMan_Buckets_Dispatch(CoinVObj *);
 extern void clDrawMan_Buckets_Reset(CoinVObj *);
 extern void clDrawMan_EndFrame_NoOp(CoinVObj *);
-extern void fn_8012A61C(void *);
+extern void KartPreview_Draw(void *);
 extern void SceneFog_Apply(void);
 extern void DebrisBurst_Draw(void *);
 extern void fn_8016EACC(void *);
@@ -128,14 +128,14 @@ extern void Vec3_Normalize(struct CoinVec *, struct CoinVec *);
 extern void Vec3_Subtract(struct CoinVec *, struct CoinVec *, struct CoinVec *);
 extern void VfxSlotMgr_Update(struct CoinVec *, struct CoinVec *);
 extern void __assert(const char *, int, const char *);
-extern void fn_8012A71C(void *, float);
+extern void KartPreview_Update(void *, float);
 extern void KartPreview_AnimDropShell(void *);
 extern unsigned char KartPreview_AnimThrowShell(void *);
 extern unsigned char KartPreview_AnimHoldShell(void *);
 extern void KartPreview_AnimShellHit(void *);
 extern void KartPreview_AnimJump(void *);
 extern void KartPreview_AnimFireballHit(void *);
-extern void fn_8012BDA4(void *);
+extern void KartPreview_StartPose(void *);
 extern void SetRumbleOutput(int, int);
 extern void fn_8016B32C(void *);
 extern unsigned char SoundMgr_IsActive(int);
@@ -265,8 +265,8 @@ extern void VisualEffectHolder_Dtor(void *, int);
 extern void clRom_PurgeAll(void);
 extern void __dt__7clCGameFv(void *, int);
 extern void fn_80123B48(void *, int);
-extern void fn_80124C84(void *, int);
-extern void fn_8012B394(void *, int);
+extern void ChallengeGoalCamera_dtor(void *, int);
+extern void KartPreview_dtor(void *, int);
 extern void DestroyRumbleController(void);
 extern void WeatherSystem_Dtor(void *, int);
 extern void fn_8016DFAC(void *, int);
@@ -317,7 +317,7 @@ extern void WeatherSystem_Init();
 extern void clNormal3D_Construct();
 void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
 extern void fn_80123BB4();
-extern void fn_8012B48C();
+extern void KartPreview_ctor();
 extern void fn_8016E064();
 extern void fn_8016F010();
 extern void fn_8017363C();
@@ -708,7 +708,7 @@ extern "C" void fn_8012BF5C(CGameCoin *self) { /* 0x8012BF5C size:0x370 */
         CObj_DebugVizPathFlush(self->scene);
         SceneFog_Apply();
         KartItem_DispatchEffectRenderByState(self->effects);
-        fn_8012A61C(self->m48);
+        KartPreview_Draw(self->m48);
         KartItem_FlushPendingRender_v2(self->effects);
         Object_RenderJObjIfWithinRange(self->lakitu);
         CourseEnvironment_RenderObjects_Timed(self->env);
@@ -762,7 +762,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(self->scene);
             SceneFog_Apply();
-            fn_8012A61C(self->m48);
+            KartPreview_Draw(self->m48);
             Object_RenderJObjIfWithinRange(self->lakitu);
             CourseEnvironment_RenderObjects_Timed(self->env);
             Subsystem36c_DispatchPass2_Timed(self->env);
@@ -1549,7 +1549,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         RenderObj_ItemStateMachine_Timed(self->driver, 0, 0.0f, 0.0f);
         TornadoEffect_Tick(self->effects, GetDisplayBufferIndex());
         SoundVolumePan_Update(self->audio);
-        fn_8012A71C(self->m48, -steer);
+        KartPreview_Update(self->m48, -steer);
         ItemEffectBus_TickTornadoCooldown(self->driver->itemBus);
 
         at.x = eye.x = 0.0f;
@@ -1578,7 +1578,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         PSMTXConcat(tmp, me->kartMtx, me->kartMtx);
         RenderObj_ItemStateMachine_Timed(self->driver, 0, 0.0f, 0.0f);
         TornadoEffect_Tick(self->effects, GetDisplayBufferIndex());
-        fn_8012A71C(self->m48, 0.0f);
+        KartPreview_Update(self->m48, 0.0f);
         ChallengeGoalCamera_Update(self->goalCam, self->scene, self->kartMtx);
     }
 
@@ -1652,7 +1652,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 if (SoundMgr_IsActive(0x37) == 1) {
                     SoundMgr_Stop(0x37);
                 }
-                fn_8012BDA4(self->m48);
+                KartPreview_StartPose(self->m48);
                 HudManager_ShowChallengeResult(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), DebrisBurst_CountActive(self->m70));
                 Object_SetByte10_Return1(self->scene, 1);
                 fn_8016C554(0);
@@ -2597,12 +2597,12 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     SetCourseScene3D(0);
     delete self->scene;
     LakituStart_Dtor(self->lakitu, 1);
-    fn_80124C84(self->goalCam, 1);
+    ChallengeGoalCamera_dtor(self->goalCam, 1);
     SetPlayerCarObject(0);
     KartDriver_Dtor(self->driver, 1);
     VisualEffectHolder_Dtor(self->effects, 1);
     AudioChannel_DtorWithSeStop(self->audio, 1);
-    fn_8012B394(self->m48, 1);
+    KartPreview_dtor(self->m48, 1);
     InputCmd_Dtor(self->input, 1);
     g_raceCamera = 0;
     if (self->m60 != 0) {

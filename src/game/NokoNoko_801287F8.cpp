@@ -197,7 +197,7 @@ void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long co
 void clRom_PurgeAll(void);
 void __dt__7clCGameFv(void *self, int del);
 void SpriteHandle_ResetAll(void);
-void fn_80124C84(void *cam, int del);
+void ChallengeGoalCamera_dtor(void *cam, int del);
 void WeatherSystem_Dtor(void *w, int del);
 void fn_80188DA8(void);
 void fn_80254134(void *hud, int del);
@@ -932,7 +932,7 @@ clCGameDK::~clCGameDK()
         delete self->x44;
         delete self->scene;
         LakituStart_Dtor(self->lakitu, 1);
-        fn_80124C84(self->goalCam, 1);
+        ChallengeGoalCamera_dtor(self->goalCam, 1);
         delete self->x30;
         SetPlayerCarObject(0);
         delete self->car;

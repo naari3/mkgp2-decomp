@@ -21,7 +21,7 @@ const lbl_80331BD8_Pool lbl_80331BD8 = {
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_8010F40C(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *kart);
 extern void Effect_FourSpark_Res65_68_Update(void *e);
@@ -139,7 +139,7 @@ void Item_Tick_Pooka(ItemObject *self)
         self->state = 1;
         self->step = 0;
     case 1:
-        fn_8010F40C(self, sub);
+        Item_Pooka_HeldThrown(self, sub);
         break;
     case 2:
         switch (self->mode) {

@@ -1,11 +1,11 @@
-/* fn_8012BDA4: starts the kart preview's character pose animation. */
+/* KartPreview_StartPose: starts the kart preview's character pose animation. */
 #include "game/types/KartPreviewParts.h"
 
 #include "game/types/CharacterDataEntry.h"
 
 extern CharacterDataEntry *GetCharacterDataEntry(int id);
 
-void fn_8012BDA4(KartPreviewParts *self)
+void KartPreview_StartPose(KartPreviewParts *self)
 {
     self->animNext = 0x2B;
     self->f108 = 0.0f;

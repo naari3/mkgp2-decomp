@@ -3,7 +3,7 @@
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_801094E4(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void fn_801092B0(ItemObject *self, ItemWorkCommon *sub);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
@@ -88,7 +88,7 @@ void Item_Tick_PetitMonster(ItemObject *self)
         self->state = 1;
         self->step = 0;
     case 1:
-        fn_801094E4(self, sub);
+        Item_PetitMonster_HeldThrown(self, sub);
         break;
     case 2:
         switch (self->mode) {

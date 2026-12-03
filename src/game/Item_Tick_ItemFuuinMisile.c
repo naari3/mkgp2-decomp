@@ -3,7 +3,7 @@
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_8010DCAC(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void fn_8010DA90(ItemObject *self, ItemWorkCommon *sub);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
@@ -80,7 +80,7 @@ void Item_Tick_ItemFuuinMisile(ItemObject *self)
         self->state = 1;
         self->step = 0;
     case 1:
-        fn_8010DCAC(self, sub);
+        Item_ItemFuuinMisile_HeldThrown(self, sub);
         break;
     case 2:
         switch (self->mode) {

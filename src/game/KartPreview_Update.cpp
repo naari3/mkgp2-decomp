@@ -105,7 +105,7 @@ static inline void HSD_JObjSetupMatrix(HSD_JObj *jobj)
     }
 }
 
-extern "C" int fn_8012A71C(ChallengeDriver *s, float target)
+extern "C" int KartPreview_Update(ChallengeDriver *s, float target)
 {
     float leanFrame;
     float end;

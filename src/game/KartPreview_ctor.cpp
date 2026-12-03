@@ -73,7 +73,7 @@ extern char *mario_cart_tire_fr_joint[];
 extern char *mario_cart_tire_rl_joint[];
 extern char *mario_cart_tire_rr_joint[];
 void __assert(const char *file, int line, const char *cond);
-void fn_8012BDF4(struct ChallengeScene *s);
+void KartPreview_Clear(struct ChallengeScene *s);
 KartModelEntry *GetKartModelNameEntry(int id, int variant);
 CharacterDataEntry *GetCharacterDataEntry(int id);
 void Object_SetAnimBinding(clNormal3D *obj, void *anim, int flags);
@@ -115,12 +115,12 @@ static inline float JObjGetWorldY(JObj *jobj) {
     return jobj->ty;
 }
 
-extern "C" ChallengeScene *fn_8012B48C(ChallengeScene *s, int id, void *anim) {
+extern "C" ChallengeScene *KartPreview_ctor(ChallengeScene *s, int id, void *anim) {
     KartModelEntry *kart;
     CharacterDataEntry *chara;
     int i;
 
-    fn_8012BDF4(s);
+    KartPreview_Clear(s);
     s->id = id;
     if (s->id < 0 || s->id >= 13) {
         return s;

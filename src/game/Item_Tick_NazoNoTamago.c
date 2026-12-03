@@ -6,7 +6,7 @@ typedef struct ItemPickTable { unsigned char b[9]; } ItemPickTable;
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
 extern int Rand_RangeIntMax(int max);
-extern void fn_8011040C(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *kart);
 extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
 extern void Vec3_Copy(void *dst, void *src);
@@ -128,7 +128,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self)
         self->state = 1;
         self->step = 0;
     case 1:
-        fn_8011040C(self, sub);
+        Item_NazoNoTamago_HeldThrown(self, sub);
         break;
     case 2:
         switch (self->mode) {

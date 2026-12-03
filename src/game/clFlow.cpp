@@ -67,7 +67,6 @@ CourseSelectEntry g_courseSelectEntries[16] = {
 #include "game/types/clFlowProcess.h"
 /* The menu flow: owns the current menu scene (child) and the countdown,
  * coin and fade sprites shared by the menu screens. */
-struct MenuChildView;
 class clFlow : public clJobRunner {
 public:
     clFlow();
@@ -75,7 +74,7 @@ public:
     virtual void Draw();
     virtual ~clFlow();
     unsigned char finished;
-    MenuChildView *child;
+    clFlowProcess *child;
 };
 
 
@@ -218,29 +217,26 @@ void MemoryManager_TimedFree(void *);
 void __dt__11clJobRunnerFv(void *, int);
 }
 #include "game/FlowScene.h"
-struct MenuChildView {
-virtual ~MenuChildView();
-virtual int Update();
-virtual void Draw();
-};
-struct MenuEntryScene : MenuChildView { char state[0x14 - 4]; MenuEntryScene(); };
-struct MenuTitleScene : MenuChildView { char state[0x20 - 4]; MenuTitleScene(); };
-struct MenuAttractScene : MenuChildView { char state[0x38 - 4]; MenuAttractScene(); };
-struct clFlowEntryBT : MenuChildView { char state[0x28 - 4]; clFlowEntryBT(); };
-struct clFlowFigureBT : MenuChildView { char state[0x38 - 4]; clFlowFigureBT(); };
-struct MenuCardScene : MenuChildView { char state[0x2c - 4]; MenuCardScene(); };
-struct MenuClassScene : MenuChildView { char state[0x58 - 4]; MenuClassScene(); };
-struct MenuFrameSelectionScene : MenuChildView { char state[0x1d8 - 4]; MenuFrameSelectionScene(); };
-struct MenuKartScene : MenuChildView { char state[0xdc - 4]; MenuKartScene(); };
-struct MenuFigureScene : MenuChildView { char state[0xb0 - 4]; MenuFigureScene(); };
-struct MenuCupScene : MenuChildView { char state[0x158 - 4]; MenuCupScene(); };
-struct MenuRoundScene : MenuChildView { char state[0x16c - 4]; MenuRoundScene(); };
-struct MenuCourseScene : MenuChildView { char state[0x160 - 4]; MenuCourseScene(); };
-struct MenuItemSelectScene : MenuChildView { char state[0xec - 4]; MenuItemSelectScene(); };
-struct MenuItemScene : MenuChildView { char state[0x34 - 4]; MenuItemScene(); };
-struct MenuGpPleaseScene : MenuChildView { char state[0x1c - 4]; MenuGpPleaseScene(); };
-struct MenuTaPleaseScene : MenuChildView { char state[0x3c - 4]; MenuTaPleaseScene(); };
-struct Menuranking_displayScene : MenuChildView { char state[0x3c - 4]; Menuranking_displayScene(); };
+/* The flow scenes (each defined in its own unit), seen here only to be
+ * created; the constructors are in those units. */
+struct clFlowTitle : clFlowProcess { char state[0x14 - 4]; clFlowTitle(); int Update(); void Draw(); };
+struct clFlowEntry : clFlowProcess { char state[0x20 - 4]; clFlowEntry(); int Update(); void Draw(); };
+struct clFlowFigure : clFlowProcess { char state[0x38 - 4]; clFlowFigure(); int Update(); void Draw(); };
+struct clFlowEntryBT : clFlowProcess { char state[0x28 - 4]; clFlowEntryBT(); int Update(); void Draw(); };
+struct clFlowFigureBT : clFlowProcess { char state[0x38 - 4]; clFlowFigureBT(); int Update(); void Draw(); };
+struct clFlowCard : clFlowProcess { char state[0x2c - 4]; clFlowCard(); int Update(); void Draw(); };
+struct clFlowClass : clFlowProcess { char state[0x58 - 4]; clFlowClass(); int Update(); void Draw(); };
+struct clFlowChara : clFlowProcess { char state[0x1d8 - 4]; clFlowChara(); int Update(); void Draw(); };
+struct clFlowKart : clFlowProcess { char state[0xdc - 4]; clFlowKart(); int Update(); void Draw(); };
+struct clFlowNamcam : clFlowProcess { char state[0xb0 - 4]; clFlowNamcam(); int Update(); void Draw(); };
+struct clFlowCup : clFlowProcess { char state[0x158 - 4]; clFlowCup(); int Update(); void Draw(); };
+struct clFlowRound : clFlowProcess { char state[0x16c - 4]; clFlowRound(); int Update(); void Draw(); };
+struct clFlowCourse : clFlowProcess { char state[0x160 - 4]; clFlowCourse(); int Update(); void Draw(); };
+struct clFlowRoulette : clFlowProcess { char state[0xec - 4]; clFlowRoulette(); int Update(); void Draw(); };
+struct clFlowItem : clFlowProcess { char state[0x34 - 4]; clFlowItem(); int Update(); void Draw(); };
+struct clFlowGpPlease : clFlowProcess { char state[0x1c - 4]; clFlowGpPlease(); int Update(); void Draw(); };
+struct clFlowTaPlease : clFlowProcess { char state[0x3c - 4]; clFlowTaPlease(); int Update(); void Draw(); };
+struct clFlowBtPlease : clFlowProcess { char state[0x3c - 4]; clFlowBtPlease(); int Update(); void Draw(); };
 
 extern "C"{
 extern "C" { extern Sprite *g_flowTimerDigitSprites[3]; extern Sprite *g_flowTimerRingSprites[4]; extern short *g_flowTimerDigitParams[5]; }
@@ -333,18 +329,18 @@ if (g_continueChosen) {
 if (lbl_806D17F1) {
 CourseEnsureInput();
 if (CountPeersWithRole(-1)==1) { SetLocalPcbRole(0); g_gameMode=0; SetTimerModeEnabled(0); }
-child=new MenuClassScene;
+child=new clFlowClass;
 } else if (g_gameMode==2) {
 CourseEnsureInput(); g_gameMode=0;
-child=new MenuClassScene;
+child=new clFlowClass;
 } else if (lbl_806D17F2) {
 CourseEnsureInput();
-if (PlayerData_IsCurrentCupStageCleared(&g_playerData)) child=new MenuCupScene;
-else child=new MenuRoundScene;
+if (PlayerData_IsCurrentCupStageCleared(&g_playerData)) child=new clFlowCup;
+else child=new clFlowRound;
 } else {
-CourseEnsureInput(); child=new MenuFrameSelectionScene;
+CourseEnsureInput(); child=new clFlowChara;
 }
-} else child=new MenuEntryScene;
+} else child=new clFlowTitle;
 g_continueChosen=0; lbl_806D17F1=0; lbl_806D17F2=0;
 FlowCoinDisplay_Show(0);
 CourseSetFlag(PcbLink_GetInstance_p17());
@@ -488,13 +484,13 @@ SpriteHandle_ResetAll();
 clRom_PurgeAll();
 switch (next) {
 case 2:
-child = new MenuEntryScene;
+child = new clFlowTitle;
 break;
 case 7:
-child = new MenuTitleScene;
+child = new clFlowEntry;
 break;
 case 6:
-child = new MenuAttractScene;
+child = new clFlowFigure;
 break;
 case 49:
 child = new clFlowEntryBT;
@@ -503,46 +499,46 @@ case 48:
 child = new clFlowFigureBT;
 break;
 case 9:
-child = new MenuCardScene;
+child = new clFlowCard;
 break;
 case 11:
-child = new MenuClassScene;
+child = new clFlowClass;
 break;
 case 13:
-child = new MenuFrameSelectionScene;
+child = new clFlowChara;
 break;
 case 15:
-child = new MenuKartScene;
+child = new clFlowKart;
 break;
 case 19:
-child = new MenuFigureScene;
+child = new clFlowNamcam;
 break;
 case 21:
-child = new MenuCupScene;
+child = new clFlowCup;
 break;
 case 27:
-child = new MenuRoundScene;
+child = new clFlowRound;
 break;
 case 23:
-child = new MenuCourseScene;
+child = new clFlowCourse;
 break;
 case 25:
-child = new MenuCourseScene;
+child = new clFlowCourse;
 break;
 case 34:
-child = new MenuItemSelectScene;
+child = new clFlowRoulette;
 break;
 case 33:
-child = new MenuItemScene;
+child = new clFlowItem;
 break;
 case 37:
-child = new MenuGpPleaseScene;
+child = new clFlowGpPlease;
 break;
 case 38:
-child = new MenuTaPleaseScene;
+child = new clFlowTaPlease;
 break;
 case 39:
-child = new Menuranking_displayScene;
+child = new clFlowBtPlease;
 break;
 case 42: finished = 1; break;
 case 0: case 1: default: break;

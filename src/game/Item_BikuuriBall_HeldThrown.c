@@ -27,7 +27,7 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 
-void fn_80111D8C(ItemObject *self, ItemWorkCommon *sub)
+void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec localPos;
     Vec localVel;

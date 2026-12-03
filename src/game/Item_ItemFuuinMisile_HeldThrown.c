@@ -14,9 +14,6 @@ extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void fn_801B129C(void *pos);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
-extern void SpriteSlot_SetScale(void *slot, float scale);
-extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
@@ -38,17 +35,14 @@ extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *n, int
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 
 extern int g_ccClass;
-extern char lbl_80332470[];
-extern char lbl_80332484[];
 
-void fn_8011136C(ItemObject *self, ItemWorkCommon *sub)
+void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec n;
     Vec g;
-    Vec snd1;
     Vec apPos;
     Vec apVel;
-    Vec snd2;
+    Vec snd;
     Vec w;
     int hit;
 
@@ -59,14 +53,12 @@ void fn_8011136C(ItemObject *self, ItemWorkCommon *sub)
     case 1:
         switch (self->subStep) {
         case 0:
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             self->sprite.animated = 1;
             self->sprite.alpha = 0.0f;
             self->subStep++;
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(2.0f, -0.6108651f, 1.0f, self, 1);
+            GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 2.356194f, 0.5f, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                 self->sprite.animated = 0;
             } else {
@@ -82,6 +74,7 @@ void fn_8011136C(ItemObject *self, ItemWorkCommon *sub)
                 self->subStep = 0;
                 break;
             case 2:
+                sub->launch = 0;
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -100,32 +93,20 @@ void fn_8011136C(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_SetTrackPhase(self, 1);
             self->hitState = 1;
             self->sprite.castShadow = 1;
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_80332470, 0x10, 1);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_80332484, 0x10, 0);
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
             g = self->position;
             ItemObject_GetGroundTypeAt(&g, &sub->u14.groundY, 0);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
-            snd1 = self->position;
-            SoundMgr_PlaySE_Positional(0xAE, &snd1, 0);
             self->subStep++;
         case 1:
-            if (self->sprite.state == 1) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
-                self->subStep++;
-            }
-            break;
-        case 2:
-            Item_AccelClampVelocity(self, g_ccClass == 0 ? 17.0f : 22.0f,
-                                    g_ccClass == 0 ? 1.0f : 2.0f);
-            fn_801B129C(&self->position);
             break;
         }
-        Item_DecayVelocityScalar(self, 2.0f);
+        Item_AccelClampVelocity(self, g_ccClass == 0 ? 17.0f : 22.0f,
+                                g_ccClass == 0 ? 1.0f : 2.0f);
+        fn_801B129C(&self->position);
+        Item_DecayVelocityScalar(self, 0.6f);
+        Item_HomingScanAndSteer(self, &self->rotation.y, 0);
         hit = ItemCollision_Check(self);
         switch (hit) {
         case 1:
@@ -159,6 +140,7 @@ void fn_8011136C(ItemObject *self, ItemWorkCommon *sub)
             return;
         case 3:
             fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
+            sub->homing = 0;
             apVel = self->velocity;
             apPos = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);
@@ -178,12 +160,12 @@ void fn_8011136C(ItemObject *self, ItemWorkCommon *sub)
             self->hitState = 0;
             if ((signed char)self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-                self->velocity.y = 0.0f;
+                self->velocity.y = 2.0f;
                 self->velocity.x *= 0.2f;
                 self->velocity.z *= 0.2f;
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
-                snd2 = self->position;
-                SoundMgr_PlaySE_Positional(0xAE, &snd2, 0);
+                snd = self->position;
+                SoundMgr_PlaySE_Positional(0xCB, &snd, 0);
                 self->state = 2;
                 self->step = 0;
                 self->mode = 4;
@@ -196,7 +178,7 @@ void fn_8011136C(ItemObject *self, ItemWorkCommon *sub)
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
             w = n;
-            Item_BounceOffWall(0.2f, 0.0f, self, &w, 0xAE, 2);
+            Item_BounceOffWall(0.2f, 2.0f, self, &w, 0xCB, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
@@ -205,8 +187,7 @@ void fn_8011136C(ItemObject *self, ItemWorkCommon *sub)
             self->mode = 7;
             return;
         }
-        if (!Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY) &&
-            self->subStep == 2) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY)) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             self->state = 2;
@@ -214,7 +195,7 @@ void fn_8011136C(ItemObject *self, ItemWorkCommon *sub)
             self->mode = 9;
             return;
         }
-        if (sub->timers[0] == 0 && self->subStep == 2) {
+        if (sub->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             self->state = 2;
