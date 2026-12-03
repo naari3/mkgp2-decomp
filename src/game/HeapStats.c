@@ -68,7 +68,7 @@ void MemoryHeap_GetStats(void *heap, int *total, int *used, int *count);
 unsigned int OSGetTick(void);
 void MemoryManager_TimedFree(void *p);
 void DisplayContext_Dtor(void *p, int flag);
-void fn_802554DC(void);
+void AcLib_Update(void);
 BootState *AmSys_GetInfo(void);
 
 extern const float SAFE;
@@ -104,7 +104,7 @@ extern "C" void BootStateStruct_RefreshIfDue(void)
     }
     if (BootState_IsDue() == 1) {
         BootTimer *timer;
-        fn_802554DC();
+        AcLib_Update();
         g_bootState = *AmSys_GetInfo();
         timer = g_bootTimer;
         timer->lastTick = OSGetTick();

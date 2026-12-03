@@ -69,7 +69,7 @@ typedef struct FrameHookPair {
 
 extern void *Sci2Card_Singleton_Get(void);
 extern void Sci2Card_Tick(void *card);
-extern void fn_802554DC(void);
+extern void AcLib_Update(void);
 extern FrameIOSnapshot *AmSys_GetInfo(void);
 extern unsigned long OSGetTick(void);
 extern void **GetInputManager(void);
@@ -133,7 +133,7 @@ void Frame_UpdatePerFrameState(void) { /* 0x8002D7DC size:0x19C */
             Sci2Card_Tick(card);
         }
     }
-    fn_802554DC();
+    AcLib_Update();
     g_bootState = *AmSys_GetInfo();
     tickDst = g_bootTimer;
     *tickDst = OSGetTick();

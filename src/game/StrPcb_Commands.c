@@ -15,7 +15,7 @@ extern BackupData g_backupData;
 extern unsigned int StrPcb_bss_806D1008;
 
 extern int Clamp_Int(int value, int min, int max);
-extern void fn_802554DC(void);
+extern void AcLib_Update(void);
 extern void Jvs_SendMainBoardId(void);
 extern int AmUart_GetRxCount(int chan, int *count);
 extern void AmUart_GetByte(int chan);
@@ -152,7 +152,7 @@ void StrPcb_DrainInputBuffer(void)
     int i;
     int count;
 
-    fn_802554DC();
+    AcLib_Update();
     Jvs_SendMainBoardId();
     for (i = 0; i < 20; i++) {
         if (AmUart_GetRxCount(0, &count) == 0 && count > 0) {

@@ -59,7 +59,7 @@ void AmSys_SaveCoinBackup(void);
 int AmSys_IsStarted(void);
 void AmSys_Update(void);
 int acLibUpdateMedia(void);
-int fn_80255154(int board, int id);
+int AcLib_PollBoardCoins(int board, int id);
 }
 
 
@@ -68,7 +68,7 @@ extern MediaConfig acLib_tail_bss_80679E28;
 extern unsigned int acLib_nm1_bss_80679E34[8];
 extern unsigned int acLib_nm1_bss_80679E54[32];
 extern MediaRequestSlot acLib_tail_bss_80679ED4;
-extern int acLib_tail_bss_806D1AD0;
+extern int g_acLibCoinInputDisabled;
 extern int acLib_tail_bss_806D1AD4;
 extern void *acLib_tail_data_806D0A90;
 int AmSys_Init(int a, int b, int c);

@@ -20,7 +20,7 @@ static inline void ServiceFrame() {
     VIWaitForRetrace(); GXInvalidateTexAll();
     void *card=Sci2Card_Singleton_Get();
     if (card && CardReady()==1) Sci2Card_Tick(card);
-    fn_802554DC();
+    AcLib_Update();
     ServiceMode *mode=AmSys_GetInfo();
     unsigned int *tick=g_bootTimer;
     g_bootState=*mode;
@@ -38,7 +38,7 @@ extern "C" int ServiceButton_Handler() {
     if (card && !Sci2Card_IsIdleOrExhausted(card)) return 0;
     if (InputMgr_GetPlayer(GetInputManager(),0)->IsHeld(0x800)) {
         if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)) {
-            fn_802557B4();
+            AcLib_DisableCoinInput();
             ServiceMenu *menu=new ServiceMenu(11);
             SetSyncTarget(0x35);
             while (menu->pageId!=0x20) {
