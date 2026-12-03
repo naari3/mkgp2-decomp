@@ -10132,25 +10132,6 @@
     "@44": "global:sdata_806CF1C0_data_8048E1C0",
     "@45": "global:lbl_803558F4"
   },
-  "src/game/CObj_GlobalProjPushFrame.c": {
-    "Render__8clCameraFv": "CObj_GlobalProjPushFrame",
-    "DebugFlush__8clCameraFv": "CObj_DebugVizPathFlush",
-    "Ready__8clCameraFv": "CObj_RenderPass_Execute",
-    "__RTTI__8clCamera": "global:data_803F5698_data_806CED50",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "cameraOrigin": "global:lbl_802E96B8",
-    "@67": "global:lbl_802E96C4",
-    "@22": "@etb_80005928",
-    "@23": "@eti_8001F5C8",
-    "@28": "@etb_80005930",
-    "@29": "@eti_8001F5D4",
-    "@36": "@etb_80005938",
-    "@37": "@eti_8001F5E0",
-    "@61": "@etb_80005940",
-    "@62": "@eti_8001F5EC",
-    "@84": "@etb_80005948",
-    "@85": "@eti_8001F5F8"
-  },
   "src/game/ContinueSceneDraw.cpp": {
     "@52": "@etb_8001E614",
     "@53": "@eti_8002B658"
@@ -11044,5 +11025,34 @@
     "@148": "@eti_8001F3D0",
     "@174": "@etb_800056C0",
     "@175": "@eti_8001F3DC"
+  },
+  "src/game/clCamera.c": {
+    "Render__8clCameraFv": "CObj_GlobalProjPushFrame",
+    "DebugFlush__8clCameraFv": "CObj_DebugVizPathFlush",
+    "Ready__8clCameraFv": "CObj_RenderPass_Execute",
+    "__RTTI__8clCamera": "global:data_803F5698_data_806CED50",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "cameraOrigin": "global:lbl_802E96B8",
+    "@188": "global:lbl_802E96C4",
+    "@88": "@etb_80005900",
+    "@89": "@eti_8001F58C",
+    "@96": "@etb_80005908",
+    "@97": "@eti_8001F598",
+    "@104": "@etb_80005910",
+    "@105": "@eti_8001F5A4",
+    "@112": "@etb_80005918",
+    "@113": "@eti_8001F5B0",
+    "@120": "@etb_80005920",
+    "@121": "@eti_8001F5BC",
+    "@143": "@etb_80005928",
+    "@144": "@eti_8001F5C8",
+    "@149": "@etb_80005930",
+    "@150": "@eti_8001F5D4",
+    "@157": "@etb_80005938",
+    "@158": "@eti_8001F5E0",
+    "@182": "@etb_80005940",
+    "@183": "@eti_8001F5EC",
+    "@205": "@etb_80005948",
+    "@206": "@eti_8001F5F8"
   }
 }

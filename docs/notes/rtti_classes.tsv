@@ -1,7 +1,7 @@
 address	class	bases	symbol	data_unit	slots	offset_to_top
 0x803F5658	clJobRunner		__vt__11clJobRunner	game/ObjectBase.cpp	0,0,__dt__11clJobRunnerFv	0
 0x803F56A4	clMenu	clJobRunner	__vt__6clMenu	game/SeqMenuScene.c	Update__6clMenuFv,Draw__6clMenuFv,__dt__6clMenuFv	0
-0x803F56B8	clCamera		__vt__8clCamera	game/CObj_GlobalProjPushFrame.c	__dt__8clCameraFv,CObj_RenderPass_Execute,CObj_GlobalProjPushFrame	0
+0x803F56B8	clCamera		__vt__8clCamera	game/clCamera.c	__dt__8clCameraFv,CObj_RenderPass_Execute,CObj_GlobalProjPushFrame	0
 0x803F56F0	std::length_error	std::exception,std::logic_error	__vt__Q23std12length_error	game/STLContainer.cpp	ClStrPcb_Dtor,what__Q23std11logic_errorCFv	0
 0x803F5700	std::logic_error	std::exception	__vt__Q23std11logic_error	game/STLContainer.cpp	__dt__Q23std11logic_errorFv,what__Q23std11logic_errorCFv	0
 0x803F5710	std::exception		__vt__Q23std9exception	game/STLContainer.cpp	__dt__Q23std9exceptionFv,what__Q23std9exceptionCFv	0
