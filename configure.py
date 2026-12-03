@@ -1601,7 +1601,7 @@ config.libs = [
             Object(Matching, "game/KartPreview_StartPose.c"),
             Object(Matching, "game/KartPreview_Clear.c"),
             Object(Matching, "game/SpriteHandle.cpp", mw_version="GC/2.6", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-sym on"]),
-            Object(Matching, "game/clCSSceneAttract.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr"], mw_version="GC/2.6"),
+            Object(Matching, "game/clCSSceneAttract.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr", "-i include/libc"], mw_version="GC/2.6"),
             Object(Matching, "game/clCSResultChallenge.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-sym on"], mw_version="GC/2.6"),
             Object(Matching, "game/clCSResultGP.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-sym on"], mw_version="GC/2.6"),
             Object(Matching, "game/RaceHudResultTA.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"], mw_version="GC/2.6"),

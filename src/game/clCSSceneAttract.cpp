@@ -51,9 +51,9 @@ struct GXColorB {
 
 #include "game/types/Vec3f.h"
 
-#include "game/types/WGPipe.h"
+#include <dolphin/gx/GXVert.h>
 
-#define GXFIFO (*(volatile WGPipe *)0xCC008000)
+#define GXFIFO GXWGFifo
 
 /* One step of the attract loop (g_attractStatusEntries): kind picks the
  * part (the switch in clCSSceneAttract::Update), arg its parameter;
@@ -1567,16 +1567,6 @@ static inline void LoadCam_(clCSPartsSales2 *self, int mode, const char *path) {
             ((RaceSceneAnimCam *)slot->objs[0])->step();
         }
     }
-}
-
-static inline void GXPosition2f32(float x, float y) {
-    GXFIFO.f32 = x;
-    GXFIFO.f32 = y;
-}
-
-static inline void GXTexCoord2f32(float s, float t) {
-    GXFIFO.f32 = s;
-    GXFIFO.f32 = t;
 }
 
 #include "game/types/TaEntry.h"
