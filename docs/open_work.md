@@ -190,6 +190,12 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
   between the hold load and store, `fast = speed > 0`, ternary) are 10-18
   lines off; the target reads speed before the hold store and the zero
   constant after it.
+- PoseChar ctor (PodiumPose) member init: four plain orders (the
+  `++s_propRef` before or after kind/mode or after the copies, field-wise or
+  struct copies of pos/rot, zeros last) are 31-42 lines off.
+- Terrain_GetGroundHeightWithPenetration head: four plain orders of the
+  height store, x/z reads and grid read (no volatile, no helpers) are
+  133-326 lines off.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
