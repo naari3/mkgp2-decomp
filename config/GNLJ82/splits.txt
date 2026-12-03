@@ -108,7 +108,7 @@ game/SeqMenuScene.c:
 	.sdata2     start:0x806D22C0 end:0x806D22C8
 
 game/autodata/sdata2_806D22C8.c:
-	.sdata2     start:0x806D22C8 end:0x806D2480
+	.sdata2     start:0x806D22C8 end:0x806D23D8
 
 game/autodata/sdata_806CED48.c:
 	.sdata      start:0x806CED48 end:0x806CED50
@@ -373,39 +373,15 @@ game/StrPcb.c:
 	extabindex  start:0x8001F8F8 end:0x8001F904
 	.text       start:0x80036E40 end:0x80036E7C
 
-game/StrPcb_Tick.c:
-	extab       start:0x80005CB0 end:0x80005CD8
-	extabindex  start:0x8001F904 end:0x8001F940
-	.text       start:0x80036E7C end:0x80037AB0
-
-game/StrPcb_Control.c:
-	extab       start:0x80005CD8 end:0x80005CE0
-	extabindex  start:0x8001F940 end:0x8001F94C
-	.text       start:0x80037AB0 end:0x80037CC0
-
-game/StrPcb_WaitForState1.c:
-	extab       start:0x80005CE0 end:0x80005CE8
-	extabindex  start:0x8001F94C end:0x8001F958
-	.text       start:0x80037CC0 end:0x80037E08
-
-game/StrPcb_Commands.c:
-	extab       start:0x80005CE8 end:0x80005D18
-	extabindex  start:0x8001F958 end:0x8001F9A0
-	.text       start:0x80037E08 end:0x80038288
-
-game/StrPcb_Lifetime.cpp:
-	extab       start:0x80005D18 end:0x80005D4C
-	extabindex  start:0x8001F9A0 end:0x8001F9AC
-	.text       start:0x80038288 end:0x80038574
+game/StrPcbDevice.c:
+	extab       start:0x80005CB0 end:0x80005D74
+	extabindex  start:0x8001F904 end:0x8001F9D0
+	.text       start:0x80036E7C end:0x80038778
 	.bss        start:0x80598100 end:0x80598530
+	.sdata2     start:0x806D23D8 end:0x806D2420
 
-game/StrPcb_Lifetime_get.cpp:
-	.text       start:0x80038574 end:0x8003857C
-
-game/StrPcb_Lifetime_nm1.cpp:
-	extab       start:0x80005D4C end:0x80005D74
-	extabindex  start:0x8001F9AC end:0x8001F9D0
-	.text       start:0x8003857C end:0x80038778
+game/autodata/sdata2_806D2420.c:
+	.sdata2     start:0x806D2420 end:0x806D2480
 
 game/Clamp.c:
 	.text       start:0x80038778 end:0x800387D8

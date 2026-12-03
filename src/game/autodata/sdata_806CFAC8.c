@@ -183,7 +183,7 @@ extern char sdata_806CF750_data_804912A8[];
 extern char sdata_806CF750_data_804912D0[];
 
 
-char *Scene_801734B0_data_806CFAC8[2] = {
+char *g_homingMarkerTextures[2] = {
     (char *)&lbl_8036E8B0,
     (char *)&lbl_8036E8C4
 };

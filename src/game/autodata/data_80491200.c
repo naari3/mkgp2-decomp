@@ -30,7 +30,7 @@ extern char __RTTI__11clLensFlare[];
 void *lbl_80491200[6] = {
     0, 0, 0, 0, 0, 0
 };
-char *EffectFA_Ctor_data_80491218[3] = {
+char *g_magicEffectFiles[3] = {
     (char *)&lbl_8036DD5C,
     (char *)&lbl_8036DD6C,
     (char *)&lbl_8036DD7C

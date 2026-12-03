@@ -13,7 +13,7 @@ extern int g_mapEffectFARefCount;
 extern clNormal3D *g_mapEffectFASharedModel;
 extern HSD_JObj *g_mapEffectFASharedJoint;
 extern clNormal3D *g_mapEffectFAModels[3];
-extern const char *EffectFA_Ctor_data_80491218[3];
+extern const char *g_magicEffectFiles[3];
 extern const char EffectFA_Ctor_rodata_8036D960[];
 extern char lbl_80495988[];
 extern const float lbl_806D8C28, lbl_806D8C30, lbl_806D8C74;

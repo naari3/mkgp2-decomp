@@ -2239,7 +2239,7 @@
     "@4": "@etb_80005D74",
     "@5": "@eti_8001F9D0"
   },
-  "src/game/StrPcb_Lifetime.cpp": {
+  "src/game/StrPcbDevice.c": {
     "__ct__6StrPcbFi": "StrPcb_Init",
     "__dt__12StrPcbBufferFv": "dtor_8003871C",
     "__dt__9StopwatchFv": "dtor_8002F978",
@@ -3558,7 +3558,7 @@
     "__ct__10clNormal3DFPCcUc": "__ct__10clNormal3DFPCci",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "animIds": "lbl_803C4E60",
-    "drivers": "lbl_804EDC88",
+    "drivers": "g_orgKartCharaNames",
     "tireFiles": "lbl_804EDCBC",
     "__RTTI__18clCSModelInterface": "clCSModelInterface_RTTI_806D0488",
     "@167": "@etb_8001AB68",
@@ -6966,12 +6966,6 @@
     "childFloatCounterName": "global:lbl_803E5CD8",
     "@145": "@etb_8001CBC4",
     "@146": "@eti_8002AEB4"
-  },
-  "src/game/StrPcb_Lifetime_nm1.cpp": {
-    "__ct__6StrPcbFi": "StrPcb_Init",
-    "__dt__12StrPcbBufferFv": "dtor_8003871C",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/CardReward_nm1.cpp": {
     "__nwa__FUl": "AllocArray",
@@ -10612,20 +10606,6 @@
   "src/game/Sci2Card_WaitResetComplete.c": {
     "@46": "@etb_80009468",
     "@47": "@eti_80021FC8"
-  },
-  "src/game/StrPcb_Commands.c": {
-    "@50": "@etb_80005CE8",
-    "@51": "@eti_8001F958",
-    "@67": "@etb_80005CF0",
-    "@68": "@eti_8001F964",
-    "@90": "@etb_80005CF8",
-    "@91": "@eti_8001F970",
-    "@97": "@etb_80005D00",
-    "@98": "@eti_8001F97C",
-    "@135": "@etb_80005D08",
-    "@136": "@eti_8001F988",
-    "@157": "@etb_80005D10",
-    "@158": "@eti_8001F994"
   },
   "src/game/PlayerData_RecordRoundClear.c": {
     "@173": "@etb_80015314",
