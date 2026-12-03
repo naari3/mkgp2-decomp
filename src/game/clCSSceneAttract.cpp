@@ -980,10 +980,7 @@ static inline void *SprCache_Get(SprList *cache, unsigned int key) {
     }
 }
 
-struct SceneCacheNormal {
-    unsigned char opaque[0x5c];
-    SceneCacheNormal(const char *path, int flags);
-};
+#include "game/types/clNormal3D.h"
 
 class clItemBoxResponder {
 public:
@@ -1063,7 +1060,7 @@ public:
     float t;
     float alpha;
     int mode;
-    SceneCacheNormal *stage;
+    clNormal3D *stage;
     SceneCam *cam;
     void *lobjs;
     void *scene;
@@ -1160,10 +1157,7 @@ public:
     }
 };
 
-struct SceneCacheModel {
-    unsigned char opaque[0x28];
-    SceneCacheModel(const char *path, int flags);
-};
+#include "game/types/LObjList.h"
 
 struct SceneCacheEntry {
     unsigned int key;  /* id | type << 29 */
@@ -3846,10 +3840,10 @@ extern "C" void RaceScene_LoadModeModel(clCSPartsSales2 *self, int mode) {
     path = ((const char *const *)&g_attractModelFiles)[g_salesPages[mode].id];
     LoadCam_(self, mode, path);
     if (self->lists[mode] == 0) {
-        self->lists[mode] = new SceneCacheModel(path, 1);
+        self->lists[mode] = new LObjList(path, 1);
     }
     if (self->models[mode] == 0) {
-        self->models[mode] = new SceneCacheNormal(path, 0);
+        self->models[mode] = new clNormal3D(path, 0);
         if (self->models[mode] != 0) {
             clNormal3D_SetScale(self->models[mode], 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
@@ -4507,7 +4501,7 @@ clCSPartsSales::clCSPartsSales(int a)
         hidden[i] = 1;
     }
     color = 1;
-    stage = new SceneCacheNormal(lbl_80367550, 0);
+    stage = new clNormal3D(lbl_80367550, 0);
     flare = (CourseFx *)new clLensFlare(lbl_80367568, ResolveJointByName(stage, (char *)lbl_80367578), 1.0f, 1.0f);
     Object_ReleaseAnimResource(stage);
     confettiOn = 0;
@@ -4593,7 +4587,7 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
     entry.refCount = 1;
     switch (type) {
     case 0:
-        entry.obj = new SceneCacheNormal(((const char *const *)&g_attractModelFiles)[id], 0);
+        entry.obj = new clNormal3D(((const char *const *)&g_attractModelFiles)[id], 0);
         if (entry.obj == 0) {
             return 0;
         }
@@ -4614,7 +4608,7 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
         break;
     }
     case 3:
-        entry.obj = new SceneCacheModel(((const char *const *)&g_attractModelFiles)[id], 1);
+        entry.obj = new LObjList(((const char *const *)&g_attractModelFiles)[id], 1);
         if (entry.obj == 0) {
             return 0;
         }
@@ -4644,7 +4638,7 @@ clCSPartsExplain::clCSPartsExplain()
     phase = 0;
     phaseT = lbl_806D8064;
     blink = lbl_806D8064;
-    stage = new SceneCacheNormal(lbl_80367540, 0);
+    stage = new clNormal3D(lbl_80367540, 0);
     cam = 0;
     lobjs = 0;
     scene = 0;
