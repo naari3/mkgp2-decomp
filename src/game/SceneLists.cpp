@@ -1,3 +1,4 @@
+/* ---- SceneLists.cpp ---- */
 /*
  * 0x80157940..0x80157DE0: std::list helpers (erase range, erase, insert, init)
  * for the object, cache and set lists of the attract / card browse scenes.
@@ -212,7 +213,6 @@ void CacheList_Erase(ListIter *ret, List *l, ListIter *it);
 ListPos CacheList_Insert(List *l, const ListPos &pos, const ListValue &value);
 void CacheList_Init(List *l);
 ListPos SetSubList_EraseRange(List *l, ListPos first, ListPos last);
-void LList_Insert(void);
 void CardBrowseList_Init(List *l);
 DataBuf *dtor_80157EC0(DataBuf *self, short flag);
 void clCSSceneCardBrowse_Draw(DrawScene *self);
@@ -354,4 +354,45 @@ extern "C" ListPos SetSubList_EraseRange(List *l, ListPos first, ListPos last)
         --l->size;
     }
     return last;
+}
+
+/* LList_Insert: the insert of the other list type (LList, 0x94-byte values). */
+#include "game/types/LNode.h"
+#include "game/types/LList.h"
+struct LPos { LNode *n; LPos(LNode *p) : n(p) {} LPos(const LPos &p) : n(p.n) {} };
+struct LBuf {
+    int pad0;
+    void *data;
+    char rest[0x94 - 8];
+    LBuf(const LBuf &o); /* LBuf_ctor */
+};
+struct LValue {
+    int a;
+    LBuf b;
+    LValue(const LValue &v) : a(v.a), b(v.b) {}
+};
+struct LValueNode { LNode link; LValue value; };
+struct LGuard {
+    LNode **allocator;
+    LValueNode *node;
+    LGuard(LNode **a, LValueNode *n) : allocator(a), node(n) {}
+    ~LGuard() { if (node) MemoryManager_TimedFree(node); } /* weak copy = dtor_80157EC0 */
+    LValueNode *Release() { LValueNode *p = node; node = 0; return p; }
+};
+
+static inline LPos LInsert(LList *l, LNode *at, LValueNode *node)
+{
+    at->prev->next = &node->link;
+    node->link.prev = at->prev;
+    at->prev = &node->link;
+    node->link.next = at;
+    ++l->count;
+    return LPos(&node->link);
+}
+
+extern "C" LPos LList_Insert(LList *l, const LPos &pos, const LValue &value)
+{
+    LGuard guard(&l->end.prev, (LValueNode *)Alloc(sizeof(LValueNode)));
+    new (&guard.node->value) LValue(value);
+    return LInsert(l, pos.n, guard.Release());
 }

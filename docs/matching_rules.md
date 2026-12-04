@@ -24,6 +24,11 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-04 09:07Z: the game lib blocks in `configure.py` default to `GC/2.6` (was
+  `GC/1.3.2`). 616 of the 627 game units built with GC/1.3.2 give the same
+  code under GC/2.6 and the dol is byte-identical; the 11 that do not carry
+  an explicit `mw_version="GC/1.3.2"` and are suspects, not proof of a second
+  compiler (section 4; `docs/thread_tips.md`, "One compiler for the game").
 - 2026-12-03 (n3) Vtable order in a unit with several classes: a vtable is emitted at the end of the unit, in reverse order of the classes' out-of-line key function definitions (a base whose key function comes first goes last). When the target has them in text order with the virtuals at the end of .text, define the derived classes' virtuals in the class body: they are then generated with the vtables, class by class. Landed: game/mapobject/mapobject.cpp (15 pieces merged, the 4 unnamed-namespace clModel vtables and RTTI compiler-emitted; 425/425 RTTI vtables are now compiler-emitted), its SwitchList part stays game/mapobject/DistanceSwitch.cpp (own .rodata anchor).
 - 2026-12-02 (n3) One argument order per callee. PowerPC numbers int and float argument registers independently, so local prototypes and class copies disagreed on the interleaving, and units carried `Foo_Reordered` shims or `ARGS_ORDER((written), (defined))`. The order the order-sensitive callers need matches in every other caller and in the definition, so write that one order everywhere: `python3 -I tools/arg_order.py NAME ORDER --write` (C functions), `python3 -I tools/ctor_order.py TARGET ORDER --write` (constructors reached through the rename table). ARGS_ORDER and include/game/types/arg_order.h are removed (Camera_Create, CarObject_Init, TornadoEffect_Ctor, SpriteAnim_Create have one order now); do not add new shims. docs/notes/port_abi.md.
 - 2026-12-02 (n3) tools/text_order.json entries can usually be replaced by `-sym on` plus headers: under -sym on MWCC gives each source file its own .text section (the unit's file first, then headers in the order their first function is generated; within a section, generation order). Put the inline/template classes whose functions sit after the unit's own in the target into headers (one header per contiguous group). Compiler-generated functions (thunks, `__sinit`) go to the section of the last generated function. Removed this way: clFlowGpPlease, csSceneCoinMilage, CarBodyDamage, clEnemyThink, clEnemyHitPosture (the M8 claim that no source arrangement gives its order was wrong). Notes in docs/open_work.md and docs/notes/msl_cpp.md.
@@ -413,7 +418,9 @@ A change can land on `main` (directly or by PR) when all of these hold:
 
 ## 4. Compiler version (`mw_version`)
 
-Defaults per lib block in `configure.py`: game `GC/1.3.2`, Dolphin SDK
+Defaults per lib block in `configure.py`: game `GC/2.6` (since 2026-12-04; a
+new game unit starts there, and a unit that only matches with another version
+is a suspect to revisit), Dolphin SDK
 `GC/1.2.5n`, sysdolphin/HSD `GC/1.3.2`, `.init` `GC/1.0`. Override per
 `Object(..., mw_version=...)` only with evidence from the target asm:
 

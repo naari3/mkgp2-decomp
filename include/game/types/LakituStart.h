@@ -4,8 +4,8 @@
 struct clNormal3D;
 
 /* The start-countdown Lakitu (0x58 bytes): drops in with the start lights
- * and lifts off when the race starts. Constructor LakituStart_Init.cpp;
- * the C helpers see it as LakituStartView. */
+ * and lifts off when the race starts. Constructor LakituStart_Init.cpp,
+ * the rest LakituStart.cpp. */
 struct LakituStart {
     int phase;              /* 0x00 */
     float frame;            /* 0x04 */

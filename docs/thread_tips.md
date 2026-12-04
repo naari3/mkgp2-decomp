@@ -1325,8 +1325,13 @@ function is equal. A callee that is now visible to its caller and was not
 expanded in the target shows up as a difference, which is the evidence
 against that join. The full build still decides: ZoneList.c +
 ZoneList_Attract.cpp passed the function comparison and the dol differed
-(text, extab, .rodata, .data of the unit), so it was taken out again, cause
-not looked at yet.
+(text, extab, .rodata, .data of the unit), so it was taken out again. Cause
+(2026-12-04): the weak functions of ZoneList.c (~clAreaDataSimple,
+clAreaDataSimple::Contains) sit at 0x80123D90, in front of the clAttract
+functions; a file's weak functions come after all its own, so the file ends
+there and clAttract is the next file. The boundary is real. The function
+comparison goes by symbol, so it does not see a function in another place:
+check the order of the object's functions too.
 
 Joined: NamCam.c (3 units), CoinEvent.cpp (2), PcbIdToIp.c (2), TaRecord.c
 (2), SoundMgr_SE.c (2), CSParts_PlayTrack.c (2), misc3d/Backup_Region.c
@@ -1391,3 +1396,207 @@ csAnim_Reset.c. Dropping the separate `CSAnim_Reset` and letting the
 compiler's own out-of-line copy of the inline stand puts that copy right
 after its first caller (after CSAnim_ResetTrack), the target has it as the
 last function of the file after the constructor.
+
+DrawEffect*Fx (7 units, `-inline deferred`, .text 0x800B510C..): seven files,
+not one. Each unit's pool has its own copy of the common values (0.0, 1.0,
+0.0174533 appear again in SmokeFx, HitFx, ItemFx, BurstFx, Callbacks and
+CoinFx); one file would have each value once. KartFx's own pool
+(0x806D51BC..0x806D53E0, two autodata files) cannot come home: see "Sprite
+effect" notes above ("KartFx owns only 0x806D51A0..0x806D51BC"). Checked
+again 2026-12-04: eight literals (2, 0, 1, 0.1, 5, 3, 0.2, 0.05) precede
+those of KartFx_MasterTick. Under `-inline deferred` no source construct
+puts a literal in front of the first generated function (tried: unused and
+used inlines with dead branches, `const float` at file and block scope,
+double-to-float folds, local initialisers); only a function generated before
+MasterTick does, and none is in the binary. The sequence appears nowhere else
+in .sdata2, and KartFootEffect.c (the unit before, not deferred) reads its own
+pool at 0x806D5168.
+
+Third batch (2026-12-04): Terrain_FlagsToTypeId.c (+ Terrain_TractionSlip),
+AnimState.c (+ AnimState_GetTotalWeight), VfxLaugh.c (VfxLaugh_Tick +
+VfxLaughInner_Tick, the inner one now on DrawEffect instead of a private
+view), RaceContext.c (RaceContextSlotGet + RaceContext + RaceContextSlot_Dtor:
+one `Slot_IsAlive` returning unsigned char serves every caller, the Dtor is
+declared with its real `void *` return and cast where the array runtime wants
+a destructor), KartPreviewObj.c (+ KartPreview_Draw). join_units.py did not
+see configure lines that end in a comment (`#g2`): fixed.
+
+Fourth batch (2026-12-04): EffectState.cpp (+ EffectState_HasContent.c) and
+CoinEvent.cpp (+ CoinEvent_PlaySE_0x13.c). join_units.py now takes a C unit
+into a C++ first unit (the block goes inside `extern "C" { }`). Not joined:
+DbgScene_InitAnimSlotArray.cpp + DbgScene_CopyMatrix3x4Transpose.c (the first
+is DbgMenu.cpp's static initializer, the end of that file, so the boundary is
+real); nokonoko/BBox_HideAll.c + bbox/BBox.c (inline flags differ).
+
+"Different mw_version" between adjacent units is a hint, not a wall
+(2026-12-04): try the whole group with the other compiler before giving up.
+- PlayStats.c: PlayStats.c and PlayStats_Clear.c were built with GC/1.3.2,
+  PlayStats_CopyStatsBlock.c between them only matches with GC/2.6. The other
+  two are byte-identical under GC/2.6 too, so the file is a GC/2.6 file: one
+  unit now, 31 functions.
+- AssocTree.c (AssocTree_FreeAll + AssocTree + AssocTree_DeallocateNode +
+  Allocator_DestroyEntry_Noop, 0x80089834..0x80089C58): same story,
+  AssocTree_Init needs GC/2.6 (no GC/1.3.2 source form found: member stores
+  come out in another order), the rest does not care.
+- cLNormal3DWrap.cpp is byte-identical under GC/2.6 as well and now built with
+  it; cLNormal3DWrap_Mgr_GetPeakActiveCount (the function in front of it) is
+  its last function in the source (`-inline noauto,deferred`).
+- AssocTree: open. The eight functions are the red-black tree of the map in
+  clNodeManager<K, V> (include/game/types/clNodeManager.h) and sit right after
+  cLNormal3DWrap.cpp, whose manager uses it: almost certainly template
+  instances of that file. Restoring the template in the header would let
+  cLNormal3DWrap.cpp emit them and AssocTree.c disappear.
+- After changing mw_version in configure.py, regenerate build.ninja
+  (`python3 configure.py --binutils build/binutils --compilers build/compilers
+  --wrapper build/tools/wibo`) before trusting tools/own_pool.py trial
+  compiles: they take the command line from ninja.
+
+### One compiler for the game (2026-12-04)
+
+Adjacent units with different `mw_version` could not be joined, and the game
+had 66 such boundaries below 0x801D0000. Scan: every game unit compiled with
+GC/2.6 instead of its own version and its .text compared with the built
+object (scratch script, 8 jobs, about ten minutes). Result: 616 of 627
+GC/1.3.2 units identical, also both GC/2.5, both GC/2.7, 3 of 7 GC/2.0 and 1
+of 2 GC/1.3 units. The runtime (Runtime.PPCEABI.H) is GC/2.6 as well. So the
+five game lib blocks now default to GC/2.6, the per-unit `mw_version="GC/2.6"`
+is gone (136 lines) and the clean build is byte-identical.
+
+Units that still need another version (explicit in configure.py). Each is a
+place where the source is probably shaped for the wrong compiler:
+- GC/1.3.2: JointTracks.cpp, clCamera.c, GameMode_TitleSelect.cpp,
+  JumpDistanceMode_CopyKartMovement.c, clTimeupDisp.cpp, clCTaskManager.cpp,
+  clCGameKP.cpp, NamCamFlow.cpp, mapobject/mapobject.cpp,
+  miyazakishare/DListUtil.c, objview/clWater.cpp
+- GC/2.0: STLContainer.cpp, CarBodyDamage.cpp, MathLib.c, clItemBoxManager.cpp
+- GC/1.3: Cull_SphereInFrustum.cpp; GC/1.2.5n: PlayerData_AllCupsCleared3rd.c
+- The explicit GC/2.0 on SpriteSlot.c, StrPcbDevice.c and misc3d/Draw2D.cpp,
+  GC/2.5 on PlayerData_RecordRoundClear.c and PtrVector_ConstructFill.cpp,
+  GC/2.7 on ZoneList.c and ZoneList_Attract.cpp and GC/1.3 on
+  CollisionFile_Load.cpp are gone too: same object under GC/2.6.
+The resource / util / sound lib blocks and HSD were not scanned.
+
+Follow-up (2026-12-04, lane 1): JointTracks, clCTaskManager, clCGameKP and
+STLContainer gave the same object under GC/2.6 and lost their override. The
+other 13 were tried under GC/2.6 (diff lines in the unit): clCamera 12,
+mapobject 16, AllCupsCleared3rd 17, JumpDistanceMode_CopyKartMovement 18,
+DListUtil 27, MathLib 28, Cull_SphereInFrustum 48, clItemBoxManager 72, clWater
+145, GameMode_TitleSelect 154, CarBodyDamage 222, NamCamFlow 306, clTimeupDisp
+333. The ones read closely look like real compiler differences, not source
+shaped for the wrong compiler, so they keep their version:
+- clCamera CObj_LinePath_Step, mapobject clModelGroup ctor, clItemBoxManager
+  DoublyLinkedList_EraseRange: the target reloads through the pointer after
+  each store or call (`matrix[3]`, `entry->defs`, `*last`); GC/2.6 keeps the
+  value in a register. Loop rewrites (`for (; defs[i].type != -1;)`) do not
+  change it.
+- DListUtil Curve_QuadBezier: GC/2.6 hoists all loads to the top; target is in
+  statement order. Reordering the temporaries changes nothing.
+- MathLib Matrix4_Multiply: GC/2.6 unrolls the inner loop by 2 with a 30-reg
+  prologue; target unrolls by 4 (GC/2.0).
+- JumpDistanceMode_CopyKartMovement: the plain `dst->f = src->f;` form is
+  close under GC/2.6 but the r0/r5 phase flips at 0x40 and two pairs swap
+  (466 lines); the 1.3.2 version with the a/b temporaries stays.
+- PlayerData_AllCupsCleared3rd: 1.2.5n strength-reduced pointer increments.
+The large diffs in the others are whole dtors/templates moving (inline and
+emission order), not tried further.
+
+Fifth batch (2026-12-04, after the GC/2.6 default): Rand.c (+
+RandSeedDebug_SetEnable, ReplayRandCursor), InputMgr.c (InputMgr_GetPlayer +
+InputObj_TickAndDispatch.cpp + InputMgr.c), FileLoader_LoadBin.c (+
+DVDFile_LoadSync), GlobalTimer.c (+ FreeMediaBuffers, InitGlobalTimer),
+TCPConn.c (TCPConn_LogError + TCPConnLeaf + TCPConn_AllocTxBuffer), and
+Scene3D.c by hand: CObjProject.c, CObjProjectPoint.c (which #included
+CObjProject.c under a macro to get one function of it), CObjUnproject.c,
+CObjViewport.c and Scene3D.c each had a private view of the same object; one
+file on Scene3DView now, 0x80030010..0x800304E0. The batch script also checks
+that every function sits at its target offset in the object.
+
+Sixth batch (2026-12-04):
+- clRomAccessors.c takes Archive_GetCurrent.c and clRomDtor.c (the C part,
+  then `#pragma cplusplus on` for the accessor that needs the class and the
+  destructor).
+- model.c (the name its assert gives), 0x8003A22C..0x8003A760:
+  clModelM_Construct.c, MObj1.cpp, MObj.cpp, model_jobj_ClassInit.c and
+  MJObj.c, one set of types now. Learned on the way: the word an MObj1 keeps
+  at 0x20 is a pointer to the owning MJObj's rgba (the code loads it), not
+  four colour bytes. MJObj_ColorFloat.c (MJObj_SetColorRGBA_Float, the
+  function in front) is NOT part of it: it calls MJObj_SetColorRGBA through a
+  prototype with four `unsigned char` parameters (self is loaded first, then
+  the four `clrlwi`), while model.c defines the function with `int`
+  parameters and clamps them. Two prototypes, so two files; casts at the call
+  or a byte-parameter inline both narrow before loading self.
+- "Missing configuration for game/X" from configure.py and "no compile
+  command" from the trial compile after units were renamed or removed: run
+  `ninja build/GNLJ82/config.json` once (dtk split again), then configure.
+
+Seventh batch (2026-12-04). Evidence FOR a join, stronger than names: two
+units that read the same unowned .rodata object (a string pool base, or one
+string literal) are one file. Scratch scan: for every symbol defined in an
+autodata .rodata unit, the units whose objects have a relocation to it.
+- NamCam.c now starts at AcError_LogIfError (0x8004895C) and holds
+  NamCam_LoadImage and Asset_LoadAndDecompressByType: all of them index the
+  pool at lbl_802EB4E0 (GET request template at +0, messages after).
+- clRom.cpp, 0x80034A3C..0x80035220, from clRomAccessors.c,
+  FileLoader_LoadBin.c, clRomOverlay.c, resource/ResourceLoading.c,
+  clRomLifecycle.c and FileLoader_Open.cpp. The retry message lbl_802E9800 is
+  used by the out-of-line constructor and by its copy inside FileLoader_Open.
+  Written as the class: `clRom::clRom`, `clRom::~clRom` once each; the
+  compiler expands the constructor into `new clRom(name)` and the destructor
+  into the three `delete`s by itself, which the former units imitated with
+  inline copies. 15 functions equal at the first try. The `resource` lib
+  block in configure.py is gone (its one unit was SetResourceLoadingFlag).
+- QuadFrame.cpp: QuadFrame_FromPackedCorners + QuadFrame_FromCornerPtrs. The
+  two trivial deleting destructors around it (StrPcb_988.c in front,
+  StrPcb.c behind) look like weak destructors that end the file before and
+  this one; their classes are not known, so they stay.
+- Still open from the scan: Flow_TransitionTo.cpp + FlowDispatcher.cpp share
+  lbl_802E89A0 (lane 2), PcbIdToIp.c .. GameBoot_Init.cpp share lbl_80310DE0
+  across the Backup units (0x80073F6C..0x8007593C), CardRW_ErrorDisplay.c +
+  CardCreate_Page.cpp share lbl_8030E598.
+- Not done: the clNormal3D run 0x80030D24..0x80034A3C (Object.c,
+  Normal3D*.c, Object_*.c/.cpp, clNormal3D_Construct.c): one class file by
+  the look of it, each unit with its own declarations of the class; needs
+  the class written once first.
+
+Eighth batch (2026-12-04): a C unit followed by the C++ unit of the same
+class. Recipe: the joined file is the .cpp; the C part goes inside
+`extern "C" { }` unchanged, then the C++ part. What C++ wants changed in the
+C part: a cast where a `void *` was assigned to a typed pointer. Plain
+`static` helpers stay plain: as C the compiler expanded them and dropped
+them, as C++ it also emits them (with exception table entries) in front of
+the first function, and the linker strips those copies, so the dol is the
+same while the object is longer than the split range (the batch script's
+order check reports it: ignore it for this case and let the full build
+decide). Making them `static inline` instead changes the literal pool order
+(InputCmd.cpp: wrong .sdata2).
+- PathManager.cpp = PathManager.c + PathParticipantArray_Dtor.c +
+  PathManager_Init.cpp.
+- LakituStart.cpp = LakituStart.c + Object_RenderJObjIfWithinRange.c (both
+  written on the class now; LakituStartView.h is gone) +
+  LakituStartCountdown.cpp. The former "render within range" unit and the
+  countdown compare the same variable lbl_806CEDBC.
+- InputCmd.cpp (cmd.cpp of the original) = InputCmdDetect.c +
+  InputCmdLifetime.cpp + InputCmdLeaf.c.
+Still not joined: MemoryManager_Alloc / TimedFree / New (see "Not joined,
+with the reason" below).
+
+ChallengeDemoTornado.cpp + ChallengeDemoUra.cpp are two files, not one:
+joined, the object has one `__RTTI__11clJobRunner` / `__RTTI__11clCGameDemo`
+and one copy of each pool value, the target has two of each (.sdata 0x48
+against 0x38, .sdata2 0x78 against 0x48). Duplicate RTTI objects or pool
+values inside a candidate range are the sign of a file boundary; the batch
+check's section sizes catch it.
+
+More of 12-04: ZoneVisibility.cpp = ZoneVisibilityUpdate.cpp +
+ZoneVisibility.cpp (one prototype of ResolveJointByName too many). Not
+joined, with the reason:
+- MemoryManager_Alloc + TimedFree + New: Alloc is built with
+  SCOPEDTIMER_OUTOFLINE_DTOR (the timer's destructor is called), TimedFree
+  expands the same destructor inline; one file cannot have both as the
+  header is written.
+- InputCmdDetect.c + InputCmdLifetime.cpp: the first is C, the second
+  derives a C++ struct from the C view. The original is one C++ file
+  (cmd.cpp); joining means making the whole file C++ and adding the mangled
+  names of its functions to the rename table.
+- QuadFrame_FromPackedCorners.c + QuadFrame_FromCornerPtrs.c: the second is
+  C++ in a .c file and the first calls it with `float *` arguments.

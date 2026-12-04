@@ -1,3 +1,226 @@
+/*
+ * AcError_LogIfError, 0x8004895C..0x80048BEC: prints the result of an
+ * ac socket call and, for -1, the socket's last error. Owns its jump table
+ * (.data 0x803F74A8..0x803F75D0).
+ */
+
+typedef struct NamCamRequest {
+    char text[0x1A];
+} NamCamRequest;
+
+/* Shared .rodata pool: the GET request template at +0, messages after it. */
+typedef struct NamCamPool {
+    NamCamRequest request;
+} NamCamPool;
+extern const NamCamPool lbl_802EB4E0;
+
+void DebugPrintf(const char *fmt, ...);
+int acGetLastError(int sock);
+
+#pragma exceptions on
+
+void AcError_LogIfError(int sock, int result)
+{
+    const char *strings = (const char *)&lbl_802EB4E0;
+
+    switch (result) {
+    case -1:
+        DebugPrintf(strings + 0x38);
+        break;
+    case -2:
+        DebugPrintf(strings + 0x48);
+        break;
+    case -3:
+        DebugPrintf(strings + 0x7C);
+        break;
+    case -4:
+        DebugPrintf(strings + 0x90);
+        break;
+    }
+    if (result == -1) {
+        switch (acGetLastError(sock)) {
+        case -1:
+            DebugPrintf(strings + 0x38);
+            break;
+        case -2:
+            DebugPrintf(strings + 0x48);
+            break;
+        case -3:
+            DebugPrintf(strings + 0x7C);
+            break;
+        case -4:
+            DebugPrintf(strings + 0x90);
+            break;
+        case 24:
+            DebugPrintf(strings + 0xA4);
+            break;
+        case 23:
+            DebugPrintf(strings + 0xC0);
+            break;
+        case 55:
+            DebugPrintf(strings + 0xD4);
+            break;
+        case 9:
+            DebugPrintf(strings + 0xE0);
+            break;
+        case 50:
+            DebugPrintf(strings + 0xF0);
+            break;
+        case 49:
+            DebugPrintf(strings + 0x104);
+            break;
+        case 47:
+            DebugPrintf(strings + 0x118);
+            break;
+        case 56:
+            DebugPrintf(strings + 0x134);
+            break;
+        case 60:
+            DebugPrintf(strings + 0x14C);
+            break;
+        case 61:
+            DebugPrintf(strings + 0x158);
+            break;
+        case 51:
+            DebugPrintf(strings + 0x178);
+            break;
+        case 48:
+            DebugPrintf(strings + 0x198);
+            break;
+        case 14:
+            DebugPrintf(strings + 0x1AC);
+            break;
+        case 68:
+            DebugPrintf(strings + 0x1E0);
+            break;
+        case 69:
+            DebugPrintf(strings + 0x210);
+            break;
+        case 13:
+            DebugPrintf(strings + 0x264);
+            break;
+        case 36:
+            DebugPrintf(strings + 0x2B0);
+            break;
+        case 11:
+            DebugPrintf(strings + 0x2F4);
+            break;
+        case 65:
+            DebugPrintf(strings + 0x320);
+            break;
+        case 67:
+            DebugPrintf(strings + 0x33C);
+            break;
+        case 57:
+            DebugPrintf(strings + 0x354);
+            break;
+        case 4:
+            DebugPrintf(strings + 0x378);
+            break;
+        default:
+            DebugPrintf(strings + 0x39C, acGetLastError(sock));
+            break;
+        }
+    }
+}
+
+/* ---- NamCam.c ---- */
+/* NamCam_LoadImage, 0x80048BEC: decode a NamCam still as RGBA8 (type 3,
+ * alpha 0xFF) into the buffer `imageId` names. */
+int Asset_LoadAndDecompressByType(unsigned char *data, void *desc, void *dst, void *tileU, void *tileV,
+                                  signed char type, unsigned long width, unsigned long height,
+                                  unsigned char alpha);
+
+#pragma exceptions on
+int NamCam_LoadImage(void *imageData, int imageId, void *pParams) {
+    return Asset_LoadAndDecompressByType((unsigned char *)imageData, pParams, (void *)imageId, 0, 0, 3, 0, 0, 0xFF);
+}
+
+/* ---- Asset_LoadAndDecompressByType.c ---- */
+#pragma push
+#pragma use_lmw_stmw on
+#pragma readonly_strings on
+/*
+ * Asset_LoadAndDecompressByType, 0x80048C34..0x80048E0C: decodes a THP
+ * still image into one of four output layouts.
+ */
+
+#include "thp/THPDecHandle.h"
+
+#include "game/types/NamCamSocket.h"
+#include "game/types/NamCam.h"
+extern NamCam *g_namCam;
+extern volatile int __OSCurrHeap;
+
+void DebugPrintf(const char *fmt, ...);
+long THPDecGetInfo(unsigned char *data, void *desc);
+unsigned long THPDecGetWorkSize(void *desc);
+long THPVideoDecode(THPDecHandle *handle, unsigned char *statusOut, void *work, void *data, void *desc);
+void THPDecDecode(THPDecHandle *handle, void *tileY, void *tileU, void *tileV);
+void THPDecDecodeYUYV(THPDecHandle *handle, unsigned char *dst, unsigned long width, unsigned long height);
+void THPDecDecodePlanar(THPDecHandle *handle, unsigned char *tileY, unsigned char *tileU, unsigned char *tileV);
+void THPDecDecodeRGBA8(THPDecHandle *handle, unsigned char *dst, unsigned char alpha);
+void *OSAllocFromHeap(int heap, unsigned long size);
+void OSFreeToHeap(int heap, void *ptr);
+
+#pragma exceptions on
+
+int Asset_LoadAndDecompressByType(unsigned char *data, void *desc, void *dst, void *tileU, void *tileV,
+                                  signed char type, unsigned long width, unsigned long height,
+                                  unsigned char alpha)
+{
+    const char *strings = (const char *)&lbl_802EB4E0;
+    THPDecHandle handle;
+    unsigned char status;
+    void *work;
+
+    if ((signed char)g_namCam->sock.ready == 0) {
+        return 0;
+    }
+    if ((int)data[0] == 0x3C) {
+        DebugPrintf(strings + 0x3B8, data);
+        return 0;
+    }
+    if (data[0] != 0xFF) {
+        DebugPrintf("[%02X]\n", data[0]);
+        return 0;
+    }
+    if (THPDecGetInfo(data, desc) == 0) {
+        DebugPrintf(strings + 0x3C4);
+        return 0;
+    }
+    work = OSAllocFromHeap(__OSCurrHeap, THPDecGetWorkSize(desc));
+    if (work == 0) {
+        DebugPrintf(strings + 0x3EC);
+        return 0;
+    }
+    if (THPVideoDecode(&handle, &status, work, data, desc) == 0) {
+        OSFreeToHeap(__OSCurrHeap, work);
+        DebugPrintf(strings + 0x410, status);
+        return 0;
+    }
+    switch (type) {
+    case 0:
+        THPDecDecode(&handle, dst, tileU, tileV);
+        break;
+    case 1:
+        THPDecDecodeYUYV(&handle, dst, width, height);
+        break;
+    case 2:
+        THPDecDecodePlanar(&handle, dst, tileU, tileV);
+        break;
+    case 3:
+        THPDecDecodeRGBA8(&handle, dst, alpha);
+        break;
+    }
+    OSFreeToHeap(__OSCurrHeap, work);
+    return 1;
+}
+#pragma pop
+
+/* ---- NamCam.c ---- */
+#pragma push
+#pragma readonly_strings on
 /* ---- NamCam_GetImageHandle.c ---- */
 /* NamCam image fetch: HTTP GET over the AC socket layer into the capture
  * buffer, polled once per frame. Returns 1 when a complete JPEG arrived. */
@@ -10,10 +233,6 @@ typedef struct NamCamTimeout {
 typedef struct NamCamFdSet {
     unsigned int bits[8];
 } NamCamFdSet;
-
-typedef struct NamCamRequest {
-    char text[0x1A];
-} NamCamRequest;
 
 #include "game/types/NamCam.h"
 
@@ -46,11 +265,6 @@ extern char g_namCamInitialized;
 extern const NamCamTimeout lbl_806DCF00;
 extern const NamCamTimeout lbl_806DCF08;
 
-/* Shared .rodata pool: the GET request template at +0, messages after it. */
-typedef struct NamCamPool {
-    NamCamRequest request;
-} NamCamPool;
-extern const NamCamPool lbl_802EB4E0;
 
 #pragma exceptions on
 int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
@@ -370,4 +584,5 @@ int NamCam_Init(void)
     DebugPrintf(lbl_802EBA04);
     return 1;
 }
+#pragma pop
 #pragma pop

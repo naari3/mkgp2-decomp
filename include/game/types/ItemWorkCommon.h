@@ -42,7 +42,7 @@ struct ItemWorkCommon {
         float scaleRatio;  /* scale relative to the size in u14 */
         float speed;
     } u1C;
-    /* 0x020 */ unsigned char pad_020[0x4];
+    /* 0x020 */ float gain;  /* tracked homing: steering gain */
     /* 0x024 */ int seCh;  /* looping SE channel, -1 = none */
     /* 0x028 */ unsigned char pad_028[0x8];
     /* 0x030 */ int rollSeCh;  /* rolling SE channel, -1 = none */
@@ -52,7 +52,10 @@ struct ItemWorkCommon {
     /* 0x050 */ unsigned char pad_050[0xC];
     /* 0x05C */ struct ItemObject *child;  /* second item object (bomb: its explosion) */
     /* 0x060 */ unsigned char pad_060[0x1C];
-    /* 0x07C */ KartDriver *homing;  /* kart the item homes on, 0 = none (ItemObject_SetField168) */
+    /* 0x07C */ union {
+        KartDriver *homing;  /* kart the item homes on, 0 = none (ItemObject_SetField168) */
+        unsigned int wallResponse;  /* Item_CheckWallCollision: how a wall hit is answered */
+    };
     /* 0x080 */ unsigned char pad_080[0x4];
     /* 0x084 */ int contactSlot;          /* race-context slot of the kart touched, -1 = none */
     /* 0x088 */ signed char contactState;  /* 0 = no contact */
