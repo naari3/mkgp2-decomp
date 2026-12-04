@@ -13,7 +13,7 @@ typedef struct ItemEffectBus {
     unsigned char positionPending;
     unsigned char pad21[3];
     float timer24;
-    float timer28;
+    float timer28;         /* also: a yaw step (horn effect, attract demo, hit posture) */
     int actionMode;
     float position[3];
     float bonkPosition[3];
