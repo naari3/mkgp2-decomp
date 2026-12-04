@@ -1035,9 +1035,6 @@ game/autodata/sdata_806CF008.c:
 game/autodata/data_803FE8D8.c:
 	.data       start:0x803FE8D8 end:0x803FED70
 
-game/autodata/rodata_80312FE8.c:
-	.rodata     start:0x80312FE8 end:0x80313044
-
 game/OperationClockState.c:
 	extab       start:0x80009260 end:0x80009280
 	extabindex  start:0x80021D1C end:0x80021D4C
@@ -1048,24 +1045,15 @@ game/PlayStats.c:
 	extabindex  start:0x80021D4C end:0x80021DAC
 	.text       start:0x8008CB3C end:0x8008E3E0
 
-game/TEXBindPaletteEntry.c:
-	extab       start:0x800092C0 end:0x800092D0
-	extabindex  start:0x80021DAC end:0x80021DC4
-	.text       start:0x8008E3E0 end:0x8008E5BC
+game/texPalette.cpp:
+	extab       start:0x800092C0 end:0x800092E8
+	extabindex  start:0x80021DAC end:0x80021DE8
+	.text       start:0x8008E3E0 end:0x8008E9A0
+	.rodata     start:0x80312FE8 end:0x80313044
 	.sdata2     start:0x806D33A0 end:0x806D33A8
 
 game/autodata/sdata2_806D33A8.c:
 	.sdata2     start:0x806D33A8 end:0x806D4748
-
-game/TEXPaletteAccessors.c:
-	extab       start:0x800092D0 end:0x800092D8
-	extabindex  start:0x80021DC4 end:0x80021DD0
-	.text       start:0x8008E5BC end:0x8008E63C
-
-game/TEXLoadPalette.cpp:
-	extab       start:0x800092D8 end:0x800092E8
-	extabindex  start:0x80021DD0 end:0x80021DE8
-	.text       start:0x8008E63C end:0x8008E9A0
 
 game/OSAlloc_Game.c:
 	extab       start:0x800092E8 end:0x800092F0
