@@ -5169,9 +5169,6 @@
     "@96": "lbl_802E98D0",
     "@103": "@eti_8001FA30"
   },
-  "src/game/ServiceButton_Handler.cpp": {
-    "__ct__11ServiceMenuFi": "ServiceMenu_Init"
-  },
   "src/game/clDrawManager.cpp": {
     "__nw__FUl": "Alloc",
     "__nwa__FUl": "AllocArray",
@@ -5863,12 +5860,13 @@
     "@180": "@eti_8002B424"
   },
   "src/game/BootDispatcher.cpp": {
+    "__ct__11ServiceMenuFi": "ServiceMenu_Init",
     "__ct__15BootCardManagerFUcii": "card_task_manager_create",
     "__ct__11BootDisplayFv": "DisplayContext_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "@121": "extern:lbl_806D2298",
-    "@699": "extern:lbl_806D22B8"
+    "@331": "extern:lbl_806D2298",
+    "@927": "extern:lbl_806D22B8"
   },
   "src/game/HudResultFlow.cpp": {
     "__RTTI__16clSceneInterface": "lbl_806D08A0",

@@ -62,23 +62,10 @@ game/Debug.c:
 game/VBlank.c:
 	.text       start:0x8002CFB8 end:0x8002D0B0
 
-game/ServiceButton_Handler.cpp:
-	extab       start:0x80005720 end:0x80005738
-	extabindex  start:0x8001F430 end:0x8001F43C
-	.text       start:0x8002D0B0 end:0x8002D74C
-
-game/Camera.c:
-	.text       start:0x8002D74C end:0x8002D760
-
-game/BackupBuffer_InitAsTexture.c:
-	extab       start:0x80005738 end:0x80005740
-	extabindex  start:0x8001F43C end:0x8001F448
-	.text       start:0x8002D760 end:0x8002D7DC
-
 game/BootDispatcher.cpp:
-	extab       start:0x80005740 end:0x80005880
-	extabindex  start:0x8001F448 end:0x8001F4CC
-	.text       start:0x8002D7DC end:0x8002F9B4
+	extab       start:0x80005720 end:0x80005880
+	extabindex  start:0x8001F430 end:0x8001F4CC
+	.text       start:0x8002D0B0 end:0x8002F9B4
 	.rodata     start:0x802E8F48 end:0x802E96A8
 	.data       start:0x803F5670 end:0x803F5698
 
