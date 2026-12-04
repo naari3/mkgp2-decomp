@@ -1,3 +1,29 @@
+/* ---- RaceContextSlotGet.c ---- */
+/* Observed slot view; the complete runtime class is not yet established. */
+#include "game/types/RaceContextSlot.h"
+
+static inline unsigned char Slot_IsAlive(RaceContextSlot* slot)
+{
+    return slot->type != -1;
+}
+
+RaceContextSlot* RaceContextSlot_GetIfAlive(RaceContextSlot* slots, int index)
+{
+    RaceContextSlot* slot;
+    if (index < 0 || index >= 128) {
+        return 0;
+    }
+    slot = &slots[index];
+    if (Slot_IsAlive(slot) & 1) {
+        return slot;
+    }
+    return 0;
+}
+
+/* ---- RaceContext.c ---- */
+#pragma push
+#pragma exceptions on
+#pragma use_lmw_stmw on
 /* ---- ItemObjectManager_PerFrameUpdate.c ---- */
 /* ItemObjectManager_PerFrameUpdate (0x800A45B8): per-frame pass over the
  * race-context slot array. The first loop refreshes every live slot's
@@ -20,11 +46,6 @@ extern int ItemObject_TryAcquireTarget(RaceContextSlot *self, float range, float
 extern void PSMTXIdentity(Mtx *m);
 extern void PSMTXCopy(Mtx *src, Mtx *dst);
 extern void PSMTXTranspose(Mtx *src, Mtx *dst);
-
-static inline unsigned int Slot_IsAlive(RaceContextSlot *slot)
-{
-    return slot->type != -1;
-}
 
 static inline float Vec_Distance(Vec *a, Vec *b)
 {
@@ -273,7 +294,7 @@ void RankingTable_Init(RaceContextSlot* slots)
 #include "game/types/RaceContextSlot.h"
 
 extern "C" {
-void RaceContextSlot_Dtor(void*, short);
+void *RaceContextSlot_Dtor(void*, short);
 void RaceContextSlot_Init(void*);
 void __destroy_arr(void*, void (*)(void*, short), unsigned long, unsigned long);
 void __construct_array(void*, void (*)(void*), void (*)(void*, short), unsigned long, unsigned long);
@@ -282,7 +303,7 @@ void MemoryManager_TimedFree(void*);
 RaceContextSlot* RaceContextArray_Dtor(RaceContextSlot* self, short freeFlag)
 {
     if (self) {
-        __destroy_arr(self, RaceContextSlot_Dtor, sizeof(RaceContextSlot), 128);
+        __destroy_arr(self, (void (*)(void*, short))RaceContextSlot_Dtor, sizeof(RaceContextSlot), 128);
         if (freeFlag > 0) MemoryManager_TimedFree(self);
     }
     return self;
@@ -294,7 +315,7 @@ RaceContextSlot* RaceContextArray_Dtor(RaceContextSlot* self, short freeFlag)
 #include "game/types/RaceContextSlot.h"
 
 extern "C" {
-void RaceContextSlot_Dtor(void*, short);
+void *RaceContextSlot_Dtor(void*, short);
 void RaceContextSlot_Init(void*);
 void __construct_array(void*, void (*)(void*), void (*)(void*, short), unsigned long, unsigned long);
 }
@@ -315,7 +336,7 @@ static inline void InitializeSlots(RaceContextSlot* self)
 
 extern "C" RaceContextSlot* RaceContextArray_Init(RaceContextSlot* self)
 {
-    __construct_array(self, RaceContextSlot_Init, RaceContextSlot_Dtor, sizeof(RaceContextSlot), 128);
+    __construct_array(self, RaceContextSlot_Init, (void (*)(void*, short))RaceContextSlot_Dtor, sizeof(RaceContextSlot), 128);
     InitializeSlots(self);
     return self;
 }
@@ -399,4 +420,18 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
     self->targetKart = target->ownerKart;
     return 1;
 }
+#pragma pop
 
+/* ---- RaceContextSlot_Dtor.c ---- */
+#pragma push
+#pragma exceptions on
+extern void MemoryManager_TimedFree(void *);
+
+void *RaceContextSlot_Dtor(void *self, short flag)
+{
+    if (self != 0 && flag > 0) {
+        MemoryManager_TimedFree(self);
+    }
+    return self;
+}
+#pragma pop

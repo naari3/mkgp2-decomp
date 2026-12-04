@@ -1303,8 +1303,6 @@
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
   },
-  "src/game/AnimState.c": {
-  },
   "src/game/ItemObjectManager.c": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
@@ -10231,17 +10229,6 @@
     "@105": "@etb_8000BEC8",
     "@106": "@eti_800248B4"
   },
-  "src/game/KartPreviewObj.c": {
-    "__ct__10KartTireFXFiiP8HSD_JObjP8HSD_JObjP8HSD_JObjP8HSD_JObj": "KartTireFX_Ctor",
-    "@224": "@etb_8000C698",
-    "@225": "@eti_80024A28",
-    "@258": "@etb_8000C6A0",
-    "@259": "@eti_80024A34",
-    "@343": "@etb_8000C6A8",
-    "@344": "@eti_80024A40",
-    "@462": "@etb_8000C720",
-    "@463": "@eti_80024A4C"
-  },
   "src/game/CoinSystem.c": {
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
     "__dt__9GXChannelFv": "GXChannel_Dtor",
@@ -10675,5 +10662,16 @@
     "@281": "@eti_80020000",
     "@301": "@etb_800066D8",
     "@302": "@eti_80020018"
+  },
+  "src/game/KartPreviewObj.c": {
+    "__ct__10KartTireFXFiiP8HSD_JObjP8HSD_JObjP8HSD_JObjP8HSD_JObj": "KartTireFX_Ctor",
+    "@259": "@etb_8000C698",
+    "@260": "@eti_80024A28",
+    "@293": "@etb_8000C6A0",
+    "@294": "@eti_80024A34",
+    "@378": "@etb_8000C6A8",
+    "@379": "@eti_80024A40",
+    "@497": "@etb_8000C720",
+    "@498": "@eti_80024A4C"
   }
 }

@@ -1649,25 +1649,14 @@ game/TaMode_FrameUpdate.cpp:
 game/autodata/data_8040F100.c:
 	.data       start:0x8040F100 end:0x8040F148
 
-game/RaceContextSlotGet.c:
-	.text       start:0x800A4578 end:0x800A45B8
-
 game/RaceContext.c:
-	extab       start:0x80009C5C end:0x80009C8C
-	extabindex  start:0x80022340 end:0x80022388
-	.text       start:0x800A45B8 end:0x800A5188
+	extab       start:0x80009C5C end:0x80009C94
+	extabindex  start:0x80022340 end:0x80022394
+	.text       start:0x800A4578 end:0x800A51C4
 	.sdata2     start:0x806D4868 end:0x806D48B0
 
-game/RaceContextSlot_Dtor.c:
-	extab       start:0x80009C8C end:0x80009C94
-	extabindex  start:0x80022388 end:0x80022394
-	.text       start:0x800A5188 end:0x800A51C4
-
 game/Terrain_FlagsToTypeId.c:
-	.text       start:0x800A51C4 end:0x800A5284
-
-game/Terrain_TractionSlip.c:
-	.text       start:0x800A5284 end:0x800A5384
+	.text       start:0x800A51C4 end:0x800A5384
 	.sdata2     start:0x806D48B0 end:0x806D48C4
 
 game/Terrain_FlagsToDebugString.c:
@@ -1840,13 +1829,10 @@ game/clCGameDemoWC/Dtor.cpp:
 game/autodata/sdata_806CF2F8.c:
 	.sdata      start:0x806CF2F8 end:0x806CF330
 
-game/AnimState_GetTotalWeight.c:
-	.text       start:0x800AE724 end:0x800AE854
-
 game/AnimState.c:
 	extab       start:0x8000A468 end:0x8000A4B0
 	extabindex  start:0x800228E0 end:0x80022934
-	.text       start:0x800AE854 end:0x800AF4F8
+	.text       start:0x800AE724 end:0x800AF4F8
 	.data       start:0x80419F20 end:0x80419FB4
 	.sdata2     start:0x806D4FC8 end:0x806D4FD8
 	.sbss2      start:0x806DCF18 end:0x806DCF30
@@ -1866,17 +1852,12 @@ game/VfxSlot.c:
 	.text       start:0x800AFDB4 end:0x800B0454
 	.sdata2     start:0x806D4FF8 end:0x806D5010
 
-game/VfxLaugh_Tick.c:
-	extab       start:0x8000A5A0 end:0x8000A5A8
-	extabindex  start:0x80022A54 end:0x80022A60
-	.text       start:0x800B0454 end:0x800B05E0
+game/VfxLaugh.c:
+	extab       start:0x8000A5A0 end:0x8000A5B0
+	extabindex  start:0x80022A54 end:0x80022A6C
+	.text       start:0x800B0454 end:0x800B0654
 	.rodata     start:0x80328EA0 end:0x80328EB8
 	.sdata2     start:0x806D5010 end:0x806D5018
-
-game/VfxLaughInner_Tick.c:
-	extab       start:0x8000A5A8 end:0x8000A5B0
-	extabindex  start:0x80022A60 end:0x80022A6C
-	.text       start:0x800B05E0 end:0x800B0654
 
 game/DrawEffectSpriteFx.c:
 	extab       start:0x8000A5B0 end:0x8000A710
@@ -2681,15 +2662,10 @@ game/clCGameCoinBase_Dtor.c:
 	extabindex  start:0x80024A10 end:0x80024A1C
 	.text       start:0x8012A5AC end:0x8012A61C
 
-game/KartPreview_Draw.c:
-	extab       start:0x8000C690 end:0x8000C698
-	extabindex  start:0x80024A1C end:0x80024A28
-	.text       start:0x8012A61C end:0x8012A71C
-
 game/KartPreviewObj.c:
-	extab       start:0x8000C698 end:0x8000C728
-	extabindex  start:0x80024A28 end:0x80024A58
-	.text       start:0x8012A71C end:0x8012BF5C
+	extab       start:0x8000C690 end:0x8000C728
+	extabindex  start:0x80024A1C end:0x80024A58
+	.text       start:0x8012A61C end:0x8012BF5C
 
 game/clCGameKP.cpp:
 	extab       start:0x8000C728 end:0x8000CBA0

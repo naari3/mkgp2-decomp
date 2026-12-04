@@ -43,7 +43,7 @@ def die(msg):
 
 
 def config_line(conf, unit):
-    m = re.search(r'^[ \t]*(?:Msl)?Object\(Matching, "%s"(.*)\),[ \t]*\n' % re.escape(unit), conf, re.M)
+    m = re.search(r'^[ \t]*(?:Msl)?Object\(Matching, "%s"(.*?)\),[ \t]*(?:#[^\n]*)?\n' % re.escape(unit), conf, re.M)
     if not m: die('no Matching object line for %s in configure.py' % unit)
     rest = m.group(1)
     fl = re.search(r'extra_cflags=\[([^\]]*)\]', rest)
