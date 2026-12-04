@@ -2078,6 +2078,11 @@ piece of the port's C++ ABI bridge) and from typed members.
   of one member (`template void __vector_pod<...>::init(...)`), so the
   function has to come back as the implicit instance of the unit that
   used it, i.e. after a merge with its neighbour.
+  PtrVec<T> (types/PtrVec.h) stand-ins for std::vector<T*>, tried 12-04:
+  clCGameDemoDN with MSL <vector> inlines the whole insert path (length
+  checks, std::length_error, _RefCountedPtr) into the constructor instead
+  of calling PtrVec_InsertFill, so the original did not see MSL's inline
+  push_back there (other flags or an older library). Not landed.
   std::exception / logic_error / length_error (7) differ only in
   the message holder (WarpErrorString, RingShared, ClStr, SceneString, all
   MSL's _RefCountedPtr<char>); one <stdexcept> header needs those holders
