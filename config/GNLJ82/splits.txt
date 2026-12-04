@@ -79,7 +79,7 @@ game/SeqMenuScene.c:
 	.sdata2     start:0x806D22C0 end:0x806D22C8
 
 game/autodata/sdata2_806D22C8.c:
-	.sdata2     start:0x806D22C8 end:0x806D2340
+	.sdata2     start:0x806D22C8 end:0x806D22D8
 
 game/autodata/sdata_806CED48.c:
 	.sdata      start:0x806CED48 end:0x806CED50
@@ -88,6 +88,10 @@ game/DebugTextOutput.c:
 	extab       start:0x800058A0 end:0x800058B0
 	extabindex  start:0x8001F4FC end:0x8001F514
 	.text       start:0x8002FD4C end:0x8002FF08
+	.sdata2     start:0x806D22D8 end:0x806D22E0
+
+game/autodata/sdata2_806D22E0.c:
+	.sdata2     start:0x806D22E0 end:0x806D2340
 
 game/Profiler.c:
 	.text       start:0x8002FF08 end:0x8002FF48
@@ -477,9 +481,6 @@ game/TornadoEffect.c:
 	.data       start:0x803F9880 end:0x803F9968
 	.sdata2     start:0x806D28C8 end:0x806D2940
 
-game/autodata/sdata2_806D2940.c:
-	.sdata2     start:0x806D2940 end:0x806D2958
-
 game/AudioChannel_DtorWithSeStop.c:
 	extab       start:0x800076B0 end:0x800076B8
 	extabindex  start:0x800208A0 end:0x800208AC
@@ -489,6 +490,7 @@ game/KartAudioChannel.c:
 	extab       start:0x800076B8 end:0x800076F0
 	extabindex  start:0x800208AC end:0x80020900
 	.text       start:0x80058EA4 end:0x8005982C
+	.sdata2     start:0x806D2940 end:0x806D2958
 
 game/KartItemAudio_PlaySEByItemId.c:
 	extab       start:0x800076F0 end:0x800076F8
@@ -686,7 +688,7 @@ game/TransparentDraw.c:
 	.sdata2     start:0x806D2C68 end:0x806D2C70
 
 game/autodata/sdata2_806D2C70.c:
-	.sdata2     start:0x806D2C70 end:0x806D2F34
+	.sdata2     start:0x806D2C70 end:0x806D2EF8
 
 game/SceneDrawList.cpp:
 	extab       start:0x800080C8 end:0x800080D8
@@ -843,6 +845,10 @@ game/KartTireFX.cpp:
 	extabindex  start:0x800213C8 end:0x80021428
 	.text       start:0x80077E24 end:0x80079B24
 	.rodata     start:0x803115F0 end:0x80311B30
+	.sdata2     start:0x806D2EF8 end:0x806D2F20
+
+game/autodata/sdata2_806D2F20.c:
+	.sdata2     start:0x806D2F20 end:0x806D2F34
 
 game/clDrawManager.cpp:
 	extab       start:0x80008490 end:0x80008620
@@ -853,9 +859,6 @@ game/clDrawManager.cpp:
 	.sdata      start:0x806CEF78 end:0x806CEF88
 	.sdata2     start:0x806D2F38 end:0x806D2F40
 
-game/autodata/sdata2_806D2F40.c:
-	.sdata2     start:0x806D2F40 end:0x806D2F60
-
 game/autodata/data_803FE078.c:
 	.data       start:0x803FE078 end:0x803FE0A0
 
@@ -863,11 +866,13 @@ game/KartItem_FindRearTarget.cpp:
 	extab       start:0x80008620 end:0x80008638
 	extabindex  start:0x80021494 end:0x800214B8
 	.text       start:0x8007ADC0 end:0x8007B44C
+	.sdata2     start:0x806D2F40 end:0x806D2F58
 
 game/ItemEffectState.c:
 	extab       start:0x80008638 end:0x80008640
 	extabindex  start:0x800214B8 end:0x800214C4
 	.text       start:0x8007B44C end:0x8007B798
+	.sdata2     start:0x806D2F58 end:0x806D2F60
 
 game/clPlaneHitManager.cpp:
 	extab       start:0x80008640 end:0x80008798
@@ -4175,34 +4180,21 @@ game/autodata/sdata2_806DAE98.c:
 game/autodata/sdata_806D0438.c:
 	.sdata      start:0x806D0438 end:0x806D0450
 
-game/CoinBonus.c:
-	extab       start:0x8001A514 end:0x8001A524
-	extabindex  start:0x8002A074 end:0x8002A08C
-	.text       start:0x802161C4 end:0x80216540
-
-game/AddCoinsFromExtraStage.c:
-	.text       start:0x80216540 end:0x80216568
-
-game/CoinReward.cpp:
-	extab       start:0x8001A524 end:0x8001A52C
-	extabindex  start:0x8002A08C end:0x8002A098
-	.text       start:0x80216568 end:0x80216908
-	.rodata     start:0x803C3F50 end:0x803C4B4C
+game/CoinMilage.cpp:
+	extab       start:0x8001A514 end:0x8001A53C
+	extabindex  start:0x8002A074 end:0x8002A0B0
+	.text       start:0x802161C4 end:0x802170F0
+	.ctors      start:0x802E893C end:0x802E8940
+	.rodata     start:0x803C3F50 end:0x803C4B90
+	.data       start:0x804EDB40 end:0x804EDB90
+	.bss        start:0x80679748 end:0x80679BA4
 	.sdata2     start:0x806DAEB0 end:0x806DAEC0
 
 game/autodata/sdata2_806DAEC0.c:
 	.sdata2     start:0x806DAEC0 end:0x806DAF40
 
-game/autodata/rodata_803C4B4C.c:
-	.rodata     start:0x803C4B4C end:0x803C4BA8
-
-game/CoinMilestoneTable.cpp:
-	extab       start:0x8001A52C end:0x8001A53C
-	extabindex  start:0x8002A098 end:0x8002A0B0
-	.text       start:0x80216908 end:0x802170F0
-	.ctors      start:0x802E893C end:0x802E8940
-	.data       start:0x804EDB40 end:0x804EDB90
-	.bss        start:0x80679748 end:0x80679BA4
+game/autodata/rodata_803C4B90.c:
+	.rodata     start:0x803C4B90 end:0x803C4BA8
 
 game/TextRow_SetAlpha.cpp:
 	.text       start:0x802170F0 end:0x8021713C

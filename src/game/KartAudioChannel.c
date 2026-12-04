@@ -2,7 +2,6 @@
 
 #include "game/types/KartAudioChannel.h"
 
-extern const float lbl_806D2940;
 extern void SoundMgr_Stop(int id);
 
 void KartAudioChannel_Init(KartAudioChannel *self, void *owner, unsigned char flag,
@@ -14,11 +13,11 @@ void KartAudioChannel_Init(KartAudioChannel *self, void *owner, unsigned char fl
     self->flag6 = flag6;
     self->channel = channel;
     self->source = (struct SoundSource *)param0C;
-    self->targetVol = lbl_806D2940;
-    self->vol = lbl_806D2940;
+    self->targetVol = 0.0f;
+    self->vol = 0.0f;
     self->playing = 0;
-    self->targetPitch = lbl_806D2940;
-    self->pitch = lbl_806D2940;
+    self->targetPitch = 0.0f;
+    self->pitch = 0.0f;
     self->mode = 0;
     self->pendingStopSE = -1;
     self->stopTimer = 0;
@@ -231,13 +230,11 @@ void SoundObj_PlaySE_Direct(KartAudioChannel *self, unsigned int mask) {
     }
 }
 
-
 extern float Saturate_Double(float v, float lo, float hi);
-extern const float lbl_806D2954;
 
 void SoundCtrl_SetVolume(KartAudioChannel *self, float volume) {
     self->targetPitch =
-        Saturate_Double(volume, lbl_806D2940, lbl_806D2954);
+        Saturate_Double(volume, 0.0f, 1.0f);
 }
 
 /* Change the channel's engine state; leaving state 0 or 1 stops that
@@ -263,10 +260,9 @@ void KartAudioChannel_Set24WithSeStop(KartAudioChannel *self, int state)
     self->mode = state;
 }
 
-
 void MediaBoard_PollCompletion(KartAudioChannel *self, float value) {
     self->targetVol =
-        Saturate_Double(value, lbl_806D2940, lbl_806D2954);
+        Saturate_Double(value, 0.0f, 1.0f);
 }
 
 /* KartAudioChannel_PlayColorMatchSE @ 0x8005967C (size 0x1B0).
@@ -298,7 +294,7 @@ void KartAudioChannel_PlayColorMatchSE(KartAudioChannel *self, int ground0, int 
     if (self->enabled == 0) {
         return;
     }
-    if (speed <= lbl_806D2940) {
+    if (speed <= 0.0f) {
         ground0 = 0;
         ground1 = 0;
     }

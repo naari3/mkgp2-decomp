@@ -39,7 +39,6 @@ game/autodata/rodata_8039C55C
 game/autodata/rodata_8039D9A4
 game/autodata/rodata_803BD08C
 game/autodata/rodata_803BE56C
-game/autodata/rodata_803C4B4C
 game/autodata/rodata_803C6CBC
 game/autodata/rodata_803F0824
 game/autodata/rodata_803F08B4
