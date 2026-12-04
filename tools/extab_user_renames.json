@@ -7185,7 +7185,7 @@
     "lbl_806D177C_p52": "g_itemCallTargetPlayer",
     "g_raceRankingPathObject_p52": "g_raceRankingPathObject",
     "lbl_806D178F_p52": "g_coinStreakCount",
-    "lbl_806D1730_p52": "lbl_806D1730",
+    "g_voiceRivalNearCount_p52": "g_voiceRivalNearCount",
     "lbl_806D17B4_p52": "lbl_806D17B4"
   },
   "src/game/Sci2Card_BuildRetryReceiptLine.c": {
