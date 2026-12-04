@@ -17,13 +17,7 @@
  */
 #include "game/types/LineTable.h"
 
-typedef struct HitKart {
-    unsigned char pad0[0x1F4];
-    int lineSet;
-    int character;
-    unsigned char pad1FC[0x2D0 - 0x1FC];
-    unsigned char state;
-} HitKart;
+#include "game/types/KartDriver.h"
 
 extern "C" {
 extern void MemoryManager_TimedFree(void *p);
@@ -249,7 +243,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
 }
 
 
-extern "C" int HitMessageOverlay_Show(HitKart *src, HitKart *dst, unsigned char playSe)
+extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned char playSe)
 {
     int line;
     LineTable voices;
@@ -261,26 +255,26 @@ extern "C" int HitMessageOverlay_Show(HitKart *src, HitKart *dst, unsigned char 
     if (g_hitMessageActive == 0) {
         return 0;
     }
-    if (dst->state == 0) {
+    if (dst->forceDraw == 0) {
         return 0;
     }
-    if (src->state == 1) {
+    if (src->forceDraw == 1) {
         return 0;
     }
     if (playSe == 1) {
-        SoundMgr_PlaySE(HitMessageOverlay_Show_rodata_80328B98[src->character]);
+        SoundMgr_PlaySE(HitMessageOverlay_Show_rodata_80328B98[src->chara]);
     }
     line = -1;
     voices = HitMessageOverlay_Show_rodata_80328BD0;
-    set = src->lineSet;
+    set = src->slot;
     if (g_gameMode == 0) {
         if (set != 6 && g_namCamFlag == 1) {
-            line = FaceEffect_GetNameRes(set, src->character, 1);
+            line = FaceEffect_GetNameRes(set, src->chara, 1);
             g_hitMessageLineRes = voices.lines[set];
             g_hitMessageEmblemRes = FaceEffect_GetEmblemRes(set);
             g_hitMessageScaleIndex = (FaceEffect_IsEmblemId__Fi(line) == 1 ? 1 : 0) + 1;
         } else {
-            line = FaceEffect_GetNameRes(6, src->character, 1);
+            line = FaceEffect_GetNameRes(6, src->chara, 1);
             g_hitMessageLineRes = -1;
             g_hitMessageEmblemRes = -1;
             g_hitMessageScaleIndex = 0;
@@ -288,15 +282,15 @@ extern "C" int HitMessageOverlay_Show(HitKart *src, HitKart *dst, unsigned char 
     }
     if (g_gameMode == 2) {
         if (set != 6) {
-            if (FaceEffect_GetSlotRes(&g_hitMessageLineRes, &line, &g_hitMessageEmblemRes, set, src->character) == 0) {
-                line = FaceEffect_GetNameRes(6, src->character, 0);
-                g_hitMessageEmblemRes = FaceEffect_GetEmblemRes(src->lineSet);
+            if (FaceEffect_GetSlotRes(&g_hitMessageLineRes, &line, &g_hitMessageEmblemRes, set, src->chara) == 0) {
+                line = FaceEffect_GetNameRes(6, src->chara, 0);
+                g_hitMessageEmblemRes = FaceEffect_GetEmblemRes(src->slot);
                 g_hitMessageScaleIndex = 0;
             } else {
                 g_hitMessageScaleIndex = (FaceEffect_IsEmblemId__Fi(line) == 1 ? 1 : 0) + 1;
             }
         } else {
-            line = FaceEffect_GetNameRes(6, src->character, 1);
+            line = FaceEffect_GetNameRes(6, src->chara, 1);
             g_hitMessageLineRes = -1;
             g_hitMessageEmblemRes = -1;
             g_hitMessageScaleIndex = 0;
