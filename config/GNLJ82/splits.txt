@@ -4544,20 +4544,10 @@ game/ItemAliasSprite.c:
 	extabindex  start:0x8002AE00 end:0x8002AE30
 	.text       start:0x8023D2B4 end:0x8023D6D4
 
-game/GetCourseSectionType.c:
-	extab       start:0x8001CB6C end:0x8001CB74
-	extabindex  start:0x8002AE30 end:0x8002AE3C
-	.text       start:0x8023D6D4 end:0x8023D710
-
-game/ItemUnlockGrid.c:
-	extab       start:0x8001CB74 end:0x8001CB7C
-	extabindex  start:0x8002AE3C end:0x8002AE48
-	.text       start:0x8023D710 end:0x8023D8F8
-
 game/ItemTables.c:
-	extab       start:0x8001CB7C end:0x8001CBC4
-	extabindex  start:0x8002AE48 end:0x8002AEB4
-	.text       start:0x8023D8F8 end:0x8023DCEC
+	extab       start:0x8001CB6C end:0x8001CBC4
+	extabindex  start:0x8002AE30 end:0x8002AEB4
+	.text       start:0x8023D6D4 end:0x8023DCEC
 
 game/ItemSelectChildSprite.cpp:
 	extab       start:0x8001CBC4 end:0x8001CD94

@@ -1,8 +1,71 @@
 /*
- * Item table accessors @ 0x8023D8F8..0x8023DCEC: the resource .dat path,
- * the localized texts and names, and the ItemDescriptor fields, all looked
- * up by item id. One unit; every function has an extab entry.
+ * Item table accessors @ 0x8023D6D4..0x8023DCEC, one unit: the item class
+ * flag byte, the unlock grid, the resource .dat path, the localized texts
+ * and names, and the ItemDescriptor fields, all looked up by item id.
  */
+
+/* Bounds-checked: the signed flag byte 1 of the item class (0..0x115), 0
+ * otherwise. */
+
+extern signed char ItemClass_GetFlagByte1(int idx);
+
+int GetCourseSectionType(int idx) {
+    if (idx < 0 || 0x115 < idx) {
+        return 0;
+    }
+    return ItemClass_GetFlagByte1(idx);
+}
+
+#include "game/types/PlayerData.h"
+/* Find a table row by the player-resolved ID. The special ID 0x24 has no row. */
+extern PlayerData g_playerData;
+extern int PlayerData_ResolveUnlockedIdByIndex(PlayerData *playerData, int index);
+extern const int g_itemUnlockGrid[13][6];
+
+int ItemUnlockGrid_FindRow(int id)
+{
+    PlayerData *playerData;
+    int row, column;
+    if (id == 0x24) return -1;
+    playerData = &g_playerData;
+    for (row = 0; row < 13; ++row) {
+        for (column = 0; column < 6; ++column) {
+            if (id == PlayerData_ResolveUnlockedIdByIndex(playerData, g_itemUnlockGrid[row][column]))
+                return row;
+        }
+    }
+    return -1;
+}
+
+/* Raw item-unlock table queries. The 13 rows each contain six item IDs. */
+
+int ItemUnlock_FindColumn(int id)
+{
+    int row, column;
+    for (row = 0; row < 13; ++row) {
+        for (column = 0; column < 6; ++column) {
+            if (id == g_itemUnlockGrid[row][column]) return column;
+        }
+    }
+    return 0;
+}
+
+int ItemUnlock_Get(int row, int column)
+{
+    return g_itemUnlockGrid[row][column];
+}
+
+unsigned char ItemUnlock_Contains(int id)
+{
+    int row, column;
+    for (row = 0; row < 13; ++row) {
+        for (column = 1; column < 6; ++column) {
+            if (id == g_itemUnlockGrid[row][column]) return 1;
+        }
+    }
+    return id == g_itemUnlockGrid[0][0];
+}
+
 #include "game/types/ItemDescriptor.h"
 
 extern int ItemAlias_DestToSource(int destId, unsigned char *foundOut);
