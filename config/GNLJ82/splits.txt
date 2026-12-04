@@ -592,99 +592,10 @@ game/LakituStartCountdown.cpp:
 	extabindex  start:0x8001FCDC end:0x8001FD00
 	.text       start:0x8003D360 end:0x8003DCD4
 
-game/JObj_IsForwardDotBelowThreshold.c:
-	extab       start:0x800060F0 end:0x800060F8
-	extabindex  start:0x8001FD00 end:0x8001FD0C
-	.text       start:0x8003DCD4 end:0x8003DDAC
-
-game/JObj_SetExpressionByIndex.c:
-	extab       start:0x800060F8 end:0x80006100
-	extabindex  start:0x8001FD0C end:0x8001FD18
-	.text       start:0x8003DDAC end:0x8003DF8C
-
-game/AnimState_UpdateEquipped.c:
-	extab       start:0x80006100 end:0x80006108
-	extabindex  start:0x8001FD18 end:0x8001FD24
-	.text       start:0x8003DF8C end:0x8003E41C
-
-game/SetAnimState.c:
-	extab       start:0x80006108 end:0x80006110
-	extabindex  start:0x8001FD24 end:0x8001FD30
-	.text       start:0x8003E41C end:0x8003E540
-
-game/ItemHandler_Star.c:
-	extab       start:0x80006110 end:0x80006118
-	extabindex  start:0x8001FD30 end:0x8001FD3C
-	.text       start:0x8003E540 end:0x8003E694
-
-game/KartItem_TickEffectStage_a.c:
-	extab       start:0x80006118 end:0x80006120
-	extabindex  start:0x8001FD3C end:0x8001FD48
-	.text       start:0x8003E694 end:0x8003E8BC
-
-game/ItemHandler_Shell.c:
-	extab       start:0x80006120 end:0x80006128
-	extabindex  start:0x8001FD48 end:0x8001FD54
-	.text       start:0x8003E8BC end:0x8003EB20
-
-game/KartItem_TickEffectStage_b.c:
-	extab       start:0x80006128 end:0x80006130
-	extabindex  start:0x8001FD54 end:0x8001FD60
-	.text       start:0x8003EB20 end:0x8003ED8C
-
-game/KartItem_TickStunStateMachine.c:
-	extab       start:0x80006130 end:0x80006138
-	extabindex  start:0x8001FD60 end:0x8001FD6C
-	.text       start:0x8003ED8C end:0x8003EF20
-
-game/KartItem_TickTrailingFx.c:
-	extab       start:0x80006138 end:0x80006140
-	extabindex  start:0x8001FD6C end:0x8001FD78
-	.text       start:0x8003EF20 end:0x8003F13C
-
-game/RenderObj_CleanupItem.c:
-	extab       start:0x80006140 end:0x80006148
-	extabindex  start:0x8001FD78 end:0x8001FD84
-	.text       start:0x8003F13C end:0x8003F2D8
-
-game/KartItem_BroadcastParamToCarAndISE.c:
-	extab       start:0x80006148 end:0x80006150
-	extabindex  start:0x8001FD84 end:0x8001FD90
-	.text       start:0x8003F2D8 end:0x8003F364
-
-game/KartItem_Fields.c:
-	.text       start:0x8003F364 end:0x8003F418
-
-game/KartItem_RankSlot.c:
-	extab       start:0x80006150 end:0x80006160
-	extabindex  start:0x8001FD90 end:0x8001FDA8
-	.text       start:0x8003F418 end:0x8003F518
-
-game/KartMovement.c:
-	.text       start:0x8003F518 end:0x8003F528
-
-game/KartMovement_GetVelocityMagnitude.c:
-	extab       start:0x80006160 end:0x80006168
-	extabindex  start:0x8001FDA8 end:0x8001FDB4
-	.text       start:0x8003F528 end:0x8003F54C
-
-game/KartItem_IsAtStartSlot.c:
-	extab       start:0x80006168 end:0x80006170
-	extabindex  start:0x8001FDB4 end:0x8001FDC0
-	.text       start:0x8003F54C end:0x8003F5C4
-
-game/KartItem_TriggerStateAction.c:
-	extab       start:0x80006170 end:0x80006178
-	extabindex  start:0x8001FDC0 end:0x8001FDCC
-	.text       start:0x8003F5C4 end:0x8003F5E8
-
-game/KartMovement_CanReceiveItem.c:
-	.text       start:0x8003F5E8 end:0x8003F668
-
-game/KartItem_CancelAndQueueDefault.c:
-	extab       start:0x80006178 end:0x80006180
-	extabindex  start:0x8001FDCC end:0x8001FDD8
-	.text       start:0x8003F668 end:0x8003F77C
+game/KartItem.c:
+	extab       start:0x800060F0 end:0x80006180
+	extabindex  start:0x8001FD00 end:0x8001FDD8
+	.text       start:0x8003DCD4 end:0x8003F77C
 
 game/KartDriver_InitFull.c:
 	extab       start:0x80006180 end:0x80006668
