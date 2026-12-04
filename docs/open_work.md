@@ -331,6 +331,14 @@ refuses a split there anyway.
   18eaab40a); clMnYesNoWindow, FaceEffect and BBox are false positives
   (docs/thread_tips.md).
 
+Lane 1's own fakematch marks (2026-12-04):
+- clFlowEntry_Poll: removed (76edf61e1). The unit is now built with
+  `-inline deferred,noauto` instead of an `auto_inline off` pragma around Poll.
+- clMnYesNoWindow_Create: kept. With `-inline deferred,noauto` the unit stops
+  inlining its implicit and template destructors (clMnSelYes/clMnSelNo dtors,
+  the VHolder and counter dtors come out of line), so `deferred,auto` and the
+  pragma around Create stay.
+
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
 ItemAliasSpriteDraw and DrawEffectItemFx all have their tried forms written
