@@ -1106,7 +1106,7 @@ game/autodata/sdata_806CEEF0.c:
 game/autodata/data_803F9F2C.c:
 	.data       start:0x803F9F2C end:0x803FBF28
 
-game/dtor_8006178C.c:
+game/PlayCamera_ShakeSpinDtors.c:
 	extab       start:0x80007E74 end:0x80007E84
 	extabindex  start:0x80020DEC end:0x80020E04
 	.text       start:0x8006178C end:0x80061804
