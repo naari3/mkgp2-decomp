@@ -14,11 +14,11 @@ extern const float lbl_806D28E4;
 void TornadoEffect_SubmitRender(TornadoEffect *self) {
     Vec pos;
 
-    if (FinalLapCoinJump_CheckActiveForObject(TE_PTR(self, 0xC)) == 0 &&
+    if (FinalLapCoinJump_CheckActiveForObject(self->driver) == 0 &&
         self->renderFrames > 0) {
-        Object_GetJObjPositionVec(TE_PTR(self, 0xA8), &pos);
+        Object_GetJObjPositionVec(self->model, &pos);
         clDrawMan_AddSorted(g_drawManager == 0 ? 0 : g_drawManager,
-                            (void (*)())TornadoEffect_RenderCallback, TE_PTR(self, 0xA8),
+                            (void (*)())TornadoEffect_RenderCallback, self->model,
                             pos.x, pos.y, pos.z, lbl_806D28E4);
     }
 }

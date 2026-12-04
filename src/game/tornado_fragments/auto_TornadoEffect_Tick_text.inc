@@ -63,14 +63,14 @@ void TornadoEffect_Tick(TornadoEffect *e)
     float l;
     float r;
 
-    st = ((KartDriver *)TE_PTR(e, 0xC))->itemBus;
+    st = e->driver->itemBus;
     if (e->shadowAreaFrames > 0) {
         e->shadowAreaFrames--;
     }
     if (TE_StateHasFlag(st, 0x0800000000000000ULL) == 1) {
-        KartItem_BroadcastParamToCarAndISE(TE_PTR(e, 0xC), st->field4C);
+        KartItem_BroadcastParamToCarAndISE(e->driver, st->field4C);
     } else {
-        KartItem_BroadcastParamToCarAndISE(TE_PTR(e, 0xC), -1);
+        KartItem_BroadcastParamToCarAndISE(e->driver, -1);
     }
     if (e->itemCooldown > 0) {
         e->itemCooldown--;
@@ -83,8 +83,8 @@ void TornadoEffect_Tick(TornadoEffect *e)
     }
     if (e->renderFrames > 0) {
         e->renderFrames--;
-        Object_SetJObjRotationY(TE_PTR(e, 0xA8), Object_GetJObjRotationY(TE_PTR(e, 0xA8)) - lbl_806D28DC);
-        Object_SetColorAlphaOnly(TE_PTR(e, 0xA8), Saturate_Double(lbl_806D28E8 * ((float)e->renderFrames / lbl_806D28EC), lbl_806D28C8,
+        Object_SetJObjRotationY(e->model, Object_GetJObjRotationY(e->model) - lbl_806D28DC);
+        Object_SetColorAlphaOnly(e->model, Saturate_Double(lbl_806D28E8 * ((float)e->renderFrames / lbl_806D28EC), lbl_806D28C8,
                                                  e->tireEffectsEnabled == 1 ? lbl_806D28D4 : lbl_806D28D8), 0);
     }
 
@@ -140,7 +140,7 @@ void TornadoEffect_Tick(TornadoEffect *e)
         e->scaleChange = 0;
         e->wheelScaleChange = 0;
     }
-    KartDriver_SetUniformScale_4Wheels(TE_PTR(e, 0xC), e->wheelScale);
+    KartDriver_SetUniformScale_4Wheels(e->driver, e->wheelScale);
 
     {
         float inc;
@@ -175,39 +175,39 @@ void TornadoEffect_Tick(TornadoEffect *e)
         l = lbl_806D28C8;
         r = l;
     }
-    DrawEffect_SetFloat108Avg(TE_PTR(e, 0x10), l, r);
+    DrawEffect_SetFloat108Avg(e->effect, l, r);
 
     if (e->warpTransit == 1) {
-        DrawEffect_SetByte10C(TE_PTR(e, 0x10), 1);
+        DrawEffect_SetByte10C(e->effect, 1);
         if (e->warpFrames > 0) {
             e->warpFrames--;
             if (e->warpFrames == 0) {
-                DrawEffect_SetByte10C(TE_PTR(e, 0x10), 0);
+                DrawEffect_SetByte10C(e->effect, 0);
                 e->warpTransit = 0;
             }
         }
     } else {
-        DrawEffect_SetByte10C(TE_PTR(e, 0x10), 0);
+        DrawEffect_SetByte10C(e->effect, 0);
         e->warpFrames = 0;
     }
 
     if (e->suppressTireEffect == 1) {
-        DrawEffect_SetBytePairD4D5(TE_PTR(e, 0x10), 0, 0);
+        DrawEffect_SetBytePairD4D5(e->effect, 0, 0);
     } else {
         if (e->tireEffectsEnabled == 1) {
-            DrawEffect_SetBytePairD4D5(TE_PTR(e, 0x10), e->leftTerrainType, e->rightTerrainType);
+            DrawEffect_SetBytePairD4D5(e->effect, e->leftTerrainType, e->rightTerrainType);
         } else {
-            DrawEffect_SetBytePairD4D5(TE_PTR(e, 0x10), 0, 0);
+            DrawEffect_SetBytePairD4D5(e->effect, 0, 0);
         }
         if (e->pendingTireStrength > lbl_806D28C8 && e->tireEffectsEnabled == 1) {
-            DrawEffect_SetFloat110(TE_PTR(e, 0x10), e->pendingTireStrength);
+            DrawEffect_SetFloat110(e->effect, e->pendingTireStrength);
         }
         e->pendingTireStrength = lbl_806D28C8;
     }
 
     {
         float add = lbl_806D28C8;
-        st = ((KartDriver *)TE_PTR(e, 0xC))->itemBus;
+        st = e->driver->itemBus;
         if (TE_StateHasFlagLo(st, 0x20) == 1) {
             if (st->actionMode == 1) {
                 add = lbl_806D2908;
@@ -219,9 +219,9 @@ void TornadoEffect_Tick(TornadoEffect *e)
         st->timer48 = lbl_806D2918 * e->lean;
     }
     if (e->drawSpecialEffect == 1) {
-        DrawEffect_SetByte104(TE_PTR(e, 0x10), 1);
+        DrawEffect_SetByte104(e->effect, 1);
     } else {
-        DrawEffect_SetByte104(TE_PTR(e, 0x10), 0);
+        DrawEffect_SetByte104(e->effect, 0);
     }
 
     if (e->scaleMode == 0) {

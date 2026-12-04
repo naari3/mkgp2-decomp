@@ -2,16 +2,24 @@
  * (SH_LIST_PART 0..3) so that each lands in its generation slot; under -sym on
  * they share this file's .text section after the main file's. */
 #if SH_LIST_PART == 0
-extern "C" ProfTimer *dtor_80122068(ProfTimer *t, short flag) {
-    if (t != 0) {
-        g_spriteProfileTimes[t->slot] += (float)(((OSGetTick() - t->start) * 8) /
-            ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D6D9C;
-        if (flag > 0) {
-            MemoryManager_TimedFree(t);
-        }
+/* The profile accumulator. Its destructor is not inlined into the exception
+ * tables, so the weak out-of-line copy (0x80122068) is generated after the
+ * first function that uses the class and lands in this file's section. */
+class AccumTimer {
+public:
+    inline AccumTimer(int slot) {
+        m_slot = slot;
+        m_startTick = OSGetTick();
     }
-    return t;
-}
+    inline ~AccumTimer() {
+        g_spriteProfileTimes[m_slot] += (float)(((OSGetTick() - m_startTick) * 8) /
+            ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D6D9C;
+    }
+
+private:
+    volatile int m_slot;
+    unsigned int m_startTick;
+};
 
 #elif SH_LIST_PART == 1
 

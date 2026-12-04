@@ -95,11 +95,11 @@ void TornadoEffect_ApplyItemVisual_Secondary(TornadoEffect *e, int item, int fla
             }
             break;
         case 0x4F:
-            Object_SetJObjPositionXYZ(TE_PTR(e, 0xA8), e->modelMatrix[12], e->modelMatrix[13], e->modelMatrix[14]);
+            Object_SetJObjPositionXYZ(e->model, e->modelMatrix[12], e->modelMatrix[13], e->modelMatrix[14]);
             if (e->tireEffectsEnabled == 1) {
-                Object_SetColorAlphaOnly(TE_PTR(e, 0xA8), lbl_806D28D4, 0);
+                Object_SetColorAlphaOnly(e->model, lbl_806D28D4, 0);
             } else {
-                Object_SetColorAlphaOnly(TE_PTR(e, 0xA8), lbl_806D28D8, 0);
+                Object_SetColorAlphaOnly(e->model, lbl_806D28D8, 0);
             }
             e->renderFrames = 0x3C;
             break;

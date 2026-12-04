@@ -306,21 +306,30 @@ rename sections). What it showed:
   the recursive call (one: 0x2F0, two: 0x270, target 0x25C) did not get
   there. Left as three units.
 - 0x8011D890 Resource_LoadTexUV + ResourceSlot + SpriteHandlePool +
-  SpriteHandle: the "mixed versions" are not a blocker. Under GC/2.6
-  Resource_LoadTexUV and SpriteHandlePool build the same (SpriteHandlePool
-  adds only weak copies), and ResourceSlot does once its two TEX helpers are
-  `static inline` (GC/1.3.2 auto-inlined them as plain `static`). The joined
-  file (/mnt/project-files/decomp/attempts/SpriteHandle_Resource_merge_attempt.c:
-  one ResourceSlot view for ResEntry, SpriteHandlePool's own pool-entry view
-  under a macro, GXVert inlines spelled out) compiles, but PreloadResource
-  then inlines ResourceSlot_Load (now defined in the unit) at its first
-  level, while the target calls it out of line at all four. Left as four
-  units. Second try (12-04): `#pragma auto_inline off` around
-  ResourceSlot_Load alone (a fakematch) makes every function the right size,
-  but the link then differs in extab at 0x8000BBAC (SpriteHandle_CreateEx's
-  entry): under -sym on the joined unit emits CreateEx's extab in a section
-  of its own and the weak ~ScopedTimer / ~AccumTimer copies add entries, so
-  the entry order is not the target's. The attempt file has the pragma.
+  SpriteHandle: merged 2026-12-04 into game/SpriteHandle.cpp (GC/2.6). One
+  marked fakematch is left (`auto_inline off` around ResourceSlot_Load) and
+  the float pool is not owned yet; docs/thread_tips.md, "Sprite handle TU".
+
+Units that span a float pool boundary (`float_pool_bounds.py --check`, lane 1
+below 0x80180000, 2026-12-04). Most of the 44 hits are false positives: the
+check counts a read of any earlier pool entry. /mnt/project-files/decomp/tools/realspan.py
+restarts the scan at each unit's start and keeps only repeats inside the unit
+(6 hits). Before splitting, check the extab order: an entry of a late function
+sitting among early ones (a "reversed extab group") proves one TU, and dtk
+refuses a split there anyway.
+- ResourceTable_GetFlagsByte.c: real. NokoNokoChallenge_HandleBrakeInput reads
+  .sdata2 0x806D6E40, after MiniGame.c's named step-table end markers, so it,
+  NokoNokoChallenge.c and NokoNokoChallenge_TransitionToResult.c joined
+  MiniGame.c (3e541db30; the C pieces under `#pragma cplusplus off`).
+- clCpop.cpp: one TU. clCpopSuccess::Finish's extab entry (0x8001A56C) lies
+  between ~TextRow's and clCpop's, so TextRow is generated inside clCpop.cpp;
+  the 1.0f at 0x806DAED0 and again at 0x806DAED8 is not a TU boundary.
+- clCSSceneAttract.cpp: one TU. The extab entries for clTaskInterface's dtor
+  and CardBrowseList_ctor (the last functions) sit at 0x8000E8D4..0x8000E8EC,
+  among the first functions' entries.
+- Lane 2 did the rest: clMnLabel (FlowFaderF_ctor moved to clMnBackTask,
+  18eaab40a); clMnYesNoWindow, FaceEffect and BBox are false positives
+  (docs/thread_tips.md).
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
@@ -1235,15 +1244,10 @@ Tried without result this round:
     src/game/SpriteHandle_lists.inc (included at four generation slots;
     one file, one section) and the __sinit in SpriteHandle_sinit.inc;
     .text order comes out by itself, ReleaseResource/PreloadResource lost
-    their manual extab. The extab_order entry stays for one reason:
-    dtor_80122068 is ~AccumTimer (rank 0, strong, out of line), yet
-    CreateEx inlines it. With an inline dtor and exceptions on CreateEx
-    matches natively, but the extab action then names the weak
-    __dt__10AccumTimerFv and SpriteHandlePool.c's weak copy (linked first;
-    -sym on there does not change that) wins. With a non-inline dtor every
-    GC compiler (2.5..3.0a5) calls it instead of inlining under exceptions
-    on (inlined with exceptions off). So CreateEx keeps exceptions off and
-    its manual extab, which goes first in the object.
+    their manual extab. DONE 12-04: after the merge with
+    SpriteHandlePool.c (one AccumTimer class, defined in the .inc and
+    included before its first user) CreateEx builds with exceptions on, the
+    manual extab and the extab_order entry are gone.
   - CardTaskManager_RenderOverlay: DONE (12-02, lane 2). The data split
     data_803FE480.c is folded back, the extab_order entry and the
     PrintClassNames fakematch are gone. Layout that gives it: one header per
@@ -1903,6 +1907,11 @@ piece of the port's C++ ABI bridge) and from typed members.
   in the header instead. clMnSystem01Battle + Single: Single needs
   Battle's -inline deferred,noauto; with its functions in reverse order the
   text lines up but its .data (vtables, RTTI) comes out in another order.
+  They are two units: Battle's .data is RTTI, vtable, then its three
+  switch tables (deferred: vtables before any function body), Single's is
+  its three switch tables, then RTTI and vtable (vtable at the end of the
+  TU). One TU gives both vtables before all six tables (deferred) or after
+  them (not deferred), never the target's interleaving.
   clCSSceneEnding_Update + resultscene: Ending_Update builds byte-identical
   with resultscene's flags (GC/2.6), but FlowScene.h (Ending's headers) and
   resultscene_shared.h declare the TexMgr_* functions with different

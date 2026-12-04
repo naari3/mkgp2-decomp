@@ -20,6 +20,6 @@
 /* 0x800577C8 size:0x34 */
 void TornadoEffect_SetFlagC0(TornadoEffect *e) {
     e->suppressTireEffect = 1;
-    DrawEffect_SetBytePairD4D5(TE_PTR(e, 0x10), 0, 0);
+    DrawEffect_SetBytePairD4D5(e->effect, 0, 0);
 }
 
