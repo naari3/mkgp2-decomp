@@ -1858,9 +1858,8 @@ piece of the port's C++ ABI bridge) and from typed members.
   same way and are needed. extab_order: lane 1's retest of the same day
   stands (all 17 needed); nothing new was tried.
   Float pool groups lane 2 tried and left split (12-03/04), with the reason:
-  NokoNoko + NokoNoko_Init: the C++ NokoEntity view conflicts with the C
-  part's NokoNoko / clNormal3D / Vec tags (a tag first defined in a C region
-  can not be defined again in C++). HomingTarget_Update + HomingMarker: with
+  (NokoNoko + NokoNoko_Init was merged on the second try, with the C++
+  headers read first.) HomingTarget_Update + HomingMarker: with
   the rodata definitions visible, HomingTargetRef_Update takes one more
   pooled base register (stwu -64 instead of -48). KartChoiceRequest +
   ChildDraw + ChildDtor: -inline deferred emits functions in reverse source
