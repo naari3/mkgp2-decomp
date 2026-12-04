@@ -1,0 +1,43 @@
+#ifndef GAME_CARDCREDITFLOW_PRIVATE_H
+#define GAME_CARDCREDITFLOW_PRIVATE_H
+/* game/CardCreditFlow.cpp: clMnCardRenew (types/clMnCardRenew.h) and the
+ * card-renew flow it drives. */
+#include "game/types/clButtonLamp.h"
+#include "game/types/clMnCardClasses.h"
+#include "game/types/PlayerData.h"
+#pragma auto_inline off
+#include "game/types/ChoicePanel.h"
+#include "game/types/FlowPanel.h"
+#include "game/types/CoinCounter.h"
+#include "game/types/SpritePairOwner.h"
+#include "game/types/clTimerDisp.h"
+#include "game/types/clMnCardRenew.h"
+extern "C" {
+extern PlayerData g_playerData;
+extern unsigned char g_cardRenewSaving;
+extern int g_cardRenewWriteStep; extern const int lbl_806D1A98;
+extern clTimerDisp *g_flowCardFader;
+extern char CardCreditFlow_rodata_803EEF00[];
+extern const float lbl_806DBE34,lbl_806DBE38,lbl_806DBE3C,lbl_806DBE48,lbl_806DBE4C,lbl_806DBE50,lbl_806DBE54,lbl_806DBE58;
+void ChoicePanel_Draw(ChoicePanel*); void FlowPanel_Draw(FlowPanel*); void CoinCounter_Update(CoinCounter*); void SpritePairOwner_Draw(SpritePairOwner*);
+void FlowPanel_Update(FlowPanel*,int); void FlowPanel_Close(FlowPanel*); void clFlowKart_SetupTextLayout(FlowPanel*,int);
+void ChoicePanel_Close(ChoicePanel*); void ChoicePanel_Choose(ChoicePanel*,int,int); void ChoicePanel_Update(ChoicePanel*,int,bool);
+void UiSE_Decide2(); void clMnSetting_Destroy(); void UiSE_SelectChange(); void UiSE_CountdownTick(int);
+void PlayerData_ResetForFlow(); void PlayerData_Reset(PlayerData *,int);
+int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
+void CreditHud_SetActiveSlot(int); void CoinCounter_Draw(CoinCounter*); void CoinCounter_Show(CoinCounter*);
+void CoinCounter_dtor(CoinCounter*,int); void FlowPanel_Destroy(FlowPanel*,int); void ChoicePanel_dtor(ChoicePanel*,int); void SpritePairOwner_dtor(SpritePairOwner*,int);
+void MemoryManager_TimedFree(void*);
+void SpritePairOwner_FadeOut(SpritePairOwner*); void SpritePairOwner_FadeIn(SpritePairOwner*); void SpritePairOwner_Tick(SpritePairOwner*);
+void SpritePairOwner_SetFrontPos(SpritePairOwner*,float,float); void SpritePairOwner_SetFrontHandlePos(SpritePairOwner*,float,float); void SpritePairOwner_SetBackPos(SpritePairOwner*,float,float); void SpritePairOwner_SetBackHandlePos(SpritePairOwner*,float,float); void SpritePairOwner_Reset(SpritePairOwner*);
+void clTimerDisp_SetTime(clTimerDisp*,float);
+unsigned char Sci2Card_GetReceiptTestFlag(); void card_save_trigger(int); unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSave(int); int card_rw_get_substate(); int CardRW_GetSubState();
+void card_eject_init(); unsigned char card_eject_state_machine(); int CardErr_CheckEject(int);
+void *ItemDisplay_GetOrCreate(); void ItemDisplay_Start(void*,int); void DebugPrintf(const char*,...);
+}
+static inline bool CreditUnavailable(clMnCardRenew *s) {
+ if(CreditMgr_GetPlayState(0)==3) return 1;
+ if(CreditMgr_GetCreditCount(s->slot)==0) return 1;
+ return 0;
+}
+#endif
