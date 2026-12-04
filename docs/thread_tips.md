@@ -1467,6 +1467,25 @@ DbgScene_InitAnimSlotArray.cpp + DbgScene_CopyMatrix3x4Transpose.c (the first
 is DbgMenu.cpp's static initializer, the end of that file, so the boundary is
 real); nokonoko/BBox_HideAll.c + bbox/BBox.c (inline flags differ).
 
+Lane 1 batch (2026-12-04, .text 0x800A0000..0x80140000): ItemAlias.c (+
+ItemObject_NullTick, ItemAliasTable_LookupSlotIndex,
+ItemTable_PopulateAliasedSlots), ItemTracker.c (+ ItemObject_GetByteAt0xEC,
+WriteVectors, SetByte18c), HandOverItem.c (HandToHandTick + Tick),
+ItemObject_Tick.c (+ AwaitInitThenFree), BombItem.c (+
+DropAndSpawnExplosionTick), Terrain_FlagsToTypeId.c (+ FlagsToDebugString),
+and the Item_Tick_* units into the item file in front of them:
+Item_RarryX (+ BikuuriBallBurst), Item_BossGaraga (+ Killer2Shot, Hou2),
+Item_BikuuriBall (+ Bero), Item_PumpShot (+ Pump), Item_GunyaGummi (+
+EiyoDrink), Item_BikuriHako (+ Magnet, BananaTrain), Item_Kamen (+
+MameDrink). What had to be fixed was always the same: a second copy of the
+inline ItemObject_TickTimer, prototypes that disagree (float * against Vec
+*, float[16] against Mtx44), and the PC-only `_ByValue` wrappers of
+Mtx44_TransformVec3 / SpriteSlot_SetTransform: a by-value call written as
+explicit copies passed by address gives the same code when the copies are
+declared in the order of their stack slots. Item_Tick_Triple.c is not
+joined to Item_BikuuriBall.c: its .data does not follow on (autodata gap at
+0x80421D64).
+
 "Different mw_version" between adjacent units is a hint, not a wall
 (2026-12-04): try the whole group with the other compiler before giving up.
 - PlayStats.c: PlayStats.c and PlayStats_Clear.c were built with GC/1.3.2,
