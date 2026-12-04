@@ -450,9 +450,7 @@
     "extabindex_Mtx34_Orthonormalize": "@eti_80020E64",
     "__ct__12clPlayCameraFPviPvPvUcUcUcf": "PlayCamera_Init",
     "__dt__6PCVec3Fv": "dtor_80036E40",
-    "__dt__8PCMtxBufFv": "PCMtxBuf_Dtor",
-    "__dt__6PCSpinFv": "dtor_800617C8",
-    "__dt__7PCShakeFv": "dtor_8006178C"
+    "__dt__8PCMtxBufFv": "PCMtxBuf_Dtor"
   },
   "src/game/CreditMgr.c": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
