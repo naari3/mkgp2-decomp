@@ -78,6 +78,9 @@ def main():
         for f in i['flags']:
             if f in SWITCH: st[SWITCH[f][0]] = SWITCH[f][1]
             else: other.append(f)
+        # a unit with an extab range and no exceptions flag got its entries some
+        # other way (hand-written tables); in the joined file the compiler makes them
+        if 'extab' in i['secs']: st['exceptions'] = 'on'
         i['st'] = st; i['other'] = sorted(other)
     if any(i['other'] != first['other'] for i in info):
         die('flags differ beyond the pragma switches: ' + '; '.join('%s %s' % (i['unit'], i['other']) for i in info))
