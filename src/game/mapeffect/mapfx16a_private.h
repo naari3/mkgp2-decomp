@@ -27,7 +27,6 @@ struct Cave16A : MapPart16A {
     virtual ~Cave16A();
 };
 extern "C" {
-extern const float lbl_806D8A70;
 extern int g_longRoundFlag;
 void *AllocArray(unsigned long);
 DObj16A *HSD_JObjGetDObj(HSD_JObj *);

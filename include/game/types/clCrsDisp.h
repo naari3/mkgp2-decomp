@@ -26,14 +26,6 @@ struct PathManager;
 extern "C" {
 extern const float lbl_803C4BF8[3][2];
 extern const MapInfo lbl_803C4C10[][3];
-extern const float lbl_806DAF40;
-extern const float lbl_806DAF44;
-extern const float lbl_806DAF48;
-extern const float lbl_806DAF4C;
-extern const float lbl_806DAF50;
-extern const float lbl_806DAF54;
-extern const float lbl_806DAF58;
-extern const float lbl_806DAF5C;
 extern int g_countdownPhase;
 extern int g_gameMode;
 extern int g_cupId;
@@ -96,11 +88,10 @@ struct clCrsDisp : clCDispInterface {
         }
         x = lbl_803C4BF8[m][0];
         y = lbl_803C4BF8[m][1];
-        scale = lbl_806DAF44;
+        scale = 0.0f;
         float w, h;
         SpriteHandle_GetResourceSize(resId, &w, &h);
     }
 };
-
 
 #endif

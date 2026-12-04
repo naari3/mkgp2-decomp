@@ -8,8 +8,6 @@
 #include "game/types/clKPBubble.h"
 #include "game/types/clLavaSplash.h"
 extern "C" {
-extern char lbl_806D8B34[7], lbl_806D8B3C[5];
-extern const float lbl_806D8B30, lbl_806D8B0C;
 void DebugPrintf(const char *, ...);
 void *AllocArray(int);
 void Object_SetJObjScaleXYZ(void *,float,float,float);
@@ -45,7 +43,6 @@ void Object_SetJObjRotationY(void *, float);
 void Object_SetJObjRotationZ(void *, float);
 void Object_RenderJObjTree(void *, int);
 
-
 void PSMTXScale(Mtx, float, float, float);
 
 }
@@ -63,8 +60,8 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
     modelB = new clNormal3D("bubble_fire.dat", 0);
     archive = new clNormal3D("bubble_fire_drop.dat", 0);
     if (!modelA || !modelB || !archive) return;
-    Object_SetJObjScaleXYZ(modelA,lbl_806D8B30,lbl_806D8B30,lbl_806D8B30);
-    Object_SetJObjScaleXYZ(modelB,lbl_806D8B30,lbl_806D8B30,lbl_806D8B30);
+    Object_SetJObjScaleXYZ(modelA,3.0f,3.0f,3.0f);
+    Object_SetJObjScaleXYZ(modelB,3.0f,3.0f,3.0f);
     HSD_JObjSetFlags(Archive_GetRootJObj(archive),0x200);
     nodes = HSD_JObjGetDObj(Archive_GetRootJObj(modelB));
     for (d = nodes; d; d = d->next) HSD_DObjSetFlags(d,1);
@@ -80,28 +77,28 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
         k = 0;
         for (; p; p = p->next, ++k) {
             if (k > 3) break;
-            if (!p) __assert(lbl_806D8B34,0x3f1,lbl_806D8B3C);
+            if (!p) __assert("jobj.h",0x3f1,"jobj");
             slots[i].points[k].x = p->translate.x;
-            if (!p) __assert(lbl_806D8B34,0x3fd,lbl_806D8B3C);
+            if (!p) __assert("jobj.h",0x3fd,"jobj");
             slots[i].points[k].y = p->translate.y;
-            if (!p) __assert(lbl_806D8B34,0x409,lbl_806D8B3C);
+            if (!p) __assert("jobj.h",0x409,"jobj");
             slots[i].points[k].z = p->translate.z;
         }
-        slots[i].pos.x = lbl_806D8B0C;
-        slots[i].pos.y = lbl_806D8B0C;
-        slots[i].pos.z = lbl_806D8B0C;
-        slots[i].rx = lbl_806D8B0C;
-        slots[i].ry = lbl_806D8B0C;
-        slots[i].unknown = lbl_806D8B0C;
-        slots[i].t = lbl_806D8B0C;
+        slots[i].pos.x = 0.0f;
+        slots[i].pos.y = 0.0f;
+        slots[i].pos.z = 0.0f;
+        slots[i].rx = 0.0f;
+        slots[i].ry = 0.0f;
+        slots[i].unknown = 0.0f;
+        slots[i].t = 0.0f;
         slots[i].delay = (i % 3) * 60;
         slots[i].cooldown = 0;
         slots[i].randIdx = 0;
         for (k = 0; k < 10; ++k) {
-            slots[i].shadows[k].pos.x = lbl_806D8B0C;
-            slots[i].shadows[k].pos.y = lbl_806D8B0C;
-            slots[i].shadows[k].pos.z = lbl_806D8B0C;
-            slots[i].shadows[k].scale = lbl_806D8B0C;
+            slots[i].shadows[k].pos.x = 0.0f;
+            slots[i].shadows[k].pos.y = 0.0f;
+            slots[i].shadows[k].pos.z = 0.0f;
+            slots[i].shadows[k].scale = 0.0f;
         }
     }
 }
@@ -188,7 +185,6 @@ void clKPBubble::Update() {
         selected = 0;
     }
 }
-
 
 void clKPBubble::Draw() {
     int n;

@@ -10,17 +10,15 @@ extern const char lbl_80356070[21] = "MH_challenge_map.dat";
 extern const char lbl_80356088[35] = "MH_challenge_demo_player_set_joint";
 extern const char *ChallengeDemoObj_data_806CF4E0;
 extern const char *ChallengeDemoObj_data_806CF4E4;
-extern char lbl_806D6FB0[7];
-extern char lbl_806D6FB8[5];
 }
 
 static inline void SetupJointMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {
-        __assert(lbl_806D6FB0, 0x47C, lbl_806D6FB8);
+        __assert("jobj.h", 0x47C, "jobj");
     }
     if (jobj != 0) {
         if (jobj == 0) {
-            __assert(lbl_806D6FB0, 0x25D, lbl_806D6FB8);
+            __assert("jobj.h", 0x25D, "jobj");
         }
         unsigned int flags = jobj->flags;
         unsigned char dirty = 0;

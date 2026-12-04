@@ -2,7 +2,6 @@
  * input and output through two static 0x6000-byte buffers. */
 #include "zlib.h"
 
-extern const char lbl_806D4E88[6];        /* zlib version string */
 extern unsigned char g_zlibInBuf[0x6000];  /* input staging buffer */
 extern unsigned char g_zlibOutBuf[0x6000];  /* output staging buffer */
 
@@ -22,7 +21,7 @@ void *ZlibInflate_BufferToBuffer(const unsigned char *src, void *dst, int srcLen
     strm.opaque = 0;
     strm.next_in = 0;
     strm.avail_in = 0;
-    if (inflateInit_(&strm, lbl_806D4E88, sizeof(z_stream)) != 0) {
+    if (inflateInit_(&strm, "1.2.1", sizeof(z_stream)) != 0) {
         return 0;
     }
     strm.next_out = g_zlibOutBuf;

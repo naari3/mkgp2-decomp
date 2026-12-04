@@ -19,19 +19,17 @@ void SetAnimSpin(DemoDriver *d);
 void TornadoEffect_SetFlagC0(TornadoEffect *t);
 void TornadoEffect_ClearFlagC0AndSetC4(TornadoEffect *t, float f);
 void clNormal3D_SetFlags(clNormal3D *n, unsigned int flags, int b);
-extern char lbl_806D6FE8[7];
-extern char lbl_806D6FF0[5];
 }
 
 #include "game/types/clCGameDemoPC.h"
 
 static inline void SetupJointMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {
-        __assert(lbl_806D6FE8, 0x47C, lbl_806D6FF0);
+        __assert("jobj.h", 0x47C, "jobj");
     }
     if (jobj != 0) {
         if (jobj == 0) {
-            __assert(lbl_806D6FE8, 0x25D, lbl_806D6FF0);
+            __assert("jobj.h", 0x25D, "jobj");
         }
         unsigned int flags = jobj->flags;
         unsigned char dirty = 0;
@@ -103,7 +101,6 @@ clCGameDemoPC::~clCGameDemoPC() {
     clRom_PurgeAll();
 }
 
-
 int clCGameDemoPC::Update() {
     if (first) {
         first = 0;
@@ -174,7 +171,6 @@ int clCGameDemoPC::Update() {
     }
     return -2;
 }
-
 
 void clCGameDemoPC::Draw() {
     if (scene->Ready() == 1) {

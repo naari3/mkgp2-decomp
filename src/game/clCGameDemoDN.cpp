@@ -26,20 +26,15 @@ const char *g_demoDNStadiumModels[9] = {lbl_803C36E0, lbl_803C36F4, lbl_803C370C
 extern const char *g_demoDNDatName;
 extern const char *g_demoDNWaluigiJointName;
 
-
-extern char lbl_806DAD1C[7];
-extern char lbl_806DAD24[5];
 }
-
-
 
 static inline void SetupJointMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {
-        __assert(lbl_806DAD1C, 0x47C, lbl_806DAD24);
+        __assert("jobj.h", 0x47C, "jobj");
     }
     if (jobj != 0) {
         if (jobj == 0) {
-            __assert(lbl_806DAD1C, 0x25D, lbl_806DAD24);
+            __assert("jobj.h", 0x25D, "jobj");
         }
         unsigned int flags = jobj->flags;
         unsigned char dirty = 0;

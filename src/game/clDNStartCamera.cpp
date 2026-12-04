@@ -60,7 +60,7 @@ clDNStartCamera::clDNStartCamera(HSD_JObj *at) {
     flash = new clNormal3D("ef_camflash.dat", 1);
     JObjTree_SetMObjBufferPreset(Archive_GetRootJObj(flash), 1);
     HSD_JObjSetFlags(Archive_GetRootJObj(flash), 0x200);
-    clNormal3D_SetScale(cam, lbl_806DB4F4, 0, lbl_806DB4F8, lbl_806DB4F4, lbl_806DB4F4);
+    clNormal3D_SetScale(cam, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     if (at) {
         Object_SetJObjPositionX(cam, JObjGetTranslationX(at));
         Object_SetJObjPositionY(cam, JObjGetTranslationY(at));
@@ -132,7 +132,7 @@ void clDNStartCamera::Update() {
         for (int i = 0; i < 10; i++) {
             a = JObjGetTranslationX(men[i]) - x;
             a = atan2(a, JObjGetTranslationZ(men[i]) - z);
-            JObjSetRotationY(men[i], lbl_806DB4F0 + a);
+            JObjSetRotationY(men[i], 3.141592f + a);
         }
     }
     for (int i = 0; i < 6; i++) {

@@ -6,7 +6,6 @@
 #include "thp/THPDecHandle.h"
 
 extern const char lbl_802EB4E0[]; /* string pool */
-extern const char lbl_806D26B8[8]; /* "[%02X]\n" */
 extern unsigned char *g_namCam;
 extern volatile int __OSCurrHeap;
 
@@ -40,7 +39,7 @@ int Asset_LoadAndDecompressByType(unsigned char *data, void *desc, void *dst, vo
         return 0;
     }
     if (data[0] != 0xFF) {
-        DebugPrintf(lbl_806D26B8, data[0]);
+        DebugPrintf("[%02X]\n", data[0]);
         return 0;
     }
     if (THPDecGetInfo(data, desc) == 0) {

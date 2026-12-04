@@ -5,7 +5,6 @@
 
 #include "game/types/Bitpack.h"
 
-extern char lbl_806D3278[7]; /* "UPDATE" */
 int strcmp(const char *a, const char *b);
 void *memset(void *dst, int c, unsigned long n);
 
@@ -65,6 +64,6 @@ int bitpack_read_field_by_name(Bitpack *ctx, const char *name, unsigned int *out
     if (!bitpack_read_slot(ctx, i, out, index)) {
         return 0;
     }
-    strcmp(name, lbl_806D3278);
+    strcmp(name, "UPDATE");
     return ctx->options != 1;
 }

@@ -12,10 +12,6 @@
 #include "game/types/VObj.h"
 #include "game/types/clCSKartModel.h"
 
-
-
-
-
 #include "game/types/LapSlot.h"
 
 #include "game/types/LapCtrl.h"
@@ -26,12 +22,6 @@
 
 
 #include "game/types/KartDriver.h"
-
-
-
-
-
-
 
 /* TOP-END */
 
@@ -57,9 +47,6 @@ float LUT_CosineDeg(float a);
 int FaceEffect_GetNameRes(int a, int b, int c);
 extern const float lbl_806D6DE4;
 extern const float lbl_806D6DE8;
-extern const float lbl_806D7CE8;
-extern const float lbl_806D7D4C;
-extern const float lbl_806D7D50;
 extern const float clCSResultChallenge_rodata_80362858[6];
 struct KartDriver *GetKartSlotKartVariant(int slot);
 void clCSPartsGoal_Load(void);
@@ -107,16 +94,8 @@ void clCSResultGP_Load(void);
 
 }
 
-
-
-
-
 #include "game/types/clInputInterface.h"
 
-
 #include "game/types/RankSlot.h"
-
-
-
 
 #endif

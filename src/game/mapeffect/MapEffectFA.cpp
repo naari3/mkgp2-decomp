@@ -19,31 +19,31 @@ MapEffectFA::MapEffectFA() {
     const char *data = EffectFA_Ctor_rodata_8036D960;
     if (g_mapEffectFARefCount == 0) {
         g_mapEffectFASharedModel = new clNormal3D(data + 0x71c, 1);
-        clNormal3D_SetScale(g_mapEffectFASharedModel, lbl_806D8C28, 0, lbl_806D8C30, lbl_806D8C28, lbl_806D8C28);
+        clNormal3D_SetScale(g_mapEffectFASharedModel, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         g_mapEffectFASharedJoint = ResolveJointByName(g_mapEffectFASharedModel, data + 0x72c);
         MObjDefaultClass_Override();
         InitModels();
         MObjDefaultClass_Restore();
     }
     g_mapEffectFARefCount++;
-    position.x = lbl_806D8C28;
-    position.y = lbl_806D8C28;
-    position.z = lbl_806D8C28;
-    radius = lbl_806D8C74;
+    position.x = 0.0f;
+    position.y = 0.0f;
+    position.z = 0.0f;
+    radius = 1.5f;
     active = 0;
     released = 0;
     state = 0;
-    phase = lbl_806D8C28;
-    yaw = lbl_806D8C28;
+    phase = 0.0f;
+    yaw = 0.0f;
     int i;
     MapEffectDef *defs = (MapEffectDef *)(data + 0x6a0);
     for (i = 0; i < 6; i++) {
         parts[i].joint = ResolveJointByName(g_mapEffectFAModels[defs[i].model], defs[i].joint);
         parts[i].frame = -1;
-        parts[i].time = lbl_806D8C28;
-        parts[i].x = lbl_806D8C28;
-        parts[i].scale = lbl_806D8C30;
-        parts[i].y = lbl_806D8C28;
+        parts[i].time = 0.0f;
+        parts[i].x = 0.0f;
+        parts[i].scale = 1.0f;
+        parts[i].y = 0.0f;
     }
     soundPlayed = 0;
 }
@@ -73,7 +73,6 @@ MapEffectFA::~MapEffectFA() {
     }
 }
 
-
 struct EffectKey {
     int type;
     float duration, x, scale, y;
@@ -81,10 +80,6 @@ struct EffectKey {
 extern "C" {
 extern MapEffectDef EffectFA_Update_rodata_8036E000[6];
 extern Vec3f EffectFA_Update_rodata_8036E048;
-extern const float lbl_806D8C34, lbl_806D8C38, lbl_806D8C3C, lbl_806D8C40;
-extern const float lbl_806D8C44, lbl_806D8C48, lbl_806D8C4C, lbl_806D8C50;
-extern const float lbl_806D8C54, lbl_806D8C58, lbl_806D8C5C, lbl_806D8C60;
-extern const float lbl_806D8C64, lbl_806D8C68, lbl_806D8C6C, lbl_806D8C70;
 float LUT_Sin12Bit(float);
 void *GetCourseScene3D();
 void CObj_GetEyePosition(void *, Vec3f *);
@@ -96,18 +91,18 @@ void MapEffectFA_Update(MapEffectFA *self) {
     case 0:
         if (!self->active) return;
         self->state = 1;
-        self->phase = lbl_806D8C28;
-        self->timer = lbl_806D8C28;
-        self->alpha = lbl_806D8C28;
+        self->phase = 0.0f;
+        self->timer = 0.0f;
+        self->alpha = 0.0f;
         break;
     case 1:
-        self->timer += lbl_806D8C30;
-        self->alpha = LUT_Sin12Bit(lbl_806D8C34 * self->timer);
-        self->phase = lbl_806D8C38 * self->alpha;
-        if (self->timer >= lbl_806D8C3C) {
+        self->timer += 1.0f;
+        self->alpha = LUT_Sin12Bit(3.0f * self->timer);
+        self->phase = 80.0f * self->alpha;
+        if (self->timer >= 30.0f) {
             self->state = 3;
-            self->phase = lbl_806D8C40;
-            self->alpha = lbl_806D8C30;
+            self->phase = 161.0f;
+            self->alpha = 1.0f;
             self->parts[0].frame = 0;
             self->parts[1].frame = 0;
             self->parts[2].frame = 0;
@@ -117,27 +112,27 @@ void MapEffectFA_Update(MapEffectFA *self) {
         }
         break;
     case 2:
-        self->phase += lbl_806D8C30;
-        if (self->phase > lbl_806D8C44) self->phase = lbl_806D8C48;
+        self->phase += 1.0f;
+        if (self->phase > 160.0f) self->phase = 81.0f;
         break;
     case 3:
-        self->phase += lbl_806D8C30;
-        if (self->phase <= lbl_806D8C4C) {
-            if (self->active && self->phase >= lbl_806D8C50) {
+        self->phase += 1.0f;
+        if (self->phase <= 240.0f) {
+            if (self->active && self->phase >= 210.0f) {
                 self->released = 1;
                 self->active = 0;
             }
         } else {
             self->state = 4;
-            self->phase = lbl_806D8C54;
+            self->phase = 241.0f;
         }
         break;
     case 4:
-        self->phase += lbl_806D8C30;
-        self->alpha = lbl_806D8C30 - LUT_Sin12Bit(lbl_806D8C58 * (self->phase - lbl_806D8C54));
-        if (self->phase > lbl_806D8C5C) {
+        self->phase += 1.0f;
+        self->alpha = 1.0f - LUT_Sin12Bit(1.8367347f * (self->phase - 241.0f));
+        if (self->phase > 290.0f) {
             self->state = 0;
-            self->alpha = lbl_806D8C28;
+            self->alpha = 0.0f;
         }
         break;
     }
@@ -149,8 +144,8 @@ void MapEffectFA_Update(MapEffectFA *self) {
         Vec3_Subtract(&camera, &self->position, &delta);
         self->yaw = atan2(delta.x, delta.z);
     }
-    if (self->state == 3 && self->phase > lbl_806D8C3C && !self->soundPlayed) {
-        if (delta.x * delta.x + delta.z * delta.z <= lbl_806D8C60) {
+    if (self->state == 3 && self->phase > 30.0f && !self->soundPlayed) {
+        if (delta.x * delta.x + delta.z * delta.z <= 1280000.0f) {
             if (SoundMgr_PlaySE(0x35)) self->soundPlayed = 1;
         }
     }
@@ -161,13 +156,13 @@ void MapEffectFA_Update(MapEffectFA *self) {
                 EffectKey *k = (EffectKey *)EffectFA_Update_rodata_8036E000[i].animation + p->frame;
                 if (k->type == 2) {
                     p->frame = -1;
-                    p->time = lbl_806D8C28;
+                    p->time = 0.0f;
                     break;
                 }
-                p->time += lbl_806D8C30;
+                p->time += 1.0f;
                 if (p->time >= k->duration) {
                     p->frame++;
-                    p->time = lbl_806D8C28;
+                    p->time = 0.0f;
                     continue;
                 }
                 if (k->type == 1) {
@@ -177,28 +172,25 @@ void MapEffectFA_Update(MapEffectFA *self) {
                     p->scale = t * (next->scale - k->scale) + k->scale;
                     p->y = t * (next->y - k->y) + k->y;
                 } else {
-                    p->x = lbl_806D8C28;
+                    p->x = 0.0f;
                 }
                 break;
             }
         }
         if (p->frame < 0) {
             if (i == 0) {
-                p->x = lbl_806D8C68 * LUT_Sin12Bit(lbl_806D8C6C * self->phase) + lbl_806D8C64;
-                p->scale = lbl_806D8C70;
+                p->x = 0.1f * LUT_Sin12Bit(45.0f * self->phase) + 0.9f;
+                p->scale = 0.5f;
             } else {
-                p->x = lbl_806D8C28;
+                p->x = 0.0f;
             }
         }
     }
 }
 }
 
-
 extern "C" {
-extern char lbl_806D8C18[7], lbl_806D8C20[5];
 extern char EffectFA_Draw_rodata_8036E054[];
-extern const float lbl_806D8C2C;
 void Object_SetJObjPositionVec(clNormal3D *, Vec3f *);
 void Object_SetJObjRotationY(clNormal3D *, float);
 void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
@@ -210,7 +202,7 @@ void HSD_JObjSetupMatrixSub(HSD_JObj *);
 void JObjTree_SetAdjustColorAlpha(HSD_JObj *, int);
 }
 static inline unsigned char MatrixIsDirty(HSD_JObj *j) {
-    if (!j) __assert(lbl_806D8C18, 0x25d, lbl_806D8C20);
+    if (!j) __assert("jobj.h", 0x25d, "jobj");
     unsigned char result = 0;
     if (!(j->flags & 0x800000) && (j->flags & 0x40)) result = 1;
     return result;
@@ -220,7 +212,7 @@ static inline void SetupMatrix(HSD_JObj *j) {
     if (MatrixIsDirty(j)) HSD_JObjSetupMatrixSub(j);
 }
 static inline float (*GetMatrix(HSD_JObj *j))[4] {
-    if (!j) __assert(lbl_806D8C18, 0x47c, lbl_806D8C20);
+    if (!j) __assert("jobj.h", 0x47c, "jobj");
     SetupMatrix(j);
     return j->mtx;
 }
@@ -228,28 +220,28 @@ static inline void Dirty(HSD_JObj *j) {
     if (j && !MatrixIsDirty(j)) HSD_JObjSetMtxDirtySub(j);
 }
 static inline void SetPosition(HSD_JObj *j, const Vec3f *v) {
-    if (!j) __assert(lbl_806D8C18, 0x3a9, lbl_806D8C20);
+    if (!j) __assert("jobj.h", 0x3a9, "jobj");
     j->translate = *v;
     if (!(j->flags & 0x2000000)) Dirty(j);
 }
 static inline void SetScaleX(HSD_JObj *j, float f) {
-    if (!j) __assert(lbl_806D8C18, 0x325, lbl_806D8C20);
+    if (!j) __assert("jobj.h", 0x325, "jobj");
     ((float *)j)[0x2c/4] = f;
     if (!(j->flags & 0x2000000)) Dirty(j);
 }
 static inline void SetScaleY(HSD_JObj *j, float f) {
-    if (!j) __assert(lbl_806D8C18, 0x333, lbl_806D8C20);
+    if (!j) __assert("jobj.h", 0x333, "jobj");
     ((float *)j)[0x30/4] = f;
     if (!(j->flags & 0x2000000)) Dirty(j);
 }
 static inline void SetScaleZ(HSD_JObj *j, float f) {
-    if (!j) __assert(lbl_806D8C18, 0x341, lbl_806D8C20);
+    if (!j) __assert("jobj.h", 0x341, "jobj");
     ((float *)j)[0x34/4] = f;
     if (!(j->flags & 0x2000000)) Dirty(j);
 }
 static inline void SetRotationZ(HSD_JObj *j, float f) {
-    if (!j) __assert(lbl_806D8C18, 0x2cc, lbl_806D8C20);
-    if (j->flags & 0x20000) __assert(lbl_806D8C18, 0x2cd, EffectFA_Draw_rodata_8036E054);
+    if (!j) __assert("jobj.h", 0x2cc, "jobj");
+    if (j->flags & 0x20000) __assert("jobj.h", 0x2cd, EffectFA_Draw_rodata_8036E054);
     j->rotate.z = f;
     if (!(j->flags & 0x2000000)) Dirty(j);
 }
@@ -269,9 +261,9 @@ extern "C" void MapEffectFA_Draw(MapEffectFA *self) {
     position.z = matrix[2][3];
     for (int i = 0; i < 6; i++) {
         MapEffectPart *p = &self->parts[i];
-        if (p->joint && !(p->x <= lbl_806D8C28)) {
+        if (p->joint && !(p->x <= 0.0f)) {
             float alphaFactor = self->alpha;
-            float partAlpha = lbl_806D8C2C * p->x;
+            float partAlpha = 255.0f * p->x;
             int alpha = partAlpha * alphaFactor;
             float scale = self->radius * p->scale;
             SetPosition(p->joint, &position);

@@ -48,7 +48,6 @@ void BBox_EnsureChild(BBox *box, int oct) {
 
 extern int g_bboxEntryCount;
 extern int g_bboxNodeCount;
-extern const float lbl_806D935C;
 extern void MemoryManager_TimedFree(void *p);
 BBox *__dt__4BBoxFv(BBox *n, short flag);
 
@@ -69,7 +68,6 @@ void BBox_FreeEntries(BBox *o) {
 #pragma use_lmw_stmw on
 /* Octree shadow entries: reconstructed from the target and adjacent box methods. */
 extern Vec3 g_bboxOctantDirs[8];
-extern const float lbl_806D9358;
 extern void *Alloc(unsigned int);
 extern void BBox_EnsureChild(BBox *, int);
 static inline ShadowEntry *NewEntry(FlagObject *jobj, FlagObject *dobj, Vec3 *pos, float radius) {
@@ -88,9 +86,9 @@ static inline ShadowEntry *NewEntry(FlagObject *jobj, FlagObject *dobj, Vec3 *po
 }
 static inline int FindOctant(BBox *box, Vec3 *pos, float radius) {
     float cx, hz, hy, hx;
-    hx = lbl_806D9358 * (box->max.x - box->min.x);
-    hy = lbl_806D9358 * (box->max.y - box->min.y);
-    hz = lbl_806D9358 * (box->max.z - box->min.z);
+    hx = 0.25f * (box->max.x - box->min.x);
+    hy = 0.25f * (box->max.y - box->min.y);
+    hz = 0.25f * (box->max.z - box->min.z);
     for (box->cursor = 0; box->cursor < 8; box->cursor++) {
         int oct = box->cursor;
         float cy, cz;
@@ -124,13 +122,13 @@ void BBox_Insert(BBox *box, FlagObject *jobj, FlagObject *dobj, Vec3 *pos, float
 
 /* Octree shadow entries: reconstructed from the target and adjacent box methods. */
 static inline void ClearBounds(BBox *box) {
-    box->min.x = lbl_806D935C;
-    box->min.y = lbl_806D935C;
-    box->min.z = lbl_806D935C;
-    box->max.x = lbl_806D935C;
-    box->max.y = lbl_806D935C;
-    box->max.z = lbl_806D935C;
-    box->radius = lbl_806D935C;
+    box->min.x = 0.0f;
+    box->min.y = 0.0f;
+    box->min.z = 0.0f;
+    box->max.x = 0.0f;
+    box->max.y = 0.0f;
+    box->max.z = 0.0f;
+    box->radius = 0.0f;
 }
 static inline void ClearEntries(BBox *box) {
     ShadowEntry *l = box->head;
@@ -191,7 +189,6 @@ void BBox_Clear(BBox *box) {
 
 #include "game/types/Vec3.h"
 
-extern const float lbl_806D9360;
 extern void BBox_Clear(BBox *box);
 extern void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);
 extern float Vec3_Magnitude(Vec3 *v);
@@ -213,13 +210,13 @@ void BBox_SetBounds(BBox *box, Vec3 *min, Vec3 *max) {
 }
 
 static inline void Base_Dtor(BBox *n) {
-    n->min.x = lbl_806D935C;
-    n->min.y = lbl_806D935C;
-    n->min.z = lbl_806D935C;
-    n->max.x = lbl_806D935C;
-    n->max.y = lbl_806D935C;
-    n->max.z = lbl_806D935C;
-    n->radius = lbl_806D935C;
+    n->min.x = 0.0f;
+    n->min.y = 0.0f;
+    n->min.z = 0.0f;
+    n->max.x = 0.0f;
+    n->max.y = 0.0f;
+    n->max.z = 0.0f;
+    n->radius = 0.0f;
     g_bboxNodeCount--;
 }
 

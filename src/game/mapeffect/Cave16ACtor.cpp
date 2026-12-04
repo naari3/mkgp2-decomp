@@ -119,7 +119,6 @@ extern void SoundMgr_Stop(int);
 extern void Object_DtorWithGXSync(void *, int);
 extern void MemoryManager_TimedFree(void *);
 
-
 }
 
 static inline DObj16A *NextDObj(DObj16A *d) { return d ? d->next : 0; }
@@ -130,7 +129,7 @@ clDKRain::clDKRain() {
     zone = new ZoneVolume((const ZoneSrc *)lbl_8036D364, 6);
     hit = 1;
     archive = 0;
-    alpha = lbl_806D8A70;
+    alpha = 0.0f;
     if (g_longRoundFlag == 1) {
         archive = new clNormal3D("DK_jungle_rain.dat", 1);
         for (DObj16A *d = HSD_JObjGetDObj(Archive_GetRootJObj(archive)); d; d = NextDObj(d)) {

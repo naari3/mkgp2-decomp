@@ -19,15 +19,6 @@ void Object_RenderJObjTree(void *, int);
 void Curve_SinArcPoint(const Vec3 *, const Vec3 *, const Vec3 *, Vec3 *, float);
 double atan2(double, double);
 float LookupSin(float);
-extern const float lbl_806D92F0;
-extern const float lbl_806D92F4;
-extern const float lbl_806D92F8;
-extern const float lbl_806D92FC;
-extern const float lbl_806D9300;
-extern const float lbl_806D9304;
-extern const float lbl_806D9308;
-extern const float lbl_806D930C;
-extern const float lbl_806D9310;
 }
 
 extern const Path g_pukupukuArcs[3] = {
@@ -46,13 +37,13 @@ clMRPukupuku::clMRPukupuku() {
     slots = (PukupukuPlacement *)AllocArray(0x60);
     if (slots == 0) return;
     for (i = 0; i < 3; i++) {
-        slots[i].pos.x = lbl_806D92F4;
-        slots[i].pos.y = lbl_806D92F4;
-        slots[i].pos.z = lbl_806D92F4;
-        slots[i].bob = lbl_806D92F4;
-        slots[i].yaw = lbl_806D92F4;
-        slots[i].roll = lbl_806D92F4;
-        slots[i].t = lbl_806D92F4;
+        slots[i].pos.x = 0.0f;
+        slots[i].pos.y = 0.0f;
+        slots[i].pos.z = 0.0f;
+        slots[i].bob = 0.0f;
+        slots[i].yaw = 0.0f;
+        slots[i].roll = 0.0f;
+        slots[i].t = 0.0f;
         slots[i].timer = 0;
     }
 }
@@ -77,18 +68,18 @@ void clMRPukupuku::Update() {
     for (i = 0; i < 3; i++) {
         s = &slots[i];
         if (s->timer > 0 && --s->timer == 0) {
-            s->t = lbl_806D92F4;
+            s->t = 0.0f;
             Vec3Copy(&s->pos, &g_pukupukuArcs[i].p0);
         }
         if (s->timer == 0) {
-            s->t += lbl_806D92F8;
+            s->t += 0.011111111f;
             ox = s->pos.x;
             oz = s->pos.z;
             Curve_SinArcPoint(&g_pukupukuArcs[i].p0, &g_pukupukuArcs[i].p1, &g_pukupukuArcs[i].p2, &s->pos, s->t);
             s->yaw = atan2(s->pos.x - ox, s->pos.z - oz);
-            s->bob = lbl_806D92FC * LookupSin(lbl_806D9300 * s->t) - lbl_806D9300;
-            s->yaw = lbl_806D9304 * LookupSin(lbl_806D9308 * (lbl_806D930C * s->t)) + s->yaw;
-            if (s->t > lbl_806D9310) s->timer = 0x3c;
+            s->bob = 3.1415927f * LookupSin(1.5707964f * s->t) - 1.5707964f;
+            s->yaw = 0.5235988f * LookupSin(6.0f * (6.2831855f * s->t)) + s->yaw;
+            if (s->t > 1.0f) s->timer = 0x3c;
         }
     }
 }
@@ -101,7 +92,7 @@ void clMRPukupuku::Draw() {
     }
     for (i = 0; i < 3; i++) {
         p = &slots[i];
-        if (p->timer == 0 && Cull_SphereVisible(&p->pos, lbl_806D92F0)) {
+        if (p->timer == 0 && Cull_SphereVisible(&p->pos, 20.0f)) {
             Object_SetJObjPositionVec(model, &p->pos);
             Object_SetJObjRotationX(model, p->bob);
             Object_SetJObjRotationY(model, p->yaw);
