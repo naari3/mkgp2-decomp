@@ -10488,7 +10488,7 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__16PathUser801DC29CFv": "PathFollower_dtor",
     "__dt__13Owned801DC29CFv": "PathCursor_Free",
-    "__ct__12PathFollowerFP14FollowerDriveri": "PathFollower_Init",
+    "__ct__12PathFollowerFP10KartDriveri": "PathFollower_Init",
     "__dt__19FollowerCursorOwnerFv": "dtor_801DC460",
     "@236": "@etb_80015734",
     "@237": "@eti_80028340",

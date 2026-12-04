@@ -121,8 +121,8 @@ extern "C" void PathFollower_Update(PathFollower *self)
         }
         candidate = PathRule_FindNext(self->selection, candidate);
     }
-    if (self->selection != self->driver->path) {
-        self->selection = self->driver->path;
+    if (self->selection != self->driver->rank) {
+        self->selection = self->driver->rank;
         self->path = PathVariant_Select(self->selection);
         ResetFollower(self);
     }
@@ -152,11 +152,11 @@ PathUser801DC29C::~PathUser801DC29C() {
 }
 
 
-PathFollower::PathFollower(FollowerDriver *owner, int id)
+PathFollower::PathFollower(KartDriver *owner, int id)
 {
     driver = owner;
     index = id;
-    selection = driver->path;
+    selection = driver->rank;
     path = PathVariant_Select(selection);
     void *data = PathData_GetByContext(PathFollower_EnsureGlobalAlloc(), path);
     if (cursor.p) {
