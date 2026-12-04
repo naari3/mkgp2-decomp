@@ -2971,22 +2971,9 @@ game/misc3d/Draw2D.cpp:
 	.data       start:0x80490FB8 end:0x80490FDC
 
 game/Rumble.cpp:
-	.text       start:0x80169978 end:0x80169A14
-
-game/RumbleUpdate.cpp:
-	extab       start:0x800101C0 end:0x800101C8
-	extabindex  start:0x80025FB8 end:0x80025FC4
-	.text       start:0x80169A14 end:0x80169C44
-
-game/RumbleShutdown.cpp:
-	extab       start:0x800101C8 end:0x800101D0
-	extabindex  start:0x80025FC4 end:0x80025FD0
-	.text       start:0x80169C44 end:0x80169D60
-
-game/InitRumbleController.c:
-	extab       start:0x800101D0 end:0x800101D8
-	extabindex  start:0x80025FD0 end:0x80025FDC
-	.text       start:0x80169D60 end:0x80169DF0
+	extab       start:0x800101C0 end:0x800101D8
+	extabindex  start:0x80025FB8 end:0x80025FDC
+	.text       start:0x80169978 end:0x80169DF0
 
 game/Card_IsCardInReader.c:
 	extab       start:0x800101D8 end:0x800101E0
