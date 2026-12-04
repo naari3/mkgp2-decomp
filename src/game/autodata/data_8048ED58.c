@@ -18,7 +18,7 @@ extern void Update__13clCSPartsGoalFv();
 extern void __dt__13clCSPartsGoalFv();
 extern void Delete__13clCSPartsGoalFv();
 extern void __dt__16clYTaskInterfaceFv();
-extern void fn_80141A6C();
+extern void DrawMessage__18clCSPartsMsgWindowFv();
 extern void Render__18clCSPartsMsgWindowFv();
 extern void Draw__18clCSPartsMsgWindowFv();
 extern void Update__18clCSPartsMsgWindowFv();

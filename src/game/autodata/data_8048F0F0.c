@@ -46,7 +46,7 @@ extern void Draw__12clCSResultTAFv();
 extern void Update__12clCSResultTAFv();
 extern void __dt__20clCSPartsAppearGhostFv();
 extern void __dt__12clCSResultTAFv();
-extern void fn_8014AC48();
+extern void DrawMessage__20clCSPartsAppearGhostFv();
 extern void Delete__12clCSResultTAFv();
 extern void Draw__17clCSSceneAccoladeFv();
 extern void Update__17clCSSceneAccoladeFv();
