@@ -6,11 +6,6 @@
 #include "game/types/PathCursor.h"
 
 extern Vec3 Path_CountWaypointsAndSnapGround_rodata_802EAF00;
-extern const float lbl_806D2660;
-extern const float lbl_806D2664;
-extern const double lbl_806D2668;
-extern const double lbl_806D2670;
-extern const float lbl_806D2678;
 
 extern unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float *height,
                                                             int a, int b, float range);
@@ -38,11 +33,11 @@ static inline float PathCursor_sqrtf(float x)
 {
     volatile float y;
 
-    if (x > lbl_806D2660) {
+    if (x > 0.0f) {
         double guess = __frsqrte(x);
-        guess = lbl_806D2668 * guess * (lbl_806D2670 - x * (guess * guess));
-        guess = lbl_806D2668 * guess * (lbl_806D2670 - x * (guess * guess));
-        guess = lbl_806D2668 * guess * (lbl_806D2670 - x * (guess * guess));
+        guess = 0.5 * guess * (3.0 - x * (guess * guess));
+        guess = 0.5 * guess * (3.0 - x * (guess * guess));
+        guess = 0.5 * guess * (3.0 - x * (guess * guess));
         y = (float)(x * guess);
         return y;
     }
@@ -57,7 +52,7 @@ static inline float PathCursor_CursorDistance(PathCursor *path, float x, float y
     float dz;
 
     if (path->points == 0) {
-        return lbl_806D2678;
+        return (-1.0f);
     }
     p = &path->points[path->cursor];
     dx = p->x - x;
@@ -74,7 +69,7 @@ static inline float PathCursor_OffsetDistance(PathCursor *path, int step, float 
     float dz;
 
     if (path->points == 0) {
-        return lbl_806D2678;
+        return (-1.0f);
     }
     p = &path->points[PathCursor_Wrap(path, step)];
     dx = p->x - x;

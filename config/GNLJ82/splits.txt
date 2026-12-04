@@ -505,7 +505,7 @@ game/LakituStartCountdown.cpp:
 	.sdata2     start:0x806D2510 end:0x806D2540
 
 game/autodata/sdata2_806D2540.c:
-	.sdata2     start:0x806D2540 end:0x806D26B8
+	.sdata2     start:0x806D2540 end:0x806D2660
 
 game/KartItem.c:
 	extab       start:0x800060F0 end:0x80006688
@@ -542,6 +542,10 @@ game/PathCursor.c:
 	extab       start:0x800066B0 end:0x800066C8
 	extabindex  start:0x8001FFDC end:0x80020000
 	.text       start:0x800461F0 end:0x80046858
+	.sdata2     start:0x806D2660 end:0x806D2680
+
+game/autodata/sdata2_806D2680.c:
+	.sdata2     start:0x806D2680 end:0x806D26B8
 
 game/PathCursor_ResetToPath.c:
 	extab       start:0x800066C8 end:0x800066D0
