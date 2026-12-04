@@ -4161,9 +4161,6 @@
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy"
   },
-  "src/game/CardPrintFlowErrors.cpp": {
-    "CheckErrors__10clRsCardT1Fv": "clRsCardT1_CheckErrors"
-  },
   "src/game/SceneRoleTransitions.cpp": {
     "#align4": ".rodata",
     "Finish__10clRsCardT1Fv": "clRsCardT1_Finish",
@@ -4233,13 +4230,11 @@
     "@581": "@etb_8001E528",
     "@582": "@eti_8002B604"
   },
-  "src/game/CardPrintFlowLifetime.cpp": {
-    "__dl__FPv": "MemoryManager_TimedFree",
+  "src/game/CardPrintFlow.cpp": {
+    "CheckErrors__10clRsCardT1Fv": "clRsCardT1_CheckErrors",
     "__dt__9FlowPanelFv": "FlowPanel_Destroy",
-    "@75": "@etb_8001E204",
-    "@76": "@eti_8002B520"
-  },
-  "src/game/CardPrintFlowRender.cpp": {
+    "@186": "@etb_8001E204",
+    "@187": "@eti_8002B520",
     "DrawError__10clRsCardT1Fv": "clRsCardT1_DrawError",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
