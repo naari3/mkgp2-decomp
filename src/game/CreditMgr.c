@@ -53,7 +53,7 @@ int CreditMgr_GetCoinsPerCredit(int slot);
 C_REGION_END
 #pragma cplusplus on
 
-/* Sprite draw request (ResCtrl_Init / dtor_80082960). */
+/* Sprite draw request (ResCtrl_Init / __dt__7ResCtrlFv). */
 #define RESCTRL_EXTERN_DTOR
 #include "game/types/ResCtrl.h"
 #include "game/ResCtrlDtor.h"

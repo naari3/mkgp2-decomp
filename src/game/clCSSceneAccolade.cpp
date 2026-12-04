@@ -58,7 +58,7 @@ void clCSModel_SetScreenPos(void *m, float x, float y);
 void ConfettiField_Draw(void *p);
 void TextRenderer_Draw(void *ctx, void *tm, int layer);
 void *TextRenderer_GetInstance(void);
-extern unsigned int dtor_80082960[];
+extern unsigned int __dt__7ResCtrlFv[];
 void ConfettiField_Update(void *p);
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 void ConfettiField_dtor(void *p, int flag);
