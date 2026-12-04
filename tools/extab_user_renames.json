@@ -1408,7 +1408,6 @@
     "__dt__15ShadowAreaEntryFv": "dtor_800AA980",
     "__dt__14ShadowAreaEdgeFv": "ShadowAreaEdge_Dtor",
     "__ct__15ShadowAreaEntryFv": "ShadowAreaEntry_Ctor",
-    "__dt__30teSingleton<15clShadowManager>Fv": "dtor_800AB134",
     "ms_instance__30teSingleton<15clShadowManager>": "g_shadowAreaMgr",
     "__vt__30teSingleton<15clShadowManager>": "ShadowAreaBase_vtable_80411E10",
     "__RTTI__30teSingleton<15clShadowManager>": "lbl_806CF248",
@@ -5715,7 +5714,6 @@
     "@43": "@eti_80020EA0"
   },
   "src/game/clLineManager.cpp": {
-    "__dt__28teSingleton<13clLineManager>Fv": "dtor_800ABF10",
     "ms_instance__28teSingleton<13clLineManager>": "g_courseData",
     "__vt__28teSingleton<13clLineManager>": "CourseLookupBase_vtable_80419DBC",
     "__RTTI__28teSingleton<13clLineManager>": "lbl_806CF260",
@@ -5800,7 +5798,6 @@
     "__dt__44TransitionModelOwnerT<19TransitionModelInit>Fv": "dtor_80080444",
     "__dt__39TransitionEmptyMember<14clScreenEffect>Fv": "dtor_8008036C",
     "__dt__39TransitionRenderState<14clScreenEffect>Fv": "dtor_80080330",
-    "__dt__29teSingleton<14clScreenEffect>Fv": "dtor_8008068C",
     "ms_instance__29teSingleton<14clScreenEffect>": "g_screenEffect",
     "__vt__29teSingleton<14clScreenEffect>": "TransitionEffect_vtable_803FE3C0",
     "__RTTI__29teSingleton<14clScreenEffect>": "lbl_806CEFA8",
