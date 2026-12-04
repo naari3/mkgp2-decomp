@@ -2105,15 +2105,10 @@ game/Item_UsaMimi.c:
 	.data       start:0x80421FC0 end:0x80421FE0
 
 game/Item_GunyaGummi.c:
-	extab       start:0x8000B9F4 end:0x8000BA24
-	extabindex  start:0x80024404 end:0x8002444C
-	.text       start:0x80116120 end:0x801172D8
+	extab       start:0x8000B9F4 end:0x8000BA2C
+	extabindex  start:0x80024404 end:0x80024458
+	.text       start:0x80116120 end:0x80117494
 	.data       start:0x80421FE0 end:0x804220C4
-
-game/Item_Tick_EiyoDrink.c:
-	extab       start:0x8000BA24 end:0x8000BA2C
-	extabindex  start:0x8002444C end:0x80024458
-	.text       start:0x801172D8 end:0x80117494
 
 game/Item_NezumiBakudan.c:
 	extab       start:0x8000BA2C end:0x8000BA3C
