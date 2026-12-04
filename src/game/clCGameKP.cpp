@@ -1825,10 +1825,7 @@ struct InputCmd { char data[0x30]; InputCmd(int frames); };
 struct PlayerDriver : KartDriver {
     PlayerDriver(int chara, void *start) : KartDriver(GetDisplayBufferIndex(), chara, start, 0, 0, 0) {}
 };
-struct TornadoEffect {
-    char data[0x154];
-    TornadoEffect(int a, KartDriver *drv, float x, float y, int chara, int b, float z);
-};
+#include "game/types/TornadoEffect.h"
 struct KartAudioChannel { char data[0x38]; KartAudioChannel(int chara, int a, int b, int c, int d); };
 struct KPRival {
     char pad0[0x164];

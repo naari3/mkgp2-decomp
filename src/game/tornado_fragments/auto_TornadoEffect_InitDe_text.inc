@@ -7,7 +7,7 @@ C_REGION_BEGIN
 /* TornadoEffect_InitDetails @ 0x80056CB0 (size 0x210). The spawn position
  * comes in f1..f3, passed straight through from TornadoEffect_Ctor. */
 
-extern void *DrawEffect_SetU32CC(void *eff, int v);
+extern void *DrawEffect_SetU32CC(void *eff, int v); /* +0xCC: the owning driver */
 extern void Object_SetColorAlphaOnly(void *obj, float a, int idx);
 extern void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
 extern const float lbl_806D28D4;
@@ -21,14 +21,14 @@ C_REGION_END
 #include "game/types/clNormal3D.h"
 
 #pragma exceptions on
-extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, int arg, float x, float y, float z)
+extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *arg, float x, float y, float z)
 {
     Vec pos = *(const Vec *)TornadoEffect_InitDetails_rodata_802EDC54;
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    TE_PTR(self, 0x10) = DrawEffect_SpawnWithDescriptor(1, pos);
-    DrawEffect_SetU32CC(TE_PTR(self, 0x10), arg);
+    self->effect = DrawEffect_SpawnWithDescriptor(1, pos);
+    DrawEffect_SetU32CC(self->effect, (int)arg);
     self->matrixRow.x = lbl_806D28C8;
     self->matrixRow.y = lbl_806D28C8;
     self->matrixRow.z = lbl_806D28C8;
@@ -93,13 +93,13 @@ extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, int arg, float x,
     self->wheelScaleChange = 0;
     self->primaryItem = -1;
     self->secondaryItem = -1;
-    TE_PTR(self, 0xA8) = new clNormal3D((const char *)lbl_802EDC60, 1);
+    self->model = new clNormal3D((const char *)lbl_802EDC60, 1);
     if (self->tireEffectsEnabled == 1) {
-        Object_SetColorAlphaOnly(TE_PTR(self, 0xA8), lbl_806D28D4, 0);
+        Object_SetColorAlphaOnly(self->model, lbl_806D28D4, 0);
     } else {
-        Object_SetColorAlphaOnly(TE_PTR(self, 0xA8), lbl_806D28D8, 0);
+        Object_SetColorAlphaOnly(self->model, lbl_806D28D8, 0);
     }
-    Object_SetJObjScaleXYZ(TE_PTR(self, 0xA8), lbl_806D28CC, lbl_806D28DC, lbl_806D28CC);
+    Object_SetJObjScaleXYZ(self->model, lbl_806D28CC, lbl_806D28DC, lbl_806D28CC);
 }
 #pragma exceptions reset
 #pragma cplusplus reset

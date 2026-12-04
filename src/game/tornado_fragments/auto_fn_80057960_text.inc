@@ -23,8 +23,8 @@ extern unsigned int TornadoEffect_rodata_802EDC30[];
 
 /* --- asm function bodies (.text order = fn address order) --- */
 /* 0x80057960 size:0x78 */
-void fn_80057960(void *e, float x, float y, float z) {
-    if (TE_PTR(e, 0x14)) {
+void fn_80057960(TornadoEffect *e, float x, float y, float z) {
+    if (e->x14) {
         Vec pos = TE_SPAWN_POS;
         pos.x = x;
         pos.y = y;

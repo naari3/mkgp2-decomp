@@ -93,7 +93,7 @@ static inline void TE_Body(const TornadoEffect *e, const TEMtx *src, TEMtx *out)
     TE_MtxMul(out, src, t1);
 
     ap = &a;
-    st = ((KartDriver *)TE_PTR(e, 0xC))->itemBus;
+    st = e->driver->itemBus;
     TE_MtxIdentity(&a);
     ang = 0.017453292519943295 * Saturate_Double(e->lean, -10.0f, 10.0f);
     rp = &r;
@@ -116,7 +116,7 @@ static inline void TE_Body(const TornadoEffect *e, const TEMtx *src, TEMtx *out)
 
     if (TE_StateHasFlagLo(st, 0x10) == 1 || TE_StateHasFlagLo(st, 0x8) == 1) {
         float k = e->wheelScale;
-        if (TE_StateHasFlagLo(((KartDriver *)TE_PTR(e, 0xC))->itemBus, 0x10) == 1) {
+        if (TE_StateHasFlagLo(e->driver->itemBus, 0x10) == 1) {
             k *= 1.0f + (1.0f - (float)__fabs((float)sin(e->spinAngle)));
         }
         out->m[3][1] += e->wheelHeight * (k - 1.0f);
