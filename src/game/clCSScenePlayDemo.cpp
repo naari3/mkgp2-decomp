@@ -128,7 +128,7 @@ extern "C" DemoRace *DemoRace_Destroy(DemoRace *s, short flag) {
         delete s->reverseFlag;
         delete s->banner;
         delete s->paths;
-        SceneFlow_SetFlag1048(0);
+        SceneFlow_SetPlayDemoActive(0);
         ProcessSystemTick(0);
         delete (DeleteCar162 *)g_carObjects[0];
         if (s->shadow) delete s->shadow;
@@ -452,7 +452,7 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     SetPlayerCarObject(g_carObjects[0]);
     ProcessSystemTick(0);
     float *matrix = CarObject_GetTransformMatrix(g_carObjects[0]);
-    SceneFlow_SetFlag1048(1);
+    SceneFlow_SetPlayDemoActive(1);
     s->paths = new PathManager(CourseData_GetDefaultPathKey_Safe(), (CarObject *)g_carObjects[0], CarObject_GetRenderObj(g_carObjects[0]), matrix + 12, matrix + 13, matrix + 14);
     s->scene = new clCamera((const char *)*GetKartModelNameEntry(GetKartSlotCharId(s->slot), -1));
     float nearPlane, farPlane;

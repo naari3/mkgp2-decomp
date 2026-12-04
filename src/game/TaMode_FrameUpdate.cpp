@@ -467,7 +467,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_bestLapTime = lbl_806D4830;
     g_currentLapTime = lbl_806D4830;
     g_totalRaceTime = lbl_806D4830;
-    lbl_806D13A1 = 0;
+    g_taFirstFrameDone = 0;
     g_finalRacePosition = 0;
     g_currentLap = 1;
     g_raceResultCode = -2;
@@ -708,7 +708,7 @@ int clGameTimeAttack::Update()
             StrPcb_ClearStatusBits(tafu::StrPcb_GetInstance(), 8);
         }
     }
-    if (!tafu::lbl_806D13A1) tafu::lbl_806D13A1 = 1;
+    if (!tafu::g_taFirstFrameDone) tafu::g_taFirstFrameDone = 1;
     if (demoCamera) {
         Object_SetByte10_Return1(scene, 0);
         TaBookend *book = TaMode_GetDemoCameraBookend();

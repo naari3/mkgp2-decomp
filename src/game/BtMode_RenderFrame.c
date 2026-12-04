@@ -28,7 +28,7 @@ struct BtScene {
 };
 
 extern "C" {
-extern unsigned char lbl_806D13A1;
+extern unsigned char g_taFirstFrameDone;
 extern int g_cupId;
 extern void *g_carObjects[];
 extern void *g_taGhostCar;
@@ -114,7 +114,7 @@ extern "C" void BtMode_RenderFrame(BtScene *self)
 {
     int i;
 
-    if (lbl_806D13A1 == 1) {
+    if (g_taFirstFrameDone == 1) {
         if (self->camera->Begin() == 1) {
             clDrawMan_Buckets_Reset(DrawMan());
             TransparentDraw_SortAndDispatch();

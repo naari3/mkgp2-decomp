@@ -30,7 +30,7 @@ void MemoryManager_TimedFree(void *);
 void AI_SystemDtor(void *, int);
 void CollisionMgr_dtor(void *, int);
 void ItemSelect_Dtor(void *, int);
-void SceneFlow_SetFlag1048(unsigned char);
+void SceneFlow_SetPlayDemoActive(unsigned char);
 void *GetRaceContextPtr();
 void RankingTable_Init(void *);
 void CoinSystem_Shutdown();

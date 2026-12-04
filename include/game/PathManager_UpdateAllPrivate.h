@@ -11,7 +11,7 @@ typedef struct UpdateManager {
 } UpdateManager;
 extern int g_gameMode, g_cupId, g_longRoundFlag, g_reverseRoundFlag;
 extern int g_totalLaps, g_currentLap, g_finalRacePosition, g_courseObjectLap;
-extern unsigned char g_isCommHost, lbl_806D1048, g_lapChangePending;
+extern unsigned char g_isCommHost, g_playDemoActive, g_lapChangePending;
 extern float g_raceTimeRemaining, g_lapBonusTimeDelta, g_currentLapTime;
 extern float g_bestLapTime, g_totalRaceTime;
 extern const float lbl_806D24E8, lbl_806D2504, lbl_806D2508, lbl_806D250C;

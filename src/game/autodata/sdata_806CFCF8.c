@@ -72,7 +72,7 @@ int g_voiceMidRaceCheckpoint = -1;
 int g_lastPlayerCurrentCheckpoint = -1;
 int g_lastPlayerIndexCrossingCheckpoint = -1;
 short g_itemCallItem = -1;
-unsigned char lbl_806CFD36 = 0x1;
+unsigned char g_voiceBoostCallPlayed = 0x1;
 int g_currentRaceEventPlayer[2] = {
     -1, 0
 };
