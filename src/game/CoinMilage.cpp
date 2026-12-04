@@ -1,13 +1,22 @@
-#include "game/types/text_word.h"
 /*
- * 0x80216568..0x80216908: post-race coin reward calculation.
- * The constant pool also supplies the coin display and time trial records.
+ * imamura/CoinMilage.cpp (by its own debug string), 0x802161C4..
+ * 0x802170F0: the coin bonus getters and the coin milestone unlock check
+ * (each milestone is a mileage threshold that can unlock an item for the
+ * current character), the post-race coin reward calculation, the coin
+ * ticket / milestone table lookups and their static initializer.
+ *
+ * One unit: the static initializer ends it, and the debug string of
+ * CheckCoinMilestones comes after the reward tables in .rodata.
  */
 
+#include "game/types/text_word.h"
 #include "game/CoinMilestone.h"
 #include "game/FadeLogo.h"
-
 #include "game/types/CoinTimeTable.h"
+
+/* The reward tables and the time trial records (the constant pool of
+ * CalcEarnedCoins), defined first: the debug string of CheckCoinMilestones
+ * comes after them in .rodata. */
 extern "C" {
 extern const char lbl_803C452C[16];
 extern const char lbl_803C453C[15];
@@ -186,6 +195,149 @@ static const CoinTimeTable kTimesRev = {{
     { { 11, lbl_803C4A28, 7708, 126.4000015258789f }, { 0, lbl_803C4A3C, 7687, 126.0999984741211f } },
 }};
 } /* extern "C" */
+
+extern "C" {
+
+extern int g_extraCoinsToAdd;
+extern int g_coinMilageBeforeRace;
+extern int extraBattleBonus;
+extern int battleBonus;
+extern int positionBonus;
+extern int winBonus;
+extern int baseCoins;
+extern int g_earnedCoins;
+extern int g_characterId;
+
+extern int g_coinMilestoneRewards[57];
+extern int g_coinMilestoneRewardPos;
+
+int GetCoinMilage(void *playerData);
+void CardReward_PickForCategory(int character);
+int CardReward_GetPicked(void);
+void PlayerData_GrantItem(void *playerData, int id, int on);
+void DebugPrintf(const char *fmt, ...);
+
+void SetCoinCount(int n) {
+    g_extraCoinsToAdd = n;
+}
+
+int GetCoinMilageBeforeRace(void) {
+    return g_coinMilageBeforeRace;
+}
+
+int GetExtraBattleBonus(void) {
+    return extraBattleBonus;
+}
+
+int GetBattleBonus(void) {
+    return battleBonus;
+}
+
+int GetCoinCount(void) {
+    return g_extraCoinsToAdd;
+}
+
+int GetPositionBonus(void) {
+    return positionBonus;
+}
+
+int GetWinBonus(void) {
+    return winBonus;
+}
+
+int GetBaseCoins(void) {
+    return baseCoins;
+}
+
+int GetEarnedCoins(void) {
+    return g_earnedCoins;
+}
+
+int CoinMilestone_PopUnlocked(void) {
+    if (g_coinMilestoneRewardPos >= 56) {
+        return -1;
+    }
+    return g_coinMilestoneRewards[g_coinMilestoneRewardPos++];
+}
+
+static inline CoinMilestone *GetMilestone(int i) {
+    if (i < 0) {
+        return 0;
+    }
+    if (i >= 93) {
+        return 0;
+    }
+    return &g_coinMilestones[i];
+}
+
+static inline int FindMilestone(int mileage) {
+    int i;
+    for (i = 0; i < 93; i++) {
+        if (mileage < g_coinMilestones[i].threshold) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void CheckCoinMilestones(void *playerData, int add) {
+    int i;
+    int count;
+    int end;
+    int index;
+    CoinMilestone *m;
+    int mileage;
+
+    for (i = 0; i < 57; i++) {
+        g_coinMilestoneRewards[i] = -1;
+    }
+    g_coinMilestoneRewardPos = 0;
+    count = 0;
+    end = add + GetCoinMilage(playerData);
+    index = FindMilestone(GetCoinMilage(playerData));
+    m = GetMilestone(index);
+    if (m == 0) {
+        return;
+    }
+    for (mileage = GetCoinMilage(playerData); mileage <= end; mileage++) {
+        if (mileage >= m->threshold) {
+            if (m->type == 1) {
+                int id;
+                CardReward_PickForCategory(g_characterId);
+                id = CardReward_GetPicked();
+                if (id < 0) {
+                    id = 0;
+                    DebugPrintf("Get item error!! Milage coin is %d  - imamura/CoinMilage.cpp , %d\n", mileage, 323);
+                } else {
+                    PlayerData_GrantItem(playerData, id, 1);
+                }
+                g_coinMilestoneRewards[count++] = id;
+            }
+            m = GetMilestone(++index);
+            if (m == 0) {
+                return;
+            }
+        }
+    }
+    g_coinMilestoneRewards[count] = -1;
+}
+
+void CheckEarnedCoinMilestones(void *playerData) {
+    CheckCoinMilestones(playerData, g_earnedCoins);
+}
+
+void AddCoinsFromExtraStage(void) {
+    int total;
+    if (g_extraCoinsToAdd < 0) {
+        g_extraCoinsToAdd = 0;
+    }
+    total = g_earnedCoins;
+    total += g_extraCoinsToAdd;
+    g_earnedCoins = total;
+}
+
+} /* extern "C" */
+
 #include "game/types/RoundResult.h"
 
 #include "game/types/RankSlot.h"
@@ -319,5 +471,187 @@ int CalcEarnedCoins(void) {
         g_earnedCoins += extraBattleBonus;
     }
 }
+
+} /* extern "C" */
+
+/* The coin ticket and milestone tables and their lookups. */
+/* --- owned .data 0x804EDB40..0x804EDB90 (tools/own_data.py) --- */
+extern "C" char lbl_806DAE98[];
+extern "C" char lbl_806DAEA0[];
+extern "C" char lbl_806DAEA8[];
+extern "C" const char * g_coinTicketTexts[10][2] = { (const char *)&lbl_803C44C4, (const char *)&lbl_806DAE98, (const char *)&lbl_803C44D0, (const char *)&lbl_806DAE98, (const char *)&lbl_806DAEA0, (const char *)&lbl_806DAE98, (const char *)&lbl_803C44E0, (const char *)&lbl_806DAE98, (const char *)&lbl_803C44EC, (const char *)&lbl_806DAE98, (const char *)&lbl_806DAEA8, (const char *)&lbl_806DAE98, (const char *)&lbl_803C44F8, (const char *)&lbl_806DAE98, (const char *)&lbl_803C4504, (const char *)&lbl_806DAE98, (const char *)&lbl_803C4510, (const char *)&lbl_806DAE98, (const char *)&lbl_803C451C, (const char *)&lbl_806DAE98 };
+extern "C" 
+#include "game/types/CoinTimeTable.h"
+
+/*
+ * Coin reward tables inside the rodata pool at CalcEarnedCoins_rodata_803C3F50. The original
+ * TU owned them as static const arrays (addressed off the pool base), so
+ * CalcEarnedCoins does not match until that rodata is split into this TU.
+ */
+typedef struct CoinRodata {
+    char pad000[0x408];
+    int winBonus[3];
+    int positionGP[4][4];
+    int positionVS[3][4];
+    int timeBonusA[4];
+    int timeBonusB[4];
+    int perfectBonus[3];
+    float parTime[8][2];
+    char pad530[0x7DC - 0x530];
+    CoinTimeTable timesFwd;
+    char pad8DC[0xAFC - 0x8DC];
+    CoinTimeTable timesRev;
+} CoinRodata;
+
+
+
+#include "game/types/RankSlot.h"
+
+#include "game/types/PlayerData.h"
+
+extern "C" {
+
+extern const int g_coinMilestoneCharas[13];
+extern const int g_coinMilestoneTickets[10];
+extern const int g_coinTicketAnimIds[10];
+
+extern int winBonus;
+
+int isJapanese(void);
+
+int CoinTicket_GetAnimId(int i) {
+    return g_coinTicketAnimIds[i];
+}
+
+const char *CoinTicket_GetText(int i) {
+    return g_coinTicketTexts[i][isJapanese()];
+}
+
+int CoinMilestone_GetChara(int i) {
+    return g_coinMilestoneCharas[i];
+}
+
+int CoinMilestone_GetTicket(int i) {
+    return g_coinMilestoneTickets[i];
+}
+
+int CoinMilestone_FindIndex(int mileage) {
+    int i;
+    for (i = 0; i < 93; i++) {
+        if (mileage < g_coinMilestones[i].threshold) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+CoinMilestone *CoinMilestone_Get(int i) {
+    if (i < 0) {
+        return 0;
+    }
+    if (i >= 93) {
+        return 0;
+    }
+    return &g_coinMilestones[i];
+}
+
+/* The milestone table (type 0..4, param = index within the type). Its
+ * entries are constructed, so the compiler fills it from the unit's static
+ * initializer. */
+CoinMilestone g_coinMilestones[93] = {
+    CoinMilestone(30, 3, 0),
+    CoinMilestone(70, 0, 0),
+    CoinMilestone(110, 1, 0),
+    CoinMilestone(150, 3, 1),
+    CoinMilestone(190, 1, 1),
+    CoinMilestone(230, 1, 2),
+    CoinMilestone(270, 3, 2),
+    CoinMilestone(310, 0, 1),
+    CoinMilestone(350, 1, 3),
+    CoinMilestone(390, 3, 3),
+    CoinMilestone(430, 1, 4),
+    CoinMilestone(470, 1, 5),
+    CoinMilestone(510, 3, 4),
+    CoinMilestone(550, 0, 2),
+    CoinMilestone(590, 1, 6),
+    CoinMilestone(630, 3, 5),
+    CoinMilestone(670, 1, 7),
+    CoinMilestone(710, 1, 8),
+    CoinMilestone(750, 3, 6),
+    CoinMilestone(790, 0, 3),
+    CoinMilestone(830, 1, 9),
+    CoinMilestone(870, 3, 7),
+    CoinMilestone(910, 1, 10),
+    CoinMilestone(950, 1, 11),
+    CoinMilestone(990, 3, 8),
+    CoinMilestone(1030, 0, 4),
+    CoinMilestone(1070, 1, 12),
+    CoinMilestone(1110, 3, 9),
+    CoinMilestone(1150, 1, 13),
+    CoinMilestone(1190, 1, 14),
+    CoinMilestone(1230, 3, 10),
+    CoinMilestone(1270, 0, 5),
+    CoinMilestone(1310, 1, 15),
+    CoinMilestone(1350, 3, 11),
+    CoinMilestone(1390, 1, 16),
+    CoinMilestone(1430, 1, 17),
+    CoinMilestone(1470, 3, 12),
+    CoinMilestone(1510, 0, 6),
+    CoinMilestone(1550, 1, 18),
+    CoinMilestone(1590, 4, 0),
+    CoinMilestone(1630, 1, 19),
+    CoinMilestone(1670, 1, 20),
+    CoinMilestone(1710, 4, 1),
+    CoinMilestone(1750, 0, 7),
+    CoinMilestone(1790, 1, 21),
+    CoinMilestone(1830, 4, 2),
+    CoinMilestone(1870, 1, 22),
+    CoinMilestone(1910, 1, 23),
+    CoinMilestone(1950, 4, 3),
+    CoinMilestone(1990, 0, 8),
+    CoinMilestone(2030, 1, 24),
+    CoinMilestone(2070, 4, 4),
+    CoinMilestone(2110, 1, 25),
+    CoinMilestone(2150, 1, 26),
+    CoinMilestone(2190, 4, 5),
+    CoinMilestone(2230, 0, 9),
+    CoinMilestone(2270, 1, 27),
+    CoinMilestone(2310, 4, 6),
+    CoinMilestone(2350, 1, 28),
+    CoinMilestone(2390, 1, 29),
+    CoinMilestone(2430, 4, 7),
+    CoinMilestone(2470, 1, 30),
+    CoinMilestone(2510, 1, 31),
+    CoinMilestone(2550, 4, 8),
+    CoinMilestone(2590, 1, 32),
+    CoinMilestone(2630, 1, 33),
+    CoinMilestone(2670, 4, 9),
+    CoinMilestone(2710, 1, 34),
+    CoinMilestone(2750, 1, 35),
+    CoinMilestone(2790, 4, 10),
+    CoinMilestone(2830, 1, 36),
+    CoinMilestone(2870, 1, 37),
+    CoinMilestone(2910, 4, 11),
+    CoinMilestone(2950, 1, 38),
+    CoinMilestone(2990, 1, 39),
+    CoinMilestone(3030, 4, 12),
+    CoinMilestone(3070, 1, 40),
+    CoinMilestone(3110, 1, 41),
+    CoinMilestone(3150, 1, 42),
+    CoinMilestone(3190, 1, 43),
+    CoinMilestone(3230, 1, 44),
+    CoinMilestone(3270, 1, 45),
+    CoinMilestone(3310, 1, 46),
+    CoinMilestone(3350, 1, 47),
+    CoinMilestone(3390, 1, 48),
+    CoinMilestone(3430, 1, 49),
+    CoinMilestone(3470, 1, 50),
+    CoinMilestone(3510, 1, 51),
+    CoinMilestone(3550, 1, 52),
+    CoinMilestone(3590, 1, 53),
+    CoinMilestone(3630, 1, 54),
+    CoinMilestone(3670, 1, 55),
+    CoinMilestone(4000, 2, 0),
+};
 
 } /* extern "C" */

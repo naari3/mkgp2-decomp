@@ -17,7 +17,7 @@ struct TEXHeader {
     /* 0x020 */ unsigned char edgeLODEnable;
     /* 0x021 */ unsigned char minLOD;
     /* 0x022 */ unsigned char maxLOD;
-    /* 0x023 */ unsigned char pad_023[0x1];
+    /* 0x023 */ unsigned char unpacked;
 };
 
 #endif /* GAME_TYPES_TEXHEADER_H */

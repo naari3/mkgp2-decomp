@@ -13,6 +13,5 @@ void Vec3_Normalize(Vec3 *, Vec3 *);
 float Vec3_Dot(Vec3 *, Vec3 *);
 void SetAnimWallHitA(KartDriver *);
 void SetAnimWallHitB(KartDriver *);
-extern const float lbl_806D2F40, lbl_806D2F44, lbl_806D2F48;
 }
 #endif

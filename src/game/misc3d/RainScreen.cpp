@@ -1,6 +1,15 @@
-/* ---- RainScreen_Draw.c ---- */
+/* rain_l.dat's overlay (0x8018D64C..0x8018D968): draw, update, destructor
+ * and the constructor. */
+struct HSD_JObj;
+struct HSD_MObj;
+#include "game/types/Vec3.h"
+#include "game/types/HSD_TObj.h"
+#include "game/types/HSD_DObj.h"
+#include "game/types/clNormal3D.h"
+#include "game/types/TexWrap.h"
 #include "game/types/RainScreen.h"
 
+extern "C" {
 extern void HSD_DObjClearFlags(void *, unsigned int);
 extern void HSD_DObjSetFlags(void *, unsigned int);
 extern void Object_SetJObjPositionXYZ(void *, float, float, float);
@@ -31,12 +40,8 @@ void RainScreen_Draw(RainScreen *self) {
         Object_RenderJObjTree(self->model, 7);
     }
 }
+#pragma opt_propagation reset
 
-/* ---- RainScreen_Update.c ---- */
-#include "game/types/Vec3.h"
-
-#include "game/types/RainScreen.h"
-#include "game/types/HSD_DObj.h"
 
 typedef struct Cam {
     unsigned char pad[0x10];
@@ -45,10 +50,10 @@ typedef struct Cam {
     float b;
 } Cam;
 
-extern float g_rainScreenParams[4];
+extern TexWrap g_rainScreenParams[];
 extern void PSMTXInverse(float (*src)[4], float (*dst)[4]);
 extern void PSMTXMultVec(float (*m)[4], Vec3 *src, Vec3 *dst);
-extern void *HSD_MObjGetTObj(void *mobj);
+HSD_TObj *HSD_MObjGetTObj(HSD_MObj *mobj);
 extern void TObjTranslate(void *tobj, float u, float v);
 
 static inline void *GetMObj(HSD_DObj *h) {
@@ -67,7 +72,7 @@ void RainScreen_Update(RainScreen *o, Cam *cam, float (*m)[4]) {
         return;
     }
     PSMTXInverse(m, inv);
-    R = g_rainScreenParams;
+    R = (float *)g_rainScreenParams;
     if (o->dobjs[0] == 0) {
         return;
     }
@@ -76,11 +81,9 @@ void RainScreen_Update(RainScreen *o, Cam *cam, float (*m)[4]) {
     o->pos.z = R[0];
     PSMTXMultVec(inv, &o->pos, &o->pos);
     o->scale = cam->b * -R[0] / cam->a / 5.0f;
-    TObjTranslate(HSD_MObjGetTObj(GetMObj(o->dobjs[0])), R[2], R[3]);
+    TObjTranslate(HSD_MObjGetTObj((HSD_MObj *)GetMObj(o->dobjs[0])), R[2], R[3]);
 }
 
-/* ---- RainScreen_Dtor.c ---- */
-#include "game/types/RainScreen.h"
 
 extern void Object_DtorWithGXSync(void *obj, int flag);
 extern void MemoryManager_TimedFree(void *p);
@@ -97,3 +100,56 @@ RainScreen *RainScreen_Dtor(RainScreen *self, short flag) {
     }
     return self;
 }
+}
+
+#pragma push
+#pragma use_lmw_stmw on
+extern "C" {
+extern const char lbl_80377F60[];
+HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
+void HSD_JObjSetFlags(HSD_JObj *jobj, unsigned int flags);
+HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
+void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags);
+}
+
+static inline HSD_MObj *HSD_DObjGetMObj(HSD_DObj *dobj) {
+    return dobj ? dobj->mobj : 0;
+}
+
+static inline HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
+    return dobj ? dobj->next : 0;
+}
+
+RainScreen::RainScreen() {
+    HSD_JObj *jobj;
+    HSD_DObj *dobj;
+    int i;
+    model = 0;
+    dobjs[0] = 0;
+    visible = 0;
+    clNormal3D *m = new clNormal3D(lbl_80377F60, 0);
+    model = m;
+    if (m != 0) {
+        jobj = Archive_GetRootJObj(model);
+        i = 0;
+        HSD_JObjSetFlags(jobj, 0x200);
+        for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
+            if (i < 1) {
+                HSD_TObj *tobj;
+                MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x20000000);
+                tobj = HSD_MObjGetTObj(HSD_DObjGetMObj(dobj));
+                if (tobj != 0) {
+                    tobj->wrap_s = 1;
+                    tobj->wrap_t = 1;
+                    tobj->repeat_s = g_rainScreenParams[i].s;
+                    tobj->repeat_t = g_rainScreenParams[i].t;
+                }
+                dobjs[i] = dobj;
+                i++;
+            } else {
+                HSD_DObjSetFlags(dobj, 1);
+            }
+        }
+    }
+}
+#pragma pop

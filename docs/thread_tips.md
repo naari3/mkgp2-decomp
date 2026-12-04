@@ -1633,8 +1633,8 @@ decide). Making them `static inline` instead changes the literal pool order
   countdown compare the same variable lbl_806CEDBC.
 - InputCmd.cpp (cmd.cpp of the original) = InputCmdDetect.c +
   InputCmdLifetime.cpp + InputCmdLeaf.c.
-Still not joined: MemoryManager_Alloc / TimedFree / New (see "Not joined,
-with the reason" below).
+MemoryManager_Alloc / TimedFree / New are joined too (see "The allocator
+file").
 
 ChallengeDemoTornado.cpp + ChallengeDemoUra.cpp are two files, not one:
 joined, the object has one `__RTTI__11clJobRunner` / `__RTTI__11clCGameDemo`
@@ -1646,10 +1646,8 @@ check's section sizes catch it.
 More of 12-04: ZoneVisibility.cpp = ZoneVisibilityUpdate.cpp +
 ZoneVisibility.cpp (one prototype of ResolveJointByName too many). Not
 joined, with the reason:
-- MemoryManager_Alloc + TimedFree + New: Alloc is built with
-  SCOPEDTIMER_OUTOFLINE_DTOR (the timer's destructor is called), TimedFree
-  expands the same destructor inline; one file cannot have both as the
-  header is written.
+- MemoryManager_Alloc + TimedFree + New: joined later the same day, see
+  "The allocator file".
 - InputCmdDetect.c + InputCmdLifetime.cpp: the first is C, the second
   derives a C++ struct from the C view. The original is one C++ file
   (cmd.cpp); joining means making the whole file C++ and adding the mangled
@@ -1748,3 +1746,105 @@ joined, with the reason:
   (the strings say clLibrary::backupBuffer) with out-of-line wrappers behind
   BackupBuffer_InitAsTexture, and what makes MWCC pool an inline member's
   literals before its first instance.
+
+## The allocator file: game/MemoryManager_Alloc.cpp (2026-12-04, fable thread)
+
+MemoryManager_Alloc.cpp + MemoryManager_TimedFree.cpp + MemoryManager_New.cpp
+are one file, 0x8003ADFC..0x8003B2D8, and its five functions are the real
+`operator new(size, char *)`, `operator delete[]`, `operator delete`,
+`operator new[]` and `operator new` (the unit's rename entry maps the
+mangled names to MemoryManager_AllocTagged, MemoryManager_Free,
+MemoryManager_TimedFree, AllocArray, Alloc). Flags: `-Cpp_exceptions on
+-rostr -inline deferred`; SCOPEDTIMER_OUTOFLINE_DTOR and the named string
+objects are gone.
+
+What was learned:
+- A destructor is not expanded inline where the compiler knows it is
+  recursive. ~ScopedTimer calls `operator delete`, and this file's
+  `operator delete` holds a ScopedTimer. Once the body of `operator delete`
+  is known, every later function calls the destructor out of line
+  (`li r4, -1; bl __dt__11ScopedTimerFv`); `operator delete` itself still
+  gets one level expanded. Without -inline deferred only the functions
+  after `operator delete` in the file call it; with it all of them do,
+  which is the target (new(tag) and delete[] stand in front of delete).
+  A unit that defines the real operator needs no out-of-line switch.
+- The weak destructor copy in this object has `operator delete` expanded in
+  it (0x1DC); the linker keeps the first copy (0x8002CCD8), so that does
+  not show.
+- Without string pooling, string literals reach .rodata in the order of
+  code generation, not of parsing; a function that is not generated leaves
+  no strings. With `-str pool` they are packed without alignment (not what
+  the game has).
+- Pending inline functions are generated right after the function that
+  referred to them, last referred first.
+- "memory manager no init\n" stands in front of "operator new\n" although
+  the tagged operator new (first in the text) only uses the second: a
+  function with the first three messages and a ScopedTimer was generated
+  in front of it and dropped by the linker (its destructor copy brings
+  operator delete's message). It is in the file as
+  MemoryManager_AllocMessage, marked ASSUMED.
+- .rodata 0x802E9E08..0x802E9EB8 holds six messages of a checking heap that
+  no code refers to (dropped functions of this file; with -inline deferred
+  they stand at its top). Not reconstructed.
+- The messages of the plain operators are swapped in the original: the
+  function all `new` expressions call says "operator new[]".
+- The rename entry of a unit is only applied when its Object has an
+  `extab_padding` argument (that routes it through the rule with the
+  postprocess step); without it the link fails with undefined Alloc etc.
+- tools/postprocess_extab_user.py no longer patches the extab word of
+  MemoryManager_TimedFree: GC/2.6 writes 0x101A0000 by itself (bit 0x0002
+  is set for about half of the game's functions, the ones that use floats).
+
+## texPalette.cpp (2026-12-04, fable thread)
+
+TEXBindPaletteEntry.c + TEXPaletteAccessors.c + TEXLoadPalette.cpp are the
+game's copy of the SDK's texture palette file, 0x8008E3E0..0x8008E9A0; the
+OSPanic of the version check names it "texPalette.cpp". One C++ unit with
+`-Cpp_exceptions on -use_lmw_stmw on -rostr` matched at the first compile
+(the per-function pragmas were only there because of the split), and its
+three strings are literals again (.rodata 0x80312FE8..0x80313044, formerly
+autodata). Types are the SDK's: TEXPalette (versionNumber, numDescriptors,
+descriptorArray), TEXDescriptor, TEXHeader (0x23 = unpacked), CLUTHeader
+(new header). The TPL* views in include/game/types (TPLPalette,
+TPLDescriptor; used by the clEnemyFace headers) are the same types and
+could be replaced by them. Sign of the join: three neighbouring units whose
+strings sit in one autodata block.
+
+## Pool order: what a failed own_pool run means (2026-12-04, fable thread)
+
+`tools/own_pool.py` fails with "pool bytes differ (order of literals)" when
+the literals compile to the same code but reach .sdata2 in another order.
+`OWN_POOL_KEEP=1` leaves the rewritten source to look at. Findings:
+- Float literals are pooled in the order code generation meets them, not
+  in source order, and a `?:` is generated before the expression around it
+  only when it is a statement of its own. LUT_Trig.c: `bias = (angle > 0)
+  ? B : -B; (int)(scale * angle + bias)` pools B, -B, 0, scale; the
+  one-expression form `(int)(scale * angle + ((angle > 0.0f) ? B : -B))`
+  pools scale, B, -B, 0 (the target) with the same code. A product computed
+  in a statement of its own also pools first, but then the multiply-add is
+  not contracted.
+- `static const float` and `const float` are folded to literals where they
+  are read (a non-static one is emitted in addition).
+- Under -inline deferred the pool follows generation (reverse source) order
+  like the text does; -sym on changes nothing in that.
+- ISESlot.c, not solved: the target pool is 0, 8, -1, 1, 10. 0/8/-1 are
+  ISESlot_FrameUpdate's and 1/10 ItemSpawner_TimedRemapAndSpawn's, which
+  also reads FrameUpdate's 0; so FrameUpdate was generated first, but
+  TimedRemapAndSpawn is first in the text and in extab. Reversed source
+  with `-inline deferred,noauto -use_lmw_stmw on` matches all 13 functions
+  (and is the natural class order: constructor, destructor, Init, ...), but
+  pools 1, 10, 0, 8, -1. ISESlot functions in an included file under -sym
+  on would give text and pool, not extab.
+- Same sign (0.0f first although its user is generated later) in
+  KartEffectFadeTransit.c, CourseEnvironment.cpp, QuadFrame.cpp; not looked
+  into yet. tools/extab_renumber.py renews a unit's `@N -> @etb_/@eti_`
+  keys after its functions were reordered.
+- JyugemuFlag.cpp / JyugemuReverseFlag.cpp are two files (each has its own
+  "!(jobj->flags & JOBJ_USE_QUATERNION)"; a string twice in a candidate
+  range is a file boundary under -str reuse). Both own their strings and
+  pools now. In the reverse flag a literal as the second operand of `+`
+  comes out as `fadds f0, const, x`; the target's `fadds f0, x, const`
+  needs the constant in a local (`float step = 0.012f; phase + step`).
+  A local `Vec3 scale = { 0.75f, 0.75f, 0.75f };` declared at the point of
+  use replaces the union copy from a named .rodata object.
+

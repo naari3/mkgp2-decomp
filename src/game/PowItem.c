@@ -447,7 +447,8 @@ void PowItem_TickActive(Item *self, PowWork *sub)
             SpriteSlot_Container_Free(sub->child);
             /* fakematch: natural code is `sub->child = 0;` with
              * `for (j = 0; ...)` below; the chained store makes the zero
-             * share j's register, as in the target. */
+             * share j's register, as in the target. Retried 2026-12-04 under
+             * GC/2.6: the natural form still loads the zero into r0. */
             sub->child = (PowItem *)(long)(j = 0);
             if (self->hit == 1) {
                 Vec3_Add_DestFirst(&self->velocity.x, &self->velocity.x, &self->impulse.x);
