@@ -348,6 +348,14 @@ Lane 1 fakematch review below 0x80180000 (2026-12-04; lane 3 has 0x80180000 and 
   registers still differ. Kept.
 - clCSSceneCourceAdj Update: `g_adjCourseModels + g_adjCourse`, `entry +=`
   and `&g_adjCourseModels[course]` all swap r0/r4 (index and table base). Kept.
+- PowItem_TickActive: `sub->child = 0; j = 0;` in either order keeps the
+  zero in r0 (target: shares j's r26). Kept.
+- WarpAutoRun_Init without `scheduling 601`: a `zero` local, chained vel
+  stores, timer first, and the unit under GC/1.2.5, 1.3, 2.0, 2.5, 2.6, 2.7,
+  3.0a3: none keeps r0 for both integer constants. Kept.
+- bitpack_init with `self->schema[i]`: five orders of the `bits`/`i`
+  declarations and initialisations, 27-38 lines off (the li order and
+  r8/r9/r10 differ). Kept.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
