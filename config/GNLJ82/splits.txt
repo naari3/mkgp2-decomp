@@ -4060,17 +4060,9 @@ game/DisplayContext.c:
 	.rodata     start:0x8039FD18 end:0x8039FD8C
 
 game/EnemyItemTable.c:
-	.text       start:0x801DB800 end:0x801DB8BC
-
-game/EnemyItemTable_Release.c:
-	extab       start:0x800156EC end:0x800156F4
-	extabindex  start:0x800282D4 end:0x800282E0
-	.text       start:0x801DB8BC end:0x801DB8F0
-
-game/EnemyItemTable_Get.c:
-	extab       start:0x800156F4 end:0x800156FC
-	extabindex  start:0x800282E0 end:0x800282EC
-	.text       start:0x801DB8F0 end:0x801DB928
+	extab       start:0x800156EC end:0x800156FC
+	extabindex  start:0x800282D4 end:0x800282EC
+	.text       start:0x801DB800 end:0x801DB928
 
 game/EnemyItemTable_ReleaseAux.c:
 	extab       start:0x800156FC end:0x80015704

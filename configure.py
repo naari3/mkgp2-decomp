@@ -1164,8 +1164,6 @@ config.libs = [
         "progress_category": "game",
         "objects": [
             Object(Matching, "game/EnemyItemTable.c"),
-            Object(Matching, "game/EnemyItemTable_Release.c"),
-            Object(Matching, "game/EnemyItemTable_Get.c"),
             Object(Matching, "game/EnemyItemTable_ReleaseAux.c"),
             Object(Matching, "game/EnemyItemTable_GetAux.c"),
             Object(Matching, "game/PathFollower_ReleaseAuxAlloc.c"),
