@@ -341,7 +341,7 @@ unsigned char Terrain_GetGroundHeightWithPenetration(const void *,float *,void *
 void TornadoEffect_SetMatrixRow0_5c(void *,float,float,float),TornadoEffect_SetMatrix1c(void *,const void *),TornadoEffect_Tick(void *,int);
 unsigned char ShadowAreaMgr_QueryPoint(void *,float,float,float);
 void TornadoEffect_TriggerField140(void *),ItemEffectBus_TickTornadoCooldown(void *);
-unsigned char fn_801DE6E0(void *);
+unsigned char EnemyParam_IsDebugTextOn(void *);
 int PhysicsState_GetPath(void *),PhysicsState_GetWaypointIndex(void *);
 void OverlayText(int,int,void *,const char *,...);
 }
@@ -688,7 +688,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     if(ShadowAreaMgr_QueryPoint(g_shadowAreaMgr,mat.m[3][0],mat.m[3][1],mat.m[3][2])==1) TornadoEffect_TriggerField140(self->tornado.p);
     AI_UpdateItemEffects(self);
     ItemEffectBus_TickTornadoCooldown(bus);
-    if(fn_801DE6E0(GetEnemyParam())) {
+    if(EnemyParam_IsDebugTextOn(GetEnemyParam())) {
         void *pathpos=(char *)self->kartId+0x14;
         float s=PhysicsState_GetSpeed(self->run.p)/lbl_806DA3BC/lbl_806DA394;
         int a=PhysicsState_GetPath(self->run.p);

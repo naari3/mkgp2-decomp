@@ -382,7 +382,7 @@ void Vec3_Copy(PhysicsPlainVec *, const PhysicsPlainVec *);
 float LUT_Sine(float);
 float LUT_Cosine(float);
 void PathFollower_AdvanceWaypoint(void *);
-float fn_801DE7B0();
+float EnemyParam_GetSlipScalePercent();
 }
 
 #define lbl_806DA42C constView::lbl_806DA42C
@@ -759,7 +759,7 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
     }
     float speed=self->speed;
     if (lbl_806D193C<=speed) speed=lbl_806D193C;
-    float scale=0.01f*fn_801DE7B0();
+    float scale=0.01f*EnemyParam_GetSlipScalePercent();
     scale=6.0f*scale;
     float slip=self->slipStrength*(speed/(lbl_806D193C/scale));
     if (self->turnVelocity<0.0f) slip=-slip;
