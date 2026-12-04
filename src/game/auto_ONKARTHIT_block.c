@@ -4110,7 +4110,7 @@ clCarObject::clCarObject(int slot, int character, float x, float y, float z, int
             StrPcb_SetCmdByte2f(StrPcb_GetInstance(), 0);
         }
     }
-    driver.p->itemBehavior = (ItemBehavior *)(clHitReaction *)this; /* the hit interface */
+    driver.p->hitReaction = this;
     if ((gCarList == 0 ? (clCollPlayer *)0 : gCarList) == 0) {
         new clCollPlayer();
     }

@@ -346,7 +346,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int arg)
     x = position.x;
     m[12] = x; m[13] = y; m[14] = z;
     Mtx4x4_TransposeTo4x3(m, matrix);
-    driver.p->itemBehavior = (ItemBehavior *)(clHitReaction *)this; /* the hit interface */
+    driver.p->hitReaction = this;
     if (path) {
         pathId = PathManager_RegisterCarObject(path, &position.x, &position.y, &position.z, 0, driver.p, -1);
         if (pathId == -1) DebugPrintf("clEnemyThink : entry error.\n");

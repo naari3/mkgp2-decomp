@@ -208,7 +208,7 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
 extern int ItemCollision_Check(ItemObject *self);
-extern void ItemObject_DispatchVtable18_GetState(void *kart);
+extern void KartDriver_CancelItem(void *kart);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
 extern void SpriteSlot_Container_Free(void *self);
 
@@ -398,7 +398,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
         case 3:
         case 5:
             if (hit == 1) {
-                ItemObject_DispatchVtable18_GetState(ItemTracker_GetTargetKart(self));
+                KartDriver_CancelItem(ItemTracker_GetTargetKart(self));
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
             ItemTracker_SetTrackPhase(self, 1);
@@ -427,7 +427,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             case 3:
             case 5:
                 if (hit == 1) {
-                    ItemObject_DispatchVtable18_GetState(ItemTracker_GetTargetKart(w->sub));
+                    KartDriver_CancelItem(ItemTracker_GetTargetKart(w->sub));
                     ItemHit_Dispatch(w->sub, 0, 0, 0);
                     w->hits++;
                     if (w->hits >= 3) {
