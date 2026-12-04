@@ -3,13 +3,7 @@ void operator delete(void *) throw();
 extern "C" void SpriteHandle_ResetAll(void);
 extern "C" void PreloadResource(int);
 
-class clAdjustment {
-public:
-    virtual ~clAdjustment();
-    clAdjustment(int value);
-    int count;
-    int arg;
-};
+#include "game/types/clAdjustment.h"
 
 extern "C" const int resourceIds[4] = {0, 1, 3, 2};
 
@@ -17,9 +11,9 @@ clAdjustment::~clAdjustment() {
     SpriteHandle_ResetAll();
 }
 
-clAdjustment::clAdjustment(int value) {
+clAdjustment::clAdjustment(int mode) {
     count = 4;
-    arg = value;
+    arg = mode;
     for (int i = 0; i < count; ++i) {
         PreloadResource(resourceIds[i]);
     }

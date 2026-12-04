@@ -2053,6 +2053,16 @@ piece of the port's C++ ABI bridge) and from typed members.
   clCSPartsTARanking, whose full class needs MenuNodeVector.h's PtrVector
   and types/PtrVec.h's PtrVec unified first (both define PtrVecBase; sharing
   PtrVec's base leaves PtrVecData's dtor out of line).
+  clAdjustment (12-04): one types/clAdjustment.h (clAdjustment.cpp,
+  CardCreate_Page.cpp). Left on purpose: clCSAnim (csAnim.c's full struct
+  vs CSParts.h's pad view) needs ResCtrl.h in every CSParts.h user, which
+  renumbers the @N labels of five units (RaceHudResultTA, clCSSceneAccolade,
+  PodiumPose, clCSPartsWindowArrow, clCSResultGP); merge_renames.py drops
+  their active:/extern: entries, so those blocks need fixing by hand.
+  clMnTaskManager: types/clMnTaskManager.h sees it through FlowSceneList (36
+  FlowScene.h users), a stand-in for clYTaskManager<clMnTaskInterface>'s
+  std::list; one class needs <list> in all of them. clMenuInput's second
+  copy (clCSSceneAttract.cpp) is part of a marked fakematch.
   std::exception / logic_error / length_error (7) differ only in
   the message holder (WarpErrorString, RingShared, ClStr, SceneString, all
   MSL's _RefCountedPtr<char>); one <stdexcept> header needs those holders
