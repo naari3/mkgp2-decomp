@@ -305,7 +305,7 @@ rename sections). What it showed:
 - 0x8011D890 Resource_LoadTexUV + ResourceSlot + SpriteHandlePool +
   SpriteHandle: merged 2026-12-04 into game/SpriteHandle.cpp (GC/2.6), no
   fakematch left (ResourceSlot_Load carries two assumed compiled-out
-  assertions). The float pool is not owned yet; docs/thread_tips.md, "Sprite handle TU".
+  assertions) and the float pool is owned; docs/thread_tips.md, "Sprite handle TU".
 
 Units that span a float pool boundary (`float_pool_bounds.py --check`, lane 1
 below 0x80180000, 2026-12-04). Most of the 44 hits are false positives: the
