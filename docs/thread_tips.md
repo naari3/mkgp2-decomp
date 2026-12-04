@@ -1095,6 +1095,8 @@ trees take about 10 GB with `--keep`.
 - `((void)0);` is what a compiled-out `assert()` leaves, so the three functions carry one `MOBJBUF_ASSERT(...)` each, marked ASSUMED in the source (which conditions were asserted cannot be recovered). General rule: when a function expands one level less than a sister of the same shape, try compiled-out assertions before `inline_depth`, wrappers or `auto_inline` pragmas. The same fixed SpriteHandle.cpp's ResourceSlot_Load / PreloadResource. It also replaced `#pragma inline_depth(7)` in nokonoko/BBox_HideAll.c (one assertion each in BBox_HideEntries and BBox_HideAll; the default depth under -inline deferred is deeper than 7, so a function that expands LESS than the default is a candidate).
 - KartItem.c (12-04): its unit flag `-inline noauto` is gone; the only function the default inliner pulled in was ItemHandler_Star (into RenderObj_ItemStateMachine). Four compiled-out assertions in ItemHandler_Star keep it out of line; three are not enough.
 - `-inline noauto` survey (12-04): EffectSteering.c and clMnTaskInterface.cpp build identically without it (flag dropped). Still needed: BBox.c (BBox_Insert inlines BBox_EnsureChild and the BBox ctor; BBox_Clear inlines DeleteOuter twice but no longer ~BBox / BBox_FreeEntries, so the expansion depth changes too), clFlowEntryBT.cpp (clFlowEntryBT_Update inlines Step; Step needs ten compiled-out assertions to stay out of line, nine are not enough, so the flag stays), clCSScenePlayDemo.cpp (DemoRace_Tick: same calls, one load offset differs; not found yet).
+- `#pragma auto_inline off` sweep (12-04): Item_OjamaFrame.c (one assertion in OrbitKart), StarItem.c (one in Item_SpawnHitBurstParticles), ItemEffectBus.c (four in Commit, three are not enough) and StrPcbDevice.c (one in StrPcb_InputTick) lost the pragma. StrPcbDevice.o now also emits a weak `~Stopwatch` copy that the linker drops (main.dol unchanged). clGame.c builds identically with plain `-inline deferred` (was `deferred,noauto`). Kept, with what was measured: AnimState.c (without the pragma the in-class PoolAnimState constructor is no longer inlined into AnimStatePool_Alloc; assertions in AnimState_Init and an explicit `inline` do not change that), ShadowCaster.cpp (needs 32 assertions in each of four functions), clFlowItem.cpp RefillChoice_MoveCursor (8 assertions), clInputJAMMA.cpp / clPCGrass.cpp / clFlowCourseBanner.h `dont_inline` (no assertion count up to 8 restores the caller; clPCGrass needs 32).
+- `noauto` sweep (12-04, every game unit with `-inline noauto` or `-inline deferred,noauto`, one at a time, main.dol checked): 33 units build identically without `noauto` and lost it (`deferred,noauto` became `deferred`, a plain `-inline noauto` was dropped). Still needed, each changes main.dol: SceneRoleRender.cpp, clMrrDisp2.cpp, ISESlot.c, clFlowRoulette.cpp, RankLog.cpp, clFlowNamcam.cpp, ReverseChallenge.cpp, clMnCardT01.cpp, clMnPopup.cpp, clMnSystem01Battle.cpp, clMnSystem01.cpp, clMnSystem.cpp, clFlowEntryBT.cpp, clTimeupDisp.cpp, clCTaskManager.cpp, csSceneCoinMilage.cpp, RacePopups.cpp, clCSSceneCardBrowse.cpp, clFlowEntry.cpp, clFlowCard.cpp, clCSSceneCourceAdj.cpp, clCSScenePlayDemo.cpp, resultscene/resultscene_nm1.cpp, kartmove/KartMovement.cpp, bbox/BBox.c. Skipped: clFlow.cpp, clCSSceneAccoladeTA.cpp (claimed).
 - DObjGetNext and DObjGetMObj were units of their own right after the group, with `inline` copies and renames in three units. They are ordinary functions defined first in this file (source order DObjGetMObj, DObjGetNext): deferred inlining still inlines them into the walkers and emits them last, in reverse order.
 
 ## clNormal3D group 0x80030D48: Object.c now holds clNormal3D.c (2026-12-04)
@@ -1295,3 +1297,19 @@ Not done, with what is known:
   task's vtable; a deferred single file puts it behind (as in
   BattleContinueScene.o). Not explained yet; it blocks joining Update as the
   file is now.
+
+### More joins of 2026-12-04
+
+- `game/acLib.cpp` = acLib.cpp + acLib_nm1.cpp + acLib_tail.cpp
+  (join_units.py, nothing to fix).
+- `game/RoundResult.cpp` = RoundResult_Delete.c + RoundResult.cpp +
+  RoundResult_nm1.cpp. The class's `operator delete` is declared in the
+  class and defined first in the file: the out-of-line copy at 0x8024F40C
+  and the expansion in RoundResult_Destroy come from the one definition
+  (before: a C function in its own unit plus an inline copy in a macro).
+- A static initializer that only follows one unit's text is that file's own
+  `__sinit`: BattleContinueSceneTimer.cpp and clCSSceneNextRaceBTTimer.cpp
+  are folded into their files (define the dynamic const in the file, give
+  the unit the `.ctors` and `.sbss` ranges, rename `__sinit_<old>_cpp` in
+  symbols.txt). Left: PathFollowerCooldown.cpp (lane 3) and the clMnCard
+  ones (lane 2; CardCreditFlow needs `-sym on`, see docs/open_work.md).

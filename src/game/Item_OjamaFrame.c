@@ -1,4 +1,3 @@
-#pragma auto_inline off
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -28,12 +27,18 @@ extern float lbl_806D6C4C;
 extern float lbl_806D6C28;
 extern float lbl_806D6C50;
 
+/* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it
+ * keeps Item_Tick_OjamaFrame from auto-inlining this function, which the
+ * unit used to get from `#pragma auto_inline off`. */
+#define OJAMAFRAME_ASSERT(cond) ((void)0)
+
 void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
 {
     float m[16];
     Vec v;
     float t;
 
+    OJAMAFRAME_ASSERT(self != 0);
     switch (self->step) {
     case 0:
         GetSpawnPosition(&self->velocity, lbl_806D6C38, lbl_806D6C38, lbl_806D6C38);

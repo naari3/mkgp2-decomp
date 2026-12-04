@@ -1,4 +1,3 @@
-#pragma auto_inline off
 #include "game/objview/item_state_private.h"
 #include "game/StarItemPrivate.h"
 
@@ -23,6 +22,11 @@ extern const float lbl_806D63F8, lbl_806D63FC, lbl_806D6400;
 extern const float lbl_806D6404, lbl_806D6408, lbl_806D640C;
 extern const float lbl_806D6410, lbl_806D6414, lbl_806D6418, lbl_806D641C;
 
+/* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it
+ * keeps the two tick functions from auto-inlining this one, which the unit
+ * used to get from `#pragma auto_inline off`. */
+#define STARITEM_ASSERT(cond) ((void)0)
+
 void Item_SpawnHitBurstParticles(BurstItem *item, BurstItem *other, signed char kind, float yaw) {
     BurstEffect *effect;
     int count = 1;
@@ -30,6 +34,7 @@ void Item_SpawnHitBurstParticles(BurstItem *item, BurstItem *other, signed char 
     int i;
     BurstVec3 velocity;
 
+    STARITEM_ASSERT(item != 0);
     if (kind != 3) count = 5;
     signedKind = kind;
     for (i = 0; i < count; i++) {
