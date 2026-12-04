@@ -3134,7 +3134,7 @@
     "__ct__10KartDriverFiiPviii": "KartDriver_New_Full",
     "__ct__13TornadoEffectFUcP10KartDriverffiUcf": "TornadoEffect_Ctor",
     "__dt__21PtrVec<P10clNormal3D>Fv": "dtor_8020FFB0",
-    "__dt__17PtrVec<P7DemoObj>Fv": "dtor_80210014",
+    "__dt__27PtrVec<P16clMapEffectParts>Fv": "dtor_80210014",
     "Draw__13clCGameDemoDNFv": "clCGameDemoDN_Draw",
     "Update__13clCGameDemoDNFv": "clCGameDemoDN_Update",
     "__RTTI__11clJobRunner": "global:lbl_806D03A0",
@@ -3145,7 +3145,6 @@
     "@172": "global:lbl_803C37B0",
     "@173": "global:sdata_806D0358_data_804ECB7C",
     "@170": "global:sdata_806D0358_data_804ECB88",
-    "@390": "global:lbl_803C37BC",
     "@229": "@etb_80019CB8",
     "@230": "@eti_80029EB8",
     "@278": "@etb_80019CC0",
@@ -3154,9 +3153,7 @@
     "@329": "@eti_80029ED0",
     "@391": "@etb_80019CD0",
     "@392": "@eti_80029EDC",
-    "@401": "@etb_80019DE0",
     "@402": "@eti_80029EE8",
-    "@425": "@etb_80019DE8",
     "@426": "@eti_80029EF4"
   },
   "src/game/clCGameDemoYI.cpp": {
