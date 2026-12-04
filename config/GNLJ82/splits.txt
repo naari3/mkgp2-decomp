@@ -1137,15 +1137,10 @@ game/SceneModel_Init.cpp:
 	.text       start:0x80076494 end:0x8007660C
 
 game/Sci2Card.cpp:
-	extab       start:0x80008378 end:0x800083C0
-	extabindex  start:0x800212E4 end:0x80021320
-	.text       start:0x8007660C end:0x80076BBC
+	extab       start:0x80008378 end:0x800083C8
+	extabindex  start:0x800212E4 end:0x8002132C
+	.text       start:0x8007660C end:0x8007723C
 	.rodata     start:0x803114D0 end:0x803115F0
-
-game/Sci2Card_Tick.cpp:
-	extab       start:0x800083C0 end:0x800083C8
-	extabindex  start:0x80021320 end:0x8002132C
-	.text       start:0x80076BBC end:0x8007723C
 
 game/Sci2Card_SendCmds.c:
 	extab       start:0x800083C8 end:0x800083F0
