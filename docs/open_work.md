@@ -2048,8 +2048,9 @@ piece of the port's C++ ABI bridge) and from typed members.
   then needs no extsh). clFlowBtPlease reads its own labels for the track
   constants (MENUNODE_ZERO/ONE). Left: clFilterNode, whose inline Draw is
   emitted in clFlowGpPlease and csSceneCoinMilage with each unit's own
-  constants (six labels; one body would need a macro for each); clStringNode
-  (clFlowBtPlease vs clFlowCard, different constructors and TU constants);
+  constants (six labels; one body would need a macro for each).
+  clStringNode is one types/nsMenuUtilStringNode.h too (clFlowBtPlease,
+  clFlowCard; constructor (x, y, text, delay)).
   clCSPartsTARanking, whose full class needs MenuNodeVector.h's PtrVector
   and types/PtrVec.h's PtrVec unified first (both define PtrVecBase; sharing
   PtrVec's base leaves PtrVecData's dtor out of line).
