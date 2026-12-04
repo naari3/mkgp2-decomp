@@ -18,12 +18,7 @@
 #include "game/types/clShadow.h"
 #include "game/types/KartDriver.h"
 
-struct CarObject {
-    unsigned char data[0x104];
-    struct ItemSelect *itemSelect;
-    unsigned char data108[0x118 - 0x108];
-    CarObject (int displayIdx, int charId, float x, float y, float yaw, int ccClass, int variant, int human, int team, int local, int ghost);
-};
+#include "game/types/CarObject.h"
 
 #include "game/types/PathManager.h"
 
