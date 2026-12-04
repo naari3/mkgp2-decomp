@@ -867,14 +867,9 @@ game/autodata/data_803F9D10.c:
 	.data       start:0x803F9D10 end:0x803F9DAC
 
 game/ItemSelect_Pending.c:
-	extab       start:0x80007DC0 end:0x80007DD8
-	extabindex  start:0x80020D5C end:0x80020D80
-	.text       start:0x8006012C end:0x800604BC
-
-game/ItemSelect_DrawUIHelperIfActive.c:
-	extab       start:0x80007DD8 end:0x80007DE0
-	extabindex  start:0x80020D80 end:0x80020D8C
-	.text       start:0x800604BC end:0x800604E8
+	extab       start:0x80007DC0 end:0x80007DE0
+	extabindex  start:0x80020D5C end:0x80020D8C
+	.text       start:0x8006012C end:0x800604E8
 
 game/ItemBox_ProcessPickup.c:
 	extab       start:0x80007DE0 end:0x80007DE8
