@@ -3681,7 +3681,7 @@ game/EnemyItemTable.c:
 	extabindex  start:0x800282D4 end:0x800282EC
 	.text       start:0x801DB800 end:0x801DB928
 
-game/EnemyItemTable_ReleaseAux.c:
+game/EnemyItemTableAux.c:
 	extab       start:0x800156FC end:0x8001570C
 	extabindex  start:0x800282EC end:0x80028304
 	.text       start:0x801DB928 end:0x801DB994
@@ -3702,7 +3702,7 @@ game/PathData.c:
 	extabindex  start:0x8002837C end:0x800283A0
 	.text       start:0x801DC510 end:0x801DC630
 
-game/PathFollower_ReleaseAuxAlloc.c:
+game/PathFollowerAux.c:
 	extab       start:0x80015920 end:0x80015930
 	extabindex  start:0x800283A0 end:0x800283B8
 	.text       start:0x801DC630 end:0x801DC69C
@@ -3740,7 +3740,7 @@ game/autodata/data_804E21B0.c:
 game/autodata/rodata_803BD08C.c:
 	.rodata     start:0x803BD08C end:0x803BD0EC
 
-game/EnemyParam_Constants.c:
+game/EnemyParamAux.c:
 	extab       start:0x800159E8 end:0x800159F8
 	extabindex  start:0x8002849C end:0x800284B4
 	.text       start:0x801DE7B0 end:0x801DE848
