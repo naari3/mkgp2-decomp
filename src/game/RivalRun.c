@@ -1263,13 +1263,8 @@ typedef struct RRRivalInfo {
     int farWeight[3];   /* 0x28 */
 } RRRivalInfo;
 
-typedef struct RRKartRender {
-    unsigned char pad0[0x24C];
-    int lap;            /* 0x24C */
-} RRKartRender;
-
 static inline int RR_Lap(void *r) {
-    return ((RRKartRender *)r)->lap;
+    return ((KartDriver *)r)->a24C;
 }
 
 #define RR_INFO(self) ((RRRivalInfo *)(self)->info)
