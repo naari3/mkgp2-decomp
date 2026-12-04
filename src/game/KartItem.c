@@ -2875,26 +2875,7 @@ return root;
 
 /* ==== game/KartDriver_Render.c (0x80042350) ==== */
 #include "game/types/Vec.h"
-typedef unsigned long long ItemEffectMask;
-typedef struct ItemEffectBus {
-void *driver;
-unsigned char bonkPending;
-unsigned char pad05[3];
-unsigned int eventFlags;
-unsigned int pad0C;
-ItemEffectMask mask;
-ItemEffectMask snapshot;
-unsigned char positionPending;
-unsigned char pad21[3];
-float timer24;
-float timer28;
-int actionMode;
-float position[3];
-float bonkPosition[3];
-float timer48;
-int pad4C;
-int tornadoCooldown;
-} ItemEffectBus;
+#include "game/ItemEffectBusPrivate.h"
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
