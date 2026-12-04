@@ -7,7 +7,6 @@ extern void clDrawMan_AddSorted(void *mgr, void (*fn)(), void *obj,
 extern void TornadoEffect_RenderCallback(void *e);
 
 extern void *g_drawManager;
-extern const float lbl_806D28E4;
 
 #pragma exceptions on
 
@@ -19,7 +18,7 @@ void TornadoEffect_SubmitRender(TornadoEffect *self) {
         Object_GetJObjPositionVec(self->model, &pos);
         clDrawMan_AddSorted(g_drawManager == 0 ? 0 : g_drawManager,
                             (void (*)())TornadoEffect_RenderCallback, self->model,
-                            pos.x, pos.y, pos.z, lbl_806D28E4);
+                            pos.x, pos.y, pos.z, 30.0f);
     }
 }
 

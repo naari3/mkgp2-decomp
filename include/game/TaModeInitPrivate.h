@@ -13,10 +13,7 @@ void operator delete(void *);
 
 #include "game/types/clShadow.h"
 
-struct CarObject {
-    unsigned char data[0x118];
-    CarObject (int displayIdx, int charId, float x, float y, float yaw, int ccClass, int variant, int human, int team, int local, int ghost);
-};
+#include "game/types/CarObject.h"
 
 #include "game/types/PathManager.h"
 

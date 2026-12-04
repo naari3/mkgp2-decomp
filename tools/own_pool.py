@@ -183,7 +183,7 @@ def compile_unit(unit, rostr=False):
 def check(unit, obj, lo, hi, name2addr, rd, renames):
     base = re.sub(r'\.(c|cpp|cp)$', '', unit)
     t = Elf(os.path.join(ROOT, 'build', VER, 'obj', base + '.o')); o = Elf(obj)
-    pool = o.data('.sdata2')
+    pool = o.data('.sdata2'); pad8 = None
     if not pool: return 'no .sdata2 in the compiled object (literals are not in this unit?)'
     if len(pool) > hi - lo: return 'compiled pool is longer than the run (%#x > %#x)' % (len(pool), hi - lo)
     if pool != rd(lo, len(pool)): return 'pool bytes differ (order of literals)'
@@ -194,7 +194,7 @@ def check(unit, obj, lo, hi, name2addr, rd, renames):
         rest = rd(lo + len(pool), hi - lo - len(pool))
         if rest.strip(b'\0') or hi - lo - len(pool) >= 8 or (hi - ((lo + len(pool) + 3) & ~3)) and hi % 8:
             return 'compiled pool is shorter than the run (%#x < %#x): unused entries' % (len(pool), hi - lo)
-        if hi - ((lo + len(pool) + 3) & ~3): return 'PAD8'
+        if hi - ((lo + len(pool) + 3) & ~3): pad8 = 'PAD8'
     if lo % o.align('.sdata2'): return 'pool alignment %d but run starts at %#x' % (o.align('.sdata2'), lo)
     sd = o.index('.sdata2')
     # tools/postprocess_sdata2.py names the literals the text reads; one that
@@ -240,7 +240,7 @@ def check(unit, obj, lo, hi, name2addr, rd, renames):
                     return 'literal at %s+%#x reads %#x, target %s' % (fn, off, lo + v + add, tn)
             elif tn in name2addr and lo <= name2addr[tn] < hi:
                 return '%s+%#x still reads %s through a symbol' % (fn, off, tn)
-    return None
+    return pad8
 
 
 def carve(lo, hi, af, arange, name2addr, pad8=False):
@@ -274,7 +274,20 @@ def carve(lo, hi, af, arange, name2addr, pad8=False):
     if after and hi % 8 and any('aligned(8)' in p or re.search(r'\b(char|double|long long)\b', p) for ad, p in after):
         return 'tail of %s may be 8-aligned but would start at %#x' % (af, hi)
     if pad8 and not (after and re.search(r'aligned\(8\)|\bdouble\b', ''.join(p for ad, p in after))):
-        return 'pool ends 4 bytes before %#x and the tail is not certain to be 8-aligned' % hi
+        # make the tail 8-aligned: its first object gets the attribute (MWCC
+        # ignores it on pointer types)
+        if not after and not hi % 8:
+            # the next unit owns its pool: fine when its own .sdata2 is 8-aligned
+            m = re.search(r'^(\S+):\n(?:\t.*\n)*?\t\.sdata2 +start:0x%08X ' % hi, open(SPLITS).read(), re.M)
+            bo = m and os.path.join(ROOT, 'build/GNLJ82/src', os.path.splitext(m.group(1))[0] + '.o')
+            if bo and os.path.exists(bo) and Elf(bo).align('.sdata2') == 8: pad8 = False
+            else: return 'pool ends 4 bytes before %#x and the unit there is not 8-aligned' % hi
+        elif not after or hi % 8: return 'pool ends 4 bytes before %#x and nothing there can be 8-aligned' % hi
+        if not pad8: first, n = '', 1
+        else: first, n = re.subn(r'^(const (?:unsigned |signed )?(?:char|short|int|long|float) \w+(?:\[[^\]\n]*\])*)( =)',
+                           r'\1 __attribute__((aligned(8)))\2', after[0][1], count=1, flags=re.M)
+        if n != 1: return 'pool ends 4 bytes before %#x and the first object of the tail cannot take aligned(8)' % hi
+        if pad8: after[0] = (after[0][0], '/* 8-aligned in the original: the unit before ends 4 bytes earlier */\n' + first)
     sp = open(SPLITS).read()
     block = '%s:\n\t%-11s start:0x%08X end:0x%08X\n' % (af, '.sdata2', ulo, uhi)
     if block not in sp: return 'splits.txt entry of %s not in the expected form' % af

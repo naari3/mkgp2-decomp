@@ -6,10 +6,6 @@ C_REGION_BEGIN
 #include "game/types/Vec.h"
 
 /* Constants shared by the effect's animation and render functions. */
-extern const float lbl_806D28C8; /* 0.0f */
-extern const float lbl_806D28CC; /* 1.0f */
-extern const float lbl_806D28D0;
-extern const float lbl_806D28F8;
 extern unsigned int TornadoEffect_rodata_802EDC30[];
 #define TE_SPAWN_POS (*(const Vec *)TornadoEffect_rodata_802EDC30)
 void DrawEffect_SetBytePairD4D5(void *, signed char, signed char);

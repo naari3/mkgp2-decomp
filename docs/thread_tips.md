@@ -1121,3 +1121,22 @@ trees take about 10 GB with `--keep`.
   - Padding inside a pool (a float, 4 bytes of padding, a double): mwld closed it for game/TaMode_FrameUpdate.cpp and game/clSpriteViewer.cpp (the double moved down by 4), but not for 8 other units of the same shape in the same build (MemoryManager_TimedFree, CalcSoundDirection, RaceContext, ShadowAreaMgr, clKPThunder, TaPassword, ClStream, snd_math). Not understood. The tool refuses the shape; the two units were put back (their ranges are the small files sdata2_806D4830.c and sdata2_806DA058.c).
   - TaMode_FrameUpdate.cpp with literals but WITHOUT its pool also broke the link (4 zero bytes in front of its third extabindex entry), so its sources went back to the named constants too.
 - Reasons of the units left over after the second run (12-04): 33 declare a label as something else (ints, `char[2]` built from numbers, 8-byte doubles declared as two ints), 26 get another literal order, 13 end 4 bytes before an autodata tail that is not certain to be 8-aligned, 8 compile a longer pool than the run, 5 change another section.
+
+Third batch (2026-12-04, 12 units): a pool that ends 4 bytes before an
+8-aligned neighbour is now taken when the tail of the autodata file can be
+made 8-aligned (`__attribute__((aligned(8)))` on its first object) or when
+the next unit owns a pool whose built .sdata2 has alignment 8. `check()` used
+to return `PAD8` before comparing the text, so such units reached the build
+unchecked: fixed. TornadoEffect_Tick showed that a literal is not always
+equal to the extern it replaces: `old + lbl` gave `fadds f0,f31,f0`, `old +
+0.1f` (and `0.1f + old`) gave `fadds f0,f0,f31`; a local `float step = 0.1f`
+restores the order. The tool rewrites CRLF files with LF.
+
+Units left with "pool bytes differ (order of literals)" (26): the pool is in
+generation order, so for these the source order of the functions is not the
+original one even though .text matches (ISESlot.c: pool 0.0, 8.0, -1.0, 1.0,
+10.0 says ISESlot_FrameUpdate was generated before
+ItemSpawner_TimedRemapAndSpawn, whose .text is earlier). The remedy is the
+one of docs/matching_rules.md for extab order (an included file gives the
+.text slot, the source position gives the generation slot); the pool is a
+second witness of the generation order next to extab.

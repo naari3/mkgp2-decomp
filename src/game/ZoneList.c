@@ -18,7 +18,6 @@ C_REGION_END
 #include "game/types/ZoneVolume.h"
 
 extern "C" {
-extern const float lbl_806D6E50;
 extern float Vec3_Magnitude(const Vec3 *v);
 extern void Vec3_Normalize(const Vec3 *in, Vec3 *out);
 extern void Vec3_Subtract(const Vec3 *a, const Vec3 *b, Vec3 *out);
@@ -26,14 +25,12 @@ extern float Vec3_Dot(const Vec3 *a, const Vec3 *b);
 extern void *clCSSceneAttract_Create(void);
 }
 
-
 void *operator new(size_t size);
 
 void operator delete(void *p);
 
 extern "C" void Draw__10ZoneVolumeFv(void) {
 }
-
 
 struct clAreaData {
     clAreaData *next;
@@ -76,7 +73,6 @@ struct clAreaDataExact : clAreaData {
     clAreaDataExact(const ZoneSrc *src);
     virtual ~clAreaDataExact();
 };
-
 
 extern "C" int Contains__10ZoneVolumeFP4Vec3(ZoneVolume *l, Vec3 *pos) {
     clAreaData *z;
@@ -140,10 +136,10 @@ clAreaDataSimple::clAreaDataSimple(const ZoneSrc *src) {
     bottom = src->bottom;
     origin = src->p[0];
     u.x = src->p[1].x - src->p[0].x;
-    u.y = lbl_806D6E50;
+    u.y = 0.0f;
     u.z = src->p[1].z - src->p[0].z;
     v.x = src->p[3].x - src->p[0].x;
-    v.y = lbl_806D6E50;
+    v.y = 0.0f;
     v.z = src->p[3].z - src->p[0].z;
     lenU = Vec3_Magnitude(&u);
     lenV = Vec3_Magnitude(&v);
@@ -155,7 +151,6 @@ clAreaDataSimple::clAreaDataSimple(const ZoneSrc *src) {
     BoxZone_Extend(this, &src->p[2]);
     BoxZone_Extend(this, &src->p[3]);
 }
-
 
 /* __dt__10clAreaDataFv is clAreaData::~clAreaData (emitted here for the ctors' cleanup). */
 
@@ -174,10 +169,10 @@ clAreaDataExact::clAreaDataExact(const ZoneSrc *src) {
         p[2] = src->p[2];
         p[3] = src->p[3];
     }
-    p[0].y = lbl_806D6E50;
-    p[1].y = lbl_806D6E50;
-    p[2].y = lbl_806D6E50;
-    p[3].y = lbl_806D6E50;
+    p[0].y = 0.0f;
+    p[1].y = 0.0f;
+    p[2].y = 0.0f;
+    p[3].y = 0.0f;
     for (int i = 0; i < 4; i++) {
         Vec3 d;
         int j = i + 1;
@@ -236,7 +231,7 @@ unsigned char clAreaDataExact::Contains(Vec3 *pos) {
     }
     for (i = 0; i < 4; i++) {
         Vec3_Subtract(pos, &q->p[i], &d);
-        if (Vec3_Dot(&q->n[i], &d) < lbl_806D6E50) {
+        if (Vec3_Dot(&q->n[i], &d) < 0.0f) {
             return 0;
         }
     }
@@ -258,11 +253,11 @@ unsigned char clAreaDataSimple::Contains(Vec3 *pos) {
     }
     Vec3_Subtract(pos, &b->origin, &d);
     t = Vec3_Dot(&b->u, &d);
-    if (t < lbl_806D6E50 || t > b->lenU) {
+    if (t < 0.0f || t > b->lenU) {
         return 0;
     }
     t = Vec3_Dot(&b->v, &d);
-    if (t < lbl_806D6E50 || t > b->lenV) {
+    if (t < 0.0f || t > b->lenV) {
         return 0;
     }
     return 1;

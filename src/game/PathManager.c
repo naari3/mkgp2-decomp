@@ -3,6 +3,7 @@
 #include "game/types/PathParticipant.h"
 #include "game/types/PathCursor.h"
 #include "game/types/PathEntry.h"
+#include "game/types/PathManager.h"
 
 unsigned char Math_Segment2DIntersect(float ax, float ay, float bx, float by, float cx, float cy, float dx, float dy, float *outT, float *outPos) {
     float abx = bx - ax;
@@ -535,14 +536,9 @@ int Race_CompareKartProgress(PathParticipant *karts, int a, int b)
     return abs(nodeA + lapA * Path_GetTotalCount(karts)) - abs(nodeB + lapB * Path_GetTotalCount(karts));
 }
 
-typedef struct PathMgr {
-    PathCursor cursor;
-    PathEntry entries[8];
-    int bonusLap;  /* laps that already gave the timer bonus (PathManager_UpdateAll) */
-} PathMgr;
 
 /* 0x8003CEE4: forget the path node of kart `kart` (0..7). */
-void Path_ResetCursorForKart(PathMgr *self, int kart)
+void Path_ResetCursorForKart(PathManager *self, int kart)
 {
     if (PathManager_HasPathLoaded(self) && kart >= 0 && kart < 8) {
         self->entries[kart].node = -1;
@@ -558,7 +554,7 @@ extern const float lbl_806D24E8;
 void KartItem_SetField2ac(void *kart, int slot);
 
 
-int PathManager_RegisterCarObject(PathMgr *self, float *px, float *py, float *pz, void *obj,
+int PathManager_RegisterCarObject(PathManager *self, float *px, float *py, float *pz, void *obj,
                                   void *kart, int slot)
 {
     PathEntry *e;

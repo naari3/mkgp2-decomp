@@ -3,9 +3,6 @@
 /* keep emit order = target section layout (do not sort). */
 
 /* --- extern decls: sda21-referenced data --- */
-extern const float lbl_806D28CC;
-extern const float lbl_806D28D0;
-extern const float lbl_806D28F8;
 
 /* --- function index (5 fns, .text 0x800579D8..0x80057A8C) ---
  * [  0] 0x800579D8 size:0x28    global TornadoEffect_SetColorY
@@ -21,12 +18,12 @@ extern const float lbl_806D28F8;
 /* 0x800579D8 size:0x28 */
 void TornadoEffect_SetColorY(TornadoEffect *e, float y) {
     e->scaleMode = 1;
-    e->targetScale.x = lbl_806D28CC;
+    e->targetScale.x = 1.0f;
     e->targetScale.y = y;
-    e->targetScale.z = lbl_806D28CC;
-    e->scale.x = lbl_806D28CC;
+    e->targetScale.z = 1.0f;
+    e->scale.x = 1.0f;
     e->scale.y = y;
-    e->scale.z = lbl_806D28CC;
+    e->scale.z = 1.0f;
 }
 
 /* 0x80057A00 size:0x8 */
@@ -45,9 +42,9 @@ void TornadoEffect_TriggerWheelScaleAnim(TornadoEffect *e, float v) {
     e->wheelScaleMode = 1;
     e->targetWheelScale = v;
     if (e->targetWheelScale > e->wheelScale) {
-        e->wheelScaleStep = lbl_806D28D0;
+        e->wheelScaleStep = 0.1f;
     } else {
-        e->wheelScaleStep = lbl_806D28F8;
+        e->wheelScaleStep = (-0.1f);
     }
 }
 
