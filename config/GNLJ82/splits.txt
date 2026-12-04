@@ -2072,15 +2072,10 @@ game/BombItem.c:
 	extabindex  start:0x8002402C end:0x80024050
 	.text       start:0x800FBD88 end:0x800FCCAC
 
-game/HandOverItem_HandToHandTick.c:
-	extab       start:0x8000B77C end:0x8000B784
-	extabindex  start:0x80024050 end:0x8002405C
-	.text       start:0x800FCCAC end:0x800FD648
-
-game/HandOverItem_Tick.c:
-	extab       start:0x8000B784 end:0x8000B78C
-	extabindex  start:0x8002405C end:0x80024068
-	.text       start:0x800FD648 end:0x800FD784
+game/HandOverItem.c:
+	extab       start:0x8000B77C end:0x8000B78C
+	extabindex  start:0x80024050 end:0x80024068
+	.text       start:0x800FCCAC end:0x800FD784
 
 game/StarItem.c:
 	extab       start:0x8000B78C end:0x8000B7B4

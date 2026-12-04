@@ -741,7 +741,6 @@ config.libs = [
             Object(Matching, "game/ItemModelTables.c"),
             Object(Matching, "game/ItemObject_Tick_AwaitInitThenFree.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/AnimState.c", extab_padding=b""),  #g2
-            Object(Matching, "game/HandOverItem_Tick.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ItemRes_LookupDatPathByKey.c"),  #g2
             Object(Matching, "game/MathLib.c", mw_version="GC/2.0", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/VfxLaugh.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
@@ -766,7 +765,7 @@ config.libs = [
             Object(Matching, "game/ItemObject_Enraku.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemObject_KuppaShell.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/BombItem.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], extab_padding=b"\x00\x00"),
-            Object(Matching, "game/HandOverItem_HandToHandTick.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
+            Object(Matching, "game/HandOverItem.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Item_KinokoNoKona.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Item_SealMissile.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
             Object(Matching, "game/Item_KartPart.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
