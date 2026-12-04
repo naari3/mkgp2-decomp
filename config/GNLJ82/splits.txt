@@ -1854,20 +1854,9 @@ game/Item.c:
 	.sdata2     start:0x806D5AB8 end:0x806D5B60
 
 game/ItemTracker.c:
-	extab       start:0x8000B47C end:0x8000B49C
-	extabindex  start:0x80023BD0 end:0x80023C00
-	.text       start:0x800DD5FC end:0x800DD840
-
-game/ItemObject_GetByteAt0xEC.c:
-	.text       start:0x800DD840 end:0x800DD8D8
-
-game/ItemObject_WriteVectors.c:
-	extab       start:0x8000B49C end:0x8000B4AC
-	extabindex  start:0x80023C00 end:0x80023C18
-	.text       start:0x800DD8D8 end:0x800DD930
-
-game/ItemObject_SetByte18c.c:
-	.text       start:0x800DD930 end:0x800DD940
+	extab       start:0x8000B47C end:0x8000B4AC
+	extabindex  start:0x80023BD0 end:0x80023C18
+	.text       start:0x800DD5FC end:0x800DD940
 
 game/PreloadItemResources.c:
 	extab       start:0x8000B4AC end:0x8000B4B4
