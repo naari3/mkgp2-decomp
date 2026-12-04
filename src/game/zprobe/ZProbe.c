@@ -3,7 +3,7 @@
 extern ZProbe *g_zProbeList;
 extern void MemoryManager_TimedFree(void *p);
 
-ZProbe *dtor_8018F088(ZProbe *self, short flag) {
+ZProbe *__dt__6ZProbeFv(ZProbe *self, short flag) {
     ZProbe *it;
     if (self != 0) {
         if (g_zProbeList == self) {

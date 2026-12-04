@@ -9,7 +9,7 @@
    -RTTI on -rostr -inline deferred,auto, so the compiler emits the vtable,
    base list and RTTI, and generates the functions last to first: they are
    defined below in reverse address order. The weak FlowChildOwner dtor
-   (dtor_801CCA30) is emitted right after the constructor, which needs it for
+   (__dt__14FlowChildOwnerFv) is emitted right after the constructor, which needs it for
    its exception cleanup. */
 #include "game/types/size_t.h"
 #include "game/types/PlayerData.h"
