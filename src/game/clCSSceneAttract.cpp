@@ -796,43 +796,7 @@ void *clCSPartsExplain_Create(void);
 #define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/clSceneInterface.h"
 
-/* The attract scene. Its two constructors build the sequence of parts
- * (clTaskInterface pages) it then steps through. */
-class clCSSceneAttract : public clSceneInterface {
-public:
-    class clTaskInterface {
-    public:
-        clTaskInterface() {}
-        virtual ~clTaskInterface();
-        virtual void Release();
-        virtual void Update();
-        virtual void Draw();
-        virtual unsigned char IsDone();
-    };
-
-    clTaskInterface *scene;
-    int index;
-    unsigned int kind;
-    int loopCount;
-    unsigned char firstLoop;
-    int course;
-    int demoIndex;
-    char pad24[4];
-    float bannerT;
-    int bannerPhase;
-    int credits;
-    unsigned char creditChanged;
-    int f38;
-    unsigned char rumble;
-    int rogoShown;
-
-    clCSSceneAttract(int mode, void *arg);
-    clCSSceneAttract();
-    virtual ~clCSSceneAttract();
-    virtual void Destroy();
-    virtual void Update();
-    virtual void Draw();
-};
+#include "game/types/clCSSceneAttract.h"
 
 #include "game/types/NamCamCapture.h"
 
@@ -1760,7 +1724,6 @@ inline SprInst::~SprInst() {}
 inline void clCSSceneAttract::clTaskInterface::Draw() {}
 inline unsigned char clCSSceneAttract::clTaskInterface::IsDone() { return 1; }
 inline void clCSSceneAttract::clTaskInterface::Update() {}
-inline clCSSceneAttract::clTaskInterface::~clTaskInterface() {}
 inline void clCSSceneAttract::clTaskInterface::Release() {}
 
 #pragma use_lmw_stmw on

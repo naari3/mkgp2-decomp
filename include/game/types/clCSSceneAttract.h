@@ -1,0 +1,43 @@
+#ifndef GAME_TYPES_CLCSSCENEATTRACT_H
+#define GAME_TYPES_CLCSSCENEATTRACT_H
+#include "game/types/clSceneInterface.h"
+
+/* The attract scene. Its two constructors build the sequence of parts
+ * (clTaskInterface pages) it then steps through. */
+class clCSSceneAttract : public clSceneInterface {
+public:
+    class clTaskInterface {
+    public:
+        clTaskInterface() {}
+        virtual ~clTaskInterface() {}
+        virtual void Release();
+        virtual void Update();
+        virtual void Draw();
+        virtual unsigned char IsDone();
+    };
+
+    clTaskInterface *scene;
+    int index;
+    unsigned int kind;
+    int loopCount;
+    unsigned char firstLoop;
+    int course;
+    int demoIndex;
+    char pad24[4];
+    float bannerT;
+    int bannerPhase;
+    int credits;
+    unsigned char creditChanged;
+    int f38;
+    unsigned char rumble;
+    int rogoShown;
+
+    clCSSceneAttract(int mode, void *arg);
+    clCSSceneAttract();
+    virtual ~clCSSceneAttract();
+    virtual void Destroy();
+    virtual void Update();
+    virtual void Draw();
+};
+
+#endif /* GAME_TYPES_CLCSSCENEATTRACT_H */
