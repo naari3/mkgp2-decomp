@@ -3498,26 +3498,10 @@ game/miyazakiconsole/DbgMenu.cpp:
 	extabindex  start:0x80026A80 end:0x80026B1C
 	.text       start:0x801801CC end:0x80181790
 
-game/miyazakishare/DebugDrawMObj.c:
-	extab       start:0x80011B08 end:0x80011B70
-	extabindex  start:0x80026B1C end:0x80026BB8
-	.text       start:0x80181790 end:0x80182684
-
-game/mobjclass/MObjBuffer.cpp:
-	extab       start:0x80011B70 end:0x80011B90
-	extabindex  start:0x80026BB8 end:0x80026BE8
-	.text       start:0x80182684 end:0x80182A5C
-
 game/miyazakishare/DListUtil.c:
-	extab       start:0x80011B90 end:0x80011C38
-	extabindex  start:0x80026BE8 end:0x80026CE4
-	.text       start:0x80182A5C end:0x801869C8
-
-game/objview/DObjGetNext.c:
-	.text       start:0x801869C8 end:0x801869E0
-
-game/objview/DObjGetMObj.c:
-	.text       start:0x801869E0 end:0x801869F8
+	extab       start:0x80011B08 end:0x80011C38
+	extabindex  start:0x80026B1C end:0x80026CE4
+	.text       start:0x80181790 end:0x801869F8
 
 game/objview/clMRAirShip.cpp:
 	extab       start:0x80011C38 end:0x80011C84

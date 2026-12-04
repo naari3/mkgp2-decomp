@@ -697,17 +697,6 @@
     "@1603": "lbl_80371D60",
     "@1604": "lbl_8049155C"
   },
-  "src/game/mobjclass/MObjBuffer.cpp": {
-    "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
-    "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj"
-  },
-  "src/game/miyazakishare/DListUtil.c": {
-    "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj"
-  },
-  "src/game/miyazakishare/DebugDrawMObj.c": {
-    "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
-    "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj"
-  },
   "src/game/misc3d/Draw2D.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
