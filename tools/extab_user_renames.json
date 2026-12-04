@@ -3026,9 +3026,17 @@
     "@145": "lbl_803C3F3C",
     "@220": "jumptable_804EDB0C"
   },
-  "src/game/CoinReward.cpp": {
-    "@126": "@etb_8001A524",
-    "@127": "@eti_8002A08C"
+  "src/game/CoinMilage.cpp": {
+    "@110": "@etb_8001A514",
+    "@111": "@eti_8002A074",
+    "@116": "@etb_8001A51C",
+    "@117": "@eti_8002A080",
+    "@249": "@etb_8001A524",
+    "@250": "@eti_8002A08C",
+    "@259": "@etb_8001A52C",
+    "@260": "@eti_8002A098",
+    "@889": "@etb_8001A534",
+    "@890": "@eti_8002A0A4"
   },
   "src/game/clCrsDisp.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -9511,10 +9519,6 @@
   "src/game/ItemBox_ProcessPickup.c": {
     "@219": "@etb_80007DE0",
     "@220": "@eti_80020D8C"
-  },
-  "src/game/CoinMilestoneTable.cpp": {
-    "@44": "@etb_8001A52C",
-    "@45": "@eti_8002A098"
   },
   "src/game/FlowDispatcher.cpp": {
     "__nw__FUl": "Alloc",

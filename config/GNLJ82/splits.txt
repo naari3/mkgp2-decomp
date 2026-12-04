@@ -4175,34 +4175,21 @@ game/autodata/sdata2_806DAE98.c:
 game/autodata/sdata_806D0438.c:
 	.sdata      start:0x806D0438 end:0x806D0450
 
-game/CoinBonus.c:
-	extab       start:0x8001A514 end:0x8001A524
-	extabindex  start:0x8002A074 end:0x8002A08C
-	.text       start:0x802161C4 end:0x80216540
-
-game/AddCoinsFromExtraStage.c:
-	.text       start:0x80216540 end:0x80216568
-
-game/CoinReward.cpp:
-	extab       start:0x8001A524 end:0x8001A52C
-	extabindex  start:0x8002A08C end:0x8002A098
-	.text       start:0x80216568 end:0x80216908
-	.rodata     start:0x803C3F50 end:0x803C4B4C
+game/CoinMilage.cpp:
+	extab       start:0x8001A514 end:0x8001A53C
+	extabindex  start:0x8002A074 end:0x8002A0B0
+	.text       start:0x802161C4 end:0x802170F0
+	.ctors      start:0x802E893C end:0x802E8940
+	.rodata     start:0x803C3F50 end:0x803C4B90
+	.data       start:0x804EDB40 end:0x804EDB90
+	.bss        start:0x80679748 end:0x80679BA4
 	.sdata2     start:0x806DAEB0 end:0x806DAEC0
 
 game/autodata/sdata2_806DAEC0.c:
 	.sdata2     start:0x806DAEC0 end:0x806DAF40
 
-game/autodata/rodata_803C4B4C.c:
-	.rodata     start:0x803C4B4C end:0x803C4BA8
-
-game/CoinMilestoneTable.cpp:
-	extab       start:0x8001A52C end:0x8001A53C
-	extabindex  start:0x8002A098 end:0x8002A0B0
-	.text       start:0x80216908 end:0x802170F0
-	.ctors      start:0x802E893C end:0x802E8940
-	.data       start:0x804EDB40 end:0x804EDB90
-	.bss        start:0x80679748 end:0x80679BA4
+game/autodata/rodata_803C4B90.c:
+	.rodata     start:0x803C4B90 end:0x803C4BA8
 
 game/TextRow_SetAlpha.cpp:
 	.text       start:0x802170F0 end:0x8021713C
