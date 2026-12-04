@@ -1794,3 +1794,19 @@ What was learned:
 - tools/postprocess_extab_user.py no longer patches the extab word of
   MemoryManager_TimedFree: GC/2.6 writes 0x101A0000 by itself (bit 0x0002
   is set for about half of the game's functions, the ones that use floats).
+
+## texPalette.cpp (2026-12-04, fable thread)
+
+TEXBindPaletteEntry.c + TEXPaletteAccessors.c + TEXLoadPalette.cpp are the
+game's copy of the SDK's texture palette file, 0x8008E3E0..0x8008E9A0; the
+OSPanic of the version check names it "texPalette.cpp". One C++ unit with
+`-Cpp_exceptions on -use_lmw_stmw on -rostr` matched at the first compile
+(the per-function pragmas were only there because of the split), and its
+three strings are literals again (.rodata 0x80312FE8..0x80313044, formerly
+autodata). Types are the SDK's: TEXPalette (versionNumber, numDescriptors,
+descriptorArray), TEXDescriptor, TEXHeader (0x23 = unpacked), CLUTHeader
+(new header). The TPL* views in include/game/types (TPLPalette,
+TPLDescriptor; used by the clEnemyFace headers) are the same types and
+could be replaced by them. Sign of the join: three neighbouring units whose
+strings sit in one autodata block.
+
