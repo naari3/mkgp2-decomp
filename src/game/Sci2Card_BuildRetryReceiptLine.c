@@ -1156,13 +1156,8 @@ unsigned char option);
  * unit has a static initializer that registers them for destruction. */
 C_REGION_END
 #pragma cplusplus on
-class Stopwatch {
-public:
-    Stopwatch() {}
-    ~Stopwatch(); /* inline and empty (StrPcbLifetimePrivate.h); only declared here so that this unit emits no second copy with its own exception table entry */
-    void Start() { m_start = OSGetTick(); }
-    unsigned int m_start;
-};
+#define STOPWATCH_DTOR_EXTERN
+#include "game/types/Stopwatch.h"
 #pragma cplusplus reset
 C_REGION_BEGIN
 extern struct Stopwatch g_cardSaveStartTick;

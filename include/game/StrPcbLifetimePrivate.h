@@ -24,19 +24,7 @@ extern int g_strPcbRespLen;
 void *operator new(size_t size);
 void operator delete(void *ptr);
 
-class Stopwatch {
-public:
-    Stopwatch() {}
-    void Start() { m_start = OSGetTick(); }
-    ~Stopwatch() {}
-    float ElapsedMs()
-    {
-        return (float)(((OSGetTick() - m_start) << 3) / ((*(volatile unsigned int *)0x800000F8 >> 2) / 125000)) / 1000000.0f;
-    }
-
-private:
-    unsigned int m_start;
-};
+#include "game/types/Stopwatch.h"
 
 struct StrPcbBuffer {
     int *p;
