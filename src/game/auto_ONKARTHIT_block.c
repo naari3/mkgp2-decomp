@@ -1745,12 +1745,7 @@ C_REGION_END
 #include "game/types/KartAudioChannel.h"
 class clCarObject;
 class clHitReaction;
-struct Vec3c {
-    float x, y, z;
-    Vec3c() {}
-    Vec3c(float px, float py, float pz) : x(px), y(py), z(pz) {}
-    ~Vec3c() {}
-};
+#include "game/types/Vec3c.h"
 struct Owned8005278C {
     char opaque[0x24];
     Owned8005278C(bool);
