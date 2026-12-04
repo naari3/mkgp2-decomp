@@ -1,7 +1,14 @@
+/* The boot file, 0x8002D0B0..0x8002F9B4. Its own functions are
+ * ServiceButton_Handler, SetActiveCamera and BackupBuffer_InitAsTexture; the
+ * frame functions and BootDispatcher come from two included files, which
+ * with -sym on puts their code behind this file's (docs/thread_tips.md,
+ * "Boot TU, second part"). */
 #include "game/types/size_t.h"
 #pragma inline_max_size(10000)
 #include "game/BootDispatcher_private.h"
 #include "game/TestMenuPage.h"
+#include "game/types/ServiceMenu.h"
+#include "game/types/GXTexObj.h"
 
 extern "C" {
 unsigned long OSGetTick(void);
@@ -81,6 +88,13 @@ void ClSound_Update();
 void FrameUpdate();
 void CreditMgr_PollInsertAndPlay(int);
 unsigned char ServiceButton_Handler();
+unsigned char Sci2Card_IsIdleOrExhausted(void *);
+void AcLib_DisableCoinInput();
+void GXInitTexObj(GXTexObj *, void *, unsigned short, unsigned short, int, int, int, unsigned char);
+void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, unsigned char, int);
+extern int g_currentSceneState;
+extern unsigned char g_serviceButtonExtra;
+extern GXTexObj g_backupBufferTexObj;
 void PcbComm_Shutdown();
 void FreeMediaBuffers();
 void Sci2Card_Shutdown();
@@ -116,13 +130,6 @@ extern unsigned char g_memoryManagerReady, g_serviceEnable, vblank_flag;
 extern unsigned char g_vblankValue, g_serviceValue, g_serviceLatchAux96, g_serviceLatchAux97;
 extern unsigned char Boot_bss_806D0FA0, g_bootStatsOverlay, g_backupBufferCopyEnabled;
 extern BootTimer *g_bootTimer;
-/* The float pool 0x806D2290..0x806D22C0 is this file's, but one value in it
- * (0.0f at 0x806D22A0, between the tick conversion constant and 1/60) is
- * used by no code that survives, so the pool stays in autodata; see
- * docs/thread_tips.md. */
-extern const float lbl_806D2294, SAFE, lbl_806D22A8, lbl_806D22B4;
-extern const char lbl_806D22AC[4];
-extern const char lbl_806D2290[4];
 extern char g_backupBufferTexture[];
 extern BootVI HSD_VIData;
 extern BootColor g_frameClearColor;
@@ -193,7 +200,7 @@ static const char lbl_802E967C[0x18] = "max alloc memory %d[kb]";
 static const char lbl_802E9694[0x14] = "memory block     %d";
 
 static const char *g_bootNoticeLines[10] = {
-    lbl_802E8F48, lbl_806D2290, lbl_802E8F5C, lbl_802E8F80,
+    lbl_802E8F48, "", lbl_802E8F5C, lbl_802E8F80,
     lbl_802E8F8C, lbl_802E8FB0, lbl_802E8FD4, lbl_802E8FF8,
     lbl_802E901C, lbl_802E9040
 };
@@ -206,7 +213,6 @@ inline void *operator new(size_t n) { return Alloc(n); }
 inline void operator delete(void *p) { MemoryManager_TimedFree(p); }
 #endif
 
-#define SCOPEDTIMER_DIVISOR lbl_806D2294
 #include "game/types/ScopedTimer.h"
 #include "game/BootDispatcher_classes.h"
 struct BootTextBuffer {
@@ -221,7 +227,7 @@ static inline unsigned char BootState_IsDue(void)
     BootTimer *timer = g_bootTimer;
     if ((float)((OSGetTick() - timer->lastTick) * 8 /
                 (*(unsigned int *)0x800000F8 / 4 / 125000)) /
-            lbl_806D2294 >= SAFE) {
+            1e+06f >= (1.0f / 60.0f)) {
         return 1;
     }
     return 0;
@@ -238,320 +244,53 @@ static inline void SetBootColor(BootColor color) {
     HSD_VIData.color=color;
 }
 
-extern "C" void Frame_UpdatePerFrameState(void)
-{
+#include "game/BootDispatcher_frame.h"
+
+static inline void ServiceFrame() {
+    Timer_Decrement();
+    PCBComm_Process(1,1);
+    Frame_PostDrawOverlay();
+    Frame_UpdatePerFrameState();
+}
+
+/* The service button: with the test switch held it runs the service menu and
+ * reboots; alone it lets six frames pass and reports 1. */
+extern "C" unsigned char ServiceButton_Handler() {
+    if (g_currentSceneState==0x35) return 0;
+    if (g_serviceButtonExtra==1) return 0;
     void *card=Sci2Card_Singleton_Get();
-    if (card) {
-        unsigned char active;
-        if (!g_serviceEnable) active=0;
-        else if (g_serviceValue==1) active=0;
-        else active=1;
-        if (active==1) Sci2Card_Tick(card);
-    }
-    RefreshBootState();
-    void *input=GetInputManager();
-    if (input) InputObj_TickAndDispatch(input);
-    void *pcb=StrPcb_GetInstance();
-    if (pcb) StrPcb_OutputTick(pcb);
-    ClSound_Update();
-    FrameUpdate();
-    CreditMgr_PollInsertAndPlay(0);
-}
-
-extern "C" void Frame_PostDrawOverlay(void)
-{
-    if (g_bootStatsOverlay==1) {
-        OverlayText(1,12,28,lbl_802E9568,&g_bootState.f18);
-        OverlayText(1,12,29,lbl_802E9578,&g_bootState.f2C);
-    }
-    GXDrawDone();
-    ZProbe_SampleAll();
-    SetBootColor(g_frameClearColor);
-    HSD_VICopyXFBAsync(0);
-    HSD_VIDrawDoneXFBAll();
-    VIWaitForRetrace();
-    GXInvalidateTexAll();
-}
-
-extern "C" void Frame_PostDraw_BackupBuffer(void)
-{
-    fn_802D47E8();
-    SpriteHandlePool_GC();
-    if (g_frameHooks.end) g_frameHooks.end->Tick();
-    if (g_backupBufferCopyEnabled==1) {
-        ScopedTimer timer(21);
-        if ((unsigned int)g_backupBufferTexture & 31) {
-            DebugPrintf(lbl_802E950C);
-            return;
-        }
-        if (GXGetTexBufferSize(640,480,4,0,0)>0x96000) {
-            DebugPrintf(lbl_802E9538);
-            return;
-        }
-        GXSetTexCopySrc(0,0,640,480);
-        GXSetTexCopyDst(640,480,4,0);
-        GXCopyTex(g_backupBufferTexture,0);
-    }
-}
-
-extern "C" void Frame_Begin(void)
-{
-    if (g_frameHooks.begin) g_frameHooks.begin->Tick();
-    HSD_StartRender(0);
-}
-
-extern "C" void Game_Shutdown(void)
-{
-    GXDrawDone();
-    PcbComm_Shutdown();
-    FreeMediaBuffers();
-    CardTaskManager_Dtor(g_cardTaskManager,1);
-    g_cardTaskManager=0;
-    Sci2Card_Shutdown();
-    ClSound_Shutdown();
-    InputMgr_Shutdown();
-    StrPcb_Shutdown();
-    if (g_bootTextBuffer) MemoryManager_TimedFree(g_bootTextBuffer);
-    g_bootTextBuffer=0;
-    MemoryManager_Free(g_bootTextChars);
-    g_bootTextChars=0;
-    PlayStats_ShutdownStub();
-    Backup_Shutdown();
-    if (g_clGameInstance) ((BootShutdownObject *)g_clGameInstance)->Destroy(1);
-    g_clGameInstance=0;
-    AcLib_Shutdown();
-    char *tail=(char *)OSGetArenaHi()-256;
-    memset(tail,0,256);
-    *(int *)tail=1;
-    AmBoot_Reboot(0,tail);
-}
-
-#pragma cplusplus off
-#include "game/types/c_region.h"
-C_REGION_BEGIN
-static inline int BootOptionDisabled(unsigned char option) {
-    return option == 0;
-}
-C_REGION_END
-#pragma cplusplus reset
-
-#pragma push
-#pragma opt_propagation off
-extern "C" void BootDispatcher(unsigned char *serviceMode)
-{
-    g_dvdLoadCallback=BootStateStruct_RefreshIfDue;
-    unsigned int hid = PPCMfhid0();
-    PPCMthid0(hid | 0x200);
-    *serviceMode=0;
-    unsigned char service=0;
-    void *component=0;
-    unsigned int bootInfo[64];
-    AmBoot_GetSavedRegion(bootInfo);
-    int isService = bootInfo[0];
-    isService = (unsigned char)(isService == 1);
-    if (isService==1) { DebugPrintf(lbl_802E9588); service=1; }
-    BootError error;
-    memset(&error,0,24);
-    int mode = 1;
-    int serviceArg = isService;
-    error.code[0]=99;
-    error.code[1]=99;
-    error.code[2] = mode;
-    error.enabled = mode;
-    if (isService) mode=2;
-    if (AcLib_Init(serviceArg, mode, &error) == 0) {
-        component=AmBoot_GetRenderMode((~AmJvs_GetBaseStatus()>>5)&1);
-        BootState *state=AmSys_GetInfo();
-        AmCoin_SetCreditMax(255);
-        g_bootState=*state;
-    }
-    SceneFlow_InitCleanupList();
-    SceneFlow_SetCleanupTag(0);
-    g_frameHooks.begin=0;
-    g_frameHooks.end=0;
-    void *hi=OSGetArenaHi();
-    OSSetArenaLo(OSInitAlloc(OSGetArenaLo(),hi,2));
-    g_memoryManagerReady=1;
-    HSD_SetInitParameter(0,0x40000);
-    HSD_SetInitParameter(1,2);
-    g_serviceEnable=0;
-    vblank_flag=0;
-    g_vblankValue=1;
-    g_serviceValue=1;
-    g_serviceLatchAux96=0;
-    g_serviceLatchAux97=0;
-    HSD_InitComponent(component);
-    VIWaitForRetrace(); VIWaitForRetrace();
-    g_bootTimer=(BootTimer *)Alloc(4);
-    while (!AmSys_IsStarted()) {
-        BootWait wait;
-        wait.Start();
-        while (wait.Done() == 0) {}
-        RefreshBootState();
-    }
-    GameBoot_Init();
-    PlayStats_LoadOrInitForBoot();
-    RaceContext_EnsureSingleton();
-    if (g_backupData.receiptTest==1) Sci2Card_FlagReceiptTestEnable();
-    BackupData *config=&g_backupData;
-    unsigned char enabled=config->cardRwAvailable;
-    g_serviceEnable=enabled;
-    if (!enabled) g_serviceValue=1;
-    vblank_flag=1;
-    int disabled=BootOptionDisabled(config->cardRw);
-    g_serviceValue=enabled ? disabled : 1;
-    g_vblankValue=BootOptionDisabled(config->camera);
-    InputMgr_Init();
-    StrPcb_EnsureInstance();
-    BackupData *calibration = &g_backupData;
-    JvsInput_SetSteeringCalibration(calibration->steerCalib);
-    JvsInput_SetAccelCalibration(calibration->accelCalib);
-    JvsInput_SetBrakeCalibration(calibration->brakeCalib);
-    StrPcb_SetPositionTarget(StrPcb_GetInstance(),(short)calibration->posCalib);
-    StrPcb_SetIntensityMode(StrPcb_GetInstance(),config->steeringPower);
-    ClSound_InitSoundSystem();
-    clSound_setSystemVolume((unsigned char)((g_backupData.volume<<7)/15));
-    ClSound_SetGameVolume((unsigned char)((g_backupData.volume<<7)/15));
-    clSound_setAttractVolume((unsigned char)((g_backupData.effectsVolume<<7)/15));
-    ClStream_SetBus0Volume(g_backupData.soundMode);
-    ClStream_SetBus1Volume(g_backupData.soundOption);
-    Sci2Card_Singleton_GetOrCreate(0);
-    HSD_VISetBlack(0);
-    if (!g_bootTextBuffer) {
-        g_bootTextBuffer=new BootTextBuffer;
-        g_bootTextCols=640/g_bootTextBuffer->width+1;
-        g_bootTextRows=480/g_bootTextBuffer->height;
-        g_bootTextCells=g_bootTextCols*g_bootTextRows;
-        g_bootTextChars=(char *)AllocArray(g_bootTextCells);
-        memset(g_bootTextChars,0,g_bootTextCells);
-    }
-    TextRenderer_GetInstance();
-    int effect=g_backupData.cabinet-1;
-    StrPcb_BeginEffect(StrPcb_GetInstance(),effect);
-    StrPcb_DrainInputBuffer(StrPcb_GetInstance());
-    if (service==1) {
-        *serviceMode=1;
-        DebugPrintf(lbl_802E9598);
-        SpriteHandle_InitSystem();
-        return;
-    }
-    if ((~AmJvs_GetBaseStatus())&1) {
-        g_serviceEnable=0;
-        g_serviceValue=1;
-        vblank_flag=0;
-        g_vblankValue=1;
-        Boot_bss_806D0FA0=0;
-        DebugPrintf(lbl_802E95AC);
-    } else Boot_bss_806D0FA0=1;
-    SpriteHandle_InitSystem();
-    if (Boot_bss_806D0FA0==1) {
-        int card=1, other=1;
-        if (!g_serviceEnable || g_serviceValue==1) card=0;
-        if (!vblank_flag || g_vblankValue==1) other=0;
-        g_cardTaskManager=new BootCardManager(g_backupData.steeringPower!=0,card,other);
-        int state=CardTaskManager_Tick(g_cardTaskManager);
-        while (state==2) {
-            Frame_Begin();
-            CardTaskManager_RenderOverlay(g_cardTaskManager);
-            Frame_PostDraw_BackupBuffer();
-            Frame_PostDrawOverlay();
-            Frame_UpdatePerFrameState();
-            state=CardTaskManager_Tick(g_cardTaskManager);
-            if (ServiceButton_Handler()==1) {
-                DebugPrintf(lbl_802E95C0);
-                state=3;
+    if (card && !Sci2Card_IsIdleOrExhausted(card)) return 0;
+    if (InputMgr_GetPlayer(GetInputManager(),0)->IsHeld(0x800)) {
+        if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)) {
+            AcLib_DisableCoinInput();
+            ServiceMenu *menu=new ServiceMenu(11);
+            SetSyncTarget(0x35);
+            while (menu->pageId!=0x20) {
+                ServiceFrame(); menu->Tick(); menu->Draw();
             }
+            delete menu;
+            Game_Shutdown();
+            return 0;
         }
-        if (state==3) Game_Shutdown();
+    } else if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)) {
+        SetSyncTarget(0x35);
+        for (int i=0;i<6;i++) ServiceFrame();
+        return 1;
     }
-    CardTaskManager_Dtor(g_cardTaskManager,1);
-    g_cardTaskManager=0;
-    SpriteHandle_ResetAll();
-    DebugPrintf(lbl_802E95DC,DVDGetFSTLocation());
-    for (;;) {
-        BootState state=*AmSys_GetInfo();
-        if (((unsigned char *)&state)[0x14] && ((unsigned char *)&state)[0x15]) break;
-        BootWait wait;
-        wait.Start();
-        while (wait.Done() == 0) {}
-        RefreshBootState();
-    }
-    AcSock_CloseAll(); AmSrv_LinkARequest106(); InitGlobalTimer(); PCBComm_Init();
-    SetBootColor(g_frameClearColor);
-    BootPCBCheck_Init();
-    while (BootPCBCheck_Poll()) {
-        Frame_Begin();
-        BootPCBCheck_Display();
-        Frame_PostDraw_BackupBuffer();
-        Timer_Decrement(); PCBComm_Process(1,1);
-        Frame_PostDrawOverlay();
-            Frame_UpdatePerFrameState();
-        if (ServiceButton_Handler()==1) Game_Shutdown();
-    }
-    BootNotice_CheckEnterCondition();
-    if (!g_backupData.debugDisplay) {
-        SetSyncTarget(55);
-        BootNotice notice;
-        while (!notice.Done()) {
-            Frame_Begin();
-            notice.Draw();
-            for (int i=0;i<8;++i) SpriteHandle_DrawSingleLayer(i);
-            Frame_PostDraw_BackupBuffer();
-            Timer_Decrement(); PCBComm_Process(1,1);
-            Frame_PostDrawOverlay();
-            Frame_UpdatePerFrameState();
-        }
-    }
-}
-#pragma pop
-
-/* Keep this block here: a declaration behind BootDispatcher makes the
- * compiler emit the queued destructors of BootNotice and BootWait now, which
- * is where their exception tables are (docs/thread_tips.md). */
-extern "C" {
-void MemoryHeap_GetStats(void *heap, int *total, int *used, int *count);
-extern void *__OSCurrHeap;
-extern int BootStateStruct_RefreshIfDue_bss_806D0FA4;
-extern signed char g_bootTimerInitialized;
-}
-
-extern "C" void BootStateStruct_RefreshIfDue(void)
-{
-    if (!g_bootTimerInitialized) {
-        BootStateStruct_RefreshIfDue_bss_806D0FA4 = 0;
-        g_bootTimerInitialized = 1;
-    }
-    if (BootState_IsDue() == 1) {
-        BootTimer *timer;
-        AcLib_Update();
-        g_bootState = *AmSys_GetInfo();
-        timer = g_bootTimer;
-        timer->lastTick = OSGetTick();
-    }
-}
-
-extern "C" int HeapStats_DumpForTag(const char *tag)
-{
-    int total;
-    int used;
-    int count;
-
-    DebugPrintf(lbl_802E95F4);
-    MemoryHeap_GetStats(__OSCurrHeap, &total, &used, &count);
-    total /= 1024;
-    used /= 1024;
-    DebugPrintf(lbl_802E961C, total, tag, (float)total * lbl_806D22B4);
-    DebugPrintf(lbl_802E9634, used);
-    DebugPrintf(lbl_802E9644, count);
     return 0;
 }
 
-extern "C" int isJapanese(void)
-{
-    return 0;
+/* Sets frame hook `idx` (0 = begin, 1 = end) and returns the old one. */
+extern "C" BootHook *SetActiveCamera(int idx, BootHook *hook) {
+    BootHook *old = (&g_frameHooks.begin)[idx];
+    (&g_frameHooks.begin)[idx] = hook;
+    return old;
 }
 
-extern "C" void DebugLog_LvIdMsg(int lv, int id, const char *msg)
-{
-    DebugPrintf(lbl_802E9650, lv, id, msg);
+extern "C" GXTexObj *BackupBuffer_InitAsTexture(void) {
+    GXInitTexObj(&g_backupBufferTexObj, g_backupBufferTexture, 0x280, 0x1E0, 4, 0, 0, 0);
+    GXInitTexObjLOD(&g_backupBufferTexObj, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+    return &g_backupBufferTexObj;
 }
+
+#include "game/BootDispatcher_main.h"
