@@ -16,12 +16,6 @@ struct HudSprite2454 {
     HudTween *size, *rotation;
     HudByteTween *color;
 };
-struct HudSprite2457 {
-    void *vtable;
-    unsigned char visible;
-    char pad[3];
-    float x,y;
-};
 extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *, int);
 #include "game/types/tween_set_order.h"

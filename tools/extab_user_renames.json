@@ -6521,7 +6521,7 @@
     "@560": "lbl_803EF648",
     "#align4": ".rodata"
   },
-  "src/game/RenderOverlay_Draw.cpp": {
+  "src/game/clMslDisp_Update.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960"
   },
