@@ -1073,7 +1073,6 @@ config.libs = [
         "objects": [
             Object(Matching, "game/EnemyItemTable.c"),
             Object(Matching, "game/EnemyItemTable_ReleaseAux.c"),
-            Object(Matching, "game/EnemyItemTable_GetAux.c"),
             Object(Matching, "game/PathFollower_ReleaseAuxAlloc.c"),
             Object(Matching, "game/PathFollower_EnsureAuxAlloc.c"),
             Object(Matching, "game/AIItemSlot.c"),

@@ -3682,14 +3682,9 @@ game/EnemyItemTable.c:
 	.text       start:0x801DB800 end:0x801DB928
 
 game/EnemyItemTable_ReleaseAux.c:
-	extab       start:0x800156FC end:0x80015704
-	extabindex  start:0x800282EC end:0x800282F8
-	.text       start:0x801DB928 end:0x801DB95C
-
-game/EnemyItemTable_GetAux.c:
-	extab       start:0x80015704 end:0x8001570C
-	extabindex  start:0x800282F8 end:0x80028304
-	.text       start:0x801DB95C end:0x801DB994
+	extab       start:0x800156FC end:0x8001570C
+	extabindex  start:0x800282EC end:0x80028304
+	.text       start:0x801DB928 end:0x801DB994
 
 game/PathFollower.cpp:
 	extab       start:0x8001570C end:0x80015908
