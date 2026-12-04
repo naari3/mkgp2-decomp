@@ -11,7 +11,7 @@ public:
     ~BootWait() {}
     unsigned char Done() {
         return (float)(((OSGetTick()-start)*8)/
-            ((*(unsigned int *)0x800000F8/4)/125000))/1e+06f >= (1.0f / 60.0f);
+            ((*(unsigned int *)0x800000F8/4)/125000))/lbl_806D2294 >= SAFE;
     }
 };
 class BootCardManager {
@@ -51,9 +51,9 @@ public:
             unsigned int i;
             line = g_bootNoticeLines;
             for (i = 0, y = 32; i < 10; ++i, ++line, y += 36) {
-                DrawText(display, 78, y, 7, 1.0f, *line);
+                DrawText(display, 78, y, 7, lbl_806D22A8, *line);
             }
-            DrawText(display,588,24,7,1.0f,"%02d",remaining/60);
+            DrawText(display,588,24,7,lbl_806D22A8,lbl_806D22AC,remaining/60);
             DisplayContext_Flush(display);
         }
     }
