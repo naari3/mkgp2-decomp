@@ -4554,34 +4554,14 @@
     "__ct__11ChoiceOtherFP12ChoiceRenderi": "__ct__12clFaceEffectFP10KartRenderi",
     "__RTTI__16clCDispInterface": "global:data_804EE560_data_806D0798",
     "__RTTI__10clFRnkDisp": "global:data_804EE560_data_806D07A0",
-    "@126": "global:lbl_803DC328",
-    "@128": "global:lbl_803DC334",
-    "@127": "global:sdata_806D0728_data_804EE560",
-    "@203": "jumptable_804EE584",
-    "@138": "@etb_8001C940",
-    "@139": "@eti_8002ACD4",
-    "@204": "@etb_8001C948",
-    "@205": "@eti_8002ACE0",
-    "@208": "@etb_8001C950",
-    "@209": "@eti_8002ACEC",
-    "@247": "@etb_8001C968",
-    "@248": "@eti_8002ACF8",
-    "@274": "@etb_8001C9A4",
-    "@275": "@eti_8002AD04"
-  },
-  "src/game/KartChoiceChildDraw.cpp": {
-    "@45": "@etb_8001CA14",
-    "@46": "@eti_8002AD10"
-  },
-  "src/game/KartChoiceChildDtor.cpp": {
-    "__dl__FPv": "MemoryManager_TimedFree",
+    "@171": "global:lbl_803DC328",
+    "@173": "global:lbl_803DC334",
+    "@172": "global:sdata_806D0728_data_804EE560",
+    "@250": "jumptable_804EE584",
+    "@399": "global:lbl_803DC348",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
-    "@66": "global:lbl_803DC348",
-    "@34": "@etb_8001CA1C",
-    "@35": "@eti_8002AD1C",
-    "@60": "@etb_8001CA24",
-    "@61": "@eti_8002AD28"
+    "#preserve_comment": "1"
   },
   "src/game/ItemSelectChildSprite.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
