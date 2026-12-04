@@ -426,9 +426,13 @@
     "__ct__11TextManagerFv": "TexMgr_Init",
     "__dt__11TextManagerFv": "dtor_800869D0"
   },
-  "src/game/SpriteAnimParamBlock.c": {
+  "src/game/SpriteAnimParamBlock.cpp": {
     "extab_SpriteAnimParamBlock_Reload": "@etb_8001CDA4",
-    "extabindex_SpriteAnimParamBlock_Reload": "@eti_8002AF2C"
+    "extabindex_SpriteAnimParamBlock_Reload": "@eti_8002AF2C",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
+    "__ct__16SpriteAnimHandleFi": "SpriteAnimHandle_Create"
   },
   "src/game/Tachometer.c": {
     "extab_Tachometer_UpdateDisplaySpeed": "@etb_8000A074",
@@ -6165,12 +6169,6 @@
     "mixFlatS56": "lbl_803BEF20",
     "mixDepthS56": "lbl_803BEFA0",
     "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/SpriteAnimHandleCtor.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
-    "__ct__16SpriteAnimHandleFi": "SpriteAnimHandle_Create"
   },
   "src/game/SpriteGroupCreate.cpp": {
     "__nw__FUl": "Alloc",
