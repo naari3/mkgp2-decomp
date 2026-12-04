@@ -34,7 +34,6 @@ extern "C" const VsVec VSMode_FrameUpdate_rodata_80320D68 = { 0.0f, 0.0f, 0.0f }
 extern "C" const VsVec VSMode_FrameUpdate_rodata_80320D74 = { 0.0f, 0.0f, 0.0f };
 extern "C" const VsVec VSMode_FrameUpdate_rodata_80320D80 = { 0.0f, 0.0f, 0.0f };
 
-
 #include "game/types/clGameBattle.h"
 
 /* the unit's .bss block at 0x805D2AA8 */
@@ -111,7 +110,6 @@ extern CarObject* g_carObjects[];
 extern ItemSelect* g_itemSelects[];
 extern int g_carPathIds[];
 extern unsigned char VS_MODE[];
-extern const float lbl_806D47A4, lbl_806D47A8, lbl_806D47AC, lbl_806D47C0, lbl_806D47D0;
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_ccClass;
 extern int g_itemChoiceMode, g_vsMyPcb, g_vsMasterPcb, lbl_806D129C;
 extern unsigned char g_vsRandSeed[4];
@@ -214,7 +212,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK clMap()");
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     g_vsShadowLight = HSD_LObjLoadDesc(GetCourseDataPtr());
-    self->camera = new clShadow(lbl_806D47AC, lbl_806D47A8, 0x100, 0x100, g_vsShadowLight);
+    self->camera = new clShadow(1000.0f, 0.1f, 0x100, 0x100, g_vsShadowLight);
     SetActiveCamera(0, self->camera);
     g_raceCamera = self->camera;
     ProcessSystemTick("OK shadow!");
@@ -302,7 +300,7 @@ void VSMode_Init(void* self_)
     if (SyncSlot_GetHostSend())
         ((VSHostFlags*)(SyncSlot_GetHostSend() + 2))->ready = 0;
     self->lakitu = new LakituStart("jyugemu_start.dat", g_vsKartSlot,
-        lbl_806D47A4, lbl_806D47A4, lbl_806D47A4);
+        0.0f, 0.0f, 0.0f);
     LakituStart_SetCountdownHoldFrames(self->lakitu, 0x4E20);
     self->scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_vsKartSlot), -1)->full);
     self->flag = new JyugemuFlag(self->scene);
@@ -310,7 +308,7 @@ void VSMode_Init(void* self_)
     self->lapBanner = new FinalLapBanner(g_playerRenderObj);
     float projectionX, projectionZ;
     Scene3D_GetCameraPos(self->scene, &projectionX, &projectionZ);
-    projectionX += lbl_806D47D0;
+    projectionX += 10.0f;
     Scene3D_SetupProjection(self->scene, projectionX, projectionZ);
     CObj_UpdatePerspParam(self->scene, RaceScene_GetPerspFovyForCup());
     ProcessSystemTick("OK jugemu & etc!!");
@@ -341,7 +339,7 @@ void VSMode_Init(void* self_)
     HUD_RegisterOverlay(self->hud, 14, 0);
     if (IsTimerModeEnabled() == 1) HUD_RegisterOverlay(self->hud, 4, 0);
     HUD_RegisterOverlay(self->hud, 13, 0);
-    HudManager_SetScale(self->hud, lbl_806D47C0);
+    HudManager_SetScale(self->hud, 100.0f);
     HUD_RegisterOverlay(self->hud, 8, 0);
     HUD_RegisterOverlay(self->hud, 9, 0);
     HUD_RegisterOverlay(self->hud, 21, 0);
@@ -384,9 +382,9 @@ void VSMode_Init(void* self_)
     VSRaceRow (*row)[3][2] = VS_row(g_cupId);
     g_raceEnded = 0;
     g_finalRacePosition = 0;
-    g_bestLapTime = lbl_806D47A4;
-    g_currentLapTime = lbl_806D47A4;
-    g_totalRaceTime = lbl_806D47A4;
+    g_bestLapTime = 0.0f;
+    g_currentLapTime = 0.0f;
+    g_totalRaceTime = 0.0f;
     g_currentLap = 1;
     g_raceResultCode = -2;
     g_finalLapBannerShown = 0;
@@ -484,10 +482,6 @@ void SceneDrawList_Reset(void);
 void clRom_PurgeAll(void);
 void Tachometer_Destroy();
 void HitMessageOverlay_Destroy();
-
-
-
-
 
 }
 clGameBattle::~clGameBattle() {
@@ -756,7 +750,6 @@ void CoinSystem_TimedUpdate(void);
 void WeatherSystem_Update(void *weather);
 }
 
-
 static inline void *VsTitleStats(void)
 {
     return SINGLETON_INSTANCE(g_rankLog);
@@ -778,7 +771,6 @@ static inline void VsSeedRandom(void)
     lbl_806D1350 = SyncSlot_GetRecv()[0x1b];
     ReplayRandCursor_Reset(REG_ARGS1(0)); /* the callee ignores its parameter */
 }
-
 
 struct VsSyncBits {
     unsigned char phase : 5;

@@ -7,8 +7,6 @@
 /* refine if the real prototype matters for header consumers. */
 
 /* --- extern decls: sda21-referenced data --- */
-extern const float lbl_806D28C8;
-extern const float lbl_806D28CC;
 
 /* --- function index (1 fns, .text 0x800577FC..0x8005785C) ---
  * [  0] 0x800577FC size:0x60    global TornadoEffect_SetScalePairB0BC
@@ -23,7 +21,7 @@ extern const float lbl_806D28CC;
 /* --- asm function bodies (.text order = fn address order) --- */
 /* 0x800577FC size:0x60 */
 void TornadoEffect_SetScalePairB0BC(TornadoEffect *e, float a, float b) {
-    e->initialTireStrength = Saturate_Double(a, lbl_806D28C8, lbl_806D28CC);
-    e->tireRate = Saturate_Double(b, lbl_806D28C8, lbl_806D28CC);
+    e->initialTireStrength = Saturate_Double(a, 0.0f, 1.0f);
+    e->tireRate = Saturate_Double(b, 0.0f, 1.0f);
 }
 

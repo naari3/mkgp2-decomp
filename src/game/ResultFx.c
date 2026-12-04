@@ -18,7 +18,6 @@ typedef float Mtx[3][4];
 
 extern "C" {
 extern int g_cupId;
-extern const float lbl_806D77AC, lbl_806D77B0, lbl_806D77B8, lbl_806D7840, lbl_806D7860;
 extern const float lbl_806D788C, lbl_806D7890, lbl_806D7894, lbl_806D7898;
 extern void PreloadResource(int resId);
 extern void ReleaseResource(int resId);
@@ -33,7 +32,6 @@ extern void SpriteAnim_Draw(void *p);
 extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *p, void *tm, int n);
 }
-
 
 #include "game/types/InputPlayer.h"
 
@@ -78,15 +76,6 @@ extern InputPlayer *InputMgr_GetPlayer(void *, int);
 extern void SetRumbleMode(unsigned int ch, unsigned int mode, int duration);
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern const char lbl_806D77C4[4];
-extern const char lbl_806D780C[7];
-extern const char lbl_806D7824[5];
-extern const float lbl_806D77A8, lbl_806D77B4, lbl_806D77BC, lbl_806D77C0, lbl_806D77C8, lbl_806D77CC;
-extern const float lbl_806D77D0, lbl_806D77D4, lbl_806D77D8, lbl_806D77DC, lbl_806D77E0, lbl_806D77E4;
-extern const float lbl_806D77E8, lbl_806D77EC, lbl_806D77F0, lbl_806D77F4, lbl_806D77F8, lbl_806D77FC;
-extern const float lbl_806D7800, lbl_806D7804, lbl_806D7808, lbl_806D7814, lbl_806D7818, lbl_806D781C;
-extern const float lbl_806D7820, lbl_806D782C, lbl_806D7830, lbl_806D7844, lbl_806D7848, lbl_806D784C;
-extern const float lbl_806D7850, lbl_806D7854, lbl_806D7858, lbl_806D785C;
 extern const float lbl_806DA870, lbl_806DA874;
 }
 
@@ -106,9 +95,9 @@ int ResultFx_data_806CF690 = 335;
 inline clCSPartsInerface::clCSPartsInerface() {
     obj = 0;
     finished = 0;
-    x = lbl_806D77B0;
-    y = lbl_806D77B0;
-    alpha = lbl_806D77AC;
+    x = 0.0f;
+    y = 0.0f;
+    alpha = 1.0f;
 }
 
 #include "game/types/Handle.h"
@@ -118,8 +107,6 @@ inline clCSPartsInerface::clCSPartsInerface() {
 extern "C" HandleF *clMnPedalSprTask_Create(int a, int obj, int b);
 
 #include "game/types/SpriteRef.h"
-
-
 
 /* The cup trophy shown on the result screen. */
 #include "game/types/clCSPartsChallenge.h"
@@ -131,10 +118,10 @@ clCSPartsChallenge::clCSPartsChallenge() {
 
     cup = -1;
     state = 0;
-    t = lbl_806D77B0;
-    t2 = lbl_806D77B0;
+    t = 0.0f;
+    t2 = 0.0f;
     done = 0;
-    t3 = lbl_806D77B0;
+    t3 = 0.0f;
     cup = g_cupId;
     handle = 0;
     obj = 5;
@@ -149,9 +136,9 @@ clCSPartsChallenge::clCSPartsChallenge() {
     PreloadResource(0x14F5);
     PreloadResource(0x1CDA);
     PreloadResource(0x1CDD);
-    SpriteGroup_CreateOrInit(&anims[0], (const char *)&ResultFx_data_806CF688, 0, lbl_806D77B8, lbl_806D7840);
-    SpriteGroup_CreateOrInit(&anims[2], (const char *)&ResultFx_data_806CF68C, 1, lbl_806D7860, lbl_806D7840);
-    ((SpriteRef *)anims[2])->spr->t = lbl_806D77B0;
+    SpriteGroup_CreateOrInit(&anims[0], (const char *)&ResultFx_data_806CF688, 0, 320.0f, 120.0f);
+    SpriteGroup_CreateOrInit(&anims[2], (const char *)&ResultFx_data_806CF68C, 1, 302.0f, 120.0f);
+    ((SpriteRef *)anims[2])->spr->t = 0.0f;
     sprite = 0;
     PreloadResource(0x14E5);
     PreloadResource(0x1CDA);
@@ -341,7 +328,7 @@ void clCSPartsChallenge::DrawTitle(float a) {
     tm.font = 1;
     tm.advance = -3.0f;
     if (isJapanese() == 0) {
-        sprintf(buf, lbl_806D780C, GetTextureByIdAndLang(0x56, -1), GetTextureByIdAndLang(0x57, -1),
+        sprintf(buf, "%s%s%s", GetTextureByIdAndLang(0x56, -1), GetTextureByIdAndLang(0x57, -1),
                 GetTextureByIdAndLang(0x58, -1));
         len = strlen(buf);
         x = 320.0f - 10.5f * (0.5f * (len - 1));
@@ -369,7 +356,7 @@ void clCSPartsChallenge::DrawTitle(float a) {
         TexMgr_ApplyAlign(&tm);
         TextRenderer_Draw(ctx, &tm, obj);
         TexMgr_SetAlign(&tm, 0);
-        sprintf(buf, lbl_806D7824, GetTextureByIdAndLang(0x5A, -1), GetTextureByIdAndLang(0x5B, -1));
+        sprintf(buf, "%s%s", GetTextureByIdAndLang(0x5A, -1), GetTextureByIdAndLang(0x5B, -1));
         len = strlen(buf);
         x = 320.0f - 15.5f * (0.5f * (len - 1));
         TexMgr_SetPos(&tm, x, 400.0f);
@@ -409,7 +396,7 @@ void clCSPartsChallenge::DrawCaption(float a) {
     if (g_backupData.region == 0) {
         TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
         TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1));
-        TexMgr_SetTexture(&t2, lbl_806D77C4);
+        TexMgr_SetTexture(&t2, "");
         TexMgr_SetPos(&t0, 330.0f, 340.0f);
         TexMgr_SetPos(&t1, 330.0f, 374.0f);
         TexMgr_SetPos(&t2, 0.0f, 0.0f);

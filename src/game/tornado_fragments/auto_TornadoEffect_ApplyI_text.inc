@@ -8,10 +8,6 @@
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int TornadoEffect_bss_806D10A8;
-extern const float lbl_806D28CC;
-extern const float lbl_806D28D0;
-extern const float lbl_806D28F8;
-extern const float lbl_806D2914;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -79,9 +75,9 @@ static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag)
     case 0x19:
         if (!same) {
             e->scaleMode = 2;
-            e->targetScale.x = lbl_806D2914;
-            e->targetScale.y = lbl_806D2914;
-            e->targetScale.z = lbl_806D2914;
+            e->targetScale.x = 1.5f;
+            e->targetScale.y = 1.5f;
+            e->targetScale.z = 1.5f;
         }
         break;
     case 0x1B:
@@ -158,15 +154,15 @@ void TornadoEffect_ApplyItemVisual_Primary(TornadoEffect *e, int item, int eq)
         case 0x19:
         case 0x92:
             e->scaleMode = 2;
-            e->targetScale.x = lbl_806D28CC;
-            e->targetScale.y = lbl_806D28CC;
-            e->targetScale.z = lbl_806D28CC;
+            e->targetScale.x = 1.0f;
+            e->targetScale.y = 1.0f;
+            e->targetScale.z = 1.0f;
             break;
         case 0x98:
             e->scaleMode = 3;
-            e->targetScale.x = lbl_806D28CC;
-            e->targetScale.y = lbl_806D28CC;
-            e->targetScale.z = lbl_806D28CC;
+            e->targetScale.x = 1.0f;
+            e->targetScale.y = 1.0f;
+            e->targetScale.z = 1.0f;
             break;
         case 0x0E:
         case 0x10:
@@ -224,9 +220,9 @@ void TornadoEffect_ApplyItemVisual_Primary(TornadoEffect *e, int item, int eq)
             break;
         case 0x6B:
             e->scaleMode = 2;
-            e->targetScale.x = lbl_806D28CC;
-            e->targetScale.y = lbl_806D28CC;
-            e->targetScale.z = lbl_806D28CC;
+            e->targetScale.x = 1.0f;
+            e->targetScale.y = 1.0f;
+            e->targetScale.z = 1.0f;
             break;
         }
     }
@@ -236,11 +232,11 @@ void TornadoEffect_ApplyItemVisual_Primary(TornadoEffect *e, int item, int eq)
                 e->wheelScaleMode = 0;
             }
             e->wheelScaleMode = 1;
-            e->targetWheelScale = lbl_806D28CC;
+            e->targetWheelScale = 1.0f;
             if (e->targetWheelScale > e->wheelScale) {
-                e->wheelScaleStep = lbl_806D28D0;
+                e->wheelScaleStep = 0.1f;
             } else {
-                e->wheelScaleStep = lbl_806D28F8;
+                e->wheelScaleStep = (-0.1f);
             }
             e->drawSpecialEffect = 0;
         }

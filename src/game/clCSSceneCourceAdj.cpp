@@ -31,27 +31,6 @@ void Draw2D_SpriteScaledRotAlpha(void *, float, float, float, float, float, floa
 void Object_SetJObjPositionX(void *, float);
 void Object_SetJObjField40(void *, float);
 void HSD_CObjSetEyePosition(void *, const ViewerVec *);
-extern const float lbl_806D85E8;
-extern const float lbl_806D85EC;
-extern const float lbl_806D85F0;
-extern const float lbl_806D85F4;
-extern const float lbl_806D85F8;
-extern const float lbl_806D85FC;
-extern const float lbl_806D8600;
-extern const float lbl_806D8604;
-extern const float lbl_806D860C;
-extern const float lbl_806D8610;
-extern const float lbl_806D8618;
-extern const float lbl_806D8620;
-extern const float lbl_806D8628;
-extern const float lbl_806D862C;
-extern const float lbl_806D8630;
-extern const float lbl_806D8634;
-extern const float lbl_806D8638;
-extern const char lbl_806D8608[4];
-extern const char lbl_806D8614[4];
-extern const char lbl_806D861C[4];
-extern const char lbl_806D8624[4];
 }
 // The viewer owns this shared filename, model and adjustment-step pool.
 static const char lbl_80367F68[] = "MR_highway_short_A.dat";
@@ -104,7 +83,6 @@ void clCSSceneCourceAdj::Destroy() { delete this; }
 extern "C" {
 
 extern float Scene_8015BCC4_bss_806D1590;
-extern const float lbl_806D8648;
 void HSD_CObjSetInterest(void *, const ViewerVec *);
 void HSD_CObjSetRoll(void *, float);
 float HSD_CObjGetFov(void *);
@@ -125,18 +103,18 @@ extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
         g_adjViewerModel = new clNormal3D(resId, 0);
 
         if (!g_adjViewerScene || !g_adjViewerModel) return;
-        g_adjEyePos.x = lbl_806D85EC;
+        g_adjEyePos.x = 0.0f;
         g_adjEyePos.y = scale;
-        g_adjEyePos.z = lbl_806D85EC;
+        g_adjEyePos.z = 0.0f;
         void *camera = g_adjViewerScene->cobj;
         if (camera) {
             ViewerVec interest;
-            interest.x = lbl_806D85EC;
-            interest.y = lbl_806D85EC;
-            interest.z = lbl_806D85EC;
+            interest.x = 0.0f;
+            interest.y = 0.0f;
+            interest.z = 0.0f;
             HSD_CObjSetEyePosition(camera, &g_adjEyePos);
             HSD_CObjSetInterest(camera, &interest);
-            HSD_CObjSetRoll(camera, lbl_806D8648);
+            HSD_CObjSetRoll(camera, 1.5707964f);
             Scene_8015BCC4_bss_806D1590 = HSD_CObjGetFov(camera);
         }
     }
@@ -151,10 +129,10 @@ clCSSceneCourceAdj::~clCSSceneCourceAdj() {
 
 static inline float ViewerMul(float a, float b) { return a * b; }
 void clCSSceneCourceAdj::Update() {
-    if (InputMgr_GetPlayer(GetInputManager(),0)->GetAccelerator() > lbl_806D85E8) {
+    if (InputMgr_GetPlayer(GetInputManager(),0)->GetAccelerator() > 0.7f) {
         if (g_adjCourseRepeat < 0) g_adjCourseRepeat = 0;
         else if (++g_adjCourseRepeat > 20) g_adjCourseRepeat = 18;
-    } else if (InputMgr_GetPlayer(GetInputManager(),0)->GetBrake() > lbl_806D85E8) {
+    } else if (InputMgr_GetPlayer(GetInputManager(),0)->GetBrake() > 0.7f) {
         if (g_adjCourseRepeat > 0) g_adjCourseRepeat = 0;
         else if (--g_adjCourseRepeat < -20) g_adjCourseRepeat = -18;
     } else g_adjCourseRepeat = 0;
@@ -165,38 +143,38 @@ void clCSSceneCourceAdj::Update() {
         g_adjCourse = selected;
         const CourseAdjModelEntry *models = g_adjCourseModels;
         clCSSceneCourceAdj_LoadViewer(models[selected].res, models[selected].scale);
-        g_adjModelX = lbl_806D85EC;
-        g_adjModelZ = lbl_806D85EC;
+        g_adjModelX = 0.0f;
+        g_adjModelZ = 0.0f;
         return;
     }
     if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x400)) {
         if (++g_adjAxis >= 3) g_adjAxis = 0;
     } else {
         float axis = InputMgr_GetPlayer(GetInputManager(),0)->GetSteering();
-        if (axis > lbl_806D85F0) {
+        if (axis > 0.2f) {
             if (g_adjValueRepeat < 0) g_adjValueRepeat = 0;
             else if (++g_adjValueRepeat > 20) g_adjValueRepeat = 18;
-        } else if (axis < lbl_806D85F4) {
+        } else if (axis < (-0.2f)) {
             if (g_adjValueRepeat > 0) g_adjValueRepeat = 0;
             else if (--g_adjValueRepeat < -20) g_adjValueRepeat = -18;
         } else g_adjValueRepeat = 0;
     }
-    float step = lbl_806D85EC;
+    float step = 0.0f;
     if (g_adjValueRepeat == 1 || g_adjValueRepeat == 20) { const float *steps = viewerSteps; step = steps[g_adjAxis]; }
     if (g_adjValueRepeat == -1 || g_adjValueRepeat == -20) { const float *steps = viewerSteps; step = -steps[g_adjAxis]; }
-    if (InputMgr_GetPlayer(GetInputManager(),0)->IsHeld(0x2000)) step = ViewerMul(step, lbl_806D85F8);
-    if (lbl_806D85EC != step) {
+    if (InputMgr_GetPlayer(GetInputManager(),0)->IsHeld(0x2000)) step = ViewerMul(step, 10.0f);
+    if (0.0f != step) {
         switch (g_adjAxis) {
         case 0: g_adjModelX += step; break;
         case 1: g_adjModelZ += step; break;
         case 2: g_adjEyePos.y += step; break;
         }
     }
-    Draw2D_TextF0(1, lbl_806D85FC, lbl_806D8604 * (g_adjAxis + 1) + lbl_806D8600, lbl_806D8608);
-    Draw2D_TextF0(1, lbl_806D85FC, lbl_806D8600, "COURCE %03d", g_adjCourse);
-    Draw2D_TextF0(1, lbl_806D860C, lbl_806D8610, lbl_806D8614);
-    Draw2D_TextF0(1, lbl_806D860C, lbl_806D8618, lbl_806D861C);
-    Draw2D_TextF0(1, lbl_806D860C, lbl_806D8620, lbl_806D8624);
+    Draw2D_TextF0(1, 30.0f, 16.0f * (g_adjAxis + 1) + 60.0f, ">");
+    Draw2D_TextF0(1, 30.0f, 60.0f, "COURCE %03d", g_adjCourse);
+    Draw2D_TextF0(1, 50.0f, 76.0f, "X");
+    Draw2D_TextF0(1, 50.0f, 92.0f, "Y");
+    Draw2D_TextF0(1, 50.0f, 108.0f, "H");
     if (!g_adjViewerScene || !g_adjViewerModel) return;
     {
         Object_SetJObjPositionX(g_adjViewerModel, g_adjModelX);
@@ -207,8 +185,8 @@ void clCSSceneCourceAdj::Update() {
         int off = g_adjCourse * 36;
         off += (int)g_adjCourseModels;
         const CourseAdjModelEntry *entry = (const CourseAdjModelEntry *)off;
-        float size = lbl_806D8628 * entry->iconScale;
-        Draw2D_SpriteScaledRotAlpha(0, lbl_806D862C, lbl_806D8630, size, size, lbl_806D8634 * -entry->iconY, lbl_806D8638, entry->icon, 0);
+        float size = 2.0f * entry->iconScale;
+        Draw2D_SpriteScaledRotAlpha(0, 320.0f, 240.0f, size, size, 0.017453292f * -entry->iconY, 0.4f, entry->icon, 0);
         void *camera = g_adjViewerScene->cobj;
         if (camera) HSD_CObjSetEyePosition(camera, &g_adjEyePos);
     }

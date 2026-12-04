@@ -4,8 +4,6 @@ C_REGION_BEGIN
  * members have an empty dtor (dtor_80036E40), which gives the extab its
  * destroy-member actions. */
 
-extern const float lbl_806D28E0;
-
 C_REGION_END
 #pragma cplusplus on
 #pragma exceptions on
@@ -17,7 +15,7 @@ TornadoEffect::TornadoEffect(unsigned char a, KartDriver *b, float x, float y, i
     driver = b;
     effect = 0;
     x14 = 0;
-    wheelHeight = lbl_806D28E0;
+    wheelHeight = 1.0296825f;
     model = 0;
     TornadoEffect_InitDetails(this, b, x, y, z);
 }

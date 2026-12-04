@@ -135,7 +135,6 @@ void VfxSlot_Release(VfxSlot *self)
  * position. Flag bits: 1 = no depth bias, 2 = hidden, 8 = fixed position. */
 
 extern void *g_drawManager;
-extern const float lbl_806D4FF8;
 void VfxSlot_Render(VfxSlot *self);
 extern void Vec3_Copy(Vec *dst, const Vec *src);
 extern void cLNormal3DWrap_Slot_GetOrLoadJointTransform(void *slot, Vec *out);
@@ -161,7 +160,7 @@ void VfxSlot_RegisterDraw(VfxSlot *self)
     if (self->slot == 0 || !self->visible || ((flags = *(signed char *)&self->active) & 2)) {
         return;
     }
-    if (self->alpha <= lbl_806D4FF8) {
+    if (self->alpha <= 0.0f) {
         return;
     }
     if (!(flags & 8)) {
@@ -170,9 +169,9 @@ void VfxSlot_RegisterDraw(VfxSlot *self)
         Vec3_Copy(&pos, &self->fixedPos);
     }
     if (!(*(signed char *)&self->active & 1)) {  /* the flags byte is read signed here */
-        clDrawMan_AddSorted_DepthRange(DrawMan_Get(), (void (*)(void *))VfxSlot_Render, self, pos.x, pos.y, pos.z, lbl_806D4FF8);
+        clDrawMan_AddSorted_DepthRange(DrawMan_Get(), (void (*)(void *))VfxSlot_Render, self, pos.x, pos.y, pos.z, 0.0f);
     } else {
-        clDrawMan_AddSorted_NoDepthBias(DrawMan_Get(), (void (*)(void *))VfxSlot_Render, self, pos.x, pos.y, pos.z, lbl_806D4FF8);
+        clDrawMan_AddSorted_NoDepthBias(DrawMan_Get(), (void (*)(void *))VfxSlot_Render, self, pos.x, pos.y, pos.z, 0.0f);
     }
 }
 
@@ -245,7 +244,6 @@ void VfxSlot_TickAnim(VfxSlot *self, int update)
 /* Bind a VFX slot to a model resource: acquire a cLNormal3DWrap slot,
  * reset its animation and register the slot's draw callback. */
 
-extern const float lbl_806D5008;
 extern void *cLNormal3DWrap_Mgr_AcquireSlot(void *mgr, unsigned char resource, int flag);
 extern void cLNormal3DWrap_Slot_SetAnimSpeed(void *slot, float speed);
 extern void GetSpawnPosition(float *out, float x, float y, float z);
@@ -257,14 +255,14 @@ void VfxSlot_BindResource(VfxSlot *self, int resource)
     self->kind = 0x11;
     self->resource = resource;
     self->slot = cLNormal3DWrap_Mgr_AcquireSlot(g_normal3DWrapMgr, resource, 1);
-    cLNormal3DWrap_Slot_SetAnimSpeed(self->slot, lbl_806D4FF8);
-    self->scale = lbl_806D5008;
+    cLNormal3DWrap_Slot_SetAnimSpeed(self->slot, 0.0f);
+    self->scale = 1.0f;
     self->visible = 1;
-    self->alpha = lbl_806D5008;
-    GetSpawnPosition(&self->color.x, lbl_806D5008, lbl_806D5008, lbl_806D5008);
+    self->alpha = 1.0f;
+    GetSpawnPosition(&self->color.x, 1.0f, 1.0f, 1.0f);
     if (self->slot != 0) {
         self->animDone = 0;
-        self->animFrame = lbl_806D4FF8;
+        self->animFrame = 0.0f;
     }
     self->draw = VfxSlot_RegisterDraw;
 }
@@ -290,14 +288,14 @@ void VfxSlot_BindResourceEx(VfxSlot *self, int resource, int lit)
     if (lit == 0) {
         cLNormal3DWrap_Slot_SetRenderFlags(slot, 0x800);
     }
-    cLNormal3DWrap_Slot_SetAnimSpeed(slot, lbl_806D4FF8);
-    self->scale = lbl_806D5008;
+    cLNormal3DWrap_Slot_SetAnimSpeed(slot, 0.0f);
+    self->scale = 1.0f;
     self->visible = 1;
-    self->alpha = lbl_806D5008;
-    GetSpawnPosition(&self->color.x, lbl_806D5008, lbl_806D5008, lbl_806D5008);
+    self->alpha = 1.0f;
+    GetSpawnPosition(&self->color.x, 1.0f, 1.0f, 1.0f);
     if (self->slot != 0) {
         self->animDone = 0;
-        self->animFrame = lbl_806D4FF8;
+        self->animFrame = 0.0f;
     }
     self->draw = VfxSlot_RegisterDraw;
 }
