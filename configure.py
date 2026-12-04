@@ -950,7 +950,7 @@ config.libs = [
             Object(Matching, "game/PathManager_Init.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/PlayCamera_ShakeSpinDtors.c"),
             Object(Matching, "game/PCMtxBuf_Dtor.c"),
-            Object(Matching, "game/KartItem.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline noauto"]),
+            Object(Matching, "game/KartItem.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/TexMgr_Init.c"),
             Object(Matching, "game/GetCourseSectionType.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemUnlockGridResolve.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
