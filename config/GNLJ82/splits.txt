@@ -5882,20 +5882,10 @@ game/autodata/sdata_806D09C8.c:
 game/autodata/rodata_803F0A40.c:
 	.rodata     start:0x803F0A40 end:0x803F0AB0
 
-game/RoundResult_Delete.c:
-	extab       start:0x8001E958 end:0x8001E960
-	extabindex  start:0x8002B778 end:0x8002B784
-	.text       start:0x8024F40C end:0x8024F43C
-
 game/RoundResult.cpp:
-	extab       start:0x8001E960 end:0x8001E970
-	extabindex  start:0x8002B784 end:0x8002B79C
-	.text       start:0x8024F43C end:0x8024F588
-
-game/RoundResult_nm1.cpp:
-	extab       start:0x8001E970 end:0x8001E988
-	extabindex  start:0x8002B79C end:0x8002B7A8
-	.text       start:0x8024F588 end:0x8024F618
+	extab       start:0x8001E958 end:0x8001E988
+	extabindex  start:0x8002B778 end:0x8002B7A8
+	.text       start:0x8024F40C end:0x8024F618
 
 game/ItemBanner.cpp:
 	extab       start:0x8001E988 end:0x8001EBD4
@@ -6047,19 +6037,9 @@ game/autodata/rodata_803F13B8.c:
 	.rodata     start:0x803F13B8 end:0x803F141C
 
 game/acLib.cpp:
-	extab       start:0x8001F218 end:0x8001F220
-	extabindex  start:0x8002BAB4 end:0x8002BAC0
-	.text       start:0x80255000 end:0x80255154
-
-game/acLib_nm1.cpp:
-	extab       start:0x8001F220 end:0x8001F228
-	extabindex  start:0x8002BAC0 end:0x8002BACC
-	.text       start:0x80255154 end:0x802554DC
-
-game/acLib_tail.cpp:
-	extab       start:0x8001F228 end:0x8001F240
-	extabindex  start:0x8002BACC end:0x8002BAF0
-	.text       start:0x802554DC end:0x802557C0
+	extab       start:0x8001F218 end:0x8001F240
+	extabindex  start:0x8002BAB4 end:0x8002BAF0
+	.text       start:0x80255000 end:0x802557C0
 	.bss        start:0x80679E28 end:0x80679F00
 	.sbss       start:0x806D1AD0 end:0x806D1AD8
 

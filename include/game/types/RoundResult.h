@@ -5,10 +5,10 @@
  * RoundResult: what the race just finished leaves for the result, ending and
  * next-race scenes. One instance lives in the static buffer g_roundResultBuffer
  * (0x24 bytes); RoundResult_GetInstance builds it on first use and
- * RoundResult_Destroy clears it (game/RoundResult.cpp, RoundResult_nm1.cpp).
+ * RoundResult_Destroy clears it (game/RoundResult.cpp).
  *
  * ROUNDRESULT_IMPL: the constructor, destructor and the buffer's operator
- * new / delete, for the two units that define them.
+ * new / delete, for game/RoundResult.cpp, which has what they use.
  */
 typedef struct RoundResult RoundResult;
 struct RoundResult {
@@ -45,7 +45,9 @@ struct RoundResult {
         DebugPrintf(lbl_803F0A58);
     }
     ~RoundResult() { DebugPrintf(lbl_803F0A40); }
-    ROUNDRESULT_IMPL
+    /* The one instance lives in g_roundResultBuffer. */
+    static void *operator new(size_t) { void *p = g_roundResultBuffer; return p; }
+    static void operator delete(void *);
 #endif
 #ifdef __cplusplus
     /* Set by the accolade when the next race is known. */

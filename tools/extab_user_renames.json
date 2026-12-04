@@ -2767,10 +2767,11 @@
     "@538": "@eti_8002B76C"
   },
   "src/game/RoundResult.cpp": {
-    "@42": "@etb_8001E960",
-    "@43": "@eti_8002B784",
-    "@55": "@etb_8001E968",
-    "@56": "@eti_8002B790"
+    "@48": "@etb_8001E960",
+    "@49": "@eti_8002B784",
+    "@61": "@etb_8001E968",
+    "@62": "@eti_8002B790",
+    "__dl__11RoundResultFPv": "RoundResult_Delete"
   },
   "src/game/ItemBanner.cpp": {
     "__ct__9clRubDispFv": "clRubDisp_ctor",
@@ -6655,9 +6656,6 @@
     "__RTTI__11clJobRunner": "clJobRunner_RTTI_806CED90",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/RoundResult_nm1.cpp": {
-    "__dl__11RoundResultFPv": "RoundResult_Delete"
   },
   "src/game/clFlowChara.cpp": {
     "partialThresholds": "global:g_frameUnlockThresholds_Partial",

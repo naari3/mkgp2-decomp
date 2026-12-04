@@ -1297,3 +1297,19 @@ Not done, with what is known:
   task's vtable; a deferred single file puts it behind (as in
   BattleContinueScene.o). Not explained yet; it blocks joining Update as the
   file is now.
+
+### More joins of 2026-12-04
+
+- `game/acLib.cpp` = acLib.cpp + acLib_nm1.cpp + acLib_tail.cpp
+  (join_units.py, nothing to fix).
+- `game/RoundResult.cpp` = RoundResult_Delete.c + RoundResult.cpp +
+  RoundResult_nm1.cpp. The class's `operator delete` is declared in the
+  class and defined first in the file: the out-of-line copy at 0x8024F40C
+  and the expansion in RoundResult_Destroy come from the one definition
+  (before: a C function in its own unit plus an inline copy in a macro).
+- A static initializer that only follows one unit's text is that file's own
+  `__sinit`: BattleContinueSceneTimer.cpp and clCSSceneNextRaceBTTimer.cpp
+  are folded into their files (define the dynamic const in the file, give
+  the unit the `.ctors` and `.sbss` ranges, rename `__sinit_<old>_cpp` in
+  symbols.txt). Left: PathFollowerCooldown.cpp (lane 3) and the clMnCard
+  ones (lane 2; CardCreditFlow needs `-sym on`, see docs/open_work.md).
