@@ -15,23 +15,7 @@ extern void memcpy(void *dst, const void *src, unsigned long n);
 extern void memset(void *dst, int c, unsigned long n);
 extern void __flush_cache(void *addr, unsigned long size);
 
-__declspec(section ".init") extern char _stack_addr[];
-__declspec(section ".init") extern char _SDA_BASE_[];
-__declspec(section ".init") extern char _SDA2_BASE_[];
-
-typedef struct __rom_copy_info {
-    char *rom;
-    char *addr;
-    unsigned int size;
-} __rom_copy_info;
-
-typedef struct __bss_init_info {
-    char *addr;
-    unsigned int size;
-} __bss_init_info;
-
-__declspec(section ".init") extern __rom_copy_info _rom_copy_info[];
-__declspec(section ".init") extern __bss_init_info _bss_init_info[];
+#include "PowerPC_EABI_Support/Runtime/__ppc_eabi_linker.h"
 
 __declspec(section ".init") static void __init_registers(void);
 __declspec(section ".init") static void __init_data(void);
