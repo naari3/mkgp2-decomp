@@ -3639,15 +3639,10 @@ game/card_unpack.cpp:
 	extabindex  start:0x800280A0 end:0x800280AC
 	.text       start:0x801D43C4 end:0x801D4DC0
 
-game/PlayerData_ReadCardVersion.cpp:
-	extab       start:0x800152CC end:0x800152D4
-	extabindex  start:0x800280AC end:0x800280B8
-	.text       start:0x801D4DC0 end:0x801D4FF4
-
 game/PlayerData_LoadFromCard.cpp:
-	extab       start:0x800152D4 end:0x800152EC
-	extabindex  start:0x800280B8 end:0x800280C4
-	.text       start:0x801D4FF4 end:0x801D5244
+	extab       start:0x800152CC end:0x800152EC
+	extabindex  start:0x800280AC end:0x800280C4
+	.text       start:0x801D4DC0 end:0x801D5244
 
 game/card_pack.cpp:
 	extab       start:0x800152EC end:0x800152F4
