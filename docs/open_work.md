@@ -479,8 +479,14 @@ Lane 1 second round (12-04, the clCSScene* names lane 2 handed over):
   definition) and nsEffectSteering::clAction vs nsEffectSpeed::clAction.
   Left: clNormal3D in clCSOrgKartModel.cpp and KartPreview.c (the real
   (const char *, int) constructor widens their unsigned char flag: clrlwi
-  diffs), clCSPartsTARanking (the PtrVecBase clash above), and
-  auto_ONKARTHIT's teSingleton (deferred unit).
+  diffs) and auto_ONKARTHIT's teSingleton (deferred unit).
+  clCSPartsTARanking (later the same day): one types/clCSPartsTARanking.h for
+  the unit, clCSSceneTest and clCSSceneAccoladeTA. The PtrVecBase clash went
+  away by renaming MenuNodeVector.h's bases to VecStorage/VecBase (the unit
+  still matches: its weak copies are ~auto_ptr/~vector/at/~out_of_range, not
+  the bases) and giving PtrVec_InsertFill one (void *) declaration. The
+  header forward-declares nsMenuUtil::clMenuNode, because including
+  nsMenuUtil.h pulls FadeTrack.h before a unit's FADETRACK_ZERO define.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,

@@ -111,29 +111,7 @@ inline Cursor::Cursor() {
     sprite = new Sprite(0x9e, 1, 394.0f, 394.0f, 1.0f, 1.0f, 0.0f, 0.0f);
 }
 #include "game/CSParts.h"
-struct clCSPartsTARanking : clCSPartsInerface {
-    unsigned char visible;
-    float timer;
-    int state;
-    unsigned char done;
-    float xs[0x26];
-    EntryVec vec;
-    CursorPtr cursor;
-    virtual ~clCSPartsTARanking();
-    virtual void Start();
-    virtual void Close();
-    virtual void Update();
-    virtual void Draw();
-    clCSPartsTARanking();
-    clCSPartsTARanking(int a, int b, int c);
-    void LoadColumns(Sprite *s) {
-        for (int i = 0; i < 0x26; i++) {
-            SpriteNodeInfo info;
-            SpriteAnim_Sample(s, g_taRankingColumnNodes[i], &info);
-            xs[i] = info.x;
-        }
-    }
-};
+#include "game/types/clCSPartsTARanking.h"
 
 /* .rodata 0x80361D60..0x80361ED0 is owned by this TU. */
 extern "C" {
