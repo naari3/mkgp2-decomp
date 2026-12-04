@@ -3689,23 +3689,10 @@ game/GetCoinMilage.c:
 	.text       start:0x801D5D68 end:0x801D5F74
 
 game/PlayerData_GrantItem.c:
-	extab       start:0x800152F4 end:0x800152FC
-	extabindex  start:0x800280D0 end:0x800280DC
-	.text       start:0x801D5F74 end:0x801D6398
+	extab       start:0x800152F4 end:0x8001530C
+	extabindex  start:0x800280D0 end:0x800280F4
+	.text       start:0x801D5F74 end:0x801D670C
 	.rodata     start:0x8039C718 end:0x8039D8C0
-
-game/PlayerData_ResolveUnlockedIdByIndex.c:
-	.text       start:0x801D6398 end:0x801D647C
-
-game/PlayerData_GrantSpecialItems.c:
-	extab       start:0x800152FC end:0x80015304
-	extabindex  start:0x800280DC end:0x800280E8
-	.text       start:0x801D647C end:0x801D6558
-
-game/PlayerData_RecordCupClear.c:
-	extab       start:0x80015304 end:0x8001530C
-	extabindex  start:0x800280E8 end:0x800280F4
-	.text       start:0x801D6558 end:0x801D670C
 
 game/PlayerProgress_MarkCourse.c:
 	extab       start:0x8001530C end:0x80015314
