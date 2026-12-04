@@ -120,11 +120,7 @@ return new clEnemyThinkBoxVScli;
 #pragma use_lmw_stmw on
 void *operator new(size_t);
 void operator delete(void *) throw();
-struct AIPosition {
-float x, y, z;
-AIPosition() {}
-~AIPosition() {}
-};
+#include "game/types/EnemyKartParts.h"
 struct AIResponder {
 void *vptr;
 char state[8];
@@ -136,43 +132,10 @@ void *vptr;
 AIWarpResponder();
 ~AIWarpResponder();
 };
-#include "game/types/KartDriver.h"
-#include "game/types/TornadoEffect.h"
-struct AIAudio {
-char opaque[0x38];
-AIAudio(int, unsigned char, unsigned char, int, float *);
-~AIAudio();
-};
-struct AIExtra {
-char opaque[0x58];
-AIExtra(int, int);
-~AIExtra();
-};
-struct AIRun {
-virtual ~AIRun();
-};
-struct AIRun2 : AIRun {
-char opaque[0x194];
-AIRun2(KartDriver *, TornadoEffect *, int, int, int);
-};
-struct AIRun1 : AIRun {
-char opaque[0x194];
-AIRun1(KartDriver *, TornadoEffect *, int, int, int);
-};
 struct AIItem {
 virtual ~AIItem();
 char opaque[0x28];
 AIItem(KartDriver *, TornadoEffect *, int, int);
-};
-struct AISteering {
-char opaque[0x118];
-AISteering(KartDriver *, TornadoEffect *);
-~AISteering();
-};
-struct AIAux {
-char opaque[0x8c];
-AIAux(KartDriver *, TornadoEffect *);
-~AIAux();
 };
 template<class T> struct AIOwn {
 T *p;

@@ -1069,9 +1069,9 @@ extern "C" void Mtx34_Orthonormalize(float *);
  * original: `angle` and the q products are coloured among the matrix
  * temporaries (regalloc_patterns 88). Inline locals are created in reverse
  * declaration order. */
-/* fakematch (inline limit): the original presumably built with a larger
- * inline size limit; without this pragma Turn is not inlined. */
-#pragma inline_max_size(100000)
+/* The unit is built with a larger inline size limit (configure.py:
+ * -pragma "inline_max_size(100000)"); under the default limit Turn is not
+ * inlined. */
 static inline void Turn(MovementInit *k, InitVec &target, MovementQuat &q, float a) {
     float half, scale, sw; float w, z, angle, y, x;
     float xx, yy, zz, xy, xz, yz, wx, wy, wz;
