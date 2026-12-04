@@ -2478,6 +2478,12 @@ piece of the port's C++ ABI bridge) and from typed members.
   - FlowPanel: SetPos with icon->y = position.y: 46 off; Open with icon->Show(position.x, position.y, ..) or FKShowIcon at the call: 8 off (f0/f1 swapped for x/y).
   - ItemAliasSprite::Draw: DrawPrimarySprite(this) with self = this before/after, const self, static non-inline helper: 94 of 104 off (receiver stays out of r31).
   - amsrv: unit-wide -pragma "opt_common_subs off" keeps WriteMemBlock/ReadMemBlock (and 6 others) but breaks the other 6 functions; a TU split around the two block handlers would fit the setting but there is no data/pool evidence for it.
+  - NamCamFlow NamCam_TickCountdown: `--self->timer; UiSE_TimeVoice(self->timer);` 90 off; `UiSE_TimeVoice(--self->timer)` and `(self->timer -= 1)` 5 off (no reload after the store: target stores r0 then reloads r3); reference/pointer decrement 90 off.
+  - NamCamFlow clEzNamCam2 ctor labels: direct table args, x/y locals, plain y local: 16 off each.
+  - TaPassword ShufflePacked: `swap = g_taPasswordSwaps[schedule]` and `&...[schedule][0]`: 10 off in TaPassword_Build.
+  - clRipple MorphNode ctor: `cur=n` (before/after h/sz, or in the for-init in several orders): 3 off, `mr r31,r27` scheduled 3 slots early; indexing n->X[i] instead of the cur stride: 7 off.
+  - clDNStartDino SetEmberPosition: a plain (non-volatile) reference to ember->vel: Hinoko::Spawn 26 off.
+  - Sprite.c SpriteAnim_DrawFrames: the opt_loop_invariants pragma is scoped to this one function (push/pop); as a unit flag it breaks SampleTree, Preload and Load.
 
 ### Who is on what (2026-12-01 15:12Z)
 
