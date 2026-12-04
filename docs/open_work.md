@@ -2587,6 +2587,8 @@ piece of the port's C++ ABI bridge) and from typed members.
   - EnemyFace TireSprite_Draw: indexed s->vx[i]/vy[i]/vz[i] with one texcoord pair twice: 42-46 off; keeping the reversed second V add: 28.
   - clEnemyParam AI_CalcLapSpeedBonus: the common table without the cast, as &table[0], and declared [1][5] passed as table[0]: 4 off each.
   - clMrrDisp2 clMrrDisp2_CalcCenter: copy then scale in place (fields or a Scale member): 12 off; scaled components in the 3-float constructor: 21.
+  - Unit flag -inline noauto instead of auto_inline/dont_inline pragmas (12-04): landed for clFlowEntryBT, BBox (whole-file pragma) and clFlowNamcam. Not possible: clPCGrass (all .text matches with deferred,noauto but the extab changes), clFlowItem (.sdata changes), BattleContinueScene (dtor_8024F35C needs auto inlining); NamCamFlow's auto_inline off region covers the MnTaskManager functions, too many change without it.
+  - clCSSceneAccoladeTA AccoladeTA_PoolTail: the strings match csSceneCoinMilage's FadeObj (nsMenuUtil::clMenuNode) + std::vector<FadeObj *> code (MslObject, <vector>); a natural fix would rebuild the unit as an MSL unit with that dead holder. Not tried yet (large, string-order risk).
 
 ### Who is on what (2026-12-01 15:12Z)
 
