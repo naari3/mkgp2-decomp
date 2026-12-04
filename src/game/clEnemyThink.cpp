@@ -33,7 +33,6 @@ extern int g_roundIndex, g_cupId;
 #include "game/types/EnemyKartParts.h"
 #include "game/AIOwn.h"
 
-struct AICollisionDriver;
 
 #include "game/types/clItemBoxResponder.h"
 
@@ -122,16 +121,7 @@ extern int KartItem_CancelIfNotForced(void *item);
 extern void Cancel__15clEnemyItemDeguFv(void *holder);
 
 }
-struct AICollisionStatus {
-    char pad[8];
-    AICollisionDriver *target;
-    char padC[4];
-    unsigned long long flags;
-};
-struct AICollisionDriver {
-    char pad[0x304];
-    AICollisionStatus *status;
-};
+#include "game/ItemEffectBusPrivate.h"
 extern "C" {
 extern float *KartDriver_GetKartRootMtx(void *);
 extern void SteerMgr_ForcePosture(void *, int);
@@ -812,19 +802,19 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
 /* 0x801E66B4: pushed by another kart */
 #pragma opt_common_subs off
 unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
-    AICollisionDriver *other = (AICollisionDriver *)otherKart;
+    KartDriver *other = otherKart;
     clEnemyThink *self = this;
-    AICollisionStatus *status;
+    ItemEffectBus *status;
     float *m;
     float dx, dy, dz;
     float distance, strength;
-    AICollisionDriver *drv;
+    KartDriver *drv;
     if (!other) return 0;
-    status = other->status;
-    drv = (AICollisionDriver *)self->driver.p;
-    if (HasFlag(drv->status->flags, 0x80) == 1) return 0;
-    if (HasFlag(status->flags, 0x80) == 1) return 0;
-    drv->status->target = other;
+    status = other->itemBus;
+    drv = (KartDriver *)self->driver.p;
+    if (HasFlag(drv->itemBus->mask, 0x80) == 1) return 0;
+    if (HasFlag(status->mask, 0x80) == 1) return 0;
+    drv->itemBus->nextTarget = other;
     m = KartDriver_GetKartRootMtx(other);
     dx = m[3] - self->position.x;
     dy = m[7] - self->position.y;
@@ -835,7 +825,7 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     strength = lbl_806DA38C * (lbl_806DA3B4 - distance);
     dx *= strength; dy *= strength; dz *= strength;
     self->position.x += dx; self->position.y += dy; self->position.z += dz;
-    if (((status->flags & 0x20000000) != 0)) SteerMgr_ForcePosture(self->steering.p, 2);
+    if (((status->mask & 0x20000000) != 0)) SteerMgr_ForcePosture(self->steering.p, 2);
     return 1;
 }
 #pragma opt_common_subs reset
