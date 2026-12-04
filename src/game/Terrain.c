@@ -56,7 +56,10 @@ static inline float Terrain_PlaneSide(TerrainTri *tri, float x, float y, float z
 
 /* fakematch: read the sentinel before X, then read Z before the grid.
  * Natural form: plain reads schedule both pairs in the opposite order (98.91%).
- * Capture X before writing through the potentially aliasing height. */
+ * Capture X before writing through the potentially aliasing height.
+ * Retried 2026-12-04 under GC/2.6 with plain reads in the orders
+ * (store, x, z), (x, z, store) and (x, store, z): none gives the target's
+ * K, x, store, z sequence. */
 static inline float Terrain_InitHeight(const float *pos, float *height)
 {
     const volatile float &sentinel = lbl_806D2398;
