@@ -2183,20 +2183,14 @@ game/ItemHitRegistry.c:
 	.text       start:0x800D8840 end:0x800D8E20
 
 game/Item.c:
-	extab       start:0x8000B35C end:0x8000B464
-	extabindex  start:0x80023A20 end:0x80023BAC
-	.text       start:0x800D8E20 end:0x800DCA70
-	.data       start:0x8041E8B0 end:0x8041EB88
+	extab       start:0x8000B35C end:0x8000B47C
+	extabindex  start:0x80023A20 end:0x80023BD0
+	.text       start:0x800D8E20 end:0x800DD5FC
+	.data       start:0x8041E8B0 end:0x8041EBBC
 	.sdata2     start:0x806D5AB8 end:0x806D5B60
 
 game/autodata/sdata2_806D5B60.c:
 	.sdata2     start:0x806D5B60 end:0x806D6E18
-
-game/ItemHit.c:
-	extab       start:0x8000B464 end:0x8000B47C
-	extabindex  start:0x80023BAC end:0x80023BD0
-	.text       start:0x800DCA70 end:0x800DD5FC
-	.data       start:0x8041EB88 end:0x8041EBBC
 
 game/ItemTracker.c:
 	extab       start:0x8000B47C end:0x8000B49C
