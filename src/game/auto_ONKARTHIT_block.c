@@ -148,7 +148,7 @@ extern void Mtx4x4_TransposeTo4x3(void *, void *);
 extern unsigned long OSGetTick(void);
 extern void PlayCamera_Dtor();
 extern void PlayCamera_Init();
-extern void Profiler_RecordFrame(unsigned int id, float ms);
+extern void Profiler_RecordFrame(int slot, float ms);
 extern void RankLog_OnHit(void *, int);
 extern void RankLog_OnMatchEnd(void *, int, void *, void *);
 extern void RankLog_OnPlayerDefeated(void *, int);
@@ -324,7 +324,7 @@ extern unsigned int lbl_806D27B8;
 extern unsigned int lbl_806D27BC;
 extern unsigned int lbl_806D27C0;
 extern unsigned int lbl_806D27C4;
-extern const float lbl_806D27C8; /* 1000.0f (us -> ms divisor) */
+extern const float lbl_806D27C8; /* 1e+06f (ScopedTimer divisor) */
 extern unsigned int lbl_806D27D0;
 extern const float lbl_806D27D8;
 extern const float lbl_806D27E4;
@@ -1960,21 +1960,8 @@ public:
     CollPlayerList list;    /* 0x4 */
     int f10;                /* 0x10 */
 };
-class ScopedTimer {
-public:
-    inline ScopedTimer(int slot) {
-        m_slot = slot;
-        m_startTick = OSGetTick();
-    }
-    inline ~ScopedTimer() {
-        Profiler_RecordFrame(m_slot,
-            (float)(((OSGetTick() - m_startTick) * 8) /
-                ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D27C8);
-    }
-private:
-    unsigned int m_startTick;
-    volatile int m_slot;
-};
+#define SCOPEDTIMER_DIVISOR lbl_806D27C8
+#include "game/types/ScopedTimer.h"
 class clCarObject : public clItemBoxResponder, clHitReaction {
 public:
     int slot10;                         /* 0x10 */

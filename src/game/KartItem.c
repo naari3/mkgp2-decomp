@@ -2991,28 +2991,13 @@ C_REGION_END
 #pragma cplusplus on
 
 extern "C"{
-unsigned int OSGetTick(void);
-void Profiler_RecordFrame(int slot, float value);
+unsigned long OSGetTick(void);
+void Profiler_RecordFrame(int slot, float ms);
 int KartDriver_Render_p26(void *driver, int mode, int context);
 extern const float lbl_806D25E0;
 }
-class ScopedTimer {
-public:
-inline ScopedTimer(int slot)
-{
-m_slot = slot;
-m_startTick = OSGetTick();
-}
-inline ~ScopedTimer()
-{
-Profiler_RecordFrame(m_slot,
-(float)(((OSGetTick() - m_startTick) * 8) /
-((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D25E0);
-}
-private:
-unsigned int m_startTick;
-volatile int m_slot;
-};
+#define SCOPEDTIMER_DIVISOR lbl_806D25E0
+#include "game/types/ScopedTimer.h"
 extern "C"void KartDriver_RenderTimed(void *driver, int mode, int context)
 {
 ScopedTimer timer(23);
@@ -3117,7 +3102,7 @@ float idleFrameStep;
 void * rubStar;
 };
 extern "C"{
-unsigned int OSGetTick(void);
+unsigned long OSGetTick(void);
 void Profiler_RecordFrame(int, float);
 void C_MTXTrans(Mtx, float, float, float);
 void C_MTXConcat(const Mtx, const Mtx, Mtx);
@@ -3491,8 +3476,8 @@ return 1;
 /* ==== game/RenderObj_ItemStateMachine_Timed.c (0x80044498) ==== */
 
 extern "C"{
-unsigned int OSGetTick(void);
-void Profiler_RecordFrame(int slot, float value);
+unsigned long OSGetTick(void);
+void Profiler_RecordFrame(int slot, float ms);
 int RenderObj_ItemStateMachine_p28(void *obj, int arg, float a, float b);
 }
 /* ScopedTimer: the class of the KartDriver_RenderTimed section (one weak destructor per unit) */
