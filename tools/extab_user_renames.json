@@ -7169,7 +7169,7 @@
     "fn_80194AE0_p40": "ClStream_SetVolume",
     "g_currentRaceEventPlayer_p46": "g_currentRaceEventPlayer",
     "lbl_806D17C8_p46": "lbl_806D17C8",
-    "lbl_806D17D0_p46": "lbl_806D17D0",
+    "lbl_806D17D0_p46": "g_lastRaceEventVoiceTime",
     "SyncSlot_GetHostSend_p46": "SyncSlot_GetHostSend",
     "SyncSlot_GetHostSend_p47": "SyncSlot_GetHostSend",
     "RaceVoice_KartDistanceBehind_p47": "RaceVoice_KartDistanceBehind",

@@ -12,7 +12,7 @@ void *GetRaceContextPtr();
 RaceSlot *RaceContextSlot_GetIfAlive(void *, int);
 extern int g_gameMode;
 extern unsigned char g_isCommHost;
-extern int lbl_806D1918;
+extern int g_deguItemIndex;
 void AIItemSlot_SetItemTarget(int, int);
 int AIItemSlot_GetItemTarget(int);
 int GetAnimState(void *);
@@ -37,7 +37,7 @@ inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, 
         if (p != 0 && (unsigned int)p->driver==o) { selfId=i; break; }
     }
 }
-extern "C" void fn_801E93A0() { lbl_806D1918=0; }
+extern "C" void fn_801E93A0() { g_deguItemIndex=0; }
 
 void clEnemyItemDegu::Tick() {
     RaceSlot *obj;
@@ -82,9 +82,9 @@ void clEnemyItemDegu::SetItem(int item, int arg) {
         obj->targetId = 0;
         if (KartMovement_EquipItem((int)kart, item)) {
             state = 1;
-            lbl_806D1918++;
-            lbl_806D1918 %= 10;
-            cooldown = ItemHolder_SetItem_data_804E4B10[lbl_806D1918] * 60 + 120;
+            g_deguItemIndex++;
+            g_deguItemIndex %= 10;
+            cooldown = ItemHolder_SetItem_data_804E4B10[g_deguItemIndex] * 60 + 120;
             cooldown = 60;
         }
         obj->targetId = -1;
@@ -103,9 +103,9 @@ inline void clEnemyItemDegu::Equip(int item) {
     obj->targetId = 0;
     if (KartMovement_EquipItem((int)kart, item)) {
         state = 1;
-        lbl_806D1918++;
-        lbl_806D1918 %= 10;
-        cooldown = ItemHolder_SetItem_data_804E4B10[lbl_806D1918] * 60 + 120;
+        g_deguItemIndex++;
+        g_deguItemIndex %= 10;
+        cooldown = ItemHolder_SetItem_data_804E4B10[g_deguItemIndex] * 60 + 120;
         cooldown = 60;
     }
     obj->targetId = -1;
