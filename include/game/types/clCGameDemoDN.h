@@ -13,14 +13,8 @@ typedef float Mtx[3][4];
 
 #include "game/types/PtrVec.h"
 
-/* The stadium effects the demo runs (sizes only; defined in clDNFlash.cpp,
- * clDNLensflare.cpp, clDNStartCamera.cpp). Their base is clMapEffectParts,
- * seen here without its inline destructor so the unit emits no copy. */
-struct DemoObj {
-    virtual ~DemoObj();
-    virtual void Update();
-    virtual void Draw();
-};
+#define CLMAPEFFECTPARTS_DTOR_EXTERN
+#include "game/types/clMapEffectParts.h"
 
 /* The DN challenge cup's opening demo (clCGameDemoDN.cpp). */
 struct clCGameDemoDN : clCGameDemo {
@@ -33,7 +27,7 @@ struct clCGameDemoDN : clCGameDemo {
     TornadoEffect *tornado;
     Mtx matrix;
     HSD_JObj *joint;
-    PtrVec<DemoObj *> objs;
+    PtrVec<clMapEffectParts *> objs; /* clDNFlash, clDNLensflare, clDNStartCamera */
     PtrVec<clNormal3D *> models;
     clCGameDemoDN();
     virtual int Update();

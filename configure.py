@@ -439,7 +439,7 @@ config.libs = [
         "progress_category": "game",
         "objects": [
             Object(Matching, "init/__check_pad3.c"),
-            Object(Matching, "init/__start.c"),
+            Object(Matching, "init/__start.c", extra_cflags=["-i src/Runtime.PPCEABI.H/include"]),
             Object(Matching, "init/debug_bba.c"),
             Object(Matching, "init/__ppc_eabi_init.c"),
         ],
