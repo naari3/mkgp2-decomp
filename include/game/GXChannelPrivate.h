@@ -66,12 +66,7 @@ typedef struct HSD_MObj {
     void *colors; /* 0x1C: channel colour table for GXChannel_PushChannelColors */
 } HSD_MObj;
 
-typedef struct HSD_DObj {
-    void *class_info;      /* 0x00 */
-    struct HSD_DObj *next; /* 0x04 */
-    HSD_MObj *mobj;        /* 0x08 */
-    HSD_PObj *pobj;        /* 0x0C */
-} HSD_DObj;
+#include "sysdolphin/baselib/dobj.h"
 
 #include "game/types/HSD_JObj.h"
 
