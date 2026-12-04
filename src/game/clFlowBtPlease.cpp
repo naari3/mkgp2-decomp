@@ -78,30 +78,8 @@ inline nsMenuUtil::clMenuNode::~clMenuNode() { Sprite_Destroy(sprite, 1); }
 #define MENUNODE_ZERO lbl_806D9FA8
 #define MENUNODE_ONE lbl_806D9FAC
 #include "game/types/nsMenuUtilNodes.h"
+#include "game/types/nsMenuUtilStringNode.h"
 namespace nsMenuUtil {
-
-/* One line of text. */
-class clStringNode : public clMenuNode {
-public:
-    clStringNode(const char *str) : clMenuNode(0, 20), text() {
-        tracks[3].SetAll(lbl_806D9FC8, lbl_806D9FC8, lbl_806D9FAC, lbl_806D9FA8, lbl_806D9FC8);
-        tracks[4].SetAll(lbl_806D9FD0, lbl_806D9FD0, lbl_806D9FAC, lbl_806D9FA8, lbl_806D9FD0);
-        text.font = 1;
-        TexMgr_SetAlign(&text, 1);
-        TexMgr_SetTextureW(&text, str);
-        TexMgr_ApplyAlign(&text);
-        red = 255; green = 255; blue = 255;
-        scale = lbl_806D9FAC;
-        layer = 7;
-    }
-    virtual ~clStringNode();
-    virtual void Draw();
-    TextManager text;
-    int layer;
-    unsigned char red, green, blue;
-    char pad2BF;
-    float scale;
-};
 
 /* A full-screen colour filter. */
 class clFilterNode : public clMenuNode {
@@ -598,7 +576,7 @@ clFlowBtPlease::clFlowBtPlease() {
     trackOwner = entry;
     SetTrack(&trackOwner->tracks[0], lbl_806D9FA8, lbl_806D9FAC, lbl_806D9FD4);
     RankingAdd(&list, entry);
-    nsMenuUtil::clStringNode *text = new nsMenuUtil::clStringNode(Course_GetName(g_cupId, g_longRoundFlag, -1));
+    nsMenuUtil::clStringNode *text = new nsMenuUtil::clStringNode(lbl_806D9FC8, lbl_806D9FD0, Course_GetName(g_cupId, g_longRoundFlag, -1), 20);
     text->layer = 5;
     RankingAdd(&list, text);
     entry = new nsMenuUtil::clFilterNode(10, 60, 40, 10, 1);

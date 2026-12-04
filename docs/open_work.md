@@ -2048,8 +2048,9 @@ piece of the port's C++ ABI bridge) and from typed members.
   then needs no extsh). clFlowBtPlease reads its own labels for the track
   constants (MENUNODE_ZERO/ONE). Left: clFilterNode, whose inline Draw is
   emitted in clFlowGpPlease and csSceneCoinMilage with each unit's own
-  constants (six labels; one body would need a macro for each); clStringNode
-  (clFlowBtPlease vs clFlowCard, different constructors and TU constants);
+  constants (six labels; one body would need a macro for each).
+  clStringNode is one types/nsMenuUtilStringNode.h too (clFlowBtPlease,
+  clFlowCard; constructor (x, y, text, delay)).
   clCSPartsTARanking, whose full class needs MenuNodeVector.h's PtrVector
   and types/PtrVec.h's PtrVec unified first (both define PtrVecBase; sharing
   PtrVec's base leaves PtrVecData's dtor out of line).
@@ -2589,6 +2590,8 @@ piece of the port's C++ ABI bridge) and from typed members.
   - clMrrDisp2 clMrrDisp2_CalcCenter: copy then scale in place (fields or a Scale member): 12 off; scaled components in the 3-float constructor: 21.
   - Unit flag -inline noauto instead of auto_inline/dont_inline pragmas (12-04): landed for clFlowEntryBT, BBox (whole-file pragma) and clFlowNamcam. Not possible: clPCGrass (all .text matches with deferred,noauto but the extab changes), clFlowItem (.sdata changes), BattleContinueScene (dtor_8024F35C needs auto inlining); NamCamFlow's auto_inline off region covers the MnTaskManager functions, too many change without it.
   - clCSSceneAccoladeTA AccoladeTA_PoolTail: the strings match csSceneCoinMilage's FadeObj (nsMenuUtil::clMenuNode) + std::vector<FadeObj *> code (MslObject, <vector>); a natural fix would rebuild the unit as an MSL unit with that dead holder. Not tried yet (large, string-order risk).
+  - Codegen pragmas each still needed (dropping one changes its function): clFlowCourse (3), csSceneCoinMilage ItemWnd_ShowItem (2), clMrrDisp2 ItemPanel_Draw, clEnemyThink AI_Collide, clCrsDisp dtor, EnmyFaceEffect FaceDrawModel_Draw (2); clEzMenu TickLevelFadeOut's opt_strength_reduction: functions compare equal without it but main.dol does not.
+  - clCSSceneAccoladeTA pool tail: clSpriteNode's destructor is keyed in clCSPartsTARanking.cpp, so constructing nodes here would not emit their RTTI names; the names must come from RTTI records (dynamic_cast or typeid) of a dropped function, as in clFlowGpPlease. Not attempted further.
 
 ### Who is on what (2026-12-01 15:12Z)
 
