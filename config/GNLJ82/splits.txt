@@ -163,58 +163,10 @@ game/autodata/rodata_802E9780.c:
 game/LinkedNode_GetField10_OrFallback.c:
 	.text       start:0x80030D24 end:0x80030D48
 
-game/clNormal3D_Tree.c:
-	extab       start:0x80005950 end:0x80005960
-	extabindex  start:0x8001F604 end:0x8001F61C
-	.text       start:0x80030D48 end:0x80031408
-
-game/Object_Color.c:
-	extab       start:0x80005960 end:0x80005970
-	extabindex  start:0x8001F61C end:0x8001F634
-	.text       start:0x80031408 end:0x8003151C
-
-game/JObj_SetScale.c:
-	extab       start:0x80005970 end:0x80005978
-	extabindex  start:0x8001F634 end:0x8001F640
-	.text       start:0x8003151C end:0x800316B8
-
-game/JObj_Visibility.c:
-	extab       start:0x80005978 end:0x80005988
-	extabindex  start:0x8001F640 end:0x8001F658
-	.text       start:0x800316B8 end:0x80031718
-
-game/Object_JObjUpdate.c:
-	extab       start:0x80005988 end:0x80005998
-	extabindex  start:0x8001F658 end:0x8001F670
-	.text       start:0x80031718 end:0x80031770
-
-game/JObj_SetRotationQuat.c:
-	extab       start:0x80005998 end:0x800059A0
-	extabindex  start:0x8001F670 end:0x8001F67C
-	.text       start:0x80031770 end:0x8003185C
-
-game/Object_SetJObjRotation.c:
-	extab       start:0x800059A0 end:0x800059E8
-	extabindex  start:0x8001F67C end:0x8001F6E8
-	.text       start:0x8003185C end:0x80031F10
-
-game/Object_GetJObjRotation.c:
-	extab       start:0x800059E8 end:0x80005A08
-	extabindex  start:0x8001F6E8 end:0x8001F718
-	.text       start:0x80031F10 end:0x800320D8
-
-game/Object_SetByte48.c:
-	.text       start:0x800320D8 end:0x800320E0
-
-game/Object_GetJObjPositionVec.c:
-	extab       start:0x80005A08 end:0x80005A18
-	extabindex  start:0x8001F718 end:0x8001F730
-	.text       start:0x800320E0 end:0x800322F8
-
-game/ObjectTree_BlendOrCopy.c:
-	extab       start:0x80005A18 end:0x80005A20
-	extabindex  start:0x8001F730 end:0x8001F73C
-	.text       start:0x800322F8 end:0x80032540
+game/Object.c:
+	extab       start:0x80005950 end:0x80005A20
+	extabindex  start:0x8001F604 end:0x8001F73C
+	.text       start:0x80030D48 end:0x80032540
 
 game/ObjectTree_BlendOrCopy_Timed.c:
 	extab       start:0x80005A20 end:0x80005A38
