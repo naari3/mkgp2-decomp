@@ -389,6 +389,17 @@ Lane 1 fakematch review below 0x80180000 (2026-12-04; lane 3 has 0x80180000 and 
   (and `right = &ends[1]` kept in it): only r29/r30/r31 rotate (index, cursor,
   right), 20 lines; `&ends[1]` passed straight is 280; the loop written out in
   the caller with its `i` is 139. Kept.
+- SpecialFaceMesh_Raycast X bound: without the `(double)` conversion (plain
+  `firstX = ray.endpoints[0].x`, or the endpoint read directly) 18 more lines
+  differ. Kept.
+- Left without a new idea (shapes from the permuter or traced passes, see their
+  comments): clGame (5: ctor slot/rank temporaries, lap resets with
+  opt_dead_assignments, shared loop index), CarBodyDamage ArmCrossCopy
+  (regalloc_patterns 105), RivalRun_CalcPathDistance (78), TornadoEffect (2),
+  clNormal3D_Exec cursors, clMiyoshiCardCreate goto, Card_VerifyChecksum
+  unroll, PodiumPose position input. The string-pool members (PodiumPose,
+  clMiyazaki, LavaSplash, clCSSceneCardBrowse, RaceHudResultTA,
+  clCSScenePlayDemo) stay marked by the 12-02 decision.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
