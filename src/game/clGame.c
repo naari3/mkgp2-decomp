@@ -4808,7 +4808,6 @@ C_REGION_END
 /* Generated here, after RaceContext_EnsureSingleton, in the original (the
  * compiler alone would put it after the constructor); see
  * docs/notes/rtti_classes.md (clGame). */
-#pragma auto_inline on
 template <> teSingleton<clGame>::~teSingleton() {}
 
 extern "C" clGame *RaceContext_EnsureSingleton(void)
@@ -4819,7 +4818,6 @@ extern "C" clGame *RaceContext_EnsureSingleton(void)
     }
     return (clGame *)SINGLETON_INSTANCE(teSingleton<clGame>::ms_instance);
 }
-#pragma auto_inline reset
 
 C_REGION_BEGIN
 
